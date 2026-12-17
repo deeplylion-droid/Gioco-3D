@@ -3,8 +3,14 @@ class_name TastiProvvisorio
 ## quando c'è quello, si usa quello e questo file si toglie. Solo le due funzioni che servono all'interfaccia a disegni.
 
 
+## Per i test: 1 fa come se si usasse il joypad, 0 la tastiera, -1 guarda davvero.
+static var forza := -1
+
+
 ## Vero se il giocatore sta usando il joypad (qui: un joypad collegato).
 static func usa_joypad() -> bool:
+	if forza >= 0:
+		return forza == 1
 	return not Input.get_connected_joypads().is_empty()
 
 
