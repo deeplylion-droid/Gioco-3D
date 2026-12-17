@@ -1,0 +1,110 @@
+# SOLO SU lavoro/prova-posto-pipeline (richiesta del coordinatore del 17 dicembre, notte): il passo 110 della build della
+# candidata finale 0.5.0 è caduto su test_tunnel_posto_pipeline («BLOCCATO: il thread principale è fermo da più di 90 s»)
+# con la correzione attiva. Qui: quanti thread ha il pool sul runner, il test 5 volte ad alta priorità e una con PRIMA=1,
+# e se un giro resta senza righe per 50 s, prima che la guardia del test lo chiuda (90 s), il backtrace di tutti i
+# thread con gdb: blocco vero (principale in attesa, worker fermi) o giro lento (tutti dentro llvmpipe).
+name: Prova del posto e delle pipeline
+
+on:
+  push:
+    branches: ["lavoro/prova-posto-pipeline"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  GODOT_VERSION: "4.7.2"
+  GODOT_BIN_DIR: /home/runner/godot-bin
+
+jobs:
+  prova:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Spazio sul disco
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /usr/local/.ghcup /opt/hostedtoolcache/CodeQL || true
+          df -h / | tail -1
+
+      - name: Cache di Godot e dei template
+        uses: actions/cache@v4
+        with:
+          path: |
+            /home/runner/godot-bin
+            ~/.local/share/godot/export_templates
+          key: godot-${{ env.GODOT_VERSION }}-templates-v1
+
+      - name: Scarica Godot
+        run: |
+          bash tools/godot_ci_setup.sh
+          echo "$GODOT_BIN_DIR" >> "$GITHUB_PATH"
+
+      - name: Importa il progetto (come la build)
+        run: |
+          godot --headless --path godot --import
+          python3 tools/godot_vram_textures.py godot
+          godot --headless --path godot --import
+          python3 tools/godot_vram_textures.py godot
+          godot --headless --path godot --import
+
+      - name: Vulkan software, Xvfb e gdb; i thread della macchina e del pool
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq mesa-vulkan-drivers xvfb gdb > /dev/null
+          echo "nproc=$(nproc)"
+          grep -n "threading" godot/project.godot || echo "nessuna impostazione [threading] nel progetto (valori predefiniti)"
+          cat > /tmp/pool.gd <<'GD'
+          extends SceneTree
+          func _init():
+          	print("POOL: processori %d, max_threads %s, low_priority_thread_ratio %s" % [OS.get_processor_count(),
+          			ProjectSettings.get_setting("threading/worker_pool/max_threads", "?"),
+          			ProjectSettings.get_setting("threading/worker_pool/low_priority_thread_ratio", "?")])
+          	quit()
+          GD
+          godot --headless --path godot --script /tmp/pool.gd 2>&1 | grep POOL
+          xvfb-run -a -s "-screen 0 320x180x24" godot --verbose --path godot --rendering-driver vulkan --resolution 320x180 --quit 2>&1 | grep -iE "worker|thread pool|threads" | head -10 || true
+
+      - name: test_tunnel_posto_pipeline 5 volte ad alta priorità e una con PRIMA=1, backtrace se un giro si ferma
+        run: |
+          set +e
+          giro() {  # $1 = nome, $2 = PRIMA
+            out="$PWD/esito_$1.log"
+            PRIMA=$2 xvfb-run -a -s "-screen 0 320x180x24" stdbuf -oL -eL godot --path godot --rendering-driver vulkan --resolution 320x180 \
+              --script res://tests/run.gd -- res://tests/test_tunnel_posto_pipeline.gd > "$out" 2>&1 &
+            X=$!
+            ultimo=$(date +%s); righe=0; preso=0; inizio=$(date +%s)
+            while kill -0 $X 2>/dev/null; do
+              sleep 5
+              n=$(wc -l < "$out")
+              if [ "$n" != "$righe" ]; then righe=$n; ultimo=$(date +%s); preso=0; fi
+              ferma=$(( $(date +%s) - ultimo ))
+              if [ $ferma -ge 50 ] && [ $preso -eq 0 ]; then
+                preso=1
+                pid=$(pgrep -f '^godot --path godot --rendering-driver vulkan' | tail -1)
+                echo "=== $1: nessuna riga da $ferma s (ultima: $(tail -1 "$out")): backtrace di tutti i thread (pid $pid)"
+                for t in /proc/$pid/task/*; do echo "  $(basename $t) $(cat $t/comm) $(awk '/^State/{print $2}' $t/status) cpu_tick=$(awk '{print $14+$15}' $t/stat)"; done
+                sudo timeout 120 gdb -q -batch -p $pid -ex "set pagination off" -ex "thread apply all bt 25" > "bt_$1.txt" 2>&1
+                grep -E "^Thread|^#" "bt_$1.txt" | head -300
+                sleep 5
+                for t in /proc/$pid/task/*; do echo "  (5 s dopo) $(basename $t) $(cat $t/comm) $(awk '/^State/{print $2}' $t/status) cpu_tick=$(awk '{print $14+$15}' $t/stat)"; done
+              fi
+            done
+            wait $X; codice=$?
+            echo "=== $1 (PRIMA=$2): codice $codice, $(( $(date +%s) - inizio )) s"
+            grep -E "compiti del tunnel|^giro|  ok|  KO|RISULTATO|PIPELINE" "$out"
+          }
+          for i in 1 2 3 4 5; do giro alta_$i 0; done
+          giro prima 1
+          exit 0
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: prova-posto
+          path: |
+            esito_*.log
+            bt_*.txt
+          retention-days: 14
