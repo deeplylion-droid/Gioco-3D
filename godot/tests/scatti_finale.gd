@@ -116,6 +116,20 @@ func _run() -> void:
 				print("GIRATA: tutti e sei in vista dopo %d fotogrammi della girata" % (Engine.get_process_frames() - int(fatte["girata"])))
 	await _fotogrammi(12)
 	_scatta("01_fermo_col_foglio")
+	# dagli stessi occhi, stretto sul bambino col cubo per vedere gli stracci dell'avambraccio, mentre è ancora fermo
+	# (dopo, nella fase del foglio, la camera è quella del finale, che rimette il suo angolo a ogni fotogramma); e
+	# quanto è di lato: l'angolo fra dove guarda lui e il giocatore
+	var b0: Node3D = sala._bambini_finale[0]
+	var verso := _pl.get_eye_position() - b0.global_position
+	verso.y = 0.0
+	var avanti := b0.global_basis.z
+	avanti.y = 0.0
+	print("DI LATO: a %.2f m in pianta, %.1f gradi dal davanti del bambino col cubo" % [verso.length(), rad_to_deg(avanti.normalized().angle_to(verso.normalized()))])
+	if not fatte.has("porge"):
+		var guarda := Vector2(_pl.yaw, _pl.pitch)
+		await _stretto(b0)
+		_pl.set_look(guarda.x, guarda.y)
+		print("STRETTO: fatto nella fase ", sala.fase_finale)
 	while not fatte.has("porge") and Time.get_ticks_msec() - t0 < 900000:
 		await get_tree().process_frame
 	# a metà del gesto (0,6 s dopo che comincia a porgere) e nella posa finale, prima che la camera scenda
@@ -130,16 +144,6 @@ func _run() -> void:
 	while not fatte.has("foglio") and Time.get_ticks_msec() - t0 < 900000:
 		await get_tree().process_frame
 	_scatta("02b_posa_finale")
-	# dagli stessi occhi (durante il finale il giocatore non si muove: i comandi sono spenti), stretto sul bambino col
-	# cubo per vedere gli stracci dell'avambraccio; e quanto è di lato: l'angolo fra dove guarda lui e il giocatore
-	var b0: Node3D = sala._bambini_finale[0]
-	var occhio := _pl.get_eye_position()
-	var verso := occhio - b0.global_position
-	verso.y = 0.0
-	var avanti := b0.global_basis.z
-	avanti.y = 0.0
-	print("DI LATO: a %.2f m in pianta, %.1f gradi dal davanti del bambino col cubo" % [verso.length(), rad_to_deg(avanti.normalized().angle_to(verso.normalized()))])
-	await _stretto(b0)
 	while sala.fase_finale == "foglio" and Time.get_ticks_msec() - t0 < 900000:
 		await get_tree().process_frame
 		if Engine.get_process_frames() - int(fatte["foglio"]) == int(30 * (sala.finale_abbassa + 1.5)):
