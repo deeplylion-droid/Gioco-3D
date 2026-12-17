@@ -38,6 +38,8 @@ const CARICO_MAX := 100.0
 ## prova all'altra, in uno degli oblò della risalita ne restano a volte 1-3, sempre diverse: varianti delle ombre e
 ## delle luci della zona, non dei materiali di lei (che si compilano tutti prima). Alla comparsa: 0.
 const DRAW_TOLLERATE := 3
+## Entro quanti fotogrammi la risalita appena aperta ha le stanze e lei preparata a ogni oblò.
+const PREPARAZIONE_MAX := 900
 
 var _passed := 0
 var _failed := 0
@@ -208,12 +210,34 @@ func _run() -> void:
 	_fine()
 
 
-## La risalita da sola, con le lei già preparate (a schermo nero nel gioco).
+## La risalita da sola, con le lei già preparate (a schermo nero nel gioco): si aspetta lo stato, non un numero di
+## fotogrammi. Le stanze (fiume, infermeria, pozze) dalla 0.5.0 arrivano a fotogrammi dal _process della risalita
+## (RisalitaGioco._carica_subito, correzione del blocco del 17 dicembre), e la preparazione di lei a ogni oblò
+## (ObloLei.prepara_materiali_lei: lei visibile fuori vista per qualche fotogramma, poi riposta) finisce dopo: con i
+## 40 fotogrammi fissi di prima la prova di ObloPersonale arrivava a preparazione in corso (lei visibile, 2 nodi nuovi
+## del riscaldamento, le compilazioni: build della candidata 0.5.0). Qui: le stanze ci sono e ogni lei è preparata,
+## al più [constant PREPARAZIONE_MAX] fotogrammi (se no il controllo cade: nel gioco la zona si apre a schermo nero e
+## lei deve essere pronta prima che il giocatore arrivi).
 func _nuova_risalita() -> Node3D:
 	var ris := (load(RISALITA) as PackedScene).instantiate() as Node3D
 	add_child(ris)
-	await _frames(40)
+	var n := 0
+	while n < PREPARAZIONE_MAX and not _risalita_pronta(ris):
+		await get_tree().process_frame
+		n += 1
+	await _frames(5)
+	check(_risalita_pronta(ris), "risalita: le stanze ci sono e lei a ogni oblò è preparata, in %d fotogrammi (al più %d)" % [n, PREPARAZIONE_MAX])
 	return ris
+
+
+## Le stanze della risalita ci sono e ogni lei dietro gli oblò ha finito la sua preparazione.
+func _risalita_pronta(ris: Node3D) -> bool:
+	if ris.get(&"fiume") == null:
+		return false
+	for o: ObloLei in ris.find_children("*", "ObloLei", true, false):
+		if not _senza and not o._riscaldata:
+			return false
+	return true
 
 
 ## La torre da sola, costruita a pezzi e preparata come nella sala.
