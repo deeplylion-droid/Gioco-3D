@@ -314,17 +314,8 @@ func _build() -> void:
 	# dello schermo. Dietro, una macchia scura morbida come una sfumatura di gesso, perché si stacchi da ogni sfondo:
 	# correzioni del coordinatore del 17 dicembre)
 	_macchia = TextureRect.new()
-	var sfuma := Gradient.new()
-	sfuma.offsets = PackedFloat32Array([0.0, 0.45, 1.0])
-	sfuma.colors = PackedColorArray([Color(0.04, 0.035, 0.05, 0.78), Color(0.04, 0.035, 0.05, 0.58), Color(0.04, 0.035, 0.05, 0.0)])
-	var tex := GradientTexture2D.new()
-	tex.gradient = sfuma
-	tex.fill = GradientTexture2D.FILL_RADIAL
-	tex.fill_from = Vector2(0.5, 0.5)
-	tex.fill_to = Vector2(1.0, 0.5)
-	tex.width = 128
-	tex.height = 128
-	_macchia.texture = tex
+	# (una PNG, non una GradientTexture2D: quella nella scena vera usciva trasparente, scatti del 17 dicembre)
+	_macchia.texture = DisegniComandi.texture("macchia")
 	_macchia.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	_macchia.stretch_mode = TextureRect.STRETCH_SCALE
 	_macchia.anchor_left = 0.5

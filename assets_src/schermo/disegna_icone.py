@@ -246,12 +246,28 @@ def tasto(tondo):
     f.salva("tasto_tondo" if tondo else "tasto")
 
 
+def macchia():
+    """La macchia scura morbida dietro al disegnino e al tasto, come una sfumatura di gesso (un'ellisse che sfuma, con
+    la grana): così il disegno si stacca da ogni sfondo (correzione del coordinatore del 17 dicembre)."""
+    W, H = 384, 224
+    rng = np.random.default_rng(12)
+    yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
+    d = np.sqrt(((xx - W / 2) / (W / 2)) ** 2 + ((yy - H / 2) / (H / 2)) ** 2)
+    a = np.clip(1.0 - d, 0, 1) ** 0.8
+    a = np.clip(a * 1.6, 0, 1) * 0.8
+    g = rng.random((H // 4, W // 4)).astype(np.float32)
+    g = np.array(Image.fromarray((g * 255).astype(np.uint8)).resize((W, H), Image.BICUBIC)).astype(np.float32) / 255
+    a *= 0.85 + 0.15 * g
+    rgba = np.dstack([np.full((H, W), 10), np.full((H, W), 9), np.full((H, W), 13), a * 255]).astype(np.uint8)
+    Image.fromarray(rgba, "RGBA").save(os.path.join(FUORI, "macchia.png"))
+
+
 def tutte():
     os.makedirs(FUORI, exist_ok=True)
     prendere(); aprire(); chiudere(); salire()
     for p in ("testa", "corpo", "coda"):
         girare(p)
-    tessera(); manca_tessera(); appoggiare(); mirino_anello(); tasto(False); tasto(True)
+    tessera(); manca_tessera(); appoggiare(); mirino_anello(); tasto(False); tasto(True); macchia()
     # il tasto da allargare (i nomi lunghi, «W/A/S/D»): piccolo, per i nove pezzi del gioco (margini di 30 px a 1:1)
     for n in ("tasto", "tasto_tondo"):
         im = Image.open(os.path.join(FUORI, n + ".png"))

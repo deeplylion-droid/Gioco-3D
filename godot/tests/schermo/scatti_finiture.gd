@@ -71,6 +71,21 @@ func _run() -> void:
 	_joy(false)
 	await _frames(60)
 	await _scatta("zaino_tastiera" + suff)
+	var mc: TextureRect = _hud.get(&"_macchia")
+	print("SCATTO: macchia vis=%s rect=%s mod=%s tex=%s px=%s layer=%d" % [mc.is_visible_in_tree(), mc.get_global_rect(), mc.modulate,
+			mc.texture, mc.texture.get_image().get_pixel(64, 64) if mc.texture and mc.texture.get_image() else "-", _hud.layer])
+	if OS.has_environment("PROVA_MACCHIA"):
+		var cr := ColorRect.new()
+		cr.color = Color(0, 0, 0, 0.7)
+		cr.set_anchors_preset(Control.PRESET_FULL_RECT)
+		mc.add_child(cr)
+		await _frames(3)
+		await _scatta("prova_colorrect" + suff)
+		cr.color = Color(1, 0, 0, 1)
+		await _frames(3)
+		await _scatta("prova_rosso" + suff)
+		cr.queue_free()
+		print("SCATTO: viewport hdr2d=%s, figli HUD=%s" % [get_viewport().use_hdr_2d, _hud.get_child(0).get_children().map(func(c): return c.get_class())])
 	# la parete chiara della bacheca (verso +z), coi disegni dei gruppi
 	_p.look_at_point(_p.global_position + Vector3(0, 1.6, 3.0))
 	await _frames(30)
