@@ -13,8 +13,8 @@ Le fa `tools/blender/bambini_animazioni.py <nome> <uscita> --vivo --storia --fog
 | `alza_testa` | 1 s | si raddrizza un po' e alza la testa; la matita si stacca |
 | `si_alza` | 0,6 s | si tira su; finisce nella posa da cui parte `parte` (poi la corsa) |
 | `tiene_foglio` | 8 s, ciclo | in piedi, tiene il foglio basso davanti alle cosce con due mani (la stessa presa di `porge_tiene`) e lo guarda |
-| `porge` | 1,2 s | dal foglio basso (`tiene_foglio`) lo alza e lo allunga fino alla posa davanti al petto, alzando la testa |
-| `porge_tiene` | 4 s, ciclo | lo tiene lì: respiro, un piccolo tremito |
+| `porge` | 1,2 s | dal foglio basso (`tiene_foglio`) lo alza e lo allunga fino alla posa davanti al petto, alzando la testa fino a guardare il giocatore (0 gradi sull'orizzonte; da fermo è a −57) |
+| `porge_tiene` | 4 s, ciclo | lo tiene lì guardando il giocatore (la testa fra −3 e +4 gradi): respiro, un piccolo tremito |
 | `guarda_su` | 6 s, ciclo | in piedi davanti al vetro, la testa in su verso il disegno, il pastello in mano a mezz'aria (agli acquari) |
 
 ## Nel gioco (Bambino, `godot/scripts/creature/bambino.gd`)
@@ -79,6 +79,10 @@ Controlli in Blender (`--controlla`), su ogni fotogramma di `tiene_foglio`, `por
 - la punta della mano più vicina sta dietro il foglio a non più di 5 mm;
 - nessuna punta passa il foglio;
 - cosce, pancia e braccia stanno dietro il foglio.
+
+E la testa (`pendenza_testa()`, l'asse avanti dell'osso Head come lo misura il motore): alla fine di `porge` e in
+`porge_tiene` fra −5 e +8 gradi sull'orizzonte, il cubo ad almeno 1 cm da spalle, schiena e braccia e sopra il bordo
+alto del foglio.
 
 Il foglio basso sta 0,17 m avanti, uguale per i due modelli: il rivelato, col vestito aperto, sporge di più.
 

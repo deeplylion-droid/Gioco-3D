@@ -417,6 +417,9 @@ func _crea() -> void:
 	_scia.mesh = _mesh_scia()
 	var ms := ShaderMaterial.new()
 	ms.shader = SHADER_SCIA
+	# (dopo l'acqua del fiume, che è trasparente e scrive la profondità: se no da più di 3-4 m l'acqua, ordinata dopo,
+	# ci disegna sopra e la scia sparisce; prova di enigmi del 17 dicembre)
+	ms.render_priority = 1
 	_scia.material_override = ms
 	_scia.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	add_child(_scia)
@@ -426,9 +429,15 @@ func _crea() -> void:
 ## centro, lunga 0,45 m (misurata sulla pelle deformata in squalo_fiume.py, fiume_nuota).
 const PINNA_CENTRO := Vector3(0.145, 0.0, 0.035)
 const PINNA_MEZZA := Vector2(0.045, 0.23)
+## La scia (2a prova di enigmi, 17 dicembre: a 6-10 m e al buio la prima non si leggeva): quanto è lunga, quanto si apre
+## di lato in fondo, quanto è larga mezza striscia, quanto è largo il collare (m).
+const SCIA_LUNGA := 5.0
+const SCIA_APERTA := 1.7
+const SCIA_MEZZA_LARGA := 0.32
+const COLLARE_LARGO := 0.28
 
 
-## La scia: una V di due strisce (lunghe 3,5 m, larghe 0,4 m) che si aprono dalla punta della pinna all'indietro
+## La scia: una V di due strisce (lunghe SCIA_LUNGA, larghe due volte SCIA_MEZZA_LARGA) che si aprono dalla punta della pinna all'indietro
 ## (verso -Z), col verso della striscia in UV.x (0 alla pinna, 1 in fondo); più il collare di schiuma intorno alla base
 ## della pinna (COLOR.r = 1, UV.x da dentro a fuori). Lo shader li distingue dal colore dei vertici.
 static func _mesh_scia() -> ArrayMesh:
@@ -440,10 +449,10 @@ static func _mesh_scia() -> ArrayMesh:
 		for i in n:
 			var a := float(i) / n
 			var b := float(i + 1) / n
-			var pa := punta + Vector3(lato * (0.03 + a * 1.3), 0.0, -a * 3.5)
-			var pb := punta + Vector3(lato * (0.03 + b * 1.3), 0.0, -b * 3.5)
-			var wa := Vector3(lato * 0.2, 0.0, 0.05) * (0.5 + 0.5 * minf(a * 6.0, 1.0))
-			var wb := Vector3(lato * 0.2, 0.0, 0.05) * (0.5 + 0.5 * minf(b * 6.0, 1.0))
+			var pa := punta + Vector3(lato * (0.03 + a * SCIA_APERTA), 0.0, -a * SCIA_LUNGA)
+			var pb := punta + Vector3(lato * (0.03 + b * SCIA_APERTA), 0.0, -b * SCIA_LUNGA)
+			var wa := Vector3(lato * SCIA_MEZZA_LARGA, 0.0, 0.08) * (0.4 + 0.6 * minf(a * 5.0, 1.0))
+			var wb := Vector3(lato * SCIA_MEZZA_LARGA, 0.0, 0.08) * (0.4 + 0.6 * minf(b * 5.0, 1.0))
 			var quad := [[pa - wa, Vector2(a, 0.0)], [pa + wa, Vector2(a, 1.0)], [pb + wb, Vector2(b, 1.0)],
 				[pa - wa, Vector2(a, 0.0)], [pb + wb, Vector2(b, 1.0)], [pb - wb, Vector2(b, 0.0)]]
 			for v in quad:
@@ -461,7 +470,7 @@ static func _mesh_scia() -> ArrayMesh:
 			var ang := TAU * u
 			var d := Vector2(sin(ang), cos(ang))
 			var dentro := Vector3(d.x * PINNA_MEZZA.x, 0.0, d.y * PINNA_MEZZA.y) * 0.8
-			var largo := 0.16 + 0.08 * maxf(d.y, 0.0)
+			var largo := COLLARE_LARGO + 0.1 * maxf(d.y, 0.0)
 			var fuori := dentro + Vector3(d.x, 0.0, d.y * 0.6).normalized() * largo
 			anello.append([PINNA_CENTRO + dentro, PINNA_CENTRO + fuori])
 		var quad := [[anello[0][0], Vector2(0.0, u0)], [anello[0][1], Vector2(1.0, u0)], [anello[1][1], Vector2(1.0, u1)],

@@ -288,13 +288,14 @@ STACCO_CORPO = 0.012     # quanto almeno il foglio basso sta davanti a cosce e p
 # calibra_basso() controlla solo che basti)
 
 
-def posa_porge(t, k=1.0, trema=1.0, su=1.0, respiro=3.0):
+def posa_porge(t, k=1.0, trema=1.0, su=1.0, respiro=3.0, alza=0.0):
     """Le braccia avanti che tengono il foglio (k: quanto, da fermo_vivo): davanti al petto con su = 1, basso davanti
-    alle cosce con su = 0 (la stessa presa); con su = 0 la testa guarda il foglio, alzandolo la alza."""
+    alle cosce con su = 0 (la stessa presa); con su = 0 la testa guarda il foglio, alzandolo la alza. alza (gradi): la
+    testa in su verso il giocatore, divisa fra collo (0,4) e testa (0,6)."""
     rot, spost = posa_viva(t, 4.0, 4.0)
     p = posa_curva(t, respiro=respiro, ondeggio=8.0)
     giu = (1.0 - su) * k
-    testa = {'neck': [(X, 4.0 * k + 10.0 * giu)], 'Head': [(X, 6.0 * k + 14.0 * giu), (Y, 4.0 * k * su)]}
+    testa = {'neck': [(X, 4.0 * k + 10.0 * giu - 0.4 * alza)], 'Head': [(X, 6.0 * k + 14.0 * giu - 0.6 * alza), (Y, 4.0 * k * su)]}
     applica(unisci(p, {kk: v for kk, v in rot.items() if not kk.endswith(('Arm',))}, testa))
     metti_anche(spost * 0.4)
     piedi_a_terra()
@@ -432,22 +433,51 @@ def tiene_foglio():
         chiavi(f)
 
 
+def pendenza_testa():
+    """Di quanti gradi l'asse avanti della testa (quello della faccia del cubo, -Y a riposo) sta sopra l'orizzonte: come
+    la misura ambienti-2 nel motore (l'asse avanti dell'osso Head)."""
+    pb = pb_('Head')
+    R = (MW @ pb.matrix).to_3x3().normalized()
+    R0 = (MW @ pb.bone.matrix_local).to_3x3().normalized()
+    av = (R @ R0.inverted()) @ Vector((0, -1, 0))
+    return math.degrees(math.asin(max(-1.0, min(1.0, av.z / av.length))))
+
+
+# quanto alzare la testa nella posa finale perché guardi il giocatore (0 gradi sull'orizzonte; decisione del coordinatore
+# del 17 dicembre: prima alzava la testa verso il foglio, a -33 gradi); lo trova calibra_testa()
+ALZA_TESTA = [0.0]
+TESTA_FINALE = 0.0
+
+
+def calibra_testa():
+    for _ in range(4):
+        azzera_posa()
+        posa_porge(1.2, k=1.0, alza=ALZA_TESTA[0])
+        ALZA_TESTA[0] += TESTA_FINALE - pendenza_testa()
+    azzera_posa()
+    posa_porge(1.2, k=1.0, alza=ALZA_TESTA[0])
+    log(f'testa nella posa finale: alzata di {ALZA_TESTA[0]:.1f} gradi, a {pendenza_testa():+.1f} gradi sull\'orizzonte')
+    azzera_posa()
+
+
 def porge():
-    """Dal foglio basso (tiene_foglio, al suo tempo 0) lo alza e lo allunga fino alla posa davanti al petto."""
+    """Dal foglio basso (tiene_foglio, al suo tempo 0) lo alza e lo allunga fino alla posa davanti al petto; la testa
+    si alza verso il giocatore, un po' dopo le mani (arriva morbida alla fine)."""
+    calibra_testa()
     nuova_azione('porge')
     n = int(round(1.2 * FPS))
     for f in range(n + 1):
         u = f / n
         s = liscio(u, 0.0, 1.0)
         # (il respiro passa da quello di tiene_foglio a quello di porge_tiene)
-        dove = posa_porge(f / FPS, k=1.0, trema=s, su=s, respiro=4.0 + (3.0 - 4.0) * s)
+        dove = posa_porge(f / FPS, k=1.0, trema=s, su=s, respiro=4.0 + (3.0 - 4.0) * s, alza=ALZA_TESTA[0] * liscio(u, 0.25, 1.0))
         metti_foglio(appoggia(dove))
         chiavi(f)
     nuova_azione('porge_tiene')
     n = 4 * FPS
     for f in range(n + 1):
         t = f / FPS + 1.2          # (prosegue da dove finisce porge: il respiro e il tremare continuano)
-        dove = posa_porge(t, k=1.0)
+        dove = posa_porge(t, k=1.0, alza=ALZA_TESTA[0])
         metti_foglio(appoggia(dove))
         chiavi(f)
 
@@ -632,7 +662,52 @@ def controlla():
         if oltre or lontano > 0.005 or vicino < 0.0 or corpo_min <= 0.0:
             log(f'KO {nome}: il foglio non è appoggiato alle dita, o tocca il corpo'); ko += 1
     ko += controlla_sfumatura()
+    ko += controlla_testa()
     log('CONTROLLO STORIA:', 'ok' if ko == 0 else f'{ko} KO')
+    return ko
+
+
+def controlla_testa():
+    """La testa: in tiene_foglio guarda il foglio, alla fine di porge e in porge_tiene sta fra -5 e +8 gradi
+    sull'orizzonte; il cubo non entra in spalle, schiena, braccia né nel bordo alto del foglio (porge e porge_tiene)."""
+    from mathutils.kdtree import KDTree
+    ko = 0
+    gi = {g.index: g.name for g in corpo.vertex_groups}
+    z_testa = (MW @ arm.data.bones['Head'].head_local).z
+    cubo = [v.index for v in corpo.data.vertices
+            if any(gi[g.group] == 'Head' and g.weight > 0.99 for g in v.groups) and (corpo.matrix_world @ v.co).z > z_testa + 0.05]
+    corpo_idx = [v.index for v in corpo.data.vertices
+                 if any(gi[g.group].startswith(('Spine', 'Left', 'Right')) and not gi[g.group].endswith(('UpLeg', 'Leg', 'Foot', 'ToeBase'))
+                        and g.weight > 0.5 for g in v.groups)]
+    for nome in ('tiene_foglio', 'porge', 'porge_tiene'):
+        act = bpy.data.actions[nome]
+        arm.animation_data.action = act
+        f0, f1 = act.frame_range
+        p_min, p_max, d_corpo, d_foglio = 99.0, -99.0, 9.0, 9.0
+        for f in range(int(f0), int(f1) + 1):
+            sc.frame_set(f)
+            p = pendenza_testa()
+            if nome != 'porge' or f == int(f1):
+                p_min, p_max = min(p_min, p), max(p_max, p)
+            if nome == 'tiene_foglio':
+                continue
+            vs = misura_pelle()
+            kd = KDTree(len(corpo_idx))
+            for j, i in enumerate(corpo_idx):
+                kd.insert(vs[i], j)
+            kd.balance()
+            for i in cubo[::3]:
+                d_corpo = min(d_corpo, kd.find(vs[i])[2])
+            c = wa(pb_('foglio').head)
+            alto = c.z + A4[1] / 2
+            for i in cubo:
+                v = vs[i]
+                if abs(v.x - c.x) <= A4[0] / 2 + 0.01 and abs(v.y - c.y) <= 0.02:
+                    d_foglio = min(d_foglio, v.z - alto)
+        log(f'{nome}: la testa a {p_min:+.1f}..{p_max:+.1f} gradi sull\'orizzonte' + ('' if nome == 'tiene_foglio' else
+            f'; il cubo a {d_corpo * 1000:.0f} mm da spalle, schiena e braccia, {d_foglio * 1000:.0f} mm sopra il bordo del foglio'))
+        if nome != 'tiene_foglio' and (p_min < -5.0 or p_max > 8.0 or d_corpo < 0.01 or d_foglio < 0.005):
+            log(f'KO {nome}: la testa non guarda il giocatore, o il cubo tocca il corpo o il foglio'); ko += 1
     return ko
 
 
@@ -735,7 +810,9 @@ def render(cartella):
         cam.rotation_euler = (Vector(verso) - Vector(da)).to_track_quat('-Z', 'Y').to_euler()
 
     viste = {'lato': ((1.6, -0.5, 0.6), (0.03, -0.12, 0.35)), 'davanti': ((0.5, -1.7, 0.9), (0.03, -0.1, 0.4)),
-             'alto': ((0.5, -0.9, 1.4), (0.03, -0.25, 0.1)), 'fronte': ((0.035, -1.4, 0.7), (0.035, 0.0, 0.6))}
+             'alto': ((0.5, -0.9, 1.4), (0.03, -0.25, 0.1)), 'fronte': ((0.035, -1.4, 0.7), (0.035, 0.0, 0.6)),
+             # dagli occhi del giocatore fermo nel finale: 2,34 m davanti, occhi a 1,6 m, 75 gradi di campo in verticale
+             'giocatore': ((0.035, -2.34, 1.6), (0.035, -0.1, 0.8))}
     scatti = SCATTI
     for nome, f in scatti:
         arm.animation_data.action = bpy.data.actions[nome]
@@ -752,6 +829,14 @@ def render(cartella):
             if (porta and vn == 'alto') or (os.environ.get('VISTE') and vn not in os.environ['VISTE'].split(',')):
                 continue
             guarda(da, verso)
+            if vn == 'giocatore':
+                cam_d.sensor_fit = 'VERTICAL'
+                cam_d.angle_y = math.radians(75.0)
+                sc.render.resolution_x, sc.render.resolution_y = 1280, 720
+            else:
+                cam_d.sensor_fit = 'AUTO'
+                cam_d.lens = 50
+                sc.render.resolution_x, sc.render.resolution_y = 640, 640
             sc.render.filepath = os.path.join(cartella, f'{nome}_{f:02d}_{vn}.png')
             bpy.ops.render.render(write_still=True)
             log('render', sc.render.filepath)

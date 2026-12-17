@@ -4,13 +4,14 @@ shader_type spatial;
 //   UV.y di traverso. Una schiuma continua, più fitta vicino alla pinna, con la grana che scorre all'indietro;
 // - il collare di schiuma intorno alla base della pinna (COLOR.r = 1): UV.x da dentro (0, contro la pinna) a fuori
 //   (1), UV.y il giro intorno. Così la pinna scura si legge come una sagoma dentro la V chiara.
-// Prende la luce della zona come l'acqua, più un filo di emissione (come i disegni del bambino) perché si veda anche
-// nel tratto più buio; la pinna resta com'è.
-render_mode blend_mix, depth_draw_never, cull_disabled, shadows_disabled, specular_disabled;
+// La schiuma ha luce propria, uguale in tutti i tratti (decisione del coordinatore del 17 dicembre, dopo la prova di
+// enigmi: con la luce della zona e un filo di emissione nel tratto buio non si vedeva). Le luci del fiume non cambiano e
+// la pinna resta scura: si staglia sul collare chiaro.
+render_mode unshaded, blend_mix, depth_draw_never, cull_disabled, shadows_disabled;
 
 uniform float forza : hint_range(0.0, 2.0) = 1.0;
 uniform vec3 colore : source_color = vec3(0.80, 0.86, 0.84);
-uniform float emissione : hint_range(0.0, 1.0) = 0.12;
+uniform float luce : hint_range(0.0, 2.0) = 0.35;  // quanto è chiara la schiuma (1: il colore pieno); 0,35: a 6 m sullo schermo 110-125 su 255
 uniform float collare : hint_range(0.0, 1.0) = 1.0;  // 0 quando attacca: la pinna non c'è più
 
 float rumore(vec2 p) {
@@ -29,16 +30,14 @@ void fragment() {
 	if (COLOR.r > 0.5) {
 		// il collare: pieno contro la pinna, sfuma verso fuori; la grana gira piano
 		float n = rumore(vec2(UV.y * 24.0 - TIME * 1.5, UV.x * 3.0 + TIME * 0.7));
-		a = (1.0 - smoothstep(0.15, 1.0, UV.x)) * (0.75 + 0.25 * n) * 0.85 * collare;
+		a = (1.0 - smoothstep(0.2, 1.0, UV.x)) * (0.8 + 0.2 * n) * collare;
 	} else {
 		float lato = smoothstep(0.0, 0.55, 1.0 - abs(UV.y * 2.0 - 1.0));
-		float lungo = pow(1.0 - UV.x, 1.3) * smoothstep(0.0, 0.04, UV.x);
+		float lungo = pow(1.0 - UV.x, 0.9) * smoothstep(0.0, 0.03, UV.x);
 		float n = rumore(vec2(UV.x * 18.0 - TIME * 2.2, UV.y * 4.0)) * 0.6 + rumore(vec2(UV.x * 40.0 - TIME * 3.1, UV.y * 9.0)) * 0.4;
 		// una base continua, e la grana sopra
-		a = (0.55 + 0.45 * smoothstep(0.25, 0.75, n)) * lato * lungo * 0.8;
+		a = (0.6 + 0.4 * smoothstep(0.25, 0.75, n)) * lato * lungo;
 	}
-	ALBEDO = colore;
-	ROUGHNESS = 1.0;
-	EMISSION = colore * emissione;
+	ALBEDO = colore * luce;
 	ALPHA = clamp(a * forza, 0.0, 1.0);
 }
