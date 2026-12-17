@@ -350,3 +350,8 @@ Alla ripartenza, nell'ordine:
 - lavoro/finiture-joypad d62147b7, run 50155113701, passo 105 «Test dell'album delle Polaroid»: 27 ok / 2 falliti («Start del joypad non chiude la foto (la pausa non ha il joypad)» e di conseguenza «il bottone A del joypad chiude la foto»). Il test segnava il comportamento vecchio (la pausa non aveva il joypad); ora Start è la pausa anche sul joypad e chiude il visore come Esc. In locale col test corretto 30/0.
 - DECISIONE MIA (delega build 3, da scrivere nel GDD): Start sul joypad vale sempre come Esc (chiude la foto, si resta nell'album in pausa); B (indietro) chiude la foto e dall'album torna al menu di pausa. Chiesto ad ambienti-2 di verificarlo/aggiungerlo col controllo nel test, rifare in locale tutti i test coi bottoni del joypad e fare un push solo.
 - Non riguarda la 0.5.0 (il joypad è della build 3).
+
+### 17 dic 21:45 UTC — forme: CI rossa solo per il rosso noto della base; lancia: fascia corretta
+- enigmi: lavoro/finiture-forme 70ff2f74, run 50144841961: cade solo il passo 111 test_oblo_leggeri (ObloPersonale, 28 ok / 2 falliti: lo stesso della prima candidata 6a0815d4, base del ramo). Verdi 112 passi, tra cui il 95 «Test delle forme sui colori» e il 105 «Controllo di posizionamento» (stato forme_accese). 41 passi saltati dopo il 111. Dato lo SHA della finale b69b925a: unisce, prove in locale, un push con la CI.
+- mascotte (21:45): la fascia della lancia era un disco (anche il vecchio anello rosso); ora senza tappi e cull disabilitato; scatti di verifica in coda (quarto, vuoto, vuoto con la fascia nascosta); poi un push solo.
+- Nota: lavoro/finiture-schermo (CI 50147201038) parte anch'esso da 6a0815d4: se cade al passo dell'oblò è lo stesso rosso della base, da riunire sulla finale.
