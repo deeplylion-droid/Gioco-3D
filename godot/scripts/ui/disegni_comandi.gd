@@ -1,0 +1,43 @@
+class_name DisegniComandi
+## Le scritte di interazione diventano disegnini a pastello (build 3 «Le finiture», voce 16): per ogni oggetto che si
+## può usare, il disegno del gesto; accanto, il tasto piccolo del dispositivo in uso (Hud). Senza parole.
+## Il disegno si sceglie dal testo di prompt dell'oggetto (quello scritto nello script o nella scena, non tradotto), più
+## i casi che cambiano con lo stato (la keycard che manca) o con la rotella (testa, corpo, coda dell'agnello, per il
+## codice della cassaforte). tests/test_disegni_comandi.gd controlla che ogni testo del gioco abbia il suo disegno.
+## Le immagini: assets_src/schermo/disegna_icone.py → assets/ui/icone/.
+
+const CARTELLA := "res://assets/ui/icone/"
+## testo di prompt -> disegno
+const GRUPPI := {
+	"Raccogli": "prendere",
+	"Prendi lo zaino-pompa": "prendere",
+	"Apri": "aprire",
+	"Chiudi": "chiudere",
+	"Sali": "salire",
+	"Passa la keycard": "tessera",
+	"Appoggia la radiografia": "appoggiare",
+}
+## Le rotelle della cassaforte (CassaforteRotelle), nell'ordine: la parte dell'agnello che segnano.
+const ROTELLE := ["girare_testa", "girare_corpo", "girare_coda"]
+
+
+## Il nome del disegno per [param target] usato da [param by], o "" se adesso non c'è niente da fare.
+static func disegno(target: Node, by: Node) -> String:
+	if target == null or not target.has_method(&"get_prompt"):
+		return ""
+	var testo: String = target.get_prompt(by)
+	if testo == "":
+		return ""
+	if target is CassaforteRotelle or (target.get_parent() is CassaforteRotelle):
+		var i := String(target.name).trim_prefix("Rotella").to_int() - 1
+		return ROTELLE[i] if i >= 0 and i < ROTELLE.size() else "girare_corpo"
+	var chiave := String(target.get(&"prompt"))
+	if target is LettoreTessera and testo != chiave:
+		return "manca_tessera"
+	return String(GRUPPI.get(chiave, ""))
+
+
+## La texture di [param nome] (assets/ui/icone/<nome>.png), o null.
+static func texture(nome: String) -> Texture2D:
+	var p := CARTELLA + nome + ".png"
+	return load(p) as Texture2D if nome != "" and ResourceLoader.exists(p) else null

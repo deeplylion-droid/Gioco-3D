@@ -1,7 +1,9 @@
 class_name Hud
 extends CanvasLayer
-## Interfaccia minima del graybox: mirino, testo di interazione ("[E] Raccogli ..."),
-## messaggi brevi (oggetti, collezionabili) e l'indicatore del serbatoio dello zaino.
+## Interfaccia minima del graybox: mirino, il disegno di interazione col tasto (build 3 «Le finiture»: le scritte come
+## «[E] Raccogli ...» diventano disegnini a pastello, DisegniComandi), messaggi brevi (oggetti, collezionabili) e
+## l'indicatore del serbatoio dello zaino.
+## Il mirino è un puntino; su una cosa che si può usare diventa un anello a pastello.
 ## Lo stile dell'interfaccia e dell'indicatore è ancora da decidere: qui è tutto provvisorio.
 
 ## Il giocatore da ascoltare (di solito il genitore).
@@ -10,6 +12,16 @@ extends CanvasLayer
 @export var message_time := 2.5
 
 var _prompt: Label
+## Il disegno del gesto e il tasto accanto (la lettera nel tasto disegnato).
+var _gesto: TextureRect
+var _tasto: TextureRect
+var _tasto_lettera: Label
+var _comando: Control
+var _puntino: ColorRect
+var _anello: TextureRect
+## Il disegno mostrato adesso ("" se niente), per i test.
+var disegno_mostrato := ""
+var _bersaglio: Interactable
 var _message: Label
 var _hint: Label
 var _banner: Label
@@ -75,16 +87,40 @@ func _process(delta: float) -> void:
 	if _banner_left > 0.0:
 		_banner_left -= delta
 		_banner.modulate.a = clampf(_banner_left / 1.5, 0.0, 1.0)
+	# (il dispositivo può cambiare mentre si guarda la stessa cosa, e lo stato del bersaglio anche: la keycard presa)
+	if _comando and (_comando.visible or _anello.visible or is_instance_valid(_bersaglio)):
+		_aggiorna_comando()
 	if player and player.water_pack:
 		var pack := player.water_pack
 		_tank_bar.visible = pack.equipped and pack.tank_enabled and pack.tank_indicator == WaterPack.TankIndicator.HUD_BAR
 
 
 func _on_target_changed(target: Interactable) -> void:
-	if target == null:
-		_prompt.text = ""
-		return
-	_prompt.text = "[%s]  %s" % [_key_name("interact"), Lingua.t(target.get_prompt(player))]
+	_bersaglio = target
+	_prompt.text = ""
+	_aggiorna_comando()
+
+
+## Il disegno e il tasto del bersaglio di adesso; il mirino si allarga solo se c'è qualcosa da fare.
+func _aggiorna_comando() -> void:
+	var nome := DisegniComandi.disegno(_bersaglio, player) if is_instance_valid(_bersaglio) else ""
+	disegno_mostrato = nome
+	var tex := DisegniComandi.texture(nome)
+	_comando.visible = tex != null
+	_anello.visible = nome != ""
+	_puntino.visible = nome == ""
+	if tex:
+		_gesto.texture = tex
+		var joy := TastiProvvisorio.usa_joypad()
+		_tasto.texture = DisegniComandi.texture("tasto_tondo" if joy else "tasto")
+		var lettera := TastiProvvisorio.etichetta(&"interact")
+		_tasto_lettera.text = lettera
+		_tasto_lettera.add_theme_font_size_override("font_size", 22 if lettera.length() <= 2 else 13)
+
+
+## La lettera nel tasto disegnato (per i test).
+func tasto_mostrato() -> String:
+	return _tasto_lettera.text if _comando.visible else ""
 
 
 func _on_item_added(_id: StringName, item_name: String, total: int) -> void:
@@ -118,14 +154,68 @@ func _build() -> void:
 	root.set_anchors_preset(Control.PRESET_FULL_RECT)
 	root.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(root)
-	var dot := ColorRect.new()
-	dot.color = Color(1, 1, 1, 0.75)
-	dot.size = Vector2(4, 4)
-	dot.set_anchors_preset(Control.PRESET_CENTER)
-	dot.position = Vector2(-2, -2)
-	dot.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	root.add_child(dot)
+	# il mirino: un puntino con un filo scuro intorno (si vede sul chiaro e sul buio); sulle cose da usare, l'anello
+	var ombra := ColorRect.new()
+	ombra.color = Color(0, 0, 0, 0.6)
+	ombra.size = Vector2(6, 6)
+	ombra.position = Vector2(-1, -1)
+	ombra.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_puntino = ColorRect.new()
+	_puntino.color = Color(1, 1, 1, 0.85)
+	_puntino.size = Vector2(4, 4)
+	_puntino.set_anchors_preset(Control.PRESET_CENTER)
+	_puntino.position = Vector2(-2, -2)
+	_puntino.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_puntino.add_child(ombra)
+	ombra.show_behind_parent = true
+	root.add_child(_puntino)
+	_anello = TextureRect.new()
+	_anello.texture = DisegniComandi.texture("mirino_anello")
+	_anello.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	_anello.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	_anello.set_anchors_preset(Control.PRESET_CENTER)
+	_anello.size = Vector2(40, 40)
+	_anello.position = Vector2(-20, -20)
+	_anello.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_anello.visible = false
+	root.add_child(_anello)
 	_prompt = _label(root, 0.56, 20)
+	# il disegno del gesto col tasto accanto, sotto il mirino
+	_comando = HBoxContainer.new()
+	_comando.anchor_left = 0.5
+	_comando.anchor_right = 0.5
+	_comando.anchor_top = 0.61
+	_comando.anchor_bottom = 0.61
+	_comando.offset_left = -80
+	_comando.offset_right = 80
+	_comando.offset_top = -42
+	_comando.offset_bottom = 42
+	_comando.alignment = BoxContainer.ALIGNMENT_CENTER
+	_comando.add_theme_constant_override("separation", 0)
+	_comando.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_comando.visible = false
+	root.add_child(_comando)
+	_gesto = TextureRect.new()
+	_gesto.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	_gesto.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	_gesto.custom_minimum_size = Vector2(84, 84)
+	_gesto.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_comando.add_child(_gesto)
+	_tasto = TextureRect.new()
+	_tasto.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	_tasto.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	_tasto.custom_minimum_size = Vector2(42, 42)
+	_tasto.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	_tasto.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_comando.add_child(_tasto)
+	_tasto_lettera = Label.new()
+	_tasto_lettera.set_anchors_preset(Control.PRESET_FULL_RECT)
+	_tasto_lettera.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_tasto_lettera.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	_tasto_lettera.add_theme_constant_override("outline_size", 6)
+	_tasto_lettera.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.9))
+	_tasto_lettera.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_tasto.add_child(_tasto_lettera)
 	_message = _label(root, 0.82, 22)
 	_message.modulate.a = 0.0
 	# la scritta grande (la fine del capitolo 1) su un livello suo, sopra il nero delle fini (l'inseguimento lo mette al
