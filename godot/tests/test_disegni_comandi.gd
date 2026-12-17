@@ -110,6 +110,12 @@ func _run() -> void:
 	var frase_tast := Hud._tasto_in_frase(&"suck")
 	check(frase_tast == "il tasto destro" and frase_joy == "LT", "«aspira con …»: %s / %s" % [frase_tast, frase_joy])
 	Tasti.nota(_tasto_tastiera())
+	var lett := LettoreTessera.new()
+	add_child(lett)
+	hud.call(&"_on_target_changed", lett)
+	check(hud.disegno_mostrato == "manca_tessera" and hud.tasto_mostrato() == "" and not (hud.get(&"_tasto") as Control).visible,
+			"keycard che manca: il disegno senza tasto")
+	lett.queue_free()
 	var vuota := Interactable.new()
 	vuota.prompt = ""
 	add_child(vuota)
@@ -119,6 +125,40 @@ func _run() -> void:
 	check(puntino.visible and not anello.visible, "via dal bersaglio: puntino")
 	cosa.queue_free()
 	vuota.queue_free()
+
+	print("4. I cartelli d'aiuto a disegni")
+	Tasti.nota(_tasto_tastiera())
+	hud.mostra_cartello(Hud.CARTELLO_COMANDI, 5.0)
+	await get_tree().process_frame
+	var c := hud.cartello()
+	check(c != null, "il cartello dei comandi si vede")
+	var fila := c.get_node(^"Fila")
+	check(fila.get_child_count() == 6, "sei disegni (cammina, corri, abbassati, salta, usa, pausa)", fila.get_child_count())
+	for cella in fila.get_children():
+		var img := cella.get_child(0) as TextureRect
+		check(img.texture != null, "%s: il pittogramma c'è" % cella.name)
+	var cammina := _scritta(fila.get_node(^"cammina"))
+	var usa_t := _scritta(fila.get_node(^"usa"))
+	check(cammina.count("/") == 3 and usa_t == Tasti.etichetta(&"interact"), "con la tastiera: %s, %s" % [cammina, usa_t])
+	Tasti.nota(_joy())
+	await get_tree().process_frame
+	await get_tree().process_frame
+	fila = hud.cartello().get_node(^"Fila")
+	var usa_j := _scritta(fila.get_node(^"usa"))
+	check(usa_j == Tasti.etichetta(&"interact") and usa_j != usa_t, "col joypad il cartello cambia tasto: %s" % usa_j)
+	Tasti.nota(_tasto_tastiera())
+	hud.mostra_cartello(Hud.CARTELLO_ZAINO, 5.0)
+	await get_tree().process_frame
+	fila = hud.cartello().get_node(^"Fila")
+	check(fila.get_child_count() == 2 and _scritta(fila.get_node(^"aspira")) == "" and _scritta(fila.get_node(^"spruzza")) == "",
+			"zaino con la tastiera: aspira e spruzza col disegno del mouse, senza scritte")
+	Tasti.nota(_joy())
+	hud.mostra_cartello(Hud.CARTELLO_ZAINO, 5.0)
+	await get_tree().process_frame
+	fila = hud.cartello().get_node(^"Fila")
+	check(_scritta(fila.get_node(^"aspira")) == Tasti.etichetta(&"suck") and _scritta(fila.get_node(^"aspira")) != "",
+			"zaino col joypad: %s / %s" % [_scritta(fila.get_node(^"aspira")), _scritta(fila.get_node(^"spruzza"))])
+	Tasti.nota(_tasto_tastiera())
 	hud.queue_free()
 
 	print("RISULTATO: %d controlli ok, %d falliti" % [_passed, _failed])
@@ -152,3 +192,10 @@ func _joy() -> InputEvent:
 	b.button_index = JOY_BUTTON_X
 	b.pressed = true
 	return b
+
+
+## La scritta nel tasto di una cella del cartello ("" se c'è il disegno del mouse).
+func _scritta(cella: Node) -> String:
+	for n in cella.find_children("*", "Label", true, false):
+		return (n as Label).text
+	return ""

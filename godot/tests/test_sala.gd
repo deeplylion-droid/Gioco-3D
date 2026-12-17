@@ -595,8 +595,8 @@ func _svuota_piscina(vasca: WaterTank, dove: Vector3, acqua: Vector3, fuori: Vec
 	return [pieni, fotogrammi / 60.0]
 
 
-## La riga dei comandi ("WASD muoviti · ...") è sullo schermo.
+## Il cartello dei comandi (a disegni, build 3: era la riga "WASD muoviti · ...") è sullo schermo.
 func _riga_comandi() -> bool:
-	var hud := p.get_node_or_null(^"HUD")
-	var l: Label = hud.get(&"_hint") if hud else null
-	return l != null and l.visible and l.modulate.a > 0.01 and l.text.contains("WASD")
+	var hud := p.get_node_or_null(^"HUD") as Hud
+	var c := hud.cartello() if hud else null
+	return c != null and c.modulate.a > 0.01 and c.get_node_or_null(^"Fila/cammina") != null

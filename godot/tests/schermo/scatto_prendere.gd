@@ -50,6 +50,17 @@ func _run() -> void:
 	print("SCATTO: disegno %s, tasto %s" % [hud.get(&"disegno_mostrato"), hud.call(&"tasto_mostrato")])
 	await RenderingServer.frame_post_draw
 	get_viewport().get_texture().get_image().save_png(cartella + "/prendere_chiaro.png")
+	# la parete chiara: lo stesso disegno (il bersaglio resta lo zaino) guardando nelle quattro direzioni
+	for i in 4:
+		var dir: Vector3 = [Vector3(1, 0, 0), Vector3(-1, 0, 0), Vector3(0, 0, 1), Vector3(0, 0, -1)][i]
+		p.look_at_point(p.global_position + Vector3(0, 1.6, 0) + dir * 3.0)
+		await _frames(30)
+		hud.call(&"_on_target_changed", zaino)
+		await _frames(5)
+		await RenderingServer.frame_post_draw
+		get_viewport().get_texture().get_image().save_png(cartella + "/parete_%d.png" % i)
+	p.look_at_point(dove)
+	await _frames(30)
 	GameState.imposta_luci(GameState.Luci.BLACKOUT)
 	await _frames(90)
 	print("SCATTO: al buio disegno %s" % hud.get(&"disegno_mostrato"))

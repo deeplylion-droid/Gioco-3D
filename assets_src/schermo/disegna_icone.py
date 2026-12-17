@@ -60,7 +60,7 @@ class Foglio:
         """Una linea a pastello per i punti (in 0..1), con un bordo scuro sotto."""
         pts = [(p[0] * LATO, p[1] * LATO) for p in punti]
         # (prima il bordo scuro, più largo, poi la cera)
-        strati = ([(BORDO, spessore + 16, 1.0, 1)] if bordo else []) + [(colore, spessore, 0.95, passate)]
+        strati = ([(BORDO, spessore + 24, 1.0, 1)] if bordo else []) + [(colore, spessore, 0.95, passate)]
         for col, sp, forza, n in strati:
             for k in range(n):
                 off = (self.rng.uniform(-3, 3), self.rng.uniform(-3, 3)) if k else (0, 0)
@@ -109,17 +109,21 @@ def punta(f, a, b, colore, lunga=0.09):
 
 
 def mano(f, cx, cy, s=1.0, colore=ARANCIO):
-    """Una mano aperta vista da davanti che scende a prendere: il palmo pieno, quattro dita in giù un po' piegate
-    e il pollice di lato."""
-    palmo = [(cx - 0.13 * s, cy - 0.12 * s), (cx + 0.13 * s, cy - 0.12 * s), (cx + 0.14 * s, cy + 0.06 * s),
-             (cx - 0.14 * s, cy + 0.06 * s)]
-    f.tratto(palmo + [palmo[0]], colore)
-    f.pieno(palmo, colore)
-    for dx in (-0.10, -0.035, 0.035, 0.10):
+    """Una mano aperta che scende a prendere, vista dal dorso: il palmo tondo, quattro dita corte in giù e il pollice
+    di lato (correzione del coordinatore: a 70 px il palmo quadrato con quattro righe sembrava un pettine)."""
+    # il palmo: un quadrato con gli angoli tondi, più largo in basso dove nascono le dita
+    w, h, r = 0.13 * s, 0.11 * s, 0.05 * s
+    palmo = (arco(cx + w - r, cy - h + r, r, 270, 360, 6) + arco(cx + w - r + 0.01 * s, cy + h - r, r, 0, 90, 6)
+             + arco(cx - w + r - 0.01 * s, cy + h - r, r, 90, 180, 6) + arco(cx - w + r, cy - h + r, r, 180, 270, 6))
+    palmo.append(palmo[0])
+    # (prima le dita e il pollice, poi il palmo sopra: quattro dita separate, la media più lunga, e il pollice di lato)
+    for dx, lung in ((-0.10, 0.11), (-0.034, 0.15), (0.034, 0.14), (0.10, 0.10)):
         x = cx + dx * s
-        f.tratto([(x, cy + 0.07 * s), (x + 0.004 * s, cy + 0.17 * s), (x - 0.018 * s * (1 if dx > 0 else -1), cy + 0.24 * s)],
-                 colore, spessore=20)
-    f.tratto([(cx - 0.14 * s, cy - 0.02 * s), (cx - 0.24 * s, cy + 0.08 * s), (cx - 0.22 * s, cy + 0.16 * s)], colore, spessore=20)
+        f.tratto([(x, cy + 0.06 * s), (x + dx * 0.15 * s, cy + (0.08 + lung) * s)], colore, spessore=28)
+    f.tratto([(cx - 0.11 * s, cy - 0.01 * s), (cx - 0.21 * s, cy + 0.05 * s), (cx - 0.24 * s, cy + 0.12 * s)], colore, spessore=28)
+    f.tratto(palmo, colore, spessore=26)
+    f.pieno(palmo, colore)
+    f.pieno(palmo, colore)
 
 
 def prendere():
@@ -127,20 +131,24 @@ def prendere():
     # la mano che scende sulla scatolina turchese, e una freccia corta in giù
     f.tratto([(0.36, 0.70), (0.64, 0.70), (0.64, 0.90), (0.36, 0.90), (0.36, 0.70)], TURCHESE)
     f.pieno([(0.38, 0.72), (0.62, 0.72), (0.62, 0.88), (0.38, 0.88)], TURCHESE)
-    mano(f, 0.50, 0.36, 1.2)
+    mano(f, 0.53, 0.27, 1.25)
     f.salva("prendere")
 
 
 def anta(f, aperta, verso):
-    # la porta nello stipite, mezza aperta, e la freccia curva
-    f.tratto([(0.28, 0.88), (0.28, 0.14), (0.72, 0.14), (0.72, 0.88)], BLU)
-    f.tratto([(0.30, 0.86), (0.30, 0.16), (0.52 if aperta else 0.70, 0.22), (0.52 if aperta else 0.70, 0.82), (0.30, 0.86)], ARANCIO)
-    f.tratto([(0.44 if aperta else 0.62, 0.50), (0.48 if aperta else 0.66, 0.50)], BORDO, spessore=10, bordo=False)
-    a = arco(0.30, 0.50, 0.44, -25, 25, 12)
+    """La porta nello stipite e una freccia curva grande. Aprire: l'anta spalancata, la freccia che va verso chi
+    guarda; chiudere: l'anta quasi accostata, la freccia che torna (correzione del coordinatore: si devono distinguere)."""
+    f.tratto([(0.24, 0.90), (0.24, 0.12), (0.70, 0.12), (0.70, 0.90)], BLU)
+    bordo_anta = 0.44 if aperta else 0.62
+    f.tratto([(0.26, 0.88), (0.26, 0.14), (bordo_anta, 0.24), (bordo_anta, 0.80), (0.26, 0.88)], ARANCIO)
+    f.pieno([(0.27, 0.86), (0.27, 0.16), (bordo_anta - 0.01, 0.25), (bordo_anta - 0.01, 0.79)], ARANCIO)
+    f.tratto([(bordo_anta - 0.06, 0.50), (bordo_anta - 0.02, 0.50)], BORDO, spessore=12, bordo=False)
+    # la freccia curva sotto la maniglia: in fuori per aprire, verso lo stipite per chiudere
+    a = arco(0.70, 0.52, 0.20, 160, 20, 16)
     if verso < 0:
         a = a[::-1]
-    f.tratto(a, ROSA, spessore=16)
-    punta(f, a[-3], a[-1], ROSA, 0.08)
+    f.tratto(a, ROSA, spessore=26)
+    punta(f, a[-2], a[-1], ROSA, 0.14)
 
 
 def aprire():
@@ -151,7 +159,7 @@ def aprire():
 
 def chiudere():
     f = Foglio(3)
-    anta(f, True, -1)
+    anta(f, False, -1)
     f.salva("chiudere")
 
 
@@ -244,6 +252,11 @@ def tutte():
     for p in ("testa", "corpo", "coda"):
         girare(p)
     tessera(); manca_tessera(); appoggiare(); mirino_anello(); tasto(False); tasto(True)
+    # il tasto da allargare (i nomi lunghi, «W/A/S/D»): piccolo, per i nove pezzi del gioco (margini di 30 px a 1:1)
+    for n in ("tasto", "tasto_tondo"):
+        im = Image.open(os.path.join(FUORI, n + ".png"))
+        im.crop(im.getchannel("A").point(lambda a: 255 if a > 20 else 0).getbbox()).resize((96, 96), Image.LANCZOS).save(
+            os.path.join(FUORI, n + "_piccolo.png"))
 
 
 if __name__ == "__main__":
