@@ -395,6 +395,10 @@ func _prepara(stato: String) -> void:
 				await get_tree().physics_frame
 			return
 		"finale_fermi", "finale_porge":
+			# (qui il giocatore non c'è: GameState.player può essere ancora quello liberato con la zona di prima, e i
+			# bambini lo leggono a ogni fotogramma; nel gioco respawn lo azzera prima di liberare la sala)
+			if not is_instance_valid(GameState.player):
+				GameState.player = null
 			var tunnel := _radice as SalaSottomarino
 			if tunnel == null:
 				tunnel = _radice.find_child("SalaSottomarino", true, false) as SalaSottomarino
