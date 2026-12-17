@@ -192,6 +192,177 @@ for k in range(6):
     lung = 0.72 if k != 3 else 0.45
     S('dettagli', box(f'grata_lamella{k}', None, (0.035, lung, 0.012), M['ruggine'] if k % 3 == 0 else M['ferro'], uv=1.0,
                       matrice=gm @ Matrix.Translation((0, -0.36 + lung / 2 + (0.0 if k != 3 else 0.25), z)) @ piega @ Matrix.Rotation(math.radians(30), 4, 'Y')))
+# catena e lucchetto delle grate (collaudo della 0.5.0: prima erano anelli appoggiati e una scatola gialla sospesa):
+# una catena chiusa che abbraccia due sbarre vicine sopra il traverso di mezzo e un lucchetto vero, corpo e arco.
+# Gli anelli si incatenano (uno steso, uno in piedi, a passo 2·(R−r): ognuno tocca i due vicini), quelli in piedi
+# appoggiano sul traverso, i due stesi in fondo al giro toccano le sbarre; i due capi della catena sono stesi e l'arco
+# del lucchetto passa dentro tutti e due, toccandone il bordo; il corpo pende sotto l'arco e appoggia di schiena al
+# traverso. Il raggio degli anelli si sceglie per ogni grata (dalla distanza fra le sbarre) perché i conti tornino.
+def _sdf_scatola(p, centro, u, n, mezzi):
+    d = p - centro
+    q = Vector((abs(d.dot(u)) - mezzi.x, abs(d.dot(n)) - mezzi.y, abs(d.z) - mezzi.z))
+    fuori = Vector((max(q.x, 0), max(q.y, 0), max(q.z, 0))).length
+    return fuori + min(max(q.x, max(q.y, q.z)), 0.0)
+
+
+def _controlla_contatti(nome, tubi, scatole):
+    """Per ogni pezzo: la distanza minima dagli altri (negativa: dentro). Tocca se fra -1 e +1 mm."""
+    pezzi = [(t[0], 'tubo', t) for t in tubi] + [(sc[0], 'scatola', sc) for sc in scatole]
+    def dist(a, b):
+        if a[1] == 'tubo' and b[1] == 'tubo':
+            return min((p - q).length for p in a[2][1] for q in b[2][1]) - a[2][2] - b[2][2]
+        if a[1] == 'scatola' and b[1] == 'scatola':
+            return 9.0
+        t, sc = (a, b) if a[1] == 'tubo' else (b, a)
+        return min(_sdf_scatola(p, sc[2][1], sc[2][2], sc[2][3], sc[2][4]) for p in t[2][1]) - t[2][2]
+    for a in pezzi:
+        if a[0] in ('sbarra', 'traverso'):
+            continue
+        # (le giunture del lucchetto: le gambe entrano nell'arco e nel corpo)
+        giunti = {('gamba0', 'arco'), ('gamba1', 'arco'), ('gamba0', 'corpo'), ('gamba1', 'corpo')}
+        ds = sorted(((dist(a, b), b[0]) for b in pezzi if b is not a and (a[0], b[0]) not in giunti and (b[0], a[0]) not in giunti),
+                    key=lambda x: x[0])
+        tocca = [f'{b} {v * 1000:.1f}' for v, b in ds if v < 0.001]
+        print(f'CATENA {nome} {a[0]}: tocca (mm) {", ".join(tocca) or "NIENTE"}; il più vicino {ds[0][1]} a {ds[0][0] * 1000:.1f} mm')
+
+
+def catena_lucchetto(nome, b1, b2, z_traverso, fuori, r_sbarra=0.012, r_filo=0.003, mezzo_traverso=0.025):
+    b1, b2 = Vector((b1[0], b1[1], 0.0)), Vector((b2[0], b2[1], 0.0))
+    u = (b2 - b1).normalized()
+    n = Vector((fuori[0], fuori[1], 0.0)).normalized()
+    s = (b2 - b1).length
+    r = r_filo
+    # J e k: il raggio degli anelli fra 1 e 1,6 cm e i due capi a 3,5-6,5 cm (l'arco del lucchetto ci sta)
+    scelta = None
+    for J_ in range(4, 12):
+        R_ = (2 * s + 2 * math.pi * (r_sbarra + r) + 8 * J_ * r) / (8 * J_ - 2 * math.pi)
+        # (R almeno 2·r + 3 mm: nel buco del capo ci stanno l'anello vicino e la gamba del lucchetto; e gli anelli
+        # uguali a due passi non si toccano)
+        if not (max(0.009, 2 * r + 0.003 + 0.0005, 3.2 * r) <= R_ <= 0.0125):
+            continue
+        d_ = 2 * (R_ - r)
+        rho_ = r_sbarra + R_ + r
+        for k_ in range(0, 12):
+            g_ = s + math.pi * rho_ - 4 * k_ * d_
+            if 0.035 <= g_ <= 0.075 and (scelta is None or abs(g_ - 0.045) < abs(scelta[3] - 0.045)):
+                scelta = (J_, k_, R_, g_)
+    J, k, R, g = scelta
+    d = 2 * (R - r)
+    rho = r_sbarra + R + r
+    P = 2 * s + 2 * math.pi * rho
+    n_anelli = 2 * J + 4 * k + 1
+    zp = z_traverso + mezzo_traverso + R + r          # gli anelli in piedi toccano il traverso
+    mid = (b1 + b2) / 2
+
+    def punto(t):
+        """Punto e tangente del giro (stadio attorno alle due sbarre), da metà del lato fuori verso b2."""
+        t = t % P
+        segs = [s / 2, math.pi * rho, s, math.pi * rho, s / 2]
+        if t < segs[0]:
+            return mid + n * rho + u * t, u
+        t -= segs[0]
+        if t < segs[1]:
+            a = t / rho
+            c = b2 + n * (rho * math.cos(a)) + u * (rho * math.sin(a))
+            tg = -n * math.sin(a) + u * math.cos(a)
+            return c, tg
+        t -= segs[1]
+        if t < segs[2]:
+            return b2 - n * rho - u * t, -u
+        t -= segs[2]
+        if t < segs[3]:
+            a = t / rho
+            c = b1 - n * (rho * math.cos(a)) - u * (rho * math.sin(a))
+            return c, n * math.sin(a) - u * math.cos(a)
+        t -= segs[3]
+        return mid + n * rho - u * (s / 2) + u * t, u
+
+    # i pezzi per il controllo dei contatti (CONTROLLA_CATENE=1): tubi (linea centrale campionata e raggio) e scatole
+    tubi, scatole = [], []
+    for sb in (b1, b2):
+        tubi.append(('sbarra', [Vector((sb.x, sb.y, zp - 0.3 + 0.6 * i / 120)) for i in range(121)], r_sbarra))
+    scatole.append(('traverso', mid + Vector((0, 0, z_traverso)), u, n, Vector((1.0, mezzo_traverso, mezzo_traverso))))
+    # gli anelli stesi (pari) sul giro, a corda 2·d l'uno dall'altro; quelli in piedi (dispari) a metà fra i due vicini,
+    # col piano lungo la loro congiungente: così ognuno tocca i due vicini anche sulle curve attorno alle sbarre (a passo
+    # d sull'arco due anelli vicini si compenetravano di 1-2 mm)
+    ts = [g / 2]
+    for i in range(1, n_anelli // 2 + 1):
+        a_, b_ = ts[-1], ts[-1] + 3 * d
+        p_prev = punto(ts[-1])[0]
+        for _ in range(50):
+            m_ = (a_ + b_) / 2
+            if (punto(m_)[0] - p_prev).length < 2 * d:
+                a_ = m_
+            else:
+                b_ = m_
+        ts.append((a_ + b_) / 2)
+    stesi = [punto(t)[0] for t in ts]
+    # i due capi, dove sono davvero: il lucchetto li chiude
+    g = (stesi[-1] - stesi[0]).length
+    for i in range(n_anelli):
+        if i % 2 == 0:
+            c, tg = punto(ts[i // 2])
+            asse = (0, 0, 1)
+        else:
+            pa, pb = stesi[i // 2], stesi[i // 2 + 1]
+            c = (pa + pb) / 2
+            tg = (pb - pa).normalized()
+            asse = tuple(tg.cross(Vector((0, 0, 1))))
+        a1 = Vector(asse).normalized()
+        e1 = tg if i % 2 == 0 else Vector((0, 0, 1))
+        e2 = a1.cross(e1)
+        cc3 = Vector((c.x, c.y, zp))
+        tubi.append((f'anello{i}', [cc3 + (e1 * math.cos(2 * math.pi * q / 96) + e2 * math.sin(2 * math.pi * q / 96)) * R for q in range(96)], r))
+        S('dettagli', toro(f'{nome}_catena{i}', (c.x, c.y, zp), R, r, M['ferro'], asse=asse, seg=16, seg2=6, uv=None))
+    # il lucchetto: l'arco dentro i due capi (stesi), toccando il bordo interno verso il lucchetto
+    sr = 0.003
+    # le gambe: appena fuori dal traverso (verso il giocatore), dentro il buco dei capi, che toccano dalla parte del
+    # lucchetto
+    n_gamba = mezzo_traverso + sr
+    dn = n_gamba - rho
+    du = math.sqrt(max((R - r - sr) ** 2 - dn ** 2, 0.0))
+    w = g - 2 * du
+    centro = (stesi[0] + stesi[-1]) / 2 + n * (n_gamba - rho)
+    z_arco = zp + r + 0.004
+    z_corpo = min(zp - r - 0.012, z_traverso + mezzo_traverso - 0.01)
+    for j_, sx in enumerate((-1, 1)):
+        q = centro + u * (sx * w / 2)
+        S('dettagli', cilindro(f'{nome}_lucchetto_gamba{j_}', (q.x, q.y, (z_arco + z_corpo) / 2), sr, z_arco - z_corpo, M['ferro'], seg=8, uv=None))
+        tubi.append((f'gamba{j_}', [Vector((q.x, q.y, z_corpo + (z_arco - z_corpo) * i / 40)) for i in range(41)], sr))
+    tubi.append(('arco', [Vector((centro.x, centro.y, z_arco)) + u * (w / 2 * math.cos(math.pi * i / 48)) + Vector((0, 0, w / 2 * math.sin(math.pi * i / 48)))
+                          for i in range(49)], sr))
+    # la curva dell'arco: mezzo toro nel piano verticale lungo u
+    bm = bmesh.new()
+    seg, seg2 = 12, 6
+    righe = []
+    for i in range(seg + 1):
+        a = math.pi * i / seg
+        riga = []
+        for j_ in range(seg2):
+            b = 2 * math.pi * j_ / seg2
+            rr = w / 2 + sr * math.cos(b)
+            riga.append(bm.verts.new(Vector((rr * math.cos(a), sr * math.sin(b), rr * math.sin(a)))))
+        righe.append(riga)
+    for i in range(seg):
+        for j_ in range(seg2):
+            bm.faces.new((righe[i][j_], righe[i + 1][j_], righe[i + 1][(j_ + 1) % seg2], righe[i][(j_ + 1) % seg2]))
+    rot = Matrix(((u.x, n.x, 0, 0), (u.y, n.y, 0, 0), (0, 0, 1, 0), (0, 0, 0, 1)))
+    bmesh.ops.transform(bm, matrix=Matrix.Translation((centro.x, centro.y, z_arco)) @ rot, verts=bm.verts)
+    S('dettagli', C._ob_da_bm(f'{nome}_lucchetto_arco', bm, M['ferro']))
+    # il corpo: sotto l'arco, con la schiena contro il traverso
+    prof = 0.022
+    cc = mid + n * (mezzo_traverso + prof / 2)
+    alto = 0.05
+    corpo = box(f'{nome}_lucchetto', (cc.x, cc.y, z_corpo - alto / 2), (w + 2 * sr + 0.01, prof, alto), M['giallo'], uv=None,
+                matrice=Matrix.Translation((cc.x, cc.y, z_corpo - alto / 2)) @ rot)
+    S('dettagli', corpo)
+    scatole.append(('corpo', Vector((cc.x, cc.y, z_corpo - alto / 2)), u, n, Vector(((w + 2 * sr + 0.01) / 2, prof / 2, alto / 2))))
+    if os.environ.get('CONTROLLA_CATENE'):
+        _controlla_contatti(nome, tubi, scatole)
+    print(f'{nome}: {n_anelli} anelli R {R * 1000:.1f} mm, filo {r * 1000:.0f} mm, passo {d * 1000:.1f} mm, giro attorno alle sbarre '
+          f'{rho * 1000:.1f} mm, capi a {g * 1000:.1f} mm, arco largo {w * 1000:.1f} mm')
+
+
 # la grata chiusa subito dopo il buco dell'agnellino (scelta β): la stessa della scala degli interni, verde con
 # catena e lucchetto; di là il corridoio continua verso il magazzino, ma da qui non si passa
 GY = BY0 - 0.6
@@ -202,10 +373,8 @@ for k in range(14):
     S('dettagli', cilindro(f'grata_c2_sbarra{k}', (x, GY, (Z_SALA + top) / 2), 0.012, top - Z_SALA, M['ferro'], seg=8, uv=None))
 for z in (Z_SALA + 0.1, Z_SALA + 1.1, H_C - 0.08):
     S('dettagli', box(f'grata_c2_traverso{z:.1f}', ((XC0 + XC1) / 2, GY, z), (XC1 - XC0, 0.05, 0.05), M['verde'], uv=None))
-for k in range(5):
-    S('dettagli', toro(f'grata_c2_catena{k}', ((XC0 + XC1) / 2 - 0.2 + k * 0.08, GY + 0.05, Z_SALA + 1.1), 0.035, 0.008, M['ferro'],
-                      asse=(1, 0, 0) if k % 2 else (0, 0, 1), seg=12, seg2=6, uv=None))
-S('dettagli', box('grata_c2_lucchetto', ((XC0 + XC1) / 2 + 0.22, GY + 0.08, Z_SALA + 1.0), (0.07, 0.04, 0.09), M['giallo'], uv=None))
+XS = [XC0 + 0.1 + k * (XC1 - XC0 - 0.2) / 13 for k in range(14)]
+catena_lucchetto('grata_c2', (XS[6], GY), (XS[7], GY), Z_SALA + 1.1, (0, 1))
 ob = box('c2_grata-convcolonly', ((XC0 + XC1) / 2, GY, (Z_SALA + H_C) / 2), (XC1 - XC0, 0.06, H_C - Z_SALA), None, uv=None)
 ob['collisione'] = True; ob.hide_render = True
 blocco('c2_soffitto_basso', (XC0 - SP, 3.6, H_T), (XC1 + SP, Y_T0 - SP, H_T + 0.3), M['cemento'], 2.5)
@@ -405,10 +574,9 @@ for k in range(18):
                          M['ferro'], seg=8, uv=None))
 for z in (Z_T + 0.1, Z_T + 1.1, Z_INTERNI + LUCE_INTERNI - 0.08):
     S('dettagli', box(f'grata_interni_traverso{z:.1f}', (XG, (Y_T0 + Y_T1) / 2, z), (0.05, Y_T1 - Y_T0, 0.05), M['verde'], uv=None))
-for k in range(5):   # catena e lucchetto
-    S('dettagli', toro(f'grata_catena{k}', (XG - 0.05, (Y_T0 + Y_T1) / 2 - 0.2 + k * 0.08, Z_T + 1.1), 0.035, 0.008, M['ferro'],
-                      asse=(0, 1, 0) if k % 2 else (0, 0, 1), seg=12, seg2=6, uv=None))
-S('dettagli', box('grata_lucchetto', (XG - 0.08, (Y_T0 + Y_T1) / 2 + 0.22, Z_T + 1.0), (0.04, 0.07, 0.09), M['giallo'], uv=None))
+# catena e lucchetto (catena_lucchetto: abbraccia due sbarre di mezzo sopra il traverso, dalla parte della scala)
+YS = [Y_T0 + 0.1 + k * (Y_T1 - Y_T0 - 0.2) / 17 for k in range(18)]
+catena_lucchetto('grata', (XG, YS[8]), (XG, YS[9]), Z_T + 1.1, (-1, 0))
 # tubi lungo i corridoi, con flange
 S('dettagli', tubo('t7_tubo_c2', [(XC1 - 0.25, Y_T0 - 0.4, H_C - 0.3), (XC1 - 0.25, YC3_0 + 0.25, H_C - 0.3), (XM1 + 0.4, YC3_0 + 0.25, H_C - 0.3)],
                    0.1, M['tubi'], rc=0.3, seg=24, uv=1.2))
