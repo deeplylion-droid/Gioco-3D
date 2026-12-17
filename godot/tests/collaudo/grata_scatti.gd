@@ -58,6 +58,9 @@ func _run() -> void:
 	# (X_T0 + 0,06 - 0,08, (Y_T0 + Y_T1) / 2 + 0,22, Z_T + 1,0) = (43,42, 8,02, 8,25), nel genitore (x, z, -y))
 	var quale := OS.get_environment("GRATA") if OS.get_environment("GRATA") != "" else "c2"
 	var q := ag.lucchetto_grata()
+	# (GRATA_VECCHIA: le stesse inquadrature del «prima», puntate dove stava la scatola di prima, per il confronto diretto)
+	if quale == "c2" and OS.get_environment("GRATA_VECCHIA") != "":
+		q = (ag.get_parent() as Node3D).to_global(Vector3(44.77, 10.05, 5.845))
 	if quale == "interni":
 		# (candidata finale, catena_lucchetto('grata', (XG, YS[8]), (XG, YS[9]), Z_T + 1,1, (-1, 0)): il corpo a
 		# x XG - 0,036 = 43,464, y fra YS[8] e YS[9] = 7,80, centro Z_T + 1,09 = 8,34; GRATA_VECCHIA: la scatola di prima)
