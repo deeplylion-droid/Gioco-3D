@@ -105,12 +105,19 @@ func _run() -> void:
 	if bimbo:
 		var vis := bimbo.visible
 		bimbo.visible = true
+		# (il bambino vero, comparso: un BambinoSfuggita conta solo quando si vede)
+		var vero := (bimbo as BambinoSfuggita).bambino if bimbo is BambinoSfuggita else null
+		var vis_vero := vero.visible if vero else false
+		if vero:
+			vero.visible = true
 		p.look_at_point(bimbo.global_position + Vector3.UP * 0.8)
 		await _fisica(3)
 		var cam := p.camera
 		check(cam.is_position_in_frustum(bimbo.global_position + Vector3.UP * 0.8) and sp4.puo_venire() and not sp4.bambino_in_vista(),
 				"dalla sala pompe il bambino del corridoio del fiume (a %.0f m, dietro i muri) è nell'inquadratura ma non conta" % p.global_position.distance_to(bimbo.global_position))
 		bimbo.visible = vis
+		if vero:
+			vero.visible = vis_vero
 	else:
 		check(false, "c'è il bambino del corridoio del fiume")
 	var bimbo2 := Node3D.new()
@@ -121,6 +128,22 @@ func _run() -> void:
 	await _fisica(3)
 	check(sp4.bambino_in_vista() and not sp4.puo_venire(), "un bambino davanti, a 5 m nella stessa stanza: conta")
 	bimbo2.queue_free()
+	await _fisica(2)
+	# un bambino visto di sfuggita non ancora comparso (il nodo c'è, il bambino è nascosto) non conta; comparso sì
+	var sf := BambinoSfuggita.new()
+	sf.scena = load("res://scenes/creature/bambino_cubo.tscn") as PackedScene
+	level.add_child(sf)
+	sf.process_mode = Node.PROCESS_MODE_DISABLED
+	sf.global_position = p.global_position - p.camera.global_basis.z * 5.0
+	sf.global_position.y = p.global_position.y
+	sf.bambino.global_transform = sf.global_transform
+	await _fisica(3)
+	check(not sf.bambino.visible and not sp4.bambino_in_vista() and sp4.puo_venire(),
+			"un bambino visto di sfuggita non ancora comparso, davanti a 5 m: non conta")
+	sf.bambino.visible = true
+	await _fisica(3)
+	check(sp4.bambino_in_vista() and not sp4.puo_venire(), "lo stesso bambino comparso: conta")
+	sf.queue_free()
 	sp4.queue_free()
 	await _fisica(2)
 

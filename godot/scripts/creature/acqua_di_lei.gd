@@ -297,8 +297,10 @@ func bambino_in_vista() -> bool:
 		return false
 	var lista: Array = get_tree().get_nodes_in_group(&"bambini")
 	for n in get_tree().get_nodes_in_group(&"persist"):
+		# (di un bambino visto di sfuggita conta il bambino vero, visibile solo quando compare, e dove sta davvero: il nodo
+		# che lo contiene è sempre visibile, anche prima che compaia; test_lei_strada, 17 dicembre)
 		if n is BambinoSfuggita:
-			lista.append(n)
+			lista.append((n as BambinoSfuggita).bambino)
 	var p := GameState.player
 	for n in lista:
 		var b := n as Node3D
