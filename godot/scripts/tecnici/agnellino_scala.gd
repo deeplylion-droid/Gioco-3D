@@ -175,9 +175,10 @@ func _chiude_la_grata() -> void:
 
 
 ## Dove sta il lucchetto della grata verde di C2, nelle coordinate del genitore: nel modello del raccordo è
-## grata_c2_lucchetto (tools/blender/ambienti2_raccordo.py: x 44,77, y Blender GY + 0,08 = -5,845, quota 1 m sopra il
-## pavimento della sala, 9,05), unito alle altre mesh dei dettagli, quindi non è un nodo a parte.
-@export var lucchetto := Vector3(44.77, 10.05, 5.845)
+## grata_c2_lucchetto (tools/blender/ambienti2_raccordo.py, catena_lucchetto: il corpo fra le sbarre 6 e 7, x 44,55,
+## y Blender GY + 0,036 = -5,889, centro 1,09 m sopra il pavimento della sala, 9,05), unito alle altre mesh dei dettagli,
+## quindi non è un nodo a parte. (Prima del 17 dicembre, la scatola sospesa: x 44,77, quota 1 m, y -5,845.)
+@export var lucchetto := Vector3(44.55, 10.14, 5.889)
 
 
 func lucchetto_grata() -> Vector3:

@@ -50,3 +50,19 @@ Due `load_threaded_get` chiamate col caricamento ancora in corso sono state prov
   - Corretta il 17 dicembre (`lavoro/correzione-blocco-risalita`): se il thread sta ancora caricando, `_carica_subito` non fa niente e si riprova al fotogramma dopo; poi ritira solo le richieste `LOADED`. `carica_subito()` (strumenti e test) aspetta a fotogrammi con `await`.
   - Lo stesso modo d'attesa, provato a rompere (`prova_attese_forse.gd risalita_a_fotogrammi`): 100 corse, 0 blocchi.
   - Il test `test_risalita_ripartenza_thread.gd` (CI) controlla che le stanze non arrivino prima che il thread le dia per caricate.
+
+## Seconda regola: un compito che ha bisogno del thread principale non tiene un posto a bassa priorità
+
+Il pool fa girare insieme al più `thread × low_priority_thread_ratio` compiti a bassa priorità: nel progetto il rapporto è quello predefinito, 0,3, quindi con 4 thread **un solo posto**. A bassa priorità ci sono anche i caricamenti nel thread di `ResourceLoader` (`load_threaded_request`, e il `load()` normale di un file già chiesto nel thread).
+
+Un compito che tocca il RenderingServer (gli array delle mesh, come sopra) ha bisogno del thread principale per finire. Se tiene il posto a bassa priorità, tutti i caricamenti nel thread e gli altri compiti a bassa priorità aspettano in fila dietro di lui, e il principale che ne aspetta uno aspetta anche lui.
+
+Quindi questi compiti si mettono **ad alta priorità**:
+
+```gdscript
+var id := WorkerThreadPool.add_task(lavoro.esegui, true, "facce di un arredo")   # true: alta priorità
+```
+
+Gli altri compiti, quelli che fanno solo conti su array già pronti, possono restare a bassa priorità.
+
+È così dal 17 dicembre (`sala_sottomarino.gd`, `_nuovo_compito`: le facce degli arredi e l'involucro della lampada). Prima i compiti del tunnel erano 6 a bassa priorità, in fila sul posto unico, e un caricamento chiesto mentre giravano aspettava tutta la fila. Lo prova `tests/test_tunnel_posto_bassa.gd`, in CI: i compiti del tunnel vengono ritardati apposta di 500 ms ciascuno, poi il principale fa un caricamento nel thread e lo aspetta subito. Prima aspettava 3 s, ora al più un giro (0,5 s).
