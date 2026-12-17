@@ -124,7 +124,7 @@ func _process(delta: float) -> void:
 ## (la barra si ferma un attimo). Solo se non riesce neanche così si mostra l'errore.
 func _riserva() -> void:
 	push_warning("Caricamento: il thread non ce la fa (%s), carico la sala subito" % scena)
-	_pacchetto = load(scena) as PackedScene
+	_pacchetto = TracciaAttese.carica("scripts/ui/menu/caricamento.gd:127", scena) as PackedScene
 	if _pacchetto == null:
 		_errore("Il caricamento della sala non è riuscito.")
 	else:
@@ -134,9 +134,9 @@ func _riserva() -> void:
 func _entra() -> void:
 	fase = Fase.INGRESSO
 	_stato.text = "Pronto"
-	printerr("ATTESA inizio caricamento.gd:137 ", Time.get_ticks_msec())
+	TracciaAttese.entro("caricamento.gd:137" + " " + str(scena))
 	var pacchetto := _pacchetto if _pacchetto else ResourceLoader.load_threaded_get(scena) as PackedScene
-	printerr("ATTESA fine caricamento.gd:137 ", Time.get_ticks_msec())
+	TracciaAttese.esco("caricamento.gd:137" + " " + str(scena))
 	if pacchetto == null:
 		_errore("Il caricamento della sala non è riuscito.")
 		return
@@ -192,7 +192,7 @@ func _costruisci() -> void:
 func _metti_video() -> bool:
 	if not ResourceLoader.exists(VIDEO_JILLY):
 		return false
-	var stream := load(VIDEO_JILLY) as VideoStream
+	var stream := TracciaAttese.carica("scripts/ui/menu/caricamento.gd:195", VIDEO_JILLY) as VideoStream
 	if stream == null:
 		return false
 	var cornice := AspectRatioContainer.new()

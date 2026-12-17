@@ -159,7 +159,7 @@ jobs:
               if [ $n_bt -lt 4 ] && [ $fermo -ge ${soglie[$n_bt]} ] && [ $(( adesso - inizio )) -ge 900 ]; then
                 n_bt=$((n_bt + 1))
                 echo "CANE DA GUARDIA $(date +%T): $fermo min senza righe PROVA: backtrace $n_bt (il gioco prosegue)"
-                echo "--- le ultime attese del gioco (ATTESA inizio senza fine = quella ferma):"; grep '^ATTESA ' "$L" | tail -8
+                echo "--- la traccia delle attese (l'ultima ENTRO senza ESCO è quella ferma):"; tail -25 traccia_$p.txt
                 sudo timeout 600 gdb -q -batch -p $pid -ex "set pagination off" -ex "info threads" -ex "thread apply all bt" > bt_${p}_$n_bt.txt 2>&1
                 echo "--- backtrace $n_bt: thread principale (il primo) e riassunto"
                 awk '/^Thread 1 /,0' bt_${p}_$n_bt.txt | head -50
@@ -173,7 +173,7 @@ jobs:
             done ) &
           W=$!
           set +e
-          timeout 150m xvfb-run -a -s "-screen 0 640x360x24" stdbuf -oL -eL gioco/JillyJubilee.x86_64 --rendering-driver vulkan --resolution 640x360 -- \
+          TRACCIA_ATTESE="$PWD/traccia_$p.txt" timeout 150m xvfb-run -a -s "-screen 0 640x360x24" stdbuf -oL -eL gioco/JillyJubilee.x86_64 --rendering-driver vulkan --resolution 640x360 -- \
             --partenza=torre --muori-dopo=20 --resta=60 --fotogrammi=$FOTOGRAMMI --registro-prova="$prova" > "$L" 2>&1
           codice=$?
           sleep 3
@@ -188,7 +188,8 @@ jobs:
           echo "$p arrivato=$arrivato di_nuovo=$di_nuovo restato=$restato codice=$codice oom=$oom rss_max=${rss_max:-0} swap_max=${swap_max:-0} backtrace=$(ls bt_*.txt 2>/dev/null | wc -l)" | tee esito_$p.txt
           echo "qualità: ${qualita:-nessuna riga}"
           echo "--- le righe PROVA"; cat "$prova" 2>/dev/null | tail -30
-          echo "--- le ultime attese del gioco"; grep '^ATTESA ' "$L" | tail -20
+          echo "--- la traccia delle attese, le ultime 60 righe (l'ultima ENTRO senza ESCO è quella ferma):"; tail -60 traccia_$p.txt
+          echo "--- la qualità automatica e la risalita nella traccia:"; grep -E 'qualità|risalita:' traccia_$p.txt | tail -20
           echo "--- gestore dei crash (stack C++ e GDScript), se c'è"
           grep -n -A80 -E 'Program crashed|handle_crash|GDScript backtrace' "$L" | head -200
           exit 0
@@ -204,4 +205,5 @@ jobs:
             mem_*.txt
             diag_*.txt
             bt_*.txt
+            traccia_*.txt
           retention-days: 14

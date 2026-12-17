@@ -138,8 +138,8 @@ func _ready() -> void:
 	_mat_lamiere = _materiale("MetalPlates013", 2.0)
 	_mat_pericolo = _materiale("PaintedMetal016", 0.6)
 	_mat_giallo = _materiale("PaintedMetal006", 1.0)
-	_mat_giallo.albedo_texture = load("res://assets/ambienti_tecnici/texture/vernice_giallo_Color.jpg")
-	_mat_pav = load("res://assets/fiume_lento/mat_cemento.tres")
+	_mat_giallo.albedo_texture = TracciaAttese.carica("scripts/risalita/risalita_gioco.gd:141", "res://assets/ambienti_tecnici/texture/vernice_giallo_Color.jpg")
+	_mat_pav = TracciaAttese.carica("scripts/risalita/risalita_gioco.gd:142", "res://assets/fiume_lento/mat_cemento.tres")
 	_materiali_strisce()
 	_corpo = StaticBody3D.new()
 	_corpo.name = "Corridoi"
@@ -147,7 +147,7 @@ func _ready() -> void:
 	for c in COLLEZIONABILI:
 		GameState.register_collectible(c[0], c[1])
 	if a_richiesta and not Engine.has_meta(&"risalita_subito") and ResourceLoader.exists(CAMPIONI):
-		_campioni = (load(CAMPIONI).get_meta(&"materiali", []) as Array).duplicate()
+		_campioni = (TracciaAttese.carica("scripts/risalita/risalita_gioco.gd:150", CAMPIONI).get_meta(&"materiali", []) as Array).duplicate()
 		for m in _campioni:
 			(m as Material).get_rid()   # lo shader si crea adesso, non al primo uso
 	# (anche quelli del nastro e della fascia fosforescenti: nella sala all'avvio non c'è un materiale come loro)
@@ -174,7 +174,7 @@ func _ready() -> void:
 		var pos: Array = (GameState.snapshot.get("player", {}) as Dictionary).get("position", [])
 		subito = pos.size() == 3 and _vicino(Vector3(pos[0], pos[1], pos[2]))
 	if subito:
-		_metti_stanze(load(SCENA_FIUME) as PackedScene, load(SCENA_INFERMERIA) as PackedScene, false)
+		_metti_stanze(TracciaAttese.carica("scripts/risalita/risalita_gioco.gd:177", SCENA_FIUME) as PackedScene, TracciaAttese.carica("scripts/risalita/risalita_gioco.gd:177", SCENA_INFERMERIA) as PackedScene, false)
 
 
 # --- pezzi di corridoio --------------------------------------------------------------------------------
@@ -182,10 +182,10 @@ func _ready() -> void:
 func _materiale(nome: String, metri: float) -> StandardMaterial3D:
 	const T := "res://assets/ambienti_tecnici/texture/"
 	var m := StandardMaterial3D.new()
-	m.albedo_texture = load(T + nome + "_Color.jpg")
+	m.albedo_texture = TracciaAttese.carica("scripts/risalita/risalita_gioco.gd:185", T + nome + "_Color.jpg")
 	m.normal_enabled = true
-	m.normal_texture = load(T + nome + "_NormalGL.jpg")
-	m.roughness_texture = load(T + nome + "_Metalness-" + nome + "_Roughness.jpg")
+	m.normal_texture = TracciaAttese.carica("scripts/risalita/risalita_gioco.gd:187", T + nome + "_NormalGL.jpg")
+	m.roughness_texture = TracciaAttese.carica("scripts/risalita/risalita_gioco.gd:188", T + nome + "_Metalness-" + nome + "_Roughness.jpg")
 	m.roughness_texture_channel = BaseMaterial3D.TEXTURE_CHANNEL_GREEN
 	m.metallic_texture = m.roughness_texture
 	m.metallic_texture_channel = BaseMaterial3D.TEXTURE_CHANNEL_BLUE
@@ -541,8 +541,8 @@ func _arredo_corridoio_fiume(xc: float) -> void:
 	var est := xc + 2.0
 	# (le macchie: assets_src/corridoio_fiume/genera_macchie.py; sotto la luce rossa si leggono per luminosità, scure e
 	# bagnate col bordo chiaro di calcare: il verde scuro della muffa da solo non si vedeva)
-	var colature := load("res://assets/ambienti_tecnici/corridoio_fiume/texture/macchie_colature.png") as Texture2D
-	var muffa := load("res://assets/ambienti_tecnici/corridoio_fiume/texture/macchie_muffa.png") as Texture2D
+	var colature := TracciaAttese.carica("scripts/risalita/risalita_gioco.gd:544", "res://assets/ambienti_tecnici/corridoio_fiume/texture/macchie_colature.png") as Texture2D
+	var muffa := TracciaAttese.carica("scripts/risalita/risalita_gioco.gd:545", "res://assets/ambienti_tecnici/corridoio_fiume/texture/macchie_muffa.png") as Texture2D
 	# sotto l'oblò, dal bordo della flangia al pavimento, a sud della Polaroid 13 (che resta fuori dal decal)
 	_decal("ColatureOblo", colature, Vector3(est, Y + 0.7, OBLO_FIUME.z - 0.3), Vector3.LEFT, 0.9, 1.4, Color.WHITE, 1.0)
 	# la muffa accanto all'oblò, verso la scala, e sul muro di fronte, sopra la griglia (sotto i tubi)
@@ -585,8 +585,8 @@ func _arredo_corridoio_fiume(xc: float) -> void:
 				Strati.metti(mi, mi.layers | STRATO_POZZA)
 	var alone := Decal.new()
 	alone.name = "PozzaCorridoioFiumeAlone"
-	alone.texture_albedo = load("res://assets/ambienti_tecnici/corridoio_fiume/texture/pozza_alone.png")
-	alone.texture_orm = load("res://assets/ambienti_tecnici/corridoio_fiume/texture/pozza_alone_orm.png")
+	alone.texture_albedo = TracciaAttese.carica("scripts/risalita/risalita_gioco.gd:588", "res://assets/ambienti_tecnici/corridoio_fiume/texture/pozza_alone.png")
+	alone.texture_orm = TracciaAttese.carica("scripts/risalita/risalita_gioco.gd:589", "res://assets/ambienti_tecnici/corridoio_fiume/texture/pozza_alone_orm.png")
 	alone.size = Vector3(p.size.x + 0.7, 0.3, p.size.y + 0.45)
 	alone.cull_mask = STRATO_POZZA
 	add_child(alone)
@@ -855,6 +855,7 @@ func _rampa(lo: Vector3, n: int) -> void:
 ## Le stanze al loro posto, costruite subito. [param dopo]: a gioco avviato (non in _ready): i materiali si
 ## unificano come quelli della sala (UnificaMateriali) e gli oggetti riprendono il loro stato.
 func _metti_stanze(scena_fiume: PackedScene, scena_infermeria: PackedScene, dopo: bool) -> void:
+	TracciaAttese.nota("risalita: _metti_stanze dopo=%s" % dopo)
 	if fiume or scena_fiume == null or scena_infermeria == null:
 		return
 	var f := scena_fiume.instantiate() as Node3D
@@ -867,6 +868,7 @@ func _metti_stanze(scena_fiume: PackedScene, scena_infermeria: PackedScene, dopo
 
 
 func _metti_infermeria(scena_infermeria: PackedScene, f: Node3D, dopo: bool) -> void:
+	TracciaAttese.nota("risalita: _metti_infermeria")
 	infermeria = scena_infermeria.instantiate() as Node3D
 	infermeria.name = "Infermeria"
 	infermeria.position = CENTRO_INFERMERIA
@@ -880,6 +882,7 @@ func _metti_infermeria(scena_infermeria: PackedScene, f: Node3D, dopo: bool) -> 
 	fiume = f
 	_tenuti.clear()
 	AttesaZone.pronta(&"risalita")
+	TracciaAttese.nota("risalita: stanze messe")
 	_aggiorna_fondo_vano()
 	_riscalda_lei_delle_pozze.call_deferred(pozze)
 	_riscalda_squalo_del_fiume.call_deferred(f)
@@ -983,7 +986,7 @@ func _scena_tenuta(percorso: String) -> PackedScene:
 	for r in _tenuti:
 		if r is PackedScene and (r as PackedScene).resource_path == percorso:
 			return r as PackedScene
-	return load(percorso) as PackedScene
+	return TracciaAttese.carica("scripts/risalita/risalita_gioco.gd:986", percorso) as PackedScene
 
 
 ## Le stanze a gioco avviato, coi file già caricati dal thread: il capannone si costruisce a pezzi (nascosto e
@@ -1201,9 +1204,9 @@ func _controlla_thread() -> void:
 	for percorso in _richiesti:
 		var r: Resource = null
 		if Game.stato_thread(percorso) == ResourceLoader.THREAD_LOAD_LOADED:
-			printerr("ATTESA inizio risalita_gioco.gd:1204 ", Time.get_ticks_msec())
+			TracciaAttese.entro("risalita_gioco.gd:1204" + " " + str(percorso))
 			r = ResourceLoader.load_threaded_get(percorso)
-			printerr("ATTESA fine risalita_gioco.gd:1204 ", Time.get_ticks_msec())
+			TracciaAttese.esco("risalita_gioco.gd:1204" + " " + str(percorso))
 		if r == null:
 			push_warning("Risalita: %s non caricato nel thread" % percorso)
 		elif percorso == SCENA_FIUME or percorso == SCENA_INFERMERIA:
@@ -1259,9 +1262,9 @@ func _carica_subito() -> bool:
 			# (nessuno è più in corso: ognuno è caricato, o fallito e lo carica load() qui sotto)
 			var r: Resource = null
 			if Game.stato_thread(percorso) == ResourceLoader.THREAD_LOAD_LOADED:
-				printerr("ATTESA inizio risalita_gioco.gd:1260 ", Time.get_ticks_msec())
+				TracciaAttese.entro("risalita_gioco.gd:1260" + " " + str(percorso))
 				r = ResourceLoader.load_threaded_get(percorso)
-				printerr("ATTESA fine risalita_gioco.gd:1260 ", Time.get_ticks_msec())
+				TracciaAttese.esco("risalita_gioco.gd:1260" + " " + str(percorso))
 			if percorso == SCENA_FIUME:
 				f = r as PackedScene
 			elif percorso == SCENA_INFERMERIA:
@@ -1270,9 +1273,9 @@ func _carica_subito() -> bool:
 				_tenuti.append(r)
 		_richiesti.clear()
 	if f == null:
-		f = load(SCENA_FIUME) as PackedScene
+		f = TracciaAttese.carica("scripts/risalita/risalita_gioco.gd:1273", SCENA_FIUME) as PackedScene
 	if i == null:
-		i = load(SCENA_INFERMERIA) as PackedScene
+		i = TracciaAttese.carica("scripts/risalita/risalita_gioco.gd:1275", SCENA_INFERMERIA) as PackedScene
 	_metti_stanze(f, i, true)
 	return true
 
