@@ -1,0 +1,6 @@
+# Attese a fotogrammi in un ciclo senza is_inside_tree() che sono sicure (tools/ci/controllo_attese_albero.py).
+# Una riga per caso: file | funzione | perché il nodo non esce dall'albero a metà. Niente numeri di riga.
+godot/addons/grafica/qualita_automatica.gd | _misura | QualitaAutomatica.avvia la mette sotto la radice: resta nell'albero finché la prova non finisce e si libera da sola
+godot/addons/grafica/qualita_automatica.gd | _ferma_giocatore | come _misura: nodo sotto la radice, vive quanto la prova
+godot/addons/grafica/qualita_automatica.gd | _attendi | come _misura: nodo sotto la radice, vive quanto la prova
+godot/scenes/ui/caricamento/registra_jilly.gd | _run | strumento di registrazione del video di Jilly: è la radice della sua scena e finisce col processo

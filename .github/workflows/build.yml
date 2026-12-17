@@ -94,6 +94,10 @@ jobs:
           python3 tools/ci/controllo_attese.py --prova
           python3 tools/ci/controllo_attese.py
 
+      - name: Attese a fotogrammi nei cicli fuori dall'albero (ogni await get_tree() in un ciclo ha is_inside_tree() o aspetta dall'albero del gioco, tranne i casi ammessi)
+        if: steps.progetto.outputs.presente == 'si'
+        run: python3 tools/ci/controllo_attese_albero.py
+
       - name: Strati e maschere delle luci cambiati solo con Strati (un cambio diretto lascia le mesh attaccate alle luci, il segfault delle ripartenze; le eccezioni scritte sulla riga)
         if: steps.progetto.outputs.presente == 'si'
         run: |
@@ -509,6 +513,8 @@ jobs:
           tools/ci/senza_bug.sh xvfb-run -a -s "-screen 0 320x180x24" godot --path godot --rendering-driver vulkan --resolution 320x180 --script res://tests/run.gd -- res://tests/test_effetti_primo_uso.gd
           tools/ci/senza_bug.sh xvfb-run -a -s "-screen 0 320x180x24" godot --path godot --rendering-driver vulkan --resolution 320x180 --script res://tests/run.gd -- res://tests/test_oblo_leggeri.gd
           tools/ci/senza_bug.sh xvfb-run -a -s "-screen 0 320x180x24" godot --path godot --rendering-driver vulkan --resolution 320x180 --script res://tests/run.gd -- res://tests/test_tunnel_posto_pipeline.gd
+          tools/ci/senza_bug.sh xvfb-run -a -s "-screen 0 320x180x24" godot --path godot --rendering-driver vulkan --resolution 320x180 --script res://tests/run.gd -- res://tests/test_attese_fuori_albero.gd 2>&1 | tee /tmp/attese_albero_vulkan.log; test ${PIPESTATUS[0]} -eq 0
+          ! grep -q "SCRIPT ERROR" /tmp/attese_albero_vulkan.log
 
       - name: Test dell'attesa delle zone (thread rallentato apposta; la porta aspetta, niente fotogrammi sopra 100 ms)
         if: steps.progetto.outputs.presente == 'si'
@@ -581,6 +587,13 @@ jobs:
         if: steps.progetto.outputs.presente == 'si'
         timeout-minutes: 10
         run: godot --headless --path godot --script res://tests/run.gd -- res://tests/test_tunnel_posto_bassa.gd
+
+      - name: Test delle attese che escono dall'albero a metà (torre, finale del tunnel, oblò; niente SCRIPT ERROR, la funzione arriva in fondo)
+        if: steps.progetto.outputs.presente == 'si'
+        timeout-minutes: 15
+        run: |
+          godot --headless --path godot --script res://tests/run.gd -- res://tests/test_attese_fuori_albero.gd 2>&1 | tee /tmp/attese_albero.log; test ${PIPESTATUS[0]} -eq 0
+          ! grep -q "SCRIPT ERROR" /tmp/attese_albero.log
 
       - name: Test del prototipo del fiume lento
         if: steps.progetto.outputs.presente == 'si'

@@ -1818,7 +1818,8 @@ func _prepara_triangoli_luci() -> void:
 			# superfici a triangoli, le facce nel thread, nello stesso ordine di Mesh.generate_triangle_mesh)
 			var superfici: Array = []
 			for k in m.get_surface_count():
-				if m.surface_get_primitive_type(k) != Mesh.PRIMITIVE_TRIANGLES:
+				# (le PrimitiveMesh, BoxMesh e simili, sono sempre a triangoli e non hanno surface_get_primitive_type)
+				if m is ArrayMesh and (m as ArrayMesh).surface_get_primitive_type(k) != Mesh.PRIMITIVE_TRIANGLES:
 					continue
 				var arr := m.surface_get_arrays(k)
 				superfici.append([arr[Mesh.ARRAY_VERTEX], arr[Mesh.ARRAY_INDEX] if arr[Mesh.ARRAY_INDEX] != null else PackedInt32Array()])
@@ -1860,7 +1861,9 @@ func _prepara_triangoli_luci() -> void:
 		compiti.append(WorkerThreadPool.add_task(l.esegui, false, "triangoli torre") if not l.vuoto() else -1)
 	for c in compiti:
 		while c >= 0 and not WorkerThreadPool.is_task_completed(c):
-			await get_tree().process_frame
+			# (dall'albero del gioco, non dal nodo: se la torre esce dalla scena mentre aspetta, i compiti si aspettano
+			# lo stesso fino in fondo; get_tree() qui era null e l'attesa si interrompeva con un errore)
+			await (Engine.get_main_loop() as SceneTree).process_frame
 			fotogrammi += 1
 		if c >= 0:
 			WorkerThreadPool.wait_for_task_completion(c)
