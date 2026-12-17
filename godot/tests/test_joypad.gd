@@ -15,6 +15,7 @@ extends Node
 var _ok := 0
 var _ko := 0
 var p: Player
+var prima_sala: SalaSottomarino
 
 
 func _ready() -> void:
@@ -154,6 +155,9 @@ func _run() -> void:
 	pav.add_child(cs)
 	stanza.add_child(pav)
 	pav.position = Vector3(0, -0.1, 0)
+	# (una sala del tunnel che c'è già prima del giocatore: la vibrazione si aggancia anche a quella)
+	prima_sala = SalaSottomarino.new()
+	stanza.add_child(prima_sala)
 	p = (load("res://scenes/player/player.tscn") as PackedScene).instantiate() as Player
 	stanza.add_child(p)
 	GameState.player = p
@@ -308,6 +312,28 @@ func _run() -> void:
 	var r: Array = Vibrazione.registro
 	check(r.size() == 1 and r[0][3] == "presa" and r[0][1] >= 0.9 and r[0][2] <= 0.8,
 			"al morso e alla presa un colpo forte e breve %s" % [r])
+	# gli istanti delle creature (da mascotte): una creatura che c'era già e una che arriva dopo; la presa e la morte
+	# insieme fanno un colpo solo
+	var dopo := SalaSottomarino.new()
+	stanza.add_child(dopo)
+	await _fisica(2)
+	for sala_x: SalaSottomarino in [prima_sala, dopo]:
+		Vibrazione.registro = []
+		await _secondi(1.0)
+		sala_x.giocatore_preso.emit()
+		var rr: Array = (Vibrazione.registro as Array).duplicate()
+		GameState.player_died.emit(&"medusa")
+		var rr2: Array = Vibrazione.registro
+		check(rr.size() == 1 and rr[0][3] == "presa" and rr2.size() == 1,
+				"%s: lei del tunnel prende, un colpo; la morte subito dopo non ne aggiunge un altro %s" % ["la sala che c'era già" if sala_x == prima_sala else "la sala arrivata dopo", rr2])
+	dopo.queue_free()
+	var acqua := AcquaDiLei.new()
+	(p.find_child("Vibrazione", false, false) as Vibrazione)._aggancia(acqua)
+	Vibrazione.registro = []
+	await _secondi(1.0)
+	acqua.presa.emit()
+	check((Vibrazione.registro as Array).size() == 1, "la mano nelle pozze e lei dall'acqua (AcquaDiLei.presa): un colpo")
+	acqua.free()
 	var lei := Node3D.new()
 	lei.add_to_group(&"lei_in_scena")
 	stanza.add_child(lei)

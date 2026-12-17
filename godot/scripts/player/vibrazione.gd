@@ -1,7 +1,11 @@
 class_name Vibrazione
 extends Node
 ## La vibrazione del joypad (build 0.6.0 «Le finiture»; opzione «Vibrazione» della scheda Controlli, accesa di serie).
-## - Al morso e alla presa (la morte del giocatore: GameState.player_died): un colpo forte e breve; cadendo, più leggero.
+## - Al morso e alla presa: un colpo forte e breve. Gli istanti (da mascotte): lo squalo del fiume che morde
+##   (SqualoFiume.morde, che non passa dalla morte), lei che esce dall'acqua e prende, anche la mano nelle pozze
+##   (AcquaDiLei.presa), lei della fossa (LeiSbuca.presa), lei del tunnel (SalaSottomarino.lei_morde e giocatore_preso),
+##   e ogni altra morte (GameState.player_died); cadendo, più leggero. Due colpi a meno di [constant COLPI_VICINI] s
+##   l'uno dall'altro (la presa e poi la morte) ne fanno uno solo.
 ## - Quando lei è vicina (i nodi del gruppo lei_in_scena, AcquaDiLei.LEI_IN_SCENA): impulsi, mai una vibrazione continua.
 ##   La curva: entro [member vicina_da] m, un impulso di [member impulso] s ogni tanto; l'intervallo va da
 ##   [member intervallo_lontano] s al bordo a [member intervallo_vicino] s a [member vicina_a] m e meno, e la forza dal
@@ -20,6 +24,16 @@ extends Node
 ## Per i test: se non è null, ogni richiesta di vibrazione si aggiunge qui ([debole, forte, durata, motivo]) invece di
 ## (oltre a) andare al joypad.
 static var registro = null
+## I segnali delle creature che sono un morso o una presa, per classe.
+const AGGANCI := {
+	&"SqualoFiume": [&"morde"], &"AcquaDiLei": [&"presa"], &"LeiSbuca": [&"presa"],
+	&"SalaSottomarino": [&"lei_morde", &"giocatore_preso"],
+}
+const COLPI_VICINI := 0.8
+
+var _ultimo_colpo := -10.0
+## Il tempo del gioco (s), per i colpi vicini: con i fotogrammi fissi dei test va diverso dall'orologio.
+var _tempo := 0.0
 
 var _attesa := 0.0
 
@@ -29,6 +43,30 @@ func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_PAUSABLE
 	if not GameState.player_died.is_connected(_morto):
 		GameState.player_died.connect(_morto)
+	# le creature che arrivano dopo (le zone si caricano a pezzi) e quelle che ci sono già
+	get_tree().node_added.connect(_aggancia)
+	_aggancia_tutte.call_deferred()
+
+
+func _aggancia_tutte() -> void:
+	if not is_inside_tree():
+		return
+	for classe: StringName in AGGANCI:
+		for n in get_tree().root.find_children("*", String(classe), true, false):
+			_aggancia(n)
+
+
+## Collega i segnali del morso e della presa di [param n], se è una delle creature di [constant AGGANCI].
+func _aggancia(n: Node) -> void:
+	var sc := n.get_script() as Script
+	if sc == null:
+		return
+	var classe := sc.get_global_name()
+	if not AGGANCI.has(classe):
+		return
+	for segnale: StringName in AGGANCI[classe]:
+		if n.has_signal(segnale) and not n.is_connected(segnale, _colpo):
+			n.connect(segnale, _colpo)
 
 
 func _exit_tree() -> void:
@@ -67,13 +105,27 @@ static func ferma() -> void:
 
 func _morto(causa: StringName) -> void:
 	if causa == &"caduta":
+		_ultimo_colpo = _ora()
 		vibra(0.6, 0.35, 0.25, "caduta")
 	else:
-		# il morso o la presa (lo squalo, lei, la mano nelle pozze)
-		vibra(1.0, 1.0, 0.55, "presa")
+		_colpo()
+
+
+## Il morso o la presa (lo squalo, lei, la mano nelle pozze): un colpo forte e breve, uno solo se arrivano insieme.
+func _colpo() -> void:
+	var t := _ora()
+	if t - _ultimo_colpo < COLPI_VICINI:
+		return
+	_ultimo_colpo = t
+	vibra(1.0, 1.0, 0.55, "presa")
+
+
+func _ora() -> float:
+	return _tempo
 
 
 func _process(delta: float) -> void:
+	_tempo += delta
 	var p := get_parent() as Node3D
 	if p == null:
 		return
