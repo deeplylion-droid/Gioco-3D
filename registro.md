@@ -320,3 +320,14 @@ Alla ripartenza, nell'ordine:
 - DF_6_impronte_occhi_rifatto.jpg: impronte, foglio col nastro, pastello, paletti: a posto.
 - grata_interni_prima.jpg: stesso difetto di C2 (scatola sospesa, anelli appoggiati), corretto in 911d3eed. Il bordo «frastagliato» della traversa in interni_vicino_08 sono gli anelli scuri davanti, non la traversa.
 - Chiesto al collaudo: sulla finale b69b925a le stesse inquadrature del «prima» per le due grate, con gli Interni caricati. La finale è in coda da loro (checkout, import, poi i quattro punti).
+
+### 17 dic 21:37 UTC — collaudo sulla finale b69b925a: primi esiti; stato delle CI
+- Collaudo (messaggio delle 21:36, fogli non ancora sul ramo: lavoro/collaudo-0500 è ancora 7ebe055b):
+  - ZONA 6, luce che passa sotto il viola mentre si svuota: nessun difetto. Energia sempre in discesa (1,56 → 1,27 → 0,99 → 0,71 → 0 a 0,50 s di gioco), nessuna riaccensione, tratto nuovo a 1,10 s da una rosa piena, 0 fotogrammi sotto pozze non piene. Il caso della luce FERMA è ancora da misurare (lo rifanno con una lei finta nel gruppo LEI_IN_SCENA).
+  - ZONA 7, due grate: nessun difetto. Catena chiusa attorno a due sbarre sopra il traverso, arco nei due capi, corpo che pende davanti al traverso. Suono del lucchetto dal centro del corpo nuovo (0,000 m).
+  - Zona 9 nella risalita: sonda rifatta per due errori loro, in coda. Dopo la morte nei 4 checkpoint: lei in posa 5 fotogrammi, vista dalla camera 0.
+  - In corso: ripartenze (pozze, sala al buio, tunnel) e finale.
+- Seconda candidata 58fe249a: Build 50143855724 al passo 117, quindi il passo 110 (test_oblo_leggeri) è PASSATO sulla CI. Prova su Vulkan 50143855742 finita rossa: le 5 partenze tutte arrivato=1 di_nuovo=1 restato=1 normale=1 (primo_avvio con qualita=1); rosso solo «torre (debug): nessun esito» + «strati: nessun esito», tutti e due dallo stesso lavoro debug (torre) 154623365054 che ha PERSO IL RUNNER al passo 9 (annotazione «The hosted runner lost communication»), niente log. È la terza volta su tre run che un lavoro debug perde il runner (inseguimento, tunnel, torre: ogni volta uno diverso): problema della CI da sistemare nella revisione (memoria: rss ~15 GB + swap ~20 GB). Non rilancio: la seconda candidata è superata dalla finale.
+- Candidata finale b69b925a: Build 50153466975 al passo 82 senza rossi; Vulkan 50153466765: esporta ok, debug (torre) ok (con test_strati_luci), gli altri in corso.
+- Prova della torre con la correzione (run 50153977644): in corso.
+- Tolto il controllo delle 21:40 UTC (il suo scopo, il passo 110 della seconda candidata, è già verificato).
