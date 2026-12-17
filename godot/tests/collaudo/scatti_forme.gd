@@ -54,6 +54,8 @@ func _run() -> void:
 	var hud := p.get_node_or_null(^"HUD")
 	if hud:
 		hud.visible = false
+	# (le stanze sempre, come nelle scene di prova: col giocatore lontano la Risalita le toglierebbe)
+	ris.set(&"a_richiesta", false)
 	await _fisica(10)
 	ris.call(&"carica_subito")
 	var t0 := Time.get_ticks_msec()
