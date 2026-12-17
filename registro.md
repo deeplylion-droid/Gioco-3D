@@ -425,3 +425,8 @@ Alla ripartenza, nell'ordine:
 ### 17 dic 22:51 UTC — controllo delle 22:50: Build della finale ancora al passo 110
 - Build 50153466975 al passo 110 dalle 22:11:12 (39 min; nella seconda candidata 32 min, ma senza test_tunnel_posto_pipeline, che qui è il sesto test del passo: guardia propria di 90 s a giro per 4 giri, quindi non può restare appeso). La finale è arrivata al passo 110 in 86 min contro i 66 della seconda: runner più lento di circa 1,3 volte. Stima: fine del passo ~23:00, fine della Build ~23:25-23:30 UTC. LIMITE del lavoro: 180 min = 23:44:50 UTC; margine stretto (se scade, il lavoro è annullato e va rilanciato intero).
 - Vulkan verde, collaudo superato: manca solo la Build. Prossimo controllo: 23:15 UTC (già programmato), poi 23:45.
+
+### 17 dic 22:59 UTC — schermo: CI rossa al passo 104 (test dell'album, stessa causa del joypad), corretto e ripartito
+- lavoro/finiture-schermo e639179b, run 50165990421: rosso al passo 104 test_album_polaroid (27 ok / 2 falliti, i due controlli vecchi su Start e A). Il ramo dello schermo contiene già i tasti del joypad (uniti prima), contro il test vecchio. Texture e tutti i passi prima del 104 verdi. Segnalato subito da ambienti-1.
+- Corretto unendo lavoro/finiture-joypad 53e23c10 (senza conflitti). In locale: test_album_polaroid 30/0, test_continua 157/0, test_joypad 43/0, test_disegni_comandi 62/0, test_menu 85/0. Push: lavoro/finiture-schermo 34c27eb5, Build del gioco run 50178447459.
+- Nota per l'unione della 0.6.0: lo schermo contiene il joypad (53e23c10): unire prima il joypad, poi lo schermo.
