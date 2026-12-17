@@ -101,10 +101,14 @@ func _riempi_cartello() -> void:
 		cella.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		cella.add_child(_immagine(load(CARTELLI + String(v[0]) + ".png"), Vector2(78, 78)))
 		var mouse := _tasto_mouse(v[1][0]) if not joy else -1
+		var nome := _nomi_tasti(v[1], joy)
 		if mouse >= 0:
-			cella.add_child(_immagine(load(CARTELLI + ("mouse_destro" if mouse == MOUSE_BUTTON_RIGHT else "mouse_sinistro") + ".png"), Vector2(78, 44)))
+			cella.add_child(_immagine(load(CARTELLI + ("mouse_destro" if mouse == MOUSE_BUTTON_RIGHT else "mouse_sinistro") + ".png"), Vector2(78, 50)))
+		elif joy and Tasti.nomi_italiani(v[1], true).has("Levetta sinistra"):
+			# (la levetta disegnata, non la scritta)
+			cella.add_child(_immagine(load(CARTELLI + "levetta_sinistra.png"), Vector2(78, 50)))
 		else:
-			cella.add_child(_tasto_scritto(_nomi_tasti(v[1], joy), joy))
+			cella.add_child(_tasto_scritto(nome, joy))
 		fila.add_child(cella)
 
 
@@ -140,11 +144,17 @@ func _immagine(tex: Texture2D, misura: Vector2) -> TextureRect:
 
 ## Il tasto disegnato col nome dentro (si allarga col nome: il disegno è a nove pezzi).
 func _tasto_scritto(nome: String, joy: bool) -> Control:
-	var t := NinePatchRect.new()
-	t.texture = DisegniComandi.texture("tasto_tondo_piccolo" if joy and nome.length() <= 2 else "tasto_piccolo")
-	for lato in [SIDE_LEFT, SIDE_RIGHT, SIDE_TOP, SIDE_BOTTOM]:
-		t.set_patch_margin(lato, 16)
-	t.custom_minimum_size = Vector2(maxf(50.0, 30.0 + 11.0 * nome.length()), 50)
+	var t: Control
+	if joy and nome.length() <= 2:
+		# il bottone tondo del joypad non si allarga (a nove pezzi diventava un rombo)
+		t = _immagine(DisegniComandi.texture("tasto_tondo"), Vector2(50, 50))
+	else:
+		var n := NinePatchRect.new()
+		n.texture = DisegniComandi.texture("tasto_piccolo")
+		for lato in [SIDE_LEFT, SIDE_RIGHT, SIDE_TOP, SIDE_BOTTOM]:
+			n.set_patch_margin(lato, 16)
+		n.custom_minimum_size = Vector2(maxf(50.0, 30.0 + 11.0 * nome.length()), 50)
+		t = n
 	t.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	t.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	var l := Label.new()
@@ -306,7 +316,7 @@ func _build() -> void:
 	_macchia = TextureRect.new()
 	var sfuma := Gradient.new()
 	sfuma.offsets = PackedFloat32Array([0.0, 0.45, 1.0])
-	sfuma.colors = PackedColorArray([Color(0.04, 0.035, 0.05, 0.62), Color(0.04, 0.035, 0.05, 0.42), Color(0.04, 0.035, 0.05, 0.0)])
+	sfuma.colors = PackedColorArray([Color(0.04, 0.035, 0.05, 0.78), Color(0.04, 0.035, 0.05, 0.58), Color(0.04, 0.035, 0.05, 0.0)])
 	var tex := GradientTexture2D.new()
 	tex.gradient = sfuma
 	tex.fill = GradientTexture2D.FILL_RADIAL

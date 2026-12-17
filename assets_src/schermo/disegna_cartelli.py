@@ -166,6 +166,20 @@ def mouse(destro):
     p.salva("mouse_destro" if destro else "mouse_sinistro")
 
 
+def levetta():
+    """La levetta sinistra del joypad vista dall'alto: l'anello, il pomello con la L e le quattro frecce (al posto della
+    scritta «Levetta sinistra»)."""
+    p = Pitto()
+    p.anello(0.5, 0.5, 0.36, 12)
+    p.tondo(0.5, 0.5, 0.18)
+    p.linea([(0.46, 0.42), (0.46, 0.58), (0.56, 0.58)], 9, (240, 236, 225, 255))
+    for a in (0, 90, 180, 270):
+        c, s_ = math.cos(math.radians(a)), math.sin(math.radians(a))
+        b = (0.5 + 0.44 * c, 0.5 + 0.44 * s_)
+        p.poligono([(b[0] + 0.05 * c, b[1] + 0.05 * s_), (b[0] - 0.04 * s_, b[1] + 0.04 * c), (b[0] + 0.04 * s_, b[1] - 0.04 * c)])
+    p.salva("levetta_sinistra")
+
+
 def lastra():
     """La lastra del cartello: chiara, col filo scuro e la ruggine sui bordi (come i cartelli del parco)."""
     W, H = 512, 256
@@ -194,7 +208,7 @@ def lastra():
 
 def tutti():
     os.makedirs(FUORI, exist_ok=True)
-    cammina(); corri(); abbassati(); salta(); usa(); pausa(); aspira(); spruzza(); mouse(False); mouse(True); lastra()
+    cammina(); corri(); abbassati(); salta(); usa(); pausa(); aspira(); spruzza(); mouse(False); mouse(True); levetta(); lastra()
 
 
 if __name__ == "__main__":
