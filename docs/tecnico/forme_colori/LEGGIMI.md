@@ -38,10 +38,10 @@ Sempre un `Decal` su una superficie vera, con un filo di luce propria (0,35), ne
 |---|---|---|
 | pozze | `scripts/risalita/stanza_pozze.gd` (`_forme`) | 20 forme sulla passerella, a 30 cm dal bordino delle 16 pozze di fuori, 42 cm |
 | cartello delle pozze | `scripts/risalita/cartello_pozze.gd` | dentro i tre quadratini, 5 cm (netta), solo sullo strato del cartello |
-| acquari | `scripts/game/enigma_acquari.gd` (`_forme`) | base dei due alti a 17° verso il miscuglio, 1,22 m, 32 cm; nel foglio sopra i tre secchielli (8 cm) e nella vasca verde (16 cm) |
+| acquari | `scripts/game/enigma_acquari.gd` (`_forme`) | base dei due alti a 17° verso il miscuglio, 1,22 m, 32 cm; nel foglio sopra i tre secchielli (8 cm) e nella vasca verde (16 cm), tutte nella versione netta |
 | miscuglio | `scripts/game/enigma_acquari.gd` | base bassa verso la scala della pedana, 35 cm: foglia se risolto, triangolo se torbido, niente prima e nel gorgo |
 | giocattoli | `scripts/game/enigma_giocattoli.gd` | al centro del mosaico di ogni cerchio, 40 cm (scende col piatto); nel disegno guida accanto a ogni cerchio, 8 cm |
-| turbine | `scripts/tecnici/tecnici.gd` (`_forme`) | sul fronte del basamento sotto ogni turbina (alto 30 cm), 28 cm |
+| turbine | `scripts/tecnici/tecnici.gd` (`_forme`) | sul fronte del basamento sotto ogni turbina (alto 30 cm), 28 cm; sotto la gialla 55 cm a sinistra del centro, lontano dal tubo di gomma che sale sul basamento |
 | schema delle pompe | `scripts/tecnici/tecnici.gd` | sotto ogni pompa disegnata, nella fascia libera sotto i puntini, 22 cm |
 | spia della piscina | `scripts/game/piscina_onde.gd` (`_forme_spia`) | sul muro a sinistra del lampeggiante, 20 cm: sole quando lampeggia giallo, foglia quando è verde |
 

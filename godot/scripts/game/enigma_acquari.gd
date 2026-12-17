@@ -90,7 +90,9 @@ const FORMA_MISURA := 0.32
 const FORMA_MISTO := Vector3(1.547, -0.38, 0.625)
 const FORMA_MISTO_FUORI := Vector3(0.89, 0.0, 0.456)
 ## Nel foglio dei bambini (uv della texture disegno_bambini.jpg): i tre secchielli, giallo, giallo e blu, e la vasca
-## verde; la forma sta sopra ognuno (accanto non c'è posto: fra i secchielli i più, sotto la freccia).
+## verde; la forma sta sopra ognuno (accanto non c'è posto: fra i secchielli i più, sotto la freccia). Tutte nella
+## versione netta, col bordo bianco pieno come nel cartello delle pozze (anche la foglia, 16 cm: col bordo sottile, sul
+## verde della vasca, era un contorno chiaro troppo tenue; ritocco del coordinatore del 17 dicembre).
 const FORME_FOGLIO := [
 	[Vector2(0.175, 0.185), "giallo", 0.08],
 	[Vector2(0.526, 0.185), "giallo", 0.08],
@@ -164,7 +166,7 @@ func _forme() -> void:
 	var dis := get_node_or_null(^"Disegno/Modello") as MeshInstance3D
 	if dis:
 		for f in FORME_FOGLIO:
-			FormeColori.metti_su_uv(dis, f[0], f[1], f[2])
+			FormeColori.metti_su_uv(dis, f[0], f[1], f[2], 0.04, true)
 
 
 ## Il bambino col cubo davanti al disegno (build 0.5.0, GDD «l'apparizione agli acquari», posa di mascotte: Bambino in

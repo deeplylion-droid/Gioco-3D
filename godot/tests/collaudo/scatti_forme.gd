@@ -14,7 +14,9 @@ extends Node
 ## Ogni scatto dopo 12 fotogrammi disegnati.
 ## Uso (renderer vero, sotto il render.lock, con almeno 13,5 GB liberi):
 ##   xvfb-run -a -s "-screen 0 1280x720x24" godot --path godot --rendering-driver vulkan --resolution 1280x720 \
-##     --fixed-fps 60 --script res://tests/run.gd -- res://tests/collaudo/scatti_forme.gd <cartella> <risalita|sala|tecnici>
+##     --fixed-fps 60 --script res://tests/run.gd -- res://tests/collaudo/scatti_forme.gd <cartella> <risalita|sala|tecnici> \
+##     [scatti]
+## [scatti]: solo quelli con questi nomi, separati da virgole (per esempio foglio_acquari_forme_accese).
 
 const SALA := "res://scenes/sala_principale.tscn"
 const PARTI := ["Sala", "LuciSala", "Gioco/EnigmaAcquari", "Piscina", "Polaroid/Polaroid05"]
@@ -24,6 +26,7 @@ var raggio := 22.0
 var _radice: Node3D
 var _prima := {}
 var _accese := {}
+var _solo := PackedStringArray()
 
 
 func _ready() -> void:
@@ -49,6 +52,8 @@ func _run() -> void:
 	var a := OS.get_cmdline_user_args()
 	cartella = a[1] if a.size() > 1 else OS.get_user_data_dir()
 	var modo := a[2] if a.size() > 2 else "risalita"
+	if a.size() > 3:
+		_solo = a[3].split(",")
 	DirAccess.make_dir_recursive_absolute(cartella)
 	Game.pause_on_focus_loss = false
 	GameState.save_to_disk = false
@@ -78,6 +83,8 @@ func _giocatore(padre: Node) -> Player:
 
 
 func _guarda(p: Player, piedi: Vector3, punto: Vector3, nome: String, cadi := 4) -> void:
+	if not _solo.is_empty() and not _solo.has(nome):
+		return
 	RenderingServer.render_loop_enabled = false
 	p.teleport(piedi, 0.0, 0.0)
 	await _fisica(cadi)
@@ -299,6 +306,11 @@ func _tecnici() -> void:
 	# e la rossa insieme, poi la blu
 	await _guarda(p, sala.to_global(Vector3(-3.25, 0.0, 1.0)), sala.to_global(Vector3(-3.25, 0.35, -1.1)), "turbine_forme_accese", 30)
 	await _guarda(p, sala.to_global(Vector3(3.5, 0.0, 1.0)), sala.to_global(Vector3(3.5, 0.35, -1.1)), "turbina_blu_forme_accese", 30)
+	# il sole sotto la turbina gialla dalla strada di chi arriva dal tunnel della camera delle onde: all'ingresso, davanti
+	# alla pompa gialla e da davanti alla rossa (il tubo di gomma che sale sul basamento a x -5,3 non lo copre)
+	var sole := sala.to_global(Vector3(-6.05, 0.2, -1.1))
+	for v in [[Vector3(-9.0, 0.0, 2.2), "ingresso"], [Vector3(-5.5, 0.0, 0.6), "davanti"], [Vector3(-3.0, 0.0, 0.8), "da_est"]]:
+		await _guarda(p, sala.to_global(v[0]), sole, "turbina_gialla_%s_forme_accese" % v[1], 30)
 	# lo schema sul muro est, da 2,3 m davanti (lungo la sua normale vera)
 	var schema := sala.find_child("SCHEMA_pompe", true, false) as MeshInstance3D
 	var fs = FormeColori.punto_uv(schema, Vector2(0.5, 0.5)) if schema else null

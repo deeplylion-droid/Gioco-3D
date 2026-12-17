@@ -356,10 +356,13 @@ func _decal() -> void:
 
 # --- Forme sui colori (build 0.6.0, opzione «Forme sui colori», FormeColori) ------------------------
 
-## Le turbine della sala pompe (coordinate del glTF): x del centro di ogni pompa e il suo colore (TURBINA_1 gialla,
-## TURBINA_2 rossa, TURBINA_3 blu). La forma sta sul fronte del basamento di cemento, proprio sotto la turbina: il fronte
-## è il piano z = -1,1, alto 30 cm (la turbina, 5 cm davanti, comincia a 45 cm da terra), così la forma è larga 28 cm.
-const FORME_TURBINE := [[-5.5, "giallo"], [-1.0, "rosso"], [3.5, "blu"]]
+## Le turbine della sala pompe (coordinate del glTF): x della forma e il suo colore (TURBINA_1 gialla, TURBINA_2 rossa,
+## TURBINA_3 blu). La forma sta sul fronte del basamento di cemento, sotto la turbina: il fronte è il piano z = -1,1, alto
+## 30 cm (la turbina, 5 cm davanti, comincia a 45 cm da terra), così la forma è larga 28 cm. Sotto la gialla sta 55 cm a
+## sinistra del centro (x -6,05; la turbina va da -6,25 a -4,75): al centro il tubo di gomma che sale sul basamento a
+## x -5,3, 16 cm davanti, ne copriva un bordo a chi arriva dalla stanza (ritocco del coordinatore del 17 dicembre;
+## misurata dalla strada, dall'ingresso del tunnel fino alla pompa rossa, si vede tutta da ogni punto).
+const FORME_TURBINE := [[-6.05, "giallo"], [-1.0, "rosso"], [3.5, "blu"]]
 const FORMA_TURBINA_MISURA := 0.28
 ## Nello schema delle pompe sul muro est (uv della texture schema_pompe_Color.jpg, assets_src: ambienti2_texture_derivate.py):
 ## sotto ogni pompa disegnata, nella fascia libera fra i puntini dell'ordine e la cornice. Da sinistra blu, giallo, rosso.

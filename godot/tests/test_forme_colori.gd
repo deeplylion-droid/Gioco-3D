@@ -82,6 +82,8 @@ func _run() -> void:
 	var fo := _sotto(forme, ea.get_node(^"Disegno/Modello")).map(_colore)
 	fo.sort()
 	check(fo == ["blu", "giallo", "giallo", "verde"], "acquari: nel foglio i due secchielli gialli, il blu e la vasca verde %s" % [fo])
+	check(_sotto(forme, ea.get_node(^"Disegno/Modello")).all(func(d: Decal) -> bool: return d.texture_albedo.resource_path.ends_with("_netta.png")),
+		"acquari: nel foglio tutte col bordo bianco pieno (la versione netta)")
 	# i giocattoli: al centro di ogni cerchio, del suo colore; e nel disegno guida
 	var ok_cerchi := true
 	for i in 3:
@@ -100,9 +102,10 @@ func _run() -> void:
 		var tb := sala_pompe.find_child("TURBINA_%d" % k, true, false) as Node3D
 		var colore: String = ["giallo", "rosso", "blu"][k - 1]
 		for d in _figlie(forme, sala_pompe):
+			# (sotto la turbina, larga 1,5 m: tutta la forma, 28 cm, dentro la sua larghezza)
 			var dx := absf(sala_pompe.to_local(d.global_position).x - sala_pompe.to_local(tb.global_position).x)
 			var sotto := d.global_position.y < tb.global_position.y
-			if dx < 0.05 and sotto and _colore(d) == colore:
+			if dx < 0.75 - d.size.x * 0.5 and sotto and _colore(d) == colore:
 				ok_turbine += 1
 	check(ok_turbine == 3 and _figlie(forme, sala_pompe).size() == 3, "turbine: sotto ogni turbina la forma del suo colore (gialla sole, rossa cuore, blu goccia)")
 	# lo schema: da sinistra blu, giallo, rosso, come le pompe disegnate

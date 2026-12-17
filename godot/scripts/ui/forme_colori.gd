@@ -59,9 +59,11 @@ static func texture_di(colore: String, netta := false) -> Texture2D:
 ## Mette la forma del colore [param colore] come Decal figlio di [param padre], con la trasformazione [param dove]
 ## (locale a padre: l'asse -Y del Decal è la direzione in cui proietta, verso la superficie; la cima della forma va
 ## verso -Z) e larga [param misura] m; proietta sulle mesh degli strati [param strati].
-## Sotto [constant NETTA_SOTTO] usa la versione netta. Ritorna il Decal (null se il colore non ha forma).
-static func metti(padre: Node3D, dove: Transform3D, colore: String, misura: float, spessore := 0.12, strati := 1) -> Decal:
-	var t := texture_di(colore, misura < NETTA_SOTTO)
+## Sotto [constant NETTA_SOTTO], o con [param netta], usa la versione netta. Ritorna il Decal (null se il colore non ha
+## forma).
+static func metti(padre: Node3D, dove: Transform3D, colore: String, misura: float, spessore := 0.12, strati := 1,
+		netta := false) -> Decal:
+	var t := texture_di(colore, netta or misura < NETTA_SOTTO)
 	if t == null:
 		return null
 	var d := Decal.new()
@@ -163,14 +165,16 @@ static func punto_uv(mi: MeshInstance3D, uv: Vector2) -> Variant:
 ## Mette la forma del colore [param colore] sul punto [param uv] della texture della mesh [param mi] (un disegno, lo
 ## schema delle pompe, il mosaico di un cerchio), larga [param misura] m e diritta come la texture. È figlia di
 ## [param mi] (si muove con lei) ma senza la sua scala; proietta solo su [param mi], che prende lo strato
-## [constant STRATO]. [param mi] deve essere già nella scena. Ritorna il Decal (null se uv non è sulla mesh).
-static func metti_su_uv(mi: MeshInstance3D, uv: Vector2, colore: String, misura: float, spessore := 0.04) -> Decal:
+## [constant STRATO]. [param mi] deve essere già nella scena. [param netta]: la versione netta anche sopra
+## [constant NETTA_SOTTO]. Ritorna il Decal (null se uv non è sulla mesh).
+static func metti_su_uv(mi: MeshInstance3D, uv: Vector2, colore: String, misura: float, spessore := 0.04,
+		netta := false) -> Decal:
 	var xf = punto_uv(mi, uv)
 	if xf == null:
 		push_warning("FormeColori: uv %s fuori da %s" % [uv, mi.name if mi else "null"])
 		return null
 	Strati.metti(mi, mi.layers | STRATO)
-	var d := metti(mi, Transform3D.IDENTITY, colore, misura, spessore, STRATO)
+	var d := metti(mi, Transform3D.IDENTITY, colore, misura, spessore, STRATO, netta)
 	if d:
 		var g := mi.global_transform * (xf as Transform3D)
 		d.global_transform = Transform3D(g.basis.orthonormalized(), g.origin)
