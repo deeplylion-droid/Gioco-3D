@@ -128,7 +128,7 @@ jobs:
           ( sleep 20; tail -F "$prova" 2>/dev/null | sed 's/^/PROVA_LIVE /' ) &
           T=$!
           # le righe del gioco (la qualità automatica, gli errori), con l'ora in cui arrivano
-          ( sleep 5; tail -F "$L" 2>/dev/null | grep --line-buffered -vE 'ALSA|^$' | while IFS= read -r r; do echo "GIOCO_LIVE $(date +%T) $r"; done ) &
+          ( sleep 5; tail -F "$L" 2>/dev/null | grep --line-buffered -vE 'ALSA|^$|^ATTESA ' | while IFS= read -r r; do echo "GIOCO_LIVE $(date +%T) $r"; done ) &
           G=$!
           # il cane da guardia: ogni minuto una riga GUARDIA nel log del job e il dettaglio dei thread in diag_$p.txt
           ( inizio=$(date +%s); n_bt=0; soglie=(15 25 35 50); declare -A tick_prima
@@ -159,9 +159,10 @@ jobs:
               if [ $n_bt -lt 4 ] && [ $fermo -ge ${soglie[$n_bt]} ] && [ $(( adesso - inizio )) -ge 900 ]; then
                 n_bt=$((n_bt + 1))
                 echo "CANE DA GUARDIA $(date +%T): $fermo min senza righe PROVA: backtrace $n_bt (il gioco prosegue)"
+                echo "--- le ultime attese del gioco (ATTESA inizio senza fine = quella ferma):"; grep '^ATTESA ' "$L" | tail -8
                 sudo timeout 600 gdb -q -batch -p $pid -ex "set pagination off" -ex "info threads" -ex "thread apply all bt" > bt_${p}_$n_bt.txt 2>&1
                 echo "--- backtrace $n_bt: thread principale (il primo) e riassunto"
-                awk '/^Thread [0-9]+ /{n++} n<=1' bt_${p}_$n_bt.txt | grep -E '^Thread|^#' | head -60
+                awk '/^Thread 1 /,0' bt_${p}_$n_bt.txt | head -50
                 grep -E '^Thread [0-9]+ ' bt_${p}_$n_bt.txt | head -60
               fi
               if [ $fermo -ge 65 ] && [ $(( adesso - inizio )) -ge 900 ]; then
@@ -172,7 +173,7 @@ jobs:
             done ) &
           W=$!
           set +e
-          timeout 150m xvfb-run -a -s "-screen 0 640x360x24" gioco/JillyJubilee.x86_64 --rendering-driver vulkan --resolution 640x360 -- \
+          timeout 150m xvfb-run -a -s "-screen 0 640x360x24" stdbuf -oL -eL gioco/JillyJubilee.x86_64 --rendering-driver vulkan --resolution 640x360 -- \
             --partenza=torre --muori-dopo=20 --resta=60 --fotogrammi=$FOTOGRAMMI --registro-prova="$prova" > "$L" 2>&1
           codice=$?
           sleep 3
@@ -187,6 +188,7 @@ jobs:
           echo "$p arrivato=$arrivato di_nuovo=$di_nuovo restato=$restato codice=$codice oom=$oom rss_max=${rss_max:-0} swap_max=${swap_max:-0} backtrace=$(ls bt_*.txt 2>/dev/null | wc -l)" | tee esito_$p.txt
           echo "qualità: ${qualita:-nessuna riga}"
           echo "--- le righe PROVA"; cat "$prova" 2>/dev/null | tail -30
+          echo "--- le ultime attese del gioco"; grep '^ATTESA ' "$L" | tail -20
           echo "--- gestore dei crash (stack C++ e GDScript), se c'è"
           grep -n -A80 -E 'Program crashed|handle_crash|GDScript backtrace' "$L" | head -200
           exit 0

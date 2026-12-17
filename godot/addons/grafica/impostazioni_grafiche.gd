@@ -155,7 +155,9 @@ func _attiva_shader_avanzati() -> void:
 	sv.add_child(cam)
 	add_child(sv)
 	cam.current = true
+	printerr("ATTESA inizio impostazioni_grafiche.gd:158 ", Time.get_ticks_msec())
 	RenderingServer.force_draw(false)
+	printerr("ATTESA fine impostazioni_grafiche.gd:158 ", Time.get_ticks_msec())
 	sv.queue_free()
 
 

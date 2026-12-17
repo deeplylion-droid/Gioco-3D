@@ -594,7 +594,9 @@ func _process(_delta: float) -> void:
 	if stato == ResourceLoader.THREAD_LOAD_LOADED:
 		_torre_in_caricamento = false
 		var tg := Time.get_ticks_usec()
+		printerr("ATTESA inizio sala_principale.gd:597 ", Time.get_ticks_msec())
 		var scena := ResourceLoader.load_threaded_get(sala_torre_scena) as PackedScene
+		printerr("ATTESA fine sala_principale.gd:597 ", Time.get_ticks_msec())
 		var tg1 := Time.get_ticks_usec()
 		# tenuta per le ripartenze, con i file dell'inseguimento già arrivati (vedi GameState.tieni)
 		GameState.tieni(sala_torre_scena, scena)
@@ -1112,7 +1114,9 @@ func _aggiorna_sottomarino() -> void:
 		_campioni_tunnel = CampioniTunnel.carica()
 	if stato == ResourceLoader.THREAD_LOAD_LOADED and sala_sottomarino == null:
 		var tg := Time.get_ticks_usec()
+		printerr("ATTESA inizio sala_principale.gd:1115 ", Time.get_ticks_msec())
 		var scena := ResourceLoader.load_threaded_get(sala_sottomarino_scena) as PackedScene
+		printerr("ATTESA fine sala_principale.gd:1115 ", Time.get_ticks_msec())
 		RiscaldamentoShader.segno("tunnel dal thread: load_threaded_get %.1f ms" % ((Time.get_ticks_usec() - tg) / 1000.0))
 		_metti_sottomarino(scena, true)
 

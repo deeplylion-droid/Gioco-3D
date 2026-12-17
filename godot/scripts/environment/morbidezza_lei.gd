@@ -751,7 +751,9 @@ func _esegui_lavori(lavori: Array) -> void:
 	var presi := _presi_altri
 	_presa.unlock()
 	for j in presi:
+		printerr("ATTESA inizio morbidezza_lei.gd:754 ", Time.get_ticks_msec())
 		_finiti.wait()
+		printerr("ATTESA fine morbidezza_lei.gd:754 ", Time.get_ticks_msec())
 	for a: MorbidezzaLei in _aiuti:
 		a._lavori.clear()
 		for chiave in a.parti_usec:
@@ -783,7 +785,9 @@ func _lavora(giro: int, principale: bool) -> void:
 func _raccogli_task(tutti: bool) -> void:
 	for j in range(_task.size() - 1, -1, -1):
 		if tutti or WorkerThreadPool.is_task_completed(_task[j]):
+			printerr("ATTESA inizio morbidezza_lei.gd:786 ", Time.get_ticks_msec())
 			WorkerThreadPool.wait_for_task_completion(_task[j])
+			printerr("ATTESA fine morbidezza_lei.gd:786 ", Time.get_ticks_msec())
 			_task.remove_at(j)
 
 

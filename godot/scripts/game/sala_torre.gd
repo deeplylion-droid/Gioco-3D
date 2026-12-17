@@ -1863,7 +1863,9 @@ func _prepara_triangoli_luci() -> void:
 			await get_tree().process_frame
 			fotogrammi += 1
 		if c >= 0:
+			printerr("ATTESA inizio sala_torre.gd:1866 ", Time.get_ticks_msec())
 			WorkerThreadPool.wait_for_task_completion(c)
+			printerr("ATTESA fine sala_torre.gd:1866 ", Time.get_ticks_msec())
 	if not is_inside_tree():
 		return
 	var tr := Time.get_ticks_usec()

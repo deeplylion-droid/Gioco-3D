@@ -500,7 +500,9 @@ func _disegna_lancia(sv: SubViewport) -> void:
 		await get_tree().process_frame
 		if not is_inside_tree():
 			return
+	printerr("ATTESA inizio riscaldamento_shader.gd:503 ", Time.get_ticks_msec())
 	var scena := ResourceLoader.load_threaded_get(LANCIA) as PackedScene
+	printerr("ATTESA fine riscaldamento_shader.gd:503 ", Time.get_ticks_msec())
 	if scena == null:
 		return
 	# (nascosta mentre entra: il modello e il guanto li costruisce LanceRig nel suo _ready, e accesi tutti insieme

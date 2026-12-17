@@ -1201,7 +1201,9 @@ func _controlla_thread() -> void:
 	for percorso in _richiesti:
 		var r: Resource = null
 		if Game.stato_thread(percorso) == ResourceLoader.THREAD_LOAD_LOADED:
+			printerr("ATTESA inizio risalita_gioco.gd:1204 ", Time.get_ticks_msec())
 			r = ResourceLoader.load_threaded_get(percorso)
+			printerr("ATTESA fine risalita_gioco.gd:1204 ", Time.get_ticks_msec())
 		if r == null:
 			push_warning("Risalita: %s non caricato nel thread" % percorso)
 		elif percorso == SCENA_FIUME or percorso == SCENA_INFERMERIA:
@@ -1257,7 +1259,9 @@ func _carica_subito() -> bool:
 			# (nessuno è più in corso: ognuno è caricato, o fallito e lo carica load() qui sotto)
 			var r: Resource = null
 			if Game.stato_thread(percorso) == ResourceLoader.THREAD_LOAD_LOADED:
+				printerr("ATTESA inizio risalita_gioco.gd:1260 ", Time.get_ticks_msec())
 				r = ResourceLoader.load_threaded_get(percorso)
+				printerr("ATTESA fine risalita_gioco.gd:1260 ", Time.get_ticks_msec())
 			if percorso == SCENA_FIUME:
 				f = r as PackedScene
 			elif percorso == SCENA_INFERMERIA:

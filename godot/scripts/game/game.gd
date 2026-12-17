@@ -296,7 +296,9 @@ func esci(codice := 0) -> void:
 					in_corso = true
 					aspettati[percorso] = true
 				elif stato == ResourceLoader.THREAD_LOAD_LOADED:
+					printerr("ATTESA inizio game.gd:299 ", Time.get_ticks_msec())
 					ResourceLoader.load_threaded_get(percorso)
+					printerr("ATTESA fine game.gd:299 ", Time.get_ticks_msec())
 			if in_corso:
 				t1 = Time.get_ticks_msec()
 				f = 0

@@ -3759,9 +3759,13 @@ static func _aspetta_compito(id: int) -> void:
 	if not WorkerThreadPool.is_task_completed(id):
 		attese_non_finiti += 1
 		while not WorkerThreadPool.is_task_completed(id):
+			printerr("ATTESA inizio sala_sottomarino.gd:3762 ", Time.get_ticks_msec())
 			RenderingServer.force_sync()
+			printerr("ATTESA fine sala_sottomarino.gd:3762 ", Time.get_ticks_msec())
 			OS.delay_usec(100)
+	printerr("ATTESA inizio sala_sottomarino.gd:3764 ", Time.get_ticks_msec())
 	WorkerThreadPool.wait_for_task_completion(id)
+	printerr("ATTESA fine sala_sottomarino.gd:3764 ", Time.get_ticks_msec())
 	_aperti.erase(id)
 
 

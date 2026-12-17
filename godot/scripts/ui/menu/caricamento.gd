@@ -134,7 +134,9 @@ func _riserva() -> void:
 func _entra() -> void:
 	fase = Fase.INGRESSO
 	_stato.text = "Pronto"
+	printerr("ATTESA inizio caricamento.gd:137 ", Time.get_ticks_msec())
 	var pacchetto := _pacchetto if _pacchetto else ResourceLoader.load_threaded_get(scena) as PackedScene
+	printerr("ATTESA fine caricamento.gd:137 ", Time.get_ticks_msec())
 	if pacchetto == null:
 		_errore("Il caricamento della sala non è riuscito.")
 		return
