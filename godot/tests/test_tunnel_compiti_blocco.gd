@@ -66,7 +66,7 @@ func _fine_caso() -> void:
 ## Aspetta a fotogrammi (il thread principale gira) che tutti i compiti di [param t] siano finiti.
 func _aspetta_compiti(t: SalaSottomarino) -> int:
 	var f := 0
-	while f < 60 * 30 and (t.facce_in_corso() or t._involucri_lavori.any(func(l): return not WorkerThreadPool.is_task_completed(l.compito))):
+	while f < 60 * 30 and (t.facce_in_corso() or t._involucri_lavori.any(func(l): return not SalaSottomarino.compito_finito(l.compito))):
 		await get_tree().process_frame
 		f += 1
 	return f
@@ -99,7 +99,7 @@ func _caso1() -> void:
 	t._avvia_involucri()
 	var n := (load("res://assets/fiume_lento/tartaruga.glb") as PackedScene).instantiate()
 	var mesh_n: Array = n.find_children("*", "MeshInstance3D", true, false).map(func(mi): return (mi as MeshInstance3D).mesh)
-	var in_corso := mesh_n.filter(func(m): return t._facce_lavori.has(m) and not WorkerThreadPool.is_task_completed((t._facce_lavori[m] as SalaSottomarino._LavoroFacce).compito)).size()
+	var in_corso := mesh_n.filter(func(m): return t._facce_lavori.has(m) and not SalaSottomarino.compito_finito((t._facce_lavori[m] as SalaSottomarino._LavoroFacce).compito)).size()
 	var t0 := Time.get_ticks_usec()
 	t.aspetta_facce(n)
 	var ms := (Time.get_ticks_usec() - t0) / 1000.0
