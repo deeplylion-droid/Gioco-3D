@@ -1,0 +1,208 @@
+# Zona 1, fiume lento con lo squalo, unione 0.5.0 d7bad508
+## gioco vero senza schermo (F9 Fiume lento), politica: subisce (mai il getto)
+SQ: F9 fiume: true
+SQ: arrivato, giocatore a (-7.6, -5.4, 66.0), luci 2, checkpoint Risalita/Fiume/Checkpoint/CheckpointIngresso, corrente true
+SQ: triangoli dell'acqua 927
+SQ: paratie ["Paratia1:false", "Paratia2:false", "Paratia3:false"]
+SQ: salito true, tratto Imbarco
+SQ: 0.0 s tratto Imbarco (sbagliato false, imbarco true), squalo ASSENTE, morsi giro 0
+SQ: 0.0 s squalo ASSENTE, dietro 12.00, tratto Imbarco s 0.2
+SQ: 5.3 s COMPARE (tratto Giusto1, s 0.0)
+SQ: 5.3 s tratto Giusto1 (sbagliato false, imbarco false), squalo SEGUE, morsi giro 0
+SQ: 5.3 s squalo SEGUE, dietro 12.00, tratto Giusto1 s 0.0
+SQ: 9.1 s tratto Giusto2 (sbagliato false, imbarco false), squalo CARICA, morsi giro 0
+SQ: 9.1 s squalo CARICA, dietro 12.00, tratto Giusto2 s 0.0
+SQ: 9.6 s ATTACCA (letale true, dietro 5.98, tratto Giusto2)
+SQ: 9.6 s squalo ATTACCO, dietro 5.98, tratto Giusto2 s 5.1
+SQ: 10.5 s squalo MORSO, dietro 0.00, tratto Giusto2 s 14.0
+SQ: 10.7 s MORDE
+SQ: 10.7 s tratto Imbarco (sbagliato false, imbarco true), squalo ASSENTE, morsi giro 1
+SQ: 10.7 s squalo ASSENTE, dietro 12.00, tratto Imbarco s 0.0
+SQ: 10.9 s RIPARTENZA dopo il morso 1 (giro 1): tratto Imbarco s 0.00, ciambella (-32.1, -5.62, 89.1), a bordo true, paratie ["Paratia1:false", "Paratia2:false", "Paratia3:false"] (prima ["Paratia1:false", "Paratia2:false", "Paratia3:false"]), morti 0 -> 1, squalo ASSENTE, letale ora true
+SQ: 16.3 s COMPARE (tratto Giusto1, s 0.0)
+SQ: 16.3 s tratto Giusto1 (sbagliato false, imbarco false), squalo SEGUE, morsi giro 1
+SQ: 16.3 s squalo SEGUE, dietro 12.00, tratto Giusto1 s 0.0
+SQ: 20.2 s tratto Giusto2 (sbagliato false, imbarco false), squalo CARICA, morsi giro 1
+SQ: 20.2 s squalo CARICA, dietro 12.00, tratto Giusto2 s 0.0
+SQ: 20.7 s ATTACCA (letale true, dietro 5.98, tratto Giusto2)
+SQ: 20.7 s squalo ATTACCO, dietro 5.98, tratto Giusto2 s 5.1
+SQ: 21.6 s squalo MORSO, dietro 0.00, tratto Giusto2 s 14.0
+SQ: 21.7 s MORDE
+SQ: 21.7 s tratto Imbarco (sbagliato false, imbarco true), squalo ASSENTE, morsi giro 2
+SQ: 21.7 s squalo ASSENTE, dietro 12.00, tratto Imbarco s 0.0
+SQ: 21.9 s RIPARTENZA dopo il morso 2 (giro 2): tratto Imbarco s 0.00, ciambella (-32.1, -5.62, 89.1), a bordo true, paratie ["Paratia1:false", "Paratia2:false", "Paratia3:false"] (prima ["Paratia1:false", "Paratia2:false", "Paratia3:false"]), morti 0 -> 2, squalo ASSENTE, letale ora false
+SQ: 27.3 s COMPARE (tratto Giusto1, s 0.0)
+SQ: 27.3 s tratto Giusto1 (sbagliato false, imbarco false), squalo SEGUE, morsi giro 2
+SQ: 27.3 s squalo SEGUE, dietro 12.00, tratto Giusto1 s 0.0
+SQ: 31.1 s tratto Giusto2 (sbagliato false, imbarco false), squalo CARICA, morsi giro 2
+SQ: 31.1 s squalo CARICA, dietro 12.00, tratto Giusto2 s 0.0
+SQ: 31.6 s ATTACCA (letale false, dietro 5.98, tratto Giusto2)
+SQ: 31.6 s squalo ATTACCO, dietro 5.98, tratto Giusto2 s 5.1
+SQ: 32.5 s URTO (morsi nel giro 2, letale false)
+SQ: 32.5 s squalo URTO, dietro 0.00, tratto Giusto2 s 14.0
+SQ: 32.7 s squalo SEGUE, dietro 2.40, tratto Giusto2 s 16.6
+SQ: 35.0 s tratto Uscita (sbagliato false, imbarco false), squalo SEGUE, morsi giro 2
+SQ: 35.7 s squalo CARICA, dietro 10.82, tratto Uscita s 7.0
+SQ: 35.7 s dopo l'urto la ciambella ha girato -34 gradi
+SQ: 35.9 s APPRODO, squalo ASSENTE
+SQ: riassunto: morsi 2 (nel giro 0), attacchi 3, scia-pelo al più 0.010 m, origine-pelo mentre segue al più 0.830 m, margine sul fondo il più piccolo -0.22 m, margine sulle sponde il più piccolo 0.43 m, morti 0 -> 2
+SQ: 5 s dopo l'approdo: squalo ASSENTE, visibile false
+SQ: difetti 0
+SQ: finito
+## campioni delle misure (ogni 60 fotogrammi e in attacco)
+SQ: M 5.3 s SEGUE Giusto1 s 0.1 dietro 12.00: origine-pelo -0.000, scia-pelo +0.010, fondo 0.68 sotto l'origine, corpo giù fino a 0.00 sotto (margine +0.68)
+SQ: M 5.5 s SEGUE Giusto1 s 2.3 dietro 12.00: origine-pelo -0.000, scia-pelo +0.010, fondo 0.68 sotto l'origine, corpo giù fino a 0.00 sotto (margine +0.68)
+SQ: M 5.8 s SEGUE Giusto1 s 4.5 dietro 12.00: origine-pelo -0.000, scia-pelo +0.010, fondo 0.68 sotto l'origine, corpo giù fino a 0.00 sotto (margine +0.68)
+SQ: M 6.0 s SEGUE Giusto1 s 6.7 dietro 12.00: origine-pelo -0.000, scia-pelo +0.010, fondo 0.68 sotto l'origine, corpo giù fino a 0.00 sotto (margine +0.68)
+SQ: M 6.2 s SEGUE Giusto1 s 8.9 dietro 12.00: origine-pelo -0.000, scia-pelo +0.010, fondo 0.68 sotto l'origine, corpo giù fino a 0.00 sotto (margine +0.68)
+SQ: M 6.5 s SEGUE Giusto1 s 11.1 dietro 12.00: origine-pelo -0.002, scia-pelo +0.008, fondo 0.68 sotto l'origine, corpo giù fino a 0.00 sotto (margine +0.68)
+SQ: M 6.7 s SEGUE Giusto1 s 13.3 dietro 12.00: origine-pelo -0.002, scia-pelo +0.008, fondo 0.68 sotto l'origine, corpo giù fino a 0.00 sotto (margine +0.68)
+SQ: M 6.9 s SEGUE Giusto1 s 15.5 dietro 12.00: origine-pelo -0.000, scia-pelo +0.010, fondo 0.68 sotto l'origine, corpo giù fino a 0.00 sotto (margine +0.68), sponde 1.46 / inf, mezzo corpo 1.00
+SQ: M 7.2 s SEGUE Giusto1 s 17.7 dietro 12.00: origine-pelo -0.000, scia-pelo +0.010, fondo 0.68 sotto l'origine, corpo giù fino a 0.00 sotto (margine +0.68)
+SQ: M 7.4 s SEGUE Giusto1 s 19.9 dietro 12.00: origine-pelo -0.000, scia-pelo +0.010, fondo 0.68 sotto l'origine, corpo giù fino a 0.00 sotto (margine +0.68)
+SQ: M 7.6 s SEGUE Giusto1 s 22.1 dietro 12.00: origine-pelo -0.000, scia-pelo +0.010, fondo 0.68 sotto l'origine, corpo giù fino a 0.00 sotto (margine +0.68)
+SQ: M 7.9 s SEGUE Giusto1 s 24.3 dietro 12.00: origine-pelo +0.000, scia-pelo +0.010, fondo 0.68 sotto l'origine, corpo giù fino a 0.00 sotto (margine +0.68)
+SQ: M 8.1 s SEGUE Giusto1 s 26.5 dietro 12.00: origine-pelo +0.000, scia-pelo +0.010, fondo 0.68 sotto l'origine, corpo giù fino a 0.00 sotto (margine +0.68)
+SQ: M 8.3 s SEGUE Giusto1 s 28.7 dietro 12.00: origine-pelo -0.000, scia-pelo +0.010, fondo 0.68 sotto l'origine, corpo giù fino a 0.00 sotto (margine +0.68)
+SQ: M 8.5 s SEGUE Giusto1 s 30.9 dietro 12.00: origine-pelo -0.000, scia-pelo +0.010, fondo 0.68 sotto l'origine, corpo giù fino a 0.00 sotto (margine +0.68)
+SQ: M 8.7 s SEGUE Giusto1 s 33.1 dietro 12.00: origine-pelo -0.000, scia-pelo +0.010, fondo 0.68 sotto l'origine, corpo giù fino a 0.00 sotto (margine +0.68)
+SQ: M 8.9 s SEGUE Giusto1 s 35.3 dietro 12.00: origine-pelo +0.000, scia-pelo +0.010, fondo 0.68 sotto l'origine, corpo giù fino a 0.00 sotto (margine +0.68)
+SQ: M 9.1 s SEGUE Giusto1 s 37.5 dietro 12.00: origine-pelo -0.000, scia-pelo +0.010, fondo 0.68 sotto l'origine, corpo giù fino a 0.00 sotto (margine +0.68)
+SQ: M 9.3 s CARICA Giusto2 s 2.0 dietro 9.70: origine-pelo -0.000, scia-pelo +0.010, fondo 0.68 sotto l'origine, corpo giù fino a 0.00 sotto (margine +0.68)
+SQ: M 9.5 s CARICA Giusto2 s 4.2 dietro 7.10: origine-pelo -0.002, scia-pelo +0.008, fondo 0.68 sotto l'origine, corpo giù fino a 0.00 sotto (margine +0.68)
+SQ: M 9.7 s ATTACCO Giusto2 s 5.3 dietro 5.90: origine-pelo -0.002, scia-pelo +0.008, fondo 0.68 sotto l'origine, corpo giù fino a 0.00 sotto (margine +0.68)
+SQ: M 9.7 s ATTACCO Giusto2 s 5.6 dietro 5.65: origine-pelo -0.002, scia-pelo +0.008, fondo 0.68 sotto l'origine, corpo giù fino a 0.00 sotto (margine +0.68)
+SQ: M 9.7 s ATTACCO Giusto2 s 6.0 dietro 5.40: origine-pelo -0.002, scia-pelo +0.008, fondo 0.68 sotto l'origine, corpo giù fino a 0.00 sotto (margine +0.68)
+SQ: M 9.8 s ATTACCO Giusto2 s 6.4 dietro 5.15: origine-pelo -0.002, scia-pelo +0.008, fondo 0.68 sotto l'origine, corpo giù fino a 0.00 sotto (margine +0.68)
+SQ: M 9.8 s ATTACCO Giusto2 s 6.7 dietro 4.90: origine-pelo -0.002, scia-pelo +0.008, fondo 0.68 sotto l'origine, corpo giù fino a 0.00 sotto (margine +0.68), sponde 3.15 / inf, mezzo corpo 0.92
+SQ: M 9.8 s ATTACCO Giusto2 s 7.1 dietro 4.65: origine-pelo -0.002, scia-pelo +0.008, fondo 0.68 sotto l'origine, corpo giù fino a 0.00 sotto (margine +0.68), sponde inf / 1.99, mezzo corpo 0.95
+SQ: M 9.9 s ATTACCO Giusto2 s 7.5 dietro 4.40: origine-pelo -0.000, scia-pelo +0.010, fondo 0.68 sotto l'origine, corpo giù fino a 0.00 sotto (margine +0.68), sponde 1.67 / 1.91, mezzo corpo 0.99
+SQ: M 9.9 s ATTACCO Giusto2 s 7.8 dietro 4.15: origine-pelo -0.000, scia-pelo +0.010, fondo 0.68 sotto l'origine, corpo giù fino a 0.00 sotto (margine +0.68), sponde 1.44 / inf, mezzo corpo 1.01
+SQ: M 9.9 s ATTACCO Giusto2 s 8.2 dietro 3.90: origine-pelo -0.000, scia-pelo +0.010, fondo 0.68 sotto l'origine, corpo giù fino a 0.00 sotto (margine +0.68)
+SQ: M 10.0 s ATTACCO Giusto2 s 8.6 dietro 3.65: origine-pelo -0.000, scia-pelo +0.010, fondo 0.68 sotto l'origine, corpo giù fino a 0.00 sotto (margine +0.68)
+SQ: M 10.0 s ATTACCO Giusto2 s 8.9 dietro 3.40: origine-pelo -0.000, scia-pelo +0.010, fondo 0.68 sotto l'origine, corpo giù fino a 0.00 sotto (margine +0.68)
+SQ: M 10.1 s ATTACCO Giusto2 s 9.3 dietro 3.15: origine-pelo -0.000, scia-pelo +0.010, fondo 0.68 sotto l'origine, corpo giù fino a 0.00 sotto (margine +0.68)
+SQ: M 10.1 s ATTACCO Giusto2 s 9.7 dietro 2.90: origine-pelo -0.000, scia-pelo +0.010, fondo 0.68 sotto l'origine, corpo giù fino a 0.00 sotto (margine +0.68)
+SQ: M 10.1 s ATTACCO Giusto2 s 10.0 dietro 2.65: origine-pelo -0.000, scia-pelo +0.010, fondo 0.68 sotto l'origine, corpo giù fino a 0.00 sotto (margine +0.68)
+SQ: M 10.2 s ATTACCO Giusto2 s 10.4 dietro 2.40: origine-pelo -0.000, scia-pelo +0.010, fondo 0.68 sotto l'origine, corpo giù fino a 0.00 sotto (margine +0.68)
+SQ: M 10.2 s ATTACCO Giusto2 s 10.8 dietro 2.15: origine-pelo -0.000, scia-pelo +0.010, fondo 0.68 sotto l'origine, corpo giù fino a 0.00 sotto (margine +0.68)
+SQ: M 10.3 s ATTACCO Giusto2 s 11.1 dietro 1.90: origine-pelo +0.000, scia-pelo +0.010, fondo 0.68 sotto l'origine, corpo giù fino a 0.00 sotto (margine +0.68)
+SQ: M 10.3 s ATTACCO Giusto2 s 11.5 dietro 1.65: origine-pelo -0.000, scia-pelo +0.010, fondo 0.68 sotto l'origine, corpo giù fino a 0.00 sotto (margine +0.68)
+SQ: M 10.3 s ATTACCO Giusto2 s 11.9 dietro 1.40: origine-pelo -0.000, scia-pelo +0.010, fondo 0.68 sotto l'origine, corpo giù fino a 0.00 sotto (margine +0.68)
+SQ: M 10.4 s ATTACCO Giusto2 s 12.2 dietro 1.15: origine-pelo -0.000, scia-pelo +0.010, fondo 0.68 sotto l'origine, corpo giù fino a 0.00 sotto (margine +0.68)
+SQ: M 10.4 s ATTACCO Giusto2 s 12.6 dietro 0.90: origine-pelo -0.000, scia-pelo +0.010, fondo 0.68 sotto l'origine, corpo giù fino a 0.00 sotto (margine +0.68)
+SQ: M 10.4 s ATTACCO Giusto2 s 13.0 dietro 0.65: origine-pelo -0.000, scia-pelo +0.010, fondo 0.68 sotto l'origine, corpo giù fino a 0.00 sotto (margine +0.68)
+SQ: M 10.5 s ATTACCO Giusto2 s 13.3 dietro 0.40: origine-pelo -0.000, scia-pelo +0.010, fondo 0.68 sotto l'origine, corpo giù fino a 0.00 sotto (margine +0.68)
+SQ: M 10.5 s ATTACCO Giusto2 s 13.7 dietro 0.15: origine-pelo -0.000, scia-pelo +0.010, fondo 0.68 sotto l'origine, corpo giù fino a 0.00 sotto (margine +0.68)
+SQ: M 16.3 s SEGUE Giusto1 s 0.2 dietro 12.00: origine-pelo -0.000, scia-pelo +0.010, fondo 0.68 sotto l'origine, corpo giù fino a 0.00 sotto (margine +0.68)
+SQ: M 16.5 s SEGUE Giusto1 s 2.4 dietro 12.00: origine-pelo -0.000, scia-pelo +0.010, fondo 0.68 sotto l'origine, corpo giù fino a 0.00 sotto (margine +0.68)
+SQ: M 16.8 s SEGUE Giusto1 s 4.6 dietro 12.00: origine-pelo +0.000, scia-pelo +0.010, fondo 0.68 sotto l'origine, corpo giù fino a 0.00 sotto (margine +0.68)
+SQ: M 17.0 s SEGUE Giusto1 s 6.8 dietro 12.00: origine-pelo +0.000, scia-pelo +0.010, fondo 0.68 sotto l'origine, corpo giù fino a 0.00 sotto (margine +0.68)
+SQ: M 17.2 s SEGUE Giusto1 s 9.0 dietro 12.00: origine-pelo +0.000, scia-pelo +0.010, fondo 0.68 sotto l'origine, corpo giù fino a 0.00 sotto (margine +0.68)
+SQ: M 17.4 s SEGUE Giusto1 s 11.2 dietro 12.00: origine-pelo -0.002, scia-pelo +0.008, fondo 0.68 sotto l'origine, corpo giù fino a 0.00 sotto (margine +0.68)
+SQ: M 17.7 s SEGUE Giusto1 s 13.4 dietro 12.00: origine-pelo -0.002, scia-pelo +0.008, fondo 0.68 sotto l'origine, corpo giù fino a 0.00 sotto (margine +0.68)
+SQ: M 17.9 s SEGUE Giusto1 s 15.6 dietro 12.00: origine-pelo -0.000, scia-pelo +0.010, fondo 0.68 sotto l'origine, corpo giù fino a 0.00 sotto (margine +0.68), sponde 1.45 / inf, mezzo corpo 1.00
+SQ: M 18.1 s SEGUE Giusto1 s 17.8 dietro 12.00: origine-pelo -0.000, scia-pelo +0.010, fondo 0.68 sotto l'origine, corpo giù fino a 0.00 sotto (margine +0.68)
+SQ: M 18.3 s SEGUE Giusto1 s 20.0 dietro 12.00: origine-pelo -0.000, scia-pelo +0.010, fondo 0.68 sotto l'origine, corpo giù fino a 0.00 sotto (margine +0.68)
+SQ: M 18.5 s SEGUE Giusto1 s 22.2 dietro 12.00: origine-pelo -0.000, scia-pelo +0.010, fondo 0.68 sotto l'origine, corpo giù fino a 0.00 sotto (margine +0.68)
+SQ: M 18.8 s SEGUE Giusto1 s 24.4 dietro 12.00: origine-pelo +0.000, scia-pelo +0.010, fondo 0.68 sotto l'origine, corpo giù fino a 0.00 sotto (margine +0.68)
+SQ: M 19.0 s SEGUE Giusto1 s 26.6 dietro 12.00: origine-pelo -0.000, scia-pelo +0.010, fondo 0.68 sotto l'origine, corpo giù fino a 0.00 sotto (margine +0.68)
+SQ: M 19.2 s SEGUE Giusto1 s 28.8 dietro 12.00: origine-pelo +0.000, scia-pelo +0.010, fondo 0.68 sotto l'origine, corpo giù fino a 0.00 sotto (margine +0.68)
+SQ: M 19.4 s SEGUE Giusto1 s 31.0 dietro 12.00: origine-pelo +0.000, scia-pelo +0.010, fondo 0.68 sotto l'origine, corpo giù fino a 0.00 sotto (margine +0.68)
+SQ: M 19.7 s SEGUE Giusto1 s 33.2 dietro 12.00: origine-pelo -0.000, scia-pelo +0.010, fondo 0.68 sotto l'origine, corpo giù fino a 0.00 sotto (margine +0.68)
+SQ: M 19.9 s SEGUE Giusto1 s 35.4 dietro 12.00: origine-pelo +0.000, scia-pelo +0.010, fondo 0.68 sotto l'origine, corpo giù fino a 0.00 sotto (margine +0.68)
+SQ: M 20.1 s SEGUE Giusto1 s 37.6 dietro 12.00: origine-pelo -0.000, scia-pelo +0.010, fondo 0.68 sotto l'origine, corpo giù fino a 0.00 sotto (margine +0.68)
+SQ: M 20.4 s CARICA Giusto2 s 2.1 dietro 9.57: origine-pelo +0.000, scia-pelo +0.010, fondo 0.68 sotto l'origine, corpo giù fino a 0.00 sotto (margine +0.68)
+SQ: M 20.6 s CARICA Giusto2 s 4.3 dietro 6.97: origine-pelo -0.002, scia-pelo +0.008, fondo 0.68 sotto l'origine, corpo giù fino a 0.00 sotto (margine +0.68)
+SQ: M 20.7 s ATTACCO Giusto2 s 5.4 dietro 5.83: origine-pelo -0.002, scia-pelo +0.008, fondo 0.68 sotto l'origine, corpo giù fino a 0.00 sotto (margine +0.68)
+SQ: M 20.7 s ATTACCO Giusto2 s 5.8 dietro 5.58: origine-pelo -0.002, scia-pelo +0.008, fondo 0.68 sotto l'origine, corpo giù fino a 0.00 sotto (margine +0.68)
+SQ: M 20.8 s ATTACCO Giusto2 s 6.1 dietro 5.32: origine-pelo -0.002, scia-pelo +0.008, fondo 0.68 sotto l'origine, corpo giù fino a 0.00 sotto (margine +0.68)
+SQ: M 20.8 s ATTACCO Giusto2 s 6.5 dietro 5.07: origine-pelo -0.002, scia-pelo +0.008, fondo 0.68 sotto l'origine, corpo giù fino a 0.00 sotto (margine +0.68)
+SQ: M 20.8 s ATTACCO Giusto2 s 6.9 dietro 4.82: origine-pelo -0.002, scia-pelo +0.008, fondo 0.68 sotto l'origine, corpo giù fino a 0.00 sotto (margine +0.68), sponde 2.86 / inf, mezzo corpo 0.93
+SQ: M 20.9 s ATTACCO Giusto2 s 7.2 dietro 4.57: origine-pelo -0.002, scia-pelo +0.008, fondo 0.68 sotto l'origine, corpo giù fino a 0.00 sotto (margine +0.68)
+SQ: M 20.9 s ATTACCO Giusto2 s 7.6 dietro 4.32: origine-pelo -0.000, scia-pelo +0.010, fondo 0.68 sotto l'origine, corpo giù fino a 0.00 sotto (margine +0.68), sponde 1.49 / 1.94, mezzo corpo 0.99
+SQ: M 21.0 s ATTACCO Giusto2 s 8.0 dietro 4.07: origine-pelo -0.000, scia-pelo +0.010, fondo 0.68 sotto l'origine, corpo giù fino a 0.00 sotto (margine +0.68)
+SQ: M 21.0 s ATTACCO Giusto2 s 8.3 dietro 3.83: origine-pelo -0.000, scia-pelo +0.010, fondo 0.68 sotto l'origine, corpo giù fino a 0.00 sotto (margine +0.68)
+SQ: M 21.0 s ATTACCO Giusto2 s 8.7 dietro 3.58: origine-pelo -0.000, scia-pelo +0.010, fondo 0.68 sotto l'origine, corpo giù fino a 0.00 sotto (margine +0.68)
+SQ: M 21.1 s ATTACCO Giusto2 s 9.1 dietro 3.33: origine-pelo -0.000, scia-pelo +0.010, fondo 0.68 sotto l'origine, corpo giù fino a 0.00 sotto (margine +0.68)
+SQ: M 21.1 s ATTACCO Giusto2 s 9.4 dietro 3.08: origine-pelo -0.000, scia-pelo +0.010, fondo 0.68 sotto l'origine, corpo giù fino a 0.00 sotto (margine +0.68)
+SQ: M 21.1 s ATTACCO Giusto2 s 9.8 dietro 2.83: origine-pelo -0.000, scia-pelo +0.010, fondo 0.68 sotto l'origine, corpo giù fino a 0.00 sotto (margine +0.68)
+SQ: M 21.2 s ATTACCO Giusto2 s 10.2 dietro 2.58: origine-pelo +0.000, scia-pelo +0.010, fondo 0.68 sotto l'origine, corpo giù fino a 0.00 sotto (margine +0.68)
+SQ: M 21.2 s ATTACCO Giusto2 s 10.5 dietro 2.33: origine-pelo +0.000, scia-pelo +0.010, fondo 0.68 sotto l'origine, corpo giù fino a 0.00 sotto (margine +0.68)
+SQ: M 21.2 s ATTACCO Giusto2 s 10.9 dietro 2.08: origine-pelo -0.000, scia-pelo +0.010, fondo 0.68 sotto l'origine, corpo giù fino a 0.00 sotto (margine +0.68)
+## politica: getto sul muso
+SQ: F9 fiume: true
+SQ: arrivato, giocatore a (-7.6, -5.4, 66.0), luci 2, checkpoint Risalita/Fiume/Checkpoint/CheckpointIngresso, corrente true
+SQ: triangoli dell'acqua 927
+SQ: paratie ["Paratia1:false", "Paratia2:false", "Paratia3:false"]
+SQ: salito true, tratto Imbarco
+SQ: 0.0 s tratto Imbarco (sbagliato false, imbarco true), squalo ASSENTE, morsi giro 0
+SQ: 0.0 s squalo ASSENTE, dietro 12.00, tratto Imbarco s 0.2
+SQ: 5.4 s COMPARE (tratto Giusto1, s 0.0)
+SQ: 5.4 s tratto Giusto1 (sbagliato false, imbarco false), squalo SEGUE, morsi giro 0
+SQ: 5.4 s squalo SEGUE, dietro 12.00, tratto Giusto1 s 0.0
+SQ: 9.1 s tratto Giusto2 (sbagliato false, imbarco false), squalo CARICA, morsi giro 0
+SQ: 9.1 s squalo CARICA, dietro 12.00, tratto Giusto2 s 0.0
+SQ: 9.6 s ATTACCA (letale true, dietro 5.98, tratto Giusto2)
+SQ: 9.6 s squalo ATTACCO, dietro 5.98, tratto Giusto2 s 5.1
+SQ: 9.8 s RESPINTO
+SQ: 9.8 s squalo RESPINTO, dietro 4.52, tratto Giusto2 s 7.7
+SQ: 10.2 s squalo SEGUE, dietro 6.63, tratto Giusto2 s 11.6
+SQ: 12.8 s tratto Uscita (sbagliato false, imbarco false), squalo SEGUE, morsi giro 0
+SQ: 13.4 s squalo CARICA, dietro 11.39, tratto Uscita s 5.6
+SQ: 13.7 s APPRODO, squalo ASSENTE
+SQ: riassunto: morsi 0 (nel giro 0), attacchi 1, scia-pelo al più 0.010 m, origine-pelo mentre segue al più 0.890 m, margine sul fondo il più piccolo -0.22 m, margine sulle sponde il più piccolo 0.45 m, morti 0 -> 0
+SQ: 5 s dopo l'approdo: squalo ASSENTE, visibile false
+SQ: difetti 0
+SQ: finito
+## renderer vero (fiume_gioco_prova): posti e misure
+QS: curva più stretta: Giusto1 a 6.0 m (15 gradi in 6 m)
+QS: curva: tratto Giusto1 a 12.0/37.7 m, squalo SEGUE
+QS: curva segue_03m: squalo a 3.38 m dalla camera (dietro 3.00), origine (22.334, -0.22, 8.793), pelo della guida -0.220, scia (22.334, -0.21, 8.793)
+QS: curva segue_06m: squalo a 6.18 m dalla camera (dietro 6.00), origine (23.254, -0.22, 5.941), pelo della guida -0.220, scia (23.254, -0.21, 5.941)
+QS: curva segue_12m: squalo a 11.98 m dalla camera (dietro 12.00), origine (24.0, -0.22, 0.004), pelo della guida -0.220, scia (24.0, -0.21, 0.004)
+QS: curva attacco_6m: squalo a 5.80 m dalla camera (dietro 5.60), origine (23.151, -0.22, 6.328), pelo della guida -0.220, scia (23.151, -0.21, 6.328)
+QS: curva attacco_3m: squalo a 3.36 m dalla camera (dietro 2.98), origine (22.324, -0.22, 8.817), pelo della guida -0.220, scia (22.324, -0.21, 8.817)
+QS: posti fatti ["curva", "chiaro", "buio"]
+QS: imbarco: squalo ASSENTE, visibile false
+QS: curva più stretta: Giusto1 a 6.0 m (15 gradi in 6 m)
+QS: chiaro: tratto Giusto1 a 25.7/37.7 m, squalo SEGUE
+QS: chiaro segue_03m: squalo a 3.35 m dalla camera (dietro 3.00), origine (14.037, -0.22, 19.475), pelo della guida -0.220, scia (14.037, -0.21, 19.475)
+QS: chiaro segue_03m: corpo (AABB) giù fino a y -0.22, fondo a y -0.90 (margine +0.68); affondo 0.00; sponde a - / - m, AABB largo 3.17 x 2.93
+QS: chiaro segue_06m: squalo a 6.17 m dalla camera (dietro 6.00), origine (16.356, -0.22, 17.576), pelo della guida -0.220, scia (16.356, -0.21, 17.576)
+QS: chiaro segue_06m: corpo (AABB) giù fino a y -0.22, fondo a y -0.90 (margine +0.68); affondo 0.00; sponde a - / - m, AABB largo 3.11 x 3.06
+QS: chiaro segue_12m: squalo a 11.97 m dalla camera (dietro 12.00), origine (20.198, -0.22, 12.987), pelo della guida -0.220, scia (20.198, -0.21, 12.987)
+QS: chiaro segue_12m: corpo (AABB) giù fino a y -0.22, fondo a y -0.90 (margine +0.68); affondo 0.00; sponde a - / - m, AABB largo 2.85 x 3.18
+QS: chiaro attacco_6m: squalo a 5.79 m dalla camera (dietro 5.60), origine (16.065, -0.22, 17.85), pelo della guida -0.220, scia (16.065, -0.21, 17.85)
+QS: chiaro attacco_6m: corpo (AABB) giù fino a y -0.22, fondo a y -0.90 (margine +0.68); affondo 0.00; sponde a - / - m, AABB largo 3.13 x 3.03
+QS: chiaro attacco_3m: squalo a 3.33 m dalla camera (dietro 2.98), origine (14.017, -0.22, 19.49), pelo della guida -0.220, scia (14.017, -0.21, 19.49)
+QS: chiaro attacco_3m: corpo (AABB) giù fino a y -0.22, fondo a y -0.90 (margine +0.68); affondo 0.00; sponde a - / - m, AABB largo 3.17 x 2.92
+QS: chiaro respinto_affondo_04: squalo a 3.40 m dalla camera (dietro 2.82), origine (13.896, -0.61, 19.579), pelo della guida -0.220, scia (13.896, -0.21, 19.579)
+QS: chiaro respinto_affondo_04: corpo (AABB) giù fino a y -0.61, fondo a y -0.90 (margine +0.29); affondo 0.39; sponde a - / - m, AABB largo 3.17 x 2.91
+QS: chiaro respinto_affondo_09: squalo a 4.04 m dalla camera (dietro 3.25), origine (14.237, -1.12, 19.325), pelo della guida -0.220, scia (14.237, -0.21, 19.325)
+QS: chiaro respinto_affondo_09: corpo (AABB) giù fino a y -1.12, fondo a y -0.90 (margine -0.22); affondo 0.90; sponde a - / - m, AABB largo 3.17 x 2.94
+QS: chiaro urto_affondo_04: squalo a 4.04 m dalla camera (dietro 2.50), origine (14.237, -1.12, 19.325), pelo della guida -0.220, scia (14.237, -0.21, 19.325)
+QS: chiaro urto_affondo_04: corpo (AABB) giù fino a y -1.12, fondo a y -0.90 (margine -0.22); affondo 0.90; sponde a - / - m, AABB largo 3.17 x 2.94
+QS: chiaro urto_affondo_09: squalo a 4.04 m dalla camera (dietro 2.50), origine (14.237, -1.12, 19.325), pelo della guida -0.220, scia (14.237, -0.21, 19.325)
+QS: chiaro urto_affondo_09: corpo (AABB) giù fino a y -1.12, fondo a y -0.90 (margine -0.22); affondo 0.90; sponde a - / - m, AABB largo 3.17 x 2.94
+QS: buio: tratto Uscita a 4.7/9.4 m, squalo CARICA
+QS: buio segue_03m: squalo a 3.35 m dalla camera (dietro 3.00), origine (-25.711, -0.22, 0.0), pelo della guida -0.220, scia (-25.711, -0.21, 0.0)
+QS: buio segue_03m: corpo (AABB) giù fino a y -0.22, fondo a y -0.90 (margine +0.68); affondo 0.00; sponde a - / - m, AABB largo 2.74 x 1.63
+QS: buio segue_06m: squalo a 5.15 m dalla camera (dietro 6.00), origine (-23.949, -0.22, 1.287), pelo della guida -0.220, scia (-23.949, -0.21, 1.287)
+QS: buio segue_06m: corpo (AABB) giù fino a y -0.22, fondo a y -0.90 (margine +0.68); affondo 0.00; sponde a - / - m, AABB largo 1.73 x 2.80
+QS: buio segue_12m: squalo a 9.35 m dalla camera (dietro 12.00), origine (-22.912, -0.22, 7.18), pelo della guida -0.220, scia (-22.912, -0.21, 7.18)
+QS: buio segue_12m: corpo (AABB) giù fino a y -0.22, fondo a y -0.90 (margine +0.68); affondo 0.00; sponde a - / - m, AABB largo 2.32 x 3.08
+QS: buio attacco_6m: squalo a 5.05 m dalla camera (dietro 5.60), origine (-23.964, -0.22, 0.888), pelo della guida -0.220, scia (-23.964, -0.21, 0.888)
+QS: buio attacco_6m: corpo (AABB) giù fino a y -0.22, fondo a y -0.90 (margine +0.68); affondo 0.00; sponde a - / - m, AABB largo 1.72 x 2.79
+QS: buio attacco_3m: squalo a 3.33 m dalla camera (dietro 2.98), origine (-25.736, -0.22, 0.0), pelo della guida -0.220, scia (-25.736, -0.21, 0.0)
+QS: buio attacco_3m: corpo (AABB) giù fino a y -0.22, fondo a y -0.90 (margine +0.68); affondo 0.00; sponde a - / - m, AABB largo 2.74 x 1.63
+QS: buio respinto_affondo_04: squalo a 3.39 m dalla camera (dietro 2.82), origine (-25.886, -0.61, 0.0), pelo della guida -0.220, scia (-25.886, -0.21, 0.0)
+QS: buio respinto_affondo_04: corpo (AABB) giù fino a y -0.61, fondo a y -0.90 (margine +0.29); affondo 0.39; sponde a - / - m, AABB largo 2.74 x 1.63
+QS: buio respinto_affondo_09: squalo a 4.03 m dalla camera (dietro 3.25), origine (-25.461, -1.12, 0.0), pelo della guida -0.220, scia (-25.461, -0.21, 0.0)
+QS: buio respinto_affondo_09: corpo (AABB) giù fino a y -1.12, fondo a y -0.90 (margine -0.22); affondo 0.90; sponde a - / - m, AABB largo 2.74 x 1.63
+QS: buio urto_affondo_04: squalo a 4.03 m dalla camera (dietro 2.50), origine (-25.461, -1.12, 0.0), pelo della guida -0.220, scia (-25.461, -0.21, 0.0)
+QS: buio urto_affondo_04: corpo (AABB) giù fino a y -1.12, fondo a y -0.90 (margine -0.22); affondo 0.90; sponde a - / - m, AABB largo 2.74 x 1.63
+QS: buio urto_affondo_09: squalo a 4.03 m dalla camera (dietro 2.50), origine (-25.461, -1.12, 0.0), pelo della guida -0.220, scia (-25.461, -0.21, 0.0)
+QS: buio urto_affondo_09: corpo (AABB) giù fino a y -1.12, fondo a y -0.90 (margine -0.22); affondo 0.90; sponde a - / - m, AABB largo 2.74 x 1.63
+QS: posti fatti ["chiaro", "buio"]
+QS: finito

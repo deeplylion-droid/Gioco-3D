@@ -5,7 +5,7 @@ extends Node
 ## addosso. Si segna: dove finisce il giro (distanza dalla fossa), l'avviso (fasi della luce e del canto), quando lei
 ## compare (sbuca o già affacciata), a che distanza e se la fossa era in vista; la presa: se c'è stato l'avviso, quanto
 ## l'ha vista ferma prima (in_vista_t) e se lei era sbucata in vista. DIFETTI segnati: presa senza avviso, presa senza
-## averla vista ferma abbastanza, comparsa in vista entro 8 m.
+## averla vista ferma abbastanza, sbucata in vista entro distanza_sbuca (3,4 m) dalla sua testa, comparsa già affacciata in vista.
 ## Strade: ovest, est, serranda (lontano dal bordo), bordo (lungo il bordo ovest), area_bimbi, spiaggia; con _corre
 ## correndo. Ripartenze: cp16, cp17, cp18 (il checkpoint raggiunto, una morte, la ripartenza, poi verso la fossa).
 ## Uso: godot --headless --path godot --script res://tests/run.gd -- res://tests/collaudo/buio_fossa.gd <strade,...>
@@ -197,9 +197,16 @@ func _cammina(tappe: Array, corre: bool, tag: String) -> void:
 					ls.medusa.visible, buio.luce_fossa_accesa(), visto_avviso])
 			if (nome_f == "SBUCA" or nome_f == "GUARDA") and not comparsa_fatta:
 				comparsa_fatta = true
-				if d <= 8.0 and inv:
+				# (regola del GDD, lei_sbuca.gd: in vista sbuca solo col giocatore oltre distanza_sbuca, 3,4 m, dalla sua
+				# testa; già affacciata solo fuori vista o a schermo nero)
+				var dt := Vector2(p.global_position.x - ls._testa_prevista().x, p.global_position.z - ls._testa_prevista().z).length()
+				var libero := Dissolvenza.schermo_libero(get_tree())
+				if nome_f == "SBUCA" and inv and libero and dt <= ls.distanza_sbuca:
 					difetti += 1
-					print("BF: DIFETTO %s: comparsa in vista a %.2f m" % [tag, d])
+					print("BF: DIFETTO %s: sbucata in vista a %.2f m dalla sua testa (regola: oltre %.1f)" % [tag, dt, ls.distanza_sbuca])
+				elif nome_f == "GUARDA" and inv and libero:
+					difetti += 1
+					print("BF: DIFETTO %s: comparsa già affacciata in vista a %.2f m dalla sua testa" % [tag, dt])
 			if nome_f == "PRESA":
 				fase_presa = "presa a %.2f m, in vista %.2f s (serve %.1f), sbucata in vista %s, avviso visto %s" % [d, ls.in_vista_t,
 						ls.vista_dopo_sbucata if ls.sbucata_in_vista else ls.vista_per_prendere, ls.sbucata_in_vista, visto_avviso]

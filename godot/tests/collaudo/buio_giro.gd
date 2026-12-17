@@ -504,6 +504,255 @@ func _acquari() -> void:
 		print("BG: dopo la fossa vicino a %s (%s): in 20 s il canto più forte %.0f dB" % [nome, _p().global_position.snappedf(0.01), forte])
 
 
+# --- 0.5.0: il fischio, la vista verso gli acquari, il bambino col cubo -------------------------------------------
+
+var _fischi: Array = []
+var _b_testa := -1.0
+var _b_scappa := -1.0
+var _b_caduto := Vector3.INF
+
+
+func _segna_fischi() -> void:
+	if buio.has_signal(&"fischiato") and not buio.is_connected(&"fischiato", _su_fischio):
+		buio.connect(&"fischiato", _su_fischio)
+
+
+func _su_fischio(dove: Vector3) -> void:
+	var p := _p()
+	var fase := AcquaDiLei.Fase.keys()[buio.acqua.fase]
+	_fischi.append(_t())
+	print("BG: %.2f s FISCHIO da %s, a %.1f m dal giocatore (%s), fase di lei %s, stato giro %s, LeiSbuca finita %s" % [_t(), dove.snappedf(0.1),
+			AcquaDiLei._in_pianta(dove, p.global_position), p.global_position.snappedf(0.1), fase, LeiSalaAlBuio.Stato.keys()[buio.stato],
+			bool(buio.lei_sbuca.get(&"finita")) if &"finita" in buio.lei_sbuca else "-"])
+	if fase != "LONTANA":
+		print("BG: DIFETTO fischio durante un'uscita (fase %s)" % fase)
+
+
+## Il fischio: due attraversamenti della sala (dentro dalla serranda, in mezzo fra la vasca grande e le vasche dei
+## bambini, lontano dai bordi, fino in fondo; fuori nel magazzino; di nuovo). Per ognuno: quanti fischi, da dove, poi
+## dove va la luce (il punto d'uscita più vicino al giocatore?) e quanto ci mette a uscire lei.
+func _fischio_scenario(dopo_fossa := false) -> void:
+	_segna_fischi()
+	var spawn := _p().global_position
+	var v := buio.vasca_grande.global_position
+	for giro in 2:
+		var n0 := _fischi.size()
+		_metti(spawn + Vector3(0, 0, -2.5), v)
+		var t := Time.get_ticks_msec()
+		var uscita_a := -1.0
+		var chiamata := ""
+		var fasi := []
+		var ult := -1
+		while Time.get_ticks_msec() - t < 30000:
+			await get_tree().physics_frame
+			if GameState.is_dying:
+				break
+			# cammina piano verso la vasca grande e si ferma a 6 m dal bordo più vicino (oltre distanza_bordo)
+			var q := buio._uscita_vicina(_p())
+			var d := AcquaDiLei._in_pianta(_p().global_position, q.global_position) if q else 99.0
+			if d > 7.0:
+				Input.action_press(&"move_forward")
+			else:
+				Input.action_release(&"move_forward")
+			_guarda(v + Vector3.UP * 0.5)
+			if buio.acqua.fase != ult:
+				ult = buio.acqua.fase
+				fasi.append("%s@%.1f" % [AcquaDiLei.Fase.keys()[ult], _t()])
+				if ult == AcquaDiLei.Fase.ARRIVA and _fischi.size() > n0 and chiamata == "":
+					var qq := buio._uscita_vicina(_p())
+					chiamata = "luce verso %s (uscita più vicina al giocatore %s), %.2f s dopo il fischio" % [buio.acqua.get(&"_punto").global_position.snappedf(0.1) if buio.acqua.get(&"_punto") else "-",
+							qq.global_position.snappedf(0.1) if qq else "-", _t() - _fischi[-1]]
+				if ult == AcquaDiLei.Fase.ESCE and uscita_a < 0:
+					uscita_a = _t()
+			if uscita_a > 0 and _t() - uscita_a > 4.0:
+				break
+		Input.action_release(&"move_forward")
+		print("BG: fischio, attraversamento %d%s: fischi %d, %s; fasi %s; lei esce %s" % [giro + 1, " (dopo la fossa)" if dopo_fossa else "", _fischi.size() - n0,
+				chiamata, fasi, "a %.1f s" % uscita_a if uscita_a > 0 else "no"])
+		if dopo_fossa and _fischi.size() > n0:
+			print("BG: DIFETTO fischio dopo la fossa")
+		if not dopo_fossa and _fischi.size() - n0 != 1:
+			print("BG: DIFETTO %d fischi nell'attraversamento %d (atteso 1)" % [_fischi.size() - n0, giro + 1])
+		if GameState.is_dying:
+			await _arriva(_p().get_instance_id())
+			_prendi_livello()
+			_segna_fischi()
+		# fuori nel magazzino (finisce l'attraversamento), poi di nuovo
+		_metti(spawn + Vector3(0, 0, 1.5), spawn + Vector3(0, 0, 10))
+		await _secondi(4.0)
+		if not dopo_fossa and buio.acqua.fase != AcquaDiLei.Fase.LONTANA:
+			await _aspetta_fase(["LONTANA"], 15.0)
+
+
+## Il caso corretto il 17 dicembre: dalla sala al buio guardando verso gli acquari (il bambino che aspetta lì, entro
+## 40 m e senza muri in mezzo) lei esce lo stesso dalle vasche e arriva alla fossa con l'avviso. I tempi.
+func _acquari_vista() -> void:
+	var e := get_tree().current_scene.find_child("EnigmaAcquari", true, false) as EnigmaAcquari
+	var b := e.bambino_disegno if e else null
+	var bq := b.global_position if b else Vector3(18.0, 0.0, -21.0)
+	print("BG: acquari: bambino %s in %s, comparsi %s, tappa8 finita %s, stato %s" % [b.name if b else "-", bq.snappedf(0.1),
+			e.comparsi if e else "-", e.tappa8_finita() if e else "-", EnigmaAcquari.Stato.keys()[e.stato] if e else "-"])
+	# il punto d'uscita della vasca grande più vicino agli acquari, 2 m fuori: si guarda verso il bambino
+	var meglio: Node3D = null
+	for q in buio.acqua.punti_uscita:
+		if meglio == null or q.global_position.distance_to(bq) < meglio.global_position.distance_to(bq):
+			meglio = q
+	var dir := (bq - meglio.global_position)
+	dir.y = 0.0
+	dir = dir.normalized()
+	var dove := meglio.global_position + dir * 1.2
+	dove.y = 0.0
+	_metti(dove, bq + Vector3.UP * 0.9)
+	var cam := get_viewport().get_camera_3d()
+	await _secondi(0.5)
+	var muro := _p().get_world_3d().direct_space_state.intersect_ray(PhysicsRayQueryParameters3D.create(cam.global_position, bq + Vector3.UP * 0.9, Layers.WORLD))
+	print("BG: acquari: giocatore %s, bambino a %.1f m, in vista %s, muri in mezzo %s, bambino_in_vista() %s" % [_p().global_position.snappedf(0.1),
+			cam.global_position.distance_to(bq), cam.is_position_in_frustum(bq + Vector3.UP * 0.9), "sì (%s)" % muro.collider.name if not muro.is_empty() else "no",
+			buio.acqua.bambino_in_vista()])
+	var t0v := _t()
+	var fasi := []
+	var ult := -1
+	var esce := -1.0
+	var t := Time.get_ticks_msec()
+	while Time.get_ticks_msec() - t < 40000:
+		await get_tree().physics_frame
+		_guarda(bq + Vector3.UP * 0.9)
+		if buio.acqua.fase != ult:
+			ult = buio.acqua.fase
+			fasi.append("%s@%.1f" % [AcquaDiLei.Fase.keys()[ult], _t() - t0v])
+			if ult == AcquaDiLei.Fase.ESCE:
+				esce = _t() - t0v
+		if esce > 0 and _t() - t0v > esce + 3.0:
+			break
+		if GameState.is_dying:
+			break
+	print("BG: acquari: guardando verso il bambino, fasi %s; lei esce %s" % [fasi, "a %.1f s" % esce if esce > 0 else "NO"])
+	if esce < 0:
+		print("BG: DIFETTO acquari: guardando verso gli acquari lei non esce dalle vasche in 40 s")
+	if GameState.is_dying:
+		await _arriva(_p().get_instance_id())
+		_prendi_livello()
+	await _aspetta_fase(["LONTANA"], 20.0)
+	# verso la fossa, guardando gli acquari quando si può
+	var ls := buio.lei_sbuca
+	var f := ls.punto_sbuca.global_position
+	var start := Vector3(-18.5, 0.0, 8.0)
+	_metti(start, bq)
+	await _secondi(1.0)
+	var t1 := _t()
+	var avviso := []
+	var ulta := -1
+	var ultl := -1
+	var tappe: Array = [Vector3(-18.5, 0.0, -3.5), Vector3(f.x, 0.0, f.z)]
+	Input.action_press(&"move_forward")
+	t = Time.get_ticks_msec()
+	while Time.get_ticks_msec() - t < 30000:
+		await get_tree().physics_frame
+		var d := AcquaDiLei._in_pianta(_p().global_position, f)
+		if tappe.size() > 1 and AcquaDiLei._in_pianta(_p().global_position, tappe[0]) < 0.7:
+			tappe.pop_front()
+		_guarda((tappe[0] as Vector3) + Vector3.UP * 1.4)
+		if buio.acqua.fase != ulta:
+			ulta = buio.acqua.fase
+			avviso.append("%s@%.1f(%.1fm)" % [AcquaDiLei.Fase.keys()[ulta], _t() - t1, d])
+		if ls.fase != ultl:
+			ultl = ls.fase
+			avviso.append("LeiSbuca %s@%.1f(%.1fm)" % [LeiSbuca.Fase.keys()[ultl], _t() - t1, d])
+		if d < 5.0:
+			Input.action_release(&"move_forward")
+			_guarda(f + Vector3.UP * 0.8)
+		if ls.fase == LeiSbuca.Fase.GUARDA and _t() - t1 > 2.0:
+			break
+		if GameState.is_dying:
+			break
+	Input.action_release(&"move_forward")
+	print("BG: acquari, verso la fossa: %s" % [avviso])
+
+
+## Il bambino col cubo agli acquari (dopo la fossa, acquari non risolti): compare solo non visto, a 6 m gira la testa,
+## dopo un secondo scappa e lascia il pastello (che appoggia, lontano dalla Polaroid 14); mai con lei o la sua luce.
+func _bambino_acquari() -> void:
+	var e := get_tree().current_scene.find_child("EnigmaAcquari", true, false) as EnigmaAcquari
+	var b := e.bambino_disegno
+	print("BG: bambino: comparsi %s, tappa8 finita %s, stato acquari %s, bambino %s, pronto %s" % [e.comparsi, e.tappa8_finita(),
+			EnigmaAcquari.Stato.keys()[e.stato], BambinoSfuggita.Stato.keys()[b.stato], b.pronto_se.call() if b.pronto_se.is_valid() else "-"])
+	_b_testa = -1.0
+	_b_scappa = -1.0
+	_b_caduto = Vector3.INF
+	b.bambino.alza_la_testa.connect(func(): _b_testa = _t())
+	b.bambino.scappa.connect(func(): _b_scappa = _t())
+	b.pastello_caduto.connect(func(dd): _b_caduto = dd)
+	var qui := b.global_position
+	var cam := get_viewport().get_camera_3d()
+	var lontano := Vector3(13.0, 0.0, -9.0)
+	_metti(lontano, lontano + (lontano - qui).normalized() * 5.0 + Vector3.UP * 1.6)
+	var comparso_in_vista := false
+	var vis_prima := false
+	var lei_insieme := 0
+	var t := Time.get_ticks_msec()
+	while Time.get_ticks_msec() - t < 20000:
+		await get_tree().physics_frame
+		_guarda(lontano + (lontano - qui).normalized() * 5.0 + Vector3.UP * 1.6)
+		var vis := b.bambino.is_visible_in_tree()
+		if vis and not vis_prima and cam.is_position_in_frustum(b.bambino.global_position + Vector3.UP * 0.8):
+			comparso_in_vista = true
+		vis_prima = vis
+		if b.stato == BambinoSfuggita.Stato.GUARDA:
+			break
+	print("BG: bambino: dopo %.1f s di spalle stato %s, visibile %s, comparso sotto gli occhi %s" % [(Time.get_ticks_msec() - t) / 1000.0,
+			BambinoSfuggita.Stato.keys()[b.stato], b.bambino.is_visible_in_tree(), comparso_in_vista])
+	if comparso_in_vista:
+		print("BG: DIFETTO il bambino compare sotto gli occhi")
+	# si gira a guardarlo e si avvicina da sud
+	var d := 9.0
+	var testa_a := -1.0
+	while d > 3.0:
+		_metti_zitto(qui + Vector3(0, 0, 1) * d)
+		_guarda(b.bambino.global_position + Vector3.UP * 0.9)
+		await get_tree().physics_frame
+		if _lei_accesa() and b.bambino.is_visible_in_tree():
+			lei_insieme += 1
+		if _b_testa > 0 and testa_a < 0:
+			testa_a = d
+		if _b_testa > 0:
+			break
+		d -= 0.02
+	t = Time.get_ticks_msec()
+	while Time.get_ticks_msec() - t < 8000:
+		await get_tree().physics_frame
+		_guarda(b.bambino.global_position + Vector3.UP * 0.9)
+		if _lei_accesa() and b.bambino.is_visible_in_tree():
+			lei_insieme += 1
+		if _b_caduto != Vector3.INF and b.stato == BambinoSfuggita.Stato.FINITO:
+			break
+	print("BG: bambino: gira la testa a %.2f m (%.1f s), scappa %.2f s dopo, pastello caduto in %s, stato %s, fotogrammi con lei o la luce %d" % [testa_a,
+			_b_testa, _b_scappa - _b_testa if _b_scappa > 0 and _b_testa > 0 else -1.0, _b_caduto.snappedf(0.001) if _b_caduto != Vector3.INF else "-",
+			BambinoSfuggita.Stato.keys()[b.stato], lei_insieme])
+	if lei_insieme > 0:
+		print("BG: DIFETTO il bambino e lei (o la sua luce) insieme")
+	var pa := b.pastello
+	var pol := e.get_node_or_null(^"Polaroid14") as Node3D
+	if pa:
+		var sp := pa.get_world_3d().direct_space_state
+		var h := sp.intersect_ray(PhysicsRayQueryParameters3D.create(pa.global_position + Vector3.UP * 0.2, pa.global_position + Vector3.DOWN * 0.5, Layers.WORLD))
+		print("BG: bambino: pastello in %s, pavimento %s, Polaroid 14 in %s, distanza in pianta %.2f m" % [pa.global_position.snappedf(0.001),
+				"%.3f sotto il centro" % (pa.global_position.y - h.position.y) if not h.is_empty() else "NON TROVATO",
+				pol.global_position.snappedf(0.001) if pol else "-", AcquaDiLei._in_pianta(pa.global_position, pol.global_position) if pol else -1.0])
+
+
+func _metti_zitto(pos: Vector3) -> void:
+	var p := _p()
+	var q := PhysicsRayQueryParameters3D.create(pos + Vector3.UP * 2.0, pos + Vector3.DOWN * 3.0, Layers.WORLD)
+	var h := p.get_world_3d().direct_space_state.intersect_ray(q)
+	p.teleport(h.position + Vector3.UP * 0.02 if not h.is_empty() else pos)
+
+
+func _lei_accesa() -> bool:
+	var l := AcquaDiLei._luce
+	var lq := AcquaDiLei._lei
+	return (l != null and is_instance_valid(l) and l.is_visible_in_tree() and l.light_energy > 0.01) or (lq != null and is_instance_valid(lq) and lq.is_visible_in_tree())
+
+
 func _run() -> void:
 	Game.pause_on_focus_loss = false
 	GameState.save_to_disk = false
@@ -543,6 +792,14 @@ func _run() -> void:
 				await _sul_bordo(0, s)
 			"dopo_fossa":
 				await _dopo_fossa()
+			"fischio":
+				await _fischio_scenario()
+			"fischio_dopo_fossa":
+				await _fischio_scenario(true)
+			"acquari_vista":
+				await _acquari_vista()
+			"bambino_acquari":
+				await _bambino_acquari()
 			"fossa_cammina":
 				await _fossa(false)
 			"fossa_corre":
