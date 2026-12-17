@@ -331,3 +331,11 @@ Alla ripartenza, nell'ordine:
 - Candidata finale b69b925a: Build 50153466975 al passo 82 senza rossi; Vulkan 50153466765: esporta ok, debug (torre) ok (con test_strati_luci), gli altri in corso.
 - Prova della torre con la correzione (run 50153977644): in corso.
 - Tolto il controllo delle 21:40 UTC (il suo scopo, il passo 110 della seconda candidata, è già verificato).
+
+### 17 dic 21:40 UTC — mascotte: lancia corretta (lavoro/finiture-lancia dd4c5027), ACCETTATA
+- Striscia rifatta docs/proposte/lancia_serbatoio_livelli.jpg guardata riquadro per riquadro: serbatoio 1,5× (18 cm, raggio 2,85 cm), fascia bianco sporco al quarto, vuoto = niente liquido + fascia che lampeggia (ciclo ~2 s, solo luce propria), righe tolte (shader liquid_fill con depth_draw_always, opacità più alta). Pieno/metà/quarto/vuoto si distinguono subito in chiaro e al buio.
+- DECISIONE MIA (delega build 3, da scrivere nel GDD e dire all'utente): la piccola staffa arancione che tiene il tubicino attaccato alla lancia RESTA (a 6-10 mm sarebbe stato staccato).
+- Chiesto in una riga: la piccola sporgenza bianca a sinistra della fascia è la tacca voluta o un triangolo fuori posto.
+- Chiesto: unire b69b925a, prove prima del push (test_acquari due volte), un push con la CI, SHA/run/esito.
+- DA TENERE D'OCCHIO (lista della revisione): test_acquari ha fallito una volta 3 controlli del portone con «AttesaZone: torre non ancora pronta» dopo 28 s, sulla base 6a0815d4 (senza la correzione del posto a bassa priorità); poi 84/84 due volte. Verificare se ricompare sulla candidata finale (CI e prova di mascotte).
+- Mandata all'utente l'immagine compatta degli otto riquadri 2× (lancia_livelli_compatta.jpg, ritaglio della striscia, nessuno scatto nuovo).
