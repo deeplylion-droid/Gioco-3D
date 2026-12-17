@@ -1,0 +1,23 @@
+Collaudo 0.5.0, unione d7bad508: zona 2, il vano della porta del capannone (lato ovest del corridoio del fiume, x -6,1, z 65,3-66,7). Vulkan, preset basso, la Risalita da sola col giocatore. Foglio: fogli/vano_capannone.jpg. 0 difetti.
+A) Risalita non ancora pronta: dal vano si vede il fondo nero (colore medio nel vano 0,00/0,00/0,00).
+B) Pronta (carica_subito): si vede il capannone (colore medio 0,145/0,018/0,020, rosso del buio).
+C) Il giocatore va lontano, al checkpoint a 47 m, per 30 s e torna davanti al vano: il capannone c'è già dal primo fotogramma e resta lo stesso dopo 4 s. La Risalita resta pronta.
+Mai cielo in nessuno scatto.
+Nota: nel primo giro il punto lontano (40, 0, 0) era nel vuoto; il giocatore moriva e gli scatti C erano neri. Errore del collaudo, rifatto.
+Il disegno DF nel corridoio, da vicino e dagli occhi, è nel foglio della zona 3 (fogli/disegni_DF.jpg).
+
+VS: porta del fiume (marker) (-4.9, -5.4, 66.0)
+VS: A_subito_davanti: pronta false, fondo nero visibile true, fiume false, morendo false, schermo libero true, giocatore (-4.9, -5.4, 66.0); colore medio nel vano (20 punti) r 0.000 g 0.000 b 0.004
+VS: A_subito_sbieco: pronta false, fondo nero visibile true, fiume false, morendo false, schermo libero true, giocatore (-4.6, -5.4, 61.5); colore medio nel vano (20 punti) r 0.019 g 0.000 b 0.008
+VS: B_pronte_davanti: pronta true, fondo nero visibile false, fiume true, morendo false, schermo libero true, giocatore (-4.9, -5.4, 66.0); colore medio nel vano (20 punti) r 0.145 g 0.018 b 0.020
+VS: B_pronte_sbieco: pronta true, fondo nero visibile false, fiume true, morendo false, schermo libero true, giocatore (-4.6, -5.4, 61.5); colore medio nel vano (20 punti) r 0.019 g 0.000 b 0.008
+VS: lontano: (-40.5, -5.4, 34.2), a 47.2 m dal vano
+VS: lontano 30 s: pronta true, fondo nero visibile false, fiume true, morendo false, schermo libero true, giocatore (-40.5, -5.4, 34.2)
+VS: C_ritorno_0: pronta true, fondo nero visibile false, fiume true, morendo false, schermo libero true, giocatore (-4.9, -5.4, 66.0); colore medio nel vano (20 punti) r 0.146 g 0.020 b 0.021
+VS: C_ritorno_1: pronta true, fondo nero visibile false, fiume true, morendo false, schermo libero true, giocatore (-4.9, -5.4, 66.0); colore medio nel vano (20 punti) r 0.145 g 0.018 b 0.020
+VS: C_ritorno_2: pronta true, fondo nero visibile false, fiume true, morendo false, schermo libero true, giocatore (-4.9, -5.4, 66.0); colore medio nel vano (20 punti) r 0.145 g 0.018 b 0.020
+VS: C_ritorno_3: pronta true, fondo nero visibile false, fiume true, morendo false, schermo libero true, giocatore (-4.9, -5.4, 66.0); colore medio nel vano (20 punti) r 0.145 g 0.018 b 0.020
+VS: C_ritorno_4: pronta true, fondo nero visibile false, fiume true, morendo false, schermo libero true, giocatore (-4.9, -5.4, 66.0); colore medio nel vano (20 punti) r 0.145 g 0.018 b 0.020
+VS: C_ritorno_5: pronta true, fondo nero visibile false, fiume true, morendo false, schermo libero true, giocatore (-4.9, -5.4, 66.0); colore medio nel vano (20 punti) r 0.145 g 0.018 b 0.020
+VS: C_ritorno_dopo_4s: pronta true, fondo nero visibile false, fiume true, morendo false, schermo libero true, giocatore (-4.9, -5.4, 66.0); colore medio nel vano (20 punti) r 0.145 g 0.018 b 0.020
+VS: finito
