@@ -124,7 +124,11 @@ func _prova(bambini: bool, tutto: bool) -> void:
 	var fasi := {}
 	var t := [0.0]
 	var fine := [false]
-	sott.fase_finale_cambiata.connect(func(f: String): fasi[f] = t[0])
+	var gesto := [false]
+	sott.fase_finale_cambiata.connect(func(f: String):
+		fasi[f] = t[0]
+		if f == "foglio" and not bb.is_empty():
+			gesto[0] = SalaSottomarino.gesto_finito(bb[0]))
 	sott.fine_demo.connect(func(): fine[0] = true)
 	sott.chiudi_portello()
 	var insieme := 0
@@ -185,7 +189,13 @@ func _prova(bambini: bool, tutto: bool) -> void:
 	check(absf(dura.call("girata", "fermi") - sott.finale_girata) < 0.1 and girato > 0.95,
 			"la camera si gira di 180 gradi in %.1f s (%.2f s, guarda nella stanza %.2f)" % [sott.finale_girata, dura.call("girata", "fermi"), girato])
 	check(absf(dura.call("fermi", "porge") - sott.finale_fermi) < 0.1, "i bambini fermi %.1f s (%.2f)" % [sott.finale_fermi, dura.call("fermi", "porge")])
-	check(dura.call("porge", "foglio") > 0.8 and dura.call("porge", "foglio") < 4.5, "due passi e porge il foglio (%.2f s)" % dura.call("porge", "foglio"))
+	# (attesa col foglio basso, il gesto intero, la clip "porge" di 1,2 s, poi la pausa in cui ti guarda)
+	var porge_foglio: float = dura.call("porge", "foglio")
+	var atteso := sott.attesa_porge + 1.2 + sott.finale_guarda
+	check(absf(porge_foglio - atteso) < 0.2, "attende, porge il foglio col gesto intero e ti guarda, poi la camera scende (%.2f s, attesi %.2f)" % [porge_foglio, atteso])
+	if bb[0].has_method(&"porgi"):
+		check(gesto[0], "all'inizio della fase del foglio il bambino col cubo ha finito il gesto (è in \"porge_tiene\")")
+	print("  (finale dalla girata al nero: %.2f s)" % dura.call("girata", "nero"))
 	var sul_foglio: float = dura.call("foglio", "nero") - sott.finale_abbassa
 	check(absf(sul_foglio - sott.finale_foglio) < 0.15 and foglio_min > 0.5 and foglio_t > sott.finale_foglio - 0.2,
 			"il foglio riempie più di metà dello schermo per %.0f s (%.1f s, almeno %.0f%% dell'altezza)" % [sott.finale_foglio, foglio_t, foglio_min * 100.0])

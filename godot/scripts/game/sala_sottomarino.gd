@@ -1639,6 +1639,9 @@ func _finale() -> void:
 @export var finale_fermi := 2.5
 ## Quanto resta fermo col foglio basso, dopo i bambini fermi, prima di porgerlo (s; prima c'erano due passi).
 @export var attesa_porge := 1.0
+## Finito il gesto (la clip "porge"), resta col foglio porto e la testa alzata verso di te tanti secondi prima che la
+## camera scenda sul foglio.
+@export var finale_guarda := 0.8
 ## La camera si abbassa sul foglio in tanti secondi, e il foglio resta davanti per [member finale_foglio] s.
 @export var finale_abbassa := 1.6
 @export var finale_foglio := 5.0
@@ -1836,7 +1839,14 @@ func _dopo_lo_schianto() -> void:
 	if porge.has_method(&"porgi"):
 		porge.call(&"porgi")
 	_foglio.visible = true
-	await get_tree().create_timer(0.6, false).timeout
+	# (prima finisce il gesto, poi lui ti guarda, poi la camera scende: si aspetta che sia in "porge_tiene", al più 4 s)
+	var t_gesto := 0.0
+	while t_gesto < 4.0 and not gesto_finito(porge):
+		await get_tree().process_frame
+		if not is_inside_tree():
+			return
+		t_gesto += get_process_delta_time()
+	await get_tree().create_timer(finale_guarda, false).timeout
 	if not is_inside_tree() or not is_instance_valid(pl):
 		return
 	# la camera si abbassa sul foglio: una camera del finale, partita da dove guarda il giocatore, scende davanti al
@@ -1876,6 +1886,14 @@ func _dopo_lo_schianto() -> void:
 
 ## Il bambino col cubo tiene il foglio basso con due mani (Bambino.porge senza percorso: clip "tiene_foglio", ferma e
 ## viva) e il foglio è nelle sue mani; finché non si chiama porgi() resta così.
+## Il bambino [param b] ha finito di porgere il foglio: è nella clip "porge_tiene" (o non ha le clip del foglio).
+static func gesto_finito(b: Node) -> bool:
+	if not b.has_method(&"porgi"):
+		return true
+	var ap := b.find_child("AnimationPlayer", true, false) as AnimationPlayer
+	return ap == null or ap.current_animation == &"porge_tiene"
+
+
 func _tiene_il_foglio(b: Bambino) -> void:
 	if b.has_method(&"porge") and b.modalita != Bambino.Modalita.PORGE:
 		b.call(&"porge", [] as Array[Node3D])

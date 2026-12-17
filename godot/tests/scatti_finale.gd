@@ -116,6 +116,7 @@ func _run() -> void:
 				print("GIRATA: tutti e sei in vista dopo %d fotogrammi della girata" % (Engine.get_process_frames() - int(fatte["girata"])))
 	await _fotogrammi(12)
 	_scatta("01_fermo_col_foglio")
+	_misure("FERMO")
 	# dagli stessi occhi, stretto sul bambino col cubo per vedere gli stracci dell'avambraccio, mentre è ancora fermo
 	# (dopo, nella fase del foglio, la camera è quella del finale, che rimette il suo angolo a ogni fotogramma); e
 	# quanto è di lato: l'angolo fra dove guarda lui e il giocatore
@@ -141,9 +142,22 @@ func _run() -> void:
 		await get_tree().process_frame
 	await _fotogrammi(18)
 	_scatta("02_meta_gesto")
+	# il gesto finito (porge_tiene), poi la pausa in cui ti guarda: lo stretto nella posa finale subito, e la posa finale
+	# dagli occhi l'ultimo fotogramma della pausa, prima che la camera si muova
+	while not SalaSottomarino.gesto_finito(bc) and not fatte.has("foglio") and Time.get_ticks_msec() - t0 < 900000:
+		await get_tree().process_frame
+	var f_gesto := Engine.get_process_frames()
+	print("GESTO FINITO: %d fotogrammi dall'inizio della fase porge, fase %s" % [f_gesto - int(fatte["porge"]), sala.fase_finale])
+	var guarda2 := Vector2(_pl.yaw, _pl.pitch)
+	await _stretto(b0, "04b_stretto_posa_finale")
+	_pl.set_look(guarda2.x, guarda2.y)
+	while Engine.get_process_frames() - f_gesto < int(30 * sala.finale_guarda) - 1 and not fatte.has("foglio"):
+		await get_tree().process_frame
+	print("POSA FINALE: %d fotogrammi dopo la fine del gesto, fase %s" % [Engine.get_process_frames() - f_gesto, sala.fase_finale])
+	_scatta("02b_posa_finale")
+	_misure("POSA FINALE")
 	while not fatte.has("foglio") and Time.get_ticks_msec() - t0 < 900000:
 		await get_tree().process_frame
-	_scatta("02b_posa_finale")
 	while sala.fase_finale == "foglio" and Time.get_ticks_msec() - t0 < 900000:
 		await get_tree().process_frame
 		if Engine.get_process_frames() - int(fatte["foglio"]) == int(30 * (sala.finale_abbassa + 1.5)):
@@ -151,6 +165,33 @@ func _run() -> void:
 	print("PIPELINE alla fine: %s" % [_pipeline()])
 	print("fasi: ", fatte)
 	get_tree().quit()
+
+
+## Dove sta il foglio del bambino col cubo (altezza da terra e distanza in avanti del centro) e quanto è inclinata la
+## sua testa rispetto all'orizzonte (l'asse avanti dell'osso Head; negativo = china).
+func _misure(quando: String) -> void:
+	var b: Node3D = sala._bambini_finale[0]
+	var f: Node3D = sala._foglio
+	var rel := f.global_position - b.global_position if f else Vector3.ZERO
+	var avanti := b.global_basis.z
+	avanti.y = 0.0
+	var testa := "?"
+	for m in ["Calmo", "Rivelato"]:
+		var mod := b.get_node_or_null(NodePath(m)) as Node3D
+		if mod == null or not mod.is_visible_in_tree():
+			continue
+		var sk := mod.find_children("*", "Skeleton3D", true, false)
+		if sk.is_empty():
+			continue
+		var s := sk[0] as Skeleton3D
+		var h := s.find_bone("Head")
+		if h < 0:
+			continue
+		var bas := (s.global_transform * s.get_bone_global_pose(h)).basis
+		var z := bas.z.normalized()
+		var y := bas.y.normalized()
+		testa = "%.1f gradi (asse avanti, Z dell'osso; Y dell'osso %.1f dalla verticale)" % [rad_to_deg(asin(clampf(z.y, -1, 1))), rad_to_deg(acos(clampf(y.y, -1, 1)))]
+	print("%s: foglio a %.2f m da terra, %.2f m in avanti; testa %s" % [quando, rel.y, rel.dot(avanti.normalized()), testa])
 
 
 ## Le pipeline compilate finora: [draw, specialization, surface, mesh] (RenderingServer).
@@ -162,7 +203,7 @@ static func _pipeline() -> Array:
 
 
 ## Dagli occhi del giocatore, una camera stretta (28 gradi) sul busto del bambino [param b]: lo scatto 04.
-func _stretto(b: Node3D) -> void:
+func _stretto(b: Node3D, nome := "04_stretto_sul_braccio") -> void:
 	# (la camera del giocatore, col giocatore fermo per lo scatto: lui la rimette a ogni fotogramma)
 	var cam := _pl.camera
 	var fov := cam.fov
@@ -171,6 +212,6 @@ func _stretto(b: Node3D) -> void:
 	_pl.process_mode = Node.PROCESS_MODE_DISABLED
 	cam.fov = 28.0
 	await _fotogrammi(12)
-	_scatta("04_stretto_sul_braccio")
+	_scatta(nome)
 	cam.fov = fov
 	_pl.process_mode = Node.PROCESS_MODE_INHERIT

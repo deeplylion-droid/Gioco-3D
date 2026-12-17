@@ -114,7 +114,11 @@ func _finale(come: String) -> void:
 	p.teleport(pos)
 	await _secondi(0.5)
 	var fasi: Array = []
-	t.fase_finale_cambiata.connect(func(f: String): fasi.append(f))
+	var gesto := [false]
+	t.fase_finale_cambiata.connect(func(f: String):
+		fasi.append(f)
+		if f == "foglio" and not t._bambini_finale.is_empty():
+			gesto[0] = SalaSottomarino.gesto_finito(t._bambini_finale[0]))
 	var visti := [false]
 	t.chiudi_portello()
 	var t0 := Time.get_ticks_msec()
@@ -125,6 +129,7 @@ func _finale(come: String) -> void:
 	check(fasi == ["schianto", "stacca", "silenzio", "girata", "fermi", "porge", "foglio", "nero"],
 		"%s: il finale passa da tutte le fasi %s" % [come, fasi])
 	check(visti[0] and bool(level.get(&"demo_finished")), "%s: i sei bambini compaiono e la demo finisce" % come)
+	check(gesto[0], "%s: la camera scende sul foglio solo a gesto finito (il bambino col cubo in \"porge_tiene\")" % come)
 	if &"tempo_fermo" in GameState:
 		check(bool(GameState.get(&"tempo_fermo")), "%s: il tempo della partita è fermo" % come)
 	await _secondi(2.0)
