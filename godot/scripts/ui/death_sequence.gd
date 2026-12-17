@@ -1,6 +1,6 @@
 class_name DeathSequence
 extends CanvasLayer
-## Sequenza di morte. Si salta tenendo premuto "skip" (Spazio, E o Invio) per
+## Sequenza di morte. Si salta tenendo premuto "skip" (Spazio, E o Invio; A sul joypad) per
 ## [member hold_to_skip] secondi. Alla fine emette [signal finished]: GameState ricarica il
 ## livello dall'ultimo checkpoint e poi chiama fade_in().
 ## - Se ti prende lei (causa &"medusa", con la medusa nel gruppo "medusa_che_prende"): la camera
@@ -57,7 +57,10 @@ func _ready() -> void:
 		var p := GameState.player
 		if p and is_instance_valid(p):
 			_camera_da = p.camera.global_transform
-	_hint = _label("Tieni premuto Spazio per saltare", 0.88, 18)
+	_hint = _label("", 0.88, 18)
+	# (il tasto del dispositivo in uso: Spazio o A, e cambia se si passa dall'uno all'altro)
+	_hint.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+	_aggiorna_invito()
 	_hint.visible = not breve
 	_bar = ProgressBar.new()
 	_bar.show_percentage = false
@@ -90,6 +93,7 @@ func _process(delta: float) -> void:
 		_black.color.a = smoothstep(0.5, 1.05, elapsed) if breve else smoothstep(0.7, 2.0, elapsed)
 		_title.modulate.a = 0.0 if breve else smoothstep(1.6, 2.4, elapsed)
 		_animate_camera()
+	_aggiorna_invito()
 	if Input.is_action_pressed(&"skip"):
 		hold += delta
 	else:
@@ -189,6 +193,13 @@ func _rect(color: Color) -> ColorRect:
 	r.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(r)
 	return r
+
+
+## «Tieni premuto … per saltare» col tasto del dispositivo in uso (Tasti).
+func _aggiorna_invito() -> void:
+	var t := Lingua.t("Tieni premuto %s per saltare") % Tasti.primo(&"skip")
+	if _hint.text != t:
+		_hint.text = t
 
 
 func _label(text: String, y_anchor: float, font_size: int) -> Label:

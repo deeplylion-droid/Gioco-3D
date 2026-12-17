@@ -11,25 +11,25 @@ extends RefCounted
 ## L'ascoltatore degli ingressi è un nodo che si mette da solo sotto la radice alla prima chiamata.
 
 ## I nomi dei tasti della tastiera che OS.get_keycode_string non scrive come vogliamo.
-const NOMI_TASTI := {
+const _NOMI_TASTI := {
 	KEY_SHIFT: "Maiusc", KEY_CTRL: "Ctrl", KEY_ALT: "Alt", KEY_SPACE: "Spazio",
 	KEY_ESCAPE: "Esc", KEY_ENTER: "Invio", KEY_KP_ENTER: "Invio", KEY_TAB: "Tab",
 	KEY_BACKSPACE: "Backspace", KEY_UP: "↑", KEY_DOWN: "↓", KEY_LEFT: "←", KEY_RIGHT: "→",
 	KEY_CAPSLOCK: "Bloc Maiusc",
 }
-const NOMI_MOUSE := {
+const _NOMI_MOUSE := {
 	MOUSE_BUTTON_LEFT: "Tasto sinistro", MOUSE_BUTTON_RIGHT: "Tasto destro",
 	MOUSE_BUTTON_MIDDLE: "Rotellina", MOUSE_BUTTON_WHEEL_UP: "Rotellina su",
 	MOUSE_BUTTON_WHEEL_DOWN: "Rotellina giù",
 }
-const NOMI_JOYPAD := {
+const _NOMI_JOYPAD := {
 	JOY_BUTTON_A: "A", JOY_BUTTON_B: "B", JOY_BUTTON_X: "X", JOY_BUTTON_Y: "Y",
 	JOY_BUTTON_LEFT_SHOULDER: "LB", JOY_BUTTON_RIGHT_SHOULDER: "RB", JOY_BUTTON_BACK: "Back",
 	JOY_BUTTON_START: "Start", JOY_BUTTON_LEFT_STICK: "L3", JOY_BUTTON_RIGHT_STICK: "R3",
 	JOY_BUTTON_DPAD_UP: "Croce su", JOY_BUTTON_DPAD_DOWN: "Croce giù",
 	JOY_BUTTON_DPAD_LEFT: "Croce sinistra", JOY_BUTTON_DPAD_RIGHT: "Croce destra",
 }
-const NOMI_ASSI := {
+const _NOMI_ASSI := {
 	JOY_AXIS_LEFT_X: "Levetta sinistra", JOY_AXIS_LEFT_Y: "Levetta sinistra",
 	JOY_AXIS_RIGHT_X: "Levetta destra", JOY_AXIS_RIGHT_Y: "Levetta destra",
 	JOY_AXIS_TRIGGER_LEFT: "LT", JOY_AXIS_TRIGGER_RIGHT: "RT",
@@ -58,37 +58,74 @@ static func etichetta(azione: StringName) -> String:
 
 ## Come [method etichetta], ma per il dispositivo detto (per la schermata dei comandi, che li mostra tutti e due).
 static func etichetta_per(azione: StringName, joypad: bool) -> String:
-	if not InputMap.has_action(azione):
-		return ""
-	var nomi: Array[String] = []
-	for e in InputMap.action_get_events(azione):
-		var n := nome_evento(e) if (_del_joypad(e) == joypad) else ""
-		if n != "" and not n in nomi:
-			nomi.append(n)
+	var nomi := nomi_italiani([azione], joypad)
+	for i in nomi.size():
+		nomi[i] = Lingua.t(nomi[i])
 	return "/".join(nomi)
 
 
 ## Il nome corto di un evento della InputMap, tradotto (vuoto se non si sa scrivere).
 static func nome_evento(e: InputEvent) -> String:
+	var n := nome_evento_italiano(e)
+	return Lingua.t(n) if n != "" else ""
+
+
+## Il nome corto di un evento della InputMap in italiano, da tradurre (le lettere dei tasti secondo la tastiera del
+## giocatore: con le tastiere non QWERTY il tasto fisico ha un'altra lettera sopra).
+static func nome_evento_italiano(e: InputEvent) -> String:
 	if e is InputEventKey:
 		var k := e as InputEventKey
-		var code := k.physical_keycode if k.physical_keycode != KEY_NONE else k.keycode
-		if NOMI_TASTI.has(code):
-			return TranslationServer.translate(String(NOMI_TASTI[code]))
-		# (i tasti fisici col nome della tastiera dell'utente: WASD diventa ZQSD su una tastiera francese)
+		var codice := k.keycode
 		if k.physical_keycode != KEY_NONE:
-			code = DisplayServer.keyboard_get_keycode_from_physical(k.physical_keycode)
-		return OS.get_keycode_string(code)
+			codice = k.physical_keycode
+			if DisplayServer.get_name() != "headless":
+				var locale := DisplayServer.keyboard_get_keycode_from_physical(k.physical_keycode)
+				if locale != KEY_NONE:
+					codice = locale
+		if _NOMI_TASTI.has(codice):
+			return String(_NOMI_TASTI[codice])
+		return OS.get_keycode_string(codice)
 	if e is InputEventMouseButton:
-		var b := (e as InputEventMouseButton).button_index
-		return TranslationServer.translate(String(NOMI_MOUSE.get(b, "")))
+		return String(_NOMI_MOUSE.get((e as InputEventMouseButton).button_index, "Mouse"))
 	if e is InputEventJoypadButton:
-		var j := (e as InputEventJoypadButton).button_index
-		return TranslationServer.translate(String(NOMI_JOYPAD.get(j, "")))
+		return String(_NOMI_JOYPAD.get((e as InputEventJoypadButton).button_index, "Joypad"))
 	if e is InputEventJoypadMotion:
-		var a := (e as InputEventJoypadMotion).axis
-		return TranslationServer.translate(String(NOMI_ASSI.get(a, "")))
+		return String(_NOMI_ASSI.get((e as InputEventJoypadMotion).axis, ""))
 	return ""
+
+
+## I nomi in italiano (da tradurre) dei tasti delle azioni [param azioni] per un dispositivo: [param joypad] vero
+## il joypad, falso tastiera e mouse.
+static func nomi_italiani(azioni: Array, joypad: bool) -> PackedStringArray:
+	var nomi := PackedStringArray()
+	for azione in azioni:
+		if not InputMap.has_action(azione):
+			continue
+		for e in InputMap.action_get_events(azione):
+			if _del_joypad(e) != joypad:
+				continue
+			var n := nome_evento_italiano(e)
+			if n != "" and not nomi.has(n):
+				nomi.append(n)
+	return nomi
+
+
+## Il primo tasto di [param azione] per il dispositivo in uso, tradotto (per le frasi: «aspira con RT»).
+static func primo(azione: StringName) -> String:
+	_assicura()
+	var nomi := nomi_italiani([azione], _joypad)
+	return Lingua.t(nomi[0]) if not nomi.is_empty() else ""
+
+
+## Come [method primo], ma da mettere dentro una frase: «Tasto destro» diventa «tasto destro» («aspira con il tasto
+## destro»); Spazio, E, RT restano come sono.
+static func in_frase(azione: StringName) -> String:
+	_assicura()
+	var nomi := nomi_italiani([azione], _joypad)
+	if nomi.is_empty():
+		return ""
+	var n := Lingua.t(nomi[0])
+	return n.to_lower() if nomi[0].begins_with("Tasto ") or nomi[0].begins_with("Rotellina") else n
 
 
 ## Il nodo che ascolta gli ingressi: [signal _Ascoltatore.dispositivo_cambiato] quando si passa dal joypad alla
@@ -109,7 +146,7 @@ static func nota(e: InputEvent) -> void:
 	elif e is InputEventKey or e is InputEventMouseButton:
 		joypad = false
 	elif e is InputEventMouseMotion:
-		if (e as InputEventMouseMotion).relative.length() > SOGLIA_MOUSE:
+		if (e as InputEventMouseMotion).screen_relative.length() > SOGLIA_MOUSE:
 			joypad = false
 	if joypad != _joypad:
 		_joypad = joypad

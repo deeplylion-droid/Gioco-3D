@@ -66,6 +66,8 @@ const PREDEFINITI := {
 	"calibrato": false,         # true dopo la prima calibrazione della luminosità
 	# Controlli (li legge il controller del giocatore)
 	"sensibilita_mouse": 1.0,   # moltiplicatore
+	"sensibilita_levetta": 1.0, # moltiplicatore (levetta destra del joypad)
+	"vibrazione": true,         # vibrazione del joypad (al morso, alla presa, lei vicina)
 	"inverti_y": false,
 	"oscillazione_camera": true,
 	# Qualità scelta in automatico al primo avvio (QualitaAutomatica; scelta A dell'utente del 4 novembre): la prova va
