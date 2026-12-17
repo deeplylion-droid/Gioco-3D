@@ -9,7 +9,8 @@ extends Node
 ##    vicino;
 ## 4. il finale senza passi (scelta R): tiene il foglio basso con due mani da subito (segnale tiene_il_foglio, tiene_foglio),
 ##    non lo porge finché la scena non chiama porgi(); poi porge e porge_tiene, il foglio sempre fra le mani (nessun salto,
-##    sfumatura compresa) e alla fine davanti al petto.
+##    sfumatura compresa) e alla fine davanti al petto; poi guarda_il_foglio() riabbassa la testa sul disegno
+##    (porge_guarda_giu, porge_tiene_giu) col foglio fermo fra le mani; fuori posto non fa niente.
 ## Uso: godot --headless --path godot --fixed-fps 60 --script res://tests/run.gd -- res://tests/test_bambino_storia.gd
 
 const LEVEL := "res://scenes/test/test_level.tscn"
@@ -295,4 +296,40 @@ func _tiene_e_porge() -> void:
 	check(loc.z > 0.15 and loc.y > 0.45 and loc.y < 0.75, "davanti al petto (%s)" % loc)
 	b.porgi()
 	check(ev.get(&"porge_il_foglio", 0) == 1 and not ev.has(&"scappa"), "una volta sola; non scappa")
+	# la camera scende sul disegno: lui riabbassa la testa a guardarlo, il foglio fermo fra le mani
+	var sk := b.get_node("Calmo").find_children("*", "Skeleton3D", true, false)[0] as Skeleton3D
+	var testa := sk.find_bone("Head")
+	var pend := func() -> float:
+		var dev := sk.get_bone_global_pose(testa).basis.orthonormalized() * sk.get_bone_global_rest(testa).basis.orthonormalized().inverse()
+		var av := (sk.global_basis * dev * (sk.global_basis.inverse() * b.global_basis.z)).normalized()
+		return rad_to_deg(asin(av.y))
+	var su: float = pend.call()
+	b.guarda_il_foglio()
+	await _frames(5)
+	check(ap.current_animation == &"porge_guarda_giu", "guarda_il_foglio(): riabbassa la testa (%s)" % ap.current_animation)
+	m = _mani(b)
+	rel_prima = f.global_position - (m[0] + m[1]) / 2
+	salto = 0.0
+	for i in 60 * 2:
+		await get_tree().physics_frame
+		m = _mani(b)
+		var rel: Vector3 = f.global_position - (m[0] + m[1]) / 2
+		salto = maxf(salto, rel.distance_to(rel_prima))
+		rel_prima = rel
+	var giu: float = pend.call()
+	check(ap.current_animation == &"porge_tiene_giu", "poi resta a guardarlo (%s)" % ap.current_animation)
+	check(su > -6.0 and giu < -25.0, "la testa da %.0f a %.0f gradi sull'orizzonte" % [su, giu])
+	check(salto < 0.004, "il foglio resta fra le mani (al più %.1f mm per fotogramma)" % (salto * 1000.0))
+	b.guarda_il_foglio()
+	await _frames(3)
+	check(ap.current_animation == &"porge_tiene_giu", "una volta sola")
 	b.queue_free()
+	await _frames(2)
+	# fuori posto non fa niente
+	var b2 := await _bambino(Vector3(0.5, 0.0, 0.0), 0.0)
+	b2.porge([] as Array[Node3D])
+	b2.guarda_il_foglio()
+	await _frames(3)
+	var ap2 := b2.get_node("Calmo").find_child("AnimationPlayer", true, false) as AnimationPlayer
+	check(ap2.current_animation == &"tiene_foglio", "guarda_il_foglio() prima di porgi(): niente (%s)" % ap2.current_animation)
+	b2.queue_free()
