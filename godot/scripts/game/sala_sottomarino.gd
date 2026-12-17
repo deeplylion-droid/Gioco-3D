@@ -1753,16 +1753,10 @@ func mostra_finale_per_controllo(porge: bool) -> void:
 		return
 	var b := _bambini_finale[0]
 	# (col foglio in mano da subito, basso; con [param porge] il gesto fino alla posa che tiene)
-	_foglio_in_mano(b)
-	if not porge or not b.has_method(&"porge"):
+	_tiene_il_foglio(b)
+	if not porge or not b.has_method(&"porgi"):
 		return
-	var porto := [false]
-	b.connect(&"porge_il_foglio", func(): porto[0] = true, CONNECT_ONE_SHOT)
-	b.call(&"porge", [] as Array[Node3D])
-	for i in 600:
-		if porto[0]:
-			break
-		await get_tree().physics_frame
+	b.call(&"porgi")
 	# (fino alla fine del gesto, che poi tiene)
 	for i in 90:
 		await get_tree().physics_frame
@@ -1800,8 +1794,9 @@ func _dopo_lo_schianto() -> void:
 		b.visible = true
 		b.process_mode = Node.PROCESS_MODE_INHERIT
 	# il bambino col cubo ha già il foglio in mano, basso con due mani, dal primo fotogramma in cui si vede (decisione del
-	# coordinatore del 15 novembre: niente passi a mani vuote, niente foglio che compare dal nulla)
-	_foglio_in_mano(_bambini_finale[0])
+	# coordinatore del 15 novembre: niente passi a mani vuote, niente foglio che compare dal nulla): Bambino.porge senza
+	# percorso, la clip "tiene_foglio" di mascotte
+	_tiene_il_foglio(_bambini_finale[0])
 	var vm := pl.get_node_or_null(^"Head/Camera3D/ViewModel") as Node3D
 	var vm_da := vm.position if vm else Vector3.ZERO
 	var yaw0 := pl.yaw
@@ -1825,23 +1820,16 @@ func _dopo_lo_schianto() -> void:
 	await get_tree().create_timer(finale_fermi, false).timeout
 	if not is_inside_tree() or not is_instance_valid(pl):
 		return
-	# il bambino col cubo fa due passi e ti porge il foglio
+	# il bambino col cubo, dopo un'attesa ancora col foglio basso, te lo porge
 	_fase("porge")
 	var porge := _bambini_finale[0]
 	# (un po' di attesa ancora fermo col foglio basso, poi il gesto: porge lo porta davanti e lo gira verso il giocatore)
 	await get_tree().create_timer(attesa_porge, false).timeout
 	if not is_inside_tree():
 		return
-	_foglio_in_mano(porge)
-	if porge.has_method(&"porge"):
-		var porto := [false]
-		porge.connect(&"porge_il_foglio", func(): porto[0] = true, CONNECT_ONE_SHOT)
-		porge.call(&"porge", [] as Array[Node3D])
-		var t0 := Time.get_ticks_msec()
-		while not porto[0] and Time.get_ticks_msec() - t0 < 6000:
-			await get_tree().process_frame
-			if not is_inside_tree():
-				return
+	# il gesto: Bambino.porgi alza il foglio e lo porge (porge, poi porge_tiene)
+	if porge.has_method(&"porgi"):
+		porge.call(&"porgi")
 	_foglio.visible = true
 	await get_tree().create_timer(0.6, false).timeout
 	if not is_inside_tree() or not is_instance_valid(pl):
@@ -1879,6 +1867,14 @@ func _dopo_lo_schianto() -> void:
 			_cam_finale.global_transform = _sul_foglio(), 0.0, 1.0, finale_foglio)
 	await fermo.finished
 	_nero()
+
+
+## Il bambino col cubo tiene il foglio basso con due mani (Bambino.porge senza percorso: clip "tiene_foglio", ferma e
+## viva) e il foglio è nelle sue mani; finché non si chiama porgi() resta così.
+func _tiene_il_foglio(b: Bambino) -> void:
+	if b.has_method(&"porge") and b.modalita != Bambino.Modalita.PORGE:
+		b.call(&"porge", [] as Array[Node3D])
+	_foglio_in_mano(b)
 
 
 ## Il foglio del finale nelle mani del bambino [param b] (Bambino.punto_foglio di mascotte: segue le mani in tutte le
