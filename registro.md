@@ -415,3 +415,9 @@ Alla ripartenza, nell'ordine:
 - Valido da d7bad508: zone 1, 2, 3, 4, 5, 6 (agnellino), 8 completa, 9.
 - Fogli guardati da me: le due grate (catena e lucchetto agganciati, stesse inquadrature del «prima», Interni caricati), le due sequenze della luce (si spegne e ricompare sotto una pozza piena). Letto il rapporto con le misure. Niente da segnalare.
 - Stato CI alle 22:22 UTC: Build 50153466975 al passo 110 (test del primo uso, torre, oblò, posto del tunnel), senza rossi; Vulkan 50153466765: tutto verde tranne partenza (primo_avvio) ancora in corso dalle 21:00 (nella seconda candidata 59 min, altre volte ~85).
+
+### 17 dic 22:35 UTC — Prova su Vulkan della candidata finale: VERDE (letta da me)
+- Run 50153466765 completed/success (20:44 → 22:27 UTC). Verdetto letto nel log: fiume, inseguimento, torre, tunnel, primo_avvio tutti arrivato=1 di_nuovo=1 restato=1 normale=1, 300 fotogrammi, codice 0, oom 0; primo_avvio con qualita=1 (86 min); debug torre, inseguimento, tunnel: liberati=0 bug=0 restato=1 (nessun runner perso); picchi video sotto il limite (fiume 4345 MB, limite 4779); «strati: test_strati_luci ok, 0 ERROR: BUG, 0 SCRIPT ERROR»; «RISULTATO: verde».
+- Build 50153466975: al passo 110 dalle 22:11 (nella seconda candidata quel passo è durato 32 min, poi altri 22 min fino alla fine): fine attesa verso le 23:05-23:15 UTC.
+- Collaudo: fogli prima/dopo delle grate dalle stesse camere (grata_c2_prima_dopo.jpg, grata_interni_prima_dopo.jpg, 254e923c), guardati: prima la scatola sospesa, dopo lì non c'è più niente e la catena col lucchetto sta sul traverso. Verdetto invariato. Detto al collaudo di non fare altri giri.
+- Messaggio di unione: riga della Prova su Vulkan completata; resta «DA COMPLETARE» la riga della Build.

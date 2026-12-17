@@ -12,7 +12,9 @@ Dentro, rispetto alla 0.4.0:
 
 Controlli sulla candidata b69b925aa4414e79be071058162662c0135314f0 (lavoro/candidata-0500-finale):
 - Build del gioco, run 50153466975: DA COMPLETARE
-- Prova su Vulkan, run 50153466765: DA COMPLETARE
+- Prova su Vulkan, run 50153466765: verde. Le cinque partenze (fiume, inseguimento, torre, tunnel e primo_avvio
+  dal titolo col profilo nuovo e la qualità automatica) arrivano, muoiono, riarrivano e restano 300 fotogrammi;
+  i tre debug (torre, inseguimento, tunnel) con 0 oggetti liberati e 0 ERROR: BUG; test_strati_luci ok.
 - Collaudo: «COLLAUDO SUPERATO» sulla b69b925a (lavoro/collaudo-0500 2b49a5f1,
   docs/collaudo/0500/candidata_finale_b69b925a.txt); zone non cambiate collaudate su d7bad508.
 
