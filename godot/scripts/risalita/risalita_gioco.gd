@@ -904,6 +904,23 @@ func _riscalda_lei_delle_pozze(n: Node3D) -> void:
 	await riscalda_stanza_pozze(n, get_viewport())
 	if is_instance_valid(self):
 		riscaldo_pozze = false
+		_rifai_se_interrotta(n)
+
+
+## Se la posa di lei nelle pozze è stata chiusa prima del tempo (un altro specchio l'ha chiamata:
+## AcquaDiLei.posa_interrotta), il riscaldamento è rimasto a metà: si rifà quando lei è di nuovo libera, se la stanza
+## c'è ancora (al più per un minuto; mascotte, 17 dicembre).
+func _rifai_se_interrotta(n: Node3D) -> void:
+	var lp := _lei_delle_pozze(n) if is_instance_valid(n) else null
+	if lp == null or not lp.posa_interrotta:
+		return
+	for i in 3600:
+		await get_tree().process_frame
+		if not is_instance_valid(self) or not is_instance_valid(n) or not n.is_inside_tree() or not is_instance_valid(lp):
+			return
+		if AcquaDiLei.chi_la_usa() == null and lp.fase == AcquaDiLei.Fase.LONTANA:
+			_riscalda_lei_delle_pozze(n)
+			return
 
 
 ## Vedi [method _riscalda_lei_delle_pozze]; anche per le sonde.
@@ -1062,6 +1079,8 @@ func _costruisci_stanze(scena_fiume: PackedScene, scena_infermeria: PackedScene)
 				(func(): lei_pozze.posa_per_il_riscaldamento(true, "pozza_presa")) if lei_pozze else Callable())
 		if lei_pozze and is_instance_valid(lei_pozze):
 			lei_pozze.posa_per_il_riscaldamento(false)
+			if lei_pozze.posa_interrotta:
+				_rifai_se_interrotta.call_deferred(n)
 		if squalo_f and is_instance_valid(squalo_f):
 			squalo_f.posa_per_il_riscaldamento(false)
 		if not is_instance_valid(f) or f != _fiume_nuovo or not f.is_inside_tree():
