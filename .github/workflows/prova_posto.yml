@@ -67,7 +67,7 @@ jobs:
           godot --headless --path godot --script /tmp/pool.gd 2>&1 | grep POOL
           xvfb-run -a -s "-screen 0 320x180x24" godot --verbose --path godot --rendering-driver vulkan --resolution 320x180 --quit 2>&1 | grep -iE "worker|thread pool|threads" | head -10 || true
 
-      - name: test_tunnel_posto_pipeline 5 volte ad alta priorità e una con PRIMA=1, backtrace se un giro si ferma
+      - name: test_tunnel_posto_pipeline 5 volte col pool normale, 5 col pool a 2 thread e una con PRIMA=1, backtrace se un giro si ferma
         run: |
           set +e
           giro() {  # $1 = nome, $2 = PRIMA
@@ -81,7 +81,7 @@ jobs:
               n=$(wc -l < "$out")
               if [ "$n" != "$righe" ]; then righe=$n; ultimo=$(date +%s); preso=0; fi
               ferma=$(( $(date +%s) - ultimo ))
-              if [ $ferma -ge 50 ] && [ $preso -eq 0 ]; then
+              if [ $ferma -ge ${SILENZIO:-50} ] && [ $preso -eq 0 ]; then
                 preso=1
                 pid=$(pgrep -f '^godot --path godot --rendering-driver vulkan' | tail -1)
                 echo "=== $1: nessuna riga da $ferma s (ultima: $(tail -1 "$out")): backtrace di tutti i thread (pid $pid)"
@@ -96,7 +96,15 @@ jobs:
             echo "=== $1 (PRIMA=$2): codice $codice, $(( $(date +%s) - inizio )) s"
             grep -E "compiti del tunnel|^giro|  ok|  KO|RISULTATO|PIPELINE" "$out"
           }
-          for i in 1 2 3 4 5; do giro alta_$i 0; done
+          # (la guardia del test con la correzione è a 240 s per tappa: il backtrace a 200 s di silenzio, prima che chiuda)
+          export SILENZIO=200
+          for i in 1 2 3 4 5; do giro pool4_$i 0; done
+          # il pool a 2 thread (override.cfg del progetto; la riga --verbose lo conferma)
+          printf '[threading]\n\nworker_pool/max_threads=2\n' > godot/override.cfg
+          xvfb-run -a -s "-screen 0 320x180x24" godot --verbose --path godot --rendering-driver vulkan --resolution 320x180 --quit 2>&1 | grep -i "WorkerThreadPool" || true
+          for i in 1 2 3 4 5; do giro pool2_$i 0; done
+          rm -f godot/override.cfg
+          # con PRIMA=1 (i compiti del tunnel come prima) deve ancora bloccarsi
           giro prima 1
           exit 0
 
