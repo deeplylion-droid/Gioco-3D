@@ -107,5 +107,29 @@ func _run() -> void:
 			"esce a metà: il giro finisce e non lascia luci accese sul giocatore (%d fotogrammi dopo, luci %d -> %d)" % [r[2], luci_prima, luci_dopo])
 	oblo.free()
 
+	print("3b. l'oblò: a metà del giro sparisce la camera del giocatore (un cambio di scena)")
+	var oblo2 := ObloLei.new()
+	add_child(oblo2)
+	await _fotogrammi(2)
+	oblo2.prepara_lei(0)
+	await _fotogrammi(2)
+	if oblo2.lei != null and oblo2.lei.lei != null:
+		oblo2.lei.lei.visible = true
+	var fatto := [false]
+	var avvia := func() -> void:
+		await oblo2.giro_nella_sua_luce(get_viewport(), 4)
+		fatto[0] = true
+	avvia.call()
+	# (dopo i sei versi, nel giro dagli occhi del giocatore: la luce è sulla sua camera)
+	await _fotogrammi(26)
+	var con_luce := giocatore.camera.find_children("*", "OmniLight3D", true, false).size()
+	giocatore.queue_free()
+	var f := 0
+	while not fatto[0] and f < 300:
+		await get_tree().process_frame
+		f += 1
+	check(con_luce > 0 and fatto[0], "il giro arriva in fondo anche con la camera liberata a metà (luce sulla camera prima: %d; %d fotogrammi)" % [con_luce, f])
+	oblo2.free()
+
 	print("RISULTATO: %d controlli ok, %d falliti" % [_ok, _ko])
 	get_tree().quit(1 if _ko > 0 else 0)
