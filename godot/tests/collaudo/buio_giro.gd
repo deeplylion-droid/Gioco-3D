@@ -26,7 +26,8 @@ func _ready() -> void:
 
 
 func _t() -> float:
-	return (Time.get_ticks_msec() - t0) / 1000.0
+	# (tempo di gioco: senza schermo con --fixed-fps 60 il gioco va più veloce dell'orologio vero)
+	return (Engine.get_physics_frames() - t0) / 60.0
 
 
 func _secondi(s: float) -> void:
@@ -817,7 +818,7 @@ func _run() -> void:
 		print("BG: non arrivato")
 		Game.esci(1)
 		return
-	t0 = Time.get_ticks_msec()
+	t0 = Engine.get_physics_frames()
 	_prendi_livello()
 	await _secondi(1.0)
 	var sp := _p().global_position
@@ -857,7 +858,10 @@ func _run() -> void:
 				await _fossa(true)
 			"fossa_ferma":
 				await _fossa(false, true)
-				await _acquari()
+				# (SALTA_ACQUARI: il controllo del canto vicino agli acquari mette il giocatore a 1 m dal bambino col cubo, che
+				# allora fa la sua scena prima dello scenario bambino_acquari)
+				if OS.get_environment("SALTA_ACQUARI") == "":
+					await _acquari()
 	spia.call(&"riassunto")
 	print("BG: finito")
 	Game.esci(0)

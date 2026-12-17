@@ -106,11 +106,18 @@ func _run() -> void:
 	var sul := false
 	var ultimo := false
 	var porge_t := -1.0
+	var ultima: Image = null
 	while _t() < 60.0:
 		await get_tree().process_frame
 		var f := sala.fase_finale
 		if b0 == null and not sala._bambini_finale.is_empty():
 			b0 = sala._bambini_finale[0]
+			# (il primo dei sei può essere il contenitore: il Bambino vero è dentro)
+			if not b0.has_signal(&"porge_il_foglio"):
+				var dentro := b0.find_children("*", "Bambino", true, false)
+				if not dentro.is_empty():
+					b0 = dentro[0]
+			print("FS: bambino col foglio %s (%s), segnale porge_il_foglio %s" % [b0.name, b0.get_class(), b0.has_signal(&"porge_il_foglio")])
 			if b0.has_signal(&"porge_il_foglio"):
 				b0.connect(&"porge_il_foglio", func(): porge_t = _t())
 		# lei e i bambini mai insieme
@@ -147,10 +154,18 @@ func _run() -> void:
 			sul = true
 			await _scatta("7_sul_foglio")
 			await _vicino("sul_foglio")
-		if f == "foglio" and not ultimo and _t() - float(fasi["foglio"]) >= sala.finale_abbassa + sala.finale_foglio - 0.15:
-			ultimo = true
-			await _scatta("8_ultimo_fotogramma")
+		# (in porge senza il segnale: il gesto comincia con la fase)
+		if f == "porge" and porge_t < 0:
+			porge_t = float(fasi["porge"])
+		# l'ultimo fotogramma prima del nero: si tiene l'immagine di ogni fotogramma sul foglio e si salva al nero
+		if f == "foglio" and sul:
+			await RenderingServer.frame_post_draw
+			ultima = get_viewport().get_texture().get_image()
 		if f == "nero":
+			if ultima and not ultimo:
+				ultimo = true
+				ultima.save_jpg(cart.path_join("8_ultimo_fotogramma.jpg"), 0.9)
+				print("FS: scatto 8_ultimo_fotogramma (l'ultimo prima del nero)")
 			break
 	var seq := []
 	for k in ["schianto", "stacca", "silenzio", "girata", "fermi", "porge", "foglio", "nero"]:

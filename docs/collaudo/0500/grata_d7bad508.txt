@@ -1,0 +1,40 @@
+Collaudo 0.5.0, unione d7bad508: zona 7, la grata verde di C2 con la catena e il lucchetto (Vulkan, i Tecnici della sala a pezzi, al buio). Foglio: fogli/DIFETTO_grata_lucchetto.jpg.
+
+DIFETTO: il lucchetto è sospeso. È una scatola gialla senza arco, non tocca né la catena né la grata. Si vede da tutte le 7 direzioni raggiungibili e da sopra e da sotto.
+Le misure vengono dal modello (tools/blender/ambienti2_raccordo.py, righe 205-208) e corrispondono agli scatti:
+- traverso a 1,1 m: y da GY-0,025 a GY+0,025, quota da 1,075 a 1,125.
+- lucchetto (0,07 x 0,04 x 0,09): centro x +0,22, y GY+0,08, quota 1,0, cioè y da GY+0,06 a GY+0,10 e quota da 0,955 a 1,045.
+  Sta quindi 3,5 cm davanti al traverso e 3 cm sotto, e a circa 2 cm in x dall'ultimo anello della catena (x fino a +0,163).
+- catena: 5 anelli (R 0,035) appoggiati davanti al traverso, centro a y GY+0,05.
+  Gli anelli passano 2 mm dentro il traverso, non lo abbracciano e non girano intorno a una sbarra o allo stipite: i due capi sono liberi.
+Anche la grata degli interni (grata_lucchetto e grata_catena, righe 408-411) è fatta allo stesso modo. Non l'ho fotografata, ma dai numeri il lucchetto è a 3,5 cm dal traverso.
+
+Direzioni raggiungibili 7 su 12 (le altre 5 sono dietro la grata, c2_grata). Dagli occhi a 1,5 m la grata al buio si vede appena.
+
+GS: lucchetto in (-5.845, 1.0, 46.13) (nel genitore (44.77, 10.05, 5.845))
+GS: direzione 0 ((0.0, 0.15, 0.99)): libera
+GS: scatto grata_vicino_00
+GS: direzione 1 ((0.49, 0.15, 0.86)): libera
+GS: scatto grata_vicino_01
+GS: direzione 2 ((0.86, 0.15, 0.49)): libera
+GS: scatto grata_vicino_02
+GS: direzione 3 ((0.99, 0.15, 0.0)): libera
+GS: scatto grata_vicino_03
+GS: direzione 4 ((0.86, 0.15, -0.49)): libera
+GS: scatto grata_vicino_04
+GS: direzione 5 ((0.49, 0.15, -0.86)): libera
+GS: scatto grata_vicino_05
+GS: direzione 6 ((0.0, 0.15, -0.99)): libera
+GS: scatto grata_vicino_06
+GS: direzione 7 ((-0.49, 0.15, -0.86)): muro a 0.10 m (c2_grata)
+GS: direzione 8 ((-0.86, 0.15, -0.49)): muro a 0.06 m (c2_grata)
+GS: direzione 9 ((-0.99, 0.15, 0.0)): muro a 0.05 m (c2_grata)
+GS: direzione 10 ((-0.86, 0.15, 0.49)): muro a 0.06 m (c2_grata)
+GS: direzione 11 ((-0.49, 0.15, 0.86)): muro a 0.10 m (c2_grata)
+GS: scatto grata_vicino_sopra
+GS: scatto grata_vicino_sotto
+GS: scatto grata_occhi_00
+GS: scatto grata_occhi_03
+GS: scatto grata_occhi_06
+GS: lati raggiungibili 7 su 12
+GS: finito
