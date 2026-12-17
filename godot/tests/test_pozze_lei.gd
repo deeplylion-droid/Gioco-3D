@@ -415,6 +415,9 @@ func _run() -> void:
 			if col in e.svuotando or col in e.tolti:
 				break
 		Input.action_release(&"suck")
+		# (il tratto che la luce stava facendo: mandata via, la luce se ne va per un secondo ancora su quello, e passando
+		# sotto l'acqua può riaccendersi un attimo; il giro che riparte è un tratto nuovo)
+		var vecchio: Array = lei._giro
 		for i in 60 * 3:
 			await get_tree().physics_frame
 			if not _luce_accesa():
@@ -426,7 +429,7 @@ func _run() -> void:
 		var dove: WaterTank = null
 		for i in 60 * 6:
 			await get_tree().physics_frame
-			if _luce_accesa() and lei._in_giro:
+			if _luce_accesa() and lei._in_giro and not is_same(lei._giro, vecchio):
 				riparte = true
 				dove = lei._giro[0]
 				break
