@@ -14,6 +14,14 @@ extends Node3D
 ##            l'occhio, spostando le UV); ogni tanto inclina la testa. Gira piano il corpo.
 ##   CAMMINA  cammina piano lungo "percorso", poi osserva (o sparisce, se richiesto).
 ##   SCAPPA   corre lungo "punti_fuga" (l'ultimo dietro un angolo) e sparisce.
+##   DISEGNA  (il bambino col cubo, build 0.5.0) in ginocchio che disegna col pastello; quando il giocatore lo guarda o
+##            si avvicina alza la testa verso di lui per un secondo ("alza_testa"), si tira su ("si_alza") e scappa.
+##            Con [member guarda_il_disegno] invece è in piedi e guarda in su il disegno ("guarda_su", agli acquari): gira
+##            la testa verso il giocatore per un secondo e scappa, lasciando cadere il pastello ([signal lascia_il_pastello]).
+##   PORGE    (il finale, build 0.5.0) senza "percorso" (scelta R del coordinatore) tiene il foglio basso con due mani
+##            fin da subito ("tiene_foglio", guardandolo; segnale [signal tiene_il_foglio]) e lo porge quando la scena
+##            chiama [method porgi] ("porge" dal basso, poi "porge_tiene"). Con "percorso" (com'era prima) fa i passi e poi lo
+##            porge. Il foglio si attacca a [method punto_foglio]. Non scappa.
 ## Dalla statua, dall'osservazione e dalla camminata scappa se il giocatore si avvicina troppo
 ## (non dalla luce della torcia: scelta dell'utente del 21 ottobre, "lascia come ora"). È nel gruppo "bambini". I segnali servono per l'audio.
 
@@ -24,12 +32,26 @@ signal scappa     ## comincia a scappare (giocatore troppo vicino)
 signal sparito    ## è sparito, alla fine della fuga o del percorso
 ## Correndo, un piede ha toccato terra in [param dove] (i passi dei bambini, 0.3.21: li suona Audio, nello spazio).
 signal passo(dove: Vector3)
+## Disegnando, alza la testa verso il giocatore (DISEGNA).
+signal alza_la_testa
+## Comincia a porgere il foglio (PORGE: quando la scena chiama [method porgi], o alla fine dei passi).
+signal porge_il_foglio
+## Ha il foglio in mano, basso con due mani (PORGE senza percorso, all'inizio della modalità): da qui il foglio si mostra.
+signal tiene_il_foglio
+## Scappando lascia cadere il pastello (DISEGNA con [member guarda_il_disegno]): [param dove] è il punto del pavimento sotto
+## la sua mano, dove chi fa la scena mette il pastello appoggiato.
+signal lascia_il_pastello(dove: Vector3)
 
-enum Modalita { STATUA, OSSERVA, CAMMINA, SCAPPA, SPARITO }
+enum Modalita { STATUA, OSSERVA, CAMMINA, SCAPPA, SPARITO, DISEGNA, PORGE }
 enum Reazione { NESSUNA, INCLINA_TESTA, SI_GIRA }
 
 const ANIMAZIONI: Array[StringName] = [&"fermo", &"inclina_testa", &"cammina", &"corsa", &"si_gira"]
-const CICLICHE: Array[StringName] = [&"fermo", &"inclina_testa", &"cammina", &"corsa", &"fermo_vivo", &"inclina_testa_viva"]
+const CICLICHE: Array[StringName] = [&"fermo", &"inclina_testa", &"cammina", &"corsa", &"fermo_vivo", &"inclina_testa_viva",
+		&"disegna", &"porge_tiene", &"guarda_su", &"tiene_foglio", &"porge_tiene_giu"]
+## Le animazioni della build 0.5.0 (bambini_animazioni.py --storia; solo il bambino col cubo): in ginocchio che disegna, alza
+## la testa (1 s), si tira su (0,6 s, finisce nella posa da cui parte "parte"); porge il foglio (1,2 s) e lo tiene.
+const STORIA: Array[StringName] = [&"disegna", &"alza_testa", &"si_alza", &"porge", &"porge_tiene", &"guarda_su",
+		&"tiene_foglio", &"porge_guarda_giu", &"porge_tiene_giu"]
 ## Le pose da fermo vive (il peso da un piede all'altro, il respiro più ampio: bambini_animazioni.py --vivo), al posto di
 ## quelle di prima, con [member fermo_vivo].
 const VIVE := {&"fermo": &"fermo_vivo", &"inclina_testa": &"inclina_testa_viva"}
@@ -91,6 +113,16 @@ const CORSA_PRIMO_PASSO := 6.4 / 24.0
 ## Da fermo usa le pose vive (fermo_vivo, inclina_testa_viva), se il modello le ha: solo il bambino col cubo del
 ## corridoio del fiume (scelta A dell'utente del 1° novembre); gli altri, come quelli della torre, restano immobili.
 @export var fermo_vivo := false
+
+@export_group("Disegna")
+## Disegnando: alza la testa quando il giocatore lo guarda (come la statua: [member tempo_per_vederlo],
+## [member distanza_vista], [member angolo_vista]) o quando arriva più vicino di così (m; 0: solo se lo guarda).
+@export var distanza_alza_testa := 6.0
+## Quanto resta con la testa alzata a guardare il giocatore prima di tirarsi su e scappare (s).
+@export var tempo_testa_alzata := 1.0
+## In piedi davanti al disegno a guardarlo in su ("guarda_su"), invece che in ginocchio a disegnare: agli acquari, dove il
+## disegno è sul vetro del cilindro giallo, troppo in alto per lui (scelta A del coordinatore). Scappando lascia il pastello.
+@export var guarda_il_disegno := false
 
 @export_group("Cammina")
 @export var percorso: Array[Node3D] = []
@@ -182,6 +214,17 @@ var _fermo_a_fine_fuga := false
 var _influenza := 0.0
 var _vel := 0.0           # velocità del corpo adesso (m/s), verso dove guarda
 var _partendo := false    # il primo passo della fuga ("parte"), prima della corsa
+## DISEGNA: 0 disegna, 1 testa alzata (da quanto: _t_fase), 2 si tira su
+var _fase := 0
+var _t_fase := 0.0
+## PORGE: sta ancora facendo i passi
+var _porge_passi := false
+## PORGE: lo sta porgendo (o lo tiene già davanti al petto)
+var _porto := false
+## PORGE: ha già riabbassato la testa sul disegno (guarda_il_foglio)
+var _guarda_giu := false
+var _matite: Array[Node3D] = []
+var _fogli: Array[Node3D] = []
 
 
 func _ready() -> void:
@@ -210,6 +253,10 @@ func _ready() -> void:
 			scappa_ora()
 		Modalita.SPARITO:
 			visible = false
+		Modalita.DISEGNA:
+			disegna()
+		Modalita.PORGE:
+			porge(percorso)
 
 
 func _prepara_modello(m: Node3D) -> void:
@@ -232,6 +279,25 @@ func _prepara_modello(m: Node3D) -> void:
 		ossa.append(sk.find_bone(nome))
 	if ossa[0] >= 0 and ossa[1] >= 0:
 		_piedi.append([m, sk, ossa])
+	# la matita (attaccata alla mano destra nel GLB) e il punto dove sta il foglio che porge (l'osso 'foglio', orientato
+	# come il bambino: il foglio guarda avanti, il lato lungo in su)
+	for c in m.find_children("pastello*", "", true, false) + m.find_children("matita*", "", true, false):
+		if c is Node3D:
+			_matite.append(c as Node3D)
+			(c as Node3D).visible = false
+	var of := sk.find_bone("foglio")
+	if of >= 0:
+		var att := BoneAttachment3D.new()
+		att.name = "AttaccoFoglio"
+		att.bone_name = "foglio"
+		sk.add_child(att)
+		var f := Marker3D.new()
+		f.name = "Foglio"
+		att.add_child(f)
+		# (la scala dello scheletro, 0,01 nei GLB di Meshy, si toglie: il foglio ha la scala del bambino)
+		var rest := sk.get_bone_global_rest(of).basis
+		f.basis = rest.inverse() * sk.global_basis.inverse() * global_basis
+		_fogli.append(f)
 	var testa := sk.find_bone("Head")
 	if testa < 0:
 		return
@@ -325,6 +391,108 @@ func cammina(punti: Array[Node3D]) -> void:
 	_passo_animazione(vel_camminata_anim)
 
 
+## In ginocchio che disegna (con la matita in mano); quando lo vedi alza la testa, si tira su e scappa.
+func disegna() -> void:
+	modalita = Modalita.DISEGNA
+	_fase = 0
+	_t_fase = 0.0
+	_visto_da = 0.0
+	_reazione_in_corso = false
+	_mostra_matita(true)
+	_anima(&"guarda_su" if guarda_il_disegno else &"disegna", 0.0)
+
+
+## Alza subito la testa (DISEGNA): un secondo a guardarti, poi si tira su e scappa.
+func alza_testa_ora() -> void:
+	if modalita != Modalita.DISEGNA or _fase != 0:
+		return
+	_fase = 1
+	_t_fase = 0.0
+	_bersaglio.global_position = punto_testa() + global_basis.z * 2.0
+	if not guarda_il_disegno:
+		_anima(&"alza_testa", 0.15)
+	alza_la_testa.emit()
+
+
+## Il finale. Senza [param punti] (scelta R): tiene subito il foglio basso con due mani, guardandolo ("tiene_foglio", ciclo
+## di 8 s), ed emette [signal tiene_il_foglio]; lo porge quando si chiama [method porgi]. Con [param punti] (di solito
+## due: un metro scarso) fa i passi e poi lo porge da solo. Non scappa.
+func porge(punti: Array[Node3D]) -> void:
+	modalita = Modalita.PORGE
+	_mostra_matita(false)
+	_punti.clear()
+	for n in punti:
+		if n:
+			_punti.append(n.global_position)
+	_porge_passi = not _punti.is_empty()
+	_porto = false
+	_guarda_giu = false
+	_vel = 0.0
+	_perno_osso = -1
+	_svolta = false
+	if _porge_passi:
+		_anima(&"cammina")
+		_passo_animazione(vel_camminata_anim)
+	else:
+		for ap in _player_anim:
+			ap.speed_scale = 1.0
+		_anima(&"tiene_foglio", 0.0)
+		tiene_il_foglio.emit()
+
+
+## PORGE: alza il foglio che tiene basso e lo porge (1,2 s, sfumato in 0,35 s), poi lo tiene lì ("porge_tiene"). Non fa
+## niente fuori da PORGE, durante i passi o se lo sta già porgendo.
+func porgi() -> void:
+	if modalita != Modalita.PORGE or _porge_passi or _porto:
+		return
+	_porgi()
+
+
+## Dove sta il foglio che porge: il centro del foglio, con la faccia del disegno verso dove guarda il bambino (+Z) e il
+## lato lungo in su (+Y). È un nodo che segue le mani: il disegno va messo come suo figlio. Null se il modello non ha
+## l'osso 'foglio'.
+func punto_foglio() -> Node3D:
+	return _fogli[0] if not _fogli.is_empty() else null
+
+
+## PORGE, dopo [method porgi]: riabbassa la testa a guardare il disegno insieme al giocatore ("porge_guarda_giu",
+## 1,6 s, la durata della discesa della camera; poi "porge_tiene_giu"). Mani, braccia e foglio non si muovono. Se lo
+## sta ancora porgendo, abbassa la testa appena finito il gesto. Fuori posto (non in PORGE, prima di porgi(), o già
+## fatto) non fa niente.
+func guarda_il_foglio() -> void:
+	if modalita != Modalita.PORGE or not _porto or _guarda_giu:
+		return
+	_guarda_giu = true
+	for ap in _player_anim:
+		if ap.current_animation == &"porge_tiene":
+			_anima(&"porge_guarda_giu", 0.3)
+			return
+
+
+func _porgi() -> void:
+	_porge_passi = false
+	_porto = true
+	for ap in _player_anim:
+		ap.speed_scale = 1.0
+	_anima(&"porge", 0.35)
+	porge_il_foglio.emit()
+
+
+func _lascia_il_pastello() -> void:
+	var dove := global_position
+	for m in _matite:
+		if m.is_visible_in_tree():
+			dove = Vector3(m.global_position.x, global_position.y, m.global_position.z)
+			break
+	_mostra_matita(false)
+	lascia_il_pastello.emit(dove)
+
+
+func _mostra_matita(si: bool) -> void:
+	for m in _matite:
+		m.visible = si
+
+
 ## Scappa subito (lungo punti_fuga, oppure via dal giocatore) e poi sparisce.
 func scappa_ora() -> void:
 	if modalita == Modalita.SCAPPA or modalita == Modalita.SPARITO:
@@ -344,7 +512,7 @@ func scappa_ora() -> void:
 			_punti.append(n.global_position)
 	if _punti.is_empty():
 		var via := global_basis.z
-		if GameState.player:
+		if is_instance_valid(GameState.player):
 			via = global_position - GameState.player.global_position
 		via.y = 0.0
 		if via.length() < 0.01:
@@ -393,7 +561,8 @@ func _process(delta: float) -> void:
 		for ap in _player_anim:
 			ap.advance(delta)
 	_passi()
-	var p: Player = GameState.player
+	# (il giocatore può essere già liberato, se è stato sostituito con un bambino acceso: morte e ripartenza, gli strumenti)
+	var p: Player = GameState.player if is_instance_valid(GameState.player) else null
 	_aggiorna_sguardo(delta, p)
 	if p == null:
 		return
@@ -432,6 +601,35 @@ func _process(delta: float) -> void:
 					for ap in _player_anim:
 						ap.speed_scale = 1.0
 					osserva()
+		Modalita.DISEGNA:
+			_t_fase += delta
+			match _fase:
+				0:
+					var vicino := distanza_alza_testa > 0.0 and global_position.distance_to(p.global_position) < distanza_alza_testa
+					if _guardato_da(p):
+						_visto_da += delta
+					else:
+						_visto_da = 0.0
+					if vicino or _visto_da >= tempo_per_vederlo:
+						alza_testa_ora()
+				1:
+					if _t_fase >= tempo_testa_alzata and guarda_il_disegno:
+						# (in piedi: scappa subito, e il pastello gli cade)
+						_lascia_il_pastello()
+						scappa_ora()
+					elif _t_fase >= tempo_testa_alzata:
+						_fase = 2
+						_t_fase = 0.0
+						_anima(&"si_alza", 0.1)
+				2:
+					var ap0: AnimationPlayer = _player_anim[0] if not _player_anim.is_empty() else null
+					if ap0 == null or ap0.current_animation != &"si_alza" \
+							or ap0.current_animation_position >= ap0.current_animation_length - 1e-3:
+						# (si_alza finisce nella posa da cui parte "parte": la fuga riparte da lì)
+						scappa_ora()
+		Modalita.PORGE:
+			if _porge_passi and _segui_punti(delta, velocita_camminata, GIRO_CAMMINATA, ACCEL_CAMMINATA, vel_camminata_anim, true):
+				_porgi()
 		Modalita.SCAPPA:
 			_in_fuga += delta
 			var arrivato := _segui_punti(delta, velocita_corsa, giro_corsa, accel_corsa, vel_corsa_anim, false)
@@ -463,6 +661,15 @@ func _reagisci() -> void:
 
 
 func _fine_animazione(nome: StringName) -> void:
+	if nome == &"porge" and modalita == Modalita.PORGE:
+		if _guarda_giu:
+			_anima(&"porge_guarda_giu", 0.0)
+		else:
+			_anima(&"porge_tiene", 0.0)
+		return
+	if nome == &"porge_guarda_giu" and modalita == Modalita.PORGE:
+		_anima(&"porge_tiene_giu", 0.0)
+		return
 	if nome == &"si_gira" or nome == &"inclina_testa" or nome == &"inclina_testa_viva":
 		_reazione_in_corso = false
 		if modalita == Modalita.OSSERVA:
@@ -554,6 +761,16 @@ func punto_testa() -> Vector3:
 
 func _aggiorna_sguardo(delta: float, p: Player) -> void:
 	var vuole := p != null and segue_con_la_testa and modalita == Modalita.OSSERVA and not _reazione_in_corso
+	# disegnando, la testa alzata va verso il giocatore (tutta: è l'unico momento in cui ti guarda)
+	var alzata := p != null and modalita == Modalita.DISEGNA and _fase == 1
+	if alzata:
+		_bersaglio.global_position = _bersaglio.global_position.lerp(p.get_eye_position(), 1.0 - exp(-8.0 * delta))
+		_influenza = move_toward(_influenza, 1.0, delta / 0.5)
+		for s in _sguardi:
+			s.influence = _influenza
+		for m in _inclinazioni:
+			m.influence = _influenza
+		return
 	if guarda_qui != Vector3.INF and modalita == Modalita.OSSERVA:
 		# (un'occhiata veloce verso dove scapperà)
 		vuole = true
