@@ -56,6 +56,12 @@ Ognuna delle due aggiunte va messa solo se ha un perché in quel posto.
    - il controllo di posizionamento (`tests/controllo_posizionamento.gd`): 0 casi nuovi;
    - il giro dagli occhi del giocatore, e il collaudo prima della build (scatto ravvicinato degli angoli col nastro).
 
+## DF nel gioco (enigmi)
+
+Il corridoio del fiume è costruito da codice: il foglio lo mette `RisalitaGioco._disegno_df` (`godot/scripts/risalita/risalita_gioco.gd`), nodo `Risalita/StoriaDF`. Sta sul muro in fondo al corridoio, dietro il bambino col cubo, al centro del muro (x da xc a xc + 2, la faccia a z = fine), A3 col centro a 1,1 m. Il pastello è per terra sotto il foglio; le impronte bagnate vengono dalla porta del capannone, cioè dal fiume (il pavimento è piano). test_disegni_bambino lo trova nella sala (la Risalita è figlia della sala) e lo controlla come gli altri. Scatti in `docs/proposte/storia_fiume/df_*.jpg`.
+
+Il pannello chiaro a destra in `df_3_davanti_riflesso_cielo.jpg` (sembra cielo) c'è davvero: lo scatto rifatto il 17 dicembre aspettando 12 fotogrammi disegnati (`df_3_davanti.jpg`) lo mostra uguale. La conclusione del 15 novembre, "residuo dei primi fotogrammi", era sbagliata: la sonda `df_sonda` misurava dopo che la camera si era spostata. Nella Risalita non c'è nessuna ReflectionProbe; il pannello è sul lato ovest, all'altezza della porta del capannone: probabilmente una superficie liscia che riflette il cielo dell'ambiente. Da correggere con una sonda di riflesso del corridoio (strada A), se il coordinatore la mette in lista.
+
 ## Cose da sapere
 
 - La firma è già nei fogli: non serve aggiungerla.

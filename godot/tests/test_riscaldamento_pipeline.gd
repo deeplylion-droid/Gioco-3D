@@ -12,10 +12,18 @@ extends Node
 ## 5. nel tunnel la nebbia viola (NebbiaViola) che sale entrando: nessuna compilazione "surface" né "draw".
 ## 6. col giocatore vero, la lancia guardando in basso a FOV 70, 90 e 110: nessuna compilazione "surface" né "draw"
 ##    (#146: il tubo della lancia verso lo zaino).
+## 7. la prima morte per medusa: lei (come la mettono le zone dell'acqua di lei: disegnata a pezzi fuori vista, poi in
+##    vista) ti prende, apre la fauce, e la scena di morte col jumpscare: nessuna compilazione "surface", "draw" né
+##    "canvas" (prima del 15 novembre: 4 "draw" per la bocca di lei e 1 "canvas" per il glitch dello schermo; dal 17
+##    dicembre il test mostra prima il titolo e la schermata di caricamento veri, come il gioco: senza, la scena di morte
+##    compilava 1 "canvas" che nel gioco le schermate 2D hanno già compilato).
 ## (la torre al primo fotogramma visibile la prova test_torre_ingresso.gd)
 ## Uso: xvfb-run -a -s "-screen 0 320x180x24" godot --path godot --rendering-driver vulkan --resolution 320x180 \
 ##        --script res://tests/run.gd -- res://tests/test_riscaldamento_pipeline.gd
 
+const TITOLO := "res://scenes/ui/menu_principale.tscn"
+const CARICAMENTO := "res://scenes/ui/caricamento.tscn"
+const VUOTA := "res://tests/scene/prova_vuota.tscn"
 const AL_PIU := 10
 ## Caso noto, da togliere appena corretto (si stampa con la misura): il corpo di lei (la mesh "Medusa", più superfici
 ## con formati di vertici diversi) col materiale neutro, nel primo passo del suo modello: 12 pipeline in un fotogramma.
@@ -56,6 +64,22 @@ func _run() -> void:
 	if not vero:
 		_fine()
 		return
+	# come nel gioco: prima il titolo, poi la schermata di caricamento vera (le schermate 2D compilano le loro pipeline
+	# "canvas": senza, la scena di morte le compilava al primo morso, passo 7; sonda del 17 dicembre: nel gioco, dopo
+	# titolo, caricamento e HUD, alla prima morte 0 "canvas", 0 "surface", 0 "draw")
+	get_tree().change_scene_to_file(TITOLO)
+	for i in 300:
+		await get_tree().process_frame
+	var caricamento := (load(CARICAMENTO) as PackedScene).instantiate()
+	# (verso una scena vuota, e senza entrarci: la sala non serve, e il test continua sopra la schermata)
+	caricamento.set(&"scena", VUOTA)
+	caricamento.set(&"tempo_minimo", 1.0e9)
+	var titolo := get_tree().current_scene
+	get_tree().root.add_child(caricamento)
+	get_tree().current_scene = caricamento
+	if titolo:
+		titolo.queue_free()
+	await get_tree().process_frame
 	var env := WorldEnvironment.new()
 	# l'ambiente della sala con le impostazioni grafiche, come nel gioco (e come nel riscaldamento)
 	env.environment = RiscaldamentoShader.ambiente()
@@ -67,6 +91,8 @@ func _run() -> void:
 	print("1. Il riscaldamento dietro la schermata di caricamento")
 	var r := RiscaldamentoShader.new()
 	add_child(r)
+	# (la barra della schermata segue il riscaldamento, come per la sala)
+	caricamento.set(&"_riscaldamento", r)
 	var prima := _conta()
 	var peggiore := 0
 	var n := 0
@@ -85,6 +111,9 @@ func _run() -> void:
 		peggiore = maxi(peggiore, bloccano)
 	check(r.concluso, "il riscaldamento finisce (%d materiali, %d fotogrammi, %.0f s)" % [r.totale / 2, n, (Time.get_ticks_msec() - t0) / 1000.0])
 	check(peggiore <= AL_PIU, "al più %d pipeline che bloccano per fotogramma (il peggiore %d)" % [AL_PIU, peggiore])
+	# (finito il caricamento la schermata se ne va, come entrando nella sala)
+	caricamento.queue_free()
+	await get_tree().process_frame
 
 	print("2. Lei compare dietro un oblò")
 	var o := ObloLei.new()
@@ -249,6 +278,54 @@ func _run() -> void:
 	Grafica.imposta("fov", fov_prima)
 	check(dove6.is_empty(), "guardando in basso a FOV 70, 90 e 110 (%d pose) nessuna compilazione che blocca%s (in sottofondo %d)" % [
 		pose, "" if dove6.is_empty() else ": " + ", ".join(dove6), sotto])
+	print("7. La prima morte per medusa: lei ti prende, la fauce, la scena di morte col jumpscare")
+	GameState.save_to_disk = false
+	g.teleport(piedi, atan2(-avanti.x, -avanti.z), 0.0)
+	# lei come la crea l'acqua di lei (il modello e i materiali bagnati di LeiOblo, le animazioni dell'inseguimento),
+	# fuori dall'acqua davanti al giocatore, con la sua luce rosa con le ombre
+	var presa := MedusaAffacciata.new()
+	presa.name = "LeiCheTiPrende"
+	presa.model = LeiOblo.MODELLO
+	presa.bell_material = LeiOblo.CAMPANA
+	presa.material_map = LeiOblo.MATERIALI.duplicate()
+	presa.animazioni_inseguimento = true
+	presa.animazione = &"inseguimento/incombe"
+	add_child(presa)
+	presa.global_position = piedi + avanti * 2.2 - Vector3.UP * 2.0
+	presa.look_at(Vector3(piedi.x, presa.global_position.y, piedi.z), Vector3.UP, true)
+	var rosa := OmniLight3D.new()
+	rosa.light_color = Color(1.0, 0.45, 0.75)
+	rosa.light_energy = 6.0
+	rosa.omni_range = 9.0
+	rosa.shadow_enabled = true
+	presa.add_child(rosa)
+	rosa.position = Vector3(0, 2.4, 0.9)
+	await get_tree().process_frame
+	await RiscaldamentoShader.disegna_a_pezzi(presa, get_viewport())
+	for i in 20:
+		await get_tree().process_frame
+	prima = _conta()
+	var canvas_prima := RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_PIPELINE_COMPILATIONS_CANVAS)
+	var ap_presa := presa.find_child("AnimationPlayer", true, false) as AnimationPlayer
+	if ap_presa and ap_presa.has_animation(&"inseguimento/presa"):
+		ap_presa.play(&"inseguimento/presa", 0.15)
+	presa.attacca(0.7, &"")
+	presa.add_to_group(&"medusa_che_prende")
+	GameState.kill_player(&"medusa")
+	var morte := GameState.get(&"_death_sequence") as Node
+	for i in 150:
+		await get_tree().process_frame
+	c = _conta()
+	var canvas := int(RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_PIPELINE_COMPILATIONS_CANVAS) - canvas_prima)
+	check(is_instance_valid(morte) and morte.find_children("*", "JumpscareGlitch", true, false).size() == 1,
+		"la scena di morte della medusa, col jumpscare")
+	check(int(c[0] - prima[0]) == 0 and int(c[1] - prima[1]) == 0 and canvas == 0,
+		"dalla presa al nero nessuna compilazione che blocca (surface %d, draw %d, canvas %d; in sottofondo %d)" % [c[0] - prima[0], c[1] - prima[1], canvas, c[2] - prima[2]])
+	# (la scena di morte si toglie prima che finisca: la ripartenza ricaricherebbe la scena del test)
+	if is_instance_valid(morte):
+		morte.free()
+	GameState.is_dying = false
+	presa.queue_free()
 	g.queue_free()
 	_fine()
 

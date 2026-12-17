@@ -31,6 +31,11 @@ func _run() -> void:
 	var sala := {}
 	RisorseNodi.materiali_per_shader(level, sala)
 	ris.call(&"carica_subito")
+	# (carica_subito aspetta a fotogrammi il thread, se sta ancora caricando: ea2e02ba)
+	for i in 60 * 120:
+		if ris.get(&"fiume") != null:
+			break
+		await get_tree().process_frame
 	await get_tree().process_frame
 	# come test_risalita_tardi: il risveglio e il giocatore dentro, così ci sono anche i file che le stanze prendono
 	# appena vive (i suoni in ciclo delle pozze e di lei, il cartello), che un fotogramma dopo non c'erano ancora
