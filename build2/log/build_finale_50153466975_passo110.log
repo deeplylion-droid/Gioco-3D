@@ -1,0 +1,298 @@
+2026-12-17T22:11:12.0684083Z   ok    Posa la appoggia sul fondo (y -2.070, fondo -2.070)
+2026-12-17T22:11:12.0876102Z   ok    la Polaroid si appoggia sul fondo (y -2.155, fondo -2.155)
+2026-12-17T22:11:12.0876898Z   ok    la pozza si appoggia sul fondo (y -2.039, fondo -2.039)
+2026-12-17T22:11:12.0877566Z   ok    le gocce cadono fino al fondo (0.939 m)
+2026-12-17T22:11:12.0878242Z   ok    la bava rosa si appoggia sul fondo (y -2.169, fondo -2.181)
+2026-12-17T22:11:12.1070752Z   vasca centrata a x = 0.000000015: la colonna di mezzo è a x = 0.00000001490116, e lì il raggio solo passa dalla crepa
+2026-12-17T22:11:12.1071981Z   ok    la griglia delle medusine sulla crepa segue il fondo (al più 0.0000 m di scarto)
+2026-12-17T22:11:12.1072468Z 
+2026-12-17T22:11:12.1072626Z RISULTATO: 10 controlli ok, 0 falliti
+2026-12-17T22:11:12.1965624Z WARNING: 271 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+2026-12-17T22:11:12.1966330Z    at: cleanup (core/object/object.cpp:2536)
+2026-12-17T22:11:12.2276114Z ##[group]Run sudo apt-get update -qq
+2026-12-17T22:11:12.2276475Z [36;1msudo apt-get update -qq[0m
+2026-12-17T22:11:12.2276913Z [36;1msudo apt-get install -y -qq mesa-vulkan-drivers xvfb > /dev/null[0m
+2026-12-17T22:11:12.2277765Z [36;1mtools/ci/senza_bug.sh xvfb-run -a -s "-screen 0 320x180x24" godot --path godot --rendering-driver vulkan --resolution 320x180 --script res://tests/run.gd -- res://tests/test_primo_uso.gd[0m
+2026-12-17T22:11:12.2278946Z [36;1mtools/ci/senza_bug.sh xvfb-run -a -s "-screen 0 320x180x24" godot --path godot --rendering-driver vulkan --resolution 320x180 --script res://tests/run.gd -- res://tests/test_torre_ingresso.gd[0m
+2026-12-17T22:11:12.2280158Z [36;1mtools/ci/senza_bug.sh xvfb-run -a -s "-screen 0 320x180x24" godot --path godot --rendering-driver vulkan --resolution 320x180 --script res://tests/run.gd -- res://tests/test_riscaldamento_pipeline.gd[0m
+2026-12-17T22:11:12.2281680Z [36;1mtools/ci/senza_bug.sh xvfb-run -a -s "-screen 0 320x180x24" godot --path godot --rendering-driver vulkan --resolution 320x180 --script res://tests/run.gd -- res://tests/test_effetti_primo_uso.gd[0m
+2026-12-17T22:11:12.2282882Z [36;1mtools/ci/senza_bug.sh xvfb-run -a -s "-screen 0 320x180x24" godot --path godot --rendering-driver vulkan --resolution 320x180 --script res://tests/run.gd -- res://tests/test_oblo_leggeri.gd[0m
+2026-12-17T22:11:12.2284041Z [36;1mtools/ci/senza_bug.sh xvfb-run -a -s "-screen 0 320x180x24" godot --path godot --rendering-driver vulkan --resolution 320x180 --script res://tests/run.gd -- res://tests/test_tunnel_posto_pipeline.gd[0m
+2026-12-17T22:11:12.2306593Z shell: /usr/bin/bash -e {0}
+2026-12-17T22:11:12.2306873Z env:
+2026-12-17T22:11:12.2307088Z   GODOT_VERSION: 4.7.2
+2026-12-17T22:11:12.2307346Z   GODOT_BIN_DIR: /home/runner/godot-bin
+2026-12-17T22:11:12.2307624Z ##[endgroup]
+2026-12-17T22:11:20.5768348Z 
+2026-12-17T22:11:20.5768926Z Running kernel seems to be up-to-date.
+2026-12-17T22:11:20.5769198Z 
+2026-12-17T22:11:20.5769347Z Restarting services...
+2026-12-17T22:11:20.5856765Z 
+2026-12-17T22:11:20.5857438Z Service restarts being deferred:
+2026-12-17T22:11:20.5860895Z  systemctl restart hosted-compute-agent.service
+2026-12-17T22:11:20.5861399Z 
+2026-12-17T22:11:20.5862080Z No containers need to be restarted.
+2026-12-17T22:11:20.5862280Z 
+2026-12-17T22:11:20.5862429Z No user sessions are running outdated binaries.
+2026-12-17T22:11:20.5862639Z 
+2026-12-17T22:11:20.5862837Z No VM guests are running outdated hypervisor (qemu) binaries on this host.
+2026-12-17T22:11:22.0753906Z Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+2026-12-17T22:11:25.9205781Z Vulkan 1.4.354 - Forward+ - Using Device #0: Unknown - llvmpipe (LLVM 22.1.2, 256 bits)
+2026-12-17T22:11:27.6847675Z libpulse.so.0: cannot open shared object file: No such file or directory
+2026-12-17T22:11:27.6848483Z libpulse.so.0: cannot open shared object file: No such file or directory
+2026-12-17T22:11:27.7348665Z ALSA lib confmisc.c:855:(parse_card) [error.core] cannot find card '0'
+2026-12-17T22:11:27.7349362Z ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_card_inum returned error: No such file or directory
+2026-12-17T22:11:27.7350051Z ALSA lib confmisc.c:422:(snd_func_concat) [error.core] error evaluating strings
+2026-12-17T22:11:27.7350887Z ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_concat returned error: No such file or directory
+2026-12-17T22:11:27.7351941Z ALSA lib confmisc.c:1342:(snd_func_refer) [error.core] error evaluating name
+2026-12-17T22:11:27.7352961Z ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_refer returned error: No such file or directory
+2026-12-17T22:11:27.7353964Z ALSA lib conf.c:5734:(snd_config_expand) [error.core] Evaluate error: No such file or directory
+2026-12-17T22:11:27.7354746Z ALSA lib pcm.c:2722:(snd_pcm_open_noupdate) [error.pcm] Unknown PCM default
+2026-12-17T22:11:27.7355739Z ERROR: Condition "status < 0" is true. Returning: ERR_CANT_OPEN
+2026-12-17T22:11:27.7356390Z    at: init_output_device (drivers/alsa/audio_driver_alsa.cpp:97)
+2026-12-17T22:11:27.7357785Z WARNING: All audio drivers failed, falling back to the dummy driver.
+2026-12-17T22:11:27.7358443Z      at: initialize (servers/audio/audio_server.cpp:258)
+2026-12-17T22:11:27.7358768Z 
+2026-12-17T22:11:39.2424760Z Il renderer
+2026-12-17T22:11:39.2425638Z   ok    c'è il renderer vero (llvmpipe (LLVM 22.1.2, 256 bits))
+2026-12-17T22:15:06.2241611Z   ok    lo zaino ha il getto B (GettoPotente)
+2026-12-17T22:16:22.5785661Z La prima volta, dopo la preparazione
+2026-12-17T22:16:51.1976327Z   ok    spruzzo (carica, nastro, schizzi, macchie): nessuna compilazione che blocca (surface 0, draw 0; in sottofondo 0)
+2026-12-17T22:17:41.1537098Z   (aspirazione: surface 3, draw 0, in sottofondo 1)
+2026-12-17T22:18:13.6531542Z   ok    schizzo del tuffo: nessuna compilazione che blocca (surface 0, draw 0; in sottofondo 1)
+2026-12-17T22:18:13.6532172Z 
+2026-12-17T22:18:13.6532415Z RISULTATO: 4 controlli ok, 0 falliti
+2026-12-17T22:18:14.8025538Z WARNING: 7 RIDs of type "Texture" were leaked.
+2026-12-17T22:18:14.8026289Z    at: finalize (servers/rendering/rendering_device.cpp:8900)
+2026-12-17T22:18:15.4935624Z WARNING: 227 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+2026-12-17T22:18:15.7844691Z    at: cleanup (core/object/object.cpp:2536)
+2026-12-17T22:18:15.7845451Z Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+2026-12-17T22:18:15.9607489Z Vulkan 1.4.354 - Forward+ - Using Device #0: Unknown - llvmpipe (LLVM 22.1.2, 256 bits)
+2026-12-17T22:18:16.2413387Z libpulse.so.0: cannot open shared object file: No such file or directory
+2026-12-17T22:18:16.2415185Z libpulse.so.0: cannot open shared object file: No such file or directory
+2026-12-17T22:18:16.2454812Z ALSA lib confmisc.c:855:(parse_card) [error.core] cannot find card '0'
+2026-12-17T22:18:16.2462388Z ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_card_inum returned error: No such file or directory
+2026-12-17T22:18:16.2501733Z ALSA lib confmisc.c:422:(snd_func_concat) [error.core] error evaluating strings
+2026-12-17T22:18:16.2531909Z ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_concat returned error: No such file or directory
+2026-12-17T22:18:16.2533259Z ALSA lib confmisc.c:1342:(snd_func_refer) [error.core] error evaluating name
+2026-12-17T22:18:16.2561759Z ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_refer returned error: No such file or directory
+2026-12-17T22:18:16.2591707Z ALSA lib conf.c:5734:(snd_config_expand) [error.core] Evaluate error: No such file or directory
+2026-12-17T22:18:16.2621406Z ALSA lib pcm.c:2722:(snd_pcm_open_noupdate) [error.pcm] Unknown PCM default
+2026-12-17T22:18:16.2622233Z ERROR: Condition "status < 0" is true. Returning: ERR_CANT_OPEN
+2026-12-17T22:18:16.2651458Z    at: init_output_device (drivers/alsa/audio_driver_alsa.cpp:97)
+2026-12-17T22:18:16.2681440Z WARNING: All audio drivers failed, falling back to the dummy driver.
+2026-12-17T22:18:16.2711332Z      at: initialize (servers/audio/audio_server.cpp:258)
+2026-12-17T22:18:16.2711803Z 
+2026-12-17T22:18:21.5371808Z Il renderer
+2026-12-17T22:18:21.5383690Z   ok    c'è il renderer vero (llvmpipe (LLVM 22.1.2, 256 bits))
+2026-12-17T22:18:42.7402894Z 1. La torre si costruisce nascosta, un pezzo per fotogramma
+2026-12-17T22:19:27.4233219Z   ok    la torre è costruita (7 checkpoint, 22 scivoli)
+2026-12-17T22:19:27.4243405Z   ok    in 65 fotogrammi, al più 58 ms di costruzione in uno (al massimo 100; fotogramma solito 63 ms, il più lungo 22449 ms; il passo più lungo: <anonymous lambda>, il 622° (57.9 ms))
+2026-12-17T22:19:27.4272086Z 2. Disegnata una volta fuori vista
+2026-12-17T22:23:23.6990692Z   ok    e resta nascosta
+2026-12-17T22:23:23.6998561Z 3. Il portone si apre: la torre si vede
+2026-12-17T22:23:27.0764937Z   ok    al primo fotogramma nessuna compilazione che blocca (surface 0, draw 0; in sottofondo 0)
+2026-12-17T22:23:27.0765463Z 
+2026-12-17T22:23:27.0766134Z RISULTATO: 5 controlli ok, 0 falliti
+2026-12-17T22:23:42.0861290Z Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+2026-12-17T22:23:42.2322284Z Vulkan 1.4.354 - Forward+ - Using Device #0: Unknown - llvmpipe (LLVM 22.1.2, 256 bits)
+2026-12-17T22:23:42.5032556Z libpulse.so.0: cannot open shared object file: No such file or directory
+2026-12-17T22:23:42.5033746Z libpulse.so.0: cannot open shared object file: No such file or directory
+2026-12-17T22:23:42.5062560Z ALSA lib confmisc.c:855:(parse_card) [error.core] cannot find card '0'
+2026-12-17T22:23:42.5152297Z ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_card_inum returned error: No such file or directory
+2026-12-17T22:23:42.5157313Z ALSA lib confmisc.c:422:(snd_func_concat) [error.core] error evaluating strings
+2026-12-17T22:23:42.5158620Z ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_concat returned error: No such file or directory
+2026-12-17T22:23:42.5159758Z ALSA lib confmisc.c:1342:(snd_func_refer) [error.core] error evaluating name
+2026-12-17T22:23:42.5160838Z ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_refer returned error: No such file or directory
+2026-12-17T22:23:42.5162307Z ALSA lib conf.c:5734:(snd_config_expand) [error.core] Evaluate error: No such file or directory
+2026-12-17T22:23:42.5163301Z ALSA lib pcm.c:2722:(snd_pcm_open_noupdate) [error.pcm] Unknown PCM default
+2026-12-17T22:23:42.5164142Z ERROR: Condition "status < 0" is true. Returning: ERR_CANT_OPEN
+2026-12-17T22:23:42.5165001Z    at: init_output_device (drivers/alsa/audio_driver_alsa.cpp:97)
+2026-12-17T22:23:42.5166227Z WARNING: All audio drivers failed, falling back to the dummy driver.
+2026-12-17T22:23:42.5166982Z      at: initialize (servers/audio/audio_server.cpp:258)
+2026-12-17T22:23:42.5167466Z 
+2026-12-17T22:23:48.6882070Z   ok  c'è il renderer vero (llvmpipe (LLVM 22.1.2, 256 bits))
+2026-12-17T22:26:43.4861419Z 1. Il riscaldamento dietro la schermata di caricamento
+2026-12-17T22:29:17.9092400Z   noto  effetto Gorgo: 13 pipeline in un fotogramma (al più 13)
+2026-12-17T22:30:32.1329543Z   ok  il riscaldamento finisce (78 materiali, 687 fotogrammi, 228 s)
+2026-12-17T22:30:32.1332196Z   ok  al più 10 pipeline che bloccano per fotogramma (il peggiore 10)
+2026-12-17T22:30:32.2705099Z 2. Lei compare dietro un oblò
+2026-12-17T22:31:19.0933860Z   ok  lei si vede dietro il vetro
+2026-12-17T22:31:19.0934758Z   ok  nessuna compilazione che blocca quando compare (surface 0, draw 0; in sottofondo 0)
+2026-12-17T22:31:19.0935435Z 3. Il tunnel sottomarino, visto lungo la strada
+2026-12-17T22:34:26.7319580Z   ok  lungo il tunnel (37 punti) nessuna compilazione che blocca
+2026-12-17T22:34:26.7328802Z 4. Nel tunnel col giocatore vero: a s 133 ti giri, lei riemerge dietro e la spruzzi
+2026-12-17T22:35:10.4868923Z   ok  ti giri e lei riemerge dietro: nessuna compilazione che blocca (surface 0, draw 0; in sottofondo 0)
+2026-12-17T22:36:42.8610485Z   ok  il getto parte e la colpisce (20.0 litri sul viso)
+2026-12-17T22:36:42.8621349Z   ok  spruzzandola nessuna compilazione che blocca (surface 0, draw 0; in sottofondo 0)
+2026-12-17T22:36:42.8626928Z 5. La nebbia viola del tunnel: entrando sale (con l'alone di lei), poi spenta dalle opzioni
+2026-12-17T22:39:05.7798898Z   ok  nel tunnel la nebbia viola c'è (1.00)
+2026-12-17T22:39:05.7799612Z   ok  accendendo la nebbia viola nessuna compilazione che blocca (surface 0, draw 0; in sottofondo 0)
+2026-12-17T22:39:05.7802656Z 6. La lancia guardando in basso col FOV largo (#146)
+2026-12-17T22:39:28.9206778Z   ok  guardando in basso a FOV 70, 90 e 110 (9 pose) nessuna compilazione che blocca (in sottofondo 0)
+2026-12-17T22:39:28.9213715Z 7. La prima morte per medusa: lei ti prende, la fauce, la scena di morte col jumpscare
+2026-12-17T22:40:55.1780433Z   ok  la scena di morte della medusa, col jumpscare
+2026-12-17T22:40:55.1783999Z   ok  dalla presa al nero nessuna compilazione che blocca (surface 0, draw 0, canvas 0; in sottofondo 0)
+2026-12-17T22:40:55.1789941Z RISULTATO: 14 controlli ok, 0 falliti
+2026-12-17T22:41:04.6231122Z Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+2026-12-17T22:41:04.8201351Z Vulkan 1.4.354 - Forward+ - Using Device #0: Unknown - llvmpipe (LLVM 22.1.2, 256 bits)
+2026-12-17T22:41:05.0926456Z libpulse.so.0: cannot open shared object file: No such file or directory
+2026-12-17T22:41:05.0974643Z libpulse.so.0: cannot open shared object file: No such file or directory
+2026-12-17T22:41:05.0976120Z ALSA lib confmisc.c:855:(parse_card) [error.core] cannot find card '0'
+2026-12-17T22:41:05.0985470Z ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_card_inum returned error: No such file or directory
+2026-12-17T22:41:05.0995410Z ALSA lib confmisc.c:422:(snd_func_concat) [error.core] error evaluating strings
+2026-12-17T22:41:05.0998833Z ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_concat returned error: No such file or directory
+2026-12-17T22:41:05.0999965Z ALSA lib confmisc.c:1342:(snd_func_refer) [error.core] error evaluating name
+2026-12-17T22:41:05.1003478Z ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_refer returned error: No such file or directory
+2026-12-17T22:41:05.1006697Z ALSA lib conf.c:5734:(snd_config_expand) [error.core] Evaluate error: No such file or directory
+2026-12-17T22:41:05.1009734Z ALSA lib pcm.c:2722:(snd_pcm_open_noupdate) [error.pcm] Unknown PCM default
+2026-12-17T22:41:05.1012574Z ERROR: Condition "status < 0" is true. Returning: ERR_CANT_OPEN
+2026-12-17T22:41:05.1013270Z    at: init_output_device (drivers/alsa/audio_driver_alsa.cpp:97)
+2026-12-17T22:41:05.1020745Z WARNING: All audio drivers failed, falling back to the dummy driver.
+2026-12-17T22:41:05.1023846Z      at: initialize (servers/audio/audio_server.cpp:258)
+2026-12-17T22:41:05.1024244Z 
+2026-12-17T22:43:52.3641573Z   (riscaldamento fatto in 160 s)
+2026-12-17T22:43:54.5649513Z   ok   gorgo dello scarico: surface 0, draw 0 (fotogramma più lungo 88 ms)
+2026-12-17T22:43:56.0700813Z   ok   bava rosa: surface 0, draw 0 (fotogramma più lungo 105 ms)
+2026-12-17T22:43:59.2049006Z   ok   vapore: surface 0, draw 0 (fotogramma più lungo 110 ms)
+2026-12-17T22:44:00.7037235Z   ok   medusine: surface 0, draw 0 (fotogramma più lungo 103 ms)
+2026-12-17T22:44:02.2300259Z   ok   goccia di bava sullo schermo: canvas 0
+2026-12-17T22:44:02.2301351Z   ok   goccia di bava sullo schermo: surface 0, draw 0 (fotogramma più lungo 101 ms)
+2026-12-17T22:44:04.8367521Z   ok   Polaroid ingrandita: surface 0, draw 0 (fotogramma più lungo 0 ms)
+2026-12-17T22:44:05.1808790Z RISULTATO: 7 controlli ok, 0 falliti
+2026-12-17T22:44:05.8822663Z WARNING: 271 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+2026-12-17T22:44:05.8827845Z    at: cleanup (core/object/object.cpp:2536)
+2026-12-17T22:44:06.2619068Z Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+2026-12-17T22:44:06.3622043Z Vulkan 1.4.354 - Forward+ - Using Device #0: Unknown - llvmpipe (LLVM 22.1.2, 256 bits)
+2026-12-17T22:44:06.6022708Z libpulse.so.0: cannot open shared object file: No such file or directory
+2026-12-17T22:44:06.6131304Z libpulse.so.0: cannot open shared object file: No such file or directory
+2026-12-17T22:44:06.6221169Z ALSA lib confmisc.c:855:(parse_card) [error.core] cannot find card '0'
+2026-12-17T22:44:06.6222355Z ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_card_inum returned error: No such file or directory
+2026-12-17T22:44:06.6282431Z ALSA lib confmisc.c:422:(snd_func_concat) [error.core] error evaluating strings
+2026-12-17T22:44:06.6401791Z ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_concat returned error: No such file or directory
+2026-12-17T22:44:06.6491160Z ALSA lib confmisc.c:1342:(snd_func_refer) [error.core] error evaluating name
+2026-12-17T22:44:06.6492206Z ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_refer returned error: No such file or directory
+2026-12-17T22:44:06.6552100Z ALSA lib conf.c:5734:(snd_config_expand) [error.core] Evaluate error: No such file or directory
+2026-12-17T22:44:06.6555758Z ALSA lib pcm.c:2722:(snd_pcm_open_noupdate) [error.pcm] Unknown PCM default
+2026-12-17T22:44:06.6558977Z ERROR: Condition "status < 0" is true. Returning: ERR_CANT_OPEN
+2026-12-17T22:44:06.6562038Z    at: init_output_device (drivers/alsa/audio_driver_alsa.cpp:97)
+2026-12-17T22:44:06.6562750Z WARNING: All audio drivers failed, falling back to the dummy driver.
+2026-12-17T22:44:06.6566024Z      at: initialize (servers/audio/audio_server.cpp:258)
+2026-12-17T22:44:06.6581134Z 
+2026-12-17T22:44:11.8304601Z Il renderer
+2026-12-17T22:44:11.8309483Z   ok    c'è il renderer vero (llvmpipe (LLVM 22.1.2, 256 bits))
+2026-12-17T22:44:11.8351631Z 1. La risalita da sola: i suoi tre oblò
+2026-12-17T22:44:19.6913705Z rocce nei buchi: 115
+2026-12-17T22:44:19.8888557Z rocce: 167, doppie 115, già coperte 2, senza posto 50 [(20.03115, 0.0, -18.18268), (21.34238, 0.0, -16.63309), (22.85821, 0.0, -14.49227), (23.94569, 0.0, -12.58811), (20.30132, 0.0, -5.173096), (26.55066, 0.0, -5.117293), (27.7745, 0.0, 3.831831), (19.63423, 0.0, 3.458162), (26.37929, 0.0, 5.979541), (18.86751, 0.0, 19.40032), (17.28547, 0.0, 20.81654), (16.0856, 0.0, 21.75705), (14.3325, 0.0, 22.95506), (12.58538, 0.0, 23.9439), (4.657643, 0.0, 20.42424), (5.032062, 0.0, 26.56795), (-3.831831, 0.0, 27.7745), (-3.458162, 0.0, 19.63423), (-5.979541, 0.0, 26.37929), (-18.19061, 0.0, 10.40917), (-20.42424, 0.0, 4.657643), (-26.56795, 0.0, 5.032062), (-27.03436, 0.0, -4.05), (-27.03436, 0.0, 4.55), (-28.28256, 0.0, -4.05), (-28.28256, 0.0, 4.05), (19.94903, 0.0, -4.05), (19.94903, 0.0, 4.05), (18.70592, 0.0, -3.05), (18.70592, 0.0, 3.05), (3.784486, 0.0, -4.55), (3.784486, 0.0, 4.55), (4.05, 0.0, 19.94903), (-4.05, 0.0, 19.94903), (3.05, 0.0, 18.70592), (-3.05, 0.0, 18.70592), (4.55, 0.0, 3.784486), (-4.55, 0.0, 3.784486), (-20.81551, 0.0, -4.05), (-19.94903, 0.0, 4.05), (-18.70592, 0.0, 3.05), (-18.70592, 0.0, -3.05), (-3.784487, 0.0, 4.55), (28.25, 0.0, -3.6), (28.22, 0.0, -1.2), (28.25, 0.0, 1.2), (-1.2, 0.0, 28.22), (1.2, 0.0, 28.25), (3.6, 0.0, 28.22), (-14.65795, 0.0, 14.9682)]
+2026-12-17T22:44:20.0708221Z rocce della riva dell'imbarco: 1
+2026-12-17T22:44:20.2348414Z pile di scatoloni: dal file in 164 ms (375 unità, 3326 scatole)
+2026-12-17T22:44:20.2460078Z ciambella a riva: (21.07, 0.56, 4.8), inclinata 8.7 gradi
+2026-12-17T22:44:20.2524758Z ciambella a riva: (-12.27, 0.58, 23.35), inclinata 4.7 gradi
+2026-12-17T22:44:20.2639087Z ciambella a riva: (-25.88, 0.58, 5.37), inclinata 4.9 gradi
+2026-12-17T22:44:20.7351620Z WARNING: Adding 'sala_pulsante_portello_cassetta' as child to 'PulsanteParco' will make owner 'sala_interattivi' inconsistent. Consider unsetting the owner beforehand.
+2026-12-17T22:44:20.7357271Z      at: add_child (scene/main/node.cpp:1728)
+2026-12-17T22:44:20.7412197Z      GDScript backtrace (most recent call first):
+2026-12-17T22:44:20.7442133Z          [0] _pulsante_parco (res://scripts/risalita/infermeria_gioco.gd:543)
+2026-12-17T22:44:20.7501493Z          [1] _negatoscopio (res://scripts/risalita/infermeria_gioco.gd:517)
+2026-12-17T22:44:20.7531415Z          [2] _costruisci (res://scripts/risalita/infermeria_gioco.gd:114)
+2026-12-17T22:44:20.7592073Z          [3] _ready (res://scripts/risalita/infermeria_gioco.gd:81)
+2026-12-17T22:44:20.7622457Z          [4] _metti_infermeria (res://scripts/risalita/risalita_gioco.gd:873)
+2026-12-17T22:44:20.7652097Z          [5] _metti_stanze (res://scripts/risalita/risalita_gioco.gd:866)
+2026-12-17T22:44:20.7714510Z          [6] _carica_subito (res://scripts/risalita/risalita_gioco.gd:1291)
+2026-12-17T22:44:20.7741371Z          [7] _process (res://scripts/risalita/risalita_gioco.gd:1180)
+2026-12-17T22:44:20.7742766Z WARNING: Adding 'sala_pulsante_portello' as child to 'PulsanteParco' will make owner 'sala_interattivi' inconsistent. Consider unsetting the owner beforehand.
+2026-12-17T22:44:20.7747348Z      at: add_child (scene/main/node.cpp:1728)
+2026-12-17T22:44:20.7751737Z      GDScript backtrace (most recent call first):
+2026-12-17T22:44:20.7755529Z          [0] _pulsante_parco (res://scripts/risalita/infermeria_gioco.gd:543)
+2026-12-17T22:44:20.7758937Z          [1] _negatoscopio (res://scripts/risalita/infermeria_gioco.gd:517)
+2026-12-17T22:44:20.7759679Z          [2] _costruisci (res://scripts/risalita/infermeria_gioco.gd:114)
+2026-12-17T22:44:20.7763186Z          [3] _ready (res://scripts/risalita/infermeria_gioco.gd:81)
+2026-12-17T22:44:20.7767334Z          [4] _metti_infermeria (res://scripts/risalita/risalita_gioco.gd:873)
+2026-12-17T22:44:20.7770749Z          [5] _metti_stanze (res://scripts/risalita/risalita_gioco.gd:866)
+2026-12-17T22:44:20.7774295Z          [6] _carica_subito (res://scripts/risalita/risalita_gioco.gd:1291)
+2026-12-17T22:44:20.7775221Z          [7] _process (res://scripts/risalita/risalita_gioco.gd:1180)
+2026-12-17T22:44:20.7779148Z WARNING: Adding 'sala_lampeggiante_portello' as child to 'PulsanteParco' will make owner 'sala_interattivi' inconsistent. Consider unsetting the owner beforehand.
+2026-12-17T22:44:20.7782580Z      at: add_child (scene/main/node.cpp:1728)
+2026-12-17T22:44:20.7785514Z      GDScript backtrace (most recent call first):
+2026-12-17T22:44:20.7786275Z          [0] _pulsante_parco (res://scripts/risalita/infermeria_gioco.gd:543)
+2026-12-17T22:44:20.7790004Z          [1] _negatoscopio (res://scripts/risalita/infermeria_gioco.gd:517)
+2026-12-17T22:44:20.7793250Z          [2] _costruisci (res://scripts/risalita/infermeria_gioco.gd:114)
+2026-12-17T22:44:20.7796176Z          [3] _ready (res://scripts/risalita/infermeria_gioco.gd:81)
+2026-12-17T22:44:20.7799866Z          [4] _metti_infermeria (res://scripts/risalita/risalita_gioco.gd:873)
+2026-12-17T22:44:20.7800733Z          [5] _metti_stanze (res://scripts/risalita/risalita_gioco.gd:866)
+2026-12-17T22:44:20.7804136Z          [6] _carica_subito (res://scripts/risalita/risalita_gioco.gd:1291)
+2026-12-17T22:44:20.7807461Z          [7] _process (res://scripts/risalita/risalita_gioco.gd:1180)
+2026-12-17T22:48:29.6245330Z   ok    risalita: le stanze ci sono e lei a ogni oblò è preparata, in 72 fotogrammi (al più 900)
+2026-12-17T22:48:30.9999673Z   (dopo gli oblò pronti, 20 fotogrammi perché i nodi stiano fermi)
+2026-12-17T22:49:00.3192329Z   (il giro della zona senza lei: surface 0, draw 5, in sottofondo 5)
+2026-12-17T22:49:00.3197788Z   ok    Risalita/ObloPersonale: lei c'è già, nascosta, prima di comparire
+2026-12-17T22:49:04.0204190Z   ok    Risalita/ObloPersonale: lei compare in 1.0 ms di codice (al più 50), 0 nodi nuovi
+2026-12-17T22:49:04.0205040Z   ok    Risalita/ObloPersonale: comparsa, nessuna compilazione che blocca (surface 0, draw 0; in sottofondo 0)
+2026-12-17T22:49:09.0569332Z   ok    Risalita/ObloPersonale: guardandola, nessuna compilazione che blocca (surface 0, draw 0 su 3 tollerate; in sottofondo 1)
+2026-12-17T22:49:21.0249545Z   ok    Risalita/ObloPersonale: si stacca scurendosi fino al nero, senza trasparenza
+2026-12-17T22:49:21.0255076Z   ok    Risalita/ObloPersonale: lei si stacca e sparisce
+2026-12-17T22:49:21.0259191Z   ok    Risalita/ObloPersonale: distacco, nessuna compilazione che blocca (surface 0, draw 0 su 3 tollerate; in sottofondo 0)
+2026-12-17T22:49:21.0263165Z   ok    Risalita/ObloServizio: lei c'è già, nascosta, prima di comparire
+2026-12-17T22:49:37.9165842Z   ok    Risalita/ObloServizio: lei compare in 0.9 ms di codice (al più 50), 0 nodi nuovi
+2026-12-17T22:49:37.9172540Z   ok    Risalita/ObloServizio: comparsa, nessuna compilazione che blocca (surface 0, draw 0; in sottofondo 0)
+2026-12-17T22:49:39.0864170Z   ok    Risalita/ObloServizio: guardandola, nessuna compilazione che blocca (surface 0, draw 0 su 3 tollerate; in sottofondo 0)
+2026-12-17T22:49:42.2498335Z   ok    Risalita/ObloServizio: si stacca scurendosi fino al nero, senza trasparenza
+2026-12-17T22:49:42.2503469Z   ok    Risalita/ObloServizio: lei si stacca e sparisce
+2026-12-17T22:49:42.2508908Z   ok    Risalita/ObloServizio: distacco, nessuna compilazione che blocca (surface 0, draw 0 su 3 tollerate; in sottofondo 0)
+2026-12-17T22:49:42.2512688Z   ok    Risalita/ObloFiume: lei c'è già, nascosta, prima di comparire
+2026-12-17T22:49:52.6731656Z   ok    Risalita/ObloFiume: lei compare in 0.9 ms di codice (al più 50), 0 nodi nuovi
+2026-12-17T22:49:52.6737830Z   ok    Risalita/ObloFiume: comparsa, nessuna compilazione che blocca (surface 0, draw 0; in sottofondo 0)
+2026-12-17T22:49:54.7988659Z   ok    Risalita/ObloFiume: guardandola, nessuna compilazione che blocca (surface 0, draw 0 su 3 tollerate; in sottofondo 0)
+2026-12-17T22:49:58.8946130Z   ok    Risalita/ObloFiume: si stacca scurendosi fino al nero, senza trasparenza
+2026-12-17T22:49:58.8949767Z   ok    Risalita/ObloFiume: lei si stacca e sparisce
+2026-12-17T22:49:58.8950401Z   ok    Risalita/ObloFiume: distacco, nessuna compilazione che blocca (surface 0, draw 0 su 3 tollerate; in sottofondo 0)
+2026-12-17T22:49:59.5256964Z 2. La torre da sola, costruita a pezzi e preparata come nella sala
+2026-12-17T22:51:47.1228736Z   ok    SalaTorre/ObloLei: lei c'è già, nascosta, prima di comparire
+2026-12-17T22:51:54.8113358Z   ok    SalaTorre/ObloLei: lei compare in 19.4 ms di codice (al più 50), 0 nodi nuovi
+2026-12-17T22:51:54.8118551Z   ok    SalaTorre/ObloLei: comparsa, nessuna compilazione che blocca (surface 0, draw 0; in sottofondo 0)
+2026-12-17T22:52:02.5007627Z   ok    SalaTorre/ObloLei: guardandola, nessuna compilazione che blocca (surface 0, draw 0 su 3 tollerate; in sottofondo 0)
+2026-12-17T22:52:27.4276530Z   ok    SalaTorre/ObloLei: si stacca scurendosi fino al nero, senza trasparenza
+2026-12-17T22:52:27.4280958Z   ok    SalaTorre/ObloLei: lei si stacca e sparisce
+2026-12-17T22:54:30.4892426Z   ok    SalaTorre/ObloLei: distacco, nessuna compilazione che blocca (surface 0, draw 0 su 3 tollerate; in sottofondo 0)
+2026-12-17T22:54:30.4898391Z   ok    la torre si costruisce a pezzi con lei dentro: al più 98 ms in un fotogramma (al massimo 100; il passo più lungo: _aggiungi_inseguimento, il 667° (97.1 ms)) (la più bassa delle misure 274.1, 98.3 ms, con la zona rifatta da capo)
+2026-12-17T22:54:30.4940478Z 
+2026-12-17T22:54:30.4942950Z RISULTATO: 31 controlli ok, 0 falliti
+2026-12-17T22:54:40.6898541Z Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+2026-12-17T22:54:40.8871791Z Vulkan 1.4.354 - Forward+ - Using Device #0: Unknown - llvmpipe (LLVM 22.1.2, 256 bits)
+2026-12-17T22:54:41.1712605Z libpulse.so.0: cannot open shared object file: No such file or directory
+2026-12-17T22:54:41.1759573Z libpulse.so.0: cannot open shared object file: No such file or directory
+2026-12-17T22:54:41.1820253Z ALSA lib confmisc.c:855:(parse_card) [error.core] cannot find card '0'
+2026-12-17T22:54:41.1851176Z ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_card_inum returned error: No such file or directory
+2026-12-17T22:54:41.1852394Z ALSA lib confmisc.c:422:(snd_func_concat) [error.core] error evaluating strings
+2026-12-17T22:54:41.1881720Z ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_concat returned error: No such file or directory
+2026-12-17T22:54:41.1911530Z ALSA lib confmisc.c:1342:(snd_func_refer) [error.core] error evaluating name
+2026-12-17T22:54:41.1915293Z ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_refer returned error: No such file or directory
+2026-12-17T22:54:41.1944599Z ALSA lib conf.c:5734:(snd_config_expand) [error.core] Evaluate error: No such file or directory
+2026-12-17T22:54:41.2001157Z ALSA lib pcm.c:2722:(snd_pcm_open_noupdate) [error.pcm] Unknown PCM default
+2026-12-17T22:54:41.2001908Z ERROR: Condition "status < 0" is true. Returning: ERR_CANT_OPEN
+2026-12-17T22:54:41.2006312Z    at: init_output_device (drivers/alsa/audio_driver_alsa.cpp:97)
+2026-12-17T22:54:41.2031506Z WARNING: All audio drivers failed, falling back to the dummy driver.
+2026-12-17T22:54:41.2082094Z      at: initialize (servers/audio/audio_server.cpp:258)
+2026-12-17T22:54:41.2082514Z 
+2026-12-17T22:54:47.3147977Z compiti del tunnel a alta priorità
+2026-12-17T22:54:47.3157842Z giro 0: i compiti del tunnel tengono i posti, materiali nuovi in vista, disegnati e liberati subito
+2026-12-17T22:56:17.4264800Z   KO    BLOCCATO: il thread principale è fermo da più di 90 s in: giro 0: i compiti del tunnel tengono i posti, materiali nuovi in vista, disegnati e liberati subito
+2026-12-17T22:56:17.4270793Z RISULTATO: 0 controlli ok, 1 falliti (bloccato)
+2026-12-17T22:56:17.5508706Z Killed
+2026-12-17T22:56:17.6020064Z ##[error]Process completed with exit code 137.
+2026-12-17T22:56:17.9992270Z Post job cleanup.
+2026-12-17T22:56:18.3015609Z [command]/usr/bin/git version
+2026-12-17T22:56:18.3152771Z git version 2.56.1
+2026-12-17T22:56:18.3234088Z Temporarily overriding HOME='/home/runner/work/_temp/959aef63-e195-4fa7-a7f9-a81fc2bab768' before making global git config changes
+2026-12-17T22:56:18.3237642Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-17T22:56:18.3241481Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/Gioco-3D/Gioco-3D
+2026-12-17T22:56:18.3318554Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-17T22:56:18.3379338Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-17T22:56:18.4067356Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-17T22:56:18.4092332Z http.https://github.com/.extraheader
+2026-12-17T22:56:18.4142813Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-17T22:56:18.4192973Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-17T22:56:18.4475775Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-17T22:56:18.4507755Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-17T22:56:18.5192957Z Cleaning up orphan processes
+2026-12-17T22:56:18.6885660Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/cache@v4, actions/checkout@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
