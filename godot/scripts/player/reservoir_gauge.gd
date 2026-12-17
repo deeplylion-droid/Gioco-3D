@@ -11,6 +11,10 @@ extends Node3D
 @export var horizontal := true
 @export var water_color := Color(0.32, 0.72, 0.95, 0.88)
 @export var plastic_color := Color(0.75, 0.95, 1.0, 0.22)
+## Il segno del quasi vuoto: un anello rosso sul tubicino a questa frazione dell'altezza (0: niente); sotto, l'acqua
+## pulsa piano (build 0.6.0, voce 16 A: l'acqua rimasta si legge sulla lancia). Solo col tubicino verticale.
+@export var tacca_quasi_vuoto := 0.0
+@export var colore_tacca := Color(0.92, 0.12, 0.08)
 
 var fill := 1.0
 
@@ -40,6 +44,15 @@ func _ready() -> void:
 	for side in [-1.0, 1.0]:
 		var cap := _add_cylinder(radius * 1.18, 0.012, rot, cap_mat)
 		cap.position = (Vector3(0, 0, side) if horizontal else Vector3(0, side, 0)) * length * 0.5
+	if tacca_quasi_vuoto > 0.0 and not horizontal:
+		var tacca_mat := StandardMaterial3D.new()
+		tacca_mat.albedo_color = colore_tacca
+		tacca_mat.emission_enabled = true
+		tacca_mat.emission = colore_tacca
+		tacca_mat.emission_energy_multiplier = 0.4
+		tacca_mat.roughness = 0.5
+		var tacca := _add_cylinder(radius * 1.12, 0.005, rot, tacca_mat)
+		tacca.position = Vector3(0, -length * 0.47 + length * 0.94 * tacca_quasi_vuoto, 0)
 	_find_pack.call_deferred()
 
 
@@ -92,3 +105,8 @@ func _process(delta: float) -> void:
 	if _shown <= 0.002:
 		level = center_y - 10.0
 	_water_mat.set_shader_parameter(&"level_y", level)
+	# (sotto la tacca del quasi vuoto l'acqua pulsa piano: la sua luce propria sale e scende)
+	if tacca_quasi_vuoto > 0.0:
+		var basso := _shown < tacca_quasi_vuoto and _shown > 0.002
+		var e := 0.35 + (0.35 * (0.5 + 0.5 * sin(Time.get_ticks_msec() * 0.006)) if basso else 0.0)
+		_water_mat.set_shader_parameter(&"emission_energy", e)
