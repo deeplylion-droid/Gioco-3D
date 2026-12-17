@@ -10,11 +10,25 @@ extends Node
 ## 4. il finale senza passi (scelta R): tiene il foglio basso con due mani da subito (segnale tiene_il_foglio, tiene_foglio),
 ##    non lo porge finché la scena non chiama porgi(); poi porge e porge_tiene, il foglio sempre fra le mani (nessun salto,
 ##    sfumatura compresa) e alla fine davanti al petto; poi guarda_il_foglio() riabbassa la testa sul disegno
-##    (porge_guarda_giu, porge_tiene_giu) col foglio fermo fra le mani; fuori posto non fa niente.
+##    (porge_guarda_giu, porge_tiene_giu) col foglio fermo fra le mani; fuori posto non fa niente;
+## 5. il giocatore liberato con i bambini accesi (in ogni modalità, e uno visto di sfuggita): nessun errore di script
+##    (CI di lavoro/storia-finale, 17 dicembre: Bambino._process passava un giocatore liberato a _aggiorna_sguardo).
 ## Uso: godot --headless --path godot --fixed-fps 60 --script res://tests/run.gd -- res://tests/test_bambino_storia.gd
 
 const LEVEL := "res://scenes/test/test_level.tscn"
 const CUBO := "res://scenes/creature/bambino_cubo.tscn"
+
+## Raccoglie gli errori (anche quelli di script) mentre il test gira.
+class Errori extends Logger:
+	var righe: PackedStringArray = []
+
+	func _log_error(function: String, file: String, line: int, code: String, rationale: String,
+			_editor_notify: bool, _error_type: int, _script_backtraces: Array[ScriptBacktrace]) -> void:
+		righe.append("%s:%d %s %s %s" % [file, line, function, code, rationale])
+
+	func _log_message(_message: String, _error: bool) -> void:
+		pass
+
 
 var level: Node
 var p: Player
@@ -60,6 +74,7 @@ func _run() -> void:
 	await _guarda_su()
 	await _porge()
 	await _tiene_e_porge()
+	await _giocatore_liberato()
 	print("RISULTATO: %d controlli ok, %d falliti" % [_ok, _ko])
 	Game.esci(1 if _ko > 0 else 0)
 
@@ -333,3 +348,34 @@ func _tiene_e_porge() -> void:
 	var ap2 := b2.get_node("Calmo").find_child("AnimationPlayer", true, false) as AnimationPlayer
 	check(ap2.current_animation == &"tiene_foglio", "guarda_il_foglio() prima di porgi(): niente (%s)" % ap2.current_animation)
 	b2.queue_free()
+
+
+func _giocatore_liberato() -> void:
+	print("5. Il giocatore liberato con i bambini accesi")
+	var bambini: Array[Bambino] = []
+	for i in 5:
+		bambini.append(await _bambino(Vector3(-3.0 + 1.5 * i, 0.0, -2.0), 0.0))
+	p.teleport(Vector3(0.5, 0.0, 3.0), 0.0, 0.0)
+	p.look_at_point(Vector3(0.5, 0.8, -2.0))
+	bambini[0].statua()
+	bambini[0].visible = true
+	bambini[1].osserva()
+	bambini[2].disegna()
+	bambini[3].porge([] as Array[Node3D])
+	bambini[4].punti_fuga = []
+	bambini[4].distanza_fuga_libera = 6.0
+	bambini[4].scappa_ora()
+	var sf := BambinoSfuggita.new()
+	sf.scena = load(CUBO) as PackedScene
+	level.add_child(sf)
+	sf.global_position = Vector3(2.0, 0.0, -1.0)
+	await _frames(20)
+	var errori := Errori.new()
+	OS.add_logger(errori)
+	# (come quando il giocatore viene sostituito: GameState lo tiene ancora, ma è liberato)
+	var vecchio := p
+	vecchio.free()
+	await _frames(60)
+	OS.remove_logger(errori)
+	var nostri := Array(errori.righe).filter(func(r: String) -> bool: return "bambino" in r)
+	check(nostri.is_empty(), "nessun errore dei bambini in 60 fotogrammi (%d: %s)" % [nostri.size(), nostri.slice(0, 2)])

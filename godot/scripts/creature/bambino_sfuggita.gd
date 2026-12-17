@@ -105,8 +105,9 @@ func _ready() -> void:
 
 
 func _process(delta: float) -> void:
-	var p := GameState.player
-	if p == null or not is_instance_valid(p) or bambino == null:
+	# (il giocatore può essere già liberato, se è stato sostituito: morte e ripartenza, gli strumenti)
+	var p: Player = GameState.player if is_instance_valid(GameState.player) else null
+	if p == null or bambino == null:
 		return
 	match stato:
 		Stato.ATTESA:

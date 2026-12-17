@@ -512,7 +512,7 @@ func scappa_ora() -> void:
 			_punti.append(n.global_position)
 	if _punti.is_empty():
 		var via := global_basis.z
-		if GameState.player:
+		if is_instance_valid(GameState.player):
 			via = global_position - GameState.player.global_position
 		via.y = 0.0
 		if via.length() < 0.01:
@@ -561,7 +561,8 @@ func _process(delta: float) -> void:
 		for ap in _player_anim:
 			ap.advance(delta)
 	_passi()
-	var p: Player = GameState.player
+	# (il giocatore può essere già liberato, se è stato sostituito con un bambino acceso: morte e ripartenza, gli strumenti)
+	var p: Player = GameState.player if is_instance_valid(GameState.player) else null
 	_aggiorna_sguardo(delta, p)
 	if p == null:
 		return
