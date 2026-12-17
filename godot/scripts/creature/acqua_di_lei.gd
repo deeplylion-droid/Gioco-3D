@@ -229,6 +229,22 @@ func puo_venire() -> bool:
 ## fossa in corso, le condotte, il tunnel: gruppo [constant LEI_IN_SCENA]) o se un'altra lei è in vista
 ## ([method lei_in_vista_altrove]). La usano [method puo_venire] (non viene) e [member fase_canto] (niente canto
 ## lontano: lei non è in due posti).
+## La distanza (m) dal punto [param da] alla lei più vicina che adesso si vede e può arrivare al giocatore (fuori
+## dall'acqua dagli specchi, dalle pozze e nella sala al buio, alla fossa, nel tunnel, nell'inseguimento: i gruppi
+## [constant MedusaAffacciata.GRUPPO_LEI] e [constant LEI_IN_SCENA]; non quella dietro il vetro di un oblò); INF se non ce
+## n'è nessuna. Leggera: si può chiamare a ogni fotogramma (la vibrazione del joypad, build 0.6.0).
+static func distanza_lei(da: Vector3) -> float:
+	var albero := Engine.get_main_loop() as SceneTree
+	if albero == null:
+		return INF
+	var d := INF
+	for g in [MedusaAffacciata.GRUPPO_LEI, LEI_IN_SCENA]:
+		for n in albero.get_nodes_in_group(g):
+			if n is Node3D and (n as Node3D).is_visible_in_tree() and not (n.get_parent() is LeiOblo):
+				d = minf(d, (n as Node3D).global_position.distance_to(da))
+	return d
+
+
 func lei_altrove() -> bool:
 	if _proprietaria != null and is_instance_valid(_proprietaria) and _proprietaria != self:
 		return true
