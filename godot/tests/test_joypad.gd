@@ -48,6 +48,19 @@ func _bottone(b: JoyButton, premuto: bool) -> void:
 	Input.parse_input_event(e)
 
 
+func _focus() -> Control:
+	return get_viewport().gui_get_focus_owner()
+
+
+func _premi_bottone(b: JoyButton) -> void:
+	_bottone(b, true)
+	for i in 2:
+		await get_tree().process_frame
+	_bottone(b, false)
+	for i in 2:
+		await get_tree().process_frame
+
+
 func _asse(a: JoyAxis, v: float) -> void:
 	var e := InputEventJoypadMotion.new()
 	e.device = 0
@@ -335,6 +348,84 @@ func _run() -> void:
 	check(in_pausa == 0, "in pausa niente (%d)" % in_pausa)
 	lei.queue_free()
 	Vibrazione.registro = null
+
+	print("7. Il titolo col solo joypad: Comandi e Opzioni (scheda Controlli)")
+	await _lascia_tutto()
+	stanza.queue_free()
+	GameState.player = null
+	Grafica.salva_su_disco = false
+	get_tree().change_scene_to_file("res://scenes/ui/menu_principale.tscn")
+	for i in 10:
+		await get_tree().process_frame
+	var menu := get_tree().current_scene
+	var voci: Array = menu.call(&"voci") if menu and menu.has_method(&"voci") else []
+	var comandi_v: Button = null
+	var opzioni_v: Button = null
+	for v: Button in voci:
+		if v.name == "Comandi":
+			comandi_v = v
+		elif v.name == "Opzioni":
+			opzioni_v = v
+	var passi := 0
+	while _focus() != comandi_v and passi < 8:
+		await _premi_bottone(JOY_BUTTON_DPAD_DOWN)
+		passi += 1
+	check(comandi_v != null and _focus() == comandi_v, "croce in giù fino a Comandi (%d passi)" % passi)
+	await _premi_bottone(JOY_BUTTON_A)
+	for i in 5:
+		await get_tree().process_frame
+	var sotto: CanvasLayer = menu.call(&"sottomenu")
+	var sc := sotto.get_node_or_null("Comandi") if sotto else null
+	var testi: Array = []
+	if sc:
+		for l in sc.find_children("*", "Label", true, false):
+			testi.append((l as Label).text)
+	check(sc != null and testi.has("Joypad") and testi.has("Levetta sinistra") and testi.has("RT") and testi.has("W"),
+			"A apre i comandi, con la colonna del joypad accanto a quella della tastiera")
+	await _premi_bottone(JOY_BUTTON_B)
+	for i in 5:
+		await get_tree().process_frame
+	check(menu.call(&"sottomenu") == null and _focus() == comandi_v, "B li chiude e il focus torna su Comandi")
+	while _focus() != opzioni_v and passi < 16:
+		await _premi_bottone(JOY_BUTTON_DPAD_UP)
+		passi += 1
+	await _premi_bottone(JOY_BUTTON_A)
+	for i in 5:
+		await get_tree().process_frame
+	var opz := get_tree().root.find_children("*", "MenuOpzioni", true, false)
+	var mo: MenuOpzioni = opz[0] if not opz.is_empty() else null
+	check(mo != null, "A su Opzioni apre le opzioni")
+	if mo:
+		var tabs := mo.get(&"_tabs") as TabContainer
+		var barra := tabs.get_tab_bar()
+		var giri := 0
+		while _focus() != barra and giri < 6:
+			await _premi_bottone(JOY_BUTTON_DPAD_UP)
+			giri += 1
+		giri = 0
+		while tabs.get_current_tab_control().name != "Controlli" and giri < 8:
+			await _premi_bottone(JOY_BUTTON_DPAD_RIGHT)
+			giri += 1
+		check(tabs.get_current_tab_control().name == "Controlli", "croce in su fino alle schede e a destra fino a Controlli")
+		var ctrl: Dictionary = mo.get(&"_controlli")
+		var sl := ctrl.get("sensibilita_levetta") as HSlider
+		var vib := ctrl.get("vibrazione") as Control
+		check(sl != null and vib != null and vib is BaseButton and (vib as BaseButton).button_pressed,
+				"ci sono la sensibilità della levetta e la vibrazione (accesa)")
+		giri = 0
+		while _focus() != sl and giri < 6:
+			await _premi_bottone(JOY_BUTTON_DPAD_DOWN)
+			giri += 1
+		var s0 := sl.value if sl else 0.0
+		await _premi_bottone(JOY_BUTTON_DPAD_RIGHT)
+		check(sl != null and _focus() == sl and sl.value > s0 and is_equal_approx(float(Grafica.valore("sensibilita_levetta")), sl.value),
+				"croce in giù fino alla sensibilità della levetta, a destra la alza (%.2f -> %.2f)" % [s0, sl.value if sl else 0.0])
+		if sl:
+			sl.value = s0
+		await _premi_bottone(JOY_BUTTON_B)
+		for i in 5:
+			await get_tree().process_frame
+		check(not is_instance_valid(mo) or not mo.is_inside_tree(), "B chiude le opzioni")
 
 	await _lascia_tutto()
 	print("RISULTATO: %d controlli ok, %d falliti" % [_ok, _ko])
