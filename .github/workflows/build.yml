@@ -525,6 +525,13 @@ jobs:
           godot --headless --path godot --script res://tests/run.gd -- res://tests/test_tunnel_involucri_uscita.gd 2>&1 | tee /tmp/tunnel_involucri.log; test ${PIPESTATUS[0]} -eq 0
           ! grep -q "Invalid Task ID" /tmp/tunnel_involucri.log
 
+      - name: Test del tunnel che non si congela aspettando i compiti nel thread (compiti in ritardo apposta; aspetta_facce, uscita dalla scena, costruzione a pezzi; limite di tempo)
+        if: steps.progetto.outputs.presente == 'si'
+        timeout-minutes: 15
+        run: |
+          godot --headless --path godot --script res://tests/run.gd -- res://tests/test_tunnel_compiti_blocco.gd 2>&1 | tee /tmp/tunnel_compiti.log; test ${PIPESTATUS[0]} -eq 0
+          ! grep -q "Invalid Task ID" /tmp/tunnel_compiti.log
+
       - name: Test del prototipo del fiume lento
         if: steps.progetto.outputs.presente == 'si'
         run: godot --headless --path godot --fixed-fps 60 --script res://tests/run.gd -- res://tests/test_fiume.gd
