@@ -508,6 +508,7 @@ jobs:
           tools/ci/senza_bug.sh xvfb-run -a -s "-screen 0 320x180x24" godot --path godot --rendering-driver vulkan --resolution 320x180 --script res://tests/run.gd -- res://tests/test_riscaldamento_pipeline.gd
           tools/ci/senza_bug.sh xvfb-run -a -s "-screen 0 320x180x24" godot --path godot --rendering-driver vulkan --resolution 320x180 --script res://tests/run.gd -- res://tests/test_effetti_primo_uso.gd
           tools/ci/senza_bug.sh xvfb-run -a -s "-screen 0 320x180x24" godot --path godot --rendering-driver vulkan --resolution 320x180 --script res://tests/run.gd -- res://tests/test_oblo_leggeri.gd
+          tools/ci/senza_bug.sh xvfb-run -a -s "-screen 0 320x180x24" godot --path godot --rendering-driver vulkan --resolution 320x180 --script res://tests/run.gd -- res://tests/test_tunnel_posto_pipeline.gd
 
       - name: Test dell'attesa delle zone (thread rallentato apposta; la porta aspetta, niente fotogrammi sopra 100 ms)
         if: steps.progetto.outputs.presente == 'si'
@@ -575,6 +576,11 @@ jobs:
         run: |
           godot --headless --path godot --script res://tests/run.gd -- res://tests/test_tunnel_compiti_blocco.gd 2>&1 | tee /tmp/tunnel_compiti.log; test ${PIPESTATUS[0]} -eq 0
           ! grep -q "Invalid Task ID" /tmp/tunnel_compiti.log
+
+      - name: Test dei compiti del tunnel ad alta priorità (non tengono il posto a bassa priorità del pool; un caricamento nel thread non aspetta la loro fila; limite di tempo)
+        if: steps.progetto.outputs.presente == 'si'
+        timeout-minutes: 10
+        run: godot --headless --path godot --script res://tests/run.gd -- res://tests/test_tunnel_posto_bassa.gd
 
       - name: Test del prototipo del fiume lento
         if: steps.progetto.outputs.presente == 'si'
