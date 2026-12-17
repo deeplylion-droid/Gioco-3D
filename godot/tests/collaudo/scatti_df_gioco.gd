@@ -83,6 +83,24 @@ func _run() -> void:
 	var c := df.global_position
 	var verso := df.global_basis.z.normalized()
 	var piedi := c - Vector3.UP * df.altezza
+	# prima che le stanze siano costruite (come gli scatti del 15 novembre e di stamattina): dalla porta del capannone
+	# ancora vuota si vede il cielo dell'ambiente
+	print("risalita pronta: %s" % AttesaZone.e_pronta(&"risalita"))
+	RenderingServer.render_loop_enabled = false
+	p.teleport(piedi + verso * 3.0, atan2(verso.x, verso.z), 0.0)
+	await _fisica(20)
+	p.look_at_point(c)
+	_accendi(p.get_eye_position())
+	await _fisica(8)
+	await _scatta("df_3_davanti_prima_che_sia_pronta")
+	# poi come nel gioco: si arriva nel corridoio solo con la Risalita pronta (AttesaZone, modo PORTA: la porta resta
+	# chiusa finché le stanze non sono costruite)
+	RenderingServer.render_loop_enabled = false
+	var t0 := Time.get_ticks_msec()
+	while not AttesaZone.e_pronta(&"risalita") and Time.get_ticks_msec() - t0 < 900000:
+		await get_tree().physics_frame
+	print("risalita pronta: %s dopo %d s" % [AttesaZone.e_pronta(&"risalita"), (Time.get_ticks_msec() - t0) / 1000])
+	await _fisica(60)
 	for v in [["df_1_dalla_scala", 16.0], ["df_2_meta_corridoio", 8.0], ["df_3_davanti", 3.0]]:
 		RenderingServer.render_loop_enabled = false
 		p.teleport(piedi + verso * float(v[1]), atan2(verso.x, verso.z), 0.0)
