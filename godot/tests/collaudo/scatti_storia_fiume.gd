@@ -58,6 +58,9 @@ func _run() -> void:
 		await _df()
 	elif cosa == "squalo_fermo":
 		await _squalo_fermo()
+	elif cosa == "squalo_quattro":
+		# (l'ultimo giro sulla scia, 17 dicembre: solo chiaro a 3 m, buio a 6 e 12 m, l'attacco al buio a 3 m)
+		await _squalo_fermo(true)
 	elif cosa == "df_sonda":
 		await _df(true)
 	else:
@@ -142,7 +145,7 @@ func _squalo() -> void:
 
 # --- Lo squalo fermo, a 3 e 6 m (per la profondità del fiume) ---------------------------------
 
-func _squalo_fermo() -> void:
+func _squalo_fermo(quattro := false) -> void:
 	get_tree().change_scene_to_file("res://tests/scene/fiume_gioco_prova.tscn")
 	var p: Player = null
 	for i in 3000:
@@ -174,7 +177,7 @@ func _squalo_fermo() -> void:
 		if fiume.tratto != fiume.imbarco and fiume.tratto.paratia != null and fiume.s > fiume.tratto.lunghezza() - 12.0:
 			break
 	print("  (chiaro: %s a %.0f/%.0f m, squalo %s)" % [fiume.tratto.name, fiume.s, fiume.tratto.lunghezza(), S.find_key(squalo.stato)])
-	await _fermo(fiume, squalo, p, "chiaro", [3.0, 6.0, 10.0, 12.0], [6.0, 3.0])
+	await _fermo(fiume, squalo, p, "chiaro", [3.0] if quattro else [3.0, 6.0, 10.0, 12.0], [] if quattro else [6.0, 3.0])
 	# al buio: a metà del tratto dopo
 	var prima := fiume.tratto
 	RenderingServer.render_loop_enabled = false
@@ -183,7 +186,7 @@ func _squalo_fermo() -> void:
 		if fiume.tratto != prima and fiume.s > fiume.tratto.lunghezza() * 0.5:
 			break
 	print("  (buio: %s a %.0f/%.0f m, squalo %s)" % [fiume.tratto.name, fiume.s, fiume.tratto.lunghezza(), S.find_key(squalo.stato)])
-	await _fermo(fiume, squalo, p, "buio", [3.0, 6.0, 10.0, 12.0], [6.0, 3.0])
+	await _fermo(fiume, squalo, p, "buio", [6.0, 12.0] if quattro else [3.0, 6.0, 10.0, 12.0], [3.0] if quattro else [6.0, 3.0])
 
 
 ## Ciambella ferma, lo squalo tenuto a [param distanze] m dietro mentre nuota (girandosi a guardarlo), e l'attacco
