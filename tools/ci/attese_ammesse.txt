@@ -2,7 +2,7 @@
 # docs/tecnico/thread/LEGGIMI.md). Una riga per funzione: file | funzione | perché non può bloccarsi.
 # Chi aggiunge un'attesa nuova scrive qui perché il compito o il caricamento è già finito quando la si chiama, oppure
 # perché il compito non ha bisogno del thread principale (niente RenderingServer, niente albero, niente load).
-godot/scripts/game/sala_sottomarino.gd | _finisci_involucri | la wait solo dopo is_task_completed, aspettato a fotogrammi
+godot/scripts/game/sala_sottomarino.gd | _aspetta_compito | (correzione di ambienti-2 del blocco del tunnel, 3425c3a0) la wait solo dopo is_task_completed: finché il compito non ha finito il thread principale serve il RenderingServer (force_sync), così un compito che lo chiama non resta mai fermo
 godot/scripts/game/sala_torre.gd | _prepara_triangoli_luci | la wait solo dopo is_task_completed, aspettato a fotogrammi; il compito (_LavoroTriangoli.esegui) fa solo conti su array già pronti
 godot/scripts/environment/morbidezza_lei.gd | _esegui_lavori | il semaforo aspetta solo i thread che hanno già preso un aiuto; il lavoro (_fai_lavoro) è solo matematica su array, niente RenderingServer, fisica o albero
 godot/scripts/environment/morbidezza_lei.gd | _raccogli_task | la wait dopo is_task_completed; con tutti=true (alla distruzione) i compiti partiti tardi trovano il giro cambiato ed escono subito, e il lavoro è solo matematica
