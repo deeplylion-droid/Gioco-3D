@@ -9,11 +9,26 @@ extends Node
 ##    vicino;
 ## 4. il finale senza passi (scelta R): tiene il foglio basso con due mani da subito (segnale tiene_il_foglio, tiene_foglio),
 ##    non lo porge finché la scena non chiama porgi(); poi porge e porge_tiene, il foglio sempre fra le mani (nessun salto,
-##    sfumatura compresa) e alla fine davanti al petto.
+##    sfumatura compresa) e alla fine davanti al petto; poi guarda_il_foglio() riabbassa la testa sul disegno
+##    (porge_guarda_giu, porge_tiene_giu) col foglio fermo fra le mani; fuori posto non fa niente;
+## 5. il giocatore liberato con i bambini accesi (in ogni modalità, e uno visto di sfuggita): nessun errore di script
+##    (CI di lavoro/storia-finale, 17 dicembre: Bambino._process passava un giocatore liberato a _aggiorna_sguardo).
 ## Uso: godot --headless --path godot --fixed-fps 60 --script res://tests/run.gd -- res://tests/test_bambino_storia.gd
 
 const LEVEL := "res://scenes/test/test_level.tscn"
 const CUBO := "res://scenes/creature/bambino_cubo.tscn"
+
+## Raccoglie gli errori (anche quelli di script) mentre il test gira.
+class Errori extends Logger:
+	var righe: PackedStringArray = []
+
+	func _log_error(function: String, file: String, line: int, code: String, rationale: String,
+			_editor_notify: bool, _error_type: int, _script_backtraces: Array[ScriptBacktrace]) -> void:
+		righe.append("%s:%d %s %s %s" % [file, line, function, code, rationale])
+
+	func _log_message(_message: String, _error: bool) -> void:
+		pass
+
 
 var level: Node
 var p: Player
@@ -59,6 +74,7 @@ func _run() -> void:
 	await _guarda_su()
 	await _porge()
 	await _tiene_e_porge()
+	await _giocatore_liberato()
 	print("RISULTATO: %d controlli ok, %d falliti" % [_ok, _ko])
 	Game.esci(1 if _ko > 0 else 0)
 
@@ -295,4 +311,71 @@ func _tiene_e_porge() -> void:
 	check(loc.z > 0.15 and loc.y > 0.45 and loc.y < 0.75, "davanti al petto (%s)" % loc)
 	b.porgi()
 	check(ev.get(&"porge_il_foglio", 0) == 1 and not ev.has(&"scappa"), "una volta sola; non scappa")
+	# la camera scende sul disegno: lui riabbassa la testa a guardarlo, il foglio fermo fra le mani
+	var sk := b.get_node("Calmo").find_children("*", "Skeleton3D", true, false)[0] as Skeleton3D
+	var testa := sk.find_bone("Head")
+	var pend := func() -> float:
+		var dev := sk.get_bone_global_pose(testa).basis.orthonormalized() * sk.get_bone_global_rest(testa).basis.orthonormalized().inverse()
+		var av := (sk.global_basis * dev * (sk.global_basis.inverse() * b.global_basis.z)).normalized()
+		return rad_to_deg(asin(av.y))
+	var su: float = pend.call()
+	b.guarda_il_foglio()
+	await _frames(5)
+	check(ap.current_animation == &"porge_guarda_giu", "guarda_il_foglio(): riabbassa la testa (%s)" % ap.current_animation)
+	m = _mani(b)
+	rel_prima = f.global_position - (m[0] + m[1]) / 2
+	salto = 0.0
+	for i in 60 * 2:
+		await get_tree().physics_frame
+		m = _mani(b)
+		var rel: Vector3 = f.global_position - (m[0] + m[1]) / 2
+		salto = maxf(salto, rel.distance_to(rel_prima))
+		rel_prima = rel
+	var giu: float = pend.call()
+	check(ap.current_animation == &"porge_tiene_giu", "poi resta a guardarlo (%s)" % ap.current_animation)
+	check(su > -6.0 and giu < -25.0, "la testa da %.0f a %.0f gradi sull'orizzonte" % [su, giu])
+	check(salto < 0.004, "il foglio resta fra le mani (al più %.1f mm per fotogramma)" % (salto * 1000.0))
+	b.guarda_il_foglio()
+	await _frames(3)
+	check(ap.current_animation == &"porge_tiene_giu", "una volta sola")
 	b.queue_free()
+	await _frames(2)
+	# fuori posto non fa niente
+	var b2 := await _bambino(Vector3(0.5, 0.0, 0.0), 0.0)
+	b2.porge([] as Array[Node3D])
+	b2.guarda_il_foglio()
+	await _frames(3)
+	var ap2 := b2.get_node("Calmo").find_child("AnimationPlayer", true, false) as AnimationPlayer
+	check(ap2.current_animation == &"tiene_foglio", "guarda_il_foglio() prima di porgi(): niente (%s)" % ap2.current_animation)
+	b2.queue_free()
+
+
+func _giocatore_liberato() -> void:
+	print("5. Il giocatore liberato con i bambini accesi")
+	var bambini: Array[Bambino] = []
+	for i in 5:
+		bambini.append(await _bambino(Vector3(-3.0 + 1.5 * i, 0.0, -2.0), 0.0))
+	p.teleport(Vector3(0.5, 0.0, 3.0), 0.0, 0.0)
+	p.look_at_point(Vector3(0.5, 0.8, -2.0))
+	bambini[0].statua()
+	bambini[0].visible = true
+	bambini[1].osserva()
+	bambini[2].disegna()
+	bambini[3].porge([] as Array[Node3D])
+	bambini[4].punti_fuga = []
+	bambini[4].distanza_fuga_libera = 6.0
+	bambini[4].scappa_ora()
+	var sf := BambinoSfuggita.new()
+	sf.scena = load(CUBO) as PackedScene
+	level.add_child(sf)
+	sf.global_position = Vector3(2.0, 0.0, -1.0)
+	await _frames(20)
+	var errori := Errori.new()
+	OS.add_logger(errori)
+	# (come quando il giocatore viene sostituito: GameState lo tiene ancora, ma è liberato)
+	var vecchio := p
+	vecchio.free()
+	await _frames(60)
+	OS.remove_logger(errori)
+	var nostri := Array(errori.righe).filter(func(r: String) -> bool: return "bambino" in r)
+	check(nostri.is_empty(), "nessun errore dei bambini in 60 fotogrammi (%d: %s)" % [nostri.size(), nostri.slice(0, 2)])

@@ -447,6 +447,7 @@ def pendenza_testa():
 # del 17 dicembre: prima alzava la testa verso il foglio, a -33 gradi); lo trova calibra_testa()
 ALZA_TESTA = [0.0]
 TESTA_FINALE = 0.0
+T_GUARDA_GIU = 1.6       # quanto dura porge_guarda_giu: la discesa della camera sul disegno (finale_abbassa)
 
 
 def calibra_testa():
@@ -478,6 +479,22 @@ def porge():
     for f in range(n + 1):
         t = f / FPS + 1.2          # (prosegue da dove finisce porge: il respiro e il tremare continuano)
         dove = posa_porge(t, k=1.0, alza=ALZA_TESTA[0])
+        metti_foglio(appoggia(dove))
+        chiavi(f)
+    # quando la camera scende sul disegno (finale_abbassa, 1,6 s) riabbassa la testa a guardarlo col giocatore, fino
+    # alla posa di prima (decisione del coordinatore del 17 dicembre): solo collo e testa, il resto come porge_tiene
+    nuova_azione('porge_guarda_giu')
+    n = int(round(T_GUARDA_GIU * FPS))
+    for f in range(n + 1):
+        t = f / FPS + 1.2          # (il corpo come porge_tiene dal suo inizio)
+        dove = posa_porge(t, k=1.0, alza=ALZA_TESTA[0] * (1.0 - liscio(f / n, 0.0, 1.0)))
+        metti_foglio(appoggia(dove))
+        chiavi(f)
+    nuova_azione('porge_tiene_giu')
+    n = 4 * FPS
+    for f in range(n + 1):
+        t = f / FPS + 1.2 + T_GUARDA_GIU          # (prosegue da dove finisce porge_guarda_giu)
+        dove = posa_porge(t, k=1.0, alza=0.0)
         metti_foglio(appoggia(dove))
         chiavi(f)
 
@@ -648,7 +665,7 @@ def controlla():
             log(f'KO {nome}: il cubo tocca le mani o il foglio'); ko += 1
     # il foglio del finale (tiene_foglio, porge, porge_tiene), fotogramma per fotogramma: appoggiato alle dita (la punta
     # più vicina entro 5 mm), nessuna punta oltre il foglio, cosce, pancia e braccia dietro il foglio
-    for nome in ('tiene_foglio', 'porge', 'porge_tiene'):
+    for nome in ('tiene_foglio', 'porge', 'porge_tiene', 'porge_guarda_giu', 'porge_tiene_giu'):
         act = bpy.data.actions[nome]
         arm.animation_data.action = act
         f0, f1 = act.frame_range
@@ -662,6 +679,7 @@ def controlla():
         if oltre or lontano > 0.005 or vicino < 0.0 or corpo_min <= 0.0:
             log(f'KO {nome}: il foglio non è appoggiato alle dita, o tocca il corpo'); ko += 1
     ko += controlla_sfumatura()
+    ko += controlla_sfumatura(0.3, 'porge_tiene', 'porge_guarda_giu', 4.0)
     ko += controlla_testa()
     log('CONTROLLO STORIA:', 'ok' if ko == 0 else f'{ko} KO')
     return ko
@@ -679,7 +697,7 @@ def controlla_testa():
     corpo_idx = [v.index for v in corpo.data.vertices
                  if any(gi[g.group].startswith(('Spine', 'Left', 'Right')) and not gi[g.group].endswith(('UpLeg', 'Leg', 'Foot', 'ToeBase'))
                         and g.weight > 0.5 for g in v.groups)]
-    for nome in ('tiene_foglio', 'porge', 'porge_tiene'):
+    for nome in ('tiene_foglio', 'porge', 'porge_tiene', 'porge_guarda_giu', 'porge_tiene_giu'):
         act = bpy.data.actions[nome]
         arm.animation_data.action = act
         f0, f1 = act.frame_range
@@ -687,7 +705,7 @@ def controlla_testa():
         for f in range(int(f0), int(f1) + 1):
             sc.frame_set(f)
             p = pendenza_testa()
-            if nome != 'porge' or f == int(f1):
+            if nome not in ('porge', 'porge_guarda_giu') or f == int(f1):
                 p_min, p_max = min(p_min, p), max(p_max, p)
             if nome == 'tiene_foglio':
                 continue
@@ -706,7 +724,9 @@ def controlla_testa():
                     d_foglio = min(d_foglio, v.z - alto)
         log(f'{nome}: la testa a {p_min:+.1f}..{p_max:+.1f} gradi sull\'orizzonte' + ('' if nome == 'tiene_foglio' else
             f'; il cubo a {d_corpo * 1000:.0f} mm da spalle, schiena e braccia, {d_foglio * 1000:.0f} mm sopra il bordo del foglio'))
-        if nome != 'tiene_foglio' and (p_min < -5.0 or p_max > 8.0 or d_corpo < 0.01 or d_foglio < 0.005):
+        giu = nome in ('porge_guarda_giu', 'porge_tiene_giu')
+        if nome != 'tiene_foglio' and ((not giu and (p_min < -5.0 or p_max > 8.0)) or (giu and (p_min < -40.0 or p_max > -26.0))
+                                       or d_corpo < 0.01 or d_foglio < 0.005):
             log(f'KO {nome}: la testa non guarda il giocatore, o il cubo tocca il corpo o il foglio'); ko += 1
     return ko
 
@@ -719,16 +739,16 @@ def posa_azione(nome, t):
     return {pb.name: (pb.location.copy(), pb.rotation_quaternion.copy()) for pb in arm.pose.bones}
 
 
-def controlla_sfumatura(durata=0.35):
-    """Come la sfumatura di Godot da tiene_foglio a porge (play con fusione 0,35 s): tiene_foglio continua dal suo punto
-    e svanisce, porge parte da 0; le ossa mescolate nelle pose locali. Da 8 punti del ciclo di tiene_foglio."""
+def controlla_sfumatura(durata=0.35, da='tiene_foglio', a_='porge', ciclo=8.0):
+    """Come la sfumatura di Godot da [da] a [a_] (play con fusione durata s): da continua dal suo punto e svanisce, a_
+    parte da 0; le ossa mescolate nelle pose locali. Da 8 punti del ciclo di da."""
     peggio_l, peggio_v, oltre, corpo_min = 0.0, 9.0, 0, 9.0
     for fase in range(8):
         for i in range(int(durata * FPS) + 1):
             tau = i / FPS
             w = min(tau / durata, 1.0)
-            a = posa_azione('tiene_foglio', fase + tau)
-            b = posa_azione('porge', tau)
+            a = posa_azione(da, (fase * ciclo / 8 + tau) % ciclo)
+            b = posa_azione(a_, tau)
             arm.animation_data.action = None
             for pb in arm.pose.bones:
                 la, qa = a[pb.name]
@@ -738,7 +758,7 @@ def controlla_sfumatura(durata=0.35):
             bpy.context.view_layer.update()
             dm, ol, dc, _ = foglio_e_pelle(wa(pb_('foglio').head))
             peggio_l, peggio_v, oltre, corpo_min = max(peggio_l, dm), min(peggio_v, dm), oltre + ol, min(corpo_min, dc)
-    log(f'sfumatura tiene_foglio -> porge (0,35 s, da 8 punti del ciclo): la punta più vicina da {peggio_v * 1000:.1f} a '
+    log(f'sfumatura {da} -> {a_} ({durata:.2f} s, da 8 punti del ciclo): la punta più vicina da {peggio_v * 1000:.1f} a '
         f'{peggio_l * 1000:.1f} mm; punte oltre {oltre}; corpo dietro di almeno {corpo_min * 1000:.1f} mm')
     if oltre or peggio_l > 0.005 or peggio_v < 0.0 or corpo_min <= 0.0:
         log('KO sfumatura: il foglio si stacca dalle dita'); return 1

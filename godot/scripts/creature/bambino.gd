@@ -47,11 +47,11 @@ enum Reazione { NESSUNA, INCLINA_TESTA, SI_GIRA }
 
 const ANIMAZIONI: Array[StringName] = [&"fermo", &"inclina_testa", &"cammina", &"corsa", &"si_gira"]
 const CICLICHE: Array[StringName] = [&"fermo", &"inclina_testa", &"cammina", &"corsa", &"fermo_vivo", &"inclina_testa_viva",
-		&"disegna", &"porge_tiene", &"guarda_su", &"tiene_foglio"]
+		&"disegna", &"porge_tiene", &"guarda_su", &"tiene_foglio", &"porge_tiene_giu"]
 ## Le animazioni della build 0.5.0 (bambini_animazioni.py --storia; solo il bambino col cubo): in ginocchio che disegna, alza
 ## la testa (1 s), si tira su (0,6 s, finisce nella posa da cui parte "parte"); porge il foglio (1,2 s) e lo tiene.
 const STORIA: Array[StringName] = [&"disegna", &"alza_testa", &"si_alza", &"porge", &"porge_tiene", &"guarda_su",
-		&"tiene_foglio"]
+		&"tiene_foglio", &"porge_guarda_giu", &"porge_tiene_giu"]
 ## Le pose da fermo vive (il peso da un piede all'altro, il respiro più ampio: bambini_animazioni.py --vivo), al posto di
 ## quelle di prima, con [member fermo_vivo].
 const VIVE := {&"fermo": &"fermo_vivo", &"inclina_testa": &"inclina_testa_viva"}
@@ -221,6 +221,8 @@ var _t_fase := 0.0
 var _porge_passi := false
 ## PORGE: lo sta porgendo (o lo tiene già davanti al petto)
 var _porto := false
+## PORGE: ha già riabbassato la testa sul disegno (guarda_il_foglio)
+var _guarda_giu := false
 var _matite: Array[Node3D] = []
 var _fogli: Array[Node3D] = []
 
@@ -424,6 +426,7 @@ func porge(punti: Array[Node3D]) -> void:
 			_punti.append(n.global_position)
 	_porge_passi = not _punti.is_empty()
 	_porto = false
+	_guarda_giu = false
 	_vel = 0.0
 	_perno_osso = -1
 	_svolta = false
@@ -450,6 +453,20 @@ func porgi() -> void:
 ## l'osso 'foglio'.
 func punto_foglio() -> Node3D:
 	return _fogli[0] if not _fogli.is_empty() else null
+
+
+## PORGE, dopo [method porgi]: riabbassa la testa a guardare il disegno insieme al giocatore ("porge_guarda_giu",
+## 1,6 s, la durata della discesa della camera; poi "porge_tiene_giu"). Mani, braccia e foglio non si muovono. Se lo
+## sta ancora porgendo, abbassa la testa appena finito il gesto. Fuori posto (non in PORGE, prima di porgi(), o già
+## fatto) non fa niente.
+func guarda_il_foglio() -> void:
+	if modalita != Modalita.PORGE or not _porto or _guarda_giu:
+		return
+	_guarda_giu = true
+	for ap in _player_anim:
+		if ap.current_animation == &"porge_tiene":
+			_anima(&"porge_guarda_giu", 0.3)
+			return
 
 
 func _porgi() -> void:
@@ -495,7 +512,7 @@ func scappa_ora() -> void:
 			_punti.append(n.global_position)
 	if _punti.is_empty():
 		var via := global_basis.z
-		if GameState.player:
+		if is_instance_valid(GameState.player):
 			via = global_position - GameState.player.global_position
 		via.y = 0.0
 		if via.length() < 0.01:
@@ -544,7 +561,8 @@ func _process(delta: float) -> void:
 		for ap in _player_anim:
 			ap.advance(delta)
 	_passi()
-	var p: Player = GameState.player
+	# (il giocatore può essere già liberato, se è stato sostituito con un bambino acceso: morte e ripartenza, gli strumenti)
+	var p: Player = GameState.player if is_instance_valid(GameState.player) else null
 	_aggiorna_sguardo(delta, p)
 	if p == null:
 		return
@@ -644,7 +662,13 @@ func _reagisci() -> void:
 
 func _fine_animazione(nome: StringName) -> void:
 	if nome == &"porge" and modalita == Modalita.PORGE:
-		_anima(&"porge_tiene", 0.0)
+		if _guarda_giu:
+			_anima(&"porge_guarda_giu", 0.0)
+		else:
+			_anima(&"porge_tiene", 0.0)
+		return
+	if nome == &"porge_guarda_giu" and modalita == Modalita.PORGE:
+		_anima(&"porge_tiene_giu", 0.0)
 		return
 	if nome == &"si_gira" or nome == &"inclina_testa" or nome == &"inclina_testa_viva":
 		_reazione_in_corso = false

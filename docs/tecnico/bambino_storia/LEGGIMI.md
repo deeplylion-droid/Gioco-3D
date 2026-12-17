@@ -15,6 +15,8 @@ Le fa `tools/blender/bambini_animazioni.py <nome> <uscita> --vivo --storia --fog
 | `tiene_foglio` | 8 s, ciclo | in piedi, tiene il foglio basso davanti alle cosce con due mani (la stessa presa di `porge_tiene`) e lo guarda |
 | `porge` | 1,2 s | dal foglio basso (`tiene_foglio`) lo alza e lo allunga fino alla posa davanti al petto, alzando la testa fino a guardare il giocatore (0 gradi sull'orizzonte; da fermo è a −57) |
 | `porge_tiene` | 4 s, ciclo | lo tiene lì guardando il giocatore (la testa fra −3 e +4 gradi): respiro, un piccolo tremito |
+| `porge_guarda_giu` | 1,6 s | solo collo e testa: dalla posa di `porge_tiene` riabbassa la testa sul disegno (−33 gradi), mentre la camera scende |
+| `porge_tiene_giu` | 4 s, ciclo | come `porge_tiene`, con la testa china sul disegno |
 | `guarda_su` | 6 s, ciclo | in piedi davanti al vetro, la testa in su verso il disegno, il pastello in mano a mezz'aria (agli acquari) |
 
 ## Nel gioco (Bambino, `godot/scripts/creature/bambino.gd`)
@@ -60,6 +62,9 @@ Test: `godot/tests/test_bambino_acquari.gd` (in CI).
   si mostra da qui, attaccato a `punto_foglio()`;
 - quando la scena chiama `porgi()` lo alza e lo porge (`porge`, sfumato in 0,35 s; segnale `porge_il_foglio`), poi lo
   tiene (`porge_tiene`);
+- quando la camera scende sul disegno, `guarda_il_foglio()` gli fa riabbassare la testa a guardarlo
+  (`porge_guarda_giu`, 1,6 s, poi `porge_tiene_giu`); mani, braccia e foglio non si muovono. Vale solo dopo
+  `porgi()`; se il gesto non è finito, abbassa la testa appena finisce;
 - non scappa.
 
 Il vecchio modo con i passi resta (sotto), ma nel finale non si usa: il foglio comparirebbe dal nulla.
