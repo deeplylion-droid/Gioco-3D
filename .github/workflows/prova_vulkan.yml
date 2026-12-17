@@ -131,7 +131,7 @@ jobs:
           ( sleep 5; tail -F "$L" 2>/dev/null | grep --line-buffered -vE 'ALSA|^$|^ATTESA ' | while IFS= read -r r; do echo "GIOCO_LIVE $(date +%T) $r"; done ) &
           G=$!
           # il cane da guardia: ogni minuto una riga GUARDIA nel log del job e il dettaglio dei thread in diag_$p.txt
-          ( inizio=$(date +%s); n_bt=0; soglie=(15 25 35 50); declare -A tick_prima
+          ( inizio=$(date +%s); n_bt=0; soglie=(12 18 99 99); declare -A tick_prima
             read -r _ u n s i w q sq st _ < <(grep '^cpu ' /proc/stat); tot_prima=$((u+n+s+i+w+q+sq+st)); w_prima=$w
             while sleep 60; do
               pid=$(pgrep -f '^gioco/JillyJubilee.x86_64 --rendering' | tail -1)
@@ -165,7 +165,7 @@ jobs:
                 awk '/^Thread 1 /,0' bt_${p}_$n_bt.txt | head -50
                 grep -E '^Thread [0-9]+ ' bt_${p}_$n_bt.txt | head -60
               fi
-              if [ $fermo -ge 65 ] && [ $(( adesso - inizio )) -ge 900 ]; then
+              if [ $fermo -ge 20 ] && [ $(( adesso - inizio )) -ge 900 ]; then
                 echo "CANE DA GUARDIA $(date +%T): $fermo min senza righe PROVA: SIGSEGV per lo stack GDScript dal gestore dei crash"
                 kill -SEGV $pid
                 break
