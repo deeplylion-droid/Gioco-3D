@@ -109,7 +109,8 @@ jobs:
         # primo_avvio: la torre col profilo nuovo e senza --preset, come il primo avvio vero di un giocatore (la qualità
         # automatica entrando nella sala; collaudo della 0.3.22: lì l'exe andava in segfault)
         # (solo su questo branch: le due partenze della diagnosi del primo avvio)
-        partenza: [primo_avvio, primo_avvio_inizio]
+        # (secondo giro, 17 dicembre: solo il primo avvio vero, col tempo intero)
+        partenza: [primo_avvio_inizio]
     steps:
       - uses: actions/download-artifact@v4
         with:
@@ -162,7 +163,7 @@ jobs:
           # il cane da guardia (diagnosi): ogni minuto lo stato di ogni thread del gioco (nome, State, wchan, CPU) in
           # diag_$p.txt; se per 15 minuti non arriva nessuna riga PROVA (il file della prova fermo), SIGINT al gioco:
           # gdb si ferma e stampa il backtrace completo di tutti i thread, poi la prova finisce
-          ( inizio=$(date +%s)
+          ( inizio=$(date +%s); cpu_prima=0; cpu_cambiata=$(date +%s)
             while sleep 60; do
               pid=$(pgrep -f 'gioco/JillyJubilee.x86_64 --rendering' | tail -1)
               [ -z "$pid" ] && continue
@@ -177,8 +178,13 @@ jobs:
               } >> diag_$p.txt
               ultimo=$(stat -c %Y "$prova" 2>/dev/null || echo $inizio)
               adesso=$(date +%s)
-              if [ $(( adesso - ultimo )) -ge 900 ] && [ $(( adesso - inizio )) -ge 900 ]; then
-                echo "CANE DA GUARDIA $(date +%T): nessuna riga PROVA da $(( (adesso - ultimo) / 60 )) min: SIGINT al gioco (pid $pid) per il backtrace" | tee -a diag_$p.txt
+              # (secondo giro: scatta solo se anche la CPU del processo è ferma da 15 minuti; una compilazione lenta di
+              # llvmpipe fa salire la CPU e non è un blocco)
+              cpu=$(awk '{print $14+$15}' /proc/$pid/stat 2>/dev/null || echo 0)
+              # (ferma: meno di 1 s di CPU in un minuto, cioè 100 tick; i thread inattivi ne consumano qualcuno)
+              if [ $(( cpu - cpu_prima )) -ge 100 ]; then cpu_prima=$cpu; cpu_cambiata=$adesso; fi
+              if [ $(( adesso - ultimo )) -ge 900 ] && [ $(( adesso - cpu_cambiata )) -ge 900 ] && [ $(( adesso - inizio )) -ge 900 ]; then
+                echo "CANE DA GUARDIA $(date +%T): nessuna riga PROVA da $(( (adesso - ultimo) / 60 )) min e CPU ferma da $(( (adesso - cpu_cambiata) / 60 )) min: SIGINT al gioco (pid $pid) per il backtrace" | tee -a diag_$p.txt
                 awk '/^=== THREAD/{b=""} {b=b $0 "\n"} END{printf "%s", b}' diag_$p.txt | head -80
                 kill -INT $pid
                 break
@@ -245,13 +251,13 @@ jobs:
 
       - name: Gli esiti della diagnosi (solo su questo branch, non bloccante per le altre partenze)
         run: |
-          for p in primo_avvio primo_avvio_inizio; do
+          for p in primo_avvio_inizio; do
             echo "== $p"
             cat esito_$p.txt 2>/dev/null || echo "nessun esito: il runner è morto prima di scriverlo (vedi le righe MEM)"
             grep 'CANE DA GUARDIA' diag_$p.txt 2>/dev/null || true
           done
           ok=1
-          for p in primo_avvio primo_avvio_inizio; do
+          for p in primo_avvio_inizio; do
             grep -q 'arrivato=1 di_nuovo=1 restato=1 normale=1' esito_$p.txt 2>/dev/null || ok=0
           done
           [ $ok = 1 ] && echo "RISULTATO: verde" || { echo "RISULTATO: rosso"; exit 1; }
