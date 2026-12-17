@@ -40,7 +40,9 @@ func _run() -> void:
 	Grafica.salva_su_disco = false
 	Grafica.applica_preset("alto")
 	ps = PARTI_SALA.new()
-	var radice: Node3D = await ps.carica(get_tree(), ["Tecnici"])
+	# (PARTI: le parti della sala da caricare; per la grata degli interni anche "Interni", se no dietro si vede il cielo)
+	var parti: Array = Array((OS.get_environment("PARTI") if OS.get_environment("PARTI") != "" else "Tecnici").split(","))
+	var radice: Node3D = await ps.carica(get_tree(), parti)
 	GameState.imposta_luci(GameState.Luci.BLACKOUT)
 	for i in 120:
 		await get_tree().physics_frame
@@ -51,8 +53,16 @@ func _run() -> void:
 		print("GS: AgnellinoScala non trovato")
 		get_tree().quit(1)
 		return
-	# (lucchetto_grata() è già nel mondo: _lucchetto() fa to_global del genitore)
+	# (lucchetto_grata() è già nel mondo: _lucchetto() fa to_global del genitore). GRATA=interni: la grata davanti alla
+	# scala degli interni, nello stesso modello del raccordo (ambienti2_raccordo.py: lucchetto in Blender
+	# (X_T0 + 0,06 - 0,08, (Y_T0 + Y_T1) / 2 + 0,22, Z_T + 1,0) = (43,42, 8,02, 8,25), nel genitore (x, z, -y))
+	var quale := OS.get_environment("GRATA") if OS.get_environment("GRATA") != "" else "c2"
 	var q := ag.lucchetto_grata()
+	if quale == "interni":
+		# (candidata finale, catena_lucchetto('grata', (XG, YS[8]), (XG, YS[9]), Z_T + 1,1, (-1, 0)): il corpo a
+		# x XG - 0,036 = 43,464, y fra YS[8] e YS[9] = 7,80, centro Z_T + 1,09 = 8,34; GRATA_VECCHIA: la scatola di prima)
+		q = (ag.get_parent() as Node3D).to_global(Vector3(43.42, 8.25, -8.02) if OS.get_environment("GRATA_VECCHIA") != "" else Vector3(43.464, 8.34, -7.80))
+	print("GS: grata %s, lucchetto in %s; il suono del lucchetto (AgnellinoScala._lucchetto) in %s, a %.3f m" % [quale, q.snappedf(0.001), ag.lucchetto_grata().snappedf(0.001), ag.lucchetto_grata().distance_to(q)])
 	print("GS: lucchetto in %s (nel genitore %s)" % [q.snappedf(0.001), ag.lucchetto])
 	cam = Camera3D.new()
 	cam.fov = 55.0
@@ -74,16 +84,16 @@ func _run() -> void:
 		print("GS: direzione %d (%s): %s" % [k, dir.snappedf(0.01), "libera" if libero else "muro a %.2f m (%s)" % [q.distance_to(h.position), h.collider.name]])
 		if libero:
 			raggiungibili.append(dir)
-			await _scatta("grata_vicino_%02d" % k, da, q, true)
+			await _scatta("%s_vicino_%02d" % [quale, k], da, q, true)
 	for v in [["sopra", Vector3(0.05, 1, 0.05)], ["sotto", Vector3(0.05, -1, 0.05)]]:
 		var dir2: Vector3 = (v[1] as Vector3).normalized()
-		await _scatta("grata_vicino_%s" % v[0], q + dir2 * 0.3, q, true)
+		await _scatta("%s_vicino_%s" % [quale, v[0]], q + dir2 * 0.3, q, true)
 	var k2 := 0
 	for dir in raggiungibili:
 		if k2 % 3 == 0:
 			var occhi := q + Vector3(dir.x, 0, dir.z).normalized() * 1.5
 			occhi.y = q.y - 1.0 + 1.6
-			await _scatta("grata_occhi_%02d" % k2, occhi, q, false)
+			await _scatta("%s_occhi_%02d" % [quale, k2], occhi, q, false)
 		k2 += 1
 	print("GS: lati raggiungibili %d su 12" % raggiungibili.size())
 	print("GS: finito")

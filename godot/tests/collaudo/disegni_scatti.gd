@@ -162,7 +162,18 @@ func _run() -> void:
 			var meta := (imp[0] as Node3D).global_position.lerp((imp[-1] as Node3D).global_position, 0.5)
 			var lungo := (imp[-1] as Node3D).global_position - (imp[0] as Node3D).global_position
 			var fianco := lungo.cross(Vector3.UP).normalized()
-			await _scatta("%s_6_impronte_occhi" % quale, meta + fianco * 1.4 + Vector3.UP * 1.6, meta)
+			# (dal lato con più spazio, dentro la stanza: il primo giro, 1,4 m di lato a caso, finiva fuori dal corridoio del
+			# fiume e vedeva il cielo dell'ambiente da dietro i muri)
+			var sp := d.get_world_3d().direct_space_state
+			var occ := meta + Vector3.UP * 1.6
+			var libero := {}
+			for sgn in [1.0, -1.0]:
+				var h := sp.intersect_ray(PhysicsRayQueryParameters3D.create(occ, occ + fianco * sgn * 3.0, Layers.WORLD))
+				libero[sgn] = 3.0 if h.is_empty() else occ.distance_to(h.position)
+			var lato: float = 1.0 if float(libero[1.0]) >= float(libero[-1.0]) else -1.0
+			var dist := minf(1.4, float(libero[lato]) * 0.8)
+			print("DS: impronte, occhi dal lato %+.0f a %.2f m (spazio libero %.2f / %.2f m)" % [lato, dist, libero[1.0], libero[-1.0]])
+			await _scatta("%s_6_impronte_occhi" % quale, occ + fianco * lato * dist, meta)
 			await _scatta("%s_6_impronte_vicine" % quale, (imp[0] as Node3D).global_position + fianco * 0.4 + Vector3.UP * 0.35, (imp[0] as Node3D).global_position, true)
 	print("DS: finito")
 	get_tree().quit()

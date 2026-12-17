@@ -5,7 +5,10 @@ extends Node
 ## comincia a svuotare il viola (EnigmaPozze._comincia, come l'aspirazione). Per 3 s di gioco, ogni 6 fotogrammi: dove sta la
 ## luce, quanto è accesa, sotto che pozza (colore, piena, si svuota); scatto dagli occhi quando è accesa sotto una pozza
 ## che si svuota o vuota, e uno ogni 30 fotogrammi.
-## Uso: xvfb-run ... --rendering-driver vulkan --resolution 960x540 --fixed-fps 60 --script res://tests/run.gd -- res://tests/collaudo/luce_svuota.gd <cartella>
+## Criterio del coordinatore (candidata finale): dal comando l'energia non cresce mai, a zero entro 1,0 s di gioco, nessuna
+## riaccensione prima del tratto nuovo, il tratto nuovo da una pozza piena e mai sotto pozze tolte, che si svuotano o non
+## piene. Modo "gira" (la luce che passa sotto il viola) o "ferma" (la luce ferma sotto una pozza viola fra due tratti).
+## Uso: xvfb-run ... --rendering-driver vulkan --resolution 960x540 --fixed-fps 60 --script res://tests/run.gd -- res://tests/collaudo/luce_svuota.gd <cartella> [gira|ferma]
 
 var cart := ""
 var e: EnigmaPozze
@@ -83,43 +86,90 @@ func _run() -> void:
 		if "turchese" in e.tolti:
 			break
 	print("LS: tolto il turchese %s; LeiPozze %s" % ["turchese" in e.tolti, lei.nome_fase()])
+	var modo := OS.get_cmdline_user_args()[2] if OS.get_cmdline_user_args().size() > 2 else "gira"
+	print("LS: modo %s" % modo)
 	RenderingServer.render_loop_enabled = false
 	var partito := false
-	for i in 60 * 120:
+	var ferma_n := 0
+	var ultima := Vector3.INF
+	for i in 60 * 180:
 		await get_tree().physics_frame
 		var l := AcquaDiLei._luce
 		if l == null or not l.is_visible_in_tree() or l.light_energy < 0.3:
+			ferma_n = 0
+			ultima = Vector3.INF
 			continue
 		var pz := _pozza(l.global_position)
-		if pz[1] == "viola" and lei.acqua.fase == AcquaDiLei.Fase.LONTANA:
+		var mosso := l.global_position.distance_to(ultima) if ultima != Vector3.INF else 1.0
+		ultima = l.global_position
+		ferma_n = ferma_n + 1 if mosso < 0.002 else 0
+		if pz[1] == "viola" and lei.acqua.fase == AcquaDiLei.Fase.LONTANA and (modo == "gira" and mosso > 0.002 or modo == "ferma" and ferma_n >= 10):
 			partito = true
 			break
 	if not partito:
-		print("LS: la luce non passa sotto il viola")
+		print("LS: la luce non passa (o non si ferma) sotto il viola in 180 s")
 		get_tree().quit()
 		return
 	RenderingServer.render_loop_enabled = true
 	_f0 = Engine.get_physics_frames()
 	var l0 := AcquaDiLei._luce
-	print("LS: la luce è sotto %s (viola), energia %.2f: comincia a svuotarsi il viola" % [_pozza(l0.global_position)[0].name, l0.light_energy])
-	await _scatta("0_luce_sotto_il_viola_prima")
+	print("LS: la luce è sotto %s (viola, %s), energia %.2f: comincia a svuotarsi il viola" % [_pozza(l0.global_position)[0].name, "ferma" if modo == "ferma" else "in giro", l0.light_energy])
+	await _scatta("%s_0_luce_sotto_il_viola_prima" % modo)
 	e.call(&"_comincia", "viola")
 	var n := 0
-	var male := 0
-	while _tg() < 3.0:
+	var prima := l0.light_energy
+	var salite := 0
+	var t_zero := -1.0
+	var riaccese_presto := 0
+	var t_nuovo := -1.0
+	var nuovo_da := ""
+	var male_dopo := 0
+	var guizzo_max := 0.0
+	while _tg() < 4.0:
 		await get_tree().physics_frame
 		n += 1
 		var l := AcquaDiLei._luce
 		var acc := l != null and l.is_visible_in_tree() and l.light_energy > 0.01
+		var en := l.light_energy if acc else 0.0
 		var pz := _pozza(l.global_position)
-		var brutta: bool = acc and (pz[2] == "si svuota" or pz[2] == "vuota" or pz[2] == "non piena")
-		if brutta:
-			male += 1
-		if n % 6 == 0 or brutta:
-			print("LS: +%.2f s luce %s, energia %.2f, sotto %s %s %s, motore %s, LeiPozze %s" % [_tg(), "accesa" if acc else "spenta", l.light_energy,
-					pz[0].name if pz[0] else "-", pz[1], pz[2], AcquaDiLei.Fase.keys()[lei.acqua.fase], lei.nome_fase()])
-		if brutta or n % 30 == 0:
-			await _scatta("%s_%03d_%s" % ["accesa_sotto_viola" if brutta else "dopo", n, pz[0].name if pz[0] else "grigliato"])
-	print("LS: fotogrammi con la luce accesa sotto una pozza che si svuota o vuota: %d su %d" % [male, n])
+		var nota := ""
+		if t_zero < 0:
+			# dal comando allo zero: mai in salita
+			if en > prima + 0.001:
+				salite += 1
+				guizzo_max = maxf(guizzo_max, en - prima)
+				nota = " SALITA"
+			if en <= 0.01:
+				t_zero = _tg()
+				nota += " ZERO"
+		elif t_nuovo < 0 and acc:
+			# riaccesa: il tratto nuovo. Da una pozza piena, e lontano dall'inizio
+			t_nuovo = _tg()
+			nuovo_da = "%s %s %s" % [pz[0].name if pz[0] else "-", pz[1], pz[2]]
+			nota = " TRATTO NUOVO"
+			if pz[2] != "piena":
+				riaccese_presto += 1
+				nota += " DA UNA POZZA NON PIENA"
+		elif t_nuovo >= 0 and acc and pz[2] != "piena" and pz[2] != "sotto il grigliato":
+			male_dopo += 1
+			nota = " SOTTO UNA POZZA NON PIENA"
+		prima = en
+		if n % 6 == 0 or nota != "":
+			print("LS: +%.2f s luce %s, energia %.3f, sotto %s %s %s, motore %s, LeiPozze %s%s" % [_tg(), "accesa" if acc else "spenta", en,
+					pz[0].name if pz[0] else "-", pz[1], pz[2], AcquaDiLei.Fase.keys()[lei.acqua.fase], lei.nome_fase(), nota])
+		if nota != "" or n % 15 == 0:
+			await _scatta("%s_%03d_%s%s" % [modo, n, pz[0].name if pz[0] else "grigliato", nota.replace(" ", "_").to_lower()])
+	var esito := []
+	if salite > 0:
+		esito.append("energia in salita in %d fotogrammi (guizzo massimo %.3f)" % [salite, guizzo_max])
+	if t_zero < 0 or t_zero > 1.0:
+		esito.append("a zero a %s (oltre 1,0 s)" % ("%.2f s" % t_zero if t_zero >= 0 else "mai"))
+	if riaccese_presto > 0:
+		esito.append("il tratto nuovo parte da una pozza non piena (%s)" % nuovo_da)
+	if male_dopo > 0:
+		esito.append("%d fotogrammi del tratto nuovo sotto pozze non piene" % male_dopo)
+	print("LS: %s: energia mai in salita %s, a zero a %s, tratto nuovo a %s da %s, fotogrammi del tratto nuovo sotto pozze non piene %d" % [modo,
+			salite == 0, "%.2f s" % t_zero if t_zero >= 0 else "mai", "%.2f s" % t_nuovo if t_nuovo >= 0 else "mai", nuovo_da, male_dopo])
+	print("LS: %s" % ("DIFETTO " + "; ".join(PackedStringArray(esito)) if not esito.is_empty() else "nessun difetto"))
 	print("LS: finito")
 	get_tree().quit()
