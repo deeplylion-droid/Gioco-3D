@@ -109,14 +109,15 @@ jobs:
           FINE
           sed -i 's/^          //' "$P"/*.godot "$P"/*.tscn "$P"/*.gd "$P"/*.cfg
           cat "$P/figlio.gd"
-      - name: Esporta in release e in debug e fa girare tutti e due
+      - name: Esporta in release e lo fa girare, poi lo stesso progetto nell'editor (debug)
         run: |
           P="$RUNNER_TEMP/prova"
           godot --headless --path "$P" --import || true
-          mkdir -p "$RUNNER_TEMP/rel" "$RUNNER_TEMP/dbg"
+          mkdir -p "$RUNNER_TEMP/rel"
+          # (i template della CI sono solo quelli release, tools/godot_export_templates.py: il debug è l'editor stesso,
+          # che ha gli stessi controlli di un'esportazione debug)
           godot --headless --path "$P" --export-release "Linux" "$RUNNER_TEMP/rel/prova.x86_64"
-          godot --headless --path "$P" --export-debug "Linux" "$RUNNER_TEMP/dbg/prova.x86_64"
-          echo "===== RELEASE ====="
+          echo "===== RELEASE (esportato) ====="
           timeout 60 "$RUNNER_TEMP/rel/prova.x86_64" --headless 2>&1 || echo "uscita $?"
-          echo "===== DEBUG ====="
-          timeout 60 "$RUNNER_TEMP/dbg/prova.x86_64" --headless 2>&1 || echo "uscita $?"
+          echo "===== DEBUG (editor) ====="
+          timeout 60 godot --headless --path "$P" 2>&1 || echo "uscita $?"
