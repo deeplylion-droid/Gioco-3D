@@ -45,7 +45,7 @@ func _ready() -> void:
 	if player.water_pack:
 		var pack := player.water_pack
 		pack.tank_changed.connect(_on_tank_changed)
-		pack.tank_empty.connect(func() -> void: show_message("Serbatoio vuoto: aspira con il tasto destro"))
+		pack.tank_empty.connect(func() -> void: show_message(Lingua.t("Serbatoio vuoto: aspira con %s") % _tasto_in_frase(&"suck")))
 		pack.tank_full.connect(func() -> void: show_message("Serbatoio pieno"))
 		_on_tank_changed(pack.tank_amount, pack.tank_capacity)
 	GameState.collectible_collected.connect(_on_collectible)
@@ -111,11 +111,17 @@ func _aggiorna_comando() -> void:
 	_puntino.visible = nome == ""
 	if tex:
 		_gesto.texture = tex
-		var joy := TastiProvvisorio.usa_joypad()
+		var joy := Tasti.usa_joypad()
 		_tasto.texture = DisegniComandi.texture("tasto_tondo" if joy else "tasto")
-		var lettera := TastiProvvisorio.etichetta(&"interact")
+		var lettera := Tasti.etichetta(&"interact")
 		_tasto_lettera.text = lettera
 		_tasto_lettera.add_theme_font_size_override("font_size", 22 if lettera.length() <= 2 else 13)
+
+
+## Il tasto di [param azione] da mettere in una frase: «il tasto destro» con il mouse, «LT» col joypad.
+static func _tasto_in_frase(azione: StringName) -> String:
+	var k := Tasti.in_frase(azione)
+	return Lingua.t("il %s") % k if not Tasti.usa_joypad() and Tasti.primo(azione).length() > 3 else k
 
 
 ## La lettera nel tasto disegnato (per i test).

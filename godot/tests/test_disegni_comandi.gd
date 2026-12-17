@@ -90,25 +90,26 @@ func _run() -> void:
 	var cosa := Interactable.new()
 	cosa.prompt = "Raccogli"
 	add_child(cosa)
-	TastiProvvisorio.forza = 0
+	Tasti.nota(_tasto_tastiera())
 	hud.call(&"_on_target_changed", cosa)
 	check(anello.visible and not puntino.visible, "sopra una cosa usabile: anello")
 	check(hud.disegno_mostrato == "prendere", "disegno prendere", hud.disegno_mostrato)
 	var tastiera := hud.tasto_mostrato()
-	check(tastiera == TastiProvvisorio.etichetta(&"interact") and tastiera != "", "tasto della tastiera: %s" % tastiera)
+	check(tastiera == Tasti.etichetta(&"interact") and tastiera != "", "tasto della tastiera: %s" % tastiera)
 	var tasto: TextureRect = hud.get(&"_tasto")
 	check(tasto.texture == DisegniComandi.texture("tasto"), "tasto quadrato con la tastiera")
-	# (se la mappa dei comandi non ha ancora il tasto del joypad per «usa», lo si mette qui per la prova)
-	if not InputMap.action_get_events(&"interact").any(func(e: InputEvent) -> bool: return e is InputEventJoypadButton):
-		var a := InputEventJoypadButton.new()
-		a.button_index = JOY_BUTTON_A
-		InputMap.action_add_event(&"interact", a)
-	TastiProvvisorio.forza = 1
+	check(InputMap.action_get_events(&"interact").any(func(e: InputEvent) -> bool: return e is InputEventJoypadButton),
+			"«usa» ha il suo tasto del joypad")
+	Tasti.nota(_joy())
 	await get_tree().process_frame
 	var joy := hud.tasto_mostrato()
-	check(joy != tastiera and joy != "interact" and joy == TastiProvvisorio.etichetta(&"interact"), "col joypad il tasto cambia: %s" % joy)
+	check(joy != tastiera and joy != "interact" and joy == Tasti.etichetta(&"interact"), "col joypad il tasto cambia: %s" % joy)
 	check(tasto.texture == DisegniComandi.texture("tasto_tondo"), "tasto tondo col joypad")
-	TastiProvvisorio.forza = -1
+	var frase_joy := Hud._tasto_in_frase(&"suck")
+	Tasti.nota(_tasto_tastiera())
+	var frase_tast := Hud._tasto_in_frase(&"suck")
+	check(frase_tast == "il tasto destro" and frase_joy == "LT", "«aspira con …»: %s / %s" % [frase_tast, frase_joy])
+	Tasti.nota(_tasto_tastiera())
 	var vuota := Interactable.new()
 	vuota.prompt = ""
 	add_child(vuota)
@@ -137,3 +138,17 @@ func _cerca_testi(dir: String, out: Dictionary) -> void:
 				out[t] = p.get_file()
 	for d in DirAccess.get_directories_at(dir):
 		_cerca_testi(dir.path_join(d), out)
+
+
+func _tasto_tastiera() -> InputEvent:
+	var k := InputEventKey.new()
+	k.keycode = KEY_E
+	k.pressed = true
+	return k
+
+
+func _joy() -> InputEvent:
+	var b := InputEventJoypadButton.new()
+	b.button_index = JOY_BUTTON_X
+	b.pressed = true
+	return b
