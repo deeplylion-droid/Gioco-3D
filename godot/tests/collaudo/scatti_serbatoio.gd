@@ -6,13 +6,16 @@ extends Node
 ## dell'inseguimento (SalaSottomarino, sulla banchina). Non schiariti. Per ogni scatto anche il ritaglio 2x della lancia.
 ## Uso (sotto il render.lock, con almeno 13,5 GB liberi):
 ##   xvfb-run -a -s "-screen 0 1280x720x24" godot --path godot --rendering-driver vulkan --resolution 1280x720 \
-##     --fixed-fps 60 --script res://tests/run.gd -- res://tests/collaudo/scatti_serbatoio.gd <cartella> fiume|tunnel
+##     --fixed-fps 60 --script res://tests/run.gd -- res://tests/collaudo/scatti_serbatoio.gd <cartella> fiume|tunnel [ravvicinati]
 
 const PLAYER := "res://scenes/player/player.tscn"
 const LIVELLI := [["pieno", 1.0], ["meta", 0.5], ["quarto", 0.25], ["vuoto", 0.0]]
 const COLORI := [["chiara", {}], ["rosa", {"rosa": 1.0}]]
 
 var cartella := ""
+## Quarto argomento «ravvicinati»: solo il fiume chiaro, acqua chiara, a un quarto e a vuoto da fermo, più il vuoto
+## con la fascia nascosta (per capire cosa c'è accanto alla fascia).
+var solo_ravvicinati := false
 var p: Player
 
 
@@ -30,6 +33,7 @@ func _run() -> void:
 	Grafica.applica_preset("alto")
 	Grafica.imposta("fov", 75.0)
 	var dove := a[2] if a.size() > 2 else "fiume"
+	solo_ravvicinati = a.size() > 3 and a[3] == "ravvicinati"
 	if dove == "tunnel":
 		await _tunnel()
 	else:
@@ -56,6 +60,20 @@ func _scatta(nome: String) -> void:
 ## In un posto: per ogni colore e livello, fermo; a metà e a un quarto anche mentre spruzza.
 func _giro(posto: String, guarda: Vector3) -> void:
 	var pack := p.water_pack
+	if solo_ravvicinati:
+		pack.set_water_mix({})
+		for l in [["quarto", 0.25], ["vuoto", 0.0]]:
+			pack.set_tank_amount(0.0)
+			pack.set_tank_amount(pack.tank_capacity * float(l[1]))
+			p.look_at_point(guarda)
+			await _scatta("%s_chiara_%s_fermo" % [posto, l[0]])
+		for g in p.find_children("*", "ReservoirGauge", true, false):
+			var tm: Material = g.get(&"_tacca_mat")
+			for mi in g.get_children():
+				if mi is MeshInstance3D and (mi as MeshInstance3D).material_override == tm:
+					mi.visible = false
+		await _scatta("%s_chiara_vuoto_senza_fascia" % posto)
+		return
 	for c in COLORI:
 		for l in LIVELLI:
 			pack.set_tank_amount(0.0)
@@ -114,6 +132,8 @@ func _fiume() -> void:
 			break
 	fiume.set_physics_process(false)
 	await _giro("chiaro", fiume.avanti(6.0) + Vector3.UP * 0.6)
+	if solo_ravvicinati:
+		return
 	fiume.set_physics_process(true)
 	var prima := fiume.tratto
 	RenderingServer.render_loop_enabled = false

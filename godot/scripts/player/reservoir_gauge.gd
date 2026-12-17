@@ -58,7 +58,11 @@ func _ready() -> void:
 		_tacca_mat.emission = colore_tacca
 		_tacca_mat.emission_energy_multiplier = 0.4
 		_tacca_mat.roughness = 0.5
+		# (un anello attorno al vetro, non un disco: senza tappi, e dal vetro si vede la faccia interna di dietro)
+		_tacca_mat.cull_mode = BaseMaterial3D.CULL_DISABLED
 		var tacca := _add_cylinder(radius * 1.12, length * 0.06, rot, _tacca_mat)
+		(tacca.mesh as CylinderMesh).cap_top = false
+		(tacca.mesh as CylinderMesh).cap_bottom = false
 		tacca.position = Vector3(0, -length * 0.47 + length * 0.94 * tacca_quasi_vuoto, 0)
 	if attacco != Vector3.ZERO and not horizontal:
 		# Piastrina dal fianco del tubicino (dentro di 2 mm) fino alla lancia (dentro di 2 mm).
