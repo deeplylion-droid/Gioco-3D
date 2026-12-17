@@ -6,7 +6,8 @@ extends Node
 ##   (AcquaDiLei.presa), lei della fossa (LeiSbuca.presa), lei del tunnel (SalaSottomarino.lei_morde e giocatore_preso),
 ##   e ogni altra morte (GameState.player_died); cadendo, più leggero. Due colpi a meno di [constant COLPI_VICINI] s
 ##   l'uno dall'altro (la presa e poi la morte) ne fanno uno solo.
-## - Quando lei è vicina (i nodi del gruppo lei_in_scena, AcquaDiLei.LEI_IN_SCENA): impulsi, mai una vibrazione continua.
+## - Quando lei è vicina (AcquaDiLei.distanza_lei: lei fuori dall'acqua, nella fossa, nel tunnel e nell'inseguimento, non
+##   quella dietro il vetro degli oblò): impulsi, mai una vibrazione continua.
 ##   La curva: entro [member vicina_da] m, un impulso di [member impulso] s ogni tanto; l'intervallo va da
 ##   [member intervallo_lontano] s al bordo a [member intervallo_vicino] s a [member vicina_a] m e meno, e la forza dal
 ##   motore leggero da [member forza_lontana] a [member forza_vicina] (il motore forte solo sotto [member vicina_a] m,
@@ -143,11 +144,7 @@ func _process(delta: float) -> void:
 	vibra(lerpf(forza_lontana, forza_vicina, kk), 0.5 * forza_vicina if d <= vicina_a else 0.0, impulso, "vicina")
 
 
-## La distanza da [param da] della lei più vicina in scena (INF se nessuna).
+## La distanza da [param da] della lei più vicina che si vede (INF se nessuna): AcquaDiLei.distanza_lei di mascotte, che
+## conta anche lei che esce dall'acqua (specchi, pozze, sala al buio) e non quella dietro il vetro degli oblò.
 func distanza_di_lei(da: Vector3) -> float:
-	var minima := INF
-	for n in get_tree().get_nodes_in_group(&"lei_in_scena"):
-		var l := n as Node3D
-		if l and l.is_visible_in_tree():
-			minima = minf(minima, l.global_position.distance_to(da))
-	return minima
+	return AcquaDiLei.distanza_lei(da)

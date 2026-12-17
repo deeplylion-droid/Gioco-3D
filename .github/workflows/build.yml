@@ -136,6 +136,11 @@ jobs:
         if: steps.progetto.outputs.presente == 'si'
         run: godot --headless --path godot --fixed-fps 60 --script res://tests/run.gd -- res://tests/test_joypad.gd
 
+      - name: Giro col solo joypad nel gioco vero (titolo, spot, caricamento, sala, pausa e album, una morte, visore delle Polaroid, riepilogo del capitolo; nessun tasto della tastiera né del mouse)
+        if: steps.progetto.outputs.presente == 'si'
+        timeout-minutes: 30
+        run: godot --headless --path godot --fixed-fps 60 --script res://tests/run.gd -- res://tests/test_joypad_giro.gd
+
       - name: Test della schermata di caricamento con Jilly (il video in ciclo dietro i testi, per tutte le entrate; la memoria non cresce)
         if: steps.progetto.outputs.presente == 'si'
         run: godot --headless --path godot --fixed-fps 60 --script res://tests/run.gd -- res://tests/test_caricamento_jilly.gd

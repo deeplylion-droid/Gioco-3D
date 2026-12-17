@@ -1860,7 +1860,9 @@ func _prepara_triangoli_luci() -> void:
 		compiti.append(WorkerThreadPool.add_task(l.esegui, false, "triangoli torre") if not l.vuoto() else -1)
 	for c in compiti:
 		while c >= 0 and not WorkerThreadPool.is_task_completed(c):
-			await get_tree().process_frame
+			# (dall'albero del gioco, non dal nodo: se la torre esce dalla scena mentre aspetta, i compiti si aspettano
+			# lo stesso fino in fondo; get_tree() qui era null e l'attesa si interrompeva con un errore)
+			await (Engine.get_main_loop() as SceneTree).process_frame
 			fotogrammi += 1
 		if c >= 0:
 			WorkerThreadPool.wait_for_task_completion(c)

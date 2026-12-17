@@ -372,6 +372,18 @@ func _run() -> void:
 	var t_presa := await _aspetta_fase(c, AcquaDiLei.Fase.PRESA, 6.0)
 	check(t_presa >= 0.0 and GameState.is_dying and GameState.last_death_cause == &"medusa",
 			"vicina ti prende: la scena di morte della medusa")
+	# la distanza dalla lei che si vede (per la vibrazione del joypad, build 0.6.0)
+	var dl := AcquaDiLei.distanza_lei(GameState.player.global_position)
+	check(dl < 4.0, "distanza_lei: lei fuori dall'acqua, vicina (%.1f m)" % dl)
+	var tutte: Array = get_tree().get_nodes_in_group(MedusaAffacciata.GRUPPO_LEI) + get_tree().get_nodes_in_group(AcquaDiLei.LEI_IN_SCENA)
+	var nascoste: Array = []
+	for n in tutte:
+		if n is Node3D and (n as Node3D).visible:
+			(n as Node3D).visible = false
+			nascoste.append(n)
+	check(is_inf(AcquaDiLei.distanza_lei(GameState.player.global_position)), "distanza_lei: nessuna lei che si vede, INF")
+	for n in nascoste:
+		(n as Node3D).visible = true
 	_fine()
 
 

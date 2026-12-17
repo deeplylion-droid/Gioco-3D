@@ -356,6 +356,14 @@ func _run() -> void:
 		acceso += float(x[2])
 	check(not vicina.is_empty() and acceso / 6.0 < 0.35 and vicina.all(func(x): return float(x[2]) <= 0.1),
 			"a impulsi, mai continua: anche a 2 m vibra il %.0f%% del tempo, impulsi di %.2f s" % [acceso / 6.0 * 100.0, float(vicina[0][2]) if not vicina.is_empty() else 0.0])
+	# lei che esce dall'acqua (specchi, pozze, sala al buio) non è nel gruppo lei_in_scena: la conta
+	# AcquaDiLei.distanza_lei (di mascotte)
+	lei.remove_from_group(&"lei_in_scena")
+	lei.add_to_group(MedusaAffacciata.GRUPPO_LEI)
+	var dall_acqua: Array = await impulsi.call(2.0, 3.0)
+	lei.remove_from_group(MedusaAffacciata.GRUPPO_LEI)
+	lei.add_to_group(&"lei_in_scena")
+	check(dall_acqua.size() >= 4, "anche lei che esce dall'acqua a 2 m fa vibrare (%d impulsi in 3 s)" % dall_acqua.size())
 	var g := get_node_or_null(^"/root/Grafica")
 	var spenta: Array = []
 	if g and g.has_method(&"imposta"):

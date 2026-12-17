@@ -175,7 +175,8 @@ func _run() -> void:
 		check(_visore() == null and is_instance_valid(album) and album.is_inside_tree() and get_tree().paused,
 			"B la chiude: si resta nell'album, in pausa")
 		check(_focus() == cornici[0], "sulla stessa cornice")
-	# coi bottoni veri del joypad (#128): A apre, Start non chiude, A chiude; poi B chiude
+	# coi bottoni veri del joypad (#128): A apre, A chiude; poi B chiude. Dalla 0.6.0 (joypad in tutto il gioco) Start è
+	# il tasto della pausa anche sul joypad: chiude la foto come Esc, e si resta nell'album, in pausa
 	await _joy(JOY_BUTTON_A)
 	await _frames(3)
 	check(_visore() != null, "il bottone A del joypad riapre la foto")
@@ -185,7 +186,11 @@ func _run() -> void:
 	await _frames(30)
 	await _joy(JOY_BUTTON_START)
 	await _frames(3)
-	check(_visore() != null, "Start del joypad non chiude la foto (la pausa non ha il joypad)")
+	check(_visore() == null and is_instance_valid(album) and get_tree().paused,
+			"Start del joypad (la pausa) chiude la foto come Esc: si resta nell'album, in pausa")
+	await _joy(JOY_BUTTON_A)
+	await _frames(33)
+	check(_visore() != null, "A la riapre")
 	await _joy(JOY_BUTTON_A)
 	await _frames(3)
 	check(_visore() == null and is_instance_valid(album) and get_tree().paused, "il bottone A del joypad chiude la foto: si resta nell'album")
