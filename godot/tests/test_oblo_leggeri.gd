@@ -228,8 +228,12 @@ func _nuova_risalita() -> Node3D:
 	while n < PREPARAZIONE_MAX and not _risalita_pronta(ris):
 		await get_tree().process_frame
 		n += 1
-	await _frames(5)
 	check(_risalita_pronta(ris), "risalita: le stanze ci sono e lei a ogni oblò è preparata, in %d fotogrammi (al più %d)" % [n, PREPARAZIONE_MAX])
+	# e quello che la risalita riscalda dopo l'arrivo delle stanze (lo squalo del fiume, lei nelle pozze: viste fuori
+	# schermo che si creano e si liberano): finché il numero dei nodi non sta fermo
+	var t0 := Engine.get_process_frames()
+	await _fermi()
+	print("  (dopo gli oblò pronti, %d fotogrammi perché i nodi stiano fermi)" % (Engine.get_process_frames() - t0))
 	return ris
 
 
