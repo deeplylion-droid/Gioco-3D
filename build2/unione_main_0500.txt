@@ -1,22 +1,22 @@
-Unione della 0.5.0 «la storia» in main (candidata finale b69b925a)
+Unione della 0.5.0 «la storia» in main (quarta candidata 2071c189)
 
 Dentro, rispetto alla 0.4.0:
 - la storia: lo squalo torna a inseguire nel fiume con la pinna e la scia, il bambino col cubo aiuta agli acquari,
   i disegni del bambino lungo il capitolo, il fischio nella sala al buio, il finale;
-- il blocco al primo avvio col profilo nuovo: l'attesa del tunnel con force_sync, il caricamento della risalita,
-  e i compiti del tunnel ad alta priorità (non tengono più il posto a bassa priorità che serve al renderer);
+- i blocchi tra thread: l'attesa del tunnel con force_sync, il caricamento della risalita, e i 6 lavori del tunnel
+  nel thread messi in un compito solo, in fila (prima, tutti insieme, potevano tenere tutti i thread del pool
+  mentre il renderer aspettava una compilazione di pipeline: provato col pool a 2 thread e sul runner);
 - la luce di lei nelle pozze cala subito e non si riaccende sotto una pozza che si svuota; la posa di
   riscaldamento di lei non conta più come «altrove» per gli altri specchi;
 - le due grate hanno la catena chiusa attorno alle sbarre e il lucchetto agganciato;
-- il controllo automatico delle attese bloccanti e i test nuovi (posto a bassa priorità, pozze, oblò).
+- il controllo automatico delle attese bloccanti e i test nuovi (posto a bassa priorità, posto col renderer vero
+  anche col pool a 2 thread, pozze, oblò).
 
-Controlli sulla candidata b69b925aa4414e79be071058162662c0135314f0 (lavoro/candidata-0500-finale):
-- Build del gioco, run 50153466975: DA COMPLETARE
-- Prova su Vulkan, run 50153466765: verde. Le cinque partenze (fiume, inseguimento, torre, tunnel e primo_avvio
-  dal titolo col profilo nuovo e la qualità automatica) arrivano, muoiono, riarrivano e restano 300 fotogrammi;
-  i tre debug (torre, inseguimento, tunnel) con 0 oggetti liberati e 0 ERROR: BUG; test_strati_luci ok.
-- Collaudo: «COLLAUDO SUPERATO» sulla b69b925a (lavoro/collaudo-0500 2b49a5f1,
-  docs/collaudo/0500/candidata_finale_b69b925a.txt); zone non cambiate collaudate su d7bad508.
+Controlli sulla candidata 2071c189cae8684e9984e2840c11a2edbf883937 (lavoro/candidata-0500-quarta):
+- Build del gioco, run 50186754900: DA COMPLETARE
+- Prova su Vulkan, run 50186754939: DA COMPLETARE
+- Collaudo: DA COMPLETARE (sul tunnel, su 2071c189; il resto vale da b69b925a, «COLLAUDO SUPERATO»,
+  lavoro/collaudo-0500, docs/collaudo/0500/candidata_finale_b69b925a.txt, e da d7bad508).
 
 Note della Release in docs/release/v0.5.0.md.
 
