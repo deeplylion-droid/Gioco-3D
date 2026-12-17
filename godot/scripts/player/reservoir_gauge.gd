@@ -11,16 +11,21 @@ extends Node3D
 @export var horizontal := true
 @export var water_color := Color(0.32, 0.72, 0.95, 0.88)
 @export var plastic_color := Color(0.75, 0.95, 1.0, 0.22)
-## Il segno del quasi vuoto: un anello rosso sul tubicino a questa frazione dell'altezza (0: niente); sotto, l'acqua
-## pulsa piano (build 0.6.0, voce 16 A: l'acqua rimasta si legge sulla lancia). Solo col tubicino verticale.
+## Il segno del quasi vuoto: una fascia chiara sul tubicino a questa frazione dell'altezza (0: niente); sotto, l'acqua
+## pulsa piano; a serbatoio vuoto la fascia lampeggia lenta (build 0.6.0, voce 16 A: l'acqua rimasta si legge sulla
+## lancia; la fascia è chiara perché sulla lancia rossa una rossa non si staccava al buio). Solo col tubicino verticale.
 @export var tacca_quasi_vuoto := 0.0
-@export var colore_tacca := Color(0.92, 0.12, 0.08)
+@export var colore_tacca := Color(0.93, 0.9, 0.8)
+## La staffa che tiene il tubicino attaccato alla lancia: il punto della lancia (coordinate di questo nodo) a cui
+## arriva una piastrina dal fianco del tubicino. Zero: niente staffa.
+@export var attacco := Vector3.ZERO
 
 var fill := 1.0
 
 var _water_mat: ShaderMaterial
 var _pack: WaterPack
 var _shown := 1.0
+var _tacca_mat: StandardMaterial3D
 
 
 func _ready() -> void:
@@ -36,6 +41,8 @@ func _ready() -> void:
 	_water_mat = ShaderMaterial.new()
 	_water_mat.shader = load("res://shaders/liquid_fill.gdshader")
 	_water_mat.set_shader_parameter(&"color", water_color)
+	if tacca_quasi_vuoto > 0.0:
+		_water_mat.set_shader_parameter(&"opacita_min", 0.97)
 	_add_cylinder(radius * 0.82, length * 0.94, rot, _water_mat)
 	# Tappi colorati alle estremità, come sui giocattoli.
 	var cap_mat := StandardMaterial3D.new()
@@ -45,14 +52,29 @@ func _ready() -> void:
 		var cap := _add_cylinder(radius * 1.18, 0.012, rot, cap_mat)
 		cap.position = (Vector3(0, 0, side) if horizontal else Vector3(0, side, 0)) * length * 0.5
 	if tacca_quasi_vuoto > 0.0 and not horizontal:
-		var tacca_mat := StandardMaterial3D.new()
-		tacca_mat.albedo_color = colore_tacca
-		tacca_mat.emission_enabled = true
-		tacca_mat.emission = colore_tacca
-		tacca_mat.emission_energy_multiplier = 0.4
-		tacca_mat.roughness = 0.5
-		var tacca := _add_cylinder(radius * 1.12, 0.005, rot, tacca_mat)
+		_tacca_mat = StandardMaterial3D.new()
+		_tacca_mat.albedo_color = colore_tacca
+		_tacca_mat.emission_enabled = true
+		_tacca_mat.emission = colore_tacca
+		_tacca_mat.emission_energy_multiplier = 0.4
+		_tacca_mat.roughness = 0.5
+		var tacca := _add_cylinder(radius * 1.12, length * 0.06, rot, _tacca_mat)
 		tacca.position = Vector3(0, -length * 0.47 + length * 0.94 * tacca_quasi_vuoto, 0)
+	if attacco != Vector3.ZERO and not horizontal:
+		# Piastrina dal fianco del tubicino (dentro di 2 mm) fino alla lancia (dentro di 2 mm).
+		var oriz := Vector3(attacco.x, 0, attacco.z)
+		var lungo := oriz.length() - radius + 0.004
+		var staffa := MeshInstance3D.new()
+		var b := BoxMesh.new()
+		b.size = Vector3(lungo, radius * 0.9, radius * 0.7)
+		staffa.mesh = b
+		staffa.material_override = cap_mat
+		staffa.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		Strati.metti(staffa, 2)
+		add_child(staffa)
+		var dir := oriz.normalized()
+		staffa.basis = Basis(Vector3.UP, atan2(-dir.z, dir.x))
+		staffa.position = dir * (radius - 0.002 + lungo * 0.5) + Vector3(0, attacco.y, 0)
 	_find_pack.call_deferred()
 
 
@@ -110,3 +132,6 @@ func _process(delta: float) -> void:
 		var basso := _shown < tacca_quasi_vuoto and _shown > 0.002
 		var e := 0.35 + (0.35 * (0.5 + 0.5 * sin(Time.get_ticks_msec() * 0.006)) if basso else 0.0)
 		_water_mat.set_shader_parameter(&"emission_energy", e)
+		if _tacca_mat:
+			var vuoto := _shown <= 0.002
+			_tacca_mat.emission_energy_multiplier = (0.3 + 1.4 * (0.5 + 0.5 * sin(Time.get_ticks_msec() * 0.0035))) if vuoto else 0.4
