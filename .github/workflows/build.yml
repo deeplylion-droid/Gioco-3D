@@ -576,6 +576,11 @@ jobs:
           godot --headless --path godot --script res://tests/run.gd -- res://tests/test_tunnel_compiti_blocco.gd 2>&1 | tee /tmp/tunnel_compiti.log; test ${PIPESTATUS[0]} -eq 0
           ! grep -q "Invalid Task ID" /tmp/tunnel_compiti.log
 
+      - name: Test dei compiti del tunnel ad alta priorità (non tengono il posto a bassa priorità del pool; un caricamento nel thread non aspetta la loro fila; limite di tempo)
+        if: steps.progetto.outputs.presente == 'si'
+        timeout-minutes: 10
+        run: godot --headless --path godot --script res://tests/run.gd -- res://tests/test_tunnel_posto_bassa.gd
+
       - name: Test del prototipo del fiume lento
         if: steps.progetto.outputs.presente == 'si'
         run: godot --headless --path godot --fixed-fps 60 --script res://tests/run.gd -- res://tests/test_fiume.gd
