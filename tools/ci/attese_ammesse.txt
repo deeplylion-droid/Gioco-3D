@@ -1,0 +1,15 @@
+# Le attese bloccanti ammesse sul thread principale (controllo: tools/ci/controllo_attese.py; regola e perché:
+# docs/tecnico/thread/LEGGIMI.md). Una riga per funzione: file | funzione | perché non può bloccarsi.
+# Chi aggiunge un'attesa nuova scrive qui perché il compito o il caricamento è già finito quando la si chiama, oppure
+# perché il compito non ha bisogno del thread principale (niente RenderingServer, niente albero, niente load).
+godot/scripts/game/sala_sottomarino.gd | _finisci_involucri | la wait solo dopo is_task_completed, aspettato a fotogrammi
+godot/scripts/game/sala_torre.gd | _prepara_triangoli_luci | la wait solo dopo is_task_completed, aspettato a fotogrammi; il compito (_LavoroTriangoli.esegui) fa solo conti su array già pronti
+godot/scripts/environment/morbidezza_lei.gd | _esegui_lavori | il semaforo aspetta solo i thread che hanno già preso un aiuto; il lavoro (_fai_lavoro) è solo matematica su array, niente RenderingServer, fisica o albero
+godot/scripts/environment/morbidezza_lei.gd | _raccogli_task | la wait dopo is_task_completed; con tutti=true (alla distruzione) i compiti partiti tardi trovano il giro cambiato ed escono subito, e il lavoro è solo matematica
+godot/scripts/game/game.gd | esci | load_threaded_get solo con lo stato THREAD_LOAD_LOADED, dentro un ciclo a fotogrammi
+godot/scripts/ui/menu/caricamento.gd | _entra | si chiama solo dopo lo stato THREAD_LOAD_LOADED (o con la scena già caricata da load)
+godot/scripts/game/sala_principale.gd | _process | load_threaded_get della torre solo con lo stato THREAD_LOAD_LOADED
+godot/scripts/game/sala_principale.gd | _aggiorna_sottomarino | load_threaded_get del tunnel solo con lo stato THREAD_LOAD_LOADED
+godot/scripts/game/riscaldamento_shader.gd | _disegna_lancia | aspetta a fotogrammi finché lo stato non è più THREAD_LOAD_IN_PROGRESS
+godot/scripts/risalita/risalita_gioco.gd | _controlla_thread | load_threaded_get solo con lo stato THREAD_LOAD_LOADED, dopo che nessuna richiesta è più in corso
+godot/addons/audio/audio.gd | _prendi | load_threaded_get anche col suono ancora in caricamento: caricare un ogg non ha bisogno del thread principale; provato il 17/12 con tests/thread/prova_attese_forse.gd audio, 20 corse col pool occupato da compiti finti, nessun blocco (attesa massima 3,1 s, quella dei compiti finti)

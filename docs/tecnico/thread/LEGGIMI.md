@@ -1,0 +1,50 @@
+# Attese sul thread principale: la regola
+
+**Sul thread principale non si aspetta mai un compito del pool o un caricamento nel thread prima che sia finito. Si aspetta a fotogrammi.**
+
+```gdscript
+# così sì: il gioco continua a girare finché il compito non ha finito
+while not WorkerThreadPool.is_task_completed(compito):
+	await get_tree().process_frame
+WorkerThreadPool.wait_for_task_completion(compito)   # ormai è finito: non blocca
+
+# così no: se il compito non ha finito, il thread principale resta fermo qui
+WorkerThreadPool.wait_for_task_completion(compito)
+```
+
+Vale per `WorkerThreadPool.wait_for_task_completion`, `wait_for_group_task_completion`, `Thread.wait_to_finish`, `Semaphore.wait()` e `ResourceLoader.load_threaded_get`. Per i caricamenti si guarda prima `load_threaded_get_status(...) == THREAD_LOAD_LOADED`.
+
+## Perché
+
+Un compito nel pool che tocca il RenderingServer (per esempio `Mesh.get_faces()`, `create_convex_shape()` o `surface_get_arrays()`, che leggono gli array della mesh) aspetta a sua volta il thread principale. Nel progetto il rendering gira sul thread principale. Se il principale è fermo ad aspettare quel compito, si aspettano a vicenda e il gioco si congela per sempre, senza errori e senza crash.
+
+È successo davvero, dalla 0.3.25 alla 0.4.0:
+- `sala_sottomarino.gd`, `aspetta_facce()`, aspettava senza condizioni i compiti «facce di un arredo» (`mesh.get_faces()` nel pool, commit a8d7fc57);
+- al primo avvio (profilo nuovo, preset alto, pool occupato dalle compilazioni delle pipeline) i compiti partivano tardi e il gioco restava fermo nella schermata di caricamento.
+
+Lo ha trovato la Prova su Vulkan (`primo_avvio` rosso dal 10 novembre, sempre «tempo scaduto, gioco vivo»). La diagnosi del 17 dicembre, su `lavoro/controllo-vulkan` (run 50059453096), ha mostrato:
+- il backtrace di tutti i thread: il principale fermo in `wait_for_task_completion`, l'unico worker occupato fermo dentro il motore;
+- la CPU del processo ferma per minuti.
+
+È una corsa: su un PC veloce quasi sempre il compito finisce prima, su uno lento no.
+
+## Il controllo della CI
+
+`tools/ci/controllo_attese.py` (passo «Attese bloccanti sul thread principale» di build.yml, senza Godot, pochi secondi) cerca quelle chiamate in `godot/` (tranne `tests/`). Cade se ne trova una in una funzione che non è in `tools/ci/attese_ammesse.txt`.
+
+Chi aggiunge un'attesa nuova:
+1. la scrive a fotogrammi come sopra (poi la `wait` finale non blocca più), oppure si assicura che il compito non abbia bisogno del thread principale (solo conti su array già pronti: niente RenderingServer, niente albero, niente `load`, niente istanze di scene);
+2. aggiunge all'elenco una riga `file | funzione | perché non può bloccarsi`, senza numeri di riga.
+
+Le righe dell'elenco che non trovano più niente nel codice si stampano, e si possono togliere.
+
+Il controllo stesso si prova con `python3 tools/ci/controllo_attese.py --prova`: sui file di `tools/ci/prove/attese/` deve trovare tutte e sole le righe segnate `# NON AMMESSA`.
+
+## Casi provati
+
+Due `load_threaded_get` chiamate col caricamento ancora in corso sono state provate a rompere con `tests/thread/prova_attese_forse.gd`. La prova chiede i file da capo, tiene il pool occupato da compiti finti e chiama subito la `load_threaded_get` sul thread principale. Esiti del 17 dicembre, col renderer vero (Vulkan llvmpipe):
+
+- **Il primo suono, `addons/audio/audio.gd` `_prendi`: sicuro.** 20 corse su 20 senza blocchi; il principale aspetta solo che il pool si liberi (3,1 s al massimo). Caricare un ogg non ha bisogno del thread principale. È nell'elenco dei casi ammessi.
+- **Le stanze della risalita, `risalita_gioco.gd` `_carica_subito`: si blocca, raramente.** È un'attesa delle tre stanze più 330 risorse. Si è bloccata 1 volta su 33 corse (poi 32 corse da 6-29 s senza blocchi, anche con la cache degli shader e quella del disco svuotate).
+  - Nel blocco il thread principale era fermo nel ciclo d'attesa di `load_threaded_get`, e l'unico worker occupato era fermo dentro un caricamento ad aspettare il thread principale (backtrace in `/tmp`, nel messaggio al coordinatore del 17 dicembre).
+  - Non è nell'elenco: va corretto aspettando a fotogrammi, come fa già `_controlla_thread`.
