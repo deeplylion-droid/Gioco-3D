@@ -128,7 +128,7 @@ func _run() -> void:
 	_cam.position = Vector3(0, 2, 0)
 	GameState.imposta_luci(GameState.Luci.BLACKOUT)
 
-	# (con OBLO_SOLO_TORRE=1 solo la parte 2; con RITARDO_THREAD_TEST=<s> il thread rallentato apposta come in
+	# (con OBLO_SOLO_TORRE=1 solo la parte 2, con OBLO_SOLO_RISALITA=1 solo la parte 1; con RITARDO_THREAD_TEST=<s> il thread rallentato apposta come in
 	# test_attesa_zone, Game.ritardo_thread_test: un passo che aspettasse il thread si vedrebbe nel passo più lungo)
 	if OS.has_environment("RITARDO_THREAD_TEST"):
 		Game.ritardo_thread_test = float(OS.get_environment("RITARDO_THREAD_TEST"))
@@ -158,6 +158,9 @@ func _run() -> void:
 		for nome in lenti:
 			await _riprova(nome, _nuova_risalita)
 
+	if OS.has_environment("OBLO_SOLO_RISALITA"):
+		_fine()
+		return
 	print("2. La torre da sola, costruita a pezzi e preparata come nella sala")
 	# come in test_torre_ingresso: quello che la sala ha già in scena (i bambini, la Polaroid) e gli shader dei materiali
 	# che la torre crea da codice
