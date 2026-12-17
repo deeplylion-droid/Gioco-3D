@@ -13,7 +13,7 @@ CODA = ("Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>\n"
 YML = ".github/workflows/build.yml"
 PRIMO = "      - name: Texture del pacchetto compresse"
 ESPORTA = "      - name: Esporta Windows e Linux"
-LIMITE = 20  # minuti per ogni passo di controllo o di test: un test appeso non ferma il giro
+LIMITE = 60  # minuti per ogni passo di controllo o di test: un test appeso non ferma il giro (il posizionamento ne prende 19, il passo su Vulkan software 40)
 
 def git(*args, stdin=None, env=None):
     r = subprocess.run(["git", "-C", REPO, *args], input=stdin, capture_output=True, text=True, env=env)
