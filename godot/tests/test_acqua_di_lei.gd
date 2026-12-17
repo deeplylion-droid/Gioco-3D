@@ -341,6 +341,23 @@ func _run() -> void:
 	var lw := w.find_child("LeiNellAcqua", true, false) as Node3D
 	check(lw != null and lw.visible and lw.global_position.distance_to(w.punti_uscita[0].global_position) < 0.01 \
 			and AcquaDiLei.chi_la_usa() == w, "accesa: lei fuori sul primo punto, con la luce di quando è fuori (anche col giocatore lontano)")
+	# (un altro specchio, intanto, la può chiamare: la posa non conta come «lei è altrove» e si chiude)
+	var altro := _vasca("VascaAltra", [Vector3(_p.global_position.x + 2.0, 0.0, _p.global_position.z)])
+	await _fisica(2)
+	check(altro.puo_venire(), "durante la posa un altro specchio la può chiamare")
+	if altro.chiama():
+		await _fisica(2)
+		check(AcquaDiLei.chi_la_usa() == altro and not w.get(&"_riscaldo") and altro.fase == AcquaDiLei.Fase.ARRIVA
+				and w.posa_interrotta, "la chiama: la posa si chiude (posa_interrotta) e lei è dell'altro")
+		altro.manda_via(0.1)
+		await _fisica(20)
+	else:
+		check(false, "la chiama: la posa si chiude e lei è dell'altro")
+	altro.queue_free()
+	await _fisica(2)
+	w.posa_per_il_riscaldamento(true)
+	await _fisica(2)
+	check(not w.posa_interrotta, "una posa nuova azzera posa_interrotta")
 	w.posa_per_il_riscaldamento(false)
 	await _fisica(2)
 	check(lw != null and not lw.visible and AcquaDiLei.chi_la_usa() == null, "spenta: nascosta, lei libera")
