@@ -14,11 +14,16 @@ extends Node
 ##    (#146: il tubo della lancia verso lo zaino).
 ## 7. la prima morte per medusa: lei (come la mettono le zone dell'acqua di lei: disegnata a pezzi fuori vista, poi in
 ##    vista) ti prende, apre la fauce, e la scena di morte col jumpscare: nessuna compilazione "surface", "draw" né
-##    "canvas" (prima del 15 novembre: 4 "draw" per la bocca di lei e 1 "canvas" per il glitch dello schermo).
+##    "canvas" (prima del 15 novembre: 4 "draw" per la bocca di lei e 1 "canvas" per il glitch dello schermo; dal 17
+##    dicembre il test mostra prima il titolo e la schermata di caricamento veri, come il gioco: senza, la scena di morte
+##    compilava 1 "canvas" che nel gioco le schermate 2D hanno già compilato).
 ## (la torre al primo fotogramma visibile la prova test_torre_ingresso.gd)
 ## Uso: xvfb-run -a -s "-screen 0 320x180x24" godot --path godot --rendering-driver vulkan --resolution 320x180 \
 ##        --script res://tests/run.gd -- res://tests/test_riscaldamento_pipeline.gd
 
+const TITOLO := "res://scenes/ui/menu_principale.tscn"
+const CARICAMENTO := "res://scenes/ui/caricamento.tscn"
+const VUOTA := "res://tests/scene/prova_vuota.tscn"
 const AL_PIU := 10
 ## Caso noto, da togliere appena corretto (si stampa con la misura): il corpo di lei (la mesh "Medusa", più superfici
 ## con formati di vertici diversi) col materiale neutro, nel primo passo del suo modello: 12 pipeline in un fotogramma.
@@ -59,6 +64,22 @@ func _run() -> void:
 	if not vero:
 		_fine()
 		return
+	# come nel gioco: prima il titolo, poi la schermata di caricamento vera (le schermate 2D compilano le loro pipeline
+	# "canvas": senza, la scena di morte le compilava al primo morso, passo 7; sonda del 17 dicembre: nel gioco, dopo
+	# titolo, caricamento e HUD, alla prima morte 0 "canvas", 0 "surface", 0 "draw")
+	get_tree().change_scene_to_file(TITOLO)
+	for i in 300:
+		await get_tree().process_frame
+	var caricamento := (load(CARICAMENTO) as PackedScene).instantiate()
+	# (verso una scena vuota, e senza entrarci: la sala non serve, e il test continua sopra la schermata)
+	caricamento.set(&"scena", VUOTA)
+	caricamento.set(&"tempo_minimo", 1.0e9)
+	var titolo := get_tree().current_scene
+	get_tree().root.add_child(caricamento)
+	get_tree().current_scene = caricamento
+	if titolo:
+		titolo.queue_free()
+	await get_tree().process_frame
 	var env := WorldEnvironment.new()
 	# l'ambiente della sala con le impostazioni grafiche, come nel gioco (e come nel riscaldamento)
 	env.environment = RiscaldamentoShader.ambiente()
@@ -70,6 +91,8 @@ func _run() -> void:
 	print("1. Il riscaldamento dietro la schermata di caricamento")
 	var r := RiscaldamentoShader.new()
 	add_child(r)
+	# (la barra della schermata segue il riscaldamento, come per la sala)
+	caricamento.set(&"_riscaldamento", r)
 	var prima := _conta()
 	var peggiore := 0
 	var n := 0
@@ -88,6 +111,9 @@ func _run() -> void:
 		peggiore = maxi(peggiore, bloccano)
 	check(r.concluso, "il riscaldamento finisce (%d materiali, %d fotogrammi, %.0f s)" % [r.totale / 2, n, (Time.get_ticks_msec() - t0) / 1000.0])
 	check(peggiore <= AL_PIU, "al più %d pipeline che bloccano per fotogramma (il peggiore %d)" % [AL_PIU, peggiore])
+	# (finito il caricamento la schermata se ne va, come entrando nella sala)
+	caricamento.queue_free()
+	await get_tree().process_frame
 
 	print("2. Lei compare dietro un oblò")
 	var o := ObloLei.new()
