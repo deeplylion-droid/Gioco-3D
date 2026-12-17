@@ -880,6 +880,7 @@ func _metti_infermeria(scena_infermeria: PackedScene, f: Node3D, dopo: bool) -> 
 	fiume = f
 	_tenuti.clear()
 	AttesaZone.pronta(&"risalita")
+	_aggiorna_fondo_vano()
 	_riscalda_lei_delle_pozze.call_deferred(pozze)
 	_riscalda_squalo_del_fiume.call_deferred(f)
 	if dopo:
@@ -1083,6 +1084,7 @@ func _costruisci_stanze(scena_fiume: PackedScene, scena_infermeria: PackedScene)
 	_riaccendendo = false
 	# costruite, disegnate fuori vista e riaccese: la porta del ponte si può aprire
 	AttesaZone.pronta(&"risalita")
+	_aggiorna_fondo_vano()
 	_aggiorna_visibilita()
 
 
@@ -1116,6 +1118,7 @@ func _togli_stanze() -> void:
 	infermeria = null
 	pozze = null
 	AttesaZone.non_pronta(&"risalita")
+	_aggiorna_fondo_vano()
 
 
 ## Distanza del punto dalle zone delle stanze (0 dentro).
@@ -1287,12 +1290,18 @@ func carica_subito() -> void:
 			return
 
 
-func _aggiorna_visibilita() -> void:
-	var p: Node3D = GameState.player if GameState.player and is_instance_valid(GameState.player) else null
+## Il fondo nero nel vano della porta del capannone c'è finché le stanze non sono pronte: si aggiorna dove la Risalita
+## le dice pronte o no (anche col suo _process fermo, come nel controllo di posizionamento) e a ogni fotogramma.
+func _aggiorna_fondo_vano() -> void:
 	if fondo_vano:
 		var chiuso := not AttesaZone.e_pronta(&"risalita")
 		if fondo_vano.visible != chiuso:
 			fondo_vano.visible = chiuso
+
+
+func _aggiorna_visibilita() -> void:
+	var p: Node3D = GameState.player if GameState.player and is_instance_valid(GameState.player) else null
+	_aggiorna_fondo_vano()
 	var dentro := p == null or _vicino(p.global_position)
 	if fiume and fiume.visible != dentro:
 		fiume.visible = dentro
