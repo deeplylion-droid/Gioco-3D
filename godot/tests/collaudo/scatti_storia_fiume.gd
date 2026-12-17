@@ -63,6 +63,8 @@ func _run() -> void:
 		await _squalo_fermo(true)
 	elif cosa == "df_sonda":
 		await _df(true)
+	elif cosa == "df_vano":
+		await _df_vano()
 	else:
 		await _squalo()
 	print("SCATTI FINITI")
@@ -329,6 +331,55 @@ func _df(sonda := false) -> void:
 	cam.look_at(df.to_global(Vector3(0.45, -df.altezza, 0.7)), Vector3.UP)
 	await _fisica(6)
 	await _scatta("df_7_impronte")
+
+
+## Il vano della porta del capannone da df_3 (17 dicembre): prima delle stanze (il capannone non c'è: il fondo nero,
+## dove prima si vedeva il cielo dell'ambiente) e con la Risalita pronta come nel gioco (AttesaZone: la porta del ponte
+## resta chiusa fino a lì), il vano col capannone dietro. Solo la Risalita, sotto l'ambiente della sala (gli stessi
+## file di LookSala; le sue sonde di riflesso non arrivano al corridoio): con le parti della sala non sta in memoria.
+func _df_vano() -> void:
+	var radice := Node3D.new()
+	radice.name = "Radice"
+	add_child(radice)
+	_ambiente(radice)
+	GameState.imposta_luci(GameState.Luci.BLACKOUT)
+	RenderingServer.render_loop_enabled = false
+	var ris := (load("res://scenes/risalita/risalita.tscn") as PackedScene).instantiate() as Node3D
+	radice.add_child(ris)
+	var p := (load("res://scenes/player/player.tscn") as PackedScene).instantiate() as Player
+	radice.add_child(p)
+	GameState.player = p
+	await _fisica(10)
+	p.camera.make_current()
+	Grafica.imposta("fov", 75.0)
+	var df := ris.find_child("StoriaDF", true, false) as DisegnoBambino
+	var b := ris.find_child("BambinoCorridoioFiume", true, false)
+	if b:
+		b.set_process(false)
+		b.set_physics_process(false)
+	var c := df.global_position
+	var verso := df.global_basis.z.normalized()
+	var piedi := c - Vector3.UP * df.altezza
+	print("  (risalita pronta %s, capannone %s, fondo nel vano %s)" % [AttesaZone.e_pronta(&"risalita"), ris.get(&"fiume") != null,
+		(ris.get(&"fondo_vano") as Node3D).visible if ris.get(&"fondo_vano") else "manca"])
+	p.teleport(piedi + verso * 3.0, atan2(verso.x, verso.z), 0.0)
+	await _fisica(4)
+	p.look_at_point(c)
+	await _fisica(2)
+	await _scatta("df_3_davanti_stanze_non_pronte")
+	RenderingServer.render_loop_enabled = false
+	ris.call(&"carica_subito")
+	var t0 := Time.get_ticks_msec()
+	while not AttesaZone.e_pronta(&"risalita") and Time.get_ticks_msec() - t0 < 900000:
+		await get_tree().physics_frame
+	await _fisica(60)
+	print("  (risalita pronta %s dopo %d s, capannone %s, fondo nel vano %s)" % [AttesaZone.e_pronta(&"risalita"),
+		(Time.get_ticks_msec() - t0) / 1000, ris.get(&"fiume") != null, (ris.get(&"fondo_vano") as Node3D).visible])
+	p.teleport(piedi + verso * 3.0, atan2(verso.x, verso.z), 0.0)
+	await _fisica(4)
+	p.look_at_point(c)
+	await _fisica(2)
+	await _scatta("df_3_davanti_risalita_pronta")
 
 
 ## Dal punto di df_3: le sonde di riflesso che ci sono, poi il pannello a destra (la sua luminosità media) nascondendo un
