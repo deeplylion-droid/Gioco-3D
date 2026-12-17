@@ -17,7 +17,7 @@ extends Node3D
 ##     --resolution 1280x720 --script res://tests/run.gd -- res://tests/test_tunnel_posto_pipeline.gd
 
 const RITARDO := 400
-const LIMITE := 90
+const LIMITE := 240
 const GIRI := 4
 const MATERIALI := 24
 

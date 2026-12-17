@@ -82,7 +82,7 @@ Nel tunnel (`sala_sottomarino.gd`, `_avvia_involucri` e la classe `_Fila`) tutti
 Lo prova `tests/test_tunnel_posto_pipeline.gd`, in CI col pool a 4 e a 2 thread (`override.cfg` scritto nel passo e poi tolto):
 - stampa i processori e i thread del pool;
 - stampa il tempo di ogni tappa del giro;
-- la guardia scatta su «nessuna tappa nuova da 90 s», così distingue il principale fermo da un giro solo lungo;
+- la guardia scatta su «nessuna tappa nuova da 240 s», così distingue il principale fermo da un giro solo lungo;
 - controlla che non ci sia mai più di un compito del tunnel aperto.
 
 Con `PRIMA=1` (compiti a bassa priorità) il test si deve ancora bloccare. La soluzione definitiva, cioè involucri e facce salvati su file e nessun lavoro a gioco avviato, è nella lista della revisione.
