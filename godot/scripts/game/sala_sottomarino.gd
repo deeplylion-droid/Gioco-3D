@@ -249,6 +249,16 @@ func costruisci_a_pezzi(ms_per_fotogramma := 6.0) -> void:
 			_costruendo = false
 			return
 		var nome := passo.get_method()
+		# (i passi dopo i pezzi del tunnel possono usare le mesh di FACCE_NEL_THREAD: aspettano a fotogrammi che i loro
+		# compiti siano finiti, così aspetta_facce non deve mai aspettare dentro un passo)
+		if nome != &"_pezzo" and nome != &"_avvia_involucri" and facce_in_corso():
+			while facce_in_corso():
+				await get_tree().process_frame
+				if not is_inside_tree():
+					_costruendo = false
+					return
+			t0 = Time.get_ticks_usec()
+			fatti = 0
 		# (la prima lampada a gabbia aspetta l'involucro della sua mesh, calcolato nel thread: _avvia_involucri)
 		if not _involucri_lavori.is_empty() and nome in [&"_lampada", &"_fine_luci"]:
 			await _finisci_involucri()
@@ -3650,18 +3660,24 @@ func _lampada(nodo: Node3D, s: float, lato: float, y: float, energia: float) -> 
 ## pezzi: tutto subito le lampade lo calcolano da sole, con lo stesso risultato.
 const LAMPADA_GABBIA := "res://assets/enigma_acquari/lampada_gabbia.glb"
 var _involucri_lavori: Array[_LavoroInvolucro] = []
+## Solo per i test (test_tunnel_compiti_blocco.gd): ogni compito nel thread aspetta tanti ms prima di cominciare, come
+## col pool occupato al primo avvio, così il thread principale arriva prima ad aspettarlo (l'ordine che bloccava).
+static var ritardo_compiti_test := 0
 
 
 class _LavoroInvolucro:
 	var mesh: Mesh
 	var punti := PackedVector3Array()
 	var compito := -1
+	var ritardo := 0
 
 	func _init(m: Mesh) -> void:
 		mesh = m
+		ritardo = SalaSottomarino.ritardo_compiti_test
 
 	## Nel thread: solo chiamate (nessun operatore senza tipo: crash_operatori_thread).
 	func esegui() -> void:
+		OS.delay_msec(ritardo)
 		var forma: ConvexPolygonShape3D = mesh.create_convex_shape(true, false)
 		if is_instance_valid(forma):
 			punti = forma.points
@@ -3682,12 +3698,15 @@ var _facce_lavori := {}
 class _LavoroFacce:
 	var mesh: Mesh
 	var compito := -1
+	var ritardo := 0
 
 	func _init(m: Mesh) -> void:
 		mesh = m
+		ritardo = SalaSottomarino.ritardo_compiti_test
 
 	## Nel thread: solo la chiamata.
 	func esegui() -> void:
+		OS.delay_msec(ritardo)
 		mesh.get_faces()
 
 
@@ -3698,8 +3717,48 @@ func aspetta_facce(n: Node) -> void:
 	for mi in n.find_children("*", "MeshInstance3D", true, false):
 		var m := (mi as MeshInstance3D).mesh
 		if _facce_lavori.has(m):
-			WorkerThreadPool.wait_for_task_completion((_facce_lavori[m] as _LavoroFacce).compito)
+			_aspetta_compito((_facce_lavori[m] as _LavoroFacce).compito)
 			_facce_lavori.erase(m)
+
+
+## Vero se qualche compito delle facce non è ancora finito: la costruzione a pezzi lo aspetta a fotogrammi prima dei
+## passi che possono usare quelle mesh, così aspetta_facce li trova già finiti.
+func facce_in_corso() -> bool:
+	for m in _facce_lavori:
+		if not WorkerThreadPool.is_task_completed((_facce_lavori[m] as _LavoroFacce).compito):
+			return true
+	return false
+
+
+## I compiti nel thread del tunnel aggiunti e non ancora chiusi con wait_for_task_completion (per i test).
+static var _aperti := {}
+## Quante volte il thread principale ha dovuto aspettare un compito non finito in _aspetta_compito (per i test).
+static var attese_non_finiti := 0
+
+
+static func compiti_in_corso() -> int:
+	return _aperti.size()
+
+
+static func _nuovo_compito(c: Callable, nome: String) -> int:
+	var id := WorkerThreadPool.add_task(c, false, nome)
+	_aperti[id] = true
+	return id
+
+
+## Chiude il compito [param id] senza mai restare fermi senza condizioni: i compiti chiedono gli array delle mesh al
+## RenderingServer, che risponde solo quando il thread principale gira, e un wait_for_task_completion su un compito non
+## finito si bloccava per sempre (Prova su Vulkan del 17 dicembre: primo_avvio fermo nella costruzione del tunnel, col
+## pool occupato). Finché il compito non è finito il thread principale serve la coda del RenderingServer
+## (force_sync) e riguarda; finito, wait_for_task_completion torna subito.
+static func _aspetta_compito(id: int) -> void:
+	if not WorkerThreadPool.is_task_completed(id):
+		attese_non_finiti += 1
+		while not WorkerThreadPool.is_task_completed(id):
+			RenderingServer.force_sync()
+			OS.delay_usec(100)
+	WorkerThreadPool.wait_for_task_completion(id)
+	_aperti.erase(id)
 
 
 func _avvia_involucri() -> void:
@@ -3712,7 +3771,7 @@ func _avvia_involucri() -> void:
 				var m := (mi as MeshInstance3D).mesh
 				if m != null and not _facce_lavori.has(m):
 					var lavoro := _LavoroFacce.new(m)
-					lavoro.compito = WorkerThreadPool.add_task(lavoro.esegui, false, "facce di un arredo")
+					lavoro.compito = _nuovo_compito(lavoro.esegui, "facce di un arredo")
 					_facce_lavori[m] = lavoro
 			modello.free()
 	var l := (load(LAMPADA_GABBIA) as PackedScene).instantiate()
@@ -3721,7 +3780,7 @@ func _avvia_involucri() -> void:
 		if m == null or SottomarinoArrediA2._involucri.has(m):
 			continue
 		var lavoro := _LavoroInvolucro.new(m)
-		lavoro.compito = WorkerThreadPool.add_task(lavoro.esegui, false, "involucro lampada")
+		lavoro.compito = _nuovo_compito(lavoro.esegui, "involucro lampada")
 		_involucri_lavori.append(lavoro)
 	l.free()
 
@@ -3739,7 +3798,7 @@ func _finisci_involucri() -> void:
 			# (il tunnel è uscito a metà: i compiti rimasti li aspetta _exit_tree)
 			if not is_inside_tree():
 				return
-		WorkerThreadPool.wait_for_task_completion(lavoro.compito)
+		_aspetta_compito(lavoro.compito)
 		_involucri_lavori.pop_front()
 		if not SottomarinoArrediA2._involucri.has(lavoro.mesh):
 			SottomarinoArrediA2._involucri[lavoro.mesh] = lavoro.punti
@@ -3777,12 +3836,13 @@ var _zaino: WaterPack
 
 func _exit_tree() -> void:
 	_serbatoio_di_fuori()
-	# (i compiti nel thread si aspettano sempre, anche se il tunnel esce a metà della costruzione)
+	# (i compiti nel thread si chiudono sempre, anche se il tunnel esce a metà della costruzione: senza fermarsi,
+	# servendo il RenderingServer finché non finiscono, _aspetta_compito)
 	for lavoro in _involucri_lavori:
-		WorkerThreadPool.wait_for_task_completion(lavoro.compito)
+		_aspetta_compito(lavoro.compito)
 	_involucri_lavori.clear()
 	for m in _facce_lavori:
-		WorkerThreadPool.wait_for_task_completion((_facce_lavori[m] as _LavoroFacce).compito)
+		_aspetta_compito((_facce_lavori[m] as _LavoroFacce).compito)
 	_facce_lavori.clear()
 
 
