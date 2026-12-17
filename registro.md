@@ -314,3 +314,9 @@ Alla ripartenza, nell'ordine:
 
 ### 17 dic 20:54 UTC — ambienti-2: CI del joypad partita
 - lavoro/finiture-joypad d62147b7 = joypad + candidata finale b69b925a (senza conflitti). Build del gioco run 50155113701 in corso. In locale: check_scripts 0, controllo_attese 0, test_joypad 43/0, test_joypad_giro 23/0, test_menu 85/0, test_lingua 30/0, test_acqua_di_lei 69/0. Un commit di soli .uid resta locale fino a CI finita.
+
+### 17 dic 21:02 UTC — collaudo: tre fogli nuovi su d7bad508 (7ebe055b), guardati
+- sala_buio_lei_affacciata.jpg: lei affacciata alla fossa dagli occhi a 7 m, non schiarita: si legge bene, niente da segnalare.
+- DF_6_impronte_occhi_rifatto.jpg: impronte, foglio col nastro, pastello, paletti: a posto.
+- grata_interni_prima.jpg: stesso difetto di C2 (scatola sospesa, anelli appoggiati), corretto in 911d3eed. Il bordo «frastagliato» della traversa in interni_vicino_08 sono gli anelli scuri davanti, non la traversa.
+- Chiesto al collaudo: sulla finale b69b925a le stesse inquadrature del «prima» per le due grate, con gli Interni caricati. La finale è in coda da loro (checkout, import, poi i quattro punti).
