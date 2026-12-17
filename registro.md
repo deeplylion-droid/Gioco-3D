@@ -345,3 +345,8 @@ Alla ripartenza, nell'ordine:
 - Ingrandita la striscia (fascia_zoom) e letto godot/scripts/player/reservoir_gauge.gd su dd4c5027: la fascia è un CylinderMesh COI TAPPI (raggio 1,12×, alta il 6%), cioè un disco pieno che taglia il tubicino: a un quarto e a vuoto si vede un coperchio bianco in mezzo al tubo. Incoerenza che non avevo visto quando ho accettato (avevo guardato solo i riquadri 2×). Lezione: prima di accettare un oggetto nuovo, ingrandire lo scatto e leggere come è costruito.
 - Chiesto a mascotte, nello stesso push: fascia ad anello (cap_top/cap_bottom false, cull disabilitato), due scatti ravvicinati («un quarto», «vuoto»), e con quelli chiarire la sporgenza (uno scatto con la fascia nascosta solo se c'è ancora).
 - All'utente avevo scritto «la lancia è a posto» e mandato l'immagine: va corretto nel prossimo messaggio.
+
+### 17 dic 21:44 UTC — joypad: CI rossa sul ramo (segnalata subito da ambienti-2), causa chiara
+- lavoro/finiture-joypad d62147b7, run 50155113701, passo 105 «Test dell'album delle Polaroid»: 27 ok / 2 falliti («Start del joypad non chiude la foto (la pausa non ha il joypad)» e di conseguenza «il bottone A del joypad chiude la foto»). Il test segnava il comportamento vecchio (la pausa non aveva il joypad); ora Start è la pausa anche sul joypad e chiude il visore come Esc. In locale col test corretto 30/0.
+- DECISIONE MIA (delega build 3, da scrivere nel GDD): Start sul joypad vale sempre come Esc (chiude la foto, si resta nell'album in pausa); B (indietro) chiude la foto e dall'album torna al menu di pausa. Chiesto ad ambienti-2 di verificarlo/aggiungerlo col controllo nel test, rifare in locale tutti i test coi bottoni del joypad e fare un push solo.
+- Non riguarda la 0.5.0 (il joypad è della build 3).
