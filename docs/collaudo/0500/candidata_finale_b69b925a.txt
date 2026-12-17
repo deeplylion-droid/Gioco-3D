@@ -1,0 +1,208 @@
+Collaudo 0.5.0 sulla CANDIDATA FINALE b69b925aa4414e79be071058162662c0135314f0 (lavoro/candidata-0500-finale).
+Si ricollaudano solo i punti cambiati rispetto a d7bad508; il resto vale da d7bad508. Esito: 0 difetti.
+
+ZONA 6, luce mentre si svuota un colore (luce_svuota.gd, Vulkan, tempo di gioco). Fogli: fogli/finale_luce_gira.jpg e fogli/finale_luce_ferma.jpg.
+- In giro sotto il viola: l'energia scende sempre (1,56, poi 1,27, 0,99, 0,71) e arriva a 0 a 0,50 s. Nessuna riaccensione. Il tratto nuovo parte a 1,10 s da una rosa piena; 0 fotogrammi sotto pozze non piene.
+- Ferma fra due tratti (lei «altrove», come quando un altro specchio la usa), sotto l'arancione: l'energia scende sempre (2,60, poi 2,38, 2,12, 1,86, 0,82) e arriva a 0 a 0,48 s. Il tratto nuovo parte a 1,03 s da una viola piena; 0 fotogrammi sotto pozze non piene.
+  La luce si è fermata sotto l'arancione e non sotto il viola: il caso è lo stesso, un colore giusto ancora pieno. Col giocatore fuori zona la luce se ne va (lascia), quindi la fermata si ottiene solo con lei altrove.
+
+ZONA 7, le due grate (grata_scatti.gd, Vulkan, Tecnici, più gli Interni per la grata degli interni). Fogli: fogli/finale_grata_c2.jpg e fogli/finale_grata_interni.jpg; il prima in fogli/grata_interni_prima.jpg.
+- C2: la catena gira chiusa intorno a due sbarre sopra il traverso e ci appoggia; l'arco del lucchetto passa nei due capi; il corpo pende davanti al traverso. Niente di sospeso.
+- Interni: uguale.
+- Il suono del lucchetto (AgnellinoScala._lucchetto) parte da (-5,889; 1,09; 45,91), il centro del corpo nuovo di C2: 0,000 m.
+
+LEI DOPO LE RIPARTENZE NELLA RISALITA e ZONA 9 (risalita_ripartenze.gd, senza schermo, tempo di gioco), checkpoint ingresso, fiume, infermeria e pozze, dopo la morte e dopo Continua:
+- Le stanze ci sono già nel fotogramma in cui compaiono la Risalita nuova e il giocatore, prima che lo schermo torni libero o in quello stesso fotogramma. 0 fotogrammi a schermo libero senza stanze o col fondo nero del vano.
+- Lei in posa per il riscaldamento: 5 fotogrammi, mai su uno strato che la camera del gioco vede; subito libera per gli altri posti.
+- Pozze, dopo la ripartenza: tolto il turchese, la luce gira a 3,28 s. Sala al buio, dopo una ripartenza nella risalita: il giro della luce parte subito.
+- Nota: nel giro di prova la Continua dell'ingresso ripartiva dalla serranda della sala, perché la mia sonda ci era passata. Lì le stanze non servono e il vano aveva il fondo nero. Rifatta nell'ordine giusto: 0 difetti.
+Ripartenze pozze, sala al buio e tunnel (ripartenze_050.gd): 0 difetti.
+
+ZONA 8 in breve (finale_gioco.gd): F9 tunnel, morte a 6 m dal portello, ripartenza al Checkpoint_6, Continua, finale; poi un secondo finale. Fasi identiche a d7bad508 (schianto +2,58, girata +7,70, porge +12,02, foglio +15,03, nero +21,65, fine_demo +22,87). Lei e bambini insieme: 0 fotogrammi.
+
+== f_luce_gira
+LS: tolto il turchese true; LeiPozze gira
+LS: modo gira
+LS: la luce è sotto Pozza_3_2 (viola, in giro), energia 1.56: comincia a svuotarsi il viola
+LS: +0.10 s luce accesa, energia 1.271, sotto Pozza_3_2 viola si svuota, motore LONTANA, LeiPozze gira
+LS: +0.20 s luce accesa, energia 1.132, sotto Pozza_3_2 viola si svuota, motore LONTANA, LeiPozze gira
+LS: +0.30 s luce accesa, energia 0.994, sotto Pozza_3_2 viola si svuota, motore LONTANA, LeiPozze gira
+LS: +0.40 s luce accesa, energia 0.705, sotto Pozza_3_2 viola si svuota, motore LONTANA, LeiPozze gira
+LS: +0.50 s luce spenta, energia 0.000, sotto -  sotto il grigliato, motore LONTANA, LeiPozze gira ZERO
+LS: +0.60 s luce spenta, energia 0.000, sotto Pozza_4_1 rosa piena, motore LONTANA, LeiPozze gira
+LS: +0.70 s luce spenta, energia 0.000, sotto -  sotto il grigliato, motore LONTANA, LeiPozze gira
+LS: +0.80 s luce spenta, energia 0.000, sotto Pozza_4_0 bianco_latte piena, motore LONTANA, LeiPozze gira
+LS: +0.90 s luce spenta, energia 0.000, sotto Pozza_4_0 bianco_latte piena, motore LONTANA, LeiPozze gira
+LS: +1.00 s luce spenta, energia 0.000, sotto Pozza_4_0 bianco_latte piena, motore LONTANA, LeiPozze gira
+LS: +1.10 s luce accesa, energia 0.173, sotto Pozza_4_1 rosa piena, motore LONTANA, LeiPozze gira TRATTO NUOVO
+LS: +1.20 s luce accesa, energia 0.173, sotto Pozza_3_1 arancione piena, motore LONTANA, LeiPozze gira
+LS: +1.30 s luce accesa, energia 1.213, sotto Pozza_3_1 arancione piena, motore LONTANA, LeiPozze gira
+LS: +1.40 s luce accesa, energia 1.213, sotto Pozza_3_1 arancione piena, motore LONTANA, LeiPozze gira
+LS: +1.50 s luce accesa, energia 0.867, sotto -  sotto il grigliato, motore LONTANA, LeiPozze gira
+LS: +1.60 s luce accesa, energia 1.213, sotto Pozza_2_2 rosa piena, motore LONTANA, LeiPozze gira
+LS: +1.70 s luce accesa, energia 2.253, sotto Pozza_2_2 rosa piena, motore LONTANA, LeiPozze gira
+LS: +1.80 s luce accesa, energia 2.080, sotto Pozza_2_2 rosa piena, motore LONTANA, LeiPozze gira
+LS: +1.90 s luce accesa, energia 1.733, sotto -  sotto il grigliato, motore LONTANA, LeiPozze gira
+LS: +2.00 s luce accesa, energia 2.080, sotto Pozza_3_3 bianco_latte piena, motore LONTANA, LeiPozze gira
+LS: +2.10 s luce accesa, energia 2.600, sotto Pozza_3_3 bianco_latte piena, motore ARRIVA, LeiPozze viene
+LS: +2.20 s luce accesa, energia 2.600, sotto Pozza_3_3 bianco_latte piena, motore ARRIVA, LeiPozze viene
+LS: +2.30 s luce accesa, energia 2.600, sotto Pozza_3_3 bianco_latte piena, motore ARRIVA, LeiPozze viene
+LS: +2.40 s luce accesa, energia 2.600, sotto Pozza_3_3 bianco_latte piena, motore ARRIVA, LeiPozze viene
+LS: +2.50 s luce accesa, energia 2.600, sotto Pozza_3_3 bianco_latte piena, motore ARRIVA, LeiPozze viene
+LS: +2.60 s luce accesa, energia 1.907, sotto Pozza_3_3 bianco_latte piena, motore ARRIVA, LeiPozze viene
+LS: +2.70 s luce accesa, energia 0.867, sotto Pozza_3_3 bianco_latte piena, motore ARRIVA, LeiPozze viene
+LS: +2.80 s luce spenta, energia 0.000, sotto Pozza_3_3 bianco_latte piena, motore ARRIVA, LeiPozze viene
+LS: +2.90 s luce accesa, energia 0.693, sotto Pozza_3_3 bianco_latte piena, motore ARRIVA, LeiPozze viene
+LS: +3.00 s luce accesa, energia 1.040, sotto Pozza_3_3 bianco_latte piena, motore ARRIVA, LeiPozze viene
+LS: +3.10 s luce spenta, energia 0.000, sotto -  sotto il grigliato, motore ARRIVA, LeiPozze viene
+LS: +3.20 s luce spenta, energia 0.000, sotto Pozza_2_4 arancione piena, motore ARRIVA, LeiPozze viene
+LS: +3.30 s luce accesa, energia 0.867, sotto Pozza_2_4 arancione piena, motore ARRIVA, LeiPozze viene
+LS: +3.40 s luce accesa, energia 1.907, sotto Pozza_2_4 arancione piena, motore ARRIVA, LeiPozze viene
+LS: +3.50 s luce accesa, energia 2.600, sotto Pozza_2_4 arancione piena, motore ARRIVA, LeiPozze viene
+LS: +3.60 s luce accesa, energia 2.600, sotto Pozza_2_4 arancione piena, motore ARRIVA, LeiPozze viene
+LS: +3.70 s luce accesa, energia 2.600, sotto Pozza_2_4 arancione piena, motore ARRIVA, LeiPozze viene
+LS: +3.80 s luce accesa, energia 2.600, sotto Pozza_2_4 arancione piena, motore ARRIVA, LeiPozze viene
+LS: +3.90 s luce accesa, energia 2.600, sotto Pozza_2_4 arancione piena, motore ARRIVA, LeiPozze viene
+LS: +4.00 s luce accesa, energia 2.600, sotto Pozza_2_4 arancione piena, motore ARRIVA, LeiPozze viene
+LS: gira: energia mai in salita true, a zero a 0.50 s, tratto nuovo a 1.10 s da Pozza_4_1 rosa piena, fotogrammi del tratto nuovo sotto pozze non piene 0
+LS: nessun difetto
+LS: finito
+== f_luce_ferma3
+LS: tolto il turchese true; LeiPozze gira
+LS: modo ferma
+LS: la luce è ferma da 30 fotogrammi (in giro true, lei altrove true) sotto la pozza arancione
+LS: la luce è sotto Pozza_4_3 (arancione, ferma), energia 2.60: comincia a svuotarsi il arancione
+LS: +0.10 s luce accesa, energia 2.383, sotto Pozza_4_3 arancione si svuota, motore LONTANA, LeiPozze gira
+LS: +0.20 s luce accesa, energia 2.123, sotto Pozza_4_3 arancione si svuota, motore LONTANA, LeiPozze gira
+LS: +0.30 s luce accesa, energia 1.863, sotto Pozza_4_3 arancione si svuota, motore LONTANA, LeiPozze gira
+LS: +0.40 s luce accesa, energia 0.823, sotto -  sotto il grigliato, motore LONTANA, LeiPozze gira
+LS: +0.48 s luce spenta, energia 0.000, sotto -  sotto il grigliato, motore LONTANA, LeiPozze gira ZERO
+LS: +0.50 s luce spenta, energia 0.000, sotto -  sotto il grigliato, motore LONTANA, LeiPozze gira
+LS: +0.60 s luce spenta, energia 0.000, sotto -  sotto il grigliato, motore LONTANA, LeiPozze gira
+LS: +0.70 s luce spenta, energia 0.000, sotto -  sotto il grigliato, motore LONTANA, LeiPozze gira
+LS: +0.80 s luce spenta, energia 0.000, sotto -  sotto il grigliato, motore LONTANA, LeiPozze gira
+LS: +0.90 s luce spenta, energia 0.000, sotto -  sotto il grigliato, motore LONTANA, LeiPozze gira
+LS: +1.00 s luce spenta, energia 0.000, sotto -  sotto il grigliato, motore LONTANA, LeiPozze gira
+LS: +1.03 s luce accesa, energia 0.173, sotto Pozza_0_1 viola piena, motore LONTANA, LeiPozze gira TRATTO NUOVO
+LS: +1.10 s luce accesa, energia 0.867, sotto Pozza_0_1 viola piena, motore LONTANA, LeiPozze gira
+LS: +1.20 s luce accesa, energia 0.867, sotto Pozza_0_1 viola piena, motore LONTANA, LeiPozze gira
+LS: +1.30 s luce spenta, energia 0.000, sotto Pozza_0_1 viola piena, motore LONTANA, LeiPozze gira
+LS: +1.40 s luce accesa, energia 0.693, sotto Pozza_0_1 viola piena, motore LONTANA, LeiPozze gira
+LS: +1.50 s luce accesa, energia 0.693, sotto -  sotto il grigliato, motore LONTANA, LeiPozze gira
+LS: +1.60 s luce spenta, energia 0.000, sotto Pozza_1_0 rosa piena, motore LONTANA, LeiPozze gira
+LS: +1.70 s luce accesa, energia 0.693, sotto Pozza_1_0 rosa piena, motore LONTANA, LeiPozze gira
+LS: +1.80 s luce accesa, energia 1.733, sotto Pozza_1_0 rosa piena, motore LONTANA, LeiPozze gira
+LS: +1.90 s luce accesa, energia 2.600, sotto Pozza_1_0 rosa piena, motore LONTANA, LeiPozze gira
+LS: +2.00 s luce accesa, energia 2.600, sotto Pozza_1_0 rosa piena, motore LONTANA, LeiPozze gira
+LS: +2.10 s luce accesa, energia 2.600, sotto Pozza_1_0 rosa piena, motore LONTANA, LeiPozze gira
+LS: +2.20 s luce accesa, energia 2.600, sotto Pozza_1_0 rosa piena, motore LONTANA, LeiPozze gira
+LS: +2.30 s luce accesa, energia 1.560, sotto Pozza_1_0 rosa piena, motore LONTANA, LeiPozze gira
+LS: +2.40 s luce accesa, energia 0.867, sotto Pozza_1_0 rosa piena, motore LONTANA, LeiPozze gira
+LS: +2.50 s luce accesa, energia 1.907, sotto Pozza_1_0 rosa piena, motore LONTANA, LeiPozze gira
+LS: +2.60 s luce accesa, energia 0.867, sotto -  sotto il grigliato, motore LONTANA, LeiPozze gira
+LS: +2.70 s luce accesa, energia 0.173, sotto Pozza_2_1 bianco_latte piena, motore LONTANA, LeiPozze gira
+LS: +2.80 s luce accesa, energia 1.213, sotto Pozza_2_1 bianco_latte piena, motore LONTANA, LeiPozze gira
+LS: +2.90 s luce accesa, energia 2.253, sotto Pozza_2_1 bianco_latte piena, motore LONTANA, LeiPozze gira
+LS: +3.00 s luce accesa, energia 2.600, sotto Pozza_2_1 bianco_latte piena, motore LONTANA, LeiPozze gira
+LS: +3.10 s luce accesa, energia 2.600, sotto Pozza_2_1 bianco_latte piena, motore LONTANA, LeiPozze gira
+LS: +3.20 s luce accesa, energia 2.600, sotto Pozza_2_1 bianco_latte piena, motore LONTANA, LeiPozze gira
+LS: +3.30 s luce accesa, energia 2.080, sotto Pozza_2_1 bianco_latte piena, motore LONTANA, LeiPozze gira
+LS: +3.40 s luce accesa, energia 1.040, sotto Pozza_2_1 bianco_latte piena, motore LONTANA, LeiPozze gira
+LS: +3.50 s luce accesa, energia 1.387, sotto Pozza_2_1 bianco_latte piena, motore LONTANA, LeiPozze gira
+LS: +3.60 s luce accesa, energia 1.387, sotto -  sotto il grigliato, motore LONTANA, LeiPozze gira
+LS: +3.70 s luce accesa, energia 0.347, sotto Pozza_3_2 viola piena, motore LONTANA, LeiPozze gira
+LS: +3.80 s luce accesa, energia 0.693, sotto Pozza_3_2 viola piena, motore LONTANA, LeiPozze gira
+LS: +3.90 s luce accesa, energia 1.733, sotto Pozza_3_2 viola piena, motore LONTANA, LeiPozze gira
+LS: +4.00 s luce accesa, energia 2.600, sotto Pozza_3_2 viola piena, motore LONTANA, LeiPozze gira
+LS: ferma: energia mai in salita true, a zero a 0.48 s, tratto nuovo a 1.03 s da Pozza_0_1 viola piena, fotogrammi del tratto nuovo sotto pozze non piene 0
+LS: nessun difetto
+LS: finito
+== f_grata_c2
+GS: grata c2, lucchetto in (-5.889, 1.09, 45.91); il suono del lucchetto (AgnellinoScala._lucchetto) in (-5.889, 1.09, 45.91), a 0.000 m
+GS: lucchetto in (-5.889, 1.09, 45.91) (nel genitore (44.55, 10.14, 5.889))
+GS: lati raggiungibili 12 su 12
+GS: finito
+== f_grata_interni
+GS: grata interni, lucchetto in (7.8, -0.71, 44.824); il suono del lucchetto (AgnellinoScala._lucchetto) in (-5.889, 1.09, 45.91), a 13.849 m
+GS: lucchetto in (7.8, -0.71, 44.824) (nel genitore (44.55, 10.14, 5.889))
+GS: lati raggiungibili 11 su 12
+GS: finito
+== f_risalita_rr2
+RR: F9 risalita: true
+RR: ingresso: al checkpoint Tecnici/Logica/Checkpoint/CheckpointT7Inizio, giocatore (-1.4, -9.1, 48.9)
+RR: ingresso dopo la morte: Risalita nuova a 5.12 s, giocatore nuovo a 5.12 s, stanze presenti a 5.12 s, schermo libero a 5.12 s; a schermo libero senza stanze 0 fotogrammi, col fondo nero del vano 0; lei in posa 5 fotogrammi (5 a schermo libero), vista dalla camera del gioco 0 []; lei libera per gli altri posti 0.00 s dopo; checkpoint Tecnici/Logica/Checkpoint/CheckpointT7Inizio
+RR: sala al buio dopo una ripartenza nella risalita: il giro della luce parte a 0.00 s (stato GIRO, luci 2)
+RR: ingresso dopo Continua: Risalita nuova a 20.27 s, giocatore nuovo a 20.27 s, stanze presenti a mai, schermo libero a 21.95 s; a schermo libero senza stanze 182 fotogrammi, col fondo nero del vano 182; lei in posa 0 fotogrammi (0 a schermo libero), vista dalla camera del gioco 0 []; lei libera per gli altri posti 0.00 s dopo; checkpoint Tecnici/Logica/Checkpoint/CheckpointSerranda
+RR: DIFETTO ingresso dopo Continua: 182 fotogrammi a schermo libero senza le stanze
+RR: F9 fiume: true
+RR: fiume: al checkpoint Risalita/Fiume/Checkpoint/CheckpointIngresso, giocatore (-7.6, -5.4, 66.0)
+RR: fiume dopo la morte: Risalita nuova a 5.12 s, giocatore nuovo a 5.12 s, stanze presenti a 5.12 s, schermo libero a 5.12 s; a schermo libero senza stanze 0 fotogrammi, col fondo nero del vano 0; lei in posa 5 fotogrammi (5 a schermo libero), vista dalla camera del gioco 0 []; lei libera per gli altri posti 0.00 s dopo; checkpoint Risalita/Fiume/Checkpoint/CheckpointIngresso
+RR: fiume dopo Continua: Risalita nuova a 7.15 s, giocatore nuovo a 7.15 s, stanze presenti a 7.15 s, schermo libero a 8.83 s; a schermo libero senza stanze 0 fotogrammi, col fondo nero del vano 0; lei in posa 5 fotogrammi (0 a schermo libero), vista dalla camera del gioco 0 []; lei libera per gli altri posti 0.00 s dopo; checkpoint Risalita/Fiume/Checkpoint/CheckpointIngresso
+RR: F9 risalita: true
+RR: infermeria: al checkpoint Risalita/Infermeria/Checkpoint/DopoNegatoscopio, giocatore (-36.6, -5.4, 44.8)
+RR: infermeria dopo la morte: Risalita nuova a 5.12 s, giocatore nuovo a 5.12 s, stanze presenti a 5.12 s, schermo libero a 5.12 s; a schermo libero senza stanze 0 fotogrammi, col fondo nero del vano 0; lei in posa 5 fotogrammi (5 a schermo libero), vista dalla camera del gioco 0 []; lei libera per gli altri posti 0.00 s dopo; checkpoint Risalita/Infermeria/Checkpoint/DopoNegatoscopio
+RR: infermeria dopo Continua: Risalita nuova a 7.93 s, giocatore nuovo a 7.93 s, stanze presenti a 7.93 s, schermo libero a 9.62 s; a schermo libero senza stanze 0 fotogrammi, col fondo nero del vano 0; lei in posa 5 fotogrammi (0 a schermo libero), vista dalla camera del gioco 0 []; lei libera per gli altri posti 0.00 s dopo; checkpoint Risalita/Infermeria/Checkpoint/DopoNegatoscopio
+RR: F9 pozze: true
+RR: pozze: al checkpoint Risalita/StanzaPozze/Checkpoint/CheckpointIngresso, giocatore (-38.8, -5.4, 40.9)
+RR: pozze dopo la morte: Risalita nuova a 5.12 s, giocatore nuovo a 5.12 s, stanze presenti a 5.12 s, schermo libero a 5.12 s; a schermo libero senza stanze 0 fotogrammi, col fondo nero del vano 0; lei in posa 5 fotogrammi (5 a schermo libero), vista dalla camera del gioco 0 []; lei libera per gli altri posti 0.00 s dopo; checkpoint Risalita/StanzaPozze/Checkpoint/CheckpointIngresso
+RR: pozze dopo la ripartenza: tolto il turchese, la luce gira a 3.28 s (LeiPozze gira), lei in posa false
+RR: pozze dopo Continua: Risalita nuova a 7.58 s, giocatore nuovo a 7.58 s, stanze presenti a 7.58 s, schermo libero a 9.27 s; a schermo libero senza stanze 0 fotogrammi, col fondo nero del vano 0; lei in posa 5 fotogrammi (0 a schermo libero), vista dalla camera del gioco 0 []; lei libera per gli altri posti 0.00 s dopo; checkpoint Risalita/StanzaPozze/Checkpoint/CheckpointIngresso
+RR: difetti 1
+RR:   ingresso dopo Continua: 182 fotogrammi a schermo libero senza le stanze
+RR: finito
+== f_risalita_rr3
+RR: F9 risalita: true
+RR: ingresso: al checkpoint Tecnici/Logica/Checkpoint/CheckpointT7Inizio, giocatore (-1.4, -9.1, 48.9)
+RR: ingresso dopo la morte: Risalita nuova a 5.12 s, giocatore nuovo a 5.12 s, stanze presenti a 5.12 s, schermo libero a 5.12 s; a schermo libero senza stanze 0 fotogrammi, col fondo nero del vano 0; lei in posa 5 fotogrammi (5 a schermo libero), vista dalla camera del gioco 0 []; lei libera per gli altri posti 0.00 s dopo; checkpoint Tecnici/Logica/Checkpoint/CheckpointT7Inizio
+RR: ingresso dopo Continua: Risalita nuova a 7.82 s, giocatore nuovo a 7.82 s, stanze presenti a 7.82 s, schermo libero a 9.50 s; a schermo libero senza stanze 0 fotogrammi, col fondo nero del vano 0; lei in posa 5 fotogrammi (0 a schermo libero), vista dalla camera del gioco 0 []; lei libera per gli altri posti 0.00 s dopo; checkpoint Tecnici/Logica/Checkpoint/CheckpointT7Inizio
+RR: sala al buio dopo una ripartenza nella risalita: il giro della luce parte a 0.00 s (stato GIRO, luci 2)
+RR: difetti 0
+RR: finito
+== f_ripartenze
+RP: F9 pozze: true
+RP: pozze: arrivato in 6.2 s
+RP: pozze: prima della morte: { "squalo": "ASSENTE false", "bimbo BambinoCorridoioFiume": "ATTESA false", "bimbo BambinoAcquari": "ATTESA false", "luce di lei": false, "lei": false, "pastelli visibili": 3, "pozze tolti": "[\"turchese\"]", "pozze riempiendo": "[]", "fiume a bordo": false, "checkpoint": "Risalita/StanzaPozze/Checkpoint/CheckpointIngresso" }
+RP: pozze dopo la morte: in 3.6 s, schermo libero true dopo 1.3 s, col tasto avanti si muove di 1.35 m, checkpoint Risalita/StanzaPozze/Checkpoint/CheckpointIngresso (prima Risalita/StanzaPozze/Checkpoint/CheckpointIngresso); cosa c'è: { "squalo": "ASSENTE false", "bimbo BambinoCorridoioFiume": "ATTESA false", "bimbo BambinoAcquari": "ATTESA false", "luce di lei": false, "lei": false, "pastelli visibili": 3, "pozze tolti": "[]", "pozze riempiendo": "[]", "fiume a bordo": false, "checkpoint": "Risalita/StanzaPozze/Checkpoint/CheckpointIngresso" }
+RP: pozze dopo Continua: in 3.3 s, schermo libero true dopo 1.6 s, col tasto avanti si muove di 1.35 m, checkpoint Risalita/StanzaPozze/Checkpoint/CheckpointIngresso (prima Risalita/StanzaPozze/Checkpoint/CheckpointIngresso); cosa c'è: { "squalo": "ASSENTE false", "bimbo BambinoCorridoioFiume": "ATTESA false", "bimbo BambinoAcquari": "ATTESA false", "luce di lei": false, "lei": false, "pastelli visibili": 3, "pozze tolti": "[]", "pozze riempiendo": "[]", "fiume a bordo": false, "checkpoint": "Risalita/StanzaPozze/Checkpoint/CheckpointIngresso" }
+RP: F9 sala_buio: true
+RP: sala_buio: arrivato in 1.6 s
+RP: sala_buio: prima della morte: { "bimbo BambinoCorridoioFiume": "ATTESA false", "bimbo BambinoAcquari": "ATTESA false", "luce di lei": true, "lei": false, "pastelli visibili": 3, "checkpoint": "Tecnici/Logica/Checkpoint/CheckpointSerranda" }
+RP: sala_buio dopo la morte: in 1.9 s, schermo libero true dopo 1.5 s, col tasto avanti si muove di 1.86 m, checkpoint Tecnici/Logica/Checkpoint/CheckpointSerranda (prima Tecnici/Logica/Checkpoint/CheckpointSerranda); cosa c'è: { "bimbo BambinoCorridoioFiume": "ATTESA false", "bimbo BambinoAcquari": "ATTESA false", "luce di lei": true, "lei": false, "pastelli visibili": 3, "checkpoint": "Tecnici/Logica/Checkpoint/CheckpointSerranda" }
+RP: sala_buio dopo Continua: in 1.9 s, schermo libero true dopo 1.8 s, col tasto avanti si muove di 1.86 m, checkpoint Tecnici/Logica/Checkpoint/CheckpointSerranda (prima Tecnici/Logica/Checkpoint/CheckpointSerranda); cosa c'è: { "bimbo BambinoCorridoioFiume": "ATTESA false", "bimbo BambinoAcquari": "ATTESA false", "luce di lei": true, "lei": false, "pastelli visibili": 3, "checkpoint": "Tecnici/Logica/Checkpoint/CheckpointSerranda" }
+RP: F9 tunnel: true
+RP: tunnel: arrivato in 3.9 s
+RP: tunnel: prima della morte: { "bimbo BambinoCorridoioFiume": "ATTESA false", "bimbo BambinoAcquari": "ATTESA false", "bimbo BambinoGalleria": "ATTESA false", "luce di lei": false, "lei": false, "pastelli visibili": 2, "checkpoint": "SalaSottomarino/Checkpoint_6" }
+RP: tunnel dopo la morte: in 4.3 s, schermo libero true dopo 1.3 s, col tasto avanti si muove di 1.86 m, checkpoint SalaSottomarino/Checkpoint_6 (prima SalaSottomarino/Checkpoint_6); cosa c'è: { "bimbo BambinoCorridoioFiume": "ATTESA false", "bimbo BambinoAcquari": "ATTESA false", "bimbo BambinoGalleria": "ATTESA false", "luce di lei": false, "lei": false, "pastelli visibili": 2, "checkpoint": "SalaSottomarino/Checkpoint_6" }
+RP: tunnel dopo Continua: in 3.9 s, schermo libero true dopo 1.9 s, col tasto avanti si muove di 1.86 m, checkpoint SalaSottomarino/Checkpoint_6 (prima SalaSottomarino/Checkpoint_6); cosa c'è: { "bimbo BambinoCorridoioFiume": "ATTESA false", "bimbo BambinoAcquari": "ATTESA false", "bimbo BambinoGalleria": "ATTESA false", "luce di lei": false, "lei": false, "pastelli visibili": 2, "checkpoint": "SalaSottomarino/Checkpoint_6" }
+RP: difetti 0
+RP: finito
+== f_finale_gioco
+FG: F9 tunnel: true
+FG: arrivato: giocatore (38.0, -30.0, -1.0), checkpoint SalaSottomarino/Checkpoint_6
+FG: morto a 6.0 m dal portello: si riparte da (38.0, -30.0, -1.0), checkpoint SalaSottomarino/Checkpoint_6, a 97.7 m dal portello
+FG: salvataggio su disco: SalaSottomarino/Checkpoint_6
+FG: titolo: voci ["CONTINUA", "NUOVA PARTITA", "OPZIONI", "COMANDI", "ESCI"]
+FG: Continua: giocatore (38.0, -30.0, -1.0), checkpoint SalaSottomarino/Checkpoint_6, a 97.7 m dal portello
+FG: prima volta (dopo Continua): 46.80 s fase schianto
+FG: prima volta (dopo Continua): 49.42 s fase stacca
+FG: prima volta (dopo Continua): 50.40 s fase silenzio
+FG: prima volta (dopo Continua): 51.92 s fase girata
+FG: prima volta (dopo Continua): 53.72 s fase fermi
+FG: prima volta (dopo Continua): 56.23 s fase porge
+FG: prima volta (dopo Continua): 59.25 s fase foglio
+FG: prima volta (dopo Continua): 65.87 s fase nero
+FG: prima volta (dopo Continua): fasi dal portello: ["schianto +2.58", "stacca +5.20", "silenzio +6.18", "girata +7.70", "fermi +9.50", "porge +12.02", "foglio +15.03", "nero +21.65"]; fine_demo true a +22.87 s; lei e bambini insieme 0 fotogrammi; bambini visibili prima della girata false
+FG: prima volta (dopo Continua): 30 s dopo il nero: scena sala_principale.tscn, riepilogo [&"RiepilogoCapitolo"]
+FG: titolo dopo il finale: voci ["CONTINUA", "NUOVA PARTITA", "OPZIONI", "COMANDI", "ESCI"]
+FG: seconda volta: 111.68 s fase schianto
+FG: seconda volta: 114.30 s fase stacca
+FG: seconda volta: 115.28 s fase silenzio
+FG: seconda volta: 116.80 s fase girata
+FG: seconda volta: 118.60 s fase fermi
+FG: seconda volta: 121.12 s fase porge
+FG: seconda volta: 124.13 s fase foglio
+FG: seconda volta: 130.75 s fase nero
+FG: seconda volta: fasi dal portello: ["schianto +2.58", "stacca +5.20", "silenzio +6.18", "girata +7.70", "fermi +9.50", "porge +12.02", "foglio +15.03", "nero +21.65"]; fine_demo true a +22.87 s; lei e bambini insieme 0 fotogrammi; bambini visibili prima della girata false
+FG: seconda volta: 30 s dopo il nero: scena sala_principale.tscn, riepilogo [&"RiepilogoCapitolo"]
+FG: difetti 0
+FG: finito

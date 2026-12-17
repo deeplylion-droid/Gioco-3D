@@ -13,7 +13,7 @@ extends Node
 ## RR:. Senza schermo.
 ## Uso: godot --headless --path . --fixed-fps 60 --script res://tests/run.gd -- res://tests/collaudo/risalita_ripartenze.gd [checkpoint,...]
 
-const TITOLO := "res://scenes/ui/title_screen.tscn"
+const TITOLO := "res://scenes/ui/menu_principale.tscn"
 var difetti: Array[String] = []
 
 
@@ -99,11 +99,16 @@ func _checkpoint(q: String) -> void:
 			return
 		GameState.player.teleport(cp.global_position + Vector3.UP * 0.05, 0.0, 0.0)
 		await _fisica(30)
+		# (se il teletrasporto non l'ha preso, solo_al_buio: lo si prende come se ci fosse entrato)
+		if String(GameState.snapshot.get("checkpoint", "")).find("nfermeria") < 0:
+			GameState.reach_checkpoint(cp)
+			await _fisica(10)
 	var cpn := String(GameState.snapshot.get("checkpoint", ""))
 	print("RR: %s: al checkpoint %s, giocatore %s" % [q, cpn, GameState.player.global_position.snappedf(0.1)])
 	var v := GameState.player.get_instance_id()
 	GameState.kill_player(&"prova")
 	await _misura(q, "dopo la morte", v)
+	# (lei viene quando deve: dopo Continua, perché per la sala al buio si passa dalla serranda e il checkpoint cambia)
 	# Continua
 	GameState._write_disk()
 	GameState.reset_progress()
@@ -117,6 +122,7 @@ func _checkpoint(q: String) -> void:
 	var v2 := GameState.player.get_instance_id() if GameState.player and is_instance_valid(GameState.player) else 0
 	(voci[0] as Button).pressed.emit()
 	await _misura(q, "dopo Continua", v2)
+	await _viene(q)
 
 
 func _stanze_ci_sono(ris: Node) -> bool:
@@ -132,6 +138,10 @@ func _stanze_ci_sono(ris: Node) -> bool:
 ## Ogni fotogramma dal comando: stanze, schermo libero, lei in posa.
 func _misura(q: String, quando: String, vecchio: int) -> void:
 	var f0 := Engine.get_process_frames()
+	var ris0 := _ris()
+	var id0 := ris0.get_instance_id() if ris0 else 0
+	var ricaricata := false
+	var f_scena := -1
 	var f_stanze := -1
 	var f_libero := -1
 	var f_giocatore := -1
@@ -145,11 +155,16 @@ func _misura(q: String, quando: String, vecchio: int) -> void:
 		await get_tree().process_frame
 		var f := Engine.get_process_frames() - f0
 		var g := GameState.player
+		var sc := get_tree().current_scene
 		if f_giocatore < 0 and g and is_instance_valid(g) and g.get_instance_id() != vecchio and g.is_inside_tree() \
-				and not GameState.is_dying and not GameState.is_restoring():
+				and not GameState.is_dying and not GameState.is_restoring() and sc and String(sc.name) != "Caricamento":
 			f_giocatore = f
 		var ris := _ris()
-		var ci := _stanze_ci_sono(ris)
+		if ris and ris.get_instance_id() != id0 and not ricaricata:
+			ricaricata = true
+			f_scena = f
+		# (le stanze contano dalla Risalita nuova, se la scena si ricarica; se no da quando c'è il giocatore nuovo)
+		var ci := _stanze_ci_sono(ris) and (ricaricata or f_giocatore >= 0)
 		if ci and f_stanze < 0:
 			f_stanze = f
 		var libero := f_giocatore >= 0 and Dissolvenza.schermo_libero(get_tree())
@@ -195,8 +210,8 @@ func _misura(q: String, quando: String, vecchio: int) -> void:
 			libera_f = i
 			break
 	var t := func(x: int) -> String: return "%.2f s" % (x / 60.0) if x >= 0 else "mai"
-	print("RR: %s %s: giocatore nuovo a %s, stanze presenti a %s, schermo libero a %s; a schermo libero senza stanze %d fotogrammi, col fondo nero del vano %d; lei in posa %d fotogrammi (%d a schermo libero), vista dalla camera del gioco %d %s; lei libera per gli altri posti %s dopo; checkpoint %s" % [
-			q, quando, t.call(f_giocatore), t.call(f_stanze), t.call(f_libero), buchi, fondo, posa, posa_dopo_libero, posa_vista, dettagli,
+	print("RR: %s %s: Risalita nuova a %s, giocatore nuovo a %s, stanze presenti a %s, schermo libero a %s; a schermo libero senza stanze %d fotogrammi, col fondo nero del vano %d; lei in posa %d fotogrammi (%d a schermo libero), vista dalla camera del gioco %d %s; lei libera per gli altri posti %s dopo; checkpoint %s" % [
+			q, quando, t.call(f_scena), t.call(f_giocatore), t.call(f_stanze), t.call(f_libero), buchi, fondo, posa, posa_dopo_libero, posa_vista, dettagli,
 			t.call(libera_f), GameState.snapshot.get("checkpoint", "")])
 	if f_libero < 0:
 		_difetto("%s %s: lo schermo non torna libero" % [q, quando])
@@ -206,3 +221,51 @@ func _misura(q: String, quando: String, vecchio: int) -> void:
 		_difetto("%s %s: lei in posa su uno strato visibile e nell'inquadratura per %d fotogrammi" % [q, quando, posa_vista])
 	if libera_f < 0:
 		_difetto("%s %s: lei resta occupata per gli altri posti" % [q, quando])
+
+
+## Dopo la ripartenza, lei viene quando deve. Pozze: tolto il turchese, la luce comincia a girare? Ingresso: nella sala
+## al buio, dalla serranda, il giro della luce parte?
+func _viene(q: String) -> void:
+	var s := get_tree().current_scene
+	if q == "pozze":
+		var e := s.find_child("EnigmaPozze", true, false) as EnigmaPozze
+		if e == null:
+			print("RR: pozze: EnigmaPozze non trovato")
+			return
+		var p := GameState.player
+		var f0 := Engine.get_process_frames()
+		e.call(&"_comincia", "turchese")
+		var f_luce := -1
+		for i in 60 * 30:
+			await get_tree().process_frame
+			if e.lei and e.lei.acqua and e.lei.acqua.in_giro():
+				f_luce = Engine.get_process_frames() - f0
+				break
+		print("RR: pozze dopo la ripartenza: tolto il turchese, la luce gira a %s (LeiPozze %s), lei in posa %s" % ["%.2f s" % (f_luce / 60.0) if f_luce >= 0 else "MAI in 30 s",
+				e.lei.nome_fase() if e.lei else "-", e.lei.acqua.get(&"_riscaldo") if e.lei else "-"])
+		if f_luce < 0:
+			_difetto("pozze dopo la ripartenza: tolto il turchese la luce di lei non gira")
+	elif q == "ingresso":
+		var buio := s.find_child("*", true, false)
+		for n in s.find_children("*", "LeiSalaAlBuio", true, false):
+			buio = n
+		var cp: Node3D = null
+		for n in s.find_children("CheckpointSerranda", "", true, false):
+			cp = n
+		if not (buio is LeiSalaAlBuio) or cp == null:
+			print("RR: sala al buio non trovata")
+			return
+		GameState.player.teleport(cp.global_position + Vector3.UP * 0.05, 0.0, 0.0)
+		await _fisica(20)
+		GameState.player.teleport(cp.global_position + Vector3(0, 0.05, -2.5), 0.0, 0.0)
+		var f0 := Engine.get_process_frames()
+		var f_giro := -1
+		for i in 60 * 30:
+			await get_tree().process_frame
+			if (buio as LeiSalaAlBuio).stato != LeiSalaAlBuio.Stato.ATTESA:
+				f_giro = Engine.get_process_frames() - f0
+				break
+		print("RR: sala al buio dopo una ripartenza nella risalita: il giro della luce parte a %s (stato %s, luci %s)" % ["%.2f s" % (f_giro / 60.0) if f_giro >= 0 else "MAI in 30 s",
+				LeiSalaAlBuio.Stato.keys()[(buio as LeiSalaAlBuio).stato], GameState.luci])
+		if f_giro < 0 and GameState.luci == GameState.Luci.BLACKOUT:
+			_difetto("sala al buio dopo una ripartenza nella risalita: il giro non parte")

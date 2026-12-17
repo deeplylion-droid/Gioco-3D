@@ -92,8 +92,36 @@ func _run() -> void:
 	var partito := false
 	var ferma_n := 0
 	var ultima := Vector3.INF
-	for i in 60 * 180:
+	var colore := "viola"
+	var passerella := g.global_position
+	var guardo := g.camera.global_transform
+	var fuori := false
+	var t_fuori := 0
+	# (ferma: la luce resta accesa e ferma all'ultima pozza del tratto quando lei non può ripartire. Col giocatore fuori
+	# dalla zona se ne va (AcquaDiLei.lascia); resta invece se lei è «altrove»: una lei in scena da un'altra parte, il
+	# gruppo LEI_IN_SCENA, come quando un altro specchio o una scena la usa. Si mette una lei finta in quel gruppo mentre la
+	# luce è in un tratto, e la si toglie subito dopo il comando. L'agnellino spento: non c'entra.)
+	var finta: Node3D = null
+	if modo == "ferma":
+		for ag in e.find_children("*", "AgnellinoPozze", true, false):
+			ag.set(&"attivo", false)
+	for i in 60 * 240:
 		await get_tree().physics_frame
+		if modo == "ferma":
+			t_fuori += 1
+			if finta == null and t_fuori > 120 and lei.acqua.in_giro():
+				finta = Node3D.new()
+				finta.name = "LeiFintaAltrove"
+				add_child(finta)
+				finta.global_position = passerella + Vector3(0, 0, 30.0)
+				finta.add_to_group(AcquaDiLei.LEI_IN_SCENA)
+				fuori = true
+				t_fuori = 0
+			elif finta != null and t_fuori > 60 * 20:
+				finta.queue_free()
+				finta = null
+				fuori = false
+				t_fuori = 0
 		var l := AcquaDiLei._luce
 		if l == null or not l.is_visible_in_tree() or l.light_energy < 0.3:
 			ferma_n = 0
@@ -103,19 +131,30 @@ func _run() -> void:
 		var mosso := l.global_position.distance_to(ultima) if ultima != Vector3.INF else 1.0
 		ultima = l.global_position
 		ferma_n = ferma_n + 1 if mosso < 0.002 else 0
-		if pz[1] == "viola" and lei.acqua.fase == AcquaDiLei.Fase.LONTANA and (modo == "gira" and mosso > 0.002 or modo == "ferma" and ferma_n >= 10):
+		if modo == "gira" and pz[1] == "viola" and lei.acqua.fase == AcquaDiLei.Fase.LONTANA and mosso > 0.002:
+			partito = true
+			break
+		if modo == "ferma" and fuori and ferma_n >= 30 and (pz[1] == "viola" or pz[1] == "arancione") and pz[2] == "piena" \
+				and lei.acqua.fase == AcquaDiLei.Fase.LONTANA:
+			colore = pz[1]
 			partito = true
 			break
 	if not partito:
-		print("LS: la luce non passa (o non si ferma) sotto il viola in 180 s")
+		print("LS: la luce non passa (o non si ferma) sotto il viola o l'arancione in 240 s")
 		get_tree().quit()
 		return
+	if modo == "ferma":
+		print("LS: la luce è ferma da %d fotogrammi (in giro %s, lei altrove %s) sotto la pozza %s" % [ferma_n, lei.acqua.in_giro(), lei.acqua.lei_altrove(), colore])
 	RenderingServer.render_loop_enabled = true
 	_f0 = Engine.get_physics_frames()
 	var l0 := AcquaDiLei._luce
-	print("LS: la luce è sotto %s (viola, %s), energia %.2f: comincia a svuotarsi il viola" % [_pozza(l0.global_position)[0].name, "ferma" if modo == "ferma" else "in giro", l0.light_energy])
-	await _scatta("%s_0_luce_sotto_il_viola_prima" % modo)
-	e.call(&"_comincia", "viola")
+	print("LS: la luce è sotto %s (%s, %s), energia %.2f: comincia a svuotarsi il %s" % [_pozza(l0.global_position)[0].name, colore, "ferma" if modo == "ferma" else "in giro", l0.light_energy, colore])
+	await _scatta("%s_0_luce_sotto_il_%s_prima" % [modo, colore])
+	e.call(&"_comincia", colore)
+	# (la lei finta se ne va subito dopo il comando: se la luce restasse lì, lei ripartirebbe da quella pozza)
+	if finta:
+		finta.free()
+		finta = null
 	var n := 0
 	var prima := l0.light_energy
 	var salite := 0
