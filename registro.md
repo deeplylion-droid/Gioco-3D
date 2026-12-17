@@ -421,3 +421,7 @@ Alla ripartenza, nell'ordine:
 - Build 50153466975: al passo 110 dalle 22:11 (nella seconda candidata quel passo è durato 32 min, poi altri 22 min fino alla fine): fine attesa verso le 23:05-23:15 UTC.
 - Collaudo: fogli prima/dopo delle grate dalle stesse camere (grata_c2_prima_dopo.jpg, grata_interni_prima_dopo.jpg, 254e923c), guardati: prima la scatola sospesa, dopo lì non c'è più niente e la catena col lucchetto sta sul traverso. Verdetto invariato. Detto al collaudo di non fare altri giri.
 - Messaggio di unione: riga della Prova su Vulkan completata; resta «DA COMPLETARE» la riga della Build.
+
+### 17 dic 22:51 UTC — controllo delle 22:50: Build della finale ancora al passo 110
+- Build 50153466975 al passo 110 dalle 22:11:12 (39 min; nella seconda candidata 32 min, ma senza test_tunnel_posto_pipeline, che qui è il sesto test del passo: guardia propria di 90 s a giro per 4 giri, quindi non può restare appeso). La finale è arrivata al passo 110 in 86 min contro i 66 della seconda: runner più lento di circa 1,3 volte. Stima: fine del passo ~23:00, fine della Build ~23:25-23:30 UTC. LIMITE del lavoro: 180 min = 23:44:50 UTC; margine stretto (se scade, il lavoro è annullato e va rilanciato intero).
+- Vulkan verde, collaudo superato: manca solo la Build. Prossimo controllo: 23:15 UTC (già programmato), poi 23:45.
