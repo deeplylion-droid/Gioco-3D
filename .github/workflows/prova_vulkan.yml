@@ -12,6 +12,11 @@
 # liberato ("previously freed") o un errore interno del motore ("ERROR: BUG", per esempio "indexing did not unpair
 # geometries from light", che c'era nella ripartenza della torre della 0.3.17), che nell'export release sono segfault.
 # Il coordinatore lo guarda verde prima di ogni unione in main, come il collaudo. Dura circa 50 minuti.
+# SOLO SU lavoro/controllo-vulkan (diagnosi del 17 dicembre, coordinatore): primo_avvio si ferma dalla 0.3.25 col gioco
+# vivo fino al timeout. Qui restano solo primo_avvio (dalla torre) e primo_avvio_inizio (la nuova partita, la partenza
+# vera del gioco), entrambe col profilo nuovo e senza --preset; niente job di debug. Un cane da guardia: se per 15 minuti
+# non arriva nessuna riga PROVA, SIGINT al gioco sotto gdb e backtrace completo di tutti i thread; ogni minuto lo stato
+# dei thread (State e wchan) e la CPU per thread. Tutti i log caricati sempre.
 name: Prova su Vulkan
 
 on:
@@ -69,6 +74,19 @@ jobs:
           python3 tools/godot_vram_textures.py godot
           godot --headless --path godot --import
 
+      - name: (solo su questo branch) lo stack GDScript nel gestore dei crash, per la diagnosi
+        run: |
+          # nel runner, non nel repository: con always_track_call_stacks il gestore dei crash dell'export release stampa
+          # anche lo stack GDScript; il cane da guardia, dopo il backtrace di gdb, manda SIGSEGV al thread principale
+          python3 - <<'EOF'
+          p = "godot/project.godot"
+          s = open(p).read()
+          riga = "settings/gdscript/always_track_call_stacks=true\n"
+          s = s.replace("[debug]\n", "[debug]\n\n" + riga, 1) if "[debug]\n" in s else s + "\n[debug]\n\n" + riga
+          open(p, "w").write(s)
+          EOF
+          grep -n -A3 '^\[debug\]' godot/project.godot
+
       - name: Esporta Linux
         run: |
           mkdir -p build/linux
@@ -90,7 +108,8 @@ jobs:
       matrix:
         # primo_avvio: la torre col profilo nuovo e senza --preset, come il primo avvio vero di un giocatore (la qualità
         # automatica entrando nella sala; collaudo della 0.3.22: lì l'exe andava in segfault)
-        partenza: [torre, inseguimento, tunnel, fiume, primo_avvio]
+        # (solo su questo branch: le due partenze della diagnosi del primo avvio)
+        partenza: [primo_avvio, primo_avvio_inizio]
     steps:
       - uses: actions/download-artifact@v4
         with:
@@ -126,6 +145,12 @@ jobs:
             preset=""
             rm -rf "$HOME/.local/share/godot/app_userdata/Jilly Jubilee" "$HOME/.local/share/godot/app_userdata/Splash Lagoon"
           fi
+          # la partenza vera del gioco: la nuova partita dal titolo (MenuPrincipale: --partenza=inizio), profilo nuovo
+          if [ "$p" = primo_avvio_inizio ]; then
+            partenza=inizio
+            preset=""
+            rm -rf "$HOME/.local/share/godot/app_userdata/Jilly Jubilee" "$HOME/.local/share/godot/app_userdata/Splash Lagoon"
+          fi
           # la memoria della macchina ogni 5 s, nel log del job (resta anche se il runner muore)
           ( while sleep 5; do
               pid=$(pgrep -f 'gioco/JillyJubilee.x86_64 --rendering' | tail -1)
@@ -134,13 +159,42 @@ jobs:
           M=$!
           ( sleep 20; tail -F "$prova" 2>/dev/null | sed 's/^/PROVA_LIVE /' ) &
           T=$!
+          # il cane da guardia (diagnosi): ogni minuto lo stato di ogni thread del gioco (nome, State, wchan, CPU) in
+          # diag_$p.txt; se per 15 minuti non arriva nessuna riga PROVA (il file della prova fermo), SIGINT al gioco:
+          # gdb si ferma e stampa il backtrace completo di tutti i thread, poi la prova finisce
+          ( inizio=$(date +%s)
+            while sleep 60; do
+              pid=$(pgrep -f 'gioco/JillyJubilee.x86_64 --rendering' | tail -1)
+              [ -z "$pid" ] && continue
+              {
+                echo "=== THREAD $(date +%T) pid=$pid $(ps -o etime=,time=,pcpu=,rss= -p $pid)"
+                echo "--- carico: $(cat /proc/loadavg); memoria libera $(( $(awk '/MemAvailable/{print $2}' /proc/meminfo) / 1024 )) MB; swap in/out $(awk '/^pswpin|^pswpout/{printf "%s=%s ", $1, $2}' /proc/vmstat)"
+                for t in /proc/$pid/task/*; do
+                  echo "$(basename $t) $(cat $t/comm 2>/dev/null) $(awk '/^State/{print $2 $3}' $t/status 2>/dev/null) wchan=$(cat $t/wchan 2>/dev/null) cpu_tick=$(awk '{print $14+$15}' $t/stat 2>/dev/null)"
+                done
+                echo "--- CPU per thread (top)"
+                top -b -H -n 1 -p $pid 2>/dev/null | sed -n '7,22p'
+              } >> diag_$p.txt
+              ultimo=$(stat -c %Y "$prova" 2>/dev/null || echo $inizio)
+              adesso=$(date +%s)
+              if [ $(( adesso - ultimo )) -ge 900 ] && [ $(( adesso - inizio )) -ge 900 ]; then
+                echo "CANE DA GUARDIA $(date +%T): nessuna riga PROVA da $(( (adesso - ultimo) / 60 )) min: SIGINT al gioco (pid $pid) per il backtrace" | tee -a diag_$p.txt
+                awk '/^=== THREAD/{b=""} {b=b $0 "\n"} END{printf "%s", b}' diag_$p.txt | head -80
+                kill -INT $pid
+                break
+              fi
+            done ) &
+          W=$!
           set +e
-          timeout 160m xvfb-run -a -s "-screen 0 640x360x24" gdb -q -batch -ex run -ex bt -ex "thread apply all bt 15" \
+          timeout 160m xvfb-run -a -s "-screen 0 640x360x24" gdb -q -batch -ex "set pagination off" -ex "handle SIGINT stop print" \
+            -ex run -ex bt -ex "info threads" -ex "thread apply all bt" \
+            -ex "handle SIGSEGV nostop noprint pass" -ex "thread 1" -ex "signal SIGSEGV" \
             --args gioco/JillyJubilee.x86_64 --rendering-driver vulkan --resolution 640x360 -- \
             --partenza=$partenza $preset --muori-dopo=20 --resta=60 --fotogrammi=$FOTOGRAMMI --registro-prova="$prova" \
             > godot_$p.log 2>&1
           codice=$?
-          kill $M $T 2>/dev/null; pkill -f 'tail -F' || true
+          kill $M $T $W 2>/dev/null; pkill -f 'tail -F' || true
+          guardia=$(grep -c 'CANE DA GUARDIA' diag_$p.txt 2>/dev/null)
           # l'esito per il verdetto: arrivato, arrivato di nuovo dopo la morte, restato, uscita normale, picco
           arrivato=$(grep -c 'PROVA: ARRIVATO a' "$prova")
           di_nuovo=$(grep -c 'PROVA: ARRIVATO DOPO LA MORTE' "$prova")
@@ -160,9 +214,11 @@ jobs:
           swap_max=$(grep -o 'swap_usato=[0-9]*' mem_$p.txt 2>/dev/null | grep -o '[0-9]*' | sort -n | tail -1)
           echo "$p arrivato=$arrivato di_nuovo=$di_nuovo restato=$restato normale=$normale picco=${picco:-0}" \
             "fotogrammi=${fotogrammi:-0} codice=$codice scaduto=$scaduto oom=$oom rss_max=${rss_max:-0} swap_max=${swap_max:-0}" \
-            "qualita=$qualita albero_nullo=$albero_nullo segnale=${segnale:-nessuno}" | tee esito_$p.txt
-          echo "--- segnali e backtrace:"
-          grep -E 'received signal|^#[0-9]+ ' godot_$p.log | head -40
+            "qualita=$qualita albero_nullo=$albero_nullo guardia=${guardia:-0} segnale=${segnale:-nessuno}" | tee esito_$p.txt
+          echo "--- segnali e backtrace (tutti i thread; completo in godot_$p.log):"
+          grep -E 'received signal|^Thread [0-9]+ |^\* |^  [0-9]+ +Thread|^#[0-9]+ ' godot_$p.log | head -400
+          echo "--- le ultime righe del gioco prima del backtrace:"
+          grep -v -E '^#[0-9]+ |^Thread ' godot_$p.log | grep -B40 -m1 'received signal' | head -60
           exit 0
 
       - uses: actions/upload-artifact@v4
@@ -174,110 +230,11 @@ jobs:
             godot_*.log
             prova_*.log
             mem_*.txt
-          retention-days: 14
-
-  # La stessa prova col binario di Godot (una build di debug), in parallelo all'export: lì una chiamata su un oggetto
-  # già liberato è un errore nel registro ("previously freed"), nell'export release un segfault (il crash delle
-  # ripartenze della 0.3.17 su Vulkan si vedeva solo in release). Il cancello resta l'export; questo dice dove.
-  debug:
-    runs-on: ubuntu-latest
-    # checkout circa 5 min, import 12, prova al più 110: l'esito si scrive sempre
-    timeout-minutes: 160
-    strategy:
-      fail-fast: false
-      matrix:
-        partenza: [torre, inseguimento, tunnel]
-    steps:
-      - uses: actions/checkout@v4
-
-      - name: Cache di Godot e dei template
-        uses: actions/cache@v4
-        with:
-          path: |
-            ${{ env.GODOT_BIN_DIR }}
-            ~/.local/share/godot/export_templates
-          key: godot-${{ env.GODOT_VERSION }}-templates-v1
-
-      - name: Scarica Godot
-        run: |
-          bash tools/godot_ci_setup.sh
-          echo "$GODOT_BIN_DIR" >> "$GITHUB_PATH"
-
-      - name: Spazio sul disco (l'import e l'export riempivano il runner su ubuntu-26.04)
-        run: |
-          df -h / | tail -1
-          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /usr/local/.ghcup /opt/hostedtoolcache/CodeQL || true
-          df -h / | tail -1
-
-      - name: Importa il progetto (come la build)
-        run: |
-          godot --headless --path godot --import
-          python3 tools/godot_vram_textures.py godot
-          godot --headless --path godot --import
-          python3 tools/godot_vram_textures.py godot
-          godot --headless --path godot --import
-
-      - name: Swap da 24 GB, Vulkan software e Xvfb
-        run: |
-          # (lo swap da 16 GB arrivava pieno, 16383 MB, con rss 15 GB: il posto per 24 si fa togliendo dotnet, android e
-          # ghc, che la prova non usa, circa 20 GB)
-          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /usr/local/.ghcup || true
-          df -h / | tail -1
-          sudo swapoff -a || true
-          (sudo fallocate -l 24G /swapfile_prova || sudo fallocate -l 16G /swapfile_prova) && sudo chmod 600 /swapfile_prova
-          sudo mkswap /swapfile_prova > /dev/null && sudo swapon /swapfile_prova
-          sudo apt-get update -qq
-          sudo apt-get install -y -qq mesa-vulkan-drivers xvfb > /dev/null
-
-      - name: Strati e luci col motore vero, anche la morte a metà del riscaldamento (test_strati_luci, una volta sola)
-        if: matrix.partenza == 'torre'
-        run: |
-          set +e
-          timeout 20m xvfb-run -a -s "-screen 0 640x360x24" godot --path godot --rendering-driver vulkan \
-            --resolution 640x360 --script res://tests/run.gd -- res://tests/test_strati_luci.gd > godot_debug_strati.log 2>&1
-          codice=$?
-          grep -E 'PROVA STRATI|  ok  |  FAIL|RISULTATO|ERROR: BUG|SCRIPT ERROR' godot_debug_strati.log
-          bug=$(grep -c 'ERROR: BUG' godot_debug_strati.log)
-          script=$(grep -c 'SCRIPT ERROR' godot_debug_strati.log)
-          ok=$(grep -c 'RISULTATO: [0-9]* controlli ok, 0 falliti' godot_debug_strati.log)
-          echo "strati bug=$bug script=$script ok=$ok codice=$codice" | tee esito_debug_strati.txt
-          exit 0
-
-      - name: Partenza ${{ matrix.partenza }} in debug, morte e ripartenza, 60 s
-        run: |
-          p=${{ matrix.partenza }}
-          prova="$PWD/prova_debug_$p.log"
-          L=godot_debug_$p.log
-          set +e
-          timeout 110m xvfb-run -a -s "-screen 0 640x360x24" godot --path godot --rendering-driver vulkan \
-            --resolution 640x360 -- --partenza=$p --preset=basso --muori-dopo=20 --resta=60 --fotogrammi=$FOTOGRAMMI \
-            --registro-prova="$prova" > $L 2>&1
-          codice=$?
-          echo "CODICE D'USCITA: $codice"
-          scaduto=$([ $codice -eq 124 ] && echo 1 || echo 0)
-          oom=$( (sudo dmesg 2>/dev/null; sudo journalctl -k -q 2>/dev/null) | grep -ciE 'out of memory|oom-kill|oom_reaper')
-          grep -E 'PROVA: ' "$prova" | tail -6
-          liberati=$(grep -c -E 'previously freed|freed instance' $L)
-          bug=$(grep -c 'ERROR: BUG' $L)
-          echo "chiamate su oggetti liberati: $liberati; errori interni del motore (ERROR: BUG): $bug"
-          grep -n -B2 -A10 -E 'previously freed|freed instance' $L | head -60
-          grep -n -E 'PROVA: |ERROR: BUG' $L | awk '/ERROR: BUG/{if(!b){print; b=1} last=$0; next} {print} END{if(last) print last}'
-          echo "$p liberati=$liberati bug=$bug restato=$(grep -c 'PROVA: RESTATO' "$prova") codice=$codice scaduto=$scaduto oom=$oom" \
-            | tee esito_debug_$p.txt
-          exit 0
-
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: esito-debug-${{ matrix.partenza }}
-          path: |
-            esito_debug_*.txt
-            godot_debug_*.log
-            prova_debug_*.log
+            diag_*.txt
           retention-days: 14
 
   verdetto:
-    needs: [partenza, debug]
+    needs: [partenza]
     if: always()
     runs-on: ubuntu-latest
     steps:
@@ -286,96 +243,15 @@ jobs:
           pattern: esito-*
           merge-multiple: true
 
-      - name: Le regole (bloccanti)
+      - name: Gli esiti della diagnosi (solo su questo branch, non bloccante per le altre partenze)
         run: |
-          cat esito_*.txt || true
-          python3 - <<'EOF'
-          import os, re, sys
-          def causa(e, riga=""):
-              # perché una prova non è andata: la macchina (memoria del runner, tempo scaduto) o il gioco (un segnale)
-              m = re.search(r"segnale=(SIG[A-Z]+)", riga)
-              sig = m.group(1) if m else ""
-              # senza gdb (il job di debug) il segnale c'è solo nel codice d'uscita: 128 + il numero del segnale
-              codice = e.get("codice", 0)
-              if not sig and codice > 128 and codice != 124:
-                  nomi = {6: "SIGABRT", 7: "SIGBUS", 8: "SIGFPE", 9: "SIGKILL", 11: "SIGSEGV", 15: "SIGTERM"}
-                  sig = nomi.get(codice - 128, f"segnale {codice - 128}")
-              if e.get("oom", 0) > 0 or sig == "SIGKILL":
-                  return ("MEMORIA DEL RUNNER (OOM: il kernel ha ucciso il processo; non è un crash del gioco; "
-                          f"rss max {e.get('rss_max', 0)} MB, swap max {e.get('swap_max', 0)} MB)")
-              if e.get("scaduto", 0) > 0:
-                  return "TEMPO SCADUTO (timeout: il gioco era ancora vivo; non è un crash)"
-              if sig:
-                  return f"SEGNALE {sig} DEL GIOCO (crash; il backtrace, se c'è gdb, è nel log del job)"
-              return f"codice d'uscita {e.get('codice', '?')}, senza segnale né OOM"
-          esiti = {}
-          righe = {}
-          for p in ["torre", "inseguimento", "tunnel", "fiume", "primo_avvio"]:
-              try:
-                  riga = open(f"esito_{p}.txt").read()
-              except OSError:
-                  print(f"ROSSO {p}: nessun esito: il runner è morto prima di scriverlo, quasi sempre la MEMORIA DEL "
-                        "RUNNER (non è un crash del gioco: vedi le ultime righe MEM nel log del job)")
-                  esiti[p] = None
-                  continue
-              righe[p] = riga
-              esiti[p] = {k: int(v) for k, v in re.findall(r"(\w+)=(\d+)", riga)}
-          rosso = [p for p, e in esiti.items() if e is None]
-          for p, e in esiti.items():
-              if e is None:
-                  continue
-              for k, cosa in [("arrivato", "non arriva"), ("di_nuovo", "non arriva di nuovo dopo la morte"),
-                              ("restato", "non resta 60 s e i fotogrammi"), ("normale", "non esce normalmente")]:
-                  if e.get(k, 0) < 1:
-                      print(f"ROSSO {p}: {cosa}: {causa(e, righe[p])}")
-                      rosso.append(p)
-              if p == "primo_avvio" and (e.get("qualita", 0) < 1 or e.get("albero_nullo", 0) > 0):
-                  print(f"ROSSO primo_avvio: la qualità automatica {'non è partita' if e.get('qualita', 0) < 1 else 'è partita'}, "
-                        f"{e.get('albero_nullo', 0)} errori dell'albero nullo")
-                  rosso.append(p)
-              print(f"{p}: {e.get('fotogrammi', 0)} fotogrammi di gioco dopo il riarrivo, rss max {e.get('rss_max', 0)} MB, "
-                    f"swap max {e.get('swap_max', 0)} MB")
-          margine = int(os.environ.get("MARGINE_PICCO", "10"))
-          fiume = (esiti.get("fiume") or {}).get("picco", 0)
-          if fiume > 0:
-              limite = fiume * (100 + margine) // 100
-              for p in ["torre", "inseguimento", "tunnel"]:
-                  pic = (esiti.get(p) or {}).get("picco", 0)
-                  print(f"picco video {p} {pic} MB, fiume {fiume} MB, limite {limite} MB")
-                  if pic > limite:
-                      print(f"ROSSO {p}: picco della memoria video {pic} MB oltre il fiume più il {margine}% ({limite} MB)")
-                      rosso.append(p)
-          else:
-              print("ROSSO fiume: nessun picco del fiume, il confronto non si fa")
-              rosso.append("fiume")
-          for p in ["torre", "inseguimento", "tunnel"]:
-              try:
-                  e = {k: int(v) for k, v in re.findall(r"(\w+)=(\d+)", open(f"esito_debug_{p}.txt").read())}
-              except OSError:
-                  print(f"ROSSO {p} (debug): nessun esito")
-                  rosso.append(p + " debug")
-                  continue
-              if e.get("liberati", 0) > 0:
-                  print(f"ROSSO {p} (debug): {e['liberati']} chiamate su oggetti già liberati (in release è un segfault)")
-                  rosso.append(p + " debug")
-              if e.get("bug", 0) > 0:
-                  print(f"ROSSO {p} (debug): {e['bug']} ERROR: BUG del motore (in release può essere un segfault)")
-                  rosso.append(p + " debug")
-              if e.get("restato", 0) < 1:
-                  print(f"ROSSO {p} (debug): non resta 60 s e i fotogrammi: {causa(e)}")
-                  rosso.append(p + " debug")
-          # gli strati e le luci col motore vero (test_strati_luci, nel job di debug della torre)
-          try:
-              e = {k: int(v) for k, v in re.findall(r"(\w+)=(\d+)", open("esito_debug_strati.txt").read())}
-              if e.get("bug", 0) > 0 or e.get("script", 0) > 0 or e.get("ok", 0) < 1:
-                  print(f"ROSSO strati: test_strati_luci con {e.get('bug', 0)} ERROR: BUG, {e.get('script', 0)} SCRIPT ERROR, "
-                        f"controlli {'ok' if e.get('ok', 0) else 'non tutti ok'} (codice {e.get('codice', '?')})")
-                  rosso.append("strati")
-              else:
-                  print("strati: test_strati_luci ok, 0 ERROR: BUG, 0 SCRIPT ERROR")
-          except OSError:
-              print("ROSSO strati: nessun esito di test_strati_luci")
-              rosso.append("strati")
-          print("RISULTATO:", "rosso (" + ", ".join(sorted(set(rosso))) + ")" if rosso else "verde")
-          sys.exit(1 if rosso else 0)
-          EOF
+          for p in primo_avvio primo_avvio_inizio; do
+            echo "== $p"
+            cat esito_$p.txt 2>/dev/null || echo "nessun esito: il runner è morto prima di scriverlo (vedi le righe MEM)"
+            grep 'CANE DA GUARDIA' diag_$p.txt 2>/dev/null || true
+          done
+          ok=1
+          for p in primo_avvio primo_avvio_inizio; do
+            grep -q 'arrivato=1 di_nuovo=1 restato=1 normale=1' esito_$p.txt 2>/dev/null || ok=0
+          done
+          [ $ok = 1 ] && echo "RISULTATO: verde" || { echo "RISULTATO: rosso"; exit 1; }
