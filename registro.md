@@ -339,3 +339,9 @@ Alla ripartenza, nell'ordine:
 - Chiesto: unire b69b925a, prove prima del push (test_acquari due volte), un push con la CI, SHA/run/esito.
 - DA TENERE D'OCCHIO (lista della revisione): test_acquari ha fallito una volta 3 controlli del portone con «AttesaZone: torre non ancora pronta» dopo 28 s, sulla base 6a0815d4 (senza la correzione del posto a bassa priorità); poi 84/84 due volte. Verificare se ricompare sulla candidata finale (CI e prova di mascotte).
 - Mandata all'utente l'immagine compatta degli otto riquadri 2× (lancia_livelli_compatta.jpg, ritaglio della striscia, nessuno scatto nuovo).
+
+### 17 dic 21:42 UTC — lancia: correzione chiesta dopo l'accettazione (errore mio)
+- Mascotte sulla sporgenza bianca: non è la tacca né un vertice di lancia o guanto; forse i puntini di bagnato; non ne è sicura senza scatto.
+- Ingrandita la striscia (fascia_zoom) e letto godot/scripts/player/reservoir_gauge.gd su dd4c5027: la fascia è un CylinderMesh COI TAPPI (raggio 1,12×, alta il 6%), cioè un disco pieno che taglia il tubicino: a un quarto e a vuoto si vede un coperchio bianco in mezzo al tubo. Incoerenza che non avevo visto quando ho accettato (avevo guardato solo i riquadri 2×). Lezione: prima di accettare un oggetto nuovo, ingrandire lo scatto e leggere come è costruito.
+- Chiesto a mascotte, nello stesso push: fascia ad anello (cap_top/cap_bottom false, cull disabilitato), due scatti ravvicinati («un quarto», «vuoto»), e con quelli chiarire la sporgenza (uno scatto con la fascia nascosta solo se c'è ancora).
+- All'utente avevo scritto «la lancia è a posto» e mandato l'immagine: va corretto nel prossimo messaggio.
