@@ -92,7 +92,7 @@ var _getto := 0.0
 var _ultimo_getto := -1
 var _muso: WaterHitbox
 var _scia: MeshInstance3D
-## 0 mentre segue, 1 mentre attacca (sfumato in 0,4 s): la scia corta dai lati della testa
+## 0 mentre segue, 1 mentre attacca (sfumato in 0,15 s): niente baffi, l'anello intorno alla testa
 var _scia_attacco := 0.0
 var _cam_da := Transform3D.IDENTITY
 var _cam_locale := Transform3D.IDENTITY
@@ -243,18 +243,17 @@ func _metti() -> void:
 	var p := _posizione_dietro(dietro)
 	var avanti := _verso_dietro(dietro)
 	squalo.global_transform = Transform3D(Basis.looking_at(avanti, Vector3.UP, true), p + Vector3.DOWN * _affondo)
-	# (quando attacca la scia parte dai lati della testa, corta e più debole: comanda la testa)
+	# (con la testa fuori niente baffi né collare della pinna: l'anello intorno alla testa; sfuma in 0,15 s: la testa esce già nei primi 0,3 s di fiume_emerge)
 	var attacca := stato == Stato.ATTACCO
-	_scia_attacco = move_toward(_scia_attacco, 1.0 if attacca else 0.0, get_physics_process_delta_time() / 0.4)
-	_scia.global_transform = Transform3D(Basis.looking_at(avanti, Vector3.UP, true),
-			p + Vector3.UP * 0.01 + avanti.normalized() * SCIA_ATTACCO_AVANTI * _scia_attacco)
+	_scia_attacco = move_toward(_scia_attacco, 1.0 if attacca else 0.0, get_physics_process_delta_time() / 0.15)
+	_scia.global_transform = Transform3D(Basis.looking_at(avanti, Vector3.UP, true), p + Vector3.UP * 0.01)
 	var vis := _affondo < 0.35
 	_scia.visible = vis and squalo.visible
 	var mat := _scia.material_override as ShaderMaterial
-	mat.set_shader_parameter(&"forza", clampf(1.0 - _affondo / 0.35, 0.0, 1.0) * lerpf(1.0, SCIA_ATTACCO_FORZA, _scia_attacco))
-	mat.set_shader_parameter(&"corta", _scia_attacco)
-	# (il collare intorno alla pinna solo finché la pinna è fuori: non quando la testa esce per attaccare)
+	mat.set_shader_parameter(&"forza", clampf(1.0 - _affondo / 0.35, 0.0, 1.0))
+	mat.set_shader_parameter(&"baffi", 1.0 - _scia_attacco)
 	mat.set_shader_parameter(&"collare", 1.0 - _scia_attacco)
+	mat.set_shader_parameter(&"testa", ANELLO_TESTA_FORZA * _scia_attacco)
 
 
 func _posizione_dietro(m: float) -> Vector3:
@@ -444,9 +443,12 @@ const SCIA_LUNGA := 5.0
 const SCIA_APERTA := 1.55
 const SCIA_MEZZA_LARGA := 0.15
 const COLLARE_LARGO := 0.28
-## Quando attacca la scia parte dai lati della testa: di quanto va avanti (m), e quanto è forte (rispetto a quando segue).
-const SCIA_ATTACCO_AVANTI := 0.45
-const SCIA_ATTACCO_FORZA := 0.6
+## Quando attacca (la testa fuori) i baffi non ci sono: al loro posto un anello di schiuma rotta sul pelo intorno alla
+## testa (decisione del coordinatore del 17 dicembre: da davanti i baffi dietro la testa sembravano orecchie). Dove la
+## testa taglia il pelo in fiume_attacco (misurato sulla pelle deformata, squalo_fiume.py) e quanto è forte l'anello.
+const TESTA_CENTRO := Vector3(0.11, 0.0, 0.54)
+const TESTA_MEZZA := Vector2(0.3, 0.23)
+const ANELLO_TESTA_FORZA := 0.65
 
 
 ## La scia: una V di due strisce (lunghe SCIA_LUNGA, larghe due volte SCIA_MEZZA_LARGA) che si aprono dalla punta della pinna all'indietro
@@ -472,8 +474,17 @@ static func _mesh_scia() -> ArrayMesh:
 				st.set_normal(Vector3.UP)
 				st.set_uv(v[1])
 				st.add_vertex(v[0] + Vector3.UP * 0.002)
-	# il collare: un anello ovale intorno al taglio della pinna, più largo davanti (dove la pinna spinge l'acqua)
-	var giri := 32
+	# il collare: un anello intorno al taglio della pinna, più largo davanti (dove la pinna spinge l'acqua); e l'anello
+	# intorno alla testa quando attacca (COLOR.g = 1)
+	_anello(st, PINNA_CENTRO, PINNA_MEZZA, COLLARE_LARGO, 0.1, Color(1, 0, 0))
+	_anello(st, TESTA_CENTRO, TESTA_MEZZA, 0.3, 0.15, Color(1, 1, 0))
+	return st.commit()
+
+
+## Un anello di schiuma sul pelo intorno all'ovale [param centro] ± [param mezza] (x di lato, y avanti), largo [param largo]
+## m (più [param davanti] m davanti), col colore [param c] (lo shader lo riconosce); UV.x da dentro a fuori, UV.y il giro.
+static func _anello(st: SurfaceTool, centro: Vector3, mezza: Vector2, largo: float, davanti: float, c: Color) -> void:
+	var giri := 40
 	for i in giri:
 		var u0 := float(i) / giri
 		var u1 := float(i + 1) / giri
@@ -481,18 +492,17 @@ static func _mesh_scia() -> ArrayMesh:
 		for u: float in [u0, u1]:
 			var ang := TAU * u
 			var d := Vector2(sin(ang), cos(ang))
-			var dentro := Vector3(d.x * PINNA_MEZZA.x, 0.0, d.y * PINNA_MEZZA.y) * 0.8
-			var largo := COLLARE_LARGO + 0.1 * maxf(d.y, 0.0)
-			var fuori := dentro + Vector3(d.x, 0.0, d.y * 0.6).normalized() * largo
-			anello.append([PINNA_CENTRO + dentro, PINNA_CENTRO + fuori])
+			var dentro := Vector3(d.x * mezza.x, 0.0, d.y * mezza.y) * 0.8
+			var l := largo + davanti * maxf(d.y, 0.0)
+			var fuori := dentro + Vector3(d.x, 0.0, d.y * 0.6).normalized() * l
+			anello.append([centro + dentro, centro + fuori])
 		var quad := [[anello[0][0], Vector2(0.0, u0)], [anello[0][1], Vector2(1.0, u0)], [anello[1][1], Vector2(1.0, u1)],
 			[anello[0][0], Vector2(0.0, u0)], [anello[1][1], Vector2(1.0, u1)], [anello[1][0], Vector2(0.0, u1)]]
 		for v in quad:
-			st.set_color(Color(1, 0, 0))
+			st.set_color(c)
 			st.set_normal(Vector3.UP)
 			st.set_uv(v[1])
 			st.add_vertex(v[0] + Vector3.UP * 0.004)
-	return st.commit()
 
 
 func _anima(nome: StringName, fondi := 0.15) -> void:
