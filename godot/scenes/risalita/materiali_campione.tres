@@ -82,6 +82,8 @@ shader_parameter/forza = null
 shader_parameter/colore = null
 shader_parameter/luce = null
 shader_parameter/collare = null
+shader_parameter/corta = null
+shader_parameter/lunghezza = 5.0
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_6q48n"]
 resource_name = "campione"
