@@ -124,9 +124,14 @@ var _mat_nastro: StandardMaterial3D
 var _mat_fascia: StandardMaterial3D
 var _mat_pav: Material
 var _zone: Array[AABB] = []
+## Il fondo nero dietro il vano della porta del capannone, finché le stanze non sono pronte ([method _fondo_vano]).
+var fondo_vano: MeshInstance3D
 
 
 func _ready() -> void:
+	# (le stanze di questa Risalita non ci sono ancora: lo stato di AttesaZone è statico e dopo una ripartenza diceva
+	# ancora «pronta» per le stanze della sala di prima, come la sala fa per la torre e il tunnel)
+	AttesaZone.non_pronta(&"risalita")
 	# gli stessi materiali dei muri del raccordo (tools/blender/ambienti2_raccordo.py): zoccolo e soffitto di
 	# cemento, sopra lamiere rivettate; in proiezione dal mondo, così i pezzi si continuano
 	_mat_cemento = _materiale("Concrete042C", 2.5)
@@ -483,6 +488,7 @@ func _scala_fiume() -> void:
 	_box(Vector3(0.2, 0.3, porta1 - porta0), Vector3(xc - 0.1, Y + 2.45, (porta0 + porta1) * 0.5), _mat_lamiere)
 	# tra il nostro muro e quello del capannone (x -6,1): il pavimento sotto la porta
 	_box(Vector3(0.5, 0.2, porta1 - porta0), Vector3(xc - 0.25, Y - 0.1, (porta0 + porta1) * 0.5), _mat_pav)
+	_fondo_vano(xc, porta0, porta1)
 	_lampada_rossa(Vector3(x_cima + 1.95, y0 + 2.25, (z0 + z1) * 0.5), Vector3(-1, -0.5, 0))
 	_lampada_rossa(Vector3(xc + 1.95, Y + 2.25, z1 + 1.0), Vector3(-1, -0.5, 0))
 	_lampada_rossa(Vector3(xc + 1.95, Y + 2.25, porta0 - 3.0), Vector3(-1, -0.5, 0))
@@ -493,6 +499,33 @@ func _scala_fiume() -> void:
 		k.name = d[0]
 		k.position = d[1]
 		m.add_child(k)
+
+
+## Dietro il vano della porta del capannone, finché le stanze non sono pronte (AttesaZone "risalita"), un fondo nero
+## opaco: col capannone non ancora costruito dal vano si vedeva il cielo dell'ambiente (df_3, 15 novembre e 17 dicembre;
+## nel gioco solo su un PC molto lento: la porta del ponte che si apre comunque dopo 90 s, o tornando indietro mentre
+## le stanze si ricostruiscono a pezzi). Come quello del tunnel (SalaInseguimento._fondo_porta): appoggiato 4 mm dietro
+## il nostro muro, dal lato del capannone, 5 cm più grande del vano per lato, senza collisioni. Con le stanze pronte
+## si spegne ([method _aggiorna_visibilita]); si riaccende se le stanze si tolgono.
+func _fondo_vano(xc: float, porta0: float, porta1: float) -> void:
+	var q := QuadMesh.new()
+	q.size = Vector2(porta1 - porta0 + 0.1, 2.35)
+	var m := StandardMaterial3D.new()
+	m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	m.albedo_color = Color.BLACK
+	m.disable_fog = true
+	q.material = m
+	var f := MeshInstance3D.new()
+	f.name = "FondoVanoCapannone"
+	f.mesh = q
+	f.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	f.gi_mode = GeometryInstance3D.GI_MODE_DISABLED
+	# il quad guarda verso +Z: girato verso est (verso il corridoio); dal pavimento sotto la porta a 5 cm dietro
+	# l'architrave (il vano è alto 2,3 m)
+	f.transform = Transform3D(Basis(Vector3.UP, PI * 0.5), Vector3(xc - 0.204, Y + 2.35 * 0.5, (porta0 + porta1) * 0.5))
+	f.visible = not AttesaZone.e_pronta(&"risalita")
+	add_child(f)
+	fondo_vano = f
 
 
 ## L'arredo del corridoio del fiume (riscontro dell'utente sulla v0.3.16, "c'è un corridoio vuoto prima della zona del
@@ -1232,6 +1265,10 @@ func carica_subito() -> void:
 
 func _aggiorna_visibilita() -> void:
 	var p: Node3D = GameState.player if GameState.player and is_instance_valid(GameState.player) else null
+	if fondo_vano:
+		var chiuso := not AttesaZone.e_pronta(&"risalita")
+		if fondo_vano.visible != chiuso:
+			fondo_vano.visible = chiuso
 	var dentro := p == null or _vicino(p.global_position)
 	if fiume and fiume.visible != dentro:
 		fiume.visible = dentro
