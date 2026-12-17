@@ -152,8 +152,11 @@ jobs:
               blocco=$(awk '/^=== THREAD/{b=""} {b=b $0 "\n"} END{printf "%s", b}' diag_$p.txt)
               main_d=$(echo "$blocco" | awk -v id=$pid '$1==id{print $NF}')
               occupati=$(echo "$blocco" | awk '$NF ~ /^dtick=/{split($NF,a,"="); if (a[2]>=50) printf "%s:%s:%s ", $2, $3, a[2]}')
-              ultimo=$(stat -c %Y "$prova" 2>/dev/null || echo $inizio)
-              adesso=$(date +%s); fermo=$(( (adesso - ultimo) / 60 ))
+              # (le righe PROVA arrivano nel registro e nell'uscita del gioco: conta quelle di tutti e due)
+              n_prova=$(( $(grep -c 'PROVA' "$prova" 2>/dev/null || echo 0) + $(grep -c 'PROVA' "$L" 2>/dev/null || echo 0) ))
+              adesso=$(date +%s)
+              if [ "$n_prova" != "${n_prova_prima:-}" ]; then n_prova_prima=$n_prova; ultimo=$adesso; fi
+              fermo=$(( (adesso - ${ultimo:-$inizio}) / 60 ))
               echo "GUARDIA $(date +%T) senza_PROVA=${fermo}min principale_${main_d} iowait=${iow}% $vm psi_mem: $psi rss=$(( $(awk '/VmRSS/{print $2}' /proc/$pid/status) / 1024 ))MB thread_occupati(tick/min>=50): $occupati"
               # i backtrace: a 15, 25, 35 e 50 minuti senza righe PROVA, in ogni caso (gdb attacca, scrive e stacca)
               if [ $n_bt -lt 4 ] && [ $fermo -ge ${soglie[$n_bt]} ] && [ $(( adesso - inizio )) -ge 900 ]; then
