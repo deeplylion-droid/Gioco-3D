@@ -243,6 +243,8 @@ func _ready() -> void:
 	if interactor:
 		interactor.setup(self)
 	add_child(SlideFx.new(self))
+	# la vibrazione del joypad: al morso e alla presa, e a impulsi quando lei è vicina
+	add_child(Vibrazione.new())
 	_update_head(1.0)
 	GameState.register_player(self)
 	# Sensibilità, asse Y invertito e oscillazione della camera dalla scheda Controlli delle

@@ -289,6 +289,53 @@ func _run() -> void:
 	if is_instance_valid(ds):
 		ds.queue_free()
 
+	print("6. La vibrazione")
+	Vibrazione.registro = []
+	GameState.player_died.emit(&"medusa")
+	var r: Array = Vibrazione.registro
+	check(r.size() == 1 and r[0][3] == "presa" and r[0][1] >= 0.9 and r[0][2] <= 0.8,
+			"al morso e alla presa un colpo forte e breve %s" % [r])
+	var lei := Node3D.new()
+	lei.add_to_group(&"lei_in_scena")
+	stanza.add_child(lei)
+	var impulsi := func(dist: float, sec: float) -> Array:
+		lei.global_position = p.global_position + Vector3(dist, 0.0, 0.0)
+		Vibrazione.registro = []
+		await _secondi(sec)
+		return (Vibrazione.registro as Array).filter(func(x): return x[3] == "vicina")
+	var lontana: Array = await impulsi.call(20.0, 3.0)
+	var bordo: Array = await impulsi.call(11.0, 6.0)
+	var vicina: Array = await impulsi.call(2.0, 6.0)
+	check(lontana.is_empty(), "lei a 20 m: niente")
+	check(bordo.size() >= 2 and vicina.size() > bordo.size() * 2,
+			"più vicina più impulsi: a 11 m %d in 6 s, a 2 m %d" % [bordo.size(), vicina.size()])
+	var forza_bordo: float = bordo[0][0] if not bordo.is_empty() else 0.0
+	var forza_vicina: float = vicina[0][0] if not vicina.is_empty() else 0.0
+	check(forza_vicina > forza_bordo * 2.0, "e più forti (%.2f contro %.2f)" % [forza_vicina, forza_bordo])
+	var acceso := 0.0
+	for x in vicina:
+		acceso += float(x[2])
+	check(not vicina.is_empty() and acceso / 6.0 < 0.35 and vicina.all(func(x): return float(x[2]) <= 0.1),
+			"a impulsi, mai continua: anche a 2 m vibra il %.0f%% del tempo, impulsi di %.2f s" % [acceso / 6.0 * 100.0, float(vicina[0][2]) if not vicina.is_empty() else 0.0])
+	var g := get_node_or_null(^"/root/Grafica")
+	var spenta: Array = []
+	if g and g.has_method(&"imposta"):
+		g.call(&"imposta", "vibrazione", false)
+		spenta = await impulsi.call(2.0, 2.0)
+		g.call(&"imposta", "vibrazione", true)
+		check(spenta.is_empty() and Vibrazione.accesa(), "con l'opzione spenta niente (%d)" % spenta.size())
+	else:
+		check(false, "l'opzione vibrazione si cambia (Grafica.imposta)")
+	Game.set_paused(true)
+	Vibrazione.registro = []
+	for i in 120:
+		await get_tree().process_frame
+	var in_pausa := (Vibrazione.registro as Array).size()
+	Game.set_paused(false)
+	check(in_pausa == 0, "in pausa niente (%d)" % in_pausa)
+	lei.queue_free()
+	Vibrazione.registro = null
+
 	await _lascia_tutto()
 	print("RISULTATO: %d controlli ok, %d falliti" % [_ok, _ko])
 	get_tree().quit(1 if _ko > 0 else 0)
