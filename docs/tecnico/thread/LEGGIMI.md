@@ -66,3 +66,31 @@ var id := WorkerThreadPool.add_task(lavoro.esegui, true, "facce di un arredo")  
 Gli altri compiti, quelli che fanno solo conti su array già pronti, possono restare a bassa priorità.
 
 È così dal 17 dicembre (`sala_sottomarino.gd`, `_nuovo_compito`: le facce degli arredi e l'involucro della lampada). Prima i compiti del tunnel erano 6 a bassa priorità, in fila sul posto unico, e un caricamento chiesto mentre giravano aspettava tutta la fila. Lo prova `tests/test_tunnel_posto_bassa.gd`, in CI: i compiti del tunnel vengono ritardati apposta di 500 ms ciascuno, poi il principale fa un caricamento nel thread e lo aspetta subito. Prima aspettava 3 s, ora al più un giro (0,5 s).
+
+## Terza regola: un'attesa a fotogrammi in un ciclo controlla di essere ancora nell'albero
+
+Un nodo che può uscire dalla scena (una zona scaricata, una morte, il ritorno al titolo) e che in un ciclo fa `await get_tree().process_frame` si interrompe con un errore appena è fuori dall'albero: `get_tree()` è nullo («Invalid access to property or key 'process_frame' on a base object of type 'null instance'»). La funzione resta a metà: i compiti nel thread non vengono aspettati, le luci e le viste temporanee non vengono liberate.
+
+Quindi, in ogni ciclo con un'attesa a fotogrammi:
+
+```gdscript
+# così sì, se il lavoro si può lasciare: finisce pulito
+for i in fotogrammi:
+	if not is_inside_tree():
+		break        # (o return, se non c'è niente da liberare dopo)
+	await get_tree().process_frame
+
+# così sì, se il lavoro va finito comunque (per esempio dei compiti nel thread da aspettare)
+while not WorkerThreadPool.is_task_completed(compito):
+	await (Engine.get_main_loop() as SceneTree).process_frame
+```
+
+È successo il 17 dicembre, nel collaudo della 0.5.0 (test_continua): `SalaTorre._prepara_triangoli_luci` con la torre già scaricata. Con l'oblò tolto a metà del suo giro di preparazione, la luce rosa restava accesa sulla camera del giocatore.
+
+Il controllo `tools/ci/controllo_attese_albero.py` è nel passo di build.yml «Attese a fotogrammi nei cicli fuori dall'albero». Gira senza Godot, in pochi secondi. Cerca ogni `await get_tree()` dentro un `for` o un `while`. Cade se il ciclo più interno non contiene `is_inside_tree()` e non aspetta da `Engine.get_main_loop()`.
+
+Ne restano fuori:
+- gli autoload, che sono sempre nell'albero;
+- i test, gli strumenti e le prove, che sono la radice della loro scena.
+
+I casi sicuri per altre ragioni vanno in `tools/ci/attese_albero_ammesse.txt`, con la riga «file | funzione | perché». Il test `tests/test_attese_fuori_albero.gd` toglie il nodo dall'albero a metà attesa nei quattro casi corretti. Uno di questi, le pose di lei del tunnel, si prova solo col renderer vero.
