@@ -110,6 +110,7 @@ func _costruisci() -> void:
 	# (prima i checkpoint: EnigmaPozze nel suo _ready cerca CheckpointRisolto)
 	_checkpoint()
 	_enigma()
+	_forme()
 	costruita = true
 
 
@@ -196,6 +197,34 @@ func _stanza() -> void:
 		_box(d[0], d[1] + Vector3(0, -0.13, 0), mat_cemento, false)
 		var gr := _box(Vector3(d[0].x, 0.03, d[0].z), d[1] + Vector3(0, -0.015, 0), mat_grata)
 		gr.name = "Grigliato"
+
+
+## Le forme sui colori (build 0.6.0, FormeColori; spente finché l'opzione è spenta): sulla passerella, davanti a ogni
+## pozza di fuori, una per lato verso la passerella, la forma del suo colore, a 30 cm dal bordino esterno, con la cima
+## verso la pozza (diritta per chi la guarda dalla passerella). Le pozze di dentro non servono: si tolgono i colori da
+## quelle di fuori, e ogni colore ne ha almeno tre.
+func _forme() -> void:
+	var g := N * PASSO * 0.5 + 0.05      # 2,8: il bordino esterno
+	for col in N:
+		for riga in N:
+			var c := EnigmaPozze.colore_di(col, riga)
+			var centro := Vector3((col - (N - 1) * 0.5) * PASSO, 0.0, (riga - (N - 1) * 0.5) * PASSO)
+			var lati: Array[Vector3] = []
+			if col == 0:
+				lati.append(Vector3.LEFT)
+			if col == N - 1:
+				lati.append(Vector3.RIGHT)
+			if riga == 0:
+				lati.append(Vector3.FORWARD)
+			if riga == N - 1:
+				lati.append(Vector3.BACK)
+			for fuori in lati:
+				var p := centro
+				if fuori.x != 0.0:
+					p.x = fuori.x * (g + 0.3)
+				else:
+					p.z = fuori.z * (g + 0.3)
+				FormeColori.metti(self, Transform3D(Basis(Vector3.UP, atan2(fuori.x, fuori.z)), p), c, 0.42)
 
 
 ## Le 25 vasche: il fondo, i bordini fra le pozze (10 cm) e quelli esterni, tutto in piastrelle bianche, a filo del
