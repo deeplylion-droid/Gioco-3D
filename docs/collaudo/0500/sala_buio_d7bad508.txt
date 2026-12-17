@@ -1,0 +1,62 @@
+Collaudo 0.5.0, unione d7bad508: zona 5, la sala al buio col fischio (F9 sala_buio, senza schermo). 0 difetti.
+Fischio: due attraversamenti della sala, un fischio per attraversamento (1 e 1). La luce va al punto d'uscita più vicino al giocatore, 0,2 s dopo il fischio, e lei esce. Nessun fischio mentre lei esce. I tempi di questo giro sono in tempo dell'orologio, non del gioco.
+Fossa vera (giocatore fermo a 7 m, guardando la fossa): il giro finisce, arriva l'avviso (la luce sotto la fossa), lei sbuca in vista a 6,7 m (4,9 m dalla testa prevista, oltre i 3,4 m). Il getto la fa scivolare via; dopo, LeiSbuca resta FINITA.
+  Nota: fermi a 5,5 m dalla fossa (giro precedente) lei aspetta: la testa prevista è a meno di 3,4 m. È voluto (non sbuca sotto gli occhi troppo vicino).
+Dopo la fossa: due attraversamenti, 0 fischi, lei non esce; il canto non si sente vicino agli acquari né al portone della torre.
+Vista verso gli acquari (bordo 0 della vasca grande, a 10,7 m dalla fossa, il bambino a 34,7 m in quadro e senza muri). Tempi di gioco dall'arrivo della luce:
+  la luce lascia le vasche e arriva sotto la fossa in 2,0 s (SPEGNE), il canto si spegne in 1,0 s, 0,5 s di silenzio.
+  A 3,5 s lei è alla fossa, affacciata (GUARDA, fuori vista perché il giocatore guarda gli acquari ed è oltre gli 8 m).
+  bambino_in_vista() resta falso (il bambino non è ancora comparso).
+  Nota: il mio primo controllo cercava l'uscita dalle vasche (ESCE), ma a giro finito c'è solo l'avviso e poi la fossa. L'ho corretto; non era un difetto.
+
+== fischio
+BG: fischio, attraversamento 1: fischi 1, luce verso (-12.5, -1.1, 4.6) (uscita più vicina al giocatore (-12.5, -1.1, 4.6)), 0.25 s dopo il fischio; fasi ["LONTANA@1.0", "ARRIVA@2.1", "SPEGNE@2.6", "SILENZIO@2.8", "ESCE@3.0", "SU@3.5", "SCENDE@4.0", "CALMA@4.3", "LONTANA@5.3"]; lei esce a 3.0 s
+BG: fischio, attraversamento 2: fischi 1, luce verso (-12.5, -1.1, 4.6) (uscita più vicina al giocatore (-12.5, -1.1, 4.6)), 0.22 s dopo il fischio; fasi ["LONTANA@11.0", "ARRIVA@11.6", "SPEGNE@12.2", "SILENZIO@12.4", "ESCE@12.5", "SU@13.0", "SCENDE@13.6", "CALMA@13.8", "LONTANA@14.8"]; lei esce a 12.5 s
+== fossa vera, dopo la fossa
+BG: F9 sala_buio: true
+BG: ===== fossa_ferma
+BG: 1.66 s fase ARRIVA, giocatore (-18.5, 0.0, 8.0), luce (-10.81, -0.82, -1.8), stato giro GIRO
+BG: fossa: parto da (-18.5, 0.0, 8.0) (16.7 m dalla fossa), stato giro GIRO, LeiSbuca ATTESA
+BG: 2.04 s LeiSbuca fase ATTESA, giocatore a 16.69 m dalla fossa, medusa visibile false
+BG: 2.18 s fase SPEGNE, giocatore (-18.48, 0.0, 6.87), luce (-12.5, -0.82, 4.6), stato giro GIRO
+BG: 2.44 s fase SILENZIO, giocatore (-18.49, 0.0, 3.48), luce (-12.5, -0.82, 4.6), stato giro GIRO
+BG: 2.61 s fase ESCE, giocatore (-18.49, 0.0, 1.72), luce (-12.5, -0.82, 4.6), stato giro GIRO
+BG: fossa: fermo a 6.97 m, LeiSbuca ATTESA, morendo false
+BG: 3.10 s fase SU, giocatore (-18.19, 0.0, -3.4), luce (-12.5, -0.82, 4.6), stato giro GIRO
+BG: 3.65 s fase SCENDE, giocatore (-18.15, 0.0, -3.45), luce (-12.5, -0.82, 4.6), stato giro GIRO
+BG: 3.95 s tornata sotto
+BG: 3.95 s fase CALMA, giocatore (-18.15, 0.0, -3.45), luce (-12.5, -0.82, 4.6), stato giro GIRO
+BG: 4.07 s LeiSbuca ATTESA: d 6.71 m (affaccia oltre 8.0), dalla testa prevista 4.92 m (sbuca oltre 3.4), fossa in vista true, schermo libero true, vuole venire false, aspetta il giro true, abilitata true
+BG: 4.97 s fase LONTANA, giocatore (-18.15, 0.0, -3.45), luce (-12.5, -0.82, 4.6), stato giro GIRO
+BG: 4.98 s fase ARRIVA, giocatore (-18.15, 0.0, -3.45), luce (-12.5, -0.82, 4.6), stato giro FINITO
+BG: 5.48 s fase SPEGNE, giocatore (-18.15, 0.0, -3.45), luce (-14.02, -0.23, -6.78), stato giro FINITO
+BG: 5.72 s fase SILENZIO, giocatore (-18.15, 0.0, -3.45), luce (-14.02, -0.23, -6.78), stato giro FINITO
+BG: 5.86 s fase LONTANA, giocatore (-18.15, 0.0, -3.45), luce (-14.02, -0.23, -6.78), stato giro FINITO
+BG: 5.87 s LeiSbuca sbucata, fase SBUCA, giocatore (-18.15, 0.0, -3.45)
+BG: 5.88 s fossa: fermi a 6.71 m, LeiSbuca SBUCA
+BG: 6.52 s fossa: avvicinato a 4.49 m, LeiSbuca SBUCA, morendo false
+BG: 6.65 s LeiSbuca spruzzata, fase GUARDA, giocatore (-16.46, 0.0, -4.88)
+BG: 6.68 s fossa: dopo il getto LeiSbuca SCIVOLA
+BG: 8.70 s LeiSbuca andata_via, fase FINITA, giocatore (-16.46, 0.0, -4.88)
+BG: fossa: nei 20 s dopo, LeiSbuca FINITA, il canto più forte -80 dB, stato giro FINITO, acqua abilitata false
+BG: dopo la fossa vicino a EnigmaAcquari ((16.9, 0.0, -20.3)): in 20 s il canto più forte -80 dB
+BG: dopo la fossa vicino a PortoneTorre ((20.23, 0.0, -13.0)): in 20 s il canto più forte -80 dB
+BG: ===== fischio_dopo_fossa
+BG: fischio, attraversamento 1 (dopo la fossa): fischi 0, ; fasi ["LONTANA@95.8"]; lei esce no
+BG: fischio, attraversamento 2 (dopo la fossa): fischi 0, ; fasi ["LONTANA@129.8"]; lei esce no
+BG: finito
+== vista verso gli acquari (tempo di gioco)
+BG: F9 sala_buio: true
+BG: ===== acquari_vista
+BG: acquari: bambino BambinoAcquari in (18.0, 0.0, -20.3), comparsi true, tappa8 finita false, stato APERTO
+BG: acquari: sul bordo 0 (-8.55, 0.0, 2.0), a 10.7 m dalla fossa
+BG: 1.65 s fase ARRIVA, giocatore (-8.55, 0.02, 2.0), luce (0.0, 0.0, 0.0), stato giro FINITO
+BG: 3.65 s fase SPEGNE, giocatore (-8.58, 0.05, 2.0), luce (-14.02, -0.3, -6.78), stato giro FINITO
+BG: acquari: giocatore (-8.6, 0.1, 2.0), bambino a 34.7 m, in vista true, muri in mezzo no, bambino_in_vista() false
+BG: 4.65 s fase SILENZIO, giocatore (-8.58, 0.05, 2.0), luce (-14.02, -0.3, -6.78), stato giro FINITO
+BG: condizioni luci 2, morendo false, zona true, puo true, altrove false, in vista false, bambino false ["bambino in vista /root/SalaPrincipale/Gioco/EnigmaAcquari/BambinoAcquari in (18.0, 0.0, -20.3) a 34.7 m"]
+BG: 5.17 s fase LONTANA, giocatore (-8.58, 0.05, 2.0), luce (-14.02, -0.3, -6.78), stato giro FINITO
+BG: acquari: guardando verso il bambino, fasi ["SPEGNE@0.02(luce a 1.4 m dalla fossa)", "LeiSbuca ATTESA@0.02", "SILENZIO@0.80(luce a 1.4 m dalla fossa)", "LONTANA@1.32(luce a 1.4 m dalla fossa)", "LeiSbuca GUARDA@1.32"]; lei esce (dalle vasche o alla fossa) a 1.3 s
+BG: acquari, verso la fossa: a 14.1 m, bambino_in_vista false, bambino in quadro true
+BG: acquari, verso la fossa: ["LONTANA@0.0(16.7m)", "LeiSbuca GUARDA@0.0(16.7m)"]; fotogrammi con bambino_in_vista 0
+BG: finito
