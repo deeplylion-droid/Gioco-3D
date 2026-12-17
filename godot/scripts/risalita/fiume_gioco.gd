@@ -180,6 +180,10 @@ func _costruisci() -> void:
 ## costruzione resta tutta nello stesso fotogramma, come prima).
 func _pausa() -> void:
 	if costruzione_a_pezzi and Time.get_ticks_usec() - _t_pezzo > _pezzo_us:
+		# (tolto dalla scena a metà, per esempio cambiando partenza F9: aspetta di rientrarci; se intanto viene liberato,
+		# la costruzione finisce lì, senza errori)
+		if not is_inside_tree():
+			await tree_entered
 		await get_tree().process_frame
 		_t_pezzo = Time.get_ticks_usec()
 		# fra un fotogramma e l'altro il generatore comune l'hanno usato altri (luci che sfarfallano, suoni): lo si
@@ -1373,6 +1377,12 @@ func _logica() -> void:
 	# della ciambella. Tutto insieme era il pezzo più lungo della costruzione a pezzi, 70 ms)
 	add_child(fiume)
 	_ciambella_fosforescente(fiume.get_node_or_null(^"Ciambella"))
+	# lo squalo (SqualoFiume di mascotte, build 0.5.0): dopo il primo bivio segue la ciambella; FiumeLento gli fa da guida
+	fiume.pelo_sopra_la_ciambella = ACQUA - GALLA
+	var sq := SqualoFiume.new()
+	sq.name = "Squalo"
+	fiume.add_child(sq)
+	fiume.squalo = sq
 	# A ogni bivio la destra è il raggio verso l'imbarco (il ramo sbagliato), la sinistra continua.
 	var bivi := [["Imbarco", "Paratia1", 90.0, "Giusto1", "Sbagliato1", true, 55.0, false],
 		["Giusto1", "Paratia2", 180.0, "Giusto2", "Sbagliato2", false, 145.0, false],
