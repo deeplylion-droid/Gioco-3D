@@ -1,0 +1,3 @@
+# elenco della prova
+prove/prova.gd | ammessa_a_fotogrammi | aspettato a fotogrammi
+prove/prova.gd | Interna.ammessa | prova di una funzione di una classe interna ammessa

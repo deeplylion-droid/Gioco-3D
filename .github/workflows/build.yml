@@ -88,6 +88,12 @@ jobs:
           python3 tools/ci/morbidezza_operatori.py --prova
           python3 tools/ci/morbidezza_operatori.py
 
+      - name: Attese bloccanti sul thread principale (nessun wait_for_task_completion o load_threaded_get prima della fine, tranne i casi ammessi; il blocco del primo avvio della 0.4.0)
+        if: steps.progetto.outputs.presente == 'si'
+        run: |
+          python3 tools/ci/controllo_attese.py --prova
+          python3 tools/ci/controllo_attese.py
+
       - name: Strati e maschere delle luci cambiati solo con Strati (un cambio diretto lascia le mesh attaccate alle luci, il segfault delle ripartenze; le eccezioni scritte sulla riga)
         if: steps.progetto.outputs.presente == 'si'
         run: |
