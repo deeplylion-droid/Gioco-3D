@@ -59,6 +59,8 @@ func _run() -> void:
 	get_tree().root.add_child(radice)
 	get_tree().current_scene = radice
 	GameState.player = p
+	# (fra uno scatto e l'altro non si disegna: col renderer software un fotogramma della Risalita intera costa secondi)
+	RenderingServer.render_loop_enabled = false
 	var hud := p.get_node_or_null(^"HUD")
 	if hud:
 		hud.visible = false
