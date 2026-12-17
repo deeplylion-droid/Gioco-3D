@@ -749,9 +749,11 @@ func _bambino_acquari() -> void:
 	# si gira a guardarlo e si avvicina da sud
 	var d := 9.0
 	var testa_a := -1.0
+	# (GUARDA_ALTROVE: ci si avvicina guardando 6 m di lato, fuori dall'angolo in cui lo vedi: gira la testa a 6 m?)
+	var altrove := OS.get_environment("GUARDA_ALTROVE") != ""
 	while d > 3.0:
 		_metti_zitto(qui + Vector3(0, 0, 1) * d)
-		_guarda(b.bambino.global_position + Vector3.UP * 0.9)
+		_guarda(qui + Vector3(6.0, 0.9, 0.0) if altrove else b.bambino.global_position + Vector3.UP * 0.9)
 		await get_tree().physics_frame
 		if _lei_accesa() and b.bambino.is_visible_in_tree():
 			lei_insieme += 1

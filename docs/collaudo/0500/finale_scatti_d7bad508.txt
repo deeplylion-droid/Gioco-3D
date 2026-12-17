@@ -1,0 +1,27 @@
+Collaudo 0.5.0, unione d7bad508: zona 8, gli scatti del finale (Vulkan, SalaSottomarino costruita a pezzi col giocatore vero, tempo di gioco). 0 difetti.
+Fogli: fogli/finale_fasi.jpg (girata, sei in vista, fermo, metà gesto, posa finale, metà discesa, sul foglio, ultimo fotogramma prima del nero), fogli/finale_vicino_gesto.jpg e fogli/finale_vicino_fermo_foglio.jpg (da vicino, a scena ferma).
+- Fasi dal portello chiuso: schianto 2,60, stacca 5,22, silenzio 6,20, girata 7,72, fermi 9,52, porge 12,03, foglio 15,05, nero 21,27 s. Lei e un bambino visibili insieme: 0 fotogrammi.
+- Il foglio è nelle mani: le ossa delle mani stanno 3,5-4,5 cm dietro il piano del foglio e dentro il foglio, in tutti e quattro i momenti; dai lati le dita arrivano al bordo del foglio.
+- I piedi dei sei: la mesh arriva al pavimento (0,0 cm), le ossa dei piedi sono 1,2-2,9 cm sopra.
+- Il cubo: negli scatti da vicino non entra nelle spalle, nelle braccia né nel foglio. Questo non è misurato con i numeri.
+- Morte nell'ultimo tratto, Continua e secondo finale: finale_gioco_d7bad508.txt. Conferma del tunnel: 9 cariche, 8 respinte, 1 presa durante la ricarica, arrivato alla scala.
+
+FS: bambino col foglio BambinoFinale0 (Node3D), segnale porge_il_foglio true
+FS: 2.60 s fase schianto
+FS: 5.22 s fase stacca
+FS: 6.20 s fase silenzio
+FS: 7.72 s fase girata
+FS: 9.52 s fase fermi
+FS: fermo: foglio in (-57.293, -26.478, 17.635), normale (0.15, 0.0, 0.99); ossa delle mani dal piano del foglio: ["LeftHand -4.5 cm (sul foglio)", "RightHand -4.4 cm (sul foglio)"]
+FS: fermo: piedi: ["BambinoFinale0: ossa dei piedi 2.8 cm sopra il pavimento, origine 0.0 cm, mesh giù fino a 0.0 cm", "BambinoFinale1: ossa dei piedi 1.3 cm sopra il pavimento, origine 0.0 cm, mesh giù fino a 0.0 cm", "BambinoFinale2: ossa dei piedi 1.5 cm sopra il pavimento, origine 0.0 cm, mesh giù fino a 0.0 cm", "BambinoFinale3: ossa dei piedi 2.5 cm sopra il pavimento, origine 0.0 cm, mesh giù fino a 0.0 cm", "BambinoFinale4: ossa dei piedi 1.2 cm sopra il pavimento, origine 0.0 cm, mesh giù fino a 0.0 cm", "BambinoFinale5: ossa dei piedi 2.9 cm sopra il pavimento, origine 0.0 cm, mesh giù fino a 0.0 cm"]
+FS: 12.03 s fase porge
+FS: meta_gesto: foglio in (-57.293, -26.485, 17.634), normale (0.15, 0.0, 0.99); ossa delle mani dal piano del foglio: ["LeftHand -4.5 cm (sul foglio)", "RightHand -4.3 cm (sul foglio)"]
+FS: meta_gesto: piedi: ["BambinoFinale0: ossa dei piedi 2.8 cm sopra il pavimento, origine 0.0 cm, mesh giù fino a 0.0 cm", "BambinoFinale1: ossa dei piedi 1.3 cm sopra il pavimento, origine 0.0 cm, mesh giù fino a 0.0 cm", "BambinoFinale2: ossa dei piedi 1.5 cm sopra il pavimento, origine 0.0 cm, mesh giù fino a 0.0 cm", "BambinoFinale3: ossa dei piedi 2.5 cm sopra il pavimento, origine 0.0 cm, mesh giù fino a 0.0 cm", "BambinoFinale4: ossa dei piedi 1.2 cm sopra il pavimento, origine 0.0 cm, mesh giù fino a 0.0 cm", "BambinoFinale5: ossa dei piedi 2.9 cm sopra il pavimento, origine 0.0 cm, mesh giù fino a 0.0 cm"]
+FS: posa_finale: foglio in (-57.278, -26.415, 17.728), normale (0.15, 0.0, 0.99); ossa delle mani dal piano del foglio: ["LeftHand -4.3 cm (sul foglio)", "RightHand -3.9 cm (sul foglio)"]
+FS: posa_finale: piedi: ["BambinoFinale0: ossa dei piedi 2.8 cm sopra il pavimento, origine 0.0 cm, mesh giù fino a 0.0 cm", "BambinoFinale1: ossa dei piedi 1.3 cm sopra il pavimento, origine 0.0 cm, mesh giù fino a 0.0 cm", "BambinoFinale2: ossa dei piedi 1.5 cm sopra il pavimento, origine 0.0 cm, mesh giù fino a 0.0 cm", "BambinoFinale3: ossa dei piedi 2.5 cm sopra il pavimento, origine 0.0 cm, mesh giù fino a 0.0 cm", "BambinoFinale4: ossa dei piedi 1.2 cm sopra il pavimento, origine 0.0 cm, mesh giù fino a 0.0 cm", "BambinoFinale5: ossa dei piedi 2.9 cm sopra il pavimento, origine 0.0 cm, mesh giù fino a 0.0 cm"]
+FS: 15.05 s fase foglio
+FS: sul_foglio: foglio in (-57.279, -26.42, 17.725), normale (0.15, 0.0, 0.99); ossa delle mani dal piano del foglio: ["LeftHand -4.3 cm (sul foglio)", "RightHand -3.5 cm (sul foglio)"]
+FS: sul_foglio: piedi: ["BambinoFinale0: ossa dei piedi 2.8 cm sopra il pavimento, origine 0.0 cm, mesh giù fino a 0.0 cm", "BambinoFinale1: ossa dei piedi 1.3 cm sopra il pavimento, origine 0.0 cm, mesh giù fino a 0.0 cm", "BambinoFinale2: ossa dei piedi 1.5 cm sopra il pavimento, origine 0.0 cm, mesh giù fino a 0.0 cm", "BambinoFinale3: ossa dei piedi 2.5 cm sopra il pavimento, origine 0.0 cm, mesh giù fino a 0.0 cm", "BambinoFinale4: ossa dei piedi 1.2 cm sopra il pavimento, origine 0.0 cm, mesh giù fino a 0.0 cm", "BambinoFinale5: ossa dei piedi 2.9 cm sopra il pavimento, origine 0.0 cm, mesh giù fino a 0.0 cm"]
+FS: 21.27 s fase nero
+FS: fasi (s dal portello chiuso): ["schianto 2.60", "stacca 5.22", "silenzio 6.20", "girata 7.72", "fermi 9.52", "porge 12.03", "foglio 15.05", "nero 21.27"]; il gesto comincia a 12.03 s; fotogrammi con lei e un bambino visibili insieme 0
+FS: finito

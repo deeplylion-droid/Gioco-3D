@@ -114,9 +114,9 @@ func _run() -> void:
 			b0 = sala._bambini_finale[0]
 			# (il primo dei sei può essere il contenitore: il Bambino vero è dentro)
 			if not b0.has_signal(&"porge_il_foglio"):
-				var dentro := b0.find_children("*", "Bambino", true, false)
-				if not dentro.is_empty():
-					b0 = dentro[0]
+				var interni := b0.find_children("*", "Bambino", true, false)
+				if not interni.is_empty():
+					b0 = interni[0]
 			print("FS: bambino col foglio %s (%s), segnale porge_il_foglio %s" % [b0.name, b0.get_class(), b0.has_signal(&"porge_il_foglio")])
 			if b0.has_signal(&"porge_il_foglio"):
 				b0.connect(&"porge_il_foglio", func(): porge_t = _t())

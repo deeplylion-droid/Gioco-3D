@@ -1,0 +1,25 @@
+Collaudo 0.5.0, unione d7bad508: zona 4, gli acquari e il bambino col cubo. Foglio: fogli/bambino_acquari.jpg (Vulkan). 0 difetti.
+Senza schermo, tempo di gioco: F9 sala_buio, la fossa vera (lei sbuca, getto, se ne va: tappa 8 finita), poi agli acquari.
+- Compare solo non visto: compare appena il giocatore gira le spalle, mai sotto gli occhi (sotto gli occhi: falso, anche nel giro Vulkan, dove compare a 12,3 m).
+- Gira la testa a 5,98 m avvicinandosi senza guardarlo. Guardandolo la gira prima, appena lo vedi (8,30 m senza schermo, 7,08 m nel giro Vulkan), come vuole BambinoSfuggita: «quando lo vedi o arrivi a 6 m».
+- Scappa 1,00 s dopo, dietro il cilindro, e lascia il pastello: appoggiato al pavimento (0,0 mm), a 0,62-0,63 m in pianta dalla Polaroid 14, senza coprirla.
+- Mai con lei: 0 fotogrammi col bambino visibile e lei o la sua luce accese.
+Nota: in due giri il bambino aveva già fatto la sua scena prima dello scenario. Il controllo del canto vicino agli acquari del mio test mette il giocatore a 1 m da lui: errore del collaudo, rifatto senza quel controllo.
+
+== guardandolo
+BG: bambino: comparsi true, tappa8 finita true, stato acquari APERTO, bambino ATTESA, pronto true
+BG: bambino: dopo 0.0 s di spalle stato GUARDA, visibile true, comparso sotto gli occhi false
+BG: bambino: gira la testa a 8.30 m (111.8 s), scappa 1.00 s dopo, pastello caduto in (17.871, 0.0, -20.467), stato SCAPPA, fotogrammi con lei o la luce 0
+BG: bambino: pastello in (17.871, 0.0, -20.467), pavimento -0.000 sotto il centro, Polaroid 14 in (17.25, 0.001, -20.5), distanza in pianta 0.62 m
+== senza guardarlo
+BG: bambino: comparsi true, tappa8 finita true, stato acquari APERTO, bambino ATTESA, pronto true
+BG: bambino: dopo 0.0 s di spalle stato GUARDA, visibile true, comparso sotto gli occhi false
+BG: bambino: gira la testa a 5.98 m (105.7 s), scappa 1.00 s dopo, pastello caduto in (17.877, 0.0, -20.47), stato SCAPPA, fotogrammi con lei o la luce 0
+BG: bambino: pastello in (17.877, 0.0, -20.47), pavimento -0.000 sotto il centro, Polaroid 14 in (17.25, 0.001, -20.5), distanza in pianta 0.63 m
+== Vulkan
+BA: bambino in (17.96, 0.0, -20.3), comparsi true, tappa8 finita true, pronto true
+BA: comparso: GUARDA, sotto gli occhi false, a 12.3 m
+BA: gira la testa a 7.08 m
+BA: dalla testa alla fuga 1.00 s
+BA: pastello in (17.872, 0.0, -20.467), pavimento a (17.872, 0.0, -20.467), mesh giù fino a -0.0 mm dal pavimento; Polaroid 14 in (17.25, 0.001, -20.5), distanza 0.62 m, impronte in pianta sovrapposte false; bambino SCAPPA
+BA: finito
