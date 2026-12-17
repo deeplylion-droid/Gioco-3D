@@ -3667,6 +3667,8 @@ var _involucri_lavori: Array[_LavoroInvolucro] = []
 ## Solo per i test (test_tunnel_compiti_blocco.gd): ogni compito nel thread aspetta tanti ms prima di cominciare, come
 ## col pool occupato al primo avvio, così il thread principale arriva prima ad aspettarlo (l'ordine che bloccava).
 static var ritardo_compiti_test := 0
+## Solo per i test: i compiti del tunnel a bassa priorità come prima del 17 dicembre (per provare il blocco "prima").
+static var compiti_bassa_priorita_test := false
 
 
 class _LavoroInvolucro:
@@ -3744,8 +3746,13 @@ static func compiti_in_corso() -> int:
 	return _aperti.size()
 
 
+## I compiti del tunnel sono ad alta priorità: chiedono gli array delle mesh al RenderingServer, cioè hanno bisogno del
+## thread principale, e non devono mai tenere un posto a bassa priorità del pool (thread × low_priority_thread_ratio,
+## con 4 thread uno solo), dove farebbero aspettare in fila i caricamenti in thread di ResourceLoader e gli altri
+## compiti a bassa priorità che il principale aspetta (regola in docs/tecnico/thread/LEGGIMI.md; diagnosi del
+## coordinatore del 17 dicembre sulla candidata 0.5.0, test_tunnel_posto_bassa.gd).
 static func _nuovo_compito(c: Callable, nome: String) -> int:
-	var id := WorkerThreadPool.add_task(c, false, nome)
+	var id := WorkerThreadPool.add_task(c, not compiti_bassa_priorita_test, nome)
 	_aperti[id] = true
 	return id
 
