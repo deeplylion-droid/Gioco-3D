@@ -307,3 +307,7 @@ Alla ripartenza, nell'ordine:
 - Rilanciato da ambienti-1: lavoro/correttiva-prova-posto 75fff2b1, run 50153977644 (20:47 UTC), esito verso le 21:50-22:10 UTC. Controllo spostato alle 22:10 UTC (trig_01GVjr16AibAzkZapRcxvjYq).
 - Un giocatore vero ci arriva: al primo avvio (qualità automatica mentre si carica la sala) e cambiando preset dalle Opzioni coi compiti del tunnel in coda; più probabile con 4 core.
 - Stato alle 20:48 UTC: candidata finale Build 50153466975 e Vulkan 50153466765 in corso; seconda candidata 50143855724/50143855742 in corso.
+
+### 17 dic 20:51 UTC — ambienti-2: joypad pronto per la CI
+- lavoro/finiture-joypad: unito distanza_lei di mascotte (2b8d7660), la vibrazione vale anche per lei che esce dall'acqua (non dietro gli oblò); test_joypad 43/0. Tutto [skip ci] finora.
+- Dato lo SHA della candidata finale b69b925a: la unisce ora e fa un solo push con la CI; mi manda SHA, run ed esito.
