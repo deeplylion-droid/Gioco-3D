@@ -6,6 +6,12 @@ extends Node
 ##   _precarica_suoni);
 ## - risalita: le richieste di RisalitaGioco._richiedi_tutto (le tre stanze e le 330 risorse di risorse_stanze.json),
 ##   poi la load_threaded_get di ognuna come in _carica_subito.
+## - risalita_corretta: la stessa richiesta, poi RisalitaGioco.carica_subito() vero (dopo la correzione del 17 dicembre
+##   aspetta a fotogrammi che il thread finisca, poi costruisce le stanze), su un nodo Risalita da solo; le stanze si
+##   tolgono a ogni corsa (pesante: una corsa costruisce le stanze);
+## - risalita_a_fotogrammi: la stessa richiesta e lo stesso modo d'attesa di RisalitaGioco._carica_subito corretto
+##   (finché una richiesta è in corso si aspetta un fotogramma; poi load_threaded_get solo di quelle LOADED), senza
+##   costruire le stanze: per molte corse.
 ## Ogni corsa richiede di nuovo i file (CACHE_MODE_REPLACE: il caricamento si rifà davvero). Se si blocca, il processo
 ## resta fermo: lo dice il timeout di chi la lancia (l'ultima riga è la corsa in cui si è fermato).
 ## Uso (col renderer vero, sotto il lock):
@@ -18,6 +24,8 @@ const STANZE := ["res://scenes/risalita/fiume.tscn", "res://scenes/risalita/infe
 ## Quanti compiti finti e quanto tiene occupato un thread ognuno (ms).
 const FINTI := 8
 const FINTO_MS := 1500
+
+var _ris: Node3D
 
 
 func _ready() -> void:
@@ -65,7 +73,31 @@ func _run() -> void:
 		print("CORSA %d: %d richieste, %d in corso; aspetto sul thread principale..." % [k + 1, percorsi.size(), in_corso])
 		var t0 := Time.get_ticks_usec()
 		var ok := 0
-		if caso == "audio":
+		if caso == "risalita_corretta":
+			if _ris == null:
+				_ris = (load("res://scripts/risalita/risalita_gioco.gd") as GDScript).new()
+				_ris.set(&"a_richiesta", true)
+				add_child(_ris)
+			_ris.set(&"_richiesti", PackedStringArray(percorsi))
+			_ris.set(&"_in_caricamento", true)
+			await _ris.call(&"carica_subito")
+			if _ris.get(&"fiume") != null:
+				ok = percorsi.size()
+			_ris.call(&"_togli_stanze")
+		elif caso == "risalita_a_fotogrammi":
+			var in_corso_ancora := true
+			while in_corso_ancora:
+				in_corso_ancora = false
+				for p in percorsi:
+					if ResourceLoader.load_threaded_get_status(p) == ResourceLoader.THREAD_LOAD_IN_PROGRESS:
+						in_corso_ancora = true
+						break
+				if in_corso_ancora:
+					await get_tree().process_frame
+			for p in percorsi:
+				if ResourceLoader.load_threaded_get_status(p) == ResourceLoader.THREAD_LOAD_LOADED and ResourceLoader.load_threaded_get(p) != null:
+					ok += 1
+		elif caso == "audio":
 			Audio._stream_cache.erase(nome_suono)
 			for p in percorsi:
 				Audio._precaricati[p] = true

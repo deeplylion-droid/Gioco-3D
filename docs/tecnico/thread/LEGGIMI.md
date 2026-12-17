@@ -45,6 +45,8 @@ Il controllo stesso si prova con `python3 tools/ci/controllo_attese.py --prova`:
 Due `load_threaded_get` chiamate col caricamento ancora in corso sono state provate a rompere con `tests/thread/prova_attese_forse.gd`. La prova chiede i file da capo, tiene il pool occupato da compiti finti e chiama subito la `load_threaded_get` sul thread principale. Esiti del 17 dicembre, col renderer vero (Vulkan llvmpipe):
 
 - **Il primo suono, `addons/audio/audio.gd` `_prendi`: sicuro.** 20 corse su 20 senza blocchi; il principale aspetta solo che il pool si liberi (3,1 s al massimo). Caricare un ogg non ha bisogno del thread principale. È nell'elenco dei casi ammessi.
-- **Le stanze della risalita, `risalita_gioco.gd` `_carica_subito`: si blocca, raramente.** È un'attesa delle tre stanze più 330 risorse. Si è bloccata 1 volta su 33 corse (poi 32 corse da 6-29 s senza blocchi, anche con la cache degli shader e quella del disco svuotate).
-  - Nel blocco il thread principale era fermo nel ciclo d'attesa di `load_threaded_get`, e l'unico worker occupato era fermo dentro un caricamento ad aspettare il thread principale (backtrace in `/tmp`, nel messaggio al coordinatore del 17 dicembre).
-  - Non è nell'elenco: va corretto aspettando a fotogrammi, come fa già `_controlla_thread`.
+- **Le stanze della risalita, `risalita_gioco.gd` `_carica_subito`: si bloccava, raramente; corretta.** È un'attesa delle tre stanze più 330 risorse.
+  - Si è bloccata 1 volta su 33 corse. Nel blocco il thread principale era fermo nel ciclo d'attesa di `load_threaded_get`, e l'unico worker occupato era fermo dentro un caricamento ad aspettare il thread principale.
+  - Corretta il 17 dicembre (`lavoro/correzione-blocco-risalita`): se il thread sta ancora caricando, `_carica_subito` non fa niente e si riprova al fotogramma dopo; poi ritira solo le richieste `LOADED`. `carica_subito()` (strumenti e test) aspetta a fotogrammi con `await`.
+  - Lo stesso modo d'attesa, provato a rompere (`prova_attese_forse.gd risalita_a_fotogrammi`): 100 corse, 0 blocchi.
+  - Il test `test_risalita_ripartenza_thread.gd` (CI) controlla che le stanze non arrivino prima che il thread le dia per caricate.
