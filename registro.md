@@ -311,3 +311,6 @@ Alla ripartenza, nell'ordine:
 ### 17 dic 20:51 UTC — ambienti-2: joypad pronto per la CI
 - lavoro/finiture-joypad: unito distanza_lei di mascotte (2b8d7660), la vibrazione vale anche per lei che esce dall'acqua (non dietro gli oblò); test_joypad 43/0. Tutto [skip ci] finora.
 - Dato lo SHA della candidata finale b69b925a: la unisce ora e fa un solo push con la CI; mi manda SHA, run ed esito.
+
+### 17 dic 20:54 UTC — ambienti-2: CI del joypad partita
+- lavoro/finiture-joypad d62147b7 = joypad + candidata finale b69b925a (senza conflitti). Build del gioco run 50155113701 in corso. In locale: check_scripts 0, controllo_attese 0, test_joypad 43/0, test_joypad_giro 23/0, test_menu 85/0, test_lingua 30/0, test_acqua_di_lei 69/0. Un commit di soli .uid resta locale fino a CI finita.
