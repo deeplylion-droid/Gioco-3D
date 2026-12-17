@@ -1,0 +1,122 @@
+# Prova (una volta sola, per il coordinatore): nel gioco esportato in release, una funzione che fa
+# «await get_tree().process_frame» in un ciclo arriva in fondo se il nodo esce dalla scena a metà, o si interrompe come
+# nell'editor (debug)? Progetto minimo in $RUNNER_TEMP, esportato in release e in debug, fatti girare senza schermo.
+name: Prova release await fuori dall'albero
+
+on:
+  push:
+    branches: ["lavoro/prova-release-await"]
+
+jobs:
+  prova:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      GODOT_VERSION: "4.7.2"
+      GODOT_BIN_DIR: /home/runner/godot-bin
+    steps:
+      - uses: actions/checkout@v4
+      - name: Cache di Godot e dei template (la stessa di build.yml)
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            /home/runner/godot-bin
+            ~/.local/share/godot/export_templates
+          key: godot-${{ env.GODOT_VERSION }}-templates-v1
+      - name: Godot e i template (se la cache non c'è)
+        run: |
+          bash tools/godot_ci_setup.sh
+          echo "$GODOT_BIN_DIR" >> "$GITHUB_PATH"
+      - name: Progetto minimo
+        run: |
+          P="$RUNNER_TEMP/prova"
+          mkdir -p "$P"
+          cat > "$P/project.godot" <<'FINE'
+          config_version=5
+
+          [application]
+
+          config/name="prova_await"
+          run/main_scene="res://main.tscn"
+          FINE
+          cat > "$P/main.tscn" <<'FINE'
+          [gd_scene load_steps=2 format=3]
+
+          [ext_resource type="Script" path="res://main.gd" id="1"]
+
+          [node name="Main" type="Node"]
+          script = ExtResource("1")
+          FINE
+          cat > "$P/figlio.gd" <<'FINE'
+          extends Node
+
+          func caso1() -> void:
+          	var f0 := Engine.get_process_frames()
+          	for i in 5:
+          		await get_tree().process_frame
+          	print("CASO1 arrivato in fondo, fotogrammi passati: %d" % (Engine.get_process_frames() - f0))
+
+          func caso2() -> void:
+          	var f0 := Engine.get_process_frames()
+          	var n := 0
+          	while n < 200:
+          		await get_tree().process_frame
+          		n += 1
+          	print("CASO2 arrivato in fondo, fotogrammi passati: %d, giri %d" % [Engine.get_process_frames() - f0, n])
+          FINE
+          cat > "$P/main.gd" <<'FINE'
+          extends Node
+
+          var a: Node
+          var b: Node
+          var f := 0
+
+          func _ready() -> void:
+          	a = Node.new()
+          	a.set_script(load("res://figlio.gd"))
+          	b = Node.new()
+          	b.set_script(load("res://figlio.gd"))
+          	add_child(a)
+          	add_child(b)
+          	a.call(&"caso1")
+          	b.call(&"caso2")
+
+          func _process(_d: float) -> void:
+          	f += 1
+          	if f == 2:
+          		print("tolgo i due nodi dall'albero (restano in vita)")
+          		remove_child(a)
+          		remove_child(b)
+          	if f == 60:
+          		print("FINE")
+          		get_tree().quit()
+          FINE
+          cat > "$P/export_presets.cfg" <<'FINE'
+          [preset.0]
+
+          name="Linux"
+          platform="Linux"
+          runnable=true
+          export_filter="all_resources"
+          export_path=""
+          script_export_mode=2
+
+          [preset.0.options]
+
+          binary_format/embed_pck=false
+          binary_format/architecture="x86_64"
+          texture_format/s3tc_bptc=true
+          FINE
+          sed -i 's/^          //' "$P"/*.godot "$P"/*.tscn "$P"/*.gd "$P"/*.cfg
+          cat "$P/figlio.gd"
+      - name: Esporta in release e in debug e fa girare tutti e due
+        run: |
+          P="$RUNNER_TEMP/prova"
+          godot --headless --path "$P" --import || true
+          mkdir -p "$RUNNER_TEMP/rel" "$RUNNER_TEMP/dbg"
+          godot --headless --path "$P" --export-release "Linux" "$RUNNER_TEMP/rel/prova.x86_64"
+          godot --headless --path "$P" --export-debug "Linux" "$RUNNER_TEMP/dbg/prova.x86_64"
+          echo "===== RELEASE ====="
+          timeout 60 "$RUNNER_TEMP/rel/prova.x86_64" --headless 2>&1 || echo "uscita $?"
+          echo "===== DEBUG ====="
+          timeout 60 "$RUNNER_TEMP/dbg/prova.x86_64" --headless 2>&1 || echo "uscita $?"
