@@ -102,8 +102,18 @@ func _run() -> void:
 		print("PIPELINE all'inizio di %s: %s" % [f, _pipeline()]))
 	sala.chiudi_portello()
 	var t0 := Time.get_ticks_msec()
+	# la girata: il primo fotogramma in cui si vedono tutti e sei i bambini (la testa di ognuno nell'inquadratura)
+	var girata_fatta := false
 	while not fatte.has("fermi") and Time.get_ticks_msec() - t0 < 900000:
 		await get_tree().process_frame
+		if not girata_fatta and fatte.has("girata"):
+			var cam_g := get_viewport().get_camera_3d()
+			var tutti := sala._bambini_finale.all(func(b): return (b as Node3D).is_visible_in_tree() \
+					and cam_g.is_position_in_frustum((b as Node3D).global_position + Vector3.UP * 0.9))
+			if tutti:
+				girata_fatta = true
+				_scatta("00b_girata_sei_bambini")
+				print("GIRATA: tutti e sei in vista dopo %d fotogrammi della girata" % (Engine.get_process_frames() - int(fatte["girata"])))
 	await _fotogrammi(12)
 	_scatta("01_fermo_col_foglio")
 	while not fatte.has("porge") and Time.get_ticks_msec() - t0 < 900000:
