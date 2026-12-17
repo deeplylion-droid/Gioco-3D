@@ -13,8 +13,8 @@ const LIVELLI := [["pieno", 1.0], ["meta", 0.5], ["quarto", 0.25], ["vuoto", 0.0
 const COLORI := [["chiara", {}], ["rosa", {"rosa": 1.0}]]
 
 var cartella := ""
-## Quarto argomento «ravvicinati»: solo il fiume chiaro, acqua chiara, a un quarto e a vuoto da fermo, più il vuoto
-## con la fascia nascosta (per capire cosa c'è accanto alla fascia).
+## Quarto argomento «ravvicinati»: acqua chiara, a un quarto e a vuoto da fermo nel fiume chiaro e in quello buio,
+## 1,5 s dopo il cambio di livello; nel chiaro anche il vuoto con la fascia nascosta.
 var solo_ravvicinati := false
 var p: Player
 
@@ -66,13 +66,35 @@ func _giro(posto: String, guarda: Vector3) -> void:
 			pack.set_tank_amount(0.0)
 			pack.set_tank_amount(pack.tank_capacity * float(l[1]))
 			p.look_at_point(guarda)
+			# (1,5 s fermi: il livello segue il serbatoio con exp(-8 t) e l'ondeggio della lancia si spegne)
+			for i in 90:
+				await get_tree().physics_frame
 			await _scatta("%s_chiara_%s_fermo" % [posto, l[0]])
+		if posto != "chiaro":
+			return
 		for g in p.find_children("*", "ReservoirGauge", true, false):
 			var tm: Material = g.get(&"_tacca_mat")
 			for mi in g.get_children():
 				if mi is MeshInstance3D and (mi as MeshInstance3D).material_override == tm:
 					mi.visible = false
 		await _scatta("%s_chiara_vuoto_senza_fascia" % posto)
+		for g in p.find_children("*", "ReservoirGauge", true, false):
+			for mi in g.get_children():
+				if mi is MeshInstance3D:
+					mi.visible = true
+		# (e con la fascia ma senza i riflessi in spazio schermo, per la sporgenza accanto alla fascia)
+		var spenti: Array[Environment] = []
+		for we in get_tree().root.find_children("*", "WorldEnvironment", true, false):
+			var e := (we as WorldEnvironment).environment
+			if e and e.ssr_enabled:
+				e.ssr_enabled = false
+				spenti.append(e)
+				print("SSR spento in ", we.get_path())
+		for i in 30:
+			await get_tree().physics_frame
+		await _scatta("%s_chiara_vuoto_senza_ssr" % posto)
+		for e in spenti:
+			e.ssr_enabled = true
 		return
 	for c in COLORI:
 		for l in LIVELLI:
@@ -132,8 +154,6 @@ func _fiume() -> void:
 			break
 	fiume.set_physics_process(false)
 	await _giro("chiaro", fiume.avanti(6.0) + Vector3.UP * 0.6)
-	if solo_ravvicinati:
-		return
 	fiume.set_physics_process(true)
 	var prima := fiume.tratto
 	RenderingServer.render_loop_enabled = false
