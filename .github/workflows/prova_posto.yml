@@ -96,8 +96,8 @@ jobs:
             echo "=== $1 (PRIMA=$2): codice $codice, $(( $(date +%s) - inizio )) s"
             grep -E "compiti del tunnel|^giro|  ok|  KO|RISULTATO|PIPELINE" "$out"
           }
-          # (la guardia del test con la correzione è a 240 s per tappa: il backtrace a 200 s di silenzio, prima che chiuda)
-          export SILENZIO=200
+          # (la guardia del test con la correzione è a 240 s per tappa: il backtrace a 150 s di silenzio, prima che chiuda)
+          export SILENZIO=150
           for i in 1 2 3 4 5; do giro pool4_$i 0; done
           # il pool a 2 thread (override.cfg del progetto; la riga --verbose lo conferma)
           printf '[threading]\n\nworker_pool/max_threads=2\n' > godot/override.cfg
