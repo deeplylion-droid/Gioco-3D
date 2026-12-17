@@ -80,6 +80,8 @@ render_priority = 0
 shader = ExtResource("5_acamg")
 shader_parameter/forza = null
 shader_parameter/colore = null
+shader_parameter/emissione = null
+shader_parameter/collare = null
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_6q48n"]
 resource_name = "campione"
