@@ -76,11 +76,11 @@ shader_parameter/punta = null
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_iuywl"]
 resource_name = "campione"
-render_priority = 0
+render_priority = 1
 shader = ExtResource("5_acamg")
 shader_parameter/forza = null
 shader_parameter/colore = null
-shader_parameter/emissione = null
+shader_parameter/luce = null
 shader_parameter/collare = null
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_6q48n"]
