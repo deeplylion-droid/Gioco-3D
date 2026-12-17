@@ -132,6 +132,10 @@ jobs:
         if: steps.progetto.outputs.presente == 'si'
         run: godot --headless --path godot --fixed-fps 60 --script res://tests/run.gd -- res://tests/test_menu.gd
 
+      - name: Test del joypad in tutto il gioco (eventi finti; InputMap, ogni azione col giocatore vero, corsa a levetta premuta, sguardo con zona morta e curva, scambio di dispositivo dei tasti a schermo, scena di morte saltata con A)
+        if: steps.progetto.outputs.presente == 'si'
+        run: godot --headless --path godot --fixed-fps 60 --script res://tests/run.gd -- res://tests/test_joypad.gd
+
       - name: Test della schermata di caricamento con Jilly (il video in ciclo dietro i testi, per tutte le entrate; la memoria non cresce)
         if: steps.progetto.outputs.presente == 'si'
         run: godot --headless --path godot --fixed-fps 60 --script res://tests/run.gd -- res://tests/test_caricamento_jilly.gd
