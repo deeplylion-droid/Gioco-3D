@@ -174,6 +174,9 @@ var _fine_da := Vector3.ZERO
 var _fine_a := Vector3.ZERO
 var _fine_t := 0.0
 var _fine_durata := 1.0
+## L'energia della luce quando ha cominciato a spegnersi (manda_via, fine del giro): da lì cala e non cresce più
+## (collaudo della 0.5.0: mandata via, la luce faceva un guizzo e si riaccendeva sotto un'altra pozza).
+var _fine_energia := 0.0
 var _una_volta := false
 var _alla_fine: Node3D
 var _spegni_alla_fine := 1.5
@@ -574,6 +577,7 @@ func smetti_giro(verso: Vector3, secondi := 2.5) -> void:
 	_fine_a = verso
 	_fine_durata = maxf(secondi, 0.1)
 	_fine_t = 0.0
+	_fine_energia = _luce.light_energy if _luce.visible else 0.0
 
 
 ## La luce fa una volta sola il percorso [param punti] (nel mondo, sott'acqua) a [param velocita] m/s, senza che lei
@@ -625,7 +629,9 @@ func _muovi_giro(delta: float, p: Node3D) -> void:
 		_fine_t += delta
 		var k := clampf(_fine_t / _fine_durata, 0.0, 1.0)
 		_luce.global_position = _fine_da.lerp(_fine_a, k * k * (3.0 - 2.0 * k))
-		_luce.light_energy = minf(LUCE_SOTTO * (1.0 - k), _energia_in_acqua(LUCE_SOTTO, delta))
+		# (parte dall'energia che aveva e cala a zero entro _fine_durata; non cresce mai, nemmeno passando sotto un'altra
+		# pozza: spenta passando sotto il grigliato non si riaccende)
+		_luce.light_energy = minf(minf(_fine_energia * (1.0 - k), _energia_in_acqua(LUCE_SOTTO, delta)), _luce.light_energy)
 		punto_luce = _luce.global_position
 		if k >= 1.0:
 			_fine_giro = false
@@ -669,6 +675,7 @@ func _muovi_giro(delta: float, p: Node3D) -> void:
 					_fine_a = _fine_da
 					_fine_durata = maxf(_spegni_alla_fine, 0.1)
 					_fine_t = 0.0
+					_fine_energia = _luce.light_energy
 			else:
 				smetti_giro(_luce.global_position, _spegni_alla_fine)
 			return
@@ -903,6 +910,7 @@ func manda_via(secondi := 1.0) -> void:
 	_fine_a = _fine_da + via.normalized() * 3.0
 	_fine_durata = maxf(secondi, 0.1)
 	_fine_t = 0.0
+	_fine_energia = _luce.light_energy if _luce.visible else 0.0
 	_proprietaria = self
 	if sotto:
 		_cambia(Fase.LONTANA)

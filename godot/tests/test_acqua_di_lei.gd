@@ -225,6 +225,24 @@ func _run() -> void:
 		await get_tree().physics_frame
 	check(not b.in_giro() and AcquaDiLei.chi_la_usa() == null and b.fase == AcquaDiLei.Fase.LONTANA,
 			"mandata via: la luce si allontana e si spegne, lei è libera")
+	# mandata via mentre la luce sta ancora salendo: da lì l'energia non cresce mai e a «secondi» è zero (collaudo della
+	# 0.5.0: faceva un guizzo e si riaccendeva sotto un'altra pozza)
+	check(b.percorri(corto, 6.0, null, 0.0), "una luce nuova che parte")
+	await _fisica(6)
+	var luce: OmniLight3D = AcquaDiLei._luce
+	var e0 := luce.light_energy
+	b.manda_via(1.0)
+	var prima := luce.light_energy
+	var cresce := 0.0
+	for i in 66:
+		await get_tree().physics_frame
+		var e := luce.light_energy if luce.visible else 0.0
+		cresce = maxf(cresce, e - prima)
+		prima = e
+		if i == 59:
+			check(e < 0.02, "a un secondo è spenta (%.3f)" % e)
+	check(e0 > 0.05 and e0 < AcquaDiLei.LUCE_SOTTO - 0.05 and cresce <= 0.0001,
+			"mandata via mentre sale (%.2f): l'energia non cresce mai (al più +%.4f in un fotogramma)" % [e0, cresce])
 	check(b.percorri(corto, 6.0, null, 0.0), "di nuovo, ferma alla fine")
 	for i in 120:
 		await get_tree().physics_frame
