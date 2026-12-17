@@ -1042,7 +1042,9 @@ func _serve(p: Vector3) -> bool:
 func _process(_delta: float) -> void:
 	var p: Node3D = GameState.player if GameState.player and is_instance_valid(GameState.player) else null
 	if p == null or not a_richiesta:
-		# senza giocatore (strumenti, scene di prova) o senza richiesta: le stanze ci sono sempre
+		# senza giocatore (strumenti, scene di prova, e la ripartenza: GameState.respawn toglie il giocatore e aspetta a
+		# fotogrammi i caricamenti nel thread) o senza richiesta: le stanze ci sono sempre. Se il thread le sta ancora
+		# caricando, _carica_subito non fa niente e si riprova al fotogramma dopo
 		_carica_subito()
 	elif not Game.uscendo:
 		var pos := p.global_position
@@ -1119,21 +1121,30 @@ func _urgente() -> void:
 		_richiedi_tutto()
 
 
-## Le stanze servono adesso: si aspetta il thread (se è partito) o si caricano qui, e si costruiscono subito
-## (strumenti, prove, la ripartenza dietro lo schermo nero, o il thread fallito).
-func _carica_subito() -> void:
+## Le stanze servono adesso (strumenti, prove, la ripartenza dietro lo schermo nero, o il thread fallito): si caricano
+## qui e si costruiscono subito. Vero se le stanze ci sono (o si stanno costruendo). Se il thread le sta ancora
+## caricando non si aspetta fermi (falso: chi la chiama riprova al fotogramma dopo): il thread principale non chiama mai
+## load_threaded_get prima che il caricamento sia finito. Un caricamento nel thread può aver bisogno del thread
+## principale, e il gioco si fermava per sempre (prova di rottura del 17 dicembre, 1 volta su 33;
+## docs/tecnico/thread/LEGGIMI.md).
+func _carica_subito() -> bool:
 	if fiume:
-		return
+		return true
 	if _fiume_nuovo:
 		# si stanno costruendo a pezzi: il resto a pezzi più grandi
 		_fiume_nuovo.call(&"accelera")
-		return
+		return true
+	if _in_caricamento and _thread_in_corso():
+		return false
 	var f: PackedScene
 	var i: PackedScene
 	if _in_caricamento:
 		_in_caricamento = false
 		for percorso in _richiesti:
-			var r := ResourceLoader.load_threaded_get(percorso)
+			# (nessuno è più in corso: ognuno è caricato, o fallito e lo carica load() qui sotto)
+			var r: Resource = null
+			if Game.stato_thread(percorso) == ResourceLoader.THREAD_LOAD_LOADED:
+				r = ResourceLoader.load_threaded_get(percorso)
 			if percorso == SCENA_FIUME:
 				f = r as PackedScene
 			elif percorso == SCENA_INFERMERIA:
@@ -1146,11 +1157,24 @@ func _carica_subito() -> void:
 	if i == null:
 		i = load(SCENA_INFERMERIA) as PackedScene
 	_metti_stanze(f, i, true)
+	return true
 
 
-## Per gli strumenti e i test che vogliono le stanze subito, dovunque sia il giocatore.
+## Vero se una delle richieste al thread è ancora in corso.
+func _thread_in_corso() -> bool:
+	for percorso in _richiesti:
+		if Game.stato_thread(percorso) == ResourceLoader.THREAD_LOAD_IN_PROGRESS:
+			return true
+	return false
+
+
+## Per gli strumenti e i test che vogliono le stanze subito, dovunque sia il giocatore. Se il thread le sta ancora
+## caricando, aspetta a fotogrammi che finisca (con await: il gioco intanto gira), poi le costruisce.
 func carica_subito() -> void:
-	_carica_subito()
+	while not _carica_subito():
+		await get_tree().process_frame
+		if not is_inside_tree():
+			return
 
 
 func _aggiorna_visibilita() -> void:
