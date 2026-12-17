@@ -92,6 +92,8 @@ var _getto := 0.0
 var _ultimo_getto := -1
 var _muso: WaterHitbox
 var _scia: MeshInstance3D
+## 0 mentre segue, 1 mentre attacca (sfumato in 0,4 s): la scia corta dai lati della testa
+var _scia_attacco := 0.0
 var _cam_da := Transform3D.IDENTITY
 var _cam_locale := Transform3D.IDENTITY
 var _cam: Camera3D
@@ -241,13 +243,18 @@ func _metti() -> void:
 	var p := _posizione_dietro(dietro)
 	var avanti := _verso_dietro(dietro)
 	squalo.global_transform = Transform3D(Basis.looking_at(avanti, Vector3.UP, true), p + Vector3.DOWN * _affondo)
-	_scia.global_transform = Transform3D(Basis.looking_at(avanti, Vector3.UP, true), p + Vector3.UP * 0.01)
+	# (quando attacca la scia parte dai lati della testa, corta e più debole: comanda la testa)
+	var attacca := stato == Stato.ATTACCO
+	_scia_attacco = move_toward(_scia_attacco, 1.0 if attacca else 0.0, get_physics_process_delta_time() / 0.4)
+	_scia.global_transform = Transform3D(Basis.looking_at(avanti, Vector3.UP, true),
+			p + Vector3.UP * 0.01 + avanti.normalized() * SCIA_ATTACCO_AVANTI * _scia_attacco)
 	var vis := _affondo < 0.35
 	_scia.visible = vis and squalo.visible
-	(_scia.material_override as ShaderMaterial).set_shader_parameter(&"forza", clampf(1.0 - _affondo / 0.35, 0.0, 1.0)
-			* (1.6 if stato == Stato.CARICA or stato == Stato.ATTACCO else 1.0))
+	var mat := _scia.material_override as ShaderMaterial
+	mat.set_shader_parameter(&"forza", clampf(1.0 - _affondo / 0.35, 0.0, 1.0) * lerpf(1.0, SCIA_ATTACCO_FORZA, _scia_attacco))
+	mat.set_shader_parameter(&"corta", _scia_attacco)
 	# (il collare intorno alla pinna solo finché la pinna è fuori: non quando la testa esce per attaccare)
-	(_scia.material_override as ShaderMaterial).set_shader_parameter(&"collare", 0.0 if stato == Stato.ATTACCO else 1.0)
+	mat.set_shader_parameter(&"collare", 1.0 - _scia_attacco)
 
 
 func _posizione_dietro(m: float) -> Vector3:
@@ -420,6 +427,7 @@ func _crea() -> void:
 	# (dopo l'acqua del fiume, che è trasparente e scrive la profondità: se no da più di 3-4 m l'acqua, ordinata dopo,
 	# ci disegna sopra e la scia sparisce; prova di enigmi del 17 dicembre)
 	ms.render_priority = 1
+	ms.set_shader_parameter(&"lunghezza", SCIA_LUNGA)
 	_scia.material_override = ms
 	_scia.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	add_child(_scia)
@@ -431,10 +439,14 @@ const PINNA_CENTRO := Vector3(0.145, 0.0, 0.035)
 const PINNA_MEZZA := Vector2(0.045, 0.23)
 ## La scia (2a prova di enigmi, 17 dicembre: a 6-10 m e al buio la prima non si leggeva): quanto è lunga, quanto si apre
 ## di lato in fondo, quanto è larga mezza striscia, quanto è largo il collare (m).
+## (ultimo passaggio, 17 dicembre: baffi più stretti, al più 0,30 m, e meno aperti, 40-45 gradi fra i due)
 const SCIA_LUNGA := 5.0
-const SCIA_APERTA := 1.7
-const SCIA_MEZZA_LARGA := 0.32
+const SCIA_APERTA := 1.55
+const SCIA_MEZZA_LARGA := 0.15
 const COLLARE_LARGO := 0.28
+## Quando attacca la scia parte dai lati della testa: di quanto va avanti (m), e quanto è forte (rispetto a quando segue).
+const SCIA_ATTACCO_AVANTI := 0.45
+const SCIA_ATTACCO_FORZA := 0.6
 
 
 ## La scia: una V di due strisce (lunghe SCIA_LUNGA, larghe due volte SCIA_MEZZA_LARGA) che si aprono dalla punta della pinna all'indietro
