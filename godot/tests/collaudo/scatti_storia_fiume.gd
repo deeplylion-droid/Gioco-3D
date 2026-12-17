@@ -23,8 +23,10 @@ func _ready() -> void:
 
 func _scatta(nome: String) -> void:
 	# (mentre la ciambella va si disegna poco: col renderer software il giro intero sarebbe lentissimo)
+	# (12 fotogrammi disegnati prima dello scatto: nei primi 5 dopo un salto della camera gli effetti che si accumulano
+	# nel tempo non sono ancora assestati, per esempio il pannello chiaro di df_3, sonda df_sonda del 15 novembre)
 	RenderingServer.render_loop_enabled = true
-	for i in 3:
+	for i in 12:
 		await get_tree().process_frame
 	await RenderingServer.frame_post_draw
 	get_viewport().get_texture().get_image().save_jpg(cartella.path_join(nome + ".jpg"), 0.9)
