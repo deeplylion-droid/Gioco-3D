@@ -17,8 +17,12 @@ extends Node3D
 ##     --resolution 1280x720 --script res://tests/run.gd -- res://tests/test_tunnel_posto_pipeline.gd
 
 const RITARDO := 400
-const LIMITE := 90
-const GIRI := 4
+## Il limite della guardia per tappa (s): un blocco vero dura per sempre, quindi largo (un runner lento non fa un rosso
+## falso); una tappa sopra LENTA s resta verde ma si scrive in chiaro.
+const LIMITE := 240
+const LENTA := 90
+## I giri (GIRI=n per cambiarli: nella CI il caso col pool a 2 thread ne fa 2).
+var _giri := int(OS.get_environment("GIRI")) if OS.get_environment("GIRI").is_valid_int() else 4
 const MATERIALI := 24
 
 var _ok := 0
@@ -30,12 +34,17 @@ var _finito := false
 var _seme := 0
 var _ultima_tappa := ""
 var _t_giro := 0
+var _t_tappa := 0
 ## Il massimo di compiti del tunnel aperti insieme visto a ogni tappa e a ogni fotogramma (deve restare 1: _Fila).
 var _max_compiti := 0
 
 
 ## Una tappa del giro: stampa il tempo dall'inizio del giro e sposta in avanti il limite della guardia.
 func _tappa(nome: String) -> void:
+	var ora := Time.get_ticks_msec()
+	if _t_tappa > 0 and ora - _t_tappa > LENTA * 1000:
+		print("    tappa lenta: %d s (da «%s» a «%s»)" % [(ora - _t_tappa) / 1000, _ultima_tappa, nome])
+	_t_tappa = ora
 	_ultima_tappa = nome
 	_max_compiti = maxi(_max_compiti, SalaSottomarino.compiti_in_corso())
 	print("    tappa %s: %d ms dall'inizio del giro" % [nome, Time.get_ticks_msec() - _t_giro])
@@ -103,10 +112,11 @@ func _run() -> void:
 	var mt: int = ProjectSettings.get_setting("threading/worker_pool/max_threads", -1)
 	print("processori: %d; thread del pool: %s; posti a bassa priorità: %s" % [OS.get_processor_count(),
 			mt if mt > 0 else OS.get_processor_count(), ProjectSettings.get_setting("threading/worker_pool/low_priority_thread_ratio", 0.3)])
-	for giro in GIRI:
+	for giro in _giri:
 		_caso = "giro %d: i compiti del tunnel tengono i posti, materiali nuovi in vista, disegnati e liberati subito" % giro
 		print(_caso)
 		_t_giro = Time.get_ticks_msec()
+		_t_tappa = 0
 		_tappa("inizio")
 		var t := SalaSottomarino.new()
 		add_child(t)
