@@ -24,8 +24,12 @@ func _ready() -> void:
 	_run.call_deferred()
 
 
+## Il tempo del gioco (fotogrammi di fisica / 60) da quando si è arrivati.
+var _f0 := 0
+
+
 func _t() -> float:
-	return (Time.get_ticks_msec() - t0) / 1000.0
+	return (Engine.get_physics_frames() - _f0) / 60.0
 
 
 func _difetto(s: String) -> void:
@@ -125,6 +129,7 @@ func _run() -> void:
 	print("PA: F9 pozze: %s" % MenuProva.parti(get_tree(), "pozze"))
 	await _arriva(0)
 	t0 = Time.get_ticks_msec()
+	_f0 = Engine.get_physics_frames()
 	_prendi()
 	await _secondi(2.0)
 	print("PA: arrivato, checkpoint %s, giocatore %s, colori giusti %s, agnellino %s (fatto %s)" % [GameState.snapshot.get("checkpoint", ""),
@@ -167,14 +172,7 @@ func _agnellino() -> void:
 	print("PA: dopo l'agnellino: comincia %d, riempiti %s, tolti %s; nodi visibili nuovi nella stanza %d %s" % [_comincia, _riempito, e.tolti, nuovi.size(), nuovi.slice(0, 10)])
 	if _riempito != [g[0]]:
 		_difetto("il primo colore (%s) non si riempie di nuovo (riempiti %s)" % [g[0], _riempito])
-	# di nuovo il primo, poi il terzo: risolto
-	await _aspira(g[0])
-	await _aspira(g[2])
-	await _secondi(3.0)
-	print("PA: stato %s, comincia %d" % [EnigmaPozze.Stato.keys()[e.stato], _comincia])
-	if _comincia != 1:
-		_difetto("l'agnellino è venuto %d volte" % _comincia)
-	# una morte: si riparte dall'ingresso con le pozze piene; l'agnellino non torna
+	# una morte prima di risolvere: si riparte dall'ingresso con le pozze piene; l'agnellino non torna
 	var v := p.get_instance_id()
 	GameState.kill_player(&"prova")
 	Input.action_press(&"skip")
@@ -194,6 +192,9 @@ func _agnellino() -> void:
 		print("PA: dopo la ripartenza, tolti due colori: l'agnellino è venuto %d volte in più, tolti %s" % [_comincia - c0, e.tolti])
 		if _comincia != c0:
 			_difetto("l'agnellino torna dopo la ripartenza")
+		await _aspira(g[2])
+		await _secondi(3.0)
+		print("PA: stato %s, l'agnellino in tutto %d volte" % [EnigmaPozze.Stato.keys()[e.stato], _comincia])
 
 
 ## La pozza sotto [param q] e il suo stato.

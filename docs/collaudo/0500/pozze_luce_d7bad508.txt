@@ -1,0 +1,593 @@
+# Zona 6, luce rosa mentre si svuota un colore (DIFETTO), unione 0.5.0 d7bad508
+## renderer vero, stanza vera (luce_svuota.gd): tempi di gioco dal comando di svuotare il viola
+LS: tolto il turchese true; LeiPozze gira
+LS: la luce è sotto Pozza_1_3 (viola), energia 1.56: comincia a svuotarsi il viola
+LS: +0.02 s luce accesa, energia 1.39, sotto Pozza_1_3 viola si svuota, motore LONTANA, LeiPozze gira
+LS: +0.03 s luce accesa, energia 1.21, sotto Pozza_1_3 viola si svuota, motore LONTANA, LeiPozze gira
+LS: +0.05 s luce accesa, energia 1.04, sotto Pozza_1_3 viola si svuota, motore LONTANA, LeiPozze gira
+LS: +0.07 s luce accesa, energia 0.87, sotto Pozza_1_3 viola si svuota, motore LONTANA, LeiPozze gira
+LS: +0.08 s luce accesa, energia 1.04, sotto Pozza_1_3 viola si svuota, motore LONTANA, LeiPozze gira
+LS: +0.10 s luce accesa, energia 1.21, sotto Pozza_1_3 viola si svuota, motore LONTANA, LeiPozze gira
+LS: +0.12 s luce accesa, energia 1.39, sotto Pozza_1_3 viola si svuota, motore LONTANA, LeiPozze gira
+LS: +0.13 s luce accesa, energia 1.56, sotto Pozza_1_3 viola si svuota, motore LONTANA, LeiPozze gira
+LS: +0.15 s luce accesa, energia 1.73, sotto Pozza_1_3 viola si svuota, motore LONTANA, LeiPozze gira
+LS: +0.17 s luce accesa, energia 1.91, sotto Pozza_1_3 viola si svuota, motore LONTANA, LeiPozze gira
+LS: +0.18 s luce accesa, energia 2.08, sotto Pozza_1_3 viola si svuota, motore LONTANA, LeiPozze gira
+LS: +0.20 s luce accesa, energia 2.12, sotto Pozza_1_3 viola si svuota, motore LONTANA, LeiPozze gira
+LS: +0.22 s luce accesa, energia 2.08, sotto Pozza_1_3 viola si svuota, motore LONTANA, LeiPozze gira
+LS: +0.23 s luce accesa, energia 2.04, sotto Pozza_1_3 viola si svuota, motore LONTANA, LeiPozze gira
+LS: +0.25 s luce accesa, energia 1.99, sotto Pozza_1_3 viola si svuota, motore LONTANA, LeiPozze gira
+LS: +0.27 s luce accesa, energia 1.95, sotto Pozza_1_3 viola si svuota, motore LONTANA, LeiPozze gira
+LS: +0.28 s luce accesa, energia 1.91, sotto Pozza_1_3 viola si svuota, motore LONTANA, LeiPozze gira
+LS: +0.30 s luce accesa, energia 1.86, sotto Pozza_1_3 viola si svuota, motore LONTANA, LeiPozze gira
+LS: +0.32 s luce accesa, energia 1.82, sotto Pozza_1_3 viola si svuota, motore LONTANA, LeiPozze gira
+LS: +0.33 s luce accesa, energia 1.78, sotto Pozza_1_3 viola si svuota, motore LONTANA, LeiPozze gira
+LS: +0.35 s luce accesa, energia 1.73, sotto Pozza_1_3 viola si svuota, motore LONTANA, LeiPozze gira
+LS: +0.37 s luce accesa, energia 1.69, sotto Pozza_1_3 viola si svuota, motore LONTANA, LeiPozze gira
+LS: +0.38 s luce accesa, energia 1.52, sotto Pozza_1_3 viola si svuota, motore LONTANA, LeiPozze gira
+LS: +0.40 s luce accesa, energia 1.34, sotto -  sotto il grigliato, motore LONTANA, LeiPozze gira
+LS: +0.50 s luce accesa, energia 1.00, sotto Pozza_0_2 bianco_latte piena, motore LONTANA, LeiPozze gira
+LS: +0.60 s luce accesa, energia 1.08, sotto Pozza_0_2 bianco_latte piena, motore LONTANA, LeiPozze gira
+LS: +0.70 s luce accesa, energia 0.82, sotto Pozza_0_2 bianco_latte piena, motore LONTANA, LeiPozze gira
+LS: +0.78 s luce accesa, energia 0.09, sotto Pozza_0_1 viola si svuota, motore LONTANA, LeiPozze gira
+LS: +0.80 s luce accesa, energia 0.26, sotto Pozza_0_1 viola si svuota, motore LONTANA, LeiPozze gira
+LS: +0.82 s luce accesa, energia 0.43, sotto Pozza_0_1 viola si svuota, motore LONTANA, LeiPozze gira
+LS: +0.83 s luce accesa, energia 0.48, sotto Pozza_0_1 viola si svuota, motore LONTANA, LeiPozze gira
+LS: +0.85 s luce accesa, energia 0.43, sotto Pozza_0_1 viola si svuota, motore LONTANA, LeiPozze gira
+LS: +0.87 s luce accesa, energia 0.39, sotto Pozza_0_1 viola si svuota, motore LONTANA, LeiPozze gira
+LS: +0.88 s luce accesa, energia 0.35, sotto Pozza_0_1 viola si svuota, motore LONTANA, LeiPozze gira
+LS: +0.90 s luce accesa, energia 0.30, sotto Pozza_0_1 viola si svuota, motore LONTANA, LeiPozze gira
+LS: +0.92 s luce accesa, energia 0.26, sotto Pozza_0_1 viola si svuota, motore LONTANA, LeiPozze gira
+LS: +0.93 s luce accesa, energia 0.22, sotto Pozza_0_1 viola si svuota, motore LONTANA, LeiPozze gira
+LS: +0.95 s luce accesa, energia 0.04, sotto Pozza_0_1 viola si svuota, motore LONTANA, LeiPozze gira
+LS: +1.00 s luce spenta, energia 0.00, sotto Pozza_0_1 viola si svuota, motore LONTANA, LeiPozze gira
+LS: +1.10 s luce accesa, energia 0.35, sotto Pozza_1_2 arancione piena, motore LONTANA, LeiPozze gira
+LS: +1.20 s luce accesa, energia 0.35, sotto Pozza_2_2 rosa piena, motore LONTANA, LeiPozze gira
+LS: +1.30 s luce accesa, energia 1.39, sotto Pozza_2_2 rosa piena, motore LONTANA, LeiPozze gira
+LS: +1.40 s luce accesa, energia 1.39, sotto Pozza_2_2 rosa piena, motore LONTANA, LeiPozze gira
+LS: +1.50 s luce accesa, energia 1.04, sotto -  sotto il grigliato, motore LONTANA, LeiPozze gira
+LS: +1.60 s luce accesa, energia 1.39, sotto Pozza_3_3 bianco_latte piena, motore LONTANA, LeiPozze gira
+LS: +1.70 s luce accesa, energia 2.43, sotto Pozza_3_3 bianco_latte piena, motore ARRIVA, LeiPozze viene
+LS: +1.80 s luce accesa, energia 2.43, sotto Pozza_3_3 bianco_latte piena, motore ARRIVA, LeiPozze viene
+LS: +1.90 s luce accesa, energia 2.43, sotto Pozza_3_3 bianco_latte piena, motore ARRIVA, LeiPozze viene
+LS: +2.00 s luce accesa, energia 2.43, sotto Pozza_3_3 bianco_latte piena, motore ARRIVA, LeiPozze viene
+LS: +2.10 s luce accesa, energia 2.43, sotto Pozza_3_3 bianco_latte piena, motore ARRIVA, LeiPozze viene
+LS: +2.20 s luce accesa, energia 1.73, sotto Pozza_3_3 bianco_latte piena, motore ARRIVA, LeiPozze viene
+LS: +2.30 s luce accesa, energia 0.69, sotto Pozza_3_3 bianco_latte piena, motore ARRIVA, LeiPozze viene
+LS: +2.40 s luce spenta, energia 0.00, sotto Pozza_3_3 bianco_latte piena, motore ARRIVA, LeiPozze viene
+LS: +2.50 s luce accesa, energia 0.69, sotto Pozza_3_3 bianco_latte piena, motore ARRIVA, LeiPozze viene
+LS: +2.60 s luce accesa, energia 1.04, sotto Pozza_3_3 bianco_latte piena, motore ARRIVA, LeiPozze viene
+LS: +2.70 s luce spenta, energia 0.00, sotto -  sotto il grigliato, motore ARRIVA, LeiPozze viene
+LS: +2.80 s luce spenta, energia 0.00, sotto Pozza_2_4 arancione piena, motore ARRIVA, LeiPozze viene
+LS: +2.90 s luce accesa, energia 0.87, sotto Pozza_2_4 arancione piena, motore ARRIVA, LeiPozze viene
+LS: +3.00 s luce accesa, energia 1.91, sotto Pozza_2_4 arancione piena, motore ARRIVA, LeiPozze viene
+LS: fotogrammi con la luce accesa sotto una pozza che si svuota o vuota: 34 su 180
+LS: finito
+## gioco vero senza schermo, primo giro (tempi d'orologio)
+PA: F9 pozze: true
+PA: arrivato, checkpoint Risalita/StanzaPozze/Checkpoint/CheckpointIngresso, giocatore (-38.8, -5.4, 40.9), colori giusti ["turchese", "viola", "arancione"], agnellino true (fatto false)
+PA: 2.21 s comincia a svuotarsi turchese
+PA: 2.98 s colore tolto turchese (tolti ["turchese"])
+PA: 2.99 s tolto turchese: true
+PA: luce: aspetto la luce sotto una pozza viola (pozze [&"Pozza_2_0", &"Pozza_0_1", &"Pozza_3_2", &"Pozza_1_3", &"Pozza_4_4"])
+PA: 3.34 s la luce è sotto Pozza_4_4 (viola), energia 0.52, fase LONTANA: comincio a svuotare viola
+PA: 3.35 s (+0.01) luce accesa Pozza_4_4 viola piena, energia 0.35, in (-37.08, -6.05, 39.22), fase LONTANA, LeiPozze gira
+PA: 3.36 s (+0.02) luce spenta Pozza_4_4 viola piena, energia 0.00, in (-37.05, -6.05, 39.25), fase LONTANA, LeiPozze gira
+PA: 3.36 s (+0.02) luce accesa Pozza_4_4 viola piena, energia 0.17, in (-37.03, -6.05, 39.27), fase LONTANA, LeiPozze gira
+PA: 3.41 s comincia a svuotarsi viola
+PA: 3.41 s (+0.08) luce accesa Pozza_4_4 viola si svuota, energia 1.73, in (-36.89, -6.05, 39.41), fase LONTANA, LeiPozze gira
+PA: 3.46 s (+0.12) luce accesa -  sotto il grigliato, energia 1.91, in (-36.92, -6.05, 39.19), fase LONTANA, LeiPozze gira
+PA: 3.48 s (+0.14) luce accesa Pozza_4_3 arancione piena, energia 1.39, in (-36.95, -6.05, 39.06), fase LONTANA, LeiPozze gira
+PA: 3.57 s (+0.23) luce accesa -  sotto il grigliato, energia 0.74, in (-37.11, -6.05, 38.08), fase LONTANA, LeiPozze gira
+PA: 3.60 s (+0.26) luce spenta -  sotto il grigliato, energia 0.00, in (-37.17, -6.05, 37.71), fase LONTANA, LeiPozze gira
+PA: 3.61 s (+0.28) luce spenta Pozza_3_2 viola si svuota, energia 0.00, in (-37.21, -6.05, 37.5), fase LONTANA, LeiPozze gira
+PA: 3.64 s (+0.30) luce accesa Pozza_3_2 viola si svuota, energia 0.17, in (-37.25, -6.05, 37.22), fase LONTANA, LeiPozze gira
+PA: DIFETTO la luce riparte da una pozza non piena: Pozza_3_2 (viola, si svuota) a +0.30 s
+PA: 3.65 s (+0.32) luce accesa -  sotto il grigliato, energia 0.17, in (-37.29, -6.05, 36.97), fase LONTANA, LeiPozze gira
+PA: 3.66 s (+0.32) luce spenta -  sotto il grigliato, energia 0.00, in (-37.3, -6.05, 36.92), fase LONTANA, LeiPozze gira
+PA: 3.66 s (+0.32) luce spenta Pozza_3_1 arancione piena, energia 0.00, in (-37.31, -6.05, 36.86), fase LONTANA, LeiPozze gira
+PA: 3.67 s (+0.33) luce accesa Pozza_3_1 arancione piena, energia 0.17, in (-37.32, -6.05, 36.81), fase LONTANA, LeiPozze gira
+PA: 3.72 s (+0.38) luce spenta Pozza_4_3 arancione piena, energia 0.00, in (-36.6, -6.05, 38.6), fase LONTANA, LeiPozze gira
+PA: 3.75 s (+0.42) luce accesa Pozza_4_3 arancione piena, energia 0.17, in (-36.83, -6.05, 38.6), fase LONTANA, LeiPozze gira
+PA: 3.79 s (+0.46) luce accesa -  sotto il grigliato, energia 1.39, in (-37.1, -6.05, 38.6), fase LONTANA, LeiPozze gira
+PA: 3.81 s (+0.47) luce accesa Pozza_3_3 bianco_latte piena, energia 0.69, in (-37.2, -6.05, 38.6), fase LONTANA, LeiPozze gira
+PA: 3.99 s (+0.65) luce accesa -  sotto il grigliato, energia 1.39, in (-38.21, -6.05, 39.11), fase LONTANA, LeiPozze gira
+PA: 4.00 s (+0.67) luce accesa Pozza_2_4 arancione piena, energia 0.52, in (-38.3, -6.05, 39.2), fase LONTANA, LeiPozze gira
+PA: 4.02 s (+0.68) luce spenta Pozza_2_4 arancione piena, energia 0.00, in (-38.35, -6.05, 39.25), fase LONTANA, LeiPozze gira
+PA: 4.02 s (+0.69) luce accesa Pozza_2_4 arancione piena, energia 0.17, in (-38.37, -6.05, 39.27), fase LONTANA, LeiPozze gira
+PA: 4.19 s (+0.86) luce accesa -  sotto il grigliato, energia 2.25, in (-38.3, -6.05, 39.7), fase LONTANA, LeiPozze gira
+PA: 4.21 s (+0.87) luce accesa Pozza_3_4 rosa piena, energia 1.56, in (-38.2, -6.05, 39.7), fase LONTANA, LeiPozze gira
+PA: 4.22 s colore tolto viola (tolti ["turchese", "viola"])
+PA: 4.39 s (+1.05) luce accesa -  sotto il grigliato, energia 1.39, in (-37.19, -6.05, 39.19), fase LONTANA, LeiPozze gira
+PA: 4.41 s (+1.07) luce accesa Pozza_4_3 arancione piena, energia 0.52, in (-37.1, -6.05, 39.1), fase LONTANA, LeiPozze gira
+PA: 4.42 s (+1.08) luce spenta Pozza_4_3 arancione piena, energia 0.00, in (-37.05, -6.05, 39.05), fase LONTANA, LeiPozze gira
+PA: 4.42 s (+1.08) luce accesa Pozza_4_3 arancione piena, energia 0.17, in (-37.03, -6.05, 39.03), fase LONTANA, LeiPozze gira
+PA: 4.53 s (+1.19) luce accesa -  sotto il grigliato, energia 2.25, in (-37.13, -6.05, 38.6), fase LONTANA, LeiPozze gira
+PA: 4.53 s (+1.19) luce accesa Pozza_3_3 bianco_latte piena, energia 1.91, in (-37.27, -6.05, 38.6), fase LONTANA, LeiPozze gira
+PA: 4.59 s (+1.25) luce accesa -  sotto il grigliato, energia 1.91, in (-38.22, -6.05, 38.08), fase LONTANA, LeiPozze gira
+PA: 4.60 s (+1.26) luce accesa Pozza_2_2 rosa piena, energia 1.56, in (-38.31, -6.05, 37.99), fase LONTANA, LeiPozze gira
+PA: 4.64 s AGNELLINO comincia (volta 1), lei LONTANA
+PA: 4.67 s (+1.33) luce accesa -  sotto il grigliato, energia 2.25, in (-38.8, -6.05, 36.97), fase LONTANA, LeiPozze gira
+PA: 4.68 s (+1.34) luce accesa Pozza_2_1 bianco_latte piena, energia 1.91, in (-38.8, -6.05, 36.83), fase LONTANA, LeiPozze gira
+PA: 4.84 s (+1.50) luce spenta Pozza_2_1 bianco_latte piena, energia 0.00, in (-39.1, -5.98, 36.1), fase ARRIVA, LeiPozze viene
+PA: 4.86 s (+1.52) luce accesa Pozza_2_1 bianco_latte piena, energia 0.17, in (-39.15, -5.97, 36.05), fase ARRIVA, LeiPozze viene
+PA: 4.91 s (+1.57) luce accesa -  sotto il grigliato, energia 0.52, in (-39.31, -5.94, 35.89), fase ARRIVA, LeiPozze viene
+PA: 4.92 s (+1.58) luce spenta -  sotto il grigliato, energia 0.00, in (-39.35, -5.93, 35.85), fase ARRIVA, LeiPozze viene
+PA: 4.93 s (+1.59) luce spenta Pozza_1_0 rosa piena, energia 0.00, in (-39.4, -5.92, 35.8), fase ARRIVA, LeiPozze viene
+PA: 4.95 s (+1.61) luce accesa Pozza_1_0 rosa piena, energia 0.17, in (-39.46, -5.9, 35.74), fase ARRIVA, LeiPozze viene
+PA: 6.67 s (+3.33) luce spenta Pozza_1_0 rosa piena, energia 0.00, in (-39.9, -5.2, 35.3), fase SCENDE, LeiPozze viene
+PA: 6.67 s AGNELLINO riempito turchese: tolti ["viola"], riempiendo [], fill [0.93, 0.93, 0.93, 0.93, 0.93]
+PA: 7.57 s (+4.23) luce accesa Pozza_1_0 rosa piena, energia 0.17, in (-40.13, -6.05, 35.3), fase LONTANA, LeiPozze gira
+PA: 7.61 s (+4.27) luce accesa -  sotto il grigliato, energia 1.39, in (-40.4, -6.05, 35.3), fase LONTANA, LeiPozze gira
+PA: 7.62 s (+4.29) luce accesa Pozza_0_0 arancione piena, energia 0.69, in (-40.5, -6.05, 35.3), fase LONTANA, LeiPozze gira
+PA: 7.78 s (+4.45) luce accesa -  sotto il grigliato, energia 1.39, in (-40.49, -6.05, 35.81), fase LONTANA, LeiPozze gira
+PA: 7.80 s (+4.46) luce accesa Pozza_1_1 turchese piena, energia 0.52, in (-40.4, -6.05, 35.9), fase LONTANA, LeiPozze gira
+PA: 7.81 s (+4.47) luce spenta Pozza_1_1 turchese piena, energia 0.00, in (-40.35, -6.05, 35.95), fase LONTANA, LeiPozze gira
+PA: 7.81 s (+4.47) luce accesa Pozza_1_1 turchese piena, energia 0.17, in (-40.33, -6.05, 35.97), fase LONTANA, LeiPozze gira
+PA: 7.97 s (+4.63) luce accesa -  sotto il grigliato, energia 2.25, in (-39.9, -6.05, 35.9), fase LONTANA, LeiPozze gira
+PA: 7.99 s (+4.65) luce accesa Pozza_1_0 rosa piena, energia 1.56, in (-39.9, -6.05, 35.8), fase LONTANA, LeiPozze gira
+PA: 8.18 s (+4.84) luce accesa -  sotto il grigliato, energia 1.39, in (-39.39, -6.05, 35.81), fase LONTANA, LeiPozze gira
+PA: 8.19 s (+4.85) luce accesa Pozza_2_1 bianco_latte piena, energia 0.52, in (-39.3, -6.05, 35.9), fase LONTANA, LeiPozze gira
+PA: 8.21 s (+4.87) luce spenta Pozza_2_1 bianco_latte piena, energia 0.00, in (-39.25, -6.05, 35.95), fase LONTANA, LeiPozze gira
+PA: 8.21 s (+4.87) luce accesa Pozza_2_1 bianco_latte piena, energia 0.17, in (-39.23, -6.05, 35.97), fase LONTANA, LeiPozze gira
+PA: 8.41 s (+5.07) luce accesa -  sotto il grigliato, energia 1.39, in (-39.31, -6.05, 35.89), fase LONTANA, LeiPozze gira
+PA: 8.43 s (+5.09) luce accesa Pozza_1_0 rosa piena, energia 0.52, in (-39.4, -6.05, 35.8), fase LONTANA, LeiPozze gira
+PA: 8.44 s (+5.10) luce spenta Pozza_1_0 rosa piena, energia 0.00, in (-39.45, -6.05, 35.75), fase LONTANA, LeiPozze gira
+PA: 8.44 s (+5.10) luce accesa Pozza_1_0 rosa piena, energia 0.17, in (-39.47, -6.05, 35.73), fase LONTANA, LeiPozze gira
+PA: 8.61 s (+5.27) luce accesa -  sotto il grigliato, energia 2.25, in (-40.4, -6.05, 35.3), fase LONTANA, LeiPozze gira
+PA: 8.62 s (+5.28) luce accesa Pozza_0_0 arancione piena, energia 1.56, in (-40.5, -6.05, 35.3), fase LONTANA, LeiPozze gira
+PA: 8.80 s (+5.47) luce accesa -  sotto il grigliato, energia 1.39, in (-40.49, -6.05, 35.81), fase LONTANA, LeiPozze gira
+PA: 8.82 s (+5.48) luce accesa Pozza_1_1 turchese piena, energia 0.52, in (-40.4, -6.05, 35.9), fase LONTANA, LeiPozze gira
+PA: 8.83 s (+5.49) luce spenta Pozza_1_1 turchese piena, energia 0.00, in (-40.35, -6.05, 35.95), fase LONTANA, LeiPozze gira
+PA: 8.84 s (+5.50) luce accesa Pozza_1_1 turchese piena, energia 0.17, in (-40.33, -6.05, 35.97), fase LONTANA, LeiPozze gira
+PA: 9.04 s (+5.70) luce accesa -  sotto il grigliato, energia 1.39, in (-40.41, -6.05, 36.91), fase LONTANA, LeiPozze gira
+PA: 9.06 s (+5.72) luce accesa Pozza_0_2 bianco_latte piena, energia 0.52, in (-40.5, -6.05, 37.0), fase LONTANA, LeiPozze gira
+PA: 9.07 s (+5.74) luce spenta Pozza_0_2 bianco_latte piena, energia 0.00, in (-40.55, -6.05, 37.05), fase LONTANA, LeiPozze gira
+PA: 9.08 s (+5.74) luce accesa Pozza_0_2 bianco_latte piena, energia 0.17, in (-40.57, -6.05, 37.07), fase LONTANA, LeiPozze gira
+PA: 9.27 s (+5.93) luce accesa -  sotto il grigliato, energia 1.39, in (-40.49, -6.05, 36.99), fase LONTANA, LeiPozze gira
+PA: 9.29 s (+5.95) luce accesa Pozza_1_1 turchese piena, energia 0.52, in (-40.4, -6.05, 36.9), fase LONTANA, LeiPozze gira
+PA: 9.29 s (+5.96) luce spenta Pozza_1_1 turchese piena, energia 0.00, in (-40.35, -6.05, 36.85), fase LONTANA, LeiPozze gira
+PA: 9.30 s (+5.96) luce accesa Pozza_1_1 turchese piena, energia 0.17, in (-40.33, -6.05, 36.83), fase LONTANA, LeiPozze gira
+PA: 9.45 s (+6.11) luce accesa -  sotto il grigliato, energia 2.25, in (-39.4, -6.05, 36.4), fase LONTANA, LeiPozze gira
+PA: 9.46 s (+6.12) luce accesa Pozza_2_1 bianco_latte piena, energia 1.56, in (-39.3, -6.05, 36.4), fase LONTANA, LeiPozze gira
+PA: 9.60 s (+6.26) luce accesa -  sotto il grigliato, energia 2.25, in (-38.3, -6.05, 36.4), fase LONTANA, LeiPozze gira
+PA: 9.62 s (+6.28) luce accesa Pozza_3_1 arancione piena, energia 1.56, in (-38.2, -6.05, 36.4), fase LONTANA, LeiPozze gira
+PA: 9.79 s (+6.46) luce accesa -  sotto il grigliato, energia 1.39, in (-37.19, -6.05, 35.89), fase LONTANA, LeiPozze gira
+PA: 9.81 s (+6.47) luce accesa Pozza_4_0 bianco_latte piena, energia 0.52, in (-37.1, -6.05, 35.8), fase LONTANA, LeiPozze gira
+PA: 9.82 s (+6.48) luce spenta Pozza_4_0 bianco_latte piena, energia 0.00, in (-37.05, -6.05, 35.75), fase LONTANA, LeiPozze gira
+PA: 9.82 s (+6.49) luce accesa Pozza_4_0 bianco_latte piena, energia 0.17, in (-37.03, -6.05, 35.73), fase LONTANA, LeiPozze gira
+PA: 9.96 s (+6.62) luce accesa -  sotto il grigliato, energia 2.25, in (-36.6, -6.05, 35.8), fase LONTANA, LeiPozze gira
+PA: 9.97 s (+6.63) luce accesa Pozza_4_1 rosa piena, energia 1.56, in (-36.6, -6.05, 35.9), fase LONTANA, LeiPozze gira
+PA: 10.15 s (+6.82) luce accesa -  sotto il grigliato, energia 1.39, in (-37.11, -6.05, 35.89), fase LONTANA, LeiPozze gira
+PA: 10.17 s (+6.83) luce accesa Pozza_3_0 turchese piena, energia 0.52, in (-37.2, -6.05, 35.8), fase LONTANA, LeiPozze gira
+PA: 10.18 s (+6.84) luce spenta Pozza_3_0 turchese piena, energia 0.00, in (-37.25, -6.05, 35.75), fase LONTANA, LeiPozze gira
+PA: 10.18 s (+6.84) luce accesa Pozza_3_0 turchese piena, energia 0.17, in (-37.27, -6.05, 35.73), fase LONTANA, LeiPozze gira
+PA: 10.34 s (+7.00) luce accesa -  sotto il grigliato, energia 2.25, in (-37.2, -6.05, 35.3), fase LONTANA, LeiPozze gira
+PA: 10.36 s (+7.02) luce accesa Pozza_4_0 bianco_latte piena, energia 1.56, in (-37.1, -6.05, 35.3), fase LONTANA, LeiPozze gira
+PA: 10.51 s (+7.17) luce accesa -  sotto il grigliato, energia 2.25, in (-36.6, -6.05, 35.8), fase LONTANA, LeiPozze gira
+PA: 10.53 s (+7.19) luce accesa Pozza_4_1 rosa piena, energia 1.56, in (-36.6, -6.05, 35.9), fase LONTANA, LeiPozze gira
+PA: 10.63 s (+7.29) luce accesa -  sotto il grigliato, energia 2.25, in (-36.6, -6.05, 36.93), fase LONTANA, LeiPozze gira
+PA: 10.64 s (+7.30) luce accesa Pozza_4_2 turchese piena, energia 1.91, in (-36.6, -6.05, 37.07), fase LONTANA, LeiPozze gira
+PA: 10.70 s (+7.36) luce accesa -  sotto il grigliato, energia 1.91, in (-37.12, -6.05, 38.02), fase LONTANA, LeiPozze gira
+PA: 10.70 s (+7.36) luce accesa Pozza_3_3 bianco_latte piena, energia 1.56, in (-37.21, -6.05, 38.11), fase LONTANA, LeiPozze gira
+PA: 10.80 s (+7.46) luce spenta Pozza_3_3 bianco_latte piena, energia 0.00, in (-37.7, -6.03, 38.7), fase ARRIVA, LeiPozze viene
+PA: 10.84 s (+7.50) luce accesa Pozza_3_3 bianco_latte piena, energia 0.17, in (-37.7, -6.0, 38.81), fase ARRIVA, LeiPozze viene
+PA: 10.91 s (+7.58) luce accesa -  sotto il grigliato, energia 1.73, in (-37.7, -5.94, 39.11), fase ARRIVA, LeiPozze viene
+PA: 10.94 s (+7.60) luce accesa Pozza_3_4 rosa piena, energia 0.52, in (-37.7, -5.92, 39.2), fase ARRIVA, LeiPozze viene
+PA: 10.95 s (+7.62) luce spenta Pozza_3_4 rosa piena, energia 0.00, in (-37.7, -5.91, 39.25), fase ARRIVA, LeiPozze viene
+PA: 10.96 s (+7.62) luce accesa Pozza_3_4 rosa piena, energia 0.17, in (-37.7, -5.9, 39.26), fase ARRIVA, LeiPozze viene
+PA: 12.86 s (+9.52) luce spenta Pozza_3_4 rosa piena, energia 0.00, in (-37.7, -5.2, 39.7), fase SCENDE, LeiPozze viene
+PA: 13.79 s (+10.45) luce accesa Pozza_3_4 rosa piena, energia 0.17, in (-37.72, -6.05, 39.68), fase LONTANA, LeiPozze gira
+PA: 13.84 s (+10.50) luce spenta Pozza_3_4 rosa piena, energia 0.00, in (-37.98, -6.05, 39.42), fase LONTANA, LeiPozze gira
+PA: 13.85 s (+10.51) luce accesa Pozza_3_4 rosa piena, energia 0.17, in (-38.05, -6.05, 39.35), fase LONTANA, LeiPozze gira
+PA: 13.88 s (+10.54) luce accesa -  sotto il grigliato, energia 0.69, in (-38.21, -6.05, 39.19), fase LONTANA, LeiPozze gira
+PA: 13.89 s (+10.55) luce spenta -  sotto il grigliato, energia 0.00, in (-38.28, -6.05, 39.12), fase LONTANA, LeiPozze gira
+PA: 13.89 s (+10.55) luce spenta Pozza_2_3 turchese piena, energia 0.00, in (-38.3, -6.05, 39.1), fase LONTANA, LeiPozze gira
+PA: 13.90 s (+10.56) luce accesa Pozza_2_3 turchese piena, energia 0.17, in (-38.37, -6.05, 39.03), fase LONTANA, LeiPozze gira
+PA: 14.08 s (+10.74) luce accesa -  sotto il grigliato, energia 2.25, in (-38.3, -6.05, 38.6), fase LONTANA, LeiPozze gira
+PA: 14.10 s (+10.76) luce accesa Pozza_3_3 bianco_latte piena, energia 1.56, in (-38.2, -6.05, 38.6), fase LONTANA, LeiPozze gira
+PA: 14.26 s (+10.92) luce accesa -  sotto il grigliato, energia 2.25, in (-37.7, -6.05, 39.1), fase LONTANA, LeiPozze gira
+PA: 14.27 s (+10.93) luce accesa Pozza_3_4 rosa piena, energia 1.56, in (-37.7, -6.05, 39.2), fase LONTANA, LeiPozze gira
+PA: 14.45 s (+11.11) luce accesa -  sotto il grigliato, energia 1.39, in (-38.21, -6.05, 39.19), fase LONTANA, LeiPozze gira
+PA: 14.47 s (+11.13) luce accesa Pozza_2_3 turchese piena, energia 0.52, in (-38.3, -6.05, 39.1), fase LONTANA, LeiPozze gira
+PA: 14.48 s (+11.14) luce spenta Pozza_2_3 turchese piena, energia 0.00, in (-38.35, -6.05, 39.05), fase LONTANA, LeiPozze gira
+PA: 14.48 s (+11.14) luce accesa Pozza_2_3 turchese piena, energia 0.17, in (-38.37, -6.05, 39.03), fase LONTANA, LeiPozze gira
+PA: 14.66 s (+11.32) luce accesa -  sotto il grigliato, energia 2.25, in (-38.8, -6.05, 39.1), fase LONTANA, LeiPozze gira
+PA: 14.68 s (+11.34) luce accesa Pozza_2_4 arancione piena, energia 1.56, in (-38.8, -6.05, 39.2), fase LONTANA, LeiPozze gira
+PA: 14.86 s (+11.52) luce accesa -  sotto il grigliato, energia 1.39, in (-38.29, -6.05, 39.19), fase LONTANA, LeiPozze gira
+PA: 14.88 s (+11.54) luce accesa Pozza_3_3 bianco_latte piena, energia 0.52, in (-38.2, -6.05, 39.1), fase LONTANA, LeiPozze gira
+PA: 14.89 s (+11.56) luce spenta Pozza_3_3 bianco_latte piena, energia 0.00, in (-38.15, -6.05, 39.05), fase LONTANA, LeiPozze gira
+PA: 14.90 s (+11.56) luce accesa Pozza_3_3 bianco_latte piena, energia 0.17, in (-38.13, -6.05, 39.03), fase LONTANA, LeiPozze gira
+PA: 15.07 s (+11.73) luce accesa -  sotto il grigliato, energia 2.25, in (-38.2, -6.05, 38.6), fase LONTANA, LeiPozze gira
+PA: 15.09 s (+11.75) luce accesa Pozza_2_3 turchese piena, energia 1.56, in (-38.3, -6.05, 38.6), fase LONTANA, LeiPozze gira
+PA: 15.29 s (+11.95) luce accesa -  sotto il grigliato, energia 1.39, in (-39.31, -6.05, 38.09), fase LONTANA, LeiPozze gira
+PA: 15.30 s (+11.97) luce accesa Pozza_1_2 arancione piena, energia 0.52, in (-39.4, -6.05, 38.0), fase LONTANA, LeiPozze gira
+PA: 15.31 s (+11.98) luce spenta Pozza_1_2 arancione piena, energia 0.00, in (-39.45, -6.05, 37.95), fase LONTANA, LeiPozze gira
+PA: 15.32 s (+11.98) luce accesa Pozza_1_2 arancione piena, energia 0.17, in (-39.47, -6.05, 37.93), fase LONTANA, LeiPozze gira
+PA: 15.49 s (+12.15) luce accesa -  sotto il grigliato, energia 2.25, in (-39.9, -6.05, 37.0), fase LONTANA, LeiPozze gira
+PA: 15.51 s (+12.17) luce accesa Pozza_1_1 turchese piena, energia 1.56, in (-39.9, -6.05, 36.9), fase LONTANA, LeiPozze gira
+PA: 15.66 s (+12.32) luce accesa -  sotto il grigliato, energia 2.25, in (-39.4, -6.05, 36.4), fase LONTANA, LeiPozze gira
+PA: 15.68 s (+12.34) luce accesa Pozza_2_1 bianco_latte piena, energia 1.56, in (-39.3, -6.05, 36.4), fase LONTANA, LeiPozze gira
+PA: 15.87 s (+12.53) luce accesa -  sotto il grigliato, energia 1.39, in (-39.31, -6.05, 36.91), fase LONTANA, LeiPozze gira
+PA: 15.89 s (+12.55) luce accesa Pozza_1_2 arancione piena, energia 0.52, in (-39.4, -6.05, 37.0), fase LONTANA, LeiPozze gira
+PA: 15.90 s (+12.56) luce spenta Pozza_1_2 arancione piena, energia 0.00, in (-39.45, -6.05, 37.05), fase LONTANA, LeiPozze gira
+PA: 15.90 s (+12.56) luce accesa Pozza_1_2 arancione piena, energia 0.17, in (-39.47, -6.05, 37.07), fase LONTANA, LeiPozze gira
+PA: 16.07 s (+12.74) luce accesa -  sotto il grigliato, energia 2.25, in (-39.9, -6.05, 37.0), fase LONTANA, LeiPozze gira
+PA: 16.09 s (+12.75) luce accesa Pozza_1_1 turchese piena, energia 1.56, in (-39.9, -6.05, 36.9), fase LONTANA, LeiPozze gira
+PA: 16.28 s (+12.94) luce accesa -  sotto il grigliato, energia 1.39, in (-40.41, -6.05, 36.91), fase LONTANA, LeiPozze gira
+PA: 16.30 s (+12.96) luce accesa Pozza_0_2 bianco_latte piena, energia 0.52, in (-40.5, -6.05, 37.0), fase LONTANA, LeiPozze gira
+PA: 16.31 s (+12.97) luce spenta Pozza_0_2 bianco_latte piena, energia 0.00, in (-40.55, -6.05, 37.05), fase LONTANA, LeiPozze gira
+PA: 16.31 s (+12.98) luce accesa Pozza_0_2 bianco_latte piena, energia 0.17, in (-40.57, -6.05, 37.07), fase LONTANA, LeiPozze gira
+PA: 16.48 s (+13.14) luce accesa -  sotto il grigliato, energia 2.25, in (-40.5, -6.05, 37.5), fase LONTANA, LeiPozze gira
+PA: 16.50 s (+13.16) luce accesa Pozza_1_2 arancione piena, energia 1.56, in (-40.4, -6.05, 37.5), fase LONTANA, LeiPozze gira
+PA: 16.64 s (+13.30) luce accesa -  sotto il grigliato, energia 2.25, in (-39.9, -6.05, 37.0), fase LONTANA, LeiPozze gira
+PA: 16.66 s (+13.32) luce accesa Pozza_1_1 turchese piena, energia 1.56, in (-39.9, -6.05, 36.9), fase LONTANA, LeiPozze gira
+PA: 16.84 s (+13.50) luce accesa -  sotto il grigliato, energia 1.39, in (-39.39, -6.05, 36.91), fase LONTANA, LeiPozze gira
+PA: 16.85 s (+13.51) luce accesa Pozza_2_2 rosa piena, energia 0.52, in (-39.3, -6.05, 37.0), fase LONTANA, LeiPozze gira
+PA: 16.86 s (+13.52) luce spenta Pozza_2_2 rosa piena, energia 0.00, in (-39.25, -6.05, 37.05), fase LONTANA, LeiPozze gira
+PA: 16.86 s (+13.52) luce accesa Pozza_2_2 rosa piena, energia 0.17, in (-39.23, -6.05, 37.07), fase LONTANA, LeiPozze gira
+PA: 16.98 s (+13.64) luce accesa -  sotto il grigliato, energia 2.25, in (-38.8, -6.05, 38.03), fase LONTANA, LeiPozze gira
+PA: 16.98 s (+13.64) luce accesa Pozza_2_3 turchese piena, energia 1.91, in (-38.8, -6.05, 38.17), fase LONTANA, LeiPozze gira
+PA: 17.16 s (+13.82) luce spenta Pozza_2_3 turchese piena, energia 0.00, in (-38.5, -5.98, 38.9), fase ARRIVA, LeiPozze viene
+PA: 17.17 s (+13.83) luce accesa Pozza_2_3 turchese piena, energia 0.17, in (-38.45, -5.97, 38.95), fase ARRIVA, LeiPozze viene
+PA: 17.22 s (+13.88) luce accesa -  sotto il grigliato, energia 0.52, in (-38.29, -5.94, 39.11), fase ARRIVA, LeiPozze viene
+PA: 17.23 s (+13.89) luce spenta -  sotto il grigliato, energia 0.00, in (-38.25, -5.93, 39.15), fase ARRIVA, LeiPozze viene
+PA: 17.24 s (+13.91) luce spenta Pozza_3_4 rosa piena, energia 0.00, in (-38.2, -5.92, 39.2), fase ARRIVA, LeiPozze viene
+PA: 17.26 s (+13.92) luce accesa Pozza_3_4 rosa piena, energia 0.17, in (-38.14, -5.9, 39.26), fase ARRIVA, LeiPozze viene
+PA: 19.10 s (+15.76) luce spenta Pozza_3_4 rosa piena, energia 0.00, in (-37.7, -5.2, 39.7), fase SCENDE, LeiPozze viene
+PA: 19.99 s (+16.65) luce accesa Pozza_3_4 rosa piena, energia 0.17, in (-37.72, -6.05, 39.68), fase LONTANA, LeiPozze gira
+PA: 20.05 s (+16.71) luce spenta Pozza_3_4 rosa piena, energia 0.00, in (-37.98, -6.05, 39.42), fase LONTANA, LeiPozze gira
+PA: 20.06 s (+16.72) luce accesa Pozza_3_4 rosa piena, energia 0.17, in (-38.05, -6.05, 39.35), fase LONTANA, LeiPozze gira
+PA: 20.09 s (+16.75) luce accesa -  sotto il grigliato, energia 0.69, in (-38.21, -6.05, 39.19), fase LONTANA, LeiPozze gira
+PA: 20.11 s (+16.77) luce spenta -  sotto il grigliato, energia 0.00, in (-38.28, -6.05, 39.12), fase LONTANA, LeiPozze gira
+PA: 20.11 s (+16.77) luce spenta Pozza_2_3 turchese piena, energia 0.00, in (-38.3, -6.05, 39.1), fase LONTANA, LeiPozze gira
+PA: 20.13 s (+16.79) luce accesa Pozza_2_3 turchese piena, energia 0.17, in (-38.37, -6.05, 39.03), fase LONTANA, LeiPozze gira
+PA: 20.30 s (+16.96) luce accesa -  sotto il grigliato, energia 2.25, in (-38.3, -6.05, 38.6), fase LONTANA, LeiPozze gira
+PA: 20.32 s (+16.98) luce accesa Pozza_3_3 bianco_latte piena, energia 1.56, in (-38.2, -6.05, 38.6), fase LONTANA, LeiPozze gira
+PA: 20.48 s (+17.14) luce accesa -  sotto il grigliato, energia 2.25, in (-37.2, -6.05, 38.6), fase LONTANA, LeiPozze gira
+PA: 20.49 s (+17.15) luce accesa Pozza_4_3 arancione piena, energia 1.56, in (-37.1, -6.05, 38.6), fase LONTANA, LeiPozze gira
+PA: 20.67 s (+17.33) luce accesa -  sotto il grigliato, energia 1.39, in (-37.11, -6.05, 39.11), fase LONTANA, LeiPozze gira
+PA: 20.69 s (+17.35) luce accesa Pozza_3_4 rosa piena, energia 0.52, in (-37.2, -6.05, 39.2), fase LONTANA, LeiPozze gira
+PA: 20.70 s (+17.36) luce spenta Pozza_3_4 rosa piena, energia 0.00, in (-37.25, -6.05, 39.25), fase LONTANA, LeiPozze gira
+PA: 20.70 s (+17.36) luce accesa Pozza_3_4 rosa piena, energia 0.17, in (-37.27, -6.05, 39.27), fase LONTANA, LeiPozze gira
+PA: 20.88 s (+17.54) luce accesa -  sotto il grigliato, energia 2.25, in (-38.2, -6.05, 39.7), fase LONTANA, LeiPozze gira
+PA: 20.89 s (+17.56) luce accesa Pozza_2_4 arancione piena, energia 1.56, in (-38.3, -6.05, 39.7), fase LONTANA, LeiPozze gira
+PA: 21.04 s (+17.70) luce accesa -  sotto il grigliato, energia 2.25, in (-39.3, -6.05, 39.7), fase LONTANA, LeiPozze gira
+PA: 21.05 s (+17.72) luce accesa Pozza_1_4 bianco_latte piena, energia 1.56, in (-39.4, -6.05, 39.7), fase LONTANA, LeiPozze gira
+PA: 21.20 s (+17.86) luce accesa -  sotto il grigliato, energia 2.25, in (-40.4, -6.05, 39.7), fase LONTANA, LeiPozze gira
+PA: 21.22 s (+17.88) luce accesa Pozza_0_4 turchese piena, energia 1.56, in (-40.5, -6.05, 39.7), fase LONTANA, LeiPozze gira
+PA: 21.36 s (+18.02) luce accesa -  sotto il grigliato, energia 2.25, in (-41.0, -6.05, 39.2), fase LONTANA, LeiPozze gira
+PA: 21.38 s (+18.04) luce accesa Pozza_0_3 rosa piena, energia 1.56, in (-41.0, -6.05, 39.1), fase LONTANA, LeiPozze gira
+PA: 21.55 s (+18.21) luce accesa -  sotto il grigliato, energia 1.39, in (-40.49, -6.05, 38.09), fase LONTANA, LeiPozze gira
+PA: 21.57 s (+18.23) luce accesa Pozza_1_2 arancione piena, energia 0.52, in (-40.4, -6.05, 38.0), fase LONTANA, LeiPozze gira
+PA: 21.58 s (+18.24) luce spenta Pozza_1_2 arancione piena, energia 0.00, in (-40.35, -6.05, 37.95), fase LONTANA, LeiPozze gira
+PA: 21.59 s (+18.25) luce accesa Pozza_1_2 arancione piena, energia 0.17, in (-40.33, -6.05, 37.93), fase LONTANA, LeiPozze gira
+PA: 21.80 s (+18.46) luce accesa -  sotto il grigliato, energia 1.39, in (-39.39, -6.05, 36.99), fase LONTANA, LeiPozze gira
+PA: 21.82 s (+18.48) luce accesa Pozza_2_1 bianco_latte piena, energia 0.52, in (-39.3, -6.05, 36.9), fase LONTANA, LeiPozze gira
+PA: 21.82 s (+18.49) luce spenta Pozza_2_1 bianco_latte piena, energia 0.00, in (-39.25, -6.05, 36.85), fase LONTANA, LeiPozze gira
+PA: 21.83 s (+18.49) luce accesa Pozza_2_1 bianco_latte piena, energia 0.17, in (-39.23, -6.05, 36.83), fase LONTANA, LeiPozze gira
+PA: 21.98 s (+18.64) luce accesa -  sotto il grigliato, energia 2.25, in (-38.3, -6.05, 36.4), fase LONTANA, LeiPozze gira
+PA: 21.99 s (+18.66) luce accesa Pozza_3_1 arancione piena, energia 1.56, in (-38.2, -6.05, 36.4), fase LONTANA, LeiPozze gira
+PA: 22.18 s (+18.85) luce accesa -  sotto il grigliato, energia 1.39, in (-37.19, -6.05, 35.89), fase LONTANA, LeiPozze gira
+PA: 22.20 s (+18.86) luce accesa Pozza_4_0 bianco_latte piena, energia 0.52, in (-37.1, -6.05, 35.8), fase LONTANA, LeiPozze gira
+PA: 22.21 s (+18.87) luce spenta Pozza_4_0 bianco_latte piena, energia 0.00, in (-37.05, -6.05, 35.75), fase LONTANA, LeiPozze gira
+PA: 22.21 s (+18.88) luce accesa Pozza_4_0 bianco_latte piena, energia 0.17, in (-37.03, -6.05, 35.73), fase LONTANA, LeiPozze gira
+PA: 22.39 s (+19.05) luce accesa -  sotto il grigliato, energia 2.25, in (-36.6, -6.05, 35.8), fase LONTANA, LeiPozze gira
+PA: 22.41 s (+19.07) luce accesa Pozza_4_1 rosa piena, energia 1.56, in (-36.6, -6.05, 35.9), fase LONTANA, LeiPozze gira
+PA: 22.54 s (+19.20) luce accesa -  sotto il grigliato, energia 2.25, in (-36.6, -6.05, 36.9), fase LONTANA, LeiPozze gira
+PA: 22.55 s (+19.21) luce accesa Pozza_4_2 turchese piena, energia 1.56, in (-36.6, -6.05, 37.0), fase LONTANA, LeiPozze gira
+PA: 22.70 s (+19.36) luce accesa -  sotto il grigliato, energia 2.25, in (-36.6, -6.05, 38.0), fase LONTANA, LeiPozze gira
+PA: 22.71 s (+19.38) luce accesa Pozza_4_3 arancione piena, energia 1.56, in (-36.6, -6.05, 38.1), fase LONTANA, LeiPozze gira
+PA: 22.86 s (+19.53) luce accesa -  sotto il grigliato, energia 2.25, in (-37.1, -6.05, 38.6), fase LONTANA, LeiPozze gira
+PA: 22.88 s (+19.54) luce accesa Pozza_3_3 bianco_latte piena, energia 1.56, in (-37.2, -6.05, 38.6), fase LONTANA, LeiPozze gira
+PA: 23.01 s (+19.67) luce accesa -  sotto il grigliato, energia 2.25, in (-38.2, -6.05, 38.6), fase LONTANA, LeiPozze gira
+PA: 23.02 s (+19.69) luce accesa Pozza_2_3 turchese piena, energia 1.56, in (-38.3, -6.05, 38.6), fase LONTANA, LeiPozze gira
+PA: 23.19 s (+19.85) luce accesa -  sotto il grigliato, energia 1.39, in (-39.31, -6.05, 38.09), fase LONTANA, LeiPozze gira
+PA: 23.21 s (+19.87) luce accesa Pozza_1_2 arancione piena, energia 0.52, in (-39.4, -6.05, 38.0), fase LONTANA, LeiPozze gira
+PA: 23.22 s (+19.88) luce spenta Pozza_1_2 arancione piena, energia 0.00, in (-39.45, -6.05, 37.95), fase LONTANA, LeiPozze gira
+PA: 23.22 s (+19.88) luce accesa Pozza_1_2 arancione piena, energia 0.17, in (-39.47, -6.05, 37.93), fase LONTANA, LeiPozze gira
+PA: 23.42 s (+20.08) luce accesa -  sotto il grigliato, energia 1.39, in (-40.41, -6.05, 38.01), fase LONTANA, LeiPozze gira
+PA: 23.44 s (+20.10) luce accesa Pozza_0_3 rosa piena, energia 0.52, in (-40.5, -6.05, 38.1), fase LONTANA, LeiPozze gira
+PA: 23.45 s (+20.11) luce spenta Pozza_0_3 rosa piena, energia 0.00, in (-40.55, -6.05, 38.15), fase LONTANA, LeiPozze gira
+PA: 23.45 s (+20.11) luce accesa Pozza_0_3 rosa piena, energia 0.17, in (-40.57, -6.05, 38.17), fase LONTANA, LeiPozze gira
+PA: 23.64 s (+20.30) luce accesa -  sotto il grigliato, energia 1.39, in (-40.49, -6.05, 39.11), fase LONTANA, LeiPozze gira
+PA: 23.66 s (+20.32) luce accesa Pozza_1_4 bianco_latte piena, energia 0.52, in (-40.4, -6.05, 39.2), fase LONTANA, LeiPozze gira
+PA: 23.67 s (+20.33) luce spenta Pozza_1_4 bianco_latte piena, energia 0.00, in (-40.35, -6.05, 39.25), fase LONTANA, LeiPozze gira
+PA: 23.67 s (+20.33) luce accesa Pozza_1_4 bianco_latte piena, energia 0.17, in (-40.33, -6.05, 39.27), fase LONTANA, LeiPozze gira
+PA: 23.79 s (+20.46) luce accesa -  sotto il grigliato, energia 1.91, in (-39.38, -6.05, 39.18), fase LONTANA, LeiPozze gira
+PA: 23.80 s (+20.46) luce accesa Pozza_2_3 turchese piena, energia 1.56, in (-39.29, -6.05, 39.09), fase LONTANA, LeiPozze gira
+PA: 24.00 s (+20.66) luce spenta Pozza_2_3 turchese piena, energia 0.00, in (-38.5, -5.98, 38.9), fase ARRIVA, LeiPozze viene
+PA: 24.01 s (+20.68) luce accesa Pozza_2_3 turchese piena, energia 0.17, in (-38.45, -5.97, 38.95), fase ARRIVA, LeiPozze viene
+PA: 24.07 s (+20.73) luce accesa -  sotto il grigliato, energia 0.52, in (-38.29, -5.94, 39.11), fase ARRIVA, LeiPozze viene
+PA: 24.07 s (+20.74) luce spenta -  sotto il grigliato, energia 0.00, in (-38.25, -5.93, 39.15), fase ARRIVA, LeiPozze viene
+PA: 24.09 s (+20.75) luce spenta Pozza_3_4 rosa piena, energia 0.00, in (-38.2, -5.92, 39.2), fase ARRIVA, LeiPozze viene
+PA: 24.10 s (+20.76) luce accesa Pozza_3_4 rosa piena, energia 0.17, in (-38.14, -5.9, 39.26), fase ARRIVA, LeiPozze viene
+PA: 25.91 s (+22.57) luce spenta Pozza_3_4 rosa piena, energia 0.00, in (-37.7, -5.2, 39.7), fase SCENDE, LeiPozze viene
+PA: 26.82 s (+23.48) luce accesa Pozza_3_4 rosa piena, energia 0.17, in (-37.72, -6.05, 39.68), fase LONTANA, LeiPozze gira
+PA: 26.88 s (+23.54) luce spenta Pozza_3_4 rosa piena, energia 0.00, in (-37.98, -6.05, 39.42), fase LONTANA, LeiPozze gira
+PA: 26.89 s (+23.56) luce accesa Pozza_3_4 rosa piena, energia 0.17, in (-38.05, -6.05, 39.35), fase LONTANA, LeiPozze gira
+PA: 26.93 s (+23.59) luce accesa -  sotto il grigliato, energia 0.69, in (-38.21, -6.05, 39.19), fase LONTANA, LeiPozze gira
+PA: 26.94 s (+23.61) luce spenta -  sotto il grigliato, energia 0.00, in (-38.28, -6.05, 39.12), fase LONTANA, LeiPozze gira
+PA: 26.95 s (+23.61) luce spenta Pozza_2_3 turchese piena, energia 0.00, in (-38.3, -6.05, 39.1), fase LONTANA, LeiPozze gira
+PA: 26.96 s (+23.63) luce accesa Pozza_2_3 turchese piena, energia 0.17, in (-38.37, -6.05, 39.03), fase LONTANA, LeiPozze gira
+PA: 27.13 s (+23.79) luce accesa -  sotto il grigliato, energia 1.39, in (-39.31, -6.05, 38.09), fase LONTANA, LeiPozze gira
+PA: 27.14 s (+23.80) luce accesa Pozza_1_2 arancione piena, energia 0.52, in (-39.4, -6.05, 38.0), fase LONTANA, LeiPozze gira
+PA: 27.15 s (+23.81) luce spenta Pozza_1_2 arancione piena, energia 0.00, in (-39.45, -6.05, 37.95), fase LONTANA, LeiPozze gira
+PA: 27.15 s (+23.81) luce accesa Pozza_1_2 arancione piena, energia 0.17, in (-39.47, -6.05, 37.93), fase LONTANA, LeiPozze gira
+PA: 27.34 s (+24.00) luce accesa -  sotto il grigliato, energia 1.39, in (-40.41, -6.05, 38.01), fase LONTANA, LeiPozze gira
+PA: 27.36 s (+24.02) luce accesa Pozza_0_3 rosa piena, energia 0.52, in (-40.5, -6.05, 38.1), fase LONTANA, LeiPozze gira
+PA: 27.37 s (+24.03) luce spenta Pozza_0_3 rosa piena, energia 0.00, in (-40.55, -6.05, 38.15), fase LONTANA, LeiPozze gira
+PA: 27.37 s (+24.04) luce accesa Pozza_0_3 rosa piena, energia 0.17, in (-40.57, -6.05, 38.17), fase LONTANA, LeiPozze gira
+PA: 27.54 s (+24.20) luce accesa -  sotto il grigliato, energia 2.25, in (-41.0, -6.05, 39.1), fase LONTANA, LeiPozze gira
+PA: 27.56 s (+24.22) luce accesa Pozza_0_4 turchese piena, energia 1.56, in (-41.0, -6.05, 39.2), fase LONTANA, LeiPozze gira
+PA: 27.71 s (+24.37) luce accesa -  sotto il grigliato, energia 2.25, in (-40.5, -6.05, 39.7), fase LONTANA, LeiPozze gira
+PA: 27.73 s (+24.39) luce accesa Pozza_1_4 bianco_latte piena, energia 1.56, in (-40.4, -6.05, 39.7), fase LONTANA, LeiPozze gira
+PA: 27.87 s (+24.54) luce accesa -  sotto il grigliato, energia 2.25, in (-39.4, -6.05, 39.7), fase LONTANA, LeiPozze gira
+PA: 27.89 s (+24.55) luce accesa Pozza_2_4 arancione piena, energia 1.56, in (-39.3, -6.05, 39.7), fase LONTANA, LeiPozze gira
+PA: 28.03 s (+24.69) luce accesa -  sotto il grigliato, energia 2.25, in (-38.8, -6.05, 39.2), fase LONTANA, LeiPozze gira
+PA: 28.04 s (+24.70) luce accesa Pozza_2_3 turchese piena, energia 1.56, in (-38.8, -6.05, 39.1), fase LONTANA, LeiPozze gira
+PA: 28.19 s (+24.85) luce accesa -  sotto il grigliato, energia 2.25, in (-38.3, -6.05, 38.6), fase LONTANA, LeiPozze gira
+PA: 28.20 s (+24.86) luce accesa Pozza_3_3 bianco_latte piena, energia 1.56, in (-38.2, -6.05, 38.6), fase LONTANA, LeiPozze gira
+PA: luce: accesa sotto pozze vuote o che si svuotano al più 0.15 s di fila; spenta a +0.26 s; ripartita da Pozza_3_2 (viola, si svuota) a +0.30 s
+PA: difetti 1
+PA:   la luce riparte da una pozza non piena: Pozza_3_2 (viola, si svuota) a +0.30 s
+PA: finito
+## gioco vero senza schermo, secondo giro (tempi di gioco)
+PA: F9 pozze: true
+PA: arrivato, checkpoint Risalita/StanzaPozze/Checkpoint/CheckpointIngresso, giocatore (-38.8, -5.4, 40.9), colori giusti ["turchese", "viola", "arancione"], agnellino true (fatto false)
+PA: 9.13 s comincia a svuotarsi turchese
+PA: 12.40 s colore tolto turchese (tolti ["turchese"])
+PA: 12.42 s tolto turchese: true
+PA: luce: aspetto la luce sotto una pozza viola (pozze [&"Pozza_2_0", &"Pozza_0_1", &"Pozza_3_2", &"Pozza_1_3", &"Pozza_4_4"])
+PA: 14.27 s la luce è sotto Pozza_1_3 (viola), energia 1.56, fase LONTANA: comincio a svuotare viola
+PA: 14.28 s (+0.02) luce accesa Pozza_1_3 viola piena, energia 1.39, in (-39.9, -6.05, 38.13), fase LONTANA, LeiPozze gira
+PA: 14.47 s comincia a svuotarsi viola
+PA: 14.48 s (+0.22) luce accesa Pozza_1_3 viola si svuota, energia 2.56, in (-39.9, -6.05, 38.4), fase LONTANA, LeiPozze gira
+PA: 14.73 s (+0.47) luce accesa -  sotto il grigliato, energia 1.65, in (-40.32, -6.05, 38.08), fase LONTANA, LeiPozze gira
+PA: 14.80 s (+0.53) luce accesa Pozza_0_2 bianco_latte piena, energia 0.95, in (-40.52, -6.05, 37.93), fase LONTANA, LeiPozze gira
+PA: 15.08 s (+0.82) luce accesa -  sotto il grigliato, energia 0.74, in (-41.51, -6.05, 37.19), fase LONTANA, LeiPozze gira
+PA: 15.17 s (+0.90) luce spenta -  sotto il grigliato, energia 0.00, in (-41.78, -6.05, 36.99), fase LONTANA, LeiPozze gira
+PA: 15.47 s (+1.20) luce spenta Pozza_2_4 arancione piena, energia 0.00, in (-38.8, -6.05, 39.7), fase LONTANA, LeiPozze gira
+PA: 15.48 s (+1.22) luce accesa Pozza_2_4 arancione piena, energia 0.17, in (-38.78, -6.05, 39.68), fase LONTANA, LeiPozze gira
+PA: 15.73 s (+1.47) luce spenta Pozza_2_4 arancione piena, energia 0.00, in (-38.52, -6.05, 39.42), fase LONTANA, LeiPozze gira
+PA: 15.80 s (+1.53) luce accesa Pozza_2_4 arancione piena, energia 0.17, in (-38.45, -6.05, 39.35), fase LONTANA, LeiPozze gira
+PA: 15.95 s (+1.68) luce accesa -  sotto il grigliato, energia 0.69, in (-38.29, -6.05, 39.19), fase LONTANA, LeiPozze gira
+PA: 16.02 s (+1.75) luce spenta -  sotto il grigliato, energia 0.00, in (-38.22, -6.05, 39.12), fase LONTANA, LeiPozze gira
+PA: 16.03 s (+1.77) luce spenta Pozza_3_3 bianco_latte piena, energia 0.00, in (-38.2, -6.05, 39.1), fase LONTANA, LeiPozze gira
+PA: 16.10 s (+1.83) luce accesa Pozza_3_3 bianco_latte piena, energia 0.17, in (-38.13, -6.05, 39.03), fase LONTANA, LeiPozze gira
+PA: 16.85 s (+2.58) luce accesa -  sotto il grigliato, energia 2.25, in (-37.7, -6.05, 39.1), fase LONTANA, LeiPozze gira
+PA: 16.92 s (+2.65) luce accesa Pozza_3_4 rosa piena, energia 1.56, in (-37.7, -6.05, 39.2), fase LONTANA, LeiPozze gira
+PA: 17.58 s (+3.32) luce accesa -  sotto il grigliato, energia 2.25, in (-38.2, -6.05, 39.7), fase LONTANA, LeiPozze gira
+PA: 17.65 s (+3.38) luce accesa Pozza_2_4 arancione piena, energia 1.56, in (-38.3, -6.05, 39.7), fase LONTANA, LeiPozze gira
+PA: 17.73 s colore tolto viola (tolti ["turchese", "viola"])
+PA: 18.32 s (+4.05) luce accesa -  sotto il grigliato, energia 2.25, in (-39.3, -6.05, 39.7), fase LONTANA, LeiPozze gira
+PA: 18.38 s (+4.12) luce accesa Pozza_1_4 bianco_latte piena, energia 1.56, in (-39.4, -6.05, 39.7), fase LONTANA, LeiPozze gira
+PA: 18.90 s (+4.63) luce accesa -  sotto il grigliato, energia 1.91, in (-40.42, -6.05, 39.18), fase LONTANA, LeiPozze gira
+PA: 18.93 s (+4.67) luce accesa Pozza_0_3 rosa piena, energia 1.56, in (-40.51, -6.05, 39.09), fase LONTANA, LeiPozze gira
+PA: 19.30 s (+5.03) luce accesa -  sotto il grigliato, energia 1.91, in (-40.48, -6.05, 38.08), fase LONTANA, LeiPozze gira
+PA: 19.33 s (+5.07) luce accesa Pozza_1_2 arancione piena, energia 1.56, in (-40.39, -6.05, 37.99), fase LONTANA, LeiPozze gira
+PA: 19.70 s (+5.43) luce accesa -  sotto il grigliato, energia 1.91, in (-39.38, -6.05, 36.98), fase LONTANA, LeiPozze gira
+PA: 19.73 s (+5.47) luce accesa Pozza_2_1 bianco_latte piena, energia 1.56, in (-39.29, -6.05, 36.89), fase LONTANA, LeiPozze gira
+PA: 19.73 s AGNELLINO comincia (volta 1), lei LONTANA
+PA: 20.60 s (+6.33) luce spenta Pozza_2_1 bianco_latte piena, energia 0.00, in (-39.1, -5.98, 36.1), fase ARRIVA, LeiPozze viene
+PA: 20.67 s (+6.40) luce accesa Pozza_2_1 bianco_latte piena, energia 0.17, in (-39.15, -5.97, 36.05), fase ARRIVA, LeiPozze viene
+PA: 20.87 s (+6.60) luce accesa -  sotto il grigliato, energia 0.52, in (-39.31, -5.94, 35.89), fase ARRIVA, LeiPozze viene
+PA: 20.92 s (+6.65) luce spenta -  sotto il grigliato, energia 0.00, in (-39.35, -5.93, 35.85), fase ARRIVA, LeiPozze viene
+PA: 20.98 s (+6.72) luce spenta Pozza_1_0 rosa piena, energia 0.00, in (-39.4, -5.92, 35.8), fase ARRIVA, LeiPozze viene
+PA: 21.05 s (+6.78) luce accesa Pozza_1_0 rosa piena, energia 0.17, in (-39.46, -5.9, 35.74), fase ARRIVA, LeiPozze viene
+PA: 29.07 s (+14.80) luce spenta Pozza_1_0 rosa piena, energia 0.00, in (-39.9, -5.2, 35.3), fase SCENDE, LeiPozze viene
+PA: 29.15 s AGNELLINO riempito turchese: tolti ["viola"], riempiendo [], fill [0.93, 0.93, 0.93, 0.93, 0.93]
+PA: 33.25 s (+18.98) luce accesa Pozza_1_0 rosa piena, energia 0.17, in (-40.13, -6.05, 35.3), fase LONTANA, LeiPozze gira
+PA: 33.43 s (+19.17) luce accesa -  sotto il grigliato, energia 1.39, in (-40.4, -6.05, 35.3), fase LONTANA, LeiPozze gira
+PA: 33.50 s (+19.23) luce accesa Pozza_0_0 arancione piena, energia 0.69, in (-40.5, -6.05, 35.3), fase LONTANA, LeiPozze gira
+PA: 34.32 s (+20.05) luce accesa -  sotto il grigliato, energia 1.39, in (-40.49, -6.05, 35.81), fase LONTANA, LeiPozze gira
+PA: 34.40 s (+20.13) luce accesa Pozza_1_1 turchese piena, energia 0.52, in (-40.4, -6.05, 35.9), fase LONTANA, LeiPozze gira
+PA: 34.45 s (+20.18) luce spenta Pozza_1_1 turchese piena, energia 0.00, in (-40.35, -6.05, 35.95), fase LONTANA, LeiPozze gira
+PA: 34.47 s (+20.20) luce accesa Pozza_1_1 turchese piena, energia 0.17, in (-40.33, -6.05, 35.97), fase LONTANA, LeiPozze gira
+PA: 35.22 s (+20.95) luce accesa -  sotto il grigliato, energia 2.25, in (-39.4, -6.05, 36.4), fase LONTANA, LeiPozze gira
+PA: 35.28 s (+21.02) luce accesa Pozza_2_1 bianco_latte piena, energia 1.56, in (-39.3, -6.05, 36.4), fase LONTANA, LeiPozze gira
+PA: 35.95 s (+21.68) luce accesa -  sotto il grigliato, energia 2.25, in (-38.8, -6.05, 36.9), fase LONTANA, LeiPozze gira
+PA: 36.02 s (+21.75) luce accesa Pozza_2_2 rosa piena, energia 1.56, in (-38.8, -6.05, 37.0), fase LONTANA, LeiPozze gira
+PA: 36.68 s (+22.42) luce accesa -  sotto il grigliato, energia 2.25, in (-38.8, -6.05, 37.0), fase LONTANA, LeiPozze gira
+PA: 36.75 s (+22.48) luce accesa Pozza_2_1 bianco_latte piena, energia 1.56, in (-38.8, -6.05, 36.9), fase LONTANA, LeiPozze gira
+PA: 37.42 s (+23.15) luce accesa -  sotto il grigliato, energia 2.25, in (-39.3, -6.05, 36.4), fase LONTANA, LeiPozze gira
+PA: 37.48 s (+23.22) luce accesa Pozza_1_1 turchese piena, energia 1.56, in (-39.4, -6.05, 36.4), fase LONTANA, LeiPozze gira
+PA: 38.30 s (+24.03) luce accesa -  sotto il grigliato, energia 1.39, in (-40.41, -6.05, 35.89), fase LONTANA, LeiPozze gira
+PA: 38.38 s (+24.12) luce accesa Pozza_0_0 arancione piena, energia 0.52, in (-40.5, -6.05, 35.8), fase LONTANA, LeiPozze gira
+PA: 38.43 s (+24.17) luce spenta Pozza_0_0 arancione piena, energia 0.00, in (-40.55, -6.05, 35.75), fase LONTANA, LeiPozze gira
+PA: 38.45 s (+24.18) luce accesa Pozza_0_0 arancione piena, energia 0.17, in (-40.57, -6.05, 35.73), fase LONTANA, LeiPozze gira
+PA: 39.20 s (+24.93) luce accesa -  sotto il grigliato, energia 2.25, in (-40.5, -6.05, 35.3), fase LONTANA, LeiPozze gira
+PA: 39.27 s (+25.00) luce accesa Pozza_1_0 rosa piena, energia 1.56, in (-40.4, -6.05, 35.3), fase LONTANA, LeiPozze gira
+PA: 39.93 s (+25.67) luce accesa -  sotto il grigliato, energia 2.25, in (-40.4, -6.05, 35.3), fase LONTANA, LeiPozze gira
+PA: 40.00 s (+25.73) luce accesa Pozza_0_0 arancione piena, energia 1.56, in (-40.5, -6.05, 35.3), fase LONTANA, LeiPozze gira
+PA: 40.82 s (+26.55) luce accesa -  sotto il grigliato, energia 1.39, in (-40.49, -6.05, 35.81), fase LONTANA, LeiPozze gira
+PA: 40.90 s (+26.63) luce accesa Pozza_1_1 turchese piena, energia 0.52, in (-40.4, -6.05, 35.9), fase LONTANA, LeiPozze gira
+PA: 40.95 s (+26.68) luce spenta Pozza_1_1 turchese piena, energia 0.00, in (-40.35, -6.05, 35.95), fase LONTANA, LeiPozze gira
+PA: 40.97 s (+26.70) luce accesa Pozza_1_1 turchese piena, energia 0.17, in (-40.33, -6.05, 35.97), fase LONTANA, LeiPozze gira
+PA: 41.87 s (+27.60) luce accesa -  sotto il grigliato, energia 1.39, in (-40.41, -6.05, 36.91), fase LONTANA, LeiPozze gira
+PA: 41.95 s (+27.68) luce accesa Pozza_0_2 bianco_latte piena, energia 0.52, in (-40.5, -6.05, 37.0), fase LONTANA, LeiPozze gira
+PA: 42.00 s (+27.73) luce spenta Pozza_0_2 bianco_latte piena, energia 0.00, in (-40.55, -6.05, 37.05), fase LONTANA, LeiPozze gira
+PA: 42.02 s (+27.75) luce accesa Pozza_0_2 bianco_latte piena, energia 0.17, in (-40.57, -6.05, 37.07), fase LONTANA, LeiPozze gira
+PA: 42.77 s (+28.50) luce accesa -  sotto il grigliato, energia 2.25, in (-41.0, -6.05, 38.0), fase LONTANA, LeiPozze gira
+PA: 42.83 s (+28.57) luce accesa Pozza_0_3 rosa piena, energia 1.56, in (-41.0, -6.05, 38.1), fase LONTANA, LeiPozze gira
+PA: 43.65 s (+29.38) luce accesa -  sotto il grigliato, energia 1.39, in (-40.49, -6.05, 39.11), fase LONTANA, LeiPozze gira
+PA: 43.73 s (+29.47) luce accesa Pozza_1_4 bianco_latte piena, energia 0.52, in (-40.4, -6.05, 39.2), fase LONTANA, LeiPozze gira
+PA: 43.78 s (+29.52) luce spenta Pozza_1_4 bianco_latte piena, energia 0.00, in (-40.35, -6.05, 39.25), fase LONTANA, LeiPozze gira
+PA: 43.80 s (+29.53) luce accesa Pozza_1_4 bianco_latte piena, energia 0.17, in (-40.33, -6.05, 39.27), fase LONTANA, LeiPozze gira
+PA: 44.70 s (+30.43) luce accesa -  sotto il grigliato, energia 1.39, in (-39.39, -6.05, 39.19), fase LONTANA, LeiPozze gira
+PA: 44.78 s (+30.52) luce accesa Pozza_2_3 turchese piena, energia 0.52, in (-39.3, -6.05, 39.1), fase LONTANA, LeiPozze gira
+PA: 44.83 s (+30.57) luce spenta Pozza_2_3 turchese piena, energia 0.00, in (-39.25, -6.05, 39.05), fase LONTANA, LeiPozze gira
+PA: 44.85 s (+30.58) luce accesa Pozza_2_3 turchese piena, energia 0.17, in (-39.23, -6.05, 39.03), fase LONTANA, LeiPozze gira
+PA: 45.75 s (+31.48) luce accesa -  sotto il grigliato, energia 1.39, in (-38.29, -6.05, 39.11), fase LONTANA, LeiPozze gira
+PA: 45.83 s (+31.57) luce accesa Pozza_3_4 rosa piena, energia 0.52, in (-38.2, -6.05, 39.2), fase LONTANA, LeiPozze gira
+PA: 45.88 s (+31.62) luce spenta Pozza_3_4 rosa piena, energia 0.00, in (-38.15, -6.05, 39.25), fase LONTANA, LeiPozze gira
+PA: 45.90 s (+31.63) luce accesa Pozza_3_4 rosa piena, energia 0.17, in (-38.13, -6.05, 39.27), fase LONTANA, LeiPozze gira
+PA: 46.65 s (+32.38) luce accesa -  sotto il grigliato, energia 2.25, in (-37.7, -6.05, 39.2), fase LONTANA, LeiPozze gira
+PA: 46.72 s (+32.45) luce accesa Pozza_3_3 bianco_latte piena, energia 1.56, in (-37.7, -6.05, 39.1), fase LONTANA, LeiPozze gira
+PA: 47.38 s (+33.12) luce accesa -  sotto il grigliato, energia 2.25, in (-37.2, -6.05, 38.6), fase LONTANA, LeiPozze gira
+PA: 47.45 s (+33.18) luce accesa Pozza_4_3 arancione piena, energia 1.56, in (-37.1, -6.05, 38.6), fase LONTANA, LeiPozze gira
+PA: 48.27 s (+34.00) luce accesa -  sotto il grigliato, energia 1.39, in (-37.11, -6.05, 39.11), fase LONTANA, LeiPozze gira
+PA: 48.35 s (+34.08) luce accesa Pozza_3_4 rosa piena, energia 0.52, in (-37.2, -6.05, 39.2), fase LONTANA, LeiPozze gira
+PA: 48.40 s (+34.13) luce spenta Pozza_3_4 rosa piena, energia 0.00, in (-37.25, -6.05, 39.25), fase LONTANA, LeiPozze gira
+PA: 48.42 s (+34.15) luce accesa Pozza_3_4 rosa piena, energia 0.17, in (-37.27, -6.05, 39.27), fase LONTANA, LeiPozze gira
+PA: 49.32 s (+35.05) luce accesa -  sotto il grigliato, energia 1.39, in (-38.21, -6.05, 39.19), fase LONTANA, LeiPozze gira
+PA: 49.40 s (+35.13) luce accesa Pozza_2_3 turchese piena, energia 0.52, in (-38.3, -6.05, 39.1), fase LONTANA, LeiPozze gira
+PA: 49.45 s (+35.18) luce spenta Pozza_2_3 turchese piena, energia 0.00, in (-38.35, -6.05, 39.05), fase LONTANA, LeiPozze gira
+PA: 49.47 s (+35.20) luce accesa Pozza_2_3 turchese piena, energia 0.17, in (-38.37, -6.05, 39.03), fase LONTANA, LeiPozze gira
+PA: 50.22 s (+35.95) luce accesa -  sotto il grigliato, energia 2.25, in (-38.3, -6.05, 38.6), fase LONTANA, LeiPozze gira
+PA: 50.28 s (+36.02) luce accesa Pozza_3_3 bianco_latte piena, energia 1.56, in (-38.2, -6.05, 38.6), fase LONTANA, LeiPozze gira
+PA: 50.98 s (+36.72) luce spenta Pozza_3_3 bianco_latte piena, energia 0.00, in (-37.7, -6.03, 38.7), fase ARRIVA, LeiPozze viene
+PA: 51.18 s (+36.92) luce accesa Pozza_3_3 bianco_latte piena, energia 0.17, in (-37.7, -6.0, 38.81), fase ARRIVA, LeiPozze viene
+PA: 51.57 s (+37.30) luce accesa -  sotto il grigliato, energia 1.73, in (-37.7, -5.94, 39.11), fase ARRIVA, LeiPozze viene
+PA: 51.68 s (+37.42) luce accesa Pozza_3_4 rosa piena, energia 0.52, in (-37.7, -5.92, 39.2), fase ARRIVA, LeiPozze viene
+PA: 51.73 s (+37.47) luce spenta Pozza_3_4 rosa piena, energia 0.00, in (-37.7, -5.91, 39.25), fase ARRIVA, LeiPozze viene
+PA: 51.75 s (+37.48) luce accesa Pozza_3_4 rosa piena, energia 0.17, in (-37.7, -5.9, 39.26), fase ARRIVA, LeiPozze viene
+PA: 59.77 s (+45.50) luce spenta Pozza_3_4 rosa piena, energia 0.00, in (-37.7, -5.2, 39.7), fase SCENDE, LeiPozze viene
+PA: 63.95 s (+49.68) luce accesa Pozza_3_4 rosa piena, energia 0.17, in (-37.93, -6.05, 39.7), fase LONTANA, LeiPozze gira
+PA: 64.13 s (+49.87) luce accesa -  sotto il grigliato, energia 1.39, in (-38.2, -6.05, 39.7), fase LONTANA, LeiPozze gira
+PA: 64.20 s (+49.93) luce accesa Pozza_2_4 arancione piena, energia 0.69, in (-38.3, -6.05, 39.7), fase LONTANA, LeiPozze gira
+PA: 64.87 s (+50.60) luce accesa -  sotto il grigliato, energia 2.25, in (-39.3, -6.05, 39.7), fase LONTANA, LeiPozze gira
+PA: 64.93 s (+50.67) luce accesa Pozza_1_4 bianco_latte piena, energia 1.56, in (-39.4, -6.05, 39.7), fase LONTANA, LeiPozze gira
+PA: 65.75 s (+51.48) luce accesa -  sotto il grigliato, energia 1.39, in (-40.41, -6.05, 39.19), fase LONTANA, LeiPozze gira
+PA: 65.83 s (+51.57) luce accesa Pozza_0_3 rosa piena, energia 0.52, in (-40.5, -6.05, 39.1), fase LONTANA, LeiPozze gira
+PA: 65.88 s (+51.62) luce spenta Pozza_0_3 rosa piena, energia 0.00, in (-40.55, -6.05, 39.05), fase LONTANA, LeiPozze gira
+PA: 65.90 s (+51.63) luce accesa Pozza_0_3 rosa piena, energia 0.17, in (-40.57, -6.05, 39.03), fase LONTANA, LeiPozze gira
+PA: 66.65 s (+52.38) luce accesa -  sotto il grigliato, energia 2.25, in (-41.0, -6.05, 38.1), fase LONTANA, LeiPozze gira
+PA: 66.72 s (+52.45) luce accesa Pozza_0_2 bianco_latte piena, energia 1.56, in (-41.0, -6.05, 38.0), fase LONTANA, LeiPozze gira
+PA: 67.38 s (+53.12) luce accesa -  sotto il grigliato, energia 2.25, in (-41.0, -6.05, 38.0), fase LONTANA, LeiPozze gira
+PA: 67.45 s (+53.18) luce accesa Pozza_0_3 rosa piena, energia 1.56, in (-41.0, -6.05, 38.1), fase LONTANA, LeiPozze gira
+PA: 68.12 s (+53.85) luce accesa -  sotto il grigliato, energia 2.25, in (-41.0, -6.05, 39.1), fase LONTANA, LeiPozze gira
+PA: 68.18 s (+53.92) luce accesa Pozza_0_4 turchese piena, energia 1.56, in (-41.0, -6.05, 39.2), fase LONTANA, LeiPozze gira
+PA: 68.85 s (+54.58) luce accesa -  sotto il grigliato, energia 2.25, in (-40.5, -6.05, 39.7), fase LONTANA, LeiPozze gira
+PA: 68.92 s (+54.65) luce accesa Pozza_1_4 bianco_latte piena, energia 1.56, in (-40.4, -6.05, 39.7), fase LONTANA, LeiPozze gira
+PA: 69.73 s (+55.47) luce accesa -  sotto il grigliato, energia 1.39, in (-40.41, -6.05, 39.19), fase LONTANA, LeiPozze gira
+PA: 69.82 s (+55.55) luce accesa Pozza_0_3 rosa piena, energia 0.52, in (-40.5, -6.05, 39.1), fase LONTANA, LeiPozze gira
+PA: 69.87 s (+55.60) luce spenta Pozza_0_3 rosa piena, energia 0.00, in (-40.55, -6.05, 39.05), fase LONTANA, LeiPozze gira
+PA: 69.88 s (+55.62) luce accesa Pozza_0_3 rosa piena, energia 0.17, in (-40.57, -6.05, 39.03), fase LONTANA, LeiPozze gira
+PA: 70.78 s (+56.52) luce accesa -  sotto il grigliato, energia 1.39, in (-40.49, -6.05, 39.11), fase LONTANA, LeiPozze gira
+PA: 70.87 s (+56.60) luce accesa Pozza_1_4 bianco_latte piena, energia 0.52, in (-40.4, -6.05, 39.2), fase LONTANA, LeiPozze gira
+PA: 70.92 s (+56.65) luce spenta Pozza_1_4 bianco_latte piena, energia 0.00, in (-40.35, -6.05, 39.25), fase LONTANA, LeiPozze gira
+PA: 70.93 s (+56.67) luce accesa Pozza_1_4 bianco_latte piena, energia 0.17, in (-40.33, -6.05, 39.27), fase LONTANA, LeiPozze gira
+PA: 71.83 s (+57.57) luce accesa -  sotto il grigliato, energia 1.39, in (-39.39, -6.05, 39.19), fase LONTANA, LeiPozze gira
+PA: 71.92 s (+57.65) luce accesa Pozza_2_3 turchese piena, energia 0.52, in (-39.3, -6.05, 39.1), fase LONTANA, LeiPozze gira
+PA: 71.97 s (+57.70) luce spenta Pozza_2_3 turchese piena, energia 0.00, in (-39.25, -6.05, 39.05), fase LONTANA, LeiPozze gira
+PA: 71.98 s (+57.72) luce accesa Pozza_2_3 turchese piena, energia 0.17, in (-39.23, -6.05, 39.03), fase LONTANA, LeiPozze gira
+PA: 72.73 s (+58.47) luce accesa -  sotto il grigliato, energia 2.25, in (-38.8, -6.05, 39.1), fase LONTANA, LeiPozze gira
+PA: 72.80 s (+58.53) luce accesa Pozza_2_4 arancione piena, energia 1.56, in (-38.8, -6.05, 39.2), fase LONTANA, LeiPozze gira
+PA: 73.62 s (+59.35) luce accesa -  sotto il grigliato, energia 1.39, in (-38.29, -6.05, 39.19), fase LONTANA, LeiPozze gira
+PA: 73.70 s (+59.43) luce accesa Pozza_3_3 bianco_latte piena, energia 0.52, in (-38.2, -6.05, 39.1), fase LONTANA, LeiPozze gira
+PA: 73.75 s (+59.48) luce spenta Pozza_3_3 bianco_latte piena, energia 0.00, in (-38.15, -6.05, 39.05), fase LONTANA, LeiPozze gira
+PA: 73.77 s (+59.50) luce accesa Pozza_3_3 bianco_latte piena, energia 0.17, in (-38.13, -6.05, 39.03), fase LONTANA, LeiPozze gira
+PA: 74.52 s (+60.25) luce accesa -  sotto il grigliato, energia 2.25, in (-38.2, -6.05, 38.6), fase LONTANA, LeiPozze gira
+PA: 74.58 s (+60.32) luce accesa Pozza_2_3 turchese piena, energia 1.56, in (-38.3, -6.05, 38.6), fase LONTANA, LeiPozze gira
+PA: 75.40 s (+61.13) luce accesa -  sotto il grigliato, energia 1.39, in (-39.31, -6.05, 39.11), fase LONTANA, LeiPozze gira
+PA: 75.48 s (+61.22) luce accesa Pozza_1_4 bianco_latte piena, energia 0.52, in (-39.4, -6.05, 39.2), fase LONTANA, LeiPozze gira
+PA: 75.53 s (+61.27) luce spenta Pozza_1_4 bianco_latte piena, energia 0.00, in (-39.45, -6.05, 39.25), fase LONTANA, LeiPozze gira
+PA: 75.55 s (+61.28) luce accesa Pozza_1_4 bianco_latte piena, energia 0.17, in (-39.47, -6.05, 39.27), fase LONTANA, LeiPozze gira
+PA: 76.30 s (+62.03) luce accesa -  sotto il grigliato, energia 2.25, in (-39.4, -6.05, 39.7), fase LONTANA, LeiPozze gira
+PA: 76.37 s (+62.10) luce accesa Pozza_2_4 arancione piena, energia 1.56, in (-39.3, -6.05, 39.7), fase LONTANA, LeiPozze gira
+PA: 77.18 s (+62.92) luce accesa -  sotto il grigliato, energia 1.39, in (-38.29, -6.05, 39.19), fase LONTANA, LeiPozze gira
+PA: 77.27 s (+63.00) luce accesa Pozza_3_3 bianco_latte piena, energia 0.52, in (-38.2, -6.05, 39.1), fase LONTANA, LeiPozze gira
+PA: 77.32 s (+63.05) luce spenta Pozza_3_3 bianco_latte piena, energia 0.00, in (-38.15, -6.05, 39.05), fase LONTANA, LeiPozze gira
+PA: 77.33 s (+63.07) luce accesa Pozza_3_3 bianco_latte piena, energia 0.17, in (-38.13, -6.05, 39.03), fase LONTANA, LeiPozze gira
+PA: 78.12 s (+63.85) luce spenta Pozza_3_3 bianco_latte piena, energia 0.00, in (-37.7, -6.03, 38.7), fase ARRIVA, LeiPozze viene
+PA: 78.32 s (+64.05) luce accesa Pozza_3_3 bianco_latte piena, energia 0.17, in (-37.7, -6.0, 38.81), fase ARRIVA, LeiPozze viene
+PA: 78.70 s (+64.43) luce accesa -  sotto il grigliato, energia 1.73, in (-37.7, -5.94, 39.11), fase ARRIVA, LeiPozze viene
+PA: 78.82 s (+64.55) luce accesa Pozza_3_4 rosa piena, energia 0.52, in (-37.7, -5.92, 39.2), fase ARRIVA, LeiPozze viene
+PA: 78.87 s (+64.60) luce spenta Pozza_3_4 rosa piena, energia 0.00, in (-37.7, -5.91, 39.25), fase ARRIVA, LeiPozze viene
+PA: 78.88 s (+64.62) luce accesa Pozza_3_4 rosa piena, energia 0.17, in (-37.7, -5.9, 39.26), fase ARRIVA, LeiPozze viene
+PA: 86.90 s (+72.63) luce spenta Pozza_3_4 rosa piena, energia 0.00, in (-37.7, -5.2, 39.7), fase SCENDE, LeiPozze viene
+PA: 91.08 s (+76.82) luce accesa Pozza_3_4 rosa piena, energia 0.17, in (-37.7, -6.05, 39.47), fase LONTANA, LeiPozze gira
+PA: 91.27 s (+77.00) luce accesa -  sotto il grigliato, energia 1.39, in (-37.7, -6.05, 39.2), fase LONTANA, LeiPozze gira
+PA: 91.33 s (+77.07) luce accesa Pozza_3_3 bianco_latte piena, energia 0.69, in (-37.7, -6.05, 39.1), fase LONTANA, LeiPozze gira
+PA: 92.15 s (+77.88) luce accesa -  sotto il grigliato, energia 1.39, in (-37.19, -6.05, 38.09), fase LONTANA, LeiPozze gira
+PA: 92.23 s (+77.97) luce accesa Pozza_4_2 turchese piena, energia 0.52, in (-37.1, -6.05, 38.0), fase LONTANA, LeiPozze gira
+PA: 92.28 s (+78.02) luce spenta Pozza_4_2 turchese piena, energia 0.00, in (-37.05, -6.05, 37.95), fase LONTANA, LeiPozze gira
+PA: 92.30 s (+78.03) luce accesa Pozza_4_2 turchese piena, energia 0.17, in (-37.03, -6.05, 37.93), fase LONTANA, LeiPozze gira
+PA: 93.05 s (+78.78) luce accesa -  sotto il grigliato, energia 2.25, in (-36.6, -6.05, 38.0), fase LONTANA, LeiPozze gira
+PA: 93.12 s (+78.85) luce accesa Pozza_4_3 arancione piena, energia 1.56, in (-36.6, -6.05, 38.1), fase LONTANA, LeiPozze gira
+PA: 93.93 s (+79.67) luce accesa -  sotto il grigliato, energia 1.39, in (-37.11, -6.05, 39.11), fase LONTANA, LeiPozze gira
+PA: 94.02 s (+79.75) luce accesa Pozza_3_4 rosa piena, energia 0.52, in (-37.2, -6.05, 39.2), fase LONTANA, LeiPozze gira
+PA: 94.07 s (+79.80) luce spenta Pozza_3_4 rosa piena, energia 0.00, in (-37.25, -6.05, 39.25), fase LONTANA, LeiPozze gira
+PA: 94.08 s (+79.82) luce accesa Pozza_3_4 rosa piena, energia 0.17, in (-37.27, -6.05, 39.27), fase LONTANA, LeiPozze gira
+PA: 94.83 s (+80.57) luce accesa -  sotto il grigliato, energia 2.25, in (-38.2, -6.05, 39.7), fase LONTANA, LeiPozze gira
+PA: 94.90 s (+80.63) luce accesa Pozza_2_4 arancione piena, energia 1.56, in (-38.3, -6.05, 39.7), fase LONTANA, LeiPozze gira
+PA: 95.72 s (+81.45) luce accesa -  sotto il grigliato, energia 1.39, in (-38.29, -6.05, 39.19), fase LONTANA, LeiPozze gira
+PA: 95.80 s (+81.53) luce accesa Pozza_3_3 bianco_latte piena, energia 0.52, in (-38.2, -6.05, 39.1), fase LONTANA, LeiPozze gira
+PA: 95.85 s (+81.58) luce spenta Pozza_3_3 bianco_latte piena, energia 0.00, in (-38.15, -6.05, 39.05), fase LONTANA, LeiPozze gira
+PA: 95.87 s (+81.60) luce accesa Pozza_3_3 bianco_latte piena, energia 0.17, in (-38.13, -6.05, 39.03), fase LONTANA, LeiPozze gira
+PA: 96.77 s (+82.50) luce accesa -  sotto il grigliato, energia 1.39, in (-38.21, -6.05, 38.09), fase LONTANA, LeiPozze gira
+PA: 96.85 s (+82.58) luce accesa Pozza_2_2 rosa piena, energia 0.52, in (-38.3, -6.05, 38.0), fase LONTANA, LeiPozze gira
+PA: 96.90 s (+82.63) luce spenta Pozza_2_2 rosa piena, energia 0.00, in (-38.35, -6.05, 37.95), fase LONTANA, LeiPozze gira
+PA: 96.92 s (+82.65) luce accesa Pozza_2_2 rosa piena, energia 0.17, in (-38.37, -6.05, 37.93), fase LONTANA, LeiPozze gira
+PA: 97.67 s (+83.40) luce accesa -  sotto il grigliato, energia 2.25, in (-38.8, -6.05, 38.0), fase LONTANA, LeiPozze gira
+PA: 97.73 s (+83.47) luce accesa Pozza_2_3 turchese piena, energia 1.56, in (-38.8, -6.05, 38.1), fase LONTANA, LeiPozze gira
+PA: 98.40 s (+84.13) luce accesa -  sotto il grigliato, energia 2.25, in (-38.8, -6.05, 39.1), fase LONTANA, LeiPozze gira
+PA: 98.47 s (+84.20) luce accesa Pozza_2_4 arancione piena, energia 1.56, in (-38.8, -6.05, 39.2), fase LONTANA, LeiPozze gira
+PA: 99.13 s (+84.87) luce accesa -  sotto il grigliato, energia 2.25, in (-39.3, -6.05, 39.7), fase LONTANA, LeiPozze gira
+PA: 99.20 s (+84.93) luce accesa Pozza_1_4 bianco_latte piena, energia 1.56, in (-39.4, -6.05, 39.7), fase LONTANA, LeiPozze gira
+PA: 99.87 s (+85.60) luce accesa -  sotto il grigliato, energia 2.25, in (-40.4, -6.05, 39.7), fase LONTANA, LeiPozze gira
+PA: 99.93 s (+85.67) luce accesa Pozza_0_4 turchese piena, energia 1.56, in (-40.5, -6.05, 39.7), fase LONTANA, LeiPozze gira
+PA: 100.60 s (+86.33) luce accesa -  sotto il grigliato, energia 2.25, in (-41.0, -6.05, 39.2), fase LONTANA, LeiPozze gira
+PA: 100.67 s (+86.40) luce accesa Pozza_0_3 rosa piena, energia 1.56, in (-41.0, -6.05, 39.1), fase LONTANA, LeiPozze gira
+PA: 101.48 s (+87.22) luce accesa -  sotto il grigliato, energia 1.39, in (-40.49, -6.05, 39.11), fase LONTANA, LeiPozze gira
+PA: 101.57 s (+87.30) luce accesa Pozza_1_4 bianco_latte piena, energia 0.52, in (-40.4, -6.05, 39.2), fase LONTANA, LeiPozze gira
+PA: 101.62 s (+87.35) luce spenta Pozza_1_4 bianco_latte piena, energia 0.00, in (-40.35, -6.05, 39.25), fase LONTANA, LeiPozze gira
+PA: 101.63 s (+87.37) luce accesa Pozza_1_4 bianco_latte piena, energia 0.17, in (-40.33, -6.05, 39.27), fase LONTANA, LeiPozze gira
+PA: 102.53 s (+88.27) luce accesa -  sotto il grigliato, energia 1.39, in (-39.39, -6.05, 39.19), fase LONTANA, LeiPozze gira
+PA: 102.62 s (+88.35) luce accesa Pozza_2_3 turchese piena, energia 0.52, in (-39.3, -6.05, 39.1), fase LONTANA, LeiPozze gira
+PA: 102.67 s (+88.40) luce spenta Pozza_2_3 turchese piena, energia 0.00, in (-39.25, -6.05, 39.05), fase LONTANA, LeiPozze gira
+PA: 102.68 s (+88.42) luce accesa Pozza_2_3 turchese piena, energia 0.17, in (-39.23, -6.05, 39.03), fase LONTANA, LeiPozze gira
+PA: 103.58 s (+89.32) luce accesa -  sotto il grigliato, energia 1.39, in (-38.29, -6.05, 39.11), fase LONTANA, LeiPozze gira
+PA: 103.67 s (+89.40) luce accesa Pozza_3_4 rosa piena, energia 0.52, in (-38.2, -6.05, 39.2), fase LONTANA, LeiPozze gira
+PA: 103.72 s (+89.45) luce spenta Pozza_3_4 rosa piena, energia 0.00, in (-38.15, -6.05, 39.25), fase LONTANA, LeiPozze gira
+PA: 103.73 s (+89.47) luce accesa Pozza_3_4 rosa piena, energia 0.17, in (-38.13, -6.05, 39.27), fase LONTANA, LeiPozze gira
+PA: 104.48 s (+90.22) luce accesa -  sotto il grigliato, energia 2.25, in (-37.7, -6.05, 39.2), fase LONTANA, LeiPozze gira
+PA: 104.55 s (+90.28) luce accesa Pozza_3_3 bianco_latte piena, energia 1.56, in (-37.7, -6.05, 39.1), fase LONTANA, LeiPozze gira
+PA: 105.25 s (+90.98) luce spenta Pozza_3_3 bianco_latte piena, energia 0.00, in (-37.7, -6.03, 38.7), fase ARRIVA, LeiPozze viene
+PA: 105.45 s (+91.18) luce accesa Pozza_3_3 bianco_latte piena, energia 0.17, in (-37.7, -6.0, 38.81), fase ARRIVA, LeiPozze viene
+PA: 105.83 s (+91.57) luce accesa -  sotto il grigliato, energia 1.73, in (-37.7, -5.94, 39.11), fase ARRIVA, LeiPozze viene
+PA: 105.95 s (+91.68) luce accesa Pozza_3_4 rosa piena, energia 0.52, in (-37.7, -5.92, 39.2), fase ARRIVA, LeiPozze viene
+PA: 106.00 s (+91.73) luce spenta Pozza_3_4 rosa piena, energia 0.00, in (-37.7, -5.91, 39.25), fase ARRIVA, LeiPozze viene
+PA: 106.02 s (+91.75) luce accesa Pozza_3_4 rosa piena, energia 0.17, in (-37.7, -5.9, 39.26), fase ARRIVA, LeiPozze viene
+PA: 114.03 s (+99.77) luce spenta Pozza_3_4 rosa piena, energia 0.00, in (-37.7, -5.2, 39.7), fase SCENDE, LeiPozze viene
+PA: 118.08 s (+103.82) luce accesa Pozza_3_4 rosa piena, energia 0.17, in (-37.72, -6.05, 39.68), fase LONTANA, LeiPozze gira
+PA: 118.33 s (+104.07) luce spenta Pozza_3_4 rosa piena, energia 0.00, in (-37.98, -6.05, 39.42), fase LONTANA, LeiPozze gira
+PA: 118.40 s (+104.13) luce accesa Pozza_3_4 rosa piena, energia 0.17, in (-38.05, -6.05, 39.35), fase LONTANA, LeiPozze gira
+PA: 118.55 s (+104.28) luce accesa -  sotto il grigliato, energia 0.69, in (-38.21, -6.05, 39.19), fase LONTANA, LeiPozze gira
+PA: 118.62 s (+104.35) luce spenta -  sotto il grigliato, energia 0.00, in (-38.28, -6.05, 39.12), fase LONTANA, LeiPozze gira
+PA: 118.63 s (+104.37) luce spenta Pozza_2_3 turchese piena, energia 0.00, in (-38.3, -6.05, 39.1), fase LONTANA, LeiPozze gira
+PA: 118.70 s (+104.43) luce accesa Pozza_2_3 turchese piena, energia 0.17, in (-38.37, -6.05, 39.03), fase LONTANA, LeiPozze gira
+PA: 119.45 s (+105.18) luce accesa -  sotto il grigliato, energia 2.25, in (-38.8, -6.05, 39.1), fase LONTANA, LeiPozze gira
+PA: 119.52 s (+105.25) luce accesa Pozza_2_4 arancione piena, energia 1.56, in (-38.8, -6.05, 39.2), fase LONTANA, LeiPozze gira
+PA: 120.18 s (+105.92) luce accesa -  sotto il grigliato, energia 2.25, in (-39.3, -6.05, 39.7), fase LONTANA, LeiPozze gira
+PA: 120.25 s (+105.98) luce accesa Pozza_1_4 bianco_latte piena, energia 1.56, in (-39.4, -6.05, 39.7), fase LONTANA, LeiPozze gira
+PA: 121.07 s (+106.80) luce accesa -  sotto il grigliato, energia 1.39, in (-40.41, -6.05, 39.19), fase LONTANA, LeiPozze gira
+PA: 121.15 s (+106.88) luce accesa Pozza_0_3 rosa piena, energia 0.52, in (-40.5, -6.05, 39.1), fase LONTANA, LeiPozze gira
+PA: 121.20 s (+106.93) luce spenta Pozza_0_3 rosa piena, energia 0.00, in (-40.55, -6.05, 39.05), fase LONTANA, LeiPozze gira
+PA: 121.22 s (+106.95) luce accesa Pozza_0_3 rosa piena, energia 0.17, in (-40.57, -6.05, 39.03), fase LONTANA, LeiPozze gira
+PA: 122.12 s (+107.85) luce accesa -  sotto il grigliato, energia 1.39, in (-40.49, -6.05, 38.09), fase LONTANA, LeiPozze gira
+PA: 122.20 s (+107.93) luce accesa Pozza_1_2 arancione piena, energia 0.52, in (-40.4, -6.05, 38.0), fase LONTANA, LeiPozze gira
+PA: 122.25 s (+107.98) luce spenta Pozza_1_2 arancione piena, energia 0.00, in (-40.35, -6.05, 37.95), fase LONTANA, LeiPozze gira
+PA: 122.27 s (+108.00) luce accesa Pozza_1_2 arancione piena, energia 0.17, in (-40.33, -6.05, 37.93), fase LONTANA, LeiPozze gira
+PA: 123.17 s (+108.90) luce accesa -  sotto il grigliato, energia 1.39, in (-39.39, -6.05, 38.01), fase LONTANA, LeiPozze gira
+PA: 123.25 s (+108.98) luce accesa Pozza_2_3 turchese piena, energia 0.52, in (-39.3, -6.05, 38.1), fase LONTANA, LeiPozze gira
+PA: 123.30 s (+109.03) luce spenta Pozza_2_3 turchese piena, energia 0.00, in (-39.25, -6.05, 38.15), fase LONTANA, LeiPozze gira
+PA: 123.32 s (+109.05) luce accesa Pozza_2_3 turchese piena, energia 0.17, in (-39.23, -6.05, 38.17), fase LONTANA, LeiPozze gira
+PA: 124.22 s (+109.95) luce accesa -  sotto il grigliato, energia 1.39, in (-39.31, -6.05, 39.11), fase LONTANA, LeiPozze gira
+PA: 124.30 s (+110.03) luce accesa Pozza_1_4 bianco_latte piena, energia 0.52, in (-39.4, -6.05, 39.2), fase LONTANA, LeiPozze gira
+PA: 124.35 s (+110.08) luce spenta Pozza_1_4 bianco_latte piena, energia 0.00, in (-39.45, -6.05, 39.25), fase LONTANA, LeiPozze gira
+PA: 124.37 s (+110.10) luce accesa Pozza_1_4 bianco_latte piena, energia 0.17, in (-39.47, -6.05, 39.27), fase LONTANA, LeiPozze gira
+PA: 125.12 s (+110.85) luce accesa -  sotto il grigliato, energia 2.25, in (-39.4, -6.05, 39.7), fase LONTANA, LeiPozze gira
+PA: 125.18 s (+110.92) luce accesa Pozza_2_4 arancione piena, energia 1.56, in (-39.3, -6.05, 39.7), fase LONTANA, LeiPozze gira
+PA: 125.85 s (+111.58) luce accesa -  sotto il grigliato, energia 2.25, in (-38.8, -6.05, 39.2), fase LONTANA, LeiPozze gira
+PA: 125.92 s (+111.65) luce accesa Pozza_2_3 turchese piena, energia 1.56, in (-38.8, -6.05, 39.1), fase LONTANA, LeiPozze gira
+PA: 126.73 s (+112.47) luce accesa -  sotto il grigliato, energia 1.39, in (-38.29, -6.05, 39.11), fase LONTANA, LeiPozze gira
+PA: 126.82 s (+112.55) luce accesa Pozza_3_4 rosa piena, energia 0.52, in (-38.2, -6.05, 39.2), fase LONTANA, LeiPozze gira
+PA: 126.87 s (+112.60) luce spenta Pozza_3_4 rosa piena, energia 0.00, in (-38.15, -6.05, 39.25), fase LONTANA, LeiPozze gira
+PA: 126.88 s (+112.62) luce accesa Pozza_3_4 rosa piena, energia 0.17, in (-38.13, -6.05, 39.27), fase LONTANA, LeiPozze gira
+PA: 127.63 s (+113.37) luce accesa -  sotto il grigliato, energia 2.25, in (-37.7, -6.05, 39.2), fase LONTANA, LeiPozze gira
+PA: 127.70 s (+113.43) luce accesa Pozza_3_3 bianco_latte piena, energia 1.56, in (-37.7, -6.05, 39.1), fase LONTANA, LeiPozze gira
+PA: luce: accesa sotto pozze vuote o che si svuotano al più 0.25 s di fila; spenta a +0.90 s; ripartita da Pozza_2_4 (arancione, piena) a +1.22 s
+PA: difetti 0
+PA: finito
