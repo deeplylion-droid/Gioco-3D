@@ -77,7 +77,9 @@ func _facce(radice: Node, c: Vector3, raggio: float, tranne: Node) -> PackedVect
 			var a := xf * f[i]
 			var b := xf * f[i + 1]
 			var cc := xf * f[i + 2]
-			if a.distance_to(c) > raggio + 3.0 and b.distance_to(c) > raggio + 3.0 and cc.distance_to(c) > raggio + 3.0:
+			# (il triangolo scartato solo se il suo AABB è lontano: i pavimenti grandi hanno i vertici lontani)
+			var tb := AABB(a, Vector3.ZERO).expand(b).expand(cc)
+			if not tb.grow(raggio).has_point(c):
 				continue
 			out.append(a)
 			out.append(b)
@@ -126,7 +128,7 @@ func _misura(d: DisegnoBambino, radice: Node) -> void:
 	var peggio := 0.0
 	for fx in [-0.45, 0.0, 0.45]:
 		for fy in [-0.45, 0.0, 0.45]:
-			var q := c + x * (m.x * fx) + y * (m.y * fy)
+			var q: Vector3 = c + x * (m.x * fx) + y * (m.y * fy)
 			var r := _raggio(facce, q + z * 0.01, -z, 0.2)
 			var gap: float = r[0] - 0.01 if r[0] < INF else INF
 			stacchi.append("%+.1f" % (gap * 100.0) if gap < INF else "niente muro")
@@ -140,7 +142,7 @@ func _misura(d: DisegnoBambino, radice: Node) -> void:
 		var nm := n as MeshInstance3D
 		var capi: Array[String] = []
 		for s in [-0.45, 0.45]:
-			var q := nm.global_transform * Vector3(DisegnoBambino.NASTRO.x * s, 0, -DisegnoBambino.NASTRO.z * 0.5)
+			var q: Vector3 = nm.global_transform * Vector3(DisegnoBambino.NASTRO.x * s, 0, -DisegnoBambino.NASTRO.z * 0.5)
 			var r := _raggio(facce, q + z * 0.01, -z, 0.2)
 			var gap: float = r[0] - 0.01 if r[0] < INF else INF
 			capi.append("%+.2f" % (gap * 100.0) if gap < INF else "niente")

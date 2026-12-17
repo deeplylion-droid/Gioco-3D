@@ -383,6 +383,9 @@ func _segna_originali_se_vuoto() -> void:
 	pass
 
 
+var _ferma_a := float(OS.get_environment("FERMA_A")) if OS.get_environment("FERMA_A") != "" else 5.5
+
+
 func _fossa(corre: bool, ferma := false) -> void:
 	var ls := buio.lei_sbuca
 	var f := ls.punto_sbuca.global_position
@@ -430,7 +433,7 @@ func _fossa(corre: bool, ferma := false) -> void:
 		if ls.fase != ult:
 			ult = ls.fase
 			print("BG: %.2f s LeiSbuca fase %s, giocatore a %.2f m dalla fossa, medusa visibile %s" % [_t(), LeiSbuca.Fase.keys()[ls.fase], d, ls.medusa.visible])
-		if d < (5.5 if ferma else 4.0):
+		if d < (_ferma_a if ferma else 4.0):
 			break
 		if GameState.is_dying:
 			break
@@ -440,6 +443,25 @@ func _fossa(corre: bool, ferma := false) -> void:
 	if GameState.is_dying:
 		return
 	await _secondi(1.0)
+	# fermi lontano (FERMA_A): si aspetta che sbuchi (fino a 15 s) guardando la fossa, poi ci si avvicina a 4,5 m
+	if ferma:
+		var ta := Time.get_ticks_msec()
+		var ultd := -1
+		while Time.get_ticks_msec() - ta < 15000 and ls.fase == LeiSbuca.Fase.ATTESA:
+			await get_tree().physics_frame
+			_guarda(f + Vector3.UP * 0.8)
+			if (Time.get_ticks_msec() - ta) / 2000 != ultd:
+				ultd = (Time.get_ticks_msec() - ta) / 2000
+				_spiega_attesa(ls)
+		print("BG: %.2f s fossa: fermi a %.2f m, LeiSbuca %s" % [_t(), AcquaDiLei._in_pianta(_p().global_position, f), LeiSbuca.Fase.keys()[ls.fase]])
+		while (ls.fase == LeiSbuca.Fase.GUARDA or ls.fase == LeiSbuca.Fase.SBUCA) and AcquaDiLei._in_pianta(_p().global_position, f) > 4.5:
+			var verso := Vector3(f.x, 0.0, f.z) - _p().global_position
+			verso.y = 0.0
+			_metti_zitto(_p().global_position + verso.normalized() * 1.4 / 60.0)
+			var oc: Vector3 = ls.medusa.call(&"get_eye_position") if ls.medusa.has_method(&"get_eye_position") else ls.medusa.global_position + Vector3.UP * 1.5
+			_guarda(oc)
+			await get_tree().physics_frame
+		print("BG: %.2f s fossa: avvicinato a %.2f m, LeiSbuca %s, morendo %s" % [_t(), AcquaDiLei._in_pianta(_p().global_position, f), LeiSbuca.Fase.keys()[ls.fase], GameState.is_dying])
 	# il getto sul viso di lei alla fossa
 	Input.action_press(&"spray")
 	t = Time.get_ticks_msec()
@@ -451,9 +473,13 @@ func _fossa(corre: bool, ferma := false) -> void:
 	print("BG: %.2f s fossa: dopo il getto LeiSbuca %s" % [_t(), LeiSbuca.Fase.keys()[ls.fase]])
 	t = Time.get_ticks_msec()
 	var forte := -80.0
+	var ultd2 := -1
 	while Time.get_ticks_msec() - t < 20000:
 		await get_tree().physics_frame
 		forte = maxf(forte, float(spia.call(&"adesso")[0]))
+		if ls.fase == LeiSbuca.Fase.ATTESA and (Time.get_ticks_msec() - t) / 4000 != ultd2:
+			ultd2 = (Time.get_ticks_msec() - t) / 4000
+			_spiega_attesa(ls)
 	print("BG: fossa: nei 20 s dopo, LeiSbuca %s, il canto più forte %.0f dB, stato giro %s, acqua abilitata %s" % [LeiSbuca.Fase.keys()[ls.fase], forte,
 			LeiSalaAlBuio.Stato.keys()[buio.stato], buio.acqua.abilitata])
 
@@ -519,7 +545,7 @@ func _segna_fischi() -> void:
 
 func _su_fischio(dove: Vector3) -> void:
 	var p := _p()
-	var fase := AcquaDiLei.Fase.keys()[buio.acqua.fase]
+	var fase: String = AcquaDiLei.Fase.keys()[buio.acqua.fase]
 	_fischi.append(_t())
 	print("BG: %.2f s FISCHIO da %s, a %.1f m dal giocatore (%s), fase di lei %s, stato giro %s, LeiSbuca finita %s" % [_t(), dove.snappedf(0.1),
 			AcquaDiLei._in_pianta(dove, p.global_position), p.global_position.snappedf(0.1), fase, LeiSalaAlBuio.Stato.keys()[buio.stato],
@@ -592,16 +618,14 @@ func _acquari_vista() -> void:
 	var bq := b.global_position if b else Vector3(18.0, 0.0, -21.0)
 	print("BG: acquari: bambino %s in %s, comparsi %s, tappa8 finita %s, stato %s" % [b.name if b else "-", bq.snappedf(0.1),
 			e.comparsi if e else "-", e.tappa8_finita() if e else "-", EnigmaAcquari.Stato.keys()[e.stato] if e else "-"])
-	# il punto d'uscita della vasca grande più vicino agli acquari, 2 m fuori: si guarda verso il bambino
-	var meglio: Node3D = null
-	for q in buio.acqua.punti_uscita:
-		if meglio == null or q.global_position.distance_to(bq) < meglio.global_position.distance_to(bq):
-			meglio = q
-	var dir := (bq - meglio.global_position)
-	dir.y = 0.0
-	dir = dir.normalized()
-	var dove := meglio.global_position + dir * 1.2
-	dove.y = 0.0
+	# sul bordo della vasca grande (0,45 m fuori dal bordo interno, come bordo0..3) dalla parte degli acquari: si guarda
+	# verso il bambino
+	var kb := 0
+	for k in 4:
+		if _bordo(k).distance_to(bq) < _bordo(kb).distance_to(bq):
+			kb = k
+	var dove := _bordo(kb)
+	print("BG: acquari: sul bordo %d %s, a %.1f m dalla fossa" % [kb, dove.snappedf(0.01), AcquaDiLei._in_pianta(dove, buio.lei_sbuca.punto_sbuca.global_position)])
 	_metti(dove, bq + Vector3.UP * 0.9)
 	var cam := get_viewport().get_camera_3d()
 	await _secondi(0.5)
@@ -613,22 +637,29 @@ func _acquari_vista() -> void:
 	var fasi := []
 	var ult := -1
 	var esce := -1.0
+	var ultl0 := -1
 	var t := Time.get_ticks_msec()
 	while Time.get_ticks_msec() - t < 40000:
 		await get_tree().physics_frame
 		_guarda(bq + Vector3.UP * 0.9)
 		if buio.acqua.fase != ult:
 			ult = buio.acqua.fase
-			fasi.append("%s@%.1f" % [AcquaDiLei.Fase.keys()[ult], _t() - t0v])
+			var lp: Vector3 = AcquaDiLei._luce.global_position if AcquaDiLei._luce and is_instance_valid(AcquaDiLei._luce) else Vector3.ZERO
+			fasi.append("%s@%.2f(luce a %.1f m dalla fossa)" % [AcquaDiLei.Fase.keys()[ult], _t() - t0v, AcquaDiLei._in_pianta(lp, buio.lei_sbuca.punto_sbuca.global_position)])
 			if ult == AcquaDiLei.Fase.ESCE:
+				esce = _t() - t0v
+		if buio.lei_sbuca.fase != ultl0:
+			ultl0 = buio.lei_sbuca.fase
+			fasi.append("LeiSbuca %s@%.2f" % [LeiSbuca.Fase.keys()[ultl0], _t() - t0v])
+			if (ultl0 == LeiSbuca.Fase.SBUCA or ultl0 == LeiSbuca.Fase.GUARDA) and esce < 0:
 				esce = _t() - t0v
 		if esce > 0 and _t() - t0v > esce + 3.0:
 			break
 		if GameState.is_dying:
 			break
-	print("BG: acquari: guardando verso il bambino, fasi %s; lei esce %s" % [fasi, "a %.1f s" % esce if esce > 0 else "NO"])
+	print("BG: acquari: guardando verso il bambino, fasi %s; lei esce (dalle vasche o alla fossa) %s" % [fasi, "a %.1f s" % esce if esce > 0 else "NO"])
 	if esce < 0:
-		print("BG: DIFETTO acquari: guardando verso gli acquari lei non esce dalle vasche in 40 s")
+		print("BG: DIFETTO acquari: guardando verso gli acquari lei non esce né arriva alla fossa in 40 s")
 	if GameState.is_dying:
 		await _arriva(_p().get_instance_id())
 		_prendi_livello()
@@ -644,14 +675,26 @@ func _acquari_vista() -> void:
 	var ulta := -1
 	var ultl := -1
 	var tappe: Array = [Vector3(-18.5, 0.0, -3.5), Vector3(f.x, 0.0, f.z)]
-	Input.action_press(&"move_forward")
 	t = Time.get_ticks_msec()
+	var bv := 0
+	var nn := 0
 	while Time.get_ticks_msec() - t < 30000:
 		await get_tree().physics_frame
+		nn += 1
 		var d := AcquaDiLei._in_pianta(_p().global_position, f)
 		if tappe.size() > 1 and AcquaDiLei._in_pianta(_p().global_position, tappe[0]) < 0.7:
 			tappe.pop_front()
-		_guarda((tappe[0] as Vector3) + Vector3.UP * 1.4)
+		# un passo (1,4 m/s) verso la tappa, guardando gli acquari (il bambino) finché non si è vicini alla fossa
+		if d >= 5.0:
+			var verso := (tappe[0] as Vector3) - _p().global_position
+			verso.y = 0.0
+			_metti_zitto(_p().global_position + verso.normalized() * minf(1.4 / 60.0, verso.length()))
+			_guarda(bq + Vector3.UP * 0.9)
+		if buio.acqua.bambino_in_vista():
+			bv += 1
+		if nn % 120 == 0:
+			print("BG: acquari, verso la fossa: a %.1f m, bambino_in_vista %s, bambino in quadro %s" % [d, buio.acqua.bambino_in_vista(),
+					get_viewport().get_camera_3d().is_position_in_frustum(bq + Vector3.UP * 0.9)])
 		if buio.acqua.fase != ulta:
 			ulta = buio.acqua.fase
 			avviso.append("%s@%.1f(%.1fm)" % [AcquaDiLei.Fase.keys()[ulta], _t() - t1, d])
@@ -665,8 +708,7 @@ func _acquari_vista() -> void:
 			break
 		if GameState.is_dying:
 			break
-	Input.action_release(&"move_forward")
-	print("BG: acquari, verso la fossa: %s" % [avviso])
+	print("BG: acquari, verso la fossa: %s; fotogrammi con bambino_in_vista %d" % [avviso, bv])
 
 
 ## Il bambino col cubo agli acquari (dopo la fossa, acquari non risolti): compare solo non visto, a 6 m gira la testa,
@@ -738,6 +780,15 @@ func _bambino_acquari() -> void:
 		print("BG: bambino: pastello in %s, pavimento %s, Polaroid 14 in %s, distanza in pianta %.2f m" % [pa.global_position.snappedf(0.001),
 				"%.3f sotto il centro" % (pa.global_position.y - h.position.y) if not h.is_empty() else "NON TROVATO",
 				pol.global_position.snappedf(0.001) if pol else "-", AcquaDiLei._in_pianta(pa.global_position, pol.global_position) if pol else -1.0])
+
+
+func _spiega_attesa(ls: LeiSbuca) -> void:
+	var p := _p()
+	var f := ls.punto_sbuca.global_position
+	print("BG: %.2f s LeiSbuca %s: d %.2f m (affaccia oltre %.1f), dalla testa prevista %.2f m (sbuca oltre %.1f), fossa in vista %s, schermo libero %s, vuole venire %s, aspetta il giro %s, abilitata %s" % [
+			_t(), LeiSbuca.Fase.keys()[ls.fase], AcquaDiLei._in_pianta(p.global_position, f), ls.distanza_affaccia,
+			AcquaDiLei._in_pianta(p.global_position, ls.call(&"_testa_prevista")), ls.distanza_sbuca, ls.fossa_in_vista(p),
+			Dissolvenza.schermo_libero(get_tree()), ls.get(&"_vuole_venire"), ls.aspetta_il_giro, ls.abilitata])
 
 
 func _metti_zitto(pos: Vector3) -> void:

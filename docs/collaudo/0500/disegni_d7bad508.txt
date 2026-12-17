@@ -1,0 +1,52 @@
+Collaudo 0.5.0, unione d7bad508: zona 3, disegni D1-D4 e DF (renderer Vulkan, llvmpipe). Fogli in fogli/disegni_*.jpg.
+Il foglio: distanza dal muro in 9 punti. I nastri: retro dei capi dal muro (il foglio è spesso 0,40 mm). Il pastello: i vertici bassi sopra il pavimento. Le impronte: il pavimento sotto il centro.
+Esito: 0 difetti. Foglio a 0,0 cm dal muro dappertutto, nastri a 0,04 cm (lo spessore del foglio), pastelli appoggiati (0-0,3 mm), impronte sul pavimento.
+D1: lo scatto da 3 m è nero (la camera finiva dietro un muro della stanza, errore del collaudo); si vede bene da 1,2 m.
+D4: il pastello spostato oggi poggia sulle sbarre, non sopra un buco (0 vertici senza pavimento entro 3 cm), a 0,16 m dal muro.
+
+== disegno3_D1
+DM: StoriaD1 in (-1.1, 0.84, 38.3), foglio (0.297, 0.42), altezza 0.84, facce vicine 201591
+DM: StoriaD1 foglio: distanza dal muro (cm) ai 9 punti ["-0.0", "-0.0", "-0.0", "-0.0", "-0.0", "-0.0", "-0.0", "-0.0", "-0.0"]
+DM: StoriaD1 Nastro0: retro ai capi dal muro (cm) ["+0.04", "+0.04"] (il foglio è spesso 0.40 mm)
+DM: StoriaD1 Nastro1: retro ai capi dal muro (cm) ["+0.04", "+0.04"] (il foglio è spesso 0.40 mm)
+DM: StoriaD1 Nastro2: retro ai capi dal muro (cm) ["+0.04", "+0.04"] (il foglio è spesso 0.40 mm)
+DM: StoriaD1 Nastro3: retro ai capi dal muro (cm) ["+0.04", "+0.04"] (il foglio è spesso 0.40 mm)
+DM: StoriaD1 impronte 6: pavimento sotto il centro (cm, + sotto) ["+0.0", "+0.0", "+0.0", "+0.0", "+0.0", "+0.0"]
+DS: D1 in (-1.1, 0.84, 38.3), normale (0.0, 0.0, 1.0), altezza 0.84, pastello false, impronte true
+== disegno3_D2
+DM: StoriaD2 in (-1.5, -7.95, 53.96), foglio (0.297, 0.42), altezza 1.10, facce vicine 18853
+DM: StoriaD2 foglio: distanza dal muro (cm) ai 9 punti ["-0.0", "-0.0", "-0.0", "-0.0", "-0.0", "-0.0", "-0.0", "-0.0", "-0.0"]
+DM: StoriaD2 Nastro0: retro ai capi dal muro (cm) ["+0.04", "+0.04"] (il foglio è spesso 0.40 mm)
+DM: StoriaD2 Nastro1: retro ai capi dal muro (cm) ["+0.04", "+0.04"] (il foglio è spesso 0.40 mm)
+DM: StoriaD2 Nastro2: retro ai capi dal muro (cm) ["+0.04", "+0.04"] (il foglio è spesso 0.40 mm)
+DM: StoriaD2 Nastro3: retro ai capi dal muro (cm) ["+0.04", "+0.04"] (il foglio è spesso 0.40 mm)
+DM: StoriaD2 pastello in (-1.65, -9.05, 53.86): vertici bassi 8; sopra il pavimento da 0.1 a 0.3 mm; dentro 0; senza pavimento entro 3 cm 0; pavimento sotto il centro a 0.1 mm; dal muro 0.100 m; Polaroid più vicina nessuna
+DS: D2 in (-1.5, -7.95, 53.96), normale (0.0, 0.0, -1.0), altezza 1.10, pastello true, impronte false
+== disegno_D3
+DM: StoriaD3 in (19.999, 1.23, -9.0), foglio (0.297, 0.42), altezza 1.23, facce vicine 11736
+DM: StoriaD3 foglio: distanza dal muro (cm) ai 9 punti ["+0.0", "+0.0", "+0.0", "+0.0", "+0.0", "+0.0", "+0.0", "+0.0", "+0.0"]
+DM: StoriaD3 Nastro0: retro ai capi dal muro (cm) ["+0.04", "+0.04"] (il foglio è spesso 0.40 mm)
+DM: StoriaD3 Nastro1: retro ai capi dal muro (cm) ["+0.04", "+0.04"] (il foglio è spesso 0.40 mm)
+DM: StoriaD3 Nastro2: retro ai capi dal muro (cm) ["+0.04", "+0.04"] (il foglio è spesso 0.40 mm)
+DM: StoriaD3 Nastro3: retro ai capi dal muro (cm) ["+0.04", "+0.04"] (il foglio è spesso 0.40 mm)
+DM: StoriaD3 pastello in (19.899, 0.0, -8.85): vertici bassi 8; sopra il pavimento da -0.0 a 0.2 mm; dentro 0; senza pavimento entro 3 cm 0; pavimento sotto il centro a -0.0 mm; dal muro 0.100 m; Polaroid più vicina nessuna
+DS: D3 in (19.999, 1.23, -9.0), normale (-1.0, 0.0, 0.0), altezza 1.23, pastello true, impronte false
+== disegno_D4
+DM: StoriaD4 in (40.4, -28.9, -3.3), foglio (0.42, 0.297), altezza 1.11, facce vicine 11334
+DM: StoriaD4 foglio: distanza dal muro (cm) ai 9 punti ["+0.0", "+0.0", "+0.0", "+0.0", "+0.0", "+0.0", "+0.0", "+0.0", "+0.0"]
+DM: StoriaD4 Nastro0: retro ai capi dal muro (cm) ["+0.04", "+0.04"] (il foglio è spesso 0.40 mm)
+DM: StoriaD4 Nastro1: retro ai capi dal muro (cm) ["+0.04", "+0.04"] (il foglio è spesso 0.40 mm)
+DM: StoriaD4 Nastro2: retro ai capi dal muro (cm) ["+0.04", "+0.04"] (il foglio è spesso 0.40 mm)
+DM: StoriaD4 Nastro3: retro ai capi dal muro (cm) ["+0.04", "+0.04"] (il foglio è spesso 0.40 mm)
+DM: StoriaD4 pastello in (40.56, -30.01, -3.48): vertici bassi 8; sopra il pavimento da 0.1 a 0.3 mm; dentro 0; senza pavimento entro 3 cm 0; pavimento sotto il centro a 0.1 mm; dal muro 0.160 m; Polaroid più vicina nessuna
+DS: D4 in (40.4, -28.9, -3.3), normale (1.0, 0.0, 0.0), altezza 1.11, pastello true, impronte false
+== disegno_DF2
+DM: StoriaDF in (-4.8, -4.3, 67.3), foglio (0.297, 0.42), altezza 1.10, facce vicine 504
+DM: StoriaDF foglio: distanza dal muro (cm) ai 9 punti ["+0.0", "+0.0", "+0.0", "+0.0", "+0.0", "+0.0", "+0.0", "+0.0", "+0.0"]
+DM: StoriaDF Nastro0: retro ai capi dal muro (cm) ["+0.04", "+0.04"] (il foglio è spesso 0.40 mm)
+DM: StoriaDF Nastro1: retro ai capi dal muro (cm) ["+0.04", "+0.04"] (il foglio è spesso 0.40 mm)
+DM: StoriaDF Nastro2: retro ai capi dal muro (cm) ["+0.04", "+0.04"] (il foglio è spesso 0.40 mm)
+DM: StoriaDF Nastro3: retro ai capi dal muro (cm) ["+0.04", "+0.04"] (il foglio è spesso 0.40 mm)
+DM: StoriaDF pastello in (-4.64, -5.4, 67.19): vertici bassi 8; sopra il pavimento da 0.0 a 0.2 mm; dentro 0; senza pavimento entro 3 cm 0; pavimento sotto il centro a 0.0 mm; dal muro 0.110 m; Polaroid più vicina Polaroid13 a 8.81 m
+DM: StoriaDF impronte 5: pavimento sotto il centro (cm, + sotto) ["-0.0", "-0.0", "-0.0", "-0.0", "-0.0"]
+DS: DF in (-4.8, -4.3, 67.3), normale (0.0, 0.0, -1.0), altezza 1.10, pastello true, impronte true

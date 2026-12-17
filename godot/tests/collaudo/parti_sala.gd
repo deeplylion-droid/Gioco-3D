@@ -93,6 +93,10 @@ func accendi(da: Vector3, a: Vector3) -> int:
 	for n in radice.find_children("*", "GeometryInstance3D", true, false):
 		var g := n as GeometryInstance3D
 		if not _spegnibile(g):
+			# (spenta all'arrivo prima di finire fra quelle da non spegnere: torna com'era)
+			if _prima.has(g):
+				g.visible = _prima[g]
+				_prima.erase(g)
 			continue
 		if not _prima.has(g):
 			_prima[g] = g.visible

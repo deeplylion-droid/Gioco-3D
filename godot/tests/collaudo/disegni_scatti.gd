@@ -94,6 +94,16 @@ func _run() -> void:
 		return
 	if ps:
 		ps.sempre.append(d)
+	# il giocatore davanti al disegno, fermo (niente cadute nel vuoto delle parti caricate da sole: nessuna scena di morte
+	# sopra gli scatti); l'HUD spento
+	var pg := GameState.player
+	if pg and is_instance_valid(pg):
+		pg.teleport(d.global_position - Vector3.UP * d.altezza + d.global_basis.z * 1.5 + Vector3.UP * 0.05, 0.0, 0.0)
+		pg.process_mode = Node.PROCESS_MODE_DISABLED
+		pg.visible = false
+		var hud := pg.get_node_or_null(^"HUD")
+		if hud:
+			hud.visible = false
 	# il bambino del corridoio non serve
 	for b in radice.find_children("Bambino*", "", true, false):
 		b.set_process(false)
@@ -128,13 +138,13 @@ func _run() -> void:
 	var k := 0
 	for sx in [-1.0, 1.0]:
 		for sy in [1.0, -1.0]:
-			var angolo := c + x * (m.x * 0.5 * sx) + Vector3.UP * (m.y * 0.5 * sy)
-			var da := angolo + z * 0.12 + x * (0.06 * sx) + Vector3.UP * (0.05 * sy)
+			var angolo: Vector3 = c + x * (m.x * 0.5 * sx) + Vector3.UP * (m.y * 0.5 * sy)
+			var da: Vector3 = angolo + z * 0.12 + x * (0.06 * sx) + Vector3.UP * (0.05 * sy)
 			await _scatta("%s_3_nastro_%d" % [quale, k], da, angolo, true)
 			k += 1
 	# radente lungo il muro, dai due lati
 	for sx in [-1.0, 1.0]:
-		var lato := c + x * (m.x * 0.5 + 0.45) * sx + z * 0.03
+		var lato: Vector3 = c + x * (m.x * 0.5 + 0.45) * sx + z * 0.03
 		await _scatta("%s_4_radente_%s" % [quale, "sx" if sx < 0 else "dx"], lato, c + z * 0.005, true)
 	# il pastello
 	var pa := d.get_node_or_null(^"Pastello") as Node3D

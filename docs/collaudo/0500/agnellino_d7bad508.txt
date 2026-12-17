@@ -1,0 +1,31 @@
+Collaudo 0.5.0, unione d7bad508: zona 6, l'agnellino delle pozze (F9 pozze, senza schermo, tempo di gioco). 0 difetti.
+Toglie il primo colore, poi il secondo: l'agnellino comincia 2,0 s dopo e riempie di nuovo il primo colore in 9,4 s. Gli unici nodi nuovi visibili sono le superfici dell'acqua delle pozze riempite.
+Poi una morte prima di risolvere: si riparte dall'ingresso, si tolgono di nuovo due colori e l'agnellino non torna (una volta per partita). L'enigma si risolve.
+Il difetto della luce che passa sotto una pozza che si svuota è a parte: pozze_luce_d7bad508.txt.
+
+PA: F9 pozze: true
+PA: arrivato, checkpoint Risalita/StanzaPozze/Checkpoint/CheckpointIngresso, giocatore (-38.8, -5.4, 40.9), colori giusti ["turchese", "viola", "arancione"], agnellino true (fatto false)
+PA: 9.72 s comincia a svuotarsi turchese
+PA: 12.98 s colore tolto turchese (tolti ["turchese"])
+PA: 13.00 s tolto turchese: true
+PA: 14.48 s comincia a svuotarsi viola
+PA: 17.75 s colore tolto viola (tolti ["turchese", "viola"])
+PA: 17.77 s tolto viola: true
+PA: 19.75 s AGNELLINO comincia (volta 1), lei LONTANA
+PA: 29.17 s AGNELLINO riempito turchese: tolti ["viola"], riempiendo [], fill [0.93, 0.93, 0.93, 0.93, 0.93]
+PA: dopo l'agnellino: comincia 1, riempiti ["turchese"], tolti ["viola"]; nodi visibili nuovi nella stanza 10 ["EnigmaPozze/Pozza_3_0/Graybox/Superficie", "EnigmaPozze/Pozza_3_0/Acqua/Surface", "EnigmaPozze/Pozza_1_1/Graybox/Superficie", "EnigmaPozze/Pozza_1_1/Acqua/Surface", "EnigmaPozze/Pozza_4_2/Graybox/Superficie", "EnigmaPozze/Pozza_4_2/Acqua/Surface", "EnigmaPozze/Pozza_2_3/Graybox/Superficie", "EnigmaPozze/Pozza_2_3/Acqua/Surface", "EnigmaPozze/Pozza_0_4/Graybox/Superficie", "EnigmaPozze/Pozza_0_4/Acqua/Surface"]
+PA: ripartito: checkpoint Risalita/StanzaPozze/Checkpoint/CheckpointIngresso, giocatore (-38.8, -5.4, 40.9), stato APERTO, tolti [], agnellino fatto true
+PA: 39.60 s comincia a svuotarsi turchese
+PA: 42.87 s colore tolto turchese (tolti ["turchese"])
+PA: 42.88 s tolto turchese: true
+PA: 44.37 s comincia a svuotarsi viola
+PA: 47.63 s colore tolto viola (tolti ["turchese", "viola"])
+PA: 47.65 s tolto viola: true
+PA: dopo la ripartenza, tolti due colori: l'agnellino è venuto 0 volte in più, tolti ["turchese", "viola"]
+PA: 116.32 s comincia a svuotarsi arancione
+PA: 119.58 s colore tolto arancione (tolti ["turchese", "viola", "arancione"])
+PA: 119.58 s RISOLTO
+PA: 119.60 s tolto arancione: true
+PA: stato RISOLTO, l'agnellino in tutto 1 volte
+PA: difetti 0
+PA: finito

@@ -85,10 +85,30 @@ func _run() -> void:
 	p = GameState.player
 	print("FG: morto a %.1f m dal portello: si riparte da %s, checkpoint %s, a %.1f m dal portello" % [6.0, p.global_position.snappedf(0.01),
 			GameState.snapshot.get("checkpoint", ""), p.global_position.distance_to(sala.punto(sala.lunghezza()))])
-	# 2. il finale
-	await _finale(sala, "prima volta")
-	# 3. Continua e il finale una seconda volta
+	# 2. Continua dopo la morte nell'ultimo tratto (il checkpoint scritto su disco), poi il finale
+	GameState._write_disk()
 	print("FG: salvataggio su disco: %s" % GameState.salvataggio().get("checkpoint", "-"))
+	await _titolo_e_continua()
+	sala = await _pronto()
+	p = GameState.player
+	print("FG: Continua: giocatore %s, checkpoint %s, a %.1f m dal portello" % [p.global_position.snappedf(0.01), GameState.snapshot.get("checkpoint", ""),
+			p.global_position.distance_to(sala.punto(sala.lunghezza()))])
+	await _finale(sala, "prima volta (dopo Continua)")
+	# 3. il finale una seconda volta: dal titolo, Continua se c'è, se no F9 tunnel
+	var voci := await _titolo()
+	print("FG: titolo dopo il finale: voci %s" % [voci.map(func(x): return (x as Button).text)])
+	if not voci.is_empty() and String((voci[0] as Button).text).to_lower().contains("contin"):
+		(voci[0] as Button).pressed.emit()
+	else:
+		print("FG: dopo il finale niente Continua: F9 tunnel")
+		print("FG: F9 tunnel: %s" % MenuProva.parti(get_tree(), "tunnel"))
+	await _arriva(0)
+	sala = await _pronto()
+	await _finale(sala, "seconda volta")
+	_fine()
+
+
+func _titolo() -> Array:
 	if get_tree().current_scene == null or get_tree().current_scene.scene_file_path != TITOLO:
 		Game.return_to_title()
 		for i in 60 * 120:
@@ -97,20 +117,17 @@ func _run() -> void:
 				break
 	await _fisica(90)
 	var tt := get_tree().current_scene
-	var voci: Array = tt.call(&"voci") if tt and tt.has_method(&"voci") else []
-	print("FG: titolo: voci %s" % [voci.map(func(b): return (b as Button).text)])
+	return tt.call(&"voci") if tt and tt.has_method(&"voci") else []
+
+
+func _titolo_e_continua() -> void:
+	var voci := await _titolo()
+	print("FG: titolo: voci %s" % [voci.map(func(x): return (x as Button).text)])
 	if voci.is_empty() or not String((voci[0] as Button).text).to_lower().contains("contin"):
-		_difetto("niente Continua nel titolo dopo il finale")
-		_fine()
+		_difetto("niente Continua nel titolo col salvataggio scritto")
 		return
 	(voci[0] as Button).pressed.emit()
 	await _arriva(0)
-	sala = await _pronto()
-	p = GameState.player
-	print("FG: Continua: giocatore %s, checkpoint %s, a %.1f m dal portello, finito %s" % [p.global_position.snappedf(0.01), GameState.snapshot.get("checkpoint", ""),
-			p.global_position.distance_to(sala.punto(sala.lunghezza())), sala.get(&"finito")])
-	await _finale(sala, "seconda volta")
-	_fine()
 
 
 func _finale(sala: SalaSottomarino, quale: String) -> void:

@@ -24,7 +24,9 @@ func _fisica(n: int) -> void:
 
 func _stato() -> String:
 	var f := ris.get(&"fondo_vano") as Node3D
-	return "pronta %s, fondo nero visibile %s, fiume %s" % [AttesaZone.e_pronta(&"risalita"), f.is_visible_in_tree() if f else "-", ris.get(&"fiume") != null]
+	return "pronta %s, fondo nero visibile %s, fiume %s, morendo %s, schermo libero %s, giocatore %s" % [AttesaZone.e_pronta(&"risalita"),
+			f.is_visible_in_tree() if f else "-", ris.get(&"fiume") != null, GameState.is_dying, Dissolvenza.schermo_libero(get_tree()),
+			p.global_position.snappedf(0.1)]
 
 
 func _scatto(nome: String, da: Vector3, y_vano: float) -> void:
@@ -64,7 +66,9 @@ func _run() -> void:
 	Game.pause_on_focus_loss = false
 	GameState.save_to_disk = false
 	Grafica.salva_su_disco = false
-	Grafica.applica_preset("alto")
+	# (il preset basso: con la Risalita intera il preset alto su llvmpipe è andato fuori memoria; qui conta solo se dal vano
+	# si vede nero, il capannone o il cielo)
+	Grafica.applica_preset(OS.get_environment("PRESET") if OS.get_environment("PRESET") != "" else "basso")
 	var radice := Node3D.new()
 	radice.name = "SoloRisalita"
 	get_tree().root.add_child(radice)
@@ -97,8 +101,17 @@ func _run() -> void:
 	await _scatto("B_pronte_davanti", Vector3(-4.9, y, 66.0), y)
 	await _scatto("B_pronte_sbieco", Vector3(-4.6, y, 61.5), y)
 	# C) lontano, poi di ritorno
+	# (lontano su un pavimento vero: il checkpoint della Risalita più lontano dal vano; il primo giro, a (40, 0, 0), era nel
+	# vuoto: il giocatore cadeva e moriva e gli scatti di ritorno erano neri)
 	var lontano := Vector3(40.0, 0.0, 0.0)
-	p.teleport(lontano, 0.0, 0.0)
+	var dmax := 0.0
+	for n in ris.find_children("Checkpoint*", "", true, false):
+		var q := (n as Node3D).global_position if n is Node3D else VANO
+		if q.distance_to(VANO) > dmax:
+			dmax = q.distance_to(VANO)
+			lontano = q
+	print("VS: lontano: %s, a %.1f m dal vano" % [lontano.snappedf(0.01), lontano.distance_to(VANO)])
+	p.teleport(lontano + Vector3.UP * 0.1, 0.0, 0.0)
 	for i in 60 * 30:
 		await get_tree().physics_frame
 	print("VS: lontano 30 s: %s" % _stato())

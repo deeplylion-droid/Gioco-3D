@@ -51,9 +51,9 @@ func _run() -> void:
 		print("GS: AgnellinoScala non trovato")
 		get_tree().quit(1)
 		return
-	var padre := ag.get_parent() as Node3D
-	var q := padre.to_global(ag.lucchetto_grata())
-	print("GS: lucchetto in %s (nel genitore %s)" % [q.snappedf(0.001), ag.lucchetto_grata()])
+	# (lucchetto_grata() è già nel mondo: _lucchetto() fa to_global del genitore)
+	var q := ag.lucchetto_grata()
+	print("GS: lucchetto in %s (nel genitore %s)" % [q.snappedf(0.001), ag.lucchetto])
 	cam = Camera3D.new()
 	cam.fov = 55.0
 	cam.near = 0.01

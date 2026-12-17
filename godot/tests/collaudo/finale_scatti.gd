@@ -17,7 +17,7 @@ var pl: Player
 var cam2: Camera3D
 var lamp: OmniLight3D
 var fasi := {}
-var _t0 := 0
+var _t0 := 0.0
 var _insieme := 0
 
 
@@ -26,8 +26,18 @@ func _ready() -> void:
 	_run.call_deferred()
 
 
+## Tempo di gioco (s): llvmpipe fa circa un fotogramma al secondo, quindi si conta il tempo del gioco (fixed-fps 60)
+## e non quello vero; con l'albero in pausa (scatti da vicino) non avanza.
+var _gt := 0.0
+
+
+func _process(delta: float) -> void:
+	if not get_tree().paused:
+		_gt += delta
+
+
 func _t() -> float:
-	return (Time.get_ticks_msec() - _t0) / 1000.0
+	return _gt - _t0
 
 
 func _frames(n: int) -> void:
@@ -86,7 +96,7 @@ func _run() -> void:
 		fasi[f] = _t()
 		print("FS: %.2f s fase %s" % [_t(), f]))
 	var b0: Node = null
-	_t0 = Time.get_ticks_msec()
+	_t0 = _gt
 	sala.chiudi_portello()
 	var girata_meta := false
 	var sei := false
@@ -96,8 +106,7 @@ func _run() -> void:
 	var sul := false
 	var ultimo := false
 	var porge_t := -1.0
-	var t := Time.get_ticks_msec()
-	while Time.get_ticks_msec() - t < 300000:
+	while _t() < 60.0:
 		await get_tree().process_frame
 		var f := sala.fase_finale
 		if b0 == null and not sala._bambini_finale.is_empty():

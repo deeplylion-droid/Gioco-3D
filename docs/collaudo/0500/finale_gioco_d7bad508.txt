@@ -1,0 +1,33 @@
+Collaudo 0.5.0, unione d7bad508: zona 8, il finale nel gioco (F9 tunnel, senza schermo, tempo di gioco). 0 difetti.
+Morte 6 m prima del portello, ripartenza al Checkpoint_6 (97,7 m dal portello). Salvataggio, titolo, Continua, finale intero; poi di nuovo titolo, Continua, secondo finale.
+Fasi identiche le due volte. Lei e i bambini visibili insieme: 0 fotogrammi. RiepilogoCapitolo mostrato.
+
+FG: F9 tunnel: true
+FG: arrivato: giocatore (38.0, -30.0, -1.0), checkpoint SalaSottomarino/Checkpoint_6
+FG: morto a 6.0 m dal portello: si riparte da (38.0, -30.0, -1.0), checkpoint SalaSottomarino/Checkpoint_6, a 97.7 m dal portello
+FG: salvataggio su disco: SalaSottomarino/Checkpoint_6
+FG: titolo: voci ["CONTINUA", "NUOVA PARTITA", "OPZIONI", "COMANDI", "ESCI"]
+FG: Continua: giocatore (38.0, -30.0, -1.0), checkpoint SalaSottomarino/Checkpoint_6, a 97.7 m dal portello
+FG: prima volta (dopo Continua): 50.95 s fase schianto
+FG: prima volta (dopo Continua): 53.57 s fase stacca
+FG: prima volta (dopo Continua): 54.55 s fase silenzio
+FG: prima volta (dopo Continua): 56.07 s fase girata
+FG: prima volta (dopo Continua): 57.87 s fase fermi
+FG: prima volta (dopo Continua): 60.38 s fase porge
+FG: prima volta (dopo Continua): 63.40 s fase foglio
+FG: prima volta (dopo Continua): 70.02 s fase nero
+FG: prima volta (dopo Continua): fasi dal portello: ["schianto +2.58", "stacca +5.20", "silenzio +6.18", "girata +7.70", "fermi +9.50", "porge +12.02", "foglio +15.03", "nero +21.65"]; fine_demo true a +22.87 s; lei e bambini insieme 0 fotogrammi; bambini visibili prima della girata false
+FG: prima volta (dopo Continua): 30 s dopo il nero: scena sala_principale.tscn, riepilogo [&"RiepilogoCapitolo"]
+FG: titolo dopo il finale: voci ["CONTINUA", "NUOVA PARTITA", "OPZIONI", "COMANDI", "ESCI"]
+FG: seconda volta: 119.78 s fase schianto
+FG: seconda volta: 122.40 s fase stacca
+FG: seconda volta: 123.38 s fase silenzio
+FG: seconda volta: 124.90 s fase girata
+FG: seconda volta: 126.70 s fase fermi
+FG: seconda volta: 129.22 s fase porge
+FG: seconda volta: 132.23 s fase foglio
+FG: seconda volta: 138.85 s fase nero
+FG: seconda volta: fasi dal portello: ["schianto +2.58", "stacca +5.20", "silenzio +6.18", "girata +7.70", "fermi +9.50", "porge +12.02", "foglio +15.03", "nero +21.65"]; fine_demo true a +22.87 s; lei e bambini insieme 0 fotogrammi; bambini visibili prima della girata false
+FG: seconda volta: 30 s dopo il nero: scena sala_principale.tscn, riepilogo [&"RiepilogoCapitolo"]
+FG: difetti 0
+FG: finito
