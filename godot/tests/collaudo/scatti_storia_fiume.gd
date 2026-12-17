@@ -174,7 +174,7 @@ func _squalo_fermo() -> void:
 		if fiume.tratto != fiume.imbarco and fiume.tratto.paratia != null and fiume.s > fiume.tratto.lunghezza() - 12.0:
 			break
 	print("  (chiaro: %s a %.0f/%.0f m, squalo %s)" % [fiume.tratto.name, fiume.s, fiume.tratto.lunghezza(), S.find_key(squalo.stato)])
-	await _fermo(fiume, squalo, p, "chiaro", [3.0, 6.0, 10.0], true)
+	await _fermo(fiume, squalo, p, "chiaro", [3.0, 6.0, 10.0, 12.0], [6.0, 3.0])
 	# al buio: a metà del tratto dopo
 	var prima := fiume.tratto
 	RenderingServer.render_loop_enabled = false
@@ -183,12 +183,14 @@ func _squalo_fermo() -> void:
 		if fiume.tratto != prima and fiume.s > fiume.tratto.lunghezza() * 0.5:
 			break
 	print("  (buio: %s a %.0f/%.0f m, squalo %s)" % [fiume.tratto.name, fiume.s, fiume.tratto.lunghezza(), S.find_key(squalo.stato)])
-	await _fermo(fiume, squalo, p, "buio", [3.0, 6.0, 10.0], false)
+	await _fermo(fiume, squalo, p, "buio", [3.0, 6.0, 10.0, 12.0], [6.0, 3.0])
 
 
-## Ciambella ferma, lo squalo tenuto a [param distanze] m dietro mentre nuota (girandosi a guardarlo), e se
-## [param attacco] la testa fuori; poi tutto riparte.
-func _fermo(fiume: FiumeLento, squalo: SqualoFiume, p: Player, dove: String, distanze: Array, attacco: bool) -> void:
+## Ciambella ferma, lo squalo tenuto a [param distanze] m dietro mentre nuota (girandosi a guardarlo), e l'attacco
+## a [param attacchi] m (com'è nel gioco: l'emersione e la testa fuori, fermato quando è a quella distanza; a
+## distanza_attacco con la testa appena fuori); poi tutto riparte. Ogni scatto anche senza lo squalo e la sua scia
+## (cartella "senza"), per misurare in pixel il segno che lasciano.
+func _fermo(fiume: FiumeLento, squalo: SqualoFiume, p: Player, dove: String, distanze: Array, attacchi: Array) -> void:
 	if squalo.stato == S.ASSENTE:
 		squalo.comincia()
 		await _fisica(60 * 3)
@@ -206,24 +208,50 @@ func _fermo(fiume: FiumeLento, squalo: SqualoFiume, p: Player, dove: String, dis
 		await _fisica(2)
 		print("  (%s %d m: squalo a %.2f m dalla camera, pelo %.2f)" % [dove, int(d), squalo.squalo.global_position.distance_to(p.camera.global_position), squalo.squalo.global_position.y])
 		await _scatta("fermo_%s_%dm" % [dove, int(d)])
+		await _scatta_senza(squalo, "fermo_%s_%dm" % [dove, int(d)])
 		RenderingServer.render_loop_enabled = false
-	if attacco:
+	for d in attacchi:
+		# l'attacco come nel gioco (CARICA -> ATTACCO: l'emersione, poi la bocca aperta), fermato a [d] m
 		squalo.set_physics_process(true)
-		squalo.dietro = squalo.distanza_attacco
 		squalo._cambia(S.ATTACCO)
-		# (la testa appena fuori, a circa 5 m: dopo, il muso arriva sotto la camera)
-		await _fisica(20)
+		squalo.call(&"_anima", SqualoFiume.ANIM_EMERGE)
+		var ap := squalo.get(&"_anim") as AnimationPlayer
+		if ap:
+			ap.queue(SqualoFiume.ANIM_ATTACCO)
+		for i in 60 * 5:
+			await get_tree().physics_frame
+			if squalo.stato != S.ATTACCO or (squalo.dietro <= float(d) and squalo._t >= 0.25):
+				break
 		squalo.set_physics_process(false)
 		var muso := squalo.get(&"_muso") as Node3D
 		p.look_at_point(muso.global_position if muso else squalo.squalo.global_position + Vector3.UP * 0.4)
 		await _fisica(2)
-		await _scatta("fermo_%s_attacco" % dove)
+		print("  (%s attacco a %d m: squalo a %.2f m dietro, a %.2f m dalla camera, %s)" % [dove, int(d), squalo.dietro,
+			squalo.squalo.global_position.distance_to(p.camera.global_position), S.find_key(squalo.stato)])
+		await _scatta("fermo_%s_attacco_%dm" % [dove, int(d)])
+		await _scatta_senza(squalo, "fermo_%s_attacco_%dm" % [dove, int(d)])
 		RenderingServer.render_loop_enabled = false
 	squalo.set_physics_process(true)
+	squalo._cambia(S.SEGUE)
+	squalo.call(&"_anima", SqualoFiume.ANIM_NUOTA)
 	squalo.distanza = 12.0
 	squalo.distanza_min = 4.0
 	squalo.riparti(true)
 	fiume.set_physics_process(true)
+
+
+## Lo stesso scatto senza lo squalo e la sua scia (in "senza/"), per la misura del segno.
+func _scatta_senza(squalo: SqualoFiume, nome: String) -> void:
+	var scia := squalo.get(&"_scia") as Node3D
+	var vis := [squalo.squalo.visible, scia.visible if scia else false]
+	squalo.squalo.visible = false
+	if scia:
+		scia.visible = false
+	DirAccess.make_dir_recursive_absolute(cartella.path_join("senza"))
+	await _scatta("senza/" + nome)
+	squalo.squalo.visible = vis[0]
+	if scia:
+		scia.visible = vis[1]
 
 
 # --- Il foglio DF nel corridoio del fiume --------------------------------------------------
