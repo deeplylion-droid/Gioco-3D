@@ -69,12 +69,6 @@ func _run() -> void:
 	GameState.imposta_luci(GameState.Luci.BLACKOUT)
 	print("LookSala %s; sonde di riflesso: %s" % [look != null, radice.find_children("*", "ReflectionProbe", true, false).map(func(r): return "%s %s %s" % [r.name, r.global_position, r.size])])
 	var ris := radice.get_node(^"Risalita") as Node3D
-	ris.call(&"carica_subito")
-	for i in 3000:
-		await get_tree().process_frame
-		if ris.get(&"fiume") != null:
-			break
-	await _fisica(120)
 	p.camera.make_current()
 	Grafica.imposta("fov", 75.0)
 	var df := ris.find_child("StoriaDF", true, false) as DisegnoBambino
@@ -85,19 +79,19 @@ func _run() -> void:
 	var c := df.global_position
 	var verso := df.global_basis.z.normalized()
 	var piedi := c - Vector3.UP * df.altezza
-	# prima che le stanze siano costruite (come gli scatti del 15 novembre e di stamattina): dalla porta del capannone
-	# ancora vuota si vede il cielo dell'ambiente
-	print("risalita pronta: %s" % AttesaZone.e_pronta(&"risalita"))
-	RenderingServer.render_loop_enabled = false
+	# prima delle stanze (il capannone non c'è ancora: gli scatti del 15 novembre e di stamattina vedevano il cielo
+	# dell'ambiente dal vano della sua porta; adesso c'è il fondo nero)
+	print("risalita pronta: %s, capannone %s" % [AttesaZone.e_pronta(&"risalita"), ris.get(&"fiume") != null])
 	p.teleport(piedi + verso * 3.0, atan2(verso.x, verso.z), 0.0)
-	await _fisica(20)
+	await _fisica(4)
 	p.look_at_point(c)
 	_accendi(p.get_eye_position())
-	await _fisica(8)
-	await _scatta("df_3_davanti_prima_che_sia_pronta")
+	await _fisica(2)
+	await _scatta("df_3_davanti_stanze_non_pronte")
+	RenderingServer.render_loop_enabled = false
+	ris.call(&"carica_subito")
 	# poi come nel gioco: si arriva nel corridoio solo con la Risalita pronta (AttesaZone, modo PORTA: la porta resta
 	# chiusa finché le stanze non sono costruite)
-	RenderingServer.render_loop_enabled = false
 	var t0 := Time.get_ticks_msec()
 	while not AttesaZone.e_pronta(&"risalita") and Time.get_ticks_msec() - t0 < 900000:
 		await get_tree().physics_frame
