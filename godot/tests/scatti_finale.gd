@@ -160,8 +160,16 @@ func _run() -> void:
 		await get_tree().process_frame
 	while sala.fase_finale == "foglio" and Time.get_ticks_msec() - t0 < 900000:
 		await get_tree().process_frame
-		if Engine.get_process_frames() - int(fatte["foglio"]) == int(30 * (sala.finale_abbassa + 1.5)):
+		var dal_foglio := Engine.get_process_frames() - int(fatte["foglio"])
+		if dal_foglio == int(30 * sala.finale_abbassa * 0.5):
+			_scatta("02c_meta_discesa")
+			_misure("META DISCESA")
+		if dal_foglio == int(30 * (sala.finale_abbassa + 1.5)):
 			_scatta("03_sul_foglio")
+			_misure("SUL FOGLIO")
+		if dal_foglio == int(30 * (sala.finale_abbassa + sala.finale_foglio)) - 2:
+			_scatta("05_prima_del_nero")
+			_misure("PRIMA DEL NERO")
 	print("PIPELINE alla fine: %s" % [_pipeline()])
 	print("fasi: ", fatte)
 	get_tree().quit()

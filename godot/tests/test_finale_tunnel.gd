@@ -141,6 +141,7 @@ func _prova(bambini: bool, tutto: bool) -> void:
 	# il foglio in mano: la sua posizione rispetto al punto fra le due mani, nel sistema del bambino, fotogramma per
 	# fotogramma da quando si vede (porge e porge_tiene): deve restare la stessa (niente distacco quando parte il gesto)
 	var foglio_mani: Array = []
+	var testa_giu := ""
 	while not fine[0] and t[0] < 40.0:
 		await get_tree().process_frame
 		t[0] += get_process_delta_time()
@@ -163,6 +164,10 @@ func _prova(bambini: bool, tutto: bool) -> void:
 		var cam := get_viewport().get_camera_3d()
 		if sott.fase_finale == "fermi" and girato < -1.5:
 			girato = (-cam.global_basis.z).dot(d)
+		# (a fine discesa della camera il bambino col cubo guarda il disegno con te: la clip della testa bassa)
+		if tutto and testa_giu == "" and sott.fase_finale == "foglio" and t[0] - float(fasi["foglio"]) > sott.finale_abbassa + 0.1:
+			var apg: Array = bb[0].find_children("*", "AnimationPlayer", true, false)
+			testa_giu = String(apg[0].current_animation) if apg else "-"
 		if sott.fase_finale == "foglio" and t[0] - float(fasi["foglio"]) > sott.finale_abbassa + 0.05 and sott._foglio:
 			var f := sott._foglio
 			var su := f.global_transform * Vector3(0.0, SalaSottomarino.FOGLIO.y * 0.5, 0.0)
@@ -205,6 +210,8 @@ func _prova(bambini: bool, tutto: bool) -> void:
 		var scarto := 0.0
 		for v: Vector3 in foglio_mani:
 			scarto = maxf(scarto, v.distance_to(foglio_mani[0]))
+		if bb[0].has_method(&"guarda_il_foglio"):
+			check(testa_giu == "porge_tiene_giu", "a fine discesa della camera il bambino col cubo guarda il disegno (clip %s)" % testa_giu)
 		check(foglio_mani.size() > 30 and scarto < 0.03,
 			"il foglio in mano dalla comparsa e segue le mani in tutte le clip (%d fotogrammi, si sposta al più di %.3f m rispetto alle mani)" % [foglio_mani.size(), scarto])
 	var porge := bb[0] as Bambino

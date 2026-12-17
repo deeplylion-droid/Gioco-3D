@@ -1874,6 +1874,10 @@ func _dopo_lo_schianto() -> void:
 		_cam_finale.near = cam_g.near
 		_cam_finale.cull_mask = cam_g.cull_mask
 	_cam_finale.make_current()
+	# (mentre la camera scende sul disegno anche lui riabbassa la testa a guardarlo con te: Bambino.guarda_il_foglio,
+	# scelta D del coordinatore del 17 dicembre)
+	if not _bambini_finale.is_empty() and _bambini_finale[0].has_method(&"guarda_il_foglio"):
+		_bambini_finale[0].call(&"guarda_il_foglio")
 	var da_xf := _cam_finale.global_transform
 	var fov0 := _cam_finale.fov
 	var tf := create_tween()
