@@ -1785,6 +1785,11 @@ func _dopo_lo_schianto() -> void:
 	lei_stato = Lei.VIA
 	_guarda_oblo = false
 	_fase("silenzio")
+	# (il bambino col cubo prende in mano il foglio già adesso, nascosto: quando compare lo scheletro e il foglio sono già
+	# nella posa "tiene_foglio", senza un fotogramma di ritardo dell'attacco del foglio alle mani)
+	if not _bambini_finale.is_empty():
+		_bambini_finale[0].process_mode = Node.PROCESS_MODE_INHERIT
+		_tiene_il_foglio(_bambini_finale[0])
 	await get_tree().create_timer(finale_silenzio, false).timeout
 	if not is_inside_tree() or not is_instance_valid(pl):
 		return
