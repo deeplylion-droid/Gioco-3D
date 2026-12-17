@@ -55,6 +55,7 @@ func _ready() -> void:
 	_prepara_acqua()
 	_prepara_luci()
 	_decal()
+	_forme()
 	if giocatore_proprio:
 		_crea_ambiente()
 		_crea_giocatore()
@@ -351,6 +352,33 @@ func _decal() -> void:
 	MaterialiInterni.decal(racc, "macchia", Vector3(48.2, 0.0, 1.4), Vector3.UP, 1.4, 1.4, 0.6, 0.7)
 	MaterialiInterni.decal(racc, "macchia", Vector3(44.5, 7.25, -7.8), Vector3.UP, 1.4, 1.4, 0.6, 2.1)
 	MaterialiInterni.decal(racc, "crepa", Vector3(52.58, 1.0, -1.0), Vector3(-1, 0, 0), 1.0, 1.0, 0.9, 0.4)
+
+
+# --- Forme sui colori (build 0.6.0, opzione «Forme sui colori», FormeColori) ------------------------
+
+## Le turbine della sala pompe (coordinate del glTF): x del centro di ogni pompa e il suo colore (TURBINA_1 gialla,
+## TURBINA_2 rossa, TURBINA_3 blu). La forma sta sul fronte del basamento di cemento, proprio sotto la turbina: il fronte
+## è il piano z = -1,1, alto 30 cm (la turbina, 5 cm davanti, comincia a 45 cm da terra), così la forma è larga 28 cm.
+const FORME_TURBINE := [[-5.5, "giallo"], [-1.0, "rosso"], [3.5, "blu"]]
+const FORMA_TURBINA_MISURA := 0.28
+## Nello schema delle pompe sul muro est (uv della texture schema_pompe_Color.jpg, assets_src: ambienti2_texture_derivate.py):
+## sotto ogni pompa disegnata, nella fascia libera fra i puntini dell'ordine e la cornice. Da sinistra blu, giallo, rosso.
+const FORME_SCHEMA := [[Vector2(0.1855, 0.86), "blu"], [Vector2(0.5, 0.86), "giallo"], [Vector2(0.8145, 0.86), "rosso"]]
+const FORMA_SCHEMA_MISURA := 0.22
+
+
+func _forme() -> void:
+	var sala := ambienti.get_node_or_null(^"SalaPompe") as Node3D
+	if sala == null:
+		return
+	for f in FORME_TURBINE:
+		# il fronte del basamento guarda verso +Z (verso chi colpisce la turbina)
+		FormeColori.metti(sala, Transform3D(FormeColori.girata(Vector3.BACK), Vector3(f[0], 0.15, -1.1)), f[1],
+				FORMA_TURBINA_MISURA, 0.06)
+	var schema := sala.find_child("SCHEMA_pompe", true, false) as MeshInstance3D
+	if schema:
+		for f in FORME_SCHEMA:
+			FormeColori.metti_su_uv(schema, f[0], f[1], FORMA_SCHEMA_MISURA)
 
 
 # --- Da sola: Environment e giocatore ---------------------------------------------------------

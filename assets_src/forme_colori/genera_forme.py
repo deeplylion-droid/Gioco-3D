@@ -4,8 +4,14 @@ disegni del bambino col cubo (è lui che aiuta): tratti di cera obliqui, un po' 
 colore, e intorno un bordo largo di pastello bianco crema, così la sagoma si legge anche in scala di grigi e sul fondo
 scuro. La grana della carta lascia qualche buco nella cera.
 
-Esporta godot/assets/forme_colori/forma_<colore>.png (512x512, RGBA) e un foglio di anteprima con tutte le forme, a
-colori e in scala di grigi (assets_src/forme_colori/anteprima.png).
+Per le forme piccole (sotto i 15 cm: i quadratini del cartello delle pozze, i disegni dei bambini) c'è la versione
+«netta» (forma_<colore>_netta.png): la sagoma un po' più piccola nel riquadro e il bordo bianco crema largo il doppio e
+pieno, con l'orlo pulito, senza la grana della carta (richiesta del coordinatore del 17 dicembre: «da 1,2 m in grigio
+luna, stella e pesce si leggono appena; fai il contorno bianco più spesso e più netto»). Dentro, la cera più fitta.
+
+Esporta godot/assets/forme_colori/forma_<colore>.png e forma_<colore>_netta.png (512x512, RGBA) e un foglio di
+anteprima con tutte le forme, a colori e in scala di grigi, sopra le normali e sotto le nette
+(assets_src/forme_colori/anteprima.png).
 Uso: python3 genera_forme.py   (Pillow e numpy)"""
 import math
 import os
@@ -19,6 +25,8 @@ USCITA = os.path.join(QUI, '..', '..', 'godot', 'assets', 'forme_colori')
 N = 1024          # si disegna grande e poi si riduce
 FINALE = 512
 BORDO_PX = 44     # il bordo di pastello bianco, a 1024
+BORDO_NETTA_PX = 160  # il bordo della versione netta (largo il doppio), a 1024
+RIDUCI_NETTA = 0.86   # quanto si rimpicciolisce la sagoma della versione netta, per fare posto al bordo
 CREMA = (246, 240, 222)
 
 
@@ -151,6 +159,51 @@ def _grana(seme: int) -> np.ndarray:
     return np.clip((g - 0.12) * 3.0, 0.0, 1.0)
 
 
+def _rimpicciolisci(m: np.ndarray, k: float) -> np.ndarray:
+    """La maschera m ridotta di k intorno al centro."""
+    n = int(round(N * k))
+    piccola = Image.fromarray((m * 255).astype(np.uint8)).resize((n, n), Image.LANCZOS)
+    out = Image.new("L", (N, N), 0)
+    out.paste(piccola, ((N - n) // 2, (N - n) // 2))
+    return np.asarray(out, np.float32) / 255.0
+
+
+def _allarga(m: np.ndarray, px: int) -> np.ndarray:
+    """La maschera m allargata di px (due passate di MaxFilter, come il bordo delle forme normali)."""
+    k = 2 * (px // 2) + 1
+    im = Image.fromarray((m * 255).astype(np.uint8)).filter(ImageFilter.MaxFilter(k)).filter(ImageFilter.MaxFilter(k))
+    return np.asarray(im, np.float32) / 255.0
+
+
+def forma_netta(nome: str, colore, seme: int) -> Image.Image:
+    """La versione per le forme piccole: bordo crema largo e pieno con l'orlo pulito, cera fitta dentro."""
+    m = _rimpicciolisci(maschera(FORME[nome]), RIDUCI_NETTA)
+    mi = Image.fromarray((m * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(5))
+    m = (np.asarray(mi, np.float32) / 255.0 > 0.5).astype(np.float32)
+    largo = _allarga(m, BORDO_NETTA_PX // 2)
+    # l'orlo esterno arrotondato e pulito (niente grana: è il bordo che deve leggersi da lontano)
+    lisce = Image.fromarray((largo * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(4))
+    largo = np.clip((np.asarray(lisce, np.float32) / 255.0 - 0.5) * 6.0 + 0.5, 0.0, 1.0)
+    out = np.zeros((N, N, 4), np.float32)
+    out[..., :3] = np.array(CREMA, np.float32) / 255.0
+    out[..., 3] = largo
+    # qualche tratto più chiaro e più scuro nel bordo, come la cera, ma pieno
+    tr = _tratti(largo, tuple(min(255, int(v * 1.03)) for v in CREMA), seme + 1, -0.6, 1400, (14, 22))
+    a = tr[..., 3:4] * 0.5
+    out[..., :3] = tr[..., :3] * a + out[..., :3] * (1 - a)
+    cera = _tratti(m, colore, seme, -0.6, 4200)
+    cera2 = _tratti(m, colore, seme + 7, 0.5, 2600)
+    for strato in (cera, cera2):
+        a = strato[..., 3:4]
+        out[..., :3] = strato[..., :3] * a + out[..., :3] * (1 - a)
+    # dentro la sagoma un fondo pieno del colore un po' più chiaro, così fra un tratto e l'altro non passa il crema
+    base = np.array([min(255, v * 1.08) for v in colore], np.float32) / 255.0
+    dentro = m[..., None] * (1.0 - np.maximum(cera[..., 3:4], cera2[..., 3:4]))
+    out[..., :3] = base * dentro + out[..., :3] * (1 - dentro)
+    im = Image.fromarray((np.clip(out, 0, 1) * 255).astype(np.uint8), "RGBA")
+    return im.resize((FINALE, FINALE), Image.LANCZOS)
+
+
 def forma(nome: str, colore, seme: int) -> Image.Image:
     m = maschera(FORME[nome])
     # un contorno un po' storto, come fatto a mano
@@ -199,16 +252,20 @@ def main(colori=COLORI):
         im = forma(nome, rgb, 100 + i * 17)
         p = os.path.join(USCITA, f"forma_{col}.png")
         im.save(p)
-        fatte.append((col, nome, im))
-        print(p)
-    # anteprima: a colori sopra, in scala di grigi sotto, su fondo scuro
+        nt = forma_netta(nome, rgb, 100 + i * 17)
+        pn = os.path.join(USCITA, f"forma_{col}_netta.png")
+        nt.save(pn)
+        fatte.append((col, nome, im, nt))
+        print(p, pn)
+    # anteprima: a colori e in scala di grigi, su fondo scuro; sopra le normali, sotto le nette
     w = 256
-    foglio = Image.new("RGB", (w * len(fatte), w * 2), (28, 26, 30))
-    for k, (_c, _n, im) in enumerate(fatte):
-        s = im.resize((w, w), Image.LANCZOS)
-        foglio.paste(s, (k * w, 0), s)
-        g = s.convert("LA").convert("RGBA")
-        foglio.paste(g, (k * w, w), s)
+    foglio = Image.new("RGB", (w * len(fatte), w * 4), (28, 26, 30))
+    for k, (_c, _n, im, nt) in enumerate(fatte):
+        for riga, f in ((0, im), (2, nt)):
+            s = f.resize((w, w), Image.LANCZOS)
+            foglio.paste(s, (k * w, riga * w), s)
+            g = s.convert("LA").convert("RGBA")
+            foglio.paste(g, (k * w, (riga + 1) * w), s)
     foglio.save(os.path.join(QUI, "anteprima.png"))
 
 

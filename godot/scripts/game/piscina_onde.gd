@@ -108,6 +108,13 @@ enum Aspetto { OGGI, LEGGIBILE, LEGGIBILE_CON_LAMPADA }
 ## Il vetro del lampeggiante sopra il pulsante (sala_lampeggiante_portello del GLB della sala):
 ## la luce sta al suo centro, la sua emissione lampeggia con lei e diventa verde col colpo.
 @export var vetro_lampeggiante: MeshInstance3D
+## Le forme sui colori (build 0.6.0, FormeColori): sul muro accanto al lampeggiante, a sinistra di chi lo guarda, il sole
+## finché lampeggia giallo e la foglia quando è verde; col lampeggiante spento nessuna. Larghe 20 cm.
+const FORMA_SPIA_MISURA := 0.2
+## Il centro della forma dal centro del vetro, di lato lungo il muro (m).
+const FORMA_SPIA_LATO := 0.28
+var _forma_sole: Decal
+var _forma_foglia: Decal
 
 ## Vero quando la piscina è stata svuotata e il pulsante funziona (resta vero).
 var attivo := false
@@ -156,6 +163,7 @@ func _ready() -> void:
 				break
 		if _luce:
 			_luce.global_position = vetro_lampeggiante.global_transform * vetro_lampeggiante.get_aabb().get_center()
+		_forme_spia()
 	if vasca:
 		# Lo scarico della vasca: si apre da solo quando resta poca acqua (_physics_process).
 		_scolo = PowerSource.new()
@@ -287,6 +295,7 @@ func _physics_process(delta: float) -> void:
 	if premuto() and not _premuto_detto:
 		_premuto_detto = true
 		pulsante_premuto.emit()
+	_aggiorna_forme_spia()
 	if _luce and _luce.visible:
 		if premuto():
 			_luce.light_color = colore_premuto
@@ -300,6 +309,34 @@ func _physics_process(delta: float) -> void:
 			_luce.light_color = colore
 			_luce.light_energy = energia_segnale * (0.04 + 0.96 * k)
 			_vetro(colore, 0.08 + 0.92 * k)
+
+
+## Le due forme della spia sul muro dietro il lampeggiante (vedi [constant FORMA_SPIA_MISURA]): il muro è il piano del
+## retro del vetro, che guarda verso il davanti del pulsante.
+func _forme_spia() -> void:
+	if pulsante == null:
+		return
+	var ab := vetro_lampeggiante.global_transform * vetro_lampeggiante.get_aabb()
+	var fuori := pulsante.global_basis.z.normalized()
+	var c := ab.get_center()
+	# (dal centro del vetro al muro: mezza profondità del vetro lungo fuori)
+	var muro := c - fuori * absf(ab.size.dot(fuori.abs())) * 0.5
+	var xf := Transform3D(FormeColori.girata(fuori), muro + fuori.cross(Vector3.UP).normalized() * FORMA_SPIA_LATO)
+	_forma_sole = FormeColori.metti(self, Transform3D.IDENTITY, "giallo", FORMA_SPIA_MISURA, 0.06)
+	_forma_foglia = FormeColori.metti(self, Transform3D.IDENTITY, "verde", FORMA_SPIA_MISURA, 0.06)
+	for f in [_forma_sole, _forma_foglia]:
+		if f:
+			f.global_transform = xf
+	_aggiorna_forme_spia()
+
+
+func _aggiorna_forme_spia() -> void:
+	var verde := attivo and (premuto() or aperta())
+	var giallo := attivo and not verde
+	if _forma_sole and giallo != FormeColori.in_gioco(_forma_sole):
+		FormeColori.mostra(_forma_sole, giallo)
+	if _forma_foglia and verde != FormeColori.in_gioco(_forma_foglia):
+		FormeColori.mostra(_forma_foglia, verde)
 
 
 func _vetro(colore: Color, k: float) -> void:
@@ -354,6 +391,7 @@ func _aggiorna_pulsante() -> void:
 		pulsante.enabled = attivo and aperta()
 	if _luce:
 		_luce.visible = attivo
+	_aggiorna_forme_spia()
 	# Prima che la piscina sia vuota il lampeggiante è spento.
 	if not attivo:
 		_vetro(colore_attesa, 0.0)
