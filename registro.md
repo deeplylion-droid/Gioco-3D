@@ -529,3 +529,8 @@ Alla ripartenza, nell'ordine:
 - a054f6fb: i 4 materiali del serbatoio nel riscaldamento (reservoir_gauge.gd: materiali_campione, materiale_plastica/acqua/tappi/tacca; riscaldamento_shader.gd +2); il «draw 1» di lei veniva dall'anello a doppia faccia ed emissivo sotto la luce rosa: ora materiale a faccia singola e facce interne nella mesh (_anello). Prove in locale: test_riscaldamento_pipeline 14/14 (al peggio 10 pipeline a fotogramma), test_acqua_di_lei 69/69, check_scripts 0, attese 12/12, test_acquari 84/84 in tre corse su quattro.
 - Striscia guardata da me (otto riquadri): quarto e vuoto giusti in chiaro e al buio, anello aperto, niente coperchio, niente filo azzurro. Lancia CHIUSA salvo l'esito della CI. Mandato all'utente il prima/dopo (lancia_anello_prima_dopo.jpg, ritaglio delle due strisce).
 - DA CHIARIRE nella revisione: test_acquari 82/2 solo alla prima corsa dopo l'import (già successo: «torre non ancora pronta» dopo 28 s). Chiesta a mascotte, a CI finita, una corsa a freddo col log intero: test con poco margine o gioco lento la prima volta?
+
+### 18 dic 02:49 UTC — joypad VERDE su 2071c189; CI della Release al passo 104
+- lavoro/finiture-joypad deef5822: Build 50194991439 completed/success (00:44 → 02:47 UTC), verificato da me con l'API; dentro il passo Vulkan col test del posto a 4 e a 2 thread.
+- In corso: schermo b05d6771 (50193562759), forme 71b77ff0 (50198700959), lancia d6d26169 (50207080612), attese fuori dall'albero c811b712 (50196485311).
+- CI della Release su main (50205395621): alle 02:49 UTC al passo 104 (controllo di posizionamento), senza rossi.
