@@ -547,3 +547,9 @@ Alla ripartenza, nell'ordine:
 ### 18 dic 03:17 UTC — schermo VERDE su 2071c189
 - lavoro/finiture-schermo b05d6771 (2071c189 + schermo + joypad): Build 50193562759 success, tutti i passi, anche il 112 (Vulkan col test del posto), durato circa 60 minuti su quel runner.
 - Pronti per la 0.6.0: joypad deef5822, attese c811b712, schermo b05d6771. Mancano forme 71b77ff0 (run 50198700959) e lancia d6d26169 (run 50207080612).
+
+### 18 dic 03:25 UTC — forme VERDE; prova di unione della 0.6.0 pulita
+- lavoro/finiture-forme 71b77ff0 (punta 00de762f [skip ci]): run 50198700959 verde, 154 passi riusciti e 1 saltato; passati anche il 95 «Test delle forme sui colori», il 105 «Controllo di posizionamento» con forme_accese, il 111 e tutti quelli saltati la volta prima.
+- Pronti per la 0.6.0: joypad deef5822, schermo b05d6771, forme 00de762f, attese c811b712. Manca la lancia d6d26169 (run 50207080612, partito alle 02:09).
+- PROVA DI UNIONE fatta da me (merge-tree in fila sopra main 3a88ef0b, nessun push): joypad → schermo → forme → attese → lancia, tutti senza conflitti; albero finale e698dac2. Controlli sull'albero: build.yml valido, 155 passi, 0 nomi doppi, timeout 240; nessun marcatore di conflitto; controllo_attese 12/12/0 (voce vecchia da togliere dall'elenco: registra_jilly.gd | _run); controllo_attese_albero 3/3/0; il test del posto nella CI col pool a 2 thread e GIRI=2.
+- Da fare per la 0.6.0 quando la lancia è verde e la Release 0.5.0 è uscita: unione vera, GDD con le mie scelte della build 3, note v0.6.0.md, candidata, Build + Vulkan, collaudo.
