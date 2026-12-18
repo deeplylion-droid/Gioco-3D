@@ -1,0 +1,8 @@
+# Appunti per le note della 0.6.0 e per il GDD (dalle squadre, 18 dicembre)
+
+## Forme sui colori (enigmi, 04:11 UTC)
+- Opzione: scheda «Immagine» delle opzioni, ultima voce, «Forme sui colori» («Shapes on colours»). Spenta all'inizio, si salva come le altre, cambia subito anche a partita in corso e dal menu di pausa.
+- Accesa: accanto a ogni colore degli enigmi compare la sua forma, a pastello, dalla mano del bambino col cubo, con bordo bianco crema e un filo di luce propria (si legge al buio e in scala di grigi). Stesso colore, stessa forma in tutto il gioco. Spenta: gioco identico a prima.
+- Colore → forma: giallo sole; blu goccia; rosso cuore; verde foglia; arancione stella; rosa fiore; viola luna; turchese pesce; bianco latte nuvola; acqua torbida (miscuglio sbagliato) triangolo.
+- Dove: stanza delle pozze (sulla passerella davanti a ogni pozza di fuori, 20 forme; nei tre quadratini del cartello delle pozze nel corridoio del personale: luna, stella, pesce); acquari (base dei due acquari colorati: sole, goccia; foglio dei bambini sul vetro: sole sui secchielli gialli, goccia sul blu, foglia sulla vasca verde); miscuglio (sulla base bassa: foglia se verde, triangolo se torbido); giocattoli (al centro di ogni cerchio del mosaico: sole, cuore, goccia, sotto il giocattolo al suo posto; i cerchi tengono i loro colori; anche nel disegno guida sulla struttura di gioco); sala pompe (basamento sotto ogni turbina: sole, cuore, goccia; schema delle pompe sul muro); spia della piscina (sole quando è gialla, foglia quando è verde).
+- Senza forme, come approvato: paratie e dischi del fiume, cancelli dell'inseguimento, lettore della tessera e porta stagna, luce rosa di lei.
