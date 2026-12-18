@@ -631,3 +631,8 @@ Alla ripartenza, nell'ordine:
 - Da controllare negli scatti «dopo» (stesse camere): sportello del quadro attaccato al cardine; cocci della cupola posati sul fondo o sul bordo; staffe ai neon e all'insegna; sostegni alla barra degli spogliatoi.
 - ambienti-1 (runner): run 50223226898 su d0e040f7: 5 partenze verdi dentro il recinto, debug con uscita 127 (PATH di sudo); correzione 1c8f896a, ho detto sì a push e nuova corsa.
 - ambienti-2: stime: ~3 h per i casi D, ~4 h in più per il controllo delle isole nella CI.
+
+### 18 dic 06:34 UTC — revisione: ambienti-2 a metà dei casi D (ancora nessun push)
+- Fatti e rigenerati: condotti delle 3 nicchie della camera delle onde (4 lamiere scure dalla bocca al pannello di fondo; alette delle bocchette dentro il cono, erano a 3 mm); neon sopra la porta della sala pompe contro il muro (5 mm → 0); frecce a terra fra gli ammessi; sostegni e scivoli della torre tolti dagli ammessi; anelli dei puntoni stretti sulla colonna, fasce dei sostegni 12 mm dentro il canale, collari dei tubi stretti.
+- Causa dei 3-4 mm della torre: il booleano che intaglia pedane e sostegni attorno agli scivoli lasciava apposta 4 mm di gioco (GIOCO_INTAGLIO). Con -1 mm il posizionamento vedeva 41 compenetrazioni nuove; lo porta a 0,5 mm (a contatto per le isole, che tollerano 2 mm, senza entrare). Torre in rigenerazione, poi isole e posizionamento.
+- Controllo per la CI pronto: tools/ci/controllo_isole.py (numpy, scipy, senza Blender, con --prova che vede un lucchetto a 5 mm). Manca la tabella degli «appoggiati nel gioco», dopo il giro finale.
