@@ -69,6 +69,8 @@ def struttura_gioco_hd(mats):
         (0.85, 0.10, 1.45), (0.85, 1.38, 1.45), (4.25, 0.10, 0.20), (4.25, 1.38, 0.20))], padre=ob)
     px, py, pz = H.PERNO_VARIANTE
     secchio = H.secchio_locale()
+    import isole_lib   # il fondo di Meshy era staccato di 6 mm dal corpo: lo riattacca
+    print('isole attaccate secchio', isole_lib.attacca_isole(secchio.data))
     lo, hi = H.limiti(secchio.data)
     secchio.location = (cx + px, cy + py, pz)
     secchio.rotation_euler = Euler((math.radians(-14), 0, 0))

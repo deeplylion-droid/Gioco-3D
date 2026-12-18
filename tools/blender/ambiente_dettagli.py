@@ -488,6 +488,9 @@ def insegne_neon(mats):
         a = i * 2 * math.pi / 12 + 0.13
         c.tubo([(cx + math.cos(a) * 0.95, y, cz + math.sin(a) * 0.95), (cx + math.cos(a) * 1.2, y, cz + math.sin(a) * 1.2)],
                0.014, 'gi' if i not in (4, 9) else 'sp', seg=8)
+        # ogni raggio sul suo distanziale (revisione del 18 dicembre: i raggi stavano a 4-5,6 cm dal muro, sospesi)
+        rx, rz = cx + math.cos(a) * 1.075, cz + math.sin(a) * 1.075
+        c.cilindro((rx, S.Y1 - 0.001, rz), (rx, y, rz), 0.008, 'metallo', seg=6)
     for (dx, dz) in ((0, 0.75), (0.7, -0.6), (-0.7, -0.6)):
         c.cilindro((cx + dx, S.Y1 - 0.001, cz + dz), (cx + dx, y, cz + dz), 0.008, 'metallo', seg=6)
     luci.append(dict(nome='luce_insegna_stella', pos=(cx, S.Y1 - 0.6, cz), colore=(1.0, 0.72, 0.25)))
