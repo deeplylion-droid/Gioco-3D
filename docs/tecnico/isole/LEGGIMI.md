@@ -54,3 +54,29 @@ Li decide il coordinatore caso per caso.
 - **Decalcomanie sollevate apposta.** Pozzanghere a 3 mm dal pavimento, colature a 12 mm dal muro. Servono contro lo z-fighting.
 - **Piastrelle coi giunti.** I bordi della piscina e dell'arrivo sono a 5 mm l'una dall'altra.
 - **Le briciole di 1 o 2 triangoli si contano soltanto.**
+
+## Nel gioco montato (passo A della revisione, 18 dicembre)
+
+Le righe sopra i 5 mm si guardano nella zona come la costruisce il gioco, con le parti fatte in GDScript, le stanze della Risalita, i kit copiati da DettagliSala e le collisioni:
+
+```
+S=/tmp/isole; mkdir -p $S
+/home/user/tools/blender-venv/bin/python tools/blender/controllo_isole.py --json $S/isole.json > $S/isole.log
+for z in sala/torre/sala_torre sala_principale; do
+  godot --headless --path godot --fixed-fps 60 --script res://tests/run.gd -- \
+      res://tests/strumenti/geometria_zona.gd res://scenes/$z.tscn $S/geo_$(basename $z)
+done
+/home/user/tools/blender-venv/bin/python tools/ci/isole_nel_gioco.py $S/isole.json $S/geo_sala_torre \
+    $S/geo_sala_principale --uscita $S/esiti.json --rapporto docs/tecnico/isole/nel_gioco_<sha>.md
+```
+
+Ogni comando Godot o Blender passa da `flock /home/user/tools/render.lock`. La sala pesa circa 3 GB senza schermo, e l'analisi dura circa 15 minuti.
+
+`geometria_zona.gd` scrive tutti i triangoli della zona in coordinate di mondo, insieme alle istanze dei modelli: file e trasformazione, anche per i pezzi dei kit, riconosciuti dalla Mesh. Mette anche le mesh nascoste, perché le stanze della Risalita restano nascoste col giocatore lontano.
+
+`isole_nel_gioco.py` porta ogni pezzo nel mondo con ogni sua istanza e cerca un'altra mesh o collisione entro 2 mm. Non contano il pezzo stesso né le collisioni dello stesso modello. Gli esiti sono:
+- STACCATO: in ogni istanza non c'è niente entro 2 mm;
+- APPOGGIATO: il sostegno è fuori dal modello, quindi era un falso;
+- NON SO: modello non usato nel gioco, pezzo che nel gioco non c'è, oppure istanze con esiti diversi.
+
+L'elenco è diviso per proprietario e riporta la distanza dal checkpoint più vicino.

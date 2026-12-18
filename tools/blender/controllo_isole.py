@@ -143,8 +143,14 @@ def _importa(ps, spostamenti=None):
             for o in nuove:
                 o.location += Vector((x, -z, y))
         bpy.context.view_layer.update()
-        radici += [(o, os.path.relpath(p, GODOT)) for o in nuove]
+        rel = os.path.relpath(p, GODOT)
+        SPOSTAMENTO[rel] = list(spostamenti[k]) if spostamenti else [0, 0, 0]
+        radici += [(o, rel) for o in nuove]
     return radici
+
+
+## Lo spostamento di ogni file nel suo gruppo (x, y, z di Godot): i punti delle isole si salvano nelle coordinate del file.
+SPOSTAMENTO = {}
 
 
 def _gltf(v):
@@ -320,6 +326,17 @@ def _staccati(isole, livello, modello):
             "vicino": vicino,
             "triangoli": sum(len(isole[i].tris) for i in g),
         })
+        # i vertici e i triangoli del pezzo, nelle coordinate del suo file (per guardarlo nella zona del gioco:
+        # tests/strumenti/geometria_zona.gd e tools/ci/isole_nel_gioco.py)
+        sp = SPOSTAMENTO.get(casi[-1]["modello"], [0, 0, 0])
+        vv = []
+        tt = []
+        for i in g:
+            b = len(vv)
+            vv += [[round(v.x - sp[0], 5), round(v.z - sp[1], 5), round(-v.y - sp[2], 5)] for v in isole[i].verts]
+            tt += [[b + t for t in tri] for tri in isole[i].tris]
+        casi[-1]["vertici"] = vv
+        casi[-1]["triangoli_idx"] = tt
     return casi
 
 
