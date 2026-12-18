@@ -808,3 +808,8 @@ Alla ripartenza, nell'ordine:
 - build3/unione_main_0600.txt: riga della Build completata; resta «Collaudo: DA COMPLETARE».
 - ambienti-2 ha preso lavoro/revisione-0601 (f1ac807a): isole, geometria delle zone e passo A partiti; stima 3-4 h fino al push con la Build.
 - Collaudo: verdetto sulla 92aee53a atteso verso le 14:15 UTC.
+
+### 18 dic 12:45 UTC — revisione: ambienti-2 su lavoro/revisione-0601, 26 aperti sull'unione e cause (nessun push ancora)
+- 26 aperti: 24 sostegni della torre, cartello_fiume (enigmi), ciambella con le paperelle (ambienti-1). Cause e correzioni sue: (1) sostegni a 6,3-6,7 mm dai tubi chiusi: il tubo pieno dell'intaglio era circoscritto più il gioco → ora arriva solo alla parete, gioco di nuovo 4 mm; (2) anelli dei tiranti sulle colonne a 2,6 e 6,4 mm: entravano 1 cm nella colonna, 12 lati contro 16 → ora 16 lati, a 0,5 mm; (3) sostegni a 3,6-4,8 mm da scivoli e canali = gioco dell'intaglio: gli scivoli nel modello sono «-col» e restavano fuori dal controllo → isole_nel_gioco li segna appoggiati quando vicino vero e distanza rientrano nelle coppie ammesse; (5) cartello_fiume da 2 a 0,5 mm dal muro (gltf e generatore di enigmi: avvisata enigmi); (6) l'acqua conta come appoggio anche coi nomi «…_acqua» (ciambella e paperelle sul segnaposto dell'acqua della sala).
+- (4) Chiedeva una riga ammessa nuova (torre_A_sostegni fino a 2,5 mm da torre_A_grigliati: 3 pezzetti di sostegno staccati dallo scivolo, a 2,1-2,4 mm dalla grata). DECISO: NO, si correggono: avanzi del taglio sotto 5 cm via, tratti veri di sostegno allungati 1 mm dentro la grata; meglio dentro intaglia() per tutti, se costa poco.
+- Stima sua: ~2 h fino al push senza [skip ci] (verso le 14:45 UTC).
