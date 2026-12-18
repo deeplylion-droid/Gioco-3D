@@ -565,3 +565,11 @@ Alla ripartenza, nell'ordine:
 - Run 50205395621 su main (3a88ef0b): passo 110 success (03:05:26 → 03:42:10), alle 03:42 al passo 112, senza rossi. Fine attesa ~04:06 UTC. Prossimo controllo 04:10.
 - lancia: run 50207080612 al passo 110 dalle 03:34 (dentro c'è test_riscaldamento_pipeline).
 - ambienti-2: stime per la revisione delle isole: A (togliere i falsi nel gioco montato, zona per zona, con una sonda che esporta la zona in GLB in coordinate di mondo) 3-4 h; B (correzioni dei casi veri nei suoi modelli) 3-4 h dopo A; poi D ed E. Parte dai tecnici.
+
+### 18 dic 04:11 UTC — RELEASE v0.5.0 USCITA (verificata da me)
+- CI della Release su main: «Build del gioco» run 50205395621 completed/success, 01:57:20 → 04:08:23 UTC (131 min), passo 110 success.
+- Release v0.5.0 («Jilly Jubilee v0.5.0»): pubblicata alle 04:08:16 UTC, non bozza, sul commit 3a88ef0b3285e0d0db40d6dcc2930d5a17065b3b. https://github.com/deeplylion-droid/Gioco-3D/releases/tag/v0.5.0
+- Tre file, tutti «uploaded»: JillyJubilee-windows-v0.5.0.exe 1.820.591.800 byte (0.4.0: 1.811.660.104); JillyJubilee-windows-v0.5.0.zip 1.119.772.531; JillyJubilee-linux-v0.5.0.zip 1.110.216.202. Exe: https://github.com/deeplylion-droid/Gioco-3D/releases/download/v0.5.0/JillyJubilee-windows-v0.5.0.exe
+- Note della Release uguali a docs/release/v0.5.0.md su main (7913 caratteri, confronto fatto). Release precedenti intatte (v0.4.0, v0.3.25, v0.3.24 con 3 file).
+- Non verificato da qui: scaricare e avviare l'exe (i download delle Release sono bloccati dalla rete di questa macchina e non c'è scheda video).
+- Ora main è libero per i push. Base della build 3: main 3a88ef0b (albero uguale a 2071c189).
