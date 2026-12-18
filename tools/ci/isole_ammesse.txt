@@ -21,3 +21,4 @@ assets/ambiente/sala/sala_architettura.glb | sala_piastrelle_mancanti | 3.5 | de
 assets/ambiente/sala/sala_vasca_centrale.glb | sala_vasca_offerte | 5.0 | disegni dei bambini a terra davanti alla vasca: fogli imbarcati, gli spigoli toccano il pavimento e il centro resta a 3-5 mm
 assets/ambienti_interni/stanzino.gltf | porta_stanzino | 10.5 | anta che si apre: fessura col telaio
 assets/ambienti_interni/stanzino.gltf | luce_emergenza_stanzino_01 | 101 | fissata al muro ovest, che sta nel modello degli spogliatoi accanto: nel gioco montato tocca
+assets/ambiente/inseguimento/inseguimento_struttura.glb | ins_A_collare | 60 | collare attorno al tubo della torre sul muro ovest: il tubo sta nel modello della torre (qui il collare sembra a 6 cm da tutto); nel gioco montato è a 3,9 mm dal tubo, il gioco dell'intaglio (4 mm, come i collari della torre)

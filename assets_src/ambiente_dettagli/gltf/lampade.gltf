@@ -473,11 +473,11 @@
     },
     {
      "attributes": {
-      "POSITION": 62,
-      "NORMAL": 63,
-      "TEXCOORD_0": 64
+      "POSITION": 106,
+      "NORMAL": 107,
+      "TEXCOORD_0": 108
      },
-     "indices": 65,
+     "indices": 109,
      "material": 8
     }
    ]
@@ -1634,6 +1634,40 @@
    "componentType": 5126,
    "count": 24,
    "type": "VEC2"
+  },
+  {
+   "bufferView": 106,
+   "componentType": 5126,
+   "count": 1040,
+   "max": [
+    0.022000014781951904,
+    0.002923242747783661,
+    0.02199999801814556
+   ],
+   "min": [
+    -0.022000014781951904,
+    -0.3749232292175293,
+    -0.02199999801814556
+   ],
+   "type": "VEC3"
+  },
+  {
+   "bufferView": 107,
+   "componentType": 5126,
+   "count": 1040,
+   "type": "VEC3"
+  },
+  {
+   "bufferView": 108,
+   "componentType": 5126,
+   "count": 1040,
+   "type": "VEC2"
+  },
+  {
+   "bufferView": 109,
+   "componentType": 5123,
+   "count": 3120,
+   "type": "SCALAR"
   }
  ],
  "bufferViews": [
@@ -2272,6 +2306,30 @@
    "byteLength": 192,
    "byteOffset": 156400,
    "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteOffset": 156592,
+   "byteLength": 12480,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteOffset": 169072,
+   "byteLength": 12480,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteOffset": 181552,
+   "byteLength": 8320,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteOffset": 189872,
+   "byteLength": 6240,
+   "target": 34963
   }
  ],
  "samplers": [
@@ -2282,7 +2340,7 @@
  ],
  "buffers": [
   {
-   "byteLength": 156592,
+   "byteLength": 196112,
    "uri": "lampade.bin"
   }
  ]

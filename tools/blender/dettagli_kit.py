@@ -494,7 +494,8 @@ for k in range(3):
     a = k * 2.094
     parti.append(cordone(f'ttr{k}', [(0.6, -0.31, 0), (0.6 + 0.09 * math.cos(a), -0.31, 0.09 * math.sin(a))], 0.006, M['metallo'], seg=6, liscia=False))
 parti.append(cilindro('ttm', (0.25, -0.2, 0.12), 0.05, 0.03, M['inox'], asse=(0, 1, 0), seg=16, uv=None))
-parti.append(cordone('ttmr', [(0.25, -0.11, 0.05), (0.25, -0.11, 0.12), (0.25, -0.18, 0.12)], 0.008, M['inox'], seg=6, liscia=False))
+# (il tubetto entra nel manometro: finiva 5 mm prima, controllo delle isole del 18 dicembre)
+parti.append(cordone('ttmr', [(0.25, -0.11, 0.05), (0.25, -0.11, 0.12), (0.25, -0.19, 0.12)], 0.008, M['inox'], seg=6, liscia=False))
 registra('tubi', fondi('det_tubo_valvola_T', parti), 'muro', 'raccordo a T con valvola a volantino e manometro')
 # condotte dell'aria rettangolari (lamiera zincata)
 for v, L in enumerate((2.0, 4.0)):
@@ -601,9 +602,10 @@ parti = neon('n4', diffusore=False, acceso=False)
 R = Matrix.Translation((0.6, 0, -0.35)) @ Matrix.Rotation(math.radians(-35), 4, 'Y') @ Matrix.Translation((-0.6, 0, 0))
 for p in parti:
     applica_trasf(p); p.data.transform(R)
-for k in range(5):
-    z = -0.07 * k
-    parti.append(toro(f'n4c{k}', (0.6, 0, z - 0.03), 0.018, 0.004, M['inox'], asse=(1, 0, 0) if k % 2 else (0, 1, 0), seg=10, seg2=4, uv=None))
+# la catenella dal soffitto (z 0) al corpo della plafoniera (in alto a -0,35): anelli che si infilano uno nell'altro, a 28 mm
+# (prima 5 anelli a 7 cm, staccati di 29 mm l'uno dall'altro; controllo delle isole del 18 dicembre)
+for k in range(13):
+    parti.append(toro(f'n4c{k}', (0.6, 0, -0.018 - 0.028 * k), 0.018, 0.004, M['inox'], asse=(1, 0, 0) if k % 2 else (0, 1, 0), seg=10, seg2=4, uv=None))
 registra('lampade', fondi('det_neon_penzolante', parti, (0.6, 0, 0)), 'soffitto', 'plafoniera staccata da un lato, pende da una catenella (origine sull attacco rimasto)')
 
 
