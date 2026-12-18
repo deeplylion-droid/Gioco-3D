@@ -174,6 +174,9 @@ var _fine_da := Vector3.ZERO
 var _fine_a := Vector3.ZERO
 var _fine_t := 0.0
 var _fine_durata := 1.0
+## L'energia della luce quando ha cominciato a spegnersi (manda_via, fine del giro): da lì cala e non cresce più
+## (collaudo della 0.5.0: mandata via, la luce faceva un guizzo e si riaccendeva sotto un'altra pozza).
+var _fine_energia := 0.0
 var _una_volta := false
 var _alla_fine: Node3D
 var _spegni_alla_fine := 1.5
@@ -230,7 +233,9 @@ func puo_venire() -> bool:
 ## ([method lei_in_vista_altrove]). La usano [method puo_venire] (non viene) e [member fase_canto] (niente canto
 ## lontano: lei non è in due posti).
 func lei_altrove() -> bool:
-	if _proprietaria != null and is_instance_valid(_proprietaria) and _proprietaria != self:
+	# (la posa per il riscaldamento di un altro specchio non conta: dura qualche fotogramma, fuori vista, e chi la chiama
+	# la chiude; con le stanze della Risalita che arrivano a fotogrammi capitava a caso, test_lei_strada, 17 dicembre)
+	if _proprietaria != null and is_instance_valid(_proprietaria) and _proprietaria != self and not _proprietaria._riscaldo:
 		return true
 	for n in get_tree().get_nodes_in_group(LEI_IN_SCENA):
 		if n != _lei and n is Node3D and (n as Node3D).is_visible_in_tree():
@@ -297,8 +302,10 @@ func bambino_in_vista() -> bool:
 		return false
 	var lista: Array = get_tree().get_nodes_in_group(&"bambini")
 	for n in get_tree().get_nodes_in_group(&"persist"):
+		# (di un bambino visto di sfuggita conta il bambino vero, visibile solo quando compare, e dove sta davvero: il nodo
+		# che lo contiene è sempre visibile, anche prima che compaia; test_lei_strada, 17 dicembre)
 		if n is BambinoSfuggita:
-			lista.append(n)
+			lista.append((n as BambinoSfuggita).bambino)
 	var p := GameState.player
 	for n in lista:
 		var b := n as Node3D
@@ -330,6 +337,7 @@ func chiama(punto: Node3D = null) -> bool:
 	_punto = punto if punto else _scegli_punto(p, _dimostrativa)
 	if _punto == null:
 		return false
+	_chiudi_posa_altrui()
 	_proprietaria = self
 	_assicura_lei()
 	# (col giro o alla fine di un percorso la luce c'è già: parte da dove sta)
@@ -524,6 +532,7 @@ func _annulla() -> void:
 func gira(punti: PackedVector3Array, velocita := 1.6) -> bool:
 	if punti.size() < 2 or fase != Fase.LONTANA or not puo_venire():
 		return false
+	_chiudi_posa_altrui()
 	_assicura_lei()
 	# (la luce già accesa qui, ferma o in giro: riparte da dove sta, senza spegnersi)
 	var gia := _proprietaria == self and _luce.visible and _luce.get_parent() == self and _luce.light_energy > 0.05
@@ -572,6 +581,7 @@ func smetti_giro(verso: Vector3, secondi := 2.5) -> void:
 	_fine_a = verso
 	_fine_durata = maxf(secondi, 0.1)
 	_fine_t = 0.0
+	_fine_energia = _luce.light_energy if _luce.visible else 0.0
 
 
 ## La luce fa una volta sola il percorso [param punti] (nel mondo, sott'acqua) a [param velocita] m/s, senza che lei
@@ -623,7 +633,9 @@ func _muovi_giro(delta: float, p: Node3D) -> void:
 		_fine_t += delta
 		var k := clampf(_fine_t / _fine_durata, 0.0, 1.0)
 		_luce.global_position = _fine_da.lerp(_fine_a, k * k * (3.0 - 2.0 * k))
-		_luce.light_energy = minf(LUCE_SOTTO * (1.0 - k), _energia_in_acqua(LUCE_SOTTO, delta))
+		# (parte dall'energia che aveva e cala a zero entro _fine_durata; non cresce mai, nemmeno passando sotto un'altra
+		# pozza: spenta passando sotto il grigliato non si riaccende)
+		_luce.light_energy = minf(minf(_fine_energia * (1.0 - k), _energia_in_acqua(LUCE_SOTTO, delta)), _luce.light_energy)
 		punto_luce = _luce.global_position
 		if k >= 1.0:
 			_fine_giro = false
@@ -667,6 +679,7 @@ func _muovi_giro(delta: float, p: Node3D) -> void:
 					_fine_a = _fine_da
 					_fine_durata = maxf(_spegni_alla_fine, 0.1)
 					_fine_t = 0.0
+					_fine_energia = _luce.light_energy
 			else:
 				smetti_giro(_luce.global_position, _spegni_alla_fine)
 			return
@@ -901,6 +914,7 @@ func manda_via(secondi := 1.0) -> void:
 	_fine_a = _fine_da + via.normalized() * 3.0
 	_fine_durata = maxf(secondi, 0.1)
 	_fine_t = 0.0
+	_fine_energia = _luce.light_energy if _luce.visible else 0.0
 	_proprietaria = self
 	if sotto:
 		_cambia(Fase.LONTANA)
@@ -915,6 +929,10 @@ func respingi() -> void:
 # --- Il riscaldamento ---------------------------------------------------------------------------------------------
 
 var _riscaldo := false
+## Vero se l'ultima posa per il riscaldamento è stata chiusa prima del tempo da un altro specchio che ha chiamato lei:
+## il riscaldamento è rimasto a metà, chi l'ha chiesto può rifarlo quando lei è di nuovo libera e lontana
+## ([method chi_la_usa] nullo). Si azzera alla posa successiva.
+var posa_interrotta := false
 
 
 ## Per il riscaldamento degli shader della zona (RiscaldamentoShader.disegna_fuori_vista intorno alla zona): con
@@ -941,6 +959,8 @@ func posa_per_il_riscaldamento(acceso: bool, animazione := "") -> void:
 	if _proprietaria != null and is_instance_valid(_proprietaria) and _proprietaria != self:
 		return
 	_assicura_lei()
+	if not _riscaldo:
+		posa_interrotta = false
 	_riscaldo = true
 	_proprietaria = self
 	var q := punti_uscita[0]
@@ -967,6 +987,14 @@ func posa_per_il_riscaldamento(acceso: bool, animazione := "") -> void:
 	var ap := _ap()
 	if ap:
 		ap.seek(dur * 0.6, true)
+
+
+## Se lei è in posa per il riscaldamento sotto un altro specchio, la posa finisce adesso (lei nascosta, la luce
+## restituita): questo specchio la sta prendendo.
+func _chiudi_posa_altrui() -> void:
+	if _proprietaria != null and is_instance_valid(_proprietaria) and _proprietaria != self and _proprietaria._riscaldo:
+		_proprietaria.posa_interrotta = true
+		_proprietaria.posa_per_il_riscaldamento(false)
 
 
 # --- Lei condivisa ------------------------------------------------------------------------------------------------

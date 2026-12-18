@@ -88,8 +88,10 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        # primo_avvio: la torre col profilo nuovo e senza --preset, come il primo avvio vero di un giocatore (la qualità
-        # automatica entrando nella sala; collaudo della 0.3.22: lì l'exe andava in segfault)
+        # primo_avvio: la nuova partita (--partenza=inizio) col profilo nuovo e senza --preset, come il primo avvio vero di un
+        # giocatore (la qualità automatica entrando nella sala; collaudo della 0.3.22: lì l'exe andava in segfault). Dal
+        # 17 dicembre non più dalla torre: col preset alto e la torre il renderer software arrivava con lo swap pieno
+        # (24,6 GB), dalla partenza vera arriva in fondo in circa 50 minuti con 13,4 GB (diagnosi su lavoro/controllo-vulkan)
         partenza: [torre, inseguimento, tunnel, fiume, primo_avvio]
     steps:
       - uses: actions/download-artifact@v4
@@ -118,11 +120,11 @@ jobs:
         run: |
           p=${{ matrix.partenza }}
           prova="$PWD/prova_$p.log"
-          # il primo avvio: la partenza della torre senza --preset e con la cartella dei dati vuota
+          # il primo avvio: la nuova partita senza --preset e con la cartella dei dati vuota
           partenza=$p
           preset="--preset=basso"
           if [ "$p" = primo_avvio ]; then
-            partenza=torre
+            partenza=inizio
             preset=""
             rm -rf "$HOME/.local/share/godot/app_userdata/Jilly Jubilee" "$HOME/.local/share/godot/app_userdata/Splash Lagoon"
           fi
@@ -134,13 +136,45 @@ jobs:
           M=$!
           ( sleep 20; tail -F "$prova" 2>/dev/null | sed 's/^/PROVA_LIVE /' ) &
           T=$!
+          # il cane da guardia (il blocco del primo avvio della 0.3.25-0.4.0, docs/tecnico/thread/LEGGIMI.md): ogni minuto lo
+          # stato di ogni thread del gioco (nome, State, wchan, tick di CPU, top per thread) in diag_$p.txt; se per 15 minuti
+          # non arriva nessuna riga PROVA E la CPU del processo è ferma (meno di 1 s in un minuto), SIGINT al gioco sotto
+          # gdb: backtrace di tutti i thread e la prova finisce. Un blocco si vede in mezz'ora; uno lento (le compilazioni di
+          # llvmpipe fanno salire la CPU) non viene fermato
+          ( inizio=$(date +%s); cpu_prima=0; cpu_cambiata=$(date +%s)
+            while sleep 60; do
+              pid=$(pgrep -f 'gioco/JillyJubilee.x86_64 --rendering' | tail -1)
+              [ -z "$pid" ] && continue
+              {
+                echo "=== THREAD $(date +%T) pid=$pid $(ps -o etime=,time=,pcpu=,rss= -p $pid)"
+                echo "--- carico: $(cat /proc/loadavg); memoria libera $(( $(awk '/MemAvailable/{print $2}' /proc/meminfo) / 1024 )) MB; swap in/out $(awk '/^pswpin|^pswpout/{printf "%s=%s ", $1, $2}' /proc/vmstat)"
+                for t in /proc/$pid/task/*; do
+                  echo "$(basename $t) $(cat $t/comm 2>/dev/null) $(awk '/^State/{print $2 $3}' $t/status 2>/dev/null) wchan=$(cat $t/wchan 2>/dev/null) cpu_tick=$(awk '{print $14+$15}' $t/stat 2>/dev/null)"
+                done
+                echo "--- CPU per thread (top)"
+                top -b -H -n 1 -p $pid 2>/dev/null | sed -n '7,22p'
+              } >> diag_$p.txt
+              ultimo=$(stat -c %Y "$prova" 2>/dev/null || echo $inizio)
+              adesso=$(date +%s)
+              cpu=$(awk '{print $14+$15}' /proc/$pid/stat 2>/dev/null || echo 0)
+              if [ $(( cpu - cpu_prima )) -ge 100 ]; then cpu_prima=$cpu; cpu_cambiata=$adesso; fi
+              if [ $(( adesso - ultimo )) -ge 900 ] && [ $(( adesso - cpu_cambiata )) -ge 900 ] && [ $(( adesso - inizio )) -ge 900 ]; then
+                echo "CANE DA GUARDIA $(date +%T): nessuna riga PROVA da $(( (adesso - ultimo) / 60 )) min e CPU ferma da $(( (adesso - cpu_cambiata) / 60 )) min: SIGINT al gioco (pid $pid) per il backtrace" | tee -a diag_$p.txt
+                awk '/^=== THREAD/{b=""} {b=b $0 "\n"} END{printf "%s", b}' diag_$p.txt | head -80
+                kill -INT $pid
+                break
+              fi
+            done ) &
+          W=$!
           set +e
-          timeout 160m xvfb-run -a -s "-screen 0 640x360x24" gdb -q -batch -ex run -ex bt -ex "thread apply all bt 15" \
+          timeout 160m xvfb-run -a -s "-screen 0 640x360x24" gdb -q -batch -ex "set pagination off" -ex "handle SIGINT stop print" \
+            -ex run -ex bt -ex "info threads" -ex "thread apply all bt" \
             --args gioco/JillyJubilee.x86_64 --rendering-driver vulkan --resolution 640x360 -- \
             --partenza=$partenza $preset --muori-dopo=20 --resta=60 --fotogrammi=$FOTOGRAMMI --registro-prova="$prova" \
             > godot_$p.log 2>&1
           codice=$?
-          kill $M $T 2>/dev/null; pkill -f 'tail -F' || true
+          kill $M $T $W 2>/dev/null; pkill -f 'tail -F' || true
+          guardia=$(grep -c 'CANE DA GUARDIA' diag_$p.txt 2>/dev/null)
           # l'esito per il verdetto: arrivato, arrivato di nuovo dopo la morte, restato, uscita normale, picco
           arrivato=$(grep -c 'PROVA: ARRIVATO a' "$prova")
           di_nuovo=$(grep -c 'PROVA: ARRIVATO DOPO LA MORTE' "$prova")
@@ -160,9 +194,10 @@ jobs:
           swap_max=$(grep -o 'swap_usato=[0-9]*' mem_$p.txt 2>/dev/null | grep -o '[0-9]*' | sort -n | tail -1)
           echo "$p arrivato=$arrivato di_nuovo=$di_nuovo restato=$restato normale=$normale picco=${picco:-0}" \
             "fotogrammi=${fotogrammi:-0} codice=$codice scaduto=$scaduto oom=$oom rss_max=${rss_max:-0} swap_max=${swap_max:-0}" \
-            "qualita=$qualita albero_nullo=$albero_nullo segnale=${segnale:-nessuno}" | tee esito_$p.txt
-          echo "--- segnali e backtrace:"
-          grep -E 'received signal|^#[0-9]+ ' godot_$p.log | head -40
+            "qualita=$qualita albero_nullo=$albero_nullo guardia=${guardia:-0} segnale=${segnale:-nessuno}" | tee esito_$p.txt
+          grep 'CANE DA GUARDIA' diag_$p.txt 2>/dev/null || true
+          echo "--- segnali e backtrace (tutti i thread; completo in godot_$p.log):"
+          grep -E 'received signal|^Thread [0-9]+ |^\* |^  [0-9]+ +Thread|^#[0-9]+ ' godot_$p.log | head -400
           exit 0
 
       - uses: actions/upload-artifact@v4
@@ -174,6 +209,7 @@ jobs:
             godot_*.log
             prova_*.log
             mem_*.txt
+            diag_*.txt
           retention-days: 14
 
   # La stessa prova col binario di Godot (una build di debug), in parallelo all'export: lì una chiamata su un oggetto
@@ -293,6 +329,9 @@ jobs:
           import os, re, sys
           def causa(e, riga=""):
               # perché una prova non è andata: la macchina (memoria del runner, tempo scaduto) o il gioco (un segnale)
+              if e.get("guardia", 0) > 0:
+                  return ("BLOCCO DEL GIOCO (il cane da guardia: 15 minuti senza righe PROVA e con la CPU ferma; il backtrace di "
+                          "tutti i thread è nel log del job e in godot_*.log, lo stato dei thread in diag_*.txt)")
               m = re.search(r"segnale=(SIG[A-Z]+)", riga)
               sig = m.group(1) if m else ""
               # senza gdb (il job di debug) il segnale c'è solo nel codice d'uscita: 128 + il numero del segnale

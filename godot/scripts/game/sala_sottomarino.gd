@@ -74,6 +74,7 @@ const VELOCITA_GUADO_ACCOVACCIATO := 1.2
 const GALLERIA_ALTA := 1.25
 ## L'agnellino del bambino visto di sfuggita alla bocca della galleria (preload: col thread della zona).
 const BAMBINO_AGNELLO := preload("res://scenes/creature/bambino_agnello.tscn")
+const BAMBINO_CUBO := preload("res://scenes/creature/bambino_cubo.tscn")
 const GALLERIA_LARGA := 1.5
 const GALLERIA_BOCCA := 1.4
 ## Lo smusso dello spigolo fra lo stipite della bocca e il muro della galleria (si gira dentro senza fermarsi).
@@ -248,6 +249,16 @@ func costruisci_a_pezzi(ms_per_fotogramma := 6.0) -> void:
 			_costruendo = false
 			return
 		var nome := passo.get_method()
+		# (i passi dopo i pezzi del tunnel possono usare le mesh di FACCE_NEL_THREAD: aspettano a fotogrammi che i loro
+		# compiti siano finiti, così aspetta_facce non deve mai aspettare dentro un passo)
+		if nome != &"_pezzo" and nome != &"_avvia_involucri" and facce_in_corso():
+			while facce_in_corso():
+				await get_tree().process_frame
+				if not is_inside_tree():
+					_costruendo = false
+					return
+			t0 = Time.get_ticks_usec()
+			fatti = 0
 		# (la prima lampada a gabbia aspetta l'involucro della sua mesh, calcolato nel thread: _avvia_involucri)
 		if not _involucri_lavori.is_empty() and nome in [&"_lampada", &"_fine_luci"]:
 			await _finisci_involucri()
@@ -290,6 +301,8 @@ func costruisci_a_pezzi(ms_per_fotogramma := 6.0) -> void:
 	# lei del tunnel, a pezzi e nelle sue pose (LeiTunnel.prepara): quando riemerge dietro il giocatore non si ferma
 	if is_inside_tree() and lei_tunnel and is_instance_valid(lei_tunnel):
 		await lei_tunnel.prepara(get_viewport())
+	# i bambini del finale e il foglio (uno per modello: gli altri hanno gli stessi materiali), fuori vista
+	await _riscalda_finale()
 	# le forme del tunnel per i tentacoli di lei (FormeTunnel di grafica, circa 1 s di calcolo a pezzi)
 	if is_inside_tree():
 		await FormeTunnel.prepara_a_pezzi(self)
@@ -314,6 +327,7 @@ func punti_dove_si_cammina() -> Array[Vector3]:
 	out.append(_al(p - d * 0.5, r, Vector2(PONTILE_FINO - 0.6, sg)))
 	out.append(_al(p - d * 0.5, r, Vector2(-muro + 0.5, sg)))
 	out.append(_al(p + d * 1.5, r, Vector2(0.0, sg)))
+	out.append(_al(p + d * (CAMERA_TRATTO + 1.0), r, Vector2(0.0, sg)))
 	return out
 
 
@@ -428,6 +442,8 @@ func _passi() -> Array:
 	out.append(_checkpoint)
 	out.append(_lei_crea)
 	out.append(_nebbia_viola)
+	for i in bambini_finale.size():
+		out.append(_bambino_finale.bind(i))
 	return out
 
 
@@ -1006,18 +1022,33 @@ func _fine() -> void:
 					var t := [_al(p, r, poly[tri[k]]), _al(p, r, poly[tri[k + 1]]), _al(p, r, poly[tri[k + 2]])]
 					_tri(st["mosaico"], t, -d)
 					facce.append_array(PackedVector3Array(t))
-	# la camera stagna dietro il muro: pavimento alla soglia, soffitto, due fianchi e il fondo
-	var cl := 3.0
-	var ca := 2.75
-	var cm := 1.4
+	# la camera stagna dietro il muro: il primo tratto com'era (CAMERA_TRATTO m, largo 2,8, col portello, il volantino e
+	# il posto del giocatore), poi la stanza dove aspettano i bambini (build 0.5.0, il finale): più larga
+	# ([member stanza_mezza] per parte) e lunga fino a [member stanza_fondo] dal portello, stesso soffitto. Pavimento
+	# di graniglia alla soglia, muri e soffitto a mosaico; il fondo resta al buio
+	var cl := CAMERA_TRATTO
+	var ca := CAMERA_ALTA
+	var cm := CAMERA_MEZZA
+	var sm := stanza_mezza
 	var c0 := p
 	var c1 := p + d * cl
+	var c2 := p + d * stanza_fondo
+	var muro4 := func(a: Vector3, u0: float, b: Vector3, u1: float, v0: float, v1: float) -> Array:
+		return [_al(a, r, Vector2(u0, v0)), _al(b, r, Vector2(u1, v0)), _al(b, r, Vector2(u1, v1)), _al(a, r, Vector2(u0, v1))]
 	var cam := [
+		# il primo tratto: pavimento, soffitto, i due fianchi
 		[[_al(c0, r, Vector2(-cm, sg)), _al(c1, r, Vector2(-cm, sg)), _al(c1, r, Vector2(cm, sg)), _al(c0, r, Vector2(cm, sg))], "graniglia", Vector3.UP],
 		[[_al(c0, r, Vector2(-cm, sg + ca)), _al(c1, r, Vector2(-cm, sg + ca)), _al(c1, r, Vector2(cm, sg + ca)), _al(c0, r, Vector2(cm, sg + ca))], "mosaico", Vector3.DOWN],
 		[[_al(c0, r, Vector2(-cm, sg)), _al(c1, r, Vector2(-cm, sg)), _al(c1, r, Vector2(-cm, sg + ca)), _al(c0, r, Vector2(-cm, sg + ca))], "mosaico", r],
 		[[_al(c0, r, Vector2(cm, sg)), _al(c1, r, Vector2(cm, sg)), _al(c1, r, Vector2(cm, sg + ca)), _al(c0, r, Vector2(cm, sg + ca))], "mosaico", -r],
-		[[_al(c1, r, Vector2(-cm, sg)), _al(c1, r, Vector2(cm, sg)), _al(c1, r, Vector2(cm, sg + ca)), _al(c1, r, Vector2(-cm, sg + ca))], "mosaico", -d],
+		# la stanza: pavimento, soffitto, i due fianchi, il fondo, e i due pezzi di muro ai lati del primo tratto
+		[[_al(c1, r, Vector2(-sm, sg)), _al(c2, r, Vector2(-sm, sg)), _al(c2, r, Vector2(sm, sg)), _al(c1, r, Vector2(sm, sg))], "graniglia", Vector3.UP],
+		[[_al(c1, r, Vector2(-sm, sg + ca)), _al(c2, r, Vector2(-sm, sg + ca)), _al(c2, r, Vector2(sm, sg + ca)), _al(c1, r, Vector2(sm, sg + ca))], "mosaico", Vector3.DOWN],
+		[muro4.call(c1, -sm, c2, -sm, sg, sg + ca), "mosaico", r],
+		[muro4.call(c1, sm, c2, sm, sg, sg + ca), "mosaico", -r],
+		[muro4.call(c2, -sm, c2, sm, sg, sg + ca), "mosaico", -d],
+		[muro4.call(c1, -sm, c1, -cm, sg, sg + ca), "mosaico", d],
+		[muro4.call(c1, cm, c1, sm, sg, sg + ca), "mosaico", d],
 	]
 	for pz in cam:
 		_quad(st[pz[1]], pz[0], pz[2])
@@ -1130,6 +1161,35 @@ func _fine_luci(nodo: Node3D, p: Vector3, r: Vector3, d: Vector3, sg: float) -> 
 	lc.omni_range = 4.0
 	nodo.add_child(lc)
 	lc.global_position = _al(p + d * 1.6, r, Vector2(0.0, sg + 2.2))
+	# la lampada della stanza dei bambini (build 0.5.0): sul muro che chiude la stanza accanto al primo tratto, dalla
+	# parte del bambino col cubo, a 2,1 m; guarda nella stanza
+	var ls := (load("res://assets/enigma_acquari/lampada_gabbia.glb") as PackedScene).instantiate() as Node3D
+	ls.name = "LampadaStanza"
+	nodo.add_child(ls)
+	ls.global_position = _al(p + d * CAMERA_TRATTO, r, Vector2(-(CAMERA_MEZZA + 0.4), sg + 2.35)) + d * 0.05
+	ls.look_at(ls.global_position + d * 2.0, Vector3.UP)
+	ls.rotate_object_local(Vector3.UP, PI)
+	_a_filo_del_muro(ls, d)
+	var gs := ls.find_child("globo", true, false) as MeshInstance3D
+	if gs:
+		gs.material_override = _mat_globo()
+	# (la sua luce è un cono debole verso i due davanti, il bambino col cubo più di tutti, anche quando viene avanti a
+	# porgere il foglio; il fondo della stanza resta al buio)
+	var os := SpotLight3D.new()
+	os.name = "LuceStanza"
+	os.light_color = Color(1.0, 0.8, 0.58)
+	os.light_energy = stanza_luce
+	os.spot_range = stanza_luce_raggio
+	os.spot_angle = stanza_luce_cono
+	os.spot_angle_attenuation = 0.6
+	os.spot_attenuation = 0.6
+	os.shadow_enabled = true
+	nodo.add_child(os)
+	var mira := _al(p + d * stanza_luce_mira.y, r, Vector2(stanza_luce_mira.x, sg + 0.75))
+	# (davanti al globo della lampada, che non fa ombra alla sua luce: dentro il globo il cono restava al buio)
+	for g in ls.find_children("*", "GeometryInstance3D", true, false):
+		(g as GeometryInstance3D).cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	os.look_at_from_position(ls.global_position + d * 0.4 - Vector3.UP * 0.05, mira, Vector3.UP)
 
 
 ## Un palo (o un tubo) di ferro da [param a] a [param b].
@@ -1452,6 +1512,13 @@ var _usa_battente: Interactable
 ## Dove va il giocatore quando chiude il portello: sull'asse della camera stagna, a questa distanza dalla porta (fuori
 ## da dove passa il battente, che chiudendosi spazza fino a 1,6 m dalla cerniera; collaudo P1).
 const CAMERA_DOVE_GUARDA := 2.2
+## Il primo tratto della camera stagna (dal portello): lungo, alto e largo (per parte) come prima della 0.5.0.
+const CAMERA_TRATTO := 3.0
+const CAMERA_ALTA := 2.75
+const CAMERA_MEZZA := 1.4
+## La stanza dei bambini dopo il primo tratto (build 0.5.0): fin dove arriva dal portello, e quanto è larga per parte.
+@export var stanza_fondo := 9.5
+@export var stanza_mezza := 3.2
 var _guarda_oblo := false
 var finito := false
 signal fine_demo
@@ -1480,6 +1547,10 @@ func chiudi_portello() -> void:
 	if finito:
 		return
 	finito = true
+	# (il tempo della partita si ferma col portello chiuso: la scena del finale non conta nel riepilogo di ambienti-1;
+	# GameState.tempo_fermo è sul loro branch, lavoro/storia-disegni)
+	if &"tempo_fermo" in GameState:
+		GameState.set(&"tempo_fermo", true)
 	for u in [_usa_portello, _usa_battente]:
 		if u:
 			u.enabled = false
@@ -1518,7 +1589,10 @@ func _in_camera(q: Vector3) -> bool:
 	var L := lunghezza()
 	var v := q - punto(L)
 	var dentro := v.dot(direzione(L))
-	return dentro > -0.2 and dentro < 3.2 and absf(v.dot(destra(L))) < 1.6
+	var u := absf(v.dot(destra(L)))
+	if dentro > -0.2 and dentro < CAMERA_TRATTO + 0.2 and u < CAMERA_MEZZA + 0.2:
+		return true
+	return dentro >= CAMERA_TRATTO and dentro < stanza_fondo + 0.2 and u < stanza_mezza + 0.2
 
 
 ## Il centro dell'oblò a portello chiuso, dalla parte della camera (dove guarda il giocatore).
@@ -1536,7 +1610,8 @@ func _process_oblo() -> void:
 		pl.look_at_point(_oblo_chiuso())
 
 
-## Lei sbatte contro il portello: arriva dal fondo della vasca dell'approdo e ci schiaccia la faccia sull'oblò.
+## Lei sbatte contro il portello: arriva dal fondo della vasca dell'approdo e ci schiaccia la faccia sull'oblò. Poi il
+## resto del finale ([method _dopo_lo_schianto]).
 func _finale() -> void:
 	if lei_tunnel:
 		lei_stato = Lei.PRESA     # (ferma: la muove lo schianto)
@@ -1552,14 +1627,335 @@ func _finale() -> void:
 				lei_s = s
 				_metti_lei(get_process_delta_time()), lei_s, arrivo, (arrivo - lei_s) / velocita_rincorsa)
 			await tw.finished
+		_fase("schianto")
 		lei_tunnel.schianto(oblo, -direzione(lunghezza()))
 		lei_tunnel.schianto_contro.connect(func(): Audio.suona(&"cancello_fine", oblo, 2.0, 0.6), CONNECT_ONE_SHOT)
-		get_tree().create_timer(2.6, false).timeout.connect(_nero)
+		get_tree().create_timer(2.6, false).timeout.connect(_dopo_lo_schianto)
 	else:
+		_dopo_lo_schianto()
+
+
+@export_group("Finale")
+## Il finale dopo lo schianto (build 0.5.0, «La storia»; GDD del 15 novembre, finale A). Spento: nero subito dopo lo
+## schianto, come nella 0.4.0.
+@export var finale_bambini := true
+## Lei si stacca dal vetro in tanti secondi, mentre il canto dietro il portello si spegne (circa 1 s, mai un taglio).
+@export var finale_stacca := 1.0
+## Poi il silenzio vero, prima che la camera si giri (s).
+@export var finale_silenzio := 1.5
+## La camera si gira da sola di 180 gradi in tanti secondi (i comandi restano spenti).
+@export var finale_girata := 1.8
+## I bambini restano fermi a guardarti tanti secondi, prima che quello col cubo venga avanti.
+@export var finale_fermi := 2.5
+## Quanto resta fermo col foglio basso, dopo i bambini fermi, prima di porgerlo (s; prima c'erano due passi).
+@export var attesa_porge := 1.0
+## Finito il gesto (la clip "porge"), resta col foglio porto e la testa alzata verso di te tanti secondi prima che la
+## camera scenda sul foglio.
+@export var finale_guarda := 0.8
+## La camera si abbassa sul foglio in tanti secondi, e il foglio resta davanti per [member finale_foglio] s.
+@export var finale_abbassa := 1.6
+@export var finale_foglio := 5.0
+## Il campo visivo della camera sul foglio (gradi), e quanta altezza dello schermo prende il foglio.
+@export var foglio_fov := 55.0
+@export var foglio_schermo := 0.62
+## Quanto brillano di rosa gli agnellini del finale (0: niente, coi loro colori veri: dalla 0.4.0 la luce rosa vuol
+## dire «lei è qui», e qui lei se n'è andata).
+@export var agnelli_bagliore := 0.0
+## La lampada a gabbia nella stanza dei bambini, sul muro accanto al primo tratto, vicino all'angolo (dalla parte del
+## bambino col cubo, a circa 2,6 m da lui):
+## quanto fa luce (energia) e fin dove arriva (m). Debole: i due davanti si riconoscono, le sagome dietro no.
+@export var stanza_luce := 6.0
+@export var stanza_luce_raggio := 4.0
+## Il cono della luce (gradi, mezza apertura) e dove punta: [di lato, dal portello] (m), a 75 cm da terra.
+@export var stanza_luce_cono := 20.0
+@export var stanza_luce_mira := Vector2(-0.35, 4.5)
+## I sei bambini del finale, nella stanza dopo il primo tratto della camera stagna: [scena (0 col cubo, 1
+## l'agnellino), di lato (m, verso destra guardando dal portello), dal portello (m), altezza (1 = la loro),
+## inclina la testa ogni (s, 0 mai), sagoma (vero: dietro, al buio)]. Il primo è quello che porge il foglio.
+## Davanti, a circa 3 m dal giocatore (che sta a CAMERA_DOVE_GUARDA m dal portello), il bambino col cubo e l'agnellino;
+## dietro quattro sagome, mezze coperte dai due davanti e ai lati del semicerchio.
+@export var bambini_finale: Array = [
+	[0, -0.35, 4.51, 1.0, 0.0, false],
+	[1, 1.2, 5.2, 1.0, 1.4, false],
+	[1, -0.2, 6.75, 1.12, 0.0, true],
+	[0, 0.85, 6.45, 0.92, 1.9, true],
+	[1, -2.2, 7.0, 0.9, 0.0, true],
+	[0, 1.55, 6.25, 1.06, 0.0, true],
+]
+## Il disegno che porge il bambino col cubo (DZ, di ambienti-1, assets/storia_disegni).
+const DISEGNO_FINALE := "res://assets/storia_disegni/disegno_dz.jpg"
+## Le misure del foglio (A4, m).
+const FOGLIO := Vector2(0.21, 0.297)
+## Il foglio in mano al bambino col cubo, nelle sue coordinate (+Z verso chi guarda), finché mascotte non fa il
+## movimento «porge» (Bambino.porgi: se c'è, lo chiama e attacca il foglio dove dice lui).
+const FOGLIO_IN_MANO := Vector3(0.0, 0.78, 0.3)
+## A che punto del finale si è (per i test e per l'audio): "", "schianto", "stacca", "silenzio", "girata", "fermi",
+## "porge", "foglio", "nero".
+var fase_finale := ""
+signal fase_finale_cambiata(fase: String)
+var _bambini_finale: Array[Bambino] = []
+var _foglio: Node3D
+var _cam_finale: Camera3D
+
+
+## Uno dei bambini del finale ([member bambini_finale]), nascosto e fermo finché la camera non si gira.
+func _bambino_finale(i: int) -> void:
+	var c: Array = bambini_finale[i]
+	var L := lunghezza()
+	var b := (BAMBINO_CUBO if int(c[0]) == 0 else BAMBINO_AGNELLO).instantiate() as Bambino
+	b.name = "BambinoFinale%d" % i
+	b.modalita = Bambino.Modalita.OSSERVA
+	b.distanza_fuga = 0.0                 # (non scappano: ti aspettano)
+	b.gira_il_corpo = false
+	b.inclina_ogni = float(c[4])
+	b.fermo_vivo = true
+	var dove := _al(punto(L) + direzione(L) * float(c[2]), destra(L), Vector2(float(c[1]), piano + SOGLIA))
+	var occhi := _al(punto(L) + direzione(L) * CAMERA_DOVE_GUARDA, destra(L), Vector2(0.0, piano + SOGLIA))
+	var verso := occhi - dove
+	verso.y = 0.0
+	b.transform = Transform3D(Basis.looking_at(verso.normalized(), Vector3.UP, true).scaled(Vector3.ONE * float(c[3])), dove)
+	b.visible = false
+	b.process_mode = Node.PROCESS_MODE_DISABLED
+	b.set_meta(&"sagoma", bool(c[5]))
+	# (niente rosa: l'agnellino che brilla al buio qui è spento, coi suoi colori veri sotto la luce della stanza)
+	for f in b.get_children():
+		if f is AgnelloFluorescente:
+			(f as AgnelloFluorescente).energia *= agnelli_bagliore
+			(f as AgnelloFluorescente).luce = 0.0
+	add_child(b)
+	_bambini_finale.append(b)
+
+
+## I bambini del finale e il foglio disegnati fuori vista mentre il tunnel si prepara (RiscaldamentoShader): quando la
+## camera si gira non si compila niente.
+func _riscalda_finale() -> void:
+	if _bambini_finale.is_empty() or not is_inside_tree() or DisplayServer.get_name() == "headless":
+		return
+	if _foglio == null:
+		_foglio = _crea_foglio()
+		_bambini_finale[0].add_child(_foglio)
+		_metti_foglio(_bambini_finale[0])
+	_foglio.visible = true
+	var fatti := {}
+	for b in _bambini_finale:
+		if not is_inside_tree():
+			return
+		if fatti.has(b.scene_file_path):
+			continue
+		fatti[b.scene_file_path] = true
+		await RiscaldamentoShader.disegna_a_pezzi(b, get_viewport(), 2)
+	if is_instance_valid(_foglio):
+		_foglio.visible = false
+
+
+## Il foglio in mano al bambino [param b] che lo porge (finché mascotte non fa «porge»: [constant FOGLIO_IN_MANO]).
+func _metti_foglio(b: Bambino) -> void:
+	_foglio.position = FOGLIO_IN_MANO / b.scale.x
+	_foglio.scale = Vector3.ONE / b.scale.x
+	# (girato verso gli occhi del giocatore, un po' inclinato all'indietro come lo tiene un bambino)
+	_foglio.rotation = Vector3(deg_to_rad(-12.0), 0.0, 0.0)
+
+
+## Per il controllo di posizionamento e il collaudo: i bambini del finale come dopo la girata (fermi al loro posto) o,
+## con [param porge], col bambino col cubo venuto avanti di due passi a porgere il foglio. Ritorna quando è fatto.
+func mostra_finale_per_controllo(porge: bool) -> void:
+	for b in _bambini_finale:
+		b.visible = true
+		b.process_mode = Node.PROCESS_MODE_INHERIT
+	if _bambini_finale.is_empty():
+		return
+	var b := _bambini_finale[0]
+	# (col foglio in mano da subito, basso; con [param porge] il gesto fino alla posa che tiene)
+	_tiene_il_foglio(b)
+	if not porge or not b.has_method(&"porgi"):
+		return
+	b.call(&"porgi")
+	# (fino alla fine del gesto, che poi tiene)
+	for i in 90:
+		await get_tree().physics_frame
+
+
+func _fase(f: String) -> void:
+	fase_finale = f
+	fase_finale_cambiata.emit(f)
+
+
+## Il finale dopo lo schianto (GDD, 15 novembre): lei si stacca e il canto si spegne, il silenzio, la camera si gira e
+## nella camera stagna ci sono i bambini, fermi in semicerchio; quello col cubo viene avanti e ti porge un foglio, la
+## camera si abbassa sul foglio (il disegno DZ); nero e [signal fine_demo]. I bambini mai insieme a lei: compaiono
+## quando lei è già sparita e il canto è spento.
+func _dopo_lo_schianto() -> void:
+	var pl := GameState.player
+	if not finale_bambini or _bambini_finale.is_empty() or pl == null or not is_instance_valid(pl) \
+			or not _in_camera(pl.global_position):
 		_nero()
+		return
+	_fase("stacca")
+	if lei_tunnel and lei_tunnel.stato != LeiTunnel.Stato.VIA:
+		await lei_tunnel.stacca(finale_stacca)
+	if not is_inside_tree():
+		return
+	lei_stato = Lei.VIA
+	_guarda_oblo = false
+	_fase("silenzio")
+	# (il bambino col cubo prende in mano il foglio già adesso, nascosto: quando compare lo scheletro e il foglio sono già
+	# nella posa "tiene_foglio", senza un fotogramma di ritardo dell'attacco del foglio alle mani)
+	if not _bambini_finale.is_empty():
+		_bambini_finale[0].process_mode = Node.PROCESS_MODE_INHERIT
+		_tiene_il_foglio(_bambini_finale[0])
+	await get_tree().create_timer(finale_silenzio, false).timeout
+	if not is_inside_tree() or not is_instance_valid(pl):
+		return
+	# la girata: 180 gradi attorno a sé, lo sguardo dall'oblò ai visi dei due davanti
+	_fase("girata")
+	for b in _bambini_finale:
+		b.visible = true
+		b.process_mode = Node.PROCESS_MODE_INHERIT
+	# il bambino col cubo ha già il foglio in mano, basso con due mani, dal primo fotogramma in cui si vede (decisione del
+	# coordinatore del 15 novembre: niente passi a mani vuote, niente foglio che compare dal nulla): Bambino.porge senza
+	# percorso, la clip "tiene_foglio" di mascotte
+	_tiene_il_foglio(_bambini_finale[0])
+	var vm := pl.get_node_or_null(^"Head/Camera3D/ViewModel") as Node3D
+	var vm_da := vm.position if vm else Vector3.ZERO
+	var yaw0 := pl.yaw
+	var pitch0 := pl.pitch
+	var davanti := _bambini_finale[0].global_position.lerp(_bambini_finale[1].global_position, 0.5)
+	var dv := davanti + Vector3.UP * 0.95 - pl.get_eye_position()
+	var yaw1 := yaw0 + PI
+	var pitch1 := atan2(dv.y, Vector2(dv.x, dv.z).length())
+	var tw := create_tween()
+	tw.tween_method(func(k: float):
+		if is_instance_valid(pl):
+			pl.set_look(yaw0 + (yaw1 - yaw0) * k, lerpf(pitch0, pitch1, k))
+			pl.velocity = Vector3.ZERO
+		# (la lancia scende fuori dalla vista mentre si gira: davanti ai bambini e al foglio non c'è)
+		if vm:
+			vm.position = vm_da + Vector3.DOWN * 0.5 * k, 0.0, 1.0, finale_girata).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	await tw.finished
+	if vm:
+		vm.visible = false
+	_fase("fermi")
+	await get_tree().create_timer(finale_fermi, false).timeout
+	if not is_inside_tree() or not is_instance_valid(pl):
+		return
+	# il bambino col cubo, dopo un'attesa ancora col foglio basso, te lo porge
+	_fase("porge")
+	var porge := _bambini_finale[0]
+	# (un po' di attesa ancora fermo col foglio basso, poi il gesto: porge lo porta davanti e lo gira verso il giocatore)
+	await get_tree().create_timer(attesa_porge, false).timeout
+	if not is_inside_tree():
+		return
+	# il gesto: Bambino.porgi alza il foglio e lo porge (porge, poi porge_tiene)
+	if porge.has_method(&"porgi"):
+		porge.call(&"porgi")
+	_foglio.visible = true
+	# (prima finisce il gesto, poi lui ti guarda, poi la camera scende: si aspetta che sia in "porge_tiene", al più 4 s)
+	var t_gesto := 0.0
+	while t_gesto < 4.0 and not gesto_finito(porge):
+		await get_tree().process_frame
+		if not is_inside_tree():
+			return
+		t_gesto += get_process_delta_time()
+	await get_tree().create_timer(finale_guarda, false).timeout
+	if not is_inside_tree() or not is_instance_valid(pl):
+		return
+	# la camera si abbassa sul foglio: una camera del finale, partita da dove guarda il giocatore, scende davanti al
+	# foglio finché lo riempie per [member foglio_schermo] dell'altezza dello schermo (il corpo del giocatore resta lì)
+	_fase("foglio")
+	var cam_g := get_viewport().get_camera_3d()
+	_cam_finale = Camera3D.new()
+	_cam_finale.name = "CameraFinale"
+	add_child(_cam_finale)
+	if cam_g:
+		_cam_finale.global_transform = cam_g.global_transform
+		_cam_finale.fov = cam_g.fov
+		_cam_finale.environment = cam_g.environment
+		_cam_finale.attributes = cam_g.attributes
+		_cam_finale.near = cam_g.near
+		_cam_finale.cull_mask = cam_g.cull_mask
+	_cam_finale.make_current()
+	# (mentre la camera scende sul disegno anche lui riabbassa la testa a guardarlo con te: Bambino.guarda_il_foglio,
+	# scelta D del coordinatore del 17 dicembre)
+	if not _bambini_finale.is_empty() and _bambini_finale[0].has_method(&"guarda_il_foglio"):
+		_bambini_finale[0].call(&"guarda_il_foglio")
+	var da_xf := _cam_finale.global_transform
+	var fov0 := _cam_finale.fov
+	var tf := create_tween()
+	tf.tween_method(func(k: float):
+		if not is_instance_valid(_foglio) or not is_instance_valid(_cam_finale):
+			return
+		var a := _sul_foglio()
+		var pos := da_xf.origin.lerp(a.origin, k)
+		_cam_finale.global_transform = Transform3D(da_xf.basis.slerp(a.basis, k), pos)
+		_cam_finale.fov = lerpf(fov0, foglio_fov, k), 0.0, 1.0, finale_abbassa).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	await tf.finished
+	# (poi resta sul foglio, anche se la mano lo muove)
+	var fermo := create_tween()
+	fermo.tween_method(func(_k: float):
+		if is_instance_valid(_foglio) and is_instance_valid(_cam_finale):
+			_cam_finale.global_transform = _sul_foglio(), 0.0, 1.0, finale_foglio)
+	await fermo.finished
+	_nero()
+
+
+## Il bambino col cubo tiene il foglio basso con due mani (Bambino.porge senza percorso: clip "tiene_foglio", ferma e
+## viva) e il foglio è nelle sue mani; finché non si chiama porgi() resta così.
+## Il bambino [param b] ha finito di porgere il foglio: è nella clip "porge_tiene" (o non ha le clip del foglio).
+static func gesto_finito(b: Node) -> bool:
+	if not b.has_method(&"porgi"):
+		return true
+	var ap := b.find_child("AnimationPlayer", true, false) as AnimationPlayer
+	return ap == null or ap.current_animation == &"porge_tiene"
+
+
+func _tiene_il_foglio(b: Bambino) -> void:
+	if b.has_method(&"porge") and b.modalita != Bambino.Modalita.PORGE:
+		b.call(&"porge", [] as Array[Node3D])
+	_foglio_in_mano(b)
+
+
+## Il foglio del finale nelle mani del bambino [param b] (Bambino.punto_foglio di mascotte: segue le mani in tutte le
+## clip), visibile; senza il punto (il bambino di prima), davanti a lui ([constant FOGLIO_IN_MANO]).
+func _foglio_in_mano(b: Bambino) -> void:
+	if _foglio == null:
+		_foglio = _crea_foglio()
+		b.add_child(_foglio)
+	var mano: Node3D = b.call(&"punto_foglio") as Node3D if b.has_method(&"punto_foglio") else null
+	if mano:
+		if _foglio.get_parent() != mano:
+			_foglio.reparent(mano, false)
+		_foglio.transform = Transform3D.IDENTITY
+	else:
+		_metti_foglio(b)
+	_foglio.visible = true
+
+
+## Dove sta la camera del finale sul foglio: davanti al disegno, alla distanza a cui il foglio riempie
+## [member foglio_schermo] dell'altezza dello schermo col campo visivo [member foglio_fov], e lo guarda.
+func _sul_foglio() -> Transform3D:
+	var c := _foglio.global_position
+	var n := _foglio.global_basis.z.normalized()
+	var alto := FOGLIO.y * _foglio.global_basis.y.length()
+	var dist := alto / foglio_schermo / (2.0 * tan(deg_to_rad(foglio_fov) * 0.5))
+	var pos := c + n * dist
+	return Transform3D(Basis.looking_at(c - pos, _foglio.global_basis.y.normalized()), pos)
+
+
+## Il foglio del finale: il disegno DZ di ambienti-1 col loro componente (DisegnoBambino, A4: origine al centro del
+## foglio, faccia verso +Z, lato lungo in su).
+func _crea_foglio() -> Node3D:
+	var f := DisegnoBambino.new()
+	f.name = "FoglioFinale"
+	f.formato = DisegnoBambino.Formato.A4
+	# (tenuto in mano: niente nastri sugli angoli)
+	f.nastri = false
+	if ResourceLoader.exists(DISEGNO_FINALE):
+		f.disegno = load(DISEGNO_FINALE)
+	return f
 
 
 func _nero() -> void:
+	_fase("nero")
 	var cl := CanvasLayer.new()
 	cl.layer = 80
 	var fade := ColorRect.new()
@@ -1570,7 +1966,14 @@ func _nero() -> void:
 	add_child(cl)
 	var tw := create_tween()
 	tw.tween_property(fade, "color:a", 1.0, 1.2)
-	tw.tween_callback(func(): fine_demo.emit())
+	tw.tween_callback(func():
+		# (la camera del finale lascia il posto a quella del giocatore, sotto il nero)
+		if is_instance_valid(_cam_finale):
+			var pl := GameState.player
+			if pl and is_instance_valid(pl) and pl.camera:
+				pl.camera.make_current()
+			_cam_finale.queue_free()
+		fine_demo.emit())
 
 
 ## Le luci del tunnel: lampade a gabbia sui muri ogni 9 m, alternate, e oblò illuminati.
@@ -1835,6 +2238,8 @@ static func risorse() -> Array:
 	out.append_array(SalaInseguimento.RISORSE_LEI)
 	# (i materiali campione: CampioniTunnel.carica li prendeva sul thread principale mentre si gioca, sonda dei load)
 	out.append(CampioniTunnel.FILE)
+	# (il disegno del finale, DZ: caricato nel thread con il resto)
+	out.append(DISEGNO_FINALE)
 	return out.filter(func(p): return ResourceLoader.exists(p))
 
 
@@ -3259,18 +3664,26 @@ func _lampada(nodo: Node3D, s: float, lato: float, y: float, energia: float) -> 
 ## pezzi: tutto subito le lampade lo calcolano da sole, con lo stesso risultato.
 const LAMPADA_GABBIA := "res://assets/enigma_acquari/lampada_gabbia.glb"
 var _involucri_lavori: Array[_LavoroInvolucro] = []
+## Solo per i test (test_tunnel_compiti_blocco.gd): ogni compito nel thread aspetta tanti ms prima di cominciare, come
+## col pool occupato al primo avvio, così il thread principale arriva prima ad aspettarlo (l'ordine che bloccava).
+static var ritardo_compiti_test := 0
+## Solo per i test: i compiti del tunnel a bassa priorità come prima del 17 dicembre (per provare il blocco "prima").
+static var compiti_bassa_priorita_test := false
 
 
 class _LavoroInvolucro:
 	var mesh: Mesh
 	var punti := PackedVector3Array()
 	var compito := -1
+	var ritardo := 0
 
 	func _init(m: Mesh) -> void:
 		mesh = m
+		ritardo = SalaSottomarino.ritardo_compiti_test
 
 	## Nel thread: solo chiamate (nessun operatore senza tipo: crash_operatori_thread).
 	func esegui() -> void:
+		OS.delay_msec(ritardo)
 		var forma: ConvexPolygonShape3D = mesh.create_convex_shape(true, false)
 		if is_instance_valid(forma):
 			punti = forma.points
@@ -3286,17 +3699,37 @@ const FACCE_NEL_THREAD := ["res://assets/fiume_lento/tartaruga.glb", "res://asse
 		"res://assets/fiume_lento/ancora.glb", "res://assets/fiume_lento/salvagente.glb"]
 ## Mesh -> _LavoroFacce, il compito nel thread della sua prima get_faces() (il lavoro tenuto qui: il Callable non lo tiene).
 var _facce_lavori := {}
+## La fila di _avvia_involucri: tiene i lavori finché il suo compito non è chiuso (il Callable non la tiene).
+var _fila: _Fila
+
+
+## Tutti i lavori nel thread del tunnel (facce degli arredi e involucri della lampada) in UN compito solo, uno dopo
+## l'altro: ognuno chiede gli array della mesh al RenderingServer, cioè aspetta il thread principale, e così in ogni
+## momento al più un thread del pool è tenuto da un lavoro del tunnel. Con sei compiti insieme, a 2 thread, li tenevano
+## tutti mentre il renderer, sul principale e dentro il suo mutex, aspettava una compilazione di pipeline: fermo per
+## sempre (candidata 0.5.0 del 17 dicembre, test_tunnel_posto_pipeline.gd col pool a 2 thread).
+class _Fila:
+	var lavori: Array[RefCounted] = []
+	var passi: Array[Callable] = []
+
+	## Nel thread: solo chiamate (nessun operatore senza tipo: crash_operatori_thread).
+	func esegui() -> void:
+		for c: Callable in passi:
+			c.call()
 
 
 class _LavoroFacce:
 	var mesh: Mesh
 	var compito := -1
+	var ritardo := 0
 
 	func _init(m: Mesh) -> void:
 		mesh = m
+		ritardo = SalaSottomarino.ritardo_compiti_test
 
 	## Nel thread: solo la chiamata.
 	func esegui() -> void:
+		OS.delay_msec(ritardo)
 		mesh.get_faces()
 
 
@@ -3307,13 +3740,70 @@ func aspetta_facce(n: Node) -> void:
 	for mi in n.find_children("*", "MeshInstance3D", true, false):
 		var m := (mi as MeshInstance3D).mesh
 		if _facce_lavori.has(m):
-			WorkerThreadPool.wait_for_task_completion((_facce_lavori[m] as _LavoroFacce).compito)
+			_aspetta_compito((_facce_lavori[m] as _LavoroFacce).compito)
 			_facce_lavori.erase(m)
+
+
+## Vero se qualche compito delle facce non è ancora finito: la costruzione a pezzi lo aspetta a fotogrammi prima dei
+## passi che possono usare quelle mesh, così aspetta_facce li trova già finiti.
+func facce_in_corso() -> bool:
+	for m in _facce_lavori:
+		if not compito_finito((_facce_lavori[m] as _LavoroFacce).compito):
+			return true
+	return false
+
+
+## I compiti nel thread del tunnel aggiunti e non ancora chiusi con wait_for_task_completion (per i test).
+static var _aperti := {}
+## Quante volte il thread principale ha dovuto aspettare un compito non finito in _aspetta_compito (per i test).
+static var attese_non_finiti := 0
+## I compiti già chiusi da _aspetta_compito: i lavori della stessa fila hanno lo stesso compito, aspettato una volta sola
+## (un secondo wait_for_task_completion, o is_task_completed, su un compito chiuso scrive «Invalid Task ID»).
+static var _chiusi := {}
+
+
+## Vero se il compito [param id] è finito (o già chiuso).
+static func compito_finito(id: int) -> bool:
+	return _chiusi.has(id) or WorkerThreadPool.is_task_completed(id)
+
+
+static func compiti_in_corso() -> int:
+	return _aperti.size()
+
+
+## I compiti del tunnel sono ad alta priorità: chiedono gli array delle mesh al RenderingServer, cioè hanno bisogno del
+## thread principale, e non devono mai tenere un posto a bassa priorità del pool (thread × low_priority_thread_ratio,
+## con 4 thread uno solo), dove farebbero aspettare in fila i caricamenti in thread di ResourceLoader e gli altri
+## compiti a bassa priorità che il principale aspetta (regola in docs/tecnico/thread/LEGGIMI.md; diagnosi del
+## coordinatore del 17 dicembre sulla candidata 0.5.0, test_tunnel_posto_bassa.gd).
+static func _nuovo_compito(c: Callable, nome: String) -> int:
+	var id := WorkerThreadPool.add_task(c, not compiti_bassa_priorita_test, nome)
+	_aperti[id] = true
+	return id
+
+
+## Chiude il compito [param id] senza mai restare fermi senza condizioni: i compiti chiedono gli array delle mesh al
+## RenderingServer, che risponde solo quando il thread principale gira, e un wait_for_task_completion su un compito non
+## finito si bloccava per sempre (Prova su Vulkan del 17 dicembre: primo_avvio fermo nella costruzione del tunnel, col
+## pool occupato). Finché il compito non è finito il thread principale serve la coda del RenderingServer
+## (force_sync) e riguarda; finito, wait_for_task_completion torna subito.
+static func _aspetta_compito(id: int) -> void:
+	if _chiusi.has(id):
+		return
+	if not WorkerThreadPool.is_task_completed(id):
+		attese_non_finiti += 1
+		while not WorkerThreadPool.is_task_completed(id):
+			RenderingServer.force_sync()
+			OS.delay_usec(100)
+	WorkerThreadPool.wait_for_task_completion(id)
+	_aperti.erase(id)
+	_chiusi[id] = true
 
 
 func _avvia_involucri() -> void:
 	if not _costruendo or senza_scorciatoie or not _involucri_lavori.is_empty():
 		return
+	var fila := _Fila.new()
 	if _facce_lavori.is_empty():
 		for percorso: String in FACCE_NEL_THREAD:
 			var modello := (load(percorso) as PackedScene).instantiate()
@@ -3321,7 +3811,8 @@ func _avvia_involucri() -> void:
 				var m := (mi as MeshInstance3D).mesh
 				if m != null and not _facce_lavori.has(m):
 					var lavoro := _LavoroFacce.new(m)
-					lavoro.compito = WorkerThreadPool.add_task(lavoro.esegui, false, "facce di un arredo")
+					fila.lavori.append(lavoro)
+					fila.passi.append(lavoro.esegui)
 					_facce_lavori[m] = lavoro
 			modello.free()
 	var l := (load(LAMPADA_GABBIA) as PackedScene).instantiate()
@@ -3330,9 +3821,17 @@ func _avvia_involucri() -> void:
 		if m == null or SottomarinoArrediA2._involucri.has(m):
 			continue
 		var lavoro := _LavoroInvolucro.new(m)
-		lavoro.compito = WorkerThreadPool.add_task(lavoro.esegui, false, "involucro lampada")
+		fila.lavori.append(lavoro)
+		fila.passi.append(lavoro.esegui)
 		_involucri_lavori.append(lavoro)
 	l.free()
+	if fila.passi.is_empty():
+		return
+	# (un compito solo per tutti, in fila: _Fila; ogni lavoro lo segna come suo, e si aspetta una volta sola)
+	_fila = fila
+	var id := _nuovo_compito(fila.esegui, "facce e involucri del tunnel")
+	for lavoro in fila.lavori:
+		lavoro.set(&"compito", id)
 
 
 func _finisci_involucri() -> void:
@@ -3342,13 +3841,13 @@ func _finisci_involucri() -> void:
 	# li riaspettava tutti e un'uscita durante l'attesa scriveva «Invalid Task ID», ricontrollo di enigmi del 9 novembre)
 	while not _involucri_lavori.is_empty():
 		var lavoro: _LavoroInvolucro = _involucri_lavori[0]
-		while not WorkerThreadPool.is_task_completed(lavoro.compito):
+		while not compito_finito(lavoro.compito):
 			await get_tree().process_frame
 			fotogrammi += 1
 			# (il tunnel è uscito a metà: i compiti rimasti li aspetta _exit_tree)
 			if not is_inside_tree():
 				return
-		WorkerThreadPool.wait_for_task_completion(lavoro.compito)
+		_aspetta_compito(lavoro.compito)
 		_involucri_lavori.pop_front()
 		if not SottomarinoArrediA2._involucri.has(lavoro.mesh):
 			SottomarinoArrediA2._involucri[lavoro.mesh] = lavoro.punti
@@ -3386,13 +3885,15 @@ var _zaino: WaterPack
 
 func _exit_tree() -> void:
 	_serbatoio_di_fuori()
-	# (i compiti nel thread si aspettano sempre, anche se il tunnel esce a metà della costruzione)
+	# (i compiti nel thread si chiudono sempre, anche se il tunnel esce a metà della costruzione: senza fermarsi,
+	# servendo il RenderingServer finché non finiscono, _aspetta_compito)
 	for lavoro in _involucri_lavori:
-		WorkerThreadPool.wait_for_task_completion(lavoro.compito)
+		_aspetta_compito(lavoro.compito)
 	_involucri_lavori.clear()
 	for m in _facce_lavori:
-		WorkerThreadPool.wait_for_task_completion((_facce_lavori[m] as _LavoroFacce).compito)
+		_aspetta_compito((_facce_lavori[m] as _LavoroFacce).compito)
 	_facce_lavori.clear()
+	_fila = null
 
 
 ## Mette [param n] col retro a contatto col muro dietro (con Posa): [param fuori] è la direzione fuori dal muro.

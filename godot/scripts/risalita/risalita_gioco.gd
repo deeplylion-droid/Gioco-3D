@@ -90,6 +90,8 @@ const ALZATA := 0.18
 const PEDATA := 0.28
 ## Il bambino col cubo dei bambini visti di sfuggita, nel corridoio del fiume (preload: si carica col thread della zona).
 const BAMBINO_CUBO := preload("res://scenes/creature/bambino_cubo.tscn")
+## Il foglio DF del bambino con la scatola (build 0.5.0, «La storia»): l'omino sulla ciambella che spruzza lo squalo.
+const DISEGNO_DF := preload("res://assets/storia_disegni/disegno_df.jpg")
 ## L'arredo del corridoio del fiume (tools/blender/corridoio_fiume.py), nelle coordinate della sala.
 const ARREDO_CORRIDOIO := preload("res://assets/ambienti_tecnici/corridoio_fiume/corridoio_fiume.gltf")
 
@@ -122,9 +124,14 @@ var _mat_nastro: StandardMaterial3D
 var _mat_fascia: StandardMaterial3D
 var _mat_pav: Material
 var _zone: Array[AABB] = []
+## Il fondo nero dietro il vano della porta del capannone, finché le stanze non sono pronte ([method _fondo_vano]).
+var fondo_vano: MeshInstance3D
 
 
 func _ready() -> void:
+	# (le stanze di questa Risalita non ci sono ancora: lo stato di AttesaZone è statico e dopo una ripartenza diceva
+	# ancora «pronta» per le stanze della sala di prima, come la sala fa per la torre e il tunnel)
+	AttesaZone.non_pronta(&"risalita")
 	# gli stessi materiali dei muri del raccordo (tools/blender/ambienti2_raccordo.py): zoccolo e soffitto di
 	# cemento, sopra lamiere rivettate; in proiezione dal mondo, così i pezzi si continuano
 	_mat_cemento = _materiale("Concrete042C", 2.5)
@@ -469,6 +476,7 @@ func _scala_fiume() -> void:
 	var oblo := _oblo("ObloFiume", OBLO_FIUME, Vector3.LEFT, "schiacciata", AABB(Vector3(xc - 0.2, Y - 0.2, z0), Vector3(x_fondo - xc + 0.2, 3.0, fine - z0)),
 			{"vasca_larga": 6.6, "vasca_fonda": 5.6, "vasca_sotto": 8.0})
 	_bambino_corridoio_fiume(xc, x_fondo, z0, z1, porta0, porta1, fine, oblo)
+	_disegno_df(xc, porta0, porta1, fine)
 	_muro(Vector3(x_fondo - xc - 2.0, 2.6, 0.2), Vector3((xc + 2.0 + x_fondo) * 0.5, Y + 1.3, z1 + 0.1), Y)
 	# la Polaroid 13 (quella notte, il bagliore nel mare accanto alla nave, proposta del 25 ottobre notte): per terra
 	# contro il muro, sotto l'oblò da cui si vede il mare
@@ -480,6 +488,7 @@ func _scala_fiume() -> void:
 	_box(Vector3(0.2, 0.3, porta1 - porta0), Vector3(xc - 0.1, Y + 2.45, (porta0 + porta1) * 0.5), _mat_lamiere)
 	# tra il nostro muro e quello del capannone (x -6,1): il pavimento sotto la porta
 	_box(Vector3(0.5, 0.2, porta1 - porta0), Vector3(xc - 0.25, Y - 0.1, (porta0 + porta1) * 0.5), _mat_pav)
+	_fondo_vano(xc, porta0, porta1)
 	_lampada_rossa(Vector3(x_cima + 1.95, y0 + 2.25, (z0 + z1) * 0.5), Vector3(-1, -0.5, 0))
 	_lampada_rossa(Vector3(xc + 1.95, Y + 2.25, z1 + 1.0), Vector3(-1, -0.5, 0))
 	_lampada_rossa(Vector3(xc + 1.95, Y + 2.25, porta0 - 3.0), Vector3(-1, -0.5, 0))
@@ -490,6 +499,33 @@ func _scala_fiume() -> void:
 		k.name = d[0]
 		k.position = d[1]
 		m.add_child(k)
+
+
+## Dietro il vano della porta del capannone, finché le stanze non sono pronte (AttesaZone "risalita"), un fondo nero
+## opaco: col capannone non ancora costruito dal vano si vedeva il cielo dell'ambiente (df_3, 15 novembre e 17 dicembre;
+## nel gioco solo su un PC molto lento: la porta del ponte che si apre comunque dopo 90 s, o tornando indietro mentre
+## le stanze si ricostruiscono a pezzi). Come quello del tunnel (SalaInseguimento._fondo_porta): appoggiato 4 mm dietro
+## il nostro muro, dal lato del capannone, 5 cm più grande del vano per lato, senza collisioni. Con le stanze pronte
+## si spegne ([method _aggiorna_visibilita]); si riaccende se le stanze si tolgono.
+func _fondo_vano(xc: float, porta0: float, porta1: float) -> void:
+	var q := QuadMesh.new()
+	q.size = Vector2(porta1 - porta0 + 0.1, 2.35)
+	var m := StandardMaterial3D.new()
+	m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	m.albedo_color = Color.BLACK
+	m.disable_fog = true
+	q.material = m
+	var f := MeshInstance3D.new()
+	f.name = "FondoVanoCapannone"
+	f.mesh = q
+	f.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	f.gi_mode = GeometryInstance3D.GI_MODE_DISABLED
+	# il quad guarda verso +Z: girato verso est (verso il corridoio); dal pavimento sotto la porta a 5 cm dietro
+	# l'architrave (il vano è alto 2,3 m)
+	f.transform = Transform3D(Basis(Vector3.UP, PI * 0.5), Vector3(xc - 0.204, Y + 2.35 * 0.5, (porta0 + porta1) * 0.5))
+	f.visible = not AttesaZone.e_pronta(&"risalita")
+	add_child(f)
+	fondo_vano = f
 
 
 ## L'arredo del corridoio del fiume (riscontro dell'utente sulla v0.3.16, "c'è un corridoio vuoto prima della zona del
@@ -609,6 +645,33 @@ func _bambino_corridoio_fiume(xc: float, x_fondo: float, z0: float, z1: float, p
 	b.inclinazione_testa = 0.25
 	b.preparazione = 0.35
 	add_child(b)
+
+
+## Il foglio DF del bambino con la scatola (build 0.5.0, «La storia», GDD del 15 novembre; il componente e le regole in
+## docs/tecnico/storia_disegni/LEGGIMI.md): nel corridoio del fiume, sul muro in fondo dietro il bambino col cubo, prima
+## della porta del capannone. L'omino sulla ciambella che spruzza lo squalo dietro: come si passa il fiume. A3, il centro
+## a 1,1 m (attaccato da un bambino), al centro del muro di fondo (x da xc a xc + 2, la faccia a z = fine), dietro dove
+## sta il bambino. Per terra sotto il foglio il suo pastello, e le impronte bagnate dei suoi piedi che vengono dalla
+## porta del capannone, cioè dal fiume (il pavimento del corridoio è piano). Un oggetto fermo: il posto è scritto qui ed è
+## controllato da test_disegni_bambino (a contatto col muro, niente davanti, altezza, pastello e impronte appoggiati).
+func _disegno_df(xc: float, porta0: float, porta1: float, fine: float) -> void:
+	var d := DisegnoBambino.new()
+	d.name = "StoriaDF"
+	d.disegno = DISEGNO_DF
+	d.formato = DisegnoBambino.Formato.A3
+	d.altezza = 1.1
+	# l'origine al centro del foglio, sulla faccia del muro; il foglio guarda +Z del nodo, qui verso -Z (verso la scala)
+	d.position = Vector3(xc + 1.1, Y + 1.1, fine)
+	d.rotation.y = PI
+	d.pastello = true
+	d.pastello_dove = Vector2(-0.16, 0.11)
+	d.pastello_giro = 35.0
+	d.impronte = true
+	# (nel sistema del foglio: x lungo il muro, con questo giro verso -X del mondo; y fuori dal muro, verso -Z) dalla
+	# soglia della porta del capannone (x = xc - 0,2, z al centro della porta), appena dentro il corridoio
+	var pm := (porta0 + porta1) * 0.5
+	d.impronte_da = Vector2(1.1 - 0.15, fine - pm)
+	add_child(d)
 
 
 ## Un oblò con lei dietro il vetro (ObloLei): [param centro] sulla faccia del muro dalla parte del corridoio,
@@ -817,7 +880,9 @@ func _metti_infermeria(scena_infermeria: PackedScene, f: Node3D, dopo: bool) -> 
 	fiume = f
 	_tenuti.clear()
 	AttesaZone.pronta(&"risalita")
+	_aggiorna_fondo_vano()
 	_riscalda_lei_delle_pozze.call_deferred(pozze)
+	_riscalda_squalo_del_fiume.call_deferred(f)
 	if dopo:
 		for n in [fiume, infermeria, pozze]:
 			UnificaMateriali.unifica(n)
@@ -839,6 +904,23 @@ func _riscalda_lei_delle_pozze(n: Node3D) -> void:
 	await riscalda_stanza_pozze(n, get_viewport())
 	if is_instance_valid(self):
 		riscaldo_pozze = false
+		_rifai_se_interrotta(n)
+
+
+## Se la posa di lei nelle pozze è stata chiusa prima del tempo (un altro specchio l'ha chiamata:
+## AcquaDiLei.posa_interrotta), il riscaldamento è rimasto a metà: si rifà quando lei è di nuovo libera, se la stanza
+## c'è ancora (al più per un minuto; mascotte, 17 dicembre).
+func _rifai_se_interrotta(n: Node3D) -> void:
+	var lp := _lei_delle_pozze(n) if is_instance_valid(n) else null
+	if lp == null or not lp.posa_interrotta:
+		return
+	for i in 3600:
+		await get_tree().process_frame
+		if not is_instance_valid(self) or not is_instance_valid(n) or not n.is_inside_tree() or not is_instance_valid(lp):
+			return
+		if AcquaDiLei.chi_la_usa() == null and lp.fase == AcquaDiLei.Fase.LONTANA:
+			_riscalda_lei_delle_pozze(n)
+			return
 
 
 ## Vedi [method _riscalda_lei_delle_pozze]; anche per le sonde.
@@ -865,6 +947,46 @@ static func riscalda_stanza_pozze(n: Node3D, vp: Viewport, fotogrammi := 4) -> v
 	RiscaldamentoShader._rimetti(lp, stato)
 	if is_instance_valid(lp):
 		lp.posa_per_il_riscaldamento(false)
+
+
+## Le stanze costruite subito: lo squalo del fiume a bocca aperta con la scia disegnato fuori vista col fiume intorno,
+## come lei nelle pozze (solo lui sullo strato fuori vista; il fiume resta com'è), così il suo primo attacco non
+## compila niente anche ripartendo vicino (build 0.5.0).
+func _riscalda_squalo_del_fiume(n: Node3D) -> void:
+	if Engine.is_editor_hint() or n == null or not n.is_inside_tree():
+		return
+	var sq := _squalo_del_fiume(n)
+	if sq == null or not sq.is_inside_tree() or int(sq.get(&"stato")) != 0:
+		return
+	var dove := _punto_squalo(n)
+	sq.posa_per_il_riscaldamento(true, dove)
+	var stato := RiscaldamentoShader._fuori_vista(sq)
+	var sv := RiscaldamentoShader._camera(sq, get_viewport(), AABB(dove - Vector3(4.0, 2.0, 4.0), Vector3(8.0, 4.0, 8.0)))
+	sv.get_camera_3d().cull_mask = 0xFFFFF
+	for i in 5:
+		await get_tree().process_frame
+		if not is_instance_valid(sq) or not sq.is_inside_tree():
+			break
+	if is_instance_valid(sv):
+		sv.queue_free()
+	RiscaldamentoShader._rimetti(sq, stato)
+	if is_instance_valid(sq):
+		sq.posa_per_il_riscaldamento(false)
+
+
+## Lo squalo del fiume (SqualoFiume di FiumeLento) nella stanza [param n], o null.
+static func _squalo_del_fiume(n: Node) -> SqualoFiume:
+	var fl := n.find_child("FiumeLento", true, false) as FiumeLento if n else null
+	return fl.squalo as SqualoFiume if fl and fl.squalo else null
+
+
+## Dove si mette lo squalo per il riscaldamento: a metà del primo tratto dopo il primo bivio, sul pelo.
+static func _punto_squalo(n: Node) -> Vector3:
+	var fl := n.find_child("FiumeLento", true, false) as FiumeLento if n else null
+	var t := fl.get_node_or_null(^"Giusto1") as TrattoFiume if fl else null
+	if t == null:
+		return n.global_position if n is Node3D else Vector3.ZERO
+	return t.punto(t.lunghezza() * 0.5) + Vector3(0.0, fl.pelo_sopra_la_ciambella, 0.0)
 
 
 ## Il motore di lei sotto le pozze (AcquaDiLei di LeiPozze) nella stanza [param n], o null.
@@ -949,10 +1071,18 @@ func _costruisci_stanze(scena_fiume: PackedScene, scena_infermeria: PackedScene)
 		var lei_pozze := _lei_delle_pozze(n) if n == poz else null
 		if lei_pozze:
 			lei_pozze.posa_per_il_riscaldamento(true)
+		# (nel fiume lo squalo a bocca aperta con la scia, build 0.5.0: il suo primo attacco non compila niente)
+		var squalo_f := _squalo_del_fiume(n) if n == f else null
+		if squalo_f:
+			squalo_f.posa_per_il_riscaldamento(true, _punto_squalo(n))
 		await RiscaldamentoShader.disegna_fuori_vista(n, get_viewport(), 4,
 				(func(): lei_pozze.posa_per_il_riscaldamento(true, "pozza_presa")) if lei_pozze else Callable())
 		if lei_pozze and is_instance_valid(lei_pozze):
 			lei_pozze.posa_per_il_riscaldamento(false)
+			if lei_pozze.posa_interrotta:
+				_rifai_se_interrotta.call_deferred(n)
+		if squalo_f and is_instance_valid(squalo_f):
+			squalo_f.posa_per_il_riscaldamento(false)
 		if not is_instance_valid(f) or f != _fiume_nuovo or not f.is_inside_tree():
 			_libera(nuove)
 			return
@@ -973,6 +1103,7 @@ func _costruisci_stanze(scena_fiume: PackedScene, scena_infermeria: PackedScene)
 	_riaccendendo = false
 	# costruite, disegnate fuori vista e riaccese: la porta del ponte si può aprire
 	AttesaZone.pronta(&"risalita")
+	_aggiorna_fondo_vano()
 	_aggiorna_visibilita()
 
 
@@ -1006,6 +1137,7 @@ func _togli_stanze() -> void:
 	infermeria = null
 	pozze = null
 	AttesaZone.non_pronta(&"risalita")
+	_aggiorna_fondo_vano()
 
 
 ## Distanza del punto dalle zone delle stanze (0 dentro).
@@ -1042,7 +1174,9 @@ func _serve(p: Vector3) -> bool:
 func _process(_delta: float) -> void:
 	var p: Node3D = GameState.player if GameState.player and is_instance_valid(GameState.player) else null
 	if p == null or not a_richiesta:
-		# senza giocatore (strumenti, scene di prova) o senza richiesta: le stanze ci sono sempre
+		# senza giocatore (strumenti, scene di prova, e la ripartenza: GameState.respawn toglie il giocatore e aspetta a
+		# fotogrammi i caricamenti nel thread) o senza richiesta: le stanze ci sono sempre. Se il thread le sta ancora
+		# caricando, _carica_subito non fa niente e si riprova al fotogramma dopo
 		_carica_subito()
 	elif not Game.uscendo:
 		var pos := p.global_position
@@ -1119,21 +1253,30 @@ func _urgente() -> void:
 		_richiedi_tutto()
 
 
-## Le stanze servono adesso: si aspetta il thread (se è partito) o si caricano qui, e si costruiscono subito
-## (strumenti, prove, la ripartenza dietro lo schermo nero, o il thread fallito).
-func _carica_subito() -> void:
+## Le stanze servono adesso (strumenti, prove, la ripartenza dietro lo schermo nero, o il thread fallito): si caricano
+## qui e si costruiscono subito. Vero se le stanze ci sono (o si stanno costruendo). Se il thread le sta ancora
+## caricando non si aspetta fermi (falso: chi la chiama riprova al fotogramma dopo): il thread principale non chiama mai
+## load_threaded_get prima che il caricamento sia finito. Un caricamento nel thread può aver bisogno del thread
+## principale, e il gioco si fermava per sempre (prova di rottura del 17 dicembre, 1 volta su 33;
+## docs/tecnico/thread/LEGGIMI.md).
+func _carica_subito() -> bool:
 	if fiume:
-		return
+		return true
 	if _fiume_nuovo:
 		# si stanno costruendo a pezzi: il resto a pezzi più grandi
 		_fiume_nuovo.call(&"accelera")
-		return
+		return true
+	if _in_caricamento and _thread_in_corso():
+		return false
 	var f: PackedScene
 	var i: PackedScene
 	if _in_caricamento:
 		_in_caricamento = false
 		for percorso in _richiesti:
-			var r := ResourceLoader.load_threaded_get(percorso)
+			# (nessuno è più in corso: ognuno è caricato, o fallito e lo carica load() qui sotto)
+			var r: Resource = null
+			if Game.stato_thread(percorso) == ResourceLoader.THREAD_LOAD_LOADED:
+				r = ResourceLoader.load_threaded_get(percorso)
 			if percorso == SCENA_FIUME:
 				f = r as PackedScene
 			elif percorso == SCENA_INFERMERIA:
@@ -1146,15 +1289,38 @@ func _carica_subito() -> void:
 	if i == null:
 		i = load(SCENA_INFERMERIA) as PackedScene
 	_metti_stanze(f, i, true)
+	return true
 
 
-## Per gli strumenti e i test che vogliono le stanze subito, dovunque sia il giocatore.
+## Vero se una delle richieste al thread è ancora in corso.
+func _thread_in_corso() -> bool:
+	for percorso in _richiesti:
+		if Game.stato_thread(percorso) == ResourceLoader.THREAD_LOAD_IN_PROGRESS:
+			return true
+	return false
+
+
+## Per gli strumenti e i test che vogliono le stanze subito, dovunque sia il giocatore. Se il thread le sta ancora
+## caricando, aspetta a fotogrammi che finisca (con await: il gioco intanto gira), poi le costruisce.
 func carica_subito() -> void:
-	_carica_subito()
+	while not _carica_subito():
+		await get_tree().process_frame
+		if not is_inside_tree():
+			return
+
+
+## Il fondo nero nel vano della porta del capannone c'è finché le stanze non sono pronte: si aggiorna dove la Risalita
+## le dice pronte o no (anche col suo _process fermo, come nel controllo di posizionamento) e a ogni fotogramma.
+func _aggiorna_fondo_vano() -> void:
+	if fondo_vano:
+		var chiuso := not AttesaZone.e_pronta(&"risalita")
+		if fondo_vano.visible != chiuso:
+			fondo_vano.visible = chiuso
 
 
 func _aggiorna_visibilita() -> void:
 	var p: Node3D = GameState.player if GameState.player and is_instance_valid(GameState.player) else null
+	_aggiorna_fondo_vano()
 	var dentro := p == null or _vicino(p.global_position)
 	if fiume and fiume.visible != dentro:
 		fiume.visible = dentro

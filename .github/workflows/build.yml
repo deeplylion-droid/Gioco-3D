@@ -22,7 +22,7 @@ env:
 jobs:
   build:
     runs-on: ubuntu-latest
-    timeout-minutes: 180
+    timeout-minutes: 240
     steps:
       - uses: actions/checkout@v4
 
@@ -87,6 +87,12 @@ jobs:
         run: |
           python3 tools/ci/morbidezza_operatori.py --prova
           python3 tools/ci/morbidezza_operatori.py
+
+      - name: Attese bloccanti sul thread principale (nessun wait_for_task_completion o load_threaded_get prima della fine, tranne i casi ammessi; il blocco del primo avvio della 0.4.0)
+        if: steps.progetto.outputs.presente == 'si'
+        run: |
+          python3 tools/ci/controllo_attese.py --prova
+          python3 tools/ci/controllo_attese.py
 
       - name: Strati e maschere delle luci cambiati solo con Strati (un cambio diretto lascia le mesh attaccate alle luci, il segfault delle ripartenze; le eccezioni scritte sulla riga)
         if: steps.progetto.outputs.presente == 'si'
@@ -184,6 +190,10 @@ jobs:
           godot --headless --path godot --fixed-fps 60 --script res://tests/run.gd -- res://tests/test_bambini_passi.gd
           godot --headless --path godot --fixed-fps 60 --script res://tests/run.gd -- res://tests/test_bambini_sfuggita.gd
 
+      - name: Test del bambino col cubo che disegna e porge il foglio (0.5.0)
+        if: steps.progetto.outputs.presente == 'si'
+        run: godot --headless --path godot --fixed-fps 60 --script res://tests/run.gd -- res://tests/test_bambino_storia.gd
+
       - name: Test degli interni (corridoio, spogliatoi, stanzino)
         if: steps.progetto.outputs.presente == 'si'
         run: godot --headless --path godot --fixed-fps 60 --script res://tests/run.gd -- res://tests/test_interni.gd
@@ -208,6 +218,15 @@ jobs:
         if: steps.progetto.outputs.presente == 'si'
         run: godot --headless --path godot --fixed-fps 60 --script res://tests/run.gd -- res://tests/test_acqua_di_lei_mano.gd
 
+      - name: Test dello squalo nel fiume lento (0.5.0; segue, attacca, il getto sul muso, il morso)
+        if: steps.progetto.outputs.presente == 'si'
+        run: godot --headless --path godot --fixed-fps 60 --script res://tests/run.gd -- res://tests/test_squalo_fiume.gd
+
+      - name: Test dello squalo lungo la strada del fiume (0.5.0; col giocatore vero sulla ciambella, il morso e la ripartenza, il getto, letale spento, il checkpoint)
+        if: steps.progetto.outputs.presente == 'si'
+        timeout-minutes: 20
+        run: godot --headless --path godot --fixed-fps 60 --script res://tests/run.gd -- res://tests/test_squalo_strada.gd
+
       - name: Test della sala al buio (0.4.0; la luce gira nelle vasche, lei esce dal bordo e prende, poi l'avviso e la fossa)
         if: steps.progetto.outputs.presente == 'si'
         run: godot --headless --path godot --fixed-fps 60 --script res://tests/run.gd -- res://tests/test_sala_al_buio.gd
@@ -215,6 +234,10 @@ jobs:
       - name: Test della fossa mai di sorpresa (0.4.0; avviso intero, mai entro 8 m, presa solo dopo averla vista)
         if: steps.progetto.outputs.presente == 'si'
         run: godot --headless --path godot --fixed-fps 60 --script res://tests/run.gd -- res://tests/test_fossa_mai_di_sorpresa.gd
+
+      - name: Test del fischio nella sala al buio (0.5.0; una volta per attraversamento, poi l'avviso e lei esce vicino al giocatore)
+        if: steps.progetto.outputs.presente == 'si'
+        run: godot --headless --path godot --fixed-fps 60 --script res://tests/run.gd -- res://tests/test_fischio_sala.gd
 
       - name: Test di dov'è lei sulla strada vera (0.4.0; la sala al buio non la tiene da lontano, la fossa lontana non blocca)
         if: steps.progetto.outputs.presente == 'si'
@@ -402,9 +425,22 @@ jobs:
         if: steps.progetto.outputs.presente == 'si'
         run: godot --headless --path godot --fixed-fps 60 --script res://tests/run.gd -- res://tests/test_portello_sottomarino.gd
 
+      - name: Test del finale coi bambini (0.5.0, i sei al loro posto, la sequenza e i tempi, mai insieme a lei, una seconda volta)
+        if: steps.progetto.outputs.presente == 'si'
+        run: godot --headless --path godot --fixed-fps 60 --script res://tests/run.gd -- res://tests/test_finale_tunnel.gd
+
+      - name: Test del finale nel gioco vero (F9 Tunnel, dopo una morte nell'ultimo tratto, con Continua, una seconda volta)
+        if: steps.progetto.outputs.presente == 'si'
+        timeout-minutes: 45
+        run: godot --headless --path godot --script res://tests/run.gd -- res://tests/test_finale_gioco.gd
+
       - name: Test dell'enigma degli acquari
         if: steps.progetto.outputs.presente == 'si'
         run: godot --headless --path godot --fixed-fps 60 --script res://tests/run.gd -- res://tests/test_acquari.gd
+
+      - name: Test del bambino col cubo agli acquari (build 0.5.0; a 1,2 m dal vetro sotto il disegno, solo con gli acquari che funzionano e non risolti, mai sotto gli occhi, a 6 m gira la testa e dopo un secondo scappa, il pastello resta per terra, una volta sola)
+        if: steps.progetto.outputs.presente == 'si'
+        run: godot --headless --path godot --fixed-fps 60 --script res://tests/run.gd -- res://tests/test_bambino_acquari.gd
 
       - name: Test della stanza delle pozze colorate (col giocatore vero, risolta nei due ordini, sbagliata e poi giusta, un quarto colore no, stato salvato a metà e risolto, si esce saltando da una pozza)
         if: steps.progetto.outputs.presente == 'si'
@@ -421,6 +457,10 @@ jobs:
       - name: Test della stanza delle pozze colorate sulla strada vera (dalla partenza F9 del fiume, Continua a metà e da risolto, su per la scala di servizio fino a C3)
         if: steps.progetto.outputs.presente == 'si'
         run: godot --headless --path godot --fixed-fps 60 --script res://tests/run.gd -- res://tests/test_pozze_strada.gd
+
+      - name: Test dell'agnellino nella stanza delle pozze (build 0.5.0, una volta per partita dopo il secondo colore riempie di nuovo il primo, zampette e volantino, aspetta che lei sia sotto, interruttore, stato salvato)
+        if: steps.progetto.outputs.presente == 'si'
+        run: godot --headless --path godot --fixed-fps 60 --script res://tests/run.gd -- res://tests/test_pozze_agnellino.gd
 
       - name: Test dell'uscita dal gioco con un caricamento nel thread in corso
         if: steps.progetto.outputs.presente == 'si'
@@ -468,6 +508,11 @@ jobs:
           tools/ci/senza_bug.sh xvfb-run -a -s "-screen 0 320x180x24" godot --path godot --rendering-driver vulkan --resolution 320x180 --script res://tests/run.gd -- res://tests/test_riscaldamento_pipeline.gd
           tools/ci/senza_bug.sh xvfb-run -a -s "-screen 0 320x180x24" godot --path godot --rendering-driver vulkan --resolution 320x180 --script res://tests/run.gd -- res://tests/test_effetti_primo_uso.gd
           tools/ci/senza_bug.sh xvfb-run -a -s "-screen 0 320x180x24" godot --path godot --rendering-driver vulkan --resolution 320x180 --script res://tests/run.gd -- res://tests/test_oblo_leggeri.gd
+          tools/ci/senza_bug.sh xvfb-run -a -s "-screen 0 320x180x24" godot --path godot --rendering-driver vulkan --resolution 320x180 --script res://tests/run.gd -- res://tests/test_tunnel_posto_pipeline.gd
+          # (lo stesso col pool a 2 thread, il caso che con sei compiti del tunnel insieme si bloccava: il runner ne ha 4)
+          printf '[threading]\n\nworker_pool/max_threads=2\n' > godot/override.cfg
+          tools/ci/senza_bug.sh xvfb-run -a -s "-screen 0 320x180x24" godot --path godot --rendering-driver vulkan --resolution 320x180 --script res://tests/run.gd -- res://tests/test_tunnel_posto_pipeline.gd
+          rm godot/override.cfg
 
       - name: Test dell'attesa delle zone (thread rallentato apposta; la porta aspetta, niente fotogrammi sopra 100 ms)
         if: steps.progetto.outputs.presente == 'si'
@@ -476,6 +521,10 @@ jobs:
         env:
           TORRE_TEMPI: "1"
         run: godot --headless --path godot --script res://tests/run.gd -- res://tests/test_attesa_zone.gd
+
+      - name: Test delle stanze della risalita chieste subito col thread ancora in corso (si aspetta a fotogrammi, nessuna load_threaded_get prima della fine; poi la ripartenza)
+        if: steps.progetto.outputs.presente == 'si'
+        run: godot --headless --path godot --script res://tests/run.gd -- res://tests/test_risalita_ripartenza_thread.gd
 
       - name: Test dei lavori della torre spezzati su più fotogrammi (varchi delle scalette e soglia, uguali a tutti insieme; cache alle ripartenze)
         if: steps.progetto.outputs.presente == 'si'
@@ -525,6 +574,18 @@ jobs:
           godot --headless --path godot --script res://tests/run.gd -- res://tests/test_tunnel_involucri_uscita.gd 2>&1 | tee /tmp/tunnel_involucri.log; test ${PIPESTATUS[0]} -eq 0
           ! grep -q "Invalid Task ID" /tmp/tunnel_involucri.log
 
+      - name: Test del tunnel che non si congela aspettando i compiti nel thread (compiti in ritardo apposta; aspetta_facce, uscita dalla scena, costruzione a pezzi; limite di tempo)
+        if: steps.progetto.outputs.presente == 'si'
+        timeout-minutes: 15
+        run: |
+          godot --headless --path godot --script res://tests/run.gd -- res://tests/test_tunnel_compiti_blocco.gd 2>&1 | tee /tmp/tunnel_compiti.log; test ${PIPESTATUS[0]} -eq 0
+          ! grep -q "Invalid Task ID" /tmp/tunnel_compiti.log
+
+      - name: Test dei compiti del tunnel ad alta priorità (non tengono il posto a bassa priorità del pool; un caricamento nel thread non aspetta la loro fila; limite di tempo)
+        if: steps.progetto.outputs.presente == 'si'
+        timeout-minutes: 10
+        run: godot --headless --path godot --script res://tests/run.gd -- res://tests/test_tunnel_posto_bassa.gd
+
       - name: Test del prototipo del fiume lento
         if: steps.progetto.outputs.presente == 'si'
         run: godot --headless --path godot --fixed-fps 60 --script res://tests/run.gd -- res://tests/test_fiume.gd
@@ -564,6 +625,14 @@ jobs:
       - name: Finita la demo, il gioco torna da solo al titolo
         if: steps.progetto.outputs.presente == 'si'
         run: godot --headless --path godot --fixed-fps 60 --script res://tests/run.gd -- res://tests/test_fine_titolo.gd
+
+      - name: I contatori della partita e il riepilogo di fine capitolo (tempo, morti, Polaroid; morte, Continua, partita nuova, ritorno al titolo)
+        if: steps.progetto.outputs.presente == 'si'
+        run: godot --headless --path godot --fixed-fps 60 --script res://tests/run.gd -- res://tests/test_contatori.gd
+
+      - name: I disegni del bambino con la scatola (il foglio sul muro, il centro a misura di bambino, pastello e impronte appoggiati)
+        if: steps.progetto.outputs.presente == 'si'
+        run: godot --headless --path godot --fixed-fps 60 --script res://tests/run.gd -- res://tests/test_disegni_bambino.gd
 
       - name: Le ante degli armadietti, anche quella che sbatte in tutta la corsa, senza niente dentro
         if: steps.progetto.outputs.presente == 'si'

@@ -51,6 +51,12 @@ func _run() -> void:
 	await _secondi(0.5)
 	check(ris.get(&"fiume") == null and not ris.has_node(^"Fiume") and not ris.has_node(^"Infermeria"),
 		"all'avvio della sala il fiume e l'infermeria non sono caricati")
+	# il fondo nero dietro il vano della porta del capannone (dal vano, senza capannone, si vedeva il cielo: df_3)
+	var fondo := ris.get(&"fondo_vano") as MeshInstance3D
+	var porta_fiume := (ris.get_node(^"Marker/PortaFiume") as Node3D).global_position
+	check(fondo != null and fondo.visible and not AttesaZone.e_pronta(&"risalita")
+			and absf(fondo.global_position.z - porta_fiume.z) < 0.01 and fondo.global_position.x < porta_fiume.x - 1.15,
+		"con le stanze non pronte il vano della porta del capannone è chiuso dal fondo nero, dietro il muro")
 	# (9 della sala e la P14 degli acquari, la pecora e la P16 del fiume, la P13 e la P15 dei corridoi della risalita)
 	check(GameState.get_total(&"polaroid") == 14, "la Polaroid della pecora e la P16 del fiume contano già: %d in tutto" % GameState.get_total(&"polaroid"))
 	var shader_sala := {}
@@ -94,6 +100,7 @@ func _run() -> void:
 	p.teleport(Vector3(0, 0, 0), 0.0, 0.0)
 	await _secondi(0.5)
 	check(ris.get(&"fiume") == null and not ris.has_node(^"Fiume"), "lontano, oltre il magazzino, le stanze si scaricano")
+	check(fondo.visible and not AttesaZone.e_pronta(&"risalita"), "e il fondo nero torna nel vano")
 	GameState.capture_snapshot("prova_area_bimbi", 17, p.global_transform)
 	var oggetti: Dictionary = GameState.snapshot.get("objects", {})
 	check(oggetti.get(chiave) == girata, "l'istantanea senza le stanze ha lo stato della paratia (%s)" % str(oggetti.get(chiave)))
@@ -107,6 +114,7 @@ func _run() -> void:
 	await _secondi(0.3)
 	par = level.get_node_or_null(NodePath(chiave))
 	check(par != null and par.call(&"save_state") == girata, "tornando, le stanze ci sono di nuovo con la paratia girata (%s)" % (str(par.call(&"save_state")) if par else "manca"))
+	check(AttesaZone.e_pronta(&"risalita") and not fondo.visible, "con le stanze pronte il fondo nero nel vano non c'è")
 
 	print("5. Ripartendo da un checkpoint della strada nuova")
 	var cp := level.get_node(^"Risalita/Fiume/Checkpoint/CheckpointIngresso") as Checkpoint
