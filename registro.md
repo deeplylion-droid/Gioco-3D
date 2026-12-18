@@ -587,3 +587,13 @@ Alla ripartenza, nell'ordine:
 - lancia: run 50207080612 al passo 148 (esportazione) alle 04:47; passo 110 success (03:34 → 04:25).
 - ambienti-1: prova dei runner partita, lavoro/controllo-vulkan d0e040f7, run 50223226898 (systemd-run con MemoryMax 14500M/13500M e MemorySwapMax 23000M, nice, ionice, monitor della memoria nei debug); esito 06:30-07:00 UTC.
 - Bozze pronte: build3/v0.6.0.md (con una riga «DA CONFERMARE»), build3/gdd_aggiunta.md, build3/appunti_note.md.
+
+### 18 dic 04:58 UTC — CANDIDATA 0.6.0 partita: lavoro/candidata-0600 9682c6c7
+- lancia: run 50207080612 completed/success (02:09 → 04:53 UTC), verificato con l'API; mascotte: «Lancia chiusa», farà la corsa a freddo di test_acquari.
+- UNIONE: unione.py su main 3a88ef0b: finiture-joypad deef5822, finiture-schermo b05d6771, finiture-forme 00de762f, correzione-attese-fuori-albero c811b712, finiture-lancia d6d26169 → tutti OK, commit c1749249 (albero e698dac2, uguale alla prova; 240 file cambiati rispetto a main).
+- GDD: commit 765333bc sopra l'unione (docs/GDD.md +10 righe: scelte alla chiusura della build 2 e durante la build 3, da build3/gdd_aggiunta.md).
+- Note build3/v0.6.0.md finite (tolta la riga da confermare; comandi del joypad letti da project.godot; riga onesta su joypad e Steam Deck: provati solo con ingressi simulati). candidata.py → 9682c6c776a394d242eeb01b3f23bca7e9c510aa (versione 0.6.0, docs/release/v0.6.0.md).
+- Controlli miei sull'albero: versione 0.6.0; build.yml valido, 155 passi, 0 nomi doppi, timeout 240; prova_vulkan.yml valido; nessun marcatore di conflitto; controllo_attese 12/12/0; controllo_attese_albero 3/3/0.
+- Push su lavoro/candidata-0600 alle 04:58 UTC: Build del gioco 50228560577, Prova su Vulkan 50228560500. Fine attesa: Vulkan ~06:30, Build ~07:05-07:15.
+- Collaudo: mandato lo SHA coi sette punti (mirino e icone, cartelli, forme, serbatoio, joypad, attese corrette, posizionamento). Ad ambienti-2 le righe dei comandi da confermare solo se sbagliate.
+- Controllo programmato: 06:40 UTC. Tolto quello delle 04:59.
