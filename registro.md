@@ -511,3 +511,8 @@ Alla ripartenza, nell'ordine:
 ### 18 dic 01:10 UTC — forme riunite su 2071c189; stato della quarta candidata
 - enigmi: lavoro/finiture-forme 71b77ff0 (unione 2f5c371a di 2071c189 senza conflitti; dopo c'è 00de762f [skip ci] col json del posizionamento), run 50198700959 (01:09 UTC); run vecchio 50171694758 annullato. In locale: check_scripts 0, controllo_attese 12/12, strati_luci, texture_compresse, morbidezza_operatori verdi; test_forme_colori 27/0, test_risalita_tardi 15/0; posizionamento con forme_accese (43 forme): 0 nuovi, 0 da correggere. Il suo container si è riavviato a metà del posizionamento (rifatto da capo).
 - Quarta candidata alle 01:10 UTC: Build 50186754900 al passo 110 dalle 00:57:57 (dentro c'è il test del posto a 4 e a 2 thread); Vulkan 50186754939: tutto verde tranne partenza (primo_avvio) ancora in corso.
+
+### 18 dic 01:40 UTC — quarta candidata: passo 110 PASSATO, Prova su Vulkan VERDE (letti da me)
+- Build 50186754900: passo 110 «Test del primo uso…» 00:57:57 → 01:32:36 success (dentro: test_tunnel_posto_pipeline col pool a 4 e a 2 thread); alle 01:40 UTC al passo 140 di 150, nessun rosso.
+- Prova su Vulkan 50186754939: completed/success alle 01:15 UTC. Verdetto letto nel log: fiume, inseguimento, primo_avvio, torre, tunnel tutti arrivato=1 di_nuovo=1 restato=1 normale=1 (300-304 fotogrammi, codice 0, oom 0); primo_avvio con qualita=1; debug inseguimento, torre, tunnel liberati=0 bug=0 restato=1; picchi video sotto il limite (fiume 4346, limite 4780 MB); «strati: test_strati_luci ok, 0 ERROR: BUG, 0 SCRIPT ERROR»; «RISULTATO: verde».
+- Messaggio di unione: righe di Vulkan e della prova mirata completate; resta la riga della Build.

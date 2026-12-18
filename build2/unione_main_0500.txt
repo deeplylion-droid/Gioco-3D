@@ -14,7 +14,11 @@ Dentro, rispetto alla 0.4.0:
 
 Controlli sulla candidata 2071c189cae8684e9984e2840c11a2edbf883937 (lavoro/candidata-0500-quarta):
 - Build del gioco, run 50186754900: DA COMPLETARE
-- Prova su Vulkan, run 50186754939: DA COMPLETARE
+- Prova su Vulkan, run 50186754939: verde. Le cinque partenze (fiume, inseguimento, torre, tunnel e primo_avvio
+  dal titolo col profilo nuovo e la qualità automatica) arrivano, muoiono, riarrivano e restano 300 fotogrammi;
+  i tre debug (torre, inseguimento, tunnel) con 0 oggetti liberati e 0 ERROR: BUG; test_strati_luci ok.
+- Prova mirata sul runner, run 50187038979: test_tunnel_posto_pipeline 5 corse su 5 col pool a 4 thread e 5 su 5
+  col pool a 2 thread; con i compiti a bassa priorità (PRIMA=1) si blocca ancora, come deve.
 - Collaudo: «COLLAUDO SUPERATO» su 2071c189 per il tunnel (lavoro/collaudo-0500 c27e1413,
   docs/collaudo/0500/quarta_2071c189.txt: nessun fotogramma sopra 33 ms a schermo chiaro, arredi e collisioni
   830 righe su 830 uguali a b69b925a, nessun blocco col pool normale e a 2 thread, morti e finale a posto);
