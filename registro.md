@@ -759,3 +759,10 @@ Alla ripartenza, nell'ordine:
 - In coda: serbatoio (punto 4), posizionamento (punto 7, rilanciato), resto del joypad, quattro icone della risalita.
 - NOTA sul punto 7: senza schermo le forme messe sulle mesh (metti_su_uv) non nascono → il controllo di posizionamento della CI non le vede (le ha misurate col renderer vero: a posto). Buco nei controlli: passato a enigmi come lavoro della revisione (prima il perché e due strade, poi il mio sì).
 - Al collaudo: ripetuto lo SHA della seconda candidata 92aee53a e l'ordine del lavoro; chiesto il PUSH dei fogli (ramo ancora a 45617cbf).
+
+### 18 dic 10:25 UTC — forme e CI: il «buco» NON c'è (verificato da me nel log); errore mio: l'avevo già detto all'utente
+- enigmi: 13 forme su 45 nascono con metti_su_uv (4 foglio degli acquari, 3 mosaico dei cerchi dei giocattoli, 3 disegno guida, 3 schema delle pompe); punto_uv legge vertici e UV con surface_get_arrays, senza renderer.
+- Verificato da me nel log della Build 50228560577 (build3/log/build_50228560577.log): riga 15211 «ok in tutto 45 forme (45)»; riga 19599, stato forme_accese: «g) forme sui colori (43 accese) senza superficie o sopra un interattivo: 0» (negli altri stati 0 accese). Quindi la CI headless le vede e le controlla; la nota del collaudo valeva per la sua sonda, non per la CI.
+- ERRORE MIO: avevo riferito all'utente il «buco nei controlli» prima di verificarlo (contro la mia regola: i ritrovamenti si riferiscono solo confermati, letti da me). Da correggere nel prossimo messaggio all'utente.
+- DECISO: sì alla guardia proposta da enigmi (lo stato forme_accese cade se le accese sono meno di 43), ramo lavoro/revisione-forme-ci dalla 92aee53a, per la build della revisione.
+- Visto nel log, per l'elenco della revisione (pulizia, non difetto visibile): 240 righe «WARNING: Adding 'sala_pulsante_portello…' as child to 'PulsanteParco' will make owner 'sala_interattivi' inconsistent» da infermeria_gioco.gd:543 (_pulsante_parco): togliere l'owner prima di add_child.
