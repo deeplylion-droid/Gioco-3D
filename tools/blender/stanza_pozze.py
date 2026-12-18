@@ -159,8 +159,10 @@ def muro_nord(obs, acciaio):
     y = 1.75
     zr = -M + 0.045
     pezzi = [C.cilindro('retino_asta', g(1.2, y, zr), 0.014, 2.2, alluminio, asse=(1, 0, 0))]
-    pezzi.append(C.toro('retino_cerchio', g(2.55, y, zr), 0.21, 0.01, alluminio, asse=(0, 1, 0)))
-    pezzi.append(C.cilindro('retino_rete', g(2.55, y, zr), 0.2, 0.012, rete, asse=(0, 1, 0)))
+    # (il cerchio con la rete attaccato in punta all'asta, che finisce a x 2,30: prima il cerchio stava 3 cm più in là,
+    # staccato; controllo delle isole del 18 dicembre)
+    pezzi.append(C.toro('retino_cerchio', g(2.52, y, zr), 0.21, 0.01, alluminio, asse=(0, 1, 0)))
+    pezzi.append(C.cilindro('retino_rete', g(2.52, y, zr), 0.2, 0.012, rete, asse=(0, 1, 0)))
     # i ganci: la piastra al muro, il braccio che sporge 7 cm con l'asta appoggiata sopra e la punta che la tiene
     yb = y - 0.014 - 0.006
     # (un oggetto solo col retino: appeso ai ganci avvitati al muro)
@@ -183,7 +185,8 @@ def muro_nord(obs, acciaio):
 def tanica(nome, base, bianco, blu):
     w, d, h = 0.26, 0.2, 0.36
     pezzi = [C.box(nome + '_corpo', base + Vector((0, 0, h / 2)), (w, d, h), bianco, smussa=0.03)]
-    pezzi.append(C.box(nome + '_maniglia', base + Vector((-0.04, 0, h + 0.03)), (0.12, 0.03, 0.04), bianco, smussa=0.01))
+    # (la maniglia poggia sul corpo: prima stava 1 cm più su, staccata; controllo delle isole del 18 dicembre)
+    pezzi.append(C.box(nome + '_maniglia', base + Vector((-0.04, 0, h + 0.02)), (0.12, 0.03, 0.04), bianco, smussa=0.01))
     pezzi.append(C.cilindro(nome + '_tappo', base + Vector((0.08, 0, h + 0.02)), 0.03, 0.04, blu))
     return C.unisci(nome, pezzi)
 
