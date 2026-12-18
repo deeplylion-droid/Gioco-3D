@@ -13,7 +13,6 @@ assets/ambienti_tecnici/arredo_risalita/arredo_risalita.gltf | G_freccia_ | 4.5 
 # 5,5 mm. Un sostegno a 6 mm o più non è ammesso.
 assets/ambiente/torre/torre_struttura.glb | torre_A_sostegni_collari | 5.5 | torre_scivolo_, discesa_ | gioco dell'intaglio: collari a 5 mm dal loro tubo (a 0,5 mm il posizionamento vede 3 compenetrazioni)
 assets/ambiente/torre/torre_struttura.glb | torre_A_sostegni | 4.5 | discesa_, torre_scivolo_, torre_A_canali | gioco dell'intaglio: 4 mm, sotto la prova f) del posizionamento vede compenetrazioni (provato a -1 e 0,5 mm: 41 e 11 casi)
-assets/ambiente/torre/torre_struttura.glb | torre_A_sostegni | 4.5 | torre_A_grigliati, torre_A_sostegni | frammenti dell'intaglio: piastre e pezzetti di sostegno che lo scivolo ha staccato dal resto, a 2-4 mm dalla grata o dal sostegno tagliati dallo stesso scivolo (18 dicembre)
 assets/ambiente/torre/torre_scivoli.glb | discesa_ | 4.5 | torre_A_sostegni, torre_A_grigliati, torre_A_travi, torre_A | gioco dell'intaglio: 4 mm, sotto la prova f) del posizionamento vede compenetrazioni (provato a -1 e 0,5 mm: 41 e 11 casi)
 assets/ambiente/torre/torre_scivoli.glb | torre_scivolo_ | 4.5 | torre_A_sostegni, torre_A_grigliati, torre_A_travi, torre_A | gioco dell'intaglio: 4 mm (come sopra)
 assets/ambiente/torre/torre_scivoli.glb | torre_A_canali | 4.5 | torre_A_sostegni, torre_A_grigliati, torre_A_travi, torre_A | gioco dell'intaglio: 4 mm (come sopra)

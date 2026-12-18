@@ -169,7 +169,7 @@ class Isola:
         self.verts = verts
         self.tris = tris
         self.nome = nome
-        self.appoggio = bool(ACQUA.search(nome.split("|")[-1]))
+        self.appoggio = "acqua" if ACQUA.search(nome.split("|")[-1]) else ""
         self.bvh = BVHTree.FromPolygons(verts, tris, epsilon=0.0)
         xs = [v.x for v in verts]
         ys = [v.y for v in verts]
@@ -257,7 +257,7 @@ def _isole_oggetto(oggetti, nome):
                 tris.append(t)
             isole.append(Isola(verts, tris, "%s/%s" % (nome, o.name)))
             if meshy:
-                isole[-1].appoggio = True
+                isole[-1].appoggio = "meshy"
         bm.free()
     return isole
 
@@ -305,7 +305,11 @@ def _staccati(isole, livello, modello):
     for g in gruppi:
         if g is corpo:
             continue
-        if min(isole[i].lo.z for i in g) - pavimento <= TOLLERANZA or any(isole[i].appoggio for i in g):
+        acqua = [i for i in g if isole[i].appoggio == "acqua"]
+        resto = [i for i in g if isole[i].appoggio != "acqua"]
+        # (l'acqua regge solo chi galleggia: il fondo del resto è al pelo dell'acqua o sotto; come nella versione della CI)
+        galleggia = bool(acqua) and (not resto or min(isole[i].lo.z for i in resto) <= max(isole[i].hi.z for i in acqua) + TOLLERANZA)
+        if min(isole[i].lo.z for i in g) - pavimento <= TOLLERANZA or any(isole[i].appoggio == "meshy" for i in g) or galleggia:
             continue
         d, lo, hi = diag(g)
         if d < MINIMO:

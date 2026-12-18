@@ -1,6 +1,6 @@
 {
 "sala": {
-"impronta": "348796664135dc381564736d9c5f907642ddcc78d0839bfd8b481cc0185c998b",
+"impronta": "cfcbf8386e1f0e14555b52ef8092693449d669df167f3b883cc5b062636bcdb3",
 "casi": [
 {
 "modello": "assets/ambiente/sala/sala_architettura.glb",
@@ -6286,7 +6286,7 @@
 ]
 },
 "torre": {
-"impronta": "0fc3c7ea8643a8733389f630e9b1c5a703370584bbfcd4e944c8ff4d3244944a",
+"impronta": "fd01a9586a2ded6a2c0ec4da46960b4eb7489d69e0fc5afd93f4784107fead15",
 "casi": [
 {
 "modello": "assets/ambiente/torre/torre_prop.glb",
@@ -7023,86 +7023,6 @@
 "torre_A_sostegni/torre_A_sostegni"
 ],
 "punto": [
-25.581,
--5.99,
--23.258
-],
-"misure_m": [
-0.272,
-0.019,
-0.351
-],
-"dimensione_m": 0.444,
-"distacco_mm": 9.1,
-"vicino": "assets/ambiente/torre/torre_struttura.glb|torre_A_sostegni/torre_A_sostegni",
-"triangoli": 20
-},
-{
-"modello": "assets/ambiente/torre/torre_struttura.glb",
-"pezzo": [
-"torre_A_sostegni/torre_A_sostegni"
-],
-"punto": [
-25.581,
-9.01,
--23.258
-],
-"misure_m": [
-0.272,
-0.019,
-0.351
-],
-"dimensione_m": 0.444,
-"distacco_mm": 7.6,
-"vicino": "assets/ambiente/torre/torre_struttura.glb|torre_A_sostegni/torre_A_sostegni",
-"triangoli": 20
-},
-{
-"modello": "assets/ambiente/torre/torre_struttura.glb",
-"pezzo": [
-"torre_A_sostegni/torre_A_sostegni"
-],
-"punto": [
-25.63,
--5.99,
--23.18
-],
-"misure_m": [
-0.113,
-0.019,
-0.135
-],
-"dimensione_m": 0.177,
-"distacco_mm": 9.1,
-"vicino": "assets/ambiente/torre/torre_struttura.glb|torre_A_sostegni/torre_A_sostegni",
-"triangoli": 11
-},
-{
-"modello": "assets/ambiente/torre/torre_struttura.glb",
-"pezzo": [
-"torre_A_sostegni/torre_A_sostegni"
-],
-"punto": [
-25.637,
-9.01,
--23.192
-],
-"misure_m": [
-0.114,
-0.019,
-0.136
-],
-"dimensione_m": 0.178,
-"distacco_mm": 7.6,
-"vicino": "assets/ambiente/torre/torre_struttura.glb|torre_A_sostegni/torre_A_sostegni",
-"triangoli": 10
-},
-{
-"modello": "assets/ambiente/torre/torre_struttura.glb",
-"pezzo": [
-"torre_A_sostegni/torre_A_sostegni"
-],
-"punto": [
 26.025,
 3.162,
 -11.833
@@ -7123,26 +7043,6 @@
 "torre_A_sostegni/torre_A_sostegni"
 ],
 "punto": [
-25.775,
-5.978,
--18.359
-],
-"misure_m": [
-0.289,
-0.043,
-0.231
-],
-"dimensione_m": 0.373,
-"distacco_mm": 4.6,
-"vicino": "assets/ambiente/torre/torre_struttura.glb|torre_A_sostegni/torre_A_sostegni",
-"triangoli": 17
-},
-{
-"modello": "assets/ambiente/torre/torre_struttura.glb",
-"pezzo": [
-"torre_A_sostegni/torre_A_sostegni"
-],
-"punto": [
 26.025,
 6.162,
 -11.833
@@ -7156,126 +7056,6 @@
 "distacco_mm": 6.1,
 "vicino": "assets/ambiente/torre/torre_struttura.glb|torre_A_sostegni/torre_A_sostegni",
 "triangoli": 54
-},
-{
-"modello": "assets/ambiente/torre/torre_struttura.glb",
-"pezzo": [
-"torre_A_sostegni/torre_A_sostegni"
-],
-"punto": [
-25.775,
-8.978,
--18.359
-],
-"misure_m": [
-0.289,
-0.043,
-0.231
-],
-"dimensione_m": 0.373,
-"distacco_mm": 6.1,
-"vicino": "assets/ambiente/torre/torre_struttura.glb|torre_A_sostegni/torre_A_sostegni",
-"triangoli": 18
-},
-{
-"modello": "assets/ambiente/torre/torre_struttura.glb",
-"pezzo": [
-"torre_A_sostegni/torre_A_sostegni"
-],
-"punto": [
-25.706,
-8.978,
--18.281
-],
-"misure_m": [
-0.091,
-0.043,
-0.097
-],
-"dimensione_m": 0.139,
-"distacco_mm": 6.1,
-"vicino": "assets/ambiente/torre/torre_struttura.glb|torre_A_sostegni/torre_A_sostegni",
-"triangoli": 6
-},
-{
-"modello": "assets/ambiente/torre/torre_struttura.glb",
-"pezzo": [
-"torre_A_sostegni/torre_A_sostegni"
-],
-"punto": [
-25.896,
--5.99,
--22.767
-],
-"misure_m": [
-0.347,
-0.019,
-0.239
-],
-"dimensione_m": 0.422,
-"distacco_mm": 9.4,
-"vicino": "assets/ambiente/torre/torre_struttura.glb|torre_A_sostegni/torre_A_sostegni",
-"triangoli": 24
-},
-{
-"modello": "assets/ambiente/torre/torre_struttura.glb",
-"pezzo": [
-"torre_A_sostegni/torre_A_sostegni"
-],
-"punto": [
-25.896,
-9.01,
--22.767
-],
-"misure_m": [
-0.347,
-0.019,
-0.239
-],
-"dimensione_m": 0.422,
-"distacco_mm": 7.9,
-"vicino": "assets/ambiente/torre/torre_struttura.glb|torre_A_sostegni/torre_A_sostegni",
-"triangoli": 20
-},
-{
-"modello": "assets/ambiente/torre/torre_struttura.glb",
-"pezzo": [
-"torre_A_sostegni/torre_A_sostegni"
-],
-"punto": [
-25.793,
-9.01,
--22.865
-],
-"misure_m": [
-0.123,
-0.019,
-0.048
-],
-"dimensione_m": 0.134,
-"distacco_mm": 7.9,
-"vicino": "assets/ambiente/torre/torre_struttura.glb|torre_A_sostegni/torre_A_sostegni",
-"triangoli": 10
-},
-{
-"modello": "assets/ambiente/torre/torre_struttura.glb",
-"pezzo": [
-"torre_A_sostegni/torre_A_sostegni"
-],
-"punto": [
-25.806,
--5.99,
--22.864
-],
-"misure_m": [
-0.142,
-0.019,
-0.052
-],
-"dimensione_m": 0.153,
-"distacco_mm": 9.4,
-"vicino": "assets/ambiente/torre/torre_struttura.glb|torre_A_sostegni/torre_A_sostegni",
-"triangoli": 10
 },
 {
 "modello": "assets/ambiente/torre/torre_struttura.glb",
@@ -7356,46 +7136,6 @@
 "distacco_mm": 9.2,
 "vicino": "assets/ambiente/torre/torre_struttura.glb|torre_A_sostegni/torre_A_sostegni",
 "triangoli": 1
-},
-{
-"modello": "assets/ambiente/torre/torre_struttura.glb",
-"pezzo": [
-"torre_A_sostegni/torre_A_sostegni"
-],
-"punto": [
-25.885,
-5.973,
--18.36
-],
-"misure_m": [
-0.086,
-0.032,
-0.07
-],
-"dimensione_m": 0.116,
-"distacco_mm": 4.6,
-"vicino": "assets/ambiente/torre/torre_struttura.glb|torre_A_sostegni/torre_A_sostegni",
-"triangoli": 10
-},
-{
-"modello": "assets/ambiente/torre/torre_struttura.glb",
-"pezzo": [
-"torre_A_sostegni/torre_A_sostegni"
-],
-"punto": [
-25.901,
-8.97,
--18.359
-],
-"misure_m": [
-0.082,
-0.027,
-0.058
-],
-"dimensione_m": 0.103,
-"distacco_mm": 6.4,
-"vicino": "assets/ambiente/torre/torre_struttura.glb|torre_A_sostegni/torre_A_sostegni",
-"triangoli": 7
 },
 {
 "modello": "assets/ambiente/torre/torre_struttura.glb",
@@ -7563,86 +7303,6 @@
 "torre_A_sostegni/torre_A_sostegni"
 ],
 "punto": [
-26.268,
-8.978,
--17.991
-],
-"misure_m": [
-0.069,
-0.043,
-0.19
-],
-"dimensione_m": 0.206,
-"distacco_mm": 6.1,
-"vicino": "assets/ambiente/torre/torre_struttura.glb|torre_A_sostegni/torre_A_sostegni",
-"triangoli": 8
-},
-{
-"modello": "assets/ambiente/torre/torre_struttura.glb",
-"pezzo": [
-"torre_A_sostegni/torre_A_sostegni"
-],
-"punto": [
-26.271,
-5.978,
--18.021
-],
-"misure_m": [
-0.07,
-0.043,
-0.192
-],
-"dimensione_m": 0.209,
-"distacco_mm": 4.6,
-"vicino": "assets/ambiente/torre/torre_struttura.glb|torre_A_sostegni/torre_A_sostegni",
-"triangoli": 11
-},
-{
-"modello": "assets/ambiente/torre/torre_struttura.glb",
-"pezzo": [
-"torre_A_sostegni/torre_A_sostegni"
-],
-"punto": [
-26.337,
-5.978,
--18.012
-],
-"misure_m": [
-0.165,
-0.043,
-0.304
-],
-"dimensione_m": 0.349,
-"distacco_mm": 4.6,
-"vicino": "assets/ambiente/torre/torre_struttura.glb|torre_A_sostegni/torre_A_sostegni",
-"triangoli": 26
-},
-{
-"modello": "assets/ambiente/torre/torre_struttura.glb",
-"pezzo": [
-"torre_A_sostegni/torre_A_sostegni"
-],
-"punto": [
-26.337,
-8.978,
--18.012
-],
-"misure_m": [
-0.165,
-0.043,
-0.304
-],
-"dimensione_m": 0.349,
-"distacco_mm": 6.1,
-"vicino": "assets/ambiente/torre/torre_struttura.glb|torre_A_sostegni/torre_A_sostegni",
-"triangoli": 27
-},
-{
-"modello": "assets/ambiente/torre/torre_struttura.glb",
-"pezzo": [
-"torre_A_sostegni/torre_A_sostegni"
-],
-"punto": [
 26.332,
 3.309,
 -11.915
@@ -7703,46 +7363,6 @@
 "torre_A_sostegni/torre_A_sostegni"
 ],
 "punto": [
-27.641,
-5.978,
--20.225
-],
-"misure_m": [
-0.231,
-0.043,
-0.289
-],
-"dimensione_m": 0.373,
-"distacco_mm": 4.6,
-"vicino": "assets/ambiente/torre/torre_struttura.glb|torre_A_sostegni/torre_A_sostegni",
-"triangoli": 19
-},
-{
-"modello": "assets/ambiente/torre/torre_struttura.glb",
-"pezzo": [
-"torre_A_sostegni/torre_A_sostegni"
-],
-"punto": [
-27.66,
-8.978,
--20.933
-],
-"misure_m": [
-0.235,
-0.045,
-0.283
-],
-"dimensione_m": 0.37,
-"distacco_mm": 6.5,
-"vicino": "assets/ambiente/torre/torre_struttura.glb|torre_A_sostegni/torre_A_sostegni",
-"triangoli": 20
-},
-{
-"modello": "assets/ambiente/torre/torre_struttura.glb",
-"pezzo": [
-"torre_A_sostegni/torre_A_sostegni"
-],
-"punto": [
 27.583,
 -2.683,
 -9.827
@@ -7763,46 +7383,6 @@
 "torre_A_sostegni/torre_A_sostegni"
 ],
 "punto": [
-27.64,
-5.973,
--20.115
-],
-"misure_m": [
-0.069,
-0.031,
-0.083
-],
-"dimensione_m": 0.112,
-"distacco_mm": 4.6,
-"vicino": "assets/ambiente/torre/torre_struttura.glb|torre_A_sostegni/torre_A_sostegni",
-"triangoli": 10
-},
-{
-"modello": "assets/ambiente/torre/torre_struttura.glb",
-"pezzo": [
-"torre_A_sostegni/torre_A_sostegni"
-],
-"punto": [
-27.65,
-8.968,
--20.805
-],
-"misure_m": [
-0.055,
-0.025,
-0.075
-],
-"dimensione_m": 0.097,
-"distacco_mm": 6.8,
-"vicino": "assets/ambiente/torre/torre_struttura.glb|torre_A_sostegni/torre_A_sostegni",
-"triangoli": 8
-},
-{
-"modello": "assets/ambiente/torre/torre_struttura.glb",
-"pezzo": [
-"torre_A_sostegni/torre_A_sostegni"
-],
-"punto": [
 27.736,
 -2.725,
 -9.883
@@ -7816,26 +7396,6 @@
 "distacco_mm": 6.1,
 "vicino": "assets/ambiente/torre/torre_struttura.glb|torre_A_sostegni/torre_A_sostegni",
 "triangoli": 16
-},
-{
-"modello": "assets/ambiente/torre/torre_struttura.glb",
-"pezzo": [
-"torre_A_sostegni/torre_A_sostegni"
-],
-"punto": [
-27.736,
-8.978,
--21.0
-],
-"misure_m": [
-0.102,
-0.045,
-0.083
-],
-"dimensione_m": 0.139,
-"distacco_mm": 6.5,
-"vicino": "assets/ambiente/torre/torre_struttura.glb|torre_A_sostegni/torre_A_sostegni",
-"triangoli": 5
 },
 {
 "modello": "assets/ambiente/torre/torre_struttura.glb",
@@ -7883,66 +7443,6 @@
 "torre_A_sostegni/torre_A_sostegni"
 ],
 "punto": [
-27.975,
-8.978,
--20.358
-],
-"misure_m": [
-0.302,
-0.045,
-0.167
-],
-"dimensione_m": 0.348,
-"distacco_mm": 6.5,
-"vicino": "assets/ambiente/torre/torre_struttura.glb|torre_A_sostegni/torre_A_sostegni",
-"triangoli": 25
-},
-{
-"modello": "assets/ambiente/torre/torre_struttura.glb",
-"pezzo": [
-"torre_A_sostegni/torre_A_sostegni"
-],
-"punto": [
-27.988,
-5.978,
--19.663
-],
-"misure_m": [
-0.304,
-0.043,
-0.165
-],
-"dimensione_m": 0.349,
-"distacco_mm": 4.6,
-"vicino": "assets/ambiente/torre/torre_struttura.glb|torre_A_sostegni/torre_A_sostegni",
-"triangoli": 25
-},
-{
-"modello": "assets/ambiente/torre/torre_struttura.glb",
-"pezzo": [
-"torre_A_sostegni/torre_A_sostegni"
-],
-"punto": [
-27.979,
-5.978,
--19.729
-],
-"misure_m": [
-0.189,
-0.043,
-0.069
-],
-"dimensione_m": 0.206,
-"distacco_mm": 4.6,
-"vicino": "assets/ambiente/torre/torre_struttura.glb|torre_A_sostegni/torre_A_sostegni",
-"triangoli": 10
-},
-{
-"modello": "assets/ambiente/torre/torre_struttura.glb",
-"pezzo": [
-"torre_A_sostegni/torre_A_sostegni"
-],
-"punto": [
 27.914,
 -2.691,
 -10.334
@@ -7956,26 +7456,6 @@
 "distacco_mm": 6.1,
 "vicino": "assets/ambiente/torre/torre_struttura.glb|torre_A_sostegni/torre_A_sostegni",
 "triangoli": 6
-},
-{
-"modello": "assets/ambiente/torre/torre_struttura.glb",
-"pezzo": [
-"torre_A_sostegni/torre_A_sostegni"
-],
-"punto": [
-27.988,
-8.978,
--20.417
-],
-"misure_m": [
-0.184,
-0.045,
-0.058
-],
-"dimensione_m": 0.199,
-"distacco_mm": 6.5,
-"vicino": "assets/ambiente/torre/torre_struttura.glb|torre_A_sostegni/torre_A_sostegni",
-"triangoli": 8
 },
 {
 "modello": "assets/ambiente/torre/torre_struttura.glb",
@@ -8523,26 +8003,6 @@
 "torre_A_sostegni/torre_A_sostegni"
 ],
 "punto": [
-34.012,
--0.022,
--10.337
-],
-"misure_m": [
-0.304,
-0.043,
-0.165
-],
-"dimensione_m": 0.349,
-"distacco_mm": 6.1,
-"vicino": "assets/ambiente/torre/torre_struttura.glb|torre_A_sostegni/torre_A_sostegni",
-"triangoli": 29
-},
-{
-"modello": "assets/ambiente/torre/torre_struttura.glb",
-"pezzo": [
-"torre_A_sostegni/torre_A_sostegni"
-],
-"punto": [
 34.167,
 3.162,
 -19.975
@@ -8576,26 +8036,6 @@
 "distacco_mm": 7.0,
 "vicino": "assets/ambiente/torre/torre_struttura.glb|torre_A_sostegni/torre_A_sostegni",
 "triangoli": 56
-},
-{
-"modello": "assets/ambiente/torre/torre_struttura.glb",
-"pezzo": [
-"torre_A_sostegni/torre_A_sostegni"
-],
-"punto": [
-33.994,
--0.022,
--10.268
-],
-"misure_m": [
-0.194,
-0.043,
-0.069
-],
-"dimensione_m": 0.211,
-"distacco_mm": 6.1,
-"vicino": "assets/ambiente/torre/torre_struttura.glb|torre_A_sostegni/torre_A_sostegni",
-"triangoli": 13
 },
 {
 "modello": "assets/ambiente/torre/torre_struttura.glb",
@@ -8763,66 +8203,6 @@
 "torre_A_sostegni/torre_A_sostegni"
 ],
 "punto": [
-34.278,
--0.022,
--9.701
-],
-"misure_m": [
-0.091,
-0.043,
-0.08
-],
-"dimensione_m": 0.129,
-"distacco_mm": 6.1,
-"vicino": "assets/ambiente/torre/torre_struttura.glb|torre_A_sostegni/torre_A_sostegni",
-"triangoli": 5
-},
-{
-"modello": "assets/ambiente/torre/torre_struttura.glb",
-"pezzo": [
-"torre_A_sostegni/torre_A_sostegni"
-],
-"punto": [
-34.359,
--0.022,
--9.775
-],
-"misure_m": [
-0.231,
-0.043,
-0.289
-],
-"dimensione_m": 0.373,
-"distacco_mm": 6.1,
-"vicino": "assets/ambiente/torre/torre_struttura.glb|torre_A_sostegni/torre_A_sostegni",
-"triangoli": 20
-},
-{
-"modello": "assets/ambiente/torre/torre_struttura.glb",
-"pezzo": [
-"torre_A_sostegni/torre_A_sostegni"
-],
-"punto": [
-34.361,
--0.03,
--9.9
-],
-"misure_m": [
-0.053,
-0.026,
-0.073
-],
-"dimensione_m": 0.094,
-"distacco_mm": 6.4,
-"vicino": "assets/ambiente/torre/torre_struttura.glb|torre_A_sostegni/torre_A_sostegni",
-"triangoli": 8
-},
-{
-"modello": "assets/ambiente/torre/torre_struttura.glb",
-"pezzo": [
-"torre_A_sostegni/torre_A_sostegni"
-],
-"punto": [
 34.402,
 6.317,
 -20.887
@@ -8903,26 +8283,6 @@
 "torre_A_sostegni/torre_A_sostegni"
 ],
 "punto": [
-35.663,
-8.978,
--11.988
-],
-"misure_m": [
-0.165,
-0.043,
-0.304
-],
-"dimensione_m": 0.349,
-"distacco_mm": 4.6,
-"vicino": "assets/ambiente/torre/torre_struttura.glb|torre_A_sostegni/torre_A_sostegni",
-"triangoli": 27
-},
-{
-"modello": "assets/ambiente/torre/torre_struttura.glb",
-"pezzo": [
-"torre_A_sostegni/torre_A_sostegni"
-],
-"punto": [
 35.668,
 6.309,
 -18.085
@@ -8934,26 +8294,6 @@
 ],
 "dimensione_m": 0.103,
 "distacco_mm": 10.2,
-"vicino": "assets/ambiente/torre/torre_struttura.glb|torre_A_sostegni/torre_A_sostegni",
-"triangoli": 7
-},
-{
-"modello": "assets/ambiente/torre/torre_struttura.glb",
-"pezzo": [
-"torre_A_sostegni/torre_A_sostegni"
-],
-"punto": [
-35.732,
-8.978,
--11.982
-],
-"misure_m": [
-0.065,
-0.043,
-0.185
-],
-"dimensione_m": 0.201,
-"distacco_mm": 4.6,
 "vicino": "assets/ambiente/torre/torre_struttura.glb|torre_A_sostegni/torre_A_sostegni",
 "triangoli": 7
 },
@@ -9096,46 +8436,6 @@
 "distacco_mm": 7.9,
 "vicino": "assets/ambiente/torre/torre_struttura.glb|torre_A_sostegni/torre_A_sostegni",
 "triangoli": 12
-},
-{
-"modello": "assets/ambiente/torre/torre_struttura.glb",
-"pezzo": [
-"torre_A_sostegni/torre_A_sostegni"
-],
-"punto": [
-36.115,
-8.973,
--11.64
-],
-"misure_m": [
-0.086,
-0.032,
-0.07
-],
-"dimensione_m": 0.116,
-"distacco_mm": 4.6,
-"vicino": "assets/ambiente/torre/torre_struttura.glb|torre_A_sostegni/torre_A_sostegni",
-"triangoli": 10
-},
-{
-"modello": "assets/ambiente/torre/torre_struttura.glb",
-"pezzo": [
-"torre_A_sostegni/torre_A_sostegni"
-],
-"punto": [
-36.219,
-8.978,
--11.641
-],
-"misure_m": [
-0.276,
-0.043,
-0.23
-],
-"dimensione_m": 0.362,
-"distacco_mm": 4.6,
-"vicino": "assets/ambiente/torre/torre_struttura.glb|torre_A_sostegni/torre_A_sostegni",
-"triangoli": 11
 },
 {
 "modello": "assets/ambiente/torre/torre_struttura.glb",
@@ -9303,46 +8603,6 @@
 "torre_A_sostegni/torre_A_sostegni"
 ],
 "punto": [
-36.408,
-5.978,
--11.972
-],
-"misure_m": [
-0.067,
-0.045,
-0.296
-],
-"dimensione_m": 0.306,
-"distacco_mm": 6.5,
-"vicino": "assets/ambiente/torre/torre_struttura.glb|torre_A_sostegni/torre_A_sostegni",
-"triangoli": 10
-},
-{
-"modello": "assets/ambiente/torre/torre_struttura.glb",
-"pezzo": [
-"torre_A_sostegni/torre_A_sostegni"
-],
-"punto": [
-36.419,
-5.978,
--11.995
-],
-"misure_m": [
-0.061,
-0.045,
-0.198
-],
-"dimensione_m": 0.212,
-"distacco_mm": 6.5,
-"vicino": "assets/ambiente/torre/torre_struttura.glb|torre_A_sostegni/torre_A_sostegni",
-"triangoli": 8
-},
-{
-"modello": "assets/ambiente/torre/torre_struttura.glb",
-"pezzo": [
-"torre_A_sostegni/torre_A_sostegni"
-],
-"punto": [
 36.524,
 3.272,
 -18.089
@@ -9396,46 +8656,6 @@
 "distacco_mm": 7.0,
 "vicino": "assets/ambiente/torre/torre_struttura.glb|torre_A_sostegni/torre_A_sostegni",
 "triangoli": 19
-},
-{
-"modello": "assets/ambiente/torre/torre_struttura.glb",
-"pezzo": [
-"torre_A_sostegni/torre_A_sostegni"
-],
-"punto": [
-36.806,
-5.968,
--11.65
-],
-"misure_m": [
-0.078,
-0.026,
-0.057
-],
-"dimensione_m": 0.1,
-"distacco_mm": 6.8,
-"vicino": "assets/ambiente/torre/torre_struttura.glb|torre_A_sostegni/torre_A_sostegni",
-"triangoli": 8
-},
-{
-"modello": "assets/ambiente/torre/torre_struttura.glb",
-"pezzo": [
-"torre_A_sostegni/torre_A_sostegni"
-],
-"punto": [
-36.933,
-5.978,
--11.66
-],
-"misure_m": [
-0.283,
-0.045,
-0.235
-],
-"dimensione_m": 0.37,
-"distacco_mm": 6.5,
-"vicino": "assets/ambiente/torre/torre_struttura.glb|torre_A_sostegni/torre_A_sostegni",
-"triangoli": 23
 },
 {
 "modello": "assets/ambiente/torre/torre_struttura.glb",
@@ -9563,26 +8783,6 @@
 "torre_A_sostegni/torre_A_sostegni"
 ],
 "punto": [
-36.995,
-5.978,
--11.733
-],
-"misure_m": [
-0.093,
-0.045,
-0.108
-],
-"dimensione_m": 0.149,
-"distacco_mm": 6.5,
-"vicino": "assets/ambiente/torre/torre_struttura.glb|torre_A_sostegni/torre_A_sostegni",
-"triangoli": 9
-},
-{
-"modello": "assets/ambiente/torre/torre_struttura.glb",
-"pezzo": [
-"torre_A_sostegni/torre_A_sostegni"
-],
-"punto": [
 37.808,
 -3.07,
 -17.89
@@ -9603,39 +8803,19 @@
 "torre_A_sostegni/torre_A_sostegni"
 ],
 "punto": [
-38.057,
-5.101,
+39.027,
+5.741,
 -14.996
 ],
 "misure_m": [
-0.101,
-0.08,
-0.08
-],
-"dimensione_m": 0.151,
-"distacco_mm": 2.4,
-"vicino": "assets/ambiente/torre/torre_struttura.glb|torre_A_sostegni/torre_A_sostegni",
-"triangoli": 32
-},
-{
-"modello": "assets/ambiente/torre/torre_struttura.glb",
-"pezzo": [
-"torre_A_sostegni/torre_A_sostegni"
-],
-"punto": [
-39.064,
-5.755,
--14.996
-],
-"misure_m": [
-1.966,
-1.392,
+2.04,
+1.421,
 0.3
 ],
-"dimensione_m": 2.427,
-"distacco_mm": 2.4,
-"vicino": "assets/ambiente/torre/torre_struttura.glb|torre_A_sostegni/torre_A_sostegni",
-"triangoli": 56
+"dimensione_m": 2.504,
+"distacco_mm": null,
+"vicino": "",
+"triangoli": 116
 },
 {
 "modello": "assets/ambiente/torre/torre_struttura.glb",
@@ -9644,23 +8824,23 @@
 ],
 "punto": [
 39.71,
--15.026,
+-15.033,
 -16.673
 ],
 "misure_m": [
 0.711,
-1.39,
+1.404,
 0.3
 ],
-"dimensione_m": 1.59,
+"dimensione_m": 1.602,
 "distacco_mm": 4.0,
 "vicino": "assets/ambiente/torre/torre_scivoli.glb|discesa_5_0/discesa_5_0",
-"triangoli": 106
+"triangoli": 134
 }
 ]
 },
 "inseguimento": {
-"impronta": "80c786a8d50743116de266679d818ce452660a4766cb9fd127228cb644a374d9",
+"impronta": "51fa516c8caf5df0405dbe03bac24ef1a0a60412d00d84bed8901978236706b3",
 "casi": [
 {
 "modello": "assets/ambiente/inseguimento/inseguimento_mobili.glb",
@@ -10537,7 +9717,7 @@
 ]
 },
 "tecnici": {
-"impronta": "ebd8a6a2cb9c1f0a8a36e0627cc77ad9aab4fe45a991169aa87420b23383c64f",
+"impronta": "8ac60cf6e1575100c4dbd02d58e1d2c09e99e64ef6f54184e3a6ea08bc5aae1e",
 "casi": [
 {
 "modello": "assets/ambienti_tecnici/arredo_risalita/arredo_risalita.gltf",
@@ -10702,23 +9882,23 @@
 ]
 },
 "assets/ambiente/angoli_sala/angolo_palloni.gltf": {
-"impronta": "d2b393703e739856e73e0bf9ff7b16b1bae0c5dd7c299c5abae2b791c4041005",
+"impronta": "26a6df01309fdf15b7e817f49e4f25897ee216d2de45d60a45e586212362d7b2",
 "casi": []
 },
 "assets/ambiente/angoli_sala/angolo_scatoloni.gltf": {
-"impronta": "d7959ba539fcec9ce992f713081de041eee8599eb5b76377ae1be1c4b55d6534",
+"impronta": "af812817b93c1b38aaf3e3f6fd827abff95b35d6687d94802111e03d9e3a7815",
 "casi": []
 },
 "assets/ambiente/dettagli/gltf/cartelli.gltf": {
-"impronta": "389bc7f15c94999bf92ebb58169b2fcb60ea7cdbdaefa24868e3d73266f33e64",
+"impronta": "32cb93d317e1f91f16947c021645a56b698a3d4cc87fc8e65ea3f5fc9dbd9c32",
 "casi": []
 },
 "assets/ambiente/dettagli/gltf/catene_corde.gltf": {
-"impronta": "4e75b5de1e79d066e7c9bfe02232608ee13bb1562a56bd0feee83264ddc73a62",
+"impronta": "6a3eac25db84b27f9f4c2533c540f1c698617030f0bea01efbb57eb73216baf1",
 "casi": []
 },
 "assets/ambiente/dettagli/gltf/cavi.gltf": {
-"impronta": "ee6b0b667ebfd3c7e1f748f827e85f81b9f574446dc268be17fb26fe7e75a53b",
+"impronta": "e3c217d8ad5f8f6af4217983bd8dbdca158eb2e8f959c7b0d571a2b0f479b61f",
 "casi": [
 {
 "modello": "assets/ambiente/dettagli/gltf/cavi.gltf",
@@ -10763,27 +9943,27 @@
 ]
 },
 "assets/ambiente/dettagli/gltf/detriti.gltf": {
-"impronta": "072414ded39a6bb33802dd2e56a935d52f9cba6dfc2e72002306599d487ebd14",
+"impronta": "29324842582011f0a357d5ef25c259784c34e0ae66b3c2974714bd1fee273bfb",
 "casi": []
 },
 "assets/ambiente/dettagli/gltf/elettrico.gltf": {
-"impronta": "013067e0863ea4fefb45704bffed774dc528bf7dd928896b73b517e96f1f026b",
+"impronta": "6b94656470c76e57da2824aed51388fa31e8b0c36bdcc977f444ab0947a361aa",
 "casi": []
 },
 "assets/ambiente/dettagli/gltf/lampade.gltf": {
-"impronta": "6f7395366c9c3f5d6d925a9d6de8ed0f5733a5ced00a254b678c749c3c8baf01",
+"impronta": "8fb9948122473378e40b91fee3c1f82e93e87ec80522714316301c0e7e5c80b6",
 "casi": []
 },
 "assets/ambiente/dettagli/gltf/organico.gltf": {
-"impronta": "4aac37e1e799366de09b5c816668faf2170c04fa85477200e96b0fcaf39094b5",
+"impronta": "d885e86c178151d2dd8892171b7e39529d30f8193dabbf257957b316dc304be8",
 "casi": []
 },
 "assets/ambiente/dettagli/gltf/tubi.gltf": {
-"impronta": "9b1c35da2716d85dcf83a3fe6313329c8189a1258633be6aec4a2464d673c641",
+"impronta": "e3909fe08a17b1e3c19e0854b9585a4cccfbf7716814feef1279167674ae2635",
 "casi": []
 },
 "assets/ambienti_interni/corridoio.gltf": {
-"impronta": "60c83e73abd437ad00fb7784633a99ad1a2f8affade2b251bcebc2d6e935491b",
+"impronta": "fe02740530b54fa1a4abba7d17a3f94f515fc542c4f692d211f0d5bfc7137840",
 "casi": [
 {
 "modello": "assets/ambienti_interni/corridoio.gltf",
@@ -10808,7 +9988,7 @@
 ]
 },
 "assets/ambienti_interni/spogliatoi.gltf": {
-"impronta": "a73b5c31b3942507893693fd595a949ab4e009ab39d9c4bf4018cd5e934932c5",
+"impronta": "59da0a4e78d68bd304dff96a4538ed99292ed2e0ded26be98a2fc77bac26f41d",
 "casi": [
 {
 "modello": "assets/ambienti_interni/spogliatoi.gltf",
@@ -11053,7 +10233,7 @@
 ]
 },
 "assets/ambienti_interni/stanzino.gltf": {
-"impronta": "5989835e75eb95bc0444f165a1a9e7f7a6ca25f2d1f1ac50cabd326c4ecad9e7",
+"impronta": "af9c70309d59bd4c0f224fb49c4f28cdf67d2f4120181fe519f01f54dd20e7db",
 "casi": [
 {
 "modello": "assets/ambienti_interni/stanzino.gltf",
@@ -11098,7 +10278,7 @@
 ]
 },
 "assets/ambienti_tecnici/corridoio_fiume/corridoio_fiume.gltf": {
-"impronta": "3ba67abf2f0346bed814c3ebb7d68d7ff815a578dc851760e1bf962d031f5b72",
+"impronta": "2250eddc8b5e6dacb6750828e3cb99a89ca3562c99d21ce1a8b5ba0cf9b825b3",
 "casi": [
 {
 "modello": "assets/ambienti_tecnici/corridoio_fiume/corridoio_fiume.gltf",
@@ -11143,7 +10323,7 @@
 ]
 },
 "assets/ambienti_tecnici/stanza_pozze/stanza_pozze.gltf": {
-"impronta": "04557f0107a5975f5e3414a18b6a2548f5d9645255049e81901d0575aeb84ffb",
+"impronta": "5b4f1bb97bc79563519b02218ce98db61cc807c5ec92e44892c71b3ed6fbd523",
 "casi": [
 {
 "modello": "assets/ambienti_tecnici/stanza_pozze/stanza_pozze.gltf",
@@ -11329,59 +10509,59 @@
 ]
 },
 "assets/enigma_acquari/cilindro_base.glb": {
-"impronta": "16018dca3e07dc93ac6474195b1ad4ae3e77332a46f31e60fb029719b6181fc3",
+"impronta": "a801b10c5853796d1f9e5081bf42c66ce41d9307cad2d7febd789762f36b4c3f",
 "casi": []
 },
 "assets/enigma_acquari/cilindro_base_bassa.glb": {
-"impronta": "09cd795c7657b011eb52d16cd12d24950e7532a78bbb82470318e9bf18cc1e22",
+"impronta": "dd405ce754fcbb78c6cf895732f5a0ea2601eadfd0a8141a021abb82ea7c72a8",
 "casi": []
 },
 "assets/enigma_acquari/lampada_gabbia.glb": {
-"impronta": "ad0f2470f19af411c3de48e5d8db3b98bf113f22ecc824cccfded6d3dcba462f",
+"impronta": "4187bff073d14db5a079ebd7990742caf47d3cb742652c1d0350683970eb19c4",
 "casi": []
 },
 "assets/models/mascotte/jilly/insegna.glb": {
-"impronta": "7fb73da3580bfa188b75282f2b02e12db277f39af1549e98a10fe05765609ff3",
+"impronta": "1a7f50568361248c79e207d860ff212bfef784f5e0a90190c1c11bbca300f51a",
 "casi": []
 },
 "assets/models/mascotte/jilly/manifesto.glb": {
-"impronta": "9eef71d32c6482826c85b644e6b92d6ec7d81a8da19d2e0918206769868f82ba",
+"impronta": "bcb5643d858f78003de5d2d2aaa6918db8733341127c5351a40093f809006629",
 "casi": []
 },
 "assets/models/mascotte/jilly/manifesto_rovinato.glb": {
-"impronta": "73dbae0fa9a34bef6772fd568176fedbac051d9368ba001952f858bdec9e69cc",
+"impronta": "074916b0ee069f5ab0ca7827ec6146dafb663e8f0140393911a6f950d5569e5e",
 "casi": []
 },
 "assets/models/mascotte/jilly/targa.glb": {
-"impronta": "ae463f5b5b95b61dd9c5c49c57f188792dcd4b6471a8822558983ea6dc809afd",
+"impronta": "05c0d554035cf94df39dc97d2cf51f6eda7c5ef12d73d9a6249c47ba4a6fb485",
 "casi": []
 },
 "assets/models/mascotte/jilly_nuova/insegna.glb": {
-"impronta": "7b4e872b8d20d112fc7b7453fcf6e53efc03c72a5d34ef19c4c99780fa459a6d",
+"impronta": "e5934adeb9bf49c5aa899ccb313f50b44973d11171f8c1e3e6a0fd6cd5e9e9ff",
 "casi": []
 },
 "assets/models/mascotte/jilly_nuova/targa.glb": {
-"impronta": "fbf38406cd064b7d62a5cfb63ed056ff872ffb9d334f33415700f2ab68a26f9b",
+"impronta": "c831b0ebe2d0f8c5b4acb4f23e4d8127e7ac20f70782d591ea09c82c808d7d33",
 "casi": []
 },
 "assets/models/polaroid/polaroid.glb": {
-"impronta": "7f7291667df571bcf0b1c098fc38f65c76d33f32c2f64af136c01837e225da4d",
+"impronta": "b73965700bfdafac479d8fa6ac3f12e21391347520d659fd851303743e4b1b89",
 "casi": []
 },
 "assets/models/zaino/guanto/guanto_destro.glb": {
-"impronta": "b19ce16c86d192826115fcb6d61b88e7015bc32d3dbe5b757d3a1e30e30f0ae1",
+"impronta": "916f98e9e12ee526f550d1fe0a2051e1443fc6d1d1c097f2e0175915881707d4",
 "casi": []
 },
 "assets/models/zaino/mano_impugnatura/mano_impugnatura.gltf": {
-"impronta": "7a5f8cf2db7c822775b32fb28648cf2a861fb7617b3270e4dd4907e1abb64f01",
+"impronta": "8f1ceb73c7bd2032d747a5a52099c6a51daf64fdb895f52a1e5d253f043019ad",
 "casi": []
 },
 "assets/models/zaino/mano_tubo/mano_tubo.gltf": {
-"impronta": "ac0fe4322f2584a0052890b5f2883374876065044792f62935b9d5758c9aeef7",
+"impronta": "869c4a5e026ee4472683b5a23842a4b44f94a60c296b807b527cd576a4f691ed",
 "casi": []
 },
 "assets/storia_disegni/pastello.glb": {
-"impronta": "778ac93a50b2ca93c9e6b7b3946b07d5ce96f2d82963acf9b7b22442b9a4f988",
+"impronta": "0dbc706390d935bfdb3f8459436ea30b94dc3e3fc7808d498d110cfef0c359d0",
 "casi": []
 }
 }

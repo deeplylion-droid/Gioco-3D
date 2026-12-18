@@ -85,9 +85,9 @@ Con `--appoggiate tools/ci/isole_appoggiate.txt` scrive anche l'elenco degli app
 
 Le coppie ammesse col vicino (le righe di `isole_ammesse.txt` con 5 campi) valgono anche nel gioco. Nel modello della torre gli scivoli, i canali e le grate sono collisioni (`-col`), fuori dal controllo: il sostegno intagliato risulta lontano da tutto. Nel gioco si vede il vicino vero; se è fra quelli della riga ed è entro i suoi mm in ogni istanza, il pezzo va fra gli appoggiati con la riga come motivo.
 
-Anche l'acqua è un appoggio: i nodi `acqua_…` e i segnaposto `…_acqua` della sala (la ciambella e le paperelle galleggiano su `sala_vasca_centrale_acqua`).
+Anche l'acqua è un appoggio: i nodi `acqua_…` e i segnaposto `…_acqua` della sala (la ciambella e le paperelle galleggiano su `sala_vasca_centrale_acqua`). Regge solo chi galleggia: un gruppo con l'acqua è a posto se il fondo degli altri suoi pezzi sta al pelo dell'acqua (entro 2 mm) o sotto. Una cosa che tocca l'acqua solo di lato o da sopra, col fondo più in alto, resta segnalata; una cosa vicina all'acqua ma a più di 2 mm non è nemmeno nel gruppo.
 
-Sull'unione `lavoro/revisione-0601` (18 dicembre) il passo A dà 0 staccati e 0 «non so», con 142 appoggiati: `nel_gioco_revisione_0601.md`.
+Sull'unione `lavoro/revisione-0601` (18 dicembre) il passo A dà 0 staccati e 0 «non so», con 103 appoggiati: `nel_gioco_revisione_0601.md`.
 
 ## Il gioco dell'intaglio della torre: 4 mm, ammessi (decisione del 18 dicembre)
 
@@ -95,7 +95,8 @@ Pedane, sostegni, grigliati e travi della torre sono intagliati attorno agli sci
 
 Sull'unione del 18 dicembre c'erano sostegni a 6,3-6,7 mm. Il tubo pieno che intaglia travi e sostegni (il vuoto dentro i tubi chiusi) era il cerchio circoscritto più il gioco, e attorno ai tubi da 18 lati sporgeva fino a 6,7 mm. Ora arriva solo alla parete, 1 mm dentro i lati del tubo vero: il fuori lo dà lo scivolo gonfiato. Gli anelli dei tiranti sulle colonne avevano 12 lati contro i 16 della colonna, ed entravano 1 cm nella colonna; ora hanno 16 lati e stanno a 0,5 mm.
 
-I pezzetti di sostegno che lo scivolo stacca dal resto restano a 2-4 mm dalla grata, o dal sostegno, tagliati dallo stesso scivolo: sono ammessi fino a 4,5 mm con la loro riga.
+Restavano poi 8 piastre di circa 30 cm a 3-4 mm dalla grata: erano le culle dei tubi chiusi sulle pedane, messe dove il fondo del tubo era già dentro la pedana, quindi nel buco intagliato della grata. Lì la culla non si fa più. Regola del coordinatore (18 dicembre): un avanzo del taglio sotto i 5 cm si toglie, un tratto vero di sostegno fra scivolo e grata si allunga fino a entrare 1 mm nella grata; niente righe ammesse per questi casi.
+Il tirante al muro sopra i gradini della bocca finiva sul braccetto senza toccarlo (2,4 mm): ora ha un manicotto sul capo, attorno al braccetto.
 
 Non si stringe, provato il 18 dicembre: con l'intaglio a -1 mm il posizionamento vede 41 compenetrazioni nuove degli scivoli, a 0,5 mm ne vede 11, coi collari a 0,5 mm ne vede 3. La prova f), «scivoli che entrano in pedane, travi o sostegni», misura il tratto di spigolo nel pieno, e sotto i 4 mm uno spigolo che striscia conta per centimetri.
 

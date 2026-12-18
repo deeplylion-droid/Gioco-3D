@@ -1194,6 +1194,10 @@ def sostieni(c, sp, pezzi, pedane, mensole_su, voli, campata=4.5, sbalzo=0.9, c_
                 # tubo 7; ricontrollo del 24 ottobre)
                 attacco(capo, 1 if capo == capi_alti[1] else -1, lat, 0.12 if GIOCO else 0.08)
                 c.cilindro(a_t + Vector((0.02, 0, 0)), capo, 0.05, 'metallo', seg=8, tappi=False)
+                # il manicotto sul capo del tirante, attorno al braccetto: il tirante finiva sul braccetto senza toccarlo
+                # (a 2,4 mm; controllo delle isole del 18 dicembre)
+                dt = (a_t - capo).normalized()
+                c.cilindro(capo - dt * 0.03, capo + dt * 0.06, 0.065, 'metallo', seg=8)
                 m = capo.lerp(a_t, 0.5)
                 c.cilindro(m - (a_t - capo).normalized() * 0.18, m + (a_t - capo).normalized() * 0.18, 0.08, 'gioco_rosso', seg=8)
                 c.scatola((XI1 - 0.03, a_t.y - 0.15, a_t.z - 0.15), (XI1 + 0.02, a_t.y + 0.15, a_t.z + 0.15), 'metallo')
@@ -1217,6 +1221,11 @@ def sostieni(c, sp, pezzi, pedane, mensole_su, voli, campata=4.5, sbalzo=0.9, c_
                 d = Vector((d.x, d.y, 0)).normalized()
                 lat = Vector((-d.y, d.x, 0))
                 alto = p.z - R_GROVIGLIO + 0.06
+                if alto < L + 0.02:
+                    # (il fondo del tubo è già dentro la pedana: la culla stava sotto il piano, nel buco intagliato della
+                    # grata, e l'intaglio la lasciava a pezzi staccati a 3-4 mm dalla grata; controllo delle isole del
+                    # 18 dicembre)
+                    continue
                 cen = Vector((p.x, p.y, (L + alto) / 2))
                 c.scatola_assi(cen, [d, lat, Vector((0, 0, 1))], (0.12, R_GROVIGLIO * 0.75, (alto - L) / 2), 'metallo')
         retti += [lung[i] for i in mensole_su.get(id(pts), [])]

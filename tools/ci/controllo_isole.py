@@ -142,7 +142,7 @@ def oggetti(p, spost=(0, 0, 0)):
                     if vv:
                         v = np.vstack(vv)
                         v = (np.c_[v, np.ones(len(v))] @ m.T)[:, :3] + np.array(spost)
-                        mesh.append((nome, v, np.vstack(tt), bool(MESHY.match(me.get("name", ""))) or bool(ACQUA.search(nodi[r].get("name", "")))))
+                        mesh.append((nome, v, np.vstack(tt), ("meshy" if MESHY.match(me.get("name", "")) else ("acqua" if ACQUA.search(nodi[r].get("name", "")) else ""))))
             for c in n.get("children", []):
                 pila.append((c, m))
         out.append((nodi[r].get("name", ""), mesh))
@@ -343,9 +343,18 @@ def staccati(isole, modello):
         l, h = lo[g].min(axis=0), hi[g].max(axis=0)
         return float(np.sqrt(((h - l) ** 2).sum())), l, h
     corpo = max(gruppi, key=lambda g: misura(g)[0])
+
+    def retto(g):
+        # un pezzo Meshy regge sempre; l'acqua regge solo chi galleggia: il fondo del resto del gruppo è al pelo
+        # dell'acqua o sotto (non una cosa appesa che la sfiora da sopra a più di 2 mm, né il gruppo dell'acqua da sola)
+        if any(isole[i].appoggio == "meshy" for i in g):
+            return True
+        acqua = [i for i in g if isole[i].appoggio == "acqua"]
+        resto = [i for i in g if isole[i].appoggio != "acqua"]
+        return bool(acqua) and (not resto or lo[resto][:, 1].min() <= hi[acqua][:, 1].max() + TOLLERANZA)
     casi = []
     for g in gruppi:
-        if g is corpo or lo[g][:, 1].min() - pavimento <= TOLLERANZA or any(isole[i].appoggio for i in g):
+        if g is corpo or lo[g][:, 1].min() - pavimento <= TOLLERANZA or retto(g):
             continue
         d, l, h = misura(g)
         if d < MINIMO:
