@@ -278,7 +278,7 @@ jobs:
         run: |
           set +e
           recinto="sudo -E systemd-run --scope --quiet $RECINTO_DEBUG --uid=$(id -u) --gid=$(id -g) nice -n 10 ionice -c3"
-          timeout 20m xvfb-run -a -s "-screen 0 640x360x24" $recinto godot --path godot --rendering-driver vulkan \
+          timeout 20m xvfb-run -a -s "-screen 0 640x360x24" $recinto "$(command -v godot)" --path godot --rendering-driver vulkan \
             --resolution 640x360 --script res://tests/run.gd -- res://tests/test_strati_luci.gd > godot_debug_strati.log 2>&1
           codice=$?
           grep -E 'PROVA STRATI|  ok  |  FAIL|RISULTATO|ERROR: BUG|SCRIPT ERROR' godot_debug_strati.log
@@ -295,13 +295,13 @@ jobs:
           L=godot_debug_$p.log
           # la memoria ogni 5 s, come nelle partenze (il picco va nell'esito)
           ( while sleep 5; do
-              pid=$(pgrep -f '^godot --path godot --rendering-driver vulkan' | tail -1)
+              pid=$(pgrep -f '^/[^ ]*/godot --path godot --rendering-driver vulkan' | tail -1)
               [ -n "$pid" ] && echo "MEM $(date +%T) rss=$(( $(awk '/VmRSS/{print $2}' /proc/$pid/status 2>/dev/null || echo 0) / 1024 )) MB libera=$(( $(awk '/MemAvailable/{print $2}' /proc/meminfo) / 1024 )) MB swap_usato=$(( ( $(awk '/SwapTotal/{print $2}' /proc/meminfo) - $(awk '/SwapFree/{print $2}' /proc/meminfo) ) / 1024 )) MB" >> mem_debug_$p.txt
             done ) &
           M=$!
           recinto="sudo -E systemd-run --scope --quiet $RECINTO_DEBUG --uid=$(id -u) --gid=$(id -g) nice -n 10 ionice -c3"
           set +e
-          timeout 110m xvfb-run -a -s "-screen 0 640x360x24" $recinto godot --path godot --rendering-driver vulkan \
+          timeout 110m xvfb-run -a -s "-screen 0 640x360x24" $recinto "$(command -v godot)" --path godot --rendering-driver vulkan \
             --resolution 640x360 -- --partenza=$p --preset=basso --muori-dopo=20 --resta=60 --fotogrammi=$FOTOGRAMMI \
             --registro-prova="$prova" > $L 2>&1
           codice=$?
