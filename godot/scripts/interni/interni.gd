@@ -135,7 +135,11 @@ func _prepara_ambienti() -> void:
 ## La lampada sopra la vasca lava-piedi davanti ai tornelli (scelta dell'utente del 18 ottobre, senza
 ## più la torcia): una plafoniera come le altre degli spogliatoi (la stessa del modello, appesa al
 ## soffitto), sempre accesa, con una luce bianca fredda da servizio sulla vasca e sui tornelli.
-const LAMPADA_TORNELLI := Vector3(9.7, 2.7, -13.4)   # il soffitto sopra il centro della vasca
+## Il punto è il centro della cima della cassa: appesa sotto l'ordinata del soffitto a y 13,86 (Blender), a 2,54 m, come
+## la plafoniera neon_spogliatoi_4 del modello sotto la sua. Prima la cima si calcolava con la y locale della cassa,
+## che è ruotata e scalata: la lampada finiva fra 2,20 e 2,30 m, dentro il tubo delle docce lava-piedi (controllo di
+## posizionamento del 18 dicembre).
+const LAMPADA_TORNELLI := Vector3(9.7, 2.54, -13.4)   # sotto l'ordinata sopra il centro della vasca
 
 
 func _lampada_tornelli() -> void:
@@ -146,8 +150,12 @@ func _lampada_tornelli() -> void:
 	var neon: Node3D = NEON_SCRIPT.new()
 	neon.name = "LampadaTornelli"
 	neon.set(&"colore", Color(0.85, 0.93, 1.0))
-	var alto := cassa.get_aabb().end.y
-	neon.transform = Transform3D(cassa.global_basis, LAMPADA_TORNELLI - Vector3(0.0, alto, 0.0))
+	# come la cassa del modello, spostata con la cima al centro in LAMPADA_TORNELLI (la sua aabb nello spazio di questo
+	# nodo: la cassa è ruotata, e la sua y locale non è l'altezza)
+	var rel := global_transform.affine_inverse() * cassa.global_transform
+	var box := rel * cassa.get_aabb()
+	var su := Vector3(box.get_center().x, box.end.y, box.get_center().z)
+	neon.transform = Transform3D(rel.basis, rel.origin + LAMPADA_TORNELLI - su)
 	for m in [cassa, tubi]:
 		var copia := MeshInstance3D.new()
 		copia.name = String(m.name).replace("neon_spogliatoi_4", "lampada")

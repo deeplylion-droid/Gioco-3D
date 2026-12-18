@@ -11,6 +11,7 @@ import bpy
 from mathutils import Vector, Matrix, Euler
 import ambienti1_lib as L
 import ambienti1_hq as HQ
+import isole_lib
 
 AI = L.AI
 MESHY = os.path.join(AI, 'meshy')
@@ -62,6 +63,45 @@ def col_ob(ob, sopra=0.0):
         else:
             lo[asse] -= sopra / sc
     L.col_scatola(tuple(lo), tuple(hi), matrice=mw)
+    return ob
+
+
+def attacca_isole(ob):
+    """I pezzi del modello staccati di pochi millimetri dal corpo si avvicinano fino a toccarlo (tools/blender/isole_lib.py)."""
+    print('isole attaccate', ob.name, isole_lib.attacca_isole(ob.data))
+    return ob
+
+
+def sistema_traverse_sedia(ob):
+    """Le due traverse della sedia di Meshy restavano a 7-9 cm dalle gambe (controllo delle isole del 18 dicembre):
+    ognuna va tra le due gambe del suo lato (davanti o dietro), all'altezza in cui le gambe ci sono, e ci entra di
+    1 cm per parte."""
+    me = ob.data
+    co = [v.co.copy() for v in me.vertices]
+    gr = isole_lib.isole(me)
+
+    def scatola(g):
+        return (Vector([min(co[i][k] for i in g) for k in range(3)]), Vector([max(co[i][k] for i in g) for k in range(3)]))
+    corpo = max(gr, key=lambda g: (scatola(g)[1] - scatola(g)[0]).length)
+    traverse = [g for g in gr if g is not corpo and (lambda lh: lh[1].x - lh[0].x > 0.3 and lh[1].y - lh[0].y < 0.03
+                                                      and lh[1].z - lh[0].z < 0.03)(scatola(g))]
+    quote = sorted((scatola(g)[0].z + scatola(g)[1].z) / 2 for g in traverse)
+    for g in traverse:
+        lo, hi = scatola(g)
+        c = (lo + hi) / 2
+        lato = 1 if c.y > 0 else -1
+        for z in [c.z] + quote:
+            gambe = [co[i] for i in corpo if abs(co[i].x) > 0.15 and co[i].y * lato > 0.05 and abs(co[i].z - z) < 0.015]
+            if len(gambe) > 8:
+                break
+        sx = [abs(p.x) for p in gambe if p.x < 0]; dx = [abs(p.x) for p in gambe if p.x > 0]
+        mezza = (min(sx) + min(dx)) / 2 + 0.01
+        y = sum(p.y for p in gambe) / len(gambe)
+        for i in g:
+            p = co[i]
+            me.vertices[i].co = Vector(((p.x - c.x) * mezza / ((hi.x - lo.x) / 2), p.y - c.y + y, p.z - c.z + z))
+    me.update()
+    print('traverse della sedia', len(traverse), quote)
     return ob
 
 
@@ -170,9 +210,15 @@ def soffitto_nave(nome, x0, x1, y0, y1, h, M, lungo='x', passo=1.25, mancanti=()
     n = max(1, round((a1 - a0) / passo)); pa = (a1 - a0) / n
     rnd = random.Random(seme)
     for i in range(n):
-        u0, u1 = a0 + i * pa + 0.006, a0 + (i + 1) * pa - 0.006
         z0 = h - 0.07 + rnd.uniform(-0.004, 0.004)
-        lo, hi = ((u0, b0 + 0.01, z0), (u1, b1 - 0.01, z0 + 0.02)) if lungo == 'x' else ((b0 + 0.01, u0, z0), (b1 - 0.01, u1, z0 + 0.02))
+        # un pannello senza ordinate accanto (senza travi, o vicino a quella tolta col pannello mancante) arriva ai
+        # muri e ci poggia: prima restava a 6-10 mm, staccato (controllo delle isole del 18 dicembre). Gli altri
+        # poggiano sulle ordinate e restano come prima. Tra un pannello e l'altro resta il giunto aperto.
+        appeso = travi and ((0 < i and i not in mancanti) or (i + 1 < n and i + 1 not in mancanti))
+        m = 0.0 if not appeso else 0.01
+        u0 = a0 + i * pa + (0.006 if i > 0 or appeso else 0.0)
+        u1 = a0 + (i + 1) * pa - (0.006 if i < n - 1 or appeso else 0.0)
+        lo, hi = ((u0, b0 + m, z0), (u1, b1 - m, z0 + 0.02)) if lungo == 'x' else ((b0 + m, u0, z0), (b1 - m, u1, z0 + 0.02))
         if i in mancanti:
             continue
         p = L.scatola(f'{nome}_pannello', lo, hi, M['soffitto_lamiera'], smussa=0.008)
@@ -427,7 +473,7 @@ def corridoio(M):
     # gioco stava davanti. Questo non ha tavole: la staffa (lato +x del modello) va contro il muro, il tubo di lato.
     # gli oggetti dove si passa hanno la collisione (controllo di posizionamento del 22 ottobre: si attraversavano)
     col_ob(attacca(HQ.metti('estintore', 'estintore_staffa', (9.6, 0.21, 0.84), (None, None, 0.62), rot_z=R(-90)), (0, -1, 0)))
-    col_ob(prop('cestino', 'cestino', (5.3, 2.3, 0), 30, 0.55, 'z'))
+    col_ob(attacca_isole(prop('cestino', 'cestino', (5.3, 2.3, 0), 30, 0.55, 'z')))
     prop('paperella', 'paperella', (13.9, 1.2, 0.0), 140, 0.09)
     col_ob(prop('pallone', 'pallone', (2.2, 0.6, 0), 0, 0.42))
     # le due valvole del corridoio sono in linea sul tubo grande del soffitto: tubo_grande_con_valvola
@@ -741,8 +787,13 @@ def spogliatoi(M):
     for k, x in enumerate((9.2, 10.2)):
         statico.append(L.cilindro('ugello_lavapiedi', (x, 13.4, 2.28), (x, 13.4, 2.2), 0.02, M['cromo']))
         L.vuoto(f'emit_lavapiedi_{k + 1}', (x, 13.4, 2.2), dim=0.2)
-    for xx in (CX0 + 0.06, CX1 - 0.06):
+    for xx, xm in ((CX0 + 0.06, CX0), (CX1 - 0.06, CX1)):
         statico.append(L.tubo_percorso('corrimano_lavapiedi', [(xx, 11.8, 0.95), (xx, 15.0, 0.95)], 0.02, M['cromo'], flange=False))
+        # tre staffe al muro con la rosetta (prima il corrimano stava a 4 cm dal muro senza sostegni)
+        for yy in (12.0, 13.4, 14.8):
+            statico.append(L.cilindro('corrimano_lavapiedi_staffa', (xx, yy, 0.95), (xm, yy, 0.95), 0.01, M['cromo'], seg=10))
+            dx = 0.01 if xm == CX0 else -0.01
+            statico.append(L.cilindro('corrimano_lavapiedi_rosetta', (xm + dx, yy, 0.95), (xm, yy, 0.95), 0.03, M['cromo'], seg=16))
 
     # tornello a tutta altezza (Meshy): telaio fisso e rotore separato con l'origine sul perno
     TY = 16.4; TX = 9.5
@@ -975,6 +1026,10 @@ def stanzino(M):
     while x < 13.1:
         rad.append(L.scatola('radiatore', (x, Y1 - 0.14, 0.12), (x + 0.04, Y1 - 0.05, 0.75), M['metallo_grezzo']))
         x += 0.07
+    # quattro staffe al muro (prima il radiatore stava a 2,5 cm dal muro senza niente che lo tenesse)
+    for xs in (11.86, 12.92):
+        for zs in (0.2, 0.68):
+            rad.append(L.scatola('radiatore_staffa', (xs, Y1 - 0.06, zs - 0.015), (xs + 0.03, Y1, zs + 0.015), M['metallo_grezzo']))
     statico.append(L.unisci('radiatore', rad))
     # cassetta del pronto soccorso a muro: alta 42 cm, così sporge 24 cm (con 60 cm sporgeva 34 cm, oltre i 25 della
     # regola per le cose a muro: controllo del 23 ottobre), appoggiata al muro e con la sua collisione
@@ -1020,7 +1075,7 @@ def stanzino(M):
     L.col_scatola((11.8, Y0, 0), (13.2, Y0 + 0.6, 0.78))
     prop('radio', 'radio', (12.95, Y0 + 0.3, 0.78), 190, 0.32)
     prop('ricetrasmittente', 'radio_ricetrasmittente', (12.35, Y0 + 0.35, 0.78), 0, 0.2, rot=(R(90), 0, 0))
-    col_ob(prop('sedia', 'sedia', (12.4, Y0 + 1.05, 0), 160, 0.88, 'z'))
+    col_ob(sistema_traverse_sedia(prop('sedia', 'sedia', (12.4, Y0 + 1.05, 0), 160, 0.88, 'z')))
     col_ob(attacca(HQ.metti('estintore_stanzino', 'estintore_staffa', (14.6, Y0 + 0.21, 0.82), (None, None, 0.62), rot_z=R(-90)), (0, -1, 0)))
     prop('ciabatta_stanzino', 'ciabatta', (14.2, 9.5, 0), 250, 0.27)
 

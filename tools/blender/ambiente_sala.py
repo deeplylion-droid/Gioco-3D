@@ -40,6 +40,9 @@ OGGETTI_HQ = os.path.join(RADICE, 'assets_src', 'ambiente', 'oggetti_hq')
 PANCA_HQ = os.path.join(RADICE, 'assets_src', 'ambienti_interni', 'meshy_hq', 'panca.glb')   # la panca degli spogliatoi
 # misure degli oggetti nuovi (gli altri sono in assets_src/ambiente/oggetti/meshy_oggetti.py)
 PICCOLI_1K = {'tubi_galleggianti'}   # lunghi ma sottili: bastano le texture da 1K come paperella, pallone, ciambella
+# modelli Meshy con un pezzo staccato dal corpo (controllo delle isole, revisione del 18 dicembre): il pezzo si
+# avvicina fino a toccarlo (tools/blender/isole_lib.py)
+ATTACCA_ISOLE = {'tubi_galleggianti'}
 MISURE_HQ = {'colonnina_ottone': ('z', 1.0), 'cestino_pesce': ('z', 1.0), 'cartello_pavimento_bagnato': ('z', 0.62),
              'panca': ('lungo', 2.0), 'lampione_braccio': ('z', 4.8), 'secchio_gigante': ('z', 1.6)}
 PALETTE_SALA = 'sala_a'
@@ -895,7 +898,9 @@ def altoparlanti(mats):
         else:
             c.scatola((x - 0.1, y + 0.08 * v, z - 0.1), (x + 0.1, y, z + 0.1), 'metallo')
         d = Vector((0, v, -0.25)).normalized()
-        pts = [b + d * 0.05, b + d * 0.45]
+        # (la tromba parte dalla faccia della staffa: prima cominciava 5 cm più avanti e restava staccata di 3,4 cm,
+        # controllo delle isole del 18 dicembre)
+        pts = [b, b + d * 0.40]
         u = Vector((1, 0, 0)); w = d.cross(u).normalized()
         for k in range(16):
             a0, a1 = 2 * math.pi * k / 16, 2 * math.pi * (k + 1) / 16
@@ -1059,6 +1064,7 @@ def schegge_a_terra(mats, zf_piscina):
     rnd = random.Random(19)
     c = K.Costruttore(mats)
     P = PISCINA
+    A = VASCA_ARRIVO
     for (x, y) in lastre_rotte_xy():
         for _ in range(9):
             px, py = x + rnd.gauss(0, 0.9), y + rnd.gauss(0, 0.9)
@@ -1072,7 +1078,10 @@ def schegge_a_terra(mats, zf_piscina):
             n = rnd.choice((3, 3, 4))
             pts = [(px + math.cos(a0 + 2 * math.pi * i / n + rnd.uniform(-0.4, 0.4)) * r * rnd.uniform(0.5, 1.0),
                     py + math.sin(a0 + 2 * math.pi * i / n + rnd.uniform(-0.4, 0.4)) * r * rnd.uniform(0.5, 1.0), z) for i in range(n)]
-            c.faccia_verso(pts, 'vetro_oblo', (0, 0, 1), uv=[(0.3 + 0.4 * rnd.random(), 0.3 + 0.4 * rnd.random()) for _ in pts])
+            uv = [(0.3 + 0.4 * rnd.random(), 0.3 + 0.4 * rnd.random()) for _ in pts]
+            if A['x0'] - 0.55 < px < A['x1'] + 0.55 and A['y0'] - 0.55 < py < A['y1'] + 0.55:
+                continue   # sopra la vasca d'arrivo e il suo bordo resterebbe a mezz'aria (tirati a sorte lo stesso: le altre non cambiano)
+            c.faccia_verso(pts, 'vetro_oblo', (0, 0, 1), uv=uv)
     ob = c.crea('sala_schegge_cupola')
     return ob
 
@@ -2033,7 +2042,7 @@ def offerte_vasca(mats):
         foglio(i, (cx + x, yf - 0.006, 0.6), (1, 0, 0), (0, 0, 1), curva=-0.004)
     for i, (x, y, rot) in ((1, (-0.75, yf - 0.45, 0.3)), (2, (0.9, yf - 0.5, -0.4))):
         foglio(i, (cx + x, y, 0.005), (math.cos(rot), math.sin(rot), 0), (-math.sin(rot), math.cos(rot), 0))
-    foglio(2, (cx - lx / 2 + 0.12 - 0.006 + (V['coping'] / 2 - 0.12) * 0, cy - 0.9, 0.55), (0, -1, 0), (0, 0, 1), curva=0.004)
+    foglio(2, (cx - lx / 2 + (V['coping'] / 2 - 0.12) - 0.006, cy - 0.9, 0.55), (0, -1, 0), (0, 0, 1), curva=-0.004)   # sulla faccia del fianco
     # conchiglie e stelle marine sugli angoli del coping (non davanti, dove ci sono le mani)
     for k, (x, y) in enumerate(((-lx / 2 + 0.2, ly / 2 - 0.2), (lx / 2 - 0.2, ly / 2 - 0.22), (-lx / 2 + 0.22, -ly / 2 + 0.25),
                                 (lx / 2 - 0.25, -ly / 2 + 0.2), (-1.6, ly / 2 - 0.15), (1.3, ly / 2 - 0.14))):
@@ -2711,10 +2720,28 @@ def insegna_neon(nome='sala_insegna_pesce', centro=(-3.0, Y1 - 0.05, 7.4), scala
     c.tubo(coda, 0.025, 'n', seg=8)
     occhio = [(cx + 0.55 * scala + math.cos(2 * math.pi * k / 16) * 0.08 * scala, cy, cz + 0.1 * scala + math.sin(2 * math.pi * k / 16) * 0.08 * scala) for k in range(17)]
     c.tubo(occhio, 0.02, 'n', seg=6)
+    bolle = []
     for k in range(3):  # bollicine
         bx, bz = cx + (1.35 + 0.25 * k) * scala, cz + (0.5 + 0.35 * k) * scala
-        c.tubo([(bx + math.cos(2 * math.pi * j / 12) * 0.07 * (k + 1), cy, bz + math.sin(2 * math.pi * j / 12) * 0.07 * (k + 1)) for j in range(13)], 0.018, 'n', seg=6)
-    return c.crea(nome)
+        anello = [(bx + math.cos(2 * math.pi * j / 12) * 0.07 * (k + 1), cy, bz + math.sin(2 * math.pi * j / 12) * 0.07 * (k + 1)) for j in range(13)]
+        c.tubo(anello, 0.018, 'n', seg=6)
+        bolle.append(anello)
+    # i distanziali che tengono i tubi al muro (revisione del 18 dicembre: il pesce, l'occhio e le bolle stavano a
+    # 2,5-3,4 cm dal muro senza niente): cilindretti di metallo scuro dal muro al tubo, come quelli delle altre insegne
+    muro = cy + 0.05 + 0.001
+    m_dist = bpy.data.materials.get('M_amb_distanziale') or bpy.data.materials.new('M_amb_distanziale')
+    m_dist.diffuse_color = (0.08, 0.08, 0.09, 1)
+    c2 = K.Costruttore(type('_D', (), {'lato': lambda self, n: 1.0, 'get': lambda self, n: m_dist})())
+    for (px, _py, pz) in [corpo[k] for k in (0, 10, 20, 30)] + [coda[1], coda[2]] + [occhio[0]] + [a[0] for a in bolle]:
+        c2.cilindro((px, cy, pz), (px, muro, pz), 0.006, 'd', seg=6)
+    ob = c.crea(nome)
+    dist = c2.crea(nome + '_distanziali')
+    # (un solo oggetto: i distanziali si uniscono al neon, ognuno col suo materiale)
+    bpy.ops.object.select_all(action='DESELECT')
+    dist.select_set(True); ob.select_set(True)
+    bpy.context.view_layer.objects.active = ob
+    bpy.ops.object.join()
+    return ob
 
 
 # ----------------------------------------------------------------------------- oggetti di scena (Meshy)
@@ -2783,6 +2810,10 @@ def importa_oggetto(nome):
         if o.name in bpy.data.objects and o is not ob and o.type != 'MESH':
             bpy.data.objects.remove(o, do_unlink=True)
     me = ob.data
+    if nome in ATTACCA_ISOLE:
+        # (revisione del 18 dicembre: un tubo del fascio stava a 2,8 cm dagli altri, a 1,5 cm nella sala; ora tocca)
+        import isole_lib
+        print('isole attaccate', nome, isole_lib.attacca_isole(me))
     xs = [v.co.x for v in me.vertices]; ys = [v.co.y for v in me.vertices]; zs = [v.co.z for v in me.vertices]
     asse, misura = MISURE[nome]
     dim = (max(xs) - min(xs), max(ys) - min(ys), max(zs) - min(zs))

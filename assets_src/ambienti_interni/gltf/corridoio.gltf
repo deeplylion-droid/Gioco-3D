@@ -1,6 +1,6 @@
 {
 	"asset":{
-		"generator":"Khronos glTF Blender I/O v5.2.40",
+		"generator":"Khronos glTF Blender I/O v5.3.43",
 		"version":"2.0"
 	},
 	"extensionsUsed":[
@@ -2804,7 +2804,7 @@
 			"count":10463,
 			"max":[
 				0.30006611347198486,
-				0.5499999523162842,
+				0.5544447302818298,
 				0.30046069622039795
 			],
 			"min":[
