@@ -6,7 +6,7 @@
 [ext_resource type="Script" path="res://scripts/player/reservoir_gauge.gd" id="5_g"]
 
 [node name="LanciaC1" type="Node3D"]
-editor_description = "La lancia dello zaino (scelta il 16 ottobre: C1, la lancia industriale rosso-arancio, a una mano). Mano destra: il guanto da cartone sull'impugnatura (scelta A dell'utente, 7 novembre: la lancia resta dov'è, la mano sinistra non c'è). Muzzle = centro dell'ugello: da qui esce il getto (pack.muzzle). Indicatore = finestrella col livello del serbatoio, sopra la canna davanti alla maniglia."
+editor_description = "La lancia dello zaino (scelta il 16 ottobre: C1, la lancia industriale rosso-arancio, a una mano). Mano destra: il guanto da cartone sull'impugnatura (scelta A dell'utente, 7 novembre: la lancia resta dov'è, la mano sinistra non c'è). Muzzle = centro dell'ugello: da qui esce il getto (pack.muzzle). Indicatore = tubicino verticale col livello del serbatoio, sul fianco sinistro della lancia (quello che si vede), sopra la mano, con la fascia chiara del quasi vuoto e una staffa che lo tiene alla lancia (build 0.6.0)."
 script = ExtResource("1_r")
 model_scene = ExtResource("2_m")
 view_offset = Vector3(0.24, -0.3, -1.15)
@@ -20,7 +20,10 @@ mani_col_materiale_del_modello = true
 [node name="Muzzle" type="Marker3D" parent="."]
 
 [node name="Indicatore" type="Node3D" parent="."]
-position = Vector3(0, 0.1, 0.13)
+position = Vector3(-0.125, 0.09, 0.5)
 script = ExtResource("5_g")
-length = 0.1
-radius = 0.022
+length = 0.18
+radius = 0.0285
+horizontal = false
+tacca_quasi_vuoto = 0.25
+attacco = Vector3(0.044, -0.075, 0)
