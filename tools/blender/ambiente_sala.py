@@ -1480,13 +1480,14 @@ def fossa_bimbi(mats):
             p = O + v * (j * 0.1)
             c.cilindro((ga, p.y, p.z), (gb, p.y, p.z), 0.005, 'torre', seg=5, tappi=False)
         return O + v * lunghezza
-    # lunga 1,2 m, il piede a 35 cm dal muro: in cima tocca il muro, in fondo il pavimento della fossa (2 mm)
+    # lunga 1,2 m, il piede a 35 cm dal muro: in cima tocca il muro, in fondo il pavimento della fossa (a 0,5 mm: a 2 mm
+    # restava al filo della tolleranza del controllo delle isole, 18 dicembre)
     lg, piede = 1.2, 0.35
     v = Vector((0, -piede, -math.sqrt(lg * lg - piede * piede))).normalized()
     w = Vector((1, 0, 0)).cross(v).normalized()
     sp = 0.02 * abs(w.y)                                # mezzo spessore (staffe 2 cm) verso il muro
-    O = Vector(((ga + gb) / 2, y1 - sp - 0.002, 0.0))
-    O.z = zf_ + 0.002 + 0.02 * abs(w.z) - v.z * lg       # il punto più basso a 2 mm dal fondo
+    O = Vector(((ga + gb) / 2, y1 - sp - 0.0005, 0.0))
+    O.z = zf_ + 0.0005 + 0.02 * abs(w.z) - v.z * lg      # il punto più basso a 0,5 mm dal fondo
     tratto(tuple(O), tuple(v), lg, 'a')
     def sporco(co):
         if co.z > -0.05:
@@ -2108,6 +2109,19 @@ def lampione_hq(mats, b, lamp, nome):
     c.cilindro(lb + Vector((0, 0, -0.07)), lb + Vector((0, 0, 0.06)), 0.065, 'lampadina', seg=16)
     c.disco(lb + Vector((0, 0, -0.07)), (0, 0, -1), 0.065, 'lampadina', seg=16)
     bulbo = c.crea(nome + '_bulbo')
+    # la lampadina nella sua sede: si avvicina al paralume del modello fino a toccarlo (prima restava a 35 mm,
+    # controllo delle isole del 18 dicembre)
+    from mathutils.kdtree import KDTree
+    kd = KDTree(len(me.vertices))
+    for i, v in enumerate(me.vertices):
+        kd.insert(v.co, i)
+    kd.balance()
+    d, a, pb = min(((r[2], r[0], v.co.copy()) for v in bulbo.data.vertices for r in (kd.find(bulbo.matrix_world @ v.co),)),
+                   key=lambda t: t[0])
+    if 0.001 < d < 0.1:
+        spinta = (a - bulbo.matrix_world @ pb).normalized() * (d - 0.0005)
+        bulbo.data.transform(Matrix.Translation(spinta))
+        print(f'lampione: lampadina spostata di {d * 1000:.1f} mm verso il paralume')
     ob = unisci([ob, bulbo], nome)
     senza_colori(ob)
     print(f'lampione HQ: scala x{k:.2f}, sbraccio {sbraccio * k:.2f} m (luce a {voluto.length:.2f}), '

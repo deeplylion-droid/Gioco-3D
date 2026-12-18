@@ -605,7 +605,7 @@
 		"dettaglio": "nello spazio di chi cammina, all'altezza della testa: a meno di 10 cm dall'asse del giocatore (20 cm sopra 1,2 m), fra 1.03 e 1.57 m sopra il pavimento (3 celle da 25 cm) (pavimento a y -27.00), senza collisione (si attraversa) (stato: sottomarino_t0)",
 		"firma": "|TorusMesh 0.54x0.08x0.54",
 		"motivo": "il battente del portello aperto dentro la camera stagna (è la porta stessa): il giocatore entra e lo chiude col volantino, poi la fine (24 ottobre, scelta 11A) [la stessa voce approvata, riagganciata il 17 dicembre alla posizione con cui il controllo la trova ora: z 21.0 invece di 21.5]",
-		"nodo": "Approdo/PortelloPerno/@MeshInstance3D@173867",
+		"nodo": "Approdo/PortelloPerno/@MeshInstance3D@172948",
 		"pos": [
 			-57.5,
 			-27.0,
@@ -620,7 +620,7 @@
 		"dettaglio": "nello spazio di chi cammina, all'altezza del busto: a meno di 10 cm dall'asse del giocatore (20 cm sopra 1,2 m), fra 1.18 e 1.22 m sopra il pavimento (15 celle da 25 cm) (pavimento a y -27.20), con la collisione (ci si sbatte contro) (stato: sottomarino_t0)",
 		"firma": "|CylinderMesh 0.05x4.35x0.05",
 		"motivo": "il corrimano della scala dell'approdo, a fianco di chi sale, all'altezza della mano",
-		"nodo": "Approdo/@MeshInstance3D@173848",
+		"nodo": "Approdo/@MeshInstance3D@172929",
 		"pos": [
 			-62.0,
 			-27.2,
@@ -649,7 +649,7 @@
 		"dettaglio": "nello spazio di chi cammina, all'altezza della testa: a meno di 10 cm dall'asse del giocatore (20 cm sopra 1,2 m), fra 1.27 e 1.57 m sopra il pavimento (10 celle da 25 cm) (pavimento a y -30.00), con la collisione (ci si sbatte contro) (stato: sottomarino_t0)",
 		"firma": "|ArrayMesh 2.49x0.30x0.58",
 		"motivo": "la fascia gialla e nera sopra la bocca della galleria di servizio bassa (1,25 m), passaggio basso voluto dall'utente (24 ottobre, scelta 4C): ci si passa accovacciati",
-		"nodo": "Galleria_425/@MeshInstance3D@174539",
+		"nodo": "Galleria_425/@MeshInstance3D@173620",
 		"pos": [
 			-37.0,
 			-30.0,
@@ -664,7 +664,7 @@
 		"dettaglio": "nello spazio di chi cammina, all'altezza della testa: a meno di 10 cm dall'asse del giocatore (20 cm sopra 1,2 m), fra 1.27 e 1.57 m sopra il pavimento (9 celle da 25 cm) (pavimento a y -30.00), con la collisione (ci si sbatte contro) (stato: sottomarino_t0)",
 		"firma": "|ArrayMesh 2.49x0.30x0.57",
 		"motivo": "la fascia gialla e nera sopra la bocca della galleria di servizio bassa (1,25 m), passaggio basso voluto dall'utente (24 ottobre, scelta 4C): ci si passa accovacciati",
-		"nodo": "Galleria_425/@MeshInstance3D@174538",
+		"nodo": "Galleria_425/@MeshInstance3D@173619",
 		"pos": [
 			-37.0,
 			-30.0,
@@ -693,7 +693,7 @@
 		"dettaglio": "nello spazio di chi cammina, all'altezza del busto: a meno di 10 cm dall'asse del giocatore (20 cm sopra 1,2 m), fra 1.21 e 1.25 m sopra il pavimento (9 celle da 25 cm) (pavimento a y -30.00), con la collisione (ci si sbatte contro) (stato: sottomarino_t0)",
 		"firma": "|BoxMesh 0.50x0.04x0.25",
 		"motivo": "la galleria di servizio bassa (1,25 m), passaggio basso voluto dall'utente (24 ottobre, scelta 4C): ci si passa accovacciati; i casi sono il soffitto basso, la fascia gialla e nera e le plafoniere sopra le bocche e dentro",
-		"nodo": "Galleria_425/@MeshInstance3D@174544",
+		"nodo": "Galleria_425/@MeshInstance3D@173625",
 		"pos": [
 			-30.75,
 			-30.0,
@@ -708,7 +708,7 @@
 		"dettaglio": "nello spazio di chi cammina, all'altezza del busto: a meno di 10 cm dall'asse del giocatore (20 cm sopra 1,2 m), fra 1.21 e 1.25 m sopra il pavimento (10 celle da 25 cm) (pavimento a y -30.00), con la collisione (ci si sbatte contro) (stato: sottomarino_t0)",
 		"firma": "|BoxMesh 0.50x0.04x0.25",
 		"motivo": "la galleria di servizio bassa (1,25 m), passaggio basso voluto dall'utente (24 ottobre, scelta 4C): ci si passa accovacciati; i casi sono il soffitto basso, la fascia gialla e nera e le plafoniere sopra le bocche e dentro",
-		"nodo": "Galleria_425/@MeshInstance3D@174542",
+		"nodo": "Galleria_425/@MeshInstance3D@173623",
 		"pos": [
 			-26.0,
 			-30.0,
@@ -737,7 +737,7 @@
 		"dettaglio": "nello spazio di chi cammina, all'altezza della testa: a meno di 10 cm dall'asse del giocatore (20 cm sopra 1,2 m), fra 1.27 e 1.57 m sopra il pavimento (11 celle da 25 cm) (pavimento a y -30.00), con la collisione (ci si sbatte contro) (stato: sottomarino_t0)",
 		"firma": "|ArrayMesh 1.13x0.30x2.30",
 		"motivo": "la fascia gialla e nera sopra la bocca della galleria di servizio bassa (1,25 m), passaggio basso voluto dall'utente (24 ottobre, scelta 4C): ci si passa accovacciati",
-		"nodo": "Galleria_425/@MeshInstance3D@174536",
+		"nodo": "Galleria_425/@MeshInstance3D@173617",
 		"pos": [
 			-22.75,
 			-30.0,
@@ -794,7 +794,7 @@
 		"dettaglio": "nello spazio di chi cammina, all'altezza della testa: a meno di 10 cm dall'asse del giocatore (20 cm sopra 1,2 m), fra 1.27 e 1.57 m sopra il pavimento (4 celle da 25 cm) (pavimento a y -30.00), con la collisione (ci si sbatte contro) (stato: sottomarino_t0)",
 		"firma": "|ArrayMesh 0.18x0.30x1.19",
 		"motivo": "la fascia gialla e nera sopra la bocca della galleria di servizio bassa (1,25 m), passaggio basso voluto dall'utente (24 ottobre, scelta 4C): ci si passa accovacciati",
-		"nodo": "Galleria_205/@MeshInstance3D@174468",
+		"nodo": "Galleria_205/@MeshInstance3D@173549",
 		"pos": [
 			1.75,
 			-30.0,
@@ -809,7 +809,7 @@
 		"dettaglio": "nello spazio di chi cammina, all'altezza della testa: a meno di 10 cm dall'asse del giocatore (20 cm sopra 1,2 m), fra 1.27 e 1.57 m sopra il pavimento (4 celle da 25 cm) (pavimento a y -30.00), con la collisione (ci si sbatte contro) (stato: sottomarino_t0)",
 		"firma": "|ArrayMesh 0.17x0.30x1.19",
 		"motivo": "la fascia gialla e nera sopra la bocca della galleria di servizio bassa (1,25 m), passaggio basso voluto dall'utente (24 ottobre, scelta 4C): ci si passa accovacciati",
-		"nodo": "Galleria_205/@MeshInstance3D@174467",
+		"nodo": "Galleria_205/@MeshInstance3D@173548",
 		"pos": [
 			1.75,
 			-30.0,
@@ -824,7 +824,7 @@
 		"dettaglio": "nello spazio di chi cammina, all'altezza del busto: a meno di 10 cm dall'asse del giocatore (20 cm sopra 1,2 m), fra 1.21 e 1.25 m sopra il pavimento (11 celle da 25 cm) (pavimento a y -30.00), con la collisione (ci si sbatte contro) (stato: sottomarino_t0)",
 		"firma": "|BoxMesh 0.50x0.04x0.25",
 		"motivo": "la galleria di servizio bassa (1,25 m), passaggio basso voluto dall'utente (24 ottobre, scelta 4C): ci si passa accovacciati; i casi sono il soffitto basso, la fascia gialla e nera e le plafoniere sopra le bocche e dentro",
-		"nodo": "Galleria_205/@MeshInstance3D@174473",
+		"nodo": "Galleria_205/@MeshInstance3D@173554",
 		"pos": [
 			0.5,
 			-30.0,
@@ -839,7 +839,7 @@
 		"dettaglio": "nello spazio di chi cammina, all'altezza del busto: a meno di 10 cm dall'asse del giocatore (20 cm sopra 1,2 m), fra 1.21 e 1.25 m sopra il pavimento (8 celle da 25 cm) (pavimento a y -30.00), con la collisione (ci si sbatte contro) (stato: sottomarino_t0)",
 		"firma": "|BoxMesh 0.50x0.04x0.25",
 		"motivo": "la galleria di servizio bassa (1,25 m), passaggio basso voluto dall'utente (24 ottobre, scelta 4C): ci si passa accovacciati; i casi sono il soffitto basso, la fascia gialla e nera e le plafoniere sopra le bocche e dentro",
-		"nodo": "Galleria_205/@MeshInstance3D@174471",
+		"nodo": "Galleria_205/@MeshInstance3D@173552",
 		"pos": [
 			0.0,
 			-30.0,
@@ -882,7 +882,7 @@
 		"dettaglio": "nello spazio di chi cammina, all'altezza della testa: a meno di 10 cm dall'asse del giocatore (20 cm sopra 1,2 m), fra 1.27 e 1.57 m sopra il pavimento (5 celle da 25 cm) (pavimento a y -30.00), con la collisione (ci si sbatte contro) (stato: sottomarino_t0)",
 		"firma": "|ArrayMesh 0.66x0.30x1.71",
 		"motivo": "la fascia gialla e nera sopra la bocca della galleria di servizio bassa (1,25 m), passaggio basso voluto dall'utente (24 ottobre, scelta 4C): ci si passa accovacciati",
-		"nodo": "Galleria_205/@MeshInstance3D@174465",
+		"nodo": "Galleria_205/@MeshInstance3D@173546",
 		"pos": [
 			-0.5,
 			-30.0,
@@ -894,7 +894,7 @@
 		"zona": "sottomarino"
 	},
 	{
-		"dettaglio": "il 100% dei suoi vertici è dentro Ostacolo_vetrina_484/@MeshInstance3D@174561 (stato: sottomarino_t0)",
+		"dettaglio": "il 100% dei suoi vertici è dentro Ostacolo_vetrina_484/@MeshInstance3D@173642 (stato: sottomarino_t0)",
 		"motivo": "il corallo del diorama sta dentro la teca di vetro della vetrina caduta, appoggiato sulla sabbia del fondo: il vetro è una scatola chiusa e lo contiene tutto (tunnel sottomarino, 24 ottobre)",
 		"nodo": "Ostacolo_vetrina_484/corallo/Mesh_0",
 		"pos": [

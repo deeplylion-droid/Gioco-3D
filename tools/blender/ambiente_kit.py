@@ -1247,7 +1247,8 @@ def lampada_neon(mats, lunghezza=1.2, accesa=(True, True), nome='amb_lampada_neo
     c.scatola((-L / 2, -0.09, -0.07), (L / 2, 0.09, 0.0), 'metallo')
     for i, y in enumerate((-0.045, 0.045)):
         m = 'neon' if accesa[i] else 'neon_spento'
-        c.cilindro((-lunghezza / 2, y, -0.085), (lunghezza / 2, y, -0.085), 0.013, m, seg=10)
+        # il tubo tocca la plafoniera (prima a 2 mm) ed entra di 6 mm nei portalampada
+        c.cilindro((-lunghezza / 2 - 0.006, y, -0.083), (lunghezza / 2 + 0.006, y, -0.083), 0.013, m, seg=10)
         for x in (-lunghezza / 2 - 0.02, lunghezza / 2 + 0.02):
             c.scatola((x - 0.015, y - 0.02, -0.1), (x + 0.015, y + 0.02, -0.07), 'plastica')
     return c.crea(nome)
