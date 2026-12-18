@@ -39,8 +39,8 @@ env:
   # GitHub (il 17 dicembre i lavori debug hanno perso il runner 3 volte su 4, «lost communication», senza log).
   # I limiti stanno sopra i picchi dei verdi (partenze: rss fino a ~15,1 GB, swap fino a ~20,9 GB; il runner ha 16 GB e
   # lo swap da 24): oltre MemoryMax il gioco va nello swap, l'OOM arriva solo oltre MemoryMax + MemorySwapMax.
-  RECINTO_PARTENZA: "-p MemoryMax=14500M -p MemorySwapMax=23000M"
-  RECINTO_DEBUG: "-p MemoryMax=13500M -p MemorySwapMax=23000M"
+  RECINTO_PARTENZA: "-p MemoryMax=14500M -p MemorySwapMax=24576M"
+  RECINTO_DEBUG: "-p MemoryMax=13500M -p MemorySwapMax=24576M"
 
 jobs:
   esporta:
