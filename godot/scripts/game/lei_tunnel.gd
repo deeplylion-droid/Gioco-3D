@@ -140,6 +140,9 @@ func prepara(principale: Viewport) -> void:
 		for nome in ["riemerge", "insegue_aperta", "presa", "ritrae"]:
 			_anima(nome, 0.0)
 			for i in 2:
+				# (il tunnel esce dalla scena a metà del riscaldamento: le pose finiscono lì)
+				if not is_inside_tree():
+					return
 				await get_tree().process_frame
 		await _giro_nella_sua_luce(principale)
 	await RiscaldamentoShader.disegna_a_pezzi(self, principale, 2, Callable(), pose)

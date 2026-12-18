@@ -1770,8 +1770,10 @@ func mostra_finale_per_controllo(porge: bool) -> void:
 	if not porge or not b.has_method(&"porgi"):
 		return
 	b.call(&"porgi")
-	# (fino alla fine del gesto, che poi tiene)
+	# (fino alla fine del gesto, che poi tiene; se il tunnel esce dalla scena a metà, finisce lì)
 	for i in 90:
+		if not is_inside_tree():
+			return
 		await get_tree().physics_frame
 
 

@@ -1818,7 +1818,8 @@ func _prepara_triangoli_luci() -> void:
 			# superfici a triangoli, le facce nel thread, nello stesso ordine di Mesh.generate_triangle_mesh)
 			var superfici: Array = []
 			for k in m.get_surface_count():
-				if m.surface_get_primitive_type(k) != Mesh.PRIMITIVE_TRIANGLES:
+				# (le PrimitiveMesh, BoxMesh e simili, sono sempre a triangoli e non hanno surface_get_primitive_type)
+				if m is ArrayMesh and (m as ArrayMesh).surface_get_primitive_type(k) != Mesh.PRIMITIVE_TRIANGLES:
 					continue
 				var arr := m.surface_get_arrays(k)
 				superfici.append([arr[Mesh.ARRAY_VERTEX], arr[Mesh.ARRAY_INDEX] if arr[Mesh.ARRAY_INDEX] != null else PackedInt32Array()])
