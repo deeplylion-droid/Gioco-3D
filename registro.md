@@ -489,3 +489,9 @@ Alla ripartenza, nell'ordine:
 - Vale da prima: da b69b925a zona 6, zona 7, lei dopo le ripartenze; da d7bad508 zone 1-5, agnellino, zona 8 completa, zona 9.
 - Per la revisione: il fotogramma di 1012 ms a schermo nero nella morte a metà costruzione (non misurato su b69b925a: capire se è l'attesa di tutta la fila in _exit_tree o la ricarica).
 - Messaggio di unione: riga del collaudo completata; restano «DA COMPLETARE» Build e Vulkan.
+
+### 18 dic 00:32 UTC — prova mirata sul runner sulla quarta candidata: VERDE (log letto da me)
+- Run 50187038979 (lavoro/prova-posto-pipeline e66e775d = 2071c189 + prova_posto.yml), completed/success 23:51 → 00:30 UTC. Dal log: «WorkerThreadPool: 4 threads, 1 max low-priority» e «WorkerThreadPool: 2 threads, 1 max low-priority»; 10 volte «compiti del tunnel a alta priorità» con «RISULTATO: 5 controlli ok, 0 falliti» e «mai più di un compito del tunnel in corso (al più 1)»; 1 volta «a bassa priorità» (PRIMA=1) con «KO BLOCCATO: fermo da più di 240 s dopo la tappa «force_draw»» come deve. Da ambienti-1: a 4 thread corse di 70-85 s, disegni e liberazioni 12,1-13,1 s a giro (31,9 s la prima); a 2 thread corse di 101-106 s, 21,0-22,9 s a giro: molto sotto i 240 s.
+- schermo: run 50178447459 (34c27eb5) rosso al passo 112 sul test del posto (ramo su b69b925a), tutto verde prima; ambienti-1 unisce 2071c189 e rilancia.
+- Base confermata: dato il via a enigmi (forme), mascotte (lancia, dopo il riscaldamento corretto) e ambienti-2 (joypad e attese fuori dall'albero) per unire 2071c189 e fare un push con la CI per ramo.
+- Stato della quarta candidata: Build 50186754900 e Vulkan 50186754939 in corso; collaudo superato; prova mirata verde. Mancano Build e Vulkan.
