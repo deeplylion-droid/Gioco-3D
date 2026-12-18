@@ -155,9 +155,7 @@ func _attiva_shader_avanzati() -> void:
 	sv.add_child(cam)
 	add_child(sv)
 	cam.current = true
-	TracciaAttese.entro("impostazioni_grafiche.gd:158")
 	RenderingServer.force_draw(false)
-	TracciaAttese.esco("impostazioni_grafiche.gd:158")
 	sv.queue_free()
 
 

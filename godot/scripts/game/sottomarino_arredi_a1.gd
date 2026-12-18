@@ -779,7 +779,7 @@ func _abisso_oblo() -> void:
 
 func _abisso_oblo_dopo(occupati: Array, nodo: Node3D) -> void:
 	var st := {"nodo": nodo, "occupati": occupati, "amb": _ambiente("abisso"),
-			"shader": TracciaAttese.carica("scripts/game/sottomarino_arredi_a1.gd:782", DIR + "oblo_abisso.gdshader") as Shader, "k": 0, "li": 0, "messi": 0, "s": null}
+			"shader": load(DIR + "oblo_abisso.gdshader") as Shader, "k": 0, "li": 0, "messi": 0, "s": null}
 	_abisso_oblo_passo(st)
 
 
@@ -973,7 +973,7 @@ func _cartello(nodo: Node3D, s: float, lato: float) -> void:
 	q.size = Vector2(0.48, 0.48)
 	faccia.mesh = q
 	var mf := StandardMaterial3D.new()
-	mf.albedo_texture = TracciaAttese.carica("scripts/game/sottomarino_arredi_a1.gd:976", DIR + "cartello_portello.jpg")
+	mf.albedo_texture = load(DIR + "cartello_portello.jpg")
 	mf.roughness = 0.6
 	faccia.material_override = mf
 	n.add_child(faccia)
@@ -1165,7 +1165,7 @@ func _ambiente(nome: String) -> Array:
 
 ## Un modello del fiume (come [method SalaSottomarino._modello], ma con le coordinate della sala).
 func _modello(nodo: Node3D, nome: String, pos: Vector3, verso: Vector3, scala: float) -> Node3D:
-	var n := (TracciaAttese.carica("scripts/game/sottomarino_arredi_a1.gd:1168", DIR_FIUME + nome + ".glb") as PackedScene).instantiate() as Node3D
+	var n := (load(DIR_FIUME + nome + ".glb") as PackedScene).instantiate() as Node3D
 	# (la prima get_faces() delle sue mesh, se è nel thread: SalaSottomarino.FACCE_NEL_THREAD)
 	sala.aspetta_facce(n)
 	nodo.add_child(n)

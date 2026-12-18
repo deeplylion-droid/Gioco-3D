@@ -502,7 +502,7 @@ func _setup_torre() -> void:
 	if GameState.is_restoring() and String(GameState.snapshot.get("checkpoint", "")).begins_with("SalaTorre"):
 		# si riparte da un checkpoint della torre: la si carica subito, si è già dentro; interni e tecnici prima via
 		_libera_ambienti_subito()
-		_aggiungi_torre(TracciaAttese.carica("scripts/game/sala_principale.gd:505", sala_torre_scena) as PackedScene)
+		_aggiungi_torre(load(sala_torre_scena) as PackedScene)
 		_entra_in_torre(false)
 	else:
 		# ripartendo da un checkpoint col portone già aperto (load_state non riapre) la torre va caricata
@@ -527,11 +527,11 @@ func _carica_torre() -> void:
 	elif _torre_pronta:
 		_prepara_torre()
 	elif _torre_fallita:
-		_aggiungi_torre(TracciaAttese.carica("scripts/game/sala_principale.gd:530", sala_torre_scena) as PackedScene)
+		_aggiungi_torre(load(sala_torre_scena) as PackedScene)
 	elif not _torre_in_caricamento:
 		_precarica_torre()
 		if not _torre_in_caricamento:
-			_aggiungi_torre(TracciaAttese.carica("scripts/game/sala_principale.gd:534", sala_torre_scena) as PackedScene)
+			_aggiungi_torre(load(sala_torre_scena) as PackedScene)
 
 
 ## La scena della torre e i file che la torre e l'inseguimento caricano costruendosi.
@@ -551,7 +551,7 @@ func _tieni_torre() -> void:
 	# legati ai nodi: la sala nuova li caricherebbe comunque costruendo la torre, qui costano lo stesso tempo)
 	for r in _percorsi_torre():
 		if GameState.tenuta(r) == null and ResourceLoader.exists(r):
-			GameState.tieni(r, TracciaAttese.carica("scripts/game/sala_principale.gd:554", r))
+			GameState.tieni(r, load(r))
 
 
 func _exit_tree() -> void:
@@ -594,15 +594,13 @@ func _process(_delta: float) -> void:
 	if stato == ResourceLoader.THREAD_LOAD_LOADED:
 		_torre_in_caricamento = false
 		var tg := Time.get_ticks_usec()
-		TracciaAttese.entro("sala_principale.gd:597")
 		var scena := ResourceLoader.load_threaded_get(sala_torre_scena) as PackedScene
-		TracciaAttese.esco("sala_principale.gd:597")
 		var tg1 := Time.get_ticks_usec()
 		# tenuta per le ripartenze, con i file dell'inseguimento già arrivati (vedi GameState.tieni)
 		GameState.tieni(sala_torre_scena, scena)
 		for r in SalaInseguimento.risorse() + SalaTorre.risorse():
 			if ResourceLoader.has_cached(r):
-				GameState.tieni(r, TracciaAttese.carica("scripts/game/sala_principale.gd:605", r))
+				GameState.tieni(r, load(r))
 		RiscaldamentoShader.segno("torre dal thread: load_threaded_get %.1f ms, tenute %.1f ms" % [(tg1 - tg) / 1000.0, (Time.get_ticks_usec() - tg1) / 1000.0])
 		# (con la riserva già in sala la copia del thread non serve: si lascia andare)
 		if sala_torre == null:
@@ -621,7 +619,7 @@ func _process(_delta: float) -> void:
 		_torre_fallita = true
 		push_warning("Sala della torre: caricamento nel thread fallito (%s), la carico appena serve" % sala_torre_scena)
 		if _torre_voluta:
-			_aggiungi_torre(TracciaAttese.carica("scripts/game/sala_principale.gd:624", sala_torre_scena) as PackedScene)
+			_aggiungi_torre(load(sala_torre_scena) as PackedScene)
 
 
 ## La torre caricata entra nella sala nascosta e ferma, si costruisce un pezzo per fotogramma e si
@@ -674,7 +672,7 @@ func _torre_attesa_dal_portone() -> void:
 		return
 	if _torre_fallita:
 		# il thread non ce l'ha fatta: l'unico caso che carica qui
-		_torre_pronta = TracciaAttese.carica("scripts/game/sala_principale.gd:677", sala_torre_scena) as PackedScene
+		_torre_pronta = load(sala_torre_scena) as PackedScene
 		_prepara_torre()
 	elif not _torre_in_caricamento:
 		_precarica_torre()
@@ -1114,9 +1112,7 @@ func _aggiorna_sottomarino() -> void:
 		_campioni_tunnel = CampioniTunnel.carica()
 	if stato == ResourceLoader.THREAD_LOAD_LOADED and sala_sottomarino == null:
 		var tg := Time.get_ticks_usec()
-		TracciaAttese.entro("sala_principale.gd:1115")
 		var scena := ResourceLoader.load_threaded_get(sala_sottomarino_scena) as PackedScene
-		TracciaAttese.esco("sala_principale.gd:1115")
 		RiscaldamentoShader.segno("tunnel dal thread: load_threaded_get %.1f ms" % ((Time.get_ticks_usec() - tg) / 1000.0))
 		_metti_sottomarino(scena, true)
 
@@ -1166,7 +1162,7 @@ func _attiva_sottomarino() -> void:
 	while sala_sottomarino == null:
 		if not _sottomarino_in_caricamento:
 			# il thread è finito senza il tunnel (fallito): l'unico caso che carica qui
-			_metti_sottomarino(TracciaAttese.carica("scripts/game/sala_principale.gd:1169", sala_sottomarino_scena) as PackedScene, true)
+			_metti_sottomarino(load(sala_sottomarino_scena) as PackedScene, true)
 			break
 		await get_tree().process_frame
 		if not is_inside_tree():
@@ -1199,7 +1195,7 @@ func _ripristina_sottomarino() -> void:
 		portone.call(&"resta_chiuso")
 	_scarica_ambienti()
 	_campioni_tunnel = CampioniTunnel.carica()
-	_metti_sottomarino(TracciaAttese.carica("scripts/game/sala_principale.gd:1202", sala_sottomarino_scena) as PackedScene, false)
+	_metti_sottomarino(load(sala_sottomarino_scena) as PackedScene, false)
 	# le forme dei tentacoli di lei adesso, a schermo nero (prima riemergi le calcolava 2 s dopo l'arrivo, in un
 	# fotogramma da 1,2-1,5 s a schermo chiaro); dalla seconda ripartenza sono quelle tenute (FormeTunnel.prepara)
 	FormeTunnel.prepara(sala_sottomarino as SalaSottomarino)

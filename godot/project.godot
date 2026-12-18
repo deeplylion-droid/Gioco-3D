@@ -216,7 +216,3 @@ water_glow_count={
 
 locale/translations=PackedStringArray("res://lingue/testi.it.translation", "res://lingue/testi.en.translation")
 locale/fallback="it"
-
-[debug]
-
-settings/gdscript/always_track_call_stacks=true

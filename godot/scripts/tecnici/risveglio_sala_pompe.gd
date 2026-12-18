@@ -277,7 +277,7 @@ func load_state(data: Dictionary) -> void:
 func _prepara_lezione() -> void:
 	if vasca == null:
 		return
-	var script := TracciaAttese.carica("scripts/tecnici/risveglio_sala_pompe.gd:280", "res://scripts/creature/acqua_di_lei.gd") as Script
+	var script := load("res://scripts/creature/acqua_di_lei.gd") as Script
 	if script == null:
 		return
 	acqua_lezione = script.new() as Node3D

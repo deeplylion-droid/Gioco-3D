@@ -77,16 +77,16 @@ var _anim := &""
 func _ready() -> void:
 	lei = MedusaAffacciata.new()
 	lei.name = "Lei"
-	lei.model = TracciaAttese.carica("scripts/game/lei_tunnel.gd:80", "res://assets/models/medusa/medusa.glb")
-	lei.bell_material = TracciaAttese.carica("scripts/game/lei_tunnel.gd:81", "res://assets/models/medusa/medusa_campana.tres")
+	lei.model = load("res://assets/models/medusa/medusa.glb")
+	lei.bell_material = load("res://assets/models/medusa/medusa_campana.tres")
 	lei.material_map = {
-		"M_capelli": TracciaAttese.carica("scripts/game/lei_tunnel.gd:83", "res://assets/models/medusa/medusa_capelli_bagnata.tres"),
-		"M_ciocche": TracciaAttese.carica("scripts/game/lei_tunnel.gd:84", "res://assets/models/medusa/medusa_ciocche_bagnata.tres"),
-		"M_mani": TracciaAttese.carica("scripts/game/lei_tunnel.gd:85", "res://assets/models/medusa/medusa_mani_bagnata.tres"),
-		"M_occhio_bulbo": TracciaAttese.carica("scripts/game/lei_tunnel.gd:86", "res://assets/models/medusa/medusa_occhio.tres"),
-		"M_orbita": TracciaAttese.carica("scripts/game/lei_tunnel.gd:87", "res://assets/models/medusa/medusa_orbita_bagnata.tres"),
-		"M_pelle": TracciaAttese.carica("scripts/game/lei_tunnel.gd:88", "res://assets/models/medusa/medusa_pelle_bagnata.tres"),
-		"M_tentacoli": TracciaAttese.carica("scripts/game/lei_tunnel.gd:89", "res://assets/models/medusa/medusa_tentacoli_bagnata.tres"),
+		"M_capelli": load("res://assets/models/medusa/medusa_capelli_bagnata.tres"),
+		"M_ciocche": load("res://assets/models/medusa/medusa_ciocche_bagnata.tres"),
+		"M_mani": load("res://assets/models/medusa/medusa_mani_bagnata.tres"),
+		"M_occhio_bulbo": load("res://assets/models/medusa/medusa_occhio.tres"),
+		"M_orbita": load("res://assets/models/medusa/medusa_orbita_bagnata.tres"),
+		"M_pelle": load("res://assets/models/medusa/medusa_pelle_bagnata.tres"),
+		"M_tentacoli": load("res://assets/models/medusa/medusa_tentacoli_bagnata.tres"),
 	}
 	lei.animazioni_inseguimento = true
 	lei.animazione = StringName(ANIM + "insegue_aperta")

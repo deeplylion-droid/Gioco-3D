@@ -368,7 +368,7 @@ const MODELLO_RIG := "res://assets/models/mascotte/mostro_squalo_A_rig.glb"
 ## I materiali del modello col rig, per nome.
 static func _materiali_del_rig() -> Dictionary:
 	var out := {}
-	var ps := TracciaAttese.carica("scripts/creature/squalo_fiume.gd:371", MODELLO_RIG) as PackedScene
+	var ps := load(MODELLO_RIG) as PackedScene
 	if ps == null:
 		return out
 	var r := ps.instantiate()
@@ -383,7 +383,7 @@ static func _materiali_del_rig() -> Dictionary:
 
 
 func _crea() -> void:
-	squalo = (TracciaAttese.carica("scripts/creature/squalo_fiume.gd:386", MODELLO) as PackedScene).instantiate() as Node3D
+	squalo = (load(MODELLO) as PackedScene).instantiate() as Node3D
 	squalo.name = "SqualoFiume"
 	add_child(squalo)
 	_anim = squalo.find_child("AnimationPlayer", true, false) as AnimationPlayer

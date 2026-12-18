@@ -568,12 +568,10 @@ func _prendi(p: String) -> Resource:
 		_precaricati.erase(p)
 		var st := ResourceLoader.load_threaded_get_status(p)
 		if st == ResourceLoader.THREAD_LOAD_LOADED or st == ResourceLoader.THREAD_LOAD_IN_PROGRESS:
-			TracciaAttese.entro("audio.gd:571" + " " + str(p))
 			var r := ResourceLoader.load_threaded_get(p)
-			TracciaAttese.esco("audio.gd:571" + " " + str(p))
 			if r:
 				return r
-	return TracciaAttese.carica("addons/audio/audio.gd:576", p)
+	return load(p)
 
 
 ## Vero se i suoni chiesti all'avvio sono tutti caricati (per i test).

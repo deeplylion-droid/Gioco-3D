@@ -68,7 +68,6 @@ func _prova() -> void:
 	var inizio := Time.get_ticks_msec()
 	var rid := get_viewport().get_viewport_rid()
 	RenderingServer.viewport_set_measure_render_time(rid, true)
-	TracciaAttese.nota("qualità automatica: inizio")
 	var giocatore_fermato := await _ferma_giocatore()
 	Grafica.prova_automatica = true
 	var preset := "alto"
@@ -76,9 +75,7 @@ func _prova() -> void:
 	var provati := {}
 	while preset != "" and not provati.has(preset):
 		provati[preset] = true
-		TracciaAttese.entro("qualità automatica: misura " + preset)
 		var fluido := await _misura(preset, rid)
-		TracciaAttese.esco("qualità automatica: misura %s fluido=%s" % [preset, fluido])
 		if fluido:
 			scelto = preset
 			preset = "ultra" if preset == "alto" else ""
@@ -89,16 +86,13 @@ func _prova() -> void:
 	if scelto == "":
 		scelto = "medio"
 	if String(Grafica.valore("preset")) != scelto:
-		TracciaAttese.entro("qualità automatica: applica " + scelto)
 		Grafica.applica_preset(scelto)
-		TracciaAttese.esco("qualità automatica: applica " + scelto)
 	Grafica.valori["qualita_provata"] = true
 	Grafica.valori["scelta_automatica"] = scelto
 	Grafica.prova_automatica = false
 	Grafica.salva()
 	RenderingServer.viewport_set_measure_render_time(rid, false)
 	print("Qualità automatica: %s (%s)" % [scelto, str(esiti)])
-	TracciaAttese.nota("qualità automatica: fine, scelto %s %s" % [scelto, str(esiti)])
 	if giocatore_fermato and is_instance_valid(GameState.player) and not GameState.player.input_enabled:
 		GameState.player.input_enabled = true
 	if Dissolvenza.presente(get_tree()):

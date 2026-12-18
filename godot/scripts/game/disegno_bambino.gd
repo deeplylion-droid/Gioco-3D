@@ -160,7 +160,7 @@ func _costruisci() -> void:
 				_aggiungi(n)
 				i += 1
 	if pastello and ResourceLoader.exists(PASTELLO):
-		var p := (TracciaAttese.carica("scripts/game/disegno_bambino.gd:163", PASTELLO) as PackedScene).instantiate() as Node3D
+		var p := (load(PASTELLO) as PackedScene).instantiate() as Node3D
 		p.name = "Pastello"
 		p.position = Vector3(pastello_dove.x, -altezza, pastello_dove.y)
 		p.rotation.y = deg_to_rad(pastello_giro)
@@ -193,10 +193,10 @@ func _impronte() -> void:
 	var quante := int(lungo / passo) + 1
 	var tex: Array[Texture2D] = []
 	for t in IMPRONTE:
-		tex.append(TracciaAttese.carica("scripts/game/disegno_bambino.gd:196", t) as Texture2D if ResourceLoader.exists(t) else null)
+		tex.append(load(t) as Texture2D if ResourceLoader.exists(t) else null)
 	var orm: Array[Texture2D] = []
 	for t in IMPRONTE_ORM:
-		orm.append(TracciaAttese.carica("scripts/game/disegno_bambino.gd:199", t) as Texture2D if ResourceLoader.exists(t) else null)
+		orm.append(load(t) as Texture2D if ResourceLoader.exists(t) else null)
 	for k in quante:
 		var dec := Decal.new()
 		dec.name = "Impronta%d" % k

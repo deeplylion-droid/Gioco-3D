@@ -182,9 +182,9 @@ func _ready() -> void:
 	muro = se["asse_muro"]
 	spessore = se["spessore_muri"]
 	_disponi_gommoni()
-	mat_mosaico = TracciaAttese.carica("scripts/game/sala_sottomarino.gd:185", DIR_FIUME + "mat_mosaico_blu.tres")
-	mat_graniglia = TracciaAttese.carica("scripts/game/sala_sottomarino.gd:186", DIR_FIUME + "mat_graniglia.tres")
-	mat_acqua = TracciaAttese.carica("scripts/game/sala_sottomarino.gd:187", DIR_FIUME + "acqua_fiume.tres")
+	mat_mosaico = load(DIR_FIUME + "mat_mosaico_blu.tres")
+	mat_graniglia = load(DIR_FIUME + "mat_graniglia.tres")
+	mat_acqua = load(DIR_FIUME + "acqua_fiume.tres")
 
 
 ## Costruisce tutto subito (scene di prova, test).
@@ -501,7 +501,7 @@ func _acqua_presa() -> void:
 	wb.simulate_ripples = false
 	wb.capture_env_cubemap = false
 	wb.planar_reflection_on_high = false
-	wb.style = TracciaAttese.carica("scripts/game/sala_sottomarino.gd:504", "res://addons/acqua/presets/stile_2_torbida.tres")
+	wb.style = load("res://addons/acqua/presets/stile_2_torbida.tres")
 	# (il primo ramo corre lungo z: il rettangolo dritto della WaterBody ci sta)
 	wb.size = Vector2(canale * 2.0, absf(b.z - a.z))
 	add_child(wb)
@@ -1139,7 +1139,7 @@ func _fine() -> void:
 func _fine_luci(nodo: Node3D, p: Vector3, r: Vector3, d: Vector3, sg: float) -> void:
 	# e una sul muro di fondo sopra il pontile, dalla parte della scala (2,4 m sopra il pontile): la scala e il
 	# ballatoio si devono vedere senza torcia
-	var lf := (TracciaAttese.carica("scripts/game/sala_sottomarino.gd:1142", "res://assets/enigma_acquari/lampada_gabbia.glb") as PackedScene).instantiate() as Node3D
+	var lf := (load("res://assets/enigma_acquari/lampada_gabbia.glb") as PackedScene).instantiate() as Node3D
 	nodo.add_child(lf)
 	lf.global_position = _al(p, r, Vector2(-3.2, sg + 2.4)) - d * 0.05
 	lf.look_at(lf.global_position - d * 2.0, Vector3.UP)
@@ -1163,7 +1163,7 @@ func _fine_luci(nodo: Node3D, p: Vector3, r: Vector3, d: Vector3, sg: float) -> 
 	lc.global_position = _al(p + d * 1.6, r, Vector2(0.0, sg + 2.2))
 	# la lampada della stanza dei bambini (build 0.5.0): sul muro che chiude la stanza accanto al primo tratto, dalla
 	# parte del bambino col cubo, a 2,1 m; guarda nella stanza
-	var ls := (TracciaAttese.carica("scripts/game/sala_sottomarino.gd:1166", "res://assets/enigma_acquari/lampada_gabbia.glb") as PackedScene).instantiate() as Node3D
+	var ls := (load("res://assets/enigma_acquari/lampada_gabbia.glb") as PackedScene).instantiate() as Node3D
 	ls.name = "LampadaStanza"
 	nodo.add_child(ls)
 	ls.global_position = _al(p + d * CAMERA_TRATTO, r, Vector2(-(CAMERA_MEZZA + 0.4), sg + 2.35)) + d * 0.05
@@ -1950,7 +1950,7 @@ func _crea_foglio() -> Node3D:
 	# (tenuto in mano: niente nastri sugli angoli)
 	f.nastri = false
 	if ResourceLoader.exists(DISEGNO_FINALE):
-		f.disegno = TracciaAttese.carica("scripts/game/sala_sottomarino.gd:1953", DISEGNO_FINALE)
+		f.disegno = load(DISEGNO_FINALE)
 	return f
 
 
@@ -2019,7 +2019,7 @@ func _lampada_gabbia(nodo: Node3D, s: float, lato: float) -> void:
 	var p := punto(s)
 	var r := destra(s)
 	var muro_p := p + r * lato * (muro - 0.02)
-	var l := (TracciaAttese.carica("scripts/game/sala_sottomarino.gd:2022", "res://assets/enigma_acquari/lampada_gabbia.glb") as PackedScene).instantiate() as Node3D
+	var l := (load("res://assets/enigma_acquari/lampada_gabbia.glb") as PackedScene).instantiate() as Node3D
 	nodo.add_child(l)
 	l.global_position = Vector3(muro_p.x, piano + 3.0, muro_p.z)
 	l.look_at(l.global_position - r * lato * 2.0, Vector3.UP)
@@ -3549,7 +3549,7 @@ func _corda(mi: MeshInstance3D, pts: PackedVector3Array) -> void:
 
 ## Un modello Meshy del fiume (assets/fiume_lento) a [param pos], girato verso [param verso], scalato.
 func _modello(nodo: Node3D, nome: String, pos: Vector3, verso: Vector3, scala: float) -> Node3D:
-	var n := (TracciaAttese.carica("scripts/game/sala_sottomarino.gd:3552", DIR_FIUME + nome + ".glb") as PackedScene).instantiate() as Node3D
+	var n := (load(DIR_FIUME + nome + ".glb") as PackedScene).instantiate() as Node3D
 	# (la prima get_faces() delle sue mesh, se è nel thread: FACCE_NEL_THREAD)
 	aspetta_facce(n)
 	usa_forme_salvate(nome, n)
@@ -3571,7 +3571,7 @@ static func usa_forme_salvate(nome: String, n: Node3D) -> void:
 	var f := DIR_FIUME + nome + FORME
 	if senza_scorciatoie or not ResourceLoader.exists(f):
 		return
-	var r := TracciaAttese.carica("scripts/game/sala_sottomarino.gd:3574", f)
+	var r := load(f)
 	var d: Dictionary = r.get_meta(&"forme", {}) if r else {}
 	for x in n.find_children("*", "MeshInstance3D", true, false):
 		var mi := x as MeshInstance3D
@@ -3640,7 +3640,7 @@ func _lampada(nodo: Node3D, s: float, lato: float, y: float, energia: float) -> 
 	var p := punto(s)
 	var r := destra(s) * lato
 	var muro_p := _al(p, r, Vector2(muro - 0.02, y))
-	var l := (TracciaAttese.carica("scripts/game/sala_sottomarino.gd:3643", "res://assets/enigma_acquari/lampada_gabbia.glb") as PackedScene).instantiate() as Node3D
+	var l := (load("res://assets/enigma_acquari/lampada_gabbia.glb") as PackedScene).instantiate() as Node3D
 	nodo.add_child(l)
 	l.global_position = muro_p
 	l.look_at(muro_p - r * 2.0, Vector3.UP)
@@ -3667,6 +3667,8 @@ var _involucri_lavori: Array[_LavoroInvolucro] = []
 ## Solo per i test (test_tunnel_compiti_blocco.gd): ogni compito nel thread aspetta tanti ms prima di cominciare, come
 ## col pool occupato al primo avvio, così il thread principale arriva prima ad aspettarlo (l'ordine che bloccava).
 static var ritardo_compiti_test := 0
+## Solo per i test: i compiti del tunnel a bassa priorità come prima del 17 dicembre (per provare il blocco "prima").
+static var compiti_bassa_priorita_test := false
 
 
 class _LavoroInvolucro:
@@ -3697,6 +3699,23 @@ const FACCE_NEL_THREAD := ["res://assets/fiume_lento/tartaruga.glb", "res://asse
 		"res://assets/fiume_lento/ancora.glb", "res://assets/fiume_lento/salvagente.glb"]
 ## Mesh -> _LavoroFacce, il compito nel thread della sua prima get_faces() (il lavoro tenuto qui: il Callable non lo tiene).
 var _facce_lavori := {}
+## La fila di _avvia_involucri: tiene i lavori finché il suo compito non è chiuso (il Callable non la tiene).
+var _fila: _Fila
+
+
+## Tutti i lavori nel thread del tunnel (facce degli arredi e involucri della lampada) in UN compito solo, uno dopo
+## l'altro: ognuno chiede gli array della mesh al RenderingServer, cioè aspetta il thread principale, e così in ogni
+## momento al più un thread del pool è tenuto da un lavoro del tunnel. Con sei compiti insieme, a 2 thread, li tenevano
+## tutti mentre il renderer, sul principale e dentro il suo mutex, aspettava una compilazione di pipeline: fermo per
+## sempre (candidata 0.5.0 del 17 dicembre, test_tunnel_posto_pipeline.gd col pool a 2 thread).
+class _Fila:
+	var lavori: Array[RefCounted] = []
+	var passi: Array[Callable] = []
+
+	## Nel thread: solo chiamate (nessun operatore senza tipo: crash_operatori_thread).
+	func esegui() -> void:
+		for c: Callable in passi:
+			c.call()
 
 
 class _LavoroFacce:
@@ -3729,7 +3748,7 @@ func aspetta_facce(n: Node) -> void:
 ## passi che possono usare quelle mesh, così aspetta_facce li trova già finiti.
 func facce_in_corso() -> bool:
 	for m in _facce_lavori:
-		if not WorkerThreadPool.is_task_completed((_facce_lavori[m] as _LavoroFacce).compito):
+		if not compito_finito((_facce_lavori[m] as _LavoroFacce).compito):
 			return true
 	return false
 
@@ -3738,14 +3757,27 @@ func facce_in_corso() -> bool:
 static var _aperti := {}
 ## Quante volte il thread principale ha dovuto aspettare un compito non finito in _aspetta_compito (per i test).
 static var attese_non_finiti := 0
+## I compiti già chiusi da _aspetta_compito: i lavori della stessa fila hanno lo stesso compito, aspettato una volta sola
+## (un secondo wait_for_task_completion, o is_task_completed, su un compito chiuso scrive «Invalid Task ID»).
+static var _chiusi := {}
+
+
+## Vero se il compito [param id] è finito (o già chiuso).
+static func compito_finito(id: int) -> bool:
+	return _chiusi.has(id) or WorkerThreadPool.is_task_completed(id)
 
 
 static func compiti_in_corso() -> int:
 	return _aperti.size()
 
 
+## I compiti del tunnel sono ad alta priorità: chiedono gli array delle mesh al RenderingServer, cioè hanno bisogno del
+## thread principale, e non devono mai tenere un posto a bassa priorità del pool (thread × low_priority_thread_ratio,
+## con 4 thread uno solo), dove farebbero aspettare in fila i caricamenti in thread di ResourceLoader e gli altri
+## compiti a bassa priorità che il principale aspetta (regola in docs/tecnico/thread/LEGGIMI.md; diagnosi del
+## coordinatore del 17 dicembre sulla candidata 0.5.0, test_tunnel_posto_bassa.gd).
 static func _nuovo_compito(c: Callable, nome: String) -> int:
-	var id := WorkerThreadPool.add_task(c, false, nome)
+	var id := WorkerThreadPool.add_task(c, not compiti_bassa_priorita_test, nome)
 	_aperti[id] = true
 	return id
 
@@ -3756,41 +3788,50 @@ static func _nuovo_compito(c: Callable, nome: String) -> int:
 ## pool occupato). Finché il compito non è finito il thread principale serve la coda del RenderingServer
 ## (force_sync) e riguarda; finito, wait_for_task_completion torna subito.
 static func _aspetta_compito(id: int) -> void:
+	if _chiusi.has(id):
+		return
 	if not WorkerThreadPool.is_task_completed(id):
 		attese_non_finiti += 1
 		while not WorkerThreadPool.is_task_completed(id):
-			TracciaAttese.entro("sala_sottomarino.gd:3762")
 			RenderingServer.force_sync()
-			TracciaAttese.esco("sala_sottomarino.gd:3762")
 			OS.delay_usec(100)
-	TracciaAttese.entro("sala_sottomarino.gd:3764")
 	WorkerThreadPool.wait_for_task_completion(id)
-	TracciaAttese.esco("sala_sottomarino.gd:3764")
 	_aperti.erase(id)
+	_chiusi[id] = true
 
 
 func _avvia_involucri() -> void:
 	if not _costruendo or senza_scorciatoie or not _involucri_lavori.is_empty():
 		return
+	var fila := _Fila.new()
 	if _facce_lavori.is_empty():
 		for percorso: String in FACCE_NEL_THREAD:
-			var modello := (TracciaAttese.carica("scripts/game/sala_sottomarino.gd:3777", percorso) as PackedScene).instantiate()
+			var modello := (load(percorso) as PackedScene).instantiate()
 			for mi in modello.find_children("*", "MeshInstance3D", true, false):
 				var m := (mi as MeshInstance3D).mesh
 				if m != null and not _facce_lavori.has(m):
 					var lavoro := _LavoroFacce.new(m)
-					lavoro.compito = _nuovo_compito(lavoro.esegui, "facce di un arredo")
+					fila.lavori.append(lavoro)
+					fila.passi.append(lavoro.esegui)
 					_facce_lavori[m] = lavoro
 			modello.free()
-	var l := (TracciaAttese.carica("scripts/game/sala_sottomarino.gd:3785", LAMPADA_GABBIA) as PackedScene).instantiate()
+	var l := (load(LAMPADA_GABBIA) as PackedScene).instantiate()
 	for mi in l.find_children("*", "MeshInstance3D", true, false):
 		var m := (mi as MeshInstance3D).mesh
 		if m == null or SottomarinoArrediA2._involucri.has(m):
 			continue
 		var lavoro := _LavoroInvolucro.new(m)
-		lavoro.compito = _nuovo_compito(lavoro.esegui, "involucro lampada")
+		fila.lavori.append(lavoro)
+		fila.passi.append(lavoro.esegui)
 		_involucri_lavori.append(lavoro)
 	l.free()
+	if fila.passi.is_empty():
+		return
+	# (un compito solo per tutti, in fila: _Fila; ogni lavoro lo segna come suo, e si aspetta una volta sola)
+	_fila = fila
+	var id := _nuovo_compito(fila.esegui, "facce e involucri del tunnel")
+	for lavoro in fila.lavori:
+		lavoro.set(&"compito", id)
 
 
 func _finisci_involucri() -> void:
@@ -3800,7 +3841,7 @@ func _finisci_involucri() -> void:
 	# li riaspettava tutti e un'uscita durante l'attesa scriveva «Invalid Task ID», ricontrollo di enigmi del 9 novembre)
 	while not _involucri_lavori.is_empty():
 		var lavoro: _LavoroInvolucro = _involucri_lavori[0]
-		while not WorkerThreadPool.is_task_completed(lavoro.compito):
+		while not compito_finito(lavoro.compito):
 			await get_tree().process_frame
 			fotogrammi += 1
 			# (il tunnel è uscito a metà: i compiti rimasti li aspetta _exit_tree)
@@ -3852,6 +3893,7 @@ func _exit_tree() -> void:
 	for m in _facce_lavori:
 		_aspetta_compito((_facce_lavori[m] as _LavoroFacce).compito)
 	_facce_lavori.clear()
+	_fila = null
 
 
 ## Mette [param n] col retro a contatto col muro dietro (con Posa): [param fuori] è la direzione fuori dal muro.
@@ -3920,7 +3962,7 @@ func _mat(nome: String, colore: Color, ruvido := 0.7, metallo := 0.0, emissione 
 ## tunnel: niente campioni nuovi.
 func _mat_cemento(nome: String, tinta: Color) -> Material:
 	if not _materiali.has(nome):
-		var m := (TracciaAttese.carica("scripts/game/sala_sottomarino.gd:3923", DIR_FIUME + "mat_cemento.tres") as ShaderMaterial).duplicate() as ShaderMaterial
+		var m := (load(DIR_FIUME + "mat_cemento.tres") as ShaderMaterial).duplicate() as ShaderMaterial
 		m.set_shader_parameter(&"albedo_tint", tinta)
 		m.set_shader_parameter(&"uv_scale", 0.6)
 		_materiali[nome] = m

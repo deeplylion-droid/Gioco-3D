@@ -128,7 +128,7 @@ func _sagoma(i: int) -> void:
 	mi.name = "Sagoma_" + String(d["nome"])
 	mi.mesh = mesh
 	var faccia := StandardMaterial3D.new()
-	var tex := TracciaAttese.carica("scripts/game/sagome_club.gd:131", DIR + String(d["nome"]) + ".png") as Texture2D
+	var tex := load(DIR + String(d["nome"]) + ".png") as Texture2D
 	faccia.albedo_texture = tex
 	faccia.roughness = 0.95
 	faccia.emission_enabled = true
