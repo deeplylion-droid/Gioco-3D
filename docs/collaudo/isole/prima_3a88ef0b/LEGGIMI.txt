@@ -1,0 +1,15 @@
+Revisione dei difetti, 18 dicembre: scatti PRIMA dei pezzi staccati più in vista (docs/tecnico/isole/elenco_2071c189.txt su lavoro/controllo-isole d408df4c), su main 3a88ef0b (nel gioco uguale a 2071c189).
+Sonda godot/tests/collaudo/isole_scatti.gd: Vulkan, sala a pezzi, non schiariti. I punti dell'elenco sono portati nel mondo con la radice del modello (tecnici.tscn per i tecnici). Il quadro elettrico è nella sala dell'inseguimento, caricata da sola.
+Per ogni punto ci sono uno scatto «occhi» (in piedi, 1,6 m sul pavimento) e uno «vicino». Sui muri (d, f) anche due «sbieco» a 25-30 cm dal muro, per vedere il distacco. Ogni scatto è fatto con le luci accese (prima del risveglio) e al buio; da vicino al buio con la lampadina di collaudo.
+Dove lo spazio è stretto, «occhi_da_vicino» è a 1,5 m. Le camere sono in camere_<gruppo>.json: per il DOPO si rilanciano con «isole_scatti.gd <cartella> <gruppo> dopo», dopo aver copiato il json nella cartella.
+Nella sala a pezzi le luci «accese» e «buio» danno quasi lo stesso risultato: l'interruttore della sala non agisce sulle parti caricate da sole. Negli interni invece cambiano.
+
+Si vede dagli occhi del giocatore?
+a) Travi del soffitto, 43 m a x ±18,8 e 10,5 m d'altezza: NO dagli occhi. Da 12-18 m, guardando in su, le travi sono scure contro il soffitto. Con lo zoom sui capi si vede che il tubo finisce prima del muro, col collare.
+b) Nicchie della camera delle onde: NO. I pannelli da 2,4 x 1,6 m stanno fuori dalla stanza: ogni camera verso di loro finisce fuori dall'edificio, nel cielo, quindi dal posto del giocatore non si vedono. I cubetti da 18 cm sono le lampadine bianche nei buchi del muro: si vedono come lampade, il distacco di 6 cm no.
+c) Sedia dello stanzino, due traversini a 7 e 9 cm: NO dagli occhi, la sedia si legge intera. Da sotto, da vicino, i traversini sono staccati dalle gambe.
+d) Insegne al neon e insegna del pesce (39-56 mm dal muro), altoparlante (34 mm): NO dagli occhi, da 11-13 m le insegne si leggono incollate al muro. Di sbieco da vicino SÌ: i tubi del neon e l'anello del pesce stanno sollevati dal muro senza sostegni. L'altoparlante ha la sua staffa.
+e) Scheggia della cupola, 11 cm dal bordo dell'arrivo: dal bordo, in piedi, NO, perché sta sotto lo spigolo. Dall'acqua della vasca d'arrivo SÌ: triangoli neri sporgenti sul muro della vasca, al filo dell'acqua.
+f) Sportelli del quadro elettrico (det_quadro_elettrico nell'inseguimento, 3-4 cm): SI VEDE APPENA da 1,5 m, uno sportello sembra socchiuso e staccato dalla cassa. Di sbieco da vicino SÌ. Gli altri due quadri della sala (QUADRO_elettrico, QUADRO_strumenti) sono a posto.
+g) RACCORDO_dettagli, pezzo da 8 m (24 mm) e pezzo da 0,8 m (45 mm): NO dagli occhi, sulla scala al buio non si distinguono. Il pezzo da 0,8 m da vicino è una staffa vicino al muro.
+h) Barre degli spogliatoi, 40 mm dal muro: SI VEDE POCO. Il corrimano lungo il muro di piastrelle verdi non ha supporti, e dagli occhi si nota la riga d'ombra dietro.

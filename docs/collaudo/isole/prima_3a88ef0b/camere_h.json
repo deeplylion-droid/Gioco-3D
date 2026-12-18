@@ -1,0 +1,14 @@
+[
+ {
+  "a": "Vector3(-1.04, 0.95, 27.500002)",
+  "da": "Vector3(-1.04, 1.5999994, 30.000002)",
+  "lampada": false,
+  "nome": "h_barra_occhi"
+ },
+ {
+  "a": "Vector3(-1.04, 0.95, 27.500002)",
+  "da": "Vector3(-1.04, 1.0699999, 27.950003)",
+  "lampada": true,
+  "nome": "h_barra_vicino"
+ }
+]

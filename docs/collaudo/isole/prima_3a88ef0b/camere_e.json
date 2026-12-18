@@ -1,0 +1,26 @@
+[
+ {
+  "a": "Vector3(-12.463, 0.003, -2.797)",
+  "da": "Vector3(-12.463, 0.303, -1.2969999)",
+  "lampada": false,
+  "nome": "e_scheggia_cupola_occhi_da_vicino"
+ },
+ {
+  "a": "Vector3(-12.463, 0.003, -2.797)",
+  "da": "Vector3(-12.463, 0.122999996, -2.3969998)",
+  "lampada": true,
+  "nome": "e_scheggia_cupola_vicino"
+ },
+ {
+  "a": "Vector3(-12.463, 0.003, -2.797)",
+  "da": "Vector3(-12.463, 1.5999999, -4.9969997)",
+  "lampada": false,
+  "nome": "e_scheggia_cupola_occhi_bordo_davanti"
+ },
+ {
+  "a": "Vector3(-12.463, 0.003, -2.797)",
+  "da": "Vector3(-10.663, 1.5999999, -4.397)",
+  "lampada": false,
+  "nome": "e_scheggia_cupola_occhi_bordo_lato"
+ }
+]

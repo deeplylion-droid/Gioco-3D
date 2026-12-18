@@ -1,0 +1,26 @@
+[
+ {
+  "a": "Vector3(8.979998, -2.6600003, 48.737)",
+  "da": "Vector3(7.9193373, -2.3600004, 49.79766)",
+  "lampada": false,
+  "nome": "g_raccordo_8m_occhi_da_vicino"
+ },
+ {
+  "a": "Vector3(8.979998, -2.6600003, 48.737)",
+  "da": "Vector3(8.555734, -2.5400004, 49.161263)",
+  "lampada": true,
+  "nome": "g_raccordo_8m_vicino"
+ },
+ {
+  "a": "Vector3(-4.840002, 0.90999985, 46.81)",
+  "da": "Vector3(-1.6064239, 1.5999695, 45.470608)",
+  "lampada": false,
+  "nome": "g_raccordo_0_8m_occhi"
+ },
+ {
+  "a": "Vector3(-4.840002, 0.90999985, 46.81)",
+  "da": "Vector3(-4.285674, 1.0299999, 46.58039)",
+  "lampada": true,
+  "nome": "g_raccordo_0_8m_vicino"
+ }
+]

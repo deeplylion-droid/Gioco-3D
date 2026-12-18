@@ -1,0 +1,26 @@
+[
+ {
+  "a": "Vector3(2.6999998, 0.35, 33.850002)",
+  "da": "Vector3(1.6393397, 0.65, 32.78934)",
+  "lampada": false,
+  "nome": "c_sedia_pezzo_1_occhi_da_vicino"
+ },
+ {
+  "a": "Vector3(2.6999998, 0.35, 33.850002)",
+  "da": "Vector3(2.3818018, 0.47, 33.531803)",
+  "lampada": true,
+  "nome": "c_sedia_pezzo_1_vicino"
+ },
+ {
+  "a": "Vector3(2.6999998, 0.093, 33.492)",
+  "da": "Vector3(1.6393397, 0.393, 32.43134)",
+  "lampada": false,
+  "nome": "c_sedia_pezzo_2_occhi_da_vicino"
+ },
+ {
+  "a": "Vector3(2.6999998, 0.093, 33.492)",
+  "da": "Vector3(2.3818018, 0.213, 33.1738)",
+  "lampada": true,
+  "nome": "c_sedia_pezzo_2_vicino"
+ }
+]

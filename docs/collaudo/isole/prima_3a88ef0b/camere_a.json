@@ -1,0 +1,44 @@
+[
+ {
+  "a": "Vector3(-18.8, 10.512, -2)",
+  "da": "Vector3(-10, 0.4999996, -2)",
+  "lampada": false,
+  "nome": "a_trave_ovest_da_centro_occhi"
+ },
+ {
+  "a": "Vector3(18.8, 10.512, 8)",
+  "da": "Vector3(10, 1.6, 8)",
+  "lampada": false,
+  "nome": "a_trave_est_da_centro_occhi"
+ },
+ {
+  "a": "Vector3(-18.8, 10.512, -14)",
+  "da": "Vector3(-4, 1.6, -18)",
+  "lampada": false,
+  "nome": "a_trave_ovest_da_sud_occhi"
+ },
+ {
+  "a": "Vector3(-18.8, 10.512, -23.7)",
+  "da": "Vector3(-17.4, 9.812, -22.300001)",
+  "lampada": true,
+  "nome": "a_trave_ovest_capo_nord_zoom"
+ },
+ {
+  "a": "Vector3(-18.8, 10.512, 19.7)",
+  "da": "Vector3(-17.4, 9.812, 18.300001)",
+  "lampada": true,
+  "nome": "a_trave_ovest_capo_sud_zoom"
+ },
+ {
+  "a": "Vector3(18.8, 10.512, -23.7)",
+  "da": "Vector3(17.4, 9.812, -22.300001)",
+  "lampada": true,
+  "nome": "a_trave_est_capo_nord_zoom"
+ },
+ {
+  "a": "Vector3(18.8, 10.512, 19.7)",
+  "da": "Vector3(17.4, 9.812, 18.300001)",
+  "lampada": true,
+  "nome": "a_trave_est_capo_sud_zoom"
+ }
+]

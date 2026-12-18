@@ -1,0 +1,74 @@
+[
+ {
+  "a": "Vector3(77.88, -28.124151, -22.6)",
+  "da": "Vector3(77.88, -27.824152, -24.1)",
+  "lampada": false,
+  "nome": "f_quadro_0_occhi_da_vicino"
+ },
+ {
+  "a": "Vector3(77.88, -28.124151, -22.6)",
+  "da": "Vector3(77.88, -28.00415, -23.2)",
+  "lampada": true,
+  "nome": "f_quadro_0_vicino"
+ },
+ {
+  "a": "Vector3(77.88, -28.124151, -22.6)",
+  "da": "Vector3(77.579994, -28.02415, -23.300001)",
+  "lampada": true,
+  "nome": "f_quadro_0_sbieco_a"
+ },
+ {
+  "a": "Vector3(77.88, -28.124151, -22.6)",
+  "da": "Vector3(77.579994, -28.02415, -21.9)",
+  "lampada": true,
+  "nome": "f_quadro_0_sbieco_b"
+ },
+ {
+  "a": "Vector3(50.9, -18.62414, 1.8800001)",
+  "da": "Vector3(49.751953, -18.41, -0.8916383)",
+  "lampada": false,
+  "nome": "f_quadro_1_occhi"
+ },
+ {
+  "a": "Vector3(50.9, -18.62414, 1.8800001)",
+  "da": "Vector3(50.67039, -18.504139, 1.3256724)",
+  "lampada": true,
+  "nome": "f_quadro_1_vicino"
+ },
+ {
+  "a": "Vector3(50.9, -18.62414, 1.8800001)",
+  "da": "Vector3(51.600002, -18.52414, 1.5800002)",
+  "lampada": true,
+  "nome": "f_quadro_1_sbieco_a"
+ },
+ {
+  "a": "Vector3(50.9, -18.62414, 1.8800001)",
+  "da": "Vector3(50.2, -18.52414, 1.5800002)",
+  "lampada": true,
+  "nome": "f_quadro_1_sbieco_b"
+ },
+ {
+  "a": "Vector3(46.344326, -18.500332, 1.4991229)",
+  "da": "Vector3(47.844326, -18.200333, 1.4991229)",
+  "lampada": false,
+  "nome": "f_quadro_2_occhi_da_vicino"
+ },
+ {
+  "a": "Vector3(46.344326, -18.500332, 1.4991229)",
+  "da": "Vector3(46.944324, -18.380331, 1.4991229)",
+  "lampada": true,
+  "nome": "f_quadro_2_vicino"
+ },
+ {
+  "a": "Vector3(46.344326, -18.500332, 1.4991229)",
+  "da": "Vector3(47.044327, -18.400331, 1.1991229)",
+  "lampada": true,
+  "nome": "f_quadro_2_sbieco_a"
+ },
+ {
+  "a": "Vector3(46.344326, -18.500332, 1.4991229)",
+  "da": "Vector3(45.644325, -18.400331, 1.1991229)",
+  "lampada": true,
+  "nome": "f_quadro_2_sbieco_b"
+ }
+]

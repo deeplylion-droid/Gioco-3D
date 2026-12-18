@@ -1,0 +1,264 @@
+extends Node
+## Revisione dei difetti (18 dicembre): gli scatti PRIMA (e poi DOPO, dalle stesse camere) dei pezzi staccati più in
+## vista trovati da ambienti-2 (docs/tecnico/isole/elenco_2071c189.txt su lavoro/controllo-isole). Col renderer vero, la
+## sala a pezzi (parti_sala.gd), non schiariti. IS:.
+## Gruppi: a travi del soffitto, b nicchie della camera delle onde, c sedia dello stanzino, d insegne (neon, pesce) e
+## altoparlante, e scheggia della cupola, f sportelli del quadro elettrico, g pezzi di RACCORDO_dettagli, h barre degli
+## spogliatoi. Il punto dell'elenco è nelle coordinate del modello (per i tecnici in quelle di tecnici.tscn): si porta
+## nel mondo con il nodo radice del modello trovato nella zona.
+## Per ogni punto: «occhi» (in piedi, 1,6 m sul pavimento, dal lato più libero) e «vicino» (0,5 m), in due luci: prima
+## del risveglio (accese) e al buio (BLACKOUT); al buio lo scatto da vicino ha una lampadina di collaudo sulla camera.
+## Le camere si salvano in <cartella>/camere_<gruppo>.json; con «dopo» si rileggono e si rifanno uguali.
+## Uso: xvfb-run ... --rendering-driver vulkan --resolution 960x540 --fixed-fps 60 --script res://tests/run.gd --
+##   res://tests/collaudo/isole_scatti.gd <cartella> <gruppo> [prima|dopo]
+
+const PARTI_SALA := preload("res://tests/collaudo/parti_sala.gd")
+var cart := ""
+var ps
+var radice: Node3D
+var cam: Camera3D
+var lamp: OmniLight3D
+var camere: Array = []
+
+
+func _ready() -> void:
+	_run.call_deferred()
+
+
+## Il nodo radice del modello [param file] (scene_file_path che finisce così), o null.
+func _modello(file: String) -> Node3D:
+	for n in radice.find_children("*", "Node3D", true, false):
+		if String((n as Node).scene_file_path).ends_with(file):
+			return n
+	return null
+
+
+func _pav(xz: Vector3, da_y: float) -> float:
+	var sp := radice.get_world_3d().direct_space_state
+	var h := sp.intersect_ray(PhysicsRayQueryParameters3D.create(Vector3(xz.x, da_y, xz.z), Vector3(xz.x, da_y - 30.0, xz.z), Layers.WORLD))
+	return (h.position as Vector3).y if not h.is_empty() else NAN
+
+
+## Le due camere per il punto [param t]: occhi e vicino, dal lato orizzontale più libero (16 direzioni).
+func _camere_auto(nome: String, t: Vector3, vicino_d := 0.5, eye_max := 3.5) -> void:
+	var sp := radice.get_world_3d().direct_space_state
+	var migliori := []
+	for k in 16:
+		var d := Vector3(sin(TAU * k / 16.0), 0.0, cos(TAU * k / 16.0))
+		var h := sp.intersect_ray(PhysicsRayQueryParameters3D.create(t + d * 0.05, t + d * 8.0, Layers.WORLD))
+		var libero := 8.0 if h.is_empty() else t.distance_to(h.position)
+		migliori.append([libero, d])
+	migliori.sort_custom(func(x, y): return x[0] > y[0])
+	var fatto := false
+	var scelta: Array = migliori[0]
+	for m in migliori:
+		var d: Vector3 = m[1]
+		var dist := minf(eye_max, float(m[0]) - 0.4)
+		if dist < 0.8:
+			continue
+		var base := t + d * dist
+		var y := _pav(base, t.y + 1.0)
+		if is_nan(y):
+			continue
+		var occhio := Vector3(base.x, y + 1.6, base.z)
+		# (dentro: un soffitto sopra entro 15 m; se no la camera è fuori dall'edificio e guarda il cielo)
+		var hs := sp.intersect_ray(PhysicsRayQueryParameters3D.create(occhio, occhio + Vector3.UP * 15.0, Layers.WORLD))
+		if hs.is_empty():
+			continue
+		# (si vede il punto da lì?)
+		var h2 := sp.intersect_ray(PhysicsRayQueryParameters3D.create(occhio, t, Layers.WORLD))
+		if not h2.is_empty() and (h2.position as Vector3).distance_to(t) > 0.15:
+			continue
+		camere.append({"nome": nome + "_occhi", "da": occhio, "a": t, "lampada": false})
+		fatto = true
+		scelta = m
+		break
+	if not fatto:
+		var d0: Vector3 = migliori[0][1]
+		camere.append({"nome": nome + "_occhi_da_vicino", "da": t + d0 * minf(1.5, float(migliori[0][0]) * 0.8) + Vector3.UP * 0.3, "a": t, "lampada": false})
+	var dv: Vector3 = scelta[1]
+	camere.append({"nome": nome + "_vicino", "da": t + dv * minf(vicino_d, float(scelta[0]) * 0.8) + Vector3.UP * 0.12, "a": t, "lampada": true})
+
+
+func _scatta(c: Dictionary, luce: String) -> void:
+	var da: Vector3 = c["da"]
+	var a: Vector3 = c["a"]
+	cam.global_position = da
+	var su := Vector3.UP if absf((a - da).normalized().y) < 0.97 else Vector3.FORWARD
+	cam.look_at(a, su)
+	cam.make_current()
+	lamp.visible = bool(c["lampada"]) and luce == "buio"
+	if ps:
+		ps.accendi(da, a)
+	for i in 12:
+		await get_tree().process_frame
+	await RenderingServer.frame_post_draw
+	get_viewport().get_texture().get_image().save_jpg(cart.path_join("%s_%s.jpg" % [c["nome"], luce]), 0.9)
+	print("IS: scatto %s_%s da %s verso %s (%.2f m)" % [c["nome"], luce, da.snappedf(0.01), a.snappedf(0.01), da.distance_to(a)])
+
+
+func _run() -> void:
+	var a := OS.get_cmdline_user_args()
+	cart = a[1]
+	var gruppo := a[2] if a.size() > 2 else "a"
+	var modo := a[3] if a.size() > 3 else "prima"
+	DirAccess.make_dir_recursive_absolute(cart)
+	Game.pause_on_focus_loss = false
+	GameState.save_to_disk = false
+	Grafica.salva_su_disco = false
+	Grafica.applica_preset("alto")
+	var parti := {"a": ["Sala", "LuciSala"], "d": ["Sala", "LuciSala"], "e": ["Sala", "LuciSala", "Vasche"], "f": ["Sala", "LuciSala", "Tecnici", "Interni"],
+			"b": ["Tecnici"], "g": ["Tecnici"], "c": ["Interni"], "h": ["Interni"]}
+	var pl: Player = null
+	if gruppo == "f":
+		# (il quadro elettrico del kit sta nella sala dell'inseguimento, messo da SalaInseguimento: la sala da sola)
+		ps = null
+		radice = Node3D.new()
+		radice.name = "SoloInseguimento"
+		get_tree().root.add_child(radice)
+		var we := WorldEnvironment.new()
+		we.environment = load("res://addons/grafica/sala/ambiente_sala.tres") as Environment
+		we.camera_attributes = load("res://addons/grafica/sala/attributi_camera_sala.tres")
+		radice.add_child(we)
+		radice.add_child((load("res://scenes/sala/inseguimento/sala_inseguimento.tscn") as PackedScene).instantiate())
+		pl = (load("res://scenes/player/player.tscn") as PackedScene).instantiate() as Player
+		radice.add_child(pl)
+		GameState.player = pl
+		for i in 120:
+			await get_tree().process_frame
+	else:
+		ps = PARTI_SALA.new()
+		radice = await ps.carica(get_tree(), parti.get(gruppo, ["Sala"]))
+		pl = ps.giocatore
+	pl.process_mode = Node.PROCESS_MODE_DISABLED
+	pl.visible = false
+	var hud := pl.get_node_or_null(^"HUD")
+	if hud:
+		hud.visible = false
+	cam = Camera3D.new()
+	cam.fov = 70.0
+	cam.near = 0.02
+	radice.add_child(cam)
+	lamp = OmniLight3D.new()
+	lamp.omni_range = 2.0
+	lamp.light_energy = 0.6
+	cam.add_child(lamp)
+	lamp.position = Vector3(0.1, 0.1, 0)
+	for i in 30:
+		await get_tree().physics_frame
+	var file := cart.path_join("camere_%s.json" % gruppo)
+	if modo == "dopo":
+		var dati = JSON.parse_string(FileAccess.get_file_as_string(file))
+		for c in dati:
+			camere.append({"nome": c["nome"], "da": str_to_var(c["da"]), "a": str_to_var(c["a"]), "lampada": c["lampada"]})
+	else:
+		_prepara(gruppo)
+		var out := []
+		for c in camere:
+			out.append({"nome": c["nome"], "da": var_to_str(c["da"]), "a": var_to_str(c["a"]), "lampada": c["lampada"]})
+		var f := FileAccess.open(file, FileAccess.WRITE)
+		f.store_string(JSON.stringify(out, " "))
+		f.close()
+		print("IS: camere salvate in %s (%d)" % [file, camere.size()])
+	for luce in ["accese", "buio"]:
+		GameState.imposta_luci(GameState.Luci.PRIMA_DEL_RISVEGLIO if luce == "accese" else GameState.Luci.BLACKOUT)
+		for i in 60:
+			await get_tree().physics_frame
+		for c in camere:
+			await _scatta(c, luce)
+	print("IS: finito")
+	get_tree().quit()
+
+
+func _prepara(g: String) -> void:
+	match g:
+		"a":
+			var m := _modello("sala_architettura.glb")
+			var tr := m.global_transform if m else Transform3D.IDENTITY
+			# le due travi lunghe 43,4 m a x ±18,8, quota 10,5, da z -23,7 a 19,7: dal pavimento della sala guardando su
+			for v in [["trave_ovest_da_centro", Vector3(-10.0, 0.0, -2.0), Vector3(-18.8, 10.512, -2.0)],
+					["trave_est_da_centro", Vector3(10.0, 0.0, 8.0), Vector3(18.8, 10.512, 8.0)],
+					["trave_ovest_da_sud", Vector3(-4.0, 0.0, -18.0), Vector3(-18.8, 10.512, -14.0)]]:
+				var t: Vector3 = tr * (v[2] as Vector3)
+				var b: Vector3 = tr * (v[1] as Vector3)
+				var y := _pav(b, 6.0)
+				camere.append({"nome": "a_%s_occhi" % v[0], "da": Vector3(b.x, (0.0 if is_nan(y) else y) + 1.6, b.z), "a": t, "lampada": false})
+			# lo zoom dove finiscono (contro i muri nord e sud)
+			for v in [["trave_ovest_capo_nord", Vector3(-18.8, 10.512, -23.7), Vector3(1.4, -0.7, 1.4)],
+					["trave_ovest_capo_sud", Vector3(-18.8, 10.512, 19.7), Vector3(1.4, -0.7, -1.4)],
+					["trave_est_capo_nord", Vector3(18.8, 10.512, -23.7), Vector3(-1.4, -0.7, 1.4)],
+					["trave_est_capo_sud", Vector3(18.8, 10.512, 19.7), Vector3(-1.4, -0.7, -1.4)]]:
+				var t: Vector3 = tr * (v[1] as Vector3)
+				camere.append({"nome": "a_%s_zoom" % v[0], "da": t + tr.basis * (v[2] as Vector3), "a": t, "lampada": true})
+		"d":
+			var m := _modello("sala_architettura.glb")
+			var tr := m.global_transform if m else Transform3D.IDENTITY
+			# (sul muro: dagli occhi da 11 m nella sala, e da vicino di sbieco dai due lati, a 25 cm dal muro, per vedere
+			# il distacco; il muro nord è a z -23,95, normale +z; l'altoparlante sul muro sud, normale -z)
+			for v in [["neon_1", Vector3(-13.154, 7.853, -23.93), Vector3(0, 0, 1)], ["neon_2", Vector3(-13.353, 6.346, -23.93), Vector3(0, 0, 1)],
+					["pesce_insegna", Vector3(-3.396, 7.4, -23.95), Vector3(0, 0, 1)], ["pesce_pezzo", Vector3(-0.04, 9.32, -23.95), Vector3(0, 0, 1)],
+					["altoparlante", Vector3(-9.0, 3.191, 19.656), Vector3(0, 0, -1)]]:
+				var t: Vector3 = tr * (v[1] as Vector3)
+				var nrm: Vector3 = tr.basis * (v[2] as Vector3)
+				var lato := nrm.cross(Vector3.UP).normalized()
+				var b := t + nrm * 11.0
+				var y := _pav(b, t.y)
+				camere.append({"nome": "d_%s_occhi" % v[0], "da": Vector3(b.x, (0.0 if is_nan(y) else y) + 1.6, b.z), "a": t, "lampada": false})
+				camere.append({"nome": "d_%s_vicino" % v[0], "da": t + nrm * 0.6 + Vector3.UP * 0.1, "a": t, "lampada": true})
+				for sgn in [1.0, -1.0]:
+					camere.append({"nome": "d_%s_sbieco_%s" % [v[0], "a" if sgn > 0 else "b"], "da": t + nrm * 0.25 + lato * sgn * 0.7, "a": t, "lampada": true})
+		"e":
+			var m := _modello("sala_architettura.glb")
+			var tr := m.global_transform if m else Transform3D.IDENTITY
+			var t := tr * Vector3(-12.463, 0.003, -2.797)
+			_camere_auto("e_scheggia_cupola", t, 0.4, 2.5)
+			# (dal bordo, dove sta il giocatore: la vasca è dalla parte di +z, il bordo verso -z)
+			for v in [["bordo_davanti", Vector3(0.0, 0.0, -2.2)], ["bordo_lato", Vector3(1.8, 0.0, -1.6)]]:
+				var b: Vector3 = t + tr.basis * (v[1] as Vector3)
+				var y := _pav(b, t.y + 1.0)
+				camere.append({"nome": "e_scheggia_cupola_occhi_%s" % v[0], "da": Vector3(b.x, (t.y if is_nan(y) else y) + 1.6, b.z), "a": t, "lampada": false})
+		"b", "g":
+			var m := _modello("tecnici.tscn")
+			if m == null:
+				m = radice.get_node_or_null(^"Tecnici") as Node3D
+			var tr := m.global_transform if m else Transform3D.IDENTITY
+			var punti: Array = [["nicchia_1_pannello", Vector3(6.0, -0.15, -6.3)], ["nicchia_2_pannello", Vector3(10.0, -0.15, -6.3)],
+					["nicchia_3_pannello", Vector3(14.0, -0.15, -6.3)], ["nicchia_1_cubetto", Vector3(7.0, 3.6, -4.95)],
+					["nicchia_2_cubetto", Vector3(11.0, 3.6, -4.95)], ["nicchia_3_cubetto", Vector3(15.0, 3.6, -4.95)]] if g == "b" else \
+					[["raccordo_8m", Vector3(47.377, 6.39, -8.98)], ["raccordo_0_8m", Vector3(45.45, 9.96, 4.84)]]
+			print("IS: tecnici %s, trasformazione %s" % [m.name if m else "-", tr])
+			for v in punti:
+				_camere_auto(g + "_" + String(v[0]), tr * (v[1] as Vector3), 0.6, 3.5)
+		"c":
+			var m := _modello("stanzino.gltf")
+			var tr := m.global_transform if m else Transform3D.IDENTITY
+			for v in [["sedia_pezzo_1", Vector3(12.4, 0.35, -7.05)], ["sedia_pezzo_2", Vector3(12.4, 0.093, -7.408)]]:
+				_camere_auto("c_" + String(v[0]), tr * (v[1] as Vector3), 0.45, 2.5)
+		"h":
+			var m := _modello("spogliatoi.gltf")
+			var tr := m.global_transform if m else Transform3D.IDENTITY
+			_camere_auto("h_barra", tr * Vector3(8.66, 0.95, -13.4), 0.45, 2.5)
+		"f":
+			# il quadro elettrico del kit (det_quadro_elettrico) messo nella sala dell'inseguimento: il centro della sua mesh
+			var k := 0
+			for n in radice.find_children("*", "GeometryInstance3D", true, false):
+				if not String(n.name).to_lower().contains("quadro"):
+					continue
+				var b := (n as GeometryInstance3D).global_transform * (n as GeometryInstance3D).get_aabb()
+				print("IS: quadro elettrico %d: %s, aabb %s %s" % [k, (n as Node).get_path(), b.position.snappedf(0.01), b.size.snappedf(0.01)])
+				_camere_auto("f_quadro_%d" % k, b.get_center(), 0.6, 3.0)
+				var t := b.get_center()
+				# di sbieco ai due lati, per gli sportelli staccati di 3-4 cm: la normale è l'asse sottile della scatola, dal
+				# lato libero (raggio dal centro), e di fianco lungo il muro
+				var sp := radice.get_world_3d().direct_space_state
+				var nrm := Vector3(1, 0, 0) if b.size.x < b.size.z else Vector3(0, 0, 1)
+				var h1 := sp.intersect_ray(PhysicsRayQueryParameters3D.create(t, t + nrm * 1.5, Layers.WORLD))
+				var h2 := sp.intersect_ray(PhysicsRayQueryParameters3D.create(t, t - nrm * 1.5, Layers.WORLD))
+				var l1 := 1.5 if h1.is_empty() else t.distance_to(h1.position)
+				var l2 := 1.5 if h2.is_empty() else t.distance_to(h2.position)
+				if l2 > l1:
+					nrm = -nrm
+				var lato := nrm.cross(Vector3.UP).normalized()
+				for sgn in [1.0, -1.0]:
+					camere.append({"nome": "f_quadro_%d_sbieco_%s" % [k, "a" if sgn > 0 else "b"], "da": t + nrm * 0.3 + lato * sgn * 0.7 + Vector3.UP * 0.1, "a": t, "lampada": true})
+				k += 1
