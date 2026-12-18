@@ -477,12 +477,38 @@ def prova():
     sys.exit(0 if ok else 1)
 
 
+IMPRONTE = os.path.join(RADICE, "tools", "ci", "isole_impronte.json")
+
+
+def impronta(nome, fs):
+    """L'impronta di un'unità: i byte dei suoi file (anche i .bin dei .gltf), gli spostamenti e il codice di questo
+    controllo. Se non cambia, i suoi pezzi staccati sono quelli della tabella (isole_impronte.json)."""
+    import hashlib
+    h = hashlib.sha256(open(os.path.abspath(__file__), "rb").read())
+    for f, sp in fs:
+        p = os.path.join(GODOT, f)
+        h.update(f.encode() + repr(sp).encode())
+        h.update(open(p, "rb").read())
+        if p.endswith(".gltf"):
+            for b in json.load(open(p, encoding="utf-8")).get("buffers", []):
+                h.update(open(os.path.join(os.path.dirname(p), b["uri"]), "rb").read())
+    return h.hexdigest()
+
+
+def _controlla_unita(u):
+    nome, fs, amb = u
+    return nome, controlla(nome, fs, amb)
+
+
 def main():
     a = argparse.ArgumentParser()
     a.add_argument("--prova", action="store_true", help="prova che il controllo vede un pezzo staccato")
     a.add_argument("file", nargs="*")
     a.add_argument("--json", default="")
     a.add_argument("--elenco", action="store_true")
+    a.add_argument("--processi", type=int, default=0, help="quanti processi (0: uno per processore)")
+    a.add_argument("--da_capo", action="store_true", help="non usa la tabella delle impronte")
+    a.add_argument("--aggiorna_impronte", action="store_true", help="riscrive tools/ci/isole_impronte.json")
     args = a.parse_args()
     if args.prova:
         prova()
@@ -492,11 +518,28 @@ def main():
         return
     ammesse = leggi_righe(AMMESSE, 4)
     appoggiate = leggi_righe(APPOGGIATE, 4)
+    # le unità con l'impronta nella tabella non si rifanno; le altre in parallelo (una per processore)
+    tabella = json.load(open(IMPRONTE, encoding="utf-8")) if os.path.exists(IMPRONTE) and not args.da_capo else {}
+    un = unita(files)
+    impronte = {nome: impronta(nome, fs) for nome, fs, _a in un}
+    da_fare = [u for u in un if tabella.get(u[0], {}).get("impronta") != impronte[u[0]]]
+    risultati = {u[0]: tabella[u[0]]["casi"] for u in un if u not in da_fare}
+    print("unità: %d, dalla tabella delle impronte %d, da controllare %d" % (len(un), len(un) - len(da_fare), len(da_fare)), flush=True)
+    if da_fare:
+        import multiprocessing as mp
+        # (le più grandi prima: la sala da sola dura quanto le altre insieme)
+        da_fare.sort(key=lambda u: -sum(os.path.getsize(os.path.join(GODOT, f)) for f, _ in u[1]))
+        with mp.get_context("fork").Pool(args.processi or os.cpu_count()) as pool:
+            for nome, c in pool.imap_unordered(_controlla_unita, da_fare):
+                print("%s: %d pezzi staccati" % (nome, len(c)), flush=True)
+                risultati[nome] = c
     tutti = []
-    for nome, fs, amb in unita(files):
-        c = controlla(nome, fs, amb)
-        print("%s: %d pezzi staccati" % (nome, len(c)), flush=True)
-        tutti += c
+    for nome, _fs, _a in un:
+        tutti += [dict(c) for c in risultati[nome]]
+    if args.aggiorna_impronte:
+        json.dump({nome: {"impronta": impronte[nome], "casi": risultati[nome]} for nome, _f, _a in un},
+                  open(IMPRONTE, "w", encoding="utf-8"), ensure_ascii=False, indent=0)
+        print("tabella delle impronte aggiornata: %s" % os.path.relpath(IMPRONTE, RADICE))
     briciole = [c for c in tutti if c["triangoli"] <= 2]
     tutti = [c for c in tutti if c["triangoli"] > 2]
     for c in tutti:

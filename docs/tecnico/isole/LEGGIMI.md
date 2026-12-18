@@ -86,3 +86,15 @@ L'elenco è diviso per proprietario e riporta la distanza dal checkpoint più vi
 Pedane, sostegni, grigliati e travi della torre sono intagliati attorno agli scivoli con un booleano: lo scivolo gonfiato di `GIOCO_INTAGLIO` = 4 mm (`tools/blender/torre_a.py`). I collari dei tubi hanno 5 mm di gioco. Restano 3-4 mm fra scivolo e sostegno, ammessi in `tools/ci/isole_ammesse.txt` solo per quelle coppie: 4,5 mm per l'intaglio, 5,5 mm per i collari. Un sostegno a 6 mm o più non è ammesso e si corregge.
 
 Non si stringe, provato il 18 dicembre: con l'intaglio a -1 mm il posizionamento vede 41 compenetrazioni nuove degli scivoli, a 0,5 mm ne vede 11, coi collari a 0,5 mm ne vede 3. La prova f), «scivoli che entrano in pedane, travi o sostegni», misura il tratto di spigolo nel pieno, e sotto i 4 mm uno spigolo che striscia conta per centimetri.
+
+## Il controllo della CI (tools/ci/controllo_isole.py)
+
+Fa lo stesso lavoro dello strumento con Blender, senza Blender (numpy e scipy), un'unità per processore. Le unità con l'impronta in `tools/ci/isole_impronte.json` (i byte dei file, gli spostamenti e il codice del controllo) non si rifanno. Senza la tabella dura circa 9 minuti su 4 processori; con la tabella, solo il tempo dei modelli cambiati. Dopo un cambio dei modelli si aggiorna la tabella:
+
+```
+python3 tools/ci/controllo_isole.py --aggiorna_impronte
+```
+
+Con `--da_capo` ignora la tabella.
+
+Dove i due strumenti danno risultati diversi ha ragione questo. Esempio, verificato il 18 dicembre: 105 bulloni delle travi della sala stanno a 1,0 mm sotto la trave. Lo strumento con Blender li dava a 3,5 mm: find_nearest di mathutils sbaglia sui triangoli lunghi e sottili della trave (40 m per 26 cm). Il calcolo punto-triangolo diretto, fatto su tutti i triangoli, dà 1,0 mm.
