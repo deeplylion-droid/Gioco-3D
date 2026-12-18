@@ -1,0 +1,1113 @@
+﻿2026-12-18T06:25:53.8773239Z Current runner version: '2.338.2'
+2026-12-18T06:25:53.8796157Z ##[group]Runner Image Provisioner
+2026-12-18T06:25:53.8796922Z Hosted Compute Agent
+2026-12-18T06:25:53.8797433Z Version: 20261111.635
+2026-12-18T06:25:53.8797999Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-18T06:25:53.8798670Z Build Date: 2026-11-11T01:49:01Z
+2026-12-18T06:25:53.8799255Z Worker ID: {0846650e-6dcb-4b8d-9ced-75805fe96e06}
+2026-12-18T06:25:53.8799880Z Region: centralus
+2026-12-18T06:25:53.8800531Z Cloud: Azure
+2026-12-18T06:25:53.8801001Z ##[endgroup]
+2026-12-18T06:25:53.8802127Z ##[group]Operating System
+2026-12-18T06:25:53.8802649Z Ubuntu
+2026-12-18T06:25:53.8803057Z 26.04.1
+2026-12-18T06:25:53.8803450Z LTS
+2026-12-18T06:25:53.8803909Z ##[endgroup]
+2026-12-18T06:25:53.8804354Z ##[group]Runner Image
+2026-12-18T06:25:53.8804832Z Image: ubuntu-26.04
+2026-12-18T06:25:53.8805327Z Version: 20261129.15.1
+2026-12-18T06:25:53.8806526Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261129.15/images/ubuntu/Ubuntu2604-Readme.md
+2026-12-18T06:25:53.8807913Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261129.15
+2026-12-18T06:25:53.8808799Z ##[endgroup]
+2026-12-18T06:25:53.8809741Z ##[group]GITHUB_TOKEN Permissions
+2026-12-18T06:25:53.8812003Z Contents: read
+2026-12-18T06:25:53.8812477Z Metadata: read
+2026-12-18T06:25:53.8812910Z ##[endgroup]
+2026-12-18T06:25:53.8814681Z Secret source: Actions
+2026-12-18T06:25:53.8815430Z Cache mode: write
+2026-12-18T06:25:53.8816361Z Prepare workflow directory
+2026-12-18T06:25:53.9174183Z Prepare all required actions
+2026-12-18T06:25:53.9235832Z Getting action download info
+2026-12-18T06:25:54.2878627Z Download action repository 'actions/download-artifact@v4' (SHA:d3f86a106a0bac45b974a628896c90dbdf5c8093)
+2026-12-18T06:25:54.7756618Z Download action repository 'actions/upload-artifact@v4' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-12-18T06:25:55.0407199Z Complete job name: partenza (primo_avvio)
+2026-12-18T06:25:55.1038396Z ##[group]Run actions/download-artifact@v4
+2026-12-18T06:25:55.1039388Z with:
+2026-12-18T06:25:55.1039879Z   name: linux
+2026-12-18T06:25:55.1040745Z   path: gioco
+2026-12-18T06:25:55.1041294Z   merge-multiple: false
+2026-12-18T06:25:55.1041902Z   repository: deeplylion-droid/Gioco-3D
+2026-12-18T06:25:55.1042522Z   run-id: 50228560500
+2026-12-18T06:25:55.1043199Z env:
+2026-12-18T06:25:55.1043633Z   GODOT_VERSION: 4.7.2
+2026-12-18T06:25:55.1044210Z   GODOT_BIN_DIR: /home/runner/godot-bin
+2026-12-18T06:25:55.1044875Z   MARGINE_PICCO: 10
+2026-12-18T06:25:55.1045436Z   FOTOGRAMMI: 300
+2026-12-18T06:25:55.1045949Z ##[endgroup]
+2026-12-18T06:25:55.4146777Z Downloading single artifact
+2026-12-18T06:25:55.4290065Z (node:1994) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-18T06:25:55.4292445Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-18T06:25:55.6317282Z Preparing to download the following artifacts:
+2026-12-18T06:25:55.6319731Z - linux (ID: 17197266233, Size: 1122246473, Expected Digest: sha256:6b51ab1712efa82737c3d475b179c4904bae5c15a82c0aaa8e2ffbb2ca810fb6)
+2026-12-18T06:25:55.8360934Z Redirecting to blob download url: https://productionresultssa15.blob.core.windows.net/actions-results/d64b6d5f-686b-8595-95a5-427af6d9f67e/workflow-job-run-538a909e-3781-5876-a9be-a9d65842b620/artifacts/caf90169eefa5f807d577486b9f795ab86ae2983c5c20806cff959117e90af18.zip
+2026-12-18T06:25:55.8366818Z Starting download of artifact to: /home/runner/work/Gioco-3D/Gioco-3D/gioco
+2026-12-18T06:25:56.0567832Z (node:1994) [DEP0005] DeprecationWarning: Buffer() is deprecated due to security and usability issues. Please use the Buffer.alloc(), Buffer.allocUnsafe(), or Buffer.from() methods instead.
+2026-12-18T06:26:13.7893460Z SHA256 digest of downloaded artifact is 6b51ab1712efa82737c3d475b179c4904bae5c15a82c0aaa8e2ffbb2ca810fb6
+2026-12-18T06:26:13.7894651Z Artifact download completed successfully.
+2026-12-18T06:26:13.7895359Z Total of 1 artifact(s) downloaded
+2026-12-18T06:26:13.7900801Z Download artifact has finished successfully
+2026-12-18T06:26:13.8670143Z ##[group]Run # (lo swap da 16 GB arrivava pieno, 16383 MB, con rss 15 GB: il posto per 24 si fa togliendo dotnet, android e
+2026-12-18T06:26:13.8671466Z [36;1m# (lo swap da 16 GB arrivava pieno, 16383 MB, con rss 15 GB: il posto per 24 si fa togliendo dotnet, android e[0m
+2026-12-18T06:26:13.8672138Z [36;1m# ghc, che la prova non usa, circa 20 GB)[0m
+2026-12-18T06:26:13.8672668Z [36;1msudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /usr/local/.ghcup || true[0m
+2026-12-18T06:26:13.8673169Z [36;1mdf -h / | tail -1[0m
+2026-12-18T06:26:13.8673551Z [36;1msudo swapoff -a || true[0m
+2026-12-18T06:26:13.8674095Z [36;1m(sudo fallocate -l 24G /swapfile_prova || sudo fallocate -l 16G /swapfile_prova) && sudo chmod 600 /swapfile_prova[0m
+2026-12-18T06:26:13.8674756Z [36;1msudo mkswap /swapfile_prova > /dev/null && sudo swapon /swapfile_prova[0m
+2026-12-18T06:26:13.8675273Z [36;1mfree -m[0m
+2026-12-18T06:26:13.8704326Z shell: /usr/bin/bash -e {0}
+2026-12-18T06:26:13.8705010Z env:
+2026-12-18T06:26:13.8705361Z   GODOT_VERSION: 4.7.2
+2026-12-18T06:26:13.8705705Z   GODOT_BIN_DIR: /home/runner/godot-bin
+2026-12-18T06:26:13.8706100Z   MARGINE_PICCO: 10
+2026-12-18T06:26:13.8706413Z   FOTOGRAMMI: 300
+2026-12-18T06:26:13.8706749Z ##[endgroup]
+2026-12-18T06:28:44.6671717Z /dev/root       145G   39G  107G  27% /
+2026-12-18T06:28:44.9123334Z                total        used        free      shared  buff/cache   available
+2026-12-18T06:28:44.9124403Z Mem:           15982         894       12500          46        2942       15087
+2026-12-18T06:28:44.9124966Z Swap:          24575           0       24575
+2026-12-18T06:28:44.9167659Z ##[group]Run sudo apt-get update -qq
+2026-12-18T06:28:44.9168103Z [36;1msudo apt-get update -qq[0m
+2026-12-18T06:28:44.9168566Z [36;1msudo apt-get install -y -qq mesa-vulkan-drivers xvfb gdb > /dev/null[0m
+2026-12-18T06:28:44.9169003Z [36;1mchmod +x gioco/JillyJubilee.x86_64[0m
+2026-12-18T06:28:44.9188200Z shell: /usr/bin/bash -e {0}
+2026-12-18T06:28:44.9188610Z env:
+2026-12-18T06:28:44.9188922Z   GODOT_VERSION: 4.7.2
+2026-12-18T06:28:44.9189221Z   GODOT_BIN_DIR: /home/runner/godot-bin
+2026-12-18T06:28:44.9189512Z   MARGINE_PICCO: 10
+2026-12-18T06:28:44.9189797Z   FOTOGRAMMI: 300
+2026-12-18T06:28:44.9190101Z ##[endgroup]
+2026-12-18T06:28:55.5240942Z 
+2026-12-18T06:28:55.5241687Z Running kernel seems to be up-to-date.
+2026-12-18T06:28:55.5242403Z 
+2026-12-18T06:28:55.5242566Z Restarting services...
+2026-12-18T06:28:55.5313835Z 
+2026-12-18T06:28:55.5314510Z Service restarts being deferred:
+2026-12-18T06:28:55.5321854Z  systemctl restart hosted-compute-agent.service
+2026-12-18T06:28:55.5323119Z 
+2026-12-18T06:28:55.5323600Z No containers need to be restarted.
+2026-12-18T06:28:55.5324104Z 
+2026-12-18T06:28:55.5324955Z No user sessions are running outdated binaries.
+2026-12-18T06:28:55.5325356Z 
+2026-12-18T06:28:55.5325822Z No VM guests are running outdated hypervisor (qemu) binaries on this host.
+2026-12-18T06:28:56.5534343Z ##[group]Run p=primo_avvio
+2026-12-18T06:28:56.5534928Z [36;1mp=primo_avvio[0m
+2026-12-18T06:28:56.5535274Z [36;1mprova="$PWD/prova_$p.log"[0m
+2026-12-18T06:28:56.5535715Z [36;1m# il primo avvio: la nuova partita senza --preset e con la cartella dei dati vuota[0m
+2026-12-18T06:28:56.5536145Z [36;1mpartenza=$p[0m
+2026-12-18T06:28:56.5536434Z [36;1mpreset="--preset=basso"[0m
+2026-12-18T06:28:56.5536942Z [36;1mif [ "$p" = primo_avvio ]; then[0m
+2026-12-18T06:28:56.5537271Z [36;1m  partenza=inizio[0m
+2026-12-18T06:28:56.5537600Z [36;1m  preset=""[0m
+2026-12-18T06:28:56.5538070Z [36;1m  rm -rf "$HOME/.local/share/godot/app_userdata/Jilly Jubilee" "$HOME/.local/share/godot/app_userdata/Splash Lagoon"[0m
+2026-12-18T06:28:56.5538607Z [36;1mfi[0m
+2026-12-18T06:28:56.5538982Z [36;1m# la memoria della macchina ogni 5 s, nel log del job (resta anche se il runner muore)[0m
+2026-12-18T06:28:56.5539426Z [36;1m( while sleep 5; do[0m
+2026-12-18T06:28:56.5540609Z [36;1m    pid=$(pgrep -f 'gioco/JillyJubilee.x86_64 --rendering' | tail -1)[0m
+2026-12-18T06:28:56.5541775Z [36;1m    [ -n "$pid" ] && echo "MEM $(date +%T) rss=$(( $(awk '/VmRSS/{print $2}' /proc/$pid/status 2>/dev/null || echo 0) / 1024 )) MB libera=$(( $(awk '/MemAvailable/{print $2}' /proc/meminfo) / 1024 )) MB swap_usato=$(( ( $(awk '/SwapTotal/{print $2}' /proc/meminfo) - $(awk '/SwapFree/{print $2}' /proc/meminfo) ) / 1024 )) MB" | tee -a mem_$p.txt[0m
+2026-12-18T06:28:56.5542754Z [36;1m  done ) &[0m
+2026-12-18T06:28:56.5543116Z [36;1mM=$![0m
+2026-12-18T06:28:56.5543459Z [36;1m( sleep 20; tail -F "$prova" 2>/dev/null | sed 's/^/PROVA_LIVE /' ) &[0m
+2026-12-18T06:28:56.5543823Z [36;1mT=$![0m
+2026-12-18T06:28:56.5544274Z [36;1m# il cane da guardia (il blocco del primo avvio della 0.3.25-0.4.0, docs/tecnico/thread/LEGGIMI.md): ogni minuto lo[0m
+2026-12-18T06:28:56.5544984Z [36;1m# stato di ogni thread del gioco (nome, State, wchan, tick di CPU, top per thread) in diag_$p.txt; se per 15 minuti[0m
+2026-12-18T06:28:56.5545674Z [36;1m# non arriva nessuna riga PROVA E la CPU del processo è ferma (meno di 1 s in un minuto), SIGINT al gioco sotto[0m
+2026-12-18T06:28:56.5546341Z [36;1m# gdb: backtrace di tutti i thread e la prova finisce. Un blocco si vede in mezz'ora; uno lento (le compilazioni di[0m
+2026-12-18T06:28:56.5546872Z [36;1m# llvmpipe fanno salire la CPU) non viene fermato[0m
+2026-12-18T06:28:56.5547444Z [36;1m( inizio=$(date +%s); cpu_prima=0; cpu_cambiata=$(date +%s)[0m
+2026-12-18T06:28:56.5547814Z [36;1m  while sleep 60; do[0m
+2026-12-18T06:28:56.5548218Z [36;1m    pid=$(pgrep -f 'gioco/JillyJubilee.x86_64 --rendering' | tail -1)[0m
+2026-12-18T06:28:56.5548603Z [36;1m    [ -z "$pid" ] && continue[0m
+2026-12-18T06:28:56.5548877Z [36;1m    {[0m
+2026-12-18T06:28:56.5549268Z [36;1m      echo "=== THREAD $(date +%T) pid=$pid $(ps -o etime=,time=,pcpu=,rss= -p $pid)"[0m
+2026-12-18T06:28:56.5550097Z [36;1m      echo "--- carico: $(cat /proc/loadavg); memoria libera $(( $(awk '/MemAvailable/{print $2}' /proc/meminfo) / 1024 )) MB; swap in/out $(awk '/^pswpin|^pswpout/{printf "%s=%s ", $1, $2}' /proc/vmstat)"[0m
+2026-12-18T06:28:56.5550983Z [36;1m      for t in /proc/$pid/task/*; do[0m
+2026-12-18T06:28:56.5551626Z [36;1m        echo "$(basename $t) $(cat $t/comm 2>/dev/null) $(awk '/^State/{print $2 $3}' $t/status 2>/dev/null) wchan=$(cat $t/wchan 2>/dev/null) cpu_tick=$(awk '{print $14+$15}' $t/stat 2>/dev/null)"[0m
+2026-12-18T06:28:56.5552379Z [36;1m      done[0m
+2026-12-18T06:28:56.5552736Z [36;1m      echo "--- CPU per thread (top)"[0m
+2026-12-18T06:28:56.5553106Z [36;1m      top -b -H -n 1 -p $pid 2>/dev/null | sed -n '7,22p'[0m
+2026-12-18T06:28:56.5553497Z [36;1m    } >> diag_$p.txt[0m
+2026-12-18T06:28:56.5553837Z [36;1m    ultimo=$(stat -c %Y "$prova" 2>/dev/null || echo $inizio)[0m
+2026-12-18T06:28:56.5554199Z [36;1m    adesso=$(date +%s)[0m
+2026-12-18T06:28:56.5554591Z [36;1m    cpu=$(awk '{print $14+$15}' /proc/$pid/stat 2>/dev/null || echo 0)[0m
+2026-12-18T06:28:56.5555250Z [36;1m    if [ $(( cpu - cpu_prima )) -ge 100 ]; then cpu_prima=$cpu; cpu_cambiata=$adesso; fi[0m
+2026-12-18T06:28:56.5555862Z [36;1m    if [ $(( adesso - ultimo )) -ge 900 ] && [ $(( adesso - cpu_cambiata )) -ge 900 ] && [ $(( adesso - inizio )) -ge 900 ]; then[0m
+2026-12-18T06:28:56.5556743Z [36;1m      echo "CANE DA GUARDIA $(date +%T): nessuna riga PROVA da $(( (adesso - ultimo) / 60 )) min e CPU ferma da $(( (adesso - cpu_cambiata) / 60 )) min: SIGINT al gioco (pid $pid) per il backtrace" | tee -a diag_$p.txt[0m
+2026-12-18T06:28:56.5557538Z [36;1m      awk '/^=== THREAD/{b=""} {b=b $0 "\n"} END{printf "%s", b}' diag_$p.txt | head -80[0m
+2026-12-18T06:28:56.5557929Z [36;1m      kill -INT $pid[0m
+2026-12-18T06:28:56.5558187Z [36;1m      break[0m
+2026-12-18T06:28:56.5558496Z [36;1m    fi[0m
+2026-12-18T06:28:56.5558743Z [36;1m  done ) &[0m
+2026-12-18T06:28:56.5559035Z [36;1mW=$![0m
+2026-12-18T06:28:56.5559280Z [36;1mset +e[0m
+2026-12-18T06:28:56.5559856Z [36;1mtimeout 160m xvfb-run -a -s "-screen 0 640x360x24" gdb -q -batch -ex "set pagination off" -ex "handle SIGINT stop print" \[0m
+2026-12-18T06:28:56.5560643Z [36;1m  -ex run -ex bt -ex "info threads" -ex "thread apply all bt" \[0m
+2026-12-18T06:28:56.5561162Z [36;1m  --args gioco/JillyJubilee.x86_64 --rendering-driver vulkan --resolution 640x360 -- \[0m
+2026-12-18T06:28:56.5561853Z [36;1m  --partenza=$partenza $preset --muori-dopo=20 --resta=60 --fotogrammi=$FOTOGRAMMI --registro-prova="$prova" \[0m
+2026-12-18T06:28:56.5562338Z [36;1m  > godot_$p.log 2>&1[0m
+2026-12-18T06:28:56.5562621Z [36;1mcodice=$?[0m
+2026-12-18T06:28:56.5562943Z [36;1mkill $M $T $W 2>/dev/null; pkill -f 'tail -F' || true[0m
+2026-12-18T06:28:56.5563410Z [36;1mguardia=$(grep -c 'CANE DA GUARDIA' diag_$p.txt 2>/dev/null)[0m
+2026-12-18T06:28:56.5563969Z [36;1m# l'esito per il verdetto: arrivato, arrivato di nuovo dopo la morte, restato, uscita normale, picco[0m
+2026-12-18T06:28:56.5564475Z [36;1marrivato=$(grep -c 'PROVA: ARRIVATO a' "$prova")[0m
+2026-12-18T06:28:56.5564989Z [36;1mdi_nuovo=$(grep -c 'PROVA: ARRIVATO DOPO LA MORTE' "$prova")[0m
+2026-12-18T06:28:56.5565580Z [36;1mrestato=$(grep -c 'PROVA: RESTATO' "$prova")[0m
+2026-12-18T06:28:56.5565957Z [36;1mnormale=$(grep -c 'exited normally' godot_$p.log)[0m
+2026-12-18T06:28:56.5566468Z [36;1mpicco=$(grep -o 'picco video in tutto [0-9]* MB' "$prova" | grep -o '[0-9]*' | tail -1)[0m
+2026-12-18T06:28:56.5567011Z [36;1mfotogrammi=$(grep -o 'e [0-9]* fotogrammi di gioco dopo' "$prova" | grep -o '[0-9]*' | tail -1)[0m
+2026-12-18T06:28:56.5567632Z [36;1m# la prova della qualità automatica fatta (solo al primo avvio) e gli errori dell'albero nullo[0m
+2026-12-18T06:28:56.5568169Z [36;1mqualita=$(grep -c 'Qualità automatica:' godot_$p.log)[0m
+2026-12-18T06:28:56.5568772Z [36;1malbero_nullo=$(grep -cE 'data.tree" is null|on null instance|Invalid access to property .root. on null' godot_$p.log)[0m
+2026-12-18T06:28:56.5569471Z [36;1m# perché non è uscito normalmente: tempo scaduto (timeout dà 124), la memoria del runner (l'OOM killer del[0m
+2026-12-18T06:28:56.5570077Z [36;1m# kernel, o il processo ucciso con SIGKILL), o un segnale del gioco (SIGSEGV, SIGABRT...)[0m
+2026-12-18T06:28:56.5570800Z [36;1mscaduto=$([ $codice -eq 124 ] && echo 1 || echo 0)[0m
+2026-12-18T06:28:56.5571355Z [36;1moom=$( (sudo dmesg 2>/dev/null; sudo journalctl -k -q 2>/dev/null) | grep -ciE 'out of memory|oom-kill|oom_reaper')[0m
+2026-12-18T06:28:56.5572049Z [36;1msegnale=$(grep -oE 'received signal SIG[A-Z]+|terminated with signal SIG[A-Z]+' godot_$p.log | grep -oE 'SIG[A-Z]+' | head -1)[0m
+2026-12-18T06:28:56.5572740Z [36;1mrss_max=$(grep -o 'rss=[0-9]*' mem_$p.txt 2>/dev/null | grep -o '[0-9]*' | sort -n | tail -1)[0m
+2026-12-18T06:28:56.5573287Z [36;1mswap_max=$(grep -o 'swap_usato=[0-9]*' mem_$p.txt 2>/dev/null | grep -o '[0-9]*' | sort -n | tail -1)[0m
+2026-12-18T06:28:56.5573929Z [36;1mecho "$p arrivato=$arrivato di_nuovo=$di_nuovo restato=$restato normale=$normale picco=${picco:-0}" \[0m
+2026-12-18T06:28:56.5574755Z [36;1m  "fotogrammi=${fotogrammi:-0} codice=$codice scaduto=$scaduto oom=$oom rss_max=${rss_max:-0} swap_max=${swap_max:-0}" \[0m
+2026-12-18T06:28:56.5575474Z [36;1m  "qualita=$qualita albero_nullo=$albero_nullo guardia=${guardia:-0} segnale=${segnale:-nessuno}" | tee esito_$p.txt[0m
+2026-12-18T06:28:56.5576014Z [36;1mgrep 'CANE DA GUARDIA' diag_$p.txt 2>/dev/null || true[0m
+2026-12-18T06:28:56.5576497Z [36;1mecho "--- segnali e backtrace (tutti i thread; completo in godot_$p.log):"[0m
+2026-12-18T06:28:56.5577068Z [36;1mgrep -E 'received signal|^Thread [0-9]+ |^\* |^  [0-9]+ +Thread|^#[0-9]+ ' godot_$p.log | head -400[0m
+2026-12-18T06:28:56.5577477Z [36;1mexit 0[0m
+2026-12-18T06:28:56.5596938Z shell: /usr/bin/bash -e {0}
+2026-12-18T06:28:56.5597360Z env:
+2026-12-18T06:28:56.5597648Z   GODOT_VERSION: 4.7.2
+2026-12-18T06:28:56.5597922Z   GODOT_BIN_DIR: /home/runner/godot-bin
+2026-12-18T06:28:56.5598259Z   MARGINE_PICCO: 10
+2026-12-18T06:28:56.5598654Z   FOTOGRAMMI: 300
+2026-12-18T06:28:56.5598962Z ##[endgroup]
+2026-12-18T06:29:01.5993845Z MEM 06:29:01 rss=226 MB libera=14780 MB swap_usato=0 MB
+2026-12-18T06:29:06.6702641Z MEM 06:29:06 rss=1516 MB libera=13505 MB swap_usato=0 MB
+2026-12-18T06:29:11.7242802Z MEM 06:29:11 rss=1754 MB libera=13264 MB swap_usato=0 MB
+2026-12-18T06:29:16.7458123Z MEM 06:29:16 rss=2213 MB libera=12818 MB swap_usato=0 MB
+2026-12-18T06:29:21.7664538Z MEM 06:29:21 rss=2286 MB libera=12745 MB swap_usato=0 MB
+2026-12-18T06:29:26.8414895Z MEM 06:29:26 rss=2420 MB libera=12600 MB swap_usato=0 MB
+2026-12-18T06:29:31.9182528Z MEM 06:29:31 rss=3000 MB libera=12011 MB swap_usato=0 MB
+2026-12-18T06:29:36.9875938Z MEM 06:29:36 rss=3665 MB libera=11359 MB swap_usato=0 MB
+2026-12-18T06:29:42.0542546Z MEM 06:29:42 rss=4287 MB libera=10739 MB swap_usato=0 MB
+2026-12-18T06:29:47.1262514Z MEM 06:29:47 rss=4922 MB libera=10102 MB swap_usato=0 MB
+2026-12-18T06:29:52.1973255Z MEM 06:29:52 rss=5530 MB libera=9498 MB swap_usato=0 MB
+2026-12-18T06:29:57.2179421Z MEM 06:29:57 rss=5840 MB libera=9188 MB swap_usato=0 MB
+2026-12-18T06:30:02.2598412Z MEM 06:30:02 rss=5849 MB libera=9160 MB swap_usato=0 MB
+2026-12-18T06:30:07.2883139Z MEM 06:30:07 rss=5849 MB libera=9205 MB swap_usato=0 MB
+2026-12-18T06:30:12.3212376Z MEM 06:30:12 rss=5849 MB libera=9231 MB swap_usato=0 MB
+2026-12-18T06:30:17.3557208Z MEM 06:30:17 rss=5849 MB libera=9232 MB swap_usato=0 MB
+2026-12-18T06:30:22.3875718Z MEM 06:30:22 rss=5849 MB libera=9233 MB swap_usato=0 MB
+2026-12-18T06:30:27.4259271Z MEM 06:30:27 rss=5849 MB libera=9236 MB swap_usato=0 MB
+2026-12-18T06:30:32.4767163Z MEM 06:30:32 rss=5849 MB libera=9238 MB swap_usato=0 MB
+2026-12-18T06:30:37.5150102Z MEM 06:30:37 rss=5849 MB libera=9234 MB swap_usato=0 MB
+2026-12-18T06:30:42.5541150Z MEM 06:30:42 rss=5849 MB libera=9231 MB swap_usato=0 MB
+2026-12-18T06:30:47.5923013Z MEM 06:30:47 rss=5849 MB libera=9216 MB swap_usato=0 MB
+2026-12-18T06:30:52.6543827Z MEM 06:30:52 rss=5911 MB libera=9151 MB swap_usato=0 MB
+2026-12-18T06:30:57.6942055Z MEM 06:30:57 rss=5959 MB libera=9104 MB swap_usato=0 MB
+2026-12-18T06:31:02.7633401Z MEM 06:31:02 rss=6019 MB libera=9036 MB swap_usato=0 MB
+2026-12-18T06:31:07.7876522Z MEM 06:31:07 rss=6061 MB libera=9012 MB swap_usato=0 MB
+2026-12-18T06:31:12.8582671Z MEM 06:31:12 rss=6094 MB libera=8981 MB swap_usato=0 MB
+2026-12-18T06:31:17.8903624Z MEM 06:31:17 rss=6096 MB libera=8984 MB swap_usato=0 MB
+2026-12-18T06:31:22.9156172Z MEM 06:31:22 rss=6150 MB libera=8923 MB swap_usato=0 MB
+2026-12-18T06:31:27.9349735Z MEM 06:31:27 rss=6351 MB libera=8714 MB swap_usato=0 MB
+2026-12-18T06:31:33.0102360Z MEM 06:31:32 rss=6452 MB libera=8618 MB swap_usato=0 MB
+2026-12-18T06:31:38.0753421Z MEM 06:31:38 rss=6689 MB libera=8377 MB swap_usato=0 MB
+2026-12-18T06:31:43.0955605Z MEM 06:31:43 rss=6965 MB libera=8084 MB swap_usato=0 MB
+2026-12-18T06:31:48.1169399Z MEM 06:31:48 rss=7444 MB libera=7621 MB swap_usato=0 MB
+2026-12-18T06:31:53.1370266Z MEM 06:31:53 rss=7962 MB libera=7097 MB swap_usato=0 MB
+2026-12-18T06:31:58.1664196Z MEM 06:31:58 rss=8433 MB libera=6616 MB swap_usato=0 MB
+2026-12-18T06:32:03.2342459Z MEM 06:32:03 rss=8883 MB libera=6165 MB swap_usato=0 MB
+2026-12-18T06:32:08.2732221Z MEM 06:32:08 rss=9104 MB libera=5936 MB swap_usato=0 MB
+2026-12-18T06:32:13.2935774Z MEM 06:32:13 rss=9321 MB libera=5716 MB swap_usato=0 MB
+2026-12-18T06:32:18.3145052Z MEM 06:32:18 rss=9525 MB libera=5520 MB swap_usato=0 MB
+2026-12-18T06:32:23.3348877Z MEM 06:32:23 rss=9547 MB libera=5503 MB swap_usato=0 MB
+2026-12-18T06:32:28.3564558Z MEM 06:32:28 rss=9689 MB libera=5319 MB swap_usato=0 MB
+2026-12-18T06:32:33.4252128Z MEM 06:32:33 rss=9837 MB libera=5155 MB swap_usato=0 MB
+2026-12-18T06:32:38.4477196Z MEM 06:32:38 rss=9937 MB libera=5085 MB swap_usato=0 MB
+2026-12-18T06:32:43.4694456Z MEM 06:32:43 rss=10077 MB libera=4961 MB swap_usato=0 MB
+2026-12-18T06:32:48.4886982Z MEM 06:32:48 rss=10220 MB libera=4805 MB swap_usato=0 MB
+2026-12-18T06:32:53.5142881Z MEM 06:32:53 rss=10260 MB libera=4790 MB swap_usato=0 MB
+2026-12-18T06:32:58.5451607Z MEM 06:32:58 rss=10320 MB libera=4733 MB swap_usato=0 MB
+2026-12-18T06:33:03.5754931Z MEM 06:33:03 rss=10501 MB libera=4546 MB swap_usato=0 MB
+2026-12-18T06:33:08.6421961Z MEM 06:33:08 rss=10719 MB libera=4339 MB swap_usato=0 MB
+2026-12-18T06:33:13.6676569Z MEM 06:33:13 rss=10921 MB libera=4125 MB swap_usato=0 MB
+2026-12-18T06:33:18.6887676Z MEM 06:33:18 rss=11037 MB libera=4000 MB swap_usato=0 MB
+2026-12-18T06:33:23.7122874Z MEM 06:33:23 rss=11192 MB libera=3848 MB swap_usato=0 MB
+2026-12-18T06:33:28.7341438Z MEM 06:33:28 rss=11322 MB libera=3710 MB swap_usato=0 MB
+2026-12-18T06:33:33.7643908Z MEM 06:33:33 rss=11467 MB libera=3573 MB swap_usato=0 MB
+2026-12-18T06:33:38.8302781Z MEM 06:33:38 rss=11654 MB libera=3387 MB swap_usato=0 MB
+2026-12-18T06:33:43.8792294Z MEM 06:33:43 rss=11893 MB libera=3166 MB swap_usato=0 MB
+2026-12-18T06:33:48.9392294Z MEM 06:33:48 rss=12173 MB libera=2904 MB swap_usato=0 MB
+2026-12-18T06:33:53.9650498Z MEM 06:33:53 rss=12239 MB libera=2867 MB swap_usato=0 MB
+2026-12-18T06:33:58.9962591Z MEM 06:33:58 rss=12315 MB libera=2775 MB swap_usato=0 MB
+2026-12-18T06:34:04.0139019Z MEM 06:34:04 rss=12531 MB libera=2566 MB swap_usato=0 MB
+2026-12-18T06:34:09.0862943Z MEM 06:34:09 rss=12615 MB libera=2494 MB swap_usato=0 MB
+2026-12-18T06:34:14.1069087Z MEM 06:34:14 rss=12777 MB libera=2334 MB swap_usato=0 MB
+2026-12-18T06:34:19.1271789Z MEM 06:34:19 rss=12897 MB libera=2221 MB swap_usato=0 MB
+2026-12-18T06:34:24.1479433Z MEM 06:34:24 rss=12906 MB libera=2199 MB swap_usato=0 MB
+2026-12-18T06:34:29.1688669Z MEM 06:34:29 rss=13001 MB libera=2095 MB swap_usato=0 MB
+2026-12-18T06:34:34.1907554Z MEM 06:34:34 rss=13441 MB libera=1670 MB swap_usato=0 MB
+2026-12-18T06:34:39.2163654Z MEM 06:34:39 rss=13503 MB libera=1622 MB swap_usato=0 MB
+2026-12-18T06:34:44.2360094Z MEM 06:34:44 rss=13692 MB libera=1428 MB swap_usato=0 MB
+2026-12-18T06:34:49.2557023Z MEM 06:34:49 rss=13946 MB libera=1166 MB swap_usato=0 MB
+2026-12-18T06:34:54.2829073Z MEM 06:34:54 rss=14102 MB libera=1036 MB swap_usato=0 MB
+2026-12-18T06:34:59.3636157Z MEM 06:34:59 rss=14400 MB libera=721 MB swap_usato=0 MB
+2026-12-18T06:35:04.3908973Z MEM 06:35:04 rss=14612 MB libera=506 MB swap_usato=0 MB
+2026-12-18T06:35:09.4201533Z MEM 06:35:09 rss=14710 MB libera=419 MB swap_usato=0 MB
+2026-12-18T06:35:14.4405259Z MEM 06:35:14 rss=14710 MB libera=382 MB swap_usato=0 MB
+2026-12-18T06:35:19.4622158Z MEM 06:35:19 rss=14725 MB libera=380 MB swap_usato=0 MB
+2026-12-18T06:35:24.5504269Z MEM 06:35:24 rss=14683 MB libera=404 MB swap_usato=41 MB
+2026-12-18T06:35:29.6202783Z MEM 06:35:29 rss=14810 MB libera=402 MB swap_usato=189 MB
+2026-12-18T06:35:34.6521729Z MEM 06:35:34 rss=14777 MB libera=426 MB swap_usato=707 MB
+2026-12-18T06:35:39.7207709Z MEM 06:35:39 rss=14819 MB libera=390 MB swap_usato=1043 MB
+2026-12-18T06:35:44.7765602Z MEM 06:35:44 rss=14820 MB libera=386 MB swap_usato=1387 MB
+2026-12-18T06:35:49.8472550Z MEM 06:35:49 rss=14667 MB libera=547 MB swap_usato=1843 MB
+2026-12-18T06:35:54.9182828Z MEM 06:35:54 rss=14687 MB libera=523 MB swap_usato=1839 MB
+2026-12-18T06:35:59.9878645Z MEM 06:35:59 rss=14959 MB libera=227 MB swap_usato=1951 MB
+2026-12-18T06:36:05.0875501Z MEM 06:36:05 rss=14902 MB libera=308 MB swap_usato=2544 MB
+2026-12-18T06:36:10.1515216Z MEM 06:36:10 rss=15002 MB libera=189 MB swap_usato=2996 MB
+2026-12-18T06:36:15.1902154Z MEM 06:36:15 rss=14935 MB libera=238 MB swap_usato=3595 MB
+2026-12-18T06:36:20.2488830Z MEM 06:36:20 rss=15017 MB libera=219 MB swap_usato=4070 MB
+2026-12-18T06:36:25.3020020Z MEM 06:36:25 rss=15003 MB libera=219 MB swap_usato=4651 MB
+2026-12-18T06:36:30.3663480Z MEM 06:36:30 rss=14982 MB libera=200 MB swap_usato=5258 MB
+2026-12-18T06:36:35.3994049Z MEM 06:36:35 rss=14993 MB libera=178 MB swap_usato=5949 MB
+2026-12-18T06:36:40.4212920Z MEM 06:36:40 rss=14940 MB libera=241 MB swap_usato=6296 MB
+2026-12-18T06:36:45.4754351Z MEM 06:36:45 rss=14995 MB libera=190 MB swap_usato=6632 MB
+2026-12-18T06:36:50.7158010Z MEM 06:36:50 rss=15003 MB libera=215 MB swap_usato=7247 MB
+2026-12-18T06:36:55.7379829Z MEM 06:36:55 rss=14870 MB libera=320 MB swap_usato=7465 MB
+2026-12-18T06:37:00.7579760Z MEM 06:37:00 rss=14912 MB libera=276 MB swap_usato=7463 MB
+2026-12-18T06:37:05.7790207Z MEM 06:37:05 rss=14860 MB libera=318 MB swap_usato=7562 MB
+2026-12-18T06:37:10.8051208Z MEM 06:37:10 rss=14881 MB libera=293 MB swap_usato=7562 MB
+2026-12-18T06:37:15.8263997Z MEM 06:37:15 rss=14897 MB libera=282 MB swap_usato=7562 MB
+2026-12-18T06:37:20.8479804Z MEM 06:37:20 rss=14905 MB libera=274 MB swap_usato=7562 MB
+2026-12-18T06:37:25.8693994Z MEM 06:37:25 rss=14906 MB libera=273 MB swap_usato=7562 MB
+2026-12-18T06:37:30.8899569Z MEM 06:37:30 rss=14908 MB libera=270 MB swap_usato=7561 MB
+2026-12-18T06:37:35.9118326Z MEM 06:37:35 rss=14909 MB libera=269 MB swap_usato=7561 MB
+2026-12-18T06:37:40.9322368Z MEM 06:37:40 rss=14910 MB libera=268 MB swap_usato=7561 MB
+2026-12-18T06:37:45.9569525Z MEM 06:37:45 rss=14910 MB libera=267 MB swap_usato=7561 MB
+2026-12-18T06:37:50.9792288Z MEM 06:37:50 rss=14916 MB libera=262 MB swap_usato=7561 MB
+2026-12-18T06:37:55.9990159Z MEM 06:37:55 rss=14848 MB libera=354 MB swap_usato=7740 MB
+2026-12-18T06:38:01.0210278Z MEM 06:38:01 rss=14849 MB libera=352 MB swap_usato=7740 MB
+2026-12-18T06:38:06.0411506Z MEM 06:38:06 rss=14856 MB libera=327 MB swap_usato=7740 MB
+2026-12-18T06:38:11.0642576Z MEM 06:38:11 rss=14928 MB libera=263 MB swap_usato=7740 MB
+2026-12-18T06:38:16.0921343Z MEM 06:38:16 rss=14912 MB libera=251 MB swap_usato=7808 MB
+2026-12-18T06:38:21.1129173Z MEM 06:38:21 rss=14848 MB libera=328 MB swap_usato=7884 MB
+2026-12-18T06:38:26.1342190Z MEM 06:38:26 rss=14863 MB libera=308 MB swap_usato=7882 MB
+2026-12-18T06:38:31.1542057Z MEM 06:38:31 rss=14893 MB libera=261 MB swap_usato=7960 MB
+2026-12-18T06:38:36.1763179Z MEM 06:38:36 rss=14817 MB libera=269 MB swap_usato=8172 MB
+2026-12-18T06:38:41.1968073Z MEM 06:38:41 rss=14742 MB libera=293 MB swap_usato=8380 MB
+2026-12-18T06:38:46.2308616Z MEM 06:38:46 rss=14777 MB libera=243 MB swap_usato=8491 MB
+2026-12-18T06:38:51.2597590Z MEM 06:38:51 rss=14685 MB libera=312 MB swap_usato=8702 MB
+2026-12-18T06:38:56.2833586Z MEM 06:38:56 rss=14693 MB libera=235 MB swap_usato=8843 MB
+2026-12-18T06:39:01.3057637Z MEM 06:39:01 rss=14554 MB libera=301 MB swap_usato=9123 MB
+2026-12-18T06:39:06.3273061Z MEM 06:39:06 rss=14461 MB libera=373 MB swap_usato=9353 MB
+2026-12-18T06:39:11.3474346Z MEM 06:39:11 rss=14509 MB libera=253 MB swap_usato=9458 MB
+2026-12-18T06:39:16.3684215Z MEM 06:39:16 rss=14503 MB libera=220 MB swap_usato=9612 MB
+2026-12-18T06:39:21.3998143Z MEM 06:39:21 rss=14477 MB libera=210 MB swap_usato=9792 MB
+2026-12-18T06:39:26.4309822Z MEM 06:39:26 rss=14417 MB libera=216 MB swap_usato=9999 MB
+2026-12-18T06:39:31.4631829Z MEM 06:39:31 rss=14368 MB libera=224 MB swap_usato=10197 MB
+2026-12-18T06:39:36.5421833Z MEM 06:39:36 rss=14320 MB libera=205 MB swap_usato=10391 MB
+2026-12-18T06:39:41.5641736Z MEM 06:39:41 rss=14313 MB libera=192 MB swap_usato=10565 MB
+2026-12-18T06:39:46.6037623Z MEM 06:39:46 rss=14239 MB libera=207 MB swap_usato=10802 MB
+2026-12-18T06:39:51.6779128Z MEM 06:39:51 rss=14240 MB libera=233 MB swap_usato=11086 MB
+2026-12-18T06:39:56.7406489Z MEM 06:39:56 rss=14302 MB libera=220 MB swap_usato=11280 MB
+2026-12-18T06:40:01.8572666Z MEM 06:40:01 rss=14422 MB libera=127 MB swap_usato=11380 MB
+2026-12-18T06:40:06.9322593Z MEM 06:40:06 rss=14475 MB libera=155 MB swap_usato=11554 MB
+2026-12-18T06:40:12.0097993Z MEM 06:40:11 rss=14509 MB libera=109 MB swap_usato=11729 MB
+2026-12-18T06:40:17.0849280Z MEM 06:40:17 rss=14603 MB libera=98 MB swap_usato=11903 MB
+2026-12-18T06:40:22.1352151Z MEM 06:40:22 rss=14549 MB libera=163 MB swap_usato=12148 MB
+2026-12-18T06:40:27.1888359Z MEM 06:40:27 rss=14590 MB libera=144 MB swap_usato=12296 MB
+2026-12-18T06:40:32.2331185Z MEM 06:40:32 rss=14670 MB libera=149 MB swap_usato=12287 MB
+2026-12-18T06:40:37.3255768Z MEM 06:40:37 rss=14677 MB libera=196 MB swap_usato=12296 MB
+2026-12-18T06:40:42.4122616Z MEM 06:40:42 rss=14738 MB libera=135 MB swap_usato=12287 MB
+2026-12-18T06:40:47.4795401Z MEM 06:40:47 rss=14825 MB libera=70 MB swap_usato=12287 MB
+2026-12-18T06:40:52.5482751Z MEM 06:40:52 rss=14814 MB libera=111 MB swap_usato=12287 MB
+2026-12-18T06:40:57.6272315Z MEM 06:40:57 rss=14829 MB libera=94 MB swap_usato=12287 MB
+2026-12-18T06:41:02.6819555Z MEM 06:41:02 rss=14859 MB libera=128 MB swap_usato=12287 MB
+2026-12-18T06:41:07.7273858Z MEM 06:41:07 rss=14881 MB libera=124 MB swap_usato=12287 MB
+2026-12-18T06:41:12.7772996Z MEM 06:41:12 rss=14944 MB libera=98 MB swap_usato=12289 MB
+2026-12-18T06:41:17.8281235Z MEM 06:41:17 rss=14920 MB libera=123 MB swap_usato=12287 MB
+2026-12-18T06:41:22.9002665Z MEM 06:41:22 rss=14961 MB libera=119 MB swap_usato=12297 MB
+2026-12-18T06:41:27.9451616Z MEM 06:41:27 rss=14952 MB libera=137 MB swap_usato=12305 MB
+2026-12-18T06:41:32.9803160Z MEM 06:41:32 rss=14999 MB libera=99 MB swap_usato=12287 MB
+2026-12-18T06:41:38.0492337Z MEM 06:41:38 rss=15029 MB libera=87 MB swap_usato=12287 MB
+2026-12-18T06:41:43.0802859Z MEM 06:41:43 rss=15007 MB libera=105 MB swap_usato=12287 MB
+2026-12-18T06:41:48.1099524Z MEM 06:41:48 rss=15047 MB libera=114 MB swap_usato=12290 MB
+2026-12-18T06:41:53.1326545Z MEM 06:41:53 rss=15035 MB libera=140 MB swap_usato=12287 MB
+2026-12-18T06:41:58.1613181Z MEM 06:41:58 rss=15069 MB libera=110 MB swap_usato=12289 MB
+2026-12-18T06:42:03.1806299Z MEM 06:42:03 rss=15016 MB libera=154 MB swap_usato=12267 MB
+2026-12-18T06:42:08.2001015Z MEM 06:42:08 rss=14923 MB libera=261 MB swap_usato=12287 MB
+2026-12-18T06:42:13.2193520Z MEM 06:42:13 rss=14930 MB libera=252 MB swap_usato=12287 MB
+2026-12-18T06:42:18.2435858Z MEM 06:42:18 rss=14940 MB libera=236 MB swap_usato=12287 MB
+2026-12-18T06:42:23.2640170Z MEM 06:42:23 rss=14955 MB libera=225 MB swap_usato=12285 MB
+2026-12-18T06:42:28.2824371Z MEM 06:42:28 rss=14959 MB libera=219 MB swap_usato=12285 MB
+2026-12-18T06:42:33.3028689Z MEM 06:42:33 rss=14972 MB libera=207 MB swap_usato=12283 MB
+2026-12-18T06:42:38.3223197Z MEM 06:42:38 rss=14976 MB libera=205 MB swap_usato=12283 MB
+2026-12-18T06:42:43.3472775Z MEM 06:42:43 rss=14987 MB libera=192 MB swap_usato=12281 MB
+2026-12-18T06:42:48.3674562Z MEM 06:42:48 rss=14999 MB libera=174 MB swap_usato=12281 MB
+2026-12-18T06:42:53.3872950Z MEM 06:42:53 rss=14912 MB libera=261 MB swap_usato=12289 MB
+2026-12-18T06:42:58.4068638Z MEM 06:42:58 rss=14918 MB libera=252 MB swap_usato=12287 MB
+2026-12-18T06:43:03.4267818Z MEM 06:43:03 rss=14925 MB libera=246 MB swap_usato=12286 MB
+2026-12-18T06:43:08.4506131Z MEM 06:43:08 rss=14932 MB libera=244 MB swap_usato=12257 MB
+2026-12-18T06:43:13.4713344Z MEM 06:43:13 rss=14928 MB libera=236 MB swap_usato=12246 MB
+2026-12-18T06:43:18.4923780Z MEM 06:43:18 rss=14992 MB libera=170 MB swap_usato=12200 MB
+2026-12-18T06:43:23.5118793Z MEM 06:43:23 rss=15000 MB libera=161 MB swap_usato=12200 MB
+2026-12-18T06:43:28.5348308Z MEM 06:43:28 rss=15007 MB libera=159 MB swap_usato=12203 MB
+2026-12-18T06:43:33.5572762Z MEM 06:43:33 rss=15048 MB libera=102 MB swap_usato=12285 MB
+2026-12-18T06:43:38.5809453Z MEM 06:43:38 rss=15047 MB libera=109 MB swap_usato=12287 MB
+2026-12-18T06:43:43.6073007Z MEM 06:43:43 rss=15013 MB libera=139 MB swap_usato=12287 MB
+2026-12-18T06:43:48.6301422Z MEM 06:43:48 rss=15060 MB libera=97 MB swap_usato=12287 MB
+2026-12-18T06:43:53.6578198Z MEM 06:43:53 rss=15050 MB libera=120 MB swap_usato=12288 MB
+2026-12-18T06:43:58.6852559Z MEM 06:43:58 rss=15043 MB libera=141 MB swap_usato=12287 MB
+2026-12-18T06:44:03.7252244Z MEM 06:44:03 rss=15064 MB libera=149 MB swap_usato=12289 MB
+2026-12-18T06:44:08.7573483Z MEM 06:44:08 rss=15083 MB libera=132 MB swap_usato=12288 MB
+2026-12-18T06:44:13.7818122Z MEM 06:44:13 rss=15135 MB libera=70 MB swap_usato=12287 MB
+2026-12-18T06:44:18.8040120Z MEM 06:44:18 rss=15111 MB libera=108 MB swap_usato=12295 MB
+2026-12-18T06:44:23.8258235Z MEM 06:44:23 rss=15142 MB libera=82 MB swap_usato=12287 MB
+2026-12-18T06:44:28.8451784Z MEM 06:44:28 rss=15085 MB libera=144 MB swap_usato=12290 MB
+2026-12-18T06:44:33.8646601Z MEM 06:44:33 rss=15100 MB libera=124 MB swap_usato=12287 MB
+2026-12-18T06:44:38.8841772Z MEM 06:44:38 rss=15102 MB libera=123 MB swap_usato=12287 MB
+2026-12-18T06:44:43.9089362Z MEM 06:44:43 rss=15115 MB libera=106 MB swap_usato=12287 MB
+2026-12-18T06:44:48.9294785Z MEM 06:44:48 rss=15125 MB libera=91 MB swap_usato=12287 MB
+2026-12-18T06:44:53.9489469Z MEM 06:44:53 rss=15133 MB libera=82 MB swap_usato=12287 MB
+2026-12-18T06:44:58.9718560Z MEM 06:44:58 rss=15142 MB libera=81 MB swap_usato=12289 MB
+2026-12-18T06:45:03.9915275Z MEM 06:45:03 rss=15050 MB libera=149 MB swap_usato=12300 MB
+2026-12-18T06:45:09.0117582Z MEM 06:45:09 rss=15053 MB libera=142 MB swap_usato=12298 MB
+2026-12-18T06:45:14.0347970Z MEM 06:45:14 rss=15060 MB libera=137 MB swap_usato=12294 MB
+2026-12-18T06:45:19.0575828Z MEM 06:45:19 rss=15088 MB libera=118 MB swap_usato=12281 MB
+2026-12-18T06:45:24.0772606Z MEM 06:45:24 rss=15042 MB libera=174 MB swap_usato=12297 MB
+2026-12-18T06:45:29.0969735Z MEM 06:45:29 rss=15057 MB libera=157 MB swap_usato=12289 MB
+2026-12-18T06:45:34.1170431Z MEM 06:45:34 rss=15059 MB libera=145 MB swap_usato=12288 MB
+2026-12-18T06:45:39.1369916Z MEM 06:45:39 rss=15080 MB libera=131 MB swap_usato=12287 MB
+2026-12-18T06:45:44.2985807Z MEM 06:45:44 rss=15137 MB libera=84 MB swap_usato=12293 MB
+2026-12-18T06:45:49.3230509Z MEM 06:45:49 rss=15089 MB libera=106 MB swap_usato=12307 MB
+2026-12-18T06:45:54.3447895Z MEM 06:45:54 rss=15090 MB libera=103 MB swap_usato=12306 MB
+2026-12-18T06:45:59.3651054Z MEM 06:45:59 rss=15009 MB libera=198 MB swap_usato=12326 MB
+2026-12-18T06:46:04.3868330Z MEM 06:46:04 rss=15041 MB libera=162 MB swap_usato=12298 MB
+2026-12-18T06:46:09.4079747Z MEM 06:46:09 rss=15093 MB libera=88 MB swap_usato=12286 MB
+2026-12-18T06:46:14.4279943Z MEM 06:46:14 rss=15097 MB libera=84 MB swap_usato=12284 MB
+2026-12-18T06:46:19.4499396Z MEM 06:46:19 rss=15098 MB libera=82 MB swap_usato=12284 MB
+2026-12-18T06:46:24.4695235Z MEM 06:46:24 rss=15099 MB libera=81 MB swap_usato=12284 MB
+2026-12-18T06:46:29.4941922Z MEM 06:46:29 rss=15002 MB libera=188 MB swap_usato=12329 MB
+2026-12-18T06:46:34.5150831Z MEM 06:46:34 rss=15003 MB libera=183 MB swap_usato=12329 MB
+2026-12-18T06:46:39.5359809Z MEM 06:46:39 rss=14999 MB libera=154 MB swap_usato=12287 MB
+2026-12-18T06:46:44.5622649Z MEM 06:46:44 rss=14943 MB libera=186 MB swap_usato=12288 MB
+2026-12-18T06:46:49.5816559Z MEM 06:46:49 rss=14968 MB libera=97 MB swap_usato=12287 MB
+2026-12-18T06:46:54.6022535Z MEM 06:46:54 rss=14928 MB libera=108 MB swap_usato=12287 MB
+2026-12-18T06:46:59.6220817Z MEM 06:46:59 rss=14869 MB libera=112 MB swap_usato=12287 MB
+2026-12-18T06:47:04.6429626Z MEM 06:47:04 rss=14828 MB libera=134 MB swap_usato=12287 MB
+2026-12-18T06:47:09.6658997Z MEM 06:47:09 rss=14817 MB libera=103 MB swap_usato=12287 MB
+2026-12-18T06:47:14.6860766Z MEM 06:47:14 rss=14777 MB libera=104 MB swap_usato=12287 MB
+2026-12-18T06:47:19.7106431Z MEM 06:47:19 rss=14708 MB libera=151 MB swap_usato=12288 MB
+2026-12-18T06:47:24.7337425Z MEM 06:47:24 rss=14651 MB libera=138 MB swap_usato=12287 MB
+2026-12-18T06:47:29.7580961Z MEM 06:47:29 rss=14592 MB libera=179 MB swap_usato=12288 MB
+2026-12-18T06:47:34.7791241Z MEM 06:47:34 rss=14605 MB libera=128 MB swap_usato=12287 MB
+2026-12-18T06:47:39.7991868Z MEM 06:47:39 rss=14563 MB libera=134 MB swap_usato=12287 MB
+2026-12-18T06:47:44.8472308Z MEM 06:47:44 rss=14545 MB libera=157 MB swap_usato=12288 MB
+2026-12-18T06:47:49.9192152Z MEM 06:47:49 rss=14600 MB libera=131 MB swap_usato=12287 MB
+2026-12-18T06:47:54.9922622Z MEM 06:47:54 rss=14594 MB libera=165 MB swap_usato=12287 MB
+2026-12-18T06:48:00.0592018Z MEM 06:48:00 rss=14685 MB libera=102 MB swap_usato=12287 MB
+2026-12-18T06:48:05.1182425Z MEM 06:48:05 rss=14678 MB libera=147 MB swap_usato=12287 MB
+2026-12-18T06:48:10.1450839Z MEM 06:48:10 rss=14701 MB libera=156 MB swap_usato=12287 MB
+2026-12-18T06:48:15.1792673Z MEM 06:48:15 rss=14736 MB libera=141 MB swap_usato=12287 MB
+2026-12-18T06:48:20.2034962Z MEM 06:48:20 rss=14795 MB libera=114 MB swap_usato=12288 MB
+2026-12-18T06:48:25.2245565Z MEM 06:48:25 rss=14771 MB libera=158 MB swap_usato=12287 MB
+2026-12-18T06:48:30.2460770Z MEM 06:48:30 rss=14787 MB libera=133 MB swap_usato=12276 MB
+2026-12-18T06:48:35.2671455Z MEM 06:48:35 rss=14793 MB libera=128 MB swap_usato=12274 MB
+2026-12-18T06:48:40.2868894Z MEM 06:48:40 rss=14798 MB libera=123 MB swap_usato=12273 MB
+2026-12-18T06:48:45.3067536Z MEM 06:48:45 rss=14802 MB libera=122 MB swap_usato=12273 MB
+2026-12-18T06:48:50.3265336Z MEM 06:48:50 rss=14804 MB libera=116 MB swap_usato=12273 MB
+2026-12-18T06:48:55.3474976Z MEM 06:48:55 rss=14781 MB libera=174 MB swap_usato=12288 MB
+2026-12-18T06:49:00.3755517Z MEM 06:49:00 rss=14870 MB libera=106 MB swap_usato=12287 MB
+2026-12-18T06:49:05.3977435Z MEM 06:49:05 rss=14842 MB libera=144 MB swap_usato=12287 MB
+2026-12-18T06:49:10.4182848Z MEM 06:49:10 rss=14843 MB libera=177 MB swap_usato=12288 MB
+2026-12-18T06:49:15.4397119Z MEM 06:49:15 rss=14883 MB libera=149 MB swap_usato=12283 MB
+2026-12-18T06:49:20.4605930Z MEM 06:49:20 rss=14899 MB libera=137 MB swap_usato=12271 MB
+2026-12-18T06:49:25.4803039Z MEM 06:49:25 rss=14902 MB libera=134 MB swap_usato=12271 MB
+2026-12-18T06:49:30.5012402Z MEM 06:49:30 rss=14860 MB libera=177 MB swap_usato=12287 MB
+2026-12-18T06:49:35.5280965Z MEM 06:49:35 rss=14870 MB libera=164 MB swap_usato=12279 MB
+2026-12-18T06:49:40.5526310Z MEM 06:49:40 rss=14874 MB libera=158 MB swap_usato=12278 MB
+2026-12-18T06:49:45.5730559Z MEM 06:49:45 rss=14876 MB libera=155 MB swap_usato=12278 MB
+2026-12-18T06:49:50.5953181Z MEM 06:49:50 rss=14878 MB libera=152 MB swap_usato=12278 MB
+2026-12-18T06:49:55.6209482Z MEM 06:49:55 rss=14882 MB libera=148 MB swap_usato=12277 MB
+2026-12-18T06:50:00.6424621Z MEM 06:50:00 rss=14884 MB libera=141 MB swap_usato=12277 MB
+2026-12-18T06:50:05.6632443Z MEM 06:50:05 rss=14895 MB libera=129 MB swap_usato=12267 MB
+2026-12-18T06:50:10.6843026Z MEM 06:50:10 rss=14818 MB libera=201 MB swap_usato=12308 MB
+2026-12-18T06:50:15.7055533Z MEM 06:50:15 rss=14818 MB libera=198 MB swap_usato=12308 MB
+2026-12-18T06:50:20.7264014Z MEM 06:50:20 rss=14821 MB libera=193 MB swap_usato=12305 MB
+2026-12-18T06:50:25.7472819Z MEM 06:50:25 rss=14908 MB libera=113 MB swap_usato=12287 MB
+2026-12-18T06:50:30.7882875Z MEM 06:50:30 rss=14948 MB libera=124 MB swap_usato=12287 MB
+2026-12-18T06:50:35.8081363Z MEM 06:50:35 rss=14960 MB libera=120 MB swap_usato=12284 MB
+2026-12-18T06:50:40.8561953Z MEM 06:50:40 rss=14984 MB libera=119 MB swap_usato=12287 MB
+2026-12-18T06:50:45.8962501Z MEM 06:50:45 rss=15019 MB libera=91 MB swap_usato=12287 MB
+2026-12-18T06:50:50.9732409Z MEM 06:50:50 rss=15028 MB libera=103 MB swap_usato=12287 MB
+2026-12-18T06:50:55.9986901Z MEM 06:50:55 rss=15062 MB libera=80 MB swap_usato=12283 MB
+2026-12-18T06:51:01.0187690Z MEM 06:51:01 rss=15000 MB libera=157 MB swap_usato=12296 MB
+2026-12-18T06:51:06.0393750Z MEM 06:51:06 rss=15003 MB libera=152 MB swap_usato=12295 MB
+2026-12-18T06:51:11.0594928Z MEM 06:51:11 rss=15006 MB libera=142 MB swap_usato=12293 MB
+2026-12-18T06:51:16.0897102Z MEM 06:51:16 rss=15008 MB libera=140 MB swap_usato=12293 MB
+2026-12-18T06:51:21.1184637Z MEM 06:51:21 rss=15010 MB libera=131 MB swap_usato=12291 MB
+2026-12-18T06:51:26.1386334Z MEM 06:51:26 rss=15014 MB libera=127 MB swap_usato=12289 MB
+2026-12-18T06:51:31.1622312Z MEM 06:51:31 rss=15056 MB libera=89 MB swap_usato=12284 MB
+2026-12-18T06:51:36.1858056Z MEM 06:51:36 rss=15058 MB libera=94 MB swap_usato=12288 MB
+2026-12-18T06:51:41.2151245Z MEM 06:51:41 rss=15035 MB libera=100 MB swap_usato=12287 MB
+2026-12-18T06:51:46.2565260Z MEM 06:51:46 rss=15010 MB libera=144 MB swap_usato=12294 MB
+2026-12-18T06:51:51.2887618Z MEM 06:51:51 rss=15011 MB libera=139 MB swap_usato=12294 MB
+2026-12-18T06:51:56.3232792Z MEM 06:51:56 rss=15061 MB libera=87 MB swap_usato=12288 MB
+2026-12-18T06:52:01.3455393Z MEM 06:52:01 rss=15016 MB libera=150 MB swap_usato=12292 MB
+2026-12-18T06:52:06.3687756Z MEM 06:52:06 rss=15043 MB libera=119 MB swap_usato=12287 MB
+2026-12-18T06:52:11.4082871Z MEM 06:52:11 rss=15094 MB libera=90 MB swap_usato=12287 MB
+2026-12-18T06:52:16.4566114Z MEM 06:52:16 rss=15070 MB libera=110 MB swap_usato=12287 MB
+2026-12-18T06:52:21.4895483Z MEM 06:52:21 rss=15126 MB libera=77 MB swap_usato=12288 MB
+2026-12-18T06:52:26.5132474Z MEM 06:52:26 rss=15086 MB libera=112 MB swap_usato=12284 MB
+2026-12-18T06:52:31.5331453Z MEM 06:52:31 rss=15095 MB libera=103 MB swap_usato=12284 MB
+2026-12-18T06:52:36.5526262Z MEM 06:52:36 rss=15098 MB libera=99 MB swap_usato=12284 MB
+2026-12-18T06:52:41.5739960Z MEM 06:52:41 rss=15101 MB libera=98 MB swap_usato=12284 MB
+2026-12-18T06:52:46.5956309Z MEM 06:52:46 rss=15105 MB libera=98 MB swap_usato=12283 MB
+2026-12-18T06:52:51.6173438Z MEM 06:52:51 rss=15109 MB libera=85 MB swap_usato=12283 MB
+2026-12-18T06:52:56.6408182Z MEM 06:52:56 rss=15120 MB libera=75 MB swap_usato=12282 MB
+2026-12-18T06:53:01.6662332Z MEM 06:53:01 rss=15024 MB libera=170 MB swap_usato=12302 MB
+2026-12-18T06:53:06.6851705Z MEM 06:53:06 rss=15047 MB libera=138 MB swap_usato=12287 MB
+2026-12-18T06:53:11.7052604Z MEM 06:53:11 rss=15050 MB libera=116 MB swap_usato=12287 MB
+2026-12-18T06:53:16.7260124Z MEM 06:53:16 rss=15053 MB libera=115 MB swap_usato=12287 MB
+2026-12-18T06:53:21.7502937Z MEM 06:53:21 rss=15060 MB libera=106 MB swap_usato=12287 MB
+2026-12-18T06:53:26.7709099Z MEM 06:53:26 rss=15066 MB libera=105 MB swap_usato=12284 MB
+2026-12-18T06:53:31.7922688Z MEM 06:53:31 rss=15071 MB libera=100 MB swap_usato=12283 MB
+2026-12-18T06:53:36.8112255Z MEM 06:53:36 rss=15078 MB libera=90 MB swap_usato=12281 MB
+2026-12-18T06:53:41.8342207Z MEM 06:53:41 rss=15091 MB libera=80 MB swap_usato=12281 MB
+2026-12-18T06:53:46.8542481Z MEM 06:53:46 rss=15095 MB libera=76 MB swap_usato=12280 MB
+2026-12-18T06:53:51.8744183Z MEM 06:53:51 rss=15098 MB libera=72 MB swap_usato=12279 MB
+2026-12-18T06:53:56.9084904Z MEM 06:53:56 rss=15098 MB libera=107 MB swap_usato=12290 MB
+2026-12-18T06:54:01.9382213Z MEM 06:54:01 rss=15113 MB libera=90 MB swap_usato=12287 MB
+2026-12-18T06:54:06.9607320Z MEM 06:54:06 rss=15122 MB libera=77 MB swap_usato=12287 MB
+2026-12-18T06:54:11.9849642Z MEM 06:54:11 rss=15119 MB libera=105 MB swap_usato=12287 MB
+2026-12-18T06:54:17.0126320Z MEM 06:54:17 rss=15060 MB libera=168 MB swap_usato=12287 MB
+2026-12-18T06:54:22.0363120Z MEM 06:54:22 rss=15102 MB libera=129 MB swap_usato=12282 MB
+2026-12-18T06:54:27.0591433Z MEM 06:54:27 rss=15110 MB libera=122 MB swap_usato=12280 MB
+2026-12-18T06:54:32.0792313Z MEM 06:54:32 rss=15114 MB libera=114 MB swap_usato=12280 MB
+2026-12-18T06:54:37.0990962Z MEM 06:54:37 rss=15119 MB libera=109 MB swap_usato=12280 MB
+2026-12-18T06:54:42.1205895Z MEM 06:54:42 rss=15119 MB libera=108 MB swap_usato=12280 MB
+2026-12-18T06:54:47.1415637Z MEM 06:54:47 rss=15122 MB libera=105 MB swap_usato=12280 MB
+2026-12-18T06:54:52.1630973Z MEM 06:54:52 rss=15141 MB libera=77 MB swap_usato=12266 MB
+2026-12-18T06:54:57.1832164Z MEM 06:54:57 rss=15048 MB libera=164 MB swap_usato=12288 MB
+2026-12-18T06:55:02.2030520Z MEM 06:55:02 rss=15049 MB libera=161 MB swap_usato=12288 MB
+2026-12-18T06:55:07.2233708Z MEM 06:55:07 rss=15051 MB libera=160 MB swap_usato=12288 MB
+2026-12-18T06:55:12.2432319Z MEM 06:55:12 rss=15052 MB libera=148 MB swap_usato=12288 MB
+2026-12-18T06:55:17.2630160Z MEM 06:55:17 rss=15054 MB libera=147 MB swap_usato=12287 MB
+2026-12-18T06:55:22.2829802Z MEM 06:55:22 rss=15057 MB libera=145 MB swap_usato=12287 MB
+2026-12-18T06:55:27.3039783Z MEM 06:55:27 rss=15058 MB libera=144 MB swap_usato=12287 MB
+2026-12-18T06:55:32.3243653Z MEM 06:55:32 rss=15065 MB libera=140 MB swap_usato=12285 MB
+2026-12-18T06:55:37.3461392Z MEM 06:55:37 rss=15070 MB libera=133 MB swap_usato=12284 MB
+2026-12-18T06:55:42.3678125Z MEM 06:55:42 rss=15084 MB libera=122 MB swap_usato=12282 MB
+2026-12-18T06:55:47.3904511Z MEM 06:55:47 rss=15060 MB libera=117 MB swap_usato=12286 MB
+2026-12-18T06:55:52.4120197Z MEM 06:55:52 rss=15046 MB libera=176 MB swap_usato=12286 MB
+2026-12-18T06:55:57.4364134Z MEM 06:55:57 rss=15047 MB libera=168 MB swap_usato=12285 MB
+2026-12-18T06:56:02.4574830Z MEM 06:56:02 rss=15052 MB libera=163 MB swap_usato=12284 MB
+2026-12-18T06:56:07.4842469Z MEM 06:56:07 rss=15066 MB libera=147 MB swap_usato=12284 MB
+2026-12-18T06:56:12.5187506Z MEM 06:56:12 rss=15096 MB libera=116 MB swap_usato=12283 MB
+2026-12-18T06:56:17.5492634Z MEM 06:56:17 rss=15106 MB libera=111 MB swap_usato=12283 MB
+2026-12-18T06:56:22.5831968Z MEM 06:56:22 rss=15041 MB libera=169 MB swap_usato=12288 MB
+2026-12-18T06:56:27.6194051Z MEM 06:56:27 rss=15046 MB libera=163 MB swap_usato=12287 MB
+2026-12-18T06:56:32.6457112Z MEM 06:56:32 rss=15049 MB libera=157 MB swap_usato=12287 MB
+2026-12-18T06:56:37.6680201Z MEM 06:56:37 rss=15053 MB libera=153 MB swap_usato=12284 MB
+2026-12-18T06:56:42.6928134Z MEM 06:56:42 rss=15064 MB libera=141 MB swap_usato=12278 MB
+2026-12-18T06:56:47.7143086Z MEM 06:56:47 rss=15099 MB libera=105 MB swap_usato=12277 MB
+2026-12-18T06:56:52.7397202Z MEM 06:56:52 rss=15100 MB libera=100 MB swap_usato=12277 MB
+2026-12-18T06:56:57.7669741Z MEM 06:56:57 rss=15035 MB libera=175 MB swap_usato=12287 MB
+2026-12-18T06:57:02.7878985Z MEM 06:57:02 rss=15066 MB libera=127 MB swap_usato=12287 MB
+2026-12-18T06:57:07.8142814Z MEM 06:57:07 rss=15070 MB libera=126 MB swap_usato=12284 MB
+2026-12-18T06:57:12.8452114Z MEM 06:57:12 rss=15027 MB libera=181 MB swap_usato=12293 MB
+2026-12-18T06:57:17.8694302Z MEM 06:57:17 rss=15029 MB libera=176 MB swap_usato=12292 MB
+2026-12-18T06:57:22.8958260Z MEM 06:57:22 rss=15036 MB libera=170 MB swap_usato=12290 MB
+2026-12-18T06:57:27.9378847Z MEM 06:57:27 rss=15040 MB libera=164 MB swap_usato=12290 MB
+2026-12-18T06:57:32.9604257Z MEM 06:57:32 rss=15059 MB libera=138 MB swap_usato=12287 MB
+2026-12-18T06:57:37.9899227Z MEM 06:57:37 rss=15060 MB libera=136 MB swap_usato=12286 MB
+2026-12-18T06:57:43.0122583Z MEM 06:57:43 rss=15079 MB libera=121 MB swap_usato=12286 MB
+2026-12-18T06:57:48.0331980Z MEM 06:57:48 rss=15080 MB libera=116 MB swap_usato=12285 MB
+2026-12-18T06:57:53.0531099Z MEM 06:57:53 rss=15084 MB libera=111 MB swap_usato=12282 MB
+2026-12-18T06:57:58.0798504Z MEM 06:57:58 rss=15093 MB libera=116 MB swap_usato=12278 MB
+2026-12-18T06:58:03.1103253Z MEM 06:58:03 rss=15009 MB libera=195 MB swap_usato=12297 MB
+2026-12-18T06:58:08.1302392Z MEM 06:58:08 rss=15093 MB libera=112 MB swap_usato=12286 MB
+2026-12-18T06:58:13.1617855Z MEM 06:58:13 rss=15029 MB libera=169 MB swap_usato=12296 MB
+2026-12-18T06:58:18.1932750Z MEM 06:58:18 rss=15045 MB libera=167 MB swap_usato=12289 MB
+2026-12-18T06:58:23.2161060Z MEM 06:58:23 rss=15052 MB libera=155 MB swap_usato=12284 MB
+2026-12-18T06:58:28.2371012Z MEM 06:58:28 rss=15073 MB libera=136 MB swap_usato=12283 MB
+2026-12-18T06:58:33.2597002Z MEM 06:58:33 rss=15080 MB libera=131 MB swap_usato=12282 MB
+2026-12-18T06:58:38.2832901Z MEM 06:58:38 rss=15088 MB libera=120 MB swap_usato=12280 MB
+2026-12-18T06:58:43.3262458Z MEM 06:58:43 rss=15090 MB libera=117 MB swap_usato=12280 MB
+2026-12-18T06:58:48.3450571Z MEM 06:58:48 rss=15102 MB libera=101 MB swap_usato=12278 MB
+2026-12-18T06:58:53.3652956Z MEM 06:58:53 rss=15019 MB libera=187 MB swap_usato=12296 MB
+2026-12-18T06:58:58.3878094Z MEM 06:58:58 rss=15025 MB libera=185 MB swap_usato=12295 MB
+2026-12-18T06:59:03.4202314Z MEM 06:59:03 rss=15028 MB libera=180 MB swap_usato=12295 MB
+2026-12-18T06:59:08.4422219Z MEM 06:59:08 rss=15038 MB libera=169 MB swap_usato=12289 MB
+2026-12-18T06:59:13.4707843Z MEM 06:59:13 rss=15072 MB libera=143 MB swap_usato=12289 MB
+2026-12-18T06:59:18.4946676Z MEM 06:59:18 rss=14976 MB libera=214 MB swap_usato=12297 MB
+2026-12-18T06:59:23.5165549Z MEM 06:59:23 rss=14978 MB libera=213 MB swap_usato=12297 MB
+2026-12-18T06:59:28.5454700Z MEM 06:59:28 rss=14983 MB libera=208 MB swap_usato=12291 MB
+2026-12-18T06:59:33.5671243Z MEM 06:59:33 rss=14985 MB libera=207 MB swap_usato=12291 MB
+2026-12-18T06:59:38.5958478Z MEM 06:59:38 rss=14988 MB libera=206 MB swap_usato=12288 MB
+2026-12-18T06:59:43.6523250Z MEM 06:59:43 rss=14992 MB libera=203 MB swap_usato=12288 MB
+2026-12-18T06:59:48.6728281Z MEM 06:59:48 rss=14995 MB libera=196 MB swap_usato=12286 MB
+2026-12-18T06:59:53.6962288Z MEM 06:59:53 rss=14997 MB libera=195 MB swap_usato=12286 MB
+2026-12-18T06:59:58.7367095Z MEM 06:59:58 rss=15002 MB libera=190 MB swap_usato=12285 MB
+2026-12-18T07:00:03.7569282Z MEM 07:00:03 rss=15003 MB libera=188 MB swap_usato=12285 MB
+2026-12-18T07:00:08.7852405Z MEM 07:00:08 rss=15019 MB libera=157 MB swap_usato=12283 MB
+2026-12-18T07:00:13.8124695Z MEM 07:00:13 rss=15020 MB libera=156 MB swap_usato=12283 MB
+2026-12-18T07:00:18.8383325Z MEM 07:00:18 rss=14921 MB libera=289 MB swap_usato=12295 MB
+2026-12-18T07:00:23.8617205Z MEM 07:00:23 rss=14928 MB libera=284 MB swap_usato=12294 MB
+2026-12-18T07:00:28.8801887Z MEM 07:00:28 rss=14930 MB libera=281 MB swap_usato=12294 MB
+2026-12-18T07:00:33.9043581Z MEM 07:00:33 rss=14958 MB libera=246 MB swap_usato=12293 MB
+2026-12-18T07:00:38.9253118Z MEM 07:00:38 rss=14974 MB libera=227 MB swap_usato=12292 MB
+2026-12-18T07:00:43.9571243Z MEM 07:00:43 rss=14976 MB libera=226 MB swap_usato=12292 MB
+2026-12-18T07:00:48.9845163Z MEM 07:00:48 rss=14993 MB libera=203 MB swap_usato=12291 MB
+2026-12-18T07:00:54.0087304Z MEM 07:00:53 rss=14993 MB libera=199 MB swap_usato=12291 MB
+2026-12-18T07:00:59.0341536Z MEM 07:00:59 rss=14994 MB libera=197 MB swap_usato=12289 MB
+2026-12-18T07:01:04.0634939Z MEM 07:01:04 rss=14995 MB libera=197 MB swap_usato=12289 MB
+2026-12-18T07:01:09.0868566Z MEM 07:01:09 rss=14995 MB libera=196 MB swap_usato=12289 MB
+2026-12-18T07:01:14.1131740Z MEM 07:01:14 rss=14996 MB libera=194 MB swap_usato=12288 MB
+2026-12-18T07:01:19.1422530Z MEM 07:01:19 rss=14997 MB libera=188 MB swap_usato=12287 MB
+2026-12-18T07:01:24.1635218Z MEM 07:01:24 rss=15004 MB libera=185 MB swap_usato=12285 MB
+2026-12-18T07:01:29.1871731Z MEM 07:01:29 rss=15006 MB libera=184 MB swap_usato=12285 MB
+2026-12-18T07:01:34.2282092Z MEM 07:01:34 rss=15008 MB libera=179 MB swap_usato=12284 MB
+2026-12-18T07:01:39.2505169Z MEM 07:01:39 rss=15010 MB libera=176 MB swap_usato=12284 MB
+2026-12-18T07:01:44.2718904Z MEM 07:01:44 rss=15011 MB libera=175 MB swap_usato=12284 MB
+2026-12-18T07:01:49.2961690Z MEM 07:01:49 rss=15012 MB libera=172 MB swap_usato=12283 MB
+2026-12-18T07:01:54.3191914Z MEM 07:01:54 rss=15014 MB libera=170 MB swap_usato=12283 MB
+2026-12-18T07:01:59.3422476Z MEM 07:01:59 rss=15013 MB libera=167 MB swap_usato=12282 MB
+2026-12-18T07:02:04.3674263Z MEM 07:02:04 rss=15014 MB libera=167 MB swap_usato=12282 MB
+2026-12-18T07:02:09.4009523Z MEM 07:02:09 rss=15013 MB libera=165 MB swap_usato=12282 MB
+2026-12-18T07:02:14.4214494Z MEM 07:02:14 rss=15015 MB libera=165 MB swap_usato=12280 MB
+2026-12-18T07:02:19.4498236Z MEM 07:02:19 rss=15043 MB libera=163 MB swap_usato=12281 MB
+2026-12-18T07:02:24.4909345Z MEM 07:02:24 rss=14958 MB libera=237 MB swap_usato=12299 MB
+2026-12-18T07:02:29.5152970Z MEM 07:02:29 rss=14960 MB libera=235 MB swap_usato=12299 MB
+2026-12-18T07:02:34.5466222Z MEM 07:02:34 rss=14962 MB libera=233 MB swap_usato=12298 MB
+2026-12-18T07:02:39.5701633Z MEM 07:02:39 rss=14983 MB libera=207 MB swap_usato=12298 MB
+2026-12-18T07:02:44.6302225Z MEM 07:02:44 rss=14985 MB libera=206 MB swap_usato=12298 MB
+2026-12-18T07:02:49.6519465Z MEM 07:02:49 rss=15000 MB libera=190 MB swap_usato=12298 MB
+2026-12-18T07:02:54.6757144Z MEM 07:02:54 rss=15001 MB libera=190 MB swap_usato=12298 MB
+2026-12-18T07:02:59.7081376Z MEM 07:02:59 rss=14917 MB libera=279 MB swap_usato=12331 MB
+2026-12-18T07:03:04.7281117Z MEM 07:03:04 rss=14917 MB libera=277 MB swap_usato=12330 MB
+2026-12-18T07:03:09.7505731Z MEM 07:03:09 rss=14918 MB libera=275 MB swap_usato=12330 MB
+2026-12-18T07:03:14.7724190Z MEM 07:03:14 rss=14918 MB libera=273 MB swap_usato=12330 MB
+2026-12-18T07:03:19.8006917Z MEM 07:03:19 rss=14918 MB libera=266 MB swap_usato=12330 MB
+2026-12-18T07:03:24.8285495Z MEM 07:03:24 rss=14920 MB libera=268 MB swap_usato=12330 MB
+2026-12-18T07:03:29.8545677Z MEM 07:03:29 rss=14925 MB libera=263 MB swap_usato=12328 MB
+2026-12-18T07:03:34.8855807Z MEM 07:03:34 rss=14926 MB libera=262 MB swap_usato=12328 MB
+2026-12-18T07:03:39.9088584Z MEM 07:03:39 rss=14927 MB libera=259 MB swap_usato=12327 MB
+2026-12-18T07:03:44.9341661Z MEM 07:03:44 rss=14927 MB libera=255 MB swap_usato=12327 MB
+2026-12-18T07:03:49.9592990Z MEM 07:03:49 rss=14933 MB libera=252 MB swap_usato=12326 MB
+2026-12-18T07:03:54.9895838Z MEM 07:03:54 rss=14936 MB libera=247 MB swap_usato=12326 MB
+2026-12-18T07:04:00.0173579Z MEM 07:04:00 rss=14936 MB libera=245 MB swap_usato=12326 MB
+2026-12-18T07:04:05.0392355Z MEM 07:04:05 rss=14947 MB libera=231 MB swap_usato=12320 MB
+2026-12-18T07:04:10.0637788Z MEM 07:04:10 rss=14950 MB libera=228 MB swap_usato=12320 MB
+2026-12-18T07:04:15.0852195Z MEM 07:04:15 rss=14951 MB libera=227 MB swap_usato=12320 MB
+2026-12-18T07:04:20.1320958Z MEM 07:04:20 rss=14951 MB libera=223 MB swap_usato=12319 MB
+2026-12-18T07:04:25.1602743Z MEM 07:04:25 rss=14959 MB libera=217 MB swap_usato=12319 MB
+2026-12-18T07:04:25.7739533Z PROVA_LIVE 06:29:33 PROVA: parto da inizio (nuova partita)
+2026-12-18T07:04:25.7740898Z PROVA_LIVE 06:30:03 PROVA t=66 scena=MenuPrincipale caricamenti=false pos=- fotogrammi=38 dall_arrivo=0 picco_video=669 MB video=669 MB texture=491 MB buffer=30 MB oggetti=3331 fps=6
+2026-12-18T07:04:25.7742800Z PROVA_LIVE 06:30:08 PROVA t=71 scena=MenuPrincipale caricamenti=false pos=- fotogrammi=75 dall_arrivo=0 picco_video=669 MB video=669 MB texture=491 MB buffer=30 MB oggetti=3331 fps=6
+2026-12-18T07:04:25.7744343Z PROVA_LIVE 06:30:14 PROVA t=77 scena=MenuPrincipale caricamenti=false pos=- fotogrammi=113 dall_arrivo=0 picco_video=669 MB video=669 MB texture=491 MB buffer=30 MB oggetti=3331 fps=7
+2026-12-18T07:04:25.7745915Z PROVA_LIVE 06:30:20 PROVA t=82 scena=MenuPrincipale caricamenti=false pos=- fotogrammi=150 dall_arrivo=0 picco_video=669 MB video=669 MB texture=491 MB buffer=30 MB oggetti=3330 fps=6
+2026-12-18T07:04:25.7747346Z PROVA_LIVE 06:30:25 PROVA t=88 scena=MenuPrincipale caricamenti=false pos=- fotogrammi=188 dall_arrivo=0 picco_video=669 MB video=669 MB texture=491 MB buffer=30 MB oggetti=3330 fps=7
+2026-12-18T07:04:25.7748626Z PROVA_LIVE 06:30:31 PROVA t=94 scena=MenuPrincipale caricamenti=false pos=- fotogrammi=225 dall_arrivo=0 picco_video=669 MB video=669 MB texture=491 MB buffer=30 MB oggetti=3331 fps=7
+2026-12-18T07:04:25.7750033Z PROVA_LIVE 06:30:37 PROVA t=100 scena=MenuPrincipale caricamenti=false pos=- fotogrammi=263 dall_arrivo=0 picco_video=669 MB video=669 MB texture=491 MB buffer=30 MB oggetti=3331 fps=7
+2026-12-18T07:04:25.7751708Z PROVA_LIVE 06:30:43 PROVA t=105 scena=MenuPrincipale caricamenti=false pos=- fotogrammi=300 dall_arrivo=0 picco_video=669 MB video=669 MB texture=491 MB buffer=30 MB oggetti=3332 fps=7
+2026-12-18T07:04:25.7753140Z PROVA_LIVE 06:30:48 PROVA t=111 scena=MenuPrincipale caricamenti=false pos=- fotogrammi=338 dall_arrivo=0 picco_video=669 MB video=669 MB texture=491 MB buffer=30 MB oggetti=3337 fps=8
+2026-12-18T07:04:25.7754503Z PROVA_LIVE 06:31:53 PROVA t=176 scena=Caricamento caricamenti=true pos=- fotogrammi=380 dall_arrivo=0 picco_video=1442 MB video=1442 MB texture=1134 MB buffer=116 MB oggetti=5298 fps=2
+2026-12-18T07:04:25.7755863Z PROVA_LIVE 06:32:37 PROVA t=220 scena=Caricamento caricamenti=false pos=- fotogrammi=433 dall_arrivo=0 picco_video=1683 MB video=1683 MB texture=1329 MB buffer=163 MB oggetti=6734 fps=1
+2026-12-18T07:04:25.7757613Z PROVA_LIVE 06:33:02 PROVA t=245 scena=Caricamento caricamenti=false pos=- fotogrammi=497 dall_arrivo=0 picco_video=1683 MB video=1683 MB texture=1329 MB buffer=163 MB oggetti=6734 fps=11
+2026-12-18T07:04:25.7759031Z PROVA_LIVE 06:33:41 PROVA t=284 scena=Caricamento caricamenti=false pos=- fotogrammi=556 dall_arrivo=0 picco_video=1683 MB video=1683 MB texture=1329 MB buffer=163 MB oggetti=6734 fps=2
+2026-12-18T07:04:25.7760609Z PROVA_LIVE 06:34:07 PROVA t=310 scena=Caricamento caricamenti=false pos=- fotogrammi=631 dall_arrivo=0 picco_video=1683 MB video=1683 MB texture=1329 MB buffer=163 MB oggetti=6734 fps=13
+2026-12-18T07:04:25.7761940Z PROVA_LIVE 06:34:28 PROVA t=331 scena=Caricamento caricamenti=false pos=- fotogrammi=703 dall_arrivo=0 picco_video=1684 MB video=1684 MB texture=1329 MB buffer=163 MB oggetti=6758 fps=1
+2026-12-18T07:04:25.7763319Z PROVA_LIVE 06:34:40 PROVA t=343 scena=Caricamento caricamenti=false pos=- fotogrammi=777 dall_arrivo=0 picco_video=1686 MB video=1686 MB texture=1329 MB buffer=165 MB oggetti=6778 fps=19
+2026-12-18T07:04:25.7764653Z PROVA_LIVE 06:34:58 PROVA t=361 scena=Caricamento caricamenti=false pos=- fotogrammi=847 dall_arrivo=0 picco_video=1686 MB video=1686 MB texture=1329 MB buffer=165 MB oggetti=6778 fps=19
+2026-12-18T07:04:25.7766215Z PROVA_LIVE 06:35:10 PROVA t=373 scena=Caricamento caricamenti=false pos=- fotogrammi=925 dall_arrivo=0 picco_video=1687 MB video=1686 MB texture=1329 MB buffer=165 MB oggetti=6889 fps=7
+2026-12-18T07:04:25.7767612Z PROVA_LIVE 06:35:20 PROVA t=383 scena=Caricamento caricamenti=false pos=- fotogrammi=1005 dall_arrivo=0 picco_video=1687 MB video=1684 MB texture=1329 MB buffer=163 MB oggetti=6785 fps=5
+2026-12-18T07:04:25.7768665Z PROVA_LIVE 06:57:11 PROVA: ARRIVATO a 1694 s, giocatore a (4.8, 0.0, 39.6)
+2026-12-18T07:04:25.7769730Z PROVA_LIVE 06:57:11 PROVA t=1694 scena=SalaPrincipale caricamenti=false pos=(4.8, 0.0, 39.6) fotogrammi=1132 dall_arrivo=0 picco_video=4684 MB video=4432 MB texture=3397 MB buffer=553 MB oggetti=15367 fps=1
+2026-12-18T07:04:25.7771504Z PROVA_LIVE 07:02:06 PROVA t=1989 scena=SalaPrincipale caricamenti=false pos=(4.8, 0.0, 39.6) fotogrammi=1169 dall_arrivo=37 picco_video=4684 MB video=4429 MB texture=3394 MB buffer=553 MB oggetti=15374 fps=1
+2026-12-18T07:04:30.1820961Z PROVA_LIVE 07:04:25 PROVA MEM 07:04:30 rss=14958 MB libera=214 MB swap_usato=12319 MB
+2026-12-18T07:04:35.2122656Z MEM 07:04:35 rss=14963 MB libera=212 MB swap_usato=12315 MB
+2026-12-18T07:04:40.2641307Z MEM 07:04:40 rss=14971 MB libera=203 MB swap_usato=12314 MB
+2026-12-18T07:04:45.2877196Z MEM 07:04:45 rss=14971 MB libera=201 MB swap_usato=12314 MB
+2026-12-18T07:04:50.3115091Z MEM 07:04:50 rss=14970 MB libera=200 MB swap_usato=12314 MB
+2026-12-18T07:04:55.3502702Z MEM 07:04:55 rss=14971 MB libera=196 MB swap_usato=12314 MB
+2026-12-18T07:05:00.3717403Z MEM 07:05:00 rss=14970 MB libera=194 MB swap_usato=12314 MB
+2026-12-18T07:05:05.4207189Z MEM 07:05:05 rss=14971 MB libera=193 MB swap_usato=12314 MB
+2026-12-18T07:05:10.4447583Z MEM 07:05:10 rss=14971 MB libera=190 MB swap_usato=12314 MB
+2026-12-18T07:05:15.4709404Z MEM 07:05:15 rss=14971 MB libera=188 MB swap_usato=12314 MB
+2026-12-18T07:05:20.4945853Z MEM 07:05:20 rss=14971 MB libera=187 MB swap_usato=12314 MB
+2026-12-18T07:05:25.5212151Z MEM 07:05:25 rss=14971 MB libera=186 MB swap_usato=12314 MB
+2026-12-18T07:05:30.5452928Z MEM 07:05:30 rss=14971 MB libera=184 MB swap_usato=12314 MB
+2026-12-18T07:05:35.5783821Z MEM 07:05:35 rss=14971 MB libera=184 MB swap_usato=12314 MB
+2026-12-18T07:05:40.6025216Z MEM 07:05:40 rss=14971 MB libera=187 MB swap_usato=12314 MB
+2026-12-18T07:05:45.6226663Z MEM 07:05:45 rss=14971 MB libera=186 MB swap_usato=12313 MB
+2026-12-18T07:05:50.6473456Z MEM 07:05:50 rss=14991 MB libera=208 MB swap_usato=12287 MB
+2026-12-18T07:05:55.6792448Z MEM 07:05:55 rss=14992 MB libera=202 MB swap_usato=12287 MB
+2026-12-18T07:06:00.7491803Z MEM 07:06:00 rss=14992 MB libera=199 MB swap_usato=12287 MB
+2026-12-18T07:06:05.7861477Z MEM 07:06:05 rss=14892 MB libera=277 MB swap_usato=12308 MB
+2026-12-18T07:06:10.8111428Z MEM 07:06:10 rss=14892 MB libera=271 MB swap_usato=12308 MB
+2026-12-18T07:06:15.8343127Z MEM 07:06:15 rss=14892 MB libera=269 MB swap_usato=12308 MB
+2026-12-18T07:06:20.8588071Z MEM 07:06:20 rss=14892 MB libera=264 MB swap_usato=12308 MB
+2026-12-18T07:06:25.8842641Z MEM 07:06:25 rss=14892 MB libera=264 MB swap_usato=12308 MB
+2026-12-18T07:06:30.9051847Z MEM 07:06:30 rss=14892 MB libera=265 MB swap_usato=12308 MB
+2026-12-18T07:06:35.9317890Z MEM 07:06:35 rss=14892 MB libera=263 MB swap_usato=12308 MB
+2026-12-18T07:06:40.9761656Z MEM 07:06:40 rss=14892 MB libera=262 MB swap_usato=12308 MB
+2026-12-18T07:06:46.0021743Z MEM 07:06:45 rss=14892 MB libera=263 MB swap_usato=12308 MB
+2026-12-18T07:06:51.0278470Z MEM 07:06:51 rss=14892 MB libera=263 MB swap_usato=12308 MB
+2026-12-18T07:06:56.0682936Z MEM 07:06:56 rss=14892 MB libera=265 MB swap_usato=12308 MB
+2026-12-18T07:07:01.0909928Z MEM 07:07:01 rss=14892 MB libera=266 MB swap_usato=12308 MB
+2026-12-18T07:07:06.1127479Z MEM 07:07:06 rss=14892 MB libera=265 MB swap_usato=12308 MB
+2026-12-18T07:07:11.1385584Z MEM 07:07:11 rss=14892 MB libera=267 MB swap_usato=12308 MB
+2026-12-18T07:07:16.1632588Z MEM 07:07:16 rss=14892 MB libera=268 MB swap_usato=12308 MB
+2026-12-18T07:07:21.1890942Z MEM 07:07:21 rss=14892 MB libera=266 MB swap_usato=12308 MB
+2026-12-18T07:07:26.2146198Z MEM 07:07:26 rss=14892 MB libera=266 MB swap_usato=12308 MB
+2026-12-18T07:07:31.2842209Z MEM 07:07:31 rss=14892 MB libera=268 MB swap_usato=12308 MB
+2026-12-18T07:07:36.3146428Z MEM 07:07:36 rss=14892 MB libera=262 MB swap_usato=12308 MB
+2026-12-18T07:07:41.3754048Z MEM 07:07:41 rss=14892 MB libera=263 MB swap_usato=12308 MB
+2026-12-18T07:07:46.4072930Z MEM 07:07:46 rss=14892 MB libera=261 MB swap_usato=12308 MB
+2026-12-18T07:07:51.4283029Z MEM 07:07:51 rss=14892 MB libera=262 MB swap_usato=12308 MB
+2026-12-18T07:07:56.4502369Z MEM 07:07:56 rss=14892 MB libera=265 MB swap_usato=12308 MB
+2026-12-18T07:08:01.5026703Z MEM 07:08:01 rss=14892 MB libera=267 MB swap_usato=12308 MB
+2026-12-18T07:08:06.5283144Z MEM 07:08:06 rss=14892 MB libera=265 MB swap_usato=12308 MB
+2026-12-18T07:08:11.5523053Z MEM 07:08:11 rss=14892 MB libera=264 MB swap_usato=12308 MB
+2026-12-18T07:08:16.5802068Z MEM 07:08:16 rss=14892 MB libera=266 MB swap_usato=12308 MB
+2026-12-18T07:08:21.5978559Z MEM 07:08:21 rss=14892 MB libera=261 MB swap_usato=12308 MB
+2026-12-18T07:08:26.6219395Z MEM 07:08:26 rss=14892 MB libera=262 MB swap_usato=12308 MB
+2026-12-18T07:08:31.6679865Z MEM 07:08:31 rss=14894 MB libera=266 MB swap_usato=12307 MB
+2026-12-18T07:08:36.7104944Z MEM 07:08:36 rss=14907 MB libera=248 MB swap_usato=12302 MB
+2026-12-18T07:08:41.7742205Z MEM 07:08:41 rss=14908 MB libera=245 MB swap_usato=12302 MB
+2026-12-18T07:08:46.7996125Z MEM 07:08:46 rss=14907 MB libera=240 MB swap_usato=12302 MB
+2026-12-18T07:08:51.8245022Z MEM 07:08:51 rss=14907 MB libera=237 MB swap_usato=12302 MB
+2026-12-18T07:08:56.8497491Z MEM 07:08:56 rss=14908 MB libera=238 MB swap_usato=12302 MB
+2026-12-18T07:09:01.8732764Z MEM 07:09:01 rss=14907 MB libera=236 MB swap_usato=12302 MB
+2026-12-18T07:09:06.9034217Z MEM 07:09:06 rss=14907 MB libera=234 MB swap_usato=12302 MB
+2026-12-18T07:09:11.9870285Z MEM 07:09:11 rss=14921 MB libera=284 MB swap_usato=12293 MB
+2026-12-18T07:09:17.0136066Z MEM 07:09:17 rss=14865 MB libera=257 MB swap_usato=12276 MB
+2026-12-18T07:09:22.1045394Z MEM 07:09:22 rss=14855 MB libera=269 MB swap_usato=12294 MB
+2026-12-18T07:09:27.1482344Z MEM 07:09:27 rss=14915 MB libera=222 MB swap_usato=12288 MB
+2026-12-18T07:09:32.2207488Z MEM 07:09:32 rss=14864 MB libera=270 MB swap_usato=12294 MB
+2026-12-18T07:09:37.2572167Z MEM 07:09:37 rss=14892 MB libera=254 MB swap_usato=12287 MB
+2026-12-18T07:09:42.3291934Z MEM 07:09:42 rss=14869 MB libera=278 MB swap_usato=12300 MB
+2026-12-18T07:09:47.3622414Z MEM 07:09:47 rss=14874 MB libera=249 MB swap_usato=12287 MB
+2026-12-18T07:09:52.4302351Z MEM 07:09:52 rss=14899 MB libera=222 MB swap_usato=12302 MB
+2026-12-18T07:09:57.4753723Z MEM 07:09:57 rss=14930 MB libera=228 MB swap_usato=12298 MB
+2026-12-18T07:10:02.5188166Z MEM 07:10:02 rss=14919 MB libera=241 MB swap_usato=12300 MB
+2026-12-18T07:10:07.5945466Z MEM 07:10:07 rss=14869 MB libera=306 MB swap_usato=12315 MB
+2026-12-18T07:10:12.6182920Z MEM 07:10:12 rss=14928 MB libera=248 MB swap_usato=12399 MB
+2026-12-18T07:10:17.6406617Z MEM 07:10:17 rss=14920 MB libera=275 MB swap_usato=12502 MB
+2026-12-18T07:10:22.6687849Z MEM 07:10:22 rss=14859 MB libera=297 MB swap_usato=12588 MB
+2026-12-18T07:10:27.7272920Z MEM 07:10:27 rss=14895 MB libera=312 MB swap_usato=12678 MB
+2026-12-18T07:10:32.7484472Z MEM 07:10:32 rss=14864 MB libera=345 MB swap_usato=12847 MB
+2026-12-18T07:10:37.7717693Z MEM 07:10:37 rss=14950 MB libera=266 MB swap_usato=12867 MB
+2026-12-18T07:10:42.7948600Z MEM 07:10:42 rss=14965 MB libera=247 MB swap_usato=12860 MB
+2026-12-18T07:10:47.8181103Z MEM 07:10:47 rss=14976 MB libera=211 MB swap_usato=12844 MB
+2026-12-18T07:10:52.8376489Z MEM 07:10:52 rss=14980 MB libera=210 MB swap_usato=12842 MB
+2026-12-18T07:10:57.8589956Z MEM 07:10:57 rss=15016 MB libera=179 MB swap_usato=12821 MB
+2026-12-18T07:11:02.8858842Z MEM 07:11:02 rss=15019 MB libera=175 MB swap_usato=12820 MB
+2026-12-18T07:11:07.9054544Z MEM 07:11:07 rss=15017 MB libera=170 MB swap_usato=12816 MB
+2026-12-18T07:11:12.9273137Z MEM 07:11:12 rss=14979 MB libera=219 MB swap_usato=12893 MB
+2026-12-18T07:11:17.9488300Z MEM 07:11:17 rss=14981 MB libera=216 MB swap_usato=12893 MB
+2026-12-18T07:11:22.9718101Z MEM 07:11:22 rss=14980 MB libera=204 MB swap_usato=12891 MB
+2026-12-18T07:11:27.9951824Z MEM 07:11:27 rss=14975 MB libera=218 MB swap_usato=12930 MB
+2026-12-18T07:11:33.0237505Z MEM 07:11:33 rss=14994 MB libera=193 MB swap_usato=12913 MB
+2026-12-18T07:11:38.0513304Z MEM 07:11:38 rss=14995 MB libera=193 MB swap_usato=12913 MB
+2026-12-18T07:11:43.1054358Z MEM 07:11:43 rss=15004 MB libera=188 MB swap_usato=12911 MB
+2026-12-18T07:11:48.1333279Z MEM 07:11:48 rss=15017 MB libera=167 MB swap_usato=12909 MB
+2026-12-18T07:11:53.1565471Z MEM 07:11:53 rss=14990 MB libera=198 MB swap_usato=12996 MB
+2026-12-18T07:11:58.1876238Z MEM 07:11:58 rss=14935 MB libera=255 MB swap_usato=13153 MB
+2026-12-18T07:12:03.2211315Z MEM 07:12:03 rss=14937 MB libera=252 MB swap_usato=13152 MB
+2026-12-18T07:12:08.2460284Z MEM 07:12:08 rss=14939 MB libera=251 MB swap_usato=13152 MB
+2026-12-18T07:12:13.2683417Z MEM 07:12:13 rss=14941 MB libera=251 MB swap_usato=13151 MB
+2026-12-18T07:12:18.2942261Z MEM 07:12:18 rss=14943 MB libera=247 MB swap_usato=13151 MB
+2026-12-18T07:12:23.3152089Z MEM 07:12:23 rss=14945 MB libera=218 MB swap_usato=13150 MB
+2026-12-18T07:12:28.3466351Z MEM 07:12:28 rss=14961 MB libera=209 MB swap_usato=13150 MB
+2026-12-18T07:12:33.3672853Z MEM 07:12:33 rss=14967 MB libera=196 MB swap_usato=13144 MB
+2026-12-18T07:12:38.3905823Z MEM 07:12:38 rss=14984 MB libera=171 MB swap_usato=13129 MB
+2026-12-18T07:12:43.4132661Z MEM 07:12:43 rss=14996 MB libera=157 MB swap_usato=13118 MB
+2026-12-18T07:12:48.4416217Z MEM 07:12:48 rss=15008 MB libera=162 MB swap_usato=13169 MB
+2026-12-18T07:12:53.4642692Z MEM 07:12:53 rss=15007 MB libera=143 MB swap_usato=13201 MB
+2026-12-18T07:12:58.4937036Z MEM 07:12:58 rss=15009 MB libera=141 MB swap_usato=13200 MB
+2026-12-18T07:13:03.5181116Z MEM 07:13:03 rss=15011 MB libera=139 MB swap_usato=13200 MB
+2026-12-18T07:13:08.5516394Z MEM 07:13:08 rss=15008 MB libera=137 MB swap_usato=13200 MB
+2026-12-18T07:13:13.5732815Z MEM 07:13:13 rss=14933 MB libera=231 MB swap_usato=13273 MB
+2026-12-18T07:13:18.5959773Z MEM 07:13:18 rss=14934 MB libera=227 MB swap_usato=13272 MB
+2026-12-18T07:13:23.6192564Z MEM 07:13:23 rss=14932 MB libera=218 MB swap_usato=13272 MB
+2026-12-18T07:13:28.6492439Z MEM 07:13:28 rss=14932 MB libera=216 MB swap_usato=13272 MB
+2026-12-18T07:13:33.6716794Z MEM 07:13:33 rss=14939 MB libera=213 MB swap_usato=13265 MB
+2026-12-18T07:13:38.6932221Z MEM 07:13:38 rss=14942 MB libera=208 MB swap_usato=13263 MB
+2026-12-18T07:13:43.7174568Z MEM 07:13:43 rss=14969 MB libera=176 MB swap_usato=13262 MB
+2026-12-18T07:13:48.7412081Z MEM 07:13:48 rss=14969 MB libera=174 MB swap_usato=13262 MB
+2026-12-18T07:13:53.7694059Z MEM 07:13:53 rss=14945 MB libera=189 MB swap_usato=13261 MB
+2026-12-18T07:13:58.7973432Z MEM 07:13:58 rss=14947 MB libera=188 MB swap_usato=13261 MB
+2026-12-18T07:14:03.8167966Z MEM 07:14:03 rss=14947 MB libera=185 MB swap_usato=13260 MB
+2026-12-18T07:14:08.8392356Z MEM 07:14:08 rss=14947 MB libera=184 MB swap_usato=13260 MB
+2026-12-18T07:14:13.8609759Z MEM 07:14:13 rss=14959 MB libera=173 MB swap_usato=13248 MB
+2026-12-18T07:14:18.8843237Z MEM 07:14:18 rss=14961 MB libera=171 MB swap_usato=13246 MB
+2026-12-18T07:14:23.9167006Z MEM 07:14:23 rss=14962 MB libera=165 MB swap_usato=13246 MB
+2026-12-18T07:14:28.9367024Z MEM 07:14:28 rss=14962 MB libera=163 MB swap_usato=13246 MB
+2026-12-18T07:14:33.9652366Z MEM 07:14:33 rss=14961 MB libera=161 MB swap_usato=13246 MB
+2026-12-18T07:14:38.9886550Z MEM 07:14:38 rss=14962 MB libera=161 MB swap_usato=13245 MB
+2026-12-18T07:14:44.0144535Z MEM 07:14:44 rss=14962 MB libera=160 MB swap_usato=13245 MB
+2026-12-18T07:14:49.0405113Z MEM 07:14:49 rss=14970 MB libera=156 MB swap_usato=13239 MB
+2026-12-18T07:14:54.0732073Z MEM 07:14:54 rss=14874 MB libera=267 MB swap_usato=13333 MB
+2026-12-18T07:14:59.0971099Z MEM 07:14:59 rss=14875 MB libera=262 MB swap_usato=13332 MB
+2026-12-18T07:15:04.1378102Z MEM 07:15:04 rss=14879 MB libera=259 MB swap_usato=13329 MB
+2026-12-18T07:15:09.1620802Z MEM 07:15:09 rss=14878 MB libera=256 MB swap_usato=13328 MB
+2026-12-18T07:15:14.1874606Z MEM 07:15:14 rss=14927 MB libera=197 MB swap_usato=13322 MB
+2026-12-18T07:15:19.2139384Z MEM 07:15:19 rss=14933 MB libera=194 MB swap_usato=13321 MB
+2026-12-18T07:15:24.2433140Z MEM 07:15:24 rss=14936 MB libera=189 MB swap_usato=13320 MB
+2026-12-18T07:15:29.2674545Z MEM 07:15:29 rss=14936 MB libera=187 MB swap_usato=13319 MB
+2026-12-18T07:15:34.2942769Z MEM 07:15:34 rss=14938 MB libera=184 MB swap_usato=13317 MB
+2026-12-18T07:15:39.3150141Z MEM 07:15:39 rss=14955 MB libera=173 MB swap_usato=13312 MB
+2026-12-18T07:15:44.3412284Z MEM 07:15:44 rss=14961 MB libera=168 MB swap_usato=13311 MB
+2026-12-18T07:15:49.3627591Z MEM 07:15:49 rss=14959 MB libera=167 MB swap_usato=13310 MB
+2026-12-18T07:15:54.3903166Z MEM 07:15:54 rss=14962 MB libera=163 MB swap_usato=13307 MB
+2026-12-18T07:15:59.4151094Z MEM 07:15:59 rss=14880 MB libera=221 MB swap_usato=13344 MB
+2026-12-18T07:16:04.4395939Z MEM 07:16:04 rss=14881 MB libera=215 MB swap_usato=13342 MB
+2026-12-18T07:16:09.4628014Z MEM 07:16:09 rss=14883 MB libera=214 MB swap_usato=13342 MB
+2026-12-18T07:16:14.4888004Z MEM 07:16:14 rss=14883 MB libera=212 MB swap_usato=13341 MB
+2026-12-18T07:16:19.5128878Z MEM 07:16:19 rss=14883 MB libera=211 MB swap_usato=13340 MB
+2026-12-18T07:16:24.5413146Z MEM 07:16:24 rss=14884 MB libera=206 MB swap_usato=13340 MB
+2026-12-18T07:16:29.5772885Z MEM 07:16:29 rss=14885 MB libera=205 MB swap_usato=13339 MB
+2026-12-18T07:16:34.6008951Z MEM 07:16:34 rss=14886 MB libera=205 MB swap_usato=13339 MB
+2026-12-18T07:16:39.6242027Z MEM 07:16:39 rss=14885 MB libera=204 MB swap_usato=13338 MB
+2026-12-18T07:16:44.6479806Z MEM 07:16:44 rss=14886 MB libera=204 MB swap_usato=13337 MB
+2026-12-18T07:16:49.6684637Z MEM 07:16:49 rss=14887 MB libera=204 MB swap_usato=13337 MB
+2026-12-18T07:16:54.6974487Z MEM 07:16:54 rss=14888 MB libera=202 MB swap_usato=13337 MB
+2026-12-18T07:16:59.7221516Z MEM 07:16:59 rss=14895 MB libera=197 MB swap_usato=13329 MB
+2026-12-18T07:17:04.7502310Z MEM 07:17:04 rss=14896 MB libera=197 MB swap_usato=13329 MB
+2026-12-18T07:17:09.7741294Z MEM 07:17:09 rss=14897 MB libera=196 MB swap_usato=13327 MB
+2026-12-18T07:17:14.7997802Z MEM 07:17:14 rss=14897 MB libera=193 MB swap_usato=13326 MB
+2026-12-18T07:17:19.8221989Z MEM 07:17:19 rss=14899 MB libera=193 MB swap_usato=13326 MB
+2026-12-18T07:17:24.8462903Z MEM 07:17:24 rss=14898 MB libera=186 MB swap_usato=13325 MB
+2026-12-18T07:17:29.8742292Z MEM 07:17:29 rss=14900 MB libera=186 MB swap_usato=13325 MB
+2026-12-18T07:17:34.8979952Z MEM 07:17:34 rss=14900 MB libera=184 MB swap_usato=13325 MB
+2026-12-18T07:17:39.9204019Z MEM 07:17:39 rss=14901 MB libera=184 MB swap_usato=13325 MB
+2026-12-18T07:17:44.9460815Z MEM 07:17:44 rss=14901 MB libera=183 MB swap_usato=13324 MB
+2026-12-18T07:17:49.9694144Z MEM 07:17:49 rss=14900 MB libera=183 MB swap_usato=13324 MB
+2026-12-18T07:17:55.0013700Z MEM 07:17:54 rss=14901 MB libera=183 MB swap_usato=13324 MB
+2026-12-18T07:18:00.0242744Z MEM 07:18:00 rss=14902 MB libera=181 MB swap_usato=13322 MB
+2026-12-18T07:18:05.0539216Z MEM 07:18:05 rss=14883 MB libera=239 MB swap_usato=13339 MB
+2026-12-18T07:18:10.0803082Z MEM 07:18:10 rss=14814 MB libera=287 MB swap_usato=13387 MB
+2026-12-18T07:18:15.1013346Z MEM 07:18:15 rss=14815 MB libera=285 MB swap_usato=13387 MB
+2026-12-18T07:18:20.1322656Z MEM 07:18:20 rss=14816 MB libera=281 MB swap_usato=13384 MB
+2026-12-18T07:18:25.1573018Z MEM 07:18:25 rss=14818 MB libera=278 MB swap_usato=13384 MB
+2026-12-18T07:18:30.1792506Z MEM 07:18:30 rss=14817 MB libera=272 MB swap_usato=13382 MB
+2026-12-18T07:18:35.2007302Z MEM 07:18:35 rss=14819 MB libera=272 MB swap_usato=13382 MB
+2026-12-18T07:18:40.2232511Z MEM 07:18:40 rss=14820 MB libera=271 MB swap_usato=13382 MB
+2026-12-18T07:18:45.2507691Z MEM 07:18:45 rss=14818 MB libera=269 MB swap_usato=13381 MB
+2026-12-18T07:18:50.2771581Z MEM 07:18:50 rss=14819 MB libera=269 MB swap_usato=13381 MB
+2026-12-18T07:18:55.2982393Z MEM 07:18:55 rss=14818 MB libera=268 MB swap_usato=13381 MB
+2026-12-18T07:19:00.3223664Z MEM 07:19:00 rss=14819 MB libera=267 MB swap_usato=13381 MB
+2026-12-18T07:19:05.3445254Z MEM 07:19:05 rss=14819 MB libera=265 MB swap_usato=13381 MB
+2026-12-18T07:19:10.3659724Z MEM 07:19:10 rss=14820 MB libera=264 MB swap_usato=13380 MB
+2026-12-18T07:19:15.3916194Z MEM 07:19:15 rss=14821 MB libera=263 MB swap_usato=13379 MB
+2026-12-18T07:19:20.4176243Z MEM 07:19:20 rss=14843 MB libera=248 MB swap_usato=13357 MB
+2026-12-18T07:19:25.4448359Z MEM 07:19:25 rss=14844 MB libera=245 MB swap_usato=13357 MB
+2026-12-18T07:19:30.4662776Z MEM 07:19:30 rss=14860 MB libera=223 MB swap_usato=13354 MB
+2026-12-18T07:19:35.4889778Z MEM 07:19:35 rss=14861 MB libera=222 MB swap_usato=13354 MB
+2026-12-18T07:19:40.5196786Z MEM 07:19:40 rss=14874 MB libera=205 MB swap_usato=13354 MB
+2026-12-18T07:19:45.5424156Z MEM 07:19:45 rss=14875 MB libera=205 MB swap_usato=13354 MB
+2026-12-18T07:19:50.5659845Z MEM 07:19:50 rss=14876 MB libera=204 MB swap_usato=13353 MB
+2026-12-18T07:19:55.5905073Z MEM 07:19:55 rss=14878 MB libera=189 MB swap_usato=13353 MB
+2026-12-18T07:20:00.6572099Z MEM 07:20:00 rss=14877 MB libera=183 MB swap_usato=13352 MB
+2026-12-18T07:20:05.6835729Z MEM 07:20:05 rss=14878 MB libera=183 MB swap_usato=13352 MB
+2026-12-18T07:20:10.7112877Z MEM 07:20:10 rss=14879 MB libera=183 MB swap_usato=13351 MB
+2026-12-18T07:20:15.7326864Z MEM 07:20:15 rss=14879 MB libera=183 MB swap_usato=13351 MB
+2026-12-18T07:20:20.7557687Z MEM 07:20:20 rss=14881 MB libera=182 MB swap_usato=13349 MB
+2026-12-18T07:20:25.7769417Z MEM 07:20:25 rss=14881 MB libera=182 MB swap_usato=13349 MB
+2026-12-18T07:20:30.8040855Z MEM 07:20:30 rss=14882 MB libera=178 MB swap_usato=13349 MB
+2026-12-18T07:20:35.8326880Z MEM 07:20:35 rss=14883 MB libera=177 MB swap_usato=13349 MB
+2026-12-18T07:20:40.8589534Z MEM 07:20:40 rss=14887 MB libera=176 MB swap_usato=13344 MB
+2026-12-18T07:20:45.8833925Z MEM 07:20:45 rss=14887 MB libera=173 MB swap_usato=13344 MB
+2026-12-18T07:20:50.9048083Z MEM 07:20:50 rss=14888 MB libera=172 MB swap_usato=13342 MB
+2026-12-18T07:20:55.9292211Z MEM 07:20:55 rss=14889 MB libera=171 MB swap_usato=13341 MB
+2026-12-18T07:21:00.9578056Z MEM 07:21:00 rss=14887 MB libera=171 MB swap_usato=13340 MB
+2026-12-18T07:21:05.9806758Z MEM 07:21:05 rss=14887 MB libera=169 MB swap_usato=13340 MB
+2026-12-18T07:21:11.0042283Z MEM 07:21:10 rss=14888 MB libera=167 MB swap_usato=13340 MB
+2026-12-18T07:21:16.0292899Z MEM 07:21:16 rss=14888 MB libera=166 MB swap_usato=13340 MB
+2026-12-18T07:21:21.0682646Z MEM 07:21:21 rss=14898 MB libera=156 MB swap_usato=13329 MB
+2026-12-18T07:21:26.0886249Z MEM 07:21:26 rss=14899 MB libera=154 MB swap_usato=13328 MB
+2026-12-18T07:21:31.1138837Z MEM 07:21:31 rss=14900 MB libera=153 MB swap_usato=13328 MB
+2026-12-18T07:21:36.1426045Z MEM 07:21:36 rss=14899 MB libera=153 MB swap_usato=13328 MB
+2026-12-18T07:21:41.1658786Z MEM 07:21:41 rss=14899 MB libera=152 MB swap_usato=13328 MB
+2026-12-18T07:21:46.1892335Z MEM 07:21:46 rss=14812 MB libera=286 MB swap_usato=13396 MB
+2026-12-18T07:21:51.2109213Z MEM 07:21:51 rss=14817 MB libera=278 MB swap_usato=13392 MB
+2026-12-18T07:21:56.2317960Z MEM 07:21:56 rss=14818 MB libera=274 MB swap_usato=13389 MB
+2026-12-18T07:22:01.2598277Z MEM 07:22:01 rss=14819 MB libera=272 MB swap_usato=13389 MB
+2026-12-18T07:22:06.2839007Z MEM 07:22:06 rss=14819 MB libera=270 MB swap_usato=13389 MB
+2026-12-18T07:22:11.3058048Z MEM 07:22:11 rss=14819 MB libera=268 MB swap_usato=13389 MB
+2026-12-18T07:22:16.3279596Z MEM 07:22:16 rss=14819 MB libera=267 MB swap_usato=13389 MB
+2026-12-18T07:22:21.3517221Z MEM 07:22:21 rss=14823 MB libera=264 MB swap_usato=13385 MB
+2026-12-18T07:22:26.3784686Z MEM 07:22:26 rss=14825 MB libera=263 MB swap_usato=13382 MB
+2026-12-18T07:22:31.4028098Z MEM 07:22:31 rss=14826 MB libera=255 MB swap_usato=13382 MB
+2026-12-18T07:22:36.4444357Z MEM 07:22:36 rss=14825 MB libera=254 MB swap_usato=13382 MB
+2026-12-18T07:22:41.4683726Z MEM 07:22:41 rss=14825 MB libera=254 MB swap_usato=13382 MB
+2026-12-18T07:22:46.4931799Z MEM 07:22:46 rss=14826 MB libera=254 MB swap_usato=13382 MB
+2026-12-18T07:22:51.5180097Z MEM 07:22:51 rss=14825 MB libera=253 MB swap_usato=13382 MB
+2026-12-18T07:22:56.5431437Z MEM 07:22:56 rss=14834 MB libera=249 MB swap_usato=13373 MB
+2026-12-18T07:23:01.5661057Z MEM 07:23:01 rss=14835 MB libera=247 MB swap_usato=13372 MB
+2026-12-18T07:23:06.5886834Z MEM 07:23:06 rss=14835 MB libera=246 MB swap_usato=13371 MB
+2026-12-18T07:23:11.6111307Z MEM 07:23:11 rss=14835 MB libera=245 MB swap_usato=13371 MB
+2026-12-18T07:23:16.6401704Z MEM 07:23:16 rss=14835 MB libera=242 MB swap_usato=13371 MB
+2026-12-18T07:23:21.6648542Z MEM 07:23:21 rss=14835 MB libera=242 MB swap_usato=13371 MB
+2026-12-18T07:23:26.6874027Z MEM 07:23:26 rss=14835 MB libera=241 MB swap_usato=13371 MB
+2026-12-18T07:23:31.7128920Z MEM 07:23:31 rss=14836 MB libera=229 MB swap_usato=13371 MB
+2026-12-18T07:23:36.7426200Z MEM 07:23:36 rss=14835 MB libera=229 MB swap_usato=13371 MB
+2026-12-18T07:23:41.7657776Z MEM 07:23:41 rss=14835 MB libera=228 MB swap_usato=13371 MB
+2026-12-18T07:23:46.7927105Z MEM 07:23:46 rss=14835 MB libera=226 MB swap_usato=13371 MB
+2026-12-18T07:23:51.8182631Z MEM 07:23:51 rss=14836 MB libera=225 MB swap_usato=13371 MB
+2026-12-18T07:23:56.8551447Z MEM 07:23:56 rss=14836 MB libera=224 MB swap_usato=13371 MB
+2026-12-18T07:24:01.8867129Z MEM 07:24:01 rss=14835 MB libera=223 MB swap_usato=13371 MB
+2026-12-18T07:24:06.9099463Z MEM 07:24:06 rss=14835 MB libera=221 MB swap_usato=13371 MB
+2026-12-18T07:24:11.9336762Z MEM 07:24:11 rss=14835 MB libera=220 MB swap_usato=13371 MB
+2026-12-18T07:24:16.9695685Z MEM 07:24:16 rss=14836 MB libera=220 MB swap_usato=13371 MB
+2026-12-18T07:24:21.9933479Z MEM 07:24:21 rss=14835 MB libera=220 MB swap_usato=13371 MB
+2026-12-18T07:24:27.0146753Z MEM 07:24:27 rss=14835 MB libera=219 MB swap_usato=13371 MB
+2026-12-18T07:24:32.0388680Z MEM 07:24:32 rss=14835 MB libera=217 MB swap_usato=13371 MB
+2026-12-18T07:24:37.0631531Z MEM 07:24:37 rss=14836 MB libera=215 MB swap_usato=13371 MB
+2026-12-18T07:24:42.0892935Z MEM 07:24:42 rss=14835 MB libera=215 MB swap_usato=13371 MB
+2026-12-18T07:24:47.1082526Z MEM 07:24:47 rss=14835 MB libera=213 MB swap_usato=13371 MB
+2026-12-18T07:24:52.1304875Z MEM 07:24:52 rss=14835 MB libera=211 MB swap_usato=13371 MB
+2026-12-18T07:24:57.1537361Z MEM 07:24:57 rss=14835 MB libera=207 MB swap_usato=13367 MB
+2026-12-18T07:25:02.1769861Z MEM 07:25:02 rss=14836 MB libera=206 MB swap_usato=13367 MB
+2026-12-18T07:25:07.2012566Z MEM 07:25:07 rss=14835 MB libera=208 MB swap_usato=13367 MB
+2026-12-18T07:25:12.2316141Z MEM 07:25:12 rss=14835 MB libera=208 MB swap_usato=13367 MB
+2026-12-18T07:25:17.2580695Z MEM 07:25:17 rss=14835 MB libera=208 MB swap_usato=13367 MB
+2026-12-18T07:25:22.2782206Z MEM 07:25:22 rss=14835 MB libera=208 MB swap_usato=13367 MB
+2026-12-18T07:25:27.3066196Z MEM 07:25:27 rss=14836 MB libera=208 MB swap_usato=13367 MB
+2026-12-18T07:25:32.3420568Z MEM 07:25:32 rss=14835 MB libera=196 MB swap_usato=13367 MB
+2026-12-18T07:25:37.3700856Z MEM 07:25:37 rss=14836 MB libera=196 MB swap_usato=13367 MB
+2026-12-18T07:25:42.3932247Z MEM 07:25:42 rss=14836 MB libera=197 MB swap_usato=13367 MB
+2026-12-18T07:25:47.4165947Z MEM 07:25:47 rss=14835 MB libera=194 MB swap_usato=13364 MB
+2026-12-18T07:25:52.4380891Z MEM 07:25:52 rss=14835 MB libera=195 MB swap_usato=13364 MB
+2026-12-18T07:25:57.4742210Z MEM 07:25:57 rss=14836 MB libera=191 MB swap_usato=13364 MB
+2026-12-18T07:26:02.4993935Z MEM 07:26:02 rss=14835 MB libera=197 MB swap_usato=13364 MB
+2026-12-18T07:26:07.5232106Z MEM 07:26:07 rss=14836 MB libera=198 MB swap_usato=13364 MB
+2026-12-18T07:26:12.5497390Z MEM 07:26:12 rss=14835 MB libera=196 MB swap_usato=13364 MB
+2026-12-18T07:26:17.5722158Z MEM 07:26:17 rss=14835 MB libera=195 MB swap_usato=13364 MB
+2026-12-18T07:26:22.5973314Z MEM 07:26:22 rss=14836 MB libera=196 MB swap_usato=13364 MB
+2026-12-18T07:26:27.6238234Z MEM 07:26:27 rss=14835 MB libera=196 MB swap_usato=13364 MB
+2026-12-18T07:26:32.6528368Z MEM 07:26:32 rss=14835 MB libera=194 MB swap_usato=13364 MB
+2026-12-18T07:26:37.6726629Z MEM 07:26:37 rss=14835 MB libera=195 MB swap_usato=13364 MB
+2026-12-18T07:26:42.7000270Z MEM 07:26:42 rss=14835 MB libera=194 MB swap_usato=13364 MB
+2026-12-18T07:26:47.7240980Z MEM 07:26:47 rss=14835 MB libera=192 MB swap_usato=13364 MB
+2026-12-18T07:26:52.7477411Z MEM 07:26:52 rss=14835 MB libera=189 MB swap_usato=13364 MB
+2026-12-18T07:26:57.7767235Z MEM 07:26:57 rss=14835 MB libera=189 MB swap_usato=13364 MB
+2026-12-18T07:27:02.7980282Z MEM 07:27:02 rss=14835 MB libera=189 MB swap_usato=13364 MB
+2026-12-18T07:27:07.8240222Z MEM 07:27:07 rss=14835 MB libera=189 MB swap_usato=13364 MB
+2026-12-18T07:27:12.8461759Z MEM 07:27:12 rss=14835 MB libera=189 MB swap_usato=13364 MB
+2026-12-18T07:27:17.8673949Z MEM 07:27:17 rss=14836 MB libera=188 MB swap_usato=13364 MB
+2026-12-18T07:27:22.8926267Z MEM 07:27:22 rss=14835 MB libera=186 MB swap_usato=13364 MB
+2026-12-18T07:27:27.9243055Z MEM 07:27:27 rss=14836 MB libera=185 MB swap_usato=13364 MB
+2026-12-18T07:27:32.9457206Z MEM 07:27:32 rss=14836 MB libera=186 MB swap_usato=13364 MB
+2026-12-18T07:27:37.9713306Z MEM 07:27:37 rss=14835 MB libera=187 MB swap_usato=13364 MB
+2026-12-18T07:27:42.9973324Z MEM 07:27:42 rss=14835 MB libera=187 MB swap_usato=13363 MB
+2026-12-18T07:27:48.0222109Z MEM 07:27:48 rss=14836 MB libera=187 MB swap_usato=13363 MB
+2026-12-18T07:27:53.0520278Z MEM 07:27:53 rss=14835 MB libera=186 MB swap_usato=13363 MB
+2026-12-18T07:27:58.0744079Z MEM 07:27:58 rss=14835 MB libera=186 MB swap_usato=13363 MB
+2026-12-18T07:28:03.0988408Z MEM 07:28:03 rss=14836 MB libera=186 MB swap_usato=13363 MB
+2026-12-18T07:28:08.1241953Z MEM 07:28:08 rss=14835 MB libera=187 MB swap_usato=13363 MB
+2026-12-18T07:28:13.1454659Z MEM 07:28:13 rss=14835 MB libera=188 MB swap_usato=13363 MB
+2026-12-18T07:28:18.1687831Z MEM 07:28:18 rss=14836 MB libera=188 MB swap_usato=13363 MB
+2026-12-18T07:28:23.1935341Z MEM 07:28:23 rss=14835 MB libera=188 MB swap_usato=13363 MB
+2026-12-18T07:28:28.2141727Z MEM 07:28:28 rss=14836 MB libera=192 MB swap_usato=13363 MB
+2026-12-18T07:28:33.2432244Z MEM 07:28:33 rss=14835 MB libera=191 MB swap_usato=13363 MB
+2026-12-18T07:28:38.2677597Z MEM 07:28:38 rss=14835 MB libera=192 MB swap_usato=13363 MB
+2026-12-18T07:28:43.2894737Z MEM 07:28:43 rss=14836 MB libera=191 MB swap_usato=13363 MB
+2026-12-18T07:28:48.3209702Z MEM 07:28:48 rss=14835 MB libera=191 MB swap_usato=13363 MB
+2026-12-18T07:28:53.3462604Z MEM 07:28:53 rss=14835 MB libera=189 MB swap_usato=13363 MB
+2026-12-18T07:28:58.3712692Z MEM 07:28:58 rss=14836 MB libera=189 MB swap_usato=13363 MB
+2026-12-18T07:29:03.3962475Z MEM 07:29:03 rss=14835 MB libera=189 MB swap_usato=13363 MB
+2026-12-18T07:29:08.4181999Z MEM 07:29:08 rss=14835 MB libera=190 MB swap_usato=13363 MB
+2026-12-18T07:29:13.4424026Z MEM 07:29:13 rss=14835 MB libera=190 MB swap_usato=13363 MB
+2026-12-18T07:29:18.4748360Z MEM 07:29:18 rss=14835 MB libera=189 MB swap_usato=13363 MB
+2026-12-18T07:29:23.4993850Z MEM 07:29:23 rss=14835 MB libera=190 MB swap_usato=13363 MB
+2026-12-18T07:29:28.5334995Z MEM 07:29:28 rss=14836 MB libera=189 MB swap_usato=13362 MB
+2026-12-18T07:29:33.5582293Z MEM 07:29:33 rss=14835 MB libera=191 MB swap_usato=13362 MB
+2026-12-18T07:29:38.5786432Z MEM 07:29:38 rss=14836 MB libera=189 MB swap_usato=13362 MB
+2026-12-18T07:29:43.6049544Z MEM 07:29:43 rss=14835 MB libera=190 MB swap_usato=13362 MB
+2026-12-18T07:29:48.6322047Z MEM 07:29:48 rss=14836 MB libera=189 MB swap_usato=13362 MB
+2026-12-18T07:29:53.6711687Z MEM 07:29:53 rss=14835 MB libera=187 MB swap_usato=13362 MB
+2026-12-18T07:29:58.6952094Z MEM 07:29:58 rss=14835 MB libera=188 MB swap_usato=13362 MB
+2026-12-18T07:30:03.7177486Z MEM 07:30:03 rss=14835 MB libera=187 MB swap_usato=13362 MB
+2026-12-18T07:30:08.7379083Z MEM 07:30:08 rss=14835 MB libera=189 MB swap_usato=13362 MB
+2026-12-18T07:30:13.7636494Z MEM 07:30:13 rss=14836 MB libera=189 MB swap_usato=13362 MB
+2026-12-18T07:30:18.7965244Z MEM 07:30:18 rss=14835 MB libera=187 MB swap_usato=13362 MB
+2026-12-18T07:30:23.8168800Z MEM 07:30:23 rss=14836 MB libera=188 MB swap_usato=13362 MB
+2026-12-18T07:30:28.8481825Z MEM 07:30:28 rss=14835 MB libera=186 MB swap_usato=13362 MB
+2026-12-18T07:30:33.8712028Z MEM 07:30:33 rss=14835 MB libera=189 MB swap_usato=13362 MB
+2026-12-18T07:30:38.8928549Z MEM 07:30:38 rss=14836 MB libera=192 MB swap_usato=13362 MB
+2026-12-18T07:30:43.9175948Z MEM 07:30:43 rss=14835 MB libera=190 MB swap_usato=13362 MB
+2026-12-18T07:30:48.9419670Z MEM 07:30:48 rss=14835 MB libera=190 MB swap_usato=13362 MB
+2026-12-18T07:30:53.9651832Z MEM 07:30:53 rss=14835 MB libera=190 MB swap_usato=13362 MB
+2026-12-18T07:30:58.9876131Z MEM 07:30:58 rss=14836 MB libera=180 MB swap_usato=13362 MB
+2026-12-18T07:31:04.0121561Z MEM 07:31:04 rss=14835 MB libera=175 MB swap_usato=13362 MB
+2026-12-18T07:31:09.0466095Z MEM 07:31:09 rss=14835 MB libera=188 MB swap_usato=13362 MB
+2026-12-18T07:31:14.0683315Z MEM 07:31:14 rss=14836 MB libera=187 MB swap_usato=13362 MB
+2026-12-18T07:31:19.0930896Z MEM 07:31:19 rss=14835 MB libera=187 MB swap_usato=13362 MB
+2026-12-18T07:31:24.1337038Z MEM 07:31:24 rss=14835 MB libera=189 MB swap_usato=13362 MB
+2026-12-18T07:31:29.1597245Z MEM 07:31:29 rss=14836 MB libera=187 MB swap_usato=13362 MB
+2026-12-18T07:31:34.1840703Z MEM 07:31:34 rss=14835 MB libera=184 MB swap_usato=13362 MB
+2026-12-18T07:31:39.2068106Z MEM 07:31:39 rss=14835 MB libera=190 MB swap_usato=13362 MB
+2026-12-18T07:31:44.2311284Z MEM 07:31:44 rss=14836 MB libera=187 MB swap_usato=13362 MB
+2026-12-18T07:31:49.2557332Z MEM 07:31:49 rss=14835 MB libera=187 MB swap_usato=13362 MB
+2026-12-18T07:31:54.2787285Z MEM 07:31:54 rss=14835 MB libera=188 MB swap_usato=13362 MB
+2026-12-18T07:31:59.3020960Z MEM 07:31:59 rss=14836 MB libera=192 MB swap_usato=13362 MB
+2026-12-18T07:32:04.3267783Z MEM 07:32:04 rss=14835 MB libera=191 MB swap_usato=13362 MB
+2026-12-18T07:32:09.3570808Z MEM 07:32:09 rss=14836 MB libera=191 MB swap_usato=13362 MB
+2026-12-18T07:32:14.3879481Z MEM 07:32:14 rss=14835 MB libera=190 MB swap_usato=13362 MB
+2026-12-18T07:32:19.4171862Z MEM 07:32:19 rss=14836 MB libera=193 MB swap_usato=13362 MB
+2026-12-18T07:32:24.4521385Z MEM 07:32:24 rss=14835 MB libera=197 MB swap_usato=13362 MB
+2026-12-18T07:32:29.4763723Z MEM 07:32:29 rss=14835 MB libera=195 MB swap_usato=13361 MB
+2026-12-18T07:32:34.5003136Z MEM 07:32:34 rss=14835 MB libera=199 MB swap_usato=13361 MB
+2026-12-18T07:32:39.5251638Z MEM 07:32:39 rss=14835 MB libera=198 MB swap_usato=13361 MB
+2026-12-18T07:32:44.5474663Z MEM 07:32:44 rss=14836 MB libera=199 MB swap_usato=13361 MB
+2026-12-18T07:32:49.5692920Z MEM 07:32:49 rss=14835 MB libera=199 MB swap_usato=13361 MB
+2026-12-18T07:32:54.5942529Z MEM 07:32:54 rss=14836 MB libera=201 MB swap_usato=13361 MB
+2026-12-18T07:32:59.6212092Z MEM 07:32:59 rss=14836 MB libera=199 MB swap_usato=13361 MB
+2026-12-18T07:33:04.6464845Z MEM 07:33:04 rss=14835 MB libera=201 MB swap_usato=13361 MB
+2026-12-18T07:33:09.6752772Z MEM 07:33:09 rss=14835 MB libera=198 MB swap_usato=13361 MB
+2026-12-18T07:33:14.6980506Z MEM 07:33:14 rss=14836 MB libera=200 MB swap_usato=13361 MB
+2026-12-18T07:33:19.7233614Z MEM 07:33:19 rss=14835 MB libera=199 MB swap_usato=13361 MB
+2026-12-18T07:33:24.7489477Z MEM 07:33:24 rss=14835 MB libera=202 MB swap_usato=13361 MB
+2026-12-18T07:33:29.7772597Z MEM 07:33:29 rss=14836 MB libera=202 MB swap_usato=13361 MB
+2026-12-18T07:33:34.8146513Z MEM 07:33:34 rss=14835 MB libera=196 MB swap_usato=13361 MB
+2026-12-18T07:33:39.8431310Z MEM 07:33:39 rss=14835 MB libera=196 MB swap_usato=13361 MB
+2026-12-18T07:33:44.8648132Z MEM 07:33:44 rss=14836 MB libera=196 MB swap_usato=13361 MB
+2026-12-18T07:33:49.8887161Z MEM 07:33:49 rss=14835 MB libera=196 MB swap_usato=13361 MB
+2026-12-18T07:33:54.9137762Z MEM 07:33:54 rss=14836 MB libera=199 MB swap_usato=13361 MB
+2026-12-18T07:33:59.9371312Z MEM 07:33:59 rss=14835 MB libera=198 MB swap_usato=13360 MB
+2026-12-18T07:34:04.9622672Z MEM 07:34:04 rss=14836 MB libera=197 MB swap_usato=13360 MB
+2026-12-18T07:34:09.9829851Z MEM 07:34:09 rss=14835 MB libera=196 MB swap_usato=13360 MB
+2026-12-18T07:34:15.0037066Z MEM 07:34:14 rss=14835 MB libera=194 MB swap_usato=13360 MB
+2026-12-18T07:34:20.0489894Z MEM 07:34:20 rss=14836 MB libera=197 MB swap_usato=13360 MB
+2026-12-18T07:34:25.0806057Z MEM 07:34:25 rss=14835 MB libera=195 MB swap_usato=13360 MB
+2026-12-18T07:34:30.1067525Z MEM 07:34:30 rss=14835 MB libera=192 MB swap_usato=13360 MB
+2026-12-18T07:34:35.1359833Z MEM 07:34:35 rss=14836 MB libera=193 MB swap_usato=13360 MB
+2026-12-18T07:34:40.1585141Z MEM 07:34:40 rss=14835 MB libera=193 MB swap_usato=13360 MB
+2026-12-18T07:34:45.1816532Z MEM 07:34:45 rss=14836 MB libera=192 MB swap_usato=13360 MB
+2026-12-18T07:34:50.2044948Z MEM 07:34:50 rss=14836 MB libera=194 MB swap_usato=13360 MB
+2026-12-18T07:34:55.2742340Z MEM 07:34:55 rss=14836 MB libera=193 MB swap_usato=13360 MB
+2026-12-18T07:35:00.2977360Z MEM 07:35:00 rss=14835 MB libera=192 MB swap_usato=13360 MB
+2026-12-18T07:35:05.3239850Z MEM 07:35:05 rss=14836 MB libera=191 MB swap_usato=13360 MB
+2026-12-18T07:35:10.3454810Z MEM 07:35:10 rss=14835 MB libera=189 MB swap_usato=13360 MB
+2026-12-18T07:35:15.3702857Z MEM 07:35:15 rss=14835 MB libera=190 MB swap_usato=13360 MB
+2026-12-18T07:35:20.3928571Z MEM 07:35:20 rss=14836 MB libera=189 MB swap_usato=13360 MB
+2026-12-18T07:35:25.4163871Z MEM 07:35:25 rss=14835 MB libera=191 MB swap_usato=13360 MB
+2026-12-18T07:35:30.4416158Z MEM 07:35:30 rss=14835 MB libera=190 MB swap_usato=13360 MB
+2026-12-18T07:35:35.4973311Z MEM 07:35:35 rss=14836 MB libera=187 MB swap_usato=13360 MB
+2026-12-18T07:35:40.5271173Z MEM 07:35:40 rss=14835 MB libera=187 MB swap_usato=13359 MB
+2026-12-18T07:35:45.5502166Z MEM 07:35:45 rss=14836 MB libera=186 MB swap_usato=13359 MB
+2026-12-18T07:35:50.5712324Z MEM 07:35:50 rss=14835 MB libera=187 MB swap_usato=13359 MB
+2026-12-18T07:35:55.5932133Z MEM 07:35:55 rss=14835 MB libera=188 MB swap_usato=13359 MB
+2026-12-18T07:36:00.6276281Z MEM 07:36:00 rss=14836 MB libera=188 MB swap_usato=13359 MB
+2026-12-18T07:36:05.6616908Z MEM 07:36:05 rss=14835 MB libera=189 MB swap_usato=13359 MB
+2026-12-18T07:36:10.6872647Z MEM 07:36:10 rss=14835 MB libera=191 MB swap_usato=13359 MB
+2026-12-18T07:36:15.7129943Z MEM 07:36:15 rss=14835 MB libera=190 MB swap_usato=13359 MB
+2026-12-18T07:36:20.7362755Z MEM 07:36:20 rss=14836 MB libera=187 MB swap_usato=13359 MB
+2026-12-18T07:36:25.7571970Z MEM 07:36:25 rss=14835 MB libera=185 MB swap_usato=13359 MB
+2026-12-18T07:36:30.7953187Z MEM 07:36:30 rss=14835 MB libera=184 MB swap_usato=13359 MB
+2026-12-18T07:36:35.8180817Z MEM 07:36:35 rss=14836 MB libera=184 MB swap_usato=13359 MB
+2026-12-18T07:36:40.8461476Z MEM 07:36:40 rss=14836 MB libera=183 MB swap_usato=13359 MB
+2026-12-18T07:36:45.8826167Z MEM 07:36:45 rss=14835 MB libera=183 MB swap_usato=13359 MB
+2026-12-18T07:36:50.9048822Z MEM 07:36:50 rss=14835 MB libera=186 MB swap_usato=13359 MB
+2026-12-18T07:36:55.9281731Z MEM 07:36:55 rss=14836 MB libera=186 MB swap_usato=13359 MB
+2026-12-18T07:37:00.9591004Z MEM 07:37:00 rss=14835 MB libera=187 MB swap_usato=13358 MB
+2026-12-18T07:37:05.9814971Z MEM 07:37:05 rss=14865 MB libera=222 MB swap_usato=13332 MB
+2026-12-18T07:37:11.0057210Z MEM 07:37:10 rss=14902 MB libera=172 MB swap_usato=13270 MB
+2026-12-18T07:37:16.0264621Z MEM 07:37:16 rss=14853 MB libera=157 MB swap_usato=13229 MB
+2026-12-18T07:37:21.0469419Z MEM 07:37:21 rss=14810 MB libera=153 MB swap_usato=13183 MB
+2026-12-18T07:37:26.0671017Z MEM 07:37:26 rss=14770 MB libera=166 MB swap_usato=13155 MB
+2026-12-18T07:37:31.0877202Z MEM 07:37:31 rss=14723 MB libera=174 MB swap_usato=13156 MB
+2026-12-18T07:37:36.1081332Z MEM 07:37:36 rss=14662 MB libera=205 MB swap_usato=13171 MB
+2026-12-18T07:37:41.1319157Z MEM 07:37:41 rss=14620 MB libera=206 MB swap_usato=13177 MB
+2026-12-18T07:37:46.1574411Z MEM 07:37:46 rss=14610 MB libera=195 MB swap_usato=13166 MB
+2026-12-18T07:37:51.1785325Z MEM 07:37:51 rss=14610 MB libera=135 MB swap_usato=13141 MB
+2026-12-18T07:37:56.1994051Z MEM 07:37:56 rss=14559 MB libera=152 MB swap_usato=13166 MB
+2026-12-18T07:38:01.2197805Z MEM 07:38:01 rss=14498 MB libera=183 MB swap_usato=13204 MB
+2026-12-18T07:38:06.2404945Z MEM 07:38:06 rss=14465 MB libera=164 MB swap_usato=13186 MB
+2026-12-18T07:38:11.2607121Z MEM 07:38:11 rss=13757 MB libera=145 MB swap_usato=13164 MB
+2026-12-18T07:38:16.2976443Z MEM 07:38:16 rss=13769 MB libera=95 MB swap_usato=13110 MB
+2026-12-18T07:38:21.3207973Z MEM 07:38:21 rss=13732 MB libera=77 MB swap_usato=13129 MB
+2026-12-18T07:38:26.3408621Z MEM 07:38:26 rss=13673 MB libera=118 MB swap_usato=13174 MB
+2026-12-18T07:38:31.3609230Z MEM 07:38:31 rss=13680 MB libera=152 MB swap_usato=13222 MB
+2026-12-18T07:38:36.3806997Z MEM 07:38:36 rss=13747 MB libera=73 MB swap_usato=13170 MB
+2026-12-18T07:38:41.4006055Z MEM 07:38:41 rss=13752 MB libera=117 MB swap_usato=13226 MB
+2026-12-18T07:38:46.4225813Z MEM 07:38:46 rss=13791 MB libera=144 MB swap_usato=13271 MB
+2026-12-18T07:38:51.4426106Z MEM 07:38:51 rss=13754 MB libera=136 MB swap_usato=13298 MB
+2026-12-18T07:38:56.4633105Z MEM 07:38:56 rss=13777 MB libera=160 MB swap_usato=13337 MB
+2026-12-18T07:39:01.4841051Z MEM 07:39:01 rss=13715 MB libera=215 MB swap_usato=13442 MB
+2026-12-18T07:39:06.5051424Z MEM 07:39:06 rss=13768 MB libera=125 MB swap_usato=13379 MB
+2026-12-18T07:39:11.5260938Z MEM 07:39:11 rss=13772 MB libera=92 MB swap_usato=13364 MB
+2026-12-18T07:39:16.5464536Z MEM 07:39:16 rss=13761 MB libera=150 MB swap_usato=13437 MB
+2026-12-18T07:39:21.5665145Z MEM 07:39:21 rss=13123 MB libera=145 MB swap_usato=13449 MB
+2026-12-18T07:39:25.0233717Z t=2128 scena=SalaPrincipale caricamenti=false pos=(4.8, 0.0, 39.6) fotogrammi=1207 dall_arrivo=75 picco_video=4684 MB video=4283 MB texture=3251 MB buffer=551 MB oggetti=15314 fps=1
+2026-12-18T07:39:25.0237616Z PROVA_LIVE 07:05:31 PROVA t=2194 scena=SalaPrincipale caricamenti=false pos=(4.8, 0.0, 39.6) fotogrammi=1244 dall_arrivo=112 picco_video=4684 MB video=4283 MB texture=3251 MB buffer=551 MB oggetti=15313 fps=1
+2026-12-18T07:39:25.0241751Z PROVA_LIVE 07:06:10 PROVA t=2233 scena=SalaPrincipale caricamenti=false pos=(4.8, 0.0, 39.6) fotogrammi=1282 dall_arrivo=150 picco_video=4684 MB video=4270 MB texture=3242 MB buffer=547 MB oggetti=15342 fps=1
+2026-12-18T07:39:25.0245107Z PROVA_LIVE 07:06:44 PROVA t=2267 scena=SalaPrincipale caricamenti=false pos=(4.8, 0.0, 39.6) fotogrammi=1319 dall_arrivo=187 picco_video=4684 MB video=4270 MB texture=3242 MB buffer=547 MB oggetti=15342 fps=1
+2026-12-18T07:39:25.0248096Z PROVA_LIVE 07:07:19 PROVA t=2302 scena=SalaPrincipale caricamenti=false pos=(4.8, 0.0, 39.6) fotogrammi=1357 dall_arrivo=225 picco_video=4684 MB video=4270 MB texture=3242 MB buffer=547 MB oggetti=15339 fps=1
+2026-12-18T07:39:25.0249178Z PROVA_LIVE 07:07:55 PROVA t=2338 scena=SalaPrincipale caricamenti=false pos=(4.8, 0.0, 39.6) fotogrammi=1394 dall_arrivo=262 picco_video=4684 MB video=4270 MB texture=3242 MB buffer=547 MB oggetti=15339 fps=1
+2026-12-18T07:39:25.0256163Z PROVA_LIVE 07:08:29 PROVA: MUORE dopo 300 fotogrammi di gioco (picco video dall'arrivo 4581 MB; giocatore true, muore true, in pausa false)
+2026-12-18T07:39:25.0260029Z PROVA_LIVE 07:08:29 PROVA t=2372 scena=SalaPrincipale caricamenti=false pos=(4.8, 0.0, 39.6) fotogrammi=1432 dall_arrivo=300 picco_video=4684 MB video=4270 MB texture=3242 MB buffer=547 MB oggetti=15352 fps=1
+2026-12-18T07:39:25.0263384Z PROVA_LIVE 07:09:07 PROVA t=2410 scena=SalaPrincipale caricamenti=false pos=(4.8, 0.0, 39.6) fotogrammi=1469 dall_arrivo=300 picco_video=4684 MB video=4271 MB texture=3242 MB buffer=547 MB oggetti=15355 fps=1
+2026-12-18T07:39:25.0266857Z PROVA_LIVE 07:14:41 PROVA: ARRIVATO DOPO LA MORTE a 2744 s, giocatore a (4.3, 0.0, 39.6)
+2026-12-18T07:39:25.0267924Z PROVA_LIVE 07:14:41 PROVA t=2744 scena=SalaPrincipale caricamenti=false pos=(4.3, 0.0, 39.6) fotogrammi=1507 dall_arrivo=0 picco_video=4717 MB video=4415 MB texture=3384 MB buffer=550 MB oggetti=15465 fps=1
+2026-12-18T07:39:25.0271364Z PROVA_LIVE 07:19:59 PROVA t=3062 scena=SalaPrincipale caricamenti=false pos=(4.3, 0.0, 39.6) fotogrammi=1544 dall_arrivo=37 picco_video=4717 MB video=4418 MB texture=3385 MB buffer=550 MB oggetti=15475 fps=1
+2026-12-18T07:39:25.0274564Z PROVA_LIVE 07:22:59 PROVA t=3242 scena=SalaPrincipale caricamenti=false pos=(4.3, 0.0, 39.6) fotogrammi=1582 dall_arrivo=75 picco_video=4717 MB video=4272 MB texture=3242 MB buffer=548 MB oggetti=15427 fps=1
+2026-12-18T07:39:25.0277530Z PROVA_LIVE 07:25:23 PROVA t=3386 scena=SalaPrincipale caricamenti=false pos=(4.3, 0.0, 39.6) fotogrammi=1619 dall_arrivo=112 picco_video=4717 MB video=4272 MB texture=3242 MB buffer=548 MB oggetti=15427 fps=1
+2026-12-18T07:39:25.0280522Z PROVA_LIVE 07:27:44 PROVA t=3527 scena=SalaPrincipale caricamenti=false pos=(4.3, 0.0, 39.6) fotogrammi=1657 dall_arrivo=150 picco_video=4717 MB video=4272 MB texture=3242 MB buffer=548 MB oggetti=15426 fps=1
+2026-12-18T07:39:25.0283521Z PROVA_LIVE 07:30:00 PROVA t=3662 scena=SalaPrincipale caricamenti=false pos=(4.3, 0.0, 39.6) fotogrammi=1694 dall_arrivo=187 picco_video=4717 MB video=4272 MB texture=3242 MB buffer=548 MB oggetti=15426 fps=1
+2026-12-18T07:39:25.0284959Z PROVA_LIVE 07:32:20 PROVA t=3803 scena=SalaPrincipale caricamenti=false pos=(4.3, 0.0, 39.6) fotogrammi=1732 dall_arrivo=225 picco_video=4717 MB video=4272 MB texture=3242 MB buffer=548 MB oggetti=15427 fps=1
+2026-12-18T07:39:25.0287689Z PROVA_LIVE 07:34:35 PROVA t=3938 scena=SalaPrincipale caricamenti=false pos=(4.3, 0.0, 39.6) fotogrammi=1769 dall_arrivo=262 picco_video=4717 MB video=4272 MB texture=3242 MB buffer=548 MB oggetti=15427 fps=1
+2026-12-18T07:39:25.0290700Z PROVA_LIVE 07:37:00 PROVA: RESTATO 1339 s e 300 fotogrammi di gioco dopo l'arrivo, esco; picco video in tutto 4717 MB, dall'arrivo 4564 MB
+2026-12-18T07:39:25.0293500Z PROVA_LIVE 07:37:00 PROVA t=4083 scena=SalaPrincipale caricamenti=false pos=(4.3, 0.0, 39.6) fotogrammi=1807 dall_arrivo=300 picco_video=4717 MB video=4272 MB texture=3242 MB buffer=548 MB oggetti=15427 fps=1
+2026-12-18T07:39:25.0960748Z primo_avvio arrivato=1 di_nuovo=1 restato=1 normale=1 picco=4717 fotogrammi=300 codice=0 scaduto=0 oom=0 rss_max=15142 swap_max=13449 qualita=1 albero_nullo=0 guardia=0 segnale=nessuno
+2026-12-18T07:39:25.0974898Z --- segnali e backtrace (tutti i thread; completo in godot_primo_avvio.log):
+2026-12-18T07:39:30.2209054Z ##[group]Run actions/upload-artifact@v4
+2026-12-18T07:39:30.2209382Z with:
+2026-12-18T07:39:30.2211523Z   name: esito-primo_avvio
+2026-12-18T07:39:30.2213668Z   path: esito_*.txt
+godot_*.log
+prova_*.log
+mem_*.txt
+diag_*.txt
+
+2026-12-18T07:39:30.2215699Z   retention-days: 14
+2026-12-18T07:39:30.2218696Z   if-no-files-found: warn
+2026-12-18T07:39:30.2218952Z   compression-level: 6
+2026-12-18T07:39:30.2221159Z   overwrite: false
+2026-12-18T07:39:30.2223156Z   include-hidden-files: false
+2026-12-18T07:39:30.2225533Z env:
+2026-12-18T07:39:30.2227576Z   GODOT_VERSION: 4.7.2
+2026-12-18T07:39:30.2229151Z   GODOT_BIN_DIR: /home/runner/godot-bin
+2026-12-18T07:39:30.2229828Z   MARGINE_PICCO: 10
+2026-12-18T07:39:30.2232176Z   FOTOGRAMMI: 300
+2026-12-18T07:39:30.2232436Z ##[endgroup]
+2026-12-18T07:39:30.5768032Z (node:31945) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-18T07:39:31.3845040Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-18T07:39:31.3923466Z (node:31945) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-18T07:39:31.3941098Z With the provided path, there will be 5 files uploaded
+2026-12-18T07:39:31.3944244Z Artifact name is valid!
+2026-12-18T07:39:31.3946632Z Root directory input is valid!
+2026-12-18T07:39:31.3989695Z Beginning upload of artifact content to blob storage
+2026-12-18T07:39:31.3993603Z Uploaded bytes 29891
+2026-12-18T07:39:31.3996830Z Finished uploading artifact content to blob storage!
+2026-12-18T07:39:31.4001350Z SHA256 digest of uploaded artifact zip is 7880517f990fcca8d3f18c503f8f099b286866d8b49f2e3ad14de6285424fb0b
+2026-12-18T07:39:31.4004294Z Finalizing artifact upload
+2026-12-18T07:39:31.5201555Z Artifact esito-primo_avvio.zip successfully finalized. Artifact ID 17206520460
+2026-12-18T07:39:31.5203073Z Artifact esito-primo_avvio has been successfully uploaded! Final size is 29891 bytes. Artifact ID is 17206520460
+2026-12-18T07:39:31.5207618Z Artifact download URL: https://github.com/deeplylion-droid/Gioco-3D/actions/runs/50228560500/artifacts/17206520460
+2026-12-18T07:39:31.5663392Z Cleaning up orphan processes
+2026-12-18T07:39:31.6728480Z Terminate orphan process: pid (31694) (sleep)
+2026-12-18T07:39:31.7086838Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/download-artifact@v4, actions/upload-artifact@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
