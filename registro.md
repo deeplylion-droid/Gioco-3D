@@ -507,3 +507,7 @@ Alla ripartenza, nell'ordine:
 - lancia (mascotte, 00:49): i 4 materiali del serbatoio nel riscaldamento; «16 pipeline al pezzo lancia» ora 10 al peggio; «draw 1» di lei nel tunnel a posto; resta il «draw 1» con lei dietro l'oblò (13 ok, 1 KO), sonda in corso sui pezzi uno alla volta. Poi unione di 2071c189 e un push.
 - forme (enigmi): via dato alle 00:32, non ancora spinto.
 - torre con la correzione vecchia (run 50167097933): job «failure» alle 00:26 senza log né artifact (runner perso dopo ~2 h 10 min, probabilmente memoria): nessun dato, chiuso.
+
+### 18 dic 01:10 UTC — forme riunite su 2071c189; stato della quarta candidata
+- enigmi: lavoro/finiture-forme 71b77ff0 (unione 2f5c371a di 2071c189 senza conflitti; dopo c'è 00de762f [skip ci] col json del posizionamento), run 50198700959 (01:09 UTC); run vecchio 50171694758 annullato. In locale: check_scripts 0, controllo_attese 12/12, strati_luci, texture_compresse, morbidezza_operatori verdi; test_forme_colori 27/0, test_risalita_tardi 15/0; posizionamento con forme_accese (43 forme): 0 nuovi, 0 da correggere. Il suo container si è riavviato a metà del posizionamento (rifatto da capo).
+- Quarta candidata alle 01:10 UTC: Build 50186754900 al passo 110 dalle 00:57:57 (dentro c'è il test del posto a 4 e a 2 thread); Vulkan 50186754939: tutto verde tranne partenza (primo_avvio) ancora in corso.
