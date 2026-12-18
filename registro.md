@@ -495,3 +495,7 @@ Alla ripartenza, nell'ordine:
 - schermo: run 50178447459 (34c27eb5) rosso al passo 112 sul test del posto (ramo su b69b925a), tutto verde prima; ambienti-1 unisce 2071c189 e rilancia.
 - Base confermata: dato il via a enigmi (forme), mascotte (lancia, dopo il riscaldamento corretto) e ambienti-2 (joypad e attese fuori dall'albero) per unire 2071c189 e fare un push con la CI per ramo.
 - Stato della quarta candidata: Build 50186754900 e Vulkan 50186754939 in corso; collaudo superato; prova mirata verde. Mancano Build e Vulkan.
+
+### 18 dic 00:35 UTC — build 3: i rami si riuniscono su 2071c189
+- ambienti-1: lavoro/finiture-schermo b05d6771 = schermo (+ joypad 53e23c10) + 2071c189 (unico conflitto l'uid di test_tunnel_posto_pipeline, tenuto quello della candidata). In locale check_scripts 0, test_disegni_comandi 62/0, test_menu 85/0. Build del gioco run 50193562759.
+- ambienti-2: finiture-joypad = 2071c189 + 3959b5f1 (deef5822 in locale; tenuti il suo test, il suo LEGGIMI, il mio timeout-minutes: 240), prove in corso, poi push; poi attese-fuori-albero. Sui fotogrammi neri della morte a metà costruzione (stima, non misura): la fila intera costa al più ~150-200 ms, quindi i 1012 ms sono soprattutto la ricarica della sala; da misurare nella revisione con TORRE_TEMPI e un tempo in _exit_tree.
