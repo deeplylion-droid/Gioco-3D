@@ -50,7 +50,10 @@ func _run() -> void:
 	get_tree().change_scene_to_file("res://scenes/ui/menu_principale.tscn")
 	for i in 60:
 		await get_tree().physics_frame
-	print("CG: F9 inizio: %s" % MenuProva.parti(get_tree(), "inizio"))
+	# ("inizio" non ha un'istantanea: è la Nuova partita del titolo)
+	var titolo := get_tree().current_scene
+	print("CG: titolo %s, Nuova partita" % (titolo.name if titolo else "-"))
+	titolo.call(&"_avvia_nuova_partita")
 	await _cartello("comandi all'inizio", 600.0)
 	# lo zaino: il giocatore davanti, e lo prende
 	var s := get_tree().current_scene

@@ -134,3 +134,136 @@ CB: 1280x720_zaino_joypad_cartello_sopra_messaggio: messaggio (528,574 449x31) c
 CB:   aria a destra del cartello 290 px, centro y messaggio 590, cartello y 522-696
 CB: finito, difetti 0
 SCRIPT ERROR: 0
+
+== Risalita con Vulkan (icone_scatti risalita, 1280x720): SCRIPT ERROR 0
+IC: imbarco: Sali 1
+IC: salire_ciambella (/root/SoloRisalita/Risalita/Fiume/FiumeLento/Ciambella/Sali): disegno salire (atteso salire)
+IC: infermeria: cassetti 10, cassaforte 1, negatoscopio 1
+IC: aprire_cassetto (/root/SoloRisalita/Risalita/Infermeria/Cassetto11): disegno aprire (atteso aprire)
+IC: rotella_1 (/root/SoloRisalita/Risalita/Infermeria/Cassaforte/Sportello/Rotella1): disegno  (atteso girare_testa)  <-- DIVERSO
+IC: rotella_2 (/root/SoloRisalita/Risalita/Infermeria/Cassaforte/Sportello/Rotella2): disegno  (atteso girare_corpo)  <-- DIVERSO
+IC: rotella_3 (/root/SoloRisalita/Risalita/Infermeria/Cassaforte/Sportello/Rotella3): disegno  (atteso girare_coda)  <-- DIVERSO
+IC: appoggiare_radiografia (/root/SoloRisalita/Risalita/Infermeria/Negatoscopio): disegno appoggiare (atteso appoggiare)
+IC: riassunto
+IC:   salire_ciambella_tastiera: disegno salire, tasto «E», joypad false, 1280x720
+IC:   salire_ciambella_joypad: disegno salire, tasto «X», joypad true, 1280x720
+IC:   aprire_cassetto_tastiera: disegno aprire, tasto «E», joypad false, 1280x720
+IC:   aprire_cassetto_joypad: disegno aprire, tasto «X», joypad true, 1280x720
+IC:   rotella_1_tastiera: disegno , tasto «», joypad false, 1280x720
+IC:   rotella_1_joypad: disegno , tasto «», joypad true, 1280x720
+IC:   rotella_2_tastiera: disegno , tasto «», joypad false, 1280x720
+IC:   rotella_2_joypad: disegno , tasto «», joypad true, 1280x720
+IC:   rotella_3_tastiera: disegno , tasto «», joypad false, 1280x720
+IC:   rotella_3_joypad: disegno , tasto «», joypad true, 1280x720
+IC:   appoggiare_radiografia_tastiera: disegno appoggiare, tasto «E», joypad false, 1280x720
+IC:   appoggiare_radiografia_joypad: disegno appoggiare, tasto «X», joypad true, 1280x720
+IC: finito
+
+== rotelle, senza schermo (rotelle_diag.gd)
+RD: cassaforte /root/@Node3D@33/Risalita/Infermeria/Cassaforte
+RD: rotella 1: genitore Sportello, nonno Cassaforte, abilitata true, disegno diretto «»
+RD:   fronte +1 0.8 m: colpito /root/@Node3D@33/Risalita/Infermeria/Cassaforte/Sportello/Rotella1, bersaglio /root/@Node3D@33/Risalita/Infermeria/Cassaforte/Sportello/Rotella1, disegno HUD «»
+RD:   fronte +1 1.1 m: colpito /root/@Node3D@33/Risalita/Infermeria/Cassaforte/Sportello/Rotella1, bersaglio /root/@Node3D@33/Risalita/Infermeria/Cassaforte/Sportello/Rotella1, disegno HUD «»
+RD:   fronte +1 1.4 m: colpito /root/@Node3D@33/Risalita/Infermeria/Cassaforte/Sportello/Rotella1, bersaglio /root/@Node3D@33/Risalita/Infermeria/Cassaforte/Sportello/Rotella1, disegno HUD «»
+RD:   fronte -1 0.8 m: niente pavimento
+RD:   fronte -1 1.1 m: niente pavimento
+RD:   fronte -1 1.4 m: niente pavimento
+RD: rotella 2: genitore Sportello, nonno Cassaforte, abilitata true, disegno diretto «»
+RD:   fronte +1 0.8 m: colpito /root/@Node3D@33/Risalita/Infermeria/Cassaforte/Sportello/Rotella2, bersaglio /root/@Node3D@33/Risalita/Infermeria/Cassaforte/Sportello/Rotella2, disegno HUD «»
+RD:   fronte +1 1.1 m: colpito /root/@Node3D@33/Risalita/Infermeria/Cassaforte/Sportello/Rotella2, bersaglio /root/@Node3D@33/Risalita/Infermeria/Cassaforte/Sportello/Rotella2, disegno HUD «»
+RD:   fronte +1 1.4 m: colpito /root/@Node3D@33/Risalita/Infermeria/Cassaforte/Sportello/Rotella2, bersaglio /root/@Node3D@33/Risalita/Infermeria/Cassaforte/Sportello/Rotella2, disegno HUD «»
+RD:   fronte -1 0.8 m: niente pavimento
+RD:   fronte -1 1.1 m: niente pavimento
+RD:   fronte -1 1.4 m: niente pavimento
+RD: rotella 3: genitore Sportello, nonno Cassaforte, abilitata true, disegno diretto «»
+RD:   fronte +1 0.8 m: colpito /root/@Node3D@33/Risalita/Infermeria/Cassaforte/Sportello/Rotella3, bersaglio /root/@Node3D@33/Risalita/Infermeria/Cassaforte/Sportello/Rotella3, disegno HUD «»
+RD:   fronte +1 1.1 m: colpito /root/@Node3D@33/Risalita/Infermeria/Cassaforte/Sportello/Rotella3, bersaglio /root/@Node3D@33/Risalita/Infermeria/Cassaforte/Sportello/Rotella3, disegno HUD «»
+RD:   fronte +1 1.4 m: colpito /root/@Node3D@33/Risalita/Infermeria/Cassaforte/Sportello/Rotella3, bersaglio /root/@Node3D@33/Risalita/Infermeria/Cassaforte/Sportello/Rotella3, disegno HUD «»
+RD:   fronte -1 0.8 m: niente pavimento
+RD:   fronte -1 1.1 m: niente pavimento
+RD:   fronte -1 1.4 m: niente pavimento
+RD: finito
+
+== test_risalita_stanza_tolta
+RISULTATO: 11 controlli ok, 0 falliti
+
+== test_cartelli_messaggio
+RISULTATO: 328 controlli ok, 0 falliti
+
+== ripartenza vicino alle pozze nel gioco vero (risalita_ripartenze.gd pozze, senza schermo)
+RR: F9 pozze: true
+RR: pozze: al checkpoint Risalita/StanzaPozze/Checkpoint/CheckpointIngresso, giocatore (-38.8, -5.4, 40.9)
+RR: pozze dopo la morte: Risalita nuova a 5.12 s, giocatore nuovo a 5.12 s, stanze presenti a 5.12 s, schermo libero a 5.12 s; a schermo libero senza stanze 0 fotogrammi, col fondo nero del vano 0; lei in posa 5 fotogrammi (5 a schermo libero), vista dalla camera del gioco 0 []; lei libera per gli altri posti 0.00 s dopo; checkpoint Risalita/StanzaPozze/Checkpoint/CheckpointIngresso
+RR: pozze dopo Continua: Risalita nuova a 11.22 s, giocatore nuovo a 11.22 s, stanze presenti a 11.22 s, schermo libero a 12.90 s; a schermo libero senza stanze 0 fotogrammi, col fondo nero del vano 0; lei in posa 5 fotogrammi (0 a schermo libero), vista dalla camera del gioco 0 []; lei libera per gli altri posti 0.00 s dopo; checkpoint Risalita/StanzaPozze/Checkpoint/CheckpointIngresso
+RR: pozze dopo la ripartenza: tolto il turchese, la luce gira a 3.28 s (LeiPozze gira), lei in posa false
+RR: difetti 0
+RR: finito
+SCRIPT ERROR: 0
+
+== morte alle pozze (attese_morti.gd pozze)
+AM: ===== F9 pozze: true
+AM: pozze: vivo, risalita pronta, torre no, tunnel no
+AM: pozze: muore adesso: risalita pronta, torre no, tunnel no
+AM: pozze: ripartito, risalita pronta, torre no, tunnel no
+AM: pozze: dopo, risalita pronta, torre no, tunnel no; oblò 3 ["ObloPersonale:(-37.2, -8.5, 49.6)", "ObloServizio:(-21.5, -3.1, 36.3)", "ObloFiume:(-2.7, -8.5, 58.0)"]; lei del tunnel -
+AM: finito
+SCRIPT ERROR: 0
+
+== serbatoio sulla lancia (serbatoio_controllo.gd, fiume all'imbarco, blackout)
+SB: lancia LanciaC1: mesh della lancia 2, del guanto 1 ["Modelli/guanto_destro/GuantoDestro"]; tubicino r 0.0285 lungo 0.180
+SB: staffa: capo esterno a 1.2 mm dalla faccia più vicina della lancia; capo interno a 26.5 mm dall'asse del tubicino (raggio 28.5 mm: dentro)
+SB: staffa: lo spigolo del capo esterno più lontano dalla lancia è a 2.7 mm
+SB: guanto: vertici dentro il tubicino o i tappi 0 su 57780
+SB: pieno: luce dell'acqua da 0.35 a 0.35, della fascia da 0.40 a 0.40 (2 s)
+SB: tre_quarti: luce dell'acqua da 0.35 a 0.35, della fascia da 0.40 a 0.40 (2 s)
+SB: meta: luce dell'acqua da 0.35 a 0.35, della fascia da 0.40 a 0.40 (2 s)
+SB: quarto: luce dell'acqua da 0.35 a 0.35, della fascia da 0.40 a 0.40 (2 s)
+SB: sotto_quarto: luce dell'acqua da 0.35 a 0.70, della fascia da 0.40 a 0.40 (2 s)
+SB: vuoto: luce dell'acqua da 0.35 a 0.35, della fascia da 0.30 a 1.70 (2 s)
+SB: finito
+SCRIPT ERROR: 0
+
+== serbatoio aspirando un colore (serbatoio_colore.gd, acquari della sala)
+SB2: acquari comparsi true, attivi true
+SB2: AcquarioGiallo: sorgente puntata AcquarioGiallo:<Node3D#525814736526>, aspirabile true
+SB2: scatto aspira_AcquarioGiallo_inizio: aspira true, litri 7.67 su 20.00, colore { "giallo": 1.0 }
+SB2: scatto aspira_AcquarioGiallo_dopo_2s: aspira false, litri 20.00 su 20.00, colore { "giallo": 1.0 }
+SB2: scatto dopo_aspirato_AcquarioGiallo: aspira false, litri 20.00 su 20.00, colore { "giallo": 1.0 }
+SB2: AcquarioBlu: sorgente puntata AcquarioBlu:<Node3D#527022696150>, aspirabile true
+SB2: scatto aspira_AcquarioBlu_inizio: aspira true, litri 13.67 su 20.00, colore { "giallo": 0.4390243902439, "blu": 0.5609756097561 }
+SB2: scatto aspira_AcquarioBlu_dopo_2s: aspira false, litri 20.00 su 20.00, colore { "giallo": 0.3, "blu": 0.7 }
+SB2: scatto dopo_aspirato_AcquarioBlu: aspira false, litri 20.00 su 20.00, colore { "giallo": 0.3, "blu": 0.7 }
+SB2: finito
+
+== joypad (joypad_collaudo.gd). Nota: il DIFETTO della morte è della sonda: la seconda morte allo stesso checkpoint è breve per scelta (1,1 s, death_sequence.gd); la prima, intera (5 s), con A tenuto si salta a 1,6 s
+JP: F9 risalita: true
+JP: arrivato, giocatore (-1.4, -9.1, 48.9), zaino true, joypad false
+JP: tratti verso yaw 338 gradi, spazio libero 11.7 m
+JP: levetta sinistra avanti: 2.59 m in 1.0 s (2.59 m/s)
+JP: dispositivo dopo la levetta: joypad true
+JP: dopo L3: corre true
+JP: dopo L3, levetta ancora avanti (corre): 5.14 m in 1.0 s (5.14 m/s)
+JP: levetta al centro: corre ancora false
+JP: di nuovo avanti senza L3: 2.59 m in 1.0 s (2.59 m/s)
+JP: levetta destra tutta a destra, sensibilità 1.0: 150 gradi al secondo
+JP: levetta destra tutta a destra, sensibilità 2.0: 300 gradi al secondo
+JP: levetta destra su: beccheggio da 0.0 a 24.5 gradi
+JP: B: occhi da -7.45 a -8.13 m (accovacciato), dopo il rilascio -7.45
+JP: A: salto di 1.04 m
+JP: RT: spruzza true, serbatoio da 20.00 a 18.31
+JP: LT: aspira false (aspira davvero solo puntando l'acqua: qui è l'azione premuta: true)
+JP: Start: in pausa true
+JP: B nel menu di pausa: in pausa true
+JP: Start di nuovo: in pausa false
+JP: morte tenendo A dopo 0,5 s: ripartito true in 1.6 s; vibrazioni registrate [[1.0, 1.0, 0.55, "presa"]]
+JP: morte senza A: ripartito true in 1.2 s; vibrazioni con l'opzione spenta []
+JP: DIFETTO tenendo A la scena di morte non si salta (1.6 contro 1.2 s)
+JP: difetti 1
+JP:   tenendo A la scena di morte non si salta (1.6 contro 1.2 s)
+JP: finito
+
+== cartelli nel gioco vero (cartelli_gioco.gd, Nuova partita dal titolo)
+CG: titolo MenuPrincipale, Nuova partita
+CG: comandi all'inizio: compare a 83.5 s dal via, resta 12.0 s, voci ["cammina", "corri", "abbassati", "salta", "usa", "pausa"], joypad false; insieme: []
+CG: zaino: compare a 0.0 s dal via, resta 10.0 s, voci ["aspira", "spruzza"], joypad false; insieme: []
+CG: finito
