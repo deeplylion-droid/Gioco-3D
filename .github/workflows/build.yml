@@ -518,9 +518,9 @@ jobs:
           tools/ci/senza_bug.sh xvfb-run -a -s "-screen 0 320x180x24" godot --path godot --rendering-driver vulkan --resolution 320x180 --script res://tests/run.gd -- res://tests/test_effetti_primo_uso.gd
           tools/ci/senza_bug.sh xvfb-run -a -s "-screen 0 320x180x24" godot --path godot --rendering-driver vulkan --resolution 320x180 --script res://tests/run.gd -- res://tests/test_oblo_leggeri.gd
           tools/ci/senza_bug.sh xvfb-run -a -s "-screen 0 320x180x24" godot --path godot --rendering-driver vulkan --resolution 320x180 --script res://tests/run.gd -- res://tests/test_tunnel_posto_pipeline.gd
-          # (lo stesso col pool a 2 thread, il caso che con sei compiti del tunnel insieme si bloccava: il runner ne ha 4)
+          # (lo stesso col pool a 2 thread e 2 giri, il caso che con sei compiti del tunnel insieme si bloccava: il runner ne ha 4)
           printf '[threading]\n\nworker_pool/max_threads=2\n' > godot/override.cfg
-          tools/ci/senza_bug.sh xvfb-run -a -s "-screen 0 320x180x24" godot --path godot --rendering-driver vulkan --resolution 320x180 --script res://tests/run.gd -- res://tests/test_tunnel_posto_pipeline.gd
+          GIRI=2 tools/ci/senza_bug.sh xvfb-run -a -s "-screen 0 320x180x24" godot --path godot --rendering-driver vulkan --resolution 320x180 --script res://tests/run.gd -- res://tests/test_tunnel_posto_pipeline.gd
           rm godot/override.cfg
 
       - name: Test dell'attesa delle zone (thread rallentato apposta; la porta aspetta, niente fotogrammi sopra 100 ms)
