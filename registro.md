@@ -614,3 +614,20 @@ Alla ripartenza, nell'ordine:
 - DECISIONI MIE sui casi D: (a) nicchie della camera delle onde: condotto di quattro lamiere scure dalla bocca grigliata al pannello di fondo; (b) anelli alla base delle colonne dei salti: foro quanto la colonna e anello sulla pedana; (c) sostegni degli scivoli: allungati TUTTI fino a toccare, anche la famiglia a 3-4 mm tolta dagli ammessi (un sostegno che non tocca è un difetto anche a 3 mm); (d) frecce a terra ammesse come decalcomanie, bocchette e canalina attaccate.
 - Controllo delle isole nella CI: sì, in Python puro (numpy, scipy) sui .gltf, con gli ammessi «appoggiato nel gioco» generati dal passo A; nella build della revisione.
 - Falsi confermati: ins_grata, scalette grandi e cartelloni della torre (appoggiati nel gioco). Monumento: solo nella scena dello spot (da guardare lì).
+
+### 18 dic 06:27 UTC — 0.6.0: Vulkan rosso per un runner perso (primo_avvio), rilanciato; Build al passo 113 senza rossi; scatti «prima» dei pezzi staccati
+- Prova su Vulkan 50228560500: completed/failure alle 06:19. Letto da me: tutti i job verdi tranne «partenza (primo_avvio)» (job 154920217643), fermo al passo 5 dalle 05:18 alle 06:08 con l'annotazione «The hosted runner lost communication with the server»; log del job assente (BlobNotFound). Verdetto: fiume, inseguimento, torre, tunnel arrivato=1 di_nuovo=1 restato=1 normale=1 (rss max 14,9-15,1 GB, swap max 16-21 GB, picco video sotto il limite 4755 MB); tre debug liberati=0 bug=0; strati ok; «ROSSO primo_avvio: nessun esito». Non è un difetto del gioco provato: è la memoria del runner (stessa classe dei debug del 17 dicembre). Rilanciati i job falliti UNA volta alle 06:25 (fine attesa ~07:20). Se il runner si perde ancora: il recinto di ambienti-1 entra nel workflow della candidata.
+- Build del gioco 50228560577: 113 passi success, 0 rossi, al passo 113 alle 06:26 (posizionamento, varchi, cielo, strada col controller: verdi).
+- Collaudo: il messaggio delle 04:58 gli era arrivato solo alle 06:22; ora è sulla 9682c6c7 (import in corso), un foglio per ognuno dei sette punti.
+- Scatti «PRIMA» dei pezzi staccati (lavoro/collaudo-0500 0be248f6, docs/collaudo/isole/prima_3a88ef0b/, 8 fogli con le camere salvate). Guardati tutti da me:
+  - a) travi del soffitto della sala: dal pavimento NON si vede (le punte dei tubi finiscono prima del muro solo con lo zoom).
+  - b) nicchie della camera delle onde: i pannelli stanno fuori dalla stanza (le camere finiscono nel cielo); i «cubetti» sono le lampade rosse. Dall'interno NON si vede.
+  - c) sedia: i traversi staccati si vedono solo da sotto e da vicino, dagli occhi NO.
+  - d) neon, insegna del pesce, altoparlante: da 11-13 m NO, di sbieco da vicino SÌ (tubi e anello staccati dal muro senza sostegni; l'altoparlante ha la staffa).
+  - e) cocci della cupola: dal bordo NO, dall'acqua della vasca d'arrivo SÌ (triangoli neri alla linea dell'acqua).
+  - f) quadro elettrico dell'inseguimento: APPENA, da 1,5 m (uno sportello sembra socchiuso e staccato).
+  - g) raccordo: nelle scale al buio NON si vede (a luci accese il foglio è nero: nelle parti l'interruttore non cambia la scena).
+  - h) barra degli spogliatoi: POCO (corrimano senza sostegni, riga d'ombra dietro).
+- Da controllare negli scatti «dopo» (stesse camere): sportello del quadro attaccato al cardine; cocci della cupola posati sul fondo o sul bordo; staffe ai neon e all'insegna; sostegni alla barra degli spogliatoi.
+- ambienti-1 (runner): run 50223226898 su d0e040f7: 5 partenze verdi dentro il recinto, debug con uscita 127 (PATH di sudo); correzione 1c8f896a, ho detto sì a push e nuova corsa.
+- ambienti-2: stime: ~3 h per i casi D, ~4 h in più per il controllo delle isole nella CI.
