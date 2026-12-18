@@ -1,0 +1,56 @@
+# Pezzi staccati dentro i modelli generati
+
+Il controllo è `tools/blender/controllo_isole.py`. L'ha chiesto il coordinatore il 18 dicembre, nella revisione dei difetti. Il lucchetto sospeso della grata era sfuggito al controllo di posizionamento, perché i dettagli erano fusi in una mesh sola.
+
+Il controllo separa le isole di ogni mesh, cioè le parti connesse, dopo aver unito i vertici doppi dell'esportazione. Poi segnala ogni gruppo di isole che non tocca, entro 2 mm, né il corpo del modello né il pavimento né l'acqua.
+
+## Come si lancia
+
+```
+flock /home/user/tools/render.lock /home/user/tools/blender-venv/bin/python tools/blender/controllo_isole.py \
+    --json /tmp/isole.json > /tmp/isole.log
+```
+
+- Il giro completo dura circa 4 minuti.
+- Con dei file dopo il comando controlla solo quelli.
+- Con `--elenco` stampa i modelli controllati.
+- Con `--ambiente` tratta i file dati come un ambiente intero: serve per provare una copia vecchia.
+
+Prova che il controllo vede il difetto: il raccordo di `d02b8987`, cioè prima di `5d1b5bdc`, dà i due lucchetti staccati di 48 e 50 mm, a (44.77, 10.05, 5.85) e (43.42, 8.25, -8.02). Quello di adesso non li dà.
+
+## Cosa copre
+
+- **55 modelli usciti da Blender coi nostri script:**
+  - sala, torre, inseguimento;
+  - ambienti tecnici: camera delle onde, raccordo, arredo della risalita, sala pompe, stanza delle pozze, corridoio del fiume;
+  - ambienti interni: corridoio, spogliatoi, stanzino;
+  - kit dei dettagli: tubi, cavi, lampade, cartelli, elettrico, catene e corde, detriti, organico;
+  - angoli della sala, cilindri degli acquari, insegne e targhe di Jilly, Polaroid, guanto e mani, monumento dello spot.
+- **Lasciati fuori:**
+  - i GLB di Meshy: tutti gli oggetti col solo materiale `Material_0`, quindi infermeria, fiume lento, tessera, giocattoli, valvola, telai delle vasche;
+  - personaggi e mostri;
+  - proposte e scartati;
+  - forme di collisione.
+- **Ambienti interi:** tutte le isole di tutti gli oggetti si guardano insieme, così un dettaglio fuso in un oggetto può poggiare sul muro di un altro. I gruppi di file messi insieme sono questi:
+  - sala;
+  - torre;
+  - inseguimento;
+  - tecnici, con gli spostamenti di `scenes/tecnici/tecnici.tscn`.
+- **Kit e arredi:** ogni oggetto, cioè ogni nodo radice, si guarda per conto suo.
+
+## Come leggere l'elenco
+
+L'elenco del 18 dicembre, su `2071c189`, è in `elenco_2071c189.txt`. Ha due parti:
+- distacco sopra i 5 mm, o niente entro 50 cm;
+- distacco fra 2 e 5 mm.
+
+Le righe vanno dal più visibile: i pezzi più grandi e più staccati per primi. I pezzi uguali dello stesso oggetto, come le piastrelle di un bordo, stanno in una riga sola col numero davanti (`x2`). Il punto è in coordinate del modello, come in Godot. Per gli ambienti tecnici è già nella posizione della scena.
+
+## Casi che possono essere voluti o falsi
+
+Li decide il coordinatore caso per caso.
+
+- **Il sostegno è fuori dal modello.** Per esempio un pezzo costruito in GDScript nella scena, o il pavimento di un altro file per le collezioni di oggetti. Lì il distacco è «>500 mm» o verso un vicino lontano. Sono da guardare nel gioco, non per forza difetti.
+- **Decalcomanie sollevate apposta.** Pozzanghere a 3 mm dal pavimento, colature a 12 mm dal muro. Servono contro lo z-fighting.
+- **Piastrelle coi giunti.** I bordi della piscina e dell'arrivo sono a 5 mm l'una dall'altra.
+- **Le briciole di 1 o 2 triangoli si contano soltanto.**
