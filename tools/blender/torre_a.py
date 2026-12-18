@@ -664,11 +664,13 @@ T_U, R_U = 0.08, 0.06                      # spessore e bordo arrotondato dei ca
 def flange_u(c, pts, W, D, T, H, mat, ogni=2.0, e=0.035, b=0.05):
     """Le flange dei giunti di un canale aperto a U: una fascia attorno all'esterno ogni `ogni` metri e una a
     ogni testata (così il bordo si vede spesso, come i tubi chiusi)."""
-    n_c = 14
+    # (28 lati e il bordo interno 12 mm dentro il canale: con 14 lati e 4 mm, dopo l'intaglio (4 mm) qualche pezzo di
+    # fascia restava a 7 mm dal canale; controllo delle isole del 18 dicembre)
+    n_c = 28
 
     def prof(a, bb):
         return [(-a, H)] + [(-a * math.cos(math.pi * j / n_c), -bb * math.sin(math.pi * j / n_c)) for j in range(n_c + 1)] + [(a, H)]
-    dentro = prof(W + T - 0.004, D + T - 0.004)
+    dentro = prof(W + T - 0.012, D + T - 0.012)
     fuori = prof(W + T + e, D + T + e)
     lung = [0.0]
     for i in range(1, len(pts)):
@@ -2084,7 +2086,9 @@ def versione_A(mats):
             def _alto(d_, t_):
                 w = base + v0 * d_ + t0v * t_
                 h = albero_.ray_cast(Vector((w.x, w.y, base.z - 0.5)), Vector((0, 0, 1)), 1.05)
-                return h[0].z - 0.008 if h[0] is not None else None
+                # (2,5 mm sotto il fondo del canale: a 8 mm, coi punti abbassati al più basso dei vicini, la culla restava a 7 mm;
+                # controllo delle isole del 18 dicembre)
+                return h[0].z - 0.0025 if h[0] is not None else None
 
             # a fette di 5 cm lungo il canale, ognuna larga quanto la pedana lascia (fino a 0,7 m dall'asse, dove i fianchi
             # stanno a circa 20 cm dalla grata)

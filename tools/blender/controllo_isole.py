@@ -390,14 +390,18 @@ def leggi_ammesse():
         if not r or r.startswith("#"):
             continue
         p = [x.strip() for x in r.split("|")]
-        out.append((p[0], p[1], float(p[2]), p[3], k))
+        # (con 5 campi il quarto dice con quali vicini: inizi dei nomi separati da virgole)
+        vicini = tuple(x.strip() for x in p[3].split(",")) if len(p) >= 5 else ()
+        out.append((p[0], p[1], float(p[2]), p[-1], k, vicini))
     return out
 
 
 def ammesso(c, ammesse):
     """Il motivo, se il caso è ammesso; se no stringa vuota."""
-    for m, o, mm, perche, _k in ammesse:
-        if c["modello"].startswith(m) and c["pezzo"][0].startswith(o) and c["distacco_mm"] is not None and c["distacco_mm"] <= mm:
+    for m, o, mm, perche, _k, vicini in ammesse:
+        v = c["vicino"].split("|")[-1]
+        if c["modello"].startswith(m) and c["pezzo"][0].startswith(o) and c["distacco_mm"] is not None and c["distacco_mm"] <= mm \
+                and (not vicini or v.startswith(vicini)):
             return perche
     return ""
 
@@ -455,7 +459,7 @@ def main():
             print("        punto (x, y, z come in Godot): %s%s" % (c["punto"], " e altri %d" % (len(cs) - 1) if len(cs) > 1 else ""))
     print("\n=== ammessi: %d casi (tools/ci/isole_ammesse.txt)" % (len(tutti) - len(aperti)))
     for a in ammesse:
-        n = sum(1 for c in tutti if c["ammesso"] == a[3] and c["modello"].startswith(a[0]) and c["pezzo"][0].startswith(a[1]))
+        n = sum(1 for c in tutti if c["ammesso"] == a[3] and c["modello"].startswith(a[0]) and c["pezzo"][0].startswith(a[1]))  # noqa
         print("  %4d  %s | %s | fino a %.1f mm | %s" % (n, a[0], a[1], a[2], a[3]))
     print("\nRISULTATO isole: %d casi aperti, %d ammessi, %d briciole" % (len(aperti), len(tutti) - len(aperti), len(briciole)))
     if args.json:

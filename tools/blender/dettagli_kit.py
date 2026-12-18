@@ -202,6 +202,26 @@ for v in range(6):
     ob = prisma(f'det_piastrella_rotta_{v + 1}', scheggia(lato), 0.009, mat, uv_off=(random.randint(0, 11) * 0.125 + 0.06, random.randint(0, 11) * 0.125 + 0.06))
     ob.rotation_euler = (random.uniform(-0.05, 0.05), random.uniform(-0.05, 0.05), random.uniform(0, 6.28))
     registra('detriti', fondi(ob.name, [ob]), 'pavimento', 'pezzo di piastrella staccata')
+def lascia_cadere(p, sotto):
+    """Abbassa il pezzo p finché poggia sul pavimento (z 0) o su uno dei pezzi già posati (sotto): come si posa davvero
+    un mucchio (controllo delle isole del 18 dicembre: piastrelle e vetri sospesi fino a 26 cm, decisione del
+    coordinatore). Entra di mezzo millimetro in quello su cui poggia."""
+    from mathutils.bvhtree import BVHTree
+    bpy.context.view_layer.update()
+    mw = p.matrix_world
+    vs = [mw @ v.co for v in p.data.vertices]
+    alberi = []
+    for q in sotto:
+        alberi.append(BVHTree.FromPolygons([q.matrix_world @ v.co for v in q.data.vertices], [f.vertices[:] for f in q.data.polygons]))
+    caduta = min(v.z for v in vs)          # fino al pavimento
+    for v in vs:
+        for t in alberi:
+            hit = t.ray_cast(v, Vector((0, 0, -1)), caduta + 0.001)
+            if hit[0] is not None:
+                caduta = min(caduta, hit[3])
+    p.location.z -= caduta + 0.0005          # (anche in su: inclinato, un angolo poteva entrare nel pavimento)
+
+
 for v in range(3):
     parti = []
     for k in range(random.randint(9, 15)):
@@ -210,6 +230,7 @@ for v in range(3):
         r = random.uniform(0, 0.35) * (1 if k else 0); a = random.uniform(0, 6.28)
         p.location = (r * math.cos(a), r * math.sin(a), random.uniform(0, 0.012))
         p.rotation_euler = (random.uniform(-0.25, 0.25), random.uniform(-0.25, 0.25), random.uniform(0, 6.28))
+        lascia_cadere(p, parti)
         parti.append(p)
     registra('detriti', fondi(f'det_mucchio_piastrelle_{v + 1}', parti), 'pavimento', 'mucchio di piastrelle cadute, ~0,8 m: sotto le pareti scrostate')
 # vetri rotti
@@ -220,6 +241,7 @@ for v in range(3):
         r = random.uniform(0, 0.4); a = random.uniform(0, 6.28)
         p.location = (r * math.cos(a), r * math.sin(a), 0.0)
         p.rotation_euler = (random.uniform(-0.08, 0.08), random.uniform(-0.08, 0.08), random.uniform(0, 6.28))
+        lascia_cadere(p, parti)
         parti.append(p)
     registra('detriti', fondi(f'det_vetri_rotti_{v + 1}', parti), 'pavimento', 'schegge di vetro (oblo, plafoniere): sotto le lampade rotte')
 

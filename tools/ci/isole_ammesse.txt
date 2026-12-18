@@ -8,3 +8,11 @@ assets/ambiente/sala/sala_piscina.glb | piscina_bordi | 5.5 | giunti fra le pias
 assets/ambiente/sala/sala_torre_scivoli.glb | arrivo_bordi | 5.5 | giunti fra le piastrelle del bordo della vasca d'arrivo (5 mm)
 assets/ambiente/inseguimento/stendardi/stendardi.glb | stendardo_ | 3.0 | stendardi stretti nelle mollette (2,8 mm: il telo passa fra i due becchi)
 assets/ambienti_tecnici/arredo_risalita/arredo_risalita.gltf | G_freccia_ | 4.5 | frecce dipinte a terra sollevate apposta di 4 mm (decalcomanie, niente z-fighting)
+# Gioco dell'intaglio della torre (decisione del coordinatore del 18 dicembre, strada 2): solo le coppie scivolo o tubo
+# con il pezzo intagliato da intaglia() (sostegni, pedane, grigliati, travi) fino a 4,5 mm, e collare col suo tubo fino a
+# 5,5 mm. Un sostegno a 6 mm o più non è ammesso.
+assets/ambiente/torre/torre_struttura.glb | torre_A_sostegni_collari | 5.5 | torre_scivolo_, discesa_ | gioco dell'intaglio: collari a 5 mm dal loro tubo (a 0,5 mm il posizionamento vede 3 compenetrazioni)
+assets/ambiente/torre/torre_struttura.glb | torre_A_sostegni | 4.5 | discesa_, torre_scivolo_, torre_A_canali | gioco dell'intaglio: 4 mm, sotto la prova f) del posizionamento vede compenetrazioni (provato a -1 e 0,5 mm: 41 e 11 casi)
+assets/ambiente/torre/torre_scivoli.glb | discesa_ | 4.5 | torre_A_sostegni, torre_A_grigliati, torre_A_travi, torre_A | gioco dell'intaglio: 4 mm, sotto la prova f) del posizionamento vede compenetrazioni (provato a -1 e 0,5 mm: 41 e 11 casi)
+assets/ambiente/torre/torre_scivoli.glb | torre_scivolo_ | 4.5 | torre_A_sostegni, torre_A_grigliati, torre_A_travi, torre_A | gioco dell'intaglio: 4 mm (come sopra)
+assets/ambiente/torre/torre_scivoli.glb | torre_A_canali | 4.5 | torre_A_sostegni, torre_A_grigliati, torre_A_travi, torre_A | gioco dell'intaglio: 4 mm (come sopra)

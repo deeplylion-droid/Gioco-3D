@@ -80,3 +80,9 @@ Ogni comando Godot o Blender passa da `flock /home/user/tools/render.lock`. La s
 - NON SO: modello non usato nel gioco, pezzo che nel gioco non c'è, oppure istanze con esiti diversi.
 
 L'elenco è diviso per proprietario e riporta la distanza dal checkpoint più vicino.
+
+## Il gioco dell'intaglio della torre: 4 mm, ammessi (decisione del 18 dicembre)
+
+Pedane, sostegni, grigliati e travi della torre sono intagliati attorno agli scivoli con un booleano: lo scivolo gonfiato di `GIOCO_INTAGLIO` = 4 mm (`tools/blender/torre_a.py`). I collari dei tubi hanno 5 mm di gioco. Restano 3-4 mm fra scivolo e sostegno, ammessi in `tools/ci/isole_ammesse.txt` solo per quelle coppie: 4,5 mm per l'intaglio, 5,5 mm per i collari. Un sostegno a 6 mm o più non è ammesso e si corregge.
+
+Non si stringe, provato il 18 dicembre: con l'intaglio a -1 mm il posizionamento vede 41 compenetrazioni nuove degli scivoli, a 0,5 mm ne vede 11, coi collari a 0,5 mm ne vede 3. La prova f), «scivoli che entrano in pedane, travi o sostegni», misura il tratto di spigolo nel pieno, e sotto i 4 mm uno spigolo che striscia conta per centimetri.

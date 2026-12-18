@@ -434,8 +434,12 @@ def leggi_righe(p, campi):
 
 
 def ammesso(c, ammesse, appoggiate):
-    for m, o, mm, perche in ((a[0], a[1], float(a[2]), a[3]) for a in ammesse):
-        if c["modello"].startswith(m) and c["pezzo"][0].startswith(o) and c["distacco_mm"] is not None and c["distacco_mm"] <= mm:
+    for a in ammesse:
+        m, o, mm, perche = a[0], a[1], float(a[2]), a[-1]
+        vicini = tuple(x.strip() for x in a[3].split(",")) if len(a) >= 5 else ()
+        v = c["vicino"].split("|")[-1]
+        if c["modello"].startswith(m) and c["pezzo"][0].startswith(o) and c["distacco_mm"] is not None and c["distacco_mm"] <= mm \
+                and (not vicini or v.startswith(vicini)):
             return perche
     for m, o, punto, perche in ((a[0], a[1], a[2], a[3]) for a in appoggiate):
         p = [float(x) for x in punto.split()]
