@@ -81,6 +81,7 @@ func mostra_cartello(voci: Array, seconds := 10.0) -> void:
 	_cartello.modulate.a = 1.0
 	_cartello.visible = true
 	_cartello_left = seconds
+	_posa_messaggio()
 
 
 ## Il cartello che si vede adesso (per i test e gli scatti), o null.
@@ -108,7 +109,7 @@ func _riempi_cartello() -> void:
 			# (la levetta disegnata, non la scritta)
 			cella.add_child(_immagine(load(CARTELLI + "levetta_sinistra.png"), Vector2(78, 50)))
 		else:
-			cella.add_child(_tasto_scritto(nome, joy))
+			cella.add_child(_tasto_scritto(nome, joy, true))
 		fila.add_child(cella)
 
 
@@ -142,15 +143,22 @@ func _immagine(tex: Texture2D, misura: Vector2) -> TextureRect:
 	return t
 
 
-## Il tasto disegnato col nome dentro (si allarga col nome: il disegno è a nove pezzi).
-func _tasto_scritto(nome: String, joy: bool) -> Control:
+## L'inchiostro dei disegni dei cartelli (quello delle PNG in assets/ui/cartelli).
+const INCHIOSTRO := Color8(22, 20, 24)
+
+
+## Il tasto disegnato col nome dentro (si allarga col nome: il disegno è a nove pezzi). [param scuro]: sul cartello
+## chiaro, il tasto e il nome nell'inchiostro scuro dei disegni (le varianti chiare sono per il gioco scuro, accanto al
+## mirino: sul cartello si leggevano male, collaudo della 0.6.0).
+func _tasto_scritto(nome: String, joy: bool, scuro := false) -> Control:
 	var t: Control
+	var suff := "_scuro" if scuro else ""
 	if joy and nome.length() <= 2:
 		# il bottone tondo del joypad non si allarga (a nove pezzi diventava un rombo)
-		t = _immagine(DisegniComandi.texture("tasto_tondo"), Vector2(50, 50))
+		t = _immagine(load(CARTELLI + "tasto_tondo_scuro.png") if scuro else DisegniComandi.texture("tasto_tondo"), Vector2(50, 50))
 	else:
 		var n := NinePatchRect.new()
-		n.texture = DisegniComandi.texture("tasto_piccolo")
+		n.texture = load(CARTELLI + "tasto_piccolo" + suff + ".png") if scuro else DisegniComandi.texture("tasto_piccolo")
 		for lato in [SIDE_LEFT, SIDE_RIGHT, SIDE_TOP, SIDE_BOTTOM]:
 			n.set_patch_margin(lato, 16)
 		n.custom_minimum_size = Vector2(maxf(50.0, 30.0 + 11.0 * nome.length()), 50)
@@ -163,8 +171,12 @@ func _tasto_scritto(nome: String, joy: bool) -> Control:
 	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	l.add_theme_font_size_override("font_size", 22 if nome.length() <= 3 else 17)
-	l.add_theme_constant_override("outline_size", 6)
-	l.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.9))
+	if scuro:
+		l.add_theme_color_override("font_color", INCHIOSTRO)
+		l.add_theme_constant_override("outline_size", 0)
+	else:
+		l.add_theme_constant_override("outline_size", 6)
+		l.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.9))
 	l.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	t.add_child(l)
 	return t
@@ -187,6 +199,65 @@ func show_message(text: String) -> void:
 	_message.text = tr(text)
 	_message.modulate.a = 1.0
 	_msg_left = message_time
+	_posa_messaggio()
+
+
+## Un messaggio non sta mai sotto un cartello (collaudo della 0.6.0: col cartello dei comandi aperto «Raccolto: …» si
+## leggeva a metà). Finché il cartello si vede, anche mentre sfuma, la riga va nello spazio libero alla sua destra, alla
+## stessa altezza, con almeno [constant ARIA_CARTELLO] px d'aria (sopra il cartello finirebbe sul disegno del comando
+## sotto il mirino); senza cartello torna al centro.
+const ARIA_CARTELLO := 12.0
+
+
+func _posa_messaggio() -> void:
+	# anche la macchia scura dietro il disegno del comando (sotto il mirino) a 16:9 scendeva 2 cm dentro il cartello:
+	# finché il cartello si vede, finisce sul suo bordo alto
+	# e il disegno del comando (alto 124 px) a 16:9 ci entrava di 3 px: finché il cartello si vede sale quel poco
+	_macchia.offset_bottom = 85
+	_comando.offset_top = -60
+	_comando.offset_bottom = 60
+	if _cartello.visible:
+		var r := _cartello.get_rect()
+		var alto_macchia := (_macchia.get_parent() as Control).size.y * ALTEZZA_COMANDO
+		_macchia.offset_bottom = clampf(r.position.y - alto_macchia, 60.0, 85.0)
+		var su := maxf(0.0, alto_macchia - 60.0 + maxf(120.0, _comando.get_combined_minimum_size().y) - r.position.y + 1.0)
+		_comando.offset_top = -60.0 - su
+		_comando.offset_bottom = 60.0 - su
+		_message.offset_left = r.end.x + ARIA_CARTELLO
+		_message.offset_right = -ARIA_CARTELLO * 2.0
+		_message.offset_top = -40
+		_message.offset_bottom = 40
+		_message.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	else:
+		_message.offset_left = 0
+		_message.offset_right = 0
+		_message.offset_top = -20
+		_message.offset_bottom = 20
+		_message.autowrap_mode = TextServer.AUTOWRAP_OFF
+
+
+## Il rettangolo del messaggio che si vede adesso (solo il testo, nelle coordinate dell'HUD), per i test; vuoto se non
+## c'è messaggio.
+func rettangolo_messaggio() -> Rect2:
+	if _msg_left <= 0.0 or _message.text == "":
+		return Rect2()
+	var font := _message.get_theme_font("font")
+	var fs := _message.get_theme_font_size("font_size")
+	var w := _message.size.x
+	var testo := font.get_multiline_string_size(_message.text, HORIZONTAL_ALIGNMENT_CENTER, w, fs, -1,
+			TextServer.BREAK_MANDATORY | (TextServer.BREAK_WORD_BOUND if _message.autowrap_mode != TextServer.AUTOWRAP_OFF else 0))
+	var r := _message.get_rect()
+	return Rect2(r.position + Vector2((r.size.x - testo.x) / 2.0, (r.size.y - testo.y) / 2.0), testo)
+
+
+## Gli altri elementi dell'HUD in basso che si vedono adesso (per i test): [nome, rettangolo].
+func elementi_in_basso() -> Array:
+	var out := []
+	for c in [["comando", _comando], ["macchia", _macchia], ["aiuto", _hint], ["serbatoio", _tank_bar]]:
+		var n: Control = c[1]
+		if n.visible and n.modulate.a > 0.0 and (n != _hint or _hint_left > 0.0):
+			out.append([c[0], n.get_rect()])
+	return out
 
 
 func _process(delta: float) -> void:
@@ -201,9 +272,12 @@ func _process(delta: float) -> void:
 		_cartello.modulate.a = clampf(_cartello_left / 1.0, 0.0, 1.0)
 		if _cartello_left <= 0.0:
 			_cartello.visible = false
+			_posa_messaggio()
 		elif Tasti.usa_joypad() != _cartello_joypad:
 			_cartello_joypad = Tasti.usa_joypad()
 			_riempi_cartello()
+		if _cartello.visible:
+			_posa_messaggio()   # (il cartello cambia larghezza col dispositivo)
 	if _banner_left > 0.0:
 		_banner_left -= delta
 		_banner.modulate.a = clampf(_banner_left / 1.5, 0.0, 1.0)
