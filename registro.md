@@ -801,3 +801,10 @@ Alla ripartenza, nell'ordine:
 - Letti da me i diff rimasti: ambienti-1 46390c62..0bd7efdb (tubo T8 che tocca la plafoniera ed entra nei portalampada, griglia della fossa a 0,5 mm, lampadina del lampione contro il paralume); ambienti-2 c52dd194..2b171571 (dettagli_kit.py: lascia_cadere per i mucchi con affondo 6 mm per le piastrelle, catenella di 13 anelli, tubetto del manometro; torre_a.py: fasce a 28 lati e 12 mm dentro il canale, culle 2,5 mm sotto il fondo del canale; gltf_innesta.py; tools/ci/controllo_isole.py, isole_ammesse.txt con le righe strette dell'intaglio e quelle di ambienti-1, isole_appoggiate.txt 119 righe; passo nuovo in build.yml). ACCETTATI come codice.
 - Ad ambienti-2: lavora sopra f1ac807a (passo A, tabelle, 24 sostegni, 0 aperti e 0 «non so», posizionamento completo coi rapporti rigenerati, primo push senza skip ci). Versione della build della revisione: 0.6.1.
 - Poi: scatti «dopo» del collaudo (stesse camere dei «prima» + condotto delle nicchie dalla camera del giocatore + due punti dell'intaglio + lampada dei tornelli), note 0.6.1, candidata.
+
+### 18 dic 12:10 UTC — SECONDA CANDIDATA 0.6.0 (92aee53a): Build VERDE e Vulkan VERDE; manca solo il verdetto del collaudo
+- Build del gioco 50265836316: completed/success, 09:24 → 12:10 UTC; 160 passi success, 1 skipped (Release, solo su main); esportazione 11:58 → 12:07. Verificato da me con l'API (mascotte e ambienti-1 l'avevano scritto).
+- Prova su Vulkan 50265836047: verde al primo tentativo (verdetto letto alle 11:35).
+- build3/unione_main_0600.txt: riga della Build completata; resta «Collaudo: DA COMPLETARE».
+- ambienti-2 ha preso lavoro/revisione-0601 (f1ac807a): isole, geometria delle zone e passo A partiti; stima 3-4 h fino al push con la Build.
+- Collaudo: verdetto sulla 92aee53a atteso verso le 14:15 UTC.

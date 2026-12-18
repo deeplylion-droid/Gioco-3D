@@ -19,7 +19,9 @@ il cartello dei comandi copriva i messaggi («Raccolto: …») e alcuni tasti su
 durante la posa di riscaldamento (lavoro/correzione-rifai-interrotta f6eb76be, mascotte).
 
 Controlli sulla seconda candidata 92aee53a46cd771cf61420d5c78cfbb39129897e (lavoro/candidata-0600-seconda):
-- Build del gioco, run 50265836316: DA COMPLETARE
+- Build del gioco, run 50265836316: verde, 160 passi su 160 (09:24 → 12:10 UTC; il passo della Release è saltato
+  perché non è main), compresi i due test nuovi: i cartelli d'aiuto coi messaggi a quattro forme dello schermo e la
+  stanza delle pozze tolta mentre lei posa.
 - Prova su Vulkan, run 50265836047: verde al primo tentativo. Le cinque partenze (fiume, inseguimento, torre, tunnel
   e primo_avvio dal titolo col profilo nuovo e la qualità automatica) arrivano, muoiono, riarrivano e restano 300
   fotogrammi; i tre debug (torre, inseguimento, tunnel) con 0 oggetti liberati e 0 ERROR: BUG; test_strati_luci ok;
