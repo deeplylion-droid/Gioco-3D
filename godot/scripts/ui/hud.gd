@@ -1,7 +1,9 @@
 class_name Hud
 extends CanvasLayer
-## Interfaccia minima del graybox: mirino, testo di interazione ("[E] Raccogli ..."),
-## messaggi brevi (oggetti, collezionabili) e l'indicatore del serbatoio dello zaino.
+## Interfaccia minima del graybox: mirino, il disegno di interazione col tasto (build 3 «Le finiture»: le scritte come
+## «[E] Raccogli ...» diventano disegnini a pastello, DisegniComandi), messaggi brevi (oggetti, collezionabili) e
+## l'indicatore del serbatoio dello zaino.
+## Il mirino è un puntino; su una cosa che si può usare diventa un anello a pastello.
 ## Lo stile dell'interfaccia e dell'indicatore è ancora da decidere: qui è tutto provvisorio.
 
 ## Il giocatore da ascoltare (di solito il genitore).
@@ -10,6 +12,19 @@ extends CanvasLayer
 @export var message_time := 2.5
 
 var _prompt: Label
+## Il disegno del gesto e il tasto accanto (la lettera nel tasto disegnato).
+var _gesto: TextureRect
+var _tasto: TextureRect
+var _tasto_lettera: Label
+var _comando: Control
+var _macchia: TextureRect
+## Dove sta il disegno, in altezza (parte dello schermo, sotto il mirino).
+const ALTEZZA_COMANDO := 0.64
+var _puntino: ColorRect
+var _anello: TextureRect
+## Il disegno mostrato adesso ("" se niente), per i test.
+var disegno_mostrato := ""
+var _bersaglio: Interactable
 var _message: Label
 var _hint: Label
 var _banner: Label
@@ -19,6 +34,16 @@ var strato_scritta: CanvasLayer
 var _tank_bar: ProgressBar
 var _msg_left := 0.0
 var _hint_left := 0.0
+## Il cartello d'aiuto a disegni (in basso a sinistra) e le sue voci, per ridisegnarlo se cambia il dispositivo.
+var _cartello: Control
+var _cartello_voci: Array = []
+var _cartello_joypad := false
+var _cartello_left := 0.0
+const CARTELLI := "res://assets/ui/cartelli/"
+## I comandi all'inizio e quelli dello zaino: [pittogramma, azioni].
+const CARTELLO_COMANDI := [["cammina", [&"move_forward", &"move_left", &"move_back", &"move_right"]], ["corri", [&"sprint"]],
+		["abbassati", [&"crouch"]], ["salta", [&"jump"]], ["usa", [&"interact"]], ["pausa", [&"pause"]]]
+const CARTELLO_ZAINO := [["aspira", [&"suck"]], ["spruzza", [&"spray"]]]
 var _banner_left := 0.0
 
 
@@ -33,7 +58,7 @@ func _ready() -> void:
 	if player.water_pack:
 		var pack := player.water_pack
 		pack.tank_changed.connect(_on_tank_changed)
-		pack.tank_empty.connect(func() -> void: show_message("Serbatoio vuoto: aspira con il tasto destro"))
+		pack.tank_empty.connect(func() -> void: show_message(Lingua.t("Serbatoio vuoto: aspira con %s") % _tasto_in_frase(&"suck")))
 		pack.tank_full.connect(func() -> void: show_message("Serbatoio pieno"))
 		_on_tank_changed(pack.tank_amount, pack.tank_capacity)
 	GameState.collectible_collected.connect(_on_collectible)
@@ -44,6 +69,105 @@ func show_hint(text: String, seconds := 8.0) -> void:
 	_hint.text = tr(text)
 	_hint.modulate.a = 1.0
 	_hint_left = seconds
+
+
+## Il cartello d'aiuto a disegni, come i cartelli del parco (build 3 «Le finiture», voce 16): per ogni voce
+## [pittogramma, azioni] il disegno e sotto il tasto del dispositivo in uso (col mouse, il mouse col tasto pieno).
+## Senza parole. [code]voci[/code]: per esempio [constant CARTELLO_COMANDI].
+func mostra_cartello(voci: Array, seconds := 10.0) -> void:
+	_cartello_voci = voci
+	_cartello_joypad = Tasti.usa_joypad()
+	_riempi_cartello()
+	_cartello.modulate.a = 1.0
+	_cartello.visible = true
+	_cartello_left = seconds
+
+
+## Il cartello che si vede adesso (per i test e gli scatti), o null.
+func cartello() -> Control:
+	return _cartello if _cartello.visible and _cartello_left > 0.0 else null
+
+
+func _riempi_cartello() -> void:
+	var fila: HBoxContainer = _cartello.get_node(^"Fila")
+	for c in fila.get_children():
+		fila.remove_child(c)
+		c.queue_free()
+	var joy := Tasti.usa_joypad()
+	for v in _cartello_voci:
+		var cella := VBoxContainer.new()
+		cella.name = String(v[0])
+		cella.add_theme_constant_override("separation", 2)
+		cella.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		cella.add_child(_immagine(load(CARTELLI + String(v[0]) + ".png"), Vector2(78, 78)))
+		var mouse := _tasto_mouse(v[1][0]) if not joy else -1
+		var nome := _nomi_tasti(v[1], joy)
+		if mouse >= 0:
+			cella.add_child(_immagine(load(CARTELLI + ("mouse_destro" if mouse == MOUSE_BUTTON_RIGHT else "mouse_sinistro") + ".png"), Vector2(78, 50)))
+		elif joy and Tasti.nomi_italiani(v[1], true).has("Levetta sinistra"):
+			# (la levetta disegnata, non la scritta)
+			cella.add_child(_immagine(load(CARTELLI + "levetta_sinistra.png"), Vector2(78, 50)))
+		else:
+			cella.add_child(_tasto_scritto(nome, joy))
+		fila.add_child(cella)
+
+
+## Il tasto del mouse della prima azione, o -1 se non è del mouse.
+static func _tasto_mouse(azione: StringName) -> int:
+	for e in InputMap.action_get_events(azione):
+		if e is InputEventMouseButton:
+			return (e as InputEventMouseButton).button_index
+		if e is InputEventKey:
+			return -1
+	return -1
+
+
+## I tasti di [param azioni] per il dispositivo: uno per azione, senza doppioni («W/A/S/D», «Levetta sinistra»).
+static func _nomi_tasti(azioni: Array, joy: bool) -> String:
+	var nomi := PackedStringArray()
+	for a in azioni:
+		var n := Tasti.nomi_italiani([a], joy)
+		if not n.is_empty() and not nomi.has(Lingua.t(n[0])):
+			nomi.append(Lingua.t(n[0]))
+	return "/".join(nomi)
+
+
+func _immagine(tex: Texture2D, misura: Vector2) -> TextureRect:
+	var t := TextureRect.new()
+	t.texture = tex
+	t.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	t.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	t.custom_minimum_size = misura
+	t.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	return t
+
+
+## Il tasto disegnato col nome dentro (si allarga col nome: il disegno è a nove pezzi).
+func _tasto_scritto(nome: String, joy: bool) -> Control:
+	var t: Control
+	if joy and nome.length() <= 2:
+		# il bottone tondo del joypad non si allarga (a nove pezzi diventava un rombo)
+		t = _immagine(DisegniComandi.texture("tasto_tondo"), Vector2(50, 50))
+	else:
+		var n := NinePatchRect.new()
+		n.texture = DisegniComandi.texture("tasto_piccolo")
+		for lato in [SIDE_LEFT, SIDE_RIGHT, SIDE_TOP, SIDE_BOTTOM]:
+			n.set_patch_margin(lato, 16)
+		n.custom_minimum_size = Vector2(maxf(50.0, 30.0 + 11.0 * nome.length()), 50)
+		t = n
+	t.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	t.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var l := Label.new()
+	l.text = nome
+	l.set_anchors_preset(Control.PRESET_FULL_RECT)
+	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	l.add_theme_font_size_override("font_size", 22 if nome.length() <= 3 else 17)
+	l.add_theme_constant_override("outline_size", 6)
+	l.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.9))
+	l.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	t.add_child(l)
+	return t
 
 
 ## Scritta grande al centro (per esempio "Fine del capitolo 1"). I testi di show_hint, show_banner e show_message si
@@ -72,19 +196,60 @@ func _process(delta: float) -> void:
 	if _hint_left > 0.0:
 		_hint_left -= delta
 		_hint.modulate.a = clampf(_hint_left / 1.0, 0.0, 1.0)
+	if _cartello_left > 0.0:
+		_cartello_left -= delta
+		_cartello.modulate.a = clampf(_cartello_left / 1.0, 0.0, 1.0)
+		if _cartello_left <= 0.0:
+			_cartello.visible = false
+		elif Tasti.usa_joypad() != _cartello_joypad:
+			_cartello_joypad = Tasti.usa_joypad()
+			_riempi_cartello()
 	if _banner_left > 0.0:
 		_banner_left -= delta
 		_banner.modulate.a = clampf(_banner_left / 1.5, 0.0, 1.0)
+	# (il dispositivo può cambiare mentre si guarda la stessa cosa, e lo stato del bersaglio anche: la keycard presa)
+	if _comando and (_comando.visible or _anello.visible or is_instance_valid(_bersaglio)):
+		_aggiorna_comando()
 	if player and player.water_pack:
 		var pack := player.water_pack
 		_tank_bar.visible = pack.equipped and pack.tank_enabled and pack.tank_indicator == WaterPack.TankIndicator.HUD_BAR
 
 
 func _on_target_changed(target: Interactable) -> void:
-	if target == null:
-		_prompt.text = ""
-		return
-	_prompt.text = "[%s]  %s" % [_key_name("interact"), Lingua.t(target.get_prompt(player))]
+	_bersaglio = target
+	_prompt.text = ""
+	_aggiorna_comando()
+
+
+## Il disegno e il tasto del bersaglio di adesso; il mirino si allarga solo se c'è qualcosa da fare.
+func _aggiorna_comando() -> void:
+	var nome := DisegniComandi.disegno(_bersaglio, player) if is_instance_valid(_bersaglio) else ""
+	disegno_mostrato = nome
+	var tex := DisegniComandi.texture(nome)
+	_comando.visible = tex != null
+	_macchia.visible = tex != null
+	# (con la keycard che manca non c'è niente da premere: niente tasto)
+	_tasto.visible = nome != "manca_tessera"
+	_anello.visible = nome != ""
+	_puntino.visible = nome == ""
+	if tex:
+		_gesto.texture = tex
+		var joy := Tasti.usa_joypad()
+		_tasto.texture = DisegniComandi.texture("tasto_tondo" if joy else "tasto")
+		var lettera := Tasti.etichetta(&"interact")
+		_tasto_lettera.text = lettera
+		_tasto_lettera.add_theme_font_size_override("font_size", 30 if lettera.length() <= 2 else 18)
+
+
+## Il tasto di [param azione] da mettere in una frase: «il tasto destro» con il mouse, «LT» col joypad.
+static func _tasto_in_frase(azione: StringName) -> String:
+	var k := Tasti.in_frase(azione)
+	return Lingua.t("il %s") % k if not Tasti.usa_joypad() and Tasti.primo(azione).length() > 3 else k
+
+
+## La lettera nel tasto disegnato (per i test).
+func tasto_mostrato() -> String:
+	return _tasto_lettera.text if _comando.visible and _tasto.visible else ""
 
 
 func _on_item_added(_id: StringName, item_name: String, total: int) -> void:
@@ -118,14 +283,87 @@ func _build() -> void:
 	root.set_anchors_preset(Control.PRESET_FULL_RECT)
 	root.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(root)
-	var dot := ColorRect.new()
-	dot.color = Color(1, 1, 1, 0.75)
-	dot.size = Vector2(4, 4)
-	dot.set_anchors_preset(Control.PRESET_CENTER)
-	dot.position = Vector2(-2, -2)
-	dot.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	root.add_child(dot)
+	# il mirino: un puntino con un filo scuro intorno (si vede sul chiaro e sul buio); sulle cose da usare, l'anello
+	var ombra := ColorRect.new()
+	ombra.color = Color(0, 0, 0, 0.6)
+	ombra.size = Vector2(6, 6)
+	ombra.position = Vector2(-1, -1)
+	ombra.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_puntino = ColorRect.new()
+	_puntino.color = Color(1, 1, 1, 0.85)
+	_puntino.size = Vector2(4, 4)
+	_puntino.set_anchors_preset(Control.PRESET_CENTER)
+	_puntino.position = Vector2(-2, -2)
+	_puntino.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_puntino.add_child(ombra)
+	ombra.show_behind_parent = true
+	root.add_child(_puntino)
+	_anello = TextureRect.new()
+	_anello.texture = DisegniComandi.texture("mirino_anello")
+	_anello.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	_anello.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	_anello.set_anchors_preset(Control.PRESET_CENTER)
+	_anello.size = Vector2(40, 40)
+	_anello.position = Vector2(-20, -20)
+	_anello.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_anello.visible = false
+	root.add_child(_anello)
 	_prompt = _label(root, 0.56, 20)
+	# il disegno del gesto col tasto accanto, sotto il mirino
+	# (a 1280×720 il disegno è sui 75 px, il tasto in proporzione; con lo stretch canvas_items scala con l'altezza
+	# dello schermo. Dietro, una macchia scura morbida come una sfumatura di gesso, perché si stacchi da ogni sfondo:
+	# correzioni del coordinatore del 17 dicembre)
+	_macchia = TextureRect.new()
+	# (una PNG, non una GradientTexture2D: quella nella scena vera usciva trasparente, scatti del 17 dicembre)
+	_macchia.texture = DisegniComandi.texture("macchia")
+	_macchia.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	_macchia.stretch_mode = TextureRect.STRETCH_SCALE
+	_macchia.anchor_left = 0.5
+	_macchia.anchor_right = 0.5
+	_macchia.anchor_top = ALTEZZA_COMANDO
+	_macchia.anchor_bottom = ALTEZZA_COMANDO
+	_macchia.offset_left = -150
+	_macchia.offset_right = 150
+	_macchia.offset_top = -85
+	_macchia.offset_bottom = 85
+	_macchia.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_macchia.visible = false
+	root.add_child(_macchia)
+	_comando = HBoxContainer.new()
+	_comando.anchor_left = 0.5
+	_comando.anchor_right = 0.5
+	_comando.anchor_top = ALTEZZA_COMANDO
+	_comando.anchor_bottom = ALTEZZA_COMANDO
+	_comando.offset_left = -120
+	_comando.offset_right = 120
+	_comando.offset_top = -60
+	_comando.offset_bottom = 60
+	_comando.alignment = BoxContainer.ALIGNMENT_CENTER
+	_comando.add_theme_constant_override("separation", 0)
+	_comando.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_comando.visible = false
+	root.add_child(_comando)
+	_gesto = TextureRect.new()
+	_gesto.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	_gesto.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	_gesto.custom_minimum_size = Vector2(124, 124)
+	_gesto.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_comando.add_child(_gesto)
+	_tasto = TextureRect.new()
+	_tasto.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	_tasto.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	_tasto.custom_minimum_size = Vector2(60, 60)
+	_tasto.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	_tasto.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_comando.add_child(_tasto)
+	_tasto_lettera = Label.new()
+	_tasto_lettera.set_anchors_preset(Control.PRESET_FULL_RECT)
+	_tasto_lettera.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_tasto_lettera.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	_tasto_lettera.add_theme_constant_override("outline_size", 6)
+	_tasto_lettera.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.9))
+	_tasto_lettera.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_tasto.add_child(_tasto_lettera)
 	_message = _label(root, 0.82, 22)
 	_message.modulate.a = 0.0
 	# la scritta grande (la fine del capitolo 1) su un livello suo, sopra il nero delle fini (l'inseguimento lo mette al
@@ -143,6 +381,26 @@ func _build() -> void:
 	_banner.offset_top = -60
 	_banner.offset_bottom = 60
 	_banner.modulate.a = 0.0
+	# il cartello d'aiuto: la lastra chiara (a nove pezzi) con la fila dei disegni, in basso a sinistra
+	_cartello = PanelContainer.new()
+	var lastra := StyleBoxTexture.new()
+	lastra.texture = load(CARTELLI + "lastra.png")
+	lastra.set_texture_margin_all(40)
+	lastra.set_content_margin_all(22)
+	_cartello.add_theme_stylebox_override("panel", lastra)
+	_cartello.anchor_top = 1.0
+	_cartello.anchor_bottom = 1.0
+	_cartello.offset_left = 24
+	_cartello.offset_bottom = -24
+	_cartello.grow_vertical = Control.GROW_DIRECTION_BEGIN
+	_cartello.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_cartello.visible = false
+	var fila := HBoxContainer.new()
+	fila.name = "Fila"
+	fila.add_theme_constant_override("separation", 14)
+	fila.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_cartello.add_child(fila)
+	root.add_child(_cartello)
 	_hint = Label.new()
 	_hint.anchor_top = 1.0
 	_hint.anchor_bottom = 1.0

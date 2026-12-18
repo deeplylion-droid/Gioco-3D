@@ -44,3 +44,33 @@ res://addons/acqua/textures/noise_rgba.png | rumore dello shader dell'acqua (var
 res://addons/acqua/textures/water_normal_a.png | normali delle increspature dello shader dell'acqua
 res://addons/acqua/textures/water_normal_b.png | normali delle increspature dello shader dell'acqua
 res://addons/grafica/prova_luminosita.png | interfaccia: lo scatto della seconda prova della luminosità, i livelli bui devono restare esatti (la compressione li sposta)
+
+# Disegnini dei comandi e cartelli d'aiuto (build 3 «Le finiture», voce 16, ambienti-1 17 dicembre): solo a schermo (TextureRect dell'HUD), disegni a pastello e pittogrammi fini
+res://assets/ui/icone/appoggiare.png | disegnino dei comandi nell'HUD, interfaccia a schermo, niente mipmap
+res://assets/ui/icone/aprire.png | disegnino dei comandi nell'HUD, interfaccia a schermo, niente mipmap
+res://assets/ui/icone/chiudere.png | disegnino dei comandi nell'HUD, interfaccia a schermo, niente mipmap
+res://assets/ui/icone/girare_coda.png | disegnino dei comandi nell'HUD, interfaccia a schermo, niente mipmap
+res://assets/ui/icone/girare_corpo.png | disegnino dei comandi nell'HUD, interfaccia a schermo, niente mipmap
+res://assets/ui/icone/girare_testa.png | disegnino dei comandi nell'HUD, interfaccia a schermo, niente mipmap
+res://assets/ui/icone/macchia.png | disegnino dei comandi nell'HUD, interfaccia a schermo, niente mipmap
+res://assets/ui/icone/manca_tessera.png | disegnino dei comandi nell'HUD, interfaccia a schermo, niente mipmap
+res://assets/ui/icone/mirino_anello.png | disegnino dei comandi nell'HUD, interfaccia a schermo, niente mipmap
+res://assets/ui/icone/prendere.png | disegnino dei comandi nell'HUD, interfaccia a schermo, niente mipmap
+res://assets/ui/icone/salire.png | disegnino dei comandi nell'HUD, interfaccia a schermo, niente mipmap
+res://assets/ui/icone/tasto.png | disegnino dei comandi nell'HUD, interfaccia a schermo, niente mipmap
+res://assets/ui/icone/tasto_piccolo.png | disegnino dei comandi nell'HUD, interfaccia a schermo, niente mipmap
+res://assets/ui/icone/tasto_tondo.png | disegnino dei comandi nell'HUD, interfaccia a schermo, niente mipmap
+res://assets/ui/icone/tasto_tondo_piccolo.png | disegnino dei comandi nell'HUD, interfaccia a schermo, niente mipmap
+res://assets/ui/icone/tessera.png | disegnino dei comandi nell'HUD, interfaccia a schermo, niente mipmap
+res://assets/ui/cartelli/abbassati.png | cartello d'aiuto nell'HUD, interfaccia a schermo, niente mipmap
+res://assets/ui/cartelli/aspira.png | cartello d'aiuto nell'HUD, interfaccia a schermo, niente mipmap
+res://assets/ui/cartelli/cammina.png | cartello d'aiuto nell'HUD, interfaccia a schermo, niente mipmap
+res://assets/ui/cartelli/corri.png | cartello d'aiuto nell'HUD, interfaccia a schermo, niente mipmap
+res://assets/ui/cartelli/lastra.png | cartello d'aiuto nell'HUD, interfaccia a schermo, niente mipmap
+res://assets/ui/cartelli/levetta_sinistra.png | cartello d'aiuto nell'HUD, interfaccia a schermo, niente mipmap
+res://assets/ui/cartelli/mouse_destro.png | cartello d'aiuto nell'HUD, interfaccia a schermo, niente mipmap
+res://assets/ui/cartelli/mouse_sinistro.png | cartello d'aiuto nell'HUD, interfaccia a schermo, niente mipmap
+res://assets/ui/cartelli/pausa.png | cartello d'aiuto nell'HUD, interfaccia a schermo, niente mipmap
+res://assets/ui/cartelli/salta.png | cartello d'aiuto nell'HUD, interfaccia a schermo, niente mipmap
+res://assets/ui/cartelli/spruzza.png | cartello d'aiuto nell'HUD, interfaccia a schermo, niente mipmap
+res://assets/ui/cartelli/usa.png | cartello d'aiuto nell'HUD, interfaccia a schermo, niente mipmap

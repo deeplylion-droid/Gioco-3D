@@ -370,14 +370,14 @@ func _show_hint() -> void:
 		await get_tree().process_frame
 	var hud := _hud()
 	if hud:
-		hud.show_hint("WASD muoviti · Shift corri · Ctrl abbassati · Spazio salta · E usa · Esc pausa", 10.0)
+		hud.mostra_cartello(Hud.CARTELLO_COMANDI, 12.0)
 
 
 ## Chiamato quando il giocatore prende lo zaino.
 func on_pack_taken() -> void:
 	var hud := _hud()
 	if hud:
-		hud.show_hint("Tasto destro: aspira l'acqua · Tasto sinistro: spruzza", 9.0)
+		hud.mostra_cartello(Hud.CARTELLO_ZAINO, 10.0)
 
 
 func _on_lamp_trigger(body: Node3D) -> void:
