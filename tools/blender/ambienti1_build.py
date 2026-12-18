@@ -75,7 +75,18 @@ def attacca_isole(ob):
     if ob.data.name not in _isole_fatte:
         _isole_fatte.add(ob.data.name)
         sc = ob.matrix_world.to_scale()
-        print('isole attaccate', ob.name, isole_lib.attacca_isole(ob.data, scala=(sc.x + sc.y + sc.z) / 3))
+        base = min(v.co.z for v in ob.data.vertices)
+        for _giro in range(4):   # (uno spostamento lungo la coppia di vertici più vicini può lasciare un po' d'aria altrove)
+            fatti = isole_lib.attacca_isole(ob.data, minimo=0.001, scala=(sc.x + sc.y + sc.z) / 3)
+            print('isole attaccate', ob.name, fatti)
+            if not fatti:
+                break
+        # il pezzo che si è avvicinato può essere quello che poggia a terra (la base del cartello): il modello torna giù
+        giu = min(v.co.z for v in ob.data.vertices) - base
+        if abs(giu) > 1e-6:
+            for v in ob.data.vertices:
+                v.co.z -= giu
+            ob.data.update()
     return ob
 
 
