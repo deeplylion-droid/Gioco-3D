@@ -523,3 +523,9 @@ Alla ripartenza, nell'ordine:
 - unisci_main.py 2071c189 → «main: df9f8b37 | modo: albero della candidata (main non si è mosso) | differenza dalla candidata: nessuna | versione 0.5.0 | note docs/release/v0.5.0.md» → commit di unione 3a88ef0b3285e0d0db40d6dcc2930d5a17065b3b (genitori df9f8b37 e 2071c189, albero identico alla candidata). Push su main alle 01:57 UTC: df9f8b37..3a88ef0b.
 - CI della Release: «Build del gioco» run 50205395621 su main (in coda alle 01:57:20 UTC). Fine attesa ~04:05 UTC. NIENTE push su main finché gira. Controlli: 03:42 UTC (passo 110), 04:10 UTC (file della Release e link all'utente).
 - Tolto il controllo delle 02:10.
+
+### 18 dic 02:11 UTC — lancia: spinta su 2071c189 con riscaldamento e anello corretti; CHIUSA salvo la CI
+- mascotte: lavoro/finiture-lancia d6d26169 = striscia a004675a + correzione a054f6fb + unione di 2071c189 (senza conflitti). Build del gioco run 50207080612.
+- a054f6fb: i 4 materiali del serbatoio nel riscaldamento (reservoir_gauge.gd: materiali_campione, materiale_plastica/acqua/tappi/tacca; riscaldamento_shader.gd +2); il «draw 1» di lei veniva dall'anello a doppia faccia ed emissivo sotto la luce rosa: ora materiale a faccia singola e facce interne nella mesh (_anello). Prove in locale: test_riscaldamento_pipeline 14/14 (al peggio 10 pipeline a fotogramma), test_acqua_di_lei 69/69, check_scripts 0, attese 12/12, test_acquari 84/84 in tre corse su quattro.
+- Striscia guardata da me (otto riquadri): quarto e vuoto giusti in chiaro e al buio, anello aperto, niente coperchio, niente filo azzurro. Lancia CHIUSA salvo l'esito della CI. Mandato all'utente il prima/dopo (lancia_anello_prima_dopo.jpg, ritaglio delle due strisce).
+- DA CHIARIRE nella revisione: test_acquari 82/2 solo alla prima corsa dopo l'import (già successo: «torre non ancora pronta» dopo 28 s). Chiesta a mascotte, a CI finita, una corsa a freddo col log intero: test con poco margine o gioco lento la prima volta?
