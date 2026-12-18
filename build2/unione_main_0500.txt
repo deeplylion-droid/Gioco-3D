@@ -15,8 +15,10 @@ Dentro, rispetto alla 0.4.0:
 Controlli sulla candidata 2071c189cae8684e9984e2840c11a2edbf883937 (lavoro/candidata-0500-quarta):
 - Build del gioco, run 50186754900: DA COMPLETARE
 - Prova su Vulkan, run 50186754939: DA COMPLETARE
-- Collaudo: DA COMPLETARE (sul tunnel, su 2071c189; il resto vale da b69b925a, «COLLAUDO SUPERATO»,
-  lavoro/collaudo-0500, docs/collaudo/0500/candidata_finale_b69b925a.txt, e da d7bad508).
+- Collaudo: «COLLAUDO SUPERATO» su 2071c189 per il tunnel (lavoro/collaudo-0500 c27e1413,
+  docs/collaudo/0500/quarta_2071c189.txt: nessun fotogramma sopra 33 ms a schermo chiaro, arredi e collisioni
+  830 righe su 830 uguali a b69b925a, nessun blocco col pool normale e a 2 thread, morti e finale a posto);
+  il resto vale da b69b925a (docs/collaudo/0500/candidata_finale_b69b925a.txt) e da d7bad508.
 
 Note della Release in docs/release/v0.5.0.md.
 

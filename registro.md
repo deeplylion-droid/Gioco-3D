@@ -479,3 +479,13 @@ Alla ripartenza, nell'ordine:
 - ambienti-2: lavoro/finiture-joypad 53e23c10, run 50167600316: rosso al passo 112, 00:11 UTC, test_tunnel_posto_pipeline «KO BLOCCATO … giro 0», exit 137. Il ramo è su b69b925a, senza la _Fila. Tutti i test prima verdi, compresi i 6 nuovi del joypad. Riunisce su 2071c189 quando la 0.5.0 è in main.
 - collaudo (23:52): partito su 2071c189; in più l'arrivo anticipato (sb1_finito col tunnel ancora in costruzione) e la morte nelle condotte a metà costruzione.
 - Stato alle 00:12 UTC: Build 50186754900 e Vulkan 50186754939 della quarta candidata in corso; prova sul runner 50187038979 in corso.
+
+### 18 dic 00:22 UTC — COLLAUDO SUPERATO sulla quarta candidata 2071c189 (il tunnel); rapporto letto da me
+- Messaggio del collaudo delle 00:22: «COLLAUDO SUPERATO: quarta candidata 0.5.0 2071c189cae8684e9984e2840c11a2edbf883937. Nessun difetto.» Numeri su lavoro/collaudo-0500 c27e1413: docs/collaudo/0500/quarta_2071c189.txt, arredi_tunnel_2071c189.txt e arredi_tunnel_b69b925a.txt. Stavolta niente fogli di scatti: sono misure e confronti (il cambio non tocca niente di visibile).
+- Fotogrammi senza schermo (fra parentesi b69b925a): torre, tunnel pronto a 6,12 s (4,89), più lungo 48,8 ms (44,7) a schermo nero; F9 Tunnel 52,4 ms (43,0) a schermo nero; morte nel tunnel 334 ms (319) durante la schermata; dopo la ripartenza 51,0 ms (50,6) a schermo nero; arrivo anticipato a metà costruzione (88 passi in coda, fila in corso): pronto a 1,94 s, 24 fotogrammi fra 34 e 61 ms tutti a schermo nero; morte nelle condotte a metà costruzione (79 passi su 166): fotogrammi di 447 ms e 1012 ms a schermo nero, la costruzione dopo sotto i 15 ms. A schermo chiaro nessun fotogramma sopra 33 ms.
+- Renderer vero, tunnel da solo: nessun blocco col pool normale (401 s) e col pool a 2 thread (460 s), compiti aperti 0.
+- Arredi e collisioni (tartaruga, pesce, ancora, salvagente, lampade a gabbia): 830 righe su 830 uguali a b69b925a entro 2 mm, coi due pool (239 mesh, 591 forme).
+- Morti nel tunnel: 10 controlli su 10; più lungo 18-21 ms a schermo libero; lei riemerge a 1,80-1,83 s; 0 SCRIPT ERROR. Zona 8 in breve: fasi identiche, lei coi bambini 0.
+- Vale da prima: da b69b925a zona 6, zona 7, lei dopo le ripartenze; da d7bad508 zone 1-5, agnellino, zona 8 completa, zona 9.
+- Per la revisione: il fotogramma di 1012 ms a schermo nero nella morte a metà costruzione (non misurato su b69b925a: capire se è l'attesa di tutta la fila in _exit_tree o la ricarica).
+- Messaggio di unione: riga del collaudo completata; restano «DA COMPLETARE» Build e Vulkan.
