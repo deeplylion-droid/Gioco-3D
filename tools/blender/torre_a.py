@@ -1379,7 +1379,9 @@ def vasche_raccolta(c, cl, sp, salti, tappe, aperture):
             cl.cilindro((q.x, q.y, fondo), (q.x, q.y, L0 - 0.02), 0.03, 'giallo_sicurezza', seg=8)
             cl.cilindro((q.x, q.y, L0 - 0.2), (q.x - 0.12 * nx, q.y - 0.12 * ny, L0 - 0.2), 0.025, 'metallo', seg=6)
         zz = fondo + 0.3
-        while zz < L0 + 0.05:
+        # (i pioli solo fra i montanti, che finiscono a L0 - 0.02: un piolo più in alto restava sospeso sopra i loro capi,
+        # a 1 cm; controllo delle isole del 18 dicembre)
+        while zz < L0 - 0.02:
             cl.cilindro(Vector((sx, sy, zz)) - lat * 0.25, Vector((sx, sy, zz)) + lat * 0.25, 0.022, 'giallo_sicurezza', seg=6)
             zz += 0.3
         dati.append(dict(rett=[rx0, ry0, rx1, ry1], fondo=fondo, acqua=bordo_su - 0.12, torre=t0, livello=L0,

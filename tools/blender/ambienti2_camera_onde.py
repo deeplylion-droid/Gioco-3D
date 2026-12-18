@@ -167,7 +167,8 @@ for i, xc in enumerate(NICCHIE):
     y0, y1 = YN + SP, YN + SP + ND
     S(g, box(f'{g}_fondo', (xc, (y0 + y1) / 2 - SP / 2, FONDO - 0.15), (NW, ND + SP, 0.3), M['cemento'], uv=2.0))
     for s in (-1, 1):
-        S(g, box(f'{g}_lato{s}', (xc + s * (NW / 2 + 0.15), (y0 + y1) / 2 - SP / 2, (FONDO + H) / 2), (0.3, ND + SP, H - FONDO), M['lamiere'], uv=2.0))
+        # (fino sotto il fondo: con gli spigoli smussati il fondo e i lati si toccavano solo sullo spigolo, a 1 cm)
+        S(g, box(f'{g}_lato{s}', (xc + s * (NW / 2 + 0.15), (y0 + y1) / 2 - SP / 2, (FONDO - 0.3 + H) / 2), (0.3, ND + SP, H - FONDO + 0.3), M['lamiere'], uv=2.0))
     S(g, box(f'{g}_tetto', (xc, (y0 + y1) / 2, H + 0.15), (NW + 0.6, ND, 0.3), M['cemento'], uv=2.0))
     # gradino del pavimento: bordo della nicchia, con strisce
     S(g, box(f'{g}_bordo', (xc, YN + SP / 2, -0.5), (NW, SP, 1.0), M['cemento'], uv=2.0))
@@ -203,7 +204,8 @@ for i, xc in enumerate(NICCHIE):
     empty(f'ARIA_nicchia_{n}', (xc, y1 - 0.3, ACQ_Z + 0.3))
     if True:
         luce(f'LUCE_nicchia_{n}', 'POINT', (xc + 1.0, y1 - 0.5, H - 0.6), 30, (1.0, 0.1, 0.05), raggio=0.08)
-        S(g, sfera(f'{g}_lampada', (xc + 1.0, y1 - 0.15, H - 0.6), 0.09, M['rosso_luce'], seg=12, uv=None))
+        # (contro il muro di fondo: prima stava a 6 cm, sospesa; controllo delle isole del 18 dicembre)
+        S(g, sfera(f'{g}_lampada', (xc + 1.0, y1 - 0.089, H - 0.6), 0.09, M['rosso_luce'], seg=12, uv=None))
 
 # albero a gomiti sul soffitto, lungo tutte le nicchie (ruota attorno a X)
 AY, AZ = YN + SP + 0.45, H - 0.75

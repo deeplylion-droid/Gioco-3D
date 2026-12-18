@@ -15,7 +15,8 @@ Due livelli:
   - "ambiente": per gli ambienti interi (AMBIENTI e GRUPPI, con pavimento e muri dentro) tutte le isole di tutti gli
     oggetti insieme: un dettaglio fuso in un oggetto può poggiare sul muro di un altro.
 
-Si saltano: le superfici dell'acqua (acqua_*), gli oggetti di Meshy (solo il materiale "Material_0" di Meshy), le forme di collisione (-col, -colonly,
+Si saltano: le superfici dell'acqua (acqua_*), gli oggetti di Meshy (solo il materiale "Material_0" di Meshy, o la mesh
+Mesh_0 dei modelli di Meshy messi dagli script), le forme di collisione (-col, -colonly,
 -convcolonly), le mesh con lo scheletro e i file in proposte/, scartati/, i personaggi e i mostri.
 
 Uso (sotto il lock):
@@ -215,6 +216,9 @@ def _isole_oggetto(oggetti, nome):
         mats = [s.material.name for s in o.material_slots if s.material]
         if mats and all(m.startswith("Material_0") for m in mats):
             continue
+        # i modelli di Meshy messi dagli script (ambienti1_hq.py: scaffali, gonfiabili, lampade...): la mesh di Meshy
+        # si chiama Mesh_0 (o Mesh_0.003 se copiata): non si segnalano, ma valgono come appoggio (come l'acqua)
+        meshy = bool(re.match(r"^(Mesh_\d|geometry_\d)", o.data.name))
         bm = bmesh.new()
         bm.from_mesh(o.data)
         bm.transform(o.matrix_world)
@@ -249,6 +253,8 @@ def _isole_oggetto(oggetti, nome):
                     t.append(idx[v.index])
                 tris.append(t)
             isole.append(Isola(verts, tris, "%s/%s" % (nome, o.name)))
+            if meshy:
+                isole[-1].appoggio = True
         bm.free()
     return isole
 
@@ -374,12 +380,35 @@ def controlla(nome, files, ambiente, spostamenti=None):
     return casi
 
 
+AMMESSE = os.path.join(RADICE, "tools", "ci", "isole_ammesse.txt")
+
+
+def leggi_ammesse():
+    out = []
+    for k, r in enumerate(open(AMMESSE, encoding="utf-8")):
+        r = r.strip()
+        if not r or r.startswith("#"):
+            continue
+        p = [x.strip() for x in r.split("|")]
+        out.append((p[0], p[1], float(p[2]), p[3], k))
+    return out
+
+
+def ammesso(c, ammesse):
+    """Il motivo, se il caso è ammesso; se no stringa vuota."""
+    for m, o, mm, perche, _k in ammesse:
+        if c["modello"].startswith(m) and c["pezzo"][0].startswith(o) and c["distacco_mm"] is not None and c["distacco_mm"] <= mm:
+            return perche
+    return ""
+
+
 def main():
     a = argparse.ArgumentParser()
     a.add_argument("file", nargs="*")
     a.add_argument("--json", default="")
     a.add_argument("--elenco", action="store_true", help="stampa solo i modelli controllati")
     a.add_argument("--ambiente", action="store_true", help="i file dati come ambienti interi (per provare copie vecchie)")
+    a.add_argument("--severo", action="store_true", help="esce con 1 se ci sono casi aperti (non ammessi)")
     args = a.parse_args(sys.argv[1:])
     files = [os.path.relpath(os.path.abspath(f), GODOT) if os.path.exists(f) else f for f in args.file] or modelli()
     if args.elenco:
@@ -398,6 +427,11 @@ def main():
     # le briciole (al più 2 triangoli: pezzetti dell'esportazione o del decimatore) si contano a parte
     briciole = [c for c in tutti if c["triangoli"] <= 2]
     tutti = [c for c in tutti if c["triangoli"] > 2]
+    # gli ammessi (tools/ci/isole_ammesse.txt, col motivo)
+    ammesse = leggi_ammesse()
+    for c in tutti:
+        c["ammesso"] = ammesso(c, ammesse)
+    aperti = [c for c in tutti if not c["ammesso"]]
     # dal più visibile: i pezzi più grandi e più staccati prima; i pezzi uguali (stesso oggetto, stessa misura e stesso
     # distacco, come le piastrelle di un bordo) in una riga sola col numero
     tutti.sort(key=lambda c: -(c["dimensione_m"] * (1 + min(c["distacco_mm"] or 500, 500) / 10)))
@@ -412,16 +446,23 @@ def main():
         for k, cs in righe.items():
             c = cs[0]
             d = c["distacco_mm"]
-            if (d is None or d > 5) != sopra:
+            if (d is None or d > 5) != sopra or c["ammesso"]:
                 continue
             print("%s%-50s %s  pezzo %.3f m %s  distacco %s mm  dal vicino %s  (%d triangoli)  usato in %s" % (
                 ("x%-4d " % len(cs)) if len(cs) > 1 else "      ", c["modello"], c["pezzo"][0], c["dimensione_m"],
                 c["misure_m"], d if d is not None else ">500", c["vicino"].split("|")[-1], c["triangoli"],
                 ", ".join(c["usato_in"]) or "-"))
             print("        punto (x, y, z come in Godot): %s%s" % (c["punto"], " e altri %d" % (len(cs) - 1) if len(cs) > 1 else ""))
+    print("\n=== ammessi: %d casi (tools/ci/isole_ammesse.txt)" % (len(tutti) - len(aperti)))
+    for a in ammesse:
+        n = sum(1 for c in tutti if c["ammesso"] == a[3] and c["modello"].startswith(a[0]) and c["pezzo"][0].startswith(a[1]))
+        print("  %4d  %s | %s | fino a %.1f mm | %s" % (n, a[0], a[1], a[2], a[3]))
+    print("\nRISULTATO isole: %d casi aperti, %d ammessi, %d briciole" % (len(aperti), len(tutti) - len(aperti), len(briciole)))
     if args.json:
         with open(args.json, "w", encoding="utf-8") as f:
             json.dump({"casi": tutti, "briciole": briciole}, f, ensure_ascii=False, indent=1)
+    if args.severo and aperti:
+        sys.exit(1)
 
 
 if __name__ == "__main__":

@@ -177,10 +177,12 @@ for nome, c, d in (('buco_telaio_s', (XC1 - 0.012, BY0 - 0.025, Z_SALA + BH / 2)
                    ('buco_telaio_d', (XC1 - 0.012, BY1 + 0.025, Z_SALA + BH / 2), (0.025, 0.05, BH)),
                    ('buco_telaio_basso', (XC1 - 0.012, BY, Z_SALA + 0.025), (0.025, BW + 0.1, 0.05))):
     S('dettagli', box(nome, c, d, M['ferro'], uv=1.0))
-S('dettagli', box('buco_telaio_alto', (XC1 - 0.05, BY + 0.06, Z_SALA + BH + 0.01), (0.025, BW - 0.05, 0.05), M['ferro'], uv=1.0,
+# (spostato di 4,6 cm verso il muro: il capo appoggia al montante; prima stava staccato, controllo delle isole del 18 dicembre)
+S('dettagli', box('buco_telaio_alto', (XC1 - 0.05 + 0.0122, BY + 0.06, Z_SALA + BH + 0.01 + 0.0449), (0.025, BW - 0.05, 0.05), M['ferro'], uv=1.0,
                   rot=(math.radians(14), math.radians(-35), 0)))
 # la grata sfondata: presa a calci, è caduta dentro e sta storta sul fondo della cavità
-gm = (Matrix.Translation((XB1 - 0.5, BY + 0.03, Z_SALA + 0.055)) @ Matrix.Rotation(math.radians(7), 4, 'Z')
+# (2,1 cm più in basso: poggia sul fondo; prima stava sollevata, controllo delle isole del 18 dicembre)
+gm = (Matrix.Translation((XB1 - 0.5, BY + 0.03, Z_SALA + 0.055 - 0.0215)) @ Matrix.Rotation(math.radians(7), 4, 'Z')
       @ Matrix.Rotation(math.radians(-84), 4, 'Y'))
 S('dettagli', box('grata_cornice_a', None, (0.025, 0.05, 0.8), M['ferro'], uv=1.0, matrice=gm @ Matrix.Translation((0, -0.37, 0))))
 S('dettagli', box('grata_cornice_b', None, (0.025, 0.05, 0.8), M['ferro'], uv=1.0, matrice=gm @ Matrix.Translation((0, 0.37, 0))))
@@ -491,6 +493,15 @@ for k in range(5):
     S('dettagli', cilindro(f'corrimano_f1_staffa{k}', (X_S1 - 0.06, y, z + 0.95), 0.012, 0.12, M['ferro'], asse=(1, 0, 0), seg=8, uv=None))
 xc = Y_T1 - 0.12
 S('dettagli', tubo('corrimano_f2', [(X_S0 + 0.3, xc, Z_L1 + 0.95), (X_S0 - (N - 1) * PED, xc, Z_T + 0.95), (X_T0 + 0.4, xc, Z_T + 0.95)], 0.025, M['giallo'], rc=0.15, seg=12))
+# le staffe del corrimano di F2 nel muro nord, come quelle di F1 (prima il corrimano stava a 9,5 cm dal muro senza
+# niente che lo reggesse: controllo delle isole del 18 dicembre)
+xa_, xb_ = X_S0 + 0.3, X_S0 - (N - 1) * PED      # il tratto in salita del corrimano
+for k in range(5):
+    x = xa_ - 0.4 - k * (xa_ - xb_ - 0.8) / 4
+    z = Z_L1 + 0.95 + (xa_ - x) / (xa_ - xb_) * (Z_T - Z_L1)
+    S('dettagli', cilindro(f'corrimano_f2_staffa{k}', (x, Y_T1 - 0.06, z), 0.012, 0.12, M['ferro'], asse=(0, 1, 0), seg=8, uv=None))
+S('dettagli', cilindro('corrimano_f2_staffa5', ((X_S0 - (N - 1) * PED + X_T0 + 0.4) / 2, Y_T1 - 0.06, Z_T + 0.95), 0.012, 0.12, M['ferro'],
+                       asse=(0, 1, 0), seg=8, uv=None))
 # tubo grosso con flange: sotto il soffitto di R1, poi su per il vano scala
 tg = [(XR, Y_R0 + 0.3, 2.45), (X_S1 - 0.35, Y_R0 + 0.3, 2.45), (X_S1 - 0.35, Y_R0 + 0.3, 6.6), (X_S1 - 0.35, Y_T1 - 0.4, 6.6)]
 S('dettagli', tubo('tubo_grosso', tg, 0.16, M['tubi'], rc=0.45, seg=28, uv=1.2))

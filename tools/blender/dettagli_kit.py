@@ -536,7 +536,8 @@ def cassetta(nome, w, h, d, aperta=0, interno=False, mat=None):
             parti.append(box(f'{nome}_lev{k}', (-w / 2 + 0.06 + k * 0.04, -0.095, h * 0.15 + (0.01 if k % 3 else -0.01)), (0.01, 0.02, 0.02), M['interruttore'], uv=None))
         for k, col in enumerate(('nero', 'arancio', 'giallo', 'grigio')):
             x0 = -w / 2 + 0.1 + k * 0.06
-            parti.append(cordone(f'{nome}_f{k}', [(x0, -0.06, h * 0.08), (x0 + 0.03, -d + 0.02, -h * 0.2), (x0 - 0.02, -d - 0.08, -h * 0.5 - 0.2 * k)], 0.006, M[f'cavo_{col}'], seg=6))
+            # (il filo parte dal fondo della cassa: prima cominciava 5 cm davanti, nel vuoto; controllo delle isole del 18 dicembre)
+            parti.append(cordone(f'{nome}_f{k}', [(x0, -0.004, h * 0.08), (x0, -0.06, h * 0.08), (x0 + 0.03, -d + 0.02, -h * 0.2), (x0 - 0.02, -d - 0.08, -h * 0.5 - 0.2 * k)], 0.006, M[f'cavo_{col}'], seg=6))
     # tubo portacavi che sale
     parti.append(cordone(f'{nome}_tubo', [(w * 0.3, -0.04, h / 2), (w * 0.3, -0.04, h / 2 + 0.8)], 0.016, M['metallo_grigio'], seg=10, liscia=False))
     return parti

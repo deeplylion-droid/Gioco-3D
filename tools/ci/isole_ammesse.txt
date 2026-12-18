@@ -1,0 +1,11 @@
+# Pezzi staccati ammessi nel controllo delle isole (tools/blender/controllo_isole.py), col motivo.
+# Una riga: modello (inizio del percorso dentro godot/) | oggetto (inizio del nome) | distacco massimo in mm | motivo
+# Decisi dal coordinatore il 18 dicembre (classe C della revisione dei difetti). Le briciole di 1-2 triangoli sono
+# ammesse sempre (pezzetti dell'esportazione o del decimatore).
+assets/ambiente/sala/sala_architettura.glb | sala_pozzanghere | 3.5 | decalcomanie sollevate apposta di 3 mm sul pavimento (niente z-fighting)
+assets/ambiente/sala/sala_architettura.glb | sala_colature | 12.5 | colature sul muro sollevate apposta di 12 mm (niente z-fighting)
+assets/ambiente/sala/sala_piscina.glb | piscina_bordi | 5.5 | giunti fra le piastrelle del bordo della piscina (5 mm)
+assets/ambiente/sala/sala_torre_scivoli.glb | arrivo_bordi | 5.5 | giunti fra le piastrelle del bordo della vasca d'arrivo (5 mm)
+assets/ambiente/torre/torre_struttura.glb | torre_A_sostegni | 5.0 | sostegni sotto gli scivoli a 3-4 mm: lo scivolo è sfaccettato e il sostegno tocca il cilindro vero
+assets/ambiente/torre/torre_scivoli.glb | discesa_ | 5.0 | scivoli sui sostegni a 3-4 mm (come sopra)
+assets/ambiente/inseguimento/stendardi/stendardi.glb | stendardo_ | 3.0 | stendardi stretti nelle mollette (2,8 mm: il telo passa fra i due becchi)
