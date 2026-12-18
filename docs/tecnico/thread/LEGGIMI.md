@@ -94,3 +94,23 @@ Ne restano fuori:
 - i test, gli strumenti e le prove, che sono la radice della loro scena.
 
 I casi sicuri per altre ragioni vanno in `tools/ci/attese_albero_ammesse.txt`, con la riga «file | funzione | perché». Il test `tests/test_attese_fuori_albero.gd` toglie il nodo dall'albero a metà attesa nei quattro casi corretti. Uno di questi, le pose di lei del tunnel, si prova solo col renderer vero.
+
+## Quarta regola: un compito del pool non chiama mai il RenderingServer per avere dati indietro; dove non si può evitare, uno solo alla volta
+
+L'alta priorità non basta. Un compito che chiede gli array di una mesh (`get_faces()`, `create_convex_shape()`, `surface_get_arrays()`) tiene un thread del pool finché il thread principale non gli risponde. Il renderer, sul principale e dentro il suo mutex, a volte aspetta una compilazione di pipeline nel pool (un disegno o la liberazione di uno shader che ne ha bisogno subito). Se in quel momento tutti i thread del pool sono tenuti da compiti che aspettano il principale, la compilazione non parte mai: fermo per sempre.
+
+È successo sulla candidata 0.5.0 (b69b925a, 17 dicembre): `test_tunnel_posto_pipeline.gd` rosso sul runner. In locale, col pool forzato a 2 thread, si blocca al primo giro; a 3 e a 4 no. I compiti del tunnel erano 6 insieme (4 «facce di un arredo» e 2 «involucro lampada»).
+
+Quindi:
+- un compito del pool lavora **solo su dati già pronti**: gli array delle mesh si prendono sul principale e al compito si passano i dati;
+- dove non si può ancora evitare, **un solo compito alla volta** che chiama il RenderingServer. Così, con qualunque pool da 2 thread in su, una compilazione in coda trova sempre un thread libero.
+
+Nel tunnel (`sala_sottomarino.gd`, `_avvia_involucri` e la classe `_Fila`) tutti e 6 i lavori stanno in **un compito solo**, uno dopo l'altro. Ogni lavoro segna lo stesso compito, che si aspetta una volta sola: `_aspetta_compito` salta quelli già chiusi, e `compito_finito()` al posto di `is_task_completed` non scrive «Invalid Task ID» su un compito chiuso.
+
+Lo prova `tests/test_tunnel_posto_pipeline.gd`, in CI col pool a 4 e a 2 thread (`override.cfg` scritto nel passo e poi tolto):
+- stampa i processori e i thread del pool;
+- stampa il tempo di ogni tappa del giro;
+- la guardia scatta su «nessuna tappa nuova da 240 s», così distingue il principale fermo da un giro solo lungo;
+- controlla che non ci sia mai più di un compito del tunnel aperto.
+
+Con `PRIMA=1` (compiti a bassa priorità) il test si deve ancora bloccare. La soluzione definitiva, cioè involucri e facce salvati su file e nessun lavoro a gioco avviato, è nella lista della revisione.

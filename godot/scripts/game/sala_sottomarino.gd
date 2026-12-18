@@ -3701,6 +3701,23 @@ const FACCE_NEL_THREAD := ["res://assets/fiume_lento/tartaruga.glb", "res://asse
 		"res://assets/fiume_lento/ancora.glb", "res://assets/fiume_lento/salvagente.glb"]
 ## Mesh -> _LavoroFacce, il compito nel thread della sua prima get_faces() (il lavoro tenuto qui: il Callable non lo tiene).
 var _facce_lavori := {}
+## La fila di _avvia_involucri: tiene i lavori finché il suo compito non è chiuso (il Callable non la tiene).
+var _fila: _Fila
+
+
+## Tutti i lavori nel thread del tunnel (facce degli arredi e involucri della lampada) in UN compito solo, uno dopo
+## l'altro: ognuno chiede gli array della mesh al RenderingServer, cioè aspetta il thread principale, e così in ogni
+## momento al più un thread del pool è tenuto da un lavoro del tunnel. Con sei compiti insieme, a 2 thread, li tenevano
+## tutti mentre il renderer, sul principale e dentro il suo mutex, aspettava una compilazione di pipeline: fermo per
+## sempre (candidata 0.5.0 del 17 dicembre, test_tunnel_posto_pipeline.gd col pool a 2 thread).
+class _Fila:
+	var lavori: Array[RefCounted] = []
+	var passi: Array[Callable] = []
+
+	## Nel thread: solo chiamate (nessun operatore senza tipo: crash_operatori_thread).
+	func esegui() -> void:
+		for c: Callable in passi:
+			c.call()
 
 
 class _LavoroFacce:
@@ -3733,7 +3750,7 @@ func aspetta_facce(n: Node) -> void:
 ## passi che possono usare quelle mesh, così aspetta_facce li trova già finiti.
 func facce_in_corso() -> bool:
 	for m in _facce_lavori:
-		if not WorkerThreadPool.is_task_completed((_facce_lavori[m] as _LavoroFacce).compito):
+		if not compito_finito((_facce_lavori[m] as _LavoroFacce).compito):
 			return true
 	return false
 
@@ -3742,6 +3759,14 @@ func facce_in_corso() -> bool:
 static var _aperti := {}
 ## Quante volte il thread principale ha dovuto aspettare un compito non finito in _aspetta_compito (per i test).
 static var attese_non_finiti := 0
+## I compiti già chiusi da _aspetta_compito: i lavori della stessa fila hanno lo stesso compito, aspettato una volta sola
+## (un secondo wait_for_task_completion, o is_task_completed, su un compito chiuso scrive «Invalid Task ID»).
+static var _chiusi := {}
+
+
+## Vero se il compito [param id] è finito (o già chiuso).
+static func compito_finito(id: int) -> bool:
+	return _chiusi.has(id) or WorkerThreadPool.is_task_completed(id)
 
 
 static func compiti_in_corso() -> int:
@@ -3765,6 +3790,8 @@ static func _nuovo_compito(c: Callable, nome: String) -> int:
 ## pool occupato). Finché il compito non è finito il thread principale serve la coda del RenderingServer
 ## (force_sync) e riguarda; finito, wait_for_task_completion torna subito.
 static func _aspetta_compito(id: int) -> void:
+	if _chiusi.has(id):
+		return
 	if not WorkerThreadPool.is_task_completed(id):
 		attese_non_finiti += 1
 		while not WorkerThreadPool.is_task_completed(id):
@@ -3772,11 +3799,13 @@ static func _aspetta_compito(id: int) -> void:
 			OS.delay_usec(100)
 	WorkerThreadPool.wait_for_task_completion(id)
 	_aperti.erase(id)
+	_chiusi[id] = true
 
 
 func _avvia_involucri() -> void:
 	if not _costruendo or senza_scorciatoie or not _involucri_lavori.is_empty():
 		return
+	var fila := _Fila.new()
 	if _facce_lavori.is_empty():
 		for percorso: String in FACCE_NEL_THREAD:
 			var modello := (load(percorso) as PackedScene).instantiate()
@@ -3784,7 +3813,8 @@ func _avvia_involucri() -> void:
 				var m := (mi as MeshInstance3D).mesh
 				if m != null and not _facce_lavori.has(m):
 					var lavoro := _LavoroFacce.new(m)
-					lavoro.compito = _nuovo_compito(lavoro.esegui, "facce di un arredo")
+					fila.lavori.append(lavoro)
+					fila.passi.append(lavoro.esegui)
 					_facce_lavori[m] = lavoro
 			modello.free()
 	var l := (load(LAMPADA_GABBIA) as PackedScene).instantiate()
@@ -3793,9 +3823,17 @@ func _avvia_involucri() -> void:
 		if m == null or SottomarinoArrediA2._involucri.has(m):
 			continue
 		var lavoro := _LavoroInvolucro.new(m)
-		lavoro.compito = _nuovo_compito(lavoro.esegui, "involucro lampada")
+		fila.lavori.append(lavoro)
+		fila.passi.append(lavoro.esegui)
 		_involucri_lavori.append(lavoro)
 	l.free()
+	if fila.passi.is_empty():
+		return
+	# (un compito solo per tutti, in fila: _Fila; ogni lavoro lo segna come suo, e si aspetta una volta sola)
+	_fila = fila
+	var id := _nuovo_compito(fila.esegui, "facce e involucri del tunnel")
+	for lavoro in fila.lavori:
+		lavoro.set(&"compito", id)
 
 
 func _finisci_involucri() -> void:
@@ -3805,7 +3843,7 @@ func _finisci_involucri() -> void:
 	# li riaspettava tutti e un'uscita durante l'attesa scriveva «Invalid Task ID», ricontrollo di enigmi del 9 novembre)
 	while not _involucri_lavori.is_empty():
 		var lavoro: _LavoroInvolucro = _involucri_lavori[0]
-		while not WorkerThreadPool.is_task_completed(lavoro.compito):
+		while not compito_finito(lavoro.compito):
 			await get_tree().process_frame
 			fotogrammi += 1
 			# (il tunnel è uscito a metà: i compiti rimasti li aspetta _exit_tree)
@@ -3857,6 +3895,7 @@ func _exit_tree() -> void:
 	for m in _facce_lavori:
 		_aspetta_compito((_facce_lavori[m] as _LavoroFacce).compito)
 	_facce_lavori.clear()
+	_fila = null
 
 
 ## Mette [param n] col retro a contatto col muro dietro (con Posa): [param fuori] è la direzione fuori dal muro.
