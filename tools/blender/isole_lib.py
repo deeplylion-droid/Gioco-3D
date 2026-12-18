@@ -42,10 +42,10 @@ def isole(me):
     return sorted(gruppi.values(), key=len, reverse=True)
 
 
-def attacca_isole(me, massimo=0.05, margine=0.0005):
+def attacca_isole(me, massimo=0.05, margine=0.0005, minimo=0.002, scala=1.0):
     """Ogni isola staccata dal corpo (la più grande di misura) di più di 2 mm e meno di [param massimo] si sposta verso il pezzo
     più vicino già attaccato, fino a [param margine] da lui. Restituisce [(vertici, distanza prima in mm)] dei pezzi
-    spostati."""
+    spostati. [param scala] = metri per unità della mesh (per le mesh condivise e scalate dall'oggetto)."""
     gr = isole(me)
     if len(gr) < 2:
         return []
@@ -71,7 +71,7 @@ def attacca_isole(me, massimo=0.05, margine=0.0005):
         return i
     for a in range(len(gr)):
         for b in range(a + 1, len(gr)):
-            if radice(a) != radice(b) and min(alberi[b].find(co[i])[2] for i in gr[a]) <= 0.002:
+            if radice(a) != radice(b) and min(alberi[b].find(co[i])[2] for i in gr[a]) * scala <= minimo:
                 padre[radice(a)] = radice(b)
     uniti = {}
     for a, g in enumerate(gr):
@@ -97,11 +97,11 @@ def attacca_isole(me, massimo=0.05, margine=0.0005):
                 migliore = (d, g, i_g, j_f)
         d, g, i_g, j_f = migliore
         rimasti.remove(g)
-        if 0.002 < d < massimo:
-            spinta = (co[j_f] - co[i_g]).normalized() * (d - margine)
+        if minimo < d * scala < massimo:
+            spinta = (co[j_f] - co[i_g]).normalized() * (d - margine / scala)
             for i in g:
                 co[i] = co[i] + spinta
-            spostati.append((len(g), round(d * 1000, 1)))
+            spostati.append((len(g), round(d * scala * 1000, 1)))
         fermi |= g
     for i, v in enumerate(me.vertices):
         v.co = co[i]

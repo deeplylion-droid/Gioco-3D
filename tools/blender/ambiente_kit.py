@@ -1199,7 +1199,7 @@ def oblo(mats, nome='amb_oblo_60'):
         c.faccia([a0, a1, b1, b0], 'cornice_oblo', liscia=True)
     # anello che tiene il vetro + vetro
     c.anello((0, 0.06, 0), (0, -1, 0), OBLO_R_LUCE - 0.045, OBLO_R_LUCE - 0.004, 0.02, 'cornice_oblo', seg=40)
-    c.disco((0, 0.07, 0), (0, -1, 0), OBLO_R_LUCE - 0.01, 'vetro_oblo', seg=40, uv_disco=True)
+    c.disco((0, 0.07, 0), (0, -1, 0), OBLO_R_LUCE - 0.005, 'vetro_oblo', seg=40, uv_disco=True)   # fino al manicotto (prima a 5 mm, staccato)
     # flangia esterna
     c.anello((0, s, 0), (0, 1, 0), OBLO_R_LUCE - 0.005, OBLO_R_FLANGIA - 0.04, 0.025, 'cornice_oblo', seg=40)
     for k in range(12):
