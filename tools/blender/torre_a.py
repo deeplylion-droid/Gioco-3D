@@ -1365,7 +1365,9 @@ def vasche_raccolta(c, cl, sp, salti, tappe, aperture):
                 q.x = rx0 + 0.4 if nx > 0 else rx1 - 0.4
             col = Vector((min(max(q.x, cc.x - NUCLEO), cc.x + NUCLEO), min(max(q.y, cc.y - NUCLEO), cc.y + NUCLEO), q.z - 1.6))
             c.cilindro(col, q, 0.1, VERNICI_TORRI[t0], seg=10)
-            c.anello(col, (0, 0, 1), 0.17, 0.26, 0.14, 'metallo', seg=12)
+            # (il foro grande quanto il puntone: prima l'anello girava largo attorno, a 7 cm, e restava sospeso a 3-6 mm
+            # dal traliccio; controllo delle isole del 18 dicembre)
+            c.anello(col, (0, 0, 1), 0.1, 0.26, 0.14, 'metallo', seg=12)
             c.scatola((q.x - 0.15, q.y - 0.15, q.z - 0.04), (q.x + 0.15, q.y + 0.15, q.z), 'metallo')
         # la scaletta di servizio, dalla vasca alla pedana
         aperture.setdefault((t0, L0), []).append((lato, u - lo_side - 0.95, u - lo_side + 0.95))   # (largo: si sale anche un po' di lato)

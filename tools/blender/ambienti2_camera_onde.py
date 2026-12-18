@@ -49,6 +49,7 @@ M['neon'] = mat_emissivo('neon_azzurro', (0.25, 0.95, 1.0), 25.0)
 M['neon_spento'] = mat_pbr('neon_spento', base=(0.7, 0.7, 0.68), roughness=0.3)
 M['acqua'] = mat_acqua_nera()
 M['gonfiabile'] = mat_pbr('gonfiabile_rosa', base=(0.85, 0.25, 0.45), roughness=0.35)
+M['condotto'] = mat_pbr('condotto_scuro', base=(0.025, 0.024, 0.022), roughness=0.85)
 
 C.SMUSSO[0] = 0.012   # spigoli smussati
 statici = []
@@ -183,6 +184,12 @@ for i, xc in enumerate(NICCHIE):
     for k in range(9):
         S(g, box(f'{g}_sbarra{k}', (xc - BW / 2 + 0.15 + k * (BW - 0.3) / 8, y1, zb), (0.06, 0.08, BH), M['ruggine'], uv=0.5))
     S(g, box(f'{g}_oltre', (xc, y1 + 1.2, zb), (BW, 0.1, BH), M['cemento'], uv=2.0))
+    # il condotto dalla bocca grigliata al pannello di fondo: quattro lamiere scure, così dietro la grata c'è un vano vero e
+    # da nessun angolo si vede il vuoto attorno al pannello (decisione del coordinatore del 18 dicembre, controllo delle isole)
+    cy0, cy1 = y1 + SP - 0.01, y1 + 1.2
+    for nome_c, cc, dd in (('sx', (xc - BW / 2 - 0.02, 0, zb), (0.04, 0, BH + 0.08)), ('dx', (xc + BW / 2 + 0.02, 0, zb), (0.04, 0, BH + 0.08)),
+                           ('giu', (xc, 0, zb - BH / 2 - 0.02), (BW + 0.08, 0, 0.04)), ('su', (xc, 0, zb + BH / 2 + 0.02), (BW + 0.08, 0, 0.04))):
+        S(g, box(f'{g}_condotto_{nome_c}', (cc[0], (cy0 + cy1) / 2, cc[2]), (dd[0], cy1 - cy0, dd[2]), M['condotto'], uv=2.0))
     acq = box(f'ACQUA_nicchia_{n}', (xc, (y0 + y1) / 2 - SP / 2, ACQ_Z), (NW, ND + SP, 0.02), M['acqua'], uv=None)
     # pala: piastra con nervature, cerniera sul fondo (asse X)
     HY, HZ = y0 + 1.2, FONDO + 0.3
@@ -251,8 +258,9 @@ for i, xc in enumerate(NICCHIE):
     S('bocchette', cilindro(f'bocchetta{i}_cono', c + Vector((0, 0.18, 0)), 0.55, 0.36, M['ferro'], asse=(0, 1, 0), seg=32, r2=0.45, tappi=False))
     S('bocchette', toro(f'bocchetta{i}_bordo', c + Vector((0, 0.36, 0)), 0.46, 0.05, M['ferro'], asse=(0, 1, 0), seg=32, seg2=8))
     S('bocchette', cilindro(f'bocchetta{i}_buio', c + Vector((0, 0.02, 0)), 0.5, 0.02, mat_pbr('buio', base=(0.0, 0.0, 0.0), roughness=1.0), asse=(0, 1, 0), seg=32, uv=None))
+    # (le alette 6 mm più larghe per parte: entrano nel cono; prima ne restavano a 3 mm, controllo delle isole del 18 dicembre)
     for k in range(-3, 4):
-        S('bocchette', box(f'bocchetta{i}_al{k}', c + Vector((0, 0.3, k * 0.12)), (0.86 * math.cos(math.asin(min(abs(k * 0.12) / 0.45, 0.99))), 0.03, 0.05), M['ruggine'], uv=None, rot=(math.radians(30), 0, 0)))
+        S('bocchette', box(f'bocchetta{i}_al{k}', c + Vector((0, 0.3, k * 0.12)), (0.86 * math.cos(math.asin(min(abs(k * 0.12) / 0.45, 0.99))) + 0.012, 0.03, 0.05), M['ruggine'], uv=None, rot=(math.radians(30), 0, 0)))
     for o in flangia(f'bocchetta{i}_fl', c + Vector((0, 0.03, 0)), (0, 1, 0), 0.62, M['ferro'], 0.05, 12, M['ruggine']):
         S('bocchette', o)
     empty(f'ARIA_bocchetta_{i + 1}', c + Vector((0, 0.5, 0)), rot=(math.radians(-90), 0, 0))
