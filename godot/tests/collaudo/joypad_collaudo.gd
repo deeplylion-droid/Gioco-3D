@@ -48,7 +48,8 @@ func _p() -> Player:
 
 
 func _arriva(vecchio: int) -> bool:
-	for i in 60 * 300:
+	var t0 := Time.get_ticks_msec()
+	while Time.get_ticks_msec() - t0 < 600000:
 		await get_tree().process_frame
 		var s := get_tree().current_scene
 		var g := GameState.player
@@ -77,31 +78,59 @@ func _run() -> void:
 	GameState.save_to_disk = false
 	print("JP: F9 risalita: %s" % MenuProva.parti(get_tree(), "risalita"))
 	if not await _arriva(0):
-		print("JP: non arrivato")
+		var g := GameState.player
+		print("JP: non arrivato: scena %s, giocatore %s, input %s, morendo %s, ripristino %s" % [get_tree().current_scene.name if get_tree().current_scene else "-",
+				g != null, g.input_enabled if g and is_instance_valid(g) else "-", GameState.is_dying, GameState.is_restoring()])
 		Game.esci(1)
 		return
 	await _fisica(60)
 	var p := _p()
 	print("JP: arrivato, giocatore %s, zaino %s, joypad %s" % [p.global_position.snappedf(0.1), p.water_pack.equipped if p.water_pack else "-", Tasti.usa_joypad()])
-	# --- muoversi, correre con L3
+	# --- muoversi, correre con L3: ogni tratto dallo stesso punto e verso il lato più libero (16 direzioni)
+	var start := p.global_position
+	var sp := p.get_world_3d().direct_space_state
+	var best_yaw := 0.0
+	var best := 0.0
+	for k in 16:
+		var yaw := TAU * k / 16.0
+		var d := Vector3(-sin(yaw), 0.0, -cos(yaw))
+		var h := sp.intersect_ray(PhysicsRayQueryParameters3D.create(start + Vector3.UP, start + Vector3.UP + d * 20.0, Layers.WORLD))
+		var l := 20.0 if h.is_empty() else start.distance_to(h.position)
+		if l > best:
+			best = l
+			best_yaw = yaw
+	print("JP: tratti verso yaw %.0f gradi, spazio libero %.1f m" % [rad_to_deg(best_yaw), best])
+	p.teleport(start, best_yaw, 0.0)
+	await _fisica(10)
 	_asse(JOY_AXIS_LEFT_Y, -1.0)
 	var v_c := await _cammina("levetta sinistra avanti", 1.0)
 	print("JP: dispositivo dopo la levetta: joypad %s" % Tasti.usa_joypad())
 	if not Tasti.usa_joypad():
 		_difetto("la levetta non fa passare al joypad")
+	_asse(JOY_AXIS_LEFT_Y, 0.0)
+	await _fisica(20)
+	p.teleport(start, best_yaw, 0.0)
+	await _fisica(10)
+	_asse(JOY_AXIS_LEFT_Y, -1.0)
+	await _fisica(10)
 	await _premi(JOY_BUTTON_LEFT_STICK)
+	print("JP: dopo L3: corre %s" % p.sta_correndo())
 	var v_r := await _cammina("dopo L3, levetta ancora avanti (corre)", 1.0)
 	if v_r < v_c * 1.2:
 		_difetto("L3 non fa correre (%.2f contro %.2f m/s)" % [v_r, v_c])
 	_asse(JOY_AXIS_LEFT_Y, 0.0)
 	await _fisica(30)
 	print("JP: levetta al centro: corre ancora %s" % p.sta_correndo())
+	p.teleport(start, best_yaw, 0.0)
+	await _fisica(10)
 	_asse(JOY_AXIS_LEFT_Y, -1.0)
 	var v_c2 := await _cammina("di nuovo avanti senza L3", 1.0)
 	if v_c2 > v_c * 1.15:
 		_difetto("la corsa non finisce con la levetta al centro (%.2f m/s)" % v_c2)
 	_asse(JOY_AXIS_LEFT_Y, 0.0)
 	await _fisica(30)
+	p.teleport(start, best_yaw, 0.0)
+	await _fisica(10)
 	# --- guardare con la levetta destra, sensibilità 1 e 2
 	for s in [1.0, 2.0]:
 		Grafica.imposta("sensibilita_levetta", s)
@@ -154,7 +183,7 @@ func _run() -> void:
 		_difetto("RT non spruzza")
 	_asse(JOY_AXIS_TRIGGER_LEFT, 1.0)
 	await _fisica(20)
-	print("JP: LT: aspira %s (aspira davvero solo puntando l'acqua: qui è l'azione premuta: %s)" % [p.is_sucking, Input.is_action_pressed(&"suck")])
+	print("JP: LT: aspira %s (aspira davvero solo puntando l'acqua: qui è l'azione premuta: %s)" % [pack.is_sucking, Input.is_action_pressed(&"suck")])
 	if not Input.is_action_pressed(&"suck"):
 		_difetto("LT non preme l'azione aspira")
 	_asse(JOY_AXIS_TRIGGER_LEFT, 0.0)

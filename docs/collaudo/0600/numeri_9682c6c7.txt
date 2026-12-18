@@ -1,0 +1,223 @@
+Collaudo 0.6.0 sulla 9682c6c7, numeri (stato al 18 dicembre, 11:45 UTC).
+IC:   prendere_zaino_tastiera: disegno prendere, tasto «E», joypad false, 1280x720
+IC:   prendere_zaino_joypad: disegno prendere, tasto «X», joypad true, 1280x720
+IC:   prendere_oggetto_tastiera: disegno prendere, tasto «E», joypad false, 1280x720
+IC:   prendere_oggetto_joypad: disegno prendere, tasto «X», joypad true, 1280x720
+IC:   mirino_puntino_tastiera: disegno , tasto «», joypad false, 1280x720
+IC:   mirino_puntino_joypad: disegno , tasto «», joypad true, 1280x720
+IC:   aprire_porta_tastiera: disegno aprire, tasto «E», joypad false, 1280x720
+IC:   aprire_porta_joypad: disegno aprire, tasto «X», joypad true, 1280x720
+IC:   manca_tessera_tastiera: disegno manca_tessera, tasto «», joypad false, 1280x720
+IC:   manca_tessera_joypad: disegno manca_tessera, tasto «», joypad true, 1280x720
+IC:   tessera_tastiera: disegno tessera, tasto «E», joypad false, 1280x720
+IC:   tessera_joypad: disegno tessera, tasto «X», joypad true, 1280x720
+IC:   chiudere_portello_tastiera: disegno chiudere, tasto «E», joypad false, 1280x720
+IC:   chiudere_portello_joypad: disegno chiudere, tasto «X», joypad true, 1280x720
+IC:   prendere_zaino_tastiera: disegno prendere, tasto «E», joypad false, 1920x1080
+IC:   prendere_zaino_joypad: disegno prendere, tasto «X», joypad true, 1920x1080
+IC:   prendere_oggetto_tastiera: disegno prendere, tasto «E», joypad false, 1920x1080
+IC:   prendere_oggetto_joypad: disegno prendere, tasto «X», joypad true, 1920x1080
+IC:   mirino_puntino_tastiera: disegno , tasto «», joypad false, 1920x1080
+IC:   mirino_puntino_joypad: disegno , tasto «», joypad true, 1920x1080
+IC:   aprire_porta_tastiera: disegno aprire, tasto «E», joypad false, 1920x1080
+IC:   aprire_porta_joypad: disegno aprire, tasto «X», joypad true, 1920x1080
+IC:   manca_tessera_tastiera: disegno manca_tessera, tasto «», joypad false, 1920x1080
+IC:   manca_tessera_joypad: disegno manca_tessera, tasto «», joypad true, 1920x1080
+IC:   tessera_tastiera: disegno tessera, tasto «E», joypad false, 1920x1080
+IC:   tessera_joypad: disegno tessera, tasto «X», joypad true, 1920x1080
+IC:   chiudere_portello_tastiera: disegno chiudere, tasto «E», joypad false, 1920x1080
+IC:   chiudere_portello_joypad: disegno chiudere, tasto «X», joypad true, 1920x1080
+== cartelli
+cartelli_720.log:CA: scatto comandi_tastiera_0_5s: cartello (24,522 647x174) alfa 1.00, messaggio -, disegno  -, schermo (1280.0, 720.0)
+cartelli_720.log:CA: scatto comandi_tastiera_sfumata: cartello (24,522 647x174) alfa 0.43, messaggio -, disegno  -, schermo (1280.0, 720.0)
+cartelli_720.log:CA: scatto comandi_tastiera_finito: cartello - alfa 0.00, messaggio -, disegno  -, schermo (1280.0, 720.0)
+cartelli_720.log:CA: scatto comandi_joypad_0_5s: cartello (24,522 589x174) alfa 1.00, messaggio -, disegno  -, schermo (1280.0, 720.0)
+cartelli_720.log:CA: scatto comandi_joypad_sfumata: cartello (24,522 589x174) alfa 0.43, messaggio -, disegno  -, schermo (1280.0, 720.0)
+cartelli_720.log:CA: scatto comandi_joypad_finito: cartello - alfa 0.00, messaggio -, disegno  -, schermo (1280.0, 720.0)
+cartelli_720.log:CA: scatto zaino_tastiera_0_5s: cartello (24,522 214x174) alfa 1.00, messaggio -, disegno  -, schermo (1280.0, 720.0)
+cartelli_720.log:CA: scatto zaino_tastiera_sfumata: cartello (24,522 214x174) alfa 0.43, messaggio -, disegno  -, schermo (1280.0, 720.0)
+cartelli_720.log:CA: scatto zaino_tastiera_finito: cartello - alfa 0.00, messaggio -, disegno  -, schermo (1280.0, 720.0)
+cartelli_720.log:CA: scatto zaino_joypad_0_5s: cartello (24,522 214x174) alfa 1.00, messaggio -, disegno  -, schermo (1280.0, 720.0)
+cartelli_720.log:CA: scatto zaino_joypad_sfumata: cartello (24,522 214x174) alfa 0.43, messaggio -, disegno  -, schermo (1280.0, 720.0)
+cartelli_720.log:CA: scatto zaino_joypad_finito: cartello - alfa 0.00, messaggio -, disegno  -, schermo (1280.0, 720.0)
+cartelli_720.log:CA: scatto zaino_con_messaggio_e_disegno_tastiera: cartello (24,522 214x174) alfa 1.00, messaggio (0,570 1280x40), disegno prendere (520,400 240x124), schermo (1280.0, 720.0)
+cartelli_720.log:CA: scatto zaino_con_messaggio_e_disegno_joypad: cartello (24,522 214x174) alfa 1.00, messaggio (0,570 1280x40), disegno prendere (520,400 240x124), schermo (1280.0, 720.0)
+cartelli_720.log:CA: scatto cambio_prima_tastiera: cartello (24,522 647x174) alfa 1.00, messaggio (0,570 1280x40), disegno prendere (520,400 240x124), schermo (1280.0, 720.0)
+cartelli_720.log:CA: scatto cambio_dopo_joypad: cartello (24,522 589x174) alfa 1.00, messaggio (0,570 1280x40), disegno prendere (520,400 240x124), schermo (1280.0, 720.0)
+cartelli_720.log:CA: finito
+cartelli_1080.log:CA: scatto comandi_tastiera_0_5s: cartello (24,522 647x174) alfa 1.00, messaggio -, disegno  -, schermo (1280.0, 720.0)
+cartelli_1080.log:CA: scatto comandi_tastiera_sfumata: cartello (24,522 647x174) alfa 0.43, messaggio -, disegno  -, schermo (1280.0, 720.0)
+cartelli_1080.log:CA: scatto comandi_tastiera_finito: cartello - alfa 0.00, messaggio -, disegno  -, schermo (1280.0, 720.0)
+cartelli_1080.log:CA: scatto comandi_joypad_0_5s: cartello (24,522 589x174) alfa 1.00, messaggio -, disegno  -, schermo (1280.0, 720.0)
+cartelli_1080.log:CA: scatto comandi_joypad_sfumata: cartello (24,522 589x174) alfa 0.43, messaggio -, disegno  -, schermo (1280.0, 720.0)
+cartelli_1080.log:CA: scatto comandi_joypad_finito: cartello - alfa 0.00, messaggio -, disegno  -, schermo (1280.0, 720.0)
+cartelli_1080.log:CA: scatto zaino_tastiera_0_5s: cartello (24,522 214x174) alfa 1.00, messaggio -, disegno  -, schermo (1280.0, 720.0)
+cartelli_1080.log:CA: scatto zaino_tastiera_sfumata: cartello (24,522 214x174) alfa 0.43, messaggio -, disegno  -, schermo (1280.0, 720.0)
+cartelli_1080.log:CA: scatto zaino_tastiera_finito: cartello - alfa 0.00, messaggio -, disegno  -, schermo (1280.0, 720.0)
+cartelli_1080.log:CA: scatto zaino_joypad_0_5s: cartello (24,522 214x174) alfa 1.00, messaggio -, disegno  -, schermo (1280.0, 720.0)
+cartelli_1080.log:CA: scatto zaino_joypad_sfumata: cartello (24,522 214x174) alfa 0.43, messaggio -, disegno  -, schermo (1280.0, 720.0)
+cartelli_1080.log:CA: scatto zaino_joypad_finito: cartello - alfa 0.00, messaggio -, disegno  -, schermo (1280.0, 720.0)
+cartelli_1080.log:CA: scatto zaino_con_messaggio_e_disegno_tastiera: cartello (24,522 214x174) alfa 1.00, messaggio (0,570 1280x40), disegno prendere (520,400 240x124), schermo (1280.0, 720.0)
+cartelli_1080.log:CA: scatto zaino_con_messaggio_e_disegno_joypad: cartello (24,522 214x174) alfa 1.00, messaggio (0,570 1280x40), disegno prendere (520,400 240x124), schermo (1280.0, 720.0)
+cartelli_1080.log:CA: scatto cambio_prima_tastiera: cartello (24,522 647x174) alfa 1.00, messaggio (0,570 1280x40), disegno prendere (520,400 240x124), schermo (1280.0, 720.0)
+cartelli_1080.log:CA: scatto cambio_dopo_joypad: cartello (24,522 589x174) alfa 1.00, messaggio (0,570 1280x40), disegno prendere (520,400 240x124), schermo (1280.0, 720.0)
+cartelli_1080.log:CA: finito
+== forme (misure col renderer vero)
+forme_controllo_risalita.log:FC: risalita: forme 23, visibili con l'opzione accesa 3
+forme_controllo_risalita.log:FC: forma arancione (Risalita/StanzaPozze/Forma_arancione) in (-41.9, -5.4, 35.3), misura 0.42 m, spessore 120 mm, strati 1, visibile false, in gioco true; appoggio: Collisioni a 0 mm dal centro; dipinge anche: niente; copre: niente
+forme_controllo_risalita.log:FC: forma arancione (Risalita/StanzaPozze/@Decal@1956) in (-41.0, -5.4, 34.4), misura 0.42 m, spessore 120 mm, strati 1, visibile false, in gioco true; appoggio: Collisioni a 0 mm dal centro; dipinge anche: niente; copre: niente
+forme_controllo_risalita.log:FC: forma viola (Risalita/StanzaPozze/Forma_viola) in (-41.9, -5.4, 36.4), misura 0.42 m, spessore 120 mm, strati 1, visibile false, in gioco true; appoggio: Collisioni a 0 mm dal centro; dipinge anche: niente; copre: niente
+forme_controllo_risalita.log:FC: forma bianco_latte (Risalita/StanzaPozze/Forma_bianco_latte) in (-41.9, -5.4, 37.5), misura 0.42 m, spessore 120 mm, strati 1, visibile false, in gioco true; appoggio: Collisioni a 0 mm dal centro; dipinge anche: niente; copre: niente
+forme_controllo_risalita.log:FC: forma rosa (Risalita/StanzaPozze/Forma_rosa) in (-41.9, -5.4, 38.6), misura 0.42 m, spessore 120 mm, strati 1, visibile false, in gioco true; appoggio: Collisioni a 0 mm dal centro; dipinge anche: niente; copre: niente
+forme_controllo_risalita.log:FC: forma turchese (Risalita/StanzaPozze/Forma_turchese) in (-41.9, -5.4, 39.7), misura 0.42 m, spessore 120 mm, strati 1, visibile false, in gioco true; appoggio: Collisioni a 0 mm dal centro; dipinge anche: niente; copre: niente
+forme_controllo_risalita.log:FC: forma turchese (Risalita/StanzaPozze/@Decal@1957) in (-41.0, -5.4, 40.6), misura 0.42 m, spessore 120 mm, strati 1, visibile false, in gioco true; appoggio: Collisioni a 0 mm dal centro; dipinge anche: niente; copre: niente
+forme_controllo_risalita.log:FC: forma rosa (Risalita/StanzaPozze/@Decal@1958) in (-39.9, -5.4, 34.4), misura 0.42 m, spessore 120 mm, strati 1, visibile false, in gioco true; appoggio: Collisioni a 0 mm dal centro; dipinge anche: niente; copre: niente
+forme_controllo_risalita.log:FC: forma bianco_latte (Risalita/StanzaPozze/@Decal@1959) in (-39.9, -5.4, 40.6), misura 0.42 m, spessore 120 mm, strati 1, visibile false, in gioco true; appoggio: Collisioni a 0 mm dal centro; dipinge anche: niente; copre: niente
+forme_controllo_risalita.log:FC: forma viola (Risalita/StanzaPozze/@Decal@1960) in (-38.8, -5.4, 34.4), misura 0.42 m, spessore 120 mm, strati 1, visibile false, in gioco true; appoggio: Collisioni a 0 mm dal centro; dipinge anche: niente; copre: niente
+forme_controllo_risalita.log:FC: forma arancione (Risalita/StanzaPozze/@Decal@1961) in (-38.8, -5.4, 40.6), misura 0.42 m, spessore 120 mm, strati 1, visibile false, in gioco true; appoggio: Collisioni a 0 mm dal centro; dipinge anche: niente; copre: niente
+forme_controllo_risalita.log:FC: forma turchese (Risalita/StanzaPozze/@Decal@1962) in (-37.7, -5.4, 34.4), misura 0.42 m, spessore 120 mm, strati 1, visibile false, in gioco true; appoggio: Collisioni a 0 mm dal centro; dipinge anche: niente; copre: niente
+forme_controllo_risalita.log:FC: forma rosa (Risalita/StanzaPozze/@Decal@1963) in (-37.7, -5.4, 40.6), misura 0.42 m, spessore 120 mm, strati 1, visibile false, in gioco true; appoggio: Collisioni a 0 mm dal centro; dipinge anche: niente; copre: niente
+forme_controllo_risalita.log:FC: forma bianco_latte (Risalita/StanzaPozze/@Decal@1964) in (-35.7, -5.4, 35.3), misura 0.42 m, spessore 120 mm, strati 1, visibile false, in gioco true; appoggio: Collisioni a 0 mm dal centro; dipinge anche: niente; copre: niente
+forme_controllo_risalita.log:FC: forma bianco_latte (Risalita/StanzaPozze/@Decal@1965) in (-36.6, -5.4, 34.4), misura 0.42 m, spessore 120 mm, strati 1, visibile false, in gioco true; appoggio: Collisioni a 0 mm dal centro; dipinge anche: niente; copre: niente
+forme_controllo_risalita.log:FC: forma rosa (Risalita/StanzaPozze/@Decal@1966) in (-35.7, -5.4, 36.4), misura 0.42 m, spessore 120 mm, strati 1, visibile false, in gioco true; appoggio: Collisioni a 0 mm dal centro; dipinge anche: niente; copre: niente
+forme_controllo_risalita.log:FC: forma turchese (Risalita/StanzaPozze/@Decal@1967) in (-35.7, -5.4, 37.5), misura 0.42 m, spessore 120 mm, strati 1, visibile false, in gioco true; appoggio: Collisioni a 0 mm dal centro; dipinge anche: niente; copre: niente
+forme_controllo_risalita.log:FC: forma arancione (Risalita/StanzaPozze/@Decal@1968) in (-35.7, -5.4, 38.6), misura 0.42 m, spessore 120 mm, strati 1, visibile false, in gioco true; appoggio: Collisioni a 0 mm dal centro; dipinge anche: niente; copre: niente
+forme_controllo_risalita.log:FC: forma viola (Risalita/StanzaPozze/@Decal@1969) in (-35.7, -5.4, 39.7), misura 0.42 m, spessore 120 mm, strati 1, visibile false, in gioco true; appoggio: Collisioni a 0 mm dal centro; dipinge anche: niente; copre: niente
+forme_controllo_risalita.log:FC: forma viola (Risalita/StanzaPozze/@Decal@1970) in (-36.6, -5.4, 40.6), misura 0.42 m, spessore 120 mm, strati 1, visibile false, in gioco true; appoggio: Collisioni a 0 mm dal centro; dipinge anche: niente; copre: niente
+forme_controllo_risalita.log:FC: forma viola (Risalita/CartelloPozzeColorate/Forma_viola) in (-34.01, -4.08, 50.26), misura 0.05 m, spessore 20 mm, strati 8192, visibile true, in gioco true; appoggio: Corridoi a 8 mm dal centro; dipinge anche: ["CartelloPozze", "CartelloPozzeFaccia"]; copre: niente
+forme_controllo_risalita.log:FC: forma arancione (Risalita/CartelloPozzeColorate/Forma_arancione) in (-34.01, -4.08, 50.35), misura 0.05 m, spessore 20 mm, strati 8192, visibile true, in gioco true; appoggio: Corridoi a 8 mm dal centro; dipinge anche: ["CartelloPozze", "CartelloPozzeFaccia"]; copre: niente
+forme_controllo_risalita.log:FC: forma turchese (Risalita/CartelloPozzeColorate/Forma_turchese) in (-34.01, -4.08, 50.44), misura 0.05 m, spessore 20 mm, strati 8192, visibile true, in gioco true; appoggio: Corridoi a 8 mm dal centro; dipinge anche: ["CartelloPozze", "CartelloPozzeFaccia"]; copre: niente
+forme_controllo_risalita.log:FC: risalita: sospese 0, che dipingono anche altro 3, che coprono interattivi 0
+forme_controllo_risalita.log:FC: risalita: opzione cambiata a partita in corso: ["spenta: 0 visibili", "accesa: 3 visibili", "spenta: 0 visibili", "accesa: 3 visibili"]
+forme_controllo_risalita.log:FC: finito
+forme_controllo_sala.log:FC: sala: forme 16, visibili con l'opzione accesa 14
+forme_controllo_sala.log:FC: forma giallo (Sala/AreaBimbi/sala_struttura_gioco/Disegno/Pastelli/Forma_giallo) in (-17.33, 2.05, -14.67), misura 0.08 m, spessore 40 mm, strati 2048, visibile true, in gioco true; appoggio: sulla mesh Pastelli (centro dentro la sua scatola); dipinge anche: niente; copre: niente
+forme_controllo_sala.log:FC: forma rosso (Sala/AreaBimbi/sala_struttura_gioco/Disegno/Pastelli/Forma_rosso) in (-17.25, 1.61, -14.67), misura 0.08 m, spessore 40 mm, strati 2048, visibile true, in gioco true; appoggio: sulla mesh Pastelli (centro dentro la sua scatola); dipinge anche: niente; copre: niente
+forme_controllo_sala.log:FC: forma blu (Sala/AreaBimbi/sala_struttura_gioco/Disegno/Pastelli/Forma_blu) in (-17.18, 2.05, -14.67), misura 0.08 m, spessore 40 mm, strati 2048, visibile true, in gioco true; appoggio: sulla mesh Pastelli (centro dentro la sua scatola); dipinge anche: niente; copre: niente
+forme_controllo_sala.log:FC: forma giallo (Gioco/EnigmaAcquari/AcquarioGiallo/Forma_giallo) in (16.58, 1.22, -21.25), misura 0.32 m, spessore 80 mm, strati 1, visibile true, in gioco true; appoggio: NIENTE nello spessore (80 mm); dipinge anche: ["cilindro_base"]; copre: niente
+forme_controllo_sala.log:FC: forma verde (Gioco/EnigmaAcquari/AcquarioMisto/Forma_verde) in (12.85, 0.42, -20.98), misura 0.35 m, spessore 80 mm, strati 1, visibile false, in gioco false; appoggio: Collisione a 34 mm dal centro; dipinge anche: niente; copre: niente
+forme_controllo_sala.log:FC: forma torbida (Gioco/EnigmaAcquari/AcquarioMisto/Forma_torbida) in (12.85, 0.42, -20.98), misura 0.35 m, spessore 80 mm, strati 1, visibile true, in gioco true; appoggio: Collisione a 34 mm dal centro; dipinge anche: niente; copre: niente
+forme_controllo_sala.log:FC: forma blu (Gioco/EnigmaAcquari/AcquarioBlu/Forma_blu) in (6.02, 1.22, -21.25), misura 0.32 m, spessore 80 mm, strati 1, visibile true, in gioco true; appoggio: NIENTE nello spessore (80 mm); dipinge anche: ["cilindro_base"]; copre: niente
+forme_controllo_sala.log:FC: forma giallo (Gioco/EnigmaAcquari/Disegno/Modello/Forma_giallo) in (17.25, 3.15, -21.24), misura 0.08 m, spessore 40 mm, strati 2048, visibile true, in gioco true; appoggio: sulla mesh Modello (centro dentro la sua scatola); dipinge anche: niente; copre: niente
+forme_controllo_sala.log:FC: forma giallo (Gioco/EnigmaAcquari/Disegno/Modello/@Decal@91) in (17.44, 3.15, -21.32), misura 0.08 m, spessore 40 mm, strati 2048, visibile true, in gioco true; appoggio: sulla mesh Modello (centro dentro la sua scatola); dipinge anche: niente; copre: niente
+forme_controllo_sala.log:FC: forma blu (Gioco/EnigmaAcquari/Disegno/Modello/Forma_blu) in (17.6, 3.15, -21.43), misura 0.08 m, spessore 40 mm, strati 2048, visibile true, in gioco true; appoggio: sulla mesh Modello (centro dentro la sua scatola); dipinge anche: niente; copre: niente
+forme_controllo_sala.log:FC: forma verde (Gioco/EnigmaAcquari/Disegno/Modello/Forma_verde) in (17.4, 2.73, -21.3), misura 0.16 m, spessore 40 mm, strati 2048, visibile true, in gioco true; appoggio: sulla mesh Modello (centro dentro la sua scatola); dipinge anche: niente; copre: niente
+forme_controllo_sala.log:FC: forma giallo (Piscina/SvuotaPiscina/Forma_giallo) in (2.53, -0.45, 5.0), misura 0.20 m, spessore 60 mm, strati 1, visibile true, in gioco true; appoggio: sala_piscina_onde a 0 mm dal centro; dipinge anche: ["sala_pulsante_portello_cassetta"]; copre: niente
+forme_controllo_sala.log:FC: forma verde (Piscina/SvuotaPiscina/Forma_verde) in (2.53, -0.45, 5.0), misura 0.20 m, spessore 60 mm, strati 1, visibile false, in gioco false; appoggio: sala_piscina_onde a 0 mm dal centro; dipinge anche: ["sala_pulsante_portello_cassetta"]; copre: niente
+forme_controllo_sala.log:FC: forma giallo (Piscina/EnigmaGiocattoli/Cerchi/CerchioGiallo/Piatto/Mosaico/Forma_giallo) in (-3.9, -1.98, 3.3), misura 0.40 m, spessore 60 mm, strati 2048, visibile true, in gioco true; appoggio: sulla mesh Mosaico (centro dentro la sua scatola); dipinge anche: niente; copre: niente
+forme_controllo_sala.log:FC: forma rosso (Piscina/EnigmaGiocattoli/Cerchi/CerchioRosso/Piatto/Mosaico/Forma_rosso) in (3.9, -1.98, 3.3), misura 0.40 m, spessore 60 mm, strati 2048, visibile true, in gioco true; appoggio: sulla mesh Mosaico (centro dentro la sua scatola); dipinge anche: niente; copre: niente
+forme_controllo_sala.log:FC: forma blu (Piscina/EnigmaGiocattoli/Cerchi/CerchioBlu/Piatto/Mosaico/Forma_blu) in (-3.9, -1.97, -0.1), misura 0.40 m, spessore 60 mm, strati 2048, visibile true, in gioco true; appoggio: sulla mesh Mosaico (centro dentro la sua scatola); dipinge anche: niente; copre: niente
+forme_controllo_sala.log:FC: sala: sospese 2, che dipingono anche altro 4, che coprono interattivi 0
+forme_controllo_sala.log:FC: sala: opzione cambiata a partita in corso: ["spenta: 0 visibili", "accesa: 14 visibili", "spenta: 0 visibili", "accesa: 14 visibili"]
+forme_controllo_sala.log:FC: finito
+forme_controllo_tecnici.log:FC: tecnici: forme 6, visibili con l'opzione accesa 6
+forme_controllo_tecnici.log:FC: forma blu (Ambienti/SalaPompe/SCHEMA_pompe/Forma_blu) in (46.27, 1.53, -3.42), misura 0.22 m, spessore 40 mm, strati 2048, visibile true, in gioco true; appoggio: sulla mesh SCHEMA_pompe (centro dentro la sua scatola); dipinge anche: niente; copre: niente
+forme_controllo_tecnici.log:FC: forma giallo (Ambienti/SalaPompe/SCHEMA_pompe/Forma_giallo) in (46.27, 1.53, -2.6), misura 0.22 m, spessore 40 mm, strati 2048, visibile true, in gioco true; appoggio: sulla mesh SCHEMA_pompe (centro dentro la sua scatola); dipinge anche: niente; copre: niente
+forme_controllo_tecnici.log:FC: forma rosso (Ambienti/SalaPompe/SCHEMA_pompe/Forma_rosso) in (46.27, 1.53, -1.78), misura 0.22 m, spessore 40 mm, strati 2048, visibile true, in gioco true; appoggio: sulla mesh SCHEMA_pompe (centro dentro la sua scatola); dipinge anche: niente; copre: niente
+forme_controllo_tecnici.log:FC: forma giallo (Ambienti/SalaPompe/Forma_giallo) in (31.25, 0.15, -3.3), misura 0.28 m, spessore 60 mm, strati 1, visibile true, in gioco true; appoggio: NIENTE nello spessore (60 mm); dipinge anche: niente; copre: niente
+forme_controllo_tecnici.log:FC: forma rosso (Ambienti/SalaPompe/Forma_rosso) in (36.3, 0.15, -3.3), misura 0.28 m, spessore 60 mm, strati 1, visibile true, in gioco true; appoggio: NIENTE nello spessore (60 mm); dipinge anche: niente; copre: niente
+forme_controllo_tecnici.log:FC: forma blu (Ambienti/SalaPompe/Forma_blu) in (40.8, 0.15, -3.3), misura 0.28 m, spessore 60 mm, strati 1, visibile true, in gioco true; appoggio: NIENTE nello spessore (60 mm); dipinge anche: niente; copre: niente
+forme_controllo_tecnici.log:FC: tecnici: sospese 3, che dipingono anche altro 0, che coprono interattivi 0
+forme_controllo_tecnici.log:FC: tecnici: opzione cambiata a partita in corso: ["spenta: 0 visibili", "accesa: 6 visibili", "spenta: 0 visibili", "accesa: 6 visibili"]
+forme_controllo_tecnici.log:FC: finito
+== joypad
+PUNTO: ok  titolo: Nuova partita ha il focus
+PUNTO: ok  A su Nuova partita fa partire lo spot
+PUNTO: ok  lo spot si salta tenendo A
+PUNTO: ok  senza toccare niente si arriva alla sala (7 s)
+PUNTO: ok  i comandi arrivano da soli dopo l'apertura della sala (1.6 s), senza premere niente
+PUNTO: ok  levetta sinistra: cammina (3.12 m)
+PUNTO: ok  levetta destra: si guarda intorno (75 gradi)
+PUNTO: ok  L3: corre
+PUNTO: ok  A: salta (0.54 m)
+PUNTO: ok  B: si abbassa
+PUNTO: ok  LT aspira e RT spruzza con lo zaino (aspira true, spruzza true)
+PUNTO: ok  X: usa e raccoglie (l'azione interact)
+PUNTO: ok  Start apre la pausa
+PUNTO: ok  la croce scorre le voci fino a Comandi (3 passi)
+PUNTO: ok  A apre i comandi sopra la pausa
+PUNTO: ok  B li chiude e torna alla pausa
+PUNTO: ok  A apre l'album delle Polaroid
+PUNTO: ok  B chiude l'album e torna alla pausa
+PUNTO: ok  Start riprende il gioco
+PUNTO: ok  la scena di morte dice di tenere A («Tieni premuto A per saltare»)
+PUNTO: ok  tenendo A si salta e si riparte (1.8 s)
+PUNTO: ok  A chiude il visore delle Polaroid
+PUNTO: ok  il riepilogo del capitolo si chiude con A e torna al titolo (A dopo 4.0 s, prima che torni da solo)
+RISULTATO: 23 controlli ok, 0 falliti
+RISULTATO: 43 controlli ok, 0 falliti
+JP: F9 risalita: true
+JP: arrivato, giocatore (-1.4, -9.1, 48.9), zaino true, joypad false
+JP: levetta sinistra avanti: 2.99 m in 1.0 s (2.99 m/s)
+JP: dispositivo dopo la levetta: joypad true
+JP: dopo L3, levetta ancora avanti (corre): 1.35 m in 1.0 s (1.35 m/s)
+JP: DIFETTO L3 non fa correre (1.35 contro 2.99 m/s)
+JP: levetta al centro: corre ancora false
+JP: di nuovo avanti senza L3: 0.00 m in 1.0 s (0.00 m/s)
+JP: levetta destra tutta a destra, sensibilità 1.0: 150 gradi al secondo
+JP: levetta destra tutta a destra, sensibilità 2.0: 300 gradi al secondo
+JP: levetta destra su: beccheggio da 0.0 a 24.5 gradi
+JP: B: occhi da -7.45 a -8.13 m (accovacciato), dopo il rilascio -7.45
+JP: A: salto di 0.76 m
+JP: RT: spruzza true, serbatoio da 20.00 a 18.31
+== morti a metà preparazione
+attese_morti.log:AM: ===== F9 risalita: true
+attese_morti.log:AM: risalita: vivo, risalita pronta, torre no, tunnel no
+attese_morti.log:AM: risalita: muore adesso: risalita pronta, torre no, tunnel no
+attese_morti.log:AM: risalita: ripartito, risalita pronta, torre no, tunnel no
+attese_morti.log:AM: risalita: dopo, risalita pronta, torre no, tunnel no; oblò 3 ["ObloPersonale:(-37.2, -8.5, 49.6)", "ObloServizio:(-21.5, -3.1, 36.3)", "ObloFiume:(-2.7, -8.5, 58.0)"]; lei del tunnel -
+attese_morti.log:AM: ===== F9 torre: true
+attese_morti.log:AM: torre: vivo, risalita no, torre pronta, tunnel no
+attese_morti.log:AM: torre: muore adesso: risalita no, torre pronta, tunnel no
+attese_morti.log:AM: torre: ripartito, risalita no, torre pronta, tunnel no
+attese_morti.log:AM: torre: dopo, risalita no, torre pronta, tunnel no, tunnel costruendo true; oblò 4 ["ObloPersonale:(-37.2, -8.5, 49.6)", "ObloServizio:(-21.5, -3.1, 36.3)", "ObloFiume:(-2.7, -8.5, 58.0)", "ObloLei:(41.4, -22.9, -13.7)"]; lei del tunnel -
+attese_morti.log:AM: ===== F9 inseguimento: true
+attese_morti.log:AM: inseguimento: vivo, risalita no, torre pronta, tunnel no
+attese_morti.log:AM: inseguimento: muore adesso: risalita no, torre pronta, tunnel no
+attese_morti.log:AM: inseguimento: ripartito, risalita no, torre pronta, tunnel no
+attese_morti.log:AM: inseguimento: dopo, risalita no, torre pronta, tunnel no, tunnel costruendo true; oblò 4 ["ObloPersonale:(-37.2, -8.5, 49.6)", "ObloServizio:(-21.5, -3.1, 36.3)", "ObloFiume:(-2.7, -8.5, 58.0)", "ObloLei:(41.4, -22.9, -13.7)"]; lei del tunnel -
+attese_morti.log:AM: ===== F9 tunnel: true
+attese_morti.log:AM: tunnel: vivo, risalita no, torre no, tunnel pronta, tunnel costruendo false
+attese_morti.log:AM: tunnel: muore adesso: risalita no, torre no, tunnel pronta, tunnel costruendo false
+attese_morti.log:AM: tunnel: ripartito, risalita no, torre no, tunnel pronta, tunnel costruendo false
+attese_morti.log:AM: tunnel: dopo, risalita no, torre no, tunnel pronta, tunnel costruendo false; oblò 3 ["ObloPersonale:(-37.2, -8.5, 49.6)", "ObloServizio:(-21.5, -3.1, 36.3)", "ObloFiume:(-2.7, -8.5, 58.0)"]; lei del tunnel (33.0, -29.7, -8.0)
+attese_morti.log:AM: finito
+attese_morti_pozze.log:AM: ===== F9 pozze: true
+attese_morti_pozze.log:AM: pozze: vivo, risalita pronta, torre no, tunnel no
+attese_morti_pozze.log:AM: pozze: muore adesso: risalita pronta, torre no, tunnel no
+attese_morti_pozze.log:AM: pozze: ripartito, risalita pronta, torre no, tunnel no
+attese_morti_pozze.log:AM: pozze: dopo, risalita pronta, torre no, tunnel no; oblò 3 ["ObloPersonale:(-37.2, -8.5, 49.6)", "ObloServizio:(-21.5, -3.1, 36.3)", "ObloFiume:(-2.7, -8.5, 58.0)"]; lei del tunnel -
+attese_morti_pozze.log:AM: ===== F9 fiume: true
+attese_morti_pozze.log:AM: fiume: vivo, risalita pronta, torre no, tunnel no
+attese_morti_pozze.log:AM: fiume: muore adesso: risalita pronta, torre no, tunnel no
+attese_morti_pozze.log:AM: fiume: ripartito, risalita pronta, torre no, tunnel no
+attese_morti_pozze.log:AM: fiume: dopo, risalita pronta, torre no, tunnel no; oblò 3 ["ObloPersonale:(-37.2, -8.5, 49.6)", "ObloServizio:(-21.5, -3.1, 36.3)", "ObloFiume:(-2.7, -8.5, 58.0)"]; lei del tunnel -
+attese_morti_pozze.log:AM: finito
+  ok    esce a metà: la funzione arriva in fondo lo stesso, coi compiti aspettati (1 fotogrammi dopo)
+  ok    esce a metà: la funzione finisce lì (1 fotogrammi dopo)
+  ok    esce a metà: le pose finiscono lì (1 fotogrammi dopo)
+  ok    esce a metà: il giro finisce e non lascia luci accese sul giocatore (1 fotogrammi dopo, luci 0 -> 0)
+  ok    il giro arriva in fondo anche con la camera liberata a metà (luce sulla camera prima: 1; 3 fotogrammi)
+RISULTATO: 5 controlli ok, 0 falliti
+== posizionamento
+  stato: forme_accese
+  g) forme sui colori (43 accese) senza superficie o sopra un interattivo: 0
+  ok    nessun caso nuovo di posizionamento (0 nuovi, 64 già noti, 0 eccezioni non più trovate)
+  ok    nessun caso da correggere (0 da correggere; passano solo i casi "voluto", decisi dall'utente)
+RISULTATO: 2 controlli ok, 0 falliti
+== riscaldamento (oblò, tunnel, lancia)
+  ok  c'è il renderer vero (llvmpipe (LLVM 20.1.2, 256 bits))
+  ok  il riscaldamento finisce (82 materiali, 697 fotogrammi, 238 s)
+  ok  al più 10 pipeline che bloccano per fotogramma (il peggiore 10)
+  ok  lei si vede dietro il vetro
+  ok  nessuna compilazione che blocca quando compare (surface 0, draw 0; in sottofondo 0)
+  ok  lungo il tunnel (37 punti) nessuna compilazione che blocca
+  ok  ti giri e lei riemerge dietro: nessuna compilazione che blocca (surface 0, draw 0; in sottofondo 0)
+  ok  il getto parte e la colpisce (20.0 litri sul viso)
+  ok  spruzzandola nessuna compilazione che blocca (surface 0, draw 0; in sottofondo 0)
+  ok  nel tunnel la nebbia viola c'è (1.00)
+  ok  accendendo la nebbia viola nessuna compilazione che blocca (surface 0, draw 0; in sottofondo 0)
+  ok  guardando in basso a FOV 70, 90 e 110 (9 pose) nessuna compilazione che blocca (in sottofondo 0)
+  ok  la scena di morte della medusa, col jumpscare
+  ok  dalla presa al nero nessuna compilazione che blocca (surface 0, draw 0, canvas 0; in sottofondo 0)
+RISULTATO: 14 controlli ok, 0 falliti

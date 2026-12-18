@@ -47,6 +47,9 @@ func _run() -> void:
 	Game.pause_on_focus_loss = false
 	GameState.save_to_disk = false
 	GameState.reset_progress()
+	get_tree().change_scene_to_file("res://scenes/ui/menu_principale.tscn")
+	for i in 60:
+		await get_tree().physics_frame
 	print("CG: F9 inizio: %s" % MenuProva.parti(get_tree(), "inizio"))
 	await _cartello("comandi all'inizio", 600.0)
 	# lo zaino: il giocatore davanti, e lo prende
