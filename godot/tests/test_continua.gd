@@ -380,13 +380,16 @@ func _titolo_senza_e_con() -> void:
 
 
 ## A del joypad conferma la voce col focus (collaudo di ambienti-1: ui_accept aveva solo Invio, Invio del tastierino e
-## Spazio) e B chiude i Comandi (come promette la schermata; ui_cancel aveva solo Esc); nel gioco non fanno nient'altro:
-## non sono in nessuna azione del giocatore (la pausa è l'azione "pause", non ui_cancel).
+## Spazio) e B chiude i Comandi (come promette la schermata; ui_cancel aveva solo Esc). Nel gioco (dalla 0.6.0, joypad in
+## tutto il gioco) A salta e salta la scena di morte, B abbassa: nient'altro (la pausa è Start, l'azione "pause").
 func _joypad_conferma(titolo: Node) -> void:
 	for tasto in [JOY_BUTTON_A, JOY_BUTTON_B]:
 		var altre := InputMap.get_actions().filter(func(a): return not String(a).begins_with("ui_") \
 				and InputMap.action_get_events(a).any(func(e): return e is InputEventJoypadButton and (e as InputEventJoypadButton).button_index == tasto))
-		_check(altre.is_empty(), "%s del joypad non è in nessuna azione del gioco (%s)" % ["A" if tasto == JOY_BUTTON_A else "B", altre])
+		var attese: Array = [&"jump", &"skip"] if tasto == JOY_BUTTON_A else [&"crouch"]
+		altre.sort()
+		attese.sort()
+		_check(altre == attese, "%s del joypad nel gioco è solo %s (%s)" % ["A" if tasto == JOY_BUTTON_A else "B", attese, altre])
 	# i Comandi dal titolo, come la voce Comandi
 	titolo.call(&"apri_comandi")
 	for i in 3:

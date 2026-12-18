@@ -79,10 +79,10 @@ Quindi:
 
 Nel tunnel (`sala_sottomarino.gd`, `_avvia_involucri` e la classe `_Fila`) tutti e 6 i lavori stanno in **un compito solo**, uno dopo l'altro. Ogni lavoro segna lo stesso compito, che si aspetta una volta sola: `_aspetta_compito` salta quelli già chiusi, e `compito_finito()` al posto di `is_task_completed` non scrive «Invalid Task ID» su un compito chiuso.
 
-Lo prova `tests/test_tunnel_posto_pipeline.gd`, in CI col pool a 4 e a 2 thread (`override.cfg` scritto nel passo e poi tolto):
+Lo prova `tests/test_tunnel_posto_pipeline.gd`, in CI col pool a 4 thread e a 2 (con 2 giri; `override.cfg` scritto nel passo e poi tolto):
 - stampa i processori e i thread del pool;
 - stampa il tempo di ogni tappa del giro;
-- la guardia scatta su «nessuna tappa nuova da 240 s», così distingue il principale fermo da un giro solo lungo;
+- la guardia scatta su «nessuna tappa nuova da 240 s», così distingue il principale fermo da un giro solo lungo (una tappa sopra i 90 s resta verde ma scrive «tappa lenta»);
 - controlla che non ci sia mai più di un compito del tunnel aperto.
 
 Con `PRIMA=1` (compiti a bassa priorità) il test si deve ancora bloccare. La soluzione definitiva, cioè involucri e facce salvati su file e nessun lavoro a gioco avviato, è nella lista della revisione.

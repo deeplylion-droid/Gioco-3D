@@ -171,8 +171,8 @@ func _run() -> void:
 	check(comandi != null, "Comandi apre la schermata dei comandi")
 	if comandi:
 		var elenco := comandi.find_child("Elenco", true, false) as GridContainer
-		check(elenco != null and elenco.get_child_count() == SchermataComandi.RIGHE.size() * 2,
-			"ci sono tutte le righe dei comandi")
+		check(elenco != null and elenco.get_child_count() == (SchermataComandi.RIGHE.size() + 1) * 3,
+			"ci sono tutte le righe dei comandi, coi tasti di tastiera e mouse e del joypad")
 		check(_focus() == comandi.find_child("Indietro", true, false), "Indietro ha il focus")
 	check(SchermataComandi.nomi_tasti([&"move_forward", &"move_left", &"move_back", &"move_right"]) == PackedStringArray(["W", "A", "S", "D"]),
 		"muoversi: W A S D, dalla InputMap")
