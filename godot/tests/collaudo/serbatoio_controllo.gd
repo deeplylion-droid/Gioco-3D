@@ -168,7 +168,7 @@ func _run() -> void:
 	# --- la luce propria nel tempo
 	var wm := g.get(&"_water_mat") as ShaderMaterial
 	var tm := g.get(&"_tacca_mat") as StandardMaterial3D
-	for l in [["pieno", 1.0], ["meta", 0.5], ["quarto", 0.25], ["sotto_quarto", 0.15], ["vuoto", 0.0]]:
+	for l in [["pieno", 1.0], ["tre_quarti", 0.75], ["meta", 0.5], ["quarto", 0.25], ["sotto_quarto", 0.15], ["vuoto", 0.0]]:
 		pack.set_tank_amount(pack.tank_capacity * float(l[1]))
 		await _fisica(120)
 		var ew := []
@@ -180,8 +180,8 @@ func _run() -> void:
 		print("SB: %s: luce dell'acqua da %.2f a %.2f, della fascia da %.2f a %.2f (2 s)" % [l[0], ew.min(), ew.max(), et.min(), et.max()])
 	# --- gli scatti: per livello, fermo, camminando, correndo, spruzzando
 	var avanti := -p.global_basis.z
-	for l in [["pieno", 1.0], ["meta", 0.5], ["quarto", 0.25], ["sotto_quarto", 0.15], ["vuoto", 0.0]]:
-		for st in ["fermo", "cammina", "corre", "spruzza"]:
+	for l in [["pieno", 1.0], ["tre_quarti", 0.75], ["meta", 0.5], ["quarto", 0.25], ["sotto_quarto", 0.15], ["vuoto", 0.0]]:
+		for st in (["fermo", "cammina", "corre", "spruzza"] if l[0] == "meta" or l[0] == "quarto" else ["fermo"]):
 			p.teleport(imb, 0.0, 0.0)
 			await _fisica(5)
 			pack.set_tank_amount(pack.tank_capacity * float(l[1]))

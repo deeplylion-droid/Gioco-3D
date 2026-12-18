@@ -1,0 +1,136 @@
+Collaudo 0.6.0, seconda candidata 92aee53a: numeri (sonda tests/collaudo/cartelli_msg.gd, Vulkan, interni davanti allo zaino-pompa)
+
+== finestra 1280x720
+CB: disegno d'azione prendere
+CB: 1280x720_comandi_tastiera_aperto: messaggio (848,574 242x31) cartello (24,522 647x174) alfa 1.00 schermo (1280.0, 720.0)
+CB:   aria a destra del cartello 178 px, centro y messaggio 590, cartello y 522-696
+CB: 1280x720_comandi_tastiera_sfumata: messaggio (848,574 242x31) cartello (24,522 647x174) alfa 0.37 schermo (1280.0, 720.0)
+CB:   aria a destra del cartello 178 px, centro y messaggio 590, cartello y 522-696
+CB: 1280x720_comandi_tastiera scaduto: cartello visibile false, messaggio prima (848,574 242x31) dopo (848,574 242x31)
+CB: 1280x720_comandi_tastiera_scaduto: messaggio (848,574 242x31) cartello - alfa 0.00 schermo (1280.0, 720.0)
+CB: 1280x720_comandi_tastiera messaggio dopo (415,574 449x31), scarto dal centro 0 px
+CB: 1280x720_comandi_tastiera_dopo_centro: messaggio (415,574 449x31) cartello - alfa 0.00 schermo (1280.0, 720.0)
+CB: 1280x720_comandi_tastiera_cartello_sopra_messaggio: messaggio (745,574 449x31) cartello (24,522 647x174) alfa 1.00 schermo (1280.0, 720.0)
+CB:   aria a destra del cartello 74 px, centro y messaggio 590, cartello y 522-696
+CB: 1280x720_comandi_joypad_aperto: messaggio (819,574 242x31) cartello (24,522 589x174) alfa 1.00 schermo (1280.0, 720.0)
+CB:   aria a destra del cartello 206 px, centro y messaggio 590, cartello y 522-696
+CB: 1280x720_comandi_joypad_sfumata: messaggio (819,574 242x31) cartello (24,522 589x174) alfa 0.37 schermo (1280.0, 720.0)
+CB:   aria a destra del cartello 206 px, centro y messaggio 590, cartello y 522-696
+CB: 1280x720_comandi_joypad scaduto: cartello visibile false, messaggio prima (819,574 242x31) dopo (819,574 242x31)
+CB: 1280x720_comandi_joypad_scaduto: messaggio (819,574 242x31) cartello - alfa 0.00 schermo (1280.0, 720.0)
+CB: 1280x720_comandi_joypad messaggio dopo (415,574 449x31), scarto dal centro 0 px
+CB: 1280x720_comandi_joypad_dopo_centro: messaggio (415,574 449x31) cartello - alfa 0.00 schermo (1280.0, 720.0)
+CB: 1280x720_comandi_joypad_cartello_sopra_messaggio: messaggio (716,574 449x31) cartello (24,522 589x174) alfa 1.00 schermo (1280.0, 720.0)
+CB:   aria a destra del cartello 103 px, centro y messaggio 590, cartello y 522-696
+CB: 1280x720_zaino_tastiera_aperto: messaggio (632,574 242x31) cartello (24,522 214x174) alfa 1.00 schermo (1280.0, 720.0)
+CB:   aria a destra del cartello 394 px, centro y messaggio 590, cartello y 522-696
+CB: 1280x720_zaino_tastiera_sfumata: messaggio (632,574 242x31) cartello (24,522 214x174) alfa 0.37 schermo (1280.0, 720.0)
+CB:   aria a destra del cartello 394 px, centro y messaggio 590, cartello y 522-696
+CB: 1280x720_zaino_tastiera scaduto: cartello visibile false, messaggio prima (632,574 242x31) dopo (632,574 242x31)
+CB: 1280x720_zaino_tastiera_scaduto: messaggio (632,574 242x31) cartello - alfa 0.00 schermo (1280.0, 720.0)
+CB: 1280x720_zaino_tastiera messaggio dopo (415,574 449x31), scarto dal centro 0 px
+CB: 1280x720_zaino_tastiera_dopo_centro: messaggio (415,574 449x31) cartello - alfa 0.00 schermo (1280.0, 720.0)
+CB: 1280x720_zaino_tastiera_cartello_sopra_messaggio: messaggio (528,574 449x31) cartello (24,522 214x174) alfa 1.00 schermo (1280.0, 720.0)
+CB:   aria a destra del cartello 290 px, centro y messaggio 590, cartello y 522-696
+CB: 1280x720_zaino_joypad_aperto: messaggio (632,574 242x31) cartello (24,522 214x174) alfa 1.00 schermo (1280.0, 720.0)
+CB:   aria a destra del cartello 394 px, centro y messaggio 590, cartello y 522-696
+CB: 1280x720_zaino_joypad_sfumata: messaggio (632,574 242x31) cartello (24,522 214x174) alfa 0.37 schermo (1280.0, 720.0)
+CB:   aria a destra del cartello 394 px, centro y messaggio 590, cartello y 522-696
+CB: 1280x720_zaino_joypad scaduto: cartello visibile false, messaggio prima (632,574 242x31) dopo (632,574 242x31)
+CB: 1280x720_zaino_joypad_scaduto: messaggio (632,574 242x31) cartello - alfa 0.00 schermo (1280.0, 720.0)
+CB: 1280x720_zaino_joypad messaggio dopo (415,574 449x31), scarto dal centro 0 px
+CB: 1280x720_zaino_joypad_dopo_centro: messaggio (415,574 449x31) cartello - alfa 0.00 schermo (1280.0, 720.0)
+CB: 1280x720_zaino_joypad_cartello_sopra_messaggio: messaggio (528,574 449x31) cartello (24,522 214x174) alfa 1.00 schermo (1280.0, 720.0)
+CB:   aria a destra del cartello 290 px, centro y messaggio 590, cartello y 522-696
+CB: finito, difetti 0
+SCRIPT ERROR: 0
+
+== finestra 1024x768
+CB: disegno d'azione prendere
+CB: 1280x960_comandi_tastiera_aperto: messaggio (848,771 242x31) cartello (24,762 647x174) alfa 1.00 schermo (1280.0, 960.0)
+CB:   aria a destra del cartello 178 px, centro y messaggio 787, cartello y 762-936
+CB: 1280x960_comandi_tastiera_sfumata: messaggio (848,771 242x31) cartello (24,762 647x174) alfa 0.37 schermo (1280.0, 960.0)
+CB:   aria a destra del cartello 178 px, centro y messaggio 787, cartello y 762-936
+CB: 1280x960_comandi_tastiera scaduto: cartello visibile false, messaggio prima (848,771 242x31) dopo (848,771 242x31)
+CB: 1280x960_comandi_tastiera_scaduto: messaggio (848,771 242x31) cartello - alfa 0.00 schermo (1280.0, 960.0)
+CB: 1280x960_comandi_tastiera messaggio dopo (415,771 449x31), scarto dal centro 0 px
+CB: 1280x960_comandi_tastiera_dopo_centro: messaggio (415,771 449x31) cartello - alfa 0.00 schermo (1280.0, 960.0)
+CB: 1280x960_comandi_tastiera_cartello_sopra_messaggio: messaggio (745,771 449x31) cartello (24,762 647x174) alfa 1.00 schermo (1280.0, 960.0)
+CB:   aria a destra del cartello 74 px, centro y messaggio 787, cartello y 762-936
+CB: 1280x960_comandi_joypad_aperto: messaggio (819,771 242x31) cartello (24,762 589x174) alfa 1.00 schermo (1280.0, 960.0)
+CB:   aria a destra del cartello 206 px, centro y messaggio 787, cartello y 762-936
+CB: 1280x960_comandi_joypad_sfumata: messaggio (819,771 242x31) cartello (24,762 589x174) alfa 0.37 schermo (1280.0, 960.0)
+CB:   aria a destra del cartello 206 px, centro y messaggio 787, cartello y 762-936
+CB: 1280x960_comandi_joypad scaduto: cartello visibile false, messaggio prima (819,771 242x31) dopo (819,771 242x31)
+CB: 1280x960_comandi_joypad_scaduto: messaggio (819,771 242x31) cartello - alfa 0.00 schermo (1280.0, 960.0)
+CB: 1280x960_comandi_joypad messaggio dopo (415,771 449x31), scarto dal centro 0 px
+CB: 1280x960_comandi_joypad_dopo_centro: messaggio (415,771 449x31) cartello - alfa 0.00 schermo (1280.0, 960.0)
+CB: 1280x960_comandi_joypad_cartello_sopra_messaggio: messaggio (716,771 449x31) cartello (24,762 589x174) alfa 1.00 schermo (1280.0, 960.0)
+CB:   aria a destra del cartello 103 px, centro y messaggio 787, cartello y 762-936
+CB: 1280x960_zaino_tastiera_aperto: messaggio (632,771 242x31) cartello (24,762 214x174) alfa 1.00 schermo (1280.0, 960.0)
+CB:   aria a destra del cartello 394 px, centro y messaggio 787, cartello y 762-936
+CB: 1280x960_zaino_tastiera_sfumata: messaggio (632,771 242x31) cartello (24,762 214x174) alfa 0.37 schermo (1280.0, 960.0)
+CB:   aria a destra del cartello 394 px, centro y messaggio 787, cartello y 762-936
+CB: 1280x960_zaino_tastiera scaduto: cartello visibile false, messaggio prima (632,771 242x31) dopo (632,771 242x31)
+CB: 1280x960_zaino_tastiera_scaduto: messaggio (632,771 242x31) cartello - alfa 0.00 schermo (1280.0, 960.0)
+CB: 1280x960_zaino_tastiera messaggio dopo (415,771 449x31), scarto dal centro 0 px
+CB: 1280x960_zaino_tastiera_dopo_centro: messaggio (415,771 449x31) cartello - alfa 0.00 schermo (1280.0, 960.0)
+CB: 1280x960_zaino_tastiera_cartello_sopra_messaggio: messaggio (528,771 449x31) cartello (24,762 214x174) alfa 1.00 schermo (1280.0, 960.0)
+CB:   aria a destra del cartello 290 px, centro y messaggio 787, cartello y 762-936
+CB: 1280x960_zaino_joypad_aperto: messaggio (632,771 242x31) cartello (24,762 214x174) alfa 1.00 schermo (1280.0, 960.0)
+CB:   aria a destra del cartello 394 px, centro y messaggio 787, cartello y 762-936
+CB: 1280x960_zaino_joypad_sfumata: messaggio (632,771 242x31) cartello (24,762 214x174) alfa 0.37 schermo (1280.0, 960.0)
+CB:   aria a destra del cartello 394 px, centro y messaggio 787, cartello y 762-936
+CB: 1280x960_zaino_joypad scaduto: cartello visibile false, messaggio prima (632,771 242x31) dopo (632,771 242x31)
+CB: 1280x960_zaino_joypad_scaduto: messaggio (632,771 242x31) cartello - alfa 0.00 schermo (1280.0, 960.0)
+CB: 1280x960_zaino_joypad messaggio dopo (415,771 449x31), scarto dal centro 0 px
+CB: 1280x960_zaino_joypad_dopo_centro: messaggio (415,771 449x31) cartello - alfa 0.00 schermo (1280.0, 960.0)
+CB: 1280x960_zaino_joypad_cartello_sopra_messaggio: messaggio (528,771 449x31) cartello (24,762 214x174) alfa 1.00 schermo (1280.0, 960.0)
+CB:   aria a destra del cartello 290 px, centro y messaggio 787, cartello y 762-936
+CB: finito, difetti 0
+SCRIPT ERROR: 0
+
+== finestra 1920x1080
+CB: disegno d'azione prendere
+CB: 1280x720_comandi_tastiera_aperto: messaggio (848,574 242x31) cartello (24,522 647x174) alfa 1.00 schermo (1280.0, 720.0)
+CB:   aria a destra del cartello 178 px, centro y messaggio 590, cartello y 522-696
+CB: 1280x720_comandi_tastiera_sfumata: messaggio (848,574 242x31) cartello (24,522 647x174) alfa 0.37 schermo (1280.0, 720.0)
+CB:   aria a destra del cartello 178 px, centro y messaggio 590, cartello y 522-696
+CB: 1280x720_comandi_tastiera scaduto: cartello visibile false, messaggio prima (848,574 242x31) dopo (848,574 242x31)
+CB: 1280x720_comandi_tastiera_scaduto: messaggio (848,574 242x31) cartello - alfa 0.00 schermo (1280.0, 720.0)
+CB: 1280x720_comandi_tastiera messaggio dopo (415,574 449x31), scarto dal centro 0 px
+CB: 1280x720_comandi_tastiera_dopo_centro: messaggio (415,574 449x31) cartello - alfa 0.00 schermo (1280.0, 720.0)
+CB: 1280x720_comandi_tastiera_cartello_sopra_messaggio: messaggio (745,574 449x31) cartello (24,522 647x174) alfa 1.00 schermo (1280.0, 720.0)
+CB:   aria a destra del cartello 74 px, centro y messaggio 590, cartello y 522-696
+CB: 1280x720_comandi_joypad_aperto: messaggio (819,574 242x31) cartello (24,522 589x174) alfa 1.00 schermo (1280.0, 720.0)
+CB:   aria a destra del cartello 206 px, centro y messaggio 590, cartello y 522-696
+CB: 1280x720_comandi_joypad_sfumata: messaggio (819,574 242x31) cartello (24,522 589x174) alfa 0.37 schermo (1280.0, 720.0)
+CB:   aria a destra del cartello 206 px, centro y messaggio 590, cartello y 522-696
+CB: 1280x720_comandi_joypad scaduto: cartello visibile false, messaggio prima (819,574 242x31) dopo (819,574 242x31)
+CB: 1280x720_comandi_joypad_scaduto: messaggio (819,574 242x31) cartello - alfa 0.00 schermo (1280.0, 720.0)
+CB: 1280x720_comandi_joypad messaggio dopo (415,574 449x31), scarto dal centro 0 px
+CB: 1280x720_comandi_joypad_dopo_centro: messaggio (415,574 449x31) cartello - alfa 0.00 schermo (1280.0, 720.0)
+CB: 1280x720_comandi_joypad_cartello_sopra_messaggio: messaggio (716,574 449x31) cartello (24,522 589x174) alfa 1.00 schermo (1280.0, 720.0)
+CB:   aria a destra del cartello 103 px, centro y messaggio 590, cartello y 522-696
+CB: 1280x720_zaino_tastiera_aperto: messaggio (632,574 242x31) cartello (24,522 214x174) alfa 1.00 schermo (1280.0, 720.0)
+CB:   aria a destra del cartello 394 px, centro y messaggio 590, cartello y 522-696
+CB: 1280x720_zaino_tastiera_sfumata: messaggio (632,574 242x31) cartello (24,522 214x174) alfa 0.37 schermo (1280.0, 720.0)
+CB:   aria a destra del cartello 394 px, centro y messaggio 590, cartello y 522-696
+CB: 1280x720_zaino_tastiera scaduto: cartello visibile false, messaggio prima (632,574 242x31) dopo (632,574 242x31)
+CB: 1280x720_zaino_tastiera_scaduto: messaggio (632,574 242x31) cartello - alfa 0.00 schermo (1280.0, 720.0)
+CB: 1280x720_zaino_tastiera messaggio dopo (415,574 449x31), scarto dal centro 0 px
+CB: 1280x720_zaino_tastiera_dopo_centro: messaggio (415,574 449x31) cartello - alfa 0.00 schermo (1280.0, 720.0)
+CB: 1280x720_zaino_tastiera_cartello_sopra_messaggio: messaggio (528,574 449x31) cartello (24,522 214x174) alfa 1.00 schermo (1280.0, 720.0)
+CB:   aria a destra del cartello 290 px, centro y messaggio 590, cartello y 522-696
+CB: 1280x720_zaino_joypad_aperto: messaggio (632,574 242x31) cartello (24,522 214x174) alfa 1.00 schermo (1280.0, 720.0)
+CB:   aria a destra del cartello 394 px, centro y messaggio 590, cartello y 522-696
+CB: 1280x720_zaino_joypad_sfumata: messaggio (632,574 242x31) cartello (24,522 214x174) alfa 0.37 schermo (1280.0, 720.0)
+CB:   aria a destra del cartello 394 px, centro y messaggio 590, cartello y 522-696
+CB: 1280x720_zaino_joypad scaduto: cartello visibile false, messaggio prima (632,574 242x31) dopo (632,574 242x31)
+CB: 1280x720_zaino_joypad_scaduto: messaggio (632,574 242x31) cartello - alfa 0.00 schermo (1280.0, 720.0)
+CB: 1280x720_zaino_joypad messaggio dopo (415,574 449x31), scarto dal centro 0 px
+CB: 1280x720_zaino_joypad_dopo_centro: messaggio (415,574 449x31) cartello - alfa 0.00 schermo (1280.0, 720.0)
+CB: 1280x720_zaino_joypad_cartello_sopra_messaggio: messaggio (528,574 449x31) cartello (24,522 214x174) alfa 1.00 schermo (1280.0, 720.0)
+CB:   aria a destra del cartello 290 px, centro y messaggio 590, cartello y 522-696
+CB: finito, difetti 0
+SCRIPT ERROR: 0
