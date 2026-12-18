@@ -4,7 +4,7 @@ extends Node
 ## SB2:. Uso: xvfb-run ... --rendering-driver vulkan --resolution 1280x720 --fixed-fps 60 --script res://tests/run.gd --
 ##   res://tests/collaudo/serbatoio_colore.gd <cartella>
 
-const SALA := "res://scenes/sala_principale/sala_principale.tscn"
+const SALA := "res://scenes/sala_principale.tscn"
 const PARTI := ["Sala", "LuciSala", "Gioco/EnigmaAcquari"]
 var cart := ""
 var p: Player

@@ -48,7 +48,7 @@ func _centro(n: Node3D) -> Vector3:
 
 
 ## Mette il giocatore davanti a [param bersaglio] e aspetta che l'HUD mostri un disegno; vero se c'è.
-func _davanti(bersaglio: Node3D, quota_occhi := 1.6) -> bool:
+func _davanti(bersaglio: Node3D, quota_occhi := 1.6, fronte := Vector3.ZERO) -> bool:
 	var t := _centro(bersaglio)
 	_guardato = t
 	if ps:
@@ -60,6 +60,9 @@ func _davanti(bersaglio: Node3D, quota_occhi := 1.6) -> bool:
 		var h := sp.intersect_ray(PhysicsRayQueryParameters3D.create(t + d * 0.1, t + d * 3.0, Layers.WORLD))
 		dirs.append([3.0 if h.is_empty() else t.distance_to(h.position), d])
 	dirs.sort_custom(func(x, y): return x[0] > y[0])
+	if fronte != Vector3.ZERO:
+		# (davanti all'oggetto, come ci sta il giocatore: la direzione in cui guarda la sua faccia)
+		dirs.push_front([3.0, Vector3(fronte.x, 0.0, fronte.z).normalized()])
 	for dd in dirs.slice(0, 6):
 		for dist in [1.2, 0.9, 1.6]:
 			if float(dd[0]) < dist + 0.3:
@@ -100,11 +103,11 @@ func _scatta(nome: String) -> void:
 	print("IC: scatto " + riga)
 
 
-func _oggetto(nome: String, bersaglio: Node3D, atteso: String) -> void:
+func _oggetto(nome: String, bersaglio: Node3D, atteso: String, fronte := Vector3.ZERO) -> void:
 	if bersaglio == null:
 		print("IC: DIFETTO? %s: oggetto non trovato" % nome)
 		return
-	var ok := await _davanti(bersaglio)
+	var ok := await _davanti(bersaglio, 1.6, fronte)
 	var visto := String(hud.get(&"disegno_mostrato"))
 	print("IC: %s (%s): disegno %s (atteso %s)%s" % [nome, bersaglio.get_path(), visto, atteso, "" if ok and visto == atteso else "  <-- DIVERSO"])
 	for joy in [false, true]:
@@ -211,7 +214,7 @@ func _run() -> void:
 			if cas:
 				for k in 3:
 					var r := cas.find_child("Rotella%d" % (k + 1), true, false) as Node3D
-					await _oggetto("rotella_%d" % (k + 1), r, ["girare_testa", "girare_corpo", "girare_coda"][k])
+					await _oggetto("rotella_%d" % (k + 1), r, ["girare_testa", "girare_corpo", "girare_coda"][k], r.get_parent_node_3d().global_basis.z)
 			else:
 				print("IC: DIFETTO? cassaforte non trovata")
 			pl.add_item(&"radiografia", 1, "Radiografia")
