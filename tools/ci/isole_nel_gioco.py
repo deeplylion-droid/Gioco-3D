@@ -78,11 +78,15 @@ def esamina(caso, zone):
                 t = z["tri"][idx].reshape(-1, 3)
                 d, _ = kd.query(t, distance_upper_bound=0.0005)
                 proprio = np.isfinite(d).reshape(-1, 3).all(axis=1)
-                # il pezzo nel gioco: le sue mesh visibili (i triangoli suoi che non sono collisioni)
+                # il pezzo nel gioco: le sue mesh (i triangoli suoi che non sono collisioni)
                 visibile = any(nodi[z["nodo"][i]]["tipo"] != "collisione" for i in idx[proprio])
                 idx = idx[~proprio]
             else:
                 visibile = False
+            # niente i nodi col nome dell'oggetto del pezzo: nel modello il pezzo non tocca niente del suo oggetto, quindi
+            # nel gioco sono copie o altre parti dello stesso oggetto (la stessa mesh rifatta, come le travi della sala)
+            ogg = caso["pezzo"][0].split("/")[0]
+            idx = np.array([i for i in idx if not nodi[z["nodo"][i]]["nodo"].rsplit("/", 1)[-1].startswith(ogg)], dtype=np.int64)
             if not visibile:
                 esiti.append({"zona": z["nome"], "istanza": ist["nodo"], "dist": -1.0, "vicino": "", "centro": ((lo + hi) / 2).tolist(),
                               "nascosto": True})
@@ -109,8 +113,12 @@ def esamina(caso, zone):
                 if r[0] is not None and r[3] < best:
                     best = r[3]
                     vic = k // 3
+            # (le altre parti dello stesso oggetto ci sono anche nel gioco, alla distanza misurata nel modello)
+            if caso["distacco_mm"] is not None and caso["distacco_mm"] / 1000.0 < best:
+                best = caso["distacco_mm"] / 1000.0
+                vic = -1
             esiti.append({"zona": z["nome"], "istanza": ist["nodo"], "dist": best,
-                          "vicino": nodi[z["nodo"][idx[vic]]]["nodo"] if vic >= 0 else "", "centro": centro,
+                          "vicino": nodi[z["nodo"][idx[vic]]]["nodo"] if vic >= 0 else caso["vicino"], "centro": centro,
                           "checkpoint": min((math.dist(centro, c["p"]) for c in z["meta"]["checkpoint"]), default=None)})
     if not esiti:
         f = caso["modello"].replace("godot/", "")
