@@ -573,3 +573,8 @@ Alla ripartenza, nell'ordine:
 - Note della Release uguali a docs/release/v0.5.0.md su main (7913 caratteri, confronto fatto). Release precedenti intatte (v0.4.0, v0.3.25, v0.3.24 con 3 file).
 - Non verificato da qui: scaricare e avviare l'exe (i download delle Release sono bloccati dalla rete di questa macchina e non c'è scheda video).
 - Ora main è libero per i push. Base della build 3: main 3a88ef0b (albero uguale a 2071c189).
+
+### 18 dic 04:12 UTC — appunti per la 0.6.0 da enigmi e ambienti-1; via alla correzione dei runner persi
+- Appunti delle squadre per le note e il GDD in build3/appunti_note.md: forme sui colori (opzione nella scheda «Immagine», dieci forme, dove compaiono), schermo (otto icone, mirino, due cartelli, cosa resta a parole).
+- DECISIONE MIA (delega build 3): niente opzione «Aiuti a schermo» nella 0.6.0; possibile aggiunta che decide l'utente.
+- Revisione, lavori debug che perdono il runner: causa probabile la memoria (binario dell'editor + import sullo stesso runner, rss ~15 GB e swap in uso pesante → l'agente del runner non risponde). Via ad ambienti-1 per le proposte 1 (systemd-run --scope con MemoryMax/MemorySwapMax: OOM del gioco con esito e log) e 2 (nice e ionice), più la 4 se breve (log parziali in un artifact); la 3 no. Prova su lavoro/controllo-vulkan da main, un run; non si unisce in main, lo porto io nella build della revisione.
