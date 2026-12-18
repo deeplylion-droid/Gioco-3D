@@ -92,6 +92,13 @@ const ZONE := [
 			"parti": ["Approdo"]},
 ]
 const ECCEZIONI := "res://tests/posizionamento_eccezioni.json"
+## Quante forme sui colori deve trovare accese lo stato forme_accese (sotto, [method _prepara]): le 45 del gioco
+## (FormeColori; test_forme_colori le conta una per una) meno le 2 che lo stato tiene spente, la foglia del miscuglio (lo
+## stato lo decide torbido: c'è il triangolo) e la foglia della spia della piscina (accesa ma ancora gialla: c'è il sole).
+## Con meno forme accese il controllo cade: una forma che non nasce (per esempio senza schermo) non passa in silenzio
+## (revisione dei difetti, coordinatore del 18 dicembre). Chi aggiunge o toglie una forma aggiorna qui e in
+## test_forme_colori.
+const FORME_ACCESE_ATTESE := 43
 ## A che squadra va un caso: il primo prefisso del nodo (o parola nel percorso) che corrisponde, se no la zona.
 const SQUADRE := [
 	["Mascotte", "mascotte"], ["statua", "mascotte"], ["Jilly", "mascotte"], ["Medusa", "mascotte"],
@@ -309,6 +316,9 @@ func _controlla_scena(z: Dictionary) -> void:
 	prima = _trovati.size()
 	var n_forme := _forme_colori(z)
 	print("  g) forme sui colori (%d accese) senza superficie o sopra un interattivo: %d" % [n_forme, _trovati.size() - prima])
+	if String(z.get("stato", "")) == "forme_accese":
+		check(n_forme >= FORME_ACCESE_ATTESE, "forme_accese: accese %d forme sui colori (attese almeno %d, FORME_ACCESE_ATTESE)"
+				% [n_forme, FORME_ACCESE_ATTESE])
 	print("  (%.0f s)" % ((Time.get_ticks_msec() - t0) / 1000.0))
 	_radice.queue_free()
 	_corpi.clear()
