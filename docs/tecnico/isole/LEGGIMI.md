@@ -81,9 +81,21 @@ Ogni comando Godot o Blender passa da `flock /home/user/tools/render.lock`. La s
 
 L'elenco è diviso per proprietario e riporta la distanza dal checkpoint più vicino.
 
+Con `--appoggiate tools/ci/isole_appoggiate.txt` scrive anche l'elenco degli appoggiati che legge la CI. Come dato si può passare anche l'`--uscita` di un giro prima, senza le zone: rifà solo il rapporto e l'elenco.
+
+Le coppie ammesse col vicino (le righe di `isole_ammesse.txt` con 5 campi) valgono anche nel gioco. Nel modello della torre gli scivoli, i canali e le grate sono collisioni (`-col`), fuori dal controllo: il sostegno intagliato risulta lontano da tutto. Nel gioco si vede il vicino vero; se è fra quelli della riga ed è entro i suoi mm in ogni istanza, il pezzo va fra gli appoggiati con la riga come motivo.
+
+Anche l'acqua è un appoggio: i nodi `acqua_…` e i segnaposto `…_acqua` della sala (la ciambella e le paperelle galleggiano su `sala_vasca_centrale_acqua`).
+
+Sull'unione `lavoro/revisione-0601` (18 dicembre) il passo A dà 0 staccati e 0 «non so», con 142 appoggiati: `nel_gioco_revisione_0601.md`.
+
 ## Il gioco dell'intaglio della torre: 4 mm, ammessi (decisione del 18 dicembre)
 
 Pedane, sostegni, grigliati e travi della torre sono intagliati attorno agli scivoli con un booleano: lo scivolo gonfiato di `GIOCO_INTAGLIO` = 4 mm (`tools/blender/torre_a.py`). I collari dei tubi hanno 5 mm di gioco. Restano 3-4 mm fra scivolo e sostegno, ammessi in `tools/ci/isole_ammesse.txt` solo per quelle coppie: 4,5 mm per l'intaglio, 5,5 mm per i collari. Un sostegno a 6 mm o più non è ammesso e si corregge.
+
+Sull'unione del 18 dicembre c'erano sostegni a 6,3-6,7 mm. Il tubo pieno che intaglia travi e sostegni (il vuoto dentro i tubi chiusi) era il cerchio circoscritto più il gioco, e attorno ai tubi da 18 lati sporgeva fino a 6,7 mm. Ora arriva solo alla parete, 1 mm dentro i lati del tubo vero: il fuori lo dà lo scivolo gonfiato. Gli anelli dei tiranti sulle colonne avevano 12 lati contro i 16 della colonna, ed entravano 1 cm nella colonna; ora hanno 16 lati e stanno a 0,5 mm.
+
+I pezzetti di sostegno che lo scivolo stacca dal resto restano a 2-4 mm dalla grata, o dal sostegno, tagliati dallo stesso scivolo: sono ammessi fino a 4,5 mm con la loro riga.
 
 Non si stringe, provato il 18 dicembre: con l'intaglio a -1 mm il posizionamento vede 41 compenetrazioni nuove degli scivoli, a 0,5 mm ne vede 11, coi collari a 0,5 mm ne vede 3. La prova f), «scivoli che entrano in pedane, travi o sostegni», misura il tratto di spigolo nel pieno, e sotto i 4 mm uno spigolo che striscia conta per centimetri.
 

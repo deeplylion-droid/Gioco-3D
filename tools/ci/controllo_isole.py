@@ -59,7 +59,7 @@ ESCLUSI = re.compile(r"(/proposte|/scartati/|/\.godot/|/models/medusa/|/models/b
                      # sono nel gioco; decisione del coordinatore del 18 dicembre)
                      r"|/spot/|/sala_monumento\.glb$)")
 COLLISIONE = re.compile(r"(-col|-colonly|-convcolonly|_col-|-convcol)", re.I)
-ACQUA = re.compile(r"^acqua_", re.I)
+ACQUA = re.compile(r"(^acqua_|_acqua$)", re.I)  # (anche i segnaposto dell'acqua della sala, sala_..._acqua)
 MESHY = re.compile(r"^(Mesh_\d|geometry_\d)")
 
 
@@ -142,7 +142,7 @@ def oggetti(p, spost=(0, 0, 0)):
                     if vv:
                         v = np.vstack(vv)
                         v = (np.c_[v, np.ones(len(v))] @ m.T)[:, :3] + np.array(spost)
-                        mesh.append((nome, v, np.vstack(tt), bool(MESHY.match(me.get("name", ""))) or bool(ACQUA.match(nodi[r].get("name", "")))))
+                        mesh.append((nome, v, np.vstack(tt), bool(MESHY.match(me.get("name", ""))) or bool(ACQUA.search(nodi[r].get("name", "")))))
             for c in n.get("children", []):
                 pila.append((c, m))
         out.append((nodi[r].get("name", ""), mesh))

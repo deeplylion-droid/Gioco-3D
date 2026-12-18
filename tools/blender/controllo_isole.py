@@ -78,7 +78,7 @@ ESCLUSI = re.compile(r"(/proposte|/scartati/|/\.godot/|/models/medusa/|/models/b
 COLLISIONE = re.compile(r"(-col|-colonly|-convcolonly|_col-|-convcol)", re.I)
 ## Le superfici dell'acqua (acqua_*): stanno sospese apposta, al livello dell'acqua; non si segnalano, ma valgono come
 ## appoggio (i gonfiabili che galleggiano).
-ACQUA = re.compile(r"^acqua_", re.I)
+ACQUA = re.compile(r"(^acqua_|_acqua$)", re.I)  # (anche i segnaposto dell'acqua della sala, sala_..._acqua)
 
 
 def _json_gltf(p):

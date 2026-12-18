@@ -18,6 +18,7 @@ Uso: /home/user/tools/blender-venv/bin/python tools/ci/isole_nel_gioco.py isole.
 import argparse
 import json
 import math
+import os
 import sys
 
 import numpy as np
@@ -201,6 +202,39 @@ def rapporto(out, percorso):
         f.write("\n".join(L) + "\n")
 
 
+def _ammesse():
+    p = os.path.join(os.path.dirname(os.path.abspath(__file__)), "isole_ammesse.txt")
+    out = []
+    for r in open(p, encoding="utf-8"):
+        r = r.strip()
+        if r and not r.startswith("#"):
+            x = [s.strip() for s in r.split("|")]
+            if len(x) >= 5:
+                out.append(x)
+    return out
+
+
+def _nome_vicino(percorso):
+    """Il nodo del vicino nel gioco, senza i corpi e le collisioni sotto (torre_scivolo_5/StaticBody3D/CollisionShape3D)."""
+    parti = [x for x in percorso.split("|")[-1].split("/") if x]
+    while parti and (parti[-1].startswith(("StaticBody", "CollisionShape", "@"))):
+        parti.pop()
+    return parti[-1].replace("-col", "") if parti else ""
+
+
+def _coppia_ammessa(c, ammesse):
+    """La riga degli ammessi con i vicini che copre il pezzo in ogni istanza del gioco ('' se nessuna)."""
+    ist = [e for e in c["istanze"] if isinstance(e["dist"], (int, float)) and not e.get("nascosto")]
+    if not ist:
+        return ""
+    for a in ammesse:
+        m, o, mm, vicini = a[0], a[1], float(a[2]), tuple(x.strip() for x in a[3].split(","))
+        if c["modello"].replace("godot/", "").startswith(m) and c["pezzo"][0].startswith(o) and \
+                all(e["dist"] <= mm and _nome_vicino(e["vicino"]).startswith(vicini) for e in ist):
+            return "coppia ammessa: " + a[-1]
+    return ""
+
+
 def main():
     a = argparse.ArgumentParser()
     a.add_argument("isole")
@@ -232,6 +266,14 @@ def main():
         print("%-10s %-50s %-45s pezzo %.2f m  distacco nel modello %s mm  nel gioco %s  %s" % (
             esito, c["modello"], c["pezzo"][0][:45], c["dimensione_m"], c["distacco_mm"],
             ", ".join(str(i["dist"]) for i in c2["istanze"][:3]) or "-", perche), flush=True)
+    # le coppie ammesse col vicino (il gioco dell'intaglio della torre): nel modello il vicino è una collisione (-col,
+    # fuori dal controllo) e il pezzo risulta lontano da tutto; nel gioco si vede il vicino vero e la distanza
+    ammesse = _ammesse()
+    for c in out:
+        if c["esito"] == "STACCATO":
+            perche = _coppia_ammessa(c, ammesse)
+            if perche:
+                c["esito"], c["perche"] = "APPOGGIATO", perche
     if args.uscita:
         with open(args.uscita, "w", encoding="utf-8") as f:
             json.dump(out, f, ensure_ascii=False, indent=1)

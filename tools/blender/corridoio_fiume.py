@@ -211,7 +211,7 @@ def arredi(obs):
     # il cartello a disegni (onda, ciambella, freccia verso la porta), 50 cm, a 1,5 m, avvitato al muro
     lam = C.mat_pbr('cartello_lamiera', base=(0.5, 0.52, 0.52), roughness=0.5, metallic=0.7)
     st = C.mat_pbr('cartello_fiume', color=CARTELLO, roughness=0.6)
-    xc = MURO_O + 0.002
+    xc = MURO_O + 0.0005           # (a 2 mm dal muro restava staccato: controllo delle isole del 18 dicembre)
     lastra = C.box('cartello_fiume_lastra', g(xc + 0.006, Y + 1.5, 62.3), (0.012, 0.5, 0.5), lam)
     faccia = C.quad('cartello_fiume_faccia', g(xc + 0.0125, Y + 1.5, 62.3), 0.49, 0.49, normale=(1, 0, 0), mat=st)
     obs.append(C.unisci('cartello_fiume', [lastra, faccia]))
