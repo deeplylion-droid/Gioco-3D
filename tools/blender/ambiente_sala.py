@@ -686,7 +686,7 @@ def soffitto_struttura(mats):
         for i in range(n):   # rivetti sotto l'ala bassa, su due file
             x = x0 + (i + 0.5) * (x1 - x0) / n
             for yy in (y - 0.09, y + 0.09):
-                c.rivetto((x, yy, zt - 0.561), (0, 0, -1), 'ferro_cupola', r=0.013, h=0.008)
+                c.rivetto((x, yy, zt - 0.559), (0, 0, -1), 'ferro_cupola', r=0.013, h=0.008)   # incassato di 1 mm nell'ala
         m = max(1, int((x1 - x0) / 1.5))
         for i in range(1, m):   # irrigidimenti d'anima
             x = x0 + i * (x1 - x0) / m
@@ -702,12 +702,14 @@ def soffitto_struttura(mats):
             trave(cx + dx, X1, y)
         else:
             trave(X0, X1, y)
-    # condotte di ventilazione (tonde) lungo i muri est e ovest, con staffe ogni 3 m
+    # condotte di ventilazione (tonde) lungo i muri est e ovest, con staffe ogni 3 m sotto le travi: la staffa sale
+    # fino all'ala bassa (prima le staffe erano sfalsate di 1 m e finivano nel vuoto, controllo delle isole del 18
+    # dicembre, proposta 1-A approvata dal coordinatore)
     for x in (X0 + 1.2, X1 - 1.2):
         c.cilindro((x, Y0 + 0.3, zt - 1.05), (x, Y1 - 0.3, zt - 1.05), 0.32, 'metallo', seg=16, tappi=False)
-        for k in range(int(Y0) + 1, int(Y1), 3):
+        for k in range(int(Y0) + 2, int(Y1) - 1, 3):
             c.toro((x, k + 0.0, zt - 1.05), (0, 1, 0), 0.34, 0.025, 'metallo', seg=20, seg_r=4)
-            c.scatola((x - 0.03, k - 0.03, zt - 0.72), (x + 0.03, k + 0.03, zt - 0.56), 'metallo')
+            c.scatola((x - 0.03, k - 0.03, zt - 0.75), (x + 0.03, k + 0.03, zt - 0.558), 'metallo')   # dal collare all'ala bassa
     return c.crea('sala_soffitto_travi', sporco=lambda co: 0.8)
 
 
