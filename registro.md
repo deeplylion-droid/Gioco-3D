@@ -597,3 +597,8 @@ Alla ripartenza, nell'ordine:
 - Push su lavoro/candidata-0600 alle 04:58 UTC: Build del gioco 50228560577, Prova su Vulkan 50228560500. Fine attesa: Vulkan ~06:30, Build ~07:05-07:15.
 - Collaudo: mandato lo SHA coi sette punti (mirino e icone, cartelli, forme, serbatoio, joypad, attese corrette, posizionamento). Ad ambienti-2 le righe dei comandi da confermare solo se sbagliate.
 - Controllo programmato: 06:40 UTC. Tolto quello delle 04:59.
+
+### 18 dic 04:59 UTC — test_acquari a freddo: è il test che ha poco margine (mascotte)
+- Log intero della corsa 82/2: nella sezione 6 (giro giusto 2 giallo + 1 blu) cadono «il portone si apre» (controllato 10 fotogrammi dopo «verde: risolto») e «il portone è aperto» (dopo partenza+durata+0,5 s); prima il log dice «AttesaZone: torre non ancora pronta, si aspetta senza bloccare» e «torre pronta dopo 872 ms di attesa». Il portone ha aspettato la torre come previsto ed è partito 0,9 s dopo; il test gli dava 0,5 s. A --fixed-fps 60 i secondi di gioco passano più in fretta del caricamento vero della torre.
+- Corsa apposta col disco freddo (drop_caches): 84/84, torre pronta dopo 796 ms nel checkpoint: il rosso non si riproduce col solo disco freddo (la corsa 82/2 era la prima dopo unione e import di 39 file).
+- DECISO: si corregge il test (di enigmi), non il gioco. Girato a enigmi nel ramo lavoro/revisione-isole-enigmi: accettare il portone che aspetta la torre e aspettare la torre pronta prima del controllo «è aperto»; tre corse di fila, una dopo un import. Il caso del 17 dicembre con la torre pronta dopo 28 s era un'altra cosa (la base senza la correzione dei posti) e non si è più visto.
