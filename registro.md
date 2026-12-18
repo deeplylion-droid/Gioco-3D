@@ -499,3 +499,11 @@ Alla ripartenza, nell'ordine:
 ### 18 dic 00:35 UTC — build 3: i rami si riuniscono su 2071c189
 - ambienti-1: lavoro/finiture-schermo b05d6771 = schermo (+ joypad 53e23c10) + 2071c189 (unico conflitto l'uid di test_tunnel_posto_pipeline, tenuto quello della candidata). In locale check_scripts 0, test_disegni_comandi 62/0, test_menu 85/0. Build del gioco run 50193562759.
 - ambienti-2: finiture-joypad = 2071c189 + 3959b5f1 (deef5822 in locale; tenuti il suo test, il suo LEGGIMI, il mio timeout-minutes: 240), prove in corso, poi push; poi attese-fuori-albero. Sui fotogrammi neri della morte a metà costruzione (stima, non misura): la fila intera costa al più ~150-200 ms, quindi i 1012 ms sono soprattutto la ricarica della sala; da misurare nella revisione con TORRE_TEMPI e un tempo in _exit_tree.
+
+### 18 dic 00:54 UTC — build 3 e 0.6.0: tutti i rami ripartiti su 2071c189 tranne forme e lancia
+- joypad: lavoro/finiture-joypad deef5822 (= 2071c189 + 3959b5f1 + joypad), Build 50194991439. In locale: check_scripts ok, controllo_attese 12/12, test_joypad 43/0, test_joypad_giro 23/0, test_menu 85/0, test_album_polaroid 30/0, test_continua 157/0, test_tunnel_compiti_blocco 8/0, test del posto su Vulkan pool 2 GIRI=2 3/0.
+- attese fuori dall'albero: lavoro/correzione-attese-fuori-albero c811b712 (unito 2071c189; nel LEGGIMI la regola dei compiti è la «Quarta regola»), Build 50196485311. In locale: controllo_attese 12/12, controllo_attese_albero 4/4, check_scripts ok, test_attese_fuori_albero senza schermo 4/0 e Vulkan 5/0 (0 SCRIPT ERROR), tunnel_compiti_blocco 8/0, tunnel_involucri_uscita 2/0, posto pool 2 3/0.
+- schermo: b05d6771, Build 50193562759 (da prima).
+- lancia (mascotte, 00:49): i 4 materiali del serbatoio nel riscaldamento; «16 pipeline al pezzo lancia» ora 10 al peggio; «draw 1» di lei nel tunnel a posto; resta il «draw 1» con lei dietro l'oblò (13 ok, 1 KO), sonda in corso sui pezzi uno alla volta. Poi unione di 2071c189 e un push.
+- forme (enigmi): via dato alle 00:32, non ancora spinto.
+- torre con la correzione vecchia (run 50167097933): job «failure» alle 00:26 senza log né artifact (runner perso dopo ~2 h 10 min, probabilmente memoria): nessun dato, chiuso.
