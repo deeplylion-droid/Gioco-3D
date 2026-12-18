@@ -199,17 +199,18 @@ func show_message(text: String) -> void:
 	_message.text = tr(text)
 	_message.modulate.a = 1.0
 	_msg_left = message_time
-	_posa_messaggio()
+	_posa_messaggio(true)
 
 
 ## Un messaggio non sta mai sotto un cartello (collaudo della 0.6.0: col cartello dei comandi aperto «Raccolto: …» si
 ## leggeva a metà). Finché il cartello si vede, anche mentre sfuma, la riga va nello spazio libero alla sua destra, alla
 ## stessa altezza, con almeno [constant ARIA_CARTELLO] px d'aria (sopra il cartello finirebbe sul disegno del comando
-## sotto il mirino); senza cartello torna al centro.
+## sotto il mirino). Quando il cartello sparisce, un messaggio visibile resta dov'è finché finisce: il messaggio dopo
+## torna al centro ([param solo_messaggio_nuovo] vero da show_message). Si sposta solo se un cartello gli compare sopra.
 const ARIA_CARTELLO := 12.0
 
 
-func _posa_messaggio() -> void:
+func _posa_messaggio(solo_messaggio_nuovo := false) -> void:
 	# anche la macchia scura dietro il disegno del comando (sotto il mirino) a 16:9 scendeva 2 cm dentro il cartello:
 	# finché il cartello si vede, finisce sul suo bordo alto
 	# e il disegno del comando (alto 124 px) a 16:9 ci entrava di 3 px: finché il cartello si vede sale quel poco
@@ -228,7 +229,8 @@ func _posa_messaggio() -> void:
 		_message.offset_top = -40
 		_message.offset_bottom = 40
 		_message.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	else:
+	elif solo_messaggio_nuovo or _msg_left <= 0.0:
+		# un messaggio che si sta leggendo non salta al centro quando il cartello sparisce: ci torna il prossimo
 		_message.offset_left = 0
 		_message.offset_right = 0
 		_message.offset_top = -20

@@ -75,10 +75,18 @@ func _run() -> void:
 						tex = (t as NinePatchRect).texture
 					if tex and tex.resource_path.contains("tasto"):
 						check(tex.resource_path.ends_with("_scuro.png"), "%s, cartello %s: disegno del tasto scuro" % [forma, voci[0]], tex.resource_path)
-		# 3. senza cartello il messaggio torna al centro
+		# 3. il cartello scade mentre si legge un messaggio: il messaggio resta dov'è; quello dopo è al centro
+		hud.mostra_cartello(Hud.CARTELLO_COMANDI, 5.0)
+		hud.show_message(MESSAGGI[0])
+		await get_tree().process_frame
+		await get_tree().process_frame
+		var prima := hud.rettangolo_messaggio()
 		hud.set(&"_cartello_left", 0.001)
 		await get_tree().process_frame
 		await get_tree().process_frame
+		check(hud.cartello() == null and hud.rettangolo_messaggio().is_equal_approx(prima),
+				"%s: il cartello scade, il messaggio visibile non si sposta" % forma, "%s -> %s" % [prima, hud.rettangolo_messaggio()])
+		check(is_equal_approx((hud.get(&"_comando") as Control).offset_top, -60.0), "%s: il disegno del comando torna subito al suo posto" % forma)
 		hud.show_message(MESSAGGI[0])
 		await get_tree().process_frame
 		var r0 := hud.rettangolo_messaggio()
