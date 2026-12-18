@@ -534,3 +534,7 @@ Alla ripartenza, nell'ordine:
 - lavoro/finiture-joypad deef5822: Build 50194991439 completed/success (00:44 → 02:47 UTC), verificato da me con l'API; dentro il passo Vulkan col test del posto a 4 e a 2 thread.
 - In corso: schermo b05d6771 (50193562759), forme 71b77ff0 (50198700959), lancia d6d26169 (50207080612), attese fuori dall'albero c811b712 (50196485311).
 - CI della Release su main (50205395621): alle 02:49 UTC al passo 104 (controllo di posizionamento), senza rossi.
+
+### 18 dic 03:01 UTC — attese fuori dall'albero VERDE; primi due lavori della revisione ad ambienti-2
+- lavoro/correzione-attese-fuori-albero c811b712: Build 50196485311 completed success. Con il joypad (deef5822) sono due rami pronti per la 0.6.0 sulla base 2071c189.
+- Revisione generale (compito 5), avviata sui punti già noti con ambienti-2 libera: (1) misura del fotogramma di 1012 ms a schermo nero nella morte a metà costruzione (fila in _exit_tree o ricarica della sala; confronto con b69b925a), solo numeri; (2) controllo dei pezzi staccati DENTRO i modelli generati dai nostri script (isole della mesh che non toccano niente entro 2 mm): elenco dei casi, niente correzioni finché non decido caso per caso. Rami a parte da 2071c189, niente CI per ora.
