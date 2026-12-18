@@ -204,16 +204,24 @@ def rapporto(out, percorso):
 def main():
     a = argparse.ArgumentParser()
     a.add_argument("isole")
-    a.add_argument("zone", nargs="+")
+    a.add_argument("zone", nargs="*")
     a.add_argument("--uscita", default="")
     a.add_argument("--sopra_mm", type=float, default=5.0)
     a.add_argument("--rapporto", default="")
+    a.add_argument("--appoggiate", default="", help="scrive l'elenco degli appoggiati nel gioco per tools/ci/controllo_isole.py")
     args = a.parse_args(sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else sys.argv[1:])
     with open(args.isole, encoding="utf-8") as f:
-        casi = json.load(f)["casi"]
+        dati = json.load(f)
+    # (un elenco di esiti già fatti, --uscita di un giro prima: solo il rapporto e gli appoggiati)
+    if isinstance(dati, list):
+        out = dati
+        args.uscita = ""
+        casi = []
+    else:
+        casi = dati["casi"]
+        out = []
     casi = [c for c in casi if c["distacco_mm"] is None or c["distacco_mm"] > args.sopra_mm]
-    zone = [carica_zona(p) for p in args.zone]
-    out = []
+    zone = [carica_zona(p) for p in args.zone] if casi else []
     for c in casi:
         esito, perche, es = esamina(c, zone)
         c2 = {k: c[k] for k in c if k not in ("vertici", "triangoli_idx")}
@@ -229,6 +237,24 @@ def main():
             json.dump(out, f, ensure_ascii=False, indent=1)
     if args.rapporto:
         rapporto(out, args.rapporto)
+    if args.appoggiate:
+        righe = ["# Pezzi staccati nel modello ma appoggiati nel gioco montato (il sostegno sta fuori dal modello: una parte fatta",
+                 "# in GDScript, un altro file, una collisione). Generato da tools/ci/isole_nel_gioco.py --appoggiate; lo legge",
+                 "# tools/ci/controllo_isole.py. Una riga: modello | oggetto | centro del pezzo (x y z, ±3 cm) | motivo",
+                 "# (il vicino nel gioco e la distanza). Da rigenerare quando cambiano i modelli o le zone (LEGGIMI delle isole)."]
+        visti = set()
+        for c in sorted(out, key=lambda c: (c["modello"], c["pezzo"][0], c["punto"])):
+            if c["esito"] != "APPOGGIATO":
+                continue
+            i = min(c["istanze"], key=lambda e: e["dist"] if isinstance(e["dist"], (int, float)) else 1e9)
+            k = (c["modello"], c["pezzo"][0].split("/")[0], tuple(c["punto"]))
+            if k in visti:
+                continue
+            visti.add(k)
+            righe.append("%s | %s | %.3f %.3f %.3f | appoggiato nel gioco su %s (%s mm)" % (
+                c["modello"], k[1], c["punto"][0], c["punto"][1], c["punto"][2], i["vicino"].split("/")[-1] or "-", i["dist"]))
+        with open(args.appoggiate, "w", encoding="utf-8") as f:
+            f.write("\n".join(righe) + "\n")
 
 
 if __name__ == "__main__":

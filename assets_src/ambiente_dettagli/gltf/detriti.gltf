@@ -919,11 +919,11 @@
    "primitives": [
     {
      "attributes": {
-      "POSITION": 137,
-      "NORMAL": 138,
-      "TEXCOORD_0": 139
+      "POSITION": 161,
+      "NORMAL": 162,
+      "TEXCOORD_0": 163
      },
-     "indices": 140,
+     "indices": 164,
      "material": 11
     }
    ]
@@ -933,11 +933,11 @@
    "primitives": [
     {
      "attributes": {
-      "POSITION": 141,
-      "NORMAL": 142,
-      "TEXCOORD_0": 143
+      "POSITION": 165,
+      "NORMAL": 166,
+      "TEXCOORD_0": 167
      },
-     "indices": 144,
+     "indices": 168,
      "material": 11
     }
    ]
@@ -947,11 +947,11 @@
    "primitives": [
     {
      "attributes": {
-      "POSITION": 145,
-      "NORMAL": 146,
-      "TEXCOORD_0": 147
+      "POSITION": 169,
+      "NORMAL": 170,
+      "TEXCOORD_0": 171
      },
-     "indices": 148,
+     "indices": 172,
      "material": 12
     }
    ]
@@ -3072,6 +3072,108 @@
    "componentType": 5123,
    "count": 516,
    "type": "SCALAR"
+  },
+  {
+   "bufferView": 161,
+   "componentType": 5126,
+   "count": 312,
+   "max": [
+    0.30606019496917725,
+    0.032145023345947266,
+    0.2412446141242981
+   ],
+   "min": [
+    -0.16301462054252625,
+    -0.006500000134110451,
+    -0.27579861879348755
+   ],
+   "type": "VEC3"
+  },
+  {
+   "bufferView": 162,
+   "componentType": 5126,
+   "count": 312,
+   "type": "VEC3"
+  },
+  {
+   "bufferView": 163,
+   "componentType": 5126,
+   "count": 312,
+   "type": "VEC2"
+  },
+  {
+   "bufferView": 164,
+   "componentType": 5123,
+   "count": 504,
+   "type": "SCALAR"
+  },
+  {
+   "bufferView": 165,
+   "componentType": 5126,
+   "count": 354,
+   "max": [
+    0.24681231379508972,
+    0.029146837070584297,
+    0.11804766207933426
+   ],
+   "min": [
+    -0.35873717069625854,
+    -0.006500000134110451,
+    -0.371159166097641
+   ],
+   "type": "VEC3"
+  },
+  {
+   "bufferView": 166,
+   "componentType": 5126,
+   "count": 354,
+   "type": "VEC3"
+  },
+  {
+   "bufferView": 167,
+   "componentType": 5126,
+   "count": 354,
+   "type": "VEC2"
+  },
+  {
+   "bufferView": 168,
+   "componentType": 5123,
+   "count": 576,
+   "type": "SCALAR"
+  },
+  {
+   "bufferView": 169,
+   "componentType": 5126,
+   "count": 510,
+   "max": [
+    0.32159921526908875,
+    0.02510513737797737,
+    0.2812471389770508
+   ],
+   "min": [
+    -0.2801252603530884,
+    -0.006500000599771738,
+    -0.31349751353263855
+   ],
+   "type": "VEC3"
+  },
+  {
+   "bufferView": 170,
+   "componentType": 5126,
+   "count": 510,
+   "type": "VEC3"
+  },
+  {
+   "bufferView": 171,
+   "componentType": 5126,
+   "count": 510,
+   "type": "VEC2"
+  },
+  {
+   "bufferView": 172,
+   "componentType": 5123,
+   "count": 840,
+   "type": "SCALAR"
   }
  ],
  "bufferViews": [
@@ -4040,6 +4142,78 @@
    "byteOffset": 1101416,
    "byteLength": 1032,
    "target": 34963
+  },
+  {
+   "buffer": 0,
+   "byteOffset": 1102448,
+   "byteLength": 3744,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteOffset": 1106192,
+   "byteLength": 3744,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteOffset": 1109936,
+   "byteLength": 2496,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteOffset": 1112432,
+   "byteLength": 1008,
+   "target": 34963
+  },
+  {
+   "buffer": 0,
+   "byteOffset": 1113440,
+   "byteLength": 4248,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteOffset": 1117688,
+   "byteLength": 4248,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteOffset": 1121936,
+   "byteLength": 2832,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteOffset": 1124768,
+   "byteLength": 1152,
+   "target": 34963
+  },
+  {
+   "buffer": 0,
+   "byteOffset": 1125920,
+   "byteLength": 6120,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteOffset": 1132040,
+   "byteLength": 6120,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteOffset": 1138160,
+   "byteLength": 4080,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteOffset": 1142240,
+   "byteLength": 1680,
+   "target": 34963
   }
  ],
  "samplers": [
@@ -4050,7 +4224,7 @@
  ],
  "buffers": [
   {
-   "byteLength": 1102448,
+   "byteLength": 1143920,
    "uri": "detriti.bin"
   }
  ]

@@ -202,7 +202,7 @@ for v in range(6):
     ob = prisma(f'det_piastrella_rotta_{v + 1}', scheggia(lato), 0.009, mat, uv_off=(random.randint(0, 11) * 0.125 + 0.06, random.randint(0, 11) * 0.125 + 0.06))
     ob.rotation_euler = (random.uniform(-0.05, 0.05), random.uniform(-0.05, 0.05), random.uniform(0, 6.28))
     registra('detriti', fondi(ob.name, [ob]), 'pavimento', 'pezzo di piastrella staccata')
-def lascia_cadere(p, sotto):
+def lascia_cadere(p, sotto, affondo=0.0):
     """Abbassa il pezzo p finché poggia sul pavimento (z 0) o su uno dei pezzi già posati (sotto): come si posa davvero
     un mucchio (controllo delle isole del 18 dicembre: piastrelle e vetri sospesi fino a 26 cm, decisione del
     coordinatore). Entra di mezzo millimetro in quello su cui poggia."""
@@ -213,7 +213,10 @@ def lascia_cadere(p, sotto):
     alberi = []
     for q in sotto:
         alberi.append(BVHTree.FromPolygons([q.matrix_world @ v.co for v in q.data.vertices], [f.vertices[:] for f in q.data.polygons]))
-    caduta = min(v.z for v in vs)          # fino al pavimento
+    # fino al pavimento, `affondo` sotto l'origine: i mucchi di piastrelle entrano 6 mm nel pavimento come prima (posati a
+    # terra nel gioco su pavimenti non proprio piani: a filo, qualche copia restava a pochi mm; controllo di posizionamento
+    # del 18 dicembre); i vetri restano a filo (un pallone accanto poggia su una scheggia)
+    caduta = min(v.z for v in vs) + affondo
     for v in vs:
         for t in alberi:
             hit = t.ray_cast(v, Vector((0, 0, -1)), caduta + 0.001)
@@ -230,7 +233,7 @@ for v in range(3):
         r = random.uniform(0, 0.35) * (1 if k else 0); a = random.uniform(0, 6.28)
         p.location = (r * math.cos(a), r * math.sin(a), random.uniform(0, 0.012))
         p.rotation_euler = (random.uniform(-0.25, 0.25), random.uniform(-0.25, 0.25), random.uniform(0, 6.28))
-        lascia_cadere(p, parti)
+        lascia_cadere(p, parti, affondo=0.006)
         parti.append(p)
     registra('detriti', fondi(f'det_mucchio_piastrelle_{v + 1}', parti), 'pavimento', 'mucchio di piastrelle cadute, ~0,8 m: sotto le pareti scrostate')
 # vetri rotti
