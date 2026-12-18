@@ -516,3 +516,10 @@ Alla ripartenza, nell'ordine:
 - Build 50186754900: passo 110 «Test del primo uso…» 00:57:57 → 01:32:36 success (dentro: test_tunnel_posto_pipeline col pool a 4 e a 2 thread); alle 01:40 UTC al passo 140 di 150, nessun rosso.
 - Prova su Vulkan 50186754939: completed/success alle 01:15 UTC. Verdetto letto nel log: fiume, inseguimento, primo_avvio, torre, tunnel tutti arrivato=1 di_nuovo=1 restato=1 normale=1 (300-304 fotogrammi, codice 0, oom 0); primo_avvio con qualita=1; debug inseguimento, torre, tunnel liberati=0 bug=0 restato=1; picchi video sotto il limite (fiume 4346, limite 4780 MB); «strati: test_strati_luci ok, 0 ERROR: BUG, 0 SCRIPT ERROR»; «RISULTATO: verde».
 - Messaggio di unione: righe di Vulkan e della prova mirata completate; resta la riga della Build.
+
+### 18 dic 01:57 UTC — 0.5.0 UNITA IN MAIN (3a88ef0b); CI della Release partita
+- Build della quarta candidata 50186754900: completed/success, 23:50 → 01:56:33 UTC (126 min), tutti i passi; passo 110 success (00:57:57 → 01:32:36).
+- Criteri tutti soddisfatti su 2071c189: Build verde, Prova su Vulkan verde (verdetto letto), prova mirata sul runner verde (4 e 2 thread, log letto), «COLLAUDO SUPERATO» sul tunnel (rapporto letto) + collaudo di b69b925a e d7bad508 per il resto.
+- unisci_main.py 2071c189 → «main: df9f8b37 | modo: albero della candidata (main non si è mosso) | differenza dalla candidata: nessuna | versione 0.5.0 | note docs/release/v0.5.0.md» → commit di unione 3a88ef0b3285e0d0db40d6dcc2930d5a17065b3b (genitori df9f8b37 e 2071c189, albero identico alla candidata). Push su main alle 01:57 UTC: df9f8b37..3a88ef0b.
+- CI della Release: «Build del gioco» run 50205395621 su main (in coda alle 01:57:20 UTC). Fine attesa ~04:05 UTC. NIENTE push su main finché gira. Controlli: 03:42 UTC (passo 110), 04:10 UTC (file della Release e link all'utente).
+- Tolto il controllo delle 02:10.

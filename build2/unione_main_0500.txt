@@ -13,7 +13,8 @@ Dentro, rispetto alla 0.4.0:
   anche col pool a 2 thread, pozze, oblò).
 
 Controlli sulla candidata 2071c189cae8684e9984e2840c11a2edbf883937 (lavoro/candidata-0500-quarta):
-- Build del gioco, run 50186754900: DA COMPLETARE
+- Build del gioco, run 50186754900: verde, tutti i 150 passi (23:50 → 01:56 UTC), compreso il passo del primo uso
+  con test_tunnel_posto_pipeline col pool a 4 e a 2 thread.
 - Prova su Vulkan, run 50186754939: verde. Le cinque partenze (fiume, inseguimento, torre, tunnel e primo_avvio
   dal titolo col profilo nuovo e la qualità automatica) arrivano, muoiono, riarrivano e restano 300 fotogrammi;
   i tre debug (torre, inseguimento, tunnel) con 0 oggetti liberati e 0 ERROR: BUG; test_strati_luci ok.
