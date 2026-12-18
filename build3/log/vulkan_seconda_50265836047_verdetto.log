@@ -1,0 +1,219 @@
+﻿2026-12-18T11:09:12.4553694Z Current runner version: '2.338.2'
+2026-12-18T11:09:12.4579446Z ##[group]Runner Image Provisioner
+2026-12-18T11:09:12.4580351Z Hosted Compute Agent
+2026-12-18T11:09:12.4581097Z Version: 20261207.648
+2026-12-18T11:09:12.4581829Z Commit: 28fb6ac5947595b6550f32bd231881ac121b6eb5
+2026-12-18T11:09:12.4582557Z Build Date: 2026-12-07T12:11:09Z
+2026-12-18T11:09:12.4583327Z Worker ID: {3b86c118-6a0d-4836-b120-bac8255cd445}
+2026-12-18T11:09:12.4584062Z Region: northcentralus
+2026-12-18T11:09:12.4584731Z Cloud: Azure
+2026-12-18T11:09:12.4585698Z ##[endgroup]
+2026-12-18T11:09:12.4588028Z ##[group]Operating System
+2026-12-18T11:09:12.4588881Z Ubuntu
+2026-12-18T11:09:12.4589498Z 26.04.1
+2026-12-18T11:09:12.4590058Z LTS
+2026-12-18T11:09:12.4590589Z ##[endgroup]
+2026-12-18T11:09:12.4591133Z ##[group]Runner Image
+2026-12-18T11:09:12.4591802Z Image: ubuntu-26.04
+2026-12-18T11:09:12.4592386Z Version: 20261214.36.1
+2026-12-18T11:09:12.4593728Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261214.36/images/ubuntu/Ubuntu2604-Readme.md
+2026-12-18T11:09:12.4595685Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261214.36
+2026-12-18T11:09:12.4596702Z ##[endgroup]
+2026-12-18T11:09:12.4597919Z ##[group]GITHUB_TOKEN Permissions
+2026-12-18T11:09:12.4600137Z Contents: read
+2026-12-18T11:09:12.4600876Z Metadata: read
+2026-12-18T11:09:12.4601538Z ##[endgroup]
+2026-12-18T11:09:12.4603699Z Secret source: Actions
+2026-12-18T11:09:12.4604994Z Cache mode: write
+2026-12-18T11:09:12.4606001Z Prepare workflow directory
+2026-12-18T11:09:12.5022767Z Prepare all required actions
+2026-12-18T11:09:12.5095447Z Getting action download info
+2026-12-18T11:09:12.8413655Z Download action repository 'actions/download-artifact@v4' (SHA:d3f86a106a0bac45b974a628896c90dbdf5c8093)
+2026-12-18T11:09:13.3799871Z Complete job name: verdetto
+2026-12-18T11:09:13.4772570Z ##[group]Run actions/download-artifact@v4
+2026-12-18T11:09:13.4773624Z with:
+2026-12-18T11:09:13.4774133Z   pattern: esito-*
+2026-12-18T11:09:13.4774730Z   merge-multiple: true
+2026-12-18T11:09:13.4775526Z   repository: deeplylion-droid/Gioco-3D
+2026-12-18T11:09:13.4776192Z   run-id: 50265836047
+2026-12-18T11:09:13.4776941Z env:
+2026-12-18T11:09:13.4777437Z   GODOT_VERSION: 4.7.2
+2026-12-18T11:09:13.4777999Z   GODOT_BIN_DIR: /home/runner/godot-bin
+2026-12-18T11:09:13.4778625Z   MARGINE_PICCO: 10
+2026-12-18T11:09:13.4779133Z   FOTOGRAMMI: 300
+2026-12-18T11:09:13.4779827Z   RECINTO_PARTENZA: -p MemoryMax=14500M -p MemorySwapMax=24576M
+2026-12-18T11:09:13.4780779Z   RECINTO_DEBUG: -p MemoryMax=13500M -p MemorySwapMax=24576M
+2026-12-18T11:09:13.4781545Z ##[endgroup]
+2026-12-18T11:09:13.6563484Z (node:2294) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-18T11:09:13.6565541Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-18T11:09:13.8328008Z Found 9 artifact(s)
+2026-12-18T11:09:13.8329763Z Filtering artifacts by pattern 'esito-*'
+2026-12-18T11:09:13.8350891Z Preparing to download the following artifacts:
+2026-12-18T11:09:13.8352764Z - esito-primo_avvio (ID: 17219452732, Size: 33847, Expected Digest: sha256:e38cc0df873ddd0c781b2c8fb132b84fee0b93aceb7480d5e461ab9871d5bf60)
+2026-12-18T11:09:13.8355272Z - esito-fiume (ID: 17218532295, Size: 24071, Expected Digest: sha256:c658b3f5348e6b4a59e7070384f3cc5d4c4cab96898b5d4ae21c7ff61f4bbf4d)
+2026-12-18T11:09:13.8357773Z - esito-tunnel (ID: 17217831400, Size: 20175, Expected Digest: sha256:56d35caaa0fdcab4be6fca5155ca25388a2f03b06318ec9a270ea409ae3780ec)
+2026-12-18T11:09:13.8360880Z - esito-debug-torre (ID: 17217326932, Size: 9222, Expected Digest: sha256:606f0a04dcf4dadfafc68770cadebe1cae5e43d6c2fbc37684a9e38fc207ce94)
+2026-12-18T11:09:13.8363829Z - esito-debug-tunnel (ID: 17217125310, Size: 7223, Expected Digest: sha256:d1d94a3f86853acc552c03e453523397e3835df20bcd2d74a26c958bfe98c75a)
+2026-12-18T11:09:13.8366832Z - esito-debug-inseguimento (ID: 17216868673, Size: 8947, Expected Digest: sha256:4a7cd89a72b965454590e54e223e9a290e41414f6f8f41ab64e92e1ea7a57d4b)
+2026-12-18T11:09:13.8369977Z - esito-inseguimento (ID: 17216710490, Size: 15508, Expected Digest: sha256:0f3d7b99df7902e4d223201125cde8f9e2da284ecabf8dfd47e5928cca386347)
+2026-12-18T11:09:13.8372437Z - esito-torre (ID: 17216633777, Size: 18607, Expected Digest: sha256:653972e3a742f3e7f030edc3756a242f4f4b15cd84e439eb09a1b3bba43f079a)
+2026-12-18T11:09:14.0316086Z Redirecting to blob download url: https://productionresultssa10.blob.core.windows.net/actions-results/9d6ec909-5362-8342-b8a1-7fe7b25c109f/workflow-job-run-a285475d-cf77-5acb-b061-a113b0d243d0/artifacts/ad1263d0501074dcb1d39b44de02cd232b027bd1e94962c0d82711464d428dad.zip
+2026-12-18T11:09:14.0323852Z Starting download of artifact to: /home/runner/work/Gioco-3D/Gioco-3D
+2026-12-18T11:09:14.0638454Z Redirecting to blob download url: https://productionresultssa10.blob.core.windows.net/actions-results/9d6ec909-5362-8342-b8a1-7fe7b25c109f/workflow-job-run-56128bcb-3250-5db9-a421-98d0493b143a/artifacts/62d7239572ee400578a2a1599cc7069eb71290d7bc359f76148bc93ab203190d.zip
+2026-12-18T11:09:14.0644774Z Starting download of artifact to: /home/runner/work/Gioco-3D/Gioco-3D
+2026-12-18T11:09:14.0739652Z Redirecting to blob download url: https://productionresultssa10.blob.core.windows.net/actions-results/9d6ec909-5362-8342-b8a1-7fe7b25c109f/workflow-job-run-f4b85cf1-4428-58af-9af1-205d6622e12c/artifacts/71fb3b2554ab517f0b4a3240a0a87aa5ffaa35bbc81bb80e6b68d67f4ab2543f.zip
+2026-12-18T11:09:14.0746279Z Starting download of artifact to: /home/runner/work/Gioco-3D/Gioco-3D
+2026-12-18T11:09:14.0841113Z Redirecting to blob download url: https://productionresultssa10.blob.core.windows.net/actions-results/9d6ec909-5362-8342-b8a1-7fe7b25c109f/workflow-job-run-c2f4824b-03b7-5385-8e77-9e379e8068b4/artifacts/c4e0038c88e53fb4bee976e3a45dde85d4432b72b5e67e61a48a4ff7d68bd718.zip
+2026-12-18T11:09:14.0847394Z Starting download of artifact to: /home/runner/work/Gioco-3D/Gioco-3D
+2026-12-18T11:09:14.0884122Z Redirecting to blob download url: https://productionresultssa10.blob.core.windows.net/actions-results/9d6ec909-5362-8342-b8a1-7fe7b25c109f/workflow-job-run-04c9d3a8-d208-527d-a98c-166583ba9bda/artifacts/98ff4162359abb917437c2558e3d1eb47b543197ef64cbd7879cce8eb9d2e52d.zip
+2026-12-18T11:09:14.0891986Z Starting download of artifact to: /home/runner/work/Gioco-3D/Gioco-3D
+2026-12-18T11:09:14.0936286Z Redirecting to blob download url: https://productionresultssa10.blob.core.windows.net/actions-results/9d6ec909-5362-8342-b8a1-7fe7b25c109f/workflow-job-run-22525d1e-e554-59b7-8555-4285acfb3c41/artifacts/e68de1fac4a428ce70dfdb045b8195a4854f1d85b665727aaf1b51e929798c55.zip
+2026-12-18T11:09:14.0942067Z Starting download of artifact to: /home/runner/work/Gioco-3D/Gioco-3D
+2026-12-18T11:09:14.0980153Z Redirecting to blob download url: https://productionresultssa10.blob.core.windows.net/actions-results/9d6ec909-5362-8342-b8a1-7fe7b25c109f/workflow-job-run-3d1af59a-5650-5e8e-9def-4a3c20e481be/artifacts/0b13ef5c4b85c5eda0c64d4501006eab288ed74fa6976adb1eeded52397fb6aa.zip
+2026-12-18T11:09:14.0986865Z Starting download of artifact to: /home/runner/work/Gioco-3D/Gioco-3D
+2026-12-18T11:09:14.1160238Z Redirecting to blob download url: https://productionresultssa10.blob.core.windows.net/actions-results/9d6ec909-5362-8342-b8a1-7fe7b25c109f/workflow-job-run-fde89cba-c4f2-59d4-8d4d-2b1a7ff6d9a2/artifacts/ac4270b3b8a677657a24454d0693a9607389505e64cd94dfdfd35d24e24cdbac.zip
+2026-12-18T11:09:14.1166129Z Starting download of artifact to: /home/runner/work/Gioco-3D/Gioco-3D
+2026-12-18T11:09:14.1226287Z (node:2294) [DEP0005] DeprecationWarning: Buffer() is deprecated due to security and usability issues. Please use the Buffer.alloc(), Buffer.allocUnsafe(), or Buffer.from() methods instead.
+2026-12-18T11:09:14.1450817Z SHA256 digest of downloaded artifact is e38cc0df873ddd0c781b2c8fb132b84fee0b93aceb7480d5e461ab9871d5bf60
+2026-12-18T11:09:14.1453177Z Artifact download completed successfully.
+2026-12-18T11:09:14.1713014Z SHA256 digest of downloaded artifact is d1d94a3f86853acc552c03e453523397e3835df20bcd2d74a26c958bfe98c75a
+2026-12-18T11:09:14.1717349Z Artifact download completed successfully.
+2026-12-18T11:09:14.1769956Z SHA256 digest of downloaded artifact is 4a7cd89a72b965454590e54e223e9a290e41414f6f8f41ab64e92e1ea7a57d4b
+2026-12-18T11:09:14.1773714Z Artifact download completed successfully.
+2026-12-18T11:09:14.1782827Z SHA256 digest of downloaded artifact is 606f0a04dcf4dadfafc68770cadebe1cae5e43d6c2fbc37684a9e38fc207ce94
+2026-12-18T11:09:14.1785396Z Artifact download completed successfully.
+2026-12-18T11:09:14.1950507Z SHA256 digest of downloaded artifact is 56d35caaa0fdcab4be6fca5155ca25388a2f03b06318ec9a270ea409ae3780ec
+2026-12-18T11:09:14.1952862Z Artifact download completed successfully.
+2026-12-18T11:09:14.2122920Z SHA256 digest of downloaded artifact is 0f3d7b99df7902e4d223201125cde8f9e2da284ecabf8dfd47e5928cca386347
+2026-12-18T11:09:14.2125660Z Artifact download completed successfully.
+2026-12-18T11:09:14.2222328Z SHA256 digest of downloaded artifact is c658b3f5348e6b4a59e7070384f3cc5d4c4cab96898b5d4ae21c7ff61f4bbf4d
+2026-12-18T11:09:14.2225361Z Artifact download completed successfully.
+2026-12-18T11:09:14.2227529Z SHA256 digest of downloaded artifact is 653972e3a742f3e7f030edc3756a242f4f4b15cd84e439eb09a1b3bba43f079a
+2026-12-18T11:09:14.2230201Z Artifact download completed successfully.
+2026-12-18T11:09:14.2231478Z Total of 8 artifact(s) downloaded
+2026-12-18T11:09:14.2232694Z Download artifact has finished successfully
+2026-12-18T11:09:14.2486675Z ##[group]Run cat esito_*.txt || true
+2026-12-18T11:09:14.2488020Z [36;1mcat esito_*.txt || true[0m
+2026-12-18T11:09:14.2489077Z [36;1mpython3 - <<'EOF'[0m
+2026-12-18T11:09:14.2490032Z [36;1mimport os, re, sys[0m
+2026-12-18T11:09:14.2490991Z [36;1mdef causa(e, riga=""):[0m
+2026-12-18T11:09:14.2492947Z [36;1m    # perché una prova non è andata: la macchina (memoria del runner, tempo scaduto) o il gioco (un segnale)[0m
+2026-12-18T11:09:14.2495320Z [36;1m    if e.get("guardia", 0) > 0:[0m
+2026-12-18T11:09:14.2497497Z [36;1m        return ("BLOCCO DEL GIOCO (il cane da guardia: 15 minuti senza righe PROVA e con la CPU ferma; il backtrace di "[0m
+2026-12-18T11:09:14.2500409Z [36;1m                "tutti i thread è nel log del job e in godot_*.log, lo stato dei thread in diag_*.txt)")[0m
+2026-12-18T11:09:14.2502390Z [36;1m    m = re.search(r"segnale=(SIG[A-Z]+)", riga)[0m
+2026-12-18T11:09:14.2503680Z [36;1m    sig = m.group(1) if m else ""[0m
+2026-12-18T11:09:14.2505780Z [36;1m    # senza gdb (il job di debug) il segnale c'è solo nel codice d'uscita: 128 + il numero del segnale[0m
+2026-12-18T11:09:14.2507719Z [36;1m    codice = e.get("codice", 0)[0m
+2026-12-18T11:09:14.2509013Z [36;1m    if not sig and codice > 128 and codice != 124:[0m
+2026-12-18T11:09:14.2511019Z [36;1m        nomi = {6: "SIGABRT", 7: "SIGBUS", 8: "SIGFPE", 9: "SIGKILL", 11: "SIGSEGV", 15: "SIGTERM"}[0m
+2026-12-18T11:09:14.2513154Z [36;1m        sig = nomi.get(codice - 128, f"segnale {codice - 128}")[0m
+2026-12-18T11:09:14.2514707Z [36;1m    if e.get("oom", 0) > 0 or sig == "SIGKILL":[0m
+2026-12-18T11:09:14.2516941Z [36;1m        return ("MEMORIA DEL RUNNER (OOM: il kernel ha ucciso il processo; non è un crash del gioco; "[0m
+2026-12-18T11:09:14.2519493Z [36;1m                f"rss max {e.get('rss_max', 0)} MB, swap max {e.get('swap_max', 0)} MB)")[0m
+2026-12-18T11:09:14.2521277Z [36;1m    if e.get("scaduto", 0) > 0:[0m
+2026-12-18T11:09:14.2522958Z [36;1m        return "TEMPO SCADUTO (timeout: il gioco era ancora vivo; non è un crash)"[0m
+2026-12-18T11:09:14.2524632Z [36;1m    if sig:[0m
+2026-12-18T11:09:14.2526408Z [36;1m        return f"SEGNALE {sig} DEL GIOCO (crash; il backtrace, se c'è gdb, è nel log del job)"[0m
+2026-12-18T11:09:14.2528731Z [36;1m    return f"codice d'uscita {e.get('codice', '?')}, senza segnale né OOM"[0m
+2026-12-18T11:09:14.2530260Z [36;1mesiti = {}[0m
+2026-12-18T11:09:14.2531120Z [36;1mrighe = {}[0m
+2026-12-18T11:09:14.2532380Z [36;1mfor p in ["torre", "inseguimento", "tunnel", "fiume", "primo_avvio"]:[0m
+2026-12-18T11:09:14.2534100Z [36;1m    try:[0m
+2026-12-18T11:09:14.2535228Z [36;1m        riga = open(f"esito_{p}.txt").read()[0m
+2026-12-18T11:09:14.2536445Z [36;1m    except OSError:[0m
+2026-12-18T11:09:14.2538246Z [36;1m        print(f"ROSSO {p}: nessun esito: il runner è morto prima di scriverlo, quasi sempre la MEMORIA DEL "[0m
+2026-12-18T11:09:14.2540844Z [36;1m              "RUNNER (non è un crash del gioco: vedi le ultime righe MEM nel log del job)")[0m
+2026-12-18T11:09:14.2542521Z [36;1m        esiti[p] = None[0m
+2026-12-18T11:09:14.2543483Z [36;1m        continue[0m
+2026-12-18T11:09:14.2544349Z [36;1m    righe[p] = riga[0m
+2026-12-18T11:09:14.2545784Z [36;1m    esiti[p] = {k: int(v) for k, v in re.findall(r"(\w+)=(\d+)", riga)}[0m
+2026-12-18T11:09:14.2547459Z [36;1mrosso = [p for p, e in esiti.items() if e is None][0m
+2026-12-18T11:09:14.2548770Z [36;1mfor p, e in esiti.items():[0m
+2026-12-18T11:09:14.2549787Z [36;1m    if e is None:[0m
+2026-12-18T11:09:14.2550678Z [36;1m        continue[0m
+2026-12-18T11:09:14.2552258Z [36;1m    for k, cosa in [("arrivato", "non arriva"), ("di_nuovo", "non arriva di nuovo dopo la morte"),[0m
+2026-12-18T11:09:14.2554665Z [36;1m                    ("restato", "non resta 60 s e i fotogrammi"), ("normale", "non esce normalmente")]:[0m
+2026-12-18T11:09:14.2556551Z [36;1m        if e.get(k, 0) < 1:[0m
+2026-12-18T11:09:14.2558008Z [36;1m            print(f"ROSSO {p}: {cosa}: {causa(e, righe[p])}")[0m
+2026-12-18T11:09:14.2559369Z [36;1m            rosso.append(p)[0m
+2026-12-18T11:09:14.2560939Z [36;1m    if p == "primo_avvio" and (e.get("qualita", 0) < 1 or e.get("albero_nullo", 0) > 0):[0m
+2026-12-18T11:09:14.2563665Z [36;1m        print(f"ROSSO primo_avvio: la qualità automatica {'non è partita' if e.get('qualita', 0) < 1 else 'è partita'}, "[0m
+2026-12-18T11:09:14.2566334Z [36;1m              f"{e.get('albero_nullo', 0)} errori dell'albero nullo")[0m
+2026-12-18T11:09:14.2567732Z [36;1m        rosso.append(p)[0m
+2026-12-18T11:09:14.2569659Z [36;1m    print(f"{p}: {e.get('fotogrammi', 0)} fotogrammi di gioco dopo il riarrivo, rss max {e.get('rss_max', 0)} MB, "[0m
+2026-12-18T11:09:14.2571780Z [36;1m          f"swap max {e.get('swap_max', 0)} MB")[0m
+2026-12-18T11:09:14.2573228Z [36;1mmargine = int(os.environ.get("MARGINE_PICCO", "10"))[0m
+2026-12-18T11:09:14.2574756Z [36;1mfiume = (esiti.get("fiume") or {}).get("picco", 0)[0m
+2026-12-18T11:09:14.2576264Z [36;1mif fiume > 0:[0m
+2026-12-18T11:09:14.2577233Z [36;1m    limite = fiume * (100 + margine) // 100[0m
+2026-12-18T11:09:14.2578548Z [36;1m    for p in ["torre", "inseguimento", "tunnel"]:[0m
+2026-12-18T11:09:14.2579926Z [36;1m        pic = (esiti.get(p) or {}).get("picco", 0)[0m
+2026-12-18T11:09:14.2581628Z [36;1m        print(f"picco video {p} {pic} MB, fiume {fiume} MB, limite {limite} MB")[0m
+2026-12-18T11:09:14.2583196Z [36;1m        if pic > limite:[0m
+2026-12-18T11:09:14.2585283Z [36;1m            print(f"ROSSO {p}: picco della memoria video {pic} MB oltre il fiume più il {margine}% ({limite} MB)")[0m
+2026-12-18T11:09:14.2587312Z [36;1m            rosso.append(p)[0m
+2026-12-18T11:09:14.2588291Z [36;1melse:[0m
+2026-12-18T11:09:14.2589512Z [36;1m    print("ROSSO fiume: nessun picco del fiume, il confronto non si fa")[0m
+2026-12-18T11:09:14.2591031Z [36;1m    rosso.append("fiume")[0m
+2026-12-18T11:09:14.2592189Z [36;1mfor p in ["torre", "inseguimento", "tunnel"]:[0m
+2026-12-18T11:09:14.2593499Z [36;1m    try:[0m
+2026-12-18T11:09:14.2595171Z [36;1m        e = {k: int(v) for k, v in re.findall(r"(\w+)=(\d+)", open(f"esito_debug_{p}.txt").read())}[0m
+2026-12-18T11:09:14.2596866Z [36;1m    except OSError:[0m
+2026-12-18T11:09:14.2597942Z [36;1m        print(f"ROSSO {p} (debug): nessun esito")[0m
+2026-12-18T11:09:14.2599240Z [36;1m        rosso.append(p + " debug")[0m
+2026-12-18T11:09:14.2600310Z [36;1m        continue[0m
+2026-12-18T11:09:14.2601202Z [36;1m    if e.get("liberati", 0) > 0:[0m
+2026-12-18T11:09:14.2603095Z [36;1m        print(f"ROSSO {p} (debug): {e['liberati']} chiamate su oggetti già liberati (in release è un segfault)")[0m
+2026-12-18T11:09:14.2605419Z [36;1m        rosso.append(p + " debug")[0m
+2026-12-18T11:09:14.2606515Z [36;1m    if e.get("bug", 0) > 0:[0m
+2026-12-18T11:09:14.2608285Z [36;1m        print(f"ROSSO {p} (debug): {e['bug']} ERROR: BUG del motore (in release può essere un segfault)")[0m
+2026-12-18T11:09:14.2610158Z [36;1m        rosso.append(p + " debug")[0m
+2026-12-18T11:09:14.2611258Z [36;1m    if e.get("restato", 0) < 1:[0m
+2026-12-18T11:09:14.2612714Z [36;1m        print(f"ROSSO {p} (debug): non resta 60 s e i fotogrammi: {causa(e)}")[0m
+2026-12-18T11:09:14.2614264Z [36;1m        rosso.append(p + " debug")[0m
+2026-12-18T11:09:14.2616054Z [36;1m# gli strati e le luci col motore vero (test_strati_luci, nel job di debug della torre)[0m
+2026-12-18T11:09:14.2617721Z [36;1mtry:[0m
+2026-12-18T11:09:14.2619048Z [36;1m    e = {k: int(v) for k, v in re.findall(r"(\w+)=(\d+)", open("esito_debug_strati.txt").read())}[0m
+2026-12-18T11:09:14.2621105Z [36;1m    if e.get("bug", 0) > 0 or e.get("script", 0) > 0 or e.get("ok", 0) < 1:[0m
+2026-12-18T11:09:14.2623404Z [36;1m        print(f"ROSSO strati: test_strati_luci con {e.get('bug', 0)} ERROR: BUG, {e.get('script', 0)} SCRIPT ERROR, "[0m
+2026-12-18T11:09:14.2626094Z [36;1m              f"controlli {'ok' if e.get('ok', 0) else 'non tutti ok'} (codice {e.get('codice', '?')})")[0m
+2026-12-18T11:09:14.2627993Z [36;1m        rosso.append("strati")[0m
+2026-12-18T11:09:14.2629020Z [36;1m    else:[0m
+2026-12-18T11:09:14.2630236Z [36;1m        print("strati: test_strati_luci ok, 0 ERROR: BUG, 0 SCRIPT ERROR")[0m
+2026-12-18T11:09:14.2631721Z [36;1mexcept OSError:[0m
+2026-12-18T11:09:14.2632886Z [36;1m    print("ROSSO strati: nessun esito di test_strati_luci")[0m
+2026-12-18T11:09:14.2634242Z [36;1m    rosso.append("strati")[0m
+2026-12-18T11:09:14.2635956Z [36;1mprint("RISULTATO:", "rosso (" + ", ".join(sorted(set(rosso))) + ")" if rosso else "verde")[0m
+2026-12-18T11:09:14.2637658Z [36;1msys.exit(1 if rosso else 0)[0m
+2026-12-18T11:09:14.2638619Z [36;1mEOF[0m
+2026-12-18T11:09:14.2679394Z shell: /usr/bin/bash -e {0}
+2026-12-18T11:09:14.2680324Z env:
+2026-12-18T11:09:14.2680993Z   GODOT_VERSION: 4.7.2
+2026-12-18T11:09:14.2681864Z   GODOT_BIN_DIR: /home/runner/godot-bin
+2026-12-18T11:09:14.2682888Z   MARGINE_PICCO: 10
+2026-12-18T11:09:14.2683657Z   FOTOGRAMMI: 300
+2026-12-18T11:09:14.2685049Z   RECINTO_PARTENZA: -p MemoryMax=14500M -p MemorySwapMax=24576M
+2026-12-18T11:09:14.2686681Z   RECINTO_DEBUG: -p MemoryMax=13500M -p MemorySwapMax=24576M
+2026-12-18T11:09:14.2687938Z ##[endgroup]
+2026-12-18T11:09:14.2800972Z inseguimento liberati=0 bug=0 restato=1 codice=0 scaduto=0 oom=0 rss_max=13549 swap_max=21704
+2026-12-18T11:09:14.2802936Z strati bug=0 script=0 ok=1 codice=0
+2026-12-18T11:09:14.2805476Z torre liberati=0 bug=0 restato=1 codice=0 scaduto=0 oom=0 rss_max=13563 swap_max=22096
+2026-12-18T11:09:14.2809096Z tunnel liberati=0 bug=0 restato=1 codice=0 scaduto=0 oom=0 rss_max=13535 swap_max=17886
+2026-12-18T11:09:14.2812388Z fiume arrivato=1 di_nuovo=1 restato=1 normale=1 picco=4354 fotogrammi=300 codice=0 scaduto=0 oom=0 rss_max=14489 swap_max=20267 qualita=0 albero_nullo=0 guardia=0 segnale=nessuno
+2026-12-18T11:09:14.2817080Z inseguimento arrivato=1 di_nuovo=1 restato=1 normale=1 picco=3466 fotogrammi=300 codice=0 scaduto=0 oom=0 rss_max=14408 swap_max=21365 qualita=0 albero_nullo=0 guardia=0 segnale=nessuno
+2026-12-18T11:09:14.2821588Z primo_avvio arrivato=1 di_nuovo=1 restato=1 normale=1 picco=4697 fotogrammi=300 codice=0 scaduto=0 oom=0 rss_max=14454 swap_max=15522 qualita=1 albero_nullo=0 guardia=0 segnale=nessuno
+2026-12-18T11:09:14.2826180Z torre arrivato=1 di_nuovo=1 restato=1 normale=1 picco=3461 fotogrammi=300 codice=0 scaduto=0 oom=0 rss_max=14447 swap_max=20681 qualita=0 albero_nullo=0 guardia=0 segnale=nessuno
+2026-12-18T11:09:14.2830449Z tunnel arrivato=1 di_nuovo=1 restato=1 normale=1 picco=3129 fotogrammi=304 codice=0 scaduto=0 oom=0 rss_max=14440 swap_max=16564 qualita=0 albero_nullo=0 guardia=0 segnale=nessuno
+2026-12-18T11:09:14.2981796Z torre: 300 fotogrammi di gioco dopo il riarrivo, rss max 14447 MB, swap max 20681 MB
+2026-12-18T11:09:14.2985176Z inseguimento: 300 fotogrammi di gioco dopo il riarrivo, rss max 14408 MB, swap max 21365 MB
+2026-12-18T11:09:14.2987390Z tunnel: 304 fotogrammi di gioco dopo il riarrivo, rss max 14440 MB, swap max 16564 MB
+2026-12-18T11:09:14.2989466Z fiume: 300 fotogrammi di gioco dopo il riarrivo, rss max 14489 MB, swap max 20267 MB
+2026-12-18T11:09:14.2991559Z primo_avvio: 300 fotogrammi di gioco dopo il riarrivo, rss max 14454 MB, swap max 15522 MB
+2026-12-18T11:09:14.2993353Z picco video torre 3461 MB, fiume 4354 MB, limite 4789 MB
+2026-12-18T11:09:14.2994804Z picco video inseguimento 3466 MB, fiume 4354 MB, limite 4789 MB
+2026-12-18T11:09:14.2996535Z picco video tunnel 3129 MB, fiume 4354 MB, limite 4789 MB
+2026-12-18T11:09:14.2997923Z strati: test_strati_luci ok, 0 ERROR: BUG, 0 SCRIPT ERROR
+2026-12-18T11:09:14.2999135Z RISULTATO: verde
+2026-12-18T11:09:14.3120951Z Cleaning up orphan processes
+2026-12-18T11:09:14.3769433Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/download-artifact@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
