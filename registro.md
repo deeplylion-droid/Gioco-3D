@@ -745,3 +745,4 @@ Alla ripartenza, nell'ordine:
 - Push alle 09:24 UTC: Build del gioco 50265836316, Prova su Vulkan 50265836047. Fine attesa: Vulkan ~11:00, Build ~12:10.
 - Avvisati: collaudo (finire la passata sulla 9682c6c7; sulla 92aee53a rifare solo cartelli/messaggi a 16:9 e 4:3, il caso della Risalita, una ripartenza alle pozze; verdetto sulla 92aee53a), ambienti-1, mascotte.
 - Da rifare: build3/unione_main_0600.txt sulla seconda candidata.
+- (09:25 UTC) mascotte e ambienti-1 hanno ricevuto lo SHA della seconda candidata e seguono i loro passi. ambienti-1: il .uid di scatti_cartelli.gd (uid://c3yclhojpx67y) è su lavoro/correzione-cartelli e1092ebe ([skip ci]): NON entra nella candidata (Godot lo rigenera, la CI non lo controlla); va nell'unione della revisione (e1092ebe sopra 362e70ea, solo quel file).
