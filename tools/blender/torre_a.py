@@ -664,11 +664,13 @@ T_U, R_U = 0.08, 0.06                      # spessore e bordo arrotondato dei ca
 def flange_u(c, pts, W, D, T, H, mat, ogni=2.0, e=0.035, b=0.05):
     """Le flange dei giunti di un canale aperto a U: una fascia attorno all'esterno ogni `ogni` metri e una a
     ogni testata (così il bordo si vede spesso, come i tubi chiusi)."""
-    n_c = 14
+    # (28 lati e il bordo interno 12 mm dentro il canale: con 14 lati e 4 mm, dopo l'intaglio (4 mm) qualche pezzo di
+    # fascia restava a 7 mm dal canale; controllo delle isole del 18 dicembre)
+    n_c = 28
 
     def prof(a, bb):
         return [(-a, H)] + [(-a * math.cos(math.pi * j / n_c), -bb * math.sin(math.pi * j / n_c)) for j in range(n_c + 1)] + [(a, H)]
-    dentro = prof(W + T - 0.004, D + T - 0.004)
+    dentro = prof(W + T - 0.012, D + T - 0.012)
     fuori = prof(W + T + e, D + T + e)
     lung = [0.0]
     for i in range(1, len(pts)):
@@ -1365,7 +1367,9 @@ def vasche_raccolta(c, cl, sp, salti, tappe, aperture):
                 q.x = rx0 + 0.4 if nx > 0 else rx1 - 0.4
             col = Vector((min(max(q.x, cc.x - NUCLEO), cc.x + NUCLEO), min(max(q.y, cc.y - NUCLEO), cc.y + NUCLEO), q.z - 1.6))
             c.cilindro(col, q, 0.1, VERNICI_TORRI[t0], seg=10)
-            c.anello(col, (0, 0, 1), 0.17, 0.26, 0.14, 'metallo', seg=12)
+            # (il foro grande quanto il puntone: prima l'anello girava largo attorno, a 7 cm, e restava sospeso a 3-6 mm
+            # dal traliccio; controllo delle isole del 18 dicembre)
+            c.anello(col, (0, 0, 1), 0.1, 0.26, 0.14, 'metallo', seg=12)
             c.scatola((q.x - 0.15, q.y - 0.15, q.z - 0.04), (q.x + 0.15, q.y + 0.15, q.z), 'metallo')
         # la scaletta di servizio, dalla vasca alla pedana
         aperture.setdefault((t0, L0), []).append((lato, u - lo_side - 0.95, u - lo_side + 0.95))   # (largo: si sale anche un po' di lato)
@@ -1379,7 +1383,9 @@ def vasche_raccolta(c, cl, sp, salti, tappe, aperture):
             cl.cilindro((q.x, q.y, fondo), (q.x, q.y, L0 - 0.02), 0.03, 'giallo_sicurezza', seg=8)
             cl.cilindro((q.x, q.y, L0 - 0.2), (q.x - 0.12 * nx, q.y - 0.12 * ny, L0 - 0.2), 0.025, 'metallo', seg=6)
         zz = fondo + 0.3
-        while zz < L0 + 0.05:
+        # (i pioli solo fra i montanti, che finiscono a L0 - 0.02: un piolo più in alto restava sospeso sopra i loro capi,
+        # a 1 cm; controllo delle isole del 18 dicembre)
+        while zz < L0 - 0.02:
             cl.cilindro(Vector((sx, sy, zz)) - lat * 0.25, Vector((sx, sy, zz)) + lat * 0.25, 0.022, 'giallo_sicurezza', seg=6)
             zz += 0.3
         dati.append(dict(rett=[rx0, ry0, rx1, ry1], fondo=fondo, acqua=bordo_su - 0.12, torre=t0, livello=L0,
@@ -2080,7 +2086,9 @@ def versione_A(mats):
             def _alto(d_, t_):
                 w = base + v0 * d_ + t0v * t_
                 h = albero_.ray_cast(Vector((w.x, w.y, base.z - 0.5)), Vector((0, 0, 1)), 1.05)
-                return h[0].z - 0.008 if h[0] is not None else None
+                # (2,5 mm sotto il fondo del canale: a 8 mm, coi punti abbassati al più basso dei vicini, la culla restava a 7 mm;
+                # controllo delle isole del 18 dicembre)
+                return h[0].z - 0.0025 if h[0] is not None else None
 
             # a fette di 5 cm lungo il canale, ognuna larga quanto la pedana lascia (fino a 0,7 m dall'asse, dove i fianchi
             # stanno a circa 20 cm dalla grata)

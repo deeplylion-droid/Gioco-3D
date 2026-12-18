@@ -202,6 +202,29 @@ for v in range(6):
     ob = prisma(f'det_piastrella_rotta_{v + 1}', scheggia(lato), 0.009, mat, uv_off=(random.randint(0, 11) * 0.125 + 0.06, random.randint(0, 11) * 0.125 + 0.06))
     ob.rotation_euler = (random.uniform(-0.05, 0.05), random.uniform(-0.05, 0.05), random.uniform(0, 6.28))
     registra('detriti', fondi(ob.name, [ob]), 'pavimento', 'pezzo di piastrella staccata')
+def lascia_cadere(p, sotto, affondo=0.0):
+    """Abbassa il pezzo p finché poggia sul pavimento (z 0) o su uno dei pezzi già posati (sotto): come si posa davvero
+    un mucchio (controllo delle isole del 18 dicembre: piastrelle e vetri sospesi fino a 26 cm, decisione del
+    coordinatore). Entra di mezzo millimetro in quello su cui poggia."""
+    from mathutils.bvhtree import BVHTree
+    bpy.context.view_layer.update()
+    mw = p.matrix_world
+    vs = [mw @ v.co for v in p.data.vertices]
+    alberi = []
+    for q in sotto:
+        alberi.append(BVHTree.FromPolygons([q.matrix_world @ v.co for v in q.data.vertices], [f.vertices[:] for f in q.data.polygons]))
+    # fino al pavimento, `affondo` sotto l'origine: i mucchi di piastrelle entrano 6 mm nel pavimento come prima (posati a
+    # terra nel gioco su pavimenti non proprio piani: a filo, qualche copia restava a pochi mm; controllo di posizionamento
+    # del 18 dicembre); i vetri restano a filo (un pallone accanto poggia su una scheggia)
+    caduta = min(v.z for v in vs) + affondo
+    for v in vs:
+        for t in alberi:
+            hit = t.ray_cast(v, Vector((0, 0, -1)), caduta + 0.001)
+            if hit[0] is not None:
+                caduta = min(caduta, hit[3])
+    p.location.z -= caduta + 0.0005          # (anche in su: inclinato, un angolo poteva entrare nel pavimento)
+
+
 for v in range(3):
     parti = []
     for k in range(random.randint(9, 15)):
@@ -210,6 +233,7 @@ for v in range(3):
         r = random.uniform(0, 0.35) * (1 if k else 0); a = random.uniform(0, 6.28)
         p.location = (r * math.cos(a), r * math.sin(a), random.uniform(0, 0.012))
         p.rotation_euler = (random.uniform(-0.25, 0.25), random.uniform(-0.25, 0.25), random.uniform(0, 6.28))
+        lascia_cadere(p, parti, affondo=0.006)
         parti.append(p)
     registra('detriti', fondi(f'det_mucchio_piastrelle_{v + 1}', parti), 'pavimento', 'mucchio di piastrelle cadute, ~0,8 m: sotto le pareti scrostate')
 # vetri rotti
@@ -220,6 +244,7 @@ for v in range(3):
         r = random.uniform(0, 0.4); a = random.uniform(0, 6.28)
         p.location = (r * math.cos(a), r * math.sin(a), 0.0)
         p.rotation_euler = (random.uniform(-0.08, 0.08), random.uniform(-0.08, 0.08), random.uniform(0, 6.28))
+        lascia_cadere(p, parti)
         parti.append(p)
     registra('detriti', fondi(f'det_vetri_rotti_{v + 1}', parti), 'pavimento', 'schegge di vetro (oblo, plafoniere): sotto le lampade rotte')
 
@@ -469,7 +494,8 @@ for k in range(3):
     a = k * 2.094
     parti.append(cordone(f'ttr{k}', [(0.6, -0.31, 0), (0.6 + 0.09 * math.cos(a), -0.31, 0.09 * math.sin(a))], 0.006, M['metallo'], seg=6, liscia=False))
 parti.append(cilindro('ttm', (0.25, -0.2, 0.12), 0.05, 0.03, M['inox'], asse=(0, 1, 0), seg=16, uv=None))
-parti.append(cordone('ttmr', [(0.25, -0.11, 0.05), (0.25, -0.11, 0.12), (0.25, -0.18, 0.12)], 0.008, M['inox'], seg=6, liscia=False))
+# (il tubetto entra nel manometro: finiva 5 mm prima, controllo delle isole del 18 dicembre)
+parti.append(cordone('ttmr', [(0.25, -0.11, 0.05), (0.25, -0.11, 0.12), (0.25, -0.19, 0.12)], 0.008, M['inox'], seg=6, liscia=False))
 registra('tubi', fondi('det_tubo_valvola_T', parti), 'muro', 'raccordo a T con valvola a volantino e manometro')
 # condotte dell'aria rettangolari (lamiera zincata)
 for v, L in enumerate((2.0, 4.0)):
@@ -536,7 +562,8 @@ def cassetta(nome, w, h, d, aperta=0, interno=False, mat=None):
             parti.append(box(f'{nome}_lev{k}', (-w / 2 + 0.06 + k * 0.04, -0.095, h * 0.15 + (0.01 if k % 3 else -0.01)), (0.01, 0.02, 0.02), M['interruttore'], uv=None))
         for k, col in enumerate(('nero', 'arancio', 'giallo', 'grigio')):
             x0 = -w / 2 + 0.1 + k * 0.06
-            parti.append(cordone(f'{nome}_f{k}', [(x0, -0.06, h * 0.08), (x0 + 0.03, -d + 0.02, -h * 0.2), (x0 - 0.02, -d - 0.08, -h * 0.5 - 0.2 * k)], 0.006, M[f'cavo_{col}'], seg=6))
+            # (il filo parte dal fondo della cassa: prima cominciava 5 cm davanti, nel vuoto; controllo delle isole del 18 dicembre)
+            parti.append(cordone(f'{nome}_f{k}', [(x0, -0.004, h * 0.08), (x0, -0.06, h * 0.08), (x0 + 0.03, -d + 0.02, -h * 0.2), (x0 - 0.02, -d - 0.08, -h * 0.5 - 0.2 * k)], 0.006, M[f'cavo_{col}'], seg=6))
     # tubo portacavi che sale
     parti.append(cordone(f'{nome}_tubo', [(w * 0.3, -0.04, h / 2), (w * 0.3, -0.04, h / 2 + 0.8)], 0.016, M['metallo_grigio'], seg=10, liscia=False))
     return parti
@@ -575,9 +602,10 @@ parti = neon('n4', diffusore=False, acceso=False)
 R = Matrix.Translation((0.6, 0, -0.35)) @ Matrix.Rotation(math.radians(-35), 4, 'Y') @ Matrix.Translation((-0.6, 0, 0))
 for p in parti:
     applica_trasf(p); p.data.transform(R)
-for k in range(5):
-    z = -0.07 * k
-    parti.append(toro(f'n4c{k}', (0.6, 0, z - 0.03), 0.018, 0.004, M['inox'], asse=(1, 0, 0) if k % 2 else (0, 1, 0), seg=10, seg2=4, uv=None))
+# la catenella dal soffitto (z 0) al corpo della plafoniera (in alto a -0,35): anelli che si infilano uno nell'altro, a 28 mm
+# (prima 5 anelli a 7 cm, staccati di 29 mm l'uno dall'altro; controllo delle isole del 18 dicembre)
+for k in range(13):
+    parti.append(toro(f'n4c{k}', (0.6, 0, -0.018 - 0.028 * k), 0.018, 0.004, M['inox'], asse=(1, 0, 0) if k % 2 else (0, 1, 0), seg=10, seg2=4, uv=None))
 registra('lampade', fondi('det_neon_penzolante', parti, (0.6, 0, 0)), 'soffitto', 'plafoniera staccata da un lato, pende da una catenella (origine sull attacco rimasto)')
 
 
