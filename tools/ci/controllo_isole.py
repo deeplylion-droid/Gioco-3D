@@ -54,7 +54,10 @@ AMBIENTI = [
     "assets/ambienti_interni/stanzino.gltf",
 ]
 ESCLUSI = re.compile(r"(/proposte|/scartati/|/\.godot/|/models/medusa/|/models/bambini/|/models/mascotte/(?!jilly)"
-                     r"|/fiume_lento/|/tessera/|/enigma_giocattoli/|/geyser/|/proposte_angoli/|/proposte_tappa7/)")
+                     r"|/fiume_lento/|/tessera/|/enigma_giocattoli/|/geyser/|/proposte_angoli/|/proposte_tappa7/"
+                     # (i modelli dello spot, monumento compreso: solo nel video registrato dello spot, assets/spot/spot.ogv, non
+                     # sono nel gioco; decisione del coordinatore del 18 dicembre)
+                     r"|/spot/|/sala_monumento\.glb$)")
 COLLISIONE = re.compile(r"(-col|-colonly|-convcolonly|_col-|-convcol)", re.I)
 ACQUA = re.compile(r"^acqua_", re.I)
 MESHY = re.compile(r"^(Mesh_\d|geometry_\d)")
