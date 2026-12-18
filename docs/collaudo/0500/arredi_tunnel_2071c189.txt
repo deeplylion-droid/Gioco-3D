@@ -1,0 +1,830 @@
+collisione|Approdo//|-58.000,-26.000,22.900|0.000,-1.000,0.000,0.000,0.000,-1.000,1.000,0.000,0.000|strati 1 maschera 1|attiva|cilindro r 0.025 h 0.200
+collisione|Approdo//|-58.000,-26.500,22.800|-1.000,0.000,0.000,0.000,1.000,0.000,0.000,0.000,-1.000|strati 1 maschera 1|attiva|cilindro r 0.025 h 1.000
+collisione|Approdo//|-58.000,-26.500,23.000|-1.000,0.000,0.000,0.000,1.000,0.000,0.000,0.000,-1.000|strati 1 maschera 1|attiva|cilindro r 0.025 h 1.000
+collisione|Approdo//|-60.175,-26.000,23.000|0.000,1.000,0.000,1.000,0.000,0.000,0.000,0.000,-1.000|strati 1 maschera 1|attiva|cilindro r 0.025 h 4.350
+collisione|Approdo//|-62.350,-26.500,23.000|-1.000,0.000,0.000,0.000,1.000,0.000,0.000,0.000,-1.000|strati 1 maschera 1|attiva|cilindro r 0.025 h 1.000
+collisione|Approdo//|-62.350,-26.500,23.000|-1.000,0.000,0.000,0.000,1.000,0.000,0.000,0.000,-1.000|strati 1 maschera 1|attiva|cilindro r 0.025 h 1.000
+collisione|Approdo//|-62.350,-27.000,23.640|-1.000,0.000,0.000,0.000,1.000,0.000,0.000,0.000,-1.000|strati 1 maschera 1|attiva|cilindro r 0.025 h 1.000
+collisione|Approdo//|-62.350,-27.500,24.280|-1.000,0.000,0.000,0.000,1.000,0.000,0.000,0.000,-1.000|strati 1 maschera 1|attiva|cilindro r 0.025 h 1.000
+collisione|Approdo//|-62.350,-27.500,24.920|-1.000,0.000,0.000,0.000,0.616,-0.788,0.000,-0.788,-0.616|strati 1 maschera 1|attiva|cilindro r 0.025 h 4.873
+collisione|Approdo//|-62.350,-28.000,24.920|-1.000,0.000,0.000,0.000,1.000,0.000,0.000,0.000,-1.000|strati 1 maschera 1|attiva|cilindro r 0.025 h 1.000
+collisione|Approdo//|-62.350,-28.500,25.560|-1.000,0.000,0.000,0.000,1.000,0.000,0.000,0.000,-1.000|strati 1 maschera 1|attiva|cilindro r 0.025 h 1.000
+collisione|Approdo//|-62.350,-29.000,26.200|-1.000,0.000,0.000,0.000,1.000,0.000,0.000,0.000,-1.000|strati 1 maschera 1|attiva|cilindro r 0.025 h 1.000
+collisione|Approdo//|-62.350,-29.500,26.840|-1.000,0.000,0.000,0.000,1.000,0.000,0.000,0.000,-1.000|strati 1 maschera 1|attiva|cilindro r 0.025 h 1.000
+collisione|Approdo/ChiudiPortello|-57.000,-25.825,21.960|1.000,0.000,0.000,0.000,1.000,0.000,0.000,0.000,1.000|strati 16 maschera 0|attiva|scatola 1.300,2.350,0.060
+collisione|Approdo/Collisione|0.000,0.000,0.000|1.000,0.000,0.000,0.000,1.000,0.000,0.000,0.000,1.000|strati 1 maschera 1|attiva|concava 364 facce, aabb -63.300,-30.920,12.500 12.600,8.500,14.340
+collisione|Approdo/PortelloPerno/Battente|-57.760,-27.000,21.930|-0.000,0.000,-1.000,0.000,1.000,0.000,1.000,0.000,-0.000|strati 1 maschera 1|attiva|concava 282 facce, aabb 0.040,0.010,-0.040 1.440,2.410,0.080
+collisione|Approdo/PortelloPerno/ChiudiPortelloBattente|-57.760,-25.825,21.170|-0.000,0.000,-1.000,0.000,1.000,0.000,1.000,0.000,-0.000|strati 16 maschera 0|attiva|scatola 1.440,2.350,0.280
+collisione|Approdo/Telaio/Collisione|-57.000,-27.000,22.000|1.000,0.000,0.000,0.000,1.000,0.000,0.000,0.000,1.000|strati 1 maschera 1|attiva|concava 300 facce, aabb -0.780,0.000,-0.030 1.560,2.480,0.080
+collisione|ArrediA1/Approdo/bitta_497/|-59.185,-29.860,74.299|1.000,0.000,0.000,0.000,1.000,0.000,0.000,0.000,1.000|strati 1 maschera 1|attiva|cilindro r 0.150 h 0.280
+collisione|ArrediA1/Approdo/bitta_503/|-49.357,-29.860,71.754|1.000,0.000,0.000,0.000,1.000,0.000,0.000,0.000,1.000|strati 1 maschera 1|attiva|cilindro r 0.150 h 0.280
+collisione|ArrediA1/Approdo/bitta_517/|-57.928,-29.860,58.523|1.000,0.000,0.000,0.000,1.000,0.000,0.000,0.000,1.000|strati 1 maschera 1|attiva|cilindro r 0.150 h 0.280
+collisione|ArrediA1/Approdo/bitta_524/|-52.816,-29.860,49.534|1.000,0.000,0.000,0.000,1.000,0.000,0.000,0.000,1.000|strati 1 maschera 1|attiva|cilindro r 0.150 h 0.280
+collisione|ArrediA1/Approdo/vetrina_vuota/tirante_vetrina/|-62.793,-27.455,91.461|-0.631,-0.776,0.000,-0.776,0.631,0.000,0.000,0.000,-1.000|strati 1 maschera 1|attiva|cilindro r 0.012 h 1.283
+collisione|ArrediA1/Approdo/vetrina_vuota/tirante_vetrina2/|-62.793,-27.455,89.381|-0.631,-0.776,0.000,-0.776,0.631,0.000,0.000,0.000,-1.000|strati 1 maschera 1|attiva|cilindro r 0.012 h 1.283
+collisione|ArrediA1/BucoVolta/ferro_armatura_11//|-32.207,-23.775,39.612|-0.743,0.669,0.000,0.639,0.709,0.296,0.198,0.220,-0.955|strati 1 maschera 1|attiva|cilindro r 0.008 h 0.572
+collisione|ArrediA1/BucoVolta/ferro_armatura_11//|-32.627,-24.123,39.430|-0.523,0.852,0.000,0.804,0.493,0.331,0.283,0.173,-0.943|strati 1 maschera 1|attiva|cilindro r 0.008 h 0.589
+collisione|ArrediA1/BucoVolta/ferro_armatura_3//|-32.498,-23.731,41.058|-0.767,0.641,0.000,0.624,0.747,0.230,0.147,0.176,-0.973|strati 1 maschera 1|attiva|cilindro r 0.008 h 0.588
+collisione|ArrediA1/BucoVolta/ferro_armatura_3//|-32.943,-24.083,40.898|-0.451,0.892,0.000,0.851,0.431,0.300,0.268,0.135,-0.954|strati 1 maschera 1|attiva|cilindro r 0.008 h 0.617
+collisione|ArrediA1/BucoVolta/ferro_armatura_7//|-32.016,-23.664,40.369|-0.761,0.649,0.000,0.640,0.750,0.167,0.108,0.127,-0.986|strati 1 maschera 1|attiva|cilindro r 0.008 h 0.922
+collisione|ArrediA1/BucoVolta/ferro_armatura_7//|-32.723,-24.197,40.182|-0.414,0.910,0.000,0.885,0.402,0.236,0.214,0.097,-0.972|strati 1 maschera 1|attiva|cilindro r 0.008 h 0.931
+collisione|ArrediA1/Reti/cavo_faretto_325/|-20.710,-26.245,16.973|-1.000,0.000,0.000,0.000,1.000,0.000,0.000,0.000,-1.000|strati 1 maschera 1|attiva|cilindro r 0.006 h 0.390
+collisione|ArrediA1/Reti/cavo_faretto_333/|-33.290,-26.245,25.473|-1.000,0.000,0.000,0.000,1.000,0.000,0.000,0.000,-1.000|strati 1 maschera 1|attiva|cilindro r 0.006 h 0.390
+collisione|ArrediA1/Reti/cavo_faretto_388/|-20.710,-26.170,78.801|-1.000,0.000,0.000,0.000,1.000,0.000,0.000,0.000,-1.000|strati 1 maschera 1|attiva|cilindro r 0.006 h 0.240
+collisione|ArrediA1/Reti/faretto_325/braccio_faretto/|-20.805,-26.480,16.973|0.000,-1.000,0.000,-1.000,0.000,0.000,0.000,0.000,-1.000|strati 1 maschera 1|attiva|cilindro r 0.015 h 0.190
+collisione|ArrediA1/Reti/faretto_333/braccio_faretto/|-33.195,-26.480,25.473|0.000,1.000,0.000,1.000,0.000,0.000,0.000,0.000,-1.000|strati 1 maschera 1|attiva|cilindro r 0.015 h 0.190
+collisione|ArrediA1/Reti/faretto_388/braccio_faretto/|-20.805,-26.330,78.801|0.000,-1.000,0.000,-1.000,0.000,0.000,0.000,0.000,-1.000|strati 1 maschera 1|attiva|cilindro r 0.015 h 0.190
+collisione|ArrediA1/Tartaruga/faretto_362/braccio_faretto/|-25.528,-26.300,54.533|0.000,-1.000,0.000,-0.979,0.000,-0.206,0.206,0.000,-0.979|strati 1 maschera 1|attiva|cilindro r 0.015 h 0.190
+collisione|ArrediA1/Tartaruga/faretto_369/braccio_faretto/|-37.784,-26.300,61.330|0.000,1.000,0.000,0.984,0.000,-0.180,-0.180,0.000,-0.984|strati 1 maschera 1|attiva|cilindro r 0.015 h 0.190
+collisione|Checkpoint_|-20.905,-28.800,-6.071|-0.594,0.000,-0.805,0.000,1.000,0.000,0.805,0.000,-0.594|strati 0 maschera 2|attiva|scatola 12.600,2.400,2.000
+collisione|Checkpoint_|-45.895,-28.800,122.484|0.260,0.000,-0.966,0.000,1.000,0.000,0.966,0.000,0.260|strati 0 maschera 2|attiva|scatola 12.600,2.400,2.000
+collisione|Checkpoint_|3.393,-28.800,111.404|0.974,0.000,-0.227,0.000,1.000,0.000,0.227,0.000,0.974|strati 0 maschera 2|attiva|scatola 12.600,2.400,2.000
+collisione|Checkpoint_|33.000,-28.800,-1.000|-1.000,0.000,0.000,0.000,1.000,0.000,0.000,0.000,-1.000|strati 0 maschera 2|attiva|scatola 12.600,2.400,2.000
+collisione|Coralli/Corallo_1006/Collisione|27.096,-27.800,92.288|-0.866,0.000,0.500,0.000,1.000,0.000,-0.500,0.000,-0.866|strati 1 maschera 1|attiva|convessa 32 punti, aabb -0.373,-0.010,-0.278 0.724,1.219,0.552
+collisione|Coralli/Corallo_1019/Collisione|27.059,-27.800,93.588|0.105,0.000,1.195,0.000,1.200,0.000,-1.195,0.000,0.105|strati 1 maschera 1|attiva|convessa 32 punti, aabb -0.373,-0.010,-0.278 0.724,1.219,0.552
+collisione|Coralli/Corallo_1060/Collisione|38.992,-27.800,97.688|-0.739,0.000,-0.881,0.000,1.150,0.000,0.881,0.000,-0.739|strati 1 maschera 1|attiva|convessa 32 punti, aabb -0.373,-0.010,-0.278 0.724,1.219,0.552
+collisione|Coralli/Corallo_1074/Collisione|38.884,-27.800,99.088|0.336,0.000,-1.256,0.000,1.300,0.000,1.256,0.000,0.336|strati 1 maschera 1|attiva|convessa 32 punti, aabb -0.373,-0.010,-0.278 0.724,1.219,0.552
+collisione|Coralli/Corallo_1090/Collisione|38.988,-27.800,100.688|-0.866,0.000,-0.500,0.000,1.000,0.000,0.500,0.000,-0.866|strati 1 maschera 1|attiva|convessa 32 punti, aabb -0.373,-0.010,-0.278 0.724,1.219,0.552
+collisione|Coralli/Corallo_664/Collisione|23.680,-27.800,60.333|0.521,0.000,1.025,0.000,1.150,0.000,-1.025,0.000,0.521|strati 1 maschera 1|attiva|convessa 32 punti, aabb -0.373,-0.010,-0.278 0.724,1.219,0.552
+collisione|Coralli/Corallo_677/Collisione|24.141,-27.800,61.671|-0.291,0.000,0.957,0.000,1.000,0.000,-0.957,0.000,-0.291|strati 1 maschera 1|attiva|convessa 32 punti, aabb -0.373,-0.010,-0.278 0.724,1.219,0.552
+collisione|Coralli/Corallo_792/Collisione|26.956,-27.800,71.593|0.148,0.000,1.241,0.000,1.250,0.000,-1.241,0.000,0.148|strati 1 maschera 1|attiva|convessa 32 punti, aabb -0.373,-0.010,-0.278 0.724,1.219,0.552
+collisione|Coralli/Corallo_818/Collisione|27.125,-27.800,73.525|-0.437,0.000,1.224,0.000,1.300,0.000,-1.224,0.000,-0.437|strati 1 maschera 1|attiva|convessa 32 punti, aabb -0.373,-0.010,-0.278 0.724,1.219,0.552
+collisione|Coralli/Corallo_882/Collisione|38.928,-27.800,79.888|-0.336,0.000,-1.256,0.000,1.300,0.000,1.256,0.000,-0.336|strati 1 maschera 1|attiva|convessa 32 punti, aabb -0.373,-0.010,-0.278 0.724,1.219,0.552
+collisione|Coralli/Corallo_895/Collisione|38.897,-27.800,81.188|0.675,0.000,-0.804,0.000,1.050,0.000,0.804,0.000,0.675|strati 1 maschera 1|attiva|convessa 32 punti, aabb -0.373,-0.010,-0.278 0.724,1.219,0.552
+collisione|Coralli/Corallo_909/Collisione|38.893,-27.800,82.588|-1.128,0.000,-0.410,0.000,1.200,0.000,0.410,0.000,-1.128|strati 1 maschera 1|attiva|convessa 32 punti, aabb -0.373,-0.010,-0.278 0.724,1.219,0.552
+collisione|Coralli/Corallo_974/Collisione|27.047,-27.800,89.088|-0.191,0.000,1.083,0.000,1.100,0.000,-1.083,0.000,-0.191|strati 1 maschera 1|attiva|convessa 32 punti, aabb -0.373,-0.010,-0.278 0.724,1.219,0.552
+collisione|Coralli/Corallo_988/Collisione|27.044,-27.800,90.488|0.650,0.000,1.126,0.000,1.300,0.000,-1.126,0.000,0.650|strati 1 maschera 1|attiva|convessa 32 punti, aabb -0.373,-0.010,-0.278 0.724,1.219,0.552
+collisione|Coralli/Mensola|23.697,-27.875,60.328|0.292,0.000,0.957,0.000,1.000,0.000,-0.957,0.000,0.292|strati 1 maschera 1|attiva|scatola 0.750,0.150,0.721
+collisione|Coralli/|24.086,-27.875,61.690|0.310,0.000,0.951,0.000,1.000,0.000,-0.951,0.000,0.310|strati 1 maschera 1|attiva|scatola 0.750,0.150,0.640
+collisione|Coralli/|26.961,-27.875,71.593|0.118,0.000,0.993,0.000,1.000,0.000,-0.993,0.000,0.118|strati 1 maschera 1|attiva|scatola 0.750,0.150,0.775
+collisione|Coralli/|27.017,-27.875,92.288|0.000,0.000,1.000,0.000,1.000,0.000,-1.000,0.000,0.000|strati 1 maschera 1|attiva|scatola 0.750,0.150,0.640
+collisione|Coralli/|27.044,-27.875,89.088|0.000,0.000,1.000,0.000,1.000,0.000,-1.000,0.000,0.000|strati 1 maschera 1|attiva|scatola 0.750,0.150,0.694
+collisione|Coralli/|27.071,-27.875,93.588|0.000,0.000,1.000,0.000,1.000,0.000,-1.000,0.000,0.000|strati 1 maschera 1|attiva|scatola 0.750,0.150,0.748
+collisione|Coralli/|27.092,-27.875,73.525|0.006,0.000,1.000,0.000,1.000,0.000,-1.000,0.000,0.006|strati 1 maschera 1|attiva|scatola 0.750,0.150,0.802
+collisione|Coralli/|27.098,-27.875,90.488|0.000,0.000,1.000,0.000,1.000,0.000,-1.000,0.000,0.000|strati 1 maschera 1|attiva|scatola 0.750,0.150,0.802
+collisione|Coralli/|38.902,-27.875,79.888|0.000,0.000,-1.000,0.000,1.000,0.000,1.000,0.000,0.000|strati 1 maschera 1|attiva|scatola 0.750,0.150,0.802
+collisione|Coralli/|38.902,-27.875,99.088|0.000,0.000,-1.000,0.000,1.000,0.000,1.000,0.000,0.000|strati 1 maschera 1|attiva|scatola 0.750,0.150,0.802
+collisione|Coralli/|38.929,-27.875,82.588|0.000,0.000,-1.000,0.000,1.000,0.000,1.000,0.000,0.000|strati 1 maschera 1|attiva|scatola 0.750,0.150,0.748
+collisione|Coralli/|38.942,-27.875,97.688|0.000,0.000,-1.000,0.000,1.000,0.000,1.000,0.000,0.000|strati 1 maschera 1|attiva|scatola 0.750,0.150,0.721
+collisione|Coralli/|38.969,-27.875,81.188|0.000,0.000,-1.000,0.000,1.000,0.000,1.000,0.000,0.000|strati 1 maschera 1|attiva|scatola 0.750,0.150,0.667
+collisione|Coralli/|38.983,-27.875,100.688|0.000,0.000,-1.000,0.000,1.000,0.000,1.000,0.000,0.000|strati 1 maschera 1|attiva|scatola 0.750,0.150,0.640
+collisione|Galleria_205//|1.149,-30.900,63.212|0.982,0.189,0.000,0.125,-0.649,-0.750,-0.142,0.737,-0.661|strati 1 maschera 1|attiva|cilindro r 0.009 h 0.400
+collisione|Galleria_205//|1.971,-30.831,63.446|0.778,0.628,0.000,0.439,-0.544,-0.715,-0.449,0.556,-0.699|strati 1 maschera 1|attiva|cilindro r 0.009 h 0.350
+collisione|Galleria_205//|2.545,-30.856,57.233|0.900,-0.436,0.000,-0.302,-0.623,0.721,-0.314,-0.649,-0.693|strati 1 maschera 1|attiva|cilindro r 0.009 h 0.400
+collisione|Galleria_205//|3.202,-30.847,57.264|1.000,0.014,0.000,0.008,-0.568,0.823,0.011,-0.823,-0.568|strati 1 maschera 1|attiva|cilindro r 0.009 h 0.300
+collisione|Galleria_205/Collisione|0.000,0.000,0.000|1.000,0.000,0.000,0.000,1.000,0.000,0.000,0.000,1.000|strati 1 maschera 1|attiva|concava 96 facce, aabb 0.124,-30.920,55.507 4.253,0.941,9.791
+collisione|Galleria_205/|0.000,0.000,0.000|1.000,0.000,0.000,0.000,1.000,0.000,0.000,0.000,1.000|strati 1 maschera 1|attiva|concava 264 facce, aabb -2.616,-30.000,54.919 4.315,1.250,10.977
+collisione|Galleria_425//|-25.065,-30.917,119.666|0.953,-0.304,0.000,-0.206,-0.644,0.736,-0.224,-0.702,-0.676|strati 1 maschera 1|attiva|cilindro r 0.009 h 0.400
+collisione|Galleria_425//|-25.844,-30.891,119.310|0.733,-0.681,0.000,-0.516,-0.555,0.652,-0.444,-0.478,-0.758|strati 1 maschera 1|attiva|cilindro r 0.009 h 0.350
+collisione|Galleria_425//|-34.508,-30.891,127.014|0.644,0.765,0.000,0.765,-0.644,0.009,0.007,-0.006,-1.000|strati 1 maschera 1|attiva|cilindro r 0.009 h 0.400
+collisione|Galleria_425//|-34.675,-30.815,126.382|0.586,0.810,0.000,0.770,-0.557,-0.310,-0.251,0.182,-0.951|strati 1 maschera 1|attiva|cilindro r 0.009 h 0.300
+collisione|Galleria_425/Collisione|0.000,0.000,0.000|1.000,0.000,0.000,0.000,1.000,0.000,0.000,0.000,1.000|strati 1 maschera 1|attiva|concava 96 facce, aabb -36.592,-30.920,117.320 12.732,0.940,10.729
+collisione|Galleria_425/|0.000,0.000,0.000|1.000,0.000,0.000,0.000,1.000,0.000,0.000,0.000,1.000|strati 1 maschera 1|attiva|concava 264 facce, aabb -38.243,-30.000,116.426 17.642,1.250,14.507
+collisione|NebbiaViola|-1.263,-29.460,-4.473|0.716,0.000,-0.698,0.000,1.000,0.000,0.698,0.000,0.716|strati 0 maschera 2|attiva|scatola 12.100,14.080,2.300
+collisione|NebbiaViola|-10.040,-29.460,-8.871|0.131,0.000,-0.991,0.000,1.000,0.000,0.991,0.000,0.131|strati 0 maschera 2|attiva|scatola 12.100,14.080,2.300
+collisione|NebbiaViola|-12.033,-29.460,-8.999|-0.002,0.000,-1.000,0.000,1.000,0.000,1.000,0.000,-0.002|strati 0 maschera 2|attiva|scatola 12.100,14.080,2.300
+collisione|NebbiaViola|-14.027,-29.460,-8.862|-0.135,0.000,-0.991,0.000,1.000,0.000,0.991,0.000,-0.135|strati 0 maschera 2|attiva|scatola 12.100,14.080,2.300
+collisione|NebbiaViola|-15.985,-29.460,-8.461|-0.266,0.000,-0.964,0.000,1.000,0.000,0.964,0.000,-0.266|strati 0 maschera 2|attiva|scatola 12.100,14.080,2.300
+collisione|NebbiaViola|-17.872,-29.460,-7.803|-0.392,0.000,-0.920,0.000,1.000,0.000,0.920,0.000,-0.392|strati 0 maschera 2|attiva|scatola 12.100,14.080,2.300
+collisione|NebbiaViola|-19.655,-29.460,-6.899|-0.510,0.000,-0.860,0.000,1.000,0.000,0.860,0.000,-0.510|strati 0 maschera 2|attiva|scatola 12.100,14.080,2.300
+collisione|NebbiaViola|-2.751,-29.460,-5.808|0.617,0.000,-0.787,0.000,1.000,0.000,0.787,0.000,0.617|strati 0 maschera 2|attiva|scatola 12.100,14.080,2.300
+collisione|NebbiaViola|-21.301,-29.460,-5.768|-0.620,0.000,-0.785,0.000,1.000,0.000,0.785,0.000,-0.620|strati 0 maschera 2|attiva|scatola 12.100,14.080,2.300
+collisione|NebbiaViola|-22.783,-29.460,-4.427|-0.719,0.000,-0.695,0.000,1.000,0.000,0.695,0.000,-0.719|strati 0 maschera 2|attiva|scatola 12.100,14.080,2.300
+collisione|NebbiaViola|-24.074,-29.460,-2.900|-0.805,0.000,-0.593,0.000,1.000,0.000,0.593,0.000,-0.805|strati 0 maschera 2|attiva|scatola 12.100,14.080,2.300
+collisione|NebbiaViola|-25.150,-29.460,-1.216|-0.877,0.000,-0.481,0.000,1.000,0.000,0.481,0.000,-0.877|strati 0 maschera 2|attiva|scatola 12.100,14.080,2.300
+collisione|NebbiaViola|-25.993,-29.460,0.597|-0.933,0.000,-0.360,0.000,1.000,0.000,0.360,0.000,-0.933|strati 0 maschera 2|attiva|scatola 12.100,14.080,2.300
+collisione|NebbiaViola|-26.587,-29.460,2.506|-0.972,0.000,-0.233,0.000,1.000,0.000,0.233,0.000,-0.972|strati 0 maschera 2|attiva|scatola 12.100,14.080,2.300
+collisione|NebbiaViola|-26.922,-29.460,4.475|-0.995,0.000,-0.102,0.000,1.000,0.000,0.102,0.000,-0.995|strati 0 maschera 2|attiva|scatola 12.100,14.080,2.300
+collisione|NebbiaViola|-27.000,-29.460,10.473|-1.000,0.000,0.000,0.000,1.000,0.000,-0.000,-0.000,-1.000|strati 0 maschera 2|attiva|scatola 12.100,14.080,2.300
+collisione|NebbiaViola|-27.000,-29.460,101.001|-1.000,0.000,0.000,0.000,1.000,0.000,-0.000,-0.000,-1.000|strati 0 maschera 2|attiva|scatola 12.100,14.080,2.300
+collisione|NebbiaViola|-27.000,-29.460,103.001|-1.000,0.000,0.000,0.000,1.000,0.000,-0.000,-0.000,-1.000|strati 0 maschera 2|attiva|scatola 12.100,14.080,2.300
+collisione|NebbiaViola|-27.000,-29.460,105.001|-1.000,0.000,0.000,0.000,1.000,0.000,-0.000,-0.000,-1.000|strati 0 maschera 2|attiva|scatola 12.100,14.080,2.300
+collisione|NebbiaViola|-27.000,-29.460,107.001|-1.000,0.000,0.000,0.000,1.000,0.000,-0.000,-0.000,-1.000|strati 0 maschera 2|attiva|scatola 12.100,14.080,2.300
+collisione|NebbiaViola|-27.000,-29.460,12.473|-1.000,0.000,0.000,0.000,1.000,0.000,-0.000,-0.000,-1.000|strati 0 maschera 2|attiva|scatola 12.100,14.080,2.300
+collisione|NebbiaViola|-27.000,-29.460,14.473|-1.000,0.000,0.000,0.000,1.000,0.000,-0.000,-0.000,-1.000|strati 0 maschera 2|attiva|scatola 12.100,14.080,2.300
+collisione|NebbiaViola|-27.000,-29.460,16.473|-1.000,0.000,0.000,0.000,1.000,0.000,-0.000,-0.000,-1.000|strati 0 maschera 2|attiva|scatola 12.100,14.080,2.300
+collisione|NebbiaViola|-27.000,-29.460,18.473|-1.000,0.000,0.000,0.000,1.000,0.000,-0.000,-0.000,-1.000|strati 0 maschera 2|attiva|scatola 12.100,14.080,2.300
+collisione|NebbiaViola|-27.000,-29.460,20.473|-1.000,0.000,0.000,0.000,1.000,0.000,-0.000,-0.000,-1.000|strati 0 maschera 2|attiva|scatola 12.100,14.080,2.300
+collisione|NebbiaViola|-27.000,-29.460,22.473|-1.000,0.000,0.000,0.000,1.000,0.000,-0.000,-0.000,-1.000|strati 0 maschera 2|attiva|scatola 12.100,14.080,2.300
+collisione|NebbiaViola|-27.000,-29.460,24.473|-1.000,0.000,0.000,0.000,1.000,0.000,-0.000,-0.000,-1.000|strati 0 maschera 2|attiva|scatola 12.100,14.080,2.300
+collisione|NebbiaViola|-27.000,-29.460,26.473|-1.000,0.000,0.000,0.000,1.000,0.000,-0.000,-0.000,-1.000|strati 0 maschera 2|attiva|scatola 12.100,14.080,2.300
+collisione|NebbiaViola|-27.000,-29.460,28.473|-1.000,0.000,0.000,0.000,1.000,0.000,-0.000,-0.000,-1.000|strati 0 maschera 2|attiva|scatola 12.100,14.080,2.300
+collisione|NebbiaViola|-27.000,-29.460,30.473|-1.000,0.000,0.000,0.000,1.000,0.000,-0.000,-0.000,-1.000|strati 0 maschera 2|attiva|scatola 12.100,14.080,2.300
+collisione|NebbiaViola|-27.000,-29.460,32.473|-1.000,0.000,0.000,0.000,1.000,0.000,-0.000,-0.000,-1.000|strati 0 maschera 2|attiva|scatola 12.100,14.080,2.300
+collisione|NebbiaViola|-27.000,-29.460,34.473|-1.000,0.000,0.000,0.000,1.000,0.000,-0.000,-0.000,-1.000|strati 0 maschera 2|attiva|scatola 12.100,14.080,2.300
+collisione|NebbiaViola|-27.000,-29.460,36.473|-1.000,0.000,-0.004,0.000,1.000,0.000,0.004,0.000,-1.000|strati 0 maschera 2|attiva|scatola 12.100,14.080,2.300
+collisione|NebbiaViola|-27.000,-29.460,6.473|-1.000,0.000,-0.000,0.000,1.000,0.000,0.000,0.000,-1.000|strati 0 maschera 2|attiva|scatola 12.100,14.080,2.300
+collisione|NebbiaViola|-27.000,-29.460,79.001|-1.000,0.000,0.000,0.000,1.000,0.000,-0.000,-0.000,-1.000|strati 0 maschera 2|attiva|scatola 12.100,14.080,2.300
+collisione|NebbiaViola|-27.000,-29.460,8.473|-1.000,0.000,0.000,0.000,1.000,0.000,-0.000,-0.000,-1.000|strati 0 maschera 2|attiva|scatola 12.100,14.080,2.300
+collisione|NebbiaViola|-27.000,-29.460,81.001|-1.000,0.000,0.000,0.000,1.000,0.000,-0.000,-0.000,-1.000|strati 0 maschera 2|attiva|scatola 12.100,14.080,2.300
+collisione|NebbiaViola|-27.000,-29.460,83.001|-1.000,0.000,0.000,0.000,1.000,0.000,-0.000,-0.000,-1.000|strati 0 maschera 2|attiva|scatola 12.100,14.080,2.300
+collisione|NebbiaViola|-27.000,-29.460,85.001|-1.000,0.000,0.000,0.000,1.000,0.000,-0.000,-0.000,-1.000|strati 0 maschera 2|attiva|scatola 12.100,14.080,2.300
+collisione|NebbiaViola|-27.000,-29.460,87.001|-1.000,0.000,0.000,0.000,1.000,0.000,-0.000,-0.000,-1.000|strati 0 maschera 2|attiva|scatola 12.100,14.080,2.300
+collisione|NebbiaViola|-27.000,-29.460,89.001|-1.000,0.000,0.000,0.000,1.000,0.000,-0.000,-0.000,-1.000|strati 0 maschera 2|attiva|scatola 12.100,14.080,2.300
+collisione|NebbiaViola|-27.000,-29.460,91.001|-1.000,0.000,0.000,0.000,1.000,0.000,-0.000,-0.000,-1.000|strati 0 maschera 2|attiva|scatola 12.100,14.080,2.300
+collisione|NebbiaViola|-27.000,-29.460,93.001|-1.000,0.000,0.000,0.000,1.000,0.000,-0.000,-0.000,-1.000|strati 0 maschera 2|attiva|scatola 12.100,14.080,2.300
+collisione|NebbiaViola|-27.000,-29.460,95.001|-1.000,0.000,0.000,0.000,1.000,0.000,-0.000,-0.000,-1.000|strati 0 maschera 2|attiva|scatola 12.100,14.080,2.300
+collisione|NebbiaViola|-27.000,-29.460,97.001|-1.000,0.000,0.000,0.000,1.000,0.000,-0.000,-0.000,-1.000|strati 0 maschera 2|attiva|scatola 12.100,14.080,2.300
+collisione|NebbiaViola|-27.000,-29.460,99.001|-1.000,0.000,0.000,0.000,1.000,0.000,-0.000,-0.000,-1.000|strati 0 maschera 2|attiva|scatola 12.100,14.080,2.300
+collisione|NebbiaViola|-27.005,-29.460,77.001|-1.000,0.000,0.024,0.000,1.000,0.000,-0.024,-0.000,-1.000|strati 0 maschera 2|attiva|scatola 12.100,14.080,2.300
+collisione|NebbiaViola|-27.033,-29.460,109.000|-0.998,0.000,-0.067,0.000,1.000,0.000,0.067,0.000,-0.998|strati 0 maschera 2|attiva|scatola 12.100,14.080,2.300
+collisione|NebbiaViola|-27.103,-29.460,38.469|-0.994,0.000,-0.109,0.000,1.000,0.000,0.109,0.000,-0.994|strati 0 maschera 2|attiva|scatola 12.100,14.080,2.300
+collisione|NebbiaViola|-27.168,-29.460,75.009|-0.991,0.000,0.137,0.000,1.000,0.000,-0.137,-0.000,-0.991|strati 0 maschera 2|attiva|scatola 12.100,14.080,2.300
+collisione|NebbiaViola|-27.300,-29.460,110.981|-0.980,0.000,-0.199,0.000,1.000,0.000,0.199,0.000,-0.980|strati 0 maschera 2|attiva|scatola 12.100,14.080,2.300
+collisione|NebbiaViola|-27.426,-29.460,40.442|-0.978,0.000,-0.210,0.000,1.000,0.000,0.210,0.000,-0.978|strati 0 maschera 2|attiva|scatola 12.100,14.080,2.300
+collisione|NebbiaViola|-27.542,-29.460,73.045|-0.973,0.000,0.232,0.000,1.000,0.000,-0.232,-0.000,-0.973|strati 0 maschera 2|attiva|scatola 12.100,14.080,2.300
+collisione|NebbiaViola|-27.826,-29.460,112.909|-0.945,0.000,-0.327,0.000,1.000,0.000,0.327,0.000,-0.945|strati 0 maschera 2|attiva|scatola 12.100,14.080,2.300
+collisione|NebbiaViola|-27.927,-29.460,42.377|-0.958,0.000,-0.286,0.000,1.000,0.000,0.286,0.000,-0.958|strati 0 maschera 2|attiva|scatola 12.100,14.080,2.300
+collisione|NebbiaViola|-28.082,-29.460,71.119|-0.953,0.000,0.302,0.000,1.000,0.000,-0.302,-0.000,-0.953|strati 0 maschera 2|attiva|scatola 12.100,14.080,2.300
+collisione|NebbiaViola|-28.553,-29.460,44.276|-0.942,0.000,-0.335,0.000,1.000,0.000,0.335,0.000,-0.942|strati 0 maschera 2|attiva|scatola 12.100,14.080,2.300
+collisione|NebbiaViola|-28.605,-29.460,114.750|-0.893,0.000,-0.450,0.000,1.000,0.000,0.450,0.000,-0.893|strati 0 maschera 2|attiva|scatola 12.100,14.080,2.300
+collisione|NebbiaViola|-28.732,-29.460,69.228|-0.939,0.000,0.343,0.000,1.000,0.000,-0.343,-0.000,-0.939|strati 0 maschera 2|attiva|scatola 12.100,14.080,2.300
+collisione|NebbiaViola|-29.251,-29.460,46.151|-0.934,0.000,-0.357,0.000,1.000,0.000,0.357,0.000,-0.934|strati 0 maschera 2|attiva|scatola 12.100,14.080,2.300
+collisione|NebbiaViola|-29.440,-29.460,67.357|-0.933,0.000,0.359,0.000,1.000,0.000,-0.359,-0.000,-0.933|strati 0 maschera 2|attiva|scatola 12.100,14.080,2.300
+collisione|NebbiaViola|-29.621,-29.460,116.471|-0.825,0.000,-0.565,0.000,1.000,0.000,0.565,0.000,-0.825|strati 0 maschera 2|attiva|scatola 12.100,14.080,2.300
+collisione|NebbiaViola|-29.966,-29.460,48.019|-0.935,0.000,-0.353,0.000,1.000,0.000,0.353,0.000,-0.935|strati 0 maschera 2|attiva|scatola 12.100,14.080,2.300
+collisione|NebbiaViola|-30.151,-29.460,65.489|-0.937,0.000,0.348,0.000,1.000,0.000,-0.348,-0.000,-0.937|strati 0 maschera 2|attiva|scatola 12.100,14.080,2.300
+collisione|NebbiaViola|-30.648,-29.460,49.899|-0.946,0.000,-0.323,0.000,1.000,0.000,0.323,0.000,-0.946|strati 0 maschera 2|attiva|scatola 12.100,14.080,2.300
+collisione|NebbiaViola|-30.815,-29.460,63.602|-0.951,0.000,0.311,0.000,1.000,0.000,-0.311,-0.000,-0.951|strati 0 maschera 2|attiva|scatola 12.100,14.080,2.300
+collisione|NebbiaViola|-30.857,-29.460,118.041|-0.743,0.000,-0.669,0.000,1.000,0.000,0.669,0.000,-0.743|strati 0 maschera 2|attiva|scatola 12.100,14.080,2.300
+collisione|NebbiaViola|-31.242,-29.460,51.808|-0.964,0.000,-0.266,0.000,1.000,0.000,0.266,0.000,-0.964|strati 0 maschera 2|attiva|scatola 12.100,14.080,2.300
+collisione|NebbiaViola|-31.376,-29.460,61.683|-0.969,0.000,0.246,0.000,1.000,0.000,-0.246,-0.000,-0.969|strati 0 maschera 2|attiva|scatola 12.100,14.080,2.300
+collisione|NebbiaViola|-31.693,-29.460,53.756|-0.983,0.000,-0.181,0.000,1.000,0.000,0.181,0.000,-0.983|strati 0 maschera 2|attiva|scatola 12.100,14.080,2.300
+collisione|NebbiaViola|-31.781,-29.460,59.725|-0.988,0.000,0.155,0.000,1.000,0.000,-0.155,-0.000,-0.988|strati 0 maschera 2|attiva|scatola 12.100,14.080,2.300
+collisione|NebbiaViola|-31.951,-29.460,55.738|-0.997,0.000,-0.074,0.000,1.000,0.000,0.074,0.000,-0.997|strati 0 maschera 2|attiva|scatola 12.100,14.080,2.300
+collisione|NebbiaViola|-31.982,-29.460,57.737|-0.999,0.000,0.043,0.000,1.000,0.000,-0.043,-0.000,-0.999|strati 0 maschera 2|attiva|scatola 12.100,14.080,2.300
+collisione|NebbiaViola|-32.291,-29.460,119.433|-0.647,0.000,-0.762,0.000,1.000,0.000,0.762,0.000,-0.647|strati 0 maschera 2|attiva|scatola 12.100,14.080,2.300
+collisione|NebbiaViola|-33.897,-29.460,120.622|-0.540,0.000,-0.842,0.000,1.000,0.000,0.842,0.000,-0.540|strati 0 maschera 2|attiva|scatola 12.100,14.080,2.300
+collisione|NebbiaViola|-35.647,-29.460,121.587|-0.424,0.000,-0.906,0.000,1.000,0.000,0.906,0.000,-0.424|strati 0 maschera 2|attiva|scatola 12.100,14.080,2.300
+collisione|NebbiaViola|-37.510,-29.460,122.312|-0.299,0.000,-0.954,0.000,1.000,0.000,0.954,0.000,-0.299|strati 0 maschera 2|attiva|scatola 12.100,14.080,2.300
+collisione|NebbiaViola|-39.453,-29.460,122.781|-0.170,0.000,-0.985,0.000,1.000,0.000,0.985,0.000,-0.170|strati 0 maschera 2|attiva|scatola 12.100,14.080,2.300
+collisione|NebbiaViola|-4.403,-29.460,-6.933|0.507,0.000,-0.862,0.000,1.000,0.000,0.862,0.000,0.507|strati 0 maschera 2|attiva|scatola 12.100,14.080,2.300
+collisione|NebbiaViola|-41.440,-29.460,122.989|-0.037,0.000,-0.999,0.000,1.000,0.000,0.999,0.000,-0.037|strati 0 maschera 2|attiva|scatola 12.100,14.080,2.300
+collisione|NebbiaViola|-43.437,-29.460,122.930|0.096,0.000,-0.995,0.000,1.000,0.000,0.995,0.000,0.096|strati 0 maschera 2|attiva|scatola 12.100,14.080,2.300
+collisione|NebbiaViola|-45.410,-29.460,122.606|0.227,0.000,-0.974,0.000,1.000,0.000,0.974,0.000,0.227|strati 0 maschera 2|attiva|scatola 12.100,14.080,2.300
+collisione|NebbiaViola|-47.321,-29.460,122.023|0.355,0.000,-0.935,0.000,1.000,0.000,0.935,0.000,0.355|strati 0 maschera 2|attiva|scatola 12.100,14.080,2.300
+collisione|NebbiaViola|-49.139,-29.460,121.191|0.476,0.000,-0.879,0.000,1.000,0.000,0.879,0.000,0.476|strati 0 maschera 2|attiva|scatola 12.100,14.080,2.300
+collisione|NebbiaViola|-50.829,-29.460,120.125|0.589,0.000,-0.808,0.000,1.000,0.000,0.808,0.000,0.589|strati 0 maschera 2|attiva|scatola 12.100,14.080,2.300
+collisione|NebbiaViola|-52.000,-29.460,64.984|1.000,0.000,-0.001,0.000,1.000,0.000,0.001,0.000,1.000|strati 0 maschera 2|attiva|scatola 12.100,14.080,2.300
+collisione|NebbiaViola|-52.162,-29.460,66.976|0.987,0.000,0.159,0.000,1.000,0.000,-0.159,0.000,0.987|strati 0 maschera 2|attiva|scatola 12.100,14.080,2.300
+collisione|NebbiaViola|-52.166,-29.460,62.993|0.987,0.000,-0.161,0.000,1.000,0.000,0.161,0.000,0.987|strati 0 maschera 2|attiva|scatola 12.100,14.080,2.300
+collisione|NebbiaViola|-52.362,-29.460,118.843|0.691,0.000,-0.723,0.000,1.000,0.000,0.723,0.000,0.691|strati 0 maschera 2|attiva|scatola 12.100,14.080,2.300
+collisione|NebbiaViola|-52.616,-29.460,68.922|0.958,0.000,0.287,0.000,1.000,0.000,-0.287,0.000,0.958|strati 0 maschera 2|attiva|scatola 12.100,14.080,2.300
+collisione|NebbiaViola|-52.624,-29.460,61.048|0.958,0.000,-0.288,0.000,1.000,0.000,0.288,0.000,0.958|strati 0 maschera 2|attiva|scatola 12.100,14.080,2.300
+collisione|NebbiaViola|-53.281,-29.460,70.808|0.929,0.000,0.369,0.000,1.000,0.000,-0.369,0.000,0.929|strati 0 maschera 2|attiva|scatola 12.100,14.080,2.300
+collisione|NebbiaViola|-53.292,-29.460,59.164|0.929,0.000,-0.370,0.000,1.000,0.000,0.370,0.000,0.929|strati 0 maschera 2|attiva|scatola 12.100,14.080,2.300
+collisione|NebbiaViola|-53.712,-29.460,117.370|0.781,0.000,-0.625,0.000,1.000,0.000,0.625,0.000,0.781|strati 0 maschera 2|attiva|scatola 12.100,14.080,2.300
+collisione|NebbiaViola|-54.067,-29.460,72.646|0.912,0.000,0.409,0.000,1.000,0.000,-0.409,0.000,0.912|strati 0 maschera 2|attiva|scatola 12.100,14.080,2.300
+collisione|NebbiaViola|-54.080,-29.460,57.325|0.912,0.000,-0.410,0.000,1.000,0.000,0.410,0.000,0.912|strati 0 maschera 2|attiva|scatola 12.100,14.080,2.300
+collisione|NebbiaViola|-54.854,-29.460,115.729|0.857,0.000,-0.515,0.000,1.000,0.000,0.515,0.000,0.857|strati 0 maschera 2|attiva|scatola 12.100,14.080,2.300
+collisione|NebbiaViola|-54.894,-29.460,74.467|0.912,0.000,0.410,0.000,1.000,0.000,-0.410,0.000,0.912|strati 0 maschera 2|attiva|scatola 12.100,14.080,2.300
+collisione|NebbiaViola|-54.907,-29.460,55.505|0.912,0.000,-0.410,0.000,1.000,0.000,0.410,0.000,0.912|strati 0 maschera 2|attiva|scatola 12.100,14.080,2.300
+collisione|NebbiaViola|-55.684,-29.460,76.304|0.928,0.000,0.372,0.000,1.000,0.000,-0.372,0.000,0.928|strati 0 maschera 2|attiva|scatola 12.100,14.080,2.300
+collisione|NebbiaViola|-55.696,-29.460,53.667|0.928,0.000,-0.371,0.000,1.000,0.000,0.371,0.000,0.928|strati 0 maschera 2|attiva|scatola 12.100,14.080,2.300
+collisione|NebbiaViola|-55.767,-29.460,113.952|0.918,0.000,-0.397,0.000,1.000,0.000,0.397,0.000,0.918|strati 0 maschera 2|attiva|scatola 12.100,14.080,2.300
+collisione|NebbiaViola|-56.357,-29.460,78.187|0.957,0.000,0.291,0.000,1.000,0.000,-0.291,0.000,0.957|strati 0 maschera 2|attiva|scatola 12.100,14.080,2.300
+collisione|NebbiaViola|-56.366,-29.460,51.783|0.957,0.000,-0.290,0.000,1.000,0.000,0.290,0.000,0.957|strati 0 maschera 2|attiva|scatola 12.100,14.080,2.300
+collisione|NebbiaViola|-56.436,-29.460,112.069|0.963,0.000,-0.271,0.000,1.000,0.000,0.271,0.000,0.963|strati 0 maschera 2|attiva|scatola 12.100,14.080,2.300
+collisione|NebbiaViola|-56.822,-29.460,80.130|0.986,0.000,0.166,0.000,1.000,0.000,-0.166,0.000,0.986|strati 0 maschera 2|attiva|scatola 12.100,14.080,2.300
+collisione|NebbiaViola|-56.827,-29.460,49.838|0.987,0.000,-0.163,0.000,1.000,0.000,0.163,0.000,0.987|strati 0 maschera 2|attiva|scatola 12.100,14.080,2.300
+collisione|NebbiaViola|-56.849,-29.460,110.114|0.990,0.000,-0.141,0.000,1.000,0.000,0.141,0.000,0.990|strati 0 maschera 2|attiva|scatola 12.100,14.080,2.300
+collisione|NebbiaViola|-56.998,-29.460,108.121|1.000,0.000,-0.014,0.000,1.000,0.000,0.014,0.000,1.000|strati 0 maschera 2|attiva|scatola 12.100,14.080,2.300
+collisione|NebbiaViola|-56.998,-29.460,82.121|1.000,0.000,0.016,0.000,1.000,0.000,-0.016,0.000,1.000|strati 0 maschera 2|attiva|scatola 12.100,14.080,2.300
+collisione|NebbiaViola|-56.999,-29.460,47.848|1.000,0.000,-0.015,0.000,1.000,0.000,0.015,0.000,1.000|strati 0 maschera 2|attiva|scatola 12.100,14.080,2.300
+collisione|NebbiaViola|-57.000,-29.460,100.121|1.000,0.000,0.000,0.000,1.000,0.000,0.000,0.000,1.000|strati 0 maschera 2|attiva|scatola 12.100,14.080,2.300
+collisione|NebbiaViola|-57.000,-29.460,102.121|1.000,0.000,0.000,0.000,1.000,0.000,0.000,0.000,1.000|strati 0 maschera 2|attiva|scatola 12.100,14.080,2.300
+collisione|NebbiaViola|-57.000,-29.460,104.121|1.000,0.000,0.000,0.000,1.000,0.000,0.000,0.000,1.000|strati 0 maschera 2|attiva|scatola 12.100,14.080,2.300
+collisione|NebbiaViola|-57.000,-29.460,106.121|1.000,0.000,0.000,0.000,1.000,0.000,0.000,0.000,1.000|strati 0 maschera 2|attiva|scatola 12.100,14.080,2.300
+collisione|NebbiaViola|-57.000,-29.460,22.424|1.000,0.000,0.000,0.000,1.000,0.000,0.000,0.000,1.000|strati 0 maschera 2|attiva|scatola 12.100,14.080,1.148
+collisione|NebbiaViola|-57.000,-29.460,23.848|1.000,0.000,0.000,0.000,1.000,0.000,0.000,0.000,1.000|strati 0 maschera 2|attiva|scatola 12.100,14.080,2.300
+collisione|NebbiaViola|-57.000,-29.460,25.848|1.000,0.000,0.000,0.000,1.000,0.000,0.000,0.000,1.000|strati 0 maschera 2|attiva|scatola 12.100,14.080,2.300
+collisione|NebbiaViola|-57.000,-29.460,27.848|1.000,0.000,0.000,0.000,1.000,0.000,0.000,0.000,1.000|strati 0 maschera 2|attiva|scatola 12.100,14.080,2.300
+collisione|NebbiaViola|-57.000,-29.460,29.848|1.000,0.000,0.000,0.000,1.000,0.000,0.000,0.000,1.000|strati 0 maschera 2|attiva|scatola 12.100,14.080,2.300
+collisione|NebbiaViola|-57.000,-29.460,31.848|1.000,0.000,0.000,0.000,1.000,0.000,0.000,0.000,1.000|strati 0 maschera 2|attiva|scatola 12.100,14.080,2.300
+collisione|NebbiaViola|-57.000,-29.460,33.848|1.000,0.000,0.000,0.000,1.000,0.000,0.000,0.000,1.000|strati 0 maschera 2|attiva|scatola 12.100,14.080,2.300
+collisione|NebbiaViola|-57.000,-29.460,35.848|1.000,0.000,0.000,0.000,1.000,0.000,0.000,0.000,1.000|strati 0 maschera 2|attiva|scatola 12.100,14.080,2.300
+collisione|NebbiaViola|-57.000,-29.460,37.848|1.000,0.000,0.000,0.000,1.000,0.000,0.000,0.000,1.000|strati 0 maschera 2|attiva|scatola 12.100,14.080,2.300
+collisione|NebbiaViola|-57.000,-29.460,39.848|1.000,0.000,0.000,0.000,1.000,0.000,0.000,0.000,1.000|strati 0 maschera 2|attiva|scatola 12.100,14.080,2.300
+collisione|NebbiaViola|-57.000,-29.460,41.848|1.000,0.000,0.000,0.000,1.000,0.000,0.000,0.000,1.000|strati 0 maschera 2|attiva|scatola 12.100,14.080,2.300
+collisione|NebbiaViola|-57.000,-29.460,43.848|1.000,0.000,0.000,0.000,1.000,0.000,0.000,0.000,1.000|strati 0 maschera 2|attiva|scatola 12.100,14.080,2.300
+collisione|NebbiaViola|-57.000,-29.460,45.848|1.000,0.000,0.000,0.000,1.000,0.000,0.000,0.000,1.000|strati 0 maschera 2|attiva|scatola 12.100,14.080,2.300
+collisione|NebbiaViola|-57.000,-29.460,84.121|1.000,0.000,0.000,0.000,1.000,0.000,0.000,0.000,1.000|strati 0 maschera 2|attiva|scatola 12.100,14.080,2.300
+collisione|NebbiaViola|-57.000,-29.460,86.121|1.000,0.000,0.000,0.000,1.000,0.000,0.000,0.000,1.000|strati 0 maschera 2|attiva|scatola 12.100,14.080,2.300
+collisione|NebbiaViola|-57.000,-29.460,88.121|1.000,0.000,0.000,0.000,1.000,0.000,0.000,0.000,1.000|strati 0 maschera 2|attiva|scatola 12.100,14.080,2.300
+collisione|NebbiaViola|-57.000,-29.460,90.121|1.000,0.000,0.000,0.000,1.000,0.000,0.000,0.000,1.000|strati 0 maschera 2|attiva|scatola 12.100,14.080,2.300
+collisione|NebbiaViola|-57.000,-29.460,92.121|1.000,0.000,0.000,0.000,1.000,0.000,0.000,0.000,1.000|strati 0 maschera 2|attiva|scatola 12.100,14.080,2.300
+collisione|NebbiaViola|-57.000,-29.460,94.121|1.000,0.000,0.000,0.000,1.000,0.000,0.000,0.000,1.000|strati 0 maschera 2|attiva|scatola 12.100,14.080,2.300
+collisione|NebbiaViola|-57.000,-29.460,96.121|1.000,0.000,0.000,0.000,1.000,0.000,0.000,0.000,1.000|strati 0 maschera 2|attiva|scatola 12.100,14.080,2.300
+collisione|NebbiaViola|-57.000,-29.460,98.121|1.000,0.000,0.000,0.000,1.000,0.000,0.000,0.000,1.000|strati 0 maschera 2|attiva|scatola 12.100,14.080,2.300
+collisione|NebbiaViola|-6.189,-29.460,-7.828|0.387,0.000,-0.922,0.000,1.000,0.000,0.922,0.000,0.387|strati 0 maschera 2|attiva|scatola 12.100,14.080,2.300
+collisione|NebbiaViola|-8.080,-29.460,-8.478|0.261,0.000,-0.965,0.000,1.000,0.000,0.965,0.000,0.261|strati 0 maschera 2|attiva|scatola 12.100,14.080,2.300
+collisione|NebbiaViola|0.034,-29.460,-2.954|0.802,0.000,-0.597,0.000,1.000,0.000,0.597,0.000,0.802|strati 0 maschera 2|attiva|scatola 12.100,14.080,2.300
+collisione|NebbiaViola|1.117,-29.460,-1.274|0.875,0.000,-0.485,0.000,1.000,0.000,0.485,0.000,0.875|strati 0 maschera 2|attiva|scatola 12.100,14.080,2.300
+collisione|NebbiaViola|1.968,-29.460,0.535|0.931,0.000,-0.364,0.000,1.000,0.000,0.364,0.000,0.931|strati 0 maschera 2|attiva|scatola 12.100,14.080,2.300
+collisione|NebbiaViola|11.587,-29.460,121.558|0.428,0.000,-0.904,0.000,1.000,0.000,0.904,0.000,0.428|strati 0 maschera 2|attiva|scatola 12.100,14.080,2.300
+collisione|NebbiaViola|13.447,-29.460,122.291|0.304,0.000,-0.953,0.000,1.000,0.000,0.953,0.000,0.304|strati 0 maschera 2|attiva|scatola 12.100,14.080,2.300
+collisione|NebbiaViola|15.387,-29.460,122.769|0.174,0.000,-0.985,0.000,1.000,0.000,0.985,0.000,0.174|strati 0 maschera 2|attiva|scatola 12.100,14.080,2.300
+collisione|NebbiaViola|17.374,-29.460,122.986|0.042,0.000,-0.999,0.000,1.000,0.000,0.999,0.000,0.042|strati 0 maschera 2|attiva|scatola 12.100,14.080,2.300
+collisione|NebbiaViola|19.371,-29.460,122.936|-0.091,0.000,-0.996,0.000,1.000,0.000,0.996,0.000,-0.091|strati 0 maschera 2|attiva|scatola 12.100,14.080,2.300
+collisione|NebbiaViola|2.570,-29.460,2.441|0.971,0.000,-0.237,0.000,1.000,0.000,0.237,0.000,0.971|strati 0 maschera 2|attiva|scatola 12.100,14.080,2.300
+collisione|NebbiaViola|2.914,-29.460,4.410|0.994,0.000,-0.106,0.000,1.000,0.000,0.106,0.000,0.994|strati 0 maschera 2|attiva|scatola 12.100,14.080,2.300
+collisione|NebbiaViola|21.345,-29.460,122.620|-0.223,0.000,-0.975,0.000,1.000,0.000,0.975,0.000,-0.223|strati 0 maschera 2|attiva|scatola 12.100,14.080,2.300
+collisione|NebbiaViola|23.258,-29.460,122.046|-0.351,0.000,-0.937,0.000,1.000,0.000,0.937,0.000,-0.351|strati 0 maschera 2|attiva|scatola 12.100,14.080,2.300
+collisione|NebbiaViola|25.080,-29.460,121.222|-0.472,0.000,-0.882,0.000,1.000,0.000,0.882,0.000,-0.472|strati 0 maschera 2|attiva|scatola 12.100,14.080,2.300
+collisione|NebbiaViola|26.775,-29.460,120.164|-0.585,0.000,-0.811,0.000,1.000,0.000,0.811,0.000,-0.585|strati 0 maschera 2|attiva|scatola 12.100,14.080,2.300
+collisione|NebbiaViola|28.004,-29.460,50.844|-1.000,0.000,0.016,0.000,1.000,0.000,-0.016,-0.000,-1.000|strati 0 maschera 2|attiva|scatola 12.100,14.080,2.300
+collisione|NebbiaViola|28.065,-29.460,48.846|-0.997,0.000,-0.076,0.000,1.000,0.000,0.076,0.000,-0.997|strati 0 maschera 2|attiva|scatola 12.100,14.080,2.300
+collisione|NebbiaViola|28.128,-29.460,52.839|-0.994,0.000,0.106,0.000,1.000,0.000,-0.106,-0.000,-0.994|strati 0 maschera 2|attiva|scatola 12.100,14.080,2.300
+collisione|NebbiaViola|28.304,-29.460,46.860|-0.987,0.000,-0.161,0.000,1.000,0.000,0.161,0.000,-0.987|strati 0 maschera 2|attiva|scatola 12.100,14.080,2.300
+collisione|NebbiaViola|28.314,-29.460,118.889|-0.688,0.000,-0.726,0.000,1.000,0.000,0.726,0.000,-0.688|strati 0 maschera 2|attiva|scatola 12.100,14.080,2.300
+collisione|NebbiaViola|28.423,-29.460,54.816|-0.982,0.000,0.186,0.000,1.000,0.000,-0.186,-0.000,-0.982|strati 0 maschera 2|attiva|scatola 12.100,14.080,2.300
+collisione|NebbiaViola|28.697,-29.460,44.900|-0.973,0.000,-0.230,0.000,1.000,0.000,0.230,0.000,-0.973|strati 0 maschera 2|attiva|scatola 12.100,14.080,2.300
+collisione|NebbiaViola|28.862,-29.460,56.767|-0.968,0.000,0.249,0.000,1.000,0.000,-0.249,-0.000,-0.968|strati 0 maschera 2|attiva|scatola 12.100,14.080,2.300
+collisione|NebbiaViola|29.211,-29.460,42.967|-0.960,0.000,-0.281,0.000,1.000,0.000,0.281,0.000,-0.960|strati 0 maschera 2|attiva|scatola 12.100,14.080,2.300
+collisione|NebbiaViola|29.409,-29.460,58.691|-0.956,0.000,0.293,0.000,1.000,0.000,-0.293,-0.000,-0.956|strati 0 maschera 2|attiva|scatola 12.100,14.080,2.300
+collisione|NebbiaViola|29.670,-29.460,117.421|-0.778,0.000,-0.628,0.000,1.000,0.000,0.628,0.000,-0.778|strati 0 maschera 2|attiva|scatola 12.100,14.080,2.300
+collisione|NebbiaViola|29.807,-29.460,41.058|-0.950,0.000,-0.311,0.000,1.000,0.000,0.311,0.000,-0.950|strati 0 maschera 2|attiva|scatola 12.100,14.080,2.300
+collisione|NebbiaViola|3.000,-29.460,10.406|1.000,0.000,0.000,0.000,1.000,0.000,0.000,0.000,1.000|strati 0 maschera 2|attiva|scatola 12.100,14.080,2.300
+collisione|NebbiaViola|3.000,-29.460,100.934|1.000,0.000,0.000,0.000,1.000,0.000,0.000,0.000,1.000|strati 0 maschera 2|attiva|scatola 12.100,14.080,2.300
+collisione|NebbiaViola|3.000,-29.460,102.934|1.000,0.000,0.000,0.000,1.000,0.000,0.000,0.000,1.000|strati 0 maschera 2|attiva|scatola 12.100,14.080,2.300
+collisione|NebbiaViola|3.000,-29.460,104.934|1.000,0.000,0.000,0.000,1.000,0.000,0.000,0.000,1.000|strati 0 maschera 2|attiva|scatola 12.100,14.080,2.300
+collisione|NebbiaViola|3.000,-29.460,106.934|1.000,0.000,0.000,0.000,1.000,0.000,0.000,0.000,1.000|strati 0 maschera 2|attiva|scatola 12.100,14.080,2.300
+collisione|NebbiaViola|3.000,-29.460,12.406|1.000,0.000,0.000,0.000,1.000,0.000,0.000,0.000,1.000|strati 0 maschera 2|attiva|scatola 12.100,14.080,2.300
+collisione|NebbiaViola|3.000,-29.460,14.406|1.000,0.000,0.000,0.000,1.000,0.000,0.000,0.000,1.000|strati 0 maschera 2|attiva|scatola 12.100,14.080,2.300
+collisione|NebbiaViola|3.000,-29.460,16.406|1.000,0.000,0.000,0.000,1.000,0.000,0.000,0.000,1.000|strati 0 maschera 2|attiva|scatola 12.100,14.080,2.300
+collisione|NebbiaViola|3.000,-29.460,18.406|1.000,0.000,0.000,0.000,1.000,0.000,0.000,0.000,1.000|strati 0 maschera 2|attiva|scatola 12.100,14.080,2.300
+collisione|NebbiaViola|3.000,-29.460,20.406|1.000,0.000,0.000,0.000,1.000,0.000,0.000,0.000,1.000|strati 0 maschera 2|attiva|scatola 12.100,14.080,2.300
+collisione|NebbiaViola|3.000,-29.460,22.406|1.000,0.000,0.000,0.000,1.000,0.000,0.000,0.000,1.000|strati 0 maschera 2|attiva|scatola 12.100,14.080,2.300
+collisione|NebbiaViola|3.000,-29.460,24.406|1.000,0.000,0.000,0.000,1.000,0.000,0.000,0.000,1.000|strati 0 maschera 2|attiva|scatola 12.100,14.080,2.300
+collisione|NebbiaViola|3.000,-29.460,26.406|1.000,0.000,0.000,0.000,1.000,0.000,0.000,0.000,1.000|strati 0 maschera 2|attiva|scatola 12.100,14.080,2.300
+collisione|NebbiaViola|3.000,-29.460,28.406|1.000,0.000,0.000,0.000,1.000,0.000,0.000,0.000,1.000|strati 0 maschera 2|attiva|scatola 12.100,14.080,2.300
+collisione|NebbiaViola|3.000,-29.460,30.406|1.000,0.000,0.000,0.000,1.000,0.000,0.000,0.000,1.000|strati 0 maschera 2|attiva|scatola 12.100,14.080,2.300
+collisione|NebbiaViola|3.000,-29.460,32.406|1.000,0.000,0.000,0.000,1.000,0.000,0.000,0.000,1.000|strati 0 maschera 2|attiva|scatola 12.100,14.080,2.300
+collisione|NebbiaViola|3.000,-29.460,34.406|1.000,0.000,0.000,0.000,1.000,0.000,0.000,0.000,1.000|strati 0 maschera 2|attiva|scatola 12.100,14.080,2.300
+collisione|NebbiaViola|3.000,-29.460,36.406|1.000,0.000,-0.004,0.000,1.000,0.000,0.004,0.000,1.000|strati 0 maschera 2|attiva|scatola 12.100,14.080,2.300
+collisione|NebbiaViola|3.000,-29.460,6.406|1.000,0.000,-0.002,0.000,1.000,0.000,0.002,0.000,1.000|strati 0 maschera 2|attiva|scatola 12.100,14.080,2.300
+collisione|NebbiaViola|3.000,-29.460,78.934|1.000,0.000,0.000,0.000,1.000,0.000,0.000,0.000,1.000|strati 0 maschera 2|attiva|scatola 12.100,14.080,2.300
+collisione|NebbiaViola|3.000,-29.460,8.406|1.000,0.000,0.000,0.000,1.000,0.000,0.000,0.000,1.000|strati 0 maschera 2|attiva|scatola 12.100,14.080,2.300
+collisione|NebbiaViola|3.000,-29.460,80.934|1.000,0.000,0.000,0.000,1.000,0.000,0.000,0.000,1.000|strati 0 maschera 2|attiva|scatola 12.100,14.080,2.300
+collisione|NebbiaViola|3.000,-29.460,82.934|1.000,0.000,0.000,0.000,1.000,0.000,0.000,0.000,1.000|strati 0 maschera 2|attiva|scatola 12.100,14.080,2.300
+collisione|NebbiaViola|3.000,-29.460,84.934|1.000,0.000,0.000,0.000,1.000,0.000,0.000,0.000,1.000|strati 0 maschera 2|attiva|scatola 12.100,14.080,2.300
+collisione|NebbiaViola|3.000,-29.460,86.934|1.000,0.000,0.000,0.000,1.000,0.000,0.000,0.000,1.000|strati 0 maschera 2|attiva|scatola 12.100,14.080,2.300
+collisione|NebbiaViola|3.000,-29.460,88.934|1.000,0.000,0.000,0.000,1.000,0.000,0.000,0.000,1.000|strati 0 maschera 2|attiva|scatola 12.100,14.080,2.300
+collisione|NebbiaViola|3.000,-29.460,90.934|1.000,0.000,0.000,0.000,1.000,0.000,0.000,0.000,1.000|strati 0 maschera 2|attiva|scatola 12.100,14.080,2.300
+collisione|NebbiaViola|3.000,-29.460,92.934|1.000,0.000,0.000,0.000,1.000,0.000,0.000,0.000,1.000|strati 0 maschera 2|attiva|scatola 12.100,14.080,2.300
+collisione|NebbiaViola|3.000,-29.460,94.934|1.000,0.000,0.000,0.000,1.000,0.000,0.000,0.000,1.000|strati 0 maschera 2|attiva|scatola 12.100,14.080,2.300
+collisione|NebbiaViola|3.000,-29.460,96.934|1.000,0.000,0.000,0.000,1.000,0.000,0.000,0.000,1.000|strati 0 maschera 2|attiva|scatola 12.100,14.080,2.300
+collisione|NebbiaViola|3.000,-29.460,98.934|1.000,0.000,0.000,0.000,1.000,0.000,0.000,0.000,1.000|strati 0 maschera 2|attiva|scatola 12.100,14.080,2.300
+collisione|NebbiaViola|3.008,-29.460,76.934|1.000,0.000,0.028,0.000,1.000,0.000,-0.028,0.000,1.000|strati 0 maschera 2|attiva|scatola 12.100,14.080,2.300
+collisione|NebbiaViola|3.030,-29.460,108.934|0.998,0.000,-0.062,0.000,1.000,0.000,0.062,0.000,0.998|strati 0 maschera 2|attiva|scatola 12.100,14.080,2.300
+collisione|NebbiaViola|3.097,-29.460,38.402|0.994,0.000,-0.105,0.000,1.000,0.000,0.105,0.000,0.994|strati 0 maschera 2|attiva|scatola 12.100,14.080,2.300
+collisione|NebbiaViola|3.178,-29.460,74.943|0.990,0.000,0.141,0.000,1.000,0.000,-0.141,0.000,0.990|strati 0 maschera 2|attiva|scatola 12.100,14.080,2.300
+collisione|NebbiaViola|3.287,-29.460,110.915|0.981,0.000,-0.194,0.000,1.000,0.000,0.194,0.000,0.981|strati 0 maschera 2|attiva|scatola 12.100,14.080,2.300
+collisione|NebbiaViola|3.413,-29.460,40.376|0.978,0.000,-0.207,0.000,1.000,0.000,0.207,0.000,0.978|strati 0 maschera 2|attiva|scatola 12.100,14.080,2.300
+collisione|NebbiaViola|3.557,-29.460,72.980|0.972,0.000,0.235,0.000,1.000,0.000,-0.235,0.000,0.972|strati 0 maschera 2|attiva|scatola 12.100,14.080,2.300
+collisione|NebbiaViola|3.805,-29.460,112.845|0.946,0.000,-0.323,0.000,1.000,0.000,0.323,0.000,0.946|strati 0 maschera 2|attiva|scatola 12.100,14.080,2.300
+collisione|NebbiaViola|3.908,-29.460,42.313|0.959,0.000,-0.284,0.000,1.000,0.000,0.284,0.000,0.959|strati 0 maschera 2|attiva|scatola 12.100,14.080,2.300
+collisione|NebbiaViola|30.023,-29.460,60.595|-0.948,0.000,0.318,0.000,1.000,0.000,-0.318,-0.000,-0.948|strati 0 maschera 2|attiva|scatola 12.100,14.080,2.300
+collisione|NebbiaViola|30.444,-29.460,39.163|-0.946,0.000,-0.323,0.000,1.000,0.000,0.323,0.000,-0.946|strati 0 maschera 2|attiva|scatola 12.100,14.080,2.300
+collisione|NebbiaViola|30.667,-29.460,62.488|-0.947,0.000,0.322,0.000,1.000,0.000,-0.322,-0.000,-0.947|strati 0 maschera 2|attiva|scatola 12.100,14.080,2.300
+collisione|NebbiaViola|30.819,-29.460,115.786|-0.855,0.000,-0.519,0.000,1.000,0.000,0.519,0.000,-0.855|strati 0 maschera 2|attiva|scatola 12.100,14.080,2.300
+collisione|NebbiaViola|31.085,-29.460,37.269|-0.949,0.000,-0.315,0.000,1.000,0.000,0.315,0.000,-0.949|strati 0 maschera 2|attiva|scatola 12.100,14.080,2.300
+collisione|NebbiaViola|31.300,-29.460,64.385|-0.952,0.000,0.307,0.000,1.000,0.000,-0.307,-0.000,-0.952|strati 0 maschera 2|attiva|scatola 12.100,14.080,2.300
+collisione|NebbiaViola|31.691,-29.460,35.362|-0.958,0.000,-0.287,0.000,1.000,0.000,0.287,0.000,-0.958|strati 0 maschera 2|attiva|scatola 12.100,14.080,2.300
+collisione|NebbiaViola|31.740,-29.460,114.013|-0.916,0.000,-0.401,0.000,1.000,0.000,0.401,0.000,-0.916|strati 0 maschera 2|attiva|scatola 12.100,14.080,2.300
+collisione|NebbiaViola|31.884,-29.460,66.298|-0.962,0.000,0.273,0.000,1.000,0.000,-0.273,-0.000,-0.962|strati 0 maschera 2|attiva|scatola 12.100,14.080,2.300
+collisione|NebbiaViola|32.222,-29.460,33.434|-0.971,0.000,-0.240,0.000,1.000,0.000,0.240,0.000,-0.971|strati 0 maschera 2|attiva|scatola 12.100,14.080,2.300
+collisione|NebbiaViola|32.380,-29.460,68.235|-0.976,0.000,0.219,0.000,1.000,0.000,-0.219,-0.000,-0.976|strati 0 maschera 2|attiva|scatola 12.100,14.080,2.300
+collisione|NebbiaViola|32.418,-29.460,112.133|-0.961,0.000,-0.276,0.000,1.000,0.000,0.276,0.000,-0.961|strati 0 maschera 2|attiva|scatola 12.100,14.080,2.300
+collisione|NebbiaViola|32.640,-29.460,31.478|-0.985,0.000,-0.174,0.000,1.000,0.000,0.174,0.000,-0.985|strati 0 maschera 2|attiva|scatola 12.100,14.080,2.300
+collisione|NebbiaViola|32.749,-29.460,70.200|-0.989,0.000,0.147,0.000,1.000,0.000,-0.147,-0.000,-0.989|strati 0 maschera 2|attiva|scatola 12.100,14.080,2.300
+collisione|NebbiaViola|32.839,-29.460,110.179|-0.989,0.000,-0.145,0.000,1.000,0.000,0.145,0.000,-0.989|strati 0 maschera 2|attiva|scatola 12.100,14.080,2.300
+collisione|NebbiaViola|32.907,-29.460,29.497|-0.996,0.000,-0.092,0.000,1.000,0.000,0.092,0.000,-0.996|strati 0 maschera 2|attiva|scatola 12.100,14.080,2.300
+collisione|NebbiaViola|32.959,-29.460,72.189|-0.998,0.000,0.061,0.000,1.000,0.000,-0.061,-0.000,-0.998|strati 0 maschera 2|attiva|scatola 12.100,14.080,2.300
+collisione|NebbiaViola|32.997,-29.460,108.188|-1.000,0.000,-0.018,0.000,1.000,0.000,0.018,0.000,-1.000|strati 0 maschera 2|attiva|scatola 12.100,14.080,2.300
+collisione|NebbiaViola|33.000,-29.460,-0.500|-1.000,0.000,0.000,0.000,1.000,0.000,-0.000,-0.000,-1.000|strati 0 maschera 2|attiva|scatola 12.100,14.080,2.300
+collisione|NebbiaViola|33.000,-29.460,-10.500|-1.000,0.000,0.000,0.000,1.000,0.000,-0.000,-0.000,-1.000|strati 0 maschera 2|attiva|scatola 12.100,14.080,2.300
+collisione|NebbiaViola|33.000,-29.460,-2.500|-1.000,0.000,0.000,0.000,1.000,0.000,-0.000,-0.000,-1.000|strati 0 maschera 2|attiva|scatola 12.100,14.080,2.300
+collisione|NebbiaViola|33.000,-29.460,-4.500|-1.000,0.000,0.000,0.000,1.000,0.000,-0.000,-0.000,-1.000|strati 0 maschera 2|attiva|scatola 12.100,14.080,2.300
+collisione|NebbiaViola|33.000,-29.460,-6.500|-1.000,0.000,0.000,0.000,1.000,0.000,-0.000,-0.000,-1.000|strati 0 maschera 2|attiva|scatola 12.100,14.080,2.300
+collisione|NebbiaViola|33.000,-29.460,-8.500|-1.000,0.000,0.000,0.000,1.000,0.000,-0.000,-0.000,-1.000|strati 0 maschera 2|attiva|scatola 12.100,14.080,2.300
+collisione|NebbiaViola|33.000,-29.460,1.500|-1.000,0.000,0.000,0.000,1.000,0.000,-0.000,-0.000,-1.000|strati 0 maschera 2|attiva|scatola 12.100,14.080,2.300
+collisione|NebbiaViola|33.000,-29.460,100.188|-1.000,0.000,0.000,0.000,1.000,0.000,-0.000,-0.000,-1.000|strati 0 maschera 2|attiva|scatola 12.100,14.080,2.300
+collisione|NebbiaViola|33.000,-29.460,102.188|-1.000,0.000,0.000,0.000,1.000,0.000,-0.000,-0.000,-1.000|strati 0 maschera 2|attiva|scatola 12.100,14.080,2.300
+collisione|NebbiaViola|33.000,-29.460,104.188|-1.000,0.000,0.000,0.000,1.000,0.000,-0.000,-0.000,-1.000|strati 0 maschera 2|attiva|scatola 12.100,14.080,2.300
+collisione|NebbiaViola|33.000,-29.460,106.188|-1.000,0.000,0.000,0.000,1.000,0.000,-0.000,-0.000,-1.000|strati 0 maschera 2|attiva|scatola 12.100,14.080,2.300
+collisione|NebbiaViola|33.000,-29.460,11.500|-1.000,0.000,0.000,0.000,1.000,0.000,-0.000,-0.000,-1.000|strati 0 maschera 2|attiva|scatola 12.100,14.080,2.300
+collisione|NebbiaViola|33.000,-29.460,13.500|-1.000,0.000,0.000,0.000,1.000,0.000,-0.000,-0.000,-1.000|strati 0 maschera 2|attiva|scatola 12.100,14.080,2.300
+collisione|NebbiaViola|33.000,-29.460,15.500|-1.000,0.000,0.000,0.000,1.000,0.000,-0.000,-0.000,-1.000|strati 0 maschera 2|attiva|scatola 12.100,14.080,2.300
+collisione|NebbiaViola|33.000,-29.460,17.500|-1.000,0.000,0.000,0.000,1.000,0.000,-0.000,-0.000,-1.000|strati 0 maschera 2|attiva|scatola 12.100,14.080,2.300
+collisione|NebbiaViola|33.000,-29.460,19.500|-1.000,0.000,0.000,0.000,1.000,0.000,-0.000,-0.000,-1.000|strati 0 maschera 2|attiva|scatola 12.100,14.080,2.300
+collisione|NebbiaViola|33.000,-29.460,21.500|-1.000,0.000,0.000,0.000,1.000,0.000,-0.000,-0.000,-1.000|strati 0 maschera 2|attiva|scatola 12.100,14.080,2.300
+collisione|NebbiaViola|33.000,-29.460,23.500|-1.000,0.000,0.000,0.000,1.000,0.000,-0.000,-0.000,-1.000|strati 0 maschera 2|attiva|scatola 12.100,14.080,2.300
+collisione|NebbiaViola|33.000,-29.460,25.500|-1.000,0.000,0.000,0.000,1.000,0.000,-0.000,-0.000,-1.000|strati 0 maschera 2|attiva|scatola 12.100,14.080,2.300
+collisione|NebbiaViola|33.000,-29.460,27.500|-1.000,0.000,-0.006,0.000,1.000,0.000,0.006,0.000,-1.000|strati 0 maschera 2|attiva|scatola 12.100,14.080,2.300
+collisione|NebbiaViola|33.000,-29.460,3.500|-1.000,0.000,0.000,0.000,1.000,0.000,-0.000,-0.000,-1.000|strati 0 maschera 2|attiva|scatola 12.100,14.080,2.300
+collisione|NebbiaViola|33.000,-29.460,5.500|-1.000,0.000,0.000,0.000,1.000,0.000,-0.000,-0.000,-1.000|strati 0 maschera 2|attiva|scatola 12.100,14.080,2.300
+collisione|NebbiaViola|33.000,-29.460,7.500|-1.000,0.000,0.000,0.000,1.000,0.000,-0.000,-0.000,-1.000|strati 0 maschera 2|attiva|scatola 12.100,14.080,2.300
+collisione|NebbiaViola|33.000,-29.460,74.188|-1.000,0.000,0.000,0.000,1.000,0.000,-0.000,-0.000,-1.000|strati 0 maschera 2|attiva|scatola 12.100,14.080,2.300
+collisione|NebbiaViola|33.000,-29.460,76.188|-1.000,0.000,0.000,0.000,1.000,0.000,-0.000,-0.000,-1.000|strati 0 maschera 2|attiva|scatola 12.100,14.080,2.300
+collisione|NebbiaViola|33.000,-29.460,78.188|-1.000,0.000,0.000,0.000,1.000,0.000,-0.000,-0.000,-1.000|strati 0 maschera 2|attiva|scatola 12.100,14.080,2.300
+collisione|NebbiaViola|33.000,-29.460,80.188|-1.000,0.000,0.000,0.000,1.000,0.000,-0.000,-0.000,-1.000|strati 0 maschera 2|attiva|scatola 12.100,14.080,2.300
+collisione|NebbiaViola|33.000,-29.460,82.188|-1.000,0.000,0.000,0.000,1.000,0.000,-0.000,-0.000,-1.000|strati 0 maschera 2|attiva|scatola 12.100,14.080,2.300
+collisione|NebbiaViola|33.000,-29.460,84.188|-1.000,0.000,0.000,0.000,1.000,0.000,-0.000,-0.000,-1.000|strati 0 maschera 2|attiva|scatola 12.100,14.080,2.300
+collisione|NebbiaViola|33.000,-29.460,86.188|-1.000,0.000,0.000,0.000,1.000,0.000,-0.000,-0.000,-1.000|strati 0 maschera 2|attiva|scatola 12.100,14.080,2.300
+collisione|NebbiaViola|33.000,-29.460,88.188|-1.000,0.000,0.000,0.000,1.000,0.000,-0.000,-0.000,-1.000|strati 0 maschera 2|attiva|scatola 12.100,14.080,2.300
+collisione|NebbiaViola|33.000,-29.460,9.500|-1.000,0.000,0.000,0.000,1.000,0.000,-0.000,-0.000,-1.000|strati 0 maschera 2|attiva|scatola 12.100,14.080,2.300
+collisione|NebbiaViola|33.000,-29.460,90.188|-1.000,0.000,0.000,0.000,1.000,0.000,-0.000,-0.000,-1.000|strati 0 maschera 2|attiva|scatola 12.100,14.080,2.300
+collisione|NebbiaViola|33.000,-29.460,92.188|-1.000,0.000,0.000,0.000,1.000,0.000,-0.000,-0.000,-1.000|strati 0 maschera 2|attiva|scatola 12.100,14.080,2.300
+collisione|NebbiaViola|33.000,-29.460,94.188|-1.000,0.000,0.000,0.000,1.000,0.000,-0.000,-0.000,-1.000|strati 0 maschera 2|attiva|scatola 12.100,14.080,2.300
+collisione|NebbiaViola|33.000,-29.460,96.188|-1.000,0.000,0.000,0.000,1.000,0.000,-0.000,-0.000,-1.000|strati 0 maschera 2|attiva|scatola 12.100,14.080,2.300
+collisione|NebbiaViola|33.000,-29.460,98.188|-1.000,0.000,0.000,0.000,1.000,0.000,-0.000,-0.000,-1.000|strati 0 maschera 2|attiva|scatola 12.100,14.080,2.300
+collisione|NebbiaViola|4.102,-29.460,71.055|0.953,0.000,0.304,0.000,1.000,0.000,-0.304,0.000,0.953|strati 0 maschera 2|attiva|scatola 12.100,14.080,2.300
+collisione|NebbiaViola|4.531,-29.460,44.214|0.943,0.000,-0.334,0.000,1.000,0.000,0.334,0.000,0.943|strati 0 maschera 2|attiva|scatola 12.100,14.080,2.300
+collisione|NebbiaViola|4.575,-29.460,114.689|0.895,0.000,-0.446,0.000,1.000,0.000,0.446,0.000,0.895|strati 0 maschera 2|attiva|scatola 12.100,14.080,2.300
+collisione|NebbiaViola|4.755,-29.460,69.165|0.939,0.000,0.344,0.000,1.000,0.000,-0.344,0.000,0.939|strati 0 maschera 2|attiva|scatola 12.100,14.080,2.300
+collisione|NebbiaViola|5.227,-29.460,46.089|0.934,0.000,-0.357,0.000,1.000,0.000,0.357,0.000,0.934|strati 0 maschera 2|attiva|scatola 12.100,14.080,2.300
+collisione|NebbiaViola|5.464,-29.460,67.295|0.933,0.000,0.359,0.000,1.000,0.000,-0.359,0.000,0.933|strati 0 maschera 2|attiva|scatola 12.100,14.080,2.300
+collisione|NebbiaViola|5.584,-29.460,116.415|0.828,0.000,-0.561,0.000,1.000,0.000,0.561,0.000,0.828|strati 0 maschera 2|attiva|scatola 12.100,14.080,2.300
+collisione|NebbiaViola|5.942,-29.460,47.956|0.935,0.000,-0.354,0.000,1.000,0.000,0.354,0.000,0.935|strati 0 maschera 2|attiva|scatola 12.100,14.080,2.300
+collisione|NebbiaViola|6.174,-29.460,65.426|0.938,0.000,0.347,0.000,1.000,0.000,-0.347,0.000,0.938|strati 0 maschera 2|attiva|scatola 12.100,14.080,2.300
+collisione|NebbiaViola|6.626,-29.460,49.836|0.946,0.000,-0.325,0.000,1.000,0.000,0.325,0.000,0.946|strati 0 maschera 2|attiva|scatola 12.100,14.080,2.300
+collisione|NebbiaViola|6.813,-29.460,117.991|0.746,0.000,-0.666,0.000,1.000,0.000,0.666,0.000,0.746|strati 0 maschera 2|attiva|scatola 12.100,14.080,2.300
+collisione|NebbiaViola|6.836,-29.460,63.539|0.951,0.000,0.309,0.000,1.000,0.000,-0.309,0.000,0.951|strati 0 maschera 2|attiva|scatola 12.100,14.080,2.300
+collisione|NebbiaViola|7.224,-29.460,51.744|0.963,0.000,-0.268,0.000,1.000,0.000,0.268,0.000,0.963|strati 0 maschera 2|attiva|scatola 12.100,14.080,2.300
+collisione|NebbiaViola|7.393,-29.460,61.618|0.970,0.000,0.243,0.000,1.000,0.000,-0.243,0.000,0.970|strati 0 maschera 2|attiva|scatola 12.100,14.080,2.300
+collisione|NebbiaViola|7.681,-29.460,53.690|0.983,0.000,-0.184,0.000,1.000,0.000,0.184,0.000,0.983|strati 0 maschera 2|attiva|scatola 12.100,14.080,2.300
+collisione|NebbiaViola|7.792,-29.460,59.659|0.988,0.000,0.151,0.000,1.000,0.000,-0.151,0.000,0.988|strati 0 maschera 2|attiva|scatola 12.100,14.080,2.300
+collisione|NebbiaViola|7.946,-29.460,55.672|0.997,0.000,-0.078,0.000,1.000,0.000,0.078,0.000,0.997|strati 0 maschera 2|attiva|scatola 12.100,14.080,2.300
+collisione|NebbiaViola|7.985,-29.460,57.670|0.999,0.000,0.040,0.000,1.000,0.000,-0.040,0.000,0.999|strati 0 maschera 2|attiva|scatola 12.100,14.080,2.300
+collisione|NebbiaViola|8.241,-29.460,119.390|0.651,0.000,-0.759,0.000,1.000,0.000,0.759,0.000,0.651|strati 0 maschera 2|attiva|scatola 12.100,14.080,2.300
+collisione|NebbiaViola|9.842,-29.460,120.585|0.544,0.000,-0.839,0.000,1.000,0.000,0.839,0.000,0.544|strati 0 maschera 2|attiva|scatola 12.100,14.080,2.300
+collisione|Ostacolo_cancello_268/Collisione|0.000,0.000,0.000|1.000,0.000,0.000,0.000,1.000,0.000,0.000,0.000,1.000|strati 1 maschera 1|attiva|concava 228 facce, aabb -3.327,-30.000,5.142 2.519,2.300,0.264
+collisione|Ostacolo_carico_138/Collisione|0.000,0.000,0.000|1.000,0.000,0.000,0.000,1.000,0.000,0.000,0.000,1.000|strati 1 maschera 1|attiva|concava 2208 facce, aabb 16.920,-30.000,116.672 2.269,1.600,2.550
+collisione|Ostacolo_crollo_203//|10.247,-30.820,68.040|0.000,-0.986,0.169,0.321,-0.160,-0.934,0.947,0.054,0.316|strati 1 maschera 1|attiva|cilindro r 0.009 h 0.350
+collisione|Ostacolo_crollo_203//|10.994,-30.809,68.461|0.102,0.995,0.000,0.606,-0.062,-0.793,-0.789,0.081,-0.610|strati 1 maschera 1|attiva|cilindro r 0.009 h 0.400
+collisione|Ostacolo_crollo_203//|12.732,-30.710,55.019|0.000,0.988,0.156,0.167,-0.154,0.974,0.986,0.026,-0.165|strati 1 maschera 1|attiva|cilindro r 0.009 h 0.300
+collisione|Ostacolo_crollo_203//|13.373,-30.755,54.876|0.163,0.987,0.000,0.474,-0.078,0.877,0.865,-0.143,-0.481|strati 1 maschera 1|attiva|cilindro r 0.009 h 0.400
+collisione|Ostacolo_crollo_203/Collisione|0.000,0.000,0.000|1.000,0.000,0.000,0.000,1.000,0.000,0.000,0.000,1.000|strati 1 maschera 1|attiva|concava 96 facce, aabb 8.799,-30.920,53.024 5.419,1.010,17.214
+collisione|Ostacolo_crollo_423//|-33.194,-30.810,113.525|0.000,0.984,0.177,-0.326,-0.167,0.930,0.945,-0.058,0.321|strati 1 maschera 1|attiva|cilindro r 0.009 h 0.350
+collisione|Ostacolo_crollo_423//|-33.940,-30.769,113.104|0.096,-0.995,0.000,-0.609,-0.059,0.791,-0.788,-0.076,-0.611|strati 1 maschera 1|attiva|cilindro r 0.009 h 0.400
+collisione|Ostacolo_crollo_423//|-38.677,-30.818,117.712|0.167,0.986,0.000,0.960,-0.163,-0.227,-0.224,0.038,-0.974|strati 1 maschera 1|attiva|cilindro r 0.009 h 0.300
+collisione|Ostacolo_crollo_423//|-38.851,-30.809,117.078|0.072,0.997,0.000,0.851,-0.062,-0.522,-0.520,0.038,-0.853|strati 1 maschera 1|attiva|cilindro r 0.009 h 0.400
+collisione|Ostacolo_crollo_423/Collisione|0.000,0.000,0.000|1.000,0.000,0.000,0.000,1.000,0.000,0.000,0.000,1.000|strati 1 maschera 1|attiva|concava 96 facce, aabb -40.697,-30.920,111.336 8.947,0.901,7.687
+collisione|Ostacolo_crollo_74//|36.753,-30.869,66.400|0.984,0.180,0.000,0.101,-0.550,0.829,0.149,-0.815,-0.559|strati 1 maschera 1|attiva|cilindro r 0.009 h 0.350
+collisione|Ostacolo_crollo_74//|37.549,-30.916,66.085|0.866,0.500,0.000,0.374,-0.647,0.665,0.333,-0.576,-0.747|strati 1 maschera 1|attiva|cilindro r 0.009 h 0.400
+collisione|Ostacolo_crollo_74//|37.732,-30.852,71.684|0.998,-0.066,0.000,-0.038,-0.568,-0.822,0.054,0.821,-0.569|strati 1 maschera 1|attiva|cilindro r 0.009 h 0.300
+collisione|Ostacolo_crollo_74//|38.389,-30.866,71.695|0.916,0.402,0.000,0.275,-0.625,-0.731,-0.294,0.669,-0.683|strati 1 maschera 1|attiva|cilindro r 0.009 h 0.400
+collisione|Ostacolo_crollo_74/Collisione|0.000,0.000,0.000|1.000,0.000,0.000,0.000,1.000,0.000,0.000,0.000,1.000|strati 1 maschera 1|attiva|concava 120 facce, aabb 35.500,-30.920,64.306 3.728,0.925,9.203
+collisione|Ostacolo_macerie_348//|-31.955,-28.273,40.279|-0.998,-0.055,0.000,-0.051,0.920,0.389,-0.021,0.389,-0.921|strati 1 maschera 1|attiva|cilindro r 0.009 h 0.400
+collisione|Ostacolo_macerie_348//|-32.426,-28.316,40.753|-0.880,0.474,0.000,0.350,0.650,0.674,0.320,0.594,-0.738|strati 1 maschera 1|attiva|cilindro r 0.009 h 0.350
+collisione|Ostacolo_macerie_348//|-32.460,-28.374,40.297|-0.864,-0.503,0.000,-0.447,0.767,0.461,-0.232,0.398,-0.887|strati 1 maschera 1|attiva|cilindro r 0.009 h 0.500
+collisione|Ostacolo_macerie_348//|-33.110,-29.584,39.099|0.000,-0.936,-0.351,-0.080,0.350,-0.933,0.997,0.028,-0.075|strati 1 maschera 1|attiva|cilindro r 0.009 h 0.400
+collisione|Ostacolo_macerie_348//|-33.183,-28.118,40.093|-0.900,-0.435,0.000,-0.372,0.770,0.519,-0.226,0.467,-0.855|strati 1 maschera 1|attiva|cilindro r 0.009 h 0.450
+collisione|Ostacolo_macerie_348//|-33.819,-29.195,41.261|-0.175,-0.985,0.000,-0.736,0.131,0.664,-0.654,0.116,-0.747|strati 1 maschera 1|attiva|cilindro r 0.009 h 0.500
+collisione|Ostacolo_macerie_348/Barriera|-32.517,-28.500,40.235|-0.255,0.000,0.967,0.000,1.000,0.000,-0.967,0.000,-0.255|strati 256 maschera 1|attiva|scatola 3.200,3.000,2.600
+collisione|Ostacolo_macerie_348/Collisione|0.000,0.000,0.000|1.000,0.000,0.000,0.000,1.000,0.000,0.000,0.000,1.000|strati 1 maschera 1|attiva|concava 144 facce, aabb -34.056,-30.000,38.588 3.069,1.916,3.507
+collisione|Ostacolo_vetrina_484/Collisione|0.000,0.000,0.000|1.000,0.000,0.000,0.000,1.000,0.000,0.000,0.000,1.000|strati 1 maschera 1|attiva|concava 156 facce, aabb -63.260,-30.000,87.591 2.480,1.600,1.060
+collisione|ParapettoPresa//|29.240,-29.000,-10.525|0.000,1.000,0.000,0.000,0.000,1.000,1.000,0.000,0.000|strati 1 maschera 1|attiva|cilindro r 0.022 h 1.750
+collisione|ParapettoPresa//|29.240,-29.000,-3.525|0.000,1.000,0.000,0.000,0.000,1.000,1.000,0.000,0.000|strati 1 maschera 1|attiva|cilindro r 0.022 h 1.750
+collisione|ParapettoPresa//|29.240,-29.000,-5.275|0.000,1.000,0.000,0.000,0.000,1.000,1.000,0.000,0.000|strati 1 maschera 1|attiva|cilindro r 0.022 h 1.750
+collisione|ParapettoPresa//|29.240,-29.000,-7.025|0.000,1.000,0.000,0.000,0.000,1.000,1.000,0.000,0.000|strati 1 maschera 1|attiva|cilindro r 0.022 h 1.750
+collisione|ParapettoPresa//|29.240,-29.000,-8.775|0.000,1.000,0.000,0.000,0.000,1.000,1.000,0.000,0.000|strati 1 maschera 1|attiva|cilindro r 0.022 h 1.750
+collisione|ParapettoPresa//|29.240,-29.475,-11.400|-1.000,0.000,0.000,0.000,1.000,0.000,0.000,0.000,-1.000|strati 1 maschera 1|attiva|cilindro r 0.030 h 1.050
+collisione|ParapettoPresa//|29.240,-29.475,-2.650|-1.000,0.000,0.000,0.000,1.000,0.000,0.000,0.000,-1.000|strati 1 maschera 1|attiva|cilindro r 0.030 h 1.050
+collisione|ParapettoPresa//|29.240,-29.475,-4.400|-1.000,0.000,0.000,0.000,1.000,0.000,0.000,0.000,-1.000|strati 1 maschera 1|attiva|cilindro r 0.030 h 1.050
+collisione|ParapettoPresa//|29.240,-29.475,-6.150|-1.000,0.000,0.000,0.000,1.000,0.000,0.000,0.000,-1.000|strati 1 maschera 1|attiva|cilindro r 0.030 h 1.050
+collisione|ParapettoPresa//|29.240,-29.475,-7.900|-1.000,0.000,0.000,0.000,1.000,0.000,0.000,0.000,-1.000|strati 1 maschera 1|attiva|cilindro r 0.030 h 1.050
+collisione|ParapettoPresa//|29.240,-29.475,-9.650|-1.000,0.000,0.000,0.000,1.000,0.000,0.000,0.000,-1.000|strati 1 maschera 1|attiva|cilindro r 0.030 h 1.050
+collisione|ParapettoPresa//|29.240,-29.500,-10.525|0.000,1.000,0.000,0.000,0.000,1.000,1.000,0.000,0.000|strati 1 maschera 1|attiva|cilindro r 0.022 h 1.750
+collisione|ParapettoPresa//|29.240,-29.500,-3.525|0.000,1.000,0.000,0.000,0.000,1.000,1.000,0.000,0.000|strati 1 maschera 1|attiva|cilindro r 0.022 h 1.750
+collisione|ParapettoPresa//|29.240,-29.500,-5.275|0.000,1.000,0.000,0.000,0.000,1.000,1.000,0.000,0.000|strati 1 maschera 1|attiva|cilindro r 0.022 h 1.750
+collisione|ParapettoPresa//|29.240,-29.500,-7.025|0.000,1.000,0.000,0.000,0.000,1.000,1.000,0.000,0.000|strati 1 maschera 1|attiva|cilindro r 0.022 h 1.750
+collisione|ParapettoPresa//|29.240,-29.500,-8.775|0.000,1.000,0.000,0.000,0.000,1.000,1.000,0.000,0.000|strati 1 maschera 1|attiva|cilindro r 0.022 h 1.750
+collisione|ParapettoPresa//|36.760,-29.000,-10.525|0.000,1.000,0.000,0.000,0.000,1.000,1.000,0.000,0.000|strati 1 maschera 1|attiva|cilindro r 0.022 h 1.750
+collisione|ParapettoPresa//|36.760,-29.000,-3.525|0.000,1.000,0.000,0.000,0.000,1.000,1.000,0.000,0.000|strati 1 maschera 1|attiva|cilindro r 0.022 h 1.750
+collisione|ParapettoPresa//|36.760,-29.000,-5.275|0.000,1.000,0.000,0.000,0.000,1.000,1.000,0.000,0.000|strati 1 maschera 1|attiva|cilindro r 0.022 h 1.750
+collisione|ParapettoPresa//|36.760,-29.000,-7.025|0.000,1.000,0.000,0.000,0.000,1.000,1.000,0.000,0.000|strati 1 maschera 1|attiva|cilindro r 0.022 h 1.750
+collisione|ParapettoPresa//|36.760,-29.000,-8.775|0.000,1.000,0.000,0.000,0.000,1.000,1.000,0.000,0.000|strati 1 maschera 1|attiva|cilindro r 0.022 h 1.750
+collisione|ParapettoPresa//|36.760,-29.475,-11.400|-1.000,0.000,0.000,0.000,1.000,0.000,0.000,0.000,-1.000|strati 1 maschera 1|attiva|cilindro r 0.030 h 1.050
+collisione|ParapettoPresa//|36.760,-29.475,-2.650|-1.000,0.000,0.000,0.000,1.000,0.000,0.000,0.000,-1.000|strati 1 maschera 1|attiva|cilindro r 0.030 h 1.050
+collisione|ParapettoPresa//|36.760,-29.475,-4.400|-1.000,0.000,0.000,0.000,1.000,0.000,0.000,0.000,-1.000|strati 1 maschera 1|attiva|cilindro r 0.030 h 1.050
+collisione|ParapettoPresa//|36.760,-29.475,-6.150|-1.000,0.000,0.000,0.000,1.000,0.000,0.000,0.000,-1.000|strati 1 maschera 1|attiva|cilindro r 0.030 h 1.050
+collisione|ParapettoPresa//|36.760,-29.475,-7.900|-1.000,0.000,0.000,0.000,1.000,0.000,0.000,0.000,-1.000|strati 1 maschera 1|attiva|cilindro r 0.030 h 1.050
+collisione|ParapettoPresa//|36.760,-29.475,-9.650|-1.000,0.000,0.000,0.000,1.000,0.000,0.000,0.000,-1.000|strati 1 maschera 1|attiva|cilindro r 0.030 h 1.050
+collisione|ParapettoPresa//|36.760,-29.500,-10.525|0.000,1.000,0.000,0.000,0.000,1.000,1.000,0.000,0.000|strati 1 maschera 1|attiva|cilindro r 0.022 h 1.750
+collisione|ParapettoPresa//|36.760,-29.500,-3.525|0.000,1.000,0.000,0.000,0.000,1.000,1.000,0.000,0.000|strati 1 maschera 1|attiva|cilindro r 0.022 h 1.750
+collisione|ParapettoPresa//|36.760,-29.500,-5.275|0.000,1.000,0.000,0.000,0.000,1.000,1.000,0.000,0.000|strati 1 maschera 1|attiva|cilindro r 0.022 h 1.750
+collisione|ParapettoPresa//|36.760,-29.500,-7.025|0.000,1.000,0.000,0.000,0.000,1.000,1.000,0.000,0.000|strati 1 maschera 1|attiva|cilindro r 0.022 h 1.750
+collisione|ParapettoPresa//|36.760,-29.500,-8.775|0.000,1.000,0.000,0.000,0.000,1.000,1.000,0.000,0.000|strati 1 maschera 1|attiva|cilindro r 0.022 h 1.750
+collisione|ParapettoPresa/Collisione|0.000,0.000,0.000|1.000,0.000,0.000,0.000,1.000,0.000,0.000,0.000,1.000|strati 1 maschera 1|attiva|concava 4 facce, aabb 29.240,-30.000,-11.500 7.520,1.050,10.500
+collisione|Relitto/Ancora/Collisione|37.831,-27.950,115.295|0.483,0.000,-1.314,0.000,1.400,0.000,1.314,0.000,0.483|strati 1 maschera 1|attiva|convessa 32 punti, aabb -0.416,0.012,-0.129 0.833,1.499,0.262
+collisione|Relitto/Forziere/Collisione|8.395,-27.800,126.671|0.978,0.000,0.503,0.000,1.100,0.000,-0.503,0.000,0.978|strati 1 maschera 1|attiva|convessa 32 punti, aabb -0.406,-0.006,-0.223 0.813,0.521,0.459
+collisione|Relitto/Mensola|8.402,-27.875,126.656|0.889,0.000,0.457,0.000,1.000,0.000,-0.457,0.000,0.889|strati 1 maschera 1|attiva|scatola 0.900,0.150,0.619
+collisione|Relitto/Salvagente/Collisione|16.974,-27.950,129.181|0.999,0.000,0.048,0.000,1.000,0.000,-0.048,0.000,0.999|strati 1 maschera 1|attiva|convessa 32 punti, aabb -0.470,-0.011,-0.100 0.912,1.422,0.200
+collisione|SalaPalombaro/Mensola|8.771,-27.875,81.434|0.000,0.000,-1.000,0.000,1.000,0.000,1.000,0.000,0.000|strati 1 maschera 1|attiva|scatola 1.100,0.150,1.065
+collisione|SalaPalombaro/Palombaro/Collisione|8.787,-27.800,81.434|0.000,0.000,-1.000,0.000,1.000,0.000,1.000,0.000,0.000|strati 1 maschera 1|attiva|convessa 32 punti, aabb -0.484,-0.011,-0.484 0.978,1.422,0.978
+collisione|Testa/Collisione|0.000,0.000,0.000|1.000,0.000,0.000,0.000,1.000,0.000,0.000,0.000,1.000|strati 1 maschera 1|attiva|concava 13 facce, aabb 26.700,-36.000,-11.500 12.600,13.580,0.000
+collisione|Tunnel_000/Canale_-|33.000,-33.210,-9.500|-1.000,0.000,0.000,0.000,1.000,0.000,0.000,0.000,-1.000|strati 64 maschera 0|attiva|scatola 7.400,5.580,4.300
+collisione|Tunnel_000/Canale_|33.000,-30.670,10.500|-1.000,0.000,0.000,0.000,1.000,0.000,0.000,0.000,-1.000|strati 64 maschera 0|attiva|scatola 7.400,0.500,4.300
+collisione|Tunnel_000/Canale_|33.000,-30.670,2.500|-1.000,0.000,0.000,0.000,1.000,0.000,0.000,0.000,-1.000|strati 64 maschera 0|attiva|scatola 7.400,0.500,4.300
+collisione|Tunnel_000/Canale_|33.000,-30.670,6.500|-1.000,0.000,0.000,0.000,1.000,0.000,0.000,0.000,-1.000|strati 64 maschera 0|attiva|scatola 7.400,0.500,4.300
+collisione|Tunnel_000/Canale_|33.000,-31.647,-1.500|-1.000,0.000,0.000,0.000,1.000,0.000,0.000,0.000,-1.000|strati 64 maschera 0|attiva|scatola 7.400,2.454,4.300
+collisione|Tunnel_000/Canale_|33.000,-33.210,-5.500|-1.000,0.000,0.000,0.000,1.000,0.000,0.000,0.000,-1.000|strati 64 maschera 0|attiva|scatola 7.400,5.580,4.300
+collisione|Tunnel_000/Collisione|0.000,0.000,0.000|1.000,0.000,0.000,0.000,1.000,0.000,0.000,0.000,1.000|strati 1 maschera 1|attiva|concava 1412 facce, aabb 26.700,-36.000,-11.500 13.720,13.580,24.000
+collisione|Tunnel_024/Canale_|31.969,-30.670,34.402|-0.964,0.000,-0.266,0.000,1.000,0.000,0.266,0.000,-0.964|strati 64 maschera 0|attiva|scatola 7.400,0.500,4.300
+collisione|Tunnel_024/Canale_|32.794,-30.670,30.491|-0.991,0.000,-0.134,0.000,1.000,0.000,0.134,0.000,-0.991|strati 64 maschera 0|attiva|scatola 7.400,0.500,4.300
+collisione|Tunnel_024/Canale_|33.000,-30.670,14.500|-1.000,0.000,0.000,0.000,1.000,0.000,0.000,0.000,-1.000|strati 64 maschera 0|attiva|scatola 7.400,0.500,4.300
+collisione|Tunnel_024/Canale_|33.000,-30.670,18.500|-1.000,0.000,0.000,0.000,1.000,0.000,0.000,0.000,-1.000|strati 64 maschera 0|attiva|scatola 7.400,0.500,4.300
+collisione|Tunnel_024/Canale_|33.000,-30.670,22.500|-1.000,0.000,0.000,0.000,1.000,0.000,0.000,0.000,-1.000|strati 64 maschera 0|attiva|scatola 7.400,0.500,4.300
+collisione|Tunnel_024/Canale_|33.000,-30.670,26.500|-1.000,0.000,0.000,0.000,1.000,0.000,0.000,0.000,-1.000|strati 64 maschera 0|attiva|scatola 7.400,0.500,4.300
+collisione|Tunnel_024/Collisione|0.000,0.000,0.000|1.000,0.000,0.000,0.000,1.000,0.000,0.000,0.000,1.000|strati 1 maschera 1|attiva|concava 1296 facce, aabb 25.392,-30.920,12.500 13.908,8.500,25.729
+collisione|Tunnel_048/Canale_|28.011,-30.670,49.844|-1.000,0.000,-0.031,0.000,1.000,0.000,0.031,0.000,-1.000|strati 64 maschera 0|attiva|scatola 7.400,0.500,4.300
+collisione|Tunnel_048/Canale_|28.255,-30.670,53.831|-0.989,0.000,0.148,0.000,1.000,0.000,-0.148,0.000,-0.989|strati 64 maschera 0|attiva|scatola 7.400,0.500,4.300
+collisione|Tunnel_048/Canale_|28.483,-30.670,45.877|-0.980,0.000,-0.197,0.000,1.000,0.000,0.197,0.000,-0.980|strati 64 maschera 0|attiva|scatola 7.400,0.500,4.300
+collisione|Tunnel_048/Canale_|29.125,-30.670,57.733|-0.962,0.000,0.274,0.000,1.000,0.000,-0.274,0.000,-0.962|strati 64 maschera 0|attiva|scatola 7.400,0.500,4.300
+collisione|Tunnel_048/Canale_|29.501,-30.670,42.011|-0.954,0.000,-0.299,0.000,1.000,0.000,0.299,0.000,-0.954|strati 64 maschera 0|attiva|scatola 7.400,0.500,4.300
+collisione|Tunnel_048/Canale_|30.767,-30.670,38.216|-0.947,0.000,-0.321,0.000,1.000,0.000,0.321,0.000,-0.947|strati 64 maschera 0|attiva|scatola 7.400,0.500,4.300
+collisione|Tunnel_048/Collisione|0.000,0.000,0.000|1.000,0.000,0.000,0.000,1.000,0.000,0.000,0.000,1.000|strati 1 maschera 1|attiva|concava 1296 facce, aabb 21.705,-30.920,34.406 15.693,8.500,27.178
+collisione|Tunnel_072/Canale_|30.343,-30.670,61.542|-0.947,0.000,0.322,0.000,1.000,0.000,-0.322,0.000,-0.947|strati 64 maschera 0|attiva|scatola 7.400,0.500,4.300
+collisione|Tunnel_072/Canale_|32.843,-30.670,64.958|-0.956,0.000,0.293,0.000,1.000,0.000,-0.293,0.000,-0.956|strati 64 maschera 0|attiva|scatola 10.000,0.500,4.300
+collisione|Tunnel_072/Canale_|33.000,-30.670,77.188|-1.000,0.000,0.000,0.000,1.000,0.000,0.000,0.000,-1.000|strati 64 maschera 0|attiva|scatola 7.400,0.500,4.300
+collisione|Tunnel_072/Canale_|33.000,-30.670,81.188|-1.000,0.000,0.000,0.000,1.000,0.000,0.000,0.000,-1.000|strati 64 maschera 0|attiva|scatola 7.400,0.500,4.300
+collisione|Tunnel_072/Canale_|33.860,-30.670,68.973|-0.983,0.000,0.185,0.000,1.000,0.000,-0.185,0.000,-0.983|strati 64 maschera 0|attiva|scatola 10.000,0.500,4.300
+collisione|Tunnel_072/Canale_|34.296,-30.670,73.166|-1.000,0.000,0.017,0.000,1.000,0.000,-0.017,0.000,-1.000|strati 64 maschera 0|attiva|scatola 10.000,0.500,4.300
+collisione|Tunnel_072/Collisione|0.000,0.000,0.000|1.000,0.000,0.000,0.000,1.000,0.000,0.000,0.000,1.000|strati 1 maschera 1|attiva|concava 1308 facce, aabb 23.716,-30.920,57.705 15.584,8.500,25.483
+collisione|Tunnel_096/Canale_|33.000,-30.670,101.188|-1.000,0.000,0.000,0.000,1.000,0.000,0.000,0.000,-1.000|strati 64 maschera 0|attiva|scatola 7.400,0.500,4.300
+collisione|Tunnel_096/Canale_|33.000,-30.670,105.188|-1.000,0.000,0.000,0.000,1.000,0.000,0.000,0.000,-1.000|strati 64 maschera 0|attiva|scatola 7.400,0.500,4.300
+collisione|Tunnel_096/Canale_|33.000,-30.670,85.188|-1.000,0.000,0.000,0.000,1.000,0.000,0.000,0.000,-1.000|strati 64 maschera 0|attiva|scatola 7.400,0.500,4.300
+collisione|Tunnel_096/Canale_|33.000,-30.670,89.188|-1.000,0.000,0.000,0.000,1.000,0.000,0.000,0.000,-1.000|strati 64 maschera 0|attiva|scatola 7.400,0.500,4.300
+collisione|Tunnel_096/Canale_|33.000,-30.670,93.188|-1.000,0.000,0.000,0.000,1.000,0.000,0.000,0.000,-1.000|strati 64 maschera 0|attiva|scatola 7.400,0.500,4.300
+collisione|Tunnel_096/Canale_|33.000,-30.670,97.188|-1.000,0.000,0.000,0.000,1.000,0.000,0.000,0.000,-1.000|strati 64 maschera 0|attiva|scatola 7.400,0.500,4.300
+collisione|Tunnel_096/Collisione|0.000,0.000,0.000|1.000,0.000,0.000,0.000,1.000,0.000,0.000,0.000,1.000|strati 1 maschera 1|attiva|concava 1296 facce, aabb 26.700,-30.920,83.188 12.600,8.500,24.000
+collisione|Tunnel_120/Canale_|20.363,-30.670,122.811|-0.158,0.000,-0.988,0.000,1.000,0.000,0.988,0.000,-0.158|strati 64 maschera 0|attiva|scatola 7.400,0.500,4.300
+collisione|Tunnel_120/Canale_|24.183,-30.670,121.664|-0.412,0.000,-0.911,0.000,1.000,0.000,0.911,0.000,-0.412|strati 64 maschera 0|attiva|scatola 7.400,0.500,4.300
+collisione|Tunnel_120/Canale_|27.565,-30.670,119.552|-0.638,0.000,-0.770,0.000,1.000,0.000,0.770,0.000,-0.638|strati 64 maschera 0|attiva|scatola 7.400,0.500,4.300
+collisione|Tunnel_120/Canale_|30.272,-30.670,116.623|-0.818,0.000,-0.575,0.000,1.000,0.000,0.575,0.000,-0.818|strati 64 maschera 0|attiva|scatola 7.400,0.500,4.300
+collisione|Tunnel_120/Canale_|32.110,-30.670,113.084|-0.941,0.000,-0.339,0.000,1.000,0.000,0.339,0.000,-0.941|strati 64 maschera 0|attiva|scatola 7.400,0.500,4.300
+collisione|Tunnel_120/Canale_|32.951,-30.670,109.186|-0.997,0.000,-0.079,0.000,1.000,0.000,0.079,0.000,-0.997|strati 64 maschera 0|attiva|scatola 7.400,0.500,4.300
+collisione|Tunnel_120/Collisione|0.000,0.000,0.000|1.000,0.000,0.000,0.000,1.000,0.000,0.000,0.000,1.000|strati 1 maschera 1|attiva|concava 1296 facce, aabb 18.216,-30.920,107.188 21.084,8.500,22.104
+collisione|Tunnel_144/Canale_|12.505,-30.670,121.956|0.366,0.000,-0.930,0.000,1.000,0.000,0.930,0.000,0.366|strati 64 maschera 0|attiva|scatola 7.400,0.500,4.300
+collisione|Tunnel_144/Canale_|16.377,-30.670,122.911|0.108,0.000,-0.994,0.000,1.000,0.000,0.994,0.000,0.108|strati 64 maschera 0|attiva|scatola 7.400,0.500,4.300
+collisione|Tunnel_144/Canale_|3.126,-30.670,109.928|0.992,0.000,-0.129,0.000,1.000,0.000,0.129,0.000,0.992|strati 64 maschera 0|attiva|scatola 7.400,0.500,4.300
+collisione|Tunnel_144/Canale_|4.160,-30.670,113.781|0.923,0.000,-0.385,0.000,1.000,0.000,0.385,0.000,0.923|strati 64 maschera 0|attiva|scatola 7.400,0.500,4.300
+collisione|Tunnel_144/Canale_|6.172,-30.670,117.223|0.789,0.000,-0.615,0.000,1.000,0.000,0.615,0.000,0.789|strati 64 maschera 0|attiva|scatola 7.400,0.500,4.300
+collisione|Tunnel_144/Canale_|9.021,-30.670,120.014|0.599,0.000,-0.801,0.000,1.000,0.000,0.801,0.000,0.599|strati 64 maschera 0|attiva|scatola 7.400,0.500,4.300
+collisione|Tunnel_144/Collisione|0.000,0.000,0.000|1.000,0.000,0.000,0.000,1.000,0.000,0.000,0.000,1.000|strati 1 maschera 1|attiva|concava 1296 facce, aabb -3.300,-30.920,107.888 21.830,8.500,21.404
+collisione|Tunnel_168/Canale_|3.000,-30.670,101.934|1.000,0.000,0.000,0.000,1.000,0.000,0.000,0.000,1.000|strati 64 maschera 0|attiva|scatola 7.400,0.500,4.300
+collisione|Tunnel_168/Canale_|3.000,-30.670,105.934|1.000,0.000,0.000,0.000,1.000,0.000,0.000,0.000,1.000|strati 64 maschera 0|attiva|scatola 7.400,0.500,4.300
+collisione|Tunnel_168/Canale_|3.000,-30.670,85.934|1.000,0.000,0.000,0.000,1.000,0.000,0.000,0.000,1.000|strati 64 maschera 0|attiva|scatola 7.400,0.500,4.300
+collisione|Tunnel_168/Canale_|3.000,-30.670,89.934|1.000,0.000,0.000,0.000,1.000,0.000,0.000,0.000,1.000|strati 64 maschera 0|attiva|scatola 7.400,0.500,4.300
+collisione|Tunnel_168/Canale_|3.000,-30.670,93.934|1.000,0.000,0.000,0.000,1.000,0.000,0.000,0.000,1.000|strati 64 maschera 0|attiva|scatola 7.400,0.500,4.300
+collisione|Tunnel_168/Canale_|3.000,-30.670,97.934|1.000,0.000,0.000,0.000,1.000,0.000,0.000,0.000,1.000|strati 64 maschera 0|attiva|scatola 7.400,0.500,4.300
+collisione|Tunnel_168/Collisione|0.000,0.000,0.000|1.000,0.000,0.000,0.000,1.000,0.000,0.000,0.000,1.000|strati 1 maschera 1|attiva|concava 1296 facce, aabb -3.300,-30.920,83.934 12.600,8.500,24.046
+collisione|Tunnel_192/Canale_|3.000,-30.670,77.934|1.000,0.000,0.001,0.000,1.000,0.000,-0.001,0.000,1.000|strati 64 maschera 0|attiva|scatola 7.400,0.500,4.300
+collisione|Tunnel_192/Canale_|3.000,-30.670,81.934|1.000,0.000,0.000,0.000,1.000,0.000,0.000,0.000,1.000|strati 64 maschera 0|attiva|scatola 7.400,0.500,4.300
+collisione|Tunnel_192/Canale_|3.344,-30.670,73.957|0.982,0.000,0.191,0.000,1.000,0.000,-0.191,0.000,0.982|strati 64 maschera 0|attiva|scatola 7.400,0.500,4.300
+collisione|Tunnel_192/Canale_|4.418,-30.670,70.107|0.945,0.000,0.327,0.000,1.000,0.000,-0.327,0.000,0.945|strati 64 maschera 0|attiva|scatola 7.400,0.500,4.300
+collisione|Tunnel_192/Canale_|5.822,-30.670,66.362|0.934,0.000,0.356,0.000,1.000,0.000,-0.356,0.000,0.934|strati 64 maschera 0|attiva|scatola 12.600,0.500,4.300
+collisione|Tunnel_192/Canale_|7.131,-30.670,62.583|0.960,0.000,0.280,0.000,1.000,0.000,-0.280,0.000,0.960|strati 64 maschera 0|attiva|scatola 12.600,0.500,4.300
+collisione|Tunnel_192/Collisione|0.000,0.000,0.000|1.000,0.000,0.000,0.000,1.000,0.000,0.000,0.000,1.000|strati 1 maschera 1|attiva|concava 1224 facce, aabb -3.300,-30.920,59.381 17.088,8.500,24.553
+collisione|Tunnel_216/Canale_|3.229,-30.670,39.393|0.987,0.000,-0.158,0.000,1.000,0.000,0.158,0.000,0.987|strati 64 maschera 0|attiva|scatola 7.400,0.500,4.300
+collisione|Tunnel_216/Canale_|4.207,-30.670,43.268|0.950,0.000,-0.312,0.000,1.000,0.000,0.312,0.000,0.950|strati 64 maschera 0|attiva|scatola 7.400,0.500,4.300
+collisione|Tunnel_216/Canale_|5.586,-30.670,47.022|0.933,0.000,-0.359,0.000,1.000,0.000,0.359,0.000,0.933|strati 64 maschera 0|attiva|scatola 7.400,0.500,4.300
+collisione|Tunnel_216/Canale_|6.939,-30.670,50.785|0.954,0.000,-0.300,0.000,1.000,0.000,0.300,0.000,0.954|strati 64 maschera 0|attiva|scatola 7.400,0.500,4.300
+collisione|Tunnel_216/Canale_|7.840,-30.670,54.677|0.991,0.000,-0.133,0.000,1.000,0.000,0.133,0.000,0.991|strati 64 maschera 0|attiva|scatola 12.600,0.500,4.300
+collisione|Tunnel_216/Canale_|7.917,-30.670,58.667|0.995,0.000,0.097,0.000,1.000,0.000,-0.097,0.000,0.995|strati 64 maschera 0|attiva|scatola 12.600,0.500,4.300
+collisione|Tunnel_216/Collisione|0.000,0.000,0.000|1.000,0.000,0.000,0.000,1.000,0.000,0.000,0.000,1.000|strati 1 maschera 1|attiva|concava 1248 facce, aabb -3.272,-30.920,37.105 17.567,8.500,24.801
+collisione|Tunnel_240/Canale_|3.000,-30.670,15.406|1.000,0.000,0.000,0.000,1.000,0.000,0.000,0.000,1.000|strati 64 maschera 0|attiva|scatola 7.400,0.500,4.300
+collisione|Tunnel_240/Canale_|3.000,-30.670,19.406|1.000,0.000,0.000,0.000,1.000,0.000,0.000,0.000,1.000|strati 64 maschera 0|attiva|scatola 7.400,0.500,4.300
+collisione|Tunnel_240/Canale_|3.000,-30.670,23.406|1.000,0.000,0.000,0.000,1.000,0.000,0.000,0.000,1.000|strati 64 maschera 0|attiva|scatola 7.400,0.500,4.300
+collisione|Tunnel_240/Canale_|3.000,-30.670,27.406|1.000,0.000,0.000,0.000,1.000,0.000,0.000,0.000,1.000|strati 64 maschera 0|attiva|scatola 7.400,0.500,4.300
+collisione|Tunnel_240/Canale_|3.000,-30.670,31.406|1.000,0.000,0.000,0.000,1.000,0.000,0.000,0.000,1.000|strati 64 maschera 0|attiva|scatola 7.400,0.500,4.300
+collisione|Tunnel_240/Canale_|3.000,-30.670,35.406|1.000,0.000,0.000,0.000,1.000,0.000,0.000,0.000,1.000|strati 64 maschera 0|attiva|scatola 7.400,0.500,4.300
+collisione|Tunnel_240/Collisione|0.000,0.000,0.000|1.000,0.000,0.000,0.000,1.000,0.000,0.000,0.000,1.000|strati 1 maschera 1|attiva|concava 1296 facce, aabb -3.300,-30.920,13.406 12.613,8.500,24.299
+collisione|Tunnel_264/Canale_|-0.589,-30.670,-3.735|0.761,0.000,-0.649,0.000,1.000,0.000,0.649,0.000,0.761|strati 64 maschera 0|attiva|scatola 7.400,0.500,4.300
+collisione|Tunnel_264/Canale_|-3.558,-30.670,-6.398|0.563,0.000,-0.827,0.000,1.000,0.000,0.827,0.000,0.563|strati 64 maschera 0|attiva|scatola 7.400,0.500,4.300
+collisione|Tunnel_264/Canale_|1.572,-30.670,-0.383|0.905,0.000,-0.426,0.000,1.000,0.000,0.426,0.000,0.905|strati 64 maschera 0|attiva|scatola 7.400,0.500,4.300
+collisione|Tunnel_264/Canale_|2.775,-30.670,3.419|0.985,0.000,-0.172,0.000,1.000,0.000,0.172,0.000,0.985|strati 64 maschera 0|attiva|scatola 7.400,0.500,4.300
+collisione|Tunnel_264/Canale_|3.000,-30.670,11.406|1.000,0.000,0.000,0.000,1.000,0.000,0.000,0.000,1.000|strati 64 maschera 0|attiva|scatola 7.400,0.500,4.300
+collisione|Tunnel_264/Canale_|3.000,-30.670,7.406|1.000,0.000,0.000,0.000,1.000,0.000,0.000,0.000,1.000|strati 64 maschera 0|attiva|scatola 7.400,0.500,4.300
+collisione|Tunnel_264/Collisione|0.000,0.000,0.000|1.000,0.000,0.000,0.000,1.000,0.000,0.000,0.000,1.000|strati 1 maschera 1|attiva|concava 1296 facce, aabb -8.104,-30.920,-13.043 17.404,8.500,26.449
+collisione|Tunnel_288/Canale_|-11.034,-30.670,-8.969|0.064,0.000,-0.998,0.000,1.000,0.000,0.998,0.000,0.064|strati 64 maschera 0|attiva|scatola 7.400,0.500,4.300
+collisione|Tunnel_288/Canale_|-15.013,-30.670,-8.693|-0.201,0.000,-0.980,0.000,1.000,0.000,0.980,0.000,-0.201|strati 64 maschera 0|attiva|scatola 7.400,0.500,4.300
+collisione|Tunnel_288/Canale_|-18.778,-30.670,-7.381|-0.452,0.000,-0.892,0.000,1.000,0.000,0.892,0.000,-0.452|strati 64 maschera 0|attiva|scatola 7.400,0.500,4.300
+collisione|Tunnel_288/Canale_|-22.066,-30.670,-5.122|-0.671,0.000,-0.741,0.000,1.000,0.000,0.741,0.000,-0.671|strati 64 maschera 0|attiva|scatola 7.400,0.500,4.300
+collisione|Tunnel_288/Canale_|-24.640,-30.670,-2.075|-0.843,0.000,-0.538,0.000,1.000,0.000,0.538,0.000,-0.843|strati 64 maschera 0|attiva|scatola 7.400,0.500,4.300
+collisione|Tunnel_288/Canale_|-7.124,-30.670,-8.184|0.325,0.000,-0.946,0.000,1.000,0.000,0.946,0.000,0.325|strati 64 maschera 0|attiva|scatola 7.400,0.500,4.300
+collisione|Tunnel_288/Collisione|0.000,0.000,0.000|1.000,0.000,0.000,0.000,1.000,0.000,0.000,0.000,1.000|strati 1 maschera 1|attiva|concava 1296 facce, aabb -31.314,-30.920,-15.299 28.854,8.500,17.631
+collisione|Tunnel_312/Canale_|-26.322,-30.670,1.541|-0.955,0.000,-0.297,0.000,1.000,0.000,0.297,0.000,-0.955|strati 64 maschera 0|attiva|scatola 7.400,0.500,4.300
+collisione|Tunnel_312/Canale_|-26.991,-30.670,5.473|-0.999,0.000,-0.035,0.000,1.000,0.000,0.035,0.000,-0.999|strati 64 maschera 0|attiva|scatola 7.400,0.500,4.300
+collisione|Tunnel_312/Canale_|-27.000,-30.670,13.473|-1.000,0.000,0.000,0.000,1.000,0.000,0.000,0.000,-1.000|strati 64 maschera 0|attiva|scatola 7.400,0.500,4.300
+collisione|Tunnel_312/Canale_|-27.000,-30.670,17.473|-1.000,0.000,0.000,0.000,1.000,0.000,0.000,0.000,-1.000|strati 64 maschera 0|attiva|scatola 7.400,0.500,4.300
+collisione|Tunnel_312/Canale_|-27.000,-30.670,21.473|-1.000,0.000,0.000,0.000,1.000,0.000,0.000,0.000,-1.000|strati 64 maschera 0|attiva|scatola 7.400,0.500,4.300
+collisione|Tunnel_312/Canale_|-27.000,-30.670,9.473|-1.000,0.000,0.000,0.000,1.000,0.000,0.000,0.000,-1.000|strati 64 maschera 0|attiva|scatola 7.400,0.500,4.300
+collisione|Tunnel_312/Collisione|0.000,0.000,0.000|1.000,0.000,0.000,0.000,1.000,0.000,0.000,0.000,1.000|strati 1 maschera 1|attiva|concava 1296 facce, aabb -33.300,-30.920,-2.980 13.412,8.500,26.453
+collisione|Tunnel_336/Canale_|-27.000,-30.670,25.473|-1.000,0.000,0.000,0.000,1.000,0.000,0.000,0.000,-1.000|strati 64 maschera 0|attiva|scatola 7.400,0.500,4.300
+collisione|Tunnel_336/Canale_|-27.000,-30.670,29.473|-1.000,0.000,0.000,0.000,1.000,0.000,0.000,0.000,-1.000|strati 64 maschera 0|attiva|scatola 7.400,0.500,4.300
+collisione|Tunnel_336/Canale_|-27.000,-30.670,33.473|-1.000,0.000,0.000,0.000,1.000,0.000,0.000,0.000,-1.000|strati 64 maschera 0|attiva|scatola 7.400,0.500,4.300
+collisione|Tunnel_336/Canale_|-27.023,-30.670,37.472|-0.999,0.000,-0.051,0.000,1.000,0.000,0.051,0.000,-0.999|strati 64 maschera 0|attiva|scatola 7.400,0.500,4.300
+collisione|Tunnel_336/Canale_|-27.657,-30.670,41.415|-0.968,0.000,-0.251,0.000,1.000,0.000,0.251,0.000,-0.968|strati 64 maschera 0|attiva|scatola 7.400,0.500,4.300
+collisione|Tunnel_336/Canale_|-28.897,-30.670,45.215|-0.937,0.000,-0.349,0.000,1.000,0.000,0.349,0.000,-0.937|strati 64 maschera 0|attiva|scatola 7.400,0.500,4.300
+collisione|Tunnel_336/Collisione|0.000,0.000,0.000|1.000,0.000,0.000,0.000,1.000,0.000,0.000,0.000,1.000|strati 1 maschera 1|attiva|concava 1296 facce, aabb -35.490,-30.920,23.473 14.790,8.500,25.870
+collisione|Tunnel_360/Canale_|-29.082,-30.670,68.292|-0.935,0.000,0.354,0.000,1.000,0.000,-0.354,0.000,-0.935|strati 64 maschera 0|attiva|scatola 7.400,0.500,4.300
+collisione|Tunnel_360/Canale_|-30.315,-30.670,48.956|-0.940,0.000,-0.342,0.000,1.000,0.000,0.342,0.000,-0.940|strati 64 maschera 0|attiva|scatola 7.400,0.500,4.300
+collisione|Tunnel_360/Canale_|-30.492,-30.670,64.549|-0.943,0.000,0.333,0.000,1.000,0.000,-0.333,0.000,-0.943|strati 64 maschera 0|attiva|scatola 7.400,0.500,4.300
+collisione|Tunnel_360/Canale_|-31.488,-30.670,52.777|-0.974,0.000,-0.227,0.000,1.000,0.000,0.227,0.000,-0.974|strati 64 maschera 0|attiva|scatola 7.400,0.500,4.300
+collisione|Tunnel_360/Canale_|-31.602,-30.670,60.708|-0.979,0.000,0.203,0.000,1.000,0.000,-0.203,0.000,-0.979|strati 64 maschera 0|attiva|scatola 7.400,0.500,4.300
+collisione|Tunnel_360/Canale_|-31.996,-30.670,56.737|-1.000,0.000,-0.016,0.000,1.000,0.000,0.016,0.000,-1.000|strati 64 maschera 0|attiva|scatola 7.400,0.500,4.300
+collisione|Tunnel_360/Collisione|0.000,0.000,0.000|1.000,0.000,0.000,0.000,1.000,0.000,0.000,0.000,1.000|strati 1 maschera 1|attiva|concava 1296 facce, aabb -38.296,-30.920,44.825 15.855,8.500,27.399
+collisione|Tunnel_384/Canale_|-27.000,-30.670,80.001|-1.000,0.000,0.000,0.000,1.000,0.000,0.000,0.000,-1.000|strati 64 maschera 0|attiva|scatola 7.400,0.500,4.300
+collisione|Tunnel_384/Canale_|-27.000,-30.670,84.001|-1.000,0.000,0.000,0.000,1.000,0.000,0.000,0.000,-1.000|strati 64 maschera 0|attiva|scatola 7.400,0.500,4.300
+collisione|Tunnel_384/Canale_|-27.000,-30.670,88.001|-1.000,0.000,0.000,0.000,1.000,0.000,0.000,0.000,-1.000|strati 64 maschera 0|attiva|scatola 7.400,0.500,4.300
+collisione|Tunnel_384/Canale_|-27.000,-30.670,92.001|-1.000,0.000,0.000,0.000,1.000,0.000,0.000,0.000,-1.000|strati 64 maschera 0|attiva|scatola 7.400,0.500,4.300
+collisione|Tunnel_384/Canale_|-27.058,-30.670,76.003|-0.997,0.000,0.082,0.000,1.000,0.000,-0.082,0.000,-0.997|strati 64 maschera 0|attiva|scatola 7.400,0.500,4.300
+collisione|Tunnel_384/Canale_|-27.795,-30.670,72.077|-0.963,0.000,0.271,0.000,1.000,0.000,-0.271,0.000,-0.963|strati 64 maschera 0|attiva|scatola 7.400,0.500,4.300
+collisione|Tunnel_384/Collisione|0.000,0.000,0.000|1.000,0.000,0.000,0.000,1.000,0.000,0.000,0.000,1.000|strati 1 maschera 1|attiva|concava 1296 facce, aabb -34.352,-30.920,68.117 13.652,8.500,25.885
+collisione|Tunnel_408/Canale_|-27.000,-30.670,100.001|-1.000,0.000,0.000,0.000,1.000,0.000,0.000,0.000,-1.000|strati 64 maschera 0|attiva|scatola 7.400,0.500,4.300
+collisione|Tunnel_408/Canale_|-27.000,-30.670,104.001|-1.000,0.000,0.000,0.000,1.000,0.000,0.000,0.000,-1.000|strati 64 maschera 0|attiva|scatola 7.400,0.500,4.300
+collisione|Tunnel_408/Canale_|-27.000,-30.670,108.001|-1.000,0.000,-0.008,0.000,1.000,0.000,0.008,0.000,-1.000|strati 64 maschera 0|attiva|scatola 7.400,0.500,4.300
+collisione|Tunnel_408/Canale_|-27.000,-30.670,96.001|-1.000,0.000,0.000,0.000,1.000,0.000,0.000,0.000,-1.000|strati 64 maschera 0|attiva|scatola 7.400,0.500,4.300
+collisione|Tunnel_408/Canale_|-27.531,-30.670,111.954|-0.965,0.000,-0.264,0.000,1.000,0.000,0.264,0.000,-0.965|strati 64 maschera 0|attiva|scatola 7.400,0.500,4.300
+collisione|Tunnel_408/Canale_|-29.084,-30.670,115.627|-0.861,0.000,-0.508,0.000,1.000,0.000,0.508,0.000,-0.861|strati 64 maschera 0|attiva|scatola 12.600,0.500,4.300
+collisione|Tunnel_408/Collisione|0.000,0.000,0.000|1.000,0.000,0.000,0.000,1.000,0.000,0.000,0.000,1.000|strati 1 maschera 1|attiva|concava 1320 facce, aabb -35.164,-30.920,94.001 14.464,8.500,27.171
+collisione|Tunnel_432/Canale_|-31.551,-30.670,118.761|-0.697,0.000,-0.717,0.000,1.000,0.000,0.717,0.000,-0.697|strati 64 maschera 0|attiva|scatola 12.600,0.500,4.300
+collisione|Tunnel_432/Canale_|-34.756,-30.670,121.134|-0.483,0.000,-0.876,0.000,1.000,0.000,0.876,0.000,-0.483|strati 64 maschera 0|attiva|scatola 12.600,0.500,4.300
+collisione|Tunnel_432/Canale_|-38.474,-30.670,122.578|-0.235,0.000,-0.972,0.000,1.000,0.000,0.972,0.000,-0.235|strati 64 maschera 0|attiva|scatola 12.600,0.500,4.300
+collisione|Tunnel_432/Canale_|-42.440,-30.670,122.993|0.029,0.000,-1.000,0.000,1.000,0.000,1.000,0.000,0.029|strati 64 maschera 0|attiva|scatola 7.400,0.500,4.300
+collisione|Tunnel_432/Canale_|-46.375,-30.670,122.347|0.292,0.000,-0.957,0.000,1.000,0.000,0.957,0.000,0.292|strati 64 maschera 0|attiva|scatola 7.400,0.500,4.300
+collisione|Tunnel_432/Canale_|-50.001,-30.670,120.686|0.533,0.000,-0.846,0.000,1.000,0.000,0.846,0.000,0.533|strati 64 maschera 0|attiva|scatola 7.400,0.500,4.300
+collisione|Tunnel_432/Collisione|0.000,0.000,0.000|1.000,0.000,0.000,0.000,1.000,0.000,0.000,0.000,1.000|strati 1 maschera 1|attiva|concava 1152 facce, aabb -55.656,-30.920,113.380 30.394,8.500,15.910
+collisione|Tunnel_456/Canale_|-53.062,-30.670,118.129|0.738,0.000,-0.675,0.000,1.000,0.000,0.675,0.000,0.738|strati 64 maschera 0|attiva|scatola 7.400,0.500,4.300
+collisione|Tunnel_456/Canale_|-55.340,-30.670,114.856|0.889,0.000,-0.457,0.000,1.000,0.000,0.457,0.000,0.889|strati 64 maschera 0|attiva|scatola 7.400,0.500,4.300
+collisione|Tunnel_456/Canale_|-56.675,-30.670,111.098|0.978,0.000,-0.207,0.000,1.000,0.000,0.207,0.000,0.978|strati 64 maschera 0|attiva|scatola 7.400,0.500,4.300
+collisione|Tunnel_456/Canale_|-57.000,-30.670,103.121|1.000,0.000,0.000,0.000,1.000,0.000,0.000,0.000,1.000|strati 64 maschera 0|attiva|scatola 7.400,0.500,4.300
+collisione|Tunnel_456/Canale_|-57.000,-30.670,107.121|1.000,0.000,0.000,0.000,1.000,0.000,0.000,0.000,1.000|strati 64 maschera 0|attiva|scatola 7.400,0.500,4.300
+collisione|Tunnel_456/Canale_|-57.000,-30.670,99.121|1.000,0.000,0.000,0.000,1.000,0.000,0.000,0.000,1.000|strati 64 maschera 0|attiva|scatola 7.400,0.500,4.300
+collisione|Tunnel_456/Collisione|0.000,0.000,0.000|1.000,0.000,0.000,0.000,1.000,0.000,0.000,0.000,1.000|strati 1 maschera 1|attiva|concava 1296 facce, aabb -63.300,-30.920,97.121 15.723,8.500,27.224
+collisione|Tunnel_480/Canale_|-55.298,-30.670,75.382|0.918,0.000,0.396,0.000,1.000,0.000,-0.396,0.000,0.918|strati 64 maschera 0|attiva|scatola 7.400,0.500,4.300
+collisione|Tunnel_480/Canale_|-56.621,-30.670,79.152|0.972,0.000,0.234,0.000,1.000,0.000,-0.234,0.000,0.972|strati 64 maschera 0|attiva|scatola 7.400,0.500,4.300
+collisione|Tunnel_480/Canale_|-57.000,-30.670,83.121|1.000,0.000,0.000,0.000,1.000,0.000,0.000,0.000,1.000|strati 64 maschera 0|attiva|scatola 7.400,0.500,4.300
+collisione|Tunnel_480/Canale_|-57.000,-30.670,87.121|1.000,0.000,0.000,0.000,1.000,0.000,0.000,0.000,1.000|strati 64 maschera 0|attiva|scatola 7.400,0.500,4.300
+collisione|Tunnel_480/Canale_|-57.000,-30.670,91.121|1.000,0.000,0.000,0.000,1.000,0.000,0.000,0.000,1.000|strati 64 maschera 0|attiva|scatola 7.400,0.500,4.300
+collisione|Tunnel_480/Canale_|-57.000,-30.670,95.121|1.000,0.000,0.000,0.000,1.000,0.000,0.000,0.000,1.000|strati 64 maschera 0|attiva|scatola 7.400,0.500,4.300
+collisione|Tunnel_480/Collisione|0.000,0.000,0.000|1.000,0.000,0.000,0.000,1.000,0.000,0.000,0.000,1.000|strati 1 maschera 1|attiva|concava 1296 facce, aabb -63.300,-30.920,70.944 14.553,8.500,26.177
+collisione|Tunnel_504/Canale_|-52.044,-30.670,63.985|0.996,0.000,-0.084,0.000,1.000,0.000,0.084,0.000,0.996|strati 64 maschera 0|attiva|scatola 7.400,0.500,4.300
+collisione|Tunnel_504/Canale_|-52.356,-30.670,67.956|0.974,0.000,0.228,0.000,1.000,0.000,-0.228,0.000,0.974|strati 64 maschera 0|attiva|scatola 7.400,0.500,4.300
+collisione|Tunnel_504/Canale_|-52.938,-30.670,60.098|0.942,0.000,-0.335,0.000,1.000,0.000,0.335,0.000,0.942|strati 64 maschera 0|attiva|scatola 7.400,0.500,4.300
+collisione|Tunnel_504/Canale_|-53.664,-30.670,71.731|0.919,0.000,0.394,0.000,1.000,0.000,-0.394,0.000,0.919|strati 64 maschera 0|attiva|scatola 7.400,0.500,4.300
+collisione|Tunnel_504/Canale_|-54.493,-30.670,56.415|0.910,0.000,-0.415,0.000,1.000,0.000,0.415,0.000,0.910|strati 64 maschera 0|attiva|scatola 7.400,0.500,4.300
+collisione|Tunnel_504/Canale_|-56.051,-30.670,52.732|0.942,0.000,-0.336,0.000,1.000,0.000,0.336,0.000,0.942|strati 64 maschera 0|attiva|scatola 7.400,0.500,4.300
+collisione|Tunnel_504/Collisione|0.000,0.000,0.000|1.000,0.000,0.000,0.000,1.000,0.000,0.000,0.000,1.000|strati 1 maschera 1|attiva|concava 1296 facce, aabb -62.756,-30.920,49.356 17.055,8.500,26.813
+collisione|Tunnel_528/Canale_|-56.952,-30.670,48.847|0.996,0.000,-0.086,0.000,1.000,0.000,0.086,0.000,0.996|strati 64 maschera 0|attiva|scatola 7.400,0.500,4.300
+collisione|Tunnel_528/Canale_|-57.000,-30.670,28.848|1.000,0.000,0.000,0.000,1.000,0.000,0.000,0.000,1.000|strati 64 maschera 0|attiva|scatola 7.400,0.500,4.300
+collisione|Tunnel_528/Canale_|-57.000,-30.670,32.848|1.000,0.000,0.000,0.000,1.000,0.000,0.000,0.000,1.000|strati 64 maschera 0|attiva|scatola 7.400,0.500,4.300
+collisione|Tunnel_528/Canale_|-57.000,-30.670,36.848|1.000,0.000,0.000,0.000,1.000,0.000,0.000,0.000,1.000|strati 64 maschera 0|attiva|scatola 7.400,0.500,4.300
+collisione|Tunnel_528/Canale_|-57.000,-30.670,40.848|1.000,0.000,0.000,0.000,1.000,0.000,0.000,0.000,1.000|strati 64 maschera 0|attiva|scatola 7.400,0.500,4.300
+collisione|Tunnel_528/Canale_|-57.000,-30.670,44.848|1.000,0.000,0.000,0.000,1.000,0.000,0.000,0.000,1.000|strati 64 maschera 0|attiva|scatola 7.400,0.500,4.300
+collisione|Tunnel_528/Collisione|0.000,0.000,0.000|1.000,0.000,0.000,0.000,1.000,0.000,0.000,0.000,1.000|strati 1 maschera 1|attiva|concava 1296 facce, aabb -63.300,-30.920,26.848 12.801,8.500,25.432
+collisione|Tunnel_552/Canale_|-57.000,-30.670,22.424|1.000,0.000,0.000,0.000,1.000,0.000,0.000,0.000,1.000|strati 64 maschera 0|attiva|scatola 7.400,0.500,1.148
+collisione|Tunnel_552/Canale_|-57.000,-30.670,24.848|1.000,0.000,0.000,0.000,1.000,0.000,0.000,0.000,1.000|strati 64 maschera 0|attiva|scatola 7.400,0.500,4.300
+collisione|Tunnel_552/Collisione|0.000,0.000,0.000|1.000,0.000,0.000,0.000,1.000,0.000,0.000,0.000,1.000|strati 1 maschera 1|attiva|concava 270 facce, aabb -63.300,-30.920,22.000 12.600,8.500,4.848
+mesh|Approdo//lampada|-60.200,-24.600,22.000|1.000,0.000,-0.000,0.000,1.000,0.000,0.000,0.000,1.000|aabb -60.360,-24.810,22.000 0.321,0.420,0.549
+mesh|Approdo//lampada|-63.300,-27.000,28.040|-0.000,0.000,-1.000,0.000,1.000,0.000,1.000,0.000,-0.000|aabb -63.300,-27.210,27.880 0.549,0.420,0.321
+mesh|Approdo/LampadaStanza/globo|-58.800,-24.650,19.000|-1.000,0.000,0.000,0.000,1.000,0.000,-0.000,0.000,-1.000|aabb -58.891,-24.689,18.624 0.189,0.145,0.147
+mesh|Approdo/LampadaStanza/lampada|-58.800,-24.650,19.000|-1.000,0.000,0.000,0.000,1.000,0.000,-0.000,0.000,-1.000|aabb -58.960,-24.860,18.451 0.321,0.420,0.549
+mesh|Approdo/lampada_gabbia/globo|-50.700,-26.500,25.000|0.000,0.000,1.000,0.000,1.000,0.000,-1.000,0.000,0.000|aabb -51.076,-26.539,24.903 0.147,0.145,0.189
+mesh|Approdo/lampada_gabbia/lampada|-50.700,-26.500,25.000|0.000,0.000,1.000,0.000,1.000,0.000,-1.000,0.000,0.000|aabb -51.249,-26.710,24.840 0.549,0.420,0.321
+mesh|ArrediA1/AbissoLampade//lampada|-20.700,-27.000,98.501|0.000,0.000,1.000,0.000,1.000,0.000,-1.000,0.000,0.000|aabb -21.249,-27.210,98.341 0.549,0.420,0.321
+mesh|ArrediA1/AbissoLampade//lampada|-32.346,-27.000,126.973|-0.891,0.000,0.454,0.000,1.000,0.000,-0.454,0.000,-0.891|aabb -32.738,-27.210,126.410 0.535,0.420,0.635
+mesh|ArrediA1/AbissoLampade//lampada|-33.426,-27.000,109.444|0.166,0.000,-0.986,0.000,1.000,0.000,0.986,0.000,0.166|aabb -33.453,-27.210,109.286 0.595,0.420,0.407
+mesh|ArrediA1/AbissoLampade//lampada|-44.812,-27.000,116.227|0.946,0.000,0.323,0.000,1.000,0.000,-0.323,0.000,0.946|aabb -45.141,-27.210,116.175 0.481,0.420,0.624
+mesh|ArrediA1/AbissoLampade//lampada|-61.247,-27.000,117.094|-0.427,0.000,-0.904,0.000,1.000,0.000,0.904,0.000,-0.427|aabb -61.315,-27.210,116.714 0.634,0.420,0.525
+mesh|ArrediA1/AbissoLampade/lampada_gabbia/globo|-33.300,-27.000,86.501|-0.000,0.000,-1.000,0.000,1.000,0.000,1.000,0.000,-0.000|aabb -33.071,-27.039,86.410 0.147,0.145,0.189
+mesh|ArrediA1/AbissoLampade/lampada_gabbia/lampada|-33.300,-27.000,86.501|-0.000,0.000,-1.000,0.000,1.000,0.000,1.000,0.000,-0.000|aabb -33.300,-27.210,86.341 0.549,0.420,0.321
+mesh|ArrediA1/Approdo/salvagente_fosforescente/Mesh_|-45.947,-27.970,62.724|0.123,0.000,0.992,0.000,1.000,0.000,-0.992,0.000,0.123|aabb -46.092,-27.970,62.258 0.289,1.400,0.932
+mesh|ArrediA1/Pesci/faretto_pesce_0/|-2.820,-27.514,29.286|1.000,0.000,0.000,0.000,1.000,0.000,0.000,0.000,1.000|aabb -2.840,-27.535,29.266 0.040,0.040,0.040
+mesh|ArrediA1/Pesci/faretto_pesce_0/|-2.820,-27.539,29.286|1.000,0.000,0.000,0.000,1.000,0.000,0.000,0.000,1.000|aabb -2.870,-27.549,29.236 0.100,0.020,0.100
+mesh|ArrediA1/Pesci/faretto_pesce_0/|-2.845,-27.457,29.302|-0.530,0.000,-0.848,-0.384,0.891,0.240,0.756,0.453,-0.473|aabb -2.924,-27.526,29.229 0.158,0.139,0.145
+mesh|ArrediA1/Pesci/faretto_pesce_0/|-2.866,-27.408,29.315|-0.530,0.000,-0.848,-0.384,0.891,0.240,0.756,0.453,-0.473|aabb -2.922,-27.430,29.257 0.112,0.043,0.115
+mesh|ArrediA1/Pesci/faretto_pesce_1/|-2.820,-27.514,23.286|1.000,0.000,0.000,0.000,1.000,0.000,0.000,0.000,1.000|aabb -2.840,-27.535,23.266 0.040,0.040,0.040
+mesh|ArrediA1/Pesci/faretto_pesce_1/|-2.820,-27.539,23.286|1.000,0.000,0.000,0.000,1.000,0.000,0.000,0.000,1.000|aabb -2.870,-27.549,23.236 0.100,0.020,0.100
+mesh|ArrediA1/Pesci/faretto_pesce_1/|-2.845,-27.457,23.302|-0.530,0.000,-0.848,-0.384,0.891,0.240,0.756,0.453,-0.473|aabb -2.924,-27.526,23.229 0.158,0.139,0.145
+mesh|ArrediA1/Pesci/faretto_pesce_1/|-2.866,-27.408,23.315|-0.530,0.000,-0.848,-0.384,0.891,0.240,0.756,0.453,-0.473|aabb -2.922,-27.430,23.257 0.112,0.043,0.115
+mesh|ArrediA1/Pesci/faretto_pesce_10/|-20.826,-27.408,3.667|0.288,0.000,0.958,0.434,0.891,-0.130,-0.854,0.453,0.257|aabb -20.876,-27.430,3.614 0.100,0.043,0.105
+mesh|ArrediA1/Pesci/faretto_pesce_10/|-20.850,-27.457,3.674|0.288,0.000,0.958,0.434,0.891,-0.130,-0.854,0.453,0.257|aabb -20.925,-27.526,3.612 0.150,0.139,0.124
+mesh|ArrediA1/Pesci/faretto_pesce_10/|-20.878,-27.514,3.682|1.000,0.000,0.000,0.000,1.000,0.000,0.000,0.000,1.000|aabb -20.898,-27.535,3.662 0.040,0.040,0.040
+mesh|ArrediA1/Pesci/faretto_pesce_10/|-20.878,-27.539,3.682|1.000,0.000,0.000,0.000,1.000,0.000,0.000,0.000,1.000|aabb -20.928,-27.549,3.632 0.100,0.020,0.100
+mesh|ArrediA1/Pesci/faretto_pesce_11/|8.820,-27.514,27.026|1.000,0.000,0.000,0.000,1.000,0.000,0.000,0.000,1.000|aabb 8.800,-27.535,27.006 0.040,0.040,0.040
+mesh|ArrediA1/Pesci/faretto_pesce_11/|8.820,-27.539,27.026|1.000,0.000,0.000,0.000,1.000,0.000,0.000,0.000,1.000|aabb 8.770,-27.549,26.976 0.100,0.020,0.100
+mesh|ArrediA1/Pesci/faretto_pesce_11/|8.845,-27.457,27.010|0.530,0.000,0.848,0.384,0.891,-0.240,-0.756,0.453,0.473|aabb 8.766,-27.526,26.938 0.158,0.139,0.145
+mesh|ArrediA1/Pesci/faretto_pesce_11/|8.866,-27.408,26.997|0.530,0.000,0.848,0.384,0.891,-0.240,-0.756,0.453,0.473|aabb 8.810,-27.430,26.940 0.112,0.043,0.115
+mesh|ArrediA1/Pesci/faretto_pesce_12/|8.820,-27.514,20.526|1.000,0.000,0.000,0.000,1.000,0.000,0.000,0.000,1.000|aabb 8.800,-27.535,20.506 0.040,0.040,0.040
+mesh|ArrediA1/Pesci/faretto_pesce_12/|8.820,-27.539,20.526|1.000,0.000,0.000,0.000,1.000,0.000,0.000,0.000,1.000|aabb 8.770,-27.549,20.476 0.100,0.020,0.100
+mesh|ArrediA1/Pesci/faretto_pesce_12/|8.845,-27.457,20.510|0.530,0.000,0.848,0.384,0.891,-0.240,-0.756,0.453,0.473|aabb 8.766,-27.526,20.438 0.158,0.139,0.145
+mesh|ArrediA1/Pesci/faretto_pesce_12/|8.866,-27.408,20.497|0.530,0.000,0.848,0.384,0.891,-0.240,-0.756,0.453,0.473|aabb 8.810,-27.430,20.440 0.112,0.043,0.115
+mesh|ArrediA1/Pesci/faretto_pesce_13/|8.820,-27.514,14.526|1.000,0.000,0.000,0.000,1.000,0.000,0.000,0.000,1.000|aabb 8.800,-27.535,14.506 0.040,0.040,0.040
+mesh|ArrediA1/Pesci/faretto_pesce_13/|8.820,-27.539,14.526|1.000,0.000,0.000,0.000,1.000,0.000,0.000,0.000,1.000|aabb 8.770,-27.549,14.476 0.100,0.020,0.100
+mesh|ArrediA1/Pesci/faretto_pesce_13/|8.845,-27.457,14.510|0.530,0.000,0.848,0.384,0.891,-0.240,-0.756,0.453,0.473|aabb 8.766,-27.526,14.438 0.158,0.139,0.145
+mesh|ArrediA1/Pesci/faretto_pesce_13/|8.866,-27.408,14.497|0.530,0.000,0.848,0.384,0.891,-0.240,-0.756,0.453,0.473|aabb 8.810,-27.430,14.440 0.112,0.043,0.115
+mesh|ArrediA1/Pesci/faretto_pesce_14/|8.820,-27.514,8.526|1.000,0.000,0.000,0.000,1.000,0.000,0.000,0.000,1.000|aabb 8.800,-27.535,8.506 0.040,0.040,0.040
+mesh|ArrediA1/Pesci/faretto_pesce_14/|8.820,-27.539,8.526|1.000,0.000,0.000,0.000,1.000,0.000,0.000,0.000,1.000|aabb 8.770,-27.549,8.476 0.100,0.020,0.100
+mesh|ArrediA1/Pesci/faretto_pesce_14/|8.845,-27.457,8.510|0.530,0.000,0.848,0.384,0.891,-0.240,-0.756,0.453,0.473|aabb 8.766,-27.526,8.438 0.158,0.139,0.145
+mesh|ArrediA1/Pesci/faretto_pesce_14/|8.866,-27.408,8.497|0.530,0.000,0.848,0.384,0.891,-0.240,-0.756,0.453,0.473|aabb 8.810,-27.430,8.440 0.112,0.043,0.115
+mesh|ArrediA1/Pesci/faretto_pesce_15/|8.245,-27.514,1.161|1.000,0.000,0.000,0.000,1.000,0.000,0.000,0.000,1.000|aabb 8.225,-27.535,1.141 0.040,0.040,0.040
+mesh|ArrediA1/Pesci/faretto_pesce_15/|8.245,-27.539,1.161|1.000,0.000,0.000,0.000,1.000,0.000,0.000,0.000,1.000|aabb 8.195,-27.549,1.111 0.100,0.020,0.100
+mesh|ArrediA1/Pesci/faretto_pesce_15/|8.266,-27.457,1.141|0.690,0.000,0.724,0.330,0.890,-0.314,-0.645,0.456,0.614|aabb 8.188,-27.526,1.063 0.156,0.139,0.155
+mesh|ArrediA1/Pesci/faretto_pesce_15/|8.284,-27.409,1.124|0.690,0.000,0.724,0.330,0.890,-0.314,-0.645,0.456,0.614|aabb 8.226,-27.430,1.066 0.116,0.043,0.116
+mesh|ArrediA1/Pesci/faretto_pesce_16/|4.762,-27.514,-6.342|1.000,0.000,0.000,0.000,1.000,0.000,0.000,0.000,1.000|aabb 4.742,-27.535,-6.362 0.040,0.040,0.040
+mesh|ArrediA1/Pesci/faretto_pesce_16/|4.762,-27.539,-6.342|1.000,0.000,0.000,0.000,1.000,0.000,0.000,0.000,1.000|aabb 4.712,-27.549,-6.392 0.100,0.020,0.100
+mesh|ArrediA1/Pesci/faretto_pesce_16/|4.774,-27.457,-6.369|0.917,0.000,0.399,0.182,0.890,-0.418,-0.355,0.456,0.816|aabb 4.706,-27.526,-6.447 0.135,0.139,0.155
+mesh|ArrediA1/Pesci/faretto_pesce_16/|4.784,-27.409,-6.392|0.917,0.000,0.399,0.182,0.890,-0.418,-0.355,0.456,0.816|aabb 4.729,-27.430,-6.445 0.110,0.043,0.106
+mesh|ArrediA1/Pesci/faretto_pesce_17/|-1.367,-27.409,-11.949|1.000,0.000,0.010,0.005,0.890,-0.456,-0.009,0.456,0.890|aabb -1.410,-27.430,-11.989 0.087,0.043,0.079
+mesh|ArrediA1/Pesci/faretto_pesce_17/|-1.367,-27.457,-11.925|1.000,0.000,0.010,0.005,0.890,-0.456,-0.009,0.456,0.890|aabb -1.413,-27.526,-11.990 0.091,0.139,0.131
+mesh|ArrediA1/Pesci/faretto_pesce_17/|-1.367,-27.514,-11.895|1.000,0.000,0.000,0.000,1.000,0.000,0.000,0.000,1.000|aabb -1.387,-27.535,-11.915 0.040,0.040,0.040
+mesh|ArrediA1/Pesci/faretto_pesce_17/|-1.367,-27.539,-11.895|1.000,0.000,0.000,0.000,1.000,0.000,0.000,0.000,1.000|aabb -1.417,-27.549,-11.945 0.100,0.020,0.100
+mesh|ArrediA1/Pesci/faretto_pesce_18/|-9.144,-27.514,-14.627|1.000,0.000,0.000,0.000,1.000,0.000,0.000,0.000,1.000|aabb -9.164,-27.535,-14.647 0.040,0.040,0.040
+mesh|ArrediA1/Pesci/faretto_pesce_18/|-9.144,-27.539,-14.627|1.000,0.000,0.000,0.000,1.000,0.000,0.000,0.000,1.000|aabb -9.194,-27.549,-14.677 0.100,0.020,0.100
+mesh|ArrediA1/Pesci/faretto_pesce_18/|-9.157,-27.456,-14.653|0.894,0.000,-0.448,-0.202,0.893,-0.403,0.400,0.451,0.798|aabb -9.226,-27.526,-14.731 0.139,0.139,0.156
+mesh|ArrediA1/Pesci/faretto_pesce_18/|-9.168,-27.408,-14.675|0.894,0.000,-0.448,-0.202,0.893,-0.403,0.400,0.451,0.798|aabb -9.224,-27.429,-14.729 0.112,0.042,0.109
+mesh|ArrediA1/Pesci/faretto_pesce_19/|-17.401,-27.514,-14.112|1.000,0.000,0.000,0.000,1.000,0.000,0.000,0.000,1.000|aabb -17.421,-27.535,-14.132 0.040,0.040,0.040
+mesh|ArrediA1/Pesci/faretto_pesce_19/|-17.401,-27.539,-14.112|1.000,0.000,0.000,0.000,1.000,0.000,0.000,0.000,1.000|aabb -17.451,-27.549,-14.162 0.100,0.020,0.100
+mesh|ArrediA1/Pesci/faretto_pesce_19/|-17.424,-27.456,-14.131|0.648,0.000,-0.761,-0.343,0.893,-0.292,0.680,0.451,0.579|aabb -17.502,-27.526,-14.207 0.157,0.139,0.153
+mesh|ArrediA1/Pesci/faretto_pesce_19/|-17.442,-27.408,-14.146|0.648,0.000,-0.761,-0.343,0.893,-0.292,0.680,0.451,0.579|aabb -17.500,-27.429,-14.205 0.116,0.042,0.116
+mesh|ArrediA1/Pesci/faretto_pesce_2/|-2.820,-27.514,17.286|1.000,0.000,0.000,0.000,1.000,0.000,0.000,0.000,1.000|aabb -2.840,-27.535,17.266 0.040,0.040,0.040
+mesh|ArrediA1/Pesci/faretto_pesce_2/|-2.820,-27.539,17.286|1.000,0.000,0.000,0.000,1.000,0.000,0.000,0.000,1.000|aabb -2.870,-27.549,17.236 0.100,0.020,0.100
+mesh|ArrediA1/Pesci/faretto_pesce_2/|-2.845,-27.457,17.302|-0.530,0.000,-0.848,-0.384,0.891,0.240,0.756,0.453,-0.473|aabb -2.924,-27.526,17.229 0.158,0.139,0.145
+mesh|ArrediA1/Pesci/faretto_pesce_2/|-2.866,-27.408,17.315|-0.530,0.000,-0.848,-0.384,0.891,0.240,0.756,0.453,-0.473|aabb -2.922,-27.430,17.257 0.112,0.043,0.115
+mesh|ArrediA1/Pesci/faretto_pesce_20/|-24.806,-27.514,-10.421|1.000,0.000,0.000,0.000,1.000,0.000,0.000,0.000,1.000|aabb -24.826,-27.535,-10.441 0.040,0.040,0.040
+mesh|ArrediA1/Pesci/faretto_pesce_20/|-24.806,-27.539,-10.421|1.000,0.000,0.000,0.000,1.000,0.000,0.000,0.000,1.000|aabb -24.856,-27.549,-10.471 0.100,0.020,0.100
+mesh|ArrediA1/Pesci/faretto_pesce_20/|-24.834,-27.456,-10.430|0.301,0.000,-0.954,-0.430,0.893,-0.136,0.851,0.451,0.269|aabb -24.910,-27.526,-10.492 0.151,0.139,0.125
+mesh|ArrediA1/Pesci/faretto_pesce_20/|-24.858,-27.408,-10.437|0.301,0.000,-0.954,-0.430,0.893,-0.136,0.851,0.451,0.269|aabb -24.908,-27.429,-10.490 0.101,0.042,0.106
+mesh|ArrediA1/Pesci/faretto_pesce_21/|-30.512,-27.514,-3.503|1.000,0.000,0.000,0.000,1.000,0.000,0.000,0.000,1.000|aabb -30.532,-27.535,-3.523 0.040,0.040,0.040
+mesh|ArrediA1/Pesci/faretto_pesce_21/|-30.512,-27.539,-3.503|1.000,0.000,0.000,0.000,1.000,0.000,0.000,0.000,1.000|aabb -30.562,-27.549,-3.553 0.100,0.020,0.100
+mesh|ArrediA1/Pesci/faretto_pesce_21/|-30.541,-27.457,-3.500|-0.091,0.000,-0.996,-0.451,0.891,0.041,0.888,0.453,-0.081|aabb -30.610,-27.526,-3.551 0.138,0.139,0.101
+mesh|ArrediA1/Pesci/faretto_pesce_21/|-30.565,-27.408,-3.498|-0.091,0.000,-0.996,-0.451,0.891,0.041,0.888,0.453,-0.081|aabb -30.608,-27.430,-3.544 0.086,0.043,0.093
+mesh|ArrediA1/Pesci/faretto_pesce_3/|-2.820,-27.514,11.286|1.000,0.000,0.000,0.000,1.000,0.000,0.000,0.000,1.000|aabb -2.840,-27.535,11.266 0.040,0.040,0.040
+mesh|ArrediA1/Pesci/faretto_pesce_3/|-2.820,-27.539,11.286|1.000,0.000,0.000,0.000,1.000,0.000,0.000,0.000,1.000|aabb -2.870,-27.549,11.236 0.100,0.020,0.100
+mesh|ArrediA1/Pesci/faretto_pesce_3/|-2.845,-27.457,11.302|-0.530,0.000,-0.848,-0.384,0.891,0.240,0.756,0.453,-0.473|aabb -2.924,-27.526,11.229 0.158,0.139,0.145
+mesh|ArrediA1/Pesci/faretto_pesce_3/|-2.866,-27.408,11.315|-0.530,0.000,-0.848,-0.384,0.891,0.240,0.756,0.453,-0.473|aabb -2.922,-27.430,11.257 0.112,0.043,0.115
+mesh|ArrediA1/Pesci/faretto_pesce_4/|-3.120,-27.514,3.691|1.000,0.000,0.000,0.000,1.000,0.000,0.000,0.000,1.000|aabb -3.140,-27.535,3.671 0.040,0.040,0.040
+mesh|ArrediA1/Pesci/faretto_pesce_4/|-3.120,-27.539,3.691|1.000,0.000,0.000,0.000,1.000,0.000,0.000,0.000,1.000|aabb -3.170,-27.549,3.641 0.100,0.020,0.100
+mesh|ArrediA1/Pesci/faretto_pesce_4/|-3.140,-27.457,3.713|-0.735,0.000,-0.678,-0.309,0.890,0.335,0.603,0.456,-0.655|aabb -3.217,-27.526,3.635 0.154,0.139,0.157
+mesh|ArrediA1/Pesci/faretto_pesce_4/|-3.157,-27.409,3.731|-0.735,0.000,-0.678,-0.309,0.890,0.335,0.603,0.456,-0.655|aabb -3.215,-27.430,3.673 0.116,0.043,0.116
+mesh|ArrediA1/Pesci/faretto_pesce_5/|-6.198,-27.514,-1.107|1.000,0.000,0.000,0.000,1.000,0.000,0.000,0.000,1.000|aabb -6.217,-27.535,-1.127 0.040,0.040,0.040
+mesh|ArrediA1/Pesci/faretto_pesce_5/|-6.198,-27.539,-1.107|1.000,0.000,0.000,0.000,1.000,0.000,0.000,0.000,1.000|aabb -6.248,-27.549,-1.157 0.100,0.020,0.100
+mesh|ArrediA1/Pesci/faretto_pesce_5/|-6.202,-27.457,-1.078|-0.990,0.000,-0.138,-0.062,0.891,0.449,0.123,0.453,-0.883|aabb -6.255,-27.526,-1.149 0.107,0.139,0.141
+mesh|ArrediA1/Pesci/faretto_pesce_5/|-6.205,-27.408,-1.054|-0.990,0.000,-0.138,-0.062,0.891,0.449,0.123,0.453,-0.883|aabb -6.253,-27.430,-1.099 0.096,0.043,0.090
+mesh|ArrediA1/Pesci/faretto_pesce_6/|-9.409,-27.408,-2.754|-0.966,0.000,0.258,0.117,0.891,0.438,-0.230,0.453,-0.861|aabb -9.461,-27.430,-2.803 0.103,0.043,0.098
+mesh|ArrediA1/Pesci/faretto_pesce_6/|-9.416,-27.457,-2.777|-0.966,0.000,0.258,0.117,0.891,0.438,-0.230,0.453,-0.861|aabb -9.476,-27.526,-2.852 0.121,0.139,0.149
+mesh|ArrediA1/Pesci/faretto_pesce_6/|-9.423,-27.514,-2.806|1.000,0.000,0.000,0.000,1.000,0.000,0.000,0.000,1.000|aabb -9.443,-27.535,-2.826 0.040,0.040,0.040
+mesh|ArrediA1/Pesci/faretto_pesce_6/|-9.423,-27.539,-2.806|1.000,0.000,0.000,0.000,1.000,0.000,0.000,0.000,1.000|aabb -9.473,-27.549,-2.856 0.100,0.020,0.100
+mesh|ArrediA1/Pesci/faretto_pesce_7/|-13.023,-27.408,-3.072|-0.789,0.000,0.615,0.279,0.891,0.357,-0.548,0.453,-0.703|aabb -13.081,-27.430,-3.129 0.116,0.043,0.115
+mesh|ArrediA1/Pesci/faretto_pesce_7/|-13.038,-27.457,-3.091|-0.789,0.000,0.615,0.279,0.891,0.357,-0.548,0.453,-0.703|aabb -13.113,-27.526,-3.170 0.151,0.139,0.158
+mesh|ArrediA1/Pesci/faretto_pesce_7/|-13.056,-27.514,-3.115|1.000,0.000,0.000,0.000,1.000,0.000,0.000,0.000,1.000|aabb -13.076,-27.535,-3.135 0.040,0.040,0.040
+mesh|ArrediA1/Pesci/faretto_pesce_7/|-13.056,-27.539,-3.115|1.000,0.000,0.000,0.000,1.000,0.000,0.000,0.000,1.000|aabb -13.106,-27.549,-3.165 0.100,0.020,0.100
+mesh|ArrediA1/Pesci/faretto_pesce_8/|-16.475,-27.408,-1.958|-0.487,0.000,0.873,0.396,0.891,0.221,-0.778,0.453,-0.434|aabb -16.530,-27.430,-2.014 0.110,0.043,0.113
+mesh|ArrediA1/Pesci/faretto_pesce_8/|-16.497,-27.457,-1.970|-0.487,0.000,0.873,0.396,0.891,0.221,-0.778,0.453,-0.434|aabb -16.575,-27.526,-2.041 0.157,0.139,0.142
+mesh|ArrediA1/Pesci/faretto_pesce_8/|-16.522,-27.514,-1.984|1.000,0.000,0.000,0.000,1.000,0.000,0.000,0.000,1.000|aabb -16.542,-27.535,-2.004 0.040,0.040,0.040
+mesh|ArrediA1/Pesci/faretto_pesce_8/|-16.522,-27.539,-1.984|1.000,0.000,0.000,0.000,1.000,0.000,0.000,0.000,1.000|aabb -16.572,-27.549,-2.034 0.100,0.020,0.100
+mesh|ArrediA1/Pesci/faretto_pesce_9/|-19.221,-27.408,0.413|-0.109,0.000,0.994,0.450,0.891,0.050,-0.886,0.453,-0.098|aabb -19.264,-27.430,0.366 0.087,0.043,0.094
+mesh|ArrediA1/Pesci/faretto_pesce_9/|-19.245,-27.457,0.410|-0.109,0.000,0.994,0.450,0.891,0.050,-0.886,0.453,-0.098|aabb -19.314,-27.526,0.358 0.139,0.139,0.104
+mesh|ArrediA1/Pesci/faretto_pesce_9/|-19.274,-27.514,0.407|1.000,0.000,0.000,0.000,1.000,0.000,0.000,0.000,1.000|aabb -19.294,-27.535,0.387 0.040,0.040,0.040
+mesh|ArrediA1/Pesci/faretto_pesce_9/|-19.274,-27.539,0.407|1.000,0.000,0.000,0.000,1.000,0.000,0.000,0.000,1.000|aabb -19.324,-27.549,0.357 0.100,0.020,0.100
+mesh|ArrediA1/Pesci/mensola_pesce_|0.000,0.000,0.000|1.000,0.000,0.000,0.000,1.000,0.000,0.000,0.000,1.000|aabb -1.715,-27.950,-12.503 0.717,0.400,0.732
+mesh|ArrediA1/Pesci/mensola_pesce_|0.000,0.000,0.000|1.000,0.000,0.000,0.000,1.000,0.000,0.000,0.000,1.000|aabb -13.192,-27.950,-3.217 0.554,0.400,0.599
+mesh|ArrediA1/Pesci/mensola_pesce_|0.000,0.000,0.000|1.000,0.000,0.000,0.000,1.000,0.000,0.000,0.000,1.000|aabb -16.667,-27.950,-2.219 0.703,0.400,0.723
+mesh|ArrediA1/Pesci/mensola_pesce_|0.000,0.000,0.000|1.000,0.000,0.000,0.000,1.000,0.000,0.000,0.000,1.000|aabb -17.899,-27.950,-14.613 0.641,0.400,0.674
+mesh|ArrediA1/Pesci/mensola_pesce_|0.000,0.000,0.000|1.000,0.000,0.000,0.000,1.000,0.000,0.000,0.000,1.000|aabb -19.406,-27.950,0.076 0.742,0.400,0.733
+mesh|ArrediA1/Pesci/mensola_pesce_|0.000,0.000,0.000|1.000,0.000,0.000,0.000,1.000,0.000,0.000,0.000,1.000|aabb -20.975,-27.950,3.308 0.662,0.400,0.627
+mesh|ArrediA1/Pesci/mensola_pesce_|0.000,0.000,0.000|1.000,0.000,0.000,0.000,1.000,0.000,0.000,0.000,1.000|aabb -25.402,-27.950,-10.875 0.737,0.400,0.743
+mesh|ArrediA1/Pesci/mensola_pesce_|0.000,0.000,0.000|1.000,0.000,0.000,0.000,1.000,0.000,0.000,0.000,1.000|aabb -3.305,-27.950,11.156 0.550,0.400,0.500
+mesh|ArrediA1/Pesci/mensola_pesce_|0.000,0.000,0.000|1.000,0.000,0.000,0.000,1.000,0.000,0.000,0.000,1.000|aabb -3.305,-27.950,17.156 0.550,0.400,0.500
+mesh|ArrediA1/Pesci/mensola_pesce_|0.000,0.000,0.000|1.000,0.000,0.000,0.000,1.000,0.000,0.000,0.000,1.000|aabb -3.305,-27.950,23.156 0.550,0.400,0.500
+mesh|ArrediA1/Pesci/mensola_pesce_|0.000,0.000,0.000|1.000,0.000,0.000,0.000,1.000,0.000,0.000,0.000,1.000|aabb -3.305,-27.950,29.156 0.550,0.400,0.500
+mesh|ArrediA1/Pesci/mensola_pesce_|0.000,0.000,0.000|1.000,0.000,0.000,0.000,1.000,0.000,0.000,0.000,1.000|aabb -3.622,-27.950,3.548 0.664,0.400,0.629
+mesh|ArrediA1/Pesci/mensola_pesce_|0.000,0.000,0.000|1.000,0.000,0.000,0.000,1.000,0.000,0.000,0.000,1.000|aabb -31.111,-27.950,-3.838 0.716,0.400,0.694
+mesh|ArrediA1/Pesci/mensola_pesce_|0.000,0.000,0.000|1.000,0.000,0.000,0.000,1.000,0.000,0.000,0.000,1.000|aabb -6.609,-27.950,-1.241 0.736,0.400,0.743
+mesh|ArrediA1/Pesci/mensola_pesce_|0.000,0.000,0.000|1.000,0.000,0.000,0.000,1.000,0.000,0.000,0.000,1.000|aabb -9.518,-27.950,-15.146 0.552,0.400,0.596
+mesh|ArrediA1/Pesci/mensola_pesce_|0.000,0.000,0.000|1.000,0.000,0.000,0.000,1.000,0.000,0.000,0.000,1.000|aabb -9.690,-27.950,-2.906 0.639,0.400,0.673
+mesh|ArrediA1/Pesci/mensola_pesce_|0.000,0.000,0.000|1.000,0.000,0.000,0.000,1.000,0.000,0.000,0.000,1.000|aabb 4.498,-27.950,-6.922 0.737,0.400,0.724
+mesh|ArrediA1/Pesci/mensola_pesce_|0.000,0.000,0.000|1.000,0.000,0.000,0.000,1.000,0.000,0.000,0.000,1.000|aabb 8.105,-27.950,0.700 0.641,0.400,0.602
+mesh|ArrediA1/Pesci/mensola_pesce_|0.000,0.000,0.000|1.000,0.000,0.000,0.000,1.000,0.000,0.000,0.000,1.000|aabb 8.755,-27.950,14.156 0.550,0.400,0.500
+mesh|ArrediA1/Pesci/mensola_pesce_|0.000,0.000,0.000|1.000,0.000,0.000,0.000,1.000,0.000,0.000,0.000,1.000|aabb 8.755,-27.950,20.156 0.550,0.400,0.500
+mesh|ArrediA1/Pesci/mensola_pesce_|0.000,0.000,0.000|1.000,0.000,0.000,0.000,1.000,0.000,0.000,0.000,1.000|aabb 8.755,-27.950,26.656 0.550,0.400,0.500
+mesh|ArrediA1/Pesci/mensola_pesce_|0.000,0.000,0.000|1.000,0.000,0.000,0.000,1.000,0.000,0.000,0.000,1.000|aabb 8.755,-27.950,8.156 0.550,0.400,0.500
+mesh|ArrediA1/Pesci/pesce_0/Mesh_|-3.012,-27.555,29.406|-0.700,0.000,0.000,0.000,0.700,0.000,0.000,0.000,-0.700|aabb -3.270,-27.555,28.706 0.516,0.994,1.400
+mesh|ArrediA1/Pesci/pesce_1/Mesh_|-3.012,-27.555,23.406|-0.700,0.000,0.000,0.000,0.700,0.000,0.000,0.000,-0.700|aabb -3.270,-27.555,22.706 0.516,0.994,1.400
+mesh|ArrediA1/Pesci/pesce_10/Mesh_|-20.661,-27.555,3.617|0.675,0.000,0.186,0.000,0.700,0.000,-0.186,0.000,0.675|aabb -21.096,-27.555,2.874 0.869,0.994,1.487
+mesh|ArrediA1/Pesci/pesce_11/Mesh_|9.012,-27.555,26.906|-0.700,0.000,0.000,0.000,0.700,0.000,0.000,0.000,-0.700|aabb 8.754,-27.555,26.206 0.516,0.994,1.400
+mesh|ArrediA1/Pesci/pesce_12/Mesh_|9.012,-27.555,20.406|-0.700,0.000,0.000,0.000,0.700,0.000,0.000,0.000,-0.700|aabb 8.754,-27.555,19.706 0.516,0.994,1.400
+mesh|ArrediA1/Pesci/pesce_13/Mesh_|9.012,-27.555,14.406|-0.700,0.000,0.000,0.000,0.700,0.000,0.000,0.000,-0.700|aabb 8.754,-27.555,13.706 0.516,0.994,1.400
+mesh|ArrediA1/Pesci/pesce_14/Mesh_|9.012,-27.555,8.406|-0.700,0.000,0.000,0.000,0.700,0.000,0.000,0.000,-0.700|aabb 8.754,-27.555,7.706 0.516,0.994,1.400
+mesh|ArrediA1/Pesci/pesce_15/Mesh_|8.410,-27.555,1.004|-0.680,0.000,0.166,0.000,0.700,0.000,-0.166,0.000,-0.680|aabb 7.993,-27.555,0.263 0.834,0.994,1.483
+mesh|ArrediA1/Pesci/pesce_16/Mesh_|4.853,-27.555,-6.551|-0.562,0.000,0.418,0.000,0.700,0.000,-0.418,0.000,-0.562|aabb 4.228,-27.555,-7.267 1.250,0.994,1.431
+mesh|ArrediA1/Pesci/pesce_17/Mesh_|-1.365,-27.555,-12.123|-0.355,0.000,0.604,0.000,0.700,0.000,-0.604,0.000,-0.355|aabb -2.099,-27.555,-12.700 1.469,0.994,1.154
+mesh|ArrediA1/Pesci/pesce_18/Mesh_|-9.245,-27.555,-14.828|-0.092,0.000,0.694,0.000,0.700,0.000,-0.694,0.000,-0.092|aabb -9.972,-27.555,-15.175 1.455,0.994,0.695
+mesh|ArrediA1/Pesci/pesce_19/Mesh_|-17.573,-27.555,-14.257|0.186,0.000,0.675,0.000,0.700,0.000,-0.675,0.000,0.186|aabb -18.316,-27.555,-14.692 1.487,0.994,0.870
+mesh|ArrediA1/Pesci/pesce_2/Mesh_|-3.012,-27.555,17.406|-0.700,0.000,0.000,0.000,0.700,0.000,0.000,0.000,-0.700|aabb -3.270,-27.555,16.706 0.516,0.994,1.400
+mesh|ArrediA1/Pesci/pesce_20/Mesh_|-25.021,-27.555,-10.489|0.434,0.000,0.549,0.000,0.700,0.000,-0.549,0.000,0.434|aabb -25.730,-27.555,-11.125 1.419,0.994,1.273
+mesh|ArrediA1/Pesci/pesce_21/Mesh_|-30.737,-27.555,-3.482|0.625,0.000,0.316,0.000,0.700,0.000,-0.316,0.000,0.625|aabb -31.283,-27.555,-4.223 1.093,0.994,1.482
+mesh|ArrediA1/Pesci/pesce_3/Mesh_|-3.012,-27.555,11.406|-0.700,0.000,0.000,0.000,0.700,0.000,0.000,0.000,-0.700|aabb -3.270,-27.555,10.706 0.516,0.994,1.400
+mesh|ArrediA1/Pesci/pesce_4/Mesh_|-3.274,-27.555,3.859|-0.680,0.000,0.166,0.000,0.700,0.000,-0.166,0.000,-0.680|aabb -3.691,-27.555,3.117 0.834,0.994,1.483
+mesh|ArrediA1/Pesci/pesce_5/Mesh_|-6.229,-27.555,-0.883|-0.450,0.000,0.536,0.000,0.700,0.000,-0.536,0.000,-0.450|aabb -6.931,-27.555,-1.531 1.405,0.994,1.295
+mesh|ArrediA1/Pesci/pesce_6/Mesh_|-9.365,-27.555,-2.587|-0.205,0.000,0.669,0.000,0.700,0.000,-0.669,0.000,-0.205|aabb -10.110,-27.555,-3.040 1.490,0.994,0.904
+mesh|ArrediA1/Pesci/pesce_7/Mesh_|-12.917,-27.555,-2.936|0.071,0.000,0.696,0.000,0.700,0.000,-0.696,0.000,0.071|aabb -13.640,-27.555,-3.264 1.445,0.994,0.657
+mesh|ArrediA1/Pesci/pesce_8/Mesh_|-16.325,-27.555,-1.874|0.337,0.000,0.614,0.000,0.700,0.000,-0.614,0.000,0.337|aabb -17.063,-27.555,-2.437 1.476,0.994,1.127
+mesh|ArrediA1/Pesci/pesce_9/Mesh_|-19.049,-27.555,0.431|0.549,0.000,0.434,0.000,0.700,0.000,-0.434,0.000,0.549|aabb -19.686,-27.555,-0.278 1.273,0.994,1.419
+mesh|ArrediA1/Tartaruga/catena_tartaruga_|0.000,0.000,0.000|1.000,0.000,0.000,0.000,1.000,0.000,0.000,0.000,1.000|aabb -31.562,-23.049,57.659 0.044,0.597,0.044
+mesh|ArrediA1/Tartaruga/catena_tartaruga_|0.000,0.000,0.000|1.000,0.000,0.000,0.000,1.000,0.000,0.000,0.000,1.000|aabb -32.026,-22.806,56.665 0.044,0.385,0.044
+mesh|ArrediA1/Tartaruga/catena_tartaruga_|0.000,0.000,0.000|1.000,0.000,0.000,0.000,1.000,0.000,0.000,0.000,1.000|aabb -32.462,-23.050,57.671 0.044,0.597,0.044
+mesh|ArrediA1/Tartaruga/faretto_362/braccio_faretto|-25.528,-26.300,54.533|0.000,-1.000,0.000,-0.979,0.000,-0.206,0.206,0.000,-0.979|aabb -25.624,-26.314,54.499 0.192,0.029,0.068
+mesh|ArrediA1/Tartaruga/faretto_362/|-25.432,-26.300,54.554|-0.206,0.000,0.979,0.000,1.000,0.000,-0.979,-0.000,-0.206|aabb -25.450,-26.360,54.494 0.036,0.120,0.120
+mesh|ArrediA1/Tartaruga/faretto_362/|-25.690,-26.271,54.543|-0.116,-0.827,0.550,-0.857,0.363,0.366,-0.502,-0.429,-0.751|aabb -25.813,-26.398,54.413 0.247,0.254,0.261
+mesh|ArrediA1/Tartaruga/faretto_362/|-25.765,-26.239,54.575|-0.116,-0.827,0.550,-0.857,0.363,0.366,-0.502,-0.429,-0.751|aabb -25.803,-26.313,54.499 0.077,0.148,0.153
+mesh|ArrediA1/Tartaruga/faretto_369/braccio_faretto|-37.784,-26.300,61.330|0.000,1.000,0.000,0.984,0.000,-0.180,-0.180,0.000,-0.984|aabb -37.880,-26.314,61.299 0.192,0.029,0.064
+mesh|ArrediA1/Tartaruga/faretto_369/|-37.563,-26.240,61.222|-0.120,-0.742,-0.660,0.759,0.360,-0.543,0.640,-0.566,0.520|aabb -37.609,-26.316,61.152 0.093,0.154,0.140
+mesh|ArrediA1/Tartaruga/faretto_369/|-37.630,-26.271,61.270|-0.120,-0.742,-0.660,0.759,0.360,-0.543,0.640,-0.566,0.520|aabb -37.755,-26.402,61.133 0.251,0.261,0.275
+mesh|ArrediA1/Tartaruga/faretto_369/|-37.880,-26.300,61.348|-0.180,0.000,-0.984,0.000,1.000,0.000,0.984,0.000,-0.180|aabb -37.897,-26.360,61.288 0.033,0.120,0.120
+mesh|ArrediA1/Tartaruga/piastra_tartaruga_|-31.540,-22.459,57.681|1.000,0.000,0.000,0.000,1.000,0.000,0.000,0.000,1.000|aabb -31.610,-22.469,57.611 0.140,0.020,0.140
+mesh|ArrediA1/Tartaruga/piastra_tartaruga_|-32.004,-22.429,56.687|1.000,0.000,0.000,0.000,1.000,0.000,0.000,0.000,1.000|aabb -32.074,-22.439,56.617 0.140,0.020,0.140
+mesh|ArrediA1/Tartaruga/piastra_tartaruga_|-32.440,-22.461,57.693|1.000,0.000,0.000,0.000,1.000,0.000,0.000,0.000,1.000|aabb -32.510,-22.471,57.623 0.140,0.020,0.140
+mesh|ArrediA1/Tartaruga/tartaruga/Mesh_|-31.997,-23.915,57.237|-1.500,0.000,0.021,0.003,1.485,0.209,-0.021,0.209,-1.485|aabb -32.953,-24.082,56.036 1.916,1.506,2.568
+mesh|Galleria_205//lampada|1.576,-27.550,55.388|-0.144,0.000,-0.990,0.000,1.000,0.000,0.990,0.000,-0.144|aabb 1.553,-27.760,55.150 0.590,0.420,0.396
+mesh|Galleria_205/lampada_gabbia/globo|-0.489,-27.550,65.223|0.359,0.000,-0.933,0.000,1.000,0.000,0.933,0.000,0.359|aabb -0.310,-27.589,65.220 0.205,0.145,0.229
+mesh|Galleria_205/lampada_gabbia/lampada|-0.489,-27.550,65.223|0.359,0.000,-0.933,0.000,1.000,0.000,0.933,0.000,0.359|aabb -0.547,-27.760,65.073 0.628,0.420,0.496
+mesh|Galleria_425//lampada|-37.270,-27.550,128.760|-0.975,0.000,0.222,0.000,1.000,0.000,-0.222,0.000,-0.975|aabb -37.549,-27.760,128.189 0.435,0.420,0.607
+mesh|Galleria_425/lampada_gabbia/globo|-22.858,-27.550,117.327|-0.438,0.000,0.899,0.000,1.000,0.000,-0.899,0.000,-0.438|aabb -23.237,-27.589,117.075 0.215,0.145,0.234
+mesh|Galleria_425/lampada_gabbia/lampada|-22.858,-27.550,117.327|-0.438,0.000,0.899,0.000,1.000,0.000,-0.899,0.000,-0.438|aabb -23.423,-27.760,116.942 0.634,0.420,0.529
+mesh|Luci//lampada|-0.725,-27.000,118.125|-0.476,0.000,-0.880,0.000,1.000,0.000,0.880,0.000,-0.476|aabb -0.801,-27.210,117.722 0.636,0.420,0.543
+mesh|Luci//lampada|-1.217,-27.000,46.839|-0.342,0.000,-0.940,0.000,1.000,0.000,0.940,0.000,-0.342|aabb -1.272,-27.210,46.500 0.626,0.420,0.489
+mesh|Luci//lampada|-12.756,-27.000,-15.274|0.999,0.000,-0.036,0.000,1.000,0.000,0.036,0.000,0.999|aabb -12.917,-27.210,-15.280 0.340,0.420,0.561
+mesh|Luci//lampada|-17.162,-27.000,-0.997|-0.805,0.000,0.594,0.000,1.000,0.000,-0.594,0.000,-0.805|aabb -17.617,-27.210,-1.534 0.584,0.420,0.632
+mesh|Luci//lampada|-20.700,-27.000,27.973|0.000,0.000,1.000,0.000,1.000,0.000,-1.000,0.000,0.000|aabb -21.249,-27.210,27.813 0.549,0.420,0.321
+mesh|Luci//lampada|-20.700,-27.000,9.973|0.000,0.000,1.000,0.000,1.000,0.000,-1.000,0.000,0.000|aabb -21.249,-27.210,9.813 0.549,0.420,0.321
+mesh|Luci//lampada|-23.182,-27.000,47.914|-0.354,0.000,0.935,0.000,1.000,0.000,-0.935,0.000,-0.354|aabb -23.753,-27.210,47.570 0.627,0.420,0.494
+mesh|Luci//lampada|-24.949,-27.000,61.253|0.297,0.000,0.955,0.000,1.000,0.000,-0.955,0.000,0.297|aabb -25.521,-27.210,61.100 0.620,0.420,0.469
+mesh|Luci//lampada|-3.300,-27.000,26.906|-0.000,0.000,-1.000,0.000,1.000,0.000,1.000,0.000,-0.000|aabb -3.300,-27.210,26.746 0.549,0.420,0.321
+mesh|Luci//lampada|-3.300,-27.000,79.434|-0.000,0.000,-1.000,0.000,1.000,0.000,1.000,0.000,-0.000|aabb -3.300,-27.210,79.274 0.549,0.420,0.321
+mesh|Luci//lampada|-3.300,-27.000,8.906|-0.000,0.000,-1.000,0.000,1.000,0.000,1.000,0.000,-0.000|aabb -3.300,-27.210,8.746 0.549,0.420,0.321
+mesh|Luci//lampada|-3.300,-27.000,97.434|-0.000,0.000,-1.000,0.000,1.000,0.000,1.000,0.000,-0.000|aabb -3.300,-27.210,97.274 0.549,0.420,0.321
+mesh|Luci//lampada|-32.104,-27.000,-1.003|0.329,0.000,-0.944,0.000,1.000,0.000,0.944,0.000,0.329|aabb -32.156,-27.210,-1.154 0.624,0.420,0.483
+mesh|Luci//lampada|-33.300,-27.000,18.973|-0.000,0.000,-1.000,0.000,1.000,0.000,1.000,0.000,-0.000|aabb -33.300,-27.210,18.813 0.549,0.420,0.321
+mesh|Luci//lampada|-33.308,-27.000,36.828|0.023,0.000,-1.000,0.000,1.000,0.000,1.000,0.000,0.023|aabb -33.312,-27.210,36.668 0.557,0.420,0.333
+mesh|Luci//lampada|-33.972,-27.000,73.406|-0.287,0.000,-0.958,0.000,1.000,0.000,0.958,0.000,-0.287|aabb -34.018,-27.210,73.095 0.618,0.420,0.465
+mesh|Luci//lampada|-37.992,-27.000,53.267|0.156,0.000,-0.988,0.000,1.000,0.000,0.988,0.000,0.156|aabb -38.017,-27.210,53.109 0.593,0.420,0.402
+mesh|Luci//lampada|-45.852,-27.000,67.241|-0.121,0.000,0.993,0.000,1.000,0.000,-0.993,0.000,-0.121|aabb -46.417,-27.210,67.015 0.584,0.420,0.385
+mesh|Luci//lampada|-50.644,-27.000,48.551|0.126,0.000,0.992,0.000,1.000,0.000,-0.992,0.000,0.126|aabb -51.209,-27.210,48.392 0.585,0.420,0.387
+mesh|Luci//lampada|-50.700,-27.000,101.621|0.000,0.000,1.000,0.000,1.000,0.000,-1.000,0.000,0.000|aabb -51.249,-27.210,101.461 0.549,0.420,0.321
+mesh|Luci//lampada|-50.700,-27.000,31.348|0.000,0.000,1.000,0.000,1.000,0.000,-1.000,0.000,0.000|aabb -51.249,-27.210,31.188 0.549,0.420,0.321
+mesh|Luci//lampada|-50.700,-27.000,83.621|0.000,0.000,1.000,0.000,1.000,0.000,-1.000,0.000,0.000|aabb -51.249,-27.210,83.461 0.549,0.420,0.321
+mesh|Luci//lampada|-59.642,-27.000,60.325|-0.404,0.000,-0.915,0.000,1.000,0.000,0.915,0.000,-0.404|aabb -59.707,-27.210,59.957 0.632,0.420,0.515
+mesh|Luci//lampada|-60.857,-27.000,72.375|0.405,0.000,-0.914,0.000,1.000,0.000,0.914,0.000,0.405|aabb -60.922,-27.210,72.228 0.632,0.420,0.515
+mesh|Luci//lampada|-63.300,-27.000,40.348|-0.000,0.000,-1.000,0.000,1.000,0.000,1.000,0.000,-0.000|aabb -63.300,-27.210,40.188 0.549,0.420,0.321
+mesh|Luci//lampada|-63.300,-27.000,92.621|-0.000,0.000,-1.000,0.000,1.000,0.000,1.000,0.000,-0.000|aabb -63.300,-27.210,92.461 0.549,0.420,0.321
+mesh|Luci//lampada|-7.349,-27.000,-1.346|-0.845,0.000,-0.535,0.000,1.000,0.000,0.535,0.000,-0.845|aabb -7.484,-27.210,-1.895 0.565,0.420,0.636
+mesh|Luci//lampada|1.184,-27.000,60.448|0.262,0.000,-0.965,0.000,1.000,0.000,0.965,0.000,0.262|aabb 1.142,-27.210,60.294 0.614,0.420,0.453
+mesh|Luci//lampada|10.236,-27.000,72.575|-0.316,0.000,0.949,0.000,1.000,0.000,-0.949,0.000,-0.316|aabb 9.664,-27.210,72.249 0.623,0.420,0.478
+mesh|Luci//lampada|13.738,-27.000,51.893|0.208,0.000,0.978,0.000,1.000,0.000,-0.978,0.000,0.208|aabb 13.167,-27.210,51.736 0.604,0.420,0.428
+mesh|Luci//lampada|14.023,-27.000,115.731|0.889,0.000,0.457,0.000,1.000,0.000,-0.457,0.000,0.889|aabb 13.629,-27.210,115.657 0.536,0.420,0.635
+mesh|Luci//lampada|20.651,-27.000,129.121|-0.992,0.000,0.125,0.000,1.000,0.000,-0.125,0.000,-0.992|aabb 20.424,-27.210,128.556 0.386,0.420,0.585
+mesh|Luci//lampada|21.749,-27.000,49.007|0.054,0.000,-0.999,0.000,1.000,0.000,0.999,0.000,0.054|aabb 21.740,-27.210,48.847 0.566,0.420,0.349
+mesh|Luci//lampada|23.764,-27.000,114.507|0.749,0.000,-0.663,0.000,1.000,0.000,0.663,0.000,0.749|aabb 23.644,-27.210,114.401 0.604,0.420,0.624
+mesh|Luci//lampada|25.934,-27.000,68.427|-0.261,0.000,-0.965,0.000,1.000,0.000,0.965,0.000,-0.261|aabb 25.892,-27.210,68.129 0.614,0.420,0.453
+mesh|Luci//lampada|26.362,-27.000,30.760|0.192,0.000,-0.981,0.000,1.000,0.000,0.981,0.000,0.192|aabb 26.331,-27.210,30.603 0.601,0.420,0.420
+mesh|Luci//lampada|26.700,-27.000,-4.000|-0.000,0.000,-1.000,0.000,1.000,0.000,1.000,0.000,-0.000|aabb 26.700,-27.210,-4.160 0.549,0.420,0.321
+mesh|Luci//lampada|26.700,-27.000,102.688|-0.000,0.000,-1.000,0.000,1.000,0.000,1.000,0.000,-0.000|aabb 26.700,-27.210,102.528 0.549,0.420,0.321
+mesh|Luci//lampada|26.700,-27.000,14.000|-0.000,0.000,-1.000,0.000,1.000,0.000,1.000,0.000,-0.000|aabb 26.700,-27.210,13.840 0.549,0.420,0.321
+mesh|Luci//lampada|26.700,-27.000,84.688|-0.000,0.000,-1.000,0.000,1.000,0.000,1.000,0.000,-0.000|aabb 26.700,-27.210,84.528 0.549,0.420,0.321
+mesh|Luci//lampada|35.307,-27.000,56.422|0.284,0.000,0.959,0.000,1.000,0.000,-0.959,0.000,0.284|aabb 34.734,-27.210,56.268 0.618,0.420,0.463
+mesh|Luci//lampada|35.942,-27.000,42.575|-0.316,0.000,0.949,0.000,1.000,0.000,-0.949,0.000,-0.316|aabb 35.370,-27.210,42.250 0.623,0.420,0.478
+mesh|Luci//lampada|38.646,-27.000,113.180|-0.243,0.000,0.970,0.000,1.000,0.000,-0.970,0.000,-0.243|aabb 38.074,-27.210,112.891 0.611,0.420,0.445
+mesh|Luci//lampada|39.300,-27.000,23.000|0.000,0.000,1.000,0.000,1.000,0.000,-1.000,0.000,0.000|aabb 38.751,-27.210,22.840 0.549,0.420,0.321
+mesh|Luci//lampada|39.300,-27.000,5.000|0.000,0.000,1.000,0.000,1.000,0.000,-1.000,0.000,0.000|aabb 38.751,-27.210,4.840 0.549,0.420,0.321
+mesh|Luci//lampada|39.300,-27.000,75.688|0.000,0.000,1.000,0.000,1.000,0.000,-1.000,0.000,0.000|aabb 38.751,-27.210,75.528 0.549,0.420,0.321
+mesh|Luci//lampada|39.300,-27.000,93.688|0.000,0.000,1.000,0.000,1.000,0.000,-1.000,0.000,0.000|aabb 38.751,-27.210,93.528 0.549,0.420,0.321
+mesh|Luci//lampada|7.554,-27.000,-2.413|0.395,0.000,0.919,0.000,1.000,0.000,-0.919,0.000,0.395|aabb 6.986,-27.210,-2.561 0.631,0.420,0.512
+mesh|Luci//lampada|9.300,-27.000,106.434|0.000,0.000,1.000,0.000,1.000,0.000,-1.000,0.000,0.000|aabb 8.751,-27.210,106.274 0.549,0.420,0.321
+mesh|Luci//lampada|9.300,-27.000,17.906|0.000,0.000,1.000,0.000,1.000,0.000,-1.000,0.000,0.000|aabb 8.751,-27.210,17.746 0.549,0.420,0.321
+mesh|Luci//lampada|9.300,-27.000,35.906|0.000,0.000,1.000,0.000,1.000,0.000,-1.000,0.000,0.000|aabb 8.751,-27.210,35.746 0.549,0.420,0.321
+mesh|Luci//lampada|9.300,-27.000,88.434|0.000,0.000,1.000,0.000,1.000,0.000,-1.000,0.000,0.000|aabb 8.751,-27.210,88.274 0.549,0.420,0.321
+mesh|Luci/lampada_gabbia/globo|39.300,-27.000,-9.200|0.000,0.000,1.000,0.000,1.000,0.000,-1.000,0.000,0.000|aabb 38.924,-27.039,-9.297 0.147,0.145,0.189
+mesh|Luci/lampada_gabbia/lampada|39.300,-27.000,-9.200|0.000,0.000,1.000,0.000,1.000,0.000,-1.000,0.000,0.000|aabb 38.751,-27.210,-9.360 0.549,0.420,0.321
+mesh|Ostacolo_cancello_268/lampada_gabbia/globo|-3.335,-26.900,5.280|-0.083,0.000,-0.997,0.000,1.000,0.000,0.997,0.000,-0.083|aabb -3.115,-26.939,5.157 0.163,0.145,0.200
+mesh|Ostacolo_cancello_268/lampada_gabbia/lampada|-3.335,-26.900,5.280|-0.083,0.000,-0.997,0.000,1.000,0.000,0.997,0.000,-0.083|aabb -3.349,-27.110,5.075 0.574,0.420,0.365
+mesh|Ostacolo_carico_138/lampada_gabbia/globo|18.042,-26.900,116.695|1.000,0.000,-0.005,0.000,1.000,0.000,0.005,0.000,1.000|aabb 17.946,-26.939,116.923 0.189,0.145,0.148
+mesh|Ostacolo_carico_138/lampada_gabbia/lampada|18.042,-26.900,116.695|1.000,0.000,-0.005,0.000,1.000,0.000,0.005,0.000,1.000|aabb 17.882,-27.110,116.694 0.323,0.420,0.551
+mesh|Ostacolo_crollo_203/lampada_gabbia/globo|13.644,-26.900,62.534|-0.223,0.000,0.975,0.000,1.000,0.000,-0.975,0.000,-0.223|aabb 13.257,-26.939,62.355 0.186,0.145,0.217
+mesh|Ostacolo_crollo_203/lampada_gabbia/lampada|13.644,-26.900,62.534|-0.223,0.000,0.975,0.000,1.000,0.000,-0.975,0.000,-0.223|aabb 13.073,-27.110,62.255 0.607,0.420,0.435
+mesh|Ostacolo_crollo_423/lampada_gabbia/globo|-36.596,-26.900,114.811|0.783,0.000,-0.621,0.000,1.000,0.000,0.621,0.000,0.783|aabb -36.530,-26.939,114.934 0.240,0.145,0.233
+mesh|Ostacolo_crollo_423/lampada_gabbia/lampada|-36.596,-26.900,114.811|0.783,0.000,-0.621,0.000,1.000,0.000,0.621,0.000,0.783|aabb -36.722,-27.110,114.712 0.593,0.420,0.630
+mesh|Ostacolo_crollo_74/lampada_gabbia/globo|38.877,-26.900,68.658|0.167,0.000,0.986,0.000,1.000,0.000,-0.986,0.000,0.167|aabb 38.489,-26.939,68.600 0.177,0.145,0.211
+mesh|Ostacolo_crollo_74/lampada_gabbia/lampada|38.877,-26.900,68.658|0.167,0.000,0.986,0.000,1.000,0.000,-0.986,0.000,0.167|aabb 38.308,-27.110,68.500 0.595,0.420,0.408
+mesh|Ostacolo_macerie_348/lampada_gabbia/globo|-33.775,-26.900,39.903|0.255,0.000,-0.967,0.000,1.000,0.000,0.967,0.000,0.255|aabb -33.579,-26.939,39.873 0.191,0.145,0.220
+mesh|Ostacolo_macerie_348/lampada_gabbia/lampada|-33.775,-26.900,39.903|0.255,0.000,-0.967,0.000,1.000,0.000,0.967,0.000,0.255|aabb -33.816,-27.110,39.748 0.613,0.420,0.450
+mesh|Ostacolo_vetrina_484/lampada_gabbia/globo|-63.300,-26.900,88.121|-0.000,0.000,-1.000,0.000,1.000,0.000,1.000,0.000,-0.000|aabb -63.071,-26.939,88.030 0.147,0.145,0.189
+mesh|Ostacolo_vetrina_484/lampada_gabbia/lampada|-63.300,-26.900,88.121|-0.000,0.000,-1.000,0.000,1.000,0.000,1.000,0.000,-0.000|aabb -63.300,-27.110,87.961 0.549,0.420,0.321
+mesh|Relitto/Ancora//Staffa|37.831,-27.950,115.295|0.345,0.000,-0.939,0.000,1.000,0.000,0.939,0.000,0.345|aabb 37.736,-26.540,115.132 0.306,0.120,0.426
+mesh|Relitto/Ancora/Mesh_|37.831,-27.950,115.295|0.483,0.000,-1.314,0.000,1.400,0.000,1.314,0.000,0.483|aabb 37.483,-27.950,114.708 0.697,2.100,1.174
+mesh|Relitto/Ancora/Staffa/Staffa|37.831,-27.950,115.295|0.345,0.000,-0.939,0.000,1.000,0.000,0.939,0.000,0.345|aabb 37.748,-26.708,115.138 0.294,0.120,0.430
+mesh|Relitto/Salvagente/Mesh_|16.974,-27.950,129.181|0.999,0.000,0.048,0.000,1.000,0.000,-0.048,0.000,0.999|aabb 16.511,-27.950,129.069 0.925,1.400,0.223

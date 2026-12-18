@@ -98,7 +98,9 @@ func _ripartenza(nome: String, vecchio: int) -> void:
 	_misura = true
 	var t2 := Time.get_ticks_msec()
 	var morto := false
-	while Time.get_ticks_msec() - t2 < 15000:
+	# (5 s come dice il controllo: con la 0.5.0 lei prende il giocatore fermo dopo 8-9 s, e la morte con la ricarica
+	# della scena finiva nella misura; il giro del 18 dicembre misurava 15 s)
+	while Time.get_ticks_msec() - t2 < 5000:
 		await get_tree().process_frame
 		if GameState.is_dying and not morto:
 			morto = true
@@ -115,7 +117,7 @@ func _ripartenza(nome: String, vecchio: int) -> void:
 	var dopo := (_riemersa_us - t_riparte) / 1e6
 	check(_riemersa_us > 0 and dopo >= RIEMERGE_DA and dopo <= RIEMERGE_A,
 			"%s: lei riemerge %.2f s dopo la ripartenza nel tunnel, al timer di 2 s (fra %.2f e %.2f)" % [nome, dopo, RIEMERGE_DA, RIEMERGE_A])
-	print("RT: %s: nei 15 s fotogrammi sopra 50 ms %d" % [nome, _lunghi.filter(func(x): return x > 50.0).size()])
+	print("RT: %s: nei 5 s fotogrammi sopra 50 ms %d" % [nome, _lunghi.filter(func(x): return x > 50.0).size()])
 
 
 var _vecchio_tunnel := 0
@@ -133,6 +135,28 @@ func _run() -> void:
 		var vecchio := GameState.player.get_instance_id()
 		GameState.kill_player()
 		await _ripartenza("morte %d" % (k + 1), vecchio)
+	# (0.5.0, quarta candidata) una morte nel tunnel a metà costruzione: dopo una morte, appena il tunnel nuovo c'è e si
+	# sta costruendo, col giocatore nuovo vivo, si muore di nuovo; poi la ripartenza normale
+	var vecchio3 := GameState.player.get_instance_id()
+	GameState.kill_player()
+	var t3 := Time.get_ticks_msec()
+	var a_meta := false
+	var tun3: SalaSottomarino = null
+	while Time.get_ticks_msec() - t3 < 300000:
+		await get_tree().process_frame
+		tun3 = _tunnel()
+		var p3 := GameState.player
+		if tun3 and is_instance_valid(tun3) and tun3.get_instance_id() != _vecchio_tunnel and p3 and is_instance_valid(p3) \
+				and p3.get_instance_id() != vecchio3 and p3.is_inside_tree() and not GameState.is_dying:
+			a_meta = bool(tun3.get(&"_costruendo"))
+			var coda: Array = tun3.get(&"_coda") if tun3.get(&"_coda") != null else []
+			print("RT: morte a metà costruzione: tunnel nuovo, costruendo %s, passi in coda %d, compiti nel thread %d, restoring %s" % [a_meta,
+					coda.size(), SalaSottomarino.compiti_in_corso(), GameState.is_restoring()])
+			break
+	var vecchio4 := GameState.player.get_instance_id()
+	_vecchio_tunnel = tun3.get_instance_id() if tun3 else 0
+	GameState.kill_player()
+	await _ripartenza("morte a metà costruzione (costruendo %s)" % a_meta, vecchio4)
 	# una chiusura (progressi azzerati) e Continua dal checkpoint del tunnel: le forme si ricalcolano
 	var d := MenuProva.istantanea("tunnel")
 	GameState.reset_progress()

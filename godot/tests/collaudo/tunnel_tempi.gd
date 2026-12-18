@@ -187,6 +187,32 @@ func _run() -> void:
 					_stop("inseguimento: l'ingresso nel tunnel (sb1_finito, +4 s)")
 				else:
 					print("TT: inseguimento: niente sb1_finito (%s)" % ins)
+			"anticipato":
+				# (0.5.0, quarta candidata) l'arrivo anticipato nel tunnel: sb1_finito appena il tunnel è in scena e si sta
+				# ancora costruendo (costruisci_a_pezzi chiamata di nuovo: alza i ms e aspetta la fine; ora un'attesa sul
+				# principale può durare tutta la fila dei lavori nel thread)
+				if not await _parti("inseguimento"):
+					continue
+				var ta := Time.get_ticks_msec()
+				var fatto := false
+				while Time.get_ticks_msec() - ta < 120000:
+					await get_tree().process_frame
+					var tn := _tunnel()
+					if tn and not bool(tn.get(&"costruita")) and bool(tn.get(&"_costruendo")):
+						var salaa := get_tree().current_scene
+						var insa: Node = salaa.get(&"sala_torre").get(&"inseguimento") if salaa.get(&"sala_torre") else null
+						if insa and insa.has_signal(&"sb1_finito"):
+							print("TT: anticipato: sb1_finito col tunnel a metà (passi in coda %d, compiti nel thread %d)" % [(tn.get(&"_coda") as Array).size(),
+									SalaSottomarino.compiti_in_corso()])
+							_via()
+							insa.emit_signal(&"sb1_finito")
+							await _fino_al_tunnel(300.0)
+							await _secondi(4.0)
+							_stop("anticipato: dall'ingresso anticipato nel tunnel al tunnel pronto, +4 s")
+							fatto = true
+						break
+				if not fatto:
+					print("TT: anticipato: non è stato possibile entrare a metà costruzione")
 			"meta":
 				# morte a metà della costruzione del tunnel: l'uscita del tunnel aspetta i compiti delle facce
 				if not await _parti("inseguimento"):

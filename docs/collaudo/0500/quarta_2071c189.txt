@@ -1,0 +1,118 @@
+Collaudo 0.5.0 sulla QUARTA CANDIDATA 2071c189cae8684e9984e2840c11a2edbf883937 (lavoro/candidata-0500-quarta). Si ricollauda solo il tunnel: rispetto a b69b925a cambia nel gioco solo sala_sottomarino.gd (i lavori nel thread in fila). Esito: 0 difetti.
+
+1. Fotogrammi
+Senza schermo (tunnel_tempi), riferimento b69b925a fra parentesi:
+- Torre: il tunnel è pronto a 6,12 s (4,89). Il fotogramma più lungo è 48,8 ms (44,7), a schermo nero.
+- F9 Tunnel, primi 5 s: 52,4 ms (43,0), a schermo nero.
+- Morte nel tunnel: 334 ms (319) durante la schermata.
+- Primi 5 s dopo la ripartenza: 51,0 ms (50,6), a schermo nero.
+- Arrivo anticipato (sb1_finito con 88 passi in coda e la fila nel thread in corso): pronto a 1,94 s. 24 fotogrammi fra 34 e 61 ms, tutti a schermo nero.
+- Morte nelle condotte a metà costruzione (79 passi su 166): 1012 ms durante la schermata; la costruzione dopo, più lungo 14,8 ms.
+A schermo chiaro nessun fotogramma sopra 33 ms.
+Col renderer vero (Vulkan, tunnel da solo): costruzione completa senza blocchi col pool normale (401 s) e col pool a 2 thread (460 s), compiti chiusi. I tempi su llvmpipe sono solo indicativi.
+
+2. Arredi e collisioni
+Tartaruga, pesce di vetroresina, ancora, salvagente e lampade a gabbia, contro b69b925a entro 2 mm: 830 righe su 830 uguali, sia col pool normale sia col pool a 2 thread (239 mesh, 591 forme di collisione).
+
+3. Morti nel tunnel (tunnel_ripartenze, tempo vero)
+F9 Tunnel, due morti, una morte appena il tunnel nuovo c'è, Continua: 10 controlli su 10.
+- Nei 5 s dopo lo schermo libero il fotogramma più lungo è 18-21 ms.
+- Lei riemerge 1,80-1,83 s dopo la ripartenza (timer di 2 s).
+- 0 SCRIPT ERROR.
+Nota: nel tunnel la ricostruzione finisce durante la schermata, prima che il giocatore sia vivo (costruendo falso), quindi la morte a metà costruzione si fa nelle condotte (punto 1).
+Nota: il primo giro misurava 15 s invece di 5 e ci finiva dentro la presa di lei sul giocatore fermo (8-9 s): errore della sonda, rifatto.
+
+4. Zona 8 in breve (finale_gioco)
+F9 tunnel, morte, Continua, finale due volte: fasi identiche (schianto +2,58 ... nero +21,65, fine_demo +22,87). Lei e bambini insieme 0. RiepilogoCapitolo.
+
+== q_arredi_nuova
+AC: costruzione in 401.3 s, 894 fotogrammi; il più lungo 15794 ms, i tre più lunghi [15794.0, 13764.0, 5172.0] ms; compiti ancora aperti 0
+AC: scritte 830 righe (239 mesh di arredi e lampade, 591 forme di collisione) in /home/user/collaudo_log/c50q/arredi_nuova.txt
+AC: finito
+== q_arredi_pool2
+AC: costruzione in 459.7 s, 944 fotogrammi; il più lungo 32436 ms, i tre più lunghi [32436.0, 12185.0, 5946.0] ms; compiti ancora aperti 0
+AC: scritte 830 righe (239 mesh di arredi e lampade, 591 forme di collisione) in /home/user/collaudo_log/c50q/arredi_pool2.txt
+AC: finito
+== q_tempi
+TT: inizio, RSS 560 MB, picco 560 MB
+TT: F9 torre: true
+TT: torre: arrivato true, giocatore a (21.4, 0.0, -15.0), checkpoint SalaTorre/Checkpoint_portone
+TT:   il tunnel entra in scena a 0.08 s
+TT:   tunnel costruito e pronto a 6.12 s
+TT: torre: dall'arrivo nella torre al tunnel pronto, +3 s: 9.1 s, fotogrammi 1268, il più lungo 48.8 ms, sopra 33 ms 1 ["48.8 ms a 0.06 s (schermo nero)"]; RSS 2335 MB, picco 2335 MB
+TT: F9 tunnel: true
+TT: tunnel: arrivato true, giocatore a (38.0, -30.0, -1.0), checkpoint SalaSottomarino/Checkpoint_6
+TT: tunnel: i primi 5 s nel tunnel (F9): 5.0 s, fotogrammi 750, il più lungo 52.4 ms, sopra 33 ms 1 ["52.4 ms a 0.07 s (schermo nero)"]; RSS 2355 MB, picco 2362 MB
+TT: morte nel tunnel: dalla morte all'arrivo (con la schermata): 3.7 s, fotogrammi 167, il più lungo 334.2 ms, sopra 33 ms 2 ["334.2 ms a 1.38 s (schermo nero)", "33.6 ms a 1.42 s (schermo nero)"]; RSS 2355 MB, picco 2362 MB
+TT: dopo la morte nel tunnel: arrivato true, giocatore a (38.0, -30.0, -1.0), checkpoint SalaSottomarino/Checkpoint_6
+TT: tunnel: i primi 5 s dopo la ripartenza nel tunnel: 6.9 s, fotogrammi 683, il più lungo 51.0 ms, sopra 33 ms 2 ["51.0 ms a 0.07 s (schermo nero)", "43.0 ms a 4.62 s (schermo nero)"]; RSS 2355 MB, picco 2362 MB
+TT: tunnel dopo la morte: costruito true
+TT: fine, RSS 2355 MB, picco 2362 MB
+TT: finito
+== q_tempi_anticipato
+TT: inizio, RSS 560 MB, picco 560 MB
+TT: F9 inseguimento: true
+TT: inseguimento: arrivato true, giocatore a (37.91, -19.98, -14.84), checkpoint SalaTorre/Checkpoint_fondo
+TT: anticipato: sb1_finito col tunnel a metà (passi in coda 88, compiti nel thread 1)
+TT:   il tunnel entra in scena a 0.01 s
+TT:   tunnel costruito e pronto a 1.94 s
+TT: anticipato: dall'ingresso anticipato nel tunnel al tunnel pronto, +4 s: 5.9 s, fotogrammi 446, il più lungo 60.6 ms, sopra 33 ms 24 ["55.1 ms a 0.12 s (schermo nero)", "53.8 ms a 0.18 s (schermo nero)", "56.3 ms a 0.23 s (schermo nero)", "55.8 ms a 0.29 s (schermo nero)", "53.7 ms a 0.34 s (schermo nero)", "55.3 ms a 0.40 s (schermo nero)", "58.1 ms a 0.50 s (schermo nero)", "39.2 ms a 0.54 s (schermo nero)", "42.8 ms a 0.59 s (schermo nero)", "34.3 ms a 0.75 s (schermo nero)", "50.8 ms a 0.80 s (schermo nero)", "52.0 ms a 0.85 s (schermo nero)", "50.4 ms a 0.91 s (schermo nero)", "54.0 ms a 0.96 s (schermo nero)", "52.1 ms a 1.01 s (schermo nero)", "37.6 ms a 1.05 s (schermo nero)", "54.0 ms a 1.28 s (schermo nero)", "53.3 ms a 1.33 s (schermo nero)", "54.1 ms a 1.38 s (schermo nero)", "52.5 ms a 1.44 s (schermo nero)", "52.5 ms a 1.49 s (schermo nero)", "53.3 ms a 1.54 s (schermo nero)", "54.3 ms a 1.62 s (schermo nero)", "60.6 ms a 1.81 s (schermo nero)"]; RSS 2355 MB, picco 2355 MB
+TT: F9 inseguimento: true
+TT: inseguimento: arrivato true, giocatore a (37.91, -19.98, -14.84), checkpoint SalaTorre/Checkpoint_fondo
+TT: meta: muoio con 79 passi rimasti su 166
+TT: meta: dalla morte a metà costruzione a 5 s dopo lo schermo libero: 9.7 s, fotogrammi 894, il più lungo 1012.0 ms, sopra 33 ms 4 ["447.4 ms a 3.16 s (schermo nero)", "43.7 ms a 3.20 s (schermo nero)", "1012.0 ms a 4.24 s (schermo nero)", "49.9 ms a 4.29 s (schermo nero)"]; RSS 2679 MB, picco 2679 MB
+TT:   il tunnel entra in scena a 0.01 s
+TT:   tunnel costruito e pronto a 1.90 s
+TT: meta: la costruzione dopo la morte a metà: 4.9 s, fotogrammi 587, il più lungo 14.8 ms, sopra 33 ms 0 []; RSS 2680 MB, picco 2680 MB
+TT: fine, RSS 2680 MB, picco 2680 MB
+TT: finito
+== q_ripartenze2
+  ok  F9 Tunnel: nei 5 s dopo lo schermo libero il fotogramma più lungo è 19.4 ms (al più 150; i tre più lunghi 19.4, 12.8, 12.0 ms)
+  ok  F9 Tunnel: lei riemerge 1.83 s dopo la ripartenza nel tunnel, al timer di 2 s (fra 1.60 e 2.25)
+RT: F9 Tunnel: nei 5 s fotogrammi sopra 50 ms 0
+  ok  morte 1: nei 5 s dopo lo schermo libero il fotogramma più lungo è 18.4 ms (al più 150; i tre più lunghi 18.4, 12.3, 12.2 ms)
+  ok  morte 1: lei riemerge 1.81 s dopo la ripartenza nel tunnel, al timer di 2 s (fra 1.60 e 2.25)
+RT: morte 1: nei 5 s fotogrammi sopra 50 ms 0
+  ok  morte 2: nei 5 s dopo lo schermo libero il fotogramma più lungo è 18.2 ms (al più 150; i tre più lunghi 18.2, 14.4, 14.4 ms)
+  ok  morte 2: lei riemerge 1.81 s dopo la ripartenza nel tunnel, al timer di 2 s (fra 1.60 e 2.25)
+RT: morte 2: nei 5 s fotogrammi sopra 50 ms 0
+RT: morte a metà costruzione: tunnel nuovo, costruendo false, passi in coda 0, compiti nel thread 0, restoring false
+  ok  morte a metà costruzione (costruendo false): nei 5 s dopo lo schermo libero il fotogramma più lungo è 20.6 ms (al più 150; i tre più lunghi 20.6, 13.7, 12.7 ms)
+  ok  morte a metà costruzione (costruendo false): lei riemerge 1.81 s dopo la ripartenza nel tunnel, al timer di 2 s (fra 1.60 e 2.25)
+RT: morte a metà costruzione (costruendo false): nei 5 s fotogrammi sopra 50 ms 0
+  ok  Continua: nei 5 s dopo lo schermo libero il fotogramma più lungo è 18.2 ms (al più 150; i tre più lunghi 18.2, 15.3, 13.0 ms)
+  ok  Continua: lei riemerge 1.80 s dopo la ripartenza nel tunnel, al timer di 2 s (fra 1.60 e 2.25)
+RT: Continua: nei 5 s fotogrammi sopra 50 ms 0
+RISULTATO: 10 controlli ok, 0 falliti
+== q_finale
+FG: F9 tunnel: true
+FG: arrivato: giocatore (38.0, -30.0, -1.0), checkpoint SalaSottomarino/Checkpoint_6
+FG: morto a 6.0 m dal portello: si riparte da (38.0, -30.0, -1.0), checkpoint SalaSottomarino/Checkpoint_6, a 97.7 m dal portello
+FG: salvataggio su disco: SalaSottomarino/Checkpoint_6
+FG: titolo: voci ["CONTINUA", "NUOVA PARTITA", "OPZIONI", "COMANDI", "ESCI"]
+FG: Continua: giocatore (38.0, -30.0, -1.0), checkpoint SalaSottomarino/Checkpoint_6, a 97.7 m dal portello
+FG: prima volta (dopo Continua): 52.85 s fase schianto
+FG: prima volta (dopo Continua): 55.47 s fase stacca
+FG: prima volta (dopo Continua): 56.45 s fase silenzio
+FG: prima volta (dopo Continua): 57.97 s fase girata
+FG: prima volta (dopo Continua): 59.77 s fase fermi
+FG: prima volta (dopo Continua): 62.28 s fase porge
+FG: prima volta (dopo Continua): 65.30 s fase foglio
+FG: prima volta (dopo Continua): 71.92 s fase nero
+FG: prima volta (dopo Continua): fasi dal portello: ["schianto +2.58", "stacca +5.20", "silenzio +6.18", "girata +7.70", "fermi +9.50", "porge +12.02", "foglio +15.03", "nero +21.65"]; fine_demo true a +22.87 s; lei e bambini insieme 0 fotogrammi; bambini visibili prima della girata false
+FG: prima volta (dopo Continua): 30 s dopo il nero: scena sala_principale.tscn, riepilogo [&"RiepilogoCapitolo"]
+FG: titolo dopo il finale: voci ["CONTINUA", "NUOVA PARTITA", "OPZIONI", "COMANDI", "ESCI"]
+FG: seconda volta: 121.62 s fase schianto
+FG: seconda volta: 124.23 s fase stacca
+FG: seconda volta: 125.22 s fase silenzio
+FG: seconda volta: 126.73 s fase girata
+FG: seconda volta: 128.53 s fase fermi
+FG: seconda volta: 131.05 s fase porge
+FG: seconda volta: 134.07 s fase foglio
+FG: seconda volta: 140.68 s fase nero
+FG: seconda volta: fasi dal portello: ["schianto +2.58", "stacca +5.20", "silenzio +6.18", "girata +7.70", "fermi +9.50", "porge +12.02", "foglio +15.03", "nero +21.65"]; fine_demo true a +22.87 s; lei e bambini insieme 0 fotogrammi; bambini visibili prima della girata false
+FG: seconda volta: 30 s dopo il nero: scena sala_principale.tscn, riepilogo [&"RiepilogoCapitolo"]
+FG: difetti 0
+FG: finito
+== confronto arredi
+righe prima 830, dopo 830; uguali (entro 0.002 m) 830; diverse 0; senza compagna 0
