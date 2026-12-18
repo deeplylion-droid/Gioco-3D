@@ -688,3 +688,11 @@ Alla ripartenza, nell'ordine:
 - Quindi niente seconda candidata per Vulkan: il runner perso del primo tentativo era la memoria del runner. Il recinto di ambienti-1 (b6e36613, run 50249370955, esito ~09:10) entra con la build della revisione.
 - La correzione di mascotte (f6eb76be) resta per la build della revisione, salvo difetti bloccanti dal collaudo.
 - Pronta la bozza del messaggio di unione: build3/unione_main_0600.txt (con «Collaudo: DA COMPLETARE»). Da fare col verdetto: stringere la voce 13 delle note (commit di soli documenti sopra la candidata), unisci_main.py, push su main.
+
+### 18 dic 07:58 UTC — revisione: ambienti-2, strada (2) fatta (lavoro/controllo-isole 6d9d4995, [skip ci])
+- Ammessi stretti in tools/ci/isole_ammesse.txt (quarto campo per i vicini): coppie sostegno↔scivolo e scivolo↔pezzo intagliato fino a 4,5 mm, collare↔tubo fino a 5,5 mm, col motivo e i numeri delle tre prove; stesse righe nel LEGGIMI delle isole. Intaglio 4 mm e collari 5 mm come prima.
+- Tre sostegni a 7,2-7,5 mm = le culle sotto gli scivoli agli imbocchi (finivano 8 mm sotto il fondo del canale, ora 2,5 mm); fasce dei sostegni a 28 lati, 12 mm dentro il canale. Nella torre nessun sostegno a 6 mm o più.
+- Kit: nei tre mucchi di piastrelle e nei tre di vetri ogni pezzo scende finché poggia (pavimento o pezzo già posato): detriti da 31 casi a 0; la copia 6 dei vetri era un difetto del modello; nel .gltf innestate solo quelle 6 mesh (tools/blender/gltf_innesta.py).
+- Posizionamento della torre 0 nuovi, 0 da correggere (giro completo in fondo). Isole: 422 aperti, 3552 ammessi. Restano da guardare: 2 pezzi di sostegno a 2,4 mm vicino al muro est (39,06, 5,76, -15,0) e il cartello «pavimento bagnato» delle prop a 3,6 mm (2 copie).
+- PUNTI PER IL COLLAUDO (coordinate Godot, da 1 m a luci accese), per la fessura dell'intaglio: 1) bordo della pedana attorno allo scivolo, imbocco della discesa 0 (pedana NO a quota 0): camera (26,73, 1,6, -21,42) verso (28,17, 0,0, -21,83); 2) sella di un sostegno sotto discesa_1_1 accanto al checkpoint «SE -6»: camera (37,0, -4,4, -12,3) verso (38,07, -6,4, -11,96).
+- Ora: «appoggiati nel gioco» per la CI (passo A sui 422 aperti), passo nella build, giro completo del posizionamento, numeri per squadra, push. Diff di 6d9d4995 da leggere col push finale.
