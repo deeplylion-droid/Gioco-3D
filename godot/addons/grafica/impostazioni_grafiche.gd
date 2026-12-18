@@ -63,6 +63,7 @@ const PREDEFINITI := {
 	"profondita_campo": true,   # sfocatura leggera solo in lontananza
 	"nebbia_viola": true,       # la nebbia viola nelle sue zone (scelta dell'utente del 29 ottobre: accesa di serie)
 	"riduci_lampi": false,      # accessibilità: lampi più deboli e senza sfarfallio
+	"forme_colori": false,      # accessibilità: una forma accanto a ogni colore degli enigmi (FormeColori; GDD, spenta)
 	"calibrato": false,         # true dopo la prima calibrazione della luminosità
 	# Controlli (li legge il controller del giocatore)
 	"sensibilita_mouse": 1.0,   # moltiplicatore
@@ -212,6 +213,7 @@ func applica_tutto() -> void:
 	_applica_fov()
 	_applica_camera()
 	_applica_nebbia_viola()
+	FormeColori.aggiorna(get_tree())
 	applicate.emit()
 
 
@@ -286,6 +288,8 @@ func _applica_chiave(chiave: String) -> void:
 			_applica_camera()
 		"nebbia_viola":
 			_applica_nebbia_viola()
+		"forme_colori":
+			FormeColori.aggiorna(get_tree())
 		"nebbia":
 			_applica_environment()
 			_applica_nebbia_viola()

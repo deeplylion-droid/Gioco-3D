@@ -1,6 +1,6 @@
 # Controllo di posizionamento
 
-Scritto da `godot/tests/controllo_posizionamento.gd` il 2026-12-17 16:21:01. Problemi: **sospeso** (niente a meno di 5 cm: né sotto, né una parete, un soffitto o un altro oggetto a cui sia attaccato), **ingombro** (qualcosa di visibile, con o senza collisione, a meno di 10 cm dall'asse del giocatore, fra 0.35 e 2.00 m sopra il pavimento), **compenetrato** e **coperto** (Polaroid, pulsanti, porte, cancelli, oggetti da raccogliere), **compenetra** (due oggetti di scena l'uno dentro l'altro), **estremita_libera** (un tubo o un cavo con un capo che non tocca niente). Come si usa: `LEGGIMI.md` qui accanto.
+Scritto da `godot/tests/controllo_posizionamento.gd` il 2026-12-18 01:08:43. Problemi: **sospeso** (niente a meno di 5 cm: né sotto, né una parete, un soffitto o un altro oggetto a cui sia attaccato), **ingombro** (qualcosa di visibile, con o senza collisione, a meno di 10 cm dall'asse del giocatore, fra 0.35 e 2.00 m sopra il pavimento), **compenetrato** e **coperto** (Polaroid, pulsanti, porte, cancelli, oggetti da raccogliere), **compenetra** (due oggetti di scena l'uno dentro l'altro), **estremita_libera** (un tubo o un cavo con un capo che non tocca niente). Come si usa: `LEGGIMI.md` qui accanto.
 
 Nuovi: 0. Già noti (in `godot/tests/posizionamento_eccezioni.json`): 64. Eccezioni non più trovate: 0.
 
@@ -28,9 +28,9 @@ Nuovi: 0. Già noti (in `godot/tests/posizionamento_eccezioni.json`): 64. Eccezi
 
 | Squadra | Problema | Nodo | Posizione | Dettaglio | Stato |
 |---|---|---|---|---|---|
-| enigmi | compenetra | `Risalita/Fiume/paratia/Mesh_0` | -38.24, -6.12, 117.39 | dentro ci passa Risalita/Fiume/@MeshInstance3D@65894, 2 cm sotto la sua superficie (per esempio in (-38.24, -6.12, 117.39), lo spigolo da (-38.4, -5.4, 117.36) a (-38.2, -6.3, 117.4)) (stato: risalita_arrivo) | voluto: il telaio della chiusa a saracinesca, di traverso alla bocca del ramo, poggia sul bordo delle due sponde e ci entra con le guide, come una paratia vera |
-| enigmi | compenetra | `Risalita/Fiume/paratia4/Mesh_0` | -55.75, -5.40, 93.60 | dentro ci passa Risalita/Fiume/@MeshInstance3D@65894, 3 cm sotto la sua superficie (per esempio in (-55.75, -5.4, 93.6), lo spigolo da (-54.4, -5.4, 93.6) a (-56.0, -5.4, 93.6)) (stato: risalita_arrivo) | voluto: il telaio della chiusa a saracinesca, di traverso alla bocca del ramo, poggia sul bordo delle due sponde e ci entra con le guide, come una paratia vera |
-| enigmi | compenetra | `Risalita/Fiume/paratia5/Mesh_0` | -33.40, -5.40, 64.75 | dentro ci passa Risalita/Fiume/@MeshInstance3D@65894, 3 cm sotto la sua superficie (per esempio in (-33.4, -5.4, 64.75), lo spigolo da (-33.4, -5.4, 63.0) a (-33.4, -5.4, 65.0)) (stato: risalita_arrivo) | voluto: il telaio della chiusa a saracinesca, di traverso alla bocca del ramo, poggia sul bordo delle due sponde e ci entra con le guide, come una paratia vera |
+| enigmi | compenetra | `Risalita/Fiume/paratia/Mesh_0` | -38.24, -6.12, 117.39 | dentro ci passa Risalita/Fiume/@MeshInstance3D@66118, 2 cm sotto la sua superficie (per esempio in (-38.24, -6.12, 117.39), lo spigolo da (-38.4, -5.4, 117.36) a (-38.2, -6.3, 117.4)) (stato: risalita_arrivo) | voluto: il telaio della chiusa a saracinesca, di traverso alla bocca del ramo, poggia sul bordo delle due sponde e ci entra con le guide, come una paratia vera |
+| enigmi | compenetra | `Risalita/Fiume/paratia4/Mesh_0` | -55.75, -5.40, 93.60 | dentro ci passa Risalita/Fiume/@MeshInstance3D@66118, 3 cm sotto la sua superficie (per esempio in (-55.75, -5.4, 93.6), lo spigolo da (-54.4, -5.4, 93.6) a (-56.0, -5.4, 93.6)) (stato: risalita_arrivo) | voluto: il telaio della chiusa a saracinesca, di traverso alla bocca del ramo, poggia sul bordo delle due sponde e ci entra con le guide, come una paratia vera |
+| enigmi | compenetra | `Risalita/Fiume/paratia5/Mesh_0` | -33.40, -5.40, 64.75 | dentro ci passa Risalita/Fiume/@MeshInstance3D@66118, 3 cm sotto la sua superficie (per esempio in (-33.4, -5.4, 64.75), lo spigolo da (-33.4, -5.4, 63.0) a (-33.4, -5.4, 65.0)) (stato: risalita_arrivo) | voluto: il telaio della chiusa a saracinesca, di traverso alla bocca del ramo, poggia sul bordo delle due sponde e ci entra con le guide, come una paratia vera |
 | enigmi | ingombro | `Risalita/ArredoCorridoioFiume/quadro_elettrico` | -5.50, -5.40, 52.50 | nello spazio di chi cammina, all'altezza della testa: a meno di 10 cm dall'asse del giocatore (20 cm sopra 1,2 m), fra 1.15 e 1.83 m sopra il pavimento (2 celle da 25 cm) (pavimento a y -5.40), senza collisione (si attraversa) | voluto: a muro (regola del coordinatore del 23 ottobre): il quadro elettrico del corridoio del fiume è avvitato al muro ovest, sporge 22 cm, fra 1,15 e 1,83 m; non pende nel passaggio; passaggio libero 1,78 m all'altezza della testa (corridoio largo 2 m, di fronte solo l'oblò a filo e le lampade sopra i 2,1 m) (ambienti-1, arredo A+C del 30 ottobre) |
 
 ### sala
@@ -49,21 +49,21 @@ Nuovi: 0. Già noti (in `godot/tests/posizionamento_eccezioni.json`): 64. Eccezi
 
 | Squadra | Problema | Nodo | Posizione | Dettaglio | Stato |
 |---|---|---|---|---|---|
-| da assegnare | compenetra | `Ostacolo_vetrina_484/corallo/Mesh_0` | -62.02, -29.16, 88.12 | il 100% dei suoi vertici è dentro Ostacolo_vetrina_484/@MeshInstance3D@173497 (stato: sottomarino_t0) | voluto: il corallo del diorama sta dentro la teca di vetro della vetrina caduta, appoggiato sulla sabbia del fondo: il vetro è una scatola chiusa e lo contiene tutto (tunnel sottomarino, 24 ottobre) |
-| da assegnare | ingombro | `Approdo/@MeshInstance3D@172784` | -62.00, -27.20, 23.00 | nello spazio di chi cammina, all'altezza del busto: a meno di 10 cm dall'asse del giocatore (20 cm sopra 1,2 m), fra 1.18 e 1.22 m sopra il pavimento (15 celle da 25 cm) (pavimento a y -27.20), con la collisione (ci si sbatte contro) (stato: sottomarino_t0) | voluto: il corrimano della scala dell'approdo, a fianco di chi sale, all'altezza della mano |
-| da assegnare | ingombro | `Approdo/PortelloPerno/@MeshInstance3D@172803` | -57.50, -27.00, 21.50 | nello spazio di chi cammina, all'altezza della testa: a meno di 10 cm dall'asse del giocatore (20 cm sopra 1,2 m), fra 1.03 e 1.57 m sopra il pavimento (3 celle da 25 cm) (pavimento a y -27.00), senza collisione (si attraversa) (stato: sottomarino_t0) | voluto: il battente del portello aperto dentro la camera stagna (è la porta stessa): il giocatore entra e lo chiude col volantino, poi la fine (24 ottobre, scelta 11A) |
-| da assegnare | ingombro | `Galleria_205/@MeshInstance3D@173401` | -0.50, -30.00, 65.25 | nello spazio di chi cammina, all'altezza della testa: a meno di 10 cm dall'asse del giocatore (20 cm sopra 1,2 m), fra 1.27 e 1.57 m sopra il pavimento (5 celle da 25 cm) (pavimento a y -30.00), con la collisione (ci si sbatte contro) (stato: sottomarino_t0) | voluto: la fascia gialla e nera sopra la bocca della galleria di servizio bassa (1,25 m), passaggio basso voluto dall'utente (24 ottobre, scelta 4C): ci si passa accovacciati |
-| da assegnare | ingombro | `Galleria_205/@MeshInstance3D@173403` | 1.75, -30.00, 55.25 | nello spazio di chi cammina, all'altezza della testa: a meno di 10 cm dall'asse del giocatore (20 cm sopra 1,2 m), fra 1.27 e 1.57 m sopra il pavimento (4 celle da 25 cm) (pavimento a y -30.00), con la collisione (ci si sbatte contro) (stato: sottomarino_t0) | voluto: la fascia gialla e nera sopra la bocca della galleria di servizio bassa (1,25 m), passaggio basso voluto dall'utente (24 ottobre, scelta 4C): ci si passa accovacciati |
-| da assegnare | ingombro | `Galleria_205/@MeshInstance3D@173404` | 1.75, -30.00, 55.25 | nello spazio di chi cammina, all'altezza della testa: a meno di 10 cm dall'asse del giocatore (20 cm sopra 1,2 m), fra 1.27 e 1.57 m sopra il pavimento (4 celle da 25 cm) (pavimento a y -30.00), con la collisione (ci si sbatte contro) (stato: sottomarino_t0) | voluto: la fascia gialla e nera sopra la bocca della galleria di servizio bassa (1,25 m), passaggio basso voluto dall'utente (24 ottobre, scelta 4C): ci si passa accovacciati |
-| da assegnare | ingombro | `Galleria_205/@MeshInstance3D@173407` | 0.00, -30.00, 60.75 | nello spazio di chi cammina, all'altezza del busto: a meno di 10 cm dall'asse del giocatore (20 cm sopra 1,2 m), fra 1.21 e 1.25 m sopra il pavimento (8 celle da 25 cm) (pavimento a y -30.00), con la collisione (ci si sbatte contro) (stato: sottomarino_t0) | voluto: la galleria di servizio bassa (1,25 m), passaggio basso voluto dall'utente (24 ottobre, scelta 4C): ci si passa accovacciati; i casi sono il soffitto basso, la fascia gialla e nera e le plafoniere sopra le bocche e dentro |
-| da assegnare | ingombro | `Galleria_205/@MeshInstance3D@173409` | 0.50, -30.00, 58.00 | nello spazio di chi cammina, all'altezza del busto: a meno di 10 cm dall'asse del giocatore (20 cm sopra 1,2 m), fra 1.21 e 1.25 m sopra il pavimento (11 celle da 25 cm) (pavimento a y -30.00), con la collisione (ci si sbatte contro) (stato: sottomarino_t0) | voluto: la galleria di servizio bassa (1,25 m), passaggio basso voluto dall'utente (24 ottobre, scelta 4C): ci si passa accovacciati; i casi sono il soffitto basso, la fascia gialla e nera e le plafoniere sopra le bocche e dentro |
+| da assegnare | compenetra | `Ostacolo_vetrina_484/corallo/Mesh_0` | -62.02, -29.16, 88.12 | il 100% dei suoi vertici è dentro Ostacolo_vetrina_484/@MeshInstance3D@197457 (stato: sottomarino_t0) | voluto: il corallo del diorama sta dentro la teca di vetro della vetrina caduta, appoggiato sulla sabbia del fondo: il vetro è una scatola chiusa e lo contiene tutto (tunnel sottomarino, 24 ottobre) |
+| da assegnare | ingombro | `Approdo/@MeshInstance3D@196744` | -62.00, -27.20, 23.00 | nello spazio di chi cammina, all'altezza del busto: a meno di 10 cm dall'asse del giocatore (20 cm sopra 1,2 m), fra 1.18 e 1.22 m sopra il pavimento (15 celle da 25 cm) (pavimento a y -27.20), con la collisione (ci si sbatte contro) (stato: sottomarino_t0) | voluto: il corrimano della scala dell'approdo, a fianco di chi sale, all'altezza della mano |
+| da assegnare | ingombro | `Approdo/PortelloPerno/@MeshInstance3D@196763` | -57.50, -27.00, 21.00 | nello spazio di chi cammina, all'altezza della testa: a meno di 10 cm dall'asse del giocatore (20 cm sopra 1,2 m), fra 1.03 e 1.57 m sopra il pavimento (3 celle da 25 cm) (pavimento a y -27.00), senza collisione (si attraversa) (stato: sottomarino_t0) | voluto: il battente del portello aperto dentro la camera stagna (è la porta stessa): il giocatore entra e lo chiude col volantino, poi la fine (24 ottobre, scelta 11A) [la stessa voce approvata, riagganciata il 17 dicembre alla posizione con cui il controllo la trova ora: z 21.0 invece di 21.5] |
+| da assegnare | ingombro | `Galleria_205/@MeshInstance3D@197361` | -0.50, -30.00, 65.25 | nello spazio di chi cammina, all'altezza della testa: a meno di 10 cm dall'asse del giocatore (20 cm sopra 1,2 m), fra 1.27 e 1.57 m sopra il pavimento (5 celle da 25 cm) (pavimento a y -30.00), con la collisione (ci si sbatte contro) (stato: sottomarino_t0) | voluto: la fascia gialla e nera sopra la bocca della galleria di servizio bassa (1,25 m), passaggio basso voluto dall'utente (24 ottobre, scelta 4C): ci si passa accovacciati |
+| da assegnare | ingombro | `Galleria_205/@MeshInstance3D@197363` | 1.75, -30.00, 55.25 | nello spazio di chi cammina, all'altezza della testa: a meno di 10 cm dall'asse del giocatore (20 cm sopra 1,2 m), fra 1.27 e 1.57 m sopra il pavimento (4 celle da 25 cm) (pavimento a y -30.00), con la collisione (ci si sbatte contro) (stato: sottomarino_t0) | voluto: la fascia gialla e nera sopra la bocca della galleria di servizio bassa (1,25 m), passaggio basso voluto dall'utente (24 ottobre, scelta 4C): ci si passa accovacciati |
+| da assegnare | ingombro | `Galleria_205/@MeshInstance3D@197364` | 1.75, -30.00, 55.25 | nello spazio di chi cammina, all'altezza della testa: a meno di 10 cm dall'asse del giocatore (20 cm sopra 1,2 m), fra 1.27 e 1.57 m sopra il pavimento (4 celle da 25 cm) (pavimento a y -30.00), con la collisione (ci si sbatte contro) (stato: sottomarino_t0) | voluto: la fascia gialla e nera sopra la bocca della galleria di servizio bassa (1,25 m), passaggio basso voluto dall'utente (24 ottobre, scelta 4C): ci si passa accovacciati |
+| da assegnare | ingombro | `Galleria_205/@MeshInstance3D@197367` | 0.00, -30.00, 60.75 | nello spazio di chi cammina, all'altezza del busto: a meno di 10 cm dall'asse del giocatore (20 cm sopra 1,2 m), fra 1.21 e 1.25 m sopra il pavimento (8 celle da 25 cm) (pavimento a y -30.00), con la collisione (ci si sbatte contro) (stato: sottomarino_t0) | voluto: la galleria di servizio bassa (1,25 m), passaggio basso voluto dall'utente (24 ottobre, scelta 4C): ci si passa accovacciati; i casi sono il soffitto basso, la fascia gialla e nera e le plafoniere sopra le bocche e dentro |
+| da assegnare | ingombro | `Galleria_205/@MeshInstance3D@197369` | 0.50, -30.00, 58.00 | nello spazio di chi cammina, all'altezza del busto: a meno di 10 cm dall'asse del giocatore (20 cm sopra 1,2 m), fra 1.21 e 1.25 m sopra il pavimento (11 celle da 25 cm) (pavimento a y -30.00), con la collisione (ci si sbatte contro) (stato: sottomarino_t0) | voluto: la galleria di servizio bassa (1,25 m), passaggio basso voluto dall'utente (24 ottobre, scelta 4C): ci si passa accovacciati; i casi sono il soffitto basso, la fascia gialla e nera e le plafoniere sopra le bocche e dentro |
 | da assegnare | ingombro | `Galleria_205/Fascia` | -0.50, -30.00, 65.25 | nello spazio di chi cammina, all'altezza della testa: a meno di 10 cm dall'asse del giocatore (20 cm sopra 1,2 m), fra 1.27 e 1.57 m sopra il pavimento (5 celle da 25 cm) (pavimento a y -30.00), con la collisione (ci si sbatte contro) (stato: sottomarino_t0) | voluto: la fascia gialla e nera sopra la bocca della galleria di servizio bassa (1,25 m), passaggio basso voluto dall'utente (24 ottobre, scelta 4C): ci si passa accovacciati |
 | da assegnare | ingombro | `Galleria_205/struttura_mosaico` | 1.75, -30.00, 55.25 | nello spazio di chi cammina, all'altezza del busto: a meno di 10 cm dall'asse del giocatore (20 cm sopra 1,2 m), fra 0.35 e 1.25 m sopra il pavimento (173 celle da 25 cm) (pavimento a y -30.00), con la collisione (ci si sbatte contro) (stato: sottomarino_t0) | voluto: la galleria di servizio bassa (1,25 m), passaggio basso voluto dall'utente (24 ottobre, scelta 4C): ci si passa accovacciati; i casi sono il soffitto basso, la fascia gialla e nera e le plafoniere sopra le bocche e dentro |
-| da assegnare | ingombro | `Galleria_425/@MeshInstance3D@173472` | -22.75, -30.00, 117.50 | nello spazio di chi cammina, all'altezza della testa: a meno di 10 cm dall'asse del giocatore (20 cm sopra 1,2 m), fra 1.27 e 1.57 m sopra il pavimento (11 celle da 25 cm) (pavimento a y -30.00), con la collisione (ci si sbatte contro) (stato: sottomarino_t0) | voluto: la fascia gialla e nera sopra la bocca della galleria di servizio bassa (1,25 m), passaggio basso voluto dall'utente (24 ottobre, scelta 4C): ci si passa accovacciati |
-| da assegnare | ingombro | `Galleria_425/@MeshInstance3D@173474` | -37.00, -30.00, 128.50 | nello spazio di chi cammina, all'altezza della testa: a meno di 10 cm dall'asse del giocatore (20 cm sopra 1,2 m), fra 1.27 e 1.57 m sopra il pavimento (9 celle da 25 cm) (pavimento a y -30.00), con la collisione (ci si sbatte contro) (stato: sottomarino_t0) | voluto: la fascia gialla e nera sopra la bocca della galleria di servizio bassa (1,25 m), passaggio basso voluto dall'utente (24 ottobre, scelta 4C): ci si passa accovacciati |
-| da assegnare | ingombro | `Galleria_425/@MeshInstance3D@173475` | -37.00, -30.00, 128.50 | nello spazio di chi cammina, all'altezza della testa: a meno di 10 cm dall'asse del giocatore (20 cm sopra 1,2 m), fra 1.27 e 1.57 m sopra il pavimento (10 celle da 25 cm) (pavimento a y -30.00), con la collisione (ci si sbatte contro) (stato: sottomarino_t0) | voluto: la fascia gialla e nera sopra la bocca della galleria di servizio bassa (1,25 m), passaggio basso voluto dall'utente (24 ottobre, scelta 4C): ci si passa accovacciati |
-| da assegnare | ingombro | `Galleria_425/@MeshInstance3D@173478` | -26.00, -30.00, 123.75 | nello spazio di chi cammina, all'altezza del busto: a meno di 10 cm dall'asse del giocatore (20 cm sopra 1,2 m), fra 1.21 e 1.25 m sopra il pavimento (10 celle da 25 cm) (pavimento a y -30.00), con la collisione (ci si sbatte contro) (stato: sottomarino_t0) | voluto: la galleria di servizio bassa (1,25 m), passaggio basso voluto dall'utente (24 ottobre, scelta 4C): ci si passa accovacciati; i casi sono il soffitto basso, la fascia gialla e nera e le plafoniere sopra le bocche e dentro |
-| da assegnare | ingombro | `Galleria_425/@MeshInstance3D@173480` | -30.75, -30.00, 127.25 | nello spazio di chi cammina, all'altezza del busto: a meno di 10 cm dall'asse del giocatore (20 cm sopra 1,2 m), fra 1.21 e 1.25 m sopra il pavimento (9 celle da 25 cm) (pavimento a y -30.00), con la collisione (ci si sbatte contro) (stato: sottomarino_t0) | voluto: la galleria di servizio bassa (1,25 m), passaggio basso voluto dall'utente (24 ottobre, scelta 4C): ci si passa accovacciati; i casi sono il soffitto basso, la fascia gialla e nera e le plafoniere sopra le bocche e dentro |
+| da assegnare | ingombro | `Galleria_425/@MeshInstance3D@197432` | -22.75, -30.00, 117.50 | nello spazio di chi cammina, all'altezza della testa: a meno di 10 cm dall'asse del giocatore (20 cm sopra 1,2 m), fra 1.27 e 1.57 m sopra il pavimento (11 celle da 25 cm) (pavimento a y -30.00), con la collisione (ci si sbatte contro) (stato: sottomarino_t0) | voluto: la fascia gialla e nera sopra la bocca della galleria di servizio bassa (1,25 m), passaggio basso voluto dall'utente (24 ottobre, scelta 4C): ci si passa accovacciati |
+| da assegnare | ingombro | `Galleria_425/@MeshInstance3D@197434` | -37.00, -30.00, 128.50 | nello spazio di chi cammina, all'altezza della testa: a meno di 10 cm dall'asse del giocatore (20 cm sopra 1,2 m), fra 1.27 e 1.57 m sopra il pavimento (9 celle da 25 cm) (pavimento a y -30.00), con la collisione (ci si sbatte contro) (stato: sottomarino_t0) | voluto: la fascia gialla e nera sopra la bocca della galleria di servizio bassa (1,25 m), passaggio basso voluto dall'utente (24 ottobre, scelta 4C): ci si passa accovacciati |
+| da assegnare | ingombro | `Galleria_425/@MeshInstance3D@197435` | -37.00, -30.00, 128.50 | nello spazio di chi cammina, all'altezza della testa: a meno di 10 cm dall'asse del giocatore (20 cm sopra 1,2 m), fra 1.27 e 1.57 m sopra il pavimento (10 celle da 25 cm) (pavimento a y -30.00), con la collisione (ci si sbatte contro) (stato: sottomarino_t0) | voluto: la fascia gialla e nera sopra la bocca della galleria di servizio bassa (1,25 m), passaggio basso voluto dall'utente (24 ottobre, scelta 4C): ci si passa accovacciati |
+| da assegnare | ingombro | `Galleria_425/@MeshInstance3D@197438` | -26.00, -30.00, 123.75 | nello spazio di chi cammina, all'altezza del busto: a meno di 10 cm dall'asse del giocatore (20 cm sopra 1,2 m), fra 1.21 e 1.25 m sopra il pavimento (10 celle da 25 cm) (pavimento a y -30.00), con la collisione (ci si sbatte contro) (stato: sottomarino_t0) | voluto: la galleria di servizio bassa (1,25 m), passaggio basso voluto dall'utente (24 ottobre, scelta 4C): ci si passa accovacciati; i casi sono il soffitto basso, la fascia gialla e nera e le plafoniere sopra le bocche e dentro |
+| da assegnare | ingombro | `Galleria_425/@MeshInstance3D@197440` | -30.75, -30.00, 127.25 | nello spazio di chi cammina, all'altezza del busto: a meno di 10 cm dall'asse del giocatore (20 cm sopra 1,2 m), fra 1.21 e 1.25 m sopra il pavimento (9 celle da 25 cm) (pavimento a y -30.00), con la collisione (ci si sbatte contro) (stato: sottomarino_t0) | voluto: la galleria di servizio bassa (1,25 m), passaggio basso voluto dall'utente (24 ottobre, scelta 4C): ci si passa accovacciati; i casi sono il soffitto basso, la fascia gialla e nera e le plafoniere sopra le bocche e dentro |
 | da assegnare | ingombro | `Galleria_425/Fascia` | -22.75, -30.00, 117.50 | nello spazio di chi cammina, all'altezza della testa: a meno di 10 cm dall'asse del giocatore (20 cm sopra 1,2 m), fra 1.27 e 1.57 m sopra il pavimento (10 celle da 25 cm) (pavimento a y -30.00), con la collisione (ci si sbatte contro) (stato: sottomarino_t0) | voluto: la fascia gialla e nera sopra la bocca della galleria di servizio bassa (1,25 m), passaggio basso voluto dall'utente (24 ottobre, scelta 4C): ci si passa accovacciati |
 | da assegnare | ingombro | `Galleria_425/struttura_mosaico` | -37.00, -30.00, 128.50 | nello spazio di chi cammina, all'altezza del busto: a meno di 10 cm dall'asse del giocatore (20 cm sopra 1,2 m), fra 0.35 e 1.25 m sopra il pavimento (367 celle da 25 cm) (pavimento a y -30.00), con la collisione (ci si sbatte contro) (stato: sottomarino_t0) | voluto: la galleria di servizio bassa (1,25 m), passaggio basso voluto dall'utente (24 ottobre, scelta 4C): ci si passa accovacciati; i casi sono il soffitto basso, la fascia gialla e nera e le plafoniere sopra le bocche e dentro |
 | da assegnare | ingombro | `Tunnel_192/struttura_mosaico` | -1.00, -30.00, 64.75 | nello spazio di chi cammina, all'altezza della testa: a meno di 10 cm dall'asse del giocatore (20 cm sopra 1,2 m), fra 0.35 e 2.00 m sopra il pavimento (10 celle da 25 cm) (pavimento a y -30.00), con la collisione (ci si sbatte contro) (stato: sottomarino_t0) | voluto: la galleria di servizio bassa (1,25 m), passaggio basso voluto dall'utente (24 ottobre, scelta 4C): ci si passa accovacciati; i casi sono il soffitto basso, la fascia gialla e nera e le plafoniere sopra le bocche e dentro |
@@ -112,6 +112,7 @@ Per ogni giro, quanti oggetti di scena si sono controllati in ogni parte. Una pa
 | Giro | Parte | Oggetti controllati |
 |---|---|---|
 | sala_principale · inizio | `Gioco/EnigmaAcquari` | 196 |
+| sala_principale · inizio | `Gioco/StoriaD3` | 7 |
 | sala_principale · inizio | `Interni/Ambienti` | 180 |
 | sala_principale · inizio | `Interni/LampadaTornelli` | 2 |
 | sala_principale · inizio | `Interni/Meccanismi` | 1 |
@@ -171,6 +172,7 @@ Per ogni giro, quanti oggetti di scena si sono controllati in ogni parte. Una pa
 | sala_torre · inizio | `SalaInseguimento/Luci` | 71 |
 | sala_torre · inizio | `SalaInseguimento/SagomeClub` | 44 |
 | sala_torre · inizio | `SalaInseguimento/Stendardi` | 66 |
+| sala_torre · inizio | `SalaInseguimento/StoriaD4` | 7 |
 | sala_torre · inizio | `TorreProp` | 23 |
 | sala_torre · inizio | `TorreScivoli` | 20 |
 | sala_principale · interni_dopo | `Interni/Ambienti` | 180 |
@@ -227,6 +229,7 @@ Per ogni giro, quanti oggetti di scena si sono controllati in ogni parte. Una pa
 | sala_torre · inseguimento_dopo | `SalaInseguimento/Luci` | 71 |
 | sala_torre · inseguimento_dopo | `SalaInseguimento/SagomeClub` | 44 |
 | sala_torre · inseguimento_dopo | `SalaInseguimento/Stendardi` | 66 |
+| sala_torre · inseguimento_dopo | `SalaInseguimento/StoriaD4` | 7 |
 | sala_torre · torre_oblo | `ObloLei` | 4 |
 | sala_torre · torre_oblo | `ObloLei/Lei` | 9 |
 | sala_principale · piscina_vuota | `Piscina/EnigmaGiocattoli` | 9 |
@@ -238,7 +241,30 @@ Per ogni giro, quanti oggetti di scena si sono controllati in ogni parte. Una pa
 | sala_principale · acquari_risolti | `Gioco/EnigmaAcquari` | 198 |
 | sala_principale · acquari_risolti | `Gioco/PortoneTorre` | nessuna mesh (solo logica) |
 | sala_principale · acquari_risolti | `Sala/Interattivi` | 1 |
+| sala_principale · forme_accese | `Gioco/EnigmaAcquari` | 198 |
+| sala_principale · forme_accese | `Piscina/EnigmaGiocattoli` | 9 |
+| sala_principale · forme_accese | `Piscina/LucePortellone` | 1 |
+| sala_principale · forme_accese | `Risalita` | 427 |
+| sala_principale · forme_accese | `Risalita/ArredoCorridoioFiume` | 9 |
+| sala_principale · forme_accese | `Risalita/CartelloPozzeColorate` | 8 |
+| sala_principale · forme_accese | `Risalita/Corrimano` | 7 |
+| sala_principale · forme_accese | `Risalita/Fiume` | 3961 |
+| sala_principale · forme_accese | `Risalita/Infermeria` | 166 |
+| sala_principale · forme_accese | `Risalita/NastroCimaScala` | 26 |
+| sala_principale · forme_accese | `Risalita/ObloFiume` | 3 |
+| sala_principale · forme_accese | `Risalita/ObloPersonale` | 3 |
+| sala_principale · forme_accese | `Risalita/ObloServizio` | 3 |
+| sala_principale · forme_accese | `Risalita/Polaroid13` | 1 |
+| sala_principale · forme_accese | `Risalita/Polaroid15` | 1 |
+| sala_principale · forme_accese | `Risalita/StanzaPozze` | 97 |
+| sala_principale · forme_accese | `Risalita/StoriaDF` | 7 |
+| sala_principale · forme_accese | `Risalita/lampada_emergenza` | 2 |
+| sala_principale · forme_accese | `Tecnici/Ambienti` | 465 |
+| sala_principale · forme_accese | `Tecnici/LampeggianteParatia1` | 2 |
+| sala_principale · forme_accese | `Tecnici/Logica` | 38 |
+| sala_principale · forme_accese | `Tecnici/StoriaD2` | 7 |
 | sala_sottomarino · sottomarino_t0 | `Approdo` | 17 |
+| sala_sottomarino · sottomarino_t0 | `Approdo/LampadaStanza` | 2 |
 | sala_sottomarino · sottomarino_t0 | `Approdo/PortelloPerno` | 12 |
 | sala_sottomarino · sottomarino_t0 | `Approdo/Telaio` | 5 |
 | sala_sottomarino · sottomarino_t0 | `Approdo/lampada_gabbia` | 2 |
@@ -337,6 +363,16 @@ Per ogni giro, quanti oggetti di scena si sono controllati in ogni parte. Una pa
 | sala_sottomarino · sottomarino_t2 | `Gommoni/Gommone_480` | 20 |
 | sala_sottomarino · sottomarino_t2 | `Gommoni/Gommone_66` | 20 |
 | sala_sottomarino · sottomarino_t2 | `Gommoni/Gommone_70` | 20 |
+| sala_sottomarino · finale_fermi | `Approdo` | 17 |
+| sala_sottomarino · finale_fermi | `Approdo/LampadaStanza` | 2 |
+| sala_sottomarino · finale_fermi | `Approdo/PortelloPerno` | 12 |
+| sala_sottomarino · finale_fermi | `Approdo/Telaio` | 5 |
+| sala_sottomarino · finale_fermi | `Approdo/lampada_gabbia` | 2 |
+| sala_sottomarino · finale_porge | `Approdo` | 17 |
+| sala_sottomarino · finale_porge | `Approdo/LampadaStanza` | 2 |
+| sala_sottomarino · finale_porge | `Approdo/PortelloPerno` | 12 |
+| sala_sottomarino · finale_porge | `Approdo/Telaio` | 5 |
+| sala_sottomarino · finale_porge | `Approdo/lampada_gabbia` | 2 |
 
 ### Parti nascoste all'inizio
 
@@ -344,12 +380,12 @@ Le parti nascoste nel giro iniziale (compaiono più avanti, o sono le versioni s
 
 | Scena | Parte nascosta | Mesh | Controllata |
 |---|---|---|---|
-| sala_principale | `Atmosfera/GocceNellaPozza/@MeshInstance3D@2342` | 1 | no: effetto o acqua, esclusi |
-| sala_principale | `Atmosfera/GocceNellaPozza/@MeshInstance3D@2343` | 1 | no: effetto o acqua, esclusi |
-| sala_principale | `Atmosfera/GocceNellaPozza/@MeshInstance3D@2344` | 1 | no: effetto o acqua, esclusi |
-| sala_principale | `Atmosfera/GocceNellaPozza/@MeshInstance3D@2345` | 1 | no: effetto o acqua, esclusi |
-| sala_principale | `Atmosfera/GocceNellaPozza/@MeshInstance3D@2346` | 1 | no: effetto o acqua, esclusi |
-| sala_principale | `Atmosfera/GocceNellaPozza/@MeshInstance3D@2347` | 1 | no: effetto o acqua, esclusi |
+| sala_principale | `Atmosfera/GocceNellaPozza/@MeshInstance3D@2357` | 1 | no: effetto o acqua, esclusi |
+| sala_principale | `Atmosfera/GocceNellaPozza/@MeshInstance3D@2358` | 1 | no: effetto o acqua, esclusi |
+| sala_principale | `Atmosfera/GocceNellaPozza/@MeshInstance3D@2359` | 1 | no: effetto o acqua, esclusi |
+| sala_principale | `Atmosfera/GocceNellaPozza/@MeshInstance3D@2360` | 1 | no: effetto o acqua, esclusi |
+| sala_principale | `Atmosfera/GocceNellaPozza/@MeshInstance3D@2361` | 1 | no: effetto o acqua, esclusi |
+| sala_principale | `Atmosfera/GocceNellaPozza/@MeshInstance3D@2362` | 1 | no: effetto o acqua, esclusi |
 | sala_principale | `Gioco/EnigmaAcquari/AcquarioBlu/Acqua/Surface` | 1 | sì, in uno stato |
 | sala_principale | `Gioco/EnigmaAcquari/AcquarioBlu/Graybox/Superficie` | 1 | sì, in uno stato |
 | sala_principale | `Gioco/EnigmaAcquari/AcquarioBlu/Vetro/Volume` | 1 | sì, in uno stato |
@@ -361,6 +397,11 @@ Le parti nascoste nel giro iniziale (compaiono più avanti, o sono le versioni s
 | sala_principale | `Gioco/EnigmaAcquari/AcquarioMisto/Vetro/Volume` | 1 | no: variante nello stesso posto di una parte controllata |
 | sala_principale | `Gioco/EnigmaAcquari/BambinoAcquari/BambinoCubo` | 4 | no: creatura, si muove (la guarda il collaudo) |
 | sala_principale | `Gioco/EnigmaAcquari/Valvola/GocceValvola` | 6 | no: effetto o acqua, esclusi |
+| sala_principale | `Gioco/EnigmaAcquari/Valvola/GocceValvola/@MeshInstance3D@178778` | 1 | no: effetto o acqua, esclusi |
+| sala_principale | `Gioco/EnigmaAcquari/Valvola/GocceValvola/@MeshInstance3D@178779` | 1 | no: effetto o acqua, esclusi |
+| sala_principale | `Gioco/EnigmaAcquari/Valvola/GocceValvola/@MeshInstance3D@178780` | 1 | no: effetto o acqua, esclusi |
+| sala_principale | `Gioco/EnigmaAcquari/Valvola/GocceValvola/@MeshInstance3D@178781` | 1 | no: effetto o acqua, esclusi |
+| sala_principale | `Gioco/EnigmaAcquari/Valvola/GocceValvola/@MeshInstance3D@178782` | 1 | no: effetto o acqua, esclusi |
 | sala_principale | `Gioco/LeiSbuca/MedusaFossa` | 12 | sì, in uno stato |
 | sala_principale | `Gioco/LeiSbuca/MedusaFossa/Modello/Medusa_Scheletro/Skeleton3D/Medusa_Denti` | 1 | no: creatura, si muove (la guarda il collaudo) |
 | sala_principale | `Gioco/LeiSbuca/MedusaFossa/Modello/Medusa_Scheletro/Skeleton3D/Medusa_Gola` | 1 | no: creatura, si muove (la guarda il collaudo) |
@@ -373,25 +414,27 @@ Le parti nascoste nel giro iniziale (compaiono più avanti, o sono le versioni s
 | sala_principale | `Interni/Ambienti/Spogliatoi/acqua_lavapiedi` | 1 | no: effetto o acqua, esclusi |
 | sala_principale | `Interni/Ambienti/Spogliatoi/acqua_pozze_spogliatoi` | 1 | no: effetto o acqua, esclusi |
 | sala_principale | `Interni/Ambienti/Stanzino/acqua_pozza_stanzino` | 1 | no: effetto o acqua, esclusi |
-| sala_principale | `LuciSala/@Node3D@2407/@MeshInstance3D@2408` | 1 | **mai controllata** |
-| sala_principale | `LuciSala/@Node3D@2407/@MeshInstance3D@2409` | 1 | **mai controllata** |
-| sala_principale | `LuciSala/@Node3D@2407/@MeshInstance3D@2410` | 1 | **mai controllata** |
-| sala_principale | `LuciSala/@Node3D@2407/@MeshInstance3D@2411` | 1 | **mai controllata** |
-| sala_principale | `LuciSala/@Node3D@2413/@MeshInstance3D@2414` | 1 | **mai controllata** |
-| sala_principale | `LuciSala/@Node3D@2413/@MeshInstance3D@2415` | 1 | **mai controllata** |
-| sala_principale | `LuciSala/@Node3D@2413/@MeshInstance3D@2416` | 1 | **mai controllata** |
-| sala_principale | `LuciSala/@Node3D@2413/@MeshInstance3D@2417` | 1 | **mai controllata** |
-| sala_principale | `LuciSala/@Node3D@2419/@MeshInstance3D@2420` | 1 | **mai controllata** |
-| sala_principale | `LuciSala/@Node3D@2419/@MeshInstance3D@2421` | 1 | **mai controllata** |
-| sala_principale | `LuciSala/@Node3D@2419/@MeshInstance3D@2422` | 1 | **mai controllata** |
-| sala_principale | `LuciSala/@Node3D@2419/@MeshInstance3D@2423` | 1 | **mai controllata** |
-| sala_principale | `LuciSala/@Node3D@2425/@MeshInstance3D@2427` | 1 | **mai controllata** |
-| sala_principale | `LuciSala/@Node3D@2425/@MeshInstance3D@2428` | 1 | **mai controllata** |
-| sala_principale | `LuciSala/@Node3D@2425/@MeshInstance3D@2429` | 1 | **mai controllata** |
+| sala_principale | `LuciSala/@Node3D@2423/@MeshInstance3D@2424` | 1 | **mai controllata** |
+| sala_principale | `LuciSala/@Node3D@2423/@MeshInstance3D@2425` | 1 | **mai controllata** |
+| sala_principale | `LuciSala/@Node3D@2423/@MeshInstance3D@2426` | 1 | **mai controllata** |
+| sala_principale | `LuciSala/@Node3D@2423/@MeshInstance3D@2427` | 1 | **mai controllata** |
+| sala_principale | `LuciSala/@Node3D@2429/@MeshInstance3D@2430` | 1 | **mai controllata** |
+| sala_principale | `LuciSala/@Node3D@2429/@MeshInstance3D@2431` | 1 | **mai controllata** |
+| sala_principale | `LuciSala/@Node3D@2429/@MeshInstance3D@2432` | 1 | **mai controllata** |
+| sala_principale | `LuciSala/@Node3D@2429/@MeshInstance3D@2433` | 1 | **mai controllata** |
+| sala_principale | `LuciSala/@Node3D@2435/@MeshInstance3D@2436` | 1 | **mai controllata** |
+| sala_principale | `LuciSala/@Node3D@2435/@MeshInstance3D@2437` | 1 | **mai controllata** |
+| sala_principale | `LuciSala/@Node3D@2435/@MeshInstance3D@2438` | 1 | **mai controllata** |
+| sala_principale | `LuciSala/@Node3D@2435/@MeshInstance3D@2439` | 1 | **mai controllata** |
+| sala_principale | `LuciSala/@Node3D@2441/@MeshInstance3D@2443` | 1 | **mai controllata** |
+| sala_principale | `LuciSala/@Node3D@2441/@MeshInstance3D@2444` | 1 | **mai controllata** |
+| sala_principale | `LuciSala/@Node3D@2441/@MeshInstance3D@2445` | 1 | **mai controllata** |
+| sala_principale | `Piscina/AcquaPozza/Surface` | 1 | sì, in uno stato |
+| sala_principale | `Piscina/Pozza/Graybox/Superficie` | 1 | sì, in uno stato |
 | sala_principale | `Player/Head/Camera3D/EffettoSottacqua/UnderwaterQuad` | 1 | **mai controllata** |
 | sala_principale | `Player/Head/Camera3D/ViewModel` | 10 | **mai controllata** |
 | sala_principale | `Player/WaterPack/Aspirazione` | 2 | **mai controllata** |
-| sala_principale | `Player/WaterPack/GettoPotente/@MeshInstance3D@2712` | 1 | no: effetto o acqua, esclusi |
+| sala_principale | `Player/WaterPack/GettoPotente/@MeshInstance3D@2728` | 1 | no: effetto o acqua, esclusi |
 | sala_principale | `Risalita/BambinoCorridoioFiume/BambinoCubo` | 4 | no: creatura, si muove (la guarda il collaudo) |
 | sala_principale | `Risalita/Fiume` | 576 | sì, in uno stato |
 | sala_principale | `Risalita/Fiume/FiumeLento/Squalo/Scia` | 1 | **mai controllata** |
@@ -498,6 +541,12 @@ Le parti nascoste nel giro iniziale (compaiono più avanti, o sono le versioni s
 | sala_torre | `ObloLei/Lei/Lei/Modello/Medusa_Scheletro/Skeleton3D/Medusa_Strappo` | 1 | no: creatura, si muove (la guarda il collaudo) |
 | sala_torre | `SalaInseguimento/Lei` | 12 | no: creatura, si muove (la guarda il collaudo) |
 | sala_sottomarino | `AcquaPresa/Surface` | 1 | no: effetto o acqua, esclusi |
+| sala_sottomarino | `BambinoFinale0` | 4 | no: creatura, si muove (la guarda il collaudo) |
+| sala_sottomarino | `BambinoFinale1` | 3 | no: creatura, si muove (la guarda il collaudo) |
+| sala_sottomarino | `BambinoFinale2` | 3 | no: creatura, si muove (la guarda il collaudo) |
+| sala_sottomarino | `BambinoFinale3` | 4 | no: creatura, si muove (la guarda il collaudo) |
+| sala_sottomarino | `BambinoFinale4` | 3 | no: creatura, si muove (la guarda il collaudo) |
+| sala_sottomarino | `BambinoFinale5` | 4 | no: creatura, si muove (la guarda il collaudo) |
 | sala_sottomarino | `BambinoGalleria/BambinoAgnello` | 3 | no: creatura, si muove (la guarda il collaudo) |
 | sala_sottomarino | `LeiTunnel/Lei` | 12 | no: creatura, si muove (la guarda il collaudo) |
 
@@ -506,15 +555,21 @@ Le parti nascoste nel giro iniziale (compaiono più avanti, o sono le versioni s
 Senza le trasformazioni nel meta "trasformazioni" del nodo o della risorsa MultiMesh (vedi `_espandi_multimesh`):
 
 - `sala_principale · SalaSottomarino/Approdo/Telaio/Rivetti`
-- `sala_principale · SalaSottomarino/Approdo/Telaio/@MultiMeshInstance3D@163236`
+- `sala_principale · SalaSottomarino/Approdo/Telaio/@MultiMeshInstance3D@165477`
 - `sala_principale · SalaSottomarino/Approdo/PortelloPerno/Rivetti`
 - `sala_sottomarino · Approdo/Telaio/Rivetti`
-- `sala_sottomarino · Approdo/Telaio/@MultiMeshInstance3D@172798`
+- `sala_sottomarino · Approdo/Telaio/@MultiMeshInstance3D@196758`
 - `sala_sottomarino · Approdo/PortelloPerno/Rivetti`
 - `sala_sottomarino · Approdo/Telaio/Rivetti`
-- `sala_sottomarino · Approdo/Telaio/@MultiMeshInstance3D@176496`
+- `sala_sottomarino · Approdo/Telaio/@MultiMeshInstance3D@200472`
 - `sala_sottomarino · Approdo/PortelloPerno/Rivetti`
 - `sala_sottomarino · Approdo/Telaio/Rivetti`
-- `sala_sottomarino · Approdo/Telaio/@MultiMeshInstance3D@180194`
+- `sala_sottomarino · Approdo/Telaio/@MultiMeshInstance3D@204186`
+- `sala_sottomarino · Approdo/PortelloPerno/Rivetti`
+- `sala_sottomarino · Approdo/Telaio/Rivetti`
+- `sala_sottomarino · Approdo/Telaio/@MultiMeshInstance3D@207900`
+- `sala_sottomarino · Approdo/PortelloPerno/Rivetti`
+- `sala_sottomarino · Approdo/Telaio/Rivetti`
+- `sala_sottomarino · Approdo/Telaio/@MultiMeshInstance3D@211614`
 - `sala_sottomarino · Approdo/PortelloPerno/Rivetti`
 

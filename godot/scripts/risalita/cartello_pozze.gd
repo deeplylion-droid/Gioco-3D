@@ -18,6 +18,8 @@ const STRATO := 1 << 13
 const MISURA := Vector2(0.34, 0.46)
 const TEXTURE := "res://assets/pozze_colorate/cartello_divieto.png"
 const SPESSORE := 0.008
+## I colori dei quadratini sul cartello, da sinistra (assets_src/pozze_colorate/cartello.py).
+const QUADRATINI: Array[String] = ["viola", "arancione", "turchese"]
 
 ## Quanto sta il soffitto sopra il centro del cartello (m).
 @export var soffitto := 1.1
@@ -57,6 +59,12 @@ func _ready() -> void:
 	faccia.position = Vector3(0, 0, SPESSORE + 0.0005)
 	Strati.metti(faccia, STRATO)
 	add_child(faccia)
+	# le forme sui colori (build 0.6.0, FormeColori; spente finché l'opzione è spenta): dentro ogni quadratino a
+	# pastello la forma del suo colore (i quadratini di cartello.py: viola, arancione, turchese da sinistra, larghi 54 mm,
+	# a 92 mm uno dall'altro, col centro 175 mm sotto il centro del cartello); proiettate solo sullo strato del cartello
+	for i in QUADRATINI.size():
+		FormeColori.metti(self, Transform3D(Basis(Vector3.RIGHT, PI * 0.5), Vector3((i - 1) * 0.092, -0.175, SPESSORE + 0.0005)),
+				QUADRATINI[i], 0.05, 0.02, STRATO)
 	var f := FarettoSoffitto.monta(self, "FarettoCartelloPozze", Vector3(0, soffitto, distanza_faretto), Vector3(0, 0.02, 0),
 			Vector3(0, soffitto, 0), Color(1.0, 1.0, 1.0), energia, angolo)
 	(f.get_node(^"Luce") as SpotLight3D).shadow_enabled = ombra

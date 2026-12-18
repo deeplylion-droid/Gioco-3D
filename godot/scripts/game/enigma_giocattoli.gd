@@ -32,6 +32,15 @@ const NOMI_GIOCATTOLI := ["Paperella", "Pallone", "Balena"]
 const FILE_GIOCATTOLI := ["paperella.glb", "pallone.glb", "balena.glb"]
 const FILE_CERCHI := ["cerchio_giallo.tres", "cerchio_rosso.tres", "cerchio_blu.tres"]
 const COLORI := [Color(1.0, 0.82, 0.12), Color(0.86, 0.12, 0.1), Color(0.12, 0.36, 0.9)]
+## I colori dei cerchi per le forme sui colori (build 0.6.0, FormeColori): sole, cuore, goccia. La forma sta al centro
+## del cerchio, sul mosaico, larga [constant FORMA_MISURA] (i cerchi tengono i loro colori, GDD), e nel disegno guida
+## accanto a ogni cerchio ([constant FORME_DISEGNO]).
+const COLORI_NOMI := ["giallo", "rosso", "blu"]
+const FORMA_MISURA := 0.4
+## Nel disegno guida (uv di disegno_piscina.png): sopra il cerchio giallo e il blu, a destra del rosso (sopra il rosso
+## c'è la botola); un po' sull'alone del cerchio, così si capisce di quale è.
+const FORME_DISEGNO := [Vector2(0.16, 0.137), Vector2(0.243, 0.741), Vector2(0.318, 0.144)]
+const FORMA_DISEGNO_MISURA := 0.08
 ## Le forme dei giocattoli per le collisioni fra loro e coi bordi: raggio in pianta, altezza, pescaggio (quanto
 ## affondano galleggiando: sono mezzi pieni d'acqua).
 const RAGGI := [0.22, 0.25, 0.3]
@@ -214,6 +223,9 @@ func _costruisci() -> void:
 			piatto = _piatto(i)
 			c.add_child(piatto)
 		_piatti.append(piatto)
+		# la forma sul mosaico, al centro del cerchio: scende col piatto, sotto il giocattolo quando è al suo posto
+		FormeColori.metti_su_uv(piatto.get_node_or_null(^"Mosaico") as MeshInstance3D, Vector2(0.5, 0.5), COLORI_NOMI[i],
+				FORMA_MISURA, 0.06)
 		_altezza_piatto(i, sporgenza)
 		var g := radice_g.get_node_or_null(NOMI_GIOCATTOLI[i]) as AnimatableBody3D
 		if g == null:
@@ -247,6 +259,10 @@ func _metti_disegno() -> void:
 	else:
 		add_child(_disegno_nodo)
 	_disegno_nodo.global_transform = xf
+	var pastelli := _disegno_nodo.get_node_or_null(^"Pastelli") as MeshInstance3D
+	if pastelli:
+		for i in 3:
+			FormeColori.metti_su_uv(pastelli, FORME_DISEGNO[i], COLORI_NOMI[i], FORMA_DISEGNO_MISURA)
 
 
 ## Il disegno: il cartoncino (grigio chiaro, opaco) col disegno vero di ambienti-1 (disegno_piscina.png; se manca, un

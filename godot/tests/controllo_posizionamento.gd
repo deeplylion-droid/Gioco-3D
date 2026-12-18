@@ -70,6 +70,12 @@ const ZONE := [
 			"parti": ["Gioco/EnigmaAcquari", "Gioco/PortoneTorre", "Sala/Interattivi/sala_portone_torre"]},
 	{"scena": "res://scenes/sala_principale.tscn", "zona": "acquari", "stato": "acquari_risolti",
 			"parti": ["Gioco/EnigmaAcquari", "Gioco/PortoneTorre", "Sala/Interattivi/sala_portone_torre"]},
+	# le forme sui colori (build 0.6.0, enigmi; coordinatore del 17 dicembre: «lo stato "forme accese" entra nel
+	# controllo di posizionamento»): l'opzione accesa, le stanze della Risalita mostrate, il miscuglio deciso (torbido) e la
+	# spia della piscina accesa. Le forme sono Decal, non mesh: le guarda il controllo g) ([method _forme_colori]), in
+	# questo giro e in tutti gli altri (spente non si vedono e non c'è niente da guardare)
+	{"scena": "res://scenes/sala_principale.tscn", "zona": "sala", "stato": "forme_accese",
+			"parti": ["Risalita", "Gioco/EnigmaAcquari", "Piscina", "Tecnici"]},
 	# il tunnel del viaggio sottomarino (costruito dalla strada); i gommoni dondolano e le corde li seguono: si
 	# controllano fermi in tre istanti del dondolio (coordinatore, 24 ottobre: "galleggianti che si muovono")
 	{"scena": "res://scenes/sala/sottomarino/sala_sottomarino.tscn", "zona": "sottomarino", "stato": "sottomarino_t0"},
@@ -300,6 +306,9 @@ func _controlla_scena(z: Dictionary) -> void:
 	prima = _trovati.size()
 	_scivoli_dentro(z, mesh)
 	print("  f) scivoli che entrano in pedane, travi o sostegni: %d" % (_trovati.size() - prima))
+	prima = _trovati.size()
+	var n_forme := _forme_colori(z)
+	print("  g) forme sui colori (%d accese) senza superficie o sopra un interattivo: %d" % [n_forme, _trovati.size() - prima])
 	print("  (%.0f s)" % ((Time.get_ticks_msec() - t0) / 1000.0))
 	_radice.queue_free()
 	_corpi.clear()
@@ -476,6 +485,24 @@ func _prepara(stato: String) -> void:
 			for i in 10:
 				await get_tree().physics_frame
 			return
+	if stato == "forme_accese":
+		# (Grafica non salva: l'opzione del controllo non resta nelle impostazioni di chi lo lancia)
+		Grafica.salva_su_disco = false
+		Grafica.imposta(FormeColori.OPZIONE, true)
+		_mostra_risalita()
+		var ea := _radice.find_child("EnigmaAcquari", true, false)
+		if ea:
+			# il miscuglio deciso (la foglia e il triangolo stanno nello stesso posto): gli acquari che funzionano senza la
+			# serranda e la tappa 8, come nelle scene di prova
+			ea.set(&"serranda", null)
+			ea.set(&"tappa8", null)
+			ea.set(&"stato", EnigmaAcquari.Stato.TORBIDO)
+		var sp := _radice.find_child("SvuotaPiscina", true, false)
+		if sp:
+			sp.set(&"attivo", true)
+		for i in 30:
+			await get_tree().physics_frame
+		return
 	if stato == "tutto_visibile":
 		# tutto quello che compare più avanti (nascosto all'inizio), luci a parte
 		for n in _radice.find_children("*", "Node3D", true, false):
@@ -1508,6 +1535,59 @@ func _libero(c: Vector2i, y: float, limiti: AABB) -> bool:
 
 
 # --- c) interattivi ------------------------------------------------------------------------------------
+
+## g) Le forme sui colori accese (FormeColori: sono Decal, le altre prove guardano solo le mesh). Ognuna deve poggiare
+## su una superficie vera: lungo il suo asse, dentro il suo spessore, al centro e a 0,35 della misura verso i quattro
+## lati, una faccia di una mesh che lei prende (strati e cull_mask), se no è «sospeso»; e non deve finire sopra un
+## interattivo (una Polaroid, un pulsante, una porta, un oggetto da raccogliere): se la sua scatola tocca una mesh
+## dell'interattivo che lei prende, il caso è «coperto», sulla forma. Torna quante forme accese ha guardato.
+func _forme_colori(z: Dictionary) -> int:
+	var forme := get_tree().get_nodes_in_group(FormeColori.GRUPPO).filter(
+			func(n): return n is Decal and (n as Decal).visible and _radice.is_ancestor_of(n))
+	if forme.is_empty():
+		# (Grafica a posto per il giro dopo)
+		if Grafica.valore(FormeColori.OPZIONE):
+			Grafica.imposta(FormeColori.OPZIONE, false)
+		return 0
+	var tutte := _radice.find_children("*", "MeshInstance3D", true, false)
+	var interattivi := _radice.find_children("*", "Node3D", true, false).filter(func(n): return _e_interattivo(n))
+	for f in forme:
+		var d := f as Decal
+		var g := d.global_transform
+		var y := g.basis.y.normalized()
+		for o in [Vector2.ZERO, Vector2(0.35, 0), Vector2(-0.35, 0), Vector2(0, 0.35), Vector2(0, -0.35)]:
+			var c: Vector3 = g.origin + g.basis.x.normalized() * o.x * d.size.x + g.basis.z.normalized() * o.y * d.size.z
+			if not _sotto_la_forma(d, c + y * d.size.y * 0.5, c - y * d.size.y * 0.5, tutte):
+				_trova(z, d, "sospeso", c, "la forma sui colori (%s) lì non ha una superficie sotto" % d.get_meta(&"forma", "?"))
+				break
+		var box := g * AABB(-d.size * 0.5, d.size)
+		for i in interattivi:
+			var sue: Array = (i as Node).find_children("*", "MeshInstance3D", true, false)
+			if i is MeshInstance3D:
+				sue.append(i)
+			if sue.any(func(mi): return (mi as MeshInstance3D).mesh and ((mi as MeshInstance3D).layers & d.cull_mask) != 0 \
+					and box.intersects((mi as MeshInstance3D).global_transform * (mi as MeshInstance3D).get_aabb())):
+				# (il caso sulla forma: è lei che va spostata, e negli stati conta la parte della forma)
+				_trova(z, d, "coperto", d.global_position, "la forma sui colori finisce sopra l'interattivo %s" % _nodo(i))
+	if Grafica.valore(FormeColori.OPZIONE):
+		Grafica.imposta(FormeColori.OPZIONE, false)
+	return forme.size()
+
+
+## Vero se sul segmento [param a]-[param b] c'è una faccia di una mesh che la forma [param d] prende.
+func _sotto_la_forma(d: Decal, a: Vector3, b: Vector3, tutte: Array) -> bool:
+	for n in tutte:
+		var mi := n as MeshInstance3D
+		if mi.mesh == null or (mi.layers & d.cull_mask) == 0:
+			continue
+		if not (mi.global_transform * mi.get_aabb()).grow(0.01).intersects_segment(a, b):
+			continue
+		var tm := Posa._triangoli_di(mi.mesh)
+		var inv := mi.global_transform.affine_inverse()
+		if tm and not tm.intersect_segment(inv * a, inv * b).is_empty():
+			return true
+	return false
+
 
 func _e_interattivo(n: Node) -> bool:
 	return n is PolaroidPhoto or n is Pickup or n is PackPickup or n is Collectible or n is WaterButton \

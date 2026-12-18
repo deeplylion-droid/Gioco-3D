@@ -8,6 +8,9 @@ extends Node3D
 ## con il colore sbagliato diventa torbido: la valvola rossa sotto, colpita col getto, lo svuota col
 ## gorgo e riempie di nuovo i due colorati. I colorati non si esauriscono (WaterTank.min_fill). Finché è torbido la
 ## valvola gocciola (l'indizio).
+## Le forme sui colori (build 0.6.0, opzione «Forme sui colori», FormeColori): il sole e la goccia sulla base dei due
+## acquari colorati e sui secchielli del foglio dei bambini, la foglia sulla vasca verde del foglio; deciso il
+## miscuglio, sulla base bassa la foglia se è verde o il triangolo se è torbido ([method _forme]).
 ## I momenti:
 ## - al primo passaggio nella sala gli acquari ci sono ma vuoti, coi vetri impolverati, e le lampade del
 ##   portone sono spente (richiesta dell'utente del 21 ottobre);
@@ -71,6 +74,31 @@ var _parti_giallo := 0.0
 ## dalla bocca della flangia aperta, verso lo scarico, cade una goccia ogni tanto, col suo suono. È l'indizio che la
 ## valvola va girata (col getto). All'inizio, limpido, nel gorgo e risolto, niente gocce.
 var _gocce: WaterDripEmitter
+## Le forme del risultato del miscuglio (verde e torbido), sulla base bassa.
+var _forma_verde: Decal
+var _forma_torbida: Decal
+
+## Le forme sui colori sulla base dei due acquari alti: verso il miscuglio, di [constant FORMA_ANGOLO] gradi dal davanti,
+## a [constant FORMA_ALTEZZA] m da terra, larghe [constant FORMA_MISURA] (fra la maniglia davanti, fino a 1,05 m, e la
+## nervatura a 30 gradi; la base lì ha raggio [constant FORMA_RAGGIO]: misure del 17 dicembre sul modello vero).
+const FORMA_ANGOLO := 17.0
+const FORMA_ALTEZZA := 1.22
+const FORMA_RAGGIO := 1.095
+const FORMA_MISURA := 0.32
+## La forma del miscuglio sulla base bassa, verso la scala della pedana (a est, dove sali a versare): il punto della
+## superficie e la sua normale, nel sistema dell'acquario del miscuglio (misurati sul modello vero), larga 35 cm.
+const FORMA_MISTO := Vector3(1.547, -0.38, 0.625)
+const FORMA_MISTO_FUORI := Vector3(0.89, 0.0, 0.456)
+## Nel foglio dei bambini (uv della texture disegno_bambini.jpg): i tre secchielli, giallo, giallo e blu, e la vasca
+## verde; la forma sta sopra ognuno (accanto non c'è posto: fra i secchielli i più, sotto la freccia). Tutte nella
+## versione netta, col bordo bianco pieno come nel cartello delle pozze (anche la foglia, 16 cm: col bordo sottile, sul
+## verde della vasca, era un contorno chiaro troppo tenue; ritocco del coordinatore del 17 dicembre).
+const FORME_FOGLIO := [
+	[Vector2(0.175, 0.185), "giallo", 0.08],
+	[Vector2(0.526, 0.185), "giallo", 0.08],
+	[Vector2(0.857, 0.185), "blu", 0.08],
+	[Vector2(0.446, 0.71), "verde", 0.16],
+]
 
 
 func _ready() -> void:
@@ -109,12 +137,36 @@ func _ready() -> void:
 	for l in find_children("*", "Light3D", true, false):
 		# Le lampade del portone si accendono al buio: il blackout non le deve spegnere.
 		l.set_meta(&"risveglio_ignora", true)
+	_forme()
 	_mostra(false)
 	_aggiorna()
 	# la Polaroid 14 (la prima notte dopo il naufragio, la statua che si accende, proposta del 25 ottobre notte): per terra
 	# davanti all'acquario giallo, sotto il disegno a pastello dei bambini, come se l'avessero lasciata lì con lui
 	PolaroidPhoto.metti(self, 14, Vector3(17.25, 0.03, -20.5), -25.0)
 	_bambino_col_cubo()
+
+
+## Le forme sui colori (vedi in cima). Sulla base degli acquari alti e nel foglio ci sono sempre (con l'opzione accesa);
+## quelle del miscuglio solo col risultato deciso ([method _aggiorna]).
+func _forme() -> void:
+	for v in [[_giallo, "giallo", -FORMA_ANGOLO], [_blu, "blu", FORMA_ANGOLO]]:
+		var t := v[0] as Node3D
+		if t == null:
+			continue
+		var a := deg_to_rad(v[2] as float)
+		var fuori := Vector3(sin(a), 0.0, cos(a))
+		var p := fuori * FORMA_RAGGIO + Vector3(0.0, FORMA_ALTEZZA - t.position.y, 0.0)
+		FormeColori.metti(t, Transform3D(FormeColori.girata(fuori), p), v[1], FORMA_MISURA, 0.08)
+	if _misto:
+		var xf := Transform3D(FormeColori.girata(FORMA_MISTO_FUORI), FORMA_MISTO)
+		_forma_verde = FormeColori.metti(_misto, xf, "verde", 0.35, 0.08)
+		_forma_torbida = FormeColori.metti(_misto, xf, "torbida", 0.35, 0.08)
+		FormeColori.mostra(_forma_verde, false)
+		FormeColori.mostra(_forma_torbida, false)
+	var dis := get_node_or_null(^"Disegno/Modello") as MeshInstance3D
+	if dis:
+		for f in FORME_FOGLIO:
+			FormeColori.metti_su_uv(dis, f[0], f[1], f[2], 0.04, true)
 
 
 ## Il bambino col cubo davanti al disegno (build 0.5.0, GDD «l'apparizione agli acquari», posa di mascotte: Bambino in
@@ -195,6 +247,13 @@ func _aggiorna() -> void:
 	_giallo.suckable = attivi and stato != Stato.GORGO
 	_blu.suckable = attivi and stato != Stato.GORGO
 	_misto.accepts_water = attivi and stato == Stato.APERTO
+	# il risultato del miscuglio, deciso: verde (risolto) o torbido; nel gorgo e dopo, di nuovo niente
+	var verde := comparsi and stato == Stato.RISOLTO
+	var torbida := comparsi and stato == Stato.TORBIDO
+	if _forma_verde and verde != FormeColori.in_gioco(_forma_verde):
+		FormeColori.mostra(_forma_verde, verde)
+	if _forma_torbida and torbida != FormeColori.in_gioco(_forma_torbida):
+		FormeColori.mostra(_forma_torbida, torbida)
 	if _gocce:
 		var gocciola := attivi and stato == Stato.TORBIDO
 		if gocciola != _gocce.visible:
