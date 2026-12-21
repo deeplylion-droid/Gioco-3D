@@ -28,13 +28,24 @@ static func disegno(target: Node, by: Node) -> String:
 	var testo: String = target.get_prompt(by)
 	if testo == "":
 		return ""
-	if target is CassaforteRotelle or (target.get_parent() is CassaforteRotelle):
+	if _cassaforte(target) != null:
 		var i := String(target.name).trim_prefix("Rotella").to_int() - 1
 		return ROTELLE[i] if i >= 0 and i < ROTELLE.size() else "girare_corpo"
 	var chiave := String(target.get(&"prompt"))
 	if target is LettoreTessera and testo != chiave:
 		return "manca_tessera"
 	return String(GRUPPI.get(chiave, ""))
+
+
+## La CassaforteRotelle di [param target] (lei o un antenato: le rotelle stanno sotto lo Sportello, la cassaforte è il
+## nonno; prima si guardava solo il genitore e le rotelle restavano senza disegno, collaudo della 0.6.0), o null.
+static func _cassaforte(target: Node) -> CassaforteRotelle:
+	var n := target
+	while n != null:
+		if n is CassaforteRotelle:
+			return n
+		n = n.get_parent()
+	return null
 
 
 ## La texture di [param nome] (assets/ui/icone/<nome>.png), o null.

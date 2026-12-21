@@ -139,6 +139,11 @@ jobs:
       - name: Test del joypad in tutto il gioco (eventi finti; InputMap, ogni azione col giocatore vero, corsa a levetta premuta, sguardo con zona morta e curva, scambio di dispositivo dei tasti a schermo, scena di morte saltata con A)
         if: steps.progetto.outputs.presente == 'si'
         run: godot --headless --path godot --fixed-fps 60 --script res://tests/run.gd -- res://tests/test_joypad.gd
+      - name: Disegni dei comandi (ogni testo ha il suo disegno, le rotelle della cassaforte vera sotto lo Sportello, la keycard che manca) e il giro delle zone vere (ogni oggetto da usare ha il suo disegno)
+        if: steps.progetto.outputs.presente == 'si'
+        run: |
+          godot --headless --path godot --fixed-fps 60 --script res://tests/run.gd -- res://tests/test_disegni_comandi.gd
+          godot --headless --path godot --fixed-fps 60 --script res://tests/run.gd -- res://tests/test_disegni_zone.gd
       - name: Cartelli d'aiuto e messaggi (il messaggio mai sotto un cartello, a 16:9, 16:10, 4:3 e 21:9, tastiera e joypad; tasti scuri sul cartello)
         if: steps.progetto.outputs.presente == 'si'
         run: godot --headless --path godot --fixed-fps 60 --script res://tests/run.gd -- res://tests/test_cartelli_messaggio.gd
