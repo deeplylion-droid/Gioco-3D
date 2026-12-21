@@ -140,6 +140,10 @@ func _prepara_ambienti() -> void:
 ## che è ruotata e scalata: la lampada finiva fra 2,20 e 2,30 m, dentro il tubo delle docce lava-piedi (controllo di
 ## posizionamento del 18 dicembre).
 const LAMPADA_TORNELLI := Vector3(9.7, 2.54, -13.4)   # sotto l'ordinata sopra il centro della vasca
+## La luce della lampada resta dov'era prima (2,17 m, sotto il tubo delle docce che passa a 2,28-2,33 m): dentro la
+## lampada, salita a 2,44-2,54 m, il tubo a pochi centimetri le faceva un'ombra grande sulla vasca, che da chiara diventava
+## scura (collaudo della revisione, 21 dicembre). La luce non si vede: si vede la lampada accesa.
+const LUCE_TORNELLI := Vector3(9.7, 2.167, -13.4)
 
 
 func _lampada_tornelli() -> void:
@@ -168,7 +172,7 @@ func _lampada_tornelli() -> void:
 	luce.omni_range = 6.5
 	luce.light_volumetric_fog_energy = 0.4
 	luce.shadow_enabled = true
-	luce.position = Vector3(0.0, -0.15, 0.0)
+	luce.position = neon.transform.affine_inverse() * LUCE_TORNELLI
 	neon.add_child(luce)
 	add_child(neon)
 
