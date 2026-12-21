@@ -30,5 +30,5 @@ Controlli sulla seconda candidata 92aee53a46cd771cf61420d5c78cfbb39129897e (lavo
 
 Note della Release in docs/release/v0.6.0.md.
 
-Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01Ub9Z8mJaiFbdfRfYi8QhGz

@@ -6,7 +6,7 @@ Uso: unione.py "<titolo>" branch1,branch2,... [commit1,commit2,...]     (stampa 
 """
 import os, re, subprocess, sys, tempfile
 REPO = "/home/user/Gioco-3D"
-CODA = ("Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>\n"
+CODA = ("Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\n"
         "Claude-Session: https://claude.ai/code/session_01Ub9Z8mJaiFbdfRfYi8QhGz\n")
 NOTO = "godot/scripts/game/game_state.gd"
 
