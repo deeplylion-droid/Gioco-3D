@@ -123,6 +123,8 @@ func _run() -> void:
 		we.camera_attributes = load("res://addons/grafica/sala/attributi_camera_sala.tres")
 		radice.add_child(we)
 		pl = (load("res://scenes/player/player.tscn") as PackedScene).instantiate() as Player
+		# (fermo da subito: nella torre da sola cadeva nel vuoto e partiva la scena di morte sopra tutti gli scatti)
+		pl.process_mode = Node.PROCESS_MODE_DISABLED
 		if gruppo == "xt":
 			radice.add_child((load("res://scenes/sala/torre/sala_torre.tscn") as PackedScene).instantiate())
 			radice.add_child(pl)
@@ -228,7 +230,15 @@ func _prepara(g: String) -> void:
 				camere.append({"nome": "xt_%s_occhi" % v[0], "da": da, "a": a, "lampada": false})
 				camere.append({"nome": "xt_%s_1m" % v[0], "da": a + (da - a).normalized() * 1.0, "a": a, "lampada": true})
 		"xr":
-			_camere_auto("xr_cartello_corridoio_fiume", Vector3(-5.89, -3.9, 62.3), 0.5, 3.0)
+			var t := Vector3(-5.89, -3.9, 62.3)
+			_camere_auto("xr_cartello_corridoio_fiume", t, 0.5, 3.0)
+			# (dai lati: dal corridoio libero il cartello si vede di taglio) da 1 m in 8 direzioni dove c'è spazio
+			var sp := radice.get_world_3d().direct_space_state
+			for k in 8:
+				var d := Vector3(sin(TAU * k / 8.0), 0.0, cos(TAU * k / 8.0))
+				var h := sp.intersect_ray(PhysicsRayQueryParameters3D.create(t + d * 0.05, t + d * 1.3, Layers.WORLD))
+				if h.is_empty():
+					camere.append({"nome": "xr_cartello_1m_dir%d" % k, "da": t + d * 1.0 + Vector3.UP * 0.1, "a": t, "lampada": true})
 		"xi":
 			# la lampada dei tornelli (interni.gd LAMPADA_TORNELLI, nel nodo Interni) e la sua luce sulla vasca e sui tornelli
 			var inn := radice.get_node_or_null(^"Interni") as Node3D
@@ -261,6 +271,8 @@ func _prepara(g: String) -> void:
 					if is_nan(y):
 						continue
 					camere.append({"nome": "xe_cocci_dall_acqua_%d" % n, "da": Vector3(p.x, y + 0.25, p.z), "a": t, "lampada": false})
+					# (in piedi nell'acqua bassa: la testa fuori)
+					camere.append({"nome": "xe_cocci_dall_acqua_alto_%d" % n, "da": Vector3(p.x, y + 0.8, p.z), "a": t, "lampada": false})
 					n += 1
 					break
 				if n >= 4:
