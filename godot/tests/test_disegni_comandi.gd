@@ -72,6 +72,13 @@ func _run() -> void:
 			check(r != null and r.get_parent() != cassa and d == DisegniComandi.ROTELLE[i],
 					"cassaforte %s: rotella %d (sotto %s) → %s" % ["vera" if vera else "segnaposto", i + 1,
 					r.get_parent().name if r else "-", DisegniComandi.ROTELLE[i]], d)
+		# un'altra cosa da usare sotto la cassaforte (una da prendere dentro lo sportello) non è una rotella
+		var dentro := Interactable.new()
+		dentro.name = "Rotella9"
+		dentro.prompt = "Raccogli"
+		cassa.rotella(0).get_parent().add_child(dentro)
+		check(DisegniComandi.disegno(dentro, chi) == "prendere", "cassaforte %s: una cosa da prendere sotto lo Sportello → prendere" %
+				("vera" if vera else "segnaposto"), DisegniComandi.disegno(dentro, chi))
 		cassa.queue_free()
 		await get_tree().process_frame
 	var lettore := LettoreTessera.new()

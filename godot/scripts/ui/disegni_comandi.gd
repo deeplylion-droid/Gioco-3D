@@ -28,9 +28,9 @@ static func disegno(target: Node, by: Node) -> String:
 	var testo: String = target.get_prompt(by)
 	if testo == "":
 		return ""
-	if _cassaforte(target) != null:
-		var i := String(target.name).trim_prefix("Rotella").to_int() - 1
-		return ROTELLE[i] if i >= 0 and i < ROTELLE.size() else "girare_corpo"
+	var i := _rotella(target)
+	if i >= 0:
+		return ROTELLE[i] if i < ROTELLE.size() else "girare_corpo"
 	var chiave := String(target.get(&"prompt"))
 	if target is LettoreTessera and testo != chiave:
 		return "manca_tessera"
@@ -46,6 +46,16 @@ static func _cassaforte(target: Node) -> CassaforteRotelle:
 			return n
 		n = n.get_parent()
 	return null
+
+
+## Il numero della rotella (0, 1, 2...) se [param target] è una delle rotelle della sua CassaforteRotelle, o -1: un
+## altro oggetto da usare sotto la cassaforte (per esempio una cosa da prendere dentro) non è una rotella.
+static func _rotella(target: Node) -> int:
+	var cassa := _cassaforte(target)
+	if cassa == null:
+		return -1
+	var rotelle: Array = cassa.get(&"_rotelle")
+	return rotelle.find(target)
 
 
 ## La texture di [param nome] (assets/ui/icone/<nome>.png), o null.
