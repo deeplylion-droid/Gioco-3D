@@ -833,3 +833,4 @@ Alla ripartenza, nell'ordine:
 - Candidata: candidata.py su 790acb47 (versione 0.6.0, note uguali a build3/v0.6.0.md, già identiche a quelle della 92aee53a) → 562850e3. build.yml: 158 passi, 0 nomi doppi, timeout 240. Push alle 14:20: Build 50820921997, Prova su Vulkan 50820922050. Fine attesa: Vulkan ~16:00, Build ~17:10.
 - Collaudo: sulla 562850e3 rifà solo le tre rotelle (tastiera e joypad) e le icone della Risalita a 1080p; da lì anche il «prima» dei punti nuovi della revisione.
 - build3/unione_main_0600.txt riscritto per la terza candidata (la versione della seconda è in build3/unione_main_0600_seconda.txt).
+- (21 dic 14:53 UTC) Terza candidata, Build 50820921997: verificato da me con l'API, 76 passi success e 0 rossi; il passo nuovo 23 «Disegni dei comandi» (test_disegni_comandi + test_disegni_zone) VERDE, anche 22 joypad, 24 cartelli, 25 giro col joypad. Vulkan 50820922050: esportazione verde, partenze e debug in corso.
