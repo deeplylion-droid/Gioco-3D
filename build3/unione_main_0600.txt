@@ -23,7 +23,8 @@ terza (lavoro/correzione-rotelle 790acb47 di ambienti-1), con test_disegni_coman
 test_disegni_zone (ogni oggetto da usare delle zone vere ha il suo disegno) nella build.
 
 Controlli sulla terza candidata 562850e3c304b8961258e6c8012b58341b9b575f (lavoro/candidata-0600-terza):
-- Build del gioco, run 50820921997: DA COMPLETARE
+- Build del gioco, run 50820921997: verde, 161 passi su 161 (14:20 → 16:12 UTC; il passo della Release è saltato
+  perché non è main), compreso il passo nuovo «Disegni dei comandi» (test_disegni_comandi e test_disegni_zone).
 - Prova su Vulkan, run 50820922050: verde al primo tentativo (14:20 → 15:45 UTC). Le cinque partenze (fiume,
   inseguimento, torre, tunnel e primo_avvio dal titolo col profilo nuovo e la qualità automatica) arrivano, muoiono,
   riarrivano e restano 300 fotogrammi; i tre debug (torre, inseguimento, tunnel) con 0 oggetti liberati e 0 ERROR: BUG;

@@ -846,3 +846,9 @@ Alla ripartenza, nell'ordine:
 - Build 50820921997: 144 success, 0 rossi, al passo 145 alle 15:58 (fine attesa ~16:40-17:10).
 - Collaudo: icone della Risalita a 1080p senza difetti (lavoro/collaudo-0500 556a4526); il verdetto resta COLLAUDO SUPERATO. Ora fa il «prima» dei punti nuovi della revisione su questa candidata, poi i «dopo» sulla c3a3adc5.
 - build3/unione_main_0600.txt: resta da completare solo la riga della Build.
+
+### 21 dic 16:13 UTC — 0.6.0 UNITA IN MAIN: main = 2fa67e0ba9bc37fb4770c45bc8fe7179ecedf63f (unione della terza candidata 562850e3)
+- Build 50820921997 della terza candidata: completed/success (14:20 → 16:12), 161 success, 1 skipped (Release, solo su main). Con Vulkan 50820922050 verde e «COLLAUDO SUPERATO» (8135b369, 556a4526): le tre condizioni ci sono.
+- unisci_main.py 562850e3 build3/unione_main_0600.txt: main 3a88ef0b non si era mosso → albero della candidata, differenza 0; versione 0.6.0, note docs/release/v0.6.0.md; 260 file rispetto a main. Messaggio senza id di modello, righe di attribuzione nuove. Push alle 16:12:58: 3a88ef0b..2fa67e0b.
+- Release CI su main: Build del gioco 50843180553 (partita 16:13). Fine attesa ~18:15-18:55 UTC. Poi: verificare i tre file (exe, zip Windows, zip Linux) e il corpo della Release, link all'utente.
+- Dopo la Release: unire main in lavoro/revisione-0601 (merge, niente riscritture), rapporti del posizionamento da rigenerare se servono (ambienti-2), poi note 0.6.1, candidata della revisione, scatti «dopo» del collaudo.
