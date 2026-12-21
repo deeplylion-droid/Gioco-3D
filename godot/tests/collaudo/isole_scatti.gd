@@ -109,7 +109,7 @@ func _run() -> void:
 	Grafica.applica_preset("alto")
 	var parti := {"a": ["Sala", "LuciSala"], "d": ["Sala", "LuciSala"], "e": ["Sala", "LuciSala", "Vasche"], "f": ["Sala", "LuciSala", "Tecnici", "Interni"],
 			"b": ["Tecnici"], "g": ["Tecnici"], "c": ["Interni"], "h": ["Interni"],
-			"xi": ["Interni"], "xe": ["Sala", "LuciSala", "Vasche"], "xd": ["Sala", "LuciSala"]}
+			"xi": ["Interni"], "xe": ["Sala", "LuciSala", "Vasche"], "xd": ["Sala", "LuciSala"], "xs": ["Sala", "LuciSala"]}
 	var pl: Player = null
 	if gruppo == "xt" or gruppo == "xr":
 		# (la torre e la Risalita da sole, nelle coordinate del mondo: nel gioco stanno sotto la radice della sala senza
@@ -278,6 +278,18 @@ func _prepara(g: String) -> void:
 				if n >= 4:
 					break
 			print("IS: cocci dall'acqua: %d camere" % n)
+		"xs":
+			# la stella intera dagli occhi, in piedi sul pavimento dell'area bimbi: dritta e di sbieco
+			var m := _modello("sala_architettura.glb")
+			var tr := m.global_transform if m else Transform3D.IDENTITY
+			var t: Vector3 = tr * Vector3(-12.5, 7.0, -23.88)
+			var nrm: Vector3 = tr.basis * Vector3(0, 0, 1)
+			var lato := nrm.cross(Vector3.UP).normalized()
+			for v in [["dritta", nrm * 9.0], ["sbieco_a", nrm * 7.0 + lato * 6.0], ["sbieco_b", nrm * 7.0 - lato * 6.0]]:
+				var b: Vector3 = t + (v[1] as Vector3)
+				var y := _pav(b, 3.0)
+				camere.append({"nome": "xs_stella_occhi_%s" % v[0], "da": Vector3(b.x, (0.0 if is_nan(y) else y) + 1.6, b.z), "a": t, "lampada": false})
+				print("IS: stella dagli occhi %s: pavimento %s" % [v[0], y])
 		"xd":
 			# la stella al neon sopra l'area bimbi (centro e raggi sui distanziali), di sbieco da vicino dai due lati
 			var m := _modello("sala_architettura.glb")
