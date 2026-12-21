@@ -1,16 +1,23 @@
 extends Node
-## Controlla che la strada di risalita arredata (tappa 7 B) si percorra tutta senza incastrarsi: dalla porta
-## col maniglione della sala pompe, su per il raccordo, giù per il corridoio C2, lungo C3 fino al magazzino
-## dei gonfiabili, camminando e correndo, al centro e spostati di lato (col giocatore vero e le collisioni
-## dell'arredo). Se spostato di lato urta qualcosa, sterza verso il centro come farebbe chi gioca; fallisce
-## solo se si incastra anche così. Stampa dove si blocca.
+## Controlla che la strada di risalita di oggi si percorra tutta senza incastrarsi, a piedi: dalla porta col maniglione
+## della sala pompe, su per il raccordo, giù per il tratto basso del corridoio C2 fino alla porta di servizio (C2 è
+## chiusa più avanti dalla grata verde dell'agnellino, scelta β dell'utente del 21 ottobre), poi la scala che scende
+## verso il fiume e il corridoio fino alla porta del capannone dell'imbarco. Il fiume si fa sulla ciambella e il resto
+## (approdo, infermeria, pozze, scala di servizio, C3) lo percorre test_risalita. Camminando e correndo, al centro e
+## spostati di lato (col giocatore vero e le collisioni dell'arredo). Se spostato di lato urta qualcosa, sterza verso il
+## centro come farebbe chi gioca; fallisce solo se si incastra anche così. Stampa dove si blocca e cosa lo ferma.
+## (Prima andava verso il magazzino dei gonfiabili per C2 e C3, la strada della tappa 7 B del 16 ottobre: la grata
+## l'ha chiusa, e il test si fermava contro di lei. Giro del collaudo della 0.6.0, 21 dicembre.)
 ## Uso: godot --headless --path godot --fixed-fps 60 --script res://tests/run.gd -- res://tests/percorri_risalita.gd
 
 const LEVEL := "res://scenes/sala_principale.tscn"
-## Le tappe della strada, nelle coordinate della scena dei tecnici (come test_tappa7.gd).
-const TAPPE := [Vector3(51.6, 0, 1.4), Vector3(51.6, 0, 0.6), Vector3(51.6, 3.625, -6.2), Vector3(50.0, 3.625, -7.8),
-		Vector3(44.55, 7.25, -7.8), Vector3(44.55, 7.25, -4.0), Vector3(44.55, 9.05, 2.0), Vector3(44.55, 9.05, 15.0),
-		Vector3(30.0, 9.05, 15.0), Vector3(26.5, 9.05, 15.0), Vector3(22.5, 9.05, 15.0)]
+## Le tappe nei tecnici, nelle coordinate della loro scena (come test_tappa7.gd): dalla porta col maniglione su per il
+## raccordo fino al tratto basso di C2, davanti alla porta di servizio (nel muro est, z -5,1 della scena).
+const TAPPE_TECNICI := [Vector3(51.6, 0, 1.4), Vector3(51.6, 0, 0.6), Vector3(51.6, 3.625, -6.2), Vector3(50.0, 3.625, -7.8),
+		Vector3(44.55, 7.25, -7.8), Vector3(44.55, 7.25, -5.1)]
+## Poi i segnaposto della Risalita (risalita_gioco.gd, _scala_fiume): la porta di servizio, la cima e il fondo della
+## scala, la porta del capannone.
+const TAPPE_RISALITA := ["PortaC2", "CimaScalaFiume", "FondoScalaFiume", "PortaFiume"]
 ## Spostamento di lato rispetto al centro della strada (m).
 const LATI := [0.0, -0.2, 0.2]
 
@@ -41,20 +48,28 @@ func _run() -> void:
 	var corpi := arredo.find_children("*", "StaticBody3D", true, false).size() if arredo else 0
 	check(corpi > 100, "l'arredo ha le collisioni (%d corpi)" % corpi)
 	GameState.imposta_luci(GameState.Luci.BLACKOUT)
+	var ris: Node3D = level.get_node_or_null("Risalita")
+	check(ris != null and ris.get_node_or_null("Marker/PortaFiume") != null, "c'è la strada verso il fiume (segnaposto della Risalita)")
+	if ris == null:
+		get_tree().quit(1)
+		return
+	var tappe: Array[Vector3] = []
+	for t in TAPPE_TECNICI:
+		tappe.append(tec.to_global(t))
+	for n in TAPPE_RISALITA:
+		tappe.append((ris.get_node("Marker/" + n) as Node3D).global_position)
 	for corsa in [false, true]:
 		for lato in LATI:
 			p.teleport(tec.to_global(_m(tec, "marker_t7_inizio")) + Vector3(0, 0.05, 0), 0.0, 0.0)
 			await _frames(10)
 			var ok := true
 			var prima: Vector3 = tec.to_global(_m(tec, "marker_t7_inizio"))
-			for t in TAPPE:
-				var g := tec.to_global(t)
+			for g in tappe:
 				var d := Vector3(g.x - prima.x, 0, g.z - prima.z).normalized()
 				var lat: Vector3 = Vector3(-d.z, 0, d.x) * float(lato)
 				var arrivato := await _vai(g + lat, corsa, 1500)
 				if not arrivato and lato != 0.0:
-					# come farebbe chi gioca: sterza verso il centro della strada (per esempio intorno al
-					# mucchio di gonfiabili in C3, che occupa metà corsia); incastrato è solo chi non riparte
+					# come farebbe chi gioca: sterza verso il centro della strada; incastrato è solo chi non riparte
 					print("  aggiro verso il centro")
 					var pos := p.global_position
 					var centro: Vector3 = prima + d * d.dot(pos - prima)
@@ -97,6 +112,13 @@ func _vai(t: Vector3, corsa: bool, max_frames: int, soglia := 0.3) -> bool:
 	Input.action_release(&"sprint")
 	if not arrivato:
 		printerr("  bloccato in ", p.global_position, " andando verso ", t)
+		# cosa lo ferma: un raggio a mezza altezza verso la tappa
+		var o := p.global_position + Vector3(0, 0.9, 0)
+		var q := PhysicsRayQueryParameters3D.create(o, o + Vector3(t.x - o.x, 0, t.z - o.z).normalized() * 1.0)
+		q.exclude = [p.get_rid()]
+		var r := p.get_world_3d().direct_space_state.intersect_ray(q)
+		if not r.is_empty() and r.collider is Node:
+			printerr("  davanti: ", (r.collider as Node).get_path(), " a %.2f m" % o.distance_to(r.position))
 	return arrivato
 
 
