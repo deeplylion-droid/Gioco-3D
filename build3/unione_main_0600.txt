@@ -24,7 +24,11 @@ test_disegni_zone (ogni oggetto da usare delle zone vere ha il suo disegno) nell
 
 Controlli sulla terza candidata 562850e3c304b8961258e6c8012b58341b9b575f (lavoro/candidata-0600-terza):
 - Build del gioco, run 50820921997: DA COMPLETARE
-- Prova su Vulkan, run 50820922050: DA COMPLETARE
+- Prova su Vulkan, run 50820922050: verde al primo tentativo (14:20 → 15:45 UTC). Le cinque partenze (fiume,
+  inseguimento, torre, tunnel e primo_avvio dal titolo col profilo nuovo e la qualità automatica) arrivano, muoiono,
+  riarrivano e restano 300 fotogrammi; i tre debug (torre, inseguimento, tunnel) con 0 oggetti liberati e 0 ERROR: BUG;
+  test_strati_luci ok; nessun runner perso (rss massimo 14,5 GB nelle partenze e 13,6 GB nei debug, dentro il recinto);
+  nel log del primo_avvio 0 SCRIPT ERROR.
 - Collaudo: «COLLAUDO SUPERATO» sulla 562850e3 (lavoro/collaudo-0500 8135b369, docs/collaudo/0600/terza_562850e3/):
   le tre rotelle con tastiera e joypad, il giro della Risalita con Vulkan (0 SCRIPT ERROR), test_disegni_comandi 65 ok
   e test_disegni_zone 66 ok. Valgono dalla 92aee53a (docs/collaudo/0600/seconda_92aee53a/): cartelli coi messaggi a
