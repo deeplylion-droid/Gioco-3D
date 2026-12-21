@@ -25,7 +25,12 @@ test_disegni_zone (ogni oggetto da usare delle zone vere ha il suo disegno) nell
 Controlli sulla terza candidata 562850e3c304b8961258e6c8012b58341b9b575f (lavoro/candidata-0600-terza):
 - Build del gioco, run 50820921997: DA COMPLETARE
 - Prova su Vulkan, run 50820922050: DA COMPLETARE
-- Collaudo: DA COMPLETARE
+- Collaudo: «COLLAUDO SUPERATO» sulla 562850e3 (lavoro/collaudo-0500 8135b369, docs/collaudo/0600/terza_562850e3/):
+  le tre rotelle con tastiera e joypad, il giro della Risalita con Vulkan (0 SCRIPT ERROR), test_disegni_comandi 65 ok
+  e test_disegni_zone 66 ok. Valgono dalla 92aee53a (docs/collaudo/0600/seconda_92aee53a/): cartelli coi messaggi a
+  16:9 e 4:3, cartelli nel gioco vero, il caso della Risalita, ripartenza e morte alle pozze, serbatoio, joypad con L3;
+  dalla 9682c6c7 (docs/collaudo/0600/): icone di interni, tecnici e tunnel, forme sui colori, posizionamento, attese,
+  riscaldamento.
 
 Note della Release in docs/release/v0.6.0.md.
 
