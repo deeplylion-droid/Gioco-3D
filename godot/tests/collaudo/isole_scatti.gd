@@ -90,7 +90,8 @@ func _scatta(c: Dictionary, luce: String) -> void:
 	lamp.visible = bool(c["lampada"]) and luce == "buio"
 	if ps:
 		ps.accendi(da, a)
-	for i in 12:
+	# (l'esposizione automatica si assesta sulla vista nuova: qualche fotogramma in più)
+	for i in 40:
 		await get_tree().process_frame
 	await RenderingServer.frame_post_draw
 	get_viewport().get_texture().get_image().save_jpg(cart.path_join("%s_%s.jpg" % [c["nome"], luce]), 0.9)
@@ -206,6 +207,12 @@ func _run() -> void:
 			(n as Neon).livello = 1.0
 			fermati += 1
 	print("IS: neon che sfarfallano fermati accesi: %d" % fermati)
+	# (e il fulmine del cielo in tempesta: niente lampi durante gli scatti)
+	for n in get_tree().root.find_children("*", "Node", true, false):
+		if n is Tempesta:
+			(n as Tempesta).automatica = false
+			(n as Tempesta).set(&"_impulsi", [])
+			print("IS: tempesta %s ferma" % n.name)
 	for luce in ["accese", "buio"]:
 		GameState.imposta_luci(GameState.Luci.PRIMA_DEL_RISVEGLIO if luce == "accese" else GameState.Luci.BLACKOUT)
 		for i in 60:
@@ -287,44 +294,22 @@ func _prepara(g: String) -> void:
 					break
 			print("IS: cocci dall'acqua: %d camere" % n)
 		"xb":
-			# il condotto delle nicchie della camera delle onde visto dalla camera del giocatore attraverso la grata: la
-			# grata più vicina al pannello, e gli occhi (in piedi, 1,6 m sul pavimento) dal lato della stanza
+			# il condotto delle nicchie della camera delle onde dalla stanza, attraverso la grata (le sbarre a z -5,1 nel
+			# modello, il pannello «oltre» a -6,3, la bocca della nicchia a -2,35): gli occhi a 1,6 m sopra quello che
+			# c'è sotto (pavimento o fondo), davanti alla bocca, dritti e di lato
 			var m := radice.get_node_or_null(^"Tecnici") as Node3D
 			var tr := m.global_transform if m else Transform3D.IDENTITY
-			var sp := radice.get_world_3d().direct_space_state
 			for k in 3:
-				var pan: Vector3 = tr * Vector3(6.0 + 4.0 * k, -0.15, -6.3)
-				var grata: Vector3 = Vector3.INF
-				var gn := ""
-				for n in radice.find_children("*", "GeometryInstance3D", true, false):
-					var nome := String(n.name).to_lower()
-					if not (nome.contains("grat") or nome.contains("grigl")):
-						continue
-					var bb := (n as GeometryInstance3D).global_transform * (n as GeometryInstance3D).get_aabb()
-					var c := bb.get_center()
-					if c.distance_to(pan) < 4.0 and (grata == Vector3.INF or c.distance_to(pan) < grata.distance_to(pan)):
-						grata = c
-						gn = String((n as Node).get_path())
-				print("IS: nicchia %d: pannello %s, grata %s %s" % [k + 1, pan.snappedf(0.01), gn, str(grata.snappedf(0.01)) if grata != Vector3.INF else "-"])
-				if grata == Vector3.INF:
-					continue
-				var n_fatte := 0
-				for d in [Vector3.RIGHT, Vector3.LEFT, Vector3.FORWARD, Vector3.BACK]:
-					for dist in [1.5, 2.5]:
-						var b: Vector3 = grata + d * float(dist)
-						if b.distance_to(pan) <= grata.distance_to(pan):
-							continue
-						var hp := sp.intersect_ray(PhysicsRayQueryParameters3D.create(b + Vector3.UP * 0.5, b + Vector3.DOWN * 3.0, Layers.WORLD))
-						if hp.is_empty():
-							continue
-						var occhio: Vector3 = (hp.position as Vector3) + Vector3.UP * 1.6
-						var hs := sp.intersect_ray(PhysicsRayQueryParameters3D.create(occhio, occhio + Vector3.UP * 15.0, Layers.WORLD))
-						if hs.is_empty():
-							continue
-						camere.append({"nome": "xb_nicchia_%d_dalla_grata_%dm_%d" % [k + 1, int(dist * 10), n_fatte], "da": occhio, "a": pan, "lampada": false})
-						camere.append({"nome": "xb_nicchia_%d_grata_dritta_%dm_%d" % [k + 1, int(dist * 10), n_fatte], "da": occhio, "a": grata, "lampada": false})
-						n_fatte += 1
-						break
+				var x0 := 6.0 + 4.0 * k
+				var pan: Vector3 = tr * Vector3(x0, -0.15, -6.3)
+				var grata: Vector3 = tr * Vector3(x0, -0.15, -5.1)
+				for v in [["dritta_1m", 0.0, -1.3], ["dritta_3m", 0.0, 0.7], ["lato_a", 1.3, -0.8], ["lato_b", -1.3, -0.8]]:
+					var b: Vector3 = tr * Vector3(x0 + float(v[1]), 3.0, float(v[2]))
+					var y := _pav(b, b.y)
+					var occhio := Vector3(b.x, (b.y - 3.0 if is_nan(y) else y) + 1.6, b.z)
+					print("IS: nicchia %d %s: sotto %s, occhi %s" % [k + 1, v[0], y, occhio.snappedf(0.01)])
+					camere.append({"nome": "xb_nicchia_%d_%s_pannello" % [k + 1, v[0]], "da": occhio, "a": pan, "lampada": false})
+					camere.append({"nome": "xb_nicchia_%d_%s_grata" % [k + 1, v[0]], "da": occhio, "a": grata, "lampada": false})
 		"xs":
 			# la stella intera dagli occhi, in piedi sul pavimento dell'area bimbi: dritta e di sbieco
 			var m := _modello("sala_architettura.glb")
