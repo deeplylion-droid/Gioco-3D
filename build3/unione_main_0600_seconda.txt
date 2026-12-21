@@ -1,0 +1,34 @@
+Unione della 0.6.0 «le finiture» in main (seconda candidata 92aee53a)
+
+Dentro, rispetto alla 0.5.0:
+- il joypad in tutto il gioco (levette, L3 per correre, vibrazione, sensibilità, tasti a schermo che seguono
+  quello che si usa; la scena di morte si salta tenendo A);
+- le forme sui colori (opzione «Forme sui colori» nella scheda «Immagine»: dieci forme a pastello, una per colore,
+  in tutte le stanze);
+- il serbatoio dell'acqua sulla lancia (18 cm, anello di luce al quarto, staffa arancione);
+- gli aiuti a disegni: otto icone delle azioni col tasto, mirino che da puntino diventa anello, due cartelli;
+- le attese che uscivano dall'albero a metà (torre, sala del sottomarino, lei nel tunnel, lei dietro l'oblò) con
+  il controllo automatico tools/ci/controllo_attese_albero.py, e nella Risalita le chiamate che arrivavano con la
+  stanza delle pozze già liberata;
+- la Prova su Vulkan col gioco in un recinto di memoria (systemd-run), perché il runner non si perda più;
+- nel GDD le scelte prese dal coordinatore alla chiusura della build 2 e durante la build 3.
+
+La prima candidata 9682c6c7 aveva Build e Vulkan verdi; il collaudo ci ha trovato due difetti, corretti nella seconda:
+il cartello dei comandi copriva i messaggi («Raccolto: …») e alcuni tasti sul cartello erano troppo chiari
+(lavoro/correzione-cartelli 362e70ea, ambienti-1); uno SCRIPT ERROR nella Risalita con la stanza delle pozze tolta
+durante la posa di riscaldamento (lavoro/correzione-rifai-interrotta f6eb76be, mascotte).
+
+Controlli sulla seconda candidata 92aee53a46cd771cf61420d5c78cfbb39129897e (lavoro/candidata-0600-seconda):
+- Build del gioco, run 50265836316: verde, 160 passi su 160 (09:24 → 12:10 UTC; il passo della Release è saltato
+  perché non è main), compresi i due test nuovi: i cartelli d'aiuto coi messaggi a quattro forme dello schermo e la
+  stanza delle pozze tolta mentre lei posa.
+- Prova su Vulkan, run 50265836047: verde al primo tentativo. Le cinque partenze (fiume, inseguimento, torre, tunnel
+  e primo_avvio dal titolo col profilo nuovo e la qualità automatica) arrivano, muoiono, riarrivano e restano 300
+  fotogrammi; i tre debug (torre, inseguimento, tunnel) con 0 oggetti liberati e 0 ERROR: BUG; test_strati_luci ok;
+  nessun runner perso (rss massimo 14,5 GB nelle partenze e 13,6 GB nei debug, dentro il recinto).
+- Collaudo: DA COMPLETARE
+
+Note della Release in docs/release/v0.6.0.md.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01Ub9Z8mJaiFbdfRfYi8QhGz
