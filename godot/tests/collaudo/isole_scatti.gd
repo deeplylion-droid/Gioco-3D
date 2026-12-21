@@ -198,6 +198,14 @@ func _run() -> void:
 		f.store_string(JSON.stringify(out, " "))
 		f.close()
 		print("IS: camere salvate in %s (%d)" % [file, camere.size()])
+	# (i neon che sfarfallano, come quello dello stanzino, fermi accesi: prima e dopo si confrontano con la stessa luce)
+	var fermati := 0
+	for n in get_tree().root.find_children("*", "Node3D", true, false):
+		if n is Neon and (n as Neon).modalita == Neon.Modalita.SFARFALLA:
+			(n as Neon).modalita = Neon.Modalita.STABILE
+			(n as Neon).livello = 1.0
+			fermati += 1
+	print("IS: neon che sfarfallano fermati accesi: %d" % fermati)
 	for luce in ["accese", "buio"]:
 		GameState.imposta_luci(GameState.Luci.PRIMA_DEL_RISVEGLIO if luce == "accese" else GameState.Luci.BLACKOUT)
 		for i in 60:
