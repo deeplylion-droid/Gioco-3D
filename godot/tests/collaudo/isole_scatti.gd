@@ -108,9 +108,45 @@ func _run() -> void:
 	Grafica.salva_su_disco = false
 	Grafica.applica_preset("alto")
 	var parti := {"a": ["Sala", "LuciSala"], "d": ["Sala", "LuciSala"], "e": ["Sala", "LuciSala", "Vasche"], "f": ["Sala", "LuciSala", "Tecnici", "Interni"],
-			"b": ["Tecnici"], "g": ["Tecnici"], "c": ["Interni"], "h": ["Interni"]}
+			"b": ["Tecnici"], "g": ["Tecnici"], "c": ["Interni"], "h": ["Interni"],
+			"xi": ["Interni"], "xe": ["Sala", "LuciSala", "Vasche"], "xd": ["Sala", "LuciSala"]}
 	var pl: Player = null
-	if gruppo == "f":
+	if gruppo == "xt" or gruppo == "xr":
+		# (la torre e la Risalita da sole, nelle coordinate del mondo: nel gioco stanno sotto la radice della sala senza
+		# spostamento)
+		ps = null
+		radice = Node3D.new()
+		radice.name = "SoloTorre" if gruppo == "xt" else "SoloRisalita"
+		get_tree().root.add_child(radice)
+		var we := WorldEnvironment.new()
+		we.environment = load("res://addons/grafica/sala/ambiente_sala.tres") as Environment
+		we.camera_attributes = load("res://addons/grafica/sala/attributi_camera_sala.tres")
+		radice.add_child(we)
+		pl = (load("res://scenes/player/player.tscn") as PackedScene).instantiate() as Player
+		if gruppo == "xt":
+			radice.add_child((load("res://scenes/sala/torre/sala_torre.tscn") as PackedScene).instantiate())
+			radice.add_child(pl)
+			GameState.player = pl
+			for i in 240:
+				await get_tree().process_frame
+		else:
+			var z := (load("res://scenes/risalita/risalita.tscn") as PackedScene).instantiate() as Node3D
+			z.set(&"a_richiesta", false)
+			radice.add_child(z)
+			radice.add_child(pl)
+			GameState.player = pl
+			for i in 10:
+				await get_tree().physics_frame
+			z.call(&"carica_subito")
+			for i in 6000:
+				await get_tree().physics_frame
+				if z.get(&"fiume") != null and AttesaZone.e_pronta(&"risalita"):
+					break
+			# (il corridoio del fiume si finisce col giocatore vicino)
+			pl.teleport(Vector3(-5.89, -5.4, 60.0))
+			for i in 60 * 8:
+				await get_tree().physics_frame
+	elif gruppo == "f":
 		# (il quadro elettrico del kit sta nella sala dell'inseguimento, messo da SalaInseguimento: la sala da sola)
 		ps = null
 		radice = Node3D.new()
@@ -170,8 +206,77 @@ func _run() -> void:
 	get_tree().quit()
 
 
+## La superficie dell'acqua sotto [param p] (la vasca che lo contiene), o NAN.
+func _acqua_sotto(p: Vector3) -> float:
+	for n in radice.find_children("*", "Node3D", true, false):
+		if n.has_method(&"get_surface_global_y") and n.has_method(&"catches_point"):
+			var y: float = n.call(&"get_surface_global_y")
+			if bool(n.call(&"catches_point", Vector3(p.x, y - 0.1, p.z))):
+				return y
+	return NAN
+
+
 func _prepara(g: String) -> void:
 	match g:
+		"xt":
+			# torre: gli anelli dei tiranti a 16 lati, il manicotto, i due punti dell'intaglio (camere date, e da 1 m)
+			_camere_auto("xt_anelli_tiranti", Vector3(24.24, -1.27, -19.56), 0.5, 3.5)
+			_camere_auto("xt_manicotto", Vector3(38.06, 5.10, -15.00), 0.5, 3.5)
+			for v in [["intaglio_1", Vector3(26.73, 1.6, -21.42), Vector3(28.17, 0.0, -21.83)], ["intaglio_2", Vector3(37.0, -4.4, -12.3), Vector3(38.07, -6.4, -11.96)]]:
+				var da: Vector3 = v[1]
+				var a: Vector3 = v[2]
+				camere.append({"nome": "xt_%s_occhi" % v[0], "da": da, "a": a, "lampada": false})
+				camere.append({"nome": "xt_%s_1m" % v[0], "da": a + (da - a).normalized() * 1.0, "a": a, "lampada": true})
+		"xr":
+			_camere_auto("xr_cartello_corridoio_fiume", Vector3(-5.89, -3.9, 62.3), 0.5, 3.0)
+		"xi":
+			# la lampada dei tornelli (interni.gd LAMPADA_TORNELLI, nel nodo Interni) e la sua luce sulla vasca e sui tornelli
+			var inn := radice.get_node_or_null(^"Interni") as Node3D
+			var tr := inn.global_transform if inn else Transform3D.IDENTITY
+			var t := tr * Vector3(9.7, 2.54, -13.4)
+			var giu := tr * Vector3(9.7, 0.0, -13.4)
+			_camere_auto("xi_lampada_tornelli", t, 0.7, 3.5)
+			var sp := radice.get_world_3d().direct_space_state
+			for k in 8:
+				var d := Vector3(sin(TAU * k / 8.0), 0.0, cos(TAU * k / 8.0))
+				var h := sp.intersect_ray(PhysicsRayQueryParameters3D.create(giu + Vector3.UP * 1.6, giu + Vector3.UP * 1.6 + d * 6.0, Layers.WORLD))
+				var l := 6.0 if h.is_empty() else giu.distance_to(Vector3(h.position.x, giu.y, h.position.z))
+				if l > 3.0:
+					var da := giu + d * minf(4.0, l - 0.4) + Vector3.UP * 1.6
+					camere.append({"nome": "xi_luce_vasca_tornelli_%d" % k, "da": da, "a": giu + Vector3.UP * 0.4, "lampada": false})
+			# di fianco alla cima, sotto il soffitto: la cassa attaccata all'ordinata
+			for sgn in [1.0, -1.0]:
+				camere.append({"nome": "xi_lampada_attacco_%s" % ("a" if sgn > 0 else "b"), "da": t + tr.basis.x.normalized() * 0.8 * sgn + Vector3.DOWN * 0.15, "a": t, "lampada": true})
+		"xe":
+			# i cocci della cupola dall'acqua della vasca d'arrivo (gli occhi a 25 cm sull'acqua, verso la vasca)
+			var m := _modello("sala_architettura.glb")
+			var tr := m.global_transform if m else Transform3D.IDENTITY
+			var t := tr * Vector3(-12.463, 0.003, -2.797)
+			var n := 0
+			for k in 16:
+				var d := Vector3(sin(TAU * k / 16.0), 0.0, cos(TAU * k / 16.0))
+				for dist in [1.5, 2.5, 3.5]:
+					var p: Vector3 = t + d * float(dist)
+					var y := _acqua_sotto(p)
+					if is_nan(y):
+						continue
+					camere.append({"nome": "xe_cocci_dall_acqua_%d" % n, "da": Vector3(p.x, y + 0.25, p.z), "a": t, "lampada": false})
+					n += 1
+					break
+				if n >= 4:
+					break
+			print("IS: cocci dall'acqua: %d camere" % n)
+		"xd":
+			# la stella al neon sopra l'area bimbi (centro e raggi sui distanziali), di sbieco da vicino dai due lati
+			var m := _modello("sala_architettura.glb")
+			var tr := m.global_transform if m else Transform3D.IDENTITY
+			for v in [["stella_centro", Vector3(-12.5, 7.0, -23.88)], ["stella_raggio_est", Vector3(-11.425, 7.0, -23.88)], ["stella_raggio_su", Vector3(-12.5, 8.075, -23.88)]]:
+				var t: Vector3 = tr * (v[1] as Vector3)
+				var nrm: Vector3 = tr.basis * Vector3(0, 0, 1)
+				var lato := nrm.cross(Vector3.UP).normalized()
+				camere.append({"nome": "xd_%s_vicino" % v[0], "da": t + nrm * 0.6, "a": t, "lampada": true})
+				for sgn in [1.0, -1.0]:
+					camere.append({"nome": "xd_%s_sbieco_%s" % [v[0], "a" if sgn > 0 else "b"], "da": t + nrm * 0.25 + lato * sgn * 0.7, "a": t, "lampada": true})
 		"a":
 			var m := _modello("sala_architettura.glb")
 			var tr := m.global_transform if m else Transform3D.IDENTITY
