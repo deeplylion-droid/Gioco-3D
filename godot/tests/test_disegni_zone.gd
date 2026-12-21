@@ -80,7 +80,12 @@ func _run() -> void:
 				continue
 			visti += 1
 			var d := DisegniComandi.disegno(it, chi)
-			check(d != "" and DisegniComandi.texture(d) != null, "%s: %s «%s» → %s" % [z, scena.get_path_to(it), testo, d if d != "" else "NIENTE"])
+			# (per i testi di GRUPPI il disegno dev'essere proprio il loro, non uno qualunque)
+			var chiave := String(it.get(&"prompt"))
+			var giusto: bool = d != "" and DisegniComandi.texture(d) != null
+			if DisegniComandi.GRUPPI.has(chiave) and not (it is LettoreTessera):
+				giusto = giusto and d == DisegniComandi.GRUPPI[chiave]
+			check(giusto, "%s: %s «%s» → %s" % [z, scena.get_path_to(it), testo, d if d != "" else "NIENTE"])
 		# (la stanza delle pozze e il tunnel non hanno niente da usare con E; i tecnici da soli nemmeno: le loro porte
 		# sono nella sala)
 		check(visti > 0 or z in SENZA, "%s: oggetti da usare trovati: %d" % [z, visti])
