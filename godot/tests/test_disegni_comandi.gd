@@ -56,15 +56,24 @@ func _run() -> void:
 		cosa.prompt = t
 		check(DisegniComandi.disegno(cosa, chi) == DisegniComandi.GRUPPI[t], "Interactable «%s»" % t)
 		cosa.free()
-	var cassa := CassaforteRotelle.new()
-	for i in 3:
-		var r := Interactable.new()
-		r.name = "Rotella%d" % (i + 1)
-		r.prompt = "Gira la rotella (%s)" % ["testa", "corpo", "coda"][i]
-		cassa.add_child(r)
-		check(DisegniComandi.disegno(r, chi) == DisegniComandi.ROTELLE[i], "rotella %d → %s" % [i + 1, DisegniComandi.ROTELLE[i]],
-				DisegniComandi.disegno(r, chi))
-	cassa.free()
+	# la cassaforte vera, nell'albero (_ready: le rotelle sotto lo Sportello), col segnaposto e con lo sportello vero
+	# dell'infermeria (prima il test metteva le rotelle figlie dirette e non vedeva il difetto del collaudo della 0.6.0)
+	for vera in [false, true]:
+		var cassa := CassaforteRotelle.new()
+		if vera:
+			cassa.mostra_segnaposto = false
+			cassa.modello_sportello = load("res://assets/infermeria/sportello_cassaforte_N.glb")
+			cassa.cifre_tex = load("res://assets/infermeria/texture/rotella_cifre.jpg")
+		add_child(cassa)
+		await get_tree().process_frame
+		for i in 3:
+			var r := cassa.rotella(i)
+			var d := DisegniComandi.disegno(r, chi)
+			check(r != null and r.get_parent() != cassa and d == DisegniComandi.ROTELLE[i],
+					"cassaforte %s: rotella %d (sotto %s) → %s" % ["vera" if vera else "segnaposto", i + 1,
+					r.get_parent().name if r else "-", DisegniComandi.ROTELLE[i]], d)
+		cassa.queue_free()
+		await get_tree().process_frame
 	var lettore := LettoreTessera.new()
 	check(DisegniComandi.disegno(lettore, chi) == "manca_tessera", "lettore senza keycard → manca_tessera",
 			DisegniComandi.disegno(lettore, chi))
