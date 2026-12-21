@@ -1,0 +1,57 @@
+Collaudo 0.6.0, terza candidata 562850e3
+
+== rotelle, senza schermo (rotelle_diag.gd)
+RD: cassaforte /root/@Node3D@33/Risalita/Infermeria/Cassaforte
+RD: rotella 1: genitore Sportello, nonno Cassaforte, abilitata true, disegno diretto «girare_testa»
+RD:   fronte +1 0.8 m: colpito /root/@Node3D@33/Risalita/Infermeria/Cassaforte/Sportello/Rotella1, bersaglio /root/@Node3D@33/Risalita/Infermeria/Cassaforte/Sportello/Rotella1, disegno HUD «girare_testa»
+RD:   fronte +1 1.1 m: colpito /root/@Node3D@33/Risalita/Infermeria/Cassaforte/Sportello/Rotella1, bersaglio /root/@Node3D@33/Risalita/Infermeria/Cassaforte/Sportello/Rotella1, disegno HUD «girare_testa»
+RD:   fronte +1 1.4 m: colpito /root/@Node3D@33/Risalita/Infermeria/Cassaforte/Sportello/Rotella1, bersaglio /root/@Node3D@33/Risalita/Infermeria/Cassaforte/Sportello/Rotella1, disegno HUD «girare_testa»
+RD:   fronte -1 0.8 m: niente pavimento
+RD:   fronte -1 1.1 m: niente pavimento
+RD:   fronte -1 1.4 m: niente pavimento
+RD: rotella 2: genitore Sportello, nonno Cassaforte, abilitata true, disegno diretto «girare_corpo»
+RD:   fronte +1 0.8 m: colpito /root/@Node3D@33/Risalita/Infermeria/Cassaforte/Sportello/Rotella2, bersaglio /root/@Node3D@33/Risalita/Infermeria/Cassaforte/Sportello/Rotella2, disegno HUD «girare_corpo»
+RD:   fronte +1 1.1 m: colpito /root/@Node3D@33/Risalita/Infermeria/Cassaforte/Sportello/Rotella2, bersaglio /root/@Node3D@33/Risalita/Infermeria/Cassaforte/Sportello/Rotella2, disegno HUD «girare_corpo»
+RD:   fronte +1 1.4 m: colpito /root/@Node3D@33/Risalita/Infermeria/Cassaforte/Sportello/Rotella2, bersaglio /root/@Node3D@33/Risalita/Infermeria/Cassaforte/Sportello/Rotella2, disegno HUD «girare_corpo»
+RD:   fronte -1 0.8 m: niente pavimento
+RD:   fronte -1 1.1 m: niente pavimento
+RD:   fronte -1 1.4 m: niente pavimento
+RD: rotella 3: genitore Sportello, nonno Cassaforte, abilitata true, disegno diretto «girare_coda»
+RD:   fronte +1 0.8 m: colpito /root/@Node3D@33/Risalita/Infermeria/Cassaforte/Sportello/Rotella3, bersaglio /root/@Node3D@33/Risalita/Infermeria/Cassaforte/Sportello/Rotella3, disegno HUD «girare_coda»
+RD:   fronte +1 1.1 m: colpito /root/@Node3D@33/Risalita/Infermeria/Cassaforte/Sportello/Rotella3, bersaglio /root/@Node3D@33/Risalita/Infermeria/Cassaforte/Sportello/Rotella3, disegno HUD «girare_coda»
+RD:   fronte +1 1.4 m: colpito /root/@Node3D@33/Risalita/Infermeria/Cassaforte/Sportello/Rotella3, bersaglio /root/@Node3D@33/Risalita/Infermeria/Cassaforte/Sportello/Rotella3, disegno HUD «girare_coda»
+RD:   fronte -1 0.8 m: niente pavimento
+RD:   fronte -1 1.1 m: niente pavimento
+RD:   fronte -1 1.4 m: niente pavimento
+RD: finito
+SCRIPT ERROR: 0
+
+== icone della Risalita con Vulkan, 1280x720 (icone_scatti.gd risalita): SCRIPT ERROR 0
+IC: imbarco: Sali 1
+IC: salire_ciambella (/root/SoloRisalita/Risalita/Fiume/FiumeLento/Ciambella/Sali): disegno salire (atteso salire)
+IC: infermeria: cassetti 10, cassaforte 1, negatoscopio 1
+IC: aprire_cassetto (/root/SoloRisalita/Risalita/Infermeria/Cassetto11): disegno aprire (atteso aprire)
+IC: rotella_1 (/root/SoloRisalita/Risalita/Infermeria/Cassaforte/Sportello/Rotella1): disegno girare_testa (atteso girare_testa)
+IC: rotella_2 (/root/SoloRisalita/Risalita/Infermeria/Cassaforte/Sportello/Rotella2): disegno girare_corpo (atteso girare_corpo)
+IC: rotella_3 (/root/SoloRisalita/Risalita/Infermeria/Cassaforte/Sportello/Rotella3): disegno girare_coda (atteso girare_coda)
+IC: appoggiare_radiografia (/root/SoloRisalita/Risalita/Infermeria/Negatoscopio): disegno appoggiare (atteso appoggiare)
+IC: riassunto
+IC:   salire_ciambella_tastiera: disegno salire, tasto «E», joypad false, 1280x720
+IC:   salire_ciambella_joypad: disegno salire, tasto «X», joypad true, 1280x720
+IC:   aprire_cassetto_tastiera: disegno aprire, tasto «E», joypad false, 1280x720
+IC:   aprire_cassetto_joypad: disegno aprire, tasto «X», joypad true, 1280x720
+IC:   rotella_1_tastiera: disegno girare_testa, tasto «E», joypad false, 1280x720
+IC:   rotella_1_joypad: disegno girare_testa, tasto «X», joypad true, 1280x720
+IC:   rotella_2_tastiera: disegno girare_corpo, tasto «E», joypad false, 1280x720
+IC:   rotella_2_joypad: disegno girare_corpo, tasto «X», joypad true, 1280x720
+IC:   rotella_3_tastiera: disegno girare_coda, tasto «E», joypad false, 1280x720
+IC:   rotella_3_joypad: disegno girare_coda, tasto «X», joypad true, 1280x720
+IC:   appoggiare_radiografia_tastiera: disegno appoggiare, tasto «E», joypad false, 1280x720
+IC:   appoggiare_radiografia_joypad: disegno appoggiare, tasto «X», joypad true, 1280x720
+IC: finito
+
+== test_disegni_comandi
+RISULTATO: 65 controlli ok, 0 falliti
+
+== test_disegni_zone
+RISULTATO: 66 controlli ok, 0 falliti
