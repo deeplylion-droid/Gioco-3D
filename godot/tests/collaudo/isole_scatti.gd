@@ -112,7 +112,7 @@ func _run() -> void:
 			"b": ["Tecnici"], "g": ["Tecnici"], "c": ["Interni"], "h": ["Interni"],
 			"xi": ["Interni"], "xe": ["Sala", "LuciSala", "Vasche"], "xd": ["Sala", "LuciSala"], "xs": ["Sala", "LuciSala"], "xb": ["Tecnici"]}
 	var pl: Player = null
-	if gruppo == "xt" or gruppo == "xr":
+	if gruppo == "xt" or gruppo == "xr" or gruppo == "xo":
 		# (la torre e la Risalita da sole, nelle coordinate del mondo: nel gioco stanno sotto la radice della sala senza
 		# spostamento)
 		ps = null
@@ -145,8 +145,8 @@ func _run() -> void:
 				await get_tree().physics_frame
 				if z.get(&"fiume") != null and AttesaZone.e_pronta(&"risalita"):
 					break
-			# (il corridoio del fiume si finisce col giocatore vicino)
-			pl.teleport(Vector3(-5.89, -5.4, 60.0))
+			# (il corridoio del fiume si finisce col giocatore vicino; per l'oblò del personale, vicino a lui)
+			pl.teleport(Vector3(-5.89, -5.4, 60.0) if gruppo == "xr" else Vector3(-34.5, -5.4, 49.5))
 			for i in 60 * 8:
 				await get_tree().physics_frame
 	elif gruppo == "f":
@@ -310,6 +310,13 @@ func _prepara(g: String) -> void:
 					print("IS: nicchia %d %s: sotto %s, occhi %s" % [k + 1, v[0], y, occhio.snappedf(0.01)])
 					camere.append({"nome": "xb_nicchia_%d_%s_pannello" % [k + 1, v[0]], "da": occhio, "a": pan, "lampada": false})
 					camere.append({"nome": "xb_nicchia_%d_%s_grata" % [k + 1, v[0]], "da": occhio, "a": grata, "lampada": false})
+		"xo":
+			# l'oblò del personale della Risalita (vetro a x -36,19, flangia a -35,99, guarda verso +x): di sbieco da vicino
+			# e dagli occhi, per vedere se passa luce dalla fessura fra la piastra e il muro (luci vere)
+			var t := Vector3(-36.0, -3.9, 49.6)
+			for v in [["sbieco_a_1m", Vector3(0.75, 0.0, 0.65)], ["sbieco_b_1m", Vector3(0.75, 0.0, -0.65)], ["radente_a", Vector3(0.25, 0.1, 1.1)],
+					["radente_b", Vector3(0.25, 0.1, -1.1)], ["occhi_2m", Vector3(1.9, 0.3, 0.6)]]:
+				camere.append({"nome": "xo_oblo_personale_%s" % v[0], "da": t + (v[1] as Vector3), "a": t, "lampada": false})
 		"xs":
 			# la stella intera dagli occhi, in piedi sul pavimento dell'area bimbi: dritta e di sbieco
 			var m := _modello("sala_architettura.glb")
