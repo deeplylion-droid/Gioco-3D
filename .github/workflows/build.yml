@@ -94,6 +94,10 @@ jobs:
           python3 tools/ci/controllo_attese.py --prova
           python3 tools/ci/controllo_attese.py
 
+      - name: Attese a fotogrammi nei cicli fuori dall'albero (ogni await get_tree() in un ciclo ha is_inside_tree() o aspetta dall'albero del gioco, tranne i casi ammessi)
+        if: steps.progetto.outputs.presente == 'si'
+        run: python3 tools/ci/controllo_attese_albero.py
+
       - name: Strati e maschere delle luci cambiati solo con Strati (un cambio diretto lascia le mesh attaccate alle luci, il segfault delle ripartenze; le eccezioni scritte sulla riga)
         if: steps.progetto.outputs.presente == 'si'
         run: |
@@ -131,6 +135,23 @@ jobs:
       - name: Test del menu (titolo, caricamento, pausa)
         if: steps.progetto.outputs.presente == 'si'
         run: godot --headless --path godot --fixed-fps 60 --script res://tests/run.gd -- res://tests/test_menu.gd
+
+      - name: Test del joypad in tutto il gioco (eventi finti; InputMap, ogni azione col giocatore vero, corsa a levetta premuta, sguardo con zona morta e curva, scambio di dispositivo dei tasti a schermo, scena di morte saltata con A)
+        if: steps.progetto.outputs.presente == 'si'
+        run: godot --headless --path godot --fixed-fps 60 --script res://tests/run.gd -- res://tests/test_joypad.gd
+      - name: Disegni dei comandi (ogni testo ha il suo disegno, le rotelle della cassaforte vera sotto lo Sportello, la keycard che manca) e il giro delle zone vere (ogni oggetto da usare ha il suo disegno)
+        if: steps.progetto.outputs.presente == 'si'
+        run: |
+          godot --headless --path godot --fixed-fps 60 --script res://tests/run.gd -- res://tests/test_disegni_comandi.gd
+          godot --headless --path godot --fixed-fps 60 --script res://tests/run.gd -- res://tests/test_disegni_zone.gd
+      - name: Cartelli d'aiuto e messaggi (il messaggio mai sotto un cartello, a 16:9, 16:10, 4:3 e 21:9, tastiera e joypad; tasti scuri sul cartello)
+        if: steps.progetto.outputs.presente == 'si'
+        run: godot --headless --path godot --fixed-fps 60 --script res://tests/run.gd -- res://tests/test_cartelli_messaggio.gd
+
+      - name: Giro col solo joypad nel gioco vero (titolo, spot, caricamento, sala, pausa e album, una morte, visore delle Polaroid, riepilogo del capitolo; nessun tasto della tastiera né del mouse)
+        if: steps.progetto.outputs.presente == 'si'
+        timeout-minutes: 30
+        run: godot --headless --path godot --fixed-fps 60 --script res://tests/run.gd -- res://tests/test_joypad_giro.gd
 
       - name: Test della schermata di caricamento con Jilly (il video in ciclo dietro i testi, per tutte le entrate; la memoria non cresce)
         if: steps.progetto.outputs.presente == 'si'
@@ -438,6 +459,11 @@ jobs:
         if: steps.progetto.outputs.presente == 'si'
         run: godot --headless --path godot --fixed-fps 60 --script res://tests/run.gd -- res://tests/test_acquari.gd
 
+      - name: Test delle forme sui colori (0.6.0; spente all'inizio e nessuna si vede; accese, ogni elemento colorato dell'elenco ha la sua forma, lo stesso colore la stessa forma dappertutto, tutte su una superficie vera; miscuglio e spia secondo l'enigma; spente e riaccese a partita in corso)
+        if: steps.progetto.outputs.presente == 'si'
+        timeout-minutes: 15
+        run: godot --headless --path godot --fixed-fps 60 --script res://tests/run.gd -- res://tests/test_forme_colori.gd
+
       - name: Test del bambino col cubo agli acquari (build 0.5.0; a 1,2 m dal vetro sotto il disegno, solo con gli acquari che funzionano e non risolti, mai sotto gli occhi, a 6 m gira la testa e dopo un secondo scappa, il pastello resta per terra, una volta sola)
         if: steps.progetto.outputs.presente == 'si'
         run: godot --headless --path godot --fixed-fps 60 --script res://tests/run.gd -- res://tests/test_bambino_acquari.gd
@@ -508,10 +534,12 @@ jobs:
           tools/ci/senza_bug.sh xvfb-run -a -s "-screen 0 320x180x24" godot --path godot --rendering-driver vulkan --resolution 320x180 --script res://tests/run.gd -- res://tests/test_riscaldamento_pipeline.gd
           tools/ci/senza_bug.sh xvfb-run -a -s "-screen 0 320x180x24" godot --path godot --rendering-driver vulkan --resolution 320x180 --script res://tests/run.gd -- res://tests/test_effetti_primo_uso.gd
           tools/ci/senza_bug.sh xvfb-run -a -s "-screen 0 320x180x24" godot --path godot --rendering-driver vulkan --resolution 320x180 --script res://tests/run.gd -- res://tests/test_oblo_leggeri.gd
+          tools/ci/senza_bug.sh xvfb-run -a -s "-screen 0 320x180x24" godot --path godot --rendering-driver vulkan --resolution 320x180 --script res://tests/run.gd -- res://tests/test_attese_fuori_albero.gd 2>&1 | tee /tmp/attese_albero_vulkan.log; test ${PIPESTATUS[0]} -eq 0
+          ! grep -q "SCRIPT ERROR" /tmp/attese_albero_vulkan.log
           tools/ci/senza_bug.sh xvfb-run -a -s "-screen 0 320x180x24" godot --path godot --rendering-driver vulkan --resolution 320x180 --script res://tests/run.gd -- res://tests/test_tunnel_posto_pipeline.gd
-          # (lo stesso col pool a 2 thread, il caso che con sei compiti del tunnel insieme si bloccava: il runner ne ha 4)
+          # (lo stesso col pool a 2 thread e 2 giri, il caso che con sei compiti del tunnel insieme si bloccava: il runner ne ha 4)
           printf '[threading]\n\nworker_pool/max_threads=2\n' > godot/override.cfg
-          tools/ci/senza_bug.sh xvfb-run -a -s "-screen 0 320x180x24" godot --path godot --rendering-driver vulkan --resolution 320x180 --script res://tests/run.gd -- res://tests/test_tunnel_posto_pipeline.gd
+          GIRI=2 tools/ci/senza_bug.sh xvfb-run -a -s "-screen 0 320x180x24" godot --path godot --rendering-driver vulkan --resolution 320x180 --script res://tests/run.gd -- res://tests/test_tunnel_posto_pipeline.gd
           rm godot/override.cfg
 
       - name: Test dell'attesa delle zone (thread rallentato apposta; la porta aspetta, niente fotogrammi sopra 100 ms)
@@ -586,6 +614,13 @@ jobs:
         timeout-minutes: 10
         run: godot --headless --path godot --script res://tests/run.gd -- res://tests/test_tunnel_posto_bassa.gd
 
+      - name: Test delle attese che escono dall'albero a metà (torre, finale del tunnel, oblò; niente SCRIPT ERROR, la funzione arriva in fondo)
+        if: steps.progetto.outputs.presente == 'si'
+        timeout-minutes: 15
+        run: |
+          godot --headless --path godot --script res://tests/run.gd -- res://tests/test_attese_fuori_albero.gd 2>&1 | tee /tmp/attese_albero.log; test ${PIPESTATUS[0]} -eq 0
+          ! grep -q "SCRIPT ERROR" /tmp/attese_albero.log
+
       - name: Test del prototipo del fiume lento
         if: steps.progetto.outputs.presente == 'si'
         run: godot --headless --path godot --fixed-fps 60 --script res://tests/run.gd -- res://tests/test_fiume.gd
@@ -609,6 +644,10 @@ jobs:
       - name: Test della risalita caricata più tardi (memoria)
         if: steps.progetto.outputs.presente == 'si'
         run: godot --headless --path godot --fixed-fps 60 --script res://tests/run.gd -- res://tests/test_risalita_tardi.gd
+
+      - name: Test della stanza delle pozze tolta mentre lei posa per il riscaldamento (niente errori coi nodi già liberati)
+        if: steps.progetto.outputs.presente == 'si'
+        run: godot --headless --path godot --fixed-fps 60 --script res://tests/run.gd -- res://tests/test_risalita_stanza_tolta.gd
 
       - name: Test della Polaroid 16 col fiume costruito nascosto e fermo a lungo (si appoggia quando la stanza si riaccende)
         if: steps.progetto.outputs.presente == 'si'

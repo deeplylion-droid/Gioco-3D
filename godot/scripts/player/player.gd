@@ -59,6 +59,14 @@ const BODY_SIDES := 16
 @export_range(0.01, 0.6, 0.005) var mouse_sensitivity := 0.12
 @export var invert_y := false
 @export_range(45.0, 89.9) var max_pitch_degrees := 88.0
+## Levetta destra del joypad (azioni guarda_*): la zona morta (radiale, sulla lunghezza della levetta), la curva di
+## risposta (la parte fuori dalla zona morta, da 0 a 1, elevata a questo esponente: piano vicino al centro per mirare,
+## veloce in fondo) e la velocità con la levetta tutta spinta, in gradi al secondo (per la sensibilità 1 delle opzioni).
+@export_range(0.0, 0.6, 0.01) var zona_morta_levetta := 0.2
+@export_range(1.0, 4.0, 0.1) var curva_levetta := 2.0
+@export_range(30.0, 400.0, 5.0) var velocita_levetta := 150.0
+## In verticale la levetta gira più piano (in orizzontale ci si gira, in verticale si mira).
+@export_range(0.2, 1.0, 0.05) var levetta_verticale := 0.7
 
 @export_group("Movimento")
 @export var walk_speed := 3.4
@@ -177,6 +185,10 @@ var _phase_prev := 0.0
 var _bob_weight := 0.0
 ## Moltiplicatore della sensibilità del mouse scelto nelle opzioni.
 var _sensitivity_scale := 1.0
+## La sensibilità della levetta dalle opzioni (moltiplicatore).
+var _sensibilita_levetta := 1.0
+## Col joypad premere la levetta sinistra fa correre finché la levetta non torna al centro (non si tiene premuta).
+var _corsa_levetta := false
 var _bob_prev := 0.0
 var _land_offset := 0.0
 var _land_prev := 0.0
@@ -231,6 +243,8 @@ func _ready() -> void:
 	if interactor:
 		interactor.setup(self)
 	add_child(SlideFx.new(self))
+	# la vibrazione del joypad: al morso e alla presa, e a impulsi quando lei è vicina
+	add_child(Vibrazione.new())
 	_update_head(1.0)
 	GameState.register_player(self)
 	# Sensibilità, asse Y invertito e oscillazione della camera dalla scheda Controlli delle
@@ -252,6 +266,9 @@ func _read_controls() -> void:
 	var sens: Variant = g.call(&"valore", "sensibilita_mouse")
 	if sens != null:
 		_sensitivity_scale = float(sens)
+	var sl: Variant = g.call(&"valore", "sensibilita_levetta")
+	if sl != null:
+		_sensibilita_levetta = float(sl)
 	var inv: Variant = g.call(&"valore", "inverti_y")
 	if inv != null:
 		invert_y = bool(inv)
@@ -263,6 +280,9 @@ func _read_controls() -> void:
 func _unhandled_input(event: InputEvent) -> void:
 	if not input_enabled:
 		return
+	# (col joypad la corsa resta accesa dopo la pressione della levetta, finché la levetta non torna al centro)
+	if event is InputEventJoypadButton and event.is_action_pressed(&"sprint"):
+		_corsa_levetta = true
 	var motion := event as InputEventMouseMotion
 	if motion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
 		var d := motion.screen_relative * deg_to_rad(mouse_sensitivity * _sensitivity_scale)
@@ -319,8 +339,40 @@ func teleport(pos: Vector3, new_yaw := yaw, new_pitch := 0.0) -> void:
 	_update_head(1.0)
 
 
-func _process(_delta: float) -> void:
+func _process(delta: float) -> void:
+	_guarda_con_la_levetta(delta)
 	_update_head(Engine.get_physics_interpolation_fraction())
+
+
+## Lo sguardo con la levetta destra: zona morta radiale, curva non lineare, gradi al secondo (asse Y invertito e
+## sensibilità dalle opzioni). Il mouse resta in _unhandled_input.
+func _guarda_con_la_levetta(delta: float) -> void:
+	if not input_enabled:
+		return
+	var v := Input.get_vector(&"guarda_sinistra", &"guarda_destra", &"guarda_su", &"guarda_giu", 0.0)
+	var d := levetta_curva(v, zona_morta_levetta, curva_levetta)
+	if d == Vector2.ZERO:
+		return
+	var vel := deg_to_rad(velocita_levetta * _sensibilita_levetta) * delta
+	yaw = wrapf(yaw - d.x * vel, -PI, PI)
+	var dy := d.y * vel * levetta_verticale
+	pitch += dy if invert_y else -dy
+	pitch = clampf(pitch, -deg_to_rad(max_pitch_degrees), deg_to_rad(max_pitch_degrees))
+
+
+## La levetta [param v] dopo la zona morta radiale [param zona] e la curva [param esponente]: stessa direzione,
+## lunghezza 0 dentro la zona morta, poi da 0 a 1 elevata all'esponente.
+static func levetta_curva(v: Vector2, zona: float, esponente: float) -> Vector2:
+	var l := minf(v.length(), 1.0)
+	if l <= zona:
+		return Vector2.ZERO
+	var k := pow((l - zona) / (1.0 - zona), esponente)
+	return v / v.length() * k
+
+
+## Si corre: col tasto della corsa tenuto (tastiera) o dopo aver premuto la levetta sinistra (joypad).
+func sta_correndo() -> bool:
+	return input_enabled and (Input.is_action_pressed(&"sprint") or _corsa_levetta)
 
 
 ## Ondeggiamento del passo attuale (x laterale, y verticale), per l'oggetto in mano.
@@ -388,8 +440,13 @@ func _physics_process(delta: float) -> void:
 
 func _move_input() -> Vector2:
 	if not input_enabled:
+		_corsa_levetta = false
 		return Vector2.ZERO
-	return Input.get_vector("move_left", "move_right", "move_forward", "move_back")
+	var v := Input.get_vector("move_left", "move_right", "move_forward", "move_back")
+	# (la corsa col joypad finisce quando la levetta torna al centro)
+	if _corsa_levetta and v.length() < 0.2:
+		_corsa_levetta = false
+	return v
 
 
 func _move_on_ground(delta: float) -> void:
@@ -437,7 +494,7 @@ func _max_speed(input: Vector2) -> float:
 	var v := walk_speed
 	if is_crouching:
 		v = crouch_speed
-	elif input_enabled and Input.is_action_pressed("sprint") and input.y <= 0.0 and input.length() > 0.1:
+	elif sta_correndo() and input.y <= 0.0 and input.length() > 0.1:
 		v = run_speed
 	# a guado (l'acqua del canale del tunnel sottomarino, al ginocchio) si va piano, anche di corsa
 	for area in sensor.get_overlapping_areas():

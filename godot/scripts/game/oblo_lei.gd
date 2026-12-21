@@ -820,9 +820,14 @@ func giro_nella_sua_luce(principale: Viewport, fotogrammi := 2) -> void:
 		cam.fov = gioc.camera.fov
 		cam.global_transform = gioc.camera.global_transform
 		for i in fotogrammi + 1:
+			# (l'oblò esce dalla scena a metà: si smette, e la luce e la vista si liberano lo stesso)
+			if not is_inside_tree():
+				break
 			await get_tree().process_frame
 			RiscaldamentoShader.segno("giro_nella_sua_luce: occhi del giocatore, fotogramma %d" % i)
-		luce.queue_free()
+		# (se a metà è sparita la camera del giocatore, un cambio di scena, la luce se n'è andata con lei: mascotte)
+		if is_instance_valid(luce):
+			luce.queue_free()
 	sv.queue_free()
 
 

@@ -897,11 +897,14 @@ func _metti_infermeria(scena_infermeria: PackedScene, f: Node3D, dopo: bool) -> 
 ## pipeline nel fotogramma in cui esce). Solo lei e la sua luce vanno sullo strato fuori vista (la camera del gioco
 ## non le vede); la camera fuori vista vede anche gli strati della stanza, che resta dov'è e come si vede: niente
 ## sparisce, anche se la ripartenza sta già schiarendo. [member riscaldo_pozze] è vero intanto (per i test).
-func _riscalda_lei_delle_pozze(n: Node3D) -> void:
-	if Engine.is_editor_hint() or n == null or not n.is_inside_tree():
+## [param n] senza tipo (come RiscaldamentoShader._rimetti): con un parametro tipizzato una chiamata con la stanza già
+## liberata fallisce prima del controllo ("previously freed"; collaudo della 0.6.0, 18 dicembre).
+func _riscalda_lei_delle_pozze(n: Variant) -> void:
+	if Engine.is_editor_hint() or not is_instance_valid(n) or not (n as Node3D).is_inside_tree():
 		return
 	riscaldo_pozze = true
-	await riscalda_stanza_pozze(n, get_viewport())
+	await riscalda_stanza_pozze(n as Node3D, get_viewport())
+	# (intanto la stanza può essere stata tolta: il giocatore lontano, _togli_stanze)
 	if is_instance_valid(self):
 		riscaldo_pozze = false
 		_rifai_se_interrotta(n)
@@ -909,9 +912,10 @@ func _riscalda_lei_delle_pozze(n: Node3D) -> void:
 
 ## Se la posa di lei nelle pozze è stata chiusa prima del tempo (un altro specchio l'ha chiamata:
 ## AcquaDiLei.posa_interrotta), il riscaldamento è rimasto a metà: si rifà quando lei è di nuovo libera, se la stanza
-## c'è ancora (al più per un minuto; mascotte, 17 dicembre).
-func _rifai_se_interrotta(n: Node3D) -> void:
-	var lp := _lei_delle_pozze(n) if is_instance_valid(n) else null
+## c'è ancora (al più per un minuto; mascotte, 17 dicembre). [param n] senza tipo: si chiama dopo un await e con
+## call_deferred, quando la stanza può essere già liberata (collaudo della 0.6.0, 18 dicembre).
+func _rifai_se_interrotta(n: Variant) -> void:
+	var lp := _lei_delle_pozze(n as Node) if is_instance_valid(n) else null
 	if lp == null or not lp.posa_interrotta:
 		return
 	for i in 3600:
@@ -952,13 +956,14 @@ static func riscalda_stanza_pozze(n: Node3D, vp: Viewport, fotogrammi := 4) -> v
 ## Le stanze costruite subito: lo squalo del fiume a bocca aperta con la scia disegnato fuori vista col fiume intorno,
 ## come lei nelle pozze (solo lui sullo strato fuori vista; il fiume resta com'è), così il suo primo attacco non
 ## compila niente anche ripartendo vicino (build 0.5.0).
-func _riscalda_squalo_del_fiume(n: Node3D) -> void:
-	if Engine.is_editor_hint() or n == null or not n.is_inside_tree():
+## ([param n] senza tipo, come per lei delle pozze: è chiamata con call_deferred)
+func _riscalda_squalo_del_fiume(n: Variant) -> void:
+	if Engine.is_editor_hint() or not is_instance_valid(n) or not (n as Node3D).is_inside_tree():
 		return
-	var sq := _squalo_del_fiume(n)
+	var sq := _squalo_del_fiume(n as Node)
 	if sq == null or not sq.is_inside_tree() or int(sq.get(&"stato")) != 0:
 		return
-	var dove := _punto_squalo(n)
+	var dove := _punto_squalo(n as Node)
 	sq.posa_per_il_riscaldamento(true, dove)
 	var stato := RiscaldamentoShader._fuori_vista(sq)
 	var sv := RiscaldamentoShader._camera(sq, get_viewport(), AABB(dove - Vector3(4.0, 2.0, 4.0), Vector3(8.0, 4.0, 8.0)))

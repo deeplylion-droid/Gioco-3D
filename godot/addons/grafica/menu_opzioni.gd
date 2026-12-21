@@ -117,10 +117,13 @@ func _ready() -> void:
 	_spunta(t, "Aberrazione cromatica", "aberrazione")
 	_spunta(t, "Profondità di campo (lontano)", "profondita_campo")
 	_spunta(t, "Riduci i lampi (fotosensibilità)", "riduci_lampi")
+	_spunta(t, "Forme sui colori", "forme_colori")
 
 	t = _scheda("Controlli")
 	_cursore(t, "Sensibilità del mouse", "sensibilita_mouse", 0.2, 3.0, 0.05, "%.2f")
+	_cursore(t, "Sensibilità della levetta", "sensibilita_levetta", 0.3, 3.0, 0.05, "%.2f")
 	_spunta(t, "Inverti l'asse Y", "inverti_y")
+	_spunta(t, "Vibrazione", "vibrazione")
 	_spunta(t, "Oscillazione della camera", "oscillazione_camera")
 
 	t = _scheda("Luminosità")

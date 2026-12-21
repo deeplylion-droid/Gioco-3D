@@ -34,6 +34,13 @@ env:
   # dopo ogni arrivo (anche quello dopo la morte) almeno questi fotogrammi di gioco, oltre ai secondi: su llvmpipe dopo
   # l'arrivo si va a circa 1 fps, e 20 s o 60 s in tempo vero sarebbero una ventina di fotogrammi
   FOTOGRAMMI: "300"
+  # Il gioco in un recinto di memoria (systemd-run --scope) e a priorità bassa (nice, ionice): un eccesso di memoria
+  # diventa un OOM del gioco, con esito e log, e l'agente del runner ha sempre CPU, memoria e disco per il battito con
+  # GitHub (il 17 dicembre i lavori debug hanno perso il runner 3 volte su 4, «lost communication», senza log).
+  # I limiti stanno sopra i picchi dei verdi (partenze: rss fino a ~15,1 GB, swap fino a ~20,9 GB; il runner ha 16 GB e
+  # lo swap da 24): oltre MemoryMax il gioco va nello swap, l'OOM arriva solo oltre MemoryMax + MemorySwapMax.
+  RECINTO_PARTENZA: "-p MemoryMax=14500M -p MemorySwapMax=24576M"
+  RECINTO_DEBUG: "-p MemoryMax=13500M -p MemorySwapMax=24576M"
 
 jobs:
   esporta:
@@ -167,7 +174,8 @@ jobs:
             done ) &
           W=$!
           set +e
-          timeout 160m xvfb-run -a -s "-screen 0 640x360x24" gdb -q -batch -ex "set pagination off" -ex "handle SIGINT stop print" \
+          recinto="sudo -E systemd-run --scope --quiet $RECINTO_PARTENZA --uid=$(id -u) --gid=$(id -g) nice -n 10 ionice -c3"
+          timeout 160m xvfb-run -a -s "-screen 0 640x360x24" $recinto gdb -q -batch -ex "set pagination off" -ex "handle SIGINT stop print" \
             -ex run -ex bt -ex "info threads" -ex "thread apply all bt" \
             --args gioco/JillyJubilee.x86_64 --rendering-driver vulkan --resolution 640x360 -- \
             --partenza=$partenza $preset --muori-dopo=20 --resta=60 --fotogrammi=$FOTOGRAMMI --registro-prova="$prova" \
@@ -269,7 +277,8 @@ jobs:
         if: matrix.partenza == 'torre'
         run: |
           set +e
-          timeout 20m xvfb-run -a -s "-screen 0 640x360x24" godot --path godot --rendering-driver vulkan \
+          recinto="sudo -E systemd-run --scope --quiet $RECINTO_DEBUG --uid=$(id -u) --gid=$(id -g) nice -n 10 ionice -c3"
+          timeout 20m xvfb-run -a -s "-screen 0 640x360x24" $recinto "$(command -v godot)" --path godot --rendering-driver vulkan \
             --resolution 640x360 --script res://tests/run.gd -- res://tests/test_strati_luci.gd > godot_debug_strati.log 2>&1
           codice=$?
           grep -E 'PROVA STRATI|  ok  |  FAIL|RISULTATO|ERROR: BUG|SCRIPT ERROR' godot_debug_strati.log
@@ -284,12 +293,22 @@ jobs:
           p=${{ matrix.partenza }}
           prova="$PWD/prova_debug_$p.log"
           L=godot_debug_$p.log
+          # la memoria ogni 5 s, come nelle partenze (il picco va nell'esito)
+          ( while sleep 5; do
+              pid=$(pgrep -f '^/[^ ]*/godot --path godot --rendering-driver vulkan' | tail -1)
+              [ -n "$pid" ] && echo "MEM $(date +%T) rss=$(( $(awk '/VmRSS/{print $2}' /proc/$pid/status 2>/dev/null || echo 0) / 1024 )) MB libera=$(( $(awk '/MemAvailable/{print $2}' /proc/meminfo) / 1024 )) MB swap_usato=$(( ( $(awk '/SwapTotal/{print $2}' /proc/meminfo) - $(awk '/SwapFree/{print $2}' /proc/meminfo) ) / 1024 )) MB" >> mem_debug_$p.txt
+            done ) &
+          M=$!
+          recinto="sudo -E systemd-run --scope --quiet $RECINTO_DEBUG --uid=$(id -u) --gid=$(id -g) nice -n 10 ionice -c3"
           set +e
-          timeout 110m xvfb-run -a -s "-screen 0 640x360x24" godot --path godot --rendering-driver vulkan \
+          timeout 110m xvfb-run -a -s "-screen 0 640x360x24" $recinto "$(command -v godot)" --path godot --rendering-driver vulkan \
             --resolution 640x360 -- --partenza=$p --preset=basso --muori-dopo=20 --resta=60 --fotogrammi=$FOTOGRAMMI \
             --registro-prova="$prova" > $L 2>&1
           codice=$?
-          echo "CODICE D'USCITA: $codice"
+          kill $M 2>/dev/null
+          rss_max=$(grep -o 'rss=[0-9]*' mem_debug_$p.txt 2>/dev/null | grep -o '[0-9]*' | sort -n | tail -1)
+          swap_max=$(grep -o 'swap_usato=[0-9]*' mem_debug_$p.txt 2>/dev/null | grep -o '[0-9]*' | sort -n | tail -1)
+          echo "CODICE D'USCITA: $codice; picchi: rss_max=${rss_max:-0} MB swap_max=${swap_max:-0} MB"
           scaduto=$([ $codice -eq 124 ] && echo 1 || echo 0)
           oom=$( (sudo dmesg 2>/dev/null; sudo journalctl -k -q 2>/dev/null) | grep -ciE 'out of memory|oom-kill|oom_reaper')
           grep -E 'PROVA: ' "$prova" | tail -6
@@ -298,7 +317,7 @@ jobs:
           echo "chiamate su oggetti liberati: $liberati; errori interni del motore (ERROR: BUG): $bug"
           grep -n -B2 -A10 -E 'previously freed|freed instance' $L | head -60
           grep -n -E 'PROVA: |ERROR: BUG' $L | awk '/ERROR: BUG/{if(!b){print; b=1} last=$0; next} {print} END{if(last) print last}'
-          echo "$p liberati=$liberati bug=$bug restato=$(grep -c 'PROVA: RESTATO' "$prova") codice=$codice scaduto=$scaduto oom=$oom" \
+          echo "$p liberati=$liberati bug=$bug restato=$(grep -c 'PROVA: RESTATO' "$prova") codice=$codice scaduto=$scaduto oom=$oom rss_max=${rss_max:-0} swap_max=${swap_max:-0}" \
             | tee esito_debug_$p.txt
           exit 0
 
@@ -310,6 +329,7 @@ jobs:
             esito_debug_*.txt
             godot_debug_*.log
             prova_debug_*.log
+            mem_debug_*.txt
           retention-days: 14
 
   verdetto:

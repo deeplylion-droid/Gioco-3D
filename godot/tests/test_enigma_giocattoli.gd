@@ -731,7 +731,9 @@ func _frames(n: int) -> void:
 ## Il disegno guida (nota dell'utente del 4 novembre): non più sul muro della piscina, ma su un cartoncino legato con le
 ## fascette alla ringhiera della struttura di gioco dell'area bimbi, verso il percorso, all'altezza degli occhi.
 func _disegno() -> void:
-	check(enigma.get_node_or_null(^"Disegno") == null and enigma.find_children("*", "Decal", true, false).is_empty(),
+	# (le forme sui colori dei cerchi, build 0.6.0, sono Decal sul mosaico: non sono il disegno)
+	check(enigma.get_node_or_null(^"Disegno") == null and enigma.find_children("*", "Decal", true, false).filter(
+			func(d: Node) -> bool: return not d.is_in_group(FormeColori.GRUPPO)).is_empty(),
 		"sul muro della piscina il disegno non c'è più")
 	var d := enigma.disegno()
 	var struttura := level.find_child("sala_struttura_gioco", true, false) as Node3D

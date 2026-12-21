@@ -43,6 +43,8 @@ static func materiali() -> Array[Material]:
 			out.append(m as Material)
 	for m in CampioniTunnel.carica(false):
 		out.append(m as Material)
+	# il serbatoio della lancia (i suoi materiali sono fatti nel codice: tutti insieme con la lancia erano 16 pipeline)
+	out.append_array(ReservoirGauge.materiali_campione())
 	# la nebbia viola delle zone (infermeria, sala, tunnel): la nebbia e il colore sullo schermo
 	var nv := _nebbia_viola()
 	if nv:
