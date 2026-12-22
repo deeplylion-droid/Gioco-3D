@@ -5,3 +5,4 @@
   - **il monumento** con fari e offerte non si corregge: si vede solo nel video già registrato dello spot. Si corregge se torna nel gioco;
   - **la lampada dei tornelli** resta «a soffitto» come deciso il 18 ottobre, ma appesa sotto l'ordinata a 2,54 m invece che dentro il tubo delle docce; la sua luce resta dov'era, così la vasca lava-piedi è illuminata come prima.
   - **la vasca dietro ogni oblò** resta 2 cm dietro il muro, coperta dalla piastra, perché le due facce non sfarfallino; dalla fessura non passa luce (controllato dal collaudo nel giro del capitolo).
+  - **la rastrelliera dello stanzino**: i due salvagenti sono legati al gancio vicino con un cordino nero che passa nel buco (i ganci sono troppo stretti per infilarli), 15 cm più in basso di prima e appoggiati ai montanti; lo zaino-pompa è appeso per il manico al gancio di destra della campata centrale, col corpo fra il telaio e il muro.
