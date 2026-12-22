@@ -19,3 +19,5 @@ Verdetto: COLLAUDO SUPERATO (il pulsante del parco è verificato coi numeri e co
    - Nuova partita dal titolo: 0 SCRIPT ERROR, comandi a 82 s, disegni dello zaino
    - F9 risalita, pozze e sala al buio: partita, morte e ripartenza ok, 0 SCRIPT ERROR
    - «F9 interni» è la Nuova partita: nel menu F9 non c'è una voce interni
+
+Aggiunta: pulsante del parco dagli occhi e da vicino, accese e buio (pulsante_parco.jpg): cassetta, fungo rosso e lampeggiante sul muro sotto il negatoscopio, accanto alla giraffa; attaccati, nessun distacco; 0 SCRIPT ERROR.

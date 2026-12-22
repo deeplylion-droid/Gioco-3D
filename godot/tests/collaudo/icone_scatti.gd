@@ -220,26 +220,41 @@ func _run() -> void:
 					for mi in pp.find_children("*", "MeshInstance3D", true, false):
 						var g := (mi as MeshInstance3D).global_transform
 						print("IC:   %s %s aabb %s" % [mi.name, g.origin.snappedf(0.001), (g * (mi as MeshInstance3D).get_aabb()).size.snappedf(0.001)])
-					var fr := pp.global_basis.z
 					var sp := pl.get_world_3d().direct_space_state
+					# (verso il centro dell'infermeria: il pulsante è sul muro, si guarda da dentro la stanza)
+					var tgt := pp.global_position
+					for mi in pp.find_children("*", "MeshInstance3D", true, false):
+						if String(mi.name).begins_with("sala_pulsante_portello_cassetta") or tgt == pp.global_position:
+							tgt = ((mi as MeshInstance3D).global_transform * (mi as MeshInstance3D).get_aabb()).get_center()
 					var best := Vector3.ZERO
-					for sg in [1.0, -1.0]:
-						var d: Vector3 = Vector3(fr.x, 0, fr.z).normalized() * float(sg)
-						var h := sp.intersect_ray(PhysicsRayQueryParameters3D.create(pp.global_position + d * 0.1, pp.global_position + d * 2.0, Layers.WORLD))
-						if h.is_empty():
-							best = d
+					for cand in [Vector3(0, 0, 1), Vector3(0, 0, -1), Vector3(1, 0, 0), Vector3(-1, 0, 0)]:
+						var bb: Vector3 = tgt + (cand as Vector3) * 1.2
+						var hf := sp.intersect_ray(PhysicsRayQueryParameters3D.create(bb + Vector3.UP * 0.5, bb + Vector3.DOWN * 3.0, Layers.WORLD))
+						if hf.is_empty() or (hf.position as Vector3).y > tgt.y or (hf.position as Vector3).y < tgt.y - 2.5:
+							continue
+						var occ: Vector3 = (hf.position as Vector3) + Vector3.UP * 1.6
+						var hc := sp.intersect_ray(PhysicsRayQueryParameters3D.create(occ, occ + Vector3.UP * 4.0, Layers.WORLD))
+						if hc.is_empty():
+							continue
+						var hv := sp.intersect_ray(PhysicsRayQueryParameters3D.create(occ, tgt, Layers.WORLD))
+						print("IC: pulsante: verso %s pavimento %.2f soffitto si, vista %s" % [cand, (hf.position as Vector3).y, "libera" if hv.is_empty() else str((hv.position as Vector3).distance_to(tgt)).left(5)])
+						if hv.is_empty() or (hv.position as Vector3).distance_to(tgt) < 0.4:
+							best = cand
+							break
 					if best == Vector3.ZERO:
-						best = Vector3(fr.x, 0, fr.z).normalized()
+						print("IC: DIFETTO? pulsante: nessun lato libero")
+						best = Vector3(0, 0, 1)
+					print("IC: pulsante: centro %s, verso la stanza %s" % [tgt.snappedf(0.01), best.snappedf(0.01)])
 					for lu in ["accese", "buio"]:
 						GameState.imposta_luci(GameState.Luci.PRIMA_DEL_RISVEGLIO if lu == "accese" else GameState.Luci.BLACKOUT)
 						await _fisica(30)
 						for dist in [1.4, 0.7]:
-							var base: Vector3 = pp.global_position + best * dist
+							var base: Vector3 = tgt + best * dist
 							var hh := sp.intersect_ray(PhysicsRayQueryParameters3D.create(base + Vector3.UP, base + Vector3.DOWN * 3.0, Layers.WORLD))
 							if not hh.is_empty():
 								pl.teleport((hh.position as Vector3) + Vector3.UP * 0.05)
 							await _fisica(5)
-							_guardato = pp.global_position
+							_guardato = tgt
 							for i in 10:
 								pl.look_at_point(_guardato)
 								await get_tree().physics_frame
