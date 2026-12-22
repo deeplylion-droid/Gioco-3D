@@ -1199,7 +1199,7 @@ def oblo(mats, nome='amb_oblo_60'):
         c.faccia([a0, a1, b1, b0], 'cornice_oblo', liscia=True)
     # anello che tiene il vetro + vetro
     c.anello((0, 0.06, 0), (0, -1, 0), OBLO_R_LUCE - 0.045, OBLO_R_LUCE - 0.004, 0.02, 'cornice_oblo', seg=40)
-    c.disco((0, 0.07, 0), (0, -1, 0), OBLO_R_LUCE - 0.01, 'vetro_oblo', seg=40, uv_disco=True)
+    c.disco((0, 0.07, 0), (0, -1, 0), OBLO_R_LUCE - 0.005, 'vetro_oblo', seg=40, uv_disco=True)   # fino al manicotto (prima a 5 mm, staccato)
     # flangia esterna
     c.anello((0, s, 0), (0, 1, 0), OBLO_R_LUCE - 0.005, OBLO_R_FLANGIA - 0.04, 0.025, 'cornice_oblo', seg=40)
     for k in range(12):
@@ -1247,7 +1247,8 @@ def lampada_neon(mats, lunghezza=1.2, accesa=(True, True), nome='amb_lampada_neo
     c.scatola((-L / 2, -0.09, -0.07), (L / 2, 0.09, 0.0), 'metallo')
     for i, y in enumerate((-0.045, 0.045)):
         m = 'neon' if accesa[i] else 'neon_spento'
-        c.cilindro((-lunghezza / 2, y, -0.085), (lunghezza / 2, y, -0.085), 0.013, m, seg=10)
+        # il tubo tocca la plafoniera (prima a 2 mm) ed entra di 6 mm nei portalampada
+        c.cilindro((-lunghezza / 2 - 0.006, y, -0.083), (lunghezza / 2 + 0.006, y, -0.083), 0.013, m, seg=10)
         for x in (-lunghezza / 2 - 0.02, lunghezza / 2 + 0.02):
             c.scatola((x - 0.015, y - 0.02, -0.1), (x + 0.015, y + 0.02, -0.07), 'plastica')
     return c.crea(nome)

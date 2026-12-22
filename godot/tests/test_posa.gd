@@ -108,6 +108,17 @@ func _run() -> void:
 	gancio.global_position += Vector3(1, 0, 0)
 	check(lampada.global_position.is_equal_approx(Vector3(-2, 3.2, 1)), "il gancio si sposta e la lampada lo segue")
 
+	var borsa := Node3D.new()
+	add_child(borsa)
+	borsa.rotation.y = -PI / 2
+	var dove_era := borsa.get_parent()
+	Posa.appendi_per(borsa, gancio, Vector3(-0.1, 0.5, 0))
+	check(borsa.get_parent() == dove_era and (borsa.global_transform * Vector3(-0.1, 0.5, 0)).is_equal_approx(gancio.global_position),
+		"appendi_per: il manico fuori asse (punto del nodo ruotato) va sul gancio e il nodo non cambia padre")
+	Posa.appendi_per(borsa, gancio, Vector3(-0.1, 0.5, 0), true)
+	check(borsa.get_parent() == gancio and (borsa.global_transform * Vector3(-0.1, 0.5, 0)).is_equal_approx(gancio.global_position),
+		"appendi_per con lega: figlio del gancio, il manico sul gancio")
+
 	print("senza sostegno")
 	var nel_vuoto := Node3D.new()
 	add_child(nel_vuoto)

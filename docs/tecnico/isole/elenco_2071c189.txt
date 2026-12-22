@@ -1,0 +1,837 @@
+== 4150 casi in 55 modelli, 416 righe (più 63 briciole di 1-2 triangoli, solo contate)
+
+=== distacco sopra 5 mm (o niente entro 50 cm)
+      godot/assets/ambiente/sala/sala_architettura.glb         sala_soffitto_travi/sala_soffitto_travi  pezzo 43.415 m [0.73, 0.855, 43.4]  distacco 180.1 mm  dal vicino sala_soffitto_travi/sala_soffitto_travi  (2612 triangoli)  usato in scenes/sala_principale.tscn, scenes/spot/sala_spot.tscn, scripts/game/sala_principale.gd
+        punto (x, y, z come in Godot): (-18.8, 10.512, -2.0)
+      godot/assets/ambiente/sala/sala_architettura.glb         sala_soffitto_travi/sala_soffitto_travi  pezzo 43.415 m [0.73, 0.855, 43.4]  distacco 179.4 mm  dal vicino sala_soffitto_travi/sala_soffitto_travi  (2612 triangoli)  usato in scenes/sala_principale.tscn, scenes/spot/sala_spot.tscn, scripts/game/sala_principale.gd
+        punto (x, y, z come in Godot): (18.8, 10.512, -2.0)
+x2    godot/assets/ambiente/torre/torre_struttura.glb          torre_A_sostegni/torre_A_sostegni  pezzo 6.696 m [1.42, 6.519, 0.574]  distacco >500 mm  dal vicino   (328 triangoli)  usato in scenes/sala/torre/sala_torre.tscn, scripts/game/sala_torre.gd, tools/sagoma_torre.gd
+        punto (x, y, z come in Godot): (36.897, 10.761, -15.075) e altri 1
+      godot/assets/ambiente/torre/torre_struttura.glb          torre_A_sostegni/torre_A_sostegni  pezzo 6.694 m [0.577, 6.517, 1.42]  distacco >500 mm  dal vicino   (328 triangoli)  usato in scenes/sala/torre/sala_torre.tscn, scripts/game/sala_torre.gd, tools/sagoma_torre.gd
+        punto (x, y, z come in Godot): (31.071, 10.762, -21.498)
+      godot/assets/ambiente/torre/torre_struttura.glb          torre_A_sostegni/torre_A_sostegni  pezzo 6.163 m [1.922, 4.035, 4.243]  distacco >500 mm  dal vicino   (388 triangoli)  usato in scenes/sala/torre/sala_torre.tscn, scripts/game/sala_torre.gd, tools/sagoma_torre.gd
+        punto (x, y, z come in Godot): (24.924, 4.006, -17.715)
+x2    godot/assets/ambiente/torre/torre_struttura.glb          torre_A_sostegni/torre_A_sostegni  pezzo 6.025 m [3.988, 4.101, 1.889]  distacco 1064.0 mm  dal vicino torre_A_sostegni/torre_A_sostegni  (448 triangoli)  usato in scenes/sala/torre/sala_torre.tscn, scripts/game/sala_torre.gd, tools/sagoma_torre.gd
+        punto (x, y, z come in Godot): (33.843, 3.076, -21.092) e altri 1
+      godot/assets/ambiente/torre/torre_struttura.glb          torre_A_sostegni/torre_A_sostegni  pezzo 5.579 m [3.705, 3.645, 2.028]  distacco >500 mm  dal vicino   (388 triangoli)  usato in scenes/sala/torre/sala_torre.tscn, scripts/game/sala_torre.gd, tools/sagoma_torre.gd
+        punto (x, y, z come in Godot): (33.984, -1.575, -9.709)
+      godot/assets/ambiente/torre/torre_struttura.glb          torre_A_sostegni/torre_A_sostegni  pezzo 5.174 m [3.408, 3.385, 1.925]  distacco >500 mm  dal vicino   (388 triangoli)  usato in scenes/sala/torre/sala_torre.tscn, scripts/game/sala_torre.gd, tools/sagoma_torre.gd
+        punto (x, y, z come in Godot): (27.867, 4.683, -20.239)
+      godot/assets/ambiente/inseguimento/inseguimento_mobili.glb ins_grata/ins_grata  pezzo 5.037 m [0.09, 4.0, 3.06]  distacco >500 mm  dal vicino   (588 triangoli)  usato in scenes/sala/inseguimento/sala_inseguimento.tscn
+        punto (x, y, z come in Godot): (50.4, -28.0, -6.5)
+      godot/assets/ambiente/torre/torre_prop.glb               torre_cartellone_0/torre_cartellone_0  pezzo 3.767 m [3.27, 1.87, 0.047]  distacco >500 mm  dal vicino   (60 triangoli)  usato in scenes/sala/torre/sala_torre.tscn, scripts/game/poster_rovinati.gd, scripts/game/sala_torre.gd
+        punto (x, y, z come in Godot): (32.0, 7.4, -25.977)
+      godot/assets/ambiente/torre/torre_prop.glb               torre_cartellone_1/torre_cartellone_1  pezzo 3.767 m [3.27, 1.87, 0.047]  distacco >500 mm  dal vicino   (60 triangoli)  usato in scenes/sala/torre/sala_torre.tscn, scripts/game/poster_rovinati.gd, scripts/game/sala_torre.gd
+        punto (x, y, z come in Godot): (32.0, -3.6, -4.024)
+      godot/assets/ambiente/torre/torre_prop.glb               torre_cartellone_2/torre_cartellone_2  pezzo 3.767 m [3.27, 1.87, 0.047]  distacco >500 mm  dal vicino   (60 triangoli)  usato in scenes/sala/torre/sala_torre.tscn, scripts/game/poster_rovinati.gd, scripts/game/sala_torre.gd
+        punto (x, y, z come in Godot): (24.0, 8.9, -4.024)
+      godot/assets/ambiente/torre/torre_prop.glb               torre_cartellone_3/torre_cartellone_3  pezzo 3.767 m [3.27, 1.87, 0.047]  distacco >500 mm  dal vicino   (60 triangoli)  usato in scenes/sala/torre/sala_torre.tscn, scripts/game/poster_rovinati.gd, scripts/game/sala_torre.gd
+        punto (x, y, z come in Godot): (36.0, -11.1, -25.977)
+      godot/assets/ambienti_tecnici/camera_onde.gltf           NICCHIA_1/NICCHIA_1  pezzo 2.886 m [2.4, 1.6, 0.1]  distacco >500 mm  dal vicino   (108 triangoli)  usato in scenes/tecnici/tecnici.tscn
+        punto (x, y, z come in Godot): (6.0, -0.15, -6.3)
+      godot/assets/ambienti_tecnici/camera_onde.gltf           NICCHIA_2/NICCHIA_2  pezzo 2.886 m [2.4, 1.6, 0.1]  distacco >500 mm  dal vicino   (108 triangoli)  usato in scenes/tecnici/tecnici.tscn
+        punto (x, y, z come in Godot): (10.0, -0.15, -6.3)
+      godot/assets/ambienti_tecnici/camera_onde.gltf           NICCHIA_3/NICCHIA_3  pezzo 2.886 m [2.4, 1.6, 0.1]  distacco >500 mm  dal vicino   (108 triangoli)  usato in scenes/tecnici/tecnici.tscn
+        punto (x, y, z come in Godot): (14.0, -0.15, -6.3)
+      godot/assets/ambienti_tecnici/stanza_pozze/stanza_pozze.gltf canalina_quadro/canalina_quadro  pezzo 2.517 m [0.22, 2.47, 0.43]  distacco >500 mm  dal vicino   (28743 triangoli)  usato in scripts/risalita/stanza_pozze.gd
+        punto (x, y, z come in Godot): (-3.888, 2.385, 0.6)
+      godot/assets/ambiente/torre/torre_struttura.glb          torre_A_sostegni/torre_A_sostegni  pezzo 9.705 m [0.433, 9.527, 1.8]  distacco 118.0 mm  dal vicino torre_A_sostegni/torre_A_sostegni  (546 triangoli)  usato in scenes/sala/torre/sala_torre.tscn, scripts/game/sala_torre.gd, tools/sagoma_torre.gd
+        punto (x, y, z come in Godot): (31.118, 9.256, -9.803)
+      godot/assets/ambiente/torre/torre_prop.glb               prop_lettino_plastica_1/prop_lettino_plastica_1  pezzo 2.312 m [1.9, 0.927, 0.936]  distacco >500 mm  dal vicino   (11596 triangoli)  usato in scenes/sala/torre/sala_torre.tscn, scripts/game/poster_rovinati.gd, scripts/game/sala_torre.gd
+        punto (x, y, z come in Godot): (23.593, -11.547, -22.407)
+x2    godot/assets/ambiente/torre/torre_struttura.glb          torre_A_scalette/torre_A_scalette  pezzo 4.857 m [0.56, 4.822, 0.15]  distacco 203.0 mm  dal vicino acqua_raccolta_3/acqua_raccolta_3  (416 triangoli)  usato in scenes/sala/torre/sala_torre.tscn, scripts/game/sala_torre.gd, tools/sagoma_torre.gd
+        punto (x, y, z come in Godot): (26.743, -11.389, -12.318) e altri 1
+      godot/assets/ambiente/torre/torre_struttura.glb          torre_A_scalette/torre_A_scalette  pezzo 4.721 m [0.15, 4.685, 0.56]  distacco 203.0 mm  dal vicino acqua_raccolta_2/acqua_raccolta_2  (396 triangoli)  usato in scenes/sala/torre/sala_torre.tscn, scripts/game/sala_torre.gd, tools/sagoma_torre.gd
+        punto (x, y, z come in Godot): (33.682, -8.363, -10.843)
+      godot/assets/ambiente/torre/torre_scivoli.glb            torre_collare_inseguimento/torre_collare_inseguimento  pezzo 5.597 m [3.715, 2.96, 2.96]  distacco 167.9 mm  dal vicino acqua_vasca_fondo/acqua_vasca_fondo  (2368 triangoli)  usato in scenes/sala/torre/sala_torre.tscn, scenes/sala_principale.tscn, scenes/spot/sala_spot.tscn, scripts/game/sala_torre.gd
+        punto (x, y, z come in Godot): (39.264, -18.4, -17.4)
+      godot/assets/ambiente/torre/torre_struttura.glb          torre_A_scalette/torre_A_scalette  pezzo 4.559 m [0.15, 4.522, 0.56]  distacco 203.0 mm  dal vicino acqua_raccolta_0/acqua_raccolta_0  (396 triangoli)  usato in scenes/sala/torre/sala_torre.tscn, scripts/game/sala_torre.gd, tools/sagoma_torre.gd
+        punto (x, y, z come in Godot): (28.318, -2.238, -19.257)
+      godot/assets/ambiente/torre/torre_struttura.glb          torre_A_sostegni/torre_A_sostegni  pezzo 9.742 m [0.577, 9.556, 1.8]  distacco 85.2 mm  dal vicino torre_A_sostegni/torre_A_sostegni  (817 triangoli)  usato in scenes/sala/torre/sala_torre.tscn, scripts/game/sala_torre.gd, tools/sagoma_torre.gd
+        punto (x, y, z come in Godot): (31.007, 9.242, -24.598)
+      godot/assets/ambienti_tecnici/stanza_pozze/stanza_pozze.gltf mocio/mocio  pezzo 1.367 m [0.361, 1.253, 0.409]  distacco >500 mm  dal vicino   (1436 triangoli)  usato in scripts/risalita/stanza_pozze.gd
+        punto (x, y, z come in Godot): (-3.768, 0.627, 3.796)
+      godot/assets/ambiente/torre/torre_prop.glb               prop_salvagente_nave_1/prop_salvagente_nave_1  pezzo 1.069 m [0.748, 0.155, 0.748]  distacco >500 mm  dal vicino   (8361 triangoli)  usato in scenes/sala/torre/sala_torre.tscn, scripts/game/poster_rovinati.gd, scripts/game/sala_torre.gd
+        punto (x, y, z come in Godot): (23.593, -8.932, -7.593)
+x3    godot/assets/ambiente/torre/torre_struttura.glb          torre_A_sostegni/torre_A_sostegni  pezzo 1.051 m [0.79, 0.323, 0.614]  distacco >500 mm  dal vicino   (84 triangoli)  usato in scenes/sala/torre/sala_torre.tscn, scripts/game/sala_torre.gd, tools/sagoma_torre.gd
+        punto (x, y, z come in Godot): (35.975, 6.162, -18.167) e altri 2
+x2    godot/assets/ambiente/torre/torre_struttura.glb          torre_A_sostegni/torre_A_sostegni  pezzo 1.051 m [0.614, 0.323, 0.79]  distacco 1064.0 mm  dal vicino torre_A_sostegni/torre_A_sostegni  (49 triangoli)  usato in scenes/sala/torre/sala_torre.tscn, scripts/game/sala_torre.gd, tools/sagoma_torre.gd
+        punto (x, y, z come in Godot): (34.167, 3.162, -19.975) e altri 1
+x4    godot/assets/ambiente/torre/torre_struttura.glb          torre_A_sostegni/torre_A_sostegni  pezzo 1.042 m [0.8, 0.325, 0.583]  distacco >500 mm  dal vicino   (92 triangoli)  usato in scenes/sala/torre/sala_torre.tscn, scripts/game/sala_torre.gd, tools/sagoma_torre.gd
+        punto (x, y, z come in Godot): (36.675, 3.162, -18.166) e altri 3
+      godot/assets/ambiente/torre/torre_prop.glb               prop_paperella_gigante_2/prop_paperella_gigante_2  pezzo 1.003 m [0.68, 0.55, 0.491]  distacco >500 mm  dal vicino   (8341 triangoli)  usato in scenes/sala/torre/sala_torre.tscn, scripts/game/poster_rovinati.gd, scripts/game/sala_torre.gd
+        punto (x, y, z come in Godot): (38.407, -5.735, -7.591)
+      godot/assets/ambiente/torre/torre_prop.glb               prop_paperella_gigante_1/prop_paperella_gigante_1  pezzo 0.991 m [0.507, 0.55, 0.65]  distacco >500 mm  dal vicino   (8341 triangoli)  usato in scenes/sala/torre/sala_torre.tscn, scripts/game/poster_rovinati.gd, scripts/game/sala_torre.gd
+        punto (x, y, z come in Godot): (38.406, -14.735, -22.405)
+x2    godot/assets/ambiente/sala/sala_monumento.glb            sala_monumento_fari/sala_monumento_fari  pezzo 0.810 m [0.407, 0.47, 0.519]  distacco 2846.7 mm  dal vicino sala_pareti_alte/sala_pareti_alte  (806 triangoli)  usato in scenes/spot/sala_spot.tscn
+        punto (x, y, z come in Godot): (-2.094, 5.535, 16.894) e altri 1
+      godot/assets/ambienti_tecnici/stanza_pozze/stanza_pozze.gltf griglia_aria/griglia_aria  pezzo 0.691 m [0.6, 0.34, 0.044]  distacco >500 mm  dal vicino   (96 triangoli)  usato in scripts/risalita/stanza_pozze.gd
+        punto (x, y, z come in Godot): (1.4, 3.05, -3.978)
+      godot/assets/ambienti_tecnici/stanza_pozze/stanza_pozze.gltf estintore/estintore  pezzo 0.666 m [0.22, 0.526, 0.345]  distacco >500 mm  dal vicino   (15021 triangoli)  usato in scripts/risalita/stanza_pozze.gd
+        punto (x, y, z come in Godot): (-3.888, 0.563, -2.7)
+      godot/assets/ambiente/inseguimento/inseguimento_struttura.glb ins_A_collare/ins_A_collare  pezzo 4.583 m [0.08, 3.24, 3.24]  distacco 59.5 mm  dal vicino ins_A_collare/ins_A_collare  (454 triangoli)  usato in scenes/sala/inseguimento/sala_inseguimento.tscn, scripts/game/sala_inseguimento.gd
+        punto (x, y, z come in Godot): (40.44, -18.4, -17.4)
+      godot/assets/ambienti_tecnici/corridoio_fiume/corridoio_fiume.gltf cartello_fiume/cartello_fiume  pezzo 0.707 m [0.013, 0.5, 0.5]  distacco 434.7 mm  dal vicino tubo_pompe_0/tubo_pompe_0  (14 triangoli)  usato in scripts/risalita/risalita_gioco.gd
+        punto (x, y, z come in Godot): (-5.892, -3.9, 62.3)
+      godot/assets/ambienti_tecnici/corridoio_fiume/corridoio_fiume.gltf tubo_pompe_0/tubo_pompe_0  pezzo 15.368 m [0.42, 0.26, 15.36]  distacco 10.0 mm  dal vicino tubo_pompe_1/tubo_pompe_1  (3712 triangoli)  usato in scripts/risalita/risalita_gioco.gd
+        punto (x, y, z come in Godot): (-5.79, -3.15, 55.85)
+      godot/assets/ambienti_tecnici/corridoio_fiume/corridoio_fiume.gltf quadro_elettrico/quadro_elettrico  pezzo 0.837 m [0.22, 0.684, 0.43]  distacco 346.3 mm  dal vicino tubo_pompe_0/tubo_pompe_0  (28731 triangoli)  usato in scripts/risalita/risalita_gioco.gd
+        punto (x, y, z come in Godot): (-5.788, -3.908, 52.4)
+      godot/assets/ambienti_tecnici/raccordo.gltf              RACCORDO_dettagli/RACCORDO_dettagli  pezzo 7.970 m [7.075, 3.67, 0.05]  distacco 24.2 mm  dal vicino G_t_0/G_t_0  (192 triangoli)  usato in scenes/tecnici/tecnici.tscn
+        punto (x, y, z come in Godot): (47.377, 6.39, -8.98)
+x2    godot/assets/ambiente/torre/torre_struttura.glb          torre_A_sostegni/torre_A_sostegni  pezzo 6.120 m [4.921, 3.207, 1.718]  distacco 32.2 mm  dal vicino torre_A_sostegni/torre_A_sostegni  (571 triangoli)  usato in scenes/sala/torre/sala_torre.tscn, scripts/game/sala_torre.gd, tools/sagoma_torre.gd
+        punto (x, y, z come in Godot): (33.125, -14.902, -8.502) e altri 1
+      godot/assets/spot/sala_monumento.glb                     sala_monumento_offerte/sala_monumento_offerte  pezzo 0.495 m [0.363, 0.022, 0.336]  distacco >500 mm  dal vicino   (36 triangoli)  usato in scenes/spot/sala_spot.tscn
+        punto (x, y, z come in Godot): (1.619, 0.295, 11.798)
+      godot/assets/ambiente/torre/torre_struttura.glb          torre_A_sostegni/torre_A_sostegni  pezzo 1.712 m [0.389, 0.728, 1.5]  distacco 118.0 mm  dal vicino torre_A_sostegni/torre_A_sostegni  (370 triangoli)  usato in scenes/sala/torre/sala_torre.tscn, scripts/game/sala_torre.gd, tools/sagoma_torre.gd
+        punto (x, y, z come in Godot): (30.938, 4.77, -9.803)
+      godot/assets/spot/sala_monumento.glb                     sala_monumento_offerte/sala_monumento_offerte  pezzo 0.364 m [0.19, 0.297, 0.089]  distacco >500 mm  dal vicino   (6 triangoli)  usato in scenes/spot/sala_spot.tscn
+        punto (x, y, z come in Godot): (0.745, 0.8, 11.597)
+      godot/assets/ambiente/torre/torre_struttura.glb          torre_A_sostegni/torre_A_sostegni  pezzo 1.703 m [0.296, 0.75, 1.5]  distacco 85.2 mm  dal vicino torre_A_sostegni/torre_A_sostegni  (323 triangoli)  usato in scenes/sala/torre/sala_torre.tscn, scripts/game/sala_torre.gd, tools/sagoma_torre.gd
+        punto (x, y, z come in Godot): (31.078, 4.78, -24.598)
+      godot/assets/spot/sala_monumento.glb                     sala_monumento_offerte/sala_monumento_offerte  pezzo 0.471 m [0.355, 0.009, 0.309]  distacco 332.5 mm  dal vicino sala_monumento_offerte/sala_monumento_offerte  (6 triangoli)  usato in scenes/spot/sala_spot.tscn
+        punto (x, y, z come in Godot): (-0.275, 0.57, 11.956)
+x2    godot/assets/ambienti_interni/spogliatoi.gltf            spogliatoi_statico/spogliatoi_statico  pezzo 3.200 m [0.04, 0.04, 3.2]  distacco 40.0 mm  dal vicino spogliatoi_statico/spogliatoi_statico  (56 triangoli)  usato in scenes/interni/interni.tscn
+        punto (x, y, z come in Godot): (8.66, 0.95, -13.4) e altri 1
+x3    godot/assets/ambiente/torre/torre_struttura.glb          torre_A_sostegni/torre_A_sostegni  pezzo 0.361 m [0.227, 0.043, 0.278]  distacco 418.4 mm  dal vicino torre_A_sostegni/torre_A_sostegni  (34 triangoli)  usato in scenes/sala/torre/sala_torre.tscn, scripts/game/sala_torre.gd, tools/sagoma_torre.gd
+        punto (x, y, z come in Godot): (27.639, 5.978, -20.231) e altri 2
+x3    godot/assets/ambiente/torre/torre_struttura.glb          torre_A_sostegni/torre_A_sostegni  pezzo 0.362 m [0.278, 0.043, 0.227]  distacco 417.1 mm  dal vicino torre_A_sostegni/torre_A_sostegni  (36 triangoli)  usato in scenes/sala/torre/sala_torre.tscn, scripts/game/sala_torre.gd, tools/sagoma_torre.gd
+        punto (x, y, z come in Godot): (25.769, 5.978, -18.361) e altri 2
+      godot/assets/ambiente/torre/torre_struttura.glb          torre_A_sostegni/torre_A_sostegni  pezzo 0.359 m [0.231, 0.045, 0.271]  distacco 419.2 mm  dal vicino torre_A_sostegni/torre_A_sostegni  (38 triangoli)  usato in scenes/sala/torre/sala_torre.tscn, scripts/game/sala_torre.gd, tools/sagoma_torre.gd
+        punto (x, y, z come in Godot): (27.658, 8.978, -20.939)
+      godot/assets/ambiente/sala/sala_architettura.glb         sala_insegna_pesce/sala_insegna_pesce  pezzo 4.334 m [4.04, 1.568, 0.05]  distacco 25.0 mm  dal vicino sala_pareti_alte/sala_pareti_alte  (688 triangoli)  usato in scenes/sala_principale.tscn, scenes/spot/sala_spot.tscn, scripts/game/sala_principale.gd
+        punto (x, y, z come in Godot): (-3.396, 7.4, -23.95)
+      godot/assets/ambiente/inseguimento/inseguimento_struttura.glb ins_A_collare/ins_A_collare  pezzo 2.150 m [0.08, 1.425, 1.608]  distacco 59.5 mm  dal vicino ins_A_collare/ins_A_collare  (78 triangoli)  usato in scenes/sala/inseguimento/sala_inseguimento.tscn, scripts/game/sala_inseguimento.gd
+        punto (x, y, z come in Godot): (40.44, -18.645, -17.4)
+x2    godot/assets/ambiente/torre/torre_struttura.glb          torre_A_sostegni/torre_A_sostegni  pezzo 0.344 m [0.3, 0.043, 0.162]  distacco 418.4 mm  dal vicino torre_A_sostegni/torre_A_sostegni  (35 triangoli)  usato in scenes/sala/torre/sala_torre.tscn, scripts/game/sala_torre.gd, tools/sagoma_torre.gd
+        punto (x, y, z come in Godot): (27.99, 5.978, -19.661) e altri 1
+x3    godot/assets/ambiente/torre/torre_struttura.glb          torre_A_sostegni/torre_A_sostegni  pezzo 0.344 m [0.162, 0.043, 0.301]  distacco 417.1 mm  dal vicino torre_A_sostegni/torre_A_sostegni  (42 triangoli)  usato in scenes/sala/torre/sala_torre.tscn, scripts/game/sala_torre.gd, tools/sagoma_torre.gd
+        punto (x, y, z come in Godot): (35.661, 8.978, -11.989) e altri 2
+      godot/assets/ambiente/torre/torre_struttura.glb          torre_A_sostegni/torre_A_sostegni  pezzo 0.341 m [0.298, 0.045, 0.16]  distacco 419.2 mm  dal vicino torre_A_sostegni/torre_A_sostegni  (33 triangoli)  usato in scenes/sala/torre/sala_torre.tscn, scripts/game/sala_torre.gd, tools/sagoma_torre.gd
+        punto (x, y, z come in Godot): (27.977, 8.978, -20.355)
+x2    godot/assets/ambiente/torre/torre_struttura.glb          torre_A_sostegni/torre_A_sostegni  pezzo 0.419 m [0.262, 0.019, 0.326]  distacco 311.2 mm  dal vicino torre_A_sostegni/torre_A_sostegni  (21 triangoli)  usato in scenes/sala/torre/sala_torre.tscn, scripts/game/sala_torre.gd, tools/sagoma_torre.gd
+        punto (x, y, z come in Godot): (25.576, 9.01, -23.27) e altri 1
+      godot/assets/ambiente/torre/torre_struttura.glb          torre_A_sostegni/torre_A_sostegni  pezzo 0.308 m [0.067, 0.045, 0.297]  distacco 418.3 mm  dal vicino torre_A_sostegni/torre_A_sostegni  (18 triangoli)  usato in scenes/sala/torre/sala_torre.tscn, scripts/game/sala_torre.gd, tools/sagoma_torre.gd
+        punto (x, y, z come in Godot): (36.402, 5.978, -11.976)
+x2    godot/assets/ambiente/torre/torre_struttura.glb          torre_A_sostegni/torre_A_sostegni  pezzo 0.398 m [0.329, 0.019, 0.223]  distacco 311.2 mm  dal vicino torre_A_sostegni/torre_A_sostegni  (18 triangoli)  usato in scenes/sala/torre/sala_torre.tscn, scripts/game/sala_torre.gd, tools/sagoma_torre.gd
+        punto (x, y, z come in Godot): (25.905, 9.01, -22.759) e altri 1
+      godot/assets/spot/sala_monumento.glb                     sala_monumento_offerte/sala_monumento_offerte  pezzo 0.364 m [0.19, 0.297, 0.089]  distacco 332.5 mm  dal vicino sala_monumento_offerte/sala_monumento_offerte  (6 triangoli)  usato in scenes/spot/sala_spot.tscn
+        punto (x, y, z come in Godot): (-0.745, 0.8, 11.597)
+      godot/assets/enigma_acquari/cilindro_base.glb            cilindro_base/cilindro_base  pezzo 0.858 m [0.454, 0.595, 0.421]  distacco 131.2 mm  dal vicino cilindro_base/cilindro_base  (4052 triangoli)  usato in scenes/sala/enigma_acquari.tscn
+        punto (x, y, z come in Godot): (-0.93, 0.511, 0.026)
+      godot/assets/spot/sala_monumento.glb                     sala_monumento_offerte/sala_monumento_offerte  pezzo 0.477 m [0.358, 0.009, 0.315]  distacco 237.3 mm  dal vicino sala_monumento_offerte/sala_monumento_offerte  (6 triangoli)  usato in scenes/spot/sala_spot.tscn
+        punto (x, y, z come in Godot): (-1.606, 0.29, 11.784)
+      godot/assets/ambiente/torre/torre_struttura.glb          torre_A_scalette/torre_A_scalette  pezzo 4.207 m [0.56, 4.167, 0.15]  distacco 11.5 mm  dal vicino torre_A_scalette/torre_A_scalette  (356 triangoli)  usato in scenes/sala/torre/sala_torre.tscn, scripts/game/sala_torre.gd, tools/sagoma_torre.gd
+        punto (x, y, z come in Godot): (35.257, -5.103, -17.682)
+      godot/assets/ambienti_interni/stanzino.gltf              stanzino_statico/stanzino_statico  pezzo 4.490 m [0.988, 0.02, 4.38]  distacco 10.0 mm  dal vicino stanzino_statico/stanzino_statico  (44 triangoli)  usato in scenes/interni/interni.tscn
+        punto (x, y, z come in Godot): (11.7, 2.54, -8.4)
+      godot/assets/spot/sala_monumento.glb                     sala_monumento_offerte/sala_monumento_offerte  pezzo 0.176 m [0.123, 0.022, 0.124]  distacco >500 mm  dal vicino   (30 triangoli)  usato in scenes/spot/sala_spot.tscn
+        punto (x, y, z come in Godot): (1.712, 0.295, 8.44)
+      godot/assets/ambienti_tecnici/stanza_pozze/stanza_pozze.gltf retino/retino  pezzo 2.203 m [2.2, 0.08, 0.07]  distacco 30.0 mm  dal vicino retino/retino  (164 triangoli)  usato in scripts/risalita/stanza_pozze.gd
+        punto (x, y, z come in Godot): (1.2, 1.73, -3.965)
+      godot/assets/ambienti_tecnici/camera_onde.gltf           NICCHIA_1/NICCHIA_1  pezzo 4.183 m [3.0, 0.3, 2.9]  distacco 9.9 mm  dal vicino NICCHIA_1/NICCHIA_1  (108 triangoli)  usato in scenes/tecnici/tecnici.tscn
+        punto (x, y, z come in Godot): (6.0, -1.75, -3.65)
+      godot/assets/ambienti_tecnici/camera_onde.gltf           NICCHIA_2/NICCHIA_2  pezzo 4.183 m [3.0, 0.3, 2.9]  distacco 9.9 mm  dal vicino NICCHIA_2/NICCHIA_2  (108 triangoli)  usato in scenes/tecnici/tecnici.tscn
+        punto (x, y, z come in Godot): (10.0, -1.75, -3.65)
+      godot/assets/ambienti_tecnici/camera_onde.gltf           NICCHIA_3/NICCHIA_3  pezzo 4.183 m [3.0, 0.3, 2.9]  distacco 9.9 mm  dal vicino NICCHIA_3/NICCHIA_3  (108 triangoli)  usato in scenes/tecnici/tecnici.tscn
+        punto (x, y, z come in Godot): (14.0, -1.75, -3.65)
+      godot/assets/ambienti_tecnici/stanza_pozze/stanza_pozze.gltf cartello_bagnato/cartello_bagnato  pezzo 0.146 m [0.03, 0.087, 0.113]  distacco >500 mm  dal vicino   (6939 triangoli)  usato in scripts/risalita/stanza_pozze.gd
+        punto (x, y, z come in Godot): (-3.983, 1.494, 2.0)
+x2    godot/assets/ambiente/torre/torre_struttura.glb          torre_A_sostegni/torre_A_sostegni  pezzo 1.713 m [1.5, 0.726, 0.396]  distacco 32.2 mm  dal vicino torre_A_sostegni/torre_A_sostegni  (382 triangoli)  usato in scenes/sala/torre/sala_torre.tscn, scripts/game/sala_torre.gd, tools/sagoma_torre.gd
+        punto (x, y, z come in Godot): (24.502, -4.232, -15.064) e altri 1
+      godot/assets/enigma_acquari/cilindro_base_bassa.glb      cilindro_base_bassa/cilindro_base_bassa  pezzo 0.418 m [0.319, 0.204, 0.176]  distacco 158.4 mm  dal vicino cilindro_base_bassa/cilindro_base_bassa  (2072 triangoli)  usato in scenes/sala/enigma_acquari.tscn
+        punto (x, y, z come in Godot): (0.969, 0.298, -0.096)
+      godot/assets/ambiente/dettagli/gltf/cavi.gltf            det_fascio_cavi_4m/det_fascio_cavi_4m  pezzo 4.104 m [4.01, 0.873, 0.014]  distacco 5.5 mm  dal vicino det_fascio_cavi_4m/det_fascio_cavi_4m  (480 triangoli)  usato in scenes/sala_principale.tscn
+        punto (x, y, z come in Godot): (18.875, -0.421, 2.521)
+      godot/assets/ambiente/sala/sala_architettura.glb         sala_colature/sala_colature  pezzo 2.647 m [0.0, 1.554, 2.143]  distacco 12.0 mm  dal vicino sala_pareti_basse/sala_pareti_basse  (4 triangoli)  usato in scenes/sala_principale.tscn, scenes/spot/sala_spot.tscn, scripts/game/sala_principale.gd
+        punto (x, y, z come in Godot): (-19.988, 3.173, 17.756)
+x4    godot/assets/ambienti_interni/corridoio.gltf             corridoio_statico/corridoio_statico  pezzo 2.850 m [1.21, 0.02, 2.58]  distacco 10.0 mm  dal vicino corridoio_statico/corridoio_statico  (44 triangoli)  usato in scenes/interni/interni.tscn
+        punto (x, y, z come in Godot): (9.167, 2.643, -1.3) e altri 3
+      godot/assets/ambiente/sala/sala_architettura.glb         sala_colature/sala_colature  pezzo 2.533 m [0.0, 1.807, 1.776]  distacco 12.0 mm  dal vicino sala_pareti_basse/sala_pareti_basse  (4 triangoli)  usato in scenes/sala_principale.tscn, scenes/spot/sala_spot.tscn, scripts/game/sala_principale.gd
+        punto (x, y, z come in Godot): (-19.988, 3.047, -13.502)
+      godot/assets/ambienti_interni/stanzino.gltf              stanzino_statico/stanzino_statico  pezzo 1.538 m [1.4, 0.63, 0.09]  distacco 25.0 mm  dal vicino stanzino_statico/stanzino_statico  (252 triangoli)  usato in scenes/interni/interni.tscn
+        punto (x, y, z come in Godot): (12.4, 0.435, -10.505)
+      godot/assets/spot/sala_monumento.glb                     sala_monumento_offerte/sala_monumento_offerte  pezzo 0.100 m [0.047, 0.015, 0.087]  distacco >500 mm  dal vicino   (98 triangoli)  usato in scenes/spot/sala_spot.tscn
+        punto (x, y, z come in Godot): (0.412, 0.571, 8.207)
+      godot/assets/spot/sala_monumento.glb                     sala_monumento_offerte/sala_monumento_offerte  pezzo 0.232 m [0.161, 0.022, 0.165]  distacco 202.8 mm  dal vicino sala_monumento_offerte/sala_monumento_offerte  (30 triangoli)  usato in scenes/spot/sala_spot.tscn
+        punto (x, y, z come in Godot): (0.155, 0.295, 12.529)
+x2    godot/assets/spot/sala_monumento.glb                     sala_monumento_offerte/sala_monumento_offerte  pezzo 0.144 m [0.066, 0.021, 0.126]  distacco 328.3 mm  dal vicino sala_monumento_offerte/sala_monumento_offerte  (98 triangoli)  usato in scenes/spot/sala_spot.tscn
+        punto (x, y, z come in Godot): (-2.094, 0.294, 11.301) e altri 1
+      godot/assets/ambiente/dettagli/gltf/elettrico.gltf       det_quadro_elettrico/det_quadro_elettrico  pezzo 0.944 m [0.062, 0.9, 0.281]  distacco 41.5 mm  dal vicino det_quadro_elettrico/det_quadro_elettrico  (276 triangoli)  usato in scenes/sala_principale.tscn
+        punto (x, y, z come in Godot): (1.475, -0.351, 7.695)
+      godot/assets/ambiente/dettagli/gltf/elettrico.gltf       det_quadro_elettrico/det_quadro_elettrico  pezzo 1.136 m [0.062, 1.099, 0.281]  distacco 32.1 mm  dal vicino det_quadro_elettrico/det_quadro_elettrico  (336 triangoli)  usato in scenes/sala_principale.tscn
+        punto (x, y, z come in Godot): (1.535, -0.451, 7.695)
+      godot/assets/ambienti_interni/stanzino.gltf              luce_emergenza_stanzino_01/luce_emergenza_stanzino_01  pezzo 0.422 m [0.211, 0.21, 0.3]  distacco 100.7 mm  dal vicino stanzino_statico/stanzino_statico  (15218 triangoli)  usato in scenes/interni/interni.tscn
+        punto (x, y, z come in Godot): (11.306, 2.3, -9.6)
+      godot/assets/ambiente/sala/sala_architettura.glb         sala_colature/sala_colature  pezzo 2.089 m [0.0, 1.76, 1.126]  distacco 12.0 mm  dal vicino sala_pareti_basse/sala_pareti_basse  (4 triangoli)  usato in scenes/sala_principale.tscn, scenes/spot/sala_spot.tscn, scripts/game/sala_principale.gd
+        punto (x, y, z come in Godot): (-19.988, 3.07, -21.58)
+      godot/assets/ambienti_tecnici/raccordo.gltf              RACCORDO_dettagli/RACCORDO_dettagli  pezzo 0.825 m [0.151, 0.204, 0.785]  distacco 45.3 mm  dal vicino RACCORDO_struttura/RACCORDO_struttura  (108 triangoli)  usato in scenes/tecnici/tecnici.tscn
+        punto (x, y, z come in Godot): (45.45, 9.96, 4.84)
+x3    godot/assets/ambienti_interni/corridoio.gltf             corridoio_statico/corridoio_statico  pezzo 2.850 m [1.21, 0.02, 2.58]  distacco 6.0 mm  dal vicino corridoio_statico/corridoio_statico  (44 triangoli)  usato in scenes/interni/interni.tscn
+        punto (x, y, z come in Godot): (0.611, 2.638, -1.3) e altri 2
+      godot/assets/spot/sala_monumento.glb                     sala_monumento_offerte/sala_monumento_offerte  pezzo 0.119 m [0.055, 0.017, 0.104]  distacco 361.9 mm  dal vicino sala_monumento_offerte/sala_monumento_offerte  (98 triangoli)  usato in scenes/spot/sala_spot.tscn
+        punto (x, y, z come in Godot): (-1.741, 0.573, 10.618)
+      godot/assets/ambienti_interni/stanzino.gltf              porta_stanzino/porta_stanzino  pezzo 2.203 m [0.188, 2.02, 0.86]  distacco 10.0 mm  dal vicino stanzino_statico/stanzino_statico  (23801 triangoli)  usato in scenes/interni/interni.tscn
+        punto (x, y, z come in Godot): (11.294, 1.02, -9.33)
+      godot/assets/ambienti_interni/stanzino.gltf              sedia/sedia  pezzo 0.439 m [0.439, 0.02, 0.02]  distacco 90.3 mm  dal vicino sedia/sedia  (332 triangoli)  usato in scenes/interni/interni.tscn
+        punto (x, y, z come in Godot): (12.4, 0.35, -7.05)
+      godot/assets/ambiente/sala/sala_oggetti.glb              ogg_tubi_galleggianti_64/ogg_tubi_galleggianti_64  pezzo 1.642 m [0.424, 0.211, 1.572]  distacco 15.6 mm  dal vicino ogg_tubi_galleggianti_64/ogg_tubi_galleggianti_64  (1438 triangoli)  usato in scenes/sala_principale.tscn, scenes/spot/sala_spot.tscn
+        punto (x, y, z come in Godot): (-4.638, -0.486, -8.857)
+      godot/assets/ambiente/torre/torre_prop.glb               prop_tubi_galleggianti_1/prop_tubi_galleggianti_1  pezzo 1.706 m [0.697, 0.33, 1.522]  distacco 14.3 mm  dal vicino prop_tubi_galleggianti_1/prop_tubi_galleggianti_1  (3654 triangoli)  usato in scenes/sala/torre/sala_torre.tscn, scripts/game/poster_rovinati.gd, scripts/game/sala_torre.gd
+        punto (x, y, z come in Godot): (38.449, -2.843, -22.404)
+      godot/assets/ambiente/sala/sala_oggetti.glb              ogg_tubi_galleggianti_58/ogg_tubi_galleggianti_58  pezzo 1.652 m [1.185, 0.355, 1.095]  distacco 14.8 mm  dal vicino ogg_tubi_galleggianti_58/ogg_tubi_galleggianti_58  (1438 triangoli)  usato in scenes/sala_principale.tscn, scenes/spot/sala_spot.tscn
+        punto (x, y, z come in Godot): (8.74, 0.198, 5.588)
+      godot/assets/spot/sala_monumento.glb                     sala_monumento_offerte/sala_monumento_offerte  pezzo 0.108 m [0.05, 0.016, 0.094]  distacco 361.9 mm  dal vicino sala_monumento_offerte/sala_monumento_offerte  (98 triangoli)  usato in scenes/spot/sala_spot.tscn
+        punto (x, y, z come in Godot): (-2.11, 0.572, 10.397)
+      godot/assets/ambiente/dettagli/gltf/elettrico.gltf       det_quadro_elettrico/det_quadro_elettrico  pezzo 0.757 m [0.062, 0.7, 0.28]  distacco 41.5 mm  dal vicino det_quadro_elettrico/det_quadro_elettrico  (216 triangoli)  usato in scenes/sala_principale.tscn
+        punto (x, y, z come in Godot): (1.415, -0.252, 7.695)
+      godot/assets/ambiente/sala/sala_oggetti.glb              ogg_tubi_galleggianti_52/ogg_tubi_galleggianti_52  pezzo 1.572 m [1.206, 0.3, 0.964]  distacco 14.1 mm  dal vicino ogg_tubi_galleggianti_52/ogg_tubi_galleggianti_52  (1438 triangoli)  usato in scenes/sala_principale.tscn, scenes/spot/sala_spot.tscn
+        punto (x, y, z come in Godot): (-8.06, 0.166, 5.697)
+x2    godot/assets/ambiente/torre/torre_struttura.glb          torre_A_sostegni/torre_A_sostegni  pezzo 0.808 m [0.56, 0.16, 0.56]  distacco 36.8 mm  dal vicino torre_A_sostegni/torre_A_sostegni  (96 triangoli)  usato in scenes/sala/torre/sala_torre.tscn, scripts/game/sala_torre.gd, tools/sagoma_torre.gd
+        punto (x, y, z come in Godot): (24.243, -1.272, -19.557) e altri 1
+      godot/assets/spot/sala_interattivi_monumento.glb         sala_portone_torre_telaio/sala_portone_torre_telaio  pezzo 0.489 m [0.33, 0.2, 0.3]  distacco 67.1 mm  dal vicino sala_portone_torre_telaio/sala_portone_torre_telaio  (104 triangoli)  usato in scenes/spot/sala_spot.tscn
+        punto (x, y, z come in Godot): (19.835, 5.53, -15.0)
+      godot/assets/ambiente/torre/torre_prop.glb               prop_tubi_galleggianti_1/prop_tubi_galleggianti_1  pezzo 1.514 m [0.476, 0.161, 1.429]  distacco 14.3 mm  dal vicino prop_tubi_galleggianti_1/prop_tubi_galleggianti_1  (1438 triangoli)  usato in scenes/sala/torre/sala_torre.tscn, scripts/game/poster_rovinati.gd, scripts/game/sala_torre.gd
+        punto (x, y, z come in Godot): (38.162, -2.929, -22.43)
+      godot/assets/ambiente/sala/sala_architettura.glb         sala_schegge_cupola/sala_schegge_cupola  pezzo 0.283 m [0.219, 0.0, 0.179]  distacco 117.3 mm  dal vicino arrivo_bordi/arrivo_bordi  (3 triangoli)  usato in scenes/sala_principale.tscn, scenes/spot/sala_spot.tscn, scripts/game/sala_principale.gd
+        punto (x, y, z come in Godot): (-12.463, 0.003, -2.797)
+x4    godot/assets/ambiente/sala/sala_architettura.glb         sala_altoparlanti/sala_altoparlanti  pezzo 0.812 m [0.48, 0.466, 0.461]  distacco 34.0 mm  dal vicino sala_altoparlanti/sala_altoparlanti  (32 triangoli)  usato in scenes/sala_principale.tscn, scenes/spot/sala_spot.tscn, scripts/game/sala_principale.gd
+        punto (x, y, z come in Godot): (-9.0, 3.191, 19.656) e altri 3
+      godot/assets/ambiente/sala/sala_area_bimbi.glb           sala_secchio_gigante/sala_secchio_gigante  pezzo 2.125 m [1.501, 0.118, 1.5]  distacco 5.7 mm  dal vicino sala_secchio_gigante/sala_secchio_gigante  (6906 triangoli)  usato in addons/grafica/look_sala.gd, scenes/sala_principale.tscn, scenes/spot/sala_spot.tscn, tools/build_sala_principale.gd
+        punto (x, y, z come in Godot): (-15.2, 7.016, -19.76)
+      godot/assets/ambienti_interni/stanzino.gltf              sedia/sedia  pezzo 0.411 m [0.41, 0.02, 0.02]  distacco 70.6 mm  dal vicino sedia/sedia  (326 triangoli)  usato in scenes/interni/interni.tscn
+        punto (x, y, z come in Godot): (12.4, 0.093, -7.408)
+      godot/assets/ambiente/sala/sala_oggetti.glb              ogg_tubi_galleggianti_7/ogg_tubi_galleggianti_7  pezzo 1.847 m [1.021, 0.33, 1.503]  distacco 7.9 mm  dal vicino sala_piscina_onde/sala_piscina_onde  (3654 triangoli)  usato in scenes/sala_principale.tscn, scenes/spot/sala_spot.tscn
+        punto (x, y, z come in Godot): (-2.641, -1.868, 0.885)
+      godot/assets/ambiente/sala/sala_vasca_centrale.glb       sala_vasca_offerte/sala_vasca_offerte  pezzo 0.364 m [0.003, 0.297, 0.21]  distacco 74.3 mm  dal vicino sala_monumento_cordone/sala_monumento_cordone  (6 triangoli)  usato in scenes/sala_principale.tscn, scripts/game/sala_principale.gd, tools/build_sala_principale.gd
+        punto (x, y, z come in Godot): (-2.888, 0.55, 10.9)
+      godot/assets/ambiente/sala/sala_architettura.glb         sala_insegna_pesce/sala_insegna_pesce  pezzo 0.645 m [0.455, 0.456, 0.031]  distacco 34.4 mm  dal vicino sala_pareti_alte/sala_pareti_alte  (144 triangoli)  usato in scenes/sala_principale.tscn, scenes/spot/sala_spot.tscn, scripts/game/sala_principale.gd
+        punto (x, y, z come in Godot): (-0.04, 9.32, -23.95)
+      godot/assets/spot/sala_monumento.glb                     sala_monumento_offerte/sala_monumento_offerte  pezzo 0.127 m [0.062, 0.019, 0.11]  distacco 202.8 mm  dal vicino sala_monumento_offerte/sala_monumento_offerte  (98 triangoli)  usato in scenes/spot/sala_spot.tscn
+        punto (x, y, z come in Godot): (-0.159, 0.294, 12.523)
+      godot/assets/enigma_acquari/cilindro_base_bassa.glb      cilindro_base_bassa/cilindro_base_bassa  pezzo 0.558 m [0.454, 0.186, 0.267]  distacco 36.9 mm  dal vicino cilindro_base_bassa/cilindro_base_bassa  (1444 triangoli)  usato in scenes/sala/enigma_acquari.tscn
+        punto (x, y, z come in Godot): (-0.93, 0.307, -0.051)
+      godot/assets/ambienti_tecnici/stanza_pozze/stanza_pozze.gltf retino/retino  pezzo 0.623 m [0.44, 0.44, 0.02]  distacco 30.0 mm  dal vicino retino/retino  (860 triangoli)  usato in scripts/risalita/stanza_pozze.gd
+        punto (x, y, z come in Godot): (2.55, 1.75, -3.955)
+      godot/assets/ambienti_tecnici/corridoio_fiume/corridoio_fiume.gltf carrello_attrezzi/carrello_attrezzi  pezzo 1.056 m [0.233, 0.998, 0.259]  distacco 13.2 mm  dal vicino carrello_attrezzi/carrello_attrezzi  (8330 triangoli)  usato in scripts/risalita/risalita_gioco.gd
+        punto (x, y, z come in Godot): (-5.772, -4.899, 56.216)
+      godot/assets/enigma_acquari/cilindro_base.glb            cilindro_base/cilindro_base  pezzo 0.849 m [0.506, 0.653, 0.193]  distacco 18.7 mm  dal vicino cilindro_base/cilindro_base  (5607 triangoli)  usato in scenes/sala/enigma_acquari.tscn
+        punto (x, y, z come in Godot): (0.885, 0.523, -0.097)
+      godot/assets/ambienti_tecnici/raccordo.gltf              scaffale_0_0/scaffale_0_0  pezzo 1.439 m [1.305, 0.012, 0.607]  distacco 6.3 mm  dal vicino scaffale_0_0/scaffale_0_0  (392 triangoli)  usato in scenes/tecnici/tecnici.tscn
+        punto (x, y, z come in Godot): (27.441, 11.435, 17.59)
+      godot/assets/ambienti_tecnici/raccordo.gltf              scaffale_0_1/scaffale_0_1  pezzo 1.439 m [1.305, 0.012, 0.607]  distacco 6.3 mm  dal vicino scaffale_0_1/scaffale_0_1  (392 triangoli)  usato in scenes/tecnici/tecnici.tscn
+        punto (x, y, z come in Godot): (27.439, 11.435, 12.41)
+      godot/assets/ambienti_tecnici/raccordo.gltf              scaffale_1_0/scaffale_1_0  pezzo 1.439 m [1.305, 0.012, 0.607]  distacco 6.3 mm  dal vicino scaffale_1_0/scaffale_1_0  (392 triangoli)  usato in scenes/tecnici/tecnici.tscn
+        punto (x, y, z come in Godot): (25.241, 11.435, 17.59)
+      godot/assets/ambienti_tecnici/raccordo.gltf              scaffale_1_1/scaffale_1_1  pezzo 1.439 m [1.305, 0.012, 0.607]  distacco 6.3 mm  dal vicino scaffale_1_1/scaffale_1_1  (392 triangoli)  usato in scenes/tecnici/tecnici.tscn
+        punto (x, y, z come in Godot): (25.239, 11.435, 12.41)
+      godot/assets/ambienti_tecnici/raccordo.gltf              scaffale_2_0/scaffale_2_0  pezzo 1.439 m [1.305, 0.012, 0.607]  distacco 6.3 mm  dal vicino scaffale_2_0/scaffale_2_0  (392 triangoli)  usato in scenes/tecnici/tecnici.tscn
+        punto (x, y, z come in Godot): (22.141, 11.435, 17.59)
+      godot/assets/ambienti_tecnici/raccordo.gltf              scaffale_2_1/scaffale_2_1  pezzo 1.439 m [1.305, 0.012, 0.607]  distacco 6.3 mm  dal vicino scaffale_2_1/scaffale_2_1  (392 triangoli)  usato in scenes/tecnici/tecnici.tscn
+        punto (x, y, z come in Godot): (22.139, 11.435, 12.41)
+      godot/assets/ambienti_tecnici/raccordo.gltf              scaffale_3_0/scaffale_3_0  pezzo 1.439 m [1.305, 0.012, 0.607]  distacco 6.3 mm  dal vicino scaffale_3_0/scaffale_3_0  (392 triangoli)  usato in scenes/tecnici/tecnici.tscn
+        punto (x, y, z come in Godot): (19.941, 11.435, 17.59)
+      godot/assets/ambienti_tecnici/raccordo.gltf              scaffale_3_1/scaffale_3_1  pezzo 1.439 m [1.305, 0.012, 0.607]  distacco 6.3 mm  dal vicino scaffale_3_1/scaffale_3_1  (392 triangoli)  usato in scenes/tecnici/tecnici.tscn
+        punto (x, y, z come in Godot): (19.939, 11.435, 12.41)
+      godot/assets/ambienti_tecnici/raccordo.gltf              RACCORDO_dettagli/RACCORDO_dettagli  pezzo 0.730 m [0.103, 0.131, 0.711]  distacco 20.5 mm  dal vicino RACCORDO_dettagli/RACCORDO_dettagli  (108 triangoli)  usato in scenes/tecnici/tecnici.tscn
+        punto (x, y, z come in Godot): (47.204, 9.136, 4.906)
+      godot/assets/ambienti_tecnici/camera_onde.gltf           NICCHIA_1/NICCHIA_1  pezzo 0.312 m [0.18, 0.18, 0.18]  distacco 60.0 mm  dal vicino NICCHIA_1/NICCHIA_1  (120 triangoli)  usato in scenes/tecnici/tecnici.tscn
+        punto (x, y, z come in Godot): (7.0, 3.6, -4.95)
+      godot/assets/ambienti_tecnici/camera_onde.gltf           NICCHIA_2/NICCHIA_2  pezzo 0.312 m [0.18, 0.18, 0.18]  distacco 60.0 mm  dal vicino NICCHIA_2/NICCHIA_2  (120 triangoli)  usato in scenes/tecnici/tecnici.tscn
+        punto (x, y, z come in Godot): (11.0, 3.6, -4.95)
+      godot/assets/ambienti_tecnici/camera_onde.gltf           NICCHIA_3/NICCHIA_3  pezzo 0.312 m [0.18, 0.18, 0.18]  distacco 60.0 mm  dal vicino NICCHIA_3/NICCHIA_3  (120 triangoli)  usato in scenes/tecnici/tecnici.tscn
+        punto (x, y, z come in Godot): (15.0, 3.6, -4.95)
+      godot/assets/ambiente/sala/sala_architettura.glb         sala_insegna_pesce/sala_insegna_pesce  pezzo 0.448 m [0.315, 0.316, 0.031]  distacco 34.4 mm  dal vicino sala_pareti_alte/sala_pareti_alte  (144 triangoli)  usato in scenes/sala_principale.tscn, scenes/spot/sala_spot.tscn, scripts/game/sala_principale.gd
+        punto (x, y, z come in Godot): (-0.44, 8.76, -23.95)
+      godot/assets/ambiente/dettagli/gltf/detriti.gltf         det_mucchio_piastrelle_3/det_mucchio_piastrelle_3  pezzo 0.136 m [0.06, 0.029, 0.118]  distacco 133.6 mm  dal vicino det_mucchio_piastrelle_3/det_mucchio_piastrelle_3  (12 triangoli)  usato in scenes/sala_principale.tscn, scripts/tecnici/tecnici.gd
+        punto (x, y, z come in Godot): (5.168, 0.016, -0.132)
+x3    godot/assets/ambiente/sala/sala_architettura.glb         sala_insegne_neon/sala_insegne_neon  pezzo 0.279 m [0.174, 0.216, 0.028]  distacco 56.0 mm  dal vicino sala_pareti_alte/sala_pareti_alte  (16 triangoli)  usato in scenes/sala_principale.tscn, scenes/spot/sala_spot.tscn, scripts/game/sala_principale.gd
+        punto (x, y, z come in Godot): (-13.154, 7.853, -23.93) e altri 2
+x4    godot/assets/ambiente/sala/sala_architettura.glb         sala_insegne_neon/sala_insegne_neon  pezzo 0.272 m [0.122, 0.242, 0.028]  distacco 56.0 mm  dal vicino sala_pareti_alte/sala_pareti_alte  (16 triangoli)  usato in scenes/sala_principale.tscn, scenes/spot/sala_spot.tscn, scripts/game/sala_principale.gd
+        punto (x, y, z come in Godot): (-12.088, 7.993, -23.93) e altri 3
+      godot/assets/ambiente/sala/sala_architettura.glb         sala_insegna_pesce/sala_insegna_pesce  pezzo 0.420 m [0.296, 0.296, 0.035]  distacco 32.7 mm  dal vicino sala_pareti_alte/sala_pareti_alte  (192 triangoli)  usato in scenes/sala_principale.tscn, scenes/spot/sala_spot.tscn, scripts/game/sala_principale.gd
+        punto (x, y, z come in Godot): (-2.12, 7.56, -23.95)
+      godot/assets/ambienti_tecnici/corridoio_fiume/corridoio_fiume.gltf carrello_attrezzi/carrello_attrezzi  pezzo 0.755 m [0.24, 0.695, 0.173]  distacco 13.5 mm  dal vicino carrello_attrezzi/carrello_attrezzi  (3258 triangoli)  usato in scripts/risalita/risalita_gioco.gd
+        punto (x, y, z come in Godot): (-5.658, -5.049, 56.275)
+x4    godot/assets/ambiente/sala/sala_architettura.glb         sala_insegne_neon/sala_insegne_neon  pezzo 0.260 m [0.06, 0.252, 0.028]  distacco 56.0 mm  dal vicino sala_pareti_alte/sala_pareti_alte  (16 triangoli)  usato in scenes/sala_principale.tscn, scenes/spot/sala_spot.tscn, scripts/game/sala_principale.gd
+        punto (x, y, z come in Godot): (-12.361, 5.934, -23.93) e altri 3
+      godot/assets/ambiente/dettagli/gltf/detriti.gltf         det_mucchio_piastrelle_1/det_mucchio_piastrelle_1  pezzo 0.126 m [0.107, 0.026, 0.06]  distacco 123.4 mm  dal vicino det_mucchio_piastrelle_1/det_mucchio_piastrelle_1  (24 triangoli)  usato in scenes/sala_principale.tscn, scripts/tecnici/tecnici.gd
+        punto (x, y, z come in Godot): (3.487, 0.015, -0.055)
+      godot/assets/ambiente/dettagli/gltf/detriti.gltf         det_mucchio_piastrelle_2/det_mucchio_piastrelle_2  pezzo 0.061 m [0.05, 0.019, 0.029]  distacco 263.6 mm  dal vicino det_mucchio_piastrelle_2/det_mucchio_piastrelle_2  (20 triangoli)  usato in scenes/sala_principale.tscn, scripts/tecnici/tecnici.gd
+        punto (x, y, z come in Godot): (3.688, 0.008, 0.104)
+      godot/assets/ambienti_interni/corridoio.gltf             cestino/cestino  pezzo 0.789 m [0.498, 0.369, 0.487]  distacco 8.5 mm  dal vicino cestino/cestino  (3144 triangoli)  usato in scenes/interni/interni.tscn
+        punto (x, y, z come in Godot): (5.282, 0.365, -2.294)
+x2    godot/assets/ambiente/torre/torre_struttura.glb          torre_A_sostegni/torre_A_sostegni  pezzo 0.831 m [0.264, 0.076, 0.784]  distacco 7.2 mm  dal vicino discesa_0_0/discesa_0_0  (260 triangoli)  usato in scenes/sala/torre/sala_torre.tscn, scripts/game/sala_torre.gd, tools/sagoma_torre.gd
+        punto (x, y, z come in Godot): (28.086, -0.083, -21.801) e altri 1
+      godot/assets/ambiente/sala/sala_architettura.glb         sala_insegne_neon/sala_insegne_neon  pezzo 0.279 m [0.215, 0.174, 0.028]  distacco 39.4 mm  dal vicino sala_insegne_neon/sala_insegne_neon  (16 triangoli)  usato in scenes/sala_principale.tscn, scenes/spot/sala_spot.tscn, scripts/game/sala_principale.gd
+        punto (x, y, z come in Godot): (-13.353, 6.346, -23.93)
+      godot/assets/ambiente/dettagli/gltf/detriti.gltf         det_mucchio_piastrelle_2/det_mucchio_piastrelle_2  pezzo 0.076 m [0.064, 0.02, 0.037]  distacco 162.1 mm  dal vicino det_mucchio_piastrelle_2/det_mucchio_piastrelle_2  (16 triangoli)  usato in scenes/sala_principale.tscn, scripts/tecnici/tecnici.gd
+        punto (x, y, z come in Godot): (4.031, 0.006, -0.353)
+      godot/assets/ambiente/dettagli/gltf/detriti.gltf         det_mucchio_piastrelle_1/det_mucchio_piastrelle_1  pezzo 0.078 m [0.052, 0.022, 0.054]  distacco 144.2 mm  dal vicino det_mucchio_piastrelle_1/det_mucchio_piastrelle_1  (24 triangoli)  usato in scenes/sala_principale.tscn, scripts/tecnici/tecnici.gd
+        punto (x, y, z come in Godot): (3.326, 0.011, 0.214)
+      godot/assets/ambiente/sala/sala_architettura.glb         sala_insegna_pesce/sala_insegna_pesce  pezzo 0.250 m [0.175, 0.176, 0.031]  distacco 34.4 mm  dal vicino sala_pareti_alte/sala_pareti_alte  (144 triangoli)  usato in scenes/sala_principale.tscn, scenes/spot/sala_spot.tscn, scripts/game/sala_principale.gd
+        punto (x, y, z come in Godot): (-0.84, 8.2, -23.95)
+      godot/assets/ambiente/torre/torre_struttura.glb          torre_A_sostegni/torre_A_sostegni  pezzo 0.628 m [0.592, 0.04, 0.208]  distacco 7.5 mm  dal vicino discesa_1_0/discesa_1_0  (196 triangoli)  usato in scenes/sala/torre/sala_torre.tscn, scripts/game/sala_torre.gd, tools/sagoma_torre.gd
+        punto (x, y, z come in Godot): (37.808, -3.076, -17.889)
+      godot/assets/ambiente/torre/torre_struttura.glb          torre_A_scalette/torre_A_scalette  pezzo 0.503 m [0.5, 0.044, 0.038]  distacco 11.5 mm  dal vicino torre_A_scalette/torre_A_scalette  (20 triangoli)  usato in scenes/sala/torre/sala_torre.tscn, scripts/game/sala_torre.gd, tools/sagoma_torre.gd
+        punto (x, y, z come in Godot): (35.257, -2.987, -17.637)
+      godot/assets/ambiente/dettagli/gltf/detriti.gltf         det_mucchio_piastrelle_2/det_mucchio_piastrelle_2  pezzo 0.074 m [0.038, 0.021, 0.06]  distacco 134.3 mm  dal vicino det_mucchio_piastrelle_2/det_mucchio_piastrelle_2  (20 triangoli)  usato in scenes/sala_principale.tscn, scripts/tecnici/tecnici.gd
+        punto (x, y, z come in Godot): (4.25, 0.01, -0.245)
+      godot/assets/ambienti_tecnici/stanza_pozze/stanza_pozze.gltf tanica_0/tanica_0  pezzo 0.517 m [0.26, 0.4, 0.2]  distacco 10.0 mm  dal vicino tanica_0/tanica_0  (200 triangoli)  usato in scripts/risalita/stanza_pozze.gd
+        punto (x, y, z come in Godot): (2.55, 0.2, -3.898)
+      godot/assets/ambienti_tecnici/stanza_pozze/stanza_pozze.gltf tanica_1/tanica_1  pezzo 0.517 m [0.26, 0.4, 0.2]  distacco 10.0 mm  dal vicino tanica_1/tanica_1  (200 triangoli)  usato in scripts/risalita/stanza_pozze.gd
+        punto (x, y, z come in Godot): (2.95, 0.2, -3.898)
+      godot/assets/ambiente/sala/sala_monumento.glb            amb_lampione.001/amb_lampione.001  pezzo 0.225 m [0.13, 0.13, 0.13]  distacco 35.2 mm  dal vicino amb_lampione/amb_lampione  (120 triangoli)  usato in scenes/spot/sala_spot.tscn
+        punto (x, y, z come in Godot): (1.785, 4.415, 13.2)
+      godot/assets/spot/sala_monumento.glb                     amb_lampione/amb_lampione  pezzo 0.225 m [0.13, 0.13, 0.13]  distacco 35.2 mm  dal vicino amb_lampione/amb_lampione  (60 triangoli)  usato in scenes/spot/sala_spot.tscn
+        punto (x, y, z come in Godot): (1.785, 4.415, 13.2)
+      godot/assets/ambiente/dettagli/gltf/detriti.gltf         det_mucchio_piastrelle_3/det_mucchio_piastrelle_3  pezzo 0.127 m [0.07, 0.027, 0.103]  distacco 64.5 mm  dal vicino det_mucchio_piastrelle_3/det_mucchio_piastrelle_3  (36 triangoli)  usato in scenes/sala_principale.tscn, scripts/tecnici/tecnici.gd
+        punto (x, y, z come in Godot): (4.631, 0.01, 0.23)
+      godot/assets/enigma_acquari/cilindro_base_bassa.glb      cilindro_base_bassa/cilindro_base_bassa  pezzo 0.101 m [0.055, 0.062, 0.059]  distacco 69.4 mm  dal vicino cilindro_base_bassa/cilindro_base_bassa  (260 triangoli)  usato in scenes/sala/enigma_acquari.tscn
+        punto (x, y, z come in Godot): (0.032, 0.369, 0.615)
+      godot/assets/ambiente/dettagli/gltf/detriti.gltf         det_vetri_rotti_3/det_vetri_rotti_3  pezzo 0.097 m [0.07, 0.006, 0.067]  distacco 69.7 mm  dal vicino det_vetri_rotti_3/det_vetri_rotti_3  (24 triangoli)  usato in scenes/sala_principale.tscn, scripts/tecnici/tecnici.gd
+        punto (x, y, z come in Godot): (7.185, 0.002, -0.236)
+      godot/assets/ambiente/dettagli/gltf/detriti.gltf         det_mucchio_piastrelle_3/det_mucchio_piastrelle_3  pezzo 0.125 m [0.103, 0.026, 0.067]  distacco 35.2 mm  dal vicino det_mucchio_piastrelle_3/det_mucchio_piastrelle_3  (20 triangoli)  usato in scenes/sala_principale.tscn, scripts/tecnici/tecnici.gd
+        punto (x, y, z come in Godot): (4.963, 0.009, 0.086)
+      godot/assets/ambiente/dettagli/gltf/detriti.gltf         det_mucchio_piastrelle_1/det_mucchio_piastrelle_1  pezzo 0.139 m [0.098, 0.039, 0.09]  distacco 28.1 mm  dal vicino det_mucchio_piastrelle_1/det_mucchio_piastrelle_1  (16 triangoli)  usato in scenes/sala_principale.tscn, scripts/tecnici/tecnici.gd
+        punto (x, y, z come in Godot): (3.121, 0.018, -0.012)
+      godot/assets/ambiente/dettagli/gltf/detriti.gltf         det_mucchio_piastrelle_3/det_mucchio_piastrelle_3  pezzo 0.154 m [0.113, 0.027, 0.102]  distacco 23.2 mm  dal vicino det_mucchio_piastrelle_3/det_mucchio_piastrelle_3  (64 triangoli)  usato in scenes/sala_principale.tscn, scripts/tecnici/tecnici.gd
+        punto (x, y, z come in Godot): (4.872, 0.012, 0.023)
+      godot/assets/enigma_acquari/cilindro_base_bassa.glb      cilindro_base_bassa/cilindro_base_bassa  pezzo 0.146 m [0.054, 0.052, 0.125]  distacco 23.8 mm  dal vicino cilindro_base_bassa/cilindro_base_bassa  (197 triangoli)  usato in scenes/sala/enigma_acquari.tscn
+        punto (x, y, z come in Godot): (-0.82, 0.374, 0.174)
+      godot/assets/ambiente/dettagli/gltf/detriti.gltf         det_vetri_rotti_3/det_vetri_rotti_3  pezzo 0.058 m [0.056, 0.006, 0.015]  distacco 73.5 mm  dal vicino det_vetri_rotti_3/det_vetri_rotti_3  (16 triangoli)  usato in scenes/sala_principale.tscn, scripts/tecnici/tecnici.gd
+        punto (x, y, z come in Godot): (7.478, 0.002, 0.326)
+      godot/assets/ambiente/dettagli/gltf/detriti.gltf         det_vetri_rotti_3/det_vetri_rotti_3  pezzo 0.056 m [0.034, 0.006, 0.045]  distacco 75.2 mm  dal vicino det_vetri_rotti_3/det_vetri_rotti_3  (24 triangoli)  usato in scenes/sala_principale.tscn, scripts/tecnici/tecnici.gd
+        punto (x, y, z come in Godot): (7.51, 0.002, -0.005)
+      godot/assets/ambiente/dettagli/gltf/detriti.gltf         det_vetri_rotti_1/det_vetri_rotti_1  pezzo 0.049 m [0.033, 0.006, 0.036]  distacco 86.4 mm  dal vicino det_vetri_rotti_1/det_vetri_rotti_1  (16 triangoli)  usato in scenes/sala_principale.tscn, scripts/tecnici/tecnici.gd
+        punto (x, y, z come in Godot): (5.755, 0.002, 0.028)
+      godot/assets/ambiente/dettagli/gltf/detriti.gltf         det_vetri_rotti_1/det_vetri_rotti_1  pezzo 0.078 m [0.045, 0.008, 0.063]  distacco 45.5 mm  dal vicino det_vetri_rotti_1/det_vetri_rotti_1  (24 triangoli)  usato in scenes/sala_principale.tscn, scripts/tecnici/tecnici.gd
+        punto (x, y, z come in Godot): (5.821, 0.002, -0.179)
+      godot/assets/ambiente/dettagli/gltf/detriti.gltf         det_vetri_rotti_1/det_vetri_rotti_1  pezzo 0.025 m [0.016, 0.005, 0.018]  distacco 162.2 mm  dal vicino det_vetri_rotti_1/det_vetri_rotti_1  (20 triangoli)  usato in scenes/sala_principale.tscn, scripts/tecnici/tecnici.gd
+        punto (x, y, z come in Godot): (6.099, 0.002, -0.133)
+      godot/assets/ambiente/dettagli/gltf/detriti.gltf         det_vetri_rotti_1/det_vetri_rotti_1  pezzo 0.049 m [0.032, 0.006, 0.036]  distacco 75.3 mm  dal vicino det_vetri_rotti_1/det_vetri_rotti_1  (20 triangoli)  usato in scenes/sala_principale.tscn, scripts/tecnici/tecnici.gd
+        punto (x, y, z come in Godot): (5.976, 0.002, -0.26)
+      godot/assets/ambienti_tecnici/raccordo.gltf              mucchio_gonfiabili_1/mucchio_gonfiabili_1  pezzo 0.225 m [0.178, 0.086, 0.107]  distacco 8.5 mm  dal vicino mucchio_gonfiabili_1/mucchio_gonfiabili_1  (630 triangoli)  usato in scenes/tecnici/tecnici.tscn
+        punto (x, y, z come in Godot): (23.21, 9.344, 13.231)
+      godot/assets/ambiente/dettagli/gltf/detriti.gltf         det_mucchio_piastrelle_3/det_mucchio_piastrelle_3  pezzo 0.155 m [0.112, 0.032, 0.103]  distacco 16.1 mm  dal vicino det_mucchio_piastrelle_3/det_mucchio_piastrelle_3  (36 triangoli)  usato in scenes/sala_principale.tscn, scripts/tecnici/tecnici.gd
+        punto (x, y, z come in Godot): (4.971, 0.009, -0.254)
+      godot/assets/ambiente/dettagli/gltf/detriti.gltf         det_vetri_rotti_3/det_vetri_rotti_3  pezzo 0.048 m [0.029, 0.007, 0.038]  distacco 73.5 mm  dal vicino det_vetri_rotti_3/det_vetri_rotti_3  (12 triangoli)  usato in scenes/sala_principale.tscn, scripts/tecnici/tecnici.gd
+        punto (x, y, z come in Godot): (7.587, 0.003, 0.31)
+      godot/assets/ambiente/dettagli/gltf/detriti.gltf         det_vetri_rotti_3/det_vetri_rotti_3  pezzo 0.047 m [0.033, 0.006, 0.032]  distacco 75.2 mm  dal vicino det_vetri_rotti_3/det_vetri_rotti_3  (16 triangoli)  usato in scenes/sala_principale.tscn, scripts/tecnici/tecnici.gd
+        punto (x, y, z come in Godot): (7.403, 0.002, -0.009)
+      godot/assets/ambiente/dettagli/gltf/detriti.gltf         det_mucchio_piastrelle_1/det_mucchio_piastrelle_1  pezzo 0.155 m [0.127, 0.018, 0.088]  distacco 14.8 mm  dal vicino det_mucchio_piastrelle_1/det_mucchio_piastrelle_1  (24 triangoli)  usato in scenes/sala_principale.tscn, scripts/tecnici/tecnici.gd
+        punto (x, y, z come in Godot): (3.258, 0.019, -0.0)
+      godot/assets/ambiente/dettagli/gltf/detriti.gltf         det_vetri_rotti_1/det_vetri_rotti_1  pezzo 0.032 m [0.027, 0.006, 0.015]  distacco 104.8 mm  dal vicino det_vetri_rotti_1/det_vetri_rotti_1  (12 triangoli)  usato in scenes/sala_principale.tscn, scripts/tecnici/tecnici.gd
+        punto (x, y, z come in Godot): (5.664, 0.002, -0.075)
+      godot/assets/ambienti_tecnici/raccordo.gltf              mucchio_gonfiabili_0/mucchio_gonfiabili_0  pezzo 0.199 m [0.111, 0.076, 0.147]  distacco 7.5 mm  dal vicino mucchio_gonfiabili_0/mucchio_gonfiabili_0  (630 triangoli)  usato in scenes/tecnici/tecnici.tscn
+        punto (x, y, z come in Godot): (26.529, 9.31, 16.583)
+      godot/assets/ambiente/dettagli/gltf/detriti.gltf         det_mucchio_piastrelle_3/det_mucchio_piastrelle_3  pezzo 0.064 m [0.055, 0.019, 0.027]  distacco 43.1 mm  dal vicino det_mucchio_piastrelle_3/det_mucchio_piastrelle_3  (20 triangoli)  usato in scenes/sala_principale.tscn, scripts/tecnici/tecnici.gd
+        punto (x, y, z come in Godot): (4.754, 0.006, 0.159)
+      godot/assets/ambiente/dettagli/gltf/detriti.gltf         det_mucchio_piastrelle_3/det_mucchio_piastrelle_3  pezzo 0.125 m [0.09, 0.016, 0.086]  distacco 16.1 mm  dal vicino det_mucchio_piastrelle_3/det_mucchio_piastrelle_3  (24 triangoli)  usato in scenes/sala_principale.tscn, scripts/tecnici/tecnici.gd
+        punto (x, y, z come in Godot): (4.872, 0.012, -0.227)
+      godot/assets/ambiente/dettagli/gltf/detriti.gltf         det_vetri_rotti_3/det_vetri_rotti_3  pezzo 0.051 m [0.016, 0.004, 0.048]  distacco 49.6 mm  dal vicino det_vetri_rotti_3/det_vetri_rotti_3  (12 triangoli)  usato in scenes/sala_principale.tscn, scripts/tecnici/tecnici.gd
+        punto (x, y, z come in Godot): (7.678, 0.002, 0.239)
+      godot/assets/ambienti_tecnici/raccordo.gltf              mucchio_gonfiabili_2/mucchio_gonfiabili_2  pezzo 0.182 m [0.105, 0.066, 0.133]  distacco 6.5 mm  dal vicino mucchio_gonfiabili_2/mucchio_gonfiabili_2  (630 triangoli)  usato in scenes/tecnici/tecnici.tscn
+        punto (x, y, z come in Godot): (20.819, 9.275, 16.473)
+      godot/assets/ambienti_tecnici/stanza_pozze/stanza_pozze.gltf tanica_0/tanica_0  pezzo 0.130 m [0.12, 0.04, 0.03]  distacco 10.0 mm  dal vicino tanica_0/tanica_0  (108 triangoli)  usato in scripts/risalita/stanza_pozze.gd
+        punto (x, y, z come in Godot): (2.51, 0.39, -3.898)
+      godot/assets/ambienti_tecnici/stanza_pozze/stanza_pozze.gltf tanica_1/tanica_1  pezzo 0.130 m [0.12, 0.04, 0.03]  distacco 10.0 mm  dal vicino tanica_1/tanica_1  (108 triangoli)  usato in scripts/risalita/stanza_pozze.gd
+        punto (x, y, z come in Godot): (2.91, 0.39, -3.898)
+      godot/assets/ambiente/dettagli/gltf/detriti.gltf         det_mucchio_piastrelle_2/det_mucchio_piastrelle_2  pezzo 0.053 m [0.037, 0.011, 0.036]  distacco 35.1 mm  dal vicino det_mucchio_piastrelle_2/det_mucchio_piastrelle_2  (12 triangoli)  usato in scenes/sala_principale.tscn, scripts/tecnici/tecnici.gd
+        punto (x, y, z come in Godot): (4.018, 0.007, 0.081)
+x4    godot/assets/ambiente/dettagli/gltf/lampade.gltf         det_neon_penzolante/det_neon_penzolante  pezzo 0.061 m [0.044, 0.042, 0.008]  distacco 29.0 mm  dal vicino det_neon_penzolante/det_neon_penzolante  (80 triangoli)  usato in scenes/sala_principale.tscn
+        punto (x, y, z come in Godot): (5.07, -0.03, 10.0) e altri 3
+      godot/assets/ambienti_tecnici/raccordo.gltf              mucchio_gonfiabili_3/mucchio_gonfiabili_3  pezzo 0.144 m [0.113, 0.056, 0.071]  distacco 5.5 mm  dal vicino mucchio_gonfiabili_3/mucchio_gonfiabili_3  (630 triangoli)  usato in scenes/tecnici/tecnici.tscn
+        punto (x, y, z come in Godot): (24.143, 9.24, 13.05)
+      godot/assets/ambiente/dettagli/gltf/detriti.gltf         det_mucchio_piastrelle_2/det_mucchio_piastrelle_2  pezzo 0.103 m [0.075, 0.019, 0.068]  distacco 11.1 mm  dal vicino det_mucchio_piastrelle_2/det_mucchio_piastrelle_2  (16 triangoli)  usato in scenes/sala_principale.tscn, scripts/tecnici/tecnici.gd
+        punto (x, y, z come in Godot): (3.961, 0.014, -0.14)
+      godot/assets/ambiente/dettagli/gltf/detriti.gltf         det_mucchio_piastrelle_3/det_mucchio_piastrelle_3  pezzo 0.090 m [0.075, 0.017, 0.046]  distacco 14.0 mm  dal vicino det_mucchio_piastrelle_3/det_mucchio_piastrelle_3  (16 triangoli)  usato in scenes/sala_principale.tscn, scripts/tecnici/tecnici.gd
+        punto (x, y, z come in Godot): (4.795, 0.017, 0.081)
+      godot/assets/enigma_acquari/cilindro_base_bassa.glb      cilindro_base_bassa/cilindro_base_bassa  pezzo 0.051 m [0.047, 0.004, 0.018]  distacco 23.8 mm  dal vicino cilindro_base_bassa/cilindro_base_bassa  (46 triangoli)  usato in scenes/sala/enigma_acquari.tscn
+        punto (x, y, z come in Godot): (-0.882, 0.398, 0.091)
+      godot/assets/ambiente/dettagli/gltf/detriti.gltf         det_mucchio_piastrelle_1/det_mucchio_piastrelle_1  pezzo 0.073 m [0.047, 0.019, 0.053]  distacco 10.5 mm  dal vicino det_mucchio_piastrelle_1/det_mucchio_piastrelle_1  (20 triangoli)  usato in scenes/sala_principale.tscn, scripts/tecnici/tecnici.gd
+        punto (x, y, z come in Godot): (3.254, 0.013, -0.112)
+      godot/assets/ambiente/dettagli/gltf/detriti.gltf         det_mucchio_piastrelle_2/det_mucchio_piastrelle_2  pezzo 0.070 m [0.043, 0.015, 0.053]  distacco 11.1 mm  dal vicino det_mucchio_piastrelle_2/det_mucchio_piastrelle_2  (24 triangoli)  usato in scenes/sala_principale.tscn, scripts/tecnici/tecnici.gd
+        punto (x, y, z come in Godot): (3.918, 0.006, -0.101)
+      godot/assets/ambiente/dettagli/gltf/lampade.gltf         det_neon_penzolante/det_neon_penzolante  pezzo 0.061 m [0.044, 0.042, 0.008]  distacco 11.7 mm  dal vicino det_neon_penzolante/det_neon_penzolante  (80 triangoli)  usato in scenes/sala_principale.tscn
+        punto (x, y, z come in Godot): (5.07, -0.31, 10.0)
+      godot/assets/ambiente/dettagli/gltf/detriti.gltf         det_mucchio_piastrelle_1/det_mucchio_piastrelle_1  pezzo 0.047 m [0.043, 0.012, 0.016]  distacco 14.8 mm  dal vicino det_mucchio_piastrelle_1/det_mucchio_piastrelle_1  (12 triangoli)  usato in scenes/sala_principale.tscn, scripts/tecnici/tecnici.gd
+        punto (x, y, z come in Godot): (3.242, 0.01, 0.003)
+x5    godot/assets/ambiente/sala/sala_architettura.glb         sala_soffitto_travi/sala_soffitto_travi  pezzo 0.035 m [0.026, 0.008, 0.023]  distacco 6.1 mm  dal vicino sala_soffitto_travi/sala_soffitto_travi  (6 triangoli)  usato in scenes/sala_principale.tscn, scenes/spot/sala_spot.tscn, scripts/game/sala_principale.gd
+        punto (x, y, z come in Godot): (-0.902, 10.935, 18.09) e altri 4
+x25   godot/assets/ambiente/sala/sala_architettura.glb         sala_soffitto_travi/sala_soffitto_travi  pezzo 0.035 m [0.026, 0.008, 0.023]  distacco 5.2 mm  dal vicino sala_soffitto_travi/sala_soffitto_travi  (6 triangoli)  usato in scenes/sala_principale.tscn, scenes/spot/sala_spot.tscn, scripts/game/sala_principale.gd
+        punto (x, y, z come in Godot): (-4.511, 10.935, 18.09) e altri 24
+      godot/assets/ambiente/dettagli/gltf/detriti.gltf         det_barchetta/det_barchetta  pezzo 0.016 m [0.01, 0.012, 0.006]  distacco 7.1 mm  dal vicino det_barchetta/det_barchetta  (14 triangoli)  usato in scenes/sala_principale.tscn, scripts/tecnici/tecnici.gd
+        punto (x, y, z come in Godot): (17.779, 0.194, 0.001)
+
+=== distacco fra 2 e 5 mm
+x2    godot/assets/ambiente/sala/sala_piscina.glb              piscina_bordi/piscina_bordi  pezzo 18.003 m [0.24, 0.033, 18.001]  distacco 5.0 mm  dal vicino piscina_bordi/piscina_bordi  (270 triangoli)  usato in scenes/sala_principale.tscn, scenes/spot/sala_spot.tscn
+        punto (x, y, z come in Godot): (7.375, -0.019, -4.0) e altri 1
+      godot/assets/ambiente/inseguimento/stendardi/stendardi.glb stendardo_2/stendardo_2  pezzo 17.368 m [0.132, 16.223, 6.2]  distacco 2.8 mm  dal vicino stendardo_2_molletta0/stendardo_2_molletta0  (13648 triangoli)  usato in scripts/game/stendardi_inseguimento.gd
+        punto (x, y, z come in Godot): (71.997, -14.7, -21.8)
+      godot/assets/ambiente/inseguimento/stendardi/stendardi.glb stendardo_3/stendardo_3  pezzo 17.228 m [0.132, 16.073, 6.2]  distacco 2.8 mm  dal vicino stendardo_3_molletta1/stendardo_3_molletta1  (13648 triangoli)  usato in scripts/game/stendardi_inseguimento.gd
+        punto (x, y, z come in Godot): (63.997, -14.624, -7.2)
+      godot/assets/ambiente/inseguimento/stendardi/stendardi.glb stendardo_1/stendardo_1  pezzo 16.902 m [6.2, 15.723, 0.13]  distacco 2.8 mm  dal vicino stendardo_1_molletta3/stendardo_1_molletta3  (11994 triangoli)  usato in scripts/game/stendardi_inseguimento.gd
+        punto (x, y, z come in Godot): (46.0, -14.45, -29.6)
+      godot/assets/ambiente/inseguimento/stendardi/stendardi.glb stendardo_4/stendardo_4  pezzo 16.762 m [6.2, 15.573, 0.132]  distacco 2.8 mm  dal vicino stendardo_4_molletta1/stendardo_4_molletta1  (11994 triangoli)  usato in scripts/game/stendardi_inseguimento.gd
+        punto (x, y, z come in Godot): (70.0, -14.374, -12.002)
+x2    godot/assets/ambiente/sala/sala_piscina.glb              piscina_bordi/piscina_bordi  pezzo 14.003 m [14.001, 0.033, 0.24]  distacco 5.0 mm  dal vicino piscina_bordi/piscina_bordi  (210 triangoli)  usato in scenes/sala_principale.tscn, scenes/spot/sala_spot.tscn
+        punto (x, y, z come in Godot): (0.0, -0.019, 5.375) e altri 1
+x2    godot/assets/ambiente/sala/sala_torre_scivoli.glb        arrivo_bordi/arrivo_bordi  pezzo 10.004 m [0.24, 0.033, 10.001]  distacco 5.0 mm  dal vicino arrivo_bordi/arrivo_bordi  (150 triangoli)  usato in scenes/sala_principale.tscn, scenes/spot/sala_spot.tscn
+        punto (x, y, z come in Godot): (-8.625, -0.019, 2.0) e altri 1
+x2    godot/assets/ambiente/sala/sala_torre_scivoli.glb        arrivo_bordi/arrivo_bordi  pezzo 7.005 m [7.001, 0.033, 0.24]  distacco 5.0 mm  dal vicino arrivo_bordi/arrivo_bordi  (110 triangoli)  usato in scenes/sala_principale.tscn, scenes/spot/sala_spot.tscn
+        punto (x, y, z come in Godot): (-12.5, -0.019, -3.375) e altri 1
+      godot/assets/ambiente/torre/torre_scivoli.glb            discesa_0_1/discesa_0_1  pezzo 7.215 m [4.932, 4.55, 2.652]  distacco 3.9 mm  dal vicino torre_A_sostegni/torre_A_sostegni  (1655 triangoli)  usato in scenes/sala/torre/sala_torre.tscn, scenes/sala_principale.tscn, scenes/spot/sala_spot.tscn, scripts/game/sala_torre.gd
+        punto (x, y, z come in Godot): (33.371, -3.499, -21.977)
+      godot/assets/ambiente/torre/torre_scivoli.glb            discesa_4_0/discesa_4_0  pezzo 7.187 m [4.41, 4.922, 2.825]  distacco 3.9 mm  dal vicino torre_A_sostegni/torre_A_sostegni  (1264 triangoli)  usato in scenes/sala/torre/sala_torre.tscn, scenes/sala_principale.tscn, scenes/spot/sala_spot.tscn, scripts/game/sala_torre.gd
+        punto (x, y, z come in Godot): (28.368, -13.144, -22.121)
+      godot/assets/ambiente/torre/torre_struttura.glb          torre_A_sostegni/torre_A_sostegni  pezzo 5.877 m [2.385, 3.99, 3.596]  distacco 3.9 mm  dal vicino discesa_1_1/discesa_1_1  (742 triangoli)  usato in scenes/sala/torre/sala_torre.tscn, scripts/game/sala_torre.gd, tools/sagoma_torre.gd
+        punto (x, y, z come in Godot): (38.066, -6.394, -11.961)
+      godot/assets/ambiente/torre/torre_struttura.glb          torre_A_sostegni/torre_A_sostegni  pezzo 5.373 m [3.782, 2.978, 2.385]  distacco 4.0 mm  dal vicino discesa_0_0/discesa_0_0  (591 triangoli)  usato in scenes/sala/torre/sala_torre.tscn, scripts/game/sala_torre.gd, tools/sagoma_torre.gd
+        punto (x, y, z come in Godot): (28.054, -2.248, -22.113)
+      godot/assets/ambiente/torre/torre_struttura.glb          torre_A_sostegni/torre_A_sostegni  pezzo 5.162 m [2.384, 2.832, 3.597]  distacco 4.0 mm  dal vicino discesa_1_0/discesa_1_0  (412 triangoli)  usato in scenes/sala/torre/sala_torre.tscn, scripts/game/sala_torre.gd, tools/sagoma_torre.gd
+        punto (x, y, z come in Godot): (38.069, -4.954, -18.038)
+      godot/assets/ambiente/torre/torre_struttura.glb          torre_A_sostegni/torre_A_sostegni  pezzo 5.013 m [3.465, 2.728, 2.384]  distacco 4.0 mm  dal vicino discesa_2_0/discesa_2_0  (636 triangoli)  usato in scenes/sala/torre/sala_torre.tscn, scripts/game/sala_torre.gd, tools/sagoma_torre.gd
+        punto (x, y, z come in Godot): (34.104, -7.978, -7.976)
+      godot/assets/ambiente/torre/torre_struttura.glb          torre_A_sostegni/torre_A_sostegni  pezzo 4.977 m [3.435, 2.7, 2.384]  distacco 4.0 mm  dal vicino discesa_2_1/discesa_2_1  (266 triangoli)  usato in scenes/sala/torre/sala_torre.tscn, scripts/game/sala_torre.gd, tools/sagoma_torre.gd
+        punto (x, y, z come in Godot): (27.881, -10.403, -7.979)
+      godot/assets/ambiente/torre/torre_scivoli.glb            discesa_5_0/discesa_5_0  pezzo 5.336 m [2.812, 3.485, 2.903]  distacco 3.0 mm  dal vicino torre_A_sostegni/torre_A_sostegni  (728 triangoli)  usato in scenes/sala/torre/sala_torre.tscn, scenes/sala_principale.tscn, scenes/spot/sala_spot.tscn, scripts/game/sala_torre.gd
+        punto (x, y, z come in Godot): (38.113, -15.438, -16.977)
+      godot/assets/ambiente/torre/torre_struttura.glb          torre_A_sostegni/torre_A_sostegni  pezzo 4.812 m [0.893, 2.962, 3.686]  distacco 4.0 mm  dal vicino discesa_3_0/discesa_3_0  (301 triangoli)  usato in scenes/sala/torre/sala_torre.tscn, scripts/game/sala_torre.gd, tools/sagoma_torre.gd
+        punto (x, y, z come in Godot): (24.077, -11.457, -12.006)
+      godot/assets/ambiente/torre/torre_scivoli.glb            discesa_0_0/discesa_0_0  pezzo 4.800 m [3.185, 2.474, 2.602]  distacco 3.7 mm  dal vicino torre_A_sostegni/torre_A_sostegni  (1168 triangoli)  usato in scenes/sala/torre/sala_torre.tscn, scenes/sala_principale.tscn, scenes/spot/sala_spot.tscn, scripts/game/sala_torre.gd
+        punto (x, y, z come in Godot): (29.164, 0.062, -21.989)
+      godot/assets/ambiente/torre/torre_scivoli.glb            discesa_3_0/discesa_3_0  pezzo 5.060 m [2.854, 2.657, 3.225]  distacco 2.9 mm  dal vicino torre_A_sostegni/torre_A_sostegni  (904 triangoli)  usato in scenes/sala/torre/sala_torre.tscn, scenes/sala_principale.tscn, scenes/spot/sala_spot.tscn, scripts/game/sala_torre.gd
+        punto (x, y, z come in Godot): (23.865, -9.011, -13.267)
+      godot/assets/ambiente/torre/torre_scivoli.glb            discesa_1_1/discesa_1_1  pezzo 4.488 m [2.592, 1.654, 3.269]  distacco 3.9 mm  dal vicino torre_A_sostegni/torre_A_sostegni  (1168 triangoli)  usato in scenes/sala/torre/sala_torre.tscn, scenes/sala_principale.tscn, scenes/spot/sala_spot.tscn, scripts/game/sala_torre.gd
+        punto (x, y, z come in Godot): (37.95, -4.879, -13.237)
+      godot/assets/ambiente/torre/torre_scivoli.glb            discesa_2_0/discesa_2_0  pezzo 4.471 m [2.875, 2.326, 2.512]  distacco 3.8 mm  dal vicino torre_A_sostegni/torre_A_sostegni  (1168 triangoli)  usato in scenes/sala/torre/sala_torre.tscn, scenes/sala_principale.tscn, scenes/spot/sala_spot.tscn, scripts/game/sala_torre.gd
+        punto (x, y, z come in Godot): (32.986, -5.864, -8.057)
+      godot/assets/ambiente/torre/torre_scivoli.glb            discesa_2_1/discesa_2_1  pezzo 4.425 m [3.186, 1.719, 2.546]  distacco 3.9 mm  dal vicino torre_A_sostegni/torre_A_sostegni  (1168 triangoli)  usato in scenes/sala/torre/sala_torre.tscn, scenes/sala_principale.tscn, scenes/spot/sala_spot.tscn, scripts/game/sala_torre.gd
+        punto (x, y, z come in Godot): (29.185, -8.337, -8.074)
+      godot/assets/ambiente/sala/sala_architettura.glb         sala_pozzanghere/sala_pozzanghere  pezzo 4.631 m [4.14, 0.0, 2.076]  distacco 3.0 mm  dal vicino sala_pavimento/sala_pavimento  (56 triangoli)  usato in scenes/sala_principale.tscn, scenes/spot/sala_spot.tscn, scripts/game/sala_principale.gd
+        punto (x, y, z come in Godot): (6.363, 0.003, 16.476)
+      godot/assets/ambiente/torre/torre_scivoli.glb            discesa_1_0/discesa_1_0  pezzo 4.511 m [2.558, 2.238, 2.966]  distacco 3.2 mm  dal vicino torre_A_sostegni/torre_A_sostegni  (1168 triangoli)  usato in scenes/sala/torre/sala_torre.tscn, scenes/sala_principale.tscn, scenes/spot/sala_spot.tscn, scripts/game/sala_torre.gd
+        punto (x, y, z come in Godot): (37.967, -2.812, -16.897)
+      godot/assets/ambiente/dettagli/gltf/cavi.gltf            det_fascio_cavi_4m/det_fascio_cavi_4m  pezzo 4.089 m [4.009, 0.8, 0.078]  distacco 4.4 mm  dal vicino det_fascio_cavi_4m/det_fascio_cavi_4m  (1248 triangoli)  usato in scenes/sala_principale.tscn
+        punto (x, y, z come in Godot): (18.875, -0.389, 2.5)
+      godot/assets/ambiente/sala/sala_architettura.glb         sala_pozzanghere/sala_pozzanghere  pezzo 4.496 m [2.98, 0.0, 3.366]  distacco 3.0 mm  dal vicino sala_pavimento/sala_pavimento  (56 triangoli)  usato in scenes/sala_principale.tscn, scenes/spot/sala_spot.tscn, scripts/game/sala_principale.gd
+        punto (x, y, z come in Godot): (-8.92, 0.003, 13.975)
+      godot/assets/ambiente/sala/sala_architettura.glb         sala_pozzanghere/sala_pozzanghere  pezzo 4.199 m [2.645, 0.0, 3.261]  distacco 3.0 mm  dal vicino sala_pavimento/sala_pavimento  (28 triangoli)  usato in scenes/sala_principale.tscn, scenes/spot/sala_spot.tscn, scripts/game/sala_principale.gd
+        punto (x, y, z come in Godot): (17.412, 0.003, -1.142)
+      godot/assets/ambiente/sala/sala_architettura.glb         sala_pozzanghere/sala_pozzanghere  pezzo 3.889 m [3.012, 0.0, 2.46]  distacco 3.0 mm  dal vicino sala_pavimento/sala_pavimento  (56 triangoli)  usato in scenes/sala_principale.tscn, scenes/spot/sala_spot.tscn, scripts/game/sala_principale.gd
+        punto (x, y, z come in Godot): (-8.432, 0.003, 17.588)
+      godot/assets/ambiente/sala/sala_architettura.glb         sala_pozzanghere/sala_pozzanghere  pezzo 3.413 m [2.158, 0.0, 2.645]  distacco 3.0 mm  dal vicino sala_pavimento/sala_pavimento  (28 triangoli)  usato in scenes/sala_principale.tscn, scenes/spot/sala_spot.tscn, scripts/game/sala_principale.gd
+        punto (x, y, z come in Godot): (16.038, 0.003, 2.824)
+      godot/assets/ambiente/sala/sala_architettura.glb         sala_pozzanghere/sala_pozzanghere  pezzo 3.287 m [1.986, 0.0, 2.619]  distacco 3.0 mm  dal vicino sala_pavimento/sala_pavimento  (31 triangoli)  usato in scenes/sala_principale.tscn, scenes/spot/sala_spot.tscn, scripts/game/sala_principale.gd
+        punto (x, y, z come in Godot): (1.776, 0.003, -16.058)
+      godot/assets/ambiente/sala/sala_architettura.glb         sala_pozzanghere/sala_pozzanghere  pezzo 3.223 m [2.015, 0.0, 2.516]  distacco 3.0 mm  dal vicino sala_pavimento/sala_pavimento  (28 triangoli)  usato in scenes/sala_principale.tscn, scenes/spot/sala_spot.tscn, scripts/game/sala_principale.gd
+        punto (x, y, z come in Godot): (16.964, 0.003, 9.834)
+x2    godot/assets/ambiente/torre/torre_struttura.glb          torre_A_sostegni/torre_A_sostegni  pezzo 2.855 m [1.216, 1.037, 2.366]  distacco 4.0 mm  dal vicino discesa_4_0/discesa_4_0  (584 triangoli)  usato in scenes/sala/torre/sala_torre.tscn, scripts/game/sala_torre.gd, tools/sagoma_torre.gd
+        punto (x, y, z come in Godot): (29.442, -12.251, -22.276) e altri 1
+x2    godot/assets/ambiente/torre/torre_struttura.glb          torre_A_sostegni/torre_A_sostegni  pezzo 2.825 m [2.37, 1.121, 1.052]  distacco 4.0 mm  dal vicino discesa_3_0/discesa_3_0  (516 triangoli)  usato in scenes/sala/torre/sala_torre.tscn, scripts/game/sala_torre.gd, tools/sagoma_torre.gd
+        punto (x, y, z come in Godot): (23.698, -9.211, -13.603) e altri 1
+x4    godot/assets/ambiente/torre/torre_struttura.glb          torre_A_sostegni/torre_A_sostegni  pezzo 2.771 m [0.771, 1.218, 2.367]  distacco 4.0 mm  dal vicino discesa_0_0/discesa_0_0  (481 triangoli)  usato in scenes/sala/torre/sala_torre.tscn, scripts/game/sala_torre.gd, tools/sagoma_torre.gd
+        punto (x, y, z come in Godot): (29.546, -0.122, -22.111) e altri 3
+x2    godot/assets/ambiente/torre/torre_struttura.glb          torre_A_sostegni/torre_A_sostegni  pezzo 2.763 m [2.366, 1.254, 0.683]  distacco 4.0 mm  dal vicino discesa_1_0/discesa_1_0  (464 triangoli)  usato in scenes/sala/torre/sala_torre.tscn, scripts/game/sala_torre.gd, tools/sagoma_torre.gd
+        punto (x, y, z come in Godot): (38.067, -2.922, -16.614) e altri 1
+x4    godot/assets/ambiente/torre/torre_struttura.glb          torre_A_sostegni/torre_A_sostegni  pezzo 2.754 m [0.546, 1.301, 2.365]  distacco 4.0 mm  dal vicino discesa_0_1/discesa_0_1  (736 triangoli)  usato in scenes/sala/torre/sala_torre.tscn, scripts/game/sala_torre.gd, tools/sagoma_torre.gd
+        punto (x, y, z come in Godot): (32.017, -2.235, -22.113) e altri 3
+      godot/assets/ambiente/torre/torre_struttura.glb          torre_A_sostegni/torre_A_sostegni  pezzo 2.741 m [2.364, 1.324, 0.413]  distacco 4.0 mm  dal vicino discesa_1_1/discesa_1_1  (582 triangoli)  usato in scenes/sala/torre/sala_torre.tscn, scripts/game/sala_torre.gd, tools/sagoma_torre.gd
+        punto (x, y, z come in Godot): (38.07, -5.019, -13.768)
+      godot/assets/ambiente/sala/sala_architettura.glb         sala_pozzanghere/sala_pozzanghere  pezzo 2.890 m [1.828, 0.0, 2.239]  distacco 3.0 mm  dal vicino sala_pavimento/sala_pavimento  (28 triangoli)  usato in scenes/sala_principale.tscn, scenes/spot/sala_spot.tscn, scripts/game/sala_principale.gd
+        punto (x, y, z come in Godot): (-18.518, 0.003, 3.818)
+      godot/assets/ambiente/sala/sala_architettura.glb         sala_pozzanghere/sala_pozzanghere  pezzo 2.709 m [2.052, 0.0, 1.768]  distacco 3.0 mm  dal vicino sala_pavimento/sala_pavimento  (28 triangoli)  usato in scenes/sala_principale.tscn, scenes/spot/sala_spot.tscn, scripts/game/sala_principale.gd
+        punto (x, y, z come in Godot): (7.367, 0.003, 13.547)
+      godot/assets/ambiente/sala/sala_architettura.glb         sala_pozzanghere/sala_pozzanghere  pezzo 2.565 m [1.775, 0.0, 1.852]  distacco 3.0 mm  dal vicino sala_pavimento/sala_pavimento  (28 triangoli)  usato in scenes/sala_principale.tscn, scenes/spot/sala_spot.tscn, scripts/game/sala_principale.gd
+        punto (x, y, z come in Godot): (14.132, 0.003, 18.344)
+      godot/assets/ambiente/sala/sala_architettura.glb         sala_pozzanghere/sala_pozzanghere  pezzo 2.463 m [1.508, 0.0, 1.948]  distacco 3.0 mm  dal vicino sala_pavimento/sala_pavimento  (28 triangoli)  usato in scenes/sala_principale.tscn, scenes/spot/sala_spot.tscn, scripts/game/sala_principale.gd
+        punto (x, y, z come in Godot): (-9.682, 0.003, -15.441)
+      godot/assets/ambiente/sala/sala_architettura.glb         sala_pozzanghere/sala_pozzanghere  pezzo 2.412 m [1.888, 0.0, 1.501]  distacco 3.0 mm  dal vicino sala_pavimento/sala_pavimento  (28 triangoli)  usato in scenes/sala_principale.tscn, scenes/spot/sala_spot.tscn, scripts/game/sala_principale.gd
+        punto (x, y, z come in Godot): (-5.195, 0.003, -16.689)
+      godot/assets/ambiente/torre/torre_struttura.glb          torre_A_sostegni/torre_A_sostegni  pezzo 2.427 m [1.966, 1.392, 0.3]  distacco 2.4 mm  dal vicino torre_A_sostegni/torre_A_sostegni  (56 triangoli)  usato in scenes/sala/torre/sala_torre.tscn, scripts/game/sala_torre.gd, tools/sagoma_torre.gd
+        punto (x, y, z come in Godot): (39.064, 5.755, -14.996)
+      godot/assets/ambiente/sala/sala_architettura.glb         sala_pozzanghere/sala_pozzanghere  pezzo 2.304 m [1.708, 0.0, 1.546]  distacco 3.0 mm  dal vicino sala_pavimento/sala_pavimento  (28 triangoli)  usato in scenes/sala_principale.tscn, scenes/spot/sala_spot.tscn, scripts/game/sala_principale.gd
+        punto (x, y, z come in Godot): (-16.586, 0.003, 17.998)
+      godot/assets/ambiente/sala/sala_architettura.glb         sala_pozzanghere/sala_pozzanghere  pezzo 2.278 m [1.737, 0.0, 1.474]  distacco 3.0 mm  dal vicino sala_pavimento/sala_pavimento  (28 triangoli)  usato in scenes/sala_principale.tscn, scenes/spot/sala_spot.tscn, scripts/game/sala_principale.gd
+        punto (x, y, z come in Godot): (-5.865, 0.003, 17.44)
+      godot/assets/ambiente/sala/sala_architettura.glb         sala_pozzanghere/sala_pozzanghere  pezzo 1.996 m [1.061, 0.0, 1.691]  distacco 3.0 mm  dal vicino sala_pavimento/sala_pavimento  (28 triangoli)  usato in scenes/sala_principale.tscn, scenes/spot/sala_spot.tscn, scripts/game/sala_principale.gd
+        punto (x, y, z come in Godot): (-13.081, 0.003, 9.104)
+      godot/assets/ambiente/sala/sala_architettura.glb         sala_pozzanghere/sala_pozzanghere  pezzo 1.987 m [1.231, 0.0, 1.559]  distacco 3.0 mm  dal vicino sala_pavimento/sala_pavimento  (28 triangoli)  usato in scenes/sala_principale.tscn, scenes/spot/sala_spot.tscn, scripts/game/sala_principale.gd
+        punto (x, y, z come in Godot): (-12.081, 0.003, 16.833)
+      godot/assets/ambiente/sala/sala_architettura.glb         sala_pozzanghere/sala_pozzanghere  pezzo 1.896 m [1.379, 0.0, 1.301]  distacco 3.0 mm  dal vicino sala_pavimento/sala_pavimento  (28 triangoli)  usato in scenes/sala_principale.tscn, scenes/spot/sala_spot.tscn, scripts/game/sala_principale.gd
+        punto (x, y, z come in Godot): (-17.426, 0.003, 14.706)
+      godot/assets/ambiente/sala/sala_architettura.glb         sala_pozzanghere/sala_pozzanghere  pezzo 1.800 m [1.285, 0.0, 1.26]  distacco 3.0 mm  dal vicino sala_pavimento/sala_pavimento  (28 triangoli)  usato in scenes/sala_principale.tscn, scenes/spot/sala_spot.tscn, scripts/game/sala_principale.gd
+        punto (x, y, z come in Godot): (-2.003, 0.003, -16.678)
+      godot/assets/ambiente/sala/sala_architettura.glb         sala_pozzanghere/sala_pozzanghere  pezzo 1.760 m [0.776, 0.0, 1.58]  distacco 3.0 mm  dal vicino sala_pavimento/sala_pavimento  (28 triangoli)  usato in scenes/sala_principale.tscn, scenes/spot/sala_spot.tscn, scripts/game/sala_principale.gd
+        punto (x, y, z come in Godot): (3.703, 0.003, 16.491)
+      godot/assets/ambiente/sala/sala_architettura.glb         sala_pozzanghere/sala_pozzanghere  pezzo 1.741 m [1.628, 0.0, 0.618]  distacco 3.0 mm  dal vicino sala_pavimento/sala_pavimento  (28 triangoli)  usato in scenes/sala_principale.tscn, scenes/spot/sala_spot.tscn, scripts/game/sala_principale.gd
+        punto (x, y, z come in Godot): (-15.929, 0.003, 9.356)
+      godot/assets/ambiente/torre/torre_struttura.glb          torre_A_sostegni/torre_A_sostegni  pezzo 1.590 m [0.711, 1.39, 0.3]  distacco 4.0 mm  dal vicino discesa_5_0/discesa_5_0  (103 triangoli)  usato in scenes/sala/torre/sala_torre.tscn, scripts/game/sala_torre.gd, tools/sagoma_torre.gd
+        punto (x, y, z come in Godot): (39.71, -15.026, -16.673)
+      godot/assets/ambiente/sala/sala_architettura.glb         sala_pozzanghere/sala_pozzanghere  pezzo 1.694 m [1.061, 0.0, 1.321]  distacco 3.0 mm  dal vicino sala_pavimento/sala_pavimento  (28 triangoli)  usato in scenes/sala_principale.tscn, scenes/spot/sala_spot.tscn, scripts/game/sala_principale.gd
+        punto (x, y, z come in Godot): (-5.873, 0.003, 12.632)
+      godot/assets/ambiente/sala/sala_architettura.glb         sala_pozzanghere/sala_pozzanghere  pezzo 1.678 m [1.203, 0.0, 1.17]  distacco 3.0 mm  dal vicino sala_pavimento/sala_pavimento  (28 triangoli)  usato in scenes/sala_principale.tscn, scenes/spot/sala_spot.tscn, scripts/game/sala_principale.gd
+        punto (x, y, z come in Godot): (15.952, 0.003, 12.47)
+x2    godot/assets/ambiente/sala/sala_architettura.glb         sala_pozzanghere/sala_pozzanghere  pezzo 1.642 m [1.275, 0.0, 1.035]  distacco 3.0 mm  dal vicino sala_pavimento/sala_pavimento  (28 triangoli)  usato in scenes/sala_principale.tscn, scenes/spot/sala_spot.tscn, scripts/game/sala_principale.gd
+        punto (x, y, z come in Godot): (3.538, 0.003, 18.189) e altri 1
+x2    godot/assets/ambiente/torre/torre_struttura.glb          torre_A_sostegni/torre_A_sostegni  pezzo 1.544 m [0.577, 0.281, 1.404]  distacco 3.8 mm  dal vicino discesa_2_0/discesa_2_0  (2190 triangoli)  usato in scenes/sala/torre/sala_torre.tscn, scripts/game/sala_torre.gd, tools/sagoma_torre.gd
+        punto (x, y, z come in Godot): (34.068, -5.962, -8.243) e altri 1
+      godot/assets/ambiente/sala/sala_architettura.glb         sala_pozzanghere/sala_pozzanghere  pezzo 1.602 m [1.156, 0.0, 1.11]  distacco 3.0 mm  dal vicino sala_pavimento/sala_pavimento  (28 triangoli)  usato in scenes/sala_principale.tscn, scenes/spot/sala_spot.tscn, scripts/game/sala_principale.gd
+        punto (x, y, z come in Godot): (9.49, 0.003, 15.408)
+      godot/assets/ambiente/sala/sala_architettura.glb         sala_pozzanghere/sala_pozzanghere  pezzo 1.592 m [0.76, 0.0, 1.399]  distacco 3.0 mm  dal vicino sala_pavimento/sala_pavimento  (28 triangoli)  usato in scenes/sala_principale.tscn, scenes/spot/sala_spot.tscn, scripts/game/sala_principale.gd
+        punto (x, y, z come in Godot): (-12.26, 0.003, 18.127)
+      godot/assets/ambiente/sala/sala_architettura.glb         sala_pozzanghere/sala_pozzanghere  pezzo 1.568 m [0.958, 0.0, 1.241]  distacco 3.0 mm  dal vicino sala_pavimento/sala_pavimento  (28 triangoli)  usato in scenes/sala_principale.tscn, scenes/spot/sala_spot.tscn, scripts/game/sala_principale.gd
+        punto (x, y, z come in Godot): (7.854, 0.003, -16.276)
+      godot/assets/ambiente/sala/sala_architettura.glb         sala_pozzanghere/sala_pozzanghere  pezzo 1.559 m [1.403, 0.0, 0.679]  distacco 3.0 mm  dal vicino sala_pavimento/sala_pavimento  (28 triangoli)  usato in scenes/sala_principale.tscn, scenes/spot/sala_spot.tscn, scripts/game/sala_principale.gd
+        punto (x, y, z come in Godot): (-18.452, 0.003, 7.126)
+      godot/assets/ambiente/torre/torre_struttura.glb          torre_A_sostegni/torre_A_sostegni  pezzo 1.489 m [1.376, 0.246, 0.512]  distacco 3.2 mm  dal vicino discesa_1_0/discesa_1_0  (1612 triangoli)  usato in scenes/sala/torre/sala_torre.tscn, scripts/game/sala_torre.gd, tools/sagoma_torre.gd
+        punto (x, y, z come in Godot): (37.762, -2.958, -18.036)
+      godot/assets/ambienti_tecnici/sala_pompe.gltf            SALA_luci/SALA_luci  pezzo 1.302 m [0.05, 0.05, 1.3]  distacco 5.0 mm  dal vicino SALA_struttura/SALA_struttura  (108 triangoli)  usato in scenes/tecnici/tecnici.tscn, scripts/game/sala_inseguimento.gd
+        punto (x, y, z come in Godot): (46.27, 2.65, 1.4)
+      godot/assets/ambiente/torre/torre_struttura.glb          torre_A_sostegni/torre_A_sostegni  pezzo 1.495 m [1.362, 0.289, 0.546]  distacco 3.0 mm  dal vicino discesa_5_0/discesa_5_0  (1286 triangoli)  usato in scenes/sala/torre/sala_torre.tscn, scripts/game/sala_torre.gd, tools/sagoma_torre.gd
+        punto (x, y, z come in Godot): (37.75, -14.956, -18.063)
+      godot/assets/ambiente/sala/sala_architettura.glb         sala_pozzanghere/sala_pozzanghere  pezzo 1.480 m [1.133, 0.0, 0.953]  distacco 3.0 mm  dal vicino sala_pavimento/sala_pavimento  (28 triangoli)  usato in scenes/sala_principale.tscn, scenes/spot/sala_spot.tscn, scripts/game/sala_principale.gd
+        punto (x, y, z come in Godot): (13.168, 0.003, 17.617)
+      godot/assets/ambienti_interni/spogliatoi.gltf            secchio_mocio/secchio_mocio  pezzo 1.364 m [0.694, 0.946, 0.696]  distacco 3.9 mm  dal vicino spogliatoi_statico/spogliatoi_statico  (6387 triangoli)  usato in scenes/interni/interni.tscn
+        punto (x, y, z come in Godot): (7.639, 0.477, -11.772)
+      godot/assets/ambiente/sala/sala_architettura.glb         sala_pozzanghere/sala_pozzanghere  pezzo 1.426 m [0.531, 0.0, 1.324]  distacco 3.0 mm  dal vicino sala_pavimento/sala_pavimento  (28 triangoli)  usato in scenes/sala_principale.tscn, scenes/spot/sala_spot.tscn, scripts/game/sala_principale.gd
+        punto (x, y, z come in Godot): (-9.231, 0.003, 8.469)
+      godot/assets/ambienti_tecnici/arredo_risalita/arredo_risalita.gltf G_t_0/G_t_0  pezzo 1.393 m [0.341, 1.316, 0.305]  distacco 3.3 mm  dal vicino RACCORDO_struttura/RACCORDO_struttura  (8330 triangoli)  usato in scenes/tecnici/tecnici.tscn
+        punto (x, y, z come in Godot): (43.822, 7.911, -8.886)
+      godot/assets/ambienti_interni/spogliatoi.gltf            neon_spogliatoi_4/neon_spogliatoi_4  pezzo 1.241 m [0.3, 0.1, 1.2]  distacco 4.7 mm  dal vicino spogliatoi_statico/spogliatoi_statico  (13275 triangoli)  usato in scenes/interni/interni.tscn
+        punto (x, y, z come in Godot): (9.7, 2.486, -17.5)
+      godot/assets/ambiente/sala/sala_architettura.glb         sala_pozzanghere/sala_pozzanghere  pezzo 1.397 m [0.758, 0.0, 1.173]  distacco 3.0 mm  dal vicino sala_pavimento/sala_pavimento  (28 triangoli)  usato in scenes/sala_principale.tscn, scenes/spot/sala_spot.tscn, scripts/game/sala_principale.gd
+        punto (x, y, z come in Godot): (6.479, 0.003, -15.036)
+x2    godot/assets/ambiente/sala/sala_architettura.glb         sala_pozzanghere/sala_pozzanghere  pezzo 1.391 m [1.032, 0.0, 0.932]  distacco 3.0 mm  dal vicino sala_pavimento/sala_pavimento  (28 triangoli)  usato in scenes/sala_principale.tscn, scenes/spot/sala_spot.tscn, scripts/game/sala_principale.gd
+        punto (x, y, z come in Godot): (-8.005, 0.003, 15.616) e altri 1
+      godot/assets/ambiente/sala/sala_area_bimbi.glb           sala_fossa_bimbi/sala_fossa_bimbi  pezzo 1.503 m [0.874, 1.159, 0.388]  distacco 2.0 mm  dal vicino sala_fossa_bimbi/sala_fossa_bimbi  (448 triangoli)  usato in addons/grafica/look_sala.gd, scenes/sala_principale.tscn, scenes/spot/sala_spot.tscn, tools/build_sala_principale.gd
+        punto (x, y, z come in Godot): (-14.325, -2.418, -7.804)
+      godot/assets/ambienti_interni/corridoio.gltf             neon_corridoio_2/neon_corridoio_2  pezzo 1.241 m [1.2, 0.1, 0.3]  distacco 4.2 mm  dal vicino corridoio_statico/corridoio_statico  (13275 triangoli)  usato in scenes/interni/interni.tscn
+        punto (x, y, z come in Godot): (10.0, 2.476, -1.3)
+      godot/assets/ambienti_interni/corridoio.gltf             neon_corridoio_4/neon_corridoio_4  pezzo 1.241 m [1.2, 0.1, 0.3]  distacco 4.2 mm  dal vicino corridoio_statico/corridoio_statico  (13275 triangoli)  usato in scenes/interni/interni.tscn
+        punto (x, y, z come in Godot): (20.0, 2.476, -1.3)
+      godot/assets/ambienti_interni/stanzino.gltf              neon_stanzino/neon_stanzino  pezzo 1.241 m [0.3, 0.1, 1.2]  distacco 4.1 mm  dal vicino stanzino_statico/stanzino_statico  (13275 triangoli)  usato in scenes/interni/interni.tscn
+        punto (x, y, z come in Godot): (13.2, 2.386, -8.4)
+      godot/assets/ambienti_interni/corridoio.gltf             neon_corridoio_1/neon_corridoio_1  pezzo 1.241 m [1.2, 0.1, 0.3]  distacco 4.0 mm  dal vicino corridoio_statico/corridoio_statico  (13275 triangoli)  usato in scenes/interni/interni.tscn
+        punto (x, y, z come in Godot): (4.2, 2.575, -1.3)
+      godot/assets/ambienti_interni/spogliatoi.gltf            neon_spogliatoi_1/neon_spogliatoi_1  pezzo 1.241 m [0.3, 0.1, 1.2]  distacco 4.0 mm  dal vicino spogliatoi_statico/spogliatoi_statico  (13275 triangoli)  usato in scenes/interni/interni.tscn
+        punto (x, y, z come in Godot): (7.0, 2.846, -5.0)
+      godot/assets/ambienti_interni/spogliatoi.gltf            neon_spogliatoi_2/neon_spogliatoi_2  pezzo 1.241 m [0.3, 0.1, 1.2]  distacco 4.0 mm  dal vicino spogliatoi_statico/spogliatoi_statico  (13275 triangoli)  usato in scenes/interni/interni.tscn
+        punto (x, y, z come in Godot): (7.0, 2.846, -8.8)
+      godot/assets/ambienti_interni/spogliatoi.gltf            neon_spogliatoi_3/neon_spogliatoi_3  pezzo 1.241 m [1.2, 0.1, 0.3]  distacco 4.0 mm  dal vicino spogliatoi_statico/spogliatoi_statico  (13275 triangoli)  usato in scenes/interni/interni.tscn
+        punto (x, y, z come in Godot): (5.6, 2.846, -12.6)
+      godot/assets/ambienti_tecnici/arredo_risalita/arredo_risalita.gltf G_r1s_1/G_r1s_1  pezzo 1.204 m [0.298, 1.136, 0.265]  distacco 2.8 mm  dal vicino RACCORDO_struttura/RACCORDO_struttura  (8330 triangoli)  usato in scenes/tecnici/tecnici.tscn
+        punto (x, y, z come in Godot): (49.058, 0.571, 2.219)
+      godot/assets/ambiente/torre/torre_struttura.glb          torre_A_sostegni/torre_A_sostegni  pezzo 1.073 m [1.01, 0.26, 0.25]  distacco 4.0 mm  dal vicino discesa_3_0/discesa_3_0  (123 triangoli)  usato in scenes/sala/torre/sala_torre.tscn, scripts/game/sala_torre.gd, tools/sagoma_torre.gd
+        punto (x, y, z come in Godot): (23.012, -10.027, -13.754)
+      godot/assets/ambienti_interni/stanzino.gltf              salvagente_parete/salvagente_parete  pezzo 0.987 m [0.69, 0.69, 0.15]  distacco 5.0 mm  dal vicino stanzino_statico/stanzino_statico  (768 triangoli)  usato in scenes/interni/interni.tscn
+        punto (x, y, z come in Godot): (13.6, 1.75, -10.52)
+x68   godot/assets/ambiente/sala/sala_architettura.glb         sala_lampade/sala_lampade  pezzo 1.201 m [0.025, 0.026, 1.2]  distacco 2.0 mm  dal vicino sala_lampade/sala_lampade  (36 triangoli)  usato in scenes/sala_principale.tscn, scenes/spot/sala_spot.tscn, scripts/game/sala_principale.gd
+        punto (x, y, z come in Godot): (19.725, 3.795, 16.0) e altri 67
+      godot/assets/ambiente/sala/sala_architettura.glb         sala_pozzanghere/sala_pozzanghere  pezzo 1.080 m [0.793, 0.0, 0.733]  distacco 3.0 mm  dal vicino sala_pavimento/sala_pavimento  (28 triangoli)  usato in scenes/sala_principale.tscn, scenes/spot/sala_spot.tscn, scripts/game/sala_principale.gd
+        punto (x, y, z come in Godot): (11.0, 0.003, 1.082)
+      godot/assets/ambienti_tecnici/arredo_risalita/arredo_risalita.gltf G_t_0/G_t_0  pezzo 0.993 m [0.214, 0.917, 0.317]  distacco 4.0 mm  dal vicino RACCORDO_struttura/RACCORDO_struttura  (3258 triangoli)  usato in scenes/tecnici/tecnici.tscn
+        punto (x, y, z come in Godot): (43.731, 7.712, -8.758)
+      godot/assets/ambiente/sala/sala_architettura.glb         sala_pozzanghere/sala_pozzanghere  pezzo 1.051 m [0.707, 0.0, 0.778]  distacco 3.0 mm  dal vicino sala_pavimento/sala_pavimento  (28 triangoli)  usato in scenes/sala_principale.tscn, scenes/spot/sala_spot.tscn, scripts/game/sala_principale.gd
+        punto (x, y, z come in Godot): (18.667, 0.003, -19.354)
+      godot/assets/ambiente/torre/torre_struttura.glb          torre_A_sostegni/torre_A_sostegni  pezzo 1.027 m [0.951, 0.26, 0.287]  distacco 2.9 mm  dal vicino discesa_3_0/discesa_3_0  (115 triangoli)  usato in scenes/sala/torre/sala_torre.tscn, scripts/game/sala_torre.gd, tools/sagoma_torre.gd
+        punto (x, y, z come in Godot): (24.411, -10.027, -13.963)
+      godot/assets/ambiente/sala/sala_architettura.glb         sala_piastrelle_mancanti/sala_piastrelle_mancanti  pezzo 1.008 m [0.0, 0.875, 0.5]  distacco 3.0 mm  dal vicino sala_piscina_onde/sala_piscina_onde  (24 triangoli)  usato in scenes/sala_principale.tscn, scenes/spot/sala_spot.tscn, scripts/game/sala_principale.gd
+        punto (x, y, z come in Godot): (-6.997, -0.688, -1.625)
+      godot/assets/ambienti_tecnici/arredo_risalita/arredo_risalita.gltf G_c2ob_6/G_c2ob_6  pezzo 1.012 m [0.222, 0.954, 0.253]  distacco 2.4 mm  dal vicino RACCORDO_struttura/RACCORDO_struttura  (8330 triangoli)  usato in scenes/tecnici/tecnici.tscn
+        punto (x, y, z come in Godot): (43.766, 9.529, 2.864)
+      godot/assets/ambienti_tecnici/arredo_risalita/arredo_risalita.gltf G_c2eb_2/G_c2eb_2  pezzo 1.010 m [0.222, 0.954, 0.248]  distacco 2.4 mm  dal vicino RACCORDO_struttura/RACCORDO_struttura  (8330 triangoli)  usato in scenes/tecnici/tecnici.tscn
+        punto (x, y, z come in Godot): (45.363, 9.529, 2.102)
+      godot/assets/ambienti_tecnici/arredo_risalita/arredo_risalita.gltf G_c2oa_4/G_c2oa_4  pezzo 1.010 m [0.222, 0.954, 0.247]  distacco 2.4 mm  dal vicino RACCORDO_struttura/RACCORDO_struttura  (8330 triangoli)  usato in scenes/tecnici/tecnici.tscn
+        punto (x, y, z come in Godot): (43.793, 7.729, -3.774)
+x41   godot/assets/ambiente/sala/sala_architettura.glb         sala_obloi/sala_obloi  pezzo 0.820 m [0.0, 0.58, 0.58]  distacco 5.0 mm  dal vicino sala_obloi/sala_obloi  (38 triangoli)  usato in scenes/sala_principale.tscn, scenes/spot/sala_spot.tscn, scripts/game/sala_principale.gd
+        punto (x, y, z come in Godot): (20.07, 6.2, 19.0) e altri 40
+      godot/assets/ambienti_interni/corridoio.gltf             cartello_corridoio/cartello_corridoio  pezzo 0.976 m [0.409, 0.606, 0.647]  distacco 2.2 mm  dal vicino cartello_corridoio/cartello_corridoio  (5836 triangoli)  usato in scenes/interni/interni.tscn
+        punto (x, y, z come in Godot): (16.2, 0.317, -1.95)
+      godot/assets/ambienti_tecnici/arredo_risalita/arredo_risalita.gltf G_c3s_2/G_c3s_2  pezzo 0.964 m [0.242, 0.909, 0.211]  distacco 2.3 mm  dal vicino RACCORDO_struttura/RACCORDO_struttura  (8330 triangoli)  usato in scenes/tecnici/tecnici.tscn
+        punto (x, y, z come in Godot): (41.735, 9.507, 15.839)
+      godot/assets/ambienti_tecnici/arredo_risalita/arredo_risalita.gltf G_c3s_16/G_c3s_16  pezzo 0.963 m [0.239, 0.909, 0.212]  distacco 2.3 mm  dal vicino RACCORDO_struttura/RACCORDO_struttura  (8330 triangoli)  usato in scenes/tecnici/tecnici.tscn
+        punto (x, y, z come in Godot): (31.596, 9.507, 15.846)
+      godot/assets/ambienti_tecnici/arredo_risalita/arredo_risalita.gltf G_c3n_6/G_c3n_6  pezzo 0.962 m [0.235, 0.909, 0.212]  distacco 2.3 mm  dal vicino RACCORDO_struttura/RACCORDO_struttura  (8330 triangoli)  usato in scenes/tecnici/tecnici.tscn
+        punto (x, y, z come in Godot): (40.366, 9.507, 14.141)
+      godot/assets/ambiente/torre/torre_struttura.glb          torre_A_sostegni/torre_A_sostegni  pezzo 0.837 m [0.776, 0.107, 0.296]  distacco 3.9 mm  dal vicino discesa_5_0/discesa_5_0  (260 triangoli)  usato in scenes/sala/torre/sala_torre.tscn, scripts/game/sala_torre.gd, tools/sagoma_torre.gd
+        punto (x, y, z come in Godot): (37.789, -15.101, -17.952)
+      godot/assets/ambienti_tecnici/arredo_risalita/arredo_risalita.gltf G_r1s_1/G_r1s_1  pezzo 0.860 m [0.2, 0.791, 0.272]  distacco 3.5 mm  dal vicino RACCORDO_struttura/RACCORDO_struttura  (3258 triangoli)  usato in scenes/tecnici/tecnici.tscn
+        punto (x, y, z come in Godot): (49.123, 0.399, 2.084)
+      godot/assets/ambienti_tecnici/arredo_risalita/arredo_risalita.gltf G_freccia_0/G_freccia_0  pezzo 0.827 m [0.7, 0.0, 0.44]  distacco 4.0 mm  dal vicino RACCORDO_struttura/RACCORDO_struttura  (5 triangoli)  usato in scenes/tecnici/tecnici.tscn
+        punto (x, y, z come in Godot): (48.0, 0.004, 1.4)
+      godot/assets/ambienti_tecnici/arredo_risalita/arredo_risalita.gltf G_freccia_1/G_freccia_1  pezzo 0.827 m [0.44, 0.0, 0.7]  distacco 4.0 mm  dal vicino RACCORDO_struttura/RACCORDO_struttura  (5 triangoli)  usato in scenes/tecnici/tecnici.tscn
+        punto (x, y, z come in Godot): (51.6, 0.004, 1.2)
+      godot/assets/ambienti_tecnici/arredo_risalita/arredo_risalita.gltf G_freccia_2/G_freccia_2  pezzo 0.827 m [0.7, 0.0, 0.44]  distacco 4.0 mm  dal vicino RACCORDO_struttura/RACCORDO_struttura  (5 triangoli)  usato in scenes/tecnici/tecnici.tscn
+        punto (x, y, z come in Godot): (51.6, 3.629, -7.8)
+      godot/assets/ambienti_tecnici/arredo_risalita/arredo_risalita.gltf G_freccia_6/G_freccia_6  pezzo 0.827 m [0.7, 0.0, 0.44]  distacco 4.0 mm  dal vicino RACCORDO_struttura/RACCORDO_struttura  (5 triangoli)  usato in scenes/tecnici/tecnici.tscn
+        punto (x, y, z come in Godot): (42.0, 9.054, 15.0)
+      godot/assets/ambienti_tecnici/arredo_risalita/arredo_risalita.gltf G_freccia_7/G_freccia_7  pezzo 0.827 m [0.7, 0.0, 0.44]  distacco 4.0 mm  dal vicino RACCORDO_struttura/RACCORDO_struttura  (5 triangoli)  usato in scenes/tecnici/tecnici.tscn
+        punto (x, y, z come in Godot): (33.0, 9.054, 15.0)
+      godot/assets/ambienti_tecnici/arredo_risalita/arredo_risalita.gltf G_freccia_8/G_freccia_8  pezzo 0.827 m [0.7, 0.0, 0.44]  distacco 4.0 mm  dal vicino RACCORDO_struttura/RACCORDO_struttura  (5 triangoli)  usato in scenes/tecnici/tecnici.tscn
+        punto (x, y, z come in Godot): (24.0, 9.054, 15.0)
+      godot/assets/ambienti_interni/spogliatoi.gltf            cartello_bagnato/cartello_bagnato  pezzo 0.945 m [0.087, 0.606, 0.719]  distacco 2.2 mm  dal vicino cartello_bagnato/cartello_bagnato  (5836 triangoli)  usato in scenes/interni/interni.tscn
+        punto (x, y, z come in Godot): (10.63, 0.317, -11.75)
+x3    godot/assets/ambienti_tecnici/camera_onde.gltf           CAMERA_bocchette/CAMERA_bocchette  pezzo 0.832 m [0.829, 0.051, 0.044]  distacco 3.4 mm  dal vicino CAMERA_bocchette/CAMERA_bocchette  (108 triangoli)  usato in scenes/tecnici/tecnici.tscn
+        punto (x, y, z come in Godot): (6.0, 2.77, 1.88) e altri 2
+x3    godot/assets/ambienti_tecnici/camera_onde.gltf           CAMERA_bocchette/CAMERA_bocchette  pezzo 0.863 m [0.86, 0.051, 0.044]  distacco 2.9 mm  dal vicino CAMERA_bocchette/CAMERA_bocchette  (108 triangoli)  usato in scenes/tecnici/tecnici.tscn
+        punto (x, y, z come in Godot): (6.0, 2.65, 1.88) e altri 2
+      godot/assets/ambienti_tecnici/arredo_risalita/arredo_risalita.gltf G_t_0/G_t_0  pezzo 0.795 m [0.651, 0.195, 0.412]  distacco 3.8 mm  dal vicino G_t_0/G_t_0  (261 triangoli)  usato in scenes/tecnici/tecnici.tscn
+        punto (x, y, z come in Godot): (44.187, 7.747, -8.652)
+x2    godot/assets/ambiente/torre/torre_prop.glb               prop_cartello_pavimento_bagnato_1/prop_cartello_pavimento_bagnato_1  pezzo 0.804 m [0.392, 0.62, 0.329]  distacco 3.6 mm  dal vicino prop_cartello_pavimento_bagnato_1/prop_cartello_pavimento_bagnato_1  (1884 triangoli)  usato in scenes/sala/torre/sala_torre.tscn, scripts/game/poster_rovinati.gd, scripts/game/sala_torre.gd
+        punto (x, y, z come in Godot): (23.655, 0.3, -22.311) e altri 1
+x2    godot/assets/ambiente/inseguimento/inseguimento_prop.glb prop_cartello_pavimento_bagnato_1/prop_cartello_pavimento_bagnato_1  pezzo 0.778 m [0.388, 0.62, 0.266]  distacco 3.6 mm  dal vicino prop_cartello_pavimento_bagnato_1/prop_cartello_pavimento_bagnato_1  (1884 triangoli)  usato in scenes/sala/inseguimento/sala_inseguimento.tscn
+        punto (x, y, z come in Godot): (41.338, -29.7, -5.698) e altri 1
+      godot/assets/ambiente/sala/sala_architettura.glb         sala_pozzanghere/sala_pozzanghere  pezzo 0.802 m [0.49, 0.0, 0.636]  distacco 3.0 mm  dal vicino sala_pavimento/sala_pavimento  (28 triangoli)  usato in scenes/sala_principale.tscn, scenes/spot/sala_spot.tscn, scripts/game/sala_principale.gd
+        punto (x, y, z come in Godot): (18.88, 0.003, -7.486)
+      godot/assets/ambienti_interni/spogliatoi.gltf            spogliatoi_statico/spogliatoi_statico  pezzo 0.672 m [0.6, 0.3, 0.035]  distacco 5.0 mm  dal vicino spogliatoi_statico/spogliatoi_statico  (96 triangoli)  usato in scenes/interni/interni.tscn
+        punto (x, y, z come in Godot): (7.0, 2.5, -10.977)
+x3    godot/assets/ambienti_tecnici/camera_onde.gltf           CAMERA_bocchette/CAMERA_bocchette  pezzo 0.731 m [0.727, 0.051, 0.044]  distacco 3.2 mm  dal vicino CAMERA_bocchette/CAMERA_bocchette  (108 triangoli)  usato in scenes/tecnici/tecnici.tscn
+        punto (x, y, z come in Godot): (6.0, 2.89, 1.88) e altri 2
+      godot/assets/ambienti_tecnici/arredo_risalita/arredo_risalita.gltf G_c2ob_6/G_c2ob_6  pezzo 0.723 m [0.228, 0.665, 0.172]  distacco 2.9 mm  dal vicino RACCORDO_struttura/RACCORDO_struttura  (3258 triangoli)  usato in scenes/tecnici/tecnici.tscn
+        punto (x, y, z come in Godot): (43.886, 9.385, 2.915)
+      godot/assets/ambienti_tecnici/arredo_risalita/arredo_risalita.gltf G_c2eb_2/G_c2eb_2  pezzo 0.721 m [0.23, 0.665, 0.157]  distacco 2.9 mm  dal vicino RACCORDO_struttura/RACCORDO_struttura  (3258 triangoli)  usato in scenes/tecnici/tecnici.tscn
+        punto (x, y, z come in Godot): (45.266, 9.385, 2.038)
+      godot/assets/ambienti_tecnici/arredo_risalita/arredo_risalita.gltf G_c2oa_4/G_c2oa_4  pezzo 0.721 m [0.23, 0.665, 0.161]  distacco 2.9 mm  dal vicino RACCORDO_struttura/RACCORDO_struttura  (3258 triangoli)  usato in scenes/tecnici/tecnici.tscn
+        punto (x, y, z come in Godot): (43.895, 7.585, -3.713)
+      godot/assets/ambienti_interni/corridoio.gltf             corridoio_statico/corridoio_statico  pezzo 0.611 m [0.5, 0.35, 0.035]  distacco 5.0 mm  dal vicino corridoio_statico/corridoio_statico  (108 triangoli)  usato in scenes/interni/interni.tscn
+        punto (x, y, z come in Godot): (4.0, 2.0, -2.577)
+      godot/assets/ambienti_tecnici/sala_pompe.gltf            LEVA/LEVA  pezzo 0.757 m [0.071, 0.651, 0.379]  distacco 2.0 mm  dal vicino LEVA_base/LEVA_base  (14729 triangoli)  usato in scenes/tecnici/tecnici.tscn, scripts/game/sala_inseguimento.gd
+        punto (x, y, z come in Godot): (46.104, 4.005, -5.108)
+      godot/assets/ambienti_interni/corridoio.gltf             porta_sala_pompe/maniglione_antipanico  pezzo 0.746 m [0.736, 0.044, 0.112]  distacco 2.0 mm  dal vicino porta_sala_pompe/porta_sala_pompe  (212 triangoli)  usato in scenes/interni/interni.tscn
+        punto (x, y, z come in Godot): (17.5, 1.0, 0.216)
+      godot/assets/ambienti_tecnici/arredo_risalita/arredo_risalita.gltf G_c3s_2/G_c3s_2  pezzo 0.689 m [0.164, 0.633, 0.217]  distacco 2.8 mm  dal vicino RACCORDO_struttura/RACCORDO_struttura  (3258 triangoli)  usato in scenes/tecnici/tecnici.tscn
+        punto (x, y, z come in Godot): (41.784, 9.369, 15.724)
+      godot/assets/ambienti_tecnici/arredo_risalita/arredo_risalita.gltf G_c3s_16/G_c3s_16  pezzo 0.689 m [0.162, 0.633, 0.218]  distacco 2.8 mm  dal vicino RACCORDO_struttura/RACCORDO_struttura  (3258 triangoli)  usato in scenes/tecnici/tecnici.tscn
+        punto (x, y, z come in Godot): (31.647, 9.369, 15.736)
+      godot/assets/ambienti_tecnici/arredo_risalita/arredo_risalita.gltf G_c3n_6/G_c3n_6  pezzo 0.687 m [0.155, 0.633, 0.218]  distacco 2.8 mm  dal vicino RACCORDO_struttura/RACCORDO_struttura  (3258 triangoli)  usato in scenes/tecnici/tecnici.tscn
+        punto (x, y, z come in Godot): (40.31, 9.369, 14.241)
+      godot/assets/ambienti_tecnici/arredo_risalita/arredo_risalita.gltf G_r1s_1/G_r1s_1  pezzo 0.651 m [0.542, 0.168, 0.319]  distacco 3.3 mm  dal vicino G_r1s_1/G_r1s_1  (261 triangoli)  usato in scenes/tecnici/tecnici.tscn
+        punto (x, y, z come in Godot): (48.707, 0.429, 2.059)
+      godot/assets/ambiente/torre/torre_struttura.glb          torre_A_sostegni/torre_A_sostegni  pezzo 0.635 m [0.586, 0.074, 0.234]  distacco 3.6 mm  dal vicino discesa_5_0/discesa_5_0  (196 triangoli)  usato in scenes/sala/torre/sala_torre.tscn, scripts/game/sala_torre.gd, tools/sagoma_torre.gd
+        punto (x, y, z come in Godot): (37.804, -15.199, -17.905)
+      godot/assets/ambiente/sala/sala_architettura.glb         sala_piastrelle_mancanti/sala_piastrelle_mancanti  pezzo 0.637 m [0.0, 0.125, 0.625]  distacco 3.0 mm  dal vicino sala_pareti_basse/sala_pareti_basse  (10 triangoli)  usato in scenes/sala_principale.tscn, scenes/spot/sala_spot.tscn, scripts/game/sala_principale.gd
+        punto (x, y, z come in Godot): (19.997, 1.312, -1.562)
+x3    godot/assets/ambiente/sala/sala_architettura.glb         sala_piastrelle_mancanti/sala_piastrelle_mancanti  pezzo 0.559 m [0.25, 0.5, 0.0]  distacco 3.0 mm  dal vicino sala_pareti_basse/sala_pareti_basse  (10 triangoli)  usato in scenes/sala_principale.tscn, scenes/spot/sala_spot.tscn, scripts/game/sala_principale.gd
+        punto (x, y, z come in Godot): (18.75, 1.5, 19.997) e altri 2
+      godot/assets/ambienti_tecnici/corridoio_fiume/corridoio_fiume.gltf carrello_attrezzi/carrello_attrezzi  pezzo 0.563 m [0.264, 0.148, 0.475]  distacco 2.9 mm  dal vicino carrello_attrezzi/carrello_attrezzi  (261 triangoli)  usato in scripts/risalita/risalita_gioco.gd
+        punto (x, y, z come in Godot): (-5.621, -5.023, 55.916)
+      godot/assets/ambienti_tecnici/arredo_risalita/arredo_risalita.gltf G_c2eb_2/G_c2eb_2  pezzo 0.568 m [0.29, 0.141, 0.468]  distacco 2.7 mm  dal vicino G_c2eb_2/G_c2eb_2  (261 triangoli)  usato in scenes/tecnici/tecnici.tscn
+        punto (x, y, z come in Godot): (45.198, 9.41, 2.371)
+      godot/assets/ambienti_tecnici/arredo_risalita/arredo_risalita.gltf G_c2ob_6/G_c2ob_6  pezzo 0.568 m [0.292, 0.141, 0.466]  distacco 2.7 mm  dal vicino G_c2ob_6/G_c2ob_6  (261 triangoli)  usato in scenes/tecnici/tecnici.tscn
+        punto (x, y, z come in Godot): (43.887, 9.41, 2.563)
+      godot/assets/ambiente/sala/sala_vasca_centrale.glb       sala_vasca_offerte/sala_vasca_offerte  pezzo 0.471 m [0.309, 0.009, 0.355]  distacco 5.0 mm  dal vicino sala_pavimento/sala_pavimento  (6 triangoli)  usato in scenes/sala_principale.tscn, scripts/game/sala_principale.gd, tools/build_sala_principale.gd
+        punto (x, y, z come in Godot): (0.9, 0.009, 12.72)
+      godot/assets/ambienti_tecnici/arredo_risalita/arredo_risalita.gltf G_c2oa_4/G_c2oa_4  pezzo 0.553 m [0.273, 0.141, 0.46]  distacco 2.7 mm  dal vicino G_c2oa_4/G_c2oa_4  (261 triangoli)  usato in scenes/tecnici/tecnici.tscn
+        punto (x, y, z come in Godot): (43.949, 7.61, -4.05)
+      godot/assets/ambienti_tecnici/arredo_risalita/arredo_risalita.gltf G_c3s_2/G_c3s_2  pezzo 0.543 m [0.445, 0.134, 0.281]  distacco 2.6 mm  dal vicino G_c3s_2/G_c3s_2  (261 triangoli)  usato in scenes/tecnici/tecnici.tscn
+        punto (x, y, z come in Godot): (41.448, 9.393, 15.726)
+x3    godot/assets/ambiente/sala/sala_architettura.glb         sala_piastrelle_mancanti/sala_piastrelle_mancanti  pezzo 0.515 m [0.5, 0.125, 0.0]  distacco 3.0 mm  dal vicino sala_pareti_basse/sala_pareti_basse  (8 triangoli)  usato in scenes/sala_principale.tscn, scenes/spot/sala_spot.tscn, scripts/game/sala_principale.gd
+        punto (x, y, z come in Godot): (-18.125, 1.688, 19.997) e altri 2
+      godot/assets/ambienti_tecnici/arredo_risalita/arredo_risalita.gltf G_c3s_16/G_c3s_16  pezzo 0.529 m [0.438, 0.134, 0.265]  distacco 2.6 mm  dal vicino G_c3s_16/G_c3s_16  (261 triangoli)  usato in scenes/tecnici/tecnici.tscn
+        punto (x, y, z come in Godot): (31.313, 9.393, 15.723)
+      godot/assets/ambienti_tecnici/arredo_risalita/arredo_risalita.gltf G_c3n_6/G_c3n_6  pezzo 0.518 m [0.433, 0.134, 0.251]  distacco 2.6 mm  dal vicino G_c3n_6/G_c3n_6  (261 triangoli)  usato in scenes/tecnici/tecnici.tscn
+        punto (x, y, z come in Godot): (40.633, 9.393, 14.285)
+x7    godot/assets/ambiente/sala/sala_architettura.glb         sala_piastrelle_mancanti/sala_piastrelle_mancanti  pezzo 0.451 m [0.375, 0.25, 0.0]  distacco 3.0 mm  dal vicino sala_pareti_basse/sala_pareti_basse  (8 triangoli)  usato in scenes/sala_principale.tscn, scenes/spot/sala_spot.tscn, scripts/game/sala_principale.gd
+        punto (x, y, z come in Godot): (-16.438, 1.375, 19.997) e altri 6
+x5    godot/assets/ambiente/sala/sala_architettura.glb         sala_piastrelle_mancanti/sala_piastrelle_mancanti  pezzo 0.395 m [0.375, 0.125, 0.0]  distacco 3.0 mm  dal vicino sala_pareti_basse/sala_pareti_basse  (6 triangoli)  usato in scenes/sala_principale.tscn, scenes/spot/sala_spot.tscn, scripts/game/sala_principale.gd
+        punto (x, y, z come in Godot): (17.438, 1.812, -23.997) e altri 4
+x5    godot/assets/ambiente/sala/sala_architettura.glb         sala_piastrelle_mancanti/sala_piastrelle_mancanti  pezzo 0.354 m [0.0, 0.25, 0.25]  distacco 3.0 mm  dal vicino sala_pareti_basse/sala_pareti_basse  (8 triangoli)  usato in scenes/sala_principale.tscn, scenes/spot/sala_spot.tscn, scripts/game/sala_principale.gd
+        punto (x, y, z come in Godot): (-19.997, 0.5, -21.25) e altri 4
+x2    godot/assets/ambiente/sala/sala_vasca_centrale.glb       sala_vasca_offerte/sala_vasca_offerte  pezzo 0.364 m [0.21, 0.297, 0.003]  distacco 2.5 mm  dal vicino sala_vasca_centrale/sala_vasca_centrale  (6 triangoli)  usato in scenes/sala_principale.tscn, scripts/game/sala_principale.gd, tools/build_sala_principale.gd
+        punto (x, y, z come in Godot): (-1.15, 0.6, 12.224) e altri 1
+      godot/assets/spot/sala_monumento.glb                     sala_monumento_offerte/sala_monumento_offerte  pezzo 0.311 m [0.283, 0.02, 0.128]  distacco 3.3 mm  dal vicino sala_monumento_offerte/sala_monumento_offerte  (32 triangoli)  usato in scenes/spot/sala_spot.tscn
+        punto (x, y, z come in Godot): (-1.859, 0.012, 11.809)
+x11   godot/assets/ambiente/sala/sala_architettura.glb         sala_piastrelle_mancanti/sala_piastrelle_mancanti  pezzo 0.280 m [0.25, 0.125, 0.0]  distacco 3.0 mm  dal vicino sala_pareti_basse/sala_pareti_basse  (4 triangoli)  usato in scenes/sala_principale.tscn, scenes/spot/sala_spot.tscn, scripts/game/sala_principale.gd
+        punto (x, y, z come in Godot): (12.625, 1.312, -23.997) e altri 10
+x2208 assets/ambiente/sala/sala_piscina.glb              piscina_bordi/piscina_bordi  pezzo 0.241 m [0.012, 0.018, 0.24]  distacco 5.0 mm  dal vicino piscina_bordi/piscina_bordi  (10 triangoli)  usato in scenes/sala_principale.tscn, scenes/spot/sala_spot.tscn
+        punto (x, y, z come in Godot): (-6.985, -0.011, 5.375) e altri 2207
+x1218 assets/ambiente/sala/sala_torre_scivoli.glb        arrivo_bordi/arrivo_bordi  pezzo 0.241 m [0.012, 0.018, 0.24]  distacco 5.0 mm  dal vicino arrivo_bordi/arrivo_bordi  (10 triangoli)  usato in scenes/sala_principale.tscn, scenes/spot/sala_spot.tscn
+        punto (x, y, z come in Godot): (-15.985, -0.011, 7.375) e altri 1217
+x2    godot/assets/ambienti_tecnici/stanza_pozze/stanza_pozze.gltf collettore_1/collettore_1  pezzo 0.205 m [0.199, 0.03, 0.04]  distacco 4.2 mm  dal vicino collettore_1/collettore_1  (12 triangoli)  usato in scripts/risalita/stanza_pozze.gd
+        punto (x, y, z come in Godot): (3.901, 0.7, 3.38) e altri 1
+      godot/assets/ambiente/sala/sala_monumento.glb            sala_monumento_offerte/sala_monumento_offerte  pezzo 0.232 m [0.161, 0.022, 0.165]  distacco 2.1 mm  dal vicino amb_piedistallo/amb_piedistallo  (30 triangoli)  usato in scenes/spot/sala_spot.tscn
+        punto (x, y, z come in Godot): (0.155, 0.295, 12.529)
+x4    godot/assets/ambienti_tecnici/stanza_pozze/stanza_pozze.gltf collettore_1/collettore_1  pezzo 0.205 m [0.199, 0.03, 0.04]  distacco 2.3 mm  dal vicino collettore_1/collettore_1  (12 triangoli)  usato in scripts/risalita/stanza_pozze.gd
+        punto (x, y, z come in Godot): (3.901, 2.8, -3.0) e altri 3
+      godot/assets/ambiente/dettagli/gltf/tubi.gltf            det_tubo_valvola_T/det_tubo_valvola_T  pezzo 0.145 m [0.1, 0.1, 0.03]  distacco 5.0 mm  dal vicino det_tubo_valvola_T/det_tubo_valvola_T  (60 triangoli)  usato in scenes/sala_principale.tscn
+        punto (x, y, z come in Godot): (11.658, 0.12, 5.2)
+x2    godot/assets/ambiente/sala/sala_monumento.glb            sala_monumento_offerte/sala_monumento_offerte  pezzo 0.144 m [0.066, 0.021, 0.126]  distacco 4.0 mm  dal vicino amb_piedistallo/amb_piedistallo  (98 triangoli)  usato in scenes/spot/sala_spot.tscn
+        punto (x, y, z come in Godot): (-2.094, 0.294, 11.301) e altri 1
+      godot/assets/ambiente/torre/torre_struttura.glb          torre_A_sostegni/torre_A_sostegni  pezzo 0.146 m [0.092, 0.08, 0.08]  distacco 2.4 mm  dal vicino torre_A_sostegni/torre_A_sostegni  (38 triangoli)  usato in scenes/sala/torre/sala_torre.tscn, scripts/game/sala_torre.gd, tools/sagoma_torre.gd
+        punto (x, y, z come in Godot): (38.061, 5.101, -14.996)
+      godot/assets/ambienti_tecnici/raccordo.gltf              mucchio_gonfiabili_4/mucchio_gonfiabili_4  pezzo 0.124 m [0.075, 0.046, 0.087]  distacco 4.5 mm  dal vicino mucchio_gonfiabili_4/mucchio_gonfiabili_4  (630 triangoli)  usato in scenes/tecnici/tecnici.tscn
+        punto (x, y, z come in Godot): (36.565, 9.206, 14.492)
+      godot/assets/ambiente/sala/sala_monumento.glb            sala_monumento_offerte/sala_monumento_offerte  pezzo 0.127 m [0.062, 0.019, 0.11]  distacco 4.0 mm  dal vicino amb_piedistallo/amb_piedistallo  (98 triangoli)  usato in scenes/spot/sala_spot.tscn
+        punto (x, y, z come in Godot): (-0.159, 0.294, 12.523)
+      godot/assets/ambiente/sala/sala_vasca_centrale.glb       sala_vasca_offerte/sala_vasca_offerte  pezzo 0.130 m [0.107, 0.02, 0.071]  distacco 3.0 mm  dal vicino sala_pavimento/sala_pavimento  (98 triangoli)  usato in scenes/sala_principale.tscn, scripts/game/sala_principale.gd, tools/build_sala_principale.gd
+        punto (x, y, z come in Godot): (-1.01, 0.013, 12.458)
+      godot/assets/ambiente/sala/sala_monumento.glb            sala_monumento_offerte/sala_monumento_offerte  pezzo 0.119 m [0.055, 0.017, 0.104]  distacco 4.0 mm  dal vicino amb_piedistallo/amb_piedistallo  (98 triangoli)  usato in scenes/spot/sala_spot.tscn
+        punto (x, y, z come in Godot): (-1.741, 0.573, 10.618)
+      godot/assets/ambiente/sala/sala_monumento.glb            sala_monumento_offerte/sala_monumento_offerte  pezzo 0.108 m [0.05, 0.016, 0.094]  distacco 4.0 mm  dal vicino amb_piedistallo/amb_piedistallo  (98 triangoli)  usato in scenes/spot/sala_spot.tscn
+        punto (x, y, z come in Godot): (-2.11, 0.572, 10.397)
+      godot/assets/ambiente/sala/sala_vasca_centrale.glb       sala_vasca_offerte/sala_vasca_offerte  pezzo 0.115 m [0.094, 0.017, 0.063]  distacco 3.0 mm  dal vicino sala_pavimento/sala_pavimento  (98 triangoli)  usato in scenes/sala_principale.tscn, scripts/game/sala_principale.gd, tools/build_sala_principale.gd
+        punto (x, y, z come in Godot): (2.075, 0.012, 12.36)
+      godot/assets/ambiente/sala/sala_monumento.glb            sala_monumento_offerte/sala_monumento_offerte  pezzo 0.100 m [0.047, 0.015, 0.087]  distacco 4.0 mm  dal vicino amb_piedistallo/amb_piedistallo  (98 triangoli)  usato in scenes/spot/sala_spot.tscn
+        punto (x, y, z come in Godot): (0.412, 0.571, 8.207)
+      godot/assets/ambiente/sala/sala_vasca_centrale.glb       sala_vasca_offerte/sala_vasca_offerte  pezzo 0.098 m [0.075, 0.015, 0.061]  distacco 3.0 mm  dal vicino sala_pavimento/sala_pavimento  (98 triangoli)  usato in scenes/sala_principale.tscn, scripts/game/sala_principale.gd, tools/build_sala_principale.gd
+        punto (x, y, z come in Godot): (-0.657, 0.01, 12.362)
+      godot/assets/ambiente/inseguimento/stendardi/stendardi.glb stendardo_1_molletta0/stendardo_1_molletta0  pezzo 0.092 m [0.016, 0.084, 0.036]  distacco 2.8 mm  dal vicino stendardo_1_risvolto/stendardo_1_risvolto  (98 triangoli)  usato in scripts/game/stendardi_inseguimento.gd
+        punto (x, y, z come in Godot): (48.92, -13.276, -29.6)
+      godot/assets/ambiente/inseguimento/stendardi/stendardi.glb stendardo_1_molletta1/stendardo_1_molletta1  pezzo 0.092 m [0.016, 0.084, 0.036]  distacco 2.8 mm  dal vicino stendardo_1_risvolto/stendardo_1_risvolto  (98 triangoli)  usato in scripts/game/stendardi_inseguimento.gd
+        punto (x, y, z come in Godot): (48.336, -13.276, -29.6)
+      godot/assets/ambiente/inseguimento/stendardi/stendardi.glb stendardo_1_molletta3/stendardo_1_molletta3  pezzo 0.092 m [0.016, 0.084, 0.036]  distacco 2.8 mm  dal vicino stendardo_1_risvolto/stendardo_1_risvolto  (98 triangoli)  usato in scripts/game/stendardi_inseguimento.gd
+        punto (x, y, z come in Godot): (47.168, -13.276, -29.6)
+      godot/assets/ambiente/inseguimento/stendardi/stendardi.glb stendardo_1_molletta4/stendardo_1_molletta4  pezzo 0.092 m [0.016, 0.084, 0.036]  distacco 2.8 mm  dal vicino stendardo_1_risvolto/stendardo_1_risvolto  (98 triangoli)  usato in scripts/game/stendardi_inseguimento.gd
+        punto (x, y, z come in Godot): (46.584, -13.276, -29.6)
+      godot/assets/ambiente/inseguimento/stendardi/stendardi.glb stendardo_1_molletta6/stendardo_1_molletta6  pezzo 0.092 m [0.016, 0.084, 0.036]  distacco 2.8 mm  dal vicino stendardo_1_risvolto/stendardo_1_risvolto  (98 triangoli)  usato in scripts/game/stendardi_inseguimento.gd
+        punto (x, y, z come in Godot): (45.416, -13.276, -29.6)
+      godot/assets/ambiente/inseguimento/stendardi/stendardi.glb stendardo_1_molletta7/stendardo_1_molletta7  pezzo 0.092 m [0.016, 0.084, 0.036]  distacco 2.8 mm  dal vicino stendardo_1_risvolto/stendardo_1_risvolto  (98 triangoli)  usato in scripts/game/stendardi_inseguimento.gd
+        punto (x, y, z come in Godot): (44.832, -13.276, -29.6)
+      godot/assets/ambiente/inseguimento/stendardi/stendardi.glb stendardo_1_molletta9/stendardo_1_molletta9  pezzo 0.092 m [0.016, 0.084, 0.036]  distacco 2.8 mm  dal vicino stendardo_1_risvolto/stendardo_1_risvolto  (98 triangoli)  usato in scripts/game/stendardi_inseguimento.gd
+        punto (x, y, z come in Godot): (43.664, -13.276, -29.6)
+      godot/assets/ambiente/inseguimento/stendardi/stendardi.glb stendardo_1_molletta10/stendardo_1_molletta10  pezzo 0.092 m [0.016, 0.084, 0.036]  distacco 2.8 mm  dal vicino stendardo_1_risvolto/stendardo_1_risvolto  (98 triangoli)  usato in scripts/game/stendardi_inseguimento.gd
+        punto (x, y, z come in Godot): (43.08, -13.276, -29.6)
+      godot/assets/ambiente/inseguimento/stendardi/stendardi.glb stendardo_2_molletta0/stendardo_2_molletta0  pezzo 0.092 m [0.036, 0.084, 0.016]  distacco 2.8 mm  dal vicino stendardo_2_risvolto/stendardo_2_risvolto  (98 triangoli)  usato in scripts/game/stendardi_inseguimento.gd
+        punto (x, y, z come in Godot): (72.0, -13.776, -18.885)
+      godot/assets/ambiente/inseguimento/stendardi/stendardi.glb stendardo_2_molletta1/stendardo_2_molletta1  pezzo 0.092 m [0.036, 0.084, 0.016]  distacco 2.8 mm  dal vicino stendardo_2_risvolto/stendardo_2_risvolto  (98 triangoli)  usato in scripts/game/stendardi_inseguimento.gd
+        punto (x, y, z come in Godot): (72.0, -13.776, -19.464)
+      godot/assets/ambiente/inseguimento/stendardi/stendardi.glb stendardo_2_molletta3/stendardo_2_molletta3  pezzo 0.092 m [0.036, 0.084, 0.016]  distacco 2.8 mm  dal vicino stendardo_2_risvolto/stendardo_2_risvolto  (98 triangoli)  usato in scripts/game/stendardi_inseguimento.gd
+        punto (x, y, z come in Godot): (72.0, -13.776, -20.632)
+      godot/assets/ambiente/inseguimento/stendardi/stendardi.glb stendardo_2_molletta4/stendardo_2_molletta4  pezzo 0.092 m [0.036, 0.084, 0.016]  distacco 2.8 mm  dal vicino stendardo_2_risvolto/stendardo_2_risvolto  (98 triangoli)  usato in scripts/game/stendardi_inseguimento.gd
+        punto (x, y, z come in Godot): (72.0, -13.776, -21.216)
+      godot/assets/ambiente/inseguimento/stendardi/stendardi.glb stendardo_2_molletta5/stendardo_2_molletta5  pezzo 0.092 m [0.036, 0.084, 0.016]  distacco 2.8 mm  dal vicino stendardo_2_risvolto/stendardo_2_risvolto  (98 triangoli)  usato in scripts/game/stendardi_inseguimento.gd
+        punto (x, y, z come in Godot): (72.0, -13.776, -21.92)
+      godot/assets/ambiente/inseguimento/stendardi/stendardi.glb stendardo_2_molletta6/stendardo_2_molletta6  pezzo 0.092 m [0.036, 0.084, 0.016]  distacco 2.8 mm  dal vicino stendardo_2_risvolto/stendardo_2_risvolto  (98 triangoli)  usato in scripts/game/stendardi_inseguimento.gd
+        punto (x, y, z come in Godot): (72.0, -13.776, -22.384)
+      godot/assets/ambiente/inseguimento/stendardi/stendardi.glb stendardo_2_molletta7/stendardo_2_molletta7  pezzo 0.092 m [0.036, 0.084, 0.016]  distacco 2.8 mm  dal vicino stendardo_2_risvolto/stendardo_2_risvolto  (98 triangoli)  usato in scripts/game/stendardi_inseguimento.gd
+        punto (x, y, z come in Godot): (72.0, -13.776, -22.968)
+      godot/assets/ambiente/inseguimento/stendardi/stendardi.glb stendardo_2_molletta9/stendardo_2_molletta9  pezzo 0.092 m [0.036, 0.084, 0.016]  distacco 2.8 mm  dal vicino stendardo_2_risvolto/stendardo_2_risvolto  (98 triangoli)  usato in scripts/game/stendardi_inseguimento.gd
+        punto (x, y, z come in Godot): (72.0, -13.776, -24.136)
+      godot/assets/ambiente/inseguimento/stendardi/stendardi.glb stendardo_2_molletta10/stendardo_2_molletta10  pezzo 0.092 m [0.036, 0.084, 0.016]  distacco 2.8 mm  dal vicino stendardo_2_risvolto/stendardo_2_risvolto  (98 triangoli)  usato in scripts/game/stendardi_inseguimento.gd
+        punto (x, y, z come in Godot): (72.0, -13.776, -24.715)
+      godot/assets/ambiente/inseguimento/stendardi/stendardi.glb stendardo_3_molletta0/stendardo_3_molletta0  pezzo 0.092 m [0.036, 0.084, 0.016]  distacco 2.8 mm  dal vicino stendardo_3_risvolto/stendardo_3_risvolto  (98 triangoli)  usato in scripts/game/stendardi_inseguimento.gd
+        punto (x, y, z come in Godot): (64.0, -13.626, -10.115)
+      godot/assets/ambiente/inseguimento/stendardi/stendardi.glb stendardo_3_molletta1/stendardo_3_molletta1  pezzo 0.092 m [0.036, 0.084, 0.016]  distacco 2.8 mm  dal vicino stendardo_3_risvolto/stendardo_3_risvolto  (98 triangoli)  usato in scripts/game/stendardi_inseguimento.gd
+        punto (x, y, z come in Godot): (64.0, -13.626, -9.536)
+      godot/assets/ambiente/inseguimento/stendardi/stendardi.glb stendardo_3_molletta3/stendardo_3_molletta3  pezzo 0.092 m [0.036, 0.084, 0.016]  distacco 2.8 mm  dal vicino stendardo_3_risvolto/stendardo_3_risvolto  (98 triangoli)  usato in scripts/game/stendardi_inseguimento.gd
+        punto (x, y, z come in Godot): (64.0, -13.626, -8.368)
+      godot/assets/ambiente/inseguimento/stendardi/stendardi.glb stendardo_3_molletta4/stendardo_3_molletta4  pezzo 0.092 m [0.036, 0.084, 0.016]  distacco 2.8 mm  dal vicino stendardo_3_risvolto/stendardo_3_risvolto  (98 triangoli)  usato in scripts/game/stendardi_inseguimento.gd
+        punto (x, y, z come in Godot): (64.0, -13.626, -7.784)
+      godot/assets/ambiente/inseguimento/stendardi/stendardi.glb stendardo_3_molletta5/stendardo_3_molletta5  pezzo 0.092 m [0.036, 0.084, 0.016]  distacco 2.8 mm  dal vicino stendardo_3_risvolto/stendardo_3_risvolto  (98 triangoli)  usato in scripts/game/stendardi_inseguimento.gd
+        punto (x, y, z come in Godot): (64.0, -13.626, -7.08)
+      godot/assets/ambiente/inseguimento/stendardi/stendardi.glb stendardo_3_molletta6/stendardo_3_molletta6  pezzo 0.092 m [0.036, 0.084, 0.016]  distacco 2.8 mm  dal vicino stendardo_3_risvolto/stendardo_3_risvolto  (98 triangoli)  usato in scripts/game/stendardi_inseguimento.gd
+        punto (x, y, z come in Godot): (64.0, -13.626, -6.616)
+      godot/assets/ambiente/inseguimento/stendardi/stendardi.glb stendardo_3_molletta7/stendardo_3_molletta7  pezzo 0.092 m [0.036, 0.084, 0.016]  distacco 2.8 mm  dal vicino stendardo_3_risvolto/stendardo_3_risvolto  (98 triangoli)  usato in scripts/game/stendardi_inseguimento.gd
+        punto (x, y, z come in Godot): (64.0, -13.626, -6.032)
+      godot/assets/ambiente/inseguimento/stendardi/stendardi.glb stendardo_3_molletta9/stendardo_3_molletta9  pezzo 0.092 m [0.036, 0.084, 0.016]  distacco 2.8 mm  dal vicino stendardo_3_risvolto/stendardo_3_risvolto  (98 triangoli)  usato in scripts/game/stendardi_inseguimento.gd
+        punto (x, y, z come in Godot): (64.0, -13.626, -4.864)
+      godot/assets/ambiente/inseguimento/stendardi/stendardi.glb stendardo_3_molletta10/stendardo_3_molletta10  pezzo 0.092 m [0.036, 0.084, 0.016]  distacco 2.8 mm  dal vicino stendardo_3_risvolto/stendardo_3_risvolto  (98 triangoli)  usato in scripts/game/stendardi_inseguimento.gd
+        punto (x, y, z come in Godot): (64.0, -13.626, -4.285)
+      godot/assets/ambiente/inseguimento/stendardi/stendardi.glb stendardo_4_molletta0/stendardo_4_molletta0  pezzo 0.092 m [0.016, 0.084, 0.036]  distacco 2.8 mm  dal vicino stendardo_4_risvolto/stendardo_4_risvolto  (98 triangoli)  usato in scripts/game/stendardi_inseguimento.gd
+        punto (x, y, z come in Godot): (72.92, -13.126, -12.0)
+      godot/assets/ambiente/inseguimento/stendardi/stendardi.glb stendardo_4_molletta1/stendardo_4_molletta1  pezzo 0.092 m [0.016, 0.084, 0.036]  distacco 2.8 mm  dal vicino stendardo_4_risvolto/stendardo_4_risvolto  (98 triangoli)  usato in scripts/game/stendardi_inseguimento.gd
+        punto (x, y, z come in Godot): (72.336, -13.126, -12.0)
+      godot/assets/ambiente/inseguimento/stendardi/stendardi.glb stendardo_4_molletta3/stendardo_4_molletta3  pezzo 0.092 m [0.016, 0.084, 0.036]  distacco 2.8 mm  dal vicino stendardo_4_risvolto/stendardo_4_risvolto  (98 triangoli)  usato in scripts/game/stendardi_inseguimento.gd
+        punto (x, y, z come in Godot): (71.168, -13.126, -12.0)
+      godot/assets/ambiente/inseguimento/stendardi/stendardi.glb stendardo_4_molletta4/stendardo_4_molletta4  pezzo 0.092 m [0.016, 0.084, 0.036]  distacco 2.8 mm  dal vicino stendardo_4_risvolto/stendardo_4_risvolto  (98 triangoli)  usato in scripts/game/stendardi_inseguimento.gd
+        punto (x, y, z come in Godot): (70.584, -13.126, -12.0)
+      godot/assets/ambiente/inseguimento/stendardi/stendardi.glb stendardo_4_molletta6/stendardo_4_molletta6  pezzo 0.092 m [0.016, 0.084, 0.036]  distacco 2.8 mm  dal vicino stendardo_4_risvolto/stendardo_4_risvolto  (98 triangoli)  usato in scripts/game/stendardi_inseguimento.gd
+        punto (x, y, z come in Godot): (69.416, -13.126, -12.0)
+      godot/assets/ambiente/inseguimento/stendardi/stendardi.glb stendardo_4_molletta7/stendardo_4_molletta7  pezzo 0.092 m [0.016, 0.084, 0.036]  distacco 2.8 mm  dal vicino stendardo_4_risvolto/stendardo_4_risvolto  (98 triangoli)  usato in scripts/game/stendardi_inseguimento.gd
+        punto (x, y, z come in Godot): (68.832, -13.126, -12.0)
+      godot/assets/ambiente/inseguimento/stendardi/stendardi.glb stendardo_4_molletta9/stendardo_4_molletta9  pezzo 0.092 m [0.016, 0.084, 0.036]  distacco 2.8 mm  dal vicino stendardo_4_risvolto/stendardo_4_risvolto  (98 triangoli)  usato in scripts/game/stendardi_inseguimento.gd
+        punto (x, y, z come in Godot): (67.664, -13.126, -12.0)
+      godot/assets/ambiente/inseguimento/stendardi/stendardi.glb stendardo_4_molletta10/stendardo_4_molletta10  pezzo 0.092 m [0.016, 0.084, 0.036]  distacco 2.8 mm  dal vicino stendardo_4_risvolto/stendardo_4_risvolto  (98 triangoli)  usato in scripts/game/stendardi_inseguimento.gd
+        punto (x, y, z come in Godot): (67.08, -13.126, -12.0)
+      godot/assets/ambiente/angoli_sala/angolo_scatoloni.gltf  scat_3_0_0/scat_3_0_0  pezzo 0.081 m [0.067, 0.002, 0.044]  distacco 3.5 mm  dal vicino scat_3_0_0/scat_3_0_0  (23 triangoli)  usato in scenes/sala_principale.tscn
+        punto (x, y, z come in Godot): (3.161, 0.008, -0.463)
+      godot/assets/ambiente/angoli_sala/angolo_scatoloni.gltf  scat_0_3_1/scat_0_3_1  pezzo 0.074 m [0.04, 0.002, 0.062]  distacco 3.2 mm  dal vicino scat_0_3_1/scat_0_3_1  (23 triangoli)  usato in scenes/sala_principale.tscn
+        punto (x, y, z come in Godot): (0.406, 0.591, -2.801)
+      godot/assets/ambiente/angoli_sala/angolo_scatoloni.gltf  scat_1_2_0/scat_1_2_0  pezzo 0.074 m [0.062, 0.002, 0.041]  distacco 3.2 mm  dal vicino scat_1_2_0/scat_1_2_0  (23 triangoli)  usato in scenes/sala_principale.tscn
+        punto (x, y, z come in Godot): (1.382, 0.007, -2.209)
+      godot/assets/enigma_acquari/lampada_gabbia.glb           globo/globo  pezzo 0.076 m [0.07, 0.01, 0.028]  distacco 2.7 mm  dal vicino globo/globo  (24 triangoli)  usato in scenes/sala/enigma_acquari.tscn, scripts/game/sala_sottomarino.gd, scripts/risalita/fiume_gioco.gd
+        punto (x, y, z come in Godot): (-0.001, 0.1, 0.335)
+      godot/assets/ambiente/angoli_sala/angolo_scatoloni.gltf  scat_3_1_2/scat_3_1_2  pezzo 0.072 m [0.039, 0.002, 0.06]  distacco 3.1 mm  dal vicino scat_3_1_2/scat_3_1_2  (23 triangoli)  usato in scenes/sala_principale.tscn
+        punto (x, y, z come in Godot): (2.972, 1.149, -1.103)
+      godot/assets/ambiente/angoli_sala/angolo_scatoloni.gltf  scat_1_3_2/scat_1_3_2  pezzo 0.071 m [0.039, 0.002, 0.059]  distacco 3.1 mm  dal vicino scat_1_3_2/scat_1_3_2  (23 triangoli)  usato in scenes/sala_principale.tscn
+        punto (x, y, z come in Godot): (1.254, 1.059, -2.808)
+      godot/assets/ambiente/angoli_sala/angolo_scatoloni.gltf  scat_0_1_0/scat_0_1_0  pezzo 0.070 m [0.039, 0.002, 0.058]  distacco 3.0 mm  dal vicino scat_0_1_0/scat_0_1_0  (23 triangoli)  usato in scenes/sala_principale.tscn
+        punto (x, y, z come in Godot): (0.361, 0.007, -1.004)
+      godot/assets/ambiente/angoli_sala/angolo_scatoloni.gltf  scat_0_2_6/scat_0_2_6  pezzo 0.070 m [0.058, 0.002, 0.038]  distacco 3.0 mm  dal vicino scat_0_2_6/scat_0_2_6  (23 triangoli)  usato in scenes/sala_principale.tscn
+        punto (x, y, z come in Godot): (0.59, 2.405, -2.106)
+      godot/assets/ambiente/angoli_sala/angolo_scatoloni.gltf  scat_0_2_8/scat_0_2_8  pezzo 0.070 m [0.058, 0.002, 0.038]  distacco 3.0 mm  dal vicino scat_0_2_8/scat_0_2_8  (23 triangoli)  usato in scenes/sala_principale.tscn
+        punto (x, y, z come in Godot): (0.59, 3.031, -2.105)
+      godot/assets/ambiente/angoli_sala/angolo_scatoloni.gltf  scat_0_2_11/scat_0_2_11  pezzo 0.070 m [0.058, 0.002, 0.038]  distacco 3.0 mm  dal vicino scat_0_2_11/scat_0_2_11  (23 triangoli)  usato in scenes/sala_principale.tscn
+        punto (x, y, z come in Godot): (0.59, 4.574, -2.119)
+      godot/assets/ambiente/angoli_sala/angolo_scatoloni.gltf  scat_caduto_2/scat_caduto_2  pezzo 0.070 m [0.041, 0.002, 0.057]  distacco 3.0 mm  dal vicino scat_caduto_2/scat_caduto_2  (23 triangoli)  usato in scenes/sala_principale.tscn
+        punto (x, y, z come in Godot): (3.102, 0.007, -3.011)
+      godot/assets/ambiente/angoli_sala/angolo_scatoloni.gltf  scat_0_1_3/scat_0_1_3  pezzo 0.069 m [0.038, 0.002, 0.058]  distacco 3.0 mm  dal vicino scat_0_1_3/scat_0_1_3  (23 triangoli)  usato in scenes/sala_principale.tscn
+        punto (x, y, z come in Godot): (0.402, 1.174, -1.113)
+      godot/assets/ambiente/angoli_sala/angolo_scatoloni.gltf  scat_0_1_10/scat_0_1_10  pezzo 0.069 m [0.038, 0.002, 0.057]  distacco 3.0 mm  dal vicino scat_0_1_10/scat_0_1_10  (23 triangoli)  usato in scenes/sala_principale.tscn
+        punto (x, y, z come in Godot): (0.427, 3.875, -1.112)
+      godot/assets/ambiente/angoli_sala/angolo_scatoloni.gltf  scat_0_1_12/scat_0_1_12  pezzo 0.069 m [0.038, 0.002, 0.057]  distacco 3.0 mm  dal vicino scat_0_1_12/scat_0_1_12  (23 triangoli)  usato in scenes/sala_principale.tscn
+        punto (x, y, z come in Godot): (0.423, 4.948, -1.112)
+      godot/assets/ambiente/angoli_sala/angolo_scatoloni.gltf  scat_0_1_13/scat_0_1_13  pezzo 0.069 m [0.058, 0.002, 0.038]  distacco 3.0 mm  dal vicino scat_0_1_13/scat_0_1_13  (23 triangoli)  usato in scenes/sala_principale.tscn
+        punto (x, y, z come in Godot): (0.587, 5.48, -1.254)
+      godot/assets/ambiente/angoli_sala/angolo_scatoloni.gltf  scat_3_0_1/scat_3_0_1  pezzo 0.069 m [0.058, 0.002, 0.038]  distacco 3.0 mm  dal vicino scat_3_0_1/scat_3_0_1  (23 triangoli)  usato in scenes/sala_principale.tscn
+        punto (x, y, z come in Godot): (3.139, 0.629, -0.382)
+      godot/assets/ambiente/angoli_sala/angolo_scatoloni.gltf  scat_3_0_4/scat_3_0_4  pezzo 0.069 m [0.038, 0.002, 0.058]  distacco 3.0 mm  dal vicino scat_3_0_4/scat_3_0_4  (23 triangoli)  usato in scenes/sala_principale.tscn
+        punto (x, y, z come in Godot): (2.974, 1.797, -0.261)
+      godot/assets/ambiente/angoli_sala/angolo_scatoloni.gltf  scat_2_0_5/scat_2_0_5  pezzo 0.068 m [0.037, 0.002, 0.057]  distacco 3.0 mm  dal vicino scat_2_0_5/scat_2_0_5  (23 triangoli)  usato in scenes/sala_principale.tscn
+        punto (x, y, z come in Godot): (2.114, 2.12, -0.263)
+      godot/assets/ambiente/angoli_sala/angolo_scatoloni.gltf  scat_2_0_6/scat_2_0_6  pezzo 0.068 m [0.038, 0.002, 0.057]  distacco 3.0 mm  dal vicino scat_2_0_6/scat_2_0_6  (23 triangoli)  usato in scenes/sala_principale.tscn
+        punto (x, y, z come in Godot): (2.103, 2.648, -0.264)
+      godot/assets/ambiente/angoli_sala/angolo_scatoloni.gltf  scat_0_0_7/scat_0_0_7  pezzo 0.068 m [0.037, 0.002, 0.057]  distacco 2.9 mm  dal vicino scat_0_0_7/scat_0_0_7  (23 triangoli)  usato in scenes/sala_principale.tscn
+        punto (x, y, z come in Godot): (0.422, 2.352, -0.264)
+      godot/assets/ambiente/angoli_sala/angolo_scatoloni.gltf  scat_0_0_10/scat_0_0_10  pezzo 0.068 m [0.057, 0.002, 0.037]  distacco 2.9 mm  dal vicino scat_0_0_10/scat_0_0_10  (23 triangoli)  usato in scenes/sala_principale.tscn
+        punto (x, y, z come in Godot): (0.586, 3.419, -0.415)
+      godot/assets/ambiente/angoli_sala/angolo_scatoloni.gltf  scat_0_0_15/scat_0_0_15  pezzo 0.068 m [0.057, 0.002, 0.037]  distacco 2.9 mm  dal vicino scat_0_0_15/scat_0_0_15  (23 triangoli)  usato in scenes/sala_principale.tscn
+        punto (x, y, z come in Godot): (0.586, 6.027, -0.412)
+      godot/assets/ambiente/angoli_sala/angolo_scatoloni.gltf  scat_0_0_17/scat_0_0_17  pezzo 0.068 m [0.037, 0.002, 0.057]  distacco 2.9 mm  dal vicino scat_0_0_17/scat_0_0_17  (23 triangoli)  usato in scenes/sala_principale.tscn
+        punto (x, y, z come in Godot): (0.406, 7.091, -0.264)
+      godot/assets/ambiente/angoli_sala/angolo_scatoloni.gltf  scat_0_0_20/scat_0_0_20  pezzo 0.068 m [0.057, 0.002, 0.037]  distacco 2.9 mm  dal vicino scat_0_0_20/scat_0_0_20  (23 triangoli)  usato in scenes/sala_principale.tscn
+        punto (x, y, z come in Godot): (0.586, 8.158, -0.422)
+      godot/assets/ambiente/angoli_sala/angolo_scatoloni.gltf  scat_0_0_21/scat_0_0_21  pezzo 0.068 m [0.038, 0.002, 0.057]  distacco 2.9 mm  dal vicino scat_0_0_21/scat_0_0_21  (23 triangoli)  usato in scenes/sala_principale.tscn
+        punto (x, y, z come in Godot): (0.402, 8.683, -0.265)
+      godot/assets/ambiente/angoli_sala/angolo_scatoloni.gltf  scat_1_1_9/scat_1_1_9  pezzo 0.068 m [0.037, 0.002, 0.056]  distacco 2.9 mm  dal vicino scat_1_1_9/scat_1_1_9  (23 triangoli)  usato in scenes/sala_principale.tscn
+        punto (x, y, z come in Godot): (1.251, 3.227, -1.116)
+      godot/assets/ambiente/angoli_sala/angolo_scatoloni.gltf  scat_0_1_18/scat_0_1_18  pezzo 0.067 m [0.037, 0.002, 0.056]  distacco 2.9 mm  dal vicino scat_0_1_18/scat_0_1_18  (23 triangoli)  usato in scenes/sala_principale.tscn
+        punto (x, y, z come in Godot): (0.401, 7.557, -1.117)
+      godot/assets/ambiente/angoli_sala/angolo_scatoloni.gltf  scat_1_0_2/scat_1_0_2  pezzo 0.067 m [0.037, 0.002, 0.056]  distacco 2.9 mm  dal vicino scat_1_0_2/scat_1_0_2  (23 triangoli)  usato in scenes/sala_principale.tscn
+        punto (x, y, z come in Godot): (1.335, 1.112, -0.256)
+      godot/assets/ambiente/angoli_sala/angolo_scatoloni.gltf  scat_1_0_5/scat_1_0_5  pezzo 0.067 m [0.056, 0.002, 0.037]  distacco 2.9 mm  dal vicino scat_1_0_5/scat_1_0_5  (23 triangoli)  usato in scenes/sala_principale.tscn
+        punto (x, y, z come in Godot): (1.433, 2.611, -0.401)
+      godot/assets/ambiente/angoli_sala/angolo_scatoloni.gltf  scat_1_1_12/scat_1_1_12  pezzo 0.067 m [0.037, 0.002, 0.056]  distacco 2.9 mm  dal vicino scat_1_1_12/scat_1_1_12  (23 triangoli)  usato in scenes/sala_principale.tscn
+        punto (x, y, z come in Godot): (1.263, 4.657, -1.115)
+      godot/assets/ambienti_interni/corridoio.gltf             cestino/cestino  pezzo 0.052 m [0.011, 0.045, 0.023]  distacco 4.4 mm  dal vicino cestino/cestino  (12 triangoli)  usato in scenes/interni/interni.tscn
+        punto (x, y, z come in Godot): (5.562, 0.146, -2.198)
+      godot/assets/ambienti_tecnici/arredo_risalita/arredo_risalita.gltf G_c2eb_15/G_c2eb_15  pezzo 0.056 m [0.046, 0.002, 0.031]  distacco 2.4 mm  dal vicino G_c2eb_15/G_c2eb_15  (23 triangoli)  usato in scenes/tecnici/tecnici.tscn
+        punto (x, y, z come in Godot): (45.128, 9.056, 9.482)
+      godot/assets/ambienti_tecnici/arredo_risalita/arredo_risalita.gltf G_c3n_0/G_c3n_0  pezzo 0.054 m [0.03, 0.001, 0.044]  distacco 2.3 mm  dal vicino G_c3n_0/G_c3n_0  (23 triangoli)  usato in scenes/tecnici/tecnici.tscn
+        punto (x, y, z come in Godot): (43.123, 9.056, 14.355)
+      godot/assets/ambienti_interni/spogliatoi.gltf            cestino_spogliatoi/cestino_spogliatoi  pezzo 0.047 m [0.01, 0.041, 0.021]  distacco 4.0 mm  dal vicino cestino_spogliatoi/cestino_spogliatoi  (12 triangoli)  usato in scenes/interni/interni.tscn
+        punto (x, y, z come in Godot): (3.738, 0.132, -10.507)
+      godot/assets/ambienti_tecnici/arredo_risalita/arredo_risalita.gltf G_c2ob_4/G_c2ob_4  pezzo 0.051 m [0.042, 0.001, 0.028]  distacco 2.2 mm  dal vicino G_c2ob_4/G_c2ob_4  (23 triangoli)  usato in scenes/tecnici/tecnici.tscn
+        punto (x, y, z come in Godot): (43.942, 9.055, 1.784)
+      godot/assets/ambienti_tecnici/arredo_risalita/arredo_risalita.gltf G_c2eb_13/G_c2eb_13  pezzo 0.050 m [0.041, 0.001, 0.027]  distacco 2.2 mm  dal vicino G_c2eb_13/G_c2eb_13  (23 triangoli)  usato in scenes/tecnici/tecnici.tscn
+        punto (x, y, z come in Godot): (45.143, 9.464, 8.094)
+      godot/assets/ambienti_tecnici/arredo_risalita/arredo_risalita.gltf G_l1e_4/G_l1e_4  pezzo 0.049 m [0.041, 0.001, 0.027]  distacco 2.2 mm  dal vicino G_l1e_4/G_l1e_4  (23 triangoli)  usato in scenes/tecnici/tecnici.tscn
+        punto (x, y, z come in Godot): (52.266, 3.63, -7.333)
+      godot/assets/ambienti_tecnici/arredo_risalita/arredo_risalita.gltf G_c3s_12/G_c3s_12  pezzo 0.048 m [0.026, 0.001, 0.04]  distacco 2.1 mm  dal vicino G_c3s_12/G_c3s_12  (23 triangoli)  usato in scenes/tecnici/tecnici.tscn
+        punto (x, y, z come in Godot): (34.033, 9.055, 15.676)
+      godot/assets/ambienti_tecnici/arredo_risalita/arredo_risalita.gltf G_l1n_2/G_l1n_2  pezzo 0.048 m [0.026, 0.001, 0.04]  distacco 2.1 mm  dal vicino G_l1n_2/G_l1n_2  (23 triangoli)  usato in scenes/tecnici/tecnici.tscn
+        punto (x, y, z come in Godot): (51.668, 4.366, -8.756)
+      godot/assets/ambienti_tecnici/arredo_risalita/arredo_risalita.gltf G_mag_15/G_mag_15  pezzo 0.045 m [0.025, 0.001, 0.038]  distacco 2.0 mm  dal vicino G_mag_15/G_mag_15  (23 triangoli)  usato in scenes/tecnici/tecnici.tscn
+        punto (x, y, z come in Godot): (21.993, 9.816, 16.345)
+x15   godot/assets/ambiente/sala/sala_architettura.glb         sala_soffitto_travi/sala_soffitto_travi  pezzo 0.035 m [0.026, 0.008, 0.023]  distacco 4.4 mm  dal vicino sala_soffitto_travi/sala_soffitto_travi  (6 triangoli)  usato in scenes/sala_principale.tscn, scenes/spot/sala_spot.tscn, scripts/game/sala_principale.gd
+        punto (x, y, z come in Godot): (-3.91, 10.935, 18.09) e altri 14
+x20   godot/assets/ambiente/sala/sala_architettura.glb         sala_soffitto_travi/sala_soffitto_travi  pezzo 0.035 m [0.026, 0.008, 0.023]  distacco 2.8 mm  dal vicino sala_soffitto_travi/sala_soffitto_travi  (6 triangoli)  usato in scenes/sala_principale.tscn, scenes/spot/sala_spot.tscn, scripts/game/sala_principale.gd
+        punto (x, y, z come in Godot): (-6.617, 10.935, 18.09) e altri 19
+x40   godot/assets/ambiente/sala/sala_architettura.glb         sala_soffitto_travi/sala_soffitto_travi  pezzo 0.035 m [0.026, 0.008, 0.023]  distacco 2.4 mm  dal vicino sala_soffitto_travi/sala_soffitto_travi  (6 triangoli)  usato in scenes/sala_principale.tscn, scenes/spot/sala_spot.tscn, scripts/game/sala_principale.gd
+        punto (x, y, z come in Godot): (-8.421, 10.935, 18.09) e altri 39
+      godot/assets/ambiente/dettagli/gltf/detriti.gltf         det_maschera_sub/det_maschera_sub  pezzo 0.025 m [0.003, 0.022, 0.01]  distacco 2.3 mm  dal vicino det_maschera_sub/det_maschera_sub  (5 triangoli)  usato in scenes/sala_principale.tscn, scripts/tecnici/tecnici.gd
+        punto (x, y, z come in Godot): (19.195, 0.078, 0.033)
+x2    godot/assets/ambiente/dettagli/gltf/detriti.gltf         det_maschera_sub/det_maschera_sub  pezzo 0.019 m [0.013, 0.011, 0.008]  distacco 2.5 mm  dal vicino det_maschera_sub/det_maschera_sub  (8 triangoli)  usato in scenes/sala_principale.tscn, scripts/tecnici/tecnici.gd
+        punto (x, y, z come in Godot): (19.31, 0.024, 0.032) e altri 1

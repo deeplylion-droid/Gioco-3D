@@ -122,6 +122,59 @@ def a_muro_e_a_terra(o, terra=True):
     o.location.x += 0.002
 
 
+def isole_a_terra(o, fino=0.005):
+    """Le parti staccate (isole) del modello Meshy che restano sospese di poco sopra il pavimento, al più [fino], scendono
+    ognuna del suo distacco fino a toccarlo; le altre restano dove sono (revisione dei difetti del 18 dicembre, controllo
+    delle isole di ambienti-2: le due fiancate del carrello degli attrezzi stavano 2,5 e 3 mm sopra il pavimento). La mesh
+    si copia: la sorgente del GLB non cambia. Le isole si trovano coi lati e coi vertici doppi dell'esportazione (stesso
+    punto entro 0,1 mm), come nel controllo."""
+    import bmesh
+    # (la copia col nome della mesh di prima, così nel glTF non cambia niente fuori dalle isole spostate)
+    sorgente = o.data
+    nome = sorgente.name
+    sorgente.name = nome + '_sorgente'
+    o.data = sorgente.copy()
+    o.data.name = nome
+    bm = bmesh.new()
+    bm.from_mesh(o.data)
+    bm.verts.ensure_lookup_table()
+    padre = list(range(len(bm.verts)))
+
+    def radice(i):
+        while padre[i] != i:
+            padre[i] = padre[padre[i]]
+            i = padre[i]
+        return i
+
+    def unisci(a, b):
+        ra, rb = radice(a), radice(b)
+        if ra != rb:
+            padre[ra] = rb
+    for e in bm.edges:
+        unisci(e.verts[0].index, e.verts[1].index)
+    posti = {}
+    for v in bm.verts:
+        k = tuple(round(c * 10000) for c in v.co)
+        if k in posti:
+            unisci(v.index, posti[k])
+        else:
+            posti[k] = v.index
+    isole = {}
+    M = o.matrix_world
+    for v in bm.verts:
+        isole.setdefault(radice(v.index), []).append(v)
+    giu = M.inverted().to_3x3()
+    for vs in isole.values():
+        stacco = min((M @ v.co).z for v in vs) - Y
+        if 0.0 < stacco <= fino:
+            d = giu @ Vector((0.0, 0.0, -stacco))
+            for v in vs:
+                v.co += d
+            print('isola di %s (%d vertici) abbassata di %.1f mm' % (o.name, len(vs), stacco * 1000.0), flush=True)
+    bm.to_mesh(o.data)
+    bm.free()
+
+
 def arredi(obs):
     # il quadro elettrico spento, fra 1,15 e 1,9 m, girato verso il corridoio (+x), al più 22 cm di sporgenza
     q = metti('quadro_elettrico', 'quadro_elettrico', (MURO_O + 0.15, Y + 1.15, 52.4), alto=0.75, rz=90, prof_max=0.22)
@@ -146,6 +199,8 @@ def arredi(obs):
     # il carrello degli attrezzi, di fianco lungo il muro
     c = metti('carrello_attrezzi', 'carrello_attrezzi', (MURO_O + 0.3, Y, 56.0), alto=1.0, rz=90, prof_max=0.5)
     a_muro_e_a_terra(c)
+    # (nel modello Meshy le due fiancate sono pezzi a parte, 2,5 e 3 mm più su del resto: a terra anche loro)
+    isole_a_terra(c)
     obs.append(c)
     # la griglia di scolo per terra, dove finisce la pozza (il gioco mette la pozza fra le gocce e la griglia)
     # (il modello è un blocco alto un terzo della larghezza: schiacciato a 2,5 cm, resta il disegno della griglia)
@@ -156,7 +211,7 @@ def arredi(obs):
     # il cartello a disegni (onda, ciambella, freccia verso la porta), 50 cm, a 1,5 m, avvitato al muro
     lam = C.mat_pbr('cartello_lamiera', base=(0.5, 0.52, 0.52), roughness=0.5, metallic=0.7)
     st = C.mat_pbr('cartello_fiume', color=CARTELLO, roughness=0.6)
-    xc = MURO_O + 0.002
+    xc = MURO_O + 0.0005           # (a 2 mm dal muro restava staccato: controllo delle isole del 18 dicembre)
     lastra = C.box('cartello_fiume_lastra', g(xc + 0.006, Y + 1.5, 62.3), (0.012, 0.5, 0.5), lam)
     faccia = C.quad('cartello_fiume_faccia', g(xc + 0.0125, Y + 1.5, 62.3), 0.49, 0.49, normale=(1, 0, 0), mat=st)
     obs.append(C.unisci('cartello_fiume', [lastra, faccia]))

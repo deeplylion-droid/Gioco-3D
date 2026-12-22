@@ -90,6 +90,19 @@ static func appendi_a(nodo: Node3D, gancio: Node3D, attacco := 0.0) -> void:
 	nodo.global_position = posa
 
 
+## Come [method appendi_a], ma l'attacco è un punto qualsiasi del nodo ([param attacco], nello spazio del nodo: un
+## manico fuori asse, un occhiello sul retro), e il nodo diventa figlio del gancio solo con [param lega]. Senza lega
+## resta dov'è nell'albero: serve agli oggetti che si ricordano col loro percorso (GameState.persist_key), come lo
+## zaino-pompa da raccogliere, appeso a un gancio che non si muove.
+static func appendi_per(nodo: Node3D, gancio: Node3D, attacco: Vector3, lega := false) -> void:
+	if lega:
+		if nodo.get_parent():
+			nodo.reparent(gancio)
+		else:
+			gancio.add_child(nodo)
+	nodo.global_position = gancio.global_position - nodo.global_basis * attacco
+
+
 ## Attacca al soffitto: come appoggia_a_terra ma verso l'alto; [param cima] è il punto più alto dell'oggetto sopra
 ## l'origine.
 static func fissa_al_soffitto(nodo: Node3D, cima := 0.0, lega := false, escludi: Array[RID] = []) -> bool:

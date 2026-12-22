@@ -540,8 +540,11 @@ func _pulsante_parco(muro: Vector3) -> void:
 			push_warning("manca " + nome)
 			continue
 		n.get_parent().remove_child(n)
+		# (l'owner del GLB, sul nodo e su tutti i suoi figli, va tolto prima di metterlo qui: se no «will make owner
+		# 'sala_interattivi' inconsistent», 240 righe nel log della build)
+		for k in [n] + n.find_children("*", "", true, false):
+			(k as Node).owner = null
 		tieni.add_child(n)
-		n.owner = null
 		for mi in [n] + n.find_children("*", "MeshInstance3D", true, false):
 			if mi is MeshInstance3D and nome == "sala_pulsante_portello_cassetta":
 				var bb: AABB = tieni.transform * (mi as MeshInstance3D).transform * (mi as MeshInstance3D).get_aabb()

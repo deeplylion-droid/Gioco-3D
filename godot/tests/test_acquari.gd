@@ -10,10 +10,13 @@ extends Node
 ##    dell'utente); versando l'acquario del miscuglio cambia colore mentre si riempie.
 ## 5. Un miscuglio sbagliato (1 giallo + 2 blu) diventa torbido e il portone resta chiuso; la valvola
 ##    colpita col getto lo svuota col gorgo e i colorati tornano pieni.
-## 6. Il giro dopo, 2 giallo + 1 blu, partendo con acqua chiara nello zaino: verde e il portone si apre.
+## 6. Il giro dopo, 2 giallo + 1 blu, partendo con acqua chiara nello zaino: verde e il portone si apre (se la torre
+##    non è ancora pronta, il portone la aspetta e parte appena lo è: il test aspetta la torre, al più 90 s veri).
 ## 7. I colorati non si esauriscono; la tolleranza del rapporto.
 ## 8. I checkpoint: prima della tappa 7, torbido, risolto.
 ## Uso: godot --headless --path godot --fixed-fps 60 --script res://tests/run.gd -- res://tests/test_acquari.gd
+## Con RITARDO_THREAD_TEST=<s> il thread rallentato apposta (Game.ritardo_thread_test, come in test_attesa_zone): la torre
+## arriva tardi come alla prima corsa dopo un import, e nella sezione 6 il portone la aspetta.
 
 const LEVEL := "res://scenes/sala_principale.tscn"
 
@@ -33,6 +36,9 @@ func _ready() -> void:
 
 
 func _run() -> void:
+	if OS.has_environment("RITARDO_THREAD_TEST"):
+		Game.ritardo_thread_test = float(OS.get_environment("RITARDO_THREAD_TEST"))
+		print("(thread rallentato apposta: %.1f s)" % Game.ritardo_thread_test)
 	get_tree().change_scene_to_file(LEVEL)
 	await _aspetta_livello()
 	check(enigma != null, "c'è l'enigma degli acquari nella sala")
@@ -74,6 +80,7 @@ func _run() -> void:
 	check(enigma.comparsi and giallo.fill > 0.9 and blu.fill > 0.9 and misto.fill < 0.001, "rientrando gli acquari colorati sono pieni, il miscuglio vuoto")
 	check(WaterMix.frazione(giallo.mix, WaterMix.GIALLO) > 0.99 and WaterMix.frazione(blu.mix, WaterMix.BLU) > 0.99, "giallo e blu")
 	check(_polvere(giallo) < 0.01 and _luci_acquari_accese(), "i vetri puliti e le luci di servizio accese")
+	check(_vetri_sopra_l_acqua(), "in tutti e tre il vetro si disegna sopra l'acqua (sorting_offset: niente blu piatto senza vetro)")
 	# Con gli acquari comincia il caricamento della sala della torre in un thread: all'apertura del
 	# portone è già pronta anche su un PC lento. Il guscio dietro il portone resta finché non si apre.
 	var sala_p := get_tree().current_scene
@@ -201,7 +208,16 @@ func _run() -> void:
 	check(enigma.stato == EnigmaAcquari.Stato.RISOLTO, "verde: risolto (giallo %.2f)" % enigma.parte_di_giallo())
 	check(int(Audio.conteggio.get(&"giusto", 0)) == giusto0 + 1, "suona il \"fatto giusto\" degli enigmi, una volta")
 	check(WaterMix.frazione(misto.mix, WaterMix.VERDE) > 0.99, "l'acqua è verde")
-	check(portone.in_movimento or portone.is_aperto(), "il portone si apre")
+	# il portone si apre, o aspetta la torre pronta (PortoneTorre.apri_quando_pronta, AttesaZone): alla prima corsa dopo
+	# un import il caricamento vero della torre dura più dei secondi di gioco che a --fixed-fps 60 passano in fretta
+	# (log di mascotte: «torre pronta dopo 872 ms di attesa», poi il portone parte), e il gioco fa giusto ad aspettarla
+	check(portone.in_movimento or portone.is_aperto() or portone.in_attesa, "il portone si apre (o aspetta la torre pronta)")
+	# prima la torre pronta (al più 90 s veri, quanto aspetta il portone nel gioco), poi la sua corsa intera
+	var t_torre := Time.get_ticks_msec()
+	while portone.in_attesa and Time.get_ticks_msec() - t_torre < 90000:
+		await get_tree().physics_frame
+	check(not portone.in_attesa and (portone.in_movimento or portone.is_aperto()),
+		"la torre è pronta e il portone parte (dopo %.1f s di attesa)" % ((Time.get_ticks_msec() - t_torre) / 1000.0))
 	await _frames(int((portone.partenza + portone.durata + 0.5) * 60.0))
 	check(portone.is_aperto(), "il portone è aperto")
 	check(portone.si_puo_aprire(), "e la fine della demo ora vale")
@@ -470,6 +486,33 @@ func _lampade_accese() -> bool:
 func _polvere(t: WaterTank) -> float:
 	var v := t.get_node_or_null(^"Vetro")
 	return float(v.get(&"_polvere")) if v else 0.0
+
+
+## Il volume dell'acqua e i vetri di ogni acquario (AcquarioVetro) sono due trasparenti con lo stesso centro: i vetri
+## devono ordinarsi davanti (sorting_offset più alto), se no a volte il volume li copre tutti (22 dicembre).
+func _vetri_sopra_l_acqua() -> bool:
+	var ok := true
+	for t in [giallo, blu, misto]:
+		var v := (t as Node).get_node_or_null(^"Vetro")
+		var vetri: GeometryInstance3D = null
+		var volume: GeometryInstance3D = null
+		if v:
+			for c in v.get_children(true):
+				if c.name == &"Vetri":
+					vetri = c
+				elif c.name == &"Volume":
+					volume = c
+		if vetri == null or volume == null:
+			printerr("  %s: mancano i Vetri o il Volume" % t.name)
+			ok = false
+			continue
+		var cv := vetri.global_transform * vetri.get_aabb().get_center()
+		var cw := volume.global_transform * volume.get_aabb().get_center()
+		var davanti := vetri.sorting_offset - volume.sorting_offset - cv.distance_to(cw)
+		if davanti <= 0.0:
+			printerr("  %s: il vetro non sta davanti all'acqua (%.3f m)" % [t.name, davanti])
+			ok = false
+	return ok
 
 
 func _luci_acquari_accese() -> bool:

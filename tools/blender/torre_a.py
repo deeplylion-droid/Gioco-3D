@@ -189,7 +189,7 @@ def angolo_bordo(t, banda, verso, dentro, extra=None):
 
 GIOCO_INTAGLIO = 0.004                     # quanto resta fra uno scivolo e la pedana (o il sostegno) intagliata
 CANALI_APERTI = []                         # (linea, W, D, T, H, R) di ogni canale aperto, per l'intaglio
-TUBI_CHIUSI = []                           # (linea, raggio esterno) di ogni tubo chiuso, per l'intaglio di travi e sostegni
+TUBI_CHIUSI = []                           # (linea, raggio esterno, lati) di ogni tubo chiuso, per l'intaglio di travi e sostegni
 
 
 def intaglia(bersagli, scivoli, gioco=GIOCO_INTAGLIO, filtri=None, aperti=(), tubi_su=()):
@@ -247,7 +247,7 @@ def intaglia(bersagli, scivoli, gioco=GIOCO_INTAGLIO, filtri=None, aperti=(), tu
     bpy.context.scene.collection.children.link(coll_t)
     for o in coll.objects:
         coll_t.objects.link(o)
-    for (punti, rr) in TUBI_CHIUSI:
+    for (punti, rr, lati) in TUBI_CHIUSI:
         # la stessa linea del tubo vero (Catmull-Rom a passi di 0,3 m, come K.tubo_scivolo)
         P_ = [Vector(p) for p in punti]
         E = [P_[0] + (P_[0] - P_[1])] + P_ + [P_[-1] + (P_[-1] - P_[-2])]
@@ -267,8 +267,10 @@ def intaglia(bersagli, scivoli, gioco=GIOCO_INTAGLIO, filtri=None, aperti=(), tu
             a_ = d.cross(Vector((0, 0, 1)))
             a_ = a_.normalized() if a_.length > 1e-6 else Vector((1, 0, 0))
             b2 = a_.cross(d).normalized()
-            # il cerchio circoscritto al poligono (fuori anche a metà dei lati), poi il gioco
-            rc = (rr + gioco) / math.cos(math.pi / n_s)
+            # solo il vuoto dentro, fino alla parete: il fuori lo dà già lo scivolo gonfiato di `gioco` (sopra). Prima era
+            # il cerchio circoscritto più il gioco, e attorno ai tubi (18 lati) restavano fino a 6,7 mm invece di 4
+            # (controllo delle isole del 18 dicembre): ora i vertici stanno 1 mm dentro i lati del tubo vero
+            rc = rr * math.cos(math.pi / lati) - 0.001
             anelli.append([bm.verts.new(Q[k] + (a_ * math.cos(2 * math.pi * q / n_s) + b2 * math.sin(2 * math.pi * q / n_s)) * rc) for q in range(n_s)])
         for k in range(len(anelli) - 1):
             for q in range(n_s):
@@ -664,11 +666,13 @@ T_U, R_U = 0.08, 0.06                      # spessore e bordo arrotondato dei ca
 def flange_u(c, pts, W, D, T, H, mat, ogni=2.0, e=0.035, b=0.05):
     """Le flange dei giunti di un canale aperto a U: una fascia attorno all'esterno ogni `ogni` metri e una a
     ogni testata (così il bordo si vede spesso, come i tubi chiusi)."""
-    n_c = 14
+    # (28 lati e il bordo interno 12 mm dentro il canale: con 14 lati e 4 mm, dopo l'intaglio (4 mm) qualche pezzo di
+    # fascia restava a 7 mm dal canale; controllo delle isole del 18 dicembre)
+    n_c = 28
 
     def prof(a, bb):
         return [(-a, H)] + [(-a * math.cos(math.pi * j / n_c), -bb * math.sin(math.pi * j / n_c)) for j in range(n_c + 1)] + [(a, H)]
-    dentro = prof(W + T - 0.004, D + T - 0.004)
+    dentro = prof(W + T - 0.012, D + T - 0.012)
     fuori = prof(W + T + e, D + T + e)
     lung = [0.0]
     for i in range(1, len(pts)):
@@ -861,7 +865,7 @@ def aperture_scivoli(r, L, alto=1.15, margine=0.1):
     x0, y0, x1, y1 = r
     out = []
     pezzi = [(pts, W + T + 0.05, -(D + T), H + R) for (pts, W, D, T, H, R) in CANALI_APERTI] + \
-        [([Vector(p) for p in pts], rr + 0.08, -rr - 0.08, rr + 0.08) for (pts, rr) in TUBI_CHIUSI]
+        [([Vector(p) for p in pts], rr + 0.08, -rr - 0.08, rr + 0.08) for (pts, rr, _l) in TUBI_CHIUSI]
     for (pts, mezza, giu, su) in pezzi:
         fitto = fitti(pts, 0.1)
         for lato, asse, val, a0, a1 in (('o', 'x', x0, y0, y1), ('e', 'x', x1, y0, y1), ('s', 'y', y0, x0, x1), ('n', 'y', y1, x0, x1)):
@@ -1137,7 +1141,7 @@ def sostieni(c, sp, pezzi, pedane, mensole_su, voli, campata=4.5, sbalzo=0.9, c_
                 collare(p, d3, lat, chiuso, largo, prof)
                 c.cilindro(a1, u - Vector((0, 0, 0.1)), 0.09, vernice, seg=10)
                 c.cilindro(a2, u - Vector((0, 0, 0.12)), 0.06, vernice, seg=8)
-                c.anello(a1, (0, 0, 1), 0.19, 0.28, 0.14, 'metallo', seg=12)
+                c.anello(a1, (0, 0, 1), 0.2005, 0.28, 0.14, 'metallo', seg=16)
                 return 'puntone'
         # i tiranti partono dai lati del collare, in alto
         capi_alti = [p + lat * (sg * ((R_GROVIGLIO + 0.09) if chiuso else (largo + T_U + 0.1))) +
@@ -1167,7 +1171,7 @@ def sostieni(c, sp, pezzi, pedane, mensole_su, voli, campata=4.5, sbalzo=0.9, c_
                     c.cilindro(q, alto, 0.06, vernice, seg=8, tappi=False)
                     m = q.lerp(alto, 0.5)
                     c.cilindro(m - (alto - q).normalized() * 0.18, m + (alto - q).normalized() * 0.18, 0.09, 'metallo', seg=8)
-                c.anello(alto, (0, 0, 1), 0.19, 0.28, 0.16, 'metallo', seg=12)
+                c.anello(alto, (0, 0, 1), 0.2005, 0.28, 0.16, 'metallo', seg=16)
                 return 'tiranti alla colonna'
         # 4) palo fino al fondo o a una pedana (non nella vasca del fondo accanto ai gradini della bocca, dove si
         # cammina: il palo della coda del tratto 5 stava lì)
@@ -1190,6 +1194,10 @@ def sostieni(c, sp, pezzi, pedane, mensole_su, voli, campata=4.5, sbalzo=0.9, c_
                 # tubo 7; ricontrollo del 24 ottobre)
                 attacco(capo, 1 if capo == capi_alti[1] else -1, lat, 0.12 if GIOCO else 0.08)
                 c.cilindro(a_t + Vector((0.02, 0, 0)), capo, 0.05, 'metallo', seg=8, tappi=False)
+                # il manicotto sul capo del tirante, attorno al braccetto: il tirante finiva sul braccetto senza toccarlo
+                # (a 2,4 mm; controllo delle isole del 18 dicembre)
+                dt = (a_t - capo).normalized()
+                c.cilindro(capo - dt * 0.03, capo + dt * 0.06, 0.065, 'metallo', seg=8)
                 m = capo.lerp(a_t, 0.5)
                 c.cilindro(m - (a_t - capo).normalized() * 0.18, m + (a_t - capo).normalized() * 0.18, 0.08, 'gioco_rosso', seg=8)
                 c.scatola((XI1 - 0.03, a_t.y - 0.15, a_t.z - 0.15), (XI1 + 0.02, a_t.y + 0.15, a_t.z + 0.15), 'metallo')
@@ -1213,6 +1221,11 @@ def sostieni(c, sp, pezzi, pedane, mensole_su, voli, campata=4.5, sbalzo=0.9, c_
                 d = Vector((d.x, d.y, 0)).normalized()
                 lat = Vector((-d.y, d.x, 0))
                 alto = p.z - R_GROVIGLIO + 0.06
+                if alto < L + 0.02:
+                    # (il fondo del tubo è già dentro la pedana: la culla stava sotto il piano, nel buco intagliato della
+                    # grata, e l'intaglio la lasciava a pezzi staccati a 3-4 mm dalla grata; controllo delle isole del
+                    # 18 dicembre)
+                    continue
                 cen = Vector((p.x, p.y, (L + alto) / 2))
                 c.scatola_assi(cen, [d, lat, Vector((0, 0, 1))], (0.12, R_GROVIGLIO * 0.75, (alto - L) / 2), 'metallo')
         retti += [lung[i] for i in mensole_su.get(id(pts), [])]
@@ -1365,7 +1378,9 @@ def vasche_raccolta(c, cl, sp, salti, tappe, aperture):
                 q.x = rx0 + 0.4 if nx > 0 else rx1 - 0.4
             col = Vector((min(max(q.x, cc.x - NUCLEO), cc.x + NUCLEO), min(max(q.y, cc.y - NUCLEO), cc.y + NUCLEO), q.z - 1.6))
             c.cilindro(col, q, 0.1, VERNICI_TORRI[t0], seg=10)
-            c.anello(col, (0, 0, 1), 0.17, 0.26, 0.14, 'metallo', seg=12)
+            # (il foro grande quanto il puntone: prima l'anello girava largo attorno, a 7 cm, e restava sospeso a 3-6 mm
+            # dal traliccio; controllo delle isole del 18 dicembre)
+            c.anello(col, (0, 0, 1), 0.1, 0.26, 0.14, 'metallo', seg=12)
             c.scatola((q.x - 0.15, q.y - 0.15, q.z - 0.04), (q.x + 0.15, q.y + 0.15, q.z), 'metallo')
         # la scaletta di servizio, dalla vasca alla pedana
         aperture.setdefault((t0, L0), []).append((lato, u - lo_side - 0.95, u - lo_side + 0.95))   # (largo: si sale anche un po' di lato)
@@ -1379,7 +1394,9 @@ def vasche_raccolta(c, cl, sp, salti, tappe, aperture):
             cl.cilindro((q.x, q.y, fondo), (q.x, q.y, L0 - 0.02), 0.03, 'giallo_sicurezza', seg=8)
             cl.cilindro((q.x, q.y, L0 - 0.2), (q.x - 0.12 * nx, q.y - 0.12 * ny, L0 - 0.2), 0.025, 'metallo', seg=6)
         zz = fondo + 0.3
-        while zz < L0 + 0.05:
+        # (i pioli solo fra i montanti, che finiscono a L0 - 0.02: un piolo più in alto restava sospeso sopra i loro capi,
+        # a 1 cm; controllo delle isole del 18 dicembre)
+        while zz < L0 - 0.02:
             cl.cilindro(Vector((sx, sy, zz)) - lat * 0.25, Vector((sx, sy, zz)) + lat * 0.25, 0.022, 'giallo_sicurezza', seg=6)
             zz += 0.3
         dati.append(dict(rett=[rx0, ry0, rx1, ry1], fondo=fondo, acqua=bordo_su - 0.12, torre=t0, livello=L0,
@@ -1927,7 +1944,7 @@ def versione_A(mats):
                 m = list(rnd.choice(STRISCE))
             else:
                 m = [rnd.choice(colori[:-1])]
-            TUBI_CHIUSI.append((pts, K.SCIVOLO_R + K.SCIVOLO_SPESSORE))
+            TUBI_CHIUSI.append((pts, K.SCIVOLO_R + K.SCIVOLO_SPESSORE, 18))
             oggetti_scivoli.append(K.tubo_scivolo(mats, pts, nome=f'torre_scivolo_{j}' + ('-col' if GIOCO else ''), materiali=m, seg=18,
                                                   passo_flange=1.6 if len(m) > 1 else 2.5))
         else:
@@ -2080,7 +2097,9 @@ def versione_A(mats):
             def _alto(d_, t_):
                 w = base + v0 * d_ + t0v * t_
                 h = albero_.ray_cast(Vector((w.x, w.y, base.z - 0.5)), Vector((0, 0, 1)), 1.05)
-                return h[0].z - 0.008 if h[0] is not None else None
+                # (2,5 mm sotto il fondo del canale: a 8 mm, coi punti abbassati al più basso dei vicini, la culla restava a 7 mm;
+                # controllo delle isole del 18 dicembre)
+                return h[0].z - 0.0025 if h[0] is not None else None
 
             # a fette di 5 cm lungo il canale, ognuna larga quanto la pedana lascia (fino a 0,7 m dall'asse, dove i fianchi
             # stanno a circa 20 cm dalla grata)
@@ -2148,7 +2167,7 @@ def versione_A(mats):
     bocca = [(XI1 + 1.0, yb_, FONDO + 1.4), (XI1 - 1.2, yb_, FONDO + 1.6), (XI1 - 2.4, yb_, FONDO + 1.6)] if not GIOCO else \
         [(XI1 + 1.0, yb_, FONDO + 1.4), (XI1 - 1.2, yb_, FONDO + 1.62), (XI1 - 2.4, yb_, FONDO + 1.85)]
     tubo_ins = K.tubo_scivolo(mats, bocca, nome='torre_tubo_inseguimento', materiali=['tsc_giallo'], r=0.8, spessore=0.06)
-    TUBI_CHIUSI.append((bocca, 0.86))
+    TUBI_CHIUSI.append((bocca, 0.86, 24))
     oggetti_scivoli.append(tubo_ins)
     if GIOCO:
         # il collare sul muro attorno al tubo (copre gli angoli del foro) e quattro gradini di grata nella vasca

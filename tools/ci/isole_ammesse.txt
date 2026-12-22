@@ -1,0 +1,24 @@
+# Pezzi staccati ammessi nel controllo delle isole (tools/blender/controllo_isole.py), col motivo.
+# Una riga: modello (inizio del percorso dentro godot/) | oggetto (inizio del nome) | distacco massimo in mm | motivo
+# Decisi dal coordinatore il 18 dicembre (classe C della revisione dei difetti). Le briciole di 1-2 triangoli sono
+# ammesse sempre (pezzetti dell'esportazione o del decimatore).
+assets/ambiente/sala/sala_architettura.glb | sala_pozzanghere | 3.5 | decalcomanie sollevate apposta di 3 mm sul pavimento (niente z-fighting)
+assets/ambiente/sala/sala_architettura.glb | sala_colature | 12.5 | colature sul muro sollevate apposta di 12 mm (niente z-fighting)
+assets/ambiente/sala/sala_piscina.glb | piscina_bordi | 5.5 | giunti fra le piastrelle del bordo della piscina (5 mm)
+assets/ambiente/sala/sala_torre_scivoli.glb | arrivo_bordi | 5.5 | giunti fra le piastrelle del bordo della vasca d'arrivo (5 mm)
+assets/ambiente/inseguimento/stendardi/stendardi.glb | stendardo_ | 3.0 | stendardi stretti nelle mollette (2,8 mm: il telo passa fra i due becchi)
+assets/ambienti_tecnici/arredo_risalita/arredo_risalita.gltf | G_freccia_ | 4.5 | frecce dipinte a terra sollevate apposta di 4 mm (decalcomanie, niente z-fighting)
+# Gioco dell'intaglio della torre (decisione del coordinatore del 18 dicembre, strada 2): solo le coppie scivolo o tubo
+# con il pezzo intagliato da intaglia() (sostegni, pedane, grigliati, travi) fino a 4,5 mm, e collare col suo tubo fino a
+# 5,5 mm. Un sostegno a 6 mm o più non è ammesso.
+assets/ambiente/torre/torre_struttura.glb | torre_A_sostegni_collari | 5.5 | torre_scivolo_, discesa_ | gioco dell'intaglio: collari a 5 mm dal loro tubo (a 0,5 mm il posizionamento vede 3 compenetrazioni)
+assets/ambiente/torre/torre_struttura.glb | torre_A_sostegni | 4.5 | discesa_, torre_scivolo_, torre_A_canali | gioco dell'intaglio: 4 mm, sotto la prova f) del posizionamento vede compenetrazioni (provato a -1 e 0,5 mm: 41 e 11 casi)
+assets/ambiente/torre/torre_scivoli.glb | discesa_ | 4.5 | torre_A_sostegni, torre_A_grigliati, torre_A_travi, torre_A | gioco dell'intaglio: 4 mm, sotto la prova f) del posizionamento vede compenetrazioni (provato a -1 e 0,5 mm: 41 e 11 casi)
+assets/ambiente/torre/torre_scivoli.glb | torre_scivolo_ | 4.5 | torre_A_sostegni, torre_A_grigliati, torre_A_travi, torre_A | gioco dell'intaglio: 4 mm (come sopra)
+assets/ambiente/torre/torre_scivoli.glb | torre_A_canali | 4.5 | torre_A_sostegni, torre_A_grigliati, torre_A_travi, torre_A | gioco dell'intaglio: 4 mm (come sopra)
+# Di ambienti-1, decisi dal coordinatore il 18 dicembre
+assets/ambiente/sala/sala_architettura.glb | sala_piastrelle_mancanti | 3.5 | decalcomanie delle piastrelle mancanti sollevate apposta di 3 mm sul pavimento (niente z-fighting)
+assets/ambiente/sala/sala_vasca_centrale.glb | sala_vasca_offerte | 5.0 | disegni dei bambini a terra davanti alla vasca: fogli imbarcati, gli spigoli toccano il pavimento e il centro resta a 3-5 mm
+assets/ambienti_interni/stanzino.gltf | porta_stanzino | 10.5 | anta che si apre: fessura col telaio
+assets/ambienti_interni/stanzino.gltf | luce_emergenza_stanzino_01 | 101 | fissata al muro ovest, che sta nel modello degli spogliatoi accanto: nel gioco montato tocca
+assets/ambiente/inseguimento/inseguimento_struttura.glb | ins_A_collare | 60 | collare attorno al tubo della torre sul muro ovest: il tubo sta nel modello della torre (qui il collare sembra a 6 cm da tutto); nel gioco montato è a 3,9 mm dal tubo, il gioco dell'intaglio (4 mm, come i collari della torre)

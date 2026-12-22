@@ -104,6 +104,13 @@ jobs:
           python3 tools/ci/strati_luci.py --prova
           python3 tools/ci/strati_luci.py godot
 
+      - name: Pezzi staccati dentro i modelli generati (isole delle mesh entro 2 mm; ammessi col motivo e appoggiati nel gioco; il lucchetto sospeso della grata della 0.5.0)
+        if: steps.progetto.outputs.presente == 'si'
+        run: |
+          python3 -m pip install --quiet numpy scipy
+          python3 tools/ci/controllo_isole.py --prova
+          python3 tools/ci/controllo_isole.py
+
       - name: Controllo degli script
         if: steps.progetto.outputs.presente == 'si'
         run: godot --headless --path godot --script res://tests/check_scripts.gd
@@ -640,6 +647,9 @@ jobs:
       - name: Test della strada nuova della risalita
         if: steps.progetto.outputs.presente == 'si'
         run: godot --headless --path godot --fixed-fps 60 --script res://tests/run.gd -- res://tests/test_risalita.gd
+      - name: La strada a piedi dalla sala pompe al capannone del fiume (raccordo, C2 fino alla porta di servizio con la grata chiusa, scala del fiume), camminando e correndo, al centro e di lato
+        if: steps.progetto.outputs.presente == 'si'
+        run: godot --headless --path godot --fixed-fps 60 --script res://tests/run.gd -- res://tests/percorri_risalita.gd
 
       - name: Test della risalita caricata più tardi (memoria)
         if: steps.progetto.outputs.presente == 'si'

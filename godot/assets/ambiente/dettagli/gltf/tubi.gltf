@@ -503,11 +503,11 @@
     },
     {
      "attributes": {
-      "POSITION": 82,
-      "NORMAL": 83,
-      "TEXCOORD_0": 84
+      "POSITION": 94,
+      "NORMAL": 95,
+      "TEXCOORD_0": 96
      },
-     "indices": 85,
+     "indices": 97,
      "material": 5
     },
     {
@@ -1462,6 +1462,40 @@
    "componentType": 5123,
    "count": 204,
    "type": "SCALAR"
+  },
+  {
+   "bufferView": 94,
+   "componentType": 5126,
+   "count": 136,
+   "max": [
+    0.612000048160553,
+    0.16999998688697815,
+    0.3100000023841858
+   ],
+   "min": [
+    0.20000000298023224,
+    -0.012000001966953278,
+    0.10199999809265137
+   ],
+   "type": "VEC3"
+  },
+  {
+   "bufferView": 95,
+   "componentType": 5126,
+   "count": 136,
+   "type": "VEC3"
+  },
+  {
+   "bufferView": 96,
+   "componentType": 5126,
+   "count": 136,
+   "type": "VEC2"
+  },
+  {
+   "bufferView": 97,
+   "componentType": 5123,
+   "count": 336,
+   "type": "SCALAR"
   }
  ],
  "bufferViews": [
@@ -2028,6 +2062,30 @@
    "byteLength": 408,
    "byteOffset": 186216,
    "target": 34963
+  },
+  {
+   "buffer": 0,
+   "byteOffset": 186624,
+   "byteLength": 1632,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteOffset": 188256,
+   "byteLength": 1632,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteOffset": 189888,
+   "byteLength": 1088,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteOffset": 190976,
+   "byteLength": 672,
+   "target": 34963
   }
  ],
  "samplers": [
@@ -2038,7 +2096,7 @@
  ],
  "buffers": [
   {
-   "byteLength": 186624,
+   "byteLength": 191648,
    "uri": "tubi.bin"
   }
  ]

@@ -52,6 +52,7 @@ func _ready() -> void:
 	MaterialiInterni.applica(ambienti)
 	MaterialiInterni.metti_decal(self)
 	_prepara_ambienti()
+	_rastrelliera()
 	_prepara_luci()
 	_prepara_docce()
 	pulsante_tornello.pressed.connect(_sblocca_tornello)
@@ -135,7 +136,150 @@ func _prepara_ambienti() -> void:
 ## La lampada sopra la vasca lava-piedi davanti ai tornelli (scelta dell'utente del 18 ottobre, senza
 ## più la torcia): una plafoniera come le altre degli spogliatoi (la stessa del modello, appesa al
 ## soffitto), sempre accesa, con una luce bianca fredda da servizio sulla vasca e sui tornelli.
-const LAMPADA_TORNELLI := Vector3(9.7, 2.7, -13.4)   # il soffitto sopra il centro della vasca
+## Il punto è il centro della cima della cassa: appesa sotto l'ordinata del soffitto a y 13,86 (Blender), a 2,54 m, come
+## la plafoniera neon_spogliatoi_4 del modello sotto la sua. Prima la cima si calcolava con la y locale della cassa,
+## che è ruotata e scalata: la lampada finiva fra 2,20 e 2,30 m, dentro il tubo delle docce lava-piedi (controllo di
+## posizionamento del 18 dicembre).
+const LAMPADA_TORNELLI := Vector3(9.7, 2.54, -13.4)   # sotto l'ordinata sopra il centro della vasca
+## La luce della lampada resta dov'era prima (2,17 m, sotto il tubo delle docce che passa a 2,28-2,33 m): dentro la
+## lampada, salita a 2,44-2,54 m, il tubo a pochi centimetri le faceva un'ombra grande sulla vasca, che da chiara diventava
+## scura (collaudo della revisione, 21 dicembre). La luce non si vede: si vede la lampada accesa.
+const LUCE_TORNELLI := Vector3(9.7, 2.167, -13.4)
+
+
+## La rastrelliera gialla dello stanzino (revisione del giro, 22 dicembre: lo zaino e i due salvagenti non erano appesi a
+## niente; scelta C del coordinatore). I ganci del modello pendono dalla barra a 1,5 m e si aprono verso il muro: il fondo
+## della U è a 1,30 m, il filo largo 3,5 cm, la luce fra i bracci 11,7 cm. Qui sotto, per ognuno, il punto più alto del
+## filo nel fondo della U (misurato sui vertici della rastrelliera, nello spazio degli interni).
+const GANCIO_ZAINO := Vector3(14.728, 1.333, -8.157)
+const GANCI_SALVAGENTI := {"salvagente_rastrelliera_1": Vector3(14.723, 1.333, -7.750),
+		"salvagente_rastrelliera_2": Vector3(14.723, 1.333, -9.082)}
+## Il punto dello zaino che sta sul gancio: il sotto dell'arco del manico, 51,5 cm sopra l'origine e 10 cm di lato (nello
+## spazio dello zaino; nel mondo il manico è verso -z). Lo zaino va col manico sul gancio, il corpo fra il telaio e il muro.
+const MANICO_ZAINO := Vector3(-0.10, 0.515, 0.0)
+## Quanto scendono i salvagenti, appesi col cordino: senza, la cima dell'anello stava alla quota del gancio.
+const CALO_SALVAGENTI := 0.15
+## Il cordino: raggio del cordino, del filo del gancio e del tubo del salvagente (ambienti1_build.py: toro 0,28 x 0,08).
+const CORDINO_R := 0.006
+const FILO_GANCIO_R := 0.0175
+const SALVAGENTE_R := 0.28
+const SALVAGENTE_TUBO := 0.08
+
+
+func _rastrelliera() -> void:
+	var ras := ambienti.find_child("rastrelliera_zaino", true, false) as Node3D
+	if ras == null:
+		return
+	var zaino := get_node_or_null(^"Zaino") as Node3D
+	if zaino:
+		var g := _gancio(ras, "GancioZaino", GANCIO_ZAINO + Vector3.UP * 0.002)
+		var prima := zaino.position
+		# senza cambiare padre: lo zaino preso si ricorda col suo percorso (PackPickup, GameState.persist_key)
+		Posa.appendi_per(zaino, g, MANICO_ZAINO)
+		var luce := get_node_or_null(^"LuceZaino") as Node3D
+		if luce:
+			luce.position += Vector3(0, 0, zaino.position.z - prima.z)
+	var corda := StandardMaterial3D.new()
+	corda.albedo_color = Color(0.09, 0.08, 0.07)
+	corda.roughness = 0.9
+	for nome in GANCI_SALVAGENTI:
+		var anello := ambienti.find_child(nome, true, false) as MeshInstance3D
+		if anello == null:
+			continue
+		var g := _gancio(ras, "Gancio_" + nome, GANCI_SALVAGENTI[nome])
+		anello.global_position -= Vector3.UP * CALO_SALVAGENTI
+		var c := _cordino(anello, g.global_position + Vector3.DOWN * FILO_GANCIO_R)
+		c.name = "cordino_" + nome
+		c.material_override = corda
+		g.add_child(c)
+		c.global_transform = Transform3D.IDENTITY
+
+
+func _gancio(ras: Node3D, nome: String, punto: Vector3) -> Marker3D:
+	var g := Marker3D.new()
+	g.name = nome
+	ras.add_child(g)
+	g.global_position = to_global(punto)
+	return g
+
+
+## Il cordino del salvagente, un anello chiuso: passa sopra il filo del gancio ([param filo]: il centro del filo nel
+## fondo della U; il filo va lungo la x), scende e gira intorno al tubo del salvagente dentro il buco, nel punto del tubo
+## verso il gancio. La mesh è nello spazio del gancio.
+func _cordino(anello: MeshInstance3D, filo: Vector3) -> MeshInstance3D:
+	var box := anello.global_transform * anello.get_aabb()
+	var o := box.get_center()
+	var n := Vector3.RIGHT   # l'asse del salvagente (il lato sottile della sua aabb)
+	var w := filo - o
+	w -= n * w.dot(n)
+	var rr := w.normalized()
+	var p := o + rr * SALVAGENTE_R   # centro del tubo verso il gancio
+	var rw := SALVAGENTE_TUBO + CORDINO_R
+	# il gancio nel piano (n, rr) del tubo, e i due punti dove il cordino lascia il tubo
+	var hu := (filo - p).dot(n)
+	var hv := (filo - p).dot(rr)
+	var fh := atan2(hv, hu)
+	var al := acos(clampf(rw / Vector2(hu, hv).length(), -1.0, 1.0))
+	var sul_tubo := func(f: float) -> Vector3: return p + rw * (cos(f) * n + sin(f) * rr)
+	var ta := fh + al
+	var tb := fh - al + TAU
+	var punti := PackedVector3Array()
+	var rf := FILO_GANCIO_R + CORDINO_R
+	var sopra_filo := func(t: float) -> Vector3: return filo + rf * Vector3(0, cos(t), sin(t))
+	# lato +z del filo: verso il punto di attacco col z più grande
+	var za: float = sul_tubo.call(ta).z
+	var zb: float = sul_tubo.call(tb).z
+	var primo := ta if za >= zb else tb
+	var ultimo := tb if za >= zb else ta
+	for k in range(-5, 6):
+		punti.append(sopra_filo.call(deg_to_rad(-20.0 * k)))   # da +z a -z sopra il filo
+	var da: Vector3 = punti[punti.size() - 1]
+	var a: Vector3 = sul_tubo.call(ultimo)
+	for k in range(1, 6):
+		punti.append(da.lerp(a, k / 6.0))
+	# intorno al tubo, la via lunga (davanti e dentro il buco)
+	var giro := wrapf(primo - ultimo, 0.0, TAU)
+	if wrapf(fh - ultimo, 0.0, TAU) < giro:   # quel verso passa dal lato del gancio: l'altro
+		giro -= TAU
+	for k in 17:
+		punti.append(sul_tubo.call(ultimo + giro * k / 16.0))
+	var b: Vector3 = punti[0]
+	var c: Vector3 = sul_tubo.call(primo)
+	for k in range(1, 6):
+		punti.append(c.lerp(b, k / 6.0))
+	return _tubo_chiuso(punti, CORDINO_R)
+
+
+## Un tubo chiuso lungo [param punti] (nel mondo): la mesh è nello spazio del mondo, il nodo va messo con la
+## trasformazione globale identità.
+func _tubo_chiuso(punti: PackedVector3Array, r: float) -> MeshInstance3D:
+	var st := SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var lati := 6
+	var n := punti.size()
+	var tan0 := (punti[1] - punti[n - 1]).normalized()
+	var u := tan0.cross(Vector3.UP if absf(tan0.y) < 0.9 else Vector3.RIGHT).normalized()
+	var anelli: Array[PackedVector3Array] = []
+	for i in n:
+		var t := (punti[(i + 1) % n] - punti[(i - 1 + n) % n]).normalized()
+		u = (u - t * u.dot(t)).normalized()
+		var v := t.cross(u)
+		var a := PackedVector3Array()
+		for k in lati:
+			var f := TAU * k / lati
+			a.append(punti[i] + (cos(f) * u + sin(f) * v) * r)
+		anelli.append(a)
+	for i in n:
+		var a := anelli[i]
+		var b := anelli[(i + 1) % n]
+		for k in lati:
+			var k2 := (k + 1) % lati
+			for q in [a[k], b[k], b[k2], a[k], b[k2], a[k2]]:
+				st.add_vertex(q)
+	st.generate_normals()
+	var mi := MeshInstance3D.new()
+	mi.mesh = st.commit()
+	return mi
 
 
 func _lampada_tornelli() -> void:
@@ -146,8 +290,12 @@ func _lampada_tornelli() -> void:
 	var neon: Node3D = NEON_SCRIPT.new()
 	neon.name = "LampadaTornelli"
 	neon.set(&"colore", Color(0.85, 0.93, 1.0))
-	var alto := cassa.get_aabb().end.y
-	neon.transform = Transform3D(cassa.global_basis, LAMPADA_TORNELLI - Vector3(0.0, alto, 0.0))
+	# come la cassa del modello, spostata con la cima al centro in LAMPADA_TORNELLI (la sua aabb nello spazio di questo
+	# nodo: la cassa è ruotata, e la sua y locale non è l'altezza)
+	var rel := global_transform.affine_inverse() * cassa.global_transform
+	var box := rel * cassa.get_aabb()
+	var su := Vector3(box.get_center().x, box.end.y, box.get_center().z)
+	neon.transform = Transform3D(rel.basis, rel.origin + LAMPADA_TORNELLI - su)
 	for m in [cassa, tubi]:
 		var copia := MeshInstance3D.new()
 		copia.name = String(m.name).replace("neon_spogliatoi_4", "lampada")
@@ -160,7 +308,7 @@ func _lampada_tornelli() -> void:
 	luce.omni_range = 6.5
 	luce.light_volumetric_fog_energy = 0.4
 	luce.shadow_enabled = true
-	luce.position = Vector3(0.0, -0.15, 0.0)
+	luce.position = neon.transform.affine_inverse() * LUCE_TORNELLI
 	neon.add_child(luce)
 	add_child(neon)
 
