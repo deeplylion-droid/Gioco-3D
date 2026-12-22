@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Allungare il capitolo 1</title>
+<meta name="claude:search" content="Questionario per decidere come allungare il primo capitolo di un gioco horror in prima persona: proposte scritte delle squadre, ognuna con un'immagine del gioco, i minuti in più e i pulsanti per approvare, rifiutare o chiedere un cambio, con una nota. Pagina scura con accento rosa, a schede.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0a1822;--card:#11263a;--ink:#e9f2f5;--dim:#9db4c0;--pink:#ff4fa3;--teal:#3cc7c0;--line:#21405a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+header{background:linear-gradient(180deg,#0d2a3e,#0a1822);padding:28px 16px 18px}
+.w{max-width:1000px;margin:0 auto}
+h1{font:800 clamp(32px,6vw,50px)/1.05 "Baloo 2",system-ui,sans-serif;margin:0 0 10px;color:#fff}
+h2{font:800 28px/1.1 "Baloo 2",system-ui,sans-serif;margin:0 0 6px;color:#fff}
+h3{font:600 17px/1.3 Inter,sans-serif;margin:14px 0 4px;color:var(--teal)}
+p{margin:6px 0}
+.lead{color:var(--dim);max-width:68ch}
+.bars{margin:16px 0 4px;display:grid;gap:8px}
+.bar{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) 4.5em;gap:10px;align-items:center;font-size:14px}
+.track{height:14px;background:#163247;border-radius:7px;overflow:hidden}
+.fill{height:100%;background:var(--teal);border-radius:7px}
+.fill.t{background:repeating-linear-gradient(45deg,var(--pink) 0 6px,#c23a80 6px 12px)}
+.n{text-align:end;color:var(--dim)}
+.note{font-size:13px;color:var(--dim)}
+main{padding:0 16px 40px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;margin:18px 0;overflow:hidden}
+.card img{display:block;width:100%;max-height:340px;object-fit:cover;background:#000}
+.in{padding:16px}
+.meta{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px;color:var(--dim);margin:2px 0 6px}
+.meta b{color:var(--pink);font-weight:600}
+.cons{border-inline-start:3px solid var(--pink);padding:4px 10px;margin:12px 0;color:#ffd5ea;font-size:15px}
+.opts{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 8px}
+button{font:600 15px Inter,sans-serif;min-height:44px;padding:8px 14px;border-radius:10px;border:1px solid #3b6683;background:#173149;color:var(--ink);cursor:pointer}
+button[aria-pressed=true]{background:var(--pink);border-color:var(--pink);color:#1a0612}
+button:focus-visible,textarea:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+textarea{width:100%;min-height:64px;font:16px/1.4 Inter,sans-serif;color:var(--ink);background:#0c1d2b;border:1px solid #2c5470;border-radius:10px;padding:10px}
+.stato{font-size:13px;color:var(--teal);min-height:1.3em}
+.sub{margin-top:14px;padding-top:12px;border-top:1px dashed var(--line)}
+ul{margin:6px 0;padding-inline-start:20px}
+li{margin:3px 0}
+.sec{font:800 24px/1.1 "Baloo 2",sans-serif;margin:30px 0 4px;color:#fff}
+footer{color:var(--dim);font-size:13px;padding:0 16px 30px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="w">
+<h1>Allungare il capitolo 1</h1>
+<p class="lead">Le squadre hanno scritto otto idee; qui sono raccolte in cinque proposte, più le due che aspettavano già. Niente è costruito: per ogni voce scegli, e se vuoi scrivi una nota. Si salva da sola.</p>
+<div class="bars" id="bars"></div>
+<p class="note">Durata di oggi: stima del collaudo sulla 0.6.1 (36-60 minuti la prima volta, ~18 per chi sa le soluzioni). Minuti in più: stime delle squadre.</p>
+</div></header>
+<main class="w" id="m"></main>
+<footer class="w">Pagina del coordinatore, 22 dicembre. Le immagini sono scatti e render già fatti del gioco: le stanze nuove non esistono ancora.</footer>
+<script>
+{
+const B=[["Oggi, la prima volta",45,""],["Col passo 1 consigliato",70,""],["Con tutte le proposte",90,""],["Obiettivo",120,"t"]];
+document.getElementById('bars').innerHTML=B.map(([l,v,c])=>`<div class="bar"><span>${l}</span><div class="track"><div class="fill ${c}" style="width:${v/120*100}%"></div></div><span class="n">~${v} min</span></div>`).join('');
+
+const P=[
+{sec:"Il passo 1 consigliato"},
+{id:"rapide",img:"img/rapide.jpg",alt:"Le rapide: canale con scogli e acqua verde, render di ottobre",t:"Le rapide",min:"+6-9 minuti la prima volta, 2-3 se sai la strada",chi:"ambienti-1, ambienti-2, mascotte",
+txt:`<p>Riusa scogli, gommoni e canale delle rapide che avevi messo da parte il 22 ottobre. Due posti possibili:</p>
+<h3>A · Il letto delle rapide, subito dopo la sala pompe</h3>
+<p>Dove hai appena imparato la regola. Il canale è mezzo vuoto: scogli asciutti, gommoni arenati e pozze profonde. Lei passa da una pozza all'altra (luce rosa, canto): scegli la strada asciutta e il momento di saltare, e le pozze piccole le aspiri per togliergliele. Il bambino col cubo ha segnato col pastello turchese gli scogli sicuri; a metà l'agnellino riempie di nuovo una pozza (solo sentito).</p>
+<h3>B · Risalire le rapide, fra la sala al buio e la torre</h3>
+<p>Un canale in salita con l'acqua che scende verso di te. Sali sugli scogli asciutti, col getto fermi le bocchette che li spazzano, e con la corrente lei arriva più in fretta. In cima, da una cabina, apri il portone della torre.</p>`,
+cons:"Consiglio la A: mette in pratica la regola proprio dove oggi dalla lezione al fiume non si rischia niente.",
+o:["A, dopo la sala pompe","B, prima della torre","No"],
+sub:{id:"agnellino_visibile",q:"Idea di mascotte per la A: l'agnellino si vede, solo come pelo rosa che brilla lontano e corre avanti, e prova a portarti verso le pozze. Così impari di quale bambino fidarti. Cambia la tua scelta di oggi, «l'agnellino non si vede mai mentre ostacola».",o:["Sì, si vede","No, resta solo sentito"]}},
+{id:"show",img:"img/show.jpg",alt:"Il titolo del gioco con la statua di Jilly",t:"Lo show di Jilly",min:"+15-20 minuti insieme (circa 6 se sai cosa fare)",chi:"enigmi e mascotte",
+txt:`<h3>La sigla che la chiama (enigmi)</h3>
+<p>La vasca dello spettacolo con tre casse attorno. Col getto fai partire la sigla del parco da una cassa e lei ci va, ma solo se l'acqua di quella cassa è collegata e non chiusa da una grata: la cassa giusta la scegli guardando canali e grate. Mentre la sigla suona passi sui gommoni; il portello si apre in due tempi. A un certo punto l'agnellino stacca la spina, la musica si ferma e lei torna. È un comportamento nuovo di lei: la musica la attira.</p>
+<h3>Il teatrino dietro il palco (mascotte)</h3>
+<p>I camerini (lo specchio a lampadine, i pezzi di ricambio della bambola, una Polaroid) e un teatro d'ombre fatto dai bambini con sagome di cartone: la nave allegra, l'onda, i bambini soli, la medusa che li prende per mano. Niente scritte, e si ferma prima di raccontare tutto. Poi lei esce dalla fossa dell'orchestra e passi da un faro all'altro.</p>
+<p>Insieme sono una zona sola: prima le quinte e il teatrino, poi la vasca con le casse.</p>`,
+cons:"Consiglio tutte e due insieme: la storia dei bambini si vede, e con lei si decide davvero qualcosa.",
+o:["Tutte e due insieme","Solo la sigla","Solo il teatrino","No"]},
+{sec:"Dopo, un passo alla volta"},
+{id:"disegni_falsi",img:"img/disegno.jpg",alt:"Un disegno dei bambini attaccato al cilindro di un acquario",t:"I disegni falsi",min:"+5-8 minuti, circa 2 se sai la soluzione",chi:"enigmi",
+txt:`<p>Fra l'approdo del fiume e l'infermeria: corridoi di servizio mezzo allagati, con quattro incroci. A ogni incrocio due disegni indicano strade diverse. Quelli veri sono del bambino col cubo (sempre l'omino e la scialuppa, con la sua firma); i falsi sono dell'agnellino (la medusa sorridente che indica l'acqua, senza firma). Qualche falso è incollato sopra un vero: col getto la carta bagnata si stacca. Le strade sbagliate finiscono su un boccaporto aperto, da cui esce lei. Si riconoscono dalle figure e dalla firma, non dal colore.</p>`,
+cons:"È storia nuova: l'agnellino che disegna i falsi.",o:["Sì","No"]},
+{id:"tessera",img:"img/agnellino.jpg",alt:"L'agnellino col pelo rosa che brilla, in cima a una scala buia",t:"La tessera dell'agnellino",min:"+5-7 minuti, 2-3 se sai la strada",chi:"ambienti-1",
+txt:`<p>Nel magazzino, davanti alla serranda che porta nella sala, l'agnellino ti porta via la tessera dell'infermeria. Lo segui nel buio dalle chiazze rosa del suo pelo, fra pile di scatoloni. Il pavimento è in parte allagato: sui bancali sei al sicuro, nell'acqua no. Alla fine la tessera è caduta oltre una grata, su un banco che col getto fai scorrere fino a te.</p>`,
+cons:"Anche qui l'agnellino si vede, ma solo come luce lontana e sempre di spalle.",o:["Sì","No"]},
+{id:"stazione",img:"img/tunnel.jpg",alt:"Il viaggio sottomarino: canale buio con una tartaruga appesa",t:"La stazione a metà tunnel",min:"+4-6 minuti, circa 2 se sai cosa fare",chi:"ambienti-2",
+txt:`<p>A metà dell'inseguimento nel tunnel ti chiudi una grata alle spalle, in una stazione asciutta. Lei sparisce e riappare agli oblò, e ti guarda. Per riaprire la porta stagna liberi con l'aspirazione tre bocchette intasate (alghe, scatolette, un salvagente). Poi la porta si apre, il canto riparte e l'inseguimento riprende.</p>`,
+cons:"L'aspirazione che tira via le cose è un uso nuovo dello zaino.",o:["Sì","No"]},
+{sec:"Le due che aspettavano già"},
+{id:"torre_scarichi",img:"img/torre.jpg",alt:"L'interno della torre degli scivoli coi tralicci",t:"La torre con gli scarichi",min:"",chi:"ambienti-2",
+txt:`<p>La torre rifatta con gli scarichi lungo i tralicci, così le vasche di raccolta sono collegate all'acqua e lei ci può essere: chi ci cade ha circa 5 secondi per uscire. Oggi nella torre lei non c'è.</p>`,o:["Sì","No"]},
+{id:"morte_viso",img:"img/viso.jpg",alt:"Il viso di lei dietro un oblò",t:"La morte nelle pozze col suo viso",min:"",chi:"mascotte",
+txt:`<p>Oggi, quando ti prende in una pozza, si vedono solo braccio, mano e tentacoli. Con questa il suo viso compare sott'acqua.</p>`,o:["Sì","No"]},
+{sec:"Come procedere"},
+{id:"ordine",t:"Passo per passo o tutto insieme",min:"",chi:"",
+txt:`<p>Passo per passo: prima il passo 1, lo giochi, e poi decidiamo il resto. Tutto insieme: le proposte approvate in una sola build, che però arriva molto più tardi.</p>`,
+o:["Passo per passo","Tutto insieme"]},
+{id:"nota_generale",t:"Una nota libera",min:"",chi:"",txt:`<p>Se vuoi, scrivi qui altre idee o cosa non ti convince.</p>`,o:[]}
+];
+
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ops=(id,o)=>o.length?`<div class="opts" role="group" aria-label="Scelta">${o.map(x=>`<button type="button" data-id="${id}" data-v="${esc(x)}" aria-pressed="false">${esc(x)}</button>`).join('')}</div>`:'';
+const area=id=>`<textarea id="nota_${id}" data-id="${id}" placeholder="Nota (facoltativa)"></textarea><div class="stato" id="st_${id}"></div>`;
+document.getElementById('m').innerHTML=P.map(p=>p.sec?`<div class="sec">${p.sec}</div>`:`<section class="card">${p.img?`<img src="${p.img}" alt="${esc(p.alt)}" loading="lazy">`:''}<div class="in"><h2>${p.t}</h2>${p.min||p.chi?`<div class="meta">${p.min?`<b>${p.min}</b>`:''}${p.chi?`<span>idea di ${p.chi}</span>`:''}</div>`:''}${p.txt}${p.cons?`<p class="cons">${p.cons}</p>`:''}${ops(p.id,p.o)}${area(p.id)}${p.sub?`<div class="sub"><p>${p.sub.q}</p>${ops(p.sub.id,p.sub.o)}${area(p.sub.id)}</div>`:''}</div></section>`).join('');
+
+const stato={};
+const mostra=id=>{const s=stato[id]||{};document.querySelectorAll(`button[data-id="${id}"]`).forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===s.scelta)));const t=document.getElementById('nota_'+id);if(t&&document.activeElement!==t)t.value=s.nota||''};
+let db=null;const coda={},inVolo={};
+const scrivi=async id=>{if(!db){document.getElementById('st_'+id).textContent='Non salvato: apri la pagina da claude.ai';return}
+ if(inVolo[id]){coda[id]=1;return}inVolo[id]=1;const st=document.getElementById('st_'+id);
+ try{await db.doc('risposte/'+id).set({id,scelta:stato[id].scelta||'',nota:stato[id].nota||'',quando:new Date().toISOString()});st.textContent='Salvato'}catch(e){st.textContent='Non salvato: riprova'}
+ inVolo[id]=0;if(coda[id]){coda[id]=0;scrivi(id)}};
+document.addEventListener('click',e=>{const b=e.target.closest('button[data-id]');if(!b)return;const id=b.dataset.id;stato[id]={...(stato[id]||{}),scelta:b.dataset.v};mostra(id);scrivi(id)});
+const tm={};
+document.addEventListener('input',e=>{const t=e.target;if(t.tagName!=='TEXTAREA')return;const id=t.dataset.id;stato[id]={...(stato[id]||{}),nota:t.value};document.getElementById('st_'+id).textContent='…';clearTimeout(tm[id]);tm[id]=setTimeout(()=>scrivi(id),900)});
+(async()=>{try{db=await window.claude?.use?.('db')}catch(e){db=null}
+ if(!db)return;
+ try{const snap=await db.collection('risposte').get();snap.docs.forEach(d=>{const v=d.data(),k=v.id||d.id;stato[k]={scelta:v.scelta||'',nota:v.nota||''};mostra(k)})}catch(e){}
+})();
+}
+</script>
+</body>
+</html>
