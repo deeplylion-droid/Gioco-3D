@@ -110,9 +110,9 @@ func _run() -> void:
 	Grafica.applica_preset("alto")
 	var parti := {"a": ["Sala", "LuciSala"], "d": ["Sala", "LuciSala"], "e": ["Sala", "LuciSala", "Vasche"], "f": ["Sala", "LuciSala", "Tecnici", "Interni"],
 			"b": ["Tecnici"], "g": ["Tecnici"], "c": ["Interni"], "h": ["Interni"],
-			"xi": ["Interni"], "xe": ["Sala", "LuciSala", "Vasche"], "xd": ["Sala", "LuciSala"], "xs": ["Sala", "LuciSala"], "xb": ["Tecnici"]}
+			"xi": ["Interni"], "xe": ["Sala", "LuciSala", "Vasche"], "xd": ["Sala", "LuciSala"], "xs": ["Sala", "LuciSala"], "xb": ["Tecnici"], "xz": ["Interni"], "xa": ["Sala", "LuciSala", "Gioco/EnigmaAcquari"], "xv": ["Sala", "LuciSala", "Gioco/EnigmaAcquari"]}
 	var pl: Player = null
-	if gruppo == "xt" or gruppo == "xr" or gruppo == "xo":
+	if gruppo == "xt" or gruppo == "xr" or gruppo == "xo" or gruppo == "xp":
 		# (la torre e la Risalita da sole, nelle coordinate del mondo: nel gioco stanno sotto la radice della sala senza
 		# spostamento)
 		ps = null
@@ -146,7 +146,12 @@ func _run() -> void:
 				if z.get(&"fiume") != null and AttesaZone.e_pronta(&"risalita"):
 					break
 			# (il corridoio del fiume si finisce col giocatore vicino; per l'oblò del personale, vicino a lui)
-			pl.teleport(Vector3(-5.89, -5.4, 60.0) if gruppo == "xr" else Vector3(-34.5, -5.4, 49.5))
+			if gruppo == "xp":
+				# (l'infermeria si finisce col giocatore dentro)
+				var inf := z.get(&"infermeria") as Node3D
+				pl.teleport(inf.global_position + Vector3.UP * 0.05)
+			else:
+				pl.teleport(Vector3(-5.89, -5.4, 60.0) if gruppo == "xr" else Vector3(-34.5, -5.4, 49.5))
 			for i in 60 * 8:
 				await get_tree().physics_frame
 	elif gruppo == "f":
@@ -169,6 +174,26 @@ func _run() -> void:
 		ps = PARTI_SALA.new()
 		radice = await ps.carica(get_tree(), parti.get(gruppo, ["Sala"]))
 		pl = ps.giocatore
+		if gruppo == "xa" or gruppo == "xv":
+			# (gli acquari compaiono senza la serranda e la tappa 8 della sala intera)
+			var ea := radice.get_node_or_null(^"Gioco/EnigmaAcquari")
+			if ea:
+				ea.set(&"tappa8", null)
+				ea.set(&"serranda", null)
+				ea.set(&"portone", null)
+				for i in 30:
+					await get_tree().physics_frame
+				print("IS: acquari comparsi %s" % ea.get(&"comparsi"))
+				if gruppo == "xv":
+					# il miscuglio pieno e verde (risolto), così tutti e tre i vetri hanno l'acqua dietro
+					var misto := ea.get_node(^"AcquarioMisto") as WaterTank
+					misto.fill = misto.max_fill
+					misto.set_mix(WaterMix.pura(WaterMix.VERDE))
+					for i in 20:
+						await get_tree().physics_frame
+					for nn in ["AcquarioGiallo", "AcquarioBlu", "AcquarioMisto"]:
+						var wt := ea.get_node(NodePath(nn)) as WaterTank
+						print("IS: %s livello %.2f inner %s" % [nn, wt.get_level(), wt.inner_size])
 	pl.process_mode = Node.PROCESS_MODE_DISABLED
 	pl.visible = false
 	var hud := pl.get_node_or_null(^"HUD")
@@ -317,6 +342,71 @@ func _prepara(g: String) -> void:
 			for v in [["sbieco_a_1m", Vector3(0.75, 0.0, 0.65)], ["sbieco_b_1m", Vector3(0.75, 0.0, -0.65)], ["radente_a", Vector3(0.25, 0.1, 1.1)],
 					["radente_b", Vector3(0.25, 0.1, -1.1)], ["occhi_2m", Vector3(1.9, 0.3, 0.6)]]:
 				camere.append({"nome": "xo_oblo_personale_%s" % v[0], "da": t + (v[1] as Vector3), "a": t, "lampada": false})
+		"xz":
+			# la rastrelliera dello stanzino (interni.gd, _rastrelliera): il manico dello zaino sul gancio, i due cordini sui
+			# ganci e sugli anelli dei salvagenti, da vicino; lo zaino e i salvagenti dagli occhi (nello spazio degli interni)
+			var inn := radice.get_node_or_null(^"Interni") as Node3D
+			var tr := inn.global_transform if inn else Transform3D.IDENTITY
+			for v in [["gancio_zaino", Vector3(14.728, 1.333, -8.157)], ["gancio_salvagente_1", Vector3(14.723, 1.333, -7.750)],
+					["gancio_salvagente_2", Vector3(14.723, 1.333, -9.082)]]:
+				var t: Vector3 = tr * (v[1] as Vector3)
+				var fuori: Vector3 = tr.basis * Vector3(-1, 0, 0)
+				var lato: Vector3 = tr.basis * Vector3(0, 0, 1)
+				camere.append({"nome": "xz_%s_davanti" % v[0], "da": t + fuori * 0.4 + Vector3.UP * 0.05, "a": t, "lampada": true})
+				camere.append({"nome": "xz_%s_sbieco_a" % v[0], "da": t + fuori * 0.3 + lato * 0.3 + Vector3.UP * 0.08, "a": t, "lampada": true})
+				camere.append({"nome": "xz_%s_sbieco_b" % v[0], "da": t + fuori * 0.3 - lato * 0.3 + Vector3.UP * 0.08, "a": t, "lampada": true})
+				if String(v[0]).begins_with("gancio_salvagente"):
+					# il cordino intorno al tubo, in cima all'anello (15 cm sotto il gancio, più il filo)
+					var c: Vector3 = t + Vector3.DOWN * 0.19
+					camere.append({"nome": "xz_%s_cordino_anello" % v[0], "da": c + fuori * 0.35 + Vector3.DOWN * 0.05, "a": c, "lampada": true})
+					camere.append({"nome": "xz_%s_anello_intero" % v[0], "da": c + Vector3.DOWN * 0.3 + fuori * 0.9, "a": c + Vector3.DOWN * 0.3, "lampada": true})
+			var zt: Vector3 = tr * Vector3(14.728, 1.0, -8.157)
+			_camere_auto("xz_zaino_e_rastrelliera", zt, 0.8, 3.0)
+			var fuori2: Vector3 = tr.basis * Vector3(-1, 0, 0)
+			var hz := radice.get_world_3d().direct_space_state.intersect_ray(PhysicsRayQueryParameters3D.create(zt + fuori2 * 2.2 + Vector3.UP, zt + fuori2 * 2.2 + Vector3.DOWN * 3.0, Layers.WORLD))
+			var yz: float = (hz.position as Vector3).y if not hz.is_empty() else zt.y - 1.0
+			camere.append({"nome": "xz_rastrelliera_occhi_davanti", "da": Vector3((zt + fuori2 * 2.2).x, yz + 1.6, (zt + fuori2 * 2.2).z), "a": zt, "lampada": false})
+		"xa":
+			# i tre vetri degli acquari: da vicino e dagli occhi (il blu deve avere calcare e riflessi come il giallo)
+			var ea := radice.get_node_or_null(^"Gioco/EnigmaAcquari") as Node3D
+			if ea:
+				for nome in ["AcquarioGiallo", "AcquarioBlu", "AcquarioMisto"]:
+					var t := ea.get_node(NodePath(nome)) as Node3D
+					var b := AABB()
+					var primo := true
+					for mi in t.find_children("*", "MeshInstance3D", true, false):
+						var bb := (mi as MeshInstance3D).global_transform * (mi as MeshInstance3D).get_aabb()
+						b = bb if primo else b.merge(bb)
+						primo = false
+					var c := b.get_center()
+					print("IS: %s: box %s %s" % [nome, b.position.snappedf(0.01), b.size.snappedf(0.01)])
+					_camere_auto("xa_" + nome, c, 0.9, 3.5)
+		"xv":
+			# i tre vetri con l'acqua dietro, dagli occhi del giocatore: a 0,6, 2,4 e 6,5 m dal vetro, di sbieco
+			var ea := radice.get_node_or_null(^"Gioco/EnigmaAcquari") as Node3D
+			if ea:
+				for nome in ["AcquarioGiallo", "AcquarioBlu", "AcquarioMisto"]:
+					var t := ea.get_node(NodePath(nome)) as WaterTank
+					var c: Vector3 = t.global_position + Vector3.UP * minf(t.inner_size.y * 0.45, t.get_level() * 0.6)
+					var r: float = t.inner_size.x * 0.5
+					for dd in [["vicino", 0.6, 0.15], ["occhi", 2.4, 0.25], ["lontano", 6.5, 0.45]]:
+						var dir := Vector3(float(dd[2]), 0.0, 1.0)
+						if dd[0] == "lontano" and nome == "AcquarioGiallo":
+							dir.x = -dir.x
+						dir = dir.normalized()
+						var piedi: Vector3 = Vector3(c.x, 0.0, c.z) + dir * (r + float(dd[1]))
+						var y := _pav(piedi, 1.0)
+						if is_nan(y):
+							y = 0.0
+						camere.append({"nome": "xv_%s_%s" % [nome, dd[0]], "da": Vector3(piedi.x, y + 1.6, piedi.z), "a": c, "lampada": false})
+		"xp":
+			# il pulsante del parco nell'infermeria
+			var pp := radice.find_child("PulsanteParco", true, false) as Node3D
+			if pp:
+				print("IS: PulsanteParco %s" % pp.global_position.snappedf(0.01))
+				_camere_auto("xp_pulsante_parco", pp.global_position, 0.5, 2.5)
+			else:
+				print("IS: PulsanteParco non trovato")
 		"xs":
 			# la stella intera dagli occhi, in piedi sul pavimento dell'area bimbi: dritta e di sbieco
 			var m := _modello("sala_architettura.glb")

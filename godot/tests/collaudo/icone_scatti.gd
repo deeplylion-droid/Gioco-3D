@@ -127,6 +127,9 @@ func _run() -> void:
 	var a := OS.get_cmdline_user_args()
 	cart = a[1]
 	var zona := a[2] if a.size() > 2 else "interni"
+	var parco := zona == "parco"
+	if parco:
+		zona = "risalita"
 	DirAccess.make_dir_recursive_absolute(cart)
 	Game.pause_on_focus_loss = false
 	GameState.save_to_disk = false
@@ -202,11 +205,48 @@ func _run() -> void:
 				pl.teleport((n as Node3D).global_position + Vector3.UP * 0.05)
 			await _fisica(60 * 8)
 			print("IC: imbarco: Sali %d" % radice.find_children("Sali", "", true, false).size())
-			await _oggetto("salire_ciambella", _primo("Area3D", func(n): return n is Interactable and String(n.get(&"prompt")) == "Sali"), "salire")
+			if not parco:
+				await _oggetto("salire_ciambella", _primo("Area3D", func(n): return n is Interactable and String(n.get(&"prompt")) == "Sali"), "salire")
 			var inf := ris.get(&"infermeria") as Node3D
 			if inf:
 				pl.teleport(inf.global_position + Vector3.UP * 0.05)
 				await _fisica(60 * 12)
+			if parco:
+				var pp := radice.find_child("PulsanteParco", true, false) as Node3D
+				if pp == null:
+					print("IC: DIFETTO? PulsanteParco non trovato")
+				else:
+					print("IC: PulsanteParco %s base %s" % [pp.global_position.snappedf(0.001), pp.global_basis.z.snappedf(0.001)])
+					for mi in pp.find_children("*", "MeshInstance3D", true, false):
+						var g := (mi as MeshInstance3D).global_transform
+						print("IC:   %s %s aabb %s" % [mi.name, g.origin.snappedf(0.001), (g * (mi as MeshInstance3D).get_aabb()).size.snappedf(0.001)])
+					var fr := pp.global_basis.z
+					var sp := pl.get_world_3d().direct_space_state
+					var best := Vector3.ZERO
+					for sg in [1.0, -1.0]:
+						var d: Vector3 = Vector3(fr.x, 0, fr.z).normalized() * float(sg)
+						var h := sp.intersect_ray(PhysicsRayQueryParameters3D.create(pp.global_position + d * 0.1, pp.global_position + d * 2.0, Layers.WORLD))
+						if h.is_empty():
+							best = d
+					if best == Vector3.ZERO:
+						best = Vector3(fr.x, 0, fr.z).normalized()
+					for lu in ["accese", "buio"]:
+						GameState.imposta_luci(GameState.Luci.PRIMA_DEL_RISVEGLIO if lu == "accese" else GameState.Luci.BLACKOUT)
+						await _fisica(30)
+						for dist in [1.4, 0.7]:
+							var base: Vector3 = pp.global_position + best * dist
+							var hh := sp.intersect_ray(PhysicsRayQueryParameters3D.create(base + Vector3.UP, base + Vector3.DOWN * 3.0, Layers.WORLD))
+							if not hh.is_empty():
+								pl.teleport((hh.position as Vector3) + Vector3.UP * 0.05)
+							await _fisica(5)
+							_guardato = pp.global_position
+							for i in 10:
+								pl.look_at_point(_guardato)
+								await get_tree().physics_frame
+							await _scatta("pulsante_parco_%s_%s" % [("occhi" if dist > 1.0 else "vicino"), lu])
+				print("IC: finito")
+				get_tree().quit()
+				return
 			print("IC: infermeria: cassetti %d, cassaforte %d, negatoscopio %d" % [radice.find_children("*", "CassettoSchedario", true, false).size(),
 					radice.find_children("*", "CassaforteRotelle", true, false).size(), radice.find_children("*", "Negatoscopio", true, false).size()])
 			await _oggetto("aprire_cassetto", _primo("Area3D", func(n): return n is CassettoSchedario), "aprire")

@@ -1,0 +1,21 @@
+Collaudo della candidata 0.6.1 (lavoro/candidata-0601 aa45fca9), 22 dicembre
+Verdetto: COLLAUDO SUPERATO (il pulsante del parco è verificato coi numeri e col log; lo scatto dagli occhi segue a parte)
+
+1. Stanzino, rastrelliera (fogli rastrelliera_prima_dopo.jpg, zaino_preso_e_buio.jpg)
+   - zaino appeso col manico sul gancio; i due salvagenti più in basso, col cordino nero sul gancio e intorno al tubo
+   - visti da vicino (davanti, due di sbieco, cordino sull'anello, anello intero), dagli occhi dall'entrata e di fronte, accese e buio
+   - nessun distacco visibile
+   - zaino preso dagli occhi: prima il disegno «prendere», dopo «Raccolto: Zaino-pompa», zaino equipaggiato; 0 SCRIPT ERROR
+2. Acquari (fogli vetri_accese.jpg, vetri_buio.jpg)
+   - i tre vetri dagli occhi a 0,6, 2,4 e 6,5 m, col miscuglio pieno verde, accese e buio, fulmini fermi
+   - il blu ha calcare, colature e riflessi come il giallo in tutte e sei le viste
+   - deviazione al centro del vetro blu da vicino: 0,6/2,0/2,8 (il difetto piatto era circa 0,8/0,2/0,0)
+   - il primo giro di scatti (acquari_primo_giro.jpg) aveva il misto vuoto e due inquadrature storte, ed è stato sostituito; anche lì il blu aveva il calcare
+3. Infermeria
+   - rotelle (rotelle_icone.jpg): disegno girare testa, corpo e coda, con tasto E e con X sul joypad; anche cassetto, radiografia e ciambella col disegno giusto; 0 SCRIPT ERROR
+   - pulsante del parco: stessa posizione di 9f510e4a, (-33.0, -3.03, 46.63); i WARNING «inconsistent» sul PulsanteParco sono 3 su 9f510e4a e 0 su aa45fca9
+4. Titolo e partenze
+   - titolo con «Capitolo 1 · demo 0.6.1», versione del progetto 0.6.1 (titolo.jpg)
+   - Nuova partita dal titolo: 0 SCRIPT ERROR, comandi a 82 s, disegni dello zaino
+   - F9 risalita, pozze e sala al buio: partita, morte e ripartenza ok, 0 SCRIPT ERROR
+   - «F9 interni» è la Nuova partita: nel menu F9 non c'è una voce interni
