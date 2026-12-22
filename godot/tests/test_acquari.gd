@@ -80,6 +80,7 @@ func _run() -> void:
 	check(enigma.comparsi and giallo.fill > 0.9 and blu.fill > 0.9 and misto.fill < 0.001, "rientrando gli acquari colorati sono pieni, il miscuglio vuoto")
 	check(WaterMix.frazione(giallo.mix, WaterMix.GIALLO) > 0.99 and WaterMix.frazione(blu.mix, WaterMix.BLU) > 0.99, "giallo e blu")
 	check(_polvere(giallo) < 0.01 and _luci_acquari_accese(), "i vetri puliti e le luci di servizio accese")
+	check(_vetri_sopra_l_acqua(), "in tutti e tre il vetro si disegna sopra l'acqua (sorting_offset: niente blu piatto senza vetro)")
 	# Con gli acquari comincia il caricamento della sala della torre in un thread: all'apertura del
 	# portone è già pronta anche su un PC lento. Il guscio dietro il portone resta finché non si apre.
 	var sala_p := get_tree().current_scene
@@ -485,6 +486,33 @@ func _lampade_accese() -> bool:
 func _polvere(t: WaterTank) -> float:
 	var v := t.get_node_or_null(^"Vetro")
 	return float(v.get(&"_polvere")) if v else 0.0
+
+
+## Il volume dell'acqua e i vetri di ogni acquario (AcquarioVetro) sono due trasparenti con lo stesso centro: i vetri
+## devono ordinarsi davanti (sorting_offset più alto), se no a volte il volume li copre tutti (22 dicembre).
+func _vetri_sopra_l_acqua() -> bool:
+	var ok := true
+	for t in [giallo, blu, misto]:
+		var v := (t as Node).get_node_or_null(^"Vetro")
+		var vetri: GeometryInstance3D = null
+		var volume: GeometryInstance3D = null
+		if v:
+			for c in v.get_children(true):
+				if c.name == &"Vetri":
+					vetri = c
+				elif c.name == &"Volume":
+					volume = c
+		if vetri == null or volume == null:
+			printerr("  %s: mancano i Vetri o il Volume" % t.name)
+			ok = false
+			continue
+		var cv := vetri.global_transform * vetri.get_aabb().get_center()
+		var cw := volume.global_transform * volume.get_aabb().get_center()
+		var davanti := vetri.sorting_offset - volume.sorting_offset - cv.distance_to(cw)
+		if davanti <= 0.0:
+			printerr("  %s: il vetro non sta davanti all'acqua (%.3f m)" % [t.name, davanti])
+			ok = false
+	return ok
 
 
 func _luci_acquari_accese() -> bool:

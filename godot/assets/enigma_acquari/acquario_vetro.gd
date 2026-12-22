@@ -22,6 +22,11 @@ const STILI := {
 	"torbida": preload("res://assets/enigma_acquari/acqua_torbido.tres"),
 	"chiara": preload("res://addons/acqua/presets/stile_1_limpida.tres"),
 }
+## Di quanto i vetri si ordinano davanti al volume (sorting_offset, in metri). Sono due trasparenti con lo
+## stesso centro: alla pari Godot li ordina a caso, e se il volume (ALPHA 1) si disegna dopo copre tutto il
+## vetro: niente calcare, riflessi né sfumatura, solo il colore piatto della luce propria (il blu del giro
+## del collaudo della 0.6.1, 22 dicembre). Così il vetro va sempre sopra l'acqua.
+const VETRO_SOPRA_IL_VOLUME := 0.1
 
 ## Il pelo dell'acqua dell'addon (WaterTankLink, acqua_per_vasca.tscn) di questo acquario.
 @export var acqua: Node3D
@@ -118,6 +123,7 @@ func _costruisci() -> void:
 	_vetro.mesh = cv
 	_vetro.position.y = s.y * 0.5
 	_vetro.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	_vetro.sorting_offset = VETRO_SOPRA_IL_VOLUME
 	_vetro_mat = ShaderMaterial.new()
 	_vetro_mat.shader = VETRO_SHADER
 	var nt := NoiseTexture2D.new()
