@@ -54,6 +54,19 @@ jobs:
         run: |
           bash tools/godot_ci_setup.sh
           echo "$GODOT_BIN_DIR" >> "$GITHUB_PATH"
+          # L'involucro di godot davanti al godot vero: rilancia una volta solo il crash noto del renderer finto
+          # (docs/tecnico/crash_renderer_finto.md); tutto il resto passa com'è.
+          mkdir -p "$HOME/godot-involucro"
+          install -m 755 tools/ci/godot_involucro.sh "$HOME/godot-involucro/godot"
+          echo "$HOME/godot-involucro" >> "$GITHUB_PATH"
+
+      - name: L'involucro di godot rilancia una volta solo il crash noto del renderer finto (prova con un godot finto)
+        if: steps.progetto.outputs.presente == 'si'
+        run: |
+          echo "godot = $(command -v godot)"
+          test "$(command -v godot)" = "$HOME/godot-involucro/godot"
+          godot --version
+          bash tools/ci/prove/involucro/prova_involucro.sh
 
       - name: Versione del gioco
         if: steps.progetto.outputs.presente == 'si'
