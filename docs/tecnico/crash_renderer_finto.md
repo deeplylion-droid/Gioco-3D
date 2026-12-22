@@ -36,7 +36,11 @@ un solo caso. `test_menu` in locale gira 50 volte su 50 senza crollare.
 La sonda è `godot/tests/sonde/corsa_rid.gd`, uno strumento a mano. Un thread crea mesh col RenderingServer; il
 principale, a ogni fotogramma, le libera e cerca una mesh fissa.
 
-- Headless: crolla 3 volte su 3 in pochi secondi, con gli stessi indirizzi della CI e migliaia di «wrong RID» prima.
+- Headless: crolla quasi sempre in pochi secondi, con migliaia di «wrong RID» prima. Il punto del crollo cambia da
+  un giro all'altro. A volte è lo stesso della CI (`[2] 3e9207b`, la ricerca). Altre volte è `[2] 3e91384`, cioè
+  `RID_Alloc::free`: scrive il validatore `0xffffffff` e mette l'indice nella lista libera. È lo stesso bug, dal lato
+  del rilascio. Nella CI si è visto solo `3e9207b`; l'involucro riconosce tutti e due (decisione del coordinatore, 22
+  dicembre), sempre insieme alla riga della versione.
 - Vulkan (llvmpipe, xvfb): 3 volte su 3 nessun crollo, con circa 10 milioni di mesh create e liberate in 20 s.
 
 In un progetto vuoto parte in pochi secondi anche con Vulkan. Il progetto del gioco, su llvmpipe, ci mette minuti.
@@ -57,12 +61,16 @@ Nel codice del gioco non c'è un rimedio vero:
 `tools/ci/godot_involucro.sh`: la Build del gioco lo mette in `$HOME/godot-involucro/godot`, davanti al godot vero
 nel PATH. Regole decise dal coordinatore il 22 dicembre:
 
-- rilancia solo se nell'uscita ci sono tutte e due le righe della firma:
+- rilancia solo se su stderr ci sono tutte e due le righe della firma:
   - `Engine version: Godot Engine v4.7.2.stable.official (ed1daf0bf...`
-  - `[2] 3e9207b (main+3a9207b) - godot() [0x3e9207b]`
+  - `[2] 3e9207b (main+3a9207b) - godot() [0x3e9207b]` (la ricerca) oppure
+    `[2] 3e91384 (main+3a91384) - godot() [0x3e91384]` (il rilascio).
+    Al posto di `godot()` Godot scrive il percorso con cui è stato lanciato: dall'involucro
+    `/home/runner/godot-bin/godot()`. La firma non guarda il percorso. Nel primo push lo guardava, e in CI non
+    avrebbe mai riconosciuto il crash; l'ha trovato la prova con la sonda vera passata dall'involucro.
 - solo esecuzioni `--headless`; le altre passano diritte con `exec`;
 - un solo rilancio, con un `::warning::` che dice il passo (`GITHUB_ACTION`), il comando e la riga della firma;
-- ogni altra uscita resta com'è, compreso il codice d'uscita; stdout e stderr restano separati.
+- ogni altra uscita resta com'è, compreso il codice d'uscita; stdout va diretto, senza pipe (dopo la Build 51039577674, dove un load() aveva superato i 5 ms), e di stderr, che resta stderr, si tiene una copia per cercare la firma.
 
 La prova è `tools/ci/prove/involucro/prova_involucro.sh`, con un godot finto, e gira nella CI a ogni Build.
 

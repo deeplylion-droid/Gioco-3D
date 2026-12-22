@@ -21,11 +21,22 @@ prova() {   # prova <modo> <argomenti> <codice atteso> <giri attesi> <warning at
 	fi
 }
 prova crash "--headless --script x" 0 2 1 "il crash noto rilanciato una volta: il secondo giro va, la prova passa, un ::warning::"
+prova crash_free "--headless --script x" 0 2 1 "il crash noto dal lato del rilascio ([2] 3e91384): rilanciato una volta"
 prova crash_sempre "--headless --script x" 134 2 1 "il crash noto due volte: un solo rilancio, poi resta rosso col suo codice (134)"
 prova altro_crash "--headless --script x" 134 1 0 "un altro signal 11 (altro indirizzo): nessun rilancio"
 prova versione_diversa "--headless --script x" 134 1 0 "stesso indirizzo con un'altra versione di Godot: nessun rilancio"
 prova errore "--headless --script x" 1 1 0 "un test fallito (uscita 1): nessun rilancio, stesso codice"
 prova ok "--headless --script x" 0 1 0 "un'esecuzione buona passa com'è"
 prova crash_sempre "--path x" 134 1 0 "senza --headless (Vulkan, export): passa diritto, nessun rilancio"
+# stderr lungo: passa intero, nello stesso ordine, e resta stderr (stdout resta stdout)
+rm -f "$T/conta"
+MODO=stderr_lungo GODOT_BIN_DIR="$T" bash "$INV" --headless --script x > "$T/out" 2> "$T/err"; c=$?
+MODO=stderr_lungo bash "$T/godot" > "$T/out_vero" 2> "$T/err_vero"
+if [ "$c" = 0 ] && cmp -s "$T/err" "$T/err_vero" && cmp -s <(grep -v '^uscita normale' "$T/out") <(grep -v '^uscita normale' "$T/out_vero") \
+		&& [ "$(grep -c '^ERROR: riga' "$T/err")" = 3000 ]; then
+	echo "  ok    3000 righe d'errore lunghe (3 kB): stderr intero e nell'ordine giusto, stdout a parte"
+else
+	echo "  FALLITO  stderr lungo (uscita $c, righe $(grep -c '^ERROR: riga' "$T/err"))"; falliti=$((falliti + 1))
+fi
 [ "$falliti" -eq 0 ] && echo "RISULTATO: involucro ok" || echo "RISULTATO: $falliti prove fallite"
 exit $(( falliti > 0 ))
