@@ -1,0 +1,70 @@
+extends Node
+## Ambienti-1, 22 dic: prima/dopo della rastrelliera dello stanzino (zaino col manico sul gancio, salvagenti col cordino),
+## da vicino e dagli occhi, luci accese e al buio (solo le luci d'emergenza rosse e quella dello zaino).
+## Uso: xvfb-run ... --script res://tests/run.gd -- res://tests/collaudo/scatti_rastrelliera.gd <cartella>
+var cam: Camera3D
+var cart := ""
+
+
+func _ready() -> void:
+	_run.call_deferred()
+
+
+func _run() -> void:
+	cart = OS.get_cmdline_user_args()[1]
+	DirAccess.make_dir_recursive_absolute(cart)
+	Game.pause_on_focus_loss = false
+	GameState.save_to_disk = false
+	Grafica.salva_su_disco = false
+	Grafica.applica_preset("alto")
+	var sc := (load("res://scenes/interni/interni.tscn") as PackedScene).instantiate()
+	sc.set(&"risveglio_animato", false)
+	get_tree().root.add_child(sc)
+	for i in 60:
+		await get_tree().process_frame
+	if GameState.player:
+		GameState.player.process_mode = Node.PROCESS_MODE_DISABLED
+		GameState.player.visible = false
+	cam = Camera3D.new()
+	cam.fov = 75.0
+	sc.add_child(cam)
+	cam.current = true
+	var zaino := sc.get_node("Zaino") as Node3D
+	var luce := sc.get_node("LuceZaino") as Node3D
+	var dopo := {"z": zaino.position, "l": luce.position}
+	var anelli: Array[Node3D] = []
+	for n in ["salvagente_rastrelliera_1", "salvagente_rastrelliera_2"]:
+		anelli.append(sc.find_child(n, true, false) as Node3D)
+	var corde := sc.find_children("cordino_*", "MeshInstance3D", true, false)
+	print("SR: zaino %s, corde %d" % [zaino.global_position, corde.size()])
+	var luci := sc.find_children("*", "Light3D", true, false)
+	var viste := [["vicino", Vector3(13.85, 1.25, -8.45), Vector3(14.75, 1.05, -8.45)],
+			["vicino_ganci", Vector3(14.05, 1.45, -7.95), Vector3(14.72, 1.25, -7.9)],
+			["occhi_stanzino", Vector3(12.4, 1.6, -9.6), Vector3(14.6, 1.1, -8.4)],
+			["occhi_davanti", Vector3(13.1, 1.6, -8.4), Vector3(14.6, 1.1, -8.4)]]
+	for fase in ["prima", "dopo"]:
+		var prima: bool = fase == "prima"
+		zaino.position = Vector3(14.537, 0.72, -8.43) if prima else dopo["z"]
+		luce.position = Vector3(13.6, 2.45, -8.43) if prima else dopo["l"]
+		for a in anelli:
+			a.global_position.y += 0.15 if prima else -0.15 if fase == "dopo" and a.has_meta(&"su") else 0.0
+			if prima:
+				a.set_meta(&"su", true)
+		for c in corde:
+			(c as Node3D).visible = not prima
+		for buio in [false, true]:
+			for l in luci:
+				var lu := l as Light3D
+				if not lu.has_meta(&"era"):
+					lu.set_meta(&"era", lu.visible)
+				var tiene: bool = lu.name == "LuceZaino" or "emergenza" in String(lu.get_path()).to_lower()
+				lu.visible = lu.get_meta(&"era") and (not buio or tiene)
+			for v in viste:
+				cam.global_position = v[1]
+				cam.look_at(v[2])
+				for i in 30:
+					await get_tree().process_frame
+				var f := "%s/%s_%s_%s.jpg" % [cart, v[0], "buio" if buio else "accese", fase]
+				get_viewport().get_texture().get_image().save_jpg(f, 0.9)
+				print("SR: ", f)
+	get_tree().quit()
