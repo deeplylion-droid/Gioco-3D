@@ -1,0 +1,52 @@
+extends Node
+## Ambienti-1, 22 dic: il quadrato nero intorno all'oblò della parete ovest della sala (collaudo, da (-19,5, 1,6, -6)).
+const PARTI_SALA := preload("res://tests/collaudo/parti_sala.gd")
+var ps
+func _ready() -> void:
+	_run.call_deferred()
+func _scatta(cam: Camera3D, nome: String) -> void:
+	for i in 40:
+		await get_tree().process_frame
+	get_viewport().get_texture().get_image().save_jpg("/tmp/claude-0/s/560149922674/scratchpad/oblo/%s.jpg" % nome, 0.9)
+	print("OB: scatto ", nome)
+func _run() -> void:
+	Game.pause_on_focus_loss = false
+	GameState.save_to_disk = false
+	Grafica.salva_su_disco = false
+	Grafica.applica_preset("alto")
+	Engine.set_meta(&"precarica_torre_spento", true)
+	ps = PARTI_SALA.new()
+	ps.raggio = 22.0
+	var radice: Node3D = await ps.carica(get_tree(), ["Sala", "LuciSala", "Vasche", "Piscina", "Gioco/EnigmaAcquari"])
+	ps.giocatore.process_mode = Node.PROCESS_MODE_DISABLED
+	ps.giocatore.visible = false
+	var cam := Camera3D.new()
+	radice.add_child(cam)
+	cam.current = true
+	var p := Vector3(-19.5, 1.6, -6)
+	# chi ha geometria nel quadrato del foro (parete x = -20, y 1-2, z -8..-4)
+	var q := AABB(Vector3(-20.3, 1.0, -8.0), Vector3(0.6, 1.0, 4.0))
+	for n in radice.find_children("*", "GeometryInstance3D", true, false):
+		var g := n as GeometryInstance3D
+		var b := g.global_transform * g.get_aabb()
+		if b.intersects(q) and b.size.length() < 200:
+			print("OB: nel quadrato %s c=%s s=%s" % [radice.get_path_to(g), b.get_center(), b.size])
+	cam.global_position = p
+	cam.rotation = Vector3(deg_to_rad(10.0), deg_to_rad(90.0), 0)
+	ps.raggio = 1000.0
+	ps.accendi(p, p)
+	await _scatta(cam, "prova_base")
+	for n in radice.find_children("*", "GeometryInstance3D", true, false):
+		var g := n as GeometryInstance3D
+		var b := g.global_transform * g.get_aabb()
+		if g.visible and b.intersects(q) and b.size.length() < 200 and not String(g.name).begins_with("sala_pareti"):
+			if g is MultiMeshInstance3D:
+				var mm := (g as MultiMeshInstance3D).multimesh
+				for i in mm.instance_count:
+					var o: Vector3 = g.global_transform * mm.get_instance_transform(i).origin
+					if o.distance_to(Vector3(-20, 1.7, -6)) < 1.0:
+						print("OB: istanza %s #%d o=%s" % [g.name, i, o])
+			g.visible = false
+			await _scatta(cam, "senza_" + String(g.name))
+			g.visible = true
+	get_tree().quit()
