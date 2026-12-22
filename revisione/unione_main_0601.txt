@@ -30,7 +30,12 @@ Controlli sulla candidata aa45fca988f757a54b05b2f874d9d8023f078c6e (lavoro/candi
 - Nota: la Build del ramo della rastrelliera (50957206860, bdd56a9c) è caduta una volta al passo «Test del menu» per
   un crash nativo (signal 11) in water_manager.gd:111 durante il caricamento a thread di Nuova partita; rilanciata
   una volta, verde. Crash raro e preesistente (water_manager non è cambiato): è il primo lavoro tecnico dopo la 0.6.1.
-- Collaudo: DA COMPLETARE.
+- Collaudo: «COLLAUDO SUPERATO» sulla aa45fca9 (lavoro/collaudo-0500 c43d8b36, docs/collaudo/candidata_0601/): la
+  rastrelliera da vicino e dagli occhi, accese e al buio, senza distacchi, e lo zaino preso dagli occhi («Raccolto:
+  Zaino-pompa»); i tre vetri degli acquari a 0,6, 2,4 e 6,5 m, accese e al buio, col blu che ha calcare e riflessi
+  come il giallo; le rotelle col disegno e il tasto (E e X); il pulsante del parco nella stessa posizione e 0 WARNING
+  «inconsistent»; il titolo «Capitolo 1 · demo 0.6.1»; Nuova partita e F9 di risalita, pozze e sala al buio con
+  morte e ripartenza, 0 SCRIPT ERROR.
 
 Note della Release in docs/release/v0.6.1.md.
 
