@@ -1,0 +1,39 @@
+Giro del capitolo 0.6.1 sulla 9f510e4a (collaudo, 21-22 dicembre), una passata, circa 5 ore e 15.
+
+BLOCCANTI: nessuno.
+
+DIFETTI: nessuno trovato.
+
+DA GUARDARE (non bloccanti):
+1. Sala, guardando verso ovest da (-19,5, 1,6, -6): un oblò alto sulla parete piastrellata dentro un quadrato nero
+   (da_guardare_oblo_quadrato_nero_sala.jpg). Scattato con la sala per parti: potrebbe essere il fondo buio della vasca
+   dietro l'oblò o un buco. Da guardare nel gioco intero.
+
+GIÀ CORRETTI / NON DIFETTI:
+- WARNING «Adding 'sala_pulsante_portello…' as child to 'PulsanteParco'» (infermeria_gioco.gd:543): già corretto in 6b800ccf.
+- percorri_risalita: lo ferma la grata di C2 (scelta dell'utente); il test va aggiornato (ambienti-1).
+- Oblò del personale della Risalita: lo stacco di 2 cm è voluto; di sbieco e radente non passa luce.
+- Il cielo in alcune viste della passata 2 viene dalle zone vicine non caricate (scatti per parti); nel gioco intero
+  controllo_cielo dà 0 posti con il cielo su 686.
+
+PASSATA 1 (senza schermo):
+- controllo_cielo: 686 posti, 0 con il cielo (18 dalla cupola, voluti), 0 fessure sottili; torre e tunnel ok.
+- controllo_varchi: ok; margini: i passaggi più stretti hanno ancora 37-84 cm per lato passando in mezzo.
+- controllo_posizionamento: 0 da correggere, 0 nuovi, 64 già noti.
+- testa.py (sala inizio e aperto): solo mobili accanto alla strada con la loro collisione.
+- distanze.py: torre, inseguimento, sottomarino 0 staccati (esclusi i galleggianti sull'acqua); sala risolta 101
+  segnalati, quasi tutti i pezzi della nicchia dell'oblò del personale (voluto, vedi sopra).
+- registro: nessun tipo di ERROR o WARNING nuovo rispetto ai log della 0.6.0.
+
+PASSATA 2 (dagli occhi, materiali e luci veri, zona per zona, neon fermi e fulmine fermo):
+- interni accesi 20, tecnici accesi 40, risalita al buio 24, sala risolta al buio 32, torre 28, inseguimento 16,
+  sottomarino 40, sala accesa 44 viste: 0 SCRIPT ERROR, niente di sospeso, compenetrato o bucato.
+
+PASSATA 3 (confronto con la 0.6.0, 2fa67e0b, stesse camere):
+- interni (spogliatoi compresi): luminosità media -0,1 su 255; i punti molto bui lo sono uguali nella 0.6.0.
+  Tempi: 757 ms per fotogramma contro 797 (llvmpipe), cioè 5% meglio.
+- sala pompe: luminosità +0,04 su 255; tempi 662 ms contro 648 (+2%).
+- torre: non confrontata, per stare nelle 6 ore.
+
+REVISIONE (prima 2fa67e0b, dopo c3a3adc5): stella dagli occhi uguale; nicchie dalla grata uguali e senza cielo;
+torre: anello del tirante a 16 lati non più largo intorno al tirante, manicotto ora attaccato al tubo, intaglio uguale.
