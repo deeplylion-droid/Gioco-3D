@@ -19,7 +19,18 @@ varchi, spazio per la testa, staccati, 248 vedute dagli occhi coi materiali veri
 difetto. Il mio controllo indipendente dei fogli ha trovato due punti non guardati (corridoio del fiume senza la
 Risalita caricata: rifatti, a posto), la rastrelliera e il vetro blu degli acquari: corretti in questa candidata.
 
-DA COMPLETARE: esiti della Build del gioco 50960781709, della Prova su Vulkan 50960781723 e del collaudo della candidata.
+Controlli sulla candidata aa45fca988f757a54b05b2f874d9d8023f078c6e (lavoro/candidata-0601):
+- Build del gioco, run 50960781709: verde, 163 passi success e 1 saltato (03:11 → 05:32 UTC; il passo della Release
+  è saltato perché non è main), compresi «Pezzi staccati dentro i modelli generati», «Disegni dei comandi», il test
+  dell'enigma degli acquari col controllo nuovo del vetro, il passo nuovo «La strada a piedi…» e l'esportazione.
+- Prova su Vulkan, run 50960781723: verde al primo tentativo (03:11 → 04:56 UTC). Le cinque partenze (fiume,
+  inseguimento, torre, tunnel e primo_avvio dal titolo con la qualità automatica) arrivano, muoiono, riarrivano e
+  restano 300 fotogrammi; i tre debug con 0 oggetti liberati e 0 ERROR: BUG; test_strati_luci ok; rss massimo
+  14,5 GB dentro il recinto; nel log del primo_avvio 0 SCRIPT ERROR.
+- Nota: la Build del ramo della rastrelliera (50957206860, bdd56a9c) è caduta una volta al passo «Test del menu» per
+  un crash nativo (signal 11) in water_manager.gd:111 durante il caricamento a thread di Nuova partita; rilanciata
+  una volta, verde. Crash raro e preesistente (water_manager non è cambiato): è il primo lavoro tecnico dopo la 0.6.1.
+- Collaudo: DA COMPLETARE.
 
 Note della Release in docs/release/v0.6.1.md.
 
