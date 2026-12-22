@@ -1,0 +1,27 @@
+Unione della 0.6.1 «la revisione» in main (candidata aa45fca9)
+
+Dentro, rispetto alla 0.6.0 (la revisione dei difetti di tutto il capitolo chiesta dall'utente il 17 dicembre):
+- i pezzi staccati dentro i modelli: controllo nuovo nella CI (tools/ci/controllo_isole.py, «Pezzi staccati dentro i
+  modelli generati»), 92 pezzi staccati di più di 5 mm corretti nel gioco montato (sala, interni, tecnici, torre,
+  risalita), quelli voluti scritti col motivo in tools/ci/isole_ammesse.txt e isole_appoggiate.txt;
+- la lampada dei tornelli appesa sotto l'ordinata (era dentro il tubo delle docce) con la sua luce rimasta dov'era;
+- la rastrelliera dello stanzino: zaino-pompa appeso per il manico, i due salvagenti legati col cordino al gancio
+  (Posa.appendi_per);
+- il vetro degli acquari sempre davanti al volume dell'acqua (sorting_offset), col controllo in test_acquari;
+- le pulizie: l'owner del pulsante del parco dell'infermeria (niente più WARNING «inconsistent»), il disegno delle
+  rotelle solo per le rotelle della loro cassaforte, il disegno giusto per i testi di GRUPPI nel giro delle zone;
+- controlli più severi: forme sui colori accese almeno 43, test_acquari che aspetta la torre pronta, percorri_risalita
+  sulla strada di oggi e nella build;
+- nel GDD la revisione e le scelte prese durante la revisione.
+
+Il giro del collaudo di tutto il capitolo (9f510e4a, una passata, ~5 h 15, lavoro/collaudo-0500 3099c339): cielo,
+varchi, spazio per la testa, staccati, 248 vedute dagli occhi coi materiali veri, confronto con la 0.6.0; nessun
+difetto. Il mio controllo indipendente dei fogli ha trovato due punti non guardati (corridoio del fiume senza la
+Risalita caricata: rifatti, a posto), la rastrelliera e il vetro blu degli acquari: corretti in questa candidata.
+
+DA COMPLETARE: esiti della Build del gioco 50960781709, della Prova su Vulkan 50960781723 e del collaudo della candidata.
+
+Note della Release in docs/release/v0.6.1.md.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01Ub9Z8mJaiFbdfRfYi8QhGz
