@@ -57,6 +57,8 @@ uniform vec3 mem_min = vec3(0.0);
 uniform vec3 mem_misura = vec3(1.0);
 /** la riga del mare: quattro quote nel mondo (m), la prima e' quella viva, le altre righe vecchie; -1000 = niente */
 uniform vec4 marea = vec4(-1000.0);
+/** salita della riga (m per m) lungo x e z: la nave era storta quando si allago' */
+uniform vec2 marea_pende = vec2(0.0);
 uniform float marea_forza : hint_range(0.0, 1.0) = 1.0;
 /** lei: 0..1, quanto e' arrivata in questa zona (Superfici.presenza) */
 uniform float presenza : hint_range(0.0, 1.0) = 0.0;
@@ -365,7 +367,8 @@ void sup_pozza(inout Sup s) {
 
 // LA RIGA DEL MARE: dritta e morbida, con sotto un cambiamento vero (piu' scuro, verdino, lucido). Mai un tracciato a denti.
 void sup_marea(inout Sup s) {
-	float d = marea.x - s.p.y;                      // positivo sotto
+	float y = s.p.y - dot(s.p.xz, marea_pende);
+	float d = marea.x - y;                      // positivo sotto
 	if (d < -0.3) {
 		return;
 	}
@@ -377,7 +380,7 @@ void sup_marea(inout Sup s) {
 	float grana = mix(0.6, 1.0, s.n2) * mix(0.5, 1.0, s.macro);
 	float sale = 0.0;
 	for (int k = 0; k < 4; k++) {
-		float e = marea[k] - s.p.y;
+		float e = marea[k] - y;
 		float largo = max(k == 0 ? 0.016 : 0.009, s.px);
 		sale = max(sale, exp(-pow(e / largo, 2.0)) * (k == 0 ? 1.0 : 0.3));
 	}

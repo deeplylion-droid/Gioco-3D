@@ -65,6 +65,11 @@ const RICETTE := {
 	"piastrelle_pavimento": {"strato": "mattonelle_25", "tinta": Color(0.40, 0.40, 0.38), "fuga": Color(0.20, 0.19, 0.17), "rotte": 0.05, "mancanti": 0.006},
 	"piastrelle_doccia": {"strato": "mattonelle_12", "tinta": Color(0.46, 0.50, 0.49), "fuga": Color(0.27, 0.27, 0.24)},
 	"piastrelle_verdi": {"strato": "mattonelle_12", "tinta": Color(0.13, 0.26, 0.18), "fuga": Color(0.21, 0.21, 0.18)},
+	"vernice_rossa": {"strato": "vernice", "tinta": Color(0.50, 0.15, 0.14), "lucido": -0.06, "usura": 0.004},
+	"vernice_gialla": {"strato": "vernice", "tinta": Color(0.46, 0.38, 0.14), "lucido": -0.04, "usura": 0.004},
+	"metallo_grezzo": {"strato": "zinco", "tinta": Color(0.42, 0.42, 0.41), "metallo": 0.55, "lucido": 0.10},
+	"gomma_nera": {"strato": "plastica", "tinta": Color(0.12, 0.12, 0.12), "lucido": 0.15},
+	"legno_panca": {"strato": "legno", "tinta": Color(0.24, 0.17, 0.12), "lucido": 0.1},
 	# tecnici
 	"lamiere_rivettate": {"strato": "vernice", "tinta": Color(0.36, 0.34, 0.33), "lucido": 0.08, "pannelli": true},
 	"cemento_bagnato": {"strato": "cemento", "tinta": Color(0.33, 0.31, 0.29), "lucido": -0.10},
@@ -116,8 +121,9 @@ static func materiale(nome: String, zona := "", extra := {}) -> ShaderMaterial:
 	for k in ric:
 		if not k in ["strato", "sotto", "passo"]:
 			m.set_shader_parameter(k, ric[k])
-	for k in _zone.get(zona, {}):
-		m.set_shader_parameter(k, _zone[zona][k])
+	for z in _madri(zona):
+		for k in _zone.get(z, {}):
+			m.set_shader_parameter(k, _zone[z][k])
 	m.set_meta(&"zona", zona)
 	m.set_meta(&"superficie", ric["passo"])
 	_cache[chiave] = m
@@ -144,6 +150,57 @@ static func passo(nome: String) -> StringName:
 ## Il colore medio vero della superficie: per la cottura della luce, le particelle, le schegge.
 static func colore_medio(nome: String) -> Color:
 	return ricetta(nome).get("tinta", Color(0.5, 0.5, 0.5))
+
+
+## Un materiale semplice col colore medio e la ruvidita' della ricetta, senza texture: quello che resta nei modelli importati e
+## quello che si cuoce nella luce.
+static func nudo(nome: String) -> StandardMaterial3D:
+	var r := ricetta(nome)
+	var m := StandardMaterial3D.new()
+	m.resource_name = nome
+	m.albedo_color = r["tinta"]
+	m.metallic = r.get("metallo", 0.0)
+	m.roughness = 0.6
+	return m
+
+
+## VoxelGI legge solo i BaseMaterial3D: uno ShaderMaterial entra BIANCO. Prima di cuocere: var c = Superfici.per_cottura(radice);
+## dopo: Superfici.fine_cottura(c).
+static func per_cottura(radice: Node) -> Array:
+	var tolti := []
+	var nudi := {}
+	for x in radice.find_children("*", "MeshInstance3D", true, false):
+		var mi := x as MeshInstance3D
+		if mi.mesh == null:
+			continue
+		if _nostro(mi.material_override):
+			tolti.append([mi, -1, mi.material_override])
+			mi.material_override = _nudo_di(mi.material_override, nudi)
+		for i in mi.mesh.get_surface_count():
+			var m := mi.get_surface_override_material(i)
+			if _nostro(m):
+				tolti.append([mi, i, m])
+				mi.set_surface_override_material(i, _nudo_di(m, nudi))
+	return tolti
+
+
+static func fine_cottura(tolti: Array) -> void:
+	for t in tolti:
+		if t[1] < 0:
+			t[0].material_override = t[2]
+		else:
+			t[0].set_surface_override_material(t[1], t[2])
+
+
+static func _nostro(m: Material) -> bool:
+	return m is ShaderMaterial and m.has_meta(&"zona")
+
+
+static func _nudo_di(m: ShaderMaterial, nudi: Dictionary) -> StandardMaterial3D:
+	if not nudi.has(m):
+		nudi[m] = nudo(m.resource_name)
+		nudi[m].albedo_color = m.get_shader_parameter(&"tinta")
+	return nudi[m]
 
 
 ## Mette le superfici nuove su tutte le mesh sotto `radice` il cui materiale importato ha una ricetta. `salta`: nomi da lasciare.
@@ -175,12 +232,13 @@ static func piani(mi: GeometryInstance3D, quote: Array) -> void:
 	mi.set_instance_shader_parameter(&"piani", _quattro(quote))
 
 
-## La riga del mare in una zona: da una a quattro quote nel mondo (m), la prima e' quella viva. [] la toglie.
-static func marea(zona: String, quote: Array, forza := 1.0) -> void:
+## La riga del mare in una zona: da una a quattro quote nel mondo (m), la prima e' quella viva. [] la toglie. Se la nave si e'
+## allagata storta: `pende` = metri di salita per metro lungo x e z, misurati da `da`.
+static func marea(zona: String, quote: Array, forza := 1.0, pende := Vector2.ZERO, da := Vector3.ZERO) -> void:
 	var v := Vector4(-1000, -1000, -1000, -1000)
 	for i in mini(quote.size(), 4):
-		v[i] = quote[i]
-	zona_imposta(zona, {&"marea": v, &"marea_forza": forza})
+		v[i] = quote[i] - pende.dot(Vector2(da.x, da.z))
+	zona_imposta(zona, {&"marea": v, &"marea_forza": forza, &"marea_pende": pende})
 
 
 ## Quanto e' arrivata lei in una zona, 0..1. Falla salire solo quando il giocatore non guarda.
@@ -188,9 +246,29 @@ static func presenza(zona: String, valore: float) -> void:
 	zona_imposta(zona, {&"presenza": clampf(valore, 0.0, 1.0)})
 
 
+## La memoria cotta di una zona (addons/superfici/memorie/<zona>.tres). `dove` = posizione nel mondo della radice della zona
+## (le zone non sono girate).
+static func memoria_di(zona: String, dove := Vector3.ZERO) -> bool:
+	var f := "res://addons/superfici/memorie/%s.tres" % zona.replace("/", "_")
+	if not NUOVE or not ResourceLoader.exists(f):
+		return false
+	var m: MemoriaZona = load(f)
+	memoria(zona, m.volume(), AABB(m.minimo + dove, m.misura))
+	return true
+
+
 ## La memoria di una zona: volume 3D e la scatola che copre nel mondo.
 static func memoria(zona: String, volume: Texture3D, scatola_mondo: AABB) -> void:
 	zona_imposta(zona, {&"memoria": volume, &"mem_min": scatola_mondo.position, &"mem_misura": scatola_mondo.size})
+
+
+## "interni/corridoio" -> ["interni", "interni/corridoio"]: una stanza prende quello della sua zona, poi il suo.
+static func _madri(zona: String) -> PackedStringArray:
+	var v := PackedStringArray()
+	var pezzi := zona.split("/")
+	for i in pezzi.size():
+		v.append("/".join(pezzi.slice(0, i + 1)))
+	return v
 
 
 ## Un parametro qualunque a tutti i materiali di una zona, anche a quelli che nasceranno dopo.
@@ -200,7 +278,7 @@ static func zona_imposta(zona: String, parametri: Dictionary) -> void:
 	(_zone[zona] as Dictionary).merge(parametri, true)
 	for c in _cache:
 		var m: ShaderMaterial = _cache[c]
-		if m.get_meta(&"zona") == zona:
+		if zona in _madri(m.get_meta(&"zona")):
 			for k in parametri:
 				m.set_shader_parameter(k, parametri[k])
 
@@ -250,21 +328,22 @@ static func scatola(misure: Vector3) -> ArrayMesh:
 	b.size = misure
 	var m := ArrayMesh.new()
 	m.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, b.get_mesh_arrays())
-	return con_bordi(m)
+	return conbordi(m)
 
 
 ## La mesh coi triangoli separati e, in CUSTOM0, la distanza di ogni punto dai tre lati del triangolo (m): positiva se il lato
 ## e' uno spigolo vivo, negativa se e' un angolo rientrante, 9 se e' in piano; w = 1. Solo per l'architettura: 16 byte a vertice.
-static func con_bordi(mesh: Mesh) -> ArrayMesh:
+static func conbordi(mesh: Mesh) -> ArrayMesh:
 	var out := ArrayMesh.new()
 	for s in mesh.get_surface_count():
-		out.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, _bordi(mesh.surface_get_arrays(s)), [], {},
+		out.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, bordi(mesh.surface_get_arrays(s)), [], {},
 				Mesh.ARRAY_CUSTOM_RGBA_FLOAT << Mesh.ARRAY_FORMAT_CUSTOM0_SHIFT)
 		out.surface_set_material(s, mesh.surface_get_material(s))
 	return out
 
 
-static func _bordi(a: Array) -> Array:
+## Gli array di una superficie coi triangoli separati e CUSTOM0 (vedi con_bordi).
+static func bordi(a: Array) -> Array:
 	var V: PackedVector3Array = a[Mesh.ARRAY_VERTEX]
 	var N: PackedVector3Array = a[Mesh.ARRAY_NORMAL]
 	var I := PackedInt32Array()
