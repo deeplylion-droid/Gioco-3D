@@ -23,6 +23,8 @@ extends Node
 ## Vedi addons/audio/README.md.
 
 signal volume_cambiato(chiave: String, valore: float)
+## Un suono è partito: il suo nome e da dove (null = addosso al giocatore). Lo ascoltano le didascalie.
+signal suono_partito(nome: StringName, dove: Variant)
 
 const Catalogo := preload("res://addons/audio/catalogo.gd")
 
@@ -347,6 +349,7 @@ func suona(nome: StringName, dove: Variant = null, volume_db := 0.0, tono := 1.0
 	_avvia(player)
 	conteggio[nome] = int(conteggio.get(nome, 0)) + 1
 	ultimo_suono = nome
+	suono_partito.emit(nome, dove if in_3d else null)
 	return player
 
 
@@ -2432,6 +2435,7 @@ class CantoPrima:
 		vic.volume_db = -80.0
 		a._avvia(lon)
 		a._avvia(vic)
+		a.suono_partito.emit(VICINO, vic.global_position)
 		a.conteggio[LONTANO] = int(a.conteggio.get(LONTANO, 0)) + 1
 
 	func _volumi(vetro: bool) -> void:

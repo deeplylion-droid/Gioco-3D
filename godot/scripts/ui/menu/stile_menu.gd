@@ -135,7 +135,8 @@ static func etichetta(testo: String, font: Font, dimensione: int, colore := TEST
 	var l := Label.new()
 	l.text = testo
 	l.add_theme_font_override("font", font)
-	l.add_theme_font_size_override("font_size", dimensione)
+	# (i titoli non crescono: a 150% i testi piccoli diventano grandi, non grandissimi)
+	l.add_theme_font_size_override("font_size", TreMani.misura(dimensione) if dimensione < 30 else dimensione)
 	l.add_theme_color_override("font_color", colore)
 	return l
 
