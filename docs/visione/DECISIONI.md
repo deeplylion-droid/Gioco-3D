@@ -69,6 +69,24 @@ settimo letto nei camerini, il posto vuoto in platea, il cerchio aperto del fina
     obbligatorio; mai una chiave; nel finale compaiono tutti insieme. Se leggi con l'acqua di lei, legge anche lei.
 23. **Le due righe sui muri:** la mano dei bambini a 85 cm porta sempre dalla parte giusta; dal raccordo in poi ce n'è una a 2,30 m. Mai spiegate.
 
+24. **L'apertura è una nascita, e ogni cosa che ti spaventa nei primi dieci minuti è una gentilezza:** un nastro d'acqua ti tiene per mano, un
+    televisore acceso ti fa compagnia, il bagnino ti soffia in bocca, le tue scarpe aspettano in fondo a una fila di sei paia piccole. Mai detto.
+25. **La traversata** (minuto 9): il mare copre la cupola, lei ci passa sopra e suona il vetro, la bambola viene girata verso di te. Una volta sola, mai
+    citata. L'occhio nella cupola è un'altra cosa: si vede una volta sola, al portone (squadra sala).
+26. **Nell'acqua succede prima:** il riflesso la mostra mentre esce, tre secondi e mezzo in anticipo. L'ultimo riflesso del gioco mostra il settimo
+    posto, occupato da te.
+27. **Canta dal primo secondo**, sotto la pioggia, impossibile da sentire finché la pioggia non tace.
+28. **Una luna per ogni notte** in cui il giocatore è stato via davvero; una sola è rosa.
+
+## Chi monta le scene di più squadre
+| Scena | La monta | Consegnano i pezzi |
+|---|---|---|
+| Risveglio e squalo | apertura (`risveglio_squalo.gd`) | bambini-squalo (GLB, JSON), mani, post-camera, interni, audio |
+| Traversata | apertura | atmosfera, luce, sala, audio, bambini-squalo |
+| Soglia della sala | sala | apertura, luce, atmosfera |
+| Presa e morte | jilly-mente (`morte_lei.gd`); regista per la ripartenza | mani, post-camera, jilly-corpo, audio, interfaccia |
+| Finale coi bambini | tunnel | bambini-squalo, post-camera, mani, materiali (pastello bianco), audio |
+
 ## Quanto, e quando
 - **Il valore predefinito è il silenzio.** Ogni zona ha una scena madre, una cartolina, un riposo. Se una zona ha tre scene madri, due si tolgono.
 - Lei intera si vede meno di quattro minuti prima dell'atto IV. Le facce aperte dei bambini meno di due secondi l'una.

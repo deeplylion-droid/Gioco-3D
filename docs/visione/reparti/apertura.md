@@ -5,7 +5,7 @@ Reparto `apertura`, 24 dicembre 2026, sulla 0.6.1. Percorsi relativi a `godot/`.
 ## 1. Diagnosi
 
 1. **Ottantadue secondi senza toccare niente** (M, dal clic al primo passo): spot 44,6 s, nero, caricamento, nero, 17,3 s di scena (`risveglio_squalo.gd:103`). Lo spot finisce sulla cosa più forte che abbiamo, l'occhio, e subito dopo c'è una percentuale che sale a 100 (`caricamento.gd:20`, `:134-147`). L'ipnosi muore lì.
-2. **Lo spot non promette niente.** Nove inquadrature di posti vuoti (`scenes/spot/spot_inquadrature.json`), belle, e nessuna lascia un seme. Mezzo minuto dopo arriva uno squalo che non c'entra.
+2. **Lo spot promette, e poi nessuno mantiene.** «Jilly ama i bambini. Li terrà al sicuro. Per sempre.» (`scenes/spot/spot_inquadrature.json`, frase 6). È la frase più bella del gioco, e mezzo minuto dopo arriva uno squalo che non c'entra. Nelle nove inquadrature non c'è una cosa sola da ritrovare a bordo.
 3. **Lo squalo ce l'hai davanti.** Ti svegli già girato dalla sua parte (tu a x 14,5, lui a 16,05, sguardo a est): tre lampi te lo mostrano tre volte dallo stesso verso. Fa più paura quello che hai alle spalle.
 4. **Non sei nessuno.** Ti alzi con le scarpe già ai piedi, e lo zaino sparisce con `queue_free()` (`pack_pickup.gd:43`). In cinque minuti non scopri una cosa di te.
 5. **La sala si apre come un garage.** La serranda sale a 0,12 (`interni.gd:136`) e dietro c'è un rettangolo nero: luminanza media 12,7 su 255, il 67% dei punti sotto 10 (M, `sala_accesa_00`, g005_n). Il fuoco finisce a 14 m (`impostazioni_grafiche.gd:506`), il lampo è tagliato al 40% (`luci_bianche.gd`) e arriva a caso (`tempesta.gd:17`). Eppure dalla stessa porta il render del 15 ottobre (`docs/proposte/ambiente/sala/sala_cycles_vasca_ingresso.jpg`) toglie il fiato.
@@ -16,9 +16,9 @@ Reparto `apertura`, 24 dicembre 2026, sulla 0.6.1. Percorsi relativi a `godot/`.
 
 ## 2. La visione
 
-> Una pubblicità ti promette che a bordo qualcuno si prenderà cura di te. Poi apri gli occhi, e qualcuno lo sta facendo.
-> Un nastro d'acqua ti tiene per mano. Un televisore acceso ti fa compagnia. Un bagnino ti soffia in bocca. Le tue scarpe aspettano in fila con altre sei paia, piccole. **Ogni cosa che ti spaventa, in questi dieci minuti, è una gentilezza.**
-> Poi esci sotto una cupola grande come una piazza, e il mare ci passa sopra. Nel mare passa lei. Suona il vetro con le dita. E prima di andarsene ti gira la bambola dalla tua parte, come si fa quando arriva un ospite.
+> «Jilly ama i bambini. Li terrà al sicuro. Per sempre.» La pubblicità finisce, apri gli occhi, e qualcuno ti sta tenendo per mano.
+> Un nastro d'acqua, stretto al polso. Un televisore lasciato acceso perché non fossi solo. Un bagnino che ti soffia in bocca. Le tue scarpe, in fila con altre sei paia, piccole. **Ogni cosa che ti spaventa, in questi dieci minuti, è una gentilezza.**
+> Poi esci sotto una cupola grande come una piazza, e il mare ci passa sopra. Nel mare passa lei. Suona il vetro con le dita. E prima di andarsene volta la bambola dalla tua parte, come si fa quando arriva un ospite.
 
 **Sotto, mai detto: l'apertura è una nascita.** L'acqua che esce dai polmoni, il primo fiato, i primi passi scalzi, le scarpe allacciate da altri, una luce lasciata accesa, una ninna nanna. Il settimo bambino sei tu.
 
@@ -35,16 +35,16 @@ Reparto `apertura`, 24 dicembre 2026, sulla 0.6.1. Percorsi relativi a `godot/`.
 | 0:00 | La crepa, l'acqua, si affonda verso un televisore acceso sul fondo (`menu`, 3.4). La sala comincia a caricarsi | silenzio, poi acqua | un tasto accorcia |
 | 0:04 | Lo spot, inquadrature 1-4, coi semi di 3.5 | sigla pulita, speaker | tenere premuto salta |
 | 0:23 | **Nuova.** Il bagnino, un uomo in un costume da squalo coi calzoncini rossi, preme tre volte sul petto di un pupazzo, gli soffia in bocca, pollice in su | «And our lifeguard never takes a break!» | camera dello spot |
-| 0:27 | Jilly saluta. In primo piano, di spalle, sei cappellini da festa e una settima sedia, da adulto, vuota | «Jilly…» com'è oggi | |
+| 0:27 | Jilly saluta. In primo piano, di spalle, sei cappellini da festa e una settima sedia, da adulto, vuota | «…Li terrà al sicuro. Per sempre.» | |
 | 0:40 | Il guasto. Per quattro fotogrammi i sei cappellini sono voltati verso di te | sigla rovinata | |
 | 0:46 | L'occhio | la sigla si ferma alla sesta nota | |
 | 0:51 | L'immagine si schiaccia in una riga bianca. La riga, piano, si inclina, fin quasi in piedi. Il televisore era dritto: sei tu che stai per terra, su un fianco. Diventa un punto, il punto muore | *tunf* del tubo; il suono esce dalla scatola e diventa la nave | |
 | 0:52,6 | Nero, tre secondi, l'unico dell'apertura | dentro la testa, a bocca chiusa, qualcuno canticchia sei note (`audio`) | |
 | 0:55,6 | Apri gli occhi. Una luce rosa. Non viene dal televisore, che è spento a un palmo da te: viene dalla tua mano. Un nastro d'acqua ti stringe il polso, tre giri | la prima boccata apre il mondo | **primo comando: lo sguardo**, ±14° e ±8° |
 | 0:57 | Il nastro lascia un dito alla volta e scivola via, dietro di te. Nel vetro spento lo vedi andarsene per il corridoio. La sua luce passa in mezzo a **due piedi**. Grandi. Poi sotto la porta. Buio | acqua che striscia | se ti muovi, nel vetro si muove una sagoma: sei tu |
-| 1:01 · 1:03 · 1:05,5 | I tre lampi di oggi, nel vetro, alle tue spalle: a 2,8 metri, a 1,7, a 0,6. Ogni suo passo fa un'ondina che ti copre l'occhio; quando scende, lui è più vicino | passi nell'acqua, branchie | tuo |
-| 1:06,5 | Sul vetro si allarga un alone di fiato. Viene dall'alto: non è il tuo | niente | |
-| 1:07,6 | Una mano ti prende per la spalla e ti gira sulla schiena. Il televisore scivola via e si crepa | vetro | 0,45 s, della scena |
+| 1:01 · 1:03,5 · 1:05,5 | I tre lampi di oggi, nel vetro, alle tue spalle: a 2,8 metri, a 1,7, a 0,6. Ogni suo passo fa un'ondina che ti copre l'occhio; quando scende, lui è più vicino | passi nell'acqua, branchie | tuo |
+| 1:06 | Sul vetro si allarga un alone di fiato. Viene dall'alto: non è il tuo | niente | |
+| 1:07 | Una mano ti prende per la spalla e ti gira sulla schiena. Il televisore scivola via e si crepa | vetro | 0,45 s, della scena |
 | 1:08 | La scena approvata, dal vivo, col soccorso di `bambini_squalo` (3.3): tre spinte sul petto e l'acqua che ti esce di bocca, il fiuto sul polso segnato, la bava, il fiato in bocca, i morsi, la mano che trema | gomma e fiato | sguardo ±20° |
 | 1:16 | Lei chiama. Da sotto la porta entra una lama d'acqua, due centimetri, con la luce dentro: viola come la voce, poi rosa. Gli passa fra i piedi e arriva alla tua mano. Il segno risponde, un lampo solo. Lui obbedisce | il richiamo di oggi | le gocce sugli occhi vanno alla porta |
 | 1:21,5 | La porta sbatte. L'acqua si ritira, tranne una lingua rosa sotto l'uscio (`interni`, 3.3) | schianto, poi niente | |
@@ -76,8 +76,8 @@ Reparto `apertura`, 24 dicembre 2026, sulla 0.6.1. Percorsi relativi a `godot/`.
 | 19,1 | Lampo. Il mare scola, la colonna si spezza dall'alto. Il nastro resta senz'acqua, si affloscia, si sfila. La nave si raddrizza con uno schianto |
 | 21 | Gocce, poi pioggia. Le rosse tornano una alla volta. Sul bordo della piscina non c'è nessuno |
 
-- **Perché questa.** È la grammatica del pericolo per intero: la luce arriva, il canto, il canto muore, mezzo secondo di niente, esce. Dal minuto 24 il giocatore la sentirà trenta volte, sussurrata da una pozza. La prima volta gliela scriviamo grande come una piazza, dove non può fargli male. E dopo, ogni volta che vede piovere da quegli otto buchi, sa che cosa sono: le porte da cui infila le mani.
-- **Le regole.** Comandi sempre tuoi. Nessun urlo, nessuna inquadratura forzata. Lei non si vede mai intera e **non si vede l'occhio**: quello è di `sala` (minuto 85) e di `torre_inseguimento` (88). La cupola non si accende: le costole restano nere, la luce sta fuori. Il respiro rosa della cupola resta tutto per dopo il blackout, e il suo vetro strofinato è l'eco di questo.
+- **Perché questa.** È la grammatica del pericolo per intero: la luce arriva, il canto, il canto muore, mezzo secondo di niente, esce. Dal minuto 24 il giocatore la sentirà decine di volte, sussurrata da una pozza. La prima volta gliela scriviamo grande come una piazza, dove non può fargli male. E dopo, ogni volta che vede piovere da quegli otto buchi, sa che cosa sono: le porte da cui infila le mani.
+- **Le regole.** Comandi sempre tuoi. Nessun urlo, nessuna inquadratura forzata. Lei non si vede mai intera e **non si vede l'occhio**: quello è di `sala` (minuto 85) e di `torre_inseguimento` (88). La cupola non si accende: le costole restano nere, la luce sta fuori. Il respiro rosa della cupola resta tutto di `sala`, dopo il blackout, e il suo vetro strofinato è l'eco di questo. (Cupola accesa e iride le avevo provate anch'io, con la cupola vera, e riescono: `apertura_proto_foglio2.jpg` e `foglio3.jpg`, coi loro shader, sono a disposizione di `sala`.)
 - **Come.** `scripts/apertura/traversata.gd`: un tempo solo, `vai_a(t)`, uguale ogni volta, quindi si scatta e si prova.
   - *Il mare:* `Nave.grande_onda()` di `atmosfera` (3.8) con la cupola coperta 13 s. `cupola_sommersa.gdshader` (scritto) prende il posto del materiale del vetro solo per questi 21 s: fronte, schiuma, finestra di luce; un guscio 30 cm fuori (mezza sfera, 64×48) riempie le lastre rotte. Le reti di luce sono uno `SpotLight3D` fermo a (0; 36; −5) con `light_projector`.
   - *Lei:* nessun modello, due strati nello stesso shader. Una campana di 17 m di raggio, più larga della cupola (13), a quattro metri dal vetro, con la parallasse dello sguardo; nove nastri larghi un metro appoggiati al vetro. Un numero solo, `lei_c`, la porta da −40 a +45 m.
@@ -120,7 +120,7 @@ Reparto `apertura`, 24 dicembre 2026, sulla 0.6.1. Percorsi relativi a `godot/`.
 | 7, guasto · 35,6-41,6 | quattro fotogrammi: i cappellini sono girati verso di te | sezione 4 |
 | 8, occhio · 41,6-46,6 | sei note, la settima no | tutto |
 
-- **Come.** Si rigirano solo le inquadrature 3, 4b, 5, 6 e 7 con `tools/spot/registra_spot.sh`, un segmento per processo; chiavi e frasi in `spot_inquadrature.json`; voce A di `genera_voci.py` («And our lifeguard never takes a break!» / «E il nostro bagnino non va mai in pausa!»). I sei sono la mesh col cappuccio di `interni` (3.7), il bagnino è la statua dello squalo del parco con una clip di tre pose. `spot.ogv` passa da 40 a circa 43 MB: il limite è 50.
+- **Come.** Si rigirano i segmenti `2_3_sala` e `5_8_jilly`, più quello nuovo, con `tools/spot/registra_spot.sh`, uno per processo; chiavi e frasi in `spot_inquadrature.json`; voce A di `genera_voci.py` («And our lifeguard never takes a break!» / «E il nostro bagnino non va mai in pausa!»). I sei sono la mesh col cappuccio di `interni` (3.7), il bagnino è la statua dello squalo del parco con una clip di tre pose. `spot.ogv` passa da 40 a circa 43 MB: il limite è 50.
 - **Costo** nullo in gioco. **Rischio** 2: la memoria durante la registrazione; e la tentazione di aggiungere il nono seme. **Prova** foglio di otto fotogrammi, sottotitoli in due lingue. **Tocca** lo spot approvato il 22-23 ottobre (3,6 s e una frase in più). **Indietro** `spot_060.ogv` resta nel progetto.
 
 ### 3.6 Le tue scarpe · M · prima build
@@ -144,23 +144,12 @@ Reparto `apertura`, 24 dicembre 2026, sulla 0.6.1. Percorsi relativi a `godot/`.
 - **Come.** `Medusine` (`medusine.gd`) nasce qui invece che all'inizio; impronte dal `regista`; `RegiaLuce.accendi_fila()`, otto lampade in 9 s. Da qui comanda il `regista`: niente eventi per quattro minuti. **Costo** zero. **Rischio** 1. **Prova** uno scatto prima e uno dopo dallo stesso punto. **Tocca** le medusine presenti da subito (16 ottobre). **Indietro** `dopo = false`.
 
 ### 3.10 La tele accesa e il filo arancione · S · prima build
-- **Vivi.** Il cavo del televisore passa sotto il cancelletto degli spogliatoi, dove tu non puoi, e arriva alla lampada accesa. Lo ritrovi dall'altra parte, e ti porta alla tana. Lì, davanti a un rettangolo pulito nella polvere, ci sono sei cuscini piccoli in semicerchio. Il televisore stava qui. Qualcuno l'ha trascinato per trenta metri fino a te, perché non ti svegliassi al buio da solo.
+- **Vivi.** Il cavo del televisore passa sotto il cancelletto degli spogliatoi, dove tu non puoi, e arriva alla lampada accesa. Lo ritrovi dall'altra parte, e ti porta alla tana. Lì, davanti a un rettangolo pulito nella polvere, ci sono sei cuscini piccoli in semicerchio. Il televisore stava qui. Qualcuno l'ha trascinato per più di venti metri fino a te, perché non ti svegliassi al buio da solo.
 - **Perché.** La cassetta è rovinata perché l'hanno guardata tutte le sere, per anni: lì sopra c'è lei che saluta. Mai detto; ma chi conta i cuscini ci arriva.
-- **Come.** Cavo procedurale lungo una `Curve3D`, 34 m, diametro 9 mm, sempre appoggiato (`Posa`), con la spina vera ai due capi; il videoregistratore; lo stampo nella polvere. Arancione sei tu. **Costo** 6 mila triangoli. **Rischio** 1. **Prova** posizionamento verde; il cavo in campo da ogni bivio. **Tocca** niente. **Indietro** `cavo = false`.
+- **Come.** Cavo procedurale lungo una `Curve3D`, circa 25 m, diametro 9 mm, sempre appoggiato (`Posa`), con la spina vera ai due capi; il videoregistratore; lo stampo nella polvere. Arancione sei tu. **Costo** 6 mila triangoli. **Rischio** 1. **Prova** posizionamento verde; il cavo in campo da ogni bivio. **Tocca** niente. **Indietro** `cavo = false`.
 
 ### 3.11 Imparare senza cartelli · S · prima build, con `interfaccia`
-| Lezione | Chi la insegna |
-|---|---|
-| Guardare | la tua sagoma nel vetro spento |
-| Alzarsi, camminare | il primo passo, che ti rimette in piedi |
-| Usare (E) | il volantino della porta stagna: rosso, l'unico, si gira con le mani |
-| Sedersi, interrompere | le scarpe |
-| Aspirare | la medusina: l'unica luce, e la strada passa di lì |
-| Sparare, tenere premuto | il pulsante rosso oltre il vetro; la turbina che si ferma se molli |
-| Abbassarsi | le otto dita |
-| Alzare la testa | la bambola che guarda in su |
-| **L'acqua mente, il rosa no** | la traversata |
-
+- **Vivi.** Impari senza accorgertene, e ogni lezione è una cosa che succede. *Guardare:* la tua sagoma nel vetro spento. *Alzarsi e camminare:* il primo passo, che ti rimette in piedi. *Usare:* il volantino della porta stagna, rosso, l'unico. *Sedersi, interrompere:* le scarpe. *Aspirare:* la medusina, l'unica luce sulla strada. *Sparare, tenere premuto:* il pulsante rosso oltre il vetro, la turbina che si ferma se molli. *Abbassarsi:* le otto dita. *Alzare la testa:* la bambola che guarda in su. **Il rosa non mente:** la traversata.
 - **Come.** Il disegnino arriva solo a chi esita, coi tempi di `interfaccia`, uno alla volta. **Prova** un giocatore finto che non fa niente riceve ogni aiuto entro il tempo; uno normale arriva alla sala senza vederne uno. **Costo** zero. **Rischio** 1. **Tocca** i due cartelli a pittogrammi. **Indietro** «Aiuti: tutti».
 
 ### 3.12 Il copione, il salto, i cancelli · M · prima build, per primo
@@ -181,7 +170,7 @@ La settima sedia è occupata.
 Poi l'occhio, il nero, e la voce che canticchia. Le note sono sempre sei.
 
 - **Perché.** Tutto il gioco dice «c'è un posto anche per te». La seconda volta l'hanno riempito. È l'unico spavento che si prende chi ha già finito, e nessuno glielo annuncia: lo troverà uno, farà un fermo immagine, e gli altri torneranno a guardare.
-- **Come.** Le sole inquadrature 5, 6 e 7 registrate una seconda volta: `spot_b.ogv`, 16,6 s, circa 15 MB. La figura è il modello di `interni`, più cappellino e zaino: nessun asset nuovo. `LettoreSpot` cambia file a 22,6 s, su un fotogramma nero che c'è già fra le due inquadrature (S). Il conto sta in `user://menu.cfg` di `menu`. In F9, «Spot, seconda volta».
+- **Come.** Il solo segmento `5_8_jilly` registrato una seconda volta: `spot_b.ogv`, 24 s, circa 21 MB. La figura è il modello di `interni`, più cappellino e zaino: nessun asset nuovo. `LettoreSpot` passa al secondo file a 22,6 s, sul taglio fra due inquadrature, col primo fotogramma già pronto. Il conto sta in `user://menu.cfg` di `menu`. In F9, «Spot, seconda volta».
 - **Costo** 2 giorni, GPU zero. **Rischio** 1. **Prova** gli stessi otto fotogrammi, prima e dopo; test: mai alla prima partita. **Tocca** niente. **Indietro** `settima_sedia = false`.
 - **La frase per Steam:** «La prima volta, in quella pubblicità, c'era una sedia vuota.»
 
