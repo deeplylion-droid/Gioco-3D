@@ -47,8 +47,9 @@ func _run() -> void:
 		if (q.nodo as Node3D).find_child("Occhio", true, false) and (q.nodo as Node3D).find_child("Cerotti", true, false):
 			occhi += 1
 	check(occhi == 5, "ognuno con un occhio solo e i cerotti")
+	# (31 cm: la pancia del modello scende tanto sotto l'anca; più in basso entra nella seduta, controllo di posizionamento)
 	var sedere := (sa.agnello.global_transform.affine_inverse() * sa._sk.global_transform * sa._sk.get_bone_global_pose(sa._sk.find_bone("Hips"))).origin.y + sa.agnello.position.y
-	check(absf(sedere - SalaAttesa.SEDUTA - 0.085) < 0.01, "l'agnellino è seduto (anca a %.2f m)" % sedere)
+	check(absf(sedere - SalaAttesa.SEDUTA - 0.315) < 0.01, "l'agnellino è seduto (anca a %.2f m)" % sedere)
 	p.teleport(inf.to_global(Vector3(1.4, 0.02, -1.4)), 0.0, 0.0)
 	p.look_at_point(inf.to_global(Vector3(-0.6, 0.5, 0.0)))
 	await _secondi(0.5)
