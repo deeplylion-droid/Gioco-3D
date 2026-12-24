@@ -397,6 +397,16 @@ func _colpi() -> void:
 	girata.medusa = sala.get_node_or_null(^"Vasca/Medusa") as Node3D
 	girata.piscina = sala.find_child("SvuotaPiscina", true, false) as PiscinaOnde
 	add_child(girata)
+	var mon := sala.find_child("Monitor", true, false) as MonitorCrt
+	var ris := sala.get_node_or_null(^"Tecnici/Logica/SalaPompe/Risveglio")
+	if mon and ris:
+		var cam3 := ColpoCam3.new()
+		cam3.name = "Colpo3Cam3"
+		cam3.id = &"cam3"
+		cam3.monitor = mon
+		cam3.risveglio = ris
+		cam3.guarda = Vector3(-1.35, -9.05, 42.93)
+		add_child(cam3)
 	var serranda := sala.get_node_or_null(^"Tecnici/Logica/SerrandaMagazzino") as PoweredDoor
 	if serranda:
 		var piedi := ColpoPiedi.new()

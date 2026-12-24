@@ -63,22 +63,36 @@ func _orme() -> void:
 		(d as Decal).set_meta(&"x", 1)
 	c.scena_di_prova(g)
 	g.set_physics_process(false)
-	ps.accendi(g.global_position, g.global_position + Vector3(0, 0, 3))
-	var occhi := g.global_position
-	g.set_look(PI, deg_to_rad(-38.0))
-	await _scatta("orme_1_prima", 14)
-	g.set_look(0.0, 0.0)
-	await get_tree().process_frame
 	c.prova()
-	g.set_look(PI, deg_to_rad(-38.0))
-	await _scatta("orme_2_dopo", 10)
-	g.global_position = occhi
-	g.set_look(PI + 0.12, deg_to_rad(-62.0))
-	await _scatta("orme_3_talloni", 10)
+	# il corridoio dopo il tornello, dove si vedono tutte
+	for k in 8:
+		g.global_position = Vector3(0.05 * (k % 2), 0.0, 24.0 - k * 0.36)
+		g.velocity = Vector3(0, 0, -1.5)
+		c._bagnate = 1.0
+		c._passo(&"", true, 1.0)
+	g.velocity = Vector3.ZERO
+	c.in_corso = false
+	ps.accendi(g.global_position, g.global_position + Vector3(0, 0, 3))
+	g.set_look(PI, deg_to_rad(-40.0))
+	await _scatta("orme_1_prima", 14)
+	for i in c._mie.size():
+		if c._mie[i].visible:
+			c._la_sua(i)
+	c._dietro(g)
+	for d in c._pari:
+		d.global_position += Vector3(0, 0, 1.24)      # (ci si è già voltati: i talloni erano dall'altra parte)
+	await _scatta("orme_2_dopo", 8)
+	var corpo := Corpo.di(g)
+	if corpo:
+		corpo.visible = false
+	g.water_pack.view_model.visible = false
+	g.set_look(PI, deg_to_rad(-52.0))
+	await _scatta("orme_3_senza_lancia", 8)
 
 
 func _girata() -> void:
-	var r: Node3D = await _carica(["Sala", "LuciSala", "Vasca", "Piscina"], 24.0)
+	var r: Node3D = await _carica(["Sala/Architettura", "Sala/Piscina", "Sala/VascaCentrale", "Sala/Interattivi", "LuciSala", "Vasca/VascaCentrale", "Vasca/Medusa", "Vasca/PulsanteSigla", "Vasca/Sfarfallio",
+			"Piscina/Pozza", "Piscina/PulsantePortello", "Piscina/SvuotaPiscina"], 13.0)
 	var c := r.get_node(^"Regia/Colpo2Girata") as ColpoGirata
 	var acqua := r.get_node_or_null(^"Piscina/AcquaPozza") as Node3D
 	c.piscina.vasca.fill = 0.0
@@ -93,9 +107,9 @@ func _girata() -> void:
 
 
 func _orso() -> void:
-	var r: Node3D = await _carica(["Sala", "LuciSala"], 16.0)
+	var r: Node3D = await _carica(["Sala/Architettura", "Sala/Piscina", "Sala/Oggetti", "LuciSala"], 11.0)
 	var orso := r.find_child("ogg_orsacchiotto_grande_10", true, false) as Node3D
-	(orso.get_node(^"Seduto") as PosaAlternativa).metti(1)
+	(orso.find_child("Seduto", false, false) as PosaAlternativa).metti(1)
 	_posa(Vector3(7.6, 0.0, 0.2), Vector3(11.8, 0.7, 1.2))
 	await _scatta("orso_vicino", 16)
 	_posa(Vector3(4.0, -2.2, 0.0), Vector3(11.8, 0.8, 1.2))
@@ -103,7 +117,7 @@ func _orso() -> void:
 
 
 func _piedi() -> void:
-	var r: Node3D = await _carica(["Sala", "Tecnici/Ambienti/Raccordo", "Tecnici/Logica/SerrandaMagazzino", "Tecnici/Logica/LettoreTessera"], 9.0)
+	var r: Node3D = await _carica(["Sala/Architettura", "Tecnici/Ambienti/Raccordo", "Tecnici/Logica/SerrandaMagazzino", "Tecnici/Logica/LettoreTessera"], 9.0)
 	GameState.imposta_luci(GameState.Luci.BLACKOUT)
 	var c := r.get_node(^"Regia/Colpo8Piedi") as ColpoPiedi
 	c.scena_di_prova(g)

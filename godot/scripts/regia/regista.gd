@@ -178,6 +178,7 @@ func colpo_vicino(id: StringName, acceso: bool) -> void:
 func _segna(id: StringName, forza: int) -> void:
 	_visti[id] = tempo
 	_ultimo = tempo
+	_diario_ultimo = String(id)
 	noia = 0.0
 	_scrivi_visti_prima(id)
 	evento_partito.emit(id, forza)
@@ -245,6 +246,38 @@ func prova(id: StringName) -> bool:
 	return false
 
 
+## Dal banco degli spaventi (F9 nel titolo): si parte da una partenza, e appena in piedi si prova [param id].
+func prova_fra_poco(id: StringName) -> void:
+	_da_provare = id
+	diario = true
+
+
+var _da_provare: StringName = &""
+var _banco: Node = null
+## Scrive [constant DIARIO] ogni mezzo secondo: tempo, zona, stato, tensione voluta e vera, paura, noia, smarrimento, evento.
+var diario := false
+const DIARIO := "user://regia_diario.csv"
+var _diario_t := 0.0
+var _diario_ultimo := ""
+
+
+func _scrivi_diario(dt: float) -> void:
+	_diario_t += dt
+	if _diario_t < 0.5:
+		return
+	_diario_t = 0.0
+	var nuovo := not FileAccess.file_exists(DIARIO) or tempo < 1.0
+	var f := FileAccess.open(DIARIO, FileAccess.WRITE if nuovo else FileAccess.READ_WRITE)
+	if f == null:
+		return
+	if nuovo:
+		f.store_line("tempo,zona,stato,voluta,tensione,paura,noia,smarrimento,evento")
+	f.seek_end()
+	f.store_line("%.1f,%s,%s,%.1f,%.2f,%.2f,%.2f,%d,%s" % [tempo, zona.id if zona else &"", Stato.keys()[stato], tensione_voluta, tensione,
+			paura, noia, int(smarrimento), _diario_ultimo])
+	_diario_ultimo = ""
+
+
 ## Lei è fuori o sta arrivando dall'acqua: comanda la sua regola, tutti gli altri tacciono.
 func lei_comanda() -> bool:
 	var a := AcquaDiLei.chi_la_usa()
@@ -306,6 +339,13 @@ func _process(delta: float) -> void:
 	tempo += delta
 	_letto = maxf(0.0, _letto - delta)
 	_t += delta
+	if diario:
+		_scrivi_diario(delta)
+	if _da_provare != &"":
+		_banco = BancoSpaventi.InGioco.new()
+		_banco.set(&"id", _da_provare)
+		_da_provare = &""
+		GameState.player.get_parent().add_child(_banco)
 	if _t >= 1.0 / LETTURE_AL_SECONDO:
 		_leggi(_t)
 		_t = 0.0
