@@ -1,10 +1,11 @@
 """I cerotti che lei ti mette a ogni presa («Ti rimette a posto», reparto regista): l'atlante coi disegni a pastello e le
 nove strisce curve, posate sul dorso del guanto destro (una mesh per cerotto, si accendono una alla volta).
 
-Uso: /home/user/tools/blender-venv/bin/python assets_src/regia/cerotti.py [atlante|mesh] [--guanto file.glb --uscita file.glb]
+Uso: /home/user/tools/blender-venv/bin/python assets_src/regia/cerotti.py [atlante|mesh|mano]
 Scrive in godot/assets/regia/: cerotti.png (2 colonne x 5 righe: pesce, stella, barchetta, cubo, agnellino, sole, cuore,
 occhio aperto, occhio chiuso, bianco) e cerotti_guanto.glb (nodi cerotto_1..8, cerotto_8_chiuso, manica).
-Per un'altra mano: si cambia [--guanto] e, se serve, DOVE (punto del dorso visto da destra, angolo).
+Con «mano»: cerotti_mano.glb per la mano vera della squadra mani (mano_destra.glb, posa di riposo dello scheletro) e
+cerotti_mano.json, l'osso a cui sta attaccata ogni striscia. Se la mano cambia si rilancia; se serve si ritocca DOVE_MANO.
 """
 import math
 import os
@@ -18,6 +19,10 @@ USCITA = os.path.join(RADICE, 'godot', 'assets', 'regia')
 W, H = 512, 204                       # un cerotto dell'atlante
 COL, RIGHE = 2, 5
 LUNGO, LARGO = 0.052, 0.0207          # m
+# la mano vera: (verso le dita, verso il pollice) in m dal polso, e angolo dalle dita verso il pollice
+DOVE_MANO = [(0.066, 0.006, 100), (0.034, 0.012, 38), (0.124, 0.046, 16), (0.010, -0.014, 82),
+             (0.084, -0.024, 124), (0.060, 0.074, 52), (0.136, 0.020, 4), (0.041, -0.021, 96)]
+MISURE_MANO = (0.046, 0.0183)
 # (y, z) sul guanto visto da destra, in m dal centro del guanto, e angolo in gradi
 DOVE = [(0.004, 0.012, 104), (-0.022, 0.044, -50), (0.082, 0.045, 2), (-0.050, -0.016, 60),
         (0.030, -0.030, 84), (0.012, 0.079, 6), (0.076, 0.016, -4), (0.000, 0.022, 8)]
@@ -146,13 +151,14 @@ def impronte_luce():
         Image.fromarray(np.dstack([v, v, v]).astype(np.uint8)).save(os.path.join(USCITA, 'impronta_%s_luce.png' % n))
 
 
-def mesh(guanto, uscita):
+def mesh(guanto, uscita, vera=False):
     import bpy
     from mathutils import Matrix, Vector
     from mathutils.bvhtree import BVHTree
     bpy.ops.wm.read_factory_settings(use_empty=True)
     bpy.ops.import_scene.gltf(filepath=guanto)
-    mano = [o for o in bpy.data.objects if o.type == 'MESH']
+    mano = [o for o in bpy.data.objects if o.type == 'MESH' and (not vera or o.name.startswith('Guanto'))]
+    posti, (LU, LA) = (DOVE_MANO, MISURE_MANO) if vera else (DOVE, (LUNGO, LARGO))
     vs, fs = [], []
     for o in mano:
         b = len(vs)
@@ -161,23 +167,38 @@ def mesh(guanto, uscita):
     albero = BVHTree.FromPolygons(vs, fs)
     lo = Vector([min(v[i] for v in vs) for i in range(3)])
     hi = Vector([max(v[i] for v in vs) for i in range(3)])
-    c = (lo + hi) / 2
+    c = Vector() if vera else (lo + hi) / 2
+    # dorso, dita, e il terzo asse (verso il pollice nella mano vera)
+    DO, DI = (Vector((0, 0, 1)), Vector((0, 1, 0))) if vera else (Vector((1, 0, 0)), Vector((0, 1, 0)))
+    TE = DO.cross(DI)
+
+    def lancia(y, z):
+        return albero.ray_cast(c + DI * y + TE * z + DO * 0.3, -DO)
+    ossa = {}
     mat = bpy.data.materials.new('cerotto')
     fatti = []
 
     def cerotto(nome, k, y, z, gradi, strato):
-        p, n, _i, _d = albero.ray_cast(Vector((hi.x + 0.1, c.y + y, c.z + z)), Vector((-1, 0, 0)))
+        p, n, tri, _d = lancia(y, z)
         assert p is not None, nome
         # la normale media attorno, non quella di una piega
         media = Vector()
         for dy in (-0.01, 0, 0.01):
             for dz in (-0.006, 0, 0.006):
-                q = albero.ray_cast(Vector((hi.x + 0.1, c.y + y + dy, c.z + z + dz)), Vector((-1, 0, 0)))
+                q = lancia(y + dy, z + dz)
                 if q[0] is not None:
                     media += q[1]
         n = media.normalized()
         a = math.radians(gradi)
-        u = Vector((0, math.cos(a), math.sin(a)))
+        u = DI * math.cos(a) + TE * math.sin(a)
+        if vera:
+            o0 = mano[0]
+            pesi = {}
+            for vi in fs[tri]:
+                for g in o0.data.vertices[vi].groups:
+                    ng = o0.vertex_groups[g.group].name
+                    pesi[ng] = pesi.get(ng, 0) + g.weight
+            ossa[nome] = max(pesi, key=pesi.get)
         u = (u - n * u.dot(n)).normalized()
         v = n.cross(u)
         NU, NV = 22, 8
@@ -185,10 +206,11 @@ def mesh(guanto, uscita):
         for j in range(NV + 1):
             for i in range(NU + 1):
                 s, t = i / NU - 0.5, j / NV - 0.5
-                su = p + u * s * LUNGO + v * t * LARGO
+                su = p + u * s * LU + v * t * LA
                 q = albero.ray_cast(su + n * 0.03, -n)
                 if q[0] is None or (q[0] - su).length > 0.022:
-                    pos, nn = su - n * 0.012, n
+                    q = albero.find_nearest(su - n * 0.008)
+                    pos, nn = q[0], q[1].lerp(n, 0.3).normalized()
                 else:
                     pos, nn = q[0], q[1].lerp(n, 0.5).normalized()
                 garza = 0.0008 * max(0.0, 1 - (abs(s) / 0.22) ** 4) * max(0.0, 1 - (abs(t) / 0.42) ** 4)
@@ -198,10 +220,10 @@ def mesh(guanto, uscita):
                 uv.append(((cu + (i / NU)) / COL, 1 - (cv + (1 - j / NV)) / RIGHE))
         # (liscia due volte: la striscia non segue ogni piega della stoffa)
         P = np.array([tuple(q) for q in punti]).reshape(NV + 1, NU + 1, 3)
-        for _ in range(3):
+        for _ in range(1):
             Q = P.copy()
             Q[1:-1, 1:-1] = 0.5 * P[1:-1, 1:-1] + 0.125 * (P[:-2, 1:-1] + P[2:, 1:-1] + P[1:-1, :-2] + P[1:-1, 2:])
-            P = np.where((np.einsum('ijk,k->ij', Q - P, np.array(n)) > -0.0004)[..., None], Q, P)
+            P = 0.5 * P + 0.5 * Q
         facce = []
         for j in range(NV):
             for i in range(NU):
@@ -221,9 +243,16 @@ def mesh(guanto, uscita):
         bpy.context.collection.objects.link(o)
         fatti.append(o)
 
-    for i, (y, z, g) in enumerate(DOVE):
+    for i, (y, z, g) in enumerate(posti):
         cerotto('cerotto_%d' % (i + 1), i, y, z, g, i)
-    cerotto('cerotto_8_chiuso', 8, *DOVE[7], 7)
+    cerotto('cerotto_8_chiuso', 8, *posti[7], 7)
+    if vera:
+        esporta(fatti, uscita)
+        import json
+        with open(uscita.replace('.glb', '.json'), 'w') as f:
+            json.dump(ossa, f, indent=1)
+        print(ossa)
+        return
 
     # la manica: cerata arancione, che esce dal polsino (oggi il guanto è mozzo)
     asse = Vector((0.10, -0.78, -0.63)).normalized()
@@ -261,11 +290,16 @@ def mesh(guanto, uscita):
     o = bpy.data.objects.new('manica', me)
     bpy.context.collection.objects.link(o)
     fatti.append(o)
+    esporta(fatti, uscita)
+
+
+def esporta(fatti, uscita):
+    import bpy
     bpy.ops.object.select_all(action='DESELECT')
     for o in fatti:
         o.select_set(True)
     bpy.ops.export_scene.gltf(filepath=uscita, use_selection=True, export_format='GLB', export_materials='EXPORT', export_image_format='NONE')
-    print('cerotti_guanto.glb', os.path.getsize(uscita) // 1024, 'KB')
+    print(os.path.basename(uscita), os.path.getsize(uscita) // 1024, 'KB')
 
 
 if __name__ == '__main__':
@@ -278,3 +312,5 @@ if __name__ == '__main__':
         impronte_luce()
     if cosa in ('tutto', 'mesh'):
         mesh(g, u)
+    if cosa in ('tutto', 'mano'):
+        mesh(os.path.join(RADICE, 'godot/assets/models/corpo/mano_destra.glb'), os.path.join(USCITA, 'cerotti_mano.glb'), True)
