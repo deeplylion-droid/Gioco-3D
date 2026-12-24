@@ -521,7 +521,7 @@ func _copri_tanica() -> void:
 	elif _copre and k <= 0.02:
 		_copre = false
 		g.lascia(0.25)
-	materiali[0].set_shader_parameter(&"carne", clampf(l._mostrata * 0.5, 0.0, 1.0) * k + 0.75 * k * clampf(l.litri / 8.0, 0.0, 1.0) * (0.35 + 0.65 * l.batte) * l._accesa if l and _copre else 0.0)
+	materiali[0].set_shader_parameter(&"carne", clampf(l._mostrata * 0.5, 0.0, 1.0) * k + 1.25 * k * clampf(l.litri / 8.0, 0.0, 1.0) * (0.35 + 0.65 * l.batte) * l._accesa if l and _copre else 0.0)
 	if _copre:
 		materiali[0].set_shader_parameter(&"carne_colore", Color(1.0, 0.13, 0.20))
 

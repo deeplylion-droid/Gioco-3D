@@ -64,3 +64,19 @@ file = "test_prese.gd"
 [[test]]
 nome = "Lei: i primi tre ricordi"
 file = "test_ricordi.gd"
+
+[[test]]
+nome = "La regia dell'atto I nella sala vera: ogni evento parte dal suo punto"
+file = "test_colpi.gd"
+
+[[test]]
+nome = "Fai finta di dormire, nella Galleria della nanna"
+file = "test_ninna_nanna.gd"
+
+[[test]]
+nome = "I teatrini della giostra del fiume"
+file = "test_scene_giostra.gd"
+
+[[test]]
+nome = "La tempesta sola e il lumino da notte"
+file = "test_tempesta.gd"

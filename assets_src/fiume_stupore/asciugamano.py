@@ -19,9 +19,9 @@ def rumore(h, w, f, seme):
 
 def corpo(y, x):
     """L'altezza del corpo sdraiato sotto la spugna: petto, pancia, le due cosce che salgono al ginocchio, gli stinchi."""
-    prof = np.interp(y, [-0.34, -0.2, -0.05, 0.12, 0.33, 0.45, 0.7], [0.34, 0.37, 0.36, 0.39, 0.49, 0.44, 0.33])
+    prof = np.interp(y, [-0.34, -0.1, 0.1, 0.3, 0.45, 0.6, 0.7], [0.345, 0.36, 0.375, 0.39, 0.378, 0.345, 0.31])   # (misurato sulle gambe vere)
     gambe = np.exp(-((np.abs(x) - 0.14) / 0.11) ** 2)
-    solco = np.interp(y, [-0.1, 0.1, 0.35, 0.7], [0, 0.03, 0.08, 0.06])
+    solco = np.interp(y, [-0.1, 0.1, 0.35, 0.7], [0, 0.02, 0.035, 0.02])
     return prof - solco * (1 - gambe)
 
 
@@ -39,16 +39,19 @@ Zs = Zs * (1 - lato ** 1.5) + (bordo + pieghe) * lato ** 1.5
 # il lembo vicino al mento è arrotolato
 Zs += 0.022 * np.exp(-((V - 0.02) / 0.03) ** 2)
 # raccolto: tutto fra le ginocchia e gli stivali, a fisarmonica
-Yb = 0.40 + V * 0.30 + 0.012 * np.sin(U * 7 + V * 4)
+Yb = 0.33 + V * 0.24 + 0.012 * np.sin(U * 7 + V * 4)
 Xb = U * 0.40 + 0.03 * np.sin(V * 11)
-Zb = corpo(Yb, Xb) + 0.03 + 0.030 * np.abs(np.sin(V * 17 + U * 1.5 + pieghe * 40)) + pieghe
+Zb = corpo(Yb, Xb) + 0.010 + 0.024 * np.abs(np.sin(V * 15 + U * 1.5 + pieghe * 40)) + pieghe * 0.4
 lb = np.clip((np.abs(Xb) - 0.24) / 0.18, 0, 1)
-Zb = Zb * (1 - lb ** 1.6) + 0.325 * lb ** 1.6 + 0.012 * np.abs(np.sin(V * 17))
+Zb = Zb * (1 - lb ** 1.6) + 0.332 * lb ** 1.6 + 0.012 * np.abs(np.sin(V * 17))
+# i due orli del mucchio stanno appoggiati, non per aria
+or_ = np.exp(-(V / 0.07) ** 2) + np.exp(-((1 - V) / 0.07) ** 2)
+Zb = Zb * (1 - or_) + (corpo(Yb, Xb) * (1 - lb) + 0.325 * lb - 0.004) * or_
 # a metà strada: il lembo alto già su, il resto tirato
 t = np.clip(1.25 - V * 1.1, 0, 1)
 Yo = Yb * (1 - t) + (Ys * 0.55 + Yb * 0.45) * t
 Xo = Xb * 0.5 + Xs * 0.5
-Zo = np.maximum(corpo(Yo, Xo) + 0.02, 0.32) + 0.05 * np.exp(-((V - 0.35) / 0.16) ** 2) + 0.02 * np.abs(np.sin(V * 13 + U * 2))
+Zo = np.maximum(corpo(Yo, Xo) + 0.012, 0.332) + 0.045 * np.exp(-((V - 0.35) / 0.16) ** 2) + 0.02 * np.abs(np.sin(V * 13 + U * 2))
 
 bpy.ops.wm.read_factory_settings(use_empty=True)
 me = bpy.data.meshes.new('asciugamano')

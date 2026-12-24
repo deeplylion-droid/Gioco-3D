@@ -17,8 +17,8 @@ const GRUPPI := {
 	"Passa la keycard": "tessera",
 	"Appoggia la radiografia": "appoggiare",
 	"Sdraiati": "sdraiati",
-	"Posa la mano": "appoggiare",
 	"Gira": "volantino",
+	"Posa la mano": "appoggiare",
 }
 ## Le rotelle della cassaforte (CassaforteRotelle), nell'ordine: la parte dell'agnello che segnano.
 const ROTELLE := ["girare_testa", "girare_corpo", "girare_coda"]

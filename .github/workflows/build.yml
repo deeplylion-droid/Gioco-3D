@@ -41,6 +41,7 @@ jobs:
             tools
             docs/tecnico
             docs/release
+            assets_src/audio
             .github
 
       - name: Cache di Godot e dei template

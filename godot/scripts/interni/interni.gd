@@ -25,6 +25,15 @@ const LUCE_EMERGENZA_SCRIPT := preload("res://addons/grafica/luce_emergenza.gd")
 ## Secondi delle docce che si aprono da sole.
 @export var durata_docce := 6.0
 
+## Il cancelletto fra lo scafo e gli spogliatoi è aperto: si passa di lì come nella 0.6.1, e le cabine sono una strada in più.
+## Falso: il cancelletto è chiuso e si passa solo dalle cabine (docs/visione/reparti/interni.md, intervento 4).
+@export var strada_vecchia := true
+## Le parti nuove che possono fermare chi gioca, spente finché non sono provate in partita dentro la sala: il regalo da
+## scartare, la lampada della vaschetta che muore, la saracinesca che si inceppa e poi cade.
+@export var regalo_attivo := false
+@export var vaschetta_muore := false
+@export var serranda_cade := false
+
 @onready var ambienti: Node3D = $Ambienti
 @onready var corridoio: Node3D = $Ambienti/Corridoio
 @onready var spogliatoi: Node3D = $Ambienti/Spogliatoi
@@ -52,11 +61,14 @@ func _ready() -> void:
 	Innesti.monta_dopo(self, &"interni")
 	add_to_group(&"persist")
 	MaterialiInterni.applica(ambienti)
+	KitInterni.applica(ambienti, global_position)
 	MaterialiInterni.metti_decal(self)
 	_prepara_ambienti()
 	_rastrelliera()
 	_prepara_luci()
+	KitInterni.accendi(self)
 	_prepara_docce()
+	KitInterni.meccanismi(self, ambienti)
 	pulsante_tornello.pressed.connect(_sblocca_tornello)
 	passaggio_tornello.body_entered.connect(_on_passaggio_tornello)
 	trigger_docce.body_entered.connect(_on_trigger_docce)
@@ -471,7 +483,7 @@ func apri_docce(aperte: bool) -> void:
 
 
 func _on_trigger_docce(body: Node3D) -> void:
-	if _docce_fatte or not body is Player:
+	if _docce_fatte or not body is Player or has_node(^"DocceNote"):   # (col kit le docce le conduce DocceNote)
 		return
 	_docce_fatte = true
 	apri_docce(true)

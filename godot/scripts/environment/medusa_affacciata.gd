@@ -180,9 +180,20 @@ func _dopo_rebuild() -> void:
 		_gocce.append(g)
 
 
+## Guarda [param punto] (nel mondo) invece del giocatore; Vector3.INF: torna a guardare lui.
+func guarda(punto: Vector3) -> void:
+	_guarda_qui = punto
+
+
+var _guarda_qui := Vector3.INF
+
+
 func _process(delta: float) -> void:
 	super._process(delta)
 	if Engine.is_editor_hint() or _bersaglio == null:
+		return
+	if _guarda_qui != Vector3.INF:
+		_bersaglio.global_position = _bersaglio.global_position.lerp(_guarda_qui, 1.0 - exp(-4.0 * delta))
 		return
 	var p := GameState.player
 	if p and is_instance_valid(p):

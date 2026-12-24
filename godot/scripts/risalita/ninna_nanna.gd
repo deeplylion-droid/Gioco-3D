@@ -149,6 +149,7 @@ func _su_fermata(id: StringName, inizio: bool) -> void:
 	_suonati.clear()
 	_vai(Fase.SPECCHIO)
 	t = 0.0
+	acqua.calma_in = 2.0
 	acqua.calma_voluta = 1.0
 	if casa.giostra:
 		casa.giostra.lucina_di = &"nanna"
@@ -325,7 +326,7 @@ func _via_tutto(col_telo := false) -> void:
 	_lancia(false)
 	if casa.giostra and fiume.a_bordo():
 		casa.giostra._verde_a(0.08, 2.0)
-	acqua.calma_voluta = 0.0
+	acqua.calma_voluta = FiumeGiostra.CALMA_GALLERIA if fiume.a_bordo() else 0.0
 	acqua.corpo(FiumeAcqua.Massa.TERZO, Vector3.ZERO, 0.0, 0.0)
 	_sdraiato = false
 	_conto_sguardo = false
@@ -357,7 +358,7 @@ func _metti_la_luce(delta: float) -> void:
 	if volta > 0 and fase != Fase.VA_VIA:
 		k = 1.0
 	var lontano := b * Vector3(0.35, -0.42, -15.0)
-	var qui := _posto_lei() * Vector3(0.30, lerpf(-0.45, 0.62, _emersa), 1.95)
+	var qui := _posto_lei() * Vector3(0.30, lerpf(-0.45, 0.98, _emersa), 1.98)
 	_luce.global_position = lontano.lerp(qui, ease(k, -1.8))
 	var voluta := lerpf(0.5, 1.3, k) * lerpf(1.0, 0.36, _emersa) * (1.0 + 0.10 * sin(t * 2.1))
 	if fase == Fase.PRESA:
@@ -426,10 +427,10 @@ func _metti_lei(delta: float, p: Player) -> void:
 	lei.sguardo_in_ritardo = veglia < CERCA
 
 
-## Nella posa «affacciata» le spalle stanno 1,37 m davanti all'origine e l'occhio a 1,62 m d'altezza: qui l'occhio sta a 95 cm
-## dal pelo, e tu lo guardi da sotto.
+## Nella posa «affacciata» le spalle stanno 1,37 m davanti all'origine e l'occhio a 1,62 m d'altezza: qui l'occhio sta a 68 cm
+## dal pelo, l'acqua le arriva alle spalle, e tu la guardi da sotto.
 const SPALLE := 1.37
-const ALTA := 0.67
+const ALTA := 0.94
 
 
 func _metti_il_telo(delta: float) -> void:
