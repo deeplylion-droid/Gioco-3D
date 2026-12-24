@@ -41,8 +41,13 @@ const X1 := 28.6
 const Z0 := -28.6
 const Z1 := 28.6
 const TETTO := 7.6
-## L'approdo in fondo al ramo d'uscita (centro della conca) e la porta di servizio nel muro ovest.
-const APPRODO := Vector2(-34.0, 0.0)
+## La Galleria della nanna (GalleriaNanna, risalita_fiume.md, 8): dopo il bivio 3 il ramo d'uscita non arriva più dritto,
+## scende a sud in un tunnel basso, gira e torna su: 53 m invece di 10. Falso: l'uscita della 0.6.1.
+const NANNA := true
+## L'approdo in fondo al ramo d'uscita (dove finisce l'acqua; senza la Galleria, il centro della conca) e la porta di servizio
+## nel muro ovest (z).
+const APPRODO := Vector2(-38.2, 3.4) if NANNA else Vector2(-34.0, 0.0)
+const PORTA_Z := 0.0
 ## La porta d'ingresso nel muro nord (x).
 const INGRESSO_X := -26.0
 ## Dove è ormeggiata la ciambella, nell'angolo nord-ovest della vasca: ci arrivano anche i rami sbagliati.
@@ -72,13 +77,31 @@ const SCIVOLO_L := 4.0
 const SCIVOLO_A := 0.7
 const SCIVOLO_DISCESA := 0.2
 
+## La giostra (build di stupore, docs/visione/reparti/risalita_fiume.md): seduti sulla ciambella, la lucina che corre sul
+## filo e i fari sotto il pelo al posto delle lampade a gabbia dell'anello (i modelli restano, spenti), l'acqua che si
+## legge, la fila «alto così» (FiumeGiostra, FiloLampadine, FiumeAcqua). Falso: il fiume della 0.6.1.
+const LUCI_GIOSTRA := true
+const ACQUA_NUOVA := true
+## I teatrini dei sette posti lungo l'anello (ScenaGiostra). Falso: al loro posto torna la roccia.
+const SCENE := true
+## I fari sommersi con LUCI_GIOSTRA: colore, energia, portata.
+const FARO_COLORE := Color(0.84, 0.93, 0.82)
+const FARO_ENERGIA := 1.0
+const FARO_RAGGIO := 4.2
+
+var acqua: FiumeAcqua
+var giostra: FiumeGiostra
+var galleria: GalleriaNanna
+var ninna: NinnaNanna
+## I teatrini della giostra (ScenaGiostra), per nome.
+var scene := {}
 var mat_vasca: Material
 var mat_banca: Material
 var mat_acqua: Material
 var mat_roccia: Material
 
-## L'order del checkpoint dell'ingresso; quello dell'approdo è il successivo (prima dell'infermeria, 12).
-@export var ordine_checkpoint := 10
+## L'order del checkpoint dell'ingresso; quello dell'approdo è il successivo (prima dell'infermeria, 120).
+@export var ordine_checkpoint := 100
 
 var fiume: FiumeLento
 var tratti := {}
@@ -97,6 +120,7 @@ var _barriere_forma: ConcavePolygonShape3D
 var _pezzi_pavimento: Array = []
 var _mat_globo: StandardMaterial3D
 var _mat_faro: StandardMaterial3D
+var _mat_faro_giostra: ShaderMaterial
 ## Vero: _ready non costruisce niente, lo fa [method costruisci_a_pezzi] un po' per fotogramma.
 var costruzione_a_pezzi := false
 var costruita := false
@@ -134,7 +158,14 @@ func _costruisci() -> void:
 	_tiri.clear()
 	mat_vasca = load(DIR + "mat_mosaico_blu.tres")
 	mat_banca = load(DIR + "mat_cemento.tres")
+	if ACQUA_NUOVA or LUCI_GIOSTRA:
+		acqua = FiumeAcqua.new()
+		acqua.name = "Acqua"
+		add_child(acqua)
 	mat_acqua = load(DIR + "acqua_fiume.tres")
+	if ACQUA_NUOVA:
+		mat_acqua = FiumeAcqua.materiale()
+		acqua.materiali.append(mat_acqua)
 	mat_roccia = load(DIR + "mat_roccia_ocra.tres")
 	_mat_globo = StandardMaterial3D.new()
 	_mat_globo.albedo_color = Color(1.0, 0.85, 0.55)
@@ -173,6 +204,38 @@ func _costruisci() -> void:
 	await _ciambelle_a_riva()
 	_marker()
 	_checkpoint()
+	if NANNA:
+		galleria = GalleriaNanna.new()
+		galleria.name = "Galleria"
+		galleria.casa = self
+		add_child(galleria)
+		await galleria.costruisci(_pausa)
+		ninna = NinnaNanna.new()
+		ninna.name = "NinnaNanna"
+		ninna.casa = self
+		ninna.fiume = fiume
+		ninna.acqua = acqua
+		ninna.galleria = galleria
+		add_child(ninna)
+		ninna.prepara()
+	if SCENE:
+		for sc: ScenaGiostra in [ColazioneGiostra.new(), BagnettoGiostra.new(), FestaGiostra.new()]:
+			sc.casa = self
+			sc.fiume = fiume
+			add_child(sc)
+			scene[sc.name] = sc
+			sc.costruisci()
+			await _pausa()
+	if LUCI_GIOSTRA:
+		giostra = FiumeGiostra.new()
+		giostra.name = "Giostra"
+		giostra.casa = self
+		add_child(giostra)
+		await giostra.costruisci(_pausa)
+	# le cose delle altre squadre (innesti/LEGGIMI.md)
+	for passo: Callable in Innesti.passi(self, &"fiume"):
+		await _pausa()
+		passo.call()
 	costruita = true
 
 
@@ -230,11 +293,29 @@ func percorsi() -> Dictionary:
 		"Imbarco": imb,
 		"Giusto1": _arco(90.0, 180.0),
 		"Giusto2": _arco(180.0, 270.0),
-		"Uscita": [anello(270.0), Vector3(-29.0, 0, 0.0), Vector3(APPRODO.x + 0.6, 0, APPRODO.y)],
+		"Uscita": _percorso_galleria() if NANNA else [anello(270.0), Vector3(-29.0, 0, 0.0), Vector3(APPRODO.x + 0.6, 0, APPRODO.y)],
 		"Sbagliato1": [anello(90.0), Vector3(12.0, 0, 0), Vector3(VASCA + 0.2, 0, 0), Vector3(0.6, 0, -1.2), ORMEGGIO],
 		"Sbagliato2": [anello(180.0), Vector3(0, 0, 12.0), Vector3(0, 0, VASCA + 0.2), Vector3(-1.4, 0, 0.2), ORMEGGIO],
 		"Sbagliato3": [anello(270.0), Vector3(-12.0, 0, 0), Vector3(-VASCA - 0.2, 0, 0), Vector3(-3.0, 0, -1.2), ORMEGGIO],
 	}
+
+
+## Il ramo d'uscita con la Galleria: dritto a ovest fino al muro, un quarto di giro verso sud, la corsia dell'andata, mezzo
+## giro in fondo, la corsia del ritorno fino all'approdo. [param fine]: la z dove si ferma.
+static func _percorso_galleria(fine := 3.4) -> Array:
+	var out := [anello(270.0), Vector3(-27.0, 0, 0.0)]
+	for i in 7:
+		var a := PI * 0.5 * i / 6.0
+		out.append(Vector3(-30.5 - 2.6 * sin(a), 0, 2.6 - 2.6 * cos(a)))
+	for z: float in [6.0, 9.5, 13.0, 16.5, 19.0]:
+		out.append(Vector3(-33.1, 0, z))
+	for i in 9:
+		var a := PI * i / 8.0
+		out.append(Vector3(-35.65 + 2.55 * cos(a), 0, 20.6 + 2.55 * sin(a)))
+	for z: float in [18.5, 15.0, 11.5, 8.0, 5.0]:
+		out.append(Vector3(-38.2, 0, z))
+	out.append(Vector3(-38.2, 0, fine))
+	return out
 
 
 func _tracciato() -> void:
@@ -243,7 +324,13 @@ func _tracciato() -> void:
 	_striscia(_punti2([Vector3(0, 0, -VASCA + 0.2), Vector3(0, 0, -14.0), Vector3(2.8, 0, -20.6)] + _arco(25.0, 90.0 - 7.0)))
 	_striscia(_punti2(_arco(90.0 + 7.0, 180.0 - 7.0)))
 	_striscia(_punti2(_arco(180.0 + 7.0, 270.0 - 7.0)))
-	_striscia(_punti2([anello(270.0) + Vector3(-CONCA + 0.2, 0, 0), Vector3(APPRODO.x + 2.0, 0, APPRODO.y)]))
+	if NANNA:
+		var g := _percorso_galleria(2.55)
+		g[0] = anello(270.0) + Vector3(-CONCA + 0.2, 0, 0)
+		g.remove_at(1)
+		_striscia(_punti2(g))
+	else:
+		_striscia(_punti2([anello(270.0) + Vector3(-CONCA + 0.2, 0, 0), Vector3(APPRODO.x + 2.0, 0, APPRODO.y)]))
 	for g in bivi:
 		var c := anello(g)
 		var verso := -Vector2(c.x, c.z).normalized()
@@ -254,8 +341,9 @@ func _tracciato() -> void:
 		_conche.append(_quadrato(Vector2(c.x, c.z), CONCA, atan2(verso.y, verso.x)))
 	_toppe_conche()
 	_conche.append(_quadrato(Vector2.ZERO, VASCA, 0.0))
-	# l'approdo
-	_conche.append(PackedVector2Array([APPRODO + Vector2(-2.2, -2.4), APPRODO + Vector2(2.2, -2.4), APPRODO + Vector2(2.2, 2.4), APPRODO + Vector2(-2.2, 2.4)]))
+	# l'approdo (con la Galleria la corsia del ritorno finisce contro la banchina: niente conca)
+	if not NANNA:
+		_conche.append(PackedVector2Array([APPRODO + Vector2(-2.2, -2.4), APPRODO + Vector2(2.2, -2.4), APPRODO + Vector2(2.2, 2.4), APPRODO + Vector2(-2.2, 2.4)]))
 
 
 ## Le punte squadrate dei canali dell'anello escono di qualche centimetro dal lato della conca del bivio dove entrano:
@@ -612,6 +700,9 @@ func _nastro(pts: PackedVector2Array, raggio := false) -> void:
 	st.begin(Mesh.PRIMITIVE_TRIANGLES)
 	var dist := 0.0
 	var w := W * 0.5 - 0.01
+	# (l'acqua nuova si gonfia: il nastro è fatto di quadretti, 8 di traverso e uno ogni 25 cm)
+	var trav := 8 if ACQUA_NUOVA else 1
+	var lungo := 2 if ACQUA_NUOVA else 1
 	for i in pts.size() - 1:
 		var y0 := ACQUA + (quota_raggio(pts[i].length()) if raggio else 0.0)
 		var y1 := ACQUA + (quota_raggio(pts[i + 1].length()) if raggio else 0.0)
@@ -622,12 +713,19 @@ func _nastro(pts: PackedVector2Array, raggio := false) -> void:
 		var r0 := t0.cross(Vector3.UP).normalized()
 		var r1 := t1.cross(Vector3.UP).normalized()
 		var d1 := dist + p0.distance_to(p1)
-		var aq := [p0 - r0 * w, p0 + r0 * w, p1 + r1 * w, p1 - r1 * w]
-		var uv := [Vector2(dist / 5.0, 0), Vector2(dist / 5.0, 1), Vector2(d1 / 5.0, 1), Vector2(d1 / 5.0, 0)]
-		for idx in [0, 2, 1, 0, 3, 2]:
-			st.set_normal(Vector3.UP)
-			st.set_uv(uv[idx])
-			st.add_vertex(aq[idx])
+		for u in lungo:
+			for k in trav:
+				var aq := []
+				var uv := []
+				for c: Vector2 in [Vector2(u, k), Vector2(u, k + 1), Vector2(u + 1, k + 1), Vector2(u + 1, k)]:
+					var a := c.x / lungo
+					var b := c.y / trav
+					aq.append((p0 - r0 * w).lerp(p0 + r0 * w, b).lerp((p1 - r1 * w).lerp(p1 + r1 * w, b), a))
+					uv.append(Vector2(lerpf(dist, d1, a) / 5.0, b))
+				for idx in [0, 2, 1, 0, 3, 2]:
+					st.set_normal(Vector3.UP)
+					st.set_uv(uv[idx])
+					st.add_vertex(aq[idx])
 		dist = d1
 	_mesh(st, mat_acqua, false, false).name = "acqua_nastro"   # il pelo dell'acqua (il controllo di posizionamento lo riconosce dal nome)
 
@@ -635,16 +733,49 @@ func _nastro(pts: PackedVector2Array, raggio := false) -> void:
 func _lastra(c: PackedVector2Array) -> void:
 	var st := SurfaceTool.new()
 	st.begin(Mesh.PRIMITIVE_TRIANGLES)
-	var tri := Geometry2D.triangulate_polygon(c)
-	for k in range(0, tri.size(), 3):
-		for j in [0, 2, 1]:
-			var v: Vector2 = c[tri[k + j]]
-			st.set_normal(Vector3.UP)
-			st.set_uv(Vector2(v.x, v.y) * 0.2)
-			st.add_vertex(Vector3(v.x, ACQUA + 0.002, v.y))
-	var m := (mat_acqua as ShaderMaterial).duplicate() as ShaderMaterial
-	m.set_shader_parameter(&"flow_speed", 0.25)
+	var pezzi: Array = [c]
+	if ACQUA_NUOVA:
+		# a quadretti da 45 cm, perché si gonfi anche nelle conche
+		pezzi = []
+		var r := Rect2(c[0], Vector2.ZERO)
+		for v in c:
+			r = r.expand(v)
+		var q := 0.45
+		for i in int(ceilf(r.size.x / q)):
+			for j in int(ceilf(r.size.y / q)):
+				var o := r.position + Vector2(i, j) * q
+				var cella := PackedVector2Array([o, o + Vector2(q, 0), o + Vector2(q, q), o + Vector2(0, q)])
+				for pz: PackedVector2Array in Geometry2D.intersect_polygons(cella, c):
+					pezzi.append(pz)
+	for pz: PackedVector2Array in pezzi:
+		var tri := Geometry2D.triangulate_polygon(pz)
+		for k in range(0, tri.size(), 3):
+			var t: Array[Vector2] = [pz[tri[k]], pz[tri[k + 1]], pz[tri[k + 2]]]
+			# (la faccia in su qualunque sia il verso del pezzo)
+			if ACQUA_NUOVA and (t[1] - t[0]).cross(t[2] - t[0]) < 0.0:
+				t = [t[0], t[2], t[1]]
+			for j in ([0, 1, 2] if ACQUA_NUOVA else [0, 2, 1]):
+				st.set_normal(Vector3.UP)
+				st.set_uv(t[j] * 0.2)
+				st.add_vertex(Vector3(t[j].x, ACQUA + 0.002, t[j].y))
+	var m: ShaderMaterial
+	if ACQUA_NUOVA:
+		m = _acqua_conche()
+	else:
+		m = (mat_acqua as ShaderMaterial).duplicate() as ShaderMaterial
+		m.set_shader_parameter(&"flow_speed", 0.25)
 	_mesh(st, m, false, false).name = "acqua_lastra"
+
+
+## Il materiale dell'acqua delle conche, uno per tutte.
+var _mat_conche: ShaderMaterial
+
+
+func _acqua_conche() -> ShaderMaterial:
+	if _mat_conche == null:
+		_mat_conche = FiumeAcqua.materiale(true)
+		acqua.materiali.append(_mat_conche)
+	return _mat_conche
 
 
 static func _tangente2(pts: PackedVector2Array, i: int) -> Vector3:
@@ -704,7 +835,7 @@ func _capannone() -> void:
 	_muro_box(Vector3(X1 - X0 + sp * 2.0, h, sp), Vector3((X0 + X1) * 0.5, h * 0.5, Z1 + sp * 0.5), muro)
 	_muro_box(Vector3(sp, h, Z1 - Z0), Vector3(X1 + sp * 0.5, h * 0.5, (Z0 + Z1) * 0.5), muro)
 	# ovest, col vano della porta di servizio dell'approdo
-	var zp := APPRODO.y
+	var zp := PORTA_Z
 	_muro_box(Vector3(sp, h, zp - vano - Z0), Vector3(X0 - sp * 0.5, h * 0.5, (Z0 + zp - vano) * 0.5), muro)
 	_muro_box(Vector3(sp, h, Z1 - zp - vano), Vector3(X0 - sp * 0.5, h * 0.5, (Z1 + zp + vano) * 0.5), muro)
 	_muro_box(Vector3(sp, h - 2.3, vano * 2.0), Vector3(X0 - sp * 0.5, 2.3 + (h - 2.3) * 0.5, zp), muro)
@@ -717,7 +848,7 @@ func _capannone() -> void:
 	await _pausa()
 	_porta_aperta(Vector3(INGRESSO_X, 0, Z0), 0.0)
 	await _pausa()
-	_porta_aperta(Vector3(X0, 0, APPRODO.y), 90.0)
+	_porta_aperta(Vector3(X0, 0, PORTA_Z), 90.0)
 	await _pausa()
 	_tetto()
 
@@ -974,7 +1105,8 @@ func _lampada_calda(pos: Vector3, rot_y: float, energia := 3.0, roccia: Node3D =
 	if roccia:
 		await _appoggia_su_roccia(l, roccia, Basis(Vector3.UP, deg_to_rad(rot_y)) * Vector3(0, 0, 1))
 	pos = l.position
-	if energia <= 0.0:
+	# (con la giostra le lampade dell'anello restano sulla roccia, spente: la luce è la lucina)
+	if energia <= 0.0 or (LUCI_GIOSTRA and roccia):
 		if g:
 			var mr := StandardMaterial3D.new()
 			mr.albedo_color = Color(0.25, 0.24, 0.2)
@@ -1078,12 +1210,21 @@ func _faro_subacqueo(pos: Vector3, rot_y: float) -> void:
 	cm.height = 0.03
 	f.mesh = cm
 	f.material_override = _mat_faro
+	if LUCI_GIOSTRA:
+		if _mat_faro_giostra == null:
+			_mat_faro_giostra = ShaderMaterial.new()
+			_mat_faro_giostra.shader = load("res://shaders/fiume/faro_sommerso.gdshader")
+		f.material_override = _mat_faro_giostra
 	f.position = pos + dir * 0.01
 	f.rotation_degrees = Vector3(90, rot_y, 0)
 	f.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	add_child(f)
-	var o := _luce(pos + dir * 0.4, Color(0.75, 0.95, 1.0), 1.6, 4.5)
+	var o := _luce(pos + dir * 0.4, FARO_COLORE if LUCI_GIOSTRA else Color(0.75, 0.95, 1.0),
+			FARO_ENERGIA if LUCI_GIOSTRA else 1.6, FARO_RAGGIO if LUCI_GIOSTRA else 4.5)
 	o.light_specular = 0.0
+	if LUCI_GIOSTRA:
+		o.name = "FaroSommerso"
+		acqua.aggiungi_faro(o, f)
 
 
 ## Un pannello di roccia finta (4,2 x 3,2 m, alzato fino a 4,9) col retro verso [param rot] + 180: girato
@@ -1371,12 +1512,18 @@ func _logica() -> void:
 		tratti[nome].prossimo = tratti["Imbarco"]
 	fiume.imbarco = tratti["Imbarco"]
 	# all'approdo si scende sulla banchina, oltre la conca
-	fiume.discesa = global_basis * Vector3(-2.6, 0.0, 0.0) + Vector3(0.0, -GALLA + 0.05, 0.0)
+	# (con la Galleria la corsia arriva a z 3,4 verso nord: due metri e mezzo più in là, oltre il portale)
+	fiume.discesa = global_basis * (Vector3(0.0, 0.0, -1.4) if NANNA else Vector3(-2.6, 0.0, 0.0)) + Vector3(0.0, -GALLA + 0.05, 0.0)
 	fiume.modello_ciambella = load(DIR + "ciambella.glb")
+	fiume.seduto = LUCI_GIOSTRA
+	if LUCI_GIOSTRA:
+		fiume.modello_gambe = load("res://assets/fiume_stupore/gambe.glb")
 	# (il fiume entra coi suoi tratti, poi le paratie una per pezzo, al loro posto fra i figli: dopo i tratti, prima
 	# della ciambella. Tutto insieme era il pezzo più lungo della costruzione a pezzi, 70 ms)
 	add_child(fiume)
 	_ciambella_fosforescente(fiume.get_node_or_null(^"Ciambella"))
+	if acqua:
+		acqua.fiume = fiume
 	# lo squalo (SqualoFiume di mascotte, build 0.5.0): dopo il primo bivio segue la ciambella; FiumeLento gli fa da guida
 	fiume.pelo_sopra_la_ciambella = ACQUA - GALLA
 	var sq := SqualoFiume.new()
@@ -1419,7 +1566,7 @@ func _marker() -> void:
 	m.name = "Marker"
 	add_child(m)
 	for d in [["Ingresso", Vector3(INGRESSO_X, 0, Z0 + 1.2), 0.0], ["FineFila", FINE_FILA, 0.0], ["Imbarco", Vector3(-VASCA - 0.45, 0, -VASCA - 0.45), -135.0],
-			["Approdo", Vector3(APPRODO.x - 3.2, 0, APPRODO.y), -90.0], ["PortaPersonale", Vector3(X0, 0, APPRODO.y), -90.0]]:
+			["Approdo", Vector3(APPRODO.x, 0, 0.6) if NANNA else Vector3(APPRODO.x - 3.2, 0, APPRODO.y), -90.0], ["PortaPersonale", Vector3(X0, 0, PORTA_Z), -90.0]]:
 		var k := Marker3D.new()
 		k.name = d[0]
 		k.position = d[1]
@@ -1437,7 +1584,7 @@ func _checkpoint() -> void:
 		var dove := get_node("Marker/" + ["Ingresso", "Approdo"][i]) as Node3D
 		var cp := Checkpoint.new()
 		cp.name = ["CheckpointIngresso", "CheckpointApprodo"][i]
-		cp.order = ordine_checkpoint + i
+		cp.order = ordine_checkpoint + i * Checkpoint.PASSO
 		cp.position = dove.position + Vector3(0, 1.5, 0)
 		n.add_child(cp)
 		var f := CollisionShape3D.new()
@@ -1527,6 +1674,8 @@ func _bivi() -> void:
 			sp.set_meta(&"risveglio_ignora", true)
 			luci.append(sp)
 		_chiuse.append(nodi + luci)
+		if LUCI_GIOSTRA and i == 2:
+			(nodi[2] as Node3D).set_meta(&"cade", 0.0)
 	_aggiorna_chiuse(1.0)
 	# Bivio 3: la colonna che nasconde il disco a chi arriva (ci si gira dopo averla passata)
 	var p3 := fiume.get_node("Paratia3") as ParatiaFiume
@@ -1601,6 +1750,15 @@ func _aggiorna_chiuse(k: float) -> void:
 			var luce := c[3 + lato] as SpotLight3D
 			var aperta := par.a_destra == (lato == 1)
 			var y := float(ch.get_meta(&"y_chiusa")) + (2.3 if aperta else 0.0)
+			if ch.has_meta(&"cade") and y < ch.position.y and giostra and giostra.arrivi.attivi:
+				# la chiusa di destra del bivio 3 si sgancia e cade: 2,3 m in 0,7 s, in faccia a lui
+				var vc := float(ch.get_meta(&"cade")) + 9.8 * get_process_delta_time()
+				ch.position.y = maxf(y, ch.position.y - vc * get_process_delta_time())
+				ch.set_meta(&"cade", vc if ch.position.y > y else 0.0)
+				luce.light_energy = lerpf(luce.light_energy, 0.0, k)
+				if ch.position.y <= y:
+					giostra.arrivi.schianto(ch.global_position)
+				continue
 			ch.position.y = lerpf(ch.position.y, y, k)
 			luce.light_energy = lerpf(luce.light_energy, 2.5 if aperta else 0.0, k)
 			_suono_chiusa(ch, absf(ch.position.y - y) > CHIUSA_ARRIVATA, aperta)
@@ -1631,6 +1789,9 @@ func _process(delta: float) -> void:
 ## Vero se un oggetto largo [param largo] in [param p], girato di [param rot] (gradi), sta sulle banchine
 ## senza toccare l'acqua, i muri, le zone da lasciare libere.
 func _ci_sta(p: Vector3, rot: float, largo: float, profondo: float) -> bool:
+	# (oltre il muro dell'approdo la giungla non c'è: è la Galleria)
+	if NANNA and p.x < MURO_APPRODO + 0.4:
+		return false
 	var e := Basis(Vector3.UP, deg_to_rad(rot)) * Vector3.RIGHT
 	var f := Basis(Vector3.UP, deg_to_rad(rot)) * Vector3.BACK
 	for q in [p, p + e * largo * 0.5, p - e * largo * 0.5, p + f * profondo, p + f * profondo + e * largo * 0.5, p + f * profondo - e * largo * 0.5]:
@@ -1648,7 +1809,7 @@ var _zone_libere: Array = []
 
 
 func _giungla() -> void:
-	_zone_libere = [[Vector2(-VASCA, -VASCA), 5.0], [Vector2(INGRESSO_X, Z0), 3.0], [Vector2(APPRODO.x - 3.0, APPRODO.y), 4.0]]
+	_zone_libere = [[Vector2(-VASCA, -VASCA), 5.0], [Vector2(INGRESSO_X, Z0), 3.0], [Vector2(-37.0, PORTA_Z), 4.0]]
 	for i in 3:
 		var par := fiume.get_node("Paratia%d" % (i + 1)) as ParatiaFiume
 		var b := to_local(par.posizione_bersaglio)
@@ -1661,6 +1822,8 @@ func _giungla() -> void:
 	var n := 0
 	var rocce := []
 	for s in _strisce:
+		if NANNA and s == _strisce[3]:
+			continue
 		for v in _lungo(s, W * 0.5 + BANCA, 3.9, 1.0):
 			await _pausa()
 			var p: Vector3 = v[0]
@@ -1693,14 +1856,21 @@ func _giungla() -> void:
 	for s in _strisce:
 		var k := 0
 		for v in _lungo(s, W * 0.5, 4.5, 2.0, 1.5):
-			k += 1
-			if k % 2 == (0 if v[2] > 0 else 1):
+			# (due voci per passo, una per lato: con k pari o dispari secondo il lato non ne passava nessuna, e fino alla 0.6.1
+			# i fari non ci sono mai stati)
+			if LUCI_GIOSTRA and not (NANNA and (v[0] as Vector3).x < MURO_APPRODO) and (k / 2) % 2 == (0 if v[2] > 0 else 1):
 				_faro_subacqueo(v[0] + Vector3(0, FONDO + 0.25, 0), v[1])
+			k += 1
 	# palme di plastica nelle fioriere, fiori, maschere tiki, il pappagallo e la scimmia di vetroresina
 	var cose := [["palma_finta", 1.0, 0.9], ["fiori", 0.6, 0.5], ["palma_finta", 1.0, 0.9], ["pappagallo", 0.5, 0.4],
 			["fiori", 0.6, 0.5], ["scimmia", 0.8, 0.5], ["palma_finta", 1.0, 0.9], ["totem_tiki", 0.8, 0.6]]
 	var j := 0
 	for s in _strisce:
+		if NANNA and s == _strisce[3]:
+			# (i due tiri del vecchio ramo d'uscita: così transenne, palme e rocce restano dov'erano)
+			_randf()
+			_randf()
+			continue
 		for v in _lungo(s, W * 0.5 + 0.85, 7.3, 4.0):
 			await _pausa()
 			if _randf() < 0.45:
@@ -1718,9 +1888,11 @@ func _giungla() -> void:
 	# le maschere tiki sui pali, qualche salvagente, scalette d'emergenza nel canale
 	var k2 := 0
 	for s in _strisce:
+		if NANNA and s == _strisce[3]:
+			continue
 		for v in _lungo(s, W * 0.5 - 0.05, 13.0, 6.5, 3.0):
 			k2 += 1
-			if k2 % 3 == 0:
+			if k2 % 3 == 0 and not (NANNA and (v[0] as Vector3).x < MURO_APPRODO):
 				_metti("scaletta_banchina", v[0] + Vector3(0, FONDO + 0.05, 0), v[1])
 
 
@@ -1798,8 +1970,8 @@ func _muri_pile() -> Array:
 		# (dalla riva verso nord: la prima unità arriva al bordo dell'acqua, quello che avanza resta nell'angolo)
 		[Vector2(-9.4, -W * 0.5 - 0.2), Vector2(-9.4, angolo.y), Vector2(-1, 0)],
 		# l'approdo: a nord e a sud della conca, dal muro ovest al muro dell'approdo
-		[Vector2(X0 + 0.32, APPRODO.y - 3.55), Vector2(MURO_APPRODO - 0.25, APPRODO.y - 3.55), Vector2(0, -1)],
-		[Vector2(X0 + 0.32, APPRODO.y + 3.55), Vector2(MURO_APPRODO - 0.25, APPRODO.y + 3.55), Vector2(0, 1)],
+		[Vector2(X0 + 0.32, PORTA_Z - 3.55), Vector2(MURO_APPRODO - 0.25, PORTA_Z - 3.55), Vector2(0, -1)],
+		[Vector2(X0 + 0.32, PORTA_Z + 3.55), Vector2(MURO_APPRODO - 0.25, PORTA_Z + 3.55), Vector2(0, 1)],
 	]
 
 
@@ -1857,6 +2029,8 @@ func _ciambelle_a_riva() -> void:
 		for v in candidati:
 			var p: Vector3 = v[0]
 			var rot: float = v[1]
+			if NANNA and p.x < MURO_APPRODO + 2.0:      # (contro il muro della Galleria non c'è roccia a cui appoggiarla)
+				continue
 			if _zone_libere.any(func(z: Array) -> bool: return Vector2(p.x, p.z).distance_to(z[0]) < float(z[1])):
 				continue
 			if vietati.any(func(w: Vector3) -> bool: return Vector2(w.x, w.z).distance_to(Vector2(p.x, p.z)) < 1.6):
@@ -2432,9 +2606,33 @@ var dati_pile := {}
 var pile_salvate: Resource
 
 
+## Le pile a sud dell'approdo stanno dove adesso c'è la Galleria: nel file restano, qui si saltano.
+static func _senza_galleria(d: Dictionary) -> Dictionary:
+	var out := d.duplicate()
+	var fuori := func(xf: Transform3D) -> bool: return not (xf.origin.x < MURO_APPRODO and xf.origin.z > PORTA_Z + 2.3)
+	for q: Array in [["casse", ""], ["cartone", ""], ["aperte", ""], ["casse_sciolte", ""], ["scatole", "tinte_scatole"],
+			["colorate", "tinte_colorate"]]:
+		var xf := []
+		var tinte := []
+		var tutte: Array = d[q[0]]
+		var le_tinte: Array = d[q[1]] if q[1] != "" else []
+		for i in tutte.size():
+			if fuori.call(tutte[i]):
+				xf.append(tutte[i])
+				if i < le_tinte.size():
+					tinte.append(le_tinte[i])
+		out[q[0]] = xf
+		if q[1] != "":
+			out[q[1]] = tinte
+	out["collisioni"] = (d["collisioni"] as Array).filter(func(c: Array) -> bool: return fuori.call(c[0]))
+	return out
+
+
 ## Mette le pile dai loro dati: i sei MultiMesh, una collisione per colonna e le lampade calde sulle pile (l'energia
 ## viene da LAMPADE_PILE, così segue LUCE_CORRIDOIO anche col file).
 func _pile_metti(d: Dictionary) -> void:
+	if NANNA:
+		d = _senza_galleria(d)
 	for cp in d["collisioni"]:
 		var fc := CollisionShape3D.new()
 		var bc := BoxShape3D.new()
@@ -3059,34 +3257,50 @@ func _approdo() -> void:
 	_muro_box(Vector3(0.3, TETTO, Z1 - W * 0.5), Vector3(xm, TETTO * 0.5, (Z1 + W * 0.5) * 0.5), mat_banca)
 	# sopra il canale il muro continua (il canale passa in un'apertura alta 3 m)
 	_muro_box(Vector3(0.3, TETTO - 3.0, W), Vector3(xm, 3.0 + (TETTO - 3.0) * 0.5, 0.0), mat_banca)
-	var x1 := APPRODO.x - 2.2
-	var sc := _metti("scaletta_banchina", Vector3(x1 + 0.05, FONDO + 0.05, APPRODO.y + 1.2), 90.0)
-	sc.name = "Scaletta"
-	# (prima galleggiava nella conca, a 1,4 m dall'asse dove arriva la ciambella del giocatore, davanti alla scaletta:
-	# ora è stesa sulla banchina dell'approdo, contro il lato verso le pile, fuori dalla strada fra la scaletta e la porta)
-	_a_terra(_metti("ciambella", Vector3(APPRODO.x - 5.2, 0, APPRODO.y - 2.45), 15.0))
-	_metti("salvagente", Vector3(x1 - 1.0, 0, APPRODO.y - 2.9), 90.0)
-	_ostacolo(Vector3(x1 - 1.0, 0, APPRODO.y - 2.9), 0.5, 1.4)
-	# verso la ciambella che arriva dal ramo d'uscita
-	var cartello := Vector3(x1 - 0.7, 0, APPRODO.y + 2.9)
-	_cartello_palo(cartello, _verso(cartello, Vector3(-29.0, 0, 0.0)), "cartello_tuffi")
-	var cb := _metti("corrimano_bambu", Vector3(x1 - 0.25, 0, APPRODO.y - 1.9), 90.0)
-	var fcb := CollisionShape3D.new()
-	var bcb := BoxShape3D.new()
-	bcb.size = Vector3(2.0, 1.0, 0.12)
-	fcb.shape = bcb
-	fcb.transform = cb.transform * Transform3D(Basis(), Vector3(0, 0.5, 0))
-	_collisioni.add_child(fcb)
-	_metti("detriti", Vector3(X0 + 1.0, 0, APPRODO.y + 1.8), 0.0)
-	_metti("ciabatta", Vector3(x1 - 1.6, 0, APPRODO.y + 0.9), 200.0)
-	# la Polaroid 16 (i bambini che nuotano sott'acqua con lei, proposta del 25 ottobre notte): nell'angolo fra i detriti e
-	# il muro, accanto alla porta del personale: dal fiume si esce a piedi di qui
-	PolaroidPhoto.metti(self, 16, Vector3(X0 + 0.45, 0.03, APPRODO.y + 2.55), 140.0)
-	_lampada_calda(Vector3(X0, 3.0, APPRODO.y - 1.6), 90.0, 3.0)
-	_lampada_rossa(Vector3(X0, 2.9, APPRODO.y + 1.4), Vector3(1, -0.6, 0))
-	for z in [-14.0, 14.0]:
+	if NANNA:
+		_approdo_galleria()
+	else:
+		var x1 := APPRODO.x - 2.2
+		var sc := _metti("scaletta_banchina", Vector3(x1 + 0.05, FONDO + 0.05, APPRODO.y + 1.2), 90.0)
+		sc.name = "Scaletta"
+		# (prima galleggiava nella conca, a 1,4 m dall'asse dove arriva la ciambella del giocatore, davanti alla scaletta:
+		# ora è stesa sulla banchina dell'approdo, contro il lato verso le pile, fuori dalla strada fra la scaletta e la porta)
+		_a_terra(_metti("ciambella", Vector3(APPRODO.x - 5.2, 0, APPRODO.y - 2.45), 15.0))
+		_metti("salvagente", Vector3(x1 - 1.0, 0, APPRODO.y - 2.9), 90.0)
+		_ostacolo(Vector3(x1 - 1.0, 0, APPRODO.y - 2.9), 0.5, 1.4)
+		# verso la ciambella che arriva dal ramo d'uscita
+		var cartello := Vector3(x1 - 0.7, 0, APPRODO.y + 2.9)
+		_cartello_palo(cartello, _verso(cartello, Vector3(-29.0, 0, 0.0)), "cartello_tuffi")
+		var cb := _metti("corrimano_bambu", Vector3(x1 - 0.25, 0, APPRODO.y - 1.9), 90.0)
+		var fcb := CollisionShape3D.new()
+		var bcb := BoxShape3D.new()
+		bcb.size = Vector3(2.0, 1.0, 0.12)
+		fcb.shape = bcb
+		fcb.transform = cb.transform * Transform3D(Basis(), Vector3(0, 0.5, 0))
+		_collisioni.add_child(fcb)
+		_metti("detriti", Vector3(X0 + 1.0, 0, APPRODO.y + 1.8), 0.0)
+		_metti("ciabatta", Vector3(x1 - 1.6, 0, APPRODO.y + 0.9), 200.0)
+		# la Polaroid 16 (i bambini che nuotano sott'acqua con lei, proposta del 25 ottobre notte): nell'angolo fra i detriti e
+		# il muro, accanto alla porta del personale: dal fiume si esce a piedi di qui
+		PolaroidPhoto.metti(self, 16, Vector3(X0 + 0.45, 0.03, APPRODO.y + 2.55), 140.0)
+	_lampada_calda(Vector3(X0, 3.0, PORTA_Z - 1.6), 90.0, 3.0)
+	if not NANNA:      # (il rosso entrava dal portale e spegneva il blu della Galleria: in fondo si vede solo la calda)
+		_lampada_rossa(Vector3(X0, 2.9, PORTA_Z + 1.4), Vector3(1, -0.6, 0))
+	for z in ([-14.0] if NANNA else [-14.0, 14.0]):
 		_lampada_calda(Vector3(xm - 0.15, 3.0, z), -90.0, 2.5 if z < 0.0 else 0.0)
 
+
+
+## L'approdo con la Galleria: la banchina davanti alla porta di servizio, dove finisce la corsia del ritorno. Le stesse cose di
+## prima, al loro posto intorno alla strada fra la scaletta e la porta.
+func _approdo_galleria() -> void:
+	var sc := _metti("scaletta_banchina", Vector3(APPRODO.x + 1.1, FONDO + 0.05, 2.5), 180.0)
+	sc.name = "Scaletta"
+	_a_terra(_metti("ciambella", Vector3(X0 + 1.0, 0, PORTA_Z - 2.5), 15.0))
+	_metti("salvagente", Vector3(-35.9, 0, PORTA_Z - 2.7), 0.0)
+	_ostacolo(Vector3(-35.9, 0, PORTA_Z - 2.7), 0.5, 1.4)
+	_metti("ciabatta", Vector3(-38.9, 0, -1.7), 200.0)
+	PolaroidPhoto.metti(self, 16, Vector3(X0 + 0.45, 0.03, 2.0), 140.0)
 
 
 func _mat_disco() -> ShaderMaterial:

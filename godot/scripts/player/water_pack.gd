@@ -5,7 +5,13 @@ extends Node3D
 ##    (raggio limitato, [member suck_range]); il livello di quella vasca scende davvero.
 ##  - Tasto sinistro ("spray"): SPRUZZA, solo se nel serbatoio c'è acqua.
 ##  - Nell'acqua che scorre (FlowingWater, per esempio negli scivoli) il serbatoio si ricarica.
-## Il getto: particelle GPU per la grafica e una parabola di raggi per trovare cosa colpisce.
+## La pressione (24 dicembre, «ritardo zero»): a riposo il manometro si ricarica in [member pressione_tempo] s. Premendo:
+##  - con la pressione piena parte il COLPO: quasi tre litri in 0,18 s, a 34 m/s, nello stesso tick;
+##  - se no uno SPUTO di almeno 0,1 s, anche con un tocco, poi il FILO finché tieni;
+##  - puntando da vicino dentro una vasca si VERSA: niente colpo, così le dosi si fanno a mano.
+## Un'acqua sola: i litri e il colore viaggiano nei pezzetti di WaterStream e arrivano dove arriva il pezzetto. Il mirino
+## dice il vero: un raggio dagli occhi dà il punto guardato e la canna tira lì con l'arco giusto ([method mira_balistica]).
+## [member carica_vecchia] rimette l'attesa di 0,35 s prima del getto (la 0.6.1).
 ##  - WaterHitbox colpiti: ricevono i litri (turbine, pulsanti, nemici).
 ##  - Corpi rigidi: vengono spinti.
 ##  - Nodi del gruppo "water_catchers" (le vasche): l'acqua che ci cade dentro le riempie
@@ -30,6 +36,10 @@ signal tank_empty
 signal tank_full
 ## Si è premuto per spruzzare e la pressione sta salendo ([member spray_delay] prima del getto).
 signal spray_charge_started
+## È partito il colpo (pressione piena): per la mano, la camera, i suoni e la vibrazione.
+signal colpo_partito
+## Il manometro è tornato in alto (il «tic»): c'è un colpo pronto.
+signal pressione_pronta
 
 @export_group("Nodi")
 ## Il modello della lancia (figlio della camera): viene orientato verso il punto di convergenza.
@@ -73,8 +83,6 @@ signal spray_charge_started
 @export var jet_gravity := 9.8
 ## Tempo massimo di volo dell'acqua (s): insieme alla velocità decide la gittata.
 @export var jet_max_time := 1.1
-## Numero di raggi lungo la parabola.
-@export_range(4, 48) var jet_segments := 18
 ## Secondi per arrivare al getto pieno dopo aver premuto.
 @export var spin_up_time := 0.12
 ## Attimo di carica prima del getto (s): la pressione sale, poi parte il colpo (0 = subito).
@@ -86,7 +94,27 @@ signal spray_charge_started
 ## Livelli colpiti dal getto: mondo, nemici, oggetti, bersagli_acqua.
 @export_flags_3d_physics var jet_collision_mask := 45
 ## Quanta velocità del giocatore passa all'acqua appena uscita (0..1).
-@export_range(0.0, 1.0) var inherit_player_velocity := 0.8
+@export_range(0.0, 1.0) var inherit_player_velocity := 0.0
+
+@export_group("Pressione")
+## Vero: niente pressione né colpo, il getto parte dopo [member spray_delay] (la 0.6.1).
+@export var carica_vecchia := false
+## Secondi a riposo per un colpo pronto.
+@export var pressione_tempo := 1.6
+@export var colpo_durata := 0.18
+@export var colpo_portata := 15.0
+@export var colpo_velocita := 34.0
+## Sotto questi litri niente colpo.
+@export var colpo_litri_minimi := 3.0
+@export var sputo_durata := 0.10
+@export var sputo_velocita := 20.0
+## Il filo senza pressione sale da qui a [member flow_rate] in [member filo_sale] s.
+@export var filo_portata_minima := 3.0
+@export var filo_sale := 0.35
+## Entro questa distanza (m), puntando dentro una vasca, si versa piano invece di tirare il colpo.
+@export var versa_entro := 4.0
+## Fin dove il mirino cerca che cosa stai guardando (m).
+@export var mira_lontano := 18.0
 
 @export_group("Aspirazione")
 @export var suck_enabled := true
@@ -144,8 +172,6 @@ var has_hit := false
 var hit_point := Vector3.ZERO
 var hit_normal := Vector3.UP
 var hit_collider: Object = null
-## Secondi di volo dell'acqua fino al punto d'impatto.
-var hit_time := 0.0
 var boost_left := 0.0
 ## Vero nei passi in cui la spinta sta tenendo su il giocatore (dopo un salto dallo scivolo).
 var boosting := false
@@ -154,9 +180,20 @@ var suck_source = null
 var suck_point := Vector3.ZERO
 var player: Player
 
-var _front_time := 0.0
-## Litri usciti dalla lancia ma non ancora arrivati al bersaglio.
-var _in_flight := 0.0
+enum Getto { FERMO, SPUTO, COLPO, FILO }
+var getto := Getto.FERMO
+## Il manometro, da 0 a 1. A 1 c'è un colpo pronto.
+var pressione := 1.0
+## Litri e metri al secondo di questo tick.
+var portata_ora := 0.0
+var velocita_ora := 0.0
+## Che cosa c'è sotto il mirino, entro [member mira_lontano] (anche senza spruzzare: lo legge il mirino).
+var mira_punto := Vector3.ZERO
+var mira_cosa: Object = null
+var mira_distanza := INF
+var _getto_t := 0.0
+var _mira_t := 0.0
+var _da_colpo := -10.0
 var _v0 := Vector3.ZERO
 var _muzzle_local := Transform3D.IDENTITY
 var _jet_material: ShaderMaterial
@@ -175,6 +212,9 @@ var equipped := true
 ## Il getto continuo (nastro d'acqua) e il filo d'acqua dell'aspirazione.
 var stream: WaterStream
 var suction_stream: SuctionStream
+## I suoni e la forma dell'impatto, materia per materia.
+var impatti: ImpattiGetto
+var macchie: MacchieVive
 var _last_impact_time := -1.0
 var _last_impact_point := Vector3.ZERO
 var _last_impact_normal := Vector3.UP
@@ -223,11 +263,17 @@ func setup(p: Player) -> void:
 	stream.exclude = [p.get_rid()]
 	add_child(stream)
 	stream.impact.connect(_on_stream_impact)
+	stream.arrivato.connect(_on_arrivato)
 	suction_stream = SuctionStream.new()
 	suction_stream.name = "Aspirazione"
 	add_child(suction_stream)
 	_update_stream_muzzle()
 	_apply_jet_parameters()
+	impatti = ImpattiGetto.new(self)
+	add_child(impatti)
+	add_child(SciaViva.new())
+	macchie = MacchieVive.new()
+	add_child(macchie)
 	set_equipped(start_equipped, false)
 
 
@@ -246,6 +292,8 @@ func _on_stream_impact(point: Vector3, normal: Vector3) -> void:
 
 ## Mette o toglie lo zaino. Con [param animate] la pistola sale dal basso.
 func set_equipped(on: bool, animate := true) -> void:
+	if on and animate and not equipped:
+		RegistroGesti.tieni(&"primo_zaino", 8.0, 0.8)   # i tuoi primi otto secondi con lo zaino
 	equipped = on
 	if view_model:
 		view_model.visible = on
@@ -355,7 +403,7 @@ func _physics_process(delta: float) -> void:
 	var want_suck := suck_enabled and can_act and Input.is_action_pressed("suck")
 	var want_spray := can_act and Input.is_action_pressed("spray") and not want_suck
 	# Carica: tenendo premuto, il getto parte dopo spray_delay secondi.
-	if want_spray and not is_spraying and spray_delay > 0.0 and has_water():
+	if carica_vecchia and want_spray and not is_spraying and spray_delay > 0.0 and has_water():
 		if _charge_t == 0.0:
 			spray_charge_started.emit()
 		_charge_t += delta
@@ -367,55 +415,106 @@ func _physics_process(delta: float) -> void:
 		if is_spraying or Input.is_action_just_pressed("spray"):
 			tank_empty.emit()
 		want_spray = false
+	# Il colpo e lo sputo, una volta partiti, finiscono: un tocco solo basta.
+	if is_spraying and can_act and has_water() and not carica_vecchia and not want_suck \
+			and _getto_t < (colpo_durata if getto == Getto.COLPO else sputo_durata if getto == Getto.SPUTO else 0.0):
+		want_spray = true
+	_clock += delta
+	_guarda(want_spray, delta)
 	_update_spray_state(want_spray)
-	flow = move_toward(flow, 1.0 if is_spraying else 0.0, delta / maxf(spin_up_time, 0.001))
+	_aggiorna_pressione(delta)
 	if player.is_on_floor() or player.is_on_ladder():
 		boost_left = boost_air_time
 	elif player.is_sliding:
 		boost_left = slide_boost_time
+	boosting = false
+	var litri := 0.0
+	var acqua := water_mix
 	if is_spraying:
-		_front_time += delta
-		var m := get_muzzle_transform()
-		var dir := -m.basis.z
-		_v0 = dir * jet_speed
-		_trace(player.get_eye_position(), m.origin, _v0)
-		var liters := flow_rate * flow * delta
+		_getto_t += delta
+		litri = portata_ora * delta
 		if tank_enabled:
-			liters = minf(liters, tank_amount)
-			_set_amount(tank_amount - liters)
-		# L'acqua arriva quando il fronte del getto raggiunge il bersaglio: nel frattempo
-		# resta "in volo" e poi arriva tutta (i litri si conservano).
-		_in_flight += liters
-		if has_hit and _front_time >= hit_time:
-			_deliver(_in_flight)
-			_in_flight = 0.0
-		boosting = false
-		_apply_boost(dir, delta)
-	else:
-		boosting = false
-		has_hit = false
+			litri = minf(litri, tank_amount)
+			_set_amount(tank_amount - litri)
+	_spara(litri, acqua, delta)
+	if is_spraying:
+		_apply_boost(-get_muzzle_transform().basis.z, delta)
+	has_hit = is_spraying and _clock - _last_impact_time < 0.1
+	if not has_hit:
 		hit_collider = null
 	_update_suction(want_suck, delta)
 	_refill_from_flowing_water(delta)
-	_clock += delta
-	if stream and muzzle:
-		var inherit := player.velocity * inherit_player_velocity
-		stream.physics_step(delta, is_spraying and flow > 0.05, muzzle.global_position, _v0 * maxf(flow, 0.6) + inherit)
 	_update_visuals()
 
 
 func _update_spray_state(want: bool) -> void:
 	if want and not is_spraying:
 		is_spraying = true
-		_front_time = 0.0
+		_getto_t = 0.0
+		if carica_vecchia:
+			getto = Getto.FILO
+		elif pressione >= 0.999 and tank_amount >= colpo_litri_minimi and not _versa():
+			getto = Getto.COLPO
+			pressione = 0.0
+			_da_colpo = _clock
+			colpo_partito.emit()
+		else:
+			getto = Getto.SPUTO
 		spray_started.emit()
 	elif not want and is_spraying:
 		is_spraying = false
-		# L'acqua ancora in volo cade dove stava andando.
-		if has_hit:
-			_deliver(_in_flight)
-		_in_flight = 0.0
+		getto = Getto.FERMO
 		spray_stopped.emit()
+
+
+## Portata, velocità e manometro di questo tick.
+func _aggiorna_pressione(delta: float) -> void:
+	if not is_spraying:
+		flow = move_toward(flow, 0.0, delta / maxf(spin_up_time, 0.001))
+		portata_ora = 0.0
+		velocita_ora = 0.0
+		var prima := pressione
+		if equipped:
+			pressione = minf(1.0, pressione + delta / maxf(pressione_tempo, 0.01))
+		if prima < 1.0 and pressione >= 1.0 and has_water():
+			pressione_pronta.emit()
+		return
+	if carica_vecchia:
+		flow = move_toward(flow, 1.0, delta / maxf(spin_up_time, 0.001))
+		portata_ora = flow_rate * flow
+		velocita_ora = jet_speed * maxf(flow, 0.6)
+		return
+	if getto == Getto.COLPO and _getto_t >= colpo_durata - 0.001 or getto == Getto.SPUTO and _getto_t >= sputo_durata - 0.001:
+		getto = Getto.FILO
+	match getto:
+		Getto.COLPO:
+			portata_ora = colpo_portata
+			velocita_ora = colpo_velocita
+		Getto.SPUTO:
+			portata_ora = flow_rate
+			velocita_ora = sputo_velocita
+			pressione = maxf(0.0, pressione - delta / 0.3)
+		Getto.FILO:
+			var k := clampf((_getto_t - sputo_durata) / maxf(filo_sale, 0.01), 0.0, 1.0)
+			portata_ora = lerpf(filo_portata_minima, flow_rate, k)
+			velocita_ora = lerpf(sputo_velocita, jet_speed, k)
+			pressione = maxf(0.0, pressione - delta / 0.3)
+	flow = clampf(portata_ora / maxf(flow_rate, 0.01), 0.0, 1.0)
+
+
+## Vero finché l'acqua dell'ultimo colpo può ancora arrivare.
+func colpo_recente() -> bool:
+	return _clock - _da_colpo < colpo_durata + mira_lontano / colpo_velocita
+
+
+## Puntando da vicino dentro una vasca si versa.
+func _versa() -> bool:
+	if mira_distanza > versa_entro or stream == null:
+		return false
+	for v: Array in stream.vasche():
+		if is_instance_valid(v[0]) and (v[1] == null or (v[1] as AABB).has_point(mira_punto)) and v[0].catches_point(mira_punto):
+			return true
+	return false
 
 
 # --- Getto ----------------------------------------------------------------------------------
@@ -426,68 +525,124 @@ func _ray(space: PhysicsDirectSpaceState3D, a: Vector3, b: Vector3, mask: int, a
 	return space.intersect_ray(q)
 
 
-## Segue la parabola dell'acqua e trova il primo impatto.
-func _trace(eye: Vector3, start: Vector3, v0: Vector3) -> void:
-	has_hit = false
-	hit_collider = null
-	var space := player.get_world_3d().direct_space_state
-	# Dagli occhi alla punta della lancia: niente getto attraverso i muri.
-	var first := _ray(space, eye, start, jet_collision_mask, true)
-	if not first.is_empty():
-		_set_hit(first.position, first.normal, first.collider, 0.0)
+## Che cosa c'è sotto il mirino: a ogni tick mentre si spruzza o si preme, se no 20 volte al secondo.
+func _guarda(subito: bool, delta: float) -> void:
+	_mira_t -= delta
+	if not subito and _mira_t > 0.0:
 		return
-	var g := Vector3(0.0, -jet_gravity, 0.0)
-	var dt := jet_max_time / float(jet_segments)
-	var catchers := get_tree().get_nodes_in_group(&"water_catchers")
-	var prev := start
-	for i in range(1, jet_segments + 1):
-		var t := dt * i
-		var p := start + v0 * t + 0.5 * g * t * t
-		var best := 2.0
-		var r := _ray(space, prev, p, jet_collision_mask, true)
-		if not r.is_empty():
-			best = prev.distance_to(r.position) / maxf(prev.distance_to(p), 0.0001)
-		var surface_catcher: Node = null
-		for c in catchers:
-			var f: float = c.surface_hit_fraction(prev, p)
-			if f >= 0.0 and f < best:
-				best = f
-				surface_catcher = c
-		if best <= 1.0:
-			var time := t - dt + dt * best
-			if surface_catcher:
-				_set_hit(prev.lerp(p, best), Vector3.UP, surface_catcher, time)
-			else:
-				_set_hit(r.position, r.normal, r.collider, time)
-			return
-		prev = p
-	hit_time = jet_max_time
+	_mira_t = 0.05
+	var aim := player.get_aim_transform()
+	var da := aim.origin
+	var a := da - aim.basis.z * mira_lontano
+	var r := _ray(player.get_world_3d().direct_space_state, da, a, jet_collision_mask, true)
+	mira_punto = a
+	mira_cosa = null
+	mira_distanza = INF
+	_mira_normale = -aim.basis.z.rotated(Vector3.UP, PI)
+	var f_meglio := 1.0
+	if not r.is_empty():
+		mira_punto = r.position
+		mira_cosa = r.collider
+		_mira_normale = r.normal
+		f_meglio = da.distance_to(r.position) / mira_lontano
+		mira_distanza = f_meglio * mira_lontano
+	if stream:
+		for v: Array in stream.vasche():
+			if not is_instance_valid(v[0]) or (v[1] != null and not (v[1] as AABB).intersects_segment(da, mira_punto)):
+				continue
+			var f: float = v[0].surface_hit_fraction(da, a)
+			if f >= 0.0 and f <= f_meglio:
+				f_meglio = f
+				mira_punto = da.lerp(a, f)
+				mira_cosa = v[0]
+				_mira_normale = Vector3.UP
+				mira_distanza = f * mira_lontano
 
 
-func _set_hit(point: Vector3, normal: Vector3, collider: Object, time: float) -> void:
+var _mira_normale := Vector3.UP
+
+
+## Un tick d'acqua: il pezzetto nuovo esce dalla punta verso il punto guardato; quelli in volo vanno avanti e consegnano.
+func _spara(litri: float, acqua: Dictionary, delta: float) -> void:
+	if stream == null or muzzle == null:
+		return
+	var emette := is_spraying and litri > 0.0
+	if not emette:
+		stream.physics_step(delta, false, Vector3.ZERO, Vector3.ZERO)
+		return
+	var logica := get_muzzle_transform()
+	# (la punta che si vede ondeggia di qualche centimetro: l'acqua esce da lì, se non è rimasta indietro)
+	var punta := muzzle.global_position
+	if punta.distance_to(logica.origin) > 0.4:
+		punta = logica.origin
+	var occhi := player.get_eye_position()
+	var avanti := player.get_aim_direction()
+	# Il muro è più vicino della punta: l'acqua arriva subito, dove guardi. Niente getto attraverso i muri.
+	if mira_distanza <= (punta - occhi).dot(avanti) + 0.12:
+		stream.physics_step(delta, false, Vector3.ZERO, Vector3.ZERO)
+		_v0 = avanti * velocita_ora
+		_on_stream_impact(mira_punto, _mira_normale)
+		_arrivata(litri, acqua, mira_cosa, mira_punto, _mira_normale, avanti)
+		return
+	var muro := _ray(player.get_world_3d().direct_space_state, occhi, punta, jet_collision_mask, true)
+	if not muro.is_empty():
+		stream.physics_step(delta, false, Vector3.ZERO, Vector3.ZERO)
+		_v0 = avanti * velocita_ora
+		_on_stream_impact(muro.position, muro.normal)
+		_arrivata(litri, acqua, muro.collider, muro.position, muro.normal, avanti)
+		return
+	_v0 = mira_balistica(punta, mira_punto, velocita_ora, jet_gravity) * velocita_ora
+	stream.physics_step(delta, true, punta, _v0 + player.velocity * inherit_player_velocity, litri, acqua,
+			1.7 if getto == Getto.COLPO else lerpf(0.7, 1.0, flow))
+
+
+## La direzione con cui l'acqua, uscendo da [param punta] a [param v] m/s, passa esattamente per [param punto] (l'arco basso).
+static func mira_balistica(punta: Vector3, punto: Vector3, v: float, g: float) -> Vector3:
+	var d := punto - punta
+	var x := Vector2(d.x, d.z).length()
+	var disc := v * v * v * v - g * (g * x * x + 2.0 * d.y * v * v)
+	if x < 0.05 or disc < 0.0:
+		return d.normalized()
+	return (Vector3(d.x, 0.0, d.z) / x + Vector3.UP * (v * v - sqrt(disc)) / (g * x)).normalized()
+
+
+func _on_arrivato(litri: float, acqua: Dictionary, cosa: Object, punto: Vector3, normale: Vector3, verso: Vector3) -> void:
+	_arrivata(litri, acqua, cosa, punto, normale, verso)
+
+
+## L'acqua è arrivata: la riceve quello che ha colpito, e la vasca in cui è caduta.
+func _arrivata(litri: float, acqua: Dictionary, cosa: Object, punto: Vector3, normale: Vector3, verso: Vector3) -> void:
+	if litri <= 0.0:
+		return
 	has_hit = true
-	hit_point = point
-	hit_normal = normal if normal.length_squared() > 0.0001 else Vector3.UP
-	hit_collider = collider
-	hit_time = time
-
-
-func _deliver(liters: float) -> void:
-	if liters <= 0.0:
-		return
-	var dir := (_v0 + Vector3(0.0, -jet_gravity, 0.0) * hit_time).normalized()
-	jet_hit.emit(hit_collider, hit_point, hit_normal)
+	hit_point = punto
+	hit_normal = normale if normale.length_squared() > 0.0001 else Vector3.UP
+	hit_collider = cosa if is_instance_valid(cosa) else null
+	litri_arrivati += litri
+	jet_hit.emit(hit_collider, punto, hit_normal)
+	var viva := WaterMix.litri(acqua, litri, WaterMix.VIVA)
+	if viva > 0.0 and macchie and not (hit_collider is Node and (hit_collider as Node).is_in_group(&"water_catchers")) \
+			and not hit_collider is WaterHitbox:
+		macchie.schizza(punto, hit_normal, viva)
 	if hit_collider is WaterHitbox:
-		(hit_collider as WaterHitbox).receive_water(liters, hit_point, dir)
+		(hit_collider as WaterHitbox).receive_water(litri, punto, verso, acqua)
 	elif hit_collider is RigidBody3D:
 		var body := hit_collider as RigidBody3D
-		body.apply_impulse(dir * push_impulse * liters, hit_point - body.global_position)
-	for c in get_tree().get_nodes_in_group(&"water_catchers"):
-		if c.catches_point(hit_point):
+		body.apply_impulse(verso * push_impulse * litri, punto - body.global_position)
+	for v: Array in stream.vasche():
+		var c = v[0]
+		if not is_instance_valid(c) or (v[1] != null and not (v[1] as AABB).grow(0.01).has_point(punto)):
+			continue
+		if c.catches_point(punto):
 			if c is WaterTank:
-				(c as WaterTank).receive_water(liters, hit_point, dir, water_mix)
+				# (nelle vasche la sua acqua muore subito: gli enigmi di colore non la vedono)
+				(c as WaterTank).receive_water(litri, punto, verso, WaterMix.schiarisci(acqua, litri, WaterMix.VIVA, viva))
 			else:
-				c.receive_water(liters, hit_point, dir)
+				c.receive_water(litri, punto, verso)
+
+
+## Tutti i litri arrivati da qualche parte (per i test).
+var litri_arrivati := 0.0
 
 
 func _apply_boost(dir: Vector3, delta: float) -> void:
@@ -547,6 +702,10 @@ func _update_suction(want: bool, delta: float) -> void:
 	var source_mix: Dictionary = source.mix if &"mix" in source else {}
 	var got: float = source.take_water(minf(suck_rate * delta, room))
 	if tank_enabled and got > 0.0:
+		# Dove è passata lei un po' di quello che bevi è suo.
+		var suoi := SciaViva.bevi(suck_point, got) if source_mix.is_empty() else 0.0
+		if suoi > 0.0:
+			source_mix = {WaterMix.VIVA: suoi / got}
 		_add_water(got, source_mix)
 
 
@@ -609,6 +768,34 @@ func refill(liters: float) -> void:
 	_add_water(liters, {})
 
 
+## La pompa posata su un gancio, coi litri che ha davvero (TanicaAppesa: batti, bussa, muori). Quella in mano va tolta a
+## parte, con set_equipped(false).
+func copia_appesa() -> Node3D:
+	var t := TanicaAppesa.new()
+	t.prepara(lance_scene, tank_amount, tank_capacity)
+	return t
+
+
+## [param liters] litri di acqua viva (una medusina, un bocciolo): se la tanica è piena prendono il posto della chiara.
+func prendi_viva(liters: float) -> void:
+	if not LanternaViva.acqua_viva:
+		return
+	if tank_amount + liters > tank_capacity:
+		_set_amount(tank_capacity - liters)
+	_add_water(liters, WaterMix.pura(WaterMix.VIVA))
+
+
+## La luce di una medusina aspirata: [param liters] litri dell'acqua chiara che c'è già diventano vivi. Non ne aggiunge: la
+## piscina si svuota con quattro pieni, e coi litri regalati ne servivano sei.
+func accendi_acqua(liters: float) -> void:
+	if not LanternaViva.acqua_viva or tank_amount <= 0.001:
+		return
+	var chiara := tank_amount * (1.0 - WaterMix.intensita(water_mix))
+	var m := water_mix.duplicate()
+	m[WaterMix.VIVA] = WaterMix.frazione(m, WaterMix.VIVA) + minf(liters, chiara) / tank_amount
+	set_water_mix(m)
+
+
 ## Mette il serbatoio a [param liters] litri: l'acqua in più è chiara.
 func set_tank_amount(liters: float) -> void:
 	if liters > tank_amount:
@@ -619,6 +806,10 @@ func set_tank_amount(liters: float) -> void:
 
 ## Butta via la parte chiara dell'acqua nel serbatoio: restano solo i colori (vedi WaterMix).
 func scarta_acqua_chiara() -> void:
+	# (e quella di lei: in un miscuglio di colori lo renderebbe torbido)
+	var sua := WaterMix.litri(water_mix, tank_amount, WaterMix.VIVA)
+	if sua > 0.0:
+		set_water_mix(WaterMix.schiarisci(water_mix, tank_amount, WaterMix.VIVA, sua))
 	var k := WaterMix.intensita(water_mix)
 	if tank_amount <= 0.001 or k >= 0.9999:
 		return
@@ -675,7 +866,7 @@ func _update_visuals() -> void:
 	if jet_particles:
 		jet_particles.emitting = is_spraying
 		if _jet_material:
-			_jet_material.set_shader_parameter(&"max_age", hit_time if has_hit else jet_max_time)
+			_jet_material.set_shader_parameter(&"max_age", clampf(muzzle.global_position.distance_to(hit_point) / maxf(velocita_ora, 1.0), 0.05, jet_max_time) if has_hit and muzzle else jet_max_time)
 			_jet_material.set_shader_parameter(&"inherit_velocity", player.velocity * inherit_player_velocity)
 	if splash_particles:
 		# Lo schizzo sta dove arriva davvero il getto continuo.

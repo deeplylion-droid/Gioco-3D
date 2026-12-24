@@ -26,13 +26,17 @@ signal luci_cambiate(fase: Luci)
 enum Luci { PRIMA_DEL_RISVEGLIO, FLASH, BLACKOUT }
 
 const SAVE_PATH := "user://salvataggio.json"
-const SAVE_VERSION := 1
+## 2 (build di stupore): gli ordini dei checkpoint sono per 10 (Checkpoint.PASSO). I salvataggi della versione 1 si
+## convertono da soli leggendoli ([method converti]).
+const SAVE_VERSION := 2
+## Gli ordini che nella versione 1 erano uguali a quelli di un altro checkpoint (la fine della chiave -> l'ordine nuovo).
+const ORDINI_CAMBIATI := {"StanzaPozze/Checkpoint/CheckpointIngresso": 145, "StanzaPozze/Checkpoint/CheckpointRisolto": 148}
 ## La sala (si apre passando dalla schermata di caricamento) e la schermata di caricamento.
 const SCENA_SALA := "res://scenes/sala_principale.tscn"
 const SCENA_CARICAMENTO := "res://scenes/ui/caricamento.tscn"
 const DEATH_SEQUENCE_SCENE := "res://scenes/ui/death_sequence.tscn"
-## L'ordine dell'istantanea "inizio" di un livello nuovo: sotto tutti i checkpoint, anche quelli degli interni (da -10 a
-## -5, prima della sala). Era -1, e dal 15 ottobre i checkpoint degli interni non contavano (collaudo di Continua).
+## L'ordine dell'istantanea "inizio" di un livello nuovo: sotto tutti i checkpoint, anche quelli degli interni (da -100 a
+## -50, prima della sala). Era -1, e dal 15 ottobre i checkpoint degli interni non contavano (collaudo di Continua).
 const ORDINE_INIZIO := -1000
 ## Secondi massimi che la ripartenza aspetta i caricamenti nel thread (se un caricamento non finisce mai).
 const ATTESA_RIPARTENZA := 60.0
@@ -70,11 +74,16 @@ var _in_costruzione: Array[Node] = []
 var _collected: Dictionary = {}     # collezione -> { voce: true }
 var _registry: Dictionary = {}      # collezione -> { voce: true }, tutte quelle viste
 var _restore_pending := false
+## Si sta continuando una partita dal disco: {"notti": passate da quando si è chiusa, "dorme": c'è la foto di chi dorme}.
+## Vuoto nelle altre ripartenze. Lo azzera chi ti sveglia (Interfaccia).
+var riprende := {}
 var _death_sequence: Node = null
 ## Le morti di fila dall'ultimo checkpoint ([member _morti_dove]: scena e checkpoint). Dalla seconda la scena della
 ## presa dura 1 s (ripartenze, parte B: scelta C = A+B dell'utente, GDD "Dopo la 0.3.20").
 var morti_al_checkpoint := 0
 var _morti_dove := ""
+## «Ti rimette a posto» (reparto regista): morire non è mai due volte uguale, il nero canta, ti svegli da terra.
+var morte_varia := true
 var _ripartenza_in_corso := false
 ## Secondi che l'ultima ripartenza ha aspettato i caricamenti nel thread (Game.aspetta_caricamenti).
 var attesa_ripartenza := 0.0
@@ -305,16 +314,22 @@ func kill_player(cause: StringName = &"generico") -> void:
 	morti_totali += 1
 	salva_contatori()
 	player.input_enabled = false
-	player_died.emit(cause)
 	var dove := "%s|%s" % [snapshot.get("scene", _scene_path()), snapshot.get("checkpoint", "")]
 	morti_al_checkpoint = morti_al_checkpoint + 1 if dove == _morti_dove else 1
 	_morti_dove = dove
+	player_died.emit(cause)
 	var seq: Node = load(DEATH_SEQUENCE_SCENE).instantiate()
 	seq.set(&"cause", cause)
 	seq.set(&"breve", morti_al_checkpoint >= 2)
 	add_child(seq)
 	_death_sequence = seq
 	seq.connect(&"finished", _on_death_sequence_finished, CONNECT_ONE_SHOT)
+
+
+## Dalla terza volta di fila allo stesso checkpoint lei non urla più: ti stringe e canta. Falso anche con
+## [member morte_varia] spento (le morti della 0.6.1: intera la prima, breve dalla seconda in poi).
+func presa_dolce() -> bool:
+	return is_dying and morte_varia and last_death_cause in [&"medusa", &"medusa_sotto"] and morti_al_checkpoint >= 3
 
 
 func _on_death_sequence_finished(_skipped: bool) -> void:
@@ -451,13 +466,26 @@ func salva_contatori() -> void:
 		return
 	snapshot["tempo_gioco"] = tempo_gioco
 	snapshot["morti_totali"] = morti_totali
+	snapshot["visto"] = Time.get_unix_time_from_system()     # (le notti in cui non giochi: Assenza)
 	if save_to_disk and String(snapshot.get("checkpoint", "")) not in ["", "inizio"] and not snapshot.has("partenza_prova"):
 		_write_disk()
 
 
 # --- Disco ---------------------------------------------------------------------------------
 
+## La copia di riserva: il salvataggio del checkpoint prima. Se quello buono si rompe (disco pieno, corrente che salta) si
+## riprende da lì, e il gioco lo dice («Ho ripreso da un po' prima»).
+const RISERVA := SAVE_PATH + ".prima"
+var _scritto := ""
+
+
 func _write_disk() -> void:
+	var adesso := String(snapshot.get("checkpoint", ""))
+	if adesso != _scritto:
+		_scritto = adesso
+		var vecchio := _leggi_salvataggio(SAVE_PATH)
+		if not vecchio.is_empty() and String(vecchio["checkpoint"]) != adesso:
+			DirAccess.copy_absolute(SAVE_PATH, RISERVA)
 	# prima su un file a parte, poi lo si rinomina: un crash a metà scrittura non lascia un salvataggio rotto
 	var tmp := SAVE_PATH + ".tmp"
 	var f := FileAccess.open(tmp, FileAccess.WRITE)
@@ -489,6 +517,11 @@ func salvataggio() -> Dictionary:
 			var err := DirAccess.rename_absolute(tmp, SAVE_PATH)
 			if err != OK:
 				push_warning("Salvataggio ripreso dal file temporaneo, ma non rinominato: %s" % error_string(err))
+	# (la riserva vale solo se il salvataggio c'è ma non si legge: senza file, non c'è una partita)
+	if data.is_empty() and FileAccess.file_exists(SAVE_PATH):
+		data = _leggi_salvataggio(RISERVA)
+		if not data.is_empty():
+			data["di_riserva"] = true
 	return data
 
 
@@ -496,7 +529,10 @@ func _leggi_salvataggio(percorso: String) -> Dictionary:
 	if not FileAccess.file_exists(percorso):
 		return {}
 	var data = JSON.parse_string(FileAccess.get_file_as_string(percorso))
-	if typeof(data) != TYPE_DICTIONARY or int(data.get("version", 0)) != SAVE_VERSION:
+	if typeof(data) != TYPE_DICTIONARY:
+		return {}
+	data = converti(data)
+	if int(data.get("version", 0)) != SAVE_VERSION:
 		return {}
 	var scena := String(data.get("scene", ""))
 	if scena == "" or not ResourceLoader.exists(scena) or String(data.get("checkpoint", "")) == "":
@@ -507,14 +543,33 @@ func _leggi_salvataggio(percorso: String) -> Dictionary:
 	return data
 
 
+## Un'istantanea di una versione vecchia portata a [constant SAVE_VERSION] (una copia: l'originale non cambia). Quelle già
+## a posto, più nuove o senza versione tornano com'erano. Dalla 1 (0.6.1 e prima): gli ordini dei checkpoint per 10.
+static func converti(data: Dictionary) -> Dictionary:
+	if int(data.get("version", 0)) != 1:
+		return data
+	var d := data.duplicate()
+	d["version"] = 2
+	var ordine := int(d.get("order", ORDINE_INIZIO))
+	d["order"] = ordine if ordine <= ORDINE_INIZIO else ordine * Checkpoint.PASSO
+	for fine in ORDINI_CAMBIATI:
+		if String(d.get("checkpoint", "")).ends_with(fine):
+			d["order"] = ORDINI_CAMBIATI[fine]
+	return d
+
+
 ## Continua dal salvataggio su disco (la voce Continua del titolo): si riparte dall'ultimo checkpoint salvato, con lo
 ## stato, lo zaino, le Polaroid e le luci di quel momento; la sala passa dalla schermata di caricamento, come le
 ## partenze del menu di prova. Falso se non c'è un salvataggio valido.
+## Le notti e la foto valgono per il prossimo risveglio ([member riprende], lo legge Interfaccia).
 func continue_from_disk() -> bool:
 	var data := salvataggio()
 	if data.is_empty():
 		return false
+	var di_riserva := data.has("di_riserva")
+	data.erase("di_riserva")
 	prepara_ripresa(data)
+	riprende = {"di_riserva": di_riserva, "notti": Assenza.di(data), "dorme": bool(data.get("foto_dorme", false))}
 	if String(data["scene"]) == SCENA_SALA:
 		get_tree().change_scene_to_file(SCENA_CARICAMENTO)
 	else:
@@ -527,6 +582,7 @@ func continue_from_disk() -> bool:
 ## le luci e i collezionabili dell'istantanea. Chi la chiama poi apre la scena (direttamente o col caricamento).
 func prepara_ripresa(data: Dictionary) -> void:
 	reset_progress()
+	data = converti(data)
 	# (i contatori della partita: azzerati da reset_progress e poi ripresi dall'istantanea, se li ha)
 	tempo_gioco = float(data.get("tempo_gioco", 0.0))
 	morti_totali = int(data.get("morti_totali", 0))
@@ -551,10 +607,23 @@ func reset_progress() -> void:
 	preload("res://scripts/game/stato_lei.gd").azzera()
 	# (quello che la storia fa una volta per partita, build 0.5.0: l'agnellino nelle pozze; vedi stato_storia.gd)
 	preload("res://scripts/game/stato_storia.gd").azzera()
+	# (il seme e la memoria del Regista: autoload dopo questo, si cerca per nome)
+	var regista := get_node_or_null(^"/root/Regista")
+	if regista:
+		regista.call(&"azzera")
+	# (quello che l'interfaccia ricorda in una partita: i gesti imparati, «Rimani»)
+	var interfaccia := get_node_or_null(^"/root/Game/Interfaccia")
+	if interfaccia:
+		interfaccia.call(&"azzera")
+	# (la mente di lei: autoload dopo questo)
+	var lei := get_node_or_null(^"/root/Lei")
+	if lei:
+		lei.call(&"azzera")
 	_removed.clear()
 	_parcheggiati.clear()
 	_collected.clear()
 	_restore_pending = false
+	riprende = {}
 	is_dying = false
 	morti_al_checkpoint = 0
 	_morti_dove = ""

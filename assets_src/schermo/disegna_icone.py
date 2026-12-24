@@ -3,6 +3,9 @@
 Stessa mano dei disegni del bambino con la scatola (assets_src/storia_disegni): tratti a pastello a cera, un po' tremolanti,
 con la grana della carta; sotto ogni tratto un bordo scuro, perché si leggano sul chiaro e sul buio. Senza parole.
 Escono PNG con la trasparenza in godot/assets/ui/icone/ (512 px: a schermo stanno a 48-64 px).
+Per il disegno vivo (DisegnoPastello: si traccia da solo e poi «bolle») ogni disegno esce anche in icone/vivi/ a 192 px:
+_b e _c, lo stesso disegno rifatto due volte dalla stessa mano, e _tempo, in che ordine sono nati i tratti (0-255). La
+prima variante è il disegno di sempre, uguale punto per punto.
 Uso: /home/user/tools/blender-venv/bin/python assets_src/schermo/disegna_icone.py [anteprima.jpg]
 """
 import math
@@ -14,8 +17,11 @@ import numpy as np
 from PIL import Image
 
 LATO = 512
+## 0 il disegno di sempre; 1 e 2 le altre due mani dello stesso disegno (b e c).
+VARIANTE = 0
 QUI = os.path.dirname(os.path.abspath(__file__))
 FUORI = os.path.normpath(os.path.join(QUI, "..", "..", "godot", "assets", "ui", "icone"))
+VIVI = os.path.join(FUORI, "vivi")
 
 # i pastelli (gli stessi colori dei disegni del bambino)
 ARANCIO = (236, 120, 40)
@@ -30,8 +36,10 @@ BORDO = (25, 22, 30)
 
 class Foglio:
     def __init__(self, seme):
-        self.rng = random.Random(seme)
-        self.np = np.random.default_rng(seme)
+        self.rng = random.Random(seme + 1000 * VARIANTE)
+        self.np = np.random.default_rng(seme + 1000 * VARIANTE)
+        self.passo = 0
+        self.quando = np.full((LATO, LATO), -1.0, np.float32)
         self.alfa = np.zeros((LATO, LATO), np.float32)
         self.rgb = np.zeros((LATO, LATO, 3), np.float32)
         # la grana della carta: dove la cera non prende
@@ -55,6 +63,9 @@ class Foglio:
         c = np.array(colore, np.float32) / 255.0
         self.rgb[y0:y1, x0:x1] = self.rgb[y0:y1, x0:x1] * (1 - m[..., None]) + c * m[..., None]
         self.alfa[y0:y1, x0:x1] = a + m * (1 - a)
+        self.passo += 1
+        q = self.quando[y0:y1, x0:x1]
+        q[(d < 1.0) & (q < 0)] = self.passo
 
     def tratto(self, punti, colore, spessore=22, bordo=True, passate=3):
         """Una linea a pastello per i punti (in 0..1), con un bordo scuro sotto."""
@@ -93,7 +104,39 @@ class Foglio:
         a = self.alfa[..., None]
         rgb = np.where(a > 1e-4, self.rgb / np.maximum(a, 1e-4), 0)
         rgba = np.dstack([rgb, self.alfa]) * 255
-        Image.fromarray(np.clip(rgba, 0, 255).astype(np.uint8), "RGBA").save(os.path.join(FUORI, nome + ".png"))
+        im = Image.fromarray(np.clip(rgba, 0, 255).astype(np.uint8), "RGBA")
+        if VARIANTE == 0:
+            im.save(os.path.join(FUORI, nome + ".png"))
+            # (dove non c'è cera il tempo prende quello del tratto più vicino: i bordi sfumati non fanno scalini)
+            from scipy import ndimage
+            vuoto = self.quando < 0
+            if not vuoto.all():
+                iy, ix = ndimage.distance_transform_edt(vuoto, return_distances=False, return_indices=True)
+                q = self.quando[iy, ix] / max(self.passo, 1)
+                Image.fromarray((np.clip(q, 0, 1) * 255).astype(np.uint8), "L").resize((192, 192), Image.LANCZOS).save(
+                    os.path.join(VIVI, nome + "_tempo.png"))
+        else:
+            _dimezza(im).resize((192, 192), Image.LANCZOS).save(os.path.join(VIVI, nome + "_" + "abc"[VARIANTE] + ".png"))
+
+
+def _dimezza(im):
+    """A metà, col colore pesato dall'alfa: niente aloni scuri ai bordi."""
+    a = np.asarray(im).astype(np.float32) / 255
+    al = a[..., 3:4]
+    pre = np.dstack([a[..., :3] * al, al])
+    pre = pre.reshape(LATO // 2, 2, LATO // 2, 2, 4).mean((1, 3))
+    rgb = np.where(pre[..., 3:4] > 1e-4, pre[..., :3] / np.maximum(pre[..., 3:4], 1e-4), 0)
+    return Image.fromarray((np.clip(np.dstack([rgb, pre[..., 3:4]]), 0, 1) * 255).astype(np.uint8), "RGBA")
+
+
+def vivo(*disegni):
+    """Ogni disegno con le sue tre mani e l'ordine dei tratti."""
+    global VARIANTE
+    os.makedirs(VIVI, exist_ok=True)
+    for VARIANTE in (0, 1, 2):
+        for d in disegni:
+            d()
+    VARIANTE = 0
 
 
 def arco(cx, cy, r, a0, a1, n=24, ry=None):
@@ -264,10 +307,9 @@ def macchia():
 
 def tutte():
     os.makedirs(FUORI, exist_ok=True)
-    prendere(); aprire(); chiudere(); salire()
-    for p in ("testa", "corpo", "coda"):
-        girare(p)
-    tessera(); manca_tessera(); appoggiare(); mirino_anello(); tasto(False); tasto(True); macchia()
+    vivo(prendere, aprire, chiudere, salire, lambda: girare("testa"), lambda: girare("corpo"), lambda: girare("coda"),
+         tessera, manca_tessera, appoggiare, mirino_anello)
+    tasto(False); tasto(True); macchia()
     # il tasto da allargare (i nomi lunghi, «W/A/S/D»): piccolo, per i nove pezzi del gioco (margini di 30 px a 1:1)
     for n in ("tasto", "tasto_tondo"):
         im = Image.open(os.path.join(FUORI, n + ".png"))

@@ -161,7 +161,7 @@ collision_layer = 0
 collision_mask = 2
 monitorable = false
 script = ExtResource("51_6p6f5")
-order = 5
+order = 50
 spawn_point = NodePath("Ripartenza")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Tecnici/Logica/Checkpoint/CheckpointPozzo"]
@@ -176,7 +176,7 @@ collision_layer = 0
 collision_mask = 2
 monitorable = false
 script = ExtResource("51_6p6f5")
-order = 6
+order = 60
 spawn_point = NodePath("Ripartenza")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Tecnici/Logica/Checkpoint/CheckpointSalaPompe"]
@@ -191,7 +191,7 @@ collision_layer = 0
 collision_mask = 2
 monitorable = false
 script = ExtResource("51_6p6f5")
-order = 7
+order = 70
 spawn_point = NodePath("Ripartenza")
 
 [node name="Ripartenza" type="Marker3D" parent="Tecnici/Logica/Checkpoint/CheckpointRisveglio"]
@@ -203,7 +203,7 @@ collision_layer = 0
 collision_mask = 2
 monitorable = false
 script = ExtResource("51_6p6f5")
-order = 8
+order = 80
 spawn_point = NodePath("Ripartenza")
 solo_al_buio = true
 
@@ -219,7 +219,7 @@ collision_layer = 0
 collision_mask = 2
 monitorable = false
 script = ExtResource("51_6p6f5")
-order = 9
+order = 90
 spawn_point = NodePath("Ripartenza")
 solo_al_buio = true
 
@@ -235,7 +235,7 @@ collision_layer = 0
 collision_mask = 2
 monitorable = false
 script = ExtResource("51_6p6f5")
-order = 15
+order = 150
 spawn_point = NodePath("Ripartenza")
 solo_al_buio = true
 
@@ -251,7 +251,7 @@ collision_layer = 0
 collision_mask = 2
 monitorable = false
 script = ExtResource("51_6p6f5")
-order = 16
+order = 160
 spawn_point = NodePath("Ripartenza")
 solo_al_buio = true
 

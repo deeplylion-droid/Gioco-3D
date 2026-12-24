@@ -4,6 +4,61 @@
  "affondo": 0.9,
  "morso_t": 0.55,
  "animazioni": {
+  "fiume_in_piedi": {
+   "durata": 5.0,
+   "ciclo": true,
+   "bocca": [
+    0.112,
+    -0.859,
+    1.243
+   ]
+  },
+  "fiume_voltato": {
+   "durata": 5.0,
+   "ciclo": true,
+   "bocca": [
+    0.807,
+    -0.095,
+    1.376
+   ]
+  },
+  "fiume_braccia_aperte": {
+   "durata": 4.0,
+   "ciclo": true,
+   "bocca": [
+    0.14,
+    -0.919,
+    1.113
+   ]
+  },
+  "fiume_mano": {
+   "durata": 4.0,
+   "ciclo": true,
+   "bocca": [
+    0.008,
+    -0.98,
+    0.116
+   ],
+   "mano": [
+    0.655,
+    -1.271,
+    0.376
+   ]
+  },
+  "fiume_unghie": {
+   "durata": 3.0,
+   "ciclo": true,
+   "bocca": [
+    0.14,
+    -0.787,
+    1.341
+   ],
+   "mano": [
+    0.589,
+    -0.999,
+    1.708
+   ]
+  },
   "fiume_nuota": {
    "durata": 1.6,
    "ciclo": true,

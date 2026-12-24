@@ -228,7 +228,7 @@ func _run() -> void:
 	await _hold(&"spray", 60)
 	await _frames(30)
 	check(puddle.fill <= 0.0, "l'acqua sparata nella piscina vuota scola via (%.4f)" % puddle.fill)
-	p.look_at_point(hatch_button.global_position + Vector3(0, 0.4, 0))
+	p.look_at_point(hatch_button.global_position)   # (dritto: l'arco lo fa la canna)
 	await _frames(3)
 	await _hold(&"spray", 60)
 	for i in 300:

@@ -58,6 +58,9 @@ func _init() -> void:
 			var prima := Quaternion.IDENTITY
 			for k in chiavi.size():
 				var v: Array = chiavi[k][i]
+				# (dove un osso sta fermo non servono le chiavi in mezzo)
+				if k > 0 and k < chiavi.size() - 1 and v == chiavi[k - 1][i] and v == chiavi[k + 1][i]:
+					continue
 				var t := minf(k / fps, a.length)
 				a.position_track_insert_key(tp, t, Vector3(v[0], v[1], v[2]))
 				var q := Quaternion(v[3], v[4], v[5], v[6])
@@ -69,12 +72,49 @@ func _init() -> void:
 			_fauce(ap.get_animation(&"fauce_apre"), a)
 		elif an.has("fauce"):
 			_fauce_curva(ap.get_animation(&"fauce_apre"), a, an["fauce"], fps)
+		_gesto(ap, a, an, fps)
 		lib.add_animation(StringName(nome), a)
 		print("ANIMAZIONE ", nome, ": ", chiavi.size(), " fotogrammi, ", a.get_track_count(), " tracce")
 	var err := ResourceSaver.save(lib, uscita, ResourceSaver.FLAG_COMPRESS)
 	print("SALVATA ", uscita, " (", err, ")")
 	scena.free()
 	quit(0 if err == OK else 1)
+
+
+## Quello che i gesti (tools/blender/medusa_gesti.py) portano in più: la campana schiacciata sott'acqua (famiglia «bordo»), la palpebra
+## e il sorriso (proprietà di CorpoLei), i segni coi tempi (marcatori dell'animazione).
+func _gesto(ap: AnimationPlayer, a: Animation, an: Dictionary, fps: float) -> void:
+	if an.get("famiglia", "") == "bordo":
+		var src := ap.get_animation(&"affacciata")
+		for i in src.get_track_count():
+			if src.track_get_type(i) == Animation.TYPE_BLEND_SHAPE and String(src.track_get_path(i)).ends_with("campana_schiaccia"):
+				var t := a.add_track(Animation.TYPE_BLEND_SHAPE)
+				a.track_set_path(t, src.track_get_path(i))
+				a.blend_shape_track_insert_key(t, 0.0, 1.0)
+	if an.has("contrai"):
+		# la campana che si chiude e si apre (nuota): le stesse tracce di «fluttua»
+		var fl := ap.get_animation(&"fluttua")
+		for i in fl.get_track_count():
+			if fl.track_get_type(i) == Animation.TYPE_BLEND_SHAPE and String(fl.track_get_path(i)).ends_with("campana_contrai"):
+				var t := a.add_track(Animation.TYPE_BLEND_SHAPE)
+				a.track_set_path(t, fl.track_get_path(i))
+				for k in (an["contrai"] as Array).size():
+					a.blend_shape_track_insert_key(t, minf(k / fps, a.length), float(an["contrai"][k]))
+	for cosa: String in ["palpebra", "sorriso"]:
+		if not an.has(cosa):
+			continue
+		var v := a.add_track(Animation.TYPE_VALUE)
+		a.track_set_path(v, NodePath("CorpoLei:%s_clip" % cosa))
+		var prima := -1.0
+		var c: Array = an[cosa]
+		for k in c.size():
+			var x := float(c[k])
+			if k == 0 or k == c.size() - 1 or absf(x - prima) > 1e-4 or absf(float(c[k + 1]) - x) > 1e-4:
+				a.track_insert_key(v, minf(k / fps, a.length), x)
+			prima = x
+	var segni: Dictionary = an.get("segni", {})
+	for s: String in segni:
+		a.add_marker(StringName(s), float(segni[s]))
 
 
 ## Le blend shape della fauce di "fauce_apre" (in 1 s) copiate nella presa, da FAUCE_DA alla fine.

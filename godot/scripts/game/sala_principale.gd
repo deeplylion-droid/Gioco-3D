@@ -126,10 +126,14 @@ func _nebbia_viola() -> void:
 
 
 func _ready() -> void:
+	# le cose delle altre squadre, a zona pronta (innesti/LEGGIMI.md)
+	Innesti.monta.call_deferred(self, &"sala")
 	# Prima del primo frame: meno varianti di shader, a parità di aspetto (UnificaMateriali).
+	DietaSala.applica(get_node_or_null(^"Sala"))
 	UnificaMateriali.unifica(self)
 	_setup_hall()
 	_nebbia_viola()
+	SogliaApertura.monta(self)      # la prima volta nella sala: il mare copre la cupola (scripts/apertura)
 	if lamp_trigger:
 		lamp_trigger.body_entered.connect(_on_lamp_trigger)
 		# Ripartendo da un checkpoint già oltre il lampione la lampada è accesa: il trigger è
@@ -381,6 +385,11 @@ func on_pack_taken() -> void:
 
 
 func _on_lamp_trigger(body: Node3D) -> void:
+	# (la prima volta lo accende la soglia, al suo secondo: SogliaSala)
+	var soglia := get_node_or_null(^"Gioco/SogliaSala") as SogliaSala
+	if body is Player and soglia and soglia.attiva and not soglia.fatta:
+		soglia.comincia()
+		return
 	if body is Player and statue_lamp and not statue_lamp.is_on:
 		statue_lamp.turn_on()
 

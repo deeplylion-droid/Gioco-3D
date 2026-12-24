@@ -1,0 +1,15 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://shaders/serpentone/mare_notte.gdshader" id="1_dlalx"]
+
+[resource]
+resource_name = "campione"
+render_priority = 0
+shader = ExtResource("1_dlalx")
+shader_parameter/lampo = null
+shader_parameter/apre = null
+shader_parameter/occhio = null
+shader_parameter/guarda = null
+shader_parameter/raggio = null
+shader_parameter/tondo = null
+shader_parameter/orizzonte = null

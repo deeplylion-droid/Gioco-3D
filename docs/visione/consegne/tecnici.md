@@ -42,16 +42,16 @@ mesh sola e hanno i livelli di dettaglio. Nessuna misura su una scheda video ver
 ## Come si torna indietro
 `LookTecnici.piano_061 = true` (luci), `Tecnici.cuore_della_nave = false`, `Tecnici.vene_nel_raccordo = false`,
 `Tecnici.raccordo_a_richiesta = false`, `RisveglioSalaPompe.regia_nuova = false`, `PassiSullaGriglia.da_solo = false`,
-`riflesso_in_emissione = 0`, e la riga di `register_underwater_light` in `acqua_di_lei.gd`.
+`riflesso_in_emissione = 0`.
 
 ## File di altri, toccati il meno possibile
 - `shaders/interni/parete.gdshader`, `piastrelle.gdshader` (materiali): `piani` e `chiazze_rumore`, di serie com'era. Commit 143eab0a.
 - `addons/acqua/shaders/water_surface.gdshader` (acqua): `riflesso_in_emissione`, di serie 0. Dentro un VoxelGI Godot cancella il
   riflesso che l'acqua si calcola da sola.
-- `scripts/creature/acqua_di_lei.gd` (jilly_mente): registra la luce come luce immersa e la toglie quando si libera.
+- La luce di lei che accende l'acqua: vale la versione già arrivata in `lavoro/stupore` (`_brilla`), la mia non serve più.
 - `scripts/game/sala_principale.gd`: `lavori_in_corso()` aspetta anche il raccordo. `tools/build_sala_principale.gd`: via una riga.
 - `addons/audio/catalogo.gd`, `audio/LICENZE.md`, `assets_src/audio/registro.json`: 14 suoni nuovi (`genera_risveglio.py`).
-- `.github/workflows/build.yml`: tre test nuovi. `tools/ci/attese_ammesse.txt`: una riga. `tests/test_tappe56.gd`: prova la strada di riserva.
+- `tools/ci/elenco/tecnici.toml` e `tests/squadre/tecnici/`: quattro test nuovi. `tools/ci/attese_ammesse.txt`: una riga. `tests/test_tappe56.gd`: prova la strada di riserva.
 
 ## Per le altre squadre
 - **Regista:** `RegiaRisveglio.passato(nome, t)` a ogni riga della tabella; `Tecnici.passi.avvia()` per scegliere il momento dei passi

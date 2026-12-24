@@ -103,6 +103,8 @@ func _run() -> void:
 	# una che non è delle 16 (le prove del livello di test) non conta
 	GameState.collect(&"polaroid", &"polaroid01")
 	check(PolaroidPhoto.quante_trovate() == TROVATE.size(), "ne risultano trovate %d" % PolaroidPhoto.quante_trovate())
+	# (le parole del conto ci sono con «Aiuti: tutti»; di serie il conto è la fila di tacche sotto la foto)
+	Preferenze.imposta(&"aiuti", 2)
 	var hud: CanvasLayer = (load("res://scenes/ui/hud.tscn") as PackedScene).instantiate()
 	add_child(hud)
 	await _frames(2)
@@ -121,7 +123,7 @@ func _run() -> void:
 	var overlay := Game.get_node("PauseOverlay") as CanvasLayer
 	var bottone: Button = null
 	for b in overlay.find_children("*", "Button", true, false):
-		if (b as Button).text == "Polaroid":
+		if (b as Button).text.to_lower() == "polaroid":
 			bottone = b
 	check(bottone != null, "nel menu di pausa c'è \"Polaroid\"")
 	if bottone == null:
@@ -182,7 +184,14 @@ func _run() -> void:
 	check(_visore() != null, "il bottone A del joypad riapre la foto")
 	# (#128, scelta A dell'utente) il suggerimento elenca anche i bottoni del joypad, come i consigli del caricamento
 	var sugg := _suggerimento(_visore()) if _visore() else ""
-	check(sugg == "E · Spazio · clic · A · B per continuare", "sotto la foto \"E · Spazio · clic · A · B per continuare\" (%s)" % sugg)
+	check(not sugg.contains("per continuare"), "sotto la foto nessuna parola (%s)" % sugg)
+	var vis := _visore()
+	await _frames(30)
+	await _joy(JOY_BUTTON_X)
+	await _frames(30)
+	check(vis.girata and is_equal_approx(float(vis.get(&"_faccia")), 1.0), "X la gira: dietro c'è il disegno")
+	await _joy(JOY_BUTTON_X)
+	check(not vis.girata, "e di nuovo davanti")
 	await _frames(30)
 	await _joy(JOY_BUTTON_START)
 	await _frames(3)
@@ -227,7 +236,7 @@ func _run() -> void:
 	await _frames(3)
 	var v_en := _visore()
 	var sugg_en := _suggerimento(v_en) if v_en else ""
-	check(sugg_en == "E · Space · click · A · B to continue", "in inglese \"E · Space · click · A · B to continue\" (%s)" % sugg_en)
+	check(not sugg_en.contains("continue"), "nemmeno in inglese (%s)" % sugg_en)
 	if v_en:
 		await _frames(30)
 		await _joy(JOY_BUTTON_B)

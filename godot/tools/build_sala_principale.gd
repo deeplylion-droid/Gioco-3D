@@ -392,7 +392,7 @@ func _pool() -> void:
 	# sala; si riparte sul fondo, davanti al portello.
 	var cp: Area3D = load("res://scripts/game/checkpoint.gd").new()
 	cp.name = "CheckpointPozzaVuota"
-	cp.set(&"order", 4)
+	cp.set(&"order", 40)
 	cp.position = Vector3(1.4, -2.2, 0.4)
 	own(cp, pool)
 	var spawn := Marker3D.new()
@@ -621,12 +621,12 @@ func _checkpoint_tecnici(tec: Node3D, lg: Node3D) -> void:
 	var arrivo := _marker(tec, "marker_arrivo_scala")
 	# Si riparte in fondo alla scala, guardando lungo la camera (+X della scena: yaw -90°).
 	# (L'area comprende il piede della scala: ci si arriva scendendo.)
-	checkpoint(g, "CheckpointPozzo", 5, arrivo + Vector3(-0.3, 1.5, 0.0), Vector3(2.6, 3.0, 3.0), Vector3(0.3, -1.5, 0.0), -PI * 0.5)
-	checkpoint(g, "CheckpointSalaPompe", 6, Vector3(29.8, 1.5, 0.0), Vector3(1.2, 3.0, 2.8), Vector3(0.6, -1.5, 0.0), -PI * 0.5)
+	checkpoint(g, "CheckpointPozzo", 50, arrivo + Vector3(-0.3, 1.5, 0.0), Vector3(2.6, 3.0, 3.0), Vector3(0.3, -1.5, 0.0), -PI * 0.5)
+	checkpoint(g, "CheckpointSalaPompe", 60, Vector3(29.8, 1.5, 0.0), Vector3(1.2, 3.0, 2.8), Vector3(0.6, -1.5, 0.0), -PI * 0.5)
 	# Dopo il risveglio: davanti alla porta del ponte inferiore (lo raggiunge il codice).
 	var cp: Area3D = load("res://scripts/game/checkpoint.gd").new()
 	cp.name = "CheckpointRisveglio"
-	cp.set(&"order", 7)
+	cp.set(&"order", 70)
 	cp.position = _marker(tec, "marker_porta_ponte") + Vector3(-0.6, 0.0, 0.0)
 	own(cp, g)
 	var spawn := Marker3D.new()
@@ -636,15 +636,15 @@ func _checkpoint_tecnici(tec: Node3D, lg: Node3D) -> void:
 	cp.set(&"spawn_point", spawn)
 	(level.get(&"risveglio") as Node).set(&"checkpoint", cp)
 	# Tappa 7: appena fuori dalla porta col maniglione, si guarda lungo il corridoio (+X della scena).
-	checkpoint(g, "CheckpointT7Inizio", 8, _marker(tec, "marker_t7_inizio") + Vector3(0.0, 1.5, 0.0), Vector3(1.4, 3.0, 2.0), Vector3(0.0, -1.5, 0.0), -PI * 0.5)
+	checkpoint(g, "CheckpointT7Inizio", 80, _marker(tec, "marker_t7_inizio") + Vector3(0.0, 1.5, 0.0), Vector3(1.4, 3.0, 2.0), Vector3(0.0, -1.5, 0.0), -PI * 0.5)
 	# In cima al raccordo, sul pianerottolo davanti alla grata della scala degli interni (chiusa): si
 	# guarda verso il corridoio C2 (+Z della scena).
 	var cima := _marker(tec, "marker_raccordo_interni")
-	checkpoint(g, "CheckpointRaccordo", 9, cima + Vector3(0.0, 1.5, 0.0), Vector3(1.6, 3.0, 1.6), Vector3(0.0, -1.5, 0.0), PI)
+	checkpoint(g, "CheckpointRaccordo", 90, cima + Vector3(0.0, 1.5, 0.0), Vector3(1.6, 3.0, 1.6), Vector3(0.0, -1.5, 0.0), PI)
 	# All'entrata del magazzino dei gonfiabili e appena usciti dalla serranda nella sala: si guarda
 	# verso la serranda e poi a nord (-X della scena).
-	checkpoint(g, "CheckpointMagazzino", 10, _marker(tec, "marker_t7_magazzino") + Vector3(0.0, 1.5, 0.0), Vector3(1.6, 3.0, 3.0), Vector3(0.0, -1.5, 0.0), PI * 0.5)
-	checkpoint(g, "CheckpointSerranda", 11, _marker(tec, "marker_t7_serranda") + Vector3(0.0, 1.5, 0.0), Vector3(1.4, 3.0, 2.4), Vector3(0.0, -1.5, 0.0), PI * 0.5)
+	checkpoint(g, "CheckpointMagazzino", 150, _marker(tec, "marker_t7_magazzino") + Vector3(0.0, 1.5, 0.0), Vector3(1.6, 3.0, 3.0), Vector3(0.0, -1.5, 0.0), PI * 0.5)
+	checkpoint(g, "CheckpointSerranda", 160, _marker(tec, "marker_t7_serranda") + Vector3(0.0, 1.5, 0.0), Vector3(1.4, 3.0, 2.4), Vector3(0.0, -1.5, 0.0), PI * 0.5)
 	_serranda_magazzino(tec, lg)
 
 
@@ -747,9 +747,9 @@ func _gameplay(has_interiors := false) -> void:
 		player.rotation = Vector3(0.0, PI * 0.5, 0.0)
 	own(player, level)
 	checkpoint(gp, "CheckpointIngresso", 0, SPAWN + Vector3(0, 1.5, 0), Vector3(4, 3, 1.4), Vector3(0, -1.5, 0), 0.0)
-	checkpoint(gp, "CheckpointStatua", 1, Vector3(0, 1.5, 14.4), Vector3(8, 3, 1.5), Vector3(0, -1.5, 0), 0.0)
-	checkpoint(gp, "CheckpointSpiaggia", 2, Vector3(0, 1.5, -14.2), Vector3(14, 3, 1.5), Vector3(0, -1.5, 0), PI)
-	checkpoint(gp, "CheckpointFondo", 3, Vector3(0, -0.6, -1.0), Vector3(12, 3, 1.5), Vector3(0, -1.5, 0), PI)
+	checkpoint(gp, "CheckpointStatua", 10, Vector3(0, 1.5, 14.4), Vector3(8, 3, 1.5), Vector3(0, -1.5, 0), 0.0)
+	checkpoint(gp, "CheckpointSpiaggia", 20, Vector3(0, 1.5, -14.2), Vector3(14, 3, 1.5), Vector3(0, -1.5, 0), PI)
+	checkpoint(gp, "CheckpointFondo", 30, Vector3(0, -0.6, -1.0), Vector3(12, 3, 1.5), Vector3(0, -1.5, 0), PI)
 	var trig := Area3D.new()
 	trig.name = "AccendiLampione"
 	trig.collision_layer = 0
@@ -966,14 +966,14 @@ func _tappa8() -> void:
 	# Checkpoint prima della scena (sulla scia, lungo il muro ovest, a 7 m da dove sbuca), poi
 	# la strada verso il portone della sala della torre: giù nella spiaggia della piscina vuota,
 	# lungo la spiaggia verso est e fuori dal lato est, fino al portone sulla parete est.
-	checkpoint(gp, "CheckpointAreaBimbi", 12, Vector3(-18.3, 1.5, -0.5), Vector3(2.6, 3.0, 1.6), Vector3(0.0, -1.5, 0.0), 0.0)
-	checkpoint(gp, "CheckpointSpiaggiaBuio", 13, Vector3(2.0, 1.4, -12.6), Vector3(2.6, 3.0, 2.6), Vector3(0.0, -1.5, 0.0), -PI * 0.5)
+	checkpoint(gp, "CheckpointAreaBimbi", 170, Vector3(-18.3, 1.5, -0.5), Vector3(2.6, 3.0, 1.6), Vector3(0.0, -1.5, 0.0), 0.0)
+	checkpoint(gp, "CheckpointSpiaggiaBuio", 180, Vector3(2.0, 1.4, -12.6), Vector3(2.6, 3.0, 2.6), Vector3(0.0, -1.5, 0.0), -PI * 0.5)
 	var anta := sala.get_node_or_null("Interattivi/sala_portone_torre") as Node3D
 	if anta:
 		# Ripartenza davanti al portone, girati verso di lui (+X).
-		checkpoint(gp, "CheckpointTorre", 14, PORTONE_TORRE + Vector3(-3.34, 1.5, 0.0), Vector3(1.6, 3.0, 4.0), Vector3(0.0, -1.5, 0.0), -PI * 0.5)
+		checkpoint(gp, "CheckpointTorre", 190, PORTONE_TORRE + Vector3(-3.34, 1.5, 0.0), Vector3(1.6, 3.0, 4.0), Vector3(0.0, -1.5, 0.0), -PI * 0.5)
 	else:
-		checkpoint(gp, "CheckpointTorre", 14, PIEDE_TORRE + Vector3(-1.2, 1.5, 0.0), Vector3(1.6, 3.0, 2.6), Vector3(0.0, -1.5, 0.0), -PI * 0.5)
+		checkpoint(gp, "CheckpointTorre", 190, PIEDE_TORRE + Vector3(-1.2, 1.5, 0.0), Vector3(1.6, 3.0, 2.6), Vector3(0.0, -1.5, 0.0), -PI * 0.5)
 	# Il portone della sala della torre (PortoneTorre): chiuso fino a dopo la tappa 8, poi si apre
 	# da solo appena lei va via (scelta dell'utente del 16 ottobre; con ALL_ARRIVO quando arrivi).
 	var portone: Node3D = load("res://scripts/mechanisms/portone_torre.gd").new()

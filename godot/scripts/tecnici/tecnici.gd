@@ -64,6 +64,8 @@ const SENZA_COLLISIONE := ["QUADRO_elettrico", "QUADRO_strumenti", "SALA_arredo"
 
 
 func _ready() -> void:
+	# le cose delle altre squadre, a zona pronta (innesti/LEGGIMI.md)
+	Innesti.monta.call_deferred(self, &"tecnici")
 	if cuore_della_nave:
 		CuorePompe.buca_soffitto(ambienti.get_node(^"SalaPompe") as Node3D)
 	_applica_materiali(ambienti)
@@ -324,6 +326,11 @@ func _prepara_acqua() -> void:
 
 ## Il raccordo arriva dopo (RaccordoARichiesta): gli stessi materiali, luci e decal del resto.
 func prepara_raccordo(racc: Node3D) -> void:
+	# il tubo piccolo di C2 passava dentro il vetro di questa lampada: sta 35 cm più in basso, sullo stesso muro
+	for nome in ["lampada_t7_c2c", "lampada_t7_c2c_vetro", "LUCE_rossa_t7_c2c"]:
+		var l := racc.get_node_or_null(nome) as Node3D
+		if l:
+			l.position.y -= 0.35
 	_applica_materiali(racc)
 	_prepara_luci(racc)
 	_decal_raccordo(racc)

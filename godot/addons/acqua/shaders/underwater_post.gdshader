@@ -10,6 +10,7 @@ shader_type spatial;
 render_mode unshaded, depth_test_disabled, depth_draw_never, cull_disabled, fog_disabled, blend_mix;
 
 #include "res://addons/acqua/shaders/water_common.gdshaderinc"
+#include "res://addons/acqua/shaders/water_vetro.gdshaderinc"
 
 uniform sampler2D screen_tex : hint_screen_texture, filter_linear_mipmap, repeat_disable;
 uniform sampler2D depth_tex : hint_depth_texture, filter_nearest, repeat_disable;
@@ -75,8 +76,41 @@ void fragment() {
 			+ 0.012 * sin(near_w.x * 2.1 + t * 1.7) + 0.01 * sin(near_w.z * 2.7 - t * 1.3);
 	// Sotto il fondo (un tunnel che passa sotto la vasca) non si e' sott'acqua.
 	bool under = has_body && near_w.y < surf && near_w.y > body_bottom - 0.05;
+	float men = 0.0;   // -1..1 attraverso il menisco, 0 in mezzo
+	bool nel_menisco = false;
+	if (distanza_vetro > 0.0 && has_body) {
+		near_w = punto_vetro(CAMERA_POSITION_WORLD, ray_w, ray_v.z);
+		surf = pelo_sul_vetro(near_w, CAMERA_POSITION_WORLD, body_level, t);
+		under = near_w.y < surf;
+		b = water_body_at(vec3(near_w.x, body_level - 0.1, near_w.z), 0.0);
+		men = (near_w.y - surf) / max(menisco, 1e-5);
+		nel_menisco = menisco > 0.0 && abs(men) < 1.0;
+	}
 
-	if (!under) {
+	if (nel_menisco) {
+		// l'acqua che sale sul vetro: una lente cilindrica che capovolge quello che c'è dietro, scura sopra, e un filo
+		// di luce sul bordo, più acceso dove qualcosa buca il pelo
+		vec2 fuori = clamp(SCREEN_UV + vec2(0.0, men * 0.055), vec2(0.001), vec2(0.999));
+		vec2 dentro = clamp(SCREEN_UV + vec2(0.0, men * 0.03), vec2(0.001), vec2(0.999));
+		vec3 cm = mix(textureLod(screen_tex, dentro, 1.5).rgb, textureLod(screen_tex, fuori, 1.5).rgb, smoothstep(-0.2, 0.5, men));
+		vec3 alto = textureLod(screen_tex, clamp(SCREEN_UV - vec2(0.0, 0.16), vec2(0.001), vec2(0.999)), 5.0).rgb;
+		vec3 bagliore = water_glow_inscatter(CAMERA_POSITION_WORLD, normalize(ray_w - vec3(0.0, 0.05, 0.0)), 6.0,
+				b.absorption + vec3(b.turbidity), (b.turbidity + 0.04) * density * glow_scatter);
+		float filo = smoothstep(-0.05, 0.25, men) * (1.0 - smoothstep(0.35, 0.6, men));
+		float buca = 0.0;
+		if (dot(filo_colore, filo_colore) > 0.0) {
+			for (int i = -2; i <= 2; i++) {
+				vec2 q = dentro + vec2(float(i) * 0.0035, 0.004);
+				float z = length(view_from_depth(q, textureLod(depth_tex, q, 0.0).r, INV_PROJECTION_MATRIX));
+				buca += (z < filo_entro ? 1.0 : 0.0) * (1.0 - abs(float(i)) * 0.25);
+			}
+			buca = clamp(buca / 2.5, 0.0, 1.0);
+		}
+		cm = cm * mix(0.75, 0.30, smoothstep(-0.6, 0.9, men)) + bagliore * mix(0.7, 0.15, men * 0.5 + 0.5);
+		cm += (alto * 1.4 + bagliore * 0.45 + vec3(0.006, 0.009, 0.012)) * filo + filo_colore * buca * filo;
+		ALBEDO = (any(isnan(cm)) || any(isinf(cm))) ? b.fog_color : cm;
+		ALPHA = 1.0;
+	} else if (!under) {
 		if (lens_wet <= 0.001) {
 			ALPHA = 0.0;
 			ALBEDO = vec3(0.0);
@@ -89,7 +123,15 @@ void fragment() {
 		// distorsione ondulata
 		vec2 w = vec2(sin(SCREEN_UV.y * 23.0 + t * 1.9) + sin(SCREEN_UV.y * 41.0 - t * 2.7) * 0.5,
 				cos(SCREEN_UV.x * 19.0 + t * 1.6) + cos(SCREEN_UV.x * 37.0 + t * 2.3) * 0.5);
-		vec2 uv = clamp(SCREEN_UV + w * distortion, vec2(0.001), vec2(0.999));
+		vec2 base = SCREEN_UV;
+		if (distanza_vetro > 0.0 && has_body) {
+			// dietro il vetro c'è acqua: tutto è un terzo più grande e più vicino, e sulla linea del pelo le cose si
+			// spezzano (come un cucchiaio nel bicchiere). Si ingrandisce dal pelo in giù: niente di sopra finisce sotto.
+			float sotto = (surf - near_w.y) / distanza_vetro * PROJECTION_MATRIX[1][1] * 0.5;
+			base.x = 0.5 + (base.x - 0.5) / rifrazione_vetro;
+			base.y -= max(sotto, 0.0) * (1.0 - 1.0 / rifrazione_vetro);
+		}
+		vec2 uv = clamp(base + w * distortion, vec2(0.001), vec2(0.999));
 		float raw = textureLod(depth_tex, uv, 0.0).r;
 		float dist = length(view_from_depth(uv, raw, INV_PROJECTION_MATRIX));
 		if (raw <= 0.0) {

@@ -1,8 +1,8 @@
 {
- "version": 1,
+ "version": 2,
  "scene": "res://scenes/sala_principale.tscn",
  "checkpoint": "SalaTorre/Checkpoint_portone",
- "order": 20,
+ "order": 200,
  "player": {
   "position": [
    21.3999996185303,

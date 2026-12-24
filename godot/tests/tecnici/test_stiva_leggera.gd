@@ -65,7 +65,8 @@ func _run() -> void:
 	var p := GameState.player
 	p.teleport(tec.global_transform * Vector3(44.6, 0.05, 1.4), 0.0, 0.0)
 	AttesaZone.pronta(&"risalita")
-	GameState.capture_snapshot("prova_pozzo", 5, p.global_transform)
+	# (l'ordine del checkpoint vero: è cambiato una volta, da 5 a 50)
+	GameState.capture_snapshot("prova_pozzo", (s.get_node(CP + "CheckpointPozzo") as Checkpoint).order, p.global_transform)
 	await _frames(3)
 	AttesaZone.pronta(&"risalita")
 	porta._on_interact(p)

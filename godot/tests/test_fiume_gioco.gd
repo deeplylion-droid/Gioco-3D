@@ -92,10 +92,12 @@ func _run() -> void:
 
 	print("2. Le pompe: la corrente porta; il getto accelera e frena")
 	GameState.imposta_luci(GameState.Luci.BLACKOUT)
+	# (build di stupore: la corrente parte piano, FiumeGiostra.PROFILO; prima 2,2 m/s dall'inizio)
+	await _secondi(2.0)
 	var x0 := fiume.s
 	await _secondi(2.0)
 	var vel := (fiume.s - x0) / 2.0
-	check(absf(vel - 2.2) < 0.15, "va a %.2f m/s" % vel)
+	check(absf(vel - fiume.velocita_corrente()) < 0.2 and vel < 1.8, "va a %.2f m/s" % vel)
 	check(absf(p.global_position.distance_to(fiume.get_node(^"Ciambella").global_position)) < 0.2, "il giocatore è sulla ciambella")
 	var dir := fiume.tratto.direzione(fiume.s)
 	_guarda_verso(-dir + Vector3(0, -0.2, 0))
@@ -148,10 +150,11 @@ func _run() -> void:
 	var preso3 := await _spara_al_bersaglio(p3)
 	check(preso3 and not p3.a_destra, "girandosi lo si colpisce: la paratia 3 si gira")
 	fiume.uscito.connect(func(): ev.fuori = true, CONNECT_ONE_SHOT)
-	await _fino_a(func(): return ev.fuori, 30.0)
+	# (dal 24 dicembre dopo il bivio 3 c'è la Galleria della nanna: 53 m, e 23 s fermi con lei)
+	await _fino_a(func(): return ev.fuori, 110.0)
 	var giro := _ora() - t0
 	check(ev.fuori and not fiume.a_bordo(), "approdo: si scende dalla ciambella")
-	check(giro > 50.0 and giro < 110.0, "il giro giusto dura %.0f s" % giro)
+	check(giro > 100.0 and giro < 210.0, "il giro giusto dura %.0f s" % giro)
 	await _secondi(0.5)
 	var porta := level.get_node(^"Fiume/Marker/PortaPersonale") as Node3D
 	check(p.is_on_floor() and absf(p.global_position.y) < 0.1, "si sta in piedi sulla banchina dell'approdo (%s)" % str(p.global_position))
