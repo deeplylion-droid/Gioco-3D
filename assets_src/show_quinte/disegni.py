@@ -8,6 +8,7 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
 
 QUI = os.path.dirname(os.path.abspath(__file__))
+os.makedirs(os.path.join(QUI, 'scartati'), exist_ok=True)
 OUT = os.path.join(QUI, '..', '..', 'godot', 'assets', 'show_quinte', 'texture')
 L = 256
 random.seed(4)
@@ -74,7 +75,7 @@ for i, (tipo, col) in enumerate((('cubo', (60, 190, 185)), ('agnello', (232, 224
     im = Image.new('RGBA', (L, L), tuple(col) + (0,))
     faccia(im, col, tipo)
     F.paste(im, (L * i, 0))
-F.save(os.path.join(OUT, 'emblemi.png'))
+F.save(os.path.join(QUI, 'scartati', 'emblemi.png'))      # sostituiti dai contrassegni del racconto
 
 # il foglio dei ritagli: cartone, coi buchi veri (alfa)
 W, H = 1024, 548
@@ -153,6 +154,19 @@ for i in range(6):
     corpo = [(h * .1, -h * .56), (h * .30, -h * .44), (h * .28, -h * .38), (h * .11, -h * .46), (h * .17, -h * .22), (h * .12, 0), (h * .03, 0), (0, -h * .2), (-h * .03, 0), (-h * .12, 0), (-h * .17, -h * .22), (-h * .11, -h * .46), (-h * .28, -h * .38), (-h * .30, -h * .44), (-h * .1, -h * .56)]
     col = ((196, 60, 52), (92, 160, 88), (84, 196, 190), B, (150, 96, 176), (84, 112, 196))[i]
     giro(t2(testa + corpo + testb, x, y, 1.0), col)
-h = 236
-giro(t2([(0, -h), (18, -h + 14), (18, -h + 34), (30, -h + 44), (62, -h + 50), (62, -h + 122), (32, -h + 124), (30, -h + 150), (26, 0), (4, 0), (0, -80), (-4, 0), (-26, 0), (-30, -h + 150), (-46, -h + 118), (-30, -h + 44), (-18, -h + 34), (-18, -h + 14)], 1352, 612, 1.0), (232, 122, 40))
+# l'omino arancione è alto come i piccoli, ed è il più consumato: ripassato tante volte, sbavato dalle dita
+h = 208
+k = h / 236
+sag = [(0, -236), (22, -220), (22, -196), (34, -186), (62, -182), (62, -116), (34, -114), (30, -86), (26, 0), (4, 0), (0, -80), (-4, 0), (-26, 0), (-30, -86), (-46, -118), (-32, -192), (-22, -200), (-22, -220)]
+for j in range(4):
+    giro(t2(sag, 1236 + random.uniform(-7, 7), 612 + random.uniform(-4, 4), k), (232, 122, 40), 8)
+# i due contorni senza chiodo: la treccia e il fiocco, pallidi
+for x, extra in ((1420, [(-52, -196), (-78, -170), (-60, -138), (-80, -108)]), (1610, [(-34, -214), (-70, -244), (-66, -196), (-8, -210), (30, -246), (36, -206)])):
+    h = 222
+    r = h * .19
+    p = [(r * math.cos(q), -h + r + r * math.sin(q)) for q in [-1.57 + i * 2.75 / 8 for i in range(9)]]
+    p += [(h * .1, -h * .56), (h * .30, -h * .44), (h * .28, -h * .38), (h * .11, -h * .46), (h * .17, -h * .22), (h * .12, 0), (h * .03, 0), (0, -h * .2), (-h * .03, 0), (-h * .12, 0), (-h * .17, -h * .22), (-h * .11, -h * .46), (-h * .28, -h * .38), (-h * .30, -h * .44), (-h * .1, -h * .56)]
+    p += [(r * math.cos(q), -h + r + r * math.sin(q)) for q in [1.95 + i * 2.75 / 8 for i in range(9)]]
+    giro(t2(p, x, 612, 1.0), (158, 150, 136), 6)
+    tratto(C, t2(extra, x, 612, 1.0), (158, 150, 136), 6, 2)
 C.save(os.path.join(OUT, 'contorni.png'))

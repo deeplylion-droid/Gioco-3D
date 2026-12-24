@@ -85,7 +85,8 @@ func _lampadina(dove: Vector3, padre: Node3D, energia := 0.55, portata := 3.6, f
 	n.position = dove
 	padre.add_child(n)
 	var p := PezziShow.new()
-	p.tubo(Vector3(0, filo, 0), Vector3(0, 0.05, 0), 0.004, PezziShow.nero(), 5)
+	p.tubo(Vector3(0, filo - 0.012, 0), Vector3(0, 0.05, 0), 0.004, PezziShow.nero(), 5)
+	p.tubo(Vector3(0, filo - 0.001, 0), Vector3(0, filo - 0.016, 0), 0.035, PezziShow.nero(), 12)
 	p.tubo(Vector3(0, 0.075, 0), Vector3(0, 0.03, 0), 0.016, PezziShow.ottone(), 8)
 	p.chiudi(n, "Filo", false)
 	var b := MeshInstance3D.new()
@@ -128,8 +129,9 @@ func _corridoio() -> void:
 	var legno := PezziShow.assi_nere()
 	# pavimenti: moquette rossa, spugnosa
 	for r: Rect2 in [v, c]:
-		p.box(Vector3(r.size.x + 0.2, 0.2, r.size.y + 0.2), Vector3(r.get_center().x, -0.1, r.get_center().y), PezziShow.moquette(), &"moquette")
-		p.box(Vector3(r.size.x + 0.4, 0.15, r.size.y + 0.4), Vector3(r.get_center().x, ALTO_CORR + 0.075, r.get_center().y), legno, &"legno")
+		# (a est arrivano alla faccia di fuori del muro, a ovest si fermano: lì comincia la stanza dopo)
+		p.box(Vector3(r.size.x + 0.2, 0.2, r.size.y + 0.2), Vector3(r.get_center().x + 0.1, -0.1, r.get_center().y + 0.1), PezziShow.moquette(), &"moquette")
+		p.box(Vector3(r.size.x + 0.2, 0.15, r.size.y + 0.2), Vector3(r.get_center().x + 0.1, ALTO_CORR + 0.075, r.get_center().y + 0.1), legno, &"legno")
 	# la soglia nello spessore del muro della porta degli artisti (il pavimento e l'architrave)
 	_box_vano(p, true, v.position.x, v.end.x, v.position.y + 0.06, 0.12, ALTO_CORR, _parato, [[PORTA_ARTISTI_X, 1.05, 2.1]])
 	_box_vano(p, true, v.position.x - 0.1, v.end.x, v.end.y + 0.1, 0.2, ALTO_CORR, _parato)
@@ -158,11 +160,10 @@ func _corridoio() -> void:
 			a.unit_size = 12.0
 
 
-## Sei porte basse, sei stelle d'ottone a novanta centimetri da terra, sotto ogni stella un pastello, davanti un paio di
+## Sei porte basse, sei stelle d'ottone a novanta centimetri da terra, sotto ogni stella un contrassegno, davanti un paio di
 ## scarpe con le punte al muro.
 func _porte_basse(p: PezziShow) -> void:
 	var scarpe := preload("res://assets/show_quinte/scarpine.glb")
-	var foglio := preload("res://assets/show_quinte/texture/emblemi.png")
 	var colori := [Color(0.55, 0.62, 0.60), Color(0.85, 0.80, 0.78), Color(0.72, 0.30, 0.26), Color(0.42, 0.55, 0.36), Color(0.52, 0.40, 0.62), Color(0.36, 0.46, 0.68)]
 	for i in 6:
 		var nord := i % 2 == 0
@@ -178,20 +179,13 @@ func _porte_basse(p: PezziShow) -> void:
 		p.sfera(Vector3(x + 0.27, 0.62, z + v * 0.075), 0.028, PezziShow.ottone())
 		p.tubo(Vector3(x + 0.27, 0.62, z + v * 0.04), Vector3(x + 0.27, 0.62, z + v * 0.07), 0.010, PezziShow.ottone(), 8)
 		_stella(p, Vector3(x, 0.98, z + v * 0.047), 0.085, v)
-		var q := MeshInstance3D.new()
-		q.name = "Pastello%d" % i
-		var qm := QuadMesh.new()
-		qm.size = Vector2(0.24, 0.24)
-		q.mesh = qm
-		var m := StandardMaterial3D.new()
-		m.albedo_texture = foglio
-		m.uv1_scale = Vector3(1.0 / 6.0, 1.0, 1.0)
-		m.uv1_offset = Vector3(i / 6.0, 0, 0)
-		m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-		m.roughness = 0.9
-		q.material_override = m
-		q.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-		q.position = Vector3(x, 0.745, z + v * 0.047)
+		# il contrassegno, come all'asilo; il cubo non ce l'ha: per lui il cartoncino col sorriso
+		var id: StringName = [&"", &"margherita", &"berretto", &"squalo", &"aquilone", &"ape"][i]
+		var q := Contrassegni.targhetta(5) if id == &"" else Contrassegni.segno(id, 0.19)
+		q.name = "Contrassegno%d" % i
+		if id == &"":
+			q.scale = Vector3.ONE * 2.2
+		q.position = Vector3(x, 0.745, z + v * 0.046)
 		q.rotation.y = 0.0 if nord else PI
 		add_child(q)
 		var sc := scarpe.instantiate() as Node3D
@@ -241,9 +235,9 @@ func _camerino() -> void:
 	var p := PezziShow.new()
 	var cx := r.get_center().x
 	var cz := r.get_center().y
-	p.box(Vector3(r.size.x + 0.4, 0.2, r.size.y + 0.2), Vector3(cx, -0.1, cz + 0.1), PezziShow.assi(), &"legno")
+	p.box(Vector3(r.size.x + 0.5, 0.2, r.size.y + 0.3), Vector3(cx + 0.05, -0.1, cz + 0.15), PezziShow.assi(), &"legno")
 	p.box(Vector3(4.2, 0.012, 2.9), Vector3(cx - 0.2, 0.006, cz + 0.1), PezziShow.moquette(), &"")
-	p.box(Vector3(r.size.x + 0.4, 0.15, r.size.y + 0.2), Vector3(cx, ALTO_CAM + 0.075, cz + 0.1), PezziShow.assi_nere(), &"legno")
+	p.box(Vector3(r.size.x + 0.5, 0.15, r.size.y + 0.3), Vector3(cx + 0.05, ALTO_CAM + 0.075, cz + 0.15), PezziShow.assi_nere(), &"legno")
 	_box_vano(p, false, r.position.y, r.end.y + 0.2, r.position.x - 0.1, 0.2, ALTO_CAM, _parato)
 	_box_vano(p, false, r.position.y, r.end.y + 0.2, r.end.x + 0.15, 0.3, ALTO_CAM, _parato, [[CORR.get_center().y, 1.0, 2.1]])
 	_box_vano(p, true, r.position.x, r.end.x, r.end.y + 0.15, 0.3, ALTO_CAM, _parato, [[VANO_X, 1.15, 2.15]])
@@ -252,6 +246,11 @@ func _camerino() -> void:
 	_toletta(p)
 	_ricambi(p)
 	p.chiudi(stanza, "Camerino")
+	# davanti ai tutù non si passa; davanti al vano sì, fra i nastri
+	var sb := PezziShow.new()
+	for t: Vector2 in [Vector2(-36.75, VANO_X - 0.72), Vector2(VANO_X + 0.72, r.end.x)]:
+		sb.forma_box(Vector3(t.y - t.x, 2.0, 0.62), Vector3((t.x + t.y) * 0.5, 1.0, DOVE_COSTUMI_Z + 0.05), &"barriera")
+	sb.chiudi(stanza, "Sbarra")
 	# il muro dello specchio, uno solo per le due stanze
 	var q := PezziShow.new()
 	_box_vano(q, true, r.position.x, r.end.x, SPECCHIO_Z, 0.06, ALTO_CAM, _parato,
@@ -265,7 +264,7 @@ func _camerino() -> void:
 	stanza.add_child(campana)
 	occhi = OcchiRicambio.new()
 	occhi.name = "OcchiRicambio"
-	occhi.position = Vector3(-39.75, 0.92, 41.6)
+	occhi.position = Vector3(-39.95, 0.915, 41.6)
 	occhi.rotation.y = PI * 0.5
 	stanza.add_child(occhi)
 	# i costumi che nascondono il vano
@@ -275,6 +274,9 @@ func _camerino() -> void:
 	c.a = Vector3(r.end.x - 0.05, 2.12, DOVE_COSTUMI_Z)
 	c.nastri = 86
 	c.abiti = 9
+	c.varco = Vector3(VANO_X, 2.12, DOVE_COSTUMI_Z)
+	c.libero = 0.72
+	c.soffitto = ALTO_CAM
 	stanza.add_child(c)
 	costumi.append(c)
 	specchio = SpecchioGemello.new()
@@ -318,10 +320,10 @@ func _ricambi(p: PezziShow) -> void:
 	var i := 0
 	for tipo: String in ["o", "bacio", "linguaccia", ""]:
 		var z := 42.35 - i * 0.5
-		p.tubo(Vector3(x + 0.03, 2.03, z), Vector3(x + 0.08, 2.03, z), 0.006, PezziShow.ottone(), 6)
+		p.tubo(Vector3(x + 0.03, 2.14, z), Vector3(x + 0.075, 2.14, z), 0.006, PezziShow.ottone(), 6)
 		if tipo != "":
 			var b := BocchePlastica.fai(tipo)
-			b.position = Vector3(x + 0.085, 2.0, z)
+			b.position = Vector3(x + 0.0725, 2.0, z)
 			b.rotation.y = PI * 0.5
 			stanza.add_child(b)
 		i += 1
@@ -378,12 +380,15 @@ func _process(delta: float) -> void:
 func _guardaroba() -> void:
 	var r := GUARD
 	var p := PezziShow.new()
-	p.box(Vector3(r.size.x + 0.4, 0.2, r.size.y + 0.4), Vector3(r.get_center().x, -0.1, r.get_center().y), PezziShow.assi_nere(), &"legno")
-	p.box(Vector3(r.size.x + 0.4, 0.15, r.size.y + 0.4), Vector3(r.get_center().x, 3.0, r.get_center().y), PezziShow.assi_nere(), &"legno")
+	p.box(Vector3(r.size.x + 0.4, 0.2, r.size.y + 0.2), Vector3(r.get_center().x, -0.1, r.get_center().y + 0.1), PezziShow.assi_nere(), &"legno")
+	p.box(Vector3(r.size.x + 0.4, 0.15, r.size.y + 0.2), Vector3(r.get_center().x, 3.0, r.get_center().y + 0.1), PezziShow.assi_nere(), &"legno")
 	_box_vano(p, true, r.position.x, r.end.x, r.end.y + 0.1, 0.2, 2.95, _parato)
 	_box_vano(p, false, r.position.y, r.end.y + 0.2, r.end.x + 0.1, 0.2, 2.95, _parato)
 	_box_vano(p, false, r.position.y, r.end.y + 0.2, r.position.x - 0.1, 0.2, 2.95, _parato, [[47.0, 1.05, 2.1]])
-	_tombino(p, Vector3(-37.4, 0, 45.55))
+	_tombino(p, Vector3(-37.02, 0, 45.55))
+	# le due sbarre non si attraversano: si passa nella corsia, e i costumi si scostano
+	for z: float in [46.30 - 0.90, 46.30 + 0.90]:
+		p.forma_box(Vector3(r.size.x - 2.1, 2.0, 0.62), Vector3(r.get_center().x - 0.07, 1.0, z), &"barriera")
 	p.chiudi(self, "Guardaroba")
 	var nv := NastroVero.new()
 	nv.name = "UnNastroNonEUnNastro"
@@ -396,12 +401,12 @@ func _guardaroba() -> void:
 		c.da = Vector3(r.position.x + 1.1, 2.18, z)
 		c.a = Vector3(r.end.x - 1.25, 2.18, z)
 		c.nastri = 95
-		c.abiti = 12
+		c.abiti = 9
 		c.seme = 20 + k
 		add_child(c)
 		costumi.append(c)
-	_lampadina(Vector3(-35.2, 2.55, 46.3), self, 1.7, 4.4, 0.36, true)
-	_lampadina(Vector3(-39.2, 2.55, 46.6), self, 1.3, 4.0, 0.36, false)
+	_lampadina(Vector3(-35.2, 2.55, 46.3), self, 1.7, 4.4, 0.375, true)
+	_lampadina(Vector3(-39.2, 2.55, 46.6), self, 1.3, 4.0, 0.375, false)
 
 
 func _tana() -> void:
@@ -414,7 +419,7 @@ func _tana() -> void:
 	var cx := (x0 + x1) * 0.5
 	var z0 := t.position.y
 	var z1 := t.end.y
-	p.box(Vector3(x1 - x0 + 0.4, 0.2, z1 - z0 + 0.35), Vector3(cx, -0.1, (z0 + z1) * 0.5 - 0.02), PezziShow.assi_nere(), &"legno")
+	p.box(Vector3(x1 - x0 + 0.4, 0.2, 3.65), Vector3(cx, -0.1, 45.8 + 3.65 * 0.5), PezziShow.assi_nere(), &"legno")
 	p.box(Vector3(x1 - x0 + 0.4, 0.15, z1 - z0 + 0.3), Vector3(cx, 2.95, (z0 + z1) * 0.5), lam, &"metallo")
 	# (il muro nord dove c'è il teatro è il suo; a est del teatro ce n'è uno di qui)
 	_box_vano(p, true, -44.8, x1, z0 - 0.05, 0.1, 2.9, lam)
@@ -435,10 +440,20 @@ func _tana() -> void:
 		var y := 0.08 + i * 0.083
 		p.tubo(Vector3(xr, y, z0), Vector3(xr, y, z1), 0.0025, PezziShow.ferro(), 4)
 	p.forma_box(Vector3(0.06, 2.9, z1 - z0), Vector3(xr, 1.45, (z0 + z1) * 0.5), &"metallo")
-	# i lettini: sei di giubbotti di salvataggio, e il settimo, lungo quanto te, rifatto da poco
+	# i lettini: sei, di giubbotti di salvataggio. Il settimo posto non c'è più: due corde tagliate dal soffitto, e sotto un
+	# rettangolo di pavimento pulito
 	for i in 6:
 		_lettino(p, Vector3(-41.55 - (i % 3) * 1.30 - (i / 3) * 0.12, 0, z1 - 0.34 - (i / 3) * 0.62), 1.12, 0.52, i)
-	_lettino(p, Vector3(-46.35, 0, z1 - 0.55), 1.96, 0.74, 6)
+	p.box(Vector3(1.96, 0.004, 0.74), Vector3(-46.35, 0.002, z1 - 0.62), PezziShow.materiale("assi_pulite", PezziShow.TI + "legno_panca", Color(1.0, 0.78, 0.56), 1.6, 0.4), &"")
+	var corda := PezziShow.colore("cima", Color(0.52, 0.42, 0.27), 0.95)
+	for s: Array in [[-0.86, 0.80], [0.86, 0.62]]:
+		var q := Vector3(-46.35 + float(s[0]), 2.88, z1 - 0.62)
+		p.tubo(q, q - Vector3(0, float(s[1]) - 0.08, 0), 0.016, corda, 8)
+		# il taglio: i trefoli aperti
+		for k in 5:
+			var a := TAU * k / 5.0
+			p.tubo(q - Vector3(0, float(s[1]) - 0.09, 0), q + Vector3(cos(a) * 0.028, -float(s[1]) - 0.015 * (k % 2), sin(a) * 0.028), 0.0045, corda, 5)
+		p.tubo(q, q - Vector3(0, 0.05, 0), 0.03, PezziShow.ferro(), 10)
 	# il tavolo col foglio dei ritagli
 	p.box(Vector3(1.05, 0.04, 0.6), Vector3(-45.2, 0.52, 47.15), PezziShow.assi(), &"legno")
 	for s: Vector2 in [Vector2(-0.46, -0.24), Vector2(0.46, -0.24), Vector2(-0.46, 0.24), Vector2(0.46, 0.24)]:
@@ -459,11 +474,11 @@ func _tana() -> void:
 	foglio.rotation.y = 0.12
 	add_child(foglio)
 	_oggetto("res://assets/show_quinte/macchina_del_sole.glb", Vector3(-52.6 + 0.02, 0.0, 46.75), PI * 0.5 + PI, 1.0)
-	_oggetto("res://assets/show_quinte/pupazzo_polpo.glb", Vector3(-41.32, 0, 46.32), -PI * 0.35, 1.0)
-	_oggetto("res://assets/infermeria/orsetto_N.glb", Vector3(-46.95, 0.225, z1 - 0.40), -0.5 + PI, 0.8)
+	_oggetto("res://assets/show_quinte/pupazzo_polpo.glb", Vector3(-48.75, 0, 48.55), PI * 0.7, 1.0)
+	_oggetto("res://assets/infermeria/orsetto_N.glb", Vector3(-43.45, 0, 47.45), -0.5 + PI, 0.8)
 	_oggetto("res://assets/infermeria/trenino_N.glb", Vector3(-44.0, 0, 47.6), 0.7, 0.8)
-	_lampadina(Vector3(-44.4, 2.42, 47.5), self, 3.2, 5.6, 0.45, true)
-	_lampadina(Vector3(-51.2, 2.42, 47.9), self, 1.7, 4.6, 0.45, false)
+	_lampadina(Vector3(-44.4, 2.42, 47.5), self, 3.2, 5.6, 0.455, true)
+	_lampadina(Vector3(-51.2, 2.42, 47.9), self, 1.7, 4.6, 0.455, false)
 
 
 ## Un lettino fatto di giubbotti di salvataggio: arancione stinto, cinghie, una coperta.

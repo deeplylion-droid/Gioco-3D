@@ -120,6 +120,6 @@ static func fai(tipo: String) -> Node3D:
 	v.mesh = cv
 	v.material_override = PezziShow.colore("gomma_ventosa", Color(0.20, 0.14, 0.12), 0.6)
 	v.rotation.x = -PI * 0.5
-	v.position.z = -0.03
+	v.position.z = -0.026
 	n.add_child(v)
 	return n

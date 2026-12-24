@@ -27,7 +27,7 @@ func _ready() -> void:
 		var c := Vector3((i % 3 - 1) * 0.34, 0.16, (i / 3 - 0.5) * 0.34)
 		for k in 8:
 			var a := TAU * k / 8.0
-			p.box(Vector3(0.10, 0.11, 0.022), Transform3D(Basis(Vector3.UP, -a + PI * 0.5) * Basis(Vector3.RIGHT, 0.35), c + Vector3(cos(a) * 0.115, -0.08, sin(a) * 0.115)), cartone, &"")
+			p.box(Vector3(0.11, 0.10, 0.012), Transform3D(Basis(Vector3.UP, -a + PI * 0.5) * Basis(Vector3.RIGHT, 0.35), c + Vector3(cos(a) * 0.160, -0.095, sin(a) * 0.160)), cartone, &"")
 		p.sfera(c, RAGGIO, bianco, Vector3.ONE, 28)
 		var v := Vector3(0, 0.42, 1.0).normalized()
 		p.sfera(c + v * RAGGIO * 0.46, RAGGIO * 0.60, iride, Vector3.ONE, 24)

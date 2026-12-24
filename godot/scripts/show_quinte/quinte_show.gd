@@ -81,6 +81,13 @@ func _costruisci() -> void:
 	_checkpoint()
 	_posto_dei_grandi()
 	_zone()
+	# le lampadine lontane non costano
+	for n in camerini.find_children("*", "OmniLight3D", true, false):
+		var o := n as OmniLight3D
+		o.distance_fade_enabled = true
+		o.distance_fade_begin = 13.0
+		o.distance_fade_length = 4.0
+		o.distance_fade_shadow = 9.0
 	costruita = true
 
 

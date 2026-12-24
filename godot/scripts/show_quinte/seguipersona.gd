@@ -22,6 +22,9 @@ const BRACE := Color(1.0, 0.30, 0.06)
 @export var ritardo := 0.35
 ## Le luci stanno sotto un nodo «jilly_luci»: le lampade chiare del gioco finiscono al 40%, questa no.
 var luce: SpotLight3D
+## Il corpo del faro: cannone di lamiera, forcella e staffa che va indietro fino al muro (30 cm dietro la lente).
+@export var corpo_faro := false
+var _testa: Node3D
 var acceso := false
 var giri := 0.0
 var suoni := true
@@ -41,6 +44,9 @@ func _ready() -> void:
 	var gruppo := Node3D.new()
 	gruppo.name = "jilly_luci"
 	add_child(gruppo)
+	_testa = Node3D.new()
+	_testa.name = "Testa"
+	gruppo.add_child(_testa)
 	luce = SpotLight3D.new()
 	luce.name = "Fascio"
 	luce.light_color = CALDO
@@ -55,7 +61,7 @@ func _ready() -> void:
 	luce.light_volumetric_fog_energy = 1.2
 	luce.visible = false
 	luce.set_meta(&"risveglio_ignora", true)
-	gruppo.add_child(luce)
+	_testa.add_child(luce)
 	_lente = MeshInstance3D.new()
 	_lente.name = "Lente"
 	var c := CylinderMesh.new()
@@ -72,11 +78,32 @@ func _ready() -> void:
 	_mat_lente.emission = CALDO
 	_mat_lente.emission_energy_multiplier = 0.0
 	_lente.material_override = _mat_lente
-	luce.add_child(_lente)
+	_testa.add_child(_lente)
+	if corpo_faro:
+		_fai_corpo(gruppo)
 	_carillon = SuoniShow.continuo(self, "carillon_manovella")
 	if _voluta == Vector3.ZERO:
 		_voluta = global_position + global_basis * Vector3(0, 0, -10)
 	_mira = _voluta
+
+
+func _fai_corpo(gruppo: Node3D) -> void:
+	var p := PezziShow.new()
+	var f := PezziShow.ferro()
+	p.tubo(Vector3(0, 0, 0.0), Vector3(0, 0, 0.30), 0.135, f, 20)
+	p.tubo(Vector3(0, 0, -0.012), Vector3(0, 0, 0.03), 0.148, PezziShow.ottone(), 20)
+	p.tubo(Vector3(0, 0, 0.30), Vector3(0, 0, 0.36), 0.135, f, 20, 0.07)
+	for k in 5:
+		p.tubo(Vector3(0, 0, 0.09 + k * 0.045), Vector3(0, 0, 0.10 + k * 0.045), 0.145, f, 20)
+	p.chiudi(_testa, "Cannone", false)
+	# la forcella e la staffa, ferme: escono dalla cabina
+	var q := PezziShow.new()
+	for s: float in [-1.0, 1.0]:
+		q.box(Vector3(0.012, 0.24, 0.04), Vector3(s * 0.156, -0.08, 0.14), f, &"")
+	q.box(Vector3(0.325, 0.014, 0.05), Vector3(0, -0.195, 0.14), f, &"")
+	q.tubo(Vector3(0, -0.195, 0.14), Vector3(0, -0.27, 0.14), 0.02, f, 10)
+	q.box(Vector3(0.07, 0.05, 0.34), Vector3(0, -0.29, 0.17), f, &"")
+	q.chiudi(gruppo, "Forcella", false)
 
 
 func accendi() -> void:
@@ -124,7 +151,7 @@ func _process(delta: float) -> void:
 	_t += delta
 	_mira = _mira.lerp(_voluta, 1.0 - exp(-delta * 3.0 / maxf(ritardo, 0.01)))
 	if luce and _mira.distance_to(global_position) > 0.2:
-		luce.look_at(_mira, Vector3.UP)
+		_testa.look_at(_mira, Vector3.UP)
 	var prima := giri
 	giri = move_toward(giri, _voluti, delta * _rapidita)
 	if not is_equal_approx(prima, giri):

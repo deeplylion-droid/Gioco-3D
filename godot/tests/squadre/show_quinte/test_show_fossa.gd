@@ -2,7 +2,7 @@ extends Node
 ## La regola del teatro d'ombre col giocatore vero (scripts/show_quinte/ombra_esca.gd): chi va da un segno all'altro non è
 ## mai preso, chi si ferma a metà sì, in 7-8 s; sul primo tratto si impara senza morire; dal tradimento al palco c'è margine;
 ## il palco, la corsia e la platea sono fuori dalla sua portata.
-## Uso: godot --headless --path godot --fixed-fps 60 --script res://tests/run.gd -- res://tests/test_show_fossa.gd
+## Uso: godot --headless --path godot --fixed-fps 60 --script res://tests/run.gd -- res://tests/squadre/show_quinte/test_show_fossa.gd
 ## A velocità accelerata (Engine.time_scale non si tocca: --fixed-fps 60 senza schermo gira già più veloce del vero).
 
 var _ok := 0
@@ -86,6 +86,7 @@ func rinasci() -> void:
 			seq.finished.disconnect(GameState._on_death_sequence_finished)
 		seq.queue_free()
 	GameState._death_sequence = null
+	zona.regola.acqua.scena._smetti()
 	GameState.is_dying = false
 	p.input_enabled = true
 	get_tree().paused = false
@@ -171,8 +172,8 @@ func _run() -> void:
 	while morto == 0 and Engine.get_physics_frames() - f0 < 900:
 		await get_tree().physics_frame
 	var tm := (Engine.get_physics_frames() - f0) / 60.0
-	check(morto == 1 and tm > 6.4 + 3.2 and tm < 8.4 + 3.2, "secondo tratto: ti prende a %.1f s, poi 3,2 s di scena" % (tm - 3.2))
-	check(GameState.last_death_cause == &"ombra" and not g.acqua.scena.in_corso(), "la presa è in ombra, e finisce")
+	check(morto == 1 and tm > 6.4 + 2.4 and tm < 8.4 + 2.4, "secondo tratto: ti prende a %.1f s, poi 2,4 s di scena" % (tm - 2.4))
+	check(GameState.last_death_cause == &"medusa" and not g.acqua.scena.in_corso(), "la presa è in ombra, dolce, e finisce")
 	rinasci()
 
 	print("3b. Ripartire")

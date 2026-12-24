@@ -12,6 +12,10 @@ var seme := 4
 var scosta := 0.0
 var varco := Vector3.ZERO
 var segui_giocatore := true
+## Intorno al [member varco], per tanti metri di qua e di là, solo nastri: niente tutù (ci si passa in mezzo).
+var libero := 0.0
+## Quota del soffitto a cui è appesa la sbarra.
+var soffitto := 2.925
 var _mm: MultiMeshInstance3D
 var _mat: ShaderMaterial
 var _tutu: Array[Node3D] = []
@@ -28,7 +32,7 @@ func _ready() -> void:
 	p.tubo(da, a, 0.016, PezziShow.ottone(), 10)
 	for u: float in [0.02, 0.5, 0.98]:
 		var q := da.lerp(a, u)
-		p.tubo(q, q + Vector3(0, 0.80, 0), 0.008, PezziShow.ferro(), 6)
+		p.tubo(q, Vector3(q.x, soffitto - 0.001, q.z), 0.008, PezziShow.ferro(), 6)
 	var caso := RandomNumberGenerator.new()
 	caso.seed = seme
 	for i in nastri / 5:
@@ -51,15 +55,21 @@ func _ready() -> void:
 	m.transform_format = MultiMesh.TRANSFORM_3D
 	m.use_custom_data = true
 	m.mesh = st.commit()
-	m.instance_count = nastri
-	for i in nastri:
-		var q := da + dir * (lungo * (i + caso.randf()) / nastri) + Vector3(0, -0.02, caso.randf_range(-0.09, 0.09))
-		var largo := caso.randf_range(0.035, 0.065) if caso.randf() < 0.72 else caso.randf_range(0.18, 0.34)
-		m.set_instance_transform(i, Transform3D(Basis(Vector3.UP, caso.randf_range(-0.9, 0.9)), q))
+	var fitti := 26 if libero > 0.0 else 0
+	m.instance_count = nastri + fitti
+	for i in nastri + fitti:
+		# (davanti al vano, i più fitti e i più larghi: deve sembrare che dietro ci sia il muro)
+		var dove := lungo * (i + caso.randf()) / nastri if i < nastri else (varco - da).dot(dir) + lerpf(-libero, libero, (i - nastri + 0.5) / maxf(fitti, 1))
+		var q := da + dir * dove + Vector3(0, -0.02, caso.randf_range(-0.09, 0.09))
+		var largo := caso.randf_range(0.20, 0.32) if i >= nastri else caso.randf_range(0.035, 0.065) if caso.randf() < 0.72 else caso.randf_range(0.18, 0.34)
+		var tr := Transform3D(Basis(Vector3.UP, caso.randf_range(-0.9, 0.9) if i < nastri else caso.randf_range(-0.3, 0.3)), q)
+		m.set_instance_transform(i, tr)
 		m.set_instance_custom_data(i, Color(caso.randf(), caso.randf_range(1.05, 1.85), caso.randf(), largo))
 	_mm = MultiMeshInstance3D.new()
 	_mm.name = "Nastri"
 	_mm.multimesh = m
+	# (niente meta «trasformazioni» per il controllo di posizionamento: la mesh è una striscia di 1 x 1 m che lo shader
+	# restringe, allunga e scosta da chi passa; misurata ferma darebbe un muro di casi che non esistono)
 	_mm.custom_aabb = AABB(da, Vector3.ZERO).expand(a).grow(0.9).merge(AABB(da - Vector3(0, 1.9, 0), Vector3.ZERO))
 	_mat = ShaderMaterial.new()
 	_mat.shader = preload("res://scripts/show_quinte/costumi.gdshader")
@@ -70,6 +80,10 @@ func _ready() -> void:
 	for i in abiti:
 		var n := scena.instantiate() as Node3D
 		var q := da + dir * (lungo * (i + 0.5) / abiti)
+		if libero > 0.0 and absf((q - varco).dot(dir)) < libero + 0.22:
+			n.free()
+			continue
+		n.name = "Tutu%d" % i
 		n.position = q + Vector3(0, 0.02, 0)
 		n.rotation.y = PI * 0.5 + caso.randf_range(-0.5, 0.5)
 		n.scale = Vector3.ONE * caso.randf_range(0.62, 0.80)

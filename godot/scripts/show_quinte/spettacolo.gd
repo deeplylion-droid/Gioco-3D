@@ -95,6 +95,8 @@ func comincia(da := 0.0) -> void:
 	if _ventola:
 		_ventola.play()
 	teatro.accendi_lampadine(-1, -1, 0.0, 0.0)
+	# (il campo si stringe piano: 62 gradi, poi 52)
+	RegiaCamera.campo(&"teatro_ombre", -10.0, 7.0)
 
 
 ## Una volta sola quando il tempo passa [param quando].
@@ -198,6 +200,7 @@ func _fine_spettacolo() -> void:
 		_carillon.stop()
 	if _ventola:
 		_ventola.stop()
+	RegiaCamera.campo(&"teatro_ombre", 0.0, 5.0)
 	SuoniShow.suona(self, "pioggia_applauso", teatro.to_global(Vector3(0, 7, 5)), -4.0)
 	await get_tree().create_timer(3.2, false).timeout
 	if not is_inside_tree() or GameState.is_dying:

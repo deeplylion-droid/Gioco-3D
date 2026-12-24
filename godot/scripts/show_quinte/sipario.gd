@@ -41,7 +41,7 @@ var _controluce: OmniLight3D
 var _guarda: Node3D
 var _mani := 0.0
 var _fuori_mira := 0.0
-var _fov := NAN
+var _sk: Skeleton3D
 
 
 func prepara(te: TeatroOmbre, re: OmbraEsca, sp: SpettacoloOmbre) -> void:
@@ -179,6 +179,9 @@ func _process(delta: float) -> void:
 		regola.faro.punta(regola._mira(m))
 	match fase:
 		Fase.OMBRA:
+			# (la luce sul palco torna sempre)
+			if _t > 4.0 and not regola.faro.acceso:
+				regola.faro.accendi()
 			if _t > 4.6 and regola.faro.acceso and l.x > -3.6:
 				_prepara_lei()
 				ls.x_ombra = 840.0
@@ -228,6 +231,8 @@ func _prepara_lei() -> void:
 	lei._luce.light_energy = 0.0
 	lei._luce.visible = false
 	lei.lei.visible = false
+	var sk := lei.lei._instance.find_children("*", "Skeleton3D", true, false)
+	_sk = sk[0] as Skeleton3D if sk.size() > 0 else null
 	# l'occhio non segue ancora te: guarda la tua ombra
 	_guarda = lei.lei._bersaglio
 	if sorriso:
@@ -236,9 +241,6 @@ func _prepara_lei() -> void:
 
 ## Il sorriso di plastica, tenuto dalla ventosa, messo al contrario.
 func _metti_bocca() -> void:
-	var sk := lei.lei._instance.find_children("*", "Skeleton3D", true, false)
-	if sk.is_empty():
-		return
 	bocca = BocchePlastica.fai("sorriso")
 	add_child(bocca)
 
@@ -253,6 +255,9 @@ func _su_getto(litri: float, punto: Vector3, _dir: Vector3) -> void:
 		if lei == null:
 			_prepara_lei()
 		lei.lei.visible = true
+		# lo sguardo si stringe da solo, appena: ci stai mirando
+		if stringe:
+			RegiaCamera.campo(&"sipario_bagnato", -11.0, 2.6)
 		_rosa.visible = true
 		if bagnato_trasparente:
 			teatro.telo.parametro(&"trasparente", 1.0)
@@ -281,12 +286,6 @@ func _scopri(p: Player, delta: float) -> void:
 	_rosa.light_energy = 2.1 * smoothstep(0.15, 1.1, t)
 	# il faro cala appena: più buio di qua, più luce di là
 	regola.faro.energia = lerpf(9.0, 0.75, smoothstep(0.0, 1.1, t))
-	# lo sguardo si stringe da solo, appena: ci stai mirando
-	var cam := get_viewport().get_camera_3d()
-	if cam and stringe:
-		if is_nan(_fov):
-			_fov = cam.fov
-		cam.fov = _fov * (1.0 - 0.20 * smoothstep(0.2, 2.0, t))
 	# la pupilla: prima l'ombra (la stoffa davanti a lei), poi te
 	if _guarda and is_instance_valid(_guarda):
 		var ombra := c + Vector3(-0.10, -0.42, 0.10)
@@ -303,10 +302,9 @@ func _scopri(p: Player, delta: float) -> void:
 
 ## I palmi e il viso gonfiano la stoffa dove sono davvero le ossa.
 func _mani_sulla_stoffa(_delta: float) -> void:
-	var sk := lei.lei._instance.find_children("*", "Skeleton3D", true, false)
-	if sk.is_empty():
+	if _sk == null or not is_instance_valid(_sk):
 		return
-	var s := sk[0] as Skeleton3D
+	var s := _sk
 	var z := teatro.to_global(Vector3(0, 0, TeatroOmbre.TELO_Z)).z
 	var punti := []
 	for lato: String in ["L", "R"]:
@@ -349,8 +347,7 @@ func _cede() -> void:
 	teatro.acqua.splash(teatro.to_global(Vector3(0, 0, -3.7)), 1.6)
 	if bocca:
 		_bocca_a_galla()
-	if not is_nan(_fov) and get_viewport().get_camera_3d():
-		create_tween().tween_property(get_viewport().get_camera_3d(), "fov", _fov, 0.7).set_trans(Tween.TRANS_SINE)
+	RegiaCamera.campo(&"sipario_bagnato", 0.0, 1.2)
 	regola.faro.energia = 9.0
 	regola.stato = OmbraEsca.Stato.FINITO
 	Regista.progresso(&"sipario_bagnato")

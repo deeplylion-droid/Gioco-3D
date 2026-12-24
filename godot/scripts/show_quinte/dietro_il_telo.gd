@@ -1,7 +1,8 @@
 class_name DietroIlTelo
 extends Node3D
 ## Dietro il telo, dopo: la lavagna luminosa ancora accesa con una teglia d'acqua rosa, e al muro, come in officina, ogni
-## cartone col suo contorno a pastello e il suo chiodo. Il contorno della medusa non c'è: nessuno l'ha mai ritagliata.
+## cartone col suo contorno a pastello e il suo chiodo. Due contorni non hanno il chiodo: la treccia e il fiocco. Quello della medusa
+## non c'è: nessuno l'ha mai ritagliata.
 ## Sei paia di orme bagnate salgono la scala. Coordinate del teatro.
 
 var _luce: OmniLight3D
@@ -27,7 +28,7 @@ func costruisci() -> void:
 	for x: float in [-1.0, 1.0]:
 		p.box(Vector3(0.05, 1.75, 0.045), pan + Vector3(x * 2.7, 0, 0.0), PezziShow.assi_nere(), &"")
 	for q: Vector2 in [Vector2(0.145, 0.10), Vector2(0.42, 0.08), Vector2(0.60, 0.16), Vector2(0.70, 0.16), Vector2(0.80, 0.16), Vector2(0.90, 0.16),
-			Vector2(0.09, 0.60), Vector2(0.175, 0.62), Vector2(0.26, 0.60), Vector2(0.345, 0.62), Vector2(0.43, 0.59), Vector2(0.515, 0.64), Vector2(0.66, 0.60)]:
+			Vector2(0.09, 0.60), Vector2(0.175, 0.62), Vector2(0.26, 0.60), Vector2(0.345, 0.62), Vector2(0.43, 0.59), Vector2(0.515, 0.64), Vector2(0.603, 0.62)]:
 		var k := pan + Vector3((q.x - 0.5) * 5.2, (0.5 - q.y) * 1.65, 0.02)
 		p.tubo(k, k + Vector3(0, 0.008, 0.05), 0.004, PezziShow.ferro(), 6)
 	p.chiudi(self, "Officina")

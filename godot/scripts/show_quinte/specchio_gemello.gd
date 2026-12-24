@@ -77,6 +77,8 @@ func _copia(stanza: Node3D) -> void:
 			k.seme = o.seme
 			k.segui_giocatore = false
 			k.scosta = 1.0
+			k.libero = o.libero
+			k.soffitto = o.soffitto
 			k.varco = Vector3(CameriniShow.VANO_X, o.da.y, o.da.z)
 			_gemella.add_child(k)
 		elif n is MeshInstance3D:

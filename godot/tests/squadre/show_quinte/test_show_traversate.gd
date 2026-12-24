@@ -1,4 +1,4 @@
-extends "res://tests/test_show_fossa.gd"
+extends "res://tests/squadre/show_quinte/test_show_fossa.gd"
 ## Traversate del teatro d'ombre a semi diversi: ogni volta un giocatore un po' diverso (quanto ci mette a capire, passo o
 ## corsa, si ferma un attimo a metà). Chi arriva al segno entro il tempo dell'avviso non è mai preso, mai.
 ## Uso: come test_show_fossa; dopo il percorso, quante (30 di serie) e il seme da cui partire (0).

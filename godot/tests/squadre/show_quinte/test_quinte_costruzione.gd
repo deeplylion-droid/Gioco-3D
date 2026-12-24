@@ -1,6 +1,6 @@
 extends Node
 ## Costruisce le quinte da sole, senza schermo, e controlla che ci sia tutto: veloce, per trovare gli errori di script.
-## Uso: godot --headless --path godot --fixed-fps 60 --script res://tests/run.gd -- res://tests/test_quinte_costruzione.gd
+## Uso: godot --headless --path godot --fixed-fps 60 --script res://tests/run.gd -- res://tests/squadre/show_quinte/test_quinte_costruzione.gd
 
 var _no := 0
 

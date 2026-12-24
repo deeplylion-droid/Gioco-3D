@@ -179,7 +179,7 @@ func _grande(c: Vector2, h: float, tipo: int, saluta := 0.0, giro := 0.0) -> voi
 	draw_set_transform(Vector2.ZERO)
 
 
-## L'omino arancione: tu. Giacca, zaino, stivali.
+## L'omino arancione: tu. Giacca, zaino, stivali. Alto come i piccoli: per loro sei uno di loro.
 func _omino(c: Vector2, h: float, giro := 0.0, gambe := 0.0) -> void:
 	draw_set_transform(c, giro)
 	draw_line(Vector2(0, -h * 0.4), Vector2(0, A), N, 3.0, true)
@@ -405,13 +405,13 @@ func _i_soli() -> void:
 	if t > 72.0 and t < 80.5:
 		var n := clampi(ritorni, 0, 4)
 		if n == 0:
-			_omino(Vector2(lerpf(1720.0, 1330.0, _su(72.2, 74.5, t)), terra - 6), 158)
+			_omino(Vector2(lerpf(1720.0, 1330.0, _su(72.2, 74.5, t)), terra - 6), 116)
 		else:
 			var dur := 7.6 / n
 			var f := fmod(t - 72.4, dur) / dur
 			var x := lerpf(1560.0, 1010.0, _su(0.0, 0.45, f)) if f < 0.55 else lerpf(1010.0, 1390.0, _su(0.6, 0.95, f))
 			var alto := 120.0 * _su(0.45, 0.6, f) * (1.0 - _su(0.82, 0.96, f))
-			_omino(Vector2(x, terra - 6 - alto), 158, 0.25 * alto / 120.0, alto / 120.0)
+			_omino(Vector2(x, terra - 6 - alto), 116, 0.25 * alto / 120.0, alto / 120.0)
 	# la mano torna: prende un nastro, tira; non si stacca; molla e scappa
 	if t > 80.0 and t < 86.6:
 		var scappa := _su(85.4, 86.2, t)

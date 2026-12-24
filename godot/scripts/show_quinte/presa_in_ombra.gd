@@ -1,36 +1,29 @@
 class_name PresaInOmbra
 extends Node
-## Morire nella fossa: niente fauce. Le braccia arrivano da dietro e ti sollevano col viso verso il telo; il faro si
-## riaccende, e sul telo vedi la tua ombra con gli stivali per aria e la sua che la avvolge. Diventano una cosa sola. Poi
-## due colpetti in testa, al buio, e ricominci dal segno. 3,2 s la prima volta, poi 1,1.
-## Quando jilly-mente avrà la scena comune (morte_lei.gd), questa diventa un suo modo.
+## La presa nella fossa: niente fauce. Le braccia arrivano da dietro e ti sollevano col viso verso il telo; il faro si
+## riaccende, e sul telo vedi la tua ombra con gli stivali per aria e la sua che la avvolge. Diventano una cosa sola,
+## mentre ti si chiudono gli occhi. Poi è «ti rimette a posto» come dappertutto (DeathSequence, presa dolce: niente urlo,
+## la ninna nanna, il cerotto). 2,4 s la prima volta, poi 1,1.
+## La camera la muove RegiaCamera (nessun altro ci scrive).
 
-const INTERA := 3.2
+const INTERA := 2.4
 const BREVE := 1.1
+const NOME := &"presa_in_ombra"
 
 var regola: OmbraEsca
 var _t := -1.0
 var _dura := INTERA
 var _da := Transform3D.IDENTITY
-var _nero: ColorRect
 var _x := 0.0
+var _fatta := false
 
 
 func _ready() -> void:
-	process_priority = 1000
 	set_process(false)
-	var c := CanvasLayer.new()
-	c.layer = 89
-	add_child(c)
-	_nero = ColorRect.new()
-	_nero.color = Color(0, 0, 0, 0)
-	_nero.set_anchors_preset(Control.PRESET_FULL_RECT)
-	_nero.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	c.add_child(_nero)
 
 
 func in_corso() -> bool:
-	return _t >= 0.0
+	return _t >= 0.0 and not _fatta
 
 
 func comincia() -> void:
@@ -38,8 +31,8 @@ func comincia() -> void:
 	if in_corso() or p == null or not is_instance_valid(p):
 		return
 	_t = 0.0
-	var dove := "%s|%s" % [GameState.snapshot.get("scene", GameState._scene_path()), GameState.snapshot.get("checkpoint", "")]
-	_dura = BREVE if GameState._morti_dove == dove and GameState.morti_al_checkpoint >= 1 else INTERA
+	_fatta = false
+	_dura = BREVE if GameState.morti_al_checkpoint >= 1 and GameState._morti_dove == _dove() else INTERA
 	p.input_enabled = false
 	_da = p.camera.global_transform
 	_x = regola.x_ombra(p.global_position)
@@ -52,35 +45,48 @@ func comincia() -> void:
 	set_process(true)
 
 
+func _dove() -> String:
+	return "%s|%s" % [GameState.snapshot.get("scene", GameState._scene_path()), GameState.snapshot.get("checkpoint", "")]
+
+
 func _process(delta: float) -> void:
 	var p := GameState.player
 	if p == null or not is_instance_valid(p):
-		set_process(false)
+		_smetti()
 		return
 	_t += delta
-	var u := _t / _dura
-	var su := smoothstep(0.04, 0.42, u)
-	# la tua ombra coi piedi per aria
+	var u := minf(_t / _dura, 1.0)
+	var su := smoothstep(0.04, 0.48, u)
+	# la tua ombra coi piedi per aria, la sua che le si chiude intorno
 	regola.corpo.solleva = 0.95 * su
-	regola.lei.sposta((clampf(_x, -5.0, 5.5) - 1.5 * (1.0 - smoothstep(0.35, 0.72, u))) / LeiOmbra.ingrandisce())
+	regola.lei.sposta((clampf(_x, -5.0, 5.5) - 1.5 * (1.0 - smoothstep(0.35, 0.85, u))) / LeiOmbra.ingrandisce())
 	regola.faro.punta(p.global_position + Vector3(0, 1.3 + 0.9 * su, 0))
 	var telo := regola.teatro.to_global(Vector3(_x, 2.0 + 0.8 * su, TeatroOmbre.TELO_Z))
-	var pos := _da.origin + Vector3(0, 0.75 * su, 0.25 * su) + Vector3(0.03 * sin(_t * 1.9), 0.02 * sin(_t * 2.7), 0.0)
+	# (ti cullano: un dondolio largo, mai un tremito)
+	var pos := _da.origin + Vector3(0.05 * sin(_t * 1.6), 0.75 * su, 0.25 * su)
 	var guarda := Transform3D(Basis.looking_at(telo - pos, Vector3.UP), pos)
-	p.camera.global_transform = _da.interpolate_with(guarda, smoothstep(0.0, 0.30, u))
-	_nero.color.a = smoothstep(0.80, 0.97, u)
-	if u >= 1.0:
-		set_process(false)
-		_t = -1.0
+	RegiaCamera.scena(NOME, _da.interpolate_with(guarda, smoothstep(0.0, 0.36, u)), 0.0, 0.12)
+	if u >= 1.0 and not _fatta:
+		_fatta = true
+		_prende()
+	if _t > _dura + 6.0:
+		_smetti()
+
+
+## Il conto è quello di tutte le prese, ma qui è sempre la presa dolce (la terza di fila, per DeathSequence).
+func _prende() -> void:
+	var vere := GameState.morti_al_checkpoint if GameState._morti_dove == _dove() else 0
+	GameState._morti_dove = _dove()
+	GameState.morti_al_checkpoint = maxi(vere, 2)
+	GameState.kill_player(&"medusa")
+	GameState.morti_al_checkpoint = vere + 1
+
+
+func _smetti() -> void:
+	_t = -1.0
+	_fatta = false
+	set_process(false)
+	RegiaCamera.lascia(NOME, 0.0)
+	if is_instance_valid(regola) and regola.corpo:
 		regola.corpo.solleva = 0.0
 		regola.lei.altezza_fissa = NAN
-		regola.faro.spegni(false)
-		SuoniShow.suona(regola, "grancassa", p.global_position + Vector3.UP, -10.0, 1.6)
-		GameState.kill_player(&"ombra")
-		# (la scena c'è già stata: nero subito, e niente urlo)
-		var s := GameState._death_sequence
-		if s and is_instance_valid(s):
-			s.call_deferred(&"skip")
-		var st: Variant = Audio.get(&"_stinger")
-		if st is AudioStreamPlayer:
-			(st as AudioStreamPlayer).stop()

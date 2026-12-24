@@ -97,7 +97,7 @@ func _struttura() -> void:
 	# dietro, col vano della porta verso la vasca dello show (larga 1,3, alta 2,2)
 	_muro_con_vano(p, Z0 - 0.15, USCITA.x, 1.3, USCITA.y, 2.2, y0, muro)
 	# la cabina: il vano della porta e la finestrella del faro
-	_muro_con_vano(p, Z1 + 0.15, PORTA_PLATEA.x, 1.2, PLATEA, 2.15, y0, muro)
+	_muro_con_vano(p, Z1 + 0.15, PORTA_PLATEA.x, 1.2, PLATEA, 2.55, y0, muro)
 	p.box(Vector3(X * 2.0 + 0.6, 0.2, zl + 0.6), Vector3(0, ALTA + 0.1, zc), PezziShow.nero(), &"metallo")
 	p.box(Vector3(X * 2.0, 0.2, zl), Vector3(0, FONDO - 0.1, zc), PezziShow.cemento(), &"cemento")
 	# le centine: la sala è dentro lo scafo
@@ -353,6 +353,8 @@ func _platea() -> void:
 	p.box(Vector3(X + CORSIA_X, 1.0, 0.1), Vector3((CORSIA_X - X) * 0.5, PLATEA - 0.55, PLATEA_Z - 0.05), PezziShow.velluto(), &"")
 	_parapetto(p, Vector3(-X + 0.3, PLATEA, PLATEA_Z + 0.08), Vector3(CORSIA_X + 0.05, PLATEA, PLATEA_Z + 0.08), 0.72)
 	p.forma_box(Vector3(X + CORSIA_X, 2.6, 0.08), Vector3((CORSIA_X - X) * 0.5, PLATEA + 1.3, PLATEA_Z), &"barriera")
+	# sotto il faro non ci si infila
+	p.forma_box(Vector3(0.7, 2.0, 0.55), Vector3(FARO.x, PLATEA + 1.0, Z1 - 0.22), &"barriera")
 	p.chiudi(self, "Platea")
 	# le seggioline dei bambini: tre file da undici; in mezzo alla seconda fila manca, lì c'è la sedia da grandi
 	var caso := RandomNumberGenerator.new()

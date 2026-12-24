@@ -58,6 +58,7 @@ func prepara(t: TeatroOmbre) -> void:
 	faro = Seguipersona.new()
 	faro.name = "Seguipersona"
 	faro.position = TeatroOmbre.FARO
+	faro.corpo_faro = true
 	add_child(faro)
 	lei = LeiOmbra.new()
 	lei.name = "LeiDietroIlTelo"
@@ -114,7 +115,7 @@ func _fai_segni() -> void:
 			st.append_from(b, 0, Transform3D(Basis(Vector3.UP, deg_to_rad([41.0, -52.0][k] + i * 9.0)), Vector3(0.01 * k, 0.0015 * k, 0)))
 		mi.mesh = st.commit()
 		mi.material_override = _mat_nastro
-		mi.position = tutti[i] + Vector3(0, 0.004, 0)
+		mi.position = tutti[i] + Vector3(0, 0.0012, 0)
 		mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		mi.set_instance_shader_parameter(&"acceso", 0.0)
 		add_child(mi)
