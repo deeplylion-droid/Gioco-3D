@@ -78,14 +78,14 @@ func _seguipersona() -> void:
 	_testa.position = CABINA
 	add_child(_testa)
 	var ferro := _ferro()
-	var c := PezziShow.cylinder(_testa, 0.24, 0.95, Vector3(0, 0, 0.42), ferro, "Corpo")
+	var c := PezziShow.cylinder(_testa, 0.24, 0.95, Vector3(0, 0, 0.352), ferro, "Corpo")
 	c.rotation_degrees.x = 90
-	var o := PezziShow.cylinder(_testa, 0.29, 0.10, Vector3(0, 0, -0.08), ferro, "Orlo")
+	var o := PezziShow.cylinder(_testa, 0.29, 0.10, Vector3(0, 0, -0.17), ferro, "Orlo")
 	o.rotation_degrees.x = 90
 	for m in [c, o]:
 		m.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	_lente = Graybox.lamp_material(Color(1.0, 0.95, 0.85), 0.0)
-	var l := PezziShow.cylinder(_testa, 0.21, 0.02, Vector3(0, 0, -0.14), _lente, "Lente")
+	var l := PezziShow.cylinder(_testa, 0.21, 0.02, Vector3(0, 0, -0.222), _lente, "Lente")
 	l.rotation_degrees.x = 90
 	l.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	cono = _cono(0.22, 3.2, 30.0)

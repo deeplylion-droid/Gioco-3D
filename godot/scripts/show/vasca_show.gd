@@ -199,7 +199,7 @@ static func stile(quale: String) -> WaterStyle:
 
 func _gommoni() -> void:
 	var colori := [Color.BLACK, Color(0.9, 0.34, 0.1), Color(0.93, 0.7, 0.12), Color(0.75, 0.12, 0.1), Color(0.9, 0.38, 0.1)]
-	var anelli := [Vector3.ZERO, Vector3(-2.6, -0.14, 12.95), Vector3(0.66, -0.25, 1.64), Vector3(0.66, -0.25, -1.64), Vector3(4.6, -0.20, -12.95)]
+	var anelli := [Vector3.ZERO, Vector3(-2.6, -0.14, 12.968), Vector3(0.654, -0.25, 1.6253), Vector3(0.654, -0.25, -1.6253), Vector3(4.6, -0.20, -12.968)]
 	for i in range(1, 5):
 		var g := GommoneShow.new()
 		g.name = "Gommone%d" % i
@@ -215,7 +215,7 @@ func _gommoni() -> void:
 		ferro.metallic = 0.7
 		ferro.roughness = 0.6
 		var via := Vector3(anelli[i].x if i in [2, 3] else 0.0, 0.0, anelli[i].z).normalized() * (1.0 if i in [2, 3] else -1.0)
-		var pi := PezziShow.box(self, Vector3(0.13, 0.13, 0.03), anelli[i] - via * 0.034, ferro, "PiastraOrmeggio%d" % i)
+		var pi := PezziShow.box(self, Vector3(0.13, 0.13, 0.03), anelli[i] - via * 0.017, ferro, "PiastraOrmeggio%d" % i)
 		pi.basis = Basis.looking_at(via, Vector3.UP)
 
 
@@ -227,21 +227,13 @@ func _casse() -> void:
 		k.name = "Cassa" + c[0]
 		k.nome = c[0]
 		k.position = c[1]
+		k.appesa_a = {"A": -3.0, "B": 4.5, "C": StrutturaShow.ALTO}[c[0]]
 		add_child(k)
 		var verso: Vector3 = c[2] - c[1]
 		verso.y = 0.0
 		k.basis = Basis.looking_at(-verso.normalized(), Vector3.UP)
 		k.premuta.connect(func(n: String): rete.suona(n))
 		casse[c[0]] = k
-	var ferro := StandardMaterial3D.new()
-	ferro.albedo_color = Color(0.25, 0.26, 0.28)
-	ferro.metallic = 0.6
-	ferro.roughness = 0.5
-	# i pali, dietro (a contatto col pannello e con la tromba): A dal fondo del bacino, B e C dal soffitto
-	for c in [["A", 0.06, -3.0], ["B", 0.05, 4.5], ["C", 0.05, StrutturaShow.ALTO]]:
-		var q: Vector3 = casse[c[0]].position - casse[c[0]].basis.z * (float(c[1]) - 0.002)
-		var y1: float = q.y + (1.0 if c[2] < 0.0 else -0.8)
-		PezziShow.tra(self, Vector3(q.x, c[2], q.z), Vector3(q.x, y1, q.z), c[1], ferro, "Palo" + c[0])
 
 
 func _barriere() -> void:
@@ -446,7 +438,7 @@ func _applica_lei() -> void:
 	match rete.fase:
 		ReteShow.Fase.CULLA:
 			lei.modo = LeiShow.Modo.SU
-			lei.emersa = 0.80
+			lei.emersa = 0.92
 			lei.guarda = Vector3.BACK
 			lei.clip("culla")
 		ReteShow.Fase.SENTE:
@@ -457,7 +449,7 @@ func _applica_lei() -> void:
 			lei.clip("ascolta")
 		ReteShow.Fase.RIORDINA:
 			lei.modo = LeiShow.Modo.SU
-			lei.emersa = 0.80
+			lei.emersa = 0.92
 			lei.guarda = Vector3.BACK
 			lei.clip("culla")
 		ReteShow.Fase.VA, ReteShow.Fase.TORNA:

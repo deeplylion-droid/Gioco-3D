@@ -91,7 +91,7 @@ func _ready() -> void:
 	carta.cull_mode = BaseMaterial3D.CULL_DISABLED
 	cono.material_override = carta
 	cappello.add_child(cono)
-	cappello.position = Vector3(X[DO], CIMA + 0.10, Z)
+	cappello.position = Vector3(X[DO], CIMA + 0.40 + 0.17, Z)      # (in cima alla trave, sopra il do)
 	add_child(cappello)
 	# il cavo del do: sale alla trave, corre indietro sotto il soffitto e scende al fermo della botola
 	var b := StrutturaShow.BOTOLA

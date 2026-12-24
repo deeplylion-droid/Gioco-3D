@@ -199,19 +199,17 @@ func _grigliato() -> void:
 ## Il castello di tubi in cima alla tribuna, col seguipersona e la cabina: dietro la lente una sagoma nera piccola.
 func _castello() -> void:
 	var c := LuciShow.CABINA
-	var y0 := StrutturaShow.FILA_H * 5.0
-	var y1 := StrutturaShow.FILA_H * 6.0
-	for x: float in [c.x - 1.05, c.x + 1.55]:
-		PezziShow.cylinder(self, 0.035, 8.6 - y0, Vector3(x, (8.6 + y0) * 0.5, c.z - 0.34), _ferro, "MontanteCastello")
-		PezziShow.cylinder(self, 0.035, 8.6 - y1, Vector3(x, (8.6 + y1) * 0.5, 25.75), _ferro, "MontanteCastello")
+	# appeso al soffitto con quattro tondi: sotto si cammina fra i sedili
 	var piano := c.y - 1.1
+	for x: float in [c.x - 1.05, c.x + 1.55]:
+		for z: float in [c.z - 0.34, 25.70]:
+			PezziShow.tra(self, Vector3(x, piano + 0.02, z), Vector3(x, StrutturaShow.ALTO, z), 0.03, _ferro, "TondoCastello")
 	PezziShow.box(self, Vector3(2.72, 0.06, 3.15), Vector3(c.x + 0.25, piano, 24.25), _ferro, "PianoCastello")
-	for y: float in [4.2, piano + 0.45]:      # (sotto la lente: un tubo davanti al faro le taglia la testa a metà)
-		for z: float in [c.z - 0.34, 25.75]:
-			var t := PezziShow.cylinder(self, 0.024, 2.6, Vector3(c.x + 0.25, y, z), _ferro, "TraversoCastello")
-			t.rotation_degrees.z = 90
-	# il piede del faro
-	PezziShow.cylinder(self, 0.03, 0.88, Vector3(c.x, piano + 0.03 + 0.44, c.z), _ferro, "PiedeFaro")
+	# (il corrimano sta sotto la lente: un tubo davanti al faro le taglia la testa a metà)
+	for z: float in [c.z - 0.34, 25.70]:
+		PezziShow.tra(self, Vector3(c.x - 1.05, piano + 0.45, z), Vector3(c.x + 1.55, piano + 0.45, z), 0.022, _ferro, "Corrimano")
+	# il piede del faro, sotto il corpo
+	PezziShow.tra(self, Vector3(c.x, piano + 0.02, c.z), Vector3(c.x, c.y - 0.247, c.z), 0.03, _ferro, "PiedeFaro")
 	# il bambino col cubo: solo un'ombra dietro la lente
 	var nero := StandardMaterial3D.new()
 	nero.albedo_color = Color(0.004, 0.004, 0.006)

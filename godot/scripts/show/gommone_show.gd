@@ -220,7 +220,7 @@ func _disegna() -> void:
 	_matassa.mesh = tm2
 	_matassa.material_override = mc
 	var fuori := Vector3(anello.x if indice in [2, 3] else 0.0, 0.0, anello.z).normalized() * (1.0 if indice in [2, 3] else -1.0)
-	_matassa.transform = Transform3D(Basis(fuori.cross(Vector3.UP), fuori, Vector3.UP), anello + fuori * 0.007)
+	_matassa.transform = Transform3D(Basis(fuori.cross(Vector3.UP), fuori, Vector3.UP), anello + fuori * 0.0275)
 	add_child(_matassa)
 
 
