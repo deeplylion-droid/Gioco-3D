@@ -46,6 +46,8 @@ static var attivo := true
 var player: Player
 var pack: WaterPack
 var gesti: GestiMani
+var strada: ManiStrada
+var prese: PreseMani
 var ombra: CorpoOmbra
 var camera_corpo: CameraCorpo
 var braccia: Array[BraccioMano] = []
@@ -102,6 +104,12 @@ func _ready() -> void:
 	camera_corpo = CameraCorpo.new(self)
 	camera_corpo.name = "CameraCorpo"
 	add_child(camera_corpo)
+	strada = ManiStrada.new(self)
+	strada.name = "Strada"
+	add_child(strada)
+	prese = PreseMani.new(self)
+	prese.name = "Prese"
+	add_child(prese)
 	for k in Lancia.values():
 		_peso[k] = 1.0 if k == Lancia.MIRA else 0.0
 	_fai_materiali()
@@ -136,6 +144,10 @@ func _ready() -> void:
 	_luce_mano.omni_range = 0.6
 	_luce_mano.omni_attenuation = 0.7
 	add_child(_luce_mano)
+	# (il segnale può arrivare nello stesso _ready del giocatore: ci si collega subito)
+	GameState.player_respawned.connect(func() -> void:
+		if GameState.last_death_cause == &"medusa":
+			prese.ti_riporta.call_deferred())
 	if player and player.is_node_ready():
 		_aggancia()
 	elif player:

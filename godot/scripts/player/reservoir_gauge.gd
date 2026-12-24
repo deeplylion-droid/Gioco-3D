@@ -214,7 +214,8 @@ func _process(delta: float) -> void:
 	# (sotto la tacca del quasi vuoto l'acqua pulsa piano: la sua luce propria sale e scende)
 	if tacca_quasi_vuoto > 0.0:
 		var basso := _shown < tacca_quasi_vuoto and _shown > 0.002
-		var e := 0.35 + (0.35 * (0.5 + 0.5 * sin(Time.get_ticks_msec() * 0.006)) if basso else 0.0)
+		# (0,35 fino alla 0.6.1: nel buio la tanica brillava più del segno e delle lampade)
+		var e := 0.17 + (0.45 * (0.5 + 0.5 * sin(Time.get_ticks_msec() * 0.006)) if basso else 0.0)
 		_water_mat.set_shader_parameter(&"emission_energy", e)
 		if _tacca_mat:
 			var vuoto := _shown <= 0.002

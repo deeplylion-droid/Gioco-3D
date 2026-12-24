@@ -45,7 +45,7 @@ func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_PAUSABLE
 	_flash = _rect(Color(0.6, 0.0, 0.0, 0.0))
 	_black = _rect(Color(0, 0, 0, 0))
-	_title = _label("[scena di morte provvisoria]", 0.45, 30)
+	_title = _label("", 0.45, 30)      # (niente scritte: la morte la raccontano le mani, PreseMani)
 	_title.modulate.a = 0.0
 	if breve:
 		duration = DURATA_BREVE

@@ -14,7 +14,7 @@ uniform float bagnato : hint_range(0.0, 1.0) = 0.0;
 // Il segno: forza (0,04 a riposo, al più 1,2), fronte del battito lungo la mano (0 braccio, 1 dita), quanto batte.
 uniform float segno_forza = 0.04;
 uniform float segno_fronte = -1.0;
-uniform vec3 segno_colore = vec3(1.0, 0.10, 0.34);
+uniform vec3 segno_colore = vec3(1.0, 0.055, 0.27);
 // La carne contro una luce forte (negatoscopio, tanica rosa): 0 niente, 1 piena.
 uniform float carne = 0.0;
 uniform vec3 carne_colore : source_color = vec3(1.0, 0.16, 0.07);
@@ -43,9 +43,9 @@ void fragment() {
 	float alone = textureLod(tex_segno, UV, 5.0).r * 0.55 + textureLod(tex_segno, UV, 6.5).r * 0.5;
 	float onda = segno_fronte < 0.0 ? 1.0 : 0.35 + 1.1 * exp(-pow((s.g - segno_fronte) / 0.13, 2.0));
 	float f = segno_forza * onda;
-	vec3 e = segno_colore * f * (s.r * 1.15 + alone * 0.42);
+	vec3 e = segno_colore * f * (s.r * 0.80 + alone * 0.40);
 	// il cuore dei puntini schiarisce appena quando è forte
-	e += vec3(0.30, 0.16, 0.20) * s.r * max(f - 0.5, 0.0);
+	e += vec3(0.10, 0.05, 0.07) * s.r * max(f - 0.7, 0.0);
 	// carne in controluce: le ossa restano scure, i puntini si leggono come ombre rosa
 	float luce_c = carne * s.b * s.b * (1.0 - 0.72 * s.a);
 	e += carne_colore * luce_c * 1.25 + vec3(1.0, 0.45, 0.30) * pow(luce_c, 3.0) * 0.35;

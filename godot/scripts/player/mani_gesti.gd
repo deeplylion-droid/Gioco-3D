@@ -172,12 +172,20 @@ func _fai(o: Interactable, punto: Vector3, n: Vector3) -> void:
 	g.posa(dati[3])
 	if tipo == &"maniglione":
 		corpo.mano(Corpo.DESTRA).posa(&"barra")
-	if tipo in [&"terra", &"prendi", &"stacca"]:
+	var foto := o is PolaroidPhoto and FotoInMano.attiva
+	if tipo in [&"terra", &"prendi", &"stacca"] and not foto:
 		_afferra(o)
 	if is_instance_valid(o) and not o.is_queued_for_deletion():
 		var cass := o as CassettoSchedario
 		o.interact(p)
 		contatto.emit(o)
+		if foto:
+			# da qui la mano è della foto
+			_id += 1
+			in_corso = false
+			corpo.camera_corpo.china = 0.0
+			finito.emit(null)
+			return
 		if cass and cass.aperto:
 			_tira_cassetto(cass, g, dita_dir, arretra)
 	var dopo := float(dati[1]) / k
