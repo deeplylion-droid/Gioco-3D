@@ -5,9 +5,9 @@ sono in tabella non si toccano."""
 import os
 QUI = os.path.join(os.path.dirname(__file__), "../../godot/scripts/luce/schede")
 C, L, B, N = 0, 1, 2, 3
-# zona_stato: classe, alto, basso, energia, esposizione, contrasto, nebbia, fuoco, sfuma
+# zona_stato: classe, alto, basso, energia, esposizione, contrasto, nebbia, fuoco, sfuma[, {guadagni per ruolo}]
 SCHEDE = {
-    "interni_viva": (L, (.12, .17, .20), (.05, .025, .03), .7, 1.25, 1.08, .006, 14, 10),
+    "interni_viva": (L, (.12, .17, .20), (.05, .025, .03), .8, 1.4, 1.03, .006, 14, 10, {"contro": .9, "chiave": 1.5}),
     "interni_festa": (C, (.30, .36, .38), (.12, .10, .10), 1.0, 1.3, 1.05, .006, 20, 14),
     "interni_morta": (B, (.07, .11, .15), (.05, .015, .02), .7, 1.3, 1.05, .008, 14, 10),
     "sala_viva": (L, (.10, .16, .24), (.03, .02, .04), .3, 1.3, 1.2, .003, 45, 25),
@@ -23,12 +23,13 @@ SCHEDE = {
 
 def main():
     os.makedirs(QUI, exist_ok=True)
-    for nome, (cl, al, ba, en, es, co, ne, fu, sf) in SCHEDE.items():
+    for nome, (cl, al, ba, en, es, co, ne, fu, sf, *gu) in SCHEDE.items():
         with open(os.path.join(QUI, nome + ".tres"), "w") as f:
             f.write('[gd_resource type="Resource" script_class="SchedaLuce" format=3]\n\n'
                     '[ext_resource type="Script" path="res://scripts/luce/scheda_luce.gd" id="1"]\n\n[resource]\nscript = ExtResource("1")\n'
                     "classe = %d\nalto = Color(%g, %g, %g, 1)\nbasso = Color(%g, %g, %g, 1)\nenergia = %g\nesposizione = %g\ncontrasto = %g\n"
-                    "nebbia = %g\nfuoco = %g\nfuoco_sfuma = %g\n" % (cl, *al, *ba, en, es, co, ne, fu, sf))
+                    "nebbia = %g\nfuoco = %g\nfuoco_sfuma = %g\n" % (cl, *al, *ba, en, es, co, ne, fu, sf)
+                    + "".join("%s = %g\n" % q for g in gu for q in g.items()))
     print(len(SCHEDE), "schede")
 
 

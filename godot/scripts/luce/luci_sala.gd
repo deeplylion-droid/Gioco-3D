@@ -8,7 +8,7 @@ extends Node3D
 ## tornano com'erano.
 
 ## I tubi ancora vivi (numero in sala_luci.glb) e le rosse che restano: quelle sulle uscite.
-const NEON_VIVI := [2, 8, 12, 22]
+const NEON_VIVI := [2, 13, 22, 27]
 const ROSSE_VIVE := [38, 39, 48, 45, 36]
 ## Le rosse basse del blackout: dove (a 30 cm da terra) e verso dove guardano; dietro la cosa che diventa sagoma.
 const BASSE := [

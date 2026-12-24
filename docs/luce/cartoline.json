@@ -1,6 +1,6 @@
 {
  "interni_risveglio": {"zona": "interni", "pos": [10.8, 1.6, 39.7], "yaw": 90, "pitch": -4, "classe": "L", "stati": ["viva"]},
- "interni_spogliatoi": {"zona": "interni", "pos": [-0.6, 1.6, 39.2], "yaw": 42, "pitch": -5, "classe": "L", "stati": ["viva"]},
+ "interni_spogliatoi": {"zona": "interni", "pos": [-1.0, 1.6, 39.6], "yaw": 60, "pitch": -5, "classe": "L", "stati": ["viva"]},
  "interni_docce": {"zona": "interni", "pos": [-0.4, 1.6, 31.6], "yaw": 60, "pitch": -5, "classe": "L", "stati": ["viva"]},
  "interni_uscita": {"zona": "interni", "pos": [0, 1.6, 26.8], "yaw": 0, "pitch": -3, "classe": "L", "stati": ["viva"]},
  "sala_ingresso": {"zona": "sala", "pos": [0, 1.6, 18.6], "yaw": 0, "pitch": -3, "classe": "L", "stati": ["viva", "morta", "lampo"]},
