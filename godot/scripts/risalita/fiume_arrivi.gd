@@ -71,7 +71,7 @@ func _smetti() -> void:
 	in_corso = -1
 	fiume.pesa(&"mano", Vector3.ZERO, 0.0)
 	acqua.eclissi(Vector3.INF)
-	acqua.corpo(FiumeAcqua.Corpo.SQUALO, Vector3.ZERO, 0.0, 0.0)
+	acqua.corpo(FiumeAcqua.Massa.SQUALO, Vector3.ZERO, 0.0, 0.0)
 	_bordo.monitorable = false
 	if giostra.lucina_di == &"lui":
 		giostra.lucina_di = &""
@@ -166,7 +166,7 @@ func _sotto() -> void:
 	if m > -15.0:
 		acqua.eclissi(_lungo(m), 2.3)
 	var k := exp(-m * m / 1.6)
-	acqua.corpo(FiumeAcqua.Corpo.SQUALO, _lungo(m), 1.3, 0.05 * k, fiume.tratto.direzione(fiume.s))
+	acqua.corpo(FiumeAcqua.Massa.SQUALO, _lungo(m), 1.3, 0.05 * k, fiume.tratto.direzione(fiume.s))
 	if m > -0.8 and not _dietro_partito:
 		_dietro_partito = true
 		fiume.sobbalza(0.075)
@@ -192,7 +192,7 @@ func _mano(delta: float) -> void:
 		if sq and sq.has_method(&"arriva"):
 			sq.call(&"arriva", Arrivo.MANO, Transform3D(Basis.looking_at(-_lato, Vector3.UP), bordo()))
 	acqua.eclissi(fiume.ciambella() + _lato * 1.0, 2.6)
-	acqua.corpo(FiumeAcqua.Corpo.SQUALO, fiume.ciambella() + _lato * 1.05, 0.55, 0.05, fiume.tratto.direzione(fiume.s), 0.3, 0.1)
+	acqua.corpo(FiumeAcqua.Massa.SQUALO, fiume.ciambella() + _lato * 1.05, 0.55, 0.05, fiume.tratto.direzione(fiume.s), 0.3, 0.1)
 	if (Engine.get_physics_frames() - _ultimo_getto) > 12:
 		_getto = maxf(0.0, _getto - delta)
 	if _t > MANO_ARTIGLIA:
@@ -261,7 +261,7 @@ func _dietro() -> void:
 	var m := sq.dietro
 	acqua.eclissi(_lungo(-m), 2.0)
 	# la gobba viene verso di te, liscia; la schiuma solo quando la testa è fuori
-	acqua.corpo(FiumeAcqua.Corpo.SQUALO, _lungo(-m), 1.0, 0.11 if not fuori else 0.05, sq._verso_dietro(m), 1.0, 0.7 if fuori else 0.0)
+	acqua.corpo(FiumeAcqua.Massa.SQUALO, _lungo(-m), 1.0, 0.11 if not fuori else 0.05, sq._verso_dietro(m), 1.0, 0.7 if fuori else 0.0)
 	if _t > 2.2 and sq.stato in [SqualoFiume.Stato.SEGUE, SqualoFiume.Stato.RESPINTO, SqualoFiume.Stato.URTO, SqualoFiume.Stato.MORSO]:
 		_finisci(sq.stato == SqualoFiume.Stato.RESPINTO)
 
