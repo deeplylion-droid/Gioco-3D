@@ -638,7 +638,8 @@ func _segui_luce(f: F, secondi: float) -> Dictionary:
 			out["salti"] += 1
 		prima = q
 		out["vicinanza"] = maxf(out["vicinanza"], acqua.vicinanza)
-		var en: float = AcquaDiLei._luce.light_energy / AcquaDiLei.LUCE_SOTTO
+		# (rispetto a quanto è accesa in questo specchio: dal 24 dicembre nelle pozze è la metà, brilla il liquido)
+		var en: float = AcquaDiLei._luce.light_energy / acqua.luce_sotto()
 		if Engine.get_physics_frames() - t0 > 90:
 			out["energia_min"] = minf(out["energia_min"], en)
 		# sotto un bordino (la striscia di 10 cm fra due pozze): quanto è accesa lì

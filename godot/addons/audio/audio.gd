@@ -1436,6 +1436,9 @@ func _su_morte(causa: StringName) -> void:
 		tw.tween_callback(_sigla.stop)
 	if GameState.presa_dolce():
 		return      # dalla terza volta di fila non urla e non morde: canta (DeathSequence)
+	var mente := get_node_or_null(^"/root/Lei")
+	if causa == &"medusa" and mente and mente.call(&"presa_dolce"):
+		return      # (le prese che dicono l'errore, MorteLei: i loro suoni li fanno loro)
 	if causa == &"medusa":
 		# Ti prende lei: lo scatto, la pelle che si strappa, e lo stinger quando la fauce si chiude.
 		_morso = suona(&"morso")

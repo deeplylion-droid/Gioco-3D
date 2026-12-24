@@ -292,6 +292,8 @@ func _on_stream_impact(point: Vector3, normal: Vector3) -> void:
 
 ## Mette o toglie lo zaino. Con [param animate] la pistola sale dal basso.
 func set_equipped(on: bool, animate := true) -> void:
+	if on and animate and not equipped:
+		RegistroGesti.tieni(&"primo_zaino", 8.0, 0.8)   # i tuoi primi otto secondi con lo zaino
 	equipped = on
 	if view_model:
 		view_model.visible = on
@@ -764,6 +766,14 @@ func _refill_from_flowing_water(delta: float) -> void:
 ## Aggiunge acqua al serbatoio (litri).
 func refill(liters: float) -> void:
 	_add_water(liters, {})
+
+
+## La pompa posata su un gancio, coi litri che ha davvero (TanicaAppesa: batti, bussa, muori). Quella in mano va tolta a
+## parte, con set_equipped(false).
+func copia_appesa() -> Node3D:
+	var t := TanicaAppesa.new()
+	t.prepara(lance_scene, tank_amount, tank_capacity)
+	return t
 
 
 ## [param liters] litri di acqua viva (una medusina, un bocciolo): se la tanica è piena prendono il posto della chiara.
