@@ -12,12 +12,15 @@ from mathutils import Vector, Matrix, Euler
 import ambienti1_lib as L
 import ambienti1_hq as HQ
 import isole_lib
+import interni_scafo
 
 AI = L.AI
 MESHY = os.path.join(AI, 'meshy')
 POSTER = os.path.join(AI, 'poster')
 R = math.radians
 # turbina della saracinesca rifatta con Meshy (TURBINA_CANCELLO=vecchia per la vecchia, solo per i confronti)
+# il kit «ferro, carta, stoffa» della build di stupore; INTERNI_KIT=0 per il corridoio della 0.6.1
+KIT = os.environ.get('INTERNI_KIT', '1') == '1'
 TURBINA_NUOVA = os.environ.get('TURBINA_CANCELLO', 'nuova') == 'nuova'   # approvata il 16 ottobre
 # finestra del gabbiotto nella parete est del corridoio lava-piedi (y0, y1, z0, z1)
 FINESTRA = (15.45, 16.55, 0.85, 2.25)
@@ -352,35 +355,39 @@ def corridoio(M):
         'N': [(6.0, 7.6, 0, 2.2)],          # passaggio verso gli spogliatoi
         'W': [(0.8, 1.8, 0, 2.05)],         # porta di servizio chiusa in fondo
     }
-    # (25 ottobre) il listello dello zoccolo si ferma ai lati della cornice del cartellone: prima lo attraversava
-    statico = L.stanza('corridoio', X0, Y0, X1, Y1, H, mats, ap, senza_listello={'S': [(13.95, 15.25)]})
-    statico.append(costole('corridoio_costole', X0, X1, Y0, Y1, H, 2.5, M, salta_s=[(13.6, 15.6), (16.9, 18.1)], salta_n=[(5.9, 7.7)]))
-    # telai delle porte
-    statico.append(cornice_porta('telaio_tagliafuoco', 'E', 0.7, 1.9, 2.1, X1, M, M['vernice_rossa']))
-    statico.append(cornice_porta('telaio_pompe', 'S', 17.0, 18.0, 2.05, Y0, M, M['vernice_gialla']))
-    statico.append(cornice_porta('telaio_spogliatoi', 'N', 6.0, 7.6, 2.2, Y1, M, entrambi=False))
-    statico.append(cornice_porta('telaio_servizio', 'W', 0.8, 1.8, 2.05, X0, M))
-    # strisce gialle e nere sulla soglia della sala pompe
-    statico.append(L.scatola('soglia_pompe', (17.0, -0.2, 0), (18.0, 0.04, 0.03), M['vernice_gialla']))
+    if KIT:
+        import sys as _s
+        statico, _kit = interni_scafo.corridoio(_s.modules[__name__], M)
+    else:
+        # (25 ottobre) il listello dello zoccolo si ferma ai lati della cornice del cartellone: prima lo attraversava
+        statico = L.stanza('corridoio', X0, Y0, X1, Y1, H, mats, ap, senza_listello={'S': [(13.95, 15.25)]})
+        statico.append(costole('corridoio_costole', X0, X1, Y0, Y1, H, 2.5, M, salta_s=[(13.6, 15.6), (16.9, 18.1)], salta_n=[(5.9, 7.7)]))
+        # telai delle porte
+        statico.append(cornice_porta('telaio_tagliafuoco', 'E', 0.7, 1.9, 2.1, X1, M, M['vernice_rossa']))
+        statico.append(cornice_porta('telaio_pompe', 'S', 17.0, 18.0, 2.05, Y0, M, M['vernice_gialla']))
+        statico.append(cornice_porta('telaio_spogliatoi', 'N', 6.0, 7.6, 2.2, Y1, M, entrambi=False))
+        statico.append(cornice_porta('telaio_servizio', 'W', 0.8, 1.8, 2.05, X0, M))
+        # strisce gialle e nere sulla soglia della sala pompe
+        statico.append(L.scatola('soglia_pompe', (17.0, -0.2, 0), (18.0, 0.04, 0.03), M['vernice_gialla']))
 
-    # tubi sul soffitto, lato nord, per tutta la lunghezza; uno scende vicino al passaggio
-    tubi = [
-        *tubo_grande_con_valvola(M),
-        L.tubo_percorso('tubo_rosso', [(0, 2.12, 2.48), (22, 2.12, 2.48)], 0.05, M['vernice_rossa'], passo_flange=3.0),
-        L.tubo_percorso('tubo_piccolo', [(0, 2.48, 2.12), (8.2, 2.48, 2.12), (8.2, 2.48, 0.25), (8.2, 2.2, 0.25), (8.2, 2.2, -0.05)], 0.035, M['metallo_grezzo'], passo_flange=1.5),
-        L.tubo_percorso('tubo_sud', [(0, 0.22, 2.45), (16.4, 0.22, 2.45), (16.4, 0.22, 2.3), (22, 0.22, 2.3)], 0.06, M['metallo_grezzo'], passo_flange=2.5),
-    ]
-    staffe = []
-    for x in [1.2 + 2.5 * i for i in range(9)]:
-        staffe.append(L.scatola('staffa', (x - 0.03, 2.0, 2.3), (x + 0.03, 2.6, 2.56), M['metallo_grezzo']))
-        staffe.append(L.scatola('staffa', (x - 0.03, 0.0, 2.36), (x + 0.03, 0.32, 2.4), M['metallo_grezzo']))
-    statico += tubi + [L.unisci('staffe_tubi', staffe)]
-    # canalina dei cavi sul lato sud
-    statico.append(L.scatola('canalina_cavi', (0, 0.0, 2.05), (22, 0.12, 2.1), M['metallo_grezzo']))
-    # griglie di ventilazione
-    statico.append(grata_parete('grata_vent_1', (4.0, 2.6, 2.0), 0.5, 0.35, (0, -1, 0), M))
-    statico.append(grata_parete('grata_vent_2', (11.5, 0.005, 1.95), 0.5, 0.35, (0, 1, 0), M))
-    statico.append(grata_parete('grata_vent_3', (20.0, 2.595, 0.35), 0.6, 0.3, (0, -1, 0), M))
+        # tubi sul soffitto, lato nord, per tutta la lunghezza; uno scende vicino al passaggio
+        tubi = [
+            *tubo_grande_con_valvola(M),
+            L.tubo_percorso('tubo_rosso', [(0, 2.12, 2.48), (22, 2.12, 2.48)], 0.05, M['vernice_rossa'], passo_flange=3.0),
+            L.tubo_percorso('tubo_piccolo', [(0, 2.48, 2.12), (8.2, 2.48, 2.12), (8.2, 2.48, 0.25), (8.2, 2.2, 0.25), (8.2, 2.2, -0.05)], 0.035, M['metallo_grezzo'], passo_flange=1.5),
+            L.tubo_percorso('tubo_sud', [(0, 0.22, 2.45), (16.4, 0.22, 2.45), (16.4, 0.22, 2.3), (22, 0.22, 2.3)], 0.06, M['metallo_grezzo'], passo_flange=2.5),
+        ]
+        staffe = []
+        for x in [1.2 + 2.5 * i for i in range(9)]:
+            staffe.append(L.scatola('staffa', (x - 0.03, 2.0, 2.3), (x + 0.03, 2.6, 2.56), M['metallo_grezzo']))
+            staffe.append(L.scatola('staffa', (x - 0.03, 0.0, 2.36), (x + 0.03, 0.32, 2.4), M['metallo_grezzo']))
+        statico += tubi + [L.unisci('staffe_tubi', staffe)]
+        # canalina dei cavi sul lato sud
+        statico.append(L.scatola('canalina_cavi', (0, 0.0, 2.05), (22, 0.12, 2.1), M['metallo_grezzo']))
+        # griglie di ventilazione
+        statico.append(grata_parete('grata_vent_1', (4.0, 2.6, 2.0), 0.5, 0.35, (0, -1, 0), M))
+        statico.append(grata_parete('grata_vent_2', (11.5, 0.005, 1.95), 0.5, 0.35, (0, 1, 0), M))
+        statico.append(grata_parete('grata_vent_3', (20.0, 2.595, 0.35), 0.6, 0.3, (0, -1, 0), M))
 
     # ---- porta tagliafuoco (cardine sul lato y=0.7; in Godot parte aperta e si chiude da sola)
     pt = [L.scatola('porta_tagliafuoco', (21.93, 0.72, 0.01), (22.0, 1.88, 2.08), M['vernice_rossa'])]
@@ -441,26 +448,28 @@ def corridoio(M):
         pian.append(L.cilindro('corrimano_staffa', (CX, yy, zz - 0.07), (18.8, yy, zz - 0.07), 0.012, M['vernice_gialla'], seg=10))
         pian.append(L.cilindro('corrimano_rosetta', (18.79, yy, zz - 0.07), (18.8, yy, zz - 0.07), 0.035, M['vernice_gialla'], seg=16))
     statico += pian
-    # porta di servizio in fondo, chiusa a chiave
-    ps = [L.scatola('porta_servizio', (0.0, 0.82, 0.01), (0.06, 1.78, 2.03), M['porta_lamiera'])]
-    ps.append(L.scatola('ps_oblo', (0.06, 1.1, 1.35), (0.075, 1.5, 1.8), M['metallo_grezzo']))
-    ps.append(L.cilindro('ps_maniglia', (0.06, 1.65, 1.0), (0.13, 1.65, 1.0), 0.02, M['cromo']))
-    porta_s = L.unisci('porta_servizio', ps); L.ammacca(porta_s, 0.005, 2.0, 9.0, 3)
-    porta_s = porta_hq(porta_s, 'porta_servizio', (0.04, 0.82, 0.01), 0.96, 2.02, R(90), -1)
-    attacca(porta_s, (0, 0, -1))   # chiusa, poggia sulla soglia (stava 1 cm sopra)
-    L.col_scatola((0.0, 0.8, 0.0), (0.08, 1.8, 2.05))
-    if not HQ.disponibile('porta_servizio'):
-        statico.append(L.scatola('porta_servizio_vetro', (0.074, 1.13, 1.38), (0.078, 1.47, 1.77), M['vetro_sporco'], uv=False))
+    if not KIT:
+        # porta di servizio in fondo, chiusa a chiave
+        ps = [L.scatola('porta_servizio', (0.0, 0.82, 0.01), (0.06, 1.78, 2.03), M['porta_lamiera'])]
+        ps.append(L.scatola('ps_oblo', (0.06, 1.1, 1.35), (0.075, 1.5, 1.8), M['metallo_grezzo']))
+        ps.append(L.cilindro('ps_maniglia', (0.06, 1.65, 1.0), (0.13, 1.65, 1.0), 0.02, M['cromo']))
+        porta_s = L.unisci('porta_servizio', ps); L.ammacca(porta_s, 0.005, 2.0, 9.0, 3)
+        porta_s = porta_hq(porta_s, 'porta_servizio', (0.04, 0.82, 0.01), 0.96, 2.02, R(90), -1)
+        attacca(porta_s, (0, 0, -1))   # chiusa, poggia sulla soglia (stava 1 cm sopra)
+        L.col_scatola((0.0, 0.8, 0.0), (0.08, 1.8, 2.05))
+        if not HQ.disponibile('porta_servizio'):
+            statico.append(L.scatola('porta_servizio_vetro', (0.074, 1.13, 1.38), (0.078, 1.47, 1.77), M['vetro_sporco'], uv=False))
 
     # ---- cartellone della mascotte (accanto alla porta della sala pompe, lato sud)
     # (25 ottobre) 1,2 x 1,6 m (il 3:4 della texture), la cornice da 0,30 a 2,00 m sotto la canalina dei cavi (2,05) e
     # la carta a 3 mm dal muro (a 1,6 cm, con gli strappi, si vedeva sospesa)
     cx, cz, cw, ch = 14.6, 1.15, 1.2, 1.6
-    statico.append(L.piano('cartellone_medusa', (cx, 0.003, cz), cw, ch, M['cartellone'], rot=(R(90), 0, 0)))
-    cor = [L.scatola('cornice', (cx - cw / 2 - 0.05, 0, cz - ch / 2 - 0.05), (cx + cw / 2 + 0.05, 0.03, cz - ch / 2), M['vernice_gialla']),
-           L.scatola('cornice', (cx - cw / 2 - 0.05, 0, cz + ch / 2), (cx + cw / 2 + 0.05, 0.03, cz + ch / 2 + 0.05), M['vernice_gialla']),
-           L.scatola('cornice', (cx - cw / 2 - 0.05, 0, cz - ch / 2), (cx - cw / 2, 0.03, cz + ch / 2), M['vernice_gialla']),
-           L.scatola('cornice', (cx + cw / 2, 0, cz - ch / 2), (cx + cw / 2 + 0.05, 0.03, cz + ch / 2), M['vernice_gialla'])]
+    y0c = 0.016 if KIT else 0.0      # sulle lamiere chiodate del kit
+    statico.append(L.piano('cartellone_medusa', (cx, y0c + 0.003, cz), cw, ch, M['cartellone'], rot=(R(90), 0, 0)))
+    cor = [L.scatola('cornice', (cx - cw / 2 - 0.05, y0c, cz - ch / 2 - 0.05), (cx + cw / 2 + 0.05, y0c + 0.03, cz - ch / 2), M['vernice_gialla']),
+           L.scatola('cornice', (cx - cw / 2 - 0.05, y0c, cz + ch / 2), (cx + cw / 2 + 0.05, y0c + 0.03, cz + ch / 2 + 0.05), M['vernice_gialla']),
+           L.scatola('cornice', (cx - cw / 2 - 0.05, y0c, cz - ch / 2), (cx - cw / 2, y0c + 0.03, cz + ch / 2), M['vernice_gialla']),
+           L.scatola('cornice', (cx + cw / 2, y0c, cz - ch / 2), (cx + cw / 2 + 0.05, y0c + 0.03, cz + ch / 2), M['vernice_gialla'])]
     statico.append(L.unisci('cornice_cartellone', cor))
     # le costole passano davanti al cartellone? no: le costole sud fra 13,6 e 15,6 sono saltate (la cornice va da 13,95 a 15,25)
 
@@ -472,6 +481,8 @@ def corridoio(M):
     for i, (p, n) in enumerate([((3.0, 0.02, 2.21), (0, 1, 0)), ((10.8, 2.58, 2.11), (0, -1, 0)), ((19.2, 2.58, 2.11), (0, -1, 0)),
                                 ((17.5, 0.02, 2.48), (0, 1, 0)), ((21.98, 1.3, 2.4), (-1, 0, 0)), ((0.02, 1.3, 2.35), (1, 0, 0)),
                                 ((7.5, 0.02, 2.21), (0, 1, 0)), ((17.5, 2.58, 2.11), (0, -1, 0))]):
+        if KIT and i not in (3, 4, 5):
+            continue      # col kit il rosso sta solo sopra le tre porte stagne: qui si chiude
         c, v, l = lampada(f'luce_emergenza_{i + 1:02d}', p, n, M, watt=32 if i != 4 else 22)
         luci += [c, v]
     for i, (x, stato, app) in enumerate([(4.2, 'spento', 0), (10.0, 'sfarfalla', 0), (15.5, 'spento', 0.35), (20.0, 'spento', 0)]):
@@ -490,7 +501,7 @@ def corridoio(M):
     # estintore appeso con la staffa (16 ottobre): il modello di prima aveva una tavola di legno dietro, che nel
     # gioco stava davanti. Questo non ha tavole: la staffa (lato +x del modello) va contro il muro, il tubo di lato.
     # gli oggetti dove si passa hanno la collisione (controllo di posizionamento del 22 ottobre: si attraversavano)
-    col_ob(attacca(HQ.metti('estintore', 'estintore_staffa', (9.6, 0.21, 0.84), (None, None, 0.62), rot_z=R(-90)), (0, -1, 0)))
+    col_ob(attacca(HQ.metti('estintore', 'estintore_staffa', (9.6, 0.21, 0.84), (None, None, 0.62), rot_z=R(-90)), (0, -1, 0), massimo=0.6))
     col_ob(attacca_isole(prop('cestino', 'cestino', (5.3, 2.3, 0), 30, 0.55, 'z')))
     prop('paperella', 'paperella', (13.9, 1.2, 0.0), 140, 0.09)
     col_ob(prop('pallone', 'pallone', (2.2, 0.6, 0), 0, 0.42))
@@ -499,7 +510,7 @@ def corridoio(M):
         col_ob(attacca_isole(HQ.metti('cartello_corridoio', 'cartello_pericolo', (16.2, 1.95, 0), (None, None, 0.62), rot_z=R(-60))))
     # l'asciugamano per terra, più vicino al muro sud (stava in mezzo alla strada)
     # mucchio alto 52 cm contro il muro sud: si urta (scatola orientata), il corridoio resta libero per 1,3 m
-    col_ob(prop('asciugamano_corridoio', 'asciugamano', (8.4, 0.45, 0), 75, 0.8))
+    col_ob(prop('asciugamano_corridoio', 'asciugamano', (9.7, 0.55, 0) if KIT else (8.4, 0.45, 0), 75, 0.8))
 
     # ---- punti per il gioco
     L.vuoto('marker_risveglio', (20.4, 1.25, 0.0), (0, 0, R(90)), 'ARROWS', 0.5)    # sdraiato, guarda verso ovest (-X)
@@ -515,7 +526,8 @@ def corridoio(M):
         statico.append(sprinkler(f'sprinkler_corridoio_{k + 1}', x, 2.12, 2.43, 2.3, M))
     # due lamiere ammaccate (lontano dal cartellone, che sta tra x 13,85 e 15,35 sul lato sud)
     # sta nello zoccolo (fino a 1,1 m): color petrolio come lui. Crema sembrava una tavola di legno
-    statico.append(pannello_ammaccato('lamiera_ammaccata_1', (1.1, 2.58, 0.25), (2.1, 2.6, 1.05), M, 21.0, 'lamiera_petrolio'))   # su muro libero
+    if not KIT:
+        statico.append(pannello_ammaccato('lamiera_ammaccata_1', (1.1, 2.58, 0.25), (2.1, 2.6, 1.05), M, 21.0, 'lamiera_petrolio'))   # su muro libero
     # (la seconda lamiera ammaccata stava vicino all'estintore: tolta del tutto, questionario del 16 ottobre)
     L.unisci('corridoio_statico', statico)
     L.crea_collisione('corridoio', 'corridoio')
@@ -1212,22 +1224,24 @@ def tubo_grande_con_valvola(M):
     return [tubo] + parti
 
 
-def costruisci():
+def costruisci(solo=''):
     L.reset()
     M = materiali()
-    corridoio(M)
-    spogliatoi(M)
-    stanzino(M)
+    for nome, fn in (('corridoio', corridoio), ('spogliatoi', spogliatoi), ('stanzino', stanzino)):
+        if solo in ('', nome):
+            fn(M)
     neon_sotto_il_soffitto()
     return M
 
 
 if __name__ == '__main__':
-    costruisci()
+    # --solo=<stanza>: costruisce ed esporta solo quella (il ciclo corto delle prove)
+    SOLO = next((a[7:] for a in sys.argv if a.startswith('--solo=')), '')
+    costruisci(SOLO)
     out = os.path.join(AI, 'ambienti1.blend')
     bpy.ops.wm.save_as_mainfile(filepath=out)
     print('salvato', out)
     if '--no-export' not in sys.argv:
         os.makedirs(os.path.join(AI, 'gltf'), exist_ok=True)
-        for c in ('corridoio', 'spogliatoi', 'stanzino'):
+        for c in [SOLO] if SOLO else ('corridoio', 'spogliatoi', 'stanzino'):
             L.esporta_glb(os.path.join(AI, 'gltf', f'{c}.gltf'), [c])

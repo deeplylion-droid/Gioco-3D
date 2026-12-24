@@ -50,10 +50,12 @@ var _tornello_in_giro := false
 func _ready() -> void:
 	add_to_group(&"persist")
 	MaterialiInterni.applica(ambienti)
+	KitInterni.applica(ambienti, global_position)
 	MaterialiInterni.metti_decal(self)
 	_prepara_ambienti()
 	_rastrelliera()
 	_prepara_luci()
+	KitInterni.accendi(self)
 	_prepara_docce()
 	pulsante_tornello.pressed.connect(_sblocca_tornello)
 	passaggio_tornello.body_entered.connect(_on_passaggio_tornello)

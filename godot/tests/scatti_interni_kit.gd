@@ -1,0 +1,90 @@
+extends Node
+## Scatti degli interni da inquadrature libere (coordinate di Blender, come in docs/visione/reparti/interni.md).
+## Uso:
+##   xvfb-run -a -s "-screen 0 1280x720x24" godot --path godot --rendering-driver vulkan --fixed-fps 60 --resolution 1280x720 \
+##        --script res://tests/run.gd -- res://tests/scatti_interni_kit.gd <cartella> <inquadrature> [preset] [frame] [azioni]
+## inquadrature: nomi di [constant VISTE] separati da virgole, o nome=x;y;z;x;y;z (occhio e mira). azioni: metodo=arg, separate da virgole,
+## chiamate sulla scena prima degli scatti.
+
+const VISTE := {
+	"scafo": [13.4, 1.25, 1.62, 0.0, 1.35, 1.2],
+	"scafo_est": [9.0, 1.3, 1.62, 22.0, 1.3, 1.2],
+	"scafo_carta": [12.4, 0.9, 1.62, 9.6, 2.6, 1.25],
+	"scafo_ferro": [8.9, 1.9, 1.62, 11.0, 0.0, 1.3],
+	"scafo_naso": [10.6, 1.7, 1.5, 10.75, 2.6, 1.35],
+	"scafo_oblo": [10.9, 1.35, 1.62, 10.6, -0.25, 1.5],
+	"scafo_cancello": [9.2, 0.8, 1.62, 6.6, 3.2, 1.0],
+	"scafo_porta": [3.6, 1.3, 1.62, 0.0, 1.3, 1.25],
+	"porta_vicina": [1.7, 1.1, 1.62, 0.0, 1.35, 1.15],
+	"oblo_vicino": [10.9, 0.85, 1.6, 10.6, -0.25, 1.5],
+}
+
+var out := ""
+var level: Node
+var p: Player
+
+
+func _ready() -> void:
+	_run.call_deferred()
+
+
+func _run() -> void:
+	var a := OS.get_cmdline_user_args()
+	out = a[1]
+	var viste := (a[2] if a.size() > 2 else "scafo").split(",")
+	var preset := a[3] if a.size() > 3 and a[3] != "" else "alto"
+	var attesa := int(a[4]) if a.size() > 4 else 24
+	var azioni := a[5].split(",", false) if a.size() > 5 else PackedStringArray()
+	DirAccess.make_dir_recursive_absolute(out)
+	Game.pause_on_focus_loss = false
+	Grafica.salva_su_disco = false
+	Grafica.applica_preset(preset)
+	get_tree().change_scene_to_file("res://scenes/interni/interni.tscn")
+	for i in 10:
+		await get_tree().process_frame
+	get_tree().paused = false
+	level = get_tree().current_scene
+	p = GameState.player
+	var hud := p.get_node_or_null(^"HUD")
+	if hud:
+		hud.visible = false
+	for z in azioni:
+		var kv := z.split("=")
+		level.callv(StringName(kv[0]), [str_to_var(kv[1])] if kv.size() > 1 else [])
+	# SOLO=Corridoio: le altre stanze non si disegnano (il ciclo corto delle prove); GI=0: senza VoxelGI
+	var solo := OS.get_environment("SOLO")
+	if solo != "":
+		for s in level.get_node(^"Ambienti").get_children():
+			(s as Node3D).visible = String(s.name) == solo
+	if OS.get_environment("GI") == "0":
+		for g in level.find_children("*", "VoxelGI", true, false):
+			(g as Node3D).visible = false
+	RollioInterni.fermo = float(OS.get_environment("ROLLIO")) if OS.has_environment("ROLLIO") else 0.0
+	for v in viste:
+		var nome := v
+		var n: Array = []
+		if v.contains("="):
+			nome = v.get_slice("=", 0)
+			for q in v.get_slice("=", 1).split(";"):
+				n.append(float(q))
+		else:
+			n = VISTE[v]
+		await _scatto(nome, Vector3(n[0], n[2], -n[1]), Vector3(n[3], n[5], -n[4]), attesa)
+	get_tree().quit()
+
+
+func _scatto(nome: String, occhio: Vector3, mira: Vector3, attesa: int) -> void:
+	p.process_mode = Node.PROCESS_MODE_INHERIT
+	p.teleport(Vector3(occhio.x, 0.0, occhio.z), 0.0, 0.0)
+	for i in 2:
+		await get_tree().process_frame
+	p.process_mode = Node.PROCESS_MODE_DISABLED
+	p.camera.global_position = occhio
+	p.camera.look_at(mira)
+	for i in attesa:
+		await get_tree().process_frame
+	await RenderingServer.frame_post_draw
+	get_viewport().get_texture().get_image().save_jpg(out.path_join(nome + ".jpg"), 0.92)
+	print("salvato ", nome, " a ", Time.get_ticks_msec() / 1000, " s", " chiamate ", RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_DRAW_CALLS_IN_FRAME),
+		" triangoli ", RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_PRIMITIVES_IN_FRAME),
+		" texture MB ", RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TEXTURE_MEM_USED) / 1048576)
