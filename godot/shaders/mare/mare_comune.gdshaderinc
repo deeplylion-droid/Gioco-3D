@@ -33,13 +33,18 @@ float mare_fasci(vec3 p) {
 	return 0.09 + 6.0 * f * f;
 }
 
-vec3 mare_arriva(vec3 p) {
+// "lontano" 0-1: lontano i fasci si fondono in un chiarore solo (i passi della luce li' sono piu' larghi dei fasci)
+vec3 mare_arriva_a(vec3 p, float lontano) {
 	float giu = max(MARE_PELO - p.y, 0.0);
 	vec3 c = vec3(0.30, 0.95, 1.0) * exp(-giu * vec3(0.105, 0.033, 0.036));
 	float l = min(nave_lampo, 1.6);
-	float f = mare_fasci(p);
+	float f = mix(mare_fasci(p), 0.55, lontano);
 	vec3 bianco = mix(vec3(1.0), vec3(2.3, 1.05, 0.86), min(l, 1.0));
 	return c * bianco * mare_ombra(p) * (f + l * (1.1 + 1.1 * f));
+}
+
+vec3 mare_arriva(vec3 p) {
+	return mare_arriva_a(p, 0.0);
 }
 
 vec3 mare_resta(float dist) {
@@ -49,13 +54,13 @@ vec3 mare_resta(float dist) {
 vec3 mare_dentro(vec3 o, vec3 d, float dist, int passi, vec2 px) {
 	const float M = 0.036;
 	float tutto = 1.0 - exp(-M * dist);
-	float dado = 0.38 + 0.24 * fract(52.9829189 * fract(dot(px, vec2(0.06711056, 0.00583715))));
+	float dado = 0.25 + 0.5 * fract(52.9829189 * fract(dot(px, vec2(0.06711056, 0.00583715))));
 	vec3 somma = vec3(0.0);
 	for (int i = 0; i < passi; i++) {
 		float u = (float(i) + dado) / float(passi) * tutto;
 		float t = -log(max(1.0 - u, 1e-5)) / M;
 		// (il peso: quello che resta diviso la densita' con cui si pesca)
-		somma += mare_arriva(o + d * t) * exp(-t * (MARE_MANGIA - vec3(M)));
+		somma += mare_arriva_a(o + d * t, smoothstep(24.0, 52.0, t)) * exp(-t * (MARE_MANGIA - vec3(M)));
 	}
 	somma *= tutto / (M * float(passi));
 	float verso = max(dot(d, normalize(MARE_VERSO)), 0.0);

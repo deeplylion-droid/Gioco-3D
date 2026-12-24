@@ -459,6 +459,22 @@ func accendi_miccia(s: float, quanto: float) -> void:
 	(_striscia.material_override as ShaderMaterial).set_shader_parameter(&"quanto", quanto)
 
 
+func _ready() -> void:
+	Grafica.applicate.connect(_qualita)
+	_qualita()
+
+
+## I passi della luce nell'acqua e la neve, secondo il preset.
+func _qualita() -> void:
+	var l := maxi(Grafica.PRESET_NOMI.find(String(Grafica.valore("preset"))), 0) if Grafica.valore("preset") in Grafica.PRESET_NOMI else 2
+	materiale("cupola").set_shader_parameter(&"passi", [10, 18, 28, 34][l])
+	for m in ["scafo", "guscio", "ferro", "alghe"]:
+		materiale(m).set_shader_parameter(&"passi", [2, 4, 6, 8][l])
+	materiale("riflesso").set_shader_parameter(&"passi", [2, 4, 5, 6][l])
+	if _neve:
+		_neve.multimesh.visible_instance_count = [500, 1000, 1800, 1800][l]
+
+
 func _process(_d: float) -> void:
 	var cam := get_viewport().get_camera_3d()
 	if cam == null or sala == null:

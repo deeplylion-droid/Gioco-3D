@@ -53,7 +53,7 @@ void fragment() {
 	// il mare accende appena lo sporco, in trasparenza
 	vec3 e = mare_arriva(wp) * (velo * 0.10 + alghe * 0.016 + goccia * 0.05);
 	// il caldo di dentro, appena, dove si guarda il vetro di taglio
-	e += vec3(0.055, 0.030, 0.014) * f * step(0.0, dot(wn, v)) * (0.6 + 0.8 * nave_rumore(vec2(lungo * 0.35, wp.y * 0.5)));
+	e += vec3(0.020, 0.011, 0.005) * f * step(0.0, dot(wn, v)) * (0.6 + 0.8 * nave_rumore(vec2(lungo * 0.35, wp.y * 0.5)));
 	// da fuori: tutto quello che sta dietro (l'altro ramo illuminato) annega nel mare
 	if (dot(wn, v) < 0.0) {
 		float t = dot(mare_resta(dist), vec3(0.2, 0.4, 0.4));

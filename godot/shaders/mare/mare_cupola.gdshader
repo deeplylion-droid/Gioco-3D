@@ -2,7 +2,7 @@ shader_type spatial;
 // Il mare aperto: sta sempre in fondo, attorno a chi guarda (camere dei riflessi comprese).
 render_mode unshaded, cull_disabled, fog_disabled, shadows_disabled, skip_vertex_transform, depth_draw_never;
 #include "mare_comune.gdshaderinc"
-uniform int passi = 30;
+uniform int passi = 28;
 varying vec3 verso;
 void vertex() {
 	verso = VERTEX;
@@ -12,7 +12,7 @@ void vertex() {
 void fragment() {
 	vec3 d = normalize(verso);
 	vec3 o = CAMERA_POSITION_WORLD;
-	vec3 c = mare_dentro(o, d, 95.0, passi, FRAGCOORD.xy);
+	vec3 c = mare_dentro(o, d, 72.0, passi, FRAGCOORD.xy);
 	// un dorso immenso, sotto, lontano: si legge solo coi lampi, e nessuno ne parla
 	float az = atan(d.x, d.z);
 	float dorso = -0.24 + 0.13 * cos(az * 1.3 + 0.7) + 0.012 * nave_rumore(vec2(az * 7.0, 3.0));

@@ -40,6 +40,10 @@ func _fine() -> void:
 
 
 func _run() -> void:
+	# (qui si prova il finale del 15 novembre, che resta come ritorno; quello nuovo è in tests/squadre/tunnel/test_finale_partitura.gd
+	# e tests/squadre/racconto/test_finale_culla.gd)
+	SalaSottomarino.finale_050 = true
+	SalaSottomarino.volantino_a_mano = false
 	Game.pause_on_focus_loss = false
 	GameState.save_to_disk = false
 	print("1-3. Il finale")
