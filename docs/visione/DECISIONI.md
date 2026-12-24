@@ -53,6 +53,14 @@ settimo letto nei camerini, il posto vuoto in platea, il cerchio aperto del fina
 13. **Lingua dei colori** (`scripts/luce/colori_luce.gd`): rosso la nave che muore, azzurro la tempesta, rosa lei, turchese il cubo, giallo caldo
     riparo (tradisce una volta sola, alla Festa del fiume), verde fosforo la via giusta, arancione tu.
 
+14. **Testa sotto, ti sente. Occhio fuori, ti vede, e vede solo dove arriva la sua luce.** Testa inclinata a sinistra = gioca; dritta = ha smesso.
+15. **Lei non ti dà la caccia: ti sta adottando.** Se taci abbastanza, crede di essere sola e smette di recitare.
+16. **Le gocce sugli occhi vanno verso di lei**, sempre, senza mai sbagliare. Nell'ultima inquadratura vengono verso di te. Mai spiegato.
+17. **L'alone ce l'ha solo lei** (e l'acqua sua nella tua tanica). Il bagliore generale resta spento, come vuole l'autore.
+18. **La fauce si vede tre volte:** intera alla prima presa che uccide (è il jumpscare approvato, e deve far saltare), tre decimi nella «Visita»,
+    intera nel tunnel. Tutte le altre prese dicono l'errore (jilly-mente, 5) e fanno paura con la tenerezza.
+19. **La camera non rolla con la nave**, non trema: colpi con un verso, mai ronzii. La paura sta nelle mani, nel suono, in quello che manca.
+
 ## Quanto, e quando
 - **Il valore predefinito è il silenzio.** Ogni zona ha una scena madre, una cartolina, un riposo. Se una zona ha tre scene madri, due si tolgono.
 - Lei intera si vede meno di quattro minuti prima dell'atto IV. Le facce aperte dei bambini meno di due secondi l'una.
