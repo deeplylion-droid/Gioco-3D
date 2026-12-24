@@ -30,6 +30,7 @@ Game="*res://scripts/game/game.gd"
 GameState="*res://scripts/game/game_state.gd"
 Audio="*res://addons/audio/audio.gd"
 Regista="*res://scripts/regia/regista.gd"
+Lei="*res://scripts/creature/mente_lei.gd"
 LuciBianche="*res://scripts/game/luci_bianche.gd"
 
 [display]

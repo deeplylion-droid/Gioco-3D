@@ -35,8 +35,12 @@ signal tornata_sotto
 ## Il percorso della luce ([method percorri]) è finito (anche il giro, con [method smetti_giro]): la luce è spenta e lei
 ## se n'è andata, o (con alla_fine) arriva al punto d'uscita.
 signal percorso_finito
+## Il getto l'ha colpita mentre era affiorata a giocare (non è una difesa).
+signal spruzzata_giocando
 
-enum Fase { LONTANA, ARRIVA, SPEGNE, SILENZIO, ESCE, SU, PRESA, SCENDE, CALMA }
+## (AFFIORA, 24 dicembre: fuori solo fino alle spalle, per cercare, giocare o stare da sola; non prende. In fondo: i
+## numeri delle altre non cambiano)
+enum Fase { LONTANA, ARRIVA, SPEGNE, SILENZIO, ESCE, SU, PRESA, SCENDE, CALMA, AFFIORA }
 ## Come esce: intera (le vasche grandi) o mano e tentacoli (le pozze piccole della Risalita, scelta C dell'utente: esce
 ## prima il braccio e la mano sbatte sul grigliato, poi dal bordo salgono quattro tentacoli che strisciano lungo la
 ## passerella; la presa la fa la mano, alla caviglia).
@@ -144,6 +148,8 @@ var fase_canto: StringName:
 				return &"silenzio"
 			Fase.ESCE, Fase.SU, Fase.PRESA:
 				return &"fuori"
+			Fase.AFFIORA:
+				return &"arriva" if canta_affiorata else &"fuori"
 			Fase.SCENDE:
 				return &"respinta" if _respinta else &"va_via"
 		if not abilitata or GameState.luci != GameState.Luci.BLACKOUT:
@@ -510,6 +516,8 @@ func _physics_process(delta: float) -> void:
 				_luce.visible = false
 				tornata_sotto.emit()
 				_cambia(Fase.CALMA)
+		Fase.AFFIORA:
+			_affiorata(delta)
 		Fase.CALMA:
 			vicinanza = 0.0
 			# (col giro della luce lei resta qui: la luce riparte da dove è scesa)
@@ -751,6 +759,87 @@ func _vicino_del_giro(q: Vector3) -> int:
 	return (meglio + 1) % _giro.size() if _giro.size() > 1 else 0
 
 
+# --- Affiorare (jilly-mente: «Ti cerca», le scene da sola) ------------------------------------------------------------
+
+## Che cosa fa l'acqua mentre la luce si prepara ad affiorare (&"arriva", &"specchio"), per Lei.segno(); &"" se niente.
+var annuncio: StringName = &""
+## Canta mentre è affiorata: è l'unico caso, e vuol dire che non è venuta per te.
+var canta_affiorata := false
+## Quanto è sotto (m) alla fine della salita e della discesa.
+const AFFIORA_DA := 1.7
+var _affiora_y := 0.0
+var _affiora_k := 0.0
+var _affiora_dir := 1.0
+var _affiora_tempo := 1.1
+var _spruzzata_giocando := false
+
+
+## Esce solo fino alle spalle in [param punto], girata verso [param guarda], col busto sott'acqua e l'occhio
+## [param occhio_sul_pelo] m sopra il pelo. Non prende. Falso se adesso non può.
+func affiora(punto: Node3D, guarda: Vector3, occhio_sul_pelo := 0.72, clip := "affacciata", secondi := 1.1) -> bool:
+	if fase != Fase.LONTANA or GameState.is_dying or lei_altrove() or bambino_in_vista():
+		return false
+	_chiudi_posa_altrui()
+	_assicura_lei()
+	_proprietaria = self
+	_giro = PackedVector3Array()
+	_fine_giro = false
+	_punto = punto
+	annuncio = &""
+	_spruzzata_giocando = false
+	_lei.reparent(self, false)
+	_viso_mano(false)
+	var ap := _ap()
+	_lei.animazione = StringName(clip) if ap and ap.has_animation(StringName(clip)) else &"affacciata"
+	if ap:
+		ap.play(_lei.animazione)
+		ap.seek(0.0, true)
+	# (l'occhio della posa «affacciata» è 1,63 m sopra il suo nodo)
+	_affiora_y = pelo_a(punto) + occhio_sul_pelo - 1.63
+	_affiora_k = 0.0
+	_affiora_dir = 1.0
+	_affiora_tempo = maxf(secondi, 0.05)
+	_lei.global_position = Vector3(punto.global_position.x, _affiora_y - AFFIORA_DA, punto.global_position.z)
+	guarda.y = _lei.global_position.y
+	if guarda.distance_to(_lei.global_position) > 0.1:
+		_lei.look_at(guarda, Vector3.UP, true)
+	_lei.segui_con_la_testa(0.0, 0.01)
+	_lei.visible = true
+	_luce.reparent(self, false)
+	fai_brillare(_luce, true)
+	_luce.shadow_enabled = false
+	_luce.omni_range = LUCE_SOTTO_PORTATA
+	_luce.global_position = Vector3(punto.global_position.x, pelo_a(punto) - 0.7, punto.global_position.z)
+	_luce.visible = true
+	_cambia(Fase.AFFIORA)
+	return true
+
+
+## Torna sotto senza rumore. Quando è sparita la fase è LONTANA e la luce resta accesa lì.
+func immergi(secondi := 0.9) -> void:
+	if fase == Fase.AFFIORA and _affiora_dir > 0.0:
+		_affiora_dir = -1.0
+		_affiora_tempo = maxf(secondi, 0.05)
+		_lei.segui_con_la_testa(0.0, 0.2)
+
+
+func _affiorata(delta: float) -> void:
+	vicinanza = 0.85
+	punto_luce = _lei.global_position + Vector3.UP * 1.2
+	_affiora_k = clampf(_affiora_k + _affiora_dir * delta / _affiora_tempo, 0.0, 1.0)
+	var e := _affiora_k * _affiora_k * (3.0 - 2.0 * _affiora_k)
+	_lei.global_position.y = _affiora_y - AFFIORA_DA * (1.0 - e)
+	_luce.light_energy = LUCE_SOTTO * lerpf(1.0, 0.55, e)
+	_aggiorna_viso()
+	if _affiora_dir < 0.0 and _affiora_k <= 0.0:
+		_lei.visible = false
+		canta_affiorata = false
+		_giro = PackedVector3Array([_luce.global_position])
+		_giro_i = 0
+		tornata_sotto.emit()
+		_cambia(Fase.LONTANA)
+
+
 # --- Fuori dall'acqua --------------------------------------------------------------------------------------------
 
 func _esci() -> void:
@@ -893,6 +982,11 @@ func _scendi(da_respinta: bool) -> void:
 
 
 func _su_getto(_litri: float, _punto_colpo: Vector3, _dir: Vector3) -> void:
+	if fase == Fase.AFFIORA:
+		if not _spruzzata_giocando:
+			_spruzzata_giocando = true
+			spruzzata_giocando.emit()
+		return
 	if fase != Fase.ESCE and fase != Fase.SU:
 		return
 	# i secondi di getto di fila, nel tempo del gioco (un colpo ogni fotogramma di fisica mentre spruzzi; una pausa più

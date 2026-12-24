@@ -12,7 +12,7 @@ func _seconda_parte(_sud: WaterTank, _resto: bool) -> void:
 		if acqua.in_giro():
 			acqua.lascia()
 		await _fisica(4)
-		if not acqua.percorri(PackedVector3Array([ovest.global_position + Vector3(0, -0.3, 0.2), ovest.global_position + Vector3(0, -0.3, 0)]), 1.0, null, 0.0):
+		if not acqua.percorri(PackedVector3Array([lei._sotto(ovest), lei._sotto(ovest) + Vector3(0.001, 0, 0)]), 1.0, null, 0.0):
 			print("SCATTI la luce non parte")
 			continue
 		await _fisica(60)
