@@ -785,6 +785,17 @@ func prendi_viva(liters: float) -> void:
 	_add_water(liters, WaterMix.pura(WaterMix.VIVA))
 
 
+## La luce di una medusina aspirata: [param liters] litri dell'acqua chiara che c'è già diventano vivi. Non ne aggiunge: la
+## piscina si svuota con quattro pieni, e coi litri regalati ne servivano sei.
+func accendi_acqua(liters: float) -> void:
+	if not LanternaViva.acqua_viva or tank_amount <= 0.001:
+		return
+	var chiara := tank_amount * (1.0 - WaterMix.intensita(water_mix))
+	var m := water_mix.duplicate()
+	m[WaterMix.VIVA] = WaterMix.frazione(m, WaterMix.VIVA) + minf(liters, chiara) / tank_amount
+	set_water_mix(m)
+
+
 ## Mette il serbatoio a [param liters] litri: l'acqua in più è chiara.
 func set_tank_amount(liters: float) -> void:
 	if liters > tank_amount:

@@ -116,6 +116,10 @@ func _process(_delta: float) -> void:
 	for i in range(_luci.size() - 1, -1, -1):
 		if not is_instance_valid(_luci[i]):
 			_luci.remove_at(i)
+	# e i volumi (senza schermo applica non li toglie: +7 a ogni morte)
+	for i in range(_gi.size() - 1, -1, -1):
+		if not is_instance_valid(_gi[i]):
+			_gi.remove_at(i)
 	for id in _luci_morte():
 		_visti.erase(id)
 		_esclusi_cache.erase(id)

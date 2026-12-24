@@ -270,17 +270,16 @@ func _scena(dt: float, p: Player) -> void:
 		# adesso la vedi: si apre, viene dritta sulla tua, e le dita si stendono una dopo l'altra
 		if not _lascia:
 			_dita.peso = smoothstep(0.9, 2.3, t)
-			_dita.disteso[0] = smoothstep(1.6, 2.4, t)
-			for f2 in 4:
-				_dita.disteso[f2 + 1] = maxf(smoothstep(1.5, 2.4, t) * 0.55, smoothstep(2.55 + 0.45 * f2, 2.80 + 0.45 * f2, t))
+			_dita.disteso = [1.0, 1.0, 1.0, 1.0, 1.0]
 		_dita.normale = global_basis.z.normalized()
 		_dita.su = (global_basis * _su).normalized()
-		_dita.centro = global_transform * (_punto + _su * 0.004 + _su.cross(Vector3.BACK) * 0.052 + Vector3(0.0, 0.0, -0.032))
+		_dita.centro = global_transform * (_punto + _su * 0.004 + _su.cross(Vector3.BACK) * 0.052 + Vector3(0.0, 0.0, -0.032 - 0.05 * sin(PI * smoothstep(0.9, 2.3, t))))
+		# ogni dito resta staccato dal vetro finché tocca a lui; pollice e mignolo si posano piano
+		_dita.gradi[&"pollice"] = 10.0 * (1.0 - smoothstep(2.0, 2.5, t))
+		_dita.gradi[&"mignolo"] = 15.0 * (1.0 - smoothstep(3.95, 4.3, t))
 		for q in TOC:
-			var dito: int = TOC[q]
 			var x: float = t - float(q)
-			# si solleva piano, poi batte
-			_dita.gradi[DITA[dito]] = 13.0 * smoothstep(-0.34, -0.10, x) * (1.0 - smoothstep(-0.05, 0.0, x))
+			_dita.gradi[DITA[TOC[q]]] = (15.0 + 7.0 * smoothstep(-0.30, -0.08, x)) * (1.0 - smoothstep(-0.05, 0.0, x))
 	# dietro la mano, l'occhio: non guarda te, guarda le mani
 	if t > 1.9 and oblo.lei and oblo.lei.lei and oblo.lei.lei.get(&"_bersaglio"):
 		var b := oblo.lei.lei.get(&"_bersaglio") as Node3D

@@ -172,7 +172,7 @@ func _tentativo(respingi: Callable) -> String:
 	squalo.urta.connect(su_urto)
 	var esito := "tempo"
 	var era_attacco := false
-	for i in 60 * 150:
+	for i in 60 * 230:
 		await get_tree().physics_frame
 		if _tratti_fatti.is_empty() or _tratti_fatti.back() != String(fiume.tratto.name):
 			if fiume.a_bordo():
@@ -303,6 +303,13 @@ func _aspetta_livello() -> void:
 	level = get_tree().current_scene
 	p = GameState.player
 	fiume = level.get_node_or_null(^"Fiume/FiumeLento") as FiumeLento
+	# (dal 24 dicembre gli arrivi li decide FiumeArrivi, test_squalo_arrivi: qui si prova lo squalo di prima, che resta
+	# sotto come ritorno indietro)
+	var casa := level.get_node_or_null(^"Fiume")
+	if casa and casa.get(&"giostra"):
+		casa.giostra.arrivi.attivi = false
+		fiume.artigli_prima_del_morso = 0
+		casa.ninna.attiva = false
 	squalo = fiume.squalo as SqualoFiume if fiume else null
 	for i in 400:
 		if p.input_enabled:

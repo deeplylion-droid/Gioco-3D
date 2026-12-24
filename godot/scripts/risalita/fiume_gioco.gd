@@ -82,6 +82,8 @@ const SCIVOLO_DISCESA := 0.2
 ## legge, la fila «alto così» (FiumeGiostra, FiloLampadine, FiumeAcqua). Falso: il fiume della 0.6.1.
 const LUCI_GIOSTRA := true
 const ACQUA_NUOVA := true
+## I teatrini dei sette posti lungo l'anello (ScenaGiostra). Falso: al loro posto torna la roccia.
+const SCENE := true
 ## I fari sommersi con LUCI_GIOSTRA: colore, energia, portata.
 const FARO_COLORE := Color(0.84, 0.93, 0.82)
 const FARO_ENERGIA := 1.0
@@ -91,6 +93,8 @@ var acqua: FiumeAcqua
 var giostra: FiumeGiostra
 var galleria: GalleriaNanna
 var ninna: NinnaNanna
+## I teatrini della giostra (ScenaGiostra), per nome.
+var scene := {}
 var mat_vasca: Material
 var mat_banca: Material
 var mat_acqua: Material
@@ -214,6 +218,14 @@ func _costruisci() -> void:
 		ninna.galleria = galleria
 		add_child(ninna)
 		ninna.prepara()
+	if SCENE:
+		for sc: ScenaGiostra in [ColazioneGiostra.new(), BagnettoGiostra.new(), FestaGiostra.new()]:
+			sc.casa = self
+			sc.fiume = fiume
+			add_child(sc)
+			scene[sc.name] = sc
+			sc.costruisci()
+			await _pausa()
 	if LUCI_GIOSTRA:
 		giostra = FiumeGiostra.new()
 		giostra.name = "Giostra"
@@ -1810,6 +1822,8 @@ func _giungla() -> void:
 	var n := 0
 	var rocce := []
 	for s in _strisce:
+		if NANNA and s == _strisce[3]:
+			continue
 		for v in _lungo(s, W * 0.5 + BANCA, 3.9, 1.0):
 			await _pausa()
 			var p: Vector3 = v[0]
@@ -1852,6 +1866,11 @@ func _giungla() -> void:
 			["fiori", 0.6, 0.5], ["scimmia", 0.8, 0.5], ["palma_finta", 1.0, 0.9], ["totem_tiki", 0.8, 0.6]]
 	var j := 0
 	for s in _strisce:
+		if NANNA and s == _strisce[3]:
+			# (i due tiri del vecchio ramo d'uscita: così transenne, palme e rocce restano dov'erano)
+			_randf()
+			_randf()
+			continue
 		for v in _lungo(s, W * 0.5 + 0.85, 7.3, 4.0):
 			await _pausa()
 			if _randf() < 0.45:
@@ -1869,6 +1888,8 @@ func _giungla() -> void:
 	# le maschere tiki sui pali, qualche salvagente, scalette d'emergenza nel canale
 	var k2 := 0
 	for s in _strisce:
+		if NANNA and s == _strisce[3]:
+			continue
 		for v in _lungo(s, W * 0.5 - 0.05, 13.0, 6.5, 3.0):
 			k2 += 1
 			if k2 % 3 == 0 and not (NANNA and (v[0] as Vector3).x < MURO_APPRODO):
@@ -2008,6 +2029,8 @@ func _ciambelle_a_riva() -> void:
 		for v in candidati:
 			var p: Vector3 = v[0]
 			var rot: float = v[1]
+			if NANNA and p.x < MURO_APPRODO + 2.0:      # (contro il muro della Galleria non c'è roccia a cui appoggiarla)
+				continue
 			if _zone_libere.any(func(z: Array) -> bool: return Vector2(p.x, p.z).distance_to(z[0]) < float(z[1])):
 				continue
 			if vietati.any(func(w: Vector3) -> bool: return Vector2(w.x, w.z).distance_to(Vector2(p.x, p.z)) < 1.6):

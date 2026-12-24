@@ -11,6 +11,8 @@ var piscina: PiscinaOnde
 var centro := Vector3(0.0, 0.0, 10.0)
 ## Sotto questa quota il giocatore è nel pozzo: non la vede più.
 const POZZO := -3.6
+## I suoi occhi, girata (nel mondo).
+const OCCHI := Vector3(0.0, 1.6, 8.3)
 
 var _com_era := Transform3D.IDENTITY
 var _girata := false
@@ -26,8 +28,24 @@ func prepara() -> void:
 	piscina.pulsante_attivato.connect(func():
 		_cerca = false
 		if _girata:
-			Regista.chiedi_colpo(id)
-			fine())
+			# (si è già girata: anche se un'altra squadra ha appena fatto qualcosa, è successo e conta)
+			if not Regista.chiedi_colpo(id):
+				Regista.fatto(id, 3)
+			fine()
+			_lampo())
+
+
+## Un lampo lontano, uno solo, quando hai alzato gli occhi: per un decimo di secondo si vede tutta, le mani sul bordo.
+func _lampo() -> void:
+	var tempesta := get_tree().current_scene.find_child("Tempesta", true, false)
+	for i in 40:
+		await aspetta(0.25)
+		if not _girata or not is_inside_tree():
+			return
+		if i >= 6 and Vista.guarda(OCCHI, 24.0, 20.0, medusa):
+			if tempesta and tempesta.has_method(&"lampo_ora"):
+				tempesta.call(&"lampo_ora", 0.8, 3.0)
+			return
 
 
 func pronta() -> bool:
