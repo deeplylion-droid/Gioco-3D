@@ -290,10 +290,10 @@ func _run() -> void:
 	if b_comandi:
 		b_comandi.pressed.emit()
 		await _frames(3)
-		check(Game.find_child("Comandi", true, false) is SchermataComandi and not overlay.visible, "Comandi apre la schermata sopra la pausa")
+		check(_schermata_comandi() != null and not overlay.visible, "Comandi apre la schermata sopra la pausa")
 		await _premi(&"ui_cancel")
 		await _frames(3)
-		check(Game.find_child("Comandi", true, false) == null, "Esc chiude i comandi")
+		check(_schermata_comandi() == null, "Esc chiude i comandi")
 		check(overlay.visible and get_tree().paused, "e si torna al menu di pausa")
 	if b_titolo:
 		b_titolo.pressed.emit()
@@ -402,3 +402,11 @@ func _premi(azione: StringName) -> void:
 func _frames(n: int) -> void:
 	for i in n:
 		await get_tree().process_frame
+
+
+## La schermata dei comandi aperta dalla pausa (anche la voce della pausa si chiama «Comandi»: si cerca dalla classe).
+func _schermata_comandi() -> SchermataComandi:
+	for n in Game.find_children("*", "", true, false):
+		if n is SchermataComandi and not n.is_queued_for_deletion():
+			return n
+	return null
