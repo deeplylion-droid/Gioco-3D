@@ -54,7 +54,7 @@ const VETRO := preload("res://assets/shaders/sala/campana_vetro.gdshader")
 @export var luna_aperta := 3.5
 @export var luna_cammina := 5.2
 @export_group("Rosa")
-@export var rosa_forza := 1.0
+@export var rosa_forza := 0.75
 ## La luna che resta dopo il blackout fra un respiro e l'altro.
 @export var luna_al_buio := 0.12
 ## Da quando sei nella sala al buio al primo respiro (s).
