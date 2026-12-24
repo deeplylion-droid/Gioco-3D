@@ -154,6 +154,15 @@ for k in range(8):                              # la scaletta sul lato est
     y = 5.9 + k * .3
     ob.append(cil((CX + M - .12, y, CZ - 1.06), (CX + M - .12, y, CZ - .66), .013, 'ferro_arrugginito', 8))
     for z in (-1.06, -.66): ob.append(cil((CX + M - .13, y, CZ + z), (CX + M + .01, y, CZ + z), .013, 'ferro_arrugginito', 8))
+for z in (-1.06, -.66):                         # i montanti della scaletta, fino al telaio in cima
+    ob.append(cil((CX + M - .12, Y0 + .04, CZ + z), (CX + M - .12, Y1, CZ + z), .017, 'ferro_arrugginito', 8))
+# il telaio di ferro sotto il coperchio, a H, infilato nei muri: regge faro, tubi e scaletta
+F0, F1 = Y1 - .055, Y1 - .004
+ob.append(scatola((CX - M - .01, F0, CZ - M - .01), (CX - M + .13, F1, CZ + M + .01), 'ferro_arrugginito'))
+ob.append(scatola((CX + M - .15, F0, CZ - M - .01), (CX + M + .01, F1, CZ + M + .01), 'ferro_arrugginito'))
+ob.append(scatola((CX - M, F0, CZ - .035), (CX + M, F1, CZ + .035), 'ferro_arrugginito'))
+for x in (-1.0, .95):                            # le staffe dei tubi, nel muro
+    for y in (6.4, 7.5): ob.append(scatola((CX - M - .01, y, CZ + x - .02), (CX - M + .11, y + .04, CZ + x + .02), 'ferro_arrugginito'))
 for x in (-1.0, .95):                            # due tubi che salgono negli angoli
     ob.append(cil((CX - M + .11, Y0 + .06, CZ + x), (CX - M + .11, Y1, CZ + x), .055, 'tubo_ruggine'))
 ob.append(cil((CX, Y1 - .30, CZ), (CX, Y1 - .06, CZ), .30, 'ferro_arrugginito', 28))     # il faro

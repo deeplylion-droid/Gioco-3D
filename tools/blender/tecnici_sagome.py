@@ -42,15 +42,15 @@ bpy.ops.mesh.primitive_torus_add(major_radius=.155, minor_radius=.008, location=
 fine('SAGOMA_rosso', o, 0)
 # verde: il coccodrillo sgonfio come cappuccio, il muso che gli cade davanti, la cresta e la coda dietro
 o = [corpo(1.05), testa(.89), sfera((0, .98, .0), (.15, .13, .17)), cono((0, .985, .08), (0, .92, .36), .095, .055), sfera((-.07, 1.08, .06), (.035, .04, .035)), sfera((.07, 1.08, .06), (.035, .04, .035))]
-for k in range(6): o.append(cono((0, 1.02 - .12 * k, -.13 - .015 * k), (0, 1.08 - .12 * k, -.23 - .015 * k), .045, .004, 6))
+for k in range(6): o.append(cono((0, 1.02 - .12 * k, -.01), (0, 1.08 - .12 * k, -.23 - .015 * k), .045, .004, 6))
 o.append(cono((0, .46, -.12), (.10, .06, -.42), .09, .015))
 fine('SAGOMA_verde', o, 1)
 # viola: la gonna, i codini, l'ombrello trasparente coi nastri attaccati (vestita da lei)
 o = [corpo(.9, ((-.19, .42, .03), (.17, .74, .13))), testa(.89), cono((0, .34, 0), (0, .60, 0), .24, .08), sfera((-.15, .93, -.03), (.06, .075, .06)), sfera((.15, .93, -.03), (.06, .075, .06)), cono((.17, .62, .13), (.12, 1.42, .06), .009, .009, 8)]
 cu = cono((.128, 1.24, .068), (.12, 1.42, .06), .40, .03, 16); o.append(cu)
 for k in range(8):
-    a = k * math.pi / 4; x, z = .128 + .385 * math.cos(a), .068 + .385 * math.sin(a)
-    o.append(cono((x, 1.25, z), (x + .03 * math.sin(k * 2.1), .93 - .05 * (k % 3), z + .02), .013, .006, 6))
+    a = k * math.pi / 4; x, z = .128 + .34 * math.cos(a), .068 + .34 * math.sin(a)
+    o.append(cono((x, 1.266, z), (x + .03 * math.sin(k * 2.1), .93 - .05 * (k % 3), z + .02), .013, .006, 6))
 fine('SAGOMA_viola', o, 2)
 # blu: la testa di gommapiuma del delfino, troppo grande
 o = [corpo(), sfera((0, .97, .01), (.19, .21, .20)), cono((0, .93, .15), (0, .90, .36), .075, .035), cono((0, 1.12, -.05), (0, 1.30, -.17), .07, .008), cono((-.17, .92, -.02), (-.33, .80, -.08), .055, .01), cono((.17, .92, -.02), (.33, .80, -.08), .055, .01)]
