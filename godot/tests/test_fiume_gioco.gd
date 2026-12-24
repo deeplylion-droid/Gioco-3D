@@ -92,10 +92,12 @@ func _run() -> void:
 
 	print("2. Le pompe: la corrente porta; il getto accelera e frena")
 	GameState.imposta_luci(GameState.Luci.BLACKOUT)
+	# (build di stupore: la corrente parte piano, FiumeGiostra.PROFILO; prima 2,2 m/s dall'inizio)
+	await _secondi(2.0)
 	var x0 := fiume.s
 	await _secondi(2.0)
 	var vel := (fiume.s - x0) / 2.0
-	check(absf(vel - 2.2) < 0.15, "va a %.2f m/s" % vel)
+	check(absf(vel - fiume.velocita_corrente()) < 0.2 and vel < 1.8, "va a %.2f m/s" % vel)
 	check(absf(p.global_position.distance_to(fiume.get_node(^"Ciambella").global_position)) < 0.2, "il giocatore è sulla ciambella")
 	var dir := fiume.tratto.direzione(fiume.s)
 	_guarda_verso(-dir + Vector3(0, -0.2, 0))
