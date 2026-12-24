@@ -1,0 +1,627 @@
+class_name GiroRapide
+extends Node3D
+## La scena madre: la notte, l'onda, e il giro che offre lei. Cade il sole; tre secondi di niente; il cratere; l'onda ti alza col
+## gommone. Dentro il vulcano c'è un gorgo e in mezzo, ferma, lei. Le giri intorno e lei gira con te. Ferma il gommone con un dito,
+## prende la cintura del tuo posto (da bambino: non ti arriva), la guarda, prende quella del posto accanto e le aggancia insieme. Due
+## colpetti. Poi ti spinge. Fuori tutta l'attrazione è accesa. Il nastro ti porta su; la cintura la slacci tu.
+## La camera non si gira mai da sola: gira il gommone, e lei gli sta davanti. Tutto è funzione del tempo ([method metti]).
+
+signal iniziato
+signal arrivato_in_cima
+signal slacciato
+
+enum Fase { NIENTE, NOTTE, GIRO, NASTRO, FATTO }
+
+## La notte (s): il sole cade, le fiamme si afflosciano, il nero, il cratere, l'onda.
+const NERO := 1.4
+const CRATERE := 4.4
+const ONDA := 5.2
+const VELOCITA_ONDA := 5.5
+## Il giro (s): vedi _tabella.
+const TOCCA := 14.6
+const SPINTA := 20.0
+const SALTO := 24.6
+const GALLEGGIA := 27.6
+const SU := 46.6
+
+var zona: RapideGioco
+var gommone: GommoneRapide
+var fase := Fase.NIENTE
+var t := 0.0
+var curva := Curve3D.new()
+var seduto := false
+var luce_lava: OmniLight3D
+## Il rosso che esce dalla bocca del vulcano, sul gommone e sulla gola (senza ombra).
+var luce_bocca: OmniLight3D
+var m_onda: ShaderMaterial
+var m_gorgo: ShaderMaterial
+var _acque: Array[Node3D] = []
+var _nastro: Node3D
+var _cinture: Array[MeshInstance3D] = []
+var _m_cintura: StandardMaterial3D
+var _s := PackedVector2Array()        # (tempo, metri lungo la corsa)
+var _yaw := 0.0
+var _yaw_prima := 0.0
+var _fatti := {}
+var _lapilli: GPUParticles3D
+var _slacci: Interactable
+var _clic := 0
+var _lunga_gola := 0.0
+var _tende: Array[Node3D] = []
+
+
+func prepara(z: RapideGioco) -> void:
+	zona = z
+	curva.bake_interval = 0.1
+	for q in PiantaRapide.dati()["corsa"]:
+		curva.add_point(Vector3(q[0], q[2], q[1]))
+	# curve morbide
+	for i in range(1, curva.point_count - 1):
+		var d := (curva.get_point_position(i + 1) - curva.get_point_position(i - 1)) / 6.0
+		if i > 55:
+			d.y = 0.0
+		curva.set_point_in(i, -d)
+		curva.set_point_out(i, d)
+	_tabella()
+	gommone = GommoneRapide.new()
+	gommone.name = "GommoneGiallo"
+	add_child(gommone)
+	gommone.costruisci(z.guscio, Color(0.95, 0.72, 0.10))
+	gommone.transform = Transform3D(Basis(Vector3.UP, 0.4), Vector3(17.4, z.guscio.a_terra(17.4, 25.2, -1.0) + 0.02, 25.2))
+	_acqua_del_giro()
+	_nastro_e_balcone()
+	luce_lava = OmniLight3D.new()
+	luce_lava.name = "jilly_cratere"
+	luce_lava.light_color = Color(1.0, 0.28, 0.08)
+	luce_lava.omni_range = 24.0
+	luce_lava.omni_attenuation = 0.7
+	luce_lava.shadow_enabled = true
+	luce_lava.light_volumetric_fog_energy = 1.4
+	luce_lava.set_meta(&"risveglio_ignora", true)
+	luce_lava.visible = false
+	add_child(luce_lava)
+	RegiaLuce.ruolo(luce_lava, &"chiave")
+	luce_bocca = OmniLight3D.new()
+	luce_bocca.name = "jilly_bocca"
+	luce_bocca.light_color = Color(1.0, 0.26, 0.07)
+	luce_bocca.omni_range = 15.0
+	luce_bocca.omni_attenuation = 0.8
+	luce_bocca.position = Vector3(13.7, 0.6, 18.6)
+	luce_bocca.visible = false
+	luce_bocca.set_meta(&"risveglio_ignora", true)
+	add_child(luce_bocca)
+	_m_cintura = StandardMaterial3D.new()
+	_m_cintura.albedo_color = Color(0.62, 0.16, 0.03)
+	_m_cintura.roughness = 0.8
+	_m_cintura.cull_mode = BaseMaterial3D.CULL_DISABLED
+	for i in 3:
+		var c := MeshInstance3D.new()
+		c.mesh = ImmediateMesh.new()
+		c.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		gommone.add_child(c)
+		_cinture.append(c)
+	_slacci = Interactable.new()
+	_slacci.name = "Slaccia"
+	_slacci.prompt = "Slaccia"
+	_slacci.enabled = false
+	var f := CollisionShape3D.new()
+	var b := SphereShape3D.new()
+	b.radius = 0.35
+	f.shape = b
+	_slacci.add_child(f)
+	gommone.add_child(_slacci)
+	_slacci.interacted.connect(func(_b: Node) -> void: slaccia())
+
+
+## Quando si è dove: metri lungo la corsa. Il giro dura quanto dura la scena, non quanto è lunga la strada.
+func _tabella() -> void:
+	var l := curva.get_baked_length()
+	# (il cerchio ripassa di lì dopo un giro: vale il primo passaggio)
+	var entra := 0.0
+	var dm := INF
+	for i in 180:
+		var d := curva.sample_baked(i * 0.1).distance_to(Vector3(17.8, -2.6, 11.0))
+		if d < dm:
+			dm = d
+			entra = i * 0.1
+	# (il cerchio passa più volte vicino agli stessi punti: si contano i metri, non il punto più vicino)
+	var cerchio := deg_to_rad(490.0) * 4.2
+	var esce := entra + cerchio
+	var orlo := l - 7.6
+	_s = PackedVector2Array([Vector2(0, 0), Vector2(1.0, 1.2), Vector2(4.0, entra), Vector2(TOCCA - 0.9, esce - 2.6), Vector2(TOCCA, esce - 1.9), Vector2(SPINTA, esce - 1.9),
+			Vector2(SPINTA + 0.8, esce + 0.2), Vector2(SALTO - 0.8, orlo), Vector2(SALTO, orlo + 3.0), Vector2(GALLEGGIA, l)])
+
+
+## I metri al tempo [param x], morbidi (Hermite monotona).
+func metri(x: float) -> float:
+	if x <= 0.0:
+		return 0.0
+	for i in _s.size() - 1:
+		var a := _s[i]
+		var b := _s[i + 1]
+		if x <= b.x:
+			var h := b.x - a.x
+			var m := (b.y - a.y) / h
+			var ma := 0.0 if i == 0 else _pend(i, m)
+			var mb := 0.0 if i + 2 >= _s.size() else _pend(i + 1, m)
+			var u := (x - a.x) / h
+			return (2 * u * u * u - 3 * u * u + 1) * a.y + (u * u * u - 2 * u * u + u) * h * ma + (-2 * u * u * u + 3 * u * u) * b.y + (u * u * u - u * u) * h * mb
+	return _s[_s.size() - 1].y
+
+
+func _pend(i: int, _m: float) -> float:
+	var p := (_s[i].y - _s[i - 1].y) / (_s[i].x - _s[i - 1].x)
+	var q := (_s[i + 1].y - _s[i].y) / (_s[i + 1].x - _s[i].x)
+	return 0.0 if p <= 0.001 or q <= 0.001 else 2.0 * p * q / (p + q)
+
+
+# --- Le cose ------------------------------------------------------------------------------------------------------------
+
+func _nastro_lungo(punti: PackedVector3Array, largo: float, su: float, da_m := 0.0) -> MeshInstance3D:
+	var st := SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var c := Curve3D.new()
+	for p in punti:
+		c.add_point(p)
+	for i in range(1, c.point_count - 1):
+		var d := (c.get_point_position(i + 1) - c.get_point_position(i - 1)) / 6.0
+		c.set_point_in(i, -d)
+		c.set_point_out(i, d)
+	var n := int(c.get_baked_length() / 0.22)
+	for j in n + 1:
+		var m := c.get_baked_length() * j / n
+		var p := c.sample_baked(m)
+		var d := (c.sample_baked(minf(m + 0.1, c.get_baked_length())) - c.sample_baked(maxf(m - 0.1, 0.0)))
+		var lato := Vector3(-d.z, 0, d.x).normalized()
+		for i in 13:
+			st.set_uv(Vector2(i / 12.0, m + da_m))
+			st.add_vertex(p + lato * (i / 12.0 - 0.5) * largo + Vector3.UP * su)
+	for j in n:
+		for i in 12:
+			var a := j * 13 + i
+			for k in [a, a + 1, a + 13, a + 1, a + 14, a + 13]:
+				st.add_index(k)
+	st.generate_normals()
+	var mi := MeshInstance3D.new()
+	mi.mesh = st.commit()
+	mi.material_override = m_onda
+	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	mi.extra_cull_margin = 3.0
+	add_child(mi)
+	_acque.append(mi)
+	return mi
+
+
+func _acqua_del_giro() -> void:
+	m_onda = ShaderMaterial.new()
+	m_onda.shader = load("res://assets/rapide/shader/onda.gdshader")
+	m_gorgo = ShaderMaterial.new()
+	m_gorgo.shader = load("res://assets/rapide/shader/gorgo.gdshader")
+	for m in [m_onda, m_gorgo]:
+		m.set_shader_parameter(&"rap_origine", zona.global_position)
+	# la gola: l'onda scende da F1 al gommone; poi il canale fino al vulcano
+	var g := PiantaRapide.strada("GOLA")
+	var via := PackedVector3Array()
+	for i in g.size():
+		if i in [1, 2, 4, 5]:
+			continue
+		via.append(g[i] + Vector3.UP * 0.30)
+	_nastro_lungo(via, 3.9, 0.0)
+	var c := Curve3D.new()
+	for p in via:
+		c.add_point(p)
+	_lunga_gola = c.get_baked_length()
+	var pelo := -2.6
+	_nastro_lungo(PackedVector3Array([Vector3(17.6, pelo, 25.4), Vector3(14.2, pelo, 21.6), Vector3(13.4, pelo, 18.2), Vector3(14.6, pelo, 14.4), Vector3(16.6, pelo, 12.0)]), 4.0, 0.02, _lunga_gola - 0.5)
+	# fuori dal vulcano, sotto gli scogli, fino all'orlo e giù
+	var fuori := PackedVector3Array()
+	var q: Array = PiantaRapide.dati()["corsa"]
+	for i in range(53, q.size() - 2):
+		fuori.append(Vector3(q[i][0], q[i][2] + 0.02, q[i][1]))
+	_nastro_lungo(fuori, 3.4, 0.0, _lunga_gola + 12.0)
+	var fondo := MeshInstance3D.new()
+	var pm := PlaneMesh.new()
+	pm.size = Vector2(9.0, 4.6)
+	fondo.mesh = pm
+	fondo.material_override = zona.guscio.m_acqua
+	fondo.position = Vector3(30.4, -5.9, -10.0)
+	add_child(fondo)
+	var gorgo := MeshInstance3D.new()
+	gorgo.name = "Gorgo"
+	var k := zona.guscio._griglia(64, 22, func(u: float, w: float) -> Vector3: return Vector3(cos(u * TAU), 0, sin(u * TAU)) * 6.9 * w, true)
+	gorgo.mesh = k
+	gorgo.material_override = m_gorgo
+	gorgo.position = Vector3(22, pelo, 11)
+	add_child(gorgo)
+	_acque.append(gorgo)
+	# la cascata all'uscita del vulcano: due tende d'acqua che si aprono
+	for a in _acque:
+		a.visible = false
+
+
+func _nastro_e_balcone() -> void:
+	_nastro = Node3D.new()
+	_nastro.name = "Nastro"
+	add_child(_nastro)
+	var d: Dictionary = PiantaRapide.dati()["NASTRO"]
+	var a := Vector3(d["da"][0], d["da"][1], d["da"][2])
+	var b := Vector3(d["a"][0], d["a"][1], d["a"][2])
+	var v := b - a
+	var base := Basis.looking_at(v.normalized(), Vector3.UP)
+	var gomma := StandardMaterial3D.new()
+	gomma.albedo_color = Color(0.045, 0.045, 0.05)
+	gomma.roughness = 0.75
+	var muro: Material = load("res://assets/fiume_lento/mat_cemento.tres")
+	var letto := BoxMesh.new()
+	letto.size = Vector3(1.9, 0.12, v.length() + 1.0)
+	var l := zona.guscio._mesh(letto, gomma, (a + b) * 0.5 - base.y * 0.10, true, _nastro)
+	l.basis = base
+	var st := StaticBody3D.new()
+	st.collision_layer = Layers.WORLD
+	var f := CollisionShape3D.new()
+	var bs := BoxShape3D.new()
+	bs.size = letto.size
+	f.shape = bs
+	st.add_child(f)
+	_nastro.add_child(st)
+	st.transform = Transform3D(base, (a + b) * 0.5 - base.y * 0.10)
+	for i in 36:
+		var t2 := BoxMesh.new()
+		t2.size = Vector3(1.8, 0.07, 0.09)
+		var r := zona.guscio._mesh(t2, gomma, a + v * i / 36.0, false, _nastro)
+		r.basis = base
+		r.set_meta(&"i", i)
+		_tende.append(r)
+	for s in [-1.0, 1.0]:
+		var g := BoxMesh.new()
+		g.size = Vector3(0.14, 0.5, v.length() + 1.0)
+		var r := zona.guscio._mesh(g, zona.guscio._legno, (a + b) * 0.5 + Vector3(0, 0.10, s * 1.05), true, _nastro)
+		r.basis = base
+	# la galleria: pavimento di cemento, muro di fuori, soffitto
+	for q in [[Vector3(33.4, 0.3, 3.2), Vector3(16.7, -6.6, -10.05)], [Vector3(33.4, 16.5, 0.3), Vector3(16.7, 1.6, -11.72)], [Vector3(33.4, 9.6, 0.3), Vector3(16.7, -2.0, -8.42)], [Vector3(0.3, 16.0, 3.4), Vector3(33.5, 1.2, -10.05)]]:
+		var bx := BoxMesh.new()
+		bx.size = q[0]
+		if q[0].y == 9.6:
+			# il muro di dentro ha il buco da cui arriva il canale (x 31-34) e si ferma sotto la terrazza
+			bx.size.x = 23.6
+			q[1].x = 18.9
+		zona.guscio._mesh(bx, muro, q[1], true, _nastro)
+		zona.guscio.scatola(bx.size, q[1], &"cemento")
+	# il muro della nave, con le due porte: l'entrata (z 0) e l'uscita (z -7,08)
+	for q in [[Vector3(0.3, 16.0, 6.48), Vector3(-0.1, 1.5, -3.84 + 0.0)], [Vector3(0.3, 16.0, 33.4), Vector3(-0.1, 1.5, 17.3)], [Vector3(0.3, 13.8, 1.2), Vector3(-0.1, 9.1, 0)], [Vector3(0.3, 6.5, 1.2), Vector3(-0.1, -3.25, 0)]]:
+		var bx := BoxMesh.new()
+		bx.size = q[0]
+		if q[0].z == 6.48:
+			bx.size.z = 5.88
+			q[1].z = -3.54
+		zona.guscio._mesh(bx, muro, q[1], true, _nastro)
+		zona.guscio.scatola(bx.size, q[1], &"cemento")
+	for q in [[Vector3(0.3, 9.5, 1.2), Vector3(-0.1, -1.14, -7.08)], [Vector3(0.3, 4.0, 1.2), Vector3(-0.1, 7.83, -7.08)], [Vector3(0.3, 16.0, 4.2), Vector3(-0.1, 1.5, -9.78)]]:
+		var bx := BoxMesh.new()
+		bx.size = q[0]
+		zona.guscio._mesh(bx, muro, q[1], true, _nastro)
+		zona.guscio.scatola(bx.size, q[1], &"cemento")
+	# lo sbarco: dal nastro alla terrazza
+	var sb := BoxMesh.new()
+	sb.size = Vector3(5.7, 0.3, 3.4)
+	zona.guscio._mesh(sb, muro, Vector3(3.0, 3.45, -10.0), true, _nastro)
+	zona.guscio.scatola(sb.size, Vector3(3.0, 3.45, -10.0), &"cemento")
+	for q in [[Vector3(5.9, 3.55, -2.6), 90.0], [Vector3(5.9, 3.55, -4.6), 90.0], [Vector3(5.9, 3.55, -6.6), 90.0], [Vector3(5.9, 3.55, -0.6), 90.0]]:
+		zona.guscio.modello("corrimano_bambu", q[0], q[1], 0.97)
+		zona.guscio.scatola(Vector3(0.1, 1.0, 2.0), q[0] + Vector3.UP * 0.5, &"legno")
+
+
+# --- La notte -------------------------------------------------------------------------------------------------------------
+
+func comincia() -> void:
+	if fase != Fase.NIENTE:
+		return
+	fase = Fase.NOTTE
+	t = 0.0
+	zona._in_scena = true
+	zona.lei.mostra(false)
+	zona.luce_di_scena(Vector3.ZERO, 0.0, 0.0)
+	for k in zona.specchi:
+		(zona.specchi[k] as AcquaDiLei).lascia()
+		(zona.specchi[k] as AcquaDiLei).abilitata = false
+	iniziato.emit()
+	Audio.suona(&"catena_tirata", zona.sole.luce, 4.0, 0.7)
+	zona.sole.cadi()
+	RegiaLuce.imposta_stato(&"rapide", &"nera", 0.6)
+	get_tree().create_timer(NERO, false).timeout.connect(func() -> void: Audio.silenzio(3.0))
+
+
+func _una(k: StringName) -> bool:
+	if _fatti.has(k):
+		return false
+	_fatti[k] = true
+	return true
+
+
+func _physics_process(delta: float) -> void:
+	if fase == Fase.NIENTE or fase == Fase.FATTO:
+		return
+	t += delta
+	match fase:
+		Fase.NOTTE:
+			_notte(t)
+			var p := zona.piedi()
+			# l'onda ti raggiunge: chi non è salito viene sollevato per lo zaino e messo a sedere
+			var arriva := ONDA + (_lunga_gola + 0.5) / VELOCITA_ONDA
+			var su := gommone.a_bordo(GameState.player.global_position)
+			var preso := false
+			if p != Vector3.INF and t > ONDA:
+				preso = _strada_gola(p) < (t - ONDA) * VELOCITA_ONDA - 0.4
+			if t > arriva or (su and t > arriva - 0.6) or preso:
+				_siedi()
+				fase = Fase.GIRO
+				t = 0.0 if t > arriva - 0.7 else -(arriva - t)
+				Audio.suona(&"atterraggio_acqua", gommone, 4.0, 0.6)
+		Fase.GIRO:
+			_notte(maxf(ONDA + (_lunga_gola + 0.5) / VELOCITA_ONDA + t, 0.0))
+			metti(t)
+			if t >= GALLEGGIA:
+				fase = Fase.NASTRO
+		Fase.NASTRO:
+			metti(t)
+			if t >= SU and _una(&"cima"):
+				_slacci.enabled = true
+				arrivato_in_cima.emit()
+	_guarda_col_gommone()
+
+
+## Quanti metri di gola ha già alle spalle chi sta in [param p] (dalla bocca, F1).
+func _strada_gola(p: Vector3) -> float:
+	var g := PiantaRapide.strada("GOLA")
+	var c := Curve3D.new()
+	for i in g.size():
+		c.add_point(Vector3(g[i].x, 0, g[i].z))
+	return c.get_closest_offset(Vector3(p.x, 0, p.z))
+
+
+## Il cratere, le fiamme afflosciate, l'onda che scende: a [param s] secondi dalla caduta.
+func _notte(s: float) -> void:
+	var aria := 1.0 - smoothstep(0.5, 1.5, s)
+	for f in zona.guscio.fiamme:
+		f.set_instance_shader_parameter(&"aria", aria)
+	zona.guscio.fuoco(aria)
+	if s > CRATERE and _una(&"cratere"):
+		RegiaLuce.imposta_stato(&"rapide", &"morta", 0.8)
+		Audio.suona(&"nave_colpo_lontano", zona, 6.0, 0.7)
+		Audio.suona(&"cancello_fine", zona, 2.0, 0.5)
+	var k := smoothstep(CRATERE, CRATERE + 0.7, s) * (0.85 + 0.15 * sin(s * 7.0) * sin(s * 3.1))
+	luce_lava.visible = k > 0.01
+	luce_lava.light_energy = 6.0 * k
+	luce_lava.position = Vector3(22.0, 4.6, 11.0)
+	luce_bocca.visible = luce_lava.visible
+	luce_bocca.light_energy = 5.0 * k
+	zona.guscio.m_roccia.set_shader_parameter(&"lava", k)
+	if s > ONDA:
+		if _una(&"onda"):
+			for a in _acque:
+				a.visible = true
+			Audio.suona(&"piscina_svuota_loop", null, -4.0, 0.6)
+			Audio.suona(&"tuono_vicino", null, -2.0, 0.6)
+		var f := (s - ONDA) * VELOCITA_ONDA
+		m_onda.set_shader_parameter(&"fronte", f)
+		m_onda.set_shader_parameter(&"rosa", clampf(1.0 - (f - _lunga_gola) / 14.0, 0.0, 1.0))
+		m_gorgo.set_shader_parameter(&"forza", smoothstep(_lunga_gola + 4.0, _lunga_gola + 14.0, f))
+		zona.guscio.m_roccia.set_shader_parameter(&"piena", -2.3 if f > _lunga_gola else -90.0)
+
+
+func _siedi() -> void:
+	var p := GameState.player
+	if p == null or seduto:
+		return
+	seduto = true
+	p.set_physics_process(false)
+	p.velocity = Vector3.ZERO
+	_yaw_prima = gommone.global_rotation.y
+	# chi guardava altrove si ritrova verso la prua: lo sguardo resta suo, è il corpo che si siede
+	if fase == Fase.NOTTE or fase == Fase.GIRO:
+		p.look_at_point(zona.to_global(Vector3(14.2, -1.4, 21.6)))
+
+
+## Il giocatore gira col gommone; guarda dove vuole.
+func _guarda_col_gommone() -> void:
+	if not seduto or GameState.player == null:
+		return
+	var y := gommone.global_rotation.y
+	var p := GameState.player
+	p.set_look(p.yaw + wrapf(y - _yaw_prima, -PI, PI), p.pitch)
+	_yaw_prima = y
+	p.global_position = posto()
+	p.velocity = Vector3.ZERO
+
+
+## Dove stanno i piedi di chi è seduto (mondo): gli occhi restano a 1,26 m dal fondo del gommone.
+func posto() -> Vector3:
+	return gommone.global_transform * Vector3(0.0, 0.0, 0.05) + Vector3.UP * (1.26 - 1.6)
+
+
+# --- Il giro ----------------------------------------------------------------------------------------------------------------
+
+## Tutto a [param x] secondi dall'onda: gommone, lei, cinture.
+func metti(x: float) -> void:
+	var tt := maxf(x, 0.0)
+	var pos: Vector3
+	var avanti: Vector3
+	var centro := Vector3(22.0, -2.6, 11.0)
+	if tt < GALLEGGIA:
+		var m := metri(tt)
+		pos = curva.sample_baked(m, true)
+		avanti = curva.sample_baked(minf(m + 0.5, curva.get_baked_length()), true) - curva.sample_baked(maxf(m - 0.5, 0.0), true)
+		var r := Vector2(pos.x - centro.x, pos.z - centro.z).length()
+		pos.y += 0.05 * sin(tt * 4.1) * smoothstep(0.0, 0.5, tt) - GommoneRapide.PESCA - 0.06 * exp(-r * 0.3)
+	else:
+		var d: Dictionary = PiantaRapide.dati()["NASTRO"]
+		var a := Vector3(d["da"][0], d["da"][1], d["da"][2])
+		var b := Vector3(d["a"][0], d["a"][1], d["a"][2])
+		var k := smoothstep(0.0, 1.0, (tt - GALLEGGIA - 0.8) / (SU - GALLEGGIA - 1.2)) * 0.5 + clampf((tt - GALLEGGIA - 0.8) / (SU - GALLEGGIA - 1.2), 0.0, 1.0) * 0.5
+		pos = a.lerp(b, k)
+		avanti = b - a
+		for r in _tende:
+			r.position = a + (b - a) * fposmod(float(r.get_meta(&"i")) / 36.0 + k, 1.0)
+	# nel gorgo il gommone guarda sempre lei; fuori guarda dove va
+	var verso := Vector3(avanti.x, 0, avanti.z).normalized()
+	var dentro := smoothstep(1.8, 4.4, tt) * (1.0 - smoothstep(SPINTA + 0.3, SPINTA + 1.5, tt))
+	var a_lei := Vector3(centro.x - pos.x, 0, centro.z - pos.z).normalized()
+	verso = verso.slerp(a_lei, dentro).normalized() if verso.dot(a_lei) > -0.98 else a_lei
+	var base := Basis.looking_at(-verso, Vector3.UP)
+	if tt >= GALLEGGIA:
+		base = base * Basis(Vector3.RIGHT, -atan2(9.5, 22.1) * smoothstep(GALLEGGIA, GALLEGGIA + 1.0, tt) * (1.0 - smoothstep(SU - 1.0, SU, tt)))
+	gommone.transform = Transform3D(base, pos)
+	_lei(tt, centro)
+	_cintura(tt)
+	_suoni(tt)
+
+
+static func _k(x: float, a: float, b: float) -> float:
+	return smoothstep(a, b, x)
+
+
+## Lei: ferma in mezzo, immersa fino al petto, gira su sé stessa con te. Poi si avvicina, e le mani.
+func _lei(x: float, centro: Vector3) -> void:
+	var si := x > 1.2 and x < SPINTA + 3.2
+	zona.lei.mostra(si)
+	if not si:
+		zona.luce_di_scena(Vector3.ZERO, 0.0, 0.0)
+		return
+	var o := zona.global_position
+	var g := gommone.position
+	var via := Vector3(g.x - centro.x, 0, g.z - centro.z).normalized()
+	var vicino := _k(x, TOCCA - 1.4, TOCCA + 0.2) * (1.0 - _k(x, SPINTA + 0.1, SPINTA + 1.4))
+	var dist := lerpf(0.0, Vector2(g.x - centro.x, g.z - centro.z).length() - 1.72, vicino)
+	zona.lei.solo_mano(false)
+	if zona.lei.modello.animazione != &"fluttua":
+		zona.lei.anima(&"fluttua")
+		zona.lei.modello.segui_con_la_testa(1.0, 0.8)
+	# il petto sta sempre a filo dell'acqua, un palmo sopra: da lì in giù non si vede
+	zona.lei.petto_in(o + centro + via * dist + Vector3.UP * (0.12 - 0.14 * (1.0 - vicino) - 1.6 * (1.0 - _k(x, 1.2, 3.0))), Basis.looking_at(-via, Vector3.UP))
+	var petto := centro + via * (dist + 0.4)
+	zona.luce_di_scena(centro + via * dist, 1.0, 0.0)
+	zona.lei.luce.light_color = ColoriLuce.LEI
+	zona.lei.luce.global_position = o + petto + via * lerpf(0.5, 1.15, vicino) + Vector3.UP * lerpf(0.5, 1.05, vicino)
+	zona.lei.luce.light_energy = 1.35
+	zona.lei.luce.visible = true
+	zona.lei.luce.light_specular = 0.15
+	var br: BracciaDiLei = zona.lei.braccia
+	var q := x - TOCCA
+	var gt := gommone.global_transform
+	var fuori := gt.basis * Vector3(0, 0, 1)
+	var bordo_r := gt * Vector3(-0.30, 0.90, 1.16)
+	var bordo_l := gt * Vector3(0.34, 0.90, 1.16)
+	# (a riposo le braccia seguono l'animazione)
+	var su := _k(q, -0.7, 0.05) * (1.0 - _k(q, SPINTA - TOCCA + 0.5, SPINTA - TOCCA + 1.3))
+	br.peso[&"R"] = su
+	br.peso[&"L"] = _k(q, 0.5, 1.1) * (1.0 - _k(q, SPINTA - TOCCA - 0.2, SPINTA - TOCCA + 0.6))
+	br.gomito[&"R"] = Vector3.DOWN * 0.7 - gt.basis.x * 0.7
+	br.gomito[&"L"] = Vector3.DOWN * 0.7 + gt.basis.x * 0.7
+	var fib := gt * fibbia(q)
+	var fib2 := gt * fibbia2(q)
+	var verso_te := -fuori
+	# la sinistra di lei (la tua destra... è di fronte): la cintura del tuo posto; la destra: quella accanto
+	var pl := bordo_l.lerp(gt * Vector3(0.62, 0.78, 0.64), _k(q, 0.7, 1.1)).lerp(fib, _k(q, 1.1, 1.3))
+	pl = pl.lerp(gt * Vector3(0.34, 0.90, 0.95), _k(q, 3.55, 3.85)).lerp(bordo_l, _k(q, 4.5, 4.9))
+	br.porta(&"L", pl, (verso_te + Vector3.DOWN * 0.25 - gt.basis.x * 0.3), Vector3.DOWN * 0.8 - gt.basis.x * 0.6, 0.12 + 0.5 * _k(q, 1.0, 1.25) * (1.0 - _k(q, 3.5, 3.7)))
+	var pr := bordo_r.lerp(gt * Vector3(-0.64, 0.78, 0.62), _k(q, 1.95, 2.3)).lerp(fib2, _k(q, 2.3, 2.5))
+	# due colpetti sul ginocchio
+	var colpi := sin(clampf((q - 3.95) / 0.7, 0.0, 1.0) * TAU * 1.0)
+	pr = pr.lerp(gt * Vector3(-0.13, 0.78 + 0.09 * maxf(colpi, 0.0), 0.62), _k(q, 3.6, 3.95)).lerp(gt * Vector3(0.0, 0.92, 1.20), _k(q, 4.65, 5.0))
+	pr += fuori * -0.30 * _k(q, SPINTA - TOCCA, SPINTA - TOCCA + 0.4)
+	br.porta(&"R", pr, verso_te + Vector3.DOWN * 0.3 + gt.basis.x * 0.2, Vector3.DOWN + gt.basis.x * 0.5 * _k(q, 2.0, 2.4) * (1.0 - _k(q, 3.5, 3.8)), 0.12 + 0.5 * _k(q, 2.1, 2.35) * (1.0 - _k(q, 3.45, 3.65)))
+	if q < 0.5 or q > 4.7:
+		br.chiuse[&"R"] = [0.0, 0.55, 0.7, 0.75]
+
+
+## Dove sta la fibbia della tua cintura (gommone), a [param q] secondi dal tocco: tirata, non arriva; la guarda; poi si incontrano.
+func fibbia(q: float) -> Vector3:
+	var a := Vector3(0.62, 0.74, 0.62)
+	var corta := Vector3(0.20, 0.93, 0.76)
+	var insieme := Vector3(0.035, 0.92, 0.74)
+	return a.lerp(corta, _k(q, 1.2, 1.7)).lerp(insieme, _k(q, 2.8, 3.05)) + Vector3(0, 0, 0.05) * sin(clampf((q - 3.15) / 0.35, 0.0, 1.0) * PI)
+
+
+func fibbia2(q: float) -> Vector3:
+	var a := Vector3(-0.64, 0.74, 0.60)
+	var insieme := Vector3(-0.035, 0.92, 0.74)
+	return a.lerp(insieme, _k(q, 2.4, 3.0)) + Vector3(0, 0, 0.05) * sin(clampf((q - 3.15) / 0.35, 0.0, 1.0) * PI)
+
+
+func _cintura(x: float) -> void:
+	var q := x - TOCCA
+	var sciolta := _clic >= 2
+	var a := fibbia(minf(q, 3.6)) if not sciolta else Vector3(0.62, 0.45, 0.50)
+	var b := fibbia2(minf(q, 3.6)) if not sciolta else Vector3(-0.66, 0.45, 0.42)
+	# passano a 12 cm dal petto, nel quarto basso dello schermo
+	_striscia(_cinture[0], Vector3(0.66, 0.30, 0.10), a, 0.03 + 0.10 * (1.0 - _k(q, 1.2, 1.7)))
+	_striscia(_cinture[1], Vector3(-0.70, 0.30, 0.05), b, 0.03 + 0.10 * (1.0 - _k(q, 2.4, 3.0)))
+	# la fibbia: due pezzi di plastica nera che si toccano
+	var im := _cinture[2].mesh as ImmediateMesh
+	im.clear_surfaces()
+	im.surface_begin(Mesh.PRIMITIVE_TRIANGLES)
+	for c: Vector3 in [a, b]:
+		for v in [Vector3(-0.035, -0.03, 0.012), Vector3(0.035, -0.03, 0.012), Vector3(0.035, 0.03, 0.012), Vector3(-0.035, -0.03, 0.012), Vector3(0.035, 0.03, 0.012), Vector3(-0.035, 0.03, 0.012)]:
+			im.surface_set_normal(Vector3.FORWARD)
+			im.surface_add_vertex(c + v * Vector3(1, 1, -1))
+	im.surface_end()
+	_cinture[2].material_override = zona.guscio._ferro
+
+
+func _striscia(mi: MeshInstance3D, a: Vector3, b: Vector3, molla: float) -> void:
+	var im := mi.mesh as ImmediateMesh
+	im.clear_surfaces()
+	mi.material_override = _m_cintura
+	im.surface_begin(Mesh.PRIMITIVE_TRIANGLE_STRIP)
+	var d := (b - a).normalized()
+	var lato := d.cross(Vector3(0, 0, 1)).normalized() * 0.024
+	for i in 13:
+		var k := i / 12.0
+		var p := a.lerp(b, k) + Vector3.DOWN * molla * sin(k * PI) + Vector3(0, 0, 0.10) * sin(k * PI)
+		im.surface_set_normal(Vector3(0, 0.5, 0.86))
+		im.surface_add_vertex(p + lato)
+		im.surface_add_vertex(p - lato)
+	im.surface_end()
+
+
+func _suoni(x: float) -> void:
+	for q in [[0.1, &"tuffo", 0.0, 0.7], [3.0, &"lei_canto_prima_vicino", -6.0, 1.0], [TOCCA, &"gonfiabile_colpito", -4.0, 0.9], [TOCCA + 1.7, &"gonfiabile_colpito", -14.0, 1.6], [TOCCA + 3.05, &"cassaforte_clic_c", 3.0, 1.2], [TOCCA + 4.1, &"gonfiabile_colpito", -9.0, 1.3],
+			[TOCCA + 4.35, &"gonfiabile_colpito", -9.0, 1.35], [SPINTA, &"gonfiabile_colpito", 0.0, 0.7], [SPINTA + 1.2, &"tuffo", -2.0, 1.1], [SALTO - 0.05, &"tuffo", 5.0, 0.7], [GALLEGGIA + 0.8, &"catena_tirata", 0.0, 0.9]]:
+		if x >= q[0] and x < float(q[0]) + 0.4 and _una(StringName("s%.2f" % q[0])):
+			Audio.suona(q[1], gommone, q[2], q[3])
+	if x > SPINTA + 0.8 and x < GALLEGGIA and _una(&"accesa"):
+		# tutta l'attrazione si riaccende: funziona ancora
+		zona.festa(true)
+	if x > GALLEGGIA and _una(&"spenta"):
+		zona.festa(false)
+
+
+## La cintura la slacci tu: due clic. Poi si scende sulla terrazza.
+func slaccia() -> void:
+	if fase != Fase.NASTRO or t < SU:
+		return
+	_clic += 1
+	Audio.suona(&"cassaforte_clic_a", gommone, 2.0, 1.0)
+	_cintura(t)
+	if _clic < 2:
+		return
+	_slacci.enabled = false
+	seduto = false
+	fase = Fase.FATTO
+	zona.chiudi_scena()
+	var p := GameState.player
+	p.set_physics_process(true)
+	p.teleport(zona.to_global(Vector3(4.2, 3.75, -9.2)), p.yaw, 0.0)
+	slacciato.emit()
+	zona.dopo_il_giro()
+
+
+## Ripartenze: prima della notte non c'è niente da ricordare; dopo, il giro è fatto e si è sulla terrazza.
+func gia_fatto() -> void:
+	fase = Fase.FATTO
+	t = SU
+	_clic = 2
+	_notte(40.0)
+	metti(SU)
+	zona.lei.mostra(false)
+	gommone.mano_sotto = 0.0

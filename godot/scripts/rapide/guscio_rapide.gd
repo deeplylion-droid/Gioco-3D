@@ -19,22 +19,6 @@ var _ferro: StandardMaterial3D
 var _gomma := {}
 
 
-## Quello che non ha bisogno della fisica.
-func prima_parte() -> void:
-	_materiali()
-	_roccia()
-	_tela()
-	_acqua()
-	_pedana()
-	_soffitto()
-
-
-## Due passi di fisica dopo: quello che si appoggia sulla roccia con un raggio.
-func seconda_parte() -> void:
-	_torce()
-	_giungla()
-
-
 func materiali_cielo() -> Array[ShaderMaterial]:
 	return [m_tela, m_roccia, m_acqua]
 
@@ -86,6 +70,9 @@ func _roccia() -> void:
 	add_child(s)
 	for m in s.find_children("*", "MeshInstance3D", true, false):
 		(m as MeshInstance3D).material_override = m_roccia
+
+
+func _corpo() -> void:
 	corpo = StaticBody3D.new()
 	corpo.name = "Corpo"
 	corpo.collision_layer = Layers.WORLD
@@ -239,7 +226,7 @@ func _torce() -> void:
 	mat.shader = load(S + "seta.gdshader")
 	var v := PackedVector4Array()
 	# a nord della pozza A, attorno a B, sulla spiaggia, nella gola (labs/visione/rapide/rapide_lav/torce.py)
-	for q in [[15.6, -6.0], [18.4, -6.1], [23.6, -5.9], [32.9, -3.4], [36.6, 0.2], [38.9, 1.2], [41.2, 7.0], [37.4, 14.6], [30.6, 22.4], [24.0, 24.6], [13.4, 4.9]]:
+	for q in [[15.6, -6.0], [18.4, -6.1], [23.6, -5.9], [32.9, -3.4], [36.6, 0.2], [38.9, 1.2], [41.6, 13.4], [37.4, 14.6], [30.6, 22.4], [24.0, 24.6], [13.4, 4.9]]:
 		var y := a_terra(q[0], q[1])
 		var h := 1.55
 		var c := CylinderMesh.new()
@@ -260,15 +247,16 @@ func _torce() -> void:
 		torce.append(Vector3(q[0], y + h + 0.40, q[1]))
 		v.append(Vector4(q[0], y + h + 0.40, q[1], 1.0))
 	v.append(Vector4.ZERO)
+	_v_torce = v
 	m_acqua.set_shader_parameter(&"torce", v)
 
 
 func _giungla() -> void:
 	# [modello, x, z, gradi, altezza, inclinazione]
-	for q in [["palma_finta", 13.9, -5.3, 20, 5.2, 0.10], ["palma_finta", 21.2, -5.9, 200, 6.2, -0.12], ["palma_finta", 22.2, -5.4, 80, 4.6, 0.20], ["palma_finta", 34.4, -4.4, 130, 6.6, 0.10],
+	for q in [["palma_finta", 13.9, -5.3, 20, 5.2, 0.10], ["palma_finta", 25.6, -6.3, 200, 6.2, -0.06], ["palma_finta", 28.4, -6.2, 80, 4.6, 0.12], ["palma_finta", 34.4, -4.4, 130, 6.6, 0.10],
 			["palma_finta", 36.6, -2.6, 40, 5.0, -0.16], ["palma_finta", 41.0, 3.6, 300, 6.0, 0.12], ["palma_finta", 39.9, 17.0, 10, 5.6, -0.14], ["palma_finta", 38.0, 19.6, 160, 4.8, 0.10],
 			["palma_finta", 8.0, 6.6, 60, 5.4, 0.12], ["palma_finta", 30.4, 6.0, 250, 0.0, 0.0], ["totem_tiki", 19.9, -6.2, 170, 3.3, 0.05], ["totem_tiki", 36.3, -0.6, 235, 2.9, -0.06],
-			["fiori", 12.9, -4.9, 0, 0.9, 0.0], ["fiori", 34.9, 0.6, 90, 0.8, 0.0], ["fiori", 40.1, 13.8, 30, 0.9, 0.0], ["fiori", 24.8, -5.7, 200, 0.8, 0.0], ["corallo", 39.9, 6.4, 0, 1.1, 0.0],
+			["fiori", 12.9, -4.9, 0, 0.9, 0.0], ["fiori", 34.9, 0.6, 90, 0.8, 0.0], ["fiori", 40.1, 13.8, 30, 0.9, 0.0], ["fiori", 23.2, -6.1, 200, 0.8, 0.0], ["corallo", 39.9, 6.4, 0, 1.1, 0.0],
 			["scimmia", 29.6, 2.1, -60, 1.25, 0.0], ["pappagallo", 36.9, 16.3, 210, 0.9, 0.0], ["tartaruga", 37.6, 12.9, 120, 0.7, 0.0], ["capanna_tiki", 12.6, 8.2, 120, 2.6, 0.0]]:
 		if q[4] == 0.0:
 			continue
@@ -279,7 +267,7 @@ func _giungla() -> void:
 	for q in [[16.8, -6.3, 6.2, 3.4], [26.6, -6.4, 6.4, 3.8], [31.0, -6.1, 6.2, 3.0], [6.9, -1.9, 4.9, 2.4], [6.8, 5.0, 4.6, 2.2]]:
 		modello("liane", Vector3(q[0], q[2], q[1]), q[0] * 40.0, q[3])
 	# le barche in secca
-	gommone(Vector3(21.9, -1.02, -5.0), Color(0.95, 0.42, 0.10), Vector3(0.14, 0.5, 0.10))
+	gommone(Vector3(18.4, -1.05, -5.2), Color(0.75, 0.16, 0.08), Vector3(0.14, 0.5, 0.10))
 	gommone(Vector3(13.2, -1.02, -4.0), Color(0.88, 0.62, 0.10), Vector3(-0.10, 1.4, 0.20))
 	gommone(Vector3(40.4, -0.35, 14.9), Color(0.75, 0.16, 0.08), Vector3(0.12, 0.2, 0.55))
 
@@ -344,3 +332,71 @@ func _soffitto() -> void:
 		var t := BoxMesh.new()
 		t.size = Vector3(0.16, 0.34, 40.0)
 		_mesh(t, trave, Vector3(3.0 + k * 4.9, 9.15, 12.5), false)
+
+
+## Le lucine dell'attrazione: fili di lampadine sopra il canale d'uscita e la spiaggia, spente da trent'anni. Si accendono una volta.
+var _lucine: Array[OmniLight3D] = []
+var _m_lucine: Array[StandardMaterial3D] = []
+
+
+func lucine() -> void:
+	var colori := [Color(1.0, 0.62, 0.20), Color(0.95, 0.20, 0.06), Color(0.25, 0.85, 0.55), Color(1.0, 0.85, 0.35)]
+	for c in colori:
+		var m := StandardMaterial3D.new()
+		m.albedo_color = c * 0.25
+		m.emission_enabled = true
+		m.emission = c
+		m.emission_energy_multiplier = 0.0
+		m.roughness = 0.3
+		_m_lucine.append(m)
+	var sfera := SphereMesh.new()
+	sfera.radius = 0.07
+	sfera.height = 0.16
+	sfera.radial_segments = 10
+	sfera.rings = 6
+	# [da, a, cala]: da una palma all'altra, da una torcia al muro; mai sotto i 2,3 m sulla strada
+	for q in [[Vector3(25.6, 4.4, -6.3), Vector3(35.0, 4.6, -4.6), 0.9], [Vector3(35.0, 4.6, -4.6), Vector3(30.6, 4.2, 5.2), 1.0], [Vector3(30.6, 4.2, 5.2), Vector3(40.6, 4.4, 3.8), 0.9], [Vector3(35.0, 4.6, -4.6), Vector3(40.6, 4.4, 3.8), 0.8]]:
+		var n := int(q[0].distance_to(q[1]) / 0.55)
+		for i in n + 1:
+			var k := float(i) / n
+			var p: Vector3 = q[0].lerp(q[1], k) + Vector3.DOWN * q[2] * sin(k * PI)
+			_mesh(sfera, _m_lucine[i % 4], p, false)
+			if i < n:
+				var k2 := float(i + 1) / n
+				var p2: Vector3 = q[0].lerp(q[1], k2) + Vector3.DOWN * q[2] * sin(k2 * PI)
+				var c := CylinderMesh.new()
+				c.top_radius = 0.008
+				c.bottom_radius = 0.008
+				c.height = p.distance_to(p2)
+				c.radial_segments = 4
+				var f := _mesh(c, _ferro, (p + p2) * 0.5 + Vector3.UP * 0.08, false)
+				f.basis = Basis(Quaternion(Vector3.UP, (p2 - p).normalized()))
+		var o := OmniLight3D.new()
+		o.position = (q[0] + q[1]) * 0.5 + Vector3.DOWN * q[2] * 1.3
+		o.light_color = Color(1.0, 0.66, 0.30)
+		o.omni_range = 9.0
+		o.light_energy = 0.0
+		o.visible = false
+		o.set_meta(&"risveglio_ignora", true)
+		add_child(o)
+		_lucine.append(o)
+
+
+## Quanto sono accese le lucine (0-1).
+func accendi_lucine(k: float) -> void:
+	for m in _m_lucine:
+		m.emission_energy_multiplier = 5.0 * k
+	for o in _lucine:
+		o.light_energy = 3.2 * k
+		o.visible = k > 0.01
+
+
+var _v_torce := PackedVector4Array()
+
+
+## Quanto fuoco si specchia nell'acqua (0-1).
+func fuoco(k: float) -> void:
+	var v := _v_torce.duplicate()
+	for i in v.size():
+		v[i].w *= k
+	m_acqua.set_shader_parameter(&"torce", v)

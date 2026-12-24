@@ -87,7 +87,7 @@ void fragment() {
 		float r = length(v_r.xz - RAP_C); float ang = atan(v_r.z - RAP_C.y, v_r.x - RAP_C.x);
 		float sulv = smoothstep(9.8, 8.6, r) * smoothstep(-1.2, 1.0, v_r.y);
 		float c = abs(vn(vec2(ang * 7.0 + sin(v_r.y * 1.1) * 0.7, v_r.y * 0.35)) - 0.5);
-		em += vec3(1.0, 0.15, 0.025) * lava * sulv * (smoothstep(0.05, 0.0, c) * 7.0 * step(0.3, vn(vec2(ang * 5.0, v_r.y * 0.8))) + 0.25 * cav);
+		em += vec3(1.0, 0.15, 0.025) * lava * sulv * (smoothstep(0.035, 0.0, c) * 2.2 * step(0.3, vn(vec2(ang * 5.0, v_r.y * 0.8))) + 0.25 * cav);
 	}
 	EMISSION = em;
 }

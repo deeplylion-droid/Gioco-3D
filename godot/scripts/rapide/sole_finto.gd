@@ -86,6 +86,22 @@ func cadi() -> void:
 		caduto.emit())
 
 
+## Dopo il giro: qualcuno lo tira su, uno scatto alla volta, fino a mezzo sole. Una luce fioca.
+func torna_su() -> void:
+	_in_caduta = false
+	quota = -3.2
+	var tw := create_tween()
+	for i in 6:
+		tw.tween_interval(2.4)
+		tw.tween_callback(func() -> void:
+			_da = quota
+			_meta = quota + 0.75
+			_t = 0.0
+			scattato.emit(_meta))
+	tw.parallel().tween_property(self, ^"forza", 0.35, 12.0)
+	tw.parallel().tween_property(self, ^"notte", 0.55, 12.0)
+
+
 ## Un lampo dietro la tela, 0-1; [param posa] 1: il bambino tira la catena, 2: è in piedi.
 func lampo(quanto: float, posa := 0) -> void:
 	_lampo = quanto

@@ -53,8 +53,10 @@ void fragment() {
 	float z = texture(profondo, SCREEN_UV).r; vec4 pv = INV_PROJECTION_MATRIX * vec4(SCREEN_UV * 2.0 - 1.0, z, 1.0); float spesso = max(-pv.z / pv.w + VERTEX.z, 0.0);
 	float giu = spesso * abs(V.y); float vela = 1.0 - exp(-giu * 3.2);
 	vec3 fondo = vec3(0.0010, 0.0024, 0.0020) * (0.4 + rap_sole.w);
+	// (dove c'è lei l'acqua è lattiginosa: si vede il chiarore, non quello che c'è dentro)
 	float dl = length(vec3(v_r.xz - lei.xz, (v_r.y - lei.y) * 0.8));
 	fondo += vec3(1.0, 0.20, 0.56) * lei_luce * (1.5 * exp(-dl * dl * 0.60) + 0.32 * exp(-dl * 0.85)) * (0.70 + 0.6 * vn(v_r.xz * 2.7 + TIME * 0.35)) * smoothstep(0.05, 0.6, giu);
+	vela = mix(vela, 1.0 - exp(-giu * 22.0), clamp(lei_luce, 0.0, 1.0) * exp(-dl * dl * 0.12));
 	float al = clamp(f + (1.0 - f) * vela, 0.0, 1.0) * smoothstep(0.0, 0.03, spesso);
 	ALBEDO = vec3(0.0); ROUGHNESS = 0.25; SPECULAR = 0.0; NORMAL = normalize((VIEW_MATRIX * vec4(n, 0.0)).xyz);
 	EMISSION = (cr * f + fondo * vela * (1.0 - f)) / max(clamp(f + (1.0 - f) * vela, 0.0, 1.0), 0.02);

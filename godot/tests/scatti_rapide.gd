@@ -9,6 +9,13 @@ const VISTE := {   # occhio, mira, quota del sole, campo
 	"bivio": [Vector3(31.4, 1.1, -0.2), Vector3(41.0, 0.4, 7.4), 1.8, 75.0],
 	"cengia": [Vector3(32.1, 2.6, 9.4), Vector3(39.5, -0.6, 10.6), 1.3, 75.0],
 	"gola": [Vector3(30.6, -0.1, 24.0), Vector3(36.5, 0.0, 17.0), 0.6, 75.0],
+	"lez_4": [Vector3(12.2, 1.7, -0.9), Vector3(14.25, -0.55, -0.75), 4.2, 4.6], "lez_7": [Vector3(12.2, 1.7, -0.9), Vector3(14.25, -0.55, -0.75), 4.2, 7.1],
+	"lez_9": [Vector3(12.2, 1.7, -0.9), Vector3(14.25, -0.55, -0.75), 4.2, 9.4], "lez_3": [Vector3(12.2, 1.7, -0.9), Vector3(14.25, -0.55, -0.75), 4.2, 2.8],
+	"tra_3": [Vector3(21.6, 1.4, -3.6), Vector3(26.0, -1.2, -2.0), 3.2, 3.0], "tra_4": [Vector3(21.6, 1.4, -3.6), Vector3(24.8, -1.0, -2.4), 3.2, 1.5], "tra_5": [Vector3.ZERO, Vector3.ZERO, 3.2, 3.2],
+	"fen": [Vector3(32.1, 2.6, 9.4), Vector3(38.9, -0.9, 11.2), 1.3, 0.0], "agn": [Vector3(31.0, 1.1, -0.3), Vector3(40.8, 0.2, 7.0), 1.8, 0.0],
+	"not_0": [Vector3(24.0, -0.8, 25.6), Vector3(17.0, 0.4, 19.0), 0.1, 0.35], "not_1": [Vector3(24.0, -0.8, 25.6), Vector3(17.0, 0.4, 19.0), 0.1, 5.1], "not_2": [Vector3(17.4, -1.4, 25.2), Vector3(26.0, -1.6, 26.6), 0.1, 7.6],
+	"giro_2": [Vector3.ZERO, Vector3.ZERO, 0.0, 2.4], "giro_7": [Vector3.ZERO, Vector3.ZERO, 0.0, 8.0], "giro_12": [Vector3.ZERO, Vector3.ZERO, 0.0, 16.35], "giro_14": [Vector3.ZERO, Vector3.ZERO, 0.0, 17.7], "giro_15": [Vector3.ZERO, Vector3.ZERO, 0.0, 18.85],
+	"giro_19": [Vector3.ZERO, Vector3.ZERO, 0.0, 22.0], "giro_30": [Vector3.ZERO, Vector3.ZERO, 0.0, 33.4], "balcone": [Vector3(4.6, 5.2, -3.2), Vector3(22.0, 0.0, 6.0), 0.0, 60.0],
 	"alto": [Vector3(2.0, 24.0, 34.0), Vector3(23.0, -2.0, 9.0), 4.2, 70.0],
 }
 
@@ -46,8 +53,57 @@ func _run() -> void:
 		var v: Array = VISTE[n]
 		z.sole.metti(v[2])
 		cam.fov = float(Grafica.valore("fov"))
-		cam.look_at_from_position(v[0], v[1])
+		if v[0] != v[1]:
+			cam.look_at_from_position(v[0], v[1])
+		z.lei.mostra(false)
+		z.luce_di_scena(Vector3.ZERO, 0.0, 0.0)
+		if n.begins_with("lez"):
+			z.lezione.a(v[3])
+		var g := z.giro
+		z.traghetto.set_physics_process(false)
+		z.guscio.accendi_lucine(0.0)
+		cam.fov = 26.0 if n == "fen" else cam.fov
+		z.agnellino.set_process(false)
+		z.fenicotteri.set_process(n != "fen")
+		if n.begins_with("tra"):
+			z.traghetto.fase = [0, 0, 0, TraghettoRapide.Fase.SPINGE, TraghettoRapide.Fase.OFFRE, TraghettoRapide.Fase.VIAGGIO][int(n.get_slice("_", 1))]
+			z.traghetto._t = v[3]
+			z.traghetto._k = {"tra_3": 0.45, "tra_4": 0.0, "tra_5": 0.4}[n]
+			z.traghetto._metti()
+		if n == "fen":
+			z.fenicotteri._t = 1.0
+			z.fenicotteri._yaw = z.fenicotteri._verso(v[0])
+		if n == "agn":
+			z.agnellino.bambino.visible = true
+		if n.begins_with("not") or n.begins_with("giro") or n == "balcone":
+			z.sole.metti(-3.4, 1.0)
+			z.sole.forza = 0.06
+			if n == "not_0":
+				z.sole.metti(0.1)
+				z.sole.quota = -1.2
+			RegiaLuce.imposta_stato(&"rapide", &"morta", 0.0)
+			g._notte(v[3] if n.begins_with("not") else 30.0)
 		for i in 10:
+			if n.begins_with("tra"):
+				z.traghetto._scena(1.0)
+				if n == "tra_5":
+					var c := z.traghetto.gommone.global_position
+					z.traghetto.gommone.dito = Vector3(0.12, 0.2, 1.0)
+					cam.look_at_from_position(c + Vector3(-0.3, 1.8, 0.1), c + Vector3(0.12, 0.1, 0.0))
+			if n == "fen":
+				z.fenicotteri.a_braccio(v[0], 0.0)
+			if n.begins_with("giro"):
+				g.metti(v[3])
+				z.guscio.accendi_lucine(1.0 if v[3] > 21.1 and v[3] < 27.4 else 0.0)
+				var e := g.posto() + Vector3.UP * 1.6
+				var m := g.gommone.global_transform * Vector3(0, 0.95, 2.2)
+				if v[3] > 21.1 or v[3] < 3.0:
+					m = e + (g.gommone.global_basis * Vector3(0, -0.12, 1.0))
+				if v[3] > 27.4:
+					m = g.gommone.global_transform * Vector3(1.2, 0.7, 1.5)
+				cam.look_at_from_position(e, m)
+			if n.begins_with("lez"):
+				z.lezione.a(v[3])
 			await get_tree().process_frame
 			z._process(1.0)
 		await RenderingServer.frame_post_draw

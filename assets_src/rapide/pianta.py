@@ -34,8 +34,8 @@ PEDANA = {'x': [6.8, 11.6], 'z': [-2.6, 4.8], 'y': 0.6}
 # la corsa: dal gommone, un giro e quattro decimi nel gorgo, fuori sotto gli scogli, il salto, il fondo del nastro
 corsa = [[17.4, 25.2, -2.6], [14.2, 21.6, -2.6], [13.4, 18.2, -2.6], [14.6, 14.4, -2.6]]
 for i in range(0, 50): corsa.append(pol(180 + i*10, 4.2) + [-2.6])
-corsa += [[26.6, 7.0, -2.6], [29.4, 4.6, -2.62], [33.2, 1.0, -2.65], [34.0, -2.2, -2.7], [33.4, -5.2, -2.75], [32.4, -7.6, -5.8], [28.0, -8.8, -5.9]]
-NASTRO = {'da': [28.0, -5.8, -8.8], 'a': [5.9, 3.6, -8.8]}
+corsa += [[26.6, 7.0, -2.6], [29.4, 4.6, -2.62], [33.2, 1.0, -2.65], [34.0, -2.2, -2.7], [33.7, -5.4, -2.75], [33.0, -7.6, -5.4], [31.6, -9.6, -5.9], [28.0, -10.05, -5.9]]
+NASTRO = {'da': [28.0, -5.9, -10.05], 'a': [5.9, 3.6, -10.05]}
 d = SOLE; f = F0['p']; L = math.dist(d, f)
 agn = [round(d[0]+(f[0]-d[0])/L*2.5, 3), round(d[1]+(f[1]-d[1])/L*2.5, 3)]
 out = {'C': C, 'SOLE': SOLE, 'FONDE': FONDE, 'PICC': PICC, 'CUBO': CUBO, 'ALTA': ALTA, 'BASSA': BASSA, 'GOLA': GOLA, 'INGRESSO': INGRESSO,

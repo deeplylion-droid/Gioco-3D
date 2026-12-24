@@ -58,7 +58,7 @@ sud = ss(100, 118, A)*ss(176, 160, A); G = G*(1-sud)+sud*np.minimum(1.6, -3.2+4.
 ovest = np.where((XX < 12.5) & (ZZ > 5.4) & (np.abs(A) > 150), 1.0, 0.0); G = np.where(ovest > 0, np.maximum(G, 0.2+1.8*ss(5.4, 8, ZZ)*n1), G).astype(f32)
 # il walk: scogli, spiaggia, gola -> quota dove si cammina (NaN altrove)
 W = np.full(XX.shape, np.nan, f32); W[piano] = G[piano]; m = (dg < 1.35) & (A > 20); W[m] = qg[m]
-tutti = P.CUBO+P.ALTA
+tutti = P.CUBO+P.ALTA+[{'n': 'agn', 'p': P.agn, 'y': 0.30, 'r': 0.75}]     # lo scoglio dell'agnellino, davanti al sole
 # ---------------------------------------------------------------- blocchi e strati (3D), a fette
 cel = []
 for passo, seme in ((1.15, 1), (0.42, 2)):
@@ -76,7 +76,7 @@ def rotta(px, py, pz):             # quanto la superficie esce (+) o rientra (-)
     return out.astype(f32)
 vol = np.empty((nx, ny, nz), f32)
 # i gradini per risalire dall'acqua: (sotto la cima, raggio, giro)
-GRADINI = {k: ((0.52, 0.50, 0.0), (1.08, 0.55, 0.9)) for k in ('R1', 'R2', 'R4', 'R5')}; GRADINI['R3'] = ((0.52, 0.55, 0.0),); GRADINI['F0'] = ((0.55, 0.6, 0.0), (1.0, 0.6, 0.8))
+GRADINI = {k: ((0.52, 0.50, 0.0), (1.08, 0.55, 0.9)) for k in ('R1', 'R2', 'R4', 'R5')}; GRADINI['R2'] = ((0.52, 0.50, 2.75), (1.08, 0.55, 3.5)); GRADINI['R3'] = ((0.52, 0.55, 0.0),); GRADINI['F0'] = ((0.55, 0.6, 0.0), (1.0, 0.6, 0.8))
 raggio_v = lambda y: 1.75+(8.7-1.75)*np.power(np.clip((8.0-y)/9.0, 0, 1.6), 1.18)
 bordo_v = 7.6+0.8*(rumore(np.cos(np.radians(A))*3, 0, np.sin(np.radians(A))*3, 1.0, 9)-0.3)
 coste = 0.45*(rumore(np.cos(np.radians(A))*4, 0, np.sin(np.radians(A))*4, 1.0, 5)-0.5)*2
@@ -89,7 +89,7 @@ for k in range(64):
     massi.append((*P.pol(t, rr), float(np.interp(t, ta, qa))+0.5, r, r*r3.uniform(0.8, 1.7), r3.uniform(0, 6)))
 corsa = [(q[0], q[2], q[1]) for q in P.corsa]
 canale_fuori = [c for c in corsa[:5]]+[corsa[53]]+corsa[54:59]
-d_can1, q_can1 = seg(XX, ZZ, corsa[:4]+[(16.4, -2.6, 12.6)]); d_can2, q_can2 = seg(XX, ZZ, [(24.6, -2.6, 8.6)]+corsa[54:59]+[(32.6, -2.75, -9.0)])
+d_can1, q_can1 = seg(XX, ZZ, corsa[:4]+[(16.4, -2.6, 12.6)]); d_can2, q_can2 = seg(XX, ZZ, [(24.6, -2.6, 8.6)]+corsa[54:59]+[(33.0, -4.6, -9.0)])
 def fondo(y):                       # tutto a questa quota
     d = (y-G)*0.62
     # i fianchi pesano meno: gradiente grande dove G sale di colpo
@@ -141,6 +141,8 @@ for j, y in enumerate(ys):
     arco = 1.05*np.sqrt(np.clip(1-max((y-1.3)/1.45, 0)**2, 0, 1)) if y < 2.75 else np.full_like(dgal, 0)
     d = smax(d, -np.maximum(dgal-arco, qgal-y), 0.12) if y < 2.8 else d
     pd = P.PEDANA; c = np.maximum(np.maximum(np.maximum(pd['x'][0]-0.1-XX, XX-pd['x'][1]), np.maximum(pd['z'][0]-ZZ, ZZ-pd['z'][1])), np.maximum(pd['y']-0.42-y, y-6)); d = smax(d, -c, 0.1)
+    # la terrazza in cima al nastro: roccia tagliata piana, da cui si rivede tutto
+    if y > 3.3: d = smax(d, -np.maximum(np.maximum(XX-6.9-0.3*n1, ZZ-1.2-0.6*n1), 3.55-y), 0.1)
     vol[:, j, :] = d
 dico('forma')
 W[(XX > 0) & (dgal < 1.0) & (XX < 7)] = np.nan_to_num(qgal[(XX > 0) & (dgal < 1.0) & (XX < 7)])

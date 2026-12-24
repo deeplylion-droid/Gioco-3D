@@ -28,9 +28,9 @@ static func scheda(stato: StringName) -> SchedaLuce:
 		_:
 			s.classe = SchedaLuce.Classe.B
 			s.grado = &"notte"
-			s.alto = Color(0.035, 0.055, 0.085)
-			s.basso = Color(0.060, 0.018, 0.010)
-			s.energia = 0.8
+			s.alto = Color(0.075, 0.115, 0.17)
+			s.basso = Color(0.15, 0.045, 0.02)
+			s.energia = 1.2
 			s.esposizione = 1.35
 			s.contrasto = 1.08
 			s.nebbia = 0.007

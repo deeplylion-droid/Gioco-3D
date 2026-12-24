@@ -14,8 +14,16 @@ const TAPPE := [
 	[&"ingresso", Vector3(0.6, 0, 0), 1.6, 5.0], [&"pedana", Vector3(9.6, 0.6, 1.2), 2.6, 4.2], [&"passata_a", Vector3(19.3, -0.1, -1.7), 1.2, 3.2],
 	[&"r5", Vector3(21.6, -0.2, -3.6), 1.3, 3.2], [&"bivio", Vector3(31.5, -0.5, -0.1), 1.9, 1.8], [&"meta", Vector3(35.0, 0.0, 9.0), 4.6, 1.3],
 	[&"gola", Vector3(35.8, -0.9, 17.4), 1.7, 0.6], [&"gomito", Vector3(31.0, -1.8, 24.2), 1.7, 0.1], [&"fondo", Vector3(21.6, -2.7, 27.0), 1.8, 0.1]]
+## Le ripartenze: [ordine, dove si riparte (R), verso dove si guarda, quanto è grande l'area]. Ordini 81-87 (col ×10 del regista).
+const RIPARTENZE := [
+	[81, Vector3(0.8, 0, 0), Vector3(3, 0, 0), Vector3(1.2, 2.4, 2.0)], [82, Vector3(8.4, 0.6, 2.6), Vector3(20, 0, -1), Vector3(3.0, 2.4, 4.0)],
+	[83, Vector3(21.6, -0.2, -3.6), Vector3(31, 0, 0), Vector3(1.8, 2.0, 1.8)], [84, Vector3(31.4, -0.5, -0.1), Vector3(41, 0, 8), Vector3(2.6, 2.0, 2.6)],
+	[85, Vector3(35.8, -0.9, 17.2), Vector3(31, -1, 24), Vector3(2.6, 2.4, 2.0)], [86, Vector3(22.4, -2.6, 27.0), Vector3(17, -2, 25), Vector3(1.6, 2.4, 2.4)],
+	[87, Vector3(4.0, 3.62, -8.6), Vector3(0.5, 3.6, -7), Vector3(4.0, 2.4, 3.0)]]
 const SATURAZIONE := 1.48
 
+## Vero: si costruisce un pezzo a fotogramma (dietro la porta chiusa), senza fermare il gioco.
+var a_pezzi := false
 var guscio: GuscioRapide
 var sole: SoleFinto
 ## Nome della pozza -> AcquaDiLei (&"laguna_a", &"laguna_b", &"D1", &"D2", &"S1"...).
@@ -23,6 +31,19 @@ var specchi := {}
 ## Nome della pozza -> WaterTank (solo quelle della gola si svuotano).
 var vasche := {}
 var progresso := -1
+## Lei nelle scene (una sola per la zona) e le scene.
+var lei: LeiRapide
+var lezione: LezioneSale
+var _scena_luce := Vector4.ZERO
+var _scena_quiete := 0.0
+var _in_scena := false
+var _luce_ora := Vector4.ZERO
+var traghetto: TraghettoRapide
+var fenicotteri: FenicotteriRapide
+var agnellino: AgnellinoRapide
+var gola: GolaRapide
+var giro: GiroRapide
+var _t_pedana := 0.0
 var _env: Environment
 var _in_acqua := 0.0
 var _attesa := 4.0
@@ -34,17 +55,90 @@ func _ready() -> void:
 	add_child(guscio)
 	add_child(LuciRapide.zona())
 	RegiaLuce.imposta_stato(&"rapide", &"viva", 0.0)
-	guscio.prima_parte()
-	_acque()
+	for f: Callable in [guscio._materiali, guscio._roccia, guscio._corpo, guscio._tela, guscio._acqua, guscio._pedana, guscio._soffitto, _acque]:
+		f.call()
+		if a_pezzi:
+			await get_tree().process_frame
 	await get_tree().physics_frame
 	await get_tree().physics_frame
-	guscio.seconda_parte()
-	_specchi()
+	for f: Callable in [guscio._torce, guscio.lucine, guscio._giungla, _specchi]:
+		f.call()
+		if a_pezzi:
+			await get_tree().process_frame
 	sole = SoleFinto.new()
 	sole.name = "Sole"
 	sole.materiali = guscio.materiali_cielo()
 	add_child(sole)
+	lei = LeiRapide.new()
+	lei.name = "LeiRapide"
+	add_child(lei)
+	lezione = LezioneSale.new()
+	lezione.name = "LezioneSale"
+	add_child(lezione)
+	lezione.prepara(self)
+	traghetto = TraghettoRapide.new()
+	fenicotteri = FenicotteriRapide.new()
+	agnellino = AgnellinoRapide.new()
+	gola = GolaRapide.new()
+	giro = GiroRapide.new()
+	for q in [[traghetto, "Traghetto"], [fenicotteri, "Fenicotteri"], [agnellino, "Agnellino"], [gola, "Gola"], [giro, "Giro"]]:
+		(q[0] as Node).name = q[1]
+		add_child(q[0])
+		q[0].call(&"prepara", self)
+	_ripartenze()
 	pronta.emit()
+
+
+func _ripartenze() -> void:
+	add_to_group(&"persist")
+	for q in RIPARTENZE:
+		var c := Checkpoint.new()
+		c.name = "Ripartenza%d" % q[0]
+		c.order = q[0]
+		var f := CollisionShape3D.new()
+		var b := BoxShape3D.new()
+		b.size = q[3]
+		f.shape = b
+		f.position = Vector3.UP * q[3].y * 0.5
+		c.add_child(f)
+		var m := Marker3D.new()
+		m.name = "Ripartenza"
+		c.add_child(m)
+		c.spawn_point = m
+		c.position = q[1]
+		add_child(c)
+		var v: Vector3 = q[2] - q[1]
+		m.position = Vector3.UP * 0.05
+		m.basis = Basis.looking_at(Vector3(v.x, 0, v.z).normalized(), Vector3.UP)
+
+
+func save_state() -> Dictionary:
+	return {"progresso": progresso, "sole": sole.quota if sole else 5.0, "notte": sole.notte if sole else 0.0, "lezione": lezione.fatta, "traghetto": traghetto.fase == TraghettoRapide.Fase.FINITO,
+			"sesto": fenicotteri.fatto, "gola": gola.stato.duplicate(), "giro": giro.fase == GiroRapide.Fase.FATTO, "agnellino": agnellino.fase == AgnellinoRapide.Fase.ANDATO}
+
+
+func load_state(d: Dictionary) -> void:
+	if sole == null:
+		await pronta
+	progresso = int(d.get("progresso", -1))
+	lezione.fatta = bool(d.get("lezione", false))
+	if lezione.fatta and lezione.pallone:
+		lezione.pallone.visible = false
+	if bool(d.get("traghetto", false)):
+		traghetto.finito()
+	fenicotteri.fatto = bool(d.get("sesto", false))
+	for k in d.get("gola", {}):
+		if d["gola"][k] == &"chiusa" or String(d["gola"][k]) == "chiusa":
+			(vasche[StringName(k)] as WaterTank).fill = 0.0
+	if bool(d.get("agnellino", false)):
+		agnellino.fase = AgnellinoRapide.Fase.ANDATO
+		agnellino.bambino.visible = false
+	if bool(d.get("giro", false)):
+		sole.metti(1.3, 0.55)
+		sole.forza = 0.35
+		giro.gia_fatto()
+	else:
+		sole.metti(float(d.get("sole", 5.0)))
 
 
 # --- L'acqua -------------------------------------------------------------------------------------------------------
@@ -176,7 +270,19 @@ func _physics_process(delta: float) -> void:
 	if p == Vector3.INF or not AABB(Vector3(-1, -7, -11), Vector3(48, 17, 46)).has_point(p):
 		return
 	_avanza(p)
-	_mente(p, delta)
+	if giro.fase == GiroRapide.Fase.NIENTE and (gola.chiuse() == 4 or (progresso >= TAPPE.size() - 1 and Vector2(p.x - 17.4, p.z - 25.2).length() < 3.4)):
+		giro.comincia()
+	if giro.fase != GiroRapide.Fase.NIENTE:
+		return
+	# la regola prima del rischio: chi si affaccia dalla pedana, dopo un respiro, la vede da lei
+	if not lezione.fatta and p.x > 10.2 and p.x < 13.4:
+		_t_pedana += delta
+		if _t_pedana > 2.5 or p.x > 11.8:
+			lezione.parte()
+	if lezione.t >= 0.0 or _in_scena:
+		_attesa = maxf(_attesa, 5.0)
+	else:
+		_mente(p, delta)
 	_scrivi_lei()
 
 
@@ -237,6 +343,37 @@ func specchio_vicino(p: Vector3, entro := 3.0) -> AcquaDiLei:
 	return meglio
 
 
+## Una scena muove la luce di lei da sé: dove (R), quanto, quanto si ferma l'acqua (le fiammelle tornano intere). Quanto 0: basta.
+func luce_di_scena(dove: Vector3, quanto: float, quiete: float) -> void:
+	_scena_luce = Vector4(dove.x, dove.y, dove.z, quanto)
+	_scena_quiete = quiete
+	_scrivi_lei()
+
+
+## Vero se nessun'altra scena usa lei (e lo specchio in corso si può lasciare). Chi lo chiede e riceve vero la prende.
+func libera_scena() -> bool:
+	if lezione.t >= 0.0 or _in_scena:
+		return false
+	var a := AcquaDiLei.chi_la_usa()
+	if a and a.fase >= AcquaDiLei.Fase.ESCE and a.fase != AcquaDiLei.Fase.CALMA:
+		return false
+	if a:
+		a.lascia()
+	_in_scena = true
+	return true
+
+
+func chiudi_scena() -> void:
+	_in_scena = false
+	lei.mostra(false)
+	luce_di_scena(Vector3.ZERO, 0.0, 0.0)
+
+
+## Dove sta la sua luce adesso (R) e quanta (w).
+func luce_adesso() -> Vector4:
+	return _luce_ora
+
+
 ## La luce di lei negli shader dell'acqua e della roccia.
 func _scrivi_lei() -> void:
 	var a := AcquaDiLei.chi_la_usa()
@@ -247,10 +384,42 @@ func _scrivi_lei() -> void:
 		dove = to_local(AcquaDiLei._luce.global_position)
 		k = AcquaDiLei._luce.light_energy / AcquaDiLei.LUCE_SOTTO
 		quiete = 1.0 if a.fase in [AcquaDiLei.Fase.SPEGNE, AcquaDiLei.Fase.SILENZIO] else 0.0
+	if _scena_luce.w > 0.0:
+		dove = Vector3(_scena_luce.x, _scena_luce.y, _scena_luce.z)
+		k = _scena_luce.w
+		quiete = _scena_quiete
+	_luce_ora = Vector4(dove.x, dove.y, dove.z, k)
 	for m in [guscio.m_acqua, guscio.m_roccia]:
 		m.set_shader_parameter(&"lei", dove)
 		m.set_shader_parameter(&"lei_luce", k)
 	guscio.m_acqua.set_shader_parameter(&"mosso", quiete)
+
+
+## Un rumore vicino a una pozza della spiaggia (lo zoccolo dell'agnellino): la sua luce va lì.
+func chiama_a(p: Vector3) -> void:
+	if _in_scena or AcquaDiLei.chi_la_usa() != null:
+		return
+	var a := specchio_vicino(p, 4.0)
+	if a:
+		a.chiama()
+
+
+## L'ultimo tratto del giro: le fiamme si rialzano, l'acqua cade da ogni parte. Poi si spegne tutto di nuovo.
+func festa(accesa: bool) -> void:
+	var tw := create_tween()
+	tw.tween_method(func(k: float) -> void:
+		for f in guscio.fiamme:
+			f.set_instance_shader_parameter(&"aria", k)
+		guscio.fuoco(k)
+		guscio.accendi_lucine(k), 0.0 if accesa else 1.0, 1.0 if accesa else 0.0, 0.5 if accesa else 2.0)
+
+
+## In cima: le rapide sono piene, rosa da sotto; e dietro la tela, uno scatto alla volta, qualcuno tira su il sole.
+func dopo_il_giro() -> void:
+	sole.torna_su()
+	# lei è tornata nella laguna: il rosa da sotto, e i cinque fenicotteri del colore giusto
+	luce_di_scena(Vector3(20.5, -1.5, -2.6), 0.9, 0.0)
+	fenicotteri.tutti_rosa = true
 
 
 # --- Il colore del tramonto ------------------------------------------------------------------------------------------
