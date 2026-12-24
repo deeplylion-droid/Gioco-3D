@@ -1016,3 +1016,6 @@ Alla ripartenza, nell'ordine:
   e0fbd9ec) e meccaniche A (2950a493: SensoDiLei, WaterMix.VIVA, LanternaViva, classi dei bersagli). Show-vasca: posto confermato, ReteShow provato
   su 5512 stati. Strumento: strumenti/porta.py <squadra> <branch|sha> "<riga>" [--ci] [--spingi]. Mancano ancora i documenti di apertura,
   tunnel_finale, rapide, show_quinte, jilly_corpo, racconto, tecnica, ricerca.
+- 24 Dec 20:35 UTC: squadre show-quinte e tecnica create (22 in tutto). Unite: post-camera A (LUT, i neri tornano visibili), atmosfera A (autoload Nave).
+  Fulmine: Nave decide, Tempesta (luce) disegna. Mandate all'utente sei prime prove (menu, Jilly, sala, inseguimento). Mancano i documenti di apertura,
+  tunnel_finale, rapide, jilly_corpo, racconto, tecnica, ricerca: appena arrivano, squadre apertura, tunnel, rapide, jilly-corpo.

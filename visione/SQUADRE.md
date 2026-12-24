@@ -27,3 +27,5 @@ Base comune: lavoro/stupore. Messaggi con mcp__claude-code-remote__send_message 
 
 Raccordi fra zone nuove che tengo io: show-quinte entra nella vasca in (−48; +2,6; +21,5), fascia libera z 21,5…30,9, x −66…−30; la vasca esce in
 (−36; −3,2; +4) guardando a sud, verso il deposito dei premi (squadra tecnici).
+| show-quinte | session_01678uB8e6yyCo3mjL48cc22 | lavoro/show-quinte | show_quinte.md |
+| tecnica | session_01678uB4LWTGAD2WWY8gkYFR | lavoro/tecnica | tecnica.md |
