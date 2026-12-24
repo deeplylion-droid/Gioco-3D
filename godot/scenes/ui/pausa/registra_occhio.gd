@@ -17,6 +17,8 @@ func _ready() -> void:
 
 func _frames(n: int) -> void:
 	for i in n:
+		if not is_inside_tree():
+			return
 		await get_tree().process_frame
 
 
