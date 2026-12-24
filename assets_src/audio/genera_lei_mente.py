@@ -114,6 +114,12 @@ def main():
         salva('effetti', f'gomma_cade_{k + 1:02d}', limiter(tonfo(g(2432 + k), True), -3), loudness=-22.0, nota=NOTA + 'un gonfiabile grande che cade')
     salva('effetti', 'gomma_tocca', limiter(tonfo(g(2435), False), -4), loudness=-28.0, nota=NOTA + 'una paperella che saltella')
 
+    # un'unghia sul vetro dell'oblò
+    n = n_of(0.35)
+    a = np.arange(n) / SR
+    v = sum(np.sin(2 * np.pi * f * a) * np.exp(-a * d) * q for f, d, q in ((2150, 60, 1.0), (3420, 85, .5), (5230, 120, .25), (410, 45, .6)))
+    salva('lei', 'vetro_colpetto', limiter(m1(reverb(f32(lp(v, 5200, 2)), ir_sala(), wet=0.12, dry=1.0, tail=True)), -4), loudness=-28.0, nota=NOTA + "un'unghia sul vetro")
+
 
 if __name__ == '__main__':
     main()

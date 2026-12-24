@@ -145,6 +145,7 @@ const SUONI := {
 	&"ui_scatto": ["res://audio/interfaccia/ui_scatto.ogg"],
 	&"vasca_svuotata": ["res://audio/effetti/vasca_svuotata.ogg"],
 	&"vento_loop": ["res://audio/ambiente/vento_loop.ogg"],
+	&"vetro_colpetto": ["res://audio/lei/vetro_colpetto.ogg"],
 	&"zaino_aspira_fine": ["res://audio/giocatore/zaino_aspira_fine.ogg"],
 	&"zaino_aspira_inizio": ["res://audio/giocatore/zaino_aspira_inizio.ogg"],
 	&"zaino_aspira_loop": ["res://audio/giocatore/zaino_aspira_loop.ogg"],

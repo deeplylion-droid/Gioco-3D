@@ -2399,6 +2399,16 @@
   "lufs": -16.5,
   "lufs_max": -12.0
  },
+ "lei/vetro_colpetto": {
+  "file": "res://audio/lei/vetro_colpetto.ogg",
+  "canali": 1,
+  "durata": 4.565,
+  "loop": false,
+  "fonte": "sintesi",
+  "nota": "la mente di lei (24 dicembre), sintesi del progetto: un'unghia sul vetro",
+  "lufs": -28.9,
+  "lufs_max": -16.3
+ },
  "musica/polaroid_chiudi": {
   "file": "res://audio/musica/polaroid_chiudi.ogg",
   "canali": 1,

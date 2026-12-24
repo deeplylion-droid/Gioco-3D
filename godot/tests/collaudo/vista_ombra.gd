@@ -97,7 +97,7 @@ func _run() -> void:
 		var ok := 0
 		var storti := ""
 		for p in palline:
-			var q := cam.unproject_position(p)
+			var q := cam.unproject_position(p) * Vector2(foto.get_size()) / get_viewport().get_visible_rect().size
 			var piu := 0.0
 			for x in range(-3, 4):
 				for y in range(-3, 4):

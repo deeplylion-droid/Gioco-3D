@@ -16,6 +16,7 @@ extends Node
 ## PER LE ZONE NUOVE
 ##   Lei.specchio(&"rapide_3", &"rapide", acqua, marker, {&"rapide_2": 7.0}, [riparo, riparo])   acqua: AcquaDiLei
 ##   Lei.guida[&"rapide"] = true     da qui viene quando sente, non a tempo; falso: torna la 0.6.1
+##   Lei.guida[&"sala"] = &"sole"    qui viene solo quando crede di essere sola
 ##   I ripari sono punti asciutti (nel mondo): senza un riparo raggiungibile nell'avviso lei non viene.
 ##   La zona è quella dello specchio più vicino al giocatore, o Lei.zona se la imposti tu.
 
@@ -106,6 +107,7 @@ func azzera() -> void:
 	c.racconta = _annota
 	c.semina(randi())
 	cervello = c
+	guida.clear()
 	_occupato.clear()
 	_segni.clear()
 	diario.clear()
@@ -168,6 +170,9 @@ func sguardo(m: MedusaAffacciata, camera: Vector3) -> Vector3:
 	for o in occhi:
 		if o._medusa == m and o.acceso:
 			return camera if o.visto else o.mira
+	var qui := _dove_ti_ha_preso(m, camera)
+	if qui.is_finite():
+		return qui
 	if not attiva or not m.sguardo_in_ritardo:
 		return camera
 	var cam := get_viewport().get_camera_3d()
@@ -180,6 +185,24 @@ func sguardo(m: MedusaAffacciata, camera: Vector3) -> Vector3:
 		q = s[1]
 	m.set_meta(&"sguardo_fermo", q)
 	return q
+
+
+## Quando ripassi vicino a dove ti ha preso, per tre secondi guarda quel punto e non te. Una volta per punto.
+func _dove_ti_ha_preso(m: MedusaAffacciata, camera: Vector3) -> Vector3:
+	if not _RICORDI.acceso(&"dove_ti_ha_preso") or not m.is_visible_in_tree():
+		return Vector3.INF
+	for i in _RICORDI.prese.size():
+		var k := StringName("preso_%d" % i)
+		var p := Vector3(_RICORDI.prese[i][0], _RICORDI.prese[i][1] + 0.4, _RICORDI.prese[i][2])
+		if _RICORDI.risposte.has(k) or p.distance_to(camera) > 8.0 or p.distance_to(m.global_position) > 14.0:
+			continue
+		if not m.has_meta(&"ricorda_da"):
+			m.set_meta(&"ricorda_da", _orologio)
+		if _orologio - float(m.get_meta(&"ricorda_da")) < 3.0:
+			return p
+		m.remove_meta(&"ricorda_da")
+		_RICORDI.risposto(k)
+	return Vector3.INF
 
 
 # --- Per le altre squadre -----------------------------------------------------------------------------------------------
@@ -198,6 +221,13 @@ func specchio(id: StringName, z: StringName, acqua: AcquaDiLei, marker: Node3D, 
 	r.assign(ripari)
 	cervello.aggiungi_specchio(id, z, marker.global_position, tipo, vicini, r)
 	_corpi[id] = {"acqua": acqua, "marker": marker}
+	_ascolta_il_corpo(acqua)
+	marker.tree_exiting.connect(func() -> void:
+		_corpi.erase(id)
+		cervello.togli_specchio(id), CONNECT_ONE_SHOT)
+
+
+func _ascolta_il_corpo(acqua: AcquaDiLei) -> void:
 	if not acqua.has_meta(&"mente"):
 		acqua.set_meta(&"mente", true)
 		acqua.presa.connect(func() -> void: _esito = &"presa")
@@ -205,9 +235,16 @@ func specchio(id: StringName, z: StringName, acqua: AcquaDiLei, marker: Node3D, 
 		acqua.tornata_sotto.connect(func() -> void:
 			if _esito == &"":
 				_esito = &"tornata")
-	marker.tree_exiting.connect(func() -> void:
-		_corpi.erase(id)
-		cervello.togli_specchio(id), CONNECT_ONE_SHOT)
+
+
+## Dà un corpo a uno specchio che c'è già in specchi.json.
+func lega(id: StringName, acqua: AcquaDiLei, marker: Node3D) -> void:
+	if not cervello.specchi.has(id):
+		push_warning("Lei: specchio sconosciuto %s" % id)
+		return
+	_corpi[id] = {"acqua": acqua, "marker": marker}
+	_ascolta_il_corpo(acqua)
+	marker.tree_exiting.connect(func() -> void: _corpi.erase(id), CONNECT_ONE_SHOT)
 
 
 # --- Il passo -----------------------------------------------------------------------------------------------------------
@@ -249,6 +286,7 @@ func _pensa(g: Player, dt: float) -> void:
 	l.giocatore = g.global_position
 	l.zona = _zona_di(g.global_position)
 	l.bloccata = _bloccata(g, l.zona)
+	l.solo_sole = guida.get(l.zona) is StringName and guida[l.zona] == &"sole"
 	l.permesso = Regista.chiedi(&"lei")
 	l.respiro = Regista.stato == Regista.Stato.RESPIRO
 	l.la_vede = _scena == null or not is_instance_valid(_scena) or g.camera.is_position_in_frustum(AcquaDiLei._lei.global_position + Vector3.UP * 1.4)
@@ -280,7 +318,7 @@ func _zona_di(p: Vector3) -> StringName:
 
 ## Adesso non può venire. Dove la guida è spenta resta l'orecchio: si volta, ma i corpi fanno come prima.
 func _bloccata(g: Player, z: StringName) -> bool:
-	if GameState.luci != GameState.Luci.BLACKOUT or not g.input_enabled or not _occupato.is_empty() or not guida.get(z, false):
+	if GameState.luci != GameState.Luci.BLACKOUT or not g.input_enabled or not _occupato.is_empty() or not _guidata(z):
 		return true
 	if Regista.stato == Regista.Stato.COPIONE:
 		return true
@@ -291,6 +329,11 @@ func _bloccata(g: Player, z: StringName) -> bool:
 		if _corpi.has(id):
 			return (_corpi[id].acqua as AcquaDiLei).bambino_in_vista()
 	return false
+
+
+func _guidata(z: StringName) -> bool:
+	var v: Variant = guida.get(z, false)
+	return v is StringName or v == true
 
 
 func _esegui(o: Dictionary) -> void:

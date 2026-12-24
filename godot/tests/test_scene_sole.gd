@@ -44,6 +44,7 @@ func _lastra(da: Vector3, a: Vector3) -> void:
 ## Da capo: la mente fresca, silenzio da mezzo minuto.
 func _zitto(scena: String) -> void:
 	Lei.azzera()
+	Lei.guida[&"prova"] = &"sole" if scena == "il_sorriso" else true
 	Lei.umore = CervelloLei.Umore.COMPAGNA
 	Lei.cervello.scene = [{"id": scena, "zone": ["prova"], "durata": 20.0 if scena == "io_e_te" else 14.0}]
 	Lei.cervello.tempo = 700.0

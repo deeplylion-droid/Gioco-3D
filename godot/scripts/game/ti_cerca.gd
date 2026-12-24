@@ -54,6 +54,8 @@ var faro: LuceOcchio
 ## I giocattoli della fila (StaticBody3D) e dove stavano.
 var fila: Array[Node3D] = []
 var galla: Node3D
+## Quello che si è portata via (terza volta), piccolo contro il petto.
+var in_braccio: Node3D
 
 var _t := 0.0
 var _durata := 0.0
@@ -79,10 +81,21 @@ func _ready() -> void:
 func metti_la_fila(sala: Node) -> void:
 	if not fila.is_empty():
 		return
+	# (la terza volta che la sala ricomincia, il nascondiglio che preferisci non c'è più: ce l'ha in braccio lei)
+	_RICORDI.sale += 1
+	var pref := _RICORDI.preferito()
+	if _RICORDI.sale >= 3 and _RICORDI.giocattolo_preso == &"" and pref != &"" and int(_RICORDI.nascondigli[pref]) >= 2:
+		_RICORDI.giocattolo_preso = StringName(String(pref).left(5).to_lower().replace("fila", "fila_"))
 	for i in FILA.size():
 		var f: Array = FILA[i]
 		if _RICORDI.giocattolo_preso == StringName("fila_%d" % i):
-			continue      # (ce l'ha in braccio lei)
+			in_braccio = _giocattolo(sala, f[0], 0.62)
+			if in_braccio:
+				in_braccio.name = "InBraccio"
+				(in_braccio as StaticBody3D).collision_layer = 0
+				in_braccio.visible = false
+				add_child(in_braccio)
+			continue
 		var g := _giocattolo(sala, f[0], f[2])
 		if g == null:
 			continue
@@ -203,6 +216,11 @@ func _finisci() -> void:
 
 
 func passo(delta: float, p: Player) -> void:
+	if in_braccio:
+		var su := acqua.fase == AcquaDiLei.Fase.AFFIORA
+		in_braccio.visible = su
+		if su:
+			in_braccio.global_transform = AcquaDiLei._lei.global_transform * Transform3D(Basis.IDENTITY, Vector3(0.0, 0.72, 1.62))
 	_t += delta
 	_totale += delta
 	match stato:

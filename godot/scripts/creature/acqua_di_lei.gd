@@ -1182,6 +1182,15 @@ class Bagliore extends Node3D:
 	var forza := BRILLA_FORZA
 	## (più satura della luce: nel volume si somma al colore dell'acqua, e il rosa pallido diventa bianco)
 	const TINTA := Color(1.0, 0.24, 0.58)
+	var acceso := false
+
+	func _enter_tree() -> void:
+		if acceso:
+			WaterManager.register_glow(self)
+
+	# (la sala che si ricarica toglie la luce dall'albero prima di liberarla: fuori di lì non ha un posto nel mondo)
+	func _exit_tree() -> void:
+		WaterManager.unregister_glow(self)
 
 	func get_glow_rows() -> Array:
 		var l := get_parent() as Light3D
@@ -1203,8 +1212,11 @@ static func fai_brillare(l: Light3D, sotto: bool, pelo_acqua := NAN, forza := BR
 			l.add_child(b)
 		b.pelo = pelo_acqua
 		b.forza = forza
-		WaterManager.register_glow(b)
+		b.acceso = true
+		if b.is_inside_tree():
+			WaterManager.register_glow(b)
 	elif b:
+		b.acceso = false
 		WaterManager.unregister_glow(b)
 
 

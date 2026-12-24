@@ -22,9 +22,9 @@ const STRETTO := 7.0
 const STRINGE := 0.35
 const TEMPO_VISTO := 0.35
 ## Quanto il bordo del cono è già buio: dentro la regola vale solo la parte che si vede accesa.
-const BORDO := 0.86
+const BORDO := 0.9
 
-@export var energia := 38.0
+@export var energia := 60.0
 @export var portata := 26.0
 ## La lanterna scoperta ti tradisce: basta un raggio su tre.
 var lanterna_scoperta := false
@@ -56,9 +56,9 @@ func _init() -> void:
 	spot_range = portata
 	spot_angle = LARGO
 	spot_angle_attenuation = 0.55
-	spot_attenuation = 0.65
+	spot_attenuation = 0.5
 	light_size = 0.0
-	light_volumetric_fog_energy = 0.55
+	light_volumetric_fog_energy = 0.4
 	light_bake_mode = Light3D.BAKE_DISABLED
 	shadow_enabled = true
 	shadow_bias = 0.04

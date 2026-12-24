@@ -265,6 +265,21 @@ jobs:
       - name: "Lei: duecento partite contro la sua mente"
         if: steps.progetto.outputs.presente == 'si'
         run: godot --headless --path godot --script res://tests/run.gd -- res://tests/test_mente_lei.gd
+      - name: "Lei: fuori bambola, dentro viva"
+        if: steps.progetto.outputs.presente == 'si'
+        run: godot --headless --path godot --fixed-fps 60 --script res://tests/run.gd -- res://tests/test_volto_lei.gd
+      - name: "Lei: ti cerca nella sala al buio"
+        if: steps.progetto.outputs.presente == 'si'
+        run: godot --headless --path godot --fixed-fps 60 --script res://tests/run.gd -- res://tests/test_ti_cerca.gd
+      - name: "Lei: quando crede di essere sola"
+        if: steps.progetto.outputs.presente == 'si'
+        run: godot --headless --path godot --fixed-fps 60 --script res://tests/run.gd -- res://tests/test_scene_sole.gd
+      - name: "Lei: la presa dice l'errore"
+        if: steps.progetto.outputs.presente == 'si'
+        run: godot --headless --path godot --fixed-fps 60 --script res://tests/run.gd -- res://tests/test_prese.gd
+      - name: "Lei: i primi tre ricordi"
+        if: steps.progetto.outputs.presente == 'si'
+        run: godot --headless --path godot --fixed-fps 60 --script res://tests/run.gd -- res://tests/test_ricordi.gd
 
       - name: Test della mano dalle pozze (0.4.0; esce la mano, il getto sulla mano, la presa alla caviglia)
         if: steps.progetto.outputs.presente == 'si'
