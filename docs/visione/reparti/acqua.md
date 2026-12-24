@@ -66,7 +66,7 @@ vec2 anelli(float r){ float k = 9., f = r*k + sign(water_lei_stato.x)*water_time
 
 ### 3.4 Una sola acqua · L · tunnel, fiume e condotte nella prima build
 - **Vivi.** Il canale del tunnel non è più una striscia nera. È una strada di lampade rotte che scorre accanto a te per mezzo chilometro, con dentro il verde, il fondo, un braccialetto di carta che ti segue. Ti accorgi che hai smesso di guardare avanti: guardi l'acqua. È quello che lei voleva.
-- **Come.** `acqua_ottica.gdshaderinc`: onde, quiete, anelli, assorbimento, bagliori, SSR, schiuma. La leggono in tre:
+- **Come (P per il canale, `foglio_c1.jpg`: nell'acqua entrano le lampade, pixel oltre 60 dallo 0,6 al 2%).** `acqua_ottica.gdshaderinc`: onde, quiete, anelli, assorbimento, bagliori, SSR, schiuma. La leggono in tre:
 
 | Shader | Prende il posto di | Dove |
 |---|---|---|

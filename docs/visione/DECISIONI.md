@@ -77,6 +77,10 @@ settimo letto nei camerini, il posto vuoto in platea, il cerchio aperto del fina
     posto, occupato da te.
 27. **Canta dal primo secondo**, sotto la pioggia, impossibile da sentire finché la pioggia non tace.
 28. **Una luna per ogni notte** in cui il giocatore è stato via davvero; una sola è rosa.
+29. **I tuoi primi passi** (`reparti/tecnica.md`, 4): in cima alla scala delle pompe, nel corridoio del personale, un piccolo monitor staccato dalla
+    corrente fa vedere la sala di quando ci sei entrato, con i tuoi passi e i tuoi sguardi veri; lei si muove solo negli scatti in cui le davi le spalle, e
+    ti raddrizza la cinghia dello zaino. È il raccolto di CAM 3 (che è la semina, in diretta). Lo fa **tecnica** (registratore e nastro), il corpo è di mani,
+    le otto pose sono di jilly-corpo. Chi non le ha mai dato le spalle trova solo neve.
 
 ## Chi monta le scene di più squadre
 | Scena | La monta | Consegnano i pezzi |
@@ -96,8 +100,8 @@ Il rischio più grosso siamo noi: 28 documenti, trecento idee belle una per una.
 - **Tre segnali alla volta, mai di più,** per dire dov'è lei: uno nel mondo (la lampada riflessa che torna intera, col rosa), uno nell'orecchio (il canto
   che muore, il silenzio), uno addosso (la tanica che batte). Le gocce sugli occhi restano, ma mai insieme alla tanica accesa. Tutto il resto (polso,
   costole della cupola, fili che battono, lampade sfasate) vive in **un posto solo** ciascuno, scritto nel documento della zona. Niente pulci di mare.
-- **I ritratti del giocatore, quattro gradini:** il riflesso nella cornea del menu, CAM 3, la foto ricordo, il foglio finale. (Più gli otto fogli
-  dell'agnellino nel deposito, che sono l'enigma.) Nessun altro.
+- **I ritratti del giocatore, cinque gradini, ognuno con un mezzo diverso:** l'occhio (la cornea del menu), la diretta (CAM 3), il nastro (i tuoi primi
+  passi), la fotografia (la foto ricordo), il disegno (il foglio finale). (Più gli otto fogli dell'agnellino nel deposito, che sono l'enigma.) Nessun altro.
 - **Un finale solo.** Schianto del portello, nero. Sulle pareti bagnate compaiono tutti i disegni bianchi. Il foglio che ti porgono. Il girotondo col posto
   aperto. La lanterna si spegne, una mano di lana prende la tua sinistra. Nero. *Clic*: il lumino, turchese. Tre secondi. Poi, piano, diventa **rosa**, e nella
   sua luce si vede che le mani che ti tengono sono due. La settima nota, a bocca chiusa. Titolo. È l'ultima immagine e l'ultimo suono: niente altro.
@@ -107,6 +111,25 @@ Il rischio più grosso siamo noi: 28 documenti, trecento idee belle una per una.
 - **Una regola si vede in dieci secondi:** è lei che la subisce davanti a te (le dita che si fermano dove comincia l'asciutto).
 - **Entro il minuto 12 lei si è mossa.** Se il giocatore è lento, succede la versione piccola.
 - Lei intera si vede meno di quattro minuti prima dell'atto IV. Le facce aperte dei bambini meno di due secondi l'una.
+
+## Le regole tecniche che valgono per tutti (da `reparti/tecnica.md`)
+Il gioco oggi pesa più della scheda dell'autore (4 GB): la sala ne occupa 4.062 MB e una morte ne aggiunge 645. **Prima si toglie, poi si aggiunge.**
+- **Nessuno modifica la scena di un altro: si usa `Innesti`.** Un file `res://innesti/<zona>/<ordine>_<squadra>_<cosa>.tscn`, e la zona lo monta da sola in
+  fondo al suo `_ready` (`Innesti.monta(self, &"sala")`). Da F9 si accende e si spegne. Si trovano da sole anche `tests/squadre/<squadra>/test_*.gd`,
+  `riscaldamento/<squadra>/*.tres` (un campione per ogni materiale fatto da codice), `lingue/<squadra>.csv`, `docs/visione/bilanci/<zona>.json`.
+- **Rimbalzo (VoxelGI): griglia 64 nelle stanze, 128 in una zona sola per volta, mai 256.** Si ricuoce una volta sola, con luce, materiali e tecnica insieme.
+  Nessuno cuoce per conto suo.
+- **Al massimo due luci mobili con ombra** in vista; al massimo 28 luci per volume di rimbalzo; ogni luce ha `distance_fade`.
+- **A gioco avviato non si accendono funzioni di un materiale** (emissione, trasparenza, rilievo): si porta il numero a zero. Mai cambiare MSAA, rimbalzo, SSR.
+- `find_children` e `get_nodes_in_group` mai in `_process` o `_physics_process`. `SubViewport` spenti o `UPDATE_ONCE`, con l'atlante d'ombra a 0. Decal
+  fino a 512 px. Oggetti a 1024, muri e pavimenti dalla biblioteca di materiali.
+- **Triangoli:** fino a 40 cm 2.000; fino a un metro 6.000; oltre 15.000; chi recita 80.000.
+- **Strati 3D:** 2 lancia; 11 doppio di lei nell'acqua; 12 monitor; 13 macchina fotografica; 14 fosfene; 15-20 già presi. Fisica 10: raggi dell'audio.
+  Livelli a schermo: Lente 45, HUD 60, dissolvenza 120. Nessun altro `CanvasLayer` a schermo intero, nessuno scrive su `player.camera` (solo `RegiaCamera`).
+- **I tetti per zona** (millisecondi, luci, disegni, triangoli, memoria) stanno in `tecnica.md`, 3.10. **La borsa dei megabyte** nel pacchetto: fiume e
+  rapide 75; show, due parti, 40; tecnici e tessera 35; infermeria e pozze 35; interni 30; bambini 25; torre 25; menu e apertura 20; mani 15; audio 14;
+  tunnel e stazione 10; meccaniche 6; Jilly 6; luce 5; sala 4; acqua 3; interfaccia 1; regista e atmosfera 1. Chi sfora cede qualcosa di suo.
+- Ogni consegna dice quanti MB, luci e disegni entrano e quali escono. **Una vista illeggibile non esce, come non esce un oggetto sospeso.**
 
 ## Il metro: la griglia
 Trenta domande sì/no in `docs/visione/reparti/ricerca.md`, 3.1. Oggi il gioco risponde sì a 4. Una zona è pronta a 8 su 10 con tutte le eliminatorie sì.
