@@ -146,6 +146,10 @@ func _costruisci() -> void:
 	_checkpoint()
 	_marker()
 	_nebbia_viola()
+	# le cose delle altre squadre (innesti/LEGGIMI.md)
+	for passo: Callable in Innesti.passi(self, &"infermeria"):
+		await _pausa()
+		passo.call()
 	costruita = true
 
 

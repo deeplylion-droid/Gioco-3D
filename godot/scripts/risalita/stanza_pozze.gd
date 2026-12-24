@@ -115,6 +115,10 @@ func _costruisci() -> void:
 	if VetrataPozze.attiva:
 		await _pausa()
 		_vetrata()
+	# le cose delle altre squadre (innesti/LEGGIMI.md)
+	for passo: Callable in Innesti.passi(self, &"pozze"):
+		await _pausa()
+		passo.call()
 	costruita = true
 
 

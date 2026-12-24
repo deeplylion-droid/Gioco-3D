@@ -35,7 +35,7 @@ const COLORI := {
 	VIOLA: Color(0.5, 0.12, 0.85),
 	TURCHESE: Color(0.0, 0.78, 0.72),
 	BIANCO_LATTE: Color(0.94, 0.92, 0.84),
-	VIVA: Color(1.0, 0.3, 0.62),
+	VIVA: Color(1.0, 0.2, 0.5),
 }
 ## Le tinte tra blu (0) e giallo (1), in base alla parte di giallo sul totale di giallo e blu: con
 ## 2 di giallo e 1 di blu viene il verde.

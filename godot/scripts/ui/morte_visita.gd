@@ -19,11 +19,15 @@ const T_POLLICE := 4.7
 const T_CEDE := 5.5
 const T_FAUCE := 6.0
 const T_NERO := 6.3
-const DURATA := 7.6
+const DURATA := 7.0
+## Quando si chiudono gli occhi e lei comincia a cantare (DeathSequence, «Ti rimette a posto»).
+const CANTA := {"intera": 6.45, "breve": 1.09, "dolce": 0.62}
 const CAMPO := 62.0
 const SCHERMO := preload("res://shaders/pozze/visita_schermo.gdshader")
 
 var breve := false
+## Dalla terza volta di fila (GameState.presa_dolce): ti tira giù piano e ti si chiudono gli occhi. Niente viso, niente urlo.
+var dolce := false
 var t := 0.0
 ## Quanto è nero lo schermo (lo legge DeathSequence).
 var nero := 0.0
@@ -44,10 +48,11 @@ var _sguardo := Vector2.ZERO
 
 
 ## La scena per la presa di [param acqua] sullo strato [param strato] (la DeathSequence).
-static func comincia(strato: CanvasLayer, acqua: AcquaDiLei, breve_: bool) -> MorteVisita:
+static func comincia(strato: CanvasLayer, acqua: AcquaDiLei, breve_: bool, dolce_ := false) -> MorteVisita:
 	var m := MorteVisita.new()
 	m.name = "MorteVisita"
-	m.breve = breve_
+	m.breve = breve_ or dolce_
+	m.dolce = dolce_
 	m._acqua = acqua
 	strato.add_child(m)
 	return m
@@ -71,7 +76,10 @@ func _ready() -> void:
 	_mat.set_shader_parameter(&"liquido", c)
 	get_parent().add_child(r)
 	get_parent().move_child(r, 0)
-	Audio.suona(&"lei_visita_breve" if breve else &"lei_visita")
+	if dolce:
+		Audio.suona(&"tuffo", _q.origin, -6.0, 0.7)
+	else:
+		Audio.suona(&"lei_visita_breve" if breve else &"lei_visita")
 	if not breve:
 		var corpo := Corpo.di(p)
 		if corpo:
@@ -239,6 +247,9 @@ func _breve(p: Player) -> void:
 		var dir := (-_cam_da.basis.z).slerp((_q.basis * Vector3(0.1, -0.2, 1.0)).normalized(), _l(0.05, 0.3, t))
 		RegiaCamera.scena(&"visita", Transform3D(Basis.looking_at(dir, (Vector3.UP + _q.basis.x * 0.4).normalized()), pos), CAMPO, 0.0)
 		_mat.set_shader_parameter(&"sale", _l(0.26, 0.42, t))
+		return
+	if dolce:
+		_mat.set_shader_parameter(&"sale", 1.0)
 		return
 	if not _nel_set:
 		_entra(p)
