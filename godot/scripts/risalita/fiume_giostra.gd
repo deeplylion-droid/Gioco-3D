@@ -8,7 +8,7 @@ const F := preload("res://scripts/risalita/fiume_gioco.gd")
 
 ## La velocità della corrente lungo i tratti (metro, m/s): parte piano, è il primo minuto di meraviglia.
 const PROFILO := {
-	&"Imbarco": [Vector2(0.0, 1.6), Vector2(8.0, 2.2), Vector2(20.0, 2.4)],
+	&"Imbarco": [Vector2(0.0, 1.3), Vector2(10.0, 2.0), Vector2(18.0, 2.4)],
 	&"Giusto1": [Vector2(0.0, 2.4)],
 	&"Giusto2": [Vector2(0.0, 2.4)],
 	&"Uscita": [Vector2(0.0, 2.4), Vector2(9.0, 2.2), Vector2(16.0, 1.6), Vector2(23.0, 1.2), Vector2(27.0, 1.8), Vector2(34.0, 2.4)],

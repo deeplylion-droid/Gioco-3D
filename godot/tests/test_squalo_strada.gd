@@ -246,7 +246,7 @@ func _spara_al_bersaglio(par: ParatiaFiume, secondi := 6.0) -> bool:
 		if squalo.stato == S.ATTACCO:
 			break
 		var d := p.camera.global_position.distance_to(bersaglio)
-		p.look_at_point(bersaglio + Vector3.UP * 0.0067 * d * d)
+		p.look_at_point(bersaglio)   # (il getto arriva dove si guarda)
 		if par.attiva and _si_vede(bersaglio) and d < 18.0 and not sparando:
 			Input.action_press(&"spray")
 			sparando = true
@@ -310,6 +310,11 @@ func _aspetta_livello() -> void:
 		casa.giostra.arrivi.attivi = false
 		fiume.artigli_prima_del_morso = 0
 		casa.ninna.attiva = false
+		# (e il fiume di allora: corrente uguale dappertutto, nessuna sosta, dopo un morso si riparte dall'imbarco)
+		casa.fiume.profilo.clear()
+		casa.fiume.fermate.clear()
+		for sc: Node in casa.scene.values():
+			sc.process_mode = Node.PROCESS_MODE_DISABLED
 	squalo = fiume.squalo as SqualoFiume if fiume else null
 	for i in 400:
 		if p.input_enabled:
