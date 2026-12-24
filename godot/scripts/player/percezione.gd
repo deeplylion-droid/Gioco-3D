@@ -170,6 +170,7 @@ func _nodo(n: Node) -> void:
 		(n as UnderwaterEffect).exited_water.connect(func(): GocceOcchi.bagna(BAGNA_USCITA))
 	elif n is SalaSottomarino:
 		_tunnel = n
+		RipreseFinale.segui.call_deferred(n)
 	elif n is OmniLight3D and n.name == &"LuceSottacqua":
 		AloneDiLei.su(n)          # (finché la luce rosa non è di LuceDiLei, che se lo mette da sé)
 

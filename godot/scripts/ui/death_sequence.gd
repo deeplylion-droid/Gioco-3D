@@ -189,7 +189,8 @@ func _camera_medusa() -> void:
 		Pupilla.ferisci(0.7))
 	_a_tempo(1.0, func():
 		Lente.condensa(0.0, Vector2.DOWN, 0.0)
-		Lente.lati(0.0))
+		Lente.lati(0.0)
+		RegiaCamera.scia(1.0, 0.0))
 	_a_tempo(1.05, func(): Lente.pelo(1.0, Vector2.UP, 0.5, Color(0.62, 0.22, 0.42)))
 
 
@@ -211,7 +212,10 @@ func _animate_camera() -> void:
 			{"t": 0.60, "pos": o + avanti * 0.28 + Vector3.DOWN * 1.40, "rollio": 72.0, "curva": &"svelta"},
 			{"t": 0.95, "pos": o + avanti * 0.28 + Vector3.DOWN * 1.43, "rollio": 78.0}])
 	_ripresa.applica(&"morte", elapsed)
-	_a_tempo(0.42, func(): RegiaCamera.colpo(Vector3.UP, 2.5, 4.0))
+	_a_tempo(0.0, func(): RegiaCamera.scia(1.0, 0.0))
+	_a_tempo(0.42, func():
+		RegiaCamera.colpo(Vector3.UP, 2.5, 4.0)
+		RegiaCamera.scia(0.0, 0.1))
 	_a_tempo(0.55, func(): Lente.pelo(1.0, Vector2.RIGHT, 0.6))
 
 

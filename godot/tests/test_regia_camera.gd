@@ -8,7 +8,7 @@ const DT := 1.0 / 60.0
 const AMMESSI := {
 	"res://scripts/player/regia_camera.gd": "è il padrone",
 	"res://addons/grafica/impostazioni_grafiche.gd": "il campo di base delle Opzioni, per ogni camera che nasce",
-	"res://scripts/interni/risveglio_squalo.gd": "passa a Ripresa con la squadra apertura",
+	"res://scripts/interni/interni.gd": "il risveglio semplice, senza squalo: squadra interni",
 	"res://scripts/creature/squalo_fiume.gd": "lo squalo del fiume, bambini_squalo",
 	"res://addons/grafica/getto_potente.gd": "il contraccolpo del getto, meccaniche: RegiaCamera.colpo",
 	"res://scripts/game/effetti_inseguimento.gd": "il tremito dei morsi, torre e tunnel: RegiaCamera.colpo",
@@ -134,6 +134,8 @@ func _scritture() -> void:
 			continue
 		# funzione per funzione: conta chi prende la camera del giocatore e poi ci scrive (le camere proprie non contano)
 		for corpo in FileAccess.get_file_as_string(f).split("\nfunc "):
+			if not corpo.contains(".camera"):
+				continue
 			var male := diretta.search(corpo) != null
 			for m in presa.search_all(corpo):
 				male = male or RegEx.create_from_string("\\b" + m.get_string(1) + COSA).search(corpo) != null
