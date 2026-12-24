@@ -16,6 +16,8 @@ extends Node3D
 ## partono davvero, così all'uscita del programma non restano riproduzioni appese. Lo stato
 ## (volume, tono, is_suonando) resta giusto. I test possono forzare la riproduzione vera con
 ## AudioLoop.forza_riproduzione(true).
+signal partito              ## il lettore è partito adesso (lo segue Stanze: muri e varchi)
+
 const _META_FORZA := &"audio_forza_riproduzione"
 
 ## Volume voluto, lineare (0 = spento).
@@ -26,6 +28,8 @@ var tono := 1.0
 var rapidita_volume := 6.0
 ## Quanto in fretta il tono raggiunge quello voluto (1/s).
 var rapidita_tono := 4.0
+## Parte sempre da capo (chi ha dentro due tracce in passo).
+var dall_inizio := false
 ## Volume di base in dB (taratura del suono).
 var volume_db_base := 0.0
 
@@ -103,9 +107,10 @@ func _applica() -> void:
 		if not is_suonando():
 			if riproduzione_attiva():
 				var lunghezza: float = player.stream.get_length() if player.stream else 0.0
-				player.play(randf() * lunghezza * 0.9 if lunghezza > 0.0 else 0.0)
+				player.play(randf() * lunghezza * 0.9 if lunghezza > 0.0 and not dall_inizio else 0.0)
 			else:
 				_finto = true
+			partito.emit()
 		player.volume_db = volume_db_base + linear_to_db(_attuale)
 		player.pitch_scale = clampf(_tono_attuale, 0.05, 4.0)
 	elif is_suonando():

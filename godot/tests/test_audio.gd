@@ -87,7 +87,8 @@ func _run() -> void:
 			if s == null or s.get_length() <= 0.0:
 				rotti += 1
 				printerr("  non si carica: ", percorso)
-			elif String(nome).ends_with("_loop") and not (s as AudioStreamOggVorbis).loop:
+			elif String(nome).ends_with("_loop") and not ((s as AudioStreamOggVorbis).loop if s is AudioStreamOggVorbis
+					else (s as AudioStreamWAV).loop_mode == AudioStreamWAV.LOOP_FORWARD):
 				loop_ok = false
 				printerr("  loop non attivo: ", percorso)
 			var f := FileAccess.open(percorso, FileAccess.READ)
@@ -97,7 +98,7 @@ func _run() -> void:
 			non_pronti += 1
 			printerr("  stream non pronto: ", nome)
 	check(non_pronti == 0, "%d suoni pronti da suonare" % Catalogo.SUONI.size())
-	check(file >= 100 and rotti == 0, "%d file OGG si caricano (%d rotti)" % [file, rotti])
+	check(file >= 100 and rotti == 0, "%d file si caricano (%d rotti)" % [file, rotti])
 	check(loop_ok, "i fondi e i suoni continui sono in loop")
 	check(byte > 0 and byte < 40 * 1024 * 1024, "dimensione totale %.1f MB (meno di 40)" % (byte / 1048576.0))
 	var r = audio.call(&"stream_di", &"passo_bagnato")
@@ -164,9 +165,15 @@ func _run() -> void:
 	print("Fondi")
 	await _frames(90)
 	var fondi: Dictionary = audio.get(&"_fondi")
+	check(audio.get(&"stanze").nome == &"corridoio", "la stanza la dice il pavimento (%s)" % audio.get(&"stanze").nome)
+	check(fondi[&"nave_loop"].volume > 0.5 and fondi[&"nave_loop"].is_suonando(), "nel corridoio lo scafo si sente")
+	check(fondi[&"pioggia_cupola_loop"].volume < 0.2 and fondi[&"pioggia_cupola_loop"].is_suonando(), "e la pioggia è un filo sotto la porta")
+	p.teleport(Vector3(0, 0.05, 14.4), 0.0, 0.0)
+	await _frames(240)
+	check(audio.get(&"stanze").nome == &"sala", "in sala (%s)" % audio.get(&"stanze").nome)
 	for k in [&"pioggia_cupola_loop", &"vento_loop", &"nave_loop"]:
 		var l: AudioLoop = fondi.get(k)
-		check(l != null and l.volume > 0.5 and l.is_suonando(), "suona il fondo %s" % k)
+		check(l != null and l.volume > 0.5 and l.is_suonando(), "sotto la cupola suona il fondo %s" % k)
 
 	print("Tuono, passi, zaino, sigla")
 	var n0 := _conta(&"tuono_vicino") + _conta(&"tuono_lontano")
@@ -181,7 +188,12 @@ func _run() -> void:
 	Input.action_release(&"move_forward")
 	check(_conta(&"passo_bagnato") + _conta(&"passo_piastrelle") >= passi0 + 2, "camminando si sentono i passi (%d)" %
 		(_conta(&"passo_bagnato") + _conta(&"passo_piastrelle") - passi0))
-	# ogni superficie ha il suo passo; la sala è bagnata (WetSurfaceConverter)
+	# nel corridoio le scarpe sono asciutte; ogni superficie ha il suo passo; la sala è bagnata
+	var asciutti := _conta(&"passo_piastrelle")
+	p.footstep.emit(&"generico", false, 1.0)
+	check(_conta(&"passo_piastrelle") > asciutti, "nel corridoio il passo è asciutto")
+	p.teleport(Vector3(0, 0.05, 14.4), 0.0, 0.0)
+	await _frames(30)
 	for prova in [[&"generico", &"passo_bagnato"], [&"metallo", &"passo_metallo"], [&"acqua", &"passo_acqua"],
 			[&"scala", &"passo_scala"]]:
 		var prima := _conta(prova[1])
@@ -292,7 +304,7 @@ func _run() -> void:
 		var motore: AudioLoop = audio.call(&"crea_loop", &"pompe_ruggito_loop", pompe[0])
 		motore.volume = 1.0
 		await _frames(10)
-		check(motore.is_suonando() and (motore.player.stream as AudioStreamOggVorbis).loop,
+		check(motore.is_suonando() and (motore.player.stream as AudioStreamWAV).loop_mode == AudioStreamWAV.LOOP_FORWARD,
 			"il ruggito delle pompe gira in loop")
 		motore.volume = 0.0
 		var lontano: Node = audio.call(&"suona", &"plastica_piega_lontano", Vector3(0, 0.6, 10))
@@ -311,7 +323,7 @@ func _run() -> void:
 	check(varianti_ok and arriva > float(costanti.get("CANCELLO_STAGNO_PARTE", 9.0)),
 		"il cancello stagno ha due varianti che durano oltre il colpo a fine corsa (%.2f s)" % arriva)
 	var cancello: Node = audio.call(&"suona", &"cancello_stagno_apre", Vector3(0, 1.2, 4.0))
-	check(cancello is AudioStreamPlayer3D and (cancello as AudioStreamPlayer3D).unit_size >= 5.0
+	check(cancello is AudioStreamPlayer3D and float(audio.call(&"taratura", &"cancello_stagno_apre")[2]) >= 5.0
 		and (cancello as AudioStreamPlayer3D).volume_db >= 2.0, "il cancello stagno è forte, pieno fino a circa 6 m")
 	if cancello:
 		cancello.call(&"stop")
@@ -497,7 +509,7 @@ func _run() -> void:
 	await _frames(5)
 	check(_conta(&"stinger_morte") >= 1, "alla morte parte lo stinger")
 	await _frames(60)
-	check(float(audio.get(&"_offset")[&"Effetti"]) < -3.0, "durante la morte il mondo si abbassa")
+	check(audio.get(&"missaggio").livello(&"Effetti") < -3.0, "durante la morte il mondo si abbassa")
 	var seq := GameState.get_children().filter(func(x): return x is DeathSequence)
 	if not seq.is_empty():
 		seq[0].skip()
@@ -510,7 +522,7 @@ func _run() -> void:
 			break
 	await _frames(60)
 	check(int((audio.get(&"collegati") as Dictionary).get("Player", 0)) > giocatori, "dopo la ripartenza si ricollega")
-	check(float(audio.get(&"_offset")[&"Effetti"]) > -3.0, "dopo la ripartenza il mondo torna al suo volume")
+	check(audio.get(&"missaggio").livello(&"Effetti") > -3.0, "dopo la ripartenza il mondo torna al suo volume")
 
 	print("Errori")
 	var errori_audio := 0

@@ -1,0 +1,65 @@
+{
+ "ambiente/goccia_nota_01": [
+  [
+   0.01,
+   0.12,
+   84
+  ]
+ ],
+ "ambiente/goccia_nota_02": [
+  [
+   0.01,
+   0.12,
+   84
+  ]
+ ],
+ "ambiente/goccia_nota_03": [
+  [
+   0.01,
+   0.12,
+   84
+  ]
+ ],
+ "ambiente/nave_nota_loop": [
+  [
+   0.05,
+   null,
+   43
+  ]
+ ],
+ "enigmi/nota_campana": [
+  [
+   0.05,
+   null,
+   72
+  ]
+ ],
+ "enigmi/nota_vetro": [
+  [
+   0.05,
+   null,
+   84
+  ]
+ ],
+ "giocatore/testa_settima": [
+  [
+   0.5,
+   2.2,
+   60
+  ]
+ ],
+ "lei/lei_settima_giusta": [
+  [
+   0.5,
+   1.6,
+   60
+  ]
+ ],
+ "lei/lei_settima_sbagliata": [
+  [
+   0.5,
+   1.6,
+   61
+  ]
+ ]
+}

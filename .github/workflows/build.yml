@@ -155,6 +155,21 @@ jobs:
         if: steps.progetto.outputs.presente == 'si'
         run: godot --headless --path godot --fixed-fps 60 --script res://tests/run.gd -- res://tests/test_audio.gd
 
+      - name: Le stanze e il respiro della nave (gemiti solo al fine corsa e da punti veri, muri, varchi)
+        if: steps.progetto.outputs.presente == 'si'
+        run: godot --headless --path godot --fixed-fps 20 --script res://tests/run.gd -- res://tests/audio/test_respiro_nave.gd
+      - name: Il banco del suono (il Master registrato, il fondo, il silenzio e il colpo, la coda delle stanze, i muri, la sua voce sopra il fondo)
+        if: steps.progetto.outputs.presente == 'si'
+        run: |
+          godot --headless --path godot --script res://tests/run.gd -- res://tests/audio/banco_suono.gd
+          python3 assets_src/audio/misura_banco.py
+      - name: Il banco di lei (la firma a 6 m e a uno, il silenzio, il colpo; il mare trattiene il fiato e la voce c'era già) e il canto sotto la pioggia, impossibile da sentire
+        if: steps.progetto.outputs.presente == 'si'
+        run: |
+          godot --headless --path godot --script res://tests/run.gd -- res://tests/audio/banco_lei.gd
+          python3 assets_src/audio/misura_banco.py --lei
+          python3 assets_src/audio/genera_nascosta.py --controlla
+
       - name: Test dell'audio quando le scene si liberano a pezzi o il gioco si chiude (niente "Lambda capture ... was freed")
         if: steps.progetto.outputs.presente == 'si'
         run: godot --headless --path godot --fixed-fps 60 --script res://tests/run.gd -- res://tests/test_audio_chiusura.gd

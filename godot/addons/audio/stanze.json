@@ -1,0 +1,37 @@
+{
+ "_": "La prima riga il cui pezzo di percorso sta nel percorso del pavimento sotto i piedi vince (o la meta «acustica» sul pavimento o su un suo antenato: il nome della riga). coda = room_size del riverbero (0,5 = 1,1 s; 0,65 = 1,5; 0,8 = 2,2; 0,9 = 3,5; 0,93 = 4), damping alto = brillante, bagnato = quanto riverbero, cielo = quanta tempesta arriva, nave = dB in più o in meno del fondo dello scafo, passo = pavimento quando il pavimento non lo dice, acqua = pavimento sempre bagnato.",
+ "stanze": [
+  {"nome": "menu",        "nodi": ["MenuPrincipale", "SfondoMenu"], "coda": 0.92, "damping": 0.5, "bagnato": 0.24, "cielo": 1.0},
+  {"nome": "cabine",      "nodi": ["Cabin", "Cuccett"], "coda": 0.35, "damping": 0.1, "bagnato": 0.012, "cielo": 0.0, "nave": -3, "passo": "moquette"},
+  {"nome": "docce",       "nodi": ["Docce", "docce"], "coda": 0.50, "damping": 0.8, "bagnato": 0.26, "cielo": 0.0, "acqua": true},
+  {"nome": "corridoio",   "nodi": ["Interni/Ambienti/Corridoio"], "coda": 0.80, "damping": 0.35, "bagnato": 0.17, "cielo": 0.12},
+  {"nome": "spogliatoi",  "nodi": ["Ambienti/Spogliatoi"], "coda": 0.50, "damping": 0.75, "bagnato": 0.24, "cielo": 0.10},
+  {"nome": "stanzino",    "nodi": ["Ambienti/Stanzino"], "coda": 0.35, "damping": 0.1, "bagnato": 0.01, "cielo": 0.05, "nave": -4},
+  {"nome": "piscina",     "nodi": ["sala_piscina_onde", "Piscina/", "sala_portello_scarico", "vasca_arrivo"], "coda": 0.62, "damping": 0.7, "bagnato": 0.24, "cielo": 0.7, "acqua": true},
+  {"nome": "sala",        "nodi": ["Sala/"], "coda": 0.93, "damping": 0.45, "bagnato": 0.25, "cielo": 1.0, "acqua": true},
+  {"nome": "pozzo",       "nodi": ["CameraOnde"], "coda": 0.75, "damping": 0.4, "bagnato": 0.24, "cielo": 0.0, "nave": 3, "passo": "metallo"},
+  {"nome": "pompe",       "nodi": ["SalaPompe"], "coda": 0.65, "damping": 0.4, "bagnato": 0.20, "cielo": 0.0, "nave": 2, "passo": "metallo"},
+  {"nome": "magazzino",   "nodi": ["/mag_", "Magazzino", "Deposito"], "coda": 0.35, "damping": 0.05, "bagnato": 0.01, "cielo": 0.06, "nave": -4},
+  {"nome": "raccordo",    "nodi": ["Raccordo"], "coda": 0.45, "damping": 0.3, "bagnato": 0.16, "cielo": 0.0, "passo": "metallo"},
+  {"nome": "rapide",      "nodi": ["Rapide", "Risalita/Bacino"], "coda": 0.70, "damping": 0.45, "bagnato": 0.24, "cielo": 0.06, "acqua": true},
+  {"nome": "fiume",       "nodi": ["Risalita/Fiume"], "coda": 0.60, "damping": 0.15, "bagnato": 0.20, "cielo": 0.0},
+  {"nome": "infermeria",  "nodi": ["Risalita/Infermeria"], "coda": 0.35, "damping": 0.2, "bagnato": 0.012, "cielo": 0.0, "nave": -10},
+  {"nome": "pozze",       "nodi": ["StanzaPozze"], "coda": 0.42, "damping": 0.85, "bagnato": 0.22, "cielo": 0.0, "nave": -2, "passo": "grata"},
+  {"nome": "disegni",     "nodi": ["Risalita/Corridoi", "Risalita/"], "coda": 0.45, "damping": 0.3, "bagnato": 0.14, "cielo": 0.0},
+  {"nome": "camerini",    "nodi": ["Camerin", "Quinte", "ShowQuinte"], "coda": 0.35, "damping": 0.1, "bagnato": 0.01, "cielo": 0.0, "nave": -4, "passo": "legno"},
+  {"nome": "teatro",      "nodi": ["Teatro"], "coda": 0.50, "damping": 0.2, "bagnato": 0.16, "cielo": 0.0, "passo": "legno"},
+  {"nome": "show",        "nodi": ["VascaShow", "Show"], "coda": 0.90, "damping": 0.45, "bagnato": 0.24, "cielo": 0.0},
+  {"nome": "torre",       "nodi": ["Torre"], "coda": 0.95, "damping": 0.5, "bagnato": 0.27, "cielo": 0.9, "acqua": true},
+  {"nome": "tubi",        "nodi": ["Condott", "Inseguimento", "Tubo"], "coda": 0.30, "damping": 0.5, "bagnato": 0.30, "cielo": 0.0, "nave": 2, "passo": "metallo"},
+  {"nome": "stazione",    "nodi": ["Stazione"], "coda": 0.35, "damping": 0.05, "bagnato": 0.008, "cielo": 0.0, "nave": -30},
+  {"nome": "tunnel",      "nodi": ["Sottomarino", "Tunnel"], "coda": 0.82, "damping": 0.3, "bagnato": 0.22, "cielo": 0.0, "nave": 2, "passo": "metallo"}
+ ],
+ "muri": {
+  "libero": {"taglio": 6000, "att": -20, "filtro": 0,   "db": 0},
+  "dietro": {"taglio": 4300, "att": -20, "filtro": -6,  "db": -2},
+  "vetro":  {"taglio": 900,  "att": -30, "filtro": -24, "db": -7},
+  "varco":  {"taglio": 2400, "att": -22, "filtro": -8,  "db": -3},
+  "muro":   {"taglio": 1200, "att": -18, "filtro": -12, "db": -5},
+  "muri":   {"taglio": 500,  "att": -28, "filtro": -24, "db": -10}
+ }
+}

@@ -20,7 +20,7 @@ import glob
 import json
 import os
 import sys
-from concurrent.futures import ThreadPoolExecutor
+from concurrent.futures import ProcessPoolExecutor
 
 import numpy as np
 from scipy import signal
@@ -100,14 +100,39 @@ def coda_chiusa(x, dove=False):
     """Quanto somiglia alla coda chiusa della sigla (0-1) il punto più somigliante del file, in ogni tono e a ogni
     velocità fra 0,16 e 0,75 s a nota. Ogni nota deve esserci (conta la peggiore), e deve ATTACCARE dove tocca a lei."""
     if len(x) < n_of(1.0):
-        return 0.0
+        return (0.0, None) if dove else 0.0
     N, forza, dt = _note(x)
+    a = _cerca_coda(N, forza, dt)
+    # una voce ha armoniche più forti della nota: si sommano su chi le genera
+    V = np.zeros_like(N)
+    for h, g in ((1, 1), (2, .9), (3, .75), (4, .6), (5, .5), (6, .4)):
+        o = int(round(12 * np.log2(h) / _PASSO))
+        M = np.maximum.reduce([N, np.roll(N, 1, axis=0), np.roll(N, -1, axis=0)])
+        V[:N.shape[0] - o] += g * M[o:]
+    b = _cerca_coda(V / (V.max(axis=0) + 1e-9), forza, dt)
+    r = max(a, b, key=lambda q: q[0])
+    return r if dove else r[0]
+
+
+def _cerca_coda(N, forza, dt):
     vivo = forza > forza.max() * 10 ** (-40 / 20)
-    N = np.where(vivo[None], N, 0)
-    N = np.maximum.reduce([N, np.roll(N, 1, axis=0), np.roll(N, -1, axis=0)])     # +-37 centesimi
+    netto = np.where(vivo[None], N, 0)
+    N = np.maximum.reduce([netto, np.roll(netto, 1, axis=0), np.roll(netto, -1, axis=0)])     # +-37 centesimi
     rel = [int(round((p - CODA_SIGLA[0]) / _PASSO)) for p in CODA_SIGLA]
     T = N.shape[1]
     meglio, dov = 0.0, None
+    vicini = np.arange(-3, 4)
+
+    def intonata(r, t, pos):
+        """Le sette note stanno tutte entro 40 centesimi dalla stessa scala: è lei solo se la settima è un do, non un do diesis."""
+        dev = []
+        for k in range(7):
+            i = np.clip(r + rel[k] + vicini, 0, N.shape[0] - 1)
+            w = netto[i, max(0, t + pos[k] - 2):t + pos[k] + 3].sum(axis=1)
+            w = w * (w > w.max() * .5)
+            dev.append(float((w * vicini).sum() / (w.sum() + 1e-9)) * _PASSO)
+        return np.abs(np.array(dev) - np.median(dev)).max() < .4
+
     for d in np.geomspace(.16, .75, 34):
         pos = [int(round((k + .4) * d / dt)) for k in range(7)]
         if pos[-1] >= T:
@@ -122,12 +147,24 @@ def coda_chiusa(x, dove=False):
                 if k and rel[k] != rel[k - 1]:       # la nota nuova: prima non c'era così forte
                     j = pos[k] - prima
                     v = np.clip(v - .5 * riga[max(j, 0):max(j, 0) + n], 0, 1) / .75
+                if k == 6:       # la settima si ferma lì: chi ci passa scivolando verso il do diesis non conta
+                    q = pos[6] + int(round(.45 * d / dt))
+                    w = np.zeros(n)
+                    f = riga[q:q + n]
+                    w[:len(f)] = f
+                    v = np.minimum(v, np.clip(w * 1.6, 0, 1))
                 s = np.minimum(s, v)
                 if s.max() <= meglio:
                     break
-            if s.max() > meglio:
-                meglio, dov = float(s.max()), (int(s.argmax()) * dt, d, _P0 + r * _PASSO)
-    return (min(meglio, 1.0), dov) if dove else min(meglio, 1.0)
+            for _ in range(12):
+                if s.max() <= max(meglio, .3):
+                    break
+                t = int(s.argmax())
+                if intonata(r, t, pos):
+                    meglio, dov = float(s[t]), (t * dt, d, _P0 + r * _PASSO)
+                    break
+                s[max(0, t - 1):t + 2] = 0
+    return min(meglio, 1.0), dov
 
 
 def altezza(x, da=0.0, a=None) -> float:
@@ -181,6 +218,11 @@ def prova() -> bool:
             y = y[:len(x) - i]
             x[i:i + len(y)] += y * .2
         return x
+
+    def canta(ultima):
+        from ricette import CODA, _norm, hz, voce
+        note = [(k * .4 + .5, .4, hz(m - 24), v) for k, (m, v) in enumerate(CODA)] + [(2.9, 1.2, hz(ultima - 24), 'u')]
+        return .3 * _norm(voce(np.random.default_rng(1), [(0, .5, note[0][2], 'a')] + note, 4.7, scivola=.11))[n_of(.5):]
     casi = [
         ('pulito', 'x', buono, None), ('picco', 'x', buono * 3.3, 'picco'), ('coda', 'x', buono[:SR // 3], 'coda'),
         ('cc', 'x', buono + .01, 'cc'),
@@ -188,6 +230,8 @@ def prova() -> bool:
         ('sigla chiusa', 'x', frase(CODA_SIGLA, .25), 'settima'),
         ('sigla chiusa, lenta e due ottave sotto', 'x', frase(CODA_SIGLA, .5, -24.0), 'settima'),
         ('sigla chiusa, tre semitoni e mezzo sopra', 'x', frase(CODA_SIGLA, .3, -8.5), 'settima'),
+        ('sigla chiusa, cantata da lei', 'x', canta(84), 'settima'),
+        ('cantata da lei, mezzo tono sopra', 'x', canta(85), None),
         ('sei note', 'x', frase(CODA_SIGLA[:6], .25), None),
         ('la sua, mezzo tono sopra', 'x', frase(CODA_SIGLA[:6] + [85], .25), None),
     ]
@@ -206,23 +250,26 @@ def leggi_json(nome, vuoto):
     return json.load(open(p, encoding='utf-8')) if os.path.exists(p) else vuoto
 
 
+def _nome(f: str) -> str:
+    return os.path.basename(os.path.dirname(f)) + '/' + os.path.splitext(os.path.basename(f))[0]
+
+
+def _uno(f: str, altezze: dict):
+    x = ascolta(f)
+    return _nome(f), esamina(_nome(f), x, altezze), lufs_max(x)
+
+
 def main() -> int:
     if '--prova' in sys.argv:
         return 0 if prova() else 1
     solo = [a for a in sys.argv[1:] if not a.startswith('--')]
     altezze, ammessi = leggi_json('altezze.json', {}), leggi_json('controllo_ammessi.json', {})
     files = [f for e in ('ogg', 'wav') for f in glob.glob(os.path.join(AUDIO, '*', '*.' + e)) if '/anteprima/' not in f]
-
-    def nome_di(f):
-        return os.path.basename(os.path.dirname(f)) + '/' + os.path.splitext(os.path.basename(f))[0]
-    files = sorted(f for f in files if not solo or any(nome_di(f).startswith(s) for s in solo))
+    files = sorted(f for f in files if not solo or any(_nome(f).startswith(s) for s in solo))
     rossi, forza = {}, {}
 
-    def uno(f):
-        x = ascolta(f)
-        return nome_di(f), esamina(nome_di(f), x, altezze), lufs_max(x)
-    with ThreadPoolExecutor(os.cpu_count()) as ex:
-        for nome, r, l in ex.map(uno, files):
+    with ProcessPoolExecutor(os.cpu_count()) as ex:
+        for nome, r, l in ex.map(_uno, files, [altezze] * len(files), chunksize=6):
             forza[nome] = l
             if r:
                 rossi[nome] = r

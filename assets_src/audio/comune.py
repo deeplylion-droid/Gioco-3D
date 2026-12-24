@@ -127,14 +127,14 @@ def scrivi(cartella: str, nome: str, x: np.ndarray, qualita: float = 4.0) -> Non
         os.remove(base + '.wav')
 
 
-def scrivi_wav(path: str, x: np.ndarray) -> None:
+def scrivi_wav(path: str, x: np.ndarray, intero: bool = False) -> None:
     """WAV a 16 bit; i cicli lunghi e scuri (niente sopra i 9 kHz) a metà campioni, girando su se stessi."""
     from scipy import signal
     from scipy.io import wavfile
     sr = SR
     X = np.abs(np.fft.rfft(mono(x))) ** 2
     f = np.fft.rfftfreq(len(x), 1 / SR)
-    if len(x) > SR * 8 and len(x) % 2 == 0 and X[f > 9000].sum() < X.sum() * 1e-5:
+    if not intero and len(x) > SR * 8 and len(x) % 2 == 0 and X[f > 9000].sum() < X.sum() * 1e-5:
         x, sr = signal.resample(x, len(x) // 2, axis=0), SR // 2       # (FFT: è già un ciclo, resta un ciclo)
     rng = np.random.default_rng(0)
     y = x * 32767 + rng.random(x.shape) - rng.random(x.shape)
