@@ -629,6 +629,59 @@ def fai_targhette():
 
 FA = {'contrassegni': fai_contrassegni, 'bianchi': fai_bianchi, 'contorno': fai_contorno, 'orme': fai_orme, 'targhette': fai_targhette}
 
+
+
+# ------------------------------------------------------------------ il soffitto del finale
+def fai_soffitto():
+    """Il foglio che si ripete (3,2 x 3,2 m): cento disegni bianchi, uno accanto all'altro, trent'anni di messaggi."""
+    N = 2048
+    p = Pastello(N, N, 5151, mm=1.0)
+    p.k = 1
+    rng = np.random.default_rng(5151)
+    presi = []
+
+    def stella(f):
+        f.riga([(0.9 * (1 if i % 2 == 0 else 0.42) * math.sin(math.pi * i / 5), -0.9 * (1 if i % 2 == 0 else 0.42) * math.cos(math.pi * i / 5)) for i in range(11)], 'bianco')
+
+    def mano(f):
+        f.riga(curva([(-0.45, 0.30), (-0.80, -0.10), (-0.62, -0.16), (-0.36, 0.06), (-0.42, -0.72), (-0.24, -0.74), (-0.14, -0.06), (-0.08, -0.92), (0.10, -0.92),
+                      (0.12, -0.06), (0.26, -0.78), (0.42, -0.72), (0.34, 0.04), (0.54, -0.44), (0.68, -0.36), (0.46, 0.44), (0.20, 0.84), (-0.22, 0.80)], True, 5), 'bianco')
+
+    def luna(f):
+        f.riga(tondo(0, 0, 0.8), 'bianco')
+
+    def barchetta(f):
+        barca(f, 0, 0.1, 1.6)
+        onda(f, -0.95, 0.95, 0.75, 0.10, gobbe=5)
+
+    def pesce(f):
+        f.riga(curva([(-0.8, 0), (-0.1, -0.42), (0.45, 0), (-0.1, 0.42)], True), 'bianco')
+        f.riga([(0.42, 0), (0.9, -0.36), (0.9, 0.36), (0.42, 0)], 'bianco')
+        f.punto(-0.45, -0.08, 0.07, 'bianco')
+
+    def otto(f):
+        g = Foglio(f.p, f.cx, f.cy, f.r * 0.56, True, f.lw)
+        fila(g, ALTEZZE, 0.45, -1.72, 1.74, 0.86)
+
+    def bimbo_solo(chi):
+        return lambda f: bimbo(f, 0, 0.9, 1.75, chi, 'bianco')
+    grandi = [(otto, 300), (barchetta, 190), (luna, 150)]
+    piccoli = [stella, stella, mano, pesce, barchetta, luna, sorriso] + [DISEGNA[s] for s in SEGNI] + [bimbo_solo(c) for c in ('treccia', 'balena', 'margherita', 'berretto')]
+    lista = grandi + [(piccoli[i % len(piccoli)], int(rng.uniform(52, 92))) for i in range(190)]
+    for fn, r in lista:
+        for _ in range(60):
+            x, y = rng.uniform(r, N - r), rng.uniform(r, N - r)
+            if all((x - a) ** 2 + (y - b) ** 2 > (0.86 * (r + q)) ** 2 for a, b, q in presi):
+                presi.append((x, y, r))
+                fn(Foglio(p, x, y, r * 0.9, True, 8.0))
+                break
+    print('disegni', len(presi))
+    im = p.finisci()
+    salva(im.getchannel('A'), 'soffitto_bianco.png')
+
+
+FA['soffitto'] = fai_soffitto
+
 if __name__ == '__main__':
     for nome in (sys.argv[1:] or FA):
         FA[nome]()
