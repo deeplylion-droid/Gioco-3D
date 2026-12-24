@@ -251,7 +251,33 @@ func banner_label() -> Label:
 	return _banner
 
 
+## La fine del capitolo non la scrive la nave: un secondo di nero, poi un bambino la traccia in 1,8 s (la mano di TreMani),
+## nel posto dove resta anche nel riepilogo.
 func show_banner(title: String, subtitle := "", seconds := 6.0) -> void:
+	if title == "FINE DEL CAPITOLO 1":
+		_banner.text = ""
+		var d := RiepilogoCapitolo.titolo_dei_bambini()
+		d.name = "FineAPastello"
+		d.visible = false
+		_banner.get_parent().add_child(d)
+		var tw := d.create_tween()
+		tw.tween_interval(1.0)
+		tw.tween_callback(d.traccia.bind(1.8))
+		tw.tween_interval(maxf(seconds - 1.0, 3.0) + 2.0)
+		tw.tween_callback(d.queue_free)
+		if subtitle != "":
+			var l := StileMenu.etichetta(tr(subtitle), TreMani.BARLOW, 24, TreMani.CREMA_SPENTA)
+			l.name = "SottoLaFine"
+			l.set_anchors_preset(Control.PRESET_CENTER_LEFT)
+			l.offset_left = RiepilogoCapitolo.X
+			l.offset_top = 292.0 - 360.0 - 18.0
+			l.modulate.a = 0.0
+			_banner.get_parent().add_child(l)
+			var tl := l.create_tween()
+			tl.tween_property(l, ^"modulate:a", 1.0, 0.4).set_delay(3.2)
+			tl.tween_property(l, ^"modulate:a", 0.0, 0.6).set_delay(maxf(seconds - 5.0, 1.0))
+			tl.tween_callback(l.queue_free)
+		return
 	_banner.text = tr(title) + ("\n" + tr(subtitle) if subtitle != "" else "")
 	_banner.modulate.a = 1.0
 	_banner_left = seconds
@@ -481,6 +507,8 @@ func _aggiorna_salvato(delta: float) -> void:
 		d.name = "Salvato"
 		d.set_anchors_preset(Control.PRESET_BOTTOM_RIGHT)
 		d.position = _radice.size - Vector2(44 + 36, 44 + 30)
+		if Diretta.angolo() == Diretta.BASSO_DESTRA:
+			d.position.y -= Diretta.ANGOLO.y
 		d.modulate.a = 0.85
 		_radice.add_child(d)
 		d.traccia(0.35, false)

@@ -1,0 +1,14 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://shaders/menu/tentacoli_menu.gdshader" id="1_cl01u"]
+
+[resource]
+resource_name = "campione"
+render_priority = 0
+shader = ExtResource("1_cl01u")
+shader_parameter/scurisci = null
+shader_parameter/pelo = null
+shader_parameter/vita = null
+shader_parameter/sale = null
+shader_parameter/luce_ferma = null
+shader_parameter/tinta = null

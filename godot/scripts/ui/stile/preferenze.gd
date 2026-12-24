@@ -18,6 +18,7 @@ const BASE := {
 	&"didascalie": 0,            # 0 no, 1 pericoli, 2 tutte
 	&"testo": 0,                 # 0 100%, 1 125%, 2 150%
 	&"avvisi_lunghi": false,
+	&"diretta": 0,               # l'angolo della webcam: 0 no, poi basso sinistra, basso destra, alto sinistra, alto destra
 	&"pausa_tranquilla": false,
 	&"meno_movimento": false,    # disegni fermi, palpebre senza luce che passa, onde brevi
 	# quanto si muove quello che hai addosso (0-100): li leggono post-camera, mani, atmosfera
@@ -34,6 +35,7 @@ const BASE := {
 	&"abbassarsi": 0,
 	&"getto": 0,
 	&"aspira": 0,
+	&"levette_scambiate": false,
 	&"zona_morta": 20,           # % della levetta
 	&"vibrazione": 100,
 }
@@ -89,6 +91,10 @@ static func carica() -> void:
 		var v: Variant = cfg.get_value(SEZIONE, String(k), BASE[k])
 		if typeof(v) == typeof(BASE[k]):
 			_valori[k] = v
+	# chi fino alla 0.6.1 aveva spento un interruttore trova il suo cursore a zero
+	for coppia in [["oscillazione_camera", &"movimento_testa"], ["vibrazione", &"vibrazione"], ["gocce_occhi", &"gocce"]]:
+		if not cfg.has_section_key(SEZIONE, String(coppia[1])) and not bool(cfg.get_value("grafica", coppia[0], true)):
+			_valori[coppia[1]] = 0
 
 
 ## Al primo avvio: chi ha chiesto meno movimento al suo sistema lo trova già così.
