@@ -72,6 +72,10 @@ func _ready() -> void:
 		cupola = s.contains("A")
 		acqua = s.contains("B")
 		sala = s.contains("C")
+	# con la messa in scena «Il vetro» (MenuScena) l'acqua è quella vera, alta: niente specchio basso
+	var menu := get_parent()
+	if menu and menu.get(&"messa_in_scena") == true:
+		acqua = false
 	if cupola or acqua or sala:
 		_parete()
 	if cupola:

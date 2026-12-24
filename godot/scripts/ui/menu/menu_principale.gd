@@ -23,6 +23,9 @@ const LOGO_RETTANGOLO := Rect2(91, 30, 431, 225)
 @export var statua: Node3D
 @export var tempesta: Tempesta
 
+## La messa in scena «Il vetro» (MenuScena, docs/visione/reparti/menu.md). Spenta: il titolo di prima, identico.
+@export var messa_in_scena := true
+
 @export_group("Camera")
 ## Secondi della salita dal piedistallo al viso; poi la camera resta sul viso e respira appena.
 @export var durata_salita := 40.0
@@ -51,6 +54,8 @@ var _testata: Control
 var _logo: TextureRect
 var _sottomenu: CanvasLayer
 var _pausa_fuoco := true
+## La messa in scena «Il vetro», se c'è.
+var _scena: MenuScena
 ## La partenza da riga di comando (vedi [method _partenza_da_riga]) si guarda una volta sola, al primo titolo.
 static var _riga_fatta := false
 ## Il file di --registro-prova (vuoto: nessuno).
@@ -63,6 +68,8 @@ func _ready() -> void:
 	Game.pause_on_focus_loss = false
 	Game.release_mouse()
 	_costruisci_interfaccia()
+	if messa_in_scena:
+		_metti_in_scena()
 	_aggiorna_camera(0.0)
 	# Si entra dal nero (anche tornando dal gioco), con la sigla pulita.
 	var velo := Dissolvenza.di(get_tree())
@@ -220,7 +227,7 @@ func _exit_tree() -> void:
 func _process(delta: float) -> void:
 	_t += delta
 	_aggiorna_camera(delta)
-	if not _lampo_finale and _t > durata_salita * 0.93 and tempesta:
+	if _scena == null and not _lampo_finale and _t > durata_salita * 0.93 and tempesta:
 		# Quando la camera arriva al viso, un lampo vicino.
 		_lampo_finale = true
 		tempesta.lampo_ora(1.35, 0.7, PI * 0.8)
@@ -418,10 +425,27 @@ func sottomenu() -> CanvasLayer:
 	return _sottomenu if is_instance_valid(_sottomenu) else null
 
 
+func _metti_in_scena() -> void:
+	_scena = MenuScena.new()
+	_scena.name = "Scena"
+	_scena.camera = camera
+	_scena.statua = statua.get_node(^"Medusa") as MedusaStatue
+	_scena.tempesta = tempesta
+	_scena.sfondo = get_node_or_null(^"Sfondo") as MenuSfondo
+	_scena.logo = _logo
+	add_child(_scena)
+	_scena.prepara(self)
+
+
+## La messa in scena «Il vetro» (null con messa_in_scena spenta).
+func scena() -> MenuScena:
+	return _scena
+
+
 # --- Camera -------------------------------------------------------------------------------
 
 func _aggiorna_camera(_delta: float) -> void:
-	if camera == null or statua == null:
+	if _scena or camera == null or statua == null:
 		return
 	var k := clampf(_t / maxf(durata_salita, 0.01), 0.0, 1.0)
 	var s := k * k * (3.0 - 2.0 * k)
@@ -521,6 +545,15 @@ func _costruisci_interfaccia() -> void:
 	_voci.append(_voce_opzioni)
 	_voce_comandi = _voce("Comandi", "Comandi", apri_comandi)
 	_voci.append(_voce_comandi)
+	if messa_in_scena:
+		# posti fissi: le voci ogni 52 pixel da y 312, «Esci» sempre a 572, sotto il pelo dell'acqua
+		_menu.position.y = 312
+		_menu.add_theme_constant_override("separation", 52 - int(_voce_nuova.get_combined_minimum_size().y))
+		var vuoto := Control.new()
+		vuoto.name = "Vuoto"
+		vuoto.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		vuoto.custom_minimum_size.y = maxf(572.0 - 312.0 - 52.0 * _voci.size() - _menu.get_theme_constant("separation"), 0.0)
+		_menu.add_child(vuoto)
 	_voci.append(_voce("Esci", "Esci", esci))
 	StileMenu.collega_voci(_voci)
 
