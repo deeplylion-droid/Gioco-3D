@@ -1,8 +1,8 @@
 {
- "version": 1,
+ "version": 2,
  "scene": "res://scenes/sala_principale.tscn",
  "checkpoint": "SalaTorre/Checkpoint_fondo",
- "order": 26,
+ "order": 260,
  "player": {
   "position": [
    37.8935737609863,

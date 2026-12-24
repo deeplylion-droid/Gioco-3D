@@ -1,8 +1,8 @@
 {
- "version": 1,
+ "version": 2,
  "scene": "res://scenes/sala_principale.tscn",
  "checkpoint": "Risalita/Fiume/Checkpoint/CheckpointIngresso",
- "order": 10,
+ "order": 100,
  "player": {
   "position": [
    -7.59999847412109,

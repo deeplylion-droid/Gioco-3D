@@ -5,7 +5,10 @@ extends Area3D
 ## [member order] cresce lungo il livello (percorso lineare): un checkpoint con order più
 ## basso dell'ultimo raggiunto non sposta indietro il punto di ripartenza.
 
+## Gli ordini vanno di [constant PASSO] in PASSO: fra due checkpoint c'è posto per quelli delle zone nuove (per esempio
+## le rapide fra 80 e 90), senza rinumerare e senza rompere i salvataggi. Tutti diversi: li controlla tests/test_ordini.gd.
 @export var order := 0
+const PASSO := 10
 ## Punto e direzione di ripartenza (vuoto = questo nodo). Si guarda verso il suo -Z.
 @export var spawn_point: Node3D
 ## Vale solo al buio, dopo il risveglio (GameState.Luci.BLACKOUT): i checkpoint del ritorno (tappe

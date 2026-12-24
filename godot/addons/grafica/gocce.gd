@@ -71,6 +71,9 @@ func _ready() -> void:
 
 
 func _process(delta: float) -> void:
+	# (l'orologio e la verticale sono quelli della nave: si fermano quando il mare trattiene il fiato, cadono dove pende)
+	delta *= Nave.ritmo
+	var via := Vector3(Nave.giu.x, 0.0, Nave.giu.z) / maxf(-Nave.giu.y, 0.2)
 	_attesa -= delta
 	if _attesa <= 0.0:
 		_attesa = randf_range(intervallo_min, intervallo_max)
@@ -85,7 +88,7 @@ func _process(delta: float) -> void:
 		if not g.visible:
 			continue
 		_velocita[k] = minf(_velocita[k] + 9.8 * delta, 9.0)
-		g.position.y -= _velocita[k] * delta
+		g.position += (Vector3.DOWN + global_basis.inverse() * via) * _velocita[k] * delta
 		if g.position.y <= -altezza:
 			g.visible = false
 			_spruzzi.position = Vector3(g.position.x, -altezza + 0.01, g.position.z)

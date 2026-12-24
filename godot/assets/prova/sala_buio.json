@@ -1,8 +1,8 @@
 {
- "version": 1,
+ "version": 2,
  "scene": "res://scenes/sala_principale.tscn",
  "checkpoint": "Tecnici/Logica/Checkpoint/CheckpointSerranda",
- "order": 16,
+ "order": 160,
  "player": {
   "position": [
    -15.0000009536743,

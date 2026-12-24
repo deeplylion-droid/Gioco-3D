@@ -102,7 +102,7 @@ var _cucu_t := 0.0
 ## Per quanto lo si vede almeno, dal clic, anche se il giocatore è già vicino (s).
 @export var lanterna_minimo := 1.8
 ## Le luci della zona che restano spente finché la lanterna non si accende.
-@export var spente_prima: Array[Light3D] = []
+@export var spente_prima: Array[Node3D] = []
 var lanterna: LanternaCampeggio
 var _clic_tra := -1.0
 

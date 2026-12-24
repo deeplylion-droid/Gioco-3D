@@ -209,6 +209,8 @@ func _scena_squalo(start: Marker3D) -> void:
 	var pelle_min := 99.0
 	# (dalla 0.3.22) la camera non trema: niente rollio dopo che la testa si è raddrizzata, e nessuno scatto
 	var rollio := 0.0
+	var rollio_prima := INF
+	var trema := 0.0
 	var scatto := 0.0
 	var scatto_quando := ""
 	var avanti_prima := Vector3.ZERO
@@ -270,7 +272,12 @@ func _scena_squalo(start: Marker3D) -> void:
 				salto_cam = cam.global_position.distance_to(cam_prima)
 				salto_cam_quando = "a %.2f s" % t
 			cam_prima = cam.global_position
-		if t > su_t + 1.0:
+		# (dal 24 dicembre la testa si raddrizza in due tempi, RipresaRisveglio: 8 gradi dopo gli strappi, poi piano a zero
+		# finché la bocca si apre. Non trema: scende e basta)
+		if t > luce_t + 1.0:
+			trema = maxf(trema, absf(cam.rotation.z) - rollio_prima)
+			rollio_prima = absf(cam.rotation.z)
+		if t > float(s.tempi.get("apre", 5.0)) + 0.1:
 			rollio = maxf(rollio, absf(cam.rotation.z))
 		# il buio: fino alla luce il corridoio è spento, tranne i lampi; a ogni lampo lui è più vicino e si vede
 		var lu := float(s.get(&"_luce"))
@@ -309,6 +316,9 @@ func _scena_squalo(start: Marker3D) -> void:
 		avanti_prima = av
 		var qs := PhysicsShapeQueryParameters3D.new()
 		qs.shape = sfera
+		# (dal 24 dicembre si comincia con la guancia nell'acqua, l'occhio a 6 cm dal pavimento: lì bastano 5 cm, il
+		# piano vicino della camera sta a 3)
+		sfera.radius = 0.05 if t < luce_t + 0.5 else 0.12
 		qs.transform = Transform3D(Basis(), cam.global_position)
 		qs.collision_mask = Layers.WORLD
 		var tocchi := spazio.intersect_shape(qs, 4)
@@ -465,10 +475,10 @@ func _scena_squalo(start: Marker3D) -> void:
 	check(pelle_muro < 0.01, "la pelle non entra nei muri, neanche oltre la porta (al più %.3f m%s)" % [pelle_muro, (", " + pelle_muro_dove) if pelle_muro > 0.0 else ""])
 	check(pelle_min >= RisveglioSqualo.DISTANZA_PELLE, "la camera non entra mai nello squalo (al più vicino %.3f m dalla sua pelle)" % pelle_min)
 	check(salto_cam < SALTO_CAMERA_60, "e non salta mai: al più %.3f m in un fotogramma a 60 fps (%s)" % [salto_cam, salto_cam_quando])
-	check(rollio < 0.001 and not s.has_method(&"_scossa_passo"),
+	check(rollio < 0.001 and trema < 0.0005 and not s.has_method(&"_scossa_passo"),
 		"la camera non trema: niente rollio dopo che la testa si è raddrizzata (%.4f rad), niente scosse ai passi" % rollio)
 	check(scatto < 120.0, "lo sguardo gira senza scatti (la sua velocità cambia al più di %.0f °/s in un fotogramma, %s)" % [scatto, scatto_quando])
-	check(cam_muro_dove == "", "la camera, un filo più indietro (%.2f m), non entra nei muri: 12 cm liberi tutto intorno%s" % [arretra_max, (" (tocca " + cam_muro_dove + ")") if cam_muro_dove != "" else ""])
+	check(cam_muro_dove == "", "la camera, un filo più indietro (%.2f m), non entra nei muri: 12 cm liberi tutto intorno (5 finché è sdraiata)%s" % [arretra_max, (" (tocca " + cam_muro_dove + ")") if cam_muro_dove != "" else ""])
 	check(buio_max < 0.06 and lampi == 3, "all'inizio il corridoio è al buio (luce al più %.2f) e la luce sfarfalla tre volte (%d lampi)" % [buio_max, lampi])
 	check(lampi_dist.size() == 3 and lampi_dist[0] > lampi_dist[1] + 0.4 and lampi_dist[1] > lampi_dist[2] + 0.4,
 		"a ogni lampo lui è più vicino (la testa a %s m)" % str(lampi_dist.map(func(x): return snappedf(x, 0.01))))

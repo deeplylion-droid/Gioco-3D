@@ -3,12 +3,15 @@ extends CanvasLayer
 ## Velo nero sopra tutto (gioco, HUD, post-processing e menu) che sopravvive ai cambi di scena:
 ## sta sotto la radice. Si scurisce prima di cambiare scena e si schiarisce quando la scena
 ## nuova è pronta, poi si toglie da solo. Ce n'è uno solo: Dissolvenza.di(get_tree()).
+##
+## Chi continua una partita non esce dal nero, si sveglia: [method chiudi_occhi] e [method apri_occhi] (interfaccia 5).
 
 ## Fine di una scurita (anche se interrotta da un'altra richiesta: chi aspetta non resta appeso).
 signal scurito
 
 const NOME := &"Dissolvenza"
 
+var _occhi: Palpebre
 var _nero: ColorRect
 var _scritta: Label
 var _tween: Tween
@@ -65,6 +68,8 @@ func _init() -> void:
 
 ## Quanto è nero (0 trasparente, 1 nero).
 func opacita() -> float:
+	if is_instance_valid(_occhi) and _occhi.visible:
+		return maxf(_nero.modulate.a, 1.0 - smoothstep(0.1, 0.95, _occhi.apertura))
 	return _nero.modulate.a
 
 
@@ -108,6 +113,33 @@ func _nuovo_tween() -> Tween:
 	var t := create_tween()
 	t.set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
 	return t
+
+
+# --- A occhi chiusi ----------------------------------------------------------------------------
+
+## Hai gli occhi chiusi, da adesso (le stesse [Palpebre] della morte): chi continua una partita si sveglia.
+func chiudi_occhi(colore := Palpebre.TURCHESE) -> void:
+	_ferma()
+	if not is_instance_valid(_occhi):
+		_occhi = Palpebre.new()
+		add_child(_occhi)
+	_occhi.colore(colore)
+	_occhi.chiudi()
+	_occhi.luce_passo = 0.6
+	_occhi.luce_meta = 0.7
+	_nero.modulate.a = 0.0
+
+
+## Si riaprono con un battito in [param secondi], e il velo si toglie. Si può aspettare con await.
+func apri_occhi(secondi := 1.1) -> void:
+	_ferma()
+	if not is_instance_valid(_occhi):
+		schiarisci(0.6)
+		return
+	_occhi.apri(secondi, true)
+	while is_instance_valid(_occhi) and _occhi.visible:
+		await (Engine.get_main_loop() as SceneTree).process_frame
+	queue_free()
 
 
 func _ferma() -> void:

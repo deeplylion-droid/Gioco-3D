@@ -49,7 +49,7 @@ const BAMBINI := ["res://scenes/creature/bambino_coro_rosso.tscn", "res://scenes
 		"res://scenes/creature/bambino_coro_viola.tscn", "res://scenes/creature/bambino_coro_blu.tscn"]
 
 ## Ordine del primo checkpoint della torre (dopo quelli della sala grande e del ritorno).
-@export var ordine_base := 20
+@export var ordine_base := 200
 ## Metri di caduta libera oltre i quali si muore toccando qualcosa (V1: niente regole invisibili, si muore
 ## solo per una caduta vera, lunga e visibile).
 @export var caduta_mortale := 8.0
@@ -196,6 +196,7 @@ static func risorse() -> Array:
 	out.append_array(BAMBINI)
 	for f in ["Color", "NormalGL", "Metalness-MetalPlates013_Roughness"]:
 		out.append("res://assets/ambienti_tecnici/texture/MetalPlates013_%s.jpg" % f)
+	out.append_array(Innesti.risorse(&"torre"))
 	return out
 
 
@@ -334,6 +335,8 @@ func _passi() -> Array:
 		out.append(func(): if oblo: oblo.prepara_lei(fase))
 	if crea_luci:
 		out.append_array(_passi_luci())
+	# le cose delle altre squadre (innesti/LEGGIMI.md)
+	out.append_array(Innesti.passi(self, &"torre"))
 	out.append(_luce_lei)
 	out.append(_aggiungi_inseguimento)
 	out.append(_fuori_dal_blackout)
@@ -577,7 +580,7 @@ func _checkpoint() -> void:
 	for cp in dati["checkpoint"]:
 		var a := Checkpoint.new()
 		a.name = "Checkpoint_%s" % String(cp["nome"]).replace(" ", "").replace("-", "m")
-		a.order = ordine_base + i
+		a.order = ordine_base + i * Checkpoint.PASSO
 		var forma := CollisionShape3D.new()
 		var box := BoxShape3D.new()
 		box.size = Vector3(3.0, 2.6, 3.0)
@@ -724,7 +727,7 @@ func checkpoint_raggiunto() -> int:
 		if is_instance_valid(checkpoint[i]) and GameState.persist_key(checkpoint[i]) == key:
 			return i
 	var ordine := int(GameState.snapshot.get("order", -1))
-	return clampi(ordine - ordine_base, -1, checkpoint.size() - 1) if ordine >= ordine_base else -1
+	return clampi((ordine - ordine_base) / Checkpoint.PASSO, -1, checkpoint.size() - 1) if ordine >= ordine_base else -1
 
 
 func _polaroid() -> void:
