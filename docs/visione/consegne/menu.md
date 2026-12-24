@@ -27,3 +27,11 @@ Mezzo sopra e mezzo sotto il pelo dell'acqua. Scatti in `docs/visione/scatti/men
 - `MenuMemoria.capitolo_finito` lo deve scrivere la fine del capitolo (`sala_principale.gd`, `_fine_della_demo`).
 - La visita è sempre la normale finché le altre non sono pronte (`MenuRegia.pronte`): tappa D.
 - L'emersione funziona, ma sott'acqua lei non si vede intera nel cerchio della superficie come nel documento.
+
+## Tappa C, il vetro si rompe (consegna 0.7.0)
+- `passaggio_menu.gd` e `vetro_rotto.gdshader`: colpo, crepa su tutto lo schermo, un quarto di secondo di silenzio, l'acqua entra, nero,
+  spot. Circa 2,7 s; un tasto lo accorcia. Indietro: `passaggio = false` in `menu_principale.tscn`.
+- La sala si carica ancora dopo lo spot: il caricamento durante lo spot tocca `caricamento.gd` e non è fatto.
+- La barra della voce scelta segue `TreMani` (ottone, rosso dopo il blackout), anche nella pausa.
+- La campana è più bassa: l'occhio è il punto più luminoso sopra il pelo. Col preset basso una luce fredda tiene la cupola.
+- Le texture del vetro stanno in `assets/menu/vetro/`: `assets/menu/*.png` è escluso dal `.gitignore`.
