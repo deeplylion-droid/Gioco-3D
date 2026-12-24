@@ -13,6 +13,8 @@ uniform vec3 base_y = vec3(0.0, 1.0, 0.0);
 uniform vec3 base_z = vec3(0.0, 0.0, -1.0);
 uniform float mezzo_campo = 0.4112;
 uniform float tan_mezzo_fov = 0.6009;
+uniform float clip_vicino = 1.0;      // la profondità schiacciata delle mani, quando la foto è in mano
+void vertex() { Z_CLIP_SCALE = clip_vicino; }
 void fragment() {
 	vec2 n = SCREEN_UV * 2.0 - 1.0;
 	vec3 v = vec3(n.x * tan_mezzo_fov * VIEWPORT_SIZE.x / VIEWPORT_SIZE.y, -n.y * tan_mezzo_fov, -1.0);
