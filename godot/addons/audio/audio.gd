@@ -253,6 +253,12 @@ var _lpf: AudioEffectLowPassFilter
 var _lpf_attuale := 20000.0
 var _offset := {BUS_AMBIENTE: 0.0, BUS_EFFETTI: 0.0, BUS_MUSICA: 0.0}
 var _ui_cursore_t := 0.0
+# Il silenzio vero (vedi [method silenzio]): quanto manca, quanto deve scendere e quanto è sceso adesso (dB).
+var _silenzio_t := 0.0
+var _silenzio_db := 0.0
+var _silenzio_ora := 0.0
+const SILENZIO_ATTACCO := 0.15
+const SILENZIO_RITORNO := 1.4
 var _neon_vicini: SorgentiVicine
 var _emergenza_vicine: SorgentiVicine
 ## Il canto di lei prima del tunnel (0.4.0): vedi [CantoPrima].
@@ -367,6 +373,19 @@ func suona_sigla(sorgente: Node3D, statua: Node = null) -> void:
 
 func sigla_in_corso() -> bool:
 	return is_instance_valid(_sigla) and (_sigla.playing or _sigla.has_meta(&"in_attesa") or _finto(_sigla))
+
+
+## Il silenzio vero: per [param secondi] pioggia, vento, mare e nave scendono di [param db] in 0,15 s, e i rumori a caso
+## non partono; poi tornano in un secondo e mezzo. Restano i suoni del giocatore, degli oggetti e di lei. Chiamato di nuovo
+## vale il più lungo e il più profondo. Fermo in pausa.
+## Vuol dire sempre la stessa cosa, che qualcuno ascolta: si usa poco (AcquaDiLei prima che lei esca, il Regista).
+func silenzio(secondi := 0.5, db := -24.0) -> void:
+	_silenzio_db = minf(_silenzio_db, db) if _silenzio_t > 0.0 else db
+	_silenzio_t = maxf(_silenzio_t, secondi)
+
+
+func in_silenzio() -> bool:
+	return _silenzio_t > 0.0
 
 
 ## Ferma tutti i suoni (pool, musica, sigla, stinger, fondi e loop sulle sorgenti).
@@ -746,6 +765,8 @@ func _applica_volumi() -> void:
 		var v := volume(k)
 		AudioServer.set_bus_mute(i, v <= 0.001)
 		var db := linear_to_db(maxf(v, 0.001)) + float(_offset.get(BUS_DEL_VOLUME[k], 0.0))
+		if k == "ambiente":
+			db += _silenzio_ora
 		if k == "generale":
 			db += ABBASSAMENTO_GENERALE_DB
 		AudioServer.set_bus_volume_db(i, db)
@@ -939,6 +960,14 @@ func _aggiorna_bus(delta: float) -> void:
 		_lpf.cutoff_hz = _lpf_attuale
 		AudioServer.set_bus_effect_enabled(im, _indice_effetto(im, _lpf), _lpf_attuale < 19000.0)
 	var cambiato := false
+	# il silenzio: giù in SILENZIO_ATTACCO secondi (la sfumatura qui sotto ce ne metterebbe più di mezzo), su piano
+	if not pausa:
+		_silenzio_t = maxf(0.0, _silenzio_t - delta)
+	var meta := _silenzio_db if _silenzio_t > 0.0 else 0.0
+	if not is_equal_approx(_silenzio_ora, meta):
+		var fondo := maxf(absf(_silenzio_db), 1.0)
+		_silenzio_ora = move_toward(_silenzio_ora, meta, fondo * delta / (SILENZIO_ATTACCO if meta < _silenzio_ora else SILENZIO_RITORNO))
+		cambiato = true
 	for bus in [[BUS_AMBIENTE, amb], [BUS_EFFETTI, eff]]:
 		var vecchio: float = _offset[bus[0]]
 		var nuovo := lerpf(vecchio, bus[1], k)
@@ -950,6 +979,8 @@ func _aggiorna_bus(delta: float) -> void:
 
 
 func _aggiorna_eventi(delta: float) -> void:
+	if in_silenzio():
+		return
 	if not eventi_casuali or _morte or not is_instance_valid(_giocatore) or get_tree().paused:
 		return
 	for chiave in _prossimo_evento.keys():

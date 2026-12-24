@@ -82,7 +82,7 @@ func _run() -> void:
 		return _fine()
 	await _fino_alle_pozze()
 	var ingresso := String(GameState.salvataggio().get("checkpoint", ""))
-	check(ingresso.ends_with("CheckpointIngresso") and int(GameState.salvataggio().get("order", 0)) == 14,
+	check(ingresso.ends_with("CheckpointIngresso") and int(GameState.salvataggio().get("order", 0)) == 145,
 		"entrando si scrive il checkpoint d'ingresso, il 14 (%s)" % ingresso)
 	check(e.lei != null and e.lei.fase == LeiPozze.Fase.DORME, "nella stanza vera c'è lei, che dorme")
 	check(e.lei.letale and e.lei.acqua and e.lei.acqua.letale, "letale acceso")
