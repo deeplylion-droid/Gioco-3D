@@ -71,7 +71,7 @@ func _titolo() -> void:
 	var m := t.get_node_or_null(^"MenuProva") as MenuProva
 	_check(m != null, "F9 apre il menu di prova")
 	if m:
-		var n := m.find_children("*", "Button", true, false).size()
+		var n := m.find_children("*", "Button", true, false).filter(func(b): return not b is CheckBox).size()     # (le caselle sono gli innesti)
 		_check(n == MenuProva.disponibili().size() + 1, "con %d partenze e Indietro (%d bottoni)" % [MenuProva.disponibili().size(), n])
 		var esc := InputEventAction.new()
 		esc.action = &"ui_cancel"
