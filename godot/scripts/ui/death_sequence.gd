@@ -89,6 +89,11 @@ func _ready() -> void:
 				_suono_acqua()
 	if cause == &"medusa":
 		_lei = get_tree().get_first_node_in_group(&"medusa_che_prende") as Node3D
+		# (dalla terza volta di fila la presa dolce, qui sotto: niente lezione, ti stringe e basta)
+		var presa := MorteLei.scegli(_lei) if _lei and not dolce else &"fauce"
+		if presa != &"fauce":
+			_comincia_presa(presa)
+			return
 		# Il jumpscare: glitch, scosse e il suo urlo (addons/grafica/jumpscare_glitch.gd).
 		if not dolce:
 			var g := JumpscareGlitch.new()
@@ -106,6 +111,10 @@ func _ready() -> void:
 	var p := RegiaCamera.giocatore()
 	if p:
 		_camera_da = p.camera.global_transform
+	_crea_anello()
+
+
+func _crea_anello() -> void:
 	_anello = Control.new()
 	_anello.name = "Anello"
 	_anello.set_anchors_preset(Control.PRESET_BOTTOM_RIGHT)
@@ -138,6 +147,23 @@ func _disegna_anello() -> void:
 	_anello.draw_arc(c, r, -PI * 0.5, -PI * 0.5 + TAU * clampf(hold / hold_to_skip, 0.0, 1.0), 48, Color(TreMani.CREMA, 0.9), 3.0, true)
 
 
+## La presa che dice l'errore (MorteLei): niente glitch, niente lampo. Il nero e la ninna nanna restano di questa scena.
+var _presa: MorteLei
+
+
+func _comincia_presa(quale: StringName) -> void:
+	_presa = MorteLei.new()
+	add_child(_presa)
+	duration = MorteLei.PRESE[quale][0]
+	if breve:
+		elapsed = MorteLei.PRESE[quale][3]
+	var p := RegiaCamera.giocatore()
+	if p:
+		_camera_da = p.camera.global_transform
+	_crea_anello()
+	_presa.comincia(_lei as MedusaAffacciata, _camera_da, quale)
+
+
 func _process(delta: float) -> void:
 	if _sveglia:
 		return
@@ -159,6 +185,10 @@ func _process(delta: float) -> void:
 		_black.color.a = 0.0          # si chiudono gli occhi, piano
 		if _lei and is_instance_valid(_lei):
 			_camera_medusa()
+	elif _presa:
+		if is_instance_valid(_lei) and RegiaCamera.giocatore():
+			RegiaCamera.scena(&"morte", _presa.passo(elapsed))
+		_black.color.a = _presa.nero(elapsed)
 	elif _lei and is_instance_valid(_lei):
 		# Il morso dopo un attimo: lampo, poi nero.
 		var lampo := clampf(1.0 - absf(elapsed - 1.0) / 0.35, 0.0, 1.0) * 0.6
@@ -208,6 +238,8 @@ func _culla() -> void:
 	var quando: float = CANTA_DOPO["dolce" if dolce else ("breve" if breve else "intera")]
 	if _visita:
 		quando = MorteVisita.CANTA["dolce" if dolce else ("breve" if breve else "intera")]
+	elif _presa:
+		quando = MorteLei.PRESE[_presa.quale][1]      # (quando comincia il suo nero)
 	if elapsed >= quando and not _cantato:
 		_canta()
 		if dolce:

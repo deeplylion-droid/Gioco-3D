@@ -42,7 +42,6 @@ jobs:
             docs/tecnico
             docs/release
             .github
-
       - name: Cache di Godot e dei template
         uses: actions/cache@v4
         with:
@@ -50,18 +49,14 @@ jobs:
             /home/runner/godot-bin
             ~/.local/share/godot/export_templates
           key: godot-${{ env.GODOT_VERSION }}-templates-v1
-
       - name: Godot, i template e l'involucro
         run: bash tools/ci/prepara_godot.sh
-
       - name: Gli elenchi dei test sono scritti bene e nessun test è rimasto fuori
         run: python3 tools/ci/test.py controlla
-
       - name: L'involucro di godot rilancia una volta solo il crash noto del renderer finto (prova con un godot finto)
         run: |
           test "$(command -v godot)" = "$HOME/godot-involucro/godot"
           bash tools/ci/prove/involucro/prova_involucro.sh
-
       - name: Versione del gioco
         id: versione
         run: |
@@ -79,13 +74,11 @@ jobs:
         run: |
           if [ "$DA_ZERO" = true ]; then bash tools/godot_importa.sh godot; else bash tools/importazione_pronta.sh; fi
           df -h / | tail -1
-
       - name: La cartella importata, per gli altri lavori
         run: |
           python3 tools/ci/orfani_importazione.py godot
           bash tools/ci/pacchetto_importazione.sh cartella /home/runner/cartella
           bash tools/ci/pacchetto_importazione.sh sorgenti /home/runner/sorgenti
-
       - uses: actions/upload-artifact@v4
         with:
           name: cartella
@@ -105,7 +98,6 @@ jobs:
       - name: L'importazione pronta
         if: github.ref == 'refs/heads/lavoro/stupore' || github.ref == 'refs/heads/main'
         run: bash tools/ci/pacchetto_importazione.sh importazione /home/runner/importazione
-
       - uses: actions/upload-artifact@v4
         if: github.ref == 'refs/heads/lavoro/stupore' || github.ref == 'refs/heads/main'
         with:
@@ -120,7 +112,6 @@ jobs:
         run: |
           python3 -m pip install --quiet numpy scipy
           python3 tools/ci/test.py esegui --subito
-
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -143,14 +134,12 @@ jobs:
         with:
           name: cartella
           path: /home/runner/pacchetto
-
       - name: Estrae la cartella
         run: |
           cat /home/runner/pacchetto/commit.txt
           zstd -d -q -c /home/runner/pacchetto/cartella.tar.zst | tar -xf -
           rm /home/runner/pacchetto/cartella.tar.zst
           df -h / | tail -1
-
       - name: Cache di Godot e dei template
         uses: actions/cache@v4
         with:
@@ -158,13 +147,10 @@ jobs:
             /home/runner/godot-bin
             ~/.local/share/godot/export_templates
           key: godot-${{ env.GODOT_VERSION }}-templates-v1
-
       - name: Godot, i template e l'involucro
         run: bash tools/ci/prepara_godot.sh
-
       - name: Test, gruppo ${{ matrix.gruppo }}
         run: python3 tools/ci/test.py esegui --gruppo ${{ matrix.gruppo }}/$GRUPPI
-
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -185,12 +171,10 @@ jobs:
           sparse-checkout: |
             tools/ci
             godot/tests
-
       - uses: actions/download-artifact@v4
         with:
           pattern: esiti-*
           path: esiti
-
       - name: Tutti i test eseguiti e verdi
         run: python3 tools/ci/test.py riepilogo esiti
 
@@ -209,25 +193,21 @@ jobs:
         with:
           name: cartella
           path: /home/runner/pacchetto
-
       - name: Estrae la cartella
         run: |
           cat /home/runner/pacchetto/commit.txt
           zstd -d -q -c /home/runner/pacchetto/cartella.tar.zst | tar -xf -
           rm /home/runner/pacchetto/cartella.tar.zst
-
       - name: Le immagini e i modelli originali (l'esportazione guarda anche loro)
         uses: actions/download-artifact@v4
         with:
           name: sorgenti
           path: /home/runner/pacchetto
-
       - name: Li estrae
         run: |
           zstd -d -q -c /home/runner/pacchetto/sorgenti.tar.zst | tar -xf -
           rm /home/runner/pacchetto/sorgenti.tar.zst
           df -h / | tail -1
-
       - name: Cache di Godot e dei template
         uses: actions/cache@v4
         with:
@@ -235,27 +215,22 @@ jobs:
             /home/runner/godot-bin
             ~/.local/share/godot/export_templates
           key: godot-${{ env.GODOT_VERSION }}-templates-v1
-
       - name: Godot, i template e l'involucro
         run: bash tools/ci/prepara_godot.sh
-
       - name: Esporta ${{ matrix.pacchetto }}
         run: bash tools/ci/esporta.sh ${{ matrix.pacchetto }} "$V"
-
       - name: Carica la build Windows
         if: matrix.pacchetto == 'windows'
         uses: actions/upload-artifact@v4
         with:
           name: JillyJubilee-windows-v${{ needs.importa.outputs.versione }}
           path: build/windows/
-
       - name: Carica la build Linux
         if: matrix.pacchetto == 'linux'
         uses: actions/upload-artifact@v4
         with:
           name: JillyJubilee-linux-v${{ needs.importa.outputs.versione }}
           path: build/linux/
-
       - name: Passa i file alla Release (solo su main)
         if: github.ref == 'refs/heads/main'
         uses: actions/upload-artifact@v4
@@ -276,13 +251,11 @@ jobs:
         with:
           filter: blob:none
           sparse-checkout: docs/release
-
       - uses: actions/download-artifact@v4
         with:
           pattern: release-*
           path: build
           merge-multiple: true
-
       - name: Release (crea la Release o aggiunge i file che mancano)
         env:
           GH_TOKEN: ${{ github.token }}
@@ -316,3 +289,18 @@ jobs:
               --title "Jilly Jubilee $TAG" \
               "${NOTE[@]}"
           fi
+      - name: "Lei: fuori bambola, dentro viva"
+        if: steps.progetto.outputs.presente == 'si'
+        run: godot --headless --path godot --fixed-fps 60 --script res://tests/run.gd -- res://tests/test_volto_lei.gd
+      - name: "Lei: ti cerca nella sala al buio"
+        if: steps.progetto.outputs.presente == 'si'
+        run: godot --headless --path godot --fixed-fps 60 --script res://tests/run.gd -- res://tests/test_ti_cerca.gd
+      - name: "Lei: quando crede di essere sola"
+        if: steps.progetto.outputs.presente == 'si'
+        run: godot --headless --path godot --fixed-fps 60 --script res://tests/run.gd -- res://tests/test_scene_sole.gd
+      - name: "Lei: la presa dice l'errore"
+        if: steps.progetto.outputs.presente == 'si'
+        run: godot --headless --path godot --fixed-fps 60 --script res://tests/run.gd -- res://tests/test_prese.gd
+      - name: "Lei: i primi tre ricordi"
+        if: steps.progetto.outputs.presente == 'si'
+        run: godot --headless --path godot --fixed-fps 60 --script res://tests/run.gd -- res://tests/test_ricordi.gd

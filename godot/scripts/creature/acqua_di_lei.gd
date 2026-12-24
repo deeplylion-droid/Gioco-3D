@@ -1182,13 +1182,24 @@ class Bagliore extends Node3D:
 	## Quota del pelo (NAN: dove sta la luce).
 	var pelo := NAN
 	var forza := BRILLA_FORZA
+	## (più satura della luce: nel volume si somma al colore dell'acqua, e il rosa pallido diventa bianco)
+	const TINTA := Color(1.0, 0.24, 0.58)
+	var acceso := false
+
+	func _enter_tree() -> void:
+		if acceso:
+			WaterManager.register_glow(self)
+
+	# (la sala che si ricarica toglie la luce dall'albero prima di liberarla: fuori di lì non ha un posto nel mondo)
+	func _exit_tree() -> void:
+		WaterManager.unregister_glow(self)
 
 	func get_glow_rows() -> Array:
 		var l := get_parent() as Light3D
 		var p := global_position
 		if not is_nan(pelo):
 			p.y = clampf(pelo - 0.13, p.y, p.y + 0.6)
-		var c := l.light_color * l.light_energy * forza
+		var c := TINTA * l.light_energy * forza
 		return [Color(p.x, p.y, p.z, BRILLA_RAGGIO), Color(c.r, c.g, c.b, (l as OmniLight3D).omni_range if l is OmniLight3D else 5.0)]
 
 
@@ -1203,8 +1214,11 @@ static func fai_brillare(l: Light3D, sotto: bool, pelo_acqua := NAN, forza := BR
 			l.add_child(b)
 		b.pelo = pelo_acqua
 		b.forza = forza
-		WaterManager.register_glow(b)
+		b.acceso = true
+		if b.is_inside_tree():
+			WaterManager.register_glow(b)
 	elif b:
+		b.acceso = false
 		WaterManager.unregister_glow(b)
 
 
@@ -1218,7 +1232,7 @@ func _brilla(sotto: bool) -> void:
 	var p := pelo
 	if is_nan(p) and not punti_uscita.is_empty() and punti_uscita[0]:
 		p = punti_uscita[0].global_position.y
-	fai_brillare(_luce, sotto, p, 16.0 if modo == Modo.MANO else BRILLA_FORZA)
+	fai_brillare(_luce, sotto, p, 9.0 if modo == Modo.MANO else BRILLA_FORZA)
 
 
 ## Quando questo specchio viene liberato, quello che ha sotto di condiviso (lei, la luce, il viso) se ne va con lui:

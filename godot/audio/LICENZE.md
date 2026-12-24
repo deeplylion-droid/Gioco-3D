@@ -85,6 +85,11 @@ I file originali usati sono copiati in `assets_src/audio/sorgenti/kenney/` con l
 | `effetti/faro_acceso.ogg` | 3.0 s | sintesi (originale) |  |
 | `effetti/faro_ronzio_loop.ogg` | 3.0 s | sintesi (originale) |  |
 | `effetti/fischietto.ogg` | 3.1 s | sintesi (originale) |  |
+| `effetti/gomma_cade_01.ogg` | 5.1 s | sintesi (originale) | la mente di lei (24 dicembre), sintesi del progetto: un gonfiabile grande che cade |
+| `effetti/gomma_cade_02.ogg` | 5.1 s | sintesi (originale) | la mente di lei (24 dicembre), sintesi del progetto: un gonfiabile grande che cade |
+| `effetti/gomma_cigola.ogg` | 4.5 s | sintesi (originale) | la mente di lei (24 dicembre), sintesi del progetto: vinile che cigola nel gesto |
+| `effetti/gomma_striscia.ogg` | 5.5 s | sintesi (originale) | la mente di lei (24 dicembre), sintesi del progetto: un gonfiabile grande che striscia |
+| `effetti/gomma_tocca.ogg` | 4.4 s | sintesi (originale) | la mente di lei (24 dicembre), sintesi del progetto: una paperella che saltella |
 | `effetti/gonfiabile_colpito.ogg` | 0.3 s | sintesi (originale) |  |
 | `effetti/gonfiabile_libero.ogg` | 2.2 s | sintesi (originale) |  |
 | `effetti/lucchetto_scatto.ogg` | 0.3 s | sintesi + Kenney RPG Audio (CC0) |  |
@@ -232,6 +237,9 @@ I file originali usati sono copiati in `assets_src/audio/sorgenti/kenney/` con l
 | `interfaccia/ui_pausa.ogg` | 0.4 s | Kenney Interface Sounds (CC0) | switch_002 |
 | `interfaccia/ui_scatto.ogg` | 0.1 s | Kenney Interface Sounds (CC0) | toggle_002 |
 | `lei/fossa_ribolle_loop.ogg` | 5.0 s | sintesi (originale) | gorgoglio profondo e bolle grosse: la fossa che riempie le vasche basse |
+| `lei/gorgoglio_tubo_01.ogg` | 9.0 s | sintesi (originale) | la mente di lei (24 dicembre), sintesi del progetto: il gorgoglio che corre nel tubo |
+| `lei/gorgoglio_tubo_02.ogg` | 9.0 s | sintesi (originale) | la mente di lei (24 dicembre), sintesi del progetto: il gorgoglio che corre nel tubo |
+| `lei/gorgoglio_tubo_03.ogg` | 9.0 s | sintesi (originale) | la mente di lei (24 dicembre), sintesi del progetto: il gorgoglio che corre nel tubo |
 | `lei/lei_canto_prima_lontano_01.ogg` | 14.0 s | sintesi (originale) | prima del tunnel, la sigla lenta e storpiata con la gola di lei, lontana nei tubi (0.4.0, scelta A del 15 novembre) |
 | `lei/lei_canto_prima_lontano_02.ogg` | 10.6 s | sintesi (originale) | prima del tunnel, la sigla lenta e storpiata con la gola di lei, lontana nei tubi (0.4.0, scelta A del 15 novembre) |
 | `lei/lei_canto_prima_lontano_03.ogg` | 12.9 s | sintesi (originale) | prima del tunnel, la sigla lenta e storpiata con la gola di lei, lontana nei tubi (0.4.0, scelta A del 15 novembre) |
@@ -252,6 +260,7 @@ I file originali usati sono copiati in `assets_src/audio/sorgenti/kenney/` con l
 | `lei/lei_canto_prima_vicino_08.ogg` | 10.8 s | sintesi (originale) | prima del tunnel, la sigla lenta e storpiata con la gola di lei, vicina (0.4.0, scelta A del 15 novembre) |
 | `lei/lei_canto_prima_vicino_09.ogg` | 12.4 s | sintesi (originale) | prima del tunnel, la sigla lenta e storpiata con la gola di lei, vicina (0.4.0, scelta A del 15 novembre) |
 | `lei/lei_canto_prima_vicino_10.ogg` | 10.2 s | sintesi (originale) | prima del tunnel, la sigla lenta e storpiata con la gola di lei, vicina (0.4.0, scelta A del 15 novembre) |
+| `lei/lei_cucu.ogg` | 5.6 s | sintesi (originale) | la mente di lei (24 dicembre), sintesi del progetto: due note, cucù |
 | `lei/lei_esplosione.ogg` | 3.5 s | sintesi (originale) | il boato del geyser che la copre, versione A (scelta dell'utente, 17 ottobre; proposte_esplosione/genera_boato.py) |
 | `lei/lei_insegue_grata_01.ogg` | 0.6 s | sintesi (originale) | inseguimento, voce (22 ottobre): un verso di rabbia per ogni colpo contro la grata |
 | `lei/lei_insegue_grata_02.ogg` | 0.6 s | sintesi (originale) | inseguimento, voce (22 ottobre): un verso di rabbia per ogni colpo contro la grata |
@@ -265,8 +274,13 @@ I file originali usati sono copiati in `assets_src/audio/sorgenti/kenney/` con l
 | `lei/lei_insegue_sale_02.ogg` | 3.4 s | sintesi (originale) | inseguimento, voce (22 ottobre): sale dall'acqua e incombe: gola sott'acqua, fiato umido, ringhio che cresce |
 | `lei/lei_insegue_sale_03.ogg` | 3.4 s | sintesi (originale) | inseguimento, voce (22 ottobre): sale dall'acqua e incombe: gola sott'acqua, fiato umido, ringhio che cresce |
 | `lei/lei_insegue_sb1.ogg` | 5.4 s | sintesi (originale) | inseguimento, voce (22 ottobre): ti fissa dal pozzo SB1: fiato lento e umido, rantolo trattenuto |
+| `lei/lei_manata_01.ogg` | 6.6 s | sintesi (originale) | la mente di lei (24 dicembre), sintesi del progetto: la manata sull'acqua |
+| `lei/lei_manata_02.ogg` | 6.6 s | sintesi (originale) | la mente di lei (24 dicembre), sintesi del progetto: la manata sull'acqua |
+| `lei/lei_nota_cala.ogg` | 6.2 s | sintesi (originale) | la mente di lei (24 dicembre), sintesi del progetto: una nota che cala, delusa |
 | `lei/lei_sbuca.ogg` | 7.6 s | sintesi + Kenney Impact Sounds e Sci-Fi Sounds (CC0) | versione gutturale (16 ottobre): gola sott'acqua, respiro umido, rantolo; impactSoft_medium, slime_000 |
 | `lei/lei_scivola_sotto.ogg` | 4.5 s | sintesi (originale) | versione gutturale (16 ottobre): brontolio di gola, l'ultimo fiato che gorgoglia sott'acqua |
+| `lei/lei_sospiro.ogg` | 6.1 s | sintesi (originale) | la mente di lei (24 dicembre), sintesi del progetto: un sospiro |
+| `lei/lei_tre_note.ogg` | 5.7 s | sintesi (originale) | la mente di lei (24 dicembre), sintesi del progetto: tre note in su, quando ti trova |
 | `lei/lei_tunnel_canto_01.ogg` | 9.4 s | sintesi (originale) | tunnel, la sigla lenta e storpiata con la gola di lei (scelta B del 15 novembre, al posto del canto del 25 ottobre): una frase ogni 8-15 s mentre insegue |
 | `lei/lei_tunnel_canto_02.ogg` | 5.2 s | sintesi (originale) | tunnel, la sigla lenta e storpiata con la gola di lei (scelta B del 15 novembre, al posto del canto del 25 ottobre): una frase ogni 8-15 s mentre insegue |
 | `lei/lei_tunnel_canto_03.ogg` | 6.3 s | sintesi (originale) | tunnel, la sigla lenta e storpiata con la gola di lei (scelta B del 15 novembre, al posto del canto del 25 ottobre): una frase ogni 8-15 s mentre insegue |
@@ -284,6 +298,7 @@ I file originali usati sono copiati in `assets_src/audio/sorgenti/kenney/` con l
 | `lei/lei_tunnel_verso_04.ogg` | 1.4 s | sintesi (originale) | tunnel, voce (24 ottobre): verso a bocca spalancata, uno ogni 4-6 s |
 | `lei/lei_urlo.ogg` | 2.0 s | sintesi (originale) | il jumpscare: urlo stridulo che si inceppa, versione A «glitch» (scelta dell'utente, 17 ottobre; proposte_jumpscare/genera_urlo.py) |
 | `lei/morso.ogg` | 1.8 s | sintesi + Kenney Sci-Fi Sounds (CC0) | versione gutturale (16 ottobre): ringhio, la fauce si chiude a 1,0 s; slime_000, slime_001 |
+| `lei/vetro_colpetto.ogg` | 4.6 s | sintesi (originale) | la mente di lei (24 dicembre), sintesi del progetto: un'unghia sul vetro |
 | `musica/polaroid_chiudi.ogg` | 0.3 s | sintesi (originale) |  |
 | `musica/polaroid_raccolta.ogg` | 2.6 s | sintesi (originale) |  |
 | `musica/sigla_pulita.ogg` | 37.6 s | sintesi (originale) | melodia e arrangiamento originali; carillon, organetto, percussioni giocattolo |
@@ -349,3 +364,4 @@ Totale: 285 file, 8.9 MB (OGG Vorbis, 44,1 kHz; mono i suoni posizionati, stereo
 Totale: 296 file, 9.0 MB (OGG Vorbis, 44,1 kHz; mono i suoni posizionati, stereo i fondi, la musica e i tuoni).
 
 - `finale/`: i suoni del finale «Tutti giù per terra», di sintesi (assets_src/audio/finale_culla.py). Del progetto.
+Totale: 288 file, 9.0 MB (OGG Vorbis, 44,1 kHz; mono i suoni posizionati, stereo i fondi, la musica e i tuoni).
