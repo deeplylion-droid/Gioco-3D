@@ -86,6 +86,7 @@ func _ready() -> void:
 ## --preset=<nome>   mette prima quel preset grafico;
 ## --muori-dopo=<s>  quei secondi dopo l'arrivo il giocatore muore (GameState.kill_player) e si riparte dal checkpoint,
 ##                   come la morte nelle vasche dopo la torre (crash della 0.3.17); il resto conta dal secondo arrivo;
+## --morti=<n>       quante volte muore così (1): dopo ognuna una riga MEMORIA, per vedere se cresce;
 ## --resta=<s>       chiude il gioco quei secondi dopo l'arrivo (finita la schermata di caricamento e i caricamenti nel
 ##                   thread);
 ## --fotogrammi=<n> in più, sia per la morte sia per l'uscita, almeno quei fotogrammi di gioco (senza pausa) dall'arrivo:
@@ -104,6 +105,7 @@ func _partenza_da_riga() -> void:
 	var esci := 0.0
 	var resta := 0.0
 	var muori := -1.0
+	var morti := 1
 	var fotogrammi := 0
 	for a: String in OS.get_cmdline_user_args():
 		if a.begins_with("--partenza="):
@@ -116,6 +118,8 @@ func _partenza_da_riga() -> void:
 			resta = a.get_slice("=", 1).to_float()
 		elif a.begins_with("--muori-dopo="):
 			muori = a.get_slice("=", 1).to_float()
+		elif a.begins_with("--morti="):
+			morti = maxi(1, a.get_slice("=", 1).to_int())
 		elif a.begins_with("--fotogrammi="):
 			fotogrammi = a.get_slice("=", 1).to_int()
 		elif a.begins_with("--registro-prova="):
@@ -134,8 +138,8 @@ func _partenza_da_riga() -> void:
 		Grafica.applica_preset(preset)
 		_prova("PROVA: preset %s" % preset)
 	var albero := get_tree()
-	# lo stato: [quando si è arrivati (-1 non ancora), la scena dell'arrivo, se si è già morti]
-	var stato := [-1.0, 0, false]
+	# lo stato: [quando si è arrivati (-1 non ancora), la scena dell'arrivo, quante volte si è già morti]
+	var stato := [-1.0, 0, 0]
 	# il picco della memoria video a ogni fotogramma, in tutto e dall'ultimo arrivo (le righe ogni 5 s non lo vedono)
 	var picco := [0, 0]
 	# i fotogrammi di gioco (l'albero non in pausa): in tutto e dall'ultimo arrivo
@@ -168,15 +172,18 @@ func _partenza_da_riga() -> void:
 			giocati[1] = 0
 			_prova("PROVA: ARRIVATO%s a %d s, giocatore a %s" % [" DOPO LA MORTE" if bool(stato[2]) else "", int(adesso),
 					g.global_position])
-		if muori >= 0.0 and not bool(stato[2]) and float(stato[0]) >= 0.0 and adesso - float(stato[0]) >= muori \
-				and int(giocati[1]) >= fotogrammi:
-			stato[2] = true
+		# (dalla seconda morte bastano pochi fotogrammi: serve solo che la zona sia tornata)
+		if muori >= 0.0 and int(stato[2]) < morti and float(stato[0]) >= 0.0 and adesso - float(stato[0]) >= muori \
+				and int(giocati[1]) >= (fotogrammi if int(stato[2]) == 0 else mini(fotogrammi, 60)):
+			_prova_memoria(int(stato[2]))
+			stato[2] = int(stato[2]) + 1
 			stato[0] = -1.0
 			GameState.kill_player(&"prova")
 			_prova("PROVA: MUORE dopo %d fotogrammi di gioco (picco video dall'arrivo %d MB; giocatore %s, muore %s, in pausa %s)" % [
 					int(giocati[1]), int(picco[1]), GameState.player != null and is_instance_valid(GameState.player), GameState.is_dying, albero.paused])
-		if resta > 0.0 and float(stato[0]) >= 0.0 and (muori < 0.0 or bool(stato[2])) and adesso - float(stato[0]) >= resta \
+		if resta > 0.0 and float(stato[0]) >= 0.0 and (muori < 0.0 or int(stato[2]) >= morti) and adesso - float(stato[0]) >= resta \
 				and int(giocati[1]) >= fotogrammi:
+			_prova_memoria(int(stato[2]))
 			_prova("PROVA: RESTATO %d s e %d fotogrammi di gioco dopo l'arrivo, esco; picco video in tutto %d MB, dall'arrivo %d MB" % [
 					int(adesso - float(stato[0])), int(giocati[1]), int(picco[0]), int(picco[1])])
 			albero.quit()
@@ -200,6 +207,13 @@ func _partenza_da_riga() -> void:
 		_avvia_nuova_partita()
 	elif partenza != "":
 		_prova("PROVA: parto da %s -> %s" % [partenza, MenuProva.parti(albero, partenza)])
+
+
+static func _prova_memoria(morti: int) -> void:
+	_prova("PROVA: MEMORIA dopo morti=%d video=%d MB texture=%d MB buffer=%d MB" % [morti,
+			int(Performance.get_monitor(Performance.RENDER_VIDEO_MEM_USED)) >> 20,
+			int(Performance.get_monitor(Performance.RENDER_TEXTURE_MEM_USED)) >> 20,
+			int(Performance.get_monitor(Performance.RENDER_BUFFER_MEM_USED)) >> 20])
 
 
 ## Una riga PROVA: nel registro di Godot e, se c'è, nel file della prova (aperto e chiuso subito: resta anche se il gioco
