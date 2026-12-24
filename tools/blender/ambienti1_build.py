@@ -24,6 +24,8 @@ KIT = os.environ.get('INTERNI_KIT', '1') == '1'
 TURBINA_NUOVA = os.environ.get('TURBINA_CANCELLO', 'nuova') == 'nuova'   # approvata il 16 ottobre
 # finestra del gabbiotto nella parete est del corridoio lava-piedi (y0, y1, z0, z1)
 FINESTRA = (15.45, 16.55, 0.85, 2.25)
+# la finestra di vetrocemento fra le docce e il lava-piedi (y0, y1, z0, z1): da lì passa la luce della lampada dei tornelli
+VETROCEMENTO = (12.0, 14.2, 0.3, 2.1)
 
 
 def materiali():
@@ -510,7 +512,12 @@ def corridoio(M):
         col_ob(attacca_isole(HQ.metti('cartello_corridoio', 'cartello_pericolo', (16.2, 1.95, 0), (None, None, 0.62), rot_z=R(-60))))
     # l'asciugamano per terra, più vicino al muro sud (stava in mezzo alla strada)
     # mucchio alto 52 cm contro il muro sud: si urta (scatola orientata), il corridoio resta libero per 1,3 m
-    col_ob(prop('asciugamano_corridoio', 'asciugamano', (9.7, 0.55, 0) if KIT else (8.4, 0.45, 0), 75, 0.8))
+    if KIT:   # il mucchio di spugna bianca sotto il neon, quello che poi non c'è più (assets_src/interni/meshy)
+        # (la collisione gliela dà il gioco, StoffaInterni: quando il mucchio non c'è più, non deve restare)
+        interni_scafo.mucchio((9.72, 0.50, 0.0))
+        L.importa_prop('cigno', os.path.join(L.ROOT, 'assets_src/interni/meshy/cigno.glb'), (3.3, 1.3, 0), R(-58), 0.44, 'z')
+    else:
+        col_ob(prop('asciugamano_corridoio', 'asciugamano', (8.4, 0.45, 0), 75, 0.8))
 
     # ---- punti per il gioco
     L.vuoto('marker_risveglio', (20.4, 1.25, 0.0), (0, 0, R(90)), 'ARROWS', 0.5)    # sdraiato, guarda verso ovest (-X)
@@ -759,8 +766,11 @@ def spogliatoi(M):
 
     # ---- docce   x 3..8.2, y 11.2..14.6
     DX0, DX1, DY0, DY1 = 3.0, 8.2, 11.2, 14.6
+    # col kit si arriva dalla biancheria (varco a ovest, y 11,7-12,6): la grata d'aerazione sale di 1,3 m verso nord
+    GDY = 1.3 if KIT else 0.0
     md = dict(pav=M['piastrelle_doccia'], sof=M['soffitto_lamiera'], muro=M['piastrelle_doccia'], muro_basso=M['piastrelle_verdi'], battiscopa=M['battiscopa_piastrelle'])
-    statico += L.stanza('docce', DX0, DY0, DX1, DY1, H, md, {'S': [(DX0 - 0.2, DX1 + 0.2, 0, H)], 'W': [(12.0, 12.6, 0, 0.5)]}, zoccolo=1.2)
+    statico += L.stanza('docce', DX0, DY0, DX1, DY1, H, md, {'S': [(DX0 - 0.2, DX1 + 0.2, 0, H)], 'W': [(11.7, 12.6, 0, 2.03), (12.0 + GDY, 12.6 + GDY, 0, 0.5)] if KIT else [(12.0, 12.6, 0, 0.5)],
+                                                        **({'E': [VETROCEMENTO]} if KIT else {})}, zoccolo=1.2)
     tubi_d = []
     for i, x in enumerate([3.7, 4.65, 5.6, 6.55, 7.5]):
         tubi_d.append(doccia(i + 1, x, DY1, M))
@@ -773,14 +783,14 @@ def spogliatoi(M):
     statico.append(L.scatola('canaletta_docce', (3.0, DY0 + 0.4, 0), (8.2, DY0 + 0.55, 0.004), M['lamiera_grata']))
     L.vuoto('emit_vapore_docce', (5.6, 13.6, 1.5), dim=0.6)
     # grata d'aerazione bassa (si apre: cardine in alto) e condotto dietro
-    gr = [L.scatola('grata_aerazione', (DX0 - 0.02, 12.0, 0.04), (DX0, 12.6, 0.5), M['metallo_grezzo'])]
+    gr = [L.scatola('grata_aerazione', (DX0 - 0.02, 12.0 + GDY, 0.04), (DX0, 12.6 + GDY, 0.5), M['metallo_grezzo'])]
     for k in range(9):
         z = 0.08 + k * 0.045
-        gr.append(L.scatola('grata_aerazione', (DX0 - 0.015, 12.04, z), (DX0 + 0.012, 12.56, z + 0.015), M['metallo_grezzo']))
+        gr.append(L.scatola('grata_aerazione', (DX0 - 0.015, 12.04 + GDY, z), (DX0 + 0.012, 12.56 + GDY, z + 0.015), M['metallo_grezzo']))
     grata = L.unisci('grata_aerazione', gr)
-    L.origine(grata, (DX0, 12.3, 0.5)); grata.rotation_euler = (0, R(-8), 0)   # un po' socchiusa
-    L.vuoto('marker_grata_aerazione_cardine', (DX0, 12.3, 0.5), dim=0.2)
-    statico += L.stanza('condotto_aerazione', 0.6, 12.0, 2.8, 12.6, 0.5, dict(pav=M['ruggine'], sof=M['ruggine'], muro=M['ruggine']), {'E': [(12.0, 12.6, 0, 0.5)]}, t=0.05)
+    L.origine(grata, (DX0, 12.3 + GDY, 0.5)); grata.rotation_euler = (0, R(-8), 0)   # un po' socchiusa
+    L.vuoto('marker_grata_aerazione_cardine', (DX0, 12.3 + GDY, 0.5), dim=0.2)
+    statico += L.stanza('condotto_aerazione', 0.6, 12.0 + GDY, 2.8, 12.6 + GDY, 0.5, dict(pav=M['ruggine'], sof=M['ruggine'], muro=M['ruggine']), {'E': [(12.0 + GDY, 12.6 + GDY, 0, 0.5)]}, t=0.05)
     # impronte bagnate verso la grata (B1)
     imp = []
     for k in range(7):
@@ -794,7 +804,7 @@ def spogliatoi(M):
     UX0, UX1, UH = 9.1, 10.3, 2.2    # uscita verso la sala principale: 1,2 x 2,2 m
     mc = dict(pav=M['piastrelle_pavimento'], sof=M['soffitto_lamiera'], muro=M['piastrelle_doccia'], muro_basso=M['piastrelle_verdi'], battiscopa=M['battiscopa_piastrelle'])
     statico += L.stanza('corridoio_lavapiedi', CX0, CY0, CX1, CY1, CH, mc,
-                        {'S': [(CX0 - 0.2, CX1 + 0.2, 0, CH)], 'E': [(FINESTRA[0], FINESTRA[1], FINESTRA[2], FINESTRA[3])], 'N': [(UX0, UX1, 0, UH)]}, pavimento=False, zoccolo=1.2)
+                        {'S': [(CX0 - 0.2, CX1 + 0.2, 0, CH)], **({'W': [VETROCEMENTO]} if KIT else {}), 'E': [(FINESTRA[0], FINESTRA[1], FINESTRA[2], FINESTRA[3])], 'N': [(UX0, UX1, 0, UH)]}, pavimento=False, zoccolo=1.2)
     VY0, VY1, VZ = 12.4, 14.4, -0.2
     L.raccogli(True)
     statico.append(L.scatola('pav_lavapiedi_a', (CX0 - 0.2, CY0, -0.2), (CX1 + 0.2, VY0, 0), M['piastrelle_pavimento']))
@@ -812,6 +822,8 @@ def spogliatoi(M):
     acqua_lp = L.scatola('acqua_lavapiedi', (CX0, VY0, VZ), (CX1, VY1, -0.05), M['acqua'], uv=False)
     L.uv_scatola(acqua_lp, 1.0); acqua_lp.visible_shadow = False
     L.vuoto('marker_acqua_lavapiedi_livello', (9.7, 13.4, -0.05), dim=0.3)
+    if KIT:
+        interni_scafo.vetrocemento(8.2, 8.6, *VETROCEMENTO)
     # docce lava-piedi sopra la vasca e corrimano
     statico.append(L.tubo_percorso('tubo_lavapiedi', [(CX0, 13.4, 2.3), (CX1, 13.4, 2.3)], 0.025, M['cromo'], flange=False))
     for k, x in enumerate((9.2, 10.2)):
@@ -820,7 +832,7 @@ def spogliatoi(M):
     for xx, xm in ((CX0 + 0.06, CX0), (CX1 - 0.06, CX1)):
         statico.append(L.tubo_percorso('corrimano_lavapiedi', [(xx, 11.8, 0.95), (xx, 15.0, 0.95)], 0.02, M['cromo'], flange=False))
         # tre staffe al muro con la rosetta (prima il corrimano stava a 4 cm dal muro senza sostegni)
-        for yy in (12.0, 13.4, 14.8):
+        for yy in ((11.9, 14.8) if KIT and xm == CX0 else (12.0, 13.4, 14.8)):   # (a ovest in mezzo c'è il vetrocemento)
             statico.append(L.cilindro('corrimano_lavapiedi_staffa', (xx, yy, 0.95), (xm, yy, 0.95), 0.01, M['cromo'], seg=10))
             dx = 0.01 if xm == CX0 else -0.01
             statico.append(L.cilindro('corrimano_lavapiedi_rosetta', (xm + dx, yy, 0.95), (xm, yy, 0.95), 0.03, M['cromo'], seg=16))

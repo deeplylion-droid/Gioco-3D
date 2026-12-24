@@ -15,6 +15,7 @@ const VISTE := {
 	"scafo_oblo": [10.9, 1.35, 1.62, 10.6, -0.25, 1.5],
 	"scafo_cancello": [9.2, 0.8, 1.62, 6.6, 3.2, 1.0],
 	"scafo_porta": [3.6, 1.3, 1.62, 0.0, 1.3, 1.25],
+	"unghiate": [15.2, 0.9, 1.62, 16.8, 2.6, 1.45],
 	"porta_vicina": [1.7, 1.1, 1.62, 0.0, 1.35, 1.15],
 	"oblo_vicino": [10.9, 0.85, 1.6, 10.6, -0.25, 1.5],
 }
@@ -60,6 +61,13 @@ func _run() -> void:
 		for g in level.find_children("*", "VoxelGI", true, false):
 			(g as Node3D).visible = false
 	RollioInterni.fermo = float(OS.get_environment("ROLLIO")) if OS.has_environment("ROLLIO") else 0.0
+	# il neon che sfarfalla e la conchiglia fermi accesi: gli scatti si confrontano
+	for n in level.find_children("*", "", true, false):
+		if n is LuceConchiglia:
+			(n as LuceConchiglia).ferma = 0.9
+		elif n.get_script() and String((n.get_script() as Script).get_global_name()) == "Neon":
+			n.set(&"modalita", 0)
+			n.set(&"_raffica", 0.0)
 	for v in viste:
 		var nome := v
 		var n: Array = []

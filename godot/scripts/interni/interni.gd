@@ -56,6 +56,7 @@ func _ready() -> void:
 	_rastrelliera()
 	_prepara_luci()
 	KitInterni.accendi(self)
+	KitInterni.meccanismi(self, ambienti)
 	_prepara_docce()
 	pulsante_tornello.pressed.connect(_sblocca_tornello)
 	passaggio_tornello.body_entered.connect(_on_passaggio_tornello)

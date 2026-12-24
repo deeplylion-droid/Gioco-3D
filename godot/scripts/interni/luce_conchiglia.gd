@@ -3,7 +3,7 @@ extends OmniLight3D
 ## La lampada a conchiglia che muore: ambra, trema come una resistenza che sta per bruciarsi, ogni tanto cala quasi a
 ## niente e riprende. Luce e vetro vanno insieme.
 
-@export var piena := 2.6
+@export var piena := 4.0
 var vetro: StandardMaterial3D
 ## Per gli scatti: se non è NAN, l'intensità è ferma (0..1).
 var ferma := NAN
@@ -15,7 +15,7 @@ var _prossimo := 4.0
 func _ready() -> void:
 	light_color = Color(1.0, 0.58, 0.24)
 	light_energy = piena
-	omni_range = 4.2
+	omni_range = 5.5
 	omni_attenuation = 1.3
 	light_size = 0.05
 	shadow_enabled = true

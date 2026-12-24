@@ -37,7 +37,8 @@ COLORI = {'pelle_ferro': (0.5, 0.52, 0.45), 'pelle_ferro_piatto': (0.5, 0.52, 0.
           'pelle_cornice': (0.6, 0.57, 0.48), 'pelle_ottone': (0.6, 0.42, 0.18), 'pelle_cavo': (0.03, 0.03, 0.03),
           'pelle_coibente': (0.5, 0.48, 0.42), 'pelle_lana': (0.5, 0.36, 0.12), 'pelle_rosso': (0.4, 0.03, 0.02),
           'pelle_tela': (0.55, 0.5, 0.4), 'oblo_mare': (0.02, 0.1, 0.15), 'pelle_vetro': (0.6, 0.65, 0.62),
-          'conchiglia_vetro': (0.8, 0.6, 0.35), 'conchiglia_vetro_spento': (0.6, 0.55, 0.45)}
+          'stoffa_spugna': (0.85, 0.84, 0.8), 'stoffa_coperta': (0.12, 0.2, 0.22), 'pelle_moquette': (0.2, 0.05, 0.05), 'pelle_soffitto': (0.6, 0.58, 0.5),
+          'pelle_carta_cabine': (0.7, 0.55, 0.4), 'pelle_nero': (0.004, 0.004, 0.005), 'vetrocemento': (0.7, 0.8, 0.8), 'paralume': (0.9, 0.7, 0.45), 'ceramica': (0.8, 0.8, 0.76), 'pelle_specchio': (0.5, 0.5, 0.5), 'conchiglia_vetro': (0.8, 0.6, 0.35), 'conchiglia_vetro_spento': (0.6, 0.55, 0.45)}
 
 
 class Parete:
@@ -199,7 +200,7 @@ class Mucchio:
                 f = [i * m + j, (i + 1) * m + j, (i + 1) * m + j + 1, i * m + j + 1]
                 fs.append(f)
         # il profilo va dal basso verso l'alto: la faccia guarda la stanza
-        if par.specchia() != (par.lato in 'WE'):
+        if par.specchia():
             fs = [f[::-1] for f in fs]
         self.pezzo(mat, vs, fs, uv, col)
         if tappi:
@@ -546,7 +547,7 @@ def corrimano(K, par, u0, u1, z=1.05, d=0.078, passo=1.25, cadente=None):
             K.tornito('pelle_ottone', par.p(u, d, z), par.p(s, 0, 0) - par.p(0, 0, 0), [(0.019, -0.004), (0.026, 0.0), (0.028, 0.010), (0.018, 0.022), (0.0, 0.026)], 20)
 
 
-def carta(K, par, u0, u1, z0, z1, strappo, muffa, gonfio, d0=0.008, cella=0.05, seme=0):
+def carta(K, par, u0, u1, z0, z1, strappo, muffa, gonfio, d0=0.008, cella=0.05, seme=0, mat='pelle_carta'):
     """La carta da parati: una pelle a 8 mm dal ferro. strappo(u, z) oltre 0,5 = non c'è più; gonfio(u, z) in metri."""
     nu, nv = max(1, round((u1 - u0) / cella)), max(1, round((z1 - z0) / cella))
     def fn(s, t):
@@ -559,7 +560,7 @@ def carta(K, par, u0, u1, z0, z1, strappo, muffa, gonfio, d0=0.008, cella=0.05, 
         u = p.x if par.lato in 'NS' else p.y
         d = abs((p.y if par.lato in 'NS' else p.x) - par.k)
         return (max(0, min(1, strappo(u, p.z))), max(0, min(1, muffa(u, p.z))), 0, max(0, min(1, (d - d0) / 0.035)))
-    K.griglia('pelle_carta', fn, nu, nv, lambda s, t: ((u0 + (u1 - u0) * s), (z0 + (z1 - z0) * t)), col, gira=par.specchia(),
+    K.griglia(mat, fn, nu, nv, lambda s, t: ((u0 + (u1 - u0) * s), (z0 + (z1 - z0) * t)), col, gira=par.specchia(),
               salta=lambda s, t: min(strappo(u0 + (u1 - u0) * s + a, z0 + (z1 - z0) * t + b) for a in (-cella, 0, cella) for b in (-cella, 0, cella)) > 0.80)
 
 
@@ -758,3 +759,206 @@ def telaio_stagno(K, par, ua, ub, z0, z1, rag=0.16):
             pts.append(par.p(cu + su * rag * (1 - math.cos(a)), 0.004, cz + sz * rag * (1 - math.sin(a))))
         f = [[0, k, k + 1] for k in range(1, 9)]
         K.pezzo('pelle_ferro_piatto', pts, f, None, col, liscio=False); K.pezzo('pelle_ferro_piatto', pts, [q[::-1] for q in f], None, col, liscio=False)
+
+
+# =====================================================================================
+# STANZE DI CARTA, PORTE DI CABINA, STOFFA
+# =====================================================================================
+def parete_carta(C, par, u0, u1, h, aperture, strappo, muffa, gonfio, seme, zc=None, mat='pelle_carta_cabine', legno=True, mano=True, spess=0.2):
+    """Una parete intera della vacanza: boiserie, carta, cornice, coi telai delle porte. aperture = [(a, b, za)]."""
+    zc = zc or h - 0.115
+    t = 0.075
+    ap = sorted(aperture)
+    segm, u = [], u0
+    for a, b, za in ap:
+        segm.append((u, a - t)); u = b + t
+    segm.append((u, u1))
+    for i, (a, b) in enumerate(segm):
+        if b - a < 0.04:
+            continue
+        if legno:
+            boiserie(C, par, a, b, seme + i)
+        carta(C, par, a, b, 0.94 if legno else 0.02, zc + 0.01, strappo, muffa, gonfio, seme=seme, mat=mat)
+    for a, b, za in ap:
+        rivestimento_porta(C, par, a, b, za, larg=t, sp=0.026)
+        # la mazzetta: il legno dentro lo spessore del muro
+        for uu, s in ((a, 1), (b, -1)):
+            C.parete_scatola('pelle_legno', par, uu, uu + s * 0.012, -spess, 0.0, 0.0, za, 0.0, (0, 0.3, 0, 0))
+        C.parete_scatola('pelle_legno', par, a, b, -spess, 0.0, za - 0.012, za, 0.0, (0, 0.3, 0, 0))
+        if zc - (za + t) > 0.03:
+            carta(C, par, a - t, b + t, za + t - 0.005, zc + 0.01, strappo, muffa, gonfio, seme=seme, mat=mat)
+    cornice(C, par, u0, u1, z=zc)
+    C.griglia('pelle_ferro', lambda s, t: par.p(u0 + (u1 - u0) * s, 0.002, zc + (h - zc) * t), max(2, int(u1 - u0)), 1, lambda s, t: (u0 + (u1 - u0) * s, zc + (h - zc) * t), (0.4, 0.5, 0.4, 0), gira=par.specchia())
+
+
+def muro_dietro(par, u0, u1, h, aperture, spess=0.16, d=-0.004, mat=None):
+    """Il pieno dietro una parete del kit (chiude la luce) e la sua collisione, col vano delle porte."""
+    ap = sorted(aperture)
+    pezzi, u = [], u0
+    for a, b, za in ap:
+        pezzi.append((u, a, 0.0, h)); pezzi.append((a, b, za, h)); u = b
+    pezzi.append((u, u1, 0.0, h))
+    out = []
+    for a, b, za, zb in pezzi:
+        if b - a < 0.005:
+            continue
+        p, q = par.p(a, -spess, za), par.p(b, d, zb)
+        out.append(L.scatola('muro_dietro', [min(i, j) for i, j in zip(p, q)], [max(i, j) for i, j in zip(p, q)], mat, uv=True))
+        q = par.p(b, 0.0, zb)
+        L.col_scatola([min(i, j) for i, j in zip(p, q)], [max(i, j) for i, j in zip(p, q)])
+    return out
+
+
+def sagoma(nome):
+    """Il profilo di un animale di mare, disegnato e poi ricalcato: lista di anelli [(x, y)] in unità di altezza 1."""
+    import numpy as np, cv2
+    N = 800
+    im = np.zeros((N, N), np.uint8)
+    P = lambda x, y: (int(N * x), int(N * (1 - y)))
+    def ell(x, y, a, b, rot=0, col=255):
+        cv2.ellipse(im, P(x, y), (int(N * a), int(N * b)), -rot, 0, 360, col, -1, cv2.LINE_AA)
+    def pol(pts, col=255):
+        cv2.fillPoly(im, [np.array([P(*q) for q in pts], np.int32)], col, cv2.LINE_AA)
+    def lin(pts, w, col=255):
+        cv2.polylines(im, [np.array([P(*q) for q in pts], np.int32)], False, col, int(N * w), cv2.LINE_AA)
+    if nome == 'granchio':
+        ell(.5, .42, .24, .165)
+        for s in (-1, 1):
+            for k in range(3):
+                x = .5 + s * (.17 + .02 * k); y = .36 - .05 * k
+                lin([(x, y), (x + s * .17, y + .04 - .03 * k), (x + s * .22, y - .10 - .02 * k)], .032)
+            lin([(.5 + s * .19, .50), (.5 + s * .32, .60), (.5 + s * .28, .74)], .045)
+            ell(.5 + s * .25, .80, .10, .075, 60 * s); pol([(.5 + s * .24, .82), (.5 + s * .20, .97), (.5 + s * .30, .93)], 0)
+            lin([(.5 + s * .07, .55), (.5 + s * .08, .66)], .02); ell(.5 + s * .08, .67, .024, .024)
+    elif nome == 'stella':
+        pts = []
+        for k in range(10):
+            a = math.pi / 2 + k * math.pi / 5; r = .46 if k % 2 == 0 else .20
+            pts.append((.5 + math.cos(a) * r, .48 + math.sin(a) * r))
+        pol(pts)
+        im[:] = cv2.GaussianBlur(im, (0, 0), 22); im[:] = np.where(im > 118, 255, 0)
+    elif nome == 'pesce':
+        ell(.45, .5, .30, .17); pol([(.70, .5), (.95, .74), (.88, .5), (.95, .26)]); pol([(.34, .63), (.50, .84), (.62, .62)]); pol([(.42, .36), (.52, .20), (.58, .38)])
+        ell(.27, .54, .026, .026, 0, 0); lin([(.38, .62), (.35, .5), (.38, .38)], .016, 0)
+    elif nome == 'cavalluccio':
+        lin([(.44, .84), (.58, .78), (.60, .62), (.50, .52), (.46, .40), (.54, .28), (.52, .15), (.40, .10), (.33, .17), (.38, .24)], .075)
+        ell(.50, .84, .105, .082); lin([(.44, .82), (.26, .76)], .048); ell(.545, .54, .105, .15, 18); pol([(.62, .60), (.76, .55), (.63, .44)])
+        for k in range(4):
+            pol([(.50 + .035 * k, .905 - .012 * k), (.525 + .04 * k, .975 - .03 * k), (.55 + .035 * k, .89 - .02 * k)])
+        ell(.47, .855, .016, .016, 0, 0)
+    elif nome == 'tartaruga':
+        ell(.5, .48, .21, .27); ell(.5, .82, .085, .10)
+        for s in (-1, 1):
+            ell(.5 + s * .27, .64, .17, .065, -s * 35 + (0 if s > 0 else 0)); ell(.5 + s * .20, .24, .10, .05, s * 40)
+        pol([(.46, .24), (.5, .12), (.54, .24)])
+        for k in range(3):
+            cv2.ellipse(im, P(.5, .30 + .17 * k), (int(N * .085), int(N * .075)), 0, 0, 360, 0, int(N * .012), cv2.LINE_AA)
+    else:   # medusa, no: gabbiano
+        lin([(.06, .62), (.22, .74), (.38, .66), (.5, .52), (.62, .66), (.78, .74), (.94, .62)], .07)
+        ell(.5, .48, .085, .18); ell(.5, .69, .06, .065); pol([(.47, .73), (.5, .86), (.53, .73)]); pol([(.42, .32), (.5, .14), (.58, .32)])
+    im[:] = np.where(im > 127, 255, 0)
+    cs, _ = cv2.findContours(im, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_NONE)
+    out = []
+    for c in cs:
+        if cv2.contourArea(c) < 300:
+            continue
+        c = cv2.approxPolyDP(c, 2.6, True)[:, 0, :]
+        out.append([(float(x) / N - .5, .5 - float(y) / N) for x, y in c])
+    return out
+
+
+def targa(K, par, u, z, nome, alto=0.17, sp=0.009, d=0.0):
+    """L'animale d'ottone al posto del numero della cabina."""
+    from mathutils.geometry import tessellate_polygon
+    for an in sagoma(nome):
+        n = len(an)
+        ar = sum(an[i][0] * an[(i + 1) % n][1] - an[(i + 1) % n][0] * an[i][1] for i in range(n))
+        if ar < 0:
+            an = an[::-1]
+        cx, cy = sum(q[0] for q in an) / n, sum(q[1] for q in an) / n
+        s = 1 if par.lato in 'NW' else -1      # non specchiato per chi guarda
+        q0 = [par.p(u + s * x * alto, d, z + y * alto) for x, y in an]
+        q1 = [par.p(u + s * x * alto, d + sp * 0.6, z + y * alto) for x, y in an]
+        q2 = [par.p(u + s * (x + (cx - x) * 0.07) * alto, d + sp, z + (y + (cy - y) * 0.07) * alto) for x, y in an]
+        fs = [[i, (i + 1) % n, n + (i + 1) % n, n + i] for i in range(n)] + [[n + i, n + (i + 1) % n, 2 * n + (i + 1) % n, 2 * n + i] for i in range(n)]
+        tr = tessellate_polygon([[Vector((x, y, 0)) for x, y in an]])
+        nn = par.p(0, 1, 0) - par.p(0, 0, 0)
+        tt = []
+        for t in tr:
+            a, b, c = (q2[i] for i in t)
+            tt.append([2 * n + i for i in (t if (b - a).cross(c - a).dot(nn) > 0 else t[::-1])])
+        K.pezzo('pelle_ottone', q0 + q1 + q2, fs + tt, None, (0, 0.2, 0.15, 0))
+
+
+def porta_cabina(nome, par, a, b, za, animale, cardine_b=False, sp=0.038, rientro=0.16):
+    """L'anta di una cabina: mogano a due specchiature, l'animale d'ottone, la maniglia a leva, lo zoccolo d'ottone.
+    Origine sul cardine, in fondo alla mazzetta: si apre verso la cabina."""
+    K = Mucchio(nome)
+    par2 = Parete(par.lato, par.k)
+    d1 = -rientro; d0 = d1 - sp
+    ua, ub = a + 0.014, b - 0.014; zb = za - 0.016
+    c = (0, 0.15, 0, 0)
+    K.parete_scatola('pelle_legno', par2, ua, ub, d0, d1, 0.008, zb, 0.003, c)
+    for z0, z1 in ((0.24, 0.86), (1.02, zb - 0.13)):
+        for dd, s in ((d1, 1), (d0, -1)):
+            for (u0, u1, za_, zb_) in ((ua + 0.10, ub - 0.10, z0, z0 + 0.022), (ua + 0.10, ub - 0.10, z1 - 0.022, z1), (ua + 0.10, ua + 0.122, z0, z1), (ub - 0.122, ub - 0.10, z0, z1)):
+                K.parete_scatola('pelle_legno', par2, u0, u1, dd, dd + s * 0.010, za_, zb_, 0.004, c)
+            K.parete_scatola('pelle_legno', par2, ua + 0.155, ub - 0.155, dd, dd + s * 0.007, z0 + 0.055, z1 - 0.055, 0.005, c)
+    K.parete_scatola('pelle_ottone', par2, ua + 0.03, ub - 0.03, d1, d1 + 0.002, 0.03, 0.19, 0.0008, (0, 0.4, 0.4, 0))
+    targa(K, par2, (ua + ub) / 2, 1.56, animale, d=d1 + 0.0065)
+    um = (ua + 0.055) if cardine_b else (ub - 0.055); s = 1 if cardine_b else -1
+    for dd, q in ((d1, 1), (d0, -1)):
+        K.parete_scatola('pelle_ottone', par2, um - 0.018, um + 0.018, dd, dd + q * 0.004, 0.93, 1.10, 0.002, (0, 0.2, 0.1, 0))
+        K.cilindro('pelle_ottone', par2.p(um, dd, 1.05), par2.p(um, dd + q * 0.045, 1.05), 0.0085, 12)
+        K.tubo('pelle_ottone', [par2.p(um, dd + q * 0.045, 1.05), par2.p(um + s * 0.03, dd + q * 0.050, 1.052), par2.p(um + s * 0.105, dd + q * 0.047, 1.044)], 0.0082, 10, curva=4)
+    ob = K.oggetto()
+    L.origine(ob, par2.p(ub if cardine_b else ua, d0 + sp / 2, 0))
+    return ob
+
+
+def asciugamano_piegato(K, c, w, p, h, ang=0.0, seme=0, mat='stoffa_spugna'):
+    """Un asciugamano piegato in tre: davanti si vedono le tre pieghe tonde; la riga azzurra sta sempre alla stessa altezza.
+    c = centro della base; w largo, p profondo, h alto. Il davanti guarda -y. R del colore = la riga."""
+    r = random.Random(seme)
+    # profilo di taglio (y, z): tre labbri tondi davanti, dietro dritto
+    n = 3; q = []
+    hh = h / n
+    for i in range(n):
+        for k in range(7):
+            a = -math.pi / 2 + math.pi * k / 6
+            q.append((-p / 2 - math.cos(a) * hh * 0.42 + hh * 0.42 + r.uniform(-0.001, 0.001), hh * (i + 0.5) + math.sin(a) * hh * 0.5))
+    q += [(p / 2, h - 0.004), (p / 2, 0.004)]
+    m = len(q)
+    M = Matrix.Translation(c) @ Matrix.Rotation(ang, 4, 'Z')
+    xs = [-w / 2, -w / 2 + 0.008, -w * 0.36, -w * 0.30, -w * 0.29, 0.0, w * 0.29, w * 0.30, w * 0.36, w / 2 - 0.008, w / 2]
+    vs, uv, co = [], [], []
+    gonf = r.uniform(0.002, 0.007)
+    s = [0.0]
+    for i in range(1, m):
+        s.append(s[-1] + math.dist(q[i], q[i - 1]))
+    for i, x in enumerate(xs):
+        bordo = i in (0, len(xs) - 1)
+        for j, (y, z) in enumerate(q):
+            f = 0.93 if bordo else 1.0
+            zz = h / 2 + (z - h / 2) * f + (gonf * math.cos(math.pi * x / w) if z > h * 0.7 else 0)
+            vs.append(M @ Vector((x, y * (0.985 if bordo else 1.0), zz))); uv.append((x + seme * 0.37, s[j]))
+            co.append((1.0 if i in (3, 7) or i in (4, 6) and False else 0.0, 0, 0, 0))
+    fs = []
+    for i in range(len(xs) - 1):
+        for j in range(m):
+            fs.append([i * m + j, i * m + (j + 1) % m, (i + 1) * m + (j + 1) % m, (i + 1) * m + j])
+    base = len(K.v)
+    K.pezzo(mat, vs, [f[::-1] for f in fs], uv, (0, 0, 0, 0))
+    for i, k in enumerate(co):
+        K.c[base + i] = k
+    for i, gira in ((0, False), (len(xs) - 1, True)):
+        K.pezzo(mat, [vs[i * m + j] for j in range(m)], [list(range(m))[::(-1 if gira else 1)]], [(q_[0], q_[1]) for q_ in q], (0, 0, 0, 0))
+
+
+def pila(K, c, w, p, n, h=0.052, seme=0, storta=0.0):
+    r = random.Random(seme); z = 0.0
+    for i in range(n):
+        hh = h * r.uniform(0.94, 1.06)
+        asciugamano_piegato(K, Vector(c) + Vector((r.uniform(-1, 1) * storta, r.uniform(-1, 1) * storta * 0.5, z)), w, p, hh, r.uniform(-1, 1) * storta * 2, seme * 31 + i)
+        z += hh * 0.97
+    return z

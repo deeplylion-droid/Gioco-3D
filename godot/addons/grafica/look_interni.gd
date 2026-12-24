@@ -73,14 +73,16 @@ func _regola_luci() -> void:
 		if cls == "LuceEmergenza":
 			# Pozze di rosso raccolte attorno alla lampada: il resto della parete resta buio.
 			n.set(&"colore", colore_emergenza)
-			n.set(&"energia", energia_emergenza)
-			n.set(&"portata", portata_emergenza)
+			var en: float = n.get_meta(&"kit_energia", energia_emergenza)
+			var po: float = n.get_meta(&"kit_portata", portata_emergenza)
+			n.set(&"energia", en)
+			n.set(&"portata", po)
 			n.set(&"energia_nebbia", 0.7)
 			for l in n.find_children("*", "OmniLight3D", true, false):
 				var o := l as OmniLight3D
 				o.light_color = colore_emergenza
-				o.light_energy = energia_emergenza
-				o.omni_range = portata_emergenza
+				o.light_energy = en
+				o.omni_range = po
 				o.omni_attenuation = 1.8
 				o.light_specular = 0.5
 		elif cls == "Neon":

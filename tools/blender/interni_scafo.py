@@ -237,3 +237,68 @@ def maglie(G, P, r=0.0042, lung=0.026):
             an.append(c + t * math.cos(f) * lung * 0.62 + u * math.sin(f) * lung * 0.36)
         G.tubo('pelle_cavo', an, r, 6, (0, 0, 0.3, 0), tappi=False)
         s += lung * 0.86; k += 1
+
+
+def vetrocemento(x0, x1, y0, y1, z0, z1, lato=0.20):
+    """La finestra di mattoni di vetro nel doppio tramezzo fra docce e lava-piedi: bugne tonde sulle due facce, malta fra
+    uno e l'altro. Il vetro è un oggetto a parte («vetrocemento_vetro»: niente ombra, la luce passa)."""
+    V, G = K.Mucchio('vetrocemento_vetro'), K.Mucchio('vetrocemento_malta')
+    ny, nz = round((y1 - y0) / lato), round((z1 - z0) / lato)
+    py, pz = (y1 - y0) / ny, (z1 - z0) / nz
+    xc, sp = (x0 + x1) / 2, 0.045
+    m = 0.007
+    c = lambda q: (0, 0.5 * max(0, K.rum(q.y * 2, q.z * 2, 3)) + (0.4 if q.z < 0.7 else 0.1), 0.1, 0)
+    for i in range(ny):
+        for j in range(nz):
+            ya, yb, za, zb = y0 + py * i + m, y0 + py * (i + 1) - m, z0 + pz * j + m, z0 + pz * (j + 1) - m
+            for s in (-1, 1):
+                def fn(u, v, s=s, ya=ya, yb=yb, za=za, zb=zb):
+                    a, b = (u - 0.5) * 2, (v - 0.5) * 2
+                    f = max(0, (1 - abs(a) ** 4) * (1 - abs(b) ** 4)) ** 0.5
+                    onda = 0.0035 * math.cos(a * 7) * f
+                    return Vector((xc + s * (sp + 0.018 * f + onda), ya + (yb - ya) * u, za + (zb - za) * v))
+                V.griglia('vetrocemento', fn, 8, 8, lambda u, v: (u, v), (0, 0, 0, 0), gira=s < 0)
+    for i in range(ny + 1):
+        G.scatola('pelle_soffitto', (xc - sp - 0.004, y0 + py * i - m, z0), (xc + sp + 0.004, y0 + py * i + m, z1), 0, c)
+    for j in range(nz + 1):
+        G.scatola('pelle_soffitto', (xc - sp - 0.005, y0, z0 + pz * j - m), (xc + sp + 0.005, y1, z0 + pz * j + m), 0, c)
+    # il davanzale e l'architrave, sulle due facce del tramezzo
+    for za, zb in ((z0 - 0.002, z0 + 0.012), (z1 - 0.012, z1 + 0.002)):
+        G.scatola('pelle_soffitto', (x0 - 0.01, y0, za), (x1 + 0.01, y1, zb), 0.003, c)
+    for ya, yb in ((y0 - 0.002, y0 + 0.012), (y1 - 0.012, y1 + 0.002)):
+        G.scatola('pelle_soffitto', (x0 - 0.01, ya, z0), (x1 + 0.01, yb, z1), 0.003, c)
+    L.col_scatola((x0, y0, z0), (x1, y1, z1))
+    V.oggetto(); G.oggetto()
+
+
+def mucchio(c):
+    """Una pila di asciugamani piegati che è scivolata: tre ancora in pila, storti, gli altri a ventaglio per terra, e uno
+    aperto buttato sopra. Da lontano dice subito «asciugamani», con la riga azzurra."""
+    A = K.Mucchio('asciugamano_corridoio')
+    cx, cy, _ = c
+    posa = [(0.0, 0.0, 0.0, 0.10), (0.025, 0.012, 0.0, -0.16), (0.01, 0.02, 0.0, 0.30), (-0.03, 0.01, 0.0, -0.05)]
+    z = 0.0
+    for i, (dx, dy, _z, a) in enumerate(posa):
+        K.asciugamano_piegato(A, Vector((cx + dx, cy + dy, z)), 0.40, 0.27, 0.062, a, 40 + i); z += 0.060
+    for i, (dx, dy, a, rx) in enumerate(((0.36, 0.10, 0.9, 0.0), (0.30, 0.20, 0.25, 0.10), (-0.38, 0.06, -0.7, 0.0))):
+        K.asciugamano_piegato(A, Vector((cx + dx, cy + dy, rx * 0.62)), 0.40, 0.27, 0.058, a, 60 + i)
+    # quello aperto: ricade sulla pila e finisce a terra a pieghe
+    top = z
+    def fn(s, t):
+        u, v = (s - 0.5) * 0.62, t * 1.05
+        if v < 0.34:
+            y, zz = 0.13 - v, top + 0.012
+        else:
+            k = v - 0.34
+            giu = min(k, top - 0.012)
+            y = -0.21 - 0.10 * (giu / top) - max(0, k - top) * 0.75
+            zz = max(0.010, top + 0.012 - giu)
+        w = 0.022 * math.sin(u * 26 + 2 * t) * min(1, max(0, v - 0.2) * 3) + 0.012 * K.rum(u * 7, v * 6, 3)
+        return Vector((cx + 0.04 + u * (1 + 0.15 * t) + 0.05 * t, cy + y * -1 + w * 0.7, zz + abs(w) * (1 if zz < 0.05 else 0.3)))
+    A.griglia('stoffa_spugna', fn, 34, 46, lambda s, t: (s * 0.62, t * 1.05), (0, 0, 0, 0))
+    base = len(A.v) - 35 * 47
+    for j in range(47):
+        if 41 <= j <= 43:
+            for i in range(35):
+                A.c[base + j * 35 + i] = (1.0, 0, 0, 0)
+    return A.oggetto(angolo=70)
