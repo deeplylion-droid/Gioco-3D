@@ -39,7 +39,7 @@ vec4 cupola_riflessa(vec3 p, vec3 d, float mosso) {
 	float nuvole = nave_fbm3(q.xz * 0.11 + vec2(nave_moto.w * 0.05, 3.0));
 	vec3 cielo = cielo_colore * (0.12 + 2.2 * smoothstep(0.32, 0.72, nuvole)) * chiarore + lampo_colore * lampo * (0.03 + 0.62 * nuvole * nuvole);
 	vec3 col = mix(cielo * (1.0 - 0.85 * iride) * mix(1.0, 0.45, smoothstep(0.55, 1.0, m / raggio)), vec3(0.004), ferro * 0.94);
-	col += mix(rosa, cuore, c.onda * c.costola * 0.8) * c.luce * mix(0.10, 1.0, costola) * energia_campana * 0.6;
+	col += mix(rosa, cuore, c.onda * c.costola * 0.8) * c.luce * mix(0.02, 1.0, costola) * energia_campana * 0.6;
 	col += rosa * c.occhio * 1.2;
 	return vec4(col * dentro, dentro);
 }

@@ -24,7 +24,7 @@ const R_TURCHESE := 0.62
 const PALME := [[-8.2, -13.4, 20.0], [8.6, -13.6, 140.0], [13.6, 10.0, 250.0], [-4.6, 16.6, 75.0]]
 const PALMA_SCALA := 1.2
 ## La quinta, caduta: dal bordo est, con la chioma dentro la piscina.
-const CADUTA := Vector3(10.35, 0.42, -9.0)
+const CADUTA := Vector3(10.35, 0.42, -10.6)
 
 @export var attivo := true
 
@@ -108,7 +108,7 @@ func _palme() -> void:
 		var p: Array = PALME[i]
 		_palma("palma_%d" % i, mesh, m, Transform3D(Basis(Vector3.UP, deg_to_rad(p[2])).scaled(Vector3.ONE * PALMA_SCALA), Vector3(p[0], 0.0, p[1])), true)
 	# caduta: il vaso di fianco a terra, il tronco sul bordo, la chioma giù nella piscina
-	var b := Basis(Vector3.UP, deg_to_rad(9.0)) * Basis(Vector3.BACK, deg_to_rad(94.0))
+	var b := Basis(Vector3.UP, deg_to_rad(4.0)) * Basis(Vector3.BACK, deg_to_rad(94.0))
 	palma_caduta = _palma("palma_caduta", mesh, m, Transform3D(b.scaled(Vector3.ONE * PALMA_SCALA), CADUTA), false)
 
 

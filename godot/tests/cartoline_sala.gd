@@ -10,7 +10,7 @@ extends Node
 ## aperta), lampo, buio (dopo il blackout, fra due respiri), respiro, attenta (sta per uscire), occhio1..occhio5; con
 ## respiro@1.2 il respiro al suo secondo 1,2.
 ## Opzioni, separate da virgola: prima (la 0.6.1: Campana.attiva falsa), basso | medio | alto, sguardo=<fotogrammi di attesa>,
-## regia (la nebbia di profondità e il fuoco chiesti alla squadra luce, finché non arrivano).
+## leggero (senza rimbalzo né riflessi: per gli oggetti), senzalei, regia (la nebbia di profondità e il fuoco chiesti alla squadra luce, finché non arrivano).
 
 const BANCO := "res://tests/banco_sala_tmp.tscn"
 ## Le cose più piccole di così (m) non si accendono: non si vedono e costano.
@@ -54,9 +54,18 @@ func _run() -> void:
 	Grafica.salva_su_disco = false
 	Grafica.applica_preset("basso" if opzioni.has("basso") else ("medio" if opzioni.has("medio") else "alto"))
 	Grafica.imposta("scala_rendering", 1.0)
+	if opzioni.has("leggero"):
+		# per giudicare gli oggetti, non la luce: meno varianti di shader, metà memoria
+		for k in ["gi", "ssr", "ssil", "ssao"]:
+			Grafica.imposta(k, 0)
 	radice = (load(BANCO) as PackedScene).instantiate()
 	dico("materiali unificati: %d" % UnificaMateriali.unifica(radice))
 	look = radice.get_node(^"LuciSala")
+	if opzioni.has("leggero"):
+		look.crea_gi = false
+		look.crea_sonde = false
+	if opzioni.has("senzalei"):
+		radice.get_node(^"Vasca/Medusa").free()
 	var we := WorldEnvironment.new()
 	we.environment = look.ambiente
 	we.camera_attributes = look.attributi_camera
@@ -174,6 +183,16 @@ func metti_campana() -> void:
 		soglia.set(&"attiva", false)
 		soglia.set(&"campana", ^"../Campana")
 		radice.add_child(soglia)
+		if ordine:
+			ordine.disfa()
+			ordine.free()
+		cielo.name = "CieloSala"
+		ordine = Node3D.new()
+		ordine.set_script(_dal_disco("res://scripts/game/ordine.gd"))
+		ordine.set(&"sala", ^"../Sala")
+		ordine.set(&"cielo", ^"../CieloSala")
+		ordine.set(&"campana", ^"../Campana")
+		radice.add_child(ordine)
 
 
 ## Uno script com'è adesso sul disco, senza il class_name (che c'è già).
@@ -189,6 +208,7 @@ func _dal_disco(quale: String) -> GDScript:
 var campana: Node3D
 var cielo: Node3D
 var soglia: Node3D
+var ordine: Node3D
 
 
 func scatta(scatto: String, suffisso := "") -> void:

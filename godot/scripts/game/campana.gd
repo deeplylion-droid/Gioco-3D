@@ -519,6 +519,12 @@ func aggiungi_specchio(m: ShaderMaterial) -> void:
 		_tempesta.materiali = _tempesta.materiali + ([m] as Array[ShaderMaterial])
 
 
+func togli_specchio(m: ShaderMaterial) -> void:
+	_specchi.erase(m)
+	if _tempesta:
+		_tempesta.materiali = _tempesta.materiali.filter(func(q: ShaderMaterial) -> bool: return q != m)
+
+
 var _specchi: Array = []
 
 
