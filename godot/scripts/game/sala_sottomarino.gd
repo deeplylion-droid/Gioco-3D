@@ -1724,6 +1724,8 @@ func _bambino_finale(i: int) -> void:
 		if f is AgnelloFluorescente:
 			(f as AgnelloFluorescente).energia *= agnelli_bagliore
 			(f as AgnelloFluorescente).luce = 0.0
+		elif f is FirmaLuce and int(c[0]) != 0:
+			(f as FirmaLuce).accesa = agnelli_bagliore
 	add_child(b)
 	_bambini_finale.append(b)
 
@@ -2778,9 +2780,9 @@ func _bambino_galleria() -> void:
 	b.scena = BAMBINO_AGNELLO
 	b.position = al.call(s0 - 0.6, muro - 1.1)
 	b.basis = Basis.looking_at(direzione(s0), Vector3.UP)  # (+Z verso chi arriva: guarda indietro lungo la strada)
-	var lo: Vector3 = al.call(s0 - 34.0, canale)
+	var lo: Vector3 = al.call(s0 - 42.0, canale)
 	var hi: Vector3 = al.call(s0 - 8.0, muro)
-	b.zona = AABB(lo, Vector3.ZERO).expand(hi).expand(al.call(s0 - 34.0, muro)).expand(al.call(s0 - 8.0, canale)).grow(0.3)
+	b.zona = AABB(lo, Vector3.ZERO).expand(hi).expand(al.call(s0 - 42.0, muro)).expand(al.call(s0 - 8.0, canale)).grow(0.3)
 	b.zona.size.y = 3.0
 	b.zona.position.y = piano - 0.2
 	var s1: float = float(g["s"]) + float(g["lungo"]) + GALLERIA_BOCCA    # dove finisce la bocca d'uscita
@@ -2802,6 +2804,9 @@ func _bambino_galleria() -> void:
 	# piedi fermi a terra correndo
 	b.fermo_vivo = true
 	b.partenza_continua = true
+	# il cucù con l'occhio (visione «bambini e squalo», 4), davanti all'unica strada asciutta. Prima: cucu = false
+	b.cucu = true
+	b.compare_lontano = 28.0
 	add_child(b)
 
 

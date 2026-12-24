@@ -304,7 +304,8 @@ void fragment() {
 		float vz = (VIEW_MATRIX * vec4(vdir, 0.0)).z;
 		vec3 pv = punto_vetro(cam, vdir, vz);
 		float dh = pv.y - pelo_sul_vetro(pv, cam, level, water_time);
-		if (FRONT_FACING ? dh < menisco : dh > -menisco) {
+		// (con la camera sopra il pelo il rovescio di un'onda alta non si guarda: farebbe una lama scura sott'acqua)
+		if (FRONT_FACING ? dh < menisco : (dh > -menisco || cam.y > level)) {
 			discard;
 		}
 	}
