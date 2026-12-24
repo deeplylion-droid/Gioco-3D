@@ -46,7 +46,7 @@ func _ready() -> void:
 	g.chiudi(_perno, "Stecche")
 	_luce = OmniLight3D.new()
 	_luce.name = "Luce"
-	_luce.light_color = Color(1.0, 0.52, 0.46)
+	_luce.light_color = Color(1.0, 0.50, 0.68)
 	_luce.light_energy = 2.3
 	_luce.omni_range = 7.0
 	_luce.omni_attenuation = 1.15

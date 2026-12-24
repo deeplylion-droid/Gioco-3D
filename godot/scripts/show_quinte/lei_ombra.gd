@@ -55,6 +55,7 @@ func _ready() -> void:
 	lampada.shadow_bias = 0.04
 	lampada.visible = false
 	lampada.set_meta(&"risveglio_ignora", true)
+	lampada.set_meta("grafica_priorita_ombra", 0)   # senza quest'ombra il teatro non esiste: resta anche al minimo
 	g.add_child(lampada)
 	lei = MedusaAffacciata.new()
 	lei.name = "OmbraDiJilly"

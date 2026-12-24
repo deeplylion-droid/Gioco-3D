@@ -61,6 +61,7 @@ func _ready() -> void:
 	luce.light_volumetric_fog_energy = 1.2
 	luce.visible = false
 	luce.set_meta(&"risveglio_ignora", true)
+	luce.set_meta("grafica_priorita_ombra", 0)
 	_testa.add_child(luce)
 	_lente = MeshInstance3D.new()
 	_lente.name = "Lente"

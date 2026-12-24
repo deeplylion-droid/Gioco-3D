@@ -43,6 +43,10 @@ static func _ferma(mi: MeshInstance3D, superficie: int, tieni: Callable) -> Arra
 	for q in vv:
 		box = box.expand(q)
 	var c := Vector3(box.get_center().x, box.end.y, box.get_center().z)
+	# (i suoi materiali leggono la posizione di riposo nel corpo da CUSTOM0)
+	var riposo := PackedFloat32Array()
+	for q in vv:
+		riposo.append_array([q.x, q.y, q.z])
 	for i in vv.size():
 		vv[i] -= c
 	fuori[Mesh.ARRAY_VERTEX] = vv
@@ -54,8 +58,9 @@ static func _ferma(mi: MeshInstance3D, superficie: int, tieni: Callable) -> Arra
 	if ta:
 		fuori[Mesh.ARRAY_TANGENT] = tt
 	fuori[Mesh.ARRAY_INDEX] = nuovi
+	fuori[Mesh.ARRAY_CUSTOM0] = riposo
 	var m := ArrayMesh.new()
-	m.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, fuori)
+	m.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, fuori, [], {}, Mesh.ARRAY_CUSTOM_RGB_FLOAT << Mesh.ARRAY_FORMAT_CUSTOM0_SHIFT)
 	return m
 
 

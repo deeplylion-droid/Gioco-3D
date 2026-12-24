@@ -59,6 +59,7 @@ func prepara(te: TeatroOmbre, re: OmbraEsca) -> void:
 	_calda.shadow_bias = 0.04
 	_calda.visible = false
 	_calda.set_meta(&"risveglio_ignora", true)
+	_calda.set_meta("grafica_priorita_ombra", 0)
 	g.add_child(_calda)
 	_rosa = OmniLight3D.new()
 	_rosa.name = "RosaDalCanale"

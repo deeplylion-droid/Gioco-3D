@@ -21,6 +21,7 @@ var _dentro := 0.0
 var _fiato := 0.0
 var _bussate := 0
 var _pulsante: MeshInstance3D
+var _dritte: Array[OmniLight3D] = []
 
 
 func prepara(c: CameriniShow, stanza: Node3D, costumi: CostumiAppesi) -> void:
@@ -50,6 +51,10 @@ func prepara(c: CameriniShow, stanza: Node3D, costumi: CostumiAppesi) -> void:
 	_fai_lampadine(self, s)
 	_fai_lampadine(_gemella, s)
 	_fai_pulsante()
+	# una lampada con la scala negativa sbaglia le sue ombre (la porta calda restava al buio): le luci gemelle stanno
+	# dritte nel mondo, solo la posizione è specchiata
+	for n in _gemella.find_children("*", "OmniLight3D", true, false):
+		_dritte.append(n as OmniLight3D)
 	_gemella.visible = false
 	_gemella.process_mode = Node.PROCESS_MODE_DISABLED
 
@@ -100,7 +105,7 @@ func _copia(stanza: Node3D) -> void:
 	p.box(Vector3(0.9, 0.05, 1.8), Vector3(CameriniShow.CAM.end.x + 0.6, 2.45, CameriniShow.CORR.get_center().y), PezziShow.assi_nere(), &"")
 	p.box(Vector3(0.9, 0.05, 1.8), Vector3(CameriniShow.CAM.end.x + 0.6, -0.03, CameriniShow.CORR.get_center().y), PezziShow.moquette(), &"")
 	p.chiudi(_gemella, "Oltre")
-	_camerini._lampadina(Vector3(x + 0.1, 2.15, 45.6), _gemella, 2.4, 3.4, 0.36, true)
+	_camerini._lampadina(Vector3(x + 0.1, 2.15, 45.6), _gemella, 4.0, 4.0, 0.36, true)
 
 
 func _fai_lampadine(padre: Node3D, s: Rect2) -> void:
@@ -214,6 +219,8 @@ func _process(delta: float) -> void:
 		_gemella.process_mode = Node.PROCESS_MODE_INHERIT if vede else Node.PROCESS_MODE_DISABLED
 	if not qui:
 		return
+	for o in _dritte:
+		o.global_basis = Basis.IDENTITY
 	_t += delta
 	if acceso and _t_acceso < 4.0:
 		_t_acceso += delta

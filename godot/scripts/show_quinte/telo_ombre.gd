@@ -44,7 +44,7 @@ func _ready() -> void:
 	mesh.position.y = ALTO * 0.5 + 0.02
 	mesh.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	mesh.extra_cull_margin = 0.6
-	mesh.layers = STRATO
+	mesh.layers = STRATO   # strati: fuori scena (il nodo è appena nato)
 	materiale = ShaderMaterial.new()
 	materiale.shader = SHADER
 	materiale.set_shader_parameter(&"misura", Vector2(LARGO, ALTO))

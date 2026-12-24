@@ -14,6 +14,7 @@ const PORTA := Vector3(-18.6, 0.0, 39.55)
 ## Dove serve, dalle pozze (145) in poi, entro tanto dalla porta o dal teatro.
 const ORDINE_DA := 145
 const VICINO := 34.0
+const ORDINI_DENTRO := 151
 const LONTANO := 46.0
 
 static var attivo := true
@@ -27,6 +28,22 @@ var _tenute: Array[Resource] = []
 func _ready() -> void:
 	AttesaZone.non_pronta(ZONA)
 	_fai_porta()
+	# ripartendo qui dentro (una presa, Continua, F9) il giocatore arriva subito dopo: la zona ci deve già essere
+	if attivo and GameState.is_restoring() and _ordine() >= ORDINI_DENTRO:
+		var pos: Array = (GameState.snapshot.get("player", {}) as Dictionary).get("position", [])
+		if pos.size() == 3 and _distanza(Vector3(pos[0], pos[1], pos[2])) < 3.0:
+			_subito()
+
+
+## Tutta insieme, dietro lo schermo nero della ripartenza.
+func _subito() -> void:
+	var z := (load(SCENA) as PackedScene).instantiate() as QuinteShow
+	z.position = QuinteShow.ORIGINE
+	add_child(z)
+	quinte = z
+	AttesaZone.pronta(ZONA)
+	GameState.ripristina.call_deferred(z)
+	z.riprendi(_ordine())
 
 
 ## La porta degli artisti: di legno, bassa e larga, una stella d'ottone all'altezza degli occhi di un bambino, un filo di

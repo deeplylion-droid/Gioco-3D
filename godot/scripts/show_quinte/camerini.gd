@@ -327,6 +327,28 @@ func _ricambi(p: PezziShow) -> void:
 			b.rotation.y = PI * 0.5
 			stanza.add_child(b)
 		i += 1
+	# le mani di ricambio, di vinile, in ordine di misura, dritte su una mensola
+	p.box(Vector3(0.26, 0.03, 1.36), Vector3(x + 0.13, 1.02, 43.62), PezziShow.assi(), &"legno")
+	for z: float in [43.05, 44.19]:
+		p.box(Vector3(0.20, 0.16, 0.02), Vector3(x + 0.10, 0.925, z), PezziShow.assi_nere(), &"")
+	var vinile := PezziShow.colore("vinile_mani", Color(0.40, 0.42, 0.72), 0.25)
+	vinile.clearcoat_enabled = true
+	var mesh_mano := PezziDiLei.mano()
+	var bb := mesh_mano.get_aabb()
+	# (nel modello la mano sta come sta: la si raddrizza sul suo lato più lungo)
+	var asse := bb.get_longest_axis_index()
+	var dritta := Basis.IDENTITY if asse == 1 else (Basis(Vector3.BACK, PI * 0.5) if asse == 0 else Basis(Vector3.RIGHT, PI * 0.5))
+	var c0 := bb.get_center()
+	for k in 5:
+		var h: float = [0.30, 0.245, 0.20, 0.155, 0.115][k]
+		var sc := h / bb.get_longest_axis_size()
+		var mm := MeshInstance3D.new()
+		mm.name = "ManoDiRicambio%d" % k
+		mm.mesh = mesh_mano
+		mm.material_override = vinile
+		var b := Basis(Vector3.UP, PI * 0.5 + 0.12 * sin(k * 2.0)) * dritta * Basis.from_scale(Vector3.ONE * sc)
+		mm.transform = Transform3D(b, Vector3(x + 0.14, 1.035 + h * 0.5, 43.14 + [0.0, 0.29, 0.54, 0.75, 0.91][k]) - b * c0)
+		stanza.add_child(mm)
 	var ombra := BocchePlastica.fai("sorriso")
 	ombra.name = "SorrisoNellaPolvere"
 	for m in ombra.find_children("*", "MeshInstance3D", true, false):
@@ -380,7 +402,7 @@ func _process(delta: float) -> void:
 func _guardaroba() -> void:
 	var r := GUARD
 	var p := PezziShow.new()
-	p.box(Vector3(r.size.x + 0.4, 0.2, r.size.y + 0.2), Vector3(r.get_center().x, -0.1, r.get_center().y + 0.1), PezziShow.assi_nere(), &"legno")
+	p.box(Vector3(r.size.x + 0.4, 0.2, r.size.y + 0.2), Vector3(r.get_center().x, -0.1, r.get_center().y + 0.1), PezziShow.assi(), &"legno")
 	p.box(Vector3(r.size.x + 0.4, 0.15, r.size.y + 0.2), Vector3(r.get_center().x, 3.0, r.get_center().y + 0.1), PezziShow.assi_nere(), &"legno")
 	_box_vano(p, true, r.position.x, r.end.x, r.end.y + 0.1, 0.2, 2.95, _parato)
 	_box_vano(p, false, r.position.y, r.end.y + 0.2, r.end.x + 0.1, 0.2, 2.95, _parato)
@@ -403,10 +425,14 @@ func _guardaroba() -> void:
 		c.nastri = 95
 		c.abiti = 9
 		c.seme = 20 + k
+		if k == 0:
+			# (dove pende il nastro vero, solo nastri)
+			c.varco = NastroVero.DA
+			c.libero = 0.2
 		add_child(c)
 		costumi.append(c)
-	_lampadina(Vector3(-35.2, 2.55, 46.3), self, 1.7, 4.4, 0.375, true)
-	_lampadina(Vector3(-39.2, 2.55, 46.6), self, 1.3, 4.0, 0.375, false)
+	_lampadina(Vector3(-35.2, 2.55, 46.3), self, 2.3, 4.6, 0.375, true)
+	_lampadina(Vector3(-39.2, 2.55, 46.6), self, 2.4, 4.4, 0.375, false)
 
 
 func _tana() -> void:
@@ -477,8 +503,8 @@ func _tana() -> void:
 	_oggetto("res://assets/show_quinte/pupazzo_polpo.glb", Vector3(-48.75, 0, 48.55), PI * 0.7, 1.0)
 	_oggetto("res://assets/infermeria/orsetto_N.glb", Vector3(-43.45, 0, 47.45), -0.5 + PI, 0.8)
 	_oggetto("res://assets/infermeria/trenino_N.glb", Vector3(-44.0, 0, 47.6), 0.7, 0.8)
-	_lampadina(Vector3(-44.4, 2.42, 47.5), self, 3.2, 5.6, 0.455, true)
-	_lampadina(Vector3(-51.2, 2.42, 47.9), self, 1.7, 4.6, 0.455, false)
+	_lampadina(Vector3(-44.4, 2.42, 47.5), self, 5.2, 6.0, 0.455, true)
+	_lampadina(Vector3(-51.5, 2.42, 47.5), self, 4.2, 5.2, 0.455, false)
 
 
 ## Un lettino fatto di giubbotti di salvataggio: arancione stinto, cinghie, una coperta.

@@ -61,7 +61,7 @@ func prepara(te: TeatroOmbre, re: OmbraEsca, sp: SpettacoloOmbre) -> void:
 	_rosa.omni_attenuation = 1.2
 	_rosa.light_energy = 0.0
 	_rosa.position = Vector3(0.42, 2.30, TeatroOmbre.TELO_Z - 0.06)
-	_rosa.light_cull_mask = 0xFFFFF & ~TeloOmbre.STRATO
+	_rosa.light_cull_mask = 0xFFFFF & ~TeloOmbre.STRATO   # strati: fuori scena (il nodo è appena nato)
 	_rosa.visible = false
 	_rosa.set_meta(&"risveglio_ignora", true)
 	g.add_child(_rosa)

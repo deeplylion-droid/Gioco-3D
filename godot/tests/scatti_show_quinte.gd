@@ -238,6 +238,17 @@ func _camerini() -> void:
 	await scatto("cam_specchio", 3)
 
 
+## Solo lo specchio e i ricambi, con la lancia abbassata.
+func _specchio() -> void:
+	zona.camerini.specchio.accendi()
+	mondo(Vector3(-37.4, 0, 41.2), Vector3(-36.2, 1.40, 39.0))
+	await fisica(260)
+	await scatto("specchio_1", 3)
+	mondo(Vector3(-37.9, 0, 42.6), Vector3(-40.4, 1.35, 42.7))
+	await fisica(40)
+	await scatto("specchio_2", 3)
+
+
 func _camerini2() -> void:
 	zona.camerini.specchio.accendi()
 	mondo(Vector3(-36.6, 0, 41.8), Vector3(-40.4, 1.4, 41.6))
@@ -252,6 +263,43 @@ func _camerini2() -> void:
 	mondo(Vector3(-41.6, 0, 46.9), Vector3(-46.5, 0.75, 47.7))
 	await fisica(40)
 	await scatto("cam_tana", 3)
-	mondo(Vector3(-46.6, 0, 46.9), Vector3(-52.0, 0.9, 47.0))
+	mondo(Vector3(-46.6, 0, 47.6), Vector3(-51.6, 1.0, 46.3))
 	await fisica(40)
 	await scatto("cam_macchina", 3)
+
+
+## La presa in ombra: 0,5 1,2 2,0 s, sul secondo tratto.
+func _presa() -> void:
+	var g := zona.regola
+	GameState._ripartenza_in_corso = true
+	g.comincia(1)
+	metti(TeatroOmbre.passerella(6.4), Vector3(0, 1.0, TeatroOmbre.TELO_Z))
+	await fisica(8)
+	g.faro.spegni(false)
+	g.acqua._cambia(AcquaDiLei.Fase.PRESA)
+	g.acqua.scena.comincia()
+	for s: float in [0.6, 1.3, 2.1]:
+		disegna(false)
+		while g.acqua.scena._t < s:
+			await get_tree().physics_frame
+		disegna(true)
+		await scatto("presa_%s" % s, 4)
+
+
+## Lei che esce dalla fossa: solo una sagoma orlata di rosa.
+func _fossa() -> void:
+	var g := zona.regola
+	g.comincia(1)
+	metti(TeatroOmbre.passerella(6.4), TeatroOmbre.passerella(6.4) * 0.0 + Vector3(0.5, 0.9, 2.6))
+	await fisica(8)
+	g.letale = false
+	g.faro.spegni(false)
+	g.stato = OmbraEsca.Stato.FERMO
+	g.lei.vattene(0.01)
+	await fisica(12)
+	g.acqua.chiama()
+	disegna(false)
+	while g.acqua.fase != AcquaDiLei.Fase.SU:
+		await get_tree().physics_frame
+	disegna(true)
+	await scatto("fossa_su", 4)

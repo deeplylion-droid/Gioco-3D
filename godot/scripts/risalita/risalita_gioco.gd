@@ -441,7 +441,7 @@ func _scala_di_servizio() -> void:
 	var s1 := PORTA_C3.x + 0.05
 	_muro(Vector3(pa - 0.525 - (x - 0.2), 2.6, 0.2), Vector3((pa - 0.525 + x - 0.2) * 0.5, 1.3, c1 + 0.1), 0.0)
 	_muro(Vector3(s1 - pa - 0.525, 2.6, 0.2), Vector3((s1 + pa + 0.525) * 0.5, 1.3, c1 + 0.1), 0.0)
-	_muro(Vector3(1.05, 0.5, 0.2), Vector3(pa, 2.35, c1 + 0.1), 0.0)
+	_muro(Vector3(1.05, 0.5, 0.2), Vector3(pa, 2.35, c1 + 0.1), 1.1)      # (base 1,1: solo l'architrave, da 2,1 in su)
 	_box(Vector3(1.05, 0.2, 0.2), Vector3(pa, -0.1, c1 + 0.1), _mat_pav)
 	_box(Vector3(s1 - x + 0.2, 0.2, 0.2), Vector3((s1 + x - 0.2) * 0.5, 2.7, c1 + 0.1), _mat_cemento)
 	quinte = ZonaQuinte.new()

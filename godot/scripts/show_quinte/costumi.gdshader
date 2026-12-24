@@ -49,6 +49,11 @@ void fragment() {
 	if (v_tinta > 0.93) { a = vec3(0.60, 0.52, 0.40); }
 	a *= 0.75 + 0.35 * sin(v_uv.x * 3.14);
 	a *= mix(1.0, 0.55, smoothstep(0.55, 1.0, v_giu));
+	// la plastica e' piegata da anni: grinze lungo la caduta, trasversali dove stava la gruccia
+	float g1 = sin(v_uv.x * 17.0 + 2.6 * sin(v_giu * 5.0 + v_tinta * 20.0));
+	float g2 = sin(v_uv.x * 41.0 - v_giu * 9.0 + v_tinta * 31.0);
+	NORMAL = normalize(NORMAL + vec3(g1 * 0.42 + g2 * 0.16, 0.10 * sin(v_giu * 60.0 + g1), 0.0));
+	a *= 0.72 + 0.28 * g1 * g1;
 	ALBEDO = a;
 	ROUGHNESS = mix(0.45, 0.10, smoothstep(0.4, 1.0, v_giu));
 	SPECULAR = 0.6;
