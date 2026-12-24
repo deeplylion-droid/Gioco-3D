@@ -131,7 +131,7 @@ func _girata() -> void:
 	check(not girata.is_equal_approx(prima) and absf(absf(rad_to_deg(c.medusa.global_rotation.y)) - 180.0) < 1.0, "gli occhi in basso: si è girata")
 	check(Audio.in_silenzio(), "e tutto tace")
 	await _passi(200)
-	check(Regista.visto(&"si_e_girata") and c.piscina.attivo, "si accende il lampeggiante")
+	check(Regista.visto(&"si_e_girata") and c.piscina.attivo, "si accende il lampeggiante (attivo %s, visto %s, stato %d, lei %s, legge %s, fill %.4f)" % [c.piscina.attivo, Regista.visto(&"si_e_girata"), Regista.stato, Regista.lei_comanda(), Regista.legge(), c.piscina.vasca.fill])
 	g.set_look(PI, deg_to_rad(12.0))
 	await _passi(120)
 	check(c.medusa.global_transform.is_equal_approx(girata), "sotto i tuoi occhi non si muove più")

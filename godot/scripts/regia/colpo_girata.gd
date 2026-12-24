@@ -28,7 +28,9 @@ func prepara() -> void:
 	piscina.pulsante_attivato.connect(func():
 		_cerca = false
 		if _girata:
-			Regista.chiedi_colpo(id)
+			# (si è già girata: anche se un'altra squadra ha appena fatto qualcosa, è successo e conta)
+			if not Regista.chiedi_colpo(id):
+				Regista.fatto(id, 3)
 			fine()
 			_lampo())
 
