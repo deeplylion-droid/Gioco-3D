@@ -208,6 +208,15 @@ I file originali usati sono copiati in `assets_src/audio/sorgenti/kenney/` con l
 | `effetti/fischietto_risponde.ogg` | 3.7 s | sintesi (originale) |  |
 | `effetti/foglio_scolla_01.ogg` | 0.8 s | sintesi (originale) |  |
 | `effetti/foglio_scolla_02.ogg` | 0.8 s | sintesi (originale) |  |
+| `effetti/gomma_cade_01.ogg` | 0.7 s | sintesi (originale) |  |
+| `effetti/gomma_cade_02.ogg` | 0.7 s | sintesi (originale) |  |
+| `effetti/gomma_striscia_01.ogg` | 0.6 s | sintesi (originale) |  |
+| `effetti/gomma_striscia_02.ogg` | 0.9 s | sintesi (originale) |  |
+| `effetti/gomma_striscia_03.ogg` | 0.9 s | sintesi (originale) |  |
+| `effetti/gomma_tocca_01.ogg` | 0.2 s | sintesi (originale) |  |
+| `effetti/gomma_tocca_02.ogg` | 0.2 s | sintesi (originale) |  |
+| `effetti/gomma_tocca_03.ogg` | 0.2 s | sintesi (originale) |  |
+| `effetti/gomma_tocca_04.ogg` | 0.2 s | sintesi (originale) |  |
 | `effetti/gomma_vetro.ogg` | 0.7 s | sintesi (originale) |  |
 | `effetti/gonfiabile_colpito.ogg` | 0.3 s | sintesi (originale) |  |
 | `effetti/gonfiabile_libero.ogg` | 2.2 s | sintesi (originale) |  |
@@ -644,6 +653,10 @@ I file originali usati sono copiati in `assets_src/audio/sorgenti/kenney/` con l
 | `interfaccia/ui_pausa.ogg` | 0.4 s | Kenney Interface Sounds (CC0) | switch_002 |
 | `interfaccia/ui_scatto.ogg` | 0.1 s | Kenney Interface Sounds (CC0) | toggle_002 |
 | `lei/fossa_ribolle_loop.ogg` | 5.0 s | sintesi (originale) | gorgoglio profondo e bolle grosse: la fossa che riempie le vasche basse |
+| `lei/gorgoglio_tubo_01.ogg` | 1.7 s | sintesi (originale) |  |
+| `lei/gorgoglio_tubo_02.ogg` | 1.7 s | sintesi (originale) |  |
+| `lei/gorgoglio_tubo_03.ogg` | 1.7 s | sintesi (originale) |  |
+| `lei/gorgoglio_tubo_04.ogg` | 1.7 s | sintesi (originale) |  |
 | `lei/lei_applauso_due.ogg` | 3.8 s | sintesi (originale) |  |
 | `lei/lei_applauso_molti.ogg` | 5.8 s | sintesi (originale) |  |
 | `lei/lei_canto_prima_lontano_01.ogg` | 14.0 s | sintesi (originale) | prima del tunnel, la sigla lenta e storpiata con la gola di lei, lontana nei tubi (0.4.0, scelta A del 15 novembre) |
@@ -717,6 +730,9 @@ I file originali usati sono copiati in `assets_src/audio/sorgenti/kenney/` con l
 | `lei/lei_insegue_sale_02.ogg` | 3.4 s | sintesi (originale) | inseguimento, voce (22 ottobre): sale dall'acqua e incombe: gola sott'acqua, fiato umido, ringhio che cresce |
 | `lei/lei_insegue_sale_03.ogg` | 3.4 s | sintesi (originale) | inseguimento, voce (22 ottobre): sale dall'acqua e incombe: gola sott'acqua, fiato umido, ringhio che cresce |
 | `lei/lei_insegue_sb1.ogg` | 5.4 s | sintesi (originale) | inseguimento, voce (22 ottobre): ti fissa dal pozzo SB1: fiato lento e umido, rantolo trattenuto |
+| `lei/lei_manata_01.ogg` | 0.8 s | sintesi (originale) |  |
+| `lei/lei_manata_02.ogg` | 0.8 s | sintesi (originale) |  |
+| `lei/lei_manata_03.ogg` | 0.8 s | sintesi (originale) |  |
 | `lei/lei_manata_acqua_01.ogg` | 0.8 s | sintesi (originale) |  |
 | `lei/lei_manata_acqua_02.ogg` | 0.8 s | sintesi (originale) |  |
 | `lei/lei_manata_acqua_03.ogg` | 0.8 s | sintesi (originale) |  |
@@ -741,6 +757,8 @@ I file originali usati sono copiati in `assets_src/audio/sorgenti/kenney/` con l
 | `lei/lei_nocca_01.ogg` | 0.1 s | sintesi (originale) |  |
 | `lei/lei_nocca_02.ogg` | 0.1 s | sintesi (originale) |  |
 | `lei/lei_nocca_03.ogg` | 0.1 s | sintesi (originale) |  |
+| `lei/lei_nota_cala_01.ogg` | 1.5 s | sintesi (originale) |  |
+| `lei/lei_nota_cala_02.ogg` | 1.5 s | sintesi (originale) |  |
 | `lei/lei_palpebra_01.ogg` | 0.0 s | sintesi (originale) |  |
 | `lei/lei_palpebra_02.ogg` | 0.0 s | sintesi (originale) |  |
 | `lei/lei_pelle_strappa_01.ogg` | 1.3 s | sintesi (originale) |  |
@@ -769,6 +787,8 @@ I file originali usati sono copiati in `assets_src/audio/sorgenti/kenney/` con l
 | `lei/lei_tentacolo_03.ogg` | 0.8 s | sintesi (originale) |  |
 | `lei/lei_tentacolo_04.ogg` | 0.8 s | sintesi (originale) |  |
 | `lei/lei_tentacolo_05.ogg` | 0.8 s | sintesi (originale) |  |
+| `lei/lei_tre_note_01.ogg` | 1.3 s | sintesi (originale) |  |
+| `lei/lei_tre_note_02.ogg` | 1.3 s | sintesi (originale) |  |
 | `lei/lei_tunnel_canto_01.ogg` | 9.4 s | sintesi (originale) | tunnel, la sigla lenta e storpiata con la gola di lei (scelta B del 15 novembre, al posto del canto del 25 ottobre): una frase ogni 8-15 s mentre insegue |
 | `lei/lei_tunnel_canto_02.ogg` | 5.2 s | sintesi (originale) | tunnel, la sigla lenta e storpiata con la gola di lei (scelta B del 15 novembre, al posto del canto del 25 ottobre): una frase ogni 8-15 s mentre insegue |
 | `lei/lei_tunnel_canto_03.ogg` | 6.3 s | sintesi (originale) | tunnel, la sigla lenta e storpiata con la gola di lei (scelta B del 15 novembre, al posto del canto del 25 ottobre): una frase ogni 8-15 s mentre insegue |
@@ -896,4 +916,4 @@ I file originali usati sono copiati in `assets_src/audio/sorgenti/kenney/` con l
 | `torre/tenda_gomma_02.ogg` | 0.5 s | sintesi (originale) |  |
 | `torre/tenda_gomma_03.ogg` | 0.5 s | sintesi (originale) |  |
 
-Totale: 883 file, 15.4 MB (OGG Vorbis, 44,1 kHz; mono i suoni posizionati, stereo i fondi, la musica e i tuoni).
+Totale: 903 file, 15.6 MB (OGG Vorbis, 44,1 kHz; mono i suoni posizionati, stereo i fondi, la musica e i tuoni).

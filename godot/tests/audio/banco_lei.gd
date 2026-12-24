@@ -10,6 +10,7 @@ class LeiFinta extends Node3D:
 	var fase := Fase.LONTANA
 	var fase_canto: StringName = &"lontana"
 	var vicinanza := 0.0
+	var pelo := NAN
 	var punto_luce := Vector3.ZERO
 	var punti_uscita: Array[Node3D] = []
 	var avviso := 3.5

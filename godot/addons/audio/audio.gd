@@ -35,6 +35,9 @@ const VoceAcqua := preload("res://addons/audio/voce_acqua.gd")
 const CorpoSuono := preload("res://addons/audio/corpo.gd")
 const Copione := preload("res://addons/audio/copione.gd")
 const Spartito := preload("res://addons/audio/spartito.gd")
+const DueRitmi := preload("res://addons/audio/due_ritmi.gd")
+const OrchestraNave := preload("res://addons/audio/orchestra_nave.gd")
+const VoceBimbi := preload("res://addons/audio/voce_bimbi.gd")
 
 const BUS_MUSICA := &"Musica"
 const BUS_AMBIENTE := &"Ambiente"
@@ -333,6 +336,8 @@ var nascosta: Nascosta
 var acqua: VoceAcqua
 var corpo: CorpoSuono
 var copioni: Copione
+var orchestra: OrchestraNave
+var bimbi: VoceBimbi
 var ascolto: StringName = &"cuffie"
 var colpi_attenuati := false
 var _loop: Array[AudioLoop] = []     # tutti i loop creati (per ferma_tutto)
@@ -354,8 +359,11 @@ func _ready() -> void:
 		acqua = VoceAcqua.new()
 		corpo = CorpoSuono.new()
 		copioni = Copione.new()
+		orchestra = OrchestraNave.new()
+		bimbi = VoceBimbi.new()
 		for n: Array in [[missaggio, "Missaggio"], [stanze, "Stanze"], [respiro, "Respiro"], [nascosta, "Nascosta"],
-				[acqua, "Acqua"], [corpo, "Corpo"], [copioni, "Copione"]]:
+				[acqua, "Acqua"], [corpo, "Corpo"], [copioni, "Copione"],
+				[orchestra, "Orchestra"], [bimbi, "Bimbi"]]:
 			(n[0] as Node).name = n[1]
 			add_child(n[0])
 			n[0].call(&"prepara", self)
@@ -834,6 +842,7 @@ func crea_loop(nome: StringName, su: Node, bus := BUS_EFFETTI) -> AudioLoop:
 	var l := AudioLoop.new()
 	l.prepara(stream, bus_di(nome, bus), true, t[1], t[2])
 	l.volume_db_base = t[0]
+	l.nome = nome
 	if stanze:
 		l.partito.connect(func() -> void: stanze.segui(l.player, t[1]))
 	su.add_child(l)
@@ -1098,6 +1107,8 @@ func _process(delta: float) -> void:
 		respiro.aggiorna(delta)
 		acqua.aggiorna(delta)
 		corpo.aggiorna(delta)
+		orchestra.aggiorna(delta)
+		bimbi.aggiorna(delta)
 	_aggiorna_eventi(delta)
 	_ui_cursore_t = maxf(0.0, _ui_cursore_t - delta)
 	if _salvataggio_pendente > 0.0:
@@ -2127,6 +2138,8 @@ class Statua:
 	## [constant LEI_VICINA] m): niente cicli. [member cuore_attivo] e [member ritmo_attivo] per la scelta dell'utente.
 	static var cuore_attivo := true
 	static var ritmo_attivo := true
+	## Il ritmo sono le sue mani sulle pareti, in 3D ([DueRitmi]); falso: il tamburo scelto il 28 ottobre.
+	static var ritmo_mani := true
 	const CUORE := &"cuore_battito"
 	const RITMO := &"inseguimento_colpo"
 	const CUORE_BPM := Vector2(72.0, 128.0)
@@ -2169,6 +2182,7 @@ class Statua:
 	var ritmo_t := -1.0
 	var doppio_t := -1.0
 	var doppio_db := 0.0
+	var mani: DueRitmi
 
 	func _init(a, nodo: Node) -> void:
 		audio = a
@@ -2344,7 +2358,14 @@ class Statua:
 			if cuore_t <= 0.0:
 				a.suona(CUORE, null, lerpf(CUORE_DB.x, CUORE_DB.y, v) + randf_range(-0.8, 0.0))
 				cuore_t = 60.0 / bpm
-		if ritmo_attivo and Catalogo.SUONI.has(RITMO):
+		if ritmo_attivo and ritmo_mani and a.missaggio:
+			var pl := GameState.player
+			if pl and is_instance_valid(pl) and pl.is_inside_tree():
+				if mani == null:
+					mani = DueRitmi.new()
+					pl.connect(&"footstep", _tuo_passo)
+				mani.aggiorna(a, dt, (n as Node3D).global_position, pl.global_position)
+		elif ritmo_attivo and Catalogo.SUONI.has(RITMO):
 			if ritmo_t < 0.0:
 				ritmo_t = 0.4
 			ritmo_t -= dt
@@ -2360,6 +2381,10 @@ class Statua:
 				doppio_t -= dt
 				if doppio_t < 0.0:
 					a.suona(RITMO, null, doppio_db)
+
+	func _tuo_passo(_s: StringName, _b: bool, _i: float) -> void:
+		if mani and is_instance_valid(n) and n.is_inside_tree() and cuore_t >= 0.0:
+			mani.tuo_passo(audio, (n as Node3D).global_position, -(n as Node3D).global_basis.z)
 
 	func _su_animazione(nome: StringName) -> void:
 		if VOCE_INSEGUIMENTO.has(nome):

@@ -161,6 +161,9 @@ jobs:
       - name: I momenti chiave dell'audio (ogni copione coi suoi suoni, ogni riga al suo istante, la settima nota)
         if: steps.progetto.outputs.presente == 'si'
         run: godot --headless --path godot --fixed-fps 60 --script res://tests/run.gd -- res://tests/audio/test_copioni.gd
+      - name: I due ritmi della caccia, l'orchestra della nave, i bambini
+        if: steps.progetto.outputs.presente == 'si'
+        run: godot --headless --path godot --fixed-fps 60 --script res://tests/run.gd -- res://tests/audio/test_due_ritmi.gd
       - name: Il banco del suono (il Master registrato, il fondo, il silenzio e il colpo, la coda delle stanze, i muri, la sua voce sopra il fondo)
         if: steps.progetto.outputs.presente == 'si'
         run: |

@@ -181,6 +181,13 @@ COSE = {
     'lei_gomma_stride': ('lei', 2, -19, 1, lambda r: attrito(r, 1.0, 420, 1250, 16, 5, (1, 2, 3), [180, 390], .1)),
     'lei_gomma_scoppia': ('lei', 1, -12, 1, lambda r: M(.7, [(bp(white(n_of(.05), r), 200, 7000, 1) * env_ad(n_of(.05), .0006, .04) * 1.4, 0), (R.fiato(r, False, .5, 0) * .5, .03), (R.corpo_pavimento(r, 'vetroresina') * .8, 0)])),
     'lei_risata_due': ('lei', 2, -29, 1, lambda r: R.umore(r, [62, 59])),
+    'lei_tre_note': ('lei', 2, -27, 0, lambda r: R.umore(r, [55, 59, 62])),
+    'lei_nota_cala': ('lei', 2, -27, 0, lambda r: R.umore(r, [59])),
+    'lei_manata': ('lei', 3, -15, 1, lambda r: COSE['lei_manata_acqua'][4](r)),
+    'gorgoglio_tubo': ('lei', 4, -23, 1, lambda r: M(1.9, [(resonator_bank(bolle(r, 1.5, 30, 130, 520), [212, 424, 640], [.12, .08, .05], [.7, .4, .3]), 0), (lp(scroscio(r, 1.7, 90, 700, .4, .6), 600) * .3, 0)])),
+    'gomma_tocca': ('effetti', 4, -25, 1, lambda r: M(.4, [(R.corpo_pavimento(r, 'gomma'), 0), (attrito(r, .12, 300, 240, 8, 9) * .2, .03)])),
+    'gomma_striscia': ('effetti', 3, -26, 1, lambda r: attrito(r, r.uniform(.8, 1.2), 230, 310, 8, 6, corpo=[120, 260, 470])),
+    'gomma_cade': ('effetti', 2, -19, 1, lambda r: M(1.0, [(R.corpo_pavimento(r, 'gomma') * g, t) for g, t in ((1, 0), (.5, .27), (.25, .43), (.12, .53))])),
     # bambini, bagnino, agnellino
     'cubo_acqua': ('bambini', 4, -30, 1, lambda r: M(.9, [(resonator_bank(bolle(r, .7, 6, 380, 900), [686, 1372], [.08, .05], [.8, .3]), 0)])),
     'cubo_bolle': ('bambini', 3, -32, 1, lambda r: resonator_bank(bolle(r, 1.0, 14, 500, 1500), [686, 1372], [.07, .05], [.8, .3])),
