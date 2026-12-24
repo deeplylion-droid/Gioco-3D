@@ -1,0 +1,11 @@
+config_version=5
+[application]
+config/name="prova_interni"
+run/main_scene="res://prova.tscn"
+config/features=PackedStringArray("4.7", "Forward Plus")
+[display]
+window/size/viewport_width=1280
+window/size/viewport_height=720
+[rendering]
+lights_and_shadows/positional_shadow/atlas_size=4096
+anti_aliasing/quality/screen_space_aa=1

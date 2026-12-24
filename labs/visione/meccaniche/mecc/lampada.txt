@@ -1,0 +1,7 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+pennello + texture: 0.265 ms a colpo
+percentuale lavata 0.60
+conto della percentuale: 0.197 ms
+registro: 10080 byte grezzi, 12084 in base64 compresso
+errore massimo della funzione del documento (1,5-20 m, da -80 a +60 gradi, 20-34 m/s): 0.4552 m
