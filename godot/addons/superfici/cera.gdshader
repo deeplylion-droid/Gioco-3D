@@ -67,7 +67,8 @@ void fragment() {
 	float rgh = mix(0.16, 0.07, rivolo);
 	// a muro asciutto: solo un'ombra di lucido, per chi guarda in controluce
 	float a_cera = cera * mix(0.030, mix(0.90, 0.97, sua), w);
-	vec3 bianco = vec3(0.80, 0.78, 0.72) * mix(0.82, 1.04, n2);
+	// (da asciutta la cera non ha colore: solo il riflesso, se no sul verde scuro si legge)
+	vec3 bianco = mix(vec3(0.03), vec3(0.80, 0.78, 0.72) * mix(0.82, 1.04, n2), smoothstep(0.0, 0.25, w));
 	float k = a_cera / max(a_cera + a_velo * (1.0 - a_cera), 1e-4);
 	ALBEDO = mix(alb, bianco, k);
 	ROUGHNESS = mix(rgh, mix(0.24, 0.62, w), k);
