@@ -14,8 +14,8 @@ signal spenta_col_getto
 const GRUPPO := &"lumini"
 const MODELLO := preload("res://assets/lumino/lumino.glb")
 const CUPOLA := preload("res://scripts/luce/lumino_cupola.gdshader")
-const ENERGIA := 0.35
-const PORTATA := 1.6
+const ENERGIA := 0.55
+const PORTATA := 2.4
 const SALE := 0.9          # s per accendersi: un colpo, poi sale piano come una lampadina vecchia
 const GETTO := 0.25        # s di getto che la spengono
 
@@ -61,7 +61,8 @@ func _ready() -> void:
 		_luce.omni_attenuation = 0.9
 		_luce.light_volumetric_fog_energy = 0.0
 		_luce.light_specular = 0.6
-		_luce.position = Vector3(0, 0.045, 0.09)
+		# (un palmo davanti e più in basso: deve cadere sul gradino, non bruciare la sua plastica)
+		_luce.position = Vector3(0, -0.02, 0.24)
 		_luce.visible = false
 		_luce.set_meta(&"risveglio_ignora", true)
 		RegiaLuce.ruolo(_luce, &"accento")
@@ -118,7 +119,11 @@ func con_cerotto() -> void:
 
 ## Vira piano verso [param nuovo] (l'ultima: dal turchese dei bambini al rosa).
 func vira(nuovo: Color, secondi: float) -> void:
-	create_tween().tween_property(self, ^"colore", nuovo, secondi).set_trans(Tween.TRANS_SINE)
+	# (passando dal viola: dritto, a metà strada diventava grigio)
+	var da := colore
+	var mezzo := ColoriLuce.LEI_FERITA
+	create_tween().tween_method(func(k: float) -> void:
+		colore = da.lerp(mezzo, k * 2.0) if k < 0.5 else mezzo.lerp(nuovo, k * 2.0 - 1.0), 0.0, 1.0, secondi).set_trans(Tween.TRANS_SINE)
 
 
 func _colpita(_litri: float, _punto: Vector3, _dir: Vector3) -> void:
@@ -159,8 +164,8 @@ func _scrivi() -> void:
 func _metti_cerotto() -> void:
 	_cerotto = Node3D.new()
 	add_child(_cerotto)
-	_cerotto.position = Vector3(0.018, 0.058, 0.0395)
-	_cerotto.rotation = Vector3(deg_to_rad(-38), deg_to_rad(22), deg_to_rad(-32))
+	_cerotto.position = Vector3(0.026, 0.066, 0.046)
+	_cerotto.rotation = Vector3(deg_to_rad(-34), deg_to_rad(30), deg_to_rad(-38))
 	for p in [[Vector3(0.036, 0.0115, 0.0008), Color(0.86, 0.62, 0.48)], [Vector3(0.012, 0.0105, 0.0014), Color(0.93, 0.78, 0.66)]]:
 		var mi := MeshInstance3D.new()
 		var b := BoxMesh.new()

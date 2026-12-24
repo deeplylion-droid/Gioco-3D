@@ -45,7 +45,7 @@ def tubo(punti, raggi, n=8):
     return v, q
 
 
-LAR, ALT, SPO = 0.052, 0.060, 0.042      # mezza larghezza, altezza e sporgenza della cupola
+LAR, ALT, SPO = 0.052, 0.068, 0.044      # mezza larghezza, altezza e sporgenza della cupola
 BASE = 0.018                               # la cupola parte a 1,8 cm sopra l'origine
 
 plastica, latte, acqua, viso, presa = (mat("lumino_plastica", (.86, .80, .72), .45), mat("lumino_cupola", (.93, .88, .88), .25),
@@ -81,9 +81,9 @@ def dietro(u, w):
 v, q = griglia(dietro, 24, 2); ogg("Schiena", v, q, plastica)
 # cinque tentacolini grassi, corti, arricciati in punta
 for i, x in enumerate((-.036, -.018, 0, .018, .036)):
-    lato = -1 if x < 0 else 1; lun = .034 + .008 * ((i * 7) % 3)
+    lato = -1 if x < 0 else 1; lun = .042 + .009 * ((i * 7) % 3)
     p = [(x + lato * .006 * math.sin(t * 3.0) * t, -0.026 - .010 * math.sin(t * 2.6), BASE - lun * t) for t in (k / 8 for k in range(9))]
-    v, q = tubo(p, [.0078 * (1 - .55 * t / 8) for t in range(9)]); ogg("Tentacolo%d" % i, v, q, plastica)
+    v, q = tubo(p, [.0072 * (1 - .6 * t / 8) for t in range(9)]); ogg("Tentacolo%d" % i, v, q, plastica)
 
 
 # il viso in rilievo: l'occhio chiuso (uno solo), tre ciglia, il sorriso
@@ -93,10 +93,10 @@ def sulla_cupola(x, z, fuori=.0012):
     return (x, -0.012 - math.sqrt(1 - c * c) * SPO * r - fuori, z)
 def segno(nome, punti, r):
     v, q = tubo([sulla_cupola(*p) for p in punti], [r * (.55 if k in (0, len(punti) - 1) else 1) for k in range(len(punti))], 6); ogg(nome, v, q, viso)
-segno("Occhio", [(.015 * math.cos(math.pi + math.pi * t / 8), .054 + .008 * math.sin(math.pi + math.pi * t / 8)) for t in range(9)], .0013)
+segno("Occhio", [(.015 * math.cos(math.pi + math.pi * t / 8), .060 + .008 * math.sin(math.pi + math.pi * t / 8)) for t in range(9)], .0013)
 for i, a in enumerate((-50, -90, -130)):
-    a = math.radians(a); segno("Ciglio%d" % i, [(.015 * math.cos(a) * (1 + .3 * k), .054 + .008 * math.sin(a) * (1 + .5 * k)) for k in (0, .5, 1)], .0009)
-segno("Bocca", [(.021 * math.cos(math.pi * 1.12 + math.pi * .76 * t / 10), .039 + .011 * math.sin(math.pi * 1.12 + math.pi * .76 * t / 10)) for t in range(11)], .0013)
+    a = math.radians(a); segno("Ciglio%d" % i, [(.015 * math.cos(a) * (1 + .3 * k), .060 + .008 * math.sin(a) * (1 + .5 * k)) for k in (0, .5, 1)], .0009)
+segno("Bocca", [(.021 * math.cos(math.pi * 1.12 + math.pi * .76 * t / 10), .043 + .012 * math.sin(math.pi * 1.12 + math.pi * .76 * t / 10)) for t in range(11)], .0013)
 
 
 # la presa anni '90 a muro, più larga del lumino: si riconosce anche quando il lumino non c'è
@@ -106,11 +106,11 @@ def smussata(l, a, s, y0, y1):
         for sx, sz, da in ((1, 1, 0), (-1, 1, 90), (-1, -1, 180), (1, -1, 270)):
             for t in range(5):
                 g = math.radians(da + 22.5 * t)
-                v.append(((sx * (l - s) + s * math.cos(g)) * k, -y, (sz * (a - s) + s * math.sin(g)) * k + .012))
+                v.append(((sx * (l - s) + s * math.cos(g)) * k, -y, (sz * (a - s) + s * math.sin(g)) * k + .040))
     q = [(r * 20 + i, r * 20 + (i + 1) % 20, (r + 1) * 20 + (i + 1) % 20, (r + 1) * 20 + i) for r in range(2) for i in range(20)] + [tuple(40 + i for i in range(20))]
     return v, q
-v, q = smussata(.066, .043, .009, .007, .010); ogg("Piastra", v, q, presa, False)
-v, q = smussata(.019, .022, .004, .010, .0125); ogg("Spina", v, q, plastica, False)
+v, q = smussata(.060, .035, .009, .007, .010); ogg("Piastra", v, q, presa, False)
+v, q = smussata(.019, .018, .004, .010, .0125); ogg("Spina", v, q, plastica, False)
 
 for nome, gruppo in (("Presa", ["Piastra"]), ("Corpo", ["Orlo", "Schiena", "Spina"] + ["Tentacolo%d" % i for i in range(5)]),
                      ("Viso", ["Occhio", "Bocca", "Ciglio0", "Ciglio1", "Ciglio2"])):

@@ -44,7 +44,7 @@ func _run() -> void:
 	cam.fov = 40.0
 	m.add_child(cam)
 	cam.make_current()
-	var vicino := [Vector3(0.36, 0.60, 0.52), Vector3(0.2, 0.47, 0.0)]
+	var vicino := [Vector3(0.30, 0.56, 0.36), Vector3(0.2, 0.47, 0.0)]
 	var lontano := [Vector3(-0.9, 1.6, 2.6), Vector3(0.7, 0.25, 0.3)]
 	for q in [["a_spento", vicino, false], ["b_acceso", vicino, true], ["c_il_gradino", lontano, true], ["d_cerotto", vicino, true],
 			["e_turchese", vicino, true], ["f_vira", vicino, true]]:
@@ -61,7 +61,7 @@ func _run() -> void:
 			l._cerotto.hide()
 			l.colore = ColoriLuce.BAMBINI
 		if q[0] == "f_vira":
-			l.colore = ColoriLuce.BAMBINI.lerp(ColoriLuce.LEI, 0.6)
+			l.colore = ColoriLuce.LEI_FERITA.lerp(ColoriLuce.LEI, 0.3)
 		cam.look_at_from_position(q[1][0], q[1][1])
 		for i in 8:
 			await RenderingServer.frame_post_draw

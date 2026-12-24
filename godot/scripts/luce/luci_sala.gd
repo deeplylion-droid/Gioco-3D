@@ -64,7 +64,8 @@ func _applica() -> void:
 	for l in _basse:
 		l.visible = si and buio
 	if _tempesta:
-		_tempesta.energia_luna = 2.6 if si else 0.0
+		# (dopo il blackout la luna si vede meno: comandano le rosse basse e i lampi)
+		_tempesta.energia_luna = (1.5 if buio else 2.6) if si else 0.0
 		_tempesta.luce.light_volumetric_fog_energy = 0.5 if si else 1.2
 	if si and _spente.is_empty():
 		_spegni_le_vecchie()
