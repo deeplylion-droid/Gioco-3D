@@ -289,6 +289,10 @@ nave_onda={
 "type": "vec4",
 "value": Vector4(0, 0, 0, 0)
 }
+sup_qualita={
+"type": "int",
+"value": 2
+}
 
 [internationalization]
 
