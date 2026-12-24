@@ -125,7 +125,7 @@ func _process(dt: float) -> void:
 	if segue == null or not is_instance_valid(segue):
 		return
 	var p := segue
-	global_transform = Transform3D(Basis(Vector3.UP, p.yaw), p.get_global_transform_interpolated().origin)
+	global_transform = Transform3D(Basis(Vector3.UP, p.yaw_corpo), p.get_global_transform_interpolated().origin)
 	var v := p.get_slide_speed() if p.is_sliding else Vector2(p.velocity.x, p.velocity.z).length()
 	var k := clampf(v / 3.4, 0.0, 1.0)
 	var corre := clampf((v - 3.6) / 2.0, 0.0, 1.0)
@@ -133,7 +133,7 @@ func _process(dt: float) -> void:
 	var c := Corpo.di(p)
 	_mira = lerpf(_mira, 1.0 if c and c.stato_lancia == Corpo.Lancia.MIRA else 0.0, 1.0 - exp(-10.0 * dt))
 	_alza = lerpf(_alza, 1.0 if c and not c.mano(Corpo.SINISTRA).libera() else 0.0, 1.0 - exp(-7.0 * dt))
-	if p.is_sliding:
+	if p.is_sliding or p.seduto:
 		posa(&"seduto")
 		return
 	var s := sin(PI * p._step_phase) * k

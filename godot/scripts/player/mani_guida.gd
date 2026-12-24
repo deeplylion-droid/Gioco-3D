@@ -32,8 +32,8 @@ func libera() -> bool:
 func vai(dove: Variant, posa_: StringName = &"tesa", durata := 0.35, locale := false, arco := Vector3(0.0, 0.02, 0.0)) -> void:
 	_da = braccio.polso
 	_t = 0.0
-	quanto = 0.0
 	_durata = maxf(durata, 0.0)
+	quanto = 0.0 if _durata > 0.0 else 1.0
 	_locale = locale
 	_a_casa = false
 	occupa_davanti = lato == Corpo.SINISTRA

@@ -16,5 +16,8 @@ func _run() -> void:
 	for i in 20:
 		await get_tree().process_frame
 	var look := get_tree().current_scene.get_node(^"LuciInterni")
+	# (VoxelGI legge gli ShaderMaterial come bianchi: si cuoce coi colori medi veri)
+	var tolti := Superfici.per_cottura(get_tree().current_scene)
 	look.call(&"cuoci_gi")
+	Superfici.fine_cottura(tolti)
 	get_tree().quit()

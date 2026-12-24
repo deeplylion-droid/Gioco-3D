@@ -48,7 +48,7 @@ func _find_target() -> Interactable:
 	q.collide_with_areas = true
 	var hit := player.get_world_3d().direct_space_state.intersect_ray(q)
 	var target := hit.collider as Interactable if not hit.is_empty() else null
-	if not hit.is_empty():
+	if target:
 		_punto = hit.position
 		_normale = hit.normal
 	if _va_bene(target):

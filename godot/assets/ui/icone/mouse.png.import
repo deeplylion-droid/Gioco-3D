@@ -15,9 +15,9 @@ dest_files=["res://.godot/imported/mouse.png-4cfbc4dcacdb3dd14757c36b3ed91f57.ct
 
 [params]
 
-compress/mode=0
+compress/mode=1
 compress/high_quality=false
-compress/lossy_quality=0.7
+compress/lossy_quality=0.75
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0
 compress/hdr_compression=1

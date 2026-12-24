@@ -242,6 +242,9 @@ func aggiorna_environment() -> void:
 func carica() -> void:
 	var cfg := ConfigFile.new()
 	if cfg.load(PERCORSO) != OK:
+		# (la prima volta: schermo intero senza bordi. Non nelle prove, che hanno la loro finestra)
+		if not OS.get_cmdline_args().has("--script"):
+			valori["modalita_finestra"] = 1
 		for k in PRESET[valori["preset"]]:
 			valori[k] = PRESET[valori["preset"]][k]
 		return
@@ -540,12 +543,18 @@ func _applica_post() -> void:
 	m.set_shader_parameter("grana", 1.0 if valori["grana"] else 0.0)
 	m.set_shader_parameter("vignetta", 1.0 if valori["vignetta"] else 0.0)
 	m.set_shader_parameter("aberrazione", 1.0 if valori["aberrazione"] else 0.0)
-	lente.imposta(Lente.BORDI if valori["vignetta"] else 0.0, Lente.NITIDEZZA,
+	lente.imposta(Lente.BORDI * Preferenze.parte(&"bordi") if valori["vignetta"] else 0.0, Lente.NITIDEZZA,
 			1.0 if lut_viva.usata() else float(valori["luminosita"]),
 			1.0 if valori["grana"] else 0.0, 1.0 if valori["aberrazione"] else 0.0)
-	_gocce.massimo = GocceOcchi.N_BASSO if int(valori["particelle"]) == 0 else GocceOcchi.N
+	_gocce.massimo = ceili((GocceOcchi.N_BASSO if int(valori["particelle"]) == 0 else GocceOcchi.N) * Preferenze.parte(&"gocce"))
 	if not valori["gocce_occhi"]:
 		GocceOcchi.asciuga()
+
+
+## I cursori di Preferenze che toccano la Lente (bordi, gocce) sono cambiati.
+func aggiorna_comodita() -> void:
+	if _post_rect:
+		_applica_post()
 
 
 ## Lente.accesa è cambiato: o la Lente, o il passaggio finale della 0.6.1.

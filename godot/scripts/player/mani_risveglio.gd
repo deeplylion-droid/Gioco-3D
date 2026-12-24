@@ -62,8 +62,8 @@ func _process(dt: float) -> void:
 	if _ora("molla", 0.95):
 		sin.posa(&"difesa")
 	if _ora("cade", 1.22):
-		# lasciata andare, la mano ricade sulle piastrelle, piano
-		sin.vai(func() -> Transform3D: return _base * Transform3D(Corpo.base_mano(Vector3(0.30, -0.10, -1.0), Vector3(-0.15, 1.0, 0.1)), Vector3(-0.10, 0.045, -0.30)), &"riposo", 0.55, false, Vector3.ZERO)
+		# lasciata andare, la mano ricade davanti alla faccia, e piano si chiude
+		sin.vai(Transform3D(Corpo.base_mano(Vector3(0.66, 0.10, -0.74), Vector3(0.05, 0.80, 0.60)), Vector3(-0.165, -0.150, -0.345)), &"riposo", 0.55, true, Vector3(0.0, -0.015, 0.0))
 		corpo.segno_vai(0.30, 1.2)
 	if _ora("chiude", 1.85):
 		sin.posa(&"pugno")
@@ -124,16 +124,20 @@ func _occhi() -> float:
 	return (_base.affine_inverse() * corpo.global_position).y
 
 
+## Dritto davanti allo sguardo (solo l'imbardata della camera: l'orizzonte non c'entra).
+func _davanti() -> Transform3D:
+	var f := -corpo.global_basis.z
+	return Transform3D(Basis(Vector3.UP, atan2(-f.x, -f.z)), corpo.global_position)
+
+
 ## Il polso davanti alla faccia, il palmo verso di lui: più in basso della bocca, mai in mezzo allo schermo.
 func _difesa() -> Transform3D:
-	var y := _occhi()
-	var o := Vector3(-0.115, y - 0.165, -0.335 + 0.10 * _indietro)
-	return _fuori(_base * Transform3D(Corpo.base_mano(Vector3(0.22, 1.0, -0.22 + 0.25 * _indietro), Vector3(-0.18, 0.12, 1.0)), o))
+	var o := Vector3(-0.135, -0.178, -0.335 + 0.085 * _indietro)
+	return _fuori(_davanti() * Transform3D(Corpo.base_mano(Vector3(0.24, 1.0, -0.06 + 0.22 * _indietro), Vector3(-0.22, 0.05, 1.0)), o))
 
 
 func _difesa_destra() -> Transform3D:
-	var y := _occhi()
-	return _fuori(_base * Transform3D(Corpo.base_mano(Vector3(-0.30, 1.0, -0.40), Vector3(0.45, 0.1, 1.0)), Vector3(0.165, y - 0.235, -0.30 + 0.09 * _indietro)))
+	return _fuori(_davanti() * Transform3D(Corpo.base_mano(Vector3(-0.30, 1.0, -0.22), Vector3(0.45, 0.05, 1.0)), Vector3(0.185, -0.225, -0.31 + 0.08 * _indietro)))
 
 
 ## Mai dentro la pelle di lui: se palmo o dita sono a meno di 3 cm la mano arretra verso la camera.
@@ -182,7 +186,7 @@ func _inizio() -> void:
 	corpo.mano(Corpo.DESTRA).a_casa_subito()
 	corpo.segno_vai(0.85, 0.02)
 	_nastro = NastroPolso.crea(corpo)
-	_nastro.coda = _base * Vector3(-1.25, 0.02, -1.9)
+	_nastro.coda = _base * Vector3(-1.15, 0.0, 0.15)
 
 
 static func sin_lento(_c: Corpo) -> float:
