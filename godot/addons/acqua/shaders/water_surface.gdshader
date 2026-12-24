@@ -457,8 +457,9 @@ void fragment() {
 			vec2 ruv = (wp.xz - ripple_rect.xy) / ripple_rect.zw;
 			float sua = textureLod(ripple_tex, ruv, 0.0).a;
 			if (sua > 0.004 && sua <= 1.0 && textureSize(ripple_tex, 0).x > 2) {
-				float fili = smoothstep(1.0 - sua, 1.0 - sua + 0.5, 0.25 + 0.75 * fpat);
-				EMISSION += vec3(1.0, 0.16, 0.50) * (0.035 * sua + 0.10 * sua * fili) * kt;
+				float sfuma = smoothstep(0.0, 0.8, sua);
+				float fili = smoothstep(0.85 - 0.6 * sfuma, 1.25 - 0.6 * sfuma, fpat + noise_lo * 0.5);
+				EMISSION += vec3(1.0, 0.16, 0.50) * sfuma * (0.012 + 0.07 * fili) * kt;
 			}
 		}
 		RADIANCE = vec4(refl * reflection_strength, 1.0);

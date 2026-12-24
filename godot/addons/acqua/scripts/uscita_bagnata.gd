@@ -142,8 +142,8 @@ func _rompi(testa: Vector3, k: float) -> void:
 	var w := _massa(p)
 	_schizzo.schizza(p, k, w == null or w.ripple_sim == null)
 	if w:
-		w.add_impulse(p, 0.5, -0.09 * k, 1.0, 1.0)
-		w.add_impulse(p, 1.1, -0.05 * k, 0.9, 1.0)
+		w.add_impulse(p, 0.6, -0.035 * k, 0.8, 0.45)
+		w.add_impulse(p, 1.3, -0.02 * k, 0.5, 0.6)
 	_onde = 3
 	_onda_t = 0.0
 	_onda_punto = p
@@ -159,7 +159,7 @@ func _process(delta: float) -> void:
 	_onda_t = 0.12
 	var w := _massa(_onda_punto)
 	if w:
-		w.add_impulse(_onda_punto, 0.9, (0.05 if _onde % 2 == 1 else -0.045) * _onda_forza, 0.35, 0.9)
+		w.add_impulse(_onda_punto, 0.9, (0.022 if _onde % 2 == 1 else -0.02) * _onda_forza, 0.35, 0.9)
 	_onde -= 1
 
 
