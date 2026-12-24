@@ -67,6 +67,8 @@ const VETRO := preload("res://assets/shaders/sala/campana_vetro.gdshader")
 ## Dove la luce butta la tua ombra: il portone.
 @export var mira_portone := Vector3(20.0, 1.6, -15.0)
 
+## La nuvola resta chiusa (la tiene la soglia, finché non tocca alla luna).
+var tenuta := false
 ## Quanta luce rosa c'è adesso nella cupola (0-1).
 var accesa := 0.0
 ## L'occhio c'è già stato (si salva).
@@ -126,6 +128,10 @@ func _prepara() -> void:
 	var l := get_node_or_null(luci)
 	if l:
 		_tempesta = l.get(&"tempesta")
+		if _tempesta:
+			var ms: Array[ShaderMaterial] = []
+			ms.assign(_specchi)
+			_tempesta.materiali = _tempesta.materiali + ms
 
 
 func _luna_nostra() -> void:
@@ -170,7 +176,7 @@ func _process(delta: float) -> void:
 	else:
 		_spoglia()
 		_azzera()
-		_t = fmod(_t + delta, RIPOSO)
+		_t = 0.0 if tenuta else fmod(_t + delta, RIPOSO)
 		_metti_luna(_t)
 
 
@@ -184,6 +190,8 @@ func nuvola(t: float) -> float:
 
 func _metti_luna(t: float) -> void:
 	var k := nuvola(t)
+	for m: ShaderMaterial in _specchi:
+		m.set_shader_parameter(&"chiarore", lerpf(0.55, 1.6, k))
 	_luna.visible = true
 	_luna.light_color = LUNA_COLORE
 	_luna.light_energy = lerpf(luna_bassa, luna_alta, k)
@@ -310,6 +318,8 @@ func _capisci(a: AcquaDiLei, delta: float) -> StringName:
 
 
 func _luna_rosa(quanto: float) -> void:
+	for m: ShaderMaterial in _specchi:
+		m.set_shader_parameter(&"chiarore", 0.45)
 	_luna.visible = true
 	_luna.light_color = LUNA_COLORE.lerp(ROSA_LUCE, clampf(quanto * 6.0, 0.0, 1.0))
 	_luna.light_energy = luna_al_buio * (1.0 - clampf(quanto * 3.0, 0.0, 1.0)) + rosa_forza * quanto
@@ -450,6 +460,9 @@ func _spoglia() -> void:
 		_ferro.set_surface_override_material(i, _prima_ferro[i])
 	for i in _prima_vetro.size():
 		_vetro.set_surface_override_material(i, _prima_vetro[i])
+	for m: ShaderMaterial in _specchi:
+		m.set_shader_parameter(&"forza", 0.0)
+		m.set_shader_parameter(&"iride", 0.0)
 	if _tempesta:
 		_tempesta.materiali = _tempesta.materiali.filter(func(m: ShaderMaterial) -> bool: return m != _m_vetro)
 
@@ -478,7 +491,17 @@ func _rimetti() -> void:
 
 
 func _tutti() -> Array:
-	return (_m_ferro as Array) + [_m_vetro]
+	return (_m_ferro as Array) + [_m_vetro] + _specchi
+
+
+## Un'acqua che riflette la cupola (pozza_cupola, la piscina piena): respira e guarda con lei, e si accende coi lampi.
+func aggiungi_specchio(m: ShaderMaterial) -> void:
+	_specchi.append(m)
+	if _tempesta:
+		_tempesta.materiali = _tempesta.materiali + ([m] as Array[ShaderMaterial])
+
+
+var _specchi: Array = []
 
 
 func _scrivi(apre: float, forza: float, fronte: float) -> void:

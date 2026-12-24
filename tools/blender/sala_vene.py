@@ -20,7 +20,7 @@ TURCHESE = dict(nome='vena_turchese', r=0.62, morso=0.55, seme=9, punti=[
     (-20.05, 8.92, 10.8), (-18.2, 8.6, 9.6), (-17.2, 7.9, 6.5), (-17, 7.1, 2.5), (-17, 6.2, -1.2), (-16.6, 5.4, -4),
     (-15.7, 4.6, -5.6), (-14.7, 3.9, -6.6)])
 SPESSO = 0.045
-MODULO = 2.1        # un giunto ogni tanti metri
+MODULO = 3.2        # un giunto ogni tanti metri
 GIRO = 28
 TRAVI_Y = 10.94     # sotto le travi del soffitto
 CENTRO = Vector((0, 0, -5))
@@ -127,9 +127,8 @@ def tubo(f, c, r, morso, rnd):
     def punto(s, i, rr):
         p, _t, lato, alto = c.terna(s)
         a = i / GIRO * math.tau
-        # vetroresina vecchia: ogni modulo è un poco ovale e imbarcato
-        m = int(s / MODULO)
-        storto = 1.0 + 0.012 * math.sin(2 * a + m * 2.4) - (0.03 if morso and s > fine - morso * 1.6 and 0.3 < i / GIRO < 0.7 else 0.0)
+        # vetroresina vecchia: imbarcata piano, senza scalini, e schiacciata vicino allo strappo
+        storto = 1.0 + 0.010 * math.sin(2 * a + s * 0.45) - (0.05 * max(0.0, 1 - (fine - s) / (morso * 1.8)) * math.sin(a / 2) ** 2)
         return p + (lato * math.sin(a) - alto * math.cos(a)) * rr * storto, (lato * math.sin(a) - alto * math.cos(a))
 
     for rr, dentro in ((r, False), (r - SPESSO, True)):
@@ -163,7 +162,7 @@ def tubo(f, c, r, morso, rnd):
     return taglio
 
 
-def flangia(f, c, s, r, largo=0.11, alto=0.075, bulloni=10):
+def flangia(f, c, s, r, largo=0.085, alto=0.05, bulloni=6):
     """Due collari accostati coi bulloni, un modulo e l'altro."""
     prof = [(-largo / 2, 0), (-largo / 2, alto), (-0.008, alto), (-0.008, alto - 0.02), (0.008, alto - 0.02), (0.008, alto),
             (largo / 2, alto), (largo / 2, 0)]
@@ -306,7 +305,7 @@ def main():
         s = MODULO * 1.5
         while s < taglio - 0.4:
             tiranti(f, c, s, d['r'])
-            s += MODULO * (3 if d is ROSSO else 2)
+            s += MODULO * 2
         ob = f.oggetto('sala_' + d['nome'], [pelle, ferro])
         ob.data.calc_loop_triangles()
         bassa = min(q.y for q in c.p) - d['r']

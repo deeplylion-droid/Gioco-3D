@@ -11,6 +11,7 @@ accendi)
   python3 tools/banco_sala.py godot/tests/banco_sala_tmp.tscn
   rm -f "$B/ordini.txt" "$B/diario.txt"
   R=${3:-960x540}
+  export GALLIVM_PERF=nopt
   export LP_NATIVE_VECTOR_WIDTH=${LP_NATIVE_VECTOR_WIDTH:-256}
   flock /home/user/tools/render.lock xvfb-run -a -s "-screen 0 ${R}x24" godot --path godot --audio-driver Dummy \
     --rendering-driver vulkan --fixed-fps 60 --resolution "$R" --script res://tests/run.gd -- \

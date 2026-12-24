@@ -75,6 +75,9 @@ func _run() -> void:
 	tempesta = look.tempesta
 	tempesta.automatica = false
 	SalaPrincipale_teli()
+	if not opzioni.has("prima"):
+		cielo = (load("res://scripts/game/cielo_sala.gd") as GDScript).new()
+		radice.add_child(cielo)
 	await metti_campana()
 	if opzioni.has("regia"):
 		_regia(look)
@@ -135,6 +138,7 @@ func SalaPrincipale_teli() -> void:
 			if m:
 				f.set_targets(luce, m)
 		f.flicker_rate = 0.0
+		f.base_energy = look.energia_ritratto
 		f.turn_on(true)
 	var vetro := radice.get_node(^"Sala/Cupola/sala_cupola_vetro") as MeshInstance3D
 	for i in vetro.mesh.get_surface_count():
@@ -156,13 +160,35 @@ func metti_campana() -> void:
 	n.set(&"sala", ^"../Sala")
 	n.set(&"luci", ^"../LuciSala")
 	n.set(&"attiva", not opzioni.has("prima"))
+	n.set(&"occhio", false)
 	radice.add_child(n)
 	campana = n
+	n.name = "Campana"
 	await aspetta(2)
 	n.set_process(false)
+	if soglia:
+		soglia.free()
+	if n.get(&"attiva"):
+		soglia = Node3D.new()
+		soglia.set_script(_dal_disco("res://scripts/game/soglia_sala.gd"))
+		soglia.set(&"attiva", false)
+		soglia.set(&"campana", ^"../Campana")
+		radice.add_child(soglia)
+
+
+## Uno script com'è adesso sul disco, senza il class_name (che c'è già).
+func _dal_disco(quale: String) -> GDScript:
+	var g := GDScript.new()
+	var t := FileAccess.get_file_as_string(quale)
+	g.source_code = t.substr(t.find("extends "))
+	if g.reload() != OK:
+		dico("NON VA: " + quale)
+	return g
 
 
 var campana: Node3D
+var cielo: Node3D
+var soglia: Node3D
 
 
 func scatta(scatto: String, suffisso := "") -> void:
@@ -171,6 +197,7 @@ func scatta(scatto: String, suffisso := "") -> void:
 	var c: Dictionary = dati["cartoline"][quale]
 	cam.look_at_from_position(Vector3(c["da"][0], c["da"][1], c["da"][2]), Vector3(c["verso"][0], c["verso"][1], c["verso"][2]))
 	_stato(stato)
+	look.ambiente.volumetric_fog_temporal_reprojection_enabled = false
 	await aspetta(attesa)
 	await RenderingServer.frame_post_draw
 	var img := get_viewport().get_texture().get_image()
