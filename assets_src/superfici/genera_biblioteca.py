@@ -285,7 +285,7 @@ def mazzo(i, n, lati, cm, fuga_mm, seme, bombe_mm, onda_mm, bolli=False, grana=0
         h += faccia * .45e-3 * (1 - ls(.7, 1.15, np.hypot(a / (4.4 * mm), b / (1.5 * mm)))) * ls(3 * mm, 5 * mm, d)
     fine = rum(seme + 4, 150, 480, .3)
     h += (1 - faccia) * (rum(seme + 5, 60, 400, .6) * 9e-5) + faccia * fine * grana * 1e-5
-    tono = np.clip(r.normal(0, .025, lati * lati), -.04, .04)[ci]
+    tono = np.clip(r.normal(0, .015, lati * lati), -.024, .024)[ci]
     cavillo = np.zeros((N, N))
     if not bolli:                                       # il cavillo dello smalto, su una mattonella su quattro
         z = np.abs(rum(seme + 6, lati * 2, lati * 11, .9))

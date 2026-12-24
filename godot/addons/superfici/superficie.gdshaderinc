@@ -34,6 +34,10 @@ uniform float forza_rilievo = 1.0;
 uniform float metallo = 0.0;
 /** 0 dal mondo (muri), 1 dal modello (porte, cose che si muovono), 2 dalle UV in metri (tubi, curve) */
 uniform int proiezione = 0;
+/** solo con le UV: metri per ripetizione delle UV del modello */
+uniform float uv_metri = 1.0;
+/** moltiplica per il colore dei vertici (lo sporco cotto nei modelli della sala) */
+uniform bool usa_vertici = false;
 
 group_uniforms degrado;
 /** larghezza dello spigolo consumato (m): serve la mesh passata da Superfici.con_bordi() o Superfici.scatola() */
@@ -251,9 +255,9 @@ void sup_pannelli(inout Sup s, float passo, float giunto, float bombe) {
 
 // Il mazzo di mattonelle: ogni cella pesca una carta (per_lato x per_lato, piu' lo specchio), la sua inclinazione, le crepe,
 // quelle che mancano. L'acqua riempie prima le fughe, poi le basse, poi fa la pozza. origine in metri.
-void sup_mazzo(inout Sup s, float carte, vec3 fuga_col, float mezza, float pende, float crepate, float vuote, vec2 griglia) {
+void sup_mazzo(inout Sup s, float carte, vec3 seconda, vec3 fuga_col, float mezza, float pende, float crepate, float vuote, vec2 griglia) {
 	float lato = metri / carte;                 // metri di una mattonella
-	vec2 q = vec2(s.uv.x, s.vert > 0.5 ? -s.alt : s.uv.y) + griglia;
+	vec2 q = vec2(s.uv.x, s.vert > 0.5 && proiezione == 0 ? -s.alt : s.uv.y) + griglia;
 	vec2 g = q / lato;
 	vec2 cella = floor(g);
 	vec2 d = g - cella;
@@ -272,7 +276,8 @@ void sup_mazzo(inout Sup s, float carte, vec3 fuga_col, float mezza, float pende
 	float aa = max(s.px / lato, 0.002);
 	float fg = 1.0 - smoothstep(mezza - aa * 0.5, mezza + aa, bordo);
 	fg *= clamp(mezza * 2.0 / aa, 0.0, 1.0);
-	s.alb = mix(tinta * mix(0.975, 1.025, h2), fuga_col * 1.22, fg) * a.rgb * 4.673 * mix(0.93, 1.05, s.macro);
+	vec3 smalto = mod(cella.x + cella.y, 2.0) < 0.5 ? tinta : seconda;
+	s.alb = mix(smalto * mix(0.985, 1.015, h2), fuga_col * 1.22, fg) * a.rgb * 4.673 * mix(0.93, 1.05, s.macro);
 	s.n = (b.rg * 2.0 - 1.0) * sp * forza_rilievo;
 	// ognuna risponde alla luce per conto suo
 	float lontano = 1.0 - smoothstep(0.25, 0.8, aa);
@@ -417,7 +422,8 @@ void sup_bagna(inout Sup s) {
 	s.n *= bagna(s.alb, s.rgh, s.bagnato, poroso);
 }
 
-// LEI: velo e rete dei fili, carne scura. Si accendono solo con la sua luce (sup_lei).
+// LEI: non un'infezione, una pettinatura. Trecce alla stessa distanza, tenute da punti di cucito coi grani in fila: ordinata e
+// premurosa. Carne scura; si accendono solo con la sua luce (sup_lei).
 void sup_lei_cresce(inout Sup s) {
 	if (presenza <= 0.001) {
 		return;
@@ -426,16 +432,13 @@ void sup_lei_cresce(inout Sup s) {
 	if (pres <= 0.002) {
 		return;
 	}
-	// due orientamenti e due scale: la rete non mostra la sua ripetizione
-	bool primo = texture(rumore, s.uv * 0.23 + 0.71).r > 0.5;
-	mat2 giro = primo ? mat2(vec2(0.82, 0.57), vec2(-0.57, 0.82)) * (1.0 / 1.55) : mat2(vec2(0.94, -0.34), vec2(0.34, 0.94)) * (1.0 / 0.95);
-	vec2 uf = giro * s.uv + (primo ? 0.0 : 0.37);
-	vec2 fx = giro * s.dx;
-	vec2 fy = giro * s.dy;
+	// trecce pettinate che salgono dall'acqua: il disegno segue il muro (v in su), una corrente larga lo piega e nasconde il passo
+	vec2 uf = vec2(s.uv.x + (texture(rumore, s.uv * 0.045 + 0.71).r - 0.5) * 1.1, s.uv.y) / 1.2;
+	vec2 fx = s.dx / 1.2;
+	vec2 fy = s.dy / 1.2;
 	const float PF = 0.0028;
 	vec3 f = textureGrad(fili, uf, fx, fy).rgb;
 	vec2 df = vec2(textureGrad(fili, uf + vec2(PF, 0.0), fx, fy).r, textureGrad(fili, uf + vec2(0.0, PF), fx, fy).r) - f.r;
-	df = df * giro;                                 // torna negli assi del muro
 	float s2 = (1.0 - pres) * 0.62;
 	float filo = smoothstep(s2, s2 + 0.10, f.r) * 0.62;
 	float velo = mix(0.55, 1.0, f.g) * smoothstep(0.30, 1.0, pres) * smoothstep(0.25, 0.60, s.n1 * 0.6 + s.n2 * 0.4);

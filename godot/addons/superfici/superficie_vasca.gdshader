@@ -7,9 +7,6 @@ render_mode diffuse_burley;
 #include "res://addons/superfici/superficie.gdshaderinc"
 
 uniform bool mazzo = false;
-/** il colore dei vertici dei modelli della sala (sporco cotto), e quanto conta */
-uniform bool usa_vertici = false;
-uniform float vertici : hint_range(0.0, 1.0) = 0.7;
 uniform float umidita : hint_range(0.0, 1.0) = 0.25;
 uniform float pozzanghere : hint_range(0.0, 1.0) = 0.0;
 uniform float scala_pozze = 0.07;
@@ -17,6 +14,9 @@ uniform float scala_pozze = 0.07;
 group_uniforms mazzo;
 /** mattonelle diverse per lato nella texture */
 uniform float per_lato = 8.0;
+/** i pavimenti a scacchi: l'altro colore (uguale a tinta = niente scacchi) */
+uniform bool scacchi = false;
+uniform vec3 tinta_due : source_color = vec3(1.0);
 uniform vec3 fuga : source_color = vec3(0.33, 0.32, 0.29);
 /** mezza fuga, in mattonelle */
 uniform float fuga_meta = 0.012;
@@ -66,7 +66,7 @@ void fragment() {
 	if (proiezione == 2) {
 		T = (INV_VIEW_MATRIX * vec4(TANGENT, 0.0)).xyz;
 		B = (INV_VIEW_MATRIX * vec4(BINORMAL, 0.0)).xyz;
-		uv = UV;
+		uv = UV * uv_metri;
 	} else {
 		vec3 q = proiezione == 1 ? v_q : v_p;
 		sup_assi(proiezione == 1 ? v_m : ng, T, B);
@@ -78,14 +78,14 @@ void fragment() {
 	}
 	Sup s = sup_nuova(v_p, ng, uv, v_bordi, VERTEX, NORMAL, INV_VIEW_MATRIX);
 	if (mazzo) {
-		sup_mazzo(s, per_lato, fuga, fuga_meta, inclina, rotte, mancanti, origine);
+		sup_mazzo(s, per_lato, scacchi ? tinta_due : tinta, fuga, fuga_meta, inclina, rotte, mancanti, origine);
 	} else if (pannelli) {
 		sup_pannelli(s, passo_pannelli, quota_giunto, bombatura);
 	} else {
 		sup_strato(s, vec2(0.0));
 	}
 	if (usa_vertici) {
-		s.alb *= mix(vec3(1.0), v_col, vertici);
+		s.alb *= v_col;
 	}
 	sup_mani(s);
 	sup_mare(s);

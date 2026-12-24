@@ -19,10 +19,21 @@ static func vesti(scena: Node) -> void:
 		if am == null:
 			continue
 		var tocca := false
+		var spigoli := false
 		for s in am.get_surface_count():
 			var m := am.surface_get_material(s)
-			tocca = tocca or m != null and not Superfici.ricetta(m.resource_name).is_empty()
+			var r := Superfici.ricetta(m.resource_name) if m else {}
+			tocca = tocca or not r.is_empty()
+			spigoli = spigoli or r.get("usura", 1.0) > 0.0 and not r.is_empty()
 		if not tocca:
+			continue
+		if not spigoli:       # niente spigoli da consumare: la mesh resta com'e', coi suoi livelli di dettaglio
+			for s in am.get_surface_count():
+				var m := am.surface_get_material(s)
+				if m and not Superfici.ricetta(m.resource_name).is_empty():
+					if not nudi.has(m.resource_name):
+						nudi[m.resource_name] = Superfici.nudo(m.resource_name)
+					am.surface_set_material(s, nudi[m.resource_name])
 			continue
 		var nuova := ArrayMesh.new()
 		nuova.resource_name = am.resource_name

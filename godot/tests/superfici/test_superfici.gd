@@ -46,7 +46,7 @@ func _ricette() -> void:
 		for u in m.shader.get_shader_uniform_list():
 			parametri[u["name"]] = true
 		for k in Superfici.ricetta(nome):
-			_v(k in ["strato", "sotto", "passo"] or parametri.has(k), "%s: lo shader non ha il parametro %s" % [nome, k])
+			_v(k in ["strato", "sotto", "passo", "vasca"] or parametri.has(k), "%s: lo shader non ha il parametro %s" % [nome, k])
 	_v(Superfici.materiale("cemento", "a") == Superfici.materiale("cemento", "a"), "stesso nome e zona: stesso materiale")
 	_v(Superfici.materiale("cemento", "a") != Superfici.materiale("cemento", "b"), "zone diverse: materiali diversi")
 	_v(Superfici.materiale("che_non_c_e") == null, "nome sconosciuto: null")

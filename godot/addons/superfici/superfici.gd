@@ -77,6 +77,31 @@ const RICETTE := {
 	"cemento_bagnato": {"strato": "cemento", "tinta": Color(0.33, 0.31, 0.29), "lucido": -0.10},
 	"piastrelle_muro": {"strato": "mattonelle_12", "tinta": Color(0.36, 0.35, 0.29), "fuga": Color(0.20, 0.19, 0.16), "rotte": 0.07},
 	"pavimento_bagnato": {"strato": "cemento", "tinta": Color(0.40, 0.40, 0.39), "lucido": -0.12},
+	# la sala (nomi dei materiali dei GLB). Le UV di quei modelli sono in ripetizioni: uv_metri
+	"M_amb_pavimento": {"strato": "mattonelle_25", "tinta": Color(0.43, 0.45, 0.44), "vasca": true, "proiezione": 2, "uv_metri": 1.5, "usa_vertici": true, "usura": 0.0, "fuga": Color(0.27, 0.28, 0.27), "umidita": 0.65, "pozzanghere": 0.6, "scala_pozze": 0.18, "rotte": 0.04, "mancanti": 0.004},
+	"M_amb_parete": {"strato": "mattonelle_12", "tinta": Color(0.8, 0.81, 0.78), "vasca": true, "proiezione": 2, "uv_metri": 1.5, "usa_vertici": true, "usura": 0.0, "fuga": Color(0.4, 0.4, 0.37)},
+	"M_amb_zoccolo": {"strato": "mattonelle_12", "tinta": Color(0.16, 0.42, 0.43), "vasca": true, "proiezione": 2, "uv_metri": 1.5, "usa_vertici": true, "usura": 0.0, "fuga": Color(0.4, 0.4, 0.37)},
+	"M_amb_fascia": {"strato": "mattonelle_12", "tinta": Color(0.55, 0.2, 0.17), "vasca": true, "proiezione": 2, "uv_metri": 1.5, "usa_vertici": true, "usura": 0.0, "fuga": Color(0.4, 0.4, 0.37)},
+	"M_amb_bordo": {"strato": "mattonelle_12", "tinta": Color(0.78, 0.78, 0.73), "vasca": true, "proiezione": 2, "uv_metri": 1.5, "usa_vertici": true, "usura": 0.0, "fuga": Color(0.4, 0.4, 0.37)},
+	"M_amb_vasca": {"strato": "mattonelle_12", "tinta": Color(0.2, 0.62, 0.65), "vasca": true, "proiezione": 2, "uv_metri": 1.5, "usa_vertici": true, "usura": 0.0, "fuga": Color(0.5, 0.52, 0.5), "rotte": 0.07, "mancanti": 0.01},
+	"M_amb_vasca_bimbi": {"strato": "mattonelle_12", "tinta": Color(0.3, 0.72, 0.75), "vasca": true, "proiezione": 2, "uv_metri": 1.5, "usa_vertici": true, "usura": 0.0, "fuga": Color(0.5, 0.52, 0.5), "rotte": 0.06, "mancanti": 0.01},
+	"M_amb_vasca_alta": {"strato": "mattonelle_12", "tinta": Color(0.82, 0.77, 0.66), "vasca": true, "proiezione": 2, "uv_metri": 1.5, "usa_vertici": true, "usura": 0.0, "fuga": Color(0.4, 0.4, 0.37), "scacchi": true, "tinta_due": Color(0.1, 0.14, 0.33)},
+	"M_amb_vasca_alta_bordo": {"strato": "mattonelle_12", "tinta": Color(0.82, 0.77, 0.66), "vasca": true, "proiezione": 2, "uv_metri": 1.5, "usa_vertici": true, "usura": 0.0, "fuga": Color(0.4, 0.4, 0.37), "scacchi": true, "tinta_due": Color(0.1, 0.14, 0.33)},
+	"M_amb_scacchi": {"strato": "mattonelle_12", "tinta": Color(0.85, 0.86, 0.83), "vasca": true, "proiezione": 2, "uv_metri": 1.5, "usa_vertici": true, "usura": 0.0, "fuga": Color(0.4, 0.4, 0.37), "scacchi": true, "tinta_due": Color(0.09, 0.27, 0.6)},
+	"M_amb_intonaco": {"strato": "intonaco", "tinta": Color(0.64, 0.69, 0.64), "vasca": true, "proiezione": 2, "uv_metri": 2.0, "usa_vertici": true, "usura": 0.0},
+	"M_amb_intonaco_alto": {"strato": "intonaco", "tinta": Color(0.49, 0.54, 0.51), "vasca": true, "proiezione": 2, "uv_metri": 2.0, "usa_vertici": true, "usura": 0.0},
+	"M_amb_cemento": {"strato": "cemento", "tinta": Color(0.35, 0.36, 0.34), "vasca": true, "proiezione": 2, "uv_metri": 2.0, "usa_vertici": true, "usura": 0.0},
+	"M_amb_malta": {"strato": "malta", "tinta": Color(0.63, 0.62, 0.6), "vasca": true, "proiezione": 2, "uv_metri": 0.48, "usa_vertici": true, "usura": 0.0},
+	"M_amb_metallo": {"strato": "vernice", "tinta": Color(0.36, 0.42, 0.41), "vasca": true, "proiezione": 2, "uv_metri": 1.0, "usa_vertici": true, "usura": 0.0},
+	"M_amb_torre": {"strato": "vernice", "tinta": Color(0.52, 0.21, 0.15), "vasca": true, "proiezione": 2, "uv_metri": 1.0, "usa_vertici": true, "usura": 0.0},
+	"M_amb_ferro_cupola": {"strato": "vernice", "tinta": Color(0.26, 0.27, 0.26), "proiezione": 2, "uv_metri": 1.0, "usa_vertici": true, "usura": 0.0, "lucido": 0.08},
+	"M_amb_plastica": {"strato": "vetroresina", "tinta": Color(0.92, 0.91, 0.9), "vasca": true, "proiezione": 2, "uv_metri": 1.0, "usa_vertici": true, "usura": 0.0},
+	"M_amb_inox": {"strato": "zinco", "tinta": Color(0.8, 0.81, 0.8), "vasca": true, "proiezione": 2, "uv_metri": 1.0, "usa_vertici": true, "usura": 0.0, "metallo": 0.9, "lucido": -0.08},
+	"M_amb_cornice_oblo": {"strato": "ottone", "tinta": Color(0.8, 0.66, 0.4), "vasca": true, "proiezione": 2, "uv_metri": 1.0, "usa_vertici": true, "usura": 0.0},
+	"M_amb_gioco_rosso": {"strato": "plastica", "tinta": Color(0.7, 0.16, 0.13), "vasca": true, "proiezione": 2, "uv_metri": 1.0, "usa_vertici": true, "usura": 0.0},
+	"M_amb_gioco_giallo": {"strato": "plastica", "tinta": Color(0.85, 0.66, 0.14), "vasca": true, "proiezione": 2, "uv_metri": 1.0, "usa_vertici": true, "usura": 0.0},
+	"M_amb_gioco_blu": {"strato": "plastica", "tinta": Color(0.13, 0.33, 0.66), "vasca": true, "proiezione": 2, "uv_metri": 1.0, "usa_vertici": true, "usura": 0.0},
+	"M_amb_gioco_arancio": {"strato": "plastica", "tinta": Color(0.86, 0.42, 0.12), "vasca": true, "proiezione": 2, "uv_metri": 1.0, "usa_vertici": true, "usura": 0.0},
 	# pronte per le zone nuove
 	"vernice_navale": {"strato": "vernice", "tinta": Color(0.62, 0.64, 0.62), "pannelli": true},
 	"infermeria_muro": {"strato": "mattonelle_12", "tinta": Color(0.60, 0.66, 0.62), "fuga": Color(0.36, 0.36, 0.32)},
@@ -88,7 +113,7 @@ static var _bib_a: Texture2DArray
 static var _bib_b: Texture2DArray
 static var _maschere := {}
 static var _cache := {}          # "nome|zona" -> ShaderMaterial
-static var _zone := {}           # zona -> {parametro: valore}
+static var _zone := {"sala_spot": {&"umidita": 0.0, &"pozzanghere": 0.0, &"rotte": 0.0, &"mancanti": 0.0, &"usa_vertici": false}}           # zona -> {parametro: valore}
 
 
 ## Il materiale di una ricetta (o di uno strato) in una zona. Lo stesso nome nella stessa zona e' lo stesso oggetto:
