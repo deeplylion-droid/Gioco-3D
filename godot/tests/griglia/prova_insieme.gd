@@ -1,0 +1,41 @@
+extends Node
+## La prova dell'insieme: il titolo, «Nuova partita», caricamento, spot e risveglio fino ai comandi; poi la strada intera
+## (test_strada.gd) col Regista acceso, come nel gioco. Per ogni unione sul ramo comune. Senza schermo, circa 3 minuti.
+## Uso: godot --headless --path godot --fixed-fps 60 --script res://tests/run.gd -- res://tests/griglia/prova_insieme.gd
+
+
+func _ready() -> void:
+	process_mode = Node.PROCESS_MODE_ALWAYS
+	_run.call_deferred()
+
+
+func _run() -> void:
+	Game.pause_on_focus_loss = false
+	GameState.save_to_disk = false
+	GameState.reset_progress()
+	Regista.attivo = true
+	get_tree().change_scene_to_file("res://scenes/ui/menu_principale.tscn")
+	for i in 60:
+		await get_tree().process_frame
+	print("INSIEME: titolo %s" % get_tree().current_scene)
+	get_tree().current_scene.call(&"nuova_partita")
+	var viste := []
+	var t0 := Time.get_ticks_msec()
+	var ok := false
+	while Time.get_ticks_msec() - t0 < 300000:
+		await get_tree().process_frame
+		var s := get_tree().current_scene
+		if s and (viste.is_empty() or viste.back() != String(s.name)):
+			viste.append(String(s.name))
+			print("INSIEME: scena %s a %.0f s" % [s.name, (Time.get_ticks_msec() - t0) / 1000.0])
+		var p := GameState.player
+		if s and p and is_instance_valid(p) and p.is_inside_tree() and p.input_enabled and s.is_ancestor_of(p):
+			ok = true
+			break
+	print("INSIEME: %s dal titolo ai comandi in mano (%s)" % ["ok     " if ok else "FALLITO", " > ".join(viste)])
+	var t: Node = (load("res://tests/test_strada.gd") as GDScript).new()
+	t.name = "Strada"
+	add_child(t)
+	while true:
+		await get_tree().create_timer(5.0).timeout
+		Regista.attivo = true
