@@ -55,6 +55,26 @@ func _run() -> void:
 	var pose: Array = sa.pazienti.map(func(q): return (q.nodo as Node3D).transform)
 	await _secondi(1.0)
 	check(pose == sa.pazienti.map(func(q): return (q.nodo as Node3D).transform), "guardati, stanno fermi")
+	print("   La strada della stanza: 90 cm liberi, alti 2 m")
+	var spazio := inf.get_world_3d().direct_space_state
+	var cil := CylinderShape3D.new()
+	cil.radius = 0.45
+	cil.height = 1.9
+	var strada := [Vector3(1.6, 0, 2.6), Vector3(1.8, 0, 1.6), Vector3(0, 0, 0), Vector3(-2.2, 0, -2.4)]
+	var tocca := {}
+	for i in strada.size() - 1:
+		var lungo: float = (strada[i] as Vector3).distance_to(strada[i + 1])
+		for k in int(lungo / 0.05) + 1:
+			var c := PhysicsShapeQueryParameters3D.new()
+			c.shape = cil
+			c.transform = Transform3D(Basis.IDENTITY, inf.to_global((strada[i] as Vector3).move_toward(strada[i + 1], k * 0.05)) + Vector3.UP * 1.03)
+			c.exclude = [p.get_rid()]
+			c.collision_mask = p.collision_mask
+			for h in spazio.intersect_shape(c, 8):
+				var corpo := h.collider as CollisionObject3D
+				var f := corpo.shape_owner_get_owner(corpo.shape_find_owner(h.shape)) as Node3D
+				tocca["%s %s" % [corpo.name, inf.to_local(f.global_position).snapped(Vector3.ONE * 0.01)]] = (strada[i] as Vector3).move_toward(strada[i + 1], k * 0.05).snapped(Vector3.ONE * 0.01)
+	check(tocca.is_empty(), "niente a meno di 45 cm dalla linea di mezzo %s" % str(tocca))
 	print("2. Un peluche buttato giù")
 	var primo: Dictionary = sa.pazienti[0]
 	var bers := (primo.nodo as Node3D).get_node(^"Bersaglio") as WaterHitbox
