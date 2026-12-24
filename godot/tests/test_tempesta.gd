@@ -88,6 +88,7 @@ func _run() -> void:
 	Nave.attiva = false
 
 	print("Il lumino")
+	LuminoNotte.attivi = true
 	var pavimento := StaticBody3D.new()
 	var cs := CollisionShape3D.new()
 	cs.shape = BoxShape3D.new()

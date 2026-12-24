@@ -12,8 +12,8 @@ signal tempo(nome: StringName)
 
 const POZZA := preload("res://assets/shaders/sala/pozza_cupola.gdshader")
 const TEMPI := [[0.0, &"porta"], [0.25, &"eco"], [2.0, &"lampo"], [4.5, &"neon"], [7.0, &"lampione"], [8.2, &"silenzio"], [13.0, &"fine"]]
-## I quattro neon del fondo, quelli dell'orizzonte: il terzo non ce la fa.
-const NEON := ["luce_neon_18", "luce_neon_20", "luce_neon_25", "luce_neon_27"]
+## I quattro neon ancora vivi (LuciSala.NEON_VIVI): il terzo non ce la fa.
+const NEON := ["luce_neon_22", "luce_neon_27", "luce_neon_02", "luce_neon_13"]
 const NEON_GUASTO := 2
 ## Quanto del neon c'è dopo t secondi dal primo tentativo (colpi d'accensione: [quando, quanto]).
 const COLPI := [[0.0, 0.9], [0.07, 0.0], [0.42, 0.7], [0.5, 0.05], [0.95, 1.0], [1.02, 0.25], [1.2, 1.0]]
@@ -62,7 +62,7 @@ func _metti_pozza() -> void:
 	specchio = MeshInstance3D.new()
 	specchio.name = "PozzaSpecchio"
 	var p := PlaneMesh.new()
-	p.size = Vector2(5.6, 3.6)
+	p.size = Vector2(4.4, 3.4)
 	specchio.mesh = p
 	var m := ShaderMaterial.new()
 	m.shader = POZZA
@@ -139,6 +139,7 @@ func _succede(cosa: StringName) -> void:
 			if _tempesta:
 				_tempesta.lampo_ora(1.4, 0.4, PI + 0.10)
 				_tempesta.set(&"_elevazione", deg_to_rad(47.0))
+				_tempesta.luce.light_volumetric_fog_energy = 0.7    # (i neri restano neri anche nel lampo)
 			Nave.segna_lampo(1.0, Vector3(0.07, 0.73, -0.68))
 			# il tuono (1,2 s dopo) spinge la nave: teli, palme e lampada insieme
 			get_tree().create_timer(1.15, false).timeout.connect(func() -> void:

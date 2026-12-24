@@ -307,7 +307,7 @@ func _physics_process(delta: float) -> void:
 var esito: StringName = &""
 ## Se non ti ha trovato, alla fossa non prende: canta cucù, posa la Polaroid sul bordo, la spinge con un dito e guarda
 ## altrove, come si fa coi gatti. Presa la foto se ne va da sola: hai vinto senza sparare. Falso: la fossa di sempre.
-static var fa_regali := true
+static var fa_regali := false      # (spento nella 0.7.0: provato nei tempi, mai guardato in scena)
 var _regalo_t := -1.0
 var _cucu := 0
 var _cucu_t := 0.0

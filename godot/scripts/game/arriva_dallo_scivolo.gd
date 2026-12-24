@@ -27,7 +27,10 @@ const ENERGIA := 7.0
 const PORTATA := 13.0
 
 ## Nei test e negli scatti (--script) è spento, come il Regista e la nave: chi lo vuole lo accende.
-static var gioco := not OS.get_cmdline_args().has("--script")
+## (Non nel valore della static var: gira quando la classe si carica, anche nel thread.)
+static var gioco := true
+## Nei test vale solo se il test l'ha acceso da sé (gioco_nei_test).
+static var gioco_nei_test := false
 
 var fase := Fase.FERMA
 var cielo: CieloSala
@@ -85,7 +88,7 @@ func _si_puo(a: AcquaDiLei) -> bool:
 	if cielo == null:
 		cielo = get_tree().get_first_node_in_group(&"cielo_sala") as CieloSala
 	acqua = a
-	return gioco and fase == Fase.FERMA and cielo != null and cielo.attivo and a != null \
+	return gioco and (gioco_nei_test or not OS.get_cmdline_args().has("--script")) and fase == Fase.FERMA and cielo != null and cielo.attivo and a != null \
 			and a.fase == AcquaDiLei.Fase.LONTANA and a.puo_venire()
 
 

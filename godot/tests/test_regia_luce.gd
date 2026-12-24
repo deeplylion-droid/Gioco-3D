@@ -145,6 +145,25 @@ func _run() -> void:
 	var ar := RegiaLuce.area(mondo, Vector2(1, 1), Color.CYAN, 1.0)
 	_ok("la luce di superficie (%s)" % ar.get_class(), ar.light_bake_mode == Light3D.BAKE_DISABLED)
 
+	# il livello si ricarica: le luci liberate escono dagli elenchi (90 voci in più a ogni morte)
+	var gi := VoxelGI.new()
+	gi.set_meta(&"grafica_bake_automatico", false)
+	gi.size = Vector3(20, 20, 20)
+	mondo.add_child(gi)
+	var tante := Node3D.new()
+	mondo.add_child(tante)
+	for i in 40:
+		tante.add_child(OmniLight3D.new())
+	await _aspetta(0.2)
+	RegiaLuce.sfoltisci(gi)
+	_ok("nel rimbalzo al massimo 28 luci (%d), fuori le altre (%d)" % [RegiaLuce.luci_nel_volume(gi).size(), RegiaLuce._sfoltite.size()],
+			RegiaLuce.luci_nel_volume(gi).size() == RegiaLuce.LUCI_NEL_RIMBALZO and RegiaLuce._sfoltite.size() >= 12)
+	tante.free()
+	gi.free()
+	await _aspetta(1.2)
+	var morte_in_lista: Array = RegiaLuce._sfoltite.keys().filter(func(id: int) -> bool: return not is_instance_id_valid(id))
+	_ok("liberate, escono dall'elenco (%d)" % morte_in_lista.size(), morte_in_lista.is_empty())
+
 	RegiaLuce.attiva = false
 	await _aspetta(0.1)
 	_ok("spenta, tutto torna com'era", is_equal_approx(env.tonemap_exposure, esp0) and is_equal_approx(env.ambient_light_energy, amb0) and env.ambient_light_source == fonte0)

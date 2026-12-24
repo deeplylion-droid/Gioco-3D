@@ -11,10 +11,10 @@ extends Node
 
 const STATI := {
 	# la bambola: ferma, asciutta di luce; sotto, quasi niente
-	&"bambola": {&"cuore": 0.0, &"luce": 0.10, &"crepe": 0.42, &"bagnato": 0.80, &"capillari": 0.0, &"preme": 0.0, &"fame": 0.0, &"pupilla": 0.95, &"vene": 0.0, &"faro": 0.35},
-	&"curiosa": {&"cuore": 1.0, &"luce": 0.60, &"crepe": 0.45, &"bagnato": 0.88, &"capillari": 0.35, &"preme": 0.0, &"fame": 0.0, &"pupilla": 1.15, &"vene": 0.0, &"faro": 0.7},
-	&"tenera": {&"cuore": 1.0, &"luce": 0.85, &"crepe": 0.34, &"bagnato": 0.90, &"capillari": 0.2, &"preme": 0.0, &"fame": 0.0, &"pupilla": 1.75, &"vene": 0.0, &"faro": 0.7},
-	&"affamata": {&"cuore": 1.1, &"luce": 0.95, &"crepe": 0.70, &"bagnato": 0.95, &"capillari": 0.85, &"preme": 0.9, &"fame": 0.7, &"pupilla": 0.72, &"vene": 0.45, &"faro": 0.9},
+	&"bambola": {&"cuore": 0.0, &"luce": 0.10, &"crepe": 0.24, &"bagnato": 0.80, &"capillari": 0.0, &"preme": 0.0, &"fame": 0.0, &"pupilla": 0.95, &"vene": 0.0, &"faro": 0.35},
+	&"curiosa": {&"cuore": 1.0, &"luce": 0.60, &"crepe": 0.30, &"bagnato": 0.88, &"capillari": 0.35, &"preme": 0.0, &"fame": 0.0, &"pupilla": 1.15, &"vene": 0.0, &"faro": 0.7},
+	&"tenera": {&"cuore": 1.0, &"luce": 0.85, &"crepe": 0.22, &"bagnato": 0.90, &"capillari": 0.2, &"preme": 0.0, &"fame": 0.0, &"pupilla": 1.75, &"vene": 0.0, &"faro": 0.7},
+	&"affamata": {&"cuore": 1.1, &"luce": 0.95, &"crepe": 0.52, &"bagnato": 0.95, &"capillari": 0.85, &"preme": 0.9, &"fame": 0.7, &"pupilla": 0.72, &"vene": 0.45, &"faro": 0.9},
 	&"furiosa": {&"cuore": 1.2, &"luce": 1.30, &"crepe": 1.0, &"bagnato": 1.0, &"capillari": 1.0, &"preme": 0.0, &"fame": 1.0, &"pupilla": 0.55, &"vene": 1.0, &"faro": 1.2},
 }
 const SHADER_PELLE := "medusa_pelle.gdshader"
