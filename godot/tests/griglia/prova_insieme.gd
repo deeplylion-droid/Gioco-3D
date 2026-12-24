@@ -18,7 +18,7 @@ func _run() -> void:
 	for i in 60:
 		await get_tree().process_frame
 	print("INSIEME: titolo %s" % get_tree().current_scene)
-	get_tree().current_scene.call(&"nuova_partita")
+	get_tree().current_scene.call(&"_avvia_nuova_partita")   # (come il sì alla domanda, se un salvataggio c'è già)
 	var viste := []
 	var t0 := Time.get_ticks_msec()
 	var ok := false
@@ -35,6 +35,8 @@ func _run() -> void:
 			for i in 120:
 				await get_tree().process_frame
 			_tasto(false)
+		if Engine.get_process_frames() % 600 == 0:
+			print("INSIEME: fotogramma %d, %.0f s, %s" % [Engine.get_process_frames(), (Time.get_ticks_msec() - t0) / 1000.0, get_tree().root.get_children().slice(-4)])
 		var s := get_tree().current_scene
 		if s and (viste.is_empty() or viste.back() != String(s.name)):
 			viste.append(String(s.name))
