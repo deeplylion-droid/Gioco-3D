@@ -24,6 +24,8 @@ var _failed := 0
 
 
 func _ready() -> void:
+	# (questo test è dei tubi di prima, con la scivolata fisica; i tubi lunghi: tests/serpentone/)
+	Engine.set_meta(&"serpentone_spento", true)
 	_run.call_deferred()
 	# se qualcosa si blocca il test non resta appeso
 	get_tree().create_timer(900.0, true, false, true).timeout.connect(func():

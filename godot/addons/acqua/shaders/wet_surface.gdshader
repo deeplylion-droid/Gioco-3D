@@ -9,6 +9,7 @@ shader_type spatial;
 render_mode diffuse_burley;
 
 #include "res://addons/acqua/shaders/water_receiver.gdshaderinc"
+#include "res://addons/grafica/nave/nave_comune.gdshaderinc"
 
 group_uniforms materiale;
 uniform sampler2D albedo_tex : source_color, filter_linear_mipmap_anisotropic, repeat_enable;
@@ -56,6 +57,9 @@ uniform bool receive_caustics = true;
 uniform float caustics_strength : hint_range(0.0, 3.0) = 1.0;
 /** Moltiplicatore dell'assorbimento della luce che scende nell'acqua. */
 uniform float light_absorption_scale : hint_range(0.0, 3.0) = 1.0;
+
+/** Le vene di luce che l'acqua vicina manda su muri e soffitti (0 = spente). */
+uniform float rimbalzo : hint_range(0.0, 20.0) = 6.0;
 
 varying vec3 v_wpos;
 varying vec3 v_wnormal;
@@ -119,6 +123,12 @@ void fragment() {
 		wet = 1.0;
 		puddle = 0.0;
 	}
+	// i muri che piangono (quanto lo dice la ZonaNave della stanza)
+	if (!submerged && nave_acqua.y > 0.0) {
+		vec2 velo = nave_velo(wp, ng, nave_acqua.y, length(fwidth(wp)));
+		wet = max(wet, velo.x);
+		n_world = normalize(n_world + vec3(0.0, velo.y * 0.9, 0.0));
+	}
 	// i materiali porosi si scuriscono di piu'; anche le piastrelle lucide, bagnate, si scuriscono
 	// un po' (velo d'acqua) e diventano molto piu' lucide
 	float porosity = clamp(rough * 1.2, 0.2, 1.0);
@@ -153,6 +163,9 @@ void fragment() {
 	}
 
 	ALBEDO = albedo;
+	if (!submerged) {
+		EMISSION = albedo * acqua_rimbalzo(wp, n_world) * rimbalzo;
+	}
 	ROUGHNESS = rough;
 	AO = ao;
 	AO_LIGHT_AFFECT = 0.25;

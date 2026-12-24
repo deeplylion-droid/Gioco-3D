@@ -221,7 +221,7 @@ func _run() -> void:
 	check(t == _piu_vicina(), "punta la pozza piena del bordo più vicina al giocatore (%s)" % t.name)
 	check(_dist_uscita() <= lei.portata_effettiva(), "il giocatore è a portata (%.1f m)" % _dist_uscita())
 	var pr := await _aspetta(F.PRESA, acqua.avviso + 5.0)
-	check(not pr.is_empty() and lei.prese == 1 and GameState.is_dying and GameState.last_death_cause == &"medusa",
+	check(not pr.is_empty() and lei.prese == 1 and GameState.is_dying and GameState.last_death_cause == &"medusa_sotto",
 		"resta lì: esce e lo prende, si muore (%s)" % GameState.last_death_cause)
 	await _frames(int((lei.opaco_tempo + 0.1) * 60))
 	check(not lei.liquido_trasparente_alla_presa and _estinzione(t) >= 0.95 * lei.opaco_estinzione,

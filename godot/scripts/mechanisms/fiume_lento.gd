@@ -24,6 +24,8 @@ signal ricominciato
 signal uscito
 ## Lo squalo ha morso: nero, e si riparte sulla ciambella all'imbarco (emesso a ripartenza fatta).
 signal morso_dallo_squalo
+## La ciambella arriva a una fermata di scena ([member fermate]) o riparte.
+signal fermata(id: StringName, inizio: bool)
 
 ## Il primo tratto, dall'imbarco.
 @export var imbarco: TrattoFiume
@@ -46,6 +48,19 @@ signal morso_dallo_squalo
 @export var giro_nelle_curve := 0.12
 ## Il modello della ciambella (vuoto: un toro rosso provvisorio).
 @export var modello_ciambella: PackedScene
+
+@export_group("Seduto")
+## Sulla ciambella si sta seduti: gli occhi scendono a [member occhi_seduto] m dal suo centro in [member tempo_seduta] s,
+## e l'orizzonte pende con lei (build di stupore, docs/visione/reparti/risalita_fiume.md, 1). Falso: in piedi com'era.
+@export var seduto := true
+@export var occhi_seduto := 0.82
+@export var tempo_seduta := 1.8
+## La molla dell'inclinazione (1/s², 1/s) e quanto può pendere al massimo (gradi).
+@export var rigidezza := 14.0
+@export var smorzamento := 5.0
+@export var pendenza_max := 10.0
+## Le tue gambe, sedute (davanti = -Z, l'origine al centro della ciambella): si vedono solo a bordo.
+@export var modello_gambe: PackedScene
 
 @export_group("Squalo")
 ## Lo squalo c'è (spento: non compare) e morde (spento: urta la ciambella e la fa girare).
@@ -71,8 +86,26 @@ signal morso_dallo_squalo
 ## B del coordinatore, 15 novembre: chi non lo respinge mai finisce il giro al terzo tentativo). Il conto non si
 ## azzera ripartendo dall'imbarco dopo un morso; si azzera all'approdo (e col suo checkpoint) e con la partita nuova.
 @export var morsi_per_giro := 2
+## Quante volte artiglia la ciambella (che perde aria e si abbassa di [member aria_artiglio] m) prima di mordere davvero. 0:
+## morde subito, com'era nella 0.6.1.
+@export var artigli_prima_del_morso := 0:
+	set(v):
+		artigli_prima_del_morso = v
+		_passa_allo_squalo()
+@export var aria_artiglio := 0.04
 ## Negli ultimi metri prima di un bivio lo squalo non comincia un attacco: un urto lì farebbe perdere il disco.
 @export var calmo_prima_del_bivio := 20.0
+
+## Quanto va la corrente lungo i tratti: nome del tratto -> punti (metro, m/s) in ordine. Senza: [member velocita].
+var profilo := {}
+## Le fermate di scena: {id, tratto (nome), s (metro), durata (s; negativa: finché [method riparti_dalla_fermata]), giri
+## (fino a che giro vale; di serie 0, solo il primo)}. La corrente rallenta, si ferma lì, poi riparte.
+var fermate: Array[Dictionary] = []
+## I metri fatti dalla ciambella da quando si è saliti, integrati: per l'acqua, che non salta quando la velocità cambia.
+var metri := 0.0
+## Da dove si riparte dopo un morso (tratto e metro); senza, dall'imbarco.
+var ripresa_tratto: TrattoFiume
+var ripresa_s := 0.0
 
 var giocatore: Player
 var tratto: TrattoFiume
@@ -89,7 +122,10 @@ var squalo: Node3D:
 ## Quante volte lo squalo ha morso da quando si è saliti (per i test), e quante in questo giro (fino all'approdo).
 var morsi := 0
 var morsi_giro := 0
+## Quante artigliate dall'ultima ripartenza.
+var artigliate := 0
 
+var gambe: Node3D
 var _ciambella: Node3D
 var _sali: Interactable
 var _t := 0.0
@@ -101,6 +137,22 @@ var _storia: Array[TrattoFiume] = []
 var _nel_nero := false
 var _urto := 0.0
 var _urto_durata := 3.0
+## L'inclinazione della ciambella: il vettore orizzontale verso cui il bordo va giù (radianti), la sua velocità, e i pesi
+## che la tengono giù da una parte (chi -> vettore).
+var _pende := Vector2.ZERO
+var _pende_v := Vector2.ZERO
+var _pesi := {}
+## Quanto la ciambella sta sopra o sotto la sua quota (m), e la sua velocità.
+var _alza := 0.0
+var _alza_v := 0.0
+## L'aria persa: di quanto sta più giù per sempre (m), vedi [method perdi_aria].
+var aria_persa := 0.0
+## Già in moto: appena saliti e ripartendo da una fermata la corrente prende piano, poi il getto in avanti non scende sotto
+## la minima.
+var _avviata := false
+var _fatte := {}
+var _ferma := {}
+var _ferma_t := 0.0
 
 
 func _ready() -> void:
@@ -121,6 +173,11 @@ func _ready() -> void:
 		mat.albedo_color = Color(0.95, 0.3, 0.25)
 		mi.material_override = mat
 		_ciambella.add_child(mi)
+	if modello_gambe:
+		gambe = modello_gambe.instantiate() as Node3D
+		gambe.name = "Gambe"
+		gambe.visible = false
+		_ciambella.add_child(gambe)
 	_sali = Interactable.new()
 	_sali.name = "Sali"
 	_sali.prompt = "Sali"
@@ -152,10 +209,25 @@ func sali(p: Player) -> void:
 	p.set_physics_process(false)
 	p.velocity = Vector3.ZERO
 	_sali.enabled = false
-	v = velocita
+	v = 0.0 if seduto else velocita
+	_avviata = not seduto
+	if seduto:
+		_sieditici(p)
 	_porta_giocatore()
 	p.reset_physics_interpolation()
 	salito.emit()
+
+
+## Ci si cala giù: gli occhi scendono, la ciambella affonda e pende dalla parte da cui si è saliti.
+func _sieditici(p: Player) -> void:
+	var da := p.global_position - _ciambella.global_position
+	da.y = 0.0
+	p.siedi(occhi_seduto, tempo_seduta)
+	if gambe:
+		gambe.visible = true
+	sobbalza(-0.05)
+	if da.length() > 0.1:
+		spingi(da, 6.0)
 
 
 ## Si scende (all'approdo, o ripartendo da un checkpoint).
@@ -164,13 +236,20 @@ func scendi(dove: Vector3) -> void:
 		return
 	var p := giocatore
 	giocatore = null
+	if gambe:
+		gambe.visible = false
+	p.alzati()
 	p.set_physics_process(true)
 	p.teleport(dove, p.yaw, p.pitch)
 
 
 func _physics_process(delta: float) -> void:
 	_aggiorna_paratie()
+	_dondola(delta)
 	if giocatore == null or not corrente_accesa() or _nel_nero:
+		if giocatore and seduto and not _nel_nero:
+			_t += delta
+			_porta_giocatore()
 		return
 	var pack := giocatore.water_pack
 	# La spinta del getto lungo la corrente: all'indietro accelera, in avanti frena.
@@ -181,11 +260,20 @@ func _physics_process(delta: float) -> void:
 			var mira := -giocatore.get_aim_basis().z
 			v -= mira.dot(d) * spinta * pack.flow * delta
 		else:
-			v = move_toward(v, velocita, ritorno * delta)
-		v = clampf(v, velocita_min, velocita_max)
+			v = move_toward(v, velocita_corrente(), (ritorno if _avviata else 1.3) * delta)
+		var minima := minf(velocita_min, velocita_corrente())
+		_avviata = _avviata or v >= minima
+		v = clampf(v, minima if _avviata else 0.0, velocita_max)
+		_frena_alla_fermata(delta)
 	if pack:
 		pack.refill(ricarica * delta)
-	s += (tratto.velocita if fissa else v) * delta
+		if seduto and pack.is_spraying and pack.flow > 0.05:
+			# il rinculo del getto: il bordo dietro va giù, poco
+			var mira2 := -giocatore.get_aim_basis().z
+			_pende_v -= Vector2(mira2.x, mira2.z) * deg_to_rad(1.5) * rigidezza * pack.flow * delta
+	var passo := (tratto.velocita if fissa else v) * delta
+	s += passo
+	metri += passo
 	# Nelle curve la ciambella gira un po' su sé stessa (verso la curva), poi rallenta.
 	_t += delta
 	var dn := tratto.direzione(s)
@@ -215,6 +303,7 @@ func _physics_process(delta: float) -> void:
 		tratto = dopo
 		if sbagliato and tratto == imbarco:
 			giri += 1
+			_fatte.clear()
 			v = velocita
 			# (di nuovo nel tratto d'imbarco: calmo, lo squalo se ne va e torna dopo il primo bivio)
 			if squalo:
@@ -239,25 +328,222 @@ func _arriva() -> void:
 
 ## I bersagli rispondono solo dalla ciambella, sul tratto che arriva al loro bivio.
 func _aggiorna_paratie() -> void:
-	for t in find_children("*", "TrattoFiume", true, false):
+	if _tratti.is_empty():
+		_tratti = find_children("*", "TrattoFiume", true, false)
+	for t in _tratti:
+		if not is_instance_valid(t):
+			_tratti.clear()
+			return
 		var tf := t as TrattoFiume
 		if tf.paratia:
 			tf.paratia.attiva = giocatore != null and tratto == tf and corrente_accesa()
+
+
+## I tratti figli, cercati una volta (prima a ogni passo di fisica).
+var _tratti: Array[Node] = []
 
 
 func _metti_ciambella() -> void:
 	if tratto == null or _ciambella == null:
 		return
 	var d := tratto.direzione(s)
-	var su := Vector3.UP * ondeggio * sin(_t * 1.3) if giocatore else Vector3.ZERO
-	_ciambella.global_transform = Transform3D(Basis.looking_at(d, Vector3.UP).rotated(Vector3.UP, _giro), tratto.punto(s) + su)
+	var su := Vector3.UP * (ondeggio * sin(_t * 1.3) + _alza - aria_persa) if giocatore else Vector3.ZERO
+	var b := Basis.looking_at(d, Vector3.UP).rotated(Vector3.UP, _giro)
+	if giocatore and _pende.length() > 0.0001:
+		b = _base_pendente() * b
+	_ciambella.global_transform = Transform3D(b, tratto.punto(s) + su)
 
 
 func _porta_giocatore() -> void:
 	_metti_ciambella()
 	if giocatore:
-		giocatore.global_position = _ciambella.global_position + Vector3(0.0, 0.05, 0.0)
+		# (pendendo, la testa si sposta verso il lato basso: la ciambella gira intorno al suo centro)
+		var testa := (_base_pendente() * Vector3.UP - Vector3.UP) * occhi_seduto if seduto else Vector3.ZERO
+		testa.y = 0.0
+		# (sdraiati la testa sta più indietro, sul bordo)
+		testa -= tratto.direzione(s) * _indietro
+		giocatore.global_position = _ciambella.global_position + Vector3(0.0, 0.05, 0.0) + testa
 		giocatore.velocity = Vector3.ZERO
+		if seduto:
+			giocatore.pendi(-_pende.dot(_piano(giocatore.get_aim_basis().x)))
+
+
+# --- Seduti: la ciambella pende, affonda, si ferma ------------------------------------------------------------
+
+static func _piano(q: Vector3) -> Vector2:
+	return Vector2(q.x, q.z)
+
+
+## La rotazione che porta giù il bordo verso [member _pende].
+func _base_pendente() -> Basis:
+	var a := _pende.length()
+	if a < 0.0001:
+		return Basis()
+	var d := Vector3(_pende.x, 0.0, _pende.y) / a
+	return Basis(Vector3.UP.cross(d).normalized(), a)
+
+
+## Un colpo: il bordo verso [param verso] va giù di circa [param gradi], poi torna.
+func spingi(verso: Vector3, gradi: float) -> void:
+	var d := _piano(verso)
+	if d.length() > 0.001:
+		_pende_v += d.normalized() * deg_to_rad(gradi) * sqrt(rigidezza) * 1.9
+
+
+## Qualcosa pesa sul bordo verso [param verso] finché [param gradi] non torna 0 (la mano dello squalo, lei). [param chi]
+## distingue i pesi.
+func pesa(chi: StringName, verso: Vector3, gradi: float) -> void:
+	if absf(gradi) < 0.001:
+		_pesi.erase(chi)
+	else:
+		_pesi[chi] = _piano(verso).normalized() * deg_to_rad(gradi)
+
+
+## Qualcosa la solleva (o la spinge giù, negativo) di circa [param metri_in_su] m, poi torna.
+func sobbalza(metri_in_su: float) -> void:
+	_alza_v += metri_in_su * 9.0
+
+
+## La ciambella perde aria e resta più bassa di [param m] metri.
+func perdi_aria(m: float) -> void:
+	aria_persa = maxf(0.0, aria_persa + m)
+
+
+## Quanto pende adesso (gradi), per i test e per chi la guarda.
+func pendenza() -> float:
+	return rad_to_deg(_pende.length())
+
+
+func _dondola(delta: float) -> void:
+	if not seduto:
+		return
+	var verso := Vector2.ZERO
+	if giocatore:
+		# un respiro lento, e nelle curve ci si appoggia verso fuori
+		verso = Vector2(sin(_t * 0.83), sin(_t * 0.61 + 1.3)) * deg_to_rad(0.7)
+		for q: Vector2 in _pesi.values():
+			verso += q
+	_pende_v += (verso - _pende) * rigidezza * delta
+	_pende_v *= exp(-smorzamento * delta)
+	_pende = (_pende + _pende_v * delta).limit_length(deg_to_rad(pendenza_max))
+	_alza_v += -_alza * 40.0 * delta
+	_alza_v *= exp(-4.0 * delta)
+	_alza += _alza_v * delta
+
+
+## La velocità della corrente qui ([member profilo], o [member velocita]).
+func velocita_corrente() -> float:
+	var pr: PackedVector2Array = profilo.get(StringName(tratto.name), PackedVector2Array()) if tratto else PackedVector2Array()
+	if pr.is_empty():
+		return velocita
+	for i in pr.size():
+		if s < pr[i].x:
+			if i == 0:
+				return pr[0].y
+			return lerpf(pr[i - 1].y, pr[i].y, (s - pr[i - 1].x) / maxf(pr[i].x - pr[i - 1].x, 0.001))
+	return pr[-1].y
+
+
+func _frena_alla_fermata(delta: float) -> void:
+	if not _ferma.is_empty():
+		v = 0.0
+		_ferma_t -= delta
+		if float(_ferma.durata) >= 0.0 and _ferma_t <= 0.0:
+			riparti_dalla_fermata()
+		return
+	for f in fermate:
+		if _fatte.has(f.id) or StringName(tratto.name) != f.tratto or giri > int(f.get("giri", 0)):
+			continue
+		var manca: float = f.s - s
+		if manca < -0.5:
+			continue
+		if manca < 0.03:
+			_ferma = f
+			_fatte[f.id] = true
+			_ferma_t = f.durata
+			v = 0.0
+			_avviata = false
+			fermata.emit(f.id, true)
+			return
+		v = minf(v, sqrt(2.0 * 0.55 * manca) + 0.04)
+
+
+func riparti_dalla_fermata() -> void:
+	if _ferma.is_empty():
+		return
+	var id: StringName = _ferma.id
+	_ferma = {}
+	fermata.emit(id, false)
+
+
+func in_fermata() -> StringName:
+	return _ferma.id if not _ferma.is_empty() else &""
+
+
+## Ci si sdraia: gli occhi a [param occhi] m dal centro della ciambella e [param indietro] m più indietro.
+func sdraia(occhi: float, indietro: float, secondi := 1.7) -> void:
+	if giocatore:
+		giocatore.siedi(occhi, secondi)
+	_testa_a(indietro, secondi)
+	_pancia(0.4, secondi)
+	spingi(-tratto.direzione(s), 3.0)
+
+
+## Di nuovo seduti.
+func rialza(secondi := 1.8) -> void:
+	if giocatore:
+		giocatore.siedi(occhi_seduto, secondi)
+	_testa_a(0.0, secondi)
+	_pancia(1.0, secondi)
+
+
+## Sdraiandosi la pancia della giacca si appiattisce (se no, dagli occhi, copre tutto).
+func _pancia(alta: float, secondi: float) -> void:
+	var g := gambe.find_child("giacca", true, false) as Node3D if gambe else null
+	if g:
+		var t := create_tween().set_parallel()
+		t.tween_property(g, ^"scale:y", alta, secondi)
+		t.tween_property(g, ^"position:y", 0.2 * (1.0 - alta), secondi)
+
+
+var _indietro := 0.0
+var _tween_testa: Tween
+
+
+func _testa_a(quanto: float, secondi: float) -> void:
+	if _tween_testa:
+		_tween_testa.kill()
+	_tween_testa = create_tween()
+	_tween_testa.tween_property(self, ^"_indietro", quanto, secondi).set_trans(Tween.TRANS_SINE)
+
+
+## Si riparte da un punto del fiume, seduti, senza ricaricare niente (dopo il nero di una scena).
+func ricomincia_da(nome: StringName, metro: float) -> void:
+	tratto = get_node(NodePath(nome)) as TrattoFiume
+	s = metro
+	v = 0.0
+	_avviata = false
+	_giro = 0.0
+	_dir_prima = Vector3.ZERO
+	_fatte.clear()
+	_azzera_dondolio()
+	_pancia(1.0, 0.01)
+	if giocatore:
+		giocatore.siedi(occhi_seduto, 0.01)
+		_indietro = 0.0
+		_porta_giocatore()
+		giocatore.reset_physics_interpolation()
+		giocatore.set_look(_ciambella.global_basis.get_euler().y, 0.0)
+
+
+func _azzera_dondolio() -> void:
+	_indietro = 0.0
+	_pende = Vector2.ZERO
+	_pende_v = Vector2.ZERO
+	_pesi.clear()
+	_alza = 0.0
+	_alza_v = 0.0
+	_ferma = {}
 
 
 # --- Lo squalo ---------------------------------------------------------------------------------
@@ -309,7 +595,7 @@ func _passa_allo_squalo() -> void:
 	if squalo == null or not is_instance_valid(squalo):
 		return
 	squalo.set(&"abilitato", squalo_attivo)
-	squalo.set(&"letale", squalo_letale and morsi_giro < morsi_per_giro)
+	squalo.set(&"letale", squalo_letale and morsi_giro < morsi_per_giro and artigliate >= artigli_prima_del_morso)
 	if not squalo_attivo:
 		squalo.call(&"ferma")
 
@@ -398,9 +684,13 @@ func _su_morso() -> void:
 	await velo.scurisci(nero_giu)
 	if not is_inside_tree():
 		return
-	tratto = imbarco
-	s = 0.0
+	_avviata = true
+	artigliate = 0
+	tratto = ripresa_tratto if ripresa_tratto else imbarco
+	s = ripresa_s if ripresa_tratto else 0.0
 	v = velocita
+	aria_persa = 0.0
+	_azzera_dondolio()
 	_storia.clear()
 	_giro = 0.0
 	_urto = 0.0
@@ -412,7 +702,8 @@ func _su_morso() -> void:
 	_porta_giocatore()
 	if giocatore:
 		giocatore.reset_physics_interpolation()
-		giocatore.set_look(_ciambella.global_basis.get_euler().y + PI, 0.0)
+		# (prima c'era + PI: dopo il nero si ripartiva girati all'indietro)
+		giocatore.set_look(_ciambella.global_basis.get_euler().y, 0.0)
 	await get_tree().create_timer(nero_fermo, false).timeout
 	if not is_inside_tree():
 		return
@@ -425,6 +716,21 @@ func _su_morso() -> void:
 func _su_urto() -> void:
 	_urto_durata = float(squalo.get(&"giro_urto")) if squalo and squalo.get(&"giro_urto") != null else 3.0
 	_urto = _urto_durata
+	if artigli_prima_del_morso > 0 and artigliate < artigli_prima_del_morso:
+		artiglia()
+
+
+## Le unghie bucano la ciambella: vero se tiene ancora, falso se è la volta buona e adesso deve mordere. Dopo
+## [member morsi_per_giro] morsi (regola B) non buca più niente: urta e basta.
+func artiglia() -> bool:
+	if not squalo_letale or morsi_giro >= morsi_per_giro:
+		return true
+	if artigliate >= artigli_prima_del_morso:
+		return false
+	artigliate += 1
+	perdi_aria(aria_artiglio)
+	_passa_allo_squalo()
+	return true
 
 
 # --- Checkpoint -------------------------------------------------------------------------------
@@ -436,8 +742,16 @@ func save_state() -> Dictionary:
 ## Si riparte all'imbarco, giù dalla ciambella (il checkpoint mette il giocatore al suo posto).
 func load_state(data: Dictionary) -> void:
 	if giocatore:
+		giocatore.alzati()
+		if gambe:
+			gambe.visible = false
 		giocatore.set_physics_process(true)
 		giocatore = null
+	aria_persa = 0.0
+	artigliate = 0
+	_fatte.clear()
+	ripresa_tratto = null
+	_azzera_dondolio()
 	arrivato = bool(data.get("arrivato", false))
 	morsi_giro = int(data.get("morsi_giro", 0))
 	_passa_allo_squalo()

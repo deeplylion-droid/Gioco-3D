@@ -84,6 +84,7 @@ extends Node3D
 @export var vetro_cupola: ShaderMaterial
 
 var tempesta: Tempesta
+var regia: LuciSalaRegia
 var _sfarfallanti: Array = []   # [luce, energia, modalità, attesa, raffica]
 var _sala: Node3D
 var _emissioni: Array = []      # [materiale, emissione piena] delle lampade che il blackout spegne
@@ -108,6 +109,7 @@ func _ready() -> void:
 
 func _prepara() -> void:
 	_imposta_ambiente()
+	add_child(ZonaLuce.nuova(&"sala", AABB(sala_centro - sala_dimensioni * 0.5, sala_dimensioni)))
 	_regola_luci(_sala)
 	_prepara_ritratto()
 	if crea_gi:
@@ -120,6 +122,11 @@ func _prepara() -> void:
 		_crea_controluce()
 	if crea_area_bimbi:
 		_crea_area_bimbi()
+	# la regia della luce: quali lampade vivono, i controluce, le rosse basse del blackout
+	regia = LuciSalaRegia.new()
+	regia.name = "RegiaDellaSala"
+	add_child(regia)
+	regia.prepara(_sala, tempesta)
 	_collega_risveglio()
 
 
@@ -327,7 +334,7 @@ func flash(durata := 1.0) -> void:
 	if _flash_salvate.is_empty():
 		for l in _sala.find_children("*", "Light3D", true, false):
 			var luce := l as Light3D
-			if luce is DirectionalLight3D:
+			if luce is DirectionalLight3D or (regia and regia.morta(luce)):
 				continue
 			_flash_salvate.append([luce, luce.visible, luce.light_energy])
 			luce.visible = true
@@ -556,6 +563,8 @@ func _process(delta: float) -> void:
 	for s in _sfarfallanti:
 		var l: Light3D = s[0]
 		var base: float = s[1]
+		if regia and regia.morta(l):
+			continue
 		match s[2]:
 			"pulsa":
 				var p := 0.5 + 0.5 * sin(Time.get_ticks_msec() * 0.0035 + base)
@@ -564,9 +573,9 @@ func _process(delta: float) -> void:
 		s[3] -= delta
 		if s[4] > 0.0:   # raffica in corso
 			s[4] -= delta
-			l.visible = randf() > 0.5
+			l.light_energy = base * (1.0 if randf() > 0.5 else 0.03)
 			if s[4] <= 0.0:
-				l.visible = s[2] != "morente" or randf() < 0.3
+				l.light_energy = base * (1.0 if s[2] != "morente" or randf() < 0.3 else 0.03)
 			continue
 		if s[3] <= 0.0:
 			match s[2]:
@@ -587,12 +596,12 @@ func _crea_voxel_gi() -> void:
 	gi.size = sala_dimensioni
 	gi.subdiv = VoxelGI.SUBDIV_256
 	if dati_gi != "" and ResourceLoader.exists(dati_gi):
-		gi.data = load(dati_gi)
+		DatiGI.metti(gi, dati_gi)
 	# Il bake generico di Grafica cercherebbe la geometria tra i figli di questo nodo.
 	gi.set_meta("grafica_bake_automatico", _sala == self)
 	add_child(gi)
 	gi.global_position = (_sala.global_transform * sala_centro) if _sala != self else to_global(sala_centro)
-	if gi.data == null and _sala != self and is_instance_valid(Grafica) and int(Grafica.valore("gi")) == 1:
+	if gi.data == null and DatiGI.percorso(gi) == "" and _sala != self and is_instance_valid(Grafica) and int(Grafica.valore("gi")) == 1:
 		gi.bake(_sala)   # senza dati cotti: calcolo all'avvio (lento, solo per le prove)
 
 
@@ -666,3 +675,8 @@ func _crea_effetti() -> void:
 		var sopra_piscina: bool = absf(p.x) < 7.0 and p.z > -13.0 and p.z < 5.0
 		g.altezza = p.y + (2.0 if sopra_piscina else 0.0)
 		add_child(g)
+	# La nave viva: gli oblò sul mare, le colonne di pioggia dai buchi della cupola, la tempesta della sala.
+	var viva := SalaNave.new()
+	viva.name = "SalaNave"
+	viva.sala = _sala
+	add_child(viva)

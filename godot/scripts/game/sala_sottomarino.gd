@@ -444,6 +444,8 @@ func _passi() -> Array:
 	out.append(_nebbia_viola)
 	for i in bambini_finale.size():
 		out.append(_bambino_finale.bind(i))
+	# le cose delle altre squadre (innesti/LEGGIMI.md)
+	out.append_array(Innesti.passi(self, &"tunnel"))
 	return out
 
 
@@ -1722,6 +1724,8 @@ func _bambino_finale(i: int) -> void:
 		if f is AgnelloFluorescente:
 			(f as AgnelloFluorescente).energia *= agnelli_bagliore
 			(f as AgnelloFluorescente).luce = 0.0
+		elif f is FirmaLuce and int(c[0]) != 0:
+			(f as FirmaLuce).accesa = agnelli_bagliore
 	add_child(b)
 	_bambini_finale.append(b)
 
@@ -1807,6 +1811,9 @@ func _dopo_lo_schianto() -> void:
 		_tiene_il_foglio(_bambini_finale[0])
 	await get_tree().create_timer(finale_silenzio, false).timeout
 	if not is_inside_tree() or not is_instance_valid(pl):
+		return
+	if finale_culla:
+		await _finale_culla()
 		return
 	# la girata: 180 gradi attorno a sé, lo sguardo dall'oblò ai visi dei due davanti
 	_fase("girata")
@@ -1954,6 +1961,28 @@ func _crea_foglio() -> Node3D:
 	if ResourceLoader.exists(DISEGNO_FINALE):
 		f.disegno = load(DISEGNO_FINALE)
 	return f
+
+
+## Il finale «Tutti giù per terra» (0.7.0, squadra racconto: scripts/game/finale_culla.gd). Spento: quello della 0.6.1.
+@export var finale_culla := true
+var _culla: FinaleCulla
+
+
+func _finale_culla() -> void:
+	_fase("culla")
+	var L := lunghezza()
+	_culla = FinaleCulla.nuovo()
+	var o := _al(punto(L), destra(L), Vector2(0.0, piano + SOGLIA))
+	_culla.transform = Transform3D(Basis(destra(L), Vector3.UP, -direzione(L)), o)
+	for b in _bambini_finale:
+		b.visible = false
+		b.process_mode = Node.PROCESS_MODE_DISABLED
+	add_child(_culla)
+	for l in find_children("LuceStanza", "Light3D", true, false):
+		(l as Light3D).visible = false
+	await _culla.parti()
+	_fase("nero")
+	fine_demo.emit()
 
 
 func _nero() -> void:
@@ -2242,6 +2271,7 @@ static func risorse() -> Array:
 	out.append(CampioniTunnel.FILE)
 	# (il disegno del finale, DZ: caricato nel thread con il resto)
 	out.append(DISEGNO_FINALE)
+	out.append_array(Innesti.risorse(&"tunnel"))
 	return out.filter(func(p): return ResourceLoader.exists(p))
 
 
@@ -2750,9 +2780,9 @@ func _bambino_galleria() -> void:
 	b.scena = BAMBINO_AGNELLO
 	b.position = al.call(s0 - 0.6, muro - 1.1)
 	b.basis = Basis.looking_at(direzione(s0), Vector3.UP)  # (+Z verso chi arriva: guarda indietro lungo la strada)
-	var lo: Vector3 = al.call(s0 - 34.0, canale)
+	var lo: Vector3 = al.call(s0 - 42.0, canale)
 	var hi: Vector3 = al.call(s0 - 8.0, muro)
-	b.zona = AABB(lo, Vector3.ZERO).expand(hi).expand(al.call(s0 - 34.0, muro)).expand(al.call(s0 - 8.0, canale)).grow(0.3)
+	b.zona = AABB(lo, Vector3.ZERO).expand(hi).expand(al.call(s0 - 42.0, muro)).expand(al.call(s0 - 8.0, canale)).grow(0.3)
 	b.zona.size.y = 3.0
 	b.zona.position.y = piano - 0.2
 	var s1: float = float(g["s"]) + float(g["lungo"]) + GALLERIA_BOCCA    # dove finisce la bocca d'uscita
@@ -2774,6 +2804,9 @@ func _bambino_galleria() -> void:
 	# piedi fermi a terra correndo
 	b.fermo_vivo = true
 	b.partenza_continua = true
+	# il cucù con l'occhio (visione «bambini e squalo», 4), davanti all'unica strada asciutta. Prima: cucu = false
+	b.cucu = true
+	b.compare_lontano = 28.0
 	add_child(b)
 
 

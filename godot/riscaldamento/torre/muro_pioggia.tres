@@ -1,0 +1,10 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://shaders/serpentone/muro_pioggia.gdshader" id="1_lg4w6"]
+
+[resource]
+resource_name = "campione"
+render_priority = 0
+shader = ExtResource("1_lg4w6")
+shader_parameter/orizzonte = null
+shader_parameter/lampo = null

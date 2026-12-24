@@ -3,7 +3,7 @@ extends Area3D
 ## Dice al Regista dove siamo e quanta tensione ci vuole. Una per zona (o per stanza con un tono suo); se il giocatore è
 ## dentro a due, vale la più piccola. Nella scena con una CollisionShape3D figlia, oppure dal codice:
 ##
-##   var z := ZonaRegista.crea(&"rapide", Vector3(30, 2, 60), Vector3(24, 8, 40), 5.0)
+##   var z := ZonaRegista.crea(&"rapide", Vector3(30, 2, 60), Vector3(24, 8, 40))   # tensione: da curva.json
 ##   z.famiglie = [&"posa", &"suono", &"acqua"]
 ##   add_child(z)                                  # centro e misure nello spazio del genitore
 ##
@@ -28,11 +28,19 @@ extends Area3D
 @export var lampade_sacrificabili: Array[NodePath] = []
 
 
-static func crea(nome: StringName, centro: Vector3, misure: Vector3, tensione_voluta := 4.0) -> ZonaRegista:
+static func crea(nome: StringName, centro: Vector3, misure: Vector3, tensione_voluta := -1.0) -> ZonaRegista:
 	var z := ZonaRegista.new()
 	z.id = nome
 	z.name = "ZonaRegista_" + String(nome)
-	z.tensione = tensione_voluta
+	var c: Dictionary = Regista.curva.get("zone", {}).get(String(nome), {})
+	if tensione_voluta >= 0.0:
+		z.tensione = tensione_voluta
+	elif not c.is_empty():
+		z.tensione = c["tensione"][0]
+		z.tensione_fine = c["tensione"][1]
+		z.durata = (float(c["minuti"][1]) - float(c["minuti"][0])) * 60.0
+		z.colpo = StringName(c["colpo"])
+		z.riposo = c["riposo"]
 	z.position = centro
 	var forma := CollisionShape3D.new()
 	var b := BoxShape3D.new()

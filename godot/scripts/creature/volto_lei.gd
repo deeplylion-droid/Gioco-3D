@@ -80,7 +80,10 @@ func _vai(che: StringName, v: float, secondi: float) -> void:
 	_tw[che] = tw
 	tw.tween_method(func(x: float) -> void:
 		_val[che] = x
-		if is_instance_valid(_occhio):
+		# (col corpo vivo la pupilla e le vene le scrive CorpoLei, che ci somma lo stato e la luce)
+		if is_instance_valid(_medusa) and _medusa.vivo:
+			_medusa.vivo.volto[che] = x
+		elif is_instance_valid(_occhio):
 			_occhio.set_instance_shader_parameter(che, x), float(_val[che]), v, maxf(secondi, 0.01)).set_trans(Tween.TRANS_SINE)
 
 
