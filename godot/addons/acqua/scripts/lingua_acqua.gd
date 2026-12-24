@@ -54,6 +54,8 @@ var presenza := 0.0
 var raggio := RAGGIO_CE
 var arrivo := 0.0
 var fiato := 0.0
+## Quanto l'acqua intorno a lei è velata: resta piena finché è fuori, e nasconde da dove è salita.
+var velo := 0.0
 
 var _t := 0.0
 var _fase := 0.0
@@ -106,6 +108,7 @@ func _process(delta: float) -> void:
 ## Il tempo che passa nello stato di adesso (staccato da _process: i test e gli scatti lo chiamano da sé).
 func avanza(delta: float) -> void:
 	_t += delta
+	velo = move_toward(velo, 0.0 if stato == Stato.CALMA else 1.0, delta / (SFUMA if stato == Stato.CALMA else APPARE))
 	var verso := 1.0
 	match stato:
 		Stato.CALMA:
@@ -246,6 +249,7 @@ func _bagnala(delta: float) -> void:
 func _scrivi() -> void:
 	var a := Vector4(punto.x, punto.z, raggio, presenza if attiva else 0.0)
 	var b := Vector4(arrivo, fiato, quota, _fase) if attiva else Vector4(0, 0, -1000, 0)
+	RenderingServer.global_shader_parameter_set("water_lei_velo", velo if attiva else 0.0)
 	if a != _ultimo_lei:
 		_ultimo_lei = a
 		RenderingServer.global_shader_parameter_set("water_lei", a)

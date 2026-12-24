@@ -14,6 +14,8 @@ global uniform vec4 water_lei;
 // Arrivo -1..1 (sopra zero gli anelli si chiudono su di lei, sotto si aprono), fiato trattenuto 0..1 (tutto lo
 // specchio), quota del suo pelo (m), fase degli anelli (rad).
 global uniform vec4 water_lei_stato;
+// Quanto l'acqua intorno a lei è velata (0..1): da quando c'è a quando torna la calma.
+global uniform float water_lei_velo;
 
 // 1 se quest'acqua (col pelo a questa quota) è la sua: la vasca al piano di sotto non risponde.
 float acqua_sua(float quota) {

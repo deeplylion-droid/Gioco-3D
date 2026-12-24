@@ -89,6 +89,24 @@ func _stanza(alta: float) -> void:
 
 func _giro(a: PackedStringArray, out: String) -> void:
 	_camera(Vector3(-1.7, 1.55, 2.9), Vector3(0.6, 0.4, -1.6)).make_current()
+	var modo := a[3] if a.size() > 3 else ""
+	if modo in ["canale", "bassa"]:
+		_acqua.visible = false
+		var mi := MeshInstance3D.new()
+		var pm := PlaneMesh.new()
+		pm.size = Vector2(8.0, 5.1)
+		pm.subdivide_width = 80
+		pm.subdivide_depth = 50
+		mi.mesh = pm
+		var mat: ShaderMaterial = load("res://addons/acqua/materials/%s.tres" % ("acqua_canale" if modo == "canale" else "acqua_bassa_veloce")).duplicate()
+		mat.set_shader_parameter(&"uv_metri", Vector2(8.0, 5.1))
+		if modo == "canale":
+			mat.set_shader_parameter(&"corrente", Vector2(-1.5, 0.0))
+			mat.set_shader_parameter(&"miccia", -1.0)
+		mi.material_override = mat
+		mi.position = Vector3(0, -0.12 if modo == "canale" else -1.24, -0.95)
+		add_child(mi)
+		WaterManager.unregister_body(_acqua)
 	var l: LinguaAcqua = WaterManager.lingua
 	l.set_process(false)
 	for q in (a[2] if a.size() > 2 else "calma,ce,arriva,specchio,esce").split(","):

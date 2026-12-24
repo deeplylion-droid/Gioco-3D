@@ -69,6 +69,7 @@ const GLOBALS := [
 	["water_glow_tex", RenderingServer.GLOBAL_VAR_TYPE_SAMPLER2D, null],
 	["water_glow_count", RenderingServer.GLOBAL_VAR_TYPE_INT, 0],
 	["water_onde_tex", RenderingServer.GLOBAL_VAR_TYPE_SAMPLER3D, "res://addons/acqua/textures/onde_3d.png"],
+	["water_lei_velo", RenderingServer.GLOBAL_VAR_TYPE_FLOAT, 0.0],
 	["water_rimbalzo_tex", RenderingServer.GLOBAL_VAR_TYPE_SAMPLER2D, null],
 	["water_mappa_tex", RenderingServer.GLOBAL_VAR_TYPE_SAMPLER2D, null],
 	["water_mappa_box", RenderingServer.GLOBAL_VAR_TYPE_VEC4, Vector4.ZERO],

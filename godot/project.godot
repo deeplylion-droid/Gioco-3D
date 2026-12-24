@@ -278,6 +278,10 @@ water_mappa_box={
 "type": "vec4",
 "value": Vector4(0, 0, 0, 0)
 }
+water_lei_velo={
+"type": "float",
+"value": 0.0
+}
 water_lei={
 "type": "vec4",
 "value": Vector4(0, 0, 1.7, 0)
