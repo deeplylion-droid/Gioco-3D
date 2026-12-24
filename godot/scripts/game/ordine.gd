@@ -1,8 +1,7 @@
 class_name OrdineSala
 extends Node3D
 ## Ha riordinato (docs/visione/reparti/sala.md, interventi 6 e 8). Prima del blackout la sala è una festa finita male, con metà
-## delle cartacce di un tempo; i fogli bianchi sono barchette di carta con la prua al mare, e una, arancione, va dalla parte
-## opposta. Al blackout, quando sei di sotto, qualcuno mette in ordine: per terra nemmeno un foglio (una pila sola,
+## delle cartacce di un tempo; la flotta di carta la mette racconto. Al blackout, quando sei di sotto, qualcuno mette in ordine: per terra nemmeno un foglio (una pila sola,
 ## pareggiata, con sopra una paperella perché non volino), la palma caduta in piedi, gli sdrai accatastati contro la porta
 ## da cui eri entrato e legati col cordone di velluto, con un fiocco. La piscina che avevi vuotato è piena fino all'orlo,
 ## e la flotta ci galleggia. Niente si muove mai con te davanti: succede tutto nel buio del blackout, dalla sala pompe.
@@ -27,7 +26,6 @@ const PISCINA := Rect2(-7.0, -13.2, 14.0, 18.2)
 const PELO := -0.14
 const RIVA := -12.65             # dove l'acqua finisce sulla spiaggia (z)
 const RIVA_MURO := -11.85        # fin dove si entra coi piedi: la strada della spiaggia (z -12,75) resta libera
-const BARCHE := 14
 
 @export var attivo := true
 @export var piena := true
@@ -37,7 +35,10 @@ const BARCHE := 14
 @export var polaroid: NodePath = ^"../../Polaroid/Polaroid05"
 
 var fatto := false
-var barche: Array[Node3D] = []
+var _flotta: MultiMeshInstance3D
+var _arancione: Node3D
+var _a_terra: Array[Transform3D] = []
+var _in_acqua: Array[Transform3D] = []
 var acqua: MeshInstance3D
 var _prima := {}            # nodo -> Transform3D
 var _spenti: Array[Node3D] = []
@@ -49,7 +50,6 @@ func _ready() -> void:
 	if not attivo:
 		return
 	_dimezza()
-	_flotta()
 	GameState.luci_cambiate.connect(_su_luci)
 	_su_luci.call_deferred(GameState.luci)
 
@@ -93,64 +93,46 @@ func _dimezza() -> void:
 
 # --- La flotta ---------------------------------------------------------------------------------
 
-## Le barchette di carta: stanno dove stavano dei fogli (posti già controllati), tutte con la prua a ovest, al mare; quella
-## arancione, davanti alla porta, va dalla parte opposta.
-func _flotta() -> void:
-	var mesh := mesh_barca()
-	var bianca := _carta(Color(0.80, 0.80, 0.76))
-	var arancio := _carta(Color(1.0, 0.36, 0.05))
-	var posti: Array[Vector3] = [Vector3(-1.75, 0.0, 15.6)]
-	var fogli := _dettagli(["det_foglio_3", "det_foglio_1"])
-	for g in fogli:
-		for t: Transform3D in (g.get_meta(&"trasformazioni") if g.has_meta(&"trasformazioni") else []):
-			var p := t.origin
-			if absf(p.y) < 0.02 and posti.size() < BARCHE and posti.all(func(q: Vector3) -> bool: return q.distance_to(p) > 2.2):
-				posti.append(p + Vector3(0.24, 0.0, 0.2))
-	for i in posti.size():
-		var b := MeshInstance3D.new()
-		b.name = "barchetta_%d" % i
-		b.mesh = mesh
-		b.material_override = arancio if i == 0 else bianca
-		b.gi_mode = GeometryInstance3D.GI_MODE_DISABLED
-		add_child(b)
-		b.global_transform = Transform3D(Basis(Vector3.UP, PI if i == 0 else 0.0).scaled(Vector3.ONE * 1.6), Vector3(posti[i].x, 0.0, posti[i].z))
-		barche.append(b)
+## La flotta di barchette di carta è di racconto (innesti/sala/30_racconto_flotta.tscn): qui, a piscina piena, la si mette in
+## acqua, sparsa, tutte ancora con la prua dalla stessa parte e l'arancione dall'altra.
+func _vara_la_flotta() -> void:
+	var livello := get_node_or_null(^"../..")
+	if livello == null:
+		return
+	_flotta = livello.find_child("Flotta", true, false) as MultiMeshInstance3D
+	_arancione = livello.find_child("BarchettaArancione", true, false) as Node3D
+	_a_terra.clear()
+	_in_acqua.clear()
+	if _flotta == null:
+		return
+	var caso := RandomNumberGenerator.new()
+	caso.seed = 11
+	var tr: Array = _flotta.get_meta(&"trasformazioni", [])
+	for i in tr.size():
+		_a_terra.append(tr[i])
+		var posto := Vector3.INF
+		for prova in 40:
+			var q := Vector3(caso.randf_range(-6.2, 6.2), PELO - 0.015, caso.randf_range(-10.6, 4.2))
+			if _in_acqua.all(func(t: Transform3D) -> bool: return t.origin.distance_to(q) > 0.95):
+				posto = q
+				break
+		if posto == Vector3.INF:
+			posto = Vector3(caso.randf_range(-6.2, 6.2), PELO - 0.015, caso.randf_range(-10.6, 4.2))
+		_in_acqua.append(Transform3D((tr[i] as Transform3D).basis, posto))
+	_flotta.custom_aabb = AABB(Vector3(-20, -1, -24), Vector3(40, 3, 44))
+	_flotta.set_meta(&"trasformazioni", _in_acqua.duplicate())
+	_muovi_flotta()
+	if _arancione:
+		_sposta(_arancione, Transform3D(_arancione.global_basis, Vector3(1.1, PELO - 0.015, -10.9)))
 
 
-static func _carta(c: Color) -> StandardMaterial3D:
-	var m := StandardMaterial3D.new()
-	m.albedo_color = c
-	m.roughness = 0.9
-	m.cull_mode = BaseMaterial3D.CULL_DISABLED
-	m.backlight_enabled = true
-	m.backlight = c * 0.5
-	return m
-
-
-## La barchetta che tutti hanno piegato da piccoli: scafo a doppia punta e vela in mezzo. Prua verso -X, 38 cm.
-static func mesh_barca() -> ArrayMesh:
-	var st := SurfaceTool.new()
-	st.begin(Mesh.PRIMITIVE_TRIANGLES)
-	var prua := Vector3(-0.125, 0.085, 0.0)
-	var poppa := Vector3(0.115, 0.078, 0.0)
-	for l in [-1.0, 1.0]:
-		var a := Vector3(-0.055, 0.0, 0.018 * l)      # la chiglia piatta
-		var b := Vector3(0.055, 0.0, 0.018 * l)
-		var c := Vector3(-0.018, 0.058, 0.043 * l)    # il bordo, che si allarga in mezzo
-		var d := Vector3(0.022, 0.058, 0.043 * l)
-		for tri in [[prua, a, c], [a, b, d], [a, d, c], [b, poppa, d]]:
-			_tri(st, tri, l > 0.0)
-		# la vela, piegata in due
-		_tri(st, [Vector3(-0.056, 0.036, 0.004 * l), Vector3(0.056, 0.036, 0.004 * l), Vector3(0.0, 0.122, 0.0)], l > 0.0)
-	_tri(st, [Vector3(-0.055, 0.0, -0.018), Vector3(0.055, 0.0, 0.018), Vector3(-0.055, 0.0, 0.018)], true)
-	_tri(st, [Vector3(-0.055, 0.0, -0.018), Vector3(0.055, 0.0, -0.018), Vector3(0.055, 0.0, 0.018)], true)
-	st.generate_normals()
-	return st.commit()
-
-
-static func _tri(st: SurfaceTool, t: Array, gira: bool) -> void:
-	for i in ([0, 2, 1] if gira else [0, 1, 2]):
-		st.add_vertex(t[i])
+func _muovi_flotta() -> void:
+	if _flotta == null or not is_instance_valid(_flotta):
+		return
+	for i in _in_acqua.size():
+		var t: Transform3D = _in_acqua[i]
+		var b := Basis(Vector3.RIGHT, 0.05 * sin(_t * 1.1 + i)) * Basis(Vector3.BACK, 0.06 * sin(_t * 0.9 + i * 1.7)) * t.basis
+		_flotta.multimesh.set_instance_transform(i, Transform3D(b, t.origin + Vector3(0.0, 0.006 * sin(_t * 1.4 + i * 1.3), 0.0)))
 
 
 # --- L'ordine ----------------------------------------------------------------------------------
@@ -303,10 +285,7 @@ func _riempi() -> void:
 	if c:
 		c.call(&"aggiungi_specchio", m)
 	_riva()
-	for i in barche.size():
-		var fila := i / 5
-		var q := Vector3(-4.6 + 2.2 * (i % 5) + 0.7 * (fila % 2), PELO - 0.02, 1.4 - 3.6 * fila + 0.5 * sin(i * 2.4))
-		_sposta(barche[i], Transform3D(barche[i].global_basis, q))
+	_vara_la_flotta.call_deferred()
 	# la Polaroid che non avevi preso l'ha ripescata lei: sull'orlo, asciutta
 	var p := get_node_or_null(polaroid) as Node3D
 	if p and is_instance_valid(p) and p.is_inside_tree() and p.global_position.y < -0.3:
@@ -344,6 +323,13 @@ func disfa() -> void:
 		if is_instance_valid(g):
 			g.visible = true
 	_spenti.clear()
+	if _flotta and is_instance_valid(_flotta) and not _a_terra.is_empty():
+		for i in _a_terra.size():
+			_flotta.multimesh.set_instance_transform(i, _a_terra[i])
+		_flotta.set_meta(&"trasformazioni", _a_terra.duplicate())
+	_a_terra.clear()
+	_in_acqua.clear()
+	_flotta = null
 	if acqua:
 		var c := get_node_or_null(campana)
 		if c:
@@ -354,14 +340,8 @@ func disfa() -> void:
 		_nuovi = null
 
 
-## Le barchette in acqua: dondolano col mare, e piano piano si girano tutte dalla parte di lei.
+## Le barchette in acqua dondolano col mare.
 func _process(delta: float) -> void:
-	if not fatto or acqua == null:
-		return
-	_t += delta * Nave.ritmo
-	for i in barche.size():
-		var b := barche[i]
-		var base := (_prima[b] as Transform3D).basis
-		b.global_basis = Basis(Vector3.RIGHT, 0.05 * sin(_t * 1.1 + i)) * Basis(Vector3.BACK, 0.06 * sin(_t * 0.9 + i * 1.7)) * base \
-				* Basis(Vector3.UP, 0.10 * sin(_t * 0.21 + i * 2.1))
-		b.global_position.y = PELO - 0.02 + 0.006 * sin(_t * 1.4 + i * 1.3)
+	if fatto and acqua != null and not _in_acqua.is_empty():
+		_t += delta * Nave.ritmo
+		_muovi_flotta()

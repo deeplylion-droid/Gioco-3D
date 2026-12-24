@@ -46,9 +46,8 @@ func _run() -> void:
 	for g in cartacce:
 		quante += (g as MultiMeshInstance3D).multimesh.instance_count if g is MultiMeshInstance3D else 1
 	check(quante > 120 and quante < 220, "prima: metà delle cartacce (%d)" % quante)
-	check(o.barche.size() >= 10, "la flotta: %d barchette" % o.barche.size())
-	var contro := o.barche.filter(func(b: Node3D) -> bool: return b.global_basis.x.dot(o.barche[1].global_basis.x) < 0.0)
-	check(contro.size() == 1, "tutte con la prua al mare, una dalla parte opposta")
+	var flotta := level.find_child("Flotta", true, false) as MultiMeshInstance3D
+	check(flotta != null and flotta.get_meta(&"trasformazioni").all(func(t: Transform3D) -> bool: return t.origin.y > -0.5), "la flotta è per terra")
 	var sdraio := level.find_child("ogg_lettino_plastica_25", true, false) as Node3D
 	var dove := sdraio.global_position
 	var fermo := (level.find_child("ogg_lettino_plastica_22", true, false) as Node3D).global_position
@@ -65,7 +64,7 @@ func _run() -> void:
 	check(su == 6, "sei sdrai contro la porta (%d)" % su)
 	check((level.find_child("ogg_lettino_plastica_22", true, false) as Node3D).global_position == fermo, "uno resta al suo posto")
 	check(cielo.palma_caduta.global_basis.y.normalized().dot(Vector3.UP) > 0.99, "la palma è in piedi")
-	check(o.barche.all(func(b: Node3D) -> bool: return b.global_position.y < 0.0), "la flotta galleggia nella piscina")
+	check(flotta.get_meta(&"trasformazioni").all(func(t: Transform3D) -> bool: return absf(t.origin.x) < 7.0 and t.origin.y < 0.0 and t.origin.z < 5.0), "la flotta galleggia nella piscina")
 	p.teleport(Vector3(-8.6, 0.05, -4.0))
 	p.rotation.y = -PI / 2.0
 	await _fisica(5)
