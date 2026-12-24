@@ -4,11 +4,9 @@ extends Control
 ## l'autoload Grafica: si applica subito e si salva in user://settings.cfg.
 ## Uso: var m := MenuOpzioni.new(); add_child(m)  (meglio dentro un CanvasLayer
 ## con layer 100, sopra il post-processing). Segnale "chiuso" quando si esce.
-## Lo stile è volutamente neutro: quello definitivo lo decide l'utente.
+## Lo stile è quello delle parole della nave (TreMani).
 
 signal chiuso
-
-const ACCENTO := Color(0.55, 0.78, 0.86)
 
 var _controlli := {}          # chiave -> controllo
 var _preset: OptionButton
@@ -33,7 +31,7 @@ func _ready() -> void:
 	centro.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	add_child(centro)
 	var pannello := PanelContainer.new()
-	pannello.custom_minimum_size = Vector2(780, 580)
+	pannello.custom_minimum_size = Vector2(880, 620)
 	centro.add_child(pannello)
 	var col := VBoxContainer.new()
 	col.add_theme_constant_override("separation", 12)
@@ -43,7 +41,8 @@ func _ready() -> void:
 	var titolo := Label.new()
 	# (solo «Opzioni»: nel menu ci sono anche i comandi e l'audio, collaudo della 0.3.22)
 	titolo.text = "Opzioni"
-	titolo.add_theme_font_size_override("font_size", 26)
+	titolo.add_theme_font_override("font", TreMani.oswald(600, 4))
+	titolo.add_theme_font_size_override("font_size", 32)
 	titolo.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	testa.add_child(titolo)
 	var lp := Label.new()
@@ -60,7 +59,7 @@ func _ready() -> void:
 	_automatico = Label.new()
 	_automatico.name = "SceltoInAutomatico"
 	_automatico.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
-	_automatico.add_theme_font_size_override("font_size", 15)
+	_automatico.add_theme_font_size_override("font_size", TreMani.MINIMO)
 	_automatico.modulate = Color(1, 1, 1, 0.7)
 	col.add_child(_automatico)
 	Lingua.segui(_automatico, _aggiorna_automatico)
@@ -90,8 +89,8 @@ func _ready() -> void:
 	_cursore(t, "Nitidezza FSR", "nitidezza_fsr", 0.0, 2.0, 0.05, "%d%%", 50.0, true)
 	_scelta(t, "Antialiasing", "antialiasing", ["No", "FXAA", "SMAA (nitido)", "TAA (morbido)", "MSAA 2×", "MSAA 4×", "MSAA 8×"])
 	_nota_aa = Label.new()
-	_nota_aa.add_theme_color_override("font_color", Color(0.65, 0.68, 0.7))
-	_nota_aa.add_theme_font_size_override("font_size", 14)
+	_nota_aa.add_theme_color_override("font_color", TreMani.CREMA_SPENTA)
+	_nota_aa.add_theme_font_size_override("font_size", TreMani.MINIMO)
 	_nota_aa.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	t.add_child(_nota_aa)
 	_scelta(t, "Qualità delle texture", "qualita_texture", ["Bassa", "Media", "Alta"])
@@ -345,62 +344,6 @@ func _aggiorna_automatico() -> void:
 		_automatico.text = tr("scelto in automatico: %s") % tr(auto.capitalize())
 
 
+## Il tema di tutto il gioco (TreMani): la mano della nave. Quello neutro della 0.6.1 è in scartati/tema_opzioni_061.gd.
 func _crea_tema() -> Theme:
-	var th := Theme.new()
-	th.default_font_size = 17
-	var p := StyleBoxFlat.new()
-	p.bg_color = Color(0.07, 0.075, 0.085, 0.96)
-	p.set_corner_radius_all(8)
-	p.set_content_margin_all(22)
-	p.border_color = Color(1, 1, 1, 0.06)
-	p.set_border_width_all(1)
-	th.set_stylebox("panel", "PanelContainer", p)
-	var tabp := StyleBoxFlat.new()
-	tabp.bg_color = Color(0.1, 0.105, 0.12)
-	tabp.set_corner_radius_all(6)
-	tabp.set_content_margin_all(16)
-	th.set_stylebox("panel", "TabContainer", tabp)
-	for stato in ["normal", "hover", "pressed", "focus", "disabled"]:
-		var b := StyleBoxFlat.new()
-		b.bg_color = Color(0.15, 0.16, 0.18) if stato != "hover" else Color(0.2, 0.22, 0.25)
-		if stato == "pressed":
-			b.bg_color = ACCENTO.darkened(0.55)
-		if stato == "focus":
-			b.bg_color = Color(0, 0, 0, 0)
-			b.border_color = ACCENTO
-			b.set_border_width_all(1)
-		b.set_corner_radius_all(5)
-		b.content_margin_left = 12
-		b.content_margin_right = 12
-		b.content_margin_top = 6
-		b.content_margin_bottom = 6
-		for tipo in ["Button", "OptionButton"]:
-			th.set_stylebox(stato, tipo, b)
-	var sel := StyleBoxFlat.new()
-	sel.bg_color = Color(0.1, 0.105, 0.12)
-	sel.border_color = ACCENTO
-	sel.border_width_bottom = 2
-	sel.set_content_margin_all(10)
-	th.set_stylebox("tab_selected", "TabContainer", sel)
-	var nosel := StyleBoxFlat.new()
-	nosel.bg_color = Color(0, 0, 0, 0)
-	nosel.set_content_margin_all(10)
-	th.set_stylebox("tab_unselected", "TabContainer", nosel)
-	th.set_stylebox("tab_hovered", "TabContainer", nosel)
-	th.set_color("font_selected_color", "TabContainer", Color.WHITE)
-	th.set_color("font_unselected_color", "TabContainer", Color(0.62, 0.65, 0.68))
-	th.set_color("font_color", "Label", Color(0.86, 0.88, 0.9))
-	var area := StyleBoxFlat.new()
-	area.bg_color = ACCENTO
-	area.content_margin_top = 3
-	area.content_margin_bottom = 3
-	area.set_corner_radius_all(3)
-	th.set_stylebox("grabber_area", "HSlider", area)
-	th.set_stylebox("grabber_area_highlight", "HSlider", area)
-	var bin := StyleBoxFlat.new()
-	bin.bg_color = Color(0.22, 0.23, 0.26)
-	bin.content_margin_top = 3
-	bin.content_margin_bottom = 3
-	bin.set_corner_radius_all(3)
-	th.set_stylebox("slider", "HSlider", bin)
-	return th
+	return TreMani.tema()

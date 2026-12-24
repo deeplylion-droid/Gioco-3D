@@ -44,6 +44,10 @@ window/stretch/aspect="expand"
 
 luci_bianche=0.4
 
+[gui]
+
+theme/custom="res://ui/tema/tema.tres"
+
 [input]
 
 move_forward={
