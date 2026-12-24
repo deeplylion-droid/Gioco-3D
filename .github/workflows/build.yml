@@ -167,15 +167,15 @@ jobs:
         run: |
           godot --headless --path godot --fixed-fps 60 --script res://tests/run.gd -- res://tests/test_regista_api.gd
           godot --headless --path godot --script res://tests/run.gd -- res://tests/test_ordini.gd
-      - name: La nave che respira (un angolo solo, cose appese, zone, fulmine, grande onda, il mare che trattiene il fiato)
-        if: steps.progetto.outputs.presente == 'si'
-        run: godot --headless --path godot --fixed-fps 60 --script res://tests/run.gd -- res://tests/test_nave.gd
       - name: La lingua dell'acqua (i cinque stati e i loro tempi, chi comanda, lo specchio vero di lei, la sua luce nel volume, le 12 masse d'acqua più vicine)
         if: steps.progetto.outputs.presente == 'si'
         run: godot --headless --path godot --fixed-fps 60 --script res://tests/run.gd -- res://tests/test_lingua_acqua.gd
           godot --headless --path godot --script res://tests/run.gd -- res://tests/test_regista_mente.gd
           godot --headless --path godot --fixed-fps 60 --script res://tests/run.gd -- res://tests/test_silenzio.gd
           godot --headless --path godot --fixed-fps 60 --script res://tests/run.gd -- res://tests/test_cerotti.gd
+      - name: La nave che respira (un angolo solo, cose appese, zone, fulmine, grande onda, il mare che trattiene il fiato)
+        if: steps.progetto.outputs.presente == 'si'
+        run: godot --headless --path godot --fixed-fps 60 --script res://tests/run.gd -- res://tests/test_nave.gd
       - name: Test del joypad in tutto il gioco (eventi finti; InputMap, ogni azione col giocatore vero, corsa a levetta premuta, sguardo con zona morta e curva, scambio di dispositivo dei tasti a schermo, scena di morte saltata con A)
         if: steps.progetto.outputs.presente == 'si'
         run: godot --headless --path godot --fixed-fps 60 --script res://tests/run.gd -- res://tests/test_joypad.gd
@@ -189,6 +189,16 @@ jobs:
       - name: Le tre mani dell'interfaccia (ogni schermata in due lingue e quattro formati, font, misure, bordi; disegni che si tracciano, accento, tema)
         if: steps.progetto.outputs.presente == 'si'
         run: godot --headless --path godot --fixed-fps 60 --script res://tests/run.gd -- res://tests/test_interfaccia_stile.gd
+      - name: La pausa in cui l'acqua sale (lei solo dopo il blackout e ai suoi tempi, Rimani una volta) e il pelo che s'inclina verso di lei
+        if: steps.progetto.outputs.presente == 'si'
+        run: |
+          godot --headless --path godot --fixed-fps 60 --script res://tests/run.gd -- res://tests/test_pausa_vetro.gd
+          godot --headless --path godot --fixed-fps 60 --script res://tests/run.gd -- res://tests/test_tubicino.gd
+      - name: A occhi chiusi (nessuna parola fra morte e ripartenza) e lo schermo vuoto (ogni aiuto ai suoi tempi)
+        if: steps.progetto.outputs.presente == 'si'
+        run: |
+          godot --headless --path godot --fixed-fps 60 --script res://tests/run.gd -- res://tests/test_palpebre.gd
+          godot --headless --path godot --fixed-fps 60 --script res://tests/run.gd -- res://tests/test_schermo_vuoto.gd
 
       - name: Cartelli d'aiuto e messaggi (il messaggio mai sotto un cartello, a 16:9, 16:10, 4:3 e 21:9, tastiera e joypad; tasti scuri sul cartello)
         if: steps.progetto.outputs.presente == 'si'

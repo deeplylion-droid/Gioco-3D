@@ -21,6 +21,8 @@ signal progresso(k: float)
 ## Colpito abbastanza: è fatta.
 signal riuscito
 
+const GRUPPO := &"bersagli_acqua"
+
 enum Classe { LIBERO, TOCCO, TENUTA, SFORZO }
 const LITRI := {Classe.LIBERO: 0.0, Classe.TOCCO: 0.5, Classe.TENUTA: 3.0, Classe.SFORZO: 8.0}
 
@@ -33,6 +35,8 @@ const LITRI := {Classe.LIBERO: 0.0, Classe.TOCCO: 0.5, Classe.TENUTA: 3.0, Class
 		set_physics_process(v != Classe.LIBERO)
 ## Litri persi al secondo quando non è colpito.
 @export var perdita := 1.0
+## Se più di zero, i litri che servono al posto di quelli della classe (solo per i bersagli già tarati).
+@export var litri_su_misura := 0.0
 ## Se falso l'acqua arriva (water_hit) ma non conta per il progresso.
 @export var attivo := true
 
@@ -55,6 +59,10 @@ func _init() -> void:
 	set_physics_process(false)
 
 
+func _enter_tree() -> void:
+	add_to_group(GRUPPO)
+
+
 func receive_water(amount: float, point: Vector3, direction: Vector3, mix := {}) -> void:
 	var a := amount * multiplier
 	total_received += a
@@ -73,12 +81,27 @@ func receive_water(amount: float, point: Vector3, direction: Vector3, mix := {})
 
 ## I litri che servono.
 func soglia() -> float:
-	return LITRI[classe]
+	return litri_su_misura if litri_su_misura > 0.0 else LITRI[classe]
 
 
 ## Da 0 a 1.
 func avanzamento() -> float:
-	return clampf(litri / soglia(), 0.0, 1.0) if classe != Classe.LIBERO else 0.0
+	return clampf(litri / soglia(), 0.0, 1.0) if classe != Classe.LIBERO else _dichiarato
+
+
+var _dichiarato := 0.0
+
+
+## Per chi tiene già il suo conto (una paratia che si apre a tempo, un pulsante che si rilascia): dice a che punto è, e
+## il mirino e RispostaBersaglio lo mostrano come per tutti gli altri. Con [member classe] LIBERO.
+func dichiara(k: float) -> void:
+	var prima := _dichiarato
+	_dichiarato = clampf(k, 0.0, 1.0)
+	fatto = _dichiarato >= 1.0
+	if _dichiarato != prima:
+		progresso.emit(_dichiarato)
+		if fatto:
+			riuscito.emit()
 
 
 ## Pronto a ricominciare (un pulsante che si può premere di nuovo).

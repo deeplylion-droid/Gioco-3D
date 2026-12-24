@@ -86,6 +86,13 @@ signal fermata(id: StringName, inizio: bool)
 ## B del coordinatore, 15 novembre: chi non lo respinge mai finisce il giro al terzo tentativo). Il conto non si
 ## azzera ripartendo dall'imbarco dopo un morso; si azzera all'approdo (e col suo checkpoint) e con la partita nuova.
 @export var morsi_per_giro := 2
+## Quante volte artiglia la ciambella (che perde aria e si abbassa di [member aria_artiglio] m) prima di mordere davvero. 0:
+## morde subito, com'era nella 0.6.1.
+@export var artigli_prima_del_morso := 0:
+	set(v):
+		artigli_prima_del_morso = v
+		_passa_allo_squalo()
+@export var aria_artiglio := 0.04
 ## Negli ultimi metri prima di un bivio lo squalo non comincia un attacco: un urto lì farebbe perdere il disco.
 @export var calmo_prima_del_bivio := 20.0
 
@@ -115,6 +122,8 @@ var squalo: Node3D:
 ## Quante volte lo squalo ha morso da quando si è saliti (per i test), e quante in questo giro (fino all'approdo).
 var morsi := 0
 var morsi_giro := 0
+## Quante artigliate dall'ultima ripartenza.
+var artigliate := 0
 
 var gambe: Node3D
 var _ciambella: Node3D
@@ -527,7 +536,7 @@ func _passa_allo_squalo() -> void:
 	if squalo == null or not is_instance_valid(squalo):
 		return
 	squalo.set(&"abilitato", squalo_attivo)
-	squalo.set(&"letale", squalo_letale and morsi_giro < morsi_per_giro)
+	squalo.set(&"letale", squalo_letale and morsi_giro < morsi_per_giro and artigliate >= artigli_prima_del_morso)
 	if not squalo_attivo:
 		squalo.call(&"ferma")
 
@@ -617,6 +626,7 @@ func _su_morso() -> void:
 	if not is_inside_tree():
 		return
 	_avviata = true
+	artigliate = 0
 	tratto = ripresa_tratto if ripresa_tratto else imbarco
 	s = ripresa_s if ripresa_tratto else 0.0
 	v = velocita
@@ -646,6 +656,21 @@ func _su_morso() -> void:
 func _su_urto() -> void:
 	_urto_durata = float(squalo.get(&"giro_urto")) if squalo and squalo.get(&"giro_urto") != null else 3.0
 	_urto = _urto_durata
+	if artigli_prima_del_morso > 0 and artigliate < artigli_prima_del_morso:
+		artiglia()
+
+
+## Le unghie bucano la ciambella: vero se tiene ancora, falso se è la volta buona e adesso deve mordere. Dopo
+## [member morsi_per_giro] morsi (regola B) non buca più niente: urta e basta.
+func artiglia() -> bool:
+	if not squalo_letale or morsi_giro >= morsi_per_giro:
+		return true
+	if artigliate >= artigli_prima_del_morso:
+		return false
+	artigliate += 1
+	perdi_aria(aria_artiglio)
+	_passa_allo_squalo()
+	return true
 
 
 # --- Checkpoint -------------------------------------------------------------------------------
@@ -663,6 +688,7 @@ func load_state(data: Dictionary) -> void:
 		giocatore.set_physics_process(true)
 		giocatore = null
 	aria_persa = 0.0
+	artigliate = 0
 	_fatte.clear()
 	ripresa_tratto = null
 	_azzera_dondolio()
