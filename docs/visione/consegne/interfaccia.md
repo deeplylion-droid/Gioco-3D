@@ -69,3 +69,15 @@
 - **Traguardi:** `Traguardi.dai(&"id")`, quante volte si vuole. **Aspettano le zone:** `ninna_nanna` (fiume o infermeria), `palmo` (tunnel),
   `in_posa` (torre). Per un negozio: `Traguardi.adattatore`.
 - **Diretta** (Opzioni, Gioco): angolo libero di 320×180, picchi a -6 dB, «Torno subito» in pausa. `Diretta.libero(misura)` dà il rettangolo.
+
+## Per la 0.8.0: cosa manca
+- **Riepilogo:** le foto devono essere tre (ieri, stanotte dalla torre, una ancora nera); oggi ci sono i due ritratti.
+- **Album:** la foto nera di racconto (`FotoNera`) in cima al mazzo, e «17 su 16» con la foto dal palco.
+- **Camera stagna:** pronta e provata, ma non è in nessuna zona. Tre traguardi (`ninna_nanna`, `palmo`, `in_posa`) aspettano le zone.
+- **Opzioni:** i modi del regista, «buio», ascolto, mono, colpi attenuati, contorni, pulci, riconoscimenti.
+- **Tasti:** coi joypad PlayStation i segni sono ancora quelli Xbox. `skip` (salta la scena) non si cambia.
+- **Non provato:** `test_joypad_giro` sulla sala intera dopo le ultime modifiche, scatti a 1080p e nel preset basso, costo su una scheda
+  vera, pacchetto esportato. Le lune sono state guardate in infermeria e al fiume, non nelle altre zone; al fiume finivano anche sulle casse
+  a listelli: ora si scartano, ma non è stato riscattato.
+- **Peso:** le immagini e i modelli nuovi stimati sui 3-4 MB nel pacchetto, contro 1 previsto. Da misurare sull'esportazione.
+- I testi nuovi stanno ancora in `lingue/testi.csv`, da spostare in `lingue/interfaccia.csv`.

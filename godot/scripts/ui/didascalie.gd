@@ -17,6 +17,9 @@ const SUONI := {
 	&"vinile_unghie": ["unghie sulla plastica", true], &"vinile_stride": ["plastica che stride", true],
 	&"onda_gonfia": ["l'acqua si gonfia", true], &"chiusa_colpi": ["colpi contro la paratia", true],
 	&"inseguimento_colpo": ["corri", true], &"jilly_richiamo": ["un richiamo", true],
+	&"lei_cucu": ["cucù", true], &"lei_fa_la_pompa": ["imita la pompa", true], &"lei_nocca": ["una nocca che bussa", true],
+	&"lei_tasta": ["dita che tastano", true], &"lei_sospiro": ["un sospiro", true], &"lei_visita": ["qualcuno canta, vicino", true],
+	&"lei_visita_breve": ["qualcuno canta, vicino", true],
 	# i bambini, lo squalo, le medusine
 	&"morso": ["un morso", true], &"stinger_bambini": ["risatine", true], &"passo_bambino_muta": ["passetti di plastica", true],
 	&"passo_agnellino": ["zoccoletti", true], &"zampette_condotto": ["zampette nel condotto", true],
