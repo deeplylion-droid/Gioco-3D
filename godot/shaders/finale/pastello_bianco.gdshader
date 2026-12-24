@@ -5,8 +5,8 @@ render_mode blend_mix, depth_draw_never, cull_back, shadows_disabled, specular_d
 uniform sampler2D disegno : source_color, filter_linear_mipmap_anisotropic, repeat_disable;
 /** la quota (m, mondo) a cui e' arrivata l'acqua che scende */
 uniform float fronte = 1000.0;
-varying vec3 wp;
 #include "res://addons/grafica/nave/nave_comune.gdshaderinc"
+varying vec3 wp;
 void vertex() { wp = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz; }
 void fragment() {
 	vec4 t = texture(disegno, UV);

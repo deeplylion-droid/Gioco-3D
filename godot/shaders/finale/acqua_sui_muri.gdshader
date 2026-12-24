@@ -4,8 +4,8 @@ shader_type spatial;
 render_mode blend_mix, depth_draw_never, cull_back;
 uniform float fronte = 1000.0;
 uniform float scorre = 0.0;
-varying vec3 wp;
 #include "res://addons/grafica/nave/nave_comune.gdshaderinc"
+varying vec3 wp;
 void vertex() { wp = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz; }
 void fragment() {
 	float l = wp.x + wp.z;
