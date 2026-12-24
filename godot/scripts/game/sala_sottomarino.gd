@@ -135,6 +135,16 @@ const GOMMONE_LATI := 12
 const CORDA_LUNGO := 2.2
 const CORDA_LASCO := 0.012
 
+## Le vetrate (squadra tunnel, build di stupore): [da s, a s], dove sopra il parapetto i muri e la volta sono di vetro e
+## fuori si vede il mare ([MareFuori]). Solo materiale: la collisione è la stessa. Vuoto: il tunnel tutto di mosaico
+## della 0.6.1. I bordi stanno sulla griglia delle sezioni (mezzi metri), così le sezioni non cambiano.
+static var vetrate: Array = [[33.5, 64.5], [168.5, 200.5], [222.5, 239.5], [393.5, 467.5], [486.5, 506.5]]
+## I tratti di muro che restano pieni dentro una vetrata, dove c'è appeso qualcosa: [da s, a s, lato].
+static var vetrate_piene: Array = [[188.5, 191.5, 1.0], [492.5, 495.5, 1.0]]
+## Quanto è alto il parapetto pieno sotto il vetro (m).
+const PARAPETTO := 0.8
+var mare: MareFuori
+
 var dati := {}
 var _asse: Array = []          ## [{s, pos, dir, ambiente}]
 var _s: PackedFloat32Array
@@ -414,6 +424,14 @@ func strati_riscaldamento() -> void:
 			Strati.metti(g, g.layers | EffettiInseguimento.STRATO_RISCALDA)
 
 
+func _mare_fuori() -> void:
+	mare = MareFuori.new()
+	mare.name = "MareFuori"
+	mare.sala = self
+	add_child(mare)
+	aggiungi_passi(mare.passi())
+
+
 func _passi() -> Array:
 	var out: Array = [_avvia_involucri]
 	var lung := lunghezza()
@@ -422,6 +440,8 @@ func _passi() -> Array:
 		var s1 := minf(s0 + PEZZO, lung)
 		out.append(_pezzo.bind(s0, s1))
 		s0 = s1
+	if not vetrate.is_empty():
+		out.append(_mare_fuori)
 	out.append(_testa)
 	out.append(_fine)
 	out.append(_luci)
@@ -719,6 +739,9 @@ func _pezzo(s0: float, s1: float) -> void:
 	nodo.name = "Tunnel_%03d" % int(s0 + TESTA)
 	add_child(nodo)
 	var st := {"mosaico": SurfaceTool.new(), "graniglia": SurfaceTool.new()}
+	if not vetrate.is_empty():
+		st["vetro"] = SurfaceTool.new()
+		st["guscio"] = SurfaceTool.new()
 	for k in st:
 		(st[k] as SurfaceTool).begin(Mesh.PRIMITIVE_TRIANGLES)
 	var sez := _sezioni(s0, s1)
@@ -754,14 +777,19 @@ func _pezzo_sezioni(pezzo: Dictionary, j0: int, j1: int) -> void:
 			var q := [_al(pa, ra, a[0]), _al(pa, ra, a[1]), _al(pb, rb, b[1]), _al(pb, rb, b[0])]
 			var v: Vector2 = a[3]
 			var verso := ra * v.x + Vector3.UP * v.y
-			_quad(st[a[2]], q, verso)
 			if a[4] != "gradino":
 				_facce_quad(facce, q)
+			if (a[4] == "muro" or a[4] == "volta") and st.has("vetro"):
+				_muro_o_vetro(st, a, m, q, verso)
+				continue
+			_quad(st[a[2]], q, verso)
 			# il retro, spesso [member spessore]: muri e volta pieni (con una faccia sola l'illuminazione globale
 			# passava attraverso e faceva macchie scure sulla volta)
 			if a[4] == "muro" or a[4] == "volta":
 				var vn := verso.normalized()
 				_quad(st[a[2]], [q[0] - vn * spessore, q[1] - vn * spessore, q[2] - vn * spessore, q[3] - vn * spessore], -vn)
+		if st.has("guscio"):
+			_pancia(st["guscio"], pa, ra, pb, rb, fondo_a(s), fondo_a(t))
 		# il gradino nella collisione: a spigoli vivi
 		for lato: float in [-1.0, 1.0]:
 			if _lato(m, lato)["crollo"]:
@@ -788,6 +816,64 @@ func _pezzo_sezioni(pezzo: Dictionary, j0: int, j1: int) -> void:
 			for pz in pezzi_bordo:
 				_quad(st["graniglia"], pz[0], pz[1])
 	pezzo["facce"] = facce
+
+
+## Vero se a [param m] il muro dal lato [param lato] (0: la volta) è di vetro.
+static func di_vetro(m: float, lato := 0.0) -> bool:
+	for v in vetrate:
+		if m > float(v[0]) and m < float(v[1]):
+			for p in vetrate_piene:
+				if lato == float(p[2]) and m > float(p[0]) and m < float(p[1]):
+					return false
+			return true
+	return false
+
+
+## Un pezzo di muro o di volta: pieno (mosaico dentro, il guscio di fuori), oppure di vetro sopra il parapetto.
+func _muro_o_vetro(st: Dictionary, a: Array, m: float, q: Array, verso: Vector3) -> void:
+	var vn := verso.normalized() * spessore
+	var lato := signf((a[0] as Vector2).x) if a[4] == "muro" else 0.0
+	if not di_vetro(m, lato):
+		_quad(st["mosaico"], q, verso)
+		_quad(st["guscio"], [q[0] - vn, q[1] - vn, q[2] - vn, q[3] - vn], -vn)
+		return
+	if a[4] == "volta":
+		_quad(st["vetro"], q, verso)
+		return
+	# il muro: pieno fino al parapetto, con la sua cimasa, poi il vetro
+	var h := piano + PARAPETTO
+	var alto := [q[0], q[1], q[2], q[3]]
+	var basso := [q[0], q[1], q[2], q[3]]
+	for i in 4:
+		if (q[i] as Vector3).y > h:
+			basso[i] = Vector3(q[i].x, h, q[i].z)
+		else:
+			alto[i] = Vector3(q[i].x, h, q[i].z)
+	_quad(st["vetro"], alto, verso)
+	_quad(st["mosaico"], basso, verso)
+	_quad(st["guscio"], [basso[0] - vn, basso[1] - vn, basso[2] - vn, basso[3] - vn], -vn)
+	var orlo: Array = []
+	for i in 4:
+		if (basso[i] as Vector3).y > h - 0.001:
+			orlo.append(basso[i])
+	if orlo.size() == 2:
+		_quad(st["graniglia"], [orlo[0] + vn * 0.08, orlo[1] + vn * 0.08, orlo[1] - vn, orlo[0] - vn], Vector3.UP)
+		var su := Vector3.UP * 0.05
+		_quad(st["graniglia"], [orlo[0] + vn * 0.08, orlo[1] + vn * 0.08, orlo[1] + vn * 0.08 - su, orlo[0] + vn * 0.08 - su], verso)
+
+
+## Il sotto del tunnel visto da fuori (dagli altri rami): una pancia liscia sotto le banchine e il canale.
+func _pancia(st: SurfaceTool, pa: Vector3, ra: Vector3, pb: Vector3, rb: Vector3, fa: float, fb: float) -> void:
+	var f := muro + spessore
+	var g := canale + 0.6
+	var pr := [[Vector2(-f, piano), Vector2(-g, -0.7), Vector2(-1, -1)], [Vector2(-g, -0.7), Vector2(g, -0.7), Vector2(0, -1)],
+			[Vector2(g, -0.7), Vector2(f, piano), Vector2(1, -1)]]
+	for z in pr:
+		var a: Vector2 = z[0]
+		var b: Vector2 = z[1]
+		var ya := func(v: Vector2, fo: float) -> Vector2: return v if v.y < -5.0 else Vector2(v.x, fo + v.y)
+		_quad(st, [_al(pa, ra, ya.call(a, fa)), _al(pa, ra, ya.call(b, fa)), _al(pb, rb, ya.call(b, fb)), _al(pb, rb, ya.call(a, fb))],
+				ra * (z[2] as Vector2).x + Vector3.UP * (z[2] as Vector2).y)
 
 
 ## La fine del pezzo [param pezzo]: le teste dei crolli, la porta, le mesh, il corpo e l'acqua.
@@ -825,8 +911,20 @@ func _pezzo_fine(pezzo: Dictionary) -> void:
 		var mi := MeshInstance3D.new()
 		mi.name = "struttura_" + k     # (architettura per il controllo di posizionamento: muri e pavimenti)
 		mi.mesh = (st[k] as SurfaceTool).commit()
-		mi.material_override = mat_mosaico if k == "mosaico" else mat_graniglia
+		if mi.mesh.get_surface_count() == 0:
+			mi.free()
+			continue
+		match k:
+			"mosaico": mi.material_override = mat_mosaico
+			"graniglia": mi.material_override = mat_graniglia
+			"vetro", "guscio":
+				mi.material_override = MareFuori.materiale(k)
+				mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+				mi.gi_mode = GeometryInstance3D.GI_MODE_DISABLED
+				mi.set_meta(&"voluto", "vetrata e guscio del tunnel: architettura")
 		nodo.add_child(mi)
+	if not vetrate.is_empty():
+		MareFuori.costole(self, nodo, s0, s1)
 	_corpo(nodo, facce)
 	_acqua(nodo, s0, s1)
 
@@ -2045,7 +2143,7 @@ func _lampada_gabbia(nodo: Node3D, s: float, lato: float) -> void:
 ## Un oblò sul muro (dal lato [param lato]) a [param s]: anello d'ottone e vetro col mare finto illuminato dietro,
 ## come nel fiume B; fa luce da sé (niente luce in più).
 func _oblo(nodo: Node3D, s: float, lato: float) -> void:
-	if s > lunghezza() - 1.0:
+	if s > lunghezza() - 1.0 or di_vetro(s, lato):
 		return
 	# (non dietro gli ostacoli di quella banchina: lì c'è il carico, il cancello...)
 	for o in ostacoli:
