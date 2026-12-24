@@ -1,0 +1,3 @@
+[[test]]
+nome = "Le tre mani dell'interfaccia (ogni schermata in due lingue e quattro formati, font, misure, bordi; disegni che si tracciano, accento, tema)"
+file = "test_interfaccia_stile.gd"

@@ -554,6 +554,7 @@ nome = "Primo uso degli effetti (niente blocchi) (Vulkan software)"
 file = "test_primo_uso.gd"
 fps = 0
 vulkan = true
+da_zero = true
 
 [[test]]
 nome = "Ingresso nella torre (niente blocchi) (Vulkan software)"

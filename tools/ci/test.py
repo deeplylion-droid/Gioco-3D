@@ -30,8 +30,8 @@ TEMPI = os.path.join(RADICE, "tools/ci/tempi.json")
 FUORI = os.path.join(ELENCO, "fuori_dalla_ci.txt")
 REGISTRI = os.environ.get("REGISTRI", os.path.join(RADICE, "build/registri"))
 LUCCHETTO = "/home/user/tools/render.lock"
-CHIAVI = {"nome", "file", "fps", "argomenti", "ambiente", "vulkan", "thread", "limite_minuti", "vietato", "subito", "comando"}
-LIMITE_MINUTI = 25       # un test che dura di più viene fermato e conta come fallito
+CHIAVI = {"nome", "file", "fps", "argomenti", "ambiente", "vulkan", "thread", "limite_minuti", "vietato", "subito", "da_zero", "comando"}
+LIMITE_MINUTI = 10       # un test che dura di più (o più di 4 volte il suo tempo solito) viene fermato e conta come fallito
 SECONDI_NUOVO = 45       # la stima per un test che non è ancora in tempi.json
 CI = os.environ.get("GITHUB_ACTIONS") == "true"
 
@@ -139,14 +139,18 @@ def esegui_uno(t):
     registro = os.path.join(REGISTRI, f"{t['id']}.log")
     if CI:
         # ogni test parte coi dati dell'utente vuoti: l'esito non dipende da quali test ha prima nel gruppo
-        shutil.rmtree(os.path.expanduser("~/.local/share/godot/app_userdata"), ignore_errors=True)
+        # (gli shader già compilati restano, come nella fila di prima: rifarli raddoppiava i test col renderer vero. Li vuole
+        # vuoti solo chi prova il primo avvio, «da_zero»)
+        for p in glob.glob(os.path.expanduser("~/.local/share/godot/app_userdata/*/*")):
+            if t.get("da_zero") or os.path.basename(p) != "shader_cache":
+                shutil.rmtree(p) if os.path.isdir(p) and not os.path.islink(p) else os.remove(p)
         if usa_vulkan(t):
             prepara_vulkan()
     pool = os.path.join(RADICE, "godot/override.cfg")
     if t.get("thread"):
         with open(pool, "w") as f:
             f.write(f"[threading]\n\nworker_pool/max_threads={t['thread']}\n")
-    limite = t.get("limite_minuti", LIMITE_MINUTI) * 60
+    limite = int(t["limite_minuti"] * 60 if "limite_minuti" in t else max(LIMITE_MINUTI * 60, t["secondi"] * 4))
     ambiente = {**os.environ, **{k: str(v) for k, v in t.get("ambiente", {}).items()}}
     inizio = time.monotonic()
     scaduto = False

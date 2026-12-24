@@ -31,6 +31,7 @@ Game="*res://scripts/game/game.gd"
 GameState="*res://scripts/game/game_state.gd"
 Audio="*res://addons/audio/audio.gd"
 Regista="*res://scripts/regia/regista.gd"
+Lei="*res://scripts/creature/mente_lei.gd"
 LuciBianche="*res://scripts/game/luci_bianche.gd"
 LuceDiLei="*res://scripts/luce/luce_di_lei.gd"
 RegiaLuce="*res://scripts/luce/regia_luce.gd"
@@ -46,6 +47,10 @@ window/stretch/aspect="expand"
 
 luci_bianche=0.4
 buio=1.0
+
+[gui]
+
+theme/custom="res://ui/tema/tema.tres"
 
 [input]
 
@@ -258,6 +263,18 @@ water_glow_count={
 "type": "int",
 "value": 0
 }
+water_onde_tex={
+"type": "sampler3D",
+"value": "res://addons/acqua/textures/onde_3d.png"
+}
+water_lei={
+"type": "vec4",
+"value": Vector4(0, 0, 1.7, 0)
+}
+water_lei_stato={
+"type": "vec4",
+"value": Vector4(0, 0, -1000, 0)
+}
 nave_giu={
 "type": "vec4",
 "value": Vector4(0, -1, 0, 0)
@@ -285,6 +302,10 @@ nave_richiamo={
 nave_onda={
 "type": "vec4",
 "value": Vector4(0, 0, 0, 0)
+}
+sup_qualita={
+"type": "int",
+"value": 2
 }
 
 [internationalization]

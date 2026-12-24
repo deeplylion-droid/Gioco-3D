@@ -40,7 +40,8 @@ Vale per tutte le squadre dal 24 dicembre 2026. Prima leggi questo, poi `DECISIO
 
 - Prima cosa: `bash tools/setup_ambiente.sh` (Vulkan software, Xvfb, Godot 4.7.2, Blender) in sottofondo. Fa anche l'importazione.
 - 4 core, 15 GB, nessuna scheda video. **Un solo processo pesante alla volta**: ogni Godot, Blender, import e test passa da
-  `flock /home/user/tools/render.lock`. Due insieme fanno riavviare la macchina.
+  `flock -o /home/user/tools/render.lock`. Due insieme fanno riavviare la macchina. La `-o` serve: senza, un Xvfb rimasto orfano si tiene il lock e
+  blocca tutta la coda (è successo il 24 dicembre). Se la coda è ferma e non gira nessun Godot, `cat /proc/locks` e `fuser` dicono chi lo tiene.
 - La sala principale intera non entra in memoria con le luci e la logica: si scatta per parti (`CLAUDE.md`, sezione Memoria).
 - Prove brevi: uno script di misura deve finire in circa un minuto; un ciclo «cambio, scatto, guardo» deve durare pochi minuti. Se
   dura di più, riduci la scena (scena di prova col solo pezzo che ti serve), la risoluzione o i fotogrammi di attesa.

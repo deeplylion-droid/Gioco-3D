@@ -1,6 +1,6 @@
 # La sala principale, prima e dopo il blackout
 
-Reparto `sala`, 24 dicembre 2026, sulla 0.6.1. Coordinate di Godot in metri: x est, y alto, z sud. Percorsi relativi a `godot/`. **(M)** misurato sugli scatti o letto nel codice; **(P)** provato oggi in Godot 4.7.2 con una sala di volumi grigi a misure vere; **(S)** stima, RTX 3060 a 1080p, preset alto. Taglie: S un file, M uno script e pochi modelli, L una squadra per una settimana. Prova, shader e scatti: `/tmp/claude-0/s/039842774802/scratchpad/sala/prova/` (`out1/`, `out2/`) e `sala/iride/`, da copiare in `tools/sala/` il primo giorno. Scritto dopo aver letto i ventitré reparti già consegnati: dove una cosa è loro, si cita e basta.
+Reparto `sala`, 24 dicembre 2026, sulla 0.6.1. Coordinate di Godot in metri: x est, y alto, z sud. Percorsi relativi a `godot/`. **(M)** misurato sugli scatti o letto nel codice; **(P)** provato oggi in Godot 4.7.2 con una sala di volumi grigi a misure vere; **(S)** stima, RTX 3060 a 1080p, preset alto. Taglie: S un file, M uno script e pochi modelli, L una squadra per una settimana. Prova, shader e scatti: `/tmp/claude-0/s/039842774802/scratchpad/sala/prova/` (`out1/`, `out2/`) e `sala/iride/`, da copiare in `tools/sala/` il primo giorno. Scritto dopo aver letto i venticinque reparti già consegnati: dove una cosa è loro, si cita e basta.
 
 ## 1. Diagnosi
 
@@ -63,7 +63,7 @@ Reparto `sala`, 24 dicembre 2026, sulla 0.6.1. Coordinate di Godot in metri: x e
 | +55 s | ultimo riparo | la luce che ti passa sulla testa | adesso è davanti |
 | +60 s | fossa | lei | il mare trattiene il fiato, o il regalo |
 | +2 min | spiaggia | due colori in fondo al nero | la stanza in ordine; le vetrate |
-| +7 min | portone | la tua ombra sul portone | ti volti |
+| +7 min | portone | la tua ombra sul portone | i giocattoli guardano in su. Guardi anche tu |
 
 ## 3. Interventi, in ordine di importanza
 
@@ -96,7 +96,7 @@ Reparto `sala`, 24 dicembre 2026, sulla 0.6.1. Coordinate di Godot in metri: x e
 
 ### 6. Ha riordinato · S · prima build
 - **Vivi.** C'è qualcosa che non va, e non è il buio. Per terra non c'è più un foglio. Stanno tutti in una pila sola, pareggiata, con sopra una paperella perché non volino. La palma caduta è in piedi. Gli sdrai non ci sono: sono tutti contro la porta da cui eri entrato, uno sull'altro, legati col cordone di velluto. Il cordone finisce in un fiocco.
-- **Come.** `scripts/game/ordine.gd`, una volta sola, al blackout, quando sei già di sotto: spegne i 343 pezzi di carta e piastrella e i 30 vetri, sposta sette sdrai a (0; 19,3), davanti alla saracinesca che `interni` (9) ha chiuso, mostra pila, fiocco e palma dritta, già posati e controllati. L'ottavo sdraio resta al suo posto, con sopra uno dei grandi di asciugamano di `interni`, di spalle. I giocattoli in fila sono di `jilly_mente`; i tre che avevi messo a posto tu sul fondo della piscina aprono la fila, ancora bagnati. Già nel primo atto le cartacce scendono da 343 a 170.
+- **Come.** `scripts/game/ordine.gd`, una volta sola, al blackout, quando sei già di sotto: spegne i 343 pezzi di carta e piastrella e i 30 vetri, sposta sette sdrai a (0; 19,3), davanti alla saracinesca che `interni` (9) ha chiuso, mostra pila, fiocco e palma dritta, già posati e controllati. L'ottavo sdraio resta al suo posto, con sopra uno dei grandi di asciugamano di `interni`, di spalle. I giocattoli in fila sono di `jilly_mente`; davanti a tutti ci sono i tre che avevi messo a posto tu sul fondo della piscina, ancora bagnati. Già nel primo atto le cartacce scendono da 343 a 170.
 - **Costo** meno di oggi. **Rischio** 1. **Prova** posizionamento nello stato nuovo; due scatti identici, prima e dopo. **Tocca** posto di sdrai, giocattoli e detriti. **Indietro** `ordine = false`.
 
 ### 7. Cinque isole, e il pesce che muore per ultimo · S (dentro l'intervento 3 di `luce`) · prima build
@@ -141,9 +141,10 @@ Reparto `sala`, 24 dicembre 2026, sulla 0.6.1. Coordinate di Godot in metri: x e
 - **Mezzo secondo prima che esca, tutto si spegne**, insieme allo specchio dell'acqua. Resta il faro del suo occhio. Stai in ombra.
 - Il nascondino di `jilly_mente` si spiega da solo, senza un disegno: la luce della stanza *è* la regola. Quando esce alla fossa la cupola resta accesa a metà e smette di respirare, per tutto il fiato trattenuto del mare. Poi un'ultima espirazione, otto secondi, dal bordo al centro. Buio, e solo temporale.
 
-**Ti guarda.** Quattro minuti dopo hai aperto il portone, le lampadine sono calde, hai finito. La tua ombra compare sul portone. Rosa, enorme. Ti volti. La sala è in ordine, i giocattoli in fila sono tutti girati verso di te. E in alto non c'è più una cupola: c'è un'**iride**. Larga ventisei metri, i costoloni sono le fibre, l'oculo nero è la pupilla. L'avevi sopra la testa dal primo minuto. La pupilla si stringe, si sposta, ti trova. Poi l'occhio si chiude, piano, come fanno i gatti quando ti vogliono bene. Per ultimo resta uno spicchio, una mezzaluna rosa larga venti metri: è il sorriso dello spot. Nero. Dietro di te, la torre.
+**Ti guarda.** Quattro minuti dopo hai aperto il portone, le lampadine sono calde, hai finito. La tua ombra compare sul portone. Rosa, enorme. Ti volti. La sala è in ordine, e i giocattoli in fila hanno tutti il naso in su. Guardi dove guardano loro. In alto non c'è più una cupola: c'è un'**iride**. Larga ventisei metri, i costoloni sono le fibre, l'oculo nero è la pupilla. L'avevi sopra la testa dal primo minuto. La pupilla si stringe, si sposta, ti trova. Giù nella piscina la lucina di lei si spegne di colpo: **si è nascosta anche lei**. Poi l'occhio si chiude, piano, come fanno i gatti quando ti vogliono bene. Per ultimo resta uno spicchio, una mezzaluna rosa larga venti metri, la stessa del sorriso dello spot. Nero. Dietro di te, la torre.
 
 - **Perché è giusta.** L'unica cosa che tutti ricordano di lei è l'occhio. Non serve un modello, non serve un salto sulla sedia: serve accorgersene. E si paga da sola, perché quella cupola il giocatore l'ha già guardata venti volte.
+- **Di chi è.** Il respiro era di lei. L'occhio, forse no. È l'anello di mezzo di una catena che tre reparti hanno scritto senza saperlo: minuto 9, qualcosa di più largo della cupola ci passa sopra (`apertura`); minuto 85, ci guarda dentro; minuto 102, lei si mette in mezzo (`tunnel_finale`, 4). Stessa iride, un include solo. **Perché regga, gli altri due occhi giganti vanno tolti:** quello nel mare, tre minuti dopo (`torre_inseguimento`, 4), e quello nella lente, un minuto prima (`regista`, colpo 9), che può fermarsi alla sala capovolta col puntino rosa. Quattro occhi in venti minuti sono un'abitudine; due, a diciassette minuti di distanza, sono una scoperta.
 - **Come.** Due `ShaderMaterial` al posto dei materiali di `sala_cupola_ferro` e `sala_cupola_vetro`, nessuna mesh nuova: tutto è calcolato dalla posizione nel mondo. **Un vetro solo per tre scene:** `cupola_campana.gdshader` di `apertura` ha già mare, campana e occhio; io ci aggiungo il lato di lei e le palpebre, e il ferro si spegne dentro la pupilla (nella loro prova l'anello dell'oculo si vede ancora). Li muove `scripts/game/campana.gd`, che legge fase, `punto_luce` e `vicinanza` da `Lei` di `jilly_mente` (oggi `AcquaDiLei`). Il motivo nel mondo: le radici di `materiali` (3.5) salgono dalla vasca lungo gli scivoli, e lungo ogni costolone c'è la canalina della condensa. Adesso ci corre la sua acqua.
 ```glsl
 vec2 q = wp.xz - vec2(0.0, -5.0);  float r = length(q) / 13.0;                    // 0 oculo, 1 bordo
@@ -157,7 +158,7 @@ EMISSION = rosa * dentro * mix(1.0, 0.18 + 2.6 * verso, attenta) * (0.22 + 0.95 
 - **I tempi.** A riposo un respiro ogni sei battiti, 6,5 s; nel nascondino dura quanto lei sta sotto, 2,4-3,2 s. Mai più di un respiro ogni 2,4 s, mai lampi: va bene anche con «riduci lampi». L'occhio: 0,8 s si apre, 1,2 ti trova, 1,6 si chiude, una volta sola per partita.
 - **Il suono.** Vetro strofinato, come un dito sull'orlo di un bicchiere: la prima nota della sigla. All'occhio, niente.
 - **Costo** 0,2 ms (S); a preset basso resta tutto, perché è un materiale. **Taglia** M. **Rischio** 3: può sembrare una discoteca. Fibre irregolari, bordo sporco, niente alone, energia mai oltre il rosa pieno; e a tre persone una domanda sola: «che cos'è?». **Prova** (P) la campana dalla serranda, `out2/4_serranda__respiro.png`: mediana 6,6, P95 33, 41% sotto 4, cioè classe B di `luce` tranne la strada; `test_campana.gd`: mai accesa prima del blackout, spenta mezzo secondo prima di ogni uscita, morta dopo l'occhio. **Tocca** niente di approvato: la cupola resta quella, col suo vetro e le lastre rotte. **Indietro** `campana = false`.
-- **La frase per Steam:** «Hai guardato in alto tutto il tempo. Anche lei ha guardato in basso.»
+- **La frase per Steam:** «Hai guardato in alto tutto il tempo. Qualcosa guardava in basso.»
 
 ## 5. Asset nuovi
 - **Blender:** `sala_vene.glb` (due scivoli, tiranti, flange, bocche spezzate) dagli script che ci sono; palma leggera e vaso; fiocco e cordone dai paletti di oggi; pila di fogli; paperella, sdraio, pallone, ciambella e orsacchiotto leggeri con le normali cotte da quelli di oggi.
@@ -168,16 +169,16 @@ EMISSION = rosa * dentro * mix(1.0, 0.18 + 2.6 * verso, attenta) * (0.22 + 0.95 
 - **apertura:** lo shader della cupola in comune; la traversata parte finiti i sei secondi di silenzio; la statua torna a guardare la porta. La cupola rosa è l'eco della sua: stesso vetro strofinato.
 - **luce:** la direzione e il passo della direzionale nella sala; il rosa della sala al buio sale da 15 a circa 30 di media, e resta classe B: il bianco è solo del tunnel. **atmosfera:** la colonna di (−6,8; 3,2) si ferma sul tubo; il fiato trattenuto tiene la cupola a metà.
 - **jilly_mente:** gli stati «sotto» e «fuori» del nascondino comandano la cupola; il giro comincia dallo scivolo, a +8,5 s invece di +7. **Due scene per lo stesso minuto alla fossa:** propongo il fiato trattenuto per chi è stato visto, il regalo per chi no.
-- **torre_inseguimento:** la `vetroresina` coi parametri della luce di lei visti da fuori; il mozzicone del rosso a (20; 8,6; −8). **jilly_corpo:** posa «scivolo» per l'ombra, braccia avanti. **bambini_squalo:** la pettinata; le statue voltate verso `punto_luce`.
+- **tunnel_finale:** la stessa iride in un include comune, e il minuto 102 come risposta all'85. **torre_inseguimento:** l'anello sul mare senza occhio; la `vetroresina` coi parametri della luce di lei visti da fuori; il mozzicone del rosso a (20; 8,6; −8). **jilly_corpo:** posa «scivolo» per l'ombra, braccia avanti. **bambini_squalo:** la pettinata; le statue voltate verso `punto_luce`.
 - **post_camera:** LUT e fuoco. **materiali:** il mazzo di mattonelle bagnate (3.4), foglie sporche, le radici che partono dalla vasca e salgono sugli scivoli. **acqua:** piscina a 14 × 18, scia meno piatta e più scura fra un respiro e l'altro. **interni:** la saracinesca che cade e un grande per lo sdraio.
-- **regista:** tredici secondi alla soglia senza eventi; nessun evento sotto il primo respiro e sotto l'occhio; `PosaAlternativa` per i giocattoli voltati. **audio:** eco, vetro strofinato, silenzio all'occhio. **meccaniche:** l'acqua fonda; la lanterna, che nel nero fra due respiri è l'unica luce tua. **mani:** niente braccia davanti all'occhio.
+- **regista:** tredici secondi alla soglia senza eventi; nessun evento sotto il primo respiro e sotto l'occhio; `PosaAlternativa` per i giocattoli col naso in su; il colpo 9 senza occhio. **audio:** eco, vetro strofinato, silenzio all'occhio. **meccaniche:** l'acqua fonda; la lanterna, che nel nero fra due respiri è l'unica luce tua. **mani:** niente braccia davanti all'occhio.
 - **tecnica:** interni e raccordo fuori dalla memoria **prima** di aggiungere; gli shader nel `RiscaldamentoShader`. **menu, racconto:** il titolo sotto la cupola resta innocente, l'occhio non si anticipa. **interfaccia:** niente. **zone:** niente.
 
 ## 7. Trappole
 1. **Alzare l'ambiente o aggiungere luci per far vedere.** Si gira la luna. Se non basta, si gira ancora.
 2. **La stanza rosa caramella.** Ci sono cascato io: con la sua luce nel tubo a 11 e la cupola accesa insieme, mediana 21 e 92% dei punti rosa (`out2/5b_ovest__vena.png`), e la paura se ne va. Una luce rosa alla volta: o la cupola, o lei. Al colmo del respiro mediana fra 5 e 8, mai oltre 10.
 3. **La cupola sempre accesa.** Vale perché per metà del tempo non c'è. E mai prima del blackout: nel primo atto è solo luna, e nella traversata la luce sta fuori dal vetro.
-4. **L'occhio due volte,** o prima, o annunciato da un suono. Una volta, e se non ti volti pazienza.
+4. **L'occhio due volte,** o prima, o annunciato da un suono, o spiegato. Una volta, e se non ti volti pazienza.
 5. **Lei intera nel tubo.** Solo ombra e luce. Se si conta un dito, è troppo.
 6. **Riempire l'aria.** Due tubi, cinque palme, otto colonne: basta. Niente nella striscia x −9…−7, niente davanti a Polaroid 8, D3 e insegna.
 7. **Muovere i ripari** mentre il giocatore ci sta dietro. Le cose si spostano solo quando è di sotto, o voltato.

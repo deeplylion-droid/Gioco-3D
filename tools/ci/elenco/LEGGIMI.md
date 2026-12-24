@@ -28,9 +28,10 @@ Facoltativi:
 | `ambiente` | variabili, `{ TORRE_TEMPI = "1" }` |
 | `vulkan` | `true`: col renderer vero (llvmpipe, 320x180); rosso anche con un `ERROR: BUG` del motore |
 | `vietato` | testi che non devono comparire nell'uscita, `["SCRIPT ERROR"]` |
-| `limite_minuti` | 25 se non scrivi niente: oltre, il test viene fermato ed è rosso |
+| `limite_minuti` | 10 se non scrivi niente (o quattro volte il suo tempo solito, se è di più): oltre, il test viene fermato ed è rosso |
 | `thread` | quanti thread ha il pool di Godot |
 | `subito` | `true`: controllo di pochi secondi, fatto subito dopo l'importazione, prima di tutti gli altri |
+| `da_zero` | `true`: parte senza nessuno shader già compilato, come un PC nuovo |
 | `comando` | un comando bash, al posto di `file` |
 
 Prima di consegnare, dalla radice del repository:

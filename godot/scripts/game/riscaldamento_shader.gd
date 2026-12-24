@@ -51,6 +51,9 @@ static func materiali() -> Array[Material]:
 		var m := load(p) as Material
 		if m and _modo(m) == Shader.MODE_SPATIAL:
 			out.append(m)
+	# le mani del giocatore (pelle, guanto, manica) e la lancia, che ha la profondità schiacciata come loro
+	for m in Corpo.materiali_campione():
+		out.append(m)
 	# la nebbia viola delle zone (infermeria, sala, tunnel): la nebbia e il colore sullo schermo
 	var nv := _nebbia_viola()
 	if nv:

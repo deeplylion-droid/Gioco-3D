@@ -1,0 +1,12 @@
+[[test]]
+nome = "Lei: l'API e il faro"
+file = "test_lei_api.gd"
+
+[[test]]
+nome = "Lei: duecento partite contro la sua mente"
+file = "test_mente_lei.gd"
+fps = 0
+
+[[test]]
+nome = "Lei ti cerca"
+file = "test_ti_cerca.gd"
