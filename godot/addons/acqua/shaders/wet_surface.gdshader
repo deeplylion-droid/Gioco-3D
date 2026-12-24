@@ -9,6 +9,7 @@ shader_type spatial;
 render_mode diffuse_burley;
 
 #include "res://addons/acqua/shaders/water_receiver.gdshaderinc"
+#include "res://addons/grafica/nave/nave_comune.gdshaderinc"
 
 group_uniforms materiale;
 uniform sampler2D albedo_tex : source_color, filter_linear_mipmap_anisotropic, repeat_enable;
@@ -121,6 +122,12 @@ void fragment() {
 	if (submerged) {
 		wet = 1.0;
 		puddle = 0.0;
+	}
+	// i muri che piangono (quanto lo dice la ZonaNave della stanza)
+	if (!submerged && nave_acqua.y > 0.0) {
+		vec2 velo = nave_velo(wp, ng, nave_acqua.y, length(fwidth(wp)));
+		wet = max(wet, velo.x);
+		n_world = normalize(n_world + vec3(0.0, velo.y * 0.9, 0.0));
 	}
 	// i materiali porosi si scuriscono di piu'; anche le piastrelle lucide, bagnate, si scuriscono
 	// un po' (velo d'acqua) e diventano molto piu' lucide

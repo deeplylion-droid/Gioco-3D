@@ -292,7 +292,7 @@ void vertex() {
 
 void fragment() {
 	vec3 wp = v_world;
-	float level = (MODEL_MATRIX * vec4(0.0, 0.0, 0.0, 1.0)).y;
+	float level = MODEL_MATRIX[3].y + nave_pendenza_acqua(wp.xz - onde_centro) * onde_pende;
 	vec3 cam = CAMERA_POSITION_WORLD;
 	vec3 to_frag = wp - cam;
 	float cam_dist = length(to_frag);

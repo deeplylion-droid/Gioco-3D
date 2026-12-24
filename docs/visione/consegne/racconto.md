@@ -6,3 +6,25 @@ Come si usano: `godot/scripts/racconto/LEGGIMI.md`. Scatti veri: `docs/visione/s
   a colori mancano treccia, fiocco e balena e c'è la testa quadrata: sei.
 - Le notti si contano una volta per partita: se passa mezzanotte, muro e riepilogo dicono lo stesso numero. Orologio assurdo: il giorno della build.
 - Entrano 5 MB in memoria video, nessuna luce, un disegno per segno. File comuni toccati: nessuno.
+
+## B. La foto nera
+`FotoNera` (`scripts/racconto/foto_nera.gd`), montata nella sala da `innesti/sala/50_racconto_foto.tscn`. Cresce con `LuceDiLei.vicinanza` oltre 0,5, col
+tetto della tappa (la zona la legge da `LutViva.nome`); chi si nasconde non resta indietro di più di due tappe; si salva coi checkpoint; una partita
+nuova riparte dal nero. Immagine resa dal motore con la barca e la stanza vere (`tests/squadre/racconto/rendi_foto.gd`, poi
+`assets_src/finale/foto_nera.py`): la gente ai lati è mossa e in ombra, senza visi. Stadi: `B_foto_nera_stadi.jpg`.
+**Manca:** la seconda foto (seconda partita) e la foto fra le dita al risveglio (`apertura`: `PrimaInquadratura.nuova()`). **Indietro:** `FotoNera.accesa = false`.
+
+## C. Il finale «Tutti giù per terra»
+`scripts/game/finale_culla.gd`, dodici fasi, ognuna si spegne con `FinaleCulla.spente`. Dal portello (`SalaSottomarino.finale_culla`) e da F9 «Finale, passo per
+passo». 90 s; chi non si sdraia arriva in fondo in 117 s. Scatti: `C_finale.jpg`.
+- Scelte: chi gioca sta a 4,1 m dal portello e non a 3,2 (fino a 3 m la stanza è un corridoio). Durante «giù tutti» gli occhi vanno da soli all'ombra piccola: è l'unica cosa che
+  nessuno deve perdere. L'occhio nella luna è l'iride della medusa. Nell'ultimo buio la mano di lei non si vede: si riaccende il segno al polso.
+- Finché il coro dei bambini non c'è, i quattro colorati sono il cubo e l'agnellino in prestito, con le pose fatte da codice (`PosaCoro`).
+- **Luci:** due omni/spot con ombra insieme al massimo (lanterna, lampada della barca; il flash quando le altre sono spente), una rosa senza ombra. **Memoria:** 9 MB.
+- **Indietro:** `finale_culla = false` ridà il finale della 0.6.1.
+- File di altri toccati: `sala_sottomarino.gd` (una chiamata e una funzione, da `tunnel`), `menu_prova.gd` (una voce F9), `test_finale_tunnel.gd` (una riga).
+
+## D. Sala e tecnici
+- Flotta: `innesti/sala/30_racconto_flotta.tscn`, 118 bianche e una arancione al posto dei fogli. **Manca:** che galleggino nella piscina al blackout.
+- Torta di sale: `TortaDiSale.nuova()`, il posto lo dà `sala`. Muro delle notti: `MuroNotti.nuovo(largo, alto)`, il muro lo dà `tecnici`.
+- **Manca:** le orme nei cinque posti.
