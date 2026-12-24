@@ -329,7 +329,7 @@ func kill_player(cause: StringName = &"generico") -> void:
 ## Dalla terza volta di fila allo stesso checkpoint lei non urla più: ti stringe e canta. Falso anche con
 ## [member morte_varia] spento (le morti della 0.6.1: intera la prima, breve dalla seconda in poi).
 func presa_dolce() -> bool:
-	return is_dying and morte_varia and last_death_cause == &"medusa" and morti_al_checkpoint >= 3
+	return is_dying and morte_varia and last_death_cause in [&"medusa", &"medusa_sotto"] and morti_al_checkpoint >= 3
 
 
 func _on_death_sequence_finished(_skipped: bool) -> void:

@@ -34,11 +34,11 @@ void fragment() {
 	NORMAL = rilievo(normalize(NORMAL), VERTEX, 0.0010 * goccia + 0.0022 * mazzi);
 	float buio = 1.0 - scurisci;
 	ALBEDO = col * buio;
-	ROUGHNESS = clamp(mix(0.55, 0.30, bagnato) + 0.12 * (t.b - 0.5) - 0.2 * goccia, 0.1, 1.0);
-	SPECULAR = 0.5 * buio * mix(0.35, 1.0, fondo);
+	ROUGHNESS = clamp(mix(0.58, 0.46, bagnato) + 0.12 * (t.b - 0.5) - 0.10 * goccia, 0.1, 1.0);
+	SPECULAR = 0.28 * buio * mix(0.35, 1.0, fondo);
 	AO = mix(0.35, 1.0, fondo);
 	AO_LIGHT_AFFECT = 0.4;
-	ANISOTROPY = 0.75; ANISOTROPY_FLOW = vec2(0.0, 1.0);
+	ANISOTROPY = 0.5; ANISOTROPY_FLOW = vec2(0.0, 1.0);
 	float b = battito(1.55);
 	float sotto = smoothstep(3.95, 3.45, r.y);
 	EMISSION = lei_rosa * luce * sotto * lungo * 0.045 * (0.3 + 1.4 * b) * buio;             // le punte prendono la luce della gola

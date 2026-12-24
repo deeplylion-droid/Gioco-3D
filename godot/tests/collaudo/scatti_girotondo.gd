@@ -57,6 +57,7 @@ func _run() -> void:
 		mi.material_override = mat
 		scena.add_child(mi)
 	var g := Girotondo.new()
+	g.ombra_di_lei = true
 	scena.add_child(g)
 	get_tree().root.add_child(scena)
 	get_tree().current_scene = scena

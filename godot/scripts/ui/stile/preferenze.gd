@@ -119,3 +119,8 @@ static func _avvisa() -> void:
 	_seguaci = _seguaci.filter(func(s): return is_instance_valid((s[0] as WeakRef).get_ref()))
 	for s in _seguaci:
 		(s[1] as Callable).call()
+
+
+## Nessuno segue più (all'uscita dal gioco: vedi Interfaccia).
+static func lascia_tutti() -> void:
+	_seguaci.clear()

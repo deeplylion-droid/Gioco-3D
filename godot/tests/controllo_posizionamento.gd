@@ -48,6 +48,8 @@ const ZONE := [
 	{"scena": "res://scenes/sala_principale.tscn", "zona": "sala", "stato": "galleggianti_1", "parti": GALLEGGIANTI},
 	{"scena": "res://scenes/sala_principale.tscn", "zona": "sala", "stato": "galleggianti_2", "parti": GALLEGGIANTI},
 	{"scena": "res://scenes/sala_principale.tscn", "zona": "sala", "stato": "galleggianti_3", "parti": GALLEGGIANTI},
+	# jilly-mente (24 dicembre): i sette giocattoli grandi in fila di «Ti cerca», dalla serranda alla fossa
+	{"scena": "res://scenes/sala_principale.tscn", "zona": "sala", "stato": "ti_cerca", "parti": ["Gioco/LeiSalaAlBuio/TiCerca"]},
 	# le stanze della Risalita si disegnano solo col giocatore vicino (risalita_gioco.gd): nei due stati si mostrano,
 	# come quando ci arriva (enigmi non risolti) e dopo (risolti)
 	{"scena": "res://scenes/sala_principale.tscn", "zona": "risalita", "stato": "risalita_arrivo", "parti": ["Risalita"]},
@@ -389,6 +391,13 @@ func _prepara(stato: String) -> void:
 				var n := int(stato.substr(stato.length() - 1))
 				if n < punti.size():
 					buio.call(&"prepara_uscita", punti[n], 0.0)
+			for i in 5:
+				await get_tree().physics_frame
+			return
+		"ti_cerca":
+			var buio := _radice.find_child("LeiSalaAlBuio", true, false) as LeiSalaAlBuio
+			if buio and buio.cerca:
+				buio.cerca.metti_la_fila(_radice)
 			for i in 5:
 				await get_tree().physics_frame
 			return

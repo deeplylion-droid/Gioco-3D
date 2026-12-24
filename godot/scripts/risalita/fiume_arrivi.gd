@@ -17,7 +17,7 @@ signal finito_arrivo(come: Arrivo, respinto: bool)
 
 const VUOTO := 8.0
 ## Il primo giro: tratto e metro di ogni arrivo.
-const PRIMO_GIRO := [[&"Giusto1", 1.5, Arrivo.SOTTO], [&"Giusto1", 16.0, Arrivo.MANO], [&"Giusto2", 1.0, Arrivo.DIETRO],
+const PRIMO_GIRO := [[&"Giusto1", 1.5, Arrivo.SOTTO], [&"Giusto1", 17.96, Arrivo.MANO], [&"Giusto2", 1.0, Arrivo.DIETRO],
 	[&"Giusto2", 22.0, Arrivo.DAVANTI]]
 ## Quanto pesa la mano (gradi), quanto aspetta prima di artigliare (s), quanto getto la stacca (s).
 const MANO_GRADI := 9.0
@@ -85,6 +85,10 @@ func _physics_process(delta: float) -> void:
 	if not attivi or fiume == null or not fiume.a_bordo() or not fiume.squalo_attivo or fiume._nel_nero:
 		return
 	var sq := squalo()
+	if fiume.tratto.uscita and in_corso < 0:
+		if sq and sq.stato == SqualoFiume.Stato.SEGUE:
+			sq.ferma()
+		return
 	if sq and sq.stato == SqualoFiume.Stato.SEGUE:
 		# (gli attacchi li decide questo nodo; finché segue è sott'acqua e non si vede)
 		sq._prossimo = 1000.0

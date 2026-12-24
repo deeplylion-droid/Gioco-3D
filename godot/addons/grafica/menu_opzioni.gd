@@ -49,6 +49,7 @@ const SPIEGA := {
 	"getto": ["Tieni premuto, o premi una volta per cominciare e una per smettere.", 0],
 	"aspira": ["Tieni premuto, o premi una volta per cominciare e una per smettere.", 0],
 	"movimento_testa": ["Il passo, i colpi e la corsa che muovono la vista. A zero la vista sta ferma.", 0],
+	"scia_tubi": ["La vista che si allunga nei tubi e nelle cadute.", 0],
 	"movimento_mani": ["Quanto dondola quello che tieni in mano.", 0],
 	"movimento_nave": ["Quanto si vede il mare: l'acqua, le lampade, le catene. Un terzo resta sempre.", 0],
 	"gocce": ["Le gocce d'acqua sugli occhi. Vanno sempre dalla sua parte.", 0],
@@ -292,6 +293,7 @@ func _scheda_comodita(t: VBoxContainer) -> void:
 	_cursore(t, "Movimento della testa", "movimento_testa", 0, 100, 5, "%d%%")
 	_cursore(t, "Movimento delle mani", "movimento_mani", 0, 100, 5, "%d%%")
 	_cursore(t, "Movimento della nave", "movimento_nave", 0, 100, 5, "%d%%")
+	_spunta(t, "Scia nei tubi", "scia_tubi")
 	_cursore(t, "Gocce sugli occhi", "gocce", 0, 100, 5, "%d%%")
 	_cursore(t, "Bordi scuri", "bordi", 0, 100, 5, "%d%%")
 	_spunta(t, "Riduci i lampi (fotosensibilità)", "riduci_lampi")

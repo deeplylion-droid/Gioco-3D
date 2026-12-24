@@ -34,6 +34,24 @@ MODELLI = {
         prompt='Old theatre ultraviolet blacklight fixture: a long rectangular black metal housing with one thick dark violet '
                'fluorescent tube and side barn doors, two hanging brackets on top. Realistic.',
         texture='Chipped black painted metal, dust, rust at the edges, dark violet glass tube.' + NIENTE, polycount=8000),
+    'jilly_ombrelli': dict(
+        prompt='A homemade giant jellyfish puppet built by children: a transparent plastic dome umbrella as the bell, long pink rubber '
+               'hoses and swim noodles hanging as tentacles, one big beach ball as a single eye under the umbrella, two tentacles '
+               'forward like arms holding a small metal watering can. Standing upright on a hidden pole. Realistic.',
+        texture='Clear yellowed plastic umbrella, faded pink rubber hoses, white and pink beach ball with a painted iris, twine, tape, '
+                'dirty and wet.' + NIENTE, polycount=22000),
+    'piscinetta': dict(
+        prompt='Small round inflatable kiddie paddling pool with three stacked rings, half deflated, full of still water, a rubber duck '
+               'and a sponge floating. Realistic.',
+        texture='Faded turquoise and white vinyl, mildew, murky water.' + NIENTE, polycount=9000),
+    'tavola_colazione': dict(
+        prompt='Long low children table made from a surfboard laid on two crates, with seven mismatched toy tea cups on saucers and a '
+               'teapot, cookies made of wet sand on plates. Realistic.',
+        texture='Faded painted surfboard, chipped enamel cups of different colors, wet sand, grime.' + NIENTE, polycount=15000),
+    'sole_cartone': dict(
+        prompt='A big smiling-free cardboard sun prop cut by children: flat corrugated cardboard disc with triangular rays, painted with '
+               'thick yellow and orange brush strokes, hung from two strings. Realistic.',
+        texture='Corrugated cardboard, thick yellow and orange poster paint, water stains, peeling.' + NIENTE, polycount=4000),
     'barattolo_luce': dict(
         prompt='A footlight made by a child: an open tin can lying tilted on the ground with a small light bulb inside, the wire '
                'coming out of the back, tied with twine to a small wooden block. Realistic.',
