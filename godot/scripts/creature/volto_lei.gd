@@ -80,7 +80,7 @@ func _vai(che: StringName, v: float, secondi: float) -> void:
 	_tw[che] = tw
 	tw.tween_method(func(x: float) -> void:
 		_val[che] = x
-		# (col corpo vivo la pupilla e le vene le scrive CorpoVivo, che ci somma lo stato e la luce)
+		# (col corpo vivo la pupilla e le vene le scrive CorpoLei, che ci somma lo stato e la luce)
 		if is_instance_valid(_medusa) and _medusa.vivo:
 			_medusa.vivo.volto[che] = x
 		elif is_instance_valid(_occhio):

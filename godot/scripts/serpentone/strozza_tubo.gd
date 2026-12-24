@@ -2,7 +2,7 @@ class_name StrozzaTubo
 extends SkeletonModifier3D
 ## Lei nel tubo (docs/visione/reparti/torre_inseguimento.md, intervento 2): è una medusa, si strizza. Ogni osso si
 ## calcola lungo la linea del tubo: distesa in avanti, la testa alzata verso di te, la campana schiacciata dietro come un
-## tappo di gelatina, le mani che si tirano avanti sulle pareti una alla volta, otto nastri che strisciano avanti
+## tappo di gelatina, le mani che si tirano avanti sulle pareti una alla volta, due nastri che strisciano avanti
 ## attaccati alla plastica e gli altri dietro. Niente esce mai da [constant R_MAX] dall'asse.
 ## In fondo allo scivolo ([constant Modo.APERTE]) è dritta, china in avanti, a braccia aperte.
 ##
@@ -15,8 +15,8 @@ const R_MAX := 0.70
 ## Quote della mesh ferma (m): il collo e il perno della testa.
 const Y_COLLO := 3.51
 const DITA := ["pollice", "indice", "medio", "anulare", "mignolo"]
-## I nastri (tentacoli lunghi) che strisciano avanti; gli altri vanno indietro.
-const AVANTI := [1, 2, 3, 4, 5, 6, 8, 10]
+## I due nastri che strisciano avanti, attaccati alla parete; gli altri vanno indietro.
+const AVANTI := [2, 5]
 
 var modo := Modo.TUBO
 var binario: BinarioTubo
@@ -324,7 +324,7 @@ func _nastro_tubo(t: int, c: PackedInt32Array) -> void:
 			# avanti: esce dalla campana, si apre sulla parete e striscia fin davanti alla testa. Mai sul fondo (l'acqua) né
 			# davanti al viso
 			a = _angolo_avanti(t) + sin(tempo * 1.3 + t * 2.1 + k * 0.6) * 0.07 * minf(k, 3.0)
-		var r := lerpf(0.52 if davanti else 0.40, R_MAX - 0.03, smoothstep(0.0, 1.5, k))
+		var r := lerpf(0.52 if davanti else 0.40, 0.752 if davanti else R_MAX - 0.03, smoothstep(0.0, 1.5, k))
 		var fx := _t(x)
 		punti.append(_asse(x) + (fx.x * sin(a) - fx.y * cos(a)) * r)
 		if k < c.size():
@@ -343,7 +343,7 @@ func _nastro_tubo(t: int, c: PackedInt32Array) -> void:
 		rag = (rag - y0 * rag.dot(y0)).normalized()
 		var da := Basis(y0.cross(rag), y0, rag)
 		# (davanti più stretti: devono lasciar vedere il viso)
-		var largo := lerpf(0.55, 0.38, minf(k / 5.0, 1.0)) if davanti else 0.8
+		var largo := lerpf(0.75, 0.22, minf(k / 8.0, 1.0)) * (1.0 + 0.25 * sin(k * 1.9 + t)) if davanti else 0.8
 		var a_ := Basis(df.cross(fuori) * largo, df, fuori * largo)
 		_d[o] = _porta(_bind[o].origin, punti[k], a_ * da.inverse())
 
@@ -352,10 +352,10 @@ func _s_di(_punto: Vector3, xr: float, davanti: bool, k: int) -> float:
 	return xr + k * 0.37 * verso * (1.0 if davanti else -1.0)
 
 
-## Gli otto nastri davanti si spartiscono la parete, col fondo libero.
+## I due nastri davanti: uno a destra in alto, uno a sinistra.
 func _angolo_avanti(t: int) -> float:
 	var k := AVANTI.find(t)
-	return lerpf(0.75, TAU - 0.75, (k + 0.5) / AVANTI.size())
+	return [2.2, 4.75][k]
 
 
 # --- in fondo, a braccia aperte -------------------------------------------------------------------------

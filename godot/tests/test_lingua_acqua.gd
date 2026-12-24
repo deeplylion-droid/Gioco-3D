@@ -20,6 +20,7 @@ func _run() -> void:
 	_cam.make_current()
 	_stati()
 	await _specchio_vero()
+	await _doppio()
 	await _masse()
 	print("RISULTATO: %d controlli ok, %d falliti" % [_ok, _no])
 	get_tree().quit(1 if _no > 0 else 0)
@@ -122,6 +123,57 @@ func _specchio_vero() -> void:
 	await get_tree().process_frame
 	check(LinguaAcqua.stato_adesso() == S.CALMA, "senza di lei l'acqua è calma")
 	w.queue_free()
+	await get_tree().process_frame
+
+
+func _doppio() -> void:
+	print("Nell'acqua succede prima")
+	var w := WaterBody.new()
+	w.size = Vector2(8, 8)
+	w.level = 0.0
+	w.bottom = -2.0
+	w.capture_env_cubemap = false
+	w.style = load("res://addons/acqua/presets/stile_3_scura.tres")
+	add_child(w)
+	var q := Marker3D.new()
+	add_child(q)
+	var s := AcquaDiLei.new()
+	s.punti_uscita = [q]
+	add_child(s)
+	s.set_physics_process(false)
+	s._assicura_lei()
+	s._punto = q
+	_cam.global_position = Vector3(0, 1.6, 3)
+	_cam.cull_mask = 0xFFFFF
+	var suoi := get_tree().get_nodes_in_group(MedusaAffacciata.GRUPPO_LEI).size()
+	s.fase = AcquaDiLei.Fase.ARRIVA
+	for i in 5:
+		await get_tree().process_frame
+	var d: DoppioAcqua = WaterManager.lingua.doppio
+	check(d != null and d.in_corso, "all'inizio dell'avviso il riflesso la mostra già")
+	check(not s._lei.visible, "e lei, sopra l'acqua, non c'è")
+	check(_cam.cull_mask & DoppioAcqua.STRATO == 0 and d.camera.cull_mask == DoppioAcqua.STRATO,
+			"la copia la vede solo la camera dello specchio")
+	var fuori := 0
+	for n in d._copia.find_children("*", "VisualInstance3D", true, false):
+		if n.layers != DoppioAcqua.STRATO:
+			fuori += 1
+	check(fuori == 0, "nessun pezzo della copia, lampada compresa, su altri strati")
+	check(get_tree().get_nodes_in_group(MedusaAffacciata.GRUPPO_LEI).size() == suoi, "nessuno la conta come un'altra lei")
+	check(is_equal_approx(d.camera.global_position.y, -_cam.global_position.y), "la camera è speculare rispetto al pelo")
+	s.fase = AcquaDiLei.Fase.ESCE
+	for i in 20:
+		await get_tree().process_frame
+	check(not d.in_corso and d.viewport.render_target_update_mode == SubViewport.UPDATE_DISABLED,
+			"quando esce davvero il doppio svanisce e non costa più niente")
+	w.style = load("res://assets/pozze_colorate/acqua_rosa.tres")
+	s.fase = AcquaDiLei.Fase.ARRIVA
+	for i in 3:
+		await get_tree().process_frame
+	check(not d.in_corso, "nelle pozze opache niente riflesso")
+	s.queue_free()
+	w.queue_free()
+	await get_tree().process_frame
 	await get_tree().process_frame
 
 

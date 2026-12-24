@@ -235,6 +235,7 @@ func _su_colpo() -> void:
 	_avvio = 1.0
 	_spruzzava = true
 	_suona(&"lancia_colpo")
+	RegiaCamera.colpo(Vector3.BACK, 0.6, 1.0)
 	Vibrazione.vibra(0.35, 0.8, 0.09, "colpo")
 
 
@@ -705,10 +706,6 @@ func _aggiorna_sensazioni(spruzza: bool, aspira: bool, delta: float) -> void:
 	var vm: Node3D = pack.get(&"view_model")
 	var caricando := _carica > 0.0
 	_scossa_k = move_toward(_scossa_k, 1.0 if spruzza else (0.5 if aspira or caricando else 0.0), delta * 6.0)
-	if _cam:
-		# La camera non trema (DECISIONI, 19): il colpo le dà una spinta sola, in su, e torna.
-		_cam.h_offset = 0.0
-		_cam.v_offset = _colpo * _colpo * sin(_colpo * PI) * 0.03
 	if vm == null:
 		return
 	# Rinculo all'avvio: la lancia scatta indietro e in su, poi torna.

@@ -3,7 +3,7 @@
 Branch `lavoro/jilly-corpo`. Scatti in `docs/visione/scatti/jilly-corpo/`. Come si rifà il modello: `godot/assets/models/medusa/LEGGIMI.md`, in cima.
 
 ## Il corpo vivo
-- Un materiale solo per tutti i suoi corpi (`*_bagnata.tres`); i numeri li muove `CorpoVivo` (`medusa.vivo`): `stato(&"tenera", 1.5)`,
+- Un materiale solo per tutti i suoi corpi (`*_bagnata.tres`); i numeri li muove `CorpoLei` (`medusa.vivo`): `stato(&"tenera", 1.5)`,
   `mette(&"luce", 0.9, 1.0)` e `lascia(&"luce")`, `pupilla_a(0.5)`, `abbaglio` (0-1, quanta luce ha nell'occhio), `galleggia` (0-1, capelli sott'acqua).
   Stati: `bambola`, `curiosa`, `tenera`, `affamata`, `furiosa`. Segue l'umore di `Lei`, tranne la furia; `segue_umore = false` per comandarla.
 - **La furia si tiene per il tunnel e per la presa che uccide** (`attacca()` la mette da sola). È una mia scelta, da confermare.

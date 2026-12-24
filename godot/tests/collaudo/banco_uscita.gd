@@ -69,7 +69,7 @@ func _riflesso(s: AcquaDiLei, q: Marker3D, out: String) -> void:
 	_camera(Vector3(-0.9, 1.6, 2.35), Vector3(0.4, -0.1, -1.0)).make_current()
 	s.chiama(q)
 	var t := 0.0
-	for quando in [0.4, 1.2, 2.2, 3.2, 3.45, 3.75]:
+	for quando in [1.0, 2.2, 3.45]:
 		while t < quando:
 			t += 1.0 / 60.0
 			await get_tree().process_frame

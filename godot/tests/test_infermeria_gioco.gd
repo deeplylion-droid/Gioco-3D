@@ -74,15 +74,17 @@ func _run() -> void:
 	Input.action_release(&"spray")
 	await _secondi(0.3)
 	check(inter.powered and neg.e_acceso(), "colpito l'interruttore, il negatoscopio si accende")
-	check(bool(inf.get(&"porta_nord_aperta")) and anta.rotation_degrees.y > 1.0 and anta.rotation_degrees.y < 179.0,
-		"e la porta nord comincia ad aprirsi da sola (anta a %.0f gradi)" % anta.rotation_degrees.y)
+	# (in due tempi dal 24 dicembre: il pulsantone la apre di un palmo, sulla catenella; la keycard la spalanca)
+	check(anta.rotation_degrees.y > 1.0, "e la porta nord comincia ad aprirsi da sola (anta a %.0f gradi)" % anta.rotation_degrees.y)
 	check(int(Audio.conteggio.get(&"porta_ponte_apre", 0)) == suoni_porta + 1, "col suono della porta del ponte")
 	await _secondi(3.0)
-	check(absf(anta.rotation_degrees.y - 180.0) < 0.5, "fino ad aprirsi contro il muro (anta a %.1f gradi)" % anta.rotation_degrees.y)
+	check(not bool(inf.get(&"porta_nord_aperta")) and absf(anta.rotation_degrees.y - 14.0) < 0.5,
+		"e si ferma di un palmo, sulla catenella (anta a %.1f gradi)" % anta.rotation_degrees.y)
+	check((inf.get_node(^"Catenella") as Node3D).visible, "la catenella si vede")
 	p.teleport(inf.to_global(Vector3(-2.2, 0.0, -2.2)), 0.0, 0.0)
 	await _secondi(0.2)
 	await _cammina_verso(fuori, 3.0)
-	check(inf.to_local(p.global_position).z < -3.4, "e adesso si passa (il giocatore arriva a z %.2f)" % inf.to_local(p.global_position).z)
+	check(inf.to_local(p.global_position).z > -3.25, "e non si passa ancora (il giocatore si ferma a z %.2f)" % inf.to_local(p.global_position).z)
 	check(neg.gruppi_visibili().is_empty(), "senza radiografia non si vedono puntini")
 	await _secondi(0.1)
 	check(String(GameState.snapshot.get("checkpoint", "")).ends_with("DopoLuce"), "checkpoint dopo la luce")
@@ -176,6 +178,11 @@ func _run() -> void:
 	check(absf(sportello.rotation.y - CassaforteRotelle.APERTO) < 0.01,
 		"lo sportello arriva aperto con la fine del cigolio (%.2f rad)" % sportello.rotation.y)
 	check(await _usa(keycard), "guardando la keycard la si prende con E")
+	await _secondi(3.0)
+	check(bool(inf.get(&"porta_nord_aperta")) and absf(anta.rotation_degrees.y - 180.0) < 0.5,
+		"presa la keycard la porta nord si spalanca (anta a %.1f gradi)" % anta.rotation_degrees.y)
+	check(int(Audio.conteggio.get(&"porta_ponte_apre", 0)) == suoni_porta + 2, "col suo suono")
+	check((neg.get_node(^"Lastra_pugno") as Node3D).visible, "e l'ultimo posto sullo schermo non è più vuoto")
 	check(polaroid.photo == 11 and polaroid.get_texture() != null, "è la Polaroid vera della pecora (P11)")
 	var h: float = preload("res://tests/polaroid_libere.gd").appoggio(get_tree().current_scene, polaroid)
 	check(h >= -0.002 and h <= 0.012, "appoggiata sul fondo della cassaforte (%.1f cm)" % (h * 100.0))
@@ -202,10 +209,17 @@ func _run() -> void:
 	anta = inf.get(&"_anta_nord") as Node3D
 	check(bool(inf.get(&"porta_nord_aperta")) and anta and absf(anta.rotation_degrees.y - 180.0) < 0.5,
 		"la porta nord è già aperta, senza riaprirsi (anta a %.1f gradi)" % (anta.rotation_degrees.y if anta else -1.0))
-	check(int(Audio.conteggio.get(&"porta_ponte_apre", 0)) == suoni_porta + 1, "e senza suono")
+	check(int(Audio.conteggio.get(&"porta_ponte_apre", 0)) == suoni_porta + 2, "e senza suono")
+	# (adesso la porta è aperta: si passa)
+	p.teleport(inf.to_global(Vector3(-2.2, 0.0, -2.2)), 0.0, 0.0)
+	await _secondi(0.2)
+	await _cammina_verso(inf.to_global(Vector3(-2.2, 0.0, -4.0)), 2.0)
+	check(inf.to_local(p.global_position).z < -3.3, "e si passa (il giocatore arriva a z %.2f)" % inf.to_local(p.global_position).z)
 	var kc := inf.get_node_or_null(^"Keycard")
 	check(p.has_item(&"keycard") and (kc == null or kc.is_queued_for_deletion()), "la keycard è nell'inventario e non più nella cassaforte")
 
+	# (l'arco intero dell'anta si prova col pulsantone, come prima dei due tempi: la strada dell'anta è la stessa)
+	(load("res://scripts/risalita/infermeria_gioco.gd") as GDScript).set(&"due_tempi", false)
 	print("7. Il giocatore fermo dove gira l'anta della porta nord quando colpisce il pulsantone (collaudo di ambienti-1)")
 	for punto: Vector2 in PUNTI_ARCO:
 		get_tree().change_scene_to_file(SCENA)

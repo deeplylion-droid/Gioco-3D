@@ -2,7 +2,7 @@
 
 Ogni gesto è una fila di pose chiave (corpo, testa, polsi o polpastrello, mani, dita) con i suoi tempi; fra una e l'altra si va in curva,
 e le parti non arrivano insieme: prima la testa, poi la destra, la sinistra 0,12 s dopo. Oltre alle ossa escono le curve di
-palpebra e sorriso (le legge CorpoVivo) e i segni coi tempi, che finiscono anche in godot/assets/lei/gesti.json.
+palpebra e sorriso (le legge CorpoLei) e i segni coi tempi, che finiscono anche in godot/assets/lei/gesti.json.
 
 Famiglia BORDO: la posa «affacciata». Origine del modello come quella; pelo dell'acqua a 0,88, bordo a 0,93, fra 1,95 e 2,30 m davanti.
 Famiglia PRESA: dritta davanti a te; dove sta la tua testa lo dice «occhi» in gesti.json (spazio di Godot: y in alto, z davanti a lei).

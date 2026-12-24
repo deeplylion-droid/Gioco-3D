@@ -88,7 +88,7 @@ var _logo_mat: ShaderMaterial
 var _fasci: Array[ShaderMaterial] = []
 var _pulviscolo: ShaderMaterial
 var _t := 0.0
-var vivo: CorpoVivo
+var vivo: CorpoLei
 var _accesa := false
 var _faretto_occhio: SpotLight3D
 var _posto := Transform3D.IDENTITY
@@ -300,9 +300,10 @@ func _vene_di_lei() -> void:
 		return
 	_posto = statua.global_transform
 	statua.idle_channel_light = MenuRegia.CAMPANA_SPENTA
-	# lo stesso corpo di tutto il gioco (CorpoVivo): sul piedistallo è una bambola, con l'acqua addosso è viva
+	# lo stesso corpo di tutto il gioco (CorpoLei): sul piedistallo è una bambola, con l'acqua addosso è viva
 	vivo = statua.vivo
 	if vivo:
+		vivo.segue_umore = false      # (qui la regia è del titolo, non della sua mente)
 		vivo.stato(&"bambola", 0.01)
 		vivo.mette(&"luce", 0.0, 0.01)
 	var ten := _materiale_tentacoli()

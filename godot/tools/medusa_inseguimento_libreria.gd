@@ -82,7 +82,7 @@ func _init() -> void:
 
 
 ## Quello che i gesti (tools/blender/medusa_gesti.py) portano in più: la campana schiacciata sott'acqua (famiglia «bordo»), la palpebra
-## e il sorriso (proprietà di CorpoVivo), i segni coi tempi (marcatori dell'animazione).
+## e il sorriso (proprietà di CorpoLei), i segni coi tempi (marcatori dell'animazione).
 func _gesto(ap: AnimationPlayer, a: Animation, an: Dictionary, fps: float) -> void:
 	if an.get("famiglia", "") == "bordo":
 		var src := ap.get_animation(&"affacciata")
@@ -104,7 +104,7 @@ func _gesto(ap: AnimationPlayer, a: Animation, an: Dictionary, fps: float) -> vo
 		if not an.has(cosa):
 			continue
 		var v := a.add_track(Animation.TYPE_VALUE)
-		a.track_set_path(v, NodePath("CorpoVivo:%s_clip" % cosa))
+		a.track_set_path(v, NodePath("CorpoLei:%s_clip" % cosa))
 		var prima := -1.0
 		var c: Array = an[cosa]
 		for k in c.size():

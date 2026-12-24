@@ -17,6 +17,7 @@ varying vec3 v_n;
 varying vec3 v_q;
 varying vec3 v_m;
 varying vec4 v_bordi;
+varying vec3 v_col;
 
 void vertex() {
 	v_p = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
@@ -24,6 +25,7 @@ void vertex() {
 	v_q = VERTEX;
 	v_m = NORMAL;
 	v_bordi = CUSTOM0;
+	v_col = COLOR.rgb;
 }
 
 void fragment() {
@@ -34,7 +36,7 @@ void fragment() {
 	if (proiezione == 2) {
 		T = (INV_VIEW_MATRIX * vec4(TANGENT, 0.0)).xyz;
 		B = (INV_VIEW_MATRIX * vec4(BINORMAL, 0.0)).xyz;
-		uv = UV;
+		uv = UV * uv_metri;
 	} else {
 		vec3 q = proiezione == 1 ? v_q : v_p;
 		sup_assi(proiezione == 1 ? v_m : ng, T, B);
@@ -49,6 +51,9 @@ void fragment() {
 		sup_pannelli(s, passo_pannelli, quota_giunto, bombatura);
 	} else {
 		sup_strato(s, vec2(0.0));
+	}
+	if (usa_vertici) {
+		s.alb *= v_col;
 	}
 	sup_mani(s);
 	sup_mare(s);

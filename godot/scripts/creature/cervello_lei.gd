@@ -59,6 +59,8 @@ class Lettura:
 	var zona: StringName = &""
 	## Adesso non può (bambino in vista, scena scritta, mani occupate, un'altra lei, pompe spente).
 	var bloccata := false
+	## Qui viene solo quando crede di essere sola (la sala dopo la fossa): i rumori e il silenzio non la chiamano.
+	var solo_sole := false
 	## Il Regista lascia passare una carta (Regista.chiedi).
 	var permesso := true
 	## Il Regista è nel respiro: passa solo una scena da sola.
@@ -274,7 +276,7 @@ func passo(dt: float, l: Lettura) -> Array[Dictionary]:
 		Stato.ASCOLTA:
 			if attenzione < TORNA_ALTROVE:
 				_metti(Stato.ALTROVE)
-			elif attenzione >= VIENE and _puo(l):
+			elif attenzione >= VIENE and _puo(l) and not l.solo_sole:
 				return _vieni(l, &"rumore")
 			else:
 				return _da_lontano(l)
@@ -371,7 +373,7 @@ func _da_lontano(l: Lettura) -> Array[Dictionary]:
 		var o := _vai_da_sola(l)
 		if not o.is_empty():
 			return o
-	if tempo - maxf(ultima_uscita, 0.0) >= SILENZIO_VISITA and tempo - ultima_attenzione >= 45.0 and l.permesso and _puo(l) and umore != Umore.BAMBOLA:
+	if tempo - maxf(ultima_uscita, 0.0) >= SILENZIO_VISITA and tempo - ultima_attenzione >= 45.0 and not l.solo_sole and l.permesso and _puo(l) and umore != Umore.BAMBOLA:
 		var o := _vieni(l, &"visita")
 		if not o.is_empty():
 			return o

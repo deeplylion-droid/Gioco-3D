@@ -739,6 +739,56 @@
   "lufs": -21.4,
   "lufs_max": -17.0
  },
+ "effetti/gomma_cade_01": {
+  "file": "res://audio/effetti/gomma_cade_01.ogg",
+  "canali": 1,
+  "durata": 5.115,
+  "loop": false,
+  "fonte": "sintesi",
+  "nota": "la mente di lei (24 dicembre), sintesi del progetto: un gonfiabile grande che cade",
+  "lufs": -22.0,
+  "lufs_max": -14.7
+ },
+ "effetti/gomma_cade_02": {
+  "file": "res://audio/effetti/gomma_cade_02.ogg",
+  "canali": 1,
+  "durata": 5.115,
+  "loop": false,
+  "fonte": "sintesi",
+  "nota": "la mente di lei (24 dicembre), sintesi del progetto: un gonfiabile grande che cade",
+  "lufs": -22.0,
+  "lufs_max": -13.3
+ },
+ "effetti/gomma_cigola": {
+  "file": "res://audio/effetti/gomma_cigola.ogg",
+  "canali": 1,
+  "durata": 4.495,
+  "loop": false,
+  "fonte": "sintesi",
+  "nota": "la mente di lei (24 dicembre), sintesi del progetto: vinile che cigola nel gesto",
+  "lufs": -32.0,
+  "lufs_max": -21.6
+ },
+ "effetti/gomma_striscia": {
+  "file": "res://audio/effetti/gomma_striscia.ogg",
+  "canali": 1,
+  "durata": 5.515,
+  "loop": false,
+  "fonte": "sintesi",
+  "nota": "la mente di lei (24 dicembre), sintesi del progetto: un gonfiabile grande che striscia",
+  "lufs": -25.0,
+  "lufs_max": -18.4
+ },
+ "effetti/gomma_tocca": {
+  "file": "res://audio/effetti/gomma_tocca.ogg",
+  "canali": 1,
+  "durata": 4.435,
+  "loop": false,
+  "fonte": "sintesi",
+  "nota": "la mente di lei (24 dicembre), sintesi del progetto: una paperella che saltella",
+  "lufs": -28.9,
+  "lufs_max": -16.2
+ },
  "effetti/gonfiabile_colpito": {
   "file": "res://audio/effetti/gonfiabile_colpito.ogg",
   "canali": 1,
@@ -1489,6 +1539,16 @@
   "lufs": -30.9,
   "lufs_max": -26.0
  },
+ "giocatore/fiato_scappa": {
+  "file": "res://audio/giocatore/fiato_scappa.ogg",
+  "canali": 1,
+  "durata": 0.95,
+  "loop": false,
+  "fonte": "sintesi",
+  "nota": "",
+  "lufs": -21.2,
+  "lufs_max": -17.0
+ },
  "giocatore/getto_su_gomma_01": {
   "file": "res://audio/giocatore/getto_su_gomma_01.ogg",
   "canali": 1,
@@ -2059,6 +2119,16 @@
   "lufs": null,
   "lufs_max": -24.0
  },
+ "giocatore/tanica_bussa": {
+  "file": "res://audio/giocatore/tanica_bussa.ogg",
+  "canali": 1,
+  "durata": 0.5,
+  "loop": false,
+  "fonte": "sintesi",
+  "nota": "",
+  "lufs": null,
+  "lufs_max": -20.8
+ },
  "giocatore/torcia_accesa": {
   "file": "res://audio/giocatore/torcia_accesa.ogg",
   "canali": 1,
@@ -2319,6 +2389,196 @@
   "lufs": -23.6,
   "lufs_max": -19.0
  },
+ "infermeria/applauso_bagnato": {
+  "file": "res://audio/infermeria/applauso_bagnato.ogg",
+  "canali": 2,
+  "durata": 4.2,
+  "loop": false,
+  "fonte": "sintesi",
+  "nota": "tre battute, lente",
+  "lufs": -25.3,
+  "lufs_max": -16.0
+ },
+ "infermeria/lei_nocca_01": {
+  "file": "res://audio/infermeria/lei_nocca_01.ogg",
+  "canali": 2,
+  "durata": 1.0,
+  "loop": false,
+  "fonte": "sintesi",
+  "nota": "bussa da sotto il pavimento",
+  "lufs": -28.9,
+  "lufs_max": -20.0
+ },
+ "infermeria/lei_nocca_02": {
+  "file": "res://audio/infermeria/lei_nocca_02.ogg",
+  "canali": 2,
+  "durata": 1.0,
+  "loop": false,
+  "fonte": "sintesi",
+  "nota": "bussa da sotto il pavimento",
+  "lufs": -28.0,
+  "lufs_max": -20.0
+ },
+ "infermeria/lei_nocca_03": {
+  "file": "res://audio/infermeria/lei_nocca_03.ogg",
+  "canali": 2,
+  "durata": 1.0,
+  "loop": false,
+  "fonte": "sintesi",
+  "nota": "bussa da sotto il pavimento",
+  "lufs": -27.9,
+  "lufs_max": -20.0
+ },
+ "infermeria/lei_tasta_01": {
+  "file": "res://audio/infermeria/lei_tasta_01.ogg",
+  "canali": 1,
+  "durata": 0.95,
+  "loop": false,
+  "fonte": "sintesi",
+  "nota": "il palmo che cerca",
+  "lufs": -25.9,
+  "lufs_max": -19.0
+ },
+ "infermeria/lei_tasta_02": {
+  "file": "res://audio/infermeria/lei_tasta_02.ogg",
+  "canali": 1,
+  "durata": 0.95,
+  "loop": false,
+  "fonte": "sintesi",
+  "nota": "il palmo che cerca",
+  "lufs": -26.6,
+  "lufs_max": -19.0
+ },
+ "infermeria/lei_tasta_03": {
+  "file": "res://audio/infermeria/lei_tasta_03.ogg",
+  "canali": 1,
+  "durata": 0.95,
+  "loop": false,
+  "fonte": "sintesi",
+  "nota": "il palmo che cerca",
+  "lufs": -24.6,
+  "lufs_max": -19.0
+ },
+ "infermeria/lei_tasta_04": {
+  "file": "res://audio/infermeria/lei_tasta_04.ogg",
+  "canali": 1,
+  "durata": 0.95,
+  "loop": false,
+  "fonte": "sintesi",
+  "nota": "il palmo che cerca",
+  "lufs": -26.6,
+  "lufs_max": -19.0
+ },
+ "infermeria/lei_visita": {
+  "file": "res://audio/infermeria/lei_visita.ogg",
+  "canali": 2,
+  "durata": 8.2,
+  "loop": false,
+  "fonte": "sintesi",
+  "nota": "La visita, 6,3 s",
+  "lufs": -13.2,
+  "lufs_max": -2.7
+ },
+ "infermeria/lei_visita_breve": {
+  "file": "res://audio/infermeria/lei_visita_breve.ogg",
+  "canali": 2,
+  "durata": 1.9,
+  "loop": false,
+  "fonte": "sintesi",
+  "nota": "dalla seconda morte",
+  "lufs": -8.8,
+  "lufs_max": -3.0
+ },
+ "infermeria/orecchio_cuore_loop": {
+  "file": "res://audio/infermeria/orecchio_cuore_loop.ogg",
+  "canali": 1,
+  "durata": 4.615,
+  "loop": true,
+  "fonte": "sintesi",
+  "nota": "il cuore dell'agnellino",
+  "lufs": -26.9,
+  "lufs_max": -20.0
+ },
+ "infermeria/orecchio_nenia": {
+  "file": "res://audio/infermeria/orecchio_nenia.ogg",
+  "canali": 2,
+  "durata": 6.5,
+  "loop": false,
+  "fonte": "sintesi",
+  "nota": "la sigla dietro il muro",
+  "lufs": -24.0,
+  "lufs_max": -18.8
+ },
+ "infermeria/orecchio_stoffa_loop": {
+  "file": "res://audio/infermeria/orecchio_stoffa_loop.ogg",
+  "canali": 1,
+  "durata": 7.0,
+  "loop": true,
+  "fonte": "sintesi",
+  "nota": "ovatta e mare",
+  "lufs": -28.0,
+  "lufs_max": -18.4
+ },
+ "infermeria/pozza_mi": {
+  "file": "res://audio/infermeria/pozza_mi.ogg",
+  "canali": 2,
+  "durata": 4.2,
+  "loop": false,
+  "fonte": "sintesi",
+  "nota": "nota di vetro delle pozze",
+  "lufs": -32.3,
+  "lufs_max": -26.0
+ },
+ "infermeria/pozza_re": {
+  "file": "res://audio/infermeria/pozza_re.ogg",
+  "canali": 2,
+  "durata": 4.2,
+  "loop": false,
+  "fonte": "sintesi",
+  "nota": "nota di vetro delle pozze",
+  "lufs": -34.6,
+  "lufs_max": -26.0
+ },
+ "infermeria/pozza_si": {
+  "file": "res://audio/infermeria/pozza_si.ogg",
+  "canali": 2,
+  "durata": 4.2,
+  "loop": false,
+  "fonte": "sintesi",
+  "nota": "nota di vetro delle pozze",
+  "lufs": -31.5,
+  "lufs_max": -26.0
+ },
+ "infermeria/pozza_sol": {
+  "file": "res://audio/infermeria/pozza_sol.ogg",
+  "canali": 2,
+  "durata": 4.2,
+  "loop": false,
+  "fonte": "sintesi",
+  "nota": "nota di vetro delle pozze",
+  "lufs": -36.0,
+  "lufs_max": -26.0
+ },
+ "infermeria/pozza_tonfo": {
+  "file": "res://audio/infermeria/pozza_tonfo.ogg",
+  "canali": 2,
+  "durata": 1.8,
+  "loop": false,
+  "fonte": "sintesi",
+  "nota": "la pozza che non suona",
+  "lufs": -34.8,
+  "lufs_max": -24.0
+ },
+ "infermeria/stanza_si_svuota": {
+  "file": "res://audio/infermeria/stanza_si_svuota.ogg",
+  "canali": 2,
+  "durata": 8.0,
+  "loop": false,
+  "fonte": "sintesi",
+  "nota": "l'infermeria che si svuota",
+  "lufs": -17.0,
+  "lufs_max": -9.9
+ },
  "interfaccia/cera_01": {
   "file": "res://audio/interfaccia/cera_01.ogg",
   "canali": 1,
@@ -2539,6 +2799,36 @@
   "lufs": -19.0,
   "lufs_max": -14.8
  },
+ "lei/gorgoglio_tubo_01": {
+  "file": "res://audio/lei/gorgoglio_tubo_01.ogg",
+  "canali": 1,
+  "durata": 8.96,
+  "loop": false,
+  "fonte": "sintesi",
+  "nota": "la mente di lei (24 dicembre), sintesi del progetto: il gorgoglio che corre nel tubo",
+  "lufs": -27.0,
+  "lufs_max": -22.9
+ },
+ "lei/gorgoglio_tubo_02": {
+  "file": "res://audio/lei/gorgoglio_tubo_02.ogg",
+  "canali": 1,
+  "durata": 8.96,
+  "loop": false,
+  "fonte": "sintesi",
+  "nota": "la mente di lei (24 dicembre), sintesi del progetto: il gorgoglio che corre nel tubo",
+  "lufs": -26.9,
+  "lufs_max": -23.4
+ },
+ "lei/gorgoglio_tubo_03": {
+  "file": "res://audio/lei/gorgoglio_tubo_03.ogg",
+  "canali": 1,
+  "durata": 8.96,
+  "loop": false,
+  "fonte": "sintesi",
+  "nota": "la mente di lei (24 dicembre), sintesi del progetto: il gorgoglio che corre nel tubo",
+  "lufs": -27.0,
+  "lufs_max": -23.4
+ },
  "lei/lei_canto_prima_lontano_01": {
   "file": "res://audio/lei/lei_canto_prima_lontano_01.ogg",
   "canali": 1,
@@ -2739,6 +3029,16 @@
   "lufs": -27.0,
   "lufs_max": -22.2
  },
+ "lei/lei_cucu": {
+  "file": "res://audio/lei/lei_cucu.ogg",
+  "canali": 1,
+  "durata": 5.615,
+  "loop": false,
+  "fonte": "sintesi",
+  "nota": "la mente di lei (24 dicembre), sintesi del progetto: due note, cucù",
+  "lufs": -23.0,
+  "lufs_max": -18.6
+ },
  "lei/lei_esplosione": {
   "file": "res://audio/lei/lei_esplosione.ogg",
   "canali": 2,
@@ -2748,6 +3048,26 @@
   "nota": "il boato del geyser che la copre, versione A (scelta dell'utente, 17 ottobre; proposte_esplosione/genera_boato.py)",
   "lufs": -16.5,
   "lufs_max": -11.0
+ },
+ "lei/lei_fa_la_pompa_01": {
+  "file": "res://audio/lei/lei_fa_la_pompa_01.ogg",
+  "canali": 1,
+  "durata": 0.62,
+  "loop": false,
+  "fonte": "sintesi",
+  "nota": "",
+  "lufs": -19.3,
+  "lufs_max": -17.0
+ },
+ "lei/lei_fa_la_pompa_02": {
+  "file": "res://audio/lei/lei_fa_la_pompa_02.ogg",
+  "canali": 1,
+  "durata": 0.62,
+  "loop": false,
+  "fonte": "sintesi",
+  "nota": "",
+  "lufs": -19.3,
+  "lufs_max": -17.0
  },
  "lei/lei_insegue_grata_01": {
   "file": "res://audio/lei/lei_insegue_grata_01.ogg",
@@ -2869,6 +3189,36 @@
   "lufs": -20.0,
   "lufs_max": -15.8
  },
+ "lei/lei_manata_01": {
+  "file": "res://audio/lei/lei_manata_01.ogg",
+  "canali": 1,
+  "durata": 6.615,
+  "loop": false,
+  "fonte": "sintesi",
+  "nota": "la mente di lei (24 dicembre), sintesi del progetto: la manata sull'acqua",
+  "lufs": -19.1,
+  "lufs_max": -12.5
+ },
+ "lei/lei_manata_02": {
+  "file": "res://audio/lei/lei_manata_02.ogg",
+  "canali": 1,
+  "durata": 6.615,
+  "loop": false,
+  "fonte": "sintesi",
+  "nota": "la mente di lei (24 dicembre), sintesi del progetto: la manata sull'acqua",
+  "lufs": -19.1,
+  "lufs_max": -12.5
+ },
+ "lei/lei_nota_cala": {
+  "file": "res://audio/lei/lei_nota_cala.ogg",
+  "canali": 1,
+  "durata": 6.215,
+  "loop": false,
+  "fonte": "sintesi",
+  "nota": "la mente di lei (24 dicembre), sintesi del progetto: una nota che cala, delusa",
+  "lufs": -23.8,
+  "lufs_max": -20.2
+ },
  "lei/lei_sbuca": {
   "file": "res://audio/lei/lei_sbuca.ogg",
   "canali": 1,
@@ -2888,6 +3238,26 @@
   "nota": "versione gutturale (16 ottobre): brontolio di gola, l'ultimo fiato che gorgoglia sott'acqua",
   "lufs": -21.0,
   "lufs_max": -16.0
+ },
+ "lei/lei_sospiro": {
+  "file": "res://audio/lei/lei_sospiro.ogg",
+  "canali": 1,
+  "durata": 6.115,
+  "loop": false,
+  "fonte": "sintesi",
+  "nota": "la mente di lei (24 dicembre), sintesi del progetto: un sospiro",
+  "lufs": -28.0,
+  "lufs_max": -24.2
+ },
+ "lei/lei_tre_note": {
+  "file": "res://audio/lei/lei_tre_note.ogg",
+  "canali": 1,
+  "durata": 5.714,
+  "loop": false,
+  "fonte": "sintesi",
+  "nota": "la mente di lei (24 dicembre), sintesi del progetto: tre note in su, quando ti trova",
+  "lufs": -21.7,
+  "lufs_max": -17.0
  },
  "lei/lei_tunnel_canto_01": {
   "file": "res://audio/lei/lei_tunnel_canto_01.ogg",
@@ -3058,6 +3428,16 @@
   "nota": "versione gutturale (16 ottobre): ringhio, la fauce si chiude a 1,0 s; slime_000, slime_001",
   "lufs": -16.5,
   "lufs_max": -12.0
+ },
+ "lei/vetro_colpetto": {
+  "file": "res://audio/lei/vetro_colpetto.ogg",
+  "canali": 1,
+  "durata": 4.565,
+  "loop": false,
+  "fonte": "sintesi",
+  "nota": "la mente di lei (24 dicembre), sintesi del progetto: un'unghia sul vetro",
+  "lufs": -28.9,
+  "lufs_max": -16.3
  },
  "musica/polaroid_chiudi": {
   "file": "res://audio/musica/polaroid_chiudi.ogg",
@@ -3249,6 +3629,16 @@
   "lufs": -24.0,
   "lufs_max": -22.5
  },
+ "regia/anta_chiude": {
+  "file": "res://audio/regia/anta_chiude.ogg",
+  "canali": 1,
+  "durata": 1.5,
+  "loop": false,
+  "fonte": "sintesi",
+  "nota": "una grata o un'anta che si chiude",
+  "lufs": -30.2,
+  "lufs_max": -22.0
+ },
  "regia/bagnato_a_terra_01": {
   "file": "res://audio/regia/bagnato_a_terra_01.ogg",
   "canali": 1,
@@ -3339,6 +3729,16 @@
   "lufs": -25.0,
   "lufs_max": -20.2
  },
+ "regia/pallone_rotola": {
+  "file": "res://audio/regia/pallone_rotola.ogg",
+  "canali": 1,
+  "durata": 4.4,
+  "loop": false,
+  "fonte": "sintesi",
+  "nota": "il pallone col rollio",
+  "lufs": -31.1,
+  "lufs_max": -25.0
+ },
  "regia/passo_eco_grata_01": {
   "file": "res://audio/regia/passo_eco_grata_01.ogg",
   "canali": 1,
@@ -3367,6 +3767,16 @@
   "fonte": "sintesi",
   "nota": "il passo in più sul grigliato",
   "lufs": -32.7,
+  "lufs_max": -24.0
+ },
+ "regia/radio_tre_note": {
+  "file": "res://audio/regia/radio_tre_note.ogg",
+  "canali": 1,
+  "durata": 3.6,
+  "loop": false,
+  "fonte": "sintesi",
+  "nota": "la radio dello stanzino si accende da sola",
+  "lufs": -26.7,
   "lufs_max": -24.0
  },
  "squalo/jilly_richiamo": {

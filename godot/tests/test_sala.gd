@@ -175,7 +175,9 @@ func _run() -> void:
 	Input.action_press(&"move_forward")
 	await _frames(50)
 	Input.action_release(&"move_forward")
-	check(lamp.is_on, "avvicinandosi la lampada si accende")
+	check(not lamp.is_on, "sulla soglia la lampada aspetta il suo momento (SogliaSala)")
+	await _frames(60 * 7)
+	check(lamp.is_on, "sette secondi dopo la porta la lampada si accende")
 	# Ripartendo da un checkpoint oltre il lampione, o con "Continua" da un salvataggio (anche
 	# della v0.2.0), la lampada è già accesa: lo stesso percorso di GameState al caricamento.
 	lamp.turn_off()
