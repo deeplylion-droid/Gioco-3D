@@ -209,7 +209,7 @@ func _castello() -> void:
 	for z: float in [c.z - 0.34, 25.70]:
 		PezziShow.tra(self, Vector3(c.x - 1.05, piano + 0.45, z), Vector3(c.x + 1.55, piano + 0.45, z), 0.022, _ferro, "Corrimano")
 	# il piede del faro, sotto il corpo
-	PezziShow.tra(self, Vector3(c.x, piano + 0.02, c.z), Vector3(c.x, c.y - 0.247, c.z), 0.03, _ferro, "PiedeFaro")
+	PezziShow.tra(self, Vector3(c.x, piano + 0.02, c.z), Vector3(c.x, c.y - 0.2505, c.z), 0.03, _ferro, "PiedeFaro")
 	# il bambino col cubo: solo un'ombra dietro la lente
 	var nero := StandardMaterial3D.new()
 	nero.albedo_color = Color(0.004, 0.004, 0.006)
