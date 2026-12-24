@@ -157,8 +157,7 @@ func caricamenti_in_corso() -> bool:
 ## [param sala] si ferma (non comincia altro) e si aspetta, fotogramma per fotogramma, che i caricamenti nel thread siano
 ## finiti e che il livello non abbia lavori a metà ([param sala].lavori_in_corso(): la torre che si prepara nascosta), al
 ## massimo [param massimo] s; poi ancora [param disegnati] fotogrammi disegnati. I risultati restano a chi li ha chiesti: la
-## sala ricaricata li richiede e li trova pronti. Dopo [constant ATTESA_SPIA] s si vede che il gioco sta caricando (nero e la
-## spia della schermata di caricamento) finché la scena non cambia. Restituisce i secondi di attesa.
+## sala ricaricata li richiede e li trova pronti. Dopo [constant ATTESA_SPIA] s si vede che il gioco sta caricando (nero) finché la scena non cambia. Restituisce i secondi di attesa.
 ## Crash della v0.3.14 dopo il primo spavento (25 ottobre): quando lei ti prende alla fossa la torre si sta ancora caricando
 ## nel thread (da quando si apre la serranda), e la sala veniva liberata e ricaricata, di seguito sul thread principale,
 ## mentre il thread caricava le risorse della torre.
@@ -185,7 +184,8 @@ func aspetta_caricamenti(sala: Node = null, massimo := ATTESA_MASSIMA, disegnati
 				libero_f = Engine.get_process_frames()
 			if not occupato or (Time.get_ticks_msec() - libero_ms >= 1000 and Engine.get_process_frames() - libero_f >= 30):
 				break
-		if spia == null and Time.get_ticks_msec() - t0 >= ATTESA_SPIA * 1000.0:
+		# (a occhi chiusi non serve: la luce di chi ti porta ripassa)
+		if spia == null and Time.get_ticks_msec() - t0 >= ATTESA_SPIA * 1000.0 and not Dissolvenza.presente(get_tree()):
 			spia = _mostra_attesa()
 		await get_tree().process_frame
 	var attesa := (Time.get_ticks_msec() - t0) / 1000.0
@@ -224,7 +224,7 @@ func cambia_scena_in_due_tempi(pacchetto: PackedScene) -> void:
 	get_tree().change_scene_to_packed(pacchetto)
 
 
-## Nero sopra tutto, con la lucina rossa che pulsa e la scritta della schermata di caricamento.
+## Nero sopra tutto, senza lucine e senza parole (la lucina rossa con «Caricamento…» era il cantiere: interfaccia 1).
 func _mostra_attesa() -> CanvasLayer:
 	var l := CanvasLayer.new()
 	l.name = "AttesaCaricamenti"
@@ -232,31 +232,12 @@ func _mostra_attesa() -> CanvasLayer:
 	l.process_mode = Node.PROCESS_MODE_ALWAYS
 	var nero := ColorRect.new()
 	nero.color = Color.BLACK
+	nero.modulate.a = 0.0
 	nero.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	nero.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	l.add_child(nero)
-	var riga := HBoxContainer.new()
-	riga.add_theme_constant_override("separation", 12)
-	riga.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_LEFT)
-	riga.grow_vertical = Control.GROW_DIRECTION_BEGIN
-	riga.offset_left = 84
-	riga.offset_bottom = -54
-	nero.add_child(riga)
-	var spia := Panel.new()
-	var tondo := StyleBoxFlat.new()
-	tondo.bg_color = StileMenu.ROSSO
-	tondo.set_corner_radius_all(5)
-	tondo.shadow_color = Color(StileMenu.ROSSO, 0.5)
-	tondo.shadow_size = 6
-	spia.add_theme_stylebox_override("panel", tondo)
-	spia.custom_minimum_size = Vector2(10, 10)
-	spia.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	riga.add_child(spia)
-	var pulsa := spia.create_tween().set_loops()
-	pulsa.tween_property(spia, ^"modulate:a", 0.2, 0.7).set_trans(Tween.TRANS_SINE)
-	pulsa.tween_property(spia, ^"modulate:a", 1.0, 0.7).set_trans(Tween.TRANS_SINE)
-	riga.add_child(StileMenu.etichetta("Caricamento…", StileMenu.barlow(), 18, StileMenu.TESTO_SPENTO))
 	get_tree().root.add_child(l)
+	nero.create_tween().tween_property(nero, ^"modulate:a", 1.0, 0.5)
 	return l
 
 

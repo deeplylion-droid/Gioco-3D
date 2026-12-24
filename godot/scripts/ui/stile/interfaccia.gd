@@ -20,6 +20,9 @@ func _ready() -> void:
 	name = "Interfaccia"
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	add_to_group(&"persist")
+	Preferenze.segui(self, func():
+		DisegnoPastello.fermi = bool(Preferenze.valore(&"meno_movimento"))
+		Pausa.tranquilla = bool(Preferenze.valore(&"pausa_tranquilla")))
 	TreMani.collega_progetto()
 	get_viewport().gui_focus_changed.connect(_su_fuoco)
 	GameState.luci_cambiate.connect(func(l): TreMani.rovina(l == GameState.Luci.BLACKOUT))
@@ -38,6 +41,24 @@ func _su_fuoco(c: Control) -> void:
 		_t = 0.0
 		Audio.suona(&"ui_fuoco")
 		scelta_spostata.emit()
+
+
+## Quante volte è successa una cosa in questa partita, e segnarne una in più.
+static func volte(chiave: StringName) -> int:
+	return int(memoria.get(String(chiave), 0))
+
+
+static func conta(chiave: StringName) -> void:
+	memoria[String(chiave)] = volte(chiave) + 1
+
+
+## I gesti imparati (Aiuti).
+static func gesto_imparato(gesto: StringName) -> void:
+	memoria["gesto_" + gesto] = true
+
+
+static func gesto_fatto(gesto: StringName) -> bool:
+	return bool(memoria.get("gesto_" + gesto, false))
 
 
 func save_state() -> Dictionary:

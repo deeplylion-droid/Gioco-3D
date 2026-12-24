@@ -11,6 +11,7 @@ const PLAYER := "res://scenes/player/player.tscn"
 ## Fa le veci di AcquaDiLei: quello che leggono Nave, la tanica e il tubicino.
 class LeiFinta extends Node3D:
 	var vicinanza := 1.0
+	var pelo := NAN
 	var fase := AcquaDiLei.Fase.LONTANA
 	var punto_luce: Vector3:
 		get: return global_position

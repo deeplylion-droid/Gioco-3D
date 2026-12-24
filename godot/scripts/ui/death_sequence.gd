@@ -1,8 +1,10 @@
 class_name DeathSequence
 extends CanvasLayer
-## Sequenza di morte. Si salta tenendo premuto "skip" (Spazio, E o Invio; A sul joypad) per
-## [member hold_to_skip] secondi. Alla fine emette [signal finished]: GameState ricarica il
-## livello dall'ultimo checkpoint e poi chiama fade_in().
+## Sequenza di morte: quello che vedi finché non chiudi gli occhi. Poi il nero non è un nero, sono le tue palpebre
+## (Dissolvenza.chiudi_occhi): chi ti riporta indietro ti passa davanti con la sua luce. Alla fine emette [signal finished]:
+## GameState ricarica il livello dall'ultimo checkpoint e poi chiama fade_in(), che ti fa riaprire gli occhi. Nessuna parola.
+## Si salta tenendo premuto "skip" (Spazio, E o Invio; A sul joypad) per [member hold_to_skip] secondi: l'anello si vede solo
+## mentre lo tieni.
 ## - Se ti prende lei (causa &"medusa", con la medusa nel gruppo "medusa_che_prende"): la camera
 ##   viene tirata verso il suo viso mentre la fauce si apre e l'occhio si riempie di vene (lo fa
 ##   la medusa, MedusaStatue.attacca()), lampo rosso al morso, poi nero; sopra, il jumpscare
@@ -12,9 +14,9 @@ extends CanvasLayer
 signal finished(skipped: bool)
 
 ## Durata della sequenza se non viene saltata (s).
-@export var duration := 5.0
+@export var duration := 2.0
 ## Secondi da tenere premuto per saltarla.
-@export var hold_to_skip := 1.0
+@export var hold_to_skip := 0.4
 ## Durata della dissolvenza dal nero dopo la ripartenza (s).
 @export var fade_in_time := 0.6
 
@@ -26,7 +28,7 @@ var cause: StringName = &"generico"
 var breve := false
 const DURATA_BREVE := 1.1
 ## Chi cade: niente da vedere dopo il nero, si riparte presto (prima 5 s, con una scritta provvisoria).
-const DURATA_CADUTA := 2.6
+const DURATA_CADUTA := 1.7
 var elapsed := 0.0
 var hold := 0.0
 
@@ -34,8 +36,7 @@ var _done := false
 var _fading_in := false
 var _flash: ColorRect
 var _black: ColorRect
-var _hint: Label
-var _bar: ProgressBar
+var _anello: Control
 # Lei che ti prende, e da dove partiva la camera.
 var _lei: Node3D
 var _camera_da := Transform3D.IDENTITY
@@ -57,21 +58,30 @@ func _ready() -> void:
 		var p := GameState.player
 		if p and is_instance_valid(p):
 			_camera_da = p.camera.global_transform
-	_hint = _label("", 0.88, 18)
-	# (il tasto del dispositivo in uso: Spazio o A, e cambia se si passa dall'uno all'altro)
-	_hint.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
-	_aggiorna_invito()
-	_hint.visible = not breve
-	_bar = ProgressBar.new()
-	_bar.show_percentage = false
-	_bar.max_value = 1.0
-	_bar.anchor_left = 0.4
-	_bar.anchor_right = 0.6
-	_bar.anchor_top = 0.92
-	_bar.anchor_bottom = 0.92
-	_bar.offset_bottom = 6
-	_bar.visible = not breve
-	add_child(_bar)
+	_anello = Control.new()
+	_anello.name = "Anello"
+	_anello.set_anchors_preset(Control.PRESET_BOTTOM_RIGHT)
+	_anello.offset_left = -88
+	_anello.offset_top = -88
+	_anello.offset_right = -48
+	_anello.offset_bottom = -48
+	_anello.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_anello.visible = false
+	_anello.draw.connect(_disegna_anello)
+	add_child(_anello)
+
+
+## Chi ti riporta indietro: i bambini se sei caduto o ti ha tirato su lo squalo, se no lei.
+func chi_ti_riporta() -> StringName:
+	return &"bambini" if cause in [&"caduta", &"squalo"] else &"lei"
+
+
+## L'anello dello spot, uguale.
+func _disegna_anello() -> void:
+	var c := _anello.size * 0.5
+	var r := minf(c.x, c.y) - 3.0
+	_anello.draw_arc(c, r, 0.0, TAU, 48, Color(TreMani.CREMA, 0.25), 3.0, true)
+	_anello.draw_arc(c, r, -PI * 0.5, -PI * 0.5 + TAU * clampf(hold / hold_to_skip, 0.0, 1.0), 48, Color(TreMani.CREMA, 0.9), 3.0, true)
 
 
 func _process(delta: float) -> void:
@@ -92,12 +102,12 @@ func _process(delta: float) -> void:
 		_flash.color.a = clampf(1.0 - elapsed / 0.8, 0.0, 1.0) * 0.55
 		_black.color.a = smoothstep(0.5, 1.05, elapsed) if breve else smoothstep(0.7, 2.0, elapsed)
 		_animate_camera()
-	_aggiorna_invito()
 	if Input.is_action_pressed(&"skip"):
 		hold += delta
 	else:
 		hold = maxf(0.0, hold - delta * 2.0)
-	_bar.value = hold / hold_to_skip
+	_anello.visible = hold > 0.0
+	_anello.queue_redraw()
 	if hold >= hold_to_skip:
 		_finish(true)
 	elif elapsed >= duration:
@@ -113,18 +123,42 @@ func skip() -> void:
 ## Dissolvenza dal nero dopo la ripartenza, poi la sequenza si chiude.
 func fade_in() -> void:
 	_done = true
+	_anello.visible = false
+	if _occhi and is_instance_valid(_occhi):
+		_black.color.a = 0.0
+		_riapri()
+		return
 	_fading_in = true
 	_black.color.a = 1.0
-	_hint.visible = false
-	_bar.visible = false
+
+
+var _occhi: Dissolvenza
+
+
+## Gli occhi si aprono; i comandi tornano 0,35 s dopo la fessura.
+func _riapri() -> void:
+	var p := GameState.player
+	if p and is_instance_valid(p):
+		p.input_enabled = false
+		_occhi.fessura.connect(func():
+			await get_tree().create_timer(0.35, false).timeout
+			if is_instance_valid(p) and p == GameState.player and not GameState.is_dying:
+				p.input_enabled = true
+			if is_inside_tree():
+				queue_free(), CONNECT_ONE_SHOT)
+	else:
+		queue_free()
+	_occhi.apri_occhi()
 
 
 func _finish(skipped: bool) -> void:
 	_done = true
 	_black.color.a = 1.0
 	_flash.color.a = 0.0
-	_hint.visible = false
-	_bar.visible = false
+	_anello.visible = false
+	if Dissolvenza.palpebre:
+		_occhi = Dissolvenza.di(get_tree())
+		_occhi.chiudi_occhi(chi_ti_riporta(), breve)
 	finished.emit(skipped)
 
 
@@ -190,26 +224,3 @@ func _rect(color: Color) -> ColorRect:
 	r.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(r)
 	return r
-
-
-## «Tieni premuto … per saltare» col tasto del dispositivo in uso (Tasti).
-func _aggiorna_invito() -> void:
-	var t := Lingua.t("Tieni premuto %s per saltare") % Tasti.primo(&"skip")
-	if _hint.text != t:
-		_hint.text = t
-
-
-func _label(text: String, y_anchor: float, font_size: int) -> Label:
-	var l := Label.new()
-	l.text = text
-	l.anchor_right = 1.0
-	l.anchor_top = y_anchor
-	l.anchor_bottom = y_anchor
-	l.offset_top = -20
-	l.offset_bottom = 20
-	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	l.add_theme_font_size_override("font_size", font_size)
-	l.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	add_child(l)
-	return l

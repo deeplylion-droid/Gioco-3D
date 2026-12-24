@@ -1,6 +1,6 @@
 extends Node
 ## Test delle ripartenze, parte B (scelta C = A+B dell'utente, GDD "Dopo la 0.3.20"): la prima morte a un checkpoint ha
-## la scena intera (5 s); dalla seconda di fila allo stesso checkpoint dura 1,1 s (la presa fino al morso, poi nero).
+## la scena intera (2 s, poi gli occhi chiusi); dalla seconda di fila allo stesso checkpoint dura 1,1 s (la presa fino al morso, poi nero).
 ## Un checkpoint nuovo o una nuova partita ricominciano dalla scena intera. Senza ricaricare il livello: la sequenza si
 ## stacca da GameState prima che finisca.
 ## Uso: godot --headless --path godot --fixed-fps 60 --script res://tests/run.gd -- res://tests/test_morte_breve.gd
@@ -24,7 +24,7 @@ func _run() -> void:
 	GameState.snapshot = {"scene": "res://prova.tscn", "checkpoint": "a"}
 
 	var s1 := await _muori()
-	check(not bool(s1[0]) and is_equal_approx(float(s1[1]), 5.0), "prima morte al checkpoint a: scena intera (%.1f s)" % s1[1])
+	check(not bool(s1[0]) and is_equal_approx(float(s1[1]), 2.0), "prima morte al checkpoint a: scena intera (%.1f s)" % s1[1])
 	var s2 := await _muori()
 	check(bool(s2[0]) and float(s2[1]) <= 1.1, "seconda morte allo stesso checkpoint: scena breve (%.1f s)" % s2[1])
 	var s3 := await _muori()
@@ -34,7 +34,7 @@ func _run() -> void:
 	var seq := await _muori_e_aspetta()
 	check(seq[0] >= 1.05 and seq[0] <= 1.2, "la scena breve finisce in %.2f s" % seq[0])
 	check(seq[1] >= 0.99, "e finisce sul nero (%.2f)" % seq[1])
-	check(not bool(seq[2]), "senza la scritta per saltarla")
+	check(not bool(seq[2]), "senza nessuna scritta")
 
 	GameState.snapshot = {"scene": "res://prova.tscn", "checkpoint": "b"}
 	var s4 := await _muori()
@@ -62,7 +62,7 @@ func _muori() -> Array:
 ## Muore e lascia andare la sequenza fino a "finished": [secondi, nero, scritta visibile].
 func _muori_e_aspetta() -> Array:
 	var seq := _uccidi()
-	var scritta: bool = (seq.get(&"_hint") as Control).visible
+	var scritta: bool = not seq.find_children("*", "Label", true, false).is_empty()
 	_stacca(seq, false)
 	var fine := [false]
 	seq.connect(&"finished", func(_s): fine[0] = true)

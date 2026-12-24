@@ -101,3 +101,43 @@ func _pausa() -> void:
 			p.set_process(true)
 			Game.set_paused(false)
 			await _frames(2)
+
+
+func _palpebre() -> void:
+	Dissolvenza.palpebre = false     # (niente suoni)
+	var d := Dissolvenza.di(get_tree())
+	await _frames(3)
+	d.set_process(false)
+	for x in [["lei_1", &"lei", 0.75, 0.0, false], ["lei_2", &"lei", 1.5, 0.0, false], ["bambini", &"bambini", 1.2, 0.0, false],
+			["fessura", &"lei", 1.15, 0.12, true], ["mezza", &"lei", 1.15, 0.30, true], ["quasi", &"lei", 1.15, 0.8, true]]:
+		d.chiudi_occhi(x[1])
+		d.set(&"_luce_t", x[2])
+		d.set(&"_apertura", x[3])
+		if x[4]:
+			d.set(&"_ferma_da", 0.45)
+		d.call(&"_scrivi_palpebre")
+		await _frames(3)
+		await _scatta("palpebre_" + x[0])
+	d.queue_free()
+
+
+## Gli aiuti e gli inviti, sopra uno scatto del gioco.
+func _aiuti() -> void:
+	var cl := CanvasLayer.new()
+	cl.layer = 60
+	add_child(cl)
+	var r := Control.new()
+	r.set_anchors_preset(Control.PRESET_FULL_RECT)
+	cl.add_child(r)
+	for g in [&"abbassati", &"aspira", &"guarda", &"lampada"]:
+		var a := Aiuti.new(r)
+		a.set_script(a.get_script())
+		a.set(&"_radice", r)
+		a.set_physics_process(false)
+		a.call(&"_mostra", g)
+		await _frames(40)
+		await _scatta("aiuto_" + g)
+		a.call(&"_via", 0.0)
+		a.free()
+		await _frames(2)
+	cl.queue_free()
