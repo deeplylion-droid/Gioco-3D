@@ -36,6 +36,7 @@ var m_turchese: ShaderMaterial
 
 
 func _ready() -> void:
+	add_to_group(&"cielo_sala")
 	if not attivo:
 		return
 	_vene()

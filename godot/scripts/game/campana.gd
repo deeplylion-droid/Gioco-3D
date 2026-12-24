@@ -35,7 +35,6 @@ const SVELTO := 2.6
 const CENTRO := Vector3(0.0, 17.0, -5.0)
 const RAGGIO := 13.0
 const LUNA_COLORE := Color(0.55, 0.70, 1.0)
-const ROSA_LUCE := Color(1.0, 0.25, 0.66)
 const FERRO := preload("res://assets/shaders/sala/campana_ferro.gdshader")
 const VETRO := preload("res://assets/shaders/sala/campana_vetro.gdshader")
 
@@ -55,7 +54,7 @@ const VETRO := preload("res://assets/shaders/sala/campana_vetro.gdshader")
 @export var luna_aperta := 3.5
 @export var luna_cammina := 5.2
 @export_group("Rosa")
-@export var rosa_forza := 1.9
+@export var rosa_forza := 1.0
 ## La luna che resta dopo il blackout fra un respiro e l'altro.
 @export var luna_al_buio := 0.12
 ## Da quando sei nella sala al buio al primo respiro (s).
@@ -301,6 +300,19 @@ func _capisci(a: AcquaDiLei, delta: float) -> StringName:
 			return &"trattiene"
 		if s.fase == LeiSbuca.Fase.PRESA:
 			return &"fuori"
+	# nello scivolo la luce è la sua, una sola: la cupola aspetta che sia caduta nella vasca
+	var sc := gioco_scivolo()
+	if sc and sc.in_corso():
+		return &"sotto" if sc.fase == ArrivaDalloScivolo.Fase.RIDE and sc._t > 0.9 else &""
+	# il nascondino (TiCerca): testa sotto respira, occhio fuori è buio; l'ultimo secondo sotto si spegne
+	var gioco := get_node_or_null(lei_al_buio)
+	var cerca := gioco.get(&"cerca") as TiCerca if gioco else null
+	if cerca and cerca.in_corso() and a and cerca.stato != TiCerca.Stato.ADDOSSO:
+		match cerca.stato:
+			TiCerca.Stato.SOTTO:
+				return &"spegne" if cerca._durata - cerca._t < a.spegnimento + a.silenzio else &"sotto"
+			TiCerca.Stato.FUORI, TiCerca.Stato.RIDE:
+				return &"fuori"
 	if a == null:
 		return &""
 	match a.fase:
@@ -317,11 +329,16 @@ func _capisci(a: AcquaDiLei, delta: float) -> StringName:
 	return &"sotto" if _cominciato or _in_sala >= primo_dopo else &""
 
 
+func gioco_scivolo() -> ArrivaDalloScivolo:
+	var n := get_node_or_null(lei_al_buio)
+	return n.get(&"scivolo") as ArrivaDalloScivolo if n else null
+
+
 func _luna_rosa(quanto: float) -> void:
 	for m: ShaderMaterial in _specchi:
 		m.set_shader_parameter(&"chiarore", 0.45)
 	_luna.visible = true
-	_luna.light_color = LUNA_COLORE.lerp(ROSA_LUCE, clampf(quanto * 6.0, 0.0, 1.0))
+	_luna.light_color = LUNA_COLORE.lerp(LuceDiLei.colore, clampf(quanto * 6.0, 0.0, 1.0))
 	_luna.light_energy = luna_al_buio * (1.0 - clampf(quanto * 3.0, 0.0, 1.0)) + rosa_forza * quanto
 	_luna.light_volumetric_fog_energy = lerpf(0.4, 0.55, clampf(quanto, 0.0, 1.0))
 	_gira_luna(direzione, clampf(_t / _dura, 0.0, 1.0) - 0.5)
@@ -380,8 +397,9 @@ func _muovi_occhio(delta: float) -> void:
 				occhio_si_chiude.emit()
 		Occhio.TROVA:
 			var k := smoothstep(0.0, 1.0, clampf(_to / 0.55, 0.0, 1.0))
-			_pupilla_r = lerpf(4.4, 2.6, k)
-			_pupilla = _asse * 3.0 * smoothstep(0.0, 1.0, clampf((_to - 0.12) / 0.3, 0.0, 1.0))
+			_pupilla_r = lerpf(4.4, 3.2, k)
+			# (non più di 1,8 m: l'oculo resta dentro, se no le pupille sono due)
+			_pupilla = _asse * 1.8 * smoothstep(0.0, 1.0, clampf((_to - 0.12) / 0.3, 0.0, 1.0))
 			if _to >= 1.9:
 				_passa(Occhio.CHIUDE)
 				occhio_si_chiude.emit()
@@ -402,8 +420,8 @@ func _muovi_occhio(delta: float) -> void:
 				return
 	accesa = quanto
 	_scrivi_occhio(1.0 if fase_occhio != Occhio.OMBRA else 0.0)
-	_luna.light_color = ROSA_LUCE
-	_luna.light_energy = luna_al_buio + rosa_forza * 1.25 * quanto
+	_luna.light_color = LuceDiLei.colore
+	_luna.light_energy = luna_al_buio + rosa_forza * 2.2 * quanto
 	_luna.light_volumetric_fog_energy = 0.12 * quanto   # (la pupilla deve restare nera)
 	_luna.global_basis = Basis.looking_at((mira_portone - CENTRO).normalized(), Vector3.UP)
 
