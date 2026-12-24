@@ -209,7 +209,10 @@ func _sulla_scheda() -> void:
 			for y in range(3, nuda.get_height(), 29):
 				var a := nuda.get_pixel(x, y)
 				var b := con.get_pixel(x, y)
+				var q0 := d
 				d = maxi(d, roundi(maxf(absf(a.r - b.r), maxf(absf(a.g - b.g), absf(a.b - b.b))) * 255))
+				if d > q0 and d > 1:
+					print("   differenza a %d,%d: %s contro %s" % [x, y, a * 255.0, b * 255.0])
 		_controlla(d <= 1, "la Lente %s a zero non cambia l'immagine (differenza massima %d)" % ["bagnata" if bagnata else "asciutta", d])
 	Lente.attiva.set_process(true)
 	if cartella != "":

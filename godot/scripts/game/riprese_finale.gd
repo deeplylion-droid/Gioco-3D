@@ -62,6 +62,11 @@ func _exit_tree() -> void:
 
 
 func _cambia(fase: String) -> void:
+	# (il finale nuovo, FinaleCulla di racconto, ha le sue riprese: queste sono per quello del 15 novembre)
+	for n in sala.find_children("*", "Node3D", true, false):
+		var scr := n.get_script() as Script
+		if scr and scr.resource_path.ends_with("finale_culla.gd"):
+			return
 	_fase = fase
 	_t = 0.0
 	set_process(fase in ["girata", "fermi", "porge", "foglio"])
