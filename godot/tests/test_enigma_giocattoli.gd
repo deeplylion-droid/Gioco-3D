@@ -494,8 +494,8 @@ func _spingi(i: int, max_colpi := 40) -> bool:
 		var v_obiettivo := clampf(d.length() * 0.8, 0.3, 1.8)
 		Input.action_press(&"spray")
 		for f in 70:
-			# (un po' più in alto: il getto scende)
-			var mira := g.global_position + Vector3(0, EnigmaGiocattoli.ALTEZZE[i] * 0.75 + 0.1 * Vector2(gp.x - stand.x, gp.z - stand.z).length(), 0)
+			# (dritto sul giocattolo: con la lancia nuova l'arco lo fa la canna, e mirare più in alto lo scavalca)
+			var mira := g.global_position + Vector3(0, EnigmaGiocattoli.ALTEZZE[i] * 0.6, 0)
 			if sponda:
 				mira = g.global_position - Vector3(dir.x, 0.0, dir.y) * (EnigmaGiocattoli.RAGGI[i] + 0.3) \
 					+ Vector3(lato.x, 0.0, lato.y) * (EnigmaGiocattoli.RAGGI[i] + 0.1)
@@ -598,7 +598,7 @@ func _colpisci_pulsante() -> void:
 	p.teleport(Vector3(0.6, _fondo_sotto(Vector3(0.6, 0, 1.0), []) + 0.05, 1.0), PI, 0.0)
 	await _frames(10)
 	p.water_pack.set_tank_amount(20.0)
-	p.look_at_point(pulsante.global_position + Vector3(0, 0.4, 0))
+	p.look_at_point(pulsante.global_position)   # (dritto: l'arco lo fa la canna)
 	await _frames(3)
 	Input.action_press(&"spray")
 	await _frames(60)
