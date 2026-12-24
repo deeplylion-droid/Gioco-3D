@@ -1,0 +1,571 @@
+class_name VascaShow
+extends Node3D
+## La vasca dello show di Jilly (docs/visione/reparti/show_vasca.md): «facciamo lo spettacolo: tu metti la musica, lei
+## balla». Costruisce la zona, tiene ReteShow (dov'è lei e cosa sente), la traduce in luce, corpo e gommoni, e segue la
+## scaletta: tribuna, bordo, isola, palco, ultima nota, galleria. Le scene scritte stanno in RegiaShow.
+## Coordinate locali: isola al centro, +Z verso la tribuna. Nel mondo sta in (−48; 0; −5).
+
+signal tappa_cambiata(t: StringName)
+signal finito
+
+const POSTO_NEL_MONDO := Vector3(-48, 0, -5)
+const ORDINI := {&"tribuna": 161, &"bordo": 162, &"isola": 163, &"palco": 164}
+const PARTENZE := {
+	&"tribuna": [Vector3(0, 2.6, 25.2), 0.0], &"bordo": [Vector3(-1.5, 0.05, 15.4), 0.0],
+	&"isola": [Vector3(0.2, 0.36, 0.3), 0.0], &"palco": [Vector3(0.8, 0.33, -14.2), PI],
+}
+## Dove si suona l'ultima nota, e il pozzo da cui lei affiora.
+const POSTO_NOTE := Vector3(0, 0.3, -19.4)
+
+## Falso: niente enigma, la botola è aperta e dal palco si passa.
+@export var attiva := true
+## Lo spettacolo delle quattro all'ingresso (72 s, si può interrompere).
+@export var spettacolo := true
+## La spina che si stacca sull'ultimo gommone.
+@export var con_spina := true
+@export var tappa_iniziale: StringName = &"tribuna"
+
+var rete := ReteShow.new()
+var struttura: StrutturaShow
+var acqua: AcquaDiLei
+var lei: LeiShow
+var gommoni: Array = [null]
+var casse := {}
+var grata: GrataShow
+var campane: CampaneShow
+var galleggio: GalleggioShow
+var luci: LuciShow
+var regia: RegiaShow
+var acque := {}
+var argano: ArganoShow
+var tappa: StringName = &""
+var pronta := false
+## Una scena della regia muove lei e la luce.
+var in_scena := false
+var botola_aperta := false
+
+var _marker: Marker3D
+var _barriera_sipario: CollisionShape3D
+var _botola: Array[Node3D] = []
+var _botola_forma: CollisionShape3D
+var _guarda := Vector3.BACK
+var _scia_t := 0.0
+
+
+func _ready() -> void:
+	add_to_group(&"persist")
+	add_to_group(&"vasca_show")
+	struttura = StrutturaShow.new()
+	struttura.name = "Struttura"
+	add_child(struttura)
+	struttura.costruisci()
+	_acque()
+	_gommoni()
+	_casse()
+	grata = GrataShow.new()
+	grata.name = "GrataB"
+	grata.position = Vector3(-9.25, -3.0, -6.0)
+	grata.posizione_disco = ReteShow.DISCO - grata.position
+	add_child(grata)
+	grata.disco_colpito.connect(rete.colpisci_disco)
+	argano = ArganoShow.new()
+	argano.name = "Argano"
+	argano.position = Vector3(-0.62, 0.33, -0.55)
+	add_child(argano)
+	argano.girato.connect(_su_argano)
+	campane = CampaneShow.new()
+	campane.name = "Campane"
+	add_child(campane)
+	_barriere()
+	_fai_botola()
+	acqua = AcquaDiLei.new()
+	acqua.name = "AcquaDiLeiShow"
+	_marker = Marker3D.new()
+	_marker.name = "PuntoUscita"
+	add_child(_marker)
+	acqua.punti_uscita = [_marker]
+	acqua.profondita = 5.0
+	acqua.zona_raggio = 60.0
+	acqua.zona_dislivello = 12.0
+	acqua.pausa_respinta = 0.3
+	acqua.pausa_dopo = 0.1
+	acqua.chiave_zona = &"vasca_show"
+	add_child(acqua)
+	acqua.pelo = to_global(Vector3(0, ReteShow.PELO, 0)).y
+	acqua.respinta.connect(func(): _respinta = true)
+	acqua.tornata_sotto.connect(_su_tornata_sotto)
+	lei = LeiShow.new()
+	lei.name = "Lei"
+	add_child(lei)
+	galleggio = GalleggioShow.new()
+	galleggio.name = "Galleggio"
+	galleggio.zona = self
+	galleggio.gommoni = gommoni
+	add_child(galleggio)
+	luci = LuciShow.new()
+	luci.name = "jilly_luci"        # (escluso dal 40% delle luci bianche: luci_bianche.gd)
+	luci.zona = self
+	add_child(luci)
+	regia = RegiaShow.new()
+	regia.name = "Regia"
+	regia.zona = self
+	add_child(regia)
+	rete.fase_cambiata.connect(_su_fase)
+	rete.musica_cambiata.connect(_su_musica)
+	rete.canotto_cambiato.connect(_su_canotto)
+	rete.grata_mossa.connect(func(su: bool): grata.muovi(su))
+	rete.colpo_alla_grata.connect(func(n: int):
+		grata.botta()
+		Audio.suona(&"disco_lamiera_colpo", grata.global_position + Vector3.UP * 3.0, -4.0 + n * 0.2, 0.55)
+		if n >= ReteShow.GRATA_COLPI:
+			grata.piega())
+	rete.attacca.connect(_su_attacca)
+	rete.attacco_annullato.connect(_su_annullato)
+	pronta = true
+	if tappa == &"":
+		vai_alla_tappa(tappa_iniziale)
+
+
+# --- Costruzione ------------------------------------------------------------------------------------------------------
+
+func _acque() -> void:
+	for a in [["Vasca", Vector3(0, 0, 0), Vector2(18, 26), -6.0], ["CanaleA", Vector3(-10.0, 0, 14.6), Vector2(10.4, 3.2), -3.0],
+			["BacinoA", Vector3(-12.9, 0, 10.5), Vector2(4.6, 5.0), -3.0], ["BacinoB", Vector3(-12.1, 0, -6.0), Vector2(6.2, 4.8), -3.0],
+			["Pozzo", Vector3(0, 0, -15.3), Vector2(6.0, 4.6), -4.0]]:
+		var w := WaterBody.new()
+		w.name = "Acqua" + a[0]
+		w.size = a[2]
+		w.position = a[1]
+		var grande: bool = a[0] == "Vasca"
+		w.style = stile(a[0])
+		w.planar_reflection_on_high = grande
+		w.simulate_ripples = grande or a[0] == "CanaleA" or a[0] == "Pozzo"
+		w.ripple_wave_speed = 1.6 if grande else 0.8
+		w.capture_env_cubemap = grande
+		w.env_box_min = Vector3(-10.4, -0.4, -21.5)
+		w.env_box_max = Vector3(10.5, 11.5, 26.0)
+		w.env_capture_height = 2.5
+		add_child(w)
+		var y := to_global(Vector3.ZERO).y
+		w.max_level = y
+		w.bottom = y + float(a[3])
+		w.level = y + ReteShow.PELO
+		acque[a[0]] = w
+		var v := WaterVolume.new()
+		v.name = "Volume" + a[0]
+		add_child(v)
+		var h: float = ReteShow.PELO - float(a[3])
+		Graybox.box_shape(v, Vector3((a[2] as Vector2).x, h, (a[2] as Vector2).y), (a[1] as Vector3) + Vector3.UP * (ReteShow.PELO - h * 0.5))
+
+
+static func stile(quale: String) -> WaterStyle:
+	var s := WaterStyle.new()
+	# lo specchio nero: poca luce che torna da sotto, superficie liscia
+	s.absorption = Vector3(0.55, 0.20, 0.15)
+	s.turbidity = 0.05
+	s.scatter_color = Color(0.03, 0.20, 0.24)
+	s.scatter_ambient = 0.006
+	s.roughness = 0.02
+	s.wave_strength_a = 0.035
+	s.wave_strength_b = 0.03
+	s.wave_speed = 0.035
+	s.reflection_strength = 1.25
+	s.foam_shore_amount = 0.12
+	s.foam_shore_width = 0.1
+	s.caustics_strength = 0.8
+	s.glow_scatter = 3.0
+	s.underwater_fog_color = Color(0.004, 0.03, 0.035)
+	if quale == "BacinoB":
+		s.scum_amount = 0.6
+		s.wave_strength_a = 0.01
+		s.wave_strength_b = 0.01
+	return s
+
+
+func _gommoni() -> void:
+	var colori := [Color.BLACK, Color(0.9, 0.34, 0.1), Color(0.93, 0.7, 0.12), Color(0.75, 0.12, 0.1), Color(0.9, 0.38, 0.1)]
+	var anelli := [Vector3.ZERO, Vector3(-2.6, -0.14, 12.97), Vector3(0.75, -0.25, 1.86), Vector3(0.75, -0.25, -1.86), Vector3(4.6, -0.14, -12.97)]
+	for i in range(1, 5):
+		var g := GommoneShow.new()
+		g.name = "Gommone%d" % i
+		g.indice = i
+		g.colore = colori[i]
+		g.anello = anelli[i]
+		g.dove = ReteShow.ORMEGGI[i]
+		add_child(g)
+		gommoni.append(g)
+		# la piastra e l'anello nel muro
+		var ferro := StandardMaterial3D.new()
+		ferro.albedo_color = Color(0.3, 0.28, 0.26)
+		ferro.metallic = 0.7
+		ferro.roughness = 0.6
+		var via := Vector3(anelli[i].x if i in [2, 3] else 0.0, 0.0, anelli[i].z).normalized() * (1.0 if i in [2, 3] else -1.0)
+		var pi := Graybox.box(self, Vector3(0.13, 0.13, 0.03), anelli[i] - via * 0.02, ferro, "PiastraOrmeggio%d" % i)
+		pi.basis = Basis.looking_at(via, Vector3.UP)
+
+
+func _casse() -> void:
+	# A: su un palo nel bacino, girata verso il grigliato; B: appesa al soffitto della nicchia; C: sulla colonna del palco
+	for c in [["A", Vector3(-13.0, 2.15, 8.35), Vector3(-5.5, 1.4, 14.4)], ["B", Vector3(-12.2, 2.3, -6.0), Vector3(0, 1.8, 0)],
+			["C", Vector3(6.2, 2.0, -12.9), Vector3(0, 1.8, 0)]]:
+		var k := CassaShow.new()
+		k.name = "Cassa" + c[0]
+		k.nome = c[0]
+		k.position = c[1]
+		add_child(k)
+		var verso: Vector3 = c[2] - c[1]
+		verso.y *= 0.35
+		k.basis = Basis.looking_at(-verso.normalized(), Vector3.UP)
+		k.premuta.connect(func(n: String): rete.suona(n))
+		casse[c[0]] = k
+	var ferro := StandardMaterial3D.new()
+	ferro.albedo_color = Color(0.25, 0.26, 0.28)
+	ferro.metallic = 0.6
+	ferro.roughness = 0.5
+	var a: Vector3 = casse["A"].position - casse["A"].basis.z * 0.06
+	Graybox.cylinder(self, 0.06, a.y + 3.0 + 0.2, Vector3(a.x, (a.y + 0.2 - 3.0) * 0.5, a.z), ferro, "PaloA")
+	var b: Vector3 = casse["B"].position - casse["B"].basis.z * 0.05
+	Graybox.cylinder(self, 0.05, 4.5 - b.y + 0.45, Vector3(b.x, (4.5 + b.y - 0.45) * 0.5, b.z), ferro, "PaloB")
+	var q: Vector3 = casse["C"].position - casse["C"].basis.z * 0.06
+	Graybox.cylinder(self, 0.05, 7.25 + 0.45 - q.y, Vector3(q.x, (7.25 + q.y - 0.45) * 0.5, q.z), ferro, "PaloC")
+
+
+func _barriere() -> void:
+	var c := StaticBody3D.new()
+	c.name = "Barriere"
+	c.collision_layer = Layers.BARRIERS
+	c.collision_mask = 0
+	add_child(c)
+	# il sipario d'acqua: finché l'argano non gira, al palco non si arriva
+	_barriera_sipario = Graybox.box_shape(c, Vector3(20.9, 8.0, 0.3), Vector3(0, 4.0, -12.85))
+	# la nicchia di A oltre il grigliato, e la banchina ovest
+	Graybox.box_shape(c, Vector3(6.4, 5.0, 0.2), Vector3(-12.6, 2.5, 13.1))
+	Graybox.box_shape(c, Vector3(0.2, 5.0, 4.4), Vector3(-9.6, 2.5, 11.0))
+	Graybox.box_shape(c, Vector3(0.2, 5.0, 22.0), Vector3(-9.3, 2.5, -2.0))
+	Graybox.box_shape(c, Vector3(0.2, 5.0, 26.0), Vector3(9.3, 2.5, -0.2))
+	# il grigliato sopra il canale: ci si cammina (il disegno lo fa ArredoShow)
+	Graybox.box_shape(struttura.corpo, Vector3(10.8, 0.06, 3.5), Vector3(-10.0, -0.03, 14.85))
+
+
+func _fai_botola() -> void:
+	var b := StrutturaShow.BOTOLA
+	var x0: float = b[0]
+	var larga: float = b[1] - x0
+	var c := AnimatableBody3D.new()
+	c.name = "Botola"
+	c.collision_layer = Layers.WORLD
+	c.collision_mask = 0
+	c.sync_to_physics = false
+	add_child(c)
+	_botola_forma = Graybox.box_shape(c, Vector3(larga, 0.10, b[3] - b[2]), Vector3(x0 + larga * 0.5, 0.25, (b[2] + b[3]) * 0.5))
+	for s in 2:
+		var perno := Node3D.new()
+		perno.name = "Anta%d" % s
+		perno.position = Vector3(x0 + larga * 0.5, 0.29, b[2] if s == 0 else b[3])
+		add_child(perno)
+		var meta: float = (b[3] - b[2]) * 0.5
+		var m := Graybox.box(perno, Vector3(larga - 0.02, 0.05, meta - 0.01), Vector3(0, -0.02, meta * 0.5 * (1.0 if s == 0 else -1.0)),
+				struttura.materiale("metallo"), "Lamiera")
+		m.name = "Lamiera"
+		_botola.append(perno)
+
+
+func apri_botola(su: bool, subito := false) -> void:
+	botola_aperta = su
+	_botola_forma.set_deferred(&"disabled", su)
+	for s in 2:
+		# le ante cadono verso il basso, contro i fianchi della scala
+		var ang := deg_to_rad(88.0) * (1.0 if s == 0 else -1.0) if su else 0.0
+		if subito:
+			_botola[s].rotation.x = ang
+		else:
+			var tw := create_tween()
+			tw.tween_property(_botola[s], "rotation:x", ang, 0.45).set_trans(Tween.TRANS_BOUNCE).set_ease(Tween.EASE_OUT)
+	if not subito:
+		Audio.suona(&"disco_lamiera_colpo", to_global(Vector3(5.2, 0.3, -19.4)), 2.0, 0.6)
+
+
+# --- Tappe e checkpoint -----------------------------------------------------------------------------------------------
+
+func punto_tappa(t: StringName) -> Transform3D:
+	var v: Array = PARTENZE[t]
+	return global_transform * Transform3D(Basis(Vector3.UP, v[1]), v[0])
+
+
+## Rimette tutto come all'inizio di una tappa (ripartenza, partenza di prova).
+func vai_alla_tappa(t: StringName) -> void:
+	regia.ferma()
+	_segna(t)
+	in_scena = false
+	acqua.lascia()
+	rete.riparti(&"bordo" if t == &"tribuna" else t)
+	for i in range(1, 5):
+		var g: GommoneShow = gommoni[i]
+		if rete.canotti[i] == ReteShow.Canotto.SCOPPIATO:
+			g.scoppia()
+			g.metti_subito(Vector3(3.6, ReteShow.PELO, 2.6))
+		else:
+			g.intero()
+			g.metti_subito(rete.posto_canotto(i))
+	grata.dritta()
+	grata.muovi(false, true)
+	campane.riparti()
+	argano.imposta(rete.sipario_aperto)
+	_apri_sipario(rete.sipario_aperto)
+	apri_botola(not attiva, true)
+	galleggio.bordo_aperto = not rete.sipario_aperto
+	luci.riparti(t)
+	for k in casse:
+		casse[k].viva = rete.casse_vive[k]
+		casse[k].visible = k != "A" or rete.casse_vive["A"]
+		casse[k].resta = 0.0
+		casse[k].suona(false)
+	_applica_lei()
+	lei.subito()
+	if not attiva:
+		return
+	regia.comincia(t)
+
+
+func _segna(t: StringName) -> void:
+	if tappa != t:
+		tappa = t
+		tappa_cambiata.emit(t)
+
+
+## Il giocatore ha raggiunto una tappa: si salva qui.
+func raggiunta(t: StringName) -> void:
+	if ORDINI.get(t, 0) <= ORDINI.get(tappa, 0):
+		return
+	_segna(t)
+	if GameState.player:
+		GameState.capture_snapshot("show_" + t, ORDINI[t], punto_tappa(t))
+
+
+func save_state() -> Dictionary:
+	return {"tappa": tappa}
+
+
+func load_state(d: Dictionary) -> void:
+	vai_alla_tappa(StringName(d.get("tappa", tappa_iniziale)))
+
+
+# --- Ogni passo -------------------------------------------------------------------------------------------------------
+
+func _physics_process(delta: float) -> void:
+	if not pronta or not attiva or GameState.is_dying:
+		return
+	_posto_giocatore()
+	rete.passo(delta)
+	for i in range(1, 5):
+		var g: GommoneShow = gommoni[i]
+		if g.scoppiato:
+			continue
+		g.dove = rete.posto_canotto(i)
+		g.ormeggiato = rete.canotti[i] == ReteShow.Canotto.ORMEGGIO
+	if rete.cassa != "":
+		casse[rete.cassa].resta = clampf(rete.musica_t / ReteShow.DURATA_SIGLA, 0.0, 1.0)
+	_tieni_la_luce()
+	_applica_lei()
+	_scia(delta)
+
+
+func _posto_giocatore() -> void:
+	var p := GameState.player
+	if p == null or not is_instance_valid(p):
+		return
+	var l := to_local(p.global_position)
+	rete.giocatore = l
+	if galleggio.in_acqua or galleggio.risale:
+		rete.posto = ReteShow.Posto.ACQUA
+		return
+	for i in range(1, 5):
+		var g: GommoneShow = gommoni[i]
+		if not g.scoppiato and ReteShow._pianta(g.posizione(), l) < ReteShow.CANOTTO_R and l.y > -0.45 and l.y < 0.6:
+			rete.posto = ReteShow.Posto.GOMMONE
+			if i == 4 and p.is_on_floor() and con_spina and rete.tocca_ultimo():
+				regia.spina()
+			return
+	if not p.is_on_floor():
+		return
+	rete.posto = ReteShow.Posto.SALVO
+	var r := Vector2(l.x, l.z).length()
+	if r < ReteShow.ISOLA_R + 0.2:
+		if rete.spina:
+			rete.riaccendi()
+			luci.riaccendi()
+	elif l.z < -12.9 and l.y > 0.1 and rete.sipario_aperto:
+		if tappa != &"palco":
+			raggiunta(&"palco")
+			regia.comincia(&"palco")
+	elif l.z < 17.0 and l.z > 12.9 and l.y < 0.3 and tappa == &"tribuna":
+		raggiunta(&"bordo")
+		regia.comincia(&"bordo")
+
+
+## La luce di AcquaDiLei sta dove dice la rete (fuori dagli attacchi, che la muovono da sé).
+func _tieni_la_luce() -> void:
+	if rete.fase == ReteShow.Fase.ATTACCO or acqua.fase != AcquaDiLei.Fase.LONTANA:
+		return
+	var q := to_global(rete.pos)
+	if AcquaDiLei.chi_la_usa() != acqua or acqua._giro.size() != 1:
+		if not acqua.puo_venire():
+			return
+		acqua.percorri(PackedVector3Array([q, q + Vector3.RIGHT * 0.01]), 1.0, null, 0.0)
+	acqua._giro = PackedVector3Array([q])
+	acqua._giro_i = 0
+	acqua._una_volta = false
+
+
+## La luce di AcquaDiLei adesso (nel mondo).
+func luce_di_lei() -> Vector3:
+	return acqua.punto_luce if AcquaDiLei.chi_la_usa() == acqua else to_global(rete.pos)
+
+
+func _applica_lei() -> void:
+	if in_scena:
+		return
+	var p := rete.giocatore
+	lei.dove = rete.pos
+	lei.quota = NAN
+	var centro := Vector3(-rete.pos.x, 0, -rete.pos.z)
+	match rete.fase:
+		ReteShow.Fase.CULLA:
+			lei.modo = LeiShow.Modo.SU
+			lei.emersa = 0.95
+			lei.guarda = centro
+			lei.clip("culla")
+		ReteShow.Fase.SENTE:
+			lei.modo = LeiShow.Modo.SU
+			lei.emersa = 1.0
+			if casse.has(rete.cassa):
+				lei.guarda = casse[rete.cassa].position - rete.pos
+			lei.clip("ascolta")
+		ReteShow.Fase.RIORDINA:
+			lei.modo = LeiShow.Modo.SU
+			lei.emersa = 0.95
+			lei.guarda = centro
+			lei.clip("culla")
+		ReteShow.Fase.VA, ReteShow.Fase.TORNA:
+			if rete._in_braccio() > 0:
+				lei.modo = LeiShow.Modo.SU
+				lei.emersa = 0.7
+				lei.clip("culla")
+			else:
+				lei.modo = LeiShow.Modo.SOTTO
+				lei.clip("supina")
+			lei.guarda = rete.verso
+		ReteShow.Fase.ASCOLTA, ReteShow.Fase.SBARRE, ReteShow.Fase.INTERDETTA:
+			lei.modo = LeiShow.Modo.SU
+			lei.emersa = 0.9
+			if casse.has(rete.cassa):
+				lei.guarda = casse[rete.cassa].position - rete.pos
+			elif rete.fase == ReteShow.Fase.INTERDETTA:
+				lei.guarda = p - rete.pos
+			lei.clip("ascolta")
+		ReteShow.Fase.CHIUSA:
+			lei.modo = LeiShow.Modo.SU
+			lei.emersa = 0.75
+			lei.dove = Vector3(-11.0, -1.0, -6.0)
+			lei.guarda = Vector3.RIGHT
+			lei.clip("inseguimento/colpo_grata")
+		ReteShow.Fase.ATTACCO:
+			lei.modo = LeiShow.Modo.VIA
+	lei.guarda.y = 0.0
+	if lei.guarda.length() < 0.05:
+		lei.guarda = Vector3.BACK
+
+
+## La scia a V sul pelo, dove passa, e l'acqua che si muove intorno a lei quando è su.
+func _scia(delta: float) -> void:
+	_scia_t -= delta
+	if _scia_t > 0.0:
+		return
+	var w: WaterBody = _acqua_a(rete.pos)
+	if w == null:
+		return
+	if rete.velocita > 0.5:
+		_scia_t = 0.12
+		w.add_impulse(to_global(rete.pos), 0.35, 0.010 + 0.002 * rete.velocita, 0.08)
+	elif lei.modo == LeiShow.Modo.SU:
+		_scia_t = 0.7
+		w.add_impulse(to_global(rete.pos), 0.9, 0.006, 0.0)
+
+
+func _acqua_a(q: Vector3) -> WaterBody:
+	if absf(q.x) <= 9.0 and absf(q.z) <= 13.0:
+		return acque["Vasca"]
+	if q.z < -13.0:
+		return acque["Pozzo"]
+	if q.z > 13.0:
+		return acque["CanaleA"]
+	return acque["BacinoB"] if q.z < 0.0 else acque["BacinoA"]
+
+
+# --- Quello che succede -----------------------------------------------------------------------------------------------
+
+var _respinta := false
+
+
+func _su_fase(f: ReteShow.Fase) -> void:
+	regia.fase(f)
+
+
+func _su_musica(c: String) -> void:
+	for k in casse:
+		casse[k].suona(k == c)
+		if k != c:
+			casse[k].resta = 0.0
+
+
+func _su_canotto(i: int, s: ReteShow.Canotto) -> void:
+	if s == ReteShow.Canotto.SCOPPIATO:
+		gommoni[i].scoppia()
+
+
+func _su_attacca(q: Vector3) -> void:
+	_respinta = false
+	_marker.position = Vector3(q.x, ReteShow.PELO - 2.45, q.z)
+	if not acqua.chiama(_marker):
+		# adesso non può uscire (un bambino in vista): riprova fra poco
+		rete.fine_attacco(false)
+
+
+func _su_annullato() -> void:
+	# la musica vince: la luce riparte da dov'è
+	if acqua.fase in [AcquaDiLei.Fase.ARRIVA, AcquaDiLei.Fase.SPEGNE, AcquaDiLei.Fase.SILENZIO]:
+		rete.pos = _in_rete(to_local(acqua._luce.global_position))
+		acqua._cambia(AcquaDiLei.Fase.LONTANA)
+		acqua._giro = PackedVector3Array([to_global(rete.pos)])
+
+
+func _su_tornata_sotto() -> void:
+	rete.pos = _in_rete(Vector3(_marker.position.x, -1.0, _marker.position.z))
+	rete.fine_attacco(_respinta)
+
+
+func _in_rete(q: Vector3) -> Vector3:
+	var r := Vector2(clampf(q.x, -8.2, 8.2), clampf(q.z, -12.2, 12.2))
+	if r.length() < ReteShow.ISOLA_R + 0.7:
+		r = r.normalized() * (ReteShow.ISOLA_R + 0.7) if r.length() > 0.01 else Vector2(3, 0)
+	return Vector3(r.x, -1.0, r.y)
+
+
+func _su_argano() -> void:
+	if not rete.gira_argano():
+		argano.imposta(false)
+		return
+	_apri_sipario(true)
+	galleggio.bordo_aperto = false
+	luci.apri_sipario()
+	regia.argano()
+
+
+func _apri_sipario(su: bool) -> void:
+	_barriera_sipario.set_deferred(&"disabled", su)
+
+
+## Fine della zona: la botola si è aperta, lei non prende più.
+func chiudi_gioco() -> void:
+	apri_botola(true)
+	finito.emit()

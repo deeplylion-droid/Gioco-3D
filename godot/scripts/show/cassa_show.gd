@@ -1,0 +1,98 @@
+class_name CassaShow
+extends Node3D
+## Una cassa della vasca dello show: l'altoparlante a tromba preso alla nave, col pulsante rosso dei bambini (lo stesso
+## della vasca in sala, grande il triplo) e otto lampadine attorno al cono. Colpita dal getto suona la sigla per 17,5 s:
+## una lampadina si spegne ogni tre battiti. Guarda verso +Z.
+
+signal premuta(nome: String)
+
+const LAMPADINE := 8
+
+var nome := "A"
+var pulsante: WaterButton
+## Quanto resta della sigla (0-1), per le lampadine.
+var resta := 0.0
+var viva := true
+var _lamp: Array[StandardMaterial3D] = []
+var _luce: OmniLight3D
+var _suono: AudioStreamPlayer3D
+
+
+func _ready() -> void:
+	var tromba := (load("res://assets/fiume_lento/altoparlante.glb") as PackedScene).instantiate() as Node3D
+	tromba.name = "Tromba"
+	add_child(tromba)
+	var box := _ingombro(tromba)
+	var k := 0.95 / maxf(box.size.x, maxf(box.size.y, 0.01))
+	tromba.scale = Vector3.ONE * k
+	tromba.position = -box.get_center() * k + Vector3(0, 0.62, 0)
+	pulsante = WaterButton.new()
+	pulsante.name = "Pulsante"
+	pulsante.mode = WaterButton.Mode.MOMENTARY
+	pulsante.hold_time = 0.2
+	pulsante.radius = 0.3
+	pulsante.position = Vector3(0, -0.42, 0)
+	add_child(pulsante)
+	pulsante.pressed.connect(func(): premuta.emit(nome))
+	for i in LAMPADINE:
+		var a := TAU * i / LAMPADINE - PI * 0.5
+		var m := Graybox.lamp_material(Color(1.0, 0.72, 0.35), 0.0)
+		_lamp.append(m)
+		var s := MeshInstance3D.new()
+		var sm := SphereMesh.new()
+		sm.radius = 0.035
+		sm.height = 0.07
+		sm.radial_segments = 10
+		sm.rings = 5
+		s.mesh = sm
+		s.material_override = m
+		s.name = "Lampadina%d" % i
+		# sulla cornice gialla del pulsante, in tondo
+		s.position = pulsante.position + Vector3(cos(a) * 0.405, sin(a) * 0.405, 0.085)
+		add_child(s)
+	_luce = OmniLight3D.new()
+	_luce.name = "LuceCassa"
+	_luce.light_color = Color(1.0, 0.62, 0.3)
+	_luce.omni_range = 4.5
+	_luce.light_energy = 0.0
+	_luce.position = Vector3(0, -0.2, 0.7)
+	_luce.shadow_enabled = false
+	add_child(_luce)
+	_suono = AudioStreamPlayer3D.new()
+	_suono.name = "Sigla"
+	_suono.unit_size = 9.0
+	_suono.max_distance = 60.0
+	_suono.bus = &"Musica" if AudioServer.get_bus_index(&"Musica") >= 0 else &"Master"
+	add_child(_suono)
+
+
+static func _ingombro(n: Node3D) -> AABB:
+	var out := AABB()
+	var primo := true
+	for m in n.find_children("*", "MeshInstance3D", true, false):
+		var mi := m as MeshInstance3D
+		var t := Transform3D.IDENTITY
+		var q: Node = mi
+		while q != n and q is Node3D:
+			t = (q as Node3D).transform * t
+			q = q.get_parent()
+		var b := t * mi.mesh.get_aabb()
+		out = b if primo else out.merge(b)
+		primo = false
+	return out
+
+
+func suona(on: bool) -> void:
+	var f := "res://assets/show/sigla_%s.ogg" % nome.to_lower()
+	if on and ResourceLoader.exists(f):
+		_suono.stream = load(f)
+		_suono.play()
+	elif not on and _suono.playing:
+		_suono.stop()
+
+
+func _process(_delta: float) -> void:
+	var accese := ceili(resta * LAMPADINE - 0.001)
+	for i in LAMPADINE:
+		_lamp[i].emission_energy_multiplier = 3.5 if i < accese else 0.0
+	_luce.light_energy = 1.6 * clampf(resta * 6.0, 0.0, 1.0)

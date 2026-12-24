@@ -1,0 +1,321 @@
+class_name LuciShow
+extends Node3D
+## Le luci di scena dello show: il seguipersona (l'unico con le ombre) che insegue lei con un attimo di ritardo, quattro
+## fari colorati, la ribalta a conchiglie, il sipario d'acqua, la luce calda dove lei non arriva. Il nodo si chiama
+## jilly_luci: così le luci bianche non scendono al 40%.
+
+const CABINA := Vector3(2.4, 7.3, 23.2)
+const RITARDO := 0.35
+
+var zona: Node3D
+## Chi segue il faro: "lei", "giocatore", "punto".
+var segue := "lei"
+var punto := Vector3(0, -0.4, 7.4)
+## Quanto è acceso (0-1) e quanto è caldo (0 viola appena scaldato, 1 bianco).
+var faro := 0.0
+var caldo := 1.0
+var sala := 0.0
+## 1 le luci di scena accese, 0 spente (la spina, la fine).
+var corrente := 1.0
+
+var spot: SpotLight3D
+var cono: MeshInstance3D
+var sipario: MeshInstance3D
+var _mira := Vector3(0, 0, 7.4)
+var _mat_cono: ShaderMaterial
+var _mat_sipario: ShaderMaterial
+var _colorati: Array = []
+var _ribalta: Array[OmniLight3D] = []
+var _mat_ribalta: StandardMaterial3D
+var _lente: StandardMaterial3D
+var _testa: Node3D
+var _riparo: Array[Light3D] = []
+var _dopo_spina := false
+var _sipario_luce := 1.0
+
+
+func _ready() -> void:
+	_seguipersona()
+	_fari()
+	_fai_ribalta()
+	_fai_sipario()
+	_ripari()
+
+
+func _ferro() -> StandardMaterial3D:
+	var m := StandardMaterial3D.new()
+	m.albedo_color = Color(0.09, 0.09, 0.10)
+	m.metallic = 0.6
+	m.roughness = 0.45
+	return m
+
+
+func _seguipersona() -> void:
+	spot = SpotLight3D.new()
+	spot.name = "Seguipersona"
+	spot.position = CABINA
+	spot.spot_range = 48.0
+	spot.spot_angle = 6.0
+	spot.spot_attenuation = 0.35
+	spot.spot_angle_attenuation = 0.4
+	spot.light_size = 0.05
+	spot.shadow_enabled = true
+	spot.shadow_bias = 0.04
+	spot.light_projector = _iride()
+	spot.light_volumetric_fog_energy = 2.0
+	add_child(spot)
+	_testa = Node3D.new()
+	_testa.name = "Faro"
+	_testa.position = CABINA
+	add_child(_testa)
+	var ferro := _ferro()
+	var c := Graybox.cylinder(_testa, 0.24, 0.95, Vector3(0, 0, 0.42), ferro, "Corpo")
+	c.rotation_degrees.x = 90
+	var o := Graybox.cylinder(_testa, 0.29, 0.10, Vector3(0, 0, -0.08), ferro, "Orlo")
+	o.rotation_degrees.x = 90
+	for m in [c, o]:
+		m.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	_lente = Graybox.lamp_material(Color(1.0, 0.95, 0.85), 0.0)
+	var l := Graybox.cylinder(_testa, 0.21, 0.02, Vector3(0, 0, -0.14), _lente, "Lente")
+	l.rotation_degrees.x = 90
+	l.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	cono = _cono(0.22, 3.2, 30.0)
+	_mat_cono = cono.material_override
+	add_child(cono)
+
+
+## Un cono aperto lungo −Z, con UV.y lungo il fascio.
+func _cono(r0: float, r1: float, lungo: float) -> MeshInstance3D:
+	var st := SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var lati := 40
+	var pend := (r1 - r0) / lungo
+	for i in lati:
+		for k: Array in [[0, 0], [1, 0], [1, 1], [0, 0], [1, 1], [0, 1]]:
+			var a := TAU * float(i + k[0]) / lati
+			var r := r0 if k[1] == 0 else r1
+			st.set_normal(Vector3(cos(a), sin(a), pend).normalized())
+			st.set_uv(Vector2(float(i + k[0]) / lati, k[1]))
+			st.add_vertex(Vector3(cos(a) * r, sin(a) * r, -lungo * k[1]))
+	var m := MeshInstance3D.new()
+	m.name = "Fascio"
+	m.mesh = st.commit()
+	var sm := ShaderMaterial.new()
+	sm.shader = preload("res://assets/show/fascio_show.gdshader")
+	m.material_override = sm
+	m.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	return m
+
+
+## La sagoma dell'iride: un disco dal bordo netto, appena più chiaro al centro, coi segni delle lamelle.
+func _iride() -> ImageTexture:
+	var n := 256
+	var im := Image.create_empty(n, n, true, Image.FORMAT_RGBA8)
+	for y in n:
+		for x in n:
+			var q := (Vector2(x, y) + Vector2(0.5, 0.5)) / n * 2.0 - Vector2.ONE
+			var r := q.length()
+			var a := atan2(q.y, q.x)
+			var orlo := 0.90 + 0.012 * absf(sin(a * 5.0))
+			var v := smoothstep(orlo + 0.02, orlo - 0.03, r) * (0.86 + 0.14 * exp(-r * r * 3.0))
+			v *= 1.0 + 0.10 * smoothstep(0.80, 0.88, r)
+			im.set_pixel(x, y, Color(v, v * 0.985, v * 0.95, 1.0))
+	im.generate_mipmaps()
+	return ImageTexture.create_from_image(im)
+
+
+func _fari() -> void:
+	# [posizione sul traliccio, mira, colore, energia, angolo]
+	for f in [[Vector3(-7.5, 8.1, -9.0), Vector3(-5.0, 1.5, -20.8), Color(1.0, 0.12, 0.55), 9.0, 26.0],
+			[Vector3(7.5, 8.1, -9.0), Vector3(5.0, 1.5, -20.8), Color(1.0, 0.50, 0.12), 9.0, 26.0],
+			[Vector3(-8.0, 8.1, 7.0), Vector3(-3.0, -0.4, -3.0), Color(0.30, 0.20, 1.0), 7.0, 24.0],
+			[Vector3(8.0, 8.1, 7.0), Vector3(4.0, -0.4, -5.0), Color(1.0, 0.16, 0.42), 5.0, 24.0]]:
+		var s := SpotLight3D.new()
+		s.position = f[0]
+		s.light_color = f[2]
+		s.spot_range = 22.0
+		s.spot_angle = f[4]
+		s.spot_attenuation = 0.8
+		s.shadow_enabled = false
+		s.light_volumetric_fog_energy = 1.4
+		add_child(s)
+		s.look_at(to_global(f[1]), Vector3.UP)
+		var ferro := _ferro()
+		var m := Graybox.cylinder(self, 0.16, 0.34, (f[0] as Vector3) + s.basis.z * 0.20, ferro, "FaroColorato")
+		m.basis = s.basis * Basis(Vector3.RIGHT, PI * 0.5)
+		Graybox.box(self, Vector3(0.04, 0.42, 0.04), (f[0] as Vector3) + s.basis.z * 0.20 + Vector3.UP * 0.22, ferro, "Staffa")
+		var c := _cono(0.13, 3.6, 15.0)
+		c.transform = s.transform
+		(c.material_override as ShaderMaterial).set_shader_parameter("colore", f[2])
+		add_child(c)
+		_colorati.append([s, f[3], c.material_override])
+
+
+func _fai_ribalta() -> void:
+	_mat_ribalta = Graybox.lamp_material(Color(1.0, 0.62, 0.30), 2.0)
+	var guscio := _ferro()
+	guscio.albedo_color = Color(0.55, 0.42, 0.24)
+	for i in 15:
+		var x := -8.4 + i * 1.2
+		# (la conchiglia sta sul palco, dietro l'orlo, aperta verso il fondo)
+		var g := MeshInstance3D.new()
+		var sm := SphereMesh.new()
+		sm.radius = 0.17
+		sm.height = 0.17
+		sm.is_hemisphere = true
+		sm.radial_segments = 14
+		sm.rings = 5
+		g.mesh = sm
+		g.material_override = guscio
+		g.position = Vector3(x, StrutturaShow.PALCO + 0.10, -13.13)
+		g.rotation_degrees = Vector3(90, 0, 0)
+		g.scale = Vector3(1, 1, 0.6)
+		g.name = "Conchiglia%d" % i
+		add_child(g)
+		var b := MeshInstance3D.new()
+		var bm := SphereMesh.new()
+		bm.radius = 0.045
+		bm.height = 0.09
+		b.mesh = bm
+		b.material_override = _mat_ribalta
+		b.position = Vector3(x, StrutturaShow.PALCO + 0.045, -13.20)
+		b.name = "LampadaRibalta%d" % i
+		add_child(b)
+	for x: float in [-6.0, 0.0, 6.0]:
+		var o := OmniLight3D.new()
+		o.position = Vector3(x, 0.75, -13.8)
+		o.light_color = Color(1.0, 0.55, 0.26)
+		o.omni_range = 9.0
+		o.omni_attenuation = 1.2
+		o.shadow_enabled = false
+		add_child(o)
+		_ribalta.append(o)
+
+
+func _fai_sipario() -> void:
+	sipario = MeshInstance3D.new()
+	sipario.name = "SiparioAcqua"
+	var q := QuadMesh.new()
+	q.size = Vector2(18.0, 7.5)
+	sipario.mesh = q
+	sipario.position = Vector3(0, ReteShow.PELO + 3.75, -12.75)
+	_mat_sipario = ShaderMaterial.new()
+	_mat_sipario.shader = preload("res://assets/show/sipario_acqua.gdshader")
+	_mat_sipario.set_shader_parameter("normali", preload("res://addons/acqua/textures/water_normal_a.png"))
+	_mat_sipario.set_shader_parameter("misura", q.size)
+	sipario.material_override = _mat_sipario
+	sipario.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	sipario.layers = WaterBody.WATER_LAYER >> 1 | 1
+	sipario.layers = 1
+	add_child(sipario)
+	# il tubo forato da cui cade
+	var t := Graybox.cylinder(self, 0.07, 18.2, Vector3(0, ReteShow.PELO + 7.5, -12.75), _ferro(), "TuboSipario")
+	t.rotation_degrees.z = 90
+	for x: float in [-8.0, 0.0, 8.0]:
+		Graybox.box(self, Vector3(0.05, 0.05, 0.60), Vector3(x, ReteShow.PELO + 7.5, -13.0), _ferro(), "StaffaSipario")
+
+
+## Le luci calde dove lei non ti tocca: la porta, l'isola, il fondo del palco (giallo: riparo).
+func _ripari() -> void:
+	for r in [[Vector3(0, 4.6, 25.5), 6.0, 1.1], [Vector3(-8.2, 3.6, 16.9), 7.0, 1.0], [Vector3(5.2, 3.0, -20.6), 5.5, 1.3]]:
+		var o := OmniLight3D.new()
+		o.position = r[0]
+		o.light_color = Color(1.0, 0.66, 0.30)
+		o.omni_range = r[1]
+		o.light_energy = r[2]
+		o.set_meta(&"piena", r[2])
+		o.shadow_enabled = false
+		add_child(o)
+		_riparo.append(o)
+		var b := MeshInstance3D.new()
+		var bm := SphereMesh.new()
+		bm.radius = 0.07
+		bm.height = 0.14
+		b.mesh = bm
+		b.material_override = Graybox.lamp_material(Color(1.0, 0.70, 0.35), 3.0)
+		b.position = r[0]
+		b.name = "LampadinaRiparo"
+		add_child(b)
+
+
+# --- Comandi ----------------------------------------------------------------------------------------------------------
+
+func riparti(t: StringName) -> void:
+	var inizio := t == &"tribuna"
+	corrente = 0.0 if inizio and zona.spettacolo else 1.0
+	faro = 0.0 if inizio and zona.spettacolo else 1.0
+	caldo = 1.0
+	segue = "lei"
+	_mat_sipario.set_shader_parameter("apertura", 0.0 if t in [&"tribuna", &"bordo"] else 1.0)
+	sipario.visible = t in [&"tribuna", &"bordo"]
+	_mira = punto
+	_scrivi()
+
+
+func apri_sipario() -> void:
+	var tw := create_tween()
+	tw.tween_method(func(k: float): _mat_sipario.set_shader_parameter("apertura", k), 0.0, 1.0, 3.2).set_trans(Tween.TRANS_SINE)
+	tw.tween_callback(func(): sipario.visible = false)
+
+
+func accendi_faro(secondi := 1.6) -> void:
+	caldo = 0.0
+	var tw := create_tween().set_parallel()
+	tw.tween_property(self, "faro", 1.0, 0.25)
+	tw.tween_property(self, "caldo", 1.0, secondi)
+
+
+func corrente_a(v: float, secondi := 0.05) -> void:
+	create_tween().tween_property(self, "corrente", v, secondi)
+
+
+func riaccendi() -> void:
+	segue = "lei"
+	faro = 1.0
+	corrente_a(1.0, 0.6)
+
+
+func _process(delta: float) -> void:
+	var dove := punto
+	if zona and zona.pronta:
+		if segue == "lei":
+			if zona.lei.modo == LeiShow.Modo.VIA or zona.rete.fase == ReteShow.Fase.ATTACCO:
+				dove = to_local(zona.luce_di_lei())
+			else:
+				var k: float = 1.35 if zona.lei.modo == LeiShow.Modo.SU else 0.2
+				dove = zona.lei._pos + Vector3.UP * k
+				dove.y = maxf(dove.y, ReteShow.PELO + 0.1)
+		elif segue == "giocatore" and GameState.player:
+			dove = to_local(GameState.player.global_position) + Vector3.UP * 0.9
+	_mira = _mira.lerp(dove, 1.0 - exp(-delta / RITARDO))
+	_scrivi()
+
+
+func _scrivi() -> void:
+	var da := CABINA
+	var d := da.distance_to(_mira)
+	spot.look_at(to_global(_mira), Vector3.UP)
+	_testa.basis = spot.basis
+	# il cerchio resta largo uguale (raggio 2,3 m) vicino e lontano
+	var raggio := 2.35 if segue != "giocatore" else 1.7
+	spot.spot_angle = rad_to_deg(atan(raggio / maxf(d, 1.0)))
+	var tinta := Color(0.55, 0.35, 1.0).lerp(Color(1.0, 0.955, 0.87), caldo)
+	var on := faro
+	spot.light_color = tinta
+	spot.light_energy = 26.0 * on * lerpf(0.35, 1.0, caldo)
+	spot.visible = on > 0.01
+	cono.visible = on > 0.01
+	cono.transform = Transform3D(spot.basis * Basis.from_scale(Vector3(raggio / 3.2, raggio / 3.2, d / 30.0)), da)
+	_mat_cono.set_shader_parameter("colore", tinta)
+	_mat_cono.set_shader_parameter("forza", 0.085 * on)
+	_lente.emission = tinta
+	_lente.emission_energy_multiplier = 14.0 * on
+	for c in _colorati:
+		c[0].light_energy = c[1] * corrente
+		c[0].visible = corrente > 0.01
+		(c[2] as ShaderMaterial).set_shader_parameter("forza", 0.035 * corrente)
+	for o in _ribalta:
+		o.light_energy = 0.9 * corrente
+		o.visible = corrente > 0.01
+	_mat_ribalta.emission_energy_multiplier = 2.4 * corrente
+	_mat_sipario.set_shader_parameter("forza_luce", 0.05 + 0.40 * corrente)

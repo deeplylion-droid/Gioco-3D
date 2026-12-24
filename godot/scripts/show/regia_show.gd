@@ -1,0 +1,526 @@
+class_name RegiaShow
+extends Node
+## La scaletta della vasca dello show: lo spettacolo delle quattro, l'argano e la canzone rubata, la spina, l'ultima nota,
+## l'applauso, la galleria. Muove lei solo per le strade d'acqua di ReteShow e non toglie mai i comandi al giocatore. Ogni
+## scena si interrompe da sola se ne comincia un'altra (morte, ripartenza, giocatore che va avanti).
+
+const BATTITO := 0.625
+
+var zona: Node3D
+## La scena in corso (per le prove).
+var scena := ""
+## Quanto è avanti l'ultima nota: 0 niente, 1 testa, 2 gomiti, 3 busto, 4 incombe.
+var altezza_note := 0
+
+var _id := 0
+var _muto_t := 0.0
+var _note_vive := false
+var _seconda_volta := false
+var _in_galleria := false
+
+
+func ferma() -> void:
+	_id += 1
+	scena = ""
+	_note_vive = false
+	_in_galleria = false
+	if zona:
+		zona.in_scena = false
+
+
+func comincia(t: StringName) -> void:
+	match t:
+		&"tribuna":
+			if zona.spettacolo and not _seconda_volta:
+				_spettacolo()
+			else:
+				zona.luci.riaccendi()
+		&"bordo":
+			_al_bordo()
+		&"isola":
+			ferma()
+			zona.luci.riaccendi()
+		&"palco":
+			_ultima_nota()
+
+
+## Aspetta [param s] secondi di gioco. Falso se intanto la scena è finita.
+func _dopo(s: float, id: int) -> bool:
+	var t := 0.0
+	while t < s:
+		await get_tree().physics_frame
+		if not is_inside_tree() or id != _id:
+			return false
+		if not get_tree().paused:
+			t += get_physics_process_delta_time()
+	return id == _id
+
+
+## Lei va a [param nodo] per la strada d'acqua, sotto il pelo. Falso se la scena è finita.
+func _va(nodo: String, vel: float, id: int) -> bool:
+	var r: ReteShow = zona.rete
+	zona.lei.modo = LeiShow.Modo.SOTTO
+	zona.lei.clip("supina")
+	r.vai_a(nodo, vel)
+	while not r.arrivata():
+		zona.lei.dove = r.pos
+		zona.lei.guarda = Vector3(r.verso.x, 0, r.verso.z)
+		await get_tree().physics_frame
+		if id != _id:
+			return false
+	zona.lei.dove = r.pos
+	return true
+
+
+func _su(clip: String, guarda: Vector3, emersa := 1.0, quota := NAN) -> float:
+	var l: LeiShow = zona.lei
+	l.modo = LeiShow.Modo.SU
+	l.dove = zona.rete.pos
+	l.guarda = Vector3(guarda.x - l.dove.x, 0, guarda.z - l.dove.z)
+	l.emersa = emersa
+	l.quota = quota
+	return l.clip(clip, 0.4, true)
+
+
+func _apri_scena(nome: String) -> int:
+	_id += 1
+	scena = nome
+	zona.in_scena = true
+	zona.rete.comincia_scena()
+	return _id
+
+
+func _chiudi_scena(id: int) -> void:
+	if id != _id:
+		return
+	scena = ""
+	zona.in_scena = false
+	zona.rete.fine_scena()
+
+
+# --- Lo spettacolo delle quattro --------------------------------------------------------------------------------------
+
+func _spettacolo() -> void:
+	var id := _apri_scena("spettacolo")
+	_seconda_volta = true
+	var z = zona
+	var gente := Vector3(0, 0, 20)
+	z.rete.pos = ReteShow.NODI["o"]
+	z.lei.modo = LeiShow.Modo.SOTTO
+	z.lei.dove = z.rete.pos
+	z.lei.subito()
+	z.luci.faro = 0.0
+	z.luci.corrente = 0.0
+	z.luci.segue = "punto"
+	z.luci.punto = Vector3(0, ReteShow.PELO, 7.4)
+	if not await _dopo(5.0, id): return
+	Audio.suona(&"show_rele", z.to_global(LuciShow.CABINA))
+	z.luci.accendi_faro(2.2)
+	if not await _dopo(1.2, id): return
+	z.casse["A"].suona(true)
+	z.casse["A"].resta = 1.0
+	z.luci.corrente_a(1.0, 3.0)
+	if not await _va("s", 3.0, id): return
+	z.luci.segue = "lei"
+	# si alza una cupola d'acqua: di spalle, poi si gira sul battere
+	z.acque["Vasca"].splash(z.to_global(z.rete.pos), 1.6)
+	Audio.suona(&"tuffo", z.to_global(z.rete.pos), 0.0, 0.7)
+	_su("entra", Vector3(0, 0, -20), 1.0, ReteShow.PELO + 0.35)
+	if not await _dopo(3.2, id): return
+	_su("giravolta", gente, 1.0, ReteShow.PELO + 0.35)
+	if not await _dopo(3.0, id): return
+	_su("saluta", gente, 1.0, ReteShow.PELO + 0.35)
+	if not await _dopo(BATTITO * 6.0, id): return
+	_su("riverenza", gente, 1.0, ReteShow.PELO + 0.35)
+	if not await _dopo(3.4, id): return
+	# la musica salta a C: lei ci va
+	z.casse["A"].suona(false)
+	z.casse["A"].resta = 0.0
+	z.casse["C"].suona(true)
+	z.casse["C"].resta = 1.0
+	_su("ascolta", z.casse["C"].position, 1.0)
+	if not await _dopo(0.9, id): return
+	if not await _va("C", 4.5, id): return
+	_su("riverenza", gente, 1.0, ReteShow.PELO + 0.2)
+	if not await _dopo(3.0, id): return
+	# salta a B: la grata è chiusa, accarezza le sbarre
+	z.casse["C"].suona(false)
+	z.casse["C"].resta = 0.0
+	z.casse["B"].suona(true)
+	z.casse["B"].resta = 1.0
+	_su("ascolta", z.casse["B"].position, 1.0)
+	if not await _dopo(0.9, id): return
+	if not await _va("sbarre", 4.5, id): return
+	_su("ascolta", z.casse["B"].position, 0.9)
+	if not await _dopo(3.2, id): return
+	# il nastro si strappa, una nota prima della fine
+	z.casse["B"].suona(false)
+	z.casse["B"].resta = 0.0
+	Audio.suona(&"show_nastro_strappa", z.casse["B"].global_position)
+	if not await _dopo(0.8, id): return
+	if not await _va("s", 4.5, id): return
+	_su("aspetta_applauso", gente, 1.0, ReteShow.PELO + 0.35)
+	if not await _dopo(3.4, id): return
+	Audio.suona(&"show_applauso_due", z.to_global(Vector3(8.0, 1.0, 19.0)))
+	if not await _dopo(1.6, id): return
+	Audio.suona(&"show_applauso_cinque", z.to_global(Vector3(3.0, 1.0, 20.0)))
+	if not await _dopo(3.2, id): return
+	_su("ascolta", Vector3(-13, 0, 10), 1.0)
+	if not await _dopo(2.0, id): return
+	_chiudi_scena(id)
+
+
+func _al_bordo() -> void:
+	# chi scende al bordo durante il numero lo interrompe: lei va a riprendersi il gommone
+	if scena == "spettacolo":
+		var id := _id
+		_su("ascolta", zona.rete.giocatore, 1.0)
+		for k in zona.casse:
+			zona.casse[k].suona(false)
+			zona.casse[k].resta = 0.0
+		if not await _dopo(1.2, id): return
+		_chiudi_scena(id)
+		_id += 1
+	zona.luci.riaccendi()
+
+
+# --- L'isola: l'argano, la canzone rubata, il gommone che scoppia -------------------------------------------------------
+
+func argano() -> void:
+	var z = zona
+	var id := _apri_scena("argano")
+	z.raggiunta(&"isola")
+	Audio.suona(&"show_catena", z.argano.global_position)
+	if not await _strada_o_attacco("A", 5.5, id): return
+	# stacca la cassa dal palo e se la stringe al petto
+	var cassa: Node3D = z.casse["A"]
+	_su("abbraccia", cassa.position, 0.95)
+	z.casse["A"].suona(true)
+	z.casse["A"].resta = 1.0
+	if not await _aspetta_o_attacco(1.3, id): return
+	Audio.suona(&"show_cavo_salta", cassa.global_position)
+	z.luci.segue = "lei"
+	_porta_cassa = true
+	# due giri attorno all'isola, sott'acqua, con la canzone che si affoga
+	for n in ["so", "s", "se", "e", "ne", "n", "no", "o", "so", "s"]:
+		if not await _strada_o_attacco(n, 6.5, id): return
+	_porta_cassa = false
+	z.casse["A"].suona(false)
+	z.casse["A"].visible = false
+	z.casse["A"].viva = false
+	# risale col gommone 2
+	z.rete._canotto(2, ReteShow.Canotto.BRACCIO)
+	var g: GommoneShow = z.gommoni[2]
+	_su("abbraccia", Vector3.ZERO, 0.95)
+	z.acque["Vasca"].splash(z.to_global(z.rete.pos), 1.2)
+	if not await _aspetta_o_attacco(2.2, id): return
+	Audio.suona(&"show_gomma_stride", g.corpo.global_position)
+	var t := 0.0
+	while t < 3.4:
+		await get_tree().physics_frame
+		if id != _id: return
+		t += get_physics_process_delta_time()
+		g.stretta = smoothstep(0.0, 1.0, t / 3.4) + 0.03 * sin(t * 40.0) * (t / 3.4)
+		if _esposto():
+			_attacca_dalla_scena(id)
+			return
+	_bang()
+	if not await _aspetta_o_attacco(1.5, id): return
+	# prova a farla stare in piedi, la posa, la liscia
+	z.lei.clip("culla")
+	if not await _aspetta_o_attacco(2.6, id): return
+	# il mento sulle mani, sul gradino dell'isola: aspetta il tuo numero
+	_su("mento", z.rete.giocatore, 0.35)
+	if not await _aspetta_o_attacco(4.0, id): return
+	scena = ""
+	_id += 1
+	z.in_scena = false
+	z.rete.fine_argano()
+
+
+var _porta_cassa := false
+
+
+func _bang() -> void:
+	var g: GommoneShow = zona.gommoni[2]
+	g.stretta = 0.0
+	Audio.suona(&"show_scoppio", g.corpo.global_position)
+	zona.rete._canotto(2, ReteShow.Canotto.SCOPPIATO)
+	g.scoppia()
+	zona.acque["Vasca"].splash(g.corpo.global_position, 2.0)
+
+
+func _esposto() -> bool:
+	return zona.rete.posto != ReteShow.Posto.SALVO
+
+
+## Se il giocatore lascia l'isola durante la scena lei molla tutto e viene (il gommone scoppia lo stesso).
+func _attacca_dalla_scena(id: int) -> void:
+	if id != _id:
+		return
+	_id += 1
+	scena = ""
+	_porta_cassa = false
+	zona.casse["A"].suona(false)
+	zona.casse["A"].visible = false
+	if not zona.gommoni[2].scoppiato:
+		_bang()
+	zona.in_scena = false
+	zona.rete.suo = 3
+	zona.rete.fine_scena()
+
+
+func _strada_o_attacco(nodo: String, vel: float, id: int) -> bool:
+	var r: ReteShow = zona.rete
+	zona.lei.modo = LeiShow.Modo.SOTTO
+	zona.lei.clip("supina")
+	r.vai_a(nodo, vel)
+	while not r.arrivata():
+		zona.lei.dove = r.pos
+		zona.lei.guarda = Vector3(r.verso.x, 0, r.verso.z)
+		await get_tree().physics_frame
+		if id != _id:
+			return false
+		if _esposto():
+			_attacca_dalla_scena(id)
+			return false
+	return true
+
+
+func _aspetta_o_attacco(s: float, id: int) -> bool:
+	var t := 0.0
+	while t < s:
+		await get_tree().physics_frame
+		if id != _id:
+			return false
+		t += get_physics_process_delta_time()
+		if _esposto():
+			_attacca_dalla_scena(id)
+			return false
+	return true
+
+
+# --- La spina ----------------------------------------------------------------------------------------------------------
+
+func spina() -> void:
+	var z = zona
+	_id += 1
+	var id := _id
+	Audio.suona(&"show_rele", z.to_global(LuciShow.CABINA), 3.0, 0.8)
+	z.luci.faro = 0.0
+	z.luci.corrente_a(0.0, 0.08)
+	if not await _dopo(1.6, id): return
+	# il faro si riaccende addosso a te
+	z.luci.segue = "giocatore"
+	z.luci._mira = z.rete.giocatore + Vector3.UP * 0.9
+	z.luci.faro = 1.0
+	Audio.suona(&"show_rele", z.to_global(LuciShow.CABINA), 0.0, 1.2)
+
+
+# --- L'ultima nota ------------------------------------------------------------------------------------------------------
+
+const QUOTE := [-1.0, 0.18, 0.45, 0.72, 1.0]
+const AVANTI := [0.0, 0.0, -0.25, -0.5, -0.75]
+
+
+func _ultima_nota() -> void:
+	var z = zona
+	_id += 1
+	var id := _id
+	scena = "ultima_nota"
+	altezza_note = 0
+	_seconda_volta = true
+	z.luci.segue = "punto"
+	z.luci.punto = VascaShow.POSTO_NOTE + Vector3.UP * 0.8
+	z.luci.faro = 1.0
+	z.luci.corrente_a(0.35, 1.0)
+	# se è chiusa nel bacino deve prima piegare la grata; poi arriva al pozzo per la sua strada
+	while z.rete.fase in [ReteShow.Fase.CHIUSA, ReteShow.Fase.INTERDETTA, ReteShow.Fase.ATTACCO]:
+		await get_tree().physics_frame
+		if id != _id: return
+	z.in_scena = true
+	z.rete.comincia_scena()
+	if not await _va("pozzo", 6.0, id): return
+	# aspetta che il giocatore sia in fondo al palco, dove batte il faro
+	while z.rete.giocatore.z > -17.8:
+		await get_tree().physics_frame
+		if id != _id: return
+	if not await _dopo(0.8, id): return
+	z.campane.attive = true
+	_note_vive = true
+	_muto_t = 0.0
+	if not z.campane.coppia_giusta.is_connected(_su_coppia):
+		z.campane.coppia_giusta.connect(_su_coppia)
+		z.campane.sbagliata.connect(_su_sbagliata)
+		z.campane.suonata.connect(func(_i: int): _muto_t = 0.0)
+		z.campane.ultima_nota.connect(_su_ultima)
+	_alza(1)
+	_canta_coppia(id)
+
+
+func _alza(n: int) -> void:
+	altezza_note = n
+	var l: LeiShow = zona.lei
+	l.modo = LeiShow.Modo.SU
+	l.dove = zona.rete.pos + Vector3(-1.0 * n / 4.0, 0, AVANTI[n])
+	l.guarda = VascaShow.POSTO_NOTE - l.dove
+	l.emersa = QUOTE[n]
+	zona.acque["Pozzo"].splash(zona.to_global(l.dove), 0.6 + 0.15 * n)
+
+
+## Canta le due note della coppia e indica le due campane, che le rispondono appena.
+func _canta_coppia(id: int) -> void:
+	var c: CampaneShow = zona.campane
+	if not await _dopo(0.7, id): return
+	if not _note_vive:
+		return
+	if c.coppia >= CampaneShow.COPPIE.size():
+		_non_sa(id)
+		return
+	for i: int in CampaneShow.COPPIE[c.coppia]:
+		zona.lei.clip("dirige", 0.25, true)
+		zona.lei.guarda = VascaShow.POSTO_NOTE - zona.lei.dove
+		Audio.suona(StringName("canto_show_" + CampaneShow.NOTE[i]), zona.lei.occhio())
+		c._dondola[i] = maxf(c._dondola[i], 0.10)
+		_muto_t = 0.0
+		if not await _dopo(0.95, id): return
+	zona.lei.clip("ascolta", 0.5)
+
+
+## Arriva alla fine e sbaglia: mezzo tono sopra, il dito a mezz'aria dove non c'è niente. Riprova. Guarda te.
+func _non_sa(id: int) -> void:
+	while id == _id and _note_vive:
+		for i in 2:
+			zona.lei.clip("dirige", 0.25, true)
+			Audio.suona(&"canto_show_do_sbagliato", zona.lei.occhio())
+			if not await _dopo(1.7, id): return
+			if not _note_vive: return
+		zona.lei.clip("ascolta", 0.5)
+		if not await _dopo(3.5, id): return
+
+
+func _su_coppia(n: int) -> void:
+	if not _note_vive:
+		return
+	Audio.suona(&"canto_show_gioia", zona.lei.occhio(), -4.0)
+	_alza(n + 1)
+	_id += 1
+	_canta_coppia(_id)
+
+
+func _su_sbagliata() -> void:
+	if not _note_vive or zona.campane.coppia >= CampaneShow.COPPIE.size():
+		return
+	Audio.suona(&"canto_show_smorfia", zona.lei.occhio(), -3.0)
+	_id += 1
+	_canta_coppia(_id)
+
+
+func _su_ultima(intero: bool) -> void:
+	if not _note_vive:
+		return
+	_note_vive = false
+	_id += 1
+	var id := _id
+	var z = zona
+	scena = "applauso" if intero else "urlo"
+	z.raggiunta(&"palco")
+	if not intero:
+		# chi va dritto al do: la botola si apre lo stesso, lei resta col numero a metà
+		if not await _dopo(0.5, id): return
+		Audio.suona(&"lei_urla", z.lei.occhio())
+		z.lei.clip("inseguimento/incombe")
+		z.chiudi_gioco()
+		return
+	z.lei.clip("ascolta", 0.3)
+	if not await _dopo(1.6, id): return
+	Audio.suona(&"canto_show_do", z.lei.occhio(), 2.0)
+	if not await _dopo(2.2, id): return
+	z.chiudi_gioco()
+	# la riverenza più profonda, al pubblico
+	z.lei.guarda = Vector3(0, 0, 1)
+	z.lei.clip("riverenza", 0.5, true)
+	z.luci.segue = "lei"
+	if not await _dopo(3.2, id): return
+	for k in 5:
+		Audio.suona(&"show_rele", z.to_global(Vector3(0, 8.0, 15.0 - k * 6.0)), -2.0)
+		z.luci.corrente = 0.35 * (1.0 - (k + 1) / 5.0)
+		if not await _dopo(BATTITO, id): return
+	z.lei.guarda = z.rete.giocatore - z.lei.dove
+	z.lei.clip("applaude", 0.5)
+	_in_galleria = true
+
+
+func fase(_f: ReteShow.Fase) -> void:
+	pass
+
+
+func _physics_process(delta: float) -> void:
+	if zona == null or not zona.pronta:
+		return
+	if _porta_cassa:
+		var c: Node3D = zona.casse["A"]
+		c.position = c.position.lerp(zona.rete.pos + Vector3(0, -0.2, 0), 1.0 - exp(-8.0 * delta))
+	if _note_vive:
+		_muto_t += delta
+		if _muto_t > 8.0:
+			_sveglia()
+	if _in_galleria:
+		_accanto_alla_galleria(delta)
+
+
+## Otto secondi senza suonare: il canto si spegne e lei esce, con l'avviso di sempre.
+func _sveglia() -> void:
+	_note_vive = false
+	_id += 1
+	var id := _id
+	var z = zona
+	z.campane.attive = false
+	z.lei.modo = LeiShow.Modo.VIA
+	z._marker.position = Vector3(0.3, ReteShow.PELO - 2.45, -16.7)
+	z.acqua._giro = PackedVector3Array([z.to_global(z.rete.pos)])
+	if not await _dopo(0.6, id): return
+	if not z.acqua.chiama(z._marker):
+		_ultima_nota()
+		return
+	while z.acqua.fase != AcquaDiLei.Fase.LONTANA:
+		await get_tree().physics_frame
+		if id != _id: return
+	z.rete.pos = ReteShow.NODI["pozzo"]
+	_ultima_nota()
+
+
+## Il giocatore è nella galleria: lei nuota accanto a lui, al suo passo, dietro i vetri.
+func _accanto_alla_galleria(_delta: float) -> void:
+	var g: Vector3 = zona.rete.giocatore
+	if g.y > -1.5 or zona.rete.fase != ReteShow.Fase.SCENA:
+		return
+	if scena != "galleria":
+		scena = "galleria"
+		_id += 1
+		_nuota(_id)
+
+
+func _nuota(id: int) -> void:
+	var z = zona
+	var r: ReteShow = z.rete
+	if not await _va("ne", 7.0, id): return
+	z.lei.modo = LeiShow.Modo.SOTTO
+	while id == _id:
+		await get_tree().physics_frame
+		if id != _id: return
+		var dt := get_physics_process_delta_time()
+		var meta := Vector3(6.6, -1.7, clampf(r.giocatore.z + 0.5, -10.5, 6.0))
+		var prima := r.pos
+		r.pos = r.pos.move_toward(meta, 3.4 * dt)
+		z.lei.dove = r.pos
+		if prima.distance_to(r.pos) > 0.01:
+			z.lei.guarda = Vector3(0, 0, signf(r.pos.z - prima.z))
+		if r.giocatore.z > 5.0:
+			break
+	# all'ultimo vetro: il palmo, e la fine della sigla, giusta
+	z.lei.modo = LeiShow.Modo.SU
+	z.lei.emersa = -0.12
+	z.lei.guarda = Vector3.RIGHT
+	z.lei.clip("saluta", 0.5)
+	Audio.suona(&"canto_show_fine_giusta", z.lei.occhio())
