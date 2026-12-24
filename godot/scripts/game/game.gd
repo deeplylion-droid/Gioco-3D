@@ -17,6 +17,8 @@ signal paused_changed(is_paused: bool)
 const ATTESA_MASSIMA := 30.0
 ## Dopo quanti secondi di attesa dei caricamenti, prima di un cambio di scena, si mostra la spia del caricamento.
 const ATTESA_SPIA := 1.5
+## Dopo una presa si aspetta a occhi chiusi, con lei che canta (DeathSequence): la spia solo se è davvero lunga.
+const ATTESA_SPIA_CULLATO := 12.0
 ## Il nome della scena vuota fra un livello e l'altro (cambia_scena_in_due_tempi).
 const SCENA_VUOTA := &"CambioDiScena"
 const SCENE_DEMO := "res://scenes/sala_principale.tscn"
@@ -180,7 +182,7 @@ func aspetta_caricamenti(sala: Node = null, massimo := ATTESA_MASSIMA, disegnati
 				libero_f = Engine.get_process_frames()
 			if not occupato or (Time.get_ticks_msec() - libero_ms >= 1000 and Engine.get_process_frames() - libero_f >= 30):
 				break
-		if spia == null and Time.get_ticks_msec() - t0 >= ATTESA_SPIA * 1000.0:
+		if spia == null and Time.get_ticks_msec() - t0 >= (ATTESA_SPIA_CULLATO if DeathSequence.culla() else ATTESA_SPIA) * 1000.0:
 			spia = _mostra_attesa()
 		await get_tree().process_frame
 	var attesa := (Time.get_ticks_msec() - t0) / 1000.0
