@@ -34,7 +34,8 @@ func _run() -> void:
 			if c:
 				for k in c.get_collision_count():
 					if absf(c.get_normal(k).y) < 0.7:
-						visti["%s contatto %s normale %s" % [(c.get_collider(k) as Node).get_path(), c.get_position(k).snapped(Vector3.ONE * 0.01), c.get_normal(k).snapped(Vector3.ONE * 0.1)]] = true
+						var sh := c.get_collider_shape(k) as CollisionShape3D
+						visti["%s forma %s %s in %s | contatto %s normale %s" % [(c.get_collider(k) as Node).get_path(), sh.name if sh else "?", _misura(sh), sh.global_position.snapped(Vector3.ONE * 0.01) if sh else Vector3.INF, c.get_position(k).snapped(Vector3.ONE * 0.01), c.get_normal(k).snapped(Vector3.ONE * 0.1)]] = true
 				break
 		print("BLOCCA %s: arrivato in %s" % [a, p.global_position.snapped(Vector3.ONE * 0.01)])
 		for k in visti:
@@ -53,3 +54,13 @@ func _run() -> void:
 func _v(t: String) -> Vector3:
 	var c := t.split_floats(",")
 	return Vector3(c[0], c[1], c[2])
+
+
+func _misura(sh: CollisionShape3D) -> String:
+	if sh == null or sh.shape == null:
+		return "?"
+	if sh.shape is BoxShape3D:
+		return "scatola %s" % (sh.shape as BoxShape3D).size.snapped(Vector3.ONE * 0.01)
+	if sh.shape is CylinderShape3D:
+		return "cilindro r %.2f h %.2f" % [(sh.shape as CylinderShape3D).radius, (sh.shape as CylinderShape3D).height]
+	return sh.shape.get_class()

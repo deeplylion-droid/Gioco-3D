@@ -135,7 +135,8 @@ func _run() -> void:
 	# (lo squalo del fiume, build 0.5.0, lo prova test_squalo_strada: qui la strada senza)
 	fiume.squalo_attivo = false
 	fiume.sali(p)
-	for i in 60 * 120:
+	# (nella Galleria della nanna la corrente si ferma circa 23 s: chi non muove lo sguardo passa, e qui non lo muove nessuno)
+	for i in 60 * 300:
 		await get_tree().physics_frame
 		if giro.fuori:
 			break
@@ -148,8 +149,7 @@ func _run() -> void:
 	await _frames(200)   # (l'anta si apre verso dentro in 2,6 s: si passa quando è contro il muro)
 	await _vai("dall'approdo, porta di servizio, zona del personale, infermeria, porta nord", [
 		porta.global_position + porta.global_basis.z * 0.8, porta.global_position - porta.global_basis.z * 1.5,
-		inf.to_global(Vector3(1.6, 0, 3.6)), inf.to_global(Vector3(1.8, 0, 1.6)), inf.to_global(Vector3(0.0, 0, 0.0)),
-		inf.to_global(Vector3(-2.2, 0, -2.4)), inf.to_global(Vector3(-2.2, 0, -3.8))])
+		inf.to_global(Vector3(1.6, 0, 3.6)), inf.to_global(Vector3(1.8, 0, 1.6)), inf.to_global(Vector3(-2.2, 0, -2.4)), inf.to_global(Vector3(-2.2, 0, -3.8))])
 	var pozze := ris.get_node(^"StanzaPozze") as Node3D
 	await _vai("nella stanza delle pozze, sulla passerella fino alla porta stagna", [pozze.to_global(Vector3(0, 0, 3.4)),
 		pozze.to_global(Vector3(-3.4, 0, 3.4)), pozze.to_global(Vector3(-3.4, 0, -3.4)), pozze.to_global(Vector3(-1.7, 0, -3.4))])
@@ -169,6 +169,13 @@ func _run() -> void:
 	await _premi(&"interact")
 	await _frames(5)
 	check(lettore.aperto, "la keycard nel lettore col tasto E: verde")
+	# (la prima volta la serranda si inceppa: il colpo «Sei paia di piedi» del Regista, circa 9 s; chi gioca aspetta)
+	var serranda := tec.get_node(^"Logica/SerrandaMagazzino") as PoweredDoor
+	for i in 60 * 30:
+		if serranda.is_open:
+			break
+		await get_tree().physics_frame
+	check(serranda.is_open, "la serranda si apre del tutto dopo la tessera")
 	await _vai("sotto la serranda, nella sala", [tec.to_global(Vector3(19.3, 9.05, 15.0)), tec.to_global(Vector3(17.9, 9.05, 15.0))], 1200)
 
 	print("La sala al buio: l'area bimbi, la spiaggia, il portone della torre")
