@@ -19,7 +19,7 @@ func _init() -> void:
 	angolo = 133.0
 	s_da = 11.0
 	s_ferma = 18.0
-	durata = 0.0
+	durata = 5.0
 	s_fino = 25.0
 
 
@@ -129,7 +129,7 @@ func _telo_su(k: float) -> void:
 	_spugna.visible = k > 0.001
 
 
-## Versa, tre colpetti sulla testa, poi l'asciugamano: tutto in sei secondi, mentre ci si passa davanti.
+## Versa, tre colpetti sulla testa, poi l'asciugamano: tutto in sei secondi, metà arrivando e metà nella sosta breve.
 func _vive(_delta: float) -> void:
 	var q := t if vestita == 0 else fmod(t, 10.0)
 	var versa := smoothstep(0.2, 0.9, q) * (1.0 - smoothstep(2.0, 2.4, q))
