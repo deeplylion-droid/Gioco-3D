@@ -1,6 +1,6 @@
 # Le mani: il corpo del giocatore
 
-Reparto `mani`, 24 dicembre, sulla 0.6.1. (M) = misurato oggi sul codice, sugli scatti o con una prova vera in Godot 4.7.2 e Blender. (S) = stima. «Nuovo» = file da creare. Ho letto le bozze di regista, meccaniche, risalita_fiume, infermeria_pozze, bambini_squalo, show_vasca e tecnici_tessera: dove ci incastriamo è scritto.
+Reparto `mani`, 24 dicembre, sulla 0.6.1. (M) = misurato oggi sul codice, sugli scatti o con una prova vera in Godot 4.7.2 e Blender. (S) = stima. «Nuovo» = file da creare. Ho letto le bozze degli altri reparti pronte stasera (regista, meccaniche, interni, luce, risalita_fiume, infermeria_pozze, bambini_squalo, show_vasca, tecnici_tessera, torre_inseguimento): dove ci incastriamo è scritto.
 
 ## 1. Diagnosi
 
@@ -11,7 +11,7 @@ Reparto `mani`, 24 dicembre, sulla 0.6.1. (M) = misurato oggi sul codice, sugli 
 5. **Sali le scale a pioli con la lancia puntata** e nessuna mano: `water_pack.gd:354` spegne solo il getto. I passi suonano ogni 45 cm su pioli messi ogni 30 (`player.gd:144`, `ladder.gd:17`).
 6. **Sono due fucili diversi.** Sulla rastrelliera c'è una pistola giocattolo turchese e viola (`interni.tscn:17`, `docs/proposte/finiture_schermo/finali/zaino_tastiera_1080.jpg`), in mano ti compare una lancia da pompiere rossa. E lo zaino, una volta preso, non si vede più.
 7. **Venti litri non pesano.** `WaterPack._process` non legge mai `tank_amount`: piena o vuota la lancia oscilla uguale, nello stesso punto dello schermo, per 45 minuti.
-8. **La paura non ha un posto dove stare.** Il tremolio della camera l'autore l'ha fatto togliere perché «non fa nessun effetto» (7 novembre), e aveva ragione. Il giocatore non respira: nel catalogo dei suoni c'è il suo cuore, nessun suo fiato.
+8. **La paura non ha un posto dove stare.** Il tremolio della camera nella scena dello squalo l'autore l'ha fatto togliere perché «non fa nessun effetto» (7 novembre), e aveva ragione. Il giocatore non respira: nel catalogo dei suoni c'è il suo cuore, nessun suo fiato.
 9. **Nessuno si aggrappa mai a niente.** Lei ti prende e la camera va via da sola; le altre morti sono la camera che si rovescia, con la scritta «[scena di morte provvisoria]» (`death_sequence.gd:48`).
 10. **L'acqua non ti resta addosso.** Esci da una vasca, le gocce sull'obiettivo si asciugano da sole in 2,2 s (`underwater_effect.gd:15`), e sei asciutto.
 
@@ -23,7 +23,7 @@ Reparto `mani`, 24 dicembre, sulla 0.6.1. (M) = misurato oggi sul codice, sugli 
 - **La risposta è già nel gioco.** Nel disegno finale approvato (`docs/proposte/finale_bambini/v7_guarda_con_te/05_prima_del_nero.jpg`) l'omino arancione ha **la mano sinistra alzata, stretta in un nastro rosa**. Per due ore hai avuto la spiegazione al polso.
 - **Chi sei.** Non parla mai: respira. Giacca cerata di bordo arancione (è l'omino arancione dei disegni) e guanti da animatore. Mai detto. Alla lingua dei colori si aggiunge: **arancione = tu e le scialuppe**.
 - **La paura sta nelle mani, l'orizzonte sta fermo.** Le mani tremano, si bagnano, si aggrappano, sbagliano la presa. La camera no: è più spaventoso, e non dà la nausea.
-- **Contesto il pilastro 6.** «Si tocca tutto» promette cento interazioni mediocri. Propongo **ventidue gesti perfetti**, con un peso e un tempo; tutto il resto risponde all'acqua.
+- **Contesto il pilastro 6.** «Si tocca tutto» promette cento interazioni mediocri. Propongo **ventidue gesti perfetti**, con un peso e un tempo, che fanno da vocabolario: le quattordici cose da toccare di interni si dicono con questi, senza un'animazione in più. Il resto risponde all'acqua.
 
 Prove di oggi, in Blender (servono a noi, all'autore solo scatti del motore): `/tmp/claude-0/s/039842774802/scratchpad/mani_render_due.jpg` (le due mani, con la lancia vera) e `/tmp/claude-0/s/039842774802/scratchpad/mani_render_vetro.jpg` (la sezione 4).
 
@@ -35,13 +35,13 @@ Prove di oggi, in Blender (servono a noi, all'autore solo scatti del motore): `/
 - **Lo scheletro si legge dal modello.** Gli insiemi di facce segnano già le falangi (scansione: pollice 23-22-21, indice 19-16-3, medio 18-15-4, anulare 17-14-5, mignolo 13-12-11, palmo 24, unghie 10): le articolazioni sono i bordi fra un insieme e l'altro. Provato (M): pesi automatici, nessun vertice scoperto, al più 4 influenze, 17 ossa, 6.596 e 6.996 triangoli, GLB da 231 e 254 KB che entrano in Godot. Gli script stanno nello scratchpad (`mani_rig.py`, `mani_scena.py`, `mani_esporta.py`): copiarli in `assets_src/corpo/` prima che la macchina si spenga.
 - **Il braccio.** `TwoBoneIK3D`, che la 4.7.2 ha: creato da codice arriva sul bersaglio con errore 0,0 mm e gira senza schermo (M), quindi si prova in CI. Braccio 28 cm e avambraccio 25,5: arriva a **53,5 cm**, non a 2,3 m. Perciò ogni gesto comincia con mezzo passo verso l'oggetto (al più 90 cm in 0,25 s, con `test_move`).
 - **Le dita.** Niente clip: una posa sono 21 numeri (`PosaMano`, Resource). `chiudi_dita.py` in Blender piega ogni falange finché tocca l'oggetto vero e salva la posa: niente dita dentro le cose. In gioco le pose si fondono, con ritardi diversi di 20-40 ms da dito a dito: è quello che le fa sembrare vive.
-- **Come.** `scenes/player/corpo/braccia.tscn`, figlia di `Head/Camera3D`; `scripts/player/corpo/`: `corpo.gd` (stati e pose), `gesto.gd`, `presa_mano.gd` (Marker3D da mettere sugli oggetti), `molla.gd`. Comanda la lancia, il polso destro la segue. Materiali con `z_clip_scale` 0,35 (non bucano più i muri, la ritirata di 1,05 m si riduce) e `fov_override` 62: a campo 90 le braccia non si deformano. Per far partire l'acqua dal punto giusto, x e y della punta si moltiplicano per tan(fov/2)/tan(31°).
+- **Come.** `scenes/player/corpo/braccia.tscn`, figlia di `Head/Camera3D`; `scripts/player/corpo/`: `corpo.gd` (stati e pose), `gesto.gd`, `presa_mano.gd` (Marker3D da mettere sugli oggetti), `molla.gd`. Comanda la lancia, il polso destro la segue. Materiali con `z_clip_scale` 0,35 (non bucano più i muri, la ritirata di 1,05 m si riduce) e `fov_override` 62: le braccia non si deformano né a 90 né coi 76 gradi chiesti da torre_inseguimento. Per far partire l'acqua dal punto giusto, x e y della punta si moltiplicano per tan(fov/2)/tan(31°).
 - **Costo** (S) GPU 0,25 ms, CPU sotto 0,15 ms (posare le 17 ossa di una mano: da 4 a 16 µs, M), 30 MB. **Rischio 3:** la mano vicina non perdona. **Prova.** `test_mani_ik.gd` senza schermo: ogni presa del capitolo entro 3 mm e mai oltre 50 cm dalla spalla; `scatti_mani.gd`, da `scatti_guanto.gd` che c'è già: ogni posa dagli occhi e con la camera a 25 cm, a campo 50, 62 e 90; caso 7 di `test_riscaldamento_pipeline`. **Tocca** «il guanto non si vede», «via il braccio sinistro», «bianco pulito» (7 novembre). **Indietro:** `Corpo.attivo = false` rimette la lancia di oggi.
 
 ### 2. Il segno (M, prima build)
 - **Cosa vivi.** Al buio pesto c'è una cosa sola: il tuo polso. Tre giri di puntini in fila, come le frustate a scaletta che una medusa lascia davvero sulla pelle. Di solito dormono. Quando lei è vicina battono, piano, insieme alla tanica. Nel secondo e mezzo in cui la tanica si spegne perché lei sta per uscire (regola di meccaniche), il segno resta: vedi la tua mano, e nient'altro.
 - **Sette momenti scritti, e basta.** (1) Il risveglio. (2) Il richiamo che manda via lo squalo: lampeggia con la voce di lei. (3) Il blackout: si riaccende 0,8 s **prima** della vasca. (4) L'oblò, sezione 4. (5) L'infermeria: la lastra dell'agnello si accende, e i puntini sono i tuoi. Se appoggi la sinistra al negatoscopio la carne diventa rossa, e dentro le ossa ce ne sono altri. (6) Il tunnel: lei è dietro, la tua mano illumina il muro davanti a ogni bracciata. (7) Il finale.
-- **Come.** `pelle_viva.gdshader` con una texture a quattro canali cotta in Blender: puntini, posizione lungo il nastro, spessore della carne, ossa. Misure provate nel render: passo dei giri 4,4 cm, nastro largo 2,4, puntini ogni 12,5 mm su due file. `segno_forza` 0,04 a riposo, al più 1,2; il battito corre dal polso alle dita in 0,5 s, letto da `AcquaDiLei.distanza_lei`, che c'è già. Una `OmniLight3D` da 1,1 m, energia al più 0,6, senza ombra, spenta sotto 0,1. Luce `LeiTunnel.ROSA`, ma emissione più satura (1,0 0,10 0,34): col rosa di lei la prima prova usciva bianca.
+- **Come.** `pelle_viva.gdshader` con una texture a quattro canali cotta in Blender: puntini, posizione lungo il nastro, spessore della carne, ossa. Misure provate nel render: passo dei giri 4,4 cm, nastro largo 2,4, puntini ogni 12,5 mm su due file. `segno_forza` 0,04 a riposo, al più 1,2; il battito corre dal polso alle dita in 0,5 s, letto da `AcquaDiLei.distanza_lei`, che c'è già. Una `OmniLight3D` da 1,1 m, energia al più 0,6, senza ombra, spenta sotto 0,1. Luce `LeiTunnel.ROSA`, ma emissione più satura (1,0 0,10 0,34) e mai oltre 1,2-1,4: a 4, nella prima prova, il rosa usciva bianco.
 - **Non è un indicatore.** Al massimo un quarto della lanterna di meccaniche, stessa fase. Quando copri la tanica la manica scivola giù e copre anche lui: sei spento.
 - **Costo** GPU 0,1 ms. **Rischio 2:** abituarsi; per questo dorme. **Prova.** Scatti a forza 0,04, 0,3 e 1,2 nel buio di `interni_02`, col glow spento (è così di serie). **Tocca** «luce rosa solo dentro l'acqua» (15 novembre). **Indietro:** `segno = false`.
 
@@ -73,7 +73,7 @@ Prove di oggi, in Blender (servono a noi, all'autore solo scatti del motore): `/
 | 13 | **Volantino finale** | tieni E: tre tirate a mani incrociate, e lei è a 8 m, a 4, sul vetro; se molli torna indietro di un quarto; a 6 s si chiude comunque | 3 × 0,6 |
 | 14 | Coprire la tanica | la mano nuda sul vetro: il rosa passa nella carne e si vedono le ossa | 0,22 |
 | 15 | Ciambella | le maniglie, con risalita_fiume | 1,8 |
-| 16 | Pulire un vetro appannato | una passata ad arco | 0,8 |
+| 16 | Pulire un vetro appannato (specchio degli spogliatoi, oblò) | una passata ad arco, il palmo stride | 0,8 |
 | 17 | Staccare un foglio falso | l'unghia sotto il nastro | 0,8 (0,5) |
 | 18 | Tirare giù una grata | due mani, tutto il peso | 0,9 (0,3) |
 | 19 | Argano dello show | manovella, mani alternate | 3 |
@@ -98,7 +98,7 @@ I tempi sono quelli veri di `mostro_squalo_A_rig.json`: la scena approvata non s
 | 8,4 | Jilly chiama. Il segno risponde, un lampo solo. Lui lo guarda, e obbedisce |
 | 15,8-17,2 | Ti alzi: la sinistra sul muro, che lascia l'impronta. Ti asciughi la bava dalla faccia, e la goccia sullo schermo va via **con la mano** |
 
-- **Lo zaino, 6 s** (comandi già a 3,5). La destra prende la lancia dal gancio, la sinistra infila la spallina; il peso arriva: la vista scende di 5 cm e torna. Clac della fibbia. Due strette a vuoto al grilletto, *tk tk*: è l'unico momento di gioia dei primi dieci minuti.
+- **Lo zaino, 6 s** (comandi già a 3,5; con interni, che lo fa trovare incartato). La sinistra tira il fiocco, 1,2 s, il telo scivola giù. La destra prende la lancia dal gancio, la sinistra infila la spallina; il peso arriva: la vista scende di 5 cm e torna. Clac della fibbia. Due strette a vuoto al grilletto, *tk tk*: è l'unico momento di gioia dei primi dieci minuti.
 - **Costo** nullo. **Rischio 3:** mani e squalo a 24 cm dalla camera, da provare fotogramma per fotogramma con `_pelle_vicina()`, che c'è già. **Prova.** Foglio di 12 scatti ai tempi della tabella; nessuna punta di dito dentro la pelle di lui. **Tocca** la scena dello squalo: tempi, camera e animazione restano. **Indietro:** `mani_nel_risveglio = false`.
 
 ### 6. Quando ti prende (L; le prime tre righe nella prima build, con regista e infermeria_pozze)
@@ -116,7 +116,7 @@ I tempi sono quelli veri di `mostro_squalo_A_rig.json`: la scena approvata non s
 - **Niente gore:** né sangue né unghie, solo dita che non ce la fanno. **Costo** nullo. **Rischio 3:** compenetrazioni a 60 cm da lei. **Prova.** Cinque scatti per presa, `test_morte_breve.gd` verde, distanza dita-pelle fra 0 e 8 mm. **Tocca** il jumpscare del 17 ottobre: volto, urlo e tempi restano. **Indietro:** `mani_nella_presa = false`.
 
 ### 7. La strada resta addosso (M, prima build)
-- **Cosa vivi.** Il corridoio è nero. Cammini piano, e la sinistra va da sola sul muro: palmo, mezzo metro di strisciata, si stacca, si riposa più avanti. Dietro restano le impronte. Quando il segno è sveglio, per sei secondi sono rosa. La volta dopo che ti giri, la terza è più grande della tua.
+- **Cosa vivi.** Il corridoio è nero. Cammini piano, e la sinistra va da sola sul muro: palmo, mezzo metro di strisciata, si stacca, si riposa più avanti. Negli interni striscia appena sopra la riga scura che ci hanno lasciato in anni le mani dei bambini. Dietro restano le impronte, e quando il segno è sveglio per sei secondi sono rosa. Una volta sola in tutto il capitolo, accanto a una vasca, ti giri e fra le tue ce n'è una più grande.
 - **Il muro.** Sotto 1,8 m/s, parete entro 62 cm a sinistra, niente getto: un raggio per fotogramma e cinque (uno per dito) quando il palmo si posa. La mano resta piantata nel mondo per 45 cm di cammino, poi fa il suo «passo». Accovacciato a uno spigolo, le dita girano intorno al bordo. Mai sopra metà schermo.
 - **Bagnato.** Un valore solo, `bagnato` 0-1: le mani immerse lo portano a 1, il getto e l'aspirazione lo alzano, si asciuga in 45 s, più in fretta vicino a una lampada calda. La stoffa scurisce e si incolla, dai polpastrelli cadono gocce (`gocce.gd`), sull'acciaio il palmo suona bagnato.
 - **La faccia.** Riemergi: la sinistra passa sugli occhi in 0,7 s e **porta via lei le gocce**: in `underwater_post.gdshader`, `lens_wet` si azzera dietro la mano invece che col tempo. Vale anche per la bava dello squalo e per gli schizzi da vicino.
@@ -145,7 +145,7 @@ I tempi sono quelli veri di `mostro_squalo_A_rig.json`: la scena approvata non s
 
 ### 10. L'ombra e le gambe (M; l'ombra nella prima build)
 - **Cosa vivi.** Una lampada rossa alle spalle, e il corridoio davanti lo occupi tu: giacca, zaino, la lancia. Alzi la mano, la alza. Da lì in poi conti le ombre. Negli scivoli vedi i tuoi stivali davanti, che aprono l'acqua.
-- **Come.** Un corpo solo per tutti: serve a CAM 3 e al teatro (regista), a tecnici_tessera, alle gambe del fiume (risalita_fiume). `corpo.tscn` da `realistic_body_male` dello stesso pacchetto CC0, giacca arancione e zaino, 4-6 mila triangoli, `SHADOWS_ONLY` come già fa `oblo_lei.gd:491`; passo, corsa, accovacciato e mira calcolati da `_step_phase`. Le gambe si **vedono** solo da seduto o sdraiato: scivoli, ciambella, risveglio. In piedi no: piedi che pattinano sono peggio di nessun piede.
+- **Come.** Un corpo solo per tutti: serve a CAM 3 e al teatro (regista), a tecnici_tessera, alla foto e all'ombra nei tubi (torre_inseguimento), alle gambe del fiume (risalita_fiume). `corpo.tscn` da `realistic_body_male` dello stesso pacchetto CC0, giacca arancione e zaino, 4-6 mila triangoli, `SHADOWS_ONLY` come già fa `oblo_lei.gd:491`; passo, corsa, accovacciato e mira calcolati da `_step_phase`. Le gambe si **vedono** solo da seduto o sdraiato: scivoli, ciambella, risveglio. In piedi no: piedi che pattinano sono peggio di nessun piede.
 - **Costo** 0,05 ms per lampada con ombra, al massimo due. **Rischio 2.** **Prova.** Scatto con la lampada dietro in ogni zona; nessuna ombra tua quando la lampada è davanti. **Tocca** niente. **Indietro:** `ombra_corpo = false`.
 
 ### 11. Bordi, acqua alta, risalite (L, con le zone nuove)
@@ -157,21 +157,21 @@ I tempi sono quelli veri di `mostro_squalo_A_rig.json`: la scena approvata non s
 
 ## 4. L'idea che nessuno si aspetta: palmo contro palmo
 
-Minuto 30, il primo oblò, nel corridoio del fiume. È la coda della scena di meccaniche: hai lavato le alghe col getto, e dall'altra parte un palmo ti ha seguito. Adesso il vetro è pulito e il palmo è rimasto lì, aperto. Aspetta. Sul vetro il mirino diventa un anello. **Lo decidi tu.**
+Minuto 30, il primo oblò, nel corridoio del fiume. È la coda della scena di meccaniche: hai lavato le alghe col getto, e dall'altra parte un palmo ti ha seguito. Adesso il vetro è pulito e quel palmo è rimasto lì, una sagoma nera contro l'acqua nera. Aspetta. Sul vetro il mirino diventa un anello. **Lo decidi tu.**
 
 | Secondi | |
 |---|---|
 | 0-0,4 | La sinistra sale e si posa sul vetro freddo, un dito dopo l'altro. Intorno si appanna |
-| 1,2 | Il segno si accende, dal polso alle dita |
-| 1,9 | La sua mano si sposta sulla tua. È lunga mezzo metro: la tua sembra quella di un bambino. **Ha addosso il tuo guanto.** Scoppiato nelle cuciture, le dita viola che escono dalle punte. Le tre cuciture nere, che stanno sul dorso, le ha sul palmo: se l'è infilato alla rovescia |
-| 2,8 | *Toc.* Mette ogni dito sul tuo, uno per volta: indice, medio, anulare. Come si insegna a contare |
+| 1,2 | Niente. Poi il segno si accende, dal polso alle dita, e la sua luce passa il vetro |
+| 1,9 | Adesso la vedi. È lunga mezzo metro: la tua, davanti, sembra quella di un bambino. **Ha addosso il tuo guanto.** Scoppiato nelle cuciture, le dita viola che escono dalle punte. Le tre cuciture nere, che stanno sul dorso, le ha sul palmo: se l'è infilato alla rovescia |
+| 2,8 | *Toc.* Dalla sua parte del vetro mette ogni dito sul tuo, uno per volta: indice, medio, anulare. Come si insegna a contare |
 | 4,2 | Dietro la mano si apre l'occhio. Non guarda te: guarda le mani |
 | poi | Vai via quando vuoi. Lei la tiene lì. Se ti sposti, il palmo segue. Se ti volti, due colpetti |
 
-Sul vetro restano due impronte, una dentro l'altra. Nessuno spiega niente: chi si ricorda del guanto che manca capisce da solo **chi c'era, mentre dormivi**. Chi non preme E non lo saprà mai, e lei se ne va come oggi.
+Sul vetro restano due impronte, una dentro l'altra. Nessuno spiega niente: chi si ricorda del guanto che manca capisce da solo **chi c'era, mentre dormivi**. Se non premi E lei se ne va come oggi, e il guanto te lo ritrovi alle pozze, stretto alla caviglia.
 
-- **E da lì in poi il guanto è suo.** La mano che esce dalle pozze è già la destra (`acqua_di_lei.gd:1094`): bianca, al buio si legge al primo sguardo, che è quello che infermeria_pozze chiede. In SB1, nel tunnel, contro il portello: sempre lei, col tuo guanto.
-- **Costa poco.** La posa c'è: `sbircia`, mezzo viso e un palmo solo a 5 cm dal centro del vetro (`medusa_inseguimento.py:1604`). Servono il guanto strappato (la mano stilizzata allargata, pesata su `mano.R` e sulle prime falangi), un'eccezione alla riga che la fa staccare quando ti avvicini (`ObloLei`, `d < vicino`), le dita che si allineano, il vetro che si appanna. Taglia M, rischio 2, GPU nulla.
+- **E da lì in poi il guanto è suo.** La mano che esce dalle pozze è già la destra (`acqua_di_lei.gd:1094`): bianca, al buio si legge al primo sguardo, che è quello che infermeria_pozze chiede. In SB1, nel tunnel, contro il portello: sempre lei, col tuo guanto. Prima no: in vasca fa la statua, e sa che la tradirebbe; nelle rapide la mano è nuda.
+- **Costa poco.** La posa c'è: `sbircia`, mezzo viso e un palmo solo a 13 cm dal centro del vetro (`medusa_inseguimento.py:1604`), dal lato in cui il palmo è `mano.R`. Servono il guanto strappato (la mano stilizzata allargata, pesata su `mano.R` e sulle prime falangi), un'eccezione alla riga che la fa staccare quando ti avvicini (`ObloLei`, `d < vicino`), le dita che si allineano, il vetro che si appanna. Taglia M, rischio 2, GPU nulla.
 - **Prova.** Foglio di sei scatti ai tempi della tabella; il palmo di lei entro 1 cm dal vetro e mai oltre; senza E, `test_oblo_lei.gd` di oggi resta verde. **Tocca** «quando ti avvicini si stacca» (24 ottobre), solo a questo oblò. **Indietro:** `palmo = false`.
 - **L'ultimo fotogramma del capitolo.** Nel finale di bambini_squalo la lanterna si spegne e una manina di lana prende la tua: sia la **sinistra**. Un secondo di nero. Il canto è spento, lei se n'è andata. Poi il segno si riaccende, da solo, e nella sua luce vedi che le mani che ti tengono sono due. Nero. È l'unica volta che il rosa entra nel finale, e la regola lo rende terribile: rosa vuol dire che lei è qui.
 
@@ -187,8 +187,8 @@ Sul vetro restano due impronte, una dentro l'altra. Nessuno spiega niente: chi s
 - **apertura:** i secondi 0-1,6 a filo di pavimento, con la mano al centro. E un seme nello spot: per dodici fotogrammi due guanti bianchi tengono per mano due bambini. **menu:** sull'oblò del titolo, un'impronta che ieri non c'era.
 - **bambini_squalo:** lo squalo che si ferma sul segno a 3,55 s; nel finale lo zoccolo nella sinistra. **jilly_corpo:** guanto su `mano.R`, dita che si allineano, le due mani ai lati del viso, il nastro che gira tre volte sul polso. **jilly_mente:** l'eccezione all'oblò.
 - **meccaniche:** la mano sulla tanica **nuda**, non un guanto sinistro: solo la carne lascia passare il rosa. Gli stati mira e riposo esposti da `WaterPack`. **regista:** il valore P, la zona franca delle Polaroid, i cerotti (otto posti sul dorso del guanto, visibili a riposo), «ti riporta» insieme.
-- **infermeria_pozze:** l'ultima lastra, dopo la keycard: meglio la **sinistra** nuda coi puntini, come quelli dell'agnello. **risalita_fiume, show_vasca, tecnici_tessera:** i gesti 15, 19, 20 e 9 sono vostri: datemi quote e tempi dei maniglioni.
-- **acqua:** la passata che pulisce `lens_wet`, le onde delle mani. **materiali:** vetro che si appanna e tiene l'impronta (maschera 256²), 12 decal di palmi. **luce:** nelle zone buie un filo di controluce che stacchi la manica dal fondo: fra 25 e 60 su 255.
+- **infermeria_pozze:** l'ultima lastra, dopo la keycard: meglio la **sinistra** nuda coi puntini, come quelli dell'agnello. **interni:** le vostre cose da toccare coi miei gesti, e la quota della riga dei bambini (85 cm). **risalita_fiume, show_vasca, tecnici_tessera, torre_inseguimento:** ciambella, argano, tessera, piedi nei tubi, guanto alzato per la foto: datemi quote e tempi.
+- **acqua:** la passata che pulisce `lens_wet`, le onde delle mani. **materiali:** vetro che si appanna e tiene l'impronta (maschera 256²), 12 decal di palmi. **luce:** il guanto chiaro dice quanta luce c'è, come chiedete; in cambio un filo di controluce che stacchi la manica dal fondo: fra 25 e 60 su 255.
 - **post_camera:** un padrone solo per la camera, con la tabella del 9; la profondità di campo non tocca le mani. **atmosfera:** il vettore del rollio per la tanica. **audio:** palmi, stoffa, fiato.
 - **interfaccia:** il disegnino del gesto sparisce dopo due usi. **racconto:** il guanto da animatore e la giacca restano indizi, mai spiegati. **zone:** ogni cosa da prendere fra 0,7 e 1,5 m, o a terra con 40 cm liberi davanti, col suo `PresaMano`. **tecnica:** braccia e guanto nel riscaldamento, tre test senza schermo in CI.
 
