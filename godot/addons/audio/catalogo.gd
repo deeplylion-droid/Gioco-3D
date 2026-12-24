@@ -116,6 +116,8 @@ const SUONI := {
 	&"squalo_minaccia": ["res://audio/squalo/squalo_minaccia.ogg"],
 	&"squalo_passo": ["res://audio/squalo/squalo_passo_01.ogg", "res://audio/squalo/squalo_passo_02.ogg", "res://audio/squalo/squalo_passo_03.ogg", "res://audio/squalo/squalo_passo_04.ogg"],
 	&"squalo_ringhio": ["res://audio/squalo/squalo_ringhio.ogg"],
+	&"squalo_soffio": ["res://audio/squalo/squalo_soffio.ogg"],
+	&"squalo_spinta": ["res://audio/squalo/squalo_spinta.ogg"],
 	&"squalo_sbuffo": ["res://audio/squalo/squalo_sbuffo.ogg"],
 	&"stinger_bambini": ["res://audio/musica/stinger_bambini.ogg"],
 	&"stinger_morte": ["res://audio/musica/stinger_morte.ogg"],

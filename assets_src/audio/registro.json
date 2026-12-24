@@ -2462,12 +2462,12 @@
  "squalo/squalo_annusa": {
   "file": "res://audio/squalo/squalo_annusa.ogg",
   "canali": 1,
-  "durata": 6.302,
+  "durata": 8.202,
   "loop": false,
   "fonte": "sintesi",
-  "nota": "il fiato nel buio e le gocce di bava, poi il fiuto (0.3.23)",
+  "nota": "il fiato nel buio e le gocce di bava, le spinte sul petto, poi il fiuto (24 dicembre)",
   "lufs": -18.0,
-  "lufs_max": -12.5
+  "lufs_max": -11.7
  },
  "squalo/squalo_denti_01": {
   "file": "res://audio/squalo/squalo_denti_01.ogg",
@@ -2568,6 +2568,26 @@
   "nota": "sbuffo di gola quando si volta a guardarti",
   "lufs": -23.5,
   "lufs_max": -16.0
+ },
+ "squalo/squalo_soffio": {
+  "file": "res://audio/squalo/squalo_soffio.ogg",
+  "canali": 1,
+  "durata": 1.1,
+  "loop": false,
+  "fonte": "sintesi",
+  "nota": "il bagnino che ti soffia in bocca",
+  "lufs": -18.2,
+  "lufs_max": -16.0
+ },
+ "squalo/squalo_spinta": {
+  "file": "res://audio/squalo/squalo_spinta.ogg",
+  "canali": 1,
+  "durata": 0.7,
+  "loop": false,
+  "fonte": "sintesi",
+  "nota": "la mano che preme sul petto, sentita da dentro",
+  "lufs": -22.5,
+  "lufs_max": -15.0
  },
  "tecnici/cancello_stagno_apre_01": {
   "file": "res://audio/tecnici/cancello_stagno_apre_01.ogg",

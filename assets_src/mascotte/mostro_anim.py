@@ -66,6 +66,7 @@ APRE = FASI['MINACCIA'] - 0.4                # la bocca chiusa si spalanca (spal
 GOCCIA = APRE - 0.6                          # la goccia di bava sulla faccia (sullo schermo)
 ANNUSA0 = LUCE + T_SPINTE                    # da qui annusa (prima dell'intervento 3 era LUCE)
 FIUTI = (ANNUSA0 + 0.45, ANNUSA0 + 1.15, ANNUSA0 + 1.75, APRE - 0.35)   # i colpi di fiuto (0,35 s l'uno)
+FIATI = ((0.10, 0.75), (0.85, 0.75), (1.60, 0.80))    # (inizio, durata) dei fiati nel buio: le branchie si accendono
 SPINTE = (LUCE + 0.42, LUCE + 0.98, LUCE + 1.54)   # il fondo di ogni spinta sul petto
 SOFFIO = (APRE + 0.10, FASI['MINACCIA'] + 0.35)     # gli soffia in bocca (la vista si appanna, Godot)
 SUONO_MINACCIA = APRE                        # quando parte squalo_minaccia (il fiato a bocca aperta)
@@ -311,8 +312,8 @@ def si_trattiene(t):
 
 # dove sta il polso sinistro quando preme (spazio della radice, m): sdraiato il petto è a 0,2 m da terra, e la mano ha dita
 # lunghe; nella pausa il giocatore è in ginocchio e il petto è più su
-PETTO_GIU = (0.10, GIOCATORE_Y + 0.62, 0.50)
-PETTO_SU = (0.13, GIOCATORE_Y + 0.50, 0.66)
+PETTO_GIU = (0.08, GIOCATORE_Y + 0.60, 0.36)
+PETTO_SU = (0.14, GIOCATORE_Y + 0.52, 0.66)
 
 
 def fiuto(t):
@@ -472,7 +473,7 @@ def posa(t, piedi):
     ferma = fermo_nella_pausa(t)
     # (0.3.23) chino ad annusare: il bacino più giù
     sp, pr, tr = sul_petto(t), spinta(t), si_trattiene(t)
-    abbassa = 0.14 * chino + 0.22 * giu + sp * (0.17 + 0.045 * pr)
+    abbassa = 0.14 * chino + 0.22 * giu + sp * (0.10 + 0.045 * pr)
     # il peso: a ogni piede che si pianta (arretra e giro) il bacino scende e risale
     for lato, a, b, y in passi_arretra():
         abbassa += 0.045 * math.exp(-((t - b - 0.06) / 0.11) ** 2)
@@ -516,8 +517,8 @@ def posa(t, piedi):
     yaw_g = math.degrees(radice(t)[2]) - yaw_annusa(t)
     tiene = 1.0 - liscio(0.0, 1.0, g_(0.55), C + 0.6, t)
     torsione = -yaw_g * tiene * 0.4 / 58.0
-    p['spina'] = [('x', 5 * chino + 9 * corsa + 1.5 * resp + sp * (9 + 3.5 * pr)), ('z', -4 * corsa * math.sin(fase) * dritto + 26 * torsione)]
-    p['petto'] = [('x', 4 * chino + 2 * corsa - 2 * resp + sp * (7 + 3 * pr)), ('z', -6 * corsa * math.sin(fase) * dritto + 32 * torsione)]
+    p['spina'] = [('x', 5 * chino + 9 * corsa + 1.5 * resp + sp * (6 + 3.5 * pr)), ('z', -4 * corsa * math.sin(fase) * dritto + 26 * torsione)]
+    p['petto'] = [('x', 4 * chino + 2 * corsa - 2 * resp + sp * (4 + 3 * pr)), ('z', -6 * corsa * math.sin(fase) * dritto + 32 * torsione)]
     # alla porta il busto si piega di più
     p['spina'].append(('x', liscio(0, 10, tp - 0.32, tp - 0.10, t) - liscio(0, 10, tp + 0.16, tp + 0.38, t)))
     # (girare le spalle di sbieco portava di lato anche la testa, che sta molto avanti, e la faceva entrare nello
@@ -604,14 +605,14 @@ def posa(t, piedi):
         if s == 'L':
             basse = Vector((0.46 * segno, GIOCATORE_Y + 0.55, 0.62)) - spalla
             minaccia = minaccia.lerp(basse, giu)
-            # le tre spinte sul petto, e la mano che trema nella pausa
-            for quanto, dove, giu_z in ((sp, PETTO_GIU, 0.055 * pr), (tr, PETTO_SU, 0.0)):
-                if quanto > 0.0:
-                    q = Vector(dove) - spalla
-                    q.z += abbassa - giu_z          # (la spalla scende col bacino: il punto sul petto no)
-                    if dove is PETTO_SU:
-                        q += Vector((math.sin(t * 81.0), 0.0, math.sin(t * 67.0 + 1.0))) * 0.006
-                    minaccia = minaccia.lerp(q, quanto)
+            # le tre spinte sul petto, e la mano che trema nella pausa: punti fissi nel mondo (la spalla si muove col busto,
+            # la mano no), li mette mostro_rig.cuoci
+            fissi = []
+            if sp > 0.0:
+                fissi.append((sp, Vector(PETTO_GIU) - Vector((0.0, 0.0, 0.055 * pr))))
+            if tr > 0.0:
+                fissi.append((tr, Vector(PETTO_SU) + Vector((math.sin(t * 81.0), 0.0, math.sin(t * 67.0 + 1.0))) * 0.006))
+            p['_fissa.L'] = fissi
         # nella corsa la mano che pende si tiene su, davanti al petto (non deve strisciare a terra)
         # (meno su e più avanti di prima: alzata a 42 cm, con l'avambraccio in su, gli artigli puntavano al mento)
         su = Vector((-0.05, -0.20, 0.30)) if s == 'L' else Vector((0.0, 0.0, -0.05))
@@ -638,7 +639,7 @@ def posa(t, piedi):
         p['_mano.' + s] = mano
     # (nel giro i polsi seguono il dondolo, in ritardo: le mani non restano rigide)
     # (nella corsa il polso sinistro piegato in giù: gli artigli verso terra, non verso il mento)
-    p['mano.L'] = [('x', -52 * sp - 34 * tr - 10 * braccia + 4 * rumore(t, 2.0, 3.0) * braccia * (1.0 - ferma) + 14 * dondolo * nel_giro + 30 * corsa),
+    p['mano.L'] = [('x', 22 * sp + 14 * tr - 10 * braccia + 4 * rumore(t, 2.0, 3.0) * braccia * (1.0 - ferma) + 14 * dondolo * nel_giro + 30 * corsa),
                    ('z', math.degrees(ritardo) * 0.6 * nel_giro)]
     p['mano.R'] = [('x', 4 * rumore(t, 2.2, 5.0) * braccia * (1.0 - ferma) - 12 * dondolo * nel_giro),
                    ('z', math.degrees(ritardo) * 0.6 * nel_giro + MANO_R_POLSO * minaccia_r)]
@@ -669,7 +670,7 @@ def dati_per_godot(piedi):
                 ringhio=round(FASI['ARRETRA'] + 0.1, 3),
                 giocatore_y=GIOCATORE_Y, porta_y=PORTA_Y, luce=LUCE, lampi=[list(l) for l in LAMPI], apre=APRE,
                 goccia=round(GOCCIA, 3), fiuti=[round(f, 3) for f in FIUTI], suono_minaccia=SUONO_MINACCIA,
-                spinte=[round(x, 3) for x in SPINTE], annusa_da=round(ANNUSA0, 3), soffio=[round(x, 3) for x in SOFFIO],
+                fiati=[list(f) for f in FIATI], spinte=[round(x, 3) for x in SPINTE], annusa_da=round(ANNUSA0, 3), soffio=[round(x, 3) for x in SOFFIO],
                 morsi=[[round(FASI['MINACCIA'] + dm, 3), tieni] for dm, tieni in MORSI],
                 pausa=[round(FASI['MINACCIA'] + PAUSA[0], 3), round(FASI['MINACCIA'] + PAUSA[1], 3)],
                 **{k.lower(): v for k, v in FASI.items() if v is not None})
