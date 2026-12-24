@@ -8,8 +8,6 @@ const CAMPO := 46.0
 const FOTO := Vector3(-0.050, -0.030, -0.30)
 const FOTO_GIRO := Vector3(-14.0, 9.0, 5.0)
 
-## Nel finale le mani che tengono sono due, e una sola è di lana.
-var due_mani := false
 var foto: Node3D
 var _luce: SpotLight3D
 
@@ -54,22 +52,15 @@ static func polso(f: Transform3D) -> Transform3D:
 	return Transform3D(b, f * Vector3(-0.040, -0.148, -0.022))
 
 
-## Le mani in scena: la tua che tiene la foto; nel finale anche quella di lana, che ti tiene il polso.
-func prendi(pl: Player, lana: AttoreFinale = null) -> void:
+## La mano in scena: la tua, che tiene la foto.
+func prendi(pl: Player) -> void:
 	var c := Corpo.di(pl)
 	if c:
 		c.lancia(Corpo.Lancia.APPESA)
 		c.mano(Corpo.SINISTRA).vai(polso(foto.transform), &"foglio", 0.05, true)
-	if due_mani and lana:
-		# sta alla tua destra, fuori campo, e arriva con tutte e due le zampe sul bordo della foto
-		lana.visible = true
-		lana.global_position = to_global(Vector3(0.30, -1.00, -0.06))
-		lana.global_rotation.y = global_rotation.y - PI / 2.0
-		var p := to_global(FOTO + Vector3(0.062, -0.075, 0.015))
-		lana.mani(p, p, 1.0)
 
 
-## La seconda mano che ti tiene non è di lana: è il segno al polso, che si riaccende da solo e stringe.
+## Chi ti tiene non si vede: è il segno al polso, che si riaccende da solo e stringe.
 func arriva_lei(pl: Player, secondi: float) -> void:
 	var c := Corpo.di(pl)
 	if c:

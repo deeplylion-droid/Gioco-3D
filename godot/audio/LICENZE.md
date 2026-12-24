@@ -347,3 +347,5 @@ I file originali usati sono copiati in `assets_src/audio/sorgenti/kenney/` con l
 Totale: 296 file, 9.8 MB (OGG Vorbis, 44,1 kHz; mono i suoni posizionati, stereo i fondi, la musica e i tuoni).
 Totale: 285 file, 8.9 MB (OGG Vorbis, 44,1 kHz; mono i suoni posizionati, stereo i fondi, la musica e i tuoni).
 Totale: 296 file, 9.0 MB (OGG Vorbis, 44,1 kHz; mono i suoni posizionati, stereo i fondi, la musica e i tuoni).
+
+- `finale/`: i suoni del finale «Tutti giù per terra», di sintesi (assets_src/audio/finale_culla.py). Del progetto.
