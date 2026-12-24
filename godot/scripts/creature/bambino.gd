@@ -43,11 +43,20 @@ signal tiene_il_foglio
 signal lascia_il_pastello(dove: Vector3)
 
 enum Modalita { STATUA, OSSERVA, CAMMINA, SCAPPA, SPARITO, DISEGNA, PORGE }
-enum Reazione { NESSUNA, INCLINA_TESTA, SI_GIRA }
+## Il cucù: si è coperto gli occhi e ride ([method cucu]); li ha riaperti ([param aperto]: sotto c'era l'occhio solo).
+signal ride
+signal scoperto(aperto: bool)
+
+enum Reazione { NESSUNA, INCLINA_TESTA, SI_GIRA, CUCU }
 
 const ANIMAZIONI: Array[StringName] = [&"fermo", &"inclina_testa", &"cammina", &"corsa", &"si_gira"]
 const CICLICHE: Array[StringName] = [&"fermo", &"inclina_testa", &"cammina", &"corsa", &"fermo_vivo", &"inclina_testa_viva",
-		&"disegna", &"porge_tiene", &"guarda_su", &"tiene_foglio", &"porge_tiene_giu"]
+		&"disegna", &"porge_tiene", &"guarda_su", &"tiene_foglio", &"porge_tiene_giu",
+		&"coperto", &"per_mano", &"batte_le_zampe", &"indica", &"zoccolo_teso", &"accucciato", &"mano_sul_vetro"]
+## I gesti della visione «bambini e squalo» (bambini_giochi.py) che finiscono in un altro: alla fine di ognuno, che cosa viene
+## dopo. Quelli che non ci sono qui tornano al fermo.
+const GESTI_POI := {&"si_copre": &"coperto", &"tende_lo_zoccolo": &"zoccolo_teso", &"si_accuccia": &"accucciato"}
+const GESTI: Array[StringName] = [&"saluta", &"si_copre", &"si_scopre", &"soffia", &"tende_lo_zoccolo", &"si_tocca_la_faccia", &"si_accuccia"]
 ## Le animazioni della build 0.5.0 (bambini_animazioni.py --storia; solo il bambino col cubo): in ginocchio che disegna, alza
 ## la testa (1 s), si tira su (0,6 s, finisce nella posa da cui parte "parte"); porge il foglio (1,2 s) e lo tiene.
 const STORIA: Array[StringName] = [&"disegna", &"alza_testa", &"si_alza", &"porge", &"porge_tiene", &"guarda_su",
@@ -235,6 +244,10 @@ var _porge_passi := false
 var _porto := false
 ## PORGE: ha già riabbassato la testa sul disegno (guarda_il_foglio)
 var _guarda_giu := false
+## Il cucù in corso: 0 no, 1 si copre, 2 coperto, 3 si scopre; per quanto ancora resta coperto (INF: decide chi lo chiama).
+var _cucu := 0
+var _cucu_t := 0.0
+var _cucu_aperto := false
 var _matite: Array[Node3D] = []
 var _fogli: Array[Node3D] = []
 
@@ -380,6 +393,44 @@ func statua() -> void:
 		ap.pause()
 
 
+## Fa un gesto (GESTI o uno ciclico di CICLICHE) mentre osserva; finito, passa a quello dopo o torna al fermo. Falso se il
+## modello non ce l'ha.
+func gesto(nome: StringName, fusione := 0.25) -> bool:
+	if _player_anim.is_empty() or not _player_anim[0].has_animation(nome):
+		return false
+	_reazione_in_corso = true
+	_anima(nome, fusione)
+	return true
+
+
+## Smette il gesto e torna fermo.
+func fine_gesto(fusione := 0.4) -> void:
+	_cucu = 0
+	_reazione_in_corso = false
+	_anima(&"fermo", fusione)
+
+
+## Cucù (solo l'agnellino): si copre gli occhi con le zampe, ride, e dopo [param tieni] secondi (INF: quando si chiama
+## [method scopri]) li riapre. Con [param aperto] sotto c'è un occhio solo: lo scambio avviene a muso coperto.
+func cucu(aperto := false, tieni := 1.1) -> void:
+	if _cucu != 0 or not gesto(&"si_copre", 0.15):
+		return
+	_cucu = 1
+	_cucu_aperto = aperto
+	_cucu_t = tieni
+
+
+func scopri() -> void:
+	if _cucu != 2:
+		_cucu_t = 0.0     # (si sta ancora coprendo: appena coperto)
+		return
+	_cucu = 3
+	if _cucu_aperto:
+		rivela()
+	_anima(&"si_scopre", 0.0)
+	scoperto.emit(_cucu_aperto)
+
+
 ## Fermo a respirare, segue il giocatore con lo sguardo.
 func osserva() -> void:
 	modalita = Modalita.OSSERVA
@@ -511,6 +562,7 @@ func scappa_ora() -> void:
 		return
 	modalita = Modalita.SCAPPA
 	_reazione_in_corso = false
+	_cucu = 0
 	_partendo = false
 	_in_fuga = 0.0
 	_fermo_a_fine_fuga = false
@@ -573,6 +625,10 @@ func _process(delta: float) -> void:
 		for ap in _player_anim:
 			ap.advance(delta)
 	_passi()
+	if _cucu == 2:
+		_cucu_t -= delta
+		if _cucu_t <= 0.0:
+			scopri()
 	# (il giocatore può essere già liberato, se è stato sostituito con un bambino acceso: morte e ripartenza, gli strumenti)
 	var p: Player = GameState.player if is_instance_valid(GameState.player) else null
 	_aggiorna_sguardo(delta, p)
@@ -666,6 +722,8 @@ func _reagisci() -> void:
 			si_gira.emit()
 			for ap in _player_anim:
 				ap.play(&"si_gira")
+		Reazione.CUCU:
+			cucu()
 		Reazione.INCLINA_TESTA:
 			_reazione_in_corso = true
 			_anima(&"inclina_testa", 0.5)
@@ -681,6 +739,15 @@ func _fine_animazione(nome: StringName) -> void:
 		return
 	if nome == &"porge_guarda_giu" and modalita == Modalita.PORGE:
 		_anima(&"porge_tiene_giu", 0.0)
+		return
+	if nome in GESTI:
+		if nome == &"si_copre" and _cucu == 1:
+			_cucu = 2
+			ride.emit()
+		if GESTI_POI.has(nome):
+			_anima(GESTI_POI[nome], 0.0)
+		elif modalita == Modalita.OSSERVA:
+			fine_gesto(0.3)
 		return
 	if nome == &"si_gira" or nome == &"inclina_testa" or nome == &"inclina_testa_viva":
 		_reazione_in_corso = false
@@ -710,6 +777,7 @@ func _guardato_da(p: Player) -> bool:
 ## scaricata e ricaricata): niente primo passo a metà, nessun piede tenuto fermo, ferma, fermo a riposo.
 func azzera() -> void:
 	_partendo = false
+	_cucu = 0
 	_svolta = false
 	_perno_osso = -1
 	_vel = 0.0

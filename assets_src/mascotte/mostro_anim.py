@@ -291,6 +291,9 @@ def ritira(t):
     return chiavi(t, [(ANNUSA0 - 0.1, 0.0), (ANNUSA0 + 0.35, 1.0), (APRE - 1.0, 1.0), (APRE - 0.05, 0.0)])
 
 
+OCCHIATA = (-46.0, 50.0)   # di quanto gira la testa di lato nel primo e nel terzo lampo (gradi)
+
+
 def sul_petto(t):
     """Quanto la mano sinistra è sul petto del giocatore (0..1): ci arriva già nel buio, così la luce la trova lì."""
     return chiavi(t, [(LUCE - 0.30, 0.0), (LUCE + 0.12, 1.0), (ANNUSA0 - 0.12, 1.0), (ANNUSA0 + 0.35, 0.0)])
@@ -532,6 +535,9 @@ def posa(t, piedi):
     guarda = chiavi(t, [(R + 0.08, 0.0), (R + 0.55, 75.0), (A - 0.1, 75.0), (A + 0.4, 0.0), (A + 0.95, 0.0),
                         (A + 1.15, 40.0), (A + 1.4, 40.0), (A + 1.65, 0.0)])
     guarda += -yaw_g * tiene * 0.6
+    # (24 dicembre) nel buio, come fanno gli squali, ti guarda di lato, un occhio per volta: nel primo lampo quello azzurro
+    # dipinto, da lontano; nel terzo, vicino, la vernice che si sfoglia intorno all'occhio vero
+    guarda += chiavi(t, [(0.0, OCCHIATA[0]), (0.85, OCCHIATA[0]), (1.25, 0.0), (1.52, 0.0), (1.92, OCCHIATA[1]), (LUCE - 0.12, OCCHIATA[1]), (LUCE + 0.45, 0.0)])
     alza = chiavi(t, [(R + 0.08, 0.0), (R + 0.55, -18.0), (A + 0.4, -6.0), (G, -6.0), (C, 0.0)])
     scatti = 0.0
     tremito = rumore(t, 3.0, 1.0) * (1.0 if t < R else 0.4) * (1.0 - ferma)

@@ -871,7 +871,7 @@ func _camera(M: float, R: float, G: float, E: float, porta_t: float, delta: floa
 	var muso := davanti.lerp(bocca, lerpf(0.15, 1.0, _liscio(0.0, 1.0, apre - 0.6, apre)))
 	if su > luce:
 		# mentre preme guardi fra la sua faccia e la mano che hai sul petto
-		var sotto := _bone_mondo("testa").lerp(_bone_mondo("mano.L"), 0.36)
+		var sotto := _bone_mondo("testa").lerp(_bone_mondo("mano.L"), 0.55)
 		muso = sotto.lerp(muso, _liscio(0.0, 1.0, su - 0.1, su + 0.6))
 	var obiettivo := lui.lerp(muso, _liscio(0.0, 1.0, luce - 0.3, luce + 0.4))
 	var corpo := _bone_mondo("spina").lerp(_bone_mondo("testa"), 0.5)

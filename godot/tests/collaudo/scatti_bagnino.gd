@@ -13,7 +13,7 @@ func _run() -> void:
 	Grafica.salva_su_disco = false
 	var args := OS.get_cmdline_user_args()
 	DirAccess.make_dir_recursive_absolute(args[1])
-	var tempi := [0.62, 1.42, 1.36, 2.10, 2.82, 3.2, 5.6, 7.1, 7.72, 8.9, 9.55]
+	var tempi := [0.62, 1.15, 1.85, 2.10, 2.82, 3.7, 7.35, 8.9, 9.52]
 	var preset := "alto"
 	for a in args.slice(2):
 		if a.begins_with("t="):
@@ -22,12 +22,24 @@ func _run() -> void:
 			preset = a
 	Grafica.applica_preset(preset)
 	get_tree().change_scene_to_file("res://scenes/interni/interni.tscn")
+	await get_tree().scene_changed
+	var level := get_tree().current_scene
+	var s := level.get_node("Gioco/RisveglioSqualo") as RisveglioSqualo
+	# solo il corridoio: quello che sta a più di 9 m non si disegna, se no il renderer software non finisce mai
+	for v: Node in level.find_children("*", "VisualInstance3D", true, false):
+		var vi := v as VisualInstance3D
+		var c := vi.global_transform * vi.get_aabb().get_center() if not vi is Light3D else vi.global_position
+		if vi is ReflectionProbe or c.distance_to(s.global_position) > 9.0:
+			vi.visible = false
+	for we: WorldEnvironment in level.find_children("*", "WorldEnvironment", true, false):
+		we.environment = we.environment.duplicate()
+		we.environment.sdfgi_enabled = false
+		we.environment.ssil_enabled = false
 	for i in 300:
 		await get_tree().process_frame
 		if GameState.player and is_instance_valid(GameState.player):
 			break
-	var level := get_tree().current_scene
-	var s := level.get_node("Gioco/RisveglioSqualo") as RisveglioSqualo
+	print("pronto a %d s" % (Time.get_ticks_msec() / 1000))
 	level.call(&"fai_risveglio", GameState.player, true)
 	await get_tree().process_frame
 	s._in_attesa = false

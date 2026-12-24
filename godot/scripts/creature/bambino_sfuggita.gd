@@ -75,6 +75,20 @@ enum Stato { ATTESA, GUARDA, SCAPPA, FINITO }
 @export var pastello_lontano := 0.25
 ## Non compare mentre lei è fuori dall'acqua (AcquaDiLei in uso, non LONTANA né CALMA): mai insieme a lei.
 @export var aspetta_lei := false
+@export_group("Cucù")
+## (visione «bambini e squalo», intervento 4: il tunnel) L'agnellino gioca: a [member cucu_saluta] metri saluta con lo zoccolo, a
+## [member cucu_copre] si copre gli occhi e ride, a [member cucu_apre] li riapre, e sotto c'è un occhio solo che ti guarda già;
+## [member cucu_guarda] secondi dopo aver finito di aprirli scappa. A distanze, non a tempo: chi corre e chi va piano lo vedono
+## uguale. Falso: come prima.
+@export var cucu := false
+@export var cucu_saluta := 32.0
+@export var cucu_copre := 26.0
+@export var cucu_apre := 17.0
+@export var cucu_guarda := 0.5
+@export var cucu_pazienza := 5.0
+var _cucu_fase := 0
+var _cucu_t := 0.0
+
 @export_group("La lanterna")
 ## La verità sta nelle ombre (visione «bambini e squalo», intervento 2): il bambino è già lì da quando la zona si carica, al
 ## buio e senza la sua firma. Finito quello che si aspetta ([member aspetta]) passa [member lanterna_dopo] secondi e, clic, si
@@ -232,6 +246,8 @@ func _process(delta: float) -> void:
 				if tempo_max > 0.0 and _t > tempo_max and not bambino.visibile_da(p):
 					_fine()
 				return
+			if cucu and _cucu_passo(p, delta):
+				return
 			if _guardato(p):
 				_visto += delta
 			var vicino := global_position.distance_to(p.global_position) < distanza_fuga
@@ -248,6 +264,40 @@ func _process(delta: float) -> void:
 					_scappa()
 			elif tempo_max > 0.0 and _t > tempo_max and not bambino.visibile_da(p):
 				_fine()
+
+
+## Il cucù a distanze: vero finché ci pensa lui (la fuga di prima resta per chi non ha le animazioni).
+func _cucu_passo(p: Player, delta: float) -> bool:
+	var d := global_position.distance_to(p.global_position)
+	match _cucu_fase:
+		0:
+			if d < cucu_copre:
+				bambino.cucu(true, INF)
+				_cucu_t = 0.0
+				_cucu_fase = 2
+			elif d < cucu_saluta and _guardato(p):
+				if not bambino.gesto(&"saluta"):
+					return false
+				_cucu_fase = 1
+		1:
+			if d < cucu_copre:
+				bambino.cucu(true, INF)
+				_cucu_t = 0.0
+				_cucu_fase = 2
+		2:
+			# (chi si ferma a guardarlo da lontano non aspetta per sempre)
+			_cucu_t += delta
+			if d < cucu_apre or _cucu_t > cucu_pazienza:
+				bambino.scopri()
+				_cucu_t = 0.45 + cucu_guarda
+				_cucu_fase = 3
+		3:
+			# (il tempo parte quando gli occhi si aprono davvero: scopri() aspetta che si sia coperto)
+			if bambino.e_rivelato:
+				_cucu_t -= delta
+			if _cucu_t <= 0.0 or d < 6.0:
+				_scappa()
+	return true
 
 
 ## Il giocatore è nella zona e quello che si aspetta è finito.
@@ -291,6 +341,7 @@ func _mostra() -> void:
 	_t = 0.0
 	_visto = 0.0
 	_fuga_tra = -1.0
+	_cucu_fase = 0
 	bambino.global_transform = global_transform
 	bambino.visible = true
 	bambino.process_mode = Node.PROCESS_MODE_INHERIT
@@ -393,6 +444,7 @@ func load_state(s: Dictionary) -> void:
 		_fuga_tra = -1.0
 		if bambino:
 			bambino.guarda_qui = Vector3.INF
+			bambino.richiudi()
 			bambino.azzera()
 			bambino.modalita = Bambino.Modalita.SPARITO
 			bambino.visible = false
@@ -422,6 +474,12 @@ func _riscalda() -> void:
 	var principale := get_viewport()
 	bambino.visible = true
 	await RiscaldamentoShader.disegna_a_pezzi(bambino, principale, 2, Callable(), _giro.bind(principale))
+	if cucu and stato == Stato.ATTESA and is_instance_valid(bambino):
+		# (anche aperto: l'occhio non deve compilare niente quando lo scopre)
+		bambino._mostra(true)
+		await RiscaldamentoShader.disegna_a_pezzi(bambino, principale, 2, Callable(), _giro.bind(principale))
+		if is_instance_valid(bambino):
+			bambino._mostra(false)
 	if stato == Stato.ATTESA and is_instance_valid(bambino):
 		bambino.visible = _con_lanterna()
 

@@ -11,9 +11,9 @@ float rum(vec2 p) {
 void fragment() {
 	vec2 p = (UV - vec2(0.5, 0.56)) * vec2(aspetto, 1.0);
 	float n = rum(p * 5.0) * 0.6 + rum(p * 17.0) * 0.4;
-	float k = clamp(forza * 1.7 - length(p) * 1.15 + (n - 0.5) * 0.45, 0.0, 1.0);
+	float k = clamp(forza * 1.45 - length(p) * 1.15 + (n - 0.5) * 0.45, 0.0, 1.0);
 	k = k * k * (3.0 - 2.0 * k);
-	vec3 c = textureLod(schermo, SCREEN_UV, k * 5.0).rgb;
+	vec3 c = textureLod(schermo, SCREEN_UV, k * 3.3).rgb;
 	// la condensa prende la luce che c'è, non ne aggiunge al buio
 	vec3 largo = textureLod(schermo, SCREEN_UV, 7.0).rgb;
 	c = mix(c, c * 0.72 + largo * 0.42, k);
