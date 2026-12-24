@@ -136,10 +136,15 @@ func _ready() -> void:
 var cuore: CuorePompe
 
 
-func _cuore() -> void:
+func _tecnici() -> Node3D:
 	var tec: Node = get_parent()
 	while tec and not (&"cuore" in tec and tec != self):
 		tec = tec.get_parent()
+	return tec as Node3D
+
+
+func _cuore() -> void:
+	var tec := _tecnici()
 	cuore = tec.get(&"cuore") as CuorePompe if tec else null
 	if cuore == null:
 		return
@@ -173,10 +178,72 @@ func _turbina_accesa(i: int) -> void:
 	sequenza_sbagliata.emit()
 
 
+## La regia nuova (RegiaRisveglio, build di stupore). Falso: il risveglio della 0.6.1.
+@export var regia_nuova := true
+var regia: RegiaRisveglio
+var _chiuso := false
+
+
+## Il risveglio nuovo: qui resta la logica (porta, paratie, salvataggio), l'orologio e le immagini li fa la regia.
+func _risveglio_nuovo(tec: Node3D) -> void:
+	lezione_in_corso = true
+	risveglio_iniziato.emit()
+	_suona(&"cancello_fine", leva.global_position if leva else null, 0.0, 0.8)
+	get_tree().create_timer(sblocco_porta, false).timeout.connect(_sblocca_porta)
+	for k in pompe.size():
+		pompe[k].ruggisci()
+		_motore(k, 1.0, 0.95)
+	for v in _vapori:
+		v.emitting = true
+	regia = RegiaRisveglio.new()
+	regia.name = "RegiaRisveglio"
+	tec.add_child(regia)
+	regia.prepara(tec, self)
+	regia.lezione_finita.connect(func():
+		lezione_fatta = true
+		_fine_lezione())
+	regia.finita.connect(func(): _fine_una_volta())
+	regia.avvia()
+
+
+func _physics_process(_delta: float) -> void:
+	# chi esce prima della fine non la perde e non perde il salvataggio: uscito dalla porta, il risveglio è fatto
+	if regia == null or _chiuso or not regia.in_corso:
+		return
+	var p := GameState.player as Node3D
+	if p and is_instance_valid(p) and porta and porta.is_open and regia.dove_sta() != &"sala":
+		_fine_una_volta()
+
+
+func _fine_una_volta() -> void:
+	if _chiuso:
+		return
+	_chiuso = true
+	_fine()
+
+
+## (la chiama la regia, al taglio) Le pompe si fermano: il cuore della nave ha dato l'ultimo colpo.
+func ferma_pompe() -> void:
+	for k in pompe.size():
+		pompe[k].ferma()
+		_motore(k, 0.0, 0.5)
+	for v in _vapori:
+		v.emitting = false
+
+
+func chiudi_paratie() -> void:
+	for p in paratie:
+		p.chiudi()
+
+
 func _risveglio() -> void:
 	if risvegliata:
 		return
 	risvegliata = true
+	var tec := _tecnici()
+	if regia_nuova and tec and tec.get(&"cuore") != null and not LookTecnici.piano_061:
+		_risveglio_nuovo(tec)
+		return
 	lezione_in_corso = not lezione_fatta and acqua_lezione != null
 	risveglio_iniziato.emit()
 	_suona(&"cancello_fine", leva.global_position if leva else null, 0.0, 0.8)
@@ -266,9 +333,13 @@ func load_state(data: Dictionary) -> void:
 	risvegliata = finito
 	avviate = clampi(int(data.get("avviate", 0)), 0, pompe.size())
 	for k in pompe.size():
-		if finito:
+		if finito and not regia_nuova:
 			pompe[k].ruggisci()
 			_motore(k, 1.0, 0.95)
+		elif finito:
+			# (nella regia nuova il cuore si è fermato col taglio)
+			pompe[k].ferma()
+			_motore(k, 0.0, 0.5)
 		elif k < avviate:
 			pompe[k].avvia()
 			_motore(k, 0.45, 0.65)
@@ -278,7 +349,7 @@ func load_state(data: Dictionary) -> void:
 	if leva:
 		leva.sbloccata = avviate >= pompe.size()
 	for v in _vapori:
-		v.emitting = finito
+		v.emitting = finito and not regia_nuova
 	if finito:
 		if porta:
 			porta.bloccata = false

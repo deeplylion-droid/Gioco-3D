@@ -219,6 +219,7 @@ I file originali usati sono copiati in `assets_src/audio/sorgenti/kenney/` con l
 | `lei/lei_canto_prima_vicino_09.ogg` | 12.4 s | sintesi (originale) | prima del tunnel, la sigla lenta e storpiata con la gola di lei, vicina (0.4.0, scelta A del 15 novembre) |
 | `lei/lei_canto_prima_vicino_10.ogg` | 10.2 s | sintesi (originale) | prima del tunnel, la sigla lenta e storpiata con la gola di lei, vicina (0.4.0, scelta A del 15 novembre) |
 | `lei/lei_esplosione.ogg` | 3.5 s | sintesi (originale) | il boato del geyser che la copre, versione A (scelta dell'utente, 17 ottobre; proposte_esplosione/genera_boato.py) |
+| `lei/lei_finisce_la_sigla.ogg` | 8.6 s | sintesi (originale) |  |
 | `lei/lei_insegue_grata_01.ogg` | 0.6 s | sintesi (originale) | inseguimento, voce (22 ottobre): un verso di rabbia per ogni colpo contro la grata |
 | `lei/lei_insegue_grata_02.ogg` | 0.6 s | sintesi (originale) | inseguimento, voce (22 ottobre): un verso di rabbia per ogni colpo contro la grata |
 | `lei/lei_insegue_grata_03.ogg` | 0.6 s | sintesi (originale) | inseguimento, voce (22 ottobre): un verso di rabbia per ogni colpo contro la grata |
@@ -281,12 +282,25 @@ I file originali usati sono copiati in `assets_src/audio/sorgenti/kenney/` con l
 | `squalo/squalo_passo_04.ogg` | 0.8 s | sintesi + Kenney Impact Sounds (CC0) | passo pesante e bagnato con gli artigli, con il colpo grave sotto |
 | `squalo/squalo_ringhio.ogg` | 2.3 s | sintesi (originale) | il ringhio corto e aggressivo verso la porta; versione B del 23 ottobre |
 | `squalo/squalo_sbuffo.ogg` | 1.9 s | sintesi (originale) | sbuffo di gola quando si volta a guardarti |
+| `tecnici/banco_lampade_01.ogg` | 0.9 s | sintesi (originale) |  |
+| `tecnici/banco_lampade_02.ogg` | 0.9 s | sintesi (originale) |  |
+| `tecnici/banco_lampade_03.ogg` | 0.9 s | sintesi (originale) |  |
 | `tecnici/cancello_stagno_apre_01.ogg` | 3.7 s | sintesi (originale) | cancello stagno che si apre da solo: si muove da 0,55 s e sbatte a 2,55 s |
 | `tecnici/cancello_stagno_apre_02.ogg` | 3.7 s | sintesi (originale) | cancello stagno che si apre da solo: si muove da 0,55 s e sbatte a 2,55 s |
 | `tecnici/corrente_salta.ogg` | 5.5 s | sintesi (originale) |  |
+| `tecnici/corrente_taglio.ogg` | 0.3 s | sintesi (originale) |  |
 | `tecnici/crt_neve_loop.ogg` | 3.0 s | sintesi (originale) | la neve di un televisore senza segnale: si sente anche col ruggito delle pompe |
+| `tecnici/cuore_cuore.ogg` | 0.6 s | sintesi (originale) |  |
+| `tecnici/cuore_goccia.ogg` | 0.6 s | sintesi (originale) |  |
+| `tecnici/cuore_sole.ogg` | 0.6 s | sintesi (originale) |  |
+| `tecnici/cuore_ultimo.ogg` | 2.6 s | sintesi (originale) |  |
 | `tecnici/maniglione_bloccato.ogg` | 0.9 s | Kenney RPG Audio + Impact Sounds (CC0) + sintesi | metalLatch, impactMetal_heavy |
+| `tecnici/orecchio_fischio.ogg` | 3.6 s | sintesi (originale) |  |
+| `tecnici/paperella_colpetti.ogg` | 2.2 s | sintesi (originale) |  |
 | `tecnici/paratia_scende_loop.ogg` | 3.0 s | sintesi (originale) |  |
+| `tecnici/passetti_gomma.ogg` | 2.6 s | sintesi (originale) |  |
+| `tecnici/passo_griglia_01.ogg` | 2.2 s | sintesi (originale) |  |
+| `tecnici/passo_griglia_02.ogg` | 2.2 s | sintesi (originale) |  |
 | `tecnici/plastica_piega_lontano.ogg` | 12.0 s | sintesi (originale) | si deve sentire sotto il ruggito delle pompe (che lascia liberi i medi) |
 | `tecnici/pompa_avvio.ogg` | 3.4 s | sintesi (originale) |  |
 | `tecnici/pompe_ruggito_loop.ogg` | 4.0 s | sintesi (originale) | una pompa a pieno regime, ruggito basso; tre pompe = tre loop |
@@ -298,4 +312,4 @@ I file originali usati sono copiati in `assets_src/audio/sorgenti/kenney/` con l
 | `torre/portone_torre_apre.ogg` | 8.5 s | sintesi (originale) | motore (A, scelto il 16 ottobre): il portone si muove da 0,7 s e sbatte a 6,4 s |
 | `torre/scivolo_loop.ogg` | 3.0 s | sintesi (originale) | scivolare sull'acquascivolo bagnato; volume e tono seguono la velocità |
 
-Totale: 273 file, 8.6 MB (OGG Vorbis, 44,1 kHz; mono i suoni posizionati, stereo i fondi, la musica e i tuoni).
+Totale: 287 file, 8.9 MB (OGG Vorbis, 44,1 kHz; mono i suoni posizionati, stereo i fondi, la musica e i tuoni).

@@ -144,6 +144,8 @@ const PIANI_RACCORDO := Vector4(0.0, 3.625, 7.25, 9.05)
 ## La maschera delle pozze di camera delle onde e sala pompe (assets_src/tecnici/genera_pozze.py) e il suo rettangolo nel
 ## mondo (x, z, larghezza x, larghezza z).
 const POZZE := "res://assets/ambienti_tecnici/texture/pozze_tecnici.png"
+## Il colore del pavimento senza le finte pozze dipinte (assets_src/tecnici/pulisci_pavimento.py).
+const PAVIMENTO := "res://assets/ambienti_tecnici/texture/pavimento_pulito_Color.jpg"
 const RETTANGOLO_POZZE := Vector4(-4.5, 0.86, 13.0, 47.0)
 
 
@@ -197,6 +199,7 @@ func _applica_materiali(radice: Node) -> void:
 				sm.set_shader_parameter("bagnato", d["bagnato"])
 				sm.set_shader_parameter("profondita_fughe", 0.0)
 				if nome == "pavimento_bagnato":
+					sm.set_shader_parameter("albedo_tex", load(PAVIMENTO))
 					sm.set_shader_parameter("chiazze_rumore", 0.0)
 					sm.set_shader_parameter("sporco", 0.12)
 					sm.set_shader_parameter("maschera_pozze", load(POZZE))

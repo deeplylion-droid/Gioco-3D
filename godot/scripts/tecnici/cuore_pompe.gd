@@ -19,8 +19,11 @@ const CENTRI := {"goccia": Vector3(3.5, 1.9, -0.55), "sole": Vector3(-5.5, 1.7, 
 ## Gli stivaletti: turchese, panna, rosso, verde, viola, blu (i bambini, nell'ordine della fila: il primo è davanti).
 const TINTE := [Color("12a394"), Color("e6d3a8"), Color("b8130f"), Color("1f7a2c"), Color("5d2a92"), Color("173f9e")]
 ## La fila (locale di Tecnici): dal primo, vicino alle pompe, all'ultimo bambino, e il posto da grande.
-const FILA_DA := Vector3(39.7, 0.0, -1.8)
-const FILA_A := Vector3(42.8, 0.0, -1.5)
+## In diagonale verso il cuore: dal posto da grande, di fianco all'ultimo, si vedono tutti e sei uno accanto all'altro.
+const FILA_DA := Vector3(39.3, 0.0, -2.45)
+const FILA_A := Vector3(42.25, 0.0, -0.5)
+## Dove guardano in fila: il cuore.
+const VERSO := Vector3(-0.834, 0.0, -0.552)
 const POSTO_GRANDE := Vector3(43.6, 0.0, -1.4)
 ## Accanto alla porta, contro il muro (locale di Tecnici): dove si ritrovano alla fine.
 const ALLA_PORTA := Vector3(45.75, 0.0, -0.55)
@@ -206,11 +209,12 @@ func _applica() -> void:
 		var m: ShaderMaterial = d["materiale"]
 		m.set_shader_parameter("accese", a)
 		m.set_shader_parameter("tutte", d["tutte"])
+		m.set_shader_parameter("energia", lerpf(2.2, 5.0, d["tutte"]))
 		m.set_shader_parameter("battito", _t)
 		m.set_shader_parameter("colpo", _colpi[n])
 		var l: OmniLight3D = d["luce"]
 		l.visible = a > 0.01
-		l.light_energy = LuciBuio.finale(l.light_color, a * lerpf(1.5, 3.4, d["tutte"]) * (0.7 + 0.6 * float(_colpi[n])))
+		l.light_energy = LuciBuio.finale(l.light_color, a * lerpf(1.5, 2.6, d["tutte"]) * (0.7 + 0.6 * float(_colpi[n])))
 
 
 # --- La fila della gita ---------------------------------------------------------------------------------
@@ -227,7 +231,7 @@ func _orme() -> void:
 		add_child(d)
 		# la punta della texture (-Z della decal) verso il cuore, a ovest
 		d.position = (_posto(i) if i < 6 else POSTO_GRANDE) - _sala.position
-		d.rotation.y = PI * 0.5 + (0.0 if i == 6 else [0.05, -0.07, 0.03, 0.08, -0.04, 0.02][i])
+		d.rotation.y = atan2(-VERSO.x, -VERSO.z) + (0.0 if i == 6 else [0.05, -0.07, 0.03, 0.08, -0.04, 0.02][i])
 
 
 ## Il posto del bambino [param i] nella fila (locale di Tecnici).
@@ -266,7 +270,7 @@ func _fila() -> void:
 ## In fila sulle orme, di spalle a chi sta all'ultimo posto: come li hanno lasciati.
 func fila() -> void:
 	for i in 6:
-		_paio(i, _posto(i), Vector3.LEFT)
+		_paio(i, _posto(i), VERSO)
 
 
 ## Tutti girati verso [param punto] (globale), e [param passi] metri più vicini.

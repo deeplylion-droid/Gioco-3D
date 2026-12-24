@@ -13,13 +13,13 @@ extends Node3D
 const FREDDO := Color(0.58, 0.78, 1.0)
 const GRIGIO_AZZURRO := Color(0.50, 0.66, 0.86)
 const CALDO := Color(1.0, 0.66, 0.34)
-const FESTA := Color(1.0, 0.80, 0.52)
+const FESTA := Color(1.0, 0.72, 0.40)
 const ROSSO := Color(1.0, 0.09, 0.04)
 const LAMPADA_TAVOLO := "res://assets/infermeria/lampada_tavolo_A.glb"
 
 ## nome, tipo (s spot, o omni), dove, verso, colore, portata, angolo, ombra, nebbia, energia per fase {nave, festa, muore}
 const LUCI := [
-	["faro_cavedio", "s", Vector3(35.8, 7.95, 0.9), Vector3(35.8, 0.0, 0.9), FREDDO, 13.0, 17.0, true, 3.0, {"nave": 26.0, "festa": 10.0}],
+	["faro_cavedio", "s", Vector3(35.8, 7.95, 0.9), Vector3(35.8, 0.0, 0.9), FREDDO, 13.0, 17.0, true, 3.0, {"nave": 26.0, "festa": 6.0}],
 	["rimbalzo_vasca", "o", Vector3(35.8, 1.0, 0.9), Vector3.ZERO, FREDDO, 8.0, 0.0, false, 0.0, {"nave": 0.45}],
 	["scrivania", "s", Vector3(42.44, 1.13, 3.30), Vector3(42.05, 0.6, 3.05), CALDO, 5.5, 62.0, true, 0.6, {"nave": 3.2, "festa": 2.0}],
 	["scrivania_alone", "o", Vector3(42.35, 1.25, 2.95), Vector3.ZERO, CALDO, 4.5, 0.0, false, 0.4, {"nave": 0.8}],
@@ -29,9 +29,9 @@ const LUCI := [
 	["pala_1", "s", Vector3(5.1, 3.45, -4.8), Vector3(6.3, 0.5, -0.6), FREDDO, 9.0, 40.0, true, 4.0, {"nave": 9.0}],
 	["pala_2", "s", Vector3(9.1, 3.45, -4.8), Vector3(10.3, 0.5, -0.6), FREDDO, 9.0, 40.0, true, 4.0, {"nave": 9.0}],
 	["pala_3", "s", Vector3(13.1, 3.45, -4.8), Vector3(14.3, 0.5, -0.6), FREDDO, 9.0, 40.0, true, 4.0, {"nave": 9.0}],
-	["festa_1", "o", Vector3(32.0, 4.5, -1.2), Vector3.ZERO, FESTA, 9.0, 0.0, false, 0.5, {"festa": 3.4}],
-	["festa_2", "o", Vector3(37.0, 4.5, -1.2), Vector3.ZERO, FESTA, 9.0, 0.0, false, 0.5, {"festa": 3.4}],
-	["festa_3", "o", Vector3(42.0, 4.5, -0.6), Vector3.ZERO, FESTA, 9.0, 0.0, false, 0.5, {"festa": 3.4}],
+	["festa_1", "o", Vector3(32.0, 4.5, -1.2), Vector3.ZERO, FESTA, 9.0, 0.0, false, 0.5, {"festa": 1.7}],
+	["festa_2", "o", Vector3(37.0, 4.5, -1.2), Vector3.ZERO, FESTA, 9.0, 0.0, false, 0.5, {"festa": 1.7}],
+	["festa_3", "o", Vector3(42.0, 4.5, -0.6), Vector3.ZERO, FESTA, 9.0, 0.0, false, 0.5, {"festa": 1.7}],
 	["bassa_1", "o", Vector3(40.0, 0.34, -7.7), Vector3.ZERO, ROSSO, 5.5, 0.0, true, 1.5, {"muore": 2.6}],
 	["bassa_2", "o", Vector3(31.0, 0.34, -7.7), Vector3.ZERO, ROSSO, 5.5, 0.0, true, 1.5, {"muore": 2.6}],
 	["bassa_3", "o", Vector3(33.6, 0.34, 3.45), Vector3.ZERO, ROSSO, 5.5, 0.0, false, 1.5, {"muore": 2.2}],

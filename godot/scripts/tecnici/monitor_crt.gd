@@ -300,6 +300,25 @@ func mostra_neve_attiva() -> bool:
 	return _materiale != null and float(_materiale.get_shader_parameter(&"neve")) > 0.5
 
 
+var _al_buio := false
+
+
+## Spento del tutto (il nero del risveglio, RegiaRisveglio): né neve né luce. Riacceso, riprende da dov'era.
+func buio(si: bool) -> void:
+	_al_buio = si
+	if _materiale:
+		_materiale.set_shader_parameter(&"luminosita", 0.0 if si else 1.3)
+	if _luce:
+		_luce.visible = not si
+
+
+## Pronto per il colpo «CAM 3» (squadra regista): al posto dello scatto della sala, un'altra immagine, anche dal vivo
+## (la texture di un SubViewport), con la stessa sovrimpressione a parte. Null: torna la sala.
+func mostra_ripresa(ripresa: Texture2D) -> void:
+	if _materiale:
+		_materiale.set_shader_parameter(&"immagine", ripresa if ripresa else _vista.get_texture())
+
+
 ## Il testo della data e dell'ora come compare adesso sul monitor.
 func sovrimpressione() -> String:
 	return _ora.text if _ora else ""
@@ -309,7 +328,7 @@ func _applica(fase: GameState.Luci) -> void:
 	if _materiale == null:
 		return
 	_materiale.set_shader_parameter(&"neve", 1.0 if fase == GameState.Luci.BLACKOUT else 0.0)
-	_materiale.set_shader_parameter(&"luminosita", 2.4 if fase == GameState.Luci.FLASH else 1.3)
+	_materiale.set_shader_parameter(&"luminosita", 0.0 if _al_buio else (2.4 if fase == GameState.Luci.FLASH else 1.3))
 
 
 func _process(delta: float) -> void:

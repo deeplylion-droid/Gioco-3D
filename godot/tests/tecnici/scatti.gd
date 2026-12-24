@@ -105,4 +105,4 @@ func _run() -> void:
 		get_viewport().get_texture().get_image().save_jpg(cartella.path_join(v[0] + ".jpg"), 0.93)
 	print("scatti: ", lista.size(), " in ", Time.get_ticks_msec() / 1000.0, " s; draw ",
 			RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_DRAW_CALLS_IN_FRAME))
-	get_tree().quit()
+	OS.kill(OS.get_process_id())   # (chiudere llvmpipe per bene costa mezzo minuto)
