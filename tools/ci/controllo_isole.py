@@ -50,7 +50,7 @@ AMBIENTI = [
     "assets/ambienti_tecnici/sala_pompe.gltf", "assets/ambienti_tecnici/stanza_pozze/stanza_pozze.gltf",
     "assets/ambienti_tecnici/corridoio_fiume/corridoio_fiume.gltf",
     "assets/ambienti_tecnici/arredo_risalita/arredo_risalita.gltf",
-    "assets/ambienti_interni/corridoio.gltf", "assets/ambienti_interni/spogliatoi.gltf",
+    "assets/interni/cabine.gltf", "assets/ambienti_interni/corridoio.gltf", "assets/ambienti_interni/spogliatoi.gltf",
     "assets/ambienti_interni/stanzino.gltf",
 ]
 ESCLUSI = re.compile(r"(/proposte|/scartati/|/\.godot/|/models/medusa/|/models/bambini/|/models/mascotte/(?!jilly)"

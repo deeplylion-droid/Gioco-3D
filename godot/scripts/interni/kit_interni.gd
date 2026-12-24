@@ -56,6 +56,9 @@ static func applica(radice: Node, origine: Vector3) -> int:
 			var nuovo := materiale(m.resource_name)
 			if nuovo:
 				m3.set_surface_override_material(i, nuovo)
+				# la carta sta a 8 mm dal ferro: la mesh semplificata a distanza le finisce dietro e la carta sparisce a chiazze
+				if m.resource_name.begins_with("pelle_carta"):
+					m3.lod_bias = 100.0
 				if nuovo is ShaderMaterial:
 					(nuovo as ShaderMaterial).set_shader_parameter(&"origine", origine)
 				n += 1
