@@ -223,6 +223,7 @@ func visita(senza: Array, acrobata := false) -> Dictionary:
 		# (chi è già sotto attacco muore e riparte dal checkpoint: non è un vicolo cieco)
 		if not salvi.has(n) and int(coda[n][0]["fase"]) != ReteShow.Fase.ATTACCO:
 			ciechi.append(chiave_da(coda[n]))
+	DT = 0.05
 	return {"stati": coda.size(), "uscite": vinti.size(), "ciechi": ciechi}
 
 
