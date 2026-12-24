@@ -192,6 +192,10 @@ rendering_device/d3d12/max_resource_descriptors=524288
 
 [shader_globals]
 
+sup_qualita={
+"type": "int",
+"value": 2
+}
 water_time={
 "type": "float",
 "value": 0.0
