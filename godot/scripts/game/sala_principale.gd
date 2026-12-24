@@ -126,6 +126,8 @@ func _nebbia_viola() -> void:
 
 
 func _ready() -> void:
+	# le cose delle altre squadre, a zona pronta (innesti/LEGGIMI.md)
+	Innesti.monta.call_deferred(self, &"sala")
 	# Prima del primo frame: meno varianti di shader, a parità di aspetto (UnificaMateriali).
 	DietaSala.applica(get_node_or_null(^"Sala"))
 	UnificaMateriali.unifica(self)

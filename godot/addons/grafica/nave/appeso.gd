@@ -89,7 +89,8 @@ func _meta(nave: Node) -> Vector2:
 	return m
 
 
-func muovi(nave: Node, dt: float) -> void:
+## [param quiete] da 0 a 1: a 1 è a piombo e fermo (resta solo una spinta).
+func muovi(nave: Node, dt: float, quiete := 0.0) -> void:
 	if _come_t > 0.0:
 		_come_t -= dt
 		if _come_t <= 0.0:
@@ -105,6 +106,9 @@ func muovi(nave: Node, dt: float) -> void:
 	for i in passi:
 		velocita += ((meta - pende) * w * w - velocita * 2.0 * z * w) * h
 		pende += velocita * h
+	if quiete > 0.0:
+		pende = pende.lerp(meta, quiete * quiete)
+		velocita *= 1.0 - quiete
 	if pende.length() > limite:
 		pende = pende.normalized() * limite
 		velocita *= 0.5

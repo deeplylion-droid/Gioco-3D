@@ -9,10 +9,18 @@ set -e
 cd "$(dirname "$0")/.."
 P=${1:-godot}
 GODOT=${GODOT:-godot}
-"$GODOT" --headless --path "$P" --import > /dev/null 2>&1 || true
+# In CI un'importazione che esce con un errore ferma tutto e si vede il perché; in una sessione si va avanti.
+importa() {
+  local log; log="$(mktemp)"
+  if ! "$GODOT" --headless --path "$P" --import > "$log" 2>&1 && [ "${GITHUB_ACTIONS:-}" = true ]; then
+    tail -60 "$log"; echo "::error::l'importazione del progetto esce con un errore"; exit 1
+  fi
+  rm -f "$log"
+}
+importa
 python3 tools/godot_vram_textures.py "$P"
-"$GODOT" --headless --path "$P" --import > /dev/null 2>&1 || true
+importa
 # (alcune texture estratte, come quelle della medusa, nascono solo con la seconda importazione: un altro giro)
 python3 tools/godot_vram_textures.py "$P"
-"$GODOT" --headless --path "$P" --import > /dev/null 2>&1 || true
+importa
 echo "godot_importa: importazione finita (texture estratte in VRAM)"

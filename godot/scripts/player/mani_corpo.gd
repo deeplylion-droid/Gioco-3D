@@ -116,12 +116,12 @@ func _ready() -> void:
 	_luce.light_specular = 0.3
 	_luce.shadow_enabled = false
 	_luce.visible = false
-	_luce.light_cull_mask &= ~2
+	_luce.light_cull_mask &= ~2   # strati: fuori scena
 	add_child(_luce)
 	# (la mano e la lancia hanno un lume loro, più debole e più lontano: quello del mondo da così vicino le brucia)
 	_luce_mano = _luce.duplicate() as OmniLight3D
 	_luce_mano.name = "LuceSegnoMano"
-	_luce_mano.light_cull_mask = 2
+	_luce_mano.light_cull_mask = 2   # strati: fuori scena
 	_luce_mano.omni_range = 0.6
 	_luce_mano.omni_attenuation = 0.7
 	add_child(_luce_mano)

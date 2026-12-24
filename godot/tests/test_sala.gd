@@ -181,7 +181,7 @@ func _run() -> void:
 	# Ripartendo da un checkpoint oltre il lampione, o con "Continua" da un salvataggio (anche
 	# della v0.2.0), la lampada è già accesa: lo stesso percorso di GameState al caricamento.
 	lamp.turn_off()
-	GameState.capture_snapshot("Gioco/CheckpointStatua", 1, Transform3D(Basis(), Vector3(0, 0, 14.4)))
+	GameState.capture_snapshot("Gioco/CheckpointStatua", 10, Transform3D(Basis(), Vector3(0, 0, 14.4)))
 	GameState._restore_pending = true
 	GameState._on_level_ready()
 	await _frames(2)

@@ -30,3 +30,22 @@ LinguaAcqua.quiete_a(punto)                              # 0-1, quanto l'acqua �
 
 `WaterManager.rifai_riflessi()` va chiamata quando cambiano le luci di una stanza (al risveglio e al blackout è già
 collegata): l'acqua non riflette più lampade spente.
+
+# Ricette pronte per chi ha dell'acqua che scorre
+
+`shaders/acqua_corrente.gdshader`: la stessa ottica delle vasche (rifrazione, riflessi, spessore, luce di lei, stati).
+
+- **Canali dritti** (tunnel): `materials/acqua_canale.tres`, con `corrente` in m/s nel mondo (x, z).
+- **Fondo di un tubo** (torre): `materials/acqua_bassa_veloce.tres`. Serve una striscia di mesh 2-6 cm sopra il fondo, con U di
+  traverso e V lungo l'acqua; `uv_metri` dice quanti metri valgono 1 di U e 1 di V, `velocita` sono m/s (col segno).
+- **Miccia:** `miccia` è la posizione della fascia di luce in metri lungo l'acqua (V in metri, oppure la distanza lungo
+  `corrente` dall'origine del mondo). A 12 m/s: `mat.set_shader_parameter(&"miccia", partenza + 12.0 * t)`. Spenta: -100000.
+- **`accesa`** 0-1: quanto il canale è di lei. **`cresta`** 0-2: schiuma sulle creste. **`fili`** 0-1: fili bianchi veloci.
+- `corpo` (x, z, raggio, altezza): la gobba di chi nuota sotto.
+- La mesh va fitta (un quadrato ogni 0,25 m circa) dove si vuole vedere la gobba; per il resto bastano due triangoli.
+- Il materiale va messo nel riscaldamento degli shader della zona.
+
+# Il vetro davanti alla camera (menu)
+
+`distanza_vetro`, `pendenza` e `menisco` vanno messi uguali nel materiale di `underwater_post` e in quello del `WaterBody`. Sotto
+la linea tutto è ingrandito di un terzo a partire dal pelo, quindi le cose si spezzano sulla linea. Con 0 non cambia niente.
