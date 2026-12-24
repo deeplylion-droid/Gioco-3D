@@ -60,3 +60,21 @@ mesh sola e hanno i livelli di dettaglio. Nessuna misura su una scheda video ver
 - **Mani:** `sagoma_giocatore.glb` è provvisoria, solo per l'ombra nel corridoio: si cambia in `RegiaRisveglio._scena_della_porta`.
 - **Meccaniche:** `Vene.si_accende` e `se_ne_va` per la tanica che batte. L'acqua che si aspira dalla vasca non è ancora rosa.
 - **Bambini:** le quattro sagome (rosso, verde, viola, blu) sono fatte da me per il fosfene; coi modelli veri si cambiano in `Fosfene`.
+
+## Il deposito dei premi (8-11): i primi tre passi
+Non iniziato: nel gioco non c'è ancora niente. Il piano è in `docs/visione/reparti/tecnici_tessera.md`, «LA ZONA NUOVA».
+Fermo per decisione del coordinatore, si riprende dal 30 dicembre.
+
+1. **Confermare lo spazio.** La sonda (`tests/collaudo/sonda_spazi.gd`) sul box x −43,2..−18,6, y −5,2..−0,3, z 20,6..30,2 ha dato zero mesh
+   e un file di forme senza ostacoli letti. **Non è ancora una conferma:** non ho verificato che la sonda avesse caricato la Risalita. Prima va provata su
+   un box dove si sa che c'è qualcosa (il magazzino), poi ripetuta sul nostro, col teatro dello show montato. Da guardare: il confine a
+   z 30,2 con la stanza delle pozze, che comincia verso z 30,5, e la striscia a quota 0 (x −20,3..−18,3) per scivolo e montacarichi.
+2. **La stanza vuota ma percorribile.** `scenes/risalita/deposito.tscn` con muri, bancali, acqua e boccaporto semplici, caricata a richiesta come
+   il raccordo (`raccordo_a_richiesta.gd`, `AttesaZone`), scivolo in discesa e montacarichi in salita, tre checkpoint di ordine 15 nella
+   scala di prima (da riportare a quella nuova, ordini per 10), interruttore `RisalitaGioco.deposito_attivo` spento di serie. Prova: si scende, si gira e si risale,
+   anche dopo salva e ricarica, e `tests/sonda_risalita_memoria.gd` resta in pari.
+3. **Il furto della tessera (8).** `scripts/risalita/tessera_rubata.gd` con lo stato salvato (mai due tessere, mai nessuna), il lettore spento
+   finché non è stata rubata, poi le pile col film che si accende da dentro. Prova: la prima parte di `tests/test_tessera_agnellino.gd`.
+
+Solo dopo: i peluche (9), il covo (10), la conta (11), che è un **nascondino coi ripari** (`DECISIONI.md`): il testo del reparto, col «fermo» quando
+apre l'occhio, su questo punto è superato e i ripari vanno disegnati nella pianta già al passo 2.
