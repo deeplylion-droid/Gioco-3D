@@ -108,9 +108,8 @@ func _physics_process(delta: float) -> void:
 
 
 func _segui_lei() -> void:
-	for n in get_tree().get_nodes_in_group(AcquaDiLei.GRUPPO):
-		var a := n as AcquaDiLei
-		if a == null or not (a.in_giro() or a.fase in [AcquaDiLei.Fase.ARRIVA, AcquaDiLei.Fase.SPEGNE]) or not a.in_acqua(a.punto_luce):
+	for a in LanternaViva.specchi():
+		if not is_instance_valid(a) or not (a.in_giro() or a.fase in [AcquaDiLei.Fase.ARRIVA, AcquaDiLei.Fase.SPEGNE]) or not a.in_acqua(a.punto_luce):
 			continue
 		var p := a.punto_luce
 		if p.distance_to(_ultimi.get(a, Vector3.INF)) < PASSO:

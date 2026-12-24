@@ -86,17 +86,28 @@ static func onda(f: float) -> float:
 	return clampf(primo + secondo, 0.0, 1.0)
 
 
-## Quanto è vicina lei, da 0 a 1. La dice il cervello di jilly-mente (autoload Lei) se c'è, se no gli specchi d'acqua.
-static func vicinanza_di_lei() -> float:
+## Gli specchi d'acqua di lei e il suo cervello, cercati due volte al secondo (mai nei gruppi a ogni passo).
+static var _specchi: Array[AcquaDiLei] = []
+static var _mente: Node
+static var _cerca_t := 0.0
+
+
+static func _cerca(delta: float) -> void:
+	_cerca_t -= delta
+	if _cerca_t > 0.0:
+		return
+	_cerca_t = 0.5
 	var albero := Engine.get_main_loop() as SceneTree
-	if albero == null:
-		return 0.0
-	var v := 0.0
-	var mente := albero.root.get_node_or_null(^"Lei")
-	if mente and &"vicinanza" in mente:
-		v = float(mente.get(&"vicinanza"))
-	for n in albero.get_nodes_in_group(AcquaDiLei.GRUPPO):
-		v = maxf(v, float(n.get(&"vicinanza")))
+	_mente = albero.root.get_node_or_null(^"Lei")
+	_specchi.assign(albero.get_nodes_in_group(AcquaDiLei.GRUPPO))
+
+
+## Quanto è vicina lei, da 0 a 1. La dice il suo cervello (autoload Lei), o lo specchio d'acqua più acceso.
+static func vicinanza_di_lei() -> float:
+	var v := float(_mente.get(&"vicinanza")) if is_instance_valid(_mente) else 0.0
+	for a in _specchi:
+		if is_instance_valid(a):
+			v = maxf(v, a.vicinanza)
 	return clampf(v, 0.0, 1.0)
 
 
@@ -104,13 +115,14 @@ static func vicinanza_di_lei() -> float:
 static func lei_sta_per_uscire() -> bool:
 	if _annuncio > 0.0:
 		return true
-	var albero := Engine.get_main_loop() as SceneTree
-	if albero:
-		for n in albero.get_nodes_in_group(AcquaDiLei.GRUPPO):
-			var f: int = n.get(&"fase")
-			if f == AcquaDiLei.Fase.SPEGNE or f == AcquaDiLei.Fase.SILENZIO:
-				return true
+	for a in _specchi:
+		if is_instance_valid(a) and a.fase in [AcquaDiLei.Fase.SPEGNE, AcquaDiLei.Fase.SILENZIO]:
+			return true
 	return false
+
+
+static func specchi() -> Array[AcquaDiLei]:
+	return _specchi
 
 
 static func annuncia(secondi: float) -> void:
@@ -177,6 +189,7 @@ func scopri_per(secondi: float) -> void:
 
 func _physics_process(delta: float) -> void:
 	_annuncio = maxf(0.0, _annuncio - delta)
+	_cerca(delta)
 	if _pack == null or not acqua_viva:
 		litri = 0.0
 		_mostra()

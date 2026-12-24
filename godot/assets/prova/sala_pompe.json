@@ -1,8 +1,8 @@
 {
- "version": 1,
+ "version": 2,
  "scene": "res://scenes/sala_principale.tscn",
  "checkpoint": "Tecnici/Logica/Checkpoint/CheckpointSalaPompe",
- "order": 6,
+ "order": 60,
  "player": {
   "position": [
    -0.00000132882621528552,

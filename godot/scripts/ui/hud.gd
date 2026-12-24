@@ -174,7 +174,7 @@ func _tasto_scritto(nome: String, joy: bool, scuro := false) -> Control:
 	l.set_anchors_preset(Control.PRESET_FULL_RECT)
 	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	l.add_theme_font_size_override("font_size", 22 if nome.length() <= 3 else 17)
+	l.add_theme_font_size_override("font_size", 22 if nome.length() <= 3 else 18)
 	if scuro:
 		l.add_theme_color_override("font_color", INCHIOSTRO)
 		l.add_theme_constant_override("outline_size", 0)
@@ -494,7 +494,7 @@ func _build() -> void:
 	_hint.offset_top = -80
 	_hint.offset_bottom = -24
 	_hint.vertical_alignment = VERTICAL_ALIGNMENT_BOTTOM
-	_hint.add_theme_font_size_override("font_size", 16)
+	_hint.add_theme_font_size_override("font_size", 18)
 	_hint.add_theme_constant_override("outline_size", 5)
 	_hint.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.85))
 	_hint.modulate.a = 0.0

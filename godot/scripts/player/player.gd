@@ -188,6 +188,8 @@ var occhi_sotto := 0.0
 ## Di quanto la camera è stata alzata (o abbassata, se negativo) per [member occhi_pelo] nell'ultimo aggiornamento (m;
 ## per i test).
 var occhi_alzati := 0.0
+## Seduto (la ciambella del fiume, [method siedi]): gli occhi li porta [method siedi], anche con la fisica spenta.
+var seduto := false
 ## Il fondo dello scivolo sotto di te (normale), finché scivoli.
 var slide_normal := Vector3.UP
 ## Vero dopo un salto dallo scivolo, fino a quando si tocca terra: la velocità resta quella.
@@ -206,6 +208,8 @@ var _dietro_da := 0.0
 var _levetta_in_fondo := 0.0
 var _aiuto_bersaglio: WaterHitbox
 var _aiuto_verso := Vector2.ZERO
+var _aiuto_lista: Array = []
+var _aiuto_t := 0
 
 var _gravity: float = ProjectSettings.get_setting("physics/3d/default_gravity", 9.8)
 var _eye_height := 1.6
@@ -241,6 +245,12 @@ var _body_height := 1.75
 var _roll := 0.0
 var _roll_prev := 0.0
 var _slide_heading := 0.0
+# Seduto: da che altezza a quale scendono gli occhi, da quanto e in quanto; e dopo [method alzati], finché non è in piedi.
+var _seduta_da := 1.6
+var _seduta_a := 0.82
+var _seduta_t := 0.0
+var _seduta_dura := 1.8
+var _si_alza := false
 var _air_time := 0.0
 
 @onready var collision_shape: CollisionShape3D = $CollisionShape3D
@@ -373,7 +383,51 @@ func teleport(pos: Vector3, new_yaw := yaw, new_pitch := 0.0) -> void:
 	_update_head(1.0)
 
 
+## Si siede: gli occhi scendono a [param occhi] m dai piedi in [param secondi] s, e il passo si spegne. Chi lo fa sedere
+## (FiumeLento) tiene spenta la fisica e lo porta; con [method pendi] gli dà l'inclinazione.
+func siedi(occhi: float, secondi := 1.8) -> void:
+	seduto = true
+	_si_alza = false
+	_seduta_da = _eye_height
+	_seduta_a = occhi
+	_seduta_t = 0.0
+	_seduta_dura = maxf(secondi, 0.001)
+	_bob_weight = 0.0
+	_bob_prev = 0.0
+	_land_offset = 0.0
+	_land_prev = 0.0
+	_land_vel = 0.0
+	_step_offset = 0.0
+	_step_prev = 0.0
+
+
+## Si rialza: gli occhi tornano su con la fisica, più piano che da accovacciato.
+func alzati() -> void:
+	if not seduto:
+		return
+	seduto = false
+	_si_alza = true
+	_roll = 0.0
+	_roll_prev = 0.0
+
+
+## Seduto: l'inclinazione della testa di lato (radianti), una volta per passo di fisica. Con l'oscillazione della camera
+## spenta nelle opzioni se ne sente un quarto.
+func pendi(rollio: float) -> void:
+	_roll_prev = _roll
+	_roll = rollio * (1.0 if head_bob_enabled else 0.25)
+
+
+## Sta ancora scendendo (o salendo) verso l'altezza data a [method siedi].
+func si_sta_sedendo() -> bool:
+	return seduto and _seduta_t < _seduta_dura
+
+
 func _process(delta: float) -> void:
+	if seduto:
+		_seduta_t = minf(_seduta_t + delta, _seduta_dura)
+		_eye_height = lerpf(_seduta_da, _seduta_a, smoothstep(0.0, 1.0, _seduta_t / _seduta_dura))
+		_eye_prev = _eye_height
 	_guarda_con_la_levetta(delta)
 	_guarda_dietro(delta)
 	_update_head(Engine.get_physics_interpolation_fraction())
@@ -410,7 +464,13 @@ func _aiuto_mira() -> void:
 	var occhi := get_eye_position()
 	var avanti := get_aim_direction()
 	var meglio := cos(deg_to_rad(aiuto_mira_gradi))
-	for n in get_tree().get_nodes_in_group(WaterHitbox.GRUPPO):
+	_aiuto_t -= 1
+	if _aiuto_t <= 0:
+		_aiuto_t = 30
+		_aiuto_lista = get_tree().get_nodes_in_group(WaterHitbox.GRUPPO)
+	for n in _aiuto_lista:
+		if not is_instance_valid(n) or not (n as Node).is_inside_tree():
+			continue
 		var b := n as WaterHitbox
 		var d := b.global_position - occhi
 		if d.length() > aiuto_mira_metri or not b.is_visible_in_tree() or not b.attivo:
@@ -956,7 +1016,11 @@ func _update_crouch(delta: float) -> void:
 	elif not wants and is_crouching and can_stand_up():
 		_set_crouching(false)
 	var target := crouch_eye_height if is_crouching else stand_eye_height
-	_eye_height = lerpf(_eye_height, target, 1.0 - exp(-crouch_camera_speed * delta))
+	var svelto := crouch_camera_speed
+	if _si_alza:
+		svelto = 4.0
+		_si_alza = absf(_eye_height - target) > 0.02
+	_eye_height = lerpf(_eye_height, target, 1.0 - exp(-svelto * delta))
 
 
 ## Vero se sopra la testa c'è spazio per alzarsi.
