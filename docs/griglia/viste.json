@@ -1,0 +1,1180 @@
+{
+"interni_01": {
+"zona": "interni",
+"carica": "interni",
+"stato": "viva",
+"pos": [
+4.78,
+1.6,
+39.6
+],
+"yaw": 90.0,
+"cartolina": true
+},
+"interni_02": {
+"zona": "interni",
+"carica": "interni",
+"stato": "viva",
+"pos": [
+1.75,
+1.6,
+39.6
+],
+"yaw": 90.0
+},
+"interni_03": {
+"zona": "interni",
+"carica": "interni",
+"stato": "viva",
+"pos": [
+-1.25,
+1.6,
+39.6
+],
+"yaw": 90.0
+},
+"interni_04": {
+"zona": "interni",
+"carica": "interni",
+"stato": "viva",
+"pos": [
+-2.87,
+1.6,
+37.07
+],
+"yaw": -13.0
+},
+"interni_05": {
+"zona": "interni",
+"carica": "interni",
+"stato": "viva",
+"pos": [
+-1.64,
+1.6,
+34.28
+],
+"yaw": -26.0
+},
+"interni_06": {
+"zona": "interni",
+"carica": "interni",
+"stato": "viva",
+"pos": [
+0.71,
+1.6,
+32.4
+],
+"yaw": -91.0
+},
+"interni_07": {
+"zona": "interni",
+"carica": "interni",
+"stato": "viva",
+"pos": [
+-0.44,
+1.6,
+29.59
+],
+"yaw": -0.0
+},
+"interni_08": {
+"zona": "interni",
+"carica": "interni",
+"stato": "viva",
+"pos": [
+-0.04,
+1.61,
+26.57
+],
+"yaw": -6.0
+},
+"interni_09": {
+"zona": "interni",
+"carica": "interni",
+"stato": "viva",
+"pos": [
+0.0,
+1.6,
+23.57
+],
+"yaw": 0.0
+},
+"sala_01": {
+"zona": "sala",
+"carica": "sala",
+"stato": "viva",
+"pos": [
+-0.0,
+1.6,
+17.57
+],
+"yaw": -0.0
+},
+"sala_02": {
+"zona": "sala",
+"carica": "sala",
+"stato": "viva",
+"pos": [
+-0.0,
+1.6,
+14.56
+],
+"yaw": -0.0
+},
+"sala_ingresso": {
+"zona": "sala",
+"carica": "sala",
+"stato": "viva",
+"pos": [
+0,
+1.6,
+18.6
+],
+"yaw": 0,
+"cartolina": true,
+"pitch": -3
+},
+"sala_03": {
+"zona": "sala",
+"carica": "sala",
+"stato": "viva",
+"pos": [
+-9,
+1.6,
+13
+],
+"yaw": -40
+},
+"sala_04": {
+"zona": "sala",
+"carica": "sala",
+"stato": "viva",
+"pos": [
+9,
+1.6,
+13
+],
+"yaw": 40
+},
+"sala_05": {
+"zona": "sala",
+"carica": "sala",
+"stato": "viva",
+"pos": [
+-17,
+1.6,
+6
+],
+"yaw": -60
+},
+"sala_06": {
+"zona": "sala",
+"carica": "sala",
+"stato": "viva",
+"pos": [
+-10,
+1.6,
+-12
+],
+"yaw": -120
+},
+"sala_07": {
+"zona": "sala",
+"carica": "sala",
+"stato": "viva",
+"pos": [
+10,
+1.6,
+-12
+],
+"yaw": 120
+},
+"sala_ingresso_lampo": {
+"zona": "sala",
+"carica": "sala",
+"stato": "lampo",
+"pos": [
+0,
+1.6,
+18.6
+],
+"yaw": 0,
+"pitch": -3
+},
+"piscina_bordo": {
+"zona": "piscina",
+"carica": "sala",
+"stato": "viva",
+"pos": [
+0,
+1.6,
+9.5
+],
+"yaw": 0,
+"cartolina": true,
+"pitch": -15
+},
+"piscina_lato": {
+"zona": "piscina",
+"carica": "sala",
+"stato": "viva",
+"pos": [
+-8,
+1.6,
+0
+],
+"yaw": -90,
+"pitch": -15
+},
+"piscina_fondo": {
+"zona": "piscina",
+"carica": "sala",
+"stato": "viva",
+"pos": [
+0,
+-0.6,
+3.25
+],
+"yaw": 4
+},
+"pompe_01": {
+"zona": "pompe",
+"carica": "tecnici",
+"stato": "viva",
+"pos": [
+-0.25,
+-7.45,
+4.77
+],
+"yaw": 175.0
+},
+"pompe_02": {
+"zona": "pompe",
+"carica": "tecnici",
+"stato": "viva",
+"pos": [
+-0.3,
+-7.45,
+10.77
+],
+"yaw": -180.0
+},
+"pompe_03": {
+"zona": "pompe",
+"carica": "tecnici",
+"stato": "viva",
+"pos": [
+-0.3,
+-7.45,
+16.78
+],
+"yaw": -180.0
+},
+"pompe_04": {
+"zona": "pompe",
+"carica": "tecnici",
+"stato": "viva",
+"pos": [
+-0.07,
+-7.45,
+22.82
+],
+"yaw": -178.0
+},
+"pompe_05": {
+"zona": "pompe",
+"carica": "tecnici",
+"stato": "viva",
+"pos": [
+0.0,
+-7.45,
+28.87
+],
+"yaw": 180.0
+},
+"pompe_06": {
+"zona": "pompe",
+"carica": "tecnici",
+"stato": "viva",
+"pos": [
+1.92,
+-7.38,
+34.2
+],
+"yaw": -169.0,
+"cartolina": true
+},
+"pompe_07": {
+"zona": "pompe",
+"carica": "tecnici",
+"stato": "viva",
+"pos": [
+2.0,
+-7.45,
+40.24
+],
+"yaw": -180.0
+},
+"pompe_08": {
+"zona": "pompe",
+"carica": "tecnici",
+"stato": "viva",
+"pos": [
+-0.31,
+-7.45,
+45.51
+],
+"yaw": 137.0
+},
+"pompe_morta_1": {
+"zona": "pompe",
+"carica": "tecnici",
+"stato": "morta",
+"pos": [
+1.92,
+-7.38,
+34.2
+],
+"yaw": -169.0
+},
+"pompe_morta_2": {
+"zona": "pompe",
+"carica": "tecnici",
+"stato": "morta",
+"pos": [
+1.74,
+-7.45,
+43.26
+],
+"yaw": 144.0
+},
+"raccordo_01": {
+"zona": "raccordo",
+"carica": "tecnici",
+"stato": "morta",
+"pos": [
+-1.4,
+-7.45,
+51.31
+],
+"yaw": -180.0
+},
+"raccordo_02": {
+"zona": "raccordo",
+"carica": "tecnici",
+"stato": "morta",
+"pos": [
+3.27,
+-4.53,
+53.0
+],
+"yaw": -89.0
+},
+"raccordo_03": {
+"zona": "raccordo",
+"carica": "tecnici",
+"stato": "morta",
+"pos": [
+7.76,
+-2.55,
+50.56
+],
+"yaw": -1.0
+},
+"raccordo_04": {
+"zona": "raccordo",
+"carica": "tecnici",
+"stato": "morta",
+"pos": [
+5.83,
+-0.2,
+45.89
+],
+"yaw": 90.0
+},
+"raccordo_05": {
+"zona": "raccordo",
+"carica": "tecnici",
+"stato": "morta",
+"pos": [
+0.15,
+1.6,
+45.91
+],
+"yaw": 90.0
+},
+"raccordo_06": {
+"zona": "raccordo",
+"carica": "tecnici",
+"stato": "morta",
+"pos": [
+-28.59,
+1.6,
+37.93
+],
+"yaw": 179.0
+},
+"raccordo_07": {
+"zona": "raccordo",
+"carica": "tecnici",
+"stato": "morta",
+"pos": [
+-22.6,
+1.6,
+38.48
+],
+"yaw": -90.0,
+"cartolina": true
+},
+"raccordo_08": {
+"zona": "raccordo",
+"carica": "tecnici",
+"stato": "morta",
+"pos": [
+-16.6,
+1.6,
+38.45
+],
+"yaw": -90.0
+},
+"raccordo_09": {
+"zona": "raccordo",
+"carica": "tecnici",
+"stato": "morta",
+"pos": [
+-15.06,
+1.6,
+32.77
+],
+"yaw": -2.0
+},
+"corridoio_01": {
+"zona": "raccordo",
+"carica": "risalita",
+"stato": "morta",
+"pos": [
+5.2,
+-0.2,
+47.79
+],
+"yaw": 177.0
+},
+"corridoio_02": {
+"zona": "raccordo",
+"carica": "risalita",
+"stato": "morta",
+"pos": [
+0.11,
+-2.69,
+49.21
+],
+"yaw": 90.0
+},
+"corridoio_03": {
+"zona": "raccordo",
+"carica": "risalita",
+"stato": "morta",
+"pos": [
+-4.95,
+-3.8,
+51.23
+],
+"yaw": -180.0
+},
+"corridoio_04": {
+"zona": "raccordo",
+"carica": "risalita",
+"stato": "morta",
+"pos": [
+-4.92,
+-3.8,
+60.24
+],
+"yaw": -180.0,
+"cartolina": true
+},
+"corridoio_05": {
+"zona": "raccordo",
+"carica": "risalita",
+"stato": "morta",
+"pos": [
+-8.81,
+-3.8,
+67.12
+],
+"yaw": 133.0
+},
+"corridoio_06": {
+"zona": "raccordo",
+"carica": "risalita",
+"stato": "morta",
+"pos": [
+-17.75,
+-3.8,
+75.2
+],
+"yaw": 134.0
+},
+"corridoio_07": {
+"zona": "raccordo",
+"carica": "risalita",
+"stato": "morta",
+"pos": [
+-26.49,
+-3.8,
+83.49
+],
+"yaw": 137.0
+},
+"fiume_01": {
+"zona": "fiume",
+"carica": "risalita",
+"stato": "morta",
+"pos": [
+-32.09,
+-4.09,
+89.14
+],
+"yaw": -165.0
+},
+"fiume_02": {
+"zona": "fiume",
+"carica": "risalita",
+"stato": "morta",
+"pos": [
+-21.45,
+-4.06,
+91.92
+],
+"yaw": -99.0
+},
+"fiume_03": {
+"zona": "fiume",
+"carica": "risalita",
+"stato": "morta",
+"pos": [
+-13.24,
+-4.11,
+101.83
+],
+"yaw": 178.0,
+"cartolina": true
+},
+"fiume_04": {
+"zona": "fiume",
+"carica": "risalita",
+"stato": "morta",
+"pos": [
+-25.76,
+-4.05,
+114.15
+],
+"yaw": 112.0
+},
+"fiume_05": {
+"zona": "fiume",
+"carica": "risalita",
+"stato": "morta",
+"pos": [
+-43.38,
+-4.09,
+114.5
+],
+"yaw": 69.0
+},
+"fiume_06": {
+"zona": "fiume",
+"carica": "risalita",
+"stato": "morta",
+"pos": [
+-56.49,
+-4.13,
+102.72
+],
+"yaw": 27.0
+},
+"fiume_07": {
+"zona": "fiume",
+"carica": "risalita",
+"stato": "morta",
+"pos": [
+-58.01,
+-4.06,
+85.17
+],
+"yaw": -16.0
+},
+"fiume_08": {
+"zona": "fiume",
+"carica": "risalita",
+"stato": "morta",
+"pos": [
+-47.15,
+-4.07,
+71.3
+],
+"yaw": -60.0
+},
+"fiume_09": {
+"zona": "fiume",
+"carica": "risalita",
+"stato": "morta",
+"pos": [
+-35.0,
+-4.1,
+65.09
+],
+"yaw": -0.0
+},
+"infermeria_01": {
+"zona": "infermeria",
+"carica": "risalita",
+"stato": "morta",
+"pos": [
+-35.0,
+-3.8,
+51.75
+],
+"yaw": -0.0
+},
+"infermeria_02": {
+"zona": "infermeria",
+"carica": "risalita",
+"stato": "morta",
+"pos": [
+-35.0,
+-3.8,
+48.75
+],
+"yaw": -0.0
+},
+"infermeria_03": {
+"zona": "infermeria",
+"carica": "risalita",
+"stato": "morta",
+"pos": [
+-35.46,
+-3.8,
+45.76
+],
+"yaw": 47.0,
+"cartolina": true
+},
+"infermeria_04": {
+"zona": "infermeria",
+"carica": "risalita",
+"stato": "morta",
+"pos": [
+-37.66,
+-3.8,
+43.65
+],
+"yaw": 42.0
+},
+"infermeria_05": {
+"zona": "infermeria",
+"carica": "risalita",
+"stato": "morta",
+"pos": [
+-39.03,
+-3.8,
+40.95
+],
+"yaw": 64.0
+},
+"pozze_01": {
+"zona": "pozze",
+"carica": "risalita",
+"stato": "morta",
+"pos": [
+-42.05,
+-3.8,
+40.8
+],
+"yaw": 44.0
+},
+"pozze_02": {
+"zona": "pozze",
+"carica": "risalita",
+"stato": "morta",
+"pos": [
+-42.22,
+-3.8,
+37.79
+],
+"yaw": -0.0,
+"cartolina": true
+},
+"pozze_03": {
+"zona": "pozze",
+"carica": "risalita",
+"stato": "morta",
+"pos": [
+-42.2,
+-3.8,
+34.79
+],
+"yaw": -0.0
+},
+"pozze_04": {
+"zona": "pozze",
+"carica": "risalita",
+"stato": "morta",
+"pos": [
+-40.45,
+-3.8,
+32.31
+],
+"yaw": -15.0
+},
+"scala_01": {
+"zona": "infermeria",
+"carica": "risalita",
+"stato": "morta",
+"pos": [
+-37.72,
+-2.58,
+32.06
+],
+"yaw": -90.0
+},
+"scala_02": {
+"zona": "infermeria",
+"carica": "risalita",
+"stato": "morta",
+"pos": [
+-32.24,
+-0.02,
+32.08
+],
+"yaw": -90.0
+},
+"sala_buio_01": {
+"zona": "sala_buio",
+"carica": "acquari",
+"stato": "morta",
+"pos": [
+-15.51,
+1.6,
+23.72
+],
+"yaw": 14.0
+},
+"sala_buio_02": {
+"zona": "sala_buio",
+"carica": "acquari",
+"stato": "morta",
+"pos": [
+-15.0,
+1.6,
+17.74
+],
+"yaw": 0.0
+},
+"sala_buio_03": {
+"zona": "sala_buio",
+"carica": "acquari",
+"stato": "morta",
+"pos": [
+-16.53,
+1.6,
+12.06
+],
+"yaw": 72.0
+},
+"sala_buio_04": {
+"zona": "sala_buio",
+"carica": "acquari",
+"stato": "morta",
+"pos": [
+-18.3,
+1.6,
+6.63
+],
+"yaw": -0.0
+},
+"sala_buio_05": {
+"zona": "sala_buio",
+"carica": "acquari",
+"stato": "morta",
+"pos": [
+-18.3,
+1.6,
+0.63
+],
+"yaw": -0.0
+},
+"sala_buio_06": {
+"zona": "sala_buio",
+"carica": "acquari",
+"stato": "morta",
+"pos": [
+-14.28,
+1.6,
+-3.78
+],
+"yaw": -51.0
+},
+"sala_buio_ingresso": {
+"zona": "sala_buio",
+"carica": "sala",
+"stato": "morta",
+"pos": [
+0,
+1.6,
+18.6
+],
+"yaw": 0,
+"cartolina": true,
+"pitch": -3
+},
+"sala_buio_ovest": {
+"zona": "sala_buio",
+"carica": "sala",
+"stato": "morta",
+"pos": [
+-17,
+1.6,
+6
+],
+"yaw": -60
+},
+"acquari_01": {
+"zona": "acquari",
+"carica": "acquari",
+"stato": "morta",
+"pos": [
+-8.31,
+1.6,
+-4.84
+],
+"yaw": -15.0
+},
+"acquari_02": {
+"zona": "acquari",
+"carica": "acquari",
+"stato": "morta",
+"pos": [
+-8.3,
+1.6,
+-10.9
+],
+"yaw": -0.0
+},
+"acquari_03": {
+"zona": "acquari",
+"carica": "acquari",
+"stato": "morta",
+"pos": [
+-2.94,
+1.58,
+-12.77
+],
+"yaw": -90.0
+},
+"acquari_04": {
+"zona": "acquari",
+"carica": "acquari",
+"stato": "morta",
+"pos": [
+6.07,
+1.58,
+-12.75
+],
+"yaw": -90.0
+},
+"acquari_05": {
+"zona": "acquari",
+"carica": "acquari",
+"stato": "morta",
+"pos": [
+12.04,
+1.6,
+-13.47
+],
+"yaw": -80.0,
+"cartolina": true
+},
+"acquari_06": {
+"zona": "acquari",
+"carica": "acquari",
+"stato": "morta",
+"pos": [
+15.03,
+1.6,
+-14.07
+],
+"yaw": -66.0
+},
+"torre_01": {
+"zona": "torre",
+"carica": "torre",
+"stato": "morta",
+"pos": [
+22.4,
+1.6,
+-15
+],
+"yaw": -68,
+"cartolina": true,
+"pitch": -20
+},
+"torre_02": {
+"zona": "torre",
+"carica": "torre",
+"stato": "morta",
+"pos": [
+37.5,
+-1.4,
+-19
+],
+"yaw": -163,
+"pitch": -10
+},
+"torre_03": {
+"zona": "torre",
+"carica": "torre",
+"stato": "morta",
+"pos": [
+35,
+-4.4,
+-8.5
+],
+"yaw": 107,
+"pitch": -10
+},
+"torre_04": {
+"zona": "torre",
+"carica": "torre",
+"stato": "morta",
+"pos": [
+24.6,
+-7.4,
+-11
+],
+"yaw": 21,
+"pitch": -10
+},
+"torre_05": {
+"zona": "torre",
+"carica": "torre",
+"stato": "morta",
+"pos": [
+27,
+-10.4,
+-21.4
+],
+"yaw": -69,
+"pitch": -10
+},
+"torre_06": {
+"zona": "torre",
+"carica": "torre",
+"stato": "morta",
+"pos": [
+37.4,
+-13.4,
+-19
+],
+"yaw": -159,
+"pitch": -10
+},
+"torre_07": {
+"zona": "torre",
+"carica": "torre",
+"stato": "morta",
+"pos": [
+37.9,
+-18.4,
+-14.8
+],
+"yaw": 88,
+"pitch": -10
+},
+"condotte_01": {
+"zona": "condotte",
+"carica": "inseguimento",
+"stato": "morta",
+"pos": [
+51.4,
+-21.0,
+-15
+],
+"yaw": -69,
+"pitch": -5
+},
+"condotte_02": {
+"zona": "condotte",
+"carica": "inseguimento",
+"stato": "morta",
+"pos": [
+57.6,
+-22.6,
+-17.7
+],
+"yaw": -41,
+"pitch": -5
+},
+"condotte_03": {
+"zona": "condotte",
+"carica": "inseguimento",
+"stato": "morta",
+"pos": [
+64,
+-24,
+-28.6
+],
+"yaw": -145,
+"cartolina": true,
+"pitch": -5
+},
+"condotte_04": {
+"zona": "condotte",
+"carica": "inseguimento",
+"stato": "morta",
+"pos": [
+71.6,
+-26.0,
+-16.7
+],
+"yaw": 169,
+"pitch": -5
+},
+"condotte_05": {
+"zona": "condotte",
+"carica": "inseguimento",
+"stato": "morta",
+"pos": [
+69.5,
+-27,
+-5
+],
+"yaw": 115,
+"pitch": -5
+},
+"condotte_06": {
+"zona": "condotte",
+"carica": "inseguimento",
+"stato": "morta",
+"pos": [
+60.4,
+-30.7,
+-8.5
+],
+"yaw": 102,
+"pitch": -5
+},
+"condotte_07": {
+"zona": "condotte",
+"carica": "inseguimento",
+"stato": "morta",
+"pos": [
+48.6,
+-32.4,
+-6.5
+],
+"yaw": 112,
+"pitch": -5
+},
+"condotte_08": {
+"zona": "condotte",
+"carica": "inseguimento",
+"stato": "morta",
+"pos": [
+44,
+-32.4,
+-4.4
+],
+"yaw": -66,
+"pitch": -5
+},
+"tunnel_01": {
+"zona": "tunnel",
+"carica": "sottomarino",
+"stato": "morta",
+"s": 4,
+"lato": -1,
+"yaw": 0
+},
+"tunnel_02": {
+"zona": "tunnel",
+"carica": "sottomarino",
+"stato": "morta",
+"s": 40,
+"lato": 1,
+"yaw": 0,
+"cartolina": true
+},
+"tunnel_03": {
+"zona": "tunnel",
+"carica": "sottomarino",
+"stato": "morta",
+"s": 90,
+"lato": -1,
+"yaw": 0
+},
+"tunnel_04": {
+"zona": "tunnel",
+"carica": "sottomarino",
+"stato": "morta",
+"s": 125,
+"lato": 1,
+"yaw": 0
+},
+"tunnel_05": {
+"zona": "tunnel",
+"carica": "sottomarino",
+"stato": "morta",
+"s": 160,
+"lato": -1,
+"yaw": 0
+},
+"tunnel_06": {
+"zona": "tunnel",
+"carica": "sottomarino",
+"stato": "morta",
+"s": 199,
+"lato": 1,
+"yaw": 0
+},
+"tunnel_07": {
+"zona": "tunnel",
+"carica": "sottomarino",
+"stato": "morta",
+"s": 262,
+"lato": -1,
+"yaw": 0
+},
+"tunnel_08": {
+"zona": "tunnel",
+"carica": "sottomarino",
+"stato": "morta",
+"s": 330,
+"lato": 1,
+"yaw": 0
+},
+"tunnel_09": {
+"zona": "tunnel",
+"carica": "sottomarino",
+"stato": "morta",
+"s": 400,
+"lato": -1,
+"yaw": 0
+},
+"tunnel_10": {
+"zona": "tunnel",
+"carica": "sottomarino",
+"stato": "morta",
+"s": 476,
+"lato": 1,
+"yaw": 0
+},
+"tunnel_11": {
+"zona": "tunnel",
+"carica": "sottomarino",
+"stato": "morta",
+"s": 538,
+"lato": -1,
+"yaw": 0
+}
+}

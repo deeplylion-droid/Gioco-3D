@@ -1,0 +1,17 @@
+{
+"_nota": "I tetti (docs/visione/reparti/ricerca.md, 3.5). Alzare un numero vuol dire cambiare una regola: si scrive chi l'ha deciso e quando in «firma». Li legge tests/test_tetti.gd sul diario di regia.",
+"firma": "direttore creativo, 24 dicembre 2026 (DECISIONI.md)",
+"tetti": {
+	"carica_di_fila": {"cosa": "la stessa carica nella fuga, di fila", "massimo": 2},
+	"pausa_nella_fuga": {"cosa": "secondi di fuga senza una pausa", "massimo": 180},
+	"fughe": {"cosa": "fughe, con un verbo diverso ciascuna", "massimo": 2},
+	"urli": {"cosa": "urlo in faccia (il tunnel non conta)", "massimo": 2},
+	"copiati": {"cosa": "enigmi risolti copiando un foglio", "massimo": 2},
+	"colore": {"cosa": "enigmi sul colore, dove la forma non basta", "massimo": 2},
+	"colpisci": {"cosa": "«colpisci e si apre»", "massimo": 8},
+	"famiglie_colpisci": {"cosa": "famiglie di bersagli «colpisci e si apre»", "massimo": 4},
+	"nascondino": {"cosa": "zone dove ci si nasconde per forza", "massimo": 2},
+	"regole_vicine": {"cosa": "regole nuove a meno di 10 minuti dalla precedente", "massimo": 0},
+	"regole_stanza": {"cosa": "regole nuove nella stessa stanza, la zona che ne ha di più", "massimo": 1}
+}
+}

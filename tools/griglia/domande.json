@@ -1,0 +1,483 @@
+{
+ "_nota": "Le trenta domande di docs/visione/reparti/ricerca.md, 3.1. tipo: S scatto, T test, G giocando. zone: le zone a cui si fa la domanda; «gioco» = una volta sola per tutto il gioco.",
+ "zone": [
+  "menu",
+  "risveglio",
+  "interni",
+  "sala",
+  "piscina",
+  "pompe",
+  "raccordo",
+  "fiume",
+  "infermeria",
+  "pozze",
+  "sala_buio",
+  "acquari",
+  "torre",
+  "condotte",
+  "tunnel",
+  "finale",
+  "lei",
+  "gioco"
+ ],
+ "domande": [
+  {
+   "n": 1,
+   "gruppo": "Luce",
+   "eliminatoria": false,
+   "tipo": "S",
+   "domanda": "In miniatura grigia si capisce che stanza è e dove si va?",
+   "quando": "giuria cieca 4 su 5 sulla cartolina; miniatura ≥ 40% in almeno 4 viste su 5",
+   "zone": [
+    "risveglio",
+    "interni",
+    "sala",
+    "piscina",
+    "pompe",
+    "raccordo",
+    "fiume",
+    "infermeria",
+    "pozze",
+    "sala_buio",
+    "acquari",
+    "torre",
+    "condotte",
+    "tunnel"
+   ],
+   "come": "giuria+misura"
+  },
+  {
+   "n": 2,
+   "gruppo": "Luce",
+   "eliminatoria": true,
+   "tipo": "S",
+   "domanda": "Il nero sta nei buchi e non sulle superfici?",
+   "quando": "classe L o B in ogni vista della strada, zero cieche",
+   "zone": [
+    "risveglio",
+    "interni",
+    "sala",
+    "piscina",
+    "pompe",
+    "raccordo",
+    "fiume",
+    "infermeria",
+    "pozze",
+    "sala_buio",
+    "acquari",
+    "torre",
+    "condotte",
+    "tunnel"
+   ],
+   "come": "misura"
+  },
+  {
+   "n": 3,
+   "gruppo": "Luce",
+   "eliminatoria": false,
+   "tipo": "S",
+   "domanda": "Ci sono almeno due tinte, e si vede da dove vengono?",
+   "quando": "in nessuna vista una tinta sola oltre l'85% dei colorati; una sorgente per luce",
+   "zone": [
+    "risveglio",
+    "interni",
+    "sala",
+    "piscina",
+    "pompe",
+    "raccordo",
+    "fiume",
+    "infermeria",
+    "pozze",
+    "sala_buio",
+    "acquari",
+    "torre",
+    "condotte",
+    "tunnel"
+   ],
+   "come": "misura+occhio"
+  },
+  {
+   "n": 4,
+   "gruppo": "Materia",
+   "eliminatoria": false,
+   "tipo": "S",
+   "domanda": "A 30 cm regge?",
+   "quando": "10 punti di texture per cm o mappa di dettaglio, rilievo in luce radente, nessuna cucitura",
+   "zone": [
+    "interni",
+    "sala",
+    "piscina",
+    "pompe",
+    "raccordo",
+    "fiume",
+    "infermeria",
+    "pozze",
+    "sala_buio",
+    "acquari",
+    "torre",
+    "condotte",
+    "tunnel"
+   ],
+   "come": "occhio"
+  },
+  {
+   "n": 5,
+   "gruppo": "Materia",
+   "eliminatoria": false,
+   "tipo": "S",
+   "domanda": "Nessuna macchia, vite o crepa si riconosce due volte nella stessa vista?",
+   "quando": "giuria cieca, 10 secondi a vista",
+   "zone": [
+    "interni",
+    "sala",
+    "piscina",
+    "pompe",
+    "raccordo",
+    "fiume",
+    "infermeria",
+    "pozze",
+    "sala_buio",
+    "acquari",
+    "torre",
+    "condotte",
+    "tunnel"
+   ],
+   "come": "giuria"
+  },
+  {
+   "n": 6,
+   "gruppo": "Materia",
+   "eliminatoria": false,
+   "tipo": "SG",
+   "domanda": "Ferro, vetro, gomma, stoffa si distinguono a occhio e a orecchio?",
+   "quando": "quattro riflessi e quattro suoni diversi, sotto il passo e sotto il getto",
+   "zone": [
+    "gioco"
+   ],
+   "come": "occhio"
+  },
+  {
+   "n": 7,
+   "gruppo": "Acqua",
+   "eliminatoria": false,
+   "tipo": "S",
+   "domanda": "È la cosa più bella dell'inquadratura?",
+   "quando": "nello stesso scatto: lampada spezzata nel riflesso, fondo che si perde, bordo bagnato",
+   "zone": [
+    "piscina",
+    "pompe",
+    "fiume",
+    "pozze",
+    "sala_buio",
+    "torre",
+    "condotte",
+    "tunnel"
+   ],
+   "come": "giuria+occhio"
+  },
+  {
+   "n": 8,
+   "gruppo": "Acqua",
+   "eliminatoria": true,
+   "tipo": "G",
+   "domanda": "In due secondi, muta, dice calma, lei c'è, lei arriva?",
+   "quando": "tre filmati, cinque persone, 13 risposte giuste su 15",
+   "zone": [
+    "gioco"
+   ],
+   "come": "persone"
+  },
+  {
+   "n": 9,
+   "gruppo": "Acqua",
+   "eliminatoria": false,
+   "tipo": "SG",
+   "domanda": "Ti resta addosso dieci secondi quando esci?",
+   "quando": "gocce, impronte, passi, mani",
+   "zone": [
+    "gioco"
+   ],
+   "come": "occhio"
+  },
+  {
+   "n": 10,
+   "gruppo": "Lei e i bambini",
+   "eliminatoria": false,
+   "tipo": "S",
+   "domanda": "La faccia regge dieci secondi a un metro?",
+   "quando": "banco 3.6: un riflesso sopra 90 nell'iride in ogni luce, pelle a tre scale, viva 3% dei punti in mezzo secondo, bambola zero",
+   "zone": [
+    "lei"
+   ],
+   "come": "banco"
+  },
+  {
+   "n": 11,
+   "gruppo": "Lei e i bambini",
+   "eliminatoria": false,
+   "tipo": "S",
+   "domanda": "In controluce a 15 m la riconosci in mezzo secondo?",
+   "quando": "sagoma nera, 4 su 5; almeno 8 punti di stacco dal fondo",
+   "zone": [
+    "lei",
+    "risveglio",
+    "sala",
+    "raccordo",
+    "fiume",
+    "infermeria",
+    "acquari",
+    "condotte",
+    "tunnel",
+    "finale"
+   ],
+   "come": "giuria+misura"
+  },
+  {
+   "n": 12,
+   "gruppo": "Lei e i bambini",
+   "eliminatoria": false,
+   "tipo": "G",
+   "domanda": "Prima di fare paura fa una cosa gentile?",
+   "quando": "un gesto di cura per incontro, mai lo stesso",
+   "zone": [
+    "sala",
+    "pompe",
+    "raccordo",
+    "pozze",
+    "sala_buio",
+    "condotte",
+    "tunnel"
+   ],
+   "come": "persone"
+  },
+  {
+   "n": 13,
+   "gruppo": "Movimento",
+   "eliminatoria": false,
+   "tipo": "T",
+   "domanda": "Viva non è mai ferma, bambola non si muove mai?",
+   "quando": "viva: 5 ossa oltre 1 cm in mezzo secondo; bambola: zero; nessun ciclo sotto i 20 s",
+   "zone": [
+    "lei"
+   ],
+   "come": "test"
+  },
+  {
+   "n": 14,
+   "gruppo": "Movimento",
+   "eliminatoria": true,
+   "tipo": "T",
+   "domanda": "Mani, piedi, tentacoli e cose toccano davvero?",
+   "quando": "controllo di posizionamento verde, meno di 1 cm dentro, piedi che scivolano meno di 2",
+   "zone": [
+    "risveglio",
+    "interni",
+    "sala",
+    "piscina",
+    "pompe",
+    "raccordo",
+    "fiume",
+    "infermeria",
+    "pozze",
+    "sala_buio",
+    "acquari",
+    "torre",
+    "condotte",
+    "tunnel"
+   ],
+   "come": "test+ravvicinati"
+  },
+  {
+   "n": 15,
+   "gruppo": "Movimento",
+   "eliminatoria": false,
+   "tipo": "T",
+   "domanda": "Risponde in meno di due decimi?",
+   "quando": "getto, luce, rumore, sguardo: primo movimento entro 0,2 s",
+   "zone": [
+    "gioco"
+   ],
+   "come": "test"
+  },
+  {
+   "n": 16,
+   "gruppo": "Suono",
+   "eliminatoria": false,
+   "tipo": "T",
+   "domanda": "C'è silenzio vero?",
+   "quando": "almeno 15 minuti in tutto, uno da 60 s, 30 LU dal silenzio al colpo",
+   "zone": [
+    "gioco"
+   ],
+   "come": "test"
+  },
+  {
+   "n": 17,
+   "gruppo": "Suono",
+   "eliminatoria": false,
+   "tipo": "G",
+   "domanda": "A occhi chiusi sai dov'è l'acqua e dov'è lei?",
+   "quando": "in cuffia, 6 su 8",
+   "zone": [
+    "gioco"
+   ],
+   "come": "persone"
+  },
+  {
+   "n": 18,
+   "gruppo": "Suono",
+   "eliminatoria": false,
+   "tipo": "T",
+   "domanda": "Nessun suono si riconosce come già sentito?",
+   "quando": "5 varianti per quello che torna, mai lo stesso file in 20 s",
+   "zone": [
+    "gioco"
+   ],
+   "come": "test"
+  },
+  {
+   "n": 19,
+   "gruppo": "Ritmo",
+   "eliminatoria": false,
+   "tipo": "T",
+   "domanda": "Mai 4 minuti senza una cosa nuova, mai 15 senza riposo?",
+   "quando": "diario di regia",
+   "zone": [
+    "gioco"
+   ],
+   "come": "test"
+  },
+  {
+   "n": 20,
+   "gruppo": "Ritmo",
+   "eliminatoria": true,
+   "tipo": "T",
+   "domanda": "Niente spaventa due volte nello stesso modo?",
+   "quando": "i tetti (3.5): test_tetti.gd",
+   "zone": [
+    "gioco"
+   ],
+   "come": "test"
+  },
+  {
+   "n": 21,
+   "gruppo": "Ritmo",
+   "eliminatoria": true,
+   "tipo": "T",
+   "domanda": "Dopo la morte giochi entro 5 secondi e rifai meno di 60?",
+   "quando": "cronometro a ogni checkpoint; 30 nelle fughe",
+   "zone": [
+    "gioco"
+   ],
+   "come": "test"
+  },
+  {
+   "n": 22,
+   "gruppo": "Schermo",
+   "eliminatoria": false,
+   "tipo": "G",
+   "domanda": "Si gioca dieci minuti senza leggere una parola?",
+   "quando": "filmato senza testo",
+   "zone": [
+    "gioco"
+   ],
+   "come": "persone"
+  },
+  {
+   "n": 23,
+   "gruppo": "Schermo",
+   "eliminatoria": false,
+   "tipo": "ST",
+   "domanda": "Ogni schermata è dello stesso gioco?",
+   "quando": "un carattere, una materia, zero grigi di serie, zero «provvisorio», contrasto 4,5:1",
+   "zone": [
+    "gioco"
+   ],
+   "come": "occhio+test"
+  },
+  {
+   "n": 24,
+   "gruppo": "Schermo",
+   "eliminatoria": false,
+   "tipo": "T",
+   "domanda": "Ci gioca chi ha la nausea, chi confonde i colori, chi non sente?",
+   "quando": "campo visivo, movimento a zero, lampi ridotti ovunque, didascalie, tasti da cambiare",
+   "zone": [
+    "gioco"
+   ],
+   "come": "test"
+  },
+  {
+   "n": 25,
+   "gruppo": "Apertura",
+   "eliminatoria": false,
+   "tipo": "T",
+   "domanda": "Da «Nuova partita» al primo passo mai un caricamento?",
+   "quando": "nessun nero oltre 0,6 s, nessuna barra",
+   "zone": [
+    "risveglio"
+   ],
+   "come": "test"
+  },
+  {
+   "n": 26,
+   "gruppo": "Apertura",
+   "eliminatoria": true,
+   "tipo": "G",
+   "domanda": "Entro 10 minuti hai avuto una meraviglia, una paura e un gesto d'acqua solo nostro?",
+   "quando": "4 persone su 5 ne raccontano una senza domande",
+   "zone": [
+    "gioco"
+   ],
+   "come": "persone"
+  },
+  {
+   "n": 27,
+   "gruppo": "Apertura",
+   "eliminatoria": false,
+   "tipo": "G",
+   "domanda": "Dopo 15 minuti sai dire in una frase che gioco è?",
+   "quando": "4 su 5 dicono «acqua» e «lei»",
+   "zone": [
+    "gioco"
+   ],
+   "come": "persone"
+  },
+  {
+   "n": 28,
+   "gruppo": "Menu",
+   "eliminatoria": false,
+   "tipo": "S",
+   "domanda": "Se non tocchi niente per 40 secondi, succede qualcosa?",
+   "quando": "tre cambiamenti, l'ultimo riguarda te",
+   "zone": [
+    "menu"
+   ],
+   "come": "occhio"
+  },
+  {
+   "n": 29,
+   "gruppo": "Menu",
+   "eliminatoria": false,
+   "tipo": "T",
+   "domanda": "È la prima scena del gioco?",
+   "quando": "dal clic al corridoio senza stacchi; si ricorda di ieri",
+   "zone": [
+    "menu"
+   ],
+   "come": "test"
+  },
+  {
+   "n": 30,
+   "gruppo": "Menu",
+   "eliminatoria": false,
+   "tipo": "S",
+   "domanda": "Il fermo immagine è una copertina?",
+   "quando": "a 231×87 si riconoscono lei e il titolo, 5 su 5",
+   "zone": [
+    "menu"
+   ],
+   "come": "giuria"
+  }
+ ]
+}

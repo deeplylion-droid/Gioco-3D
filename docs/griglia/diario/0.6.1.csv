@@ -1,0 +1,45 @@
+# Il diario della 0.6.1, RICOSTRUITO a mano dal codice e dai documenti (il Regista non c'era): non è una partita camminata.
+# Da meccaniche.md: 13 bersagli obbligati. Da GDD, analisi del 15 novembre: tre enigmi su sei sui colori, metà copiando un foglio.
+# Da regista.md: nel tunnel la stessa carica 8-12 volte di fila (qui 9). Tre prese: una partita con pochi errori; ogni presa urla.
+# I minuti: docs/collaudo/durata_0601.md (ramo lavoro/collaudo-0500), prima partita da circa 45-55 minuti: stime.
+# t;zona;tipo;id;famiglia
+60;risveglio;urlo;squalo;
+240;interni;regola;getto;
+300;interni;colpisci;tornello;pulsante
+360;interni;colpisci;saracinesca;turbina
+540;piscina;enigma;giocattoli;copiato+colore
+660;piscina;colpisci;scarico;pulsante
+720;piscina;colpisci;botola;pulsante
+840;pompe;enigma;pompe;forma
+960;pompe;colpisci;leva;leva
+1020;pompe;regola;lei_nell_acqua;
+1260;fiume;enigma;paratie;forma
+1290;fiume;colpisci;disco_1;disco
+1320;fiume;regola;squalo_fiume;
+1380;fiume;colpisci;disco_2;disco
+1500;infermeria;colpisci;pulsantone;pulsante
+1680;infermeria;enigma;cassaforte;copiato
+1800;pozze;regola;pozze;
+1920;pozze;enigma;pozze;copiato+colore
+1950;pozze;urlo;presa_1;
+2160;sala_buio;urlo;presa_2;
+2400;acquari;enigma;acquari;colore
+2580;torre;colpisci;getto_1;disco
+2640;torre;colpisci;getto_2;disco
+2700;condotte;fuga;condotte;corri
+2760;condotte;colpisci;paratia_1;paratia
+2820;condotte;colpisci;paratia_2;paratia
+2880;condotte;colpisci;paratia_3;paratia
+3030;condotte;fuga_fine;condotte;
+3060;tunnel;fuga;tunnel;corri
+3084;tunnel;carica;1;dritta
+3102;tunnel;carica;2;dritta
+3120;tunnel;carica;3;dritta
+3138;tunnel;carica;4;dritta
+3156;tunnel;carica;5;dritta
+3174;tunnel;carica;6;dritta
+3180;tunnel;urlo;presa_3;
+3192;tunnel;carica;7;dritta
+3210;tunnel;carica;8;dritta
+3228;tunnel;carica;9;dritta
+3300;tunnel;fuga_fine;tunnel;
