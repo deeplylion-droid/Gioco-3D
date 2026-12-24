@@ -26,6 +26,7 @@ const PALMA_DRITTA := Vector3(9.3, 0.0, -10.4)
 const PISCINA := Rect2(-7.0, -13.2, 14.0, 18.2)
 const PELO := -0.14
 const RIVA := -12.65             # dove l'acqua finisce sulla spiaggia (z)
+const RIVA_MURO := -11.85        # fin dove si entra coi piedi: la strada della spiaggia (z -12,75) resta libera
 const BARCHE := 14
 
 @export var attivo := true
@@ -322,8 +323,8 @@ func _riva() -> void:
 	var x0 := PISCINA.position.x
 	var x1 := PISCINA.end.x
 	var z1 := PISCINA.end.y
-	for b in [[Vector3((x0 + x1) * 0.5, 0.5, z1), Vector3(x1 - x0, 1.6, 0.1)], [Vector3((x0 + x1) * 0.5, 0.5, RIVA - 0.1), Vector3(x1 - x0, 1.6, 0.1)],
-			[Vector3(x0, 0.5, (z1 + RIVA) * 0.5), Vector3(0.1, 1.6, z1 - RIVA)], [Vector3(x1, 0.5, (z1 + RIVA) * 0.5), Vector3(0.1, 1.6, z1 - RIVA)]]:
+	for b in [[Vector3((x0 + x1) * 0.5, 0.5, z1), Vector3(x1 - x0, 1.6, 0.1)], [Vector3((x0 + x1) * 0.5, 0.5, RIVA_MURO), Vector3(x1 - x0, 1.6, 0.1)],
+			[Vector3(x0, 0.5, (z1 + RIVA_MURO) * 0.5), Vector3(0.1, 1.6, z1 - RIVA_MURO)], [Vector3(x1, 0.5, (z1 + RIVA_MURO) * 0.5), Vector3(0.1, 1.6, z1 - RIVA_MURO)]]:
 		var f := CollisionShape3D.new()
 		var s := BoxShape3D.new()
 		s.size = b[1]

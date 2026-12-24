@@ -10,7 +10,7 @@ extends Node
 ## aperta), lampo, buio (dopo il blackout, fra due respiri), respiro, attenta (sta per uscire), occhio1..occhio5; con
 ## respiro@1.2 il respiro al suo secondo 1,2.
 ## Opzioni, separate da virgola: prima (la 0.6.1: Campana.attiva falsa), basso | medio | alto, sguardo=<fotogrammi di attesa>,
-## leggero (senza rimbalzo né riflessi: per gli oggetti), senzalei, regia (la nebbia di profondità e il fuoco chiesti alla squadra luce, finché non arrivano).
+## leggero (senza rimbalzo né riflessi: per gli oggetti), senzalei, acquari (l'enigma, pieno), regia (la nebbia di profondità e il fuoco chiesti alla squadra luce, finché non arrivano).
 
 const BANCO := "res://tests/banco_sala_tmp.tscn"
 ## Le cose più piccole di così (m) non si accendono: non si vedono e costano.
@@ -59,11 +59,24 @@ func _run() -> void:
 		for k in ["gi", "ssr", "ssil", "ssao"]:
 			Grafica.imposta(k, 0)
 	radice = (load(BANCO) as PackedScene).instantiate()
+	if not opzioni.has("prima"):
+		dico("dieta: %s" % str(DietaSala.applica(radice)))
 	dico("materiali unificati: %d" % UnificaMateriali.unifica(radice))
 	look = radice.get_node(^"LuciSala")
 	if opzioni.has("leggero"):
 		look.crea_gi = false
 		look.crea_sonde = false
+	if opzioni.has("acquari"):
+		var g := Node3D.new()
+		g.name = "Gioco"
+		radice.add_child(g)
+		var e := (load("res://scenes/sala/enigma_acquari.tscn") as PackedScene).instantiate()
+		e.name = "EnigmaAcquari"
+		g.add_child(e)
+		var v := Node3D.new()
+		v.set_script(load("res://scripts/game/vetrate.gd"))
+		g.add_child(v)
+		e.ready.connect(func() -> void: e.call(&"_mostra", true))
 	if opzioni.has("senzalei"):
 		radice.get_node(^"Vasca/Medusa").free()
 	var we := WorldEnvironment.new()

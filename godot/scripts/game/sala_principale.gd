@@ -127,6 +127,7 @@ func _nebbia_viola() -> void:
 
 func _ready() -> void:
 	# Prima del primo frame: meno varianti di shader, a parità di aspetto (UnificaMateriali).
+	DietaSala.applica(get_node_or_null(^"Sala"))
 	UnificaMateriali.unifica(self)
 	_setup_hall()
 	_nebbia_viola()
