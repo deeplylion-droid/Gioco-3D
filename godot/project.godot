@@ -32,6 +32,8 @@ GameState="*res://scripts/game/game_state.gd"
 Audio="*res://addons/audio/audio.gd"
 Regista="*res://scripts/regia/regista.gd"
 LuciBianche="*res://scripts/game/luci_bianche.gd"
+LuceDiLei="*res://scripts/luce/luce_di_lei.gd"
+RegiaLuce="*res://scripts/luce/regia_luce.gd"
 
 [display]
 
@@ -43,6 +45,7 @@ window/stretch/aspect="expand"
 [gioco]
 
 luci_bianche=0.4
+buio=1.0
 
 [input]
 
@@ -193,6 +196,18 @@ rendering_device/d3d12/max_resource_descriptors=524288
 
 [shader_globals]
 
+lei_battito={
+"type": "float",
+"value": 0.0
+}
+lei_dove={
+"type": "vec4",
+"value": Vector4(0, 0, 0, 0)
+}
+lei_rosa={
+"type": "vec3",
+"value": Vector3(1, 0.17, 0.52)
+}
 water_time={
 "type": "float",
 "value": 0.0

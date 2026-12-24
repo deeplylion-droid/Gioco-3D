@@ -229,6 +229,10 @@ jobs:
         if: steps.progetto.outputs.presente == 'si'
         run: godot --headless --path godot --fixed-fps 60 --script res://tests/run.gd -- res://tests/test_zona_nebbia.gd
 
+      - name: Banco luci, cuore di lei, ruoli delle luci
+        if: steps.progetto.outputs.presente == 'si'
+        run: godot --headless --path godot --fixed-fps 60 --script res://tests/run.gd -- res://tests/test_regia_luce.gd
+
       - name: Test dello spot VHS (lettore, audio ai tempi, salto tenendo premuto)
         if: steps.progetto.outputs.presente == 'si'
         run: godot --headless --path godot --fixed-fps 60 --script res://tests/run.gd -- res://tests/spot/test_lettore_spot.gd
