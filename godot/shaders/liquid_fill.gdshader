@@ -15,9 +15,13 @@ uniform float opacita_min = 0.0;
 // Lo sciabordio: pendenza del pelo (x, z del mondo) attorno a un centro (x, z del mondo). A zero il pelo è orizzontale.
 uniform vec4 pelo = vec4(0.0);
 
+// La profondità schiacciata della lancia in mano (LanceRig.CLIP_VICINO).
+uniform float clip_vicino = 0.35;
+
 varying float world_y;
 
 void vertex() {
+	Z_CLIP_SCALE = clip_vicino;
 	vec3 m = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
 	world_y = m.y - dot(m.xz - pelo.zw, pelo.xy);
 }

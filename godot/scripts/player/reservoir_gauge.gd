@@ -80,6 +80,8 @@ static func materiale_plastica(colore: Color) -> StandardMaterial3D:
 	m.metallic_specular = 0.9
 	m.rim_enabled = true
 	m.rim = 0.4
+	m.use_z_clip_scale = true
+	m.z_clip_scale = LanceRig.CLIP_VICINO
 	return m
 
 
@@ -96,6 +98,8 @@ static func materiale_tappi() -> StandardMaterial3D:
 	var m := StandardMaterial3D.new()
 	m.albedo_color = Color(0.98, 0.55, 0.12)
 	m.roughness = 0.45
+	m.use_z_clip_scale = true
+	m.z_clip_scale = LanceRig.CLIP_VICINO
 	return m
 
 
@@ -106,6 +110,8 @@ static func materiale_tacca(colore: Color) -> StandardMaterial3D:
 	m.emission = colore
 	m.emission_energy_multiplier = 0.4
 	m.roughness = 0.5
+	m.use_z_clip_scale = true
+	m.z_clip_scale = LanceRig.CLIP_VICINO
 	return m
 
 

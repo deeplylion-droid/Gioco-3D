@@ -34,9 +34,10 @@ func _run() -> void:
 	Game.pause_on_focus_loss = false
 	GameState.save_to_disk = false
 	Grafica.salva_su_disco = false
-	if a.size() > 3 and a[3] == "livello":
-		Grafica.applica_preset("alto")
-		get_tree().change_scene_to_file(LEVEL)
+	Engine.set_meta(&"precarica_torre_spento", true)
+	if a.size() > 3:
+		Grafica.applica_preset(a[4] if a.size() > 4 else "alto")
+		get_tree().change_scene_to_file(LEVEL if a[3] == "livello" else a[3])
 	else:
 		Grafica.applica_preset("basso")
 		_stanza()
@@ -55,14 +56,16 @@ func _run() -> void:
 	p.water_pack.set_equipped(true, false)
 	p.water_pack.set_tank_amount(14.0)
 	c = Corpo.di(p)
-	p.teleport(Vector3(0.0, 0.0, 2.0), 0.0, -0.05)
+	get_tree().paused = false
+	if a.size() <= 3:
+		p.teleport(Vector3(0.0, 0.0, 2.0), 0.0, -0.05)
 	await _frames(10)
 	var luce := "neutra"
 	var n := 0
 	for passo in a[2].split(","):
 		n += 1
 		var v := passo.split(":")
-		var nome := "%02d_%s_%s" % [n, luce, passo.replace(":", "-")]
+		var nome := "%02d_%s_%s" % [n, luce, passo.replace(":", "-").replace(";", "_")]
 		match v[0]:
 			"luce":
 				luce = v[1]
@@ -96,6 +99,15 @@ func _run() -> void:
 				c.mano(0).posa(StringName(v[1]))
 				await _frames(40)
 				await _scatto(nome)
+			"vista":
+				var q := v[1].split_floats(";")
+				p.teleport(Vector3(q[0], q[1], q[2]), 0.0, 0.0)
+				p.look_at_point(Vector3(q[3], q[4], q[5]))
+				await _frames(20)
+			"ferma":
+				c.lancia(Corpo.Lancia.AUTO)
+				await _frames(100)
+				await _scatto(nome.substr(0, 12))
 			"bagnato":
 				c.bagnato = float(v[1])
 			"lascia":

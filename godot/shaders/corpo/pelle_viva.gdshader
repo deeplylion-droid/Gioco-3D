@@ -9,6 +9,7 @@ uniform sampler2D tex_colore : source_color, filter_linear_mipmap_anisotropic;
 uniform sampler2D tex_normali : hint_normal, filter_linear_mipmap_anisotropic;
 uniform sampler2D tex_orm : hint_default_white, filter_linear_mipmap_anisotropic;
 uniform sampler2D tex_segno : hint_default_black, filter_linear_mipmap;
+uniform vec3 tinta = vec3(0.90, 0.79, 0.73);
 uniform float bagnato : hint_range(0.0, 1.0) = 0.0;
 // Il segno: forza (0,04 a riposo, al più 1,2), fronte del battito lungo la mano (0 braccio, 1 dita), quanto batte.
 uniform float segno_forza = 0.04;
@@ -31,7 +32,7 @@ void fragment() {
 	vec4 s = texture(tex_segno, UV);
 	sottile = s.b;
 	float velo = bagnato * smoothstep(0.15, 0.75, bagnato + 0.25 * orm.b);
-	ALBEDO = col * mix(1.0, 0.86, velo);
+	ALBEDO = col * tinta * mix(1.0, 0.86, velo);
 	NORMAL_MAP = texture(tex_normali, UV).rgb;
 	NORMAL_MAP_DEPTH = mix(1.0, 0.72, velo);
 	ROUGHNESS = mix(orm.g, 0.17, velo * 0.85);

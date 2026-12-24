@@ -163,6 +163,7 @@ static func crea_materiali() -> Array[ShaderMaterial]:
 		m.set_shader_parameter(&"trama_scala", Vector2(95, 95) if k == 0 else Vector2(16, 26))
 		m.set_shader_parameter(&"trama_forza", 0.55 if k == 0 else 0.10)
 		m.set_shader_parameter(&"beve", 1.0 if k == 0 else 0.0)
+		m.set_shader_parameter(&"rovescio", 0.82 if k == 0 else 0.12)
 		out.append(m)
 	var nomi := ["pelle", "guanto", "manica"]
 	for k in 3:
@@ -170,6 +171,13 @@ static func crea_materiali() -> Array[ShaderMaterial]:
 		out[k].set_shader_parameter(&"tex_normali", load(MAT + nomi[k] + "_normali.png"))
 		out[k].set_shader_parameter(&"tex_orm", load(MAT + nomi[k] + "_orm.jpg"))
 	return out
+
+
+## Un materiale per shader, per il riscaldamento (RiscaldamentoShader). Le braccia poi sono sempre dentro la vista
+## (custom_aabb), quindi le loro pipeline con le ossa nascono dietro la schermata di caricamento.
+static func materiali_campione() -> Array[Material]:
+	var m := crea_materiali()
+	return [m[0], m[1]]
 
 
 func _vesti(b: BraccioMano, lato: int) -> void:

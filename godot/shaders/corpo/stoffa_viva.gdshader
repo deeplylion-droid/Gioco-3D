@@ -12,6 +12,8 @@ uniform float bagnato : hint_range(0.0, 1.0) = 0.0;
 // Quanto la stoffa beve: 1 il cotone, 0 la cerata (l'acqua ci scivola sopra).
 uniform float beve : hint_range(0.0, 1.0) = 1.0;
 uniform float ruvido = 1.0;
+// Il rovescio della stoffa: quasi nero dentro la manica, chiaro nell'orlo arrotolato del guanto.
+uniform float rovescio = 0.12;
 uniform float clip_vicino = 0.35;
 
 void vertex() {
@@ -35,7 +37,7 @@ void fragment() {
 	RIM = 0.25 * beve * (1.0 - velo);
 	RIM_TINT = 0.6;
 	if (!FRONT_FACING) {
-		ALBEDO *= 0.12;
-		SPECULAR = 0.1;
+		ALBEDO *= rovescio;
+		SPECULAR *= rovescio;
 	}
 }
