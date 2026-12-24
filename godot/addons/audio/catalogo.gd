@@ -385,6 +385,7 @@ const SUONI := {
 	&"tre_colpetti": ["res://audio/fiume/tre_colpetti.ogg"],
 	&"tre_colpi": ["res://audio/finale/tre_colpi.ogg"],
 	&"tubo_catodico_loop": ["res://audio/effetti/tubo_catodico_loop.ogg"],
+	&"tubo_colpo": ["res://audio/effetti/tubo_colpo.ogg"],
 	&"tuffo": ["res://audio/giocatore/tuffo.ogg"],
 	&"tuono_lontano": ["res://audio/ambiente/tuono_lontano_01.ogg", "res://audio/ambiente/tuono_lontano_02.ogg", "res://audio/ambiente/tuono_lontano_03.ogg"],
 	&"tuono_vicino": ["res://audio/ambiente/tuono_vicino_01.ogg", "res://audio/ambiente/tuono_vicino_02.ogg", "res://audio/ambiente/tuono_vicino_03.ogg"],

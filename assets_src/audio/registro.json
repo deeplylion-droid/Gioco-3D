@@ -9528,5 +9528,15 @@
   "nota": "",
   "lufs": -25.5,
   "lufs_max": -20.0
+ },
+ "effetti/tubo_colpo": {
+  "file": "res://audio/effetti/tubo_colpo.ogg",
+  "canali": 1,
+  "durata": 2.2,
+  "loop": false,
+  "fonte": "sintesi",
+  "nota": "qualcuno batte sul tubo, dall altra parte",
+  "lufs": -35.9,
+  "lufs_max": -23.0
  }
 }

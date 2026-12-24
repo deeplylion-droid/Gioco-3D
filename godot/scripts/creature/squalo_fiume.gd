@@ -29,11 +29,22 @@ const SHADER_BOCCA := preload("res://shaders/creature/bocca_squalo.gdshader")
 const SHADER_DENTI := preload("res://shaders/creature/denti_squalo.gdshader")
 const SHADER_SCIA_LUCE := preload("res://shaders/creature/scia_squalo_luce.gdshader")
 const SHADER_SCIA := preload("res://shaders/creature/scia_squalo.gdshader")
-## Le pose del bagnino per gli arrivi della squadra fiume ([method posa]; squalo_fiume.py, visione «bambini e squalo», 8): in piedi
-## con l'acqua alle ginocchia e la testa piegata, di spalle che si volta, a braccia aperte, la mano sul bordo della ciambella, le
-## unghie in cima alla chiusa. Dove cadono gli artigli è nel JSON ("mano").
-const POSE := {&"in_piedi": &"fiume_in_piedi", &"voltato": &"fiume_voltato", &"braccia_aperte": &"fiume_braccia_aperte",
-		&"mano": &"fiume_mano", &"unghie": &"fiume_unghie"}
+## Le pose del bagnino per gli arrivi della squadra fiume ([method posa]; squalo_fiume.py, visione «bambini e squalo», 8), coi nomi che
+## usa FiumeArrivi: di spalle che si volta, in piedi con l'acqua alle ginocchia e la testa piegata, a braccia aperte, le unghie in cima
+## alla chiusa. Per ognuna l'animazione e di quanto è girato rispetto al posto che gli danno (rad).
+const POSE := {&"in_piedi_spalle": [&"fiume_voltato", PI], &"in_piedi_fronte": [&"fiume_in_piedi", 0.0],
+		&"braccia_aperte": [&"fiume_braccia_aperte", 0.0], &"unghie_chiusa": [&"fiume_unghie", 0.0], &"mano": [&"fiume_mano", 0.0]}
+## Le pose che toccano qualcosa (la mano sul bordo, le unghie sulla chiusa) sono spente: negli scatti del 24 dicembre la mano resta
+## sospesa sopra la ciambella e le unghie non si leggono. Vero solo quando il collaudo le vede appoggiate.
+static var pose_a_contatto := false
+## Dove cadono gli artigli della sinistra, nello spazio dello squalo (+Z avanti, y sopra il pelo): dal JSON ("mano").
+const ARTIGLI_MANO := Vector3(0.655, 0.376, 1.271)
+const ARTIGLI_CHIUSA := Vector3(0.589, 1.708, 0.999)
+## La mano sul bordo: sale in tanto (s) da tanto sotto (m), e quando lascia scivola giù nello stesso modo.
+const MANO_SALE := 0.35
+const MANO_SOTTO := 0.75
+## Le unghie sulla chiusa restano almeno tanto (s), anche se la ciambella è già andata: si sentono i colpi, poi va giù.
+const UNGHIE_RESTANO := 4.5
 const SHADER_PALPEBRA := preload("res://shaders/creature/palpebra.gdshader")
 const FIRMA := preload("res://assets/models/mascotte/firma_squalo.png")
 const ANIM_NUOTA := &"fiume_nuota"
@@ -111,6 +122,13 @@ var _scia_attacco := 0.0
 var _pelle_mat: ShaderMaterial
 var _palpebra: ShaderMaterial
 var _respiro := 0.0
+## La posa di adesso (vuota: nuota), da quanto, dove, e se il posto viaggia con la ciambella (la mano).
+var _posa := &""
+var _posa_t := 0.0
+var _posa_dove := Transform3D.IDENTITY
+var _posa_segue := false
+## Da quanto se ne sta andando (s; negativo: resta).
+var _posa_via := -1.0
 var _cam_da := Transform3D.IDENTITY
 var _cam_locale := Transform3D.IDENTITY
 var _cam: Camera3D
@@ -251,6 +269,10 @@ func _physics_process(delta: float) -> void:
 
 ## Le branchie a tempo col fiato: un respiro ogni 2,2 s mentre segue, più corto quando accelera.
 func _process(delta: float) -> void:
+	if _posa != &"":
+		if _posa == &"unghie_chiusa" and _posa_t > UNGHIE_RESTANO and _posa_via < 0.0:
+			_posa_via = 0.0
+		_metti_in_posa(delta)
 	if _pelle_mat == null or squalo == null or not squalo.visible:
 		return
 	_respiro += delta / (2.2 if stato == Stato.SEGUE or stato == Stato.ASSENTE else 0.9)
@@ -259,19 +281,84 @@ func _process(delta: float) -> void:
 	_palpebra.set_shader_parameter(&"chiusa", smoothstep(0.0, 0.12, _t) if stato == Stato.MORSO else 0.0)
 
 
-## Mette lo squalo in una posa di [constant POSE] (per gli arrivi e la chiusa: lo sposta chi chiama, muovendo [member squalo]; l'origine
-## è sul pelo dell'acqua e lui guarda verso +Z). Falso se il modello non ce l'ha.
-func posa(nome: StringName, fusione := 0.0) -> bool:
-	var a: StringName = POSE.get(nome, nome)
-	if _anim == null or not _anim.has_animation(a):
+## In piedi nel buio, in una posa di [constant POSE], fermo in [param dove] (origine sul pelo, +Z verso chi guarda); con &"" torna a
+## nuotare, o sparisce se non stava seguendo. Finché è in posa si vede solo lì, anche se il fiume lo nasconde perché segue sott'acqua.
+## Falso se la posa non c'è.
+func posa(nome: StringName, dove := Transform3D.IDENTITY) -> bool:
+	if nome == &"":
+		if _posa == &"unghie_chiusa" and _posa_t < UNGHIE_RESTANO:
+			return true      # (se ne va da solo: vedi _process)
+		_fine_posa()
+		return true
+	if not pose_a_contatto and nome in [&"mano", &"unghie_chiusa"]:
+		_fine_posa()
 		return false
-	_anim.get_animation(a).loop_mode = Animation.LOOP_LINEAR
-	_anim.play(a, fusione)
-	squalo.visible = true
+	if not POSE.has(nome) or _anim == null or not _anim.has_animation(POSE[nome][0]):
+		return false
+	_posa = nome
+	_posa_t = 0.0
+	_posa_via = -1.0
+	_posa_segue = false
+	_posa_dove = Transform3D(dove.basis.rotated(Vector3.UP, POSE[nome][1]), dove.origin)
+	_anim.get_animation(POSE[nome][0]).loop_mode = Animation.LOOP_LINEAR
+	_anim.play(POSE[nome][0], 0.0)
+	_metti_in_posa(0.0)
 	return true
 
 
+## La mano sul bordo della ciambella (FiumeArrivi.Arrivo.MANO): [param dove] ha l'origine sul bordo e guarda (-Z) verso chi è seduto.
+## Gli artigli restano lì mentre la ciambella va.
+func arriva(come: int, dove: Transform3D) -> void:
+	if come != FiumeArrivi.Arrivo.MANO:
+		return
+	var b := Basis.looking_at(-dove.basis.z, Vector3.UP, true)
+	if posa(&"mano", Transform3D(b, dove.origin - b * ARTIGLI_MANO)) and _guida_ok():
+		_posa_segue = true
+		_posa_dove.origin -= guida.call(&"ciambella") as Vector3
+		_metti_in_posa(0.0)
+
+
+## La mano lascia il bordo e scivola giù.
+func lascia() -> void:
+	if _posa == &"mano" and _posa_via < 0.0:
+		_posa_via = 0.0
+
+
+func _metti_in_posa(delta: float) -> void:
+	_posa_t += delta
+	if _posa_via >= 0.0:
+		_posa_via += delta
+	var durata := MANO_SALE if _posa == &"mano" else 1.2
+	if (_posa_via > durata) or (_posa_segue and not _guida_ok()):
+		_fine_posa()
+		return
+	var t := _posa_dove
+	if _posa_segue:
+		t.origin += guida.call(&"ciambella") as Vector3
+		t.origin.y -= MANO_SOTTO * (1.0 - smoothstep(0.0, 1.0, _posa_t / MANO_SALE))
+	if _posa_via >= 0.0:
+		t.origin.y -= (MANO_SOTTO if _posa_segue else 2.4) * smoothstep(0.0, 1.0, _posa_via / durata)
+	squalo.global_transform = t
+	squalo.visible = true
+	_scia.visible = false
+
+
+func _fine_posa() -> void:
+	if _posa == &"":
+		return
+	_posa = &""
+	_posa_segue = false
+	_posa_via = -1.0
+	if stato == Stato.ASSENTE:
+		squalo.visible = false
+	elif stato == Stato.SEGUE:
+		_anima(ANIM_NUOTA, 0.0)
+		_metti()
+
+
 func _cambia(s: Stato) -> void:
+	_posa = &""
+	_posa_segue = false
 	stato = s
 	_t = 0.0
 
@@ -279,6 +366,8 @@ func _cambia(s: Stato) -> void:
 ## Lo squalo sul fiume, [member dietro] m dietro la ciambella, girato dove va la corrente, sul pelo (giù di
 ## [member _affondo] dopo una respinta). La scia dietro la pinna.
 func _metti() -> void:
+	if _posa != &"":
+		return
 	var p := _posizione_dietro(dietro)
 	var avanti := _verso_dietro(dietro)
 	squalo.global_transform = Transform3D(Basis.looking_at(avanti, Vector3.UP, true), p + Vector3.DOWN * _affondo)
@@ -568,6 +657,8 @@ func _anima(nome: StringName, fondi := 0.15) -> void:
 
 func _nascondi() -> void:
 	stato = Stato.ASSENTE
+	_posa = &""
+	_posa_segue = false
 	if squalo:
 		squalo.visible = false
 	if _scia:
