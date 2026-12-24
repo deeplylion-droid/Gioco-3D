@@ -52,7 +52,11 @@ del modello (in `abbraccia` la camera guarda dalla stessa parte sua; a sollevare
 `jilly-corpo/tentacoli_menu.gdshader`, qui accanto: il vostro shader dei tentacoli rifatto sopra quello nuovo con le ventose. È da copiare in
 `godot/shaders/menu/`. Non è stato ancora provato nel motore.
 
-## Che cosa manca
+## Ultima correzione (0.7.0)
+- Il ciuffo sotto la luce rossa era troppo lucido (segnalato da torre): capelli più opachi, `ciuffo_prima_dopo.jpg`. Guardato in una scena di prova, non nel tubo.
+- La mano sul vetro c'è: `vetro_posa` (tocca a 0,90 s), poi `vetro_fermo` in ciclo; il palmo si appoggia piatto. La carne che si schiaccia e sbianca contro il vetro **non** c'è.
+
+## Che cosa manca, per la 0.8.0
 - Lo strappo lento della bocca, i pesci rossi, l'ammaccatura, il riflesso del giocatore nella cornea.
 - La luce di dentro (una lampada nella campana, al posto di quelle davanti a lei): sta nelle scene di chi la conduce.
 - I capelli che arrivano dopo la testa (`trascina` c'è nello shader, non lo muove ancora nessuno).
@@ -60,3 +64,6 @@ del modello (in `abbraccia` la camera guarda dalla stessa parte sua; a sollevare
   del finale.
 - Col braccio molto piegato il gomito fa uno spigolo.
 - Triangoli in vista: 90.562, contro gli 80.000 del tetto (prima erano circa 155.000, bocca e palpebra escluse).
+- La mano che si schiaccia davvero contro il vetro (una forma del palmo, o lo shader col piano del vetro).
+- Da guardare nelle zone vere: finora il corpo nuovo l'ho visto solo nel menu e nelle scene di prova. Da rifare `test_morbidezza_tunnel`: qui l'ho fermato perché troppo lungo, non è mai arrivato in fondo.
+- Il costo sulla scheda del giocatore non è misurato.
