@@ -1,7 +1,7 @@
 """La roccia finta delle rapide: un campo di distanza solo (letto, scogli, gola, vulcano cavo, canale, muro nord, galleria), rotto
 a strati e a blocchi come la roccia vera, poi ridotto in triangoli. Occlusione e "camminabile" nei colori dei vertici:
   R = occlusione, G = quanto e' cavita' (sporco, sale), B = 1 dove si cammina.
-Scrive godot/assets/rapide/roccia_rapide.glb (pezzi per settore) + corpo_rapide.glb (collisioni) + alture.png (per il riflesso).
+Scrive godot/assets/rapide/roccia_rapide.glb (pezzi per settore) (anche collisioni) + alture.png (per il riflesso).
 Uso: /home/user/tools/blender-venv/bin/python assets_src/rapide/roccia.py [passo 0.1]"""
 import sys, os, json, math, struct, time
 import numpy as np
@@ -141,7 +141,6 @@ for j, y in enumerate(ys):
     arco = 1.05*np.sqrt(np.clip(1-max((y-1.3)/1.45, 0)**2, 0, 1)) if y < 2.75 else np.full_like(dgal, 0)
     d = smax(d, -np.maximum(dgal-arco, qgal-y), 0.12) if y < 2.8 else d
     pd = P.PEDANA; c = np.maximum(np.maximum(np.maximum(pd['x'][0]-0.1-XX, XX-pd['x'][1]), np.maximum(pd['z'][0]-ZZ, ZZ-pd['z'][1])), np.maximum(pd['y']-0.42-y, y-6)); d = smax(d, -c, 0.1)
-    d = np.where((XX > 6.9) | (ZZ > 7.8), np.maximum(d, R-21.38), d)      # la tela resta davanti
     # la terrazza in cima al nastro: roccia tagliata piana, da cui si rivede tutto
     if y > 3.3: d = smax(d, -np.maximum(np.maximum(XX-6.9-0.3*n1, ZZ-1.2-0.6*n1), 3.55-y), 0.1)
     vol[:, j, :] = d
@@ -155,6 +154,8 @@ sott = np.empty(len(idx), f32)
 for k in range(0, len(idx), 1500000): sott[k:k+1500000] = rotta(px[k:k+1500000], py[k:k+1500000], pz[k:k+1500000])
 gg = np.abs(py-G[idx[:, 0], idx[:, 2]]); amp *= 0.55+0.45*ss(0.25, 0.7, gg)
 vol[idx[:, 0], idx[:, 1], idx[:, 2]] -= sott*amp; dico('rotta')
+taglio = np.where((XX > 6.9) | (ZZ > 7.8), R-21.36, -9)      # la tela resta davanti
+for j in range(ny): vol[:, j, :] = np.maximum(vol[:, j, :], taglio)
 vol[:, 0, :] = np.maximum(vol[:, 0, :], 0.05); vol[0] = np.maximum(vol[0], .05); vol[-1] = .05; vol[:, :, 0] = np.maximum(vol[:, :, 0], .05); vol[:, :, -1] = .05; vol[:, -1] = .05
 # alture per il riflesso: quota piu' alta della roccia, 8 bit fra -5,4 e 9
 sol = vol < 0; top = np.where(sol.any(1), ys[ny-1-np.argmax(sol[:, ::-1, :], 1)], Y0); np.save('/tmp/top.npy', top)
@@ -203,4 +204,4 @@ cen = vr[fr].mean(1); sett = (np.floor(cen[:, 0]/11.3).astype(int)*10+np.floor((
 for k in np.unique(sett):
     g = fr[sett == k]; u, inv = np.unique(g, return_inverse=True); pezzi.append((f'roccia_{k:02d}', vr[u], n[u], col[u], inv.reshape(-1, 3)))
 scrivi_glb(os.path.join(USC, 'roccia_rapide.glb'), pezzi)
-vc, fc = riduci(v, f, 110000); scrivi_glb(os.path.join(USC, 'corpo_rapide.glb'), [('corpo', vc, None, None, fc)]); dico('scritto', len(pezzi), 'pezzi', len(fc)//1000, 'k corpo')
+dico('scritto', len(pezzi), 'pezzi')

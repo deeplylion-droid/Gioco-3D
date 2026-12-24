@@ -42,6 +42,9 @@ func _run() -> void:
 	z.giro._siedi()
 	z.giro.fase = GiroRapide.Fase.GIRO
 	z.giro.t = da - 0.6
+	z.giro.metti(z.giro.t)
+	z.giro._yaw_prima = z.giro.gommone.global_rotation.y + PI
+	p.set_look(z.giro._yaw_prima, 0.0)
 	var prossimo := da
 	while z.giro.t < fino:
 		await get_tree().physics_frame

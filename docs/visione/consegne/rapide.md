@@ -28,3 +28,31 @@ la stessa per la roccia, gli shader, il gioco e i test.
 ## File comuni toccati
 
 `tests/controllo_posizionamento.gd` (una riga in `ZONE`), `tools/ci/elenco/rapide.toml` (nuovo). Nient'altro.
+`addons/grafica/lente/gradi.json` (due gradi nuovi, «tramonto» e «rapide_notte»: file della post-camera).
+
+## Stato alla pausa (24 dicembre)
+
+- Test senza schermo: strada 25, scene 17, giro 17, ripartenze 17, tutti verdi. Dopo quel giro sono cambiate solo la misura e la quota delle griglie
+  della gola, un capo delle lucine e il riempimento del tramonto: i quattro test non sono stati rilanciati su questi ritocchi.
+- **Posizionamento: nessun caso aperto** nella zona `rapide`, nello stato iniziale (2 controlli ok, 0 falliti). Gli stati notte, allagata e dopo il giro
+  **non sono stati controllati**.
+- Scatti in `docs/visione/scatti/rapide/`: `cartolina_1.jpg` (tramonto, prima del grado «tramonto»), `foglio_giro_e_giorno.jpg` (il giro ripreso
+  col giocatore seduto, più quattro viste a posa fissa). Sono precedenti agli ultimi ritocchi di luce.
+- La zona **non è ancora nella sala**: `innesto_rapide.gd` è scritto e si compila, ma non è mai stato provato.
+- Costo letto sul renderer software a 1280x720: 67-227 chiamate, 0,6-2,0 milioni di triangoli a vista (il documento ne prevedeva 0,9). Mai misurato su
+  una scheda vera.
+
+## Non fatto o non verificato
+
+- L'ombra aperta dell'agnellino sui piedi del giocatore: il codice c'è, negli scatti non si è mai vista.
+- Il rosa (tinta 300-350) nelle viste di giorno: 0,01% nella cartolina 1; 1,9% al bivio e 0,9% sulla cengia nelle prime prove, mai rimisurato. Manca il test.
+- I tre lampi col bambino alla catena (lo shader è pronto, nessuno li chiama), il nastro degli uccelli, le scaglie di tela, i lapilli, i due fogli a pastello,
+  il tubo che gorgoglia, la seconda preda «Ce l'hai», «riduci movimento».
+- La gola era quasi nera: il riempimento è salito da 1,1 a 1,6, senza uno scatto dopo.
+- I suoni sono quelli del catalogo, riusati; mai ascoltati.
+
+## I primi tre passi per riprendere
+
+1. Riprendere `lavoro/stupore`, rilanciare i quattro test, rifare gli scatti (`tools/scatti_rapide.sh`) e misurarli con `misura_luce.py`, gola e tinta rosa per prime.
+2. Aggiungere al controllo di posizionamento gli stati notte, allagata e dopo il giro; poi il collaudo dagli occhi del giocatore.
+3. Coi tecnici: porta in L1, porta in T, paratia su F2, `InnestoRapide` nella sala; provare caricamento, `AttesaZone` e liberazione.

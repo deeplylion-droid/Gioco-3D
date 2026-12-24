@@ -19,9 +19,12 @@ func prepara(z: RapideGioco) -> void:
 	for k in ORDINE:
 		stato[k] = &"piena"
 		var q := (z.vasche[k] as Node3D).position
-		q.y = z.guscio.a_terra(q.x, q.z, q.y + 0.5) - 0.03
+		var fondo := -INF
+		for d: Vector2 in [Vector2.ZERO, Vector2(0.34, 0.34), Vector2(-0.34, 0.34), Vector2(0.34, -0.34), Vector2(-0.34, -0.34), Vector2(0.34, 0), Vector2(-0.34, 0), Vector2(0, 0.34), Vector2(0, -0.34)]:
+			fondo = maxf(fondo, z.guscio.a_terra(q.x + d.x, q.z + d.y, q.y + 0.5))
+		q.y = fondo - 0.026
 		var g := z.guscio.modello("griglia_scolo", q, 0.0)
-		g.scale = Vector3(0.9, 0.25, 0.9)
+		g.scale = Vector3(0.72, 0.25, 0.72)
 		(z.vasche[k] as WaterTank).level_changed.connect(_livello.bind(k))
 
 

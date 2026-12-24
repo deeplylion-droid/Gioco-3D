@@ -6,7 +6,7 @@ extends Node3D
 ## sulla rampa F2 le mette la squadra dei tecnici. Con [member attive] falso non succede niente (come prima della 0.8.0).
 
 const SCENA := "res://scenes/rapide/rapide.tscn"
-const RISORSE := ["res://assets/rapide/roccia_rapide.glb", "res://assets/rapide/corpo_rapide.glb", "res://assets/rapide/fenicottero.glb", "res://assets/rapide/alture.png",
+const RISORSE := ["res://assets/rapide/roccia_rapide.glb", "res://assets/rapide/fenicottero.glb", "res://assets/rapide/alture.png",
 	"res://assets/rapide/shader/tela_rapide.gdshader", "res://assets/rapide/shader/roccia_rapide.gdshader", "res://assets/rapide/shader/pozza_rapide.gdshader",
 	"res://assets/rapide/shader/onda.gdshader", "res://assets/rapide/shader/gorgo.gdshader", "res://assets/rapide/shader/gomma_tesa.gdshader", "res://assets/rapide/shader/seta.gdshader",
 	"res://assets/rapide/shader/fenicottero.gdshader", "res://assets/fiume_lento/palma_finta.glb", "res://assets/fiume_lento/totem_tiki.glb", "res://assets/fiume_lento/fiori.glb",

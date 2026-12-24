@@ -79,12 +79,11 @@ func _corpo() -> void:
 	corpo.collision_mask = 0
 	corpo.set_meta(&"superficie", &"roccia")
 	add_child(corpo)
-	var c := (load(RES + "corpo_rapide.glb") as PackedScene).instantiate()
-	for m in c.find_children("*", "MeshInstance3D", true, false):
+	# (la collisione è la roccia che si vede: gli oggetti ci poggiano davvero)
+	for m in get_node(^"Roccia").find_children("*", "MeshInstance3D", true, false):
 		var f := CollisionShape3D.new()
 		f.shape = (m as MeshInstance3D).mesh.create_trimesh_shape()
 		corpo.add_child(f)
-	c.free()
 
 
 func _griglia(nu: int, nv: int, f: Callable, gira := false) -> ArrayMesh:
@@ -237,13 +236,15 @@ func _torce() -> void:
 	var v := PackedVector4Array()
 	# a nord della pozza A, attorno a B, sulla spiaggia, nella gola (labs/visione/rapide/rapide_lav/torce.py)
 	for q in [[15.6, -6.0], [18.4, -6.1], [23.6, -5.9], [32.9, -3.4], [36.6, 0.2], [38.9, 1.2], [41.6, 13.4], [37.4, 14.6], [30.6, 22.4], [24.0, 24.6], [13.4, 4.9]]:
-		var y := a_terra(q[0], q[1]) - 0.06
-		var h := 1.55
+		var y := a_terra(q[0], q[1])
+		# (piantata nell'acqua: la fiamma sta sempre a un metro e mezzo dal pelo)
+		var pelo := PiantaRapide.pelo_laguna(Vector3(q[0], 0, q[1]))
+		var h := maxf(1.55, (pelo if not is_nan(pelo) else -9.0) + 1.45 - y)
 		var c := CylinderMesh.new()
 		c.top_radius = 0.035
 		c.bottom_radius = 0.045
-		c.height = h + 0.34
-		_mesh(c, _legno, Vector3(q[0], y + h * 0.5 - 0.13, q[1])).name = "Asta"
+		c.height = h + 0.02
+		_mesh(c, _legno, Vector3(q[0], y + h * 0.5 - 0.01, q[1])).name = "Paletto"
 		var t := CylinderMesh.new()
 		t.top_radius = 0.13
 		t.bottom_radius = 0.06
@@ -263,11 +264,11 @@ func _torce() -> void:
 
 func _giungla() -> void:
 	# [modello, x, z, gradi, altezza, inclinazione]
-	for q in [["palma_finta", 12.7, -6.3, 20, 5.2, 0.10], ["palma_finta", 25.6, -6.3, 200, 6.2, -0.06], ["palma_finta", 28.4, -6.2, 80, 4.6, 0.12], ["palma_finta", 34.4, -4.4, 130, 6.6, 0.10],
-			["palma_finta", 36.6, -2.6, 40, 5.0, -0.16], ["palma_finta", 41.0, 3.6, 300, 6.0, 0.12], ["palma_finta", 39.9, 17.0, 10, 5.6, -0.14], ["palma_finta", 38.0, 19.6, 160, 4.8, 0.10],
+	for q in [["palma_finta", 12.7, -6.3, 20, 5.2, 0.10], ["palma_finta", 25.6, -5.5, 200, 6.2, -0.06], ["palma_finta", 28.4, -6.2, 80, 4.6, 0.12], ["palma_finta", 34.4, -4.4, 130, 6.6, 0.10],
+			["palma_finta", 36.6, -2.6, 40, 5.0, -0.16], ["palma_finta", 40.3, 3.6, 300, 6.0, 0.12], ["palma_finta", 39.9, 17.0, 10, 5.6, -0.14], ["palma_finta", 38.0, 19.6, 160, 4.8, 0.10],
 			["palma_finta", 8.0, 6.6, 60, 5.4, 0.12], ["palma_finta", 30.4, 6.0, 250, 0.0, 0.0], ["totem_tiki", 19.9, -6.2, 170, 3.3, 0.05], ["totem_tiki", 36.3, -0.6, 235, 2.9, -0.06],
 			["fiori", 14.4, -6.4, 0, 0.9, 0.0], ["fiori", 34.9, 0.6, 90, 0.8, 0.0], ["fiori", 41.4, 9.8, 30, 0.9, 0.0], ["fiori", 23.2, -6.1, 200, 0.8, 0.0], ["corallo", 39.9, 6.4, 0, 1.1, 0.0],
-			["scimmia", 29.6, 2.1, -60, 1.25, 0.0], ["pappagallo", 36.9, 16.3, 210, 0.9, 0.0], ["tartaruga", 37.6, 12.9, 120, 0.7, 0.0], ["capanna_tiki", 12.6, 8.2, 120, 2.6, 0.0]]:
+			["scimmia", 29.6, 2.1, -60, 1.25, 0.0], ["pappagallo", 36.9, 16.3, 210, 0.9, 0.0], ["tartaruga", 37.6, 12.9, 120, 0.7, 0.0], ["capanna_tiki", 13.3, 8.5, 120, 2.6, 0.0]]:
 		if q[4] == 0.0:
 			continue
 		var y := a_terra(q[1], q[2])
@@ -283,7 +284,7 @@ func _giungla() -> void:
 		if not h.is_empty():
 			modello("liane", h["position"] - global_position + Vector3.UP * 0.25 - verso * 0.05, q[0] * 40.0, q[3])
 	# le barche in secca
-	gommone(Vector3(13.2, -1.02, -4.0), Color(0.88, 0.62, 0.10), Vector3(-0.10, 1.4, 0.20))
+	gommone(Vector3(14.3, -1.02, -3.9), Color(0.88, 0.62, 0.10), Vector3(-0.10, 1.4, 0.20))
 	gommone(Vector3(40.4, -0.35, 14.9), Color(0.75, 0.16, 0.08), Vector3(0.12, 0.2, 0.55))
 
 
@@ -375,11 +376,12 @@ func lucine() -> void:
 	var palo := CylinderMesh.new()
 	palo.top_radius = 0.05
 	palo.bottom_radius = 0.07
-	palo.height = 5.4
-	_mesh(palo, _legno, Vector3(29.9, 1.42, 5.6)).name = "Palo"
+	var y0 := a_terra(29.9, 5.6) - 0.02
+	palo.height = 4.12 - y0
+	_mesh(palo, _legno, Vector3(29.9, (4.12 + y0) * 0.5, 5.6)).name = "Palo"
 	var bulbi := [[], [], [], []]
 	# [da, a, cala]: da una palma all'altra, da una torcia al muro; mai sotto i 2,3 m sulla strada
-	for q in [[Vector3(25.7, 3.6, -6.3), Vector3(34.4, 4.2, -4.4), 0.7], [Vector3(34.4, 4.2, -4.4), Vector3(29.9, 4.0, 5.6), 0.9], [Vector3(29.9, 4.0, 5.6), Vector3(41.0, 4.0, 3.6), 0.9], [Vector3(34.4, 4.2, -4.4), Vector3(41.0, 4.0, 3.6), 0.7]]:
+	for q in [[Vector3(25.6, 3.6, -5.5), Vector3(34.4, 4.2, -4.4), 0.7], [Vector3(34.4, 4.2, -4.4), Vector3(29.9, 4.0, 5.6), 0.9], [Vector3(29.9, 4.0, 5.6), Vector3(40.3, 3.1, 3.6), 0.9], [Vector3(34.4, 4.2, -4.4), Vector3(40.3, 3.1, 3.6), 0.7]]:
 		var n := int(q[0].distance_to(q[1]) / 0.55)
 		var filo := []
 		for i in n + 1:
