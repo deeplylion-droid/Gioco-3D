@@ -1,6 +1,7 @@
 extends Node
 ## L'orizzonte sta fermo (documento mani, sezione 9): camminando, fermandosi, andando di lato, atterrando e con la paura
 ## al massimo, la camera non gira da sola a più di 12 gradi al secondo, e il rollio resta sotto 0,8 gradi.
+## Il getto resta fuori: il suo colpo di 0,6 gradi è voluto (RegiaCamera.colpo, squadra post-camera).
 ## Uso: godot --headless --path godot --fixed-fps 60 --script res://tests/run.gd -- res://tests/test_camera_ferma.gd
 
 var _ko := 0
@@ -35,7 +36,7 @@ func _run() -> void:
 	var peggio := 0.0
 	var rollio := 0.0
 	var dove := ""
-	for q in [["move_forward", 40], ["", 30], ["move_left", 40], ["move_right", 40], ["", 20], ["move_forward,sprint", 60], ["", 30], ["jump", 70], ["spray", 40], ["", 90]]:
+	for q in [["move_forward", 40], ["", 30], ["move_left", 40], ["move_right", 40], ["", 20], ["move_forward,sprint", 60], ["", 30], ["jump", 70], ["", 90]]:
 		for a in String(q[0]).split(",", false):
 			Input.action_press(a)
 		for i in int(q[1]):
