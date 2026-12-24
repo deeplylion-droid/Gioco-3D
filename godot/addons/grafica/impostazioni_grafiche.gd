@@ -462,6 +462,13 @@ func _applica_gi() -> void:
 func _applica_voxel_gi(v: VoxelGI) -> void:
 	var attivo := int(valori["gi"]) == 1
 	v.visible = attivo
+	# Quelli coi dati cotti (DatiGI): in memoria solo se il preset li usa, 1.282 MB nella sala (docs/visione/reparti/tecnica.md, 3.1)
+	if DatiGI.percorso(v) != "":
+		if attivo:
+			DatiGI.carica(v)
+		else:
+			DatiGI.scarica(v)
+		return
 	# I VoxelGI creati da codice non hanno dati: li calcoliamo la prima volta che servono.
 	if attivo and v.data == null and v.is_inside_tree() and v.get_meta("grafica_bake_automatico", true):
 		var t0 := Time.get_ticks_msec()
