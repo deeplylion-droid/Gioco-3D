@@ -365,7 +365,7 @@ func chiama(punto: Node3D = null) -> bool:
 	# (col giro o alla fine di un percorso la luce c'è già: parte da dove sta)
 	var gia := _luce.visible and _luce.light_energy > 0.05 and _luce.get_parent() == self
 	_luce.reparent(self, false)
-	fai_brillare(_luce, true)
+	_brilla(true)
 	var arrivo := _sotto(_punto)
 	if gia:
 		_da = _luce.global_position
@@ -457,8 +457,8 @@ func _physics_process(delta: float) -> void:
 			var e := k * k * (3.0 - 2.0 * k)
 			var prima := _luce.global_position
 			_luce.global_position = _da.lerp(_sotto(_punto), e)
-			_luce.light_energy = minf(maxf(_luce.light_energy, LUCE_SOTTO * clampf(k * 3.0, 0.0, 1.0)),
-					_energia_in_acqua(LUCE_SOTTO, delta, _luce.global_position - prima))
+			_luce.light_energy = minf(maxf(_luce.light_energy, luce_sotto() * clampf(k * 3.0, 0.0, 1.0)),
+					_energia_in_acqua(luce_sotto(), delta, _luce.global_position - prima))
 			vicinanza = e * 0.9
 			punto_luce = _luce.global_position
 			if _t >= dur:
@@ -466,14 +466,14 @@ func _physics_process(delta: float) -> void:
 				_cambia(Fase.SPEGNE)
 		Fase.SPEGNE:
 			vicinanza = 1.0
-			_luce.light_energy = LUCE_SOTTO * (0.85 + 0.15 * sin(_t * 9.0))
+			_luce.light_energy = luce_sotto() * (0.85 + 0.15 * sin(_t * 9.0))
 			punto_luce = _luce.global_position
 			if _t >= spegnimento:
 				_cambia(Fase.SILENZIO)
 		Fase.SILENZIO:
 			vicinanza = 1.0
 			# la luce ferma, che pulsa piano
-			_luce.light_energy = LUCE_SOTTO * (0.85 + 0.15 * sin(_t * 9.0))
+			_luce.light_energy = luce_sotto() * (0.85 + 0.15 * sin(_t * 9.0))
 			punto_luce = _luce.global_position
 			if _t >= silenzio and _solo_avviso.is_valid():
 				var poi := _solo_avviso
@@ -566,7 +566,7 @@ func gira(punti: PackedVector3Array, velocita := 1.6) -> bool:
 	velocita_giro = velocita
 	_fine_giro = false
 	_luce.reparent(self, false)
-	fai_brillare(_luce, true)
+	_brilla(true)
 	if not gia or _luce.global_position.distance_to(punti[0]) > 0.3:
 		_luce.global_position = punti[0]
 	_giro_i = 1
@@ -649,7 +649,7 @@ func _muovi_giro(delta: float, p: Node3D) -> void:
 	if _luce.get_parent() != self:
 		# (era su di lei: riparte da dove è scesa)
 		_luce.reparent(self, false)
-		fai_brillare(_luce, true)
+		_brilla(true)
 		_luce.omni_range = LUCE_SOTTO_PORTATA
 		_luce.shadow_enabled = false
 		if _punto:
@@ -662,7 +662,7 @@ func _muovi_giro(delta: float, p: Node3D) -> void:
 		_luce.global_position = _fine_da.lerp(_fine_a, k * k * (3.0 - 2.0 * k))
 		# (parte dall'energia che aveva e cala a zero entro _fine_durata; non cresce mai, nemmeno passando sotto un'altra
 		# pozza: spenta passando sotto il grigliato non si riaccende)
-		_luce.light_energy = minf(minf(_fine_energia * (1.0 - k), _energia_in_acqua(LUCE_SOTTO, delta)), _luce.light_energy)
+		_luce.light_energy = minf(minf(_fine_energia * (1.0 - k), _energia_in_acqua(luce_sotto(), delta)), _luce.light_energy)
 		punto_luce = _luce.global_position
 		if k >= 1.0:
 			_fine_giro = false
@@ -671,7 +671,7 @@ func _muovi_giro(delta: float, p: Node3D) -> void:
 				_proprietaria = null
 			percorso_finito.emit()
 		return
-	_luce.light_energy = _energia_in_acqua(LUCE_SOTTO, delta)
+	_luce.light_energy = _energia_in_acqua(luce_sotto(), delta)
 	if _giro.size() == 1:
 		_luce.global_position = _giro[0]
 		punto_luce = _luce.global_position
@@ -806,7 +806,7 @@ func affiora(punto: Node3D, guarda: Vector3, occhio_sul_pelo := 0.72, clip := "a
 	_lei.segui_con_la_testa(0.0, 0.01)
 	_lei.visible = true
 	_luce.reparent(self, false)
-	fai_brillare(_luce, true)
+	_brilla(true)
 	_luce.shadow_enabled = false
 	_luce.omni_range = LUCE_SOTTO_PORTATA
 	_luce.global_position = Vector3(punto.global_position.x, pelo_a(punto) - 0.7, punto.global_position.z)
@@ -829,10 +829,15 @@ func _affiorata(delta: float) -> void:
 	_affiora_k = clampf(_affiora_k + _affiora_dir * delta / _affiora_tempo, 0.0, 1.0)
 	var e := _affiora_k * _affiora_k * (3.0 - 2.0 * _affiora_k)
 	_lei.global_position.y = _affiora_y - AFFIORA_DA * (1.0 - e)
-	_luce.light_energy = LUCE_SOTTO * lerpf(1.0, 0.55, e)
+	_luce.light_energy = luce_sotto() * lerpf(1.0, 0.55, e)
 	_aggiorna_viso()
 	if _affiora_dir < 0.0 and _affiora_k <= 0.0:
 		_lei.visible = false
+		_lei.bambola = 0.0
+		if _lei.volto:
+			_lei.volto.palpebra(0.0, 0.01)
+			_lei.volto.pupilla(1.0, 0.01)
+			_lei.volto.fermo = false
 		canta_affiorata = false
 		_giro = PackedVector3Array([_luce.global_position])
 		_giro_i = 0
@@ -884,7 +889,7 @@ func _esci() -> void:
 func _esci_mano() -> void:
 	_lei.global_transform = _punto.global_transform
 	_luce.reparent(self, false)
-	fai_brillare(_luce, true)
+	_brilla(true)
 	_luce.global_position = _sotto(_punto)
 	_luce.light_energy = LUCE_POZZA
 	_luce.omni_range = LUCE_POZZA_PORTATA
@@ -1066,7 +1071,7 @@ func posa_per_il_riscaldamento(acceso: bool, animazione := "") -> void:
 			_luce.visible = false
 			_luce.light_energy = 0.0
 			_luce.reparent(self, false)
-			fai_brillare(_luce, true)
+			_brilla(true)
 		if _proprietaria == self and _giro.is_empty():
 			_proprietaria = null
 		return
@@ -1084,7 +1089,7 @@ func posa_per_il_riscaldamento(acceso: bool, animazione := "") -> void:
 	if modo == Modo.MANO:
 		_lei.global_transform = q.global_transform
 		_luce.reparent(self, false)
-		fai_brillare(_luce, true)
+		_brilla(true)
 		_luce.global_position = _sotto(q)
 		_luce.light_energy = LUCE_POZZA
 		_luce.omni_range = LUCE_POZZA_PORTATA
@@ -1144,7 +1149,7 @@ func _assicura_lei() -> void:
 		_luce.visible = false
 		_luce.set_meta(&"risveglio_ignora", true)
 		add_child(_luce)
-		fai_brillare(_luce, true)
+		_brilla(true)
 	if not (_viso and is_instance_valid(_viso)):
 		_viso = WaterHitbox.new()
 		_viso.name = "Viso"
@@ -1169,13 +1174,49 @@ const BRILLA_FORZA := 3.0
 const BRILLA_RAGGIO := 5.0
 
 
-static func fai_brillare(l: Light3D, sotto: bool) -> void:
+## Il cuore del bagliore: la luce sta mezzo metro sotto, ma il chiarore si vede perché arriva quasi al pelo. Nei liquidi
+## densi (le pozze colorate) senza questo l'acqua lo mangia tutto e il rosa resta solo sul muro.
+class Bagliore extends Node3D:
+	## Quota del pelo (NAN: dove sta la luce).
+	var pelo := NAN
+	var forza := BRILLA_FORZA
+
+	func get_glow_rows() -> Array:
+		var l := get_parent() as Light3D
+		var p := global_position
+		if not is_nan(pelo):
+			p.y = clampf(pelo - 0.13, p.y, p.y + 0.6)
+		var c := l.light_color * l.light_energy * forza
+		return [Color(p.x, p.y, p.z, BRILLA_RAGGIO), Color(c.r, c.g, c.b, (l as OmniLight3D).omni_range if l is OmniLight3D else 5.0)]
+
+
+static func fai_brillare(l: Light3D, sotto: bool, pelo_acqua := NAN, forza := BRILLA_FORZA) -> void:
 	if l == null or not is_instance_valid(l):
 		return
+	var b := l.get_node_or_null(^"Bagliore") as Bagliore
 	if sotto and acqua_brilla:
-		WaterManager.register_underwater_light(l, BRILLA_FORZA, BRILLA_RAGGIO)
-	else:
-		WaterManager.unregister_glow(l)
+		if b == null:
+			b = Bagliore.new()
+			b.name = "Bagliore"
+			l.add_child(b)
+		b.pelo = pelo_acqua
+		b.forza = forza
+		WaterManager.register_glow(b)
+	elif b:
+		WaterManager.unregister_glow(b)
+
+
+## La luce rosa sott'acqua. Nelle pozze è la metà: lì a brillare è il liquido, non le piastrelle del muro.
+func luce_sotto() -> float:
+	return LUCE_SOTTO * (0.5 if modo == Modo.MANO and acqua_brilla else 1.0)
+
+
+## Come brilla l'acqua di questo specchio: nelle pozze (liquido denso) di più.
+func _brilla(sotto: bool) -> void:
+	var p := pelo
+	if is_nan(p) and not punti_uscita.is_empty() and punti_uscita[0]:
+		p = punti_uscita[0].global_position.y
+	fai_brillare(_luce, sotto, p, 16.0 if modo == Modo.MANO else BRILLA_FORZA)
 
 
 ## Quando questo specchio viene liberato, quello che ha sotto di condiviso (lei, la luce, il viso) se ne va con lui:
