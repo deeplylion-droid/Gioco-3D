@@ -72,7 +72,7 @@ func _run() -> void:
 ## fra i due commit.
 func _impronta_scenario() -> void:
 	await _risveglio()
-	await _cp(6)
+	await _cp(60)
 	await _fino_alle_stanze(60.0)
 	_tp(DENTRO_FIUME)
 	await _secondi(2.0)
@@ -85,7 +85,7 @@ func _impronta_scenario() -> void:
 ## Rischio 1 e 6: dal checkpoint 6 di corsa fino all'ingresso del capannone, fotogramma per fotogramma.
 func _corsa() -> void:
 	await _risveglio()
-	await _cp(6)
+	await _cp(60)
 	var punti: Array = ANDATA
 	var csv := FileAccess.open(uscita.path_join("corsa.csv"), FileAccess.WRITE)
 	csv.store_line("t;x;y;z;vicino;caricate;visibili;in_costruzione;in_caricamento;porta_in_vista;ms;vero_s")
@@ -152,7 +152,7 @@ func _fermo() -> void:
 	_tp(Vector3(0.0, -9.05, 33.0))
 	await _secondi(1.0)
 	var base: Array = await _tempi(2.0)
-	await _cp(6)
+	await _cp(60)
 	var t_cp := Time.get_ticks_msec()
 	var dopo: Array = await _tempi(8.0, true)
 	var f := 0
@@ -173,15 +173,15 @@ func _fermo() -> void:
 ## scala di servizio.
 func _serranda() -> void:
 	await _risveglio()
-	await _cp(6)
+	await _cp(60)
 	await _fino_alle_stanze(60.0)
 	_tp(DENTRO_INFERMERIA)
 	await _secondi(1.0)
 	var voluto := _cambia_stanze()
 	await _secondi(0.5)
 	riga("serranda_stato_messo", _stato_stanze())
-	await _cp(15)
-	await _cp(16)
+	await _cp(150)
+	await _cp(160)
 	_tp(MAGAZZINO_LONTANO)
 	await _secondi(1.0)
 	riga("serranda_lontano_caricate", _caricate())
@@ -197,11 +197,11 @@ func _serranda() -> void:
 ## Rischio 3: si muore nel fiume o nell'infermeria dopo aver cambiato qualcosa: si riparte col checkpoint.
 func _morte() -> void:
 	await _risveglio()
-	await _cp(6)
+	await _cp(60)
 	await _fino_alle_stanze(60.0)
 	_tp(DENTRO_FIUME)
 	await _secondi(1.0)
-	await _cp(10)
+	await _cp(100)
 	var par := ris.get_node(^"Fiume/FiumeLento/Paratia1")
 	par.call(&"gira")
 	await _secondi(0.3)
@@ -214,7 +214,7 @@ func _morte() -> void:
 	# nell'infermeria: dopo la luce (12), un cassetto aperto e la cassaforte, poi si muore
 	_tp(DENTRO_INFERMERIA)
 	await _secondi(1.0)
-	await _cp(12)
+	await _cp(120)
 	var cassetto := ris.get_node(^"Infermeria/Cassetto12")
 	cassetto.call(&"load_state", {"aperto": true})
 	await _secondi(0.3)
@@ -228,7 +228,7 @@ func _morte() -> void:
 	await _secondi(1.0)
 	ris.get_node(^"Fiume/FiumeLento/Paratia2").call(&"gira")
 	await _secondi(0.3)
-	await _cp(11)
+	await _cp(110)
 	await _muori()
 	await _secondi(1.0)
 	riga("morte_approdo_paratia2", _stato_di(^"Risalita/Fiume/FiumeLento/Paratia2"))
@@ -238,20 +238,20 @@ func _morte() -> void:
 ## parte (le stanze cambiate e poi scaricate).
 func _costruzione() -> void:
 	await _risveglio()
-	await _cp(6)
+	await _cp(60)
 	await _fino_alle_stanze(60.0)
 	_tp(DENTRO_INFERMERIA)
 	await _secondi(1.0)
 	var voluto := _cambia_stanze()
 	await _secondi(0.3)
-	await _cp(15)
-	await _cp(16)
+	await _cp(150)
+	await _cp(160)
 	_tp(MAGAZZINO_LONTANO)
 	await _secondi(1.0)
 	riga("costruzione_scaricate", not _caricate())
 	# di nuovo alla sala pompe (come ripartendo da lì): un'istantanea al 6 con lo stato da parte
-	var cp6 := _checkpoint(6)
-	GameState.capture_snapshot(GameState.persist_key(cp6), 6, cp6.get_spawn_transform())
+	var cp6 := _checkpoint(60)
+	GameState.capture_snapshot(GameState.persist_key(cp6), 60, cp6.get_spawn_transform())
 	GameState.respawn()
 	await _aspetta_livello()
 	riga("costruzione_dopo_ripartenza_caricate", _caricate())
@@ -261,7 +261,7 @@ func _costruzione() -> void:
 		await get_tree().process_frame
 		f += 1
 	riga("costruzione_in_corso_quando_7", ris.get(&"_fiume_nuovo") != null)
-	await _cp(7)
+	await _cp(70)
 	var oggetti: Dictionary = GameState.snapshot.get("objects", {})
 	var chiavi := ["Risalita/Fiume/FiumeLento/Paratia1", "Risalita/Infermeria/Cassaforte", "Risalita/Infermeria/Cassetto11",
 		"Risalita/Infermeria/Negatoscopio"]
@@ -282,21 +282,21 @@ func _costruzione() -> void:
 ## Punto 2 del coordinatore: ripartenze da ogni checkpoint fra 6 e 16 e da più lontano, con le stanze cambiate.
 func _ripartenze() -> void:
 	await _risveglio()
-	await _cp(6)
+	await _cp(60)
 	await _fino_alle_stanze(60.0)
 	_tp(DENTRO_INFERMERIA)
 	await _secondi(1.0)
 	var voluto := _cambia_stanze()
 	await _secondi(0.3)
 	# l'istantanea col mondo cambiato: presa qui (le stanze ci sono), poi la si sposta di checkpoint in checkpoint
-	GameState.capture_snapshot("collaudo", 12, Transform3D(Basis(), DENTRO_INFERMERIA))
+	GameState.capture_snapshot("collaudo", 120, Transform3D(Basis(), DENTRO_INFERMERIA))
 	var stato_salvato: Dictionary = GameState.snapshot.duplicate(true)
-	for ordine in [5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]:
+	for ordine in [50, 60, 70, 80, 90, 100, 110, 120, 130, 140, 150, 160, 170, 180, 190]:
 		var cp := _checkpoint(ordine)
 		var spawn := cp.get_spawn_transform() if cp else Transform3D()
 		if cp == null:
 			# (i checkpoint delle stanze ci sono solo con le stanze: la ripartenza dal punto noto)
-			spawn = Transform3D(Basis(), {10: DENTRO_FIUME, 11: Vector3(-35.0, -5.4, 54.8)}.get(ordine, DENTRO_INFERMERIA))
+			spawn = Transform3D(Basis(), {100: DENTRO_FIUME, 110: Vector3(-35.0, -5.4, 54.8)}.get(ordine, DENTRO_INFERMERIA))
 		var s := stato_salvato.duplicate(true)
 		s["checkpoint"] = "collaudo_%d" % ordine
 		s["order"] = ordine
@@ -318,7 +318,7 @@ func _polaroid() -> void:
 	riga("polaroid_totale_avvio", GameState.get_total(&"polaroid"))
 	riga("avvio_caricate", "%s a_richiesta=%s risalita_subito=%s" % [_caricate(), ris.get(&"a_richiesta"), Engine.has_meta(&"risalita_subito")])
 	await _risveglio()
-	await _cp(6)
+	await _cp(60)
 	await _fino_alle_stanze(60.0)
 	riga("polaroid_totale_caricate", GameState.get_total(&"polaroid"))
 	_tp(DENTRO_INFERMERIA)
@@ -329,8 +329,8 @@ func _polaroid() -> void:
 		pol.call(&"_on_interact", p)
 	await _chiudi_visore()
 	riga("polaroid_raccolte", GameState.get_collected_count(&"polaroid"))
-	await _cp(15)
-	await _cp(16)
+	await _cp(150)
+	await _cp(160)
 	_tp(MAGAZZINO_LONTANO)
 	await _secondi(1.0)
 	riga("polaroid_scaricate", not _caricate())
@@ -348,7 +348,7 @@ func _polaroid() -> void:
 ## Rischio 8: si esce dal gioco mentre le stanze si caricano.
 func _uscita(in_costruzione := false) -> void:
 	await _risveglio()
-	await _cp(6)
+	await _cp(60)
 	var f := 0
 	while (ris.get(&"_fiume_nuovo") == null if in_costruzione else (ris.get(&"_in_caricamento") != true and ris.get(&"_fiume_nuovo") == null)) and f < 600:
 		await get_tree().process_frame

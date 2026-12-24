@@ -1,0 +1,19 @@
+[[test]]
+nome = "Il corpo seduto"
+file = "test_seduto.gd"
+
+[[test]]
+nome = "test_guarda_dietro: Correre guardando indietro, la levetta che accelera, le mani più tolleranti e i bersagli che rispondono."
+file = "test_guarda_dietro.gd"
+
+[[test]]
+nome = "Le mani: braccia, lancia che pesa, segno, pose"
+file = "test_mani.gd"
+
+[[test]]
+nome = "I gesti: il contatto, chi interrompe, la scala, il muro"
+file = "test_gesti.gd"
+
+[[test]]
+nome = "La camera ferma: l'orizzonte non si muove da solo"
+file = "test_camera_ferma.gd"

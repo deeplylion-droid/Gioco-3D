@@ -28,6 +28,13 @@ static var _cache := {}
 
 static func applica(radice: Node) -> int:
 	var n := 0
+	if Superfici.NUOVE:
+		# la pelle della nave (addons/superfici): una zona per volume di memoria
+		for stanza in radice.get_children():
+			var zona := "interni/corridoio" if stanza.name == &"Corridoio" else "interni/spogliatoi"
+			Superfici.memoria_di(zona, (radice as Node3D).global_position)
+			n += Superfici.applica(stanza, zona)
+		return n
 	for mi in radice.find_children("*", "MeshInstance3D", true, false):
 		var m3 := mi as MeshInstance3D
 		if m3.mesh == null:
@@ -112,6 +119,10 @@ static func _base(su: Vector3, rot: float) -> Basis:
 
 ## I decal del pezzo campione: corridoio, zona del tornello e stanzino (posizioni scelte a mano).
 static func metti_decal(radice: Node3D) -> void:
+	# il primo pastello bianco: accanto al vetro del gabbiotto, dove per forza si spara al pulsante del tornello
+	PastelloBianco.metti(radice, &"bianco_otto", Vector3(10.6, 0.57, -13.95), Vector3(-1, 0, 0))
+	if Superfici.NUOVE:
+		return   # ruggine, colature e macchie stanno nella memoria della zona, con la loro causa
 	ruggine_contate = 0
 	var rng := RandomNumberGenerator.new()
 	rng.seed = 41

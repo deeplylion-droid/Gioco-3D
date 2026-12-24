@@ -72,7 +72,7 @@ func _run() -> void:
 	Game.set_paused(false)
 
 	print("== le morti, l'istantanea e il disco")
-	GameState.capture_snapshot("prova", 1, Transform3D())
+	GameState.capture_snapshot("prova", 10, Transform3D())
 	check(is_equal_approx(float(GameState.snapshot.get("tempo_gioco", -1.0)), GameState.tempo_gioco)
 			and int(GameState.snapshot.get("morti_totali", -1)) == 0, "l'istantanea del checkpoint ha i contatori")
 	GameState.save_to_disk = true
@@ -113,15 +113,18 @@ func _run() -> void:
 	var r := RiepilogoCapitolo.mostra(stanza)
 	await _secondi(0.2)
 	var testi := r.righe.map(func(l: Label): return l.text)
-	check(testi.size() == 3 and testi[0] == "Polaroid trovate: %d su 16" % PolaroidPhoto.quante_trovate() and testi[1] == "Tempo: 12:34"
-			and testi[2] == "Morti: 3", "in italiano: %s" % [testi])
+	check(testi == ["Siete stati insieme 12:34", "Ti ha rimesso a posto 3 volte", "Polaroid %d su 16" % PolaroidPhoto.quante_trovate(),
+			"Ti hanno aspettato %s notti" % RiepilogoCapitolo.migliaia(NottiVere.quante())], "in italiano: %s" % [testi])
+	check(r.find_children("*", "DisegnoPastello", true, false).filter(func(d): return d.nome == "cerotto").size() == 3, "con tre cerotti")
+	check(RiepilogoCapitolo.migliaia(10726) == "10.726", "le notti si leggono (%s)" % RiepilogoCapitolo.migliaia(NottiVere.quante()))
+	check(RiepilogoCapitolo.volte(0) == "Non ti ha mai avuto" and RiepilogoCapitolo.volte(1) == "Ti ha rimesso a posto una volta", "zero volte e una volta")
 	r.queue_free()
 	var lingua := TranslationServer.get_locale()
 	TranslationServer.set_locale("en")
 	var en := RiepilogoCapitolo.mostra(stanza)
 	await _secondi(0.2)
 	var testi_en := en.righe.map(func(l: Label): return l.text)
-	check(testi_en[0].begins_with("Polaroids found:") and testi_en[1] == "Time: 12:34" and testi_en[2] == "Deaths: 3", "in inglese: %s" % [testi_en])
+	check(testi_en[0] == "You were together for 12:34" and testi_en[1] == "She put you back 3 times" and testi_en[2].begins_with("Polaroids "), "in inglese: %s" % [testi_en])
 	TranslationServer.set_locale(lingua)
 	# (tornando al titolo i contatori vanno su disco prima di azzerarsi: si scrive davvero, come nel gioco)
 	GameState.save_to_disk = true

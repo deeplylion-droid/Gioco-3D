@@ -35,8 +35,15 @@ signal tornata_sotto
 ## Il percorso della luce ([method percorri]) è finito (anche il giro, con [method smetti_giro]): la luce è spenta e lei
 ## se n'è andata, o (con alla_fine) arriva al punto d'uscita.
 signal percorso_finito
+## Il getto l'ha colpita mentre era affiorata a giocare (non è una difesa).
+signal spruzzata_giocando
+## Le hai restituito la sua acqua: chiude l'occhio e beve.
+signal restituita
 
-enum Fase { LONTANA, ARRIVA, SPEGNE, SILENZIO, ESCE, SU, PRESA, SCENDE, CALMA }
+## (AFFIORA, 24 dicembre: fuori solo fino alle spalle, per cercare, giocare o stare da sola; non prende. In fondo: i
+## numeri delle altre non cambiano)
+## (BEVE, 24 dicembre: le hai restituito la sua acqua; occhio chiuso, vedi TreRisposte)
+enum Fase { LONTANA, ARRIVA, SPEGNE, SILENZIO, ESCE, SU, PRESA, SCENDE, CALMA, AFFIORA, BEVE }
 ## Come esce: intera (le vasche grandi) o mano e tentacoli (le pozze piccole della Risalita, scelta C dell'utente: esce
 ## prima il braccio e la mano sbatte sul grigliato, poi dal bordo salgono quattro tentacoli che strisciano lungo la
 ## passerella; la presa la fa la mano, alla caviglia).
@@ -44,9 +51,12 @@ enum Modo { INTERA, MANO }
 
 const GRUPPO := &"lei_nell_acqua"
 ## La luce rosa sott'acqua: la LuceSottacqua di LeiSbuca (colore, forza, portata).
-const ROSA := Color(1.0, 0.45, 0.75)
-const LUCE_SOTTO := 2.6
-const LUCE_SOTTO_PORTATA := 4.5
+const ROSA := ColoriLuce.LEI
+## Dal 24 dicembre fa ombra: passando sotto un grigliato le sbarre salgono sui muri e ti girano intorno (la gabbia). Per
+## tornare a prima: LUCE_SOTTO 2.6, portata 4.5, GABBIA false.
+const LUCE_SOTTO := 5.0
+const LUCE_SOTTO_PORTATA := 7.0
+const GABBIA := true
 ## Fuori dall'acqua la luce le sta addosso come nelle condotte (SalaInseguimento.LUCE_LEI).
 const LUCE_SU := 6.0
 const LUCE_SU_PORTATA := 9.0
@@ -94,6 +104,8 @@ const LUCE_POZZA_PORTATA := 1.6
 ## (vero, la proposta del coordinatore) o dentro la pozza che guarda indietro il braccio che esce (falso). Vedi
 ## [method camera_morte_mano].
 @export var camera_morte_avanti := true
+## Nel modo MANO: la causa della morte. &"medusa_sotto" (la mette LeiPozze) fa partire «La visita» (MorteVisita).
+var causa_mano: StringName = &"medusa"
 ## Nel modo MANO: da su, quanto aspetta la mano prima di prenderti alla caviglia (s).
 @export var tempo_presa_mano := 0.35
 ## Secondi di getto in faccia che la ricacciano sotto.
@@ -124,6 +136,21 @@ const LUCE_POZZA_PORTATA := 1.6
 @export var vista_lontano := 40.0
 @export var vista_dietro := 12.0
 
+## Lei sente (meccaniche, 3). Vero: conta i litri e che acqua è (TreRisposte), e prende solo se ti sente o ti vede. Falso: la
+## 0.6.1. [member senso_acceso] vale per tutti gli specchi, [member usa_senso] per questo.
+static var senso_acceso := true
+@export var usa_senso := true
+## Da quando ti ha sentito o visto, a portata, quanto aspetta (s): il tempo di uno spruzzo.
+const SENTE_PRENDE := 0.9
+## Se sei a portata ma non ti sente, ti cerca al più per tanto (s), poi torna sotto.
+const CERCA := 4.0
+## Mai due prese più vicine di così (s di gioco).
+const TREGUA := 45.0
+static var _ultima_presa := -1000.0
+var risposte := TreRisposte.new()
+var _sente_t := 0.0
+var _calma := -1.0
+
 var fase := Fase.LONTANA
 ## Quanto è vicina (0 lontana, 1 sotto il punto o fuori): per il canto.
 var vicinanza := 0.0
@@ -142,8 +169,10 @@ var fase_canto: StringName:
 				return &"spegne"
 			Fase.SILENZIO:
 				return &"silenzio"
-			Fase.ESCE, Fase.SU, Fase.PRESA:
+			Fase.ESCE, Fase.SU, Fase.PRESA, Fase.BEVE:
 				return &"fuori"
+			Fase.AFFIORA:
+				return &"arriva" if canta_affiorata else &"fuori"
 			Fase.SCENDE:
 				return &"respinta" if _respinta else &"va_via"
 		if not abilitata or GameState.luci != GameState.Luci.BLACKOUT:
@@ -325,7 +354,7 @@ func bambino_in_vista() -> bool:
 	var p := GameState.player
 	for n in lista:
 		var b := n as Node3D
-		if b == null or not b.is_visible_in_tree():
+		if b == null or not b.is_visible_in_tree() or (b is Bambino and not (b as Bambino).tiene_lontana):
 			continue
 		var q := b.global_position + Vector3.UP * 0.8
 		# (come per l'altra lei: lontano, o dietro i muri, non lo vede)
@@ -359,6 +388,7 @@ func chiama(punto: Node3D = null) -> bool:
 	# (col giro o alla fine di un percorso la luce c'è già: parte da dove sta)
 	var gia := _luce.visible and _luce.light_energy > 0.05 and _luce.get_parent() == self
 	_luce.reparent(self, false)
+	_brilla(true)
 	var arrivo := _sotto(_punto)
 	if gia:
 		_da = _luce.global_position
@@ -376,7 +406,7 @@ func chiama(punto: Node3D = null) -> bool:
 		_da.y = arrivo.y - 0.4
 		_luce.light_energy = 0.0
 	_luce.omni_range = LUCE_SOTTO_PORTATA
-	_luce.shadow_enabled = false
+	_luce.shadow_enabled = GABBIA
 	_luce.global_position = _da
 	_luce.visible = true
 	_cambia(Fase.ARRIVA)
@@ -450,8 +480,8 @@ func _physics_process(delta: float) -> void:
 			var e := k * k * (3.0 - 2.0 * k)
 			var prima := _luce.global_position
 			_luce.global_position = _da.lerp(_sotto(_punto), e)
-			_luce.light_energy = minf(maxf(_luce.light_energy, LUCE_SOTTO * clampf(k * 3.0, 0.0, 1.0)),
-					_energia_in_acqua(LUCE_SOTTO, delta, _luce.global_position - prima))
+			_luce.light_energy = minf(maxf(_luce.light_energy, luce_sotto() * clampf(k * 3.0, 0.0, 1.0)),
+					_energia_in_acqua(luce_sotto(), delta, _luce.global_position - prima))
 			vicinanza = e * 0.9
 			punto_luce = _luce.global_position
 			if _t >= dur:
@@ -459,14 +489,14 @@ func _physics_process(delta: float) -> void:
 				_cambia(Fase.SPEGNE)
 		Fase.SPEGNE:
 			vicinanza = 1.0
-			_luce.light_energy = LUCE_SOTTO * (0.85 + 0.15 * sin(_t * 9.0))
+			_luce.light_energy = luce_sotto()
 			punto_luce = _luce.global_position
 			if _t >= spegnimento:
 				_cambia(Fase.SILENZIO)
 		Fase.SILENZIO:
 			vicinanza = 1.0
 			# la luce ferma, che pulsa piano
-			_luce.light_energy = LUCE_SOTTO * (0.85 + 0.15 * sin(_t * 9.0))
+			_luce.light_energy = luce_sotto()
 			punto_luce = _luce.global_position
 			if _t >= silenzio and _solo_avviso.is_valid():
 				var poi := _solo_avviso
@@ -496,10 +526,23 @@ func _physics_process(delta: float) -> void:
 			_girala_verso(p)
 			var vicino := p != null and is_instance_valid(p) \
 					and _in_pianta(p.global_position, _punto.global_position) <= (portata_mano if modo == Modo.MANO else portata)
-			if letale and not _dimostrativa and vicino and _t >= (tempo_presa_mano if modo == Modo.MANO else tempo_presa):
+			if con_senso() and modo == Modo.INTERA:
+				_ti_cerca(delta, vicino, p)
+			elif letale and not _dimostrativa and vicino and _t >= (tempo_presa_mano if modo == Modo.MANO else tempo_presa):
 				_prendi()
 			elif _t >= tempo_su:
 				_scendi(false)
+		Fase.BEVE:
+			vicinanza = 1.0
+			_aggiorna_viso()
+			if _t >= TreRisposte.BEVE:
+				_calma = TreRisposte.CALMA_SUA
+				# Adesso ti vuole bene: se sei rimasto lì, ti prende.
+				if letale and not _dimostrativa and p != null and is_instance_valid(p) and _puo_prendere() \
+						and _in_pianta(p.global_position, _punto.global_position) <= (portata_mano if modo == Modo.MANO else portata):
+					_prendi()
+				else:
+					_scendi(false)
 		Fase.PRESA:
 			_aggiorna_viso()
 		Fase.SCENDE:
@@ -509,12 +552,15 @@ func _physics_process(delta: float) -> void:
 				_luce.visible = false
 				tornata_sotto.emit()
 				_cambia(Fase.CALMA)
+		Fase.AFFIORA:
+			_affiorata(delta)
 		Fase.CALMA:
 			vicinanza = 0.0
 			# (col giro della luce lei resta qui: la luce riparte da dove è scesa)
 			if _proprietaria == self and _giro.is_empty():
 				_proprietaria = null
-			if _t >= (pausa_respinta if _respinta else pausa_dopo):
+			if _t >= (_calma if _calma >= 0.0 else pausa_respinta if _respinta else pausa_dopo):
+				_calma = -1.0
 				_cambia(Fase.LONTANA)
 
 
@@ -557,11 +603,12 @@ func gira(punti: PackedVector3Array, velocita := 1.6) -> bool:
 	velocita_giro = velocita
 	_fine_giro = false
 	_luce.reparent(self, false)
+	_brilla(true)
 	if not gia or _luce.global_position.distance_to(punti[0]) > 0.3:
 		_luce.global_position = punti[0]
 	_giro_i = 1
 	_luce.omni_range = LUCE_SOTTO_PORTATA
-	_luce.shadow_enabled = false
+	_luce.shadow_enabled = GABBIA
 	if not gia:
 		_luce.light_energy = 0.0
 	_luce.visible = true
@@ -639,8 +686,9 @@ func _muovi_giro(delta: float, p: Node3D) -> void:
 	if _luce.get_parent() != self:
 		# (era su di lei: riparte da dove è scesa)
 		_luce.reparent(self, false)
+		_brilla(true)
 		_luce.omni_range = LUCE_SOTTO_PORTATA
-		_luce.shadow_enabled = false
+		_luce.shadow_enabled = GABBIA
 		if _punto:
 			_luce.global_position = _sotto(_punto)
 		_giro_i = _vicino_del_giro(_luce.global_position)
@@ -651,7 +699,7 @@ func _muovi_giro(delta: float, p: Node3D) -> void:
 		_luce.global_position = _fine_da.lerp(_fine_a, k * k * (3.0 - 2.0 * k))
 		# (parte dall'energia che aveva e cala a zero entro _fine_durata; non cresce mai, nemmeno passando sotto un'altra
 		# pozza: spenta passando sotto il grigliato non si riaccende)
-		_luce.light_energy = minf(minf(_fine_energia * (1.0 - k), _energia_in_acqua(LUCE_SOTTO, delta)), _luce.light_energy)
+		_luce.light_energy = minf(minf(_fine_energia * (1.0 - k), _energia_in_acqua(luce_sotto(), delta)), _luce.light_energy)
 		punto_luce = _luce.global_position
 		if k >= 1.0:
 			_fine_giro = false
@@ -660,7 +708,7 @@ func _muovi_giro(delta: float, p: Node3D) -> void:
 				_proprietaria = null
 			percorso_finito.emit()
 		return
-	_luce.light_energy = _energia_in_acqua(LUCE_SOTTO, delta)
+	_luce.light_energy = _energia_in_acqua(luce_sotto(), delta)
 	if _giro.size() == 1:
 		_luce.global_position = _giro[0]
 		punto_luce = _luce.global_position
@@ -748,6 +796,92 @@ func _vicino_del_giro(q: Vector3) -> int:
 	return (meglio + 1) % _giro.size() if _giro.size() > 1 else 0
 
 
+# --- Affiorare (jilly-mente: «Ti cerca», le scene da sola) ------------------------------------------------------------
+
+## Che cosa fa l'acqua mentre la luce si prepara ad affiorare (&"arriva", &"specchio"), per Lei.segno(); &"" se niente.
+var annuncio: StringName = &""
+## Canta mentre è affiorata: è l'unico caso, e vuol dire che non è venuta per te.
+var canta_affiorata := false
+## Quanto è sotto (m) alla fine della salita e della discesa.
+const AFFIORA_DA := 1.7
+var _affiora_y := 0.0
+var _affiora_k := 0.0
+var _affiora_dir := 1.0
+var _affiora_tempo := 1.1
+var _spruzzata_giocando := false
+
+
+## Esce solo fino alle spalle in [param punto], girata verso [param guarda], col busto sott'acqua e l'occhio
+## [param occhio_sul_pelo] m sopra il pelo. Non prende. Falso se adesso non può.
+func affiora(punto: Node3D, guarda: Vector3, occhio_sul_pelo := 0.72, clip := "affacciata", secondi := 1.1) -> bool:
+	if fase != Fase.LONTANA or GameState.is_dying or lei_altrove() or bambino_in_vista():
+		return false
+	_chiudi_posa_altrui()
+	_assicura_lei()
+	_proprietaria = self
+	_giro = PackedVector3Array()
+	_fine_giro = false
+	_punto = punto
+	annuncio = &""
+	_spruzzata_giocando = false
+	_lei.reparent(self, false)
+	_viso_mano(false)
+	var ap := _ap()
+	_lei.animazione = StringName(clip) if ap and ap.has_animation(StringName(clip)) else &"affacciata"
+	if ap:
+		ap.play(_lei.animazione)
+		ap.seek(0.0, true)
+	# (l'occhio della posa «affacciata» è 1,63 m sopra il suo nodo)
+	_affiora_y = pelo_a(punto) + occhio_sul_pelo - 1.63
+	_affiora_k = 0.0
+	_affiora_dir = 1.0
+	_affiora_tempo = maxf(secondi, 0.05)
+	_lei.global_position = Vector3(punto.global_position.x, _affiora_y - AFFIORA_DA, punto.global_position.z)
+	guarda.y = _lei.global_position.y
+	if guarda.distance_to(_lei.global_position) > 0.1:
+		_lei.look_at(guarda, Vector3.UP, true)
+	_lei.segui_con_la_testa(0.0, 0.01)
+	_lei.visible = true
+	_luce.reparent(self, false)
+	_brilla(true)
+	_luce.shadow_enabled = GABBIA
+	_luce.omni_range = LUCE_SOTTO_PORTATA
+	_luce.global_position = Vector3(punto.global_position.x, pelo_a(punto) - 0.7, punto.global_position.z)
+	_luce.visible = true
+	_cambia(Fase.AFFIORA)
+	return true
+
+
+## Torna sotto senza rumore. Quando è sparita la fase è LONTANA e la luce resta accesa lì.
+func immergi(secondi := 0.9) -> void:
+	if fase == Fase.AFFIORA and _affiora_dir > 0.0:
+		_affiora_dir = -1.0
+		_affiora_tempo = maxf(secondi, 0.05)
+		_lei.segui_con_la_testa(0.0, 0.2)
+
+
+func _affiorata(delta: float) -> void:
+	vicinanza = 0.85
+	punto_luce = _lei.global_position + Vector3.UP * 1.2
+	_affiora_k = clampf(_affiora_k + _affiora_dir * delta / _affiora_tempo, 0.0, 1.0)
+	var e := _affiora_k * _affiora_k * (3.0 - 2.0 * _affiora_k)
+	_lei.global_position.y = _affiora_y - AFFIORA_DA * (1.0 - e)
+	_luce.light_energy = luce_sotto() * lerpf(1.0, 0.55, e)
+	_aggiorna_viso()
+	if _affiora_dir < 0.0 and _affiora_k <= 0.0:
+		_lei.visible = false
+		_lei.bambola = 0.0
+		if _lei.volto:
+			_lei.volto.palpebra(0.0, 0.01)
+			_lei.volto.pupilla(1.0, 0.01)
+			_lei.volto.fermo = false
+		canta_affiorata = false
+		_giro = PackedVector3Array([_luce.global_position])
+		_giro_i = 0
+		tornata_sotto.emit()
+		_cambia(Fase.LONTANA)
+
+
 # --- Fuori dall'acqua --------------------------------------------------------------------------------------------
 
 func _esci() -> void:
@@ -758,6 +892,7 @@ func _esci() -> void:
 	_lei.global_position = _punto.global_position
 	_lei.visible = true
 	_luce.reparent(_lei, false)
+	fai_brillare(_luce, false)
 	_luce.position = Vector3(0, 2.4, 0.9)
 	_luce.light_energy = LUCE_SU
 	_luce.omni_range = LUCE_SU_PORTATA
@@ -765,6 +900,10 @@ func _esci() -> void:
 	_getto = 0.0
 	_ultimo_getto = -1
 	_respinta = false
+	_sente_t = 0.0
+	_calma = -1.0
+	risposte.azzera()
+	_viso.dichiara(0.0)
 	_lei.segui_con_la_testa(0.0, 0.01)
 	if modo == Modo.MANO:
 		_esci_mano()
@@ -791,10 +930,11 @@ func _esci() -> void:
 func _esci_mano() -> void:
 	_lei.global_transform = _punto.global_transform
 	_luce.reparent(self, false)
+	_brilla(true)
 	_luce.global_position = _sotto(_punto)
 	_luce.light_energy = LUCE_POZZA
 	_luce.omni_range = LUCE_POZZA_PORTATA
-	_luce.shadow_enabled = false
+	_luce.shadow_enabled = GABBIA
 	_durata = _anima("pozza_esce")
 	var ap := _ap()
 	if ap:
@@ -811,6 +951,7 @@ func _esci_mano() -> void:
 
 
 func _prendi() -> void:
+	_ultima_presa = SensoDiLei.adesso()
 	_cambia(Fase.PRESA)
 	if modo == Modo.MANO:
 		_anima("pozza_presa", 0.1)
@@ -819,7 +960,7 @@ func _prendi() -> void:
 		_lei.set_meta(&"camera_morte", camera_morte_mano())
 		_lei.add_to_group(&"medusa_che_prende")
 		presa.emit()
-		GameState.kill_player(&"medusa")
+		GameState.kill_player(causa_mano)
 		return
 	if _lei.has_meta(&"camera_morte"):
 		_lei.remove_meta(&"camera_morte")
@@ -887,8 +1028,49 @@ func _scendi(da_respinta: bool) -> void:
 		respinta.emit()
 
 
+func con_senso() -> bool:
+	return usa_senso and senso_acceso
+
+
+## Fuori, a portata: conta se ti sente o se ti vede. Fermo al buio non ti trova: ti cerca e se ne va.
+func _ti_cerca(delta: float, vicino: bool, _p: Node3D) -> void:
+	risposte.passo(delta)
+	_viso.dichiara(risposte.avanzamento())
+	var ti_ha := vicino and (Lei.vede() or float(SensoDiLei.sentito_da(_punto.global_position).valore) >= SensoDiLei.VIENE)
+	_sente_t = _sente_t + delta if ti_ha else maxf(0.0, _sente_t - delta * 0.5)
+	if letale and not _dimostrativa and vicino and _t >= tempo_presa and _sente_t >= SENTE_PRENDE and _puo_prendere():
+		_prendi()
+	elif _t >= (maxf(CERCA, tempo_su) if vicino else tempo_su) and not (_sente_t > 0.0 and _t < CERCA + SENTE_PRENDE):
+		_scendi(false)
+
+
+func _puo_prendere() -> bool:
+	return SensoDiLei.adesso() - _ultima_presa >= TREGUA
+
+
+## Beve la sua acqua: non si ritrae, chiude la palpebra, e per tre secondi non esisti.
+func _bevi() -> void:
+	_cambia(Fase.BEVE)
+	_lei.segui_con_la_testa(0.0, 0.4)
+	_lei.chiudi_occhio(TreRisposte.BEVE)
+	restituita.emit()
+
+
 func _su_getto(_litri: float, _punto_colpo: Vector3, _dir: Vector3) -> void:
+	if fase == Fase.AFFIORA:
+		if not _spruzzata_giocando:
+			_spruzzata_giocando = true
+			spruzzata_giocando.emit()
+		return
 	if fase != Fase.ESCE and fase != Fase.SU:
+		return
+	if con_senso():
+		var esito := risposte.colpita(_litri, _viso.miscuglio)
+		_viso.dichiara(risposte.avanzamento())
+		if esito == &"respinta":
+			_scendi(true)
+		elif esito == &"restituita":
+			_bevi()
 		return
 	# i secondi di getto di fila, nel tempo del gioco (un colpo ogni fotogramma di fisica mentre spruzzi; una pausa più
 	# lunga di 0,2 s ricomincia il conto)
@@ -967,6 +1149,7 @@ func posa_per_il_riscaldamento(acceso: bool, animazione := "") -> void:
 			_luce.visible = false
 			_luce.light_energy = 0.0
 			_luce.reparent(self, false)
+			_brilla(true)
 		if _proprietaria == self and _giro.is_empty():
 			_proprietaria = null
 		return
@@ -984,13 +1167,15 @@ func posa_per_il_riscaldamento(acceso: bool, animazione := "") -> void:
 	if modo == Modo.MANO:
 		_lei.global_transform = q.global_transform
 		_luce.reparent(self, false)
+		_brilla(true)
 		_luce.global_position = _sotto(q)
 		_luce.light_energy = LUCE_POZZA
 		_luce.omni_range = LUCE_POZZA_PORTATA
-		_luce.shadow_enabled = false
+		_luce.shadow_enabled = GABBIA
 	else:
 		_lei.global_position = q.global_position
 		_luce.reparent(_lei, false)
+		fai_brillare(_luce, false)
 		_luce.position = Vector3(0, 2.4, 0.9)
 		_luce.light_energy = LUCE_SU
 		_luce.omni_range = LUCE_SU_PORTATA
@@ -1038,10 +1223,19 @@ func _assicura_lei() -> void:
 		_luce.light_energy = 0.0
 		_luce.omni_range = LUCE_SOTTO_PORTATA
 		_luce.light_volumetric_fog_energy = 3.0
-		_luce.shadow_enabled = false
+		_luce.shadow_enabled = GABBIA
 		_luce.visible = false
 		_luce.set_meta(&"risveglio_ignora", true)
+		# le sbarre nitide anche al preset basso; la luce batte col cuore di lei (LuceDiLei, VarianteLuci)
+		_luce.omni_shadow_mode = OmniLight3D.SHADOW_CUBE
+		_luce.omni_attenuation = 0.8
+		_luce.shadow_bias = 0.02
+		_luce.shadow_normal_bias = 0.3
+		_luce.shadow_blur = 0.6
+		_luce.set_meta(&"grafica_priorita_ombra", 0)
+		_luce.set_meta(&"luce_cuore", 0.55)
 		add_child(_luce)
+		_brilla(true)
 	if not (_viso and is_instance_valid(_viso)):
 		_viso = WaterHitbox.new()
 		_viso.name = "Viso"
@@ -1057,11 +1251,80 @@ func _assicura_lei() -> void:
 				_proprietaria._su_getto(litri, pt, d))
 
 
+## «L'acqua non mente» (24 dicembre): con [param sotto] la luce [param l] sta dentro l'acqua e l'acqua intorno a lei
+## brilla (WaterManager, bagliore del volume: forza 3, raggio 5 m), invece di accendere solo i muri; senza, è una luce
+## d'aria come le altre (quando lei è fuori). Vale per la luce rosa di qualunque scena di lei. Per tornare a prima:
+## [member acqua_brilla] = false.
+static var acqua_brilla := true
+const BRILLA_FORZA := 3.0
+const BRILLA_RAGGIO := 5.0
+
+
+## Il cuore del bagliore: la luce sta mezzo metro sotto, ma il chiarore si vede perché arriva quasi al pelo. Nei liquidi
+## densi (le pozze colorate) senza questo l'acqua lo mangia tutto e il rosa resta solo sul muro.
+class Bagliore extends Node3D:
+	## Quota del pelo (NAN: dove sta la luce).
+	var pelo := NAN
+	var forza := BRILLA_FORZA
+	## (più satura della luce: nel volume si somma al colore dell'acqua, e il rosa pallido diventa bianco)
+	const TINTA := Color(1.0, 0.24, 0.58)
+	var acceso := false
+
+	func _enter_tree() -> void:
+		if acceso:
+			WaterManager.register_glow(self)
+
+	# (la sala che si ricarica toglie la luce dall'albero prima di liberarla: fuori di lì non ha un posto nel mondo)
+	func _exit_tree() -> void:
+		WaterManager.unregister_glow(self)
+
+	func get_glow_rows() -> Array:
+		var l := get_parent() as Light3D
+		var p := global_position
+		if not is_nan(pelo):
+			p.y = clampf(pelo - 0.13, p.y, p.y + 0.6)
+		var c := TINTA * l.light_energy * forza
+		return [Color(p.x, p.y, p.z, BRILLA_RAGGIO), Color(c.r, c.g, c.b, (l as OmniLight3D).omni_range if l is OmniLight3D else 5.0)]
+
+
+static func fai_brillare(l: Light3D, sotto: bool, pelo_acqua := NAN, forza := BRILLA_FORZA) -> void:
+	if l == null or not is_instance_valid(l):
+		return
+	var b := l.get_node_or_null(^"Bagliore") as Bagliore
+	if sotto and acqua_brilla:
+		if b == null:
+			b = Bagliore.new()
+			b.name = "Bagliore"
+			l.add_child(b)
+		b.pelo = pelo_acqua
+		b.forza = forza
+		b.acceso = true
+		if b.is_inside_tree():
+			WaterManager.register_glow(b)
+	elif b:
+		b.acceso = false
+		WaterManager.unregister_glow(b)
+
+
+## La luce rosa sott'acqua. Nelle pozze è la metà: lì a brillare è il liquido, non le piastrelle del muro.
+func luce_sotto() -> float:
+	return LUCE_SOTTO * (0.5 if modo == Modo.MANO and acqua_brilla else 1.0)
+
+
+## Come brilla l'acqua di questo specchio: nelle pozze (liquido denso) di più.
+func _brilla(sotto: bool) -> void:
+	var p := pelo
+	if is_nan(p) and not punti_uscita.is_empty() and punti_uscita[0]:
+		p = punti_uscita[0].global_position.y
+	fai_brillare(_luce, sotto, p, 9.0 if modo == Modo.MANO else BRILLA_FORZA)
+
+
 ## Quando questo specchio viene liberato, quello che ha sotto di condiviso (lei, la luce, il viso) se ne va con lui:
 ## gli altri specchi lo ricreano ([method _assicura_lei]) invece di toccare un oggetto liberato.
 func _notification(what: int) -> void:
 	if what == NOTIFICATION_PREDELETE:
 		if _luce and is_instance_valid(_luce) and is_ancestor_of(_luce):
+			fai_brillare(_luce, false)
 			_luce = null
 		if _lei and is_instance_valid(_lei) and is_ancestor_of(_lei):
 			_lei = null

@@ -66,6 +66,13 @@ func capture(body: Node3D) -> void:
 		img.flip_x()
 		img.generate_mipmaps()
 		images.append(img)
+	# quanta luce arriva sul pelo dalla stanza (non dal basso): è quella che rimbalza sui muri in vene
+	var media := Color(0, 0, 0)
+	for i in [0, 1, 2, 2, 4, 5]:
+		var piccola: Image = images[i].duplicate()
+		piccola.resize(1, 1, Image.INTERPOLATE_TRILINEAR)
+		media += piccola.get_pixel(0, 0) / 6.0
+	body.luce_media = media
 	var cm := Cubemap.new()
 	var err := cm.create_from_images(images)
 	vp.queue_free()

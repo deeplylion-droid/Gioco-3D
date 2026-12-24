@@ -1,0 +1,179 @@
+{
+ "_nota": "Fatto da tools/blender/medusa_gesti.py: durata, segni (s), dove sta la tua testa (occhi) nello spazio del modello.",
+ "affacciata": {
+  "durata": 4.0,
+  "ciclo": true,
+  "famiglia": "bordo",
+  "segni": {}
+ },
+ "affiora": {
+  "durata": 2.0,
+  "ciclo": false,
+  "famiglia": "bordo",
+  "segni": {
+   "mano_destra": 0.72,
+   "mano_sinistra": 0.88,
+   "occhio": 1.3
+  }
+ },
+ "si_copre": {
+  "durata": 1.0,
+  "ciclo": false,
+  "famiglia": "bordo",
+  "segni": {
+   "coperto": 0.7
+  }
+ },
+ "coperta": {
+  "durata": 2.4,
+  "ciclo": true,
+  "famiglia": "bordo",
+  "segni": {}
+ },
+ "scivola_sotto": {
+  "durata": 1.3,
+  "ciclo": false,
+  "famiglia": "bordo",
+  "segni": {
+   "sotto": 0.95
+  }
+ },
+ "cucu": {
+  "durata": 2.0,
+  "ciclo": false,
+  "famiglia": "bordo",
+  "segni": {
+   "sbircia": 0.46,
+   "scopre": 1.45
+  }
+ },
+ "manata": {
+  "durata": 1.5,
+  "ciclo": false,
+  "famiglia": "bordo",
+  "segni": {
+   "colpo": 0.46
+  }
+ },
+ "offre": {
+  "durata": 5.2,
+  "ciclo": false,
+  "famiglia": "bordo",
+  "segni": {
+   "prende": 0.6,
+   "posa": 1.6,
+   "lascia": 1.8,
+   "spinge": 2.25,
+   "spinto": 2.85,
+   "guarda_altrove": 4.1
+  }
+ },
+ "offre_attesa": {
+  "durata": 4.0,
+  "ciclo": true,
+  "famiglia": "bordo",
+  "segni": {}
+ },
+ "ripassa_orma": {
+  "durata": 4.5,
+  "ciclo": false,
+  "famiglia": "bordo",
+  "segni": {
+   "tocca": 0.95,
+   "finisce": 4.3
+  }
+ },
+ "ripassa_orma_palmo": {
+  "durata": 3.0,
+  "ciclo": false,
+  "famiglia": "bordo",
+  "segni": {
+   "palmo": 0.95,
+   "lascia": 1.9
+  }
+ },
+ "prova_sorriso": {
+  "durata": 14.0,
+  "ciclo": false,
+  "famiglia": "bordo",
+  "segni": {
+   "primo": 3.2,
+   "lascia": 4.6,
+   "troppo": 5.75,
+   "da_sola": 9.0,
+   "saluta": 10.2
+  }
+ },
+ "nasconde_dietro": {
+  "durata": 1.6,
+  "ciclo": false,
+  "famiglia": "bordo",
+  "segni": {
+   "sparito": 0.23
+  }
+ },
+ "io_e_te": {
+  "durata": 20.0,
+  "ciclo": false,
+  "famiglia": "bordo",
+  "segni": {
+   "paperella_su": 1.6,
+   "bambolina_su": 7.6,
+   "abbraccio": 9.6,
+   "sotto": 12.0,
+   "paperella_lascia": 15.2,
+   "asciuga": 15.9,
+   "fine": 19.0
+  }
+ },
+ "prende_viso": {
+  "durata": 2.8,
+  "ciclo": false,
+  "famiglia": "presa",
+  "segni": {
+   "tiene": 0.42,
+   "pupilla": 1.2,
+   "palpebra": 2.42
+  },
+  "occhi": [
+   0.0,
+   4.3,
+   1.62
+  ]
+ },
+ "abbraccia": {
+  "durata": 3.2,
+  "ciclo": false,
+  "famiglia": "presa",
+  "segni": {
+   "stringe": 0.38,
+   "solleva": 0.5,
+   "dondola": 0.95,
+   "tempia": 2.0,
+   "acqua": 2.6
+  },
+  "occhi": [
+   0.0,
+   4.3,
+   1.62
+  ]
+ },
+ "tocca_segno": {
+  "durata": 4.2,
+  "ciclo": false,
+  "famiglia": "bordo",
+  "segni": {
+   "stringe": 0.18,
+   "colpetto_1": 1.52,
+   "colpetto_2": 1.75,
+   "segno": 2.35,
+   "segno_fine": 3.15,
+   "lascia": 3.25
+  },
+  "occhi": [
+   -0.05,
+   2.45,
+   2.55
+  ]
+ }
+}

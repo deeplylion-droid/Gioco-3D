@@ -224,7 +224,7 @@ collision_layer = 0
 collision_mask = 2
 monitorable = false
 script = ExtResource("s_cp")
-order = -10
+order = -100
 spawn_point = NodePath("Ripartenza")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Gioco/CheckpointRisveglio"]
@@ -240,7 +240,7 @@ collision_layer = 0
 collision_mask = 2
 monitorable = false
 script = ExtResource("s_cp")
-order = -9
+order = -90
 spawn_point = NodePath("Ripartenza")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Gioco/CheckpointIngressoSpogliatoi"]
@@ -256,7 +256,7 @@ collision_layer = 0
 collision_mask = 2
 monitorable = false
 script = ExtResource("s_cp")
-order = -8
+order = -80
 spawn_point = NodePath("Ripartenza")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Gioco/CheckpointStanzino"]
@@ -272,7 +272,7 @@ collision_layer = 0
 collision_mask = 2
 monitorable = false
 script = ExtResource("s_cp")
-order = -7
+order = -70
 spawn_point = NodePath("Ripartenza")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Gioco/CheckpointLavapiedi"]
@@ -288,7 +288,7 @@ collision_layer = 0
 collision_mask = 2
 monitorable = false
 script = ExtResource("s_cp")
-order = -6
+order = -60
 spawn_point = NodePath("Ripartenza")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Gioco/CheckpointTornello"]
@@ -304,7 +304,7 @@ collision_layer = 0
 collision_mask = 2
 monitorable = false
 script = ExtResource("s_cp")
-order = -5
+order = -50
 spawn_point = NodePath("Ripartenza")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Gioco/CheckpointSaracinesca"]

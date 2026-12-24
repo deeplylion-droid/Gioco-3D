@@ -57,6 +57,8 @@ var _tornello_in_giro := false
 
 
 func _ready() -> void:
+	# le cose delle altre squadre, a zona pronta (innesti/LEGGIMI.md)
+	Innesti.monta.call_deferred(self, &"interni")
 	add_to_group(&"persist")
 	MaterialiInterni.applica(ambienti)
 	KitInterni.applica(ambienti, global_position)

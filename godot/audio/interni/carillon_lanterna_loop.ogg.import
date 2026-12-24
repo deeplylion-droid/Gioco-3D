@@ -12,7 +12,7 @@ dest_files=["res://.godot/imported/carillon_lanterna_loop.ogg-3e3da5d0aa4418aad7
 
 [params]
 
-loop=false
+loop=true
 loop_offset=0
 bpm=0
 beat_count=0

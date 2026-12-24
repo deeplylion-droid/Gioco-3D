@@ -82,7 +82,7 @@ func _run() -> void:
 		return _fine()
 	await _fino_alle_pozze()
 	var ingresso := String(GameState.salvataggio().get("checkpoint", ""))
-	check(ingresso.ends_with("CheckpointIngresso") and int(GameState.salvataggio().get("order", 0)) == 14,
+	check(ingresso.ends_with("CheckpointIngresso") and int(GameState.salvataggio().get("order", 0)) == 145,
 		"entrando si scrive il checkpoint d'ingresso, il 14 (%s)" % ingresso)
 	check(e.lei != null and e.lei.fase == LeiPozze.Fase.DORME, "nella stanza vera c'è lei, che dorme")
 	check(e.lei.letale and e.lei.acqua and e.lei.acqua.letale, "letale acceso")
@@ -107,7 +107,7 @@ func _run() -> void:
 		if GameState.is_dying:
 			morto = true
 			break
-	check(morto and GameState.last_death_cause == &"medusa" and e.lei.prese == 1, "dopo la pausa esce vicino a lui e lo prende: si muore (%s)" % GameState.last_death_cause)
+	check(morto and GameState.last_death_cause == &"medusa_sotto" and e.lei.prese == 1, "dopo la pausa esce vicino a lui e lo prende: si muore (%s)" % GameState.last_death_cause)
 	if not morto:
 		return _fine()
 	# la scena della morte vera, poi la ripartenza (se non finisce da sola in 12 s, la si salta come col tasto)

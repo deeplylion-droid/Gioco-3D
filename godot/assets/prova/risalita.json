@@ -1,8 +1,8 @@
 {
- "version": 1,
+ "version": 2,
  "scene": "res://scenes/sala_principale.tscn",
  "checkpoint": "Tecnici/Logica/Checkpoint/CheckpointT7Inizio",
- "order": 8,
+ "order": 80,
  "player": {
   "position": [
    -1.40000200271606,

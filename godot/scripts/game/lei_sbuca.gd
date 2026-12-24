@@ -257,6 +257,8 @@ func _physics_process(delta: float) -> void:
 				if _morbidezza and is_instance_valid(_morbidezza):
 					_morbidezza.trattieni = false
 		Fase.GUARDA:
+			if esito == &"non_trovato" and fa_regali and _regalo(p, delta):
+				return
 			if not puo_prendere() and in_vista(p):
 				in_vista_t += delta
 			_controlla_presa(p)
@@ -297,6 +299,98 @@ func _physics_process(delta: float) -> void:
 				_luce.light_energy = lerpf(2.6, 0.0, k * k)
 			if k >= 1.0:
 				_finita()
+
+
+# --- Il regalo (jilly-mente, 4) ------------------------------------------------------------------------------------------
+
+## Come è finito il nascondino (TiCerca): &"non_trovato", &"trovato", &"tradita", o &"" senza.
+var esito: StringName = &""
+## Se non ti ha trovato, alla fossa non prende: canta cucù, posa la Polaroid sul bordo, la spinge con un dito e guarda
+## altrove, come si fa coi gatti. Presa la foto se ne va da sola: hai vinto senza sparare. Falso: la fossa di sempre.
+static var fa_regali := true
+var _regalo_t := -1.0
+var _cucu := 0
+var _cucu_t := 0.0
+var _foto: Node3D
+var _foto_da := Vector3.ZERO
+var _foto_a := Vector3.ZERO
+var _saluta := -1.0
+
+
+## Vero finché il regalo è in corso (niente presa).
+func _regalo(p: Player, delta: float) -> bool:
+	var m := medusa as MedusaAffacciata
+	if m == null:
+		return false
+	var d := _in_pianta(p.global_position, punto_sbuca.global_position)
+	if m.bambola < 1.0:
+		m.bambola = 1.0
+		m.pausa.inclinata = 1.0
+		m.volto.palpebra(0.35, 0.6)
+	if _saluta >= 0.0:
+		_saluta += delta
+		if _saluta > 1.6:
+			m.bambola = 0.0
+			m.volto.palpebra(0.0, 0.15)
+			if m.has_meta(&"guarda_qui"):
+				m.remove_meta(&"guarda_qui")
+			vista_bene = true
+			_scivola()
+		return true
+	if _regalo_t < 0.0:
+		# cucù, verso l'angolo sbagliato: due note, poi più piano, poi una che cala
+		_cucu_t -= delta
+		if _cucu_t <= 0.0 and _cucu < 3 and d > 5.0:
+			_suona([&"lei_cucu", &"lei_cucu", &"lei_nota_cala"][_cucu], [0.0, -5.0, -6.0][_cucu])
+			_cucu += 1
+			_cucu_t = 6.0
+			m.set_meta(&"guarda_qui", punto_sbuca.global_transform * Vector3(-3.0 if _cucu % 2 else 2.5, 1.2, 4.0))
+			m.pausa.adesso()
+		if d < 5.5:
+			_regalo_t = 0.0
+			_posa_la_foto(m)
+		return true
+	_regalo_t += delta
+	if _foto and is_instance_valid(_foto) and _foto.is_inside_tree():
+		_foto.global_position = _foto_da.lerp(_foto_a, smoothstep(0.7, 2.0, _regalo_t))
+		if _regalo_t > 2.4 and _regalo_t - delta <= 2.4:
+			# si tira indietro e guarda altrove
+			m.set_meta(&"guarda_qui", punto_sbuca.global_transform * Vector3(3.5, 1.0, 1.0))
+			m.pausa.adesso()
+		if d > 11.0 and _regalo_t > 6.0:
+			_saluta = 0.0
+	elif _saluta < 0.0:
+		# presa: ti guarda una volta, palpebra lenta, e se ne va
+		if m.has_meta(&"guarda_qui"):
+			m.remove_meta(&"guarda_qui")
+		m.volto.palpebra_lenta()
+		_suona(&"lei_tre_note", -4.0)
+		_saluta = 0.0
+	return true
+
+
+## La Polaroid 9 (se non ce l'hai già) da sotto la sua mano al bordo, dalla tua parte.
+func _posa_la_foto(m: MedusaAffacciata) -> void:
+	var s := get_tree().current_scene
+	_foto = s.get_node_or_null(^"Polaroid/Polaroid09") as Node3D if s else null
+	if _foto == null:
+		return
+	_foto_da = _sul_bordo_della_fossa(1.98)
+	_foto_a = _sul_bordo_della_fossa(2.26)
+	_foto.global_transform = Transform3D(punto_sbuca.global_basis.orthonormalized(), _foto_da)
+	_foto.visible = true
+	m.set_meta(&"guarda_qui", _foto_a)
+	m.pausa.adesso()
+
+
+func _sul_bordo_della_fossa(z: float) -> Vector3:
+	var q := punto_sbuca.global_transform * Vector3(0.12, 0.0, z)
+	var r := PhysicsRayQueryParameters3D.create(Vector3(q.x, 1.3, q.z), Vector3(q.x, -0.2, q.z), Layers.WORLD)
+	if coperchio:
+		r.exclude = [coperchio.get_rid()]
+	var u := get_world_3d().direct_space_state.intersect_ray(r)
+	q.y = (u.position as Vector3).y + 0.004 if not u.is_empty() else 0.454
+	return q
 
 
 ## Le vasche basse si riempiono dalla fossa: piano da quando ripartono le pompe, poi, quando
@@ -688,6 +782,7 @@ func _fuga() -> void:
 	_luce.shadow_enabled = false
 	_luce.set_meta(&"risveglio_ignora", true)
 	add_child(_luce)
+	AcquaDiLei.fai_brillare(_luce, true)
 	if punto_sbuca:
 		_luce.global_position = punto_sbuca.global_position + Vector3(0.0, 0.2 - profondita * 0.6, 0.0)
 
@@ -695,6 +790,7 @@ func _fuga() -> void:
 func _finita() -> void:
 	fase = Fase.FINITA
 	if is_instance_valid(_luce):
+		AcquaDiLei.fai_brillare(_luce, false)
 		_luce.queue_free()
 	_luce = null
 	andata_via.emit()
@@ -946,6 +1042,10 @@ func _nascondi() -> void:
 
 
 func _ricomincia() -> void:
+	_regalo_t = -1.0
+	_cucu = 0
+	_cucu_t = 0.0
+	_saluta = -1.0
 	fase = Fase.ATTESA
 	_vuole_venire = false
 	in_vista_t = 0.0
@@ -955,6 +1055,7 @@ func _ricomincia() -> void:
 	_non_vista_t = 0.0
 	_nascondi()
 	if is_instance_valid(_luce):
+		AcquaDiLei.fai_brillare(_luce, false)
 		_luce.queue_free()
 	_luce = null
 
