@@ -1,8 +1,8 @@
 {
- "version": 1,
+ "version": 2,
  "scene": "res://scenes/sala_principale.tscn",
  "checkpoint": "SalaSottomarino/Checkpoint_6",
- "order": 60,
+ "order": 600,
  "player": {
   "position": [
    38.0,

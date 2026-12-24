@@ -1899,6 +1899,66 @@
   "lufs": -23.6,
   "lufs_max": -19.0
  },
+ "interfaccia/cera_01": {
+  "file": "res://audio/interfaccia/cera_01.ogg",
+  "canali": 1,
+  "durata": 0.456,
+  "loop": false,
+  "fonte": "sintesi",
+  "nota": "pastello a cera",
+  "lufs": null,
+  "lufs_max": -30.0
+ },
+ "interfaccia/cera_02": {
+  "file": "res://audio/interfaccia/cera_02.ogg",
+  "canali": 1,
+  "durata": 0.395,
+  "loop": false,
+  "fonte": "sintesi",
+  "nota": "pastello a cera",
+  "lufs": null,
+  "lufs_max": -30.0
+ },
+ "interfaccia/cera_03": {
+  "file": "res://audio/interfaccia/cera_03.ogg",
+  "canali": 1,
+  "durata": 0.406,
+  "loop": false,
+  "fonte": "sintesi",
+  "nota": "pastello a cera",
+  "lufs": null,
+  "lufs_max": -30.0
+ },
+ "interfaccia/cera_04": {
+  "file": "res://audio/interfaccia/cera_04.ogg",
+  "canali": 1,
+  "durata": 0.456,
+  "loop": false,
+  "fonte": "sintesi",
+  "nota": "pastello a cera",
+  "lufs": null,
+  "lufs_max": -30.0
+ },
+ "interfaccia/cera_05": {
+  "file": "res://audio/interfaccia/cera_05.ogg",
+  "canali": 1,
+  "durata": 0.42,
+  "loop": false,
+  "fonte": "sintesi",
+  "nota": "pastello a cera",
+  "lufs": null,
+  "lufs_max": -30.0
+ },
+ "interfaccia/cera_06": {
+  "file": "res://audio/interfaccia/cera_06.ogg",
+  "canali": 1,
+  "durata": 0.403,
+  "loop": false,
+  "fonte": "sintesi",
+  "nota": "pastello a cera",
+  "lufs": null,
+  "lufs_max": -30.0
+ },
  "interfaccia/ui_apri": {
   "file": "res://audio/interfaccia/ui_apri.ogg",
   "canali": 1,
@@ -1938,6 +1998,56 @@
   "nota": "tick_002",
   "lufs": null,
   "lufs_max": -28.0
+ },
+ "interfaccia/ui_fuoco_01": {
+  "file": "res://audio/interfaccia/ui_fuoco_01.ogg",
+  "canali": 1,
+  "durata": 0.16,
+  "loop": false,
+  "fonte": "sintesi",
+  "nota": "relè e smalto",
+  "lufs": null,
+  "lufs_max": -31.0
+ },
+ "interfaccia/ui_fuoco_02": {
+  "file": "res://audio/interfaccia/ui_fuoco_02.ogg",
+  "canali": 1,
+  "durata": 0.16,
+  "loop": false,
+  "fonte": "sintesi",
+  "nota": "relè e smalto",
+  "lufs": null,
+  "lufs_max": -31.0
+ },
+ "interfaccia/ui_fuoco_03": {
+  "file": "res://audio/interfaccia/ui_fuoco_03.ogg",
+  "canali": 1,
+  "durata": 0.16,
+  "loop": false,
+  "fonte": "sintesi",
+  "nota": "relè e smalto",
+  "lufs": null,
+  "lufs_max": -31.0
+ },
+ "interfaccia/ui_fuoco_04": {
+  "file": "res://audio/interfaccia/ui_fuoco_04.ogg",
+  "canali": 1,
+  "durata": 0.16,
+  "loop": false,
+  "fonte": "sintesi",
+  "nota": "relè e smalto",
+  "lufs": null,
+  "lufs_max": -31.0
+ },
+ "interfaccia/ui_fuoco_05": {
+  "file": "res://audio/interfaccia/ui_fuoco_05.ogg",
+  "canali": 1,
+  "durata": 0.16,
+  "loop": false,
+  "fonte": "sintesi",
+  "nota": "relè e smalto",
+  "lufs": null,
+  "lufs_max": -31.0
  },
  "interfaccia/ui_pausa": {
   "file": "res://audio/interfaccia/ui_pausa.ogg",
@@ -2678,6 +2788,126 @@
   "nota": "il lampeggiante giallo che gira",
   "lufs": -24.0,
   "lufs_max": -22.5
+ },
+ "regia/bagnato_a_terra_01": {
+  "file": "res://audio/regia/bagnato_a_terra_01.ogg",
+  "canali": 1,
+  "durata": 0.2,
+  "loop": false,
+  "fonte": "sintesi",
+  "nota": "un piede bagnato che si posa",
+  "lufs": null,
+  "lufs_max": -27.0
+ },
+ "regia/bagnato_a_terra_02": {
+  "file": "res://audio/regia/bagnato_a_terra_02.ogg",
+  "canali": 1,
+  "durata": 0.205,
+  "loop": false,
+  "fonte": "sintesi",
+  "nota": "un piede bagnato che si posa",
+  "lufs": null,
+  "lufs_max": -27.0
+ },
+ "regia/bagnato_a_terra_03": {
+  "file": "res://audio/regia/bagnato_a_terra_03.ogg",
+  "canali": 1,
+  "durata": 0.191,
+  "loop": false,
+  "fonte": "sintesi",
+  "nota": "un piede bagnato che si posa",
+  "lufs": null,
+  "lufs_max": -27.0
+ },
+ "regia/caduta_vuoto": {
+  "file": "res://audio/regia/caduta_vuoto.ogg",
+  "canali": 1,
+  "durata": 3.2,
+  "loop": false,
+  "fonte": "sintesi",
+  "nota": "chi cade nella torre",
+  "lufs": -20.8,
+  "lufs_max": -12.3
+ },
+ "regia/cerotto_strappo": {
+  "file": "res://audio/regia/cerotto_strappo.ogg",
+  "canali": 1,
+  "durata": 1.35,
+  "loop": false,
+  "fonte": "sintesi",
+  "nota": "il cerotto sul guanto",
+  "lufs": -32.1,
+  "lufs_max": -24.0
+ },
+ "regia/ninna_nanna_01": {
+  "file": "res://audio/regia/ninna_nanna_01.ogg",
+  "canali": 2,
+  "durata": 5.68,
+  "loop": false,
+  "fonte": "sintesi",
+  "nota": "nel nero dopo la presa, a un palmo dall'orecchio, l'ultima nota mezzo tono sopra",
+  "lufs": -25.0,
+  "lufs_max": -19.5
+ },
+ "regia/ninna_nanna_02": {
+  "file": "res://audio/regia/ninna_nanna_02.ogg",
+  "canali": 2,
+  "durata": 6.465,
+  "loop": false,
+  "fonte": "sintesi",
+  "nota": "nel nero dopo la presa, a un palmo dall'orecchio, l'ultima nota mezzo tono sopra",
+  "lufs": -25.0,
+  "lufs_max": -16.9
+ },
+ "regia/ninna_nanna_03": {
+  "file": "res://audio/regia/ninna_nanna_03.ogg",
+  "canali": 2,
+  "durata": 6.205,
+  "loop": false,
+  "fonte": "sintesi",
+  "nota": "nel nero dopo la presa, a un palmo dall'orecchio, l'ultima nota mezzo tono sopra",
+  "lufs": -25.0,
+  "lufs_max": -20.2
+ },
+ "regia/ninna_nanna_giusta_01": {
+  "file": "res://audio/regia/ninna_nanna_giusta_01.ogg",
+  "canali": 2,
+  "durata": 5.679,
+  "loop": false,
+  "fonte": "sintesi",
+  "nota": "dopo lo show: l'ultima nota giusta",
+  "lufs": -25.0,
+  "lufs_max": -20.2
+ },
+ "regia/passo_eco_grata_01": {
+  "file": "res://audio/regia/passo_eco_grata_01.ogg",
+  "canali": 1,
+  "durata": 0.9,
+  "loop": false,
+  "fonte": "sintesi",
+  "nota": "il passo in più sul grigliato",
+  "lufs": -32.7,
+  "lufs_max": -24.0
+ },
+ "regia/passo_eco_grata_02": {
+  "file": "res://audio/regia/passo_eco_grata_02.ogg",
+  "canali": 1,
+  "durata": 0.9,
+  "loop": false,
+  "fonte": "sintesi",
+  "nota": "il passo in più sul grigliato",
+  "lufs": -30.0,
+  "lufs_max": -24.0
+ },
+ "regia/passo_eco_grata_03": {
+  "file": "res://audio/regia/passo_eco_grata_03.ogg",
+  "canali": 1,
+  "durata": 0.9,
+  "loop": false,
+  "fonte": "sintesi",
+  "nota": "il passo in più sul grigliato",
+  "lufs": -32.7,
+  "lufs_max": -24.0
  },
  "squalo/jilly_richiamo": {
   "file": "res://audio/squalo/jilly_richiamo.ogg",

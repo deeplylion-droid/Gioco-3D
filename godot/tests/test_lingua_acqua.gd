@@ -1,0 +1,159 @@
+extends Node
+## La lingua dell'acqua: i cinque stati e i loro tempi, chi comanda, lo specchio vero di lei (AcquaDiLei) letto da sé, la
+## sua luce nel volume, e la tabella delle masse che tiene le 12 più vicine.
+## Uso: godot --headless --path godot --fixed-fps 60 --script res://tests/run.gd -- res://tests/test_lingua_acqua.gd
+
+const S := LinguaAcqua.Stato
+
+var _ok := 0
+var _no := 0
+var _cam: Camera3D
+
+
+func _ready() -> void:
+	_run.call_deferred()
+
+
+func _run() -> void:
+	_cam = Camera3D.new()
+	add_child(_cam)
+	_cam.make_current()
+	_stati()
+	await _specchio_vero()
+	await _masse()
+	print("RISULTATO: %d controlli ok, %d falliti" % [_ok, _no])
+	get_tree().quit(1 if _no > 0 else 0)
+
+
+func _passa(s: float) -> void:
+	for i in roundi(s * 60.0):
+		WaterManager.lingua.avanza(1.0 / 60.0)
+
+
+func _stati() -> void:
+	print("Gli stati")
+	var l: LinguaAcqua = WaterManager.lingua
+	l.set_process(false)
+	var visti: Array = []
+	l.stato_cambiato.connect(func(s, _p): visti.append(s))
+	var p := Vector3(1, -0.6, 2)
+	LinguaAcqua.segno(S.CE, p)
+	_passa(1.3)
+	check(l.presenza == 1.0 and is_equal_approx(l.raggio, 1.7) and l.fiato == 0.0, "c'è: chiazza piena da 1,7 m in 1,2 s")
+	check(absf(l.quota) < 0.001, "senza vasca il pelo è 0,6 m sopra la sua luce")
+	check(LinguaAcqua.quiete_a(Vector3(1, 0, 2)) == 1.0 and LinguaAcqua.quiete_a(Vector3(4, 0, 2)) == 0.0,
+			"ferma nella chiazza, viva fuori")
+	check(LinguaAcqua.quiete_a(Vector3(1, 3, 2)) == 0.0, "l'acqua di un altro piano non risponde")
+	var su := 0.0
+	var giu := 1.0
+	for i in 150:
+		_passa(1.0 / 60.0)
+		su = maxf(su, l.arrivo)
+		giu = minf(giu, l.arrivo)
+	check(su > 0.3 and giu == 0.0, "c'è: un anello alla volta, poi niente")
+	LinguaAcqua.segno(S.ARRIVA, p)
+	_passa(2.05)
+	check(l.arrivo == 1.0 and is_equal_approx(l.raggio, 3.4), "arriva: anelli pieni e chiazza da 3,4 m in 2 s")
+	var f0 := l._fase
+	_passa(1.0 / 60.0)
+	check(fposmod(l._fase - f0, TAU) < PI, "gli anelli si chiudono")
+	LinguaAcqua.segno(S.SPECCHIO, p)
+	_passa(0.15)
+	check(l.fiato == 1.0 and LinguaAcqua.quiete_a(Vector3(8, 0, 2)) == 1.0, "specchio: tutta ferma in 0,12 s")
+	check(LinguaAcqua.quiete_a(Vector3(20, 0, 2)) == 0.0, "le vasche dall'altra parte della sala no")
+	LinguaAcqua.segno(S.ESCE, p)
+	_passa(3.0 / 60.0)
+	check(l.fiato == 0.0 and l.presenza == 0.0 and l.arrivo < -0.9, "esce: il vetro si rompe in tre fotogrammi")
+	f0 = l._fase
+	_passa(1.0 / 60.0)
+	check(fposmod(l._fase - f0, TAU) > PI, "gli anelli si aprono")
+	_passa(3.1)
+	check(l.arrivo == 0.0, "e dopo 3 s sono finiti")
+	LinguaAcqua.segno(S.CALMA)
+	check(visti == [S.CE, S.ARRIVA, S.SPECCHIO, S.ESCE, S.CALMA], "un segnale per ogni cambio, in ordine")
+	l.set_process(true)
+
+
+func _specchio_vero() -> void:
+	print("Lo specchio vero")
+	var w := WaterBody.new()
+	w.size = Vector2(8, 8)
+	w.level = 0.0
+	w.bottom = -2.0
+	w.capture_env_cubemap = false
+	add_child(w)
+	var q := Marker3D.new()
+	add_child(q)
+	var s := AcquaDiLei.new()
+	s.punti_uscita = [q]
+	add_child(s)
+	s._assicura_lei()
+	var luce: OmniLight3D = s._luce
+	check(s.get(&"_luce") == luce, "la luce di lei si legge per nome")
+	s.set_physics_process(false)
+	luce.visible = true
+	luce.global_position = Vector3(1, -0.6, 1)
+	s.punto_luce = luce.global_position
+	s.vicinanza = 0.5
+	var attesi := {AcquaDiLei.Fase.LONTANA: S.CE, AcquaDiLei.Fase.ARRIVA: S.ARRIVA, AcquaDiLei.Fase.SPEGNE: S.ARRIVA,
+			AcquaDiLei.Fase.SILENZIO: S.SPECCHIO, AcquaDiLei.Fase.ESCE: S.ESCE, AcquaDiLei.Fase.SU: S.ESCE,
+			AcquaDiLei.Fase.SCENDE: S.CALMA}
+	for f in attesi:
+		s.fase = f
+		await get_tree().process_frame
+		await get_tree().process_frame
+		check(LinguaAcqua.stato_adesso() == attesi[f], "fase %s: stato %s" % [AcquaDiLei.Fase.keys()[f], S.keys()[attesi[f]]])
+		if f == AcquaDiLei.Fase.ARRIVA:
+			check(luce in WaterManager._glows, "la sua luce è nel volume")
+			check(WaterManager._glow_rows_for_light(luce)[1].a < 0.0, "e gli shader la riconoscono")
+			check(absf(WaterManager.lingua.quota) < 0.001, "la quota è quella della vasca")
+	s.fase = AcquaDiLei.Fase.SU
+	luce.global_position.y = 2.4
+	await get_tree().process_frame
+	await get_tree().process_frame
+	check(not luce in WaterManager._glows, "fuori dall'acqua il volume non è più suo")
+	LinguaAcqua.segno(S.ARRIVA, Vector3(2, -0.6, 2))
+	s.fase = AcquaDiLei.Fase.LONTANA
+	await get_tree().process_frame
+	check(LinguaAcqua.stato_adesso() == S.ARRIVA, "se qualcuno parla per lei, comanda lui")
+	LinguaAcqua.segno(S.CALMA)
+	s.queue_free()
+	await get_tree().process_frame
+	await get_tree().process_frame
+	check(LinguaAcqua.stato_adesso() == S.CALMA, "senza di lei l'acqua è calma")
+	w.queue_free()
+	await get_tree().process_frame
+
+
+func _masse() -> void:
+	print("Le masse d'acqua")
+	var prima: int = WaterManager.get_bodies().size()
+	var tutte: Array[WaterBody] = []
+	for i in 20:
+		var w := WaterBody.new()
+		w.size = Vector2(2, 2)
+		w.simulate_ripples = false
+		w.capture_env_cubemap = false
+		w.position = Vector3(i * 10.0, 0, 0)
+		add_child(w)
+		tutte.append(w)
+	_cam.global_position = Vector3(190, 1.6, 0)
+	for i in 30:
+		await get_tree().process_frame
+	var s: Array = WaterManager._scelte
+	check(prima == 0 and s.size() == 12, "agli shader ne vanno 12")
+	check(tutte[19] in s and tutte[8] in s and not tutte[7] in s, "le 12 più vicine, non le prime registrate")
+	check(WaterManager.get_bodies().size() == 20, "il gioco le vede tutte")
+	_cam.global_position = Vector3(0, 1.6, 0)
+	for i in 30:
+		await get_tree().process_frame
+	check(WaterManager._scelte == tutte.slice(0, 12), "camminando cambiano, sempre nell'ordine di registrazione")
+
+
+func check(cond: bool, cosa: String) -> void:
+	if cond:
+		_ok += 1
+		print("  ok  ", cosa)
+	else:
+		_no += 1
+		print("  NO  ", cosa)

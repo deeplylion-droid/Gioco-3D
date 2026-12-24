@@ -251,6 +251,8 @@ func _ready() -> void:
 	if interactor:
 		interactor.setup(self)
 	add_child(SlideFx.new(self))
+	# il richiamo: quanto ti sente lei
+	SensoDiLei.aggancia(self)
 	# la vibrazione del joypad: al morso e alla presa, e a impulsi quando lei è vicina
 	add_child(Vibrazione.new())
 	_update_head(1.0)
@@ -486,6 +488,7 @@ func _physics_process(delta: float) -> void:
 	_push_rigid_bodies(delta)
 	_follow_step_down(pre_floor, pre_transform.origin)
 	_after_move(delta, pre_vy)
+	SensoDiLei.passo(delta, self)
 	if global_position.y < fall_death_height:
 		GameState.kill_player(&"caduta")
 

@@ -44,8 +44,8 @@ const LUCE_LEI := 6.0
 const VERDE := Color(0.25, 1.0, 0.45)
 const R_TUBO := 0.78
 
-## Ordine del primo checkpoint (dopo quelli della torre, che partono da 20).
-@export var ordine_base := 40
+## Ordine del primo checkpoint (dopo quelli della torre, che partono da 200).
+@export var ordine_base := 400
 ## Secondi di getto sul bersaglio per aprire una paratia.
 @export var getto_per_aprire := 1.5
 ## Secondi per alzarsi: di solito, e la giusta della vasca 2 (sale piano: lì lei arriva subito).
@@ -684,7 +684,7 @@ func _checkpoint() -> void:
 	for cp in dati["checkpoint"]:
 		var a := Checkpoint.new()
 		a.name = "Checkpoint_%s" % String(cp["nome"])
-		a.order = ordine_base + i
+		a.order = ordine_base + i * Checkpoint.PASSO
 		var forma := CollisionShape3D.new()
 		var box := BoxShape3D.new()
 		var r: Array = cp["rett"]       # tutta la vasca (o il bacino)

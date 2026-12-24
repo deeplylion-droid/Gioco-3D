@@ -45,9 +45,9 @@ const DENTRO := 1.0
 ## sopra cui, se non servono, si scaricano.
 const RITORNO := 10.0
 const LONTANO := 14.0
-## I checkpoint della strada nuova: dalla sala pompe (6) al magazzino escluso (la serranda, 16).
-const ORDINE_DA := 6
-const ORDINE_A := 16
+## I checkpoint della strada nuova: dalla sala pompe (60) al magazzino escluso (la serranda, 160).
+const ORDINE_DA := 60
+const ORDINE_A := 160
 ## Il rosso che passa (risalita_fiume.md, 12): nella scala di servizio e nel corridoio verso il fiume le lampade d'emergenza
 ## girano. Falso: ferme, com'erano (scelta «luce di adesso» del 30 ottobre).
 const ROSSO_CHE_PASSA := true
