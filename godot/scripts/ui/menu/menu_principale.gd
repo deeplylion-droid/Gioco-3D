@@ -474,6 +474,7 @@ func _metti_in_scena() -> void:
 	# la memoria: un'apertura per avvio del gioco, non per ogni ritorno al titolo
 	if _memoria == null:
 		_memoria = MenuMemoria.leggi()
+		MenuMemoria.viva = _memoria
 		var giorni := _memoria.apri(Time.get_unix_time_from_system())
 		var caso := RandomNumberGenerator.new()
 		caso.randomize()
