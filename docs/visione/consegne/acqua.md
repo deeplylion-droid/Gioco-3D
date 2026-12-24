@@ -29,3 +29,15 @@
 
 ## Non misurato
 Costo su scheda vera, memoria e disegni prima e dopo.
+
+## Per la 0.8.0, nell'ordine del collaudo (24 dicembre)
+1. **Piscina:** via l'orlo nero a riva (sembra un buco nel pavimento); deve riflettere le luci rosse che ha sopra. Oggi non lo fa: dalla
+   spiaggia le pareti della vasca coprono le lampade, quindi serve una lampada in vista dell'acqua (con luce) o un riflesso forzato.
+2. **Pompe da calma:** riguardarla con la luce nuova di tecnici, poi decidere.
+3. **Il riflesso di lei:** via il contorno a puntini chiari su braccia e capelli; meno nitido, deve tremare con l'acqua anche nel fiato.
+4. **Pezzetti bianchi sull'acqua** vicino al bordo: meno e trasparenti. La causa non è ancora trovata.
+5. **La scala, tappa E:** getto più trasparente e rotto verso la fine; impatto con gocce che curvano e macchia lucida; il riverbero parte dalla
+   tanica, cala con la distanza e si piega sugli scalini.
+
+Chiesti da altre squadre: passi di luce in `wet_surface` e `lei_battito` su bagliore e scia (luce); cresta di schiuma a 6,5 m/s e forza
+della miccia (tunnel). Poi l'uscita bagnata, la fossa e le pozze da riguardare, il costo su una scheda vera.
