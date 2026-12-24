@@ -1002,3 +1002,7 @@ Alla ripartenza, nell'ordine:
   installato anche qui: niente processi pesanti mentre girano i workflow locali.
   Controllo di sicurezza: trig_018sim1bs2Wgno6wKTB7Gocg alle 23:05 UTC. Sessioni vecchie (Opus 5.5, contesti grandi): si usano solo per
   domande; la produzione va in sessioni nuove col modello nuovo.
+- 24 Dec 20:10 UTC: **PRIME SETTE SQUADRE DI PRODUZIONE CREATE** (sessioni nuove, modello nuovo, tabella in visione/SQUADRE.md): regista,
+  meccaniche, tecnici, fiume, infermeria, bambini-squalo, show-vasca. Base comune lavoro/stupore fda5285f (main + involucro della CI +
+  importazione pronta + docs/visione). Regista e meccaniche consegnano per prima cosa le API comuni (Regista, Vista, Audio.silenzio, SensoDiLei,
+  LanternaViva, RispostaBersaglio): le unisco subito in lavoro/stupore. Gli altri direttori stanno ancora scrivendo (locale).
