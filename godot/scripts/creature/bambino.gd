@@ -80,6 +80,17 @@ const CORSA_PRIMO_PASSO := 6.4 / 24.0
 ## Comincia già rivelato (il cubo spaccato, l'agnellino con il muso aperto).
 @export var rivelato_all_inizio := false
 
+## Finché è in vista lei non esce dall'acqua (AcquaDiLei.bambino_in_vista). Falso: non la tiene lontana (l'agnellino, che è
+## dalla sua parte; il cubo quando la sua griglia è spenta).
+@export var tiene_lontana := true
+## La verità sta nelle ombre (visione «bambini e squalo», intervento 2): il corpo che si vede è quello travestito, ma l'ombra
+## è quella dell'altro, aperto. Falso: ognuno fa la sua ombra, come prima.
+@export var ombra_vera := false:
+	set(v):
+		ombra_vera = v
+		if not _modelli.is_empty():
+			_mostra(e_rivelato)
+
 @export_group("Statua")
 ## Cosa fa quando il giocatore lo guarda. Con SI_GIRA all'inizio dà le spalle al punto verso
 ## cui è girato il nodo: giralo verso dove arriverà il giocatore.
@@ -201,6 +212,7 @@ var _sguardi: Array[LookAtModifier3D] = []
 var _inclinazioni: Array[InclinaTesta] = []
 ## Se c'è, la testa guarda lì invece che il giocatore (in OSSERVA): l'occhiata verso dove scapperà, prima di partire.
 var guarda_qui := Vector3.INF
+var _fisso := Vector3.INF
 var _occhio_mat: StandardMaterial3D
 var _occhio_testa: Array = []          # [Skeleton3D, indice osso Head] del modello rivelato
 var _bersaglio: Marker3D
@@ -530,7 +542,7 @@ func scappa_ora() -> void:
 		_anima(&"corsa", 0.3)
 	if _partendo:
 		for x in _piedi:
-			if (x[0] as Node3D).visible and (x[2] as Array)[2] >= 0:
+			if _mostrato(x[0]) and (x[2] as Array)[2] >= 0:
 				var sk := x[1] as Skeleton3D
 				_perno_osso = (x[2] as Array)[2]
 				_perno_pos = sk.global_transform * sk.get_bone_global_pose(_perno_osso).origin
@@ -730,7 +742,7 @@ func visibile_da(p: Player) -> bool:
 	# tutte le ossa del modello che si vede (dove sta davvero il corpo, anche di fianco: la griglia piatta qui sotto,
 	# col bambino girato di lato, finiva dietro uno spigolo mentre mezzo corpo era fuori; collaudo del 29 ottobre)...
 	for x in _piedi:
-		if not (x[0] as Node3D).visible:
+		if not _mostrato(x[0]):
 			continue
 		var sk := x[1] as Skeleton3D
 		for o in sk.get_bone_count():
@@ -759,7 +771,24 @@ func punto_testa() -> Vector3:
 	return global_position + global_basis.y * 1.0
 
 
+## Fissa subito [param punto] con tutta la testa, senza ritardo e in qualunque modalità (i quattro della torre nel lampo, il
+## girotondo del finale). Vector3.INF: torna a guardare come prima.
+func fissa(punto: Vector3) -> void:
+	_fisso = punto
+	for s in _sguardi:
+		s.duration = 0.0 if punto != Vector3.INF else 0.9
+	if punto != Vector3.INF:
+		_aggiorna_sguardo(0.0, null)
+
+
 func _aggiorna_sguardo(delta: float, p: Player) -> void:
+	if _fisso != Vector3.INF:
+		_bersaglio.global_position = _fisso
+		_influenza = 1.0
+		for s in _sguardi:
+			s.influence = 1.0
+		_aggiorna_occhio(p)
+		return
 	var vuole := p != null and segue_con_la_testa and modalita == Modalita.OSSERVA and not _reazione_in_corso
 	# disegnando, la testa alzata va verso il giocatore (tutta: è l'unico momento in cui ti guarda)
 	var alzata := p != null and modalita == Modalita.DISEGNA and _fase == 1
@@ -989,7 +1018,7 @@ func _tempo_della_corsa(delta: float) -> bool:
 	var ok := true
 	var sk: Skeleton3D = null
 	for x in _piedi:
-		if (x[0] as Node3D).visible:
+		if _mostrato(x[0]):
 			sk = x[1] as Skeleton3D
 	if _perno_osso >= 0 and sk and _vel > 0.0:
 		var avanti := (sk.global_basis.inverse() * global_basis.z).normalized()
@@ -1016,6 +1045,12 @@ func _tempo_della_corsa(delta: float) -> bool:
 	return ok
 
 
+## Mette subito lo scheletro nella posa dell'animazione di adesso (anche se il nodo non va avanti: fermo al buio).
+func posa_adesso() -> void:
+	for ap in _player_anim:
+		ap.advance(0.0)
+
+
 func _seek_tutti(t: float) -> void:
 	for ap in _player_anim:
 		ap.seek(t, true)
@@ -1025,7 +1060,7 @@ func _seek_tutti(t: float) -> void:
 ## dal pavimento), come [method _blocca_piede] col piede. Falso con tutti e due i piedi in aria.
 func _blocca_punta() -> int:
 	for x in _piedi:
-		if not (x[0] as Node3D).visible:
+		if not _mostrato(x[0]):
 			continue
 		var sk := x[1] as Skeleton3D
 		var ossa: Array = x[2]
@@ -1063,7 +1098,7 @@ func _passi() -> void:
 		_piede_alzato = [false, false]
 		return
 	for x in _piedi:
-		if not (x[0] as Node3D).visible:
+		if not _mostrato(x[0]):
 			continue
 		var sk := x[1] as Skeleton3D
 		var ossa: Array = x[2]
@@ -1086,7 +1121,7 @@ func _passi() -> void:
 ## centimetri in su (tallone e punta), rasoterra poco (0,25: la svolta non si ferma, ma lo trascina appena).
 func _piede_libero_alzato() -> float:
 	for x in _piedi:
-		if not (x[0] as Node3D).visible or _perno_osso < 0:
+		if not _mostrato(x[0]) or _perno_osso < 0:
 			continue
 		var sk := x[1] as Skeleton3D
 		var ossa: Array = x[2]
@@ -1103,7 +1138,7 @@ func _piede_libero_alzato() -> float:
 ## [osso, punto nel mondo] del piede a terra del modello che si vede (vuoto se non ci sono le ossa).
 func _piede_basso() -> Array:
 	for x in _piedi:
-		if not (x[0] as Node3D).visible:
+		if not _mostrato(x[0]):
 			continue
 		var sk := x[1] as Skeleton3D
 		var ossa: Array = x[2]
@@ -1131,7 +1166,7 @@ func piedi_piu_in_basso() -> float:
 func punto_piu_in_basso() -> Vector3:
 	var q := Vector3(0, INF, 0)
 	for x in _piedi:
-		if not (x[0] as Node3D).visible:
+		if not _mostrato(x[0]):
 			continue
 		var sk := x[1] as Skeleton3D
 		for o: int in x[2]:
@@ -1172,11 +1207,39 @@ func _sparisci() -> void:
 		queue_free()
 
 
+## [param m] è il modello che il giocatore vede (con [member ombra_vera] anche l'altro è acceso, ma fa solo ombra).
+func _mostrato(m: Node3D) -> bool:
+	return m.visible and (_modelli.size() < 2 or (m == _modelli[1]) == e_rivelato)
+
+
+## Un lampo di verità: per [param s] secondi si vede com'è davvero (il modello aperto), poi torna travestito.
+func lampo_di_verita(s: float) -> void:
+	if e_rivelato or _modelli.size() < 2:
+		return
+	_mostra(true)
+	await get_tree().create_timer(s, false).timeout
+	if is_instance_valid(self) and is_inside_tree():
+		_mostra(false)
+
+
 func _mostra(aperto: bool) -> void:
 	e_rivelato = aperto and _modelli.size() > 1
 	var da: AnimationPlayer = _player_anim[0] if not _player_anim.is_empty() else null
 	for i in _modelli.size():
-		_modelli[i].visible = (i == 1) == e_rivelato
+		var suo := (i == 1) == e_rivelato
+		# (con l'ombra vera il travestito si vede e non fa ombra, l'aperto fa solo ombra: hanno lo stesso scheletro e vanno insieme)
+		var solo_ombra := ombra_vera and i == 1 and not e_rivelato
+		_modelli[i].visible = suo or solo_ombra
+		var ombra := GeometryInstance3D.SHADOW_CASTING_SETTING_ON
+		if solo_ombra:
+			ombra = GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY
+		elif ombra_vera and i == 0 and _modelli.size() > 1:
+			ombra = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		for mi: GeometryInstance3D in _modelli[i].find_children("*", "GeometryInstance3D", true, false):
+			mi.cast_shadow = ombra
+	var firma := get_node_or_null(^"Firma") as FirmaLuce
+	if firma:
+		firma.ombra_lunga(1.1 if ombra_vera and not e_rivelato else 0.0)
 	# il modello che si vede riparte dallo stesso istante dell'altro
 	if da and _player_anim.size() > 1 and da.current_animation != &"":
 		var t := da.current_animation_position

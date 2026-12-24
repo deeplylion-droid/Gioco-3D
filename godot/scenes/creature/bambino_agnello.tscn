@@ -3,13 +3,16 @@
 [ext_resource type="Script" path="res://scripts/creature/bambino.gd" id="1_bambino"]
 [ext_resource type="PackedScene" path="res://assets/models/bambini/bambino_agnello_calmo.glb" id="2_calmo"]
 [ext_resource type="PackedScene" path="res://assets/models/bambini/bambino_agnello_occhio.glb" id="3_rivelato"]
-[ext_resource type="Script" path="res://scripts/creature/agnello_fluorescente.gd" id="4_luminoso"]
+[ext_resource type="Script" path="res://scripts/creature/firma_luce.gd" id="4_firma"]
 [ext_resource type="Texture2D" path="res://assets/models/bambini/luminoso/agnello_luminoso_calmo.png" id="5_calmo"]
 [ext_resource type="Texture2D" path="res://assets/models/bambini/luminoso/agnello_luminoso_rivelato.png" id="6_rivelato"]
+[ext_resource type="Texture2D" path="res://assets/models/bambini/firme/firma_agnello_calmo.png" id="7_calmo"]
+[ext_resource type="Texture2D" path="res://assets/models/bambini/firme/firma_agnello_rivelato.png" id="8_rivelato"]
 
 [node name="BambinoAgnello" type="Node3D" groups=["bambini"]]
 script = ExtResource("1_bambino")
 suono_passi = &"passo_agnellino"
+tiene_lontana = false
 corsa_primo_passo = 0.316667
 vel_camminata_anim = 0.34
 vel_corsa_anim = 1.9
@@ -19,10 +22,18 @@ vel_corsa_anim = 1.9
 [node name="Rivelato" parent="." instance=ExtResource("3_rivelato")]
 visible = false
 
-[node name="Luminoso" type="Node" parent="."]
-editor_description = "L'agnellino luminoso (scelta dell'utente del 18 ottobre, variante B): la medusa l'ha modificato coi suoi geni e tutto il pelo brilla a chiazze del rosa dei suoi tentacoli, più forte sul muso. Maschere da assets_src/agnello_fluo/maschere.py."
-script = ExtResource("4_luminoso")
-maschera_calmo = ExtResource("5_calmo")
-maschera_rivelato = ExtResource("6_rivelato")
-occhio_grande = false
-energia = 1.6
+[node name="Firma" type="Node" parent="."]
+editor_description = "La firma dell'agnellino (visione, 24 dicembre): al buio una macchia rosa con due buchi neri, i bottoni. Il pelo a chiazze è quello scelto dall'autore il 18 ottobre, meno piatto; com'era prima: FirmaLuce.attive = false."
+script = ExtResource("4_firma")
+maschera_calmo = ExtResource("7_calmo")
+maschera_rivelato = ExtResource("8_rivelato")
+colore = Color(1, 0.18, 0.66, 1)
+energia = 0.45
+quota_vicino = 0.2
+bordo = 1.5
+bagnato_scuro = 0.62
+bagnato_ruvido = 0.3
+bozzi = 0.015
+occhio = 0.12
+prima_calmo = ExtResource("5_calmo")
+prima_rivelato = ExtResource("6_rivelato")

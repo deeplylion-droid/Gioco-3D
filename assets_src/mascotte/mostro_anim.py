@@ -54,13 +54,20 @@ MANO_MUSO = 0.42          # quanto i polsi restano lontani dalla bocca e dal mus
 #   goccia di bava gli cade sulla faccia (sullo schermo, Godot);
 # - APRE: la bocca si spalanca, e da MINACCIA i MORSI (B): non più tre a tempo, ma due svelti, una PAUSA lunga a bocca
 #   spalancata e ferma, e uno scatto improvviso fin quasi alla faccia con la bocca chiusa 0,3 s.
-ANTICIPO = 3.0
+# - IL BAGNINO (visione «bambini e squalo», intervento 3, 24 dicembre): fra LUCE e il fiuto gli preme sul petto tre volte (SPINTE), come
+#   chi prova a far respirare uno tirato fuori dall'acqua; poi annusa, apre la bocca e gli soffia dentro (SOFFIO); nella pausa a
+#   bocca spalancata la mano torna sul petto e trema: si trattiene. Tutto il resto è com'era, T_SPINTE secondi dopo.
+T_SPINTE = 1.9
+ANTICIPO = 3.0 + T_SPINTE
 FASI = dict(MINACCIA=2.4 + ANTICIPO, RICHIAMO=5.4 + ANTICIPO, ARRETRA=6.05 + ANTICIPO)
 LUCE = 2.4                                   # fine del buio: la luce resta accesa
 LAMPI = ((0.55, 0.16), (1.30, 0.18), (2.00, 0.20))     # (inizio, durata) dei lampi nel buio
 APRE = FASI['MINACCIA'] - 0.4                # la bocca chiusa si spalanca (spalancata a MINACCIA)
 GOCCIA = APRE - 0.6                          # la goccia di bava sulla faccia (sullo schermo)
-FIUTI = (LUCE + 0.45, LUCE + 1.15, LUCE + 1.75, APRE - 0.35)   # i colpi di fiuto (0,35 s l'uno)
+ANNUSA0 = LUCE + T_SPINTE                    # da qui annusa (prima dell'intervento 3 era LUCE)
+FIUTI = (ANNUSA0 + 0.45, ANNUSA0 + 1.15, ANNUSA0 + 1.75, APRE - 0.35)   # i colpi di fiuto (0,35 s l'uno)
+SPINTE = (LUCE + 0.42, LUCE + 0.98, LUCE + 1.54)   # il fondo di ogni spinta sul petto
+SOFFIO = (APRE + 0.10, FASI['MINACCIA'] + 0.35)     # gli soffia in bocca (la vista si appanna, Godot)
 SUONO_MINACCIA = APRE                        # quando parte squalo_minaccia (il fiato a bocca aperta)
 # i morsi: (dalla MINACCIA, quanto resta chiusa); la pausa ferma a bocca spalancata
 MORSI = ((0.45, 0.08), (0.85, 0.08), (2.2, 0.30))
@@ -273,14 +280,39 @@ def annusa(t):
     """Quanto è chino a annusare (0..1): giù dalla luce, risale verso la faccia fino ad APRE. (Collaudo di grafica-2
     su 86ab11f9: la testa scendeva già da LUCE - 0,4, nel buio, sopra la camera ancora sdraiata, e la camera saltava
     indietro di mezzo metro per restare fuori dalla pelle; ora scende solo dalla luce, mentre la camera si tira su.)"""
-    return chiavi(t, [(LUCE + 0.25, 0.0), (LUCE + 0.85, 1.0), (APRE - 1.0, 0.75), (APRE - 0.05, 0.0)])
+    return chiavi(t, [(ANNUSA0 + 0.25, 0.0), (ANNUSA0 + 0.85, 1.0), (APRE - 1.0, 0.75), (APRE - 0.05, 0.0)])
 
 
 def ritira(t):
     """(0.3.23) Quanto si è ritratto col corpo per annusare (0..1): prima si ritrae (all'arrivo la testa è sopra la
     camera sdraiata), poi la testa scende davanti al petto del giocatore (annusa); torna avanti con la bocca che si
     apre. Così il muso non passa mai dove sta la camera."""
-    return chiavi(t, [(LUCE - 0.1, 0.0), (LUCE + 0.35, 1.0), (APRE - 1.0, 1.0), (APRE - 0.05, 0.0)])
+    return chiavi(t, [(ANNUSA0 - 0.1, 0.0), (ANNUSA0 + 0.35, 1.0), (APRE - 1.0, 1.0), (APRE - 0.05, 0.0)])
+
+
+def sul_petto(t):
+    """Quanto la mano sinistra è sul petto del giocatore (0..1): ci arriva già nel buio, così la luce la trova lì."""
+    return chiavi(t, [(LUCE - 0.30, 0.0), (LUCE + 0.12, 1.0), (ANNUSA0 - 0.12, 1.0), (ANNUSA0 + 0.35, 0.0)])
+
+
+def spinta(t):
+    """Il peso di ogni spinta (0..1): giù in 0,14 s, un attimo ferma, su in 0,24."""
+    out = 0.0
+    for c in SPINTE:
+        out = max(out, liscio(0.0, 1.0, c - 0.14, c, t) - liscio(0.0, 1.0, c + 0.05, c + 0.29, t))
+    return out
+
+
+def si_trattiene(t):
+    """Nella pausa a bocca spalancata la mano torna sul petto e trema (0..1)."""
+    a, b = FASI['MINACCIA'] + PAUSA[0], FASI['MINACCIA'] + PAUSA[1]
+    return liscio(0.0, 1.0, a - 0.30, a + 0.05, t) - liscio(0.0, 1.0, b - 0.02, b + 0.30, t)
+
+
+# dove sta il polso sinistro quando preme (spazio della radice, m): sdraiato il petto è a 0,2 m da terra, e la mano ha dita
+# lunghe; nella pausa il giocatore è in ginocchio e il petto è più su
+PETTO_GIU = (0.10, GIOCATORE_Y + 0.62, 0.50)
+PETTO_SU = (0.13, GIOCATORE_Y + 0.50, 0.66)
 
 
 def fiuto(t):
@@ -296,7 +328,7 @@ def fiuto(t):
 def yaw_annusa(t):
     """(0.3.23) Annusando gira tutto il corpo (gradi): il muso parte dalla sinistra del giocatore e passa alla sua
     destra. Non è il giro: busto e testa non lo compensano (vedi posa, yaw_g)."""
-    return chiavi(t, [(LUCE + 0.2, 0.0), (LUCE + 1.0, -42.0), (APRE - 1.4, -18.0), (APRE - 0.6, 4.0), (APRE, 0.0)])
+    return chiavi(t, [(ANNUSA0 + 0.2, 0.0), (ANNUSA0 + 1.0, -42.0), (APRE - 1.4, -18.0), (APRE - 0.6, 4.0), (APRE, 0.0)])
 
 
 def radice(t):
@@ -439,7 +471,8 @@ def posa(t, piedi):
     giu = annusa(t)
     ferma = fermo_nella_pausa(t)
     # (0.3.23) chino ad annusare: il bacino più giù
-    abbassa = 0.14 * chino + 0.22 * giu
+    sp, pr, tr = sul_petto(t), spinta(t), si_trattiene(t)
+    abbassa = 0.14 * chino + 0.22 * giu + sp * (0.17 + 0.045 * pr)
     # il peso: a ogni piede che si pianta (arretra e giro) il bacino scende e risale
     for lato, a, b, y in passi_arretra():
         abbassa += 0.045 * math.exp(-((t - b - 0.06) / 0.11) ** 2)
@@ -483,8 +516,8 @@ def posa(t, piedi):
     yaw_g = math.degrees(radice(t)[2]) - yaw_annusa(t)
     tiene = 1.0 - liscio(0.0, 1.0, g_(0.55), C + 0.6, t)
     torsione = -yaw_g * tiene * 0.4 / 58.0
-    p['spina'] = [('x', 5 * chino + 9 * corsa + 1.5 * resp), ('z', -4 * corsa * math.sin(fase) * dritto + 26 * torsione)]
-    p['petto'] = [('x', 4 * chino + 2 * corsa - 2 * resp), ('z', -6 * corsa * math.sin(fase) * dritto + 32 * torsione)]
+    p['spina'] = [('x', 5 * chino + 9 * corsa + 1.5 * resp + sp * (9 + 3.5 * pr)), ('z', -4 * corsa * math.sin(fase) * dritto + 26 * torsione)]
+    p['petto'] = [('x', 4 * chino + 2 * corsa - 2 * resp + sp * (7 + 3 * pr)), ('z', -6 * corsa * math.sin(fase) * dritto + 32 * torsione)]
     # alla porta il busto si piega di più
     p['spina'].append(('x', liscio(0, 10, tp - 0.32, tp - 0.10, t) - liscio(0, 10, tp + 0.16, tp + 0.38, t)))
     # (girare le spalle di sbieco portava di lato anche la testa, che sta molto avanti, e la faceva entrare nello
@@ -512,11 +545,11 @@ def posa(t, piedi):
                 scatti += 11.0 * (liscio(0.0, 1.0, tc - 0.12, tc, t) - liscio(0.0, 1.0, tc + tieni + 0.06, tc + tieni + 0.4, t))
     # annusando: il muso giù verso il corpo, che passa dalla sua sinistra (-) alla sua destra (+) e sale verso la
     # faccia (vedi annusa), coi colpi di fiuto
-    lato_muso = chiavi(t, [(LUCE, -26.0), (APRE - 1.4, -8.0), (APRE - 0.6, 10.0), (APRE, 0.0)]) * min(1.0, giu * 3.0)
+    lato_muso = chiavi(t, [(ANNUSA0, -26.0), (APRE - 1.4, -8.0), (APRE - 0.6, 10.0), (APRE, 0.0)]) * min(1.0, giu * 3.0)
     fiu = fiuto(t)
     # dietro la porta, fermandosi, gira la testa di lato (il muso non arriva al muro di fondo del vano)
     gira_testa = liscio(0.0, TESTA_GIRA, tp + 0.05, tp + 0.4, t)
-    p['collo'] = [('x', 6 * chino + 0.5 * tremito - 4 * corsa + 44 * giu), ('z', guarda * 0.45 + gira_testa * 0.45 + 0.45 * lato_muso),
+    p['collo'] = [('x', 6 * chino + 0.5 * tremito - 4 * corsa + 44 * giu - sp * 6), ('z', guarda * 0.45 + gira_testa * 0.45 + 0.45 * lato_muso),
                   ('x', alza * 0.5)]
     # con la bocca spalancata il muso si alza: l'apertura guarda in avanti, verso la faccia del giocatore
     muso_su = chiavi(t, [(0.0, 0.0), (APRE - 0.3, -4.0), (M, -24.0), (R + 0.05, -24.0), (R + 0.50, 0.0)])
@@ -571,6 +604,14 @@ def posa(t, piedi):
         if s == 'L':
             basse = Vector((0.46 * segno, GIOCATORE_Y + 0.55, 0.62)) - spalla
             minaccia = minaccia.lerp(basse, giu)
+            # le tre spinte sul petto, e la mano che trema nella pausa
+            for quanto, dove, giu_z in ((sp, PETTO_GIU, 0.055 * pr), (tr, PETTO_SU, 0.0)):
+                if quanto > 0.0:
+                    q = Vector(dove) - spalla
+                    q.z += abbassa - giu_z          # (la spalla scende col bacino: il punto sul petto no)
+                    if dove is PETTO_SU:
+                        q += Vector((math.sin(t * 81.0), 0.0, math.sin(t * 67.0 + 1.0))) * 0.006
+                    minaccia = minaccia.lerp(q, quanto)
         # nella corsa la mano che pende si tiene su, davanti al petto (non deve strisciare a terra)
         # (meno su e più avanti di prima: alzata a 42 cm, con l'avambraccio in su, gli artigli puntavano al mento)
         su = Vector((-0.05, -0.20, 0.30)) if s == 'L' else Vector((0.0, 0.0, -0.05))
@@ -597,7 +638,7 @@ def posa(t, piedi):
         p['_mano.' + s] = mano
     # (nel giro i polsi seguono il dondolo, in ritardo: le mani non restano rigide)
     # (nella corsa il polso sinistro piegato in giù: gli artigli verso terra, non verso il mento)
-    p['mano.L'] = [('x', -10 * braccia + 4 * rumore(t, 2.0, 3.0) * braccia * (1.0 - ferma) + 14 * dondolo * nel_giro + 30 * corsa),
+    p['mano.L'] = [('x', -52 * sp - 34 * tr - 10 * braccia + 4 * rumore(t, 2.0, 3.0) * braccia * (1.0 - ferma) + 14 * dondolo * nel_giro + 30 * corsa),
                    ('z', math.degrees(ritardo) * 0.6 * nel_giro)]
     p['mano.R'] = [('x', 4 * rumore(t, 2.2, 5.0) * braccia * (1.0 - ferma) - 12 * dondolo * nel_giro),
                    ('z', math.degrees(ritardo) * 0.6 * nel_giro + MANO_R_POLSO * minaccia_r)]
@@ -627,7 +668,8 @@ def dati_per_godot(piedi):
     return dict(fps=FPS, durata=round(tp + 0.9, 3), porta=round(tp, 3), passi=sorted(passi), sbuffo=SBUFFO,
                 ringhio=round(FASI['ARRETRA'] + 0.1, 3),
                 giocatore_y=GIOCATORE_Y, porta_y=PORTA_Y, luce=LUCE, lampi=[list(l) for l in LAMPI], apre=APRE,
-                goccia=GOCCIA, fiuti=list(FIUTI), suono_minaccia=SUONO_MINACCIA,
+                goccia=round(GOCCIA, 3), fiuti=[round(f, 3) for f in FIUTI], suono_minaccia=SUONO_MINACCIA,
+                spinte=[round(x, 3) for x in SPINTE], annusa_da=round(ANNUSA0, 3), soffio=[round(x, 3) for x in SOFFIO],
                 morsi=[[round(FASI['MINACCIA'] + dm, 3), tieni] for dm, tieni in MORSI],
                 pausa=[round(FASI['MINACCIA'] + PAUSA[0], 3), round(FASI['MINACCIA'] + PAUSA[1], 3)],
                 **{k.lower(): v for k, v in FASI.items() if v is not None})

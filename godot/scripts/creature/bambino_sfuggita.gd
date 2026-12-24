@@ -75,6 +75,23 @@ enum Stato { ATTESA, GUARDA, SCAPPA, FINITO }
 @export var pastello_lontano := 0.25
 ## Non compare mentre lei è fuori dall'acqua (AcquaDiLei in uso, non LONTANA né CALMA): mai insieme a lei.
 @export var aspetta_lei := false
+@export_group("La lanterna")
+## La verità sta nelle ombre (visione «bambini e squalo», intervento 2): il bambino è già lì da quando la zona si carica, al
+## buio e senza la sua firma. Finito quello che si aspetta ([member aspetta]) passa [member lanterna_dopo] secondi e, clic, si
+## accende la lanterna per terra in [member lanterna_dove] (coordinate del genitore): lui ti guarda, e la sua ombra sul muro
+## è quella vera. Se quello che si aspetta non succede, il clic arriva lo stesso sotto [member lanterna_vicino] metri. La
+## lanterna resta accesa. Vector3.INF: niente lanterna, compare come prima.
+@export var lanterna_dove := Vector3.INF
+@export var lanterna_giro := 0.0
+@export var lanterna_dopo := 1.0
+@export var lanterna_vicino := 8.5
+## Per quanto lo si vede almeno, dal clic, anche se il giocatore è già vicino (s).
+@export var lanterna_minimo := 1.8
+## Le luci della zona che restano spente finché la lanterna non si accende.
+@export var spente_prima: Array[Light3D] = []
+var lanterna: LanternaCampeggio
+var _clic_tra := -1.0
+
 ## Condizione in più per comparire (vero: può comparire), per esempio «gli acquari ci sono e non sono risolti».
 var pronto_se := Callable()
 
@@ -128,7 +145,68 @@ func _ready() -> void:
 		bambino.distanza_alza_testa = distanza_alza_testa
 		bambino.scappa.connect(_su_scappa)
 		bambino.lascia_il_pastello.connect(_su_pastello)
+	if _con_lanterna():
+		lanterna = LanternaCampeggio.new()
+		lanterna.name = "Lanterna"
+		lanterna.top_level = true
+		add_child(lanterna)
+		lanterna.global_position = get_parent().to_global(lanterna_dove) if get_parent() is Node3D else lanterna_dove
+		lanterna.rotation.y = lanterna_giro
+		bambino.ombra_vera = true
+		_gia_li()
 	_riscalda.call_deferred()
+
+
+func _con_lanterna() -> bool:
+	return lanterna_dove != Vector3.INF
+
+
+## È già lì, fermo al buio: niente firma, le luci vicine spente. Non conta come un bambino in vista.
+func _gia_li() -> void:
+	bambino.tiene_lontana = false
+	bambino.visible = true
+	bambino.azzera()
+	bambino.posa_adesso()
+	bambino.modalita = Bambino.Modalita.SPARITO
+	_clic_tra = -1.0
+	var f := _firma()
+	if f:
+		f.spegni(0.0)
+	for l in spente_prima:
+		if is_instance_valid(l):
+			l.visible = false
+
+
+func _firma() -> FirmaLuce:
+	return bambino.get_node_or_null(^"Firma") as FirmaLuce
+
+
+func _attesa_lanterna(p: Player, delta: float) -> void:
+	if _clic_tra >= 0.0:
+		_clic_tra -= delta
+		if _clic_tra <= 0.0:
+			_clic()
+		return
+	if _pronto(p):
+		_clic_tra = lanterna_dopo
+	elif global_position.distance_to(p.global_position) < lanterna_vicino and _nella_zona(p):
+		# (non ha guardato lei all'oblò ed è passato: lei si stacca e va via alle sue spalle; poi, come sempre, il clic)
+		if is_instance_valid(aspetta) and aspetta is ObloLei:
+			(aspetta as ObloLei).via()
+		elif aspetta == null:
+			_clic_tra = 0.0
+
+
+func _clic() -> void:
+	lanterna.accendi()
+	bambino.tiene_lontana = true
+	var f := _firma()
+	if f:
+		f.accendi(0.3)
+	for l in spente_prima:
+		if is_instance_valid(l):
+			l.visible = true
+	_mostra()
 
 
 func _process(delta: float) -> void:
@@ -138,6 +216,9 @@ func _process(delta: float) -> void:
 		return
 	match stato:
 		Stato.ATTESA:
+			if _con_lanterna():
+				_attesa_lanterna(p, delta)
+				return
 			if not _pronto(p):
 				return
 			var lontano := compare_lontano > 0.0 and global_position.distance_to(p.global_position) > compare_lontano
@@ -154,6 +235,8 @@ func _process(delta: float) -> void:
 			if _guardato(p):
 				_visto += delta
 			var vicino := global_position.distance_to(p.global_position) < distanza_fuga
+			if _con_lanterna() and _t < lanterna_minimo:
+				return
 			if _fuga_tra < 0.0 and (_visto >= tempo_visto or vicino):
 				_fuga_tra = preparazione if vicino else attesa_prima_di_scappare
 			if _fuga_tra >= 0.0:
@@ -169,10 +252,8 @@ func _process(delta: float) -> void:
 
 ## Il giocatore è nella zona e quello che si aspetta è finito.
 func _pronto(p: Player) -> bool:
-	if zona.size != Vector3.ZERO:
-		var dove: Vector3 = get_parent().to_local(p.global_position) if get_parent() is Node3D else p.global_position
-		if not zona.has_point(dove):
-			return false
+	if not _nella_zona(p):
+		return false
 	# (lei dietro l'oblò dello stesso posto: mai insieme a lei, solo dopo che è stata vista ed è andata via; se lei non
 	# c'è stata, perché il giocatore non l'ha vista, il bambino non compare: ritornando lei ricompare per prima)
 	if pronto_se.is_valid() and not bool(pronto_se.call()):
@@ -183,6 +264,12 @@ func _pronto(p: Player) -> bool:
 		var o := aspetta as ObloLei
 		return o.stato == ObloLei.Stato.FINITA or not o.attivo
 	return true
+
+
+func _nella_zona(p: Player) -> bool:
+	if zona.size == Vector3.ZERO:
+		return true
+	return zona.has_point(get_parent().to_local(p.global_position) if get_parent() is Node3D else p.global_position)
 
 
 ## Lei è fuori dall'acqua da qualche parte (il motore AcquaDiLei in uso, non lontana né calma).
@@ -270,6 +357,12 @@ func _sparito() -> void:
 
 func _fine() -> void:
 	stato = Stato.FINITO
+	if lanterna:
+		# (la lanterna resta accesa davanti al disegno; ripartendo da un checkpoint di dopo, già accesa)
+		lanterna.accendi()
+		for l in spente_prima:
+			if is_instance_valid(l):
+				l.visible = true
 	if bambino:
 		bambino.visible = false
 		bambino.process_mode = Node.PROCESS_MODE_DISABLED
@@ -305,6 +398,9 @@ func load_state(s: Dictionary) -> void:
 			bambino.visible = false
 			bambino.process_mode = Node.PROCESS_MODE_DISABLED
 			bambino.global_transform = global_transform
+			if _con_lanterna():
+				lanterna.spegni(0.0)
+				_gia_li()
 
 
 # ---------------------------------------------------------------- riscaldamento
@@ -327,7 +423,7 @@ func _riscalda() -> void:
 	bambino.visible = true
 	await RiscaldamentoShader.disegna_a_pezzi(bambino, principale, 2, Callable(), _giro.bind(principale))
 	if stato == Stato.ATTESA and is_instance_valid(bambino):
-		bambino.visible = false
+		bambino.visible = _con_lanterna()
 
 
 func _giro(principale: Viewport) -> void:
