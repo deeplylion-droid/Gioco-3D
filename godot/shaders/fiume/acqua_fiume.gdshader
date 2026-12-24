@@ -38,11 +38,14 @@ uniform float lontano_riflesso = 26.0;
 uniform vec3 riserva : source_color = vec3(0.012, 0.013, 0.016);
 uniform float rosa = 1.0;
 /** La volta di stelle della Galleria, riflessa per calcolo: quota del mondo (0 forza = niente). */
-uniform sampler2D stelle_tex : source_color, filter_linear_mipmap, repeat_enable;
+uniform sampler2D stelle_tex : filter_linear_mipmap, repeat_enable;
 uniform float stelle_forza = 0.0;
 uniform float stelle_quota = 0.0;
 uniform vec4 stelle_piano = vec4(0.0, 0.0, 0.125, 0.125);   // origine xz del mondo, scala uv
-uniform vec4 stelle_zona = vec4(0.0);                        // min x, min z, max x, max z del soffitto
+uniform vec4 stelle_zona = vec4(0.0);                        // min x, min z, max x, max z del soffitto (locali del fiume)
+uniform float stelle_onda = -10.0;
+uniform vec3 stelle_colore : source_color = vec3(0.62, 1.0, 0.46);
+uniform mat4 al_fiume = mat4(1.0);
 /** I fari sommersi più vicini (posizione nel mondo, forza): la loro luce nell'acqua torbida. */
 uniform vec4 fari[6];
 uniform vec3 faro_colore : source_color = vec3(0.84, 0.93, 0.80);
@@ -56,9 +59,7 @@ float gobba(vec2 p, out vec2 pend, out float bianca) {
 	pend = vec2(0.0);
 	bianca = 0.0;
 	for (int i = 0; i < 4; i++) {
-		if (corpi[i].z <= 0.0) {
-			continue;
-		}
+		if (corpi[i].z > 0.0) {
 		vec2 q = p - corpi[i].xy;
 		vec2 v = versi[i].xy;
 		float lungo = dot(q, v);
@@ -83,6 +84,7 @@ float gobba(vec2 p, out vec2 pend, out float bianca) {
 			pend += fuori * (-d) * a * 0.5;
 			bianca = max(bianca, versi[i].w * a);
 		}
+		}
 	}
 	return h;
 }
@@ -91,9 +93,7 @@ float gobba(vec2 p, out vec2 pend, out float bianca) {
 vec3 aloni(vec3 o, vec3 d, float len) {
 	vec3 acc = vec3(0.0);
 	for (int i = 0; i < 6; i++) {
-		if (fari[i].w <= 0.001) {
-			continue;
-		}
+		if (fari[i].w > 0.001) {
 		vec3 ol = fari[i].xyz - o;
 		float t0 = dot(ol, d);
 		float h = max(length(ol - d * t0), 0.09);
@@ -101,6 +101,7 @@ vec3 aloni(vec3 o, vec3 d, float len) {
 		float tc = clamp(t0, 0.0, len);
 		float dc = length(o + d * tc - fari[i].xyz);
 		acc += exp(-assorbe * (tc * 0.8 + dc)) * (ang / h) * fari[i].w * (1.0 - smoothstep(1.6, 3.2, dc));
+		}
 	}
 	return acc * faro_colore * faro_alone;
 }
@@ -178,9 +179,17 @@ void fragment() {
 	rw = normalize(rw);
 	vec3 rif = riserva;
 	if (stelle_forza > 0.0) {
-		vec3 q = v_mondo + rw * ((stelle_quota - v_mondo.y) / rw.y);
+		// (il punto del soffitto dove va il raggio, nel sistema del fiume: la stessa lettura di volta_stelle.gdshader)
+		vec3 o = (al_fiume * vec4(v_mondo, 1.0)).xyz;
+		vec3 dl = (al_fiume * vec4(rw, 0.0)).xyz;
+		vec3 q = o + dl * ((stelle_quota - o.y) / max(dl.y, 0.02));
 		if (q.x > stelle_zona.x && q.z > stelle_zona.y && q.x < stelle_zona.z && q.z < stelle_zona.w) {
-			rif += texture(stelle_tex, (q.xz - stelle_piano.xy) * stelle_piano.zw).rgb * stelle_forza;
+			vec2 sc = vec2(stelle_piano.z, stelle_piano.w);
+			float lod = mosso * 2.0 + length(q - o) * 0.05;
+			vec3 m = textureLod(stelle_tex, (q.xz - stelle_piano.xy) * sc, lod).rgb;
+			m.r *= 1.0 + 0.9 * lod;
+			float da = stelle_onda - q.z - m.g * 1.6;
+			rif += stelle_colore * m.r * stelle_forza * smoothstep(0.0, 0.7, da) * 1.6;
 		}
 	}
 	int passi = water_quality <= 0 ? 0 : (water_quality == 1 ? passi_riflesso / 2 : passi_riflesso);

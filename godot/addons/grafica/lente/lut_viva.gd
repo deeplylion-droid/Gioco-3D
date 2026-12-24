@@ -174,12 +174,15 @@ func _vai(quale: StringName, secondi: float) -> void:
 	_k = 0.0 if secondi > 0.0 else 1.0
 
 
-## La zona, quando nessuno l'ha detta: la meta dell'Environment, poi la ZonaRegista, poi le zone della nebbia viola, poi
-## l'Environment stesso. Serve finché tutte le zone non chiamano [method grado] o non hanno la loro ZonaRegista.
+## La zona, quando nessuno l'ha detta: la meta dell'Environment, la scheda di RegiaLuce, la ZonaRegista, le zone della
+## nebbia viola (tunnel, infermeria, sala), l'ultimo checkpoint, l'Environment stesso. Serve finché tutte le zone non chiamano [method grado] o non hanno la loro ZonaRegista.
 func _indovina() -> StringName:
 	var env: Environment = Grafica._trova_environment()
 	if env and env.has_meta(&"grado"):
 		return StringName(env.get_meta(&"grado"))
+	var luce := RegiaLuce.scheda()
+	if luce and _gradi.has(StringName(luce.grado)):
+		return StringName(luce.grado)
 	var reg := get_node_or_null(^"/root/Regista")
 	if reg and reg.get(&"zona"):
 		var id: StringName = reg.zona.id
@@ -196,6 +199,13 @@ func _indovina() -> StringName:
 				return &"tunnel"
 			if f_zona.contains("infermeria"):
 				return &"infermeria"
+			if f_zona.contains("sala_principale"):
+				return &"sala_buio" if GameState.luci == GameState.Luci.BLACKOUT else &"sala_accesa"
+	if env and env.resource_path.contains("menu"):
+		return &"menu"
+	var g := di_checkpoint(String(GameState.snapshot.get("checkpoint", "")))
+	if g != &"" and GameState.player:
+		return g
 	if env == null:
 		return &""
 	var f := env.resource_path
@@ -205,6 +215,15 @@ func _indovina() -> StringName:
 		return &"interni"
 	if f.contains("ambiente_sala"):
 		return &"sala_buio" if GameState.luci == GameState.Luci.BLACKOUT else &"sala_accesa"
+	return &""
+
+
+## Il grado del posto dove porta il checkpoint [param percorso] (il suo percorso nel livello), o vuoto.
+static func di_checkpoint(percorso: String) -> StringName:
+	for x: Array in [["Pozze", &"pozze"], ["Infermeria", &"infermeria"], ["Fiume", &"fiume"], ["Sottomarin", &"tunnel"],
+			["Torre", &"torre"], ["Condott", &"torre"], ["Inseguimento", &"torre"], ["Tecnici", &"tecnici"], ["Interni", &"interni"]]:
+		if percorso.contains(x[0]):
+			return x[1]
 	return &""
 
 
@@ -321,6 +340,8 @@ static func colora(c: Color, g: PackedFloat32Array) -> Color:
 	var x := Vector3.ZERO
 	for i in 3:
 		x[i] = g[5] * pow(maxf(v[i], 0.0) / g[5], g[4])
+		if x[i] > 0.7:
+			x[i] = 0.7 + 0.3 * (1.0 - exp(-(x[i] - 0.7) / 0.3))
 	var lx := x.dot(LUMA)
 	x = Vector3(lx, lx, lx).lerp(x, g[15])
 	var k := 1.0 - smoothstep(0.0, g[11], l)

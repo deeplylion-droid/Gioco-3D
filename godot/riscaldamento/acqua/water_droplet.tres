@@ -1,0 +1,13 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://addons/acqua/shaders/water_droplet.gdshader" id="1_rd3o6"]
+
+[resource]
+resource_name = "campione"
+render_priority = 0
+shader = ExtResource("1_rd3o6")
+shader_parameter/tint = null
+shader_parameter/opacity = null
+shader_parameter/refraction = null
+shader_parameter/rim_light = null
+shader_parameter/bagliore = null

@@ -58,6 +58,11 @@ var _canto_n := 0
 var _canto_t := 0.0
 var _rimani := -1.0                # da quanti secondi si sta scrivendo «Rimani»
 var _fps_prima := -1
+var _x := X
+var _torno: Button
+var _scritta_torno: Label
+var _in_diretta := false
+var _giro := 0.0
 
 
 func _init() -> void:
@@ -108,6 +113,62 @@ func _ready() -> void:
 	_avviso.offset_top = Y - 360.0 - 56.0
 	_avviso.offset_right = X + 460.0
 	radice.add_child(_avviso)
+	_torno = _voce(&"torno", "Torno subito")
+	_torno.set_anchors_preset(Control.PRESET_CENTER_LEFT)
+	radice.add_child(_torno)
+	_scritta_torno = StileMenu.etichetta("Torno subito", StileMenu.oswald(300, 6), 34, TreMani.CREMA_SPENTA)
+	_scritta_torno.name = "TornoSubito"
+	_scritta_torno.set_anchors_and_offsets_preset(Control.PRESET_CENTER_BOTTOM)
+	_scritta_torno.grow_horizontal = Control.GROW_DIRECTION_BOTH
+	_scritta_torno.position.y -= 60.0
+	_scritta_torno.visible = false
+	radice.add_child(_scritta_torno)
+	Preferenze.segui(self, _posa_voci)
+
+
+## In diretta le voci stanno dalla parte senza webcam, e c'è «Torno subito».
+func _posa_voci() -> void:
+	var dir := Diretta.angolo()
+	_x = X if dir != Diretta.BASSO_SINISTRA and dir != Diretta.ALTO_SINISTRA else 1280.0 - 380.0 - X
+	var tutte := NOMI.duplicate()
+	_torno.visible = dir != Diretta.NO
+	for i in tutte.size():
+		var b: Button = _voci[tutte[i]]
+		b.offset_left = _x - 14.0
+		b.offset_right = b.offset_left + 380.0
+	_torno.offset_left = _x - 14.0
+	_torno.offset_right = _torno.offset_left + 380.0
+	_torno.offset_top = Y - 360.0 - PASSO - 6.0
+	_torno.offset_bottom = _torno.offset_top + 48.0
+	_avviso.offset_left = _x
+	_avviso.offset_right = _x + 460.0
+	_avviso.offset_top = Y - 360.0 - 56.0 - (PASSO if _torno.visible else 0.0)
+	StileMenu.collega_voci(([_torno] if _torno.visible else []) + _voci.values())
+
+
+## Vero mentre lo schermo è lasciato a chi guarda la diretta: niente voci, lei che gira ogni 90-180 secondi, niente canto.
+func in_diretta() -> bool:
+	return _in_diretta
+
+
+func torno_subito(si: bool) -> void:
+	_in_diretta = si
+	for b: Button in _voci.values():
+		b.visible = not si
+	_torno.visible = not si and Diretta.accesa()
+	_scritta_torno.visible = si
+	_giro = 8.0
+	_passaggio = -1.0
+	gradino = 0
+	fermo = 0.0
+	_zitta(0.5)
+	if not si:
+		_torno.grab_focus.call_deferred()
+
+
+## «Rimani» è già scritto al posto di «Riprendi».
+func dice_rimani() -> bool:
+	return _rimani >= 1.2
 
 
 ## Il pulsante di una voce: &"riprendi", &"opzioni", ... (vedi [constant NOMI]).
@@ -144,6 +205,12 @@ func apri(avviso := "") -> void:
 		Engine.max_fps = 60
 
 
+## Mentre si scelgono le opzioni l'acqua si toglie: a destra del pannello si vede il gioco che cambia. Intanto nessuno viene.
+func scopri(si: bool) -> void:
+	if get_tree().paused:
+		_acqua.visible = not si
+
+
 ## Riprendi: l'acqua cala, e solo a schermo libero il gioco riparte. Chi chiama aspetta la fine.
 func cala() -> void:
 	if _calando:
@@ -153,7 +220,7 @@ func cala() -> void:
 	_zitta(0.25)
 	if _mat and not DisegnoPastello.fermi:
 		Audio.suona(&"pausa_acqua_cala")
-		while _livello > 0.0 and _aperta:
+		while is_inside_tree() and _livello > 0.0 and _aperta:
 			await get_tree().process_frame
 
 
@@ -196,6 +263,11 @@ func _posto_di_paura() -> bool:
 func _input(e: InputEvent) -> void:
 	if not _aperta or not e.is_pressed() or e.is_echo():
 		return
+	if _in_diretta:
+		if e is InputEventKey or e is InputEventJoypadButton or e is InputEventMouseButton:
+			torno_subito(false)
+			get_viewport().set_input_as_handled()
+		return
 	if e is InputEventKey or e is InputEventJoypadButton or e is InputEventMouseButton:
 		_arretra()
 
@@ -219,7 +291,9 @@ func _process(delta: float) -> void:
 	if _aperta and not _calando:
 		_livello = move_toward(_livello, 1.0, delta / SALE)
 		# (il conto corre solo con la finestra davanti)
-		if _livello >= 1.0 and puo_venire() and (get_window().has_focus() or Game.is_automated()):
+		if _in_diretta:
+			_in_giro(dt)
+		elif _livello >= 1.0 and puo_venire() and (get_window().has_focus() or Game.is_automated()):
 			fermo += dt
 			while gradino < 4 and fermo >= _soglia(gradino):
 				gradino += 1
@@ -237,11 +311,25 @@ func _process(delta: float) -> void:
 		_scrivi_rimani()
 	for i in NOMI.size():
 		var b: Button = _voci[NOMI[i]]
-		var x := X - 14.0 + (10.0 if i == _scelto and b.has_focus() else 0.0)
+		var x := _x - 14.0 + (10.0 if i == _scelto and b.has_focus() else 0.0)
 		if b.offset_left != x:
 			b.offset_left = move_toward(b.offset_left, x, delta * 10.0 / TreMani.NAVE_S)
 			b.offset_right = b.offset_left + 380.0
 	_scrivi_shader()
+
+
+## In diretta: un passaggio lento ogni minuto e mezzo, tre al massimo, e basta. Anche a chi ha scelto la pausa tranquilla no.
+func _in_giro(dt: float) -> void:
+	_giro -= dt
+	if gradino == 2 and _passaggio > 4.6:
+		gradino = 0
+		_passaggio = -1.0
+	if _giro <= 0.0:
+		_giro = randf_range(90.0, 180.0)
+		if not tranquilla:
+			gradino = 2
+			_lei = Vector2(0.98, 0.30)
+			_passaggio = 0.0
 
 
 func _sale_di(g: int) -> void:
@@ -297,7 +385,7 @@ func _muovi_lei(dt: float) -> void:
 
 func _canta(dt: float) -> void:
 	_canto_t -= dt
-	if gradino < 2 or _canto_t > 0.0 or Game.is_automated():
+	if _in_diretta or gradino < 2 or _canto_t > 0.0 or Game.is_automated():
 		return
 	_canto = Audio.suona(&"pausa_canto_a" if _canto_n == 0 else &"pausa_canto_b")
 	_canto_n += 1
@@ -380,12 +468,14 @@ func _tema() -> Theme:
 
 func _voce(quale: StringName, testo: String) -> Button:
 	var b := StileMenu.voce(testo)
-	b.name = String(quale).capitalize()
+	b.name = "Voce" + String(quale).capitalize()
 	b.set_meta(&"testo", testo)
 	b.accessibility_name = Lingua.t(testo)
 	b.pressed.connect(func():
 		if quale == &"riprendi":
 			riprendi_chiesto.emit()
+		elif quale == &"torno":
+			torno_subito(true)
 		else:
 			scelta.emit(quale))
 	return b

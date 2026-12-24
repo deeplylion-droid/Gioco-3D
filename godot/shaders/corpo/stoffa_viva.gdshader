@@ -33,9 +33,7 @@ void fragment() {
 	ROUGHNESS = clamp(orm.g * ruvido * mix(1.0, mix(0.42, 0.58, beve), velo), 0.08, 1.0);
 	SPECULAR = mix(0.35, 0.55, velo * (1.0 - 0.5 * beve));
 	AO = orm.r;
-	AO_LIGHT_AFFECT = 0.45;
-	RIM = 0.25 * beve * (1.0 - velo);
-	RIM_TINT = 0.6;
+	AO_LIGHT_AFFECT = 0.25;
 	if (!FRONT_FACING) {
 		ALBEDO *= rovescio;
 		SPECULAR *= rovescio;

@@ -13,6 +13,7 @@ shader_type spatial;
 render_mode blend_mix, depth_draw_always, cull_disabled, specular_occlusion_disabled;
 
 #include "res://addons/acqua/shaders/acqua_ottica.gdshaderinc"
+#include "res://addons/acqua/shaders/water_vetro.gdshaderinc"
 
 uniform sampler2D screen_tex : hint_screen_texture, filter_linear_mipmap, repeat_disable;
 uniform sampler2D depth_tex : hint_depth_texture, filter_nearest, repeat_disable;
@@ -90,6 +91,9 @@ group_uniforms riflessi;
 uniform int reflection_mode = 1;
 uniform float reflection_strength : hint_range(0.0, 2.0) = 1.0;
 uniform sampler2D planar_reflection_tex : filter_linear, repeat_disable;
+/** Il riflesso che la mostra prima (DoppioAcqua): la sua copia vista dallo specchio, sfondo trasparente. 0 = spento. */
+uniform sampler2D doppio_tex : filter_linear, repeat_disable, hint_default_transparent;
+uniform float doppio : hint_range(0.0, 2.0) = 0.0;
 uniform float planar_distortion : hint_range(0.0, 0.5) = 0.08;
 /** Riflessi allungati in verticale (frazione dell'altezza dello schermo): le scie delle luci
  *  sull'acqua increspata. 0 = riflesso netto. */
@@ -294,6 +298,17 @@ void fragment() {
 	float cam_dist = length(to_frag);
 	vec3 vdir = to_frag / cam_dist;
 	float tt = water_time * wave_speed;
+	if (distanza_vetro > 0.0) {
+		// col vetro davanti: la faccia di sopra si vede solo dove il vetro è fuori dall'acqua, quella di sotto solo
+		// dove è immerso (stessa quota di underwater_post)
+		float vz = (VIEW_MATRIX * vec4(vdir, 0.0)).z;
+		vec3 pv = punto_vetro(cam, vdir, vz);
+		float dh = pv.y - pelo_sul_vetro(pv, cam, level, water_time);
+		// (con la camera sopra il pelo il rovescio di un'onda alta non si guarda: farebbe una lama scura sott'acqua)
+		if (FRONT_FACING ? dh < menisco : (dh > -menisco || cam.y > level)) {
+			discard;
+		}
+	}
 
 	// --- normale: onde (trascinate dal flusso), imbuto dei gorghi, simulazione interattiva ---
 	float quiete = acqua_quiete(wp.xz, level);
@@ -324,7 +339,9 @@ void fragment() {
 	}
 	// le onde vive sopra la grana fine; dove lei trattiene il fiato non resta che lo specchio
 	float lod_onde = max(log2(max(length(dFdx(wp.xz)), length(dFdy(wp.xz))) * 128.0 / onde_scala), 0.0);
-	s = s * mix(1.0, 0.45, clamp(onde_forza, 0.0, 1.0)) + acqua_onde(wp.xz, onde_scala, lod_onde).xy * onde_forza;
+	s = s * mix(1.0, 0.45, clamp(onde_forza, 0.0, 1.0));
+	vec4 onda_viva = acqua_onde(wp.xz, onde_scala, lod_onde);
+	s += onda_viva.xy * onde_forza;
 	s *= 1.0 - quiete;
 	s += nave_giu.xz / max(-nave_giu.y, 0.2) * onde_pende;
 	float e = 0.03;
@@ -353,7 +370,9 @@ void fragment() {
 	if (raw0 <= 0.0) {
 		path0 = 1e4;
 	}
-	vec3 sigma_t = absorption + vec3(turbidity);
+	// dove lei è, o è appena uscita, l'acqua si vela: non si vede da dove sale
+	float velata = water_lei_velo * (1.0 - smoothstep(1.4, 3.0, r_lei)) * acqua_sua(level);
+	vec3 sigma_t = absorption + vec3(turbidity + 2.2 * velata);
 
 	if (!from_below) {
 		NORMAL = normalize((VIEW_MATRIX * vec4(n_world, 0.0)).xyz);
@@ -421,13 +440,25 @@ void fragment() {
 			refl = mix(refl, ssr.rgb, ssr.a);
 		}
 
+		float lei_specchio = 0.0;
+		vec3 lei_colore = vec3(0.0);
+		if (doppio > 0.0) {
+			// sotto gli anelli arriva a pezzi; nel fiato si ricompone da sola
+			vec2 duv = vec2(1.0 - SCREEN_UV.x, SCREEN_UV.y) + vec2(-s.x, s.y) * far_fade * 0.16;
+			vec4 dd = textureLod(doppio_tex, clamp(duv, vec2(0.001), vec2(0.999)), 0.0);
+			// la sagoma viene dalla luce, non dall'alfa: coi preset del gioco la SubViewport può uscire senza trasparenza
+			lei_specchio = smoothstep(0.004, 0.05, max(dd.r, max(dd.g, dd.b))) * min(doppio * 6.0, 1.0);
+			lei_colore = dd.rgb * doppio;
+			refl = mix(refl, vec3(0.0), lei_specchio);
+		}
+
 		// --- schiuma e sporco ---
 		float noise_lo = texture(water_noise_tex, wp.xz * 0.11 + vec2(tt * 0.02)).r;
 		float shore = 1.0 - smoothstep(0.0, foam_shore_width * (0.5 + noise_lo), path0);
 		// a chiazze lungo la riva, non un anello uniforme
 		float patchy = smoothstep(0.35, 0.7, texture(water_noise_tex, wp.xz * 0.19 + vec2(0.71, 0.23) - vec2(tt * 0.03, 0.0)).r);
 		float foam = smoothstep(0.3, 0.8, shore * (0.25 + 0.75 * patchy) * (0.3 + fpat * 1.1)) * foam_shore_amount;
-		foam += smoothstep(0.08, 0.6, rip.w * foam_ripple_amount * (0.4 + fpat));
+		foam += smoothstep(0.2, 0.75, rip.w * foam_ripple_amount * (0.4 + fpat));
 		foam += flow_foam_one(wp.xz, flow_point_0, flow_shape_0, water_time, fpat);
 		foam += flow_foam_one(wp.xz, flow_point_1, flow_shape_1, water_time, fpat);
 		foam = clamp(foam, 0.0, 1.0);
@@ -449,9 +480,23 @@ void fragment() {
 
 		// --- composizione ---
 		// la luce diffusa dal volume la calcolano le luci di Godot sull'albedo
+		// la luce passa meglio dove l'onda è sottile: le creste si accendono, i cavi si scuriscono (nel fiato, uniforme)
+		float cresta_viva = mix(1.0, 0.45 + 2.6 * onda_viva.a * onda_viva.a + 1.2 * max(dot(onda_viva.xy, -vdir.xz), 0.0) * 4.0, clamp(onde_forza, 0.0, 1.0) * (1.0 - quiete));
 		vec3 inscatter = scatter_color * (vec3(1.0) - tr);
 		ALBEDO = mix(inscatter * kt, mix(scum_color, foam_color, foam / max(cover, 1e-4)), cover);
-		EMISSION = (refr * tr + scatter_color * scatter_ambient * (vec3(1.0) - tr) + glow) * kt * (1.0 - cover * 0.85);
+		EMISSION = (refr * tr + scatter_color * scatter_ambient * cresta_viva * (vec3(1.0) - tr) + glow) * kt * (1.0 - cover * 0.85);
+		// la scia di lei: l'acqua dov'è passata resta sua per una quarantina di secondi, a filamenti
+		if (ripple_rect.z > 0.0) {
+			vec2 ruv = (wp.xz - ripple_rect.xy) / ripple_rect.zw;
+			float sua = textureLod(ripple_tex, ruv, 0.0).a;
+			if (sua > 0.004 && sua <= 1.0 && textureSize(ripple_tex, 0).x > 2) {
+				float sfuma = smoothstep(0.0, 0.8, sua);
+				float fili = smoothstep(0.85 - 0.6 * sfuma, 1.25 - 0.6 * sfuma, fpat + noise_lo * 0.5);
+				EMISSION += vec3(1.0, 0.16, 0.50) * sfuma * (0.012 + 0.07 * fili) * kt;
+			}
+		}
+		// dove c'è lei lo specchio vince sul fondo: anche in un'acqua chiara si legge
+		EMISSION = mix(EMISSION, EMISSION * 0.2 + lei_colore, lei_specchio);
 		RADIANCE = vec4(refl * reflection_strength, 1.0);
 		ROUGHNESS = mix(ruvida, 0.75, cover);
 		SPECULAR = mix(0.354, 0.3, cover);

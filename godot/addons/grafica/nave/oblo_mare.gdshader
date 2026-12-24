@@ -14,7 +14,7 @@ uniform vec3 cielo_alto : source_color = vec3(0.045, 0.06, 0.095);
 uniform vec3 sotto : source_color = vec3(0.012, 0.07, 0.075);
 uniform vec3 colore_lampo : source_color = vec3(0.72, 0.8, 1.0);
 uniform float luce = 1.0;
-uniform float condensa : hint_range(0.0, 1.0) = 0.3;
+uniform float condensa : hint_range(0.0, 1.0) = 0.16;
 // il disegno col dito dall'altra parte: 0 niente, 1 finito
 uniform float disegno : hint_range(0.0, 1.0) = 0.0;
 uniform vec3 disegno_dove = vec3(1e6);     // il centro dell'oblo' col disegno

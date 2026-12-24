@@ -68,6 +68,15 @@ func _su_tuono(forza: float, km: float) -> void:
 		tuono.emit(forza, km)
 
 
+## La luna la comanda la scena (la sala: campana.gd), a ogni fotogramma: [param direzione] è il verso dei raggi (in giù),
+## [param energia] quella di adesso. Se smette, torna il respiro di TempestaNave. Il lampo vince sempre.
+func luna(direzione: Vector3, energia: float, colore: Color) -> void:
+	_luna_di_scena = [-direzione.normalized(), energia, colore, Engine.get_process_frames()]
+
+
+var _luna_di_scena: Array = []
+
+
 func _process(_delta: float) -> void:
 	if cielo == null:
 		var env := get_viewport().find_world_3d().environment
@@ -76,11 +85,17 @@ func _process(_delta: float) -> void:
 	var t: TempestaNave = RegiaLuce.tempesta
 	intensita = t.intensita
 	var chiara := energia_luna * lerpf(luna_ferma, 1.0, t.respiro) if RegiaLuce.attiva else 0.0
+	var luna_da := t.luna
+	var tinta := colore_luna
+	if not _luna_di_scena.is_empty() and Engine.get_process_frames() - int(_luna_di_scena[3]) <= 2:
+		luna_da = _luna_di_scena[0]
+		chiara = _luna_di_scena[1]
+		tinta = _luna_di_scena[2]
 	# una luce sola: finché il lampo è più forte della luna comanda lui (direzione e colore)
 	var del_lampo := energia_lampo * intensita
-	var verso := t.direzione if del_lampo > chiara else t.luna
+	var verso := t.direzione if del_lampo > chiara else luna_da
 	luce.global_basis = Basis.looking_at(-verso, Vector3.FORWARD if absf(verso.y) > 0.99 else Vector3.UP)
-	luce.light_color = colore_luna.lerp(colore_lampo, clampf(del_lampo / maxf(chiara, 0.05), 0.0, 1.0))
+	luce.light_color = tinta.lerp(colore_lampo, clampf(del_lampo / maxf(chiara, 0.05), 0.0, 1.0))
 	luce.light_energy = chiara + del_lampo
 	var si := chiara + del_lampo > 0.003
 	if luce.visible != si:

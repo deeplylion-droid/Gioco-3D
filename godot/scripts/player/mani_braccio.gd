@@ -28,6 +28,8 @@ var dita_meta := PackedFloat32Array()
 var svelte := 1.0
 ## Tremito delle dita (0-1) e quanto sono immerse o fredde.
 var tremito := 0.0
+## 0-1: l'indice tira il grilletto.
+var grilletto := 0.0
 ## Il gomito e la spalla veri dell'ultimo fotogramma (per le prove).
 var gomito := Vector3.ZERO
 var spalla_vera := Vector3.ZERO
@@ -167,6 +169,11 @@ func _risolvi() -> void:
 		else:
 			var i := 5 + (k - 1) * 4
 			var nome: String = DITA[k]
+			if k == 1 and grilletto > 0.0:
+				_ruota(&"indice_1", Vector3(-dita[i] - 4.0 * grilletto, 0.0, dita[i + 1] * seg))
+				_ruota(&"indice_2", Vector3(-dita[i + 2] - 17.0 * grilletto, 0.0, 0.0))
+				_ruota(&"indice_3", Vector3(-dita[i + 3] - 9.0 * grilletto, 0.0, 0.0))
+				continue
 			_ruota(StringName(nome + "_1"), Vector3(-dita[i] - tr, 0.0, dita[i + 1] * seg))
 			_ruota(StringName(nome + "_2"), Vector3(-dita[i + 2] - tr * 0.6, 0.0, 0.0))
 			_ruota(StringName(nome + "_3"), Vector3(-dita[i + 3], 0.0, 0.0))

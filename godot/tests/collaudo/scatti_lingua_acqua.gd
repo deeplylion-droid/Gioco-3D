@@ -4,14 +4,19 @@ extends Node
 ## Uso: tools/scatto_sicuro.sh res://tests/collaudo/scatti_lingua_acqua.gd <cartella> [vista,...] [quali,...] [preset]
 
 const SALA := "res://scenes/sala_principale.tscn"
-const PARTI := ["Sala", "LuciSala", "Vasche"]
+const PARTI := ["Sala", "LuciSala", "Vasche", "Piscina/Pozza", "Piscina/AcquaPozza"]
+const TECNICI := "res://scenes/tecnici/tecnici.tscn"
 const VISTE := {
 	"arrivo": [Vector3(-10.6, 1.6, 8.6), Vector3(-13.6, 0.1, 1.0)],
 	"accucciato": [Vector3(-8.3, 1.0, 5.2), Vector3(-14.5, 0.2, 0.2)],
+	"bordo": [Vector3(-11.4, 1.6, 7.5), Vector3(-12.6, -0.3, 4.6)],
+	"piscina": [Vector3(1.5, 0.7, -8.6), Vector3(-0.6, -1.7, 0.5)],
+	"pompe": [Vector3(39.6, 1.6, 3.1), Vector3(36.0, -0.2, 0.4)],
 	"soffitto": [Vector3(-8.6, 1.6, 6.8), Vector3(-15.5, 1.6, 0.0)],
 }
 const LEI := Vector3(-12.9, 0.0, 3.2)
 const RAGGIO := 10.0
+const NOMI := {"piscina": &"AcquaPozza", "pompe": &"AcquaVascaRaccolta"}
 
 var _radice: Node3D
 var _look: LookSala
@@ -37,21 +42,28 @@ func _run() -> void:
 	Game.pause_on_focus_loss = false
 	Grafica.salva_su_disco = false
 	Grafica.applica_preset(preset)
-	GameState.imposta_luci(GameState.Luci.BLACKOUT)
+	GameState.imposta_luci(GameState.Luci.PRIMA_DEL_RISVEGLIO if viste[0] == "pompe" else GameState.Luci.BLACKOUT)
 	_radice = Node3D.new()
 	get_tree().node_added.connect(_aggiunto)
-	var tutta := (load(SALA) as PackedScene).instantiate()
-	for percorso in PARTI:
+	# la vista "pompe" sta da sola nei tecnici: si carica quella scena al posto della sala
+	var pompe := viste[0] == "pompe"
+	var tutta := (load(TECNICI if pompe else SALA) as PackedScene).instantiate()
+	if pompe:
+		_radice.add_child(tutta)
+	for percorso in ([] if pompe else PARTI):
 		var n := tutta.get_node(NodePath(percorso)) as Node3D
 		n.get_parent().remove_child(n)
 		_radice.add_child(n)
 		if n is LookSala:
 			_look = n
-	tutta.free()
+	if not pompe:
+		tutta.free()
 	var we := WorldEnvironment.new()
-	we.environment = _look.ambiente
-	we.camera_attributes = _look.attributi_camera
-	_radice.add_child(we)
+	if _look:
+		we.environment = _look.ambiente
+		we.camera_attributes = _look.attributi_camera
+	if not pompe:       # (i tecnici si fanno l'ambiente da sé: LookTecnici)
+		_radice.add_child(we)
 	var cam := Camera3D.new()
 	cam.fov = 70.0
 	cam.near = 0.05
@@ -59,24 +71,31 @@ func _run() -> void:
 	_radice.add_child(cam)
 	# una cubemap sola, quella della vasca che si guarda (sei disegni della sala l'una)
 	for w in _radice.find_children("*", "WaterBody", true, false):
-		w.capture_env_cubemap = w.name == &"AcquaVascaArrivo"
+		w.capture_env_cubemap = w.name == NOMI.get(viste[0], &"AcquaVascaArrivo")
 	get_tree().root.add_child(_radice)
 	cam.make_current()
 	cam.global_position = VISTE[viste[0]][0]
 	cam.look_at(VISTE[viste[0]][1])
-	_acqua = _radice.get_node("Vasche/AcquaVascaArrivo")
+	_acqua = _radice.find_child(NOMI.get(viste[0], "AcquaVascaArrivo"), true, false)
 	_luce = OmniLight3D.new()
 	_luce.light_color = AcquaDiLei.ROSA
 	_luce.light_energy = AcquaDiLei.LUCE_SOTTO
 	_luce.omni_range = AcquaDiLei.LUCE_SOTTO_PORTATA
 	_luce.light_volumetric_fog_energy = 3.0
 	_radice.add_child(_luce)
-	_luce.global_position = Vector3(LEI.x, _acqua.level - 0.6, LEI.z)
+	_luce.global_position = Vector3(LEI.x, _acqua.level - 0.6, LEI.z) if viste[0] not in NOMI \
+			else Vector3(_acqua.global_position.x, _acqua.level - 0.5, _acqua.global_position.z - 1.0)
 	_luce.visible = false
 	Nave.ferma_a(0.6)
 	_accendi(VISTE[viste[0]][0], VISTE[viste[0]][1])
 	for i in 3:
 		await get_tree().process_frame
+	# i riflessi di riserva devono esserci già (in gioco si fanno durante il caricamento)
+	for i in 60:
+		if _acqua.material.get_shader_parameter("env_cubemap_valid"):
+			break
+		await get_tree().process_frame
+	print("cubemap a %d ms, luce media sul pelo %s" % [Time.get_ticks_msec(), _acqua.luce_media])
 	for nome in viste:
 		cam.global_position = VISTE[nome][0]
 		cam.look_at(VISTE[nome][1])
@@ -86,15 +105,22 @@ func _run() -> void:
 			await RenderingServer.frame_post_draw
 			var f := _out.path_join("%s_%s_%s.jpg" % [nome, q, preset])
 			get_viewport().get_texture().get_image().save_jpg(f, 0.92)
+			var dd := WaterManager.lingua.doppio
+			if dd and dd.in_corso:
+				dd.viewport.get_texture().get_image().save_png(f.get_basename() + "_specchio.png")
+				print("doppio %s copia %s visibile %s camera %s" % [_acqua.material.get_shader_parameter(&"doppio"),
+						dd._copia.global_position, dd._copia.is_visible_in_tree(), dd.camera.global_position])
 			print("salvato ", f, " a %d ms" % Time.get_ticks_msec())
 	print("memoria massima del processo %d MB" % (OS.get_static_memory_peak_usage() / 1048576))
-	get_tree().quit()
+	# (di netto: col renderer software la chiusura normale a volte resta appesa)
+	OS.kill(OS.get_process_id())
 
 
 func _stato(q: String) -> void:
 	var dopo := not q.begins_with("prima")
-	_acqua.style = load("res://addons/acqua/presets/stile_3_scura.tres" if dopo
-			else "res://proposte/acqua/stile_3_scura_prima.tres")
+	if _stile_dopo == null:
+		_stile_dopo = _acqua.style
+	_acqua.style = _stile_dopo if dopo else _di_prima(_stile_dopo)
 	_acqua.bordo_libero = 0.12 if dopo else 0.0
 	LinguaAcqua.attiva = dopo
 	WaterManager.lingua.set_process(false)
@@ -119,9 +145,48 @@ func _stato(q: String) -> void:
 			if q == "esce":
 				LinguaAcqua.segno(LinguaAcqua.Stato.ESCE, p)
 				_passa(0.25)
+	if q in ["riflesso_arriva", "riflesso"]:
+		# il doppio, con lei vera (nascosta) e i suoi materiali
+		if _specchio == null:
+			_specchio = AcquaDiLei.new()
+			_radice.add_child(_specchio)
+			_specchio.set_physics_process(false)
+			_specchio._assicura_lei()
+		var cam := get_viewport().get_camera_3d()
+		var d := WaterManager.lingua.doppio
+		if d == null:
+			d = DoppioAcqua.new()
+			WaterManager.lingua.doppio = d
+			WaterManager.lingua.add_child(d)
+		LinguaAcqua.segno(LinguaAcqua.Stato.ARRIVA, p)
+		_passa(3.0)
+		if q == "riflesso":
+			LinguaAcqua.segno(LinguaAcqua.Stato.SPECCHIO, p)
+			_passa(0.4)
+		if not d.in_corso:
+			d.comincia(_specchio._lei, _acqua, Vector3(p.x, _acqua.level, p.z), cam.global_position)
+			for m in d._copia.find_children("*", "GeometryInstance3D", true, false):
+				m.visible = not String(m.name).contains("Cornea") and not String(m.name) in ["Medusa_Denti", "Medusa_Gola", "Medusa_Strappo"]
+			d._ap.advance(1.9)
+			d._quanto = 1.0
 	WaterManager.lingua._scrivi()
 	for i in 2:
 		await get_tree().process_frame
+
+
+var _specchio: AcquaDiLei
+var _stile_dopo: WaterStyle
+
+
+## Lo stile della 0.6.1: quello scura è cambiato, gli altri non avevano le onde vive.
+func _di_prima(st: WaterStyle) -> WaterStyle:
+	if st.resource_path.ends_with("stile_3_scura.tres"):
+		return load("res://proposte/acqua/stile_3_scura_prima.tres")
+	if st.resource_path.ends_with("stile_2_torbida.tres"):
+		return load("res://proposte/acqua/stile_2_torbida_prima.tres")
+	var v := st.duplicate() as WaterStyle
+	v.onde_forza = 0.0
+	return v
 
 
 func _passa(s: float) -> void:

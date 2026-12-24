@@ -1,0 +1,84 @@
+extends Node3D
+## Flotta, torta di sale e muro delle notti da vicino, su un pavimento e un muro della biblioteca, con le luci basse della sala.
+## Uso: ... --script res://tests/run.gd -- res://tests/squadre/racconto/scatto_sala.gd <cartella>
+
+
+func _ready() -> void:
+	_run.call_deferred()
+
+
+func _run() -> void:
+	var fuori := OS.get_cmdline_user_args()[1]
+	RenderingServer.render_loop_enabled = false
+	var amb := WorldEnvironment.new()
+	amb.environment = Environment.new()
+	amb.environment.background_mode = Environment.BG_COLOR
+	amb.environment.background_color = Color(0.004, 0.006, 0.010)
+	amb.environment.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
+	amb.environment.ambient_light_color = Color(0.45, 0.58, 0.80)
+	amb.environment.ambient_light_energy = 0.10
+	amb.environment.tonemap_mode = Environment.TONE_MAPPER_AGX
+	amb.environment.ssr_enabled = true
+	add_child(amb)
+	for s: Array in [[Vector3(40, 0.2, 40), Vector3(0, -0.1, 0), "piastrelle_pavimento"], [Vector3(18, 3, 0.2), Vector3(0, 101.5, -0.1), "lamiere_rivettate"], [Vector3(18, 0.2, 6), Vector3(0, 99.9, 3), "cemento_bagnato"]]:
+		var m := MeshInstance3D.new()
+		m.mesh = Superfici.scatola(s[0])
+		m.position = s[1]
+		m.material_override = Superfici.materiale(s[2], "racconto")
+		add_child(m)
+	# un pezzo di sala vero: i posti dei fogli
+	var sala := Node3D.new()
+	add_child(sala)
+	sala.add_child(DettagliSala.new())
+	sala.add_child((load("res://innesti/sala/30_racconto_flotta.tscn") as PackedScene).instantiate())
+	var fl: Node3D = sala.get_child(1)
+	var o: Vector3 = fl.arancione.position
+	var lampo := DirectionalLight3D.new()
+	lampo.rotation_degrees = Vector3(-24, 152, 0)
+	lampo.light_color = Color(0.62, 0.76, 1.0)
+	lampo.light_energy = 0.9
+	lampo.shadow_enabled = true
+	add_child(lampo)
+	var muro := MuroNotti.nuovo()
+	muro.position = Vector3(0, 100, 0)
+	add_child(muro)
+	var taglio := SpotLight3D.new()
+	taglio.position = Vector3(8.2, 101.7, 1.5)
+	taglio.rotation_degrees = Vector3(-6, 78, 0)
+	taglio.spot_range = 17
+	taglio.spot_angle = 40
+	taglio.light_energy = 16
+	taglio.light_color = Color(1.0, 0.86, 0.66)
+	add_child(taglio)
+	var tavolo := MeshInstance3D.new()
+	var c := CylinderMesh.new()
+	c.top_radius = 0.6
+	c.bottom_radius = 0.6
+	c.height = 0.04
+	tavolo.mesh = c
+	tavolo.position = Vector3(0, 50.53, 0)
+	tavolo.material_override = Superfici.materiale("plastica", "racconto", {"tinta": Color(0.55, 0.42, 0.10), "proiezione": 1})
+	add_child(tavolo)
+	var torta := TortaDiSale.nuova()
+	torta.position = Vector3(0, 50.55, 0)
+	add_child(torta)
+	var cam := Camera3D.new()
+	cam.fov = 62
+	add_child(cam)
+	cam.make_current()
+	for v: Array in [["d_flotta", o + Vector3(1.2, 1.6, 1.9), o + Vector3(-1.4, 0, -1.6), 0], ["d_muro_lontano", Vector3(-1.0, 101.6, 5.0), Vector3(1.5, 100.8, 0), 0],
+			["d_muro_vicino", Vector3(6.9, 100.95, 0.6), Vector3(7.0, 100.72, 0), 0], ["d_torta", Vector3(0.35, 51.35, 1.1), Vector3(0.06, 50.62, 0), 1]]:
+		cam.look_at_from_position(v[1], v[2])
+		lampo.visible = v[3] == 0
+		if v[3] == 1:
+			torta.accendi(true, true)
+		for i in 3:
+			await get_tree().process_frame
+		RenderingServer.render_loop_enabled = true
+		for i in 4:
+			await get_tree().process_frame
+		await RenderingServer.frame_post_draw
+		get_viewport().get_texture().get_image().save_jpg("%s/%s.jpg" % [fuori, v[0]], 0.9)
+		RenderingServer.render_loop_enabled = false
+	print("scatti fatti")
+	get_tree().quit()
