@@ -113,84 +113,94 @@ func _chiudi_scena(id: int) -> void:
 func _spettacolo() -> void:
 	var id := _apri_scena("spettacolo")
 	_seconda_volta = true
+	_vasca_vuota = false
 	var z = zona
 	var gente := Vector3(0, 0, 20)
-	z.rete.pos = ReteShow.NODI["o"]
+	z.rete.pos = ReteShow.NODI["casa"]
 	z.lei.modo = LeiShow.Modo.SOTTO
 	z.lei.dove = z.rete.pos
 	z.lei.subito()
 	z.luci.faro = 0.0
 	z.luci.corrente = 0.0
 	z.luci.segue = "punto"
-	z.luci.punto = Vector3(-2.6, ReteShow.PELO, 7.0)
+	z.luci.punto = ReteShow.NODI["s"] + Vector3.UP * 0.6
 	if not await _dopo(5.0, id): return
 	SuoniShow.suona("rele", z.to_global(LuciShow.CABINA))
 	z.luci.accendi_faro(2.2)
 	if not await _dopo(1.2, id): return
-	z.casse["A"].suona(true)
-	z.casse["A"].resta = 1.0
+	_suona("C")
 	z.luci.corrente_a(1.0, 3.0)
-	if not await _va("scena", 3.0, id): return
+	if not await _va("s", 4.5, id): return
 	z.luci.segue = "lei"
 	# si alza una cupola d'acqua: di spalle, poi si gira sul battere
 	z.acque["Vasca"].splash(z.to_global(z.rete.pos), 1.6)
 	Audio.suona(&"tuffo", z.to_global(z.rete.pos), 0.0, 0.7)
 	_su("entra", Vector3(0, 0, -20), 1.0, ReteShow.PELO + 0.35)
-	if not await _dopo(3.2, id): return
+	if not await _dopo(3.0, id): return
 	_su("giravolta", gente, 1.0, ReteShow.PELO + 0.35)
 	if not await _dopo(3.0, id): return
 	_su("saluta", gente, 1.0, ReteShow.PELO + 0.35)
-	if not await _dopo(BATTITO * 6.0, id): return
+	if not await _dopo(BATTITO * 5.0, id): return
 	_su("riverenza", gente, 1.0, ReteShow.PELO + 0.35)
 	if not await _dopo(3.4, id): return
-	# la musica salta a C: lei ci va
-	z.casse["A"].suona(false)
-	z.casse["A"].resta = 0.0
-	z.casse["C"].suona(true)
-	z.casse["C"].resta = 1.0
-	_su("ascolta", z.casse["C"].position, 1.0)
-	if not await _dopo(0.9, id): return
-	if not await _va("C", 4.5, id): return
-	_su("riverenza", gente, 1.0, ReteShow.PELO + 0.2)
-	if not await _dopo(3.0, id): return
-	# salta a B: la grata è chiusa, accarezza le sbarre
-	z.casse["C"].suona(false)
-	z.casse["C"].resta = 0.0
-	z.casse["B"].suona(true)
-	z.casse["B"].resta = 1.0
+	# la musica salta a B: la grata è chiusa, accarezza le sbarre
+	_suona("B")
 	_su("ascolta", z.casse["B"].position, 1.0)
 	if not await _dopo(0.9, id): return
 	if not await _va("sbarre", 4.5, id): return
 	_su("ascolta", z.casse["B"].position, 0.9)
-	if not await _dopo(3.2, id): return
-	# il nastro si strappa, una nota prima della fine
-	z.casse["B"].suona(false)
-	z.casse["B"].resta = 0.0
-	SuoniShow.suona("nastro_strappa", z.casse["B"].global_position)
+	if not await _dopo(2.8, id): return
+	# salta ad A: posa i due gommoni ai loro anelli, sparisce sotto il grigliato, e la vasca resta vuota con la strada fatta
+	_suona("A")
+	_su("ascolta", z.casse["A"].position, 0.9)
 	if not await _dopo(0.8, id): return
-	if not await _va("scena", 4.5, id): return
+	if not await _va("casa", 5.5, id): return
+	_vasca_vuota = true
+	z.rete.posa_i_gommoni()
+	_su("culla", gente, 0.95)
+	if not await _dopo(ReteShow.SCIVOLA_T, id): return
+	if not await _va("A", 5.0, id): return
+	_su("ascolta", z.casse["A"].position, 0.9)
+	if not await _dopo(5.0, id): return
+	# il nastro si strappa, una nota prima della fine
+	_suona("")
+	SuoniShow.suona("nastro_strappa", z.casse["A"].global_position)
+	if not await _dopo(0.8, id): return
+	if not await _va("applauso", 6.0, id): return
 	_su("aspetta_applauso", gente, 1.0, ReteShow.PELO + 0.35)
-	if not await _dopo(3.4, id): return
+	if not await _dopo(3.2, id): return
 	SuoniShow.suona("applauso_due", z.to_global(Vector3(8.0, 1.0, 19.0)))
 	if not await _dopo(1.6, id): return
 	SuoniShow.suona("applauso_cinque", z.to_global(Vector3(3.0, 1.0, 20.0)))
 	if not await _dopo(3.2, id): return
 	_su("ascolta", Vector3(-13, 0, 10), 1.0)
-	if not await _dopo(2.0, id): return
+	if not await _dopo(1.6, id): return
+	_vasca_vuota = false
 	_chiudi_scena(id)
 
 
+## Solo nelle scene: una cassa suona da sola (vuoto: silenzio), senza che la rete la conti.
+func _suona(quale: String) -> void:
+	for k in zona.casse:
+		zona.casse[k].suona(k == quale)
+		zona.casse[k].resta = 1.0 if k == quale else 0.0
+
+
+## Nello spettacolo, mentre suona A: la vasca è vuota e la strada è fatta. Chi ha capito corre, e passa: non si interrompe.
+var _vasca_vuota := false
+
+
 func _al_bordo() -> void:
-	# chi scende al bordo durante il numero lo interrompe: lei va a riprendersi il gommone
+	# chi scende al bordo durante il numero lo interrompe: lei va a riprendersi i suoi gommoni
 	if scena == "spettacolo":
+		if _vasca_vuota:
+			return
+		_id += 1
 		var id := _id
 		_su("ascolta", zona.rete.giocatore, 1.0)
-		for k in zona.casse:
-			zona.casse[k].suona(false)
-			zona.casse[k].resta = 0.0
+		_suona("")
 		if not await _dopo(1.2, id): return
 		_chiudi_scena(id)
-		_id += 1
 	zona.luci.riaccendi()
 
 
@@ -200,31 +210,30 @@ func argano() -> void:
 	var z = zona
 	var id := _apri_scena("argano")
 	z.raggiunta(&"isola")
+	_suona("")
 	SuoniShow.suona("catena", z.argano.global_position)
-	if not await _strada_o_attacco("A", 5.5, id): return
+	z.rete.riprendi_i_gommoni()
+	if not await _strada_o_attacco("A", 6.0, id): return
 	# stacca la cassa dal palo e se la stringe al petto
 	var cassa: Node3D = z.casse["A"]
 	_su("abbraccia", cassa.position, 0.95)
-	z.casse["A"].suona(true)
-	z.casse["A"].resta = 1.0
-	if not await _aspetta_o_attacco(1.3, id): return
+	_suona("A")
+	if not await _aspetta_o_attacco(1.2, id): return
 	SuoniShow.suona("cavo_salta", cassa.global_position)
 	z.luci.segue = "lei"
 	_porta_cassa = true
 	# due giri attorno all'isola, sott'acqua, con la canzone che si affoga
-	for n in ["so", "s", "se", "e", "ne", "n", "no", "o", "so", "s"]:
-		if not await _strada_o_attacco(n, 6.5, id): return
+	for n in ["so", "s", "se", "est", "casa", "ovest", "so", "s", "se", "est", "abbraccio"]:
+		if not await _strada_o_attacco(n, 7.0, id): return
 	_porta_cassa = false
-	z.casse["A"].suona(false)
-	z.casse["A"].visible = false
-	z.casse["A"].viva = false
-	# risale col gommone 2
-	z.rete.scena_porta = true
-	z.rete._canotto(2, ReteShow.Canotto.BRACCIO)
+	_suona("")
+	cassa.visible = false
+	cassa.viva = false
+	# risale dietro al gommone 2, se lo stringe
 	var g: GommoneShow = z.gommoni[2]
-	_su("abbraccia", Vector3.ZERO, 0.95)
+	_su("abbraccia", g.posizione(), 0.95)
 	z.acque["Vasca"].splash(z.to_global(z.rete.pos), 1.2)
-	if not await _aspetta_o_attacco(2.2, id): return
+	if not await _aspetta_o_attacco(1.8, id): return
 	SuoniShow.suona("gomma_stride", g.corpo.global_position)
 	var t := 0.0
 	while t < 3.4:
@@ -239,10 +248,17 @@ func argano() -> void:
 	if not await _aspetta_o_attacco(1.5, id): return
 	# prova a farla stare in piedi, la posa, la liscia
 	z.lei.clip("culla")
-	if not await _aspetta_o_attacco(2.6, id): return
-	# il mento sulle mani, sul gradino dell'isola: aspetta il tuo numero
-	_su("mento", z.rete.giocatore, 0.35)
-	if not await _aspetta_o_attacco(4.0, id): return
+	if not await _aspetta_o_attacco(2.4, id): return
+	# va a prendere gli ultimi due, stavolta con la punta delle dita, e te li mette ai lati
+	if not await _strada_o_attacco("n", 3.5, id): return
+	_su("dirige", Vector3(1, 0, -5), 0.9)
+	z.rete.prendi_gli_ultimi()
+	if not await _aspetta_o_attacco(1.2, id): return
+	if not await _strada_o_attacco("casa", 2.2, id): return
+	# l'ultimo strattone della catena
+	SuoniShow.suona("cavo_salta", z.to_global(Vector3(0, 8.0, -12.7)), -4.0, 0.8)
+	z.apri_il_sipario()
+	if not await _aspetta_o_attacco(0.8, id): return
 	scena = ""
 	_id += 1
 	z.in_scena = false
@@ -252,33 +268,38 @@ func argano() -> void:
 var _porta_cassa := false
 
 
+## Il botto: il gommone 2. L'altro le scappa, e si sgonfia via sull'acqua.
 func _bang() -> void:
 	var g: GommoneShow = zona.gommoni[2]
 	g.stretta = 0.0
 	SuoniShow.suona("scoppio", g.corpo.global_position)
-	zona.rete._canotto(2, ReteShow.Canotto.SCOPPIATO)
-	g.scoppia()
+	zona.rete.perdi_gommone(2)
 	zona.acque["Vasca"].splash(g.corpo.global_position, 2.0)
+	SuoniShow.suona("sgonfia", zona.gommoni[1].corpo.global_position, -3.0)
+	zona.gommoni[1].scappa(Vector3(-7.2, ReteShow.PELO, 9.0))
+	zona.rete.perdi_gommone(1)
 
 
 func _esposto() -> bool:
 	return zona.rete.posto != ReteShow.Posto.SALVO
 
 
-## Se il giocatore lascia l'isola durante la scena lei molla tutto e viene (il gommone scoppia lo stesso).
+## Se il giocatore lascia l'isola durante la scena lei molla tutto e viene (i due gommoni si perdono lo stesso).
 func _attacca_dalla_scena(id: int) -> void:
 	if id != _id:
 		return
 	_id += 1
 	scena = ""
 	_porta_cassa = false
-	zona.casse["A"].suona(false)
+	_suona("")
 	zona.casse["A"].visible = false
 	if not zona.gommoni[2].scoppiato:
 		_bang()
 	zona.in_scena = false
-	zona.rete.suo = 3
-	zona.rete.fine_scena()
+	zona.rete.fine_argano()
+	var id2 := _id
+	if await _dopo(ReteShow.RIPRENDE_T, id2):
+		zona.apri_il_sipario()
 
 
 func _strada_o_attacco(nodo: String, vel: float, id: int) -> bool:

@@ -1,6 +1,6 @@
 extends Node
 ## La vasca dello show col giocatore vero (in fretta, senza schermo): la soluzione intera, i salti, il getto, la caduta.
-##   run.gd -- res://tests/show/test_show_vasca.gd [soluzione|acqua|salti|note|spettacolo|argano|attacco|tappe]
+##   run.gd -- res://tests/show/test_show_vasca.gd [soluzione|acqua|salti|acrobata|note|spettacolo|argano|attacco|tappe]
 
 const PROVA := preload("res://tests/show/prova_show.gd")
 var ok := 0
@@ -114,7 +114,7 @@ func _nuova(t: StringName) -> void:
 func _run() -> void:
 	Engine.time_scale = 1.0
 	var solo := OS.get_cmdline_user_args().slice(1)
-	for t in ["salti", "acqua", "soluzione", "note", "spettacolo", "argano", "attacco", "tappe"]:
+	for t in ["salti", "acqua", "acrobata", "soluzione", "note", "spettacolo", "argano", "attacco", "tappe"]:
 		if solo.is_empty() or t in solo:
 			print("== ", t)
 			await call("_" + t)
@@ -125,11 +125,11 @@ func _run() -> void:
 func _salti() -> void:
 	await _nuova(&"bordo")
 	prova("il giocatore sta sul bordo (%s)" % qui(), p.is_on_floor() and absf(qui().y) < 0.1)
-	prova("lei ha in braccio il primo gommone (%s)" % v.gommoni[1].posizione(), v.rete.canotti[1] == ReteShow.Canotto.BRACCIO)
+	prova("i due gommoni sono in culla (%s, %s)" % [v.gommoni[1].posizione(), v.gommoni[2].posizione()], v.gommoni[1].posizione().distance_to(ReteShow.CULLE[1]) < 0.2)
 	var morti := [0]
 	GameState.player_died.connect(func(_c): morti[0] += 1)
 	prova("dal grigliato il getto suona A", await cammina(Vector3(-5.4, 0, 14.6)) and await spara(Vector3(-13.0, 1.73, 8.35), func(): return v.rete.cassa == "A"))
-	prova("torna il primo gommone", await finche(func(): return v.rete.canotti[1] == ReteShow.Canotto.ORMEGGIO, 6.0))
+	prova("li posa ai loro anelli", await finche(func(): return v.rete.pronto(1) and v.rete.pronto(2), 6.0) and v.gommoni[1].posizione().distance_to(ReteShow.ORMEGGI[1]) < 0.6)
 	await cammina(Vector3(-1.0, 0, 15.0))
 	await attendi(1.5)
 	prova("salto 1: bordo, gommone 1", await salta(ReteShow.ORMEGGI[1], func(q): return q.z < 13.35))
@@ -137,27 +137,90 @@ func _salti() -> void:
 	prova("salto 3: gommone 2, isola", await salta(Vector3.ZERO, func(q): return ReteShow._pianta(q, ReteShow.ORMEGGI[2]) > 0.85 and q.z < 4.6))
 	prova("sull'isola è salvo", v.rete.posto == ReteShow.Posto.SALVO and qui().y > 0.0)
 	await attendi(12.0)
-	prova("la musica è finita e lei si riprende il gommone", v.rete.fase == ReteShow.Fase.CULLA and morti[0] == 0)
+	prova("la musica è finita e lei si riprende i gommoni", v.rete.canotti[1] == ReteShow.Canotto.CULLA and morti[0] == 0)
 
 
 func _acqua() -> void:
+	# lei è chiusa nel bacino: c'è tempo, si risale dalla scaletta dietro l'isola
 	await _nuova(&"isola")
-	p.teleport(v.to_global(Vector3(-2.6, 0.3, 0.0)), 0.0)
+	v.rete.pos = ReteShow.NODI["B"]
+	v.rete._cambia(ReteShow.Fase.CHIUSA)
+	p.teleport(v.to_global(Vector3(0.0, 0.4, -2.75)), PI)
 	prova("cade in acqua", await finche(func(): return v.galleggio.in_acqua, 2.0))
-	await attendi(1.2)
+	await attendi(1.3)
 	prova("torna a galla (occhi a %.2f)" % (qui().y + 1.6), qui().y + 1.6 > ReteShow.PELO)
 	Input.action_press(&"move_forward")
-	p.set_look(-PI * 0.5, 0.0)
+	p.set_look(PI, 0.0)
 	var su := await finche(func(): return not v.galleggio.in_acqua and not v.galleggio.risale and p.is_on_floor(), 4.0)
 	Input.action_release(&"move_forward")
-	prova("risale sull'isola (%s)" % qui(), su and Vector2(qui().x, qui().z).length() < 2.1)
+	prova("risale dalla scaletta dietro l'isola (%s)" % qui(), su and Vector2(qui().x, qui().z).length() < 2.1)
+	# con lei in vasca: tre secondi
+	await _nuova(&"isola")
+	p.teleport(v.to_global(Vector3(2.9, 0.4, 0.0)), PI)
+	await finche(func(): return v.galleggio.in_acqua, 2.0)
+	var t := 0.0
+	while t < 6.0 and not GameState.is_dying:
+		await get_tree().physics_frame
+		t += 1.0 / 60.0
+	prova("in acqua con lei in vasca: preso in %.1f s" % t, GameState.is_dying and t > 2.4 and t < 3.4)
+	_basta_morte()
+
+
+func _basta_morte() -> void:
+	if is_instance_valid(GameState._death_sequence):
+		GameState._death_sequence.free()
+	GameState._death_sequence = null
+	GameState.is_dying = false
+	RegiaCamera.azzera()
+
+
+## Il salto più lungo che si riesce a fare: di corsa, con la spinta del getto verso il basso, e poi a nuoto. Dal bordo
+## all'isola con lei in vasca deve fallire sempre.
+func _acrobata() -> void:
+	for prova_n in 3:
+		await _nuova(&"bordo")
+		var x: float = [0.0, -1.0, 1.2][prova_n]
+		p.teleport(v.to_global(Vector3(x, 0.05, 17.0)), 0.0)
+		await attendi(0.3)
+		Input.action_press(&"sprint")
+		Input.action_press(&"move_forward")
+		var lungo := 0.0
+		var stacco := 0.0
+		var in_aria := false
+		var t := 0.0
+		while t < 9.0 and not GameState.is_dying:
+			var l := qui()
+			if not in_aria and l.z < 13.3:
+				Input.action_press(&"jump")
+				in_aria = true
+				stacco = l.z
+			elif in_aria and not v.galleggio.in_acqua and not p.is_on_floor():
+				Input.action_release(&"jump")
+				lungo = stacco - l.z
+				# la spinta, appena comincia a scendere
+				if p.velocity.y < [0.5, -1.0, -2.5][prova_n]:
+					p.set_look(0.0, deg_to_rad(-80.0))
+					Input.action_press(&"spray")
+			elif v.galleggio.in_acqua:
+				Input.action_release(&"spray")
+				p.set_look(0.0, 0.0)
+			if p.water_pack:
+				p.water_pack.set_tank_amount(1000.0)
+			if p.is_on_floor() and in_aria and l.z < 4.0:
+				break
+			await get_tree().physics_frame
+			t += 1.0 / 60.0
+		for k in [&"sprint", &"move_forward", &"jump", &"spray"]:
+			Input.action_release(k)
+		prova("acrobata %d: vola %.1f m, poi nuota, e non arriva sull'isola (%s)" % [prova_n + 1, lungo, qui()], GameState.is_dying)
+		_basta_morte()
 
 
 func _soluzione() -> void:
 	await _nuova(&"isola")
 	var via := [0]
 	GameState.player_died.connect(func(_c): via[0] += 1)
-	await cammina(Vector3(-0.7, 0, 0.35), 0.15)
+	await cammina(Vector3(-0.5, 0, 0.75), 0.15)
 	prova("il disco dall'isola alza la grata", await spara(ReteShow.DISCO, func(): return v.rete.grata_aperta))
 	prova("B dall'isola", await spara(Vector3(-12.2, 1.88, -6.0), func(): return v.rete.cassa == "B"))
 	prova("lei entra nel bacino", await finche(func(): return v.rete.fase == ReteShow.Fase.ASCOLTA and v.rete.pos.x < -11.0, 14.0))
@@ -240,6 +303,7 @@ func _argano() -> void:
 	v.tappa = &"bordo"
 	v.rete.riparti(&"bordo")
 	v.argano.imposta(false)
+	v.casse["A"].visible = true
 	v._apri_sipario(false)
 	for i in range(1, 5):
 		v.gommoni[i].intero()
@@ -250,15 +314,19 @@ func _argano() -> void:
 	var t := await _segui(60.0, func(): return v.regia.scena == "")
 	prova("la scena dura fra 20 e 45 s (%.0f)" % t, t > 20.0 and t < 45.0)
 	await _segui(6.0, func(): return v.rete.fase == ReteShow.Fase.CULLA)
-	prova("il gommone 2 è scoppiato, lei ha il 3", v.gommoni[2].scoppiato and v.rete.canotti[3] == ReteShow.Canotto.BRACCIO)
+	prova("i gommoni 1 e 2 non ci sono più, il 3 e il 4 sono in culla", v.gommoni[1].scoppiato and v.gommoni[2].scoppiato and v.rete.canotti[3] == ReteShow.Canotto.CULLA and v.rete.canotti[4] == ReteShow.Canotto.CULLA)
+	prova("il sipario è aperto", v._barriera_sipario.disabled)
 	await attendi(8.0)
 	prova("sull'isola non ti tocca", not GameState.is_dying)
 
 
 func _attacco() -> void:
 	await _nuova(&"isola")
-	# da solo sul gommone 4 senza musica (la rete lo crede all'ormeggio)
+	# da solo sul gommone 4 senza musica (posato a mano)
 	v.con_spina = false
+	v.rete.canotti[4] = ReteShow.Canotto.ORMEGGIO
+	v.gommoni[4].metti_subito(ReteShow.ORMEGGI[4])
+	await attendi(0.1)
 	p.teleport(v.to_global(ReteShow.ORMEGGI[4] + Vector3(0, 0.6, 0)), 0.0)
 	prova("lei lo punta", await finche(func(): return v.rete.fase == ReteShow.Fase.ATTACCO, 3.0))
 	var t := 0.0
@@ -271,9 +339,7 @@ func _attacco() -> void:
 	var dir := -p.camera.global_basis.z
 	var verso := (v.to_global(Vector3(0, 1.6, 19.5)) - p.camera.global_position).normalized()
 	prova("la camera guarda la platea (%.2f)" % dir.dot(verso), dir.dot(verso) > 0.95)
-	GameState._death_sequence.free()
-	GameState._death_sequence = null
-	GameState.is_dying = false
+	_basta_morte()
 
 
 func _tappe() -> void:

@@ -1,6 +1,6 @@
 """I suoni della vasca dello show (docs/visione/reparti/show_vasca.md, intervento 11 e sezione 4).
 
-- sigla_a, sigla_b, sigla_c: la stessa frase della sigla (4 battiti d'intro e 6 battute a 96 BPM, 17,5 s) in tre voci,
+- sigla_c, sigla_b, sigla_a: la stessa frase della sigla (4 battiti d'intro e 6 battute a 96 BPM, 17,5 s) in tre voci,
   il carillon coi denti rotti, l'organetto, la banda di bordo. La cadenza non c'è: si ferma sempre sospesa sul Sol7.
 - campana_*: le cinque campane tubolari (sol si do re mi, la tonalità della sigla rovinata: quattro semitoni sotto).
 - canto_*: la gola di lei (genera_canto_sirena.py) che canta le stesse note; do_sbagliato è mezzo tono sopra.
@@ -55,7 +55,7 @@ def sigla(rng, quale):
     denti = {5, 16, 27}
     for k, (b, m, d) in enumerate(FRASE_A_1_6):
         f = hz(m + TR)
-        if quale == 'a':
+        if quale == 'c':
             if k in denti:
                 continue
             c = rng.choice([0, 0, -28, 32])
@@ -73,19 +73,19 @@ def sigla(rng, quale):
     for k, nome in enumerate(acc):
         b0 = k * 2.0
         r, q = BASSI[nome]
-        if quale != 'a':
+        if quale != 'c':
             mix_into(out, basso(rng, hz((r if k % 2 == 0 else q) + 12 + TR), BATTITO * 0.8, 0.7), at(b0))
         for nn in ACCORDI[nome]:
-            for bb in ((b0 + 1.0,) if quale == 'a' else (b0 + 1.0, b0 + 1.5)):
-                if quale == 'a':
+            for bb in ((b0 + 1.0,) if quale == 'c' else (b0 + 1.0, b0 + 1.5)):
+                if quale == 'c':
                     mix_into(out, carillon(rng, hz(nn + TR), 0.22, 1.0), at(bb))
                 else:
                     mix_into(out, organo(rng, hz(nn + TR), BATTITO * 0.35, 0.2, 4.3, 0.006), at(bb))
-        if quale == 'c':
+        if quale == 'a':
             mix_into(out, cassa(rng, 0.9), at(b0))
             mix_into(out, legnetto(rng, 0.5), at(b0 + 1))
     out = out[:n]
-    y = altoparlante(rng, out, 260 if quale != 'c' else 160, 4800 if quale == 'a' else 3600)
+    y = altoparlante(rng, out, 260 if quale != 'a' else 160, 4800 if quale == 'c' else 3600)
     # si strappa: mai una dissolvenza, un taglio di nastro negli ultimi 60 ms
     return fade(y, 0.02, 0.06)
 
@@ -237,6 +237,17 @@ def cavo(rng):
     return reverb(f32(x), ir_sala(), wet=0.3, dry=1.0, tail=True)
 
 
+def sgonfia(rng):
+    """Il gommone che scappa: il fiato che esce dal buco, la gomma che sbatte sempre più lenta."""
+    n = n_of(2.8)
+    t = t_axis(n)
+    k = t / 2.8
+    f = bp(white(n, rng), 700, 6500, 2) * (1 - k) ** 1.3
+    sb = 0.55 + 0.45 * np.sign(np.sin(2 * np.pi * np.cumsum(46 * (1 - 0.75 * k)) / SR))
+    p = np.sin(2 * np.pi * np.cumsum(430 * (1 - 0.6 * k) * (1 + 0.05 * smooth_noise(n, 12, rng))) / SR) * 0.25 * (1 - k)
+    return reverb(fade(f32(f * sb + p * sb), 0.01, 0.3), ir_sala(), wet=0.2, dry=1.0, tail=True)
+
+
 SUONI = {}
 for q in 'abc':
     SUONI['sigla_' + q] = (lambda rng, q=q: sigla(rng, q), -21.0)
@@ -253,7 +264,7 @@ SUONI.update({
     'applauso_cinque': (lambda rng: applauso(rng, 5, 3.6, 1.4, 0.05, entra=0.35), -24.0),
     'applauso_lei': (lambda rng: applauso(rng, 1, 8.0, 0.55, 0.8, passo=(0.80, 0.80)), -22.0),
     'gomma_stride': (gomma, -20.0), 'scoppio': (scoppio, -13.0), 'rele': (rele, -20.0), 'nastro_strappa': (nastro, -21.0),
-    'catena': (catena, -23.0), 'cavo_salta': (cavo, -19.0),
+    'sgonfia': (sgonfia, -22.0), 'catena': (catena, -23.0), 'cavo_salta': (cavo, -19.0),
 })
 
 

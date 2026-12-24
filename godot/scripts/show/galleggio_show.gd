@@ -1,7 +1,7 @@
 class_name GalleggioShow
 extends Node
-## Cadere nella vasca dello show: si torna a galla, si nuota piano (2 m/s) e si risale da un gommone, dall'isola o dal
-## bordo (finché l'argano non è girato) in 0,8 s. Muove il giocatore da fuori, senza toccare player.gd: gira subito prima
+## Cadere nella vasca dello show: si torna a galla, si nuota piano (2 m/s) e si risale da un gommone, dalla scaletta
+## dietro l'isola o da quella del bordo (finché l'argano non è girato) in 0,8 s. Muove il giocatore da fuori, senza toccare player.gd: gira subito prima
 ## di lui e gli corregge la velocità.
 
 signal caduto
@@ -83,10 +83,10 @@ func _appiglio(l: Vector3, dir: Vector3) -> Variant:
 		var via := Vector3(c.x - l.x, 0, c.z - l.z)
 		if via.length() < ReteShow.CANOTTO_R + 0.6 and via.normalized().dot(dir) > 0.4:
 			return Vector3(c.x, ReteShow.PELO + 0.4, c.z) - via.normalized() * 0.55
-	var r := Vector3(l.x, 0, l.z)
-	if r.length() < ReteShow.ISOLA_R + 0.65 and (-r.normalized()).dot(dir) > 0.4:
-		return r.normalized() * 1.25 + Vector3.UP * 0.12
-	if bordo_aperto and l.z > 12.4 and l.x > -4.4 and l.x < 9.0 and dir.z > 0.4:
+	# le due scalette: dietro l'isola, e sul bordo
+	if Vector2(l.x - ReteShow.SCALETTA_ISOLA.x, l.z - ReteShow.SCALETTA_ISOLA.z).length() < 0.95 and l.z < -1.6 and dir.z > 0.3:
+		return Vector3(ReteShow.SCALETTA_ISOLA.x, 0.12, -1.25)
+	if bordo_aperto and l.z > 12.3 and absf(l.x - ReteShow.SCALETTA_BORDO.x) < 0.7 and dir.z > 0.4:
 		return Vector3(l.x, 0.05, 13.75)
 	return null
 

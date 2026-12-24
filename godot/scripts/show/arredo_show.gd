@@ -18,6 +18,7 @@ func _ready() -> void:
 	_grigliato()
 	_castello()
 	_ringhiere()
+	_scalette()
 	_vetri()
 	_nido()
 
@@ -241,6 +242,33 @@ func _ringhiere() -> void:
 		for y: float in [0.5, 1.05]:
 			var t := PezziShow.cylinder(self, 0.022, a.distance_to(b), (a + b) * 0.5 + Vector3.UP * y, _ferro, "Corrimano")
 			t.rotation_degrees.z = 90
+
+
+## Le due scalette d'acciaio per risalire: dietro l'isola (dal lato del palco) e sul bordo.
+func _scalette() -> void:
+	var inox := StandardMaterial3D.new()
+	inox.albedo_color = Color(0.72, 0.74, 0.76)
+	inox.metallic = 0.9
+	inox.roughness = 0.25
+	var i := ReteShow.SCALETTA_ISOLA
+	var b := ReteShow.SCALETTA_BORDO
+	# [base (a filo della parete), verso l'acqua, quota in cima]
+	for q: Array in [[Vector3(i.x, 0, -2.0), Vector3(0, 0, -1), -0.13, Vector3(i.x, 0, -1.60)], [Vector3(b.x, 0, 13.0), Vector3(0, 0, -1), 0.0, Vector3(b.x, 0, 13.35)]]:
+		var base: Vector3 = q[0]
+		var fuori: Vector3 = q[1]
+		var cima: float = q[2]
+		var dentro: Vector3 = q[3]
+		for s: float in [-0.24, 0.24]:
+			var x := Vector3(s, 0, 0)
+			var giu := base + fuori * 0.10 + x + Vector3.UP * -1.7
+			var su := base + fuori * 0.10 + x + Vector3.UP * (cima + 0.62)
+			PezziShow.tra(self, giu, su, 0.02, inox, "Montante_scaletta")
+			PezziShow.tra(self, su, dentro + x + Vector3.UP * (cima + 0.62), 0.02, inox, "Curva_scaletta")
+			PezziShow.tra(self, dentro + x + Vector3.UP * (cima + 0.62), dentro + x + Vector3.UP * (cima - 0.005), 0.02, inox, "Piede_scaletta")
+			PezziShow.tra(self, giu, giu - fuori * 0.105, 0.016, inox, "Fissaggio_scaletta")
+		for k in 5:
+			var y := cima - 0.18 - 0.32 * k
+			PezziShow.tra(self, base + fuori * 0.10 + Vector3(-0.24, y, 0), base + fuori * 0.10 + Vector3(0.24, y, 0), 0.016, inox, "Piolo")
 
 
 func _vetri() -> void:

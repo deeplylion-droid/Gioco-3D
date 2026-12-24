@@ -105,6 +105,10 @@ func _ready() -> void:
 	lei = LeiShow.new()
 	lei.name = "Lei"
 	add_child(lei)
+	var tent := TentacoliShow.new()
+	tent.name = "Tentacoli"
+	tent.zona = self
+	add_child(tent)
 	galleggio = GalleggioShow.new()
 	galleggio.name = "Galleggio"
 	galleggio.zona = self
@@ -135,6 +139,7 @@ func _ready() -> void:
 		if n >= ReteShow.GRATA_COLPI:
 			grata.piega())
 	rete.attacca.connect(_su_attacca)
+	rete.preso.connect(_su_preso)
 	rete.attacco_annullato.connect(_su_annullato)
 	pronta = true
 	if tappa == &"":
@@ -144,7 +149,7 @@ func _ready() -> void:
 # --- Costruzione ------------------------------------------------------------------------------------------------------
 
 func _acque() -> void:
-	for a in [["Vasca", Vector3(0, 0, 0), Vector2(18, 26), -6.0], ["CanaleA", Vector3(-10.0, 0, 14.6), Vector2(10.4, 3.2), -3.0],
+	for a in [["Vasca", Vector3(0, 0, 0), Vector2(18, 26), -6.0], ["CanaleA", Vector3(-10.55, 0, 14.55), Vector2(9.3, 3.1), -3.0],
 			["BacinoA", Vector3(-12.9, 0, 10.5), Vector2(4.6, 5.0), -3.0], ["BacinoB", Vector3(-12.1, 0, -6.0), Vector2(6.2, 4.8), -3.0],
 			["Pozzo", Vector3(0, 0, -15.3), Vector2(6.0, 4.6), -4.0]]:
 		var w := WaterBody.new()
@@ -220,9 +225,9 @@ func _gommoni() -> void:
 
 
 func _casse() -> void:
-	# A: su un palo nel bacino, girata verso il grigliato; B: appesa al soffitto della nicchia; C: sulla colonna del palco
+	# A: su un palo nel bacino, girata verso il grigliato; B: appesa al soffitto della nicchia; C: sopra l'isola
 	for c in [["A", Vector3(-13.0, 2.15, 8.35), Vector3(-5.5, 1.4, 14.4)], ["B", Vector3(-12.2, 2.3, -6.0), Vector3(0, 1.8, 0)],
-			["C", Vector3(6.2, 2.0, -12.30), Vector3(0, 1.8, 0)]]:
+			["C", Vector3(0.0, 3.4, 0.0), Vector3(0, 3.4, 13.0)]]:
 		var k := CassaShow.new()
 		k.name = "Cassa" + c[0]
 		k.nome = c[0]
@@ -309,17 +314,17 @@ func vai_alla_tappa(t: StringName) -> void:
 		var g: GommoneShow = gommoni[i]
 		if rete.canotti[i] == ReteShow.Canotto.SCOPPIATO:
 			g.scoppia()
-			g.metti_subito(Vector3(3.6, ReteShow.PELO, 2.6))
+			g.metti_subito(Vector3(3.9, ReteShow.PELO, 2.9) if i == 2 else Vector3(-7.2, ReteShow.PELO, 9.0))
 		else:
 			g.intero()
 			g.metti_subito(rete.posto_canotto(i))
 	grata.dritta()
 	grata.muovi(false, true)
 	campane.riparti()
-	argano.imposta(rete.sipario_aperto)
+	argano.imposta(rete.argano_girato)
 	_apri_sipario(rete.sipario_aperto)
 	apri_botola(not attiva, true)
-	galleggio.bordo_aperto = not rete.sipario_aperto
+	galleggio.bordo_aperto = not rete.argano_girato
 	luci.riparti(t)
 	for k in casse:
 		casse[k].viva = rete.casse_vive[k]
@@ -368,7 +373,9 @@ func _physics_process(delta: float) -> void:
 		if g.scoppiato:
 			continue
 		g.dove = rete.posto_canotto(i)
-		g.ormeggiato = rete.canotti[i] == ReteShow.Canotto.ORMEGGIO
+		g.ormeggiato = rete.pronto(i)
+		g.pende = 0.05 * sin(Time.get_ticks_msec() * 0.0016 + i) if rete.canotti[i] == ReteShow.Canotto.CULLA else 0.0
+		g.pende_verso = Vector3.RIGHT
 	if rete.cassa != "":
 		casse[rete.cassa].resta = clampf(rete.musica_t / ReteShow.DURATA_SIGLA, 0.0, 1.0)
 	_tieni_la_luce()
@@ -401,6 +408,9 @@ func _posto_giocatore() -> void:
 			rete.riaccendi()
 			luci.riaccendi()
 	elif l.z < -12.9 and l.y > 0.1 and rete.sipario_aperto:
+		# (chi ha saltato l'ultimo gommone con la spinta: la spina si stacca qui)
+		if con_spina and tappa != &"palco" and rete.tocca_ultimo():
+			regia.spina()
 		if tappa != &"palco":
 			raggiunta(&"palco")
 			regia.comincia(&"palco")
@@ -435,12 +445,33 @@ func _applica_lei() -> void:
 	lei.dove = rete.pos
 	lei.quota = NAN
 	lei.sguardo = 1.0 if rete.fase == ReteShow.Fase.INTERDETTA else 0.0
+	if rete.acqua_t > 0.0:
+		# sale dal fondo verso di te
+		lei.modo = LeiShow.Modo.SOTTO
+		lei.guarda = Vector3(p.x - rete.pos.x, 0, p.z - rete.pos.z)
+		lei.clip("supina")
+		return
 	match rete.fase:
 		ReteShow.Fase.CULLA:
 			lei.modo = LeiShow.Modo.SU
-			lei.emersa = 0.92
-			lei.guarda = Vector3.BACK
-			lei.clip("culla")
+			lei.guarda = p - rete.pos if Vector2(p.x, p.z).length() < 3.0 else Vector3.BACK
+			if tappa == &"isola":
+				# il mento sulle mani, sul gradino basso: aspetta il tuo numero
+				lei.dove = Vector3(0, -1.0, -2.72)
+				lei.emersa = 0.34
+				lei.sguardo = 1.0
+				lei.guarda = Vector3.BACK
+				lei.clip("mento")
+			else:
+				lei.emersa = 0.95
+				lei.clip("culla")
+		ReteShow.Fase.BALLA:
+			lei.modo = LeiShow.Modo.SU
+			lei.emersa = 1.0
+			# gira su se stessa, piano, e intorno all'isola
+			_giro_ballo = wrapf(_giro_ballo + 0.03, -PI, PI)
+			lei.guarda = Vector3(sin(_giro_ballo), 0, cos(_giro_ballo))
+			lei.clip("giravolta" if fmod(rete._t, 6.0) < 3.0 else "aspetta_applauso")
 		ReteShow.Fase.SENTE:
 			lei.modo = LeiShow.Modo.SU
 			lei.emersa = 1.0
@@ -449,19 +480,13 @@ func _applica_lei() -> void:
 			lei.clip("ascolta")
 		ReteShow.Fase.RIORDINA:
 			lei.modo = LeiShow.Modo.SU
-			lei.emersa = 0.92
+			lei.emersa = 0.95
 			lei.guarda = Vector3.BACK
 			lei.clip("culla")
 		ReteShow.Fase.VA, ReteShow.Fase.TORNA:
-			if rete._in_braccio() > 0:
-				lei.modo = LeiShow.Modo.SU
-				lei.emersa = 0.7
-				lei.clip("culla")
-				lei.guarda = Vector3.BACK
-			else:
-				lei.modo = LeiShow.Modo.SOTTO
-				lei.clip("supina")
-				lei.guarda = rete.verso
+			lei.modo = LeiShow.Modo.SOTTO
+			lei.clip("supina")
+			lei.guarda = rete.verso
 		ReteShow.Fase.ASCOLTA, ReteShow.Fase.SBARRE, ReteShow.Fase.INTERDETTA:
 			lei.modo = LeiShow.Modo.SU
 			lei.emersa = 0.9
@@ -512,6 +537,7 @@ func _acqua_a(q: Vector3) -> WaterBody:
 # --- Quello che succede -----------------------------------------------------------------------------------------------
 
 var _respinta := false
+var _giro_ballo := 0.0
 
 
 func _su_fase(f: ReteShow.Fase) -> void:
@@ -526,7 +552,7 @@ func _su_musica(c: String) -> void:
 
 
 func _su_canotto(i: int, s: ReteShow.Canotto) -> void:
-	if s == ReteShow.Canotto.SCOPPIATO:
+	if s == ReteShow.Canotto.SCOPPIATO and gommoni[i]._scappa_t <= 0.0:
 		gommoni[i].scoppia()
 
 
@@ -536,6 +562,28 @@ func _su_attacca(q: Vector3) -> void:
 	if not acqua.chiama(_marker):
 		# adesso non può uscire (un bambino in vista): riprova fra poco
 		rete.fine_attacco(false)
+
+
+## Presa nell'acqua, dal fondo: il viso di lei sott'acqua (la morte approvata il 24 dicembre).
+func _su_preso() -> void:
+	if GameState.is_dying or not rete.preso_in_acqua:
+		return
+	var p := GameState.player
+	if p == null:
+		return
+	lei.modo = LeiShow.Modo.SU
+	var davanti := -p.camera.global_basis.z
+	davanti.y = 0.0
+	davanti = (global_basis.inverse() * davanti).normalized() if davanti.length() > 0.1 else Vector3.FORWARD
+	lei.dove = to_local(p.global_position) + davanti * 1.5
+	lei.guarda = -davanti
+	# l'occhio all'altezza della camera, sotto il pelo
+	lei.quota = ReteShow.PELO - 0.45 - 1.95
+	lei.clip("inseguimento/presa")
+	lei.subito()
+	lei.corpo.add_to_group(&"medusa_che_prende")
+	Audio.suona(&"tuffo", p.global_position, 2.0, 0.5)
+	GameState.kill_player(&"medusa")
 
 
 func _su_annullato() -> void:
@@ -562,10 +610,14 @@ func _su_argano() -> void:
 	if not rete.gira_argano():
 		argano.imposta(false)
 		return
-	_apri_sipario(true)
 	galleggio.bordo_aperto = false
-	luci.apri_sipario()
 	regia.argano()
+
+
+## L'ultimo strattone della catena: il sipario d'acqua si apre dal centro (solo quando lei ha ripreso i gommoni 3 e 4).
+func apri_il_sipario() -> void:
+	_apri_sipario(true)
+	luci.apri_sipario()
 
 
 func _apri_sipario(su: bool) -> void:

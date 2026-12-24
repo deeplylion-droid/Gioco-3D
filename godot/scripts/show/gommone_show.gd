@@ -33,6 +33,7 @@ var _maniglia := Vector3.ZERO
 var _tubo: MeshInstance3D
 var _pende := 0.0
 var _giro := 0.0
+var _scappa_t := 0.0
 var _vel := Vector3.ZERO
 var _forme: Array[CollisionShape3D] = []
 var _parti: Array[Node3D] = []
@@ -81,7 +82,16 @@ func scoppia() -> void:
 	_pelle.visible = true
 
 
+## Le scappa di mano: parte sull'acqua girando, e quando arriva è una pelle.
+func scappa(fino: Vector3) -> void:
+	if scoppiato or _scappa_t > 0.0:
+		return
+	dove = fino
+	_scappa_t = 2.6
+
+
 func intero() -> void:
+	_scappa_t = 0.0
 	scoppiato = false
 	for f in _forme:
 		f.set_deferred(&"disabled", false)
@@ -99,9 +109,16 @@ func _physics_process(delta: float) -> void:
 	_vel = _vel.lerp((via * 4.0).limit_length(5.0), 1.0 - exp(-6.0 * delta))
 	q += _vel * delta
 	_q = q
+	if _scappa_t > 0.0:
+		_scappa_t -= delta
+		_giro += delta * 6.0
+		_tubo.scale = Vector3(1.0, clampf(_scappa_t / 2.6, 0.25, 1.0), 1.0)
+		if _scappa_t <= 0.0:
+			_tubo.scale = Vector3.ONE
+			scoppia()
 	_pende = lerpf(_pende, pende, 1.0 - exp(-3.0 * delta))
 	corpo.transform = _posa(q)
-	if stretta > 0.0 or _tubo.scale != Vector3.ONE:
+	if _scappa_t <= 0.0 and (stretta > 0.0 or _tubo.scale != Vector3.ONE):
 		var k := stretta
 		_tubo.scale = Vector3(1.0 - 0.16 * k, 1.0 + 0.45 * k, 1.0 - 0.10 * k)
 	_aggiorna_corda()

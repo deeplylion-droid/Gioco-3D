@@ -178,9 +178,10 @@ func _vasca() -> void:
 	var p := "piastrelle"
 	# fondo
 	scatola("vasca", p, Vector3(-VX, FONDO - 0.4, -VZ), Vector3(VX, FONDO, VZ))
-	# sud: pieno, più basso dove sbocca il canale di A (x −9…−4,8, soglia a −3)
-	scatola("vasca", p, Vector3(-4.8, FONDO, VZ), Vector3(EST, 0.0, VZ + 0.5))
-	scatola("vasca", p, Vector3(-VX - 0.5, FONDO, VZ), Vector3(-4.8, -3.0, VZ + 0.5))
+	# sud: pieno, più basso dove sbocca il canale di A (x −8,1…−5,9, soglia a −3: un gommone non ci passa)
+	scatola("vasca", p, Vector3(-5.9, FONDO, VZ), Vector3(EST, 0.0, VZ + 0.5))
+	scatola("vasca", p, Vector3(-VX - 0.5, FONDO, VZ), Vector3(-8.1, 0.0, VZ + 0.5))
+	scatola("vasca", p, Vector3(-8.1, FONDO, VZ), Vector3(-5.9, -3.0, VZ + 0.5))
 	# ovest: pieno con la bocca della grata (z −7,3…−4,7, soglia a −3); il bordo sopra è la banchina ovest
 	scatola("vasca", p, Vector3(-VX - 0.5, FONDO, -4.7), Vector3(-VX, 0.0, VZ))
 	scatola("vasca", p, Vector3(-VX - 0.5, FONDO, -VZ), Vector3(-VX, 0.0, -7.3))
@@ -202,14 +203,16 @@ func _vasca() -> void:
 
 func _bacini() -> void:
 	var p := "piastrelle"
-	# A: canale sotto il grigliato (x −15,2…−4,8, z 13…16,2) e bacino (z 8…13)
-	scatola("bacini", p, Vector3(-15.2, -3.4, 8.0), Vector3(-10.6, -3.0, 13.0))
-	scatola("bacini", p, Vector3(-15.2, -3.4, 13.0), Vector3(-4.8, -3.0, 16.2))
+	# A: canale sotto il grigliato (z 13,9…16,1) e bacino (z 8…13,9)
+	scatola("bacini", p, Vector3(-15.2, -3.4, 8.0), Vector3(-10.6, -3.0, 13.9))
+	scatola("bacini", p, Vector3(-15.2, -3.4, 13.9), Vector3(-5.9, -3.0, 16.1))
+	scatola("bacini", p, Vector3(-8.1, -3.4, 13.5), Vector3(-5.9, -3.0, 13.9))
 	scatola("bacini", p, Vector3(-15.6, -3.4, 7.6), Vector3(-15.2, 0.0, 16.6))
 	scatola("bacini", p, Vector3(-15.6, -3.4, 7.6), Vector3(-9.5, 0.0, 8.0))
 	scatola("bacini", p, Vector3(-10.6, -3.4, 8.0), Vector3(-9.5, 0.0, 13.0))
-	scatola("bacini", p, Vector3(-15.6, -3.4, 16.2), Vector3(-4.8, 0.0, 16.6))
-	scatola("bacini", p, Vector3(-4.8, -3.4, 13.5), Vector3(-4.4, 0.0, 16.6))
+	scatola("bacini", p, Vector3(-10.6, -3.4, 13.0), Vector3(-8.1, 0.0, 13.9))
+	scatola("bacini", p, Vector3(-15.6, -3.4, 16.1), Vector3(-5.9, 0.0, 16.6))
+	scatola("bacini", p, Vector3(-5.9, -3.4, 13.5), Vector3(-4.4, 0.0, 16.6))
 	# B: dietro la grata
 	scatola("bacini", p, Vector3(-15.2, -3.4, -8.4), Vector3(-10.4, -3.0, -3.6))
 	scatola("bacini", p, Vector3(-10.4, -3.4, -7.3), Vector3(-9.5, -3.0, -4.7))

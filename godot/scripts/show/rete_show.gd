@@ -75,18 +75,19 @@ const DISCO := Vector3(-9.0, 1.2, -9.8)
 
 ## Punti della strada d'acqua (la luce sta 0,6 m sotto il pelo; più giù dove passa sotto il proscenio).
 const NODI := {
-	"scena": Vector3(-2.6, -1.0, 7.0), "so": Vector3(-6.6, -1.0, 8.4), "s": Vector3(0.0, -1.0, 7.4), "se": Vector3(6.4, -1.0, 7.0),
+	"so": Vector3(-6.6, -1.0, 8.4), "s": Vector3(0.0, -1.0, 7.0), "se": Vector3(6.4, -1.0, 7.0),
 	"o": Vector3(-6.2, -1.0, 0.0), "e": Vector3(6.4, -1.0, 0.0),
 	"no": Vector3(-6.2, -1.0, -6.0), "n": Vector3(0.0, -1.0, -8.0), "ne": Vector3(6.4, -1.0, -7.0),
 	"bocca_a": Vector3(-7.0, -1.0, 12.4), "canale_1": Vector3(-7.0, -1.0, 15.0), "canale_2": Vector3(-13.0, -1.0, 15.0),
 	"A": Vector3(-13.0, -1.0, 10.2),
 	"sbarre": Vector3(-8.1, -1.0, -6.0), "dentro_b": Vector3(-10.3, -1.0, -6.0), "B": Vector3(-12.6, -1.0, -5.6),
 	"proscenio": Vector3(0.0, -2.6, -12.2), "sotto": Vector3(0.0, -2.6, -14.4), "pozzo": Vector3(1.0, -1.0, -15.9),
+	"applauso": Vector3(4.4, -1.0, 8.4), "abbraccio": Vector3(5.0, -1.0, -2.1),
 	"casa": Vector3(0.0, -1.0, -3.4), "ovest": Vector3(-3.6, -1.0, -2.6), "est": Vector3(3.6, -1.0, -2.6),
 }
 ## Gli archi; il terzo valore dice se è un canale (più lento), il quarto se in mezzo c'è la grata.
 const ARCHI := [
-	["so", "s"], ["so", "scena"], ["scena", "s"], ["s", "se"], ["so", "o"], ["se", "e"], ["o", "no"], ["e", "ne"], ["no", "n"], ["n", "ne"], ["so", "bocca_a"],
+	["so", "s"], ["s", "se"], ["se", "applauso"], ["est", "abbraccio"], ["abbraccio", "ne"], ["so", "o"], ["se", "e"], ["o", "no"], ["e", "ne"], ["no", "n"], ["n", "ne"], ["so", "bocca_a"],
 	["bocca_a", "canale_1"], ["canale_1", "canale_2", true], ["canale_2", "A", true],
 	["no", "sbarre"], ["sbarre", "dentro_b", true, true], ["dentro_b", "B", true],
 	["n", "proscenio"], ["proscenio", "sotto", true], ["sotto", "pozzo", true], ["casa", "n"], ["casa", "ovest"], ["casa", "est"],
@@ -150,8 +151,16 @@ func passo(dt: float) -> void:
 			preso_in_acqua = true
 			_prendi()
 			return
-	else:
+		# la luce sale dal fondo verso di lui, e arriva quando il tempo è finito
+		var su := Vector3(giocatore.x, lerpf(-4.2, -1.6, acqua_t / ACQUA_T), giocatore.z)
+		_avanza_verso(dt, _fuori_dall_isola(su), maxf(_pianta(pos, su) / maxf(ACQUA_T - acqua_t, 0.2), 2.0), 0.6)
+		return
+	elif acqua_t > 0.0:
+		# è risalito in tempo: riprende da dov'era
 		acqua_t = 0.0
+		pos.y = -1.0
+		if fase == Fase.VA or fase == Fase.TORNA:
+			_parti(_meta if _meta in NODI else "casa")
 	match fase:
 		Fase.CULLA:
 			if posto == Posto.GOMMONE and _pausa <= 0.0:
@@ -324,6 +333,18 @@ func gira_argano() -> bool:
 ## Uno dei suoi due gommoni non c'è più (scoppiato, o scappato sgonfiandosi).
 func perdi_gommone(i: int) -> void:
 	_canotto(i, Canotto.SCOPPIATO)
+
+
+## Nella scena: posa ai loro anelli quelli che ha in culla, o se li riprende.
+func posa_i_gommoni() -> void:
+	for i in coppia:
+		if canotti[i] == Canotto.CULLA:
+			_canotto(i, Canotto.ORMEGGIO)
+			scivola[i] = 0.0
+
+
+func riprendi_i_gommoni() -> void:
+	_riprendi_gommoni()
 
 
 ## Prende in culla gli ultimi due (nella scena, quando ci arriva).
