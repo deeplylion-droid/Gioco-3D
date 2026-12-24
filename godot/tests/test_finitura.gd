@@ -48,6 +48,10 @@ func _gradi() -> void:
 
 
 func _transizione() -> void:
+	var posti := {"Tecnici/Logica/Checkpoint/CheckpointPozzo": &"tecnici", "Risalita/Fiume/Checkpoint/CheckpointApprodo": &"fiume",
+			"Risalita/Infermeria/Checkpoint/CheckpointIngresso": &"infermeria", "Risalita/StanzaPozze/Checkpoint/CheckpointIngresso": &"pozze",
+			"Gioco/CheckpointTorre": &"torre", "Gioco/CheckpointIngresso": &""}
+	_controlla(posti.keys().all(func(k): return LutViva.di_checkpoint(k) == posti[k]), "ogni checkpoint ha il grado della sua zona")
 	var l := LutViva.attiva
 	LutViva.grado(&"tunnel", 0.0)
 	LutViva.grado(&"pozze", 1.0)

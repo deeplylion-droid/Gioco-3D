@@ -53,7 +53,7 @@ func _run() -> void:
 	await _frames(30)
 	_max_us = 0
 	var t1 := Time.get_ticks_msec()
-	GameState.capture_snapshot("sonda_sala_pompe", 6, p.global_transform)
+	GameState.capture_snapshot("sonda_sala_pompe", 60, p.global_transform)
 	while ris.get(&"fiume") == null and Time.get_ticks_msec() - t1 < 120000:
 		await get_tree().process_frame
 	var t_thread := (Time.get_ticks_msec() - t1) / 1000.0
@@ -63,7 +63,7 @@ func _run() -> void:
 	p.teleport((ris.get_node(^"Fiume/Marker/Ingresso") as Node3D).global_position, 0.0, 0.0)
 	await _frames(120)
 	_punto("fiume", ris)
-	GameState.capture_snapshot("sonda_serranda", 16, p.global_transform)
+	GameState.capture_snapshot("sonda_serranda", 160, p.global_transform)
 	p.teleport(Vector3(0, 0, 0), 0.0, 0.0)
 	await _frames(120)
 	_punto("dopo_magazzino", ris)

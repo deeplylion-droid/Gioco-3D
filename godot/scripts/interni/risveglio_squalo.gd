@@ -92,7 +92,6 @@ var _luce := 1.0             # quanto è accesa la luce del corridoio adesso (0 
 var _luce_lampo: OmniLight3D  # nei lampi: la lampada più vicina che illumina lui (solo lui)
 var _goccia_strato: CanvasLayer
 var _goccia: ColorRect
-var _ripresa: RipresaRisveglio
 
 
 func _ready() -> void:
@@ -708,6 +707,7 @@ func _nodo_bocca() -> Node3D:
 ## La camera: occhi a terra che si rialzano, sguardo che va dal soffitto alla bocca, poi segue lo
 ## squalo; rinculo dalla bocca, tremore, sobbalzi. Alla fine si alza in piedi.
 func _camera(M: float, R: float, G: float, E: float, porta_t: float, delta: float) -> void:
+	var cam := _p.camera
 	if _bocca_nodo:
 		_bocca_nodo.global_position = _punto_bocca()
 	var bocca := _punto_bocca()
@@ -718,9 +718,7 @@ func _camera(M: float, R: float, G: float, E: float, porta_t: float, delta: floa
 	# piano in ginocchio (gli occhi seguono il muso che sale verso la faccia)
 	var luce: float = tempi.get("luce", 0.0)
 	var apre: float = tempi.get("apre", M - 0.4)
-	if _ripresa == null:
-		_ripresa = RipresaRisveglio.new(tempi)
-	var h := _ripresa.altezza(_t) if RipresaRisveglio.accesa else _liscio(0.25, 0.72, luce + 0.1, luce + 0.6)
+	var h := _liscio(0.25, 0.72, luce + 0.1, luce + 0.6)
 	h = lerpf(h, occhi_a_terra, _liscio(0.0, 1.0, luce + 1.4, apre - 0.1))
 	h = lerpf(h, _p.stand_eye_height, _liscio(0.0, 1.0, alzati, alzati + 1.4))
 	# dove guarda: nel buio lui che arriva (il corpo e la testa), dalla luce la bocca, poi lo squalo che si gira e
@@ -760,37 +758,22 @@ func _camera(M: float, R: float, G: float, E: float, porta_t: float, delta: floa
 	var pitch := atan2(d.y, Vector2(d.x, d.z).length())
 	_p.set_look(yaw, pitch)
 	# la testa sdraiata è girata su un fianco e si raddrizza mentre si tira su
-	var rollio := _ripresa.rollio(_t) if RipresaRisveglio.accesa else _liscio(25.0, 0.0, luce + 0.1, luce + 0.9)
+	cam.rotation.z = deg_to_rad(_liscio(25.0, 0.0, luce + 0.1, luce + 0.9))
+	cam.position = Vector3(0.0, h - _p.stand_eye_height - indietro * 0.3, indietro)
 	# mai dentro lo squalo: fuori dalla sua pelle (la spinta sale subito e cala piano, senza scatti)
 	# la testa del giocatore subito con lo sguardo di adesso (lo rifà lui dopo, uguale): così la posizione
 	# della camera nel mondo è già quella che si vedrà
 	_p.call(&"_update_head", Engine.get_physics_interpolation_fraction())
 	# un filo più indietro, in orizzontale via dallo squalo; mentre ci si alza torna a 0 (alla fine la camera è
 	# quella del giocatore, senza scatti)
-	var testa: Transform3D = _p.head.global_transform
-	var base := testa * Vector3(0.0, h - _p.stand_eye_height - indietro * 0.3, indietro)
-	if RipresaRisveglio.accesa:
-		# (l'altezza è quella vera, in verticale: lungo la testa inclinata, girando lo sguardo la camera oscillava)
-		base = testa.origin + Vector3.UP * (h - _p.stand_eye_height - indietro * 0.3) + testa.basis.z * indietro
-		base.y = maxf(base.y, _p.global_position.y + RipresaRisveglio.OCCHI)
-	base -= _dir_yaw(_yaw0) * arretra(_t, alzati)
+	var base := cam.global_position - _dir_yaw(_yaw0) * arretra(_t, alzati)
 	# la spinta va verso quella che tiene la camera a DISTANZA_PELLE + PELLE_MORBIDA, a non più di VEL_SPINTA m/s; se
 	# non basta per la distanza minima, quanto manca subito (i test vogliono che non succeda: niente salti)
 	var margine := lerpf(PELLE_MORBIDA, PELLE_MORBIDA_MINACCIA, _liscio(0.0, 1.0, apre - 0.3, apre))
 	var morbida := _fuori_dalla_pelle(base, DISTANZA_PELLE + MARGINE_PELLE + margine)
 	_spinta = _spinta.move_toward(morbida, VEL_SPINTA * delta) if delta > 0.0 else morbida
 	_spinta += _fuori_dalla_pelle(base + _spinta)
-	# la camera la scrive RegiaCamera (scena «risveglio»); le curve del campo, del fuoco e l'acqua sul vetro: RipresaRisveglio
-	var campo := float(Grafica.valore("fov"))
-	if RipresaRisveglio.accesa:
-		campo = _ripresa.campo(_t, campo)
-		_ripresa.vetro(_t, to_global(Vector3(0.0, 1.3, -8.5)))
-		var fuoco := _ripresa.fuoco(_t)
-		if fuoco > 0.0:
-			RegiaCamera.fuoco(fuoco, 1.0, 0.35)
-		else:
-			RegiaCamera.fuoco_via(0.35)
-	RegiaCamera.scena(&"risveglio", Transform3D(testa.basis * Basis(Vector3.BACK, deg_to_rad(rollio)), base + _spinta), campo)
+	cam.global_position = base + _spinta
 
 
 ## Il perno della porta entra nell'albero con una chiamata differita (_prepara_porta): se gli interni si liberano prima
@@ -805,7 +788,6 @@ func _exit_tree() -> void:
 	# (la scena interrotta, il livello che se ne va: le lampade e i vetri del corridoio tornano com'erano)
 	if _attivo:
 		_rimetti_luci()
-		_lascia_camera(0.0)
 
 
 func _rimetti_tetti(tutti: bool) -> void:
@@ -824,7 +806,9 @@ func _termina() -> void:
 		_goccia.visible = false
 	_attivo = false
 	set_process(false)
-	_lascia_camera(0.0)
+	var cam := _p.camera
+	cam.position = Vector3.ZERO
+	cam.rotation = Vector3.ZERO
 	_p.set_look(_p.yaw, 0.0)
 	_p.input_enabled = true
 	if squalo:
@@ -833,12 +817,6 @@ func _termina() -> void:
 	if _perno:
 		_perno.rotation.y = 0.0
 	finito.emit()
-
-
-func _lascia_camera(secondi: float) -> void:
-	RegiaCamera.lascia(&"risveglio", secondi)
-	if _ripresa:
-		_ripresa.fine()
 
 
 ## L'arretramento orizzontale della camera (m) all'istante [param t] della scena: [constant ARRETRA], che cala a 0

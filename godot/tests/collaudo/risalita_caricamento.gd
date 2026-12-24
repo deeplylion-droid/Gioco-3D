@@ -251,7 +251,7 @@ func _costruzione() -> void:
 	riga("costruzione_scaricate", not _caricate())
 	# di nuovo alla sala pompe (come ripartendo da lì): un'istantanea al 6 con lo stato da parte
 	var cp6 := _checkpoint(60)
-	GameState.capture_snapshot(GameState.persist_key(cp6), 6, cp6.get_spawn_transform())
+	GameState.capture_snapshot(GameState.persist_key(cp6), 60, cp6.get_spawn_transform())
 	GameState.respawn()
 	await _aspetta_livello()
 	riga("costruzione_dopo_ripartenza_caricate", _caricate())
@@ -289,7 +289,7 @@ func _ripartenze() -> void:
 	var voluto := _cambia_stanze()
 	await _secondi(0.3)
 	# l'istantanea col mondo cambiato: presa qui (le stanze ci sono), poi la si sposta di checkpoint in checkpoint
-	GameState.capture_snapshot("collaudo", 12, Transform3D(Basis(), DENTRO_INFERMERIA))
+	GameState.capture_snapshot("collaudo", 120, Transform3D(Basis(), DENTRO_INFERMERIA))
 	var stato_salvato: Dictionary = GameState.snapshot.duplicate(true)
 	for ordine in [50, 60, 70, 80, 90, 100, 110, 120, 130, 140, 150, 160, 170, 180, 190]:
 		var cp := _checkpoint(ordine)

@@ -336,11 +336,12 @@ func _getto(_corpo: Object, punto: Vector3, _normale: Vector3) -> void:
 		GocceOcchi.bagna(BAGNA_GETTO)
 
 
-## Finché non c'è RegiaLuce, l'esposizione della pupilla la mette Grafica.
+## La pupilla passa da RegiaLuce; nelle zone senza una scheda sua la mette Grafica.
 func _esposizione() -> void:
-	if has_node(^"/root/RegiaLuce"):
-		return
 	var f := Pupilla.fattore()
+	if RegiaLuce.attiva and RegiaLuce.scheda():
+		RegiaLuce.imposta_fattore(&"pupilla", f)
+		return
 	if f > 0.999 and not _esposta:
 		return
 	_esposta = f <= 0.999

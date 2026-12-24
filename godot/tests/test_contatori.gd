@@ -72,7 +72,7 @@ func _run() -> void:
 	Game.set_paused(false)
 
 	print("== le morti, l'istantanea e il disco")
-	GameState.capture_snapshot("prova", 1, Transform3D())
+	GameState.capture_snapshot("prova", 10, Transform3D())
 	check(is_equal_approx(float(GameState.snapshot.get("tempo_gioco", -1.0)), GameState.tempo_gioco)
 			and int(GameState.snapshot.get("morti_totali", -1)) == 0, "l'istantanea del checkpoint ha i contatori")
 	GameState.save_to_disk = true
