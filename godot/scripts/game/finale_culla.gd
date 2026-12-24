@@ -28,7 +28,7 @@ const BARCA := Vector3(0, 0, -7.45)
 const RAGGIO := 0.93
 ## L'ombra piccola sta un passo più in fuori, così sul muro ci sta tutta intera (e le altre no).
 const RAGGIO_OMBRA := 1.16
-const LANTERNA := 6.0
+const LANTERNA := 9.5
 ## Un passo per nota: la ninna nanna va a 89,7 battiti, una nota ogni battito e mezzo.
 const PASSO := 60.0 / 89.7 * 1.6
 const OBLO := Vector3(0, 2.02, -9.44)
@@ -508,7 +508,7 @@ func _salta(f: StringName) -> void:
 	match f:
 		&"barca":
 			_ombra_piccola.visible = false
-			_accendi_lanterna(1.6)
+			_accendi_lanterna(2.4)
 			barca.visible = true
 			_lampada_barca.light_energy = 5.5
 			_mare.set_shader_parameter(&"forza", 0.55)
@@ -556,7 +556,7 @@ func _fase_girata() -> void:
 	for a in attori:
 		a.visible = true
 	_suona(&"finale_lanterna", TU, &"neon_clic")
-	_accendi_lanterna(LANTERNA * (0.36 if _attiva(&"foglio") else 1.0))
+	_accendi_lanterna(LANTERNA * (0.23 if _attiva(&"foglio") else 1.0))
 	_lancia_via(true)
 	if _attiva(&"foglio"):
 		_prendi_il_foglio()
@@ -728,7 +728,7 @@ func _fase_barca() -> void:
 	_lampada_barca.light_energy = 5.5
 	create_tween().tween_method(func(v: float): _mare.set_shader_parameter(&"forza", v), 0.0, 0.55, 3.0)
 	await _dopo(1.7)
-	create_tween().tween_method(_accendi_lanterna, LANTERNA, 1.6, 2.5)
+	create_tween().tween_method(_accendi_lanterna, LANTERNA, 2.4, 2.5)
 	_ombra_piccola.visible = false
 	for i in 6:
 		attori[i].metti(&"guarda", 0.0)
