@@ -25,6 +25,9 @@ const MED := "res://assets/models/medusa/"
 const CATALOGO := preload("res://addons/audio/catalogo.gd")
 const FACCINA := "res://assets/menu/vetro_faccina.png"
 ## Dove sta il vetro nelle pose degli oblò (LeiOblo.OBLO): davanti alla sua origine e sopra.
+const FARETTO := 18.0
+const OCCHIO_LONTANO := 2.4
+const OCCHIO_VICINO := 0.35
 const OBLO := Vector2(0.95, 4.62)
 ## Di quanto il suo viso sta sopra il pelo quando è al vetro (m).
 const ALZATA := 0.25
@@ -85,7 +88,9 @@ var _logo_mat: ShaderMaterial
 var _fasci: Array[ShaderMaterial] = []
 var _pulviscolo: ShaderMaterial
 var _t := 0.0
-var _abiti: Array = []       # [mesh, superficie, asciutto, bagnato]
+var vivo: CorpoVivo
+var _accesa := false
+var _faretto_occhio: SpotLight3D
 var _posto := Transform3D.IDENTITY
 var _luce_vetro: OmniLight3D
 var _al_vetro := false
@@ -206,8 +211,11 @@ func _luci() -> void:
 	# il controluce freddo che scende dalla cupola
 	_faro("ControluceCupola", Vector3(-2.2, 10.5, -5.5), Vector3(0, 4.6, 0), Color(0.62, 0.78, 1.0), 16.0, 16.0, 13.0, 0.7)
 # due lame strette da dietro, ai lati: accendono solo il bordo dei capelli e delle spalle. Il viso resta nero
-	_faro("BordoDestro", Vector3(3.6, 6.6, -4.2), Vector3(0, 5.0, 0), Color(0.80, 0.88, 1.0), 14.0, 12.0, 9.0, 0.0)
-	_faro("BordoSinistro", Vector3(-4.0, 5.6, -3.6), Vector3(0, 4.9, 0), Color(1.0, 0.50, 0.70), 5.0, 12.0, 9.0, 0.0)
+	_faro("BordoDestro", Vector3(3.6, 6.6, -4.2), Vector3(0, 5.0, 0), Color(0.80, 0.88, 1.0), 34.0, 12.0, 9.0, 0.0)
+	_faro("BordoSinistro", Vector3(-4.0, 5.6, -3.6), Vector3(0, 4.9, 0), Color(1.0, 0.50, 0.70), 12.0, 12.0, 9.0, 0.0)
+	# un filo di luce sul solo occhio, largo quanto l'occhio
+	_faretto_occhio = _faro("SoloOcchio", Vector3(0.5, 5.35, 6.0), Vector3(0, 5.11, 0.2), Color(1.0, 0.93, 0.95), FARETTO, 8.0, 2.4, 0.0)
+	_faretto_occhio.shadow_enabled = false
 	_luce_vetro = OmniLight3D.new()
 	_luce_vetro.name = "LuceAlVetro"
 	_luce_vetro.light_color = Color(1.0, 0.35, 0.6)
@@ -278,26 +286,22 @@ func _vene_di_lei() -> void:
 		return
 	_posto = statua.global_transform
 	statua.idle_channel_light = MenuRegia.CAMPANA_SPENTA
-	var bagnati := {"M_pelle": "medusa_pelle_bagnata", "M_orbita": "medusa_orbita_bagnata", "M_ciocche": "medusa_ciocche_bagnata",
-			"M_mani": "medusa_mani_bagnata", "M_capelli": "medusa_capelli_bagnata"}
-	var ten := [_materiale_tentacoli(false), _materiale_tentacoli(true)]
+	# lo stesso corpo di tutto il gioco (CorpoVivo): sul piedistallo è una bambola, con l'acqua addosso è viva
+	vivo = statua.vivo
+	if vivo:
+		vivo.stato(&"bambola", 0.01)
+		vivo.mette(&"luce", 0.0, 0.01)
+	var ten := _materiale_tentacoli()
 	# l'occhio è la cosa più luminosa del quadro
 	_occhio_mat = (load(MED + "medusa_occhio.tres") as ShaderMaterial).duplicate() as ShaderMaterial
-	_occhio_mat.set_shader_parameter(&"luce_propria", 1.15)
-	_occhio_mat.set_shader_parameter(&"ruvidita", 0.16)
+	_occhio_mat.set_shader_parameter(&"luce_iride", OCCHIO_LONTANO)
 	for mi: MeshInstance3D in statua.get_model_instance().find_children("*", "MeshInstance3D", true, false):
-		if mi.mesh == null:
-			continue
-		for s in mi.mesh.get_surface_count():
+		for s in mi.mesh.get_surface_count() if mi.mesh else 0:
 			var orig := mi.mesh.surface_get_material(s)
-			var nome := orig.resource_name if orig else ""
-			if nome == "M_tentacoli":
-				mi.set_surface_override_material(s, ten[0])
-				_abiti.append([mi, s, ten[0], ten[1]])
-			elif nome == "M_occhio_bulbo":
+			if orig and orig.resource_name == "M_tentacoli":
+				mi.set_surface_override_material(s, ten)
+			elif orig and orig.resource_name == "M_occhio_bulbo":
 				mi.set_surface_override_material(s, _occhio_mat)
-			elif bagnati.has(nome):
-				_abiti.append([mi, s, mi.get_surface_override_material(s), load(MED + bagnati[nome] + ".tres")])
 	var sks := statua.get_model_instance().find_children("*", "Skeleton3D", true, false)
 	if not sks.is_empty():
 		tentacoli = MenuTentacoli.new()
@@ -312,16 +316,13 @@ func _anima() -> AnimationPlayer:
 	return statua.get_model_instance().find_child("AnimationPlayer", true, false) as AnimationPlayer if statua and statua.get_model_instance() else null
 
 
-func _materiale_tentacoli(bagnato: bool) -> ShaderMaterial:
+func _materiale_tentacoli() -> ShaderMaterial:
 	var m := ShaderMaterial.new()
 	m.shader = preload("res://shaders/menu/tentacoli_menu.gdshader")
+	m.set_shader_parameter(&"trama", load(MED + "medusa_trama.png"))
 	m.set_shader_parameter(&"tex_colore", load(MED + "tentacoli_base.jpg"))
 	m.set_shader_parameter(&"tex_luce", load(MED + "tentacoli_emissione.jpg"))
-	m.set_shader_parameter(&"tex_normale", load(MED + "tentacoli_normal.png"))
-	if bagnato:
-		m.set_shader_parameter(&"ruvidita", 0.10)
-		m.set_shader_parameter(&"lacca", 1.0)
-		m.set_shader_parameter(&"lacca_ruvida", 0.03)
+	m.set_shader_parameter(&"tex_normal", load(MED + "tentacoli_normal.png"))
 	_vene.append(m)
 	return m
 
@@ -379,7 +380,9 @@ func _vetro_davanti() -> void:
 func rollio() -> float:
 	if not is_nan(rollio_fisso):
 		return rollio_fisso
-	# ogni tanto (la prima volta a 14 s) uno sbandamento più forte
+	if Nave.attiva:
+		return clampf(Nave.gradi, -2.4, 2.4)
+	# (nei test e negli scatti la nave è ferma) ogni tanto (la prima volta a 14 s) uno sbandamento più forte
 	var s := fposmod(_t, 47.0) - 14.0
 	return 0.75 * sin(_t * TAU / 11.0) + 0.35 * sin(_t * TAU / 6.7 + 1.3) + 1.7 * exp(-s * s / 3.0)
 
@@ -483,6 +486,8 @@ func _dirigi(delta: float) -> void:
 	luce_mare.light_energy = ENERGIA_MARE * lerpf(1.0, 0.45, smoothstep(0.0, MenuRegia.SALE_ALTEZZA, sale))
 	var f := regia.fermo
 	palpebra = regia.palpebra
+	if vivo and not _al_vetro:
+		_anima_lei(regia.fase in [MenuRegia.Fase.POSSEDUTA, MenuRegia.Fase.GUARDA], 3.0)
 	sguardo = 1.0 if regia.al_vetro() else smoothstep(33.0, 36.5, f) * (1.0 if regia.fase != MenuRegia.Fase.RITIRA else 0.0)
 	if tentacoli:
 		tentacoli.arriccia = smoothstep(31.0, 32.6, f) * (1.0 - smoothstep(34.0, 36.5, f))
@@ -493,6 +498,7 @@ func _dirigi(delta: float) -> void:
 		# (racconto) un colpo piccolo sullo scafo, sotto i piedi: è lui che arriva
 		_colpo_di_nave = true
 		scossa(0.7)
+		Nave.spinta(0.5, 0.8)
 		_suona(&"nave_colpo_lontano", -4.0)
 
 
@@ -506,6 +512,8 @@ func _lei(gradi: float) -> void:
 	var peso := 0.5 * smoothstep(1.55, 2.0, absf(gradi))
 	var chiusa := maxf(palpebra, 0.0 if _al_vetro else peso)
 	statua.call(&"_imposta_chiusura", chiusa)
+	# (il filo di luce è per l'occhio: sulla palpebra chiusa farebbe una palla grigia)
+	_faretto_occhio.light_energy = FARETTO * pow(1.0 - chiusa, 2.0)
 	if tentacoli == null:
 		return
 	tentacoli.quota = livello + sale
@@ -543,11 +551,28 @@ func _nel_lampo(cosa: Callable) -> void:
 	cosa.call()
 
 
-func _vesti(bagnata: bool) -> void:
-	# (da vicino l'occhio riempie lo schermo: la stessa luce lo brucerebbe)
-	_occhio_mat.set_shader_parameter(&"luce_propria", 0.42 if bagnata else 1.15)
-	for a in _abiti:
-		(a[0] as MeshInstance3D).set_surface_override_material(a[1], a[3 if bagnata else 2])
+## Al vetro: viva e tenera, vuole compagnia. Da vicino l'occhio riempie lo schermo: la stessa luce lo brucerebbe.
+func _vesti(viva: bool) -> void:
+	_occhio_mat.set_shader_parameter(&"luce_iride", OCCHIO_VICINO if viva else OCCHIO_LONTANO)
+	_faretto_occhio.visible = not viva
+	if vivo:
+		_accesa = viva
+		vivo.lascia(&"luce")
+		vivo.stato(&"tenera" if viva else &"bambola", 0.3)
+		if not viva:
+			vivo.mette(&"luce", 0.0, 0.3)
+
+
+## Sul piedistallo: da bambola la luce di dentro è spenta del tutto (il viso resta nero), da viva si accende.
+func _anima_lei(viva: bool, secondi: float) -> void:
+	if viva == _accesa:
+		return
+	_accesa = viva
+	vivo.stato(&"curiosa" if viva else &"bambola", secondi)
+	if viva:
+		vivo.lascia(&"luce")
+	else:
+		vivo.mette(&"luce", 0.0, secondi)
 
 
 func _rimetti_a_posto() -> void:

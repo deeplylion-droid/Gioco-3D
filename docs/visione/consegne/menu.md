@@ -16,6 +16,9 @@ Mezzo sopra e mezzo sotto il pelo dell'acqua. Scatti in `docs/visione/scatti/men
   `shaders/menu/vetro_gocce.gdshader`, sull'immagine finita: così si spostano insieme anche la campana e le altre cose trasparenti.
 - Quel vetro sta su un CanvasLayer a 42, sotto la Lente (45): è un vetro della scena, non l'occhio del giocatore. All'emersione le
   gocce sugli occhi si tolgono (`GocceOcchi.asciuga`).
+- Il corpo è quello vivo di jilly-corpo (`CorpoVivo`): bambola sul piedistallo, `curiosa` con la luce addosso, `tenera` al vetro.
+  `shaders/menu/tentacoli_menu.gdshader` è una copia di `medusa_tentacoli.gdshader` con la quota del pelo: se quello cambia, va rifatta.
+- Il rollio è `Nave.gradi`, al massimo 2,4°; nei test e negli scatti, con la nave ferma, una formula sua.
 - Il punto arancione (racconto): solo senza salvataggio e a capitolo non finito, solo nei lampi, più vicino a ogni lampo; a
   240 s un colpo sullo scafo.
 

@@ -94,6 +94,17 @@ func _run() -> void:
 		scena.regia.fermo = 60.0 if i == 0 else scena.regia.fermo
 		await get_tree().process_frame
 	check(scena.regia.fermo == 0.0 and is_equal_approx(scena.livello, MenuRegia.LIVELLO_BASSO), "coi comandi aperti non sale")
+
+	print("L'interruttore: messa_in_scena = false è il titolo di prima")
+	menu.queue_free()
+	await _frames(3)
+	var vecchio: Node = (load(TITOLO) as PackedScene).instantiate()
+	vecchio.set(&"messa_in_scena", false)
+	get_tree().root.add_child(vecchio)
+	get_tree().current_scene = vecchio
+	await _frames(5)
+	check(vecchio.call(&"scena") == null and vecchio.get_node_or_null(^"Sfondo/Acqua") != null
+			and (vecchio.get_node(^"Statua/FaroGalleriaSinistro") as Node3D).visible, "niente vetro, le luci e lo specchio di prima")
 	_fine()
 
 
