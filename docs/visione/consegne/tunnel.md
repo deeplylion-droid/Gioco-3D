@@ -17,6 +17,7 @@
 - `test_finale_tunnel` e `test_finale_gioco` provano il finale del 15 novembre (`finale_050 = true`); quello nuovo sta in `test_finale_partitura` e `test_finale_culla`.
 
 ## Da fare per la 0.8.0
+- **0.8.0: capire i 4,5 m/s.** Nella curva a 268 m la velocità misurata del giocatore scende da 5,8 a circa 4,5 m/s: dopo una respinta la carica arriva in 32,6 s invece che in 15-20. C'era già prima di questo lavoro (commit 27cd5d48). Sospetto, non verificato: `_v_bersaglio` dipende dai fotogrammi. Per la 0.7.0 `test_tunnel_carica` ammette 35 s; poi torna a 25.
 - Accendere `entrata_di_vetro`; provare e guardare `MareEntra`; la fuga che spegne le lampade; la stazione, con l'appello e i `Contrassegni` di racconto (sette rossi, uno verde).
 - Mani: `Corpo.di(player).scala.su_volantino(nodo, raggio)` al posto del segnaposto; `CorpoOmbra` (`solo_ombra = false`) davanti allo specchio.
 - Acqua: `acqua_canale.tres` nel canale (`segue_uv`, `uv_metri` = (larghezza, 5)), `miccia` in metri al posto della mia striscia, `acqua_onde()` per far coincidere i riflessi.
