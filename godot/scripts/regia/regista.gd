@@ -38,6 +38,8 @@ const GRIGLIA := 2.0
 const CURVA := "res://assets/regia/curva.json"
 const EVENTI := "res://assets/regia/eventi.json"
 ## Gli eventi visti nelle partite di prima: la seconda partita preferisce gli altri.
+## Le regie delle scene che esistono: si aggiungono da sole quando la scena si apre.
+const REGIE := {"res://scenes/sala_principale.tscn": "res://scripts/regia/regia_atto_uno.gd"}
 const VISTI_PRIMA := "user://regia_visti.json"
 ## Quanto si abbassano pioggia, vento e mare nell'attesa e nel respiro (dB).
 const FONDI := {Stato.ATTESA: -6.0, Stato.COLPO: -6.0, Stato.FINTA: -6.0, Stato.RESPIRO: -3.0}
@@ -210,6 +212,14 @@ func caso(id: StringName) -> RandomNumberGenerator:
 ## caricato non c'è.
 func prova(id: StringName) -> bool:
 	var g := GameState.player
+	for n in get_tree().get_nodes_in_group(&"colpo"):
+		var c := n as Colpo
+		if c and c.id == id and g and is_instance_valid(g):
+			c.scena_di_prova(g)
+			await get_tree().physics_frame
+			await get_tree().process_frame
+			c.prova()
+			return true
 	for n in get_tree().get_nodes_in_group(&"punto_regista"):
 		var p := n as PuntoRegista
 		if p == null or p.evento != id:
@@ -436,6 +446,12 @@ func _nave() -> void:
 ## Il silenzio vero prima che lei esca (AcquaDiLei) e prima che carichi nel tunnel: si ascolta il loro segnale, così chi
 ## fa una vasca nuova non deve ricordarsi niente. Vale anche col Regista spento: è una regola, non uno spavento.
 func _su_nodo(n: Node) -> void:
+	if n.scene_file_path in REGIE and n.get_parent() == get_tree().root:
+		# (pronta prima che GameState renda lo stato agli oggetti: anche le pose alternative lo riprendono)
+		n.ready.connect(func():
+			var regia := (load(REGIE[n.scene_file_path]) as GDScript).new() as Node
+			regia.name = "Regia"
+			n.add_child(regia), CONNECT_ONE_SHOT)
 	if n is Corpo:
 		var c := n as Corpo
 		c.ready.connect(func(): Cerotti.su_corpo(c), CONNECT_ONE_SHOT)

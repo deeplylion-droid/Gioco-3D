@@ -280,6 +280,7 @@ I file originali usati sono copiati in `assets_src/audio/sorgenti/kenney/` con l
 | `piscina/pulsante_botola_attiva.ogg` | 1.4 s | sintesi (originale) | richiamo (B, scelto il 16 ottobre): scatto del contattore e jingle che cala |
 | `piscina/pulsante_botola_bibu.ogg` | 0.4 s | sintesi (originale) | un bi-bu a ogni lampo del lampeggiante (ogni 1,6 s) |
 | `piscina/pulsante_botola_lampeggiante_loop.ogg` | 3.2 s | sintesi (originale) | il lampeggiante giallo che gira |
+| `regia/anta_chiude.ogg` | 1.5 s | sintesi (originale) | una grata o un'anta che si chiude |
 | `regia/bagnato_a_terra_01.ogg` | 0.2 s | sintesi (originale) | un piede bagnato che si posa |
 | `regia/bagnato_a_terra_02.ogg` | 0.2 s | sintesi (originale) | un piede bagnato che si posa |
 | `regia/bagnato_a_terra_03.ogg` | 0.2 s | sintesi (originale) | un piede bagnato che si posa |
@@ -289,9 +290,11 @@ I file originali usati sono copiati in `assets_src/audio/sorgenti/kenney/` con l
 | `regia/ninna_nanna_02.ogg` | 6.5 s | sintesi (originale) | nel nero dopo la presa, a un palmo dall'orecchio, l'ultima nota mezzo tono sopra |
 | `regia/ninna_nanna_03.ogg` | 6.2 s | sintesi (originale) | nel nero dopo la presa, a un palmo dall'orecchio, l'ultima nota mezzo tono sopra |
 | `regia/ninna_nanna_giusta_01.ogg` | 5.7 s | sintesi (originale) | dopo lo show: l'ultima nota giusta |
+| `regia/pallone_rotola.ogg` | 4.4 s | sintesi (originale) | il pallone col rollio |
 | `regia/passo_eco_grata_01.ogg` | 0.9 s | sintesi (originale) | il passo in più sul grigliato |
 | `regia/passo_eco_grata_02.ogg` | 0.9 s | sintesi (originale) | il passo in più sul grigliato |
 | `regia/passo_eco_grata_03.ogg` | 0.9 s | sintesi (originale) | il passo in più sul grigliato |
+| `regia/radio_tre_note.ogg` | 3.6 s | sintesi (originale) | la radio dello stanzino si accende da sola |
 | `squalo/jilly_richiamo.ogg` | 10.8 s | sintesi (originale) | il verso lontano e profondo di Jilly che lo chiama, dietro la porta tagliafuoco |
 | `squalo/squalo_annusa.ogg` | 6.3 s | sintesi (originale) | il fiato nel buio e le gocce di bava, poi il fiuto (0.3.23) |
 | `squalo/squalo_denti_01.ogg` | 1.4 s | sintesi (originale) | i denti che scattano a ogni morso nell'aria |
@@ -321,4 +324,4 @@ I file originali usati sono copiati in `assets_src/audio/sorgenti/kenney/` con l
 | `torre/portone_torre_apre.ogg` | 8.5 s | sintesi (originale) | motore (A, scelto il 16 ottobre): il portone si muove da 0,7 s e sbatte a 6,4 s |
 | `torre/scivolo_loop.ogg` | 3.0 s | sintesi (originale) | scivolare sull'acquascivolo bagnato; volume e tono seguono la velocità |
 
-Totale: 296 file, 9.0 MB (OGG Vorbis, 44,1 kHz; mono i suoni posizionati, stereo i fondi, la musica e i tuoni).
+Totale: 299 file, 9.1 MB (OGG Vorbis, 44,1 kHz; mono i suoni posizionati, stereo i fondi, la musica e i tuoni).
