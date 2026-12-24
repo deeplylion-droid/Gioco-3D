@@ -28,6 +28,9 @@ const NOTE := {WaterMix.TURCHESE: &"pozza_mi", WaterMix.VIOLA: &"pozza_re", Wate
 const CERCA := 3.2
 const RUMORE_BASTA := 0.12
 const TOCCA := 0.55
+## Il grigliato cede appena ti muovi: sopra questa velocità (m/s) per [constant PASSO_PER] s ti ha sentito.
+const PASSO_V := 0.35
+const PASSO_PER := 0.1
 ## Appena sbattuta: il tempo di fermarsi (s).
 const GRAZIA := 0.4
 ## Con tanto rumore la pausa si accorcia, mai sotto (s).
@@ -59,6 +62,7 @@ var _marker_porta: Marker3D
 var _tempo_su := 0.0
 var _avviso := 0.0
 var _palpate := 0
+var _in_moto := 0.0
 var _chiusa := false
 var _cerotto: Node3D
 var _da_riposo := 0.0
@@ -279,6 +283,12 @@ func _tasta() -> bool:
 		return false
 	if _t > 0.15 and d < TOCCA:
 		return true
+	if _t > GRAZIA and Vector2(g.velocity.x, g.velocity.z).length() > PASSO_V:
+		_in_moto += get_physics_process_delta_time()
+	else:
+		_in_moto = 0.0
+	if _in_moto >= PASSO_PER:
+		return true
 	return _t > GRAZIA and SensoDiLei.udito() > RUMORE_BASTA \
 			and lei._distanza_da(SensoDiLei.dove(), acqua._punto) <= acqua.portata_mano + 0.3
 
@@ -311,6 +321,7 @@ func _su_fase(f: AcquaDiLei.Fase) -> void:
 				&"cerca":
 					acqua.tempo_su = CERCA + 0.05
 					_palpate = 0
+					_in_moto = 0.0
 					_anima("pozza_tasta")
 				&"offre":
 					_chiusa = false

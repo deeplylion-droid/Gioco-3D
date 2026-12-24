@@ -27,6 +27,7 @@ func _run() -> void:
 	GameState.save_to_disk = false
 	Grafica.salva_su_disco = false
 	GameState.imposta_luci(GameState.Luci.BLACKOUT)
+	GestiPozze.cerca_a_tentoni = false   # (qui la presa deve arrivare da ferma: mosca cieca ha il suo test)
 	var poz := (load("res://scenes/risalita/stanza_pozze.tscn") as PackedScene).instantiate() as Node3D
 	add_child(poz)
 	e = poz.get_node(^"EnigmaPozze") as EnigmaPozze
