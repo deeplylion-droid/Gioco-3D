@@ -1,6 +1,7 @@
 extends Node
+## CI: {"nome": "Superfici: strati interi e neutri, ricette, zone, piani, spigoli"}
 ## La biblioteca delle superfici: strati interi e neutri, ricette giuste, zone, piani, spigoli.
-##   godot --headless --path godot --script res://tests/run.gd -- res://tests/superfici/test_superfici.gd
+##   godot --headless --path godot --script res://tests/run.gd -- res://tests/squadre/materiali/test_superfici.gd
 
 var _errori := 0
 
@@ -46,7 +47,7 @@ func _ricette() -> void:
 		for u in m.shader.get_shader_uniform_list():
 			parametri[u["name"]] = true
 		for k in Superfici.ricetta(nome):
-			_v(k in ["strato", "sotto", "passo"] or parametri.has(k), "%s: lo shader non ha il parametro %s" % [nome, k])
+			_v(k in ["strato", "sotto", "passo", "vasca"] or parametri.has(k), "%s: lo shader non ha il parametro %s" % [nome, k])
 	_v(Superfici.materiale("cemento", "a") == Superfici.materiale("cemento", "a"), "stesso nome e zona: stesso materiale")
 	_v(Superfici.materiale("cemento", "a") != Superfici.materiale("cemento", "b"), "zone diverse: materiali diversi")
 	_v(Superfici.materiale("che_non_c_e") == null, "nome sconosciuto: null")
