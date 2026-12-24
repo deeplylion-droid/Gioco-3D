@@ -19,6 +19,8 @@ const ANIMAZIONI_INSEGUIMENTO := "res://assets/models/medusa/medusa_inseguimento
 @export var osso_occhio := "occhio"
 ## Quanto l'occhio può girarsi dalla posa per seguirti (gradi).
 @export var angolo_occhio := 15.0
+## Finché è bambola: l'occhio segue il punto dov'eri due secondi prima, e si ferma appena la inquadri (jilly-mente, 3).
+@export var sguardo_in_ritardo := false
 ## Aggiunge all'AnimationPlayer le animazioni dell'inseguimento ("inseguimento/sale_dall_acqua",
 ## "inseguimento/incombe", "inseguimento/presa", ...): vedi tools/blender/medusa_inseguimento.py.
 @export var animazioni_inseguimento := false
@@ -33,6 +35,15 @@ const ANIMAZIONI_INSEGUIMENTO := "res://assets/models/medusa/medusa_inseguimento
 ## Con tentacoli_contro_i_muri: la posa dei tentacoli già calcolata (TentacoliControIMuri.posa_fissa), se c'è.
 @export_file("*.json") var tentacoli_posa_fissa := ""
 
+## Fuori bambola, dentro viva (jilly-mente, 3): quanto collo, testa e mani tengono la posa e la cambiano in un gesto solo.
+## 0: com'era. Mentre caccia, corre o si tuffa resta 0.
+@export_range(0.0, 1.0) var bambola := 0.0:
+	set(v):
+		bambola = v
+		if pausa:
+			pausa.quanto = v
+var pausa: PausaBambola
+var volto: VoltoLei
 var _bersaglio: Node3D
 var _occhio: LookAtModifier3D
 var _testa: LookAtModifier3D
@@ -123,6 +134,17 @@ func _dopo_rebuild() -> void:
 			sk.add_child(_testa)
 			sk.move_child(_testa, _occhio.get_index())
 			_testa.target_node = _testa.get_path_to(_bersaglio)
+			pausa = PausaBambola.new()
+			pausa.name = "PausaBambola"
+			sk.add_child(pausa)
+			sk.move_child(pausa, _testa.get_index() + 1)
+			pausa.prepara(sk, hash(name))
+			pausa.quanto = bambola
+		if volto == null:
+			volto = VoltoLei.new()
+			volto.name = "Volto"
+			add_child(volto, false, Node.INTERNAL_MODE_BACK)
+		volto.prepara(self)
 		var bone := sk.find_bone(osso_occhio)
 		_pos_occhio = _occhio_globale(sk)
 		sk.skeleton_updated.connect(func():
@@ -161,7 +183,13 @@ func _process(delta: float) -> void:
 		return
 	var p := GameState.player
 	if p and is_instance_valid(p):
-		_bersaglio.global_position = p.camera.global_position
+		var q := Lei.sguardo(self, p.camera.global_position)
+		if volto and bambola > 0.0 and volto.salto != Vector2.ZERO:
+			# (il salto della pupilla: pochi gradi di lato, alla distanza a cui guarda)
+			var d := q - _pos_occhio
+			var lato := d.cross(Vector3.UP).normalized()
+			q += (lato * tan(deg_to_rad(volto.salto.x)) + Vector3.UP * tan(deg_to_rad(volto.salto.y))) * d.length() * bambola
+		_bersaglio.global_position = q
 
 
 ## L'asse dell'osso (0 x, 1 y, 2 z) più allineato a [param dir], e il verso (+1 o -1).

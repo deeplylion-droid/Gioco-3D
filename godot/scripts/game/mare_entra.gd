@@ -9,8 +9,8 @@ extends Node3D
 ##
 ## Indietro: MareEntra.mare_entra = false (l'àncora sfiora e basta); MareEntra.ancora_c_e = false (niente àncora).
 
-static var ancora_c_e := true
-static var mare_entra := true
+static var ancora_c_e := false
+static var mare_entra := false
 
 signal batte
 signal rotto

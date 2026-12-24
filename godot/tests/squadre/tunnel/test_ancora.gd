@@ -35,6 +35,8 @@ func _run() -> void:
 	sala.set_process(false)
 	var e := sala.entra
 	e.set_process(false)
+	MareEntra.ancora_c_e = true
+	MareEntra.mare_entra = true                  # (nella 0.7.0 sono spente: si provano lo stesso)
 	var quanti := [0]
 	e.batte.connect(func() -> void: quanti[0] += 1)
 	var caso := RandomNumberGenerator.new()

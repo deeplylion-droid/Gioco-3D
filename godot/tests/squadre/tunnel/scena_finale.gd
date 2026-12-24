@@ -19,7 +19,7 @@ static func costruisci(albero: SceneTree, con_mare := false) -> SalaSottomarino:
 	radice.add_child(sala)
 	sala._coda = sala._passi()
 	var tieni := [&"_pezzo_sezioni", &"_pezzo_fine", &"_testa", &"_fine", &"_fine_luci", &"_portello", &"_lampada", &"_lei_crea", &"_bambino_finale",
-			&"_partitura_crea", &"_nebbia_viola"]
+			&"_partitura_crea", &"crea_culla", &"_nebbia_viola"]
 	while not sala._coda.is_empty():
 		var c: Callable = sala._coda.pop_front()
 		var m := c.get_method()

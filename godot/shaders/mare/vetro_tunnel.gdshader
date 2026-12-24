@@ -36,6 +36,13 @@ void fragment() {
 	vec2 fg = fract(g) - 0.5 - (vec2(nave_hash(ig), nave_hash(ig + 7.0)) - 0.5) * 0.5;
 	float raggio = 0.10 + 0.22 * nave_hash(ig + 21.0);
 	float goccia = step(0.62, nave_hash(ig + 3.0)) * smoothstep(raggio, raggio * 0.6, length(fg)) * vicino * smoothstep(3.2, 0.4, h);
+	// poche colature lunghe: una goccia che scende e la sua scia
+	float col = floor(lungo * 3.2);
+	float sorte = nave_hash(vec2(col, 5.0));
+	float giu = fract(sorte * 7.0 + nave_moto.w * (0.015 + 0.03 * sorte) + wp.y * 0.21);
+	float dl = (fract(lungo * 3.2) - 0.5 + 0.10 * sin(wp.y * 5.0 + col)) / 3.2;
+	float riga = step(0.80, sorte) * smoothstep(0.011, 0.004, abs(dl)) * smoothstep(0.0, 0.05, giu) * smoothstep(0.75, 0.1, giu) * smoothstep(9.0, 3.0, dist);
+	goccia = max(goccia, riga * 0.8);
 	vec3 n = normalize(wn + goccia * 1.6 * vec3(fg.x, fg.y, fg.x) + 0.012 * (nave_rumore(vec2(lungo, wp.y) * 1.4) - 0.5));
 	NORMAL = normalize((VIEW_MATRIX * vec4(FRONT_FACING ? n : -n, 0.0)).xyz) ;
 	vec3 sporco = mix(vec3(0.030, 0.052, 0.050), vec3(0.016, 0.030, 0.012), alghe);
@@ -45,6 +52,8 @@ void fragment() {
 	SPECULAR = 0.5;
 	// il mare accende appena lo sporco, in trasparenza
 	vec3 e = mare_arriva(wp) * (velo * 0.10 + alghe * 0.016 + goccia * 0.05);
+	// il caldo di dentro, appena, dove si guarda il vetro di taglio
+	e += vec3(0.055, 0.030, 0.014) * f * step(0.0, dot(wn, v)) * (0.6 + 0.8 * nave_rumore(vec2(lungo * 0.35, wp.y * 0.5)));
 	// da fuori: tutto quello che sta dietro (l'altro ramo illuminato) annega nel mare
 	if (dot(wn, v) < 0.0) {
 		float t = dot(mare_resta(dist), vec3(0.2, 0.4, 0.4));

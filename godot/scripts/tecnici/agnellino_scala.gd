@@ -15,6 +15,7 @@ const AGNELLO := preload("res://scenes/creature/bambino_agnello.tscn")
 
 ## Falso: non compare.
 @export var attivo := true
+@export var cucu := true
 ## La scena dell'agnellino (vuota: quello di serie). Per le proposte, per esempio quello fluorescente.
 @export var scena: PackedScene
 ## Dove sta: in cima alla scala di C2, piedi a terra.
@@ -115,7 +116,9 @@ func compari() -> void:
 	bambino = (scena if scena else AGNELLO).instantiate() as Bambino
 	bambino.name = "Agnellino"
 	bambino.modalita = Bambino.Modalita.STATUA
-	bambino.reazione = Bambino.Reazione.INCLINA_TESTA
+	# (visione «bambini e squalo», 4) quando lo guardi fa metà cucù: si copre, ride, si scopre, due bottoni. Così il gioco si
+	# impara qui, e nel tunnel sai già che cosa sta per fare. Com'era prima: cucu = false
+	bambino.reazione = Bambino.Reazione.CUCU if cucu else Bambino.Reazione.INCLINA_TESTA
 	bambino.tempo_per_vederlo = 0.5
 	bambino.distanza_fuga = distanza_fuga
 	bambino.velocita_corsa = velocita_corsa

@@ -49,7 +49,7 @@ vec3 mare_resta(float dist) {
 vec3 mare_dentro(vec3 o, vec3 d, float dist, int passi, vec2 px) {
 	const float M = 0.036;
 	float tutto = 1.0 - exp(-M * dist);
-	float dado = fract(52.9829189 * fract(dot(px, vec2(0.06711056, 0.00583715))));
+	float dado = 0.38 + 0.24 * fract(52.9829189 * fract(dot(px, vec2(0.06711056, 0.00583715))));
 	vec3 somma = vec3(0.0);
 	for (int i = 0; i < passi; i++) {
 		float u = (float(i) + dado) / float(passi) * tutto;

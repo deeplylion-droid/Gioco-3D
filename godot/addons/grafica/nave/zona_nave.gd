@@ -54,6 +54,13 @@ func _exit_tree() -> void:
 	Nave.esce_da_zona(self)
 
 
+## La tempesta della stanza cambia (la sala dopo il blackout): se il giocatore è qui, in [param tempo] secondi.
+func cambia_forza(v: float, tempo := 20.0) -> void:
+	forza = v
+	if Nave.zona == self:
+		Nave.imposta_forza(v, tempo)
+
+
 ## Il giocatore adesso, con la geometria, senza aspettare la fisica.
 func controlla_subito() -> void:
 	var p: Node3D = GameState.player

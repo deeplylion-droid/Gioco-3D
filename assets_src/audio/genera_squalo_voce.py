@@ -39,14 +39,19 @@ from lib_audio import (SR, mono, bp, env_points, f32, fade, hp, lp, mix_into, n_
 # prima e il fiato a bocca aperta parte quando la bocca si spalanca (mostro_anim.SUONO_MINACCIA = APRE); i morsi non
 # sono più tre a tempo: due svelti, una pausa a bocca spalancata (solo il fiato), e uno scatto con la bocca chiusa
 # 0,3 s (mostro_anim.MORSI, PAUSA). Gli stessi numeri di mostro_anim.py.
-MINACCIA = 5.4
-MINACCIA_INIZIO = 5.0
-RICHIAMO = 8.4
+# Dal 24 dicembre (il bagnino, visione «bambini e squalo»): fra la luce e il fiuto ci sono 1,9 s di spinte sul petto.
+T_SPINTE = 1.9
+MINACCIA = 5.4 + T_SPINTE
+MINACCIA_INIZIO = 5.0 + T_SPINTE
+RICHIAMO = 8.4 + T_SPINTE
 SCATTI = tuple(MINACCIA + d for d in (0.45, 0.85, 2.2))
 PAUSA = (MINACCIA + 1.25, MINACCIA + 2.05)
 # il buio e il fiuto (squalo_annusa, dall'inizio della scena ad APRE): LUCE, i colpi di fiuto
 LUCE = 2.4
-FIUTI = (LUCE + 0.45, LUCE + 1.15, LUCE + 1.75, MINACCIA_INIZIO - 0.35)
+SPINTE = (LUCE + 0.42, LUCE + 0.98, LUCE + 1.54)
+FIATI = ((0.10, 0.75), (0.85, 0.75), (1.60, 0.80))        # mostro_anim.FIATI: le branchie si accendono a tempo
+ANNUSA0 = LUCE + T_SPINTE
+FIUTI = (ANNUSA0 + 0.45, ANNUSA0 + 1.15, ANNUSA0 + 1.75, MINACCIA_INIZIO - 0.35)
 USCITA = os.path.join(RADICE, 'docs', 'proposte', 'squalo_suoni')
 
 CARATTERI = {
@@ -204,15 +209,17 @@ def annusa():
     out = np.zeros(n)
     # il fiato nel buio: lento, profondo e umido (cicli di 1,6 s), poi trattenuto annusando
     cicli = []
-    t = 0.1
-    while t < LUCE - 0.3:
-        cicli.append((t, 0.7, 'insp', 0.5))
-        cicli.append((t + 0.7, 0.85, 'esp', 0.9))
-        t += 1.6 + rng.uniform(0.0, 0.15)
+    for t0, d in FIATI:
+        cicli.append((t0, d * 0.4, 'insp', 0.5))
+        cicli.append((t0 + d * 0.4, d * 0.6, 'esp', 0.9))
+    # premendo sul petto sbuffa piano a ogni spinta (lo sforzo), e in mezzo tira il fiato
+    for c in SPINTE:
+        cicli.append((c - 0.10, 0.26, 'esp', 0.75))
+        cicli.append((c + 0.18, 0.24, 'insp', 0.35))
     mix_into(out, _norm(fiato_B(rng, dur, cicli)) * 0.7, 0)
     # le gocce di bava sul pavimento, nel buio e mentre annusa
     from genera_ambiente import goccia_pavimento
-    for tg in (0.35, 0.95, 1.6, 2.2, 3.1, 3.9):
+    for tg in (0.35, 0.95, 1.6, 2.2, 2.9, 3.5, 5.0, 5.8):
         mix_into(out, goccia_pavimento(rng) * rng.uniform(0.35, 0.5), n_of(tg))
     # il fiuto: colpi corti di aria che entra dal naso (rumore stretto e nasale), sempre più vicini
     for k, t0 in enumerate(FIUTI):
@@ -229,6 +236,28 @@ def annusa():
         mix_into(out, lp(white(kk, rng), 1800, 2) * e * 0.3, n_of(t0 + 0.55))
     out = reverb(out, ir_piccola(), wet=0.12)
     return f32(mono(fade(out, 0.3, 0.3)))
+
+
+def spinta_petto():
+    """La mano che preme sul petto, sentita da dentro (24 dicembre): un tonfo morbido e largo, la stoffa bagnata, l'aria che
+    esce e l'acqua che risale in gola. Niente ossa, niente dolore."""
+    rng = np.random.default_rng(3260); n = n_of(0.7); out = np.zeros(n)
+    f = env_points([(0, 92), (0.09, 58), (0.7, 44)], n); e = env_points([(0, 0), (0.018, 1), (0.12, 0.45), (0.5, 0)], n)
+    out += np.sin(2 * np.pi * np.cumsum(f) / SR) * e * 0.9
+    out += lp(white(n, rng), 420, 2) * env_points([(0, 0), (0.012, 1), (0.10, 0)], n) * 0.7
+    out += bp(white(n, rng), 700, 2600, 2) * env_points([(0, 0), (0.03, 0.5), (0.22, 0)], n) * 0.25
+    for _ in range(26):
+        mix_into(out, bollicina(rng, rng.uniform(320, 1500), rng.uniform(0.008, 0.03), rise=0.7) * rng.uniform(0.08, 0.28), n_of(rng.uniform(0.07, 0.48)))
+    return f32(fade(out, 0.002, 0.1))
+
+
+def soffio():
+    """Ti soffia in bocca (24 dicembre): un'espirazione lunga, larga e bagnata che riempie le orecchie, più scura alla fine."""
+    rng = np.random.default_rng(3261); dur = 1.1; n = n_of(dur)
+    e = env_points([(0, 0), (0.14, 1), (0.6, 0.8), (dur, 0)], n)
+    v = tratto(rng, bp(white(n, rng), 160, 3800, 2), [(380, 1.5, 1.0), (950, 2.0, 0.7), (2100, 3.0, 0.3)], moto=0.25, velocita=2.0)
+    out = _norm(v) * e + lp(white(n, rng), 240, 2) * e * 1.6 + saliva(rng, n, e, 1.2) * 0.5
+    return f32(fade(out, 0.02, 0.2))
 
 
 def ringhio(variante):
@@ -323,7 +352,9 @@ def main():
                        "pausa; versione B del 23 ottobre, tempi della 0.3.23")
         else:
             salva('squalo', 'squalo_annusa', annusa(), loudness=-18, qualita=5,
-                  nota="il fiato nel buio e le gocce di bava, poi il fiuto (0.3.23)")
+                  nota="il fiato nel buio e le gocce di bava, le spinte sul petto, poi il fiuto (24 dicembre)")
+            salva('squalo', 'squalo_spinta', spinta_petto(), loudness=-15, corto=True, qualita=5, nota="la mano che preme sul petto, sentita da dentro")
+            salva('squalo', 'squalo_soffio', soffio(), loudness=-16, corto=True, qualita=5, nota="il bagnino che ti soffia in bocca")
         return
     if len(sys.argv) > 1 and sys.argv[1] == 'gioco':
         from comune import salva

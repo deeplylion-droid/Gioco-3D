@@ -15,12 +15,25 @@ extends Node3D
 ##
 ## Indietro: SalaSottomarino.finale_050 = true (il finale del 15 novembre).
 
+static func righe() -> Array:
+	return RIGHE_STANZA if stanza_mia else RIGHE
+
+
 signal riga(nome: StringName, secondi: float)
 signal finita
 
 const GRUPPO := &"partitura_finale"
 ## [nome, comincia (s dallo schianto), dura]. Una cosa per volta.
+## Dal clic della lanterna in poi la stanza è di racconto (FinaleCulla): la partitura fa il portello, il commiato e lo
+## specchio, poi le passa la mano.
 const RIGHE := [
+	[&"commiato", 2.6, 7.6],      # morde più piano, si richiude, canta, saluta loro, se ne va
+	[&"specchio", 10.2, 3.8],     # il vetro nero: la tua giacca, e dietro sei sagome
+	[&"culla", 14.0, 0.0],        # da qui racconto: finale_culla.parti(), fino al titolo
+]
+## La stanza di prima, tutta della partitura (vera: si torna a questa; non è quella del gioco).
+static var stanza_mia := false
+const RIGHE_STANZA := [
 	[&"commiato", 2.6, 7.6],      # morde più piano, si richiude, canta, saluta loro, se ne va
 	[&"specchio", 10.2, 3.8],     # il vetro nero: la tua giacca, e dietro sei sagome
 	[&"sguardo", 14.0, 5.0],      # ti volti quando hai il coraggio
@@ -102,11 +115,52 @@ func prepara() -> void:
 	if not _nodi.is_empty():
 		return
 	bambini = sala._bambini_finale
+	_nodi["specchio"] = _fai_specchio()
+	if not stanza_mia:
+		if culla == null:
+			crea_culla()
+		return
 	_nodi["lanterna"] = _fai_lanterna()
 	_nodi["muri"] = _fai_muri()
-	_nodi["specchio"] = _fai_specchio()
 	_nodi["ombra"] = _fai_ombra()
 	_in_cerchio()
+
+
+## La stanza di racconto, nascosta finché lei non se n'è andata.
+var culla: FinaleCulla
+
+
+func crea_culla() -> void:
+	culla = FinaleCulla.nuovo()
+	add_child(culla)
+	# (origine sul pavimento al centro del portello, -Z verso il fondo, +X a destra)
+	culla.global_transform = Transform3D(Basis.looking_at(luogo(0.0, 1.0) - luogo(0.0, 0.0), Vector3.UP), luogo(0.0, 0.0))
+	culla.visible = false
+	culla.process_mode = Node.PROCESS_MODE_DISABLED
+
+
+## Lei non c'è più, qualunque riga sia spenta: mai un bambino insieme a lei.
+func _lei_via() -> void:
+	if sala.lei_tunnel and sala.lei_tunnel.stato != LeiTunnel.Stato.VIA:
+		sala.lei_tunnel.via()
+	sala.lei_stato = SalaSottomarino.Lei.VIA
+
+
+func _riga_culla(_dura: float) -> void:
+	_lei_via()
+	set_process_unhandled_input(false)
+	sala._guarda_oblo = false
+	var s: Dictionary = _nodi["specchio"]
+	(s["vista"] as SubViewport).render_target_update_mode = SubViewport.UPDATE_DISABLED
+	(s["vetro"] as Node3D).visible = false
+	(s["filo"] as Light3D).visible = false
+	culla.sagome_per_lo_specchio(false)
+	culla.visible = true
+	culla.process_mode = Node.PROCESS_MODE_INHERIT
+	culla.fase_cambiata.connect(func(f: StringName) -> void: sala._fase("nero" if f == &"fotografia" else String(f)))
+	await culla.parti()
+	if is_inside_tree():
+		_fine()
 
 
 ## Comincia: adesso è lo schianto.
@@ -124,8 +178,8 @@ func _process(delta: float) -> void:
 	if not in_corso:
 		return
 	t += delta
-	while _i < RIGHE.size() and t >= float(RIGHE[_i][1]):
-		var r: Array = RIGHE[_i]
+	while in_corso and _i < righe().size() and t >= float(righe()[_i][1]):
+		var r: Array = righe()[_i]
 		_i += 1
 		_comincia_riga(r[0], r[2])
 	if _pl and is_instance_valid(_pl):
@@ -235,11 +289,17 @@ func _riga_specchio(dura: float) -> void:
 		await get_tree().process_frame
 	if not _ancora():
 		return
-	for b in bambini:
-		b.visible = true
-		b.process_mode = Node.PROCESS_MODE_INHERIT
-	if not bambini.is_empty():
-		sala._tiene_il_foglio(bambini[0])
+	_lei_via()
+	if stanza_mia:
+		for b in bambini:
+			b.visible = true
+			b.process_mode = Node.PROCESS_MODE_INHERIT
+		if not bambini.is_empty():
+			sala._tiene_il_foglio(bambini[0])
+	else:
+		culla.visible = true
+		culla.process_mode = Node.PROCESS_MODE_INHERIT
+		culla.sagome_per_lo_specchio(true)
 	var s: Dictionary = _nodi["specchio"]
 	(s["vista"] as SubViewport).render_target_update_mode = SubViewport.UPDATE_ALWAYS
 	(s["vetro"] as Node3D).visible = true
@@ -249,7 +309,7 @@ func _riga_specchio(dura: float) -> void:
 	tw.tween_method(func(k: float) -> void: m.set_shader_parameter(&"quanto", k), 0.0, 0.92, 1.3)
 	for k in 6:
 		get_tree().create_timer(0.7 + k * 0.42, false).timeout.connect(func() -> void: suona(&"finale_fiati", luogo(-1.0 + k * 0.4, 4.6, 0.9), 0.0, 0.94 + 0.03 * k))
-	await _aspetta(dura + 5.0)
+	await _aspetta(dura + (5.0 if stanza_mia else 0.0))
 	if is_instance_valid(self):
 		(s["vista"] as SubViewport).render_target_update_mode = SubViewport.UPDATE_DISABLED
 		(s["vetro"] as Node3D).visible = false
@@ -492,9 +552,10 @@ func _fine() -> void:
 	_guarda_tu = false
 	set_process(false)
 	set_process_unhandled_input(false)
-	_velo(true)
-	Percezione.verso_di_te(false)
-	Percezione.libera()
+	if stanza_mia:
+		_velo(true)
+		Percezione.verso_di_te(false)
+		Percezione.libera()
 	finita.emit()
 
 

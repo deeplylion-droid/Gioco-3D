@@ -1,0 +1,15 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/creature/bambino_coro.gd" id="1_coro"]
+[ext_resource type="Script" path="res://scripts/creature/firma_luce.gd" id="2_firma"]
+
+[node name="BambinoCoroViola" type="Node3D" groups=["bambini"]]
+script = ExtResource("1_coro")
+chi = 2
+suono_passi = &"passo_bambino_muta"
+
+[node name="Firma" type="Node" parent="."]
+editor_description = "Nessuna luce: i quattro al buio sono sagome. Qui servono l'acqua addosso e i tentacoli dell'aperto."
+script = ExtResource("2_firma")
+energia = 0.0
+tentacoli = 0.03

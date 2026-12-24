@@ -67,6 +67,22 @@ const BODY_SIDES := 16
 @export_range(30.0, 400.0, 5.0) var velocita_levetta := 150.0
 ## In verticale la levetta gira più piano (in orizzontale ci si gira, in verticale si mira).
 @export_range(0.2, 1.0, 0.05) var levetta_verticale := 0.7
+## Tenuta in fondo per [member levetta_spinta_dopo] s la levetta accelera fino a questa velocità (gradi al secondo).
+@export_range(30.0, 500.0, 5.0) var velocita_levetta_spinta := 260.0
+@export var levetta_spinta_dopo := 0.2
+## Col joypad, vicino a un bersaglio d'acqua (gradi, metri) lo sguardo rallenta e segue un po' il suo moto. 0: spento.
+@export var aiuto_mira_gradi := 5.0
+@export var aiuto_mira_metri := 20.0
+@export_range(0.0, 1.0) var aiuto_mira_frena := 0.45
+@export_range(0.0, 1.0) var aiuto_mira_segue := 0.3
+
+@export_group("Guardare dietro")
+## Azione guarda_dietro (Q, levetta destra premuta): un tocco più corto di [member dietro_tocco] s è mezzo giro; tenendo
+## premuto si guarda alle spalle (mira libera di [member dietro_libero] gradi per parte) e le gambe vanno ancora avanti.
+@export var dietro_tocco := 0.18
+@export var dietro_tempo := 0.24
+@export var dietro_libero := 60.0
+@export var dietro_corsa := 5.2
 
 @export_group("Movimento")
 @export var walk_speed := 3.4
@@ -172,10 +188,28 @@ var occhi_sotto := 0.0
 ## Di quanto la camera è stata alzata (o abbassata, se negativo) per [member occhi_pelo] nell'ultimo aggiornamento (m;
 ## per i test).
 var occhi_alzati := 0.0
+## Seduto (la ciambella del fiume, [method siedi]): gli occhi li porta [method siedi], anche con la fisica spenta.
+var seduto := false
 ## Il fondo dello scivolo sotto di te (normale), finché scivoli.
 var slide_normal := Vector3.UP
 ## Vero dopo un salto dallo scivolo, fino a quando si tocca terra: la velocità resta quella.
 var slide_launched := false
+
+## Dove vanno le gambe: come lo sguardo, tranne mentre si guarda dietro.
+var yaw_corpo := 0.0
+## Vero mentre si tiene lo sguardo alle spalle (o ci si sta girando).
+var guarda_dietro := false
+enum Dietro { NO, VA, TIENE, TORNA }
+var _dietro := Dietro.NO
+var _dietro_t := 0.0
+var _dietro_premuto := 0.0
+var _dietro_giro := 0.0
+var _dietro_da := 0.0
+var _levetta_in_fondo := 0.0
+var _aiuto_bersaglio: WaterHitbox
+var _aiuto_verso := Vector2.ZERO
+var _aiuto_lista: Array = []
+var _aiuto_t := 0
 
 var _gravity: float = ProjectSettings.get_setting("physics/3d/default_gravity", 9.8)
 var _eye_height := 1.6
@@ -211,6 +245,12 @@ var _body_height := 1.75
 var _roll := 0.0
 var _roll_prev := 0.0
 var _slide_heading := 0.0
+# Seduto: da che altezza a quale scendono gli occhi, da quanto e in quanto; e dopo [method alzati], finché non è in piedi.
+var _seduta_da := 1.6
+var _seduta_a := 0.82
+var _seduta_t := 0.0
+var _seduta_dura := 1.8
+var _si_alza := false
 var _air_time := 0.0
 
 @onready var collision_shape: CollisionShape3D = $CollisionShape3D
@@ -326,6 +366,7 @@ func look_at_point(target: Vector3) -> void:
 
 ## Sposta il giocatore senza interpolazione (respawn, test).
 func teleport(pos: Vector3, new_yaw := yaw, new_pitch := 0.0) -> void:
+	_fine_dietro()
 	global_position = pos
 	velocity = Vector3.ZERO
 	_stop_sliding(false)
@@ -333,6 +374,7 @@ func teleport(pos: Vector3, new_yaw := yaw, new_pitch := 0.0) -> void:
 	_roll = 0.0
 	_roll_prev = 0.0
 	set_look(new_yaw, new_pitch)
+	yaw_corpo = yaw
 	rotation = Vector3(0.0, yaw, 0.0)
 	_leave_ladder()
 	_step_offset = 0.0
@@ -341,8 +383,53 @@ func teleport(pos: Vector3, new_yaw := yaw, new_pitch := 0.0) -> void:
 	_update_head(1.0)
 
 
+## Si siede: gli occhi scendono a [param occhi] m dai piedi in [param secondi] s, e il passo si spegne. Chi lo fa sedere
+## (FiumeLento) tiene spenta la fisica e lo porta; con [method pendi] gli dà l'inclinazione.
+func siedi(occhi: float, secondi := 1.8) -> void:
+	seduto = true
+	_si_alza = false
+	_seduta_da = _eye_height
+	_seduta_a = occhi
+	_seduta_t = 0.0
+	_seduta_dura = maxf(secondi, 0.001)
+	_bob_weight = 0.0
+	_bob_prev = 0.0
+	_land_offset = 0.0
+	_land_prev = 0.0
+	_land_vel = 0.0
+	_step_offset = 0.0
+	_step_prev = 0.0
+
+
+## Si rialza: gli occhi tornano su con la fisica, più piano che da accovacciato.
+func alzati() -> void:
+	if not seduto:
+		return
+	seduto = false
+	_si_alza = true
+	_roll = 0.0
+	_roll_prev = 0.0
+
+
+## Seduto: l'inclinazione della testa di lato (radianti), una volta per passo di fisica. Con l'oscillazione della camera
+## spenta nelle opzioni se ne sente un quarto.
+func pendi(rollio: float) -> void:
+	_roll_prev = _roll
+	_roll = rollio * (1.0 if head_bob_enabled else 0.25)
+
+
+## Sta ancora scendendo (o salendo) verso l'altezza data a [method siedi].
+func si_sta_sedendo() -> bool:
+	return seduto and _seduta_t < _seduta_dura
+
+
 func _process(delta: float) -> void:
+	if seduto:
+		_seduta_t = minf(_seduta_t + delta, _seduta_dura)
+		_eye_height = lerpf(_seduta_da, _seduta_a, smoothstep(0.0, 1.0, _seduta_t / _seduta_dura))
+		_eye_prev = _eye_height
 	_guarda_con_la_levetta(delta)
+	_guarda_dietro(delta)
 	_update_head(Engine.get_physics_interpolation_fraction())
 
 
@@ -351,15 +438,105 @@ func _process(delta: float) -> void:
 func _guarda_con_la_levetta(delta: float) -> void:
 	if not input_enabled:
 		return
+	_aiuto_mira()
 	var v := Input.get_vector(&"guarda_sinistra", &"guarda_destra", &"guarda_su", &"guarda_giu", 0.0)
 	var d := levetta_curva(v, zona_morta_levetta, curva_levetta)
 	if d == Vector2.ZERO:
+		_levetta_in_fondo = 0.0
 		return
-	var vel := deg_to_rad(velocita_levetta * _sensibilita_levetta) * delta
+	_levetta_in_fondo = _levetta_in_fondo + delta if v.length() > 0.93 else 0.0
+	var spinta := smoothstep(levetta_spinta_dopo, levetta_spinta_dopo + 0.15, _levetta_in_fondo)
+	var vel := deg_to_rad(lerpf(velocita_levetta, velocita_levetta_spinta, spinta) * _sensibilita_levetta) * delta
+	if is_instance_valid(_aiuto_bersaglio) and spinta <= 0.0:
+		vel *= 1.0 - aiuto_mira_frena
 	yaw = wrapf(yaw - d.x * vel, -PI, PI)
 	var dy := d.y * vel * levetta_verticale
 	pitch += dy if invert_y else -dy
 	pitch = clampf(pitch, -deg_to_rad(max_pitch_degrees), deg_to_rad(max_pitch_degrees))
+
+
+## Il bersaglio d'acqua più vicino al mirino, solo col joypad in mano: lo sguardo lo segue un poco mentre si muove.
+func _aiuto_mira() -> void:
+	var prima := _aiuto_bersaglio
+	_aiuto_bersaglio = null
+	if aiuto_mira_gradi <= 0.0 or not Tasti.usa_joypad() or water_pack == null or not water_pack.equipped:
+		return
+	var occhi := get_eye_position()
+	var avanti := get_aim_direction()
+	var meglio := cos(deg_to_rad(aiuto_mira_gradi))
+	_aiuto_t -= 1
+	if _aiuto_t <= 0:
+		_aiuto_t = 30
+		_aiuto_lista = get_tree().get_nodes_in_group(WaterHitbox.GRUPPO)
+	for n in _aiuto_lista:
+		if not is_instance_valid(n) or not (n as Node).is_inside_tree():
+			continue
+		var b := n as WaterHitbox
+		var d := b.global_position - occhi
+		if d.length() > aiuto_mira_metri or not b.is_visible_in_tree() or not b.attivo:
+			continue
+		var c := avanti.dot(d.normalized())
+		if c > meglio:
+			meglio = c
+			_aiuto_bersaglio = b
+	if _aiuto_bersaglio == null:
+		return
+	var v := _aiuto_bersaglio.global_position - occhi
+	var verso := Vector2(atan2(-v.x, -v.z), atan2(v.y, Vector2(v.x, v.z).length()))
+	if prima == _aiuto_bersaglio:
+		yaw = wrapf(yaw + clampf(wrapf(verso.x - _aiuto_verso.x, -PI, PI), -0.05, 0.05) * aiuto_mira_segue, -PI, PI)
+		pitch = clampf(pitch + clampf(verso.y - _aiuto_verso.y, -0.05, 0.05) * aiuto_mira_segue,
+				-deg_to_rad(max_pitch_degrees), deg_to_rad(max_pitch_degrees))
+	_aiuto_verso = verso
+
+
+## Correre guardando indietro. Lo sguardo parte subito; che cosa volevi lo dice quando lasci il tasto: subito, eri un
+## mezzo giro (il corpo ti segue); dopo, torni a guardare avanti.
+func _guarda_dietro(delta: float) -> void:
+	var su := input_enabled and InputMap.has_action(&"guarda_dietro") and Input.is_action_pressed(&"guarda_dietro") and ladder == null
+	match _dietro:
+		Dietro.NO:
+			yaw_corpo = yaw
+			if su and _dietro_premuto <= 0.0:
+				_dietro = Dietro.VA
+				_dietro_t = 0.0
+				_dietro_giro = 0.0
+				guarda_dietro = true
+		Dietro.VA, Dietro.TIENE:
+			_dietro_t += delta
+			var k := clampf(_dietro_t / dietro_tempo, 0.0, 1.0)
+			var giro := PI * k * k * (3.0 - 2.0 * k)
+			yaw = wrapf(yaw + giro - _dietro_giro, -PI, PI)
+			_dietro_giro = giro
+			if k >= 1.0:
+				_dietro = Dietro.TIENE
+			# (la mira resta libera, ma non più in là di quanto si gira il busto)
+			var fuori := wrapf(yaw - yaw_corpo - _dietro_giro, -PI, PI)
+			var massimo := deg_to_rad(dietro_libero)
+			yaw = wrapf(yaw - fuori + clampf(fuori, -massimo, massimo), -PI, PI)
+			if not su:
+				if _dietro_premuto < dietro_tocco or not input_enabled:
+					if k >= 1.0:
+						_fine_dietro()
+				else:
+					_dietro = Dietro.TORNA
+					_dietro_t = 0.0
+					_dietro_da = wrapf(yaw - yaw_corpo, -PI, PI)
+					if _dietro_da < 0.0:
+						_dietro_da += TAU
+		Dietro.TORNA:
+			_dietro_t += delta
+			var k := clampf(_dietro_t / dietro_tempo, 0.0, 1.0)
+			yaw = wrapf(yaw_corpo + _dietro_da * (1.0 - k * k * (3.0 - 2.0 * k)), -PI, PI)
+			if k >= 1.0:
+				_fine_dietro()
+	_dietro_premuto = _dietro_premuto + delta if su else (0.0 if _dietro == Dietro.NO else _dietro_premuto)
+
+
+func _fine_dietro() -> void:
+	_dietro = Dietro.NO
+	guarda_dietro = false
+	yaw_corpo = yaw
 
 
 ## La levetta [param v] dopo la zona morta radiale [param zona] e la curva [param esponente]: stessa direzione,
@@ -470,7 +647,8 @@ func _move_on_ground(delta: float) -> void:
 		jumped.emit()
 	# Movimento orizzontale con accelerazioni morbide (esponenziali).
 	var input := _move_input()
-	var wish := Basis(Vector3.UP, yaw) * Vector3(input.x, 0.0, input.y)
+	# (guardando dietro le gambe vanno dove andavano)
+	var wish := Basis(Vector3.UP, yaw_corpo if guarda_dietro else yaw) * Vector3(input.x, 0.0, input.y)
 	var target := wish * _max_speed(input)
 	_step_target = target
 	var hv := Vector3(velocity.x, 0.0, velocity.z)
@@ -498,7 +676,7 @@ func _max_speed(input: Vector2) -> float:
 	if is_crouching:
 		v = crouch_speed
 	elif sta_correndo() and input.y <= 0.0 and input.length() > 0.1:
-		v = run_speed
+		v = minf(run_speed, dietro_corsa) if guarda_dietro else run_speed
 	# a guado (l'acqua del canale del tunnel sottomarino, al ginocchio) si va piano, anche di corsa
 	for area in sensor.get_overlapping_areas():
 		var wv := area as WaterVolume
@@ -682,7 +860,9 @@ func get_surface_under_feet() -> Array:
 	var hit := get_world_3d().direct_space_state.intersect_ray(q)
 	if not hit.is_empty() and hit.collider:
 		var c: Object = hit.collider
-		surface = c.get_meta(&"superficie", SURFACE_DEFAULT)
+		surface = Materie.di(c, hit.normal)
+		if surface == &"":
+			surface = SURFACE_DEFAULT
 		if bool(c.get_meta(&"bagnato", false)) or (c is Node and (c as Node).is_in_group(&"bagnato")):
 			wet = true
 	return [surface, wet]
@@ -836,7 +1016,11 @@ func _update_crouch(delta: float) -> void:
 	elif not wants and is_crouching and can_stand_up():
 		_set_crouching(false)
 	var target := crouch_eye_height if is_crouching else stand_eye_height
-	_eye_height = lerpf(_eye_height, target, 1.0 - exp(-crouch_camera_speed * delta))
+	var svelto := crouch_camera_speed
+	if _si_alza:
+		svelto = 4.0
+		_si_alza = absf(_eye_height - target) > 0.02
+	_eye_height = lerpf(_eye_height, target, 1.0 - exp(-svelto * delta))
 
 
 ## Vero se sopra la testa c'è spazio per alzarsi.

@@ -113,6 +113,10 @@ void fragment() {
 	float aperto = mare_ombra(fuori);
 	l += vec3(0.16, 0.62, 0.68) * exp(-max(MARE_PELO - wp.y, 0.0) * 0.034) * aperto * (0.30 + 0.25 * n.y + 0.30 * (1.0 - abs(n.y))) * (0.9 + 1.6 * min(nave_lampo, 1.6));
 	l += vec3(0.004, 0.012, 0.015);
+	if (tipo == 1 || tipo == 3) {
+		// nel lampo la nave si fa vedere: lamiere, chiodi, alghe, per un istante
+		l += vec3(0.62, 0.80, 0.78) * (0.35 + 0.65 * max(dot(n, normalize(vec3(sign(wp.x) * 0.7, -0.5, 0.35))), 0.0)) * 1.5 * min(nave_lampo, 1.6);
+	}
 	// (quello che passa accanto al vetro prende un filo delle lampade di dentro)
 	l += vec3(0.42, 0.30, 0.17) * lampade;
 	vec3 vl = lei_mare.xyz - wp;

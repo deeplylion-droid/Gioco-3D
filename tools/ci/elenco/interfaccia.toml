@@ -1,0 +1,19 @@
+[[test]]
+nome = "Le tre mani dell'interfaccia (ogni schermata in due lingue e quattro formati, font, misure, bordi; disegni che si tracciano, accento, tema)"
+file = "test_interfaccia_stile.gd"
+
+[[test]]
+nome = "test_palpebre: A occhi chiusi, la parte a schermo (build di stupore, interfaccia 1; il motore è del regista, «Ti rimette a po"
+file = "test_palpebre.gd"
+
+[[test]]
+nome = "test_pausa_vetro: La pausa in cui l'acqua sale (build di stupore, interfaccia 2): si apre e si riprende (pulsante, Esc, Start), "
+file = "test_pausa_vetro.gd"
+
+[[test]]
+nome = "test_schermo_vuoto: Lo schermo vuoto (build di stupore, interfaccia 4). Un giocatore finto che non fa niente: a riposo lo schermo "
+file = "test_schermo_vuoto.gd"
+
+[[test]]
+nome = "test_tubicino: Il pelo che s'inclina verso di lei (build di stupore, interfaccia 3): con la sua acqua nella tanica il liquido"
+file = "test_tubicino.gd"

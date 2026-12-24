@@ -42,6 +42,7 @@ func _run() -> void:
 			c.call()
 	sala.costruita = true
 	Engine.time_scale = 4.0
+	SceneTunnel.entrata_di_vetro = true          # (nella 0.7.0 è spenta: si prova lo stesso)
 	for v: float in [1.6, 4.4]:
 		await _entrata(v)
 	await _ripartenza()

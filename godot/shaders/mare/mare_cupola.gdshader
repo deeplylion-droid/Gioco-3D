@@ -2,7 +2,7 @@ shader_type spatial;
 // Il mare aperto: sta sempre in fondo, attorno a chi guarda (camere dei riflessi comprese).
 render_mode unshaded, cull_disabled, fog_disabled, shadows_disabled, skip_vertex_transform, depth_draw_never;
 #include "mare_comune.gdshaderinc"
-uniform int passi = 26;
+uniform int passi = 30;
 varying vec3 verso;
 void vertex() {
 	verso = VERTEX;

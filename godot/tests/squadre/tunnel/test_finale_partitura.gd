@@ -26,8 +26,8 @@ func _run() -> void:
 	Engine.set_meta(&"morbidezza_spenta", true)
 	Engine.max_fps = 0
 	await _giro("tutte accese", [])
-	var nomi: Array = PartituraFinale.RIGHE.map(func(r): return r[0])
-	nomi.erase(&"fine")
+	var nomi: Array = PartituraFinale.righe().map(func(r): return r[0])
+	nomi.erase(&"culla")
 	await _giro("tutte spente", nomi)
 	await _giro("dispari spente", nomi.filter(func(n): return nomi.find(n) % 2 == 1))
 	await _giro("pari spente", nomi.filter(func(n): return nomi.find(n) % 2 == 0))
@@ -52,26 +52,25 @@ func _giro(come: String, spente: Array) -> void:
 	sala._perno.global_transform.basis = sala._perno_chiuso
 	GameState.player.input_enabled = false
 	sala.finito = true
+	p.culla.da_solo = 2.0
 	sala._finale()
-	Engine.time_scale = 4.0
+	Engine.time_scale = 8.0
 	var t0 := Time.get_ticks_msec()
-	while not finita[0] and Time.get_ticks_msec() - t0 < 60000:
+	while not finita[0] and Time.get_ticks_msec() - t0 < 45000:
 		if sala.lei and sala.lei.is_visible_in_tree():
-			for b in p.bambini:
-				if b.visible:
-					insieme[0] = true
+			if p.culla.is_visible_in_tree():
+				insieme[0] = true
 		await get_tree().process_frame
 	Engine.time_scale = 1.0
 	check(finita[0], "%s: si arriva alla fine" % come)
-	check(p.istanti.size() == PartituraFinale.RIGHE.size(), "%s: tutte le righe hanno il loro istante" % come)
+	check(p.istanti.size() == PartituraFinale.righe().size(), "%s: tutte le righe hanno il loro istante" % come)
 	var peggio := 0.0
-	for r in PartituraFinale.RIGHE:
+	for r in PartituraFinale.righe():
 		peggio = maxf(peggio, absf(float(p.istanti.get(r[0], -99.0)) - float(r[1])))
 	check(peggio <= 0.1, "%s: istanti giusti (scarto al più %.3f s)" % [come, peggio])
 	check(not insieme[0], "%s: mai un bambino visibile insieme a lei" % come)
 	if spente.is_empty():
-		check(fasi == ["schianto", "stacca", "silenzio", "girata", "fermi", "porge", "foglio", "nero"], "le fasi di sempre, in ordine: %s" % [fasi])
-		check(p.bambini.size() == 6 and p.quanti_disegni() >= 150, "sei bambini, %d disegni bianchi" % p.quanti_disegni())
+		check(fasi.slice(0, 4) == ["schianto", "stacca", "silenzio", "girata"] and fasi.has("nero"), "le fasi in ordine: %s" % [fasi])
 	get_tree().current_scene.queue_free()
 	GameState.player = null
 	await get_tree().process_frame

@@ -10,7 +10,7 @@ extends Node
 ##
 ## Indietro: SceneTunnel.entrata_di_vetro = false (riemerge dalla presa, 24 ottobre); SceneTunnel.occhio_abisso = false.
 
-static var entrata_di_vetro := true
+static var entrata_di_vetro := false
 static var occhio_abisso := true
 
 signal fuori_cominciata
