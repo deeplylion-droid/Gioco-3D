@@ -10,5 +10,5 @@
  "tecnici_onde": {"zona": "tecnici", "pos": [0, -7.45, 1.2], "yaw": 180, "pitch": -4, "classe": "B", "stati": ["viva", "morta", "lei"], "lei": [0, -9.6, 7]},
  "tecnici_pompe": {"zona": "tecnici", "pos": [0.5, -7.45, 24], "yaw": 180, "pitch": -4, "classe": "B", "stati": ["viva", "morta"]},
  "tecnici_leva": {"zona": "tecnici", "pos": [2, -7.45, 46.5], "yaw": 15, "pitch": -4, "classe": "B", "stati": ["viva", "morta"]},
- "tecnici_scala": {"zona": "tecnici", "pos": [1, -7.45, 48.6], "yaw": 180, "pitch": 8, "classe": "B", "stati": ["morta"]}
+ "tecnici_scala": {"zona": "tecnici", "pos": [-1.6, -7.45, 50.6], "yaw": 198, "pitch": -14, "classe": "B", "stati": ["morta"]}
 }

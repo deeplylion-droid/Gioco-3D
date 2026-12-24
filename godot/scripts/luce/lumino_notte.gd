@@ -42,6 +42,22 @@ var _luce: OmniLight3D
 var _cerotto: Node3D
 
 
+## Ne mette una su un muro: [param pos] nel mondo, un palmo davanti al muro e a 45 cm da terra; [param verso] è dove guarda
+## (fuori dal muro). Si appoggia da sé alla superficie che si vede. Gli ordini lungo la strada (undici in tutto):
+## 0 scala della sala pompe, 1 corridoio del personale, 2 magazzino dei gonfiabili (tecnici); 3-4 rapide e raccordo; 5-6 fiume;
+## 7 infermeria; 8 scala di servizio; 9 camerini; 10 torre. La fila del tunnel è a parte ([member solo_vetro]).
+static func metti(genitore: Node3D, pos: Vector3, verso: Vector3, quale: int) -> LuminoNotte:
+	var l := LuminoNotte.new()
+	l.name = "Lumino%02d" % quale
+	l.ordine = quale
+	genitore.add_child(l)
+	l.global_transform = Transform3D(Basis.looking_at(-verso, Vector3.UP), pos)
+	if not Posa.fissa_al_muro(l, verso):
+		l.queue_free()
+		return null
+	return l
+
+
 func _ready() -> void:
 	add_to_group(GRUPPO)
 	add_to_group(&"persist")
