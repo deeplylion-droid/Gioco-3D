@@ -155,11 +155,12 @@ static func schermo_pronto(albero: SceneTree) -> bool:
 	return Dissolvenza.schermo_libero(albero) and not QualitaAutomatica.in_corso(albero)
 
 
-## Vero mentre la scena aspetta lo schermo chiaro (è avviata ma il suo tempo non è ancora partito).
+## Vero mentre si vede la foto nera ([PrologoFoto]): il tempo della scena non è ancora partito.
 func in_prologo() -> bool:
 	return _prologo != null
 
 
+## Vero mentre la scena aspetta lo schermo chiaro (è avviata ma il suo tempo non è ancora partito).
 func in_attesa() -> bool:
 	return _attivo and _in_attesa
 
@@ -932,7 +933,8 @@ func _camera(M: float, R: float, G: float, E: float, porta_t: float, delta: floa
 	if RipresaRisveglio.accesa:
 		rollio = lerpf(RipresaRisveglio.FIANCO, 9.0, _liscio(0.0, 1.0, luce - 0.05, luce + 0.42))
 		if _t > su:
-			rollio = minf(9.0, _ripresa.rollio(_t - (su - luce)))
+			# (dritta prima che la bocca si apra)
+			rollio = minf(9.0, _ripresa.rollio(_t - (su - luce))) * (1.0 - _liscio(0.0, 1.0, su + 0.9, apre - 0.1))
 	# mai dentro lo squalo: fuori dalla sua pelle (la spinta sale subito e cala piano, senza scatti)
 	# la testa del giocatore subito con lo sguardo di adesso (lo rifà lui dopo, uguale): così la posizione
 	# della camera nel mondo è già quella che si vedrà

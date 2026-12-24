@@ -22,7 +22,7 @@ func _run() -> void:
 	sala.add_child(vetro)
 	var luci: Array[Light3D] = []
 	for n in ["luce_emergenza_01", "luce_neon_01", "luce_lampione"]:
-		var l := SpotLight3D.new() if n == "luce_lampione" else OmniLight3D.new()
+		var l: Light3D = SpotLight3D.new() if n == "luce_lampione" else OmniLight3D.new()
 		l.name = n
 		l.position = Vector3(2, 3, 4)
 		l.light_energy = 2.0
