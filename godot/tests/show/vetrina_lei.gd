@@ -4,6 +4,7 @@ extends Node3D
 
 func _ready() -> void:
 	var a := OS.get_cmdline_user_args()
+	get_tree().root.scaling_3d_scale = 1.0
 	var lato := a[2] == "lato"
 	var env := WorldEnvironment.new()
 	env.environment = Environment.new()

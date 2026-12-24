@@ -58,8 +58,9 @@ func costruisci() -> void:
 		mi.name = "Struttura_%s_%s" % [pezzi[0], pezzi[1]]
 		mi.mesh = st.commit()
 		mi.material_override = _mat[pezzi[1]]
-		if pezzi[0] == "vasca":
-			mi.layers = WaterBody.POOL_INTERIOR_LAYER | 1
+		# (quello che sta sotto il pelo non entra nella camera del riflesso, se no copre lo specchio)
+		if pezzi[0] in ["vasca", "bacini", "galleria"]:
+			mi.layers = WaterBody.POOL_INTERIOR_LAYER
 		add_child(mi)
 	_st.clear()
 
@@ -223,12 +224,13 @@ func _bacini() -> void:
 	scatola("bacini", p, Vector3(3.0, -4.4, -18.0), Vector3(3.4, 0.0, -13.5))
 	scatola("bacini", p, Vector3(-3.4, -4.4, -18.0), Vector3(3.4, 0.0, -17.6))
 	# il bordo d'acciaio della vasca (sud ed est), dove si parte a saltare
-	scatola("bacini", "metallo", Vector3(-4.8, 0.0, 12.94), Vector3(VX, 0.03, 13.35), false)
+	scatola("tribuna", "metallo", Vector3(-4.8, 0.0, 12.94), Vector3(VX, 0.03, 13.35), false)
 
 
 func _isola() -> void:
 	# gradoni: l'anello basso è 3 cm sopra il pelo (lei ci appoggia i gomiti)
-	cilindro("isola", "piastrelle", Vector3(0, FONDO, 0), 2.0, -0.37 - FONDO)
+	cilindro("vasca", "piastrelle", Vector3(0, FONDO, 0), 2.0, -0.42 - FONDO)
+	cilindro("isola", "piastrelle", Vector3(0, -0.42, 0), 2.0, 0.05)
 	cilindro("isola", "piastrelle", Vector3(0, -0.37, 0), 1.72, 0.24)
 	cilindro("isola", "piastrelle", Vector3(0, -0.13, 0), 1.42, 0.23)
 	cilindro("isola", "metallo", Vector3(0, 0.10, 0), 1.1, 0.23)

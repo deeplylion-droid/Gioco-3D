@@ -25,6 +25,7 @@ var _mira := Vector3(0, 0, 7.4)
 var _mat_cono: ShaderMaterial
 var _mat_sipario: ShaderMaterial
 var _colorati: Array = []
+var _lavati: Array = []
 var _ribalta: Array[OmniLight3D] = []
 var _mat_ribalta: StandardMaterial3D
 var _lente: StandardMaterial3D
@@ -37,6 +38,7 @@ var _sipario_luce := 1.0
 func _ready() -> void:
 	_seguipersona()
 	_fari()
+	_muri_lavati()
 	_fai_ribalta()
 	_fai_sipario()
 	_ripari()
@@ -149,6 +151,35 @@ func _fari() -> void:
 		(c.material_override as ShaderMaterial).set_shader_parameter("colore", f[2])
 		add_child(c)
 		_colorati.append([s, f[3], c.material_override])
+
+
+## Le luci che lavano i muri dal basso e il chiarore freddo del lucernario: la sala si legge anche dove non batte il faro.
+func _muri_lavati() -> void:
+	for w in [[Vector3(-9.9, 0.4, 3.0), Vector3(-10.3, 6.0, 3.0), Color(0.45, 0.16, 1.0), 3.2], [Vector3(-9.9, 0.4, -10.6), Vector3(-10.3, 6.0, -10.2), Color(1.0, 0.14, 0.5), 3.2],
+			[Vector3(10.0, 0.4, -5.8), Vector3(10.4, 6.0, -5.8), Color(1.0, 0.46, 0.14), 2.6], [Vector3(10.0, 0.4, 3.8), Vector3(10.4, 6.0, 3.8), Color(1.0, 0.14, 0.42), 2.6],
+			[Vector3(10.0, 0.4, 13.0), Vector3(10.4, 6.0, 13.4), Color(0.35, 0.2, 1.0), 2.6]]:
+		var s := SpotLight3D.new()
+		s.position = w[0]
+		s.light_color = w[2]
+		s.spot_range = 11.0
+		s.spot_angle = 38.0
+		s.shadow_enabled = false
+		s.light_volumetric_fog_energy = 0.6
+		add_child(s)
+		s.look_at(to_global(w[1]), Vector3.BACK)
+		var c := Graybox.box(self, Vector3(0.18, 0.14, 0.30), (w[0] as Vector3) - Vector3(0, 0.30, 0), _ferro(), "Lavamuro")
+		c.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		_lavati.append([s, w[3]])
+	for q: Vector3 in [Vector3(0, 9.5, 16.0), Vector3(0, 9.5, 0.0)]:
+		var o := OmniLight3D.new()
+		o.position = q
+		o.light_color = Color(0.36, 0.48, 1.0)
+		o.light_energy = 0.55
+		o.omni_range = 20.0
+		o.omni_attenuation = 0.8
+		o.shadow_enabled = false
+		o.light_volumetric_fog_energy = 0.3
+		add_child(o)
 
 
 func _fai_ribalta() -> void:
@@ -302,7 +333,7 @@ func _scrivi() -> void:
 	var tinta := Color(0.55, 0.35, 1.0).lerp(Color(1.0, 0.955, 0.87), caldo)
 	var on := faro
 	spot.light_color = tinta
-	spot.light_energy = 26.0 * on * lerpf(0.35, 1.0, caldo)
+	spot.light_energy = 5.5 * on * lerpf(0.35, 1.0, caldo)
 	spot.visible = on > 0.01
 	cono.visible = on > 0.01
 	cono.transform = Transform3D(spot.basis * Basis.from_scale(Vector3(raggio / 3.2, raggio / 3.2, d / 30.0)), da)
@@ -314,6 +345,8 @@ func _scrivi() -> void:
 		c[0].light_energy = c[1] * corrente
 		c[0].visible = corrente > 0.01
 		(c[2] as ShaderMaterial).set_shader_parameter("forza", 0.035 * corrente)
+	for c in _lavati:
+		c[0].light_energy = c[1] * lerpf(0.25, 1.0, corrente)
 	for o in _ribalta:
 		o.light_energy = 0.9 * corrente
 		o.visible = corrente > 0.01

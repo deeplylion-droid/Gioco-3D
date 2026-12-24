@@ -1,0 +1,319 @@
+class_name ArredoShow
+extends Node3D
+## Quello che riempie la vasca dello show: i sedili ribaltabili, il fondale di lenzuola cucite, le quinte di velluto, il
+## grigliato sul canale, il castello del seguipersona, le ringhiere, i vetri della galleria, il nido di altoparlanti.
+
+var zona: Node3D
+var _ferro: StandardMaterial3D
+
+
+func _ready() -> void:
+	_ferro = StandardMaterial3D.new()
+	_ferro.albedo_color = Color(0.13, 0.13, 0.15)
+	_ferro.metallic = 0.65
+	_ferro.roughness = 0.5
+	_sedili()
+	_fondale()
+	_quinte()
+	_grigliato()
+	_castello()
+	_ringhiere()
+	_vetri()
+	_nido()
+
+
+func _sedili() -> void:
+	var st := SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var plastica := StandardMaterial3D.new()
+	plastica.albedo_color = Color(0.60, 0.16, 0.13)
+	plastica.roughness = 0.42
+	# un sedile a guscio anni '90: seduta, schienale curvo, piantana
+	var fette := 8
+	var prof: Array[Vector2] = [Vector2(-0.24, 0.02), Vector2(-0.10, -0.012), Vector2(0.08, -0.018), Vector2(0.18, 0.02), Vector2(0.225, 0.12), Vector2(0.25, 0.30), Vector2(0.285, 0.42)]
+	var punto := func(i: int, k: int, sotto: float) -> Vector3:
+		var x := lerpf(-0.24, 0.24, float(k) / fette)
+		var c := 1.0 - pow(absf(x) / 0.24, 2.0)
+		var q: Vector2 = prof[i]
+		var bordo := 0.035 * (1.0 - c)
+		return Vector3(x * (1.0 - 0.10 * maxf(q.y - 0.1, 0.0) * 3.0), q.y + (bordo if i < 4 else 0.0) - sotto * (1.0 if i < 4 else 0.0), q.x - (bordo if i >= 4 else 0.0) + sotto * (1.0 if i >= 4 else 0.0))
+	for faccia in 2:
+		for i in prof.size() - 1:
+			for k in fette:
+				var g := 0.0 if faccia == 0 else 0.018
+				var a: Vector3 = punto.call(i, k, g)
+				var b: Vector3 = punto.call(i, k + 1, g)
+				var c: Vector3 = punto.call(i + 1, k + 1, g)
+				var d: Vector3 = punto.call(i + 1, k, g)
+				for v: Vector3 in ([a, c, b, a, d, c] if faccia == 0 else [a, b, c, a, c, d]):
+					st.add_vertex(v)
+	st.generate_normals()
+	st.set_material(plastica)
+	var mesh := st.commit()
+	var gambe := SurfaceTool.new()
+	gambe.begin(Mesh.PRIMITIVE_TRIANGLES)
+	for b: Array in [[Vector3(0.05, 0.42, 0.05), Vector3(0, -0.23, 0.02)], [Vector3(0.18, 0.02, 0.18), Vector3(0, -0.43, 0.02)], [Vector3(0.40, 0.03, 0.05), Vector3(0, -0.025, 0.02)]]:
+		var bm := BoxMesh.new()
+		bm.size = b[0]
+		gambe.append_from(bm, 0, Transform3D(Basis(), b[1]))
+	gambe.set_material(_ferro)
+	gambe.commit(mesh)
+	var posti := PubblicoCartone.sedili()
+	var mm := MultiMesh.new()
+	mm.transform_format = MultiMesh.TRANSFORM_3D
+	mm.mesh = mesh
+	mm.instance_count = posti.size()
+	var lista := []
+	var corpo := StaticBody3D.new()
+	corpo.name = "SediliCorpi"
+	corpo.collision_layer = Layers.WORLD
+	corpo.collision_mask = 0
+	add_child(corpo)
+	for i in posti.size():
+		var t := Transform3D(Basis(), posti[i]["pos"])
+		mm.set_instance_transform(i, t)
+		lista.append(t)
+	# una collisione per blocco di fila, non una per sedile
+	for f in StrutturaShow.FILE:
+		for lato: float in [-1.0, 1.0]:
+			var suoi := posti.filter(func(s): return s["fila"] == f and signf(s["pos"].x) == lato)
+			if suoi.is_empty():
+				continue
+			var x0 := INF
+			var x1 := -INF
+			for s in suoi:
+				x0 = minf(x0, s["pos"].x)
+				x1 = maxf(x1, s["pos"].x)
+			var p: Vector3 = suoi[0]["pos"]
+			Graybox.box_shape(corpo, Vector3(x1 - x0 + 0.5, 0.86, 0.45), Vector3((x0 + x1) * 0.5, p.y - 0.01, p.z + 0.03))
+	var mi := MultiMeshInstance3D.new()
+	mi.name = "Sedili"
+	mi.multimesh = mm
+	mi.set_meta(&"trasformazioni", lista)
+	add_child(mi)
+
+
+## La nave allegra su sei lenzuola cucite, appesa in fondo al palco: un telo con le pieghe.
+func _fondale() -> void:
+	var m := StandardMaterial3D.new()
+	m.albedo_texture = load("res://assets/show/fondale.jpg")
+	m.roughness = 0.95
+	m.metallic_specular = 0.15
+	m.cull_mode = BaseMaterial3D.CULL_DISABLED
+	m.backlight_enabled = true
+	m.backlight = Color(0.12, 0.11, 0.10)
+	var telo := _telo(14.6, 6.9, 0.10, 9.0, m)
+	telo.name = "Fondale"
+	telo.position = Vector3(0, StrutturaShow.PALCO + 0.04 + 3.45, -21.1)
+	add_child(telo)
+	var t := Graybox.cylinder(self, 0.04, 15.4, Vector3(0, StrutturaShow.PALCO + 0.04 + 6.9, -21.1), _ferro, "AstaFondale")
+	t.rotation_degrees.z = 90
+	for x: float in [-7.0, 0.0, 7.0]:
+		Graybox.cylinder(self, 0.012, StrutturaShow.ALTO - 7.24, Vector3(x, (StrutturaShow.ALTO + 7.24) * 0.5, -21.1), _ferro, "TiranteFondale")
+
+
+func _quinte() -> void:
+	var v := StandardMaterial3D.new()
+	v.albedo_texture = load("res://assets/show/velluto_col.jpg")
+	v.normal_enabled = true
+	v.normal_texture = load("res://assets/show/velluto_nrm.jpg")
+	v.albedo_color = Color(0.62, 0.07, 0.10)
+	v.uv1_scale = Vector3(1.2, 3.5, 1)
+	v.roughness = 0.85
+	v.rim_enabled = true
+	v.rim = 0.35
+	v.rim_tint = 0.8
+	v.cull_mode = BaseMaterial3D.CULL_DISABLED
+	for lato: float in [-1.0, 1.0]:
+		for k in 2:
+			var q := _telo(2.3 - k * 0.3, 6.85, 0.17, 16.0, v)
+			q.name = "Quinta"
+			q.position = Vector3(lato * (7.85 + k * 1.0), StrutturaShow.PALCO + 0.02 + 3.425, -14.6 - k * 2.6)
+			add_child(q)
+			var t := Graybox.cylinder(self, 0.035, 2.6, q.position + Vector3(0, 3.42, 0), _ferro, "AstaQuinta")
+			t.rotation_degrees.z = 90
+			Graybox.cylinder(self, 0.012, StrutturaShow.ALTO - q.position.y - 3.42, Vector3(q.position.x, (StrutturaShow.ALTO + q.position.y + 3.42) * 0.5, q.position.z), _ferro, "TiranteQuinta")
+	# la mantovana in alto
+	var m := _telo(18.0, 1.3, 0.13, 40.0, v)
+	m.name = "Mantovana"
+	m.position = Vector3(0, 7.2 - 0.63, -13.95)
+	add_child(m)
+
+
+## Un telo largo e alto così, con [param pieghe] pieghe profonde [param fondo] m, centrato nell'origine, che guarda +Z.
+func _telo(largo: float, alto: float, fondo: float, pieghe: float, mat: Material) -> MeshInstance3D:
+	var st := SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var nx := maxi(int(pieghe * 6.0), 30)
+	var ny := 8
+	var z := func(u: float, v: float) -> float:
+		var a := u * pieghe * TAU
+		return fondo * (0.35 + 0.65 * v) * (0.6 * sin(a + 0.7 * sin(a * 0.37 + 1.0)) + 0.25 * sin(a * 0.53 + v * 1.4))
+	for i in ny + 1:
+		for k in nx + 1:
+			var u := float(k) / nx
+			var v := float(i) / ny
+			var e := 0.002
+			var dx: float = (z.call(u + e, v) - z.call(u - e, v)) / (2.0 * e * largo)
+			st.set_normal(Vector3(-dx, 0.0, 1.0).normalized())
+			st.set_tangent(Plane(1, 0, 0, 1))
+			st.set_uv(Vector2(u, v))
+			st.add_vertex(Vector3((u - 0.5) * largo, (0.5 - v) * alto, z.call(u, v)))
+	for i in ny:
+		for k in nx:
+			var a := i * (nx + 1) + k
+			for j in [a, a + 1, a + nx + 2, a, a + nx + 2, a + nx + 1]:
+				st.add_index(j)
+	var mi := MeshInstance3D.new()
+	mi.mesh = st.commit()
+	mi.material_override = mat
+	return mi
+
+
+## Il grigliato sopra il canale di A: barre fitte, sotto si vede l'acqua (e lei che passa).
+func _grigliato() -> void:
+	var st := SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var barra := func(c: Vector3, s: Vector3):
+		var b := BoxMesh.new()
+		b.size = s
+		st.append_from(b, 0, Transform3D(Basis(), c))
+	var x := -15.15
+	while x < -4.45:
+		barra.call(Vector3(x, -0.018, 14.85), Vector3(0.008, 0.034, 3.48))
+		x += 0.075
+	for z: float in [13.12, 14.0, 14.85, 15.7, 16.58]:
+		barra.call(Vector3(-9.8, -0.03, z), Vector3(10.75, 0.05, 0.03))
+	for zz: float in [13.55, 14.4, 15.3, 16.15]:
+		barra.call(Vector3(-9.8, -0.01, zz), Vector3(10.75, 0.012, 0.008))
+	var mi := MeshInstance3D.new()
+	mi.name = "Grigliato"
+	mi.mesh = st.commit()
+	mi.material_override = _ferro
+	mi.set_meta(&"superficie", &"metallo")
+	add_child(mi)
+
+
+## Il castello di tubi in cima alla tribuna, col seguipersona e la cabina: dietro la lente una sagoma nera piccola.
+func _castello() -> void:
+	var c := LuciShow.CABINA
+	var y0 := StrutturaShow.FILA_H * 5.0
+	var y1 := StrutturaShow.FILA_H * 6.0
+	for x: float in [c.x - 1.05, c.x + 1.55]:
+		Graybox.cylinder(self, 0.035, 8.6 - y0, Vector3(x, (8.6 + y0) * 0.5, c.z - 0.45), _ferro, "MontanteCastello")
+		Graybox.cylinder(self, 0.035, 8.6 - y1, Vector3(x, (8.6 + y1) * 0.5, 25.75), _ferro, "MontanteCastello")
+	var piano := c.y - 1.1
+	Graybox.box(self, Vector3(2.72, 0.06, 3.15), Vector3(c.x + 0.25, piano, 24.25), _ferro, "PianoCastello")
+	for y: float in [4.2, piano + 0.95]:
+		for z: float in [c.z - 0.45, 25.75]:
+			var t := Graybox.cylinder(self, 0.024, 2.6, Vector3(c.x + 0.25, y, z), _ferro, "TraversoCastello")
+			t.rotation_degrees.z = 90
+	# il piede del faro
+	Graybox.cylinder(self, 0.03, 0.88, Vector3(c.x, piano + 0.03 + 0.44, c.z), _ferro, "PiedeFaro")
+	# il bambino col cubo: solo un'ombra dietro la lente
+	var nero := StandardMaterial3D.new()
+	nero.albedo_color = Color(0.004, 0.004, 0.006)
+	nero.roughness = 1.0
+	var s := Node3D.new()
+	s.name = "OmbraInCabina"
+	s.position = Vector3(c.x + 0.1, piano + 0.03, c.z + 1.25)
+	add_child(s)
+	Graybox.cylinder(s, 0.16, 0.72, Vector3(0, 0.36, 0), nero, "Corpo")
+	var t := MeshInstance3D.new()
+	var sm := SphereMesh.new()
+	sm.radius = 0.15
+	sm.height = 0.32
+	t.mesh = sm
+	t.material_override = nero
+	t.position = Vector3(0, 0.84, 0)
+	t.name = "Testa"
+	s.add_child(t)
+
+
+func _ringhiere() -> void:
+	# il parapetto fra il grigliato e il bacino di A, e quello del bordo verso ovest
+	for r: Array in [[Vector3(-15.1, 0, 13.0), Vector3(-9.65, 0, 13.0)]]:
+		var a: Vector3 = r[0]
+		var b: Vector3 = r[1]
+		var n := int(a.distance_to(b) / 1.3) + 1
+		for i in n + 1:
+			Graybox.cylinder(self, 0.022, 1.05, a.lerp(b, float(i) / n) + Vector3.UP * 0.525, _ferro, "Montante")
+		for y: float in [0.5, 1.05]:
+			var t := Graybox.cylinder(self, 0.022, a.distance_to(b), (a + b) * 0.5 + Vector3.UP * y, _ferro, "Corrimano")
+			t.rotation_degrees.z = 90
+
+
+func _vetri() -> void:
+	var v := StandardMaterial3D.new()
+	v.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	v.albedo_color = Color(0.10, 0.28, 0.27, 0.22)
+	v.roughness = 0.06
+	v.metallic_specular = 0.7
+	var c := StaticBody3D.new()
+	c.name = "Vetri"
+	c.collision_layer = Layers.WORLD
+	c.collision_mask = 0
+	add_child(c)
+	for f in StrutturaShow.FINESTRE:
+		var alto := StrutturaShow.FIN_Y1 - StrutturaShow.FIN_Y0
+		var q := Vector3(StrutturaShow.GX0 - 0.12, (StrutturaShow.FIN_Y1 + StrutturaShow.FIN_Y0) * 0.5, f)
+		var g := Graybox.box(c, Vector3(0.06, alto, StrutturaShow.FIN_L), q, v, "Vetro")
+		g.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		g.layers = WaterBody.POOL_INTERIOR_LAYER
+		Graybox.box_shape(c, Vector3(0.10, alto, StrutturaShow.FIN_L), q)
+		for s: float in [-1.0, 1.0]:
+			var a := Graybox.box(c, Vector3(0.10, 0.09, StrutturaShow.FIN_L), Vector3(StrutturaShow.GX0 - 0.03, q.y + s * (alto * 0.5 - 0.045), f), _ferro, "Cornice")
+			var b := Graybox.box(c, Vector3(0.10, alto, 0.09), Vector3(StrutturaShow.GX0 - 0.03, q.y, f + s * (StrutturaShow.FIN_L * 0.5 - 0.045)), _ferro, "Cornice")
+			a.layers = WaterBody.POOL_INTERIOR_LAYER
+			b.layers = WaterBody.POOL_INTERIOR_LAYER
+
+
+## Sul fondo della vasca, davanti alle finestre: una trentina di altoparlanti presi a tutta la nave, in tondo e in fila per
+## grandezza, coi fili pettinati. Ecco perché qui non suona più niente.
+func _nido() -> void:
+	var g := (load("res://assets/fiume_lento/altoparlante.glb") as PackedScene).instantiate() as Node3D
+	var sorgente: MeshInstance3D = null
+	for m in g.find_children("*", "MeshInstance3D", true, false):
+		sorgente = m
+		break
+	if sorgente == null:
+		g.free()
+		return
+	var b := CassaShow._ingombro(g)
+	var mm := MultiMesh.new()
+	mm.transform_format = MultiMesh.TRANSFORM_3D
+	mm.mesh = sorgente.mesh
+	var n := 32
+	mm.instance_count = n
+	var lista := []
+	var centro := Vector3(5.2, StrutturaShow.FONDO, 1.6)
+	for i in n:
+		var a := i * 2.399
+		var giro := 0.55 + 0.34 * sqrt(float(i)) 
+		var k := lerpf(0.42, 1.0, float(i) / n) / maxf(b.size.x, 0.01)
+		var dir := Vector3(cos(a), 0, sin(a))
+		var bas := Basis.looking_at(dir, Vector3.UP) * Basis(Vector3.RIGHT, deg_to_rad(-38.0))
+		bas = bas.scaled(Vector3.ONE * k)
+		var t := Transform3D(bas, centro + dir * giro)
+		# appoggiato: il punto più basso della scatola ruotata tocca il fondo (o quelli sotto)
+		var basso := INF
+		for j in 8:
+			basso = minf(basso, (t * (b.position + Vector3(b.size.x * (j & 1), b.size.y * ((j >> 1) & 1), b.size.z * ((j >> 2) & 1)))).y)
+		t.origin.y += StrutturaShow.FONDO - basso - 0.01
+		mm.set_instance_transform(i, t)
+		lista.append(t)
+	var mi := MultiMeshInstance3D.new()
+	mi.name = "Nido"
+	mi.multimesh = mm
+	mi.material_override = sorgente.get_active_material(0)
+	mi.layers = WaterBody.POOL_INTERIOR_LAYER
+	mi.set_meta(&"trasformazioni", lista)
+	add_child(mi)
+	g.free()
+	var l := OmniLight3D.new()
+	l.name = "LuceNido"
+	l.position = centro + Vector3(0, 2.0, 0)
+	l.light_color = Color(1.0, 0.62, 0.32)
+	l.light_energy = 1.1
+	l.omni_range = 5.0
+	add_child(l)

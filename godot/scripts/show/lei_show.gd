@@ -29,6 +29,7 @@ var _emersa := -1.0
 var _oriz := 0.0
 var _gira := 0.0
 var _clip := ""
+var _tentacoli: Array[MeshInstance3D] = []
 var _pos := Vector3.ZERO
 
 
@@ -50,6 +51,9 @@ func _ready() -> void:
 		if ap and not ap.has_animation_library(lib[0]) and ResourceLoader.exists(lib[1]):
 			ap.add_animation_library(lib[0], load(lib[1]))
 	corpo.visible = false
+	for m in corpo.find_children("*", "MeshInstance3D", true, false):
+		if String(m.name).to_lower().contains("tentacoli"):
+			_tentacoli.append(m)
 
 
 func clip(nome: String, fondi := 0.35, da_capo := false) -> float:
@@ -91,6 +95,9 @@ func _metti(delta: float) -> void:
 	corpo.visible = modo != Modo.VIA or _emersa > -0.85
 	if not corpo.visible:
 		return
+	# i tentacoli stanno sotto il pelo: fuori dalla camera del riflesso, se no si specchierebbero all'insù
+	for m in _tentacoli:
+		m.layers = WaterBody.POOL_INTERIOR_LAYER if _oriz < 0.5 else 1
 	# SU: in piedi, l'orlo della campana alla quota giusta. L'occhio sta 1,95 m sopra l'orlo.
 	var orlo := ReteShow.PELO - 1.95 * (1.0 - _emersa)
 	if not is_nan(quota) and modo == Modo.SU:

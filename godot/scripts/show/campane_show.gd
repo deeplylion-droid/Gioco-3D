@@ -129,7 +129,7 @@ func _colpo(litri: float, _p: Vector3, _d: Vector3, i: int) -> void:
 func suona(i: int) -> void:
 	if finita:
 		return
-	Audio.suona(StringName("campana_show_" + NOTE[i]), _tubi[i].global_position)
+	SuoniShow.suona("campana_" + NOTE[i], _tubi[i].global_position)
 	_dondola[i] = 0.25
 	suonata.emit(i)
 	if i == DO:

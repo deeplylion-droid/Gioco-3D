@@ -36,6 +36,8 @@ var campane: CampaneShow
 var galleggio: GalleggioShow
 var luci: LuciShow
 var regia: RegiaShow
+var arredo: ArredoShow
+var pubblico: PubblicoCartone
 var acque := {}
 var argano: ArganoShow
 var tappa: StringName = &""
@@ -106,6 +108,13 @@ func _ready() -> void:
 	luci.name = "jilly_luci"        # (escluso dal 40% delle luci bianche: luci_bianche.gd)
 	luci.zona = self
 	add_child(luci)
+	arredo = ArredoShow.new()
+	arredo.name = "Arredo"
+	arredo.zona = self
+	add_child(arredo)
+	pubblico = PubblicoCartone.new()
+	pubblico.name = "Pubblico"
+	add_child(pubblico)
 	regia = RegiaShow.new()
 	regia.name = "Regia"
 	regia.zona = self

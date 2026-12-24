@@ -114,7 +114,7 @@ func _spettacolo() -> void:
 	z.luci.segue = "punto"
 	z.luci.punto = Vector3(0, ReteShow.PELO, 7.4)
 	if not await _dopo(5.0, id): return
-	Audio.suona(&"show_rele", z.to_global(LuciShow.CABINA))
+	SuoniShow.suona("rele", z.to_global(LuciShow.CABINA))
 	z.luci.accendi_faro(2.2)
 	if not await _dopo(1.2, id): return
 	z.casse["A"].suona(true)
@@ -156,14 +156,14 @@ func _spettacolo() -> void:
 	# il nastro si strappa, una nota prima della fine
 	z.casse["B"].suona(false)
 	z.casse["B"].resta = 0.0
-	Audio.suona(&"show_nastro_strappa", z.casse["B"].global_position)
+	SuoniShow.suona("nastro_strappa", z.casse["B"].global_position)
 	if not await _dopo(0.8, id): return
 	if not await _va("s", 4.5, id): return
 	_su("aspetta_applauso", gente, 1.0, ReteShow.PELO + 0.35)
 	if not await _dopo(3.4, id): return
-	Audio.suona(&"show_applauso_due", z.to_global(Vector3(8.0, 1.0, 19.0)))
+	SuoniShow.suona("applauso_due", z.to_global(Vector3(8.0, 1.0, 19.0)))
 	if not await _dopo(1.6, id): return
-	Audio.suona(&"show_applauso_cinque", z.to_global(Vector3(3.0, 1.0, 20.0)))
+	SuoniShow.suona("applauso_cinque", z.to_global(Vector3(3.0, 1.0, 20.0)))
 	if not await _dopo(3.2, id): return
 	_su("ascolta", Vector3(-13, 0, 10), 1.0)
 	if not await _dopo(2.0, id): return
@@ -190,7 +190,7 @@ func argano() -> void:
 	var z = zona
 	var id := _apri_scena("argano")
 	z.raggiunta(&"isola")
-	Audio.suona(&"show_catena", z.argano.global_position)
+	SuoniShow.suona("catena", z.argano.global_position)
 	if not await _strada_o_attacco("A", 5.5, id): return
 	# stacca la cassa dal palo e se la stringe al petto
 	var cassa: Node3D = z.casse["A"]
@@ -198,7 +198,7 @@ func argano() -> void:
 	z.casse["A"].suona(true)
 	z.casse["A"].resta = 1.0
 	if not await _aspetta_o_attacco(1.3, id): return
-	Audio.suona(&"show_cavo_salta", cassa.global_position)
+	SuoniShow.suona("cavo_salta", cassa.global_position)
 	z.luci.segue = "lei"
 	_porta_cassa = true
 	# due giri attorno all'isola, sott'acqua, con la canzone che si affoga
@@ -214,7 +214,7 @@ func argano() -> void:
 	_su("abbraccia", Vector3.ZERO, 0.95)
 	z.acque["Vasca"].splash(z.to_global(z.rete.pos), 1.2)
 	if not await _aspetta_o_attacco(2.2, id): return
-	Audio.suona(&"show_gomma_stride", g.corpo.global_position)
+	SuoniShow.suona("gomma_stride", g.corpo.global_position)
 	var t := 0.0
 	while t < 3.4:
 		await get_tree().physics_frame
@@ -244,7 +244,7 @@ var _porta_cassa := false
 func _bang() -> void:
 	var g: GommoneShow = zona.gommoni[2]
 	g.stretta = 0.0
-	Audio.suona(&"show_scoppio", g.corpo.global_position)
+	SuoniShow.suona("scoppio", g.corpo.global_position)
 	zona.rete._canotto(2, ReteShow.Canotto.SCOPPIATO)
 	g.scoppia()
 	zona.acque["Vasca"].splash(g.corpo.global_position, 2.0)
@@ -306,7 +306,7 @@ func spina() -> void:
 	var z = zona
 	_id += 1
 	var id := _id
-	Audio.suona(&"show_rele", z.to_global(LuciShow.CABINA), 3.0, 0.8)
+	SuoniShow.suona("rele", z.to_global(LuciShow.CABINA), 3.0, 0.8)
 	z.luci.faro = 0.0
 	z.luci.corrente_a(0.0, 0.08)
 	if not await _dopo(1.6, id): return
@@ -314,7 +314,7 @@ func spina() -> void:
 	z.luci.segue = "giocatore"
 	z.luci._mira = z.rete.giocatore + Vector3.UP * 0.9
 	z.luci.faro = 1.0
-	Audio.suona(&"show_rele", z.to_global(LuciShow.CABINA), 0.0, 1.2)
+	SuoniShow.suona("rele", z.to_global(LuciShow.CABINA), 0.0, 1.2)
 
 
 # --- L'ultima nota ------------------------------------------------------------------------------------------------------
@@ -380,7 +380,7 @@ func _canta_coppia(id: int) -> void:
 	for i: int in CampaneShow.COPPIE[c.coppia]:
 		zona.lei.clip("dirige", 0.25, true)
 		zona.lei.guarda = VascaShow.POSTO_NOTE - zona.lei.dove
-		Audio.suona(StringName("canto_show_" + CampaneShow.NOTE[i]), zona.lei.occhio())
+		SuoniShow.suona("canto_" + CampaneShow.NOTE[i], zona.lei.occhio())
 		c._dondola[i] = maxf(c._dondola[i], 0.10)
 		_muto_t = 0.0
 		if not await _dopo(0.95, id): return
@@ -392,7 +392,7 @@ func _non_sa(id: int) -> void:
 	while id == _id and _note_vive:
 		for i in 2:
 			zona.lei.clip("dirige", 0.25, true)
-			Audio.suona(&"canto_show_do_sbagliato", zona.lei.occhio())
+			SuoniShow.suona("canto_do_sbagliato", zona.lei.occhio())
 			if not await _dopo(1.7, id): return
 			if not _note_vive: return
 		zona.lei.clip("ascolta", 0.5)
@@ -402,7 +402,7 @@ func _non_sa(id: int) -> void:
 func _su_coppia(n: int) -> void:
 	if not _note_vive:
 		return
-	Audio.suona(&"canto_show_gioia", zona.lei.occhio(), -4.0)
+	SuoniShow.suona("canto_gioia", zona.lei.occhio(), -4.0)
 	_alza(n + 1)
 	_id += 1
 	_canta_coppia(_id)
@@ -411,7 +411,7 @@ func _su_coppia(n: int) -> void:
 func _su_sbagliata() -> void:
 	if not _note_vive or zona.campane.coppia >= CampaneShow.COPPIE.size():
 		return
-	Audio.suona(&"canto_show_smorfia", zona.lei.occhio(), -3.0)
+	SuoniShow.suona("canto_smorfia", zona.lei.occhio(), -3.0)
 	_id += 1
 	_canta_coppia(_id)
 
@@ -428,13 +428,13 @@ func _su_ultima(intero: bool) -> void:
 	if not intero:
 		# chi va dritto al do: la botola si apre lo stesso, lei resta col numero a metà
 		if not await _dopo(0.5, id): return
-		Audio.suona(&"lei_urla", z.lei.occhio())
+		Audio.suona(&"lei_urlo", z.lei.occhio())
 		z.lei.clip("inseguimento/incombe")
 		z.chiudi_gioco()
 		return
 	z.lei.clip("ascolta", 0.3)
 	if not await _dopo(1.6, id): return
-	Audio.suona(&"canto_show_do", z.lei.occhio(), 2.0)
+	SuoniShow.suona("canto_do", z.lei.occhio(), 2.0)
 	if not await _dopo(2.2, id): return
 	z.chiudi_gioco()
 	# la riverenza più profonda, al pubblico
@@ -443,7 +443,7 @@ func _su_ultima(intero: bool) -> void:
 	z.luci.segue = "lei"
 	if not await _dopo(3.2, id): return
 	for k in 5:
-		Audio.suona(&"show_rele", z.to_global(Vector3(0, 8.0, 15.0 - k * 6.0)), -2.0)
+		SuoniShow.suona("rele", z.to_global(Vector3(0, 8.0, 15.0 - k * 6.0)), -2.0)
 		z.luci.corrente = 0.35 * (1.0 - (k + 1) / 5.0)
 		if not await _dopo(BATTITO, id): return
 	z.lei.guarda = z.rete.giocatore - z.lei.dove
@@ -523,4 +523,4 @@ func _nuota(id: int) -> void:
 	z.lei.emersa = -0.12
 	z.lei.guarda = Vector3.RIGHT
 	z.lei.clip("saluta", 0.5)
-	Audio.suona(&"canto_show_fine_giusta", z.lei.occhio())
+	SuoniShow.suona("canto_fine_giusta", z.lei.occhio())

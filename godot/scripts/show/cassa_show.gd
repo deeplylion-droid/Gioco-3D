@@ -83,7 +83,7 @@ static func _ingombro(n: Node3D) -> AABB:
 
 
 func suona(on: bool) -> void:
-	var f := "res://assets/show/sigla_%s.ogg" % nome.to_lower()
+	var f := "res://assets/show/suoni/sigla_%s.ogg" % nome.to_lower()
 	if on and ResourceLoader.exists(f):
 		_suono.stream = load(f)
 		_suono.play()
