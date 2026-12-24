@@ -243,7 +243,7 @@ func _process(delta: float) -> void:
 		var viva := _parte_viva()
 		var lume := LanternaViva.attuale.luce if LanternaViva.attuale else 1.0
 		# (l'acqua chiara non è una lampada: 0,12, prima 0,35. La sua sì, e batte con la tanica)
-		var e := lerpf(0.12, 0.95 * lume, clampf(viva * 1.6, 0.0, 1.0)) + (0.30 * (0.5 + 0.5 * sin(Time.get_ticks_msec() * 0.006)) if basso else 0.0)
+		var e := lerpf(0.12, 0.85 * lume, clampf(viva * 1.6, 0.0, 1.0)) + (0.30 * (0.5 + 0.5 * sin(Time.get_ticks_msec() * 0.006)) if basso else 0.0)
 		_water_mat.set_shader_parameter(&"emission_energy", e)
 		if _tacca_mat:
 			var vuoto := _shown <= 0.002
@@ -283,7 +283,7 @@ func _muovi_pelo(delta: float) -> void:
 func _verso_lei(delta: float) -> Vector3:
 	var voluto := 0.0
 	var dir := Vector3.ZERO
-	if tira and _parte_viva() > 0.02 and not (LanternaViva.attuale and LanternaViva.attuale.spenta):
+	if tira and _parte_viva() > 0.02 and not _spenta():
 		var lei := dove_lei()
 		if lei != Vector3.INF:
 			dir = lei - global_position
@@ -304,7 +304,7 @@ var _dir_lei := Vector3.ZERO
 
 
 func _spenta() -> bool:
-	return LanternaViva.attuale != null and LanternaViva.attuale.spenta
+	return LanternaViva.lei_sta_per_uscire()
 
 
 ## Dov'è la sua luce adesso, o INF se non c'è: la stessa fonte delle gocce sugli occhi. Il cervello di lei (autoload Lei)

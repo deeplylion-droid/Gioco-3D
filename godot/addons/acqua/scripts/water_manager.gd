@@ -3,8 +3,8 @@ extends Node
 ## Gestore globale dell'acqua (autoload "WaterManager").
 ##
 ## - aggiorna il tempo comune degli shader (`water_time`), cosi' script e shader restano sincronizzati;
-## - tiene la tabella delle masse d'acqua (`water_bodies_tex`): ogni WaterBody occupa 4 texel
-##   (rettangolo xz, livello, livello bagnato, colori del volume). Tutti i materiali che includono
+## - tiene la tabella delle masse d'acqua (`water_bodies_tex`): ogni WaterBody occupa 5 texel
+##   (rettangolo xz, livello, livello bagnato, colori del volume, pendenza). Tutti i materiali che includono
 ##   `water_common.gdshaderinc` la usano per caustiche, linea bagnata e sott'acqua;
 ## - tiene gli impatti delle gocce sui pavimenti (`water_drops_tex`) per i cerchi nelle pozzanghere;
 ## - gestisce il livello di qualita' (basso/medio/alto) e lo comunica agli altri nodi.
@@ -14,7 +14,7 @@ signal quality_changed(quality: int)
 enum Quality { LOW, MEDIUM, HIGH }
 
 const MAX_BODIES := 12
-const TEXELS_PER_BODY := 4
+const TEXELS_PER_BODY := 5
 const MAX_DROPS := 24
 const MAX_GLOWS := 4
 const TIME_ROLLOVER := 3600.0
@@ -307,7 +307,8 @@ func _update_glow_table() -> void:
 	for g in _glows:
 		if count >= MAX_GLOWS:
 			break
-		if not is_instance_valid(g) or not g.is_visible_in_tree():
+		# (al cambio di scena una luce può essere già fuori dall'albero: la sua posizione non esiste più)
+		if not is_instance_valid(g) or not g.is_inside_tree() or not g.is_visible_in_tree():
 			continue
 		var rows: Array = g.get_glow_rows() if g.has_method("get_glow_rows") else _glow_rows_for_light(g)
 		_glow_img.set_pixel(count * 2, 0, rows[0])

@@ -2229,6 +2229,46 @@
   "lufs": null,
   "lufs_max": -30.0
  },
+ "interfaccia/pausa_acqua_cala": {
+  "file": "res://audio/interfaccia/pausa_acqua_cala.ogg",
+  "canali": 1,
+  "durata": 0.9,
+  "loop": false,
+  "fonte": "sintesi",
+  "nota": "acqua che cala",
+  "lufs": -30.9,
+  "lufs_max": -25.0
+ },
+ "interfaccia/pausa_acqua_sale": {
+  "file": "res://audio/interfaccia/pausa_acqua_sale.ogg",
+  "canali": 1,
+  "durata": 0.75,
+  "loop": false,
+  "fonte": "sintesi",
+  "nota": "acqua che copre",
+  "lufs": -29.3,
+  "lufs_max": -25.0
+ },
+ "interfaccia/pausa_canto_a": {
+  "file": "res://audio/interfaccia/pausa_canto_a.ogg",
+  "canali": 2,
+  "durata": 14.018,
+  "loop": false,
+  "fonte": "sintesi",
+  "nota": "canto a bocca chiusa",
+  "lufs": -30.0,
+  "lufs_max": -25.8
+ },
+ "interfaccia/pausa_canto_b": {
+  "file": "res://audio/interfaccia/pausa_canto_b.ogg",
+  "canali": 2,
+  "durata": 12.24,
+  "loop": false,
+  "fonte": "sintesi",
+  "nota": "canto a bocca chiusa",
+  "lufs": -30.0,
+  "lufs_max": -22.6
+ },
  "interfaccia/ui_apri": {
   "file": "res://audio/interfaccia/ui_apri.ogg",
   "canali": 1,

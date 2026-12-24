@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dhfet4lv6lh2l"
-path="res://.godot/imported/pupazzo_Image_1.jpg-3d1af0b2736ade06cb34f746e4198971.ctex"
+path.s3tc="res://.godot/imported/pupazzo_Image_1.jpg-3d1af0b2736ade06cb34f746e4198971.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "fd42ccdb4b9cc6189ebe42fac1bb4aa8"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/fiume_stupore/pupazzo_Image_1.jpg"
-dest_files=["res://.godot/imported/pupazzo_Image_1.jpg-3d1af0b2736ade06cb34f746e4198971.ctex"]
+dest_files=["res://.godot/imported/pupazzo_Image_1.jpg-3d1af0b2736ade06cb34f746e4198971.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

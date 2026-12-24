@@ -199,6 +199,10 @@ func _costruisci() -> void:
 		giostra.casa = self
 		add_child(giostra)
 		await giostra.costruisci(_pausa)
+	# le cose delle altre squadre (innesti/LEGGIMI.md)
+	for passo: Callable in Innesti.passi(self, &"fiume"):
+		await _pausa()
+		passo.call()
 	costruita = true
 
 
@@ -1611,6 +1615,8 @@ func _bivi() -> void:
 			sp.set_meta(&"risveglio_ignora", true)
 			luci.append(sp)
 		_chiuse.append(nodi + luci)
+		if LUCI_GIOSTRA and i == 2:
+			(nodi[2] as Node3D).set_meta(&"cade", 0.0)
 	_aggiorna_chiuse(1.0)
 	# Bivio 3: la colonna che nasconde il disco a chi arriva (ci si gira dopo averla passata)
 	var p3 := fiume.get_node("Paratia3") as ParatiaFiume
@@ -1685,6 +1691,15 @@ func _aggiorna_chiuse(k: float) -> void:
 			var luce := c[3 + lato] as SpotLight3D
 			var aperta := par.a_destra == (lato == 1)
 			var y := float(ch.get_meta(&"y_chiusa")) + (2.3 if aperta else 0.0)
+			if ch.has_meta(&"cade") and y < ch.position.y and giostra and giostra.arrivi.attivi:
+				# la chiusa di destra del bivio 3 si sgancia e cade: 2,3 m in 0,7 s, in faccia a lui
+				var vc := float(ch.get_meta(&"cade")) + 9.8 * get_process_delta_time()
+				ch.position.y = maxf(y, ch.position.y - vc * get_process_delta_time())
+				ch.set_meta(&"cade", vc if ch.position.y > y else 0.0)
+				luce.light_energy = lerpf(luce.light_energy, 0.0, k)
+				if ch.position.y <= y:
+					giostra.arrivi.schianto(ch.global_position)
+				continue
 			ch.position.y = lerpf(ch.position.y, y, k)
 			luce.light_energy = lerpf(luce.light_energy, 2.5 if aperta else 0.0, k)
 			_suono_chiusa(ch, absf(ch.position.y - y) > CHIUSA_ARRIVATA, aperta)

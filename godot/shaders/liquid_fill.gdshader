@@ -51,9 +51,12 @@ void fragment() {
 	// le facce interne sono il pelo visto da sopra: più chiare
 	float interno = FRONT_FACING ? 0.0 : 1.0;
 	float taglio = 1.0 - abs(dot(normalize(NORMAL), normalize(VIEW)));
-	vec3 c = color.rgb * mix(1.0, 0.45, pow(taglio, 1.6)) * mix(0.62, 1.0, smoothstep(-0.075, 0.0, d));
+	vec3 c = color.rgb * mix(1.0, 0.20, pow(taglio, 1.35)) * mix(0.30, 1.0, smoothstep(-0.085, 0.0, d));
 	float pelo = smoothstep(-0.0065, -0.0005, d);
 	c = mix(c, min(color.rgb * 1.3 + 0.10, vec3(1.0)), pelo * 0.75);
+	// un filo di torbido che gira piano, come latte nell'acqua
+	float velo = sin(dentro_tubo.y * 95.0 + sin(dentro_tubo.x * 120.0 + tempo * 0.7) * 1.6 + tempo * 0.4) * 0.5 + 0.5;
+	c *= mix(0.80, 1.12, velo * (1.0 - pelo));
 	// bolle rade, tonde, che salgono: due file sfalsate intorno al tubo
 	float ang = atan(dentro_tubo.x, dentro_tubo.z) / TAU;
 	vec2 g = vec2(ang * 9.0, (dentro_tubo.y - tempo * 0.035) * 46.0);
