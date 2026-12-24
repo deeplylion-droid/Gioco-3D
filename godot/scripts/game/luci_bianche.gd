@@ -164,6 +164,11 @@ func _dimentica(i: int) -> void:
 var _id_geometrie: Array[int] = []
 
 
+## Tutte le luci del gioco raccolte finora (anche liberate: si controlla con is_instance_valid). Solo da leggere.
+func luci() -> Array[Light3D]:
+	return _luci
+
+
 ## Prima del disegno: le bianche a base × fattore.
 func applica() -> void:
 	if not _base_luci.is_empty() or not _base_materiali.is_empty() or not _base_gi.is_empty():
@@ -173,10 +178,11 @@ func applica() -> void:
 		if not is_instance_valid(l):
 			_luci.remove_at(i)
 			continue
-		if not is_bianca(l.light_color) or _esclusa(l) or _nome_colorato(l.name):
+		var f := _fattore_di(l)
+		if is_equal_approx(f, 1.0):
 			continue
 		_base_luci.append([l, l.light_energy])
-		l.light_energy *= fattore
+		l.light_energy *= f
 	for i in range(_materiali.size() - 1, -1, -1):
 		var m := _materiali[i]
 		if m == null:
@@ -190,6 +196,23 @@ func applica() -> void:
 		if d:
 			_base_gi.append([d, d.energy])
 			d.energy *= fattore
+
+
+## Per quanto si moltiplica la luce [param l]: le bianche delle lampade per [member fattore]; quelle della regia (la meta
+## "ruolo_luce" di RegiaLuce) per il guadagno del loro ruolo nella scheda di adesso, e solo le pratiche, le lampade che si
+## vedono, anche per [member fattore]. Con la meta "luce_piena" (i fulmini) non si tocca.
+func _fattore_di(l: Light3D) -> float:
+	if l.has_meta(&"luce_piena"):
+		return 1.0
+	var f := 1.0
+	if l.has_meta(&"ruolo_luce"):
+		var r: StringName = l.get_meta(&"ruolo_luce")
+		f = RegiaLuce.guadagno(r)
+		if r != &"pratica":
+			return f
+	if not is_bianca(l.light_color) or _esclusa(l) or _nome_colorato(l.name):
+		return f
+	return f * fattore
 
 
 ## Dopo il disegno: le basi (gli script trovano sempre i loro valori).

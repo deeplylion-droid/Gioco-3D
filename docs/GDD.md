@@ -832,3 +832,33 @@ Le build dopo non si cominciano senza le sue risposte: la storia (squalo nel fiu
   - **la rastrelliera dello stanzino**: i due salvagenti sono legati al gancio vicino con un cordino nero che passa nel buco (i ganci sono troppo stretti per infilarli), 15 cm più in basso di prima e appoggiati ai montanti; lo zaino-pompa è appeso per il manico al gancio accanto al montante centrale, col corpo fra il telaio e il muro.
 - **Ordine**: le tre build una dopo l'altra, poi l'allungamento verso le due ore.
 - **Restano dell'utente**, perché escono dal gioco: la prova con persone nuove, il testo da dichiarare a Steam (c'è la bozza) e chi registra la voce dello spot, che per ora resta sintetica.
+
+## Il mandato del 24 dicembre: la build di stupore
+
+Parole dell'utente (24 dicembre, 19:26 UTC): «Ti ho risposto nel tuo questionario, ma in più mi sento di dirti un'altra cosa. […] Voglio che tu parti a pieno regime, voglio che crei agenti, voglio che diventi un visionario, devi impazzire, vai a pieno regime e questo gioco me lo devi potenziare visivamente, graficamente, dammi più ambientazione, più grafica, più shader, ragiona tu col tuo cervello, deve essere un'esperienza horror, meravigliosa, dove il ritmo manca, spazia, libera la tua immaginazione, deve essere horror, deve fare paura, dobbiamo competere con Resident Evil Requiem. L'ultimo Resident Evil deve essere strapauroso, devi potenziare i personaggi, devi renderli più inquietanti, devi potenziare le meccaniche, raffinarle, pulirle, lucidarle alla perfezione. Deve stupire di più dal menu fino in poi. Il menu inventa, crea, spazia, devi renderlo unico, memorabile. Ogni parte del gioco, specialmente l'inizio, deve essere speciale e spettacolare. Devi andare, crea 25 agenti per volta, vai, spazia, fai del tuo meglio, impazzisci. Devi fare di tutto e di più, stupiscimi, io devo rimanere a bocca aperta, devi allucinare. E questo gioco deve venire meraviglioso e stupendo. È super horror.»
+
+**Come lo intende il coordinatore.** Delega creativa piena su grafica, atmosfera, personaggi, meccaniche, ritmo, menu e inizio: per questo lavoro le scelte le fa lui, le scrive e le dice all'utente a cose fatte. Restano com'erano: niente si cancella (quello che esce va in `scartati/`, o resta dietro un interruttore), repository pubblico senza segreti, all'utente solo immagini vere del gioco, posizionamento e collaudo prima di ogni build, scritte nel mondo solo a disegni, nessuna violenza sui bambini, niente torcia. Resident Evil è il metro della qualità, non un modello da copiare.
+
+**Risposte alla pagina «Allungare il capitolo 1»** (https://claude.ai/artifact/T2ncfRU1FxmscFtQovLviq, 24 dicembre, 19:23-19:24 UTC), tutte senza note:
+
+| Voce | Risposta |
+|---|---|
+| Le rapide | A, dopo la sala pompe |
+| L'agnellino si vede | sì |
+| Lo show, prima e seconda parte | tutte e due insieme |
+| I disegni falsi | sì |
+| La tessera e il deposito | sì |
+| La stazione prima del portello | sì |
+| La torre con gli scarichi | sì |
+| La morte col suo viso | sì |
+| In che ordine | tutto insieme |
+
+**Due build, da un canone solo.** La **0.7.0** rende perfetti i primi ventun minuti (menu, spot, risveglio, interni, sala, piscina, sala pompe) e ripara quello che vale per tutto il gioco (luce, neri, silenzi, getto, morti, viso di lei, peso in memoria). La **0.8.0** porta il capitolo verso le due ore con le sette zone nuove tutte insieme, come ha risposto lui.
+
+**Dove sono le decisioni.** Il canone (frase del gioco, tema, atti, motivi, limiti, regole tecniche) è in `docs/visione/DECISIONI.md`; il progetto di ogni reparto in `docs/visione/reparti/`; quello che ogni squadra ha fatto davvero, con le scelte approvate che cambia e come si torna indietro, in `docs/visione/consegne/`. La tabella qui sotto si completa a ogni build.
+
+| Scelta di prima | Cosa cambia | Come si torna indietro |
+|---|---|---|
+| Qualità scelta da sola al primo avvio (4 novembre, A) | si misura su tre punti pesanti del gioco e può scendere di un gradino anche dopo, quando non si nota | `Termostato.attivo = false`, e una voce nelle opzioni |
+| Ordini dei checkpoint 1, 2, 3… | diventano 10, 20, 30… per far posto alle zone nuove; i salvataggi vecchi si convertono da soli | `SAVE_VERSION` 1 si legge ancora |
+| Calibrazione della luminosità tolta dal primo avvio (7 novembre) | resta tolta; il «rito» del menu nuovo si trova solo nelle Opzioni | niente da rimettere |

@@ -19,6 +19,8 @@ const ANIMAZIONI_INSEGUIMENTO := "res://assets/models/medusa/medusa_inseguimento
 @export var osso_occhio := "occhio"
 ## Quanto l'occhio può girarsi dalla posa per seguirti (gradi).
 @export var angolo_occhio := 15.0
+## Finché è bambola: l'occhio segue il punto dov'eri due secondi prima, e si ferma appena la inquadri (jilly-mente, 3).
+@export var sguardo_in_ritardo := false
 ## Aggiunge all'AnimationPlayer le animazioni dell'inseguimento ("inseguimento/sale_dall_acqua",
 ## "inseguimento/incombe", "inseguimento/presa", ...): vedi tools/blender/medusa_inseguimento.py.
 @export var animazioni_inseguimento := false
@@ -150,7 +152,7 @@ func _process(delta: float) -> void:
 		return
 	var p := GameState.player
 	if p and is_instance_valid(p):
-		_bersaglio.global_position = p.camera.global_position
+		_bersaglio.global_position = Lei.sguardo(self, p.camera.global_position)
 
 
 ## L'asse dell'osso (0 x, 1 y, 2 z) più allineato a [param dir], e il verso (+1 o -1).

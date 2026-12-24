@@ -1,0 +1,14 @@
+[remap]
+
+importer="glsl"
+type="RDShaderFile"
+uid="uid://dgemtjpn7vhw2"
+path="res://.godot/imported/lut_viva.glsl-894c4461e4d46d645e7bfaf906d2ce5a.res"
+
+[deps]
+
+source_file="res://addons/grafica/lente/lut_viva.glsl"
+dest_files=["res://.godot/imported/lut_viva.glsl-894c4461e4d46d645e7bfaf906d2ce5a.res"]
+
+[params]
+

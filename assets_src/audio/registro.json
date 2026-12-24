@@ -1669,6 +1669,66 @@
   "lufs": -23.6,
   "lufs_max": -19.0
  },
+ "interfaccia/cera_01": {
+  "file": "res://audio/interfaccia/cera_01.ogg",
+  "canali": 1,
+  "durata": 0.456,
+  "loop": false,
+  "fonte": "sintesi",
+  "nota": "pastello a cera",
+  "lufs": null,
+  "lufs_max": -30.0
+ },
+ "interfaccia/cera_02": {
+  "file": "res://audio/interfaccia/cera_02.ogg",
+  "canali": 1,
+  "durata": 0.395,
+  "loop": false,
+  "fonte": "sintesi",
+  "nota": "pastello a cera",
+  "lufs": null,
+  "lufs_max": -30.0
+ },
+ "interfaccia/cera_03": {
+  "file": "res://audio/interfaccia/cera_03.ogg",
+  "canali": 1,
+  "durata": 0.406,
+  "loop": false,
+  "fonte": "sintesi",
+  "nota": "pastello a cera",
+  "lufs": null,
+  "lufs_max": -30.0
+ },
+ "interfaccia/cera_04": {
+  "file": "res://audio/interfaccia/cera_04.ogg",
+  "canali": 1,
+  "durata": 0.456,
+  "loop": false,
+  "fonte": "sintesi",
+  "nota": "pastello a cera",
+  "lufs": null,
+  "lufs_max": -30.0
+ },
+ "interfaccia/cera_05": {
+  "file": "res://audio/interfaccia/cera_05.ogg",
+  "canali": 1,
+  "durata": 0.42,
+  "loop": false,
+  "fonte": "sintesi",
+  "nota": "pastello a cera",
+  "lufs": null,
+  "lufs_max": -30.0
+ },
+ "interfaccia/cera_06": {
+  "file": "res://audio/interfaccia/cera_06.ogg",
+  "canali": 1,
+  "durata": 0.403,
+  "loop": false,
+  "fonte": "sintesi",
+  "nota": "pastello a cera",
+  "lufs": null,
+  "lufs_max": -30.0
+ },
  "interfaccia/ui_apri": {
   "file": "res://audio/interfaccia/ui_apri.ogg",
   "canali": 1,
@@ -1708,6 +1768,56 @@
   "nota": "tick_002",
   "lufs": null,
   "lufs_max": -28.0
+ },
+ "interfaccia/ui_fuoco_01": {
+  "file": "res://audio/interfaccia/ui_fuoco_01.ogg",
+  "canali": 1,
+  "durata": 0.16,
+  "loop": false,
+  "fonte": "sintesi",
+  "nota": "relè e smalto",
+  "lufs": null,
+  "lufs_max": -31.0
+ },
+ "interfaccia/ui_fuoco_02": {
+  "file": "res://audio/interfaccia/ui_fuoco_02.ogg",
+  "canali": 1,
+  "durata": 0.16,
+  "loop": false,
+  "fonte": "sintesi",
+  "nota": "relè e smalto",
+  "lufs": null,
+  "lufs_max": -31.0
+ },
+ "interfaccia/ui_fuoco_03": {
+  "file": "res://audio/interfaccia/ui_fuoco_03.ogg",
+  "canali": 1,
+  "durata": 0.16,
+  "loop": false,
+  "fonte": "sintesi",
+  "nota": "relè e smalto",
+  "lufs": null,
+  "lufs_max": -31.0
+ },
+ "interfaccia/ui_fuoco_04": {
+  "file": "res://audio/interfaccia/ui_fuoco_04.ogg",
+  "canali": 1,
+  "durata": 0.16,
+  "loop": false,
+  "fonte": "sintesi",
+  "nota": "relè e smalto",
+  "lufs": null,
+  "lufs_max": -31.0
+ },
+ "interfaccia/ui_fuoco_05": {
+  "file": "res://audio/interfaccia/ui_fuoco_05.ogg",
+  "canali": 1,
+  "durata": 0.16,
+  "loop": false,
+  "fonte": "sintesi",
+  "nota": "relè e smalto",
+  "lufs": null,
+  "lufs_max": -31.0
  },
  "interfaccia/ui_pausa": {
   "file": "res://audio/interfaccia/ui_pausa.ogg",
