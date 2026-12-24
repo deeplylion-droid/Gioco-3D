@@ -458,6 +458,11 @@ func _vesti() -> void:
 			m.set_shader_parameter(&"tinta", b.albedo_texture)
 			m.set_shader_parameter(&"orm", b.metallic_texture if b.metallic_texture else b.roughness_texture)
 			m.set_shader_parameter(&"rilievo", b.normal_texture)
+		else:
+			# (il materiale delle Superfici)
+			m.set_shader_parameter(&"liscio", 1.0)
+			if prima is ShaderMaterial and (prima as ShaderMaterial).get_shader_parameter(&"tinta") is Color:
+				m.set_shader_parameter(&"vernice", (prima as ShaderMaterial).get_shader_parameter(&"tinta"))
 		_ferro.set_surface_override_material(i, m)
 		_m_ferro.append(m)
 	_m_vetro = ShaderMaterial.new()

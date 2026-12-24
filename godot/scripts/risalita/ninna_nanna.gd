@@ -16,13 +16,13 @@ signal presa
 enum Fase { ATTESA, SPECCHIO, ARRIVA, MANO, CULLA, COLPETTI, COPERTA, VA_VIA, PRESA, FINITA }
 
 ## Quando comincia ogni fase (s dall'arrivo della corrente ferma, o dall'ultima volta che ha ricominciato).
-const T_ARRIVA := 2.6
-const T_MANO := 8.0
-const T_CULLA := 10.5
-const T_COLPETTI := 14.0
-const T_COPERTA := 16.2
-const T_VIA := 19.4
-const T_FINE := 23.0
+const T_ARRIVA := 1.4
+const T_MANO := 4.6
+const T_CULLA := 6.0
+const T_COLPETTI := 8.2
+const T_COPERTA := 9.9
+const T_VIA := 11.8
+const T_FINE := 13.5
 ## La veglia: gradi al secondo dello sguardo che non contano, quanto sale per grado, quanto scende da sola, quanto pesa uno
 ## spruzzo; a che punto ti cerca con la pupilla e a che punto ricomincia.
 const GRADI_LIBERI := 8.0
@@ -32,6 +32,9 @@ const SPRUZZO := 0.6
 const CERCA := 0.35
 const SVEGLIO := 0.7
 const VOLTE := 2
+## Il tetto (s dalla corrente ferma): qualunque cosa faccia il giocatore, la ciambella riparte. Le ninne nanne in più ci stanno
+## dentro; la mano che chiude gli occhi ha i suoi secondi (T_CHIUDE e il nero) e poi, dalla volta dopo, non si ferma più.
+const TETTO := 15.0
 ## La presa: dopo quanto la mano ti chiude gli occhi (s).
 const T_CHIUDE := 1.5
 const ROSA := Color(1.0, 0.36, 0.66)
@@ -47,6 +50,9 @@ var veglia := 0.0
 ## Quante volte ha ricominciato in questo passaggio.
 var volta := 0
 var t := 0.0
+## Da quanto è ferma la corrente, e se ti ha già ripreso una volta (allora la volta dopo si passa comunque).
+var da_ferma := 0.0
+var gia_presa := false
 
 var lei: MedusaAffacciata
 var _braccio: BraccioDiLei
@@ -84,7 +90,7 @@ func prepara() -> void:
 	_telo_mat = m
 	fiume.get_node(^"Ciambella").add_child(_telo)
 	_telo.visible = false
-	fiume.fermate.append({"id": &"ninna", "tratto": &"Uscita", "s": GalleriaNanna.FERMATA_S, "durata": -1.0, "giri": 99})
+	fiume.fermate.append({"id": &"ninna", "tratto": &"Uscita", "s": GalleriaNanna.FERMATA_S, "durata": TETTO + 5.0, "giri": 99})   # (paracadute: la corrente riparte anche se la scena si inceppa)
 	fiume.fermata.connect(_su_fermata)
 	fiume.salito.connect(func() -> void:
 		_telo.visible = true
@@ -140,7 +146,7 @@ func _process(_delta: float) -> void:
 func _su_fermata(id: StringName, inizio: bool) -> void:
 	if id != &"ninna" or not inizio:
 		return
-	if not attiva or fase == Fase.FINITA:
+	if not attiva or fase == Fase.FINITA or gia_presa:
 		fiume.riparti_dalla_fermata.call_deferred()
 		return
 	_crea_lei()
@@ -149,6 +155,7 @@ func _su_fermata(id: StringName, inizio: bool) -> void:
 	_suonati.clear()
 	_vai(Fase.SPECCHIO)
 	t = 0.0
+	da_ferma = 0.0
 	acqua.calma_in = 2.0
 	acqua.calma_voluta = 1.0
 	if casa.giostra:
@@ -201,11 +208,15 @@ func _physics_process(delta: float) -> void:
 		return
 	var p := fiume.giocatore
 	t += delta
+	da_ferma += delta
+	if fase != Fase.PRESA and da_ferma >= TETTO:
+		_finisci()
+		return
 	_guarda_lo_sguardo(p, delta)
 	# la corrente, per due secondi, va all'indietro
 	if fase == Fase.SPECCHIO and volta == 0 and t < 2.0:
 		fiume.s -= 0.10 * delta * sin(PI * t / 2.0)
-	if not _sdraiato and (Input.is_action_just_pressed(&"crouch") or t > 5.0):
+	if not _sdraiato and (Input.is_action_just_pressed(&"crouch") or t > 2.2):
 		_sdraiati(p)
 	if fase != Fase.PRESA:
 		var nuova := Fase.SPECCHIO
@@ -256,7 +267,7 @@ func _guarda_lo_sguardo(p: Player, delta: float) -> void:
 	var gradi := rad_to_deg(Vector2(angle_difference(_yaw, p.yaw), p.pitch - _pitch).length()) / maxf(delta, 0.0001)
 	_yaw = p.yaw
 	_pitch = p.pitch
-	if fase == Fase.PRESA or fase == Fase.VA_VIA or not _conto_sguardo or t < T_ARRIVA + 1.5:
+	if fase == Fase.PRESA or fase == Fase.VA_VIA or not _conto_sguardo or t < T_ARRIVA + 0.8:
 		veglia = maxf(0.0, veglia - SCENDE * delta)
 		return
 	veglia += maxf(0.0, gradi - GRADI_LIBERI) / GRADI_PIENI * delta * 1.6
@@ -277,7 +288,7 @@ func _se_ne_accorge() -> void:
 		return
 	volta += 1
 	# (la mano si ferma a mezz'aria, un respiro di silenzio, poi da capo)
-	t = T_ARRIVA + 1.8
+	t = T_ARRIVA + 1.6
 	_suonati.erase("canto")
 	_suonati.erase("colpetti")
 	_suonati.erase("mano")
@@ -288,6 +299,7 @@ func _se_ne_accorge() -> void:
 func _prendi() -> void:
 	_vai(Fase.PRESA)
 	t = 0.0
+	gia_presa = true
 	presa.emit()
 	var velo := Dissolvenza.di(get_tree())
 	# un secondo di silenzio con la mano ferma; poi scende
@@ -372,9 +384,9 @@ func _metti_la_luce(delta: float) -> void:
 
 func _metti_lei(delta: float, p: Player) -> void:
 	var fuori := fase in [Fase.MANO, Fase.CULLA, Fase.COLPETTI, Fase.COPERTA, Fase.PRESA]
-	if t > T_MANO - 1.6 and fase == Fase.ARRIVA:
+	if t > T_MANO - 1.3 and fase == Fase.ARRIVA:
 		fuori = true
-	_emersa = move_toward(_emersa, 1.0 if fuori else 0.0, delta / (1.8 if fase != Fase.PRESA else 0.3))
+	_emersa = move_toward(_emersa, 1.0 if fuori else 0.0, delta / (1.3 if fase != Fase.PRESA else 0.3))
 	lei.visible = _emersa > 0.001
 	var posto := _posto_lei()
 	var e := smoothstep(0.0, 1.0, _emersa)
@@ -390,12 +402,12 @@ func _metti_lei(delta: float, p: Player) -> void:
 	var b := _base()
 	var occhi := p.get_eye_position()
 	var voglio := 1.0 if fuori and _emersa > 0.55 else 0.0
-	_mano = move_toward(_mano, voglio, delta / 1.3)
+	_mano = move_toward(_mano, voglio, delta / 0.9)
 	var m := smoothstep(0.0, 1.0, _mano)
 	var avanti := -b.basis.z
 	var destra := b.basis.x
 	var fronte := occhi + avanti * 0.21 + Vector3.UP * 0.16
-	var sulla_fronte := fronte + destra * (0.26 - 0.15 * smoothstep(T_MANO + 0.6, T_CULLA + 0.8, t)
+	var sulla_fronte := fronte + destra * (0.26 - 0.15 * smoothstep(T_MANO + 0.4, T_CULLA + 0.6, t)
 			+ 0.035 * sin((t - T_CULLA) * TAU * 0.35))
 	var sul_petto := b * Vector3(0.20, 0.50 + 0.07 * _colpetto, -0.30)
 	var al_telo := b * Vector3(0.16, lerpf(0.52, 0.47, _su), lerpf(-0.62, 0.02, _su))
@@ -435,7 +447,7 @@ const ALTA := 0.94
 
 func _metti_il_telo(delta: float) -> void:
 	if fase == Fase.COPERTA:
-		_su = move_toward(_su, 1.0, delta / 1.9)
+		_su = move_toward(_su, 1.0, delta / 1.5)
 	_onda = sin(PI * _su)
 	_forma(smoothstep(0.0, 1.0, _su), _onda * 0.6)
 	_telo_mat.emission_energy_multiplier = 0.30

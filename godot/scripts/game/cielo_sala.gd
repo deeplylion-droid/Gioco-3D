@@ -21,7 +21,7 @@ const TURCHESE: PackedVector3Array = [Vector3(-20.05, 8.92, 10.8), Vector3(-18.2
 const R_ROSSO := 0.86
 const R_TURCHESE := 0.62
 ## x, z, giro (gradi). Fuori dalla strada della spiaggia (z -12,75) e da quella del portone.
-const PALME := [[-7.2, -16.4, 20.0], [9.8, -16.6, 140.0], [13.6, 10.0, 250.0], [-4.6, 16.6, 75.0]]
+const PALME := [[-8.0, -17.2, 20.0], [9.8, -16.6, 140.0], [13.6, 10.0, 250.0], [-7.5, 16.5, 75.0]]
 const PALMA_SCALA := 1.2
 ## La quinta, caduta: dal bordo est, con la chioma dentro la piscina.
 const CADUTA := Vector3(10.35, 0.42, -10.6)
@@ -109,7 +109,11 @@ func _palme() -> void:
 		_palma("palma_%d" % i, mesh, m, Transform3D(Basis(Vector3.UP, deg_to_rad(p[2])).scaled(Vector3.ONE * PALMA_SCALA), Vector3(p[0], 0.0, p[1])), true)
 	# caduta: il vaso di fianco a terra, il tronco sul bordo, la chioma giù nella piscina
 	var b := Basis(Vector3.UP, deg_to_rad(4.0)) * Basis(Vector3.BACK, deg_to_rad(94.0))
-	palma_caduta = _palma("palma_caduta", mesh, m, Transform3D(b.scaled(Vector3.ONE * PALMA_SCALA), CADUTA), false)
+	if OrdineSala.gioco:
+		palma_caduta = _palma("palma_caduta", mesh, m, Transform3D(b.scaled(Vector3.ONE * PALMA_SCALA), CADUTA), false)
+	else:
+		# (finché l'ordine è spento sta in piedi: caduta ingombrava la strada della spiaggia; da rivedere nella 0.8.0)
+		palma_caduta = _palma("palma_4", mesh, m, Transform3D(Basis(Vector3.UP, 0.4).scaled(Vector3.ONE * PALMA_SCALA), OrdineSala.PALMA_DRITTA), true)
 
 
 func _palma(nome: String, mesh: Mesh, m: Material, dove: Transform3D, dritta: bool) -> MeshInstance3D:
