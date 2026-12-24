@@ -75,6 +75,7 @@ extends Node3D
 
 var _vis: Node3D
 var _modello: Node3D
+var _mani: Array[Node3D] = []
 
 
 func _ready() -> void:
@@ -95,6 +96,7 @@ func _rebuild() -> void:
 		return
 	if is_instance_valid(_vis):
 		_vis.free()
+	_mani.clear()
 	_vis = Node3D.new()
 	_vis.name = "Modelli"
 	add_child(_vis, false, Node.INTERNAL_MODE_FRONT)
@@ -106,6 +108,14 @@ func _rebuild() -> void:
 	_add_hand(right_hand_scene, right_hand_position, right_hand_rotation, right_hand_mirror)
 	_add_hand(left_hand_scene, left_hand_position, left_hand_rotation, left_hand_mirror)
 	_set_layers(_vis)
+	_avvicina(_vis)
+
+
+## Le mani fuse sulla lancia (0.6.1): il corpo nuovo (Corpo) le nasconde e ci mette le sue.
+func mostra_mani(si: bool) -> void:
+	for m in _mani:
+		if is_instance_valid(m):
+			m.visible = si
 
 
 func _add_hand(scene: PackedScene, pos: Vector3, rot_deg: Vector3, mirror: bool) -> void:
@@ -117,8 +127,11 @@ func _add_hand(scene: PackedScene, pos: Vector3, rot_deg: Vector3, mirror: bool)
 		b = Basis.from_scale(Vector3(-1, 1, 1)) * b
 	h.transform = Transform3D(b, pos)
 	_vis.add_child(h)
+	_mani.append(h)
 	if mani_col_materiale_del_modello:
 		_materiale_del_modello(h)
+	if scene == right_hand_scene and not Engine.is_editor_hint():
+		Cerotti.su(h)          # quelli che ti ha messo lei, uno per presa
 
 
 func _materiale_del_modello(mano: Node3D) -> void:
@@ -153,6 +166,38 @@ static func _tinta(c: Color) -> ImageTexture:
 	var img := Image.create(4, 4, false, Image.FORMAT_RGBA8)
 	img.fill(c)
 	return ImageTexture.create_from_image(img)
+
+
+## Quanto la lancia e le braccia sono schiacciate verso l'occhio nella profondità: non bucano i muri. Dev'essere lo stesso
+## valore per lancia, tubicino e mani (clip_vicino degli shader in shaders/corpo), se no si coprono nell'ordine sbagliato.
+const CLIP_VICINO := 0.35
+
+
+## I materiali della lancia con la profondità schiacciata (una copia sola per materiale, usata anche dal riscaldamento).
+static var _vicini := {}
+
+
+static func materiale_vicino(m: Material) -> Material:
+	var b := m as BaseMaterial3D
+	if b == null or b.use_z_clip_scale:
+		return m
+	if not _vicini.has(b):
+		var d := b.duplicate() as BaseMaterial3D
+		d.use_z_clip_scale = true
+		d.z_clip_scale = CLIP_VICINO
+		_vicini[b] = d
+	return _vicini[b]
+
+
+func _avvicina(n: Node) -> void:
+	for q in n.find_children("*", "MeshInstance3D", true, false):
+		var mi := q as MeshInstance3D
+		if mi.mesh == null:
+			continue
+		for k in mi.mesh.get_surface_count():
+			var m := mi.get_active_material(k)
+			if m:
+				mi.set_surface_override_material(k, materiale_vicino(m))
 
 
 ## Il viewmodel sta sul livello di rendering 2 ("viewmodel") e non fa ombre strane.

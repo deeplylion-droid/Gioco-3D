@@ -47,6 +47,8 @@ var ultimo_evento := ""
 var fondo: FondoScivolo
 var anello: AnelloMare
 var ombrello: OmbrelloLei
+## La foto ricordo (il flash alla fine dell'anello).
+var foto: FotoRicordo
 var hitbox: WaterHitbox
 ## Di spalle (intervento 5): falso, si resta girati in avanti e lei non affonda.
 @export var spalle := true
@@ -549,6 +551,7 @@ func _su_tratto(d: Dictionary) -> void:
 				_in_faccia = 0.0
 		"flash":
 			corsa.flash()
+			_fotografa()
 			Audio.suona(&"torcia_accesa", null, 4.0, 1.7)
 	evento.emit(ultimo_evento, d)
 
@@ -627,6 +630,19 @@ func _getto_in_faccia(litri: float, _p: Vector3, _d: Vector3) -> void:
 		corda.colpo(CordaLei.GETTO)
 		binario.v += 2.0
 		Audio.suona(&"lei_insegue_respinta", hitbox.global_position, 0.0, 1.1)
+
+
+## Si scatta sotto il bianco del flash: il fotogramma lungo non si vede.
+func _fotografa() -> void:
+	var p := GameState.player
+	if p == null or not is_instance_valid(p) or DisplayServer.get_name() == "headless":
+		return
+	if foto == null:
+		foto = FotoRicordo.new()
+		foto.name = "FotoRicordo"
+		add_child(foto)
+	foto.ricorda(p, binario, corda.distanza)
+	foto.scatta()
 
 
 ## Fuori dal moncone: cadi di schiena, e lei dietro.

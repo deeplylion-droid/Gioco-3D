@@ -51,6 +51,8 @@ var guida_dita := [0.1, 0.1]
 var indica := 0.0
 ## APERTE: la campana spalancata come un ombrello (0-1).
 var ombrello := 0.0
+## APERTE: in posa per la foto ricordo (0-1): dritta, la testa piegata contro la tua.
+var foto := 0.0
 ## APERTE: la testa in su (rad).
 var testa_su := 0.0
 var tempo := 0.0
@@ -363,14 +365,14 @@ func _corpo_aperte() -> void:
 			continue
 		# china in avanti dalla vita: più si sale più ci si piega
 		var k := smoothstep(2.5, 3.6, b.y)
-		var piega := Basis(Vector3.RIGHT, (0.34 + 0.02 * respiro) * k)
+		var piega := Basis(Vector3.RIGHT, (0.34 + 0.02 * respiro) * k * (1.0 - foto * 0.35))
 		if nome == "campana" and ombrello > 0.0:
 			piega = piega * Basis.from_scale(Vector3(1.0 + 0.95 * ombrello, 1.0 - 0.18 * ombrello, 1.0 + 0.95 * ombrello))
 		_d[i] = posto * _porta(perno, perno + Vector3(0.0, 0.012 * respiro, 0.0), piega)
 	var it: int = _i["testa"]
 	var collo: Vector3 = _d[_i["collo"]] * _bind[it].origin
 	# la testa si raddrizza verso di te e si piega di lato, come si fa coi piccoli
-	var rt := f * Basis(Vector3.BACK, 0.30 + 0.05 * sin(tempo * 1.1)) * Basis(Vector3.RIGHT, 0.04 - testa_su)
+	var rt := f * Basis(Vector3.BACK, lerpf(0.30 + 0.05 * sin(tempo * 1.1), -0.26, foto)) * Basis(Vector3.RIGHT, 0.04 - testa_su)
 	_d[it] = _porta(_bind[it].origin, collo, rt)
 	for nome in ["mascella", "occhio"]:
 		_d[_i[nome]] = _d[it]

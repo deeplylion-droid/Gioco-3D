@@ -44,8 +44,8 @@ const LUCE_LEI := 6.0
 const VERDE := Color(0.25, 1.0, 0.45)
 const R_TUBO := 0.78
 
-## Ordine del primo checkpoint (dopo quelli della torre, che partono da 20).
-@export var ordine_base := 40
+## Ordine del primo checkpoint (dopo quelli della torre, che partono da 200).
+@export var ordine_base := 400
 ## Secondi di getto sul bersaglio per aprire una paratia.
 @export var getto_per_aprire := 1.5
 ## Secondi per alzarsi: di solito, e la giusta della vasca 2 (sale piano: lì lei arriva subito).
@@ -75,6 +75,8 @@ const R_TUBO := 0.78
 @export var finale_abbraccio := true
 var serp: Serpentone
 var saluto: SalutoGrata
+## Il baracchino con la foto ricordo, vicino alla scaletta del bacino.
+var baracchino: BaracchinoFoto
 
 var dati := {}
 var luci_dati := {}
@@ -178,8 +180,10 @@ func _passi() -> Array:
 	out.append_array(StendardiInseguimento.passi(self))
 	if crea_luci:
 		out.append_array(_passi_luci())
-	if serpentone:
+	# (Engine meta "serpentone_spento": i tubi di prima, per i test di prima)
+	if serpentone and not Engine.has_meta(&"serpentone_spento"):
 		out.append(_serpentone_crea)
+		out.append(_baracchino)
 	return out
 
 
@@ -356,6 +360,30 @@ func _serpentone_crea() -> void:
 	else:
 		for passo in serp.passi():
 			(passo as Callable).call()
+
+
+## Dietro il bordo del bacino, a sinistra della scaletta: sotto la piattaforma della porta, all'asciutto.
+func _baracchino() -> void:
+	baracchino = BaracchinoFoto.new()
+	baracchino.costruisci()
+	add_child(baracchino)
+	var qui := Vector3(42.36, -32.0, -5.15)
+	if is_inside_tree():
+		var h := get_world_3d().direct_space_state.intersect_ray(PhysicsRayQueryParameters3D.create(global_transform * qui, global_transform * (qui + Vector3.DOWN * 3.0), Layers.WORLD))
+		if not h.is_empty():
+			qui.y = (h.position as Vector3).y - global_position.y
+	baracchino.transform = Transform3D(Basis(Vector3.UP, PI * 0.5 - 0.10), qui)
+	# il televisore della sala pompe, storto sul ripiano
+	var radice := Node3D.new()
+	radice.name = "Televisore"
+	add_child(radice)
+	var su := baracchino.position + Vector3.UP * (BaracchinoFoto.ALTO + 0.034)
+	_arredo(radice, {"f": "pompe", "n": "MONITOR_CRT", "p": [su.x, -su.z, su.y], "ry": 239.0, "a": "base", "nrm": null, "s": 0.92})
+	# (il vetro del televisore, nelle coordinate della sala pompe: SCHERMO_CRT)
+	var gruppo := radice.get_child(0) as Node3D
+	var fuori := Vector3(-0.342, 0.0, -0.940)
+	var vetro := gruppo.global_transform * Transform3D(Basis(Vector3.UP.cross(fuori), Vector3.UP, fuori), Vector3(4.273, 1.048, 5.158) + fuori * 0.006)
+	baracchino.schermo(baracchino.global_transform.affine_inverse() * vetro, Vector2(0.285, 0.222))
 
 
 # --- tubi -------------------------------------------------------------------------------------------
@@ -707,7 +735,7 @@ func _checkpoint() -> void:
 	for cp in dati["checkpoint"]:
 		var a := Checkpoint.new()
 		a.name = "Checkpoint_%s" % String(cp["nome"])
-		a.order = ordine_base + i
+		a.order = ordine_base + i * Checkpoint.PASSO
 		var forma := CollisionShape3D.new()
 		var box := BoxShape3D.new()
 		var r: Array = cp["rett"]       # tutta la vasca (o il bacino)
@@ -1222,6 +1250,12 @@ func _lei_alla_grata() -> void:
 		var sbarre := Vector3(g.x, qui.y + 3.15, qui.z + 0.35)
 		var dv := Vector3(sbarre.x - qui.x, 0.0, sbarre.z - qui.z).normalized()
 		var fine: PackedVector3Array = serp.tubi["ins_A_tubo_3"]["dopo"]
+		if baracchino:
+			baracchino.accendi()
+			baracchino.foto = serp.foto
+			saluto.finito.connect(baracchino.stampa)
+			# la foto in mano; la abbassi, ed eccola: affacciata al pozzo, in posa allo stesso modo
+			baracchino.guardata.connect(inizia_sb1)
 		saluto.avvia(Transform3D(Basis(Vector3.UP.cross(dv), Vector3.UP, dv), qui), sbarre, fine[-2] + Vector3(0.35, 0.75, -0.15))
 		return
 	_lei_sale("grata", b(L[2]["pos"]), 1.0)

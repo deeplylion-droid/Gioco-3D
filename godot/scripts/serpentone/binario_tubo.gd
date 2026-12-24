@@ -272,10 +272,12 @@ func guarda(p: Player, frazione: float) -> void:
 	var pe := lerpf(_pend_prima, _pend, frazione)
 	var avanti := cos(wrapf(p.yaw - Player._heading(tangente(s)), -PI, PI))
 	p.set_look(p.yaw + g - _giro_dato, p.pitch + (pe - _pend_data) * avanti)
+	# (chi corre guardando indietro: gira anche il corpo)
+	p.yaw_corpo = wrapf(p.yaw_corpo + g - _giro_dato, -PI, PI)
 	_giro_dato = g
 	_pend_data = pe
 	# appena sdraiati lo sguardo si mette dritto da solo (se non si stava guardando apposta altrove)
-	if tempo < 1.5 and comandi and raddrizza:
+	if tempo < 1.5 and comandi and raddrizza and not p.guarda_dietro:
 		var storto := wrapf(p.yaw - Player._heading(tangente(s)), -PI, PI)
 		if absf(storto) < deg_to_rad(70.0):
 			p.set_look(p.yaw - storto * (1.0 - exp(-3.0 * p.get_process_delta_time())), p.pitch)
