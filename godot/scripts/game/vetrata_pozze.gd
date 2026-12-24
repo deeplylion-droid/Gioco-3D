@@ -57,6 +57,7 @@ var _gonfie := {}
 static func metti(stanza: Node3D, e: EnigmaPozze, materiali: Array, plafoniere: Array[Node3D], arredo: Node3D) -> VetrataPozze:
 	var v := VetrataPozze.new()
 	v.name = "Vetrata"
+	v.add_to_group(&"vetrata_pozze")
 	v.enigma = e
 	v.neon = plafoniere
 	stanza.add_child(v)

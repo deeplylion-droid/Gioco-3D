@@ -39,6 +39,8 @@ var _bar: ProgressBar
 # Lei che ti prende, e da dove partiva la camera.
 var _lei: Node3D
 var _camera_da := Transform3D.IDENTITY
+## «La visita» (causa &"medusa_sotto", le pozze): camera, set e suono sono suoi, qui restano il nero e il salto.
+var _visita: MorteVisita
 
 
 func _ready() -> void:
@@ -57,11 +59,17 @@ func _ready() -> void:
 		var p := GameState.player
 		if p and is_instance_valid(p):
 			_camera_da = p.camera.global_transform
+	if cause == &"medusa_sotto":
+		for n in get_tree().get_nodes_in_group(AcquaDiLei.GRUPPO):
+			if n is AcquaDiLei and (n as AcquaDiLei).fase == AcquaDiLei.Fase.PRESA:
+				_visita = MorteVisita.comincia(self, n, breve)
+		if not breve and _visita:
+			duration = MorteVisita.DURATA
 	_hint = _label("", 0.88, 18)
 	# (il tasto del dispositivo in uso: Spazio o A, e cambia se si passa dall'uno all'altro)
 	_hint.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
 	_aggiorna_invito()
-	_hint.visible = not breve
+	_hint.visible = not breve and _visita == null
 	_bar = ProgressBar.new()
 	_bar.show_percentage = false
 	_bar.max_value = 1.0
@@ -70,7 +78,7 @@ func _ready() -> void:
 	_bar.anchor_top = 0.92
 	_bar.anchor_bottom = 0.92
 	_bar.offset_bottom = 6
-	_bar.visible = not breve
+	_bar.visible = not breve and _visita == null
 	add_child(_bar)
 
 
@@ -83,7 +91,14 @@ func _process(delta: float) -> void:
 	if _done:
 		return
 	elapsed += delta
-	if _lei and is_instance_valid(_lei):
+	if _visita and is_instance_valid(_visita):
+		_flash.color.a = 0.0
+		_black.color.a = _visita.nero
+		# (l'invito a saltare solo se premi un tasto)
+		var invita := hold > 0.0 or (Input.is_anything_pressed() and elapsed > 1.4)
+		_hint.visible = invita and not breve
+		_bar.visible = hold > 0.0 and not breve
+	elif _lei and is_instance_valid(_lei):
 		# Il morso dopo un attimo: lampo, poi nero.
 		_flash.color.a = clampf(1.0 - absf(elapsed - 1.0) / 0.35, 0.0, 1.0) * 0.6
 		_black.color.a = smoothstep(1.0, 1.08, elapsed) if breve else smoothstep(1.1, 2.0, elapsed)

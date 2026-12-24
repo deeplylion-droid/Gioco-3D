@@ -1356,6 +1356,8 @@ func _su_morte(causa: StringName) -> void:
 		get_tree().create_timer(MORSO_COLPO, false).timeout.connect(func():
 			if _morte:
 				_suona_stinger())
+	elif causa == &"medusa_sotto":
+		pass   # («La visita»: una traccia sola, la suona MorteVisita)
 	else:
 		_suona_stinger()
 
