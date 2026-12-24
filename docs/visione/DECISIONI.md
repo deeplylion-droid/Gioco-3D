@@ -87,10 +87,30 @@ settimo letto nei camerini, il posto vuoto in platea, il cerchio aperto del fina
 | Presa e morte | jilly-mente (`morte_lei.gd`); regista per la ripartenza | mani, post-camera, jilly-corpo, audio, interfaccia |
 | Finale coi bambini | tunnel | bambini-squalo, post-camera, mani, materiali (pastello bianco), audio |
 
-## Quanto, e quando
-- **Il valore predefinito è il silenzio.** Ogni zona ha una scena madre, una cartolina, un riposo. Se una zona ha tre scene madri, due si tolgono.
+## Quanto, e quando (il biglietto d'ingresso)
+Il rischio più grosso siamo noi: 28 documenti, trecento idee belle una per una. Insieme sarebbero l'errore di Requiem («prova a fare un po' troppo»).
+- **Il valore predefinito è il silenzio.** Ogni zona ha **una** scena madre, una cartolina, un riposo. Chi ne ha tre, due le toglie.
+- **Prima build (0.7.0): i primi ventun minuti perfetti** (menu, spot, risveglio, interni, sala, piscina, sala pompe) più tutto quello che ripara il gioco
+  intero (LUT, luce, silenzio, getto, sua luce nell'acqua, morti, faccia di lei). Le altre zone entrano quando passano la griglia, non prima.
+- **Build delle due ore (0.8.0):** tutte le zone nuove insieme.
+- **Tre segnali alla volta, mai di più,** per dire dov'è lei: uno nel mondo (la lampada riflessa che torna intera, col rosa), uno nell'orecchio (il canto
+  che muore, il silenzio), uno addosso (la tanica che batte). Le gocce sugli occhi restano, ma mai insieme alla tanica accesa. Tutto il resto (polso,
+  costole della cupola, fili che battono, lampade sfasate) vive in **un posto solo** ciascuno, scritto nel documento della zona. Niente pulci di mare.
+- **I ritratti del giocatore, quattro gradini:** il riflesso nella cornea del menu, CAM 3, la foto ricordo, il foglio finale. (Più gli otto fogli
+  dell'agnellino nel deposito, che sono l'enigma.) Nessun altro.
+- **Un finale solo.** Schianto del portello, nero. Sulle pareti bagnate compaiono tutti i disegni bianchi. Il foglio che ti porgono. Il girotondo col posto
+  aperto. La lanterna si spegne, una mano di lana prende la tua sinistra. Nero. *Clic*: il lumino, turchese. Tre secondi. Poi, piano, diventa **rosa**, e nella
+  sua luce si vede che le mani che ti tengono sono due. La settima nota, a bocca chiusa. Titolo. È l'ultima immagine e l'ultimo suono: niente altro.
+  **Il settimo posto occupato da te nel riflesso** sta nel menu dopo la fine: sopra l'acqua sei bambini e un posto vuoto, nel riflesso siete in sette.
+- **Tetti** (li conta il diario di regia): la stessa carica nella fuga 2 volte di fila; urlo in faccia 2 più il tunnel; enigmi risolti copiando un foglio 2;
+  «colpisci e si apre» 8 in quattro famiglie; zone di nascondino 1 obbligata più il deposito; una regola nuova ogni 10 minuti.
+- **Una regola si vede in dieci secondi:** è lei che la subisce davanti a te (le dita che si fermano dove comincia l'asciutto).
+- **Entro il minuto 12 lei si è mossa.** Se il giocatore è lento, succede la versione piccola.
 - Lei intera si vede meno di quattro minuti prima dell'atto IV. Le facce aperte dei bambini meno di due secondi l'una.
-- Prima build (0.7.0): menu, apertura, zone che esistono, sistemi, personaggi. Build delle due ore: tutte le zone nuove insieme.
+
+## Il metro: la griglia
+Trenta domande sì/no in `docs/visione/reparti/ricerca.md`, 3.1. Oggi il gioco risponde sì a 4. Una zona è pronta a 8 su 10 con tutte le eliminatorie sì.
+Ogni consegna dice quali no ha fatto diventare sì. La tiene la squadra collaudo, che non costruisce niente.
 
 ## Doppioni e conflitti risolti
 - «Adesso conta lei» (deposito): **nascondino coi ripari**, non «un due tre stella», che è di altri giochi. Mentre conta ti sposti da un riparo

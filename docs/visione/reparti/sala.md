@@ -12,7 +12,8 @@ Reparto `sala`, 24 dicembre 2026, sulla 0.6.1. Coordinate di Godot in metri: x e
 6. **Per terra c'è una discarica, non una festa finita male.** 696 cose (M): 176 fogli, 167 piastrelle rotte, 113 macchie, 30 vetri. Riempiono. Non raccontano.
 7. **Dopo il blackout è la stessa stanza con meno lampadine.** Nel blackout vero (collaudo 0.4.0, `buio_giro_occhi.jpg`) il 64% sta sotto 12, la scia è un nastro fucsia, l'acqua una lastra. Nei fotogrammi col lampo si scende al 35%, e di colpo è bellissima. Gli scatti «risolta buio» di oggi non mostrano il blackout: differiscono di 2 punti su 255 dalla sala accesa (M, 16 coppie). Quella stanza al buio nessuno l'ha ancora guardata.
 8. **Lei cambia vasca per magia.** Si spegne in una e si riaccende nell'altra (`lei_sala_al_buio.gd:338`). Nell'unico momento in cui potresti vederla passare, sparisce.
-9. **È pesante dove non si vede.** 597 mila triangoli di oggetti; una paperella ne ha 12.532, e sono diciannove (M).
+9. **La piscina non può riflettere la cupola.** La sua sonda è centrata a z +4, ma la piscina va da −13 a 5: il segno è sbagliato. E senza `max_distance` vede solo 2,8 m sopra di sé (M, `look_sala.gd:624-633`). Diciotto metri di vetro in tempesta, e l'acqua sotto è nera.
+10. **È pesante dove non si vede.** 597 mila triangoli di oggetti; una paperella ne ha 12.532, e sono diciannove (M).
 
 **Funziona e non si tocca:** il suo viso sotto l'unica lampada calda; la cupola con le otto lastre rotte; i lampi; il fischio; la fossa coi suoi tempi; colori e dosi degli acquari; i teli.
 
@@ -67,7 +68,7 @@ Reparto `sala`, 24 dicembre 2026, sulla 0.6.1. Coordinate di Godot in metri: x e
 
 ### 1. La luna dalla parte giusta, e via il velo · S · prima build
 - **Vivi.** Un passo dentro, e il pavimento c'è: acqua nera, e sopra la ragnatela della cupola che ti arriva alle scarpe. Ogni sei secondi e mezzo una nuvola si apre, la ragnatela si accende, cammina di due metri, ti passa sulle mani, muore. Lei ha un filo azzurro sui capelli. In fondo, a quaranta metri, la torretta dei bambini: piccola, grigia, nitida.
-- **Come.** Una rotazione, `look_sala.gd:532`: da 0,25 · −1 · 0,18 a **0,12 · −1 · 0,80**, cioè da nord e a 51°. La pozza passa da z −15,9…10,1 a −8,8…17,2 (M): dalla soglia il pavimento in luce sale **dal 7 al 92%**, lei è dentro, e chi entra ha tutto in controluce. È la direzione di base della direzionale unica di `luce`; il suo «respiro» nella sala va da 0,3 a 1,5, tre secondi e mezzo di luce su sei e mezzo: **sei battiti di `lei_battito` a riposo, non il rollio della nave**. Per la regola di `atmosfera` l'unisono è la nave e lo sfasamento è lei: chi guarda bene ha l'indizio un'ora prima. Fuoco lontano spento in gioco e LUT nuova (`post_camera`, 3.1). `FOG_MODE_DEPTH` da 9 a 46 m, curva 1,1, densità 0,72, colore 0,040 · 0,052 · 0,060: ogni piano un gradino più chiaro di quello davanti, ed è questo che fa le sagome (P). Nebbia viola nella sala solo dopo il blackout.
+- **Come.** Una rotazione, `look_sala.gd:532`: da 0,25 · −1 · 0,18 a **0,12 · −1 · 0,80**, cioè da nord e a 51°. La pozza passa da z −15,9…10,1 a −8,8…17,2 (M): dalla soglia il pavimento in luce sale **dal 7 al 92%**, lei è dentro, e chi entra ha tutto in controluce. È la direzione di base della direzionale unica di `luce`; il suo «respiro» nella sala va da 0,3 a 1,5, tre secondi e mezzo di luce su sei e mezzo: **sei battiti di `lei_battito` a riposo, non il rollio della nave**. Per la regola di `atmosfera` l'unisono è la nave e lo sfasamento è lei: chi guarda bene ha l'indizio un'ora prima. Fuoco lontano spento in gioco e LUT nuova (`post_camera`, 3.1). `FOG_MODE_DEPTH` da 9 a 46 m, curva 1,1, densità 0,72, colore 0,040 · 0,052 · 0,060: ogni piano un gradino più chiaro di quello davanti, ed è questo che fa le sagome. Nebbia viola nella sala solo dopo il blackout. **(P)** Stessa inquadratura, stessi volumi grigi, meno lampade di oggi (`out2/1_soglia__oggi_accese.png` e `__nuovo_accese.png`): pixel sotto 4 su 100 dal 63 al 20%, mediana da 1,8 a 11, strada da 0,5 a 12.
 - **Costo** zero: l'ombra della luna si paga già. **Rischio** 1. **Prova** il conto del pavimento (`sala/iride/luna.py`) diventa un test; le stesse 46 viste: classe L di `luce`, blu su rosso nei mezzi toni da 4,5 a meno di 1,8. **Tocca** fuoco e «Notte fredda» (15 ottobre), nebbia viola dall'inizio (29 ottobre). **Indietro** `regia_061 = true`.
 
 ### 2. Due scivoli nel cielo, cinque palme · M · prima build
@@ -89,7 +90,7 @@ Reparto `sala`, 24 dicembre 2026, sulla 0.6.1. Coordinate di Godot in metri: x e
 - **Vivi.** Laggiù, alla fossa, lei si copre l'occhio e scivola sotto. Buio. Due secondi. *Toc*, in alto a destra: si accende il primo anello dello scivolo rosso. La luce parte. Trentotto metri in cinque secondi, sopra la piscina e verso di te, e dentro la plastica una cosa lunga e scura, a braccia avanti, come i bambini. Le ombre delle palme e dei giocattoli girano per tutta la stanza. In fondo allo scivolo mancano tre metri. Cade. L'acqua ti arriva alle scarpe. Due note, basse, che salgono: ride. *Non è venuta a prenderti. È venuta a giocare.*
 - **Dopo il nascondino** il rosa si spegne nella vasca. Si riaccende dietro di te, nel muro, a nove metri d'altezza, e ti passa sopra la testa nel tubo turchese: quattro secondi, la tua ombra ti gira intorno ai piedi. Adesso è davanti.
 - **Se spari a un tubo**, *bum*. Due secondi, e da dentro rispondono: *bum, bum*.
-- **Come.** Il motore c'è già: `AcquaDiLei.percorri(punti, 8.0, null, 0.0)` coi punti del rosso, poi il giro di sempre; `percorri(punti, 5.0, fossa)` coi punti del turchese, che finisce da solo con l'uscita e l'avviso di 3,5 s. I tubi pieni d'acqua entrano in `acque_extra` come scatole: sono acqua vera, quindi il rosa non mente. La luce è la sua sola, con l'ombra (`luce`, 5), un metro sotto l'asse del tubo. Sagoma e alone nella plastica: `lei_s` della `vetroresina`. Tonfo: `SchizzoTuffo.schizza(pelo, 1.6)`. Sparisce il «passa sotto il pavimento». Regole della fossa, avviso e soglie di `LeiSbuca` non cambiano.
+- **Come.** Il motore c'è già: `AcquaDiLei.percorri(punti, 8.0, null, 0.0)` coi punti del rosso, poi il giro di sempre; `percorri(punti, 5.0, fossa)` coi punti del turchese, che finisce da solo con l'uscita e l'avviso di 3,5 s. I tubi pieni d'acqua entrano in `acque_extra` come scatole: sono acqua vera, quindi il rosa non mente. La luce è la sua sola, con l'ombra (`luce`, 5), un metro sotto l'asse del tubo, energia fra 4 e 6; mentre passa, la cupola è spenta. Sagoma e alone nella plastica: `lei_s` della `vetroresina`. Tonfo: `SchizzoTuffo.schizza(pelo, 1.6)`. Sparisce il «passa sotto il pavimento». Regole della fossa, avviso e soglie di `LeiSbuca` non cambiano.
 - **Costo** 0,4 ms per nove secondi (S). **Rischio** 3: si deve capire che è lei senza vederla mai intera. **Prova** `test_scivolo_lei.gd` (tempi; luce mai fuori dall'acqua o dai tubi), cartolina 3 (P). **Tocca** il giro del 15 novembre e «luce accesa solo in acqua». **Indietro** `scivolo = false`.
 
 ### 6. Ha riordinato · S · prima build
@@ -104,7 +105,7 @@ Reparto `sala`, 24 dicembre 2026, sulla 0.6.1. Coordinate di Godot in metri: x e
 
 ### 8. La piscina che hai vuotato è piena · M · versione corta nella prima build
 - **Vivi.** L'avevi vuotata tu. Ci avevi camminato. Adesso è piena fino all'orlo, nera, e pende con la nave. Ogni dieci secondi una cresta parte dal muro, attraversa il buio e si rompe davanti ai tuoi piedi (`acqua`, 3.5). Ti affacci. Sotto di te, capovolta, c'è la cupola accesa. Respira sopra e respira sotto. Qualcosa passa fra te e il riflesso.
-- **Come.** Si riusa `Piscina/AcquaPozza`, nessuna massa d'acqua nuova: 14 × 18 m, livello −0,14, stile scuro. Lo specchio è la sonda, ricatturata a cupola accesa (`UPDATE_ONCE`) e con `intensity` che segue il respiro: niente riflesso planare. La pendenza è di `atmosfera` (3.4) e la cresta di `acqua`: a piscina piena ha diciotto metri davanti, non nove. Dopo la fossa `percorri` le fa attraversare la piscina una volta, piano, dalla spiaggia al centro, poi si spegne. La Polaroid 5 non presa la trovi sull'orlo, asciutta, a (1,2; 0,02; −13,6): l'ha ripescata lei. Nella prima build: piena, col riflesso, senza altro.
+- **Come.** Si riusa `Piscina/AcquaPozza`, nessuna massa d'acqua nuova: 14 × 18 m, livello −0,14, stile scuro. Lo specchio è la cubemap dell'acqua, ricatturata a cupola accesa e con `env_intensity` che segue il respiro, più la sonda corretta (z −4, `max_distance` 60, `UPDATE_ONCE`): niente riflesso planare. Nella prova, con la sonda che non arriva alla cupola, l'acqua è rimasta nera come nel gioco. La pendenza è di `atmosfera` (3.4) e la cresta di `acqua`: a piscina piena ha diciotto metri davanti, non nove. Dopo la fossa `percorri` le fa attraversare la piscina una volta, piano, dalla spiaggia al centro, poi si spegne. La Polaroid 5 non presa la trovi sull'orlo, asciutta, a (1,2; 0,02; −13,6): l'ha ripescata lei. Nella prima build: piena, col riflesso, senza altro.
 - **Costo** 0,2 ms (S). **Rischio** 3: chi ci cade cammina sul fondo (`player.gd:502`); serve l'uscita dalla spiaggia e, finché c'è lei, l'acqua è sua. **Prova** cartolina dalla riva (P); `test_enigma_giocattoli`; varchi. **Tocca** «piscina vuota dopo l'enigma». **Indietro** `piena = false`.
 
 ### 9. Tre vetrate · M · la luce nella prima build, il resto dopo
@@ -170,12 +171,13 @@ EMISSION = rosa * dentro * mix(1.0, 0.18 + 2.6 * verso, attenta) * (0.22 + 0.95 
 
 ## 7. Trappole
 1. **Alzare l'ambiente o aggiungere luci per far vedere.** Si gira la luna. Se non basta, si gira ancora.
-2. **La cupola sempre accesa.** Vale perché per metà del tempo non c'è. E mai prima del blackout: nel primo atto è solo luna.
-3. **L'occhio due volte,** o prima, o annunciato da un suono. Una volta, e se non ti volti pazienza.
-4. **Lei intera nel tubo.** Solo ombra e luce. Se si conta un dito, è troppo.
-5. **Riempire l'aria.** Due tubi, cinque palme, otto colonne: basta. Niente nella striscia x −9…−7, niente davanti a Polaroid 8, D3 e insegna.
-6. **Muovere i ripari** mentre il giocatore ci sta dietro. Le cose si spostano solo quando è di sotto, o voltato.
-7. **Fidarsi degli scatti «buio» di oggi,** o giudicare la cupola senza lampo e senza faro.
-8. **Aprire il GLB della sala:** lo usa lo spot. Tutto da fuori, a runtime.
-9. **Riflesso planare e masse d'acqua nuove.** La sala non li regge.
-10. **Ripulire anche il primo atto.** L'ordine fa paura solo se prima c'era il disordine.
+2. **La stanza rosa caramella.** Ci sono cascato io: con la sua luce nel tubo a 11 e la cupola accesa insieme, mediana 21 e 92% dei punti rosa (`out2/5b_ovest__vena.png`), e la paura se ne va. Una luce rosa alla volta: o la cupola, o lei. Al colmo del respiro mediana fra 5 e 8, mai oltre 10.
+3. **La cupola sempre accesa.** Vale perché per metà del tempo non c'è. E mai prima del blackout: nel primo atto è solo luna.
+4. **L'occhio due volte,** o prima, o annunciato da un suono. Una volta, e se non ti volti pazienza.
+5. **Lei intera nel tubo.** Solo ombra e luce. Se si conta un dito, è troppo.
+6. **Riempire l'aria.** Due tubi, cinque palme, otto colonne: basta. Niente nella striscia x −9…−7, niente davanti a Polaroid 8, D3 e insegna.
+7. **Muovere i ripari** mentre il giocatore ci sta dietro. Le cose si spostano solo quando è di sotto, o voltato.
+8. **Fidarsi degli scatti «buio» di oggi,** o giudicare la cupola senza lampo e senza faro.
+9. **Aprire il GLB della sala:** lo usa lo spot. Tutto da fuori, a runtime.
+10. **Riflesso planare e masse d'acqua nuove.** La sala non li regge.
+11. **Ripulire anche il primo atto.** L'ordine fa paura solo se prima c'era il disordine.
