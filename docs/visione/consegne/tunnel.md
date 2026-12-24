@@ -16,6 +16,13 @@
 - La stanza che avevo fatto io resta dietro `PartituraFinale.stanza_mia` (scartata: la fa racconto). Le mani al volantino sono ancora un segnaposto.
 - `test_finale_tunnel` e `test_finale_gioco` provano il finale del 15 novembre (`finale_050 = true`); quello nuovo sta in `test_finale_partitura` e `test_finale_culla`.
 
+## Da fare per la 0.8.0
+- Accendere `entrata_di_vetro`; provare e guardare `MareEntra`; la fuga che spegne le lampade; la stazione, con l'appello e i `Contrassegni` di racconto (sette rossi, uno verde).
+- Mani: `Corpo.di(player).scala.su_volantino(nodo, raggio)` al posto del segnaposto; `CorpoOmbra` (`solo_ombra = false`) davanti allo specchio.
+- Acqua: `acqua_canale.tres` nel canale (`segue_uv`, `uv_metri` = (larghezza, 5)), `miccia` in metri al posto della mia striscia, `acqua_onde()` per far coincidere i riflessi.
+- Meccaniche: `LanternaViva.almeno(3.0)` quando si chiude il portello. Post-camera: il tremito ai morsi con `RegiaCamera.colpo`, `bordi_max = 0`.
+- `test_sottomarino_gioco` e `test_effetti_inseguimento`, fuori dalla CI, sono ancora da guardare.
+
 ## Firme per le altre squadre
 - `OcchioMare.nuovo(46.0, 23.0)`, `.metti(centro, verso)`, `.apri(quanto, s)`, `.guarda(punto, s)`, `.stringi(pupilla, s)`, `.chiudi(s)`, `await .lampo(0.5)`, `.nel_mare`.
 - `PartituraFinale.sostituisci(&"riga", Callable)`, segnale `riga(nome, secondi)`, gruppo `partitura_finale`, `luogo(di lato, dal portello, alto)`.
