@@ -22,6 +22,7 @@ const SUONI := {
 	&"passo_agnellino": ["zoccoletti", true], &"zampette_condotto": ["zampette nel condotto", true],
 	&"squalo_annusa": ["qualcosa annusa", true], &"squalo_denti": ["denti", true], &"squalo_minaccia": ["un ringhio basso", true],
 	&"squalo_ringhio": ["un ringhio", true], &"squalo_passo": ["passi pesanti", true], &"squalo_sbuffo": ["uno sbuffo", true],
+	&"squalo_soffio": ["qualcosa soffia", true], &"squalo_spinta": ["uno spintone", true], &"risatina": ["risatine", true],
 	&"medusa_risveglio": ["la medusa si sveglia", true], &"gomma_striscia": ["gomma che striscia", true],
 	&"gomma_tocca": ["gomma che si appoggia", true], &"plastica_piega_lontano": ["plastica che si piega", true],
 	&"tonfo_acqua_lontano": ["un tonfo nell'acqua", true],
