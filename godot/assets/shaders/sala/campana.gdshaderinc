@@ -1,7 +1,7 @@
 // La cupola della sala è la campana di lei: la luce rosa che respira nei trentadue costoloni e, una volta sola, l'iride.
 // Tutto dalla posizione nel mondo (centro in pianta 0, -5; raggio 13), senza UV. I numeri li muove scripts/game/campana.gd.
-uniform vec3 rosa : source_color = vec3(1.0, 0.36, 0.72);
-uniform vec3 cuore : source_color = vec3(1.0, 0.72, 0.86);
+uniform vec3 rosa : source_color = vec3(1.0, 0.20, 0.58);
+uniform vec3 cuore : source_color = vec3(1.0, 0.60, 0.80);
 uniform vec2 centro = vec2(0.0, -5.0);
 uniform float raggio = 13.0;
 uniform float apre = 0.0;        // quanto è scesa la luce: 0 all'oculo, 1 al bordo
@@ -61,7 +61,8 @@ Campana campana(vec3 wp) {
 	float acqua = 0.35 + 0.65 * smoothstep(0.25, 0.8, cm_n(vec2(c.r * 22.0 - scorre * (1.3 + fretta * 4.0), quale * 7.3)));
 	float sporco = 0.55 + 0.45 * cm_n(q * 1.9);
 	float dalla_sua = pow(max(dot(q / max(m, 0.01), verso_lei), 0.0), 9.0);
-	c.luce = forza * dentro * mix(1.0, 0.12 + 2.4 * dalla_sua, attenta) * (0.34 + 1.1 * c.onda) * acqua * sporco;
+	c.luce = forza * dentro * mix(1.0, 0.12 + 2.4 * dalla_sua, attenta) * (0.34 + 1.1 * c.onda) * acqua * sporco
+			* (1.0 - smoothstep(0.955, 0.99, c.r));   // l'anello di base resta ferro: la luce ci finisce contro
 
 	// l'iride: le palpebre sono la curva fra due archi, chiudono lungo l'asse di chi guarda e lasciano per ultima la mezzaluna
 	vec2 lato = vec2(-asse.y, asse.x);
@@ -79,10 +80,12 @@ Campana campana(vec3 wp) {
 	float grosse = cm_giro(azp, 46.0, c.dentro * 1.6 + mosso);
 	float cripte = smoothstep(0.24, 0.55, cm_giro(azp, 30.0, c.dentro * 5.0));
 	float collare = exp(-pow((c.dentro - 0.24) * 9.0, 2.0));   // l'anello frastagliato attorno alla pupilla
-	float orlo = 1.0 - 0.92 * smoothstep(0.74, 0.99, c.dentro);  // il bordo scuro dell'iride
+	// il bordo scuro dell'iride; quando resta solo la mezzaluna si accende anche lui
+	float ultima = smoothstep(0.1, 0.75, palpebra);
+	float orlo = mix(1.0 - 0.85 * smoothstep(0.80, 0.97, c.dentro), 1.9, ultima);
 	c.occhio = iride * smoothstep(pupilla_r, pupilla_r + 0.45, dp + 0.25 * (grosse - 0.5))
 			* (0.16 + 0.85 * fibre + 0.5 * grosse * grosse + 0.55 * collare) * mix(0.42, 1.0, cripte)
-			* mix(1.35, 0.55, c.dentro) * orlo * aperta;
+			* mix(1.3, 0.62, c.dentro) * orlo * aperta;
 	c.buio = iride * clamp((1.0 - smoothstep(pupilla_r - 0.15, pupilla_r + 0.2, dp)) + (1.0 - aperta), 0.0, 1.0);
 	return c;
 }

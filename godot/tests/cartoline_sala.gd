@@ -75,7 +75,7 @@ func _run() -> void:
 	tempesta = look.tempesta
 	tempesta.automatica = false
 	SalaPrincipale_teli()
-	metti_campana()
+	await metti_campana()
 	if opzioni.has("regia"):
 		_regia(look)
 	dati = JSON.parse_string(FileAccess.get_file_as_string("res://tests/cartoline_sala.json"))
@@ -102,9 +102,9 @@ func _run() -> void:
 					else:
 						dico("NON VA: " + p[1])
 				"ricarica":
-					(load(p[1]) as Shader).code = FileAccess.get_file_as_string(p[1])
+					ricarica(p[1])
 				"campana":
-					metti_campana()
+					await metti_campana()
 				"esci":
 					dico("spenta")
 					get_tree().quit()
@@ -112,11 +112,30 @@ func _run() -> void:
 		dico("FATTO")
 
 
+## Uno shader (o un .gdshaderinc e chi lo usa) com'è adesso sul disco.
+func ricarica(quale: String) -> void:
+	var r := load(quale)
+	r.set(&"code", FileAccess.get_file_as_string(quale))
+	if quale.ends_with("inc"):
+		for f in DirAccess.get_files_at(quale.get_base_dir()):
+			if f.ends_with(".gdshader") and FileAccess.get_file_as_string(quale.get_base_dir().path_join(f)).contains(quale):
+				ricarica(quale.get_base_dir().path_join(f))
+
+
 func SalaPrincipale_teli() -> void:
 	var arch := radice.get_node(^"Sala/Architettura")
 	var sala: GDScript = load("res://scripts/game/sala_principale.gd")
 	sala.metti_teli_rovinati(arch)
 	sala.metti_cartelloni_rovinati(arch)
+	# il lampione: lo prepara lo script della sala
+	var luce := radice.find_child("luce_lampione", true, false) as SpotLight3D
+	for f in radice.find_children("*", "FlickerLight", true, false):
+		for n in radice.find_children("amb_lampione*", "MeshInstance3D", true, false):
+			var m: StandardMaterial3D = sala._find_surface_material(n, "M_amb_lampadina")
+			if m:
+				f.set_targets(luce, m)
+		f.flicker_rate = 0.0
+		f.turn_on(true)
 	var vetro := radice.get_node(^"Sala/Cupola/sala_cupola_vetro") as MeshInstance3D
 	for i in vetro.mesh.get_surface_count():
 		vetro.set_surface_override_material(i, load("res://assets/materials/sala/vetro_cupola.tres"))
@@ -200,7 +219,7 @@ func _stato(stato: String) -> void:
 			campana.posa_respiro(1.5, 2.6, 1.0, Vector2(-1.0, 0.5))
 	if nome.begins_with("occhio"):
 		var C: Dictionary = {"OMBRA": 1, "APRE": 2, "ASPETTA": 3, "TROVA": 4, "CHIUDE": 5}
-		var pose := [[C.OMBRA, 1.2], [C.APRE, 0.3], [C.ASPETTA, 0.5],
+		var pose := [[C.OMBRA, 1.2], [C.APRE, 0.79], [C.ASPETTA, 0.5],
 				[C.TROVA, 1.0], [C.CHIUDE, 1.0], [C.CHIUDE, 1.9]]
 		for i in int(nome.right(1)):
 			campana.posa_occhio(pose[i][0], pose[i][1])

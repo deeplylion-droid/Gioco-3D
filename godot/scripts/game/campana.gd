@@ -35,7 +35,7 @@ const SVELTO := 2.6
 const CENTRO := Vector3(0.0, 17.0, -5.0)
 const RAGGIO := 13.0
 const LUNA_COLORE := Color(0.55, 0.70, 1.0)
-const ROSA_LUCE := Color(1.0, 0.40, 0.70)
+const ROSA_LUCE := Color(1.0, 0.25, 0.66)
 const FERRO := preload("res://assets/shaders/sala/campana_ferro.gdshader")
 const VETRO := preload("res://assets/shaders/sala/campana_vetro.gdshader")
 
@@ -55,7 +55,7 @@ const VETRO := preload("res://assets/shaders/sala/campana_vetro.gdshader")
 @export var luna_aperta := 3.5
 @export var luna_cammina := 5.2
 @export_group("Rosa")
-@export var rosa_forza := 1.7
+@export var rosa_forza := 1.9
 ## La luna che resta dopo il blackout fra un respiro e l'altro.
 @export var luna_al_buio := 0.12
 ## Da quando sei nella sala al buio al primo respiro (s).
@@ -134,7 +134,7 @@ func _luna_nostra() -> void:
 	_luna_prima = [_luna.global_basis, _luna.light_energy, _luna.light_color, _luna.light_angular_distance,
 			_luna.shadow_opacity, _luna.light_volumetric_fog_energy]
 	# la ragnatela deve leggersi anche senza lampo: ombra piena, bordo morbido solo da lontano
-	_luna.light_angular_distance = 0.45
+	_luna.light_angular_distance = 0.15
 	_luna.shadow_opacity = 1.0
 	_luna.shadow_enabled = true
 
@@ -187,7 +187,7 @@ func _metti_luna(t: float) -> void:
 	_luna.visible = true
 	_luna.light_color = LUNA_COLORE
 	_luna.light_energy = lerpf(luna_bassa, luna_alta, k)
-	_luna.light_volumetric_fog_energy = lerpf(0.4, 1.3, k)
+	_luna.light_volumetric_fog_energy = lerpf(0.4, 0.6, k)
 	_gira_luna(direzione, clampf(t / luna_aperta, 0.0, 1.0) - 0.5)
 
 
@@ -313,7 +313,7 @@ func _luna_rosa(quanto: float) -> void:
 	_luna.visible = true
 	_luna.light_color = LUNA_COLORE.lerp(ROSA_LUCE, clampf(quanto * 6.0, 0.0, 1.0))
 	_luna.light_energy = luna_al_buio * (1.0 - clampf(quanto * 3.0, 0.0, 1.0)) + rosa_forza * quanto
-	_luna.light_volumetric_fog_energy = lerpf(0.4, 1.6, clampf(quanto, 0.0, 1.0))
+	_luna.light_volumetric_fog_energy = lerpf(0.4, 0.55, clampf(quanto, 0.0, 1.0))
 	_gira_luna(direzione, clampf(_t / _dura, 0.0, 1.0) - 0.5)
 
 
@@ -394,7 +394,7 @@ func _muovi_occhio(delta: float) -> void:
 	_scrivi_occhio(1.0 if fase_occhio != Occhio.OMBRA else 0.0)
 	_luna.light_color = ROSA_LUCE
 	_luna.light_energy = luna_al_buio + rosa_forza * 1.25 * quanto
-	_luna.light_volumetric_fog_energy = 1.2 * quanto
+	_luna.light_volumetric_fog_energy = 0.12 * quanto   # (la pupilla deve restare nera)
 	_luna.global_basis = Basis.looking_at((mira_portone - CENTRO).normalized(), Vector3.UP)
 
 
