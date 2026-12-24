@@ -226,7 +226,7 @@ func imposta_fase(nuova: StringName, secondi := 0.0) -> void:
 		q.light_energy = energia_quadri * (2.0 if festa else 0.5)
 	if _portello:
 		_portello.visible = nuova == &"nave"
-		_portello.light_energy = LuciBuio.finale(_portello.light_color, 1.6)
+		_portello.light_energy = LuciBuio.finale(_portello.light_color, 3.6)
 	for l in _altre:
 		l.visible = festa or nuova == &"nave"
 	for e in _emissioni_servizio:
@@ -250,6 +250,10 @@ func _ricattura() -> void:
 	_passo_sonde = -_passo_sonde
 	for s in _tecnici.find_children("*", "ReflectionProbe", true, false):
 		(s as ReflectionProbe).position.y += _passo_sonde
+	# (il GI cancella il riflesso che l'acqua si calcola da sola: qui passa dall'emissione, se no il cuore non si specchia)
+	for corpo in _tecnici.get_node(^"Acqua").find_children("*", "Node3D", true, false):
+		if corpo is WaterBody and corpo.get(&"material"):
+			(corpo.get(&"material") as ShaderMaterial).set_shader_parameter("riflesso_in_emissione", 1.0)
 	# e l'acqua della vasca, che si riflette addosso la stanza com'era (WaterEnvCapture): si rifà dopo che le luci si
 	# sono assestate
 	if _riflesso_t <= 0.0:
@@ -257,6 +261,7 @@ func _ricattura() -> void:
 
 
 var _riflesso_t := 0.0
+
 
 
 func _rifai_riflesso() -> void:

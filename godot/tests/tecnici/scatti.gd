@@ -98,6 +98,36 @@ func _run() -> void:
 	if opz.has("mano"):
 		(tec.find_child("Monitor", true, false) as MonitorCrt).mano_sul_vetro()
 		opz["attesa"] = "12"
+	if opz.has("riflesso"):
+		for c in tec.get_node(^"Acqua").find_children("*", "Node3D", true, false):
+			if c is WaterBody:
+				print("acqua: qualità ", c.get(&"_quality"), " modo ", c.material.get_shader_parameter("reflection_mode"), " cubemap ", c.material.get_shader_parameter("env_cubemap_valid"))
+				if opz["riflesso"] == "prova":
+					# (un giro solo: acqua com'è, poi forza 25, poi magenta)
+					var sup := c.get(&"_surface") as MeshInstance3D
+					p.teleport(tec.global_transform * (VISTE["bordo"][0] + Vector3(0, 0.02, 0)), 0.0, 0.0)
+					p.look_at_point(tec.global_transform * VISTE["bordo"][1])
+					for q in ["com_e", "forza"]:
+						match q:
+							"forza": c.material.set_shader_parameter("reflection_strength", 6.0)
+							"senza_nebbia": get_viewport().get_camera_3d().environment.volumetric_fog_enabled = false
+							"senza_gi":
+								for g in tec.find_children("*", "VoxelGI", true, false):
+									(g as Node3D).visible = false
+							"magenta":
+								var mm := StandardMaterial3D.new()
+								mm.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+								mm.albedo_color = Color(1, 0, 1)
+								sup.material_override = mm
+						await _frames(8)
+						await RenderingServer.frame_post_draw
+						get_viewport().get_texture().get_image().save_jpg(cartella.path_join("r_%s.jpg" % q), 0.9)
+						print("acqua ", q, " forza ", c.material.get_shader_parameter("reflection_strength"), " livello ", c.get(&"level"), " vis ", sup.is_visible_in_tree())
+				elif opz["riflesso"] == "planare":
+					c.set(&"planar_reflection_on_high", true)
+					c.call(&"_on_quality_changed", 2)
+				else:
+					c.material.set_shader_parameter("reflection_strength", float(opz["riflesso"]))
 	var lista := []
 	if viste[0] == "giro":
 		for i in GIRO.size():

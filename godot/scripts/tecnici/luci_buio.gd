@@ -23,20 +23,25 @@ const LUCI := [
 	["rimbalzo_vasca", "o", Vector3(35.8, 1.0, 0.9), Vector3.ZERO, FREDDO, 8.0, 0.0, false, 0.0, {"nave": 0.45}],
 	["scrivania", "s", Vector3(42.44, 1.13, 3.30), Vector3(42.05, 0.6, 3.05), CALDO, 5.5, 62.0, true, 0.6, {"nave": 3.2, "festa": 2.0}],
 	["scrivania_alone", "o", Vector3(42.35, 1.25, 2.95), Vector3.ZERO, CALDO, 4.5, 0.0, false, 0.4, {"nave": 0.8}],
-	["terra_1", "o", Vector3(31.5, 0.55, -7.45), Vector3.ZERO, GRIGIO_AZZURRO, 6.5, 0.0, true, 1.6, {"nave": 3.0, "festa": 1.5}],
-	["terra_2", "o", Vector3(36.0, 0.55, -7.45), Vector3.ZERO, GRIGIO_AZZURRO, 6.5, 0.0, true, 1.6, {"nave": 3.0, "festa": 1.5}],
-	["terra_3", "o", Vector3(40.5, 0.55, -7.45), Vector3.ZERO, GRIGIO_AZZURRO, 6.5, 0.0, true, 1.6, {"nave": 3.0, "festa": 1.5}],
+	["terra_1", "o", Vector3(31.5, 0.55, -7.45), Vector3.ZERO, GRIGIO_AZZURRO, 7.5, 0.0, true, 1.6, {"nave": 4.2, "festa": 1.5}],
+	["terra_2", "o", Vector3(36.0, 0.55, -7.45), Vector3.ZERO, GRIGIO_AZZURRO, 7.5, 0.0, true, 1.6, {"nave": 4.2, "festa": 1.5}],
+	["terra_3", "o", Vector3(40.5, 0.55, -7.45), Vector3.ZERO, GRIGIO_AZZURRO, 7.5, 0.0, true, 1.6, {"nave": 4.2, "festa": 1.5}],
 	["pala_1", "s", Vector3(5.1, 3.45, -4.8), Vector3(6.3, 0.5, -0.6), FREDDO, 9.0, 40.0, true, 4.0, {"nave": 9.0}],
 	["pala_2", "s", Vector3(9.1, 3.45, -4.8), Vector3(10.3, 0.5, -0.6), FREDDO, 9.0, 40.0, true, 4.0, {"nave": 9.0}],
 	["pala_3", "s", Vector3(13.1, 3.45, -4.8), Vector3(14.3, 0.5, -0.6), FREDDO, 9.0, 40.0, true, 4.0, {"nave": 9.0}],
-	["festa_1", "o", Vector3(32.0, 4.5, -1.2), Vector3.ZERO, FESTA, 9.0, 0.0, false, 0.5, {"festa": 1.15}],
-	["festa_2", "o", Vector3(37.0, 4.5, -1.2), Vector3.ZERO, FESTA, 9.0, 0.0, false, 0.5, {"festa": 1.15}],
-	["festa_3", "o", Vector3(42.0, 4.5, -0.6), Vector3.ZERO, FESTA, 9.0, 0.0, false, 0.5, {"festa": 1.15}],
+	["terra_pozzo", "o", Vector3(2.5, 0.62, 1.75), Vector3.ZERO, GRIGIO_AZZURRO, 6.5, 0.0, true, 1.4, {"nave": 2.4}],
+	["terra_onde", "o", Vector3(19.2, 0.62, 1.75), Vector3.ZERO, GRIGIO_AZZURRO, 7.0, 0.0, true, 1.4, {"nave": 2.4}],
+	["terra_tunnel", "o", Vector3(26.4, 0.62, -0.95), Vector3.ZERO, GRIGIO_AZZURRO, 6.0, 0.0, false, 1.2, {"nave": 1.6}],
+	["terra_ovest", "o", Vector3(28.75, 0.62, 2.4), Vector3.ZERO, GRIGIO_AZZURRO, 8.0, 0.0, true, 1.4, {"nave": 2.6}],
+	["schema", "s", Vector3(45.0, 3.3, -2.6), Vector3(46.27, 1.95, -2.6), CALDO, 4.0, 40.0, false, 0.2, {"nave": 2.4}],
+	["festa_1", "o", Vector3(32.0, 4.5, -1.2), Vector3.ZERO, FESTA, 9.0, 0.0, false, 0.5, {"festa": 0.8}],
+	["festa_2", "o", Vector3(37.0, 4.5, -1.2), Vector3.ZERO, FESTA, 9.0, 0.0, false, 0.5, {"festa": 0.8}],
+	["festa_3", "o", Vector3(42.0, 4.5, -0.6), Vector3.ZERO, FESTA, 9.0, 0.0, false, 0.5, {"festa": 0.8}],
 	["bassa_1", "o", Vector3(40.0, 0.34, -7.7), Vector3.ZERO, ROSSO, 5.5, 0.0, true, 1.5, {"muore": 2.6}],
 	["bassa_2", "o", Vector3(31.0, 0.34, -7.7), Vector3.ZERO, ROSSO, 5.5, 0.0, true, 1.5, {"muore": 2.6}],
 	["bassa_3", "o", Vector3(33.6, 0.34, 3.45), Vector3.ZERO, ROSSO, 5.5, 0.0, false, 1.5, {"muore": 2.2}],
 	["bassa_4", "o", Vector3(45.95, 0.34, -1.2), Vector3.ZERO, ROSSO, 5.5, 0.0, true, 1.5, {"muore": 2.6}],
-	["sopra_porta", "s", Vector3(45.75, 2.95, 1.4), Vector3(44.9, 0.0, 1.4), CALDO, 6.0, 52.0, true, 1.2, {"muore": 4.0}],
+	["sopra_porta", "s", Vector3(45.75, 2.95, 1.4), Vector3(44.9, 0.0, 1.4), CALDO, 6.0, 52.0, true, 1.2, {"nave": 1.5, "muore": 4.0}],
 ]
 ## Le lampade a muro in basso (copie di quelle del modello): dove sono e verso dove guardano. Le «terra» sono dietro
 ## le pompe e dietro le pale, le altre sono le rosse basse.
@@ -45,6 +50,8 @@ const LAMPADE := [
 	["terra", Vector3(40.5, 0.45, -8.2), Vector3.BACK],
 	["terra", Vector3(5.1, 3.55, -5.1), Vector3.BACK], ["terra", Vector3(9.1, 3.55, -5.1), Vector3.BACK],
 	["terra", Vector3(13.1, 3.55, -5.1), Vector3.BACK],
+	["terra", Vector3(2.5, 0.5, 2.2), Vector3.FORWARD], ["terra", Vector3(19.2, 0.5, 2.2), Vector3.FORWARD], ["terra", Vector3(26.4, 0.5, -1.3), Vector3.BACK],
+	["terra", Vector3(28.3, 0.5, 2.4), Vector3.RIGHT],
 	["bassa", Vector3(46.3, 0.34, -1.2), Vector3.LEFT], ["bassa", Vector3(33.6, 0.34, 3.8), Vector3.FORWARD],
 	["porta", Vector3(46.3, 2.95, 1.4), Vector3.LEFT],
 ]
@@ -88,6 +95,10 @@ func costruisci(sala: Node3D) -> void:
 		l.light_energy = 0.0
 		l.visible = false
 		l.set_meta(&"risveglio_ignora", true)
+		# (la camera delle onde e la sala non si vedono insieme: lontane si spengono)
+		l.distance_fade_enabled = true
+		l.distance_fade_begin = 24.0
+		l.distance_fade_length = 6.0
 		luci[d[0]] = l
 		_dati[d[0]] = d
 	_lampade(sala)
@@ -156,7 +167,7 @@ func fase(nome: StringName, secondi := 0.0) -> void:
 		var d: Array = _dati[k]
 		_porta(luci[k], finale(d[4], float((d[9] as Dictionary).get(String(nome), 0.0))), secondi)
 	var v := {"terra": 5.0 if nome in [&"nave", &"festa"] else 0.0, "bassa": 5.0 if nome == &"muore" else 0.0,
-			"porta": 7.0 if nome == &"muore" else 0.0}
+			"porta": {&"muore": 7.0, &"nave": 3.0}.get(nome, 0.0)}
 	for k in _vetri:
 		_vetri[k].emission_energy_multiplier = v[k]
 

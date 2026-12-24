@@ -209,7 +209,7 @@ func _applica() -> void:
 		var m: ShaderMaterial = d["materiale"]
 		m.set_shader_parameter("accese", a)
 		m.set_shader_parameter("tutte", d["tutte"])
-		m.set_shader_parameter("energia", lerpf(2.2, 8.0, d["tutte"]))
+		m.set_shader_parameter("energia", lerpf(3.0, 22.0, d["tutte"]))
 		m.set_shader_parameter("battito", _t)
 		m.set_shader_parameter("colpo", _colpi[n])
 		var l: OmniLight3D = d["luce"]
