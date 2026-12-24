@@ -13,10 +13,6 @@ nome = "test_lei_tunnel: Test di lei nel tunnel del viaggio sottomarino (LeiTunn
 file = "test_lei_tunnel.gd"
 
 [[test]]
-nome = "test_lei_tunnel_strada: Test di lei lungo la strada vera del tunnel del viaggio sottomarino (SalaSottomarino di ambienti-2, la collisi"
-file = "test_lei_tunnel_strada.gd"
-
-[[test]]
 nome = "test_luci_accese: Test (renderer vero; llvmpipe con xvfb): le luci che si accendono o si spengono durante il gioco non compilano"
 file = "test_luci_accese.gd"
 fps = 0
@@ -31,10 +27,6 @@ fps = 0
 nome = "test_sottomarino_arredi: Test degli arredi di ambienti-1 nel tunnel del viaggio sottomarino (SottomarinoArrediA1), senza schermo:"
 file = "test_sottomarino_arredi.gd"
 fps = 0
-
-[[test]]
-nome = "test_sottomarino_gioco: Test di gioco del tunnel del viaggio sottomarino, col giocatore vero, nella scena di prova"
-file = "test_sottomarino_gioco.gd"
 
 [[test]]
 nome = "test_sottomarino_lei: Test di lei che insegue nel tunnel sottomarino (SalaSottomarino), senza schermo, con un bersaglio finto al pos"

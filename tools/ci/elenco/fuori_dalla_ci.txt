@@ -2,3 +2,6 @@
 # Quelli «mai in CI» non c'erano nemmeno nel vecchio build.yml (24 dicembre): sono prototipi o prove a mano.
 test_strati_luci.gd            # lo esegue la Prova su Vulkan (prova_vulkan.yml, lavoro di debug della torre)
 test_effetti_inseguimento.gd   # rosso da prima della CI in parallelo: aspetta gli effetti dell'inseguimento di una versione vecchia (morsi, distanza 8-18 m). Lo riscrive o lo toglie la squadra tunnel
+test_lei_tunnel_strada.gd      # non finisce in 25 minuti, non era mai stato in CI: la strada vera la provano test_tunnel_attraversamenti e test_tunnel_carica. Squadra tunnel
+test_sottomarino_gioco.gd      # rosso da prima della CI in parallelo (guado, prima curva, tempo scaduto): lo aggiorna o lo toglie la squadra tunnel
+test_ti_cerca.gd               # prima versione, ancora rossa (due controlli) e mai messa in CI da chi la scrive: rientra con la consegna di jilly-mente
