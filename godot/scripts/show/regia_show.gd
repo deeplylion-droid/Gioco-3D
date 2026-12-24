@@ -5,6 +5,8 @@ extends Node
 ## scena si interrompe da sola se ne comincia un'altra (morte, ripartenza, giocatore che va avanti).
 
 const BATTITO := 0.625
+## Nel numero lei sta sulle punte dei tentacoli, come una ballerina: l'orlo della campana a tanto sopra il pelo.
+const SULLE_PUNTE := ReteShow.PELO + 1.75
 
 var zona: Node3D
 ## La scena in corso (per le prove).
@@ -28,7 +30,22 @@ const AIUTO_FARO := 75.0
 const AIUTO_GRATA := 240.0
 
 
+var _bassa := false
+
+
+## Mentre guardi il numero la lancia pende: se no copre lei, che sta in mezzo allo schermo. Appena spruzzi o scendi al bordo
+## torna su.
+func _lancia_giu(giu: bool) -> void:
+	if giu == _bassa:
+		return
+	_bassa = giu
+	var c := Corpo.di(GameState.player) if GameState.player and is_instance_valid(GameState.player) else null
+	if c:
+		c.lancia(Corpo.Lancia.APPESA if giu else Corpo.Lancia.AUTO)
+
+
 func ferma() -> void:
+	_lancia_giu(false)
 	_id += 1
 	scena = ""
 	_note_vive = false
@@ -103,6 +120,7 @@ func _apri_scena(nome: String) -> int:
 func _chiudi_scena(id: int) -> void:
 	if id != _id:
 		return
+	_lancia_giu(false)
 	scena = ""
 	zona.in_scena = false
 	zona.rete.fine_scena()
@@ -124,6 +142,7 @@ func _spettacolo() -> void:
 	z.luci.corrente = 0.0
 	z.luci.segue = "punto"
 	z.luci.punto = ReteShow.NODI["s"] + Vector3.UP * 0.6
+	_lancia_giu(true)
 	if not await _dopo(5.0, id): return
 	SuoniShow.suona("rele", z.to_global(LuciShow.CABINA))
 	z.luci.accendi_faro(2.2)
@@ -135,13 +154,14 @@ func _spettacolo() -> void:
 	# si alza una cupola d'acqua: di spalle, poi si gira sul battere
 	z.acque["Vasca"].splash(z.to_global(z.rete.pos), 1.6)
 	Audio.suona(&"tuffo", z.to_global(z.rete.pos), 0.0, 0.7)
-	_su("entra", Vector3(0, 0, -20), 1.0, ReteShow.PELO + 0.35)
+	_su("entra", Vector3(0, 0, -20), 1.0, ReteShow.PELO)
+	z.lei.sali_a(SULLE_PUNTE, 2.6)
 	if not await _dopo(3.0, id): return
-	_su("giravolta", gente, 1.0, ReteShow.PELO + 0.35)
+	_su("giravolta", gente, 1.0, SULLE_PUNTE)
 	if not await _dopo(3.0, id): return
-	_su("saluta", gente, 1.0, ReteShow.PELO + 0.35)
+	_su("saluta", gente, 1.0, SULLE_PUNTE)
 	if not await _dopo(BATTITO * 5.0, id): return
-	_su("riverenza", gente, 1.0, ReteShow.PELO + 0.35)
+	_su("riverenza", gente, 1.0, SULLE_PUNTE)
 	if not await _dopo(3.4, id): return
 	# la musica salta a B: la grata è chiusa, accarezza le sbarre
 	_suona("B")
@@ -167,7 +187,7 @@ func _spettacolo() -> void:
 	SuoniShow.suona("nastro_strappa", z.casse["A"].global_position)
 	if not await _dopo(0.8, id): return
 	if not await _va("applauso", 6.0, id): return
-	_su("aspetta_applauso", gente, 1.0, ReteShow.PELO + 0.35)
+	_su("aspetta_applauso", gente, 1.0, SULLE_PUNTE)
 	if not await _dopo(3.2, id): return
 	SuoniShow.suona("applauso_due", z.to_global(Vector3(8.0, 1.0, 19.0)))
 	if not await _dopo(1.6, id): return
@@ -495,6 +515,8 @@ func fase(_f: ReteShow.Fase) -> void:
 func _physics_process(delta: float) -> void:
 	if zona == null or not zona.pronta:
 		return
+	if _bassa and (Input.is_action_pressed(&"spray") or Input.is_action_pressed(&"suck") or zona.rete.giocatore.z < 17.2):
+		_lancia_giu(false)
 	if _porta_cassa:
 		var c: Node3D = zona.casse["A"]
 		c.position = c.position.lerp(zona.rete.pos + Vector3(0, -0.2, 0), 1.0 - exp(-8.0 * delta))

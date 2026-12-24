@@ -9,7 +9,7 @@ const SCATTI := {
 	"viso": [&"bordo", "riverenza", Vector3(-3.9, 2.95, 20.9), Vector3(-2.6, 1.3, 7.0), 13.0],
 	"viso_senza_ombra": [&"bordo", "riverenza senza ombra", Vector3(-3.9, 2.95, 20.9), Vector3(-2.6, 1.3, 7.0), 13.0],
 	"viso_solo_faro": [&"bordo", "riverenza solo faro", Vector3(-3.9, 2.95, 20.9), Vector3(-2.6, 1.3, 7.0), 13.0],
-	"cartolina1c": [&"bordo", "riverenza", Vector3(-3.9, 2.95, 20.9), Vector3(-2.15, 0.35, 7.0), 47.0],
+	"cartolina1c": [&"bordo", "riverenza", Vector3(-1.35, 2.75, 19.9), Vector3(-0.5, 0.9, 7.0), 62.0],
 	"cartolina1b": [&"bordo", "riverenza", Vector3(-3.0, 1.75, 16.6), Vector3(-2.2, 0.8, 7.0), 62.0],
 	"tribuna": [&"bordo", "culla", Vector3(0.0, 4.2, 25.0), Vector3(0.0, 0.0, 0.0), 62.0],
 	"bordo": [&"bordo", "culla", Vector3(-1.0, 1.6, 14.6), Vector3(-1.5, 0.3, 0.0), 62.0],
@@ -103,14 +103,12 @@ func _prepara(v: VascaShow, come: String) -> void:
 		v.luci.corrente = 0.0
 	match come.get_slice(" ", 0):
 		"riverenza":
-			v.rete.pos = ReteShow.NODI["scena"]
-			v.gommoni[1].ormeggiato = false
-			v.gommoni[1].metti_subito(ReteShow.BRACCIO[1])
+			v.rete.pos = ReteShow.NODI["s"]
 			l.modo = LeiShow.Modo.SU
 			l.dove = v.rete.pos
 			l.guarda = Vector3(0, 0, 1)
 			l.emersa = 1.0
-			l.quota = ReteShow.PELO + 0.35
+			l.quota = RegiaShow.SULLE_PUNTE
 			l.clip("riverenza", 0.0, true)
 			l.ap.seek(1.45, true)
 			l.ap.pause()
@@ -140,5 +138,5 @@ func _prepara(v: VascaShow, come: String) -> void:
 			for o in v.luci._mare:
 				o.light_energy = 2.6
 			l.subito()
-	v.luci._mira = l._pos + Vector3.UP * 2.15 if v.luci.segue == "lei" else v.luci.punto
+	v.luci._mira = Vector3(l._pos.x, l._orlo + 0.9, l._pos.z) if v.luci.segue == "lei" else v.luci.punto
 	v._tieni_la_luce()

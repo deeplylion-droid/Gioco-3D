@@ -149,3 +149,4 @@ func _process(delta: float) -> void:
 	for i in LAMPADINE:
 		_lamp[i].emission_energy_multiplier = 3.5 if i < accese else 0.0
 	_luce.light_energy = 1.6 * clampf(resta * 6.0, 0.0, 1.0)
+	_luce.visible = _luce.light_energy > 0.01

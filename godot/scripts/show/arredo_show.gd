@@ -4,6 +4,8 @@ extends Node3D
 ## grigliato sul canale, il castello del seguipersona, le ringhiere, i vetri della galleria, il nido di altoparlanti.
 
 var zona: Node3D
+## Il nido di altoparlanti e la sua luce (LuciShow li mostra solo a chi sta sotto).
+var nido: Array[Node3D] = []
 var _ferro: StandardMaterial3D
 
 
@@ -338,6 +340,7 @@ func _nido() -> void:
 	mi.layers = WaterBody.POOL_INTERIOR_LAYER
 	mi.set_meta(&"trasformazioni", lista)
 	add_child(mi)
+	nido.append(mi)
 	g.free()
 	var l := OmniLight3D.new()
 	l.name = "LuceNido"
@@ -346,3 +349,4 @@ func _nido() -> void:
 	l.light_energy = 1.1
 	l.omni_range = 5.0
 	add_child(l)
+	nido.append(l)

@@ -20,14 +20,26 @@ Documento di partenza: `docs/visione/reparti/show_vasca.md`. Zona intera, costru
 | `galleggio_show.gd` | stare a galla e risalire, senza toccare `player.gd` |
 | `struttura_show.gd`, `arredo_show.gd`, `pubblico_cartone.gd`, `gommone_show.gd`, `cassa_show.gd`, `grata_show.gd`, `argano_show.gd`, `campane_show.gd`, `suoni_show.gd` | il resto |
 
-## Che cosa è cambiato rispetto al documento, e perché
-1. **Con la grata chiusa lei si porta il gommone in braccio fino alle sbarre.** Con la regola scritta il gommone 3 tornava libero e chi correva
-   passava senza il disco (trovato dalla prova di tutti gli stati).
-2. **A C si prende l'ultimo gommone per ballare e se lo tiene.** Prima C si poteva usare al posto di B. Il pozzo serve solo per l'ultima nota.
-3. **Il gommone 3 è alla deriva finché lei non se lo prende.** Se no durante la scena dell'argano si arrivava al palco in quattro secondi.
-4. Chi dall'ultimo gommone torna sull'isola ritrova la luce: senza, le casse spente facevano un vicolo cieco.
-5. Lo spettacolo comincia più vicino alla tribuna: dalle file alte lei era troppo piccola.
+## Come sono andate le regole
+La zona segue la versione di `show_vasca.md` arrivata su `lavoro/stupore` il 24 dicembre (due culle, C sull'isola, l'acqua di lei). Prima di leggerla la
+prova di tutti gli stati aveva già trovato gli stessi buchi della versione vecchia: chi correva passava senza il disco e senza B.
+
+Aggiunte mie, che il documento non dice:
+1. Chi dall'ultimo gommone torna sull'isola ritrova la luce e le casse. Senza, dopo la spina l'isola era un vicolo cieco.
+2. Se il giocatore lascia l'isola durante la scena dell'argano, lei molla tutto e viene; i due gommoni si perdono lo stesso e il sipario si apre quattro
+   secondi dopo, quando ha ripreso il 3 e il 4.
+3. Gli aiuti: a 75 s fermi il faro lascia lei e indugia su quello che serve (A, poi il disco, poi B); a 240 s la grata si alza da sola. Le cinque ditate
+   turchesi a 150 s non ci sono: gli aiuti li decide il regista.
+4. Il corrimano del castello sta sotto la lente del seguipersona: davanti le tagliava la testa a metà con la sua ombra.
+
+## Che cosa serve dagli altri
+- **acqua:** la tabella con le 12 masse più vicine in `water_manager.gd`: la zona ne aggiunge 5.
+- **meccaniche / mani:** quando ci sarà il nuoto comune, `galleggio_show.gd` si toglie (muove il giocatore da fuori, un passo prima di `player.gd`).
+- **jilly-mente:** `morte_show.gd` tiene fermo l'orologio di `DeathSequence` finché la scena dura (3,4 s, poi 1,1), poi la lascia andare: nero,
+  palpebre, canto e ripartenza restano i suoi. Se arriva `morte_lei.gd` ci entra da lì.
+- **bambini-squalo:** la sagoma del cubo in cabina oggi è un cilindro nero con una sfera; le quattro teste di mascotte in platea non ci sono.
 
 ## Prove
-`tests/show/test_rete_show.gd` (tutti gli stati, senza grafica) e `tests/show/test_show_vasca.gd` (giocatore vero: `salti acqua soluzione note
-spettacolo argano attacco tappe`). Scatti: `tests/show/scatti_show.gd`.
+`tests/squadre/show-vasca/test_rete_show.gd` (tutti gli stati, più un acrobata che salta 10,3 m e nuota) e `test_show_vasca.gd` (giocatore vero: `salti
+acqua acrobata soluzione note spettacolo argano attacco tappe`). Scatti: `tests/show/scatti_show.gd`. Fogli di fotogrammi delle scene giocate:
+`tests/show/film_show.gd`.

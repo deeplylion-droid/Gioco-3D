@@ -35,6 +35,8 @@ var _emersa := -1.0
 var _oriz := 0.0
 var _gira := 0.0
 var _clip := ""
+var _tw_quota: Tween
+var _orlo := -2.0
 var _tentacoli: Array[MeshInstance3D] = []
 var _pos := Vector3.ZERO
 
@@ -78,6 +80,16 @@ func clip(nome: String, fondi := 0.35, da_capo := false) -> float:
 	return ap.get_animation(n).length
 
 
+## Sale (o scende) piano fino a tenere l'orlo della campana a [param q].
+func sali_a(q: float, secondi: float) -> void:
+	if is_nan(quota):
+		quota = ReteShow.PELO
+	if _tw_quota:
+		_tw_quota.kill()
+	_tw_quota = create_tween()
+	_tw_quota.tween_property(self, "quota", q, secondi).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+
+
 ## Subito nella posa giusta (ripartenza, scatti).
 func subito() -> void:
 	_emersa = emersa
@@ -103,11 +115,15 @@ func _metti(delta: float) -> void:
 		return
 	# i tentacoli stanno sotto il pelo: fuori dalla camera del riflesso, se no si specchierebbero all'insù
 	for m in _tentacoli:
-		m.layers = WaterBody.POOL_INTERIOR_LAYER if _oriz < 0.5 else 1
+		# (sulle punte invece si vedono, anche nello specchio)
+		m.layers = WaterBody.POOL_INTERIOR_LAYER if _oriz < 0.5 and _orlo < ReteShow.PELO + 0.5 else 1
 	# SU: in piedi, l'orlo della campana alla quota giusta. L'occhio sta 1,95 m sopra l'orlo.
 	var orlo := ReteShow.PELO - 1.95 * (1.0 - _emersa)
 	if not is_nan(quota) and modo == Modo.SU:
 		orlo = quota
+	# (chi scende dalle punte lo fa in un attimo, non di colpo)
+	_orlo = lerpf(_orlo, orlo, 1.0 - exp(-6.0 * delta)) if delta > 0.0 else orlo
+	orlo = _orlo
 	var su := Transform3D(Basis(Vector3.UP, _gira), Vector3(_pos.x, orlo - CAMPANA, _pos.z))
 	# SOTTO: sul dorso, la testa verso dove va; il centro (la vita) sta sulla luce
 	var avanti := Vector3(sin(_gira), 0.0, cos(_gira))

@@ -1,7 +1,7 @@
 extends Node
 ## La rete della vasca dello show senza grafica: tutti gli stati raggiungibili da un giocatore finto, le proprietà
 ## dell'enigma e la strada di lei sempre nell'acqua.
-##   godot --headless --path godot --script res://tests/run.gd -- res://tests/show/test_rete_show.gd
+##   godot --headless --path godot --script res://tests/run.gd -- res://tests/squadre/show-vasca/test_rete_show.gd
 
 const DT := 0.05
 const LUOGHI := {

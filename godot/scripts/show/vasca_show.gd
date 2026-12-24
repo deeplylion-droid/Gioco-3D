@@ -125,6 +125,7 @@ func _ready() -> void:
 	pubblico = PubblicoCartone.new()
 	pubblico.name = "Pubblico"
 	add_child(pubblico)
+	_zona_luce()
 	regia = RegiaShow.new()
 	regia.name = "Regia"
 	regia.zona = self
@@ -147,6 +148,22 @@ func _ready() -> void:
 
 
 # --- Costruzione ------------------------------------------------------------------------------------------------------
+
+## La scheda di luce della zona (RegiaLuce): buia ma leggibile, il riempimento freddo della notte, la foschia dei fari.
+func _zona_luce() -> void:
+	var s := SchedaLuce.new()
+	s.classe = SchedaLuce.Classe.B
+	s.alto = Color(0.15, 0.21, 0.36)
+	s.basso = Color(0.06, 0.04, 0.09)
+	s.energia = 0.9
+	s.esposizione = 1.35
+	s.nebbia = 0.010
+	s.fuoco = 30.0
+	s.fuoco_sfuma = 20.0
+	var z := ZonaLuce.nuova(&"show_vasca", AABB(Vector3(-16.5, -7.0, -22.0), Vector3(29.0, 19.0, 49.0)), 1)
+	z.schede = {&"viva": s} as Dictionary[StringName, SchedaLuce]
+	add_child(z)
+
 
 func _acque() -> void:
 	for a in [["Vasca", Vector3(0, 0, 0), Vector2(18, 26), -6.0], ["CanaleA", Vector3(-10.55, 0, 14.55), Vector2(9.3, 3.1), -3.0],
@@ -367,6 +384,7 @@ func _physics_process(delta: float) -> void:
 	if not pronta or not attiva or GameState.is_dying:
 		return
 	_posto_giocatore()
+	_tanica()
 	rete.passo(delta)
 	for i in range(1, 5):
 		var g: GommoneShow = gommoni[i]
@@ -381,6 +399,26 @@ func _physics_process(delta: float) -> void:
 	_tieni_la_luce()
 	_applica_lei()
 	_scia(delta)
+
+
+var _tanica_ferma := false
+
+
+## La tanica non tira verso di lei finché il giocatore è qui: la si vede sempre (accordo con l'interfaccia).
+func _tanica() -> void:
+	var p := GameState.player
+	if p == null or not is_instance_valid(p):
+		return
+	var l := to_local(p.global_position)
+	var qui := l.x > -16.5 and l.x < 12.5 and l.z > -22.0 and l.z < 26.5 and l.y > -7.0 and l.y < 12.0
+	if qui != _tanica_ferma:
+		_tanica_ferma = qui
+		ReservoirGauge.tira_zona = 0.0 if qui else 1.0
+
+
+func _exit_tree() -> void:
+	if _tanica_ferma:
+		ReservoirGauge.tira_zona = 1.0
 
 
 func _posto_giocatore() -> void:

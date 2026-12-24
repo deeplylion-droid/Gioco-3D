@@ -1,7 +1,7 @@
 class_name ReteShow
 extends RefCounted
 ## La vasca dello show: la rete dell'acqua, la regola della sigla e dove sta lei, senza nodi né grafica (la prova
-## tests/show/test_rete_show.gd la percorre tutta in un paio di secondi). VascaShow la muove a ogni passo di fisica e la
+## tests/squadre/show-vasca/test_rete_show.gd la percorre tutta in un paio di secondi). VascaShow la muove a ogni passo di fisica e la
 ## traduce in luce, corpo e gommoni.
 ## La regola in una riga: la canzone la porta dove l'acqua arriva. Finché suona, lei è là; finita, torna a prenderti.
 ## Con lei in vasca i due gommoni della tua strada stanno in culla ai lati dell'isola, e restano 11 m d'acqua: il salto più
@@ -75,14 +75,14 @@ const DISCO := Vector3(-9.0, 1.2, -9.8)
 
 ## Punti della strada d'acqua (la luce sta 0,6 m sotto il pelo; più giù dove passa sotto il proscenio).
 const NODI := {
-	"so": Vector3(-6.6, -1.0, 8.4), "s": Vector3(0.0, -1.0, 7.0), "se": Vector3(6.4, -1.0, 7.0),
+	"so": Vector3(-6.6, -1.0, 8.4), "s": Vector3(0.0, -1.0, 8.2), "se": Vector3(6.4, -1.0, 7.0),
 	"o": Vector3(-6.2, -1.0, 0.0), "e": Vector3(6.4, -1.0, 0.0),
 	"no": Vector3(-6.2, -1.0, -6.0), "n": Vector3(0.0, -1.0, -8.0), "ne": Vector3(6.4, -1.0, -7.0),
 	"bocca_a": Vector3(-7.0, -1.0, 12.4), "canale_1": Vector3(-7.0, -1.0, 15.0), "canale_2": Vector3(-13.0, -1.0, 15.0),
 	"A": Vector3(-13.0, -1.0, 10.2),
 	"sbarre": Vector3(-8.1, -1.0, -6.0), "dentro_b": Vector3(-10.3, -1.0, -6.0), "B": Vector3(-12.6, -1.0, -5.6),
 	"proscenio": Vector3(0.0, -2.6, -12.2), "sotto": Vector3(0.0, -2.6, -14.4), "pozzo": Vector3(1.0, -1.0, -15.9),
-	"applauso": Vector3(4.4, -1.0, 8.4), "abbraccio": Vector3(5.0, -1.0, -2.1),
+	"applauso": Vector3(4.6, -1.0, 8.6), "abbraccio": Vector3(5.0, -1.0, -2.1),
 	"casa": Vector3(0.0, -1.0, -3.4), "ovest": Vector3(-3.6, -1.0, -2.6), "est": Vector3(3.6, -1.0, -2.6),
 }
 ## Gli archi; il terzo valore dice se è un canale (più lento), il quarto se in mezzo c'è la grata.
@@ -152,7 +152,7 @@ func passo(dt: float) -> void:
 			_prendi()
 			return
 		# la luce sale dal fondo verso di lui, e arriva quando il tempo è finito
-		var su := Vector3(giocatore.x, lerpf(-4.2, -1.6, acqua_t / ACQUA_T), giocatore.z)
+		var su := Vector3(clampf(giocatore.x, -8.4, 8.4), lerpf(-4.2, -1.6, acqua_t / ACQUA_T), clampf(giocatore.z, -12.4, 12.4))
 		_avanza_verso(dt, _fuori_dall_isola(su), maxf(_pianta(pos, su) / maxf(ACQUA_T - acqua_t, 0.2), 2.0), 0.6)
 		return
 	elif acqua_t > 0.0:

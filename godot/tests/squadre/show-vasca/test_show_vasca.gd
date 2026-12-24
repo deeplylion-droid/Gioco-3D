@@ -1,6 +1,6 @@
 extends Node
 ## La vasca dello show col giocatore vero (in fretta, senza schermo): la soluzione intera, i salti, il getto, la caduta.
-##   run.gd -- res://tests/show/test_show_vasca.gd [soluzione|acqua|salti|acrobata|note|spettacolo|argano|attacco|tappe]
+##   run.gd -- res://tests/squadre/show-vasca/test_show_vasca.gd [soluzione|acqua|salti|acrobata|note|spettacolo|argano|attacco|tappe]
 
 const PROVA := preload("res://tests/show/prova_show.gd")
 var ok := 0

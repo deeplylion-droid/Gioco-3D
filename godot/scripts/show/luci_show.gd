@@ -36,6 +36,9 @@ var riflesso_a := 0.0
 ## La luce del mare dietro le finestre della galleria.
 var mare := 0.0
 var _mare: Array[OmniLight3D] = []
+## Quello che si vede solo da sotto (la galleria): spento quando la camera sta sopra il pelo.
+var _sotto: Array[Node3D] = []
+var _da_sotto := true
 var _riparo: Array[Light3D] = []
 var _dopo_spina := false
 var _sipario_luce := 1.0
@@ -181,7 +184,7 @@ func _muri_lavati() -> void:
 		var o := OmniLight3D.new()
 		o.position = q
 		o.light_color = Color(0.46, 0.60, 1.0)
-		o.light_energy = 1.7
+		o.light_energy = 2.8
 		o.omni_range = 20.0
 		o.omni_attenuation = 0.8
 		o.shadow_enabled = false
@@ -304,6 +307,30 @@ func _altre() -> void:
 		l.omni_range = 4.0
 		l.shadow_enabled = false
 		add_child(l)
+		_sotto.append(l)
+	for l in find_children("*", "Light3D", true, false):
+		if l != spot:
+			(l as Light3D).distance_fade_enabled = true
+			(l as Light3D).distance_fade_begin = 38.0
+			(l as Light3D).distance_fade_length = 8.0
+
+
+## Le luci della galleria e il nido si accendono solo per chi sta sotto (e quelle della sala solo per chi sta sopra).
+func _chi_sta_sotto() -> void:
+	var cam := get_viewport().get_camera_3d()
+	if cam == null:
+		return
+	var sotto := to_local(cam.global_position).y < -0.55
+	if sotto == _da_sotto:
+		return
+	_da_sotto = sotto
+	for n in _sotto:
+		n.visible = sotto
+	for c in _lavati:
+		c[0].visible = not sotto
+	if zona and zona.arredo and zona.arredo.nido:
+		for n in zona.arredo.nido:
+			n.visible = sotto
 
 
 # --- Comandi ----------------------------------------------------------------------------------------------------------
@@ -346,6 +373,7 @@ func riaccendi() -> void:
 
 
 func _process(delta: float) -> void:
+	_chi_sta_sotto()
 	var dove := punto
 	if zona and zona.pronta:
 		if segue == "lei":
@@ -354,6 +382,8 @@ func _process(delta: float) -> void:
 			else:
 				var k: float = 2.15 if zona.lei.modo == LeiShow.Modo.SU else 0.2
 				dove = zona.lei._pos + Vector3.UP * k
+				if zona.lei.modo == LeiShow.Modo.SU:
+					dove.y = zona.lei._orlo + 0.9
 				dove.y = maxf(dove.y, ReteShow.PELO + 0.1)
 		elif segue == "giocatore" and GameState.player:
 			dove = to_local(GameState.player.global_position) + Vector3.UP * 0.9
