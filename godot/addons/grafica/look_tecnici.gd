@@ -106,6 +106,23 @@ func _prepara() -> void:
 		imposta_stato(stato_iniziale)
 
 
+## Una parte arrivata dopo (il raccordo: RaccordoARichiesta), già passata da tecnici.gd: prende neon, rosse, emissioni e
+## GI come il resto, nello stato di adesso. Prima di [method _prepara] non fa niente (ci pensa lei).
+func aggiungi(parte: Node3D) -> void:
+	if ambiente == null:
+		return
+	_zona = _aabb(_tecnici.get_node(^"Ambienti") as Node3D).grow(0.5)
+	_prepara_neon(parte)
+	_prepara_emergenza(parte)
+	_prepara_emissioni(parte)
+	if crea_gi:
+		_crea_gi(parte)
+	for l in parte.find_children("*", "Light3D", true, false):
+		l.set_meta(&"risveglio_ignora", true)
+	if stato != Stato.FLASH:
+		imposta_stato(stato)
+
+
 func _game_state() -> Node:
 	var gs := get_node_or_null(^"/root/GameState")
 	return gs if gs and &"luci" in gs else null
@@ -212,6 +229,7 @@ func _process(delta: float) -> void:
 # --- Preparazione -----------------------------------------------------------------------------
 
 func _prepara_neon(ambienti: Node3D) -> void:
+	var da := _neon.size()
 	# I tubi che tecnici.gd ha già fatto diventare Neon...
 	for n in ambienti.find_children("*", "Node3D", true, false):
 		if n.get_script() == NEON_SCRIPT or (n.get_script() and String(n.get_script().get_global_name()) == "Neon"):
@@ -237,7 +255,7 @@ func _prepara_neon(ambienti: Node3D) -> void:
 		neon.add_child(luce)
 		genitore.add_child(neon)
 		_neon.append(neon)
-	for n in _neon:
+	for n in _neon.slice(da):
 		_rifai_neon(n)
 		for l in n.find_children("*", "Light3D", true, false):
 			var luce := l as Light3D

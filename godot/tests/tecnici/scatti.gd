@@ -1,0 +1,100 @@
+extends Node
+## Scatti degli ambienti tecnici dagli occhi del giocatore, senza la sala (tests/tecnici/tecnici_gioco.tscn, che si rifà
+## con tools/estrai_tecnici.py), al loro posto nel mondo.
+## Uso (sotto il render.lock):
+##   xvfb-run -a -s "-screen 0 1600x900x24" godot --path godot --rendering-driver vulkan --fixed-fps 30 \
+##       --resolution 1280x720 --script res://tests/run.gd -- res://tests/tecnici/scatti.gd <cartella> <viste> [chiave=valore ...]
+## Viste: nomi di VISTE separati da virgola, oppure giro (i 40 punti delle metriche). Chiavi:
+##   stato=nave|festa|lei|muore  preset=alto  attesa=24  vecchio=1 (le luci della 0.6.1)  mani=0 (senza lancia)
+##   raccordo=1 (carica anche il raccordo)
+
+const SCENA := "res://tests/tecnici/tecnici_gioco.tscn"
+const PLAYER := preload("res://scenes/player/player.tscn")
+## nome -> [piedi, dove guarda] (coordinate di Tecnici)
+const VISTE := {
+	"tunnel": [Vector3(27.6, 0, 0.1), Vector3(36.0, 1.5, -0.4)],
+	"soglia": [Vector3(29.4, 0, 0.6), Vector3(38.0, 1.4, -1.6)],
+	"cuore": [Vector3(36.5, 0, 3.4), Vector3(40.6, 1.6, -4.0)],
+	"posto7": [Vector3(43.6, 0, -1.4), Vector3(46.2, 3.4, -4.6)],
+	"scrivania": [Vector3(39.4, 0, 0.2), Vector3(41.8, 0.9, 3.0)],
+	"vasca": [Vector3(40.2, 0, 3.0), Vector3(35.6, 0.2, 0.2)],
+	"porta": [Vector3(41.0, 0, -0.6), Vector3(46.3, 1.2, 1.6)],
+	"ovest": [Vector3(42.8, 0, 1.0), Vector3(30.0, 1.6, -2.0)],
+	"onde": [Vector3(1.4, 0, 0.9), Vector3(20.0, 1.9, -0.4)],
+	"onde_meta": [Vector3(9.0, 0, 0.9), Vector3(18.0, 1.4, -1.6)],
+	"r1": [Vector3(47.0, 0, 1.4), Vector3(52.0, 1.4, 1.2)],
+}
+const GIRO := [Vector3(2.0, 0, 0.6), Vector3(8.0, 0, 0.8), Vector3(14.0, 0, 0.8), Vector3(19.5, 0, 0.3), Vector3(26.5, 0, 0.0),
+	Vector3(30.2, 0, 0.2), Vector3(33.0, 0, -1.8), Vector3(38.0, 0, -1.9), Vector3(42.2, 0, 0.6), Vector3(44.4, 0, 1.4)]
+
+var opz := {"stato": "nave", "preset": "alto", "attesa": "24", "vecchio": "0", "mani": "1", "raccordo": "0"}
+var tec: Node3D
+var p: Player
+
+
+func _ready() -> void:
+	Engine.set_meta(&"precarica_torre_spento", true)
+	_run.call_deferred()
+
+
+func _frames(n: int) -> void:
+	for i in n:
+		await get_tree().process_frame
+
+
+func prepara() -> void:
+	Game.pause_on_focus_loss = false
+	GameState.save_to_disk = false
+	Grafica.salva_su_disco = false
+	Grafica.applica_preset(opz["preset"])
+	if opz["raccordo"] == "1":
+		Engine.set_meta(&"risalita_subito", true)
+	if opz["vecchio"] == "1":
+		LookTecnici.set(&"piano_061", true)
+	var scena := (load(SCENA) as PackedScene).instantiate()
+	get_tree().root.add_child(scena)
+	get_tree().current_scene = scena
+	tec = scena.get_node(^"Tecnici")
+	p = PLAYER.instantiate()
+	p.name = "Player"
+	p.position = tec.transform * Vector3(29.4, 0.02, 0.6)
+	scena.add_child(p)
+	var hud := p.get_node_or_null(^"HUD")
+	if hud:
+		hud.visible = false
+	await _frames(6)
+
+
+func _run() -> void:
+	var a := OS.get_cmdline_user_args()
+	var cartella := a[1]
+	var viste := a[2].split(",")
+	for k in range(3, a.size()):
+		var kv := a[k].split("=")
+		opz[kv[0]] = kv[1]
+	DirAccess.make_dir_recursive_absolute(cartella)
+	await prepara()
+	if opz["mani"] == "0" and p.water_pack:
+		p.water_pack.set_equipped(false, false)
+	var fasi := {"nave": 0, "muore": 2}
+	if fasi.has(opz["stato"]):
+		GameState.imposta_luci(fasi[opz["stato"]])
+	elif opz["stato"] != "nave":
+		tec.get_node(^"LuciTecnici").call(&"imposta_fase", StringName(opz["stato"]))
+	var lista := []
+	if viste[0] == "giro":
+		for i in GIRO.size():
+			for k in 4:
+				lista.append(["g%02d_%s" % [i, "eson"[k]], GIRO[i], GIRO[i] + Vector3(0, 1.45, 0) + [Vector3.RIGHT, Vector3.BACK, Vector3.LEFT, Vector3.FORWARD][k] * 4.0])
+	else:
+		for v in (VISTE.keys() if viste[0] == "tutte" else viste):
+			lista.append([v, VISTE[v][0], VISTE[v][1]])
+	for v in lista:
+		p.teleport(tec.global_transform * (v[1] + Vector3(0, 0.02, 0)), 0.0, 0.0)
+		p.look_at_point(tec.global_transform * v[2])
+		await _frames(int(opz["attesa"]))
+		await RenderingServer.frame_post_draw
+		get_viewport().get_texture().get_image().save_jpg(cartella.path_join(v[0] + ".jpg"), 0.93)
+	print("scatti: ", lista.size(), " in ", Time.get_ticks_msec() / 1000.0, " s; draw ",
+			RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_DRAW_CALLS_IN_FRAME))
+	get_tree().quit()

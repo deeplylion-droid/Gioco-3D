@@ -664,7 +664,6 @@ func _serranda_magazzino(tec: Node3D, lg: Node3D) -> void:
 	s.open_offset = Vector3(0.0, 1.95, 0.0)
 	s.open_speed = 0.4
 	own(s, lg)
-	s.set(&"modello", s.get_path_to(tec.get_node("Ambienti/Raccordo/RACCORDO_dettagli")))
 
 
 # --- Le Polaroid (9 nella demo) -------------------------------------------------------------------

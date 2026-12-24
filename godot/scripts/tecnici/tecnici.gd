@@ -34,7 +34,14 @@ const PIASTRELLE_BASE := {
 }
 const TINTE_TURBINE := {"TURBINA_1": Color(1.35, 1.05, 0.25), "TURBINA_2": Color(1.4, 0.35, 0.3), "TURBINA_3": Color(0.35, 0.6, 1.5)}
 
+## Il raccordo (corridoio, scale, magazzino) col suo arredo si carica a richiesta (RaccordoARichiesta), non con la sala.
+## Falso: c'è dall'inizio, com'era fino alla 0.6.1.
+@export var raccordo_a_richiesta := true
+
 @onready var ambienti: Node3D = $Ambienti
+
+## Chi carica e tiene il raccordo.
+var raccordo_richiesta: RaccordoARichiesta
 
 static var _cache := {}
 
@@ -53,9 +60,13 @@ func _ready() -> void:
 	_chiudi_fessura_onde()
 	_fogli()
 	_prepara_acqua()
-	_prepara_luci()
+	_prepara_luci(ambienti)
 	_decal()
 	_forme()
+	raccordo_richiesta = RaccordoARichiesta.new()
+	raccordo_richiesta.name = "RaccordoARichiesta"
+	raccordo_richiesta.a_richiesta = raccordo_a_richiesta and not giocatore_proprio
+	add_child(raccordo_richiesta)
 	if giocatore_proprio:
 		_crea_ambiente()
 		_crea_giocatore()
@@ -114,12 +125,25 @@ func _chiudi_fessura_onde() -> void:
 
 # --- Materiali --------------------------------------------------------------------------------
 
+## Le quote dei pavimenti (locali): da lì parete.gdshader misura zoccolo, colature e ruggine dei tubi. Il raccordo è una
+## mesh sola su quattro piani: R1, il pianerottolo L1, T col tratto basso di C2, C2 e C3 col magazzino.
+const PIANO := Vector4(0.0, 0.0, 0.0, 0.0)
+const PIANI_RACCORDO := Vector4(0.0, 3.625, 7.25, 9.05)
+## La maschera delle pozze di camera delle onde e sala pompe (assets_src/tecnici/genera_pozze.py) e il suo rettangolo nel
+## mondo (x, z, larghezza x, larghezza z).
+const POZZE := "res://assets/ambienti_tecnici/texture/pozze_tecnici.png"
+const RETTANGOLO_POZZE := Vector4(-4.5, 0.86, 13.0, 47.0)
+
+
 func _applica_materiali(radice: Node) -> void:
 	var rumore: Texture2D = load(SHT + "rumore.png")
+	var quota := global_position.y * Vector4.ONE
 	for mi in radice.find_children("*", "MeshInstance3D", true, false):
 		var m3 := mi as MeshInstance3D
 		if m3.mesh == null:
 			continue
+		var alti := String(m3.name).begins_with("RACCORDO") or String(radice.name) == "SerrandaMagazzino"
+		m3.set_instance_shader_parameter(&"piani", (PIANI_RACCORDO if alti else PIANO) + quota)
 		for i in m3.mesh.get_surface_count():
 			var m := m3.mesh.surface_get_material(i) as BaseMaterial3D
 			if m == null:
@@ -160,6 +184,10 @@ func _applica_materiali(radice: Node) -> void:
 				sm.set_shader_parameter("piastrelle_per_lato", d["per_lato"])
 				sm.set_shader_parameter("bagnato", d["bagnato"])
 				sm.set_shader_parameter("profondita_fughe", 0.0)
+				if nome == "pavimento_bagnato":
+					sm.set_shader_parameter("chiazze_rumore", 0.0)
+					sm.set_shader_parameter("maschera_pozze", load(POZZE))
+					sm.set_shader_parameter("rettangolo_pozze", RETTANGOLO_POZZE)
 				nuovo = sm
 			elif nome == "lamiera_forata":
 				# La canaletta della camera delle onde (riscontro della v0.3.1, punto 5): è una scatola
@@ -270,8 +298,19 @@ func _prepara_acqua() -> void:
 
 # --- Luci segnaposto (le finali le fa la sessione grafica) ------------------------------------
 
-func _prepara_luci() -> void:
-	for tubo in ambienti.find_children("*_tubo_sfarfalla", "MeshInstance3D", true, false):
+## Il raccordo arriva dopo (RaccordoARichiesta): gli stessi materiali, luci e decal del resto.
+func prepara_raccordo(racc: Node3D) -> void:
+	_applica_materiali(racc)
+	_prepara_luci(racc)
+	_decal_raccordo(racc)
+
+
+## Quante rosse sono già passate (l'alternanza di ombre e sfarfallii continua nel raccordo).
+var _rosse := 0
+
+
+func _prepara_luci(radice: Node) -> void:
+	for tubo in radice.find_children("*_tubo_sfarfalla", "MeshInstance3D", true, false):
 		var neon: Node3D = NEON_SCRIPT.new()
 		neon.name = String(tubo.name).replace("_tubo_sfarfalla", "_neon")
 		neon.set(&"modalita", 1)
@@ -292,21 +331,20 @@ func _prepara_luci() -> void:
 		luce.position = Vector3(0, -0.2, 0)
 		neon.add_child(luce)
 		genitore.add_child(neon)
-	var i := 0
-	for l in ambienti.find_children("LUCE_rossa_*", "Light3D", true, false):
+	for l in radice.find_children("LUCE_rossa_*", "Light3D", true, false):
 		var le: Node3D = LUCE_EMERGENZA_SCRIPT.new()
 		le.name = String(l.name).replace("LUCE_rossa_", "emergenza_")
-		le.set(&"modalita", 1 if i % 3 == 2 else 0)
+		le.set(&"modalita", 1 if _rosse % 3 == 2 else 0)
 		le.set(&"energia", 2.0)
 		le.set(&"portata", 8.0)
 		le.set(&"energia_nebbia", 0.4)
-		le.set(&"ombre", i % 2 == 0)
+		le.set(&"ombre", _rosse % 2 == 0)
 		l.get_parent().add_child(le)
 		le.global_position = l.global_position
 		l.visible = false
 		_nascondi_lampada_addon.call_deferred(le)
-		i += 1
-	for l in ambienti.find_children("LUCE_*", "Light3D", true, false):
+		_rosse += 1
+	for l in radice.find_children("LUCE_*", "Light3D", true, false):
 		if l.visible and not String(l.name).begins_with("LUCE_rossa_"):
 			l.light_energy = minf(l.light_energy, 2.0)
 			if l is OmniLight3D:
@@ -345,8 +383,10 @@ func _decal() -> void:
 	for p in [Vector3(-4.6, 0.0, -1.2), Vector3(2.2, 0.0, 1.0), Vector3(6.4, 0.0, 3.4)]:
 		MaterialiInterni.decal(sala, "macchia", p, Vector3.UP, 1.6, 1.6, 0.6, rng.randf_range(0, TAU))
 	MaterialiInterni.decal(sala, "crepa", Vector3(-8.98, 0.7, 4.0), Vector3(1, 0, 0), 1.0, 1.0, 0.9, 1.0)
-	# raccordo: colature sul muro sud del corridoio, macchie a terra e sul pianerottolo in cima
-	var racc: Node3D = $Ambienti/Raccordo
+
+
+## Il raccordo: colature sul muro sud del corridoio, macchie a terra e sul pianerottolo in cima.
+func _decal_raccordo(racc: Node3D) -> void:
 	for x in [47.4, 49.9]:
 		MaterialiInterni.decal(racc, "ruggine", Vector3(x, 1.9, 2.38), Vector3(0, 0, -1), 0.6, 1.4, 0.8)
 	MaterialiInterni.decal(racc, "macchia", Vector3(48.2, 0.0, 1.4), Vector3.UP, 1.4, 1.4, 0.6, 0.7)

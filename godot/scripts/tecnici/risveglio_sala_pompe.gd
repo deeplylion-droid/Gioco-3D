@@ -101,6 +101,7 @@ func _ready() -> void:
 		# dietro la porta del ponte, su per il raccordo, ci sono le stanze della Risalita (caricate nel thread dal
 		# checkpoint della sala pompe): con AttesaZone la porta aspetta che siano pronte (scelta dell'utente, 25 ottobre)
 		porta.zona = &"risalita"
+		porta.altre_zone = [RaccordoARichiesta.ZONA] as Array[StringName]
 		# la zona dietro non è ancora pronta (un PC lento): il maniglione scatta e il motore delle porte lavora
 		# finché la porta non si apre da sola (AttesaZone)
 		var motore: Array[Node] = [null]

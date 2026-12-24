@@ -1,0 +1,293 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/game/checkpoint.gd" id="51_6p6f5"]
+[ext_resource type="PackedScene" path="res://scenes/tecnici/tecnici.tscn" id="55_wqip5"]
+[ext_resource type="Script" path="res://scripts/tecnici/tecnici.gd" id="56_hh5ih"]
+[ext_resource type="PackedScene" path="res://scenes/props/turbine.tscn" id="57_4wvoy"]
+[ext_resource type="Script" path="res://scripts/mechanisms/turbine.gd" id="58_0po16"]
+[ext_resource type="Script" path="res://scripts/tecnici/girante_turbina.gd" id="59_t7ggl"]
+[ext_resource type="Script" path="res://scripts/tecnici/pompa.gd" id="60_dl1fu"]
+[ext_resource type="Script" path="res://scripts/tecnici/leva_grande.gd" id="61_kqlga"]
+[ext_resource type="Script" path="res://scripts/tecnici/paratia.gd" id="62_n702r"]
+[ext_resource type="Script" path="res://scripts/tecnici/porta_maniglione.gd" id="63_ru2e7"]
+[ext_resource type="Script" path="res://scripts/tecnici/monitor_crt.gd" id="64_vdl58"]
+[ext_resource type="ArrayMesh" path="res://assets/tecnici/schermo_crt_sul_vetro.res" id="65_pwl5v"]
+[ext_resource type="Texture2D" path="res://assets/tecnici/monitor_sala.jpg" id="66_ow6up"]
+[ext_resource type="Script" path="res://scripts/tecnici/risveglio_sala_pompe.gd" id="67_qcrvb"]
+[ext_resource type="Script" path="res://scripts/tecnici/serranda_magazzino.gd" id="68_g1qgu"]
+[ext_resource type="Script" path="res://scripts/mechanisms/lettore_tessera.gd" id="84_lettore"]
+[ext_resource type="Script" path="res://scripts/risalita/lettore_vero.gd" id="85_lettore_vero"]
+[ext_resource type="Script" path="res://scripts/game/disegno_bambino.gd" id="storia_disegno"]
+[ext_resource type="Texture2D" path="res://assets/storia_disegni/disegno_d2.jpg" id="storia_d2"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ogyox"]
+size = Vector3(0.45, 0.45, 0.946154)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_bsrfg"]
+size = Vector3(2.6, 3, 3)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_hnm22"]
+size = Vector3(1.2, 3, 2.8)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ri1vs"]
+size = Vector3(1.4, 3, 2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ae3f5"]
+size = Vector3(1.6, 3, 1.6)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_uch4t"]
+size = Vector3(1.6, 3, 3)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_albqy"]
+size = Vector3(1.4, 3, 2.4)
+
+[sub_resource type="BoxShape3D" id="forma_lettore"]
+size = Vector3(0.2, 0.28, 0.14)
+
+[node name="Prova" type="Node3D"]
+
+[node name="Tecnici" type="Node3D" parent="." instance=ExtResource("55_wqip5")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0, -9.05, 1.36)
+script = ExtResource("56_hh5ih")
+giocatore_proprio = false
+
+[node name="Logica" type="Node3D" parent="Tecnici"]
+
+[node name="SalaPompe" type="Node3D" parent="Tecnici/Logica"]
+
+[node name="Turbina3" type="Node3D" parent="Tecnici/Logica/SalaPompe" instance=ExtResource("57_4wvoy")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 40.8, 1.2, -3.25)
+script = ExtResource("58_0po16")
+show_model = false
+
+[node name="Girante3" type="Node" parent="Tecnici/Logica/SalaPompe" node_paths=PackedStringArray("turbina")]
+script = ExtResource("59_t7ggl")
+turbina = NodePath("../Turbina3")
+girante_path = NodePath("../../../Ambienti/SalaPompe/TURBINA_3")
+
+[node name="Pompa3" type="Node3D" parent="Tecnici/Logica/SalaPompe"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 40.525, 1.03, -5.25)
+script = ExtResource("60_dl1fu")
+corpi = Array[NodePath]([NodePath("../../../Ambienti/SalaPompe/POMPA_3"), NodePath("../../../Ambienti/SalaPompe/POMPA_3_modello")])
+vapore_path = NodePath("../../../Ambienti/SalaPompe/VAPORE_pompa_3")
+
+[node name="Turbina1" type="Node3D" parent="Tecnici/Logica/SalaPompe" instance=ExtResource("57_4wvoy")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 31.8, 1.2, -3.25)
+script = ExtResource("58_0po16")
+show_model = false
+
+[node name="Girante1" type="Node" parent="Tecnici/Logica/SalaPompe" node_paths=PackedStringArray("turbina")]
+script = ExtResource("59_t7ggl")
+turbina = NodePath("../Turbina1")
+girante_path = NodePath("../../../Ambienti/SalaPompe/TURBINA_1")
+
+[node name="Pompa1" type="Node3D" parent="Tecnici/Logica/SalaPompe"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 31.525, 1.03, -5.25)
+script = ExtResource("60_dl1fu")
+corpi = Array[NodePath]([NodePath("../../../Ambienti/SalaPompe/POMPA_1")])
+vapore_path = NodePath("../../../Ambienti/SalaPompe/VAPORE_pompa_1")
+
+[node name="Turbina2" type="Node3D" parent="Tecnici/Logica/SalaPompe" instance=ExtResource("57_4wvoy")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 36.3, 1.2, -3.25)
+script = ExtResource("58_0po16")
+show_model = false
+
+[node name="Girante2" type="Node" parent="Tecnici/Logica/SalaPompe" node_paths=PackedStringArray("turbina")]
+script = ExtResource("59_t7ggl")
+turbina = NodePath("../Turbina2")
+girante_path = NodePath("../../../Ambienti/SalaPompe/TURBINA_2")
+
+[node name="Pompa2" type="Node3D" parent="Tecnici/Logica/SalaPompe"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 36.025, 1.03, -5.25)
+script = ExtResource("60_dl1fu")
+corpi = Array[NodePath]([NodePath("../../../Ambienti/SalaPompe/POMPA_2")])
+vapore_path = NodePath("../../../Ambienti/SalaPompe/VAPORE_pompa_2")
+
+[node name="Leva" type="Node3D" parent="Tecnici/Logica/SalaPompe"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 46.114, 3.7159998, -4.954)
+script = ExtResource("61_kqlga")
+leva_path = NodePath("../../../Ambienti/SalaPompe/LEVA")
+reti = Array[NodePath]([NodePath("../../../Ambienti/SalaPompe/GRATA_leva"), NodePath("../../../Ambienti/SalaPompe/gabbia_leva")])
+
+[node name="Paratia1" type="Node" parent="Tecnici/Logica/SalaPompe"]
+script = ExtResource("62_n702r")
+pannello_path = NodePath("../../../Ambienti/CameraOnde/PARATIA_1")
+
+[node name="Paratia2" type="Node" parent="Tecnici/Logica/SalaPompe"]
+script = ExtResource("62_n702r")
+pannello_path = NodePath("../../../Ambienti/CameraOnde/PARATIA_2")
+discesa = 2.2
+
+[node name="CardinePorta" type="Marker3D" parent="Tecnici/Logica/SalaPompe"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 46.25, 0, 1.9300001)
+
+[node name="Maniglione" type="Area3D" parent="Tecnici/Logica/SalaPompe"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 46.112316, 1, 1.4000026)
+collision_layer = 16
+collision_mask = 0
+monitoring = false
+script = ExtResource("63_ru2e7")
+porta_path = NodePath("../../../Ambienti/SalaPompe/PORTA_ponte")
+cardine_path = NodePath("../CardinePorta")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Tecnici/Logica/SalaPompe/Maniglione"]
+shape = SubResource("BoxShape3D_ogyox")
+
+[node name="Monitor" type="Node" parent="Tecnici/Logica/SalaPompe"]
+script = ExtResource("64_vdl58")
+schermo_path = NodePath("../../../Ambienti/SalaPompe/SCHERMO_CRT")
+luce_path = NodePath("../../../Ambienti/SalaPompe/LUCE_crt")
+schermo_sul_vetro = ExtResource("65_pwl5v")
+immagine = ExtResource("66_ow6up")
+
+[node name="Risveglio" type="Node" parent="Tecnici/Logica/SalaPompe" node_paths=PackedStringArray("turbine", "pompe", "leva", "paratie", "porta", "monitor", "checkpoint", "vasca")]
+script = ExtResource("67_qcrvb")
+turbine = [NodePath("../Turbina3"), NodePath("../Turbina1"), NodePath("../Turbina2")]
+pompe = [NodePath("../Pompa3"), NodePath("../Pompa1"), NodePath("../Pompa2")]
+leva = NodePath("../Leva")
+paratie = [NodePath("../Paratia1"), NodePath("../Paratia2")]
+porta = NodePath("../Maniglione")
+monitor = NodePath("../Monitor")
+vapori = Array[NodePath]([NodePath("../../../Ambienti/SalaPompe/VAPORE_collettore"), NodePath("../../../Ambienti/SalaPompe/VAPORE_perdita_ovest")])
+checkpoint = NodePath("../../Checkpoint/CheckpointRisveglio")
+punto_lontano = Vector3(0, 0.6, 10)
+vasca = NodePath("../../../Acqua/VascaRaccolta")
+
+[node name="Checkpoint" type="Node3D" parent="Tecnici/Logica"]
+
+[node name="CheckpointPozzo" type="Area3D" parent="Tecnici/Logica/Checkpoint" node_paths=PackedStringArray("spawn_point")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.94, 1.5, 0)
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+script = ExtResource("51_6p6f5")
+order = 5
+spawn_point = NodePath("Ripartenza")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Tecnici/Logica/Checkpoint/CheckpointPozzo"]
+shape = SubResource("BoxShape3D_bsrfg")
+
+[node name="Ripartenza" type="Marker3D" parent="Tecnici/Logica/Checkpoint/CheckpointPozzo"]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0.3, -1.5, 0)
+
+[node name="CheckpointSalaPompe" type="Area3D" parent="Tecnici/Logica/Checkpoint" node_paths=PackedStringArray("spawn_point")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 29.8, 1.5, 0)
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+script = ExtResource("51_6p6f5")
+order = 6
+spawn_point = NodePath("Ripartenza")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Tecnici/Logica/Checkpoint/CheckpointSalaPompe"]
+shape = SubResource("BoxShape3D_hnm22")
+
+[node name="Ripartenza" type="Marker3D" parent="Tecnici/Logica/Checkpoint/CheckpointSalaPompe"]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0.6, -1.5, 0)
+
+[node name="CheckpointRisveglio" type="Area3D" parent="Tecnici/Logica/Checkpoint" node_paths=PackedStringArray("spawn_point")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 44.7, 0, 1.4)
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+script = ExtResource("51_6p6f5")
+order = 7
+spawn_point = NodePath("Ripartenza")
+
+[node name="Ripartenza" type="Marker3D" parent="Tecnici/Logica/Checkpoint/CheckpointRisveglio"]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0, 0, 0)
+
+[node name="CheckpointT7Inizio" type="Area3D" parent="Tecnici/Logica/Checkpoint" node_paths=PackedStringArray("spawn_point")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 47.5, 1.5, 1.4)
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+script = ExtResource("51_6p6f5")
+order = 8
+spawn_point = NodePath("Ripartenza")
+solo_al_buio = true
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Tecnici/Logica/Checkpoint/CheckpointT7Inizio"]
+shape = SubResource("BoxShape3D_ri1vs")
+
+[node name="Ripartenza" type="Marker3D" parent="Tecnici/Logica/Checkpoint/CheckpointT7Inizio"]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0, -1.5, 0)
+
+[node name="CheckpointRaccordo" type="Area3D" parent="Tecnici/Logica/Checkpoint" node_paths=PackedStringArray("spawn_point")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 44.04, 8.75, -7.8)
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+script = ExtResource("51_6p6f5")
+order = 9
+spawn_point = NodePath("Ripartenza")
+solo_al_buio = true
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Tecnici/Logica/Checkpoint/CheckpointRaccordo"]
+shape = SubResource("BoxShape3D_ae3f5")
+
+[node name="Ripartenza" type="Marker3D" parent="Tecnici/Logica/Checkpoint/CheckpointRaccordo"]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, -1.5, 0)
+
+[node name="CheckpointMagazzino" type="Area3D" parent="Tecnici/Logica/Checkpoint" node_paths=PackedStringArray("spawn_point")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 27.64, 10.55, 15)
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+script = ExtResource("51_6p6f5")
+order = 15
+spawn_point = NodePath("Ripartenza")
+solo_al_buio = true
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Tecnici/Logica/Checkpoint/CheckpointMagazzino"]
+shape = SubResource("BoxShape3D_uch4t")
+
+[node name="Ripartenza" type="Marker3D" parent="Tecnici/Logica/Checkpoint/CheckpointMagazzino"]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, -1.5, 0)
+
+[node name="CheckpointSerranda" type="Area3D" parent="Tecnici/Logica/Checkpoint" node_paths=PackedStringArray("spawn_point")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.94, 10.55, 15)
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+script = ExtResource("51_6p6f5")
+order = 16
+spawn_point = NodePath("Ripartenza")
+solo_al_buio = true
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Tecnici/Logica/Checkpoint/CheckpointSerranda"]
+shape = SubResource("BoxShape3D_albqy")
+
+[node name="Ripartenza" type="Marker3D" parent="Tecnici/Logica/Checkpoint/CheckpointSerranda"]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, -1.5, 0)
+
+[node name="SerrandaMagazzino" type="Node3D" parent="Tecnici/Logica" node_paths=PackedStringArray("lettore")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 18.99, 9.05, 15)
+script = ExtResource("68_g1qgu")
+modello = NodePath("../../Ambienti/Raccordo/RACCORDO_dettagli")
+size = Vector3(1.8, 2.5, 0.2)
+open_offset = Vector3(0, 1.95, 0)
+open_speed = 0.4
+lettore = NodePath("../LettoreTessera")
+
+[node name="LettoreTessera" type="Area3D" parent="Tecnici/Logica" node_paths=PackedStringArray("aspetto")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 19.1, 10.35, 16.3)
+script = ExtResource("84_lettore")
+mostra_segnaposto = false
+aspetto = NodePath("Aspetto")
+editor_description = "Il lettore della keycard (scelta dell'utente del 19 ottobre: il lettore 1), sul muro del magazzino a destra della serranda: la serranda si apre solo passando la keycard dell'infermeria."
+
+[node name="Forma" type="CollisionShape3D" parent="Tecnici/Logica/LettoreTessera"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.07)
+shape = SubResource("forma_lettore")
+
+[node name="Aspetto" type="Node3D" parent="Tecnici/Logica/LettoreTessera"]
+script = ExtResource("85_lettore_vero")
+
+[node name="StoriaD2" type="Node3D" parent="Tecnici"]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 52.5996, 1.1, 1.5)
+script = ExtResource("storia_disegno")
+disegno = ExtResource("storia_d2")
+pastello = true
+pastello_dove = Vector2(0.15, 0.1)
+
