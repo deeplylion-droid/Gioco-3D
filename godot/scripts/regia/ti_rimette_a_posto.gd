@@ -299,7 +299,7 @@ func _metti_la_mano(qui: Vector3) -> void:
 	var mondo := Basis(dorso, braccio, dorso.cross(braccio))
 	_mano.global_transform = Transform3D(mondo * suo.inverse(), qui + verso * DOVE_MANO.z + lato * DOVE_MANO.x + Vector3.UP * DOVE_MANO.y)
 	for n in _mano.find_children("*", "GeometryInstance3D", true, false):
-		(n as GeometryInstance3D).layers = STRATO_MANO | 1
+		Strati.metti(n as GeometryInstance3D, STRATO_MANO | 1)
 
 
 ## Era ancora qui: la sua luce ti sta sopra la mano, poi si allontana lungo la scia e torna nell'acqua.
