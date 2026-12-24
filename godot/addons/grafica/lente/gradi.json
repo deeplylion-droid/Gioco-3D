@@ -1,16 +1,16 @@
 {
 	"_leggimi": "I gradi della LUT viva, uno per zona. nero: il pavimento in 0-255, mai 0-0-0 e mai sopra 5. contrasto: potenza attorno a 0,42. ombre e luci: tinte che moltiplicano; larghezza: fin dove arrivano le ombre. Esposizione e contrasto del tone mapping li scrive RegiaLuce, qui non ci sono (tarati con AgX a 1,15).",
 	"menu": {"nero": [1, 2, 4], "contrasto": 1.26, "ombre": [0.92, 0.98, 1.12], "larghezza": 0.35, "luci": [1.03, 0.99, 0.97], "saturazione": 1.02},
-	"interni": {"nero": [2, 2, 3], "contrasto": 1.24, "ombre": [0.94, 1.0, 1.06], "larghezza": 0.32, "luci": [1.0, 1.0, 0.98], "saturazione": 0.94},
+	"interni": {"nero": [1, 1, 2], "contrasto": 1.24, "ombre": [0.94, 1.0, 1.06], "larghezza": 0.32, "luci": [1.0, 1.0, 0.98], "saturazione": 0.94},
 	"sala_accesa": {"nero": [1, 2, 4], "contrasto": 1.22, "ombre": [0.9, 0.99, 1.12], "larghezza": 0.35, "luci": [1.02, 1.0, 0.96], "saturazione": 0.96},
-	"tecnici": {"nero": [1, 3, 2], "contrasto": 1.16, "ombre": [0.94, 1.04, 1.0], "larghezza": 0.34, "luci": [0.99, 1.02, 0.95], "saturazione": 0.9},
-	"fiume": {"nero": [3, 2, 1], "contrasto": 1.28, "ombre": [1.05, 1.0, 0.93], "larghezza": 0.34, "luci": [1.04, 1.0, 0.92], "saturazione": 0.95},
-	"infermeria": {"nero": [2, 3, 2], "contrasto": 1.2, "ombre": [0.98, 1.05, 0.98], "larghezza": 0.4, "luci": [0.98, 1.02, 0.97], "saturazione": 0.88},
+	"tecnici": {"nero": [1, 2, 1], "contrasto": 1.16, "ombre": [0.94, 1.04, 1.0], "larghezza": 0.34, "luci": [0.99, 1.02, 0.95], "saturazione": 0.98},
+	"fiume": {"nero": [2, 1, 1], "contrasto": 1.28, "ombre": [1.05, 1.0, 0.93], "larghezza": 0.34, "luci": [1.04, 1.0, 0.92], "saturazione": 0.95},
+	"infermeria": {"nero": [1, 2, 1], "contrasto": 1.2, "ombre": [0.98, 1.05, 0.98], "larghezza": 0.4, "luci": [0.98, 1.02, 0.97], "saturazione": 0.88},
 	"pozze": {"nero": [4, 4, 5], "contrasto": 1.06, "ombre": [1.0, 1.0, 1.04], "larghezza": 0.45, "luci": [1.02, 1.0, 1.0], "saturazione": 0.92},
 	"sala_buio": {"nero": [1, 2, 5], "contrasto": 1.27, "ombre": [0.88, 0.98, 1.14], "larghezza": 0.35, "luci": [1.02, 0.99, 0.98], "saturazione": 0.98},
-	"torre": {"nero": [2, 2, 3], "contrasto": 1.25, "ombre": [0.93, 1.01, 1.05], "larghezza": 0.35, "luci": [1.04, 1.0, 0.93], "saturazione": 1.0},
+	"torre": {"nero": [1, 1, 2], "contrasto": 1.25, "ombre": [0.93, 1.01, 1.05], "larghezza": 0.35, "luci": [1.04, 1.0, 0.93], "saturazione": 1.0},
 	"tunnel": {"nero": [0, 2, 4], "contrasto": 1.24, "ombre": [0.9, 1.03, 1.1], "larghezza": 0.36, "luci": [1.01, 1.0, 0.97], "saturazione": 0.96},
 	"finale": {"nero": [3, 3, 3], "contrasto": 1.08, "ombre": [1.0, 1.0, 1.0], "larghezza": 0.4, "luci": [1.03, 1.0, 0.95], "saturazione": 0.96},
-	"viola": {"nero": [2, 2, 5], "contrasto": 1.3, "ombre": [0.95, 0.93, 1.38], "larghezza": 0.55, "luci": [0.97, 1.0, 1.08], "saturazione": 0.88},
+	"viola": {"nero": [1, 1, 3], "contrasto": 1.3, "ombre": [0.95, 0.93, 1.38], "larghezza": 0.55, "luci": [0.97, 1.0, 1.08], "saturazione": 0.88},
 	"lei_vicina": {"nero": [5, 1, 4], "contrasto": 1.27, "ombre": [1.07, 0.94, 1.07], "larghezza": 0.35, "luci": [1.02, 0.98, 1.0], "saturazione": 1.0}
 }

@@ -42,6 +42,7 @@ Nave.sfasa(a, &"ferma", 4.0)                                     # «è lei»: a
 - **La grande onda** (`Nave.onde_grandi = false`): il moto è provato in `test_nave`, la lama d'acqua (`OndaSala`) e la cupola sommersa no.
 - **Il viso col dito** sull'oblò (`vetri_appannati.gd`, `col_dito = false`). La condensa che si pulisce col getto è accesa, non guardata.
 - **I muri che piangono**: `nave_velo()` è già in `wet_surface`, ma vale solo con `ZonaNave.bagnato` sopra zero, e nessuna zona lo usa.
+- Il lampo e il soffitto: `SalaNave._fogli` chiude soffitto e pareti alte alla luce del lampo (prima la attraversava); si torna indietro svuotando la lista.
 - **Le pulci di mare** (`PulciDiMare`) e **i coni di luce** (`Fascio`): nessuna zona li mette ancora.
 - **L'ombra sulla cupola**: nessuno la chiama ancora.
 

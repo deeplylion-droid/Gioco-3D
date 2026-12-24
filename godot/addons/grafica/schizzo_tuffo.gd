@@ -43,6 +43,7 @@ func _ready() -> void:
 	_schiuma_mat = ShaderMaterial.new()
 	_schiuma_mat.shader = _shader("schiuma", SCHIUMA)
 	_schiuma_mat.set_shader_parameter(&"rumore", RUMORE)
+	_schiuma_mat.set_shader_parameter(&"pizzo", PIZZO)
 	_schiuma = MeshInstance3D.new()
 	_schiuma.name = "Schiuma"
 	_schiuma.mesh = _piano()
@@ -51,14 +52,15 @@ func _ready() -> void:
 	_schiuma.position = Vector3(0.0, 0.015, 0.0)
 	_schiuma.visible = false
 	add_child(_schiuma)
-	_gocce = _particelle("Gocce", 220, 1.4, _goccia(0.02, 0.08), 0.95)
-	_spruzzo = _particelle("Spruzzo", 420, 0.9, _goccia(0.008, 0.05), 0.97)
+	_gocce = _particelle("Gocce", 260, 1.4, _goccia(0.022, 0.09), 0.95)
+	_spruzzo = _particelle("Spruzzo", 420, 0.9, _goccia(0.009, 0.07), 0.97)
 	_rimbalzo = _particelle("Rimbalzo", 70, 1.1, _goccia(0.018, 0.1), 0.6)
 	set_process(false)
 
 
 ## Fa partire lo schizzo nel punto [param pelo] (sul pelo dell'acqua).
-func schizza(pelo: Vector3, f := 1.0) -> void:
+## [param con_schiuma]: falso dove la schiuma la fa già l'acqua (WaterBody con la simulazione).
+func schizza(pelo: Vector3, f := 1.0, con_schiuma := true) -> void:
 	forza = f
 	global_position = pelo
 	_t = 0.0
@@ -88,7 +90,7 @@ func schizza(pelo: Vector3, f := 1.0) -> void:
 	_rimbalzo.amount_ratio = clampf(k, 0.25, 1.0)
 	_rimbalzo.emitting = false
 	_corona.visible = true
-	_schiuma.visible = true
+	_schiuma.visible = con_schiuma
 	_aggiorna()
 	set_process(true)
 
@@ -165,28 +167,24 @@ static func _piano() -> Mesh:
 	return _risorse["piano"]
 
 
+const GOCCIA := preload("res://addons/acqua/shaders/water_droplet.gdshader")
+const PIZZO := preload("res://addons/acqua/textures/foam.png")
+
+
+## Una goccia: un quadrato verso la camera che rifrange quello che c'è dietro e prende il riflesso delle lampade, tirato
+## lungo il moto. Prima erano capsule grigie, che al buio sembravano strisce di carta (dicembre).
 static func _goccia(raggio: float, lungo: float) -> Mesh:
 	var chiave := "goccia_%s_%s" % [raggio, lungo]
 	if not _risorse.has(chiave):
-		var c := CapsuleMesh.new()
-		c.radius = raggio
-		c.height = lungo
-		c.radial_segments = 8
-		c.rings = 3
-		var m := StandardMaterial3D.new()
-		# acqua: chiara, lucidissima e un po' trasparente, con un filo di luce propria bianca (al buio, grigie
-		# e opache, sembravano sassolini)
-		m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-		m.albedo_color = Color(0.85, 0.9, 0.95, 0.6)
-		m.roughness = 0.04
-		m.metallic_specular = 1.0
-		m.emission_enabled = true
-		m.emission = Color(0.75, 0.8, 0.85)
-		m.emission_energy_multiplier = 0.35
-		m.rim_enabled = true
-		m.rim = 0.6
-		c.material = m
-		_risorse[chiave] = c
+		var q := QuadMesh.new()
+		q.size = Vector2(raggio * 2.0, maxf(lungo, raggio * 2.2))
+		var m := ShaderMaterial.new()
+		m.shader = GOCCIA
+		m.set_shader_parameter(&"opacity", 0.9)
+		m.set_shader_parameter(&"refraction", 0.03)
+		m.set_shader_parameter(&"rim_light", 0.8)
+		q.material = m
+		_risorse[chiave] = q
 	return _risorse[chiave]
 
 
@@ -221,61 +219,72 @@ func _particelle(nome: String, quante: int, vita: float, mesh: Mesh, esplosivo: 
 	return p
 
 
+## L'acqua bianca prende la luce della stanza ma non il suo colore (la luce rosa di lei la tingerebbe tutta: "sembra
+## gelatina", 22 ottobre), e al buio resta buia.
+const LUCE_BIANCA := """
+void light() {
+	float l = dot(LIGHT_COLOR, vec3(0.3, 0.59, 0.11));
+	float avvolge = clamp(dot(NORMAL, LIGHT) * 0.5 + 0.5, 0.0, 1.0);
+	DIFFUSE_LIGHT += mix(vec3(l), LIGHT_COLOR, 0.3) * avvolge * ATTENUATION / PI;
+	vec3 h = normalize(LIGHT + VIEW);
+	SPECULAR_LIGHT += LIGHT_COLOR * ATTENUATION * pow(max(dot(NORMAL, h), 0.0), 90.0) * 1.5;
+}
+"""
+
 const CORONA := """
 shader_type spatial;
-// La corona d'acqua del tuffo: acqua bianca e trasparente, più chiara di taglio e dove fa schiuma (non prende
-// le luci della sala: la luce rosa di lei la tingerebbe tutta); un filo di rosa solo vicino alla base, la sua
-// luce da sotto. Le altezze cambiano lungo il giro e la lamina si apre subito in fili verticali (vita da 0 a
-// 1): intera resta solo in basso. Niente coppa liscia.
-render_mode unshaded, cull_disabled, depth_draw_never, blend_mix;
+// La corona d'acqua del tuffo: una lamina di vetro che rifrange, bianca solo dove si rompe. Le altezze cambiano lungo il
+// giro e la lamina si apre subito in fili verticali (vita da 0 a 1): intera resta solo in basso.
+render_mode cull_disabled, depth_draw_never, blend_mix;
+uniform sampler2D schermo : hint_screen_texture, filter_linear_mipmap, repeat_disable;
 uniform sampler2D rumore : filter_linear_mipmap, repeat_enable;
 uniform float vita = 0.0;
-uniform vec3 base_rosa = vec3(0.55, 0.22, 0.42);
 varying float alt;
 varying float giro;
 void vertex() {
 	alt = VERTEX.y + 0.5;
 	giro = UV.x;
-	// altezze irregolari lungo il giro: fili alti e bassi
-	float h = 0.45 + 0.9 * textureLod(rumore, vec2(UV.x * 5.0, 0.37), 0.0).r;
+	float h = 0.35 + 1.1 * textureLod(rumore, vec2(UV.x * 5.0, 0.37), 0.0).r;
 	VERTEX.y = alt * h - 0.5;
 	VERTEX.xz *= 1.0 + alt * alt * (0.7 + 0.9 * vita);
 }
 void fragment() {
-	float n = texture(rumore, vec2(giro * 3.0, alt * 0.7 - vita * 0.5)).r;
-	float fili = texture(rumore, vec2(giro * 17.0 + 0.37, alt * 0.35 + vita * 0.3)).r;
-	// la lamina si rompe in fili subito, sempre di più in alto e col tempo
-	float soglia = 0.22 + 0.45 * vita + 0.35 * alt;
-	if (fili < soglia) {
+	float n = texture(rumore, vec2(giro * 6.0, alt * 0.9 - vita * 0.6)).r;
+	float fili = texture(rumore, vec2(giro * 23.0 + 0.37, alt * 0.22 + vita * 0.25)).r;
+	float resto = fili - (0.2 + 0.5 * vita + 0.38 * alt);
+	if (resto < 0.0) {
 		discard;
 	}
-	float cima = 1.0 - smoothstep(0.75, 1.0, alt + (n - 0.5) * 0.4);
-	if (cima < 0.5) {
-		discard;
-	}
-	float schiuma = smoothstep(0.45, 0.8, n);
-	float taglio = pow(1.0 - abs(dot(NORMAL, VIEW)), 2.0);
-	ALBEDO = vec3(0.62, 0.66, 0.7) * (0.55 + 0.45 * schiuma + 0.4 * taglio) + base_rosa * pow(1.0 - alt, 4.0) * 0.35;
-	ALPHA = clamp(0.28 + 0.45 * schiuma + 0.35 * taglio, 0.0, 0.92) * (1.0 - 0.6 * vita);
+	float orlo = 1.0 - smoothstep(0.0, 0.09, resto);
+	vec2 pend = vec2(texture(rumore, vec2(giro * 6.0 + 0.04, alt * 0.9 - vita * 0.6)).r - n, texture(rumore, vec2(giro * 6.0, alt * 0.9 + 0.05 - vita * 0.6)).r - n);
+	NORMAL = normalize(NORMAL + vec3(pend * 2.5, 0.0));
+	float taglio = pow(1.0 - abs(dot(NORMAL, VIEW)), 3.0);
+	float schiuma = clamp(smoothstep(0.55, 0.85, n) * 0.6 + orlo * 0.7 + alt * 0.25, 0.0, 1.0);
+	vec3 dietro = textureLod(schermo, clamp(SCREEN_UV + pend * 0.09 + NORMAL.xy * 0.018, vec2(0.001), vec2(0.999)), 0.8).rgb;
+	ALBEDO = vec3(0.82, 0.88, 0.9) * mix(0.05, 0.75, schiuma);
+	EMISSION = dietro * (1.0 - schiuma * 0.75) * (0.9 + 0.5 * taglio);
+	ALPHA = clamp(0.75 + 0.25 * orlo, 0.0, 1.0) * (1.0 - smoothstep(0.75, 1.0, vita));
 }
-"""
+""" + LUCE_BIANCA
 
 const SCHIUMA := """
 shader_type spatial;
-// La schiuma bianca sull'acqua dopo il tuffo: chiazze che si allargano e si diradano (vita da 0 a 1). Non prende
-// le luci (la luce rosa di lei la tingerebbe): bianco smorzato, come la corona.
-render_mode unshaded, cull_disabled, depth_draw_opaque;
+// La schiuma sull'acqua dopo il tuffo: un pizzo che si allarga, si buca e si scioglie (vita da 0 a 1).
+render_mode cull_disabled, depth_draw_never, blend_mix;
 uniform sampler2D rumore : filter_linear_mipmap, repeat_enable;
+uniform sampler2D pizzo : filter_linear_mipmap, repeat_enable;
 uniform float vita = 0.0;
 void fragment() {
 	vec2 c = UV - 0.5;
 	float r = length(c) * 2.0;
-	float n = texture(rumore, UV * 2.5 + vec2(vita * 0.2, 0.0)).r * 0.6 + texture(rumore, UV * 8.0 - vec2(0.0, vita * 0.3)).r * 0.4;
-	float bordo = 1.0 - smoothstep(0.55, 1.0, r);
-	float k = bordo * (1.0 - vita);
-	if (n * k < 0.28) {
-		discard;
-	}
-	ALBEDO = vec3(0.5, 0.53, 0.55) * (0.7 + 0.3 * n);
+	float n = texture(rumore, UV * 1.7 + vec2(vita * 0.2, 0.0)).r;
+	float celle = texture(pizzo, UV * 1.6 + (n - 0.5) * 0.25).r;
+	float anello = smoothstep(0.12, 0.45, r + (n - 0.5) * 0.3) * (1.0 - smoothstep(0.55, 1.0, r + (n - 0.5) * 0.35));
+	float quanta = anello * (1.0 - vita) * (1.0 - vita);
+	float k = smoothstep(1.0 - quanta, 1.0 - quanta + 0.25, celle * 0.75 + n * 0.35);
+	NORMAL = normalize(NORMAL + vec3((n - 0.5) * 0.5, (celle - 0.5) * 0.4, 0.0));
+	ALBEDO = vec3(0.8, 0.85, 0.86);
+	ROUGHNESS = 0.8;
+	ALPHA = k * 0.85;
 }
-"""
+""" + LUCE_BIANCA

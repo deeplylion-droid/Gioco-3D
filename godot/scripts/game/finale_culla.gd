@@ -528,6 +528,8 @@ func _fase_girata() -> void:
 	_pl.input_enabled = true
 	var t := 0.0
 	while t < 5.0 and not _guarda_dentro():
+		if not is_inside_tree():
+			return
 		await get_tree().process_frame
 		t += get_process_delta_time()
 	if not _guarda_dentro():
@@ -577,6 +579,8 @@ func _fase_foglio() -> void:
 		if t > 2.2 and not giunti:
 			giunti = true
 			_in_cerchio(0.0, 1)
+		if not is_inside_tree():
+			return
 		await get_tree().process_frame
 		t += get_process_delta_time()
 	_pl.set_look(global_rotation.y, deg_to_rad(-13.0))
@@ -794,6 +798,8 @@ func _fase_culla() -> void:
 	var t := 0.0
 	while t < 1.5:
 		RegiaCamera.scena(&"finale_letto", global_transform * seduto, 62.0, 1.4)
+		if not is_inside_tree():
+			return
 		await get_tree().process_frame
 		t += get_process_delta_time()
 	_pl.teleport(to_global(BARCA + Vector3(0, 0, 1.9)), global_rotation.y)
@@ -807,6 +813,8 @@ func _fase_culla() -> void:
 	while t < 1.6:
 		var k := ease(t / 1.6, -1.8)
 		RegiaCamera.scena(&"finale_letto", (global_transform * da).interpolate_with(_dal_letto(), k), 66.0)
+		if not is_inside_tree():
+			return
 		await get_tree().process_frame
 		t += get_process_delta_time()
 	_ti_guardano(1.2)
@@ -941,6 +949,8 @@ func _fase_mani() -> void:
 			c0.mano(Corpo.DESTRA).posa(&"pugno")
 		var m2 := barca.punto(q + Vector3(0.05, 0.03, 0.0))
 		guanto.mani(m2, m2, clampf((tempo - 2.4) * 2.0, 0.0, 1.0) * (1.0 - via))
+		if not is_inside_tree():
+			return
 		await get_tree().process_frame
 		tempo += get_process_delta_time()
 	lana.metti(&"presa", 0.0)
