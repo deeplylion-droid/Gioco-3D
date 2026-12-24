@@ -68,6 +68,11 @@ const R_TUBO := 0.78
 ## Vuoto: si caricano da DIR.
 @export var modelli: Array[PackedScene] = []
 
+## I tubi lunghi del Serpentone, col binario e lei che ti insegue dentro (24 dicembre; Serpentone). Falso: i tubi di
+## prima, con la scivolata fisica, e lei che nei tubi non entra.
+@export var serpentone := true
+var serp: Serpentone
+
 var dati := {}
 var luci_dati := {}
 var checkpoint: Array[Checkpoint] = []
@@ -170,6 +175,8 @@ func _passi() -> Array:
 	out.append_array(StendardiInseguimento.passi(self))
 	if crea_luci:
 		out.append_array(_passi_luci())
+	if serpentone:
+		out.append(_serpentone_crea)
 	return out
 
 
@@ -333,6 +340,25 @@ func _nella_scaletta(q: Vector3) -> bool:
 				and q.y > piede.y - 0.5 and q.y < float(s["z1"]) + 1.5:
 			return true
 	return false
+
+
+## I tubi lunghi: i loro passi entrano in testa a quello che resta da costruire (a pezzi) o si fanno subito.
+func _serpentone_crea() -> void:
+	serp = Serpentone.new()
+	serp.name = "Serpentone"
+	serp.sala = self
+	add_child(serp)
+	serp.preso.connect(_presa_nel_tubo)
+	if _a_pezzi:
+		_coda = serp.passi() + _coda
+	else:
+		for passo in serp.passi():
+			(passo as Callable).call()
+
+
+## Lei ti ha raggiunto nel tubo.
+func _presa_nel_tubo() -> void:
+	GameState.kill_player(&"medusa")
 
 
 # --- tubi -------------------------------------------------------------------------------------------
@@ -1151,7 +1177,7 @@ func _lei_aggiorna(delta: float, p: Player) -> void:
 			else:
 				_girala_verso_giocatore()
 			var limite := 2.5 if _dove_scolo() else tempo_presa
-			var scappato := p != null and in_tubo(p.global_position) and _vasca_di(p.global_position) < 0
+			var scappato := p != null and (p.binario != null or in_tubo(p.global_position)) and _vasca_di(p.global_position) < 0
 			if _lei_t >= limite and p and not scappato:
 				_prendi()
 			elif scappato and not _dove_scolo():
@@ -1352,7 +1378,12 @@ func _physics_process(delta: float) -> void:
 	p.occhi_pelo = -INF
 	if GameState.is_dying or _sb1:
 		return
-	p.accovacciato_forzato = in_tubo(p.global_position)
+	p.accovacciato_forzato = p.binario != null or in_tubo(p.global_position)
+	if serp:
+		serp.guarda_ingresso(p)
+		if p.binario:
+			_vasca = -1
+			return
 	var ob := occhi_bocca(p.global_position + Vector3.UP * p.crouch_eye_height, p.camera.near)
 	p.occhi_pelo = ob.x
 	p.occhi_sopra = ob.y
@@ -1673,6 +1704,7 @@ const RISORSE_ACQUE := ["res://assets/materials/inseguimento/acqua_inseguimento.
 ## thread insieme alla torre.
 static func risorse() -> Array:
 	var out: Array = RISORSE_LEI.duplicate()
+	out.append_array(Serpentone.risorse())
 	out.append_array(RISORSE_ACQUE)
 	out.append_array(StendardiInseguimento.risorse())
 	out.append_array(SagomeClub.risorse())
