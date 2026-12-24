@@ -22,3 +22,6 @@ assets/ambiente/sala/sala_vasca_centrale.glb | sala_vasca_offerte | 5.0 | disegn
 assets/ambienti_interni/stanzino.gltf | porta_stanzino | 10.5 | anta che si apre: fessura col telaio
 assets/ambienti_interni/stanzino.gltf | luce_emergenza_stanzino_01 | 101 | fissata al muro ovest, che sta nel modello degli spogliatoi accanto: nel gioco montato tocca
 assets/ambiente/inseguimento/inseguimento_struttura.glb | ins_A_collare | 60 | collare attorno al tubo della torre sul muro ovest: il tubo sta nel modello della torre (qui il collare sembra a 6 cm da tutto); nel gioco montato è a 3,9 mm dal tubo, il gioco dell'intaglio (4 mm, come i collari della torre)
+# Decisione del coordinatore del 24 dicembre: si ammettono se toccano davvero. Misurato: tutti e 16 i pezzi incrociano la mesh
+# dello scafo e quella della corda (stesso modello, un'altra mesh: il controllo guarda solo la loro).
+assets/racconto/finale/scialuppa_culla.glb | Ferro_ferro | 410 | anelli e ganci di ferro infilati nello scafo, con la corda che ci passa dentro

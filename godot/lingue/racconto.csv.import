@@ -1,0 +1,19 @@
+[remap]
+
+importer="csv_translation"
+type="Translation"
+uid="uid://cpiu830ea5xp8"
+
+[deps]
+
+files=["res://lingue/racconto.it.translation", "res://lingue/racconto.en.translation"]
+
+source_file="res://lingue/racconto.csv"
+dest_files=["res://lingue/racconto.it.translation", "res://lingue/racconto.en.translation"]
+
+[params]
+
+compress=1
+delimiter=0
+unescape_keys=false
+unescape_translations=true

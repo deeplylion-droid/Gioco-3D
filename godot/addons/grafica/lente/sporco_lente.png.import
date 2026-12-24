@@ -3,15 +3,16 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dn3eocanbs7q"
-path="res://.godot/imported/sporco_lente.png-a2bdb9cb347831d2fb30cf9351e62b8e.ctex"
+path.bptc="res://.godot/imported/sporco_lente.png-a2bdb9cb347831d2fb30cf9351e62b8e.bptc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://addons/grafica/lente/sporco_lente.png"
-dest_files=["res://.godot/imported/sporco_lente.png-a2bdb9cb347831d2fb30cf9351e62b8e.ctex"]
+dest_files=["res://.godot/imported/sporco_lente.png-a2bdb9cb347831d2fb30cf9351e62b8e.bptc.ctex"]
 
 [params]
 

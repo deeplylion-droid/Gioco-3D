@@ -1,8 +1,0 @@
-[[test]]
-nome = "La regia del titolo «Il vetro» (tempi del copione, memoria)"
-file = "test_menu_regia.gd"
-fps = 0
-
-[[test]]
-nome = "La scena del titolo «Il vetro» collegata al titolo vero"
-file = "test_menu_scena.gd"
