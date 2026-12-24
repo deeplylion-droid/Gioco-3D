@@ -188,6 +188,22 @@ COSE = {
     'gomma_tocca': ('effetti', 4, -25, 1, lambda r: M(.4, [(R.corpo_pavimento(r, 'gomma'), 0), (attrito(r, .12, 300, 240, 8, 9) * .2, .03)])),
     'gomma_striscia': ('effetti', 3, -26, 1, lambda r: attrito(r, r.uniform(.8, 1.2), 230, 310, 8, 6, corpo=[120, 260, 470])),
     'gomma_cade': ('effetti', 2, -19, 1, lambda r: M(1.0, [(R.corpo_pavimento(r, 'gomma') * g, t) for g, t in ((1, 0), (.5, .27), (.25, .43), (.12, .53))])),
+    # il finale: la barca, i letti, la foto, la nota che mancava
+    'finale_lanterna': ('finale', 2, -24, 1, lambda r: M(.6, [(colpo(r, [1300, 2700], [.03, .02]), 0), (colpo(r, VETRO, .06) * .2, .05), (R.fiato(r, False, .4, 0) * .15, .06)])),
+    'finale_piedini': ('finale', 4, -27, 1, lambda r: M(.9, [(COSE['passo_scalzo'][4](r) * r.uniform(.6, 1), t) for t in np.cumsum(r.uniform(.11, .19, 5))])),
+    'finale_colpo_nave': ('finale', 1, -13, 1, lambda r: M(3.6, [(R.mare_colpo(r, 1.0), 0), (colpo(r, [58, 116, 201, 377], [1.6, 1.2, .8, .4]) * .8, .02), (R.catena(r) * .2, .5)])),
+    'finale_giu': ('finale', 2, -25, 1, lambda r: M(.8, [(lp(R.corpo_pavimento(r, 'moquette'), 600), .25), (fruscio(r, .5, 300, 2400, 1, 20), 0)])),
+    'appendi_pompa': ('finale', 1, -22, 1, lambda r: M(1.2, [(colpo(r, FERRO, .1), 0), (fruscio(r, .4, 500, 3500, 1, 30) * .5, .1), (attrito(r, .4, 300, 380, 9, 8, corpo=FERRO) * .3, .35)])),
+    'finale_tela': ('finale', 2, -24, 1, lambda r: M(1.3, [(fruscio(r, 1.1, 180, 1900, 2, 16), 0), (attrito(r, .7, 140, 190, 6, 5) * .3, .2)])),
+    # (le campanelle del «giusto»: sol si re, che resta appeso; e questa volta sotto c'è un mi)
+    'finale_giusto': ('finale', 1, -20, 1, lambda r: M(2.6, [(carillon(r, R.hz(m), .8), t) for m, t in ((79, 0), (83, .12), (86, .24), (88, .55))])),
+    'batte_materasso': ('finale', 2, -24, 1, lambda r: M(.8, [(lp(R.corpo_pavimento(r, 'moquette'), 500), 0), (lp(R.corpo_pavimento(r, 'moquette'), 500) * .8, .24)])),
+    'finale_quiete': ('finale', 1, -26, 0, lambda r: M(6.5, [(varispeed(lp(attrito(r, 2.6, 95, 62, 6, 2, corpo=[71, 113, 187]), 700), np.linspace(1, .7, n_of(3.2))), 0), (R.sciabordio(r, 2.6) * .5, 3.4)])),
+    'tre_colpi': ('finale', 2, -21, 1, lambda r: M(1.4, [(colpo(r, [410, 980, 2150], [.06, .04, .02], rumore=.3) * f, i * .38 + r.uniform(-.01, .01)) for i, f in enumerate((.8, .85, 1))])),
+    'finale_flash': ('finale', 1, -20, 1, lambda r: M(1.0, [(colpo(r, [1500, 3400], .02, scatto=.0008), 0), (bp(white(n_of(.12), r), 900, 8000, 1) * env_ad(n_of(.12), .001, .08) * .5, .004)])),
+    'finale_motorino': ('finale', 1, -26, 0, lambda r: M(2.2, [(motore_loop(r, 84, 1.6, 9, .3) * env_points([(0, 0), (.05, 1), (1.5, 1), (1.6, 0)], n_of(1.6)), 0), (colpo(r, PLASTICA, .04), 1.62)])),
+    # la settima: la stessa voce che al risveglio canticchiava nella tua testa
+    'finale_nota': ('finale', 1, -27, 0, lambda r: R.in_testa(np.random.default_rng(5300), [(0, 2.8, R.hz(60), 'u')], 1.0)),
     # bambini, bagnino, agnellino
     'cubo_acqua': ('bambini', 4, -30, 1, lambda r: M(.9, [(resonator_bank(bolle(r, .7, 6, 380, 900), [686, 1372], [.08, .05], [.8, .3]), 0)])),
     'cubo_bolle': ('bambini', 3, -32, 1, lambda r: resonator_bank(bolle(r, 1.0, 14, 500, 1500), [686, 1372], [.07, .05], [.8, .3])),
@@ -257,7 +273,7 @@ def ninna():
         r = np.random.default_rng(900 + k)
         note = [(i * .85, .85, R.hz(m), 'u') for i, m in enumerate(linea)]
         x = R.in_testa(r, note, .8)
-        for nome, y, l in zip(('lontana', 'vicina', 'orecchio'), R.tre_piani(r, x), (-34, -27, -32)):
+        for nome, y, l in zip(('lontana', 'vicina', 'orecchio'), R.tre_piani(r, x, [i * .85 for i in range(len(linea))]), (-34, -27, -32)):
             salva('lei', f'lei_ninna_{nome}_{k + 1:02d}', y, loudness=l, picco=-4, qualita=6, nota='la ninna nanna, a bocca chiusa')
     salva('interfaccia', 'canto_chiuso', mono(reverb(R.in_testa(np.random.default_rng(951), [(i * .95, .95, R.hz(m), 'u') for i, m in enumerate([64, 62, 59, 62, 64, 62, 59, 57, 59, 62])], 1.2), ir_piccola(), wet=.2, dry=1)), loudness=-34, picco=-6, qualita=5)
 

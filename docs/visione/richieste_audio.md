@@ -53,3 +53,4 @@ Stato: tutti quelli qui sotto **ci sono**, di sintesi, passati dall'officina. Se
 
 | Chi | Che cosa | Dove | Quanto dura | Urgenza | Nome |
 |---|---|---|---|---|---|
+| finale | lanterna, piedini, colpo, giù, tela, giusto, quiete, flash, motorino, la settima | barca | 0,6-6,5 s | prima build | `finale_*`, `appendi_pompa`, `batte_materasso`, `tre_colpi` |

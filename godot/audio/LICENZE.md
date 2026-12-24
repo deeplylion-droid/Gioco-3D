@@ -108,17 +108,17 @@ I file originali usati sono copiati in `assets_src/audio/sorgenti/kenney/` con l
 | `bambini/bimbo_nocche_01.ogg` | 1.3 s | sintesi (originale) | tre nocche di mattonella: dicono sempre il vero |
 | `bambini/bimbo_nocche_02.ogg` | 1.3 s | sintesi (originale) | tre nocche di mattonella: dicono sempre il vero |
 | `bambini/bimbo_nocche_03.ogg` | 1.3 s | sintesi (originale) | tre nocche di mattonella: dicono sempre il vero |
-| `bambini/bimbo_pastello_01.ogg` | 1.5 s | sintesi (originale) |  |
-| `bambini/bimbo_pastello_02.ogg` | 1.6 s | sintesi (originale) |  |
-| `bambini/bimbo_pastello_03.ogg` | 1.9 s | sintesi (originale) |  |
-| `bambini/bimbo_pastello_04.ogg` | 1.3 s | sintesi (originale) |  |
+| `bambini/bimbo_pastello_01.ogg` | 1.1 s | sintesi (originale) |  |
+| `bambini/bimbo_pastello_02.ogg` | 1.9 s | sintesi (originale) |  |
+| `bambini/bimbo_pastello_03.ogg` | 1.8 s | sintesi (originale) |  |
+| `bambini/bimbo_pastello_04.ogg` | 1.8 s | sintesi (originale) |  |
 | `bambini/bimbo_pastello_05.ogg` | 2.0 s | sintesi (originale) |  |
 | `bambini/bimbo_risatina_01.ogg` | 0.8 s | sintesi (originale) |  |
 | `bambini/bimbo_risatina_02.ogg` | 0.6 s | sintesi (originale) |  |
-| `bambini/bimbo_risatina_03.ogg` | 0.8 s | sintesi (originale) |  |
-| `bambini/bimbo_risatina_04.ogg` | 0.8 s | sintesi (originale) |  |
-| `bambini/bimbo_risatina_05.ogg` | 0.6 s | sintesi (originale) |  |
-| `bambini/bimbo_risatina_06.ogg` | 0.6 s | sintesi (originale) |  |
+| `bambini/bimbo_risatina_03.ogg` | 0.6 s | sintesi (originale) |  |
+| `bambini/bimbo_risatina_04.ogg` | 0.6 s | sintesi (originale) |  |
+| `bambini/bimbo_risatina_05.ogg` | 0.7 s | sintesi (originale) |  |
+| `bambini/bimbo_risatina_06.ogg` | 0.8 s | sintesi (originale) |  |
 | `bambini/cubo_acqua_01.ogg` | 0.9 s | sintesi (originale) |  |
 | `bambini/cubo_acqua_02.ogg` | 0.8 s | sintesi (originale) |  |
 | `bambini/cubo_acqua_03.ogg` | 0.8 s | sintesi (originale) |  |
@@ -341,6 +341,27 @@ I file originali usati sono copiati in `assets_src/audio/sorgenti/kenney/` con l
 | `enigmi/nota_campana.ogg` | 5.5 s | sintesi (originale) | l'ottone dello show su do5 |
 | `enigmi/nota_vetro.ogg` | 2.6 s | sintesi (originale) | vetro su do6: il gioco lo porta sulla nota |
 | `enigmi/nota_vuota.ogg` | 0.7 s | sintesi (originale) | il rosa delle pozze: il do, muto |
+| `finale/appendi_pompa.ogg` | 0.5 s | sintesi (originale) |  |
+| `finale/batte_materasso_01.ogg` | 0.4 s | sintesi (originale) |  |
+| `finale/batte_materasso_02.ogg` | 0.4 s | sintesi (originale) |  |
+| `finale/finale_colpo_nave.ogg` | 2.9 s | sintesi (originale) |  |
+| `finale/finale_flash.ogg` | 0.1 s | sintesi (originale) |  |
+| `finale/finale_giu_01.ogg` | 0.5 s | sintesi (originale) |  |
+| `finale/finale_giu_02.ogg` | 0.5 s | sintesi (originale) |  |
+| `finale/finale_giusto.ogg` | 1.9 s | sintesi (originale) |  |
+| `finale/finale_lanterna_01.ogg` | 0.5 s | sintesi (originale) |  |
+| `finale/finale_lanterna_02.ogg` | 0.5 s | sintesi (originale) |  |
+| `finale/finale_motorino.ogg` | 1.7 s | sintesi (originale) |  |
+| `finale/finale_nota.ogg` | 2.9 s | sintesi (originale) |  |
+| `finale/finale_piedini_01.ogg` | 0.9 s | sintesi (originale) |  |
+| `finale/finale_piedini_02.ogg` | 0.9 s | sintesi (originale) |  |
+| `finale/finale_piedini_03.ogg` | 0.9 s | sintesi (originale) |  |
+| `finale/finale_piedini_04.ogg` | 0.9 s | sintesi (originale) |  |
+| `finale/finale_quiete.ogg` | 5.9 s | sintesi (originale) |  |
+| `finale/finale_tela_01.ogg` | 1.1 s | sintesi (originale) |  |
+| `finale/finale_tela_02.ogg` | 1.1 s | sintesi (originale) |  |
+| `finale/tre_colpi_01.ogg` | 0.8 s | sintesi (originale) |  |
+| `finale/tre_colpi_02.ogg` | 0.8 s | sintesi (originale) |  |
 | `fiume/applauso_mani.ogg` | 5.6 s | sintesi (originale) |  |
 | `fiume/applauso_nastro.ogg` | 3.4 s | sintesi (originale) |  |
 | `fiume/asciugamano.ogg` | 2.2 s | sintesi (originale) |  |
@@ -916,4 +937,4 @@ I file originali usati sono copiati in `assets_src/audio/sorgenti/kenney/` con l
 | `torre/tenda_gomma_02.ogg` | 0.5 s | sintesi (originale) |  |
 | `torre/tenda_gomma_03.ogg` | 0.5 s | sintesi (originale) |  |
 
-Totale: 903 file, 15.6 MB (OGG Vorbis, 44,1 kHz; mono i suoni posizionati, stereo i fondi, la musica e i tuoni).
+Totale: 924 file, 15.8 MB (OGG Vorbis, 44,1 kHz; mono i suoni posizionati, stereo i fondi, la musica e i tuoni).

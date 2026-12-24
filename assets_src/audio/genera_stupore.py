@@ -25,7 +25,7 @@ def firma():
         c = R.scarti(x, [(i * .4, .4, m - 24) for i, (m, _) in enumerate(R.CODA[:5])] + [(1.93, .4, R.CODA[5][0] - 24)])
         assert max(map(abs, c)) < 40, ('firma stonata', k, c)
         print('   scarti (centesimi):', ' '.join('%+.0f' % q for q in c))
-        for nome, y, l in zip(('lontano', 'vicino', 'orecchio'), R.tre_piani(rng, x), (-32, -25, -31)):
+        for nome, y, l in zip(('lontano', 'vicino', 'orecchio'), R.tre_piani(rng, x, [0, .4, .8, 1.2, 1.6, 2.0]), (-32, -25, -31)):
             salva('lei', f'lei_firma_{nome}_{k + 1:02d}', y, loudness=l, picco=-3, qualita=6,
                   nota='la firma: mi re re si sol, e il si che muore; ' + {'lontano': 'nei tubi', 'vicino': 'nella stanza', 'orecchio': "all'orecchio, solo aria"}[nome])
 

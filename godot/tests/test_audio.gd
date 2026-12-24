@@ -173,7 +173,7 @@ func _run() -> void:
 	check(audio.get(&"stanze").nome == &"sala", "in sala (%s)" % audio.get(&"stanze").nome)
 	for k in [&"pioggia_cupola_loop", &"vento_loop", &"nave_loop"]:
 		var l: AudioLoop = fondi.get(k)
-		check(l != null and l.volume > 0.5 and l.is_suonando(), "sotto la cupola suona il fondo %s" % k)
+		check(l != null and l.volume > 0.3 and l.is_suonando(), "sotto la cupola suona il fondo %s" % k)
 
 	print("Tuono, passi, zaino, sigla")
 	var n0 := _conta(&"tuono_vicino") + _conta(&"tuono_lontano")

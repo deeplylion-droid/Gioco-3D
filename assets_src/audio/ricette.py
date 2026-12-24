@@ -74,22 +74,32 @@ def in_testa(rng, note, coda_s=.6):
     return f32(fade(lp(lp(x, 700, 2), 900, 2), .12, .5))
 
 
-def tre_piani(rng, x):
+def tre_piani(rng, x, attacchi=None):
     """La stessa esecuzione a tre distanze, della stessa lunghezza: nei tubi, nella stanza, all'orecchio."""
     from genera_canto_sigla import nei_tubi, vicina
     lon, vic = mono(nei_tubi(x, rng)), mono(vicina(x))
     n = len(lon)
-    # all'orecchio non canta: è l'aria che passa nella stessa bocca, con le note appena dentro
-    e = np.abs(x)
-    e = lp(e, 14, 1)
-    e = e / (e.max() + 1e-9)
-    f = hp(pink(len(x), rng), 700, 2)
-    aria = bp(f, 1300, 3400, 1) * .5 + bp(white(len(x), rng), 5000, 9000, 2) * .55
-    ore = aria * np.maximum(e, 0) ** .8 * (1 + .25 * smooth_noise(len(x), 9, rng)) + hp(x, 700, 2) / (np.std(x) + 1e-9) * .05
-    for _ in range(int(len(x) / SR * 1.6)):       # le labbra bagnate che si staccano
+    # all'orecchio non canta: è l'aria che passa nella stessa bocca, una spinta per nota, con le note appena dentro
+    m = len(x)
+    e = lp(np.abs(x), 14, 1)
+    e = np.maximum(e / (e.max() + 1e-9), 0) ** .8
+    spinta = np.ones(m) if attacchi is None else np.zeros(m)
+    t = t_axis(m)
+    for i, a0 in enumerate(attacchi if attacchi is not None else []):
+        a1 = attacchi[i + 1] if i + 1 < len(attacchi) else m / SR
+        d = max(a1 - a0, .05)
+        u = np.clip((t - a0) / d, 0, 1)
+        spinta += np.where((t >= a0) & (t < a1), np.sin(np.pi * u ** .45) ** .9, 0)
+    spinta = lp(spinta, 22, 1)
+    apre = 1500 * (1 + .22 * smooth_noise(m, 2.2, rng))         # la bocca che cambia forma: il soffio non è mai fermo
+    r = pink(m, rng)
+    aria = tv_biquad(r, 'bandpass', apre, 1.6) + tv_biquad(r, 'bandpass', apre * 2.1, 2.4) * .6 + bp(white(m, rng), 5000, 9000, 1) * .16
+    aria = hp(aria, 480, 3)            # (niente bassi nel fiato: è una bocca, non un petto)
+    ore = aria * e * (.12 + .88 * spinta) * (1 + .3 * smooth_noise(m, 9, rng)) + hp(x, 500, 2) / (np.std(x) + 1e-9) * .05
+    vivi = np.nonzero(e[:-n_of(.02)] > .2)[0]
+    for _ in range(int(m / SR * 1.4)):       # le labbra bagnate che si staccano, solo finché la bocca è aperta
         k = n_of(.003)
-        mix_into(ore, bp(white(k * 3, rng), 2200, 7000, 2) * env_ad(k * 3, .0003, .003) * rng.uniform(.3, 1.0),
-                 int(rng.uniform(0, len(x) - k * 4)))
+        mix_into(ore, bp(white(k * 3, rng), 2200, 7000, 2) * env_ad(k * 3, .0003, .003) * rng.uniform(.2, .7), int(rng.choice(vivi)))
     out = []
     for y in (lon, vic, ore):
         y = np.pad(y, (0, max(0, n - len(y))))[:n]
@@ -409,10 +419,14 @@ def risatina(rng):
     """Sotto il secondo, a bocca chiusa: due o tre colpi di fiato che salgono."""
     k = rng.integers(2, 4)
     b = rng.uniform(67, 72)
-    y = bimbo_note(rng, [(i * .17, .12, hz(b + i * rng.uniform(.8, 2.2))) for i in range(k)], rng.random() < .5)
+    passo = rng.uniform(.15, .19)
+    y = bimbo_note(rng, [(i * passo, .12, hz(b + i * rng.uniform(.8, 2.2))) for i in range(k)], rng.random() < .5)
     n = len(y)
+    t = t_axis(n)
+    colpi = sum(np.where(t >= i * passo, np.clip((t - i * passo) / .018, 0, 1) * np.exp(-np.maximum(t - i * passo - .03, 0) / .038), 0) * (1 - .12 * i) for i in range(k))
+    y = f32(y * np.clip(colpi, 0, 1))
     aria = bp(white(n, rng), 1200, 4200, 1) * np.clip(lp(np.abs(y) / (np.abs(y).max() + 1e-9), 30, 1), 0, 1)
-    return f32(fade(y + aria * np.abs(y).max() * .12, .02, .12))
+    return f32(fade(y + aria * np.abs(y).max() * .3, .004, .05))
 
 
 def pastello(rng, dur=1.6):

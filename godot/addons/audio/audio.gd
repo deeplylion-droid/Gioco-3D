@@ -81,6 +81,7 @@ const PER_CARTELLA := {
 	# i passi di corsa dei bambini (0.3.21): dal piede, piano come i passi del giocatore, e si sentono anche alle spalle
 	"bambini": [BUS_EFFETTI, -4.0, 2.5, 30.0, 0.6],
 	"enigmi": [BUS_EFFETTI, 0.0, 4.0, 45.0, 0.0],
+	"finale": [BUS_EFFETTI, 0.0, 6.0, 60.0, 0.3],
 	# il Regista: i suoni nello spazio; quelli «dentro la testa» stanno sotto, coi loro nomi
 	"regia": [BUS_EFFETTI, 0.0, 3.0, 40.0, 0.0],
 }
