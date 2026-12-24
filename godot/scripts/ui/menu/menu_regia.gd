@@ -34,8 +34,8 @@ const POMPA := 0.6
 ## Quanto la luce le sale oltre il pelo (m) e in quanti secondi.
 const SALE_ALTEZZA := 0.9
 const SALE_TEMPO := 4.0
-const CAMPANA_SPENTA := 0.15
-const CAMPANA_PIENA := 1.6
+const CAMPANA_SPENTA := 0.05
+const CAMPANA_PIENA := 0.7
 ## Quanto resta ferma la marea dopo un movimento del mouse (s).
 const PAUSA_MOUSE := 1.2
 ## In quanto lei scivola giù dal vetro (s).

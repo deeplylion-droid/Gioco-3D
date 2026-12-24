@@ -10,7 +10,7 @@ uniform float dispersione = 0.12;
 uniform float canali = 20.0;                      // canali radiali; dal 55% in giu' ognuno si biforca (Halitrephes maasi)
 uniform float luce_canali = 1.1;
 uniform float pulsazione_al_secondo = 0.0;                  // (lo scrive MedusaStatue: qui il battito è quello del cuore)
-uniform float giallo_in_alto : hint_range(0.0, 1.0) = 0.35;
+uniform float giallo_in_alto : hint_range(0.0, 1.0) = 0.18;
 varying vec3 r;
 void vertex() { r = CUSTOM0.xyz; }
 
@@ -44,15 +44,15 @@ void fragment() {
 	// quello che c'e' dentro e dietro, piegato, coi colori separati sui bordi
 	vec2 off = mix(n0.xy, n.xy, 0.35) * rifrazione * (0.4 + 0.6 * nv);
 	vec3 dietro;
-	dietro.r = textureLod(dietro_tex, SCREEN_UV - off * (1.0 - dispersione), 1.2).r;
-	dietro.g = textureLod(dietro_tex, SCREEN_UV - off, 1.2).g;
-	dietro.b = textureLod(dietro_tex, SCREEN_UV - off * (1.0 + dispersione), 1.2).b;
+	dietro.r = textureLod(dietro_tex, SCREEN_UV - off * (1.0 - dispersione), 0.6).r;
+	dietro.g = textureLod(dietro_tex, SCREEN_UV - off, 0.6).g;
+	dietro.b = textureLod(dietro_tex, SCREEN_UV - off * (1.0 + dispersione), 0.6).b;
 	dietro *= exp(-assorbe * spess * 0.55);
 	float b = battito(s * 0.85);
 	float lume = 0.35 + 1.5 * b;
 	vec3 tinta_c = mix(lei_rosa, vec3(1.0, 0.70, 0.36), giallo_in_alto * (1.0 - s));
 	float venule = pow(t2.g, 3.0) * smoothstep(0.15, 0.6, s) * exp(-min(d1, d2) / 0.045);
-	vec3 acceso = (lei_rosa * 0.35 * venule + mix(tinta_c, vec3(1.0, 0.74, 0.82), 0.25) * canale + tinta_c * 0.30 * alone + lei_rosa * 0.5 * anello) * luce_canali * lume;
+	vec3 acceso = (lei_rosa * 0.35 * venule + mix(tinta_c, vec3(1.0, 0.74, 0.82), 0.25) * canale + tinta_c * 0.30 * alone + lei_rosa * 0.5 * anello) * 0.62 * luce_canali * lume;
 	vec3 gelatina = lei_rosa * luce * (0.018 + 0.060 * b) * spess * (0.6 + 0.8 * t1.b);
 	vec3 irid = 0.5 + 0.5 * cos(TAU * (vec3(0.0, 0.33, 0.62) + fres * 1.3 + t1.b * 0.7));
 	float buio = 1.0 - scurisci;
@@ -66,5 +66,8 @@ void fragment() {
 	vec3 giunta = lei_rosa * vec3(1.0, 0.55, 0.85) * luce * (0.30 + 0.80 * bv) * 0.80;
 	// scurisci: resta solo quello che c'è dietro (lei che sparisce nel buio)
 	EMISSION = mix(dietro + (acceso + gelatina + irid * lei_rosa * fres * 0.05 * (0.4 + b)) * buio, mix(dietro, giunta, buio), vita);
-	ALPHA = 1.0;
+	// il soffitto della sottombrella (dove nascono i tentacoli) si vede solo guardandola da sotto: di fronte erano schegge
+	float soffitto = (1.0 - smoothstep(0.63, 0.665, length(r.xz))) * smoothstep(1.90, 1.985, r.y) * step(r.y, 2.13);
+	float da_sotto = smoothstep(0.15, 0.40, -(INV_VIEW_MATRIX * vec4(v, 0.0)).y);
+	ALPHA = 1.0 - soffitto * (1.0 - da_sotto);
 }

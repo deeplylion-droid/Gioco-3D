@@ -1,21 +1,22 @@
-// I tre agganci della nave viva per le superfici. Finche' i globali di Nave non ci sono stanno fermi qui; la squadra atmosfera
-// li riempie (velo, giu', tempo) e la squadra luce accende i fili di lei, senza toccare superficie.gdshaderinc.
+// Gli agganci della nave viva per le superfici: tempo, pendenza e muri che piangono vengono da Nave (squadra atmosfera), la luce che
+// accende i fili da LuceDiLei (squadra luce).
 #ifndef SUPERFICIE_NAVE_INC
 #define SUPERFICIE_NAVE_INC
-// il tempo della nave (nave_moto.w)
+#include "res://addons/grafica/nave/nave_comune.gdshaderinc"
+global uniform vec4 lei_dove;       // xyz dove sta la sua luce, w quanto (0 spenta)
+global uniform vec3 lei_rosa;       // il suo rosa
+global uniform float lei_battito;   // il battito (0..1)
+
+// il tempo della nave: si ferma quando il mare trattiene il fiato
 float sup_tempo() {
-	return TIME;
+	return nave_moto.w;
 }
-// quanto pendono i rivoli: spostamento di lato per metro di discesa (da nave_giu)
-float sup_pende(vec3 lungo_muro) {
-	return 0.0;
+// quanto si spostano di lato i rivoli per ogni metro d'altezza, lungo l'asse orizzontale del muro
+float sup_pende(vec3 asse) {
+	return dot(nave_giu.xyz, asse) / max(-nave_giu.y, 0.2);
 }
-// velo d'acqua che piange dai muri, 0..1 (atmosfera: velo())
-float sup_velo(vec3 p, vec3 n) {
-	return 0.0;
-}
-// la luce di lei: xyz dove, w quanto. E' l'UNICA cosa che accende i fili: con w = 0 restano carne scura.
-vec4 sup_lei() {
-	return vec4(0.0);
+// velo d'acqua che piange dai muri, 0..1
+float sup_velo(vec3 p, vec3 n, float px) {
+	return nave_acqua.y > 0.0 ? nave_velo(p, n, nave_acqua.y, px).x : 0.0;
 }
 #endif

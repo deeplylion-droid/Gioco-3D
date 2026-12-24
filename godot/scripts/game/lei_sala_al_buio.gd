@@ -118,11 +118,16 @@ func _ready() -> void:
 	cerca.acqua = acqua
 	cerca.vasca = vasca_grande
 	cerca.uscite = _punti
+	cerca.finita.connect(func(come: StringName) -> void:
+		if lei_sbuca:
+			lei_sbuca.esito = come)
 	add_child(cerca)
 	scivolo = ArrivaDalloScivolo.new()
 	scivolo.name = "ArrivaDalloScivolo"
 	add_child(scivolo)
 	acqua.arriva.connect(func(_dove: Vector3): prepara_uscita(acqua.get(&"_punto"), 1.6))
+	if lei_sbuca:
+		lei_sbuca.andata_via.connect(_dopo_la_fossa)
 	# la fossa aspetta il giro (anche se la sala si carica prima del blackout: ripartendo da più avanti o con le luci
 	# del lampo lei non deve affacciarsi alla fossa da sola, al blackout, lontano dal giocatore)
 	if lei_sbuca:
@@ -147,7 +152,7 @@ func _physics_process(_delta: float) -> void:
 	var vicino_fossa := d_fossa <= distanza_fossa or (d_fossa <= distanza_fossa_lontano and _lontano_dal_bordo(p))
 	_aggiorna_luce_fossa(_delta)
 	var in_sala := zona.has_point(p.global_position)
-	if TiCerca.gioco and cerca.fila.is_empty() and stato != Stato.FINITO and (not in_sala or _appena_caricata < 0.5):
+	if TiCerca.acceso() and cerca.fila.is_empty() and stato != Stato.FINITO and (not in_sala or _appena_caricata < 0.5):
 		cerca.metti_la_fila(_radice_sala())
 	match stato:
 		Stato.ATTESA:
@@ -156,6 +161,7 @@ func _physics_process(_delta: float) -> void:
 				stato = Stato.FINITO
 				acqua.lascia()
 				acqua.abilitata = false
+				_dopo_la_fossa()
 				return
 			if not in_sala:
 				scivolo.ferma()
@@ -221,8 +227,20 @@ func _physics_process(_delta: float) -> void:
 				_annuncia_la_fossa()
 
 
+## Se n'è andata: la vasca grande torna sua, ma ci viene solo se crede di essere sola (sezione 4 di jilly-mente).
+func _dopo_la_fossa() -> void:
+	if not _si_cerca():
+		return
+	acqua.abilitata = true
+	acqua.pelo = vasca_grande.get_surface_global_y()
+	acqua.acque_extra = []
+	for k in _punti.size():
+		Lei.lega([&"sala_est", &"sala_ovest", &"sala_nord", &"sala_sud"][k], acqua, _punti[k])
+	Lei.guida[&"sala"] = &"sole"
+
+
 func _si_cerca() -> bool:
-	return TiCerca.gioco and not cerca.fila.is_empty()
+	return TiCerca.acceso() and not cerca.fila.is_empty()
 
 
 ## Il nodo più in alto della sala: lì sotto ci sono le mesh dei giocattoli.

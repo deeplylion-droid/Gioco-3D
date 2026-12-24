@@ -1,10 +1,11 @@
 class_name AttoreFinale
 extends Node3D
-## Uno dei sei del finale. Se la squadra bambini ha consegnato il coro (scenes/creature/bambino_coro.tscn) recita quello;
-## se no i due bambini di sempre, con le pose del girotondo sopra (PosaCoro). Piedi nell'origine, faccia verso +Z.
+## Uno dei sei del finale: il cubo, l'agnellino e i quattro del coro (squadra bambini-squalo), con le pose del girotondo sopra
+## (PosaCoro). Se un modello del coro manca, lo presta uno dei due di sempre. Piedi nell'origine, faccia verso +Z.
 ## 0 cubo · 1 agnellino · 2 rosso · 3 verde · 4 viola · 5 blu
 
-const CORO := "res://scenes/creature/bambino_coro.tscn"
+const CORO := "res://scenes/creature/bambino_coro_%s.tscn"
+const COLORI := {2: "rosso", 3: "verde", 4: "viola", 5: "blu"}
 const CUBO := preload("res://scenes/creature/bambino_cubo.tscn")
 const AGNELLO := preload("res://scenes/creature/bambino_agnello.tscn")
 ## Finché il coro non c'è: chi presta il corpo ai quattro e quanto sono alti.
@@ -26,18 +27,17 @@ static func crea(quale: int) -> AttoreFinale:
 
 
 func _ready() -> void:
-	var tipo := chi
 	var alto := 1.0
+	var scena: PackedScene = CUBO if chi == 0 else AGNELLO
 	if chi > 1:
-		if ResourceLoader.exists(CORO):
-			corpo = (load(CORO) as PackedScene).instantiate()
-			corpo.set(&"chi", chi)
-			add_child(corpo)
-			_aggancia_pose()
-			return
-		tipo = PRESTITO[chi][0]
-		alto = PRESTITO[chi][1]
-	bambino = (CUBO if tipo == 0 else AGNELLO).instantiate() as Bambino
+		if ResourceLoader.exists(CORO % COLORI[chi]):
+			scena = load(CORO % COLORI[chi])
+		else:
+			scena = CUBO if PRESTITO[chi][0] == 0 else AGNELLO
+			alto = PRESTITO[chi][1]
+	bambino = scena.instantiate() as Bambino
+	bambino.set(&"reazione", Bambino.Reazione.NESSUNA)
+	bambino.set(&"tiene_lontana", false)
 	bambino.modalita = Bambino.Modalita.OSSERVA
 	bambino.distanza_fuga = 0.0
 	bambino.gira_il_corpo = false
@@ -50,6 +50,11 @@ func _ready() -> void:
 			(f as AgnelloFluorescente).energia = 0.0
 			(f as AgnelloFluorescente).luce = 0.0
 	add_child(bambino)
+	# (l'ombra com'è fatto davvero, non quella buona; e niente rosa: vuol dire «lei è qui»)
+	bambino.set(&"ombra_vera", true)
+	var firma := bambino.get_node_or_null(^"Firma")
+	if firma and chi == 1:
+		firma.set(&"accesa", 0.0)
 	_aggancia_pose()
 
 

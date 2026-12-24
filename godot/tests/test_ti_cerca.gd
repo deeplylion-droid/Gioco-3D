@@ -101,8 +101,8 @@ func _run() -> void:
 	print("2. Chi si nasconde")
 	p.teleport(_dietro(c.fila[0], b._punti[2]))
 	Input.action_press(&"crouch")
-	var uscite := 0
-	c.affiorata.connect(func(_q: Node3D) -> void: uscite += 1)
+	var uscite := [0]
+	c.affiorata.connect(func(_q: Node3D) -> void: uscite[0] += 1)
 	var t := 0.0
 	var tappa := 0
 	var piu_accesa := 0.0
@@ -110,14 +110,14 @@ func _run() -> void:
 		await get_tree().physics_frame
 		t += 1.0 / 60.0
 		if c.stato == TiCerca.Stato.SOTTO and c._t < 0.02:
-			tappa = mini(1 + uscite, 6)
+			tappa = mini(1 + uscite[0], 6)
 		if c.stato in [TiCerca.Stato.SOTTO, TiCerca.Stato.FUORI] and c._uscita:
 			_verso(p, _dietro(c.fila[tappa], c._uscita), 1.7 if c.stato == TiCerca.Stato.FUORI else 3.4)
 		if c.faro:
 			piu_accesa = maxf(piu_accesa, c.faro.light_energy)
-		if uscite >= 5:
+		if uscite[0] >= 5:
 			break
-	check(uscite >= 4 and piu_accesa > 10.0, "affiora %d volte in %.0f s, il faro si accende" % [uscite, t])
+	check(uscite[0] >= 4 and piu_accesa > 10.0, "affiora %d volte in %.0f s, il faro si accende" % [uscite[0], t])
 	check(c.volte_trovato == 0, "dietro i giocattoli non ti trova mai (%d)" % c.volte_trovato)
 	for i in 600:
 		await get_tree().physics_frame

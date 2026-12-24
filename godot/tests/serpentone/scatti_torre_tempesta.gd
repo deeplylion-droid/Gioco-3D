@@ -1,0 +1,74 @@
+extends Node
+## La torre con la tempesta che entra: la sala della torre da sola, col cielo e i lampi della sala.
+## Uso: ... --script res://tests/run.gd -- res://tests/serpentone/scatti_torre_tempesta.gd <cartella> [vista:lampo]...
+## Viste: portone, su, giu, meta, fondo, vetro.
+
+const VISTE := {
+	"portone": [Vector3(21.6, 1.6, -15.0), Vector3(31.0, -4.0, -15.0)],
+	"su": [Vector3(24.5, -1.2, -20.5), Vector3(31.5, 13.0, -14.0)],
+	"giu": [Vector3(26.9, 1.6, -21.0), Vector3(31.0, -18.0, -15.2)],
+	"meta": [Vector3(34.2, -7.4, -21.8), Vector3(29.5, 2.0, -12.0)],
+	"fondo": [Vector3(35.2, -18.2, -17.5), Vector3(29.5, 4.0, -13.5)],
+	"vetro": [Vector3(26.9, -4.4, -9.5), Vector3(31.0, -3.6, -14.2)],
+}
+
+
+func _ready() -> void:
+	RenderingServer.render_loop_enabled = false
+	_vai.call_deferred()
+
+
+func _vai() -> void:
+	var a := OS.get_cmdline_user_args()
+	var env: Environment = load("res://addons/grafica/sala/ambiente_sala.tres").duplicate()
+	env.ssr_enabled = false
+	env.ssil_enabled = false
+	env.ssao_enabled = false
+	env.volumetric_fog_enabled = OS.has_environment("NEBBIA")
+	var we := WorldEnvironment.new()
+	we.environment = env
+	add_child(we)
+	var torre: SalaTorre = load("res://scenes/sala/torre/sala_torre.tscn").instantiate()
+	torre.inseguimento_scena = null
+	torre.oblo_lei = false
+	torre.lanterna = not OS.has_environment("PRIMA")
+	add_child(torre)
+	var temp := Tempesta.new()
+	temp.name = "Tempesta"
+	temp.automatica = false
+	add_child(temp)
+	var cam := Camera3D.new()
+	cam.fov = 75
+	cam.far = 600
+	add_child(cam)
+	cam.current = true
+	await get_tree().physics_frame
+	print("scatto pronti %d ms" % Time.get_ticks_msec())
+	RenderingServer.render_loop_enabled = true
+	temp.set_process(false)
+	temp.cielo = env.sky.sky_material
+	for x in a.slice(2):
+		var c := x.split(":")
+		var v: Array = VISTE[c[0]]
+		var l := float(c[1])
+		cam.look_at_from_position(v[0], v[1], Vector3.UP)
+		temp._elevazione = deg_to_rad(66)
+		temp._imposta_direzione(2.2)
+		temp.luce.light_energy = temp.energia_lampo * l
+		temp.luce.visible = l > 0.0
+		temp._imposta_parametri(l, l)
+		if torre.tempesta_torre:
+			torre.tempesta_torre.set_process(false)
+			torre.tempesta_torre.forza = 0.8
+			torre.tempesta_torre.mostra(l)
+			if c[0] == "vetro" and torre.tempesta_torre._cadono.is_empty():
+				torre.tempesta_torre.cedi(Vector3(26.9, -6.0, -9.5))
+				var n: Node3D = torre.tempesta_torre._cadono[0]["nodo"]
+				n.position.y = -3.6
+				n.rotation = Vector3(1.0, 0.4, 0.5)
+		for i in 3:
+			await get_tree().process_frame
+		await RenderingServer.frame_post_draw
+		get_viewport().get_texture().get_image().save_png("%s/%s_%s.png" % [a[1], c[0], c[1]])
+		print("scatto %d ms %s" % [Time.get_ticks_msec(), x])
+	get_tree().quit()

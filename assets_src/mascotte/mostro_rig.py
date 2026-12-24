@@ -15,6 +15,7 @@ from mathutils import Vector, Matrix, Quaternion, Euler
 QUI = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, QUI)
 import mostro_bocca as BOCCA  # noqa: E402
+import squalo_costume as COSTUME  # noqa: E402
 
 REPO = os.path.abspath(os.path.join(QUI, '..', '..'))
 USCITA = os.path.join(REPO, 'godot', 'assets', 'models', 'mascotte', 'mostro_squalo_A_rig.glb')
@@ -227,6 +228,9 @@ def pesa(mesh, arm, bocca):
     # pelle più vicina alla mano che alla testa, attorno al polso, segue solo le ossa del braccio, e oltre il polso solo
     # la mano
     _mano_tutta(P, W, nomi, 'R')
+    # (dal 24 dicembre anche la sinistra: preme sul petto e nel fiume si alza sul bordo e sulla chiusa; con un terzo degli artigli
+    # legato alla spina e al petto si stiravano)
+    _mano_tutta(P, W, nomi, 'L')
     for o in bpy.context.selected_objects:
         o.select_set(False)
     gruppi = {}
@@ -364,6 +368,8 @@ def cuoci(arm, piedi, nome='risveglio'):
             off = posa['_mano.' + s].copy()
             off.rotate(Matrix.Rotation(yaw, 3, 'Z'))
             mano = spalla + off
+            for quanto, dove in posa.get('_fissa.' + s, []):
+                mano = mano.lerp(dove, quanto)
             # il muro nord del corridoio: la mano che ci va vicino si ritira verso il corpo, morbida, e il polso non
             # passa A.MANI_NORD (nel giro, col corpo di traverso, la mano sinistra in avanti entrava nel muro)
             if mano.x > A.MANI_NORD - 0.12 and t < A.tempo_alla_porta():
@@ -481,6 +487,8 @@ def costruisci():
     bocca = BOCCA.costruisci(mesh)
     arm = scheletro()
     pesa(mesh, arm, bocca)
+    COSTUME.vernicia(mesh)
+    COSTUME.metti(mesh, arm)
     piedi = A.Piedi({'L': G['caviglia.L'], 'R': G['caviglia.R']})
     dati = cuoci(arm, piedi)
     return mesh, arm, dati
@@ -488,7 +496,7 @@ def costruisci():
 
 def esporta(mesh, arm, dati):
     for o in bpy.context.scene.objects:
-        o.select_set(o in (mesh, arm))
+        o.select_set(o in (mesh, arm) or o.name == 'MostroSqualo_costume')
     bpy.ops.export_scene.gltf(filepath=USCITA, export_format='GLB', use_selection=True,
                               export_image_format='JPEG', export_jpeg_quality=90, export_yup=True,
                               export_animations=True, export_animation_mode='ACTIONS',

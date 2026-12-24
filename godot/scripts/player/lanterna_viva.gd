@@ -14,6 +14,7 @@ extends Node3D
 ## La mano la disegna la squadra mani, seguendo [member coperta]. Interruttore: LanternaViva.acqua_viva = false.
 
 signal battito
+signal bussato
 signal spenta_da_lei
 signal riaccesa
 signal coperta_cambiata(k: float)
@@ -29,7 +30,9 @@ const PIENA := 20.0
 ## Energia misurata dal reparto luce: con 2,8 dieci litri danno 40/255 sul pavimento a 3 m (con 1,6 erano 7).
 const ENERGIA := 2.8
 ## Il disegno delle caustiche toglie luce in media: la si rimette (misurata sul pavimento).
-const CAUSTICHE_PIENE := 3.0
+const CAUSTICHE_PIENE := 3.6
+## Quanto cade: forte entro tre o quattro metri, niente a otto (direttore, 24 dicembre).
+const ATTENUA := 1.5
 const PORTATA := Vector2(2.2, 4.0)
 const BATTITI := Vector2(55.0, 140.0)
 ## Litri al secondo che tornano acqua chiara, fuori dal suo corpo.
@@ -60,6 +63,11 @@ var _accesa := 1.0
 var _lampo := 0.0
 var _scoperta_per := 0.0
 static var _annuncio := 0.0
+static var _minimo := 0.0
+# La luce comandata da una scena: -1 nessuno, se no la forza (0-1); coi battiti al minuto (0: ferma).
+var _comando := -1.0
+var _comando_battiti := 0.0
+var _bussa := 0.0
 
 
 # --- Le curve (statiche: le usano anche i test e gli altri reparti) -------------------------------------------------
@@ -125,6 +133,11 @@ static func specchi() -> Array[AcquaDiLei]:
 	return _specchi
 
 
+## Litri di acqua viva che nella tanica ci sono sempre (tunnel e finale: 3, se no non c'è nessuno a bussare).
+static func almeno(l: float) -> void:
+	_minimo = maxf(l, 0.0)
+
+
 static func annuncia(secondi: float) -> void:
 	_annuncio = maxf(_annuncio, secondi)
 
@@ -142,12 +155,14 @@ func _ready() -> void:
 	_omni.omni_shadow_mode = OmniLight3D.SHADOW_DUAL_PARABOLOID
 	# Le caustiche: la luce passa nell'acqua della tanica, che si muove (con l'ombra accesa, da Medio in su).
 	_omni.light_projector = load("res://addons/grafica/caustiche_lanterna.png")
-	_omni.omni_attenuation = 0.9
+	_omni.omni_attenuation = ATTENUA
+	# (niente rimbalzo sui muri lontani: è una bolla intorno a te, non una vernice sulla stanza)
+	_omni.light_indirect_energy = 0.0
 	_omni.light_size = 0.0
 	_omni.shadow_enabled = true
 	_omni.shadow_bias = 0.03
 	_omni.shadow_opacity = 1.0
-	_omni.light_volumetric_fog_energy = 0.9
+	_omni.light_volumetric_fog_energy = 0.45
 	_omni.light_cull_mask &= ~2   # strati: fuori scena
 	_omni.set_meta(&"grafica_priorita_ombra", 0)
 	_omni.set_meta(&"risveglio_ignora", true)
@@ -183,6 +198,27 @@ func _trova() -> void:
 		_pack = (n as Player).water_pack
 
 
+## Una scena prende in mano la luce: [param forza] 0-1, [param battiti_al_minuto] (0: fissa). Vale finché non si chiama
+## [method lascia]; spegnerla di colpo è [code]comanda(0.0)[/code]. Mano, lei e litri non contano.
+func comanda(forza: float, battiti_al_minuto := 0.0) -> void:
+	_comando = clampf(forza, 0.0, 1.0)
+	_comando_battiti = battiti_al_minuto
+
+
+func lascia() -> void:
+	_comando = -1.0
+
+
+## Colpi da dentro la tanica: sussulta in mano, si accende e si sente. [param volte], uno ogni [param ogni] s.
+func bussa(volte := 1, ogni := 2.0) -> void:
+	for i in volte:
+		get_tree().create_timer(maxf(ogni * i, 0.001), false).timeout.connect(func() -> void:
+			_bussa = 1.0
+			Audio.suona(&"tanica_bussa")
+			Vibrazione.vibra(0.2, 0.6, 0.07, "bussa")
+			bussato.emit())
+
+
 func scopri_per(secondi: float) -> void:
 	_scoperta_per = maxf(_scoperta_per, secondi)
 
@@ -197,15 +233,22 @@ func _physics_process(delta: float) -> void:
 	litri = WaterMix.litri(_pack.water_mix, _pack.tank_amount, WaterMix.VIVA)
 	if litri > 0.0 and _pack.tank_enabled:
 		_pack.set_water_mix(WaterMix.schiarisci(_pack.water_mix, _pack.tank_amount, WaterMix.VIVA, minf(MUORE * delta, litri)))
+	if litri < _minimo:
+		_pack.prendi_viva(_minimo - litri)
+		litri = _minimo
+	_bussa = move_toward(_bussa, 0.0, delta / 0.6)
 	_mano(delta)
 	_spegni_e_riaccendi(delta)
 	var prima := _fase
-	_fase = fposmod(_fase + battiti(vicinanza_di_lei()) / 60.0 * delta, 1.0)
+	_fase = fposmod(_fase + (_comando_battiti if _comando >= 0.0 else battiti(vicinanza_di_lei())) / 60.0 * delta, 1.0)
 	if _fase < prima and litri > 0.05 and not spenta:
 		battito.emit()
 	batte = onda(_fase)
 	_lampo = move_toward(_lampo, 0.0, delta / LAMPO)
 	luce = _accesa * lerpf(0.62, 1.0, batte) * lerpf(1.0, MANO_RESTA, coperta)
+	if _comando >= 0.0:
+		luce = _comando * (lerpf(0.45, 1.0, batte) if _comando_battiti > 0.0 else 1.0)
+	luce = maxf(luce, _bussa)
 	var p := _pack.player
 	SensoDiLei.tieni(&"luce", p.global_position, SensoDiLei.forza_luce(litri, coperta) * _accesa)
 	_mostra()

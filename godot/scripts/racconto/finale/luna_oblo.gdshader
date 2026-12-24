@@ -27,7 +27,11 @@ void fragment() {
 	vec2 u = q / (raggio * 0.80) * 0.37;
 	vec3 occhio = textureLod(iride, u + 0.5, 2.0).rgb;
 	float qui = smoothstep(0.415, 0.34, length(u)) * pupilla;
-	luna = mix(luna, occhio * vec3(1.02, 0.94, 0.98), qui);
-	vec3 mare = vec3(0.004, 0.010, 0.014) + vec3(0.16, 0.10, 0.14) * exp(-max(0.0, r - raggio) * 5.0) * (1.0 - 0.85 * chiusa);
+	// quando ha una pupilla la luna si spegne: resta un'iride scura che affiora dall'acqua, e si scopre dopo
+	luna = mix(luna, luna * mix(0.10, 0.02, smoothstep(0.30, 0.62, r)), pupilla);
+	float bagliore = 0.55 + 0.45 * smoothstep(0.30, -0.35, q.y + 0.35 * q.x);
+	luna = mix(luna, occhio * occhio * vec3(0.62, 0.40, 0.56) * bagliore, qui);
+	luna += vec3(0.55, 0.50, 0.55) * smoothstep(0.075, 0.045, length((q - vec2(-0.17, -0.19)) * vec2(1.0, 1.5))) * pupilla;
+	vec3 mare = vec3(0.004, 0.010, 0.014) + vec3(0.16, 0.10, 0.14) * exp(-max(0.0, r - raggio) * 5.0) * (1.0 - 0.75 * pupilla) * (1.0 - 0.85 * chiusa);
 	ALBEDO = mix(mare, luna * (1.0 - 0.35 * r), disco * aperta) * forza;
 }
