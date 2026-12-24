@@ -1,7 +1,7 @@
 extends Node
 ## I tempi del Serpentone, senza sala e senza giocatore: ogni tubo si percorre intero sul binario; la durata, la punta
 ## e la corda sono quelle della partitura; mai fermi, mai fuori, mai un salto fuori dai sipari.
-## Uso: godot --headless --path godot --script res://tests/run.gd -- res://tests/serpentone/test_serpentone_tempi.gd
+## Uso: godot --headless --path godot --script res://tests/run.gd -- res://tests/squadre/torre/test_serpentone_tempi.gd
 
 ## Durata attesa (s) del tubo nuovo e punta (m/s), dalla simulazione della visione (torre_inseguimento.md).
 const ATTESI := {"G1": [21.0, 15.5], "G2": [26.0, 14.0], "G3": [13.5, 14.5], "G4": [23.0, 16.0]}

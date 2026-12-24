@@ -13,6 +13,9 @@ signal evento(nome: String, tratto: Dictionary)
 signal preso(abbraccio: bool)
 signal ripartito(s: float)
 
+## Le scene che aspettano la 0.8.0 (decisione del direttore, 24 dicembre): anello sul mare, braccia aperte, conta, tempesta nella
+## torre, saluto alla grata, foto ricordo. Vero: tornano tutte.
+const OTTO := false
 const DIR := "res://assets/ambiente/serpentone/"
 const LONTANO := Vector3(1200.0, 420.0, 0.0)
 const FRA_TUBI := Vector3(420.0, 0.0, 0.0)
@@ -76,6 +79,8 @@ var _acqua_k := 1.0
 var _fianco := 0.0
 var _uguali := 0.0
 var _affondi := 0
+var _davanti_s := 0.0
+var _davanti_via := 0.0
 var _voce: Node
 var _voce_t := 0.0
 
@@ -89,7 +94,7 @@ static func risorse() -> Array:
 ## non si compila niente.
 static func materiali_campione() -> Array[Material]:
 	var out: Array[Material] = []
-	for n in ["vetroresina", "tenda", "acrilico", "mare_notte", "muro_pioggia", "fiancata", "alone_fondo", "vetro_lanterna", "pioggia_vuoto"]:
+	for n in ["vetroresina", "tenda", "giunto"] + (["acrilico", "mare_notte", "muro_pioggia", "fiancata", "alone_fondo", "vetro_lanterna", "pioggia_vuoto"] if OTTO else []):
 		var m := ShaderMaterial.new()
 		m.shader = load("res://shaders/serpentone/%s.gdshader" % n)
 		m.set_shader_parameter(&"rumore", load(DIR + "rumore.jpg"))
@@ -114,13 +119,13 @@ func passi() -> Array:
 	var out: Array = [_leggi]
 	for i in 4:
 		out.append(func(): _tubo(i))
-	out.append(func():
+	if OTTO: out.append(func():
 		fondo = FondoScivolo.new()
 		fondo.serp = self
 		fondo.tubo = tubi["ins_A_tubo_3"]
 		(fondo.tubo["radice"] as Node3D).add_child(fondo)
 		fondo.costruisci())
-	out.append(func():
+	if OTTO: out.append(func():
 		anello = AnelloMare.new()
 		anello.serp = self
 		anello.tubo = tubi["ins_A_tubo_1"]
@@ -187,6 +192,8 @@ func _tubo(i: int) -> void:
 		mi.set_meta(&"s", Vector2(q[0], q[1]))
 		radice.add_child(mi)
 		d["mesh"].append(mi)
+	_acqua_fondo(d, locale)
+	_giunti(d, locale)
 	tubi[String(g["tubo"])] = d
 	var b := _binario_di(d)
 	d["tende"] = [_tenda(b, d["inizio"], 0, self), _tenda(b, d["inizio"], 1, radice), _tenda(b, d["fine"], 1, radice), _tenda(b, d["fine"], 2, self)]
@@ -200,6 +207,119 @@ func _linea_vecchia(nome: String) -> PackedVector3Array:
 	for q in sala.get("dati")["tubi"][nome]:
 		out.append(sala.global_transform * SalaInseguimento.b(q))
 	return out
+
+
+## L'acqua vera sul fondo: una lingua bassa e veloce (ricetta della squadra acqua), 5,5 cm sopra la plastica.
+func _acqua_fondo(d: Dictionary, l: PackedVector3Array) -> void:
+	var b := BinarioTubo.new()
+	b.aggiungi(l)
+	var m: ShaderMaterial = (load("res://addons/acqua/materials/acqua_bassa_veloce.tres") as ShaderMaterial).duplicate()
+	m.set_shader_parameter(&"velocita", 10.0)
+	m.set_shader_parameter(&"fili", 1.0)
+	d["acqua"] = m
+	const ALTA := 0.055
+	var largo := sqrt(BinarioTubo.RAGGIO * BinarioTubo.RAGGIO - (BinarioTubo.RAGGIO - ALTA) * (BinarioTubo.RAGGIO - ALTA)) + 0.012
+	for tr: Dictionary in d["dati"]["tratti"]:
+		if float(tr.get("acqua", 1.0)) < 0.5:
+			continue
+		var s0 := float(tr["s0"])
+		while s0 < float(tr["s1"]) - 0.1:
+			var s1 := minf(s0 + 12.0, float(tr["s1"]))
+			var st := SurfaceTool.new()
+			st.begin(Mesh.PRIMITIVE_TRIANGLES)
+			var n := int(ceilf((s1 - s0) / 0.5))
+			for i in n + 1:
+				var x := lerpf(s0, s1, float(i) / n)
+				var f := b.telaio(x, 0)
+				for k in 5:
+					var u := (k - 2) * 0.5 * largo
+					st.set_uv(Vector2(u, x))
+					st.set_normal(f.y)
+					st.set_tangent(Plane(f.x, 1.0))
+					st.add_vertex(b.punto(x, 0) - f.y * (BinarioTubo.RAGGIO - ALTA) + f.x * u)
+			for i in n:
+				for k in 4:
+					var q := i * 5 + k
+					for w: int in [q, q + 5, q + 1, q + 1, q + 5, q + 6]:
+						st.add_index(w)
+			var mi := MeshInstance3D.new()
+			mi.name = "AcquaFondo"
+			mi.mesh = st.commit()
+			mi.material_override = m
+			mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+			mi.visible = false
+			mi.set_meta(&"s", Vector2(s0, s1))
+			(d["radice"] as Node3D).add_child(mi)
+			d["mesh"].append(mi)
+			s0 = s1
+
+
+## I giunti veri: una flangia d'acciaio in rilievo con dodici viti ogni 2,4 m. Sono loro a fare la velocità.
+func _giunti(d: Dictionary, l: PackedVector3Array) -> void:
+	var b := BinarioTubo.new()
+	b.aggiungi(l)
+	var n := int(b.lunghezza / BinarioTubo.GIUNTO)
+	var mm := MultiMesh.new()
+	mm.transform_format = MultiMesh.TRANSFORM_3D
+	mm.use_colors = true
+	mm.mesh = _mesh_giunto()
+	mm.instance_count = n
+	for i in n:
+		var x := (i + 1) * BinarioTubo.GIUNTO
+		mm.set_instance_transform(i, Transform3D(b.telaio(x, 0), b.punto(x, 0)))
+		# la stessa lampada della plastica (vetroresina.gdshader: una ogni 13 m, due ambra e una rossa)
+		var k := floorf(x / 13.0)
+		var dk := x - (k + 0.5) * 13.0
+		var forza := 1.0
+		for tr: Dictionary in d["dati"]["tratti"]:
+			if x < float(tr["s1"]):
+				forza = float(tr.get("fuori", 1.0))
+				break
+		var lampada := Color(1.0, 0.45, 0.16) if int(k) % 3 < 2 else Color(1.0, 0.06, 0.03)
+		mm.set_instance_color(i, lampada * (exp(-dk * dk / 7.0) * 1.5 * forza) + Color(0.02, 0.028, 0.036) * forza)
+	var mi := MultiMeshInstance3D.new()
+	mi.name = "Giunti"
+	mi.multimesh = mm
+	(d["radice"] as Node3D).add_child(mi)
+
+
+static var _giunto_mesh: ArrayMesh
+static func _mesh_giunto() -> ArrayMesh:
+	if _giunto_mesh:
+		return _giunto_mesh
+	var st := SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	# il profilo (raggio, avanti): un listello basso con gli spigoli smussati
+	var pr := [Vector2(0.785, -0.055), Vector2(0.764, -0.045), Vector2(0.764, 0.045), Vector2(0.785, 0.055)]
+	const N := 48
+	for i in N:
+		var a0 := TAU * i / N
+		var a1 := TAU * (i + 1) / N
+		for k in 3:
+			var p := func(a: float, q: Vector2) -> Vector3: return Vector3(sin(a) * q.x, -cos(a) * q.x, q.y)
+			var v := [p.call(a0, pr[k]), p.call(a1, pr[k]), p.call(a1, pr[k + 1]), p.call(a0, pr[k + 1])]
+			var t2: Vector2 = pr[k + 1] - pr[k]
+			var nn := Vector2(-t2.y, t2.x).normalized()
+			for j: int in [0, 2, 1, 0, 3, 2]:
+				var a := a0 if j == 0 or j == 3 else a1
+				st.set_normal(Vector3(sin(a) * nn.x, -cos(a) * nn.x, nn.y))
+				st.set_uv(Vector2(a / TAU * 8.0, pr[k].y))
+				st.add_vertex(v[j])
+	var vite := CylinderMesh.new()
+	vite.top_radius = 0.014
+	vite.bottom_radius = 0.017
+	vite.height = 0.016
+	vite.radial_segments = 6
+	vite.rings = 0
+	for i in 12:
+		var a := TAU * (i + 0.5) / 12.0
+		var r := Vector3(sin(a), -cos(a), 0)
+		st.append_from(vite, 0, Transform3D(Basis(Quaternion(Vector3.UP, -r)), r * 0.757))
+	var m := ShaderMaterial.new()
+	m.shader = load("res://shaders/serpentone/giunto.gdshader")
+	st.set_material(m)
+	_giunto_mesh = st.commit()
+	return _giunto_mesh
 
 
 ## Il tubo spezzato che esce dal muro sopra la vasca 3: la fine di G3. Plastica rotta, flangia al muro, due catene.
@@ -260,6 +380,7 @@ func materiale(tr: Dictionary, colori: Array) -> ShaderMaterial:
 	m.set_shader_parameter(&"fuori", float(tr.get("fuori", 1.0)))
 	m.set_shader_parameter(&"acqua", float(tr.get("acqua", 1.0)))
 	m.set_shader_parameter(&"uguali", _uguali)
+	m.set_shader_parameter(&"grana_nrm", load("res://assets/ambiente/inseguimento/inseguimento_struttura_vetroresina_nrm.jpg"))
 	return m
 
 
@@ -415,7 +536,7 @@ func _lei_luci() -> void:
 	luce.light_energy = 0.0
 	luce.spot_angle = 42.0
 	luce.spot_range = 45.0
-	luce.spot_attenuation = 0.05
+	luce.spot_attenuation = 1.0
 	luce.spot_angle_attenuation = 0.7
 	luce.shadow_enabled = true
 	luce.shadow_bias = 0.03
@@ -510,6 +631,7 @@ func _monta(p: Player, s: float, v: float) -> void:
 	affondo_t = -1.0
 	_respinta = 0.0
 	_gira = 0.0
+	_davanti_s = 0.0
 	if ombrello and ombrello.attivo:
 		ombrello.ferma()
 		_lei_via()
@@ -572,6 +694,9 @@ func _su_tratto(d: Dictionary) -> void:
 	if ultimo_evento == "lei_entra":
 		corda.distanza = minf(corda.distanza, float(d["corda"]) + 8.0)
 	match ultimo_evento:
+		"davanti":
+			_davanti_s = binario.s + 36.0
+			_davanti_via = 0.0
 		"cuscino":
 			_cuscino()
 		"affondo":
@@ -584,7 +709,7 @@ func _su_tratto(d: Dictionary) -> void:
 				_finestra = 2.6 if _affondi == 0 else 1.8
 				_affondi += 1
 				_in_faccia = 0.0
-		"flash":
+		"flash" when OTTO:
 			corsa.flash()
 			_fotografa()
 			Audio.suona(&"torcia_accesa", null, 4.0, 1.7)
@@ -817,42 +942,78 @@ func aggiorna_vista(delta: float) -> void:
 	if affondo_t > AVVISO:
 		gap = lerpf(gap, minf(gap, 1.7), smoothstep(0.0, _finestra * 0.85, affondo_t - AVVISO))
 	var ls := s - gap
+	# l'affiancata è lei davvero, nel tubo accanto; poi il silenzio; poi è davanti a te
+	var accanto := lei != null and lei_nei_tubi and _fianco > 0.01
+	var davanti := lei != null and lei_nei_tubi and _davanti_s > 0.0
+	if accanto:
+		ls = s + lerpf(-7.0, 1.3, smoothstep(0.0, 1.9, t_evento)) + 9.0 * smoothstep(3.0, 3.8, t_evento)
+	if davanti:
+		var manca := _davanti_s - s
+		if manca < 7.0:
+			# ti lascia arrivare a sette metri, poi scivola via all'indietro, più svelta di te
+			_davanti_via += delta
+			_davanti_s += (binario.v + 16.0 * minf(_davanti_via * 2.5, 1.0)) * delta
+		elif _davanti_via > 0.0:
+			_davanti_s += (binario.v + 16.0) * delta
+		ls = _davanti_s
+		if ls - s > 34.0 and _davanti_via > 0.0:
+			_davanti_s = 0.0
+			davanti = false
 	var nel_tubo := binario.pezzo_di(s) == 1
 	if anello and ora == anello.tubo:
 		anello.aggiorna(delta, s - i0)
 	var c_e := lei != null and lei_nei_tubi and nel_tubo and gap < 46.0 and ls > i0 - 3.0
 	var forza := smoothstep(46.0, 34.0, gap) if c_e else 0.0
+	if davanti:
+		forza = smoothstep(33.0, 26.0, ls - s)
 	# l'affiancata: lei è nel tubo accanto, la sua ombra ti supera piano e si ferma con l'occhio contro la plastica
 	_fianco = move_toward(_fianco, 1.0 if ultimo_evento == "affiancata" and t_evento < 3.6 else 0.0, delta / 0.5)
-	var fs := s - i0 + lerpf(-7.0, 1.6, smoothstep(0.0, 1.9, t_evento))
-	var occhio := smoothstep(2.0, 2.5, t_evento)
 	for m: ShaderMaterial in ora["materiali"]:
 		m.set_shader_parameter(&"lei_s", ls - i0)
 		m.set_shader_parameter(&"lei_forza", forza)
 		m.set_shader_parameter(&"corsa_acqua", _acqua_m)
-		m.set_shader_parameter(&"fianco_s", fs)
 		m.set_shader_parameter(&"fianco_forza", _fianco)
-		m.set_shader_parameter(&"fianco_occhio", occhio)
+		m.set_shader_parameter(&"lei_verso", -1.0 if davanti else 1.0)
+	if ora.has("acqua"):
+		(ora["acqua"] as ShaderMaterial).set_shader_parameter(&"accesa", smoothstep(9.0, 3.0, absf(ls - s)) if c_e or davanti else 0.0)
 	if ultimo_evento == "risucchio":
 		(ora["materiali"][0] as ShaderMaterial).set_shader_parameter(&"acqua", _acqua_k)
 	corsa.buio = smoothstep(9.0, 2.5, gap) * 0.45 if c_e else 0.0
 	if fondo and ora == fondo.tubo and s - i0 > fondo.s_botola - 42.0:
 		_lei_in_fondo(delta, s - i0)
 		return
-	corpo.visible = c_e
+	corpo.visible = c_e and not accanto
 	if corpo.visible:
 		var tl := binario.telaio(s)
 		var su := Basis(tl.z, binario.th) * tl
 		corpo.global_transform = Transform3D(su, binario.punto(s) - su.y * BinarioTubo.RAGGIO)
 	if lei == null:
 		return
+	c_e = c_e or accanto or davanti
 	lei.visible = c_e
 	luce.visible = c_e
 	alone.visible = c_e
 	viso.visible = c_e
 	if not c_e:
 		return
-	_posa_lei(delta, ls, gap, forza)
+	strozza.verso = -1.0 if davanti else 1.0
+	strozza.fianco = 1.75 if accanto else 0.0
+	luce.shadow_caster_mask = STRATO_LEI if accanto else (0xFFFFF & ~STRATO_LEI & ~2)
+	_posa_lei(delta, ls, 6.0 if accanto or davanti else gap, forza)
+	var t := binario.telaio(ls, 1)
+	if accanto:
+		# la lampada è oltre lei: la plastica fa da schermo
+		luce.global_position = binario.punto(ls - 0.4, 1) - t.x * 4.6 + t.y * 0.2
+		luce.look_at(binario.punto(ls + 0.1, 1), Vector3.UP)
+		luce.light_energy = 14.0 * _fianco
+		luce.spot_range = 9.0
+		alone.light_energy = 0.0
+		viso.light_energy = 0.0
+	elif davanti:
+		luce.global_position = binario.punto(ls - 0.35, 1) + t.y * 0.30
+		luce.look_at(binario.punto(ls - 9.0, 1), Vector3.UP)
+		alone.global_position = binario.punto(ls + 1.2, 1)
+		viso.global_position = binario.punto(ls - 0.95, 1) - t.y * 0.45
 
 
 func _posa_lei(delta: float, ls: float, gap: float, forza: float) -> void:
@@ -876,7 +1037,8 @@ func _posa_lei(delta: float, ls: float, gap: float, forza: float) -> void:
 	lei.global_position = binario.punto(ls, 1)
 	luce.global_position = binario.punto(ls + 0.35, 1) + t.y * 0.30
 	luce.look_at(binario.punto(ls + 9.0, 1) + t.y * 0.1, Vector3.UP)
-	luce.light_energy = 3.0 * forza
+	luce.light_energy = 5.0 * forza
+	luce.spot_range = 12.0
 	alone.global_position = binario.punto(ls - 1.2, 1)
 	alone.light_energy = 0.7 * forza
 	viso.global_position = binario.punto(ls + 0.95, 1) - t.y * 0.45

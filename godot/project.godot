@@ -202,6 +202,7 @@ enabled=PackedStringArray("res://addons/esportazione/plugin.cfg")
 
 [rendering]
 
+reflections/reflection_atlas/reflection_count=16
 lights_and_shadows/directional_shadow/soft_shadow_filter_quality=3
 lights_and_shadows/positional_shadow/soft_shadow_filter_quality=3
 textures/default_filters/anisotropic_filtering_level=4
@@ -277,6 +278,22 @@ water_glow_count={
 water_onde_tex={
 "type": "sampler3D",
 "value": "res://addons/acqua/textures/onde_3d.png"
+}
+water_rimbalzo_tex={
+"type": "sampler2D",
+"value": ""
+}
+water_mappa_tex={
+"type": "sampler2D",
+"value": ""
+}
+water_mappa_box={
+"type": "vec4",
+"value": Vector4(0, 0, 0, 0)
+}
+water_lei_velo={
+"type": "float",
+"value": 0.0
 }
 water_lei={
 "type": "vec4",

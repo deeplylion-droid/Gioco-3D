@@ -72,7 +72,7 @@ func _vai() -> void:
 		while b.s < s:
 			b.avanza(1.0 / 60.0)
 		serp.corda.distanza = float(c[3])
-		serp.t_evento = 2.6
+		serp.t_evento = 1.7
 		serp._acqua_m = 37.0
 		serp.strozza.fase = 0.35
 		serp._mostra_vicini()
@@ -85,10 +85,12 @@ func _vai() -> void:
 		cam.fov = float(c[5]) if c.size() > 5 and c[5] != "" else 75.0 + 14.0 * smoothstep(4.0, 16.0, b.v)
 		if serp.lei._bersaglio:
 			serp.lei._bersaglio.global_position = cam.global_position
+		serp._davanti_via = 0.0
+		serp._davanti_s = b.s + float(c[3]) if c[1] == "anello_c" else 0.0
 		serp._fianco = 1.0 if c[1] == "affiancata" else 0.0
 		serp.corsa.visible = c.size() > 6
 		if serp.corsa.visible:
-			serp.corsa.mat.set_shader_parameter(&"corsa", smoothstep(4.0, 16.0, b.v))
+
 			serp.corsa.mat.set_shader_parameter(&"bagnato", 1.0)
 			serp.corsa.mat.set_shader_parameter(&"tempo", 5.3)
 		var posa := c[7] if c.size() > 7 else ""

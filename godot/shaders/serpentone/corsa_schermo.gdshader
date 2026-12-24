@@ -4,7 +4,6 @@ shader_type canvas_item;
 render_mode unshaded;
 uniform sampler2D schermo : hint_screen_texture, repeat_disable, filter_linear;
 uniform sampler2D rumore : repeat_enable, filter_linear;
-uniform float corsa = 0.0;       // 0-1: quanto si va forte
 uniform float bagnato = 0.0;     // 0-1: gocce sulla lente
 uniform float schiaffo = 0.0;    // 0-1: l'acqua in faccia ai sipari
 uniform float buio = 0.0;        // bordi scuri quando lei e' addosso
@@ -39,16 +38,7 @@ void fragment() {
 	vec2 piega = vec2(lam - 0.5, lam2 - 0.5) * 0.16 * schiaffo;
 	piega += normalize(qa + 0.0001) / asp * goccia * -0.035;
 	vec2 uv = UV + piega;
-	vec3 c = vec3(0.0);
-	float lungo_sfoca = corsa * 0.075 * smoothstep(0.42, 1.0, r);
-	float pesi = 0.0;
-	float dit = h(FRAGCOORD.xy);
-	for (int i = 0; i < 8; i++) {
-		float k = (float(i) + dit) / 8.0;
-		c += textureLod(schermo, uv - (uv - 0.5) * lungo_sfoca * k, 0.0).rgb;
-		pesi += 1.0;
-	}
-	c /= pesi;
+	vec3 c = textureLod(schermo, uv, 0.0).rgb;
 	c += vec3(0.75, 0.88, 1.0) * goccia * (0.05 + dot(c, vec3(0.5)));
 	c = mix(c, c * 0.75 + vec3(0.20, 0.24, 0.25) * lam, schiaffo * 0.6);
 	c *= 1.0 - buio * smoothstep(0.45, 1.0, r);

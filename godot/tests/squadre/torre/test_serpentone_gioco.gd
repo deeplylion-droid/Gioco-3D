@@ -2,7 +2,7 @@ extends Node
 ## Il Serpentone col giocatore vero nella sala delle condotte: si imbocca il primo tubo camminando, il binario lo prende,
 ## passa i due sipari, esce nella vasca 1 (checkpoint, in piedi, coi comandi); poi gli altri tubi, messo alla bocca; e lei
 ## che ti raggiunge quando la corda si accorcia.
-## Uso: godot --headless --path godot --fixed-fps 60 --script res://tests/run.gd -- res://tests/serpentone/test_serpentone_gioco.gd
+## Uso: godot --headless --path godot --fixed-fps 60 --script res://tests/run.gd -- res://tests/squadre/torre/test_serpentone_gioco.gd
 
 var _ko := 0
 var sala: SalaInseguimento
@@ -44,7 +44,8 @@ func _vai() -> void:
 		i += 1
 	print("eventi: ", eventi)
 	await _spalle()
-	await _fondo()
+	if Serpentone.OTTO:
+		await _fondo()
 	# la presa: si riparte da soli, senza ricaricare la sala
 	p.teleport(sala.serp.tubi["ins_A_tubo_0"]["prima"][3])
 	sala.serp.entra(p, "ins_A_tubo_0", 60.0, 12.0)
@@ -132,7 +133,7 @@ func _fondo() -> void:
 		await get_tree().physics_frame
 		t += 1.0 / 60.0
 		var manca: float = float(d["inizio"]) + sala.serp.fondo.s_botola - (p.binario.s if p.binario else 0.0)
-		if p.binario and not sala.serp.fondo.aperta:
+		if p.binario and sala.serp.fondo and not sala.serp.fondo.aperta:
 			# (mira un poco sopra: l'acqua cade)
 			var m := sala.serp.fondo.bersaglio.global_position
 			p.look_at_point(m + Vector3.UP * 0.018 * pow(m.distance_to(p.get_eye_position()), 1.6))

@@ -15,17 +15,21 @@ extends Node
 ##   Nave.fulmine(1.0, 2.0)        un lampo; il tuono arriva dopo 2,9 s per km. radente = true: entra dagli oblò.
 ##   Nave.svela(nodo)              il nodo si vede solo nel primo impulso del prossimo fulmine.
 ##   Nave.spinta(1.5, 1.2)         un colpo sullo scafo; Nave.respinta() quello che dà il mare quando la spruzzi.
+##   Nave.quiete(0.4)              tutto a piombo e fermo, e così resta finché la scena non si ricarica (il finale).
 ##   Nave.grande_onda()            falso se adesso non si può (lei è vicina, scale, scivoli, troppo presto).
 ##   Nave.trattieni(6.0)           il mare trattiene il fiato.
+##   Nave.aria_vicina.di_altri(p)  una nuvoletta di fiato dove non c'è nessuno. Fascio.metti(lampada) il cono di luce nell'aria.
 ##   Nave.ferma(t)                 scatti e controlli: tutto fermo al tempo t; Nave.ferma_a(-1.0) a un estremo;
 ##                                 Nave.riparti() toglie il fermo.
-##   segnali: estremo (gemiti, porte, grate), onda, lampo, tuono, colpo, fiato_mare
+##   segnali: zero (il battito della culla), estremo (gemiti, porte, grate), onda, lampo, tuono, colpo, fiato_mare
 ## Negli shader: #include "res://addons/grafica/nave/nave_comune.gdshaderinc".
 ##
 ## Nei test e negli scatti (--script) è spenta: tutto a piombo. Chi la vuole fa Nave.attiva = true (o Nave.ferma(t)).
 ## Spenta vale anche come ritorno alla 0.6.1.
 
 signal estremo(lato: int, u: float)
+## La nave passa dal centro andando verso destra (+X): il primo battito della culla. Ogni 10,7 s, sedici battiti a 89,7.
+signal zero
 ## La grande onda: &"annuncio" (la nave pende e non torna), &"vuoto", &"colpo", &"coda", &"fine"; tra quanti secondi
 ## arriva la fase dopo.
 signal onda(fase: StringName, tra: float)
@@ -45,12 +49,26 @@ const GLOBALI := [
 	["nave_onda", RenderingServer.GLOBAL_VAR_TYPE_VEC4, Vector4.ZERO],
 ]
 const TUONO_S_PER_KM := 2.9
+## Il periodo del rollio (s): è canone, la ninna nanna ci sta sopra in sedici battiti.
+const CULLA := 10.7
 const APPESI_RAGGIO := 30.0
 const APPESI_INSIEME := 40
 const ONDA_INTERVALLO := 360.0
 const ONDA_GRADI := 5.5
 ## Da -3 s (la nave pende e non torna) a +6: [istante, fase].
 const ONDA_FASI := [[-3.0, &"annuncio"], [0.0, &"vuoto"], [0.5, &"colpo"], [2.0, &"coda"], [6.0, &"fine"]]
+## Le stanze che non hanno una ZonaNave loro, per nome di ZonaRegista: [forza, aria]. Le altre restano com'erano.
+const ZONE := {
+	&"risveglio": [0.25, 0.4], &"spogliatoi": [0.25, 0.45], &"stanzino": [0.25, 0.35], &"lavapiedi": [0.3, 0.45],
+	&"sala": [0.35, 0.5], &"piscina": [0.35, 0.5], &"onde": [0.3, 0.5], &"sala_pompe": [0.3, 0.6],
+	&"rapide": [0.45, 0.6], &"raccordo": [0.45, 0.5], &"fiume": [0.45, 0.6], &"disegni": [0.45, 0.45],
+	&"infermeria": [0.45, 0.4], &"pozze": [0.45, 0.45], &"scala_servizio": [0.5, 0.5], &"camerini": [0.5, 0.5],
+	&"teatro": [0.5, 0.7], &"vasca_show": [0.4, 0.6], &"deposito": [0.45, 0.6], &"sala_buio": [0.65, 0.6],
+	&"acquari": [0.65, 0.5], &"torre": [0.8, 0.5], &"condotte": [0.85, 0.5], &"tunnel": [0.6, 0.4],
+	&"stazione": [0.6, 0.4], &"tunnel_fine": [0.7, 0.4], &"bambini": [0.7, 0.2],
+}
+## L'aria dove nessuno ha detto niente (si vede solo dove c'è una luce).
+const ARIA := 0.35
 const FIATO_FERMA := 0.4
 const FIATO_RIPARTE := 0.25
 
@@ -61,7 +79,8 @@ var attiva := true:
 		_calcola()
 		_scrivi()
 var pioggia_dentro := true
-var onde_grandi := true
+## (spenta nella 0.7.0: la lama e la cupola sommersa non sono ancora state guardate negli scatti)
+var onde_grandi := false
 var fiato := true
 ## I fulmini automatici: li accende la squadra luce quando Tempesta disegna questi e non decide più da sé.
 var fulmini_da_soli := false
@@ -84,15 +103,19 @@ var tempo := 0.0
 var ritmo := 1.0
 ## La zona in cui è il giocatore, e quello che dice dell'aria (polvere, fiato, foschia 0-1), della pioggia e dei muri.
 var zona: ZonaNave = null
-var aria := 0.0
+var aria := ARIA
 var pioggia := 1.0
 var bagnato := 0.0
+## I granelli e il fiato attorno a chi guarda.
+var aria_vicina: AriaVicina
 ## Il lampo adesso (0-1 e oltre, «riduci lampi» già dentro) e da dove viene (unitario, verso il fulmine).
 var lampo_adesso := 0.0
 var lampo_verso := Vector3.UP
 ## Dove tira lei, e quanto è vicina (0-1).
 var richiamo := Vector3.ZERO
 var richiamo_quanto := 0.0
+## Un nodo da cui tira lei per forza (una scena scritta): vale finché non torna null.
+var richiamo_di: Node3D = null
 
 var _forza_passo := 0.05
 var _forza_base := 0.3
@@ -115,6 +138,9 @@ var _da_svelare: Array = []    # [riferimento al nodo, secondi]
 var _svelati: Array = []       # [riferimento al nodo, secondi rimasti]
 var _tuoni: Array = []         # [secondi, forza, km]
 var _colpi: Array = []         # [secondi, gradi, forza]
+var _quiete := 0.0             # 0 di regola, 1 tutto fermo
+var _quiete_s := 0.0           # in quanti secondi ci arriva (0: non chiesta)
+var _quiete_di := 0
 var _onda_t := NAN
 var _onda_lato := 1
 var _onda_i := 0
@@ -140,6 +166,9 @@ func _enter_tree() -> void:
 func _ready() -> void:
 	_caso.seed = 7
 	attiva = not OS.get_cmdline_args().has("--script")
+	aria_vicina = AriaVicina.new()
+	add_child(aria_vicina)
+	_collega_regista.call_deferred()
 
 
 # --- Il moto ---------------------------------------------------------------------------------
@@ -148,7 +177,7 @@ func _ready() -> void:
 func angolo(t := NAN) -> float:
 	if is_nan(t):
 		t = tempo
-	return (0.72 + 0.28 * sin(TAU * t / 53.0)) * (0.74 * sin(TAU * t / 10.7) + 0.26 * sin(TAU * t / 7.3 + 1.3))
+	return (0.72 + 0.28 * sin(TAU * t / 53.0)) * (0.88 * sin(TAU * t / CULLA) + 0.12 * sin(TAU * t / 7.3 + 1.3))
 
 
 ## Come sarà la nave fra [param secondi]: i bambini si inclinano prima di lei.
@@ -207,6 +236,30 @@ func ferma_a(valore: float) -> void:
 
 func riparti() -> void:
 	_fermo = false
+	_quiete = 0.0
+	_quiete_s = 0.0
+
+
+## In [param secondi] tutto torna a piombo e si ferma: forza, rollio, cose appese, pioggia; niente fulmini né onde. Ci resta
+## finché la scena non si ricarica (o fino a [method riparti]). Le [method spinta] si sentono ancora.
+func quiete(secondi := 0.4) -> void:
+	_quiete_s = maxf(secondi, 0.01)
+	_quiete_di = _scena()
+	_onda_t = NAN
+	_tuoni.clear()
+	_impulsi.clear()
+	_colpi.clear()
+	_umore_t = 0.0
+
+
+func in_quiete() -> bool:
+	return _quiete_s > 0.0
+
+
+## Cambia quando la scena o il giocatore non sono più quelli.
+func _scena() -> int:
+	var s := get_tree().current_scene
+	return (s.get_instance_id() if s else 0) ^ (GameState.player.get_instance_id() if is_instance_valid(GameState.player) else 0)
 
 
 func _assesta() -> void:
@@ -232,12 +285,16 @@ func _calcola() -> void:
 		gradi = lerpf(gradi, ONDA_GRADI * c * _onda_lato, peso)
 		u = lerpf(u, clampf(c, -1.0, 1.0) * _onda_lato, peso)
 		sussulto += 0.7 * (smoothstep(-2.0, 0.0, _onda_t) - 2.0 * smoothstep(0.0, 0.5, _onda_t) + smoothstep(1.5, 5.0, _onda_t))
+	var viva := 1.0 - _quiete
+	gradi *= viva
+	u *= viva
+	sussulto *= viva
 	for s in _spinte:
 		var k: float = s[2] / s[1]
 		gradi += s[0] * sin(PI * pow(k, 0.55)) * (1.0 - k)
 	var visibile := lerpf(1.0 / 3.0, 1.0, movimento)
 	gradi *= visibile
-	beccheggio = 0.22 * a * sin(TAU * tempo / 13.9 + 0.4) * visibile
+	beccheggio = 0.22 * a * sin(TAU * tempo / 13.9 + 0.4) * visibile * viva
 	giu = Vector3(tan(deg_to_rad(gradi)), -1.0, tan(deg_to_rad(beccheggio))).normalized()
 
 
@@ -250,6 +307,8 @@ func _process(delta: float) -> void:
 		_muovi_fiato(delta)
 		var dt := delta * ritmo
 		tempo += dt
+		if _quiete_s > 0.0:
+			_quiete = move_toward(_quiete, 1.0, dt / _quiete_s)
 		_muovi_forza(dt)
 		_muovi_spinte(dt)
 		if not is_nan(_onda_t):
@@ -259,9 +318,12 @@ func _process(delta: float) -> void:
 		_cerca_estremo(prima, dt)
 		_meta_t = maxf(_meta_t - dt, 0.0)
 		for a in _vicini:
-			a.muovi(self, dt)
+			a.muovi(self, dt, _quiete)
 	else:
 		_calcola()
+	if richiamo_di and is_instance_valid(richiamo_di) and richiamo_di.is_inside_tree():
+		richiamo = richiamo_di.global_position
+		richiamo_quanto = 1.0
 	_muovi_fulmine(delta)
 	_scrivi()
 
@@ -270,6 +332,9 @@ func _muovi_forza(dt: float) -> void:
 	_forza_base = move_toward(_forza_base, forza_voluta, _forza_passo * dt)
 	_umore_t = maxf(_umore_t - dt, 0.0)
 	var canto := -0.1 if _canta else 0.0
+	if _quiete_s > 0.0:
+		forza = minf(forza, 1.0 - _quiete)
+		return
 	var voluta := clampf(_forza_base + (_umore if _umore_t > 0.0 else 0.0) + canto, 0.0, 1.0)
 	forza = move_toward(forza, voluta, maxf(_forza_passo, 0.08) * dt)
 
@@ -291,6 +356,8 @@ func _cerca_estremo(prima: float, dt: float) -> void:
 	if dt <= 0.0 or not attiva:
 		return
 	var d := u - prima
+	if prima < 0.0 and u >= 0.0 and _quiete == 0.0:
+		zero.emit()
 	if d * _du < 0.0 and absf(u) > 0.2 and signf(_du) == signf(u):
 		estremo.emit(1 if u > 0.0 else -1, u)
 	if d != 0.0:
@@ -310,13 +377,25 @@ func esce_da_zona(z: ZonaNave) -> void:
 	_scegli_zona(false)
 
 
+## La ZonaNave della stanza vince; se non c'è, la tempesta e l'aria le dà la tabella col nome della ZonaRegista.
+func _collega_regista() -> void:
+	Regista.zona_cambiata.connect(func(z: ZonaRegista):
+		if zona == null and z and ZONE.has(z.id):
+			imposta_forza(ZONE[z.id][0])
+			aria = ZONE[z.id][1])
+
+
 func _scegli_zona(subito: bool) -> void:
 	var meglio: ZonaNave = null
 	for z in _zone:
 		if is_instance_valid(z) and (meglio == null or z.volume() < meglio.volume()):
 			meglio = z
 	if meglio == null:
-		zona = null      # (fuori da tutte resta com'era: fra due zone non c'è mai un salto)
+		if zona:
+			zona = null      # (la tempesta resta com'era: fra due zone non c'è mai un salto)
+			aria = ARIA
+			pioggia = 1.0
+			bagnato = 0.0
 		return
 	if meglio == zona:
 		return
@@ -382,6 +461,9 @@ var _canta := false
 
 ## Quattro volte al secondo: gli appesi vicini, e lei.
 func _guarda_intorno() -> void:
+	if _quiete_s > 0.0 and _scena() != _quiete_di:
+		_quiete = 0.0
+		_quiete_s = 0.0
 	var cam := _camera()
 	_appesi = _appesi.filter(func(a: Appeso) -> bool: return a.vivo())
 	_vicini.clear()
@@ -411,6 +493,8 @@ func _guarda_intorno() -> void:
 ## Un fulmine a [param km]: subito il lampo, dopo 2,9 s per km il tuono. Radente: basso, da ovest, entra dagli oblò.
 ## [param azimut] in radianti, 0 verso +Z; NAN sceglie da sé (verso la meta, se qualcuno si è perso).
 func fulmine(quanto: float, km: float, radente := false, azimut := NAN) -> void:
+	if _quiete_s > 0.0:
+		return
 	var riduci: bool = Grafica.valore("riduci_lampi")
 	if is_nan(azimut):
 		azimut = _caso.randf() * TAU
@@ -474,7 +558,7 @@ func _muovi_fulmine(delta: float) -> void:
 	if _impulsi.is_empty():
 		if Engine.get_process_frames() - _lampo_altrui > 1:
 			lampo_adesso = 0.0
-		if fulmini_da_soli and attiva and not _fermo and ritmo > 0.5:
+		if fulmini_da_soli and attiva and _quiete_s == 0.0 and not _fermo and ritmo > 0.5:
 			_prossimo -= delta
 			if _prossimo <= 0.0:
 				_prossimo = lerpf(28.0, 7.0, forza) * _caso.randf_range(0.7, 1.3)
@@ -503,7 +587,7 @@ func _muovi_fulmine(delta: float) -> void:
 ## Parte la grande onda (9 s: tre di annuncio, poi il vuoto e il colpo). [param lato] -1 o 1, 0 dove pende già.
 ## Falso se non si può: lei è vicina, un divieto ([method vieta_onda]), o meno di sei minuti dall'ultima.
 func grande_onda(lato := 0) -> bool:
-	if not onde_grandi or not attiva or _fermo or not is_nan(_onda_t) or not _divieti.is_empty() \
+	if not onde_grandi or not attiva or _quiete_s > 0.0 or _fermo or not is_nan(_onda_t) or not _divieti.is_empty() \
 			or tempo - _onda_ultima < ONDA_INTERVALLO:
 		return false
 	for n in get_tree().get_nodes_in_group(&"lei_nell_acqua"):
@@ -580,7 +664,7 @@ func _scrivi() -> void:
 	RenderingServer.global_shader_parameter_set("nave_lampo", lampo_adesso)
 	RenderingServer.global_shader_parameter_set("nave_lampo_dir", lampo_verso)
 	RenderingServer.global_shader_parameter_set("nave_acqua",
-			Vector4(pioggia * lerpf(0.55, 1.0, forza) if pioggia_dentro else 0.0, bagnato, forza, 1.0 - ritmo))
+			Vector4(pioggia * lerpf(0.55, 1.0, forza) * (1.0 - _quiete) if pioggia_dentro else 0.0, bagnato, forza, 1.0 - ritmo))
 	RenderingServer.global_shader_parameter_set("nave_richiamo", Vector4(richiamo.x, richiamo.y, richiamo.z, richiamo_quanto))
 	var o := Vector4.ZERO
 	if not is_nan(_onda_t):

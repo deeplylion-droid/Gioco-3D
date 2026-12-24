@@ -10,8 +10,6 @@ const V0 := 4.0
 const V1 := 16.0
 const FOV_PIU := 14.0
 const FOV_MAX := 100.0
-## Il colpo del giunto: quanto scende la camera (m) e in quanto si spegne (1/s).
-const SCOSSA := 0.006
 
 var binario: BinarioTubo
 var rett: ColorRect
@@ -29,7 +27,7 @@ var _nero := 0.0
 var _nero_tieni := 0.0
 var _bianco := 0.0
 var _tempo := 0.0
-var _scossa := 0.0
+var _goccia := 0.0
 var _giocatore: Player
 var _calmo := false
 var _lampi := 1.0
@@ -104,7 +102,8 @@ func flash() -> void:
 
 
 func _su_giunto(v: float) -> void:
-	_scossa = clampf(v / 15.0, 0.25, 1.0)
+	if not _calmo:
+		RegiaCamera.colpo(Vector3.DOWN, 0.0, 0.6 * clampf(v / 15.0, 0.25, 1.0))
 
 
 func _process(delta: float) -> void:
@@ -119,22 +118,21 @@ func _process(delta: float) -> void:
 		_nero = move_toward(_nero, 0.0, delta / 0.12)
 	_schiaffo *= exp(-2.6 * delta)
 	_bianco = move_toward(_bianco, 0.0, delta / 0.9)
-	_scossa *= exp(-30.0 * delta)
-	mat.set_shader_parameter(&"corsa", _corsa)
-	mat.set_shader_parameter(&"bagnato", bagnato * smoothstep(2.0, 12.0, v))
+	if binario and v > 5.0:
+		_goccia += delta
+		if _goccia > 0.33:
+			_goccia = 0.0
+			GocceOcchi.bagna(1)
 	mat.set_shader_parameter(&"schiaffo", _schiaffo if _schiaffo > 0.01 else 0.0)
 	mat.set_shader_parameter(&"buio", buio)
 	mat.set_shader_parameter(&"nero", _nero)
 	mat.set_shader_parameter(&"bianco", _bianco * _bianco)
 	mat.set_shader_parameter(&"tempo", _tempo)
 	if _giocatore and is_instance_valid(_giocatore):
-		var cam := _giocatore.camera
 		var base := float(opzione("fov", 75.0))
-		cam.fov = clampf(base + minf(FOV_PIU, maxf(FOV_MAX - base, 0.0)) * _fov - stringi, 30.0, 110.0)
-		cam.position.y = 0.0 if _calmo else -SCOSSA * _scossa
+		RegiaCamera.campo(&"tubo", minf(FOV_PIU, maxf(FOV_MAX - base, 0.0)) * _fov - stringi, 0.0)
 		if binario == null and _fov < 0.004 and _nero <= 0.0 and _bianco <= 0.0 and _schiaffo < 0.02:
-			cam.fov = base
-			cam.position.y = 0.0
+			RegiaCamera.campo(&"tubo", 0.0, 0.8)
 			visible = false
 			set_process(false)
 	elif binario == null:

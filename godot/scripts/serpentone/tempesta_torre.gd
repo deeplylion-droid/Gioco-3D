@@ -254,7 +254,7 @@ func _spegni_fari() -> void:
 
 
 func _process(delta: float) -> void:
-	if pioggia == null:
+	if pioggia == null or _spruzzi == null:
 		return
 	if _tempesta == null or not is_instance_valid(_tempesta):
 		var sc := get_tree().current_scene

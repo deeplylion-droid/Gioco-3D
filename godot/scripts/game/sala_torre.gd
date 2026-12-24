@@ -94,10 +94,10 @@ static func b(v: Array) -> Vector3:
 ## Vero: dopo SB1 il capitolo continua nel tunnel del viaggio sottomarino (SalaInseguimento.dopo_sb1_continua).
 @export var inseguimento_continua := false
 ## Lei conta fino a dieci e la torre si spegne un piano per colpo (ContaTorre, 24 dicembre). Falso: le luci restano accese.
-@export var conta := true
+@export var conta := Serpentone.OTTO
 var conta_nodo: ContaTorre
 ## La lanterna di vetro al posto del soffitto, la pioggia nel vuoto e i vetri che cedono (TempestaTorre, 24 dicembre).
-@export var lanterna := true
+@export var lanterna := Serpentone.OTTO
 var tempesta_torre: TempestaTorre
 ## Le condotte sono nella sala (anche costruite a pezzi, dopo).
 signal inseguimento_aggiunto(nodo: Node3D)
@@ -198,6 +198,7 @@ static func risorse() -> Array:
 	out.append_array(BAMBINI)
 	for f in ["Color", "NormalGL", "Metalness-MetalPlates013_Roughness"]:
 		out.append("res://assets/ambienti_tecnici/texture/MetalPlates013_%s.jpg" % f)
+	out.append_array(Innesti.risorse(&"torre"))
 	return out
 
 
@@ -336,6 +337,8 @@ func _passi() -> Array:
 		out.append(func(): if oblo: oblo.prepara_lei(fase))
 	if crea_luci:
 		out.append_array(_passi_luci())
+	# le cose delle altre squadre (innesti/LEGGIMI.md)
+	out.append_array(Innesti.passi(self, &"torre"))
 	out.append(_luce_lei)
 	if lanterna:
 		tempesta_torre = TempestaTorre.new()

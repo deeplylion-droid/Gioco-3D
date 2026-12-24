@@ -1,7 +1,7 @@
 extends Node
 ## La conta della torre, senza schermo: nella torre vera, dieci colpi, il buio che scende dall'alto, il nono che lascia la
 ## bocca e il pozzo; chi imbocca il tubo la ferma; dal terzo colpo si arriva sempre in tempo a passo normale.
-## Uso: godot --headless --path godot --fixed-fps 60 --script res://tests/run.gd -- res://tests/serpentone/test_conta.gd
+## Uso: godot --headless --path godot --fixed-fps 60 --script res://tests/run.gd -- res://tests/squadre/torre/test_conta.gd
 
 var _ko := 0
 
@@ -15,6 +15,7 @@ func ok(c: bool, cosa: String) -> void:
 func _ready() -> void:
 	var torre: SalaTorre = load("res://scenes/sala/torre/sala_torre.tscn").instantiate()
 	torre.oblo_lei = false
+	torre.conta = true
 	add_child(torre)
 	var p: Player = load("res://scenes/player/player.tscn").instantiate()
 	add_child(p)

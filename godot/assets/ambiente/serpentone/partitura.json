@@ -20,9 +20,9 @@
    {"nome": "buio_scafo", "metri": 12, "giro": 0, "pendenza": 3, "corrente": 10, "attrito": 0.6, "corda": 99, "evento": "buio", "fuori": 0.0},
    {"nome": "anello_a", "riparte": true, "metri": 18, "giro": 0, "pendenza": 2, "corrente": 9.5, "attrito": 0.6, "corda": 99, "evento": "anello", "vetro": true},
    {"nome": "anello_b", "metri": 60, "giro": 150, "pendenza": 2, "corrente": 9.5, "attrito": 0.6, "corda": 99, "vetro": true},
-   {"nome": "anello_c", "metri": 18, "giro": 0, "pendenza": 3, "corrente": 9.5, "attrito": 0.6, "corda": 99, "evento": "rientro", "vetro": true},
-   {"nome": "rientro", "metri": 14, "giro": 0, "pendenza": 12, "corrente": 11, "attrito": 0.45, "corda": 22, "evento": "flash", "fuori": 0.2},
-   {"nome": "verso_v2", "riparte": true, "metri": 36, "giro": -90, "pendenza": 3, "corrente": 7, "attrito": 0.6, "corda": 14, "fuori": 0.4}
+   {"nome": "anello_c", "metri": 18, "giro": 0, "pendenza": 3, "corrente": 9.5, "attrito": 0.6, "corda": 99, "evento": "davanti", "vetro": true},
+   {"nome": "rientro", "metri": 14, "giro": 0, "pendenza": 12, "corrente": 11, "attrito": 0.45, "corda": 99, "evento": "flash", "fuori": 0.2},
+   {"nome": "verso_v2", "riparte": true, "metri": 36, "giro": -90, "pendenza": 3, "corrente": 7, "attrito": 0.6, "corda": 99, "fuori": 0.4}
   ]},
   {"nome": "G3", "tubo": "ins_A_tubo_2", "v0": 4.0, "sipario": 5.0, "uscita": 5.6, "moncone": [[77.0, -18.55, -5.0], [71.4, -19.0, -5.0]], "colori": [[0.8, 0.78, 0.68], [0.16, 0.58, 0.60]], "tratti": [
    {"nome": "via", "metri": 10, "giro": 0, "pendenza": 12, "corrente": 7, "attrito": 0.35, "corda": 14},

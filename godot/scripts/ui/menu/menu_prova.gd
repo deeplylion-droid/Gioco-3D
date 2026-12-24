@@ -29,6 +29,7 @@ const PARTENZE := [
 	{"id": "spalle", "nome": "Di spalle", "nota": "scivoli all'indietro, tre affondi, la caduta"},
 	{"id": "braccia", "nome": "Braccia aperte", "nota": "in fondo allo scivolo, al buio"},
 	{"id": "tunnel", "nome": "Tunnel sottomarino", "nota": "dopo SB1, all'ingresso del tunnel"},
+	{"id": "finale", "nome": "Finale, passo per passo", "nota": "dopo il portello; i tasti 1-9 saltano alle fasi", "scena": "res://scenes/racconto/finale_passo.tscn"},
 ]
 
 ## Si sceglie una partenza (l'id). Il titolo fa partire "inizio" con la sua nuova partita.
@@ -40,7 +41,7 @@ var _voci: Array[Button] = []
 
 ## Le partenze che ci sono davvero: "inizio" sempre, le altre se c'è il loro file.
 static func disponibili() -> Array:
-	return PARTENZE.filter(func(p): return p["id"] == "inizio" or FileAccess.file_exists(CARTELLA + p["id"] + ".json"))
+	return PARTENZE.filter(func(p): return p["id"] == "inizio" or p.has("scena") or FileAccess.file_exists(CARTELLA + p["id"] + ".json"))
 
 
 ## L'istantanea della partenza [param id] (vuota se non c'è o non è leggibile).
@@ -54,6 +55,10 @@ static func istantanea(id: String) -> Dictionary:
 
 ## Parte dalla partenza [param id] (non "inizio"): l'istantanea in GameState, poi la schermata di caricamento.
 static func parti(albero: SceneTree, id: String) -> bool:
+	for p: Dictionary in PARTENZE:
+		if p["id"] == id and p.has("scena"):
+			albero.change_scene_to_file(p["scena"])
+			return true
 	var d := istantanea(id)
 	if d.is_empty():
 		return false
@@ -99,6 +104,31 @@ func _ready() -> void:
 	# centrato davvero (il preset centra l'angolo in alto a sinistra)
 	box.position -= box.get_combined_minimum_size() * 0.5
 	_voci[0].grab_focus.call_deferred()
+	_metti_innesti()
+
+
+## A destra, le cose delle squadre montate nelle zone (Innesti): spenta una, dalla prossima partenza non c'è.
+func _metti_innesti() -> void:
+	var tutti := Innesti.tutti()
+	if tutti.is_empty():
+		return
+	var giro := ScrollContainer.new()
+	giro.name = "Innesti"
+	giro.set_anchors_preset(Control.PRESET_RIGHT_WIDE)
+	giro.offset_left = -330.0
+	giro.offset_top = 20.0
+	giro.offset_bottom = -20.0
+	add_child(giro)
+	var col := VBoxContainer.new()
+	giro.add_child(col)
+	for p in tutti:
+		var c := CheckBox.new()
+		c.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+		c.text = p.trim_prefix(Innesti.RADICE).trim_suffix(".tscn")
+		c.add_theme_font_size_override(&"font_size", 14)
+		c.button_pressed = Innesti.acceso(p)
+		c.toggled.connect(func(si: bool): Innesti.accendi(p, si))
+		col.add_child(c)
 
 
 func _unhandled_input(event: InputEvent) -> void:

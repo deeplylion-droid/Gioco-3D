@@ -31,6 +31,8 @@ var allungo := 1.0
 var scatto := 0.0
 ## 0-1: chiude le mani sul viso (il getto).
 var respinta := 0.0
+## TUBO: quanto sta di lato (m, a sinistra): nel tubo accanto.
+var fianco := 0.0
 ## Il canticchiare: la testa dondola.
 var dondolo := 0.0
 ## APERTE: dove sta (il punto sotto il collo) e come è girata (Z verso chi guarda), quanto apre le braccia, quanto
@@ -151,7 +153,11 @@ func _t(x: float) -> Basis:
 
 func _p(x: float, lato: float, su: float) -> Vector3:
 	var f := _t(x)
-	return binario.punto(x, pezzo) + f.x * lato + f.y * su
+	return _asse(x) + f.x * lato + f.y * su
+
+
+func _asse(x: float) -> Vector3:
+	return binario.punto(x, pezzo) - binario.telaio(x, pezzo).x * fianco
 
 
 # --- nel tubo -------------------------------------------------------------------------------------------
@@ -171,10 +177,10 @@ func _corpo_tubo() -> void:
 			"testa", "mascella", "occhio":
 				pass
 			"collo":
-				var fc := _t(s - 0.24)
-				_d[i] = _porta(b, _p(s - 0.24, bob, -0.30), Basis(-fc.x, (fc.y - fc.z).normalized(), (-fc.z - fc.y).normalized()))
+				var fc := _t(s - 0.24 * verso)
+				_d[i] = _porta(b, _p(s - 0.24 * verso, bob, -0.30), Basis(-fc.x, (fc.y - fc.z).normalized(), (-fc.z - fc.y).normalized()))
 			_:
-				var x := s - 0.38 - (Y_COLLO - b.y)
+				var x := s - (0.38 + Y_COLLO - b.y) * verso
 				var ft := _t(x)
 				var prona := Basis(-ft.x, -ft.z, -ft.y)
 				var su := -0.26
@@ -185,13 +191,13 @@ func _corpo_tubo() -> void:
 					# la campana riempie il tubo e si allunga: pompa a ogni bracciata
 					var stretta := 0.88 + 0.03 * sin(fase * TAU * 2.0)
 					prona = prona * Basis.from_scale(Vector3(stretta, 1.45 - 0.12 * sin(fase * TAU * 2.0), stretta))
-					x = s - 0.38 - (Y_COLLO - 2.69)
+					x = s - (0.38 + Y_COLLO - 2.69) * verso
 				_d[i] = _porta(Vector3(0.0, b.y, 0.0) if su == 0.0 else b, _p(x, bob * 0.5, su), prona)
 	# la testa: dritta, il viso avanti; dondola piano quando canticchia
 	var it: int = _i["testa"]
 	var gira := Basis(av, dondolo * 0.16 * sin(tempo * 2.4) + bob * 1.5) * Basis(f.x, 0.05 * respiro - 0.12 * scatto + 0.35 * respinta)
 	var rt := gira * Basis(-f.x, f.y, av)
-	_d[it] = _porta(_bind[it].origin, _p(s - 0.06 + 0.10 * scatto, bob, -0.33), rt)
+	_d[it] = _porta(_bind[it].origin, _p(s - (0.06 - 0.10 * scatto) * verso, bob, -0.33), rt)
 	for nome in ["mascella", "occhio"]:
 		_d[_i[nome]] = _d[it]
 	for lato in [1, -1]:
@@ -214,18 +220,18 @@ func _braccio_tubo(lato: int) -> void:
 		stacco = sin(k * PI)
 	avanti = lerpf(0.15, avanti, allungo)
 	avanti = lerpf(avanti, 0.62, scatto)
-	var x := s + avanti
+	var x := s + avanti * verso
 	var f := _t(x)
 	# una mano più alta e una più bassa sulla parete
 	var a := (1.95 if lato > 0 else 1.45) + 0.18 * sin(fase * TAU + lato)
 	var rad := f.x * (-lato * sin(a)) - f.y * cos(a)
 	var r := 0.655 - 0.17 * stacco
-	var polso := binario.punto(x, pezzo) + rad * r
+	var polso := _asse(x) + rad * r
 	var su_parete := (f.y - rad * f.y.dot(rad)).normalized()
 	var dir := (-f.z * 0.92 + su_parete * 0.25).normalized()
 	if respinta > 0.0:
 		# le mani tornano davanti al viso
-		var viso := _p(s + 0.42, -lato * 0.16, 0.0)
+		var viso := _p(s + 0.42 * verso, -lato * 0.16, 0.0)
 		polso = polso.lerp(viso, respinta)
 		dir = dir.slerp((_t(s).y * 0.9 + _t(s).x * lato * 0.35).normalized(), respinta).normalized()
 		rad = rad.slerp(_t(s).z, respinta).normalized()
@@ -259,8 +265,8 @@ func _braccio(suf: String, polso: Vector3, polo: Vector3, dir: Vector3, dorso: V
 	var gomito := spalla + dv * l1 * c + perp * l1 * sqrt(1.0 - c * c)
 	if nel_tubo:
 		# il gomito non buca la plastica
-		var x := s - 0.1
-		var asse := binario.punto(x, pezzo)
+		var x := s - 0.1 * verso
+		var asse := _asse(x)
 		var t := binario.tangente(x, pezzo)
 		var o := gomito - asse
 		o -= t * o.dot(t)
@@ -309,7 +315,7 @@ func _nastro_tubo(t: int, c: PackedInt32Array) -> void:
 	var ra := _bind[c[0]].origin
 	var ang0 := atan2(ra.x, -ra.z)              # intorno alla campana
 	var davanti := AVANTI.has(t)
-	var xr := s - 0.38 - (Y_COLLO - 2.69) - 0.30
+	var xr := s - (0.38 + Y_COLLO - 2.69 + 0.30) * verso
 	var x := xr
 	var punti := PackedVector3Array()
 	for k in c.size() + 1:
@@ -320,16 +326,16 @@ func _nastro_tubo(t: int, c: PackedInt32Array) -> void:
 			a = _angolo_avanti(t) + sin(tempo * 1.3 + t * 2.1 + k * 0.6) * 0.07 * minf(k, 3.0)
 		var r := lerpf(0.52 if davanti else 0.40, R_MAX - 0.03, smoothstep(0.0, 1.5, k))
 		var fx := _t(x)
-		punti.append(binario.punto(x, pezzo) + (fx.x * sin(a) - fx.y * cos(a)) * r)
+		punti.append(_asse(x) + (fx.x * sin(a) - fx.y * cos(a)) * r)
 		if k < c.size():
 			var seg := 0.38 if k + 1 >= c.size() else _bind[c[k]].origin.distance_to(_bind[c[k + 1]].origin)
-			x += seg * (0.97 if davanti else -0.97)
+			x += seg * (0.97 if davanti else -0.97) * verso
 	for k in c.size():
 		var o := c[k]
 		var df := (punti[k + 1] - punti[k]).normalized()
 		var fx := _t(xr)
 		# la faccia larga del nastro sulla parete
-		var asse := binario.punto(xr if k == 0 else _s_di(punti[k], xr, davanti, k), pezzo)
+		var asse := _asse(xr if k == 0 else _s_di(punti[k], xr, davanti, k))
 		var fuori := (punti[k] - asse)
 		fuori = (fuori - df * fuori.dot(df)).normalized()
 		var y0 := _bind[o].basis.y.normalized()
@@ -343,7 +349,7 @@ func _nastro_tubo(t: int, c: PackedInt32Array) -> void:
 
 
 func _s_di(_punto: Vector3, xr: float, davanti: bool, k: int) -> float:
-	return xr + k * 0.37 * (1.0 if davanti else -1.0)
+	return xr + k * 0.37 * verso * (1.0 if davanti else -1.0)
 
 
 ## Gli otto nastri davanti si spartiscono la parete, col fondo libero.

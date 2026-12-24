@@ -587,12 +587,12 @@ func _crea_voxel_gi() -> void:
 	gi.size = sala_dimensioni
 	gi.subdiv = VoxelGI.SUBDIV_256
 	if dati_gi != "" and ResourceLoader.exists(dati_gi):
-		gi.data = load(dati_gi)
+		DatiGI.metti(gi, dati_gi)
 	# Il bake generico di Grafica cercherebbe la geometria tra i figli di questo nodo.
 	gi.set_meta("grafica_bake_automatico", _sala == self)
 	add_child(gi)
 	gi.global_position = (_sala.global_transform * sala_centro) if _sala != self else to_global(sala_centro)
-	if gi.data == null and _sala != self and is_instance_valid(Grafica) and int(Grafica.valore("gi")) == 1:
+	if gi.data == null and DatiGI.percorso(gi) == "" and _sala != self and is_instance_valid(Grafica) and int(Grafica.valore("gi")) == 1:
 		gi.bake(_sala)   # senza dati cotti: calcolo all'avvio (lento, solo per le prove)
 
 
@@ -666,3 +666,8 @@ func _crea_effetti() -> void:
 		var sopra_piscina: bool = absf(p.x) < 7.0 and p.z > -13.0 and p.z < 5.0
 		g.altezza = p.y + (2.0 if sopra_piscina else 0.0)
 		add_child(g)
+	# La nave viva: gli oblò sul mare, le colonne di pioggia dai buchi della cupola, la tempesta della sala.
+	var viva := SalaNave.new()
+	viva.name = "SalaNave"
+	viva.sala = _sala
+	add_child(viva)

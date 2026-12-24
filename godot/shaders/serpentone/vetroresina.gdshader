@@ -10,7 +10,7 @@ uniform float anello = 2.4;              // m fra due giunti
 uniform vec3 rosa : source_color = vec3(1.0, 0.24, 0.55);
 uniform float lei_s = -1000.0;           // dove sta lei lungo il tubo (m)
 uniform float lei_forza = 0.0;
-uniform float rosa_avanti = 7.0;         // quanto corre la sua luce sulle pareti davanti a lei (m)
+uniform float rosa_avanti = 2.4;         // quanto corre la sua luce sulle pareti davanti a lei (m)
 uniform float gonfia = 0.09;             // il tubo che si gonfia dove passa lei (m)
 uniform float lampo = 0.0;
 uniform float fine_s = 100000.0;         // la bocca in fondo al tubo, dove lei aspetta (m)
@@ -21,9 +21,9 @@ uniform float fuori = 1.0;               // le lampade dello scafo viste attrave
 uniform float fuori_ogni = 13.0;
 uniform vec3 fuori_a : source_color = vec3(1.0, 0.45, 0.16);
 uniform vec3 fuori_b : source_color = vec3(1.0, 0.06, 0.03);
-uniform float fianco_s = -1000.0;        // l'affiancata: dove corre la sua ombra sulla parete sinistra (m)
 uniform float fianco_forza = 0.0;
-uniform float fianco_occhio = 0.0;       // l'occhio che si ferma contro la plastica
+uniform float lei_verso = 1.0;           // -1: lei e' davanti e guarda te
+uniform sampler2D grana_nrm : hint_normal, repeat_enable, filter_linear_mipmap_anisotropic;
 // un altro tubo che entra in questo (la botola): quello che sta dentro di lui non c'e'; l'orlo e' d'acciaio col led verde
 uniform int buco_n = 0;
 uniform vec3 buco[12];
@@ -46,21 +46,6 @@ void vertex() {
 }
 
 float linea(float x, float largo) { return 1.0 - smoothstep(largo * 0.5, largo, abs(x)); }
-float capsula(vec2 p, vec2 a, vec2 b, float r) {
-	vec2 pa = p - a, ba = b - a;
-	return length(pa - ba * clamp(dot(pa, ba) / dot(ba, ba), 0.0, 1.0)) - r;
-}
-// una mano aperta appoggiata alla parete (m): palmo e cinque dita
-float mano(vec2 p) {
-	float d = length(p * vec2(1.0, 0.85)) - 0.085;
-	for (int i = 0; i < 5; i++) {
-		float a = -1.15 + float(i) * 0.52;
-		vec2 v = vec2(cos(a), sin(a));
-		d = min(d, capsula(p, v * 0.06, v * (i == 0 ? 0.20 : 0.27 - 0.02 * abs(float(i) - 2.5)), 0.017));
-	}
-	return d;
-}
-
 void fragment() {
 	float orlo = 0.0;
 	if (vs > rotto_s - 0.55 * texture(rumore, vec2(UV.x * 2.0, 0.37)).r - 0.18 * texture(rumore, vec2(UV.x * 9.0, 0.71)).r) { discard; }
@@ -81,7 +66,7 @@ void fragment() {
 	// graffi lunghi di vent'anni di scivolate, calcare e muffa sotto la linea dell'acqua
 	float graffi = texture(rumore, vec2(UV.x * 6.0, vs * 0.16)).r;
 	float macchie = texture(rumore, vec2(UV.x * 1.0 + 0.3, vs * 0.19)).r;
-	base *= mix(0.72, 1.08, graffi) * mix(0.50, 1.05, smoothstep(0.25, 0.7, macchie));
+	base *= mix(0.72, 1.08, graffi) * mix(0.74, 1.04, smoothstep(0.25, 0.7, macchie));
 	// i graffi fini, righe chiare lunghe una spanna, e la grana della vetroresina: da vicino si vede che e' vera
 	float fini = texture(rumore, vec2(UV.x * 31.0, vs * 0.55)).r;
 	float grana = texture(rumore, vec2(UV.x * 14.0, vs * 2.9)).r;
@@ -112,47 +97,28 @@ void fragment() {
 	METALLIC = bulloni * 0.8;
 	ROUGHNESS = mix(mix(0.30, 0.5, graffi), 0.05, clamp(letto + gocce, 0.0, 1.0));
 	SPECULAR = mix(0.18, 0.55, letto);
-	NORMAL_MAP = vec3(0.5 + (f1 - 0.5) * 0.55 * letto + (riv - 0.5) * 0.12 * gocce + (grana - 0.5) * 0.10 * (1.0 - letto), 0.5 + (f2 - 0.5) * 0.4 * letto + labbro * 0.10 * sign(u - 0.5), 1.0);
+	vec3 vera = texture(grana_nrm, vec2(UV.x * 4.0, vs * 0.8)).rgb - 0.5;
+	NORMAL_MAP = vec3(0.5 + (f1 - 0.5) * 0.55 * letto + (riv - 0.5) * 0.12 * gocce + vera.x * 0.9 * (1.0 - letto), 0.5 + (f2 - 0.5) * 0.4 * letto + labbro * 0.10 * sign(u - 0.5) + vera.y * 0.9 * (1.0 - letto), 1.0);
 	NORMAL_MAP_DEPTH = 1.0;
 	// la luce che passa la plastica: pozze regolari (il ritmo della velocita'), costole scure fuori
 	float sk = (floor(vs / fuori_ogni) + 0.5) * fuori_ogni;
 	float dk = vs - sk;
 	float lato = mod(floor(vs / fuori_ogni), 2.0) < 1.0 ? 2.3 : -2.0;
-	float pozza = exp(-dk * dk / 9.0) * pow(0.5 + 0.5 * cos(va - lato), 2.0);
+	float pozza = exp(-dk * dk / 4.2) * pow(0.5 + 0.5 * cos(va - lato), 1.6);
 	vec3 lampada = mod(floor(vs / fuori_ogni), 3.0) < 2.0 ? fuori_a : fuori_b;
 	float costola = 1.0 - 0.75 * linea(abs(u - 0.5) * anello - 0.55, 0.12);
 	vec3 passa = base * mix(base, vec3(1.0), 0.18) * 1.5;                         // la plastica colora due volte la luce che la attraversa
-	vec3 em = passa * lampada * pozza * costola * fuori * 4.6;
+	vec3 em = passa * lampada * pozza * costola * fuori * 8.0;
 	// la nave intorno non e' mai del tutto nera: un filo di luce fredda dall'alto e di ambra dai lati, che passa ovunque
-	em += passa * (vec3(0.30, 0.42, 0.55) * smoothstep(0.35, -0.9, fondo) * 0.75 + fuori_a * 0.20) * costola * mix(0.5, 1.1, macchie) * fuori * (1.0 - fuga);
+	em += passa * (vec3(0.30, 0.42, 0.55) * smoothstep(0.35, -0.9, fondo) * 0.16 + fuori_a * 0.05) * costola * mix(0.5, 1.1, macchie) * fuori * (1.0 - fuga);
 	// lei: la luce rosa corre sulle pareti davanti a lei
-	float d = vs - lei_s;
+	float d = (vs - lei_s) * lei_verso;
 	float r = d > 0.0 ? exp(-max(d, 1.8) / rosa_avanti) * smoothstep(-1.0, 2.5, d) : exp(d / 2.5);
 	em += rosa * mix(vec3(1.0), base * 1.6, 0.45) * r * r * lei_forza * 0.30 * costola * (1.0 - fuga);
 	// il lampo fuori: dall'alto, coi giunti e le costole in ombra
 	em += passa * vec3(0.72, 0.82, 1.0) * lampo * (0.12 + 0.88 * pow(max(-fondo, 0.0), 1.5)) * costola * (1.0 - fuga) * mix(0.35, 1.0, macchie) * 1.5;
-	// l'affiancata: la sua luce nel tubo accanto accende la parete sinistra, e ci corrono sopra la testa e le mani
-	if (fianco_forza > 0.0) {
-		vec2 q = vec2(vs - fianco_s, (va - 4.35) * 0.78);          // metri lungo il tubo e sulla parete (0 = a sinistra)
-		float alone = exp(-q.x * q.x / 9.0) * smoothstep(1.35, 0.1, abs(q.y));
-		float passo = TIME * 7.0;
-		// la testa coi ciuffi, le spalle, la campana piu' indietro; dietro ancora i tentacoli
-		float ciuffi = 0.05 * sin(atan(q.y, q.x) * 9.0 + sin(TIME * 2.0)) * smoothstep(0.1, -0.3, q.x);
-		float corpo = length(vec2(q.x, q.y * 0.95)) - 0.34 - ciuffi;
-		corpo = min(corpo, capsula(q, vec2(-0.3, 0.0), vec2(-0.8, 0.0), 0.15));
-		corpo = min(corpo, max(length((q - vec2(-1.55, 0.0)) * vec2(0.8, 1.0)) - 0.52, -(q.x + 1.95)));
-		for (int i = 0; i < 5; i++) {
-			float yy = (float(i) - 2.0) * 0.20 + 0.07 * sin(q.x * 4.0 + TIME * 5.0 + float(i) * 1.9);
-			corpo = min(corpo, max(abs(q.y - yy) - 0.035, max(q.x + 1.9, -(q.x + 3.4))));
-		}
-		vec2 m1 = vec2(0.62 + 0.26 * sin(passo), 0.44), m2 = vec2(0.62 - 0.26 * sin(passo), -0.44);
-		corpo = min(corpo, min(mano(q - m1), mano((q - m2) * vec2(1.0, -1.0))));
-		corpo = min(corpo, min(capsula(q, vec2(-0.55, 0.10), m1, 0.055), capsula(q, vec2(-0.55, -0.10), m2, 0.055)));
-		float ombra = mix(0.10, 1.0, smoothstep(-0.02, 0.05 + 0.03 * max(-q.x, 0.0), corpo));
-		float iride = smoothstep(0.21, 0.19, length(q)) * smoothstep(0.075, 0.09, length(q));
-		em += rosa * mix(vec3(1.0), base * 1.6, 0.4) * fianco_forza * alone * costola * (1.0 - fuga) * mix(ombra, 1.0, iride * fianco_occhio) * 0.9;
-		em += rosa * iride * fianco_occhio * fianco_forza * 0.8;
-	}
+	// l'affiancata: una luce vera nel tubo accanto passa la plastica, e la sua ombra e' un'ombra vera
+	BACKLIGHT = mix(vec3(0.55), base, 0.5) * fianco_forza * costola * (1.0 - fuga);
 	// lei in fondo a braccia aperte: la sua luce entra dalla bocca e si stende sul velo d'acqua fino a te
 	float df = max(fine_s - vs, 0.0);
 	float striscia = exp(-pow((va > PI ? va - TAU : va) / 0.42, 2.0)) * (0.55 + 0.45 * f1) * acqua;
