@@ -163,7 +163,7 @@ func _ready() -> void:
 	_omni.shadow_bias = 0.03
 	_omni.shadow_opacity = 1.0
 	_omni.light_volumetric_fog_energy = 0.45
-	_omni.light_cull_mask &= ~2
+	_omni.light_cull_mask &= ~2   # strati: fuori scena
 	_omni.set_meta(&"grafica_priorita_ombra", 0)
 	_omni.set_meta(&"risveglio_ignora", true)
 	_omni.visible = false
@@ -176,7 +176,7 @@ func _ready() -> void:
 	_vicina.light_energy = 0.0
 	_vicina.omni_range = 0.8
 	_vicina.omni_attenuation = 1.4
-	_vicina.light_cull_mask = 2
+	_vicina.light_cull_mask = 2   # strati: fuori scena
 	_vicina.light_volumetric_fog_energy = 0.0
 	_vicina.light_bake_mode = Light3D.BAKE_DISABLED
 	_vicina.set_meta(&"risveglio_ignora", true)

@@ -349,7 +349,7 @@ func bambino_in_vista() -> bool:
 	var p := GameState.player
 	for n in lista:
 		var b := n as Node3D
-		if b == null or not b.is_visible_in_tree():
+		if b == null or not b.is_visible_in_tree() or (b is Bambino and not (b as Bambino).tiene_lontana):
 			continue
 		var q := b.global_position + Vector3.UP * 0.8
 		# (come per l'altra lei: lontano, o dietro i muri, non lo vede)
