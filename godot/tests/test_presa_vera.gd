@@ -199,6 +199,7 @@ func _run() -> void:
 	# (la porta nord resta chiusa finché non colpisci il pulsantone: richiesta dell'utente del 25 ottobre)
 	print("  (scorciatoia: il pulsantone dell'infermeria colpito col getto, la porta nord si apre; lo prova test_infermeria_gioco)")
 	inf.get_node(^"Interruttore").set(&"powered", true)
+	inf.call(&"_su_keycard", null)   # (la porta è in due tempi: la keycard la spalanca, test_infermeria_gioco)
 	await _frames(200)   # (l'anta si apre verso dentro in 2,6 s: si passa quando è contro il muro)
 	await _vai("dall'approdo, porta di servizio, zona del personale, infermeria, porta nord", [
 		porta.global_position + porta.global_basis.z * 0.8, porta.global_position - porta.global_basis.z * 1.5,
