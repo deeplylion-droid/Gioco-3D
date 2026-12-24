@@ -49,3 +49,10 @@ l'acqua è data da script). La memoria degli interni è cotta sui modelli della 
 **Lavoro in corso sul branch `lavoro/materiali-080`**, non provato nel gioco e da non unire così: oggetti con riga del mare e polvere (`Superfici.converti`), pelle dei
 tecnici con tre volumi di memoria e riga alta (come innesto), memoria per le zone girate, trecce che crescono quando non guardi (`CrescitaDiLei`).
 Non cominciati: vetri, quello che marcisce, i kit; gli spigoli veri ci sono solo negli interni.
+
+**Riscontri del collaudo sull'anteprima del risveglio, arrivati alla fine e non ancora affrontati:** il pavimento da lontano perde le piastrelle e sembra una colata grigia;
+sulle pareti rosse la materia non si vede; la pozza ha un bordo troppo netto (serve l'orlo umido, e le fughe che restano sotto); il muro bagnato si scurisce ma non luccica e non
+cola, col bordo alto a dentini; mancano i ravvicinati a 30 cm in luce radente. Si lavora sul corridoio nuovo di interni: dove lei ha finito, i muri restano i suoi.
+
+**Richieste aperte:** tunnel chiede un parametro «fronte» in `cera.gdshader` (la quota nel mondo a cui è arrivata l'acqua) e un atlante di disegni bianchi; corridoio del fiume e
+stanza delle pozze aspettano i muri della biblioteca.
