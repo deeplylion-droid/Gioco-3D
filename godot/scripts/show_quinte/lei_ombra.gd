@@ -14,6 +14,7 @@ const Z := -3.75
 @export var energia := 9.0
 var lei: MedusaAffacciata
 var lampada: SpotLight3D
+var telo: TeloOmbre
 ## 0-1: quanto è lì (la sua luce).
 var presenza := 0.0
 var voluta := 0.0
@@ -53,6 +54,7 @@ func _ready() -> void:
 	lampada.light_volumetric_fog_energy = 0.0
 	lampada.shadow_enabled = true
 	lampada.shadow_bias = 0.04
+	lampada.light_cull_mask = TeloOmbre.STRATO   # strati: fuori scena (il nodo è appena nato)
 	lampada.visible = false
 	lampada.set_meta(&"risveglio_ignora", true)
 	lampada.set_meta("grafica_priorita_ombra", 0)   # senza quest'ombra il teatro non esiste: resta anche al minimo
@@ -78,6 +80,8 @@ func _ready() -> void:
 func _solo_ombra() -> void:
 	for n in lei.find_children("*", "GeometryInstance3D", true, false):
 		(n as GeometryInstance3D).cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY
+		# (le lampade dietro il telo accendono solo il suo strato: per farci ombra deve starci anche lei)
+		Strati.metti(n as GeometryInstance3D, (n as GeometryInstance3D).layers | TeloOmbre.STRATO)
 	for n in lei.find_children("*", "Light3D", true, false):
 		(n as Light3D).visible = false
 	var l := lei.find_children("*", "Skeleton3D", true, false)
@@ -176,6 +180,8 @@ func _process(delta: float) -> void:
 		lei.visible = presenza > 0.005
 	lampada.light_energy = energia * c * (0.94 + 0.06 * sin(_t * 2.3))
 	lampada.visible = c > 0.003 and not solo_ombra_calda
+	if telo:
+		telo.rimanda(&"lei", ROSA, 0.55 * c if lampada.visible else 0.0, _guarda.x)
 	# un lume, non un'alba: la lampada guarda dove siete voi due, il resto del telo resta nero
 	var verso_x := lerpf(_guarda.x, sul_telo(Vector3(lei.position.x, 1.9, Z)).x + 0.5, 1.0 - exp(-delta * 4.0))
 	_guarda = Vector3(verso_x, 1.75, TeatroOmbre.TELO_Z)

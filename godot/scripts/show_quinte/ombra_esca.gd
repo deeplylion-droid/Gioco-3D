@@ -63,6 +63,7 @@ func prepara(t: TeatroOmbre) -> void:
 	lei = LeiOmbra.new()
 	lei.name = "LeiDietroIlTelo"
 	add_child(lei)
+	lei.telo = teatro.telo
 	corpo = CorpoOmbraShow.new()
 	corpo.name = "CorpoOmbra"
 	corpo.visible = false

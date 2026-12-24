@@ -8,6 +8,7 @@ const LUCE_DIETRO := 3.2
 
 ## La scena della presa: sul telo, in ombra ([PresaInOmbra]). Senza, quella di sempre.
 var scena: PresaInOmbra
+var _e_spenta := false
 
 
 func _esci() -> void:
@@ -16,6 +17,34 @@ func _esci() -> void:
 		_luce.position = Vector3(0.0, 1.15, -1.5)
 		_luce.light_energy = LUCE_DIETRO
 		_luce.omni_range = 6.5
+		_spenta(true)
+
+
+## Finché è fuori da questa fossa il suo corpo non fa luce: né la campana, né le crepe, né l'anello dell'occhio. Lei è una
+## sola per tutto il gioco, quindi appena torna sotto le si ridà tutto.
+func _spenta(si: bool) -> void:
+	if si == _e_spenta or _lei == null or not is_instance_valid(_lei):
+		return
+	_e_spenta = si
+	var c := CorpoVivo.di(_lei)
+	if c == null:
+		return
+	for k: StringName in [&"luce", &"cuore", &"faro", &"capillari", &"vene"]:
+		if si:
+			c.mette(k, 0.0, 0.01)
+		else:
+			c.lascia(k)
+
+
+func _cambia(f: Fase) -> void:
+	if f == Fase.CALMA or f == Fase.LONTANA or f == Fase.PRESA:
+		_spenta(false)
+	super(f)
+
+
+func _exit_tree() -> void:
+	_spenta(false)
+	super()
 
 
 func _prendi() -> void:

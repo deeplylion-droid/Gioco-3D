@@ -40,7 +40,8 @@ void vertex() {
 	float peso = smoothstep(0.05, 0.55, giu);
 	w.xz += spingi(w.xz, chi, apri) * peso * step(abs(o.y - 1.3 - chi.y), 2.5);
 	w.xz += spingi(w.xz, prima, apri * 0.45) * peso * sin(TIME * 7.0 + fase) * 0.35 * step(abs(o.y - 1.3 - chi.y), 2.5);
-	float dv = dot(w - varco, lungo);
+	// (dal gancio del nastro, non dal vertice: se no la striscia in mezzo si tende da un lato all'altro del varco)
+	float dv = dot(o - varco, lungo);
 	w += lungo * sign(dv + 0.001) * scosta * 0.62 * smoothstep(0.75, 0.0, abs(dv));
 	VERTEX = (inverse(MODEL_MATRIX) * vec4(w, 1.0)).xyz;
 }

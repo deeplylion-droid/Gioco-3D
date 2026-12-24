@@ -4,7 +4,7 @@ extends Node3D
 ## si infila nel tombino. Una volta sola; non prende mai. Interruttore: [member nastro_vero]. Coordinate dei camerini.
 
 @export var nastro_vero := true
-const DA := Vector3(-37.02, 2.188, 45.52)
+const DA := Vector3(-37.02, 2.166, 45.52)
 const LUNGO := 1.75
 var _m: MeshInstance3D
 var _luce: OmniLight3D

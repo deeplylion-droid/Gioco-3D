@@ -57,6 +57,7 @@ func prepara(te: TeatroOmbre, re: OmbraEsca) -> void:
 	_calda.light_volumetric_fog_energy = 0.0
 	_calda.shadow_enabled = true
 	_calda.shadow_bias = 0.04
+	_calda.light_cull_mask = TeloOmbre.STRATO   # strati: fuori scena (il nodo è appena nato)
 	_calda.visible = false
 	_calda.set_meta(&"risveglio_ignora", true)
 	_calda.set_meta("grafica_priorita_ombra", 0)
@@ -98,6 +99,15 @@ func comincia(da := 0.0) -> void:
 	teatro.accendi_lampadine(-1, -1, 0.0, 0.0)
 	# (il campo si stringe piano: 62 gradi, poi 52)
 	RegiaCamera.campo(&"teatro_ombre", -10.0, 7.0)
+	_lancia(true)
+
+
+## Durante lo spettacolo la lancia sta appesa: davanti al telo non c'è niente di tuo.
+func _lancia(giu: bool) -> void:
+	var p := GameState.player
+	var c := Corpo.di(p) if p and is_instance_valid(p) else null
+	if c:
+		c.lancia(Corpo.Lancia.APPESA if giu else Corpo.Lancia.AUTO)
 
 
 ## Una volta sola quando il tempo passa [param quando].
@@ -129,6 +139,8 @@ func _process(delta: float) -> void:
 	teatro.telo.parametro(&"sfocato", 1.4 + 23.0 * fuoco * (0.75 + 0.25 * sin(t * 5.5)))
 	var piena := smoothstep(0.0, 0.9, t) * (1.0 - smoothstep(88.0, 91.6, t))
 	_calda.light_energy = 17.0 * piena * (0.96 + 0.04 * sin(t * 31.0))
+	var tinta := Color(1.0, 0.84, 0.58).lerp(Color(0.32, 0.50, 1.0), smoothstep(31.0, 35.0, t) * 0.9).lerp(Color(0.95, 0.42, 0.70), smoothstep(50.0, 54.0, t) * 0.8)
+	teatro.telo.rimanda(&"lavagna", tinta, 0.85 * piena)
 	if _ora(DURA, prima):
 		_fine_spettacolo()
 
@@ -188,6 +200,8 @@ func _fine_spettacolo() -> void:
 	_calda.visible = false
 	_calda.light_energy = 0.0
 	_rosa.visible = false
+	teatro.telo.rimanda(&"lavagna", Color.WHITE, 0.0)
+	_lancia(false)
 	vista.render_target_update_mode = SubViewport.UPDATE_DISABLED
 	lastra.modo = &"vuota"
 	lastra.occhio = 0.0

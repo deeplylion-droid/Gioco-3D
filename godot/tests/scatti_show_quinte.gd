@@ -296,10 +296,26 @@ func _fossa() -> void:
 	g.faro.spegni(false)
 	g.stato = OmbraEsca.Stato.FERMO
 	g.lei.vattene(0.01)
-	await fisica(12)
-	g.acqua.chiama()
+	await fisica(120)
+	print("chiamata: ", g.acqua.chiama())
 	disegna(false)
-	while g.acqua.fase != AcquaDiLei.Fase.SU:
+	var t := 0
+	while g.acqua.fase != AcquaDiLei.Fase.SU and t < 900:
+		t += 1
 		await get_tree().physics_frame
 	disegna(true)
 	await scatto("fossa_su", 4)
+
+
+## Controllo: dentro la stanza gemella, con una camera libera (nel gioco non ci si va).
+func _gemella() -> void:
+	mondo(Vector3(-37.4, 0, 41.2), Vector3(-36.2, 1.40, 39.0))
+	await fisica(60)
+	var c := Camera3D.new()
+	c.fov = 62
+	zona.add_child(c)
+	c.global_position = Vector3(-34.0, 1.5, 36.2)
+	c.look_at(Vector3(-34.0, 1.3, 31.0))
+	c.make_current()
+	await scatto("gemella_porta", 3)
+	c.queue_free()

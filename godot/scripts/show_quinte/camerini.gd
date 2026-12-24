@@ -329,6 +329,7 @@ func _ricambi(p: PezziShow) -> void:
 		i += 1
 	# le mani di ricambio, di vinile, in ordine di misura, dritte su una mensola
 	p.box(Vector3(0.26, 0.03, 1.36), Vector3(x + 0.13, 1.02, 43.62), PezziShow.assi(), &"legno")
+	p.forma_box(Vector3(0.30, 1.4, 1.40), Vector3(x + 0.15, 0.7, 43.62), &"legno")
 	for z: float in [43.05, 44.19]:
 		p.box(Vector3(0.20, 0.16, 0.02), Vector3(x + 0.10, 0.925, z), PezziShow.assi_nere(), &"")
 	var vinile := PezziShow.colore("vinile_mani", Color(0.40, 0.42, 0.72), 0.25)
@@ -409,8 +410,10 @@ func _guardaroba() -> void:
 	_box_vano(p, false, r.position.y, r.end.y + 0.2, r.position.x - 0.1, 0.2, 2.95, _parato, [[47.0, 1.05, 2.1]])
 	_tombino(p, Vector3(-37.02, 0, 45.55))
 	# le due sbarre non si attraversano: si passa nella corsia, e i costumi si scostano
-	for z: float in [46.30 - 0.90, 46.30 + 0.90]:
-		p.forma_box(Vector3(r.size.x - 2.1, 2.0, 0.62), Vector3(r.get_center().x - 0.07, 1.0, z), &"barriera")
+	# (quella a nord finisce prima del vano da cui si arriva)
+	for q: Array in [[46.30 - 0.90, VANO_X - 0.75], [46.30 + 0.90, r.end.x - 1.1]]:
+		var ovest := r.position.x + 1.0
+		p.forma_box(Vector3(float(q[1]) - ovest, 2.0, 0.62), Vector3((float(q[1]) + ovest) * 0.5, 1.0, q[0]), &"barriera")
 	p.chiudi(self, "Guardaroba")
 	var nv := NastroVero.new()
 	nv.name = "UnNastroNonEUnNastro"
@@ -421,9 +424,9 @@ func _guardaroba() -> void:
 		c.name = "Costumi%d" % k
 		var z := 46.30 + (-0.78 if k == 0 else 0.78)
 		c.da = Vector3(r.position.x + 1.1, 2.18, z)
-		c.a = Vector3(r.end.x - 1.25, 2.18, z)
-		c.nastri = 95
-		c.abiti = 9
+		c.a = Vector3(VANO_X - 0.95 if k == 0 else r.end.x - 1.25, 2.18, z)
+		c.nastri = 82 if k == 0 else 95
+		c.abiti = 7 if k == 0 else 9
 		c.seme = 20 + k
 		if k == 0:
 			# (dove pende il nastro vero, solo nastri)

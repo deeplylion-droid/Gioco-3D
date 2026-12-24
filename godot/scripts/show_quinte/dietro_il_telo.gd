@@ -78,8 +78,8 @@ func costruisci() -> void:
 
 ## Sei paia di orme bagnate, piccole, dal canale su per la scala.
 func _orme() -> void:
-	var sx := load("res://assets/tecnici/impronta_sx.png") as Texture2D
-	var dx := load("res://assets/tecnici/impronta_dx.png") as Texture2D
+	var sx := load("res://assets/storia_disegni/impronta_sx.png") as Texture2D
+	var dx := load("res://assets/storia_disegni/impronta_dx.png") as Texture2D
 	for lato in 2:
 		var mm := MultiMesh.new()
 		mm.transform_format = MultiMesh.TRANSFORM_3D

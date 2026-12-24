@@ -20,6 +20,10 @@ const SHADER := preload("res://scripts/show_quinte/telo_ombre.gdshader")
 var materiale: ShaderMaterial
 var mesh: MeshInstance3D
 var bersaglio: WaterHitbox
+## La luce che il telo rimanda in sala: le lampade dietro accendono solo la stoffa (se no passerebbero attraverso e
+## accenderebbero muri e passerella come se il telo non ci fosse). La scrivono ombra e spettacolo con [method rimanda].
+var rimbalzo: OmniLight3D
+var _rimandi := {}
 var barriera: StaticBody3D
 ## Le colate, i punti ancora bagnati che scendono: [x, y, larghezza, velocità, quanto resta] in pixel.
 var _colate: Array = []
@@ -54,6 +58,22 @@ func _ready() -> void:
 	_img = Image.create_from_data(PX.x, PX.y, false, Image.FORMAT_R8, _bagnato)
 	_tex = ImageTexture.create_from_image(_img)
 	materiale.set_shader_parameter(&"bagnato", _tex)
+	var g := Node3D.new()
+	g.name = "jilly_luci"
+	add_child(g)
+	rimbalzo = OmniLight3D.new()
+	rimbalzo.name = "Rimbalzo"
+	rimbalzo.omni_range = 11.0
+	rimbalzo.omni_attenuation = 1.0
+	rimbalzo.light_size = 1.5
+	# (niente disco bianco nell'acqua: lo specchio della fossa fa già vedere il telo vero)
+	rimbalzo.light_specular = 0.0
+	rimbalzo.light_energy = 0.0
+	rimbalzo.light_cull_mask = 0xFFFFF & ~STRATO   # strati: fuori scena (il nodo è appena nato)
+	rimbalzo.visible = false
+	rimbalzo.position = Vector3(0, 2.0, 0.9)
+	rimbalzo.set_meta(&"risveglio_ignora", true)
+	g.add_child(rimbalzo)
 	bersaglio = WaterHitbox.new()
 	bersaglio.name = "BersaglioTelo"
 	bersaglio.add_child(_scatola(Vector3(LARGO, ALTO, 0.12)))
@@ -80,6 +100,26 @@ func _scatola(s: Vector3) -> CollisionShape3D:
 func usa_lastra(t: Texture2D, quanto := 1.0) -> void:
 	materiale.set_shader_parameter(&"proiezione", t)
 	materiale.set_shader_parameter(&"usa_proiezione", quanto)
+
+
+## Quanta luce rimanda in sala per conto di [param chi]: colore, energia (0: niente), a che x del telo.
+func rimanda(chi: StringName, colore: Color, energia: float, x := 0.0) -> void:
+	_rimandi[chi] = [colore, energia, x]
+	var tot := 0.0
+	var c := Vector3.ZERO
+	var px := 0.0
+	for k in _rimandi:
+		var r: Array = _rimandi[k]
+		var e: float = r[1]
+		tot += e
+		c += Vector3((r[0] as Color).r, (r[0] as Color).g, (r[0] as Color).b) * e
+		px += float(r[2]) * e
+	rimbalzo.visible = tot > 0.003
+	if tot > 0.003:
+		c /= tot
+		rimbalzo.light_color = Color(c.x, c.y, c.z)
+		rimbalzo.light_energy = tot
+		rimbalzo.position.x = px / tot
 
 
 func parametro(nome: StringName, v: Variant) -> void:
