@@ -666,3 +666,8 @@ func _crea_effetti() -> void:
 		var sopra_piscina: bool = absf(p.x) < 7.0 and p.z > -13.0 and p.z < 5.0
 		g.altezza = p.y + (2.0 if sopra_piscina else 0.0)
 		add_child(g)
+	# La nave viva: gli oblò sul mare, le colonne di pioggia dai buchi della cupola, la tempesta della sala.
+	var viva := SalaNave.new()
+	viva.name = "SalaNave"
+	viva.sala = _sala
+	add_child(viva)
