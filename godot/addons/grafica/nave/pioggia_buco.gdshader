@@ -2,7 +2,7 @@
 // (nave_giu), quindi quando la nave pende la colonna pende. Tutto nel vertex shader: una MultiMesh sola per tutti i buchi.
 // La base dell'istanza non è una rotazione: x e z sono le misure del buco, y quanto è alta la caduta (m).
 shader_type spatial;
-render_mode blend_add, depth_draw_never, cull_disabled, skip_vertex_transform, vertex_lighting, specular_disabled, shadows_disabled, ambient_light_disabled;
+render_mode blend_add, depth_draw_never, cull_disabled, skip_vertex_transform, vertex_lighting, specular_disabled, shadows_disabled, ambient_light_disabled, fog_disabled;
 #include "res://addons/grafica/nave/nave_comune.gdshaderinc"
 uniform float velocita = 9.0;
 uniform vec2 goccia = vec2(0.005, 0.7);
@@ -45,8 +45,9 @@ void fragment() {
 	float r2 = dot(q, q);
 	float perla = smoothstep(1.0, 0.7, r2) * (0.12 + 0.55 * smoothstep(0.35, 0.95, r2) + 1.6 * smoothstep(0.12, 0.0, length(q - vec2(-0.35, -0.4))));
 	a = mix(a, perla, ferma);
-	ALBEDO = tinta;
-	BACKLIGHT = vec3(0.8);
-	EMISSION = tinta * (0.012 + 0.10 * ferma + 1.5 * nave_lampo) + rosa * v_rosa * 1.4;
+	// in calma le righe prendono forte la luce che hanno vicino (davanti a una lampada si vedono, altrove no)
+	ALBEDO = tinta * mix(5.0, 1.0, max(ferma, clamp(nave_lampo * 3.0, 0.0, 1.0)));
+	BACKLIGHT = vec3(1.0);
+	EMISSION = tinta * (0.03 + 0.10 * ferma + 1.5 * nave_lampo) + rosa * v_rosa * 1.4;
 	ALPHA = a * v_a * 0.85;
 }

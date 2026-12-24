@@ -64,7 +64,7 @@ func _process(delta: float) -> void:
 		return
 	var dt: float = delta * Nave.ritmo
 	var z: ZonaNave = Nave.zona
-	_quanta = move_toward(_quanta, z.aria if z else 0.0, delta * 0.4)
+	_quanta = move_toward(_quanta, Nave.aria if Nave.attiva else 0.0, delta * 0.4)
 	_freddo = move_toward(_freddo, 1.0 if z and z.fredda else 0.0, delta * 0.5)
 	_polvere.visible = _quanta > 0.01
 	if _polvere.visible:

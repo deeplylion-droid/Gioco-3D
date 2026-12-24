@@ -1,8 +1,9 @@
 // Solo nel lampo (in calma non c'è: la pioggia si vede davanti alle luci). La colonna di pioggia vista da lontano: un nastro per buco, girato verso chi guarda e lungo la verticale vera, con le
 // strisce che corrono in giù. Tiene insieme le gocce (pioggia_buco), che da sole a quindici metri sono puntini.
 // La base dell'istanza: x e z le misure del buco, y quanto è alta la caduta.
+// (senza nebbia: su un quadrato che si somma la nebbia disegnava una tenda lattiginosa)
 shader_type spatial;
-render_mode blend_add, unshaded, depth_draw_never, cull_disabled, skip_vertex_transform, shadows_disabled;
+render_mode blend_add, unshaded, depth_draw_never, cull_disabled, skip_vertex_transform, shadows_disabled, fog_disabled;
 #include "res://addons/grafica/nave/nave_comune.gdshaderinc"
 uniform vec3 tinta : source_color = vec3(0.62, 0.74, 0.9);
 uniform vec3 rosa : source_color = vec3(1.0, 0.3, 0.62);
@@ -47,5 +48,5 @@ void fragment() {
 	a *= smoothstep(1.0, 0.25, bordo + 0.25 * nave_rumore(vec2(v_m.x * 3.0 + v_seme, v_m.y * 0.8 - t * 3.0)));
 	a *= smoothstep(0.0, 0.03, v_alto) * smoothstep(1.8, 5.0, -VERTEX.z);
 	a *= nave_acqua.x * (1.0 - nave_acqua.w);
-	ALBEDO = (tinta * 0.75 * nave_lampo + rosa * v_rosa * 0.12) * a;
+	ALBEDO = (tinta * 0.85 * nave_lampo + rosa * v_rosa * 0.12) * a;
 }

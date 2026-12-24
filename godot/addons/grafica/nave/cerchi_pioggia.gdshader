@@ -1,7 +1,7 @@
 // I cerchi e gli schizzi dove la pioggia dei buchi tocca terra: una piastra per buco (stessa MultiMesh per tutti), che segue
 // il punto d'arrivo lungo nave_giu. La base dell'istanza: x e z le misure, y quanto è alta la caduta sopra la piastra.
 shader_type spatial;
-render_mode blend_add, depth_draw_never, cull_disabled, skip_vertex_transform, shadows_disabled, ambient_light_disabled;
+render_mode blend_add, depth_draw_never, cull_disabled, skip_vertex_transform, shadows_disabled, ambient_light_disabled, fog_disabled;
 #include "res://addons/grafica/nave/nave_comune.gdshaderinc"
 varying vec3 v_w;
 uniform float cella = 0.16;

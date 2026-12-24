@@ -295,6 +295,10 @@ func _multi(mesh: Mesh, shader: Shader, quante: int, coi_dati: bool) -> MultiMes
 
 
 func _process(delta: float) -> void:
+	# Finché la Tempesta decide da sé i suoi lampi, pioggia e oblò si accendono con quelli.
+	var look := get_parent() as LookSala
+	if look and is_instance_valid(look.tempesta) and look.tempesta.intensita > 0.003 and not Nave.fulmini_da_soli:
+		Nave.segna_lampo(look.tempesta.intensita, look.tempesta.luce.global_basis.z)
 	if _fossa:
 		if is_instance_valid(_fossa) and Nave.ritmo < 1.0:
 			_fossa.in_vista_t = 0.0

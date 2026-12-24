@@ -1,7 +1,7 @@
 // Il fiato nel freddo: dieci sbuffi morbidi che escono dalla bocca, rallentano, si allargano e spariscono. Illuminati dalle
 // luci vere: al buio non si vedono.
 shader_type spatial;
-render_mode blend_mix, depth_draw_never, cull_disabled, skip_vertex_transform, vertex_lighting, diffuse_lambert_wrap, specular_disabled, shadows_disabled, ambient_light_disabled;
+render_mode blend_mix, depth_draw_never, cull_disabled, skip_vertex_transform, vertex_lighting, diffuse_lambert_wrap, specular_disabled, shadows_disabled, ambient_light_disabled, fog_disabled;
 #include "res://addons/grafica/nave/nave_comune.gdshaderinc"
 uniform vec3 da = vec3(0.0);
 uniform vec3 verso = vec3(0.0, 0.0, -1.0);

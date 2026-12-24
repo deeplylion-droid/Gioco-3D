@@ -1,7 +1,7 @@
 // Gli schizzi dove la pioggia dei buchi tocca terra: coroncine di pochi centimetri che saltano su e ricadono, illuminate dalle
 // luci vere. Base dell'istanza: x e z le misure del buco, y quanto è alta la caduta sopra il punto d'arrivo.
 shader_type spatial;
-render_mode blend_add, depth_draw_never, cull_disabled, skip_vertex_transform, vertex_lighting, diffuse_lambert_wrap, specular_disabled, shadows_disabled, ambient_light_disabled;
+render_mode blend_add, depth_draw_never, cull_disabled, skip_vertex_transform, vertex_lighting, diffuse_lambert_wrap, specular_disabled, shadows_disabled, ambient_light_disabled, fog_disabled;
 #include "res://addons/grafica/nave/nave_comune.gdshaderinc"
 varying float v_k;
 varying float v_a;
@@ -33,8 +33,8 @@ void fragment() {
 		float y = (0.5 + 0.5 * h) * 4.0 * v_k * (1.0 - v_k) * 0.85;
 		a += smoothstep(0.075, 0.02, length((q - vec2(x, y)) * vec2(1.0, 0.8)));
 	}
-	ALBEDO = vec3(0.7, 0.78, 0.86);
+	ALBEDO = vec3(0.7, 0.78, 0.86) * mix(3.0, 1.0, clamp(nave_lampo * 3.0, 0.0, 1.0));
 	BACKLIGHT = vec3(0.8);
-	EMISSION = vec3(0.72, 0.8, 0.9) * (0.015 + 1.1 * nave_lampo);
+	EMISSION = vec3(0.72, 0.8, 0.9) * (0.035 + 1.1 * nave_lampo);
 	ALPHA = clamp(a, 0.0, 1.0) * (1.0 - v_k) * v_a * 0.8;
 }

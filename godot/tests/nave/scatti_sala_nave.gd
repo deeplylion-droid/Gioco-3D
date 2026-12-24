@@ -71,7 +71,8 @@ func _scatto(out: String, c: PackedStringArray) -> void:
 	Nave.pioggia_dentro = not prima
 	Nave.zona = null if prima else viva.zona
 	viva.zona.fredda = op.has("freddo")
-	Nave.aria_vicina._quanta = 0.0 if prima else 0.5
+	Nave.aria = 0.0 if prima else 0.5
+	Nave.aria_vicina._quanta = Nave.aria
 	Nave.ritmo = 0.0 if op.has("fiato") else 1.0
 	inquadra(VISTE[c[1]][0], VISTE[c[1]][1])
 	var lampo := float(c[3])
