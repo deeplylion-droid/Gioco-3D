@@ -20,6 +20,7 @@ var _cornici: Array[Button] = []
 var _indietro: Button
 var _conteggio: Label
 var _visore: CanvasLayer
+var _riparti: Button
 
 
 func _ready() -> void:
@@ -77,6 +78,16 @@ func _ready() -> void:
 	_indietro.custom_minimum_size.x = 220
 	_indietro.pressed.connect(chiudi)
 	col.add_child(_indietro)
+	# a capitolo finito, «Riparti da qui»: accanto a Indietro
+	if Pagine.finito() and not Pagine.elenco().is_empty():
+		_riparti = StileMenu.voce("Riparti da qui", 26)
+		_riparti.name = "RipartiDaQui"
+		_riparti.pressed.connect(_apri_pagine)
+		var piede := HBoxContainer.new()
+		piede.add_theme_constant_override("separation", 30)
+		col.add_child(piede)
+		_indietro.reparent(piede, false)
+		piede.add_child(_riparti)
 	_collega_focus()
 	_cornici[0].grab_focus.call_deferred()
 
@@ -168,9 +179,24 @@ func _collega_focus() -> void:
 	_indietro.focus_neighbor_top = _indietro.get_path_to(_cornici[(file - 1) * COLONNE])
 	_indietro.focus_neighbor_bottom = _indietro.get_path_to(_cornici[0])
 	_indietro.focus_neighbor_left = _indietro.get_path_to(_indietro)
-	_indietro.focus_neighbor_right = _indietro.get_path_to(_indietro)
+	_indietro.focus_neighbor_right = _indietro.get_path_to(_riparti if _riparti else _indietro)
+	if _riparti:
+		_riparti.focus_neighbor_left = _riparti.get_path_to(_indietro)
+		_riparti.focus_neighbor_right = _riparti.get_path_to(_riparti)
+		_riparti.focus_neighbor_top = _riparti.get_path_to(_cornici[(file - 1) * COLONNE + 3])
+		_riparti.focus_neighbor_bottom = _riparti.get_path_to(_cornici[3])
 	_indietro.focus_next = _indietro.get_path_to(_cornici[0])
 	_indietro.focus_previous = _indietro.get_path_to(_cornici[tot - 1])
+
+
+func _apri_pagine() -> void:
+	if is_instance_valid(_visore):
+		return
+	_visore = SchermataPagine.new()
+	_visore.tree_exited.connect(func():
+		if is_instance_valid(_riparti) and _riparti.is_inside_tree():
+			_riparti.grab_focus())
+	get_tree().root.add_child(_visore)
 
 
 func _unhandled_input(event: InputEvent) -> void:

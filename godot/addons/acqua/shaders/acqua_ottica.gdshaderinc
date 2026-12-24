@@ -81,8 +81,8 @@ vec3 acqua_rimbalzo(vec3 wp, vec3 n) {
 		return vec3(0.0);
 	}
 	vec4 e = texelFetch(water_rimbalzo_tex, ivec2(i, 0), 0);
-	vec4 r = texelFetch(water_bodies_tex, ivec2(i * 4, 0), 0);
-	vec4 a = texelFetch(water_bodies_tex, ivec2(i * 4 + 1, 0), 0);
+	vec4 r = texelFetch(water_bodies_tex, ivec2(i * WATER_CASELLE, 0), 0);
+	vec4 a = texelFetch(water_bodies_tex, ivec2(i * WATER_CASELLE + 1, 0), 0);
 	float h = wp.y - a.x;
 	if (h < 0.0) {
 		return vec3(0.0);

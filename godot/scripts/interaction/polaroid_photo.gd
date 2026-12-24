@@ -369,6 +369,10 @@ func _snap() -> void:
 
 
 func _on_interact(by: Node) -> void:
+	# in mano, nel mondo (FotoInMano); senza le mani, la schermata di prima
+	if FotoInMano.comincia(Corpo.di(by), self):
+		super(by)
+		return
 	var viewer: CanvasLayer = VIEWER.new()
 	viewer.set(&"texture", get_texture())
 	get_tree().root.add_child(viewer)

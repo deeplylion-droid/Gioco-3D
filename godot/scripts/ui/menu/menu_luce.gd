@@ -41,6 +41,13 @@ func strattone(velocita: float, al_vetro: Vector3) -> bool:
 	return true
 
 
+## Di corsa verso un punto, senza aspettare niente (il vetro che si rompe).
+func scatta_a(punto: Vector3) -> void:
+	_scatta = 0.6
+	_meta = punto
+	_interesse = MEMORIA
+
+
 func avanza(dt: float, pelo: float, fase: MenuRegia.Fase) -> void:
 	_t += dt
 	_interesse = maxf(_interesse - dt, 0.0)

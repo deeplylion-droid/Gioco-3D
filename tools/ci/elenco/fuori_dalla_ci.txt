@@ -5,3 +5,5 @@ test_effetti_inseguimento.gd   # rosso da prima della CI in parallelo: aspetta g
 test_lei_tunnel_strada.gd      # non finisce in 25 minuti, non era mai stato in CI: la strada vera la provano test_tunnel_attraversamenti e test_tunnel_carica. Squadra tunnel
 test_sottomarino_gioco.gd      # rosso da prima della CI in parallelo (guado, prima curva, tempo scaduto): lo aggiorna o lo toglie la squadra tunnel
 test_ti_cerca.gd               # prima versione, ancora rossa (due controlli) e mai messa in CI da chi la scrive: rientra con la consegna di jilly-mente
+serpentone/test_foto_ricordo.gd   # la foto ricordo aspetta la 0.8.0 e si giudica a occhio: stampa le foto da guardare. Squadra torre
+superfici/test_mazzo.gd         # misura a mano col renderer Vulkan (fotografa il pavimento dall alto): la lancia la squadra materiali

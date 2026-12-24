@@ -60,11 +60,17 @@ func _run() -> void:
 	cam.fov = 50.0
 	root.add_child(cam)
 	cam.current = true
+	var solo := OS.get_cmdline_user_args().slice(1)
 	for v in [["campionario", Vector3(2.7, 1.9, 4.9), Vector3(2.7, 1.88, 0)], ["muro", Vector3(1.5, 1.5, 12.6), Vector3(1.35, 1.25, 10)],
-			["vicino", Vector3(0.9, 1.45, 11.0), Vector3(0.75, 1.40, 10)], ["marea", Vector3(1.5, 1.5, 12.6), Vector3(1.35, 1.25, 10)], ["lei", Vector3(1.5, 1.5, 12.6), Vector3(1.35, 1.25, 10)]]:
+			["vicino", Vector3(0.9, 1.45, 11.0), Vector3(0.75, 1.40, 10)], ["marea", Vector3(1.5, 1.5, 12.6), Vector3(1.35, 1.25, 10)], ["lei", Vector3(1.5, 1.5, 12.6), Vector3(1.35, 1.25, 10)], ["lei_vicino", Vector3(2.3, 1.5, 11.0), Vector3(2.15, 1.45, 10)], ["lei_accesa", Vector3(1.5, 1.5, 12.6), Vector3(1.35, 1.25, 10)]]:
+		if not solo.is_empty() and not v[0] in solo:
+			continue
 		if v[0] == "marea":
 			Superfici.marea("prova", [0.95, 0.82, 0.55, 0.30])
-		if v[0] == "lei":
+		if v[0] == "lei_accesa":
+			root.get_node(^"LuceDiLei").process_mode = Node.PROCESS_MODE_DISABLED
+			RenderingServer.global_shader_parameter_set(&"lei_dove", Vector4(4.5, 0.5, 11.0, 1.0))
+		if v[0].begins_with("lei"):
 			Superfici.marea("prova", [])
 			Superfici.presenza("prova", 0.6)
 		cam.look_at_from_position(v[1], v[2])

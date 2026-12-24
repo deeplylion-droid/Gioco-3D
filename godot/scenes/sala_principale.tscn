@@ -96,6 +96,12 @@
 [ext_resource type="Texture2D" path="res://assets/storia_disegni/disegno_d2.jpg" id="storia_d2"]
 [ext_resource type="Texture2D" path="res://assets/storia_disegni/disegno_d3.jpg" id="storia_d3"]
 
+[ext_resource type="Script" path="res://scripts/game/campana.gd" id="sala_campana"]
+[ext_resource type="Script" path="res://scripts/game/soglia_sala.gd" id="sala_soglia"]
+[ext_resource type="Script" path="res://scripts/game/cielo_sala.gd" id="sala_cielo"]
+[ext_resource type="Script" path="res://scripts/game/ordine.gd" id="sala_ordine"]
+[ext_resource type="Script" path="res://scripts/game/vetrate.gd" id="sala_vetrate"]
+
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_g5tb5"]
 resource_name = "M_acqua_vasca"
 cull_mode = 2
@@ -284,7 +290,7 @@ editor_description = "Angolo sud-ovest, a sinistra entrando: la catasta di scato
 energia_fari = 2.0
 neon_difettosi = PackedInt32Array(1, 3, 4, 6, 7, 13, 14, 17, 24, 25)
 ritratto_mira = Vector3(0, 1.63, 11.95)
-energia_ritratto = 3.0
+energia_ritratto = 9.0
 festone_punti = PackedVector3Array(-20, 4.2, -13, -15.9, 7.35, -19.65, -12.9, 7.35, -19.65, -8, 4.2, -24)
 festone_rotte = PackedInt32Array(5, 6, 7, 13, 22, 29, 30)
 festone_sfarfallano = PackedInt32Array(3, 17, 26)
@@ -1036,6 +1042,22 @@ monitorable = false
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Gioco/SalitaTorre" unique_id=1779202831]
 shape = SubResource("BoxShape3D_ymajg")
+
+[node name="Campana" type="Node3D" parent="Gioco"]
+script = ExtResource("sala_campana")
+
+[node name="SogliaSala" type="Node3D" parent="Gioco" node_paths=PackedStringArray("lampione")]
+script = ExtResource("sala_soglia")
+lampione = NodePath("../../Vasca/Sfarfallio")
+
+[node name="CieloSala" type="Node3D" parent="."]
+script = ExtResource("sala_cielo")
+
+[node name="Ordine" type="Node3D" parent="Gioco"]
+script = ExtResource("sala_ordine")
+
+[node name="Vetrate" type="Node3D" parent="Gioco"]
+script = ExtResource("sala_vetrate")
 
 [node name="Player" type="CharacterBody3D" parent="." unique_id=202201667 instance=ExtResource("77_6lyoo")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 4.8, 0, 39.6)

@@ -842,5 +842,174 @@
 		"squadra": "enigmi",
 		"stato": "voluto",
 		"motivo": "a muro (regola del coordinatore del 23 ottobre): il quadro elettrico del corridoio del fiume è avvitato al muro ovest, sporge 22 cm, fra 1,15 e 1,83 m; non pende nel passaggio; passaggio libero 1,78 m all'altezza della testa (corridoio largo 2 m, di fronte solo l'oblò a filo e le lampade sopra i 2,1 m) (ambienti-1, arredo A+C del 30 ottobre)"
+	},
+	{
+		"zona": "torre",
+		"nodo": "SalaInseguimento/Serpentone/Tenda_Serpentone_4",
+		"squadra": "ambienti-2",
+		"problema": "ingombro",
+		"pos": [
+			69.0,
+			-26.96,
+			-20.75
+		],
+		"stato": "voluto",
+		"motivo": "è la tenda a strisce di gomma del sipario: si apre quando ci scivoli attraverso, non ha collisione e copre il passaggio al tubo lungo"
+	},
+	{
+		"zona": "torre",
+		"nodo": "SalaInseguimento/Serpentone/Tenda_Serpentone_3",
+		"squadra": "ambienti-2",
+		"problema": "ingombro",
+		"pos": [
+			61.75,
+			-25.1,
+			-26.25
+		],
+		"stato": "voluto",
+		"motivo": "è la tenda a strisce di gomma del sipario: si apre quando ci scivoli attraverso, non ha collisione e copre il passaggio al tubo lungo"
+	},
+	{
+		"zona": "torre",
+		"nodo": "SalaInseguimento/Serpentone/Tenda_Serpentone_2",
+		"squadra": "ambienti-2",
+		"problema": "ingombro",
+		"pos": [
+			58.75,
+			-24.01,
+			-18.75
+		],
+		"stato": "voluto",
+		"motivo": "è la tenda a strisce di gomma del sipario: si apre quando ci scivoli attraverso, non ha collisione e copre il passaggio al tubo lungo"
+	},
+	{
+		"zona": "torre",
+		"nodo": "SalaInseguimento/Serpentone/Tenda_Serpentone_1",
+		"squadra": "ambienti-2",
+		"problema": "ingombro",
+		"pos": [
+			47.75,
+			-21.58,
+			-14.75
+		],
+		"stato": "voluto",
+		"motivo": "è la tenda a strisce di gomma del sipario: si apre quando ci scivoli attraverso, non ha collisione e copre il passaggio al tubo lungo"
+	},
+	{
+		"zona": "torre",
+		"nodo": "SalaInseguimento/Serpentone/Tenda_Serpentone_0",
+		"squadra": "ambienti-2",
+		"problema": "ingombro",
+		"pos": [
+			43.5,
+			-19.96,
+			-17.25
+		],
+		"stato": "voluto",
+		"motivo": "è la tenda a strisce di gomma del sipario: si apre quando ci scivoli attraverso, non ha collisione e copre il passaggio al tubo lungo"
+	},
+	{
+		"zona": "torre",
+		"nodo": "SalaInseguimento/Serpentone/Tenda_Serpentone_0",
+		"squadra": "ambienti-2",
+		"problema": "compenetra",
+		"pos": [
+			43.33,
+			-19.1,
+			-17.21
+		],
+		"stato": "voluto",
+		"motivo": "la tenda sta dentro il tubo cavo, retta da un anello di ferro incastrato nella parete"
+	},
+	{
+		"zona": "torre",
+		"nodo": "SalaInseguimento/Serpentone/Tenda_Serpentone_3",
+		"squadra": "ambienti-2",
+		"problema": "compenetra",
+		"pos": [
+			61.52,
+			-24.33,
+			-26.15
+		],
+		"stato": "voluto",
+		"motivo": "la tenda sta dentro il tubo cavo, retta da un anello di ferro incastrato nella parete"
+	},
+	{
+		"zona": "torre",
+		"nodo": "SalaInseguimento/Serpentone/Tenda_Serpentone_1",
+		"squadra": "ambienti-2",
+		"problema": "compenetra",
+		"pos": [
+			47.81,
+			-20.83,
+			-15.06
+		],
+		"stato": "voluto",
+		"motivo": "la tenda sta dentro il tubo cavo, retta da un anello di ferro incastrato nella parete"
+	},
+	{
+		"zona": "torre",
+		"nodo": "SalaInseguimento/Serpentone/Tenda_Serpentone_2",
+		"squadra": "ambienti-2",
+		"problema": "compenetra",
+		"pos": [
+			58.69,
+			-23.21,
+			-18.68
+		],
+		"stato": "voluto",
+		"motivo": "la tenda sta dentro il tubo cavo, retta da un anello di ferro incastrato nella parete"
+	},
+	{
+		"zona": "torre",
+		"nodo": "SalaInseguimento/Serpentone/Tenda_Serpentone_4",
+		"squadra": "ambienti-2",
+		"problema": "compenetra",
+		"pos": [
+			68.93,
+			-26.15,
+			-20.9
+		],
+		"stato": "voluto",
+		"motivo": "la tenda sta dentro il tubo cavo, retta da un anello di ferro incastrato nella parete"
+	},
+	{
+		"zona": "torre",
+		"nodo": "SalaInseguimento/Serpentone/Tenda_Serpentone_7",
+		"squadra": "ambienti-2",
+		"problema": "compenetra",
+		"pos": [
+			53.72,
+			-32.83,
+			-5.8
+		],
+		"stato": "voluto",
+		"motivo": "la tenda sta dentro il tubo cavo, retta da un anello di ferro incastrato nella parete"
+	},
+	{
+		"zona": "torre",
+		"nodo": "SalaInseguimento/Serpentone/Tenda_Serpentone_6",
+		"squadra": "ambienti-2",
+		"problema": "compenetra",
+		"pos": [
+			62.98,
+			-29.23,
+			-1.46
+		],
+		"stato": "voluto",
+		"motivo": "la tenda sta dentro il tubo cavo, retta da un anello di ferro incastrato nella parete"
+	},
+	{
+		"zona": "torre",
+		"nodo": "SalaInseguimento/Serpentone/Tenda_Serpentone_6",
+		"squadra": "ambienti-2",
+		"problema": "ingombro",
+		"pos": [
+			63.25,
+			-29.93,
+			-1.25
+		],
+		"stato": "voluto",
+		"motivo": "è la tenda a strisce di gomma del sipario: si apre quando ci scivoli attraverso, non ha collisione e copre il passaggio al tubo lungo"
 	}
 ]

@@ -41,6 +41,9 @@ const BARLOW := preload("res://ui/fonts/Barlow-Regular.ttf")
 const BARLOW_FORTE := preload("res://ui/fonts/Barlow-SemiBold.ttf")
 const OSWALD := preload("res://ui/fonts/Oswald.ttf")
 
+## Quanto è grande il testo (Preferenze «testo»: 100, 125, 150%).
+const TESTO := [1.0, 1.25, 1.5]
+
 static var _tema: Theme
 ## Gli stili che prendono il colore dell'accento, con la loro opacità: [stile, proprietà, alfa].
 static var _accesi: Array = []
@@ -67,6 +70,20 @@ static func collega_progetto() -> void:
 	var p := ThemeDB.get_project_theme()
 	if p:
 		p.merge_with(tema())
+
+
+## Una misura di carattere con la grandezza scelta dal giocatore.
+static func misura(px: int) -> int:
+	return roundi(px * float(TESTO[clampi(int(Preferenze.valore(&"testo")), 0, 2)]))
+
+
+## La grandezza del testo è cambiata: i temi la seguono subito.
+static func aggiorna_testo() -> void:
+	for t: Theme in [tema(), ThemeDB.get_project_theme(), StileMenu.tema()]:
+		if t:
+			t.default_font_size = misura(CORPO)
+			for tipo in ["TabContainer", "TabBar"]:
+				t.set_font_size("font_size", tipo, CORPO if misura(CORPO) == CORPO else 22)
 
 
 static func tema() -> Theme:

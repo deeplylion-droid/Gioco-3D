@@ -54,6 +54,7 @@ func _in_corso(a: AcquaDiLei) -> StringName:
 func _run() -> void:
 	Game.pause_on_focus_loss = false
 	GameState.save_to_disk = false
+	AcquaDiLei.senso_acceso = false   # la 0.6.1 (lei che sente: test_lei_sente.gd)
 	_radice = Node3D.new()
 	_radice.name = "ProvaMano"
 	get_tree().root.add_child(_radice)
