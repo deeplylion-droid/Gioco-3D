@@ -5,6 +5,7 @@ uniform float chiusa : hint_range(0.0, 1.0) = 0.0;
 uniform float pupilla : hint_range(0.0, 1.0) = 0.0;
 uniform float forza = 1.0;
 uniform float raggio = 0.62;
+uniform sampler2D iride : source_color, hint_default_white, filter_linear_mipmap, repeat_disable;
 float caso(vec2 p) { return fract(sin(dot(p, vec2(41.3, 289.1))) * 43758.5453); }
 float morbido(vec2 p) {
 	vec2 i = floor(p), f = smoothstep(0.0, 1.0, fract(p));
@@ -22,10 +23,11 @@ void fragment() {
 	float giu = mix(-arco - 0.05, -0.08 * arco, chiusa);
 	float aperta = smoothstep(0.0, 0.035, su - (-q.y)) * smoothstep(0.0, 0.035, (-q.y) - giu);
 	vec3 luna = mix(vec3(0.80, 0.70, 0.74), vec3(0.98, 0.90, 0.92), macchie);
-	float raggi = 0.5 + 0.5 * sin(atan(q.y, q.x) * 41.0 + macchie * 9.0) * (0.35 + 0.65 * morbido(vec2(atan(q.y, q.x) * 7.0, r * 9.0)));
-	float iride = smoothstep(0.44, 0.36, r) * smoothstep(0.13, 0.17, r);
-	luna = mix(luna, mix(vec3(0.85, 0.30, 0.55), vec3(1.0, 0.62, 0.80), raggi), iride * pupilla);
-	luna = mix(luna, vec3(0.05, 0.0, 0.03), smoothstep(0.165, 0.13, r) * pupilla);
+	// l'occhio è il suo: la stessa iride della medusa, che affiora da dentro la luna
+	vec2 u = q / (raggio * 0.80) * 0.37;
+	vec3 occhio = textureLod(iride, u + 0.5, 2.0).rgb;
+	float qui = smoothstep(0.415, 0.34, length(u)) * pupilla;
+	luna = mix(luna, occhio * vec3(1.02, 0.94, 0.98), qui);
 	vec3 mare = vec3(0.004, 0.010, 0.014) + vec3(0.16, 0.10, 0.14) * exp(-max(0.0, r - raggio) * 5.0) * (1.0 - 0.85 * chiusa);
 	ALBEDO = mix(mare, luna * (1.0 - 0.35 * r), disco * aperta) * forza;
 }

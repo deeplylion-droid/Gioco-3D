@@ -75,5 +75,12 @@ func _mani(f: FinaleCulla) -> void:
 		for j in range(i + 1, punti.size()):
 			if i / 2 != j / 2 and punti[i].distance_to(punti[j]) < 0.09:
 				unite += 1
-	print("mani unite: ", unite, " su 5")
+	var vicine := []
+	for i in punti.size():
+		var m := INF
+		for j in punti.size():
+			if i / 2 != j / 2:
+				m = minf(m, punti[i].distance_to(punti[j]))
+		vicine.append(snappedf(m, 0.01))
+	print("mani unite: ", unite, " su 5, distanze ", vicine)
 	_ok(unite >= 5, "mani unite: %d su 5" % unite)

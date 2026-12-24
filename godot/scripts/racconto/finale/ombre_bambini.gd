@@ -16,10 +16,10 @@ const COLORI := {
 
 
 ## Solo l'ombra. [param mani]: quanto sono larghe le braccia, dal centro alla mano (m), e a che altezza.
-static func crea(chi: StringName, mani := Vector2(0.36, 0.60)) -> MeshInstance3D:
+static func crea(chi: StringName, mani := Vector2(0.36, 0.60), alza := false) -> MeshInstance3D:
 	var st := SurfaceTool.new()
 	st.begin(Mesh.PRIMITIVE_TRIANGLES)
-	_corpo(chi, mani, {"maglia": st, "pelle": st, "capelli": st, "arancio": st})
+	_corpo(chi, mani, {"maglia": st, "pelle": st, "capelli": st, "arancio": st}, alza)
 	var m := MeshInstance3D.new()
 	m.name = "Ombra" + String(chi).capitalize()
 	m.mesh = st.commit()
@@ -49,32 +49,43 @@ static func vestito(chi: StringName, mani := Vector2(0.17, 0.50)) -> Node3D:
 	return n
 
 
-static func _corpo(chi: StringName, mani: Vector2, st: Dictionary) -> void:
+static func _corpo(chi: StringName, mani: Vector2, st: Dictionary, alza := false) -> void:
 	var h: float = ALTI[chi]
 	var piccolo := 1.0 if chi == &"balena" else 0.0
-	var t := h * (0.115 + 0.022 * piccolo)
-	var spalla := h - t * 2.0 - 0.045
+	# (cinque anni: la testa è un quarto dell'altezza e le gambe sono corte)
+	var t := h * (0.115 + 0.027 * piccolo)
+	var spalla := h - t * 2.0 - 0.045 + 0.018 * piccolo
+	var anca := h * (0.42 - 0.085 * piccolo)
 	for s: float in [-1.0, 1.0]:
-		_osso(st.pelle, Vector3(s * 0.065, 0.04, 0), Vector3(s * 0.058, h * 0.22, 0), 0.040, 0.045)
-		_osso(st.maglia, Vector3(s * 0.060, h * 0.23, 0), Vector3(s * 0.052, h * 0.40, 0), 0.066, 0.070)
+		_osso(st.pelle, Vector3(s * 0.065, 0.04, 0), Vector3(s * 0.058, anca * 0.52, 0), 0.040 + 0.006 * piccolo, 0.045)
+		_osso(st.maglia, Vector3(s * 0.060, anca * 0.55, 0), Vector3(s * 0.052, anca * 0.95, 0), 0.068, 0.072)
 		_osso(st.pelle, Vector3(s * 0.07, 0.03, -0.01), Vector3(s * 0.085, 0.03, 0.10), 0.036, 0.032)
+		var mano := Vector3(s * mani.x, mani.y, 0)
 		var gomito := Vector3(s * lerpf(0.13, mani.x, 0.5), lerpf(spalla, mani.y, 0.62), 0.0)
+		if piccolo > 0.0 and s > 0.0 and alza:
+			# una mano appena alzata, come chi saluta e non è sicuro
+			gomito = Vector3(0.235, spalla - 0.055, 0.0)
+			mano = Vector3(0.300, spalla + 0.115, 0.0)
 		_osso(st.maglia, Vector3(s * 0.095, spalla - 0.02, 0), Vector3(s * 0.095, spalla - 0.02, 0).lerp(gomito, 0.55), 0.045, 0.044)
 		_osso(st.pelle, Vector3(s * 0.10, spalla - 0.02, 0), gomito, 0.032, 0.029)
-		_osso(st.pelle, gomito, Vector3(s * mani.x, mani.y, 0), 0.029, 0.023)
-		_palla(st.pelle, Vector3(s * mani.x, mani.y - 0.02, 0), Vector3(0.034, 0.040, 0.026))
+		_osso(st.pelle, gomito, mano, 0.029, 0.023)
+		_palla(st.pelle, mano + (mano - gomito).normalized() * 0.025, Vector3(0.036, 0.040, 0.026))
+		if mano.y > spalla:
+			for i in 4:
+				var d := Vector3(0.42 * (i - 1.5) * 0.62 + 0.25, 1.0, 0).normalized()
+				_osso(st.pelle, mano + d * 0.045, mano + d * 0.085, 0.0125, 0.010)
 		_palla(st.pelle, Vector3(s * t * 0.92, h - t * 1.08, 0), Vector3(0.018, 0.026, 0.016), 8)
 		if chi == &"balena":
 			# i braccioli: due cuscinetti gonfi, larghi quasi come la testa
 			var c := Vector3(s * 0.10, spalla - 0.02, 0).lerp(gomito, 0.62)
 			var asse := (gomito - Vector3(s * 0.10, spalla - 0.02, 0)).normalized()
-			_osso(st.arancio, c - asse * 0.022, c + asse * 0.022, 0.076, 0.076)
+			_osso(st.arancio, c - asse * 0.018, c + asse * 0.018, 0.088, 0.088)
 		if chi in [&"aquilone", &"fiocco"]:
 			_palla(st.capelli, Vector3(s * t * (1.15 if chi == &"aquilone" else 1.05), h - t * 0.55, -0.01), Vector3.ONE * (0.062 if chi == &"aquilone" else 0.036))
 			if chi == &"fiocco":
 				_osso(st.capelli, Vector3(s * t * 1.15, h - t * 0.6, 0), Vector3(s * t * 1.55, h - t * 1.9, 0), 0.030, 0.014)
 	# il busto: più largo in basso, come i piccoli
-	_osso(st.maglia, Vector3(0, h * 0.42, 0), Vector3(0, spalla - 0.045, 0), 0.112 + 0.006 * piccolo, 0.088)
+	_osso(st.maglia, Vector3(0, anca + 0.01, 0), Vector3(0, spalla - 0.045, 0), 0.112 + 0.016 * piccolo, 0.088)
 	if chi != &"balena":
 		_osso(st.arancio, Vector3(0, h * 0.50, 0.012), Vector3(0, spalla - 0.05, 0.012), 0.118, 0.102)
 	_osso(st.pelle, Vector3(0, spalla - 0.03, 0), Vector3(0, h - t * 1.7, 0), 0.040, 0.040)

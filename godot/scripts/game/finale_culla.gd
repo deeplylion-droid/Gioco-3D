@@ -25,7 +25,9 @@ const INIZIO := 3.0
 ## Dove sta chi gioca, e dove sta il centro della barca.
 const TU := Vector3(0, 0, -4.1)
 const BARCA := Vector3(0, 0, -7.45)
-const RAGGIO := 1.12
+const RAGGIO := 0.90
+## L'ombra piccola sta un passo più in fuori, così sul muro ci sta tutta intera (e le altre no).
+const RAGGIO_OMBRA := 1.16
 const LANTERNA := 5.0
 ## Un passo per nota: la ninna nanna va a 89,7 battiti, una nota ogni battito e mezzo.
 const PASSO := 60.0 / 89.7 * 1.6
@@ -36,7 +38,7 @@ const ROSA := Color(1.0, 0.30, 0.62)
 const TURCHESE := Color(0.20, 0.95, 0.88)
 ## I posti accanto alla barca, tre per parte (x, z dal centro): cubo, agnellino, rosso, verde, viola, blu. L'agnellino sta a
 ## sinistra del cuscino, il verde (il guanto di gomma) a destra.
-const POSTI := [Vector2(-1.02, -0.95), Vector2(-1.00, 0.72), Vector2(-1.06, -0.12), Vector2(1.00, 0.36), Vector2(1.06, -0.40), Vector2(1.02, -1.12)]
+const POSTI := [Vector2(-1.02, -0.95), Vector2(-0.98, 0.42), Vector2(-1.06, -0.30), Vector2(1.00, 0.36), Vector2(1.06, -0.40), Vector2(1.02, -1.12)]
 ## Il semicerchio del foglio (x, z dal giocatore), prima di prendersi per mano.
 const DAVANTI := [Vector2(-0.10, -1.35), Vector2(0.86, -1.55), Vector2(-1.15, -1.95), Vector2(1.62, -2.25), Vector2(-0.45, -2.55), Vector2(0.62, -2.75)]
 
@@ -77,6 +79,7 @@ var _pitch0 := 0.0
 var _finestra := 0.0
 var _giro := 0.0
 var _tenuti := 0.0
+var _chino := 0.0            # quanto si abbassano gli occhi, da sdraiati (rad)
 var _rosa_vuole := 0.0
 
 
@@ -107,7 +110,7 @@ func _costruisci() -> void:
 		add_child(a)
 		_voltati(a, TU)
 		attori.append(a)
-	_ombra_piccola = OmbreBambini.crea(&"balena", Vector2(RAGGIO * sin(PI / 7.0), 0.56))
+	_ombra_piccola = OmbreBambini.crea(&"balena", Vector2(0.30, 0.44), true)
 	_ombra_piccola.visible = false
 	_anello.add_child(_ombra_piccola)
 	# la lanterna per terra, sotto i tuoi occhi: ogni ombra cade esattamente dietro al suo bambino
@@ -117,11 +120,12 @@ func _costruisci() -> void:
 	_lanterna = OmniLight3D.new()
 	_lanterna.light_color = CALDA
 	_lanterna.omni_range = 11.0
-	_lanterna.omni_attenuation = 0.45
+	_lanterna.omni_attenuation = 0.8
 	_lanterna.light_energy = 0.0
 	_lanterna.shadow_enabled = true
 	_lanterna.shadow_bias = 0.03
-	_lanterna.shadow_blur = 1.6
+	_lanterna.shadow_blur = 1.4
+	_lanterna.light_size = 0.035
 	_lanterna.position = TU + Vector3(0, 0.17, 0)
 	add_child(_lanterna)
 	barca = BarcaCulla.new()
@@ -150,7 +154,7 @@ func _costruisci() -> void:
 	_flash.light_color = Color(0.92, 0.96, 1.0)
 	_flash.light_energy = 0.0
 	_flash.spot_range = 14.0
-	_flash.spot_angle = 48.0
+	_flash.spot_angle = 56.0
 	_flash.spot_attenuation = 0.35
 	_flash.shadow_enabled = true
 	add_child(_flash)
@@ -294,6 +298,7 @@ func _oblo() -> void:
 	d.mesh = q
 	_mare = ShaderMaterial.new()
 	_mare.shader = preload("res://scripts/racconto/finale/luna_oblo.gdshader")
+	_mare.set_shader_parameter(&"iride", load("res://assets/models/medusa/occhio_bulbo_calmo.png"))
 	_mare.set_shader_parameter(&"forza", 0.0)
 	d.material_override = _mare
 	d.position = OBLO
@@ -326,6 +331,15 @@ func _oblo() -> void:
 
 
 # ------------------------------------------------------------------ attrezzi
+## La lancia via dalla vista (o di nuovo in mano): col corpo della squadra mani si appende, senza si nasconde.
+func _lancia_via(si: bool) -> void:
+	var c := Corpo.di(_pl)
+	if c:
+		c.lancia(Corpo.Lancia.APPESA if si else Corpo.Lancia.AUTO)
+	if _vm:
+		_vm.visible = not si
+
+
 func _voltati(a: Node3D, verso: Vector3) -> void:
 	var d := verso - a.position
 	a.rotation.y = atan2(d.x, d.z)
@@ -411,6 +425,7 @@ func parti(da := &"girata") -> void:
 		return
 	_vm = _pl.get_node_or_null(^"Head/Camera3D/ViewModel") as Node3D
 	FotoNera.tappa(&"finale")
+	_senza_hud()
 	_prepara_fino_a(da)
 	var i0 := maxi(FASI.find(da), 0)
 	for i in range(i0, FASI.size()):
@@ -422,6 +437,7 @@ func parti(da := &"girata") -> void:
 		else:
 			_salta(FASI[i])
 	_metti_fase(&"fine")
+	_senza_hud(false)
 	finito.emit()
 
 
@@ -433,8 +449,7 @@ func _prepara_fino_a(da: StringName) -> void:
 	for a in attori:
 		a.visible = true
 	_accendi_lanterna(LANTERNA)
-	if _vm:
-		_vm.visible = n >= FASI.find(&"barca") and n < FASI.find(&"culla")
+	_lancia_via(not (n >= FASI.find(&"barca") and n < FASI.find(&"culla")))
 	_pl.teleport(to_global(TU), global_rotation.y)
 	_fermo(true)
 	_pl.set_look(global_rotation.y, deg_to_rad(-13.0))
@@ -475,7 +490,10 @@ func _salta(f: StringName) -> void:
 			_pl.teleport(to_global(BARCA + Vector3(0, 0, 1.9)), global_rotation.y)
 			_fermo(true)
 			_guarda_dal_letto(0.0)
+			_ti_guardano(0.1)
+			_senza_hud()
 		&"quiete":
+			_mare.set_shader_parameter(&"pupilla", 0.85)
 			barca.mare = 0.0
 			barca.mani = 1.0
 			for m in _teli:
@@ -500,14 +518,8 @@ func _fase_girata() -> void:
 	for a in attori:
 		a.visible = true
 	_suona(&"finale_lanterna", TU, &"neon_clic")
-	_accendi_lanterna(LANTERNA)
-	if _vm:
-		var y := _vm.position
-		var tw := create_tween()
-		tw.tween_property(_vm, "position", y + Vector3.DOWN * 0.5, 0.8)
-		tw.tween_callback(func():
-			_vm.visible = false
-			_vm.position = y)
+	_accendi_lanterna(LANTERNA * (0.36 if _attiva(&"foglio") else 1.0))
+	_lancia_via(true)
 	if _attiva(&"foglio"):
 		_prendi_il_foglio()
 	await _dopo(2.2)
@@ -565,7 +577,7 @@ func _in_cerchio(angolo: float, da := 0) -> void:
 	for i in range(da, 6):
 		attori[i].position = TU + _nel_cerchio(i)
 		_voltati(attori[i], TU)
-	_ombra_piccola.position = _nel_cerchio(6)
+	_ombra_piccola.position = _nel_cerchio(6) / RAGGIO * RAGGIO_OMBRA
 	_ombra_piccola.rotation.y = atan2(-_ombra_piccola.position.x, -_ombra_piccola.position.z)
 
 
@@ -597,14 +609,15 @@ func _tieniti_per_mano() -> void:
 		var destra := TU + _nel_cerchio(ordine[(k + 6) % 7])
 		var sinistra := TU + _nel_cerchio(ordine[(k + 1) % 7])
 		# (chi guarda verso il centro ha alla sua sinistra il posto dopo, in senso orario visto dall'alto)
-		var s := io.lerp(sinistra, 0.5) + Vector3(0, 0.56, 0)
-		var d := io.lerp(destra, 0.5) + Vector3(0, 0.56, 0)
+		var s := io.lerp(sinistra, 0.5) + Vector3(0, 0.63, 0)
+		var d := io.lerp(destra, 0.5) + Vector3(0, 0.63, 0)
 		var sx_piu := attori[i].transform.basis.x.dot(sinistra - io) > 0.0
 		attori[i].mani(to_global(s if sx_piu else d), to_global(d if sx_piu else s), _tenuti)
 
 
 func _fase_girotondo() -> void:
 	_togli_il_foglio()
+	create_tween().tween_method(_accendi_lanterna, _lanterna.light_energy, LANTERNA, 1.2)
 	_in_cerchio(0.0)
 	_ombra_piccola.visible = true
 	for a in attori:
@@ -686,8 +699,7 @@ func _fase_barca() -> void:
 	_suona(&"finale_piedini", TU, &"passo_bambino_muta", -4.0, 1.2)
 	_fermo(false)
 	_pl.input_enabled = true
-	if _vm:
-		_vm.visible = true
+	_lancia_via(false)
 	await _dopo(2.6)
 
 
@@ -702,8 +714,10 @@ func _fase_foto() -> void:
 	foto.visible = true
 	var giu := Transform3D(Basis(Vector3.RIGHT, -1.0), Vector3(-0.10, -0.26, -0.20))
 	var su := Transform3D(Basis(Vector3.BACK, 0.05), Vector3(-0.012, -0.018, -0.18))
-	if _vm:
-		_vm.visible = false
+	_lancia_via(true)
+	var corpo := Corpo.di(_pl)
+	if corpo:
+		corpo.mano(Corpo.SINISTRA).vai(PrimaInquadratura.polso(su), &"foglio", 0.8, true)
 	var t := create_tween()
 	t.tween_method(func(k: float): foto.transform = giu.interpolate_with(su, k), 0.0, 1.0, 0.9).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
 	t.tween_property(self, "_finestra", 1.0, 1.3)
@@ -714,8 +728,9 @@ func _fase_foto() -> void:
 	await t.finished
 	foto.visible = false
 	foto.reparent(self, false)
-	if _vm:
-		_vm.visible = true
+	if corpo:
+		corpo.mano(Corpo.SINISTRA).lascia(0.4)
+	_lancia_via(false)
 
 
 # --- 55: in mezzo a loro. Appendi la pompa, ti sdrai. L'ultima cosa fuori posto eri tu
@@ -723,6 +738,7 @@ func _fase_culla() -> void:
 	attesa = 0.0
 	_usato = false
 	_uso.enabled = true
+	_senza_hud(false)
 	var batte := 0
 	while not _usato:
 		await get_tree().process_frame
@@ -742,11 +758,11 @@ func _fase_culla() -> void:
 			break
 	_uso.enabled = false
 	_pl.input_enabled = false
+	_senza_hud()
 	_fermo(true)
 	# la pompa al gancio con la balena
 	_suona(&"appendi_pompa", BARCA + BarcaCulla.GANCIO, &"catena_tirata", -10.0)
-	if _vm:
-		_vm.visible = false
+	_lancia_via(true)
 	_appendi()
 	for a in attori:
 		a.guarda(to_global(BARCA + Vector3(0, 0.9, 0.8)), 0.8)
@@ -771,6 +787,7 @@ func _fase_culla() -> void:
 		RegiaCamera.scena(&"finale_letto", (global_transform * da).interpolate_with(_dal_letto(), k), 66.0)
 		await get_tree().process_frame
 		t += get_process_delta_time()
+	_ti_guardano(1.2)
 	_suona(&"finale_giusto", BARCA + Vector3.UP, &"giusto", -4.0)
 
 
@@ -792,8 +809,22 @@ func _appendi() -> void:
 func _dal_letto() -> Transform3D:
 	var dy := clampf(angle_difference(_yaw0, _pl.yaw), -0.85, 0.85)
 	var dp := clampf(_pl.pitch - _pitch0, -0.45, 0.75)
-	var b := Basis(Vector3.UP, dy) * Basis(Vector3.RIGHT, 0.40 + dp)
+	var b := Basis(Vector3.UP, dy) * Basis(Vector3.RIGHT, 0.27 - _chino + dp)
 	return barca.posa(Transform3D(b, BarcaCulla.OCCHI))
+
+
+## Niente mirino, aiuti né cerchi: resta solo la stanza. Tornano quando i comandi sono di chi gioca.
+func _senza_hud(si := true) -> void:
+	for n in get_tree().root.find_children("*", "CanvasLayer", true, false):
+		if n is Hud:
+			(n as Hud).visible = not si
+
+
+## I sei voltati verso il cuscino, gli occhi nei tuoi.
+func _ti_guardano(secondi: float) -> void:
+	for a in attori:
+		_voltati(a, BARCA + Vector3(0, 0, 0.75))
+		a.guarda(to_global(BARCA + BarcaCulla.OCCHI), secondi)
 
 
 func _guarda_dal_letto(_s: float) -> void:
@@ -845,7 +876,7 @@ func _fase_mani() -> void:
 	for a: AttoreFinale in [lana, guanto]:
 		a.metti(&"presa", 0.0)
 	var su := Vector3.DOWN * BarcaCulla.SOFFITTO
-	var qui := Vector3(-0.36, 0.80, 0.34)
+	var qui := Vector3(-0.300, 0.815, 0.30)
 	var bordo := Vector3(-0.60, 1.02, 0.66)
 	var pastello := MeshInstance3D.new()
 	var c := CylinderMesh.new()
@@ -857,6 +888,15 @@ func _fase_mani() -> void:
 	mb.albedo_color = Color(0.88, 0.86, 0.80)
 	pastello.material_override = mb
 	barca.dentro.add_child(pastello)
+	create_tween().tween_property(self, "_chino", 0.30, 1.6).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	# le tue mani, aperte sulla coperta coi palmi in su: non fai niente, te lo fanno
+	var c0 := Corpo.di(_pl)
+	if c0:
+		var palmo := Corpo.base_mano(Vector3(0.12, 0.05, -1.0).normalized(), Vector3.DOWN)
+		var palmo2 := Corpo.base_mano(Vector3(-0.12, 0.05, -1.0).normalized(), Vector3.DOWN)
+		c0.mano(Corpo.SINISTRA).vai(func() -> Transform3D: return barca.posa(Transform3D(palmo, Vector3(-0.300, 0.80, 0.36))), &"riposo", 0.9)
+		c0.mano(Corpo.DESTRA).vai(func() -> Transform3D: return barca.posa(Transform3D(palmo2, Vector3(0.285, 0.80, 0.36))), &"riposo", 0.9)
+	var chiusa := false
 	var tempo := 0.0
 	while tempo < 6.0:
 		var k := smoothstep(0.0, 2.6, tempo)
@@ -867,23 +907,27 @@ func _fase_mani() -> void:
 		bracciolo.basis = Basis(Vector3.RIGHT, PI / 2.0) * Basis(Vector3.BACK, 0.25)
 		var mano := barca.punto(p + Vector3(-0.07, 0.02, 0.03))
 		lana.mani(mano, mano, minf(1.0, tempo * 2.5) * (1.0 - via), 1.0, 1.0)
-		var q := Vector3(0.60, 1.04, 0.42).lerp(Vector3(0.30, 0.82, 0.36), r)
+		var q := Vector3(0.60, 1.04, 0.42).lerp(Vector3(0.275, 0.835, 0.27), r)
 		pastello.position = su + q
 		pastello.basis = Basis(Vector3.BACK, 1.25)
 		pastello.visible = r > 0.01
+		if r > 0.9 and not chiusa and c0:
+			chiusa = true
+			c0.mano(Corpo.DESTRA).posa(&"pugno")
 		var m2 := barca.punto(q + Vector3(0.05, 0.03, 0.0))
 		guanto.mani(m2, m2, clampf((tempo - 2.4) * 2.0, 0.0, 1.0) * (1.0 - via))
 		await get_tree().process_frame
 		tempo += get_process_delta_time()
 	lana.metti(&"presa", 0.0)
 	guanto.metti(&"presa", 0.0)
+	create_tween().tween_property(self, "_chino", 0.0, 1.4).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 
 
 # --- 76: toc. Toc. Toc. Hai chiuso fuori lei, e ti sei portato dentro il suo mare
 func _fase_tocchi() -> void:
 	Percezione.verso_di_te(true)
 	for i in 3:
-		_suona(&"finale_toc", BARCA + BarcaCulla.GANCIO + Vector3.DOWN * 0.3, &"vetro_toc", 2.0)
+		_suona(&"tre_colpi", BARCA + BarcaCulla.GANCIO + Vector3.DOWN * 0.3, &"vetro_toc", 2.0)
 		_rosa_vuole = [0.5, 1.0, 1.8][i]
 		_tanica.position += Vector3(0.012, 0, 0)
 		if i == 0:
@@ -898,9 +942,9 @@ func _fase_flash() -> void:
 	var allora: Array[StringName] = [&"squalo", &"margherita", &"berretto", &"ape", &"aquilone", &"fiocco"]
 	var sagome: Array[Node3D] = []
 	# il lampo arriva da dietro la tua testa; le sagome stanno dove stanno i sei, ma sono quelle di allora
-	var da := BARCA + Vector3(0, 1.18, 1.45)
+	var da := BARCA + Vector3(0, 0.97, 1.30)
 	_flash.position = da
-	_flash.look_at(to_global(BARCA + Vector3(0, 1.45, -2.0)))
+	_flash.look_at(to_global(BARCA + Vector3(0, 1.75, -2.0)))
 	for i in 6:
 		attori[i].ombra(false)
 		if i == 0:
@@ -912,8 +956,8 @@ func _fase_flash() -> void:
 		sagome.append(o)
 	allora.clear()
 	var mano := OmbreBambini.mano_grande()
-	mano.position = da + Vector3(0.05, 0.36, -0.62)
-	mano.rotation.z = 0.16
+	mano.position = da + Vector3(-0.17, 0.37, -0.80)
+	mano.rotation.z = -0.22
 	add_child(mano)
 	sagome.append(mano)
 	for g: GeometryInstance3D in barca.find_children("Corde*", "GeometryInstance3D", true, false):
@@ -963,10 +1007,12 @@ func _fase_fotografia() -> void:
 	quadro.due_mani = true
 	RegiaCamera.lascia(&"finale_letto", 0.0)
 	RegiaCamera.scena(&"finale_foto", quadro.camera(), quadro.CAMPO)
-	quadro.lumino(TURCHESE, 1.0, 1.4)
+	quadro.prendi(_pl, attori[1])
+	quadro.lumino(TURCHESE.lerp(Color.WHITE, 0.25), 0.34, 1.4)
 	create_tween().tween_property(_nero, "color:a", 0.0, 1.2)
 	await _dopo(3.2)
-	quadro.lumino(ROSA, 1.15, 1.8)
+	quadro.lumino(ROSA.lerp(Color.WHITE, 0.2), 0.42, 1.8)
+	quadro.arriva_lei(_pl, 1.6)
 	await _dopo(3.4)
 	_suona(&"finale_nota", Vector3(0, 1.2, -5.2), &"", 0.0)
 	await _dopo(1.6)
@@ -974,6 +1020,7 @@ func _fase_fotografia() -> void:
 	t.tween_property(_nero, "color:a", 1.0, 0.7)
 	await t.finished
 	RegiaCamera.lascia(&"finale_foto", 0.0)
+	quadro.lascia(_pl)
 	quadro.queue_free()
 
 

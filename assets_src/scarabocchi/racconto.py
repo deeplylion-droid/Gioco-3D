@@ -448,7 +448,7 @@ def fai_contorno():
     rng = np.random.default_rng(812)
     # la mano trema piano, non punto per punto, e all'inizio e alla fine non combacia
     tr = np.stack([np.convolve(rng.normal(0, 1, len(c) + 8), np.ones(9) / 9, 'valid') for _ in range(2)], 1)
-    c = c + tr * 9
+    c = c + tr * 9 + np.array([0, 26])
     ini = len(c) // 5
     giro = np.concatenate([c[ini:], c[:ini + 4]])
     giro[-5:] += np.linspace(0, 1, 5)[:, None] * np.array([14, -12])
@@ -459,10 +459,12 @@ def fai_contorno():
     for a, b in ((0.06, 0.20), (0.55, 0.72)):
         n = len(giro)
         p.tratto([tuple(q + 5) for q in giro[int(a * n):int(b * n)]], 'arancio', lw * 0.9, volte=1, trem=2.0)
-    # un occhio solo, fatto dopo
-    cx, cy = 0.245 * k, 0.485 * k
-    p.tratto(tondo(cx, cy, 0.046 * k, 0.040 * k, da=0.5, a=0.5 + 2.15 * math.pi), 'arancio', lw * 0.75, volte=2)
-    p.tratto(tondo(cx + 3, cy + 2, 0.011 * k, n=8), 'arancio', lw * 1.1, volte=2)
+    # un occhio solo, fatto dopo e calcato forte: riempie la testa
+    cx, cy = 0.245 * k, 0.520 * k
+    for v in (1, -1):
+        p.tratto(curva([(cx - 0.088 * k, cy), (cx - 0.045 * k, cy - v * 0.050 * k), (cx, cy - v * 0.064 * k), (cx + 0.048 * k, cy - v * 0.048 * k), (cx + 0.088 * k, cy)]), 'arancio', lw * 0.85, volte=3)
+    p.tratto(tondo(cx, cy, 0.036 * k, da=0.5, a=0.5 + 2.15 * math.pi), 'arancio', lw * 0.8, volte=3)
+    p.tratto(tondo(cx, cy, 0.009 * k, n=8), 'arancio', lw * 1.3, volte=3)
     im = p.finisci().resize((W // 2, H // 2), Image.LANCZOS)
     salva(sbava(im, COLORI['arancio']), 'contorno_arancione.png')
 
