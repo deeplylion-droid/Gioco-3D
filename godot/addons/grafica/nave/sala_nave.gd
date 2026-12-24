@@ -39,6 +39,8 @@ var _spruzzi: MultiMeshInstance3D
 var _nebbie: Array[FogVolume] = []
 var _giu := Vector3.ZERO
 var _tocco := 0.0
+var _fogli: Array[MeshInstance3D] = []
+var _chiusi := false
 var _fossa: LeiSbuca
 
 
@@ -133,6 +135,13 @@ func _oblo() -> void:
 	vetri.name = "VetriAppannati"
 	vetri.mat = m
 	add_child(vetri)
+	# Il soffitto e le pareti alte sono fogli a una faccia sola: la luce del lampo li attraversava da fuori, e la sala
+	# restava tagliata da una diagonale (collaudo del 24 dicembre). Finché c'è il lampo fanno ombra
+	# dalle due facce, ed entra solo dalla cupola e dagli oblò; la luna in calma resta quella tarata.
+	for nome in ["sala_soffitto", "sala_pareti_alte"]:
+		var p := sala.find_child(nome, true, false) as MeshInstance3D
+		if p:
+			_fogli.append(p)
 	# I muri hanno i fori veri: senza l'ombra dei vetri il lampo radente stampa i dischi sul pavimento.
 	o.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 
@@ -304,6 +313,11 @@ func _process(delta: float) -> void:
 			_fossa.in_vista_t = 0.0
 		else:
 			_fossa = null
+	var lampeggia: bool = Nave.lampo_adesso > 0.003
+	if lampeggia != _chiusi:
+		_chiusi = lampeggia
+		for p in _fogli:
+			p.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_DOUBLE_SIDED if lampeggia else GeometryInstance3D.SHADOW_CASTING_SETTING_ON
 	var piove := Nave.pioggia_dentro and Nave.pioggia > 0.0
 	_pioggia.visible = piove
 	_cerchi.visible = piove
