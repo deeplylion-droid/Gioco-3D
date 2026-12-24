@@ -84,6 +84,7 @@ var _prima_ferro: Array = []
 var _prima_vetro: Array = []
 var _vestita := false
 var _luna_prima: Array = []
+var _luna_tempesta := 0.0
 
 var _t := 0.0          # dentro il respiro (s)
 var _dura := RIPOSO    # quanto dura questo respiro
@@ -137,7 +138,7 @@ func _luna_nostra() -> void:
 	if not _luna_prima.is_empty() or _luna == null:
 		return
 	_luna_prima = [_luna.global_basis, _luna.light_energy, _luna.light_color, _luna.light_angular_distance,
-			_luna.shadow_opacity, _luna.light_volumetric_fog_energy]
+			_luna.shadow_opacity, _luna.light_volumetric_fog_energy, _luna.visible]
 	# la ragnatela deve leggersi anche senza lampo: ombra piena, bordo morbido solo da lontano
 	_luna.light_angular_distance = 0.15
 	_luna.shadow_opacity = 1.0
@@ -165,6 +166,10 @@ func _process(delta: float) -> void:
 	if _luna == null:
 		return
 	_luna_nostra()
+	if _tempesta and &"energia_luna" in _tempesta and float(_tempesta.get(&"energia_luna")) > 0.0:
+		# (una luna sola: nella sala è questa, la direzionale della Tempesta resta per i lampi; accordo con luce)
+		_luna_tempesta = float(_tempesta.get(&"energia_luna"))
+		_tempesta.set(&"energia_luna", 0.0)
 	delta *= Nave.ritmo
 	if GameState.luci == GameState.Luci.BLACKOUT:
 		_vesti()
@@ -510,6 +515,9 @@ func _rimetti() -> void:
 		_luna.light_angular_distance = _luna_prima[3]
 		_luna.shadow_opacity = _luna_prima[4]
 		_luna.light_volumetric_fog_energy = _luna_prima[5]
+		_luna.visible = _luna_prima[6]
+		if _tempesta and _luna_tempesta > 0.0:
+			_tempesta.set(&"energia_luna", _luna_tempesta)
 		_luna_prima.clear()
 
 

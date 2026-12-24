@@ -33,6 +33,9 @@ uniform sampler2D base_albedo : source_color, filter_linear_mipmap_anisotropic, 
 uniform sampler2D base_normal : hint_normal, filter_linear_mipmap_anisotropic, repeat_enable;
 uniform sampler2D base_rough : hint_roughness_g, filter_linear_mipmap_anisotropic, repeat_enable;
 uniform bool pannelli = true;
+// quote (nel mondo, m) dei pavimenti di questa mesh: l'altezza di zoccolo, colature e tubi si misura dal più alto che
+// sta sotto il punto. Quattro valori, ripetuti se sono meno. Tutti a 0 (di serie): l'altezza è quella del mondo, come prima
+instance uniform vec4 piani = vec4(0.0);
 
 varying vec3 pos_mondo;
 varying vec3 norm_mondo;
@@ -58,7 +61,13 @@ float rum3(vec3 p) {
 void fragment() {
 	vec2 uv = UV + sposta_uv;
 	vec3 p = pos_mondo;
-	float altezza = p.y;
+	// (5 cm di tolleranza: il pavimento stesso sta sul suo piano)
+	vec4 sotto = mix(vec4(-1e4), piani, lessThanEqual(piani, vec4(p.y + 0.05)));
+	float piano = max(max(sotto.x, sotto.y), max(sotto.z, sotto.w));
+	if (piano < -9e3) {
+		piano = min(min(piani.x, piani.y), min(piani.z, piani.w));
+	}
+	float altezza = p.y - piano;
 	// --- dove si scrosta
 	float n_det = rum3(p * 0.9);
 	float n_big = rum3(p * 0.18 + 13.1);
