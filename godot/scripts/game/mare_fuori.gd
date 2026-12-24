@@ -427,6 +427,38 @@ func _muovi_cose(d: float) -> void:
 	affonda(nome, _s + randf_range(5.0, 9.0), -1.0 if _cosa_i % 2 == 0 else 1.0, randf_range(1.8, 3.2), 8.5)
 
 
+## La miccia: sotto il pelo del canale un punto rosa a [param s] metri di strada, con la sua scia ([param quanto] 0-1). Il
+## materiale dell'acqua lo fa la squadra acqua (parametro "miccia"); finché non c'è, una striscia sopra il pelo.
+var _striscia: MeshInstance3D
+
+
+func accendi_miccia(s: float, quanto: float) -> void:
+	if _striscia == null:
+		_striscia = MeshInstance3D.new()
+		_striscia.name = "Miccia"
+		var m := ShaderMaterial.new()
+		m.shader = load(DIR + "miccia.gdshader")
+		_striscia.material_override = m
+		_striscia.mesh = ArrayMesh.new()
+		_striscia.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		_striscia.set_meta(&"voluto", "la luce di lei sotto il pelo del canale")
+		sala.add_child(_striscia)
+	_striscia.visible = quanto > 0.001
+	if quanto <= 0.001:
+		return
+	var st := _nuova()
+	var n := 16
+	for k in n:
+		var a := maxf(s - 9.0 + 11.0 * float(k) / n, 0.0)
+		var b := maxf(s - 9.0 + 11.0 * float(k + 1) / n, 0.0)
+		for x in [[a, -1.0, k], [b, 1.0, k + 1], [b, -1.0, k + 1], [a, -1.0, k], [a, 1.0, k], [b, 1.0, k + 1]]:
+			st.set_uv(Vector2(float(x[1]) * 0.5 + 0.5, float(x[2]) / n))
+			st.set_normal(Vector3.UP)
+			st.add_vertex(sala._al(sala.punto(x[0]), sala.destra(x[0]), Vector2(float(x[1]) * (sala.canale - 0.02), sala.acqua + 0.008)))
+	_striscia.mesh = st.commit()
+	(_striscia.material_override as ShaderMaterial).set_shader_parameter(&"quanto", quanto)
+
+
 func _process(_d: float) -> void:
 	var cam := get_viewport().get_camera_3d()
 	if cam == null or sala == null:
@@ -504,6 +536,11 @@ static func _costola(sala: SalaSottomarino, st: SurfaceTool, s: float, largo: fl
 	var r := sala.destra(s)
 	var d := sala.direzione(s)
 	var giro := _giro(sala)
+	# (sopra la bocca di una galleria la costola parte dall'architrave, non dal pavimento)
+	for lato: float in [-1.0, 1.0]:
+		var ap := float(sala._lato(s, lato)["apertura"])
+		if ap > 0.0:
+			giro[0 if lato < 0.0 else giro.size() - 1][0].y = sala.piano + ap + 0.02
 	var pt := func(i: int, dentro: float, lungo: float) -> Vector3:
 		var v: Vector2 = giro[i][0]
 		var n: Vector2 = giro[i][1]

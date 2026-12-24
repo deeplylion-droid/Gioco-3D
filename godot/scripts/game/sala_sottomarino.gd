@@ -143,6 +143,8 @@ static var vetrate: Array = [[33.5, 64.5], [168.5, 200.5], [222.5, 239.5], [393.
 static var vetrate_piene: Array = [[188.5, 191.5, 1.0], [492.5, 495.5, 1.0]]
 ## Quanto è alto il parapetto pieno sotto il vetro (m).
 const PARAPETTO := 0.8
+## La fessura di vetro nella galleria bassa dell'abisso: da che altezza a che altezza (m).
+const FESSURA := Vector2(0.55, 1.12)
 var mare: MareFuori
 
 var dati := {}
@@ -464,6 +466,7 @@ func _passi() -> Array:
 	out.append(_nebbia_viola)
 	for i in bambini_finale.size():
 		out.append(_bambino_finale.bind(i))
+	out.append(_partitura_crea)
 	return out
 
 
@@ -841,7 +844,7 @@ func _muro_o_vetro(st: Dictionary, a: Array, m: float, q: Array, verso: Vector3)
 		_quad(st["vetro"], q, verso)
 		return
 	# il muro: pieno fino al parapetto, con la sua cimasa, poi il vetro
-	var h := piano + PARAPETTO
+	var h := piano + _parapetto(m, lato)
 	var alto := [q[0], q[1], q[2], q[3]]
 	var basso := [q[0], q[1], q[2], q[3]]
 	for i in 4:
@@ -860,6 +863,16 @@ func _muro_o_vetro(st: Dictionary, a: Array, m: float, q: Array, verso: Vector3)
 		_quad(st["graniglia"], [orlo[0] + vn * 0.08, orlo[1] + vn * 0.08, orlo[1] - vn, orlo[0] - vn], Vector3.UP)
 		var su := Vector3.UP * 0.05
 		_quad(st["graniglia"], [orlo[0] + vn * 0.08, orlo[1] + vn * 0.08, orlo[1] + vn * 0.08 - su, orlo[0] + vn * 0.08 - su], verso)
+
+
+## Quanto è alto il pieno sotto il vetro: [constant PARAPETTO], o fin sopra il tetto della galleria di servizio che ci sta
+## dietro.
+func _parapetto(m: float, lato: float) -> float:
+	for o in ostacoli:
+		if o["tipo"] == "galleria" and float(o["lato"]) == lato and m > float(o["s"]) - GALLERIA_BOCCA - 0.6 \
+				and m < float(o["s"]) + float(o["lungo"]) + GALLERIA_BOCCA + 0.6:
+			return GALLERIA_ALTA + 0.25
+	return PARAPETTO
 
 
 ## Il sotto del tunnel visto da fuori (dagli altri rami): una pancia liscia sotto le banchine e il canale.
@@ -1726,11 +1739,45 @@ func _finale() -> void:
 				_metti_lei(get_process_delta_time()), lei_s, arrivo, (arrivo - lei_s) / velocita_rincorsa)
 			await tw.finished
 		_fase("schianto")
+		_avvia_partitura()
 		lei_tunnel.schianto(oblo, -direzione(lunghezza()))
 		lei_tunnel.schianto_contro.connect(func(): Audio.suona(&"cancello_fine", oblo, 2.0, 0.6), CONNECT_ONE_SHOT)
 		get_tree().create_timer(2.6, false).timeout.connect(_dopo_lo_schianto)
 	else:
+		_avvia_partitura()
 		_dopo_lo_schianto()
+
+
+## La partitura del finale (squadra tunnel, build di stupore), al posto di quello che seguiva lo schianto. Vero: il finale
+## del 15 novembre, come nella 0.6.1.
+static var finale_050 := false
+var partitura: PartituraFinale
+
+
+func _avvia_partitura() -> void:
+	var pl := GameState.player
+	if finale_050 or partitura == null or not finale_bambini or _bambini_finale.is_empty() or pl == null \
+			or not is_instance_valid(pl) or not _in_camera(pl.global_position):
+		return
+	partitura.finita.connect(func(): _fine_partitura(), CONNECT_ONE_SHOT)
+	partitura.comincia()
+
+
+func _partitura_crea() -> void:
+	partitura = PartituraFinale.new()
+	partitura.name = "PartituraFinale"
+	partitura.sala = self
+	add_child(partitura)
+
+
+## Sotto il nero della partitura la camera torna al giocatore, e il capitolo è finito.
+func _fine_partitura() -> void:
+	if is_instance_valid(_cam_finale):
+		var pl := GameState.player
+		if pl and is_instance_valid(pl) and pl.camera:
+			pl.camera.make_current()
+		_cam_finale.queue_free()
+	fine_demo.emit()
 
 
 @export_group("Finale")
@@ -1886,6 +1933,8 @@ func _fase(f: String) -> void:
 ## quando lei è già sparita e il canto è spento.
 func _dopo_lo_schianto() -> void:
 	var pl := GameState.player
+	if not finale_050 and partitura and partitura.in_corso:
+		return                     # (tutto il resto è la partitura: PartituraFinale)
 	if not finale_bambini or _bambini_finale.is_empty() or pl == null or not is_instance_valid(pl) \
 			or not _in_camera(pl.global_position):
 		_nero()
@@ -2353,6 +2402,10 @@ func _lei_crea() -> void:
 	lei_tunnel.getto_litri = getto_in_faccia
 	lei_tunnel.vicina = distanza_morsi
 	lei_tunnel.getto_in_faccia.connect(respingi)
+	scene = SceneTunnel.new()
+	scene.name = "SceneTunnel"
+	scene.sala = self
+	add_child(scene)
 	effetti = EffettiInseguimento.su(self)
 
 
@@ -2681,12 +2734,22 @@ var _curva_passata := false
 ## Il tunnel entra nel gioco: lei aspetta nella presa che il giocatore la guardi.
 func attiva_tunnel() -> void:
 	attivo = true
+	ripartito = false
+
+
+## Le scene di lei fuori dal vetro ([SceneTunnel]).
+var scene: SceneTunnel
+## Vero dopo una ripartenza da un checkpoint del tunnel: niente entrata dal vetro, lei c'è già.
+var ripartito := false
 
 
 ## Si riparte dal checkpoint a [param s]: il serbatoio pieno, lei [member distanza_max] metri dietro (dal primo
 ## checkpoint, all'ingresso, riemerge di nuovo dalla presa dopo 2 s).
 func riparti_da(s: float) -> void:
 	attivo = true
+	ripartito = true
+	if scene:
+		scene.azzera()
 	_curva_passata = s > PRIMA_CURVA
 	_s_bersaglio = s
 	# (il serbatoio pieno quando il giocatore è rimesso al checkpoint: la ripartenza rimette anche lo zaino com'era)
@@ -2711,6 +2774,8 @@ func _guarda_la_presa() -> void:
 	_s_bersaglio = float(pr[0])
 	if absf(float(pr[1])) > muro + 0.5:
 		return
+	if scene and (scene.occupata() or scene.aspetta_il_vetro()):
+		return                     # (la prima volta lei è fuori dal vetro: riemerge dopo la miccia)
 	if _s_bersaglio > RIEMERGE_COMUNQUE:
 		riemergi()
 		return
@@ -2880,6 +2945,9 @@ func _galleria(o: Dictionary) -> void:
 	nodo.name = "Galleria_%d" % int(o["s"])
 	add_child(nodo)
 	var st := {"mosaico": SurfaceTool.new(), "graniglia": SurfaceTool.new()}
+	if not vetrate.is_empty():
+		st["vetro"] = SurfaceTool.new()
+		st["guscio"] = SurfaceTool.new()
 	for k in st:
 		(st[k] as SurfaceTool).begin(Mesh.PRIMITIVE_TRIANGLES)
 	var facce := PackedVector3Array()
@@ -2925,9 +2993,28 @@ func _galleria(o: Dictionary) -> void:
 		var m := (s + t) * 0.5
 		if m > bocca_a + GALLERIA_SMUSSO and m < bocca_b - GALLERIA_SMUSSO:
 			pezzi.append([[_al(pa, ra, Vector2(u1, y0)), _al(pb, rb, Vector2(u1, y0)), _al(pb, rb, Vector2(u1, y1)), _al(pa, ra, Vector2(u1, y1))], "mosaico", ra])
-		for pz in pezzi:
-			_quad(st[pz[1]], pz[0], pz[2])
+		for i_pz in pezzi.size():
+			var pz: Array = pezzi[i_pz]
 			_facce_quad(facce, pz[0])
+			if i_pz == 2 and di_vetro(m) and m > bocca_a + 0.4 and m < bocca_b - 0.4:
+				# la fessura di vetro sul mare, all'altezza degli occhi di chi va carponi, lunga quanto la galleria
+				var ys := [0.0, FESSURA.x, FESSURA.y, GALLERIA_ALTA]
+				for k in 3:
+					_quad(st["vetro" if k == 1 else "mosaico"], [_al(pa, ra, Vector2(u2, y0 + ys[k])), _al(pb, rb, Vector2(u2, y0 + ys[k])),
+							_al(pb, rb, Vector2(u2, y0 + ys[k + 1])), _al(pa, ra, Vector2(u2, y0 + ys[k + 1]))], -ra)
+				for k in [1, 2]:
+					# (il davanzale e l'architrave, spessi quanto il muro di fuori)
+					_quad(st["graniglia"], [_al(pa, ra, Vector2(u2, y0 + ys[k])), _al(pb, rb, Vector2(u2, y0 + ys[k])),
+							_al(pb, rb, Vector2(u2 + 0.16, y0 + ys[k])), _al(pa, ra, Vector2(u2 + 0.16, y0 + ys[k]))], Vector3.UP if k == 1 else Vector3.DOWN)
+				continue
+			_quad(st[pz[1]], pz[0], pz[2])
+		if st.has("guscio"):
+			# la galleria vista da fuori: il tetto e il muro esterno (con la sua fessura)
+			var yt := y1 + 0.16
+			_quad(st["guscio"], [_al(pa, ra, Vector2(u0, yt)), _al(pb, rb, Vector2(u0, yt)), _al(pb, rb, Vector2(u2 + 0.16, yt)), _al(pa, ra, Vector2(u2 + 0.16, yt))], Vector3.UP)
+			var tagli_y: Array = [[y0 - 0.3, y0 + FESSURA.x], [y0 + FESSURA.y, yt]] if di_vetro(m) else [[y0 - 0.3, yt]]
+			for ty in tagli_y:
+				_quad(st["guscio"], [_al(pa, ra, Vector2(u2 + 0.16, ty[0])), _al(pb, rb, Vector2(u2 + 0.16, ty[0])), _al(pb, rb, Vector2(u2 + 0.16, ty[1])), _al(pa, ra, Vector2(u2 + 0.16, ty[1]))], ra)
 		s = t
 	# le teste della galleria (in fondo alle bocche) e gli stipiti nello spessore del muro
 	for sc: float in [s0, s1]:
@@ -2956,7 +3043,15 @@ func _galleria(o: Dictionary) -> void:
 		var mi := MeshInstance3D.new()
 		mi.name = "struttura_" + k     # (architettura per il controllo di posizionamento: muri e pavimenti)
 		mi.mesh = (st[k] as SurfaceTool).commit()
+		if mi.mesh.get_surface_count() == 0:
+			mi.free()
+			continue
 		mi.material_override = mat_mosaico if k == "mosaico" else mat_graniglia
+		if k in ["vetro", "guscio"]:
+			mi.material_override = MareFuori.materiale(k)
+			mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+			mi.gi_mode = GeometryInstance3D.GI_MODE_DISABLED
+			mi.set_meta(&"voluto", "vetrata e guscio del tunnel: architettura")
 		nodo.add_child(mi)
 	_corpo(nodo, facce)
 	# la fascia gialla e nera sopra le bocche (sul muro, dal lato del tunnel) e una lampada a gabbia sopra ognuna, poi

@@ -27,7 +27,10 @@ signal schianto_contro
 ## Lo schianto è finito: lei resta premuta sul portello.
 signal schianto_finito
 
-enum Stato { VIA, RIEMERGE, INSEGUE, RITRAE, PRESA, SCHIANTO, CARICA, SCATTO, STACCA }
+enum Stato { VIA, RIEMERGE, INSEGUE, RITRAE, PRESA, SCHIANTO, CARICA, SCATTO, STACCA, FUORI }
+
+## Le clip del tunnel di vetro (tools/blender/medusa_tunnel.py): "tunnel/<nome>".
+const CLIP_TUNNEL := "res://assets/models/medusa/medusa_tunnel.res"
 
 const ANIM := "inseguimento/"
 ## L'origine di lei sopra il pelo dell'acqua (m): le punte dei tentacoli restano sopra il piano delle banchine (0,42 m
@@ -119,6 +122,8 @@ func _ready() -> void:
 		morbidezza = MorbidezzaLei.su(lei)
 	_ap = lei.get_model_instance().find_child("AnimationPlayer", true, false) as AnimationPlayer \
 			if lei.get_model_instance() else null
+	if _ap and ResourceLoader.exists(CLIP_TUNNEL) and not _ap.has_animation_library(&"tunnel"):
+		_ap.add_animation_library(&"tunnel", load(CLIP_TUNNEL) as AnimationLibrary)
 
 
 ## La disegna una volta fuori vista mentre il tunnel si prepara (RiscaldamentoShader.disegna_a_pezzi: un pezzo per
@@ -284,6 +289,48 @@ func prendi() -> void:
 	GameState.kill_player(&"medusa")
 
 
+## Fuori dal vetro, nell'acqua vera (SceneTunnel): lei sta dove la mettono, i nastri galleggiano, l'occhio non ti cerca.
+func fuori(dove: Transform3D, quale: StringName) -> void:
+	stato = Stato.FUORI
+	_t = 0.0
+	global_transform = dove
+	_dir = _orizzontale(dove.basis.z, _dir)
+	lei.visible = true
+	_in_scena(true)
+	_canta(true)
+	lei.segui_con_la_testa(0.0, 0.01)
+	lei.guarda(dove.origin + dove.basis.z * 60.0)
+	if morbidezza:
+		morbidezza.acqua_pianta = Rect2(-1e4, -1e4, 2e4, 2e4)
+		morbidezza.acqua_pelo = 1000.0
+		morbidezza.quanto = 1.0
+		morbidezza.accendi(true)
+	clip(quale, 0.0)
+
+
+func sposta_fuori(dove: Transform3D) -> void:
+	if stato != Stato.FUORI:
+		return
+	global_transform = dove
+	_dir = _orizzontale(dove.basis.z, _dir)
+	lei.guarda(dove.origin + dove.basis.z * 60.0 + Vector3.UP * 4.0)
+
+
+## Una clip del tunnel di vetro (o, se manca, quella che le somiglia di più fra le vecchie).
+func clip(nome: StringName, sfuma := 0.3) -> void:
+	if _ap == null:
+		return
+	if _ap.has_animation(StringName("tunnel/" + nome)):
+		_anim = nome
+		_ap.play(StringName("tunnel/" + nome), sfuma)
+	else:
+		_anima("insegue_aperta", sfuma)
+
+
+func ha_clip(nome: StringName) -> bool:
+	return _ap != null and _ap.has_animation(StringName("tunnel/" + nome))
+
+
 ## Il portello chiuso: arriva lanciata e sbatte la faccia sull'oblò ([param centro_oblo], il centro del vetro dalla
 ## sua parte; [param normale]: la normale del portello verso di lei), i palmi ai lati; poi resta premuta.
 func schianto(centro_oblo: Vector3, normale: Vector3) -> void:
@@ -367,6 +414,7 @@ func via() -> void:
 		lei.remove_meta(CANTO_DIETRO)
 	_canta(true)
 	stato = Stato.VIA
+	lei.guarda(Vector3.INF)
 	lei.visible = false
 	_in_scena(false)
 	if morbidezza:

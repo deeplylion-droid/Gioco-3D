@@ -5,6 +5,8 @@ extends Node
 ## viste=tutte | nomi | un prefisso con l'asterisco (v1*). stati=calma,lampo. preset=alto,basso.
 ## modo=nuovo | ieri (senza vetrate, la 0.6.1). tempo=N: l'orologio della nave (s) per gli scatti (di serie 7).
 ## tutto=1: anche arredi, ostacoli e gommoni (di serie solo i pezzi di tunnel e le lampade attorno alle viste: un minuto).
+## scena=fuori | occhio: una scena di lei (SceneTunnel) dall'inizio, coi tempi in secondi: tempi=2,5,9; passo=3.2: il giocatore
+##   cammina a tanti m/s (0 fermo); viste non serve. File: scena_<nome>_<tempo>.jpg
 ## maschera=1: in più, per ogni vista, <nome>_maschera.png, bianco dove si vede il fuori (per misura_mare.py).
 
 ## [s, di lato (m, destra positiva), altezza occhi sul piano, s guardata, di lato, altezza guardata, campo]
@@ -72,7 +74,12 @@ func _run() -> void:
 			if q == "tutte" or k.match(q):
 				nomi.append(k)
 				break
+	if o.has("scena"):
+		nomi = [{"fuori": "v1_cartolina", "occhio": "v4_curva"}[o["scena"]]]
 	await _carica(nomi, o.get("tutto", "0") == "1")
+	if o.has("scena"):
+		await _scena(o["scena"], String(o.get("tempi", "2,4,7,10,13,15")).split_floats(","), float(o.get("passo", "1.5")), cartella)
+		return
 	Nave.attiva = true
 	Nave.ferma(float(o.get("tempo", "7")))
 	if sala.mare:
@@ -107,6 +114,51 @@ func _run() -> void:
 
 
 var _lampo_ora := 0.0
+
+
+## Una scena di lei fuori dal vetro, dagli occhi di chi cammina.
+func _scena(quale: String, tempi: PackedFloat64Array, passo: float, cartella: String) -> void:
+	Nave.attiva = true
+	var carponi := quale == "occhio"
+	var s := 429.2 if carponi else 35.4
+	var u := -7.35 if carponi else -4.9
+	var alto := 0.86 if carponi else 1.62
+	sala.set_process(false)
+	sala.attivo = true
+	sala._s_bersaglio = s
+	sala.lei_stato = SalaSottomarino.Lei.VIA
+	giocatore.process_mode = Node.PROCESS_MODE_DISABLED
+	var t := 0.0
+	cam.fov = 75.0
+	for q in tempi:
+		while t < q:
+			var dt := get_process_delta_time()
+			t += dt
+			s += passo * dt
+			sala._s_bersaglio = s
+			var p := sala._al(sala.punto(s), sala.destra(s), Vector2(u, sala.piano + alto))
+			giocatore.global_position = p - Vector3(0, 1.6 if not carponi else 0.9, 0)
+			var mira := sala._al(sala.punto(s + 5.0), sala.destra(s + 5.0), Vector2(5.0, sala.piano + 2.6))
+			var lt := sala.lei_tunnel
+			if carponi:
+				var fu := SceneTunnel.OCCHIO_DOVE
+				mira = sala._al(sala.punto(fu), sala.destra(fu), Vector2(-14.0, sala.piano + 1.0))
+			elif lt.stato == LeiTunnel.Stato.FUORI:
+				mira = lt.global_position + Vector3.UP * 2.4 + sala.direzione(s) * 1.0
+			elif sala.scene.fase == &"miccia" or t > 14.0:
+				mira = sala._al(sala.punto(s - 12.0), sala.destra(s - 12.0), Vector2(0.0, sala.piano + 0.6))
+			cam.look_at_from_position(p, mira)
+			Engine.time_scale = 6.0 if q - t > 0.5 else 2.0
+			await get_tree().process_frame
+		Engine.time_scale = 0.001
+		for i in 4:
+			await get_tree().process_frame
+		await RenderingServer.frame_post_draw
+		var f := "scena_%s_%04.1f" % [quale, q]
+		get_viewport().get_texture().get_image().save_jpg(cartella.path_join(f + ".jpg"), 0.93)
+		print("salvato ", f, " fase ", sala.scene.fase, " s ", snappedf(s, 0.1))
+	print("SCATTI: finito")
+	get_tree().quit()
 
 
 func _lampo(v: float) -> void:
@@ -167,7 +219,7 @@ func _costruisci_attorno(nomi: Array) -> void:
 		return false
 	sala._coda = sala._passi()
 	var tieni := [&"_pezzo", &"_pezzo_sezioni", &"_pezzo_fine", &"_mare_fuori", &"_luci", &"_lampada_gabbia", &"_oblo", &"_nebbia_viola",
-			&"_testa", &"_abisso_lampade", &"_abisso_lucine", &"_palombaro"]
+			&"_testa", &"_abisso_lampade", &"_abisso_lucine", &"_palombaro", &"_lei_crea", &"_galleria"]
 	while not sala._coda.is_empty():
 		var c: Callable = sala._coda.pop_front()
 		var m := c.get_method()
@@ -176,6 +228,8 @@ func _costruisci_attorno(nomi: Array) -> void:
 			if m == &"_pezzo" and not vicino.call(a[0], a[1]):
 				continue
 			if m in [&"_lampada_gabbia", &"_oblo"] and not vicino.call(a[1], a[1]):
+				continue
+			if m == &"_galleria" and not vicino.call(float(a[0]["s"]), float(a[0]["s"])):
 				continue
 			if m == &"_palombaro" and not vicino.call(190.0, 190.0):
 				continue
