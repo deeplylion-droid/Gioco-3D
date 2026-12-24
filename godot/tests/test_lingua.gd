@@ -18,7 +18,7 @@ const SCENE := ["res://scenes"]
 const SPOT := "res://scenes/spot/spot_inquadrature.json"
 ## Nomi e sigle che restano uguali in tutte le lingue (a schermo non sono traduzioni del CSV).
 ## Il contatore degli FPS (F3) è uno strumento di prova, in italiano.
-const SALTA := ["fps_counter.gd", "bilancio.gd"]
+const SALTA := ["fps_counter.gd", "bilancio.gd", "banco_spaventi.gd"]
 const UGUALI := ["VoxelGI", "SDFGI", "FXAA", "AMD FSR 1.0", "AMD FSR 2.2", "MSAA 2×", "MSAA 4×", "MSAA 8×",
 		"Italiano", "English", "Ctrl", "Alt", "Esc", "Tab", "Backspace", "LB", "RB", "LT", "RT", "L3", "R3", "Back",
 		"Start", "CAM 3", "● REC"]
@@ -295,12 +295,12 @@ func _a_schermo() -> void:
 	await _frames(5)
 	var tabs := opz.find_children("*", "TabContainer", true, false)
 	var tc: TabContainer = tabs[0] if not tabs.is_empty() else null
-	check(tc != null and tc.get_tab_count() >= 6, "le opzioni hanno le loro schede (%d)" % (tc.get_tab_count() if tc else 0))
+	check(tc != null and tc.get_tab_count() >= 5, "le opzioni hanno le loro schede (%d)" % (tc.get_tab_count() if tc else 0))
 	if tc:
 		var titoli := []
 		for i in tc.get_tab_count():
 			titoli.append(tc.get_tab_title(i))
-		check("Display" in titoli and "Audio" in titoli and "Brightness" in titoli, "i titoli delle schede in inglese", titoli)
+		check("Image" in titoli and "Audio" in titoli and "Comfort" in titoli, "i titoli delle schede in inglese", titoli)
 		for i in tc.get_tab_count():
 			tc.current_tab = i
 			await _frames(2)

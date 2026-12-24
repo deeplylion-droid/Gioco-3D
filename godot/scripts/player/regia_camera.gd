@@ -34,6 +34,10 @@ const MAX_GRADI := 6.0
 const MAX_METRI := 0.12
 
 static var attiva: RegiaCamera
+## Lo strato del corpo (squadra mani, CameraCorpo): partenza e arresto, passo di lato, il chinarsi dei gesti. Nello spazio
+## della testa; si somma sotto i colpi.
+static var corpo := Transform3D.IDENTITY
+var _scritta := Transform3D.IDENTITY
 
 var _rot := Vector3.ZERO        # i colpi: gradi (x su e giù, y di lato, z rollio) e velocità
 var _rot_v := Vector3.ZERO
@@ -241,12 +245,16 @@ func _metti(cam: Camera3D) -> void:
 	var rollio := 0.0
 	if _onda.y > 0.0:
 		rollio = _onda.x * sin(PI * smoothstep(0.0, 1.0, _onda.z / _onda.y))
-	var serve := not _scene.is_empty() or _rot != Vector3.ZERO or _pos != Vector3.ZERO or gradi != 0.0 or rollio != 0.0
+	var serve := not _scene.is_empty() or _rot != Vector3.ZERO or _pos != Vector3.ZERO or gradi != 0.0 or rollio != 0.0 or corpo != Transform3D.IDENTITY
 	if not serve and not _messa:
+		return
+	if not serve and not cam.transform.is_equal_approx(_scritta) and _campi.is_empty():
+		_messa = false          # (una scena vecchia ha già preso la camera scrivendoci sopra: non le si toglie)
 		return
 	var base := float(Grafica.valore("fov"))
 	var r := _rot + Vector3(0.0, 0.0, rollio)
-	cam.transform = Transform3D(Basis.from_euler(Vector3(deg_to_rad(r.x), deg_to_rad(r.y), deg_to_rad(r.z))), _pos)
+	cam.transform = corpo * Transform3D(Basis.from_euler(Vector3(deg_to_rad(r.x), deg_to_rad(r.y), deg_to_rad(r.z))), _pos)
+	_scritta = cam.transform
 	var fov := clampf(base + gradi, 20.0, 110.0)
 	for k in _scene:
 		var s: Dictionary = _scene[k]

@@ -19,5 +19,7 @@ func _run() -> void:
 	if look == null:
 		push_error("manca LuciTecnici in tecnici.tscn")
 	else:
+		var tolti := Superfici.per_cottura(scena)   # VoxelGI legge gli ShaderMaterial come bianchi
 		look.cuoci_gi()
+		Superfici.fine_cottura(tolti)
 	get_tree().quit()

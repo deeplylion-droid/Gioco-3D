@@ -27,7 +27,15 @@ signal urta
 const MODELLO := "res://assets/models/mascotte/mostro_squalo_A_fiume.glb"
 const SHADER_BOCCA := preload("res://shaders/creature/bocca_squalo.gdshader")
 const SHADER_DENTI := preload("res://shaders/creature/denti_squalo.gdshader")
+const SHADER_SCIA_LUCE := preload("res://shaders/creature/scia_squalo_luce.gdshader")
 const SHADER_SCIA := preload("res://shaders/creature/scia_squalo.gdshader")
+## Le pose del bagnino per gli arrivi della squadra fiume ([method posa]; squalo_fiume.py, visione «bambini e squalo», 8): in piedi
+## con l'acqua alle ginocchia e la testa piegata, di spalle che si volta, a braccia aperte, la mano sul bordo della ciambella, le
+## unghie in cima alla chiusa. Dove cadono gli artigli è nel JSON ("mano").
+const POSE := {&"in_piedi": &"fiume_in_piedi", &"voltato": &"fiume_voltato", &"braccia_aperte": &"fiume_braccia_aperte",
+		&"mano": &"fiume_mano", &"unghie": &"fiume_unghie"}
+const SHADER_PALPEBRA := preload("res://shaders/creature/palpebra.gdshader")
+const FIRMA := preload("res://assets/models/mascotte/firma_squalo.png")
 const ANIM_NUOTA := &"fiume_nuota"
 const ANIM_EMERGE := &"fiume_emerge"
 const ANIM_ATTACCO := &"fiume_attacco"
@@ -41,6 +49,12 @@ const AFFONDO := 0.9
 enum Stato { ASSENTE, SEGUE, CARICA, ATTACCO, RESPINTO, MORSO, URTO }
 
 @export var abilitato := true
+## La schiuma della scia riceve la luce che c'è (vero) o ha luce propria, com'era fino alla 0.6.1 (falso).
+@export var schiuma_illuminata := true
+## I due baffi di schiuma a V dietro la pinna (com'era fino alla 0.6.1): sembravano ali di carta. Falso: solo l'acqua rotta alla pinna.
+@export var baffi_di_schiuma := false
+## Le branchie accese dal fiato, col rosa di lei: la sua firma sotto l'acqua nera.
+@export var branchie := true
 ## Se spento non morde: arriva, urta la ciambella e la fa girare.
 @export var letale := true
 @export_group("Distanze e velocità")
@@ -94,6 +108,9 @@ var _muso: WaterHitbox
 var _scia: MeshInstance3D
 ## 0 mentre segue, 1 mentre attacca (sfumato in 0,15 s): niente baffi, l'anello intorno alla testa
 var _scia_attacco := 0.0
+var _pelle_mat: ShaderMaterial
+var _palpebra: ShaderMaterial
+var _respiro := 0.0
 var _cam_da := Transform3D.IDENTITY
 var _cam_locale := Transform3D.IDENTITY
 var _cam: Camera3D
@@ -232,6 +249,28 @@ func _physics_process(delta: float) -> void:
 	_metti()
 
 
+## Le branchie a tempo col fiato: un respiro ogni 2,2 s mentre segue, più corto quando accelera.
+func _process(delta: float) -> void:
+	if _pelle_mat == null or squalo == null or not squalo.visible:
+		return
+	_respiro += delta / (2.2 if stato == Stato.SEGUE or stato == Stato.ASSENTE else 0.9)
+	var k := pow(0.5 - 0.5 * cos(TAU * _respiro), 2.0)
+	_pelle_mat.set_shader_parameter(&"firma_accesa", k if branchie else 0.0)
+	_palpebra.set_shader_parameter(&"chiusa", smoothstep(0.0, 0.12, _t) if stato == Stato.MORSO else 0.0)
+
+
+## Mette lo squalo in una posa di [constant POSE] (per gli arrivi e la chiusa: lo sposta chi chiama, muovendo [member squalo]; l'origine
+## è sul pelo dell'acqua e lui guarda verso +Z). Falso se il modello non ce l'ha.
+func posa(nome: StringName, fusione := 0.0) -> bool:
+	var a: StringName = POSE.get(nome, nome)
+	if _anim == null or not _anim.has_animation(a):
+		return false
+	_anim.get_animation(a).loop_mode = Animation.LOOP_LINEAR
+	_anim.play(a, fusione)
+	squalo.visible = true
+	return true
+
+
 func _cambia(s: Stato) -> void:
 	stato = s
 	_t = 0.0
@@ -251,7 +290,7 @@ func _metti() -> void:
 	_scia.visible = vis and squalo.visible
 	var mat := _scia.material_override as ShaderMaterial
 	mat.set_shader_parameter(&"forza", clampf(1.0 - _affondo / 0.35, 0.0, 1.0))
-	mat.set_shader_parameter(&"baffi", 1.0 - _scia_attacco)
+	mat.set_shader_parameter(&"baffi", (1.0 - _scia_attacco) if baffi_di_schiuma else 0.0)
 	mat.set_shader_parameter(&"collare", 1.0 - _scia_attacco)
 	mat.set_shader_parameter(&"testa", ANELLO_TESTA_FORZA * _scia_attacco)
 
@@ -397,12 +436,29 @@ func _crea() -> void:
 	mat_denti.shader = SHADER_DENTI
 	# (il GLB del fiume non porta le texture: la pelle prende i materiali del modello col rig, una copia sola delle texture)
 	var della_pelle := _materiali_del_rig()
+	_palpebra = ShaderMaterial.new()
+	_palpebra.shader = SHADER_PALPEBRA
+	var pelle := della_pelle.get("mostro_squalo_A") as BaseMaterial3D
+	if pelle and FirmaLuce.attive:
+		var f := FirmaLuce.new()
+		f.colore = Color(1.0, 0.18, 0.66)
+		f.energia = 7.0      # (si vede attraverso l'acqua nera)
+		f.quota_vicino = 0.8
+		f.bagnato = 1.0
+		f.bagnato_scuro = 0.7
+		_pelle_mat = f.materiale(pelle, FIRMA)
+		_pelle_mat.set_shader_parameter(&"firma_accesa", 0.0)
+		f.free()
 	for mi in squalo.find_children("*", "MeshInstance3D", true, false):
 		var m := (mi as MeshInstance3D).mesh
 		for i in m.get_surface_count():
 			var sm := m.surface_get_material(i)
 			if sm and della_pelle.has(sm.resource_name):
 				(mi as MeshInstance3D).set_surface_override_material(i, della_pelle[sm.resource_name])
+			if sm and _pelle_mat and sm.resource_name == "mostro_squalo_A":
+				(mi as MeshInstance3D).set_surface_override_material(i, _pelle_mat)
+			elif sm and sm.resource_name.begins_with("palpebra"):
+				(mi as MeshInstance3D).set_surface_override_material(i, _palpebra)
 			if sm and (sm.resource_name.begins_with("bocca_interno") or sm.resource_name.begins_with("gengiva")):
 				(mi as MeshInstance3D).set_surface_override_material(i, mat)
 			elif sm and sm.resource_name.begins_with("denti"):
@@ -422,7 +478,7 @@ func _crea() -> void:
 	_scia.name = "Scia"
 	_scia.mesh = _mesh_scia()
 	var ms := ShaderMaterial.new()
-	ms.shader = SHADER_SCIA
+	ms.shader = SHADER_SCIA_LUCE if schiuma_illuminata else SHADER_SCIA
 	# (dopo l'acqua del fiume, che è trasparente e scrive la profondità: se no da più di 3-4 m l'acqua, ordinata dopo,
 	# ci disegna sopra e la scia sparisce; prova di enigmi del 17 dicembre)
 	ms.render_priority = 1

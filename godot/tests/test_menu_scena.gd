@@ -83,6 +83,10 @@ func _run() -> void:
 	var visto := scena.camera.global_transform.affine_inverse() * _occhio()
 	var alto := occhio.y / get_viewport().get_visible_rect().size.y
 	check(visto.x > 0.0 and visto.x < 0.6 and alto > 0.25 and alto < 0.6, "l'occhio sta a destra delle voci e sopra il pelo (%.2f m, %.2f)" % [visto.x, alto])
+	scena.regia.salta_a(104.1)
+	var prima := scena.suonati
+	await _frames(80)
+	check(scena.suonati - prima == 3 or scena.CATALOGO.SUONI.has(&"tre_colpi"), "bussa tre volte, e si sente (%d)" % (scena.suonati - prima))
 	scena.tocco()
 	await _frames(60 * 5)
 	check(scena.statua.visible and scena.statua.global_transform.is_equal_approx(posto) and scena.regia.fase == MenuRegia.Fase.BASSA,
@@ -94,6 +98,25 @@ func _run() -> void:
 		scena.regia.fermo = 60.0 if i == 0 else scena.regia.fermo
 		await get_tree().process_frame
 	check(scena.regia.fermo == 0.0 and is_equal_approx(scena.livello, MenuRegia.LIVELLO_BASSO), "coi comandi aperti non sale")
+
+	(menu.call(&"sottomenu") as Node).queue_free()
+	menu.set(&"_sottomenu", null)
+	await _frames(2)
+
+	print("Il vetro si rompe")
+	for fretta in [false, true]:
+		var p := PassaggioMenu.rompi(get_tree(), scena)
+		var fatto := [false]
+		p.finito.connect(func(): fatto[0] = true)
+		var n := 0
+		while not fatto[0] and n < 600:
+			if fretta and n == 20:
+				_manda(KEY_SPACE, true)
+				_manda(KEY_SPACE, false)
+			n += 1
+			await get_tree().process_frame
+		check(fatto[0] and (n < 75 if fretta else n > 120 and n < 200), "si affonda in %.1f s%s" % [n / 60.0, " con un tasto" if fretta else ""])
+		p.queue_free()
 
 	print("L'interruttore: messa_in_scena = false è il titolo di prima")
 	menu.queue_free()

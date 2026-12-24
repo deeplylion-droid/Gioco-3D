@@ -304,6 +304,7 @@ func _physics_process(delta: float) -> void:
 		if sbagliato and tratto == imbarco:
 			giri += 1
 			_fatte.clear()
+			ripresa_tratto = null
 			v = velocita
 			# (di nuovo nel tratto d'imbarco: calmo, lo squalo se ne va e torna dopo il primo bivio)
 			if squalo:
@@ -360,6 +361,8 @@ func _porta_giocatore() -> void:
 		# (pendendo, la testa si sposta verso il lato basso: la ciambella gira intorno al suo centro)
 		var testa := (_base_pendente() * Vector3.UP - Vector3.UP) * occhi_seduto if seduto else Vector3.ZERO
 		testa.y = 0.0
+		# (sdraiati la testa sta più indietro, sul bordo)
+		testa -= tratto.direzione(s) * _indietro
 		giocatore.global_position = _ciambella.global_position + Vector3(0.0, 0.05, 0.0) + testa
 		giocatore.velocity = Vector3.ZERO
 		if seduto:
@@ -478,7 +481,64 @@ func in_fermata() -> StringName:
 	return _ferma.id if not _ferma.is_empty() else &""
 
 
+## Ci si sdraia: gli occhi a [param occhi] m dal centro della ciambella e [param indietro] m più indietro.
+func sdraia(occhi: float, indietro: float, secondi := 1.7) -> void:
+	if giocatore:
+		giocatore.siedi(occhi, secondi)
+	_testa_a(indietro, secondi)
+	_pancia(0.4, secondi)
+	spingi(-tratto.direzione(s), 3.0)
+
+
+## Di nuovo seduti.
+func rialza(secondi := 1.8) -> void:
+	if giocatore:
+		giocatore.siedi(occhi_seduto, secondi)
+	_testa_a(0.0, secondi)
+	_pancia(1.0, secondi)
+
+
+## Sdraiandosi la pancia della giacca si appiattisce (se no, dagli occhi, copre tutto).
+func _pancia(alta: float, secondi: float) -> void:
+	var g := gambe.find_child("giacca", true, false) as Node3D if gambe else null
+	if g:
+		var t := create_tween().set_parallel()
+		t.tween_property(g, ^"scale:y", alta, secondi)
+		t.tween_property(g, ^"position:y", 0.2 * (1.0 - alta), secondi)
+
+
+var _indietro := 0.0
+var _tween_testa: Tween
+
+
+func _testa_a(quanto: float, secondi: float) -> void:
+	if _tween_testa:
+		_tween_testa.kill()
+	_tween_testa = create_tween()
+	_tween_testa.tween_property(self, ^"_indietro", quanto, secondi).set_trans(Tween.TRANS_SINE)
+
+
+## Si riparte da un punto del fiume, seduti, senza ricaricare niente (dopo il nero di una scena).
+func ricomincia_da(nome: StringName, metro: float) -> void:
+	tratto = get_node(NodePath(nome)) as TrattoFiume
+	s = metro
+	v = 0.0
+	_avviata = false
+	_giro = 0.0
+	_dir_prima = Vector3.ZERO
+	_fatte.clear()
+	_azzera_dondolio()
+	_pancia(1.0, 0.01)
+	if giocatore:
+		giocatore.siedi(occhi_seduto, 0.01)
+		_indietro = 0.0
+		_porta_giocatore()
+		giocatore.reset_physics_interpolation()
+		giocatore.set_look(_ciambella.global_basis.get_euler().y, 0.0)
+
+
 func _azzera_dondolio() -> void:
+	_indietro = 0.0
 	_pende = Vector2.ZERO
 	_pende_v = Vector2.ZERO
 	_pesi.clear()
@@ -590,6 +650,9 @@ func velocita_ciambella() -> float:
 func puo_attaccare() -> bool:
 	if giocatore == null or arrivato or _nel_nero or not corrente_accesa() or tratto == null or tratto == imbarco:
 		return false
+	# (nella Galleria della nanna c'è lei: la chiusa del bivio 3 è il confine, lo squalo non passa)
+	if tratto.uscita and tratto.lunghezza() > 30.0:
+		return false
 	if tratto.ramo_sbagliato and s > tratto.lunghezza() - calmo_in_fondo_ai_rami:
 		return false
 	if tratto.paratia and s > tratto.lunghezza() - calmo_prima_del_bivio:
@@ -643,7 +706,8 @@ func _su_morso() -> void:
 	_porta_giocatore()
 	if giocatore:
 		giocatore.reset_physics_interpolation()
-		giocatore.set_look(_ciambella.global_basis.get_euler().y + PI, 0.0)
+		# (prima c'era + PI: dopo il nero si ripartiva girati all'indietro)
+		giocatore.set_look(_ciambella.global_basis.get_euler().y, 0.0)
 	await get_tree().create_timer(nero_fermo, false).timeout
 	if not is_inside_tree():
 		return

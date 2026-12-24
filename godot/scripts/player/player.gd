@@ -188,6 +188,13 @@ var occhi_sotto := 0.0
 ## Di quanto la camera è stata alzata (o abbassata, se negativo) per [member occhi_pelo] nell'ultimo aggiornamento (m;
 ## per i test).
 var occhi_alzati := 0.0
+## Il binario dei tubi del Serpentone (BinarioTubo): finché c'è, muove lui il giocatore. Si mette con
+## [method sali_sul_binario]. occhi_binario: dove sta l'occhio rispetto ai piedi (sdraiati, verso l'asse del tubo).
+var binario: BinarioTubo = null
+var occhi_binario := Vector3.ZERO
+var _occhi_binario_prima := Vector3.ZERO
+## Quanto la camera si inclina in curva nei tubi (0-1; 0 con l'oscillazione della camera spenta).
+const INCLINA_BINARIO := 0.55
 ## Seduto (la ciambella del fiume, [method siedi]): gli occhi li porta [method siedi], anche con la fisica spenta.
 var seduto := false
 ## Il fondo dello scivolo sotto di te (normale), finché scivoli.
@@ -285,6 +292,9 @@ func _ready() -> void:
 	add_child(SlideFx.new(self))
 	# il richiamo: quanto ti sente lei
 	SensoDiLei.aggancia(self)
+	# il fiato quando lei è vicina, e i tuoi gesti
+	add_child(Respiro.new(self))
+	add_child(RegistroGesti.new(self))
 	# la vibrazione del joypad: al morso e alla presa, e a impulsi quando lei è vicina
 	add_child(Vibrazione.new())
 	_update_head(1.0)
@@ -337,6 +347,8 @@ func _unhandled_input(event: InputEvent) -> void:
 
 ## Posizione degli occhi (senza head bob), per raggi e getto.
 func get_eye_position() -> Vector3:
+	if binario:
+		return global_position + occhi_binario
 	return global_position + Vector3.UP * _eye_height
 
 
@@ -369,6 +381,7 @@ func teleport(pos: Vector3, new_yaw := yaw, new_pitch := 0.0) -> void:
 	_fine_dietro()
 	global_position = pos
 	velocity = Vector3.ZERO
+	binario = null
 	_stop_sliding(false)
 	slide_launched = false
 	_roll = 0.0
@@ -429,6 +442,8 @@ func _process(delta: float) -> void:
 		_eye_height = lerpf(_seduta_da, _seduta_a, smoothstep(0.0, 1.0, _seduta_t / _seduta_dura))
 		_eye_prev = _eye_height
 	_guarda_con_la_levetta(delta)
+	if binario:
+		binario.guarda(self, Engine.get_physics_interpolation_fraction())
 	_guarda_dietro(delta)
 	_update_head(Engine.get_physics_interpolation_fraction())
 
@@ -534,6 +549,8 @@ func _guarda_dietro(delta: float) -> void:
 
 
 func _fine_dietro() -> void:
+	if _dietro != Dietro.NO:
+		RegistroGesti.tieni_adesso(&"girata", 1.2)
 	_dietro = Dietro.NO
 	guarda_dietro = false
 	yaw_corpo = yaw
@@ -572,6 +589,8 @@ func _update_head(fraction: float) -> void:
 	var bob_h := head_bob_horizontal * w * sin(PI * phase)
 	var side := Basis(Vector3.UP, yaw) * Vector3.RIGHT
 	var pos := origin + Vector3.UP * (eye + land + bob_v) + side * bob_h
+	if binario:
+		pos = origin + _occhi_binario_prima.lerp(occhi_binario, fraction) + Vector3.UP * land
 	occhi_alzati = 0.0
 	if origin.y + eye >= occhi_pelo:
 		if pos.y < occhi_pelo + occhi_sopra:
@@ -592,8 +611,12 @@ func _physics_process(delta: float) -> void:
 	_land_prev = _land_offset
 	_step_prev = _step_offset
 	_roll_prev = _roll
+	_occhi_binario_prima = occhi_binario
 	rotation = Vector3(0.0, yaw, 0.0)
 	_update_crouch(delta)
+	if binario:
+		_scivola_sul_binario(delta)
+		return
 	_update_ladder()
 	_attraversa_scala(delta)
 	var pre_vy := velocity.y
@@ -874,6 +897,44 @@ func is_in_water(depth := 0.2) -> bool:
 		if area is WaterVolume and (area as WaterVolume).get_surface_height() > global_position.y + depth:
 			return true
 	return false
+
+
+# --- Il binario dei tubi (Serpentone) --------------------------------------------------------
+
+## Il giocatore si sdraia sul binario [param b] (già partito, con [method BinarioTubo.parti]).
+func sali_sul_binario(b: BinarioTubo) -> void:
+	_leave_ladder()
+	binario = b
+	if not is_sliding:
+		is_sliding = true
+		slide_launched = false
+		motion_mode = CharacterBody3D.MOTION_MODE_FLOATING
+		slide_changed.emit(true)
+	# (l'occhio parte da dov'è: ci arriva il binario al primo passo)
+	occhi_binario = Vector3.UP * _eye_height
+	_occhi_binario_prima = occhi_binario
+
+
+## Fuori dal tubo: si vola con la velocità che si ha, come alla fine di uno scivolo.
+func lascia_il_binario() -> void:
+	if binario == null:
+		return
+	binario = null
+	_eye_height = maxf(occhi_binario.y, crouch_eye_height * 0.6)
+	_eye_prev = _eye_height
+	_stop_sliding(true)
+
+
+func _scivola_sul_binario(delta: float) -> void:
+	binario.passo(self, delta)
+	if binario == null:
+		return
+	var verso := (-get_aim_basis().z).dot(binario.tangente(binario.s))
+	var vuole := binario.th * INCLINA_BINARIO * verso if head_bob_enabled else 0.0
+	_roll = lerpf(_roll, vuole, 1.0 - exp(-9.0 * delta))
+	_after_move(delta, 0.0)
+	if not binario.attivo:
+		lascia_il_binario()
 
 
 # --- Scivoli -------------------------------------------------------------------------------

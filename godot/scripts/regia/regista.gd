@@ -38,6 +38,8 @@ const GRIGLIA := 2.0
 const CURVA := "res://assets/regia/curva.json"
 const EVENTI := "res://assets/regia/eventi.json"
 ## Gli eventi visti nelle partite di prima: la seconda partita preferisce gli altri.
+## Le regie delle scene che esistono: si aggiungono da sole quando la scena si apre.
+const REGIE := {"res://scenes/sala_principale.tscn": "res://scripts/regia/regia_atto_uno.gd"}
 const VISTI_PRIMA := "user://regia_visti.json"
 ## Quanto si abbassano pioggia, vento e mare nell'attesa e nel respiro (dB).
 const FONDI := {Stato.ATTESA: -6.0, Stato.COLPO: -6.0, Stato.FINTA: -6.0, Stato.RESPIRO: -3.0}
@@ -176,6 +178,7 @@ func colpo_vicino(id: StringName, acceso: bool) -> void:
 func _segna(id: StringName, forza: int) -> void:
 	_visti[id] = tempo
 	_ultimo = tempo
+	_diario_ultimo = String(id)
 	noia = 0.0
 	_scrivi_visti_prima(id)
 	evento_partito.emit(id, forza)
@@ -210,6 +213,14 @@ func caso(id: StringName) -> RandomNumberGenerator:
 ## caricato non c'è.
 func prova(id: StringName) -> bool:
 	var g := GameState.player
+	for n in get_tree().get_nodes_in_group(&"colpo"):
+		var c := n as Colpo
+		if c and c.id == id and g and is_instance_valid(g):
+			c.scena_di_prova(g)
+			await get_tree().physics_frame
+			await get_tree().process_frame
+			c.prova()
+			return true
 	for n in get_tree().get_nodes_in_group(&"punto_regista"):
 		var p := n as PuntoRegista
 		if p == null or p.evento != id:
@@ -233,6 +244,38 @@ func prova(id: StringName) -> bool:
 			fatto(id, p.forza)
 		return ok
 	return false
+
+
+## Dal banco degli spaventi (F9 nel titolo): si parte da una partenza, e appena in piedi si prova [param id].
+func prova_fra_poco(id: StringName) -> void:
+	_da_provare = id
+	diario = true
+
+
+var _da_provare: StringName = &""
+var _banco: Node = null
+## Scrive [constant DIARIO] ogni mezzo secondo: tempo, zona, stato, tensione voluta e vera, paura, noia, smarrimento, evento.
+var diario := false
+const DIARIO := "user://regia_diario.csv"
+var _diario_t := 0.0
+var _diario_ultimo := ""
+
+
+func _scrivi_diario(dt: float) -> void:
+	_diario_t += dt
+	if _diario_t < 0.5:
+		return
+	_diario_t = 0.0
+	var nuovo := not FileAccess.file_exists(DIARIO) or tempo < 1.0
+	var f := FileAccess.open(DIARIO, FileAccess.WRITE if nuovo else FileAccess.READ_WRITE)
+	if f == null:
+		return
+	if nuovo:
+		f.store_line("tempo,zona,stato,voluta,tensione,paura,noia,smarrimento,evento")
+	f.seek_end()
+	f.store_line("%.1f,%s,%s,%.1f,%.2f,%.2f,%.2f,%d,%s" % [tempo, zona.id if zona else &"", Stato.keys()[stato], tensione_voluta, tensione,
+			paura, noia, int(smarrimento), _diario_ultimo])
+	_diario_ultimo = ""
 
 
 ## Lei è fuori o sta arrivando dall'acqua: comanda la sua regola, tutti gli altri tacciono.
@@ -296,6 +339,13 @@ func _process(delta: float) -> void:
 	tempo += delta
 	_letto = maxf(0.0, _letto - delta)
 	_t += delta
+	if diario:
+		_scrivi_diario(delta)
+	if _da_provare != &"":
+		_banco = BancoSpaventi.InGioco.new()
+		_banco.set(&"id", _da_provare)
+		_da_provare = &""
+		GameState.player.get_parent().add_child(_banco)
 	if _t >= 1.0 / LETTURE_AL_SECONDO:
 		_leggi(_t)
 		_t = 0.0
@@ -436,6 +486,12 @@ func _nave() -> void:
 ## Il silenzio vero prima che lei esca (AcquaDiLei) e prima che carichi nel tunnel: si ascolta il loro segnale, così chi
 ## fa una vasca nuova non deve ricordarsi niente. Vale anche col Regista spento: è una regola, non uno spavento.
 func _su_nodo(n: Node) -> void:
+	if n.scene_file_path in REGIE and n.get_parent() == get_tree().root:
+		# (pronta prima che GameState renda lo stato agli oggetti: anche le pose alternative lo riprendono)
+		n.ready.connect(func():
+			var regia := (load(REGIE[n.scene_file_path]) as GDScript).new() as Node
+			regia.name = "Regia"
+			n.add_child(regia), CONNECT_ONE_SHOT)
 	if n is Corpo:
 		var c := n as Corpo
 		c.ready.connect(func(): Cerotti.su_corpo(c), CONNECT_ONE_SHOT)

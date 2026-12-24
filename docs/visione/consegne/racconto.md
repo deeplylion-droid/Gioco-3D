@@ -28,3 +28,10 @@ passo». 90 s; chi non si sdraia arriva in fondo in 117 s. Scatti: `C_finale.jpg
 - Flotta: `innesti/sala/30_racconto_flotta.tscn`, 118 bianche e una arancione al posto dei fogli. **Manca:** che galleggino nella piscina al blackout.
 - Torta di sale: `TortaDiSale.nuova()`, il posto lo dà `sala`. Muro delle notti: `MuroNotti.nuovo(largo, alto)`, il muro lo dà `tecnici`.
 - **Manca:** le orme nei cinque posti.
+
+## Secondo treno (24 dicembre, 22:25)
+- Soffitto rifatto: 298 disegni a grappoli, di misure e inclinazioni diverse, uno sopra l'altro. Nella luna c'è l'iride della medusa, scura: si scopre dopo.
+- L'ombra piccola ha cinque anni: testa grande e piegata, una mano alzata. Per terra 34 barchette con la prua al vetro tondo. Due bambini si sporgono dentro la barca.
+- Prima dei tre colpi le gocce sugli occhi si fermano, e al terzo vengono verso di te; dopo il flash resta l'impronta sul nero (`post-camera`).
+- Dieci suoni di sintesi in `audio/finale/`: valgono solo finché il catalogo non ha lo stesso nome.
+- `test_finale_portello.gd`: dal portello vero al titolo, coi muri misurati.

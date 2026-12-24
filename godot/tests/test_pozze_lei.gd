@@ -221,7 +221,7 @@ func _run() -> void:
 	check(t == _piu_vicina(), "punta la pozza piena del bordo più vicina al giocatore (%s)" % t.name)
 	check(_dist_uscita() <= lei.portata_effettiva(), "il giocatore è a portata (%.1f m)" % _dist_uscita())
 	var pr := await _aspetta(F.PRESA, acqua.avviso + 5.0)
-	check(not pr.is_empty() and lei.prese == 1 and GameState.is_dying and GameState.last_death_cause == &"medusa",
+	check(not pr.is_empty() and lei.prese == 1 and GameState.is_dying and GameState.last_death_cause == &"medusa_sotto",
 		"resta lì: esce e lo prende, si muore (%s)" % GameState.last_death_cause)
 	await _frames(int((lei.opaco_tempo + 0.1) * 60))
 	check(not lei.liquido_trasparente_alla_presa and _estinzione(t) >= 0.95 * lei.opaco_estinzione,
@@ -635,7 +635,8 @@ func _segui_luce(f: F, secondi: float) -> Dictionary:
 			out["salti"] += 1
 		prima = q
 		out["vicinanza"] = maxf(out["vicinanza"], acqua.vicinanza)
-		var en: float = AcquaDiLei._luce.light_energy / AcquaDiLei.LUCE_SOTTO
+		# (rispetto a quanto è accesa in questo specchio: dal 24 dicembre nelle pozze è la metà, brilla il liquido)
+		var en: float = AcquaDiLei._luce.light_energy / acqua.luce_sotto()
 		if Engine.get_physics_frames() - t0 > 90:
 			out["energia_min"] = minf(out["energia_min"], en)
 		# sotto un bordino (la striscia di 10 cm fra due pozze): quanto è accesa lì
