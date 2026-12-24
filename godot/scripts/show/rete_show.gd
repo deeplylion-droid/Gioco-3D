@@ -4,6 +4,8 @@ extends RefCounted
 ## tests/show/test_rete_show.gd la percorre tutta in un paio di secondi). VascaShow la muove a ogni passo di fisica e la
 ## traduce in luce, corpo e gommoni.
 ## La regola in una riga: la canzone la porta dove l'acqua arriva. Finché suona, lei è là; finita, torna a prenderti.
+## Con lei in vasca i due gommoni della tua strada stanno in culla ai lati dell'isola, e restano 11 m d'acqua: il salto più
+## lungo del gioco, di corsa e con la spinta del getto, arriva a 10,3. Li posa ai loro anelli solo se la musica la porta fuori.
 ## Coordinate locali della zona: origine al centro dell'isola, y 0 = bordo, +Z verso la tribuna, −Z verso il palco.
 
 signal fase_cambiata(fase: Fase)
@@ -19,7 +21,8 @@ signal attacco_annullato
 signal preso
 
 enum Fase {
-	CULLA,       ## in vasca, col gommone in braccio
+	CULLA,       ## in vasca, dietro l'isola, coi due gommoni in culla
+	BALLA,       ## suona C, sopra l'isola: resta in vasca e ci balla sotto
 	SENTE,       ## la sigla è partita: si ferma, la campana batte due volte
 	RIORDINA,    ## rimette il gommone all'ormeggio
 	VA,          ## va verso la cassa per la strada d'acqua
@@ -31,9 +34,8 @@ enum Fase {
 	ATTACCO,     ## l'avviso e la presa (li fa AcquaDiLei)
 	SCENA,       ## una scena scritta la porta in giro (vai_a)
 }
-## ORMEGGIO: legato al suo posto, ci si salta. BRACCIO: ce l'ha lei. DERIVA: slegato in un angolo (il 3 finché lei non se lo
-## prende: prima dell'argano oltre l'isola non si va).
-enum Canotto { ORMEGGIO, BRACCIO, SCOPPIATO, DERIVA }
+## ORMEGGIO: al suo anello, ci si salta. CULLA: ce l'ha lei, al lato dell'isola. SCOPPIATO: non c'è più.
+enum Canotto { ORMEGGIO, CULLA, SCOPPIATO }
 ## Dove sta il giocatore, per lei.
 enum Posto { SALVO, GOMMONE, ACQUA }
 
@@ -41,6 +43,14 @@ const DURATA_SIGLA := 17.5
 const SENTE_T := 0.8
 const RIORDINA_T := 3.0
 const SBARRE_T := 4.0
+## Un gommone scivola dalla culla all'anello, o indietro.
+const SCIVOLA_T := 2.8
+const RIPRENDE_T := 4.0
+## Le due scalette: sul bordo e dietro l'isola (dal lato del palco). Altrove, a nuoto, si risale solo sui gommoni.
+const SCALETTA_BORDO := Vector3(-3.6, 0.0, 13.0)
+const SCALETTA_ISOLA := Vector3(0.0, 0.0, -2.0)
+## In acqua con lei in vasca, anche con la musica: l'acqua è sua.
+const ACQUA_T := 3.0
 const INTERDETTA_T := 0.5
 const GRATA_REGGE := 12.0
 const GRATA_COLPI := 24
@@ -55,14 +65,12 @@ const RESPINTA_PAUSA := 6.0
 const ISOLA_R := 2.0
 const CANOTTO_R := 1.47
 const PELO := -0.40
-## Quanto sta dietro al gommone che ha in braccio (dal centro della gomma al suo).
-const DIETRO := 2.05
-## Gli ormeggi dei quattro gommoni (indice 1-4) e dove li tiene in braccio.
+## Gli ormeggi dei quattro gommoni (indice 1-4).
 const ORMEGGI: Array[Vector3] = [Vector3.ZERO, Vector3(-1.0, PELO, 9.8), Vector3(1.0, PELO, 5.1),
 		Vector3(1.0, PELO, -5.1), Vector3(3.0, PELO, -9.8)]
-const BRACCIO: Array[Vector3] = [Vector3.ZERO, Vector3(-6.6, PELO, 4.6), Vector3(6.4, PELO, 3.4),
-		Vector3(7.3, PELO, -4.6), Vector3(7.3, PELO, -4.6)]
-const CASSE := {"A": Vector3(-16.0, 2.0, 9.8), "B": Vector3(-10.0, 2.0, -2.6), "C": Vector3(6.2, 2.0, -12.3)}
+## Le culle ai lati dell'isola: 1 e 3 a ovest, 2 e 4 a est (così scivolando non si incrociano).
+const CULLE: Array[Vector3] = [Vector3.ZERO, Vector3(-5.2, PELO, 0.4), Vector3(5.2, PELO, 0.4), Vector3(-5.2, PELO, 0.4), Vector3(5.2, PELO, 0.4)]
+const CASSE := {"A": Vector3(-16.0, 2.0, 9.8), "B": Vector3(-10.0, 2.0, -2.6), "C": Vector3(0.0, 3.4, 0.0)}
 const DISCO := Vector3(-9.0, 1.2, -9.8)
 
 ## Punti della strada d'acqua (la luce sta 0,6 m sotto il pelo; più giù dove passa sotto il proscenio).
@@ -70,18 +78,19 @@ const NODI := {
 	"scena": Vector3(-2.6, -1.0, 7.0), "so": Vector3(-6.6, -1.0, 8.4), "s": Vector3(0.0, -1.0, 7.4), "se": Vector3(6.4, -1.0, 7.0),
 	"o": Vector3(-6.2, -1.0, 0.0), "e": Vector3(6.4, -1.0, 0.0),
 	"no": Vector3(-6.2, -1.0, -6.0), "n": Vector3(0.0, -1.0, -8.0), "ne": Vector3(6.4, -1.0, -7.0),
-	"bocca_a": Vector3(-7.0, -1.0, 12.4), "canale_1": Vector3(-7.0, -1.0, 14.6), "canale_2": Vector3(-13.0, -1.0, 14.6),
+	"bocca_a": Vector3(-7.0, -1.0, 12.4), "canale_1": Vector3(-7.0, -1.0, 15.0), "canale_2": Vector3(-13.0, -1.0, 15.0),
 	"A": Vector3(-13.0, -1.0, 10.2),
 	"sbarre": Vector3(-8.1, -1.0, -6.0), "dentro_b": Vector3(-10.3, -1.0, -6.0), "B": Vector3(-12.6, -1.0, -5.6),
 	"proscenio": Vector3(0.0, -2.6, -12.2), "sotto": Vector3(0.0, -2.6, -14.4), "pozzo": Vector3(1.0, -1.0, -15.9),
-	"C": Vector3(7.4, -1.0, -11.0),
+	"casa": Vector3(0.0, -1.0, -3.4), "ovest": Vector3(-3.6, -1.0, -2.6), "est": Vector3(3.6, -1.0, -2.6),
 }
 ## Gli archi; il terzo valore dice se è un canale (più lento), il quarto se in mezzo c'è la grata.
 const ARCHI := [
 	["so", "s"], ["so", "scena"], ["scena", "s"], ["s", "se"], ["so", "o"], ["se", "e"], ["o", "no"], ["e", "ne"], ["no", "n"], ["n", "ne"], ["so", "bocca_a"],
 	["bocca_a", "canale_1"], ["canale_1", "canale_2", true], ["canale_2", "A", true],
 	["no", "sbarre"], ["sbarre", "dentro_b", true, true], ["dentro_b", "B", true],
-	["n", "proscenio"], ["proscenio", "sotto", true], ["sotto", "pozzo", true], ["ne", "C"],
+	["n", "proscenio"], ["proscenio", "sotto", true], ["sotto", "pozzo", true], ["casa", "n"], ["casa", "ovest"], ["casa", "est"],
+	["ovest", "no"], ["ovest", "o"], ["est", "ne"], ["est", "e"],
 ]
 ## Dove finisce la strada per ogni cassa.
 const NEL_CANALE := ["canale_1", "canale_2", "A", "dentro_b", "B", "sotto", "pozzo"]
@@ -97,14 +106,18 @@ var grata_aperta := false
 ## Piegata dai colpi: resta aperta per sempre.
 var grata_piegata := false
 var canotti: Array[Canotto] = [Canotto.ORMEGGIO, Canotto.ORMEGGIO, Canotto.ORMEGGIO, Canotto.ORMEGGIO, Canotto.ORMEGGIO]
-## Il gommone che si riprende quando torna (0: nessuno).
-var suo := 1
+## I due che culla: 1 e 2, poi (dopo l'argano) 3 e 4. Vuoto: non ne ha più.
+var coppia: Array[int] = [1, 2]
+## Da quanto ogni gommone sta scivolando verso il suo posto (s).
+var scivola: Array[float] = [99.0, 99.0, 99.0, 99.0, 99.0]
 var casse_vive := {"A": true, "B": true, "C": true}
+var argano_girato := false
 var sipario_aperto := false
 var spina := false
 var preso_ora := false
-## In una scena: il gommone che ha in braccio la segue (se no resta dov'è).
-var scena_porta := false
+## Preso nell'acqua, dal fondo (se no dal bordo di un gommone).
+var preso_in_acqua := false
+var acqua_t := 0.0
 ## Dove sta il giocatore (lo dice la zona a ogni passo).
 var posto := Posto.SALVO
 var giocatore := Vector3(0, 0, 14)
@@ -115,8 +128,8 @@ var _meta := ""
 var _attacco_t := 0.0
 var _pausa := 0.0
 var _colpi := 0
-var _riordina_da := Vector3.ZERO
-var _vicina := false
+## Sta tornando in vasca a posare i gommoni prima di andare alla cassa.
+var _torna_a_posarli := false
 
 
 ## Un passo del tempo.
@@ -128,32 +141,52 @@ func passo(dt: float) -> void:
 		musica_t -= dt
 		if musica_t <= 0.0:
 			_ferma_musica()
+	for i in range(1, 5):
+		scivola[i] += dt
+	# l'acqua è sua: chi ci sta con lei in vasca ha tre secondi, anche con la musica
+	if posto == Posto.ACQUA and in_vasca() and fase != Fase.ATTACCO:
+		acqua_t += dt
+		if acqua_t >= ACQUA_T:
+			preso_in_acqua = true
+			_prendi()
+			return
+	else:
+		acqua_t = 0.0
 	match fase:
 		Fase.CULLA:
-			if posto != Posto.SALVO and _pausa <= 0.0:
+			if posto == Posto.GOMMONE and _pausa <= 0.0:
 				_attacca()
-			elif suo > 0 and canotti[suo] == Canotto.BRACCIO:
-				# col gommone in braccio scivola piano al suo posto, lontano da ogni salto
-				_metti(_fuori_dall_isola(pos.move_toward(_accanto(BRACCIO[suo]), 2.0 * dt)), dt)
+			else:
+				_metti(_fuori_dall_isola(pos.move_toward(NODI["casa"], 1.5 * dt)), dt)
+		Fase.BALLA:
+			# gira piano attorno all'isola, dal lato del palco
+			var ang := -PI * 0.5 + 0.9 * sin(_t * 0.55)
+			_metti(_fuori_dall_isola(pos.move_toward(Vector3(cos(ang) * 3.4, -1.0, sin(ang) * 3.4), 1.8 * dt)), dt)
 		Fase.SENTE:
 			if _t >= SENTE_T:
-				# quello che ha in braccio lo rimette a posto solo se alla canzone ci può arrivare: con la grata chiusa in mezzo
-				# se lo porta dietro
-				if _in_braccio() > 0 and not _ferma_alle_sbarre():
-					_riordina()
+				if cassa == "C" and _chiusa_dentro():
+					_meta = "dentro"
+					_cambia(Fase.ASCOLTA)
+				elif cassa == "C" and _dove(pos) != 0:
+					# (era in un canale: prima torna in vasca)
+					_cambia(Fase.VA)
+					_parti("casa")
+				elif cassa == "C":
+					_riprendi_gommoni()
+					_cambia(Fase.BALLA)
+				elif _li_posa():
+					if _lontana_da_casa():
+						_torna_a_posarli = true
+						_cambia(Fase.VA)
+						_parti("casa")
+					else:
+						_riordina()
 				else:
 					_cambia(Fase.VA)
 					_parti(cassa)
 		Fase.RIORDINA:
-			var i := _in_braccio()
-			if i > 0:
-				# lo porta fino all'ormeggio: lei gli sta accanto, dalla parte opposta al giocatore che aspetta
-				var a := _accanto(ORMEGGI[i])
-				_vicina = _avanza_verso(dt, a, maxf(_pianta(_riordina_da, a) * 1.4 / (RIORDINA_T - 0.5), 1.5), 0.15)
-			if _t >= RIORDINA_T and (_vicina or _t >= RIORDINA_T * 2.0):
-				if i > 0:
-					_canotto(i, Canotto.ORMEGGIO)
-				if cassa != "":
+			if _t >= RIORDINA_T:
+				if cassa == "A" or cassa == "B":
 					_cambia(Fase.VA)
 					_parti(cassa)
 				else:
@@ -161,21 +194,22 @@ func passo(dt: float) -> void:
 					_verso_casa()
 		Fase.VA:
 			if _avanza(dt, VEL, VEL_CANALE):
-				_cambia(Fase.SBARRE if _meta == "sbarre" else Fase.ASCOLTA)
-				# alla cassa C, sul bordo del palco, si prende l'ultimo gommone per ballare: di lì non si passa più
-				if _meta == "C" and canotti[4] == Canotto.ORMEGGIO and _pianta(giocatore, ORMEGGI[4]) > CANOTTO_R + 0.3:
-					# (e se lo tiene: da adesso è quello il suo; il giro resta sempre chiuso da un gommone)
-					suo = 4
-					_canotto(4, Canotto.BRACCIO)
+				if _torna_a_posarli:
+					_torna_a_posarli = false
+					_riordina()
+				elif cassa == "C":
+					_riprendi_gommoni()
+					_cambia(Fase.BALLA)
+				else:
+					_cambia(Fase.SBARRE if _meta == "sbarre" else Fase.ASCOLTA)
 		Fase.ASCOLTA:
 			pass
 		Fase.SBARRE:
 			if grata_aperta and cassa == "B":
-				if _in_braccio() > 0:
-					_riordina()
-				else:
-					_cambia(Fase.VA)
-					_parti("B")
+				# la strada si è aperta: torna a posare i gommoni, poi ci va
+				_torna_a_posarli = _li_posa()
+				_cambia(Fase.VA)
+				_parti("casa" if _torna_a_posarli else "B")
 			elif _t >= SBARRE_T:
 				_cambia(Fase.TORNA)
 				_verso_casa()
@@ -201,7 +235,9 @@ func passo(dt: float) -> void:
 				_verso_casa()
 		Fase.TORNA:
 			# chi è allo scoperto lo punta appena è in vasca, senza passare da casa
-			if posto != Posto.SALVO and in_vasca() and _pausa <= 0.0:
+			if in_vasca():
+				_riprendi_gommoni()
+			if posto == Posto.GOMMONE and in_vasca() and _pausa <= 0.0:
 				if _avanza_verso(dt, _punto_attacco(), VEL_RITORNO):
 					_attacca()
 			elif _strada.is_empty() and _chiusa_dentro():
@@ -216,7 +252,7 @@ func passo(dt: float) -> void:
 		Fase.ATTACCO:
 			_attacco_t += dt
 			if _attacco_t >= AVVISO + PRESA:
-				if posto != Posto.SALVO:
+				if posto == Posto.GOMMONE:
 					_prendi()
 				else:
 					fine_attacco(false)
@@ -242,23 +278,21 @@ func suona(quale: String) -> bool:
 				_cambia(Fase.SENTE)
 		Fase.CHIUSA:
 			_cambia(Fase.SENTE)
-		Fase.INTERDETTA, Fase.TORNA, Fase.CULLA, Fase.SBARRE:
+		Fase.INTERDETTA, Fase.TORNA, Fase.CULLA, Fase.SBARRE, Fase.BALLA:
 			_cambia(Fase.SENTE)
 	return true
 
 
 ## Il getto colpisce il disco a strisce: la grata si muove.
 func colpisci_disco() -> bool:
-	if grata_piegata:
+	if grata_piegata or not sipario_aperto:
 		return false
 	grata_aperta = not grata_aperta
 	grata_mossa.emit(grata_aperta)
 	# se la grata si apre mentre lei va a sbatterci (o ci sta ascoltando) la strada riparte da qui
 	if grata_aperta and fase == Fase.VA and _meta == "sbarre":
-		if _in_braccio() > 0:
-			_riordina()
-		else:
-			_parti("B")
+		_torna_a_posarli = _li_posa()
+		_parti("casa" if _torna_a_posarli else "B")
 	elif not grata_aperta and fase == Fase.VA and _meta == "B" and not _oltre_la_grata():
 		_parti("B")
 	elif not grata_aperta and fase == Fase.VA and _oltre_la_grata():
@@ -273,34 +307,42 @@ func colpisci_disco() -> bool:
 	return true
 
 
-## L'argano dell'isola: il sipario si apre e comincia la scena della canzone rubata (la muove la zona con vai_a e la chiude
-## con fine_argano).
+## L'argano dell'isola: comincia la scena della canzone rubata (la muove la zona con [method vai_a] e la chiude con
+## [method fine_argano]). Il sipario si apre solo alla fine, quando lei ha ripreso i gommoni 3 e 4: se no chi corre subito
+## salta mezzo enigma.
 func gira_argano() -> bool:
-	if sipario_aperto or fase == Fase.SCENA:
+	if argano_girato or fase == Fase.SCENA:
 		return false
-	sipario_aperto = true
+	argano_girato = true
 	cassa = ""
 	musica_t = 0.0
 	casse_vive["A"] = false
-	var i := _in_braccio()
-	if i > 0:
-		_canotto(i, Canotto.ORMEGGIO)
 	_cambia(Fase.SCENA)
 	return true
 
 
-## Fine della scena dell'argano: il gommone 2 non c'è più, lei va a prendersi il 3.
+## Uno dei suoi due gommoni non c'è più (scoppiato, o scappato sgonfiandosi).
+func perdi_gommone(i: int) -> void:
+	_canotto(i, Canotto.SCOPPIATO)
+
+
+## Prende in culla gli ultimi due (nella scena, quando ci arriva).
+func prendi_gli_ultimi() -> void:
+	coppia.assign([3, 4])
+	_riprendi_gommoni()
+
+
+## Fine della scena: 1 e 2 persi, 3 e 4 in culla, il sipario aperto.
 func fine_argano() -> void:
-	scena_porta = false
-	_canotto(2, Canotto.SCOPPIATO)
-	_canotto(4, Canotto.ORMEGGIO)
-	suo = 3
-	# va a prendersi il 3 per la sua strada (non compare mai dove non è arrivata)
+	perdi_gommone(1)
+	perdi_gommone(2)
+	coppia.assign([3, 4])
+	sipario_aperto = true
 	_cambia(Fase.TORNA)
 	_verso_casa()
 
 
-## Il giocatore tocca l'ultimo gommone col sipario aperto: tutto si spegne, una volta sola.
+## Il giocatore tocca l'ultimo gommone (o il palco, se l'ha saltato con la spinta): tutto si spegne, una volta sola.
 func tocca_ultimo() -> bool:
 	if spina or not sipario_aperto:
 		return false
@@ -325,7 +367,6 @@ func comincia_scena() -> void:
 
 ## Fine di una scena: lei torna a cullare il suo gommone (o a girare, se non ne ha più).
 func fine_scena() -> void:
-	scena_porta = false
 	_strada.clear()
 	_cambia(Fase.TORNA)
 	_verso_casa()
@@ -369,7 +410,7 @@ static func in_acqua(p: Vector3) -> bool:
 	var v := Vector2(p.x, p.z)
 	if absf(p.x) <= 9.0 and absf(p.z) <= 13.0:
 		return v.length() >= ISOLA_R
-	for r in [Rect2(-15.2, 13.0, 10.4, 3.2), Rect2(-15.2, 8.0, 4.6, 5.1), Rect2(-10.6, -7.3, 1.7, 2.6), Rect2(-15.2, -8.4, 4.7, 4.8),
+	for r in [Rect2(-8.1, 12.9, 2.2, 3.2), Rect2(-15.2, 13.9, 9.3, 2.2), Rect2(-15.2, 8.0, 4.6, 6.0), Rect2(-10.6, -7.3, 1.7, 2.6), Rect2(-15.2, -8.4, 4.7, 4.8),
 			Rect2(-3.0, -15.1, 6.0, 2.2), Rect2(-3.0, -17.6, 6.0, 2.6)]:
 		if (r as Rect2).has_point(v):
 			return true
@@ -384,9 +425,9 @@ func in_vasca() -> bool:
 
 func stato() -> Dictionary:
 	return {"fase": fase, "pos": pos, "cassa": cassa, "musica_t": musica_t, "aperta": grata_aperta, "piegata": grata_piegata,
-			"canotti": canotti.duplicate(), "suo": suo, "casse": casse_vive.duplicate(), "sipario": sipario_aperto, "spina": spina,
+			"canotti": canotti.duplicate(), "coppia": coppia.duplicate(), "scivola": scivola.duplicate(), "argano": argano_girato, "posarli": _torna_a_posarli, "acqua_t": acqua_t, "casse": casse_vive.duplicate(), "sipario": sipario_aperto, "spina": spina,
 			"t": _t, "strada": _strada.duplicate(true), "meta": _meta, "attacco": _attacco_t, "pausa": _pausa, "colpi": _colpi,
-			"posto": posto, "giocatore": giocatore, "vel_scena": _vel_scena, "riordina": _riordina_da}
+			"posto": posto, "giocatore": giocatore, "vel_scena": _vel_scena}
 
 
 func riprendi(d: Dictionary) -> void:
@@ -396,7 +437,12 @@ func riprendi(d: Dictionary) -> void:
 	grata_aperta = d["aperta"]
 	grata_piegata = d["piegata"]
 	canotti.assign(d["canotti"])
-	suo = d["suo"]
+	coppia.assign(d["coppia"])
+	scivola.assign(d["scivola"])
+	argano_girato = d["argano"]
+	_torna_a_posarli = d["posarli"]
+	acqua_t = d["acqua_t"]
+	preso_in_acqua = false
 	casse_vive = (d["casse"] as Dictionary).duplicate()
 	sipario_aperto = d["sipario"]
 	spina = d["spina"]
@@ -408,7 +454,6 @@ func riprendi(d: Dictionary) -> void:
 	posto = d["posto"]
 	giocatore = d["giocatore"]
 	_vel_scena = d["vel_scena"]
-	_riordina_da = d["riordina"]
 	fase = d["fase"]
 	_t = d["t"]
 	preso_ora = false
@@ -423,22 +468,26 @@ func riparti(da: StringName) -> void:
 	spina = false
 	preso_ora = false
 	_strada.clear()
-	scena_porta = false
 	posto = Posto.SALVO
 	var dopo := da == &"isola" or da == &"palco"
 	sipario_aperto = dopo
+	argano_girato = dopo
+	_torna_a_posarli = false
+	preso_in_acqua = false
+	acqua_t = 0.0
 	casse_vive = {"A": not dopo, "B": true, "C": true}
-	canotti.assign([0, 0, Canotto.SCOPPIATO if dopo else 0, Canotto.ORMEGGIO if dopo else Canotto.DERIVA, 0])
-	suo = 3 if dopo else 1
+	coppia.assign([3, 4] if dopo else [1, 2])
+	for i in range(1, 5):
+		canotti[i] = Canotto.CULLA if i in coppia else (Canotto.SCOPPIATO if dopo else Canotto.ORMEGGIO)
+		scivola[i] = 99.0
 	_pausa = 1.0
 	if da == &"palco":
 		spina = true
-		suo = 0
+		coppia.clear()
 		pos = NODI["pozzo"]
 		_cambia(Fase.SCENA)
 		return
-	canotti[suo] = Canotto.BRACCIO
-	pos = _accanto(BRACCIO[suo])
+	pos = NODI["casa"]
 	_cambia(Fase.CULLA)
 
 
@@ -461,18 +510,12 @@ func _canotto(i: int, s: Canotto) -> void:
 		canotto_cambiato.emit(i, s)
 
 
-func _in_braccio() -> int:
-	for i in range(1, 5):
-		if canotti[i] == Canotto.BRACCIO:
-			return i
-	return 0
-
-
 func _ferma_musica() -> void:
 	cassa = ""
 	musica_t = 0.0
 	musica_cambiata.emit("")
-	if fase in [Fase.SENTE, Fase.RIORDINA, Fase.VA, Fase.ASCOLTA, Fase.SBARRE]:
+	_torna_a_posarli = false
+	if fase in [Fase.SENTE, Fase.RIORDINA, Fase.VA, Fase.ASCOLTA, Fase.SBARRE, Fase.BALLA]:
 		_strada.clear()
 		if fase == Fase.RIORDINA:
 			# finisce quello che stava facendo, poi torna
@@ -513,30 +556,41 @@ func _punto_attacco() -> Vector3:
 
 
 func _verso_casa() -> void:
-	_strada = strada(_casa())
-	_meta = _casa()
-
-
-func _casa() -> String:
-	return "o" if suo == 1 else ("e" if suo in [2, 3, 4] else "n")
+	_strada = strada("casa")
+	_meta = "casa"
 
 
 func _a_casa() -> void:
 	_strada.clear()
-	# (il gommone su cui sta il giocatore non si tocca: di lui si occupa l'attacco)
-	if suo > 0 and canotti[suo] in [Canotto.ORMEGGIO, Canotto.DERIVA] and _pianta(ORMEGGI[suo], giocatore) > CANOTTO_R + 0.5:
-		_canotto(suo, Canotto.BRACCIO)
+	_riprendi_gommoni()
 	_cambia(Fase.CULLA)
 
 
-func _ferma_alle_sbarre() -> bool:
-	return cassa == "B" and not grata_aperta and not _oltre_la_grata()
+## Si riprende i suoi due, tranne quello su cui stai tu.
+func _riprendi_gommoni() -> void:
+	for i in coppia:
+		if canotti[i] == Canotto.ORMEGGIO and not (posto == Posto.GOMMONE and _pianta(ORMEGGI[i], giocatore) < CANOTTO_R + 0.5):
+			_canotto(i, Canotto.CULLA)
+			scivola[i] = 0.0
+
+
+## La musica la porta fuori dalla vasca, e ha ancora qualcosa in culla: prima li posa.
+func _li_posa() -> bool:
+	if cassa == "C" or (cassa == "B" and not grata_aperta) or _dove(pos) != 0:
+		return false
+	return coppia.any(func(i: int): return canotti[i] == Canotto.CULLA)
+
+
+func _lontana_da_casa() -> bool:
+	return Vector2(pos.x, pos.z).length() > 5.5
 
 
 func _riordina() -> void:
 	_strada.clear()
-	_riordina_da = pos
-	_vicina = false
+	for i in coppia:
+		if canotti[i] == Canotto.CULLA:
+			_canotto(i, Canotto.ORMEGGIO)
+			scivola[i] = 0.0
 	_cambia(Fase.RIORDINA)
 
 
@@ -545,11 +599,6 @@ func _fuori_dall_isola(q: Vector3) -> Vector3:
 	if r.length() < ISOLA_R + 0.7:
 		r = (r.normalized() if r.length() > 0.01 else Vector2.RIGHT) * (ISOLA_R + 0.7)
 	return Vector3(r.x, q.y, r.y)
-
-
-## Lei dietro al gommone che tiene (dalla parte del palco), con la gomma fra sé e chi guarda dalla tribuna.
-func _accanto(c: Vector3) -> Vector3:
-	return Vector3(clampf(c.x, -8.0, 8.0), -1.0, clampf(c.z - DIETRO, -12.2, 12.2))
 
 
 func _chiusa_dentro() -> bool:
@@ -680,15 +729,26 @@ func _metti(q: Vector3, dt: float) -> void:
 	pos = q
 
 
-## Dove sta adesso il gommone [param i] (quello in braccio segue lei).
+## Dove sta adesso il gommone [param i]: scivola fra la culla e l'anello girando attorno all'isola.
 func posto_canotto(i: int) -> Vector3:
-	if canotti[i] == Canotto.DERIVA:
-		return BRACCIO[i]
-	if canotti[i] != Canotto.BRACCIO:
-		return ORMEGGI[i]
-	if fase == Fase.SCENA and not scena_porta:
-		return BRACCIO[i]       # nelle scene galleggia dove lei l'ha lasciato
-	return Vector3(clampf(pos.x, -7.45, 7.45), PELO, clampf(pos.z + DIETRO, -11.45, 11.45))
+	var in_culla := canotti[i] == Canotto.CULLA
+	var k := smoothstep(0.0, 1.0, clampf(scivola[i] / (RIPRENDE_T if in_culla else SCIVOLA_T), 0.0, 1.0))
+	if in_culla:
+		k = 1.0 - k
+	var a := CULLE[i]
+	var b := ORMEGGI[i]
+	# una curva che passa larga dall'isola
+	var m := (a + b) * 0.5
+	var r := Vector2(m.x, m.z)
+	if r.length() < 5.0:
+		r = r.normalized() * 5.0
+	var via := Vector3(r.x, PELO, r.y)
+	return a.lerp(via, k).lerp(via.lerp(b, k), k)
+
+
+## Il gommone [param i] è fermo al suo anello: ci si può saltare.
+func pronto(i: int) -> bool:
+	return canotti[i] == Canotto.ORMEGGIO and scivola[i] >= SCIVOLA_T
 
 
 static func _pianta(a: Vector3, b: Vector3) -> float:
