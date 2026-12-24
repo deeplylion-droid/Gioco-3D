@@ -16,7 +16,8 @@ func _seconda_parte(_sud: WaterTank, _resto: bool) -> void:
 			print("SCATTI la luce non parte")
 			continue
 		await _fisica(60)
-		AcquaDiLei.fai_brillare(AcquaDiLei._luce, true)
+		if not acceso:
+			AcquaDiLei.fai_brillare(AcquaDiLei._luce, false)
 		var n := "dopo" if acceso else "prima"
 		print("SCATTI luce in %s energia %.2f, pozza %s pelo %.2f" % [AcquaDiLei._luce.global_position, AcquaDiLei._luce.light_energy, ovest.global_position, ovest.get_surface_global_y()])
 		await _occhi_su(Vector3(3.0, 0, -r), Vector3(o.x, -0.1, o.z))
@@ -29,3 +30,18 @@ func _seconda_parte(_sud: WaterTank, _resto: bool) -> void:
 
 func _morte(_sud: WaterTank) -> void:
 	pass
+
+
+## (fra uno scatto e l'altro il motore non disegna: sul renderer software il giro passa da un quarto d'ora a un paio di
+## minuti)
+func _ready() -> void:
+	RenderingServer.render_loop_enabled = false
+	super._ready()
+
+
+func _scatta(nome: String) -> void:
+	RenderingServer.render_loop_enabled = true
+	for i in 10:
+		await get_tree().process_frame
+	await super._scatta(nome)
+	RenderingServer.render_loop_enabled = false
