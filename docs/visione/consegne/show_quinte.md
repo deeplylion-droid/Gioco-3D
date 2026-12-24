@@ -19,6 +19,8 @@ Il documento di partenza è `reparti/show_quinte.md`; qui c'è quello che è sta
 - Le orme sulla scala dietro il telo: la texture mancava, ora c'è.
 
 **Manca**
+- Nella tana, sul tavolo della sartoria, il cartamodello della tua sagoma con gli spilli (richiesta del 24 dicembre, letta solo a lavoro chiuso).
+- L'interruttore `RisalitaGioco.show_attivo` e l'accordo con show-vasca sul corridoio di uscita e sulla grata di C3. Oggi c'è solo `ZonaQuinte.attivo`.
 - La luce dei camerini va rimisurata: prima di alzare le lampadine ricambi, costumi e tana erano sotto la soglia della strada (2,1-2,7 su 6).
 - La stima del costo sulla scheda vera; il foglio del prima e dopo; gli scatti nuovi dei camerini, col preset alto e col basso. Lo scatto `camerini` intero finisce
   la memoria del renderer software: si fa un'inquadratura per volta.
