@@ -332,7 +332,7 @@ func _corridoio(lo: Vector3, hi: Vector3, alto := 2.6, muri := "", buchi := {}) 
 ## [param pos]: 5 cm davanti al muro, all'altezza della lampada; la lampada si appoggia al muro con la staffa.
 ## [param esclusi]: gli strati che la sua luce non prende (il cartello delle pozze accanto: i suoi colori restano veri).
 ## [param fase]: con ROSSO_CHE_PASSA la lampada gira (RossoChePassa), sfasata di tanto (giri); negativa: luce ferma.
-func _lampada_rossa(pos: Vector3, verso: Vector3, esclusi := 0, fase := -1.0) -> OmniLight3D:
+func _lampada_rossa(pos: Vector3, verso: Vector3, esclusi := 0, fase := -1.0) -> Node3D:
 	var n := Vector3(verso.x, 0.0, verso.z).normalized()
 	var l := LampadaMuro.monta(self, pos - n * 0.05, verso)
 	if ROSSO_CHE_PASSA and fase >= 0.0:
@@ -340,7 +340,7 @@ func _lampada_rossa(pos: Vector3, verso: Vector3, esclusi := 0, fase := -1.0) ->
 		g.fase = fase
 		g.transform = Transform3D(Basis(Vector3.UP.cross(n).normalized(), Vector3.UP, n), l.position + n * 0.22)
 		add_child(g)
-		return null
+		return g
 	var o := OmniLight3D.new()
 	o.position = l.position + verso.normalized() * 0.3
 	o.light_color = Color(1.0, 0.18, 0.12)
@@ -486,7 +486,7 @@ func _scala_fiume() -> void:
 	# compare mentre scendi la scala
 	var oblo := _oblo("ObloFiume", OBLO_FIUME, Vector3.LEFT, "schiacciata", AABB(Vector3(xc - 0.2, Y - 0.2, z0), Vector3(x_fondo - xc + 0.2, 3.0, fine - z0)),
 			{"vasca_larga": 6.6, "vasca_fonda": 5.6, "vasca_sotto": 8.0})
-	var rossa_in_fondo := _lampada_rossa(Vector3(xc + 1.95, Y + 2.25, porta0 - 3.0), Vector3(-1, -0.5, 0))
+	var rossa_in_fondo := _lampada_rossa(Vector3(xc + 1.95, Y + 2.25, porta0 - 3.0), Vector3(-1, -0.5, 0), 0, 0.0)
 	_bambino_corridoio_fiume(xc, x_fondo, z0, z1, porta0, porta1, fine, oblo, rossa_in_fondo)
 	_disegno_df(xc, porta0, porta1, fine)
 	_muro(Vector3(x_fondo - xc - 2.0, 2.6, 0.2), Vector3((xc + 2.0 + x_fondo) * 0.5, Y + 1.3, z1 + 0.1), Y)
@@ -503,7 +503,6 @@ func _scala_fiume() -> void:
 	_fondo_vano(xc, porta0, porta1)
 	_lampada_rossa(Vector3(x_cima + 1.95, y0 + 2.25, (z0 + z1) * 0.5), Vector3(-1, -0.5, 0), 0, 0.5)
 	_lampada_rossa(Vector3(xc + 1.95, Y + 2.25, z1 + 1.0), Vector3(-1, -0.5, 0), 0, 0.68)
-	# (la terza, in fondo, è ferma ed è messa prima di _bambino_corridoio_fiume: lui la spegne)
 	var m := get_node("Marker") as Node3D
 	for d in [["PortaC2", Vector3(PORTA_C2.x, y0, PORTA_C2.z - 0.8)], ["CimaScalaFiume", Vector3(x_cima + 1.0, y0, (z0 + z1) * 0.5)],
 			["FondoScalaFiume", Vector3(xc + 1.0, Y, (z0 + z1) * 0.5)], ["PortaFiume", Vector3(xc + 1.0, Y, (porta0 + porta1) * 0.5)]]:
@@ -628,7 +627,7 @@ func _decal(nome: String, tex: Texture2D, pos: Vector3, normale: Vector3, w: flo
 ## solo dopo lei all'oblò, mai insieme), ti guarda inclinando la testa, poi corre nella porta aperta del capannone e gira a
 ## sinistra, dietro la pila nell'angolo fra la porta e il muro dell'approdo: lì non si vede più, e sparisce.
 func _bambino_corridoio_fiume(xc: float, x_fondo: float, z0: float, z1: float, porta0: float, porta1: float, fine: float,
-		oblo: ObloLei, rossa_in_fondo: OmniLight3D) -> void:
+		oblo: ObloLei, rossa_in_fondo: Node3D) -> void:
 	var b := BambinoSfuggita.new()
 	b.name = "BambinoCorridoioFiume"
 	b.scena = BAMBINO_CUBO
@@ -1223,6 +1222,8 @@ func _richiedi_tutto() -> void:
 	for percorso in (elenco if elenco is Array else []):
 		if String(percorso).begins_with("res://") and ResourceLoader.exists(percorso):
 			_richiesti.append(percorso)
+	for zona: StringName in [&"fiume", &"infermeria", &"pozze"]:
+		_richiesti.append_array(Innesti.elenco(zona))
 	_tenuti.clear()
 	_in_caricamento = true
 	for percorso in _richiesti:

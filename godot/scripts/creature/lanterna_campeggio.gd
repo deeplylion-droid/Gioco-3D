@@ -85,6 +85,7 @@ func accendi() -> void:
 	_tween.tween_method(_metti, 0.0, 0.75, 0.03)
 	_tween.tween_method(_metti, 0.75, 0.18, 0.09)
 	_tween.tween_method(_metti, 0.18, 1.0, 0.35).set_trans(Tween.TRANS_SINE)
+	_clic()
 	accesa_ora.emit()
 
 
@@ -92,10 +93,18 @@ func spegni(secondi := 0.12) -> void:
 	if not accesa:
 		return
 	accesa = false
+	if secondi > 0.0:
+		_clic(0.85)
 	if _tween:
 		_tween.kill()
 	_tween = create_tween()
 	_tween.tween_method(_metti, _k, 0.0, secondi)
+
+
+func _clic(tono := 1.0) -> void:
+	var a := get_node_or_null(^"/root/Audio")
+	if a and is_inside_tree():
+		a.call(&"suona", &"clic_lanterna", global_position + Vector3.UP * 0.15, 0.0, tono)
 
 
 func _process(delta: float) -> void:

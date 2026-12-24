@@ -420,6 +420,13 @@ func cucu(aperto := false, tieni := 1.1) -> void:
 	_cucu_t = tieni
 
 
+## Un suono dalla sua testa, nello spazio (Audio, se c'è).
+func suona(nome: StringName, volume := 0.0) -> void:
+	var a := get_node_or_null(^"/root/Audio")
+	if a:
+		a.call(&"suona", nome, punto_testa(), volume)
+
+
 func scopri() -> void:
 	if _cucu != 2:
 		_cucu_t = 0.0     # (si sta ancora coprendo: appena coperto)
@@ -744,6 +751,7 @@ func _fine_animazione(nome: StringName) -> void:
 		if nome == &"si_copre" and _cucu == 1:
 			_cucu = 2
 			ride.emit()
+			suona(&"risatina")
 		if GESTI_POI.has(nome):
 			_anima(GESTI_POI[nome], 0.0)
 		elif modalita == Modalita.OSSERVA:

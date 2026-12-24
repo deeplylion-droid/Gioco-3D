@@ -444,6 +444,8 @@ func _passi() -> Array:
 	out.append(_nebbia_viola)
 	for i in bambini_finale.size():
 		out.append(_bambino_finale.bind(i))
+	# le cose delle altre squadre (innesti/LEGGIMI.md)
+	out.append_array(Innesti.passi(self, &"tunnel"))
 	return out
 
 
@@ -2269,6 +2271,7 @@ static func risorse() -> Array:
 	out.append(CampioniTunnel.FILE)
 	# (il disegno del finale, DZ: caricato nel thread con il resto)
 	out.append(DISEGNO_FINALE)
+	out.append_array(Innesti.risorse(&"tunnel"))
 	return out.filter(func(p): return ResourceLoader.exists(p))
 
 

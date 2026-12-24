@@ -1,0 +1,4 @@
+[[test]]
+nome = "Superfici (strati interi e neutri, ricette, zone, piani, spigoli)"
+file = "superfici/test_superfici.gd"
+fps = 0

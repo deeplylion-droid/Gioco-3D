@@ -102,7 +102,7 @@ var _cucu_t := 0.0
 ## Per quanto lo si vede almeno, dal clic, anche se il giocatore è già vicino (s).
 @export var lanterna_minimo := 1.8
 ## Le luci della zona che restano spente finché la lanterna non si accende.
-@export var spente_prima: Array[Light3D] = []
+@export var spente_prima: Array[Node3D] = []
 var lanterna: LanternaCampeggio
 var _clic_tra := -1.0
 
@@ -154,6 +154,8 @@ func _ready() -> void:
 		_punti.append(m)
 	bambino.punti_fuga = _punti
 	bambino.sparito.connect(_sparito)
+	if _cera():
+		_cera().lavata.connect(_lavato)
 	if guarda_il_disegno:
 		bambino.guarda_il_disegno = true
 		bambino.distanza_alza_testa = distanza_alza_testa
@@ -342,6 +344,13 @@ func _mostra() -> void:
 	_visto = 0.0
 	_fuga_tra = -1.0
 	_cucu_fase = 0
+	var cera := _cera()
+	if cera and FacciaCera.attiva:
+		# un incontro in più: la faccia cambia (non lo vede nessuno) e lui si fida un poco di più
+		FacciaCera.incontro()
+		cera.metti(FacciaCera.quale)
+		distanza_fuga = minf(distanza_fuga, FacciaCera.distanza()) if FacciaCera.lavaggi == 0 else FacciaCera.distanza()
+		bambino.distanza_alza_testa = minf(distanza_alza_testa, distanza_fuga) if FacciaCera.lavaggi == 0 else distanza_alza_testa + 3.0
 	bambino.global_transform = global_transform
 	bambino.visible = true
 	bambino.process_mode = Node.PROCESS_MODE_INHERIT
@@ -350,6 +359,26 @@ func _mostra() -> void:
 	else:
 		bambino.osserva()
 	comparso.emit()
+
+
+func _cera() -> FacciaCera:
+	return bambino.get_node_or_null(^"Cera") as FacciaCera
+
+
+## L'hai lavato: si ferma, si tocca dove c'era il sorriso, ti dà le spalle e se ne va camminando per la sua strada.
+func _lavato() -> void:
+	if stato != Stato.GUARDA or guarda_il_disegno:
+		return
+	stato = Stato.SCAPPA
+	bambino.guarda_qui = Vector3.INF
+	bambino.gesto(&"si_tocca_la_faccia", 0.2)
+	await get_tree().create_timer(2.3, false).timeout
+	if stato != Stato.SCAPPA or not is_instance_valid(bambino) or not is_inside_tree():
+		return
+	bambino.sparisce_a_fine_percorso = true
+	bambino.velocita_camminata = 0.9
+	bambino.cammina(_punti)
+	scappato.emit()
 
 
 func _guardato(p: Player) -> bool:
@@ -422,6 +451,8 @@ func _fine() -> void:
 
 func save_state() -> Dictionary:
 	var d := {"finito": stato == Stato.FINITO}
+	if bambino and _cera():
+		d["cera"] = FacciaCera.stato()
 	if _pastello_dove != Vector3.INF:
 		d["pastello"] = [_pastello_dove.x, _pastello_dove.y, _pastello_dove.z, _pastello_giro]
 	return d
@@ -436,6 +467,8 @@ func load_state(s: Dictionary) -> void:
 		pastello.queue_free()
 		pastello = null
 		_pastello_dove = Vector3.INF
+	if s.has("cera"):
+		FacciaCera.rimetti(s["cera"])
 	if bool(s.get("finito", false)):
 		_fine()
 	else:

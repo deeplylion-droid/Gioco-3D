@@ -55,14 +55,14 @@ func _stanza() -> void:
 	var i := FinaleCulla.INIZIO
 	var c0 := 1.4
 	for s: Array in [
-			[Vector3(m * 2 + 0.4, 0.2, f + 0.4), Vector3(0, -0.1, -f / 2), "cemento_bagnato"], [Vector3(m * 2 + 0.4, 0.2, f + 0.4), Vector3(0, h + 0.1, -f / 2), "vernice_navale"],
-			[Vector3(0.2, h, f - i), Vector3(-m - 0.1, h / 2, -(f + i) / 2), "lamiera_crema"], [Vector3(0.2, h, f - i), Vector3(m + 0.1, h / 2, -(f + i) / 2), "lamiera_crema"],
-			[Vector3(m - c0, h, i), Vector3(-(m + c0) / 2, h / 2, -i / 2), "lamiera_crema"], [Vector3(m - c0, h, i), Vector3((m + c0) / 2, h / 2, -i / 2), "lamiera_crema"],
-			[Vector3(m * 2, h, 0.2), Vector3(0, h / 2, -f - 0.1), "lamiera_crema"], [Vector3(m * 2, h, 0.2), Vector3(0, h / 2, 0.1), "lamiera_crema"]]:
+			[Vector3(m * 2 + 0.4, 0.2, f + 0.4), Vector3(0, -0.1, -f / 2), "cemento_bagnato"], [Vector3(m * 2 + 0.4, 0.2, f + 0.4), Vector3(0, h + 0.1, -f / 2), "mosaico"],
+			[Vector3(0.2, h, f - i), Vector3(-m - 0.1, h / 2, -(f + i) / 2), "mosaico"], [Vector3(0.2, h, f - i), Vector3(m + 0.1, h / 2, -(f + i) / 2), "mosaico"],
+			[Vector3(m - c0, h, i), Vector3(-(m + c0) / 2, h / 2, -i / 2), "mosaico"], [Vector3(m - c0, h, i), Vector3((m + c0) / 2, h / 2, -i / 2), "mosaico"],
+			[Vector3(m * 2, h, 0.2), Vector3(0, h / 2, -f - 0.1), "mosaico"], [Vector3(m * 2, h, 0.2), Vector3(0, h / 2, 0.1), "mosaico"]]:
 		var b := StaticBody3D.new()
 		var mi := MeshInstance3D.new()
 		mi.mesh = Superfici.scatola(s[0])
-		var mat: Material = Superfici.materiale(s[2], "finale")
+		var mat: Material = Superfici.materiale(s[2], "finale", {"tinta": Color(0.34, 0.40, 0.38), "fuga": Color(0.12, 0.13, 0.12), "lucido": -0.12} if s[2] == "mosaico" else {})
 		if mat:
 			mi.material_override = mat
 		b.add_child(mi)

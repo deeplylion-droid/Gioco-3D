@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" path="res://assets/models/bambini/bambino_cubo_rivelato.glb" id="3_rivelato"]
 [ext_resource type="Script" path="res://scripts/creature/firma_luce.gd" id="4_firma"]
 [ext_resource type="Texture2D" path="res://assets/models/bambini/firme/firma_cubo.png" id="5_fughe"]
+[ext_resource type="Script" path="res://scripts/creature/faccia_cera.gd" id="6_cera"]
 
 [node name="BambinoCubo" type="Node3D" groups=["bambini"]]
 script = ExtResource("1_bambino")
@@ -20,4 +21,9 @@ editor_description = "La firma del cubo (visione, 24 dicembre): al buio è una g
 script = ExtResource("4_firma")
 maschera_calmo = ExtResource("5_fughe")
 energia = 1.2
+quota_vicino = 0.2
 tentacoli = 0.03
+
+[node name="Cera" type="Node" parent="."]
+editor_description = "La faccia disegnata col pastello: ogni volta un po' diversa, e se la bagni cola (visione, 24 dicembre)."
+script = ExtResource("6_cera")

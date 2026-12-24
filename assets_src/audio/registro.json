@@ -409,6 +409,66 @@
   "lufs": -27.0,
   "lufs_max": -23.7
  },
+ "bambini/acqua_testa_01": {
+  "file": "res://audio/bambini/acqua_testa_01.ogg",
+  "canali": 1,
+  "durata": 1.5,
+  "loop": false,
+  "fonte": "sintesi",
+  "nota": "l'acqua dentro la testa del cubo",
+  "lufs": -32.9,
+  "lufs_max": -27.0
+ },
+ "bambini/acqua_testa_02": {
+  "file": "res://audio/bambini/acqua_testa_02.ogg",
+  "canali": 1,
+  "durata": 1.5,
+  "loop": false,
+  "fonte": "sintesi",
+  "nota": "l'acqua dentro la testa del cubo",
+  "lufs": -34.4,
+  "lufs_max": -27.0
+ },
+ "bambini/acqua_testa_03": {
+  "file": "res://audio/bambini/acqua_testa_03.ogg",
+  "canali": 1,
+  "durata": 1.5,
+  "loop": false,
+  "fonte": "sintesi",
+  "nota": "l'acqua dentro la testa del cubo",
+  "lufs": -32.4,
+  "lufs_max": -27.0
+ },
+ "bambini/cera_cola": {
+  "file": "res://audio/bambini/cera_cola.ogg",
+  "canali": 1,
+  "durata": 1.3,
+  "loop": false,
+  "fonte": "sintesi",
+  "nota": "la faccia di cera del cubo che cola",
+  "lufs": -26.8,
+  "lufs_max": -23.0
+ },
+ "bambini/clic_lanterna": {
+  "file": "res://audio/bambini/clic_lanterna.ogg",
+  "canali": 1,
+  "durata": 0.9,
+  "loop": false,
+  "fonte": "sintesi",
+  "nota": "la lanterna del cubo",
+  "lufs": -28.0,
+  "lufs_max": -20.0
+ },
+ "bambini/manina": {
+  "file": "res://audio/bambini/manina.ogg",
+  "canali": 1,
+  "durata": 1.6,
+  "loop": false,
+  "fonte": "sintesi",
+  "nota": "la manina di lana bagnata che prende la tua, nel finale",
+  "lufs": -27.5,
+  "lufs_max": -24.0
+ },
  "bambini/passo_agnellino_01": {
   "file": "res://audio/bambini/passo_agnellino_01.ogg",
   "canali": 1,
@@ -528,6 +588,66 @@
   "nota": "piede nudo sul bagnato e la gomma della muta (0.3.21)",
   "lufs": null,
   "lufs_max": -21.2
+ },
+ "bambini/risatina_01": {
+  "file": "res://audio/bambini/risatina_01.ogg",
+  "canali": 1,
+  "durata": 2.283,
+  "loop": false,
+  "fonte": "sintesi",
+  "nota": "la risatina dell'agnellino dietro le zampe",
+  "lufs": -29.5,
+  "lufs_max": -25.0
+ },
+ "bambini/risatina_02": {
+  "file": "res://audio/bambini/risatina_02.ogg",
+  "canali": 1,
+  "durata": 2.202,
+  "loop": false,
+  "fonte": "sintesi",
+  "nota": "la risatina dell'agnellino dietro le zampe",
+  "lufs": -29.4,
+  "lufs_max": -25.0
+ },
+ "bambini/risatina_03": {
+  "file": "res://audio/bambini/risatina_03.ogg",
+  "canali": 1,
+  "durata": 2.342,
+  "loop": false,
+  "fonte": "sintesi",
+  "nota": "la risatina dell'agnellino dietro le zampe",
+  "lufs": -29.2,
+  "lufs_max": -25.0
+ },
+ "bambini/risatina_04": {
+  "file": "res://audio/bambini/risatina_04.ogg",
+  "canali": 1,
+  "durata": 2.102,
+  "loop": false,
+  "fonte": "sintesi",
+  "nota": "la risatina dell'agnellino dietro le zampe",
+  "lufs": -29.6,
+  "lufs_max": -25.0
+ },
+ "bambini/risatina_05": {
+  "file": "res://audio/bambini/risatina_05.ogg",
+  "canali": 1,
+  "durata": 2.314,
+  "loop": false,
+  "fonte": "sintesi",
+  "nota": "la risatina dell'agnellino dietro le zampe",
+  "lufs": -30.6,
+  "lufs_max": -25.0
+ },
+ "bambini/risatina_06": {
+  "file": "res://audio/bambini/risatina_06.ogg",
+  "canali": 1,
+  "durata": 2.252,
+  "loop": false,
+  "fonte": "sintesi",
+  "nota": "la risatina dell'agnellino dietro le zampe",
+  "lufs": -30.1,
+  "lufs_max": -25.0
  },
  "effetti/cancello_fine": {
   "file": "res://audio/effetti/cancello_fine.ogg",
@@ -908,6 +1028,36 @@
   "nota": "",
   "lufs": -24.0,
   "lufs_max": -17.0
+ },
+ "effetti/vetroresina_01": {
+  "file": "res://audio/effetti/vetroresina_01.ogg",
+  "canali": 1,
+  "durata": 2.4,
+  "loop": false,
+  "fonte": "sintesi",
+  "nota": "una statua che si volta alle tue spalle",
+  "lufs": -28.8,
+  "lufs_max": -22.3
+ },
+ "effetti/vetroresina_02": {
+  "file": "res://audio/effetti/vetroresina_02.ogg",
+  "canali": 1,
+  "durata": 2.4,
+  "loop": false,
+  "fonte": "sintesi",
+  "nota": "una statua che si volta alle tue spalle",
+  "lufs": -29.7,
+  "lufs_max": -22.0
+ },
+ "effetti/vetroresina_03": {
+  "file": "res://audio/effetti/vetroresina_03.ogg",
+  "canali": 1,
+  "durata": 2.4,
+  "loop": false,
+  "fonte": "sintesi",
+  "nota": "una statua che si volta alle tue spalle",
+  "lufs": -29.1,
+  "lufs_max": -22.5
  },
  "enigmi/cassaforte_apre": {
   "file": "res://audio/enigmi/cassaforte_apre.ogg",

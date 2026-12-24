@@ -14,6 +14,9 @@ const SHADER := preload("res://scripts/racconto/foto_nera.gdshader")
 ## Fin dove può arrivare in ogni tappa: chi le sta vicino vede prima, ma non oltre.
 const TETTI := {&"interni": 0.06, &"sala": 0.14, &"rapide": 0.30, &"fiume": 0.40, &"infermeria": 0.50, &"show": 0.62, &"torre": 0.74, &"tunnel": 0.86, &"finale": 1.0}
 ## Sopra questa vicinanza la carta prende luce; in quanti secondi, a lei addosso, fa tutta la strada.
+## Il grado di colore della zona (LutViva.nome) dice in che tappa siamo, senza chiedere niente alle zone.
+const ZONE := {&"interni": &"interni", &"sala_accesa": &"sala", &"tecnici": &"sala", &"fiume": &"fiume", &"infermeria": &"infermeria", &"pozze": &"infermeria",
+	&"sala_buio": &"show", &"torre": &"torre", &"tunnel": &"tunnel"}
 const SOGLIA := 0.5
 const SECONDI_PIENA := 70.0
 
@@ -117,10 +120,21 @@ static func monta(livello: Node) -> FotoNera:
 
 func _ready() -> void:
 	add_to_group(&"persist")
+	if GameState.snapshot.is_empty():
+		ricomincia()     # una partita nuova: la foto è nera
 	set_process(accesa)
 
 
+var _guarda := 0.0
+
+
 func _process(delta: float) -> void:
+	_guarda -= delta
+	if _guarda <= 0.0:
+		_guarda = 1.0
+		var z: StringName = ZONE.get(LutViva.attiva.nome if LutViva.attiva else &"", &"")
+		if z != &"" and TETTI[z] > _tetto:
+			tappa(z)
 	esponi(LuceDiLei.vicinanza, delta)
 
 

@@ -21,6 +21,7 @@ func _run() -> void:
 	_transizione()
 	await _lente()
 	_gocce()
+	_pupilla()
 	if DisplayServer.get_name() != "headless":
 		await _sulla_scheda()
 	print("RISULTATO: %d controlli ok, %d falliti" % [_ok, _no])
@@ -47,6 +48,10 @@ func _gradi() -> void:
 
 
 func _transizione() -> void:
+	var posti := {"Tecnici/Logica/Checkpoint/CheckpointPozzo": &"tecnici", "Risalita/Fiume/Checkpoint/CheckpointApprodo": &"fiume",
+			"Risalita/Infermeria/Checkpoint/CheckpointIngresso": &"infermeria", "Risalita/StanzaPozze/Checkpoint/CheckpointIngresso": &"pozze",
+			"Gioco/CheckpointTorre": &"torre", "Gioco/CheckpointIngresso": &""}
+	_controlla(posti.keys().all(func(k): return LutViva.di_checkpoint(k) == posti[k]), "ogni checkpoint ha il grado della sua zona")
 	var l := LutViva.attiva
 	LutViva.grado(&"tunnel", 0.0)
 	LutViva.grado(&"pozze", 1.0)
@@ -115,6 +120,33 @@ func _gocce() -> void:
 	GocceOcchi.attive = Grafica._gocce
 
 
+## La pupilla toglie e restituisce, ma non regala mai: il fattore non passa mai uno.
+func _pupilla() -> void:
+	Pupilla.azzera()
+	Pupilla.ferisci(1.1)
+	var minimo := 1.0
+	var massimo := 0.0
+	for i in 600:
+		Pupilla.passo(0.1)
+		var f := Pupilla.fattore()
+		minimo = minf(minimo, f)
+		massimo = maxf(massimo, f)
+	_controlla(minimo < 0.5 and massimo <= 1.0 and is_equal_approx(Pupilla.fattore(), 1.0), "la pupilla: da %.2f torna a uno e non lo passa mai in 60 s" % minimo)
+	Grafica.valori["riduci_lampi"] = true
+	Pupilla.ferisci(1.1)
+	_controlla(is_equal_approx(Pupilla.fattore(), 1.0), "con «Riduci i lampi» niente pupilla")
+	Grafica.valori["riduci_lampi"] = false
+	Pupilla.azzera()
+	var cam := Camera3D.new()
+	add_child(cam)
+	cam.current = true
+	var davanti := Percezione.sullo_schermo(Vector3(0, 0, -5), cam)
+	var sinistra := Percezione.sullo_schermo(Vector3(-5, 0, 0), cam)
+	var dietro := Percezione.sullo_schermo(Vector3(0.5, 0, 5), cam)
+	_controlla(davanti.is_equal_approx(Vector2(0.5, 0.5)) and sinistra.x < 0.0 and dietro.x > 1.0, "dove sta lei sullo schermo: davanti %s, a sinistra %s, dietro a destra %s" % [davanti, sinistra.snappedf(0.01), dietro.snappedf(0.01)])
+	cam.free()
+
+
 func _sulla_scheda() -> void:
 	var args := OS.get_cmdline_user_args()
 	var cartella := args[1] if args.size() > 1 else ""
@@ -175,9 +207,15 @@ func _sulla_scheda() -> void:
 		var d := 0
 		for x in range(3, nuda.get_width(), 31):
 			for y in range(3, nuda.get_height(), 29):
+				# (non sulla riga fra una fascia e l'altra: lì lavora l'antialiasing, non la Lente)
+				if absf(y - nuda.get_height() * 0.33) < 4.0 or absf(y - nuda.get_height() * 0.66) < 4.0:
+					continue
 				var a := nuda.get_pixel(x, y)
 				var b := con.get_pixel(x, y)
+				var q0 := d
 				d = maxi(d, roundi(maxf(absf(a.r - b.r), maxf(absf(a.g - b.g), absf(a.b - b.b))) * 255))
+				if d > q0 and d > 1:
+					print("   differenza a %d,%d: %s contro %s" % [x, y, a * 255.0, b * 255.0])
 		_controlla(d <= 1, "la Lente %s a zero non cambia l'immagine (differenza massima %d)" % ["bagnata" if bagnata else "asciutta", d])
 	Lente.attiva.set_process(true)
 	if cartella != "":
