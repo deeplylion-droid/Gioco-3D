@@ -72,12 +72,12 @@ jobs:
           echo "versione=$VER" >> "$GITHUB_OUTPUT"
           echo "Versione: $VER"
 
-      # Da zero, come sempre, dove nasce una Release o l'importazione che scaricano gli altri; sui branch delle squadre si
+      # Da zero, come sempre, dove nasce una Release e sulle candidate; sugli altri branch, lavoro/stupore compreso, si
       # parte dall'ultima importazione pronta e Godot rifà solo quello che è cambiato.
       - name: Importa il progetto
         env:
           GH_TOKEN: ${{ github.token }}
-          DA_ZERO: ${{ github.ref == 'refs/heads/main' || github.ref == 'refs/heads/lavoro/stupore' || startsWith(github.ref, 'refs/heads/lavoro/candidata-') || startsWith(github.ref, 'refs/heads/lavoro/correttiva-') }}
+          DA_ZERO: ${{ github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/heads/lavoro/candidata-') || startsWith(github.ref, 'refs/heads/lavoro/correttiva-') }}
         run: |
           if [ "$DA_ZERO" = true ]; then bash tools/godot_importa.sh godot; else bash tools/importazione_pronta.sh; fi
           df -h / | tail -1
