@@ -42,6 +42,7 @@ python3 tools/ci/strati_luci.py godot
 
 [[test]]
 nome = "Pezzi staccati dentro i modelli generati (isole delle mesh entro 2 mm; ammessi col motivo e appoggiati nel gioco; il lucchetto sospeso della grata della 0.5.0)"
+limite_minuti = 20
 subito = true
 comando = '''
 python3 -m pip install --quiet numpy scipy

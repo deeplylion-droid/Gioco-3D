@@ -660,12 +660,13 @@ func puo_attaccare() -> bool:
 	return true
 
 
-## Quanto dura un giro (s): i tratti giusti, alla velocità della corrente.
+## Quanto dura un giro per lo squalo (s): i tratti giusti dove può attaccare, alla velocità della corrente.
 func durata_giro() -> float:
 	var l := 0.0
-	for t in find_children("*", "TrattoFiume", true, false):
-		if not (t as TrattoFiume).ramo_sbagliato:
-			l += (t as TrattoFiume).lunghezza()
+	for t: TrattoFiume in find_children("*", "TrattoFiume", true, false):
+		# (la Galleria della nanna non conta: lì lo squalo non passa, vedi puo_attaccare)
+		if not t.ramo_sbagliato and not (t.uscita and t.lunghezza() > 30.0):
+			l += t.lunghezza()
 	return l / maxf(velocita, 0.1)
 
 

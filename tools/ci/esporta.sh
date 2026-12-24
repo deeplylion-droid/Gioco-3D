@@ -36,9 +36,9 @@ case "$1" in
     esporta "Windows Portatile" ../build/windows_unico/JillyJubilee.exe
     test "$(stat -c %s build/windows_unico/JillyJubilee.exe)" -gt 100000000
     python3 tools/verifica_pck.py build/windows_unico/JillyJubilee.exe 0
-    # GitHub non accetta file di Release sopra i 2 GiB: l'exe unico si pubblica solo sotto 2,1 GB,
+    # GitHub non accetta file di Release sopra i 2 GiB (2147 MB): l'exe unico si pubblica solo sotto 2140 MB,
     # altrimenti resta solo lo zip (docs/tecnico/peso_build.md: cosa si può alleggerire).
-    LIMITE_EXE=2100000000
+    LIMITE_EXE=2140000000
     PESO_EXE=$(stat -c %s build/windows_unico/JillyJubilee.exe)
     if [ "$PESO_EXE" -lt "$LIMITE_EXE" ]; then
       mv build/windows_unico/JillyJubilee.exe "build/release/JillyJubilee-windows-v$V.exe"

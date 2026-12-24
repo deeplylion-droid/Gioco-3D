@@ -121,7 +121,7 @@ def main():
     salva(CART, 'cuore_ultimo', ultimo(np.random.default_rng(31)), loudness=-15, corto=True)
     for k in range(3):
         salva(CART, f'banco_lampade_{k + 1:02d}', banco(np.random.default_rng(40 + k), 1 + .1 * k), loudness=-15, corto=True)
-    salva(CART, 'corrente_taglio', taglio(np.random.default_rng(50)), loudness=-11, corto=True)
+    salva(CART, 'corrente_taglio', taglio(np.random.default_rng(50)), loudness=-11, picco=-1.6, corto=True)
     salva(CART, 'orecchio_fischio', fischio(np.random.default_rng(51)), loudness=-38)
     salva(CART, 'paperella_colpetti', colpetti(np.random.default_rng(52)), loudness=-20, corto=True)
     salva(CART, 'passetti_gomma', passetti(np.random.default_rng(53)), loudness=-20, corto=True)
