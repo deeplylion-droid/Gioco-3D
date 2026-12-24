@@ -126,6 +126,9 @@ void fragment() {
 	AO_LIGHT_AFFECT = 0.4;
 	EMISSION = s.emi;
 	NORMAL = sup_normale(s, T, B, VIEW_MATRIX);
+	if (!immerso) {                     // le vene di luce che l'acqua vicina manda su muri e soffitti
+		EMISSION += s.alb * acqua_rimbalzo(wp, ng) * 6.0;
+	}
 	v_depth_below = sotto;
 	v_absorption = wb.absorption;
 	v_turbidity = wb.turbidity;

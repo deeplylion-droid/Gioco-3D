@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""I quattordici disegni a pastello bianco: si vedono solo a muro bagnato (addons/superfici/pastello_bianco.gd).
+"""Dieci dei quattordici disegni a pastello bianco (gli altri quattro sono di racconto, racconto.py): si vedono solo a muro bagnato (addons/superfici/pastello_bianco.gd).
     blender-venv/bin/python assets_src/scarabocchi/bianchi.py [foglio.jpg]
 Solo la cera (un canale): 512 x 512, 1 pixel = 2 mm. Niente lettere, numeri, frecce. Escono in addons/superfici/pastello/.
 """
@@ -230,43 +230,22 @@ def da_finire(p):
     p.tratto([(436, 274), (470, 282)], B, larg_mm=12)
 
 
-def foglio(tutti, quanti=46, largo=2560, alto=640, seme=5):
-    """Trent'anni di messaggi: un foglio largo 5,12 m e alto 1,28 che si ripete di lato."""
-    r = np.random.default_rng(seme)
-    F, posti = np.zeros((alto, largo)), []
-    for k in range(quanti * 30):
-        if len(posti) >= quanti:
-            break
-        s = r.uniform(.30, .62) if len(posti) > 8 else r.uniform(.62, .85)
-        x, y = r.uniform(0, largo), r.uniform(0, alto - N * s * .86)
-        c = (x + N * s / 2, y + N * s * .55)
-        if any(math.hypot((c[0] - a + largo / 2) % largo - largo / 2, (c[1] - b) * 1.15) < (s + q) * N * .36 for a, b, q in posti):
-            continue
-        posti.append((*c, s))
-        im = tutti[(len(posti) * 7) % 12].rotate(r.uniform(-9, 9), Image.BICUBIC)
-        if r.random() < .5:
-            im = im.transpose(Image.FLIP_LEFT_RIGHT)
-        im = im.resize((int(N * s),) * 2, Image.LANCZOS)
-        a = np.asarray(im, float) * r.uniform(.65, 1.0)
-        for j in range(a.shape[1]):
-            i0 = int(y)
-            h = min(a.shape[0], alto - i0)
-            col = int(x + j) % largo
-            F[i0:i0 + h, col] = np.maximum(F[i0:i0 + h, col], a[:h, j])
-    print('foglio del finale:', len(posti), 'disegni ogni 5 metri')
-    return Image.fromarray(F.astype('uint8'), 'L')
-
-
 SERIE = [('mano_per_mano', mano_per_mano), ('canta_nasconditi', canta_nasconditi), ('fai_finta', fai_finta), ('acqua_chiara', acqua_chiara),
          ('acqua_sua', acqua_sua), ('ruota', ruota), ('la_riga', la_riga), ('il_posto', il_posto), ('li_teneva', li_teneva),
          ('nave_storta', nave_storta), ('la_torta', la_torta), ('il_cubo', il_cubo), ('tu_lontano', tu_lontano), ('tu_vicino', tu_vicino),
          ('tu_adesso', tu_adesso), ('da_finire', da_finire)]
+
+# Provati e lasciati fuori: nei disegni bianchi i bambini che si contano sono otto, e di ritratti del giocatore ce ne sono gia' cinque
+# (DECISIONI.md). Il foglio del finale lo fa racconto.
+FUORI = {'mano_per_mano', 'il_posto', 'tu_lontano', 'tu_vicino', 'tu_adesso', 'da_finire'}
 
 if __name__ == '__main__':
     fuori = f'{QUI}/../../godot/addons/superfici/pastello'
     os.makedirs(fuori, exist_ok=True)
     tutti = []
     for i, (nome, f) in enumerate(SERIE):
+        if nome in FUORI:
+            continue
         p = Pastello(N, N, 700 + i, mm=2.0)
         f(p)
         a = np.asarray(p.finisci(), float) / 255
@@ -276,12 +255,7 @@ if __name__ == '__main__':
         if not os.path.exists(f'{fuori}/{nome}.png.import'):
             open(f'{fuori}/{nome}.png.import', 'w').write('[remap]\n\nimporter="image"\ntype="Image"\n')
         tutti.append(im)
-    f = foglio(tutti)
-    f.save(f'{fuori}/foglio_finale.png', optimize=True)
-    if not os.path.exists(f'{fuori}/foglio_finale.png.import'):
-        open(f'{fuori}/foglio_finale.png.import', 'w').write('[remap]\n\nimporter="image"\ntype="Image"\n')
     if len(sys.argv) > 1:
-        f.resize((1600, 400), Image.LANCZOS).save(sys.argv[1] + '_foglio.jpg')
         s = Image.new('L', (5 * 316, 4 * 316), 40)
         for i, im in enumerate(tutti):
             s.paste(im.resize((310, 310), Image.LANCZOS), ((i % 5) * 316, (i // 5) * 316))

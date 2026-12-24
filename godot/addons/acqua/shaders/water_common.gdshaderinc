@@ -20,7 +20,7 @@ global uniform int water_glow_count;
 const float WATER_IOR = 1.333;
 const int WATER_MAX_BODIES = 12;
 
-// Dati di una massa d'acqua letti dalla tabella globale (4 texel per vasca).
+// Dati di una massa d'acqua letti dalla tabella globale (5 texel per vasca).
 struct WaterBody {
 	bool found;
 	vec4 rect;          // min x, min z, max x, max z
@@ -50,11 +50,14 @@ WaterBody water_body_at(vec3 wp, float margin) {
 		if (i >= water_body_count) {
 			break;
 		}
-		vec4 r = texelFetch(water_bodies_tex, ivec2(i * 4, 0), 0);
+		vec4 r = texelFetch(water_bodies_tex, ivec2(i * 5, 0), 0);
 		if (wp.x >= r.x - margin && wp.x <= r.z + margin && wp.z >= r.y - margin && wp.z <= r.w + margin) {
-			vec4 a = texelFetch(water_bodies_tex, ivec2(i * 4 + 1, 0), 0);
-			vec4 c = texelFetch(water_bodies_tex, ivec2(i * 4 + 2, 0), 0);
-			vec4 d = texelFetch(water_bodies_tex, ivec2(i * 4 + 3, 0), 0);
+			vec4 a = texelFetch(water_bodies_tex, ivec2(i * 5 + 1, 0), 0);
+			vec4 c = texelFetch(water_bodies_tex, ivec2(i * 5 + 2, 0), 0);
+			vec4 d = texelFetch(water_bodies_tex, ivec2(i * 5 + 3, 0), 0);
+			// la nave pende: quanto sale il pelo per metro (xy) e quanto è salito di recente (zw), dal centro
+			vec4 pn = texelFetch(water_bodies_tex, ivec2(i * 5 + 4, 0), 0);
+			vec2 dal_centro = clamp(wp.xz, r.xy, r.zw) - 0.5 * (r.xy + r.zw);
 			// sotto il fondo di una vasca rialzata (gli acquari dell'enigma) non si è dentro: il
 			// pavimento sotto e intorno non prende caustiche né colore
 			if (wp.y < d.a - 0.25) {
@@ -62,8 +65,8 @@ WaterBody water_body_at(vec3 wp, float margin) {
 			}
 			b.found = true;
 			b.rect = r;
-			b.level = a.x;
-			b.wet_level = a.y;
+			b.level = a.x + dot(dal_centro, pn.xy);
+			b.wet_level = max(a.y, b.level) + dot(abs(dal_centro), pn.zw) - dot(dal_centro, pn.xy);
 			b.caustics = a.z;
 			b.caustics_scale = max(a.w, 0.05);
 			b.absorption = c.rgb;
@@ -266,8 +269,14 @@ vec3 water_glow_inscatter(vec3 o, vec3 d, float len, vec3 sigma_t, float sigma_s
 		float tc = clamp(t0, 0.0, len);
 		float dc = length(o + d * tc - a.xyz);
 		float fade = 1.0 - smoothstep(a.w * 0.4, a.w, dc);
-		vec3 ext = exp(-sigma_t * (tc + dc));
-		acc += c.rgb * (ang / h) * ext * fade;
+		if (c.a < 0.0) {
+			// la luce di lei (portata negativa): non è una luce nell'acqua, è l'acqua che diventa sua. Si spegne prima
+			// il verde e mai il rosso, se no il rosa diventa una luna grigia.
+			vec3 sg = sigma_t * 0.25 + vec3(0.08, 0.95, 0.42);
+			acc += c.rgb * vec3(1.0, 0.30, 0.62) * (ang / h) * exp(-sg * (tc + dc)) * fade;
+		} else {
+			acc += c.rgb * (ang / h) * exp(-sigma_t * (tc + dc)) * fade;
+		}
 	}
 	return acc * sigma_s * 0.0796; // 1 / (4 pi)
 }

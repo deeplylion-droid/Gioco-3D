@@ -93,7 +93,9 @@ func _ready() -> void:
 
 
 func _process(delta: float) -> void:
+	speed_scale = maxf(Nave.ritmo, 0.001)   # il mare trattiene il fiato: anche il vapore
 	if a_sbuffi:
-		_t += delta
-		var s := sin(_t * 2.1) + sin(_t * 3.7 + 1.0) * 0.5
+		_t += delta * Nave.ritmo
+		# le grate espirano quando la nave scende dalla loro parte
+		var s := sin(_t * 2.1) * 0.6 + sin(_t * 3.7 + 1.0) * 0.4 + Nave.u * (1.0 if global_position.x >= 0.0 else -1.0) * 0.9
 		amount_ratio = clampf(s, 0.0, 1.0) * float([0.3, 0.6, 1.0][int(Grafica.valore("particelle"))])

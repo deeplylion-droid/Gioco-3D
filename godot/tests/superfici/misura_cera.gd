@@ -26,7 +26,7 @@ func _run() -> void:
 	cam.position = Vector3(0, 1.0, 1.7)
 	r.add_child(cam)
 	cam.make_current()
-	var p := PastelloBianco.metti(r, &"mano_per_mano", Vector3(0, 1, 0), Vector3(0, 0, 1))
+	var p := PastelloBianco.metti(r, &"il_cubo", Vector3(0, 1, 0), Vector3(0, 0, 1))
 	var errori := 0
 	for nome in ["piastrelle_verdi", "lamiera_crema"]:
 		muro.material_override = Superfici.materiale(nome)

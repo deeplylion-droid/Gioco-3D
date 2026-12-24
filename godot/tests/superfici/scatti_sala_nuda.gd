@@ -23,6 +23,7 @@ func _run() -> void:
 	Game.pause_on_focus_loss = false
 	Grafica.salva_su_disco = false
 	Grafica.applica_preset(a[4] if a.size() > 4 else "alto")
+	seed(1997)      # i neon difettosi si scelgono a caso: sempre gli stessi, se no prima e dopo non si confrontano
 	var scena: Node = (load("res://scenes/sala_principale.tscn") as PackedScene).instantiate()
 	for c in scena.get_children():
 		if c.name not in [&"Sala", &"LuciSala"]:

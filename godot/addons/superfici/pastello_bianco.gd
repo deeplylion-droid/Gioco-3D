@@ -2,7 +2,9 @@ class_name PastelloBianco
 extends Node3D
 ## Un disegno a pastello bianco su un muro: non si vede finche' il getto non bagna quel muro; poi asciuga e sparisce.
 ## Si mette col nodo appoggiato al muro, -Z che guarda DENTRO il muro (Z verso la stanza), al centro del disegno:
-##   PastelloBianco.metti(genitore, "mano_per_mano", posizione, normale)
+##   PastelloBianco.metti(genitore, "bianco_otto", posizione, normale)
+## I quattordici: dieci in addons/superfici/pastello/ (assets_src/scarabocchi/bianchi.py) e quattro di racconto (bianco_otto,
+## bianco_letti, bianco_corde, bianco_riga). Canone: dove i bambini si contano, nei disegni bianchi sono OTTO.
 ## I bambini si parlano cosi' da trent'anni. Se lo bagni con l'acqua di lei si vede meglio e brilla, ma legge anche lei: quando torni ci
 ## sono i suoi fili, e il disegno e' cancellato. Non e' mai una chiave e non lo spiega nessuno. Nessun suono.
 
@@ -13,19 +15,22 @@ signal letto_da_lei(quale: StringName)
 
 const CARTELLA := "res://addons/superfici/pastello/"
 const SHADER := preload("res://addons/superfici/cera.gdshader")
-const PX := Vector2i(88, 68)       # 2,5 cm a punto
+const PASSO := 0.025               # m per punto della maschera
 ## Spento: nessun disegno in tutto il gioco.
 static var ACCESO := true
 
-@export var disegno := &"mano_per_mano"
-@export var quadro := Vector2(2.2, 1.7)
-@export var lato := 1.0
+@export var disegno := &"bianco_otto"
+## Quanto e' grande il disegno (m).
+@export var misura := Vector2(1.0, 1.0)
+## Il pezzo di muro che si bagna (m): il disegno col suo margine.
+@export var quadro := Vector2(2.0, 1.6)
 @export var asciuga := 40.0
 
 ## 0 intero, 2 letto anche da lei (appena non guardi lo cancella), 3 cancellato
 var stato := 0
 ## Il giocatore l'ha letto almeno una volta.
 var visto := false
+var PX := Vector2i(80, 64)
 var _hb: WaterHitbox
 var _mat: ShaderMaterial
 var _img: Image
@@ -39,10 +44,11 @@ var _bagnati := 0
 var _mi: MeshInstance3D
 
 
-static func metti(genitore: Node3D, quale: StringName, pos: Vector3, normale: Vector3, lato_m := 1.0) -> PastelloBianco:
+static func metti(genitore: Node3D, quale: StringName, pos: Vector3, normale: Vector3, grande := Vector2.ZERO) -> PastelloBianco:
 	var p := PastelloBianco.new()
 	p.disegno = quale
-	p.lato = lato_m
+	p.misura = grande if grande != Vector2.ZERO else misura_di(quale)
+	p.quadro = Vector2(p.misura.x + 0.7, p.misura.y + 0.6)
 	p.name = "Pastello_" + quale
 	p.transform = Transform3D(Basis.looking_at(-normale, Vector3.UP), pos)
 	genitore.add_child(p)
@@ -55,6 +61,7 @@ func _ready() -> void:
 	add_to_group(&"persist")
 	add_to_group(&"pastello_bianco")
 	Superfici.precarica()
+	PX = Vector2i((quadro / PASSO).round())
 	_img = Image.create_empty(PX.x, PX.y, false, Image.FORMAT_RF)
 	_tex = ImageTexture.create_from_image(_img)
 	_mat = ShaderMaterial.new()
@@ -64,7 +71,7 @@ func _ready() -> void:
 	for k in [&"rumore", &"colature", &"fili"]:
 		_mat.set_shader_parameter(k, Superfici.maschera(k))
 	_mat.set_shader_parameter(&"quadro", quadro)
-	_mat.set_shader_parameter(&"lato_disegno", lato)
+	_mat.set_shader_parameter(&"misura", misura)
 	_mat.set_shader_parameter(&"dura", asciuga)
 	var q := QuadMesh.new()
 	q.size = quadro
@@ -89,54 +96,42 @@ func _ready() -> void:
 	set_process(false)
 
 
-## Il finale: una parete intera (`largo` x `alto` m, `pos` al centro) con trent'anni di disegni dal pavimento a 1,28 m. Non si bagna col
-## getto: `allaga(muri, secondi)` fa scendere il mare su tutte insieme.
-static func muro(genitore: Node3D, pos: Vector3, normale: Vector3, largo: float, alto: float) -> MeshInstance3D:
-	Superfici.precarica()
-	var mat := ShaderMaterial.new()
-	mat.shader = SHADER
-	mat.set_shader_parameter(&"disegno", texture(&"foglio_finale"))
-	for k in [&"rumore", &"colature", &"fili"]:
-		mat.set_shader_parameter(k, Superfici.maschera(k))
-	mat.set_shader_parameter(&"quadro", Vector2(largo, alto))
-	mat.set_shader_parameter(&"ripeti", Vector2(5.12, 1.28))
-	var q := QuadMesh.new()
-	q.size = Vector2(largo, alto)
-	var mi := MeshInstance3D.new()
-	mi.name = "MuroPastello"
-	mi.mesh = q
-	mi.material_override = mat
-	mi.transform = Transform3D(Basis.looking_at(-normale, Vector3.UP), pos + normale * 0.006)
-	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	mi.gi_mode = GeometryInstance3D.GI_MODE_DISABLED
-	genitore.add_child(mi)
-	return mi
-
-
-## Il mare trova le fessure e scende su tutte le pareti insieme: i disegni compaiono dall'alto in giu'.
-static func allaga(muri: Array, secondi := 9.0) -> Tween:
-	var t: Tween = (muri[0] as Node).create_tween().set_parallel()
-	for m in muri:
-		t.tween_property((m as MeshInstance3D).material_override, "shader_parameter/allagato", 1.0, secondi).from(0.0)
-	return t
-
-
 static func texture(quale: StringName) -> Texture2D:
-	var im: Image = (load("%s%s.png" % [CARTELLA, quale]) as Image).duplicate()
-	im.convert(Image.FORMAT_L8)
+	var im := _cera(quale)
 	im.generate_mipmaps()
 	return ImageTexture.create_from_image(im)
 
 
+## Solo la cera, un canale. I disegni di racconto sono bianchi con l'alfa.
+static func _cera(quale: StringName) -> Image:
+	if Contrassegni.DISEGNI.has(quale):
+		var r := Contrassegni.texture_disegno(quale).get_image()
+		if r.is_compressed():
+			r.decompress()
+		r.convert(Image.FORMAT_RGBA8)
+		var dati := r.get_data()
+		var a := PackedByteArray()
+		a.resize(r.get_width() * r.get_height())
+		for i in a.size():
+			a[i] = dati[i * 4 + 3]
+		return Image.create_from_data(r.get_width(), r.get_height(), false, Image.FORMAT_L8, a)
+	var im: Image = (load("%s%s.png" % [CARTELLA, quale]) as Image).duplicate()
+	im.convert(Image.FORMAT_L8)
+	return im
+
+
+static func misura_di(quale: StringName) -> Vector2:
+	return Contrassegni.misura_disegno(quale) if Contrassegni.DISEGNI.has(quale) else Vector2(1.0, 1.0)
+
+
 ## I punti della maschera dove c'e' cera: per sapere quando il disegno si e' letto davvero.
 func _prepara_cera() -> void:
-	var im: Image = (load("%s%s.png" % [CARTELLA, disegno]) as Image).duplicate()
-	im.convert(Image.FORMAT_L8)
+	var im := _cera(disegno)
 	im.resize(32, 32, Image.INTERPOLATE_BILINEAR)
 	_cera_px.resize(PX.x * PX.y)
 	for y in PX.y:
 		for x in PX.x:
-			var u := ((Vector2(x + 0.5, y + 0.5) / Vector2(PX) - Vector2(0.5, 0.5)) * quadro / lato + Vector2(0.5, 0.5)) * 32.0
+			var u := ((Vector2(x + 0.5, y + 0.5) / Vector2(PX) - Vector2(0.5, 0.5)) * quadro / misura + Vector2(0.5, 0.5)) * 32.0
 			if u.x >= 0 and u.y >= 0 and u.x < 32 and u.y < 32 and im.get_pixel(int(u.x), int(u.y)).r > 0.12:
 				_cera_px[y * PX.x + x] = 1
 

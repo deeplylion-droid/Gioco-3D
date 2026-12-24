@@ -14,5 +14,8 @@ func _ready() -> void:
 		if n.has_meta(&"superfici_zona"):
 			z = n.get_meta(&"superfici_zona")
 			break
+		if n.scene_file_path.contains("/spot/"):
+			z = "sala_spot"             # lo spot: la nave nuova e pulita
+			break
 		n = n.get_parent()
 	Superfici.applica(get_parent(), z)

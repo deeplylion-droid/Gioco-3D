@@ -39,7 +39,9 @@ static func barlow(forte := false) -> Font:
 static func tema() -> Theme:
 	if _cache.has("tema"):
 		return _cache["tema"]
+	# (parte dal tema di tutto il gioco, TreMani: qui cambiano solo le voci grandi del titolo e la barra)
 	var t := Theme.new()
+	t.merge_with(TreMani.tema())
 	t.default_font = _BARLOW
 	t.default_font_size = 19
 	t.set_color("font_color", "Label", TESTO)

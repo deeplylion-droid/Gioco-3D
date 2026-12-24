@@ -337,10 +337,13 @@ void sup_mare(inout Sup s) {
 		s.cav = mix(s.cav, b2.a, marcio) * mix(1.0, 0.72, stacco * (1.0 - smoothstep(so + 0.012, so + 0.05, q)));
 		s.met = mix(s.met, 0.2 * step(0.5, float(strato_ferro == 1)), stacco * (1.0 - marcio));
 	}
-	float acqua = max(s.mem.r * forza_acqua, sup_velo(s.p, s.ng));
+	float acqua = max(s.mem.r * forza_acqua, sup_velo(s.p, s.ng, s.px));
 	if (acqua > 0.015) {
 		float giu = s.alt;
-		float x = s.uv.x + giu * sup_pende(s.p);
+		vec3 asse;
+		vec3 su_muro;
+		sup_assi(s.ng, asse, su_muro);
+		float x = s.uv.x + giu * sup_pende(asse);
 		float c = texture(colature, vec2(x * 0.62 + 0.012 * s.n1, giu * 0.13)).r;
 		float cola = s.vert * smoothstep(0.78 - acqua * 0.34, 1.02 - acqua * 0.34, c * 0.72 + s.n1 * 0.28) * smoothstep(0.03, 0.30, acqua);
 		s.alb = mix(s.alb, s.alb * mix(vec3(0.66, 0.60, 0.50), vec3(0.64, 0.42, 0.27), clamp(s.mem.g * 1.3, 0.0, 1.0)), cola * 0.5);
@@ -429,11 +432,14 @@ void sup_lei_cresce(inout Sup s) {
 		return;
 	}
 	float pres = smoothstep(s.mem.a - 0.02, s.mem.a + 0.13, presenza + (s.n1 - 0.5) * 0.12) * step(0.004, s.mem.a + s.mem.r + s.mem.g + s.mem.b);
+	// due o tre trecce e poi muro vuoto: se copre tutto diventa una carta da parati
+	float gruppo = sin(s.uv.x * 1.55 + 0.4) + 0.7 * sin(s.uv.x * 0.67 + 2.1);      // solo di lato: ogni treccia resta intera
+	pres *= smoothstep(0.75 - 2.6 * presenza, 1.25 - 2.6 * presenza, gruppo);
 	if (pres <= 0.002) {
 		return;
 	}
-	// trecce pettinate che salgono dall'acqua: il disegno segue il muro (v in su), una corrente larga lo piega e nasconde il passo
-	vec2 uf = vec2(s.uv.x + (texture(rumore, s.uv * 0.045 + 0.71).r - 0.5) * 1.1, s.uv.y) / 1.2;
+	// trecce pettinate che salgono dall'acqua: il disegno segue il muro (v in su), una curva larga lo piega e nasconde il passo (mai un rumore: le attorciglia)
+	vec2 uf = vec2(s.uv.x + 0.16 * sin(s.uv.y * 1.3 + s.uv.x * 0.45) + 0.07 * sin(s.uv.y * 2.9 - s.uv.x * 0.8 + 1.7), s.uv.y) / 1.2;
 	vec2 fx = s.dx / 1.2;
 	vec2 fy = s.dy / 1.2;
 	const float PF = 0.0028;
@@ -448,11 +454,10 @@ void sup_lei_cresce(inout Sup s) {
 	s.rgh = mix(s.rgh, 0.14, filo);
 	s.n = mix(s.n, vec2(-df.x, df.y) * 2.4, filo);
 	s.met *= 1.0 - filo;
-	vec4 lei = sup_lei();
-	if (lei.w > 0.0) {
-		vec3 dl = lei.xyz - s.p;
-		float onda = pow(0.5 + 0.5 * cos(TAU * (length(dl) * 0.35 - sup_tempo() * 0.7)), 9.0);
-		s.emi += vec3(1.0, 0.016, 0.26) * pres * (filo * 0.55 + f.b * 0.9 + velo * 0.03) * onda * lei.w * exp(-length(dl) * 0.16);
+	if (lei_dove.w > 0.0) {             // spenti senza di lei: il rosa non mente mai
+		vec3 dl = lei_dove.xyz - s.p;
+		float onda = 0.15 + 0.85 * pow(0.5 + 0.5 * cos(TAU * (length(dl) * 0.35 - sup_tempo() * 0.7)), 9.0);
+		s.emi += lei_rosa * lei_rosa * pres * (filo * f.r * 1.3 + f.b * 2.4 + velo * 0.05) * onda * lei_dove.w * exp(-length(dl) * 0.16);
 	}
 }
 

@@ -30,7 +30,13 @@ Superfici.materiale("vernice", "torre", {"tinta": Color(0.2, 0.3, 0.4), "lucido"
 - **Caricamento**: `Superfici.precarica()` durante una schermata nera. **Preset**: `Superfici.qualita(0..3)`.
 - **Indietro**: `Superfici.NUOVE = false` ridà i materiali di prima; quindi scrivete `var m = Superfici.materiale(...)` e tenete il vecchio se è null.
 
+## Il pastello bianco
+`PastelloBianco.metti(genitore, &"fai_finta", posizione_sul_muro, normale)`: compare quando il getto bagna quel muro, sparisce in 40 secondi. Mai una
+chiave, mai un suono. I quattordici: `canta_nasconditi`, `fai_finta`, `acqua_chiara`, `acqua_sua`, `ruota`, `la_riga` (aiutano), `li_teneva`,
+`nave_storta`, `la_torta`, `il_cubo` (raccontano) e i quattro di racconto (`bianco_otto`, `bianco_letti`, `bianco_corde`, `bianco_riga`). Ogni disegno
+una volta sola in tutto il gioco, sotto 1,3 m, su un muro sgombro che il giocatore può colpire. Segnali: `scoperto`, `letto_da_lei`.
+
 Memoria della zona (colature con la loro sorgente, riga delle mani) e crescita di lei sono già parametri: le cuoce e le accende materiali.
 
 **Rifare uno strato**: `blender-venv/bin/python assets_src/superfici/genera_biblioteca.py <cartella> [nome]`, poi `comprimi_biblioteca.gd` col renderer
-acceso (riga di comando in testa al file). Campionario: `tests/superfici/scatto_campionario.gd`. Prova: `tests/superfici/test_superfici.gd`.
+acceso (riga di comando in testa al file). Campionario: `tests/superfici/scatto_campionario.gd`. Prova: `tests/squadre/materiali/`.

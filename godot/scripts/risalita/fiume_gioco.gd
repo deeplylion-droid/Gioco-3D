@@ -72,6 +72,18 @@ const SCIVOLO_L := 4.0
 const SCIVOLO_A := 0.7
 const SCIVOLO_DISCESA := 0.2
 
+## La giostra (build di stupore, docs/visione/reparti/risalita_fiume.md): seduti sulla ciambella, la lucina che corre sul
+## filo e i fari sotto il pelo al posto delle lampade a gabbia dell'anello (i modelli restano, spenti), l'acqua che si
+## legge, la fila «alto così» (FiumeGiostra, FiloLampadine, FiumeAcqua). Falso: il fiume della 0.6.1.
+const LUCI_GIOSTRA := true
+const ACQUA_NUOVA := true
+## I fari sommersi con LUCI_GIOSTRA: colore, energia, portata.
+const FARO_COLORE := Color(0.84, 0.93, 0.82)
+const FARO_ENERGIA := 1.0
+const FARO_RAGGIO := 4.2
+
+var acqua: FiumeAcqua
+var giostra: FiumeGiostra
 var mat_vasca: Material
 var mat_banca: Material
 var mat_acqua: Material
@@ -97,6 +109,7 @@ var _barriere_forma: ConcavePolygonShape3D
 var _pezzi_pavimento: Array = []
 var _mat_globo: StandardMaterial3D
 var _mat_faro: StandardMaterial3D
+var _mat_faro_giostra: ShaderMaterial
 ## Vero: _ready non costruisce niente, lo fa [method costruisci_a_pezzi] un po' per fotogramma.
 var costruzione_a_pezzi := false
 var costruita := false
@@ -134,7 +147,14 @@ func _costruisci() -> void:
 	_tiri.clear()
 	mat_vasca = load(DIR + "mat_mosaico_blu.tres")
 	mat_banca = load(DIR + "mat_cemento.tres")
+	if ACQUA_NUOVA or LUCI_GIOSTRA:
+		acqua = FiumeAcqua.new()
+		acqua.name = "Acqua"
+		add_child(acqua)
 	mat_acqua = load(DIR + "acqua_fiume.tres")
+	if ACQUA_NUOVA:
+		mat_acqua = FiumeAcqua.materiale()
+		acqua.materiali.append(mat_acqua)
 	mat_roccia = load(DIR + "mat_roccia_ocra.tres")
 	_mat_globo = StandardMaterial3D.new()
 	_mat_globo.albedo_color = Color(1.0, 0.85, 0.55)
@@ -173,6 +193,16 @@ func _costruisci() -> void:
 	await _ciambelle_a_riva()
 	_marker()
 	_checkpoint()
+	if LUCI_GIOSTRA:
+		giostra = FiumeGiostra.new()
+		giostra.name = "Giostra"
+		giostra.casa = self
+		add_child(giostra)
+		await giostra.costruisci(_pausa)
+	# le cose delle altre squadre (innesti/LEGGIMI.md)
+	for passo: Callable in Innesti.passi(self, &"fiume"):
+		await _pausa()
+		passo.call()
 	costruita = true
 
 
@@ -612,6 +642,9 @@ func _nastro(pts: PackedVector2Array, raggio := false) -> void:
 	st.begin(Mesh.PRIMITIVE_TRIANGLES)
 	var dist := 0.0
 	var w := W * 0.5 - 0.01
+	# (l'acqua nuova si gonfia: il nastro è fatto di quadretti, 8 di traverso e uno ogni 25 cm)
+	var trav := 8 if ACQUA_NUOVA else 1
+	var lungo := 2 if ACQUA_NUOVA else 1
 	for i in pts.size() - 1:
 		var y0 := ACQUA + (quota_raggio(pts[i].length()) if raggio else 0.0)
 		var y1 := ACQUA + (quota_raggio(pts[i + 1].length()) if raggio else 0.0)
@@ -622,12 +655,19 @@ func _nastro(pts: PackedVector2Array, raggio := false) -> void:
 		var r0 := t0.cross(Vector3.UP).normalized()
 		var r1 := t1.cross(Vector3.UP).normalized()
 		var d1 := dist + p0.distance_to(p1)
-		var aq := [p0 - r0 * w, p0 + r0 * w, p1 + r1 * w, p1 - r1 * w]
-		var uv := [Vector2(dist / 5.0, 0), Vector2(dist / 5.0, 1), Vector2(d1 / 5.0, 1), Vector2(d1 / 5.0, 0)]
-		for idx in [0, 2, 1, 0, 3, 2]:
-			st.set_normal(Vector3.UP)
-			st.set_uv(uv[idx])
-			st.add_vertex(aq[idx])
+		for u in lungo:
+			for k in trav:
+				var aq := []
+				var uv := []
+				for c: Vector2 in [Vector2(u, k), Vector2(u, k + 1), Vector2(u + 1, k + 1), Vector2(u + 1, k)]:
+					var a := c.x / lungo
+					var b := c.y / trav
+					aq.append((p0 - r0 * w).lerp(p0 + r0 * w, b).lerp((p1 - r1 * w).lerp(p1 + r1 * w, b), a))
+					uv.append(Vector2(lerpf(dist, d1, a) / 5.0, b))
+				for idx in [0, 2, 1, 0, 3, 2]:
+					st.set_normal(Vector3.UP)
+					st.set_uv(uv[idx])
+					st.add_vertex(aq[idx])
 		dist = d1
 	_mesh(st, mat_acqua, false, false).name = "acqua_nastro"   # il pelo dell'acqua (il controllo di posizionamento lo riconosce dal nome)
 
@@ -635,16 +675,49 @@ func _nastro(pts: PackedVector2Array, raggio := false) -> void:
 func _lastra(c: PackedVector2Array) -> void:
 	var st := SurfaceTool.new()
 	st.begin(Mesh.PRIMITIVE_TRIANGLES)
-	var tri := Geometry2D.triangulate_polygon(c)
-	for k in range(0, tri.size(), 3):
-		for j in [0, 2, 1]:
-			var v: Vector2 = c[tri[k + j]]
-			st.set_normal(Vector3.UP)
-			st.set_uv(Vector2(v.x, v.y) * 0.2)
-			st.add_vertex(Vector3(v.x, ACQUA + 0.002, v.y))
-	var m := (mat_acqua as ShaderMaterial).duplicate() as ShaderMaterial
-	m.set_shader_parameter(&"flow_speed", 0.25)
+	var pezzi: Array = [c]
+	if ACQUA_NUOVA:
+		# a quadretti da 45 cm, perché si gonfi anche nelle conche
+		pezzi = []
+		var r := Rect2(c[0], Vector2.ZERO)
+		for v in c:
+			r = r.expand(v)
+		var q := 0.45
+		for i in int(ceilf(r.size.x / q)):
+			for j in int(ceilf(r.size.y / q)):
+				var o := r.position + Vector2(i, j) * q
+				var cella := PackedVector2Array([o, o + Vector2(q, 0), o + Vector2(q, q), o + Vector2(0, q)])
+				for pz: PackedVector2Array in Geometry2D.intersect_polygons(cella, c):
+					pezzi.append(pz)
+	for pz: PackedVector2Array in pezzi:
+		var tri := Geometry2D.triangulate_polygon(pz)
+		for k in range(0, tri.size(), 3):
+			var t: Array[Vector2] = [pz[tri[k]], pz[tri[k + 1]], pz[tri[k + 2]]]
+			# (la faccia in su qualunque sia il verso del pezzo)
+			if ACQUA_NUOVA and (t[1] - t[0]).cross(t[2] - t[0]) < 0.0:
+				t = [t[0], t[2], t[1]]
+			for j in ([0, 1, 2] if ACQUA_NUOVA else [0, 2, 1]):
+				st.set_normal(Vector3.UP)
+				st.set_uv(t[j] * 0.2)
+				st.add_vertex(Vector3(t[j].x, ACQUA + 0.002, t[j].y))
+	var m: ShaderMaterial
+	if ACQUA_NUOVA:
+		m = _acqua_conche()
+	else:
+		m = (mat_acqua as ShaderMaterial).duplicate() as ShaderMaterial
+		m.set_shader_parameter(&"flow_speed", 0.25)
 	_mesh(st, m, false, false).name = "acqua_lastra"
+
+
+## Il materiale dell'acqua delle conche, uno per tutte.
+var _mat_conche: ShaderMaterial
+
+
+func _acqua_conche() -> ShaderMaterial:
+	if _mat_conche == null:
+		_mat_conche = FiumeAcqua.materiale(true)
+		acqua.materiali.append(_mat_conche)
+	return _mat_conche
 
 
 static func _tangente2(pts: PackedVector2Array, i: int) -> Vector3:
@@ -974,7 +1047,8 @@ func _lampada_calda(pos: Vector3, rot_y: float, energia := 3.0, roccia: Node3D =
 	if roccia:
 		await _appoggia_su_roccia(l, roccia, Basis(Vector3.UP, deg_to_rad(rot_y)) * Vector3(0, 0, 1))
 	pos = l.position
-	if energia <= 0.0:
+	# (con la giostra le lampade dell'anello restano sulla roccia, spente: la luce è la lucina)
+	if energia <= 0.0 or (LUCI_GIOSTRA and roccia):
 		if g:
 			var mr := StandardMaterial3D.new()
 			mr.albedo_color = Color(0.25, 0.24, 0.2)
@@ -1078,12 +1152,21 @@ func _faro_subacqueo(pos: Vector3, rot_y: float) -> void:
 	cm.height = 0.03
 	f.mesh = cm
 	f.material_override = _mat_faro
+	if LUCI_GIOSTRA:
+		if _mat_faro_giostra == null:
+			_mat_faro_giostra = ShaderMaterial.new()
+			_mat_faro_giostra.shader = load("res://shaders/fiume/faro_sommerso.gdshader")
+		f.material_override = _mat_faro_giostra
 	f.position = pos + dir * 0.01
 	f.rotation_degrees = Vector3(90, rot_y, 0)
 	f.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	add_child(f)
-	var o := _luce(pos + dir * 0.4, Color(0.75, 0.95, 1.0), 1.6, 4.5)
+	var o := _luce(pos + dir * 0.4, FARO_COLORE if LUCI_GIOSTRA else Color(0.75, 0.95, 1.0),
+			FARO_ENERGIA if LUCI_GIOSTRA else 1.6, FARO_RAGGIO if LUCI_GIOSTRA else 4.5)
 	o.light_specular = 0.0
+	if LUCI_GIOSTRA:
+		o.name = "FaroSommerso"
+		acqua.aggiungi_faro(o, f)
 
 
 ## Un pannello di roccia finta (4,2 x 3,2 m, alzato fino a 4,9) col retro verso [param rot] + 180: girato
@@ -1373,10 +1456,15 @@ func _logica() -> void:
 	# all'approdo si scende sulla banchina, oltre la conca
 	fiume.discesa = global_basis * Vector3(-2.6, 0.0, 0.0) + Vector3(0.0, -GALLA + 0.05, 0.0)
 	fiume.modello_ciambella = load(DIR + "ciambella.glb")
+	fiume.seduto = LUCI_GIOSTRA
+	if LUCI_GIOSTRA:
+		fiume.modello_gambe = load("res://assets/fiume_stupore/gambe.glb")
 	# (il fiume entra coi suoi tratti, poi le paratie una per pezzo, al loro posto fra i figli: dopo i tratti, prima
 	# della ciambella. Tutto insieme era il pezzo più lungo della costruzione a pezzi, 70 ms)
 	add_child(fiume)
 	_ciambella_fosforescente(fiume.get_node_or_null(^"Ciambella"))
+	if acqua:
+		acqua.fiume = fiume
 	# lo squalo (SqualoFiume di mascotte, build 0.5.0): dopo il primo bivio segue la ciambella; FiumeLento gli fa da guida
 	fiume.pelo_sopra_la_ciambella = ACQUA - GALLA
 	var sq := SqualoFiume.new()
@@ -1527,6 +1615,8 @@ func _bivi() -> void:
 			sp.set_meta(&"risveglio_ignora", true)
 			luci.append(sp)
 		_chiuse.append(nodi + luci)
+		if LUCI_GIOSTRA and i == 2:
+			(nodi[2] as Node3D).set_meta(&"cade", 0.0)
 	_aggiorna_chiuse(1.0)
 	# Bivio 3: la colonna che nasconde il disco a chi arriva (ci si gira dopo averla passata)
 	var p3 := fiume.get_node("Paratia3") as ParatiaFiume
@@ -1601,6 +1691,15 @@ func _aggiorna_chiuse(k: float) -> void:
 			var luce := c[3 + lato] as SpotLight3D
 			var aperta := par.a_destra == (lato == 1)
 			var y := float(ch.get_meta(&"y_chiusa")) + (2.3 if aperta else 0.0)
+			if ch.has_meta(&"cade") and y < ch.position.y and giostra and giostra.arrivi.attivi:
+				# la chiusa di destra del bivio 3 si sgancia e cade: 2,3 m in 0,7 s, in faccia a lui
+				var vc := float(ch.get_meta(&"cade")) + 9.8 * get_process_delta_time()
+				ch.position.y = maxf(y, ch.position.y - vc * get_process_delta_time())
+				ch.set_meta(&"cade", vc if ch.position.y > y else 0.0)
+				luce.light_energy = lerpf(luce.light_energy, 0.0, k)
+				if ch.position.y <= y:
+					giostra.arrivi.schianto(ch.global_position)
+				continue
 			ch.position.y = lerpf(ch.position.y, y, k)
 			luce.light_energy = lerpf(luce.light_energy, 2.5 if aperta else 0.0, k)
 			_suono_chiusa(ch, absf(ch.position.y - y) > CHIUSA_ARRIVATA, aperta)
@@ -1693,9 +1792,11 @@ func _giungla() -> void:
 	for s in _strisce:
 		var k := 0
 		for v in _lungo(s, W * 0.5, 4.5, 2.0, 1.5):
-			k += 1
-			if k % 2 == (0 if v[2] > 0 else 1):
+			# (due voci per passo, una per lato: con k pari o dispari secondo il lato non ne passava nessuna, e fino alla 0.6.1
+			# i fari non ci sono mai stati)
+			if LUCI_GIOSTRA and (k / 2) % 2 == (0 if v[2] > 0 else 1):
 				_faro_subacqueo(v[0] + Vector3(0, FONDO + 0.25, 0), v[1])
+			k += 1
 	# palme di plastica nelle fioriere, fiori, maschere tiki, il pappagallo e la scimmia di vetroresina
 	var cose := [["palma_finta", 1.0, 0.9], ["fiori", 0.6, 0.5], ["palma_finta", 1.0, 0.9], ["pappagallo", 0.5, 0.4],
 			["fiori", 0.6, 0.5], ["scimmia", 0.8, 0.5], ["palma_finta", 1.0, 0.9], ["totem_tiki", 0.8, 0.6]]

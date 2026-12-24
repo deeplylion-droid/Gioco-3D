@@ -19,7 +19,6 @@
 [node name="SalaSpot" type="Node3D"]
 script = ExtResource("1_pulita")
 editor_description = "La sala principale da nuova, per lo spot VHS della crociera (inquadrature 2, 3, 5-6). Solo per lo spot: il gioco non la usa. Le scene del gioco non si toccano."
-metadata/superfici_zona = &"sala_spot"
 
 [node name="Sala" type="Node3D" parent="."]
 

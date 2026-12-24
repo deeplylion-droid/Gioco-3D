@@ -78,6 +78,8 @@ var _t_fischio := -1.0
 ## Da quanto (s) la sala è caricata e pronta: nei primi istanti lo schermo è ancora nero.
 var _appena_caricata := 0.0
 var acqua: AcquaDiLei
+## Il nascondino (24 dicembre): al posto del giro a tempo, fra la serranda e la fossa. Spento con TiCerca.gioco = false.
+var cerca: TiCerca
 var _punti: Array[Node3D] = []
 ## Quando è partito l'avviso della fossa (ms, Time.get_ticks_msec; -1: mai): per i test.
 var avviso_fossa_da := -1
@@ -90,6 +92,7 @@ func _ready() -> void:
 	acqua.name = "AcquaDiLei"
 	acqua.letale = letale
 	add_child(acqua)
+	tree_exiting.connect(func(): AcquaDiLei.fai_brillare(_luce_fossa, false))
 	# un punto d'uscita a metà di ogni lato della vasca grande, sul fondo (la posa vuole il pelo 0,88 m sopra)
 	var mezzo := vasca_grande.inner_size * 0.5
 	for d in [Vector3(mezzo.x - rientro, 0, 0), Vector3(-mezzo.x + rientro, 0, 0), Vector3(0, 0, mezzo.z - rientro), Vector3(0, 0, -mezzo.z + rientro)]:
@@ -107,6 +110,12 @@ func _ready() -> void:
 		if v:
 			volumi.append(v)
 	acqua.acque = volumi
+	cerca = TiCerca.new()
+	cerca.name = "TiCerca"
+	cerca.acqua = acqua
+	cerca.vasca = vasca_grande
+	cerca.uscite = _punti
+	add_child(cerca)
 	acqua.arriva.connect(func(_dove: Vector3): prepara_uscita(acqua.get(&"_punto"), 1.6))
 	# la fossa aspetta il giro (anche se la sala si carica prima del blackout: ripartendo da più avanti o con le luci
 	# del lampo lei non deve affacciarsi alla fossa da sola, al blackout, lontano dal giocatore)
@@ -132,6 +141,8 @@ func _physics_process(_delta: float) -> void:
 	var vicino_fossa := d_fossa <= distanza_fossa or (d_fossa <= distanza_fossa_lontano and _lontano_dal_bordo(p))
 	_aggiorna_luce_fossa(_delta)
 	var in_sala := zona.has_point(p.global_position)
+	if TiCerca.gioco and cerca.fila.is_empty() and stato != Stato.FINITO and (not in_sala or _appena_caricata < 0.5):
+		cerca.metti_la_fila(_radice_sala())
 	match stato:
 		Stato.ATTESA:
 			# la fossa c'è già stata (ripartendo da un checkpoint dopo, o con Continua): lei se n'è andata, niente giro
@@ -154,14 +165,26 @@ func _physics_process(_delta: float) -> void:
 			elif acqua.gira(_giro(), velocita):
 				stato = Stato.GIRO
 				_t_giro = 0.0
+				if _si_cerca():
+					cerca.comincia()
 		Stato.GIRO:
 			if not in_sala:
+				if cerca.in_corso() and not cerca.smetti():
+					cerca.passo(_delta, p)
+					return
 				# uscito dalla sala prima della fossa: lei se ne va, il giro ripartirà quando torna
 				if acqua.fase == AcquaDiLei.Fase.LONTANA or acqua.fase == AcquaDiLei.Fase.CALMA:
 					acqua.lascia()
 					stato = Stato.ATTESA
 					fischio_fatto = false
 					_t_fischio = -1.0
+				return
+			if _si_cerca():
+				if vicino_fossa and not _sul_bordo(p) or cerca.stato == TiCerca.Stato.FINITO:
+					if cerca.stato == TiCerca.Stato.FINITO or cerca.smetti():
+						_finisci(true)
+						return
+				cerca.passo(_delta, p)
 				return
 			# (non mentre il fischio sta chiamando la luce verso il giocatore)
 			if vicino_fossa and acqua.fase == AcquaDiLei.Fase.LONTANA and not _sul_bordo(p) and _t_fischio < 0.0:
@@ -182,6 +205,18 @@ func _physics_process(_delta: float) -> void:
 			if lei_sbuca and lei_sbuca.aspetta_il_giro and acqua.abilitata and acqua.fase == AcquaDiLei.Fase.LONTANA \
 					and in_sala:
 				_annuncia_la_fossa()
+
+
+func _si_cerca() -> bool:
+	return TiCerca.gioco and not cerca.fila.is_empty()
+
+
+## Il nodo più in alto della sala: lì sotto ci sono le mesh dei giocattoli.
+func _radice_sala() -> Node:
+	var n: Node = self
+	while n.get_parent() and n.get_parent() != get_tree().root:
+		n = n.get_parent()
+	return n
 
 
 func _finisci(_con_la_luce: bool) -> void:
@@ -310,6 +345,7 @@ func _aggiorna_luce_fossa(delta: float) -> void:
 		_luce_fossa.shadow_enabled = false
 		_luce_fossa.light_energy = 0.0
 		add_child(_luce_fossa)
+		AcquaDiLei.fai_brillare(_luce_fossa, true)
 		var c := lei_sbuca.punto_sbuca.global_transform * Vector3(0.0, 0.0, 1.4)
 		_luce_fossa.global_position = Vector3(c.x, lei_sbuca.pelo_fossa() - 0.6, c.z)
 	_t_luce += delta
