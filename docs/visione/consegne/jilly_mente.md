@@ -1,0 +1,50 @@
+# jilly-mente: decisioni e consegne
+
+Branch `lavoro/jilly-mente`. Quello che è cambiato, come si spegne, che cosa manca.
+
+| Pezzo | File | Come si torna indietro |
+|---|---|---|
+| L'acqua non mente (7) | `acqua_di_lei.gd` (`Bagliore`, `fai_brillare`) | `AcquaDiLei.acqua_brilla = false` |
+| La mente e l'API (2) | `cervello_lei.gd`, `mente_lei.gd` (autoload `Lei`), `assets/lei/*.json` | `Lei.guida[zona] = false`; `Lei.attiva = false` |
+| Il banco (9) | `tests/test_mente_lei.gd`, `user://diario_lei.csv` | |
+| Il faro (1) | `luce_occhio.gd`, `assets/lei/iride_faro.png` | `LuceOcchio.faro = false` |
+| Fuori bambola, dentro viva (3) | `pausa_bambola.gd`, `volto_lei.gd` | `MedusaAffacciata.bambola = 0` |
+| Ti cerca (4) | `ti_cerca.gd`, `lei_sala_al_buio.gd`, il regalo in `lei_sbuca.gd` | `TiCerca.gioco = false`, `LeiSbuca.fa_regali = false` |
+| Quando crede di essere sola (sez. 4) | `scena_sola.gd`, `assets/lei/scene_sole.json` | `Lei.cervello.scene_sole = false` |
+| Le prese (5) | `ui/morte_lei.gd`, `death_sequence.gd` | `MorteLei.prese_nuove = false` |
+| I ricordi (6) | `stato_lei.gd` | `ricordi_accesi[&"nome"] = false` |
+
+`TiCerca` e `MorteLei` sono accesi nel gioco e spenti nei test e negli scatti, come il Regista: chi li vuole li accende.
+
+## Per chi costruisce le zone
+
+Le istruzioni sono in testa a `scripts/creature/mente_lei.gd`. In breve: `Lei.specchio(id, zona, acqua, marker, vicini, ripari)`
+per ogni uscita, poi `Lei.guida[zona] = true`. Senza un riparo raggiungibile a passo normale nei 3,5 s dell'avviso lei non viene.
+
+## Che cosa è provato, e come
+
+- Il banco: 200 partite finte da 110 minuti, nessuna scorrettezza. Le zone del banco sono finte, tranne la sala.
+- L'ombra e la regola coincidono in 348 palline su 360 (`tests/collaudo/vista_ombra.gd`); gli errori sono tutti dalla parte
+  buona, accese ma non viste. È una scena di prova con la fila vera, non la sala.
+- `test_ti_cerca`, `test_scene_sole`, `test_prese`, `test_ricordi`, `test_volto_lei`, `test_lei_api`, `test_mente_lei`.
+- Scatti in `docs/visione/scatti/jilly-mente/`: le anteprime sono nella sala a pezzi, preset alto, in posa e con l'energia del
+  faro di prima (38; adesso è 60, coerente con la regola ma non riguardata nella sala). Le prese e le scene da sola sono su un
+  palco di prova (`scatti_lei_palco.gd`), preset basso: valgono per le pose, non per le luci.
+- `foglio_acqua_pozze_prima_taratura.jpg`: il bagliore bruciava sul bianco. Dopo è stato abbassato (16 -> 9) e reso più rosa,
+  ma non riguardato.
+
+## Che cosa manca per la 0.8.0
+
+1. **Non fatto:** il controllo di posizionamento completo della sala. Interrotto: nello stato `ti_cerca` ha dato zero oggetti
+   sospesi, il resto dei controlli non è arrivato in fondo.
+2. **Non fatto:** prima e dopo dalla stessa inquadratura, la cartolina a 1920x1080, uno scatto col preset basso nella sala, le
+   metriche del buio, il costo (draw call, luci, memoria), una partita vera col faro in movimento.
+3. **Il regalo alla fossa non ha una prova sua** e non è mai stato guardato (`LeiSbuca._regalo`): cucù, la Polaroid 9 sul bordo,
+   il tuffo. Se dà noia: `LeiSbuca.fa_regali = false`.
+4. Le scene da sola oggi si vedono solo nella sala dopo la fossa: nessun'altra zona ha ancora la guida accesa.
+5. «Ce l'hai», «In fila», «Fare il morto», «La fauce» del tunnel, e nella pupilla il riflesso del giocatore con la lancia.
+6. Le clip di jilly-corpo, in ordine: affiora, si_copre, manata, offre; prova_sorriso, io_e_te, nasconde_dietro; prende_viso,
+   tocca_segno, abbraccia; mette_in_fila, regge_a_galla, prova_nota, nanna; strappo, disegna_vetro, congeda. Finché mancano la
+   posa è «affacciata» e i nomi delle clip sono già cercati dal codice.
+7. L'intervento 8 (SB1, tunnel, stazione, portello), il resto dei ricordi e delle scene da sola, la voce F9.
+8. Negli oblò la testa premuta contro il vetro tiene la pausa: da guardare da vicino, con il broncio.
