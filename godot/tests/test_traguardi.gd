@@ -48,6 +48,7 @@ func _run() -> void:
 		get_tree().current_scene.add_child(g)
 		GameState.player = g
 	g.input_enabled = false
+	Preferenze.imposta(&"aiuti", 0)          # (un disegno che insegna passa davanti: l'adesivo aspetta)
 	GameState.collectible_collected.emit(&"polaroid", &"p01", 1, 16)
 	Traguardi.dai(&"in_posa")
 	Traguardi.dai(&"in_posa")
