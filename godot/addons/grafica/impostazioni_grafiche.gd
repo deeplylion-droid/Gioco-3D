@@ -565,20 +565,37 @@ func post_processing_visibile(v: bool) -> void:
 func _lut(indice: int) -> Texture3D:
 	if indice <= 0:
 		return null
-	if _lut_cache.has(indice):
-		return _lut_cache[indice]
-	const N := 32
+	if not _lut_cache.has(indice):
+		_lut_cache[indice] = crea_lut(indice)
+	return _lut_cache[indice]
+
+
+## Il lato della LUT: a 64 il primo texel vale mezzo passo, cioè 2 livelli su 255 (a 32 erano 4: il nero saliva).
+const LATO_LUT := 64
+
+
+## La LUT della gradazione [param indice] (0 = neutra, per il test). Il motore legge la LUT al CENTRO del texel: il
+## texel r sta a (r + 0,5) / N, non a r / (N - 1). Con la seconda, fino alla 0.6.1, anche una LUT neutra toglieva
+## 4 livelli ai neri (4 diventava 0, 8 diventava 4). Lo controlla tests/test_lut_neutra.gd: resta in CI.
+static func crea_lut(indice: int, lato := LATO_LUT) -> ImageTexture3D:
 	var fette: Array[Image] = []
-	for b in N:
-		var img := Image.create_empty(N, N, false, Image.FORMAT_RGB8)
-		for g in N:
-			for r in N:
-				var c := Color(r / float(N - 1), g / float(N - 1), b / float(N - 1))
-				img.set_pixel(r, g, _grading(indice, c))
+	for b in lato:
+		var dati := PackedFloat32Array()
+		dati.resize(lato * lato * 4)
+		var i := 0
+		for g in lato:
+			for r in lato:
+				var c := _grading(indice, Color((r + 0.5) / lato, (g + 0.5) / lato, (b + 0.5) / lato))
+				dati[i] = c.r
+				dati[i + 1] = c.g
+				dati[i + 2] = c.b
+				dati[i + 3] = 1.0
+				i += 4
+		var img := Image.create_from_data(lato, lato, false, Image.FORMAT_RGBAF, dati.to_byte_array())
+		img.convert(Image.FORMAT_RGBAH)
 		fette.append(img)
 	var tex := ImageTexture3D.new()
-	tex.create(Image.FORMAT_RGB8, N, N, N, false, fette)
-	_lut_cache[indice] = tex
+	tex.create(Image.FORMAT_RGBAH, lato, lato, lato, false, fette)
 	return tex
 
 
