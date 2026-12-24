@@ -25,3 +25,12 @@ NottiVere.quante() · .candeline() · .scritto()   # 10726 · 34 · «10.726»
 
 **La legge:** quello che lei può vedere dice sei, quello che non può vedere dice otto. I disegni a colori coi bambini per mano sono sempre sei.
 Il cubo non ha contrassegno. I contrassegni non entrano mai in un enigma. Niente misure più grandi di queste: il tratto è quello di un pastello vero.
+
+## Il finale
+`scripts/game/finale_culla.gd`: `FinaleCulla.nuovo()`, `await parti()`, segnali `fase_cambiata(fase)` e `finito`. Una riga si spegne con
+`FinaleCulla.spente[&"foto"] = true`. Da F9 «Finale, passo per passo»; i tasti 1-9 ripartono dalle fasi dopo.
+Prova: `tests/squadre/racconto/test_finale_culla.gd`. Scatti: `tests/squadre/racconto/scatti_finale.gd <cartella> [fasi]`.
+
+## La foto nera
+`FotoNera.monta(livello)` la fa crescere con la luce di lei e la salva; `FotoNera.tappa(&"fiume")` quando si entra in una zona;
+`FotoNera.oggetto()` è la Polaroid da mettere in mano. `PrimaInquadratura` è la prima e l'ultima immagine del gioco.
