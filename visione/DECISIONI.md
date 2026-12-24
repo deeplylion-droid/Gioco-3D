@@ -20,9 +20,20 @@ parola, perché da piccolo ci ha giocato; la paura è riconoscerlo.
 | Finale | il girotondo | ci si prende per mano, e c'è un posto |
 
 ## Il tema
-**«C'è un posto anche per te.»** Sei bambini (turchese col cubo, agnellino, rosso, verde, viola, blu) e un settimo posto, da adulto, sempre
-vuoto: la fila davanti al cuore della nave, la settima tazza e il settimo letto sulla giostra del fiume, la settima sedia in infermeria, il
-settimo letto nei camerini, il posto vuoto in platea, il cerchio aperto del finale, il bordo della piscina nel menu dopo la fine. Mai spiegato.
+**«C'è un posto anche per te.»** È quello che tutti ti dicono, ed è una bugia gentile: *anche* è la parola sbagliata. **Quel posto era già il tuo.** Il cambio lo
+fa il giocatore con le mani, non una scena che glielo dice. La domanda che si porta dietro è **«di chi è quel posto?»**: nell'atto I crede di un bambino che
+manca, e di essere venuto a prenderlo; nel II e nel III crede che vogliano tenere lui; nel IV capisce che era il suo. Il documento che comanda è
+`reparti/racconto.md`: la tabella 2.2 (ogni cosa che ti spaventa è qualcuno che ti riconosce) e la mappa 2.4 (un'immagine, un seme, un raccolto per zona).
+
+**Numeri uguali per tutti:** otto bambini nelle foto del 1997, sei oggi, tre che mancano, uno sei tu. Ventuno grandi. Sei note e una. La data è il 12 agosto 1997.
+**A colori sei, in bianco otto:** nei disegni che lei può vedere i bambini sono sei; in quelli a pastello bianco, che escono solo col muro bagnato, otto.
+Ogni bambino ha un **contrassegno** (il disegnino dell'asilo al posto del nome): margherita l'agnellino, berretto il rosso, squalo il verde, aquilone la viola,
+ape il blu, **balena tu**, treccia e fiocco i due che mancano; il cubo non ne ha. Mai in un enigma, mai una lettera scritta.
+
+**Il settimo posto: dieci posti, dieci verbi** (`racconto.md`, 5), ogni volta un passo più vicino al tuo corpo, mai uguale: lo guardi (spot), l'hai lasciato vuoto
+tu (le scarpe), lo vedi in mezzo a loro (piscina, traversata), ci stai in piedi (cuore della nave), è ancora caldo (la tazza che fuma nel fiume), ci sei già sopra
+(il letto del fiume), **non c'è più** (camerini: due corde tagliate e un rettangolo di pavimento pulito), ti siedi e comincia (platea), ha il tuo segno (il quadro
+della stazione), ti ci sdrai (finale). Nessun altro: niente sedia in infermeria. Nel menu dopo la fine è un premio.
 
 ## I quattro atti
 | Atto | Zone | Lei è | Lei vuole | Colore che comanda | La sigla |
@@ -33,7 +44,7 @@ settimo letto nei camerini, il posto vuoto in platea, il cerchio aperto del fina
 | IV. La famiglia | condotte, tunnel, stazione, portello, bambini | una madre che non ti lascia andare | che tu resti | abisso nero-verde, rosa che batte, lampi bianchi | giusta, vicina, senza musica sotto |
 
 ## Motivi fissi, uguali per tutti
-1. **Il settimo posto** (sopra).
+1. **Il settimo posto** (sopra): dieci, contati.
 2. **L'ultima nota.** Nessuna sigla in tutto il gioco arriva all'ultimo do, menu compreso. Lei lo canta mezzo tono sopra. Lo suoni tu, nella vasca
    dello show. Da lì lei la canta giusta, e fa più paura. La cadenza intera si sente solo lì e nell'alba del menu a capitolo finito.
 3. **Le due acque.** La chiara è l'arma, la rosa è luce e ti tradisce. O vedi, o ti difendi.
@@ -54,7 +65,9 @@ settimo letto nei camerini, il posto vuoto in platea, il cerchio aperto del fina
     riparo (tradisce una volta sola, alla Festa del fiume), verde fosforo la via giusta, arancione tu.
 
 14. **Testa sotto, ti sente. Occhio fuori, ti vede, e vede solo dove arriva la sua luce.** Testa inclinata a sinistra = gioca; dritta = ha smesso.
-15. **Lei non ti dà la caccia: ti sta adottando.** Se taci abbastanza, crede di essere sola e smette di recitare.
+15. **Lei non ti dà la caccia.** Ti conta (atto I), ti studia, **ti sta adottando** (II), ti riconosce (III, quando suoni l'ultima nota: era la tua, per questo la
+    sbagliava), e dopo lo show **ti sta riprendendo** (IV): nel tunnel, e solo lì, si infuria, perché te ne stai andando di nuovo. Se taci abbastanza, crede di
+    essere sola e smette di recitare.
 16. **Le gocce sugli occhi vanno verso di lei**, sempre, senza mai sbagliare. Nell'ultima inquadratura vengono verso di te. Mai spiegato.
 17. **L'alone ce l'ha solo lei** (e l'acqua sua nella tua tanica). Il bagliore generale resta spento, come vuole l'autore.
 18. **La fauce si vede tre volte:** intera alla prima presa che uccide (è il jumpscare approvato, e deve far saltare), tre decimi nella «Visita»,
@@ -76,11 +89,26 @@ settimo letto nei camerini, il posto vuoto in platea, il cerchio aperto del fina
 26. **Nell'acqua succede prima:** il riflesso la mostra mentre esce, tre secondi e mezzo in anticipo. L'ultimo riflesso del gioco mostra il settimo
     posto, occupato da te.
 27. **Canta dal primo secondo**, sotto la pioggia, impossibile da sentire finché la pioggia non tace.
-28. **Una luna per ogni notte** in cui il giocatore è stato via davvero; una sola è rosa.
+28. **Una luna per ogni notte** in cui il giocatore è stato via davvero; una sola è rosa. (Il numero scritto nel riepilogo è un altro: le notti vere, 33.)
 29. **I tuoi primi passi** (`reparti/tecnica.md`, 4): in cima alla scala delle pompe, nel corridoio del personale, un piccolo monitor staccato dalla
     corrente fa vedere la sala di quando ci sei entrato, con i tuoi passi e i tuoi sguardi veri; lei si muove solo negli scatti in cui le davi le spalle, e
     ti raddrizza la cinghia dello zaino. È il raccolto di CAM 3 (che è la semina, in diretta). Lo fa **tecnica** (registratore e nastro), il corpo è di mani,
     le otto pose sono di jilly-corpo. Chi non le ha mai dato le spalle trova solo neve.
+30. **C'è qualcosa di molto più grande, là fuori.** Nell'abisso del tunnel il nero si apre: un occhio di quarantasei metri, rosa come il suo. Lei si mette fra te
+    e quello, di spalle, e apre le braccia (`reparti/tunnel_finale.md`, 4). Se la difenda, o se sia ancora lei, non si dice mai: ogni reparto lo tiene aperto. Prima se
+    ne vedono due semi: la cupola della sala che si stringe come un'iride (sala) e un lampo di mezzo secondo dall'anello delle condotte (torre); dopo, la luna nel
+    vetro tondo del finale, che si chiude e si riapre piano. Stesso shader per tutti, `occhio_mare`, della squadra tunnel. Mai una bocca, mai un corpo, mai un verso.
+31. **Vetri e grate fermano lei, sempre.** Il vetro del tunnel lo rompe la nave (l'àncora), mai lei.
+32. **La foto nera** (`racconto.md`, 4): la prima cosa che vedi nel gioco è la tua mano con una Polaroid nera. Sta in tasca, in cima al mazzo, e **si sviluppa solo con
+    la luce di lei**: chi le sta vicino vede prima. Una barca arancione di notte, poi le corde, poi un cuscino. Nel finale è una finestra. È la firma del gioco: si
+    muove una volta sola, dieci secondi, mai in un enigma. Modulo della squadra racconto.
+33. **Le notti vere:** i giorni dal 12 agosto 1997 all'orologio del computer (10.726 il 24 dicembre 2026). Lo stesso numero sul muro della camera delle onde (tacche), nella
+    riga del riepilogo («Ti hanno aspettato 10.726 notti»), e gli anni nelle candeline della torta di sale. Una funzione sola, `notti_vere.gd`, squadra racconto.
+34. **La nave è una culla.** Il rollio dura quanto quattro battute della sua ninna nanna: 89,7 battiti, e parte sempre quando `Nave.angolo` passa da zero. Quella che per
+    due ore hai chiamato tempesta era qualcuno che cullava. Quando ti sdrai, smette.
+35. **La riga alta:** sopra la riga lasciata dalle mani dei bambini ce n'è un'altra, a due metri e trenta, solo dove è asciutto. Non è lei. Una dei bambini è cresciuta. Nel
+    capitolo 1 quattro segni e basta (riga, tacche in infermeria, corda rossa nella torre, un disegno bianco): non si vede mai. È il gancio del capitolo 2.
+36. **La flotta:** i fogli bianchi per terra nella sala sono barchette di carta con la prua al mare; una è arancione e va dalla parte opposta. Al blackout galleggiano.
 
 ## Chi monta le scene di più squadre
 | Scena | La monta | Consegnano i pezzi |
@@ -89,7 +117,8 @@ settimo letto nei camerini, il posto vuoto in platea, il cerchio aperto del fina
 | Traversata | apertura | atmosfera, luce, sala, audio, bambini-squalo |
 | Soglia della sala | sala | apertura, luce, atmosfera |
 | Presa e morte | jilly-mente (`morte_lei.gd`); regista per la ripartenza | mani, post-camera, jilly-corpo, audio, interfaccia |
-| Finale coi bambini | tunnel | bambini-squalo, post-camera, mani, materiali (pastello bianco), audio |
+| Portello, commiato, specchio; l'abisso | tunnel | jilly-corpo, jilly-mente, mani, audio |
+| Finale dalla lanterna al titolo; foto nera; notti vere; flotta; contrassegni | racconto | bambini-squalo, post-camera, mani, materiali (pastello bianco), audio, atmosfera, meccaniche, interfaccia |
 
 ## Quanto, e quando (il biglietto d'ingresso)
 Il rischio più grosso siamo noi: 28 documenti, trecento idee belle una per una. Insieme sarebbero l'errore di Requiem («prova a fare un po' troppo»).
@@ -102,15 +131,37 @@ Il rischio più grosso siamo noi: 28 documenti, trecento idee belle una per una.
   costole della cupola, fili che battono, lampade sfasate) vive in **un posto solo** ciascuno, scritto nel documento della zona. Niente pulci di mare.
 - **I ritratti del giocatore, cinque gradini, ognuno con un mezzo diverso:** l'occhio (la cornea del menu), la diretta (CAM 3), il nastro (i tuoi primi
   passi), la fotografia (la foto ricordo), il disegno (il foglio finale). (Più gli otto fogli dell'agnellino nel deposito, che sono l'enigma.) Nessun altro.
-- **Un finale solo.** Schianto del portello, nero. Sulle pareti bagnate compaiono tutti i disegni bianchi. Il foglio che ti porgono. Il girotondo col posto
-  aperto. La lanterna si spegne, una mano di lana prende la tua sinistra. Nero. *Clic*: il lumino, turchese. Tre secondi. Poi, piano, diventa **rosa**, e nella
-  sua luce si vede che le mani che ti tengono sono due. La settima nota, a bocca chiusa. Titolo. È l'ultima immagine e l'ultimo suono: niente altro.
-  **Il settimo posto occupato da te nel riflesso** sta nel menu dopo la fine: sopra l'acqua sei bambini e un posto vuoto, nel riflesso siete in sette.
+- **Un finale solo: «Tutti giù per terra»** (tabella qui sotto). Il portello lo chiudi tu, e l'ultima cosa del gioco la fai tu: ti rimetti al tuo posto. Le scialuppe
+  coi ventuno di `tunnel_finale.md` 8 **escono**: l'ultima immagine è una sola, ed è la prima del gioco.
 - **Tetti** (li conta il diario di regia): la stessa carica nella fuga 2 volte di fila; urlo in faccia 2 più il tunnel; enigmi risolti copiando un foglio 2;
   «colpisci e si apre» 8 in quattro famiglie; zone di nascondino 1 obbligata più il deposito; una regola nuova ogni 10 minuti.
 - **Una regola si vede in dieci secondi:** è lei che la subisce davanti a te (le dita che si fermano dove comincia l'asciutto).
 - **Entro il minuto 12 lei si è mossa.** Se il giocatore è lento, succede la versione piccola.
 - Lei intera si vede meno di quattro minuti prima dell'atto IV. Le facce aperte dei bambini meno di due secondi l'una.
+
+## Il finale, secondo per secondo
+Portello, commiato e specchio li monta **tunnel** (`tunnel_finale.md`, 6). Dal clic della lanterna in poi monta **racconto** (`scripts/game/finale_culla.gd`, da `racconto.md`, 1),
+una fase per riga, ognuna col suo interruttore: se un reparto non consegna, la riga salta e le altre non se ne accorgono.
+
+| T | Che cosa vivi |
+|---|---|
+| prima | Tre tirate di volantino, a mani tue; a ogni giro lei è più vicina. Lo schianto. Morde, poi più piano; il viso si richiude. Sei note. Saluta con quattro dita, e *non te*. Il vetro nero è uno specchio: la tua giacca, e dietro, in fila, sei sagome |
+| 12 | Silenzio. Ti giri tu. *Clic*: una lanterna per terra. Sei bambini |
+| 15 | Il cubo ti porge il foglio, com'è oggi. Loro sei, tu in mezzo, lei sopra. **La barca non c'è** |
+| 28 | Si prendono per mano intorno a te e girano, piano, un passo per nota. Nel cerchio c'è un buco. **Sul muro no:** dietro ogni bambino la sua ombra enorme, e nel buco un'ombra piccola, coi braccioli |
+| 34 | La nave dà un colpo: *casca il mondo*. Al settimo passo, **giù tutti**. La piccola ombra è ancora in piedi. Come te |
+| 40 | *Clic*, in fondo. Appesa a due corde, bagnata, che dondola: **la scialuppa. È una culla.** Corrono ai loro posti, tre per parte, e aspettano. I comandi sono tuoi |
+| 43 | La sinistra alza la foto nera: è una finestra sulla stanza del 1997. Dieci secondi |
+| 55 | Cammini in mezzo a loro. Sul lenzuolo, un contorno a pastello arancione: quello del risveglio. Appendi la pompa al gancio con la balena, accanto al cuscino, come l'avevi trovata |
+| 62 | Ti sdrai. *Tum*, e il suono di sempre: **giusto**. In quell'istante la tempesta smette |
+| 64 | Tutto a piombo, per la prima volta in due ore. Sul soffitto bagnato escono i disegni bianchi, a centinaia, come le stelline delle camerette. Nel vetro tondo ai tuoi piedi la luna si chiude e si riapre |
+| 70 | A sinistra uno zoccolo di lana ti infila un bracciolo arancione: *resta*. A destra un guanto di gomma ti chiude le dita su un pastello bianco, perché lei non lo veda: *scappa* |
+| 76 | **Toc. Toc. Toc.** Dalla tanica, appesa accanto al tuo orecchio. Sei teste si alzano insieme. Il rosa sale sul soffitto. Hai chiuso fuori lei, e ti sei portato dentro il suo mare |
+| 82 | *Clac*, il flash: per un decimo, sul muro, le ombre non hanno più le maschere, e una mano grande è già sopra la tua testa. Nero |
+| 84-92 | Un motorino, un foglietto freddo fra le dita. Il lumino: turchese, poi rosa. Le mani che ti tengono sono due, e una sola è di lana. Nella sinistra c'è una fotografia. **È nera. È la prima inquadratura del gioco.** La settima nota, a bocca chiusa. Titolo |
+
+Niente urla, niente musica che dica che cosa provare. Chi non si sdraia: a 20 s l'agnellino batte sul materasso, a 45 si voltano tutti verso la barca, a 90 ti ci portano per mano.
+Nessun viso tuo, mai, nemmeno da piccolo. Alla seconda partita la foto è un'altra (`racconto.md`, 4).
 
 ## Le regole tecniche che valgono per tutti (da `reparti/tecnica.md`)
 Il gioco oggi pesa più della scheda dell'autore (4 GB): la sala ne occupa 4.062 MB e una morte ne aggiunge 645. **Prima si toglie, poi si aggiunge.**

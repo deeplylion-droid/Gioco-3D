@@ -32,3 +32,5 @@ Raccordi fra zone nuove che tengo io: show-quinte entra nella vasca in (−48; +
 | apertura | session_01678uB64XaTpycTsXhNWE8X | lavoro/apertura | apertura.md |
 | rapide | session_01678uB8ekgY6Ub4fn3ieZ6N | lavoro/rapide | rapide.md |
 | collaudo | session_01678uB6JfeAyK8yEgNm8gPo | lavoro/griglia | ricerca.md |
+| tunnel | session_01678uB6ZsC7PDf5SBWoh7tX | lavoro/tunnel-mare | tunnel_finale.md |
+| racconto | session_01678uB7M5XAmdBJFt31mWbm | lavoro/racconto | racconto.md |

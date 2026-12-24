@@ -1023,3 +1023,12 @@ Alla ripartenza, nell'ordine:
   tenendo le due funzioni). Arrivato e approvato tecnica.md: regole tecniche comuni in DECISIONI (Innesti, griglie 64/128, tetti, borsa dei MB), adottata
   «I tuoi primi passi» (nastro dei passi veri del giocatore, squadra tecnica, monitor in cima alla scala delle pompe). lavoro/stupore 3ee54627.
   porta.py ora accetta --risolti=<cartella> per i conflitti. Mancano: tunnel_finale, jilly_corpo, racconto.
+- 24 Dec 20:57 UTC: **LA STORIA È CAMBIATA (adottato racconto.md).** «Di chi è quel posto?»: il posto vuoto era del giocatore. Foto nera che si sviluppa solo con la luce di lei,
+  notti vere dal 12 agosto 1997, flotta di barchette, contrassegni, a colori sei e in bianco otto, dieci posti vuoti contati, finale unico «Tutti giù per terra» con la
+  scialuppa-culla (fusi i tre colpi dallo zaino di tunnel_finale.md; escono le scialuppe coi ventuno). Tutto in DECISIONI.md. Il paragrafo con la verità della casa NON sta nel
+  repository (pubblico): è nel file locale /home/user/lettura/visione/racconto.md e nel messaggio di creazione della squadra racconto; pubblica_visione.sh lo toglie da solo.
+  Adottata anche «lei si mette in mezzo» (occhio di 46 m nell'abisso). Squadre nuove: tunnel (session_01678uB6ZsC7PDf5SBWoh7tX, lavoro/tunnel-mare) e racconto
+  (session_01678uB7M5XAmdBJFt31mWbm, lavoro/racconto): 27 in tutto. Manca solo jilly-corpo (documento in arrivo).
+  Unite in lavoro/stupore: post-camera B, interfaccia A, materiali A, jilly-mente A+B (autoload Lei). Testa 91fab9b7. Importazione e check_scripts su ad527041 verdi.
+  Anteprime viste e corrette: vetrata delle pozze (infermeria), menu «bassa», lei nel tubo e serpentone (torre), ombra vera e balconata (bambini). Tre mandate all'autore alle 20:52.
+  Giro di messaggi a tutte le squadre con la storia e le API. Chiuso un Xvfb orfano del reparto acqua che teneva il render.lock.
