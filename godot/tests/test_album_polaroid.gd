@@ -121,7 +121,7 @@ func _run() -> void:
 	var overlay := Game.get_node("PauseOverlay") as CanvasLayer
 	var bottone: Button = null
 	for b in overlay.find_children("*", "Button", true, false):
-		if (b as Button).text == "Polaroid":
+		if (b as Button).text.to_lower() == "polaroid":
 			bottone = b
 	check(bottone != null, "nel menu di pausa c'è \"Polaroid\"")
 	if bottone == null:
