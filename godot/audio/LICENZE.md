@@ -332,6 +332,29 @@ I file originali usati sono copiati in `assets_src/audio/sorgenti/kenney/` con l
 | `enigmi/nota_campana.ogg` | 5.5 s | sintesi (originale) | l'ottone dello show su do5 |
 | `enigmi/nota_vetro.ogg` | 2.6 s | sintesi (originale) | vetro su do6: il gioco lo porta sulla nota |
 | `enigmi/nota_vuota.ogg` | 0.7 s | sintesi (originale) | il rosa delle pozze: il do, muto |
+| `fiume/applauso_mani.ogg` | 5.6 s | sintesi (originale) |  |
+| `fiume/applauso_nastro.ogg` | 3.4 s | sintesi (originale) |  |
+| `fiume/asciugamano.ogg` | 2.2 s | sintesi (originale) |  |
+| `fiume/carillon_festa.ogg` | 9.2 s | sintesi (originale) |  |
+| `fiume/carillon_ninna.ogg` | 20.8 s | sintesi (originale) |  |
+| `fiume/chiusa_colpi.ogg` | 2.8 s | sintesi (originale) |  |
+| `fiume/chiusa_schianto.ogg` | 4.4 s | sintesi (originale) |  |
+| `fiume/lei_mano_vinile.ogg` | 2.6 s | sintesi (originale) |  |
+| `fiume/lei_ninna_a.ogg` | 14.5 s | sintesi (originale) |  |
+| `fiume/lei_ninna_b.ogg` | 14.5 s | sintesi (originale) |  |
+| `fiume/lei_ninna_c.ogg` | 14.5 s | sintesi (originale) |  |
+| `fiume/lucina_tic_01.ogg` | 0.2 s | sintesi (originale) |  |
+| `fiume/lucina_tic_02.ogg` | 0.2 s | sintesi (originale) |  |
+| `fiume/lucina_tic_03.ogg` | 0.2 s | sintesi (originale) |  |
+| `fiume/lucina_tic_04.ogg` | 0.2 s | sintesi (originale) |  |
+| `fiume/onda_gonfia.ogg` | 3.6 s | sintesi (originale) |  |
+| `fiume/rele_clac.ogg` | 1.4 s | sintesi (originale) |  |
+| `fiume/tre_colpetti.ogg` | 2.2 s | sintesi (originale) |  |
+| `fiume/vinile_aria.ogg` | 2.4 s | sintesi (originale) |  |
+| `fiume/vinile_stride_01.ogg` | 0.9 s | sintesi (originale) |  |
+| `fiume/vinile_stride_02.ogg` | 1.1 s | sintesi (originale) |  |
+| `fiume/vinile_stride_03.ogg` | 1.4 s | sintesi (originale) |  |
+| `fiume/vinile_unghie.ogg` | 1.7 s | sintesi (originale) |  |
 | `giocatore/acqua_copre_01.ogg` | 1.3 s | sintesi (originale) |  |
 | `giocatore/acqua_copre_02.ogg` | 1.4 s | sintesi (originale) |  |
 | `giocatore/atterraggio_acqua_01.ogg` | 0.7 s | Kenney Impact Sounds (CC0), rielaborati + sintesi |  |
@@ -404,12 +427,38 @@ I file originali usati sono copiati in `assets_src/audio/sorgenti/kenney/` con l
 | `giocatore/getto_colpo_02.ogg` | 0.3 s | sintesi (originale) |  |
 | `giocatore/getto_colpo_03.ogg` | 0.3 s | sintesi (originale) |  |
 | `giocatore/getto_colpo_04.ogg` | 0.3 s | sintesi (originale) |  |
+| `giocatore/getto_su_gomma_01.ogg` | 0.8 s | sintesi (originale) |  |
+| `giocatore/getto_su_gomma_02.ogg` | 0.8 s | sintesi (originale) |  |
+| `giocatore/getto_su_grata_01.ogg` | 1.3 s | sintesi (originale) |  |
+| `giocatore/getto_su_grata_02.ogg` | 1.4 s | sintesi (originale) |  |
+| `giocatore/getto_su_lei_01.ogg` | 1.4 s | sintesi (originale) |  |
+| `giocatore/getto_su_lei_02.ogg` | 1.4 s | sintesi (originale) |  |
+| `giocatore/getto_su_metallo_01.ogg` | 1.7 s | sintesi (originale) |  |
+| `giocatore/getto_su_metallo_02.ogg` | 1.5 s | sintesi (originale) |  |
+| `giocatore/getto_su_metallo_03.ogg` | 2.1 s | sintesi (originale) |  |
+| `giocatore/getto_su_piastrella_01.ogg` | 0.6 s | sintesi (originale) |  |
+| `giocatore/getto_su_piastrella_02.ogg` | 0.7 s | sintesi (originale) |  |
+| `giocatore/getto_su_piastrella_03.ogg` | 0.6 s | sintesi (originale) |  |
+| `giocatore/getto_su_tessuto_01.ogg` | 0.4 s | sintesi (originale) |  |
+| `giocatore/getto_su_tessuto_02.ogg` | 0.4 s | sintesi (originale) |  |
+| `giocatore/getto_su_vetro_01.ogg` | 0.7 s | sintesi (originale) |  |
+| `giocatore/getto_su_vetro_02.ogg` | 0.8 s | sintesi (originale) |  |
 | `giocatore/getto_tosse_01.ogg` | 0.7 s | sintesi (originale) |  |
 | `giocatore/getto_tosse_02.ogg` | 0.7 s | sintesi (originale) |  |
 | `giocatore/getto_tosse_03.ogg` | 0.7 s | sintesi (originale) |  |
 | `giocatore/grilletto_vuoto_01.ogg` | 0.1 s | sintesi (originale) |  |
 | `giocatore/grilletto_vuoto_02.ogg` | 0.1 s | sintesi (originale) |  |
 | `giocatore/grilletto_vuoto_03.ogg` | 0.1 s | sintesi (originale) |  |
+| `giocatore/lancia_colpo_01.ogg` | 0.9 s | sintesi (originale) |  |
+| `giocatore/lancia_colpo_02.ogg` | 0.9 s | sintesi (originale) |  |
+| `giocatore/lancia_colpo_03.ogg` | 0.9 s | sintesi (originale) |  |
+| `giocatore/lancia_grilletto.ogg` | 0.1 s | sintesi (originale) |  |
+| `giocatore/lancia_manometro.ogg` | 0.2 s | sintesi (originale) |  |
+| `giocatore/lancia_sputo_01.ogg` | 0.2 s | sintesi (originale) |  |
+| `giocatore/lancia_sputo_02.ogg` | 0.2 s | sintesi (originale) |  |
+| `giocatore/lancia_tosse_01.ogg` | 0.3 s | sintesi (originale) |  |
+| `giocatore/lancia_tosse_02.ogg` | 0.3 s | sintesi (originale) |  |
+| `giocatore/lancia_tosse_03.ogg` | 0.3 s | sintesi (originale) |  |
 | `giocatore/manometro_tic_01.ogg` | 0.0 s | sintesi (originale) |  |
 | `giocatore/manometro_tic_02.ogg` | 0.0 s | sintesi (originale) |  |
 | `giocatore/manometro_tic_03.ogg` | 0.0 s | sintesi (originale) |  |
@@ -561,12 +610,12 @@ I file originali usati sono copiati in `assets_src/audio/sorgenti/kenney/` con l
 | `giocatore/zaino_strattone_03.ogg` | 0.6 s | sintesi (originale) | getto B «potenziato» (scelta dell'utente, 16 ottobre; genera_proposte_getto.py) |
 | `giocatore/zaino_vuoto.ogg` | 0.9 s | sintesi (originale) |  |
 | `interfaccia/canto_chiuso.ogg` | 11.7 s | sintesi (originale) |  |
-| `interfaccia/cera_01.ogg` | 0.2 s | sintesi (originale) |  |
-| `interfaccia/cera_02.ogg` | 0.2 s | sintesi (originale) |  |
-| `interfaccia/cera_03.ogg` | 0.1 s | sintesi (originale) |  |
-| `interfaccia/cera_04.ogg` | 0.2 s | sintesi (originale) |  |
-| `interfaccia/cera_05.ogg` | 0.2 s | sintesi (originale) |  |
-| `interfaccia/cera_06.ogg` | 0.2 s | sintesi (originale) |  |
+| `interfaccia/cera_01.ogg` | 0.5 s | sintesi (originale) | pastello a cera |
+| `interfaccia/cera_02.ogg` | 0.4 s | sintesi (originale) | pastello a cera |
+| `interfaccia/cera_03.ogg` | 0.4 s | sintesi (originale) | pastello a cera |
+| `interfaccia/cera_04.ogg` | 0.5 s | sintesi (originale) | pastello a cera |
+| `interfaccia/cera_05.ogg` | 0.4 s | sintesi (originale) | pastello a cera |
+| `interfaccia/cera_06.ogg` | 0.4 s | sintesi (originale) | pastello a cera |
 | `interfaccia/foglio_01.ogg` | 0.5 s | sintesi (originale) |  |
 | `interfaccia/foglio_02.ogg` | 0.5 s | sintesi (originale) |  |
 | `interfaccia/foglio_03.ogg` | 0.5 s | sintesi (originale) |  |
@@ -574,6 +623,10 @@ I file originali usati sono copiati in `assets_src/audio/sorgenti/kenney/` con l
 | `interfaccia/foto_esce_02.ogg` | 0.5 s | sintesi (originale) |  |
 | `interfaccia/pastello_rotola_01.ogg` | 1.1 s | sintesi (originale) |  |
 | `interfaccia/pastello_rotola_02.ogg` | 1.1 s | sintesi (originale) |  |
+| `interfaccia/pausa_acqua_cala.ogg` | 0.9 s | sintesi (originale) | acqua che cala |
+| `interfaccia/pausa_acqua_sale.ogg` | 0.8 s | sintesi (originale) | acqua che copre |
+| `interfaccia/pausa_canto_a.ogg` | 14.0 s | sintesi (originale) | canto a bocca chiusa |
+| `interfaccia/pausa_canto_b.ogg` | 12.2 s | sintesi (originale) | canto a bocca chiusa |
 | `interfaccia/smalto_01.ogg` | 0.1 s | sintesi (originale) |  |
 | `interfaccia/smalto_02.ogg` | 0.1 s | sintesi (originale) |  |
 | `interfaccia/smalto_03.ogg` | 0.1 s | sintesi (originale) |  |
@@ -583,6 +636,11 @@ I file originali usati sono copiati in `assets_src/audio/sorgenti/kenney/` con l
 | `interfaccia/ui_chiudi.ogg` | 0.4 s | Kenney Interface Sounds (CC0) | close_002 |
 | `interfaccia/ui_clic.ogg` | 0.1 s | Kenney Interface Sounds (CC0) | click_001 |
 | `interfaccia/ui_cursore.ogg` | 0.0 s | Kenney Interface Sounds (CC0) | tick_002 |
+| `interfaccia/ui_fuoco_01.ogg` | 0.2 s | sintesi (originale) | relè e smalto |
+| `interfaccia/ui_fuoco_02.ogg` | 0.2 s | sintesi (originale) | relè e smalto |
+| `interfaccia/ui_fuoco_03.ogg` | 0.2 s | sintesi (originale) | relè e smalto |
+| `interfaccia/ui_fuoco_04.ogg` | 0.2 s | sintesi (originale) | relè e smalto |
+| `interfaccia/ui_fuoco_05.ogg` | 0.2 s | sintesi (originale) | relè e smalto |
 | `interfaccia/ui_pausa.ogg` | 0.4 s | Kenney Interface Sounds (CC0) | switch_002 |
 | `interfaccia/ui_scatto.ogg` | 0.1 s | Kenney Interface Sounds (CC0) | toggle_002 |
 | `lei/fossa_ribolle_loop.ogg` | 5.0 s | sintesi (originale) | gorgoglio profondo e bolle grosse: la fossa che riempie le vasche basse |
@@ -772,6 +830,18 @@ I file originali usati sono copiati in `assets_src/audio/sorgenti/kenney/` con l
 | `piscina/piscina_vuota.ogg` | 6.5 s | sintesi (originale) | A: ultimo risucchio, sorso grave a 2,2 s, gocce nella piscina vuota |
 | `piscina/pulsante_botola_attiva.ogg` | 1.4 s | sintesi (originale) | richiamo (B, scelto il 16 ottobre): scatto del contattore e jingle che cala |
 | `piscina/pulsante_botola_bibu.ogg` | 0.4 s | sintesi (originale) | un bi-bu a ogni lampo del lampeggiante (ogni 1,6 s) |
+| `regia/bagnato_a_terra_01.ogg` | 0.2 s | sintesi (originale) | un piede bagnato che si posa |
+| `regia/bagnato_a_terra_02.ogg` | 0.2 s | sintesi (originale) | un piede bagnato che si posa |
+| `regia/bagnato_a_terra_03.ogg` | 0.2 s | sintesi (originale) | un piede bagnato che si posa |
+| `regia/caduta_vuoto.ogg` | 3.2 s | sintesi (originale) | chi cade nella torre |
+| `regia/cerotto_strappo.ogg` | 1.4 s | sintesi (originale) | il cerotto sul guanto |
+| `regia/ninna_nanna_01.ogg` | 5.7 s | sintesi (originale) | nel nero dopo la presa, a un palmo dall'orecchio, l'ultima nota mezzo tono sopra |
+| `regia/ninna_nanna_02.ogg` | 6.5 s | sintesi (originale) | nel nero dopo la presa, a un palmo dall'orecchio, l'ultima nota mezzo tono sopra |
+| `regia/ninna_nanna_03.ogg` | 6.2 s | sintesi (originale) | nel nero dopo la presa, a un palmo dall'orecchio, l'ultima nota mezzo tono sopra |
+| `regia/ninna_nanna_giusta_01.ogg` | 5.7 s | sintesi (originale) | dopo lo show: l'ultima nota giusta |
+| `regia/passo_eco_grata_01.ogg` | 0.9 s | sintesi (originale) | il passo in più sul grigliato |
+| `regia/passo_eco_grata_02.ogg` | 0.9 s | sintesi (originale) | il passo in più sul grigliato |
+| `regia/passo_eco_grata_03.ogg` | 0.9 s | sintesi (originale) | il passo in più sul grigliato |
 | `squalo/bagnino_branchie_01.ogg` | 1.2 s | sintesi (originale) |  |
 | `squalo/bagnino_branchie_02.ogg` | 1.2 s | sintesi (originale) |  |
 | `squalo/bagnino_branchie_03.ogg` | 1.2 s | sintesi (originale) |  |
@@ -826,4 +896,4 @@ I file originali usati sono copiati in `assets_src/audio/sorgenti/kenney/` con l
 | `torre/tenda_gomma_02.ogg` | 0.5 s | sintesi (originale) |  |
 | `torre/tenda_gomma_03.ogg` | 0.5 s | sintesi (originale) |  |
 
-Totale: 813 file, 13.6 MB (OGG Vorbis, 44,1 kHz; mono i suoni posizionati, stereo i fondi, la musica e i tuoni).
+Totale: 883 file, 15.4 MB (OGG Vorbis, 44,1 kHz; mono i suoni posizionati, stereo i fondi, la musica e i tuoni).

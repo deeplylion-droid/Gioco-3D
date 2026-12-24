@@ -68,6 +68,7 @@ func _run() -> void:
 
 	print("2. Le pompe: la corrente porta; il getto accelera e frena")
 	GameState.imposta_luci(GameState.Luci.BLACKOUT)
+	await _secondi(2.5)          # (da seduti si parte da fermi, la corrente prende in un paio di secondi)
 	var x0 := fiume.s
 	await _secondi(2.0)
 	var vel := (fiume.s - x0) / 2.0

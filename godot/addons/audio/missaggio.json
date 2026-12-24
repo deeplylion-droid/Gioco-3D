@@ -22,7 +22,7 @@
  },
  "dove_nome": {
   "pioggia": "Fondo", "vento": "Fondo", "sottacqua": "Fondo", "tuono": "Fondo", "goccia": "Effetti", "mare_ricade": "Fondo", "mare_colpo": "Nave", "rele": "Effetti", "bimb": "Bimbi", "zaino": "Zaino",
-  "cuore_battito": "Testa", "morso": "Testa", "lei_urlo": "Testa", "testa": "Testa",
+  "cuore_battito": "Testa", "lei_": "Lei", "ninna_nanna": "Interfaccia", "cerotto_strappo": "Interfaccia", "caduta_vuoto": "Interfaccia", "lancia": "Zaino", "getto": "Zaino", "impatto": "Effetti", "morso": "Testa", "lei_urlo": "Testa", "testa": "Testa",
   "inseguimento_colpo": "Lei", "jilly_richiamo": "Lei", "fischio_orecchie": "Testa"
  }
 }

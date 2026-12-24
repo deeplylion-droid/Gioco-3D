@@ -60,7 +60,7 @@ func _ready() -> void:
 		_aggiungi_ascolto(audio)
 	var nota := Label.new()
 	nota.text = "I volumi si salvano da soli."
-	nota.add_theme_font_size_override("font_size", 14)
+	nota.add_theme_font_size_override("font_size", 18)
 	nota.add_theme_color_override("font_color", Color(0.65, 0.68, 0.7))
 	add_child(nota)
 	var piede := HBoxContainer.new()

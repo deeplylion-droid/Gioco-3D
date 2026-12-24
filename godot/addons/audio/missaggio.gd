@@ -36,6 +36,9 @@ var dati := {}
 var _manopola := {}        # bus -> AudioEffectAmplify
 var _riverbero := {}       # bus -> AudioEffectReverb
 var _quadri := {}          # nome -> [peso adesso, peso voluto, velocità]
+## Di quanto il Regista vuole abbassati il fondo e la nave (dB): ci si arriva a 2 dB al secondo, senza accorgersene.
+var fondi_voluti := 0.0
+var _fondi := 0.0
 var _sil := {}             # bus -> dB adesso
 var _sil_t := 0.0
 var _sil_db := 0.0
@@ -168,8 +171,10 @@ func aggiorna(delta: float, in_pausa: bool) -> void:
 			_quadri.erase(n)
 	if not in_pausa:
 		_sil_t = maxf(0.0, _sil_t - delta)
+	if not in_pausa:
+		_fondi = move_toward(_fondi, fondi_voluti, 2.0 * delta)
 	for b: StringName in _manopola:
-		var db := base(b)
+		var db := base(b) + (_fondi if b == &"Fondo" or b == &"Nave" else 0.0)
 		for n in _quadri:
 			db += float(dati["quadri"][String(n)].get(String(b), 0.0)) * float(_quadri[n][0])
 		if b in TACE:

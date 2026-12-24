@@ -16,7 +16,7 @@ const DO_DIESIS := 85
 const ACCORDO: Array[int] = [79, 83, 86]
 ## L'altezza dei campioni intonati: suonati a tono 1 fanno questa nota.
 const CAMPIONE := 84
-const EVENTO := &"settima"
+const EVENTO := &"ultima_nota"
 
 
 ## La nota [param i] della coda (gira: dopo la sesta ricomincia, mai il do).

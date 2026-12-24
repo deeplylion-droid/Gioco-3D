@@ -102,19 +102,54 @@ def coda_chiusa(x, dove=False):
     if len(x) < n_of(1.0):
         return (0.0, None) if dove else 0.0
     N, forza, dt = _note(x)
-    a = _cerca_coda(N, forza, dt)
+    a = _cerca_coda(N, forza, dt, lambda t, d, nota: not _e_il_suo(x, t, d, nota))
     # una voce ha armoniche più forti della nota: si sommano su chi le genera
     V = np.zeros_like(N)
     for h, g in ((1, 1), (2, .9), (3, .75), (4, .6), (5, .5), (6, .4)):
         o = int(round(12 * np.log2(h) / _PASSO))
         M = np.maximum.reduce([N, np.roll(N, 1, axis=0), np.roll(N, -1, axis=0)])
         V[:N.shape[0] - o] += g * M[o:]
-    b = _cerca_coda(V / (V.max(axis=0) + 1e-9), forza, dt)
+    b = _cerca_coda(V / (V.max(axis=0) + 1e-9), forza, dt, lambda t, d, nota: _e_voce(x, t, d, nota))
     r = max(a, b, key=lambda q: q[0])
     return r if dove else r[0]
 
 
-def _cerca_coda(N, forza, dt):
+def _e_il_suo(x, t, d, nota) -> bool:
+    """L'ultima nota, letta tenuta, sta mezzo tono sopra il do: è lei che sbaglia, come deve."""
+    from ricette import altezza_voce
+    m = mono(x)
+
+    def scarto(k, attesa):
+        a = t + k * d
+        if a + .12 >= len(m) / SR:
+            return None
+        return (69 + 12 * np.log2(max(altezza_voce(m, a, .16), 1) / 440) - attesa + 6) % 12 - 6
+    # quanto è calante o crescente la frase intera (le altre sei), poi la settima rispetto a quella
+    sei = [q for q in (scarto(k + .55, nota + n - CODA_SIGLA[0]) for k, n in enumerate(CODA_SIGLA[:6])) if q is not None and abs(q) < 1]
+    ultima = [q for q in (scarto(k, nota + CODA_SIGLA[6] - CODA_SIGLA[0]) for k in (6.8, 7.1, 7.4, 7.7)) if q is not None]
+    return len(sei) >= 3 and bool(ultima) and .4 < float(np.median(ultima) - np.median(sei)) < 1.6
+
+
+def _e_voce(x, t, d, nota) -> bool:
+    """La prova del nove per una voce: le altezze lette una per una (autocorrelazione) sono davvero quelle, a meno di ottave.
+    Una somma di armoniche si può sbagliare; la settima e almeno cinque delle altre sei devono esserci."""
+    from ricette import altezza_voce
+    m = mono(x)
+    vere = 0
+    for k, q in enumerate(CODA_SIGLA):
+        a = t + (k + .55) * d
+        if a + .1 > len(m) / SR:
+            return False
+        f = altezza_voce(m, a, min(.16, d * .8))
+        c = (69 + 12 * np.log2(f / 440 if f > 0 else 1) - (nota + q - CODA_SIGLA[0]) + 6) % 12 - 6
+        ok = abs(c) < .55
+        vere += ok
+        if k == 6 and not ok:
+            return False
+    return vere >= 6 and not _e_il_suo(x, t, d, nota)
+
+
+def _cerca_coda(N, forza, dt, prova=None):
     vivo = forza > forza.max() * 10 ** (-40 / 20)
     netto = np.where(vivo[None], N, 0)
     N = np.maximum.reduce([netto, np.roll(netto, 1, axis=0), np.roll(netto, -1, axis=0)])     # +-37 centesimi
@@ -148,11 +183,12 @@ def _cerca_coda(N, forza, dt):
                     j = pos[k] - prima
                     v = np.clip(v - .5 * riga[max(j, 0):max(j, 0) + n], 0, 1) / .75
                 if k == 6:       # la settima si ferma lì: chi ci passa scivolando verso il do diesis non conta
-                    q = pos[6] + int(round(.45 * d / dt))
-                    w = np.zeros(n)
-                    f = riga[q:q + n]
-                    w[:len(f)] = f
-                    v = np.minimum(v, np.clip(w * 1.6, 0, 1))
+                    for dopo in (.45, .95):
+                        q = pos[6] + int(round(dopo * d / dt))
+                        w = np.zeros(n)
+                        f = riga[q:q + n]
+                        w[:len(f)] = f
+                        v = np.minimum(v, np.clip(w * 1.6, 0, 1))
                 s = np.minimum(s, v)
                 if s.max() <= meglio:
                     break
@@ -160,7 +196,7 @@ def _cerca_coda(N, forza, dt):
                 if s.max() <= max(meglio, .3):
                     break
                 t = int(s.argmax())
-                if intonata(r, t, pos):
+                if intonata(r, t, pos) and (prova is None or prova(t * dt, d, _P0 + r * _PASSO)):
                     meglio, dov = float(s[t]), (t * dt, d, _P0 + r * _PASSO)
                     break
                 s[max(0, t - 1):t + 2] = 0

@@ -91,7 +91,7 @@ func aggiorna(delta: float) -> void:
 			_in_corso = -1.0
 			_fine_corsa(absf(float(nave.get(&"u"))))
 		return
-	if _attesa > 0.0 or _audio.in_silenzio() or _audio._morte or not _arriva(nave):
+	if _attesa > 0.0 or not _audio.nave_parla() or _audio._morte or not _arriva(nave):
 		return
 	var forza := float(nave.get(&"forza"))
 	_attesa = lerpf(PAUSA.y, PAUSA.x, forza) * _caso.randf_range(0.85, 1.15)
