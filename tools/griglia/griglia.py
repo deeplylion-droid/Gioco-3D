@@ -150,6 +150,8 @@ def main():
             print(riga(nome, r, g))
         print("TARATURA: buio leggibile %d su %d; con la miniatura %d (ne servono 11)" % (v, len(buone), m))
         return 0 if m >= 11 else 1
+    if a.c == "misura" and not any(scatti(a.cartella, a.prefisso)):
+        print("nessuno scatto"); return 1
     if a.c == "misura":
         t = list(scatti(a.cartella, a.prefisso))
         if not a.zitto:
