@@ -18,7 +18,7 @@ La stanza mente: dritta, ferma, bullonata. La gravità no. Tutto quello che non 
 
 Poi, in fondo al corridoio, una lampada sola è rimasta dritta.
 
-**L'unisono è la nave. Quello che va fuori tempo è lei.** È la grammatica di tutto il reparto: nessun mostro, nessun suono, una cosa sola che non segue le altre. E la tempesta non è il tempo che fa: è il suo umore. Quando la spruzzi, due secondi dopo il mare colpisce la nave. Quando canta, si calma. Alla fine, quando ha avuto quello che voleva, smette.
+**L'unisono è la nave. Quello che va fuori tempo è lei.** È la grammatica di tutto il reparto: nessun mostro, nessun suono, una cosa sola che non segue le altre. E la tempesta non è il tempo che fa: è il suo umore. Quando la spruzzi, due secondi dopo il mare colpisce la nave. Quando canta, si calma. Alla fine, quando ti sdrai dove voleva lei, smette. Non era una tempesta: era qualcuno che cullava (canone 34).
 
 ## 3. Interventi
 ### 3.0 L'arco della tempesta
@@ -36,8 +36,8 @@ Poi, in fondo al corridoio, una lampada sola è rimasta dritta.
 | 78,5-81,5 | Sala al buio | 0,65 | piove dappertutto | **il mare trattiene il fiato** (sezione 4) |
 | 81,5-85,5 | Acquari, portone | 0,20 | verde degli acquari, aria ferma | il mare si è sfogato, e lei non c'è |
 | 85,5-96 | Torre, condotte | 0,80, poi 0,85 | pioggia nel vuoto | la catena in risonanza, gli stendardi |
-| 96-108 | Tunnel, stazione | 0,60 più lento; stazione 0,05 | neve marina | scafo che scricchiola, le finestre che si spengono (3.9) |
-| 108-110 | Finale | da 1,0 a 0 in un secondo | niente | tutto a piombo, di colpo |
+| 96-108 | Tunnel, stazione | 0,60, fino a 1,0 verso l'àncora; stazione 0,05 | neve marina | scafo che scricchiola; il mare di fuori è di `tunnel_finale` |
+| 108-111 | Finale | 0,60, un colpo al secondo 34, zero quando ti sdrai | niente | tutto a piombo, per la prima volta in due ore |
 
 ### 3.1 `Nave`: un respiro solo per tutto il gioco · L · prima build (tappa A fatta)
 - **Vivi.** Primi trenta secondi, a terra. La lampada sopra di te pende a sinistra, resta, torna. L'acqua sul pavimento fa lo stesso, e ti arriva alla mano. Nessuno te lo spiega: sai che sei su una nave, e che va male.
@@ -53,9 +53,9 @@ Poi, in fondo al corridoio, una lampada sola è rimasta dritta.
 
 ### 3.3 Trentaquattro finestre sul mare · M · prima build
 - **Vivi.** Sala, lato ovest. Undici oblò in fila all'altezza degli occhi. L'orizzonte è storto e si raddrizza. Poi il mare sale, tutto insieme, vetro dopo vetro: verde, bolle, buio. Due secondi. Poi scola, e fuori c'è solo pioggia.
-- **Come (P).** `oblo_mare.gdshader` sulla superficie `M_amb_vetro_oblo` di `sala_obloi`: un materiale, una chiamata di disegno. Il raggio della camera passa dal vetro e incontra un mare calcolato (14 passi, solo sui pixel del vetro), orizzontale secondo `giu`: onde, schiuma, cielo, lampi, rivoli, la linea dell'acqua che sbatte sul vetro. È la tecnica di `oblo_abisso.gdshader`, già approvata. I sette oblò a est che danno sulla torre (z fra −26 e −4) restano ciechi e appannati. Variante profonda per il tunnel al posto di `_mat_oblo()` (neve marina, alghe), con la stessa luce media di oggi. Lo stesso mare va sotto l'orizzonte in `cielo_tempesta.gdshader`: via la tenda di strisce.
+- **Come (P).** `oblo_mare.gdshader` sulla superficie `M_amb_vetro_oblo` di `sala_obloi`: un materiale, una chiamata di disegno. Il raggio della camera passa dal vetro e incontra un mare calcolato (14 passi, solo sui pixel del vetro), orizzontale secondo `giu`: onde, schiuma, cielo, lampi, rivoli, la linea dell'acqua che sbatte sul vetro. È la tecnica di `oblo_abisso.gdshader`, già approvata. I sette oblò a est che danno sulla torre (z fra −26 e −4) restano ciechi e appannati. Nel tunnel il mare di fuori è di `tunnel_finale` (`mare_comune.gdshaderinc`): il mio si ferma al pelo dell'acqua. Lo stesso mare va sotto l'orizzonte in `cielo_tempesta.gdshader`: via la tenda di strisce.
 - **Un vetro nuovo ovunque.** `Oblo.metti(padre, centro, normale, raggio)`: flangia e disco a filo del muro, nessun buco da fare. Una stanza cieca diventa una stanza di nave in una riga (gli interni ne vogliono già tre).
-- **Costo** 0,15 ms (S), nessuna texture nuova. **Rischio** 1. **Prova** `ovest_prima.jpg`, `ovest_dopo.jpg`, `ovest_giu.jpg` (P); luce media nel tunnel uguale a oggi ±5%. **Tocca** i vetri neri della sala; gli oblò con lei (`ObloLei`) no. **Indietro** si toglie l'override del materiale.
+- **Costo** 0,15 ms (S), nessuna texture nuova. **Rischio** 1. **Prova** `ovest_prima.jpg`, `ovest_dopo.jpg`, `ovest_giu.jpg` (P). **Tocca** i vetri neri della sala; gli oblò con lei (`ObloLei`) no. **Indietro** si toglie l'override del materiale.
 
 ### 3.4 L'acqua pende · S · prima build, dentro l'addon di `acqua`
 - **Vivi.** La vasca d'arrivo si inclina. L'acqua sale di un palmo dalla tua parte, bagna una fascia di piastrelle, se ne va, e la fascia resta lucida e scura. Dopo un po' conti i secondi senza accorgertene.
@@ -70,7 +70,7 @@ Poi, in fondo al corridoio, una lampada sola è rimasta dritta.
 ### 3.6 Un fulmine solo, e quello che svela · M · prima build, insieme alla luce
 - **Vivi.** Il lampo non viene sempre dall'alto. Uno su tre è radente, da ovest: undici dischi di luce attraversano gli oblò e si stampano sul pavimento della sala. Un decimo di secondo. In uno c'è un'ombra in piedi, piccola, con la testa quadrata. Ti volti: fra te e il vetro non c'è nessuno.
 - **Come.** `Nave` decide quando, da dove e quanto lontano; `luce` lo disegna con la sua direzionale unica. Radente vuol dire elevazione 21° invece di 48-72° (`tempesta.gd:97`) e `cast_shadow` spento su `sala_obloi`: i muri hanno già i fori veri, e i dischi escono da soli, senza luci in più **(P, `ovest_lampo.jpg`)**. L'ombra è il bambino col cubo in `SHADOWS_ONLY`, acceso per quel lampo e basta con `Nave.svela(nodo)`: una volta, la sceglie il regista (ombre e lampi dicono la verità sui bambini). Nelle stanze chiuse il lampo entra dalle fessure: striscia emissiva e `OmniLight3D` da 2 m sotto porte, grate e serrande, una decina di punti in tutto.
-- **La cosa sopra la cupola** è diventata la Traversata di `apertura`: la mia mesh dei nove nastri (770 triangoli, in `prova.gd`) passa a loro. `sala` e `apertura` ne vorrebbero ancora l'ombra sul fondo della piscina dopo il minuto 13; il canone dice «mai citata»: resta pronta e spenta finché il coordinatore non dice sì.
+- **La cosa sopra la cupola** è diventata la Traversata di `apertura`: la mia mesh dei nove nastri (770 triangoli, in `prova.gd`) passa a loro. `racconto`, `sala` e `apertura` dicono sì a rivederne l'ombra una volta, in un lampo, sul fondo della piscina dopo il minuto 13; il canone dice «mai citata». È pronta e spenta: decide il coordinatore, io la metterei.
 - **Regole.** Al massimo tre lampi al secondo, per tutti; `riduci_lampi` vale ovunque; tuono a 2,9 s per km. Il fulmine esce dal 40% con una meta letta da `VarianteLuci._esclusa()` (`luci_bianche.gd:297`); nel menu si abbassa a mano l'energia, così resta come l'ha approvato l'autore il 23 ottobre.
 - **Costo** zero in più. **Rischio** 2. **Prova** stesso lampo in tutte le zone caricate; foglio di quattro lampi, alti e radenti. **Tocca** `lampo()` della torre, che diventa un lampo di `Nave` col suo tuono. **Indietro** `Nave.radenti = 0`.
 
@@ -89,10 +89,11 @@ Poi, in fondo al corridoio, una lampada sola è rimasta dritta.
 - **Due in tutto il gioco,** e la camera di `mani` e `post_camera` ne conta due: la Traversata al minuto 9 (la monta `apertura`, con la cupola coperta 13 s) e la ricaduta dopo il fiato (sezione 4). Alla leva della sala pompe no: lì c'è il risveglio di `tecnici_tessera`, e alla nave basta tacere. Le onde piccole (minuti 2 e 7) sono `spinta()`. Non uccide mai, non parte durante un avviso, né su scale, scivoli e gommoni (`vieta_onda`).
 - **Costo** 0,8 ms per 9 s (S). **Rischio** 3. **Prova** foglio di otto fotogrammi; `test_grande_onda.gd`: mai durante un avviso, tutto torna al posto di prima. **Tocca** «l'asciutto è sicuro»: la lama è spavento, non pericolo. **Indietro** `Nave.onde_grandi = false`.
 
-### 3.9 La finestra che manca · S · seconda build, tunnel
-- **Vivi.** Ti sei voltato: nel canale non c'è più. Corri. Alla tua destra gli oblò sfilano, pallidi, uno ogni nove metri. Quello davanti a te si fa nero. Torna chiaro, e si spegne il prossimo. E quello dopo ancora. Non è rimasta indietro: ti sta superando da fuori.
-- **Come.** La macchia è un uniform della variante profonda di `oblo_mare` (centro lungo il tunnel e larghezza) che corre a 9 m/s lungo il muro; tu fai 5,8 (`player.gd:73`). Gli oblò sono ogni 9 m (M): se ne spegne uno al secondo, e lei ti passa davanti. È il segno della mossa «sotto» di `regista` e `jilly_mente`, che oggi non si vede; poi il rosa si accende avanti, nel canale, con l'avviso intero. Un posto solo in tutto il gioco. Toglie luce, non ne aggiunge: l'autore di luci dagli oblò non ne vuole.
-- **Costo** zero. **Rischio** 1. **Prova** foglio di sei fotogrammi; `test_tunnel_carica.gd` verde. **Tocca** niente. **Indietro** larghezza 0.
+### 3.9 La finestra che manca · S · prima build, nel mazzo del `regista` al posto dell'evento 14
+- **Vivi.** Sala, se ti attardi. Un colpo di mare, un *clac* nel quadro, e si spegne tutto. Sei secondi. Restano gli oblò: undici dischi pallidi in fila, che vanno su e giù. Li conti senza volerlo. Il settimo è nero. Torna chiaro, e si fa nero l'ottavo. Il nono. Viene verso di te. Le luci si riaccendono in tre colpi. La bambola è nella vasca, ferma dov'era. Quello che passava là fuori, no.
+- **Come.** `Nave.buio(radice, 6.0)`: energie ed emissioni a zero in 0,12 s e ritorno in tre gradini; le emissioni le raccoglie già `LookSala._raccogli_emissioni()`. La fase di gioco non cambia. La macchia è un uniform di `oblo_mare.gdshader` (centro lungo il muro e larghezza) che corre a 2,5 m/s: gli oblò sono ogni 4 m (M), ne spegne uno ogni 1,6 s. È un nastro che si richiude attorno allo scafo (`racconto`, 7): non si vede e non si dice.
+- **Quando.** Solo per chi quattro minuti dopo la Traversata è ancora in giro per la sala: è la «versione piccola» che il canone vuole per i lenti. Chi va dritto alla piscina non la vede, e lì il silenzio resta silenzio. Una volta sola.
+- **Costo** zero. **Rischio** 1. **Prova** foglio di sei fotogrammi; `test_buio.gd`: energie identiche prima e dopo. **Tocca** niente. **Indietro** la carta esce dal mazzo.
 
 ### 3.10 Vetro appannato e muri che piangono · M · seconda build, con `materiali`
 - **Vivi.** Un oblò opaco. Passi il palmo e vedi fuori. Più avanti, un altro: mentre lo guardi un dito disegna un cerchio, due occhi, una bocca. Il disegno è al rovescio: il dito è dall'altra parte, dove c'è il mare. Intanto la nave peggiora: al minuto 5 una colatura su un muro, al minuto 60 tutto un corridoio che scorre.
@@ -116,7 +117,9 @@ ferma(t)  ferma_a(-1.0)  riparti()                           # scatti e controll
 3. L'elevazione in `fulmine()`: la soglia di `sala` vuole un lampo da nord a 47°, a 0,4 km.
 4. `BUCHI`: gli otto buchi della cupola in una costante sola (apertura, sala, acqua, audio li copiano a mano).
 5. `QUOTA_MARE := -0.55`, col pavimento della sala a zero: una sola per oblò, cielo, torre e tunnel.
-6. `Lei.punto_luce` e `Lei.vicinanza` al posto del gruppo `lei_nell_acqua`, appena `Lei` c'è.
+6. `buio(radice, secondi)`, per il 3.9 e per chi spegne una stanza intera.
+7. `Lei.punto_luce` e `Lei.vicinanza` appena `Lei` c'è. Oggi `_guarda_intorno()` chiama `get_nodes_in_group` quattro volte al secondo dentro `_process`: le regole di `tecnica` lo vietano, basta un registro.
+8. **`culla(quanto)`**, per la legge 34. La ninna nanna di `racconto` dura 10,70 s, ma con la formula intera il giro della nave va da 9,7 a 11,8 s: a fine strofa la voce è fuori passo di 0,77 s in media, 1,14 al massimo (M). Mentre lei canta la seconda onda, quella da 7,3 s, si spegne in 5 s: resta un dondolio puro, e lo scarto scende a un centesimo (M). Si sente anche senza saperlo: quando canta, la tempesta diventa una culla.
 
 Globali degli shader: `nave_giu` (w = forza), `nave_moto` (rollio, beccheggio, sussulto, **tempo della nave**), `nave_lampo`, `nave_lampo_dir`, `nave_acqua` (pioggia, muri bagnati, vento, fiato trattenuto), `nave_richiamo`, `nave_onda`. File nelle cartelle di `tecnica`: `tests/squadre/atmosfera/`, `riscaldamento/atmosfera/`, `innesti/<zona>/`.
 
@@ -134,8 +137,8 @@ Globali degli shader: `nave_giu` (w = forza), `nave_moto` (rollio, beccheggio, s
 | 9 | La camera | **0** | |
 
 **Il mal di mare.** La camera non pende: 0° sempre, 0,8° solo nelle due grandi onde (`mani`, confermato da `post_camera`). Muri, pavimento, mirino e HUD sono l'ancora: fra un estremo e l'altro cambia il 3% dell'immagine davanti agli oblò, il 15% col naso su una vasca (P). Periodo lungo, oltre dieci secondi, il beccheggio quasi niente, mai due effetti di camera insieme. Su scale, scivoli, gommoni e nella mira niente di nuovo. Opzione «Movimento della nave» 0-100%: a zero si fermano camera, torsioni e lama; lampade e oblò scendono a un terzo, così la regola si legge ancora.
-**Bilancio** (S, 1080p, RTX 3060), dentro gli 1,2 ms che dà `tecnica`: oblò 0,15, pioggia 0,3, lampade 0,3, aria 0,25, grate e fessure 0,1; 2,0 nei nove secondi della grande onda. Medio 0,7. Basso 0,3: niente ombre mobili, metà granelli, fasci finti al posto della nebbia; oblò, acqua che pende e pioggia restano. CPU 0,4 ms. Memoria meno di 8 MB, pacchetto meno di 2 MB.
-**Ordine di lavoro.** Prima build: 3.4, 3.3 e 3.5 insieme (gli shader ci sono), i punti 1-4 del 3.11 per `apertura` e `sala`, 3.2, 3.7, 3.6 con la luce, 3.8. Seconda: sezione 4, 3.9, 3.10. **Se c'è posto per tre cose sole:** le finestre, le lampade all'unisono, la pioggia che si ferma.
+**Bilancio** (S, 1080p, RTX 3060), dentro gli 1,2 ms che dà `tecnica`: oblò 0,15, pioggia 0,3, lampade 0,3, aria 0,25, grate e fessure 0,1; 2,0 nei nove secondi della grande onda. Medio 0,7. Basso 0,3: niente ombre mobili, metà granelli, fasci finti al posto della nebbia; oblò, acqua che pende e pioggia restano. CPU 0,4 ms. Memoria meno di 8 MB; nel pacchetto mezzo mega (la borsa ne dà uno in due col `regista`), i suoni stanno in quella di `audio`.
+**Ordine di lavoro.** Prima build: 3.4, 3.3 e 3.5 insieme (gli shader ci sono), i punti 1-4 del 3.11 per `apertura` e `sala`, 3.2, 3.7, 3.6 con la luce, 3.8, `culla`; 3.9 è gratis dopo il 3.3. Seconda: sezione 4 e 3.10. **Se c'è posto per tre cose sole:** le finestre, le lampade all'unisono, la pioggia che si ferma.
 
 ## 4. L'idea che nessuno si aspetta: il mare trattiene il fiato
 Sala al buio, minuto 80, la fossa. Piove dentro, dappertutto. Lei è sul bordo e alza lo sguardo. E tutto si ferma.
@@ -146,15 +149,15 @@ Non tu: il mare. In quattro decimi di secondo la pioggia rallenta e resta appesa
 - **Per tutti, non solo per chi è stato visto.** `sala` e `jilly_mente` oggi lo danno solo a chi lei ha trovato. Ma nelle loro prove l'86% dei giocatori normali non viene mai visto: la scena più bella del gioco non la vedrebbe quasi nessuno. Stesso fermo, due sensi. A chi è stato trovato toglie il fiato. A chi è stato bravo lei spinge la Polaroid sul bordo, nella pioggia ferma, e il fiato lo trattiene lei: per non spaventarti, come si fa coi gatti.
 - **Come.** Tutti leggono `nave_moto.w`: fermare quel numero ferma pioggia, onde, oblò, granelli e appesi; `Nave.trattieni(6.0)` c'è già, con l'acqua (`WaterManager.time_running`). Le particelle vanno a `speed_scale` 0, `Audio.silenzio(6.0, -60.0)`, la voce è di `audio`, la cupola a metà di `sala`. In `pioggia_buco.gdshader` il parametro `ferma` accorcia la striscia fino a farne una perla da 1,3 cm col suo riflesso e il rosa di `nave_richiamo` (scritto; lo scatto `fiato` è ancora da fare). Il corridoio: 24 posizioni del giocatore, una ogni 25 cm, in un uniform; le gocce a meno di 45 cm da quella linea spariscono.
 - **Regole.** In quei sei secondi lei non prende. La ricaduta è la seconda grande onda e parte dal vuoto: il fermo è stato il suo annuncio. Per chi è stato trovato, dopo valgono le regole di oggi (1,6 s prima che possa prendere) e si passa col getto.
-- **Quando.** Una volta per partita. Torna rovesciata nel finale: ti porgono il foglio, ci sei tu, e la tempesta smette. Tutte le lampade a piombo, di colpo. Ha avuto quello che voleva. È la cosa più brutta che possa succedere.
+- **Quando.** Una volta per partita. Torna rovesciata nel finale: ti sdrai nella barca, *tum*, e la tempesta smette. Tutto a piombo, di colpo. Lì il mare aveva trattenuto il fiato; qui ha finito di cullare. È la cosa più dolce del gioco, ed è la più brutta.
 - **Costo** 0,3 ms (S). **Rischio** 2: lei deve muoversi mentre il resto è fermo, quindi non legge l'orologio della nave. **Prova** scatti `fiato` e `corridoio`; `test_fiato.gd`: dopo, ogni orologio riparte da dov'era. **Tocca** i tempi della fossa (15 novembre), solo in più. **Indietro** `Nave.fiato = false`.
 
 ## 5. Asset nuovi
 | Cosa | Da dove |
 |---|---|
 | Lampada a gabbia appesa (12-14 in tutto) | `lampada_gabbia.glb` più cavo e gancio procedurali, montati con `Posa.fissa_al_soffitto` |
-| Shader `oblo_mare`, `pioggia_buco`, `cerchi_pioggia`, `nave_comune` | fatti (P); da fare `aria_vicina`, `fascio`, `appeso`, la variante profonda |
-| Alghe a nastro per vasche e oblò | da codice, come `ribbon_arrays.gd` |
+| Shader `oblo_mare`, `pioggia_buco`, `cerchi_pioggia`, `nave_comune` | fatti (P); da fare `aria_vicina`, `fascio`, `appeso` |
+| Alghe a nastro nelle vasche della sala | da codice, come `ribbon_arrays.gd` |
 | Suoni: pioggia su piastrelle, su acqua e sullo scivolo, catena lunga, mare contro lo scafo (3 forze), lama che arriva e si ritira, grata che espira, dito sul vetro, gocce che si rompono addosso, la ricaduta | sintesi del gioco e Kenney CC0; gemiti, scricchiolii, vento e tuoni ci sono |
 
 ## 6. Cosa mi serve dagli altri
@@ -162,6 +165,7 @@ Non tu: il mare. In quattro decimi di secondo la pioggia rallenta e resta appesa
 - **jilly_mente, sala:** il fermo per tutti e due i finali della fossa (sezione 4). **jilly_corpo, menu:** nastri e gocce di lei seguono `giu`, la testa mai: quando tutto pende lei resta dritta, nel menu come nel gioco.
 - **luce:** disegna luna, respiro e lampo leggendo `Nave.giu`, `nave_lampo` e `nave_lampo_dir`; una luce mobile con ombra per zona nel conto; la meta che toglie il fulmine dal 40%. **acqua:** le sei righe del 3.4, il termine in `get_surface_height()`, la lama unica. **materiali:** la chiamata a `velo()`.
 - **regista:** la curva comanda `forza`; `sfasa`, `indica`, `svela` e `Fiato.di_altri` sono suoi. **audio:** gemiti solo su `estremo`, pioggia e vento da `forza`, tuono da `Nave`, `fiato(secondi)`, `silenzio()`. **mani, meccaniche:** `giu` nella tanica, `respiro.gd`, `Lavabile`. **interfaccia:** l'opzione «Movimento della nave».
+- **racconto:** la nanna parte dallo zero di `Nave.angolo` e accende `culla`; nel finale `spinta(2.0, 1.0)` al secondo 34 e `imposta_forza(0.0, 0.4)` quando ti sdrai (`tunnel_finale` la voleva ferma già al foglio: vince il canone).
 - **zone:** tre-sei cose appese per stanza, dove si vede l'oblò, dove filtra il lampo, una `ZonaNave` per stanza. **tecnici_tessera:** la lampada ferma nel corridoio dei 25 secondi, la polvere fra 12,9 e 15,9. **tecnica:** shader nel riscaldamento, globali in `test_fondamenta.gd`.
 
 ## 7. Trappole

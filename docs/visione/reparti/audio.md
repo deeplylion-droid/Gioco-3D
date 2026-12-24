@@ -42,10 +42,10 @@ La 12 si fa per prima: serve a tutti. Poi 1, 2 e 3 insieme.
 | nuovo (P) | −43,5 | −28,3 | −32,8 | −52,0 | −7,9 | **44 LU** |
 
 - **Come.** `addons/audio/missaggio.gd`, figlio di `Audio`. Bus sotto `Mondo`: Fondo, Nave, Stanza (oggi Effetti), Lei, Bimbi, Corpo, Zaino, Musica, più i riverberi; Interfaccia fuori. Ogni bus ha un `AudioEffectAmplify`, **l'unica manopola che si sfuma**: `set_bus_volume_db` a ogni fotogramma, come fa oggi `_applica_volumi` (`:741`), lascia scatti 50 volte sopra il normale (M).
-- **I quadri** sono righe di `missaggio.json`, e chi li vuole li chiede per nome, `Audio.quadro(&"ascolto", 1.5)`: ascolto (l'ATTESA del regista: fondo −6, nave −12), sorda (5), festa (−12), sott'acqua (600 Hz), fonendoscopio (350 Hz, −18 in 0,25 s), anello sul mare (via i riverberi, 700 Hz), stazione (−40 in 1,2 s), orecchie che fischiano.
+- **I quadri** sono righe di `missaggio.json`, e chi li vuole li chiede per nome, `Audio.quadro(&"ascolto", 1.5)`: ascolto (l'ATTESA del regista: fondo −6, nave −12), sorda (intervento 5), festa (−12), sott'acqua (600 Hz), fonendoscopio (350 Hz, −18 in 0,25 s), anello sul mare (via i riverberi, 700 Hz), stazione (−40 in 1,2 s), orecchie che fischiano.
 - **`Audio.silenzio(secondi, db := -60.0, salvo := [])`** chiude ogni bus in 0,12 s. Provato sul codice vero: sotto −60 in 0,11 s, e il colpo dopo arriva intero (P). La goccia dalla manica resta sempre: dice che il gioco non si è rotto. I lettori diventano 48 e la priorità batte l'età: Lei, Corpo e Bimbi non si rubano mai. A ogni suono parte `suono_partito(nome, dove)`, per le didascalie di `interfaccia`.
 - **Il volume dell'autore.** `ABBASSAMENTO_GENERALE_DB` da −20 a −3 e cursore quadratico, di serie al 70%: −9 in tutto. Il fondo che sente lui scende di 11 dB, i colpi salgono di 14. Opzione «Ascolto»: Cuffie, Casse, Notte (18-24, 12-15 e 8-10 LU fra piano e forte), più «Mono» e «Colpi attenuati». Nessuna domanda al primo avvio: la calibrazione l'ha già bocciata.
-- **Costo** 48 lettori e 6 riverberi, 16% di un nucleo a 2,1 GHz (M); GPU zero. **Rischio** 2: sulle casse di un portatile il fondo si perde, per questo c'è «Casse». **Prova** `banco_suono.gd` (12), rosso se il silenzio passa −55 o il salto scende sotto 30 LU. **Tocca** i −20 dB del 18 ottobre. **Indietro** `Missaggio.attivo = false`.
+- **Costo** 48 lettori e 6 riverberi, 16% di un nucleo a 2,1 GHz (M); GPU zero. **Rischio** 2: sulle casse di un portatile il fondo si perde, per questo c'è «Casse». **Prova** `banco_suono.gd` (intervento 12), rosso se il silenzio passa −55 o il salto scende sotto 30 LU. **Tocca** i −20 dB del 18 ottobre. **Indietro** `Missaggio.attivo = false`.
 
 ### 2. La settima nota · M · prima build
 - **Vivi.** Rapide, minuto 26. Acqua ferma. Cinque note, piano, da sotto. La sesta si spegne a metà. La settima la finisci tu, in testa, e in quel momento la pozza si apre.
@@ -61,10 +61,11 @@ La 12 si fa per prima: serve a tutti. Poi 1, 2 e 3 insieme.
 | Ogni sua acqua | la firma | il silenzio |
 | Pozze | turchese mi, viola re, arancione si, bianco sol | il rosa è il do, muto: un tonfo vuoto |
 | Show | le campane | **il do, tuo**, e lo scafo in 6 s si posa su do |
-| Torre, portello | sei salti, ogni pedana una nota; al portello la canta lei | la bocca del serpente; al portello la lascia a te |
+| Torre | sei salti, ogni pedana una nota | la bocca del serpente: silenzio |
+| Portello | lei, tutte giuste | si ferma, e la lascia a te |
 
 - **Lo scafo che risolve:** sol-si-re (98, 123,5 e 146,8 Hz) scivola su sol-do-mi con `pitch_scale` a 1,0595 e 1,1225; il do sale di 27 dB, il si scende di 29 (P). Nessuno saprà dire perché si sente meglio.
-- **Chi cambia per colpa mia:** le docce degli interni suonano la coda e non la prima battuta, così la frase la impari dall'acqua, con calma, un quarto d'ora prima che serva; nelle pozze bianco sol e rosa do.
+- **Chi cambia per colpa mia:** le docce degli interni suonano la coda e non la prima battuta, così la frase la impari dall'acqua, con calma, prima che lei la suoni sopra la cupola; nelle pozze bianco sol e rosa do.
 - **Costo** 1 MB. **Rischio** 2: se la coda si chiude una volta prima del tempo, l'idea muore. **Prova** `test_settima.gd`: nessun file con la coda chiusa prima dello show, altezze entro 30 centesimi. **Tocca** la cadenza della sigla nel titolo; il canto del 15 novembre resta, quando lei è lontana. **Indietro** `Spartito.attivo = false`.
 
 ### 3. Ogni stanza ha una voce, ogni muro pesa · M · prima build
@@ -103,19 +104,20 @@ La 12 si fa per prima: serve a tutti. Poi 1, 2 e 3 insieme.
 - **Come.** `addons/audio/voce_acqua.gd` legge `AcquaDiLei.fase_cambiata` e dà un suono a ogni stato di `acqua`. *Calma:* sciabordio in passo con `Nave`. *C'è:* **una goccia al contrario ogni 2,4 s**, per l'anello che si chiude, e `Gocce.goccia_caduta` che prende le note della coda, una alla volta, sbagliando il tempo (goccia intonata a +13 centesimi, P). *Arriva:* la firma. *Trattiene il fiato:* niente.
 - **La bolla sorda.** Entro 6 metri da lei i riverberi scendono di 18 dB e il fondo di 8, in proporzione, con 1,5 s di sfumatura. Lo impari al minuto 8 davanti alla statua, quando è ancora «solo una statua»: la sala rimbomba dappertutto, e lì smette.
 - **La tanica.** Con acqua sua sulle spalle, a ogni firma qualcosa canticchia dietro la tua nuca **mezzo secondo prima**. L'acqua sa prima di te. Non mente mai: chi ascolta ha un vantaggio vero.
+- **Un segnale per volta** (`ricerca`, 3.2). La goccia al contrario è ovunque. Le gocce intonate solo dove piove da un tubo, la bolla solo davanti a lei ferma (statua, oblò, fossa, stazione), la tanica solo con acqua sua.
 - **Costo** 8 lettori. **Rischio** 2: la bolla non deve sembrare un guasto. **Prova** nel banco: a 8, 4 e 2 metri la coda cala di 0, 6 e 12 dB. **Tocca** niente. **Indietro** tre interruttori.
 
 ### 6. Il tuo corpo · M · prima build
 - **Vivi.** Esci dalla vaschetta: *sciac, sciac*, quattordici passi, ognuno un po' meno. Ti fermi, mezzo passo dopo il silenzio ti cade addosso, e ci trovi dentro una persona che respira. Sei tu. Smetti, per ascoltare meglio.
 - **Come.** `addons/audio/corpo.gd`. *Passi:* la stessa suola scelta il 30 ottobre più il corpo del pavimento (piastrella, lamiera, grata, moquette, legno, vetroresina, gomma, acqua), otto campioni l'uno, scelti dal campo `passo` di materiali; lo strato bagnato segue `bagnato` di mani e si asciuga in 45 s. *Fiato:* solo aria, mai voce; i cinque stati di mani, mai due uguali di fila, mai sopra −38 LUFS; emette `fiato(secondi)` per la nuvoletta di atmosfera. *Getto:* sette materiali per tre pressioni, e 60 ms di buco quando prendi il bersaglio.
-- **Costo** 5 MB. **Rischio** 2: un respiro in ciclo stanca. **Prova** 65 passi su cinque pavimenti, come nella diagnosi: ognuno col suo. **Tocca** i passi di oggi: suola uguale, pavimento nuovo. **Indietro** `corpo = false`.
+- **Costo** 2 MB. **Rischio** 2: un respiro in ciclo stanca. **Prova** 65 passi su cinque pavimenti, come nella diagnosi: ognuno col suo. **Tocca** i passi di oggi: suola uguale, pavimento nuovo. **Indietro** `corpo = false`.
 
 ### 7. Da lontano canta, da vicino sussurra · L · prima build
-- **Vivi.** La senti da un'altra stanza, limpida. Ti avvicini e si abbassa. A tre metri è un filo. A un metro non canta più: è fiato, labbra bagnate, dita che accarezzano il vetro, e la tua sigla detta così piano che per sentirla trattieni il respiro. Poi smette di respirare anche lei. È lì che il viso si strappa.
+- **Vivi.** La senti da un'altra stanza, limpida. Ti avvicini e si abbassa. A tre metri è un filo. A un metro non canta più: è aria, plastica che si scolla, dita che scivolano sul vetro, e la sigla detta così piano che per sentirla trattieni il respiro. Poi smette di respirare anche lei. È lì che il viso si strappa.
 - **Come.** `scripts/creature/jilly_voce.gd`, figlio dell'osso della testa: una bocca sola, un suono alla volta. Ogni frase ha tre file nati dalla stessa esecuzione (nei tubi, nella stanza, all'orecchio), suonati insieme da un `AudioStreamSynchronized` che li tiene in passo al campione (P): la distanza sposta solo i volumi. **Da 8 metri a uno scende da −26 a −34 LUFS, il riverbero sparisce, e arriva l'aria fra 5 e 9 kHz, che oggi nella sua voce non esiste: 49 dB in più (P).** Da ascoltare: `uscita/lei_stanza.wav`, `lei_orecchio.wav`, `lei_avvicinamento.wav`.
 - **Sei voci.** *Canta:* firma, sigla, ninna nanna. *Lavora:* tre *mm* piccoli e contenti mentre riordina, oggetti posati dritti. *Tocca:* mano bagnata, ventose che si staccano, dita sul vetro, tentacolo sulla parete, applauso. *Imita:* la tua pompa rifatta con la bocca, il tuo bussare più uno, il tuo fischietto. *Ascolta:* niente, solo la palpebra, un clic di vinile; se tace di colpo ti sta ascoltando. *Si strappa:* vinile che cede in 0,35 s, dopo mezzo secondo di niente; poi l'urlo che c'è. L'umore sono tre gesti (`jilly_mente`): tre note in su, contenta; una che cala, delusa; niente, adesso.
 - Le 18 code tagliate si rifanno: ogni suo suono muore in un secondo, mai di netto. E quando il rumore corre in un tubo sopra di te, corre davvero: `Audio.viaggia(nome, percorso, metri_al_secondo)`.
-- **Costo** 96 file, 6 MB. **Rischio** 3: il sussurro fatto male diventa sensuale o buffo; niente parole, niente gemiti, niente bassi nel fiato. **Prova** spettro a 8, 3 e 1 metro; tre provini all'autore. **Tocca** il volume del canto vicino. **Indietro** la coppia lontano/vicino di `CantoPrima` (`audio.gd:2051`).
+- **Costo** 96 file, 4 MB. **Rischio** 3: il sussurro fatto male diventa sensuale o buffo; niente parole, niente gemiti, niente bassi nel fiato. **Prova** spettro a 8, 3 e 1 metro; tre provini all'autore. **Tocca** il volume del canto vicino. **Indietro** la coppia lontano/vicino di `CantoPrima` (`audio.gd:2051`).
 
 ### 8. I momenti chiave, al decimo di secondo · M · prima build
 
@@ -155,7 +157,7 @@ La 12 si fa per prima: serve a tutti. Poi 1, 2 e 3 insieme.
 
 Dalla schermata del titolo, sotto la pioggia, lei canticchia. Sempre. Non la senti, perché **non la puoi sentire**: ogni nota è calcolata per stare un filo sotto quello che la pioggia copre, istante per istante.
 
-Minuto 9, entri in sala, la pioggia tace per sei secondi. Non c'è niente. Minuto 79, la stessa sala, al buio. Lei si affaccia dalla fossa e il mare trattiene il fiato (`atmosfera`, 4): le gocce si fermano a mezz'aria, la pioggia si spegne in quattro decimi di secondo. Un secondo di niente. E sotto c'è una voce, a bocca chiusa, a metà di una frase. **Non comincia: continua.** Al posto della settima il mare ricade tutto insieme, e la copre di nuovo.
+Minuto 9, entri in sala, la pioggia tace per sei secondi. Non c'è niente: ti sta ascoltando entrare. Minuto 79, la stessa sala, al buio. Lei si affaccia dalla fossa e il mare trattiene il fiato (`atmosfera`, 4): le gocce si fermano a mezz'aria, la pioggia si spegne in quattro decimi di secondo. Un secondo di niente. E sotto c'è una voce, a bocca chiusa, a metà di una frase. **Non comincia: continua.** Al posto della settima il mare ricade tutto insieme, e la copre di nuovo.
 
 Non succede altro. Ma piove da più di un'ora. E da adesso, ogni volta che senti piovere, sai che cosa c'è sotto.
 
@@ -178,7 +180,7 @@ Circa 280 file, 14 minuti, 13 MB (S), sotto i 14 che ci dà `tecnica`: Jilly 96,
 | Scafo e cavo intonati | armoniche 1, 2, 3, 4, 7, 14 sulla nota; il cavo è rumore in risonanze strettissime (Q 140) a f, 2,003 f, 3,011 f, 4,03 f |
 | Pastello | rumore 900-5.200 Hz, 3,5 tratti al secondo mai regolari, legno a 240, 415, 780 |
 | Bambino a bocca chiusa | la gola di `genera_lei.py` a 290 e 1.050 Hz, niente sopra 1.500; coro di sei a −34 LUFS, per l'alba del menu |
-| Sussurro di lei | rumore nelle tre formanti della vocale alzate del 12%, più una risonanza strettissima (Q 26) sulla quarta armonica: **la melodia resta nel fiato, sei note su sei entro 10 centesimi**; aria 5-9 kHz pari alla voce, niente sotto i 260 Hz, due schiocchi da 3 ms quando le labbra si aprono |
+| Sussurro di lei | rumore nelle tre formanti della vocale alzate del 12%, più una risonanza strettissima (Q 26) sulla quarta armonica: **la melodia resta nel fiato, sei note su sei entro 10 centesimi**; aria 5-9 kHz pari alla voce, niente sotto i 260 Hz, due schiocchi da 3 ms quando il vinile della bocca si scolla |
 | Vinile che si strappa (S) | 40-70 schiocchi al secondo che accelerano, creste a 700 e 2.300 Hz, un colpo finale a 90 |
 
 **Cicli:** sotto gli 8 secondi in WAV coi punti di ciclo; più lunghi, due lettori che si danno il cambio in dissolvenza, come già `AudioLei._respiro`. Mai `bpm` e `beat_count` dell'ogg: la giunta peggiora di sei volte (M).
