@@ -1,0 +1,10 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://shaders/creature/bava_squalo.gdshader" id="1_b0yag"]
+
+[resource]
+resource_name = "campione"
+render_priority = 0
+shader = ExtResource("1_b0yag")
+shader_parameter/colore = null
+shader_parameter/riflesso = null

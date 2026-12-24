@@ -201,6 +201,7 @@ var _punto_dentro := Vector3.ZERO   # dove _spigoli_dentro ha trovato il tratto 
 var _staccati_veri := {}   # oggetto -> le mesh che la forma convessa toccava ma la mesh vera no
 var _sferetta: PhysicsShapeQueryParameters3D
 var _box_nascoste: Array[AABB] = []   # le mesh nascoste in questo giro (vedi _gruppi_staccati)
+var _parti := 1   # in quanti lavori è diviso il controllo (argomento parte=K/N)
 var _multimesh_senza: Array[String] = []   # MultiMesh senza le trasformazioni: non controllati (vedi _espandi_multimesh)           # MeshInstance3D -> le mesh che tocca (vedi _segna_tocchi)
 var _nascoste_base := {}   # scena -> {percorso del nodo nascosto: mesh}
 var _visti := {}           # scena -> {percorso di una mesh controllata: true}
@@ -216,7 +217,18 @@ func _run() -> void:
 	# le stanze della Risalita sempre caricate (nascoste col giocatore lontano), come prima del 23 ottobre: nel giro
 	# iniziale il corridoio della zona del personale poggia su di loro, e lì si guarda nel giro che le mostra
 	Engine.set_meta(&"risalita_subito", true)
-	var solo := OS.get_cmdline_user_args().slice(1)
+	var solo := Array(OS.get_cmdline_user_args().slice(1))
+	# parte=K/N: solo i giri K, K+N, K+2N... di ZONE. La CI li fa in lavori paralleli: tutte le parti insieme sono tutti i giri
+	var parte := 0
+	for arg in solo.duplicate():
+		if String(arg).begins_with("parte="):
+			parte = int(String(arg).trim_prefix("parte=").get_slice("/", 0)) - 1
+			_parti = int(String(arg).get_slice("/", 1))
+			solo.erase(arg)
+			if _parti < 1 or parte < 0 or parte >= _parti:
+				check(false, "argomento %s: serve parte=K/N con K fra 1 e N" % arg)
+				get_tree().quit(1)
+				return
 	# una scena da sola (res://...tscn) come argomento: la si controlla come una zona sua (per le prove)
 	for arg in solo:
 		if String(arg).begins_with("res://"):
@@ -226,7 +238,10 @@ func _run() -> void:
 			print("RISULTATO: %d controlli ok, %d falliti" % [_passed, _failed])
 			get_tree().quit(1 if _failed > 0 else 0)
 			return
-	for z in ZONE:
+	for i in ZONE.size():
+		if i % _parti != parte:
+			continue
+		var z: Dictionary = ZONE[i]
 		var nome_scena := String(z["scena"]).get_file().get_basename()
 		if not solo.is_empty() and not solo.has(nome_scena) and not solo.has(z.get("zona", "")) and not solo.has(z.get("stato", "")):
 			continue
@@ -2345,8 +2360,10 @@ func _confronta() -> void:
 	if FileAccess.file_exists(ECCEZIONI):
 		eccezioni = JSON.parse_string(FileAccess.get_file_as_string(ECCEZIONI))
 	var note := {}
+	var note_senza_zona := {}
 	for e in eccezioni:
 		note[chiave_caso(e)] = e   # con la firma, se l'eccezione ce l'ha
+		note_senza_zona[_chiave_senza_zona(e)] = e
 	var nuovi := []
 	var noti := []
 	var trovate := {}
@@ -2356,6 +2373,10 @@ func _confronta() -> void:
 		trovate[k] = true
 		trovate[k_vecchia] = true
 		var e = note.get(k, note.get(k_vecchia))
+		if e == null and _parti > 1:
+			# (a parti, il giro che trova il caso con la sua zona può stare in un altro lavoro: tutti insieme non si ripeterebbe,
+			# vedi _trova)
+			e = note_senza_zona.get(_chiave_senza_zona(t))
 		if e != null:
 			t["stato"] = e.get("stato", "")
 			t["motivo"] = e.get("motivo", "")

@@ -1,0 +1,33 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://addons/acqua/shaders/acqua_corrente.gdshader" id="1_ia0st"]
+
+[resource]
+resource_name = "campione"
+render_priority = 0
+shader = ExtResource("1_ia0st")
+shader_parameter/absorption = null
+shader_parameter/turbidity = null
+shader_parameter/scatter_color = null
+shader_parameter/scatter_ambient = null
+shader_parameter/roughness = null
+shader_parameter/corrente = null
+shader_parameter/segue_uv = null
+shader_parameter/uv_metri = null
+shader_parameter/velocita = null
+shader_parameter/onde_scala = null
+shader_parameter/stiro = null
+shader_parameter/cresta = null
+shader_parameter/fili = null
+shader_parameter/accesa = null
+shader_parameter/miccia = null
+shader_parameter/miccia_larga = null
+shader_parameter/rosa = null
+shader_parameter/onde_forza = null
+shader_parameter/refraction_strength = null
+shader_parameter/reflection_strength = null
+shader_parameter/ssr_steps = null
+shader_parameter/ssr_max_distance = null
+shader_parameter/ssr_thickness = null
+shader_parameter/foam_color = null
+shader_parameter/corpo = null
