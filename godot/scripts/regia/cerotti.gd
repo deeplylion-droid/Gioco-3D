@@ -2,12 +2,15 @@ class_name Cerotti
 extends Node3D
 ## I cerotti che lei ti mette, uno per ogni volta che ti ha preso (GameState.morti_totali, al più 8 sul guanto). Si
 ## appoggiano a una mano: assets/regia/cerotti_guanto.glb ha una striscia per cerotto, nelle coordinate del guanto destro.
-##   Cerotti.su(mano)                          sulla mano (il nodo con le coordinate del guanto): si aggiornano da soli
-##   Cerotti.su(mano, "res://...altro.glb")    un'altra mano: le strisce si rifanno con assets_src/regia/cerotti.py
+##   Cerotti.su_corpo(corpo)     sulla mano destra vera (Corpo della squadra mani): lo fa il Regista da solo. Se cambia
+##                               mano_destra.glb si rilancia assets_src/regia/cerotti.py mano
+##   Cerotti.su(guanto)          sul guanto della 0.6.1 (Corpo.attivo = false)
 ##   Cerotti.disegno(k)                        il cerotto k (0-7) da solo, per il riepilogo, la scatola, il disegno finale
 ## Sull'ottavo c'è il suo occhio: a volte, quando non lo guardi, è chiuso.
 
 const STRISCE := "res://assets/regia/cerotti_guanto.glb"
+const STRISCE_MANO := "res://assets/regia/cerotti_mano.glb"
+const OSSA_MANO := "res://assets/regia/cerotti_mano.json"
 const ATLANTE := "res://assets/regia/cerotti.png"
 const QUANTI := 8
 const PEZZO := Vector2(512, 204)
@@ -40,6 +43,63 @@ static func su(mano: Node3D, strisce := STRISCE) -> Cerotti:
 	for n in m.find_children("cerotto_*", "MeshInstance3D", true, false):
 		(n as MeshInstance3D).material_override = materiale()
 	mano.add_child(c)
+	c.add_to_group(GRUPPO)
+	c.aggiorna()
+	return c
+
+
+## Le strisce seguono le ossa della mano vera: una pelle nuova, tutta attaccata all'osso scritto in [constant OSSA_MANO].
+static func su_corpo(corpo: Corpo) -> Cerotti:
+	if corpo.braccia.size() < 2 or corpo.braccia[Corpo.DESTRA].has_node(^"Cerotti"):
+		return null
+	var braccio := corpo.braccia[Corpo.DESTRA]
+	var guanto: MeshInstance3D = null
+	for n in braccio.find_children("Guanto*", "MeshInstance3D", true, false):
+		guanto = n as MeshInstance3D
+	if guanto == null or guanto.skin == null:
+		return null
+	var posti := {}          # osso -> indice nella pelle del guanto
+	for i in guanto.skin.get_bind_count():
+		var nome := String(guanto.skin.get_bind_name(i))
+		if nome == "":
+			nome = braccio.skel.get_bone_name(guanto.skin.get_bind_bone(i))
+		posti[nome] = i
+	var ossa: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(OSSA_MANO))
+	var c := Cerotti.new()
+	c.name = "Cerotti"
+	braccio.add_child(c)
+	c._strisce.resize(QUANTI)
+	var m := (load(STRISCE_MANO) as PackedScene).instantiate()
+	for n in m.find_children("cerotto_*", "MeshInstance3D", true, false):
+		var nome := String(n.name)
+		var a := (n as MeshInstance3D).mesh.surface_get_arrays(0)
+		var quante := (a[Mesh.ARRAY_VERTEX] as PackedVector3Array).size()
+		var bones := PackedInt32Array()
+		var pesi := PackedFloat32Array()
+		bones.resize(quante * 4)
+		pesi.resize(quante * 4)
+		for i in quante:
+			bones[i * 4] = int(posti.get(ossa[nome], 0))
+			pesi[i * 4] = 1.0
+		a[Mesh.ARRAY_BONES] = bones
+		a[Mesh.ARRAY_WEIGHTS] = pesi
+		var am := ArrayMesh.new()
+		am.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, a)
+		var mi := MeshInstance3D.new()
+		mi.name = nome
+		mi.mesh = am
+		mi.material_override = LanceRig.materiale_vicino(materiale())
+		mi.skin = guanto.skin
+		mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		mi.custom_aabb = guanto.custom_aabb
+		braccio.skel.add_child(mi)
+		mi.skeleton = ^".."
+		Strati.metti(mi, 2)
+		if nome.ends_with("chiuso"):
+			c._chiuso = mi
+		else:
+			c._strisce[int(nome.get_slice("_", 1)) - 1] = mi
+	m.free()
 	c.add_to_group(GRUPPO)
 	c.aggiorna()
 	return c

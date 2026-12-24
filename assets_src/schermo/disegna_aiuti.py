@@ -4,6 +4,7 @@ disegna_icone.py. Tu sei sempre l'omino arancione; il turchese indica; il rosa n
 Nessuna parola. Escono in godot/assets/ui/icone/ (512 px) e in icone/vivi/ (le altre due mani e l'ordine dei tratti).
 Uso: /home/user/tools/blender-venv/bin/python assets_src/schermo/disegna_aiuti.py [anteprima.jpg]
 """
+import math
 import os
 import sys
 
@@ -169,6 +170,20 @@ def gira_foto():
     f.salva("gira_foto")
 
 
+def volantino():
+    """Il volantino della porta stagna, e da che parte gira."""
+    f = Foglio(61)
+    f.tratto(arco(.47, .55, .25, 0, 364, 30), GRIGIO, spessore=30)
+    for a in (0, 60, 120):
+        c, s = math.cos(math.radians(a)), math.sin(math.radians(a))
+        f.tratto([(.47 - .23 * c, .55 - .23 * s), (.47 + .23 * c, .55 + .23 * s)], GRIGIO, spessore=18)
+    giro = arco(.47, .55, .39, 215, 320, 18)
+    f.tratto(giro, TURCHESE, spessore=24)
+    punta(f, giro[-4], giro[-1], TURCHESE, .10)
+    mano(f, .72, .66, .55)
+    f.salva("volantino")
+
+
 def orecchio():
     f = Foglio(42)
     f.tratto([(0.40, 0.84), (0.30, 0.66), (0.24, 0.42), (0.32, 0.20), (0.50, 0.13), (0.66, 0.22), (0.70, 0.40), (0.62, 0.55),
@@ -231,7 +246,36 @@ def cerotto():
     f.salva("cerotto")
 
 
-TUTTI = [guarda, cammina, corri, abbassati, salta, sdraiati, siediti, aspira, spruzza, lampada, gira_foto, orecchio,
+def topo(nome, lato):
+    """Il mouse, col tasto da premere pieno."""
+    f = Foglio(48 + (lato or 0) + 1)
+    corpo = arco(0.5, 0.36, 0.20, 180, 360, 16) + arco(0.5, 0.66, 0.20, 0, 180, 16) + [(0.30, 0.36)]
+    if lato:
+        x = 0.5 + lato * 0.10
+        f.pieno([(x - 0.085, 0.24), (x + 0.085, 0.24), (x + 0.085, 0.45), (x - 0.085, 0.45)], TURCHESE)
+        f.pieno([(x - 0.085, 0.24), (x + 0.085, 0.24), (x + 0.085, 0.45), (x - 0.085, 0.45)], TURCHESE)
+    f.tratto(corpo, BIANCO, spessore=22)
+    f.tratto([(0.31, 0.47), (0.69, 0.47)], BIANCO, spessore=16)
+    f.tratto([(0.50, 0.18), (0.50, 0.46)], BIANCO, spessore=16)
+    if not lato:
+        for s in (-1, 1):
+            freccia(f, (0.5 + s * 0.28, 0.52), (0.5 + s * 0.43, 0.52), TURCHESE, 18, 0.08)
+    f.salva(nome)
+
+
+def mouse():
+    topo("mouse", 0)
+
+
+def mouse_sinistro():
+    topo("mouse_sinistro", -1)
+
+
+def mouse_destro():
+    topo("mouse_destro", 1)
+
+
+TUTTI = [mouse, mouse_sinistro, mouse_destro, guarda, cammina, corri, abbassati, salta, sdraiati, siediti, aspira, spruzza, lampada, gira_foto, volantino, orecchio,
          salvato, freccia_suono, goccia, corona, cerotto]
 
 

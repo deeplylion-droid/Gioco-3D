@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://50ncp53h7qlw"
-path="res://.godot/imported/barattolo_luce_Image_2.jpg-b8011e1c055644caeb1e8d01314105fc.ctex"
+path.s3tc="res://.godot/imported/barattolo_luce_Image_2.jpg-b8011e1c055644caeb1e8d01314105fc.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "5eaf4369f06c97a4cc94833295dd5724"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/fiume_stupore/barattolo_luce_Image_2.jpg"
-dest_files=["res://.godot/imported/barattolo_luce_Image_2.jpg-b8011e1c055644caeb1e8d01314105fc.ctex"]
+dest_files=["res://.godot/imported/barattolo_luce_Image_2.jpg-b8011e1c055644caeb1e8d01314105fc.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

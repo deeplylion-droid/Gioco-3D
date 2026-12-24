@@ -1,0 +1,40 @@
+# Audio, «La settima nota»: docs/visione/consegne/audio.md
+
+[[test]]
+nome = "L'officina dei suoni (picco, coda, giunta dei cicli, continua, famiglie, altezze, la settima nota che non deve suonare; eccezioni in assets_src/audio/controllo_ammessi.json)"
+subito = true
+comando = """
+python3 -m pip install --quiet numpy scipy soundfile
+python3 assets_src/audio/controllo.py --prova
+python3 assets_src/audio/controllo.py
+python3 assets_src/audio/genera_nascosta.py --controlla
+"""
+
+[[test]]
+nome = "Le stanze e il respiro della nave (gemiti solo al fine corsa e da punti veri, muri, varchi)"
+file = "audio/test_respiro_nave.gd"
+fps = 20
+
+[[test]]
+nome = "I momenti chiave dell'audio (ogni copione coi suoi suoni, ogni riga al suo istante, la settima nota)"
+file = "audio/test_copioni.gd"
+
+[[test]]
+nome = "I due ritmi della caccia, l'orchestra della nave, i bambini"
+file = "audio/test_due_ritmi.gd"
+
+[[test]]
+nome = "Il banco del suono, in tempo reale (il Master registrato: fondo, silenzio e colpo, coda delle stanze, muri, la sua voce sopra il fondo)"
+comando = """
+python3 -m pip install --quiet numpy scipy soundfile
+godot --headless --path godot --script res://tests/run.gd -- res://tests/audio/banco_suono.gd
+python3 assets_src/audio/misura_banco.py
+"""
+
+[[test]]
+nome = "Il banco di lei, in tempo reale (la firma a 6 m e a uno, il silenzio, il colpo; il mare trattiene il fiato e la voce c'era già)"
+comando = """
+python3 -m pip install --quiet numpy scipy soundfile
+godot --headless --path godot --script res://tests/run.gd -- res://tests/audio/banco_lei.gd
+python3 assets_src/audio/misura_banco.py --lei
+"""

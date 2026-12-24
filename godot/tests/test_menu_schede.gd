@@ -117,16 +117,16 @@ func _run() -> void:
 	var musica := tabs.get_current_tab_control().find_children("Cursore_musica", "HSlider", true, false)
 	check(not musica.is_empty() and get_viewport().gui_get_focus_owner() == musica[0], "joypad: il secondo giù va sulla musica")
 
-	# la calibrazione dalla scheda Luminosità col joypad: A la apre, B la chiude, e il fuoco torna su «Calibra la
+	# la calibrazione dalla scheda Immagine col joypad: A la apre, B la chiude, e il fuoco torna su «Calibra la
 	# luminosità…» e la croce lo muove (collaudo della 0.3.22: prima nessun controllo aveva più il fuoco)
 	for chiudi_con in [JOY_BUTTON_B, KEY_ESCAPE]:
-		tabs.current_tab = tabs.get_tab_count() - 2
+		tabs.current_tab = 0
 		await _frames(2)
 		var calibra: Button = null
 		for bt: Button in m.find_children("*", "Button", true, false):
 			if bt.text == "Calibra la luminosità…":
 				calibra = bt
-		check(calibra != null, "nella scheda Luminosità c'è «Calibra la luminosità…»")
+		check(calibra != null, "nella scheda Immagine c'è «Calibra la luminosità…»")
 		if calibra == null:
 			break
 		calibra.grab_focus()

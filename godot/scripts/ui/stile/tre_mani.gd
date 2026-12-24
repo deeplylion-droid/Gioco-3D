@@ -41,6 +41,9 @@ const BARLOW := preload("res://ui/fonts/Barlow-Regular.ttf")
 const BARLOW_FORTE := preload("res://ui/fonts/Barlow-SemiBold.ttf")
 const OSWALD := preload("res://ui/fonts/Oswald.ttf")
 
+## Quanto è grande il testo (Preferenze «testo»: 100, 125, 150%).
+const TESTO := [1.0, 1.25, 1.5]
+
 static var _tema: Theme
 ## Gli stili che prendono il colore dell'accento, con la loro opacità: [stile, proprietà, alfa].
 static var _accesi: Array = []
@@ -69,6 +72,20 @@ static func collega_progetto() -> void:
 		p.merge_with(tema())
 
 
+## Una misura di carattere con la grandezza scelta dal giocatore.
+static func misura(px: int) -> int:
+	return roundi(px * float(TESTO[clampi(int(Preferenze.valore(&"testo")), 0, 2)]))
+
+
+## La grandezza del testo è cambiata: i temi la seguono subito.
+static func aggiorna_testo() -> void:
+	for t: Theme in [tema(), ThemeDB.get_project_theme(), StileMenu.tema()]:
+		if t:
+			t.default_font_size = misura(CORPO)
+			for tipo in ["TabContainer", "TabBar"]:
+				t.set_font_size("font_size", tipo, CORPO if misura(CORPO) == CORPO else 22)
+
+
 static func tema() -> Theme:
 	if _tema == null:
 		_tema = _crea()
@@ -95,6 +112,12 @@ static func _colori_accento(t: Theme) -> void:
 static func _acceso(s: Resource, proprieta: StringName, alfa: float) -> void:
 	s.set(proprieta, Color(_accento, alfa))
 	_accesi.append([s, proprieta, alfa])
+
+
+## Un colore di un tuo stile che segue l'accento: ottone, poi rosso.
+static func segui_accento(s: Resource, proprieta: StringName, alfa := 1.0) -> void:
+	tema()
+	_acceso(s, proprieta, alfa)
 
 
 static func _lastra(colore: Color, margine_x := 14.0, margine_y := 5.0, raggio := 3) -> StyleBoxFlat:

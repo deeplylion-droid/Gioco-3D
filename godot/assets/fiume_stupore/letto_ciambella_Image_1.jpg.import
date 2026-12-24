@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dkpwgm2haee5u"
-path="res://.godot/imported/letto_ciambella_Image_1.jpg-e91191f86e4b04d4bf6f11c9d3290d7a.ctex"
+path.s3tc="res://.godot/imported/letto_ciambella_Image_1.jpg-e91191f86e4b04d4bf6f11c9d3290d7a.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "af7d973142f8720c6a3a18689ea9b5d5"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/fiume_stupore/letto_ciambella_Image_1.jpg"
-dest_files=["res://.godot/imported/letto_ciambella_Image_1.jpg-e91191f86e4b04d4bf6f11c9d3290d7a.ctex"]
+dest_files=["res://.godot/imported/letto_ciambella_Image_1.jpg-e91191f86e4b04d4bf6f11c9d3290d7a.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

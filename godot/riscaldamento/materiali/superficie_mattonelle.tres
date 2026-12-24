@@ -1,0 +1,42 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://addons/superfici/superficie_mattonelle.gdshader" id="1_eevmy"]
+
+[resource]
+resource_name = "campione"
+render_priority = 0
+shader = ExtResource("1_eevmy")
+shader_parameter/strato = null
+shader_parameter/tinta = null
+shader_parameter/metri = null
+shader_parameter/lucido = null
+shader_parameter/forza_rilievo = null
+shader_parameter/metallo = null
+shader_parameter/proiezione = null
+shader_parameter/uv_metri = null
+shader_parameter/usa_vertici = null
+shader_parameter/usura = null
+shader_parameter/strato_sotto = null
+shader_parameter/tinta_sotto = null
+shader_parameter/strato_ferro = null
+shader_parameter/tinta_ferro = null
+shader_parameter/forza_ferro = null
+shader_parameter/forza_acqua = null
+shader_parameter/forza_mani = null
+shader_parameter/forza_polvere = null
+shader_parameter/poroso = null
+shader_parameter/mem_min = null
+shader_parameter/mem_misura = null
+shader_parameter/marea = null
+shader_parameter/marea_pende = null
+shader_parameter/marea_forza = null
+shader_parameter/presenza = null
+shader_parameter/per_lato = null
+shader_parameter/scacchi = null
+shader_parameter/tinta_due = null
+shader_parameter/fuga = null
+shader_parameter/fuga_meta = null
+shader_parameter/inclina = null
+shader_parameter/rotte = null
+shader_parameter/mancanti = null
+shader_parameter/origine = null

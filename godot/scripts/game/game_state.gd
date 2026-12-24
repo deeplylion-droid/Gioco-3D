@@ -74,6 +74,9 @@ var _in_costruzione: Array[Node] = []
 var _collected: Dictionary = {}     # collezione -> { voce: true }
 var _registry: Dictionary = {}      # collezione -> { voce: true }, tutte quelle viste
 var _restore_pending := false
+## Si sta continuando una partita dal disco: {"notti": passate da quando si è chiusa, "dorme": c'è la foto di chi dorme}.
+## Vuoto nelle altre ripartenze. Lo azzera chi ti sveglia (Interfaccia).
+var riprende := {}
 var _death_sequence: Node = null
 ## Le morti di fila dall'ultimo checkpoint ([member _morti_dove]: scena e checkpoint). Dalla seconda la scena della
 ## presa dura 1 s (ripartenze, parte B: scelta C = A+B dell'utente, GDD "Dopo la 0.3.20").
@@ -326,7 +329,7 @@ func kill_player(cause: StringName = &"generico") -> void:
 ## Dalla terza volta di fila allo stesso checkpoint lei non urla più: ti stringe e canta. Falso anche con
 ## [member morte_varia] spento (le morti della 0.6.1: intera la prima, breve dalla seconda in poi).
 func presa_dolce() -> bool:
-	return is_dying and morte_varia and last_death_cause == &"medusa" and morti_al_checkpoint >= 3
+	return is_dying and morte_varia and last_death_cause in [&"medusa", &"medusa_sotto"] and morti_al_checkpoint >= 3
 
 
 func _on_death_sequence_finished(_skipped: bool) -> void:
@@ -463,13 +466,26 @@ func salva_contatori() -> void:
 		return
 	snapshot["tempo_gioco"] = tempo_gioco
 	snapshot["morti_totali"] = morti_totali
+	snapshot["visto"] = Time.get_unix_time_from_system()     # (le notti in cui non giochi: Assenza)
 	if save_to_disk and String(snapshot.get("checkpoint", "")) not in ["", "inizio"] and not snapshot.has("partenza_prova"):
 		_write_disk()
 
 
 # --- Disco ---------------------------------------------------------------------------------
 
+## La copia di riserva: il salvataggio del checkpoint prima. Se quello buono si rompe (disco pieno, corrente che salta) si
+## riprende da lì, e il gioco lo dice («Ho ripreso da un po' prima»).
+const RISERVA := SAVE_PATH + ".prima"
+var _scritto := ""
+
+
 func _write_disk() -> void:
+	var adesso := String(snapshot.get("checkpoint", ""))
+	if adesso != _scritto:
+		_scritto = adesso
+		var vecchio := _leggi_salvataggio(SAVE_PATH)
+		if not vecchio.is_empty() and String(vecchio["checkpoint"]) != adesso:
+			DirAccess.copy_absolute(SAVE_PATH, RISERVA)
 	# prima su un file a parte, poi lo si rinomina: un crash a metà scrittura non lascia un salvataggio rotto
 	var tmp := SAVE_PATH + ".tmp"
 	var f := FileAccess.open(tmp, FileAccess.WRITE)
@@ -501,6 +517,11 @@ func salvataggio() -> Dictionary:
 			var err := DirAccess.rename_absolute(tmp, SAVE_PATH)
 			if err != OK:
 				push_warning("Salvataggio ripreso dal file temporaneo, ma non rinominato: %s" % error_string(err))
+	# (la riserva vale solo se il salvataggio c'è ma non si legge: senza file, non c'è una partita)
+	if data.is_empty() and FileAccess.file_exists(SAVE_PATH):
+		data = _leggi_salvataggio(RISERVA)
+		if not data.is_empty():
+			data["di_riserva"] = true
 	return data
 
 
@@ -540,11 +561,15 @@ static func converti(data: Dictionary) -> Dictionary:
 ## Continua dal salvataggio su disco (la voce Continua del titolo): si riparte dall'ultimo checkpoint salvato, con lo
 ## stato, lo zaino, le Polaroid e le luci di quel momento; la sala passa dalla schermata di caricamento, come le
 ## partenze del menu di prova. Falso se non c'è un salvataggio valido.
+## Le notti e la foto valgono per il prossimo risveglio ([member riprende], lo legge Interfaccia).
 func continue_from_disk() -> bool:
 	var data := salvataggio()
 	if data.is_empty():
 		return false
+	var di_riserva := data.has("di_riserva")
+	data.erase("di_riserva")
 	prepara_ripresa(data)
+	riprende = {"di_riserva": di_riserva, "notti": Assenza.di(data), "dorme": bool(data.get("foto_dorme", false))}
 	if String(data["scene"]) == SCENA_SALA:
 		get_tree().change_scene_to_file(SCENA_CARICAMENTO)
 	else:
@@ -586,6 +611,10 @@ func reset_progress() -> void:
 	var regista := get_node_or_null(^"/root/Regista")
 	if regista:
 		regista.call(&"azzera")
+	# (quello che l'interfaccia ricorda in una partita: i gesti imparati, «Rimani»)
+	var interfaccia := get_node_or_null(^"/root/Game/Interfaccia")
+	if interfaccia:
+		interfaccia.call(&"azzera")
 	# (la mente di lei: autoload dopo questo)
 	var lei := get_node_or_null(^"/root/Lei")
 	if lei:
@@ -594,6 +623,7 @@ func reset_progress() -> void:
 	_parcheggiati.clear()
 	_collected.clear()
 	_restore_pending = false
+	riprende = {}
 	is_dying = false
 	morti_al_checkpoint = 0
 	_morti_dove = ""

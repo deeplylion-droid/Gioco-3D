@@ -59,6 +59,11 @@ func trattieni(chi: Node, si: bool) -> void:
 		_fiato_chiesto.erase(chi.get_instance_id())
 
 
+## A che punto del battito siamo (0..1), per l'onda che corre sul suo corpo (CorpoLei).
+func fase() -> float:
+	return _fase
+
+
 ## Un valore che va da [param minimo] a [param massimo] a tempo col cuore.
 func pulsa(minimo := 0.7, massimo := 1.0) -> float:
 	return lerpf(minimo, massimo, battito)

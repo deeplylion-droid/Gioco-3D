@@ -62,6 +62,8 @@ const PREDEFINITI := {
 	"vignetta": true,
 	"aberrazione": false,
 	"profondita_campo": 1,      # 0 mai, 1 solo nelle scene (RegiaCamera.fuoco), 2 sempre lontano (com'era fino alla 0.6.1)
+	"movimento_testa": 1.0,     # 0-1: quanto si sentono i colpi alla testa e le onde (RegiaCamera); le scene no
+	"scia_tubi": true,          # la scia della camera nei tubi, nella presa e nella caduta (RegiaCamera.scia)
 	"gocce_occhi": true,        # le gocce sugli occhi (GocceOcchi)
 	"nebbia_viola": true,       # la nebbia viola nelle sue zone (scelta dell'utente del 29 ottobre: accesa di serie)
 	"riduci_lampi": false,      # accessibilità: lampi più deboli e senza sfarfallio
@@ -81,7 +83,7 @@ const PREDEFINITI := {
 }
 
 const PRESET := {
-	"basso": {"scala_rendering": 0.67, "upscaler": 1, "nitidezza_fsr": 0.3, "antialiasing": 1,
+	"basso": {"scala_rendering": 0.67, "upscaler": 1, "nitidezza_fsr": 0.3, "antialiasing": 2,
 		"ombre": 0, "gi": 0, "nebbia": 0, "ssr": 0, "ssao": 0, "ssil": 0,
 		"qualita_texture": 0, "particelle": 0},
 	"medio": {"scala_rendering": 0.85, "upscaler": 1, "nitidezza_fsr": 0.25, "antialiasing": 2,
@@ -240,6 +242,9 @@ func aggiorna_environment() -> void:
 func carica() -> void:
 	var cfg := ConfigFile.new()
 	if cfg.load(PERCORSO) != OK:
+		# (la prima volta: schermo intero senza bordi. Non nelle prove, che hanno la loro finestra)
+		if not OS.get_cmdline_args().has("--script"):
+			valori["modalita_finestra"] = 1
 		for k in PRESET[valori["preset"]]:
 			valori[k] = PRESET[valori["preset"]][k]
 		return
@@ -439,8 +444,9 @@ func _applica_environment() -> void:
 			env.fog_light_color = env.volumetric_fog_albedo * 0.04
 			env.fog_density = base["volumetric_fog_density"] * 0.35
 			env.fog_sky_affect = 0.0
-		var dim: int = [48, 64, 96][nebbia]
-		RenderingServer.environment_set_volumetric_fog_volume_size(dim, dim)
+		# (all'ultra la nebbia è più fine; in profondità bastano 64 fette, 96 all'ultra)
+		var dim: int = [48, 96, 128][nebbia] if int(valori["ssr"]) >= 2 else [48, 64, 96][nebbia]
+		RenderingServer.environment_set_volumetric_fog_volume_size(dim, 96 if nebbia == 2 else 64)
 		RenderingServer.environment_set_volumetric_fog_filter_active(nebbia >= 1)
 	# Riflessi nello spazio schermo
 	var ssr := int(valori["ssr"])
@@ -457,7 +463,7 @@ func _applica_environment() -> void:
 	env.ssil_enabled = base["ssil_enabled"] and ssil > 0
 	if ssil > 0:
 		RenderingServer.environment_set_ssil_quality(ssil as RenderingServer.EnvironmentSSILQuality,
-			ssil <= 2, 0.5, 4, 50.0, 300.0)
+			ssil <= 2, 0.5, 6 if ssil >= 3 else 4, 50.0, 300.0)
 	# Illuminazione globale
 	env.sdfgi_enabled = int(valori["gi"]) == 2
 	RenderingServer.environment_set_sdfgi_ray_count(RenderingServer.ENV_SDFGI_RAY_COUNT_32)
@@ -508,6 +514,13 @@ func _applica_gi() -> void:
 func _applica_voxel_gi(v: VoxelGI) -> void:
 	var attivo := int(valori["gi"]) == 1
 	v.visible = attivo
+	# Quelli coi dati cotti (DatiGI): in memoria solo se il preset li usa, 1.282 MB nella sala (docs/visione/reparti/tecnica.md, 3.1)
+	if DatiGI.percorso(v) != "":
+		if attivo:
+			DatiGI.carica(v)
+		else:
+			DatiGI.scarica(v)
+		return
 	# I VoxelGI creati da codice non hanno dati: li calcoliamo la prima volta che servono.
 	if attivo and v.data == null and v.is_inside_tree() and v.get_meta("grafica_bake_automatico", true):
 		var t0 := Time.get_ticks_msec()
@@ -530,12 +543,18 @@ func _applica_post() -> void:
 	m.set_shader_parameter("grana", 1.0 if valori["grana"] else 0.0)
 	m.set_shader_parameter("vignetta", 1.0 if valori["vignetta"] else 0.0)
 	m.set_shader_parameter("aberrazione", 1.0 if valori["aberrazione"] else 0.0)
-	lente.imposta(Lente.BORDI if valori["vignetta"] else 0.0, Lente.NITIDEZZA,
+	lente.imposta(Lente.BORDI * Preferenze.parte(&"bordi") if valori["vignetta"] else 0.0, Lente.NITIDEZZA,
 			1.0 if lut_viva.usata() else float(valori["luminosita"]),
 			1.0 if valori["grana"] else 0.0, 1.0 if valori["aberrazione"] else 0.0)
-	_gocce.massimo = GocceOcchi.N_BASSO if int(valori["particelle"]) == 0 else GocceOcchi.N
+	_gocce.massimo = ceili((GocceOcchi.N_BASSO if int(valori["particelle"]) == 0 else GocceOcchi.N) * Preferenze.parte(&"gocce"))
 	if not valori["gocce_occhi"]:
 		GocceOcchi.asciuga()
+
+
+## I cursori di Preferenze che toccano la Lente (bordi, gocce) sono cambiati.
+func aggiorna_comodita() -> void:
+	if _post_rect:
+		_applica_post()
 
 
 ## Lente.accesa è cambiato: o la Lente, o il passaggio finale della 0.6.1.
