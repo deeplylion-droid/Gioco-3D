@@ -1,28 +1,6 @@
 [gd_resource type="ShaderMaterial" format=3]
 
-[ext_resource type="Shader" path="res://assets/shaders/sala/piscina_piena.gdshader" id="1_h7n7e"]
+[ext_resource type="Shader" path="res://assets/shaders/sala/piscina_piena.gdshader" id="1"]
 
 [resource]
-resource_name = "campione"
-render_priority = 0
-shader = ExtResource("1_h7n7e")
-shader_parameter/rosa = null
-shader_parameter/cuore = null
-shader_parameter/centro = null
-shader_parameter/raggio = null
-shader_parameter/apre = null
-shader_parameter/forza = null
-shader_parameter/fronte = null
-shader_parameter/scorre = null
-shader_parameter/verso_lei = null
-shader_parameter/attenta = null
-shader_parameter/iride = null
-shader_parameter/pupilla = null
-shader_parameter/pupilla_r = null
-shader_parameter/asse = null
-shader_parameter/palpebra = null
-shader_parameter/energia_campana = null
-shader_parameter/chiarore = null
-shader_parameter/cielo_colore = null
-shader_parameter/lampo_colore = null
-shader_parameter/lampo = null
+shader = ExtResource("1")

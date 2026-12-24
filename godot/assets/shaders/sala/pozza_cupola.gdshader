@@ -25,7 +25,8 @@ void vertex() { wp = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz; }
 void fragment() {
 	vec2 u = UV * 2.0 - 1.0;
 	float orlo = 0.92 - length(u) + (nave_rumore(wp.xz * 0.9 + 4.0) - 0.5) * 0.75 + (nave_fbm3(wp.xz * 4.0) - 0.5) * 0.28;
-	float acqua = smoothstep(0.10, 0.17, orlo);
+	float acqua = smoothstep(0.10, 0.38, orlo);         // lo specchio nasce piano
+	float bagnato = smoothstep(-0.12, 0.14, orlo);       // e intorno il pavimento è solo bagnato, scuro
 	float t = nave_moto.w;
 	vec2 onda = gocce(wp.xz, t) * 0.012
 			+ 0.0022 * vec2(sin(wp.x * 5.0 + t * 1.7) + sin(wp.z * 7.3 - t * 1.1), sin(wp.z * 4.1 + t * 1.3) + sin(wp.x * 8.7 + t * 0.9));
@@ -43,6 +44,6 @@ void fragment() {
 	ROUGHNESS = 0.03;
 	SPECULAR = 0.5;
 	NORMAL = normalize((VIEW_MATRIX * vec4(n, 0.0)).xyz);
-	EMISSION = r.rgb * f * acqua * (1.0 - 0.7 * menisco);
-	ALPHA = acqua * mix(0.80, 0.95, r.w);
+	EMISSION = r.rgb * f * acqua * (1.0 - 0.3 * menisco);
+	ALPHA = max(bagnato * 0.38, acqua * mix(0.80, 0.95, r.w));
 }
