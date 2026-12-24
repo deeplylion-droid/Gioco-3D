@@ -39,6 +39,20 @@ var posto := Transform3D.IDENTITY
 var apertura := 1.0
 var chiama := 0.0
 var stringe := 0.0
+## APERTE: quanto si sporge verso di te (0-1).
+var protesa := 0.0
+## APERTE: le mani guidate da fuori (il saluto alla grata): quanto (0-1), e per .L e .R polso, dita e dorso nel mondo.
+var guida := 0.0
+var guida_polso := [Vector3.ZERO, Vector3.ZERO]
+var guida_dir := [Vector3.UP, Vector3.UP]
+var guida_dorso := [Vector3.BACK, Vector3.BACK]
+## Le dita piegate (rad per falange) per .L e .R, e l'indice destro teso (0-1).
+var guida_dita := [0.1, 0.1]
+var indica := 0.0
+## APERTE: la campana spalancata come un ombrello (0-1).
+var ombrello := 0.0
+## APERTE: la testa in su (rad).
+var testa_su := 0.0
 var tempo := 0.0
 ## Dove guarda l'occhio (nel mondo).
 var bersaglio := Vector3.ZERO
@@ -65,7 +79,9 @@ func _prepara() -> bool:
 		_i[_nome[i]] = i
 		_genitore.append(_sk.get_bone_parent(i))
 		_bind[i] = _sk.get_bone_global_rest(i)
-	for m in _sk.find_children("*", "MeshInstance3D", true, false):
+	# (le mesh stanno accanto allo scheletro, non sotto)
+	var trovati := 0
+	for m in _sk.get_parent().find_children("*", "MeshInstance3D", true, false):
 		var pelle := (m as MeshInstance3D).skin
 		if pelle == null:
 			continue
@@ -75,6 +91,9 @@ func _prepara() -> bool:
 				o = _sk.find_bone(pelle.get_bind_name(k))
 			if o >= 0:
 				_bind[o] = pelle.get_bind_pose(k).affine_inverse()
+				trovati += 1
+	if trovati == 0:
+		push_error("StrozzaTubo: nessuna pelle vicino allo scheletro")
 	for t in range(1, 26):
 		var c := PackedInt32Array()
 		for k in range(1, 11):
@@ -260,6 +279,8 @@ func _braccio(suf: String, polso: Vector3, polo: Vector3, dir: Vector3, dorso: V
 		var ang := (0.95 if k == 0 else (k - 2.4) * -0.28 * (apre / 0.30)) * sx
 		var dd := dir.rotated(dorso, -ang)
 		var pg := piega * (0.5 if k == 0 else 1.0)
+		if indica > 0.0 and suf == ".R":
+			pg = lerpf(pg, 0.0 if k == 1 else 1.15, indica)
 		# (ogni dito a modo suo: chiama con le dita, una dopo l'altra)
 		if chiama > 0.0 and k > 0:
 			pg += chiama * 0.75 * (0.5 + 0.5 * sin(tempo * 5.0 - k * 0.7))
@@ -343,25 +364,33 @@ func _corpo_aperte() -> void:
 		# china in avanti dalla vita: più si sale più ci si piega
 		var k := smoothstep(2.5, 3.6, b.y)
 		var piega := Basis(Vector3.RIGHT, (0.34 + 0.02 * respiro) * k)
-		_d[i] = posto * _porta(perno, Vector3(0.0, 0.012 * respiro, 0.0), piega)
+		if nome == "campana" and ombrello > 0.0:
+			piega = piega * Basis.from_scale(Vector3(1.0 + 0.95 * ombrello, 1.0 - 0.18 * ombrello, 1.0 + 0.95 * ombrello))
+		_d[i] = posto * _porta(perno, perno + Vector3(0.0, 0.012 * respiro, 0.0), piega)
 	var it: int = _i["testa"]
 	var collo: Vector3 = _d[_i["collo"]] * _bind[it].origin
 	# la testa si raddrizza verso di te e si piega di lato, come si fa coi piccoli
-	var rt := f * Basis(Vector3.BACK, 0.30 + 0.05 * sin(tempo * 1.1)) * Basis(Vector3.RIGHT, 0.04)
+	var rt := f * Basis(Vector3.BACK, 0.30 + 0.05 * sin(tempo * 1.1)) * Basis(Vector3.RIGHT, 0.04 - testa_su)
 	_d[it] = _porta(_bind[it].origin, collo, rt)
 	for nome in ["mascella", "occhio"]:
 		_d[_i[nome]] = _d[it]
 	for lato in [1.0, -1.0]:
 		var suf := ".L" if lato > 0.0 else ".R"
 		var spalla: Vector3 = posto.affine_inverse() * (_d[_i["petto"]] * _bind[_i["braccio" + suf]].origin)
-		var largo := Vector3(0.80 * lato, 0.12 + 0.05 * sin(tempo * 1.5 + lato), 0.62)
-		var stretto := Vector3(0.10 * lato, -0.10, 0.75)
+		# da lontano deve stare tutta nel tondo della bocca: gomiti larghi, mani alte; da vicino si apre verso di te
+		var onda := 0.04 * sin(tempo * 1.5 + lato)
+		var largo := Vector3(0.66 * lato, 0.44 + onda, 0.30).lerp(Vector3(0.78 * lato, 0.24 + onda, 0.60), protesa)
+		var stretto := Vector3(0.02 * lato, -0.02, 0.95)
 		var chiuso := Vector3(0.20 * lato, -0.35, 0.45)
 		var m := chiuso.lerp(largo, apertura).lerp(stretto, stringe)
-		var dir := Vector3(0.52 * lato, 0.45, 0.72).lerp(Vector3(-0.7 * lato, 0.1, 0.6), maxf(stringe, 1.0 - apertura)).normalized()
+		var dir := Vector3(0.62 * lato, 0.72, 0.25).lerp(Vector3(0.72 * lato, 0.40, 0.55), protesa).lerp(Vector3(-0.8 * lato, 0.1, 0.5), stringe).normalized()
 		# i palmi verso di te, un poco in su
-		var dorso := Vector3(0.45 * lato, 0.10, -0.85).lerp(Vector3(0.5 * lato, 0.0, 0.8), stringe).normalized()
-		_braccio(suf, posto * (spalla + m), f * Vector3(0.7 * lato, -0.8, -0.2), f * dir, f * dorso, 0.10, 0.34)
+		var dorso := Vector3(0.30 * lato, 0.10, -0.90).lerp(Vector3(0.5 * lato, 0.0, 0.8), stringe).normalized()
+		var g := 0 if lato > 0.0 else 1
+		var pw: Vector3 = (posto * (spalla + m)).lerp(guida_polso[g], guida)
+		var dw: Vector3 = (f * dir).lerp(guida_dir[g], guida).normalized()
+		var ow: Vector3 = (f * dorso).lerp(guida_dorso[g], guida).normalized()
+		_braccio(suf, pw, f * Vector3(1.0 * lato, -0.35, 0.1), dw, ow, lerpf(0.10, guida_dita[g], guida), 0.34)
 	# i tentacoli pendono e fluttuano
 	var id: int = _i["campana"]
 	for c in _catene:
@@ -373,5 +402,5 @@ func _corpo_aperte() -> void:
 			var ond := 0.045 * minf(k, 4.0)
 			var giro := Basis(Vector3.RIGHT, sin(tempo * 0.9 + t * 1.3 + k * 0.7) * ond) * Basis(Vector3.BACK, cos(tempo * 0.7 + t * 2.1 + k * 0.6) * ond)
 			var qui: Vector3 = d * _bind[o].origin
-			d = _porta(_bind[o].origin, qui, d.basis * giro)
+			d = _porta(_bind[o].origin, qui, d.basis.orthonormalized() * giro)
 			_d[o] = d

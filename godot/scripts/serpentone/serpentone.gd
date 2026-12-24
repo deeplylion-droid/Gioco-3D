@@ -9,8 +9,9 @@ extends Node3D
 signal entrato(tubo: String)
 signal uscito(tubo: String)
 signal evento(nome: String, tratto: Dictionary)
-## Lei ti ha preso nel tubo.
-signal preso
+## Lei ti ha preso nel tubo ([param abbraccio]: in fondo, a braccia aperte). Si riparte da soli, senza ricaricare.
+signal preso(abbraccio: bool)
+signal ripartito(s: float)
 
 const DIR := "res://assets/ambiente/serpentone/"
 const LONTANO := Vector3(1200.0, 420.0, 0.0)
@@ -43,13 +44,38 @@ var entrate := 0
 var t_evento := 0.0
 var ultimo_evento := ""
 
+var fondo: FondoScivolo
+var anello: AnelloMare
+var ombrello: OmbrelloLei
+var hitbox: WaterHitbox
+## Di spalle (intervento 5): falso, si resta girati in avanti e lei non affonda.
+@export var spalle := true
+## L'affondo in corso: da quando (s, -1 niente), quanto dura la finestra, e se è già finito.
+var affondo_t := -1.0
+var _finestra := 1.8
+var _in_faccia := 0.0
+var _respinta := 0.0
+var _gira := 0.0
+var _gonfiabile: Node3D
+const AVVISO := 0.95         ## il canto muore, poi mezzo secondo di silenzio
+const LITRI_FACCIA := 0.35
+## Secondi da quando ti ha preso (-1: no).
+var presa_t := -1.0
+var _abbraccio := false
+var _riparti_s := 0.0
+var _riparti_v := 4.0
+var _riparti_acqua := 10.0
+const PRESA_DURA := 1.35
+
 var _pezzi: PezziSerpentone
 var _acqua_m := 0.0
 var _segno_acqua := 1.0
 var _acqua_k := 1.0
 var _fianco := 0.0
 var _uguali := 0.0
-var _tende: Array[Dictionary] = []
+var _affondi := 0
+var _voce: Node
+var _voce_t := 0.0
 
 
 static func risorse() -> Array:
@@ -62,6 +88,19 @@ func passi() -> Array:
 	var out: Array = [_leggi]
 	for i in 4:
 		out.append(func(): _tubo(i))
+	out.append(func():
+		fondo = FondoScivolo.new()
+		fondo.serp = self
+		fondo.tubo = tubi["ins_A_tubo_3"]
+		(fondo.tubo["radice"] as Node3D).add_child(fondo)
+		fondo.costruisci())
+	out.append(func():
+		anello = AnelloMare.new()
+		anello.serp = self
+		anello.tubo = tubi["ins_A_tubo_1"]
+		(anello.tubo["radice"] as Node3D).add_child(anello)
+		anello.costruisci()
+		anello.visible = false)
 	out.append_array([_corpo_ombra, _lei_crea, _lei_luci, func():
 		corsa = Corsa.new()
 		add_child(corsa)])
@@ -84,6 +123,12 @@ func _tubo(i: int) -> void:
 	var vecchia := BinarioTubo.ricampiona(_linea_vecchia(String(g["tubo"])))
 	var entra := int(float(g["sipario"]) / BinarioTubo.PASSO)
 	var esce := vecchia.size() - 1 - int(float(g["uscita"]) / BinarioTubo.PASSO)
+	var dopo := vecchia.slice(esce)
+	if g.has("moncone"):
+		dopo = PackedVector3Array()
+		var ma := Vector3(g["moncone"][0][0], g["moncone"][0][1], g["moncone"][0][2])
+		var mb := Vector3(g["moncone"][1][0], g["moncone"][1][1], g["moncone"][1][2])
+		dopo = sala.global_transform * BinarioTubo.ricampiona(PackedVector3Array([ma, mb]))
 	var locale := BinarioTubo.linea_da_tratti(g["tratti"], Transform3D.IDENTITY)
 	var radice := Node3D.new()
 	radice.name = String(g["nome"])
@@ -95,7 +140,7 @@ func _tubo(i: int) -> void:
 	for p in locale:
 		nuova.append(radice.global_transform * p)
 	var d := {"nome": g["nome"], "tubo": g["tubo"], "indice": i, "radice": radice, "dati": g, "mesh": [], "materiali": [],
-			"prima": vecchia.slice(0, entra + 1), "nuova": nuova, "dopo": vecchia.slice(esce)}
+			"prima": vecchia.slice(0, entra + 1), "nuova": nuova, "dopo": dopo}
 	d["inizio"] = entra * BinarioTubo.PASSO
 	d["fine"] = d["inizio"] + (nuova.size() - 1) * BinarioTubo.PASSO
 	var pezzi: Array = _pezzi.mesh[g["nome"]] if _pezzi else PezziSerpentone.pezzi_di(g["tratti"], locale)
@@ -120,6 +165,8 @@ func _tubo(i: int) -> void:
 	var b := _binario_di(d)
 	d["tende"] = [_tenda(b, d["inizio"], 0, self), _tenda(b, d["inizio"], 1, radice), _tenda(b, d["fine"], 1, radice), _tenda(b, d["fine"], 2, self)]
 	radice.visible = false
+	if g.has("moncone"):
+		_moncone(d)
 
 
 func _linea_vecchia(nome: String) -> PackedVector3Array:
@@ -127,6 +174,53 @@ func _linea_vecchia(nome: String) -> PackedVector3Array:
 	for q in sala.get("dati")["tubi"][nome]:
 		out.append(sala.global_transform * SalaInseguimento.b(q))
 	return out
+
+
+## Il tubo spezzato che esce dal muro sopra la vasca 3: la fine di G3. Plastica rotta, flangia al muro, due catene.
+func _moncone(d: Dictionary) -> void:
+	var l: PackedVector3Array = d["dopo"]
+	var m := materiale(d["dati"]["tratti"][-1], d["dati"]["colori"])
+	var lungo := (l.size() - 1) * BinarioTubo.PASSO + 0.35
+	m.set_shader_parameter(&"rotto_s", lungo)
+	m.set_shader_parameter(&"fuori", 0.35)
+	var mi := MeshInstance3D.new()
+	mi.name = "Moncone"
+	mi.mesh = PezziSerpentone.tubo(l, 0.0, lungo)
+	mi.material_override = m
+	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_DOUBLE_SIDED
+	add_child(mi)
+	var ferro := StandardMaterial3D.new()
+	ferro.albedo_color = Color(0.20, 0.19, 0.18)
+	ferro.metallic = 0.7
+	ferro.roughness = 0.5
+	var dir := (l[1] - l[0]).normalized()
+	var to := TorusMesh.new()
+	to.inner_radius = BinarioTubo.RAGGIO - 0.02
+	to.outer_radius = BinarioTubo.RAGGIO + 0.16
+	to.material = ferro
+	var fl := MeshInstance3D.new()
+	fl.name = "FlangiaMoncone"
+	fl.mesh = to
+	add_child(fl)
+	# (contro il muro est: x 75,75 misurato)
+	var u := (75.72 - l[0].x) / dir.x
+	fl.global_transform = Transform3D(Basis(Quaternion(Vector3.UP, dir)), l[0] + dir * u)
+	for x: float in [2.4, 4.4]:
+		var c := l[0] + dir * x
+		var su := sala.global_position.y + float(sala.get("dati")["limiti"][5]) - c.y
+		for z in [-1.0, 1.0]:
+			var cil := CylinderMesh.new()
+			cil.top_radius = 0.016
+			cil.bottom_radius = 0.016
+			cil.height = su
+			cil.radial_segments = 6
+			cil.material = ferro
+			var mc := MeshInstance3D.new()
+			mc.name = "Catena"
+			mc.mesh = cil
+			add_child(mc)
+			mc.global_position = c + Vector3(0, su * 0.5, z * BinarioTubo.RAGGIO)
+	d["materiale_moncone"] = m
 
 
 ## Il materiale di un tratto (colori, luci dello scafo, acqua).
@@ -205,7 +299,9 @@ func _binario_di(d: Dictionary) -> BinarioTubo:
 		c["s0"] = float(tr["s0"]) + float(d["inizio"])
 		c["s1"] = float(tr["s1"]) + float(d["inizio"])
 		b.tratti.append(c)
-	b.tratti.append({"nome": "fine", "s0": d["fine"], "s1": b.lunghezza + 1.0, "corrente": 6.0, "attrito": 1.2, "corda": 99.0})
+	b.tratti.append({"nome": "fine", "s0": d["fine"], "s1": b.lunghezza + 1.0, "corrente": 3.0 if d["dati"].has("moncone") else 6.0, "attrito": 2.6 if d["dati"].has("moncone") else 1.2, "corda": 99.0})
+	if d["dati"].has("moncone"):
+		b.v_uscita = 2.4
 	return b
 
 
@@ -315,6 +411,20 @@ func _lei_luci() -> void:
 	viso.set_meta(&"risveglio_ignora", true)
 	viso.visible = false
 	add_child(viso)
+	hitbox = WaterHitbox.new()
+	hitbox.name = "VisoNelTubo"
+	var cs := CollisionShape3D.new()
+	var sf := SphereShape3D.new()
+	sf.radius = 0.5
+	cs.shape = sf
+	hitbox.add_child(cs)
+	add_child(hitbox)
+	hitbox.global_position = LONTANO + Vector3.DOWN * 100.0
+	hitbox.water_hit.connect(_getto_in_faccia)
+	ombrello = OmbrelloLei.new()
+	ombrello.name = "Ombrello"
+	ombrello.serp = self
+	add_child(ombrello)
 
 
 # --- entrare e uscire ---------------------------------------------------------------------------------------
@@ -343,22 +453,64 @@ func guarda_ingresso(p: Player) -> void:
 func entra(p: Player, nome: String, s := 0.7, v := 3.0, b: BinarioTubo = null) -> void:
 	ora = tubi[nome]
 	binario = b if b else _binario_di(ora)
+	_riparti_s = s
+	_riparti_v = v
+	_monta(p, s, v)
+	entrate += 1
+	(ora["radice"] as Node3D).visible = true
+	_mostra_vicini()
+	entrato.emit(nome)
+
+
+func _monta(p: Player, s: float, v: float) -> void:
 	binario.sipario.connect(_su_sipario)
 	binario.tratto_cambiato.connect(_su_tratto)
 	binario.finito.connect(_su_finito)
 	binario.parti(s, v)
-	entrate += 1
 	corda.distanza = 60.0
 	ultimo_evento = ""
+	presa_t = -1.0
+	affondo_t = -1.0
+	_respinta = 0.0
+	_gira = 0.0
+	if ombrello and ombrello.attivo:
+		ombrello.ferma()
+		_lei_via()
 	_segno_acqua = 1.0
 	_acqua_k = 1.0
 	_fianco = 0.0
+	if fondo:
+		fondo.azzera()
+		if ora == fondo.tubo:
+			binario.dritto_da = float(ora["inizio"]) + fondo.s_botola
 	p.sali_sul_binario(binario)
 	corsa.avvia(binario, p)
 	corsa.bagnato = 0.35 if s < float(ora["inizio"]) else 1.0
-	(ora["radice"] as Node3D).visible = true
-	_mostra_vicini()
-	entrato.emit(nome)
+
+
+## Presa: niente urlo e niente caricamento. Le mani ti arrivano ai lati del viso, il rosa, il nero; e stai già scivolando,
+## dall'ultimo tratto «riparte» della partitura, col serbatoio di allora.
+func _prendi(abbraccio := false) -> void:
+	if presa_t >= 0.0 or GameState.is_dying:
+		return
+	presa_t = 0.0
+	_abbraccio = abbraccio
+	binario.libero = false
+	corsa.stringi = 0.0
+	GameState.morti_totali += 1
+	GameState.salva_contatori()
+	preso.emit(abbraccio)
+
+
+func _riparti(p: Player) -> void:
+	corsa.finisci()
+	binario = _binario_di(ora)
+	_monta(p, _riparti_s, _riparti_v)
+	corda.distanza = maxf(binario.valore("corda", _riparti_s, 60.0) + 7.0, 18.0)
+	corsa.sipario(0.30)
+	if p.water_pack:
+		p.water_pack.set_tank_amount(maxf(_riparti_acqua, 10.0))
+	ripartito.emit(_riparti_s)
 
 
 func _su_sipario(quale: int) -> void:
@@ -370,22 +522,135 @@ func _su_sipario(quale: int) -> void:
 
 
 func _su_tratto(d: Dictionary) -> void:
+	if d.has("riparte") and presa_t < 0.0:
+		_riparti_s = float(d["s0"])
+		_riparti_v = binario.v
+		var pl := GameState.player
+		if pl and is_instance_valid(pl) and pl.water_pack:
+			_riparti_acqua = pl.water_pack.tank_amount
 	if not d.has("evento"):
 		return
 	ultimo_evento = String(d["evento"])
 	t_evento = 0.0
 	if ultimo_evento == "lei_entra":
 		corda.distanza = minf(corda.distanza, float(d["corda"]) + 8.0)
+	match ultimo_evento:
+		"cuscino":
+			_cuscino()
+		"affondo":
+			if spalle:
+				# (chi riparte da qui è già girato all'indietro: il cuscino non c'è stato)
+				var pl := GameState.player
+				if pl and absf(wrapf(pl.yaw - Player._heading(binario.tangente(binario.s)), -PI, PI)) < 1.2 and _gira == 0.0:
+					_gira = _quanto_girare(pl)
+				affondo_t = 0.0
+				_finestra = 2.6 if _affondi == 0 else 1.8
+				_affondi += 1
+				_in_faccia = 0.0
+		"flash":
+			corsa.flash()
+			Audio.suona(&"torcia_accesa", null, 4.0, 1.7)
 	evento.emit(ultimo_evento, d)
+
+
+## Il gonfiabile incastrato scoppia e ti gira: da qui si scivola all'indietro.
+func _cuscino() -> void:
+	corda.distanza = minf(corda.distanza, 10.0)
+	if not spalle:
+		return
+	Audio.suona(&"gonfiabile_colpito", null, 6.0, 0.8)
+	corsa.schiaffo(0.7)
+	var pl := GameState.player
+	if pl and is_instance_valid(pl):
+		_gira = _quanto_girare(pl)
+	if not bool(Corsa.opzione("oscillazione_camera", true)):
+		# senza giro: un battito di nero, e si è già voltati
+		corsa.sipario(0.18)
+
+
+## Quanto manca (rad, in senso antiorario) per guardare dritto indietro; niente se ci si è quasi.
+func _quanto_girare(p: Player) -> float:
+	var a := fposmod(Player._heading(binario.tangente(binario.s)) + PI - p.yaw, TAU)
+	return 0.0 if a < 0.4 or a > TAU - 0.4 else a
+
+
+## Il giro in 0,45 s (la sola volta che la camera la muoviamo noi).
+func _gira_il_giocatore(p: Player, delta: float) -> void:
+	if _gira <= 0.0:
+		return
+	binario.raddrizza = false
+	var passo := minf(PI / 0.45 * delta, _gira)
+	if not p.head_bob_enabled:
+		passo = _gira
+	_gira -= passo
+	p.set_look(p.yaw + passo, lerpf(p.pitch, 0.05, 0.15))
+
+
+## Canticchia mentre ti insegue; quando il canto muore, scatta.
+func _canta(delta: float) -> void:
+	_voce_t -= delta
+	var c_e := lei != null and lei.visible and corda.distanza < 24.0 and binario.pezzo_di(binario.s) == 1
+	if (affondo_t >= 0.0 or not c_e) and is_instance_valid(_voce):
+		Audio.dissolvi(_voce, 0.35)
+		_voce = null
+		_voce_t = 1.2
+	elif c_e and affondo_t < 0.0 and _respinta <= 0.0 and _voce_t <= 0.0:
+		_voce = Audio.suona(&"lei_tunnel_canto", lei, -2.0, 1.08)
+		_voce_t = 5.0
+
+
+## L'affondo: il canto muore, mezzo secondo di silenzio, scatta. In faccia col getto: chiude l'occhio, cede cinque metri,
+## e il rinculo ti lancia. Se la lasci fare te ne mangia quattro e mezzo.
+func _affondo(delta: float) -> void:
+	_canta(delta)
+	_respinta = move_toward(_respinta, 0.0, delta / 0.9)
+	if affondo_t < 0.0:
+		return
+	affondo_t += delta
+	if affondo_t > AVVISO + _finestra:
+		affondo_t = -1.0
+		corda.colpo(CordaLei.AFFONDO)
+		corsa.schiaffo(0.5)
+
+
+func _getto_in_faccia(litri: float, _p: Vector3, _d: Vector3) -> void:
+	if ombrello and ombrello.attivo:
+		ombrello.colpita(litri)
+		return
+	if binario == null or presa_t >= 0.0 or _respinta > 0.0:
+		return
+	_in_faccia += litri
+	if _in_faccia >= LITRI_FACCIA:
+		_in_faccia = 0.0
+		_respinta = 1.0
+		affondo_t = -1.0
+		corda.colpo(CordaLei.GETTO)
+		binario.v += 2.0
+		Audio.suona(&"lei_insegue_respinta", hitbox.global_position, 0.0, 1.1)
+
+
+## Fuori dal moncone: cadi di schiena, e lei dietro.
+func _cadi() -> void:
+	if not spalle or lei == null or ombrello == null:
+		return
+	var l: PackedVector3Array = ora["dopo"]
+	var v: Dictionary = sala.get("dati")["vasche"][2]
+	var r: Array = v["rett"]
+	ombrello.avvia(l[-1], (l[-1] - l[-2]).normalized(), sala.global_position.y + float(v["acqua"]),
+			Rect2(sala.global_position.x + r[0] + 1.5, sala.global_position.z - r[3] + 1.5, r[2] - r[0] - 3.0, r[3] - r[1] - 3.0))
 
 
 func _su_finito() -> void:
 	uscito.emit(String(ora["tubo"]))
+	if ora["dati"].has("moncone"):
+		_cadi.call_deferred()
 	_smonta.call_deferred()
 
 
 func _smonta() -> void:
 	corsa.finisci()
+	if anello:
+		anello.spegni()
 	(ora["radice"] as Node3D).visible = false
 	_lei_via()
 	corpo.visible = false
@@ -394,6 +659,8 @@ func _smonta() -> void:
 
 
 func _lei_via() -> void:
+	if hitbox:
+		hitbox.global_position = LONTANO + Vector3.DOWN * 100.0
 	if lei:
 		lei.visible = false
 		luce.visible = false
@@ -415,9 +682,33 @@ func _physics_process(delta: float) -> void:
 	_acqua(delta)
 	_mostra_vicini()
 	_muovi_tende()
+	if presa_t >= 0.0:
+		presa_t += delta
+		binario.v *= exp(-3.0 * delta)
+		corda.distanza = lerpf(corda.distanza, 0.62, 1.0 - exp(-7.0 * delta))
+		if presa_t > PRESA_DURA:
+			_riparti(p)
+		return
+	_gira_il_giocatore(p, delta)
+	_affondo(delta)
+	if p.water_pack and not p.water_pack.is_spraying and binario.pezzo_di(binario.s) == 1:
+		# l'acqua del tubo riempie la tanica da sola
+		p.water_pack.set_tank_amount(minf(p.water_pack.tank_amount + 2.5 * delta, p.water_pack.tank_capacity))
 	corda.passo(delta, binario.valore("corda", binario.s, 99.0))
-	if corda.presa() and not GameState.is_dying:
-		preso.emit()
+	if corda.presa():
+		_prendi()
+	if fondo and ora == fondo.tubo:
+		_in_fondo()
+
+
+## Il buio e le braccia aperte: la strada si stringe mentre ti avvicini; aperta la botola, il binario va di lato.
+func _in_fondo() -> void:
+	var s := binario.s - float(ora["inizio"])
+	corsa.stringi = 30.0 * smoothstep(fondo.s_botola - 36.0, fondo.s_botola - 8.0, s) * (1.0 - smoothstep(0.0, 0.8, fondo.apre))
+	if fondo.aperta and s < fondo.s_botola:
+		binario.dritto_da = INF
+	elif not fondo.aperta and s > fondo.s_botola + 1.9:
+		_prendi(true)
 
 
 ## L'acqua corre poco più svelta di te; nel risucchio si ferma, si ritira e torna indietro in salita.
@@ -436,7 +727,7 @@ func _mostra_vicini() -> void:
 	var s := binario.s - float(ora["inizio"])
 	for mi: MeshInstance3D in ora["mesh"]:
 		var q: Vector2 = mi.get_meta(&"s")
-		mi.visible = q.y > s - VISTA and q.x < s + VISTA
+		mi.visible = q.y > s - VISTA and q.x < s + VISTA and not mi.get_meta(&"nascosto", false)
 
 
 func _muovi_tende() -> void:
@@ -465,12 +756,19 @@ func _process(delta: float) -> void:
 
 ## Quello che si vede: i materiali, lei, la sua luce, il corpo d'ombra (anche dalle prove, senza giocatore).
 func aggiorna_vista(delta: float) -> void:
+	if presa_t >= 0.0:
+		corsa.presa(presa_t / PRESA_DURA)
 	var f := Engine.get_physics_interpolation_fraction()
 	var s := binario.s + (f - 1.0) * binario.v / Engine.physics_ticks_per_second
 	var i0 := float(ora["inizio"])
 	var gap := corda.distanza
+	# nell'affondo si butta in avanti: la distanza che vedi scende fino a un metro e mezzo, poi torna quella della corda
+	if affondo_t > AVVISO:
+		gap = lerpf(gap, minf(gap, 1.7), smoothstep(0.0, _finestra * 0.85, affondo_t - AVVISO))
 	var ls := s - gap
 	var nel_tubo := binario.pezzo_di(s) == 1
+	if anello and ora == anello.tubo:
+		anello.aggiorna(delta, s - i0)
 	var c_e := lei != null and lei_nei_tubi and nel_tubo and gap < 46.0 and ls > i0 - 3.0
 	var forza := smoothstep(46.0, 34.0, gap) if c_e else 0.0
 	# l'affiancata: lei è nel tubo accanto, la sua ombra ti supera piano e si ferma con l'occhio contro la plastica
@@ -487,6 +785,9 @@ func aggiorna_vista(delta: float) -> void:
 	if ultimo_evento == "risucchio":
 		(ora["materiali"][0] as ShaderMaterial).set_shader_parameter(&"acqua", _acqua_k)
 	corsa.buio = smoothstep(9.0, 2.5, gap) * 0.45 if c_e else 0.0
+	if fondo and ora == fondo.tubo and s - i0 > fondo.s_botola - 42.0:
+		_lei_in_fondo(delta, s - i0)
+		return
 	corpo.visible = c_e
 	if corpo.visible:
 		var tl := binario.telaio(s)
@@ -509,8 +810,14 @@ func _posa_lei(delta: float, ls: float, gap: float, forza: float) -> void:
 	strozza.pezzo = 1
 	strozza.s = ls
 	strozza.tempo += delta
-	strozza.fase = fposmod(strozza.fase + delta * lerpf(1.15, 0.75, smoothstep(4.0, 16.0, gap)), 1.0)
-	strozza.dondolo = 1.0
+	strozza.fase = fposmod(strozza.fase + delta * (0.0 if affondo_t > 0.3 else 1.0) * lerpf(1.15, 0.75, smoothstep(4.0, 16.0, gap)), 1.0)
+	# il canticchiare dondola la testa; muore nell'avviso dell'affondo, e resta tutta ferma
+	var canta := 1.0 if affondo_t < 0.0 else 1.0 - smoothstep(0.0, 0.35, affondo_t)
+	strozza.dondolo = canta
+	strozza.allungo = lerpf(0.35, 1.0, canta)
+	strozza.scatto = smoothstep(AVVISO, AVVISO + 0.35, affondo_t) if affondo_t > 0.0 else 0.0
+	strozza.respinta = smoothstep(0.0, 0.25, _respinta)
+	hitbox.global_position = binario.punto(ls + 0.35, 1)
 	var cam := get_viewport().get_camera_3d()
 	if cam:
 		strozza.bersaglio = cam.global_position
@@ -523,3 +830,29 @@ func _posa_lei(delta: float, ls: float, gap: float, forza: float) -> void:
 	alone.light_energy = 0.7 * forza
 	viso.global_position = binario.punto(ls + 0.95, 1) - t.y * 0.45
 	viso.light_energy = 0.55 * forza
+
+
+## Lei in fondo allo scivolo: ferma, dritta nella bocca, a braccia aperte.
+func _lei_in_fondo(delta: float, s: float) -> void:
+	corpo.visible = false
+	fondo.aggiorna(delta, s)
+	if lei == null:
+		return
+	lei.visible = true
+	luce.visible = false
+	alone.visible = false
+	viso.visible = true
+	strozza.modo = StrozzaTubo.Modo.APERTE
+	strozza.tempo += delta
+	strozza.posto = fondo.posto_lei()
+	var vicino := smoothstep(fondo.s_botola - 9.0, fondo.s_botola + 0.5, s)
+	strozza.apertura = 1.0
+	strozza.chiama = 1.0 - smoothstep(0.75, 1.0, vicino)
+	strozza.stringe = maxf(fondo.stringe, smoothstep(0.0, 0.5, presa_t) if presa_t >= 0.0 else 0.0)
+	strozza.protesa = vicino
+	var cam := get_viewport().get_camera_3d()
+	if cam:
+		strozza.bersaglio = cam.global_position
+	lei.global_position = strozza.posto.origin
+	viso.global_position = strozza.posto * Vector3(0.0, 3.35, 1.25)
+	viso.light_energy = 0.10 + 0.34 * vicino

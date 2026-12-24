@@ -57,6 +57,17 @@ func _vai() -> void:
 			if tr["nome"] == c[1]:
 				s = float(tr["s0"]) + float(c[2])
 				serp.ultimo_evento = String(tr.get("evento", ""))
+		if serp.fondo and serp.ora == serp.fondo.tubo:
+			b.dritto_da = float(serp.ora["inizio"]) + serp.fondo.s_botola
+			serp.fondo.azzera()
+			serp._mostra_vicini()
+			if OS.has_environment("APERTA") and c[1] == "braccia":
+				serp.fondo.apri()
+				serp.fondo.apre = 1.0
+				serp._mostra_vicini()
+		serp.affondo_t = -1.0
+		if OS.has_environment("SCATTO") and String(c[1]).begins_with("spalle"):
+			serp.affondo_t = float(OS.get_environment("SCATTO"))
 		b.parti(maxf(s - 25.0, 0.5), 12.0)
 		while b.s < s:
 			b.avanza(1.0 / 60.0)
@@ -100,13 +111,27 @@ func _vai() -> void:
 			var mira := b.punto(ls) + (Vector3.ZERO if posa.begins_with("davanti") else ts.z * 0.8)
 			cam.look_at_from_position(mira + verso - (Vector3.ZERO if posa.begins_with("davanti") else ts.z * 0.8), mira, Vector3.UP if not posa.begins_with("sopra") else -ts.z)
 			serp.corpo.position.y -= 1000
+		var lampo := c[8].split(",") if c.size() > 8 else PackedStringArray()
+		if not lampo.is_empty():
+			serp.anello.aggiorna(0.0, b.s - float(serp.ora["inizio"]))
+			serp.anello._cielo = env.sky.sky_material
+			cam.global_basis = Basis(Vector3.UP, deg_to_rad(float(lampo[2]))) * cam.global_basis
+			cam.rotate_object_local(Vector3.RIGHT, deg_to_rad(float(lampo[3])))
+			serp.anello._metti_occhio(0.0)
 		for i in int(OS.get_environment("FERMI")) if OS.has_environment("FERMI") else 3:
 			serp.aggiorna_vista(0.016)
+			if not lampo.is_empty():
+				serp.anello.mostra(float(lampo[0]), float(lampo[1]))
 			if serp.lei._bersaglio:
 				serp.lei._bersaglio.global_position = cam.global_position
 			await get_tree().process_frame
 		await RenderingServer.frame_post_draw
-		var nome := "%s/%s_%s_%s.png" % [args[0], c[1], c[2], c[3] + (("_" + c[7]) if c.size() > 7 else "_dietro" if absf(float(c[4])) > 90 else "")]
+		if OS.has_environment("DOVE"):
+			print("scatto posto ", serp.strozza.posto, " cam ", cam.global_position, " bind ", serp.strozza._bind[serp.strozza._i["testa"]].origin, " dritto ", serp.fondo._dritto[0], " att ", serp.lei.global_transform)
+			for o in ["testa", "campana", "braccio.L", "avambraccio.L", "mano.L", "indice_3.L", "mano.R", "tentacolo_01_05"]:
+				var st = serp.strozza
+				print("scatto ", o, " ", b.telaio(b.s).inverse() * (st._d[st._i[o]] * st._bind[st._i[o]].origin - cam.global_position), " ", st._d[st._i[o]].basis.determinant())
+		var nome := "%s/%s_%s_%s.png" % [args[0], c[1] + ("" if lampo.is_empty() else "_" + "_".join(lampo)), c[2], c[3] + (("_" + c[7]) if c.size() > 7 else "_dietro" if absf(float(c[4])) > 90 else "")]
 		root.get_texture().get_image().save_png(nome)
 		print("scatto %d ms " % Time.get_ticks_msec(), nome, " v=%.1f th=%.0f" % [b.v, rad_to_deg(b.th)])
 	get_tree().quit()

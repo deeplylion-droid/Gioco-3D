@@ -46,6 +46,14 @@ var kap := 0.0
 var comandi := true
 var tratto := -1
 var attivo := true
+## Da qui in poi il tubo va dritto (la botola chiusa in fondo allo scivolo): INF = segue la linea.
+var dritto_da := INF
+## Falso: la corrente non spinge più (lei ti ha preso).
+var libero := true
+## Lo sguardo si mette dritto nel primo secondo (non quando si scivola di spalle).
+var raddrizza := true
+## Quanto forte al più si esce in fondo (la caduta dal moncone).
+var v_uscita := INF
 ## Secondi dall'inizio.
 var tempo := 0.0
 
@@ -119,6 +127,9 @@ func pezzo_di(x: float) -> int:
 
 
 func punto(x: float, k := -1) -> Vector3:
+	if x > dritto_da:
+		var a := punto(dritto_da, 1)
+		return a + (a - punto(dritto_da - 0.5, 1)) * 2.0 * (x - dritto_da)
 	var pz := pezzi[pezzo_di(x) if k < 0 else k]
 	var l: PackedVector3Array = pz["punti"]
 	var q := (x - float(pz["s0"])) / PASSO
@@ -197,7 +208,7 @@ func avanza(delta: float, sterzo := 0.0, spinta := 0.0) -> bool:
 	var t := tangente(s)
 	kap = lerpf(kap, curvatura(s), 1.0 - exp(-14.0 * delta))
 	v += (G * -t.y - valore("attrito", s, 0.5) * (v - valore("corrente", s, 4.0)) + spinta) * delta
-	v = clampf(v, V_MIN, V_MAX)
+	v = clampf(v, V_MIN if libero else 0.0, V_MAX)
 	om += ((v * v * kap * cos(th) - G * sin(th)) / BRACCIO - SMORZA * om + sterzo * STERZO) * delta
 	th += om * delta
 	if absf(th) > TH_MAX:
@@ -249,6 +260,7 @@ func passo(p: Player, delta: float) -> void:
 		tratto = i
 		tratto_cambiato.emit(tratti[i])
 	if not dentro:
+		p.velocity = t * minf(v, v_uscita)
 		attivo = false
 		finito.emit()
 
@@ -263,7 +275,7 @@ func guarda(p: Player, frazione: float) -> void:
 	_giro_dato = g
 	_pend_data = pe
 	# appena sdraiati lo sguardo si mette dritto da solo (se non si stava guardando apposta altrove)
-	if tempo < 1.5 and comandi:
+	if tempo < 1.5 and comandi and raddrizza:
 		var storto := wrapf(p.yaw - Player._heading(tangente(s)), -PI, PI)
 		if absf(storto) < deg_to_rad(70.0):
 			p.set_look(p.yaw - storto * (1.0 - exp(-3.0 * p.get_process_delta_time())), p.pitch)

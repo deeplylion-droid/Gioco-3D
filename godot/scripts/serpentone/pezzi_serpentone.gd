@@ -22,7 +22,8 @@ static func firma_di(partitura: Dictionary) -> String:
 
 
 ## Il tubo lungo [param l] (locale) da [param s0] a [param s1]: UV.x il giro (0 = fondo), UV.y i metri.
-static func tubo(l: PackedVector3Array, s0: float, s1: float, r := BinarioTubo.RAGGIO) -> ArrayMesh:
+## [param imbuto]: quanti metri di raggio in più in fondo (da 30 cm dopo l'inizio, dritto).
+static func tubo(l: PackedVector3Array, s0: float, s1: float, r := BinarioTubo.RAGGIO, imbuto := 0.0) -> ArrayMesh:
 	var b := BinarioTubo.new()
 	b.aggiungi(l)
 	var v := PackedVector3Array()
@@ -35,10 +36,11 @@ static func tubo(l: PackedVector3Array, s0: float, s1: float, r := BinarioTubo.R
 		var s := s0 + (s1 - s0) * i / m
 		var c := b.punto(s, 0)
 		var f := b.telaio(s, 0)
+		var rr := r + imbuto * maxf(s - s0 - 0.3, 0.0) / (s1 - s0 - 0.3)
 		for k in COLONNE + 1:
 			var a := TAU * k / COLONNE
 			var d := f.x * sin(a) - f.y * cos(a)
-			v.append(c + d * r)
+			v.append(c + d * rr)
 			n.append(d)
 			uv.append(Vector2(float(k) / COLONNE, s))
 			var ta := f.x * cos(a) + f.y * sin(a)

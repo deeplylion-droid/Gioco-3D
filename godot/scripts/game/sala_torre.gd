@@ -93,6 +93,9 @@ static func b(v: Array) -> Vector3:
 @export var inseguimento_scena: PackedScene
 ## Vero: dopo SB1 il capitolo continua nel tunnel del viaggio sottomarino (SalaInseguimento.dopo_sb1_continua).
 @export var inseguimento_continua := false
+## Lei conta fino a dieci e la torre si spegne un piano per colpo (ContaTorre, 24 dicembre). Falso: le luci restano accese.
+@export var conta := true
+var conta_nodo: ContaTorre
 ## Le condotte sono nella sala (anche costruite a pezzi, dopo).
 signal inseguimento_aggiunto(nodo: Node3D)
 var inseguimento: Node3D
@@ -331,6 +334,7 @@ func _passi() -> Array:
 	if crea_luci:
 		out.append_array(_passi_luci())
 	out.append(_luce_lei)
+	out.append(_conta_crea)
 	out.append(_aggiungi_inseguimento)
 	out.append(_fuori_dal_blackout)
 	return out
@@ -342,6 +346,20 @@ func _cartelloni_rovinati() -> void:
 	var prop := get_node_or_null(^"TorreProp")
 	if prop:
 		PosterRovinati.metti(prop, CARTELLONI_ROVINATI)
+
+
+## La conta: comincia quando lei si stacca dall'oblò, finisce imboccando il tubo (_oblo_via) o quando arriva lei.
+func _conta_crea() -> void:
+	if not conta or inseguimento_scena == null:
+		return
+	conta_nodo = ContaTorre.new()
+	conta_nodo.name = "Conta"
+	conta_nodo.torre = self
+	add_child(conta_nodo)
+	if oblo:
+		oblo.staccata.connect(conta_nodo.comincia)
+	conta_nodo.finita.connect(func():
+		GameState.kill_player(&"medusa"))
 
 
 func _aggiungi_inseguimento() -> void:
@@ -908,6 +926,8 @@ func _oblo_lei() -> void:
 	bocca.global_position = b([38.8, 17.4, FONDO_Z + 1.6])
 	bocca.body_entered.connect(func(corpo):
 		if corpo is Player:
+			if conta_nodo:
+				conta_nodo.chiudi()
 			_oblo_via())
 	inseguimento_aggiunto.connect(func(ins: Node3D):
 		if ins.has_signal(&"lei_compare"):

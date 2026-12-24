@@ -86,6 +86,12 @@ func schiaffo(quanto := 1.0) -> void:
 	_schiaffo = maxf(_schiaffo, quanto)
 
 
+## Lei ti ha preso: il rosa entra dai bordi e diventa nero ([param k] 0-1).
+func presa(k: float) -> void:
+	buio = lerpf(0.4, 1.0, k)
+	_nero = maxf(_nero, smoothstep(0.62, 0.95, k))
+
+
 func flash() -> void:
 	_bianco = 1.0 * _lampi
 

@@ -24,16 +24,25 @@ uniform vec3 fuori_b : source_color = vec3(1.0, 0.06, 0.03);
 uniform float fianco_s = -1000.0;        // l'affiancata: dove corre la sua ombra sulla parete sinistra (m)
 uniform float fianco_forza = 0.0;
 uniform float fianco_occhio = 0.0;       // l'occhio che si ferma contro la plastica
+// un altro tubo che entra in questo (la botola): quello che sta dentro di lui non c'e'; l'orlo e' d'acciaio col led verde
+uniform int buco_n = 0;
+uniform vec3 buco[12];
+uniform float buco_r = 0.0;
+uniform float buco_apre = 0.0;           // quanto si allarga il buco verso la fine (l'imbuto)
+uniform float buco_led = 0.0;
+uniform float rotto_s = 100000.0;       // dove il tubo e' spezzato (il moncone)
 uniform sampler2D rumore : repeat_enable, filter_linear_mipmap_anisotropic;
 
 varying float vs;
 varying float va;
+varying vec3 pw;
 
 void vertex() {
 	vs = UV.y;
 	va = UV.x * TAU;
 	float d = vs - lei_s;
 	VERTEX += NORMAL * gonfia * min(lei_forza, 1.3) * (exp(-d * d / 0.9) + 0.25 * exp(-d * d / 14.0) * sin(d * 3.1 - TIME * 9.0));
+	pw = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
 }
 
 float linea(float x, float largo) { return 1.0 - smoothstep(largo * 0.5, largo, abs(x)); }
@@ -53,6 +62,18 @@ float mano(vec2 p) {
 }
 
 void fragment() {
+	float orlo = 0.0;
+	if (vs > rotto_s - 0.55 * texture(rumore, vec2(UV.x * 2.0, 0.37)).r - 0.18 * texture(rumore, vec2(UV.x * 9.0, 0.71)).r) { discard; }
+	if (buco_n > 1 && buco_r > 0.01) {
+		float dm = 1e6;
+		for (int i = 0; i < buco_n - 1; i++) {
+			vec3 ab = buco[i + 1] - buco[i];
+			float tt = clamp(dot(pw - buco[i], ab) / dot(ab, ab), 0.0, 1.0);
+			dm = min(dm, length(pw - buco[i] - ab * tt) - buco_apre * tt);
+		}
+		if (dm < buco_r) { discard; }
+		orlo = 1.0 - smoothstep(0.03, 0.04, dm - buco_r);
+	}
 	float k = floor(vs / anello);
 	float u = fract(vs / anello);
 	vec3 base = mod(k, 2.0) < 1.0 ? colore_a : colore_b;
@@ -136,5 +157,7 @@ void fragment() {
 	float df = max(fine_s - vs, 0.0);
 	float striscia = exp(-pow((va > PI ? va - TAU : va) / 0.42, 2.0)) * (0.55 + 0.45 * f1) * acqua;
 	em += rosa * fine_forza * (exp(-df / 3.0) * 0.55 + exp(-df / 13.0) * (0.10 + 0.65 * striscia)) * costola * (1.0 - fuga);
-	EMISSION = em * (1.0 - bulloni);
+	EMISSION = em * (1.0 - bulloni) * (1.0 - orlo) + vec3(0.20, 1.0, 0.38) * orlo * buco_led;
+	ALBEDO = mix(ALBEDO, vec3(0.35), orlo);
+	METALLIC = max(METALLIC, orlo * 0.8);
 }
