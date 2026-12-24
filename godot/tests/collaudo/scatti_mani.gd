@@ -1,0 +1,207 @@
+extends Node
+## Scatti delle mani dagli occhi del giocatore (e da vicino) nel livello di prova, con tre luci diverse.
+## Uso: xvfb-run -a -s "-screen 0 1280x720x24" godot --path godot --rendering-driver vulkan --resolution 960x540 \
+##   --fixed-fps 60 --script res://tests/run.gd -- res://tests/collaudo/scatti_mani.gd <cartella> <passi separati da virgole>
+## Passi: riposo, mira, corsa, spara, polso, dorso, aperta, buio, vicino:<nome della posa>, luce:<neutra|rossa|rosa|buio>
+
+const LEVEL := "res://scenes/test/test_level.tscn"
+
+var cart := ""
+var p: Player
+var c: Corpo
+var _amb: Environment
+
+
+func _ready() -> void:
+	_run.call_deferred()
+
+
+func _frames(n: int) -> void:
+	for i in n:
+		await get_tree().process_frame
+
+
+func _scatto(nome: String) -> void:
+	await RenderingServer.frame_post_draw
+	get_viewport().get_texture().get_image().save_png(cart.path_join(nome + ".png"))
+	print("T SCATTO ", nome, " ", Time.get_ticks_msec())
+
+
+func _run() -> void:
+	var a := OS.get_cmdline_user_args()
+	cart = a[1]
+	DirAccess.make_dir_recursive_absolute(cart)
+	Game.pause_on_focus_loss = false
+	GameState.save_to_disk = false
+	Grafica.salva_su_disco = false
+	if a.size() > 3 and a[3] == "livello":
+		Grafica.applica_preset("alto")
+		get_tree().change_scene_to_file(LEVEL)
+	else:
+		Grafica.applica_preset("basso")
+		_stanza()
+	print("T caricata ", Time.get_ticks_msec())
+	await _frames(12)
+	print("T dodici fotogrammi ", Time.get_ticks_msec())
+	p = GameState.player
+	for i in 200:
+		if p and p.input_enabled:
+			break
+		await get_tree().process_frame
+		p = GameState.player
+	var hud := p.get_node_or_null(^"HUD")
+	if hud:
+		hud.visible = false
+	p.water_pack.set_equipped(true, false)
+	p.water_pack.set_tank_amount(14.0)
+	c = Corpo.di(p)
+	p.teleport(Vector3(0.0, 0.0, 2.0), 0.0, -0.05)
+	await _frames(10)
+	var luce := "neutra"
+	var n := 0
+	for passo in a[2].split(","):
+		n += 1
+		var v := passo.split(":")
+		var nome := "%02d_%s_%s" % [n, luce, passo.replace(":", "-")]
+		match v[0]:
+			"luce":
+				luce = v[1]
+				_luci(luce)
+				await _frames(3)
+			"riposo":
+				c.lancia(Corpo.Lancia.RIPOSO)
+				await _frames(50)
+				await _scatto(nome)
+			"mira":
+				c.lancia(Corpo.Lancia.MIRA)
+				await _frames(40)
+				await _scatto(nome)
+			"corsa":
+				c.lancia(Corpo.Lancia.CORSA)
+				await _frames(50)
+				await _scatto(nome)
+			"spara":
+				c.lancia(Corpo.Lancia.AUTO)
+				Input.action_press("spray")
+				await _frames(25)
+				await _scatto(nome)
+				Input.action_release("spray")
+			"polso", "dorso":
+				c.lancia(Corpo.Lancia.AUTO)
+				c.segno_vai(float(v[1]) if v.size() > 1 else 0.04, 0.1)
+				c.mano(0).vai(c._davanti_polso(v[0] == "dorso"), &"difesa", 0.5, true)
+				await _frames(60)
+				await _scatto(nome)
+			"posa":
+				c.mano(0).posa(StringName(v[1]))
+				await _frames(40)
+				await _scatto(nome)
+			"bagnato":
+				c.bagnato = float(v[1])
+			"lascia":
+				c.mano(0).lascia(0.2)
+				await _frames(20)
+			"vicino":
+				await _vicino(nome)
+	print("FINE")
+	get_tree().quit()
+
+
+## Una stanza piccola di lamiera e piastrelle: si carica in pochi secondi e basta per giudicare le mani.
+func _stanza() -> void:
+	var r := Node3D.new()
+	r.name = "Stanza"
+	var corrente := get_tree().current_scene
+	get_tree().root.add_child(r)
+	get_tree().current_scene = r
+	if corrente and corrente != self:
+		corrente.queue_free()
+	var we := WorldEnvironment.new()
+	var e := Environment.new()
+	e.background_mode = Environment.BG_COLOR
+	e.background_color = Color(0.01, 0.012, 0.015)
+	e.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
+	e.ambient_light_color = Color(0.75, 0.85, 1.0)
+	e.ambient_light_energy = 0.7
+	e.tonemap_mode = Environment.TONE_MAPPER_AGX
+	we.environment = e
+	r.add_child(we)
+	for m in [[Vector3(4, 0.2, 9), Vector3(0, -0.1, 0), Color(0.16, 0.17, 0.17), 0.25], [Vector3(4, 0.2, 9), Vector3(0, 2.7, 0), Color(0.12, 0.12, 0.12), 0.7],
+			[Vector3(0.2, 2.8, 9), Vector3(-1.6, 1.3, 0), Color(0.25, 0.27, 0.25), 0.4], [Vector3(0.2, 2.8, 9), Vector3(1.6, 1.3, 0), Color(0.25, 0.27, 0.25), 0.4],
+			[Vector3(4, 2.8, 0.2), Vector3(0, 1.3, -3.4), Color(0.22, 0.10, 0.07), 0.5]]:
+		var b := StaticBody3D.new()
+		b.collision_layer = Layers.WORLD
+		var cs := CollisionShape3D.new()
+		var bs := BoxShape3D.new()
+		bs.size = m[0]
+		cs.shape = bs
+		b.add_child(cs)
+		var mi := MeshInstance3D.new()
+		var bm := BoxMesh.new()
+		bm.size = m[0]
+		mi.mesh = bm
+		var mt := StandardMaterial3D.new()
+		mt.albedo_color = m[2]
+		mt.roughness = m[3]
+		mi.material_override = mt
+		b.add_child(mi)
+		b.position = m[1]
+		r.add_child(b)
+	var l := OmniLight3D.new()
+	l.position = Vector3(-0.7, 2.4, 0.4)
+	l.light_energy = 6.0
+	l.light_color = Color(1.0, 0.93, 0.82)
+	l.omni_range = 7.0
+	l.shadow_enabled = true
+	r.add_child(l)
+	var pl := (load("res://scenes/player/player.tscn") as PackedScene).instantiate()
+	r.add_child(pl)
+
+
+func _luci(q: String) -> void:
+	for l in get_tree().root.find_children("*", "Light3D", true, false):
+		if not c.is_ancestor_of(l):
+			(l as Light3D).visible = q == "neutra"
+	for w in get_tree().root.find_children("*", "WorldEnvironment", true, false):
+		if _amb == null:
+			_amb = (w as WorldEnvironment).environment
+		var e := _amb.duplicate() as Environment
+		if q != "neutra":
+			e.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
+			e.ambient_light_color = {"rossa": Color(0.5, 0.18, 0.15), "blu": Color(0.25, 0.4, 0.7), "buio": Color(0.3, 0.4, 0.5)}.get(q, Color.WHITE)
+			e.ambient_light_energy = {"rossa": 0.25, "blu": 0.35, "buio": 0.05}.get(q, 0.1)
+			e.background_mode = Environment.BG_COLOR
+			e.background_color = Color.BLACK
+			e.reflected_light_source = Environment.REFLECTION_SOURCE_DISABLED
+		(w as WorldEnvironment).environment = e
+	for x in get_tree().get_nodes_in_group(&"luce_prova"):
+		x.free()
+	if q in ["rossa", "blu"]:
+		var o := OmniLight3D.new()
+		o.add_to_group(&"luce_prova")
+		o.light_color = Color(1.0, 0.16, 0.08) if q == "rossa" else Color(0.45, 0.65, 1.0)
+		o.light_energy = 7.0
+		o.omni_range = 7.0
+		o.shadow_enabled = true
+		get_tree().current_scene.add_child(o)
+		o.global_position = p.global_position + (Vector3(-1.1, 2.4, -1.4) if q == "rossa" else Vector3(1.4, 2.3, 0.9))
+
+
+func _vicino(nome: String) -> void:
+	var cam := Camera3D.new()
+	cam.fov = 40.0
+	cam.near = 0.01
+	add_child(cam)
+	for lato in 2:
+		var ctr: Vector3 = c.global_transform * c.braccia[lato].centro_palmo()
+		var b := p.camera.global_basis
+		var k := 0
+		for d in [Vector3(-0.30, 0.10, 0.10), Vector3(0.30, 0.12, 0.05), Vector3(0.0, 0.05, -0.32), Vector3(0.05, 0.34, 0.05)]:
+			cam.global_position = ctr + b * (d as Vector3)
+			cam.look_at(ctr, b.y)
+			cam.make_current()
+			await _frames(3)
+			await _scatto("%s_%d%d" % [nome, lato, k])
+			k += 1
+	p.camera.make_current()
+	cam.queue_free()

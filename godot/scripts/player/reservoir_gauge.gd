@@ -26,6 +26,7 @@ var _water_mat: ShaderMaterial
 var _pack: WaterPack
 var _shown := 1.0
 var _tacca_mat: StandardMaterial3D
+var _corpo: Corpo
 
 
 func _ready() -> void:
@@ -188,12 +189,22 @@ func _process(delta: float) -> void:
 		visible = _pack.tank_indicator == WaterPack.TankIndicator.LANCE
 	# Il livello segue il serbatoio con un po' di morbidezza (niente scatti).
 	_shown = lerpf(_shown, fill, 1.0 - exp(-8.0 * delta))
-	var half := radius * 0.82 if horizontal else length * 0.47
+	# (la lancia in mano è disegnata in scala: Corpo.SCALA_LANCIA)
+	var scala := global_basis.y.length()
+	var half := (radius * 0.82 if horizontal else length * 0.47) * scala * (1.0 if horizontal else maxf(0.35, absf(global_basis.y.normalized().y)))
 	var center_y := global_position.y
 	var level := center_y - half + 2.0 * half * _shown
 	if _shown <= 0.002:
 		level = center_y - 10.0
 	_water_mat.set_shader_parameter(&"level_y", level)
+	# lo sciabordio: il pelo dell'acqua si inclina attorno al centro del tubicino
+	if _corpo == null and _pack:
+		_corpo = Corpo.di(_pack.player)
+	if _corpo:
+		var s := _corpo.sciabordio
+		var b := _corpo.global_basis
+		var p := b.x * tan(s.x) - b.z * tan(s.y)
+		_water_mat.set_shader_parameter(&"pelo", Vector4(p.x, p.z, global_position.x, global_position.z))
 	# (sotto la tacca del quasi vuoto l'acqua pulsa piano: la sua luce propria sale e scende)
 	if tacca_quasi_vuoto > 0.0:
 		var basso := _shown < tacca_quasi_vuoto and _shown > 0.002

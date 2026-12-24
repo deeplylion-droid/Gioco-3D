@@ -75,6 +75,7 @@ extends Node3D
 
 var _vis: Node3D
 var _modello: Node3D
+var _mani: Array[Node3D] = []
 
 
 func _ready() -> void:
@@ -95,6 +96,7 @@ func _rebuild() -> void:
 		return
 	if is_instance_valid(_vis):
 		_vis.free()
+	_mani.clear()
 	_vis = Node3D.new()
 	_vis.name = "Modelli"
 	add_child(_vis, false, Node.INTERNAL_MODE_FRONT)
@@ -108,6 +110,13 @@ func _rebuild() -> void:
 	_set_layers(_vis)
 
 
+## Le mani fuse sulla lancia (0.6.1): il corpo nuovo (Corpo) le nasconde e ci mette le sue.
+func mostra_mani(si: bool) -> void:
+	for m in _mani:
+		if is_instance_valid(m):
+			m.visible = si
+
+
 func _add_hand(scene: PackedScene, pos: Vector3, rot_deg: Vector3, mirror: bool) -> void:
 	if scene == null:
 		return
@@ -117,6 +126,7 @@ func _add_hand(scene: PackedScene, pos: Vector3, rot_deg: Vector3, mirror: bool)
 		b = Basis.from_scale(Vector3(-1, 1, 1)) * b
 	h.transform = Transform3D(b, pos)
 	_vis.add_child(h)
+	_mani.append(h)
 	if mani_col_materiale_del_modello:
 		_materiale_del_modello(h)
 

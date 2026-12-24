@@ -12,10 +12,14 @@ uniform float emission_energy = 0.35;
 // Opacità minima (il tubicino del serbatoio la alza: si legge meglio sulla lancia).
 uniform float opacita_min = 0.0;
 
+// Lo sciabordio: pendenza del pelo (x, z del mondo) attorno a un centro (x, z del mondo). A zero il pelo è orizzontale.
+uniform vec4 pelo = vec4(0.0);
+
 varying float world_y;
 
 void vertex() {
-	world_y = (MODEL_MATRIX * vec4(VERTEX, 1.0)).y;
+	vec3 m = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
+	world_y = m.y - dot(m.xz - pelo.zw, pelo.xy);
 }
 
 void fragment() {
