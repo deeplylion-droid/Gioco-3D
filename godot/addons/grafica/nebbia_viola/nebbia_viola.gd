@@ -55,7 +55,7 @@ var quanto := 0.0:
 			_mat.set_shader_parameter(&"quanto", quanto)
 			colore_mat.set_shader_parameter(&"quanto", quanto)
 			_quad.visible = quanto > 0.0
-			_strato.visible = quanto > 0.0
+			_colori()
 
 var colore_mat: ShaderMaterial
 var _mat: ShaderMaterial
@@ -113,6 +113,19 @@ func _ready() -> void:
 	_strato.add_child(r)
 	imposta_luci([])
 	quanto = 0.0
+
+
+## Il colore viola: con la LUT viva (di serie) è un suo peso, prima del dither; il passaggio sullo schermo resta per gli
+## altri «Color grading».
+func _colori() -> void:
+	var viva := LutViva.attiva != null and LutViva.attiva.usata()
+	LutViva.viola(quanto if viva else 0.0)
+	_strato.visible = quanto > 0.0 and not viva
+
+
+## Le zone con la nebbia in cui è il giocatore adesso (LutViva ne ricava il grado).
+func zone() -> Array[Node]:
+	return _zone
 
 
 ## I materiali 3D (per il riscaldamento degli shader; il colore sullo schermo è 2D: lo disegna [method riscalda]).
@@ -179,6 +192,7 @@ func _process(delta: float) -> void:
 		_ultima_cam = cam.get_instance_id()
 		_segui_fondo(p if is_instance_valid(p) else null, delta)
 	quanto = move_toward(quanto, _obiettivo(), delta / DURATA)
+	_colori()
 	if quanto > 0.0 and cam:
 		_aggiorna_luci(cam, delta)
 
