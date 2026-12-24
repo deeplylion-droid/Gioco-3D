@@ -200,7 +200,7 @@ func _crea_lei() -> void:
 	_luce_lei.spot_angle_attenuation = 0.5
 	_luce_lei.shadow_enabled = true
 	_luce_lei.light_size = 0.0
-	_luce_lei.light_volumetric_fog_energy = 0.35
+	_luce_lei.light_volumetric_fog_energy = 0.30
 	_luce_lei.visible = false
 	_luce_lei.set_meta(&"grafica_priorita_ombra", 0)
 	add_child(_luce_lei)
@@ -443,7 +443,7 @@ func _lei(x: float) -> void:
 		m.set_shader_parameter(&"lei_forza", forza)
 	var e := LEI_VERSO.normalized()
 	_luce_lei.visible = forza > 0.0
-	_luce_lei.light_energy = 330.0 * forza
+	_luce_lei.light_energy = 38.0 * forza
 	_luce_lei.global_position = CENTRO + Vector3(e.x * c * 0.8, 15.0, e.y * c * 0.8)
 	_luce_lei.look_at(Vector3(e.x * c * 0.12, 0.0, 3.0), Vector3.FORWARD)
 	punto_luce = _luce_lei.global_position
@@ -460,7 +460,7 @@ func _lei(x: float) -> void:
 		_mat_nastro.set_shader_parameter(&"quanto", smoothstep(16.2, 18.0, x) * 1.001)
 		_mat_nastro.set_shader_parameter(&"molle", clampf((x - 19.1) / 0.9, 0.0, 1.0))
 		_luce_nastro.visible = _nastro.visible
-		_luce_nastro.light_energy = 5.0 * smoothstep(17.0, 17.9, x) * (1.0 - smoothstep(19.1, 19.8, x))
+		_luce_nastro.light_energy = 2.2 * smoothstep(17.0, 17.9, x) * (1.0 - smoothstep(19.1, 19.8, x))
 	if x >= 18.1 and not _voltata and bambola and bambola.has_method(&"segui_con_la_testa"):
 		_voltata = true
 		bambola.call(&"segui_con_la_testa", 1.0, 0.35)
@@ -519,7 +519,7 @@ func vai_a(x: float) -> void:
 		m.set_shader_parameter(&"cresta", cresta)
 		m.set_shader_parameter(&"scola", scola)
 		m.set_shader_parameter(&"torbido", torbido)
-		m.set_shader_parameter(&"luce", 1.35 * chiaro)
+		m.set_shader_parameter(&"luce", 1.35 * chiaro * lerpf(1.0, 0.30, vicinanza))
 	_guscio.visible = x >= 1.2
 	_lei(x)
 	var rosa := vicinanza
@@ -530,7 +530,7 @@ func vai_a(x: float) -> void:
 	if _ritratto:
 		_ritratto.visible = sotto > 0.0
 		_ritratto.light_energy = 11.0 * sotto
-	_luce.light_energy = 420.0 * sotto * chiaro * lerpf(1.0, 0.30, rosa)
+	_luce.light_energy = 420.0 * sotto * chiaro * lerpf(1.0, 0.22, rosa)
 	# da nord e dall'alto, come la luna di «sala» (3.1): le ombre delle costole arrivano fino alla soglia, in controluce
 	var da_dove := Vector3(-0.06, 1.0, -1.0).normalized() * 34.0 + Vector3(1.3 * sin(x * 0.55), 0.0, 1.0 * cos(x * 0.43))
 	_luce.global_position = CENTRO + Vector3(0.0, 1.5, 0.0) + da_dove
@@ -538,7 +538,7 @@ func vai_a(x: float) -> void:
 	for i in _reti.size():
 		var gira := (0.012 * x + 0.4) * (1.0 if i == 0 else -1.7)
 		_reti[i].visible = sotto > 0.0
-		_reti[i].emission_energy = 0.34 * sotto * chiaro * lerpf(1.0, 0.7, rosa)
+		_reti[i].emission_energy = 0.34 * sotto * chiaro * lerpf(1.0, 0.5, rosa)
 		_reti[i].modulate = Color(0.34, 0.92, 0.95).lerp(Color(1.0, 0.42, 0.72), rosa * 0.85)
 		_reti[i].global_transform = Transform3D(Basis(Vector3.UP, gira).scaled(Vector3.ONE), Vector3(
 				0.7 * sin(x * 0.5 + i * 2.0), 2.2, 2.0 + 0.7 * cos(x * 0.41 + i)))
@@ -560,7 +560,7 @@ func vai_a(x: float) -> void:
 	for r in _luci:
 		_accendi(r, x < float(r[3]) or x > 20.6)
 	_lampade_spente(x > 5.0 and x < 20.6)
-	_env.ambient_light_color = (_env_prima["ambient_light_color"] as Color).lerp(Color(0.015, 0.085, 0.135).lerp(Color(0.13, 0.03, 0.09), rosa), sotto)
+	_env.ambient_light_color = (_env_prima["ambient_light_color"] as Color).lerp(Color(0.015, 0.085, 0.135).lerp(Color(0.030, 0.022, 0.060), rosa), sotto)
 	_env.ambient_light_energy = lerpf(_env_prima["ambient_light_energy"], 1.0, sotto)
 	_env.volumetric_fog_density = lerpf(_env_prima["volumetric_fog_density"], 0.0065, sotto)
-	_env.volumetric_fog_albedo = (_env_prima["volumetric_fog_albedo"] as Color).lerp(Color(0.34, 0.74, 0.80).lerp(Color(0.85, 0.45, 0.65), rosa), sotto)
+	_env.volumetric_fog_albedo = (_env_prima["volumetric_fog_albedo"] as Color).lerp(Color(0.34, 0.74, 0.80).lerp(Color(0.42, 0.40, 0.62), rosa), sotto)

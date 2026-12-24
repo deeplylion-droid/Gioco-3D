@@ -30,6 +30,7 @@ uniform float lei_raggio = 17.0;          // più grande della cupola (13): inte
 uniform float lei_forza = 0.0;
 uniform vec3 colore_lei : source_color = vec3(1.0, 0.17, 0.52);
 
+float quad(float x) { return x * x; }
 float h2(vec2 p) {
 	vec3 p3 = fract(vec3(p.xyx) * 0.1031);
 	p3 += dot(p3, p3.yzx + 33.33);
@@ -80,9 +81,9 @@ vec4 campana(vec2 m) {
 	float per_canale = abs(fract(an * 16.0 / TAU + 0.5 + 0.03 * sin(r * 17.0 + an * 3.0)) - 0.5) * TAU / 16.0 * r * lei_raggio;
 	float canali = exp(-per_canale / 0.20) * smoothstep(0.10, 0.34, r);
 	float rami = exp(-abs(per_canale - 0.9 * smoothstep(0.35, 0.9, r) * (0.6 + 0.8 * vn(vec2(r * 22.0, floor(an * 16.0 / TAU))))) / 0.09) * smoothstep(0.3, 0.6, r) * 0.45;
-	float anello = exp(-pow((r - 0.94 * orlo) / 0.014, 2.0));
+	float anello = exp(-quad((r - 0.94 * orlo) / 0.014));
 	float quarto = cos(an * 4.0);
-	float lobi = exp(-pow((r - 0.25 - 0.035 * quarto) / 0.040, 2.0)) * smoothstep(-0.75, 0.05, quarto);
+	float lobi = exp(-quad((r - 0.25 - 0.035 * quarto) / 0.040)) * smoothstep(-0.75, 0.05, quarto);
 	float velo = 0.13 + 0.42 * exp(-r * r * 6.0) + 0.16 * fbm(m * 0.30 + vec2(tempo * 0.12, 0.0));
 	float frangia = smoothstep(orlo + 0.075, orlo, r) * (1.0 - dentro) * smoothstep(0.35, 0.8, vn(vec2(an * 70.0, r * 3.0)));
 	vec3 c = colore_lei * dentro * (velo + canali * 0.85 + rami + anello * 1.5) + mix(colore_lei, vec3(1.0, 0.62, 0.80), 0.7) * lobi * dentro * 2.0 + colore_lei * frangia * 0.7;
@@ -105,7 +106,7 @@ vec4 nastri(vec2 m) {
 		float d = abs(v - vk);
 		float copre = smoothstep(largo, largo - 0.09, d) * smoothstep(-5.0, -9.0, u) * step(coda, u);
 		float piega = 0.5 + 0.5 * sin((v - vk) * 13.0 + sin(u * 1.3 + fk) * 1.4);
-		float filo = exp(-pow((d - largo + 0.08) / 0.055, 2.0)) * step(coda, u) * smoothstep(-5.0, -9.0, u);
+		float filo = exp(-quad((d - largo + 0.08) / 0.055)) * step(coda, u) * smoothstep(-5.0, -9.0, u);
 		vec3 cn = colore_lei * (0.22 + 0.34 * piega + 0.30 * vn(vec2(u * 1.5, fk * 9.0))) * copre + mix(colore_lei, vec3(1.0, 0.55, 0.78), 0.5) * filo * 0.9;
 		c = mix(c, cn, clamp(copre + filo, 0.0, 1.0));
 		a = max(a, copre * 0.92);
@@ -199,7 +200,7 @@ void fragment() {
 			vec4 c1 = campana(m + scorre * 4.0);
 			vec4 c2 = nastri(m + scorre * 0.3);
 			vec3 cl = mix(c1.rgb * 0.85, c2.rgb, c2.a);
-			acqua = acqua * (1.0 - 0.82 * max(c1.a, c2.a) * lei_forza) + cl * lei_forza;
+			acqua = acqua * (1.0 - 0.90 * max(c1.a, c2.a) * lei_forza) + cl * lei_forza * 1.5;
 		}
 		// la schiuma: bianca e fitta sul fronte, poi un pizzo che si strappa e scivola via
 		float gr = fbm(vec2(s * 0.28 - t * 2.6, v * 0.42)) * 0.62 + fbm(vec2(s * 1.1 - t * 4.2, v * 1.3)) * 0.38;

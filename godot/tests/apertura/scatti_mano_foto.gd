@@ -13,7 +13,7 @@ func _run() -> void:
 	Game.pause_on_focus_loss = false
 	Grafica.salva_su_disco = false
 	Grafica.applica_preset("alto")
-	Grafica.imposta("profondita_campo", false)
+	Grafica.imposta("profondita_campo", 0)
 	var r := Node3D.new()
 	var we := WorldEnvironment.new()
 	we.environment = (load("res://addons/grafica/sala/ambiente_sala.tres") as Environment).duplicate()

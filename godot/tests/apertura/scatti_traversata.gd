@@ -26,7 +26,7 @@ func _run() -> void:
 	Grafica.salva_su_disco = false
 	Grafica.applica_preset("alto")
 	Grafica.imposta("antialiasing", 2)
-	Grafica.imposta("profondita_campo", false)      # il fuoco lontano sarà spento (post_camera, 3.1)
+	Grafica.imposta("profondita_campo", 0)      # il fuoco lontano sarà spento (post_camera, 3.1)
 	GameState.imposta_luci(GameState.Luci.PRIMA_DEL_RISVEGLIO)
 	seed(7)
 	var radice := Node3D.new()
