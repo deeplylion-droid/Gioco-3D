@@ -74,6 +74,8 @@ var checkpoint: Array[Checkpoint] = []
 var _quote_cp: Array[float] = []          ## quota (y di Godot) di ogni checkpoint
 var _lei: Array[Light3D] = []
 var _lampo_fatto := false
+## Al secondo colpo del lampo i bambini della balconata sono aperti (falso: restano travestiti, come prima).
+var lampo_di_verita := true
 var _bambini: Array[Node3D] = []
 var _finita := false
 var _in_aria := false
@@ -773,6 +775,9 @@ func _bambino_balconata(i: int) -> void:
 	var salto := b(dati["balconata"]["primo_salto"])
 	var bimbo: Node3D = (load(BAMBINI[i % 2]) as PackedScene).instantiate()
 	bimbo.name = "BambinoBalconata%d" % i
+	# (con la reazione di prima, SI_GIRA, la statua parte di spalle: il lampo illuminava quattro schiene)
+	if bimbo is Bambino:
+		(bimbo as Bambino).reazione = Bambino.Reazione.NESSUNA
 	add_child(bimbo)
 	bimbo.global_position = c + Vector3(-1.8 + 1.2 * i, 0.0, -0.3)
 	var verso := Vector3(salto.x, bimbo.global_position.y, salto.z)
@@ -811,7 +816,8 @@ func _lampo_balconata() -> void:
 	luce.global_position = c + Vector3(0, 2.6, 1.2)
 
 
-## Il lampo: la luce bianca sopra la balconata scatta, i bambini si vedono per un istante e spariscono.
+## Il lampo: la luce bianca sopra la balconata scatta, i bambini ti guardano per un istante; buio; il secondo colpo li mostra
+## aperti, come sono davvero (visione «bambini e squalo», intervento 2); buio, e non c'è più nessuno.
 func lampo() -> void:
 	if _lampo_fatto:
 		return
@@ -819,17 +825,41 @@ func lampo() -> void:
 	var luce := get_node_or_null("LuceLampo") as OmniLight3D
 	for bimbo in _bambini:
 		bimbo.visible = true
+		if bimbo is Bambino and is_instance_valid(GameState.player):
+			# (ti guardano in faccia: sei più in alto di loro, a testa bassa si vedeva solo la nuca)
+			bimbo.process_mode = Node.PROCESS_MODE_INHERIT
+			(bimbo as Bambino).fissa(GameState.player.get_eye_position())
+	if lampo_di_verita and is_instance_valid(Grafica) and Grafica.valore("riduci_lampi"):
+		# (riduci i lampi: un colpo solo, che sale e scende piano, già con le facce aperte)
+		for bimbo in _bambini:
+			if bimbo is Bambino:
+				(bimbo as Bambino).rivela()
+		if luce:
+			var tw := create_tween()
+			tw.tween_property(luce, ^"light_energy", 6.0, 0.25)
+			tw.tween_property(luce, ^"light_energy", 0.0, 0.45)
+			await tw.finished
+		_via_i_bambini()
+		return
 	if luce:
 		luce.light_energy = 14.0
 	await get_tree().create_timer(0.12, false).timeout
 	if luce:
 		luce.light_energy = 2.0
 	await get_tree().create_timer(0.08, false).timeout
+	if lampo_di_verita:
+		for bimbo in _bambini:
+			if is_instance_valid(bimbo) and bimbo is Bambino:
+				(bimbo as Bambino).rivela()
 	if luce:
 		luce.light_energy = 16.0
 	await get_tree().create_timer(0.22, false).timeout
 	if luce:
 		luce.light_energy = 0.0
+	_via_i_bambini()
+
+
+func _via_i_bambini() -> void:
 	for bimbo in _bambini:
 		if is_instance_valid(bimbo):
 			bimbo.queue_free()
