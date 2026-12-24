@@ -293,8 +293,6 @@ func _run() -> void:
 	ds.connect(&"finished", func(s: bool): saltata[0] = s)
 	add_child(ds)
 	await get_tree().process_frame
-	var invito := ds.get(&"_hint") as Label
-	var testo := invito.text if invito else ""
 	_bottone(JOY_BUTTON_A, true)
 	for i in 60 * 3:
 		await get_tree().process_frame
@@ -302,7 +300,7 @@ func _run() -> void:
 			break
 	_bottone(JOY_BUTTON_A, false)
 	check(saltata[0], "tenendo A la scena di morte si salta")
-	check(testo == Lingua.t("Tieni premuto %s per saltare") % "A", "e l'invito dice A («%s»)" % testo)
+	check(ds.find_children("*", "Label", true, false).is_empty(), "e senza nessuna scritta: solo l'anello mentre si tiene")
 	if is_instance_valid(ds):
 		ds.queue_free()
 

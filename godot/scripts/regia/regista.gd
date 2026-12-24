@@ -7,6 +7,8 @@ extends Node
 ##                                 stinger, un bambino di sfuggita). Falso: non farla, richiedi più tardi. La regola di
 ##                                 lei (luce, canto, silenzio, uscita) e lo squalo non chiedono niente.
 ##   Regista.fatto(&"id", 2)       l'ho fatta adesso (forza 1-3): da qui conta la distanza dal prossimo spavento.
+##   Regista.chiedi_colpo(&"id")   un colpo grande (uno dei dieci): sì solo lontano dagli altri; se sì, è suo.
+##   Regista.colpo_vicino(&"id", true)   fra poco tocca a un colpo: gli eventi piccoli si fanno da parte (40 s prima).
 ##   Regista.progresso(&"id")      il giocatore ha capito o fatto qualcosa (una valvola, un indizio, una porta): azzera lo
 ##                                 smarrimento. Chiamatelo spesso: senza, dopo 75 s arriva un aiuto non richiesto.
 ##   Regista.copione(&"id", true)  comincia una scena scritta: il Regista tace e nessun altro ottiene il permesso.
@@ -33,15 +35,22 @@ enum Stato { QUIETE, ATTESA, COLPO, FINTA, RESPIRO, SILENZIO, COPIONE }
 
 const LETTURE_AL_SECONDO := 10.0
 const GRIGLIA := 2.0
+const CURVA := "res://assets/regia/curva.json"
+const EVENTI := "res://assets/regia/eventi.json"
+## Gli eventi visti nelle partite di prima: la seconda partita preferisce gli altri.
+const VISTI_PRIMA := "user://regia_visti.json"
+## Quanto si abbassano pioggia, vento e mare nell'attesa e nel respiro (dB).
+const FONDI := {Stato.ATTESA: -6.0, Stato.COLPO: -6.0, Stato.FINTA: -6.0, Stato.RESPIRO: -3.0}
 const AIUTI := [75.0, 150.0, 240.0, 360.0]
-## Secondi senza spaventi dopo una ripartenza, e dopo una foto o un album chiuso.
-const GRAZIA_MORTE := 45.0
+## Secondi senza spaventi dopo una foto, un album o una pausa.
 const GRAZIA_LETTURA := 10.0
-## Dopo un evento di forza 1, 2, 3 nessun altro per questi secondi.
-const RESPIRO := [0.0, 20.0, 60.0, 90.0]
 const CARTOLINA := 6.0
 
-var attivo := true
+var attivo := true:
+	set(v):
+		attivo = v
+		if is_node_ready():
+			_nave()
 ## Gli aiuti a chi si perde (spenti nel modo «Da solo»).
 var aiuti := true
 var stato := Stato.QUIETE
@@ -56,6 +65,10 @@ var zona: ZonaRegista = null
 var seme_partita := 0
 ## I secondi giocati dal Regista in questa partita (fermi in pausa, nella morte, nei caricamenti).
 var tempo := 0.0
+var mente: MenteRegista
+## La curva e il catalogo (assets/regia/*.json).
+var curva: Dictionary = {}
+var catalogo: Dictionary = {}
 
 var _zone: Array[ZonaRegista] = []
 var _zona_da := 0.0
@@ -63,8 +76,11 @@ var _visti := {}             # id -> tempo dell'ultima volta
 var _progressi := {}         # id -> tempo
 var _cartoline := {}         # id della zona -> true
 var _copione: StringName = &""
-var _respiro := 0.0
 var _silenzio := 0.0
+var _colpi_vicini := {}
+var _punti_t := 0.0
+var _pronti: Array[StringName] = []
+var _visti_prima := {}
 var _ultimo := -1000.0       # il tempo dell'ultimo evento
 var _celle := {}
 var _aiuto := 0
@@ -78,7 +94,13 @@ var _corre_t := 0.0
 
 func _ready() -> void:
 	add_to_group(&"persist")
+	var c = JSON.parse_string(FileAccess.get_file_as_string(CURVA))
+	curva = c if c is Dictionary else {}
+	var e = JSON.parse_string(FileAccess.get_file_as_string(EVENTI))
+	for id in (e as Dictionary).get("eventi", {}):
+		catalogo[StringName(id)] = e["eventi"][id]
 	attivo = not Game.is_automated()
+	get_tree().node_added.connect(_su_nodo)
 	azzera()
 	GameState.player_died.connect(func(_c): copione(_copione, false))
 	GameState.player_respawned.connect(_su_ripartenza)
@@ -96,10 +118,17 @@ func azzera() -> void:
 	noia = 0.0
 	_ultimo = -1000.0
 	_copione = &""
-	_respiro = 0.0
 	_silenzio = 0.0
+	_colpi_vicini.clear()
+	_visti_prima = _leggi_visti_prima()
+	_nuova_mente()
 	_ritrovato()
 	_metti(Stato.QUIETE)
+
+
+func _nuova_mente() -> void:
+	mente = MenteRegista.new(curva.get("tempi", {}), catalogo, seme_partita)
+	mente.visti_prima = _visti_prima
 
 
 # --- Per le altre squadre -------------------------------------------------------------------
@@ -111,16 +140,44 @@ func chiedi(chi: StringName) -> bool:
 		return false
 	if stato == Stato.COPIONE:
 		return chi == _copione
-	if stato in [Stato.RESPIRO, Stato.SILENZIO] or (zona and zona.riposo):
+	if stato in [Stato.COLPO, Stato.FINTA, Stato.RESPIRO, Stato.SILENZIO] or (zona and zona.riposo):
 		return false
 	return chi == &"lei" or not lei_comanda()
 
 
 func fatto(id: StringName, forza := 2) -> void:
+	_segna(id, forza)
+	mente.successo(id, forza)
+	_metti(Stato.RESPIRO)
+
+
+## Un colpo grande chiede di partire. Sì: è già segnato come successo, e per 90 s dopo non succede altro. Se risponde no
+## si salta e basta: il momento è passato. Spento il Regista risponde sì.
+func chiedi_colpo(id: StringName) -> bool:
+	colpo_vicino(id, false)
+	if not attivo:
+		return true
+	if not _si_gioca() or GameState.is_dying or legge() or stato in [Stato.COPIONE, Stato.SILENZIO] or lei_comanda() \
+			or _visti.has(id) or not mente.puo_colpire():
+		return false
+	_segna(id, 3)
+	mente.colpito(id)
+	_metti(Stato.COLPO)
+	return true
+
+
+func colpo_vicino(id: StringName, acceso: bool) -> void:
+	if acceso and not _visti.has(id):
+		_colpi_vicini[id] = tempo
+	else:
+		_colpi_vicini.erase(id)
+
+
+func _segna(id: StringName, forza: int) -> void:
 	_visti[id] = tempo
 	_ultimo = tempo
 	noia = 0.0
-	_respiro = maxf(_respiro, RESPIRO[clampi(forza, 0, 3)])
+	_scrivi_visti_prima(id)
 	evento_partito.emit(id, forza)
 
 
@@ -254,7 +311,6 @@ func _si_gioca() -> bool:
 
 func _leggi(dt: float) -> void:
 	var g := GameState.player
-	_respiro = maxf(0.0, _respiro - dt)
 	_silenzio = maxf(0.0, _silenzio - dt)
 	paura *= pow(0.5, dt / 25.0)
 	var passo := absf(rad_to_deg(angle_difference(_yaw, g.yaw)))
@@ -287,13 +343,60 @@ func _leggi(dt: float) -> void:
 	tensione_voluta = zona.voluta(tempo - _zona_da) if zona else 3.0
 	if lei_comanda():
 		tensione_voluta = maxf(tensione_voluta, 8.0)
-	elif _respiro > 0.0 or (zona and zona.riposo):
+	elif zona and zona.riposo:
 		tensione_voluta = minf(tensione_voluta, 3.0)
-	# (sale in circa 4 s, scende in circa 12)
-	var meta := clampf(tensione_voluta + paura * 2.0, 0.0, 10.0)
-	tensione = lerpf(tensione, meta, 1.0 - exp(-dt / (4.0 if meta > tensione else 12.0)))
+	for id in _colpi_vicini.keys():
+		if tempo - float(_colpi_vicini[id]) > 120.0:
+			_colpi_vicini.erase(id)        # chi l'aveva annunciato se n'è dimenticato
+	_punti_t += dt
+	if _punti_t >= 0.5:
+		_pronti = _cerca_pronti(_punti_t) if attivo and mente.stato != MenteRegista.Stato.RESPIRO else ([] as Array[StringName])
+		_punti_t = 0.0
+	var ordini := mente.passo(dt, {"zona": zona.id if zona else &"", "voluta": tensione_voluta,
+			"blocco": not attivo or stato in [Stato.COPIONE, Stato.SILENZIO] or lei_comanda() or legge(),
+			"riposo": zona != null and zona.riposo, "paura": paura, "noia": noia, "colpo_vicino": not _colpi_vicini.is_empty(),
+			"pronti": _pronti})
+	tensione = mente.tensione
+	for o in ordini:
+		if o["cosa"] == &"evento":
+			_fai_partire(o["id"])
 	if stato != Stato.COPIONE:
-		_metti(Stato.SILENZIO if _silenzio > 0.0 else (Stato.RESPIRO if _respiro > 0.0 else Stato.QUIETE))
+		_metti(Stato.SILENZIO if _silenzio > 0.0 else _stato_della_mente())
+
+
+func _stato_della_mente() -> Stato:
+	match mente.stato:
+		MenteRegista.Stato.ATTESA:
+			return Stato.ATTESA
+		MenteRegista.Stato.RESPIRO:
+			# (un colpo resta COLPO nei primi secondi: la musica e la luce lo leggono)
+			return Stato.COLPO if stato == Stato.COLPO and tempo - _ultimo < 6.0 else Stato.RESPIRO
+	return Stato.QUIETE
+
+
+## Gli eventi che adesso potrebbero partire: solo quelli vicini, con le loro condizioni.
+func _cerca_pronti(dt: float) -> Array[StringName]:
+	var out: Array[StringName] = []
+	for n in get_tree().get_nodes_in_group(&"punto_regista"):
+		var p := n as PuntoRegista
+		if p == null or p.evento == &"":
+			continue
+		if not catalogo.has(p.evento):
+			catalogo[p.evento] = {"famiglia": String(p.famiglia), "forza": p.forza, "zona": "", "attivo": true}
+		if zona and not zona.famiglie.is_empty() and not StringName(catalogo[p.evento]["famiglia"]) in zona.famiglie:
+			continue
+		if p.pronto(dt):
+			out.append(p.evento)
+	return out
+
+
+func _fai_partire(id: StringName) -> void:
+	for n in get_tree().get_nodes_in_group(&"punto_regista"):
+		var p := n as PuntoRegista
+		if p and p.evento == id and p.pronto(0.0) and p.parti():
+			_segna(id, int(catalogo[id].get("forza", 2)))
+			mente.successo(id)
+			return
 
 
 func _smarrito(g: Player, dt: float) -> void:
@@ -319,7 +422,65 @@ func _ritrovato() -> void:
 func _metti(s: Stato) -> void:
 	if s != stato:
 		stato = s
+		_nave()
 		stato_cambiato.emit(s)
+
+
+## La nave scricchiola solo in quiete e nelle scene scritte. In attesa tace, e dopo uno spavento non si muove niente.
+func _nave() -> void:
+	Audio.nave(not attivo or stato in [Stato.QUIETE, Stato.COPIONE], float(FONDI.get(stato, 0.0)) if attivo else 0.0)
+
+
+# --- Quello che si attacca da solo -----------------------------------------------------------
+
+## Il silenzio vero prima che lei esca (AcquaDiLei) e prima che carichi nel tunnel: si ascolta il loro segnale, così chi
+## fa una vasca nuova non deve ricordarsi niente. Vale anche col Regista spento: è una regola, non uno spavento.
+func _su_nodo(n: Node) -> void:
+	if n is Corpo:
+		var c := n as Corpo
+		c.ready.connect(func(): Cerotti.su_corpo(c), CONNECT_ONE_SHOT)
+	elif n is AcquaDiLei:
+		var a := n as AcquaDiLei
+		if not a.fase_cambiata.is_connected(_su_fase_di_lei):
+			a.fase_cambiata.connect(_su_fase_di_lei.bind(a))
+	elif n is SalaSottomarino:
+		var t := n as SalaSottomarino
+		if not t.lei_carica.is_connected(Audio.silenzio):
+			t.lei_carica.connect(Audio.silenzio.bind(0.5))
+
+
+func _su_fase_di_lei(f: AcquaDiLei.Fase, a: AcquaDiLei) -> void:
+	# dall'arrivo della luce la nave non fa più un rumore (un colpo a caso rovinava l'avviso), poi mezzo secondo di niente
+	if f in [AcquaDiLei.Fase.ARRIVA, AcquaDiLei.Fase.SPEGNE]:
+		Audio.nave(false)
+	elif f == AcquaDiLei.Fase.SILENZIO:
+		Audio.silenzio(a.silenzio)
+	elif f in [AcquaDiLei.Fase.CALMA, AcquaDiLei.Fase.LONTANA]:
+		_nave()
+
+
+# --- Partite di prima -------------------------------------------------------------------------
+
+func _leggi_visti_prima() -> Dictionary:
+	if Game.is_automated() or not FileAccess.file_exists(VISTI_PRIMA):
+		return {}
+	var d = JSON.parse_string(FileAccess.get_file_as_string(VISTI_PRIMA))
+	var out := {}
+	if d is Array:
+		for id in d:
+			out[StringName(id)] = true
+	return out
+
+
+func _scrivi_visti_prima(id: StringName) -> void:
+	if Game.is_automated() or _visti_prima.has(id):
+		return
+	# (il file si allunga subito, ma la scelta di questa partita guarda solo le partite prima)
+	var tutti := _leggi_visti_prima()
+	tutti[id] = true
+	var f := FileAccess.open(VISTI_PRIMA, FileAccess.WRITE)
+	if f:
+		f.store_string(JSON.stringify(tutti.keys().map(func(k): return String(k))))
 
 
 ## Foto, album e pausa fermano il gioco: riprendendo, 10 s senza spaventi. Chi mostra qualcosa da leggere senza mettere in
@@ -336,7 +497,7 @@ func _notification(cosa: int) -> void:
 # --- Salvataggio ----------------------------------------------------------------------------
 
 func save_state() -> Dictionary:
-	return {"seme": seme_partita, "tempo": tempo, "visti": _in_testo(_visti), "progressi": _in_testo(_progressi),
+	return {"seme": seme_partita, "tempo": tempo, "mente": mente.save_state(), "visti": _in_testo(_visti), "progressi": _in_testo(_progressi),
 			"cartoline": _in_testo(_cartoline)}
 
 
@@ -348,12 +509,17 @@ func load_state(data: Dictionary) -> void:
 		_progressi.clear()
 		_cartoline.clear()
 		tempo = float(data.get("tempo", 0.0))
-	seme_partita = int(data.get("seme", seme_partita))
+		seme_partita = int(data.get("seme", seme_partita))
+		_nuova_mente()
+		mente.load_state(data.get("mente", {}))
+		_ultimo = tempo
 	for coppia in [[_visti, "visti"], [_progressi, "progressi"], [_cartoline, "cartoline"]]:
 		var d: Dictionary = data.get(coppia[1], {})
 		for k in d:
 			if not coppia[0].has(StringName(k)):
 				coppia[0][StringName(k)] = d[k]
+	for id in _visti:
+		mente.visti[id] = maxi(1, int(mente.visti.get(id, 0)))
 
 
 static func _in_testo(d: Dictionary) -> Dictionary:
@@ -365,7 +531,8 @@ static func _in_testo(d: Dictionary) -> Dictionary:
 
 func _su_ripartenza() -> void:
 	_silenzio = 0.0
-	_respiro = GRAZIA_MORTE
+	_colpi_vicini.clear()
+	mente.grazia()
 	_ritrovato()
 	if stato != Stato.COPIONE:
 		_metti(Stato.RESPIRO)

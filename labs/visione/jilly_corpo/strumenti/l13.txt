@@ -1,0 +1,8 @@
+modo=vivo scena=viso stato=statua uscita=q_bambola_a fase=0.60 tempo=3.0
+modo=vivo scena=viso stato=statua uscita=q_bambola_b fase=1.08 tempo=3.5
+modo=vivo scena=viso stato=finta uscita=q_finta_a fase=0.60 tempo=3.0
+modo=vivo scena=viso stato=finta uscita=q_finta_b fase=1.08 tempo=3.5
+modo=vivo scena=viso stato=curiosa uscita=q_viva_a fase=0.60 tempo=3.0
+modo=vivo scena=viso stato=curiosa uscita=q_viva_b fase=1.08 tempo=3.5
+modo=vivo scena=viso stato=curiosa sorriso=1 uscita=q_sorriso fase=0.30
+modo=vivo scena=viso stato=affamata uscita=q_affamata fase=0.12

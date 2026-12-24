@@ -28,6 +28,9 @@ var quality: int = Quality.HIGH:
 		RenderingServer.global_shader_parameter_set("water_quality", quality)
 		quality_changed.emit(quality)
 
+## La lingua dell'acqua: quello che il pelo dice di lei (LinguaAcqua).
+var lingua: LinguaAcqua
+
 ## Tempo comune dell'acqua, in secondi (ricomincia da zero ogni ora).
 var time := 0.0
 ## Se falso il tempo dell'acqua e' fermo (utile per screenshot identici).
@@ -65,6 +68,9 @@ const GLOBALS := [
 	["water_quality", RenderingServer.GLOBAL_VAR_TYPE_INT, 2],
 	["water_glow_tex", RenderingServer.GLOBAL_VAR_TYPE_SAMPLER2D, null],
 	["water_glow_count", RenderingServer.GLOBAL_VAR_TYPE_INT, 0],
+	["water_onde_tex", RenderingServer.GLOBAL_VAR_TYPE_SAMPLER3D, "res://addons/acqua/textures/onde_3d.png"],
+	["water_lei", RenderingServer.GLOBAL_VAR_TYPE_VEC4, Vector4(0, 0, 1.7, 0)],
+	["water_lei_stato", RenderingServer.GLOBAL_VAR_TYPE_VEC4, Vector4(0, 0, -1000, 0)],
 ]
 
 
@@ -105,9 +111,26 @@ func _enter_tree() -> void:
 	RenderingServer.global_shader_parameter_set("water_quality", quality)
 
 
+func _ready() -> void:
+	if Engine.is_editor_hint():
+		return
+	lingua = LinguaAcqua.new()
+	lingua.name = "Lingua"
+	add_child(lingua)
+	var gs := get_node_or_null("/root/GameState")
+	if gs and gs.has_signal("luci_cambiate"):
+		gs.connect("luci_cambiate", func(_f = null): rifai_riflessi(1.0))
+
+
 func _process(delta: float) -> void:
 	if time_running:
-		time = fmod(time + delta, TIME_ROLLOVER)
+		# il mare che trattiene il fiato (Nave.trattieni) ferma anche l'acqua di dentro
+		var nave := get_node_or_null("/root/Nave")
+		time = fmod(time + delta * (float(nave.ritmo) if nave else 1.0), TIME_ROLLOVER)
+	_giro_masse -= delta
+	if _giro_masse <= 0.0 and _bodies.size() > MAX_BODIES:
+		_giro_masse = 0.25
+		_scegli_masse()
 	RenderingServer.global_shader_parameter_set("water_time", time)
 	if _bodies_dirty:
 		_update_body_table()
@@ -123,12 +146,12 @@ func _process(delta: float) -> void:
 func register_body(body: Node) -> void:
 	if body not in _bodies:
 		_bodies.append(body)
-		_bodies_dirty = true
+		_scegli_masse()
 
 
 func unregister_body(body: Node) -> void:
 	_bodies.erase(body)
-	_bodies_dirty = true
+	_scegli_masse()
 
 
 func mark_bodies_dirty() -> void:
@@ -155,13 +178,45 @@ func is_underwater(world_pos: Vector3) -> bool:
 	return b != null and world_pos.y < b.get_surface_height(world_pos) and world_pos.y > b.bottom - 0.05
 
 
+var _scelte: Array[Node] = []
+var _giro_masse := 0.0
+
+
+## Le masse che gli shader vedono: tutte se ci stanno, se no le [constant MAX_BODIES] più vicine a chi guarda (quelle
+## nascoste per ultime). Restano nell'ordine in cui si sono registrate: dove due si sovrappongono vince sempre la stessa.
+func _scegli_masse() -> void:
+	_scelte.clear()
+	for b in _bodies:
+		if is_instance_valid(b):
+			_scelte.append(b)
+	_bodies_dirty = true
+	if _scelte.size() <= MAX_BODIES:
+		return
+	var cam: Camera3D = get_viewport().get_camera_3d() if get_viewport() else null
+	if cam == null:
+		_scelte.resize(MAX_BODIES)
+		return
+	var p := cam.global_position
+	var lontane := {}
+	for b in _scelte:
+		lontane[b] = distanza_massa(b, p) + (0.0 if b.is_visible_in_tree() else 1000.0)
+	var ordine := _scelte.duplicate()
+	ordine.sort_custom(func(x, y): return lontane[x] < lontane[y])
+	ordine.resize(MAX_BODIES)
+	_scelte = _scelte.filter(func(b): return b in ordine)
+
+
+## Quanti metri ci sono da [param p] alla massa d'acqua [param b] (0 sopra il suo pelo).
+static func distanza_massa(b: Node, p: Vector3) -> float:
+	var r: Rect2 = b.get_rect()
+	return p.distance_to(Vector3(clampf(p.x, r.position.x, r.end.x), clampf(p.y, b.bottom, b.level),
+			clampf(p.z, r.position.y, r.end.y)))
+
+
 func _update_body_table() -> void:
 	_bodies_dirty = false
 	var count := 0
-	for b in _bodies:
-		if count >= MAX_BODIES:
-			push_warning("WaterManager: troppe masse d'acqua, massimo %d" % MAX_BODIES)
-			break
+	for b in _scelte:
 		if not is_instance_valid(b):
 			continue
 		var rows: Array = b.get_shader_rows()
@@ -205,15 +260,55 @@ func _glow_rows_for_light(l: Light3D) -> Array:
 	var p := l.global_position
 	var c := l.light_color * l.light_energy * float(l.get_meta("water_glow_strength", 2.0))
 	var r: float = l.get("omni_range") if "omni_range" in l else 5.0
+	# la portata negativa dice agli shader che è la luce di lei
+	if l.has_meta("water_glow_lei"):
+		r = -r
 	return [Color(p.x, p.y, p.z, float(l.get_meta("water_glow_radius", 5.0))), Color(c.r, c.g, c.b, r)]
+
+
+## Le luci immerse sono al massimo [constant MAX_GLOWS]: prima quella di lei, poi le accese più vicine.
+func _ordina_luci() -> void:
+	var cam: Camera3D = get_viewport().get_camera_3d() if get_viewport() else null
+	_glows = _glows.filter(func(g): return is_instance_valid(g))
+	if cam == null:
+		return
+	var p := cam.global_position
+	var d := {}
+	for g in _glows:
+		d[g] = -1.0 if g.has_meta("water_glow_lei") else g.global_position.distance_to(p)
+	_glows.sort_custom(func(x, y): return d[x] < d[y])
+
+
+## Le luci sono cambiate: fra [param attesa] secondi le vasche vicine rifanno la loro cubemap, una alla volta, così
+## l'acqua non riflette lampade spente.
+func rifai_riflessi(attesa := 0.0) -> void:
+	_giro_riflessi += 1
+	var mio := _giro_riflessi
+	if attesa > 0.0:
+		await get_tree().create_timer(attesa, false).timeout
+	var cam: Camera3D = get_viewport().get_camera_3d() if get_viewport() else null
+	if cam == null or DisplayServer.get_name() == "headless":
+		return
+	for b in _scelte.duplicate():
+		if mio != _giro_riflessi:
+			return
+		if is_instance_valid(b) and b.has_method("rifai_riflessi") and b.is_visible_in_tree() \
+				and is_instance_valid(cam) and distanza_massa(b, cam.global_position) < 30.0:
+			await b.rifai_riflessi()
+
+
+var _giro_riflessi := 0
 
 
 func _update_glow_table() -> void:
 	var count := 0
+	if _glows.size() > MAX_GLOWS and Engine.get_process_frames() % 15 == 0:
+		_ordina_luci()
 	for g in _glows:
 		if count >= MAX_GLOWS:
 			break
-		if not is_instance_valid(g) or not g.is_visible_in_tree():
+		# (al cambio di scena una luce può essere già fuori dall'albero: la sua posizione non esiste più)
+		if not is_instance_valid(g) or not g.is_inside_tree() or not g.is_visible_in_tree():
 			continue
 		var rows: Array = g.get_glow_rows() if g.has_method("get_glow_rows") else _glow_rows_for_light(g)
 		_glow_img.set_pixel(count * 2, 0, rows[0])
