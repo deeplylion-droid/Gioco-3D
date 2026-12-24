@@ -18,9 +18,8 @@ func _ready() -> void:
 
 func _run() -> void:
 	var t0 := Time.get_ticks_msec()
-	var lut: ImageTexture3D = Grafica.crea_lut(0)
+	var fette: Array[Image] = Grafica.fette_lut(0)
 	print("LUT costruita in %d ms" % (Time.get_ticks_msec() - t0))
-	var fette := lut.get_data()
 	var peggio := 0.0
 	for v in LIVELLI:
 		var c := _leggi(fette, v / 255.0) * 255.0
@@ -28,7 +27,7 @@ func _run() -> void:
 	_controlla(peggio <= 0.6, "LUT neutra riletta al centro del texel: errore massimo %.2f livelli" % peggio)
 	_controlla(_leggi(fette, 0.0) * 255.0 <= 2.1, "il nero puro resta nero (%.1f su 255)" % (_leggi(fette, 0.0) * 255.0))
 	for g in range(1, Grafica.GRADING.size()):
-		var f: Array[Image] = (Grafica.crea_lut(g) as ImageTexture3D).get_data()
+		var f: Array[Image] = Grafica.fette_lut(g)
 		var prima := -1.0
 		var cala := false
 		for v in range(0, 256):
@@ -37,7 +36,7 @@ func _run() -> void:
 			prima = y
 		_controlla(not cala, "%s: la curva dei grigi non scende mai" % Grafica.GRADING[g])
 	if DisplayServer.get_name() != "headless":
-		await _nel_motore(lut)
+		await _nel_motore(Grafica.crea_lut(0))
 	print("RISULTATO: %d controlli ok, %d falliti" % [_ok, _no])
 	get_tree().quit(0 if _no == 0 else 1)
 

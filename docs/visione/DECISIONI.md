@@ -69,10 +69,71 @@ settimo letto nei camerini, il posto vuoto in platea, il cerchio aperto del fina
     obbligatorio; mai una chiave; nel finale compaiono tutti insieme. Se leggi con l'acqua di lei, legge anche lei.
 23. **Le due righe sui muri:** la mano dei bambini a 85 cm porta sempre dalla parte giusta; dal raccordo in poi ce n'è una a 2,30 m. Mai spiegate.
 
-## Quanto, e quando
-- **Il valore predefinito è il silenzio.** Ogni zona ha una scena madre, una cartolina, un riposo. Se una zona ha tre scene madri, due si tolgono.
+24. **L'apertura è una nascita, e ogni cosa che ti spaventa nei primi dieci minuti è una gentilezza:** un nastro d'acqua ti tiene per mano, un
+    televisore acceso ti fa compagnia, il bagnino ti soffia in bocca, le tue scarpe aspettano in fondo a una fila di sei paia piccole. Mai detto.
+25. **La traversata** (minuto 9): il mare copre la cupola, lei ci passa sopra e suona il vetro, la bambola viene girata verso di te. Una volta sola, mai
+    citata. L'occhio nella cupola è un'altra cosa: si vede una volta sola, al portone (squadra sala).
+26. **Nell'acqua succede prima:** il riflesso la mostra mentre esce, tre secondi e mezzo in anticipo. L'ultimo riflesso del gioco mostra il settimo
+    posto, occupato da te.
+27. **Canta dal primo secondo**, sotto la pioggia, impossibile da sentire finché la pioggia non tace.
+28. **Una luna per ogni notte** in cui il giocatore è stato via davvero; una sola è rosa.
+29. **I tuoi primi passi** (`reparti/tecnica.md`, 4): in cima alla scala delle pompe, nel corridoio del personale, un piccolo monitor staccato dalla
+    corrente fa vedere la sala di quando ci sei entrato, con i tuoi passi e i tuoi sguardi veri; lei si muove solo negli scatti in cui le davi le spalle, e
+    ti raddrizza la cinghia dello zaino. È il raccolto di CAM 3 (che è la semina, in diretta). Lo fa **tecnica** (registratore e nastro), il corpo è di mani,
+    le otto pose sono di jilly-corpo. Chi non le ha mai dato le spalle trova solo neve.
+
+## Chi monta le scene di più squadre
+| Scena | La monta | Consegnano i pezzi |
+|---|---|---|
+| Risveglio e squalo | apertura (`risveglio_squalo.gd`) | bambini-squalo (GLB, JSON), mani, post-camera, interni, audio |
+| Traversata | apertura | atmosfera, luce, sala, audio, bambini-squalo |
+| Soglia della sala | sala | apertura, luce, atmosfera |
+| Presa e morte | jilly-mente (`morte_lei.gd`); regista per la ripartenza | mani, post-camera, jilly-corpo, audio, interfaccia |
+| Finale coi bambini | tunnel | bambini-squalo, post-camera, mani, materiali (pastello bianco), audio |
+
+## Quanto, e quando (il biglietto d'ingresso)
+Il rischio più grosso siamo noi: 28 documenti, trecento idee belle una per una. Insieme sarebbero l'errore di Requiem («prova a fare un po' troppo»).
+- **Il valore predefinito è il silenzio.** Ogni zona ha **una** scena madre, una cartolina, un riposo. Chi ne ha tre, due le toglie.
+- **Prima build (0.7.0): i primi ventun minuti perfetti** (menu, spot, risveglio, interni, sala, piscina, sala pompe) più tutto quello che ripara il gioco
+  intero (LUT, luce, silenzio, getto, sua luce nell'acqua, morti, faccia di lei). Le altre zone entrano quando passano la griglia, non prima.
+- **Build delle due ore (0.8.0):** tutte le zone nuove insieme.
+- **Tre segnali alla volta, mai di più,** per dire dov'è lei: uno nel mondo (la lampada riflessa che torna intera, col rosa), uno nell'orecchio (il canto
+  che muore, il silenzio), uno addosso (la tanica che batte). Le gocce sugli occhi restano, ma mai insieme alla tanica accesa. Tutto il resto (polso,
+  costole della cupola, fili che battono, lampade sfasate) vive in **un posto solo** ciascuno, scritto nel documento della zona. Niente pulci di mare.
+- **I ritratti del giocatore, cinque gradini, ognuno con un mezzo diverso:** l'occhio (la cornea del menu), la diretta (CAM 3), il nastro (i tuoi primi
+  passi), la fotografia (la foto ricordo), il disegno (il foglio finale). (Più gli otto fogli dell'agnellino nel deposito, che sono l'enigma.) Nessun altro.
+- **Un finale solo.** Schianto del portello, nero. Sulle pareti bagnate compaiono tutti i disegni bianchi. Il foglio che ti porgono. Il girotondo col posto
+  aperto. La lanterna si spegne, una mano di lana prende la tua sinistra. Nero. *Clic*: il lumino, turchese. Tre secondi. Poi, piano, diventa **rosa**, e nella
+  sua luce si vede che le mani che ti tengono sono due. La settima nota, a bocca chiusa. Titolo. È l'ultima immagine e l'ultimo suono: niente altro.
+  **Il settimo posto occupato da te nel riflesso** sta nel menu dopo la fine: sopra l'acqua sei bambini e un posto vuoto, nel riflesso siete in sette.
+- **Tetti** (li conta il diario di regia): la stessa carica nella fuga 2 volte di fila; urlo in faccia 2 più il tunnel; enigmi risolti copiando un foglio 2;
+  «colpisci e si apre» 8 in quattro famiglie; zone di nascondino 1 obbligata più il deposito; una regola nuova ogni 10 minuti.
+- **Una regola si vede in dieci secondi:** è lei che la subisce davanti a te (le dita che si fermano dove comincia l'asciutto).
+- **Entro il minuto 12 lei si è mossa.** Se il giocatore è lento, succede la versione piccola.
 - Lei intera si vede meno di quattro minuti prima dell'atto IV. Le facce aperte dei bambini meno di due secondi l'una.
-- Prima build (0.7.0): menu, apertura, zone che esistono, sistemi, personaggi. Build delle due ore: tutte le zone nuove insieme.
+
+## Le regole tecniche che valgono per tutti (da `reparti/tecnica.md`)
+Il gioco oggi pesa più della scheda dell'autore (4 GB): la sala ne occupa 4.062 MB e una morte ne aggiunge 645. **Prima si toglie, poi si aggiunge.**
+- **Nessuno modifica la scena di un altro: si usa `Innesti`.** Un file `res://innesti/<zona>/<ordine>_<squadra>_<cosa>.tscn`, e la zona lo monta da sola in
+  fondo al suo `_ready` (`Innesti.monta(self, &"sala")`). Da F9 si accende e si spegne. Si trovano da sole anche `tests/squadre/<squadra>/test_*.gd`,
+  `riscaldamento/<squadra>/*.tres` (un campione per ogni materiale fatto da codice), `lingue/<squadra>.csv`, `docs/visione/bilanci/<zona>.json`.
+- **Rimbalzo (VoxelGI): griglia 64 nelle stanze, 128 in una zona sola per volta, mai 256.** Si ricuoce una volta sola, con luce, materiali e tecnica insieme.
+  Nessuno cuoce per conto suo.
+- **Al massimo due luci mobili con ombra** in vista; al massimo 28 luci per volume di rimbalzo; ogni luce ha `distance_fade`.
+- **A gioco avviato non si accendono funzioni di un materiale** (emissione, trasparenza, rilievo): si porta il numero a zero. Mai cambiare MSAA, rimbalzo, SSR.
+- `find_children` e `get_nodes_in_group` mai in `_process` o `_physics_process`. `SubViewport` spenti o `UPDATE_ONCE`, con l'atlante d'ombra a 0. Decal
+  fino a 512 px. Oggetti a 1024, muri e pavimenti dalla biblioteca di materiali.
+- **Triangoli:** fino a 40 cm 2.000; fino a un metro 6.000; oltre 15.000; chi recita 80.000.
+- **Strati 3D:** 2 lancia; 11 doppio di lei nell'acqua; 12 monitor; 13 macchina fotografica; 14 fosfene; 15-20 già presi. Fisica 10: raggi dell'audio.
+  Livelli a schermo: Lente 45, HUD 60, dissolvenza 120. Nessun altro `CanvasLayer` a schermo intero, nessuno scrive su `player.camera` (solo `RegiaCamera`).
+- **I tetti per zona** (millisecondi, luci, disegni, triangoli, memoria) stanno in `tecnica.md`, 3.10. **La borsa dei megabyte** nel pacchetto: fiume e
+  rapide 75; show, due parti, 40; tecnici e tessera 35; infermeria e pozze 35; interni 30; bambini 25; torre 25; menu e apertura 20; mani 15; audio 14;
+  tunnel e stazione 10; meccaniche 6; Jilly 6; luce 5; sala 4; acqua 3; interfaccia 1; regista e atmosfera 1. Chi sfora cede qualcosa di suo.
+- Ogni consegna dice quanti MB, luci e disegni entrano e quali escono. **Una vista illeggibile non esce, come non esce un oggetto sospeso.**
+
+## Il metro: la griglia
+Trenta domande sì/no in `docs/visione/reparti/ricerca.md`, 3.1. Oggi il gioco risponde sì a 4. Una zona è pronta a 8 su 10 con tutte le eliminatorie sì.
+Ogni consegna dice quali no ha fatto diventare sì. La tiene la squadra collaudo, che non costruisce niente.
 
 ## Doppioni e conflitti risolti
 - «Adesso conta lei» (deposito): **nascondino coi ripari**, non «un due tre stella», che è di altri giochi. Mentre conta ti sposti da un riparo

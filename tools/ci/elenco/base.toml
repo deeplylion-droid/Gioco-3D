@@ -90,7 +90,7 @@ file = "test_menu.gd"
 nome = "La LUT dei colori non si mangia il nero (test neutro, resta per sempre)"
 file = "test_lut_neutra.gd"
 fps = 0
-# senza schermo una texture 3D non si rilegge (get_data vuoto): il test vuole il renderer vero
+# col renderer vero passa anche per il motore, con la rampa 2..48
 vulkan = true
 vietato = ["SCRIPT ERROR"]
 
@@ -809,3 +809,11 @@ grep -E "RISULTATO" /tmp/sonda_attesa.log /tmp/sonda_partenze.log || true
 test $a -eq 0 && test $b -eq 0
 python3 tools/sonda/sonda_load_controllo.py /tmp/sonda_attesa.log /tmp/sonda_partenze.log
 '''
+
+[[test]]
+nome = "La finitura: i gradi, la Lente e le gocce"
+file = "test_finitura.gd"
+
+[[test]]
+nome = "Banco luci, cuore di lei, ruoli delle luci"
+file = "test_regia_luce.gd"
