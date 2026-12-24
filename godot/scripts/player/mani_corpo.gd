@@ -24,8 +24,8 @@ const MAT := "res://assets/models/corpo/"
 const IMPUGNATURA := Vector3(0.0028, -0.235, 0.49)
 ## Le posizioni della lancia: dove sta l'impugnatura rispetto alla camera e di quanto è girata (gradi: giù, a sinistra, sul fianco).
 const POSTI := {
-	Lancia.RIPOSO: [Vector3(0.205, -0.205, -0.45), Vector3(-26.0, 24.0, 20.0)],
-	Lancia.CORSA: [Vector3(0.150, -0.235, -0.40), Vector3(24.0, 52.0, 26.0)],
+	Lancia.RIPOSO: [Vector3(0.236, -0.244, -0.46), Vector3(-27.0, 22.0, 17.0)],
+	Lancia.CORSA: [Vector3(0.215, -0.305, -0.45), Vector3(-16.0, 56.0, 10.0)],
 	Lancia.UNA_MANO: [Vector3(0.300, -0.300, -0.42), Vector3(-34.0, 10.0, 26.0)],
 	Lancia.APPESA: [Vector3(0.420, -0.620, -0.05), Vector3(-70.0, 0.0, 30.0)],
 }
@@ -38,11 +38,16 @@ const SEGNO_RIPOSO := 0.04
 static var attivo := true
 @export var lancia_a_riposo := true
 @export var segno := true
+## L'ombra del corpo intero: una lampada alle spalle e il corridoio davanti lo occupi tu.
+@export var ombra_corpo := true
 @export var tempo_riposo := 1.2
 @export var tempo_ozio := 12.0
 
 var player: Player
 var pack: WaterPack
+var gesti: GestiMani
+var ombra: CorpoOmbra
+var camera_corpo: CameraCorpo
 var braccia: Array[BraccioMano] = []
 var guide: Array[GuidaMano] = []
 var materiali: Array[ShaderMaterial] = []
@@ -91,6 +96,12 @@ func _ready() -> void:
 	while n and not (n is Player):
 		n = n.get_parent()
 	player = n as Player
+	gesti = GestiMani.new(self)
+	gesti.name = "Gesti"
+	add_child(gesti)
+	camera_corpo = CameraCorpo.new(self)
+	camera_corpo.name = "CameraCorpo"
+	add_child(camera_corpo)
 	for k in Lancia.values():
 		_peso[k] = 1.0 if k == Lancia.MIRA else 0.0
 	_fai_materiali()
@@ -137,6 +148,21 @@ func _aggancia() -> void:
 	_guanto_vecchio(false)
 	if player.has_signal(&"landed"):
 		player.landed.connect(_atterra)
+	_cerca_risveglio.call_deferred()
+	if ombra_corpo and attivo and ResourceLoader.exists(CorpoOmbra.MODELLO):
+		ombra = CorpoOmbra.new()
+		ombra.name = "CorpoOmbra"
+		ombra.segue = player
+		ombra.top_level = true
+		player.add_child.call_deferred(ombra)
+
+
+## Se il livello comincia con lo squalo, le mani recitano con lui.
+func _cerca_risveglio() -> void:
+	if not is_inside_tree():
+		return
+	for n in get_tree().root.find_children("RisveglioSqualo", "RisveglioSqualo", true, false):
+		add_child(ManiRisveglio.new(self, n as RisveglioSqualo))
 
 
 ## Il guanto fuso sull'impugnatura (0.6.1) si vede solo con Corpo.attivo = false.

@@ -41,8 +41,14 @@ func vai(dove: Variant, posa_: StringName = &"tesa", durata := 0.35, locale := f
 	if dove is Callable:
 		_meta = dove
 	elif dove is Node3D:
-		var n := dove as Node3D
-		_meta = func() -> Transform3D: return n.global_transform.orthonormalized() if is_instance_valid(n) else Transform3D.IDENTITY
+		# (per numero e non per riferimento: una lambda che tiene un nodo liberato scrive un errore a ogni fotogramma)
+		var chi := (dove as Node3D).get_instance_id()
+		var ultima: Array[Transform3D] = [(dove as Node3D).global_transform.orthonormalized()]
+		_meta = func() -> Transform3D:
+			var n := instance_from_id(chi) as Node3D
+			if n and n.is_inside_tree():
+				ultima[0] = n.global_transform.orthonormalized()
+			return ultima[0]
 	else:
 		var t: Transform3D = dove
 		_meta = func() -> Transform3D: return t

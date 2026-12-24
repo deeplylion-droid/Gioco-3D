@@ -16,8 +16,9 @@ func _ready() -> void:
 	_run.call_deferred()
 
 
+## I fotogrammi sono contati a 60 al secondo: con --fixed-fps 12 se ne aspetta un quinto (llvmpipe è lento).
 func _frames(n: int) -> void:
-	for i in n:
+	for i in maxi(2, int(ceil(n * float(Engine.get_meta(&"passo_scatti", 1.0))))):
 		await get_tree().process_frame
 
 
@@ -31,6 +32,8 @@ func _run() -> void:
 	var a := OS.get_cmdline_user_args()
 	cart = a[1]
 	DirAccess.make_dir_recursive_absolute(cart)
+	if OS.get_environment("SCATTI_FPS") != "":
+		Engine.set_meta(&"passo_scatti", float(OS.get_environment("SCATTI_FPS")) / 60.0)
 	Game.pause_on_focus_loss = false
 	GameState.save_to_disk = false
 	Grafica.salva_su_disco = false
@@ -39,17 +42,18 @@ func _run() -> void:
 		Grafica.applica_preset(a[4] if a.size() > 4 else "alto")
 		get_tree().change_scene_to_file(LEVEL if a[3] == "livello" else a[3])
 	else:
-		Grafica.applica_preset("basso")
+		Grafica.applica_preset(OS.get_environment("PRESET") if OS.get_environment("PRESET") != "" else "basso")
 		_stanza()
 	print("T caricata ", Time.get_ticks_msec())
 	await _frames(12)
 	print("T dodici fotogrammi ", Time.get_ticks_msec())
 	p = GameState.player
 	for i in 200:
-		if p and p.input_enabled:
+		if p:
 			break
 		await get_tree().process_frame
 		p = GameState.player
+	p.input_enabled = true
 	var hud := p.get_node_or_null(^"HUD")
 	if hud:
 		hud.visible = false
@@ -104,6 +108,45 @@ func _run() -> void:
 				p.teleport(Vector3(q[0], q[1], q[2]), 0.0, 0.0)
 				p.look_at_point(Vector3(q[3], q[4], q[5]))
 				await _frames(20)
+			"tecnici":
+				var look := get_tree().current_scene.find_child("LuciTecnici", true, false) as LookTecnici
+				if look:
+					look.imposta_stato(LookTecnici.Stato.BLACKOUT if v[1] == "blackout" else LookTecnici.Stato.PRIMA_DEL_RISVEGLIO)
+			"ombra":
+				# una lampada bassa alle spalle: l'ombra del corpo davanti
+				_luci("buio")
+				c.ombra.segue = p
+				c.ombra.solo_ombra = true
+				var o := OmniLight3D.new()
+				o.add_to_group(&"luce_prova")
+				o.light_color = Color(1.0, 0.25, 0.12)
+				o.light_energy = 9.0
+				o.omni_range = 12.0
+				o.shadow_enabled = true
+				get_tree().current_scene.add_child(o)
+				o.global_position = p.global_position + p.get_aim_basis() * Vector3(0.35, 0.0, 1.5) + Vector3.UP * 2.3
+				p.pitch = -0.42
+				if v.size() > 1:
+					Input.action_press("move_forward")
+				await _frames(24)
+				await _scatto(nome)
+				Input.action_release("move_forward")
+			"fuori":
+				c.ombra.segue = null
+				c.ombra.global_position = Vector3(0, 0, 1.0)
+				c.ombra.solo_ombra = false
+				c.ombra.posa(StringName(v[1]), float(v[2]) if v.size() > 2 else 0.5)
+				var q3 := Camera3D.new()
+				q3.fov = 38.0
+				q3.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
+				add_child(q3)
+				q3.global_position = c.ombra.global_position + Vector3(1.5, 1.4, -2.9)
+				q3.look_at(c.ombra.global_position + Vector3.UP * 0.9)
+				q3.make_current()
+				await _frames(6)
+				await _scatto(nome)
+				p.camera.make_current()
+				q3.queue_free()
 			"ferma":
 				c.lancia(Corpo.Lancia.AUTO)
 				await _frames(100)
