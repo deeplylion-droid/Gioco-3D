@@ -64,6 +64,8 @@ func _ready() -> void:
 		Grafica.valori["qualita_provata"] = false
 	# Contatore delle prestazioni (F3), spento all'avvio.
 	add_child(load("res://scripts/ui/fps_counter.gd").new())
+	# Il suono della scelta che si sposta e l'accento ottone o rosso, per ogni schermata.
+	add_child.call_deferred(load("res://scripts/ui/stile/interfaccia.gd").new())
 	# Aberrazione cromatica più leggera di quella dell'addon (frange colorate ai bordi).
 	var post := Grafica.get_node_or_null(^"PostProcessing")
 	if post and post.get_child_count() > 0 and post.get_child(0) is CanvasItem:
