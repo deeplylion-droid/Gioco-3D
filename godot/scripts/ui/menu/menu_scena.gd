@@ -23,7 +23,7 @@ const ROSA := Color(1.0, 0.16, 0.46)
 const ENERGIA_MARE := 1.0
 const MED := "res://assets/models/medusa/"
 const CATALOGO := preload("res://addons/audio/catalogo.gd")
-const FACCINA := "res://assets/menu/vetro_faccina.png"
+const FACCINA := "res://assets/menu/vetro/faccina.png"
 ## Dove sta il vetro nelle pose degli oblò (LeiOblo.OBLO): davanti alla sua origine e sopra.
 const FARETTO := 18.0
 const OCCHIO_LONTANO := 2.4
@@ -78,6 +78,8 @@ var sguardo := 0.0
 var qualcuno_arriva := false
 var lampi := 0
 var tentacoli: MenuTentacoli
+## Quante bussate hanno suonato (per i test).
+var suonati := 0
 
 var acqua: WaterBody
 var sotto: UnderwaterEffect
@@ -88,11 +90,12 @@ var _logo_mat: ShaderMaterial
 var _fasci: Array[ShaderMaterial] = []
 var _pulviscolo: ShaderMaterial
 var _t := 0.0
-var vivo: CorpoVivo
+var vivo: CorpoLei
 var _accesa := false
 var _faretto_occhio: SpotLight3D
 var _posto := Transform3D.IDENTITY
 var _luce_vetro: OmniLight3D
+var _luce_cupola: OmniLight3D
 var _al_vetro := false
 var _occhio_mat: ShaderMaterial
 ## Quando è al vetro: quanto sta a destra del suo posto e quanto è scivolata giù (m). Il posto si rifà a ogni fotogramma,
@@ -216,12 +219,25 @@ func _luci() -> void:
 	# un filo di luce sul solo occhio, largo quanto l'occhio
 	_faretto_occhio = _faro("SoloOcchio", Vector3(0.5, 5.35, 6.0), Vector3(0, 5.11, 0.2), Color(1.0, 0.93, 0.95), FARETTO, 8.0, 2.4, 0.0)
 	_faretto_occhio.shadow_enabled = false
+	# senza nebbia (preset basso) il fascio non si vede e la cupola sparirebbe: una luce fredda sulle travi
+	_luce_cupola = OmniLight3D.new()
+	_luce_cupola.name = "LuceCupola"
+	_luce_cupola.position = Vector3(1.5, 14.5, -5.0)
+	_luce_cupola.light_color = Color(0.50, 0.68, 1.0)
+	_luce_cupola.light_energy = 36.0
+	_luce_cupola.omni_range = 15.0
+	_luce_cupola.light_volumetric_fog_energy = 0.0
+	add_child(_luce_cupola)
+	if tempesta:
+		tempesta.energia_lampo = 1.5
+		if tempesta.luce:
+			tempesta.luce.light_volumetric_fog_energy = 0.35      # il lampo sta dietro di lei, non nell'aria davanti
 	_luce_vetro = OmniLight3D.new()
 	_luce_vetro.name = "LuceAlVetro"
 	_luce_vetro.light_color = Color(1.0, 0.35, 0.6)
 	_luce_vetro.light_energy = 0.30
 	_luce_vetro.light_size = 0.1
-	_luce_vetro.light_specular = 0.12
+	_luce_vetro.light_specular = 0.0
 	_luce_vetro.omni_range = 4.0
 	_luce_vetro.light_volumetric_fog_energy = 0.0
 	_luce_vetro.visible = false
@@ -286,9 +302,10 @@ func _vene_di_lei() -> void:
 		return
 	_posto = statua.global_transform
 	statua.idle_channel_light = MenuRegia.CAMPANA_SPENTA
-	# lo stesso corpo di tutto il gioco (CorpoVivo): sul piedistallo è una bambola, con l'acqua addosso è viva
+	# lo stesso corpo di tutto il gioco (CorpoLei): sul piedistallo è una bambola, con l'acqua addosso è viva
 	vivo = statua.vivo
 	if vivo:
+		vivo.segue_umore = false      # (qui la regia è del titolo, non della sua mente)
 		vivo.stato(&"bambola", 0.01)
 		vivo.mette(&"luce", 0.0, 0.01)
 	var ten := _materiale_tentacoli()
@@ -302,6 +319,11 @@ func _vene_di_lei() -> void:
 				mi.set_surface_override_material(s, ten)
 			elif orig and orig.resource_name == "M_occhio_bulbo":
 				mi.set_surface_override_material(s, _occhio_mat)
+			elif String(mi.name) == "Medusa_Interno" and mi.get_active_material(s) is BaseMaterial3D:
+				# la struttura arancione nella campana vinceva sul viso
+				var interno := mi.get_active_material(s).duplicate() as BaseMaterial3D
+				interno.emission_energy_multiplier = minf(interno.emission_energy_multiplier, 0.14)
+				mi.set_surface_override_material(s, interno)
 	var sks := statua.get_model_instance().find_children("*", "Skeleton3D", true, false)
 	if not sks.is_empty():
 		tentacoli = MenuTentacoli.new()
@@ -339,6 +361,7 @@ func _sotto_la_camera() -> void:
 	var m := _post()
 	m.set_shader_parameter(&"distanza_vetro", VETRO)
 	m.set_shader_parameter(&"menisco", MENISCO)
+	m.set_shader_parameter(&"rifrazione_vetro", 1.0)      # (la fa vetro_gocce, con la campana dentro)
 	m.set_shader_parameter(&"filo_colore", Vector3(0.9, 0.20, 0.46))
 
 
@@ -427,6 +450,7 @@ func aggiorna(delta: float) -> void:
 		m.set_shader_parameter(&"sale", sale)
 		m.set_shader_parameter(&"vita", vita)
 	_lei(gradi)
+	_luce_cupola.visible = int(Grafica.valore("nebbia")) == 0
 	var lampo := tempesta.intensita if tempesta else 0.0
 	for m in _fasci:
 		m.set_shader_parameter(&"pelo", livello)
@@ -499,7 +523,7 @@ func _dirigi(delta: float) -> void:
 		_colpo_di_nave = true
 		scossa(0.7)
 		Nave.spinta(0.5, 0.8)
-		_suona(&"nave_colpo_lontano", -4.0)
+		suona(&"nave_colpo_lontano", -4.0)
 
 
 ## Lei, ogni fotogramma: i tentacoli sott'acqua, l'occhio, la palpebra (del copione o del peso, quando la nave sbanda).
@@ -525,7 +549,7 @@ func _su_evento(nome: StringName) -> void:
 	match nome:
 		&"quasi":
 			scossa(0.6)
-			_suona(&"nave_colpo_lontano", -8.0)
+			suona(&"nave_colpo_lontano", -8.0)
 		&"lampo_vuoto":
 			_nel_lampo(func(): statua.visible = _al_vetro or not regia.piedistallo_vuoto())
 		&"spunta":
@@ -628,17 +652,29 @@ func _bussa() -> void:
 		get_tree().create_timer(t).timeout.connect(func():
 			if regia.fase == MenuRegia.Fase.VETRO:
 				scossa(0.9)
-				_suona(&"tre_colpi", 0.0))
+				suona(&"tre_colpi", 0.0))
 
 
 func scossa(quanto: float) -> void:
 	_scossa = maxf(_scossa, quanto)
 
 
-func _suona(nome: StringName, db: float) -> void:
+func suona(nome: StringName, db: float) -> void:
 	var audio := get_node_or_null(^"/root/Audio")
 	if audio and CATALOGO.SUONI.has(nome):
 		audio.call(&"suona", nome, null, db)
+		return
+	# lo stesso file del finale (FinaleCulla._suona), finché non è nel catalogo
+	var mio := "res://audio/finale/%s.ogg" % nome
+	if audio and ResourceLoader.exists(mio):
+		var p := AudioStreamPlayer.new()
+		p.stream = load(mio)
+		p.volume_db = db + (-4.0)
+		p.bus = &"Effetti" if AudioServer.get_bus_index(&"Effetti") >= 0 else &"Master"
+		p.finished.connect(p.queue_free)
+		add_child(p)
+		p.play()
+		suonati += 1
 
 
 func _su_lampo(_forza: float) -> void:

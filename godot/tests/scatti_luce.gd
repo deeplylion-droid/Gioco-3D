@@ -9,7 +9,9 @@ extends Node
 ##   (yaw 0 guarda verso -z, gradi).
 ## stati: viva, morta (dopo il risveglio), lampo (la tempesta ferma al colmo), lei (la sua luce nel punto "lei" della vista),
 ##   riempimento (tutte le luci spente: deve bocciare). preset: basso, medio, alto (di serie), ultra; più d'uno con la virgola.
-## modo: nuova (di serie), ieri (RegiaLuce spenta), o tutte e due. fermi=N: fotogrammi di attesa per vista (14).
+## modo: nuova (di serie), ieri (RegiaLuce spenta), o tutte e due. fermi=N: fotogrammi di attesa per vista
+## (14, non disegnati); disegni=N: quelli disegnati (6).
+## banco=<cartella>: la zona resta carica e si provano le luci dal vivo (vedi _banco).
 ## I file: <vista>_<stato>[_<preset>][_ieri].jpg
 
 const PARTI_SALA := preload("res://tests/collaudo/parti_sala.gd")
@@ -22,6 +24,7 @@ const PARTI := {
 	"acquari": ["Sala", "LuciSala", "Vasche", "Gioco/EnigmaAcquari"],
 }
 
+var o := {}
 var ps: RefCounted
 var radice: Node3D
 var giocatore: Player
@@ -42,7 +45,6 @@ func _process(_d: float) -> void:
 
 
 func _run() -> void:
-	var o := {}
 	for a in OS.get_cmdline_user_args().slice(1):
 		o[a.get_slice("=", 0)] = a.substr(a.find("=") + 1)
 	var zona: String = o.get("zona", "")
@@ -59,6 +61,8 @@ func _run() -> void:
 			(n as BambinoSfuggita).set_script(null))
 	var preset: PackedStringArray = String(o.get("preset", "alto")).split(",", false)
 	Grafica.applica_preset(preset[0])
+	# finché si carica e si aspetta non si disegna: sul renderer software un fotogramma della sala dura secondi
+	RenderingServer.render_loop_enabled = false
 	await _carica(zona, o.get("scena", ""), o.get("collaudo", ""))
 	cam = Camera3D.new()
 	cam.near = 0.05
@@ -67,6 +71,9 @@ func _run() -> void:
 	cam.fov = float(Grafica.valore("fov"))
 	for i in 30:
 		await get_tree().physics_frame
+	if o.has("banco"):
+		await _banco(o["banco"])
+		return
 	var viste := _viste(zona, o.get("viste", "tutte"))
 	var stati: PackedStringArray = String(o.get("stati", "")).split(",", false)
 	var n := 0
@@ -81,23 +88,61 @@ func _run() -> void:
 						continue
 					if st == "lei" and not v.has("lei"):
 						continue
-					_vai(v)
-					_stato(st, v)
-					# il tempo corre finché lampade e sfumate si assestano, poi va piano per lo scatto
-					Engine.time_scale = 12.0
-					for i in int(o.get("fermi", "14")):
-						await get_tree().process_frame
-					Engine.time_scale = 1.0
-					_fermi()
-					for i in 6:
-						await get_tree().process_frame
-					await RenderingServer.frame_post_draw
-					var file := "%s_%s%s%s.jpg" % [nome, st, "" if pr == "alto" else "_" + pr, "_ieri" if modo == "ieri" else ""]
-					get_viewport().get_texture().get_image().save_jpg(cartella.path_join(file), 0.92)
-					print("salvato ", file, "  zona luce «", RegiaLuce.zona, "» ", RegiaLuce.stato)
+					await scatta(nome, v, st, pr, modo, cartella)
 					n += 1
 	print("SCATTI: finito, %d" % n)
 	get_tree().quit()
+
+
+## Uno scatto: la vista [param v] nello stato [param st].
+func scatta(nome: String, v: Dictionary, st: String, pr := "alto", modo := "nuova", cartella := "/tmp") -> void:
+	_vai(v)
+	_stato(st, v)
+	# il tempo corre finché lampade e sfumate si assestano, poi va piano per lo scatto
+	Engine.time_scale = 12.0
+	for i in int(o.get("fermi", "14")):
+		await get_tree().process_frame
+	Engine.time_scale = 1.0
+	_fermi()
+	# (sei fotogrammi: la nebbia volumetrica e il rimbalzo si assestano)
+	RenderingServer.render_loop_enabled = true
+	for i in int(o.get("disegni", "6")):
+		await RenderingServer.frame_post_draw
+	RenderingServer.render_loop_enabled = false
+	var file := "%s_%s%s%s.jpg" % [nome, st, "" if pr == "alto" else "_" + pr, "_ieri" if modo == "ieri" else ""]
+	get_viewport().get_texture().get_image().save_jpg(cartella.path_join(file), 0.92)
+	print("salvato ", file, "  ", Time.get_ticks_msec() / 1000, " s  zona luce «", RegiaLuce.zona, "» ", RegiaLuce.stato)
+
+
+## Il banco: la zona resta carica (caricarla è la parte lunga) e si provano le luci dal vivo. Ogni volta che compare
+## <cartella del banco>/prova.gd si esegue la sua funzione fai(b), dove b è questo nodo (b.radice, b.vista("nome"),
+## await b.scatta(...)), e alla fine si scrive <cartella>/fatto. Uno script con dentro solo get_tree().quit() lo chiude.
+func _banco(dove: String) -> void:
+	DirAccess.make_dir_recursive_absolute(dove)
+	print("banco pronto ", Time.get_ticks_msec() / 1000, " s")
+	FileAccess.open(dove.path_join("fatto"), FileAccess.WRITE).store_string("pronto")
+	while true:
+		await get_tree().create_timer(0.25, true, false, true).timeout
+		var via := dove.path_join("prova.gd")
+		if not FileAccess.file_exists(via):
+			continue
+		var testo := FileAccess.get_file_as_string(via)
+		DirAccess.remove_absolute(via)
+		var sc := GDScript.new()
+		sc.source_code = testo
+		var esito := "errore nello script"
+		if sc.reload() == OK:
+			var n: Node = sc.new()
+			add_child(n)
+			await n.call(&"fai", self)
+			n.queue_free()
+			esito = "fatto"
+		print("banco ", esito)
+		FileAccess.open(dove.path_join("fatto"), FileAccess.WRITE).store_string(esito)
+
+
+func vista(nome: String) -> Dictionary:
+	return _viste("", nome)[nome]
 
 
 func _viste(zona: String, chieste: String) -> Dictionary:
@@ -134,7 +179,17 @@ func _stato(st: String, v: Dictionary) -> void:
 	LuceDiLei.vicinanza = 0.0
 	GameState.imposta_luci(GameState.Luci.BLACKOUT if st in ["morta", "lei"] or v.get("buio", false) else GameState.Luci.PRIMA_DEL_RISVEGLIO)
 	for t in get_tree().root.find_children("*", "Tempesta", true, false):
-		(t as Tempesta).ferma(1.0 if st == "lampo" else 0.0)
+		(t as Tempesta).ferma(1.0 if st == "lampo" else 0.0, TempestaNave.LUNA_NORD - 0.25, 0.8)
+	# il lampione su di lei, che nel gioco si accende uscendo dagli spogliatoi
+	for f in radice.find_children("*", "FlickerLight", true, false):
+		f.process_mode = Node.PROCESS_MODE_DISABLED
+	var lamp := radice.find_child("luce_lampione", true, false) as Light3D
+	if lamp:
+		lamp.light_energy = 6.0
+		lamp.visible = GameState.luci != GameState.Luci.BLACKOUT
+		var lei := radice.get_node_or_null(^"Vasca/Medusa") as Node3D
+		if lei:
+			lei.visible = lamp.visible
 	match st:
 		"lei":
 			_punto_lei = Vector3(v["lei"][0], v["lei"][1], v["lei"][2])
@@ -172,7 +227,9 @@ func _carica(zona: String, scena: String, collaudo: String) -> void:
 	if PARTI.has(zona):
 		ps = PARTI_SALA.new()
 		ps.raggio = 22.0
-		radice = await ps.carica(get_tree(), PARTI[zona])
+		# (tecnici e interni si caricano con le mesh accese: LookTecnici misura la sua zona su quelle visibili, e con le mesh
+		# spente restava senza il suo ambiente e senza rimbalzo)
+		radice = await ps.carica(get_tree(), PARTI[zona], ps.SALA, zona in ["sala", "acquari"])
 		giocatore = ps.giocatore
 		UnificaMateriali.unifica(radice)
 		if zona in ["sala", "acquari"]:

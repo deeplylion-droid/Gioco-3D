@@ -5,6 +5,7 @@ extends "res://tests/collaudo/scatti_firme.gd"
 
 func _run() -> void:
 	Game.pause_on_focus_loss = false
+	SqualoFiume.pose_a_contatto = true
 	Grafica.salva_su_disco = false
 	cartella = OS.get_cmdline_user_args()[1]
 	DirAccess.make_dir_recursive_absolute(cartella)

@@ -34,6 +34,9 @@ const SHADER_SCIA := preload("res://shaders/creature/scia_squalo.gdshader")
 ## alla chiusa. Per ognuna l'animazione e di quanto è girato rispetto al posto che gli danno (rad).
 const POSE := {&"in_piedi_spalle": [&"fiume_voltato", PI], &"in_piedi_fronte": [&"fiume_in_piedi", 0.0],
 		&"braccia_aperte": [&"fiume_braccia_aperte", 0.0], &"unghie_chiusa": [&"fiume_unghie", 0.0], &"mano": [&"fiume_mano", 0.0]}
+## Le pose che toccano qualcosa (la mano sul bordo, le unghie sulla chiusa) sono spente: negli scatti del 24 dicembre la mano resta
+## sospesa sopra la ciambella e le unghie non si leggono. Vero solo quando il collaudo le vede appoggiate.
+static var pose_a_contatto := false
 ## Dove cadono gli artigli della sinistra, nello spazio dello squalo (+Z avanti, y sopra il pelo): dal JSON ("mano").
 const ARTIGLI_MANO := Vector3(0.655, 0.376, 1.271)
 const ARTIGLI_CHIUSA := Vector3(0.589, 1.708, 0.999)
@@ -287,6 +290,9 @@ func posa(nome: StringName, dove := Transform3D.IDENTITY) -> bool:
 			return true      # (se ne va da solo: vedi _process)
 		_fine_posa()
 		return true
+	if not pose_a_contatto and nome in [&"mano", &"unghie_chiusa"]:
+		_fine_posa()
+		return false
 	if not POSE.has(nome) or _anim == null or not _anim.has_animation(POSE[nome][0]):
 		return false
 	_posa = nome

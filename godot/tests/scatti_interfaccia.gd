@@ -143,3 +143,26 @@ func _aiuti() -> void:
 		a.free()
 		await _frames(2)
 	cl.queue_free()
+
+
+func _polaroid() -> void:
+	for x in [[2, Vector2(0.5, 0.2), false, 0.0], [2, Vector2(-0.3, 0.1), false, 1.0], [12, Vector2(0.2, -0.4), false, 1.0],
+			[2, Vector2(0.4, 0.2), true, 0.0], [12, Vector2(-0.6, 0.2), true, 0.0], [16, Vector2(0.2, 0.0), true, 0.0]]:
+		var v: CanvasLayer = load("res://scripts/ui/photo_viewer.gd").new()
+		v.texture = PolaroidPhoto.texture_di(x[0])
+		add_child(v)
+		v.set_process(false)
+		v.posa(x[1], x[2], x[3])
+		await _frames(3)
+		await _scatta("pola_%02d_%s_%d" % [x[0], "retro" if x[2] else "fronte", int(x[3])])
+		get_tree().paused = false
+		v.free()
+	# la fine del capitolo, con dodici cerotti
+	GameState.tempo_gioco = 6432.0
+	GameState.morti_totali = 12
+	for i in [0, 1, 2, 4, 6, 8, 9, 11, 13]:
+		GameState.collect(&"polaroid", PolaroidPhoto.NOMI_RACCOLTA[i])
+	var r := RiepilogoCapitolo.mostra(self)
+	await _frames(60 * 8)
+	await _scatta("fine_12")
+	r.free()

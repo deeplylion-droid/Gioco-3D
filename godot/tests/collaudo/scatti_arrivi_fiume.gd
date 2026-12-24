@@ -4,6 +4,7 @@ extends "res://tests/collaudo/scatti_fiume_stupore.gd"
 
 
 func _nomi_extra() -> Dictionary:
+	SqualoFiume.pose_a_contatto = true
 	return {"mano": _mano, "spalle": _davanti.bind(0), "fronte": _davanti.bind(1), "braccia": _davanti.bind(2), "unghie": _unghie}
 
 

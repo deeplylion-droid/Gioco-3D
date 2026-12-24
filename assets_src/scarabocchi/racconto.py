@@ -637,10 +637,17 @@ FA = {'contrassegni': fai_contrassegni, 'bianchi': fai_bianchi, 'contorno': fai_
 def fai_soffitto():
     """Il foglio che si ripete (3,2 x 3,2 m): cento disegni bianchi, uno accanto all'altro, trent'anni di messaggi."""
     N = 2048
-    p = Pastello(N, N, 5151, mm=1.0)
-    p.k = 1
     rng = np.random.default_rng(5151)
-    presi = []
+    tela = np.zeros((N, N), np.float32)
+
+    def timbra(fn, x, y, r, gira, i):
+        # ognuno disegnato da solo, storto, e poi messo giù: dove si toccano resta il segno più forte (il foglio si ripete: gira intorno)
+        q = int(r * 2.5) // 2 * 2
+        p = Pastello(q, q, 6000 + i, mm=1.0)
+        fn(Foglio(p, q / 2, q / 2, r * 0.95, True, float(np.clip(r * 0.085, 6.0, 13.0))))
+        a = np.asarray(p.finisci().getchannel('A').rotate(gira, Image.BICUBIC), np.float32) * rng.uniform(0.55, 1.0)
+        ys, xs = (np.arange(q) + int(y) - q // 2) % N, (np.arange(q) + int(x) - q // 2) % N
+        tela[np.ix_(ys, xs)] = np.maximum(tela[np.ix_(ys, xs)], a)
 
     def stella(f):
         f.riga([(0.9 * (1 if i % 2 == 0 else 0.42) * math.sin(math.pi * i / 5), -0.9 * (1 if i % 2 == 0 else 0.42) * math.cos(math.pi * i / 5)) for i in range(11)], 'bianco')
@@ -665,21 +672,42 @@ def fai_soffitto():
         g = Foglio(f.p, f.cx, f.cy, f.r * 0.56, True, f.lw)
         fila(g, ALTEZZE, 0.45, -1.72, 1.74, 0.86)
 
+    def medusone(f):
+        # come la vedono loro: una campana, un occhio, le braccia che arrivano a tutti
+        f.riga(curva([(-0.62, -0.10), (-0.52, -0.62), (0.0, -0.88), (0.52, -0.62), (0.62, -0.10), (0.0, 0.02), (-0.62, -0.10)]), 'bianco')
+        f.riga(tondo(0, -0.42, 0.17), 'bianco')
+        f.punto(0, -0.42, 0.06, 'bianco')
+        for i in range(6):
+            u = -0.50 + 0.2 * i
+            f.riga(curva([(u, 0.0), (u * 1.25 + 0.07, 0.34), (u * 1.45 - 0.06, 0.62), (u * 1.75, 0.95)]), 'bianco')
+
     def bimbo_solo(chi):
         return lambda f: bimbo(f, 0, 0.9, 1.75, chi, 'bianco')
-    grandi = [(otto, 300), (barchetta, 190), (luna, 150)]
-    piccoli = [stella, stella, mano, pesce, barchetta, luna, sorriso] + [DISEGNA[s] for s in SEGNI] + [bimbo_solo(c) for c in ('treccia', 'balena', 'margherita', 'berretto')]
-    lista = grandi + [(piccoli[i % len(piccoli)], int(rng.uniform(52, 92))) for i in range(190)]
-    for fn, r in lista:
-        for _ in range(60):
-            x, y = rng.uniform(r, N - r), rng.uniform(r, N - r)
-            if all((x - a) ** 2 + (y - b) ** 2 > (0.86 * (r + q)) ** 2 for a, b, q in presi):
+    piccoli = [stella, stella, stella, mano, mano, pesce, pesce, barchetta, luna, sorriso] + [DISEGNA[c] for c in SEGNI] + \
+        [bimbo_solo(c) for c in ('treccia', 'balena', 'margherita', 'berretto', 'ape')]
+    presi = []
+
+    def posto(x, y, r, stretto):
+        return all((min(abs(x - a), N - abs(x - a))) ** 2 + (min(abs(y - b), N - abs(y - b))) ** 2 > (stretto * (r + q)) ** 2 for a, b, q in presi)
+    n = 0
+    # pochi disegni grandi, di chi arrivava in alto; poi i grappoli, dove si sono messi in tanti; in mezzo, il muro
+    for fn, r, x, y in ((otto, 330, 620, 560), (barchetta, 250, 1500, 1180), (luna, 170, 1560, 420), (bimbo_solo('treccia'), 230, 300, 1420), (mano, 150, 1080, 1720), (medusone, 210, 1010, 980)):
+        timbra(fn, x, y, r, rng.normal(0, 7), n)
+        presi.append((x, y, r * 0.8))
+        n += 1
+    grappoli = [(rng.uniform(0, N), rng.uniform(0, N), rng.uniform(110, 300)) for _ in range(13)]
+    for k in range(330):
+        cx, cy, largo = grappoli[int(rng.integers(len(grappoli)))]
+        r = float(np.clip(rng.lognormal(3.95, 0.42), 24, 130))
+        for _ in range(14):
+            x, y = (cx + rng.normal(0, largo)) % N, (cy + rng.normal(0, largo)) % N
+            if posto(x, y, r, 0.62):
                 presi.append((x, y, r))
-                fn(Foglio(p, x, y, r * 0.9, True, 8.0))
+                timbra(piccoli[int(rng.integers(len(piccoli)))], x, y, r, rng.normal(0, 17), n)
+                n += 1
                 break
-    print('disegni', len(presi))
-    im = p.finisci()
-    salva(im.getchannel('A'), 'soffitto_bianco.png')
+    print('disegni', n)
+    salva(Image.fromarray(np.clip(tela, 0, 255).astype(np.uint8), 'L'), 'soffitto_bianco.png')
 
 
 FA['soffitto'] = fai_soffitto

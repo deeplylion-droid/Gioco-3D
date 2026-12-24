@@ -110,18 +110,23 @@ func _run() -> void:
 		check(rect != null and rect.color.a > 0.99 and rect.is_visible_in_tree(), "lo schermo è nero (livello %d)" % (nero.layer if nero else -1))
 	var hud = level.call(&"_hud")
 	var strato: CanvasLayer = hud.get(&"strato_scritta") if hud else null
-	var scritta: Label = hud.call(&"banner_label") if hud else null
+	# (la scrive un bambino, a pastello: Hud.show_banner; la riga della torre sotto)
+	var scritta := hud.find_child("FineAPastello", true, false) as DisegnoPastello if hud else null
+	var sotto := hud.find_child("SottoLaFine", true, false) as Label if hud else null
 	check(strato != null and nero != null and strato.layer > nero.layer and strato.layer < 100 and strato.visible,
 		"la scritta sta sopra il nero e sotto il menu di pausa (livello %d)" % (strato.layer if strato else -1))
-	check(scritta != null and scritta.is_visible_in_tree() and scritta.modulate.a > 0.9 and scritta.text.begins_with("FINE DEL CAPITOLO 1"),
-		"la scritta si vede: «%s»" % (scritta.text.replace("\n", " / ") if scritta else ""))
+	for i in 60 * 4:
+		await get_tree().process_frame
+		if scritta and scritta.is_visible_in_tree() and scritta.quanto_tracciato() > 0.99:
+			break
+	check(scritta != null and scritta.is_visible_in_tree() and scritta.quanto_tracciato() > 0.99 and scritta.nome == "fine_it", "la scritta della fine si traccia e si vede")
 	if OS.get_environment("FINE_TUNNEL") != "":
 		# (collaudo D4: dopo il tunnel solo la scritta, senza la riga della torre)
-		check(scritta != null and scritta.text == "FINE DEL CAPITOLO 1", "dopo il tunnel solo «FINE DEL CAPITOLO 1», senza la riga della torre")
+		check(sotto == null, "dopo il tunnel solo «FINE DEL CAPITOLO 1», senza la riga della torre")
 	else:
 		# e alla fine della torre la scritta ha anche la sua riga (quella che dopo il tunnel non ci va)
 		var riga := String(level.get(&"fine_torre_testo"))
-		check(scritta != null and riga != "" and scritta.text == "FINE DEL CAPITOLO 1\n" + riga,
+		check(sotto != null and riga != "" and sotto.text == tr(riga),
 			"alla fine della torre la scritta ha anche la riga della torre")
 	check(hud != null and (hud as CanvasLayer).layer < nero.layer, "il resto dell'interfaccia (mirino, zaino, messaggi) resta sotto il nero")
 	var file := OS.get_environment("FINE_SCATTO")
@@ -137,21 +142,21 @@ func _run() -> void:
 		await get_tree().process_frame
 	check(get_tree().current_scene == level, "in pausa non torna al titolo")
 	Game.set_paused(false)
-	await _secondi(3.0)
+	await _secondi(1.0)
 	check(get_tree().current_scene == level, "a 5 s di scritta è ancora la fine della demo")
 	# (0.5.0) finita la scritta il riepilogo: Polaroid su 16, tempo, morti; un tasto riporta al titolo solo dopo 4 s
 	await _secondi(6.0)
 	var r := level.get(&"riepilogo") as RiepilogoCapitolo
-	check(r != null and r.layer > strato.layer and r.layer < 100 and r.righe.size() == 3,
+	check(r != null and r.layer > strato.layer and r.layer < 100 and r.righe.size() == 4,
 			"finita la scritta, il riepilogo (livello %d)" % (r.layer if r else -1))
 	if r:
 		var testi := r.righe.map(func(l: Label): return l.text)
-		check("su 16" in testi[0] and ":" in testi[1] and testi[2].begins_with("Morti"), "Polaroid su 16, tempo e morti: %s" % [testi])
+		check(":" in testi[0] and testi[1] == RiepilogoCapitolo.volte(GameState.morti_totali) and "su 16" in testi[2], "tempo insieme, quante volte, Polaroid su 16: %s" % [testi])
 	await _secondi(1.0)
 	_tasto()
 	await _secondi(0.5)
 	check(get_tree().current_scene == level, "un tasto subito non lo chiude")
-	await _secondi(3.5)
+	await _secondi(5.0)
 	_tasto()
 	for i in 600:
 		await get_tree().process_frame
