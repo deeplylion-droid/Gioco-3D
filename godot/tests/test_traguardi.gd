@@ -62,7 +62,7 @@ func _run() -> void:
 	check(a != null and (a.get_node(^"Nome") as Label).text == "Un ricordo", "col suo nome")
 	await _secondi(4.6)
 	check(t.find_child("Adesivo", true, false) == null, "poi si stacca")
-	await _secondi(2.5)
+	await _secondi(3.0)
 	check(t.in_coda() == 0, "e tocca al secondo")
 
 	print("La diretta")

@@ -78,7 +78,7 @@ func _ready() -> void:
 func gia_passata() -> void:
 	_entrata.chiudi(true)
 	_livello = 1.0
-	acqua.level = VUOTA
+	_quota(VUOTA)
 	_colora(1.0)
 	fase = Fase.APERTA
 	_volantino.enabled = false
@@ -88,6 +88,17 @@ func gia_passata() -> void:
 ## Quanta acqua c'è, da 1 (alle ginocchia) a 0.
 func quanta_acqua() -> float:
 	return 1.0 - _livello
+
+
+## Il pelo dell'acqua a [param y] metri dalla soglia.
+func _quota(y: float) -> void:
+	acqua.level = global_position.y + y
+	acqua.target_level = acqua.level
+
+
+## Il pelo, in metri dalla soglia.
+func pelo() -> float:
+	return acqua.level - global_position.y
 
 
 func _pronta() -> float:
@@ -124,8 +135,7 @@ func _cala(delta: float) -> void:
 		vuole = minf(vuole, inverse_lerp(PIENA, VUOTA, FERMA))
 	var prima := _livello
 	_livello = move_toward(_livello, maxf(_livello, vuole), delta / 3.0)
-	acqua.level = lerpf(PIENA, VUOTA, _livello)
-	acqua.target_level = acqua.level
+	_quota(lerpf(PIENA, VUOTA, _livello))
 	var corre := (_livello - prima) / maxf(delta, 0.0001)
 	acqua.set_flow(0, to_global(Vector3(0, 0, 0.1)), 0.9, clampf(corre * 3.0, 0.0, 1.0), 0.8, 0.05)
 	if corre > 0.02 and not is_instance_valid(_gorgoglio):
@@ -164,8 +174,7 @@ func _cala(delta: float) -> void:
 func _su_e_giu(delta: float) -> void:
 	_risalita = minf(_risalita + delta / 2.6, 1.0)
 	var su := sin(PI * _risalita)
-	acqua.level = lerpf(VUOTA, FONDO + 0.16, su * su)
-	acqua.target_level = acqua.level
+	_quota(lerpf(VUOTA, FONDO + 0.16, su * su))
 	_colora(1.0 - su)
 
 
@@ -323,9 +332,11 @@ func _metti_acqua() -> void:
 	acqua = WaterBody.new()
 	acqua.name = "Acqua"
 	acqua.size = Vector2(LARGA, LUNGA)
-	acqua.bottom = FONDO
-	acqua.level = PIENA
-	acqua.max_level = PIENA
+	# (il pelo e il fondo della WaterBody sono quote del mondo)
+	acqua.bottom = global_position.y + FONDO
+	acqua.max_level = global_position.y + PIENA
+	acqua.env_box_min = global_position + Vector3(-1.1, FONDO, -1.6)
+	acqua.env_box_max = global_position + Vector3(1.1, ALTA, 1.6)
 	acqua.capture_env_cubemap = false
 	var s := WaterStyle.new()
 	s.turbidity = 1.1
@@ -337,6 +348,7 @@ func _metti_acqua() -> void:
 		s.scatter_color = Color(0.10, 0.26, 0.24)
 	acqua.style = s
 	add_child(acqua)
+	_quota(PIENA)
 
 
 func _metti_oblo(zinco: Material) -> void:
