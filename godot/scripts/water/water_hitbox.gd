@@ -2,30 +2,106 @@ class_name WaterHitbox
 extends Area3D
 ## Bersaglio del getto d'acqua dello zaino-pompa (livello fisico "bersagli_acqua").
 ## Serve una CollisionShape3D figlia. Turbine, pulsanti e nemici si collegano a water_hit.
+##
+## Una sola lingua per i bersagli: scegli una [member classe] e ascolta [signal progresso] e [signal riuscito]
+## invece di contare i litri da te:
+##   var b := WaterHitbox.new()
+##   b.classe = WaterHitbox.Classe.TENUTA     # tocco 0,5 l, tenuta 3 l, sforzo 8 l
+##   b.progresso.connect(func(k): ...)        # 0-1: cresce colpendo, cala da solo di [member perdita] l/s
+##   b.riuscito.connect(apri)                 # una volta; poi resta a 1 finché non chiami riarma()
+##   b.add_child(RispostaBersaglio.new())     # tremito, nota, luce e scatto uguali per tutti
+## Con LIBERO (di serie) non cambia niente rispetto a prima: arriva solo water_hit.
+## Chi vuole sapere CHE acqua è arrivata legge [member miscuglio] dentro water_hit (WaterMix: chiara, sua, colorata).
 
 ## Colpito dal getto. [param amount]: litri arrivati in questo tick fisico.
 ## [param point]: punto d'impatto. [param direction]: direzione dell'acqua (normalizzata).
 signal water_hit(amount: float, point: Vector3, direction: Vector3)
+## Quanto manca, da 0 a 1 (solo se è cambiato, al più una volta a tick).
+signal progresso(k: float)
+## Colpito abbastanza: è fatta.
+signal riuscito
+
+enum Classe { LIBERO, TOCCO, TENUTA, SFORZO }
+const LITRI := {Classe.LIBERO: 0.0, Classe.TOCCO: 0.5, Classe.TENUTA: 3.0, Classe.SFORZO: 8.0}
 
 ## Moltiplica l'acqua ricevuta (per bersagli più o meno sensibili).
 @export var multiplier := 1.0
+## Pulsanti e dischi: TOCCO. Valvola, leva, muso, viso: TENUTA. Paratie e turbine: SFORZO.
+@export var classe := Classe.LIBERO:
+	set(v):
+		classe = v
+		set_physics_process(v != Classe.LIBERO)
+## Litri persi al secondo quando non è colpito.
+@export var perdita := 1.0
+## Se falso l'acqua arriva (water_hit) ma non conta per il progresso.
+@export var attivo := true
 
 ## Litri ricevuti in totale.
 var total_received := 0.0
+## L'acqua dell'ultimo colpo (WaterMix; vuoto = chiara).
+var miscuglio := {}
+## I litri che contano adesso per il progresso.
+var litri := 0.0
+var fatto := false
 var _last_hit_msec := -100000
+var _k_detto := 0.0
+var _colpito_ora := false
 
 
 func _init() -> void:
 	collision_layer = Layers.WATER_TARGETS
 	collision_mask = 0
 	monitoring = false
+	set_physics_process(false)
 
 
-func receive_water(amount: float, point: Vector3, direction: Vector3) -> void:
+func receive_water(amount: float, point: Vector3, direction: Vector3, mix := {}) -> void:
 	var a := amount * multiplier
 	total_received += a
+	miscuglio = mix
 	_last_hit_msec = Time.get_ticks_msec()
 	water_hit.emit(a, point, direction)
+	if classe == Classe.LIBERO or not attivo or fatto:
+		return
+	_colpito_ora = true
+	litri = minf(litri + a, soglia())
+	_di()
+	if litri >= soglia() - 0.0001:
+		fatto = true
+		riuscito.emit()
+
+
+## I litri che servono.
+func soglia() -> float:
+	return LITRI[classe]
+
+
+## Da 0 a 1.
+func avanzamento() -> float:
+	return clampf(litri / soglia(), 0.0, 1.0) if classe != Classe.LIBERO else 0.0
+
+
+## Pronto a ricominciare (un pulsante che si può premere di nuovo).
+func riarma() -> void:
+	fatto = false
+	litri = 0.0
+	_di()
+
+
+func _physics_process(delta: float) -> void:
+	if fatto:
+		return
+	if not _colpito_ora and litri > 0.0:
+		litri = maxf(0.0, litri - perdita * delta)
+		_di()
+	_colpito_ora = false
+
+
+func _di() -> void:
+	var k := avanzamento()
+	if k != _k_detto:
+		_k_detto = k
+		progresso.emit(k)
 
 
 ## Vero se è stato colpito negli ultimi [param seconds] secondi.

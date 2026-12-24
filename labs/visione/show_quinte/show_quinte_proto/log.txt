@@ -1,0 +1,13 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+Vulkan 1.4.318 - Forward+ - Using Device #0: Unknown - llvmpipe (LLVM 20.1.2, 256 bits)
+
+scatto /tmp/claude-0/s/039842774802/scratchpad/show_quinte_proto/1_le_mani.jpg
+scatto /tmp/claude-0/s/039842774802/scratchpad/show_quinte_proto/2_due_ombre.jpg
+scatto /tmp/claude-0/s/039842774802/scratchpad/show_quinte_proto/3_passerella.jpg
+scatto /tmp/claude-0/s/039842774802/scratchpad/show_quinte_proto/4_i_sei_cartoni.jpg
+scatto /tmp/claude-0/s/039842774802/scratchpad/show_quinte_proto/5_bagnato.jpg
+scatto /tmp/claude-0/s/039842774802/scratchpad/show_quinte_proto/5b_asciutto.jpg
+scatto /tmp/claude-0/s/039842774802/scratchpad/show_quinte_proto/6_specchio.jpg
+scatto /tmp/claude-0/s/039842774802/scratchpad/show_quinte_proto/6b_stanza_vera.jpg
+uscita 0
+Thu Dec 24 20:16:44 UTC 2026

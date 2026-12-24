@@ -4,16 +4,17 @@
 
 [resource]
 script = ExtResource("1")
-absorption = Vector3(1.35, 0.75, 0.8)
-turbidity = 0.18
-scatter_color = Color(0.012, 0.035, 0.035, 1)
-scatter_ambient = 0.0
+absorption = Vector3(0.95, 0.24, 0.2)
+turbidity = 0.16
+scatter_color = Color(0.03, 0.16, 0.17, 1)
+scatter_ambient = 0.012
 roughness = 0.022
 wave_strength_a = 0.05
 wave_strength_b = 0.045
 wave_speed = 0.035
 refraction_strength = 0.15
-reflection_strength = 1.25
+reflection_strength = 1.4
+onde_forza = 0.9
 reflection_stretch = 0.035
 foam_color = Color(0.55, 0.58, 0.56, 1)
 foam_shore_amount = 0.25

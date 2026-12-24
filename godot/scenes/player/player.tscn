@@ -14,6 +14,8 @@
 [ext_resource type="PackedScene" path="res://addons/acqua/scenes/effetti_zaino.tscn" id="13_fx"]
 [ext_resource type="Script" path="res://addons/grafica/getto_potente.gd" id="14_getto"]
 
+[ext_resource type="Script" path="res://scripts/player/mani_corpo.gd" id="15_corpo"]
+
 [sub_resource type="CylinderShape3D" id="body_shape"]
 resource_local_to_scene = true
 radius = 0.35
@@ -146,6 +148,9 @@ fixed_fps = 60
 visibility_aabb = AABB(-25, -25, -25, 50, 50, 50)
 process_material = SubResource("jet_process")
 draw_pass_1 = SubResource("drop_mesh")
+
+[node name="Corpo" type="Node3D" parent="Head/Camera3D"]
+script = ExtResource("15_corpo")
 
 [node name="WaterPack" type="Node3D" parent="." node_paths=PackedStringArray("view_model", "muzzle", "jet_particles", "splash_particles", "suction_particles")]
 script = ExtResource("2_wp")

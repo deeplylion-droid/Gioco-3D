@@ -26,13 +26,17 @@ signal luci_cambiate(fase: Luci)
 enum Luci { PRIMA_DEL_RISVEGLIO, FLASH, BLACKOUT }
 
 const SAVE_PATH := "user://salvataggio.json"
-const SAVE_VERSION := 1
+## 2 (build di stupore): gli ordini dei checkpoint sono per 10 (Checkpoint.PASSO). I salvataggi della versione 1 si
+## convertono da soli leggendoli ([method converti]).
+const SAVE_VERSION := 2
+## Gli ordini che nella versione 1 erano uguali a quelli di un altro checkpoint (la fine della chiave -> l'ordine nuovo).
+const ORDINI_CAMBIATI := {"StanzaPozze/Checkpoint/CheckpointIngresso": 145, "StanzaPozze/Checkpoint/CheckpointRisolto": 148}
 ## La sala (si apre passando dalla schermata di caricamento) e la schermata di caricamento.
 const SCENA_SALA := "res://scenes/sala_principale.tscn"
 const SCENA_CARICAMENTO := "res://scenes/ui/caricamento.tscn"
 const DEATH_SEQUENCE_SCENE := "res://scenes/ui/death_sequence.tscn"
-## L'ordine dell'istantanea "inizio" di un livello nuovo: sotto tutti i checkpoint, anche quelli degli interni (da -10 a
-## -5, prima della sala). Era -1, e dal 15 ottobre i checkpoint degli interni non contavano (collaudo di Continua).
+## L'ordine dell'istantanea "inizio" di un livello nuovo: sotto tutti i checkpoint, anche quelli degli interni (da -100 a
+## -50, prima della sala). Era -1, e dal 15 ottobre i checkpoint degli interni non contavano (collaudo di Continua).
 const ORDINE_INIZIO := -1000
 ## Secondi massimi che la ripartenza aspetta i caricamenti nel thread (se un caricamento non finisce mai).
 const ATTESA_RIPARTENZA := 60.0
@@ -496,7 +500,10 @@ func _leggi_salvataggio(percorso: String) -> Dictionary:
 	if not FileAccess.file_exists(percorso):
 		return {}
 	var data = JSON.parse_string(FileAccess.get_file_as_string(percorso))
-	if typeof(data) != TYPE_DICTIONARY or int(data.get("version", 0)) != SAVE_VERSION:
+	if typeof(data) != TYPE_DICTIONARY:
+		return {}
+	data = converti(data)
+	if int(data.get("version", 0)) != SAVE_VERSION:
 		return {}
 	var scena := String(data.get("scene", ""))
 	if scena == "" or not ResourceLoader.exists(scena) or String(data.get("checkpoint", "")) == "":
@@ -505,6 +512,21 @@ func _leggi_salvataggio(percorso: String) -> Dictionary:
 	if typeof(pl) != TYPE_DICTIONARY or not (pl as Dictionary).has("position"):
 		return {}
 	return data
+
+
+## Un'istantanea di una versione vecchia portata a [constant SAVE_VERSION] (una copia: l'originale non cambia). Quelle già
+## a posto, più nuove o senza versione tornano com'erano. Dalla 1 (0.6.1 e prima): gli ordini dei checkpoint per 10.
+static func converti(data: Dictionary) -> Dictionary:
+	if int(data.get("version", 0)) != 1:
+		return data
+	var d := data.duplicate()
+	d["version"] = 2
+	var ordine := int(d.get("order", ORDINE_INIZIO))
+	d["order"] = ordine if ordine <= ORDINE_INIZIO else ordine * Checkpoint.PASSO
+	for fine in ORDINI_CAMBIATI:
+		if String(d.get("checkpoint", "")).ends_with(fine):
+			d["order"] = ORDINI_CAMBIATI[fine]
+	return d
 
 
 ## Continua dal salvataggio su disco (la voce Continua del titolo): si riparte dall'ultimo checkpoint salvato, con lo
@@ -527,6 +549,7 @@ func continue_from_disk() -> bool:
 ## le luci e i collezionabili dell'istantanea. Chi la chiama poi apre la scena (direttamente o col caricamento).
 func prepara_ripresa(data: Dictionary) -> void:
 	reset_progress()
+	data = converti(data)
 	# (i contatori della partita: azzerati da reset_progress e poi ripresi dall'istantanea, se li ha)
 	tempo_gioco = float(data.get("tempo_gioco", 0.0))
 	morti_totali = int(data.get("morti_totali", 0))
@@ -551,6 +574,14 @@ func reset_progress() -> void:
 	preload("res://scripts/game/stato_lei.gd").azzera()
 	# (quello che la storia fa una volta per partita, build 0.5.0: l'agnellino nelle pozze; vedi stato_storia.gd)
 	preload("res://scripts/game/stato_storia.gd").azzera()
+	# (il seme e la memoria del Regista: autoload dopo questo, si cerca per nome)
+	var regista := get_node_or_null(^"/root/Regista")
+	if regista:
+		regista.call(&"azzera")
+	# (la mente di lei: autoload dopo questo)
+	var lei := get_node_or_null(^"/root/Lei")
+	if lei:
+		lei.call(&"azzera")
 	_removed.clear()
 	_parcheggiati.clear()
 	_collected.clear()

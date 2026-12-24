@@ -28,9 +28,10 @@ const INFERMERIA_X := -1.1
 const SALA := "res://scripts/game/enigma_pozze.gd"
 ## L'arredo (tools/blender/stanza_pozze.py): collettore delle pompe, manometri, quadro, estintore, taniche, retino, secchio.
 const ARREDO := "res://assets/ambienti_tecnici/stanza_pozze/stanza_pozze.gltf"
-## L'ordine del checkpoint d'ingresso: lo stesso dell'ultimo dell'infermeria (14); quello a enigma risolto ha il 15, come
-## il magazzino (la serranda è il 16).
-const ORDINE := 14
+## L'ordine del checkpoint d'ingresso (dopo l'ultimo dell'infermeria, 140) e di quello a enigma risolto (prima del
+## magazzino, 150).
+const ORDINE := 145
+const ORDINE_RISOLTO := 148
 
 ## Costruzione un passo per fotogramma (vedi [method costruisci_a_pezzi]).
 var costruzione_a_pezzi := false
@@ -399,7 +400,7 @@ func _checkpoint() -> void:
 	n.add_child(ingresso)
 	var risolto := Checkpoint.new()
 	risolto.name = "CheckpointRisolto"
-	risolto.order = ORDINE + 1
+	risolto.order = ORDINE_RISOLTO
 	risolto.monitoring = false
 	risolto.position = Vector3(PORTA_X, 0, -MEZZA + 0.7)
 	var spawn2 := Marker3D.new()

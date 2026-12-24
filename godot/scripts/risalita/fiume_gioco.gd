@@ -77,8 +77,8 @@ var mat_banca: Material
 var mat_acqua: Material
 var mat_roccia: Material
 
-## L'order del checkpoint dell'ingresso; quello dell'approdo è il successivo (prima dell'infermeria, 12).
-@export var ordine_checkpoint := 10
+## L'order del checkpoint dell'ingresso; quello dell'approdo è il successivo (prima dell'infermeria, 120).
+@export var ordine_checkpoint := 100
 
 var fiume: FiumeLento
 var tratti := {}
@@ -1437,7 +1437,7 @@ func _checkpoint() -> void:
 		var dove := get_node("Marker/" + ["Ingresso", "Approdo"][i]) as Node3D
 		var cp := Checkpoint.new()
 		cp.name = ["CheckpointIngresso", "CheckpointApprodo"][i]
-		cp.order = ordine_checkpoint + i
+		cp.order = ordine_checkpoint + i * Checkpoint.PASSO
 		cp.position = dove.position + Vector3(0, 1.5, 0)
 		n.add_child(cp)
 		var f := CollisionShape3D.new()

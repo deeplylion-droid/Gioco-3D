@@ -7,7 +7,7 @@ extends CanvasLayer
 ##   viene tirata verso il suo viso mentre la fauce si apre e l'occhio si riempie di vene (lo fa
 ##   la medusa, MedusaStatue.attacca()), lampo rosso al morso, poi nero; sopra, il jumpscare
 ##   (JumpscareGlitch: glitch dello schermo, scosse, il suo urlo).
-## - Le altre cause (PROVVISORIO): la camera cade, lampo rosso, poi nero.
+## - Le altre cause (la caduta nella torre): la camera cade, lampo rosso, poi nero ([constant DURATA_CADUTA] s).
 
 signal finished(skipped: bool)
 
@@ -25,6 +25,8 @@ var cause: StringName = &"generico"
 ## (ripartenze, parte B). La prima resta intera.
 var breve := false
 const DURATA_BREVE := 1.1
+## Chi cade: niente da vedere dopo il nero, si riparte presto (prima 5 s, con una scritta provvisoria).
+const DURATA_CADUTA := 2.6
 var elapsed := 0.0
 var hold := 0.0
 
@@ -32,7 +34,6 @@ var _done := false
 var _fading_in := false
 var _flash: ColorRect
 var _black: ColorRect
-var _title: Label
 var _hint: Label
 var _bar: ProgressBar
 # Lei che ti prende, e da dove partiva la camera.
@@ -45,15 +46,14 @@ func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_PAUSABLE
 	_flash = _rect(Color(0.6, 0.0, 0.0, 0.0))
 	_black = _rect(Color(0, 0, 0, 0))
-	_title = _label("[scena di morte provvisoria]", 0.45, 30)
-	_title.modulate.a = 0.0
+	if cause == &"caduta":
+		duration = minf(duration, DURATA_CADUTA)
 	if breve:
 		duration = DURATA_BREVE
 	if cause == &"medusa":
 		_lei = get_tree().get_first_node_in_group(&"medusa_che_prende") as Node3D
 		# Il jumpscare: glitch, scosse e il suo urlo (addons/grafica/jumpscare_glitch.gd).
 		add_child(JumpscareGlitch.new())
-		_title.visible = false
 		var p := GameState.player
 		if p and is_instance_valid(p):
 			_camera_da = p.camera.global_transform
@@ -91,7 +91,6 @@ func _process(delta: float) -> void:
 	else:
 		_flash.color.a = clampf(1.0 - elapsed / 0.8, 0.0, 1.0) * 0.55
 		_black.color.a = smoothstep(0.5, 1.05, elapsed) if breve else smoothstep(0.7, 2.0, elapsed)
-		_title.modulate.a = 0.0 if breve else smoothstep(1.6, 2.4, elapsed)
 		_animate_camera()
 	_aggiorna_invito()
 	if Input.is_action_pressed(&"skip"):
@@ -116,7 +115,6 @@ func fade_in() -> void:
 	_done = true
 	_fading_in = true
 	_black.color.a = 1.0
-	_title.visible = false
 	_hint.visible = false
 	_bar.visible = false
 
@@ -125,7 +123,6 @@ func _finish(skipped: bool) -> void:
 	_done = true
 	_black.color.a = 1.0
 	_flash.color.a = 0.0
-	_title.visible = false
 	_hint.visible = false
 	_bar.visible = false
 	finished.emit(skipped)
@@ -176,7 +173,7 @@ func _camera_medusa() -> void:
 	p.camera.global_transform = Transform3D(Basis.looking_at(dove, Vector3.UP), pos + tremito)
 
 
-## Placeholder: la camera crolla a terra di lato.
+## La camera crolla a terra di lato.
 func _animate_camera() -> void:
 	var p := GameState.player
 	if p == null or not is_instance_valid(p):
