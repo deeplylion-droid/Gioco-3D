@@ -1,0 +1,65 @@
+{
+ "_nota": "Quando crede di essere sola (sezione 4). Al massimo tre a partita, a otto minuti l'una dall'altra.",
+ "scene": [
+  {
+   "id": "il_sorriso",
+   "zone": [
+    "rapide",
+    "fiume",
+    "sala"
+   ],
+   "durata": 14,
+   "clip": [
+    "prova_sorriso"
+   ],
+   "oggetti": [],
+   "lascia": ""
+  },
+  {
+   "id": "io_e_te",
+   "zone": [
+    "magazzino",
+    "sala"
+   ],
+   "durata": 20,
+   "clip": [
+    "io_e_te"
+   ],
+   "oggetti": [
+    "paperella_filo",
+    "bambolina"
+   ],
+   "lascia": "paperella_filo"
+  },
+  {
+   "id": "la_nota",
+   "zone": [
+    "fiume",
+    "infermeria",
+    "magazzino"
+   ],
+   "durata": 12,
+   "clip": [
+    "prova_nota"
+   ],
+   "oggetti": [],
+   "lascia": ""
+  },
+  {
+   "id": "la_nanna",
+   "zone": [
+    "fiume",
+    "infermeria"
+   ],
+   "durata": 16,
+   "clip": [
+    "nanna"
+   ],
+   "oggetti": [
+    "orsetto",
+    "asciugamano"
+   ],
+   "lascia": ""
+  }
+ ]
+}

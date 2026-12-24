@@ -1,0 +1,12 @@
+[[test]]
+nome = "Il Regista: la sua mente"
+file = "test_regista_mente.gd"
+fps = 0
+
+[[test]]
+nome = "Il Regista: il silenzio"
+file = "test_silenzio.gd"
+
+[[test]]
+nome = "Il Regista: i cerotti"
+file = "test_cerotti.gd"

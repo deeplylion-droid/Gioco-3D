@@ -98,6 +98,31 @@ func _ready() -> void:
 	# centrato davvero (il preset centra l'angolo in alto a sinistra)
 	box.position -= box.get_combined_minimum_size() * 0.5
 	_voci[0].grab_focus.call_deferred()
+	_metti_innesti()
+
+
+## A destra, le cose delle squadre montate nelle zone (Innesti): spenta una, dalla prossima partenza non c'è.
+func _metti_innesti() -> void:
+	var tutti := Innesti.tutti()
+	if tutti.is_empty():
+		return
+	var giro := ScrollContainer.new()
+	giro.name = "Innesti"
+	giro.set_anchors_preset(Control.PRESET_RIGHT_WIDE)
+	giro.offset_left = -330.0
+	giro.offset_top = 20.0
+	giro.offset_bottom = -20.0
+	add_child(giro)
+	var col := VBoxContainer.new()
+	giro.add_child(col)
+	for p in tutti:
+		var c := CheckBox.new()
+		c.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+		c.text = p.trim_prefix(Innesti.RADICE).trim_suffix(".tscn")
+		c.add_theme_font_size_override(&"font_size", 14)
+		c.button_pressed = Innesti.acceso(p)
+		c.toggled.connect(func(si: bool): Innesti.accendi(p, si))
+		col.add_child(c)
 
 
 func _unhandled_input(event: InputEvent) -> void:

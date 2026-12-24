@@ -49,7 +49,8 @@ var fattore := 1.0
 
 var _luci: Array[Light3D] = []
 var _materiali: Array[BaseMaterial3D] = []
-var _gi: Array[VoxelGIData] = []
+# i nodi, non i loro dati: una VoxelGIData tenuta qui restava in memoria video (da 31 a 526 MB) anche con la zona liberata
+var _gi: Array[VoxelGI] = []
 var _visti := {}                    # oggetti già raccolti (instance id -> true)
 var _base_luci: Array = []          # [Light3D, energia] applicate in questo fotogramma
 var _base_materiali: Array = []     # [BaseMaterial3D, emissione]
@@ -164,6 +165,11 @@ func _dimentica(i: int) -> void:
 var _id_geometrie: Array[int] = []
 
 
+## Tutte le luci del gioco raccolte finora (anche liberate: si controlla con is_instance_valid). Solo da leggere.
+func luci() -> Array[Light3D]:
+	return _luci
+
+
 ## Prima del disegno: le bianche a base × fattore.
 func applica() -> void:
 	if not _base_luci.is_empty() or not _base_materiali.is_empty() or not _base_gi.is_empty():
@@ -173,10 +179,11 @@ func applica() -> void:
 		if not is_instance_valid(l):
 			_luci.remove_at(i)
 			continue
-		if not is_bianca(l.light_color) or _esclusa(l) or _nome_colorato(l.name):
+		var f := _fattore_di(l)
+		if is_equal_approx(f, 1.0):
 			continue
 		_base_luci.append([l, l.light_energy])
-		l.light_energy *= fattore
+		l.light_energy *= f
 	for i in range(_materiali.size() - 1, -1, -1):
 		var m := _materiali[i]
 		if m == null:
@@ -186,10 +193,33 @@ func applica() -> void:
 			continue
 		_base_materiali.append([m, m.emission_energy_multiplier])
 		m.emission_energy_multiplier *= fattore
-	for d in _gi:
-		if d:
+	var gi_visti := {}
+	for i in range(_gi.size() - 1, -1, -1):
+		if not is_instance_valid(_gi[i]):
+			_gi.remove_at(i)
+			continue
+		var d := _gi[i].data
+		if d and not gi_visti.has(d):
+			gi_visti[d] = true
 			_base_gi.append([d, d.energy])
 			d.energy *= fattore
+
+
+## Per quanto si moltiplica la luce [param l]: le bianche delle lampade per [member fattore]; quelle della regia (la meta
+## "ruolo_luce" di RegiaLuce) per il guadagno del loro ruolo nella scheda di adesso, e solo le pratiche, le lampade che si
+## vedono, anche per [member fattore]. Con la meta "luce_piena" (i fulmini) non si tocca.
+func _fattore_di(l: Light3D) -> float:
+	if l.has_meta(&"luce_piena"):
+		return 1.0
+	var f := 1.0
+	if l.has_meta(&"ruolo_luce"):
+		var r: StringName = l.get_meta(&"ruolo_luce")
+		f = RegiaLuce.guadagno(r)
+		if r != &"pratica":
+			return f
+	if not is_bianca(l.light_color) or _esclusa(l) or _nome_colorato(l.name):
+		return f
+	return f * fattore
 
 
 ## Dopo il disegno: le basi (gli script trovano sempre i loro valori).
@@ -240,10 +270,8 @@ func _raccogli(radice: Node) -> void:
 				_id_geometrie.append(n.get_instance_id())
 			_materiali_di(n)
 		elif n is VoxelGI:
-			var d := (n as VoxelGI).data
-			if d and not _visti.has(d.get_instance_id()):
-				_visti[d.get_instance_id()] = true
-				_gi.append(d)
+			if not n in _gi:
+				_gi.append(n as VoxelGI)
 
 
 func _materiali_di(g: GeometryInstance3D) -> void:
@@ -385,4 +413,4 @@ func materiali_raccolti() -> Array:
 
 
 func gi_raccolti() -> Array:
-	return _gi.duplicate()
+	return _gi.filter(func(g): return is_instance_valid(g) and g.data != null).map(func(g): return g.data)

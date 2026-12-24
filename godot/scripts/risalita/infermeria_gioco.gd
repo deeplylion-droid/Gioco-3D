@@ -33,7 +33,7 @@ const MARGINE_ANTA := 0.05
 ## Lo strato di disegno delle lampade d'emergenza (vedi [method _luci]).
 const STRATO_LAMPADA := 1 << 17
 ## Ordine dei checkpoint dei passi (tra l'approdo e il magazzino).
-@export var ordine_checkpoint := 12
+@export var ordine_checkpoint := 120
 ## La luce dopo il pulsante. Vero (A, scelta dell'utente del 25 ottobre: resta buia): la luce principale è lo schermo
 ## acceso (la sua luce sulla scrivania è debole e stretta) più il faretto della cassaforte. Falso (B, scartata): il
 ## negatoscopio acceso illumina la stanza con la sua luce larga.
@@ -125,6 +125,10 @@ func _costruisci() -> void:
 	_checkpoint()
 	_marker()
 	_nebbia_viola()
+	# le cose delle altre squadre (innesti/LEGGIMI.md)
+	for passo: Callable in Innesti.passi(self, &"infermeria"):
+		await _pausa()
+		passo.call()
 	costruita = true
 
 
@@ -964,7 +968,7 @@ func _checkpoint() -> void:
 	for i in 3:
 		var cp := Checkpoint.new()
 		cp.name = ["DopoLuce", "DopoRadiografia", "DopoNegatoscopio"][i]
-		cp.order = ordine_checkpoint + i
+		cp.order = ordine_checkpoint + i * Checkpoint.PASSO
 		cp.spawn_point = spawn
 		cp.monitoring = false
 		n.add_child(cp)
