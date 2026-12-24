@@ -322,8 +322,10 @@ func open_options() -> void:
 	_menu_layer = load("res://addons/grafica/menu_opzioni.tscn").instantiate()
 	add_child(_menu_layer)
 	var menu := _menu_layer.get_node(^"Menu")
+	_overlay.scopri(true)
 	menu.chiuso.connect(func():
 		_menu_layer = null
+		_overlay.scopri(false)
 		if get_tree().paused:
 			_overlay.visible = true
 			_resume_button.grab_focus.call_deferred())

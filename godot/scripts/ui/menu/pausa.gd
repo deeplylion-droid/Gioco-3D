@@ -144,6 +144,12 @@ func apri(avviso := "") -> void:
 		Engine.max_fps = 60
 
 
+## Mentre si scelgono le opzioni l'acqua si toglie: a destra del pannello si vede il gioco che cambia. Intanto nessuno viene.
+func scopri(si: bool) -> void:
+	if get_tree().paused:
+		_acqua.visible = not si
+
+
 ## Riprendi: l'acqua cala, e solo a schermo libero il gioco riparte. Chi chiama aspetta la fine.
 func cala() -> void:
 	if _calando:

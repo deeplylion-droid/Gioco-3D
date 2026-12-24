@@ -21,6 +21,7 @@ func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	add_to_group(&"persist")
 	Preferenze.segui(self, func():
+		TreMani.aggiorna_testo()
 		DisegnoPastello.fermi = bool(Preferenze.valore(&"meno_movimento"))
 		Pausa.tranquilla = bool(Preferenze.valore(&"pausa_tranquilla")))
 	TreMani.collega_progetto()
@@ -28,6 +29,8 @@ func _ready() -> void:
 	GameState.luci_cambiate.connect(func(l): TreMani.rovina(l == GameState.Luci.BLACKOUT))
 	TreMani.rovina(GameState.luci == GameState.Luci.BLACKOUT)
 	add_child(FotoDelLuogo.new())
+	add_child(Comodita.new())
+	add_child(Didascalie.new())
 	GameState.player_respawned.connect(func(): LuneSulMuro.rimetti(get_tree().current_scene))
 
 
@@ -115,6 +118,9 @@ static func svegliati(albero: SceneTree) -> void:
 			LuneSulMuro.asciugamano(g)
 	g.input_enabled = false
 	if lune:
+		# (ti hanno girato verso il muro: le lune sono la prima cosa che vedi)
+		g.look_at_point(lune.global_position + Vector3.UP * 0.12)
+		await albero.process_frame
 		velo.scappa(g, lune.to_global(lune.ultima()))
 	await velo.apri_occhi(1.3 if notti > 0 else 0.9)
 	if is_instance_valid(g) and g == GameState.player and not GameState.is_dying:

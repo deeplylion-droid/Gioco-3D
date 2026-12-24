@@ -42,6 +42,11 @@ func _run() -> void:
 	var g := GameState.player
 	await _frames(60, false)
 	await _frames(8)
+	if a.size() > 3 and a[3] == "lune":
+		await _lune(g)
+		print("SCATTI FINITI")
+		get_tree().quit()
+		return
 	# la foto del posto, com'è al salvataggio
 	var f := Game.get_node(^"Interfaccia/FotoDelLuogo") as FotoDelLuogo
 	f.scatta()
@@ -56,32 +61,7 @@ func _run() -> void:
 			DirAccess.copy_absolute(ProjectSettings.globalize_path("user://dorme_%d.jpg" % k), cartella.path_join("dorme_%d.jpg" % k))
 	# le lune: ci si gira verso il muro
 	g.water_pack.set_equipped(false, false)
-	# (in giro per la stanza finché c'è un muro libero per trenta lune: come farebbe chi sceglie dove mettere il checkpoint)
-	for giro in 60:
-		if LuneSulMuro.cerca_posto(g, 30) != Transform3D():
-			break
-		var a := giro * 2.4
-		g.teleport(Vector3(1.6, 0.02, 2.4) + Vector3(sin(a), 0, cos(a)) * (0.4 + giro * 0.05), a)
-		await get_tree().physics_frame
-	print("SCATTO lune da ", g.global_position)
-	for n in [1, 4, 7, 30]:
-		for l in get_tree().current_scene.find_children("*", "LuneSulMuro", true, false):
-			l.free()
-		var l := LuneSulMuro.disegna(g, n)
-		if l == null:
-			print("SCATTO senza posto per le lune")
-			break
-		if n == 7:
-			var posto := l.global_transform
-			l.free()
-			l = LuneSulMuro.metti(get_tree().current_scene, posto, n, true)
-			l._briciole()
-		g.look_at_point(l.global_position + Vector3.UP * 0.1)
-		if n == 4:
-			LuneSulMuro.asciugamano(g)
-		await _frames(30, false)
-		await _frames(5)
-		await _scatta("lune_%02d" % n)
+	await _lune(g)
 	var v := FotoSviluppo.nuova(0)
 	var cl := CanvasLayer.new()
 	cl.layer = 110
@@ -103,3 +83,30 @@ func _run() -> void:
 			w.free()
 	print("SCATTI FINITI")
 	get_tree().quit()
+
+
+func _lune(g: Player) -> void:
+	g.water_pack.set_equipped(false, false)
+	# a ogni salvataggio vero della scena: dove ti sveglieresti
+	var posti: Array = []
+	for c: Checkpoint in get_tree().current_scene.find_children("*", "Checkpoint", true, false):
+		if posti.all(func(p): return p.get_spawn_transform().origin.distance_to(c.get_spawn_transform().origin) > 1.0):
+			posti.append(c)
+	print("SCATTO salvataggi ", posti.size())
+	for k in posti.size():
+		var c := posti[k] as Checkpoint
+		var t := c.get_spawn_transform()
+		g.teleport(t.origin, t.basis.get_euler().y)
+		await _frames(20, false)
+		for n in ([1, 4, 7, 30] if k == 0 else [4, 30]):
+			for x in get_tree().current_scene.find_children("*", "LuneSulMuro", true, false):
+				x.free()
+			var l := LuneSulMuro.disegna(g, n)
+			if l == null:
+				print("SCATTO senza posto per ", n, " lune a ", c.name, " ", t.origin)
+				continue
+			print("SCATTO posto di ", c.name, ": muro ", l.global_position, " da ", g.global_position)
+			g.look_at_point(l.global_position + Vector3.UP * 0.12)
+			await _frames(20, false)
+			await _frames(4)
+			await _scatta("lune_%d_%02d" % [k, n])
