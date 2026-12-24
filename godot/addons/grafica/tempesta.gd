@@ -111,6 +111,19 @@ func lampo_ora(forza := 1.0, distanza_km := -1.0, azimut := NAN) -> void:
 		func(): tuono.emit(intensita_tuono, distanza_km))
 
 
+## Ferma la tempesta con il lampo a [param i] (0: nessun lampo), da [param az] (radianti): per gli scatti e le scene.
+## Con [param i] negativo riparte da sola.
+func ferma(i: float, az := 0.6) -> void:
+	automatica = i < 0.0
+	_impulsi.clear()
+	intensita = maxf(i, 0.0)
+	_elevazione = deg_to_rad(58.0)
+	_imposta_direzione(az)
+	luce.light_energy = energia_lampo * intensita
+	luce.visible = intensita > 0.003
+	_imposta_parametri(intensita, 0.0)
+
+
 func _imposta_direzione(az: float) -> void:
 	# La luce arriva dall'alto, dalla parte del fulmine.
 	var verso_fulmine := Vector3(sin(az) * cos(_elevazione), sin(_elevazione), cos(az) * cos(_elevazione))

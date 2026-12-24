@@ -14,6 +14,9 @@ uniform float opacita_min = 0.0;
 uniform float bolle = 0.15;                       // 0-1: salgono di più quando lo sbatti
 uniform float tempo = 0.0;
 
+// La profondità schiacciata della lancia in mano (LanceRig.CLIP_VICINO).
+uniform float clip_vicino = 0.35;
+
 varying vec3 mondo;
 varying vec3 dentro_tubo;
 
@@ -24,6 +27,7 @@ float caso(vec2 p) {
 }
 
 void vertex() {
+	Z_CLIP_SCALE = clip_vicino;
 	mondo = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
 	dentro_tubo = VERTEX;
 }

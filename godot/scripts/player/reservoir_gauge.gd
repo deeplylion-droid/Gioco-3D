@@ -102,6 +102,8 @@ static func materiale_plastica(colore: Color) -> StandardMaterial3D:
 	m.metallic_specular = 0.9
 	m.rim_enabled = true
 	m.rim = 0.4
+	m.use_z_clip_scale = true
+	m.z_clip_scale = LanceRig.CLIP_VICINO
 	return m
 
 
@@ -118,6 +120,8 @@ static func materiale_tappi() -> StandardMaterial3D:
 	var m := StandardMaterial3D.new()
 	m.albedo_color = Color(0.98, 0.55, 0.12)
 	m.roughness = 0.45
+	m.use_z_clip_scale = true
+	m.z_clip_scale = LanceRig.CLIP_VICINO
 	return m
 
 
@@ -128,6 +132,8 @@ static func materiale_tacca(colore: Color) -> StandardMaterial3D:
 	m.emission = colore
 	m.emission_energy_multiplier = 0.4
 	m.roughness = 0.5
+	m.use_z_clip_scale = true
+	m.z_clip_scale = LanceRig.CLIP_VICINO
 	return m
 
 
@@ -211,7 +217,8 @@ func _process(delta: float) -> void:
 		visible = _pack.tank_indicator == WaterPack.TankIndicator.LANCE
 	# Il livello segue il serbatoio con un po' di morbidezza (niente scatti).
 	_shown = lerpf(_shown, fill, 1.0 - exp(-8.0 * delta))
-	var half := radius * 0.82 if horizontal else length * 0.47
+	# (la lancia in mano è disegnata in scala: Corpo.SCALA_LANCIA)
+	var half := (radius * 0.82 if horizontal else length * 0.47) * global_basis.y.length()
 	var quota := -half + 2.0 * half * _shown
 	if _shown <= 0.002:
 		quota = -10.0

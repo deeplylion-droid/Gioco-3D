@@ -1,0 +1,7 @@
+config_version=5
+[application]
+config/name="prova_giro"
+config/features=PackedStringArray("4.7", "Forward Plus")
+[rendering]
+textures/vram_compression/import_etc2_astc=false
+lights_and_shadows/positional_shadow/atlas_size=4096

@@ -582,6 +582,10 @@ func reset_progress() -> void:
 	var interfaccia := get_node_or_null(^"/root/Game/Interfaccia")
 	if interfaccia:
 		interfaccia.call(&"azzera")
+	# (la mente di lei: autoload dopo questo)
+	var lei := get_node_or_null(^"/root/Lei")
+	if lei:
+		lei.call(&"azzera")
 	_removed.clear()
 	_parcheggiati.clear()
 	_collected.clear()
