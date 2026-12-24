@@ -65,10 +65,17 @@ func pioggia(db: float, secondi := 1.0) -> void:
 	_pioggia_passo = absf(db - _pioggia_db) / maxf(secondi, 0.01)
 
 
+## La pioggia tace e lei è scoperta, adesso.
+func scoperta() -> bool:
+	return _t >= 0.0
+
+
 func _metti() -> void:
 	if _due:
+		# quando la pioggia si abbassa davvero lei affiora: finché la copre, mai un decibel in più
+		var affiora := clampf(-(_pioggia_db + 6.0) * 1.5, 0.0, 16.0) if not scoperta() else 0.0
 		_due.set_sync_stream_volume(0, _pioggia_db)
-		_due.set_sync_stream_volume(1, float(dati["sotto_db"]) + margine if attiva else -80.0)
+		_due.set_sync_stream_volume(1, float(dati["sotto_db"]) + margine + affiora if attiva else -80.0)
 
 
 func aggiorna(delta: float) -> void:

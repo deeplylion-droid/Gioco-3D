@@ -1,6 +1,8 @@
 {
- "base": {"Fondo": 0, "Nave": -16, "Effetti": -6, "Lei": 0, "Bimbi": -4, "Corpo": -8, "Zaino": -9, "Musica": -4, "Testa": 0, "Interfaccia": -11},
+ "base": {"Fondo": 0, "Nave": -18, "Effetti": -6, "Lei": 0, "Bimbi": -4, "Corpo": -8, "Zaino": -9, "Musica": -4, "Testa": 0, "Interfaccia": -11},
+ "db_nome": {"tuono_vicino": -8, "tuono_lontano": -8, "vetri_tremano": -2},
  "quadri": {
+  "vuoto":       {"Fondo": -34, "Nave": -20},
   "ascolto":     {"Fondo": -6, "Nave": -12},
   "sorda":       {"Fondo": -8, "Nave": -8, "riverbero": -18},
   "festa":       {"Fondo": -12, "Nave": -18},

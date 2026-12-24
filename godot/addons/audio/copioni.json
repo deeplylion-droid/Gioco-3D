@@ -44,8 +44,8 @@
   {"t": 2.0,  "fai": "segna", "nome": "lampo"},
   {"t": 3.2,  "fai": "suona", "nome": "tuono_vicino", "db": 2},
   {"t": 3.35, "fai": "suona", "nome": "vetri_tremano", "db": 4},
-  {"t": 6.6,  "fai": "pioggia", "db": -26, "in": 1.5},
-  {"t": 13.0, "fai": "pioggia", "db": 0, "in": 4.0}
+  {"t": 6.4,  "fai": "quadro", "nome": "vuoto", "in": 1.2},
+  {"t": 13.6, "fai": "quadro", "nome": "vuoto", "in": 5.0, "acceso": false}
  ],
  "pompa_1": [{"t": 0.0, "fai": "suona", "nome": "anello_pompa", "nota": 55, "campione": 60, "dove": "pompa"}],
  "pompa_2": [{"t": 0.0, "fai": "suona", "nome": "anello_pompa", "nota": 59, "campione": 60, "dove": "pompa"}],

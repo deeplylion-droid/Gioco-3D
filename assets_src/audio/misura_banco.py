@@ -98,7 +98,7 @@ def main():
     print('LUFS: ' + ', '.join(f'{n} {v:.1f}' for n, v in L.items()) + f', silenzio {sil:.1f}, mano {mano:.1f} (volume generale {dati["generale_db"]:.1f} dB, da aggiungere)')
     giudica(-48 <= L['fermo'] <= -40, f"sotto coperta, fermo: {L['fermo']:.1f} (-44 +-4)")
     giudica(L['infermeria'] < L['fermo'] - 5, f"in infermeria la nave tace: {L['infermeria']:.1f}")
-    giudica(-28 <= L['sala'] <= -20, f"in sala piove: {L['sala']:.1f}")
+    giudica(-35 <= L['sala'] <= -27, f"in sala piove: {L['sala']:.1f}")
     giudica(L['passi'] > L['fermo'] + 6, f"i passi escono dal fondo: {L['passi']:.1f}")
     s = terzi(y['lei_lontana']) - terzi(y['fermo'])
     giudica((s > 6).sum() >= 3, f'la sua voce lontana supera il fondo di 6 dB in {(s > 6).sum()} terzi (almeno 3)')

@@ -85,6 +85,7 @@ func _run() -> void:
 	AudioLoop.forza_riproduzione(true)
 	Audio.salva_su_disco = false
 	Audio.ripristina_volumi()
+	Audio.corpo.fiati = false      # (qui si misurano le stanze: il fiato riempirebbe le code)
 	_costruisci()
 	DirAccess.make_dir_recursive_absolute(CARTELLA)
 	_rec = AudioEffectRecord.new()

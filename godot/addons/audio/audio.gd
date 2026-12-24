@@ -183,7 +183,7 @@ const TARATURA := {
 	&"goccia_nota": [BUS_EFFETTI, -4.0, 2.0, 26.0, 0.0],
 	&"goccia_contraria": [BUS_EFFETTI, 4.0, 2.5, 20.0, 0.5],
 	&"goccia_sciabordio": [BUS_EFFETTI, 0.0, 3.0, 22.0, 1.0],
-	&"mare_ricade": [BUS_AMBIENTE, 2.0, 0.0, 0.0, 0.0],
+	&"mare_ricade": [BUS_AMBIENTE, -2.0, 0.0, 0.0, 0.0],
 	&"mare_colpo": [BUS_AMBIENTE, 6.0, 14.0, 90.0, 0.5],
 	&"nave_catena": [BUS_AMBIENTE, 0.0, 6.0, 45.0, 1.0],
 	&"rele": [BUS_EFFETTI, -4.0, 2.0, 20.0, 0.8],
@@ -412,7 +412,7 @@ func suona(nome: StringName, dove: Variant = null, volume_db := 0.0, tono := 1.0
 		player = _prendi_2d(StringName(t[0]) == BUS_INTERFACCIA, _priorita(bus))
 	player.stream = stream
 	player.bus = bus
-	player.volume_db = float(t[1]) + volume_db
+	player.volume_db = float(t[1]) + volume_db + (float(missaggio.dati["db_nome"].get(String(nome), 0.0)) if missaggio else 0.0)
 	player.pitch_scale = clampf(p_tono, 0.05, 4.0)
 	_avvia(player)
 	# (i suoni che hanno già dentro la distanza, unit_size 40, danno solo la direzione: niente muri)
@@ -1145,6 +1145,7 @@ func _aggiorna_fondi() -> void:
 	if stanze and stanze.attive:
 		# quanta tempesta arriva qui: piena sotto la cupola, un filo sotto la porta negli interni, niente sotto coperta
 		var arriva := pow(stanze.cielo, 1.3) if tempesta or stanze.nome == &"menu" else 0.0
+		arriva *= db_to_linear(float(stanze.stanza.get("pioggia", 0.0)))
 		if not c_e_giocatore and stanze.nome != &"menu":
 			arriva = 0.0
 		v[&"pioggia_cupola_loop"] = arriva if arriva > 0.002 else 0.0
@@ -2621,7 +2622,7 @@ class CantoPrima:
 		var scelta: Array = _scegli() if gs and int(gs.get(&"luci")) != 0 else [null, &""]
 		lei = scelta[0]
 		fase = scelta[1]
-		if a.acqua and a.acqua.canta_la_firma():
+		if a.acqua and (a.acqua.canta_la_firma() or a.nascosta.scoperta()):
 			# (la firma: una bocca sola)
 			if canta():
 				_zitto(0.25)
