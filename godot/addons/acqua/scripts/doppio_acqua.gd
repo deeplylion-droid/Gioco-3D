@@ -107,7 +107,7 @@ func _prepara(lei: Node3D) -> void:
 	_copia.add_child(corpo)
 	for n in corpo.find_children("*", "", true, false) + [corpo]:
 		if n is GeometryInstance3D:
-			n.layers = STRATO  # strati: solo la camera del riflesso
+			Strati.metti(n as GeometryInstance3D, STRATO)   # solo la camera del riflesso
 			n.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 			n.gi_mode = GeometryInstance3D.GI_MODE_DISABLED
 			if n is MeshInstance3D and n.mesh:
@@ -122,7 +122,7 @@ func _prepara(lei: Node3D) -> void:
 	_luce.light_color = Color(1.0, 0.55, 0.75)
 	_luce.light_energy = 3.0
 	_luce.omni_range = 7.0
-	_luce.light_cull_mask = STRATO
+	_luce.light_cull_mask = STRATO   # strati: fuori scena
 	_luce.shadow_enabled = false
 	_luce.light_volumetric_fog_energy = 0.0
 	_copia.add_child(_luce)
