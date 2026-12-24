@@ -316,6 +316,14 @@ jobs:
         if: steps.progetto.outputs.presente == 'si'
         run: godot --headless --path godot --fixed-fps 60 --script res://tests/run.gd -- res://tests/test_tappe56.gd
 
+      - name: Test della stiva leggera (il raccordo a richiesta, la porta che lo aspetta, ogni ripartenza)
+        if: steps.progetto.outputs.presente == 'si'
+        run: godot --headless --path godot --script res://tests/run.gd -- res://tests/tecnici/test_stiva_leggera.gd
+
+      - name: Test della regia del risveglio (sala pompe, secondo per secondo, e il fosfene)
+        if: steps.progetto.outputs.presente == 'si'
+        run: godot --headless --path godot --fixed-fps 60 --script res://tests/run.gd -- res://tests/tecnici/test_regia_risveglio.gd
+
       - name: Test dell'enigma dei giocattoli (spinti col getto sull'acqua e sul fondo vuoto, nei due ordini; i piatti, il lampeggiante e la botola)
         if: steps.progetto.outputs.presente == 'si'
         run: godot --headless --path godot --fixed-fps 60 --script res://tests/run.gd -- res://tests/test_enigma_giocattoli.gd

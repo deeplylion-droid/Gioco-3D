@@ -33,7 +33,7 @@ void fragment() {
 	vec3 s = morbida(stanza, uv, 1.4 * sfoca);
 	float l = dot(s, vec3(0.3, 0.6, 0.1));
 	// solo le cose luminose bruciano la retina
-	float b = smoothstep(0.10, 0.75, l);
+	float b = smoothstep(0.02, 0.38, l);
 	vec3 a = clamp(morbida(sagome_a, uv, sfoca), 0.0, 1.0);
 	vec3 c = clamp(morbida(sagome_b, uv, sfoca), 0.0, 1.0);
 	a.r = mix(a.r, clamp(morbida(voltato, uv, sfoca).r, 0.0, 1.0), si_volta);

@@ -397,8 +397,7 @@ func _decal() -> void:
 		MaterialiInterni.decal(sala, "ruggine", Vector3(x, 3.6, -5.98), Vector3(0, 0, 1), 0.8, 1.8, 0.8)
 	for p in [Vector3(-4.4, 5.48, 0.6), Vector3(4.0, 5.48, -2.0), Vector3(-6.0, 5.48, 3.5)]:
 		MaterialiInterni.decal(sala, "macchia", p, Vector3.DOWN, 2.2, 2.2, 0.7, rng.randf_range(0, TAU))
-	for p in [Vector3(-4.6, 0.0, -1.2), Vector3(2.2, 0.0, 1.0), Vector3(6.4, 0.0, 3.4)]:
-		MaterialiInterni.decal(sala, "macchia", p, Vector3.UP, 1.6, 1.6, 0.6, rng.randf_range(0, TAU))
+	# (a terra niente macchie: sul pavimento pulito sembravano ombre senza padrone; ci sono le pozze vere)
 	MaterialiInterni.decal(sala, "crepa", Vector3(-8.98, 0.7, 4.0), Vector3(1, 0, 0), 1.0, 1.0, 0.9, 1.0)
 
 

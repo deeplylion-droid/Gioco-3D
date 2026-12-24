@@ -1042,6 +1042,9 @@ func _assicura_lei() -> void:
 		_luce.visible = false
 		_luce.set_meta(&"risveglio_ignora", true)
 		add_child(_luce)
+		# è l'acqua intera che si accende da dentro, non solo i muri (build di stupore, tecnici 4): uno dei posti già
+		# calcolati dello shader dell'acqua. Indietro: togliere questa riga
+		WaterManager.register_underwater_light(_luce, 2.0, 5.0)
 	if not (_viso and is_instance_valid(_viso)):
 		_viso = WaterHitbox.new()
 		_viso.name = "Viso"
@@ -1062,6 +1065,9 @@ func _assicura_lei() -> void:
 func _notification(what: int) -> void:
 	if what == NOTIFICATION_PREDELETE:
 		if _luce and is_instance_valid(_luce) and is_ancestor_of(_luce):
+			var wm := (Engine.get_main_loop() as SceneTree).root.get_node_or_null(^"WaterManager")
+			if wm:
+				wm.call(&"unregister_glow", _luce)
 			_luce = null
 		if _lei and is_instance_valid(_lei) and is_ancestor_of(_lei):
 			_lei = null

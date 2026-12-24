@@ -60,6 +60,7 @@ var _coperta := 0.0          # quanto la mano la copre (0..1)
 var _tw_forza: Tween
 var _corpo_acqua: Node
 var _latte := 0.0
+var _mano_giu := 0.0         # 0 fuori dal riquadro, 1 chiusa sull'ombra del giocatore
 
 
 func _ready() -> void:
@@ -75,7 +76,7 @@ func prepara(tec: Node3D, ris: Node) -> void:
 	mano = ManoOmbra.new()
 	mano.name = "Mano"
 	add_child(mano)
-	mano.mesh().layers = 1 | OMBRA
+	Strati.metti(mano.mesh(), 1 | OMBRA)
 	mano.visible = false
 	_su = SpotLight3D.new()
 	_su.name = "LeiDalFondo"
@@ -419,10 +420,11 @@ func _mano_apre() -> void:
 	mano.position = VASCA + Vector3(-1.05, LUCE_Y + 0.72, 0.05)
 	mano.rotation = Vector3(0, 0, deg_to_rad(-3.0))
 	var tw := create_tween().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
-	tw.tween_property(mano, ^"position", VASCA + Vector3(-0.24, LUCE_Y + 0.60, 0.0), 0.75)
+	tw.tween_property(mano, ^"position", VASCA + Vector3(-0.24, LUCE_Y + 0.52, 0.0), 0.75)
 	mano.vai(1.0, 1.0, 0.0, 0.85)
 	if versione == &"corridoio":
 		_scena_della_porta()
+		_mano_alla_porta()
 
 
 ## Scende e si chiude: l'ombra cresce, poi tutto va a zero in un quarto di secondo.
@@ -434,14 +436,19 @@ func _mano_chiude() -> void:
 	c.tween_interval(0.20)
 	c.tween_property(self, ^"_coperta", 1.0, 0.25)
 	if _mano_porta:
-		_mano_porta.vai(0.0, 0.0, 0.0, 0.42)
+		# le dita si chiudono attorno alla sua ombra
+		_mano_porta.vai(0.42, 0.0, 0.0, 0.42)
+		create_tween().set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN).tween_property(self, ^"_mano_giu", 1.0, 0.42)
 
 
 func _apri_ancora(secondi: float) -> void:
 	var tw := create_tween().set_parallel().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
-	tw.tween_property(mano, ^"position", VASCA + Vector3(-0.24, LUCE_Y + 0.60, 0.0), secondi)
+	tw.tween_property(mano, ^"position", VASCA + Vector3(-0.24, LUCE_Y + 0.52, 0.0), secondi)
 	tw.tween_property(self, ^"_coperta", 0.0, secondi * 0.5)
 	mano.vai(1.0, 1.0, 0.0, secondi)
+	if _mano_porta:
+		_mano_porta.vai(1.0, 1.0, 0.0, secondi)
+		create_tween().tween_property(self, ^"_mano_giu", 0.7, secondi)
 
 
 func _mano_riapre() -> void:
@@ -456,6 +463,11 @@ func _mano_saluta() -> void:
 	for s in [1.0, -1.0, 1.0]:
 		tw.tween_property(mano, ^"saluto", s, 0.2)
 	tw.tween_property(mano, ^"saluto", 0.0, 0.12)
+	if _mano_porta:
+		var tp := create_tween().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+		tp.tween_interval(0.30)
+		for s in [1.0, -1.0, 1.0, 0.0]:
+			tp.tween_property(_mano_porta, ^"saluto", s, 0.2)
 
 
 ## Nel buio: sul bordo della vasca, dalla parte del giocatore, una paperella bagnata, messa dritta, rivolta a lui.
@@ -556,6 +568,9 @@ func _luce_di_lei(delta: float) -> void:
 	# respira appena, e la rete delle onde gira piano sul soffitto
 	var vivo := 0.93 + 0.05 * sin(s * 2.1) + 0.03 * sin(s * 5.3 + 1.0)
 	var k := _forza * vivo * (1.0 - _coperta)
+	if in_corso and t < 26.0 and _sagoma == null and dove_sta() == &"corridoio":
+		_scena_della_porta()
+	_segui_giocatore()
 	_su.light_energy = E_SU * k
 	_rimbalzo.light_energy = E_RIMBALZO * k * (0.55 + 0.45 * mano.apertura if mano.visible else 1.0)
 	_acqua.light_energy = E_ACQUA * k
@@ -592,41 +607,54 @@ func _registra_acqua(si: bool) -> void:
 
 # --- Chi è già nel corridoio -------------------------------------------------------------------------
 
-## Il rosa passa dalla porta alle sue spalle e disegna la sua ombra sul muro in fondo; cinque dita entrano nel
-## riquadro.
+## Il rosa passa dalla porta alle sue spalle e disegna la sua ombra sul muro in fondo, col disegno della medusa: un
+## riquadro largo quanto la porta. Appena lui è nel corridoio, dal secondo 15,9 in poi.
 func _scena_della_porta() -> void:
+	if _sagoma != null:
+		return
 	for percorso in ["Ambienti/SalaPompe/SALA_struttura", "Ambienti/SalaPompe/SALA_parete_est"]:
 		var m := _tec.get_node_or_null(percorso) as VisualInstance3D
 		if m:
 			Strati.metti(m, m.layers | OMBRA)
+	_sagoma = (load(CuorePompe.DOVE + "sagoma_giocatore.glb") as PackedScene).instantiate() as Node3D
+	add_child(_sagoma)
+	for m in _sagoma.find_children("*", "GeometryInstance3D", true, false):
+		Strati.metti(m as GeometryInstance3D, OMBRA)
+		(m as GeometryInstance3D).cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY
+	_porta.visible = true
+
+
+## Poi, dall'alto del riquadro, scende una mano grande più di lui: solo ombra, a metà strada fra la luce e il muro.
+func _mano_alla_porta() -> void:
 	_mano_porta = ManoOmbra.new()
 	_mano_porta.name = "ManoAllaPorta"
 	add_child(_mano_porta)
 	var g := _mano_porta.mesh()
-	g.layers = OMBRA
+	Strati.metti(g, OMBRA)
 	g.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY
-	# il palmo verso la luce (a ovest), le dita che entrano da nord
-	_mano_porta.basis = Basis(Vector3.BACK, Vector3.RIGHT, Vector3.UP)
-	_mano_porta.apertura = 1.0
-	_mano_porta.ventaglio = 1.0
-	_mano_porta.position = Vector3(43.5, 0.86, 0.05)
-	create_tween().set_trans(Tween.TRANS_SINE).tween_property(_mano_porta, ^"position:z", 0.88, 0.75)
-	_sagoma = (load(CuorePompe.DOVE + "sagoma_giocatore.glb") as PackedScene).instantiate() as Node3D
-	add_child(_sagoma)
-	for m in _sagoma.find_children("*", "GeometryInstance3D", true, false):
-		(m as GeometryInstance3D).layers = OMBRA
-		(m as GeometryInstance3D).cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY
-	_segui_giocatore()
-	_porta.visible = true
+	# le dita in giù, il palmo verso la luce
+	_mano_porta.basis = Basis(Vector3.DOWN, Vector3.RIGHT, Vector3.BACK).scaled(Vector3.ONE * 1.5)
+	_mano_porta.apertura = 0.75
+	_mano_porta.ventaglio = 0.6
+	_mano_giu = 0.0
+	_mano_porta.vai(1.0, 1.0, 0.0, 0.8)
+	create_tween().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT).tween_property(self, ^"_mano_giu", 0.7, 0.85)
 
 
+## La mano sta sulla riga fra la luce e il giocatore: la sua ombra gli arriva sempre addosso, dovunque sia.
 func _segui_giocatore() -> void:
-	while is_instance_valid(_sagoma) and is_inside_tree():
-		var p := GameState.player as Player
-		if p and is_instance_valid(p):
-			_sagoma.global_position = p.global_position
-			_sagoma.global_rotation = Vector3(0, p.yaw + PI, 0)
-		await get_tree().process_frame
+	var p := GameState.player as Player
+	if _sagoma == null or not is_instance_valid(_sagoma) or p == null or not is_instance_valid(p):
+		return
+	_sagoma.global_position = p.global_position
+	_sagoma.global_rotation = Vector3(0, p.yaw + PI, 0)
+	if _mano_porta and is_instance_valid(_mano_porta):
+		var l := _tec.to_local(p.global_position)
+		var x := 43.4
+		var k := (x - _porta.position.x) / maxf(l.x - _porta.position.x, 0.1)
+		# (0: sopra la testa, 0,7: le dita aperte sulle spalle, 1: chiusa attorno al petto)
+		var cima := lerpf(3.9, 2.15, _mano_giu)
+		_mano_porta.position = Vector3(x, _porta.position.y + (cima - _porta.position.y) * k, _porta.position.z + (l.z - _porta.position.z) * k)
 
 
 func _suona(nome: StringName, dove: Variant = null, db := 0.0, tono := 1.0) -> Node:

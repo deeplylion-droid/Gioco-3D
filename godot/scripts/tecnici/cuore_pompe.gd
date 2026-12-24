@@ -228,6 +228,7 @@ func _orme() -> void:
 		d.size = Vector3(lato, 0.3, lato)
 		d.albedo_mix = 0.85
 		d.normal_fade = 0.6
+		d.cull_mask = 1        # (solo il pavimento: sugli stivaletti la vernice si stampava addosso)
 		add_child(d)
 		# la punta della texture (-Z della decal) verso il cuore, a ovest
 		d.position = (_posto(i) if i < 6 else POSTO_GRANDE) - _sala.position
@@ -247,8 +248,8 @@ func _fila() -> void:
 	mat.metallic = 0.0
 	mat.metallic_texture = null
 	mat.roughness_texture = null
-	mat.roughness = 0.22
-	mat.metallic_specular = 0.6
+	mat.roughness = 0.3
+	mat.metallic_specular = 0.4
 	var mm := MultiMesh.new()
 	mm.transform_format = MultiMesh.TRANSFORM_3D
 	mm.use_colors = true
@@ -258,6 +259,7 @@ func _fila() -> void:
 	stivaletti.name = "Stivaletti"
 	stivaletti.multimesh = mm
 	stivaletti.material_override = mat
+	stivaletti.layers = 1 << 1   # strati: fuori scena (prima di add_child)
 	add_child(stivaletti)
 	stivaletti.position = -_sala.position      # (le posizioni si scrivono nelle coordinate di Tecnici)
 	for i in 12:
