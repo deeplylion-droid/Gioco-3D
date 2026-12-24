@@ -21,6 +21,13 @@ const PELLI := {
 	# nelle cabine la stessa carta, più scaldata dalla lampada: ambra
 	"pelle_carta_cabine": ["pelle_carta", {"ingiallita": 0.95}],
 	"pelle_soffitto": ["pelle_ferro", {"scrostato": 0.20, "vernice": Color(0.62, 0.58, 0.48), "vernice_sotto": Color(0.36, 0.28, 0.17), "minio": Color(0.24, 0.15, 0.08), "bagnato": 0.22, "lucido": 0.5, "linea": false}],
+	# gli spogliatoi, verde acqua; lo stanzino, crema e ocra
+	"pelle_verde": ["pelle_ferro", {"scrostato": 0.34, "vernice": Color(0.090, 0.290, 0.270), "vernice_sotto": Color(0.30, 0.34, 0.28), "lucido": 0.28}],
+	"pelle_verde_chiaro": ["pelle_ferro", {"scrostato": 0.36, "vernice": Color(0.40, 0.56, 0.50), "vernice_sotto": Color(0.42, 0.40, 0.31)}],
+	"pelle_crema": ["pelle_ferro", {"scrostato": 0.32, "vernice": Color(0.62, 0.53, 0.36), "vernice_sotto": Color(0.30, 0.32, 0.25), "bagnato": 0.1}],
+	"pelle_ocra": ["pelle_ferro", {"scrostato": 0.34, "vernice": Color(0.36, 0.20, 0.075), "vernice_sotto": Color(0.22, 0.24, 0.18), "bagnato": 0.1}],
+	"vetrocemento": ["vetrocemento", {}],
+	"specchio_appannato": ["specchio_appannato", {"forza": 1.35}],
 	"pelle_moquette": ["pelle_moquette", {}],
 	"stoffa_spugna": ["pelle_stoffa", {}],
 	"stoffa_coperta": ["pelle_stoffa", {"colore": Color(0.14, 0.27, 0.30), "riccio": 0.5, "disegno": true}],
@@ -123,6 +130,28 @@ static func _semplice(nome: String) -> Material:
 				m.emission_enabled = true
 				m.emission = Color(1.0, 0.56, 0.20)
 				m.emission_energy_multiplier = 2.6
+		"tenda_doccia":
+			m.albedo_color = Color(0.66, 0.70, 0.66, 0.90)
+			m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA_DEPTH_PRE_PASS
+			m.roughness = 0.34
+			m.cull_mode = BaseMaterial3D.CULL_DISABLED
+			m.backlight_enabled = true
+			m.backlight = Color(0.42, 0.50, 0.48)
+		"plastica_rossa", "plastica_gialla", "plastica_arancio", "tazza_turchese", "tazza_rossa", "tazza_verde", "tazza_viola", "tazza_blu":
+			m.albedo_color = {"plastica_rossa": Color(0.55, 0.045, 0.035), "plastica_gialla": Color(0.72, 0.46, 0.05), "plastica_arancio": Color(0.75, 0.24, 0.03),
+				"tazza_turchese": Color(0.08, 0.50, 0.47), "tazza_rossa": Color(0.52, 0.05, 0.04), "tazza_verde": Color(0.13, 0.38, 0.12),
+				"tazza_viola": Color(0.30, 0.12, 0.44), "tazza_blu": Color(0.07, 0.15, 0.48)}[nome]
+			m.roughness = 0.34
+		"latta_lanterna":
+			m.albedo_color = Color(0.42, 0.34, 0.22)
+			m.metallic = 0.7
+			m.roughness = 0.42
+			m.cull_mode = BaseMaterial3D.CULL_DISABLED
+		"lampadina_lanterna":
+			m.albedo_color = Color(1.0, 0.85, 0.6)
+			m.emission_enabled = true
+			m.emission = Color(1.0, 0.66, 0.30)
+			m.emission_energy_multiplier = 5.0
 		"pelle_nero":
 			m.albedo_color = Color(0.004, 0.004, 0.005)
 			m.roughness = 1.0
@@ -187,9 +216,25 @@ static func accendi(interni: Node3D) -> void:
 	cantiere.shadow_enabled = true
 	cantiere.shadow_blur = 0.6
 	cantiere.light_volumetric_fog_energy = 1.5
+	cantiere.light_specular = 0.25
 	interni.add_child(cantiere)
 	cantiere.position = Vector3(7.3, 2.1, -4.6)
 	cantiere.look_at(interni.to_global(Vector3(6.7, 0.2, -1.6)))
+	# il blu della sala sotto la saracinesca: entra solo quando sale, dal basso
+	var sala := SpotLight3D.new()
+	sala.name = "LuceSottoSerranda"
+	sala.light_color = Color(0.40, 0.62, 1.0)
+	sala.light_energy = 14.0
+	sala.spot_range = 7.0
+	sala.spot_angle = 48.0
+	sala.spot_attenuation = 0.7
+	sala.light_size = 0.2
+	sala.shadow_enabled = true
+	sala.light_volumetric_fog_energy = 3.0
+	sala.light_specular = 0.4
+	interni.add_child(sala)
+	sala.position = Vector3(9.7, 0.75, -22.0)
+	sala.look_at(interni.to_global(Vector3(9.7, 0.35, -18.0)))
 	_cabine(interni)
 
 
@@ -221,20 +266,29 @@ static func _cabine(interni: Node3D) -> void:
 	var letto := interni.find_child("cabina_grandi", true, false) as GeometryInstance3D
 	if letto:
 		comodino.position.y = 1.02
+	# il latte: la lampada dei tornelli attraverso il vetrocemento. Riempie il vapore delle docce, passa la porta della
+	# biancheria e arriva fioca fino in fondo al corridoio delle cabine
 	var latte := SpotLight3D.new()
 	latte.name = "LuceLatte"
 	latte.light_color = Color(0.80, 0.92, 1.0)
-	latte.light_energy = 7.0
-	latte.spot_range = 7.0
-	latte.spot_angle = 34.0
-	latte.spot_angle_attenuation = 0.6
-	latte.spot_attenuation = 0.7
-	latte.light_size = 0.25
+	latte.light_energy = 11.0
+	latte.spot_range = 11.0
+	latte.spot_angle = 58.0
+	latte.spot_angle_attenuation = 0.5
+	latte.spot_attenuation = 0.8
+	latte.light_size = 0.5
 	latte.shadow_enabled = true
-	latte.light_volumetric_fog_energy = 2.2
+	latte.shadow_blur = 2.0
+	latte.light_volumetric_fog_energy = 1.6
+	latte.light_specular = 0.0      # (la sorgente vera è la finestra, che si riflette da sola)
 	interni.add_child(latte)
-	latte.position = Vector3(4.3, 1.9, -12.0)
-	latte.look_at(interni.to_global(Vector3(-1.2, 0.75, -12.15)))
+	latte.position = Vector3(8.12, 1.35, -13.1)
+	latte.look_at(interni.to_global(Vector3(3.0, 0.95, -12.35)))
+	var torn := interni.get_node_or_null(^"LampadaTornelli/Luce") as Light3D
+	if torn:
+		torn.light_specular = 0.12     # (passa dal vetro e faceva uno specchio bianco sul pavimento delle docce)
+	for v in interni.find_children("vetrocemento_*", "GeometryInstance3D", true, false):
+		(v as GeometryInstance3D).cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 
 
 ## Le cose che si muovono nel corridoio e nelle cabine: la porta stagna, le porte che seguono il mare, la stoffa.
@@ -257,6 +311,32 @@ static func meccanismi(interni: Node3D, ambienti: Node3D) -> void:
 		pm.name = "PorteMare"
 		interni.add_child(pm)
 		pm.prepara(ambienti)
+	var note := DocceNote.new()
+	note.name = "DocceNote"
+	interni.add_child(note)
+	note.prepara(interni, ambienti)
+	var vetro := ambienti.find_child("specchio_spogliatoi", true, false) as MeshInstance3D
+	if vetro:
+		var sp := SpecchioAppannato.new()
+		sp.name = "Specchio"
+		interni.add_child(sp)
+		sp.prepara(vetro, materiale("specchio_appannato") as ShaderMaterial)
+	var lan := LanternaPesci.new()
+	lan.name = "Lanterna"
+	interni.add_child(lan)
+	lan.prepara(ambienti)
+	# nello stanzino comanda la lanterna: il neon è morto (le ombre dei pesci non reggono un'altra luce)
+	var neon := interni.find_child("neon_stanzino_neon", true, false)
+	if neon and neon.has_method(&"spegni"):
+		neon.call(&"spegni", false)
+	var regalo := RegaloZaino.new()
+	regalo.name = "Regalo"
+	interni.add_child(regalo)
+	regalo.prepara(ambienti, interni.get_node_or_null(^"Zaino") as Node3D)
+	var vas := VaschettaLuce.new()
+	vas.name = "VaschettaLuce"
+	interni.add_child(vas)
+	vas.prepara(interni, materiale("vetrocemento") as ShaderMaterial, interni.get_node_or_null(^"LuceLatte") as SpotLight3D)
 	_facce(ambienti)
 
 

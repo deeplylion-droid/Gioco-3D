@@ -56,8 +56,8 @@ func _ready() -> void:
 	_rastrelliera()
 	_prepara_luci()
 	KitInterni.accendi(self)
-	KitInterni.meccanismi(self, ambienti)
 	_prepara_docce()
+	KitInterni.meccanismi(self, ambienti)
 	pulsante_tornello.pressed.connect(_sblocca_tornello)
 	passaggio_tornello.body_entered.connect(_on_passaggio_tornello)
 	trigger_docce.body_entered.connect(_on_trigger_docce)
@@ -472,7 +472,7 @@ func apri_docce(aperte: bool) -> void:
 
 
 func _on_trigger_docce(body: Node3D) -> void:
-	if _docce_fatte or not body is Player:
+	if _docce_fatte or not body is Player or has_node(^"DocceNote"):   # (col kit le docce le conduce DocceNote)
 		return
 	_docce_fatte = true
 	apri_docce(true)

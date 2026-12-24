@@ -3,7 +3,7 @@ extends Node
 ## Uso:
 ##   xvfb-run -a -s "-screen 0 1280x720x24" godot --path godot --rendering-driver vulkan --fixed-fps 60 --resolution 1280x720 \
 ##        --script res://tests/run.gd -- res://tests/scatti_interni_kit.gd <cartella> <inquadrature> [preset] [frame] [azioni]
-## inquadrature: nomi di [constant VISTE] separati da virgole, o nome=x;y;z;x;y;z (occhio e mira). azioni: metodo=arg, separate da virgole,
+## inquadrature: nomi di [constant VISTE] separati da virgole, o nome=x;y;z;x;y;z (occhio e mira). azioni: metodo=arg, separate da |,
 ## chiamate sulla scena prima degli scatti.
 
 const VISTE := {
@@ -30,6 +30,11 @@ const VISTE := {
 	"facce": [1.55, 9.0, 1.75, 2.35, 9.0, 0.6],
 	"lui_porta": [0.35, 7.6, 1.62, 2.45, 9.4, 0.65],
 	"targa": [-0.95, 3.1, 1.6, -1.7, 3.0, 1.5],
+	"guardiano": [9.75, 15.75, 1.62, 12.2, 15.3, 1.0],
+	"specchio": [9.0, 4.2, 1.62, 9.2, 3.0, 1.55],
+	"tana": [12.3, 8.0, 1.0, 12.3, 6.6, 0.42],
+	"tana_muro": [12.4, 7.2, 1.55, 13.6, 10.6, 1.6],
+	"dita": [9.7, 19.75, 0.95, 9.7, 20.6, 1.12],
 	"unghiate": [15.2, 0.9, 1.62, 16.8, 2.6, 1.45],
 	"porta_vicina": [1.7, 1.1, 1.62, 0.0, 1.35, 1.15],
 	"oblo_vicino": [10.9, 0.85, 1.6, 10.6, -0.25, 1.5],
@@ -50,7 +55,7 @@ func _run() -> void:
 	var viste := (a[2] if a.size() > 2 else "scafo").split(",")
 	var preset := a[3] if a.size() > 3 and a[3] != "" else "alto"
 	var attesa := int(a[4]) if a.size() > 4 else 24
-	var azioni := a[5].split(",", false) if a.size() > 5 else PackedStringArray()
+	var azioni := a[5].split("|", false) if a.size() > 5 else PackedStringArray()
 	DirAccess.make_dir_recursive_absolute(out)
 	Game.pause_on_focus_loss = false
 	Grafica.salva_su_disco = false
@@ -66,7 +71,7 @@ func _run() -> void:
 		hud.visible = false
 	for z in azioni:
 		# Nodo:metodo[:argomento] (il nodo cercato per nome sotto la scena)
-		var kv := z.split(":")
+		var kv := z.split(":", true, 2)
 		var chi := level.find_child(kv[0], true, false)
 		if chi:
 			chi.callv(StringName(kv[1]), [str_to_var(kv[2])] if kv.size() > 2 else [])
@@ -85,7 +90,7 @@ func _run() -> void:
 	for n in level.find_children("*", "", true, false):
 		if n is LuceConchiglia:
 			(n as LuceConchiglia).ferma = 0.9
-		elif n.get_script() and String((n.get_script() as Script).get_global_name()) == "Neon":
+		elif n.get_script() and String((n.get_script() as Script).get_global_name()) == "Neon" and int(n.get(&"modalita")) != 4:
 			n.set(&"modalita", 0)
 			n.set(&"_raffica", 0.0)
 	for v in viste:
@@ -98,7 +103,7 @@ func _run() -> void:
 		else:
 			n = VISTE[v]
 		await _scatto(nome, Vector3(n[0], n[2], -n[1]), Vector3(n[3], n[5], -n[4]), attesa)
-	get_tree().quit()
+	Game.esci(0)
 
 
 func _scatto(nome: String, occhio: Vector3, mira: Vector3, attesa: int) -> void:

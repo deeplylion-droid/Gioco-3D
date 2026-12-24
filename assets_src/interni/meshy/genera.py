@@ -17,6 +17,9 @@ OGGETTI = {
     'mucchio': ('A soft messy heap of several crumpled white bath towels on the floor, damp.' + SPUGNA, 8000),
     'scarpe_lui': ('A pair of brown leather men dress loafers side by side, worn.' + VECCHIO, 6000),
     'scarpe_lei': ('A pair of women dark red leather shoes with low heel side by side, worn.' + VECCHIO, 6000),
+    'regalo': ('A bulky present the size of a backpack, wrapped in a soft striped beach towel with wide red and white stripes, gathered at the top and tied with a big yellow ribbon bow, a small blank square paper tag hanging from the ribbon.' + VECCHIO, 10000),
+    'telo_terra': ('A crumpled beach towel with wide red and white stripes lying in a loose heap on the floor, with a yellow ribbon untied on top.' + VECCHIO, 8000),
+    'mani': ('Two small child hands side by side gripping over the edge of a thin horizontal metal bar from behind, only the four fingers of each hand visible in front curled over the bar, slightly dirty skin, turquoise wax crayon under the short fingernails, hands end at the wrists. Photorealistic, no text, no logos.', 14000),
     'carrello': ('A narrow hotel housekeeping laundry cart, chrome tube frame on four small wheels, off-white canvas bag hanging from the frame, a few folded white towels on the top shelf.' + VECCHIO, 12000),
 }
 

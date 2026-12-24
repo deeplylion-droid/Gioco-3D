@@ -128,6 +128,8 @@ func _libera_luci_dalle_plafoniere() -> void:
 			if mi.mesh == null:
 				continue
 			var b := mi.global_transform * mi.get_aabb()
+			if luce.has_meta(&"kit_ombre"):
+				continue      # la lanterna dei pesci: è la latta bucata a fare le ombre
 			if b.size.length() < 4.0 and b.grow(0.12).has_point(p):
 				mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 				fondo = minf(fondo, b.position.y)

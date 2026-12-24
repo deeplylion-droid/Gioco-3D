@@ -38,7 +38,11 @@ COLORI = {'pelle_ferro': (0.5, 0.52, 0.45), 'pelle_ferro_piatto': (0.5, 0.52, 0.
           'pelle_coibente': (0.5, 0.48, 0.42), 'pelle_lana': (0.5, 0.36, 0.12), 'pelle_rosso': (0.4, 0.03, 0.02),
           'pelle_tela': (0.55, 0.5, 0.4), 'oblo_mare': (0.02, 0.1, 0.15), 'pelle_vetro': (0.6, 0.65, 0.62),
           'stoffa_spugna': (0.85, 0.84, 0.8), 'stoffa_coperta': (0.12, 0.2, 0.22), 'pelle_moquette': (0.2, 0.05, 0.05), 'pelle_soffitto': (0.6, 0.58, 0.5),
-          'pelle_carta_cabine': (0.7, 0.55, 0.4), 'pelle_nero': (0.004, 0.004, 0.005), 'vetrocemento': (0.7, 0.8, 0.8), 'paralume': (0.9, 0.7, 0.45), 'ceramica': (0.8, 0.8, 0.76), 'pelle_specchio': (0.5, 0.5, 0.5), 'conchiglia_vetro': (0.8, 0.6, 0.35), 'conchiglia_vetro_spento': (0.6, 0.55, 0.45)}
+          'pelle_carta_cabine': (0.7, 0.55, 0.4), 'pelle_nero': (0.004, 0.004, 0.005), 'pelle_verde': (0.1, 0.3, 0.28), 'pelle_verde_chiaro': (0.5, 0.62, 0.55), 'pelle_crema': (0.65, 0.58, 0.42), 'pelle_ocra': (0.4, 0.24, 0.1),
+          'specchio_appannato': (0.6, 0.6, 0.55), 'tenda_doccia': (0.7, 0.72, 0.68), 'plastica_rossa': (0.6, 0.05, 0.04), 'plastica_gialla': (0.75, 0.5, 0.06),
+          'plastica_arancio': (0.8, 0.28, 0.04), 'tazza_turchese': (0.1, 0.6, 0.58), 'tazza_rossa': (0.6, 0.06, 0.05), 'tazza_verde': (0.15, 0.45, 0.15),
+          'tazza_viola': (0.35, 0.15, 0.5), 'tazza_blu': (0.08, 0.18, 0.55), 'latta_lanterna': (0.5, 0.45, 0.35), 'lampadina_lanterna': (1.0, 0.8, 0.5),
+          'vetrocemento': (0.7, 0.8, 0.8), 'paralume': (0.9, 0.7, 0.45), 'ceramica': (0.8, 0.8, 0.76), 'pelle_specchio': (0.5, 0.5, 0.5), 'conchiglia_vetro': (0.8, 0.6, 0.35), 'conchiglia_vetro_spento': (0.6, 0.55, 0.45)}
 
 
 class Parete:

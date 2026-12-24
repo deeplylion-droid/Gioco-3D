@@ -1,4 +1,5 @@
 shader_type spatial;
+render_mode cull_disabled;
 // La spugna: riccioli fitti, bordo che prende la luce di taglio, la riga azzurra. È l'unica cosa bianca e asciutta della nave.
 // Colore dei vertici: R la riga, G umido.
 #include "res://addons/grafica/interni/pelle_comune.gdshaderinc"

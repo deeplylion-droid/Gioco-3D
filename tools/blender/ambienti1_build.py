@@ -13,6 +13,7 @@ import ambienti1_lib as L
 import ambienti1_hq as HQ
 import isole_lib
 import interni_scafo
+import interni_stanze
 
 AI = L.AI
 MESHY = os.path.join(AI, 'meshy')
@@ -756,14 +757,17 @@ def spogliatoi(M):
 
     # ---- panche
     statico.append(panca('panca_ovest', 4.45, 4.0, 4.85, 9.8, M))
-    statico.append(panca('panca_est', 9.15, 4.0, 9.55, 7.4, M, rotta=True))
-    L.col_scatola((4.45, 4.0, 0), (4.85, 9.8, 0.45)); L.col_scatola((9.15, 4.0, 0), (9.55, 7.4, 0.45))
+    statico.append(panca('panca_est', 9.15, 4.6 if KIT else 4.0, 9.55, 7.8 if KIT else 7.4, M, rotta=True))
+    L.col_scatola((4.45, 4.0, 0), (4.85, 9.8, 0.45)); L.col_scatola((9.15, 4.6 if KIT else 4.0, 0), (9.55, 7.8 if KIT else 7.4, 0.45))
     # cartello con i pittogrammi vicino all'ingresso
-    statico.append(L.piano('cartello_regole_spogliatoi', (8.6, 3.012, 1.65), 0.45, 0.6, M['cartello_regole'], rot=(R(90), 0, 0)))
+    statico.append(L.piano('cartello_regole_spogliatoi', (8.2, 10.990, 1.65) if KIT else (8.6, 3.012, 1.65), 0.45, 0.6, M['cartello_regole'], rot=(R(90), 0, R(180) if KIT else 0)))
     statico.append(L.tubo_percorso('tubi_spogliatoi', [(3.0, 10.75, 2.6), (11.0, 10.75, 2.6)], 0.07, M['ruggine']))
     statico.append(L.tubo_percorso('tubi_spogliatoi_2', [(6.2, 3.0, 2.72), (6.2, 11.0, 2.72)], 0.045, M['metallo_grezzo']))
     statico.append(grata_parete('grata_vent_spogliatoi', (7.0, 11.0, 2.5), 0.6, 0.3, (0, -1, 0), M))
 
+    if KIT:
+        interni_stanze.spogliatoi()
+        interni_stanze.docce()
     # ---- docce   x 3..8.2, y 11.2..14.6
     DX0, DX1, DY0, DY1 = 3.0, 8.2, 11.2, 14.6
     # col kit si arriva dalla biancheria (varco a ovest, y 11,7-12,6): la grata d'aerazione sale di 1,3 m verso nord
@@ -928,6 +932,8 @@ def spogliatoi(M):
     HQ.metti('quadro_pulsante', 'quadro_pulsante', (13.2 - dq.y * kq / 2, 16.0, 0.95), (None, None, 0.55), rot_z=R(-90))
     L.luce_punto('luce_pulsante_tornello', (12.95, 16.0, 1.35), (1.0, 0.15, 0.08), 6, 0.03)
     prop('radio_gabbiotto', 'radio', (12.6, 16.35, 0.78), 100, 0.3)
+    if KIT:
+        interni_stanze.gabbiotto()
 
     # saracinesca (si alza) nell'uscita verso la sala principale, con la turbina sulla parete ovest
     SY = CY1 + 0.1
@@ -940,6 +946,8 @@ def spogliatoi(M):
     sar.append(L.scatola('saracinesca', (UX0, SY - 0.05, 0), (UX1, SY + 0.05, 0.08), M['vernice_gialla']))
     saracinesca = L.unisci('saracinesca', sar); L.ammacca(saracinesca, 0.008, 1.5, 2.0, 2)
     L.origine(saracinesca, ((UX0 + UX1) / 2, SY, 0))     # come PoweredDoor: in basso al centro del vano
+    if KIT:
+        interni_stanze.mani_serranda()
     statico.append(L.scatola('cassonetto_saracinesca', (UX0 - 0.1, SY - 0.35, UH), (UX1 + 0.1, SY + 0.05, UH + 0.4), M['metallo_grezzo']))
     for x in (UX0 - 0.06, UX1):
         statico.append(L.scatola('guida_saracinesca', (x, SY - 0.06, 0), (x + 0.06, SY + 0.06, UH), M['metallo_grezzo']))
@@ -976,6 +984,8 @@ def spogliatoi(M):
     # ---- luci
     for i, (p, n) in enumerate([((6.8, 3.02, 2.45), (0, 1, 0)), ((3.02, 7.0, 2.4), (1, 0, 0)), ((5.6, 14.58, 2.55), (0, -1, 0)),
                                 ((10.78, 18.2, 2.3), (-1, 0, 0)), ((9.7, 11.22, 2.5), (0, 1, 0)), ((13.18, 16.0, 2.3), (-1, 0, 0))]):
+        if KIT and i != 3:
+            continue      # il rosso resta solo accanto alla saracinesca
         lampada(f'luce_emergenza_spogliatoi_{i + 1:02d}', p, n, M, watt=40)
     for i, (x, y, stato, rz) in enumerate([(7.0, 5.0, 'sfarfalla', 90), (7.0, 8.8, 'spento', 90), (5.6, 12.6, 'spento', 0), (9.7, 17.5, 'spento', 90)]):
         L.neon_soffitto(f'neon_spogliatoi_{i + 1}', (x, y, 0), 1.2, M, H if y < 15 else CH, stato, watt=90, rot_z=R(rz))
@@ -987,11 +997,13 @@ def spogliatoi(M):
         copia(cia, f'ciabatta_{k + 2}', (x, y, 0), rz)
     br = prop('braccioli', 'braccioli', (4.65, 7.2, 0.45), 20, 0.3)
     copia(br, 'braccioli_2', (7.6, 9.9, 0), 110)
-    prop('asciugamano', 'asciugamano', (9.35, 5.2, 0.45), 90, 0.9)
+    if not KIT:
+        prop('asciugamano', 'asciugamano', (9.35, 5.2, 0.45), 90, 0.9)
     # mucchio alto 52 cm contro il muro sud, a ovest dell'ingresso dal corridoio (x 6..7,6): davanti all'ingresso
     # bloccava il passaggio (prova coi passaggi del 23 ottobre); si urta (scatola orientata)
-    col_ob(prop('asciugamano_2', 'asciugamano', (5.0, 3.45, 0), 20, 0.8))
-    prop('paperella_spogliatoi', 'paperella', (7.9, 13.3, 0), 200, 0.09)
+    if not KIT:
+        col_ob(prop('asciugamano_2', 'asciugamano', (5.0, 3.45, 0), 20, 0.8))
+    prop('paperella_spogliatoi', 'paperella', (4.86, 14.16, 0) if KIT else (7.9, 13.3, 0), 200, 0.09)
     col_ob(attacca(prop('secchio_mocio', 'secchio_mocio', (7.6, 11.6, 0), 210, 0.95, 'z'), (0, 0, -1)))
     # il pallone a terra accanto alla fine della panca ovest, lontano dalle ante e dai passaggi: a x 10,2 entrava
     # 3 cm nell'anta aperta a 45 gradi dell'armadietto est2_02 (riscontro dell'utente sulla v0.3.13, "un pallone a
@@ -1049,6 +1061,8 @@ def stanzino(M):
     statico.append(L.tubo_percorso('tubo_stanzino', [(X0, 10.35, 2.35), (13.4, 10.35, 2.35), (13.4, 10.35, 2.6)], 0.06, M['ruggine']))
     statico.append(L.tubo_percorso('tubo_stanzino_2', [(X0, 6.45, 2.4), (X1, 6.45, 2.4)], 0.04, M['vernice_rossa'], flange=False))
 
+    if KIT:
+        interni_stanze.stanzino()
     # ---- parete nord: rastrelliera di ganci con i fischietti, radiatore, pronto soccorso
     statico.append(L.scatola('portaganci', (11.6, Y1 - 0.04, 1.62), (13.1, Y1, 1.74), M['legno_panca']))
     fis = None
@@ -1117,13 +1131,14 @@ def stanzino(M):
     L.col_scatola((11.8, Y0, 0), (13.2, Y0 + 0.6, 0.78))
     prop('radio', 'radio', (12.95, Y0 + 0.3, 0.78), 190, 0.32)
     prop('ricetrasmittente', 'radio_ricetrasmittente', (12.35, Y0 + 0.35, 0.78), 0, 0.2, rot=(R(90), 0, 0))
-    col_ob(sistema_traverse_sedia(prop('sedia', 'sedia', (12.4, Y0 + 1.05, 0), 160, 0.88, 'z')))
+    col_ob(sistema_traverse_sedia(prop('sedia', 'sedia', (13.55, Y0 + 0.95, 0) if KIT else (12.4, Y0 + 1.05, 0), 215 if KIT else 160, 0.88, 'z')))
     col_ob(attacca(HQ.metti('estintore_stanzino', 'estintore_staffa', (14.6, Y0 + 0.21, 0.82), (None, None, 0.62), rot_z=R(-90)), (0, -1, 0)))
     prop('ciabatta_stanzino', 'ciabatta', (14.2, 9.5, 0), 250, 0.27)
 
     # ---- luci
-    lampada('luce_emergenza_stanzino_01', (11.22, 9.6, 2.3), (1, 0, 0), M, watt=30)
-    lampada('luce_emergenza_stanzino_02', (15.18, 7.6, 2.3), (-1, 0, 0), M, watt=22)
+    if not KIT:
+        lampada('luce_emergenza_stanzino_01', (11.22, 9.6, 2.3), (1, 0, 0), M, watt=30)
+        lampada('luce_emergenza_stanzino_02', (15.18, 7.6, 2.3), (-1, 0, 0), M, watt=22)
     L.neon_soffitto('neon_stanzino', (13.2, 8.4, 0), 1.2, M, H, 'sfarfalla', watt=60, rot_z=R(90))
     pozza('acqua_pozza_stanzino', (12.0, 8.6, 0), 0.6, 0.45, M, 21)
     # soffitto da nave: un pannello manca, uno pende vicino alla rastrelliera

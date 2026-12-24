@@ -4,6 +4,7 @@ extends Node3D
 ## intervento 5 e sezione 4). Qui stanno gli scambi: niente si muove mai sotto gli occhi.
 ## - il mucchio di asciugamani sotto il neon non c'è più, e nel fascio dell'oblò c'è un cigno (mentre giri il volantino);
 ## - lui, nel letto, ha la testa girata verso la porta (quando te ne vai);
+## - il guardiano del gabbiotto, passato il tornello, guarda te;
 ## - la figura di spugna sul tavolo della biancheria adesso ha una mano (quando sei nelle docce).
 
 signal scambiato(nome: StringName)
@@ -21,6 +22,9 @@ var _cigno: Node3D
 var _testa: Node3D
 var _testa_riposo: Transform3D
 var _mano: Node3D
+var _guardiano: Node3D
+var _guardiano_riposo: Transform3D
+var _oltre_tornello := false
 var _mucchio_corpo: StaticBody3D
 var _vicino_al_letto := false
 var _t := 0.0
@@ -32,6 +36,9 @@ func prepara(ambienti: Node3D) -> void:
 	_cigno = ambienti.find_child("cigno", true, false) as Node3D
 	_testa = ambienti.find_child("testa_lui", true, false) as Node3D
 	_mano = ambienti.find_child("figura_mano", true, false) as Node3D
+	_guardiano = ambienti.find_child("guardiano_testa", true, false) as Node3D
+	if _guardiano:
+		_guardiano_riposo = _guardiano.transform
 	if _testa:
 		_testa_riposo = _testa.transform
 	if _cigno:
@@ -90,6 +97,10 @@ func _applica(nome: StringName) -> void:
 		&"testa":
 			if _testa:
 				_testa.transform = _testa_riposo * Transform3D(Basis(_testa_riposo.basis.inverse() * Vector3.RIGHT, deg_to_rad(TESTA_GIRATA)), Vector3.ZERO)
+		&"guardiano":
+			if _guardiano:
+				# dal tornello alla strada verso la saracinesca: gira la testa a nord-ovest
+				_guardiano.transform = Transform3D(Basis(Vector3.UP, deg_to_rad(-52.0)) * _guardiano_riposo.basis, _guardiano_riposo.origin)
 		&"mano":
 			if _mano:
 				_mano.visible = true
@@ -112,6 +123,10 @@ func _physics_process(delta: float) -> void:
 	if _mano and not fatti.has(&"mano"):
 		if q.x > 3.6 and q.z < -11.0 and not VistaInterni.vede(p, _mano.global_position, 0.5):
 			_fai(&"mano")
+
+	if _guardiano and not fatti.has(&"guardiano") and q.z < -17.2 and q.z > -20.4 and q.x > 8.6 and q.x < 10.8:
+		if not VistaInterni.vede(p, _guardiano.global_position, 0.35):
+			_fai(&"guardiano")
 
 
 func save_state() -> Dictionary:
