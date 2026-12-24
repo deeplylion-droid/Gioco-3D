@@ -21,6 +21,11 @@ with tempfile.TemporaryDirectory() as d:
     env = dict(os.environ, GIT_INDEX_FILE=os.path.join(d, "indice"))
     git("read-tree", base, env=env)
     for coppia in sys.argv[3:]:
+        if coppia.startswith("--togli="):   # toglie dal commit nuovo tutto quello che sta sotto un percorso (resta nella storia)
+            sotto = git("ls-files", "--", coppia[8:], env=dict(env, GIT_WORK_TREE=REPO)).split("\n")
+            for f in [x for x in sotto if x]:
+                git("update-index", "--force-remove", "--", f, env=env)
+            continue
         dest, locale = coppia.split("=", 1)
         if os.path.getsize(locale) > 50 * 1024 * 1024:
             raise SystemExit("sopra i 50 MB: " + locale)

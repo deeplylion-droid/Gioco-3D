@@ -14,7 +14,7 @@ for radice in sys.argv[2:]:
     for p in voci:
         rel = os.path.relpath(p, S)
         pezzi = rel.split(os.sep)
-        if any(x in (".godot", ".git", "__pycache__", "node_modules", "site-packages", "bin", "godot_bin", "addons") for x in pezzi):
+        if any(x in (".godot", ".git", "__pycache__", "node_modules", "site-packages", "bin", "godot_bin", "addons", "glb", "assets") for x in pezzi):
             continue
         ext = os.path.splitext(p)[1].lower()
         size = os.path.getsize(p)

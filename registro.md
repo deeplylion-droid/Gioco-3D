@@ -1011,3 +1011,8 @@ Alla ripartenza, nell'ordine:
   tema «C'è un posto anche per te»; quattro atti; tredici motivi fissi. Le prove dei direttori stanno in labs/visione/<reparto>/ sullo stesso
   branch; si aggiornano con strumenti/raccogli_prove.py e strumenti/pubblica_visione.sh "<titolo>".
   Decisione mia: il «rito» della prima accensione non parte da solo (l'autore ha tolto la calibrazione il 7 novembre), sta nelle Opzioni.
+- 24 Dec 20:29 UTC: **DICIANNOVE SQUADRE** (tabella in visione/SQUADRE.md): in più jilly-mente, post-camera, atmosfera, materiali, sala, acqua, audio,
+  interfaccia. Unite in lavoro/stupore: regista A (5f1bdbae: Regista, Vista, Audio.silenzio, checkpoint per 10, SAVE_VERSION 2; CI intera su
+  e0fbd9ec) e meccaniche A (2950a493: SensoDiLei, WaterMix.VIVA, LanternaViva, classi dei bersagli). Show-vasca: posto confermato, ReteShow provato
+  su 5512 stati. Strumento: strumenti/porta.py <squadra> <branch|sha> "<riga>" [--ci] [--spingi]. Mancano ancora i documenti di apertura,
+  tunnel_finale, rapide, show_quinte, jilly_corpo, racconto, tecnica, ricerca.

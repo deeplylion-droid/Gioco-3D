@@ -15,3 +15,15 @@ Base comune: lavoro/stupore. Messaggi con mcp__claude-code-remote__send_message 
 | luce | session_01678uB8XWrhCGXNUTgw6V56 | lavoro/luce | luce.md |
 | mani | session_01678uB8JcTq5kSd9TE58f2D | lavoro/mani | mani.md |
 | torre | session_01678uB6ZpTniRZ46rBuiJu2 | lavoro/torre-stupore | torre_inseguimento.md |
+| menu | session_01678uB5mGGFTNas6avYHc9n | lavoro/menu-vetro | menu.md |
+| jilly-mente | session_01678uB76STT3bGaXYReW5f2 | lavoro/jilly-mente | jilly_mente.md |
+| post-camera | session_01678uB7QMyMeSnHncBkwTHT | lavoro/post-camera | post_camera.md |
+| atmosfera | session_01678uB8cmNiFxaTo7SZsScz | lavoro/atmosfera | atmosfera.md |
+| materiali | session_01678uB4M6vmjbd2Y8ZvchaE | lavoro/materiali | materiali.md |
+| sala | session_01678uB5GMD7Zen4qF6ZhYM3 | lavoro/sala | sala.md |
+| acqua | session_01678uB7qfyzb7Peb15JoShR | lavoro/acqua-viva | acqua.md |
+| audio | session_01678uB79aDt7E8mvVxv7jpa | lavoro/audio-nave | audio.md |
+| interfaccia | session_01678uB8aGJEE3XYjZZPt18a | lavoro/interfaccia | interfaccia.md |
+
+Raccordi fra zone nuove che tengo io: show-quinte entra nella vasca in (−48; +2,6; +21,5), fascia libera z 21,5…30,9, x −66…−30; la vasca esce in
+(−36; −3,2; +4) guardando a sud, verso il deposito dei premi (squadra tecnici).
