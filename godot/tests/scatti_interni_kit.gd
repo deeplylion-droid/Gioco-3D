@@ -35,6 +35,9 @@ const VISTE := {
 	"tana": [12.3, 8.0, 1.0, 12.3, 6.6, 0.42],
 	"tana_muro": [12.4, 7.2, 1.55, 13.6, 10.6, 1.6],
 	"dita": [9.7, 19.75, 0.95, 9.7, 20.6, 1.12],
+	"velo": [7.2, 1.3, 1.62, 0.0, 1.3, 0.6],
+	"mano": [1.1, 11.85, 1.62, 1.95, 12.6, 1.0],
+	"striscia": [12.6, 1.2, 1.62, 12.0, 2.6, 1.5],
 	"unghiate": [15.2, 0.9, 1.62, 16.8, 2.6, 1.45],
 	"porta_vicina": [1.7, 1.1, 1.62, 0.0, 1.35, 1.15],
 	"oblo_vicino": [10.9, 0.85, 1.6, 10.6, -0.25, 1.5],
@@ -74,7 +77,9 @@ func _run() -> void:
 		var kv := z.split(":", true, 2)
 		var chi := level.find_child(kv[0], true, false)
 		if chi:
-			chi.callv(StringName(kv[1]), [str_to_var(kv[2])] if kv.size() > 2 else [])
+			# un argomento solo, o un elenco [..] con tutti
+			var arg: Variant = str_to_var(kv[2]) if kv.size() > 2 else []
+			chi.callv(StringName(kv[1]), arg if arg is Array else [arg])
 		else:
 			push_error("scatti: non trovo %s" % kv[0])
 	# SOLO=Corridoio: le altre stanze non si disegnano (il ciclo corto delle prove); GI=0: senza VoxelGI

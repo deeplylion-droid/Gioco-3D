@@ -899,7 +899,7 @@ def targa(K, par, u, z, nome, alto=0.21, sp=0.009, d=0.0):
         K.pezzo('pelle_ottone', q0 + q1 + q2, fs + tt, None, (0, 0.2, 0.15, 0))
 
 
-def porta_cabina(nome, par, a, b, za, animale, cardine_b=False, sp=0.038, rientro=0.075):
+def porta_cabina(nome, par, a, b, za, animale, cardine_b=False, sp=0.038, rientro=0.075, maniglia_viva=None):
     """L'anta di una cabina: mogano a due specchiature, l'animale d'ottone, la maniglia a leva, lo zoccolo d'ottone.
     Origine sul cardine, in fondo alla mazzetta: si apre verso la cabina."""
     K = Mucchio(nome)
@@ -918,10 +918,16 @@ def porta_cabina(nome, par, a, b, za, animale, cardine_b=False, sp=0.038, rientr
     um = (ua + 0.055) if cardine_b else (ub - 0.055); s = 1 if cardine_b else -1
     for dd, q in ((d1, 1), (d0, -1)):
         K.parete_scatola('pelle_ottone', par2, um - 0.018, um + 0.018, dd, dd + q * 0.004, 0.93, 1.10, 0.002, (0, 0.2, 0.1, 0))
-        K.cilindro('pelle_ottone', par2.p(um, dd, 1.05), par2.p(um, dd + q * 0.045, 1.05), 0.0085, 12)
-        K.tubo('pelle_ottone', [par2.p(um, dd + q * 0.045, 1.05), par2.p(um + s * 0.03, dd + q * 0.050, 1.052), par2.p(um + s * 0.105, dd + q * 0.047, 1.044)], 0.0082, 10, curva=4)
+        viva = maniglia_viva and q > 0
+        H = Mucchio(maniglia_viva) if viva else K
+        H.cilindro('pelle_ottone', par2.p(um, dd, 1.05), par2.p(um, dd + q * 0.045, 1.05), 0.0085, 12)
+        H.tubo('pelle_ottone', [par2.p(um, dd + q * 0.045, 1.05), par2.p(um + s * 0.03, dd + q * 0.050, 1.052), par2.p(um + s * 0.105, dd + q * 0.047, 1.044)], 0.0082, 10, curva=4)
+        if viva:
+            mano = H.oggetto(); L.origine(mano, par2.p(um, dd, 1.05))
     ob = K.oggetto()
     L.origine(ob, par2.p(ub if cardine_b else ua, d0 + sp / 2, 0))
+    if maniglia_viva:
+        L.figlio(mano, ob)
     return ob
 
 

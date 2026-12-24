@@ -29,7 +29,12 @@ func _frames(n: int) -> void:
 func _run() -> void:
 	Game.pause_on_focus_loss = false
 	RollioInterni.fermo = 0.0
-	get_tree().change_scene_to_file("res://scenes/interni/interni.tscn")
+	# (le parti spente di serie si accendono qui)
+	var scena := (load("res://scenes/interni/interni.tscn") as PackedScene).instantiate()
+	for k in [&"regalo_attivo", &"vaschetta_muore", &"serranda_cade"]:
+		scena.set(k, true)
+	get_tree().root.add_child(scena)
+	get_tree().current_scene = scena
 	for i in 300:
 		await get_tree().process_frame
 		if GameState.player and is_instance_valid(GameState.player):

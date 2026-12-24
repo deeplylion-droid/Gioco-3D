@@ -295,6 +295,7 @@ static func _cabine(interni: Node3D) -> void:
 static func meccanismi(interni: Node3D, ambienti: Node3D) -> void:
 	if not c_e(interni):
 		return
+	_cancelletto(ambienti, bool(interni.get(&"strada_vecchia")))
 	var stoffa := StoffaInterni.new()
 	stoffa.name = "Stoffa"
 	interni.add_child(stoffa)
@@ -331,12 +332,25 @@ static func meccanismi(interni: Node3D, ambienti: Node3D) -> void:
 		neon.call(&"spegni", false)
 	var regalo := RegaloZaino.new()
 	regalo.name = "Regalo"
+	regalo.attivo = bool(interni.get(&"regalo_attivo"))
 	interni.add_child(regalo)
 	regalo.prepara(ambienti, interni.get_node_or_null(^"Zaino") as Node3D)
 	var vas := VaschettaLuce.new()
 	vas.name = "VaschettaLuce"
+	vas.muore = bool(interni.get(&"vaschetta_muore"))
+	var serranda := interni.get_node_or_null(^"Meccanismi/Saracinesca") as Saracinesca
+	if serranda:
+		serranda.cade = bool(interni.get(&"serranda_cade"))
 	interni.add_child(vas)
 	vas.prepara(interni, materiale("vetrocemento") as ShaderMaterial, interni.get_node_or_null(^"LuceLatte") as SpotLight3D)
+	var vivo := CorridoioVivo.new()
+	vivo.name = "CorridoioVivo"
+	interni.add_child(vivo)
+	vivo.prepara(interni, ambienti, interni.global_position)
+	var tocca := ToccaInterni.new()
+	tocca.name = "Tocca"
+	interni.add_child(tocca)
+	tocca.prepara(interni, ambienti)
 	_facce(ambienti)
 
 
@@ -359,3 +373,25 @@ static func _facce(ambienti: Node3D) -> void:
 		d.global_basis = t.global_basis * Basis(Vector3(0, 0, 1), Vector3(0, 1, 0), Vector3(-1, 0, 0))
 		# (un po' verso la fronte: il centro della testa comprende il nodo del collo)
 		d.position = Vector3(0.028, 0.09, 0)
+
+
+## Il cancelletto a pantografo: aperto è raccolto contro lo stipite ovest; chiuso ferma chi gioca.
+static func _cancelletto(ambienti: Node3D, aperto: bool) -> void:
+	var c := ambienti.find_child("cancelletto", true, false) as MeshInstance3D
+	if c == null:
+		return
+	if aperto:
+		c.scale = Vector3(0.10, 1.0, 1.0)
+		return
+	var bb := c.get_aabb()
+	var corpo := StaticBody3D.new()
+	corpo.name = "Corpo"
+	corpo.collision_layer = Layers.WORLD
+	corpo.collision_mask = 0
+	var cs := CollisionShape3D.new()
+	var b := BoxShape3D.new()
+	b.size = Vector3(bb.size.x, bb.size.y, 0.08)
+	cs.shape = b
+	cs.position = bb.get_center()
+	corpo.add_child(cs)
+	c.add_child(corpo)

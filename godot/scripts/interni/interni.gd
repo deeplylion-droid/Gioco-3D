@@ -25,6 +25,15 @@ const LUCE_EMERGENZA_SCRIPT := preload("res://addons/grafica/luce_emergenza.gd")
 ## Secondi delle docce che si aprono da sole.
 @export var durata_docce := 6.0
 
+## Il cancelletto fra lo scafo e gli spogliatoi è aperto: si passa di lì come nella 0.6.1, e le cabine sono una strada in più.
+## Falso: il cancelletto è chiuso e si passa solo dalle cabine (docs/visione/reparti/interni.md, intervento 4).
+@export var strada_vecchia := true
+## Le parti nuove che possono fermare chi gioca, spente finché non sono provate in partita dentro la sala: il regalo da
+## scartare, la lampada della vaschetta che muore, la saracinesca che si inceppa e poi cade.
+@export var regalo_attivo := false
+@export var vaschetta_muore := false
+@export var serranda_cade := false
+
 @onready var ambienti: Node3D = $Ambienti
 @onready var corridoio: Node3D = $Ambienti/Corridoio
 @onready var spogliatoi: Node3D = $Ambienti/Spogliatoi

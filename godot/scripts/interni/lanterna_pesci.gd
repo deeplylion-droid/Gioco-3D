@@ -18,7 +18,7 @@ func prepara(ambienti: Node3D) -> void:
 	luce = OmniLight3D.new()
 	luce.name = "LuceLanterna"
 	luce.light_color = Color(1.0, 0.64, 0.30)
-	luce.light_energy = 20.0
+	luce.light_energy = 30.0
 	luce.omni_range = 6.0
 	luce.omni_attenuation = 0.65
 	luce.light_size = 0.0

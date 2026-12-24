@@ -143,7 +143,7 @@ def corridoio(M):
     for lato, y in [('W', y) for y in PORTE_W] + [('E', y) for y in PORTE_E]:
         par = W if lato == 'W' else E
         nome = f'porta_cabina_{lato}{round(y * 10):03d}' if (lato, y) != ('E', 7.4) else 'porta_storta'
-        K.porta_cabina(nome, par, y - PW / 2, y + PW / 2, PH, ANIMALI[(lato, y)], cardine_b=(lato == 'E'))
+        K.porta_cabina(nome, par, y - PW / 2, y + PW / 2, PH, ANIMALI[(lato, y)], cardine_b=(lato == 'E'), maniglia_viva='maniglia_W096' if (lato, y) == ('W', 9.6) else None)
         if (lato, y) == ('E', 7.4):
             continue
         # la nicchia nera
@@ -430,9 +430,40 @@ def biancheria(M):
     L.col_scatola((0, 12.5, 0), (1.18, y1, 2.1)); L.col_scatola((1.18, 12.44, 0), (2.22, y1, 0.84)); L.col_scatola((2.22, 12.6, 0), (2.8, y1, 2.1))
     C.oggetto(); A.oggetto(angolo=60)
     fig = importa('figura_meta', 'figura_meta', 0.74, 'z', (1.74, 12.70, 0.84), 0)
+    mano_di_spugna(fig)
     _taglia(fig, lambda q: q.z < 0.74 * 0.735)           # la palla che aveva per testa: al suo posto quella di spugna annodata
     testa('testa_figura', 0.30, (1.74, 12.71, 0.84 + 0.74 * 0.735 + 0.115), orient='su')
     return st
+
+
+def mano_di_spugna(fig):
+    """La mano che prima non c'era: un rotolo legato e quattro dita di spugna, in fondo al braccio monco della figura (quello
+    col lembo che pende, verso est). Oggetto a parte, il gioco la mostra quando torni a guardare (StoffaInterni)."""
+    bpy.context.view_layer.update()
+    ws = [fig.matrix_world @ v.co for v in fig.data.vertices]
+    cx = sum(p.x for p in ws) / len(ws)
+    br = [p for p in ws if p.x > cx + 0.12 and p.z < 0.84 + 0.45]
+    ymin = min(p.y for p in br)
+    punta = [p for p in br if p.y < ymin + 0.05]
+    c = sum(punta, Vector()) / len(punta)
+    c.z = max(c.z, 0.84 + 0.055)
+    print('braccio monco della figura:', tuple(round(v, 3) for v in c))
+    H = K.Mucchio('figura_mano')
+    d = Vector((-0.10, -1.0, -0.10)).normalized(); lat = Vector((1, -0.1, 0)).normalized()
+    def rotolo(p, q, r0, r1):
+        n = 9; P = [p.lerp(q, i / (n - 1)) for i in range(n)]
+        for a, b, i in zip(P, P[1:], range(n)):
+            t = i / (n - 1)
+            H.cilindro('stoffa_spugna', a, b + (b - a) * 0.12, (r0 + (r1 - r0) * t) * (1 + 0.05 * math.sin(i * 2.6)), 14, (1.0 if i == n - 3 else 0, 0, 0.35 if i % 3 == 0 else 0, 0), r2=(r0 + (r1 - r0) * (t + 0.12)) * (1 + 0.05 * math.sin((i + 1) * 2.6)))
+    base = c + d * 0.01
+    rotolo(base - d * 0.06, base + d * 0.075, 0.040, 0.044)
+    H.tubo('pelle_tela', [base - d * 0.01 + (lat * math.cos(a) + Vector((0, 0, 1)) * math.sin(a)) * 0.045 for a in [2 * math.pi * k / 20 for k in range(21)]], 0.005, 8, tappi=False)
+    for k, (l, r) in enumerate(((0.085, 0.0125), (0.100, 0.0135), (0.095, 0.0135), (0.075, 0.012))):
+        p = base + d * 0.065 + lat * (k - 1.5) * 0.024
+        rotolo(p, p + (d + lat * (k - 1.5) * 0.13 + Vector((0, 0, -0.12))).normalized() * l, r, r * 0.9)
+    p = base + d * 0.02 - lat * 0.040
+    rotolo(p, p + (d * 0.55 - lat * 0.9).normalized() * 0.075, 0.0135, 0.012)
+    H.oggetto(angolo=70)
 
 
 def costruisci():

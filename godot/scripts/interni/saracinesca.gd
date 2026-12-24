@@ -17,7 +17,7 @@ signal caduta
 
 enum Fase { SALE, INCEPPATA, CEDE, TENUTA, CADE, GIU, INCASTRATA }
 
-@export var cade := true
+@export var cade := false
 
 const TENUTA_APERTA := 0.55        # di open_amount: 1,25 m con l'_ease
 const TENUTA_MANI := 0.5232        # 1,15 m

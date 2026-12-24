@@ -144,6 +144,10 @@ def corridoio(B, M):
         K.striscia(C, N, u, w, z, lu, s)
     for (u, w, lu, s) in ((9.98, 0.12, 0.62, 2), (10.36, 0.15, 0.95, 3), (10.86, 0.08, 0.48, 7), (11.20, 0.18, 0.82, 9), (1.25, 0.16, 0.52, 11), (21.2, 0.20, 0.60, 13), (14.88, 0.11, 0.40, 15)):
         K.striscia(C, N, u, w, 2.262, lu, s, fuori=0.035, dall_alto=True)
+    # la striscia che si può tirare via (ToccaInterni): un oggetto a parte, col perno in cima
+    V = K.Mucchio('striscia_viva')
+    K.striscia(V, N, 12.10, 0.26, 2.05, 0.82, 17, fuori=0.045, dall_alto=True)
+    L.origine(V.oggetto(angolo=60), (12.10, Y1 - 0.01, 2.05))
     K.applique(C, N, 3.6, 1.93, False)
     K.applique(C, N, 12.6, 1.93, True)
     statico_kit.append(C.oggetto(angolo=50))
