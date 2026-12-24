@@ -76,6 +76,7 @@ func finisci() -> void:
 	if binario and binario.giunto.is_connected(_su_giunto):
 		binario.giunto.disconnect(_su_giunto)
 	binario = null
+	RegiaCamera.scia(0.0, 0.5)
 	stringi = 0.0
 	buio = 0.0
 
@@ -112,6 +113,8 @@ func _process(delta: float) -> void:
 	var k := smoothstep(V0, V1, v) if not _calmo else 0.0
 	_fov = lerpf(_fov, k, 1.0 - exp(-delta / (0.35 if k > _fov else 0.8) * 2.0))
 	_corsa = lerpf(_corsa, k, 1.0 - exp(-4.0 * delta))
+	if binario:
+		RegiaCamera.scia(_corsa, 0.0)
 	if _nero_tieni > 0.0:
 		_nero_tieni -= delta
 	else:

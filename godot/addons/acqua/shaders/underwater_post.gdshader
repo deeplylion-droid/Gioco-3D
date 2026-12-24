@@ -88,15 +88,26 @@ void fragment() {
 	}
 
 	if (nel_menisco) {
-		// l'acqua che sale sul vetro: una lente cilindrica che capovolge quello che c'è dietro, scura sotto,
-		// con un filo di luce sul bordo di sopra
-		vec2 uvm = clamp(SCREEN_UV + vec2(0.0, men * 0.055), vec2(0.001), vec2(0.999));
-		vec3 cm = textureLod(screen_tex, uvm, 1.5).rgb;
+		// l'acqua che sale sul vetro: una lente cilindrica che capovolge quello che c'è dietro, scura sopra, e un filo
+		// di luce sul bordo, più acceso dove qualcosa buca il pelo
+		vec2 fuori = clamp(SCREEN_UV + vec2(0.0, men * 0.055), vec2(0.001), vec2(0.999));
+		vec2 dentro = clamp(SCREEN_UV + vec2(0.0, men * 0.03), vec2(0.001), vec2(0.999));
+		vec3 cm = mix(textureLod(screen_tex, dentro, 1.5).rgb, textureLod(screen_tex, fuori, 1.5).rgb, smoothstep(-0.2, 0.5, men));
 		vec3 alto = textureLod(screen_tex, clamp(SCREEN_UV - vec2(0.0, 0.16), vec2(0.001), vec2(0.999)), 5.0).rgb;
 		vec3 bagliore = water_glow_inscatter(CAMERA_POSITION_WORLD, normalize(ray_w - vec3(0.0, 0.05, 0.0)), 6.0,
 				b.absorption + vec3(b.turbidity), (b.turbidity + 0.04) * density * glow_scatter);
-		float filo = smoothstep(0.45, 0.8, men) * (1.0 - smoothstep(0.85, 1.0, men));
-		cm = cm * mix(0.45, 0.9, men * 0.5 + 0.5) + bagliore * 0.6 + (alto * 1.4 + bagliore * 0.8 + vec3(0.004, 0.006, 0.008)) * filo;
+		float filo = smoothstep(-0.05, 0.25, men) * (1.0 - smoothstep(0.35, 0.6, men));
+		float buca = 0.0;
+		if (dot(filo_colore, filo_colore) > 0.0) {
+			for (int i = -2; i <= 2; i++) {
+				vec2 q = dentro + vec2(float(i) * 0.0035, 0.004);
+				float z = length(view_from_depth(q, textureLod(depth_tex, q, 0.0).r, INV_PROJECTION_MATRIX));
+				buca += (z < filo_entro ? 1.0 : 0.0) * (1.0 - abs(float(i)) * 0.25);
+			}
+			buca = clamp(buca / 2.5, 0.0, 1.0);
+		}
+		cm = cm * mix(0.75, 0.30, smoothstep(-0.6, 0.9, men)) + bagliore * mix(0.7, 0.15, men * 0.5 + 0.5);
+		cm += (alto * 1.4 + bagliore * 0.45 + vec3(0.006, 0.009, 0.012)) * filo + filo_colore * buca * filo;
 		ALBEDO = (any(isnan(cm)) || any(isinf(cm))) ? b.fog_color : cm;
 		ALPHA = 1.0;
 	} else if (!under) {
