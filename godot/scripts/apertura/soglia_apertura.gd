@@ -30,6 +30,8 @@ func _ready() -> void:
 	copione = CopioneApertura.new()
 	add_child(copione)
 	copione.su(&"lampo_nord", _lampo)
+	# il mare sulle orecchie: l'ambiente tace finché la cupola è coperta (il suono della scena è un file solo)
+	copione.su(&"colpo", func(): Audio.silenzio(15.5, -30.0))
 	copione.su(&"traversata", func(): _attesa = 0.0)
 	set_physics_process(not Game.is_automated())
 
