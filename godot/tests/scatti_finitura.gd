@@ -63,6 +63,8 @@ func _coppia(nome: String, grado: StringName) -> void:
 	get_tree().paused = true
 	await _frames(2)
 	await _salva(nome + "_dopo")
+	if OS.get_environment("COSTO") != "":
+		await _costo(nome, grado)
 	var a := get_viewport().get_texture().get_image()
 	_prima()
 	await _frames(3)
@@ -72,6 +74,28 @@ func _coppia(nome: String, grado: StringName) -> void:
 	await RenderingServer.frame_post_draw
 	print("CONTROLLO %s: rifatto uguale entro %.2f livelli (media)" % [nome, _differenza(a, get_viewport().get_texture().get_image())])
 	get_tree().paused = false
+
+
+## I millisecondi della scheda (qui il renderer software: conta il rapporto, non il numero), mediana di 9 fotogrammi.
+func _costo(nome: String, grado: StringName) -> void:
+	var vp := get_viewport().get_viewport_rid()
+	RenderingServer.viewport_set_measure_render_time(vp, true)
+	for modo in ["nuova", "nuova bagnata", "0.6.1", "nuova"]:
+		if modo == "0.6.1":
+			_prima()
+		else:
+			_dopo(grado)
+		Lente.attiva._rett.material = Lente.attiva._bagnata if modo.ends_with("bagnata") else Lente.attiva._asciutta
+		await _frames(3)
+		var t: Array[float] = []
+		for i in 9:
+			await RenderingServer.frame_post_draw
+			t.append(RenderingServer.viewport_get_measured_render_time_gpu(vp))
+		t.sort()
+		print("COSTO %s, %s: %.0f ms" % [nome, modo, t[4]])
+	_dopo(grado)
+	Lente.attiva._rett.material = Lente.attiva._asciutta
+	await _frames(2)
 
 
 func _differenza(a: Image, b: Image) -> float:

@@ -161,6 +161,7 @@ jobs:
         run: |
           godot --headless --path godot --script res://tests/run.gd -- res://tests/test_lut_neutra.gd
           godot --headless --path godot --fixed-fps 60 --script res://tests/run.gd -- res://tests/test_finitura.gd
+          godot --headless --path godot --fixed-fps 60 --script res://tests/run.gd -- res://tests/test_regia_camera.gd
 
       - name: Il Regista (vista, silenzio, permessi, zone, punti, pose, memoria) e gli ordini dei checkpoint coi salvataggi della 0.6.1
         if: steps.progetto.outputs.presente == 'si'

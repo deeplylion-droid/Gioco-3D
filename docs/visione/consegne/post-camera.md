@@ -25,9 +25,40 @@ testa a ogni file. Nessuno mette più un `CanvasLayer` a schermo intero, né scr
 | Il fiato (meccaniche) | `Percezione.fiato(0..1)`, `Percezione.espira()` | `scripts/player/percezione.gd` |
 | Le gocce in un copione | `Percezione.trattieni(1.0)`, `chiama(punto, tiro)`, `libera()`. Solo se lì c'è davvero lei | |
 
+| La scia nei tubi | `RegiaCamera.scia(quanto, secondi := 0.4)`: tubi, presa, caduta | `addons/grafica/lente/scia_camera.gd` |
+| Un'inquadratura a chiavi | `Ripresa.da([...]).applica(&"nome", t, rif)`, poi `RegiaCamera.lascia` | `scripts/player/ripresa.gd` |
+| L'alone, solo sulla sua luce | `AloneDiLei.su(luce_o_nodo, raggio := 1.1, quanto := 0.8)` | `addons/grafica/lente/alone_di_lei.gd` |
+| «Vengono verso di te» | `await RipreseFinale.vengono_verso_di_te()` (4,6 s), poi si spegne la lanterna | `scripts/game/riprese_finale.gd` |
+
 **I livelli a schermo:** 45 Lente · 46 gocce · 60 HUD · 80-95 scene che coprono tutto · 100 e oltre menu.
 **Al massimo due effetti insieme:** il terzo si spegne da solo e torna quando c'è posto (`Lente.ORDINE`).
 **Provati:** `tests/test_lut_neutra.gd` e `tests/test_finitura.gd` (in CI).
+
+## Che cosa succede agli occhi
+- **Colori.** Dodici gradi, uno per zona, più il viola della nebbia e il vino di lei. Finché le zone non hanno la loro
+  `ZonaRegista` il grado si indovina: menu, interni, sala accesa e al buio, tunnel, infermeria. Fiume, pozze, torre e
+  tecnici devono dirlo (una `ZonaRegista`, la meta `grado` o `LutViva.grado`).
+- **Le gocce** (`Percezione`): 18 riemergendo, 6 col getto contro un muro a meno di un metro, 3 al secondo negli scivoli,
+  8 quando esce, 10 dopo una presa. Vanno da lei quando è vicina, si fermano nel silenzio, ricadono se la respingi.
+- **La paura toglie:** il nero va al vino in 6 s, i lati perdono il fuoco, nel mezzo secondo di silenzio la camera si ferma.
+- **La pupilla:** dopo un lampo nella sala, fino a -1,1 EV; mai sopra l'esposizione della zona. La retina due volte in tutta
+  la partita, a 120 s l'una dall'altra; dopo la bugia dei tecnici (`Regista.fatto(&"retina_bugia")`) mai più.
+- **Il risveglio** (`scripts/interni/ripresa_risveglio.gd`): occhio a 6 cm, 78°, l'acqua che copre prima di ogni lampo, il
+  fuoco sui denti, le gocce che vanno verso la porta quando lei chiama.
+- **La presa** (la fauce): 0,9 s in cui ti gira il viso verso la sua iride, poi il morso a tempo col suono, tre raffiche
+  invece di dieci, l'acqua rosa. **La caduta:** 1,7 s, orizzonte a 78°, l'acqua sull'occhio.
+- **Il finale** (`RipreseFinale`): segue da sé `fase_finale_cambiata`; gli occhi prima del corpo, il fuoco che arriva sui
+  bambini, in ginocchio, il fuoco che scivola oltre il foglio.
+
+## Scelte approvate cambiate
+| Prima | Adesso | Si torna con |
+|---|---|---|
+| «Notte fredda» (15 ottobre), colore viola sullo schermo (29 ottobre) | un grado per zona, il viola è un peso della LUT | Color grading: Notte fredda |
+| Sfocatura lontana sempre (15 ottobre) | solo nelle scene | Profondità di campo: Sempre |
+| Glitch forte, dieci raffiche e tremito (17 ottobre) | tre raffiche nel morso, colpi con un verso; urlo, tempi e fauce uguali | `DeathSequence.presa_061 = true` |
+| Risveglio a 25 cm e 25° | 6 cm e 78°, con l'acqua; lampi, annusata, goccia e niente tremore uguali | `RipresaRisveglio.accesa = false` |
+| Camera del foglio a 55° | 34°, e ti inginocchi | `RipreseFinale.accese = false` |
+| L'invito a saltare sempre in vista nella morte | compare se si preme | `DeathSequence.presa_061 = true` |
 
 ## Come si torna indietro
 - Colori: Opzioni, «Color grading», voce «Notte fredda».
@@ -38,4 +69,14 @@ testa a ogni file. Nessuno mette più un `CanvasLayer` a schermo intero, né scr
 ## File comuni toccati
 `project.godot` (soglia dell'SMAA a 0,02) · `lingue/testi.csv` (sei righe) · `scenes/ui/hud.tscn` (livello 60) ·
 `addons/grafica/menu_opzioni.gd` (due voci) · `addons/grafica/nebbia_viola/nebbia_viola.gd` (il colore viola passa nella LUT) ·
-`.github/workflows/build.yml` (due passi).
+`.github/workflows/build.yml` (un passo).
+File di altre squadre: `scripts/interni/risveglio_squalo.gd` (la funzione `_camera` e la fine), `scripts/ui/death_sequence.gd`,
+`tests/test_interni.gd` (rollio e distanza dal pavimento, spiegati lì).
+
+## Prove
+- `docs/visione/scatti/post-camera/`: 1 prima e dopo di tre zone, 2 il risveglio, 3 la presa, 4 gocce, alone, lei vicina, caduta.
+- `tests/scatti_finitura.gd <cartella> <interni|tecnici|tunnel>`: prima e dopo nello stesso processo, col gioco fermo.
+  `tests/scatti_percezione.gd <cartella> <risveglio,gocce,alone,vicina,caduta|presa>`: gli effetti.
+- `tools/finitura/scheda_immagine.py --boccia [--buio] scatti...`: boccia uno scatto fuori soglia.
+- `tests/test_regia_camera.gd` vieta agli altri file di scrivere sulla camera del giocatore; l'elenco di chi deve ancora
+  passare sta in testa al test e può solo accorciarsi.
