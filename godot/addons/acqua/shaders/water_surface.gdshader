@@ -338,7 +338,9 @@ void fragment() {
 	}
 	// le onde vive sopra la grana fine; dove lei trattiene il fiato non resta che lo specchio
 	float lod_onde = max(log2(max(length(dFdx(wp.xz)), length(dFdy(wp.xz))) * 128.0 / onde_scala), 0.0);
-	s = s * mix(1.0, 0.45, clamp(onde_forza, 0.0, 1.0)) + acqua_onde(wp.xz, onde_scala, lod_onde).xy * onde_forza;
+	s = s * mix(1.0, 0.45, clamp(onde_forza, 0.0, 1.0));
+	vec4 onda_viva = acqua_onde(wp.xz, onde_scala, lod_onde);
+	s += onda_viva.xy * onde_forza;
 	s *= 1.0 - quiete;
 	s += nave_giu.xz / max(-nave_giu.y, 0.2) * onde_pende;
 	float e = 0.03;
@@ -472,9 +474,11 @@ void fragment() {
 
 		// --- composizione ---
 		// la luce diffusa dal volume la calcolano le luci di Godot sull'albedo
+		// la luce passa meglio dove l'onda è sottile: le creste si accendono, i cavi si scuriscono (nel fiato, uniforme)
+		float cresta_viva = mix(1.0, 0.45 + 2.6 * onda_viva.a * onda_viva.a + 1.2 * max(dot(onda_viva.xy, -vdir.xz), 0.0) * 4.0, clamp(onde_forza, 0.0, 1.0) * (1.0 - quiete));
 		vec3 inscatter = scatter_color * (vec3(1.0) - tr);
 		ALBEDO = mix(inscatter * kt, mix(scum_color, foam_color, foam / max(cover, 1e-4)), cover);
-		EMISSION = (refr * tr + scatter_color * scatter_ambient * (vec3(1.0) - tr) + glow) * kt * (1.0 - cover * 0.85);
+		EMISSION = (refr * tr + scatter_color * scatter_ambient * cresta_viva * (vec3(1.0) - tr) + glow) * kt * (1.0 - cover * 0.85);
 		// la scia di lei: l'acqua dov'è passata resta sua per una quarantina di secondi, a filamenti
 		if (ripple_rect.z > 0.0) {
 			vec2 ruv = (wp.xz - ripple_rect.xy) / ripple_rect.zw;

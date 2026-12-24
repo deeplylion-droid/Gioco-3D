@@ -10,7 +10,7 @@ const VISTE := {
 	"arrivo": [Vector3(-10.6, 1.6, 8.6), Vector3(-13.6, 0.1, 1.0)],
 	"accucciato": [Vector3(-8.3, 1.0, 5.2), Vector3(-14.5, 0.2, 0.2)],
 	"piscina": [Vector3(1.5, 0.7, -8.6), Vector3(-0.6, -1.7, 0.5)],
-	"pompe": [Vector3(36.0, 1.5, 3.9), Vector3(36.7, -0.4, 0.2)],
+	"pompe": [Vector3(39.6, 1.6, 3.1), Vector3(36.0, -0.2, 0.4)],
 	"soffitto": [Vector3(-8.6, 1.6, 6.8), Vector3(-15.5, 1.6, 0.0)],
 }
 const LEI := Vector3(-12.9, 0.0, 3.2)
@@ -61,9 +61,8 @@ func _run() -> void:
 	if _look:
 		we.environment = _look.ambiente
 		we.camera_attributes = _look.attributi_camera
-	else:
-		we.environment = load("res://addons/grafica/interni/ambiente_interni.tres")
-	_radice.add_child(we)
+	if not pompe:       # (i tecnici si fanno l'ambiente da sé: LookTecnici)
+		_radice.add_child(we)
 	var cam := Camera3D.new()
 	cam.fov = 70.0
 	cam.near = 0.05
