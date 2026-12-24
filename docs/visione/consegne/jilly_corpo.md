@@ -67,3 +67,11 @@ del modello (in `abbraccia` la camera guarda dalla stessa parte sua; a sollevare
 - La mano che si schiaccia davvero contro il vetro (una forma del palmo, o lo shader col piano del vetro).
 - Da guardare nelle zone vere: finora il corpo nuovo l'ho visto solo nel menu e nelle scene di prova. Da rifare `test_morbidezza_tunnel`: qui l'ho fermato perché troppo lungo, non è mai arrivato in fondo.
 - Il costo sulla scheda del giocatore non è misurato.
+
+## Richieste arrivate alla fine, per la 0.8.0
+- **Collaudo**, sull'anteprima: riflesso forte e la stanza dentro la cornea; crepe più fini, vive solo col battito; ciocche bagnate e capelli che escono dalla massa; il taglio netto
+  fra verde e rosa sui capelli nella terza luce; cuciture o pelle su spalle e braccia; scatti veri dall'oblò e dal tubo della torre.
+- **Direttore**: la lampada dentro la campana al posto di quelle davanti al petto; i pesci rossi; la statua morta davvero e poi non più; `strappo`; un campione degli shader in
+  `res://riscaldamento/jilly_corpo/` (oggi il riscaldamento prende i `medusa_*.tres` da solo).
+- **Menu**: `vetro_posa` in 1,2 s, da `oblo_schiacciata`, contatto a 0,8 e polpastrelli schiacciati e chiari; `vetro_bussa` coi colpi a 0,00, 0,42 e 0,95 dal primo (oggi 0,42, 0,80 e 1,18 della clip).
+- **Apertura**: niente clip per la traversata; una posa della bambola affacciata che guarda in su verso la cupola.
