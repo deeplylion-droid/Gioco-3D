@@ -166,6 +166,7 @@ func _costruisci() -> void:
 	_tanica.visible = false
 	add_child(_tanica)
 	foto = FotoNera.oggetto()
+	FotoNera.in_mano(foto)
 	foto.visible = false
 	add_child(foto)
 	var cl := CanvasLayer.new()
@@ -770,6 +771,7 @@ func _fase_foto() -> void:
 	foto.reparent(self, false)
 	if corpo:
 		corpo.mano(Corpo.SINISTRA).lascia(0.4)
+	FotoNera.in_mano(foto, false)      # (il materiale è lo stesso dell'album)
 	_lancia_via(false)
 
 

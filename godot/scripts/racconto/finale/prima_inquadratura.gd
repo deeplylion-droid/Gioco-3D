@@ -26,6 +26,7 @@ func _ready() -> void:
 	nera.shader = FotoNera.SHADER
 	nera.set_shader_parameter(&"sviluppo", 0.0)
 	(foto.get_node(^"Immagine") as MeshInstance3D).material_override = nera
+	FotoNera.in_mano(foto)
 	_luce = SpotLight3D.new()
 	_luce.position = Vector3(-0.34, 0.20, -0.06)
 	_luce.spot_range = 1.4
@@ -46,10 +47,16 @@ func lumino(colore: Color, forza: float, secondi: float) -> void:
 	t.tween_property(_luce, "light_energy", forza, secondi)
 
 
-## Il polso della sinistra (nello spazio della camera) che tiene la foto messa in [param f]: le dita dietro, il pollice sul bordo in basso.
+## La mano dell'apertura (prologo_foto.gd), nello spazio della camera: la prima inquadratura e l'ultima devono combaciare.
+const POLSO := Vector3(-0.127, -0.160, -0.352)
+const DITA := Vector3(0.60, 0.78, -0.20)
+const DORSO := Vector3(-0.60, 0.50, -0.60)
+
+
+## Il polso della sinistra che tiene la foto messa in [param f] (spazio della camera): la stessa presa, dovunque sia la foto.
 static func polso(f: Transform3D) -> Transform3D:
-	var b := Corpo.base_mano((f.basis * Vector3(0.30, 1.0, 0.0)).normalized(), (f.basis * Vector3(0.0, 0.0, -1.0)).normalized())
-	return Transform3D(b, f * Vector3(-0.040, -0.148, -0.022))
+	var qui := Transform3D(Basis.from_euler(FOTO_GIRO * PI / 180.0), FOTO)
+	return f * (qui.affine_inverse() * Transform3D(Corpo.base_mano(DITA.normalized(), DORSO.normalized()), POLSO))
 
 
 ## La mano in scena: la tua, che tiene la foto.
@@ -65,7 +72,6 @@ func arriva_lei(pl: Player, secondi: float) -> void:
 	var c := Corpo.di(pl)
 	if c:
 		c.segno_vai(1.1, secondi)
-		c.mano(Corpo.SINISTRA).vai(polso(foto.transform.translated(Vector3(-0.004, 0.006, 0.006))), &"foglio", secondi, true)
 
 
 func lascia(pl: Player) -> void:
