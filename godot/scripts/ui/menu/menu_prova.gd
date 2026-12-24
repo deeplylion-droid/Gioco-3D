@@ -21,6 +21,7 @@ const PARTENZE := [
 	{"id": "risalita", "nome": "Risalita", "nota": "dopo la sala generatori"},
 	{"id": "fiume", "nome": "Fiume lento", "nota": "all'ingresso del fiume"},
 	{"id": "pozze", "nome": "Stanza delle pozze", "nota": "all'ingresso, l'enigma da fare"},
+	{"id": "vasca_show", "nome": "Vasca dello show", "nota": "in cima alla tribuna, lo spettacolo delle quattro"},
 	{"id": "sala_buio", "nome": "Sala al buio", "nota": "alla serranda, prima del giro della luce e della fossa"},
 	{"id": "torre", "nome": "Torre degli scivoli", "nota": "oltre il portone"},
 	{"id": "inseguimento", "nome": "Inseguimento", "nota": "le condotte, dal fondo della torre"},
@@ -54,7 +55,9 @@ static func parti(albero: SceneTree, id: String) -> bool:
 	if d.is_empty():
 		return false
 	GameState.prepara_ripresa(d)
-	albero.change_scene_to_file(SCENA_CARICAMENTO)
+	# (la schermata di caricamento apre sempre la sala: una zona che è ancora un livello a sé, la vasca dello show, si apre da sola)
+	var scena := String(d.get("scene", ""))
+	albero.change_scene_to_file(SCENA_CARICAMENTO if scena == GameState.SCENA_SALA else scena)
 	return true
 
 

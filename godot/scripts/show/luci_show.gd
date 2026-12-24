@@ -30,6 +30,12 @@ var _ribalta: Array[OmniLight3D] = []
 var _mat_ribalta: StandardMaterial3D
 var _lente: StandardMaterial3D
 var _testa: Node3D
+## Il palco illuminato che le torna in faccia mentre canta le note.
+var riflesso: OmniLight3D
+var riflesso_a := 0.0
+## La luce del mare dietro le finestre della galleria.
+var mare := 0.0
+var _mare: Array[OmniLight3D] = []
 var _riparo: Array[Light3D] = []
 var _dopo_spina := false
 var _sipario_luce := 1.0
@@ -42,6 +48,7 @@ func _ready() -> void:
 	_fai_ribalta()
 	_fai_sipario()
 	_ripari()
+	_altre()
 
 
 func _ferro() -> StandardMaterial3D:
@@ -64,7 +71,7 @@ func _seguipersona() -> void:
 	spot.shadow_enabled = true
 	spot.shadow_bias = 0.04
 	spot.light_projector = _iride()
-	spot.light_volumetric_fog_energy = 2.0
+	spot.light_volumetric_fog_energy = 0.7
 	add_child(spot)
 	_testa = Node3D.new()
 	_testa.name = "Faro"
@@ -248,7 +255,7 @@ func _fai_sipario() -> void:
 
 ## Le luci calde dove lei non ti tocca: la porta, l'isola, il fondo del palco (giallo: riparo).
 func _ripari() -> void:
-	for r in [[Vector3(0, 4.6, 25.5), 6.0, 1.1], [Vector3(-8.2, 3.6, 16.9), 7.0, 1.0], [Vector3(5.2, 3.0, -20.6), 5.5, 1.3]]:
+	for r in [[Vector3(0, 5.3, 25.6), 12.0, 2.4], [Vector3(-8.2, 3.6, 16.9), 7.0, 1.0], [Vector3(5.2, 3.0, -20.6), 5.5, 1.3]]:
 		var o := OmniLight3D.new()
 		o.position = r[0]
 		o.light_color = Color(1.0, 0.66, 0.30)
@@ -269,6 +276,40 @@ func _ripari() -> void:
 		add_child(b)
 
 
+func _altre() -> void:
+	riflesso = OmniLight3D.new()
+	riflesso.name = "RiflessoPalco"
+	riflesso.position = Vector3(0.9, 1.7, -18.4)
+	riflesso.light_color = Color(1.0, 0.86, 0.74)
+	riflesso.omni_range = 5.0
+	riflesso.light_energy = 0.0
+	riflesso.shadow_enabled = false
+	add_child(riflesso)
+	# nella vasca, davanti a ogni finestra: il verde dell'acqua che si legge dalla galleria
+	for f in StrutturaShow.FINESTRE:
+		var o := OmniLight3D.new()
+		o.position = Vector3(6.2, -2.6, f)
+		o.light_color = Color(0.22, 0.75, 0.62)
+		o.omni_range = 7.0
+		o.light_energy = 0.0
+		o.shadow_enabled = false
+		add_child(o)
+		_mare.append(o)
+	# le lampade stagne della galleria, basse e calde, fra una finestra e l'altra
+	for z: float in [-16.6, -7.3, -2.4, 2.6, 7.6]:
+		var q := Vector3(StrutturaShow.GX1 - 0.06, -1.35, z)
+		Graybox.box(self, Vector3(0.10, 0.14, 0.26), q, _ferro(), "LampadaGalleria")
+		var v := Graybox.box(self, Vector3(0.04, 0.08, 0.20), q - Vector3(0.06, 0, 0), Graybox.lamp_material(Color(1.0, 0.62, 0.3), 2.2), "VetroLampada")
+		v.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		var l := OmniLight3D.new()
+		l.position = q - Vector3(0.35, 0, 0)
+		l.light_color = Color(1.0, 0.6, 0.3)
+		l.light_energy = 0.7
+		l.omni_range = 4.0
+		l.shadow_enabled = false
+		add_child(l)
+
+
 # --- Comandi ----------------------------------------------------------------------------------------------------------
 
 func riparti(t: StringName) -> void:
@@ -279,6 +320,8 @@ func riparti(t: StringName) -> void:
 	segue = "lei"
 	_mat_sipario.set_shader_parameter("apertura", 0.0 if t in [&"tribuna", &"bordo"] else 1.0)
 	sipario.visible = t in [&"tribuna", &"bordo"]
+	riflesso_a = 0.0
+	mare = 0.0
 	_mira = punto
 	_scrivi()
 
@@ -333,12 +376,12 @@ func _scrivi() -> void:
 	var tinta := Color(0.55, 0.35, 1.0).lerp(Color(1.0, 0.955, 0.87), caldo)
 	var on := faro
 	spot.light_color = tinta
-	spot.light_energy = 6.5 * on * lerpf(0.35, 1.0, caldo)
+	spot.light_energy = 4.6 * on * lerpf(0.35, 1.0, caldo)
 	spot.visible = on > 0.01
 	cono.visible = on > 0.01
 	cono.transform = Transform3D(spot.basis * Basis.from_scale(Vector3(raggio / 3.2, raggio / 3.2, d / 30.0)), da)
 	_mat_cono.set_shader_parameter("colore", tinta)
-	_mat_cono.set_shader_parameter("forza", 0.10 * on)
+	_mat_cono.set_shader_parameter("forza", 0.13 * on)
 	_lente.emission = tinta
 	_lente.emission_energy_multiplier = 14.0 * on
 	for c in _colorati:
@@ -346,9 +389,14 @@ func _scrivi() -> void:
 		c[0].visible = corrente > 0.01
 		(c[2] as ShaderMaterial).set_shader_parameter("forza", 0.045 * corrente)
 	for c in _lavati:
-		c[0].light_energy = 2.2 * c[1] * lerpf(0.25, 1.0, corrente)
+		c[0].light_energy = 6.0 * c[1] * lerpf(0.25, 1.0, corrente)
 	for o in _ribalta:
 		o.light_energy = 2.0 * corrente
 		o.visible = corrente > 0.01
+	riflesso.light_energy = move_toward(riflesso.light_energy, 1.5 * riflesso_a, 0.03)
+	riflesso.visible = riflesso.light_energy > 0.01
+	for o in _mare:
+		o.light_energy = move_toward(o.light_energy, 2.6 * mare, 0.02)
+		o.visible = o.light_energy > 0.01
 	_mat_ribalta.emission_energy_multiplier = 2.4 * corrente
 	_mat_sipario.set_shader_parameter("forza_luce", 0.08 + 1.25 * corrente)

@@ -1,9 +1,6 @@
 extends RefCounted
 ## La vasca dello show da sola, con l'ambiente della zona e (se serve) il giocatore vero: per le prove e gli scatti.
 
-const AMBIENTE := "res://assets/env/sala_environment.tres"
-
-
 static func crea(radice: Node, con_giocatore := true, tappa: StringName = &"bordo", spettacolo := false) -> VascaShow:
 	GameState.save_to_disk = false
 	GameState.imposta_luci(GameState.Luci.BLACKOUT)
@@ -13,7 +10,7 @@ static func crea(radice: Node, con_giocatore := true, tappa: StringName = &"bord
 	radice.get_tree().root.add_child(livello)
 	radice.get_tree().current_scene = livello
 	var we := WorldEnvironment.new()
-	we.environment = ambiente()
+	we.environment = LivelloShow.ambiente()
 	livello.add_child(we)
 	var v := VascaShow.new()
 	v.name = "VascaShow"
@@ -29,14 +26,3 @@ static func crea(radice: Node, con_giocatore := true, tappa: StringName = &"bord
 			p.water_pack.set_equipped(true, false)
 			p.water_pack.set_tank_amount(1000.0)
 	return v
-
-
-static func ambiente() -> Environment:
-	var e := (load(AMBIENTE) as Environment).duplicate() as Environment
-	e.background_mode = Environment.BG_COLOR
-	e.background_color = Color(0, 0, 0)
-	e.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
-	e.ambient_light_color = Color(0.16, 0.24, 0.42)
-	e.ambient_light_energy = 0.10
-	e.volumetric_fog_density = 0.012
-	return e

@@ -31,7 +31,9 @@ enum Fase {
 	ATTACCO,     ## l'avviso e la presa (li fa AcquaDiLei)
 	SCENA,       ## una scena scritta la porta in giro (vai_a)
 }
-enum Canotto { ORMEGGIO, BRACCIO, SCOPPIATO }
+## ORMEGGIO: legato al suo posto, ci si salta. BRACCIO: ce l'ha lei. DERIVA: slegato in un angolo (il 3 finché lei non se lo
+## prende: prima dell'argano oltre l'isola non si va).
+enum Canotto { ORMEGGIO, BRACCIO, SCOPPIATO, DERIVA }
 ## Dove sta il giocatore, per lei.
 enum Posto { SALVO, GOMMONE, ACQUA }
 
@@ -63,7 +65,7 @@ const DISCO := Vector3(-9.0, 1.2, -9.8)
 
 ## Punti della strada d'acqua (la luce sta 0,6 m sotto il pelo; più giù dove passa sotto il proscenio).
 const NODI := {
-	"scena": Vector3(-2.6, -1.0, 7.4), "so": Vector3(-6.6, -1.0, 8.4), "s": Vector3(0.0, -1.0, 7.4), "se": Vector3(6.4, -1.0, 7.0),
+	"scena": Vector3(-2.6, -1.0, 9.2), "so": Vector3(-6.6, -1.0, 8.4), "s": Vector3(0.0, -1.0, 7.4), "se": Vector3(6.4, -1.0, 7.0),
 	"o": Vector3(-6.2, -1.0, 0.0), "e": Vector3(6.4, -1.0, 0.0),
 	"no": Vector3(-6.2, -1.0, -6.0), "n": Vector3(0.0, -1.0, -8.0), "ne": Vector3(6.4, -1.0, -7.0),
 	"bocca_a": Vector3(-7.0, -1.0, 12.4), "canale_1": Vector3(-7.0, -1.0, 14.6), "canale_2": Vector3(-13.0, -1.0, 14.6),
@@ -200,6 +202,9 @@ func passo(dt: float) -> void:
 			if posto != Posto.SALVO and in_vasca() and _pausa <= 0.0:
 				if _avanza_verso(dt, _punto_attacco(), VEL_RITORNO):
 					_attacca()
+			elif _strada.is_empty() and _chiusa_dentro():
+				_colpi = 0
+				_cambia(Fase.CHIUSA)
 			elif _strada.is_empty():
 				_verso_casa()
 				if _strada.is_empty():
@@ -421,7 +426,7 @@ func riparti(da: StringName) -> void:
 	var dopo := da == &"isola" or da == &"palco"
 	sipario_aperto = dopo
 	casse_vive = {"A": not dopo, "B": true, "C": true}
-	canotti.assign([0, 0, Canotto.SCOPPIATO if dopo else 0, 0, 0])
+	canotti.assign([0, 0, Canotto.SCOPPIATO if dopo else 0, Canotto.ORMEGGIO if dopo else Canotto.DERIVA, 0])
 	suo = 3 if dopo else 1
 	_pausa = 1.0
 	if da == &"palco":
@@ -517,7 +522,7 @@ func _casa() -> String:
 func _a_casa() -> void:
 	_strada.clear()
 	# (il gommone su cui sta il giocatore non si tocca: di lui si occupa l'attacco)
-	if suo > 0 and canotti[suo] == Canotto.ORMEGGIO and _pianta(ORMEGGI[suo], giocatore) > CANOTTO_R + 0.5:
+	if suo > 0 and canotti[suo] in [Canotto.ORMEGGIO, Canotto.DERIVA] and _pianta(ORMEGGI[suo], giocatore) > CANOTTO_R + 0.5:
 		_canotto(suo, Canotto.BRACCIO)
 	_cambia(Fase.CULLA)
 
@@ -672,6 +677,8 @@ func _metti(q: Vector3, dt: float) -> void:
 
 ## Dove sta adesso il gommone [param i] (quello in braccio segue lei).
 func posto_canotto(i: int) -> Vector3:
+	if canotti[i] == Canotto.DERIVA:
+		return BRACCIO[i]
 	if canotti[i] != Canotto.BRACCIO:
 		return ORMEGGI[i]
 	if fase == Fase.SCENA and not scena_porta:

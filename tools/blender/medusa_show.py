@@ -89,7 +89,7 @@ def pose_riverenza(arm, C, Z, t, T=3.0):
     giu = liscio(0.0, 1.0, 0.55, 1.25, t) * (1.0 - liscio(0.0, 1.0, 1.95, 2.7, t))
     M.sposta(arm, (0.0, 0.0, -0.16 * giu))
     busto(arm, avanti=34.0 * giu, lato=4.0 * giu)
-    testa(arm, su=-16.0 * giu, piega=11.0 * giu)
+    testa(arm, su=17.0 * giu, piega=13.0 * giu)      # si piega, ma l'occhio resta sul pubblico
     # le mani ai lati della campana: la sollevano come un tutù
     p = _tra(FIANCO, (0.31, -0.04 - 0.12 * giu, -0.64 + 0.22 * giu), prende)
     _due(arm, p, (0.75, 0.55, 0.1), _tra((0.1, -0.1, -1.0), (0.62, -0.25, -0.74), prende), _tra((1.0, 0.0, 0.1), (0.55, 0.0, 0.8), prende))

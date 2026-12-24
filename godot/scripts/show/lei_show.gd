@@ -21,6 +21,12 @@ var guarda := Vector3.BACK
 var emersa := 1.0
 ## Se diverso da NAN: la quota dell'orlo della campana (scene).
 var quota := NAN
+## Quanto la testa segue il giocatore (0-1): mai mentre ascolta la musica o balla.
+var sguardo := 0.0:
+	set(v):
+		if not is_equal_approx(v, sguardo) and corpo:
+			corpo.segui_con_la_testa(v, 0.6)
+		sguardo = v
 
 var corpo: MedusaAffacciata
 var ap: AnimationPlayer

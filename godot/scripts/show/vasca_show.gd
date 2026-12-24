@@ -443,6 +443,7 @@ func _applica_lei() -> void:
 	var p := rete.giocatore
 	lei.dove = rete.pos
 	lei.quota = NAN
+	lei.sguardo = 1.0 if rete.fase == ReteShow.Fase.INTERDETTA else 0.0
 	var centro := Vector3(-rete.pos.x, 0, -rete.pos.z)
 	match rete.fase:
 		ReteShow.Fase.CULLA:

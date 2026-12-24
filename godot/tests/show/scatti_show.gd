@@ -5,8 +5,8 @@ extends Node
 
 const PROVA := preload("res://tests/show/prova_show.gd")
 const SCATTI := {
-	"cartolina1": [&"bordo", "riverenza", Vector3(-4.0, 2.72, 20.25), Vector3(-2.0, 0.55, 5.0), 56.0],
-	"cartolina1b": [&"bordo", "riverenza", Vector3(-3.4, 3.1, 21.6), Vector3(-2.2, 0.7, 6.0), 50.0],
+	"cartolina1": [&"bordo", "riverenza", Vector3(-3.55, 2.62, 19.95), Vector3(-1.9, 0.75, 7.0), 68.0],
+	"cartolina1b": [&"bordo", "riverenza", Vector3(-3.0, 1.75, 16.6), Vector3(-2.2, 0.8, 7.0), 75.0],
 	"tribuna": [&"bordo", "culla", Vector3(0.0, 4.2, 25.0), Vector3(0.0, 0.0, 0.0), 75.0],
 	"bordo": [&"bordo", "culla", Vector3(-1.0, 1.6, 14.6), Vector3(-1.5, 0.3, 0.0), 75.0],
 	"isola": [&"isola", "culla", Vector3(0.2, 1.93, 0.4), Vector3(0.0, 1.2, -14.0), 75.0],
@@ -53,6 +53,8 @@ func _run() -> void:
 		cam.make_current()
 		_prepara(v, s[1])
 		var quanti := int(OS.get_environment("SHOW_FRAME")) if OS.has_environment("SHOW_FRAME") else 26
+		if v.lei.corpo._bersaglio:
+			v.lei.corpo._bersaglio.global_position = cam.global_position
 		for i in quanti:
 			var t0 := Time.get_ticks_msec()
 			await get_tree().process_frame
@@ -91,7 +93,7 @@ func _prepara(v: VascaShow, come: String) -> void:
 			l.emersa = 1.0
 			l.quota = ReteShow.PELO + 0.35
 			l.clip("riverenza", 0.0, true)
-			l.ap.seek(1.3, true)
+			l.ap.seek(1.45, true)
 			l.ap.pause()
 			l.subito()
 		"culla":
@@ -99,18 +101,25 @@ func _prepara(v: VascaShow, come: String) -> void:
 			l.subito()
 		"note":
 			v.rete.pos = ReteShow.NODI["pozzo"]
-			v.regia._alza(3)
+			v.regia._alza(4)
 			l.clip("dirige", 0.0, true)
+			l.sguardo = 1.0
 			l.subito()
 			v.luci.segue = "punto"
 			v.luci.punto = VascaShow.POSTO_NOTE + Vector3.UP * 0.8
 			v.luci.corrente = 0.35
+			v.luci.riflesso_a = 1.0
+			v.luci.riflesso.light_energy = 1.5
 		"galleria":
 			v.rete.pos = Vector3(6.4, -1.9, 0.0)
 			l.modo = LeiShow.Modo.SOTTO
 			l.dove = v.rete.pos
 			l.guarda = Vector3(0, 0, 1)
 			l.clip("supina", 0.0)
+			v.luci.mare = 1.0
+			v.luci.corrente = 0.0
+			for o in v.luci._mare:
+				o.light_energy = 2.6
 			l.subito()
 	v.luci._mira = l._pos + Vector3.UP * 1.3 if v.luci.segue == "lei" else v.luci.punto
 	v._tieni_la_luce()

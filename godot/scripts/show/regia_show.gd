@@ -17,6 +17,15 @@ var _muto_t := 0.0
 var _note_vive := false
 var _seconda_volta := false
 var _in_galleria := false
+## Da quanto il giocatore è fermo sulla stessa tappa senza che cambi niente (per gli aiuti).
+var bloccato := 0.0
+var _progresso := ""
+var _indugio := 0.0
+
+## Gli aiuti: a 75 s il faro lascia lei e indugia su quello che serve (il bambino col cubo lo muove), ogni 20 s; a 240 s la
+## grata si alza da sola. Mai una scritta.
+const AIUTO_FARO := 75.0
+const AIUTO_GRATA := 240.0
 
 
 func ferma() -> void:
@@ -79,6 +88,7 @@ func _su(clip: String, guarda: Vector3, emersa := 1.0, quota := NAN) -> float:
 	l.guarda = Vector3(guarda.x - l.dove.x, 0, guarda.z - l.dove.z)
 	l.emersa = emersa
 	l.quota = quota
+	l.sguardo = 1.0 if clip in ["ascolta", "mento", "applaude"] else 0.0
 	return l.clip(clip, 0.4, true)
 
 
@@ -112,7 +122,7 @@ func _spettacolo() -> void:
 	z.luci.faro = 0.0
 	z.luci.corrente = 0.0
 	z.luci.segue = "punto"
-	z.luci.punto = Vector3(-2.6, ReteShow.PELO, 7.4)
+	z.luci.punto = Vector3(-2.6, ReteShow.PELO, 9.2)
 	if not await _dopo(5.0, id): return
 	SuoniShow.suona("rele", z.to_global(LuciShow.CABINA))
 	z.luci.accendi_faro(2.2)
@@ -320,7 +330,7 @@ func spina() -> void:
 
 # --- L'ultima nota ------------------------------------------------------------------------------------------------------
 
-const QUOTE := [-1.0, 0.18, 0.45, 0.72, 1.0]
+const QUOTE := [-1.0, 0.30, 0.58, 0.82, 1.0]
 const AVANTI := [0.0, 0.0, -0.25, -0.5, -0.75]
 
 
@@ -348,6 +358,7 @@ func _ultima_nota() -> void:
 		if id != _id: return
 	if not await _dopo(0.8, id): return
 	z.campane.attive = true
+	z.luci.riflesso_a = 1.0
 	_note_vive = true
 	_muto_t = 0.0
 	if not z.campane.coppia_giusta.is_connected(_su_coppia):
@@ -366,6 +377,7 @@ func _alza(n: int) -> void:
 	l.dove = zona.rete.pos + Vector3(-1.0 * n / 4.0, 0, AVANTI[n])
 	l.guarda = VascaShow.POSTO_NOTE - l.dove
 	l.emersa = QUOTE[n]
+	l.sguardo = 1.0
 	zona.acque["Pozzo"].splash(zona.to_global(l.dove), 0.6 + 0.15 * n)
 
 
@@ -440,6 +452,7 @@ func _su_ultima(intero: bool) -> void:
 	z.chiudi_gioco()
 	# la riverenza più profonda, al pubblico
 	z.lei.guarda = Vector3(0, 0, 1)
+	z.lei.sguardo = 0.0
 	z.lei.clip("riverenza", 0.5, true)
 	z.luci.segue = "lei"
 	if not await _dopo(3.2, id): return
@@ -448,8 +461,10 @@ func _su_ultima(intero: bool) -> void:
 		z.luci.corrente = 0.35 * (1.0 - (k + 1) / 5.0)
 		if not await _dopo(BATTITO, id): return
 	z.lei.guarda = z.rete.giocatore - z.lei.dove
+	z.lei.sguardo = 1.0
 	z.lei.clip("applaude", 0.5)
 	_in_galleria = true
+	z.luci.mare = 1.0
 
 
 func fase(_f: ReteShow.Fase) -> void:
@@ -468,6 +483,31 @@ func _physics_process(delta: float) -> void:
 			_sveglia()
 	if _in_galleria:
 		_accanto_alla_galleria(delta)
+	_aiuti(delta)
+
+
+func _aiuti(delta: float) -> void:
+	var r: ReteShow = zona.rete
+	if scena != "" or not zona.attiva or not (zona.tappa in [&"bordo", &"isola"]) or r.spina:
+		bloccato = 0.0
+		return
+	var ora := "%s|%s|%s|%s" % [zona.tappa, r.grata_aperta, r.grata_piegata, r.cassa]
+	if ora != _progresso:
+		# (la sigla che parte e finisce non azzera il conto: conta la grata, la tappa, e la cassa giusta)
+		if not (ora.get_slice("|", 0) == _progresso.get_slice("|", 0) and ora.get_slice("|", 1) == _progresso.get_slice("|", 1)):
+			bloccato = 0.0
+		_progresso = ora
+	bloccato += delta
+	if _indugio > 0.0:
+		_indugio -= delta
+		if _indugio <= 0.0:
+			zona.luci.segue = "lei"
+	elif bloccato > AIUTO_FARO and r.cassa == "" and fmod(bloccato, 20.0) < delta:
+		_indugio = 4.5
+		zona.luci.segue = "punto"
+		zona.luci.punto = zona.casse["A"].position if zona.tappa == &"bordo" else (ReteShow.DISCO if not r.grata_aperta else zona.casse["B"].position)
+	if bloccato > AIUTO_GRATA and zona.tappa == &"isola" and not r.grata_aperta:
+		r.colpisci_disco()
 
 
 ## Otto secondi senza suonare: il canto si spegne e lei esce, con l'avviso di sempre.
