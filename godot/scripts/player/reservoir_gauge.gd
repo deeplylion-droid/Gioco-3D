@@ -85,6 +85,11 @@ func _ready() -> void:
 	_find_pack.call_deferred()
 
 
+## Il materiale dell'acqua dentro (LanternaViva ci fa battere la luce).
+func materiale_dell_acqua() -> ShaderMaterial:
+	return _water_mat
+
+
 ## I materiali del serbatoio, uguali a quelli che crea [method _ready]: il riscaldamento degli shader li disegna uno
 ## alla volta dietro la schermata di caricamento (RiscaldamentoShader.materiali). Creati tutti insieme con la lancia
 ## erano 16 pipeline in un fotogramma, e la luce di lei sul serbatoio ne compilava una a gioco avviato
@@ -102,6 +107,8 @@ static func materiale_plastica(colore: Color) -> StandardMaterial3D:
 	m.metallic_specular = 0.9
 	m.rim_enabled = true
 	m.rim = 0.4
+	m.use_z_clip_scale = true
+	m.z_clip_scale = LanceRig.CLIP_VICINO
 	return m
 
 
@@ -118,6 +125,8 @@ static func materiale_tappi() -> StandardMaterial3D:
 	var m := StandardMaterial3D.new()
 	m.albedo_color = Color(0.98, 0.55, 0.12)
 	m.roughness = 0.45
+	m.use_z_clip_scale = true
+	m.z_clip_scale = LanceRig.CLIP_VICINO
 	return m
 
 
@@ -128,6 +137,8 @@ static func materiale_tacca(colore: Color) -> StandardMaterial3D:
 	m.emission = colore
 	m.emission_energy_multiplier = 0.4
 	m.roughness = 0.5
+	m.use_z_clip_scale = true
+	m.z_clip_scale = LanceRig.CLIP_VICINO
 	return m
 
 
@@ -211,7 +222,8 @@ func _process(delta: float) -> void:
 		visible = _pack.tank_indicator == WaterPack.TankIndicator.LANCE
 	# Il livello segue il serbatoio con un po' di morbidezza (niente scatti).
 	_shown = lerpf(_shown, fill, 1.0 - exp(-8.0 * delta))
-	var half := radius * 0.82 if horizontal else length * 0.47
+	# (la lancia in mano è disegnata in scala: Corpo.SCALA_LANCIA)
+	var half := (radius * 0.82 if horizontal else length * 0.47) * global_basis.y.length()
 	var quota := -half + 2.0 * half * _shown
 	if _shown <= 0.002:
 		quota = -10.0
@@ -231,7 +243,7 @@ func _process(delta: float) -> void:
 		var viva := _parte_viva()
 		var lume := LanternaViva.attuale.luce if LanternaViva.attuale else 1.0
 		# (l'acqua chiara non è una lampada: 0,12, prima 0,35. La sua sì, e batte con la tanica)
-		var e := lerpf(0.12, 0.95 * lume, clampf(viva * 1.6, 0.0, 1.0)) + (0.30 * (0.5 + 0.5 * sin(Time.get_ticks_msec() * 0.006)) if basso else 0.0)
+		var e := lerpf(0.12, 0.85 * lume, clampf(viva * 1.6, 0.0, 1.0)) + (0.30 * (0.5 + 0.5 * sin(Time.get_ticks_msec() * 0.006)) if basso else 0.0)
 		_water_mat.set_shader_parameter(&"emission_energy", e)
 		if _tacca_mat:
 			var vuoto := _shown <= 0.002
@@ -271,7 +283,7 @@ func _muovi_pelo(delta: float) -> void:
 func _verso_lei(delta: float) -> Vector3:
 	var voluto := 0.0
 	var dir := Vector3.ZERO
-	if tira and _parte_viva() > 0.02 and not (LanternaViva.attuale and LanternaViva.attuale.spenta):
+	if tira and _parte_viva() > 0.02 and not _spenta():
 		var lei := dove_lei()
 		if lei != Vector3.INF:
 			dir = lei - global_position
@@ -292,7 +304,7 @@ var _dir_lei := Vector3.ZERO
 
 
 func _spenta() -> bool:
-	return LanternaViva.attuale != null and LanternaViva.attuale.spenta
+	return LanternaViva.lei_sta_per_uscire()
 
 
 ## Dov'è la sua luce adesso, o INF se non c'è: la stessa fonte delle gocce sugli occhi. Il cervello di lei (autoload Lei)
