@@ -46,7 +46,7 @@ func _ready() -> void:
 			var alto := caso.randf() < 0.65
 			var r := float(piano[0]) * (caso.randf_range(0.90, 1.0) if alto else 1.0)
 			var y := float(piano[1]) + (float(piano[2]) if alto else caso.randf_range(0.004, float(piano[2])))
-			var g := BoxMesh.new() if caso.randf() < 0.6 else SphereMesh.new()
+			var g: PrimitiveMesh = BoxMesh.new() if caso.randf() < 0.6 else SphereMesh.new()
 			if g is SphereMesh:
 				(g as SphereMesh).radial_segments = 6
 				(g as SphereMesh).rings = 3

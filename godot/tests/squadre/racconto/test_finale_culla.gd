@@ -65,7 +65,7 @@ func _giro(spente: Dictionary, da_solo: float) -> float:
 	return t
 
 
-## Ogni mano arriva a meno di 9 cm dalla mano del vicino (coi corpi presi in prestito; 3 cm col coro).
+## I polsi dei vicini a meno di 14 cm: le mani, lunghe 8 l'una, stanno una nell'altra.
 func _mani(f: FinaleCulla) -> void:
 	var punti: Array[Vector3] = []
 	for a in f.attori:
@@ -73,7 +73,7 @@ func _mani(f: FinaleCulla) -> void:
 	var unite := 0
 	for i in punti.size():
 		for j in range(i + 1, punti.size()):
-			if i / 2 != j / 2 and punti[i].distance_to(punti[j]) < 0.09:
+			if i / 2 != j / 2 and punti[i].distance_to(punti[j]) < 0.14:
 				unite += 1
 	var vicine := []
 	for i in punti.size():
