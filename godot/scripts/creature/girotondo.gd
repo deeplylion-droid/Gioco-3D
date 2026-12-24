@@ -148,6 +148,9 @@ func spegni(dopo := 1.4) -> void:
 		f.spegni(0.6)
 	await get_tree().create_timer(dopo, false).timeout
 	if is_inside_tree():
+		var a := get_node_or_null(^"/root/Audio")
+		if a:
+			a.call(&"suona", &"manina", to_global(Vector3(0.25, 0.9, -0.3)))
 		la_mano.emit()
 
 

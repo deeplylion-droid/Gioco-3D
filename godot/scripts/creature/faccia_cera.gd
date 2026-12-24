@@ -117,6 +117,8 @@ func _process(delta: float) -> void:
 	var sk := _b._piedi[0][1] as Skeleton3D
 	bersaglio.global_position = sk.global_transform * sk.get_bone_global_pose(sk.find_bone("Head")).origin + _b.global_basis.y * 0.17
 	if _bagnato_ms > 0 and bersaglio.is_being_hit(0.12):
+		if _voluta == 0.0:
+			_b.suona(&"cera_cola")
 		_voluta = minf(1.0, _voluta + delta / TEMPO)
 	elif _voluta > 0.05:
 		_voluta = minf(1.0, _voluta + delta * 0.10)       # (la cera calda continua a scendere un poco da sola)
