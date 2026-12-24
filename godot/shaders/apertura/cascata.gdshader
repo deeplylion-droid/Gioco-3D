@@ -8,6 +8,7 @@ uniform float tempo = 0.0;
 uniform float seme = 0.0;
 uniform float fuori = 1.0;       // 0 il cuore del getto, 1 il velo che si sfilaccia, 2 gli spruzzi larghi
 uniform vec3 colore_luce : source_color = vec3(0.42, 0.95, 0.86);
+uniform float storta = 0.3;      // di quanto si piega cadendo (m)
 uniform float lei = 0.0;          // quanta luce di lei c'è dentro
 uniform float battito_giu = -1.0; // dove sta il colpo di luce lungo la colonna (0 in alto, 1 in basso)
 uniform vec3 colore_lei : source_color = vec3(1.0, 0.17, 0.52);
@@ -30,6 +31,7 @@ void vertex() {
 	float n = vn(vec2(UV.x * 7.0, corsa + seme), 7.0) * 0.6 + vn(vec2(UV.x * 15.0, corsa * 2.3 + seme), 15.0) * 0.4;
 	float largo = mix(1.0, 1.0 + 1.5 * pow(giu, 1.5), clamp(fuori, 0.0, 1.0)) + 1.5 * max(fuori - 1.0, 0.0) * giu;
 	VERTEX.xz *= (0.35 + 1.25 * n) * largo;
+	VERTEX.xz += vec2(sin(seme * 5.1), cos(seme * 3.7)) * storta * giu * giu;
 	VERTEX.xz += vec2(sin(giu * 3.4 - tempo * 1.3 + seme), cos(giu * 2.7 - tempo * 1.1 + seme)) * 0.22 * giu;
 }
 void fragment() {
