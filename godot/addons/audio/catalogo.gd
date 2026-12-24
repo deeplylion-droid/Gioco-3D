@@ -158,6 +158,7 @@ const SUONI := {
 	&"squalo_sbuffo": ["res://audio/squalo/squalo_sbuffo.ogg"],
 	&"stinger_bambini": ["res://audio/musica/stinger_bambini.ogg"],
 	&"stinger_morte": ["res://audio/musica/stinger_morte.ogg"],
+	&"tanica_bussa": ["res://audio/giocatore/tanica_bussa.ogg"],
 	&"tonfo_acqua_lontano": ["res://audio/tecnici/tonfo_acqua_lontano.ogg"],
 	&"torcia_accesa": ["res://audio/giocatore/torcia_accesa.ogg"],
 	&"torcia_spenta": ["res://audio/giocatore/torcia_spenta.ogg"],

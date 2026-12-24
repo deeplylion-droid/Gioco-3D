@@ -185,6 +185,15 @@ def fa_la_pompa(rng, i):
     return fade(lp(voce * labbra * e, 1500) * 0.5 + soffio * labbra * 0.16, 0, 0.06)
 
 
+def tanica_bussa(rng):
+    """Tre nocche su plastica piena d'acqua, da dentro: sordo, vicino, con una bolla dietro."""
+    c = norm(modi(rng, [148, 236, 410, 905], [.09, .07, .04, .02], [1, .7, .45, .2], 0.5, 0.003))
+    out = lp(c, 1400) + 0.0
+    mix_into(out, bollicina(rng, 420, 0.03, rise=0.5) * 0.12, n_of(0.09))
+    mix_into(out, bollicina(rng, 610, 0.02, rise=0.6) * 0.08, n_of(0.17))
+    return fade(out, 0, 0.1)
+
+
 def main():
     rng = np.random.default_rng(2412)
     salva(CART, 'lancia_grilletto', grilletto(rng), loudness=-25, corto=True, qualita=3)
@@ -194,6 +203,7 @@ def main():
         salva(CART, f'lancia_sputo_{i + 1:02d}', sputo(rng), loudness=-21, corto=True, qualita=3)
     salva(CART, 'lancia_manometro', manometro(rng), loudness=-25, corto=True, qualita=3)
     salva(CART, 'fiato_scappa', fiato_scappa(rng), loudness=-17, corto=True, qualita=3)
+    salva(CART, 'tanica_bussa', tanica_bussa(rng), loudness=-15, corto=True, qualita=4)
     for i in range(2):
         salva('lei', f'lei_fa_la_pompa_{i + 1:02d}', fa_la_pompa(rng, i), loudness=-17, corto=True, qualita=4)
     for i in range(3):

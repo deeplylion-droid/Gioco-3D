@@ -4,10 +4,10 @@ extends Node
 ## zaino (RegistroGesti, ImitaGesti). Quando finisce rimette la mano sul petto, si gira, viene al vetro e aspetta.
 ## Se distogli lo sguardo prima, è sparita. Una volta sola. Si attacca da sola all'oblò col nome giusto
 ## ([constant OBLO]); per un altro oblò: oblo.add_child(LeiTiRifa.new()). Se eri sempre fermo, l'oblò fa come prima.
-## Interruttore: LeiTiRifa.acceso = false.
+## Spenta fino alla 0.8.0 (direttore, 24 dicembre): si accende con LeiTiRifa.acceso = true.
 
 const OBLO := &"ObloPersonale"
-static var acceso := true
+static var acceso := false
 
 enum Fase { ASPETTA, DI_SPALLE, RIFA, SI_GIRA, AL_VETRO, FINITA }
 var fase := Fase.ASPETTA

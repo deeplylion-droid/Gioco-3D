@@ -86,12 +86,14 @@ func _physics_process(delta: float) -> void:
 	if trattiene_ora:
 		fiato -= delta / durata
 		_batti(delta)
+		Percezione.fiato(1.0 - fiato)
 		if fiato <= 0.0:
 			fiato = 0.0
 			trattiene_ora = false
 			_stanco = riprende
 			SensoDiLei.rumore(_p.global_position + Vector3.UP * 0.9, SensoDiLei.FIATO, &"fiato", 0.9)
 			Audio.suona(&"fiato_scappa")
+			Percezione.espira()
 			Vibrazione.vibra(0.3, 0.0, 0.12, "fiato")
 			scappa.emit()
 	else:

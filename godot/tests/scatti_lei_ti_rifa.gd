@@ -34,6 +34,7 @@ static func clip_finta() -> Dictionary:
 func _run() -> void:
 	Game.pause_on_focus_loss = false
 	GameState.save_to_disk = false
+	LeiTiRifa.acceso = true
 	Grafica.salva_su_disco = false
 	Grafica.applica_preset("alto")
 	Grafica.imposta("gi", 0)

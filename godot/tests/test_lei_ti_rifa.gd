@@ -45,6 +45,7 @@ func _oblo(x: float) -> ObloLei:
 func _run() -> void:
 	Game.pause_on_focus_loss = false
 	GameState.save_to_disk = false
+	LeiTiRifa.acceso = true
 	GameState.imposta_luci(GameState.Luci.BLACKOUT)
 	var suolo := StaticBody3D.new()
 	var cs := CollisionShape3D.new()

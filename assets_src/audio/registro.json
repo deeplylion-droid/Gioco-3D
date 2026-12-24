@@ -1909,6 +1909,16 @@
   "lufs": null,
   "lufs_max": -24.0
  },
+ "giocatore/tanica_bussa": {
+  "file": "res://audio/giocatore/tanica_bussa.ogg",
+  "canali": 1,
+  "durata": 0.5,
+  "loop": false,
+  "fonte": "sintesi",
+  "nota": "",
+  "lufs": null,
+  "lufs_max": -20.8
+ },
  "giocatore/torcia_accesa": {
   "file": "res://audio/giocatore/torcia_accesa.ogg",
   "canali": 1,

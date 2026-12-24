@@ -768,6 +768,14 @@ func refill(liters: float) -> void:
 	_add_water(liters, {})
 
 
+## La pompa posata su un gancio, coi litri che ha davvero (TanicaAppesa: batti, bussa, muori). Quella in mano va tolta a
+## parte, con set_equipped(false).
+func copia_appesa() -> Node3D:
+	var t := TanicaAppesa.new()
+	t.prepara(lance_scene, tank_amount, tank_capacity)
+	return t
+
+
 ## [param liters] litri di acqua viva (una medusina, un bocciolo): se la tanica è piena prendono il posto della chiara.
 func prendi_viva(liters: float) -> void:
 	if not LanternaViva.acqua_viva:
