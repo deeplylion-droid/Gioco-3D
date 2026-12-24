@@ -35,6 +35,7 @@ static func mostra(genitore: Node) -> RiepilogoCapitolo:
 
 
 func _ready() -> void:
+	MenuMemoria.segna_capitolo_finito()      # l'alba del titolo
 	layer = LIVELLO
 	var fondo := ColorRect.new()
 	fondo.color = Color(0, 0, 0, 1)
