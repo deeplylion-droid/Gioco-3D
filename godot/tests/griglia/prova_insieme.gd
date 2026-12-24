@@ -22,8 +22,19 @@ func _run() -> void:
 	var viste := []
 	var t0 := Time.get_ticks_msec()
 	var ok := false
+	var saltato := false
 	while Time.get_ticks_msec() - t0 < 300000:
 		await get_tree().process_frame
+		# lo spot senza schermo non va avanti: si salta tenendo premuto un tasto, come chi gioca
+		if not saltato and not get_tree().root.find_children("*", "LettoreSpot", true, false).is_empty():
+			saltato = true
+			print("INSIEME: spot aperto a %.0f s, lo salto" % ((Time.get_ticks_msec() - t0) / 1000.0))
+			for i in 60:
+				await get_tree().process_frame
+			_tasto(true)
+			for i in 120:
+				await get_tree().process_frame
+			_tasto(false)
 		var s := get_tree().current_scene
 		if s and (viste.is_empty() or viste.back() != String(s.name)):
 			viste.append(String(s.name))
@@ -39,3 +50,11 @@ func _run() -> void:
 	while true:
 		await get_tree().create_timer(5.0).timeout
 		Regista.attivo = true
+
+
+func _tasto(giu: bool) -> void:
+	var e := InputEventKey.new()
+	e.keycode = KEY_SPACE
+	e.physical_keycode = KEY_SPACE
+	e.pressed = giu
+	Input.parse_input_event(e)

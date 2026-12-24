@@ -46,7 +46,7 @@ static func materiale(lastra := false) -> ShaderMaterial:
 
 ## Un corpo che gonfia il pelo in [param dove] (globale): raggio e altezza della gobba (m), verso, scia (0-1) e schiuma
 ## (0-1). Altezza e scia a 0 lo tolgono.
-func corpo(chi: Corpo, dove: Vector3, raggio: float, alto: float, verso := Vector3.ZERO, scia := 0.0, schiuma := 0.0) -> void:
+func corpo(chi: int, dove: Vector3, raggio: float, alto: float, verso := Vector3.ZERO, scia := 0.0, schiuma := 0.0) -> void:
 	if absf(alto) < 0.0005 and scia < 0.005:
 		_corpi[chi] = Vector4.ZERO
 		return

@@ -4,7 +4,7 @@
 cd "$(dirname "$0")/../.." || exit 1
 C=$1; shift; mkdir -p "$C/visti"
 for r in "$@"; do
-	git fetch -q --depth 1 origin "lavoro/$r:refs/remotes/origin/lavoro/$r" 2>/dev/null
+	git fetch -q --depth 1 origin "+lavoro/$r:refs/remotes/origin/lavoro/$r" 2>/dev/null
 	git ls-tree -r "origin/lavoro/$r" docs/visione/scatti 2>/dev/null | while read -r _ _ sha f; do
 		[ -e "$C/visti/$sha" ] && continue
 		o="$C/${r}__$(basename "$f")"; git cat-file blob "$sha" > "$o"; touch "$C/visti/$sha"
