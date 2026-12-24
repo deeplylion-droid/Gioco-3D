@@ -37,10 +37,13 @@ signal tornata_sotto
 signal percorso_finito
 ## Il getto l'ha colpita mentre era affiorata a giocare (non è una difesa).
 signal spruzzata_giocando
+## Le hai restituito la sua acqua: chiude l'occhio e beve.
+signal restituita
 
 ## (AFFIORA, 24 dicembre: fuori solo fino alle spalle, per cercare, giocare o stare da sola; non prende. In fondo: i
 ## numeri delle altre non cambiano)
-enum Fase { LONTANA, ARRIVA, SPEGNE, SILENZIO, ESCE, SU, PRESA, SCENDE, CALMA, AFFIORA }
+## (BEVE, 24 dicembre: le hai restituito la sua acqua; occhio chiuso, vedi TreRisposte)
+enum Fase { LONTANA, ARRIVA, SPEGNE, SILENZIO, ESCE, SU, PRESA, SCENDE, CALMA, AFFIORA, BEVE }
 ## Come esce: intera (le vasche grandi) o mano e tentacoli (le pozze piccole della Risalita, scelta C dell'utente: esce
 ## prima il braccio e la mano sbatte sul grigliato, poi dal bordo salgono quattro tentacoli che strisciano lungo la
 ## passerella; la presa la fa la mano, alla caviglia).
@@ -128,6 +131,21 @@ const LUCE_POZZA_PORTATA := 1.6
 @export var vista_lontano := 40.0
 @export var vista_dietro := 12.0
 
+## Lei sente (meccaniche, 3). Vero: conta i litri e che acqua è (TreRisposte), e prende solo se ti sente o ti vede. Falso: la
+## 0.6.1. [member senso_acceso] vale per tutti gli specchi, [member usa_senso] per questo.
+static var senso_acceso := true
+@export var usa_senso := true
+## Da quando ti ha sentito o visto, a portata, quanto aspetta (s): il tempo di uno spruzzo.
+const SENTE_PRENDE := 0.9
+## Se sei a portata ma non ti sente, ti cerca al più per tanto (s), poi torna sotto.
+const CERCA := 4.0
+## Mai due prese più vicine di così (s di gioco).
+const TREGUA := 45.0
+static var _ultima_presa := -1000.0
+var risposte := TreRisposte.new()
+var _sente_t := 0.0
+var _calma := -1.0
+
 var fase := Fase.LONTANA
 ## Quanto è vicina (0 lontana, 1 sotto il punto o fuori): per il canto.
 var vicinanza := 0.0
@@ -146,7 +164,7 @@ var fase_canto: StringName:
 				return &"spegne"
 			Fase.SILENZIO:
 				return &"silenzio"
-			Fase.ESCE, Fase.SU, Fase.PRESA:
+			Fase.ESCE, Fase.SU, Fase.PRESA, Fase.BEVE:
 				return &"fuori"
 			Fase.AFFIORA:
 				return &"arriva" if canta_affiorata else &"fuori"
@@ -503,10 +521,23 @@ func _physics_process(delta: float) -> void:
 			_girala_verso(p)
 			var vicino := p != null and is_instance_valid(p) \
 					and _in_pianta(p.global_position, _punto.global_position) <= (portata_mano if modo == Modo.MANO else portata)
-			if letale and not _dimostrativa and vicino and _t >= (tempo_presa_mano if modo == Modo.MANO else tempo_presa):
+			if con_senso() and modo == Modo.INTERA:
+				_ti_cerca(delta, vicino, p)
+			elif letale and not _dimostrativa and vicino and _t >= (tempo_presa_mano if modo == Modo.MANO else tempo_presa):
 				_prendi()
 			elif _t >= tempo_su:
 				_scendi(false)
+		Fase.BEVE:
+			vicinanza = 1.0
+			_aggiorna_viso()
+			if _t >= TreRisposte.BEVE:
+				_calma = TreRisposte.CALMA_SUA
+				# Adesso ti vuole bene: se sei rimasto lì, ti prende.
+				if letale and not _dimostrativa and p != null and is_instance_valid(p) and _puo_prendere() \
+						and _in_pianta(p.global_position, _punto.global_position) <= (portata_mano if modo == Modo.MANO else portata):
+					_prendi()
+				else:
+					_scendi(false)
 		Fase.PRESA:
 			_aggiorna_viso()
 		Fase.SCENDE:
@@ -523,7 +554,8 @@ func _physics_process(delta: float) -> void:
 			# (col giro della luce lei resta qui: la luce riparte da dove è scesa)
 			if _proprietaria == self and _giro.is_empty():
 				_proprietaria = null
-			if _t >= (pausa_respinta if _respinta else pausa_dopo):
+			if _t >= (_calma if _calma >= 0.0 else pausa_respinta if _respinta else pausa_dopo):
+				_calma = -1.0
 				_cambia(Fase.LONTANA)
 
 
@@ -863,6 +895,10 @@ func _esci() -> void:
 	_getto = 0.0
 	_ultimo_getto = -1
 	_respinta = false
+	_sente_t = 0.0
+	_calma = -1.0
+	risposte.azzera()
+	_viso.dichiara(0.0)
 	_lei.segui_con_la_testa(0.0, 0.01)
 	if modo == Modo.MANO:
 		_esci_mano()
@@ -910,6 +946,7 @@ func _esci_mano() -> void:
 
 
 func _prendi() -> void:
+	_ultima_presa = SensoDiLei.adesso()
 	_cambia(Fase.PRESA)
 	if modo == Modo.MANO:
 		_anima("pozza_presa", 0.1)
@@ -986,6 +1023,34 @@ func _scendi(da_respinta: bool) -> void:
 		respinta.emit()
 
 
+func con_senso() -> bool:
+	return usa_senso and senso_acceso
+
+
+## Fuori, a portata: conta se ti sente o se ti vede. Fermo al buio non ti trova: ti cerca e se ne va.
+func _ti_cerca(delta: float, vicino: bool, _p: Node3D) -> void:
+	risposte.passo(delta)
+	_viso.dichiara(risposte.avanzamento())
+	var ti_ha := vicino and (Lei.vede() or float(SensoDiLei.sentito_da(_punto.global_position).valore) >= SensoDiLei.VIENE)
+	_sente_t = _sente_t + delta if ti_ha else maxf(0.0, _sente_t - delta * 0.5)
+	if letale and not _dimostrativa and vicino and _t >= tempo_presa and _sente_t >= SENTE_PRENDE and _puo_prendere():
+		_prendi()
+	elif _t >= (maxf(CERCA, tempo_su) if vicino else tempo_su) and not (_sente_t > 0.0 and _t < CERCA + SENTE_PRENDE):
+		_scendi(false)
+
+
+func _puo_prendere() -> bool:
+	return SensoDiLei.adesso() - _ultima_presa >= TREGUA
+
+
+## Beve la sua acqua: non si ritrae, chiude la palpebra, e per tre secondi non esisti.
+func _bevi() -> void:
+	_cambia(Fase.BEVE)
+	_lei.segui_con_la_testa(0.0, 0.4)
+	_lei.chiudi_occhio(TreRisposte.BEVE)
+	restituita.emit()
+
+
 func _su_getto(_litri: float, _punto_colpo: Vector3, _dir: Vector3) -> void:
 	if fase == Fase.AFFIORA:
 		if not _spruzzata_giocando:
@@ -993,6 +1058,14 @@ func _su_getto(_litri: float, _punto_colpo: Vector3, _dir: Vector3) -> void:
 			spruzzata_giocando.emit()
 		return
 	if fase != Fase.ESCE and fase != Fase.SU:
+		return
+	if con_senso():
+		var esito := risposte.colpita(_litri, _viso.miscuglio)
+		_viso.dichiara(risposte.avanzamento())
+		if esito == &"respinta":
+			_scendi(true)
+		elif esito == &"restituita":
+			_bevi()
 		return
 	# i secondi di getto di fila, nel tempo del gioco (un colpo ogni fotogramma di fisica mentre spruzzi; una pausa più
 	# lunga di 0,2 s ricomincia il conto)
