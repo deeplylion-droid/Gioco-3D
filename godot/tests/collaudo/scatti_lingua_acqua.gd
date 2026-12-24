@@ -9,6 +9,7 @@ const TECNICI := "res://scenes/tecnici/tecnici.tscn"
 const VISTE := {
 	"arrivo": [Vector3(-10.6, 1.6, 8.6), Vector3(-13.6, 0.1, 1.0)],
 	"accucciato": [Vector3(-8.3, 1.0, 5.2), Vector3(-14.5, 0.2, 0.2)],
+	"bordo": [Vector3(-11.4, 1.6, 7.5), Vector3(-12.6, -0.3, 4.6)],
 	"piscina": [Vector3(1.5, 0.7, -8.6), Vector3(-0.6, -1.7, 0.5)],
 	"pompe": [Vector3(39.6, 1.6, 3.1), Vector3(36.0, -0.2, 0.4)],
 	"soffitto": [Vector3(-8.6, 1.6, 6.8), Vector3(-15.5, 1.6, 0.0)],
@@ -139,11 +140,36 @@ func _stato(q: String) -> void:
 			if q == "esce":
 				LinguaAcqua.segno(LinguaAcqua.Stato.ESCE, p)
 				_passa(0.25)
+	if q in ["riflesso_arriva", "riflesso"]:
+		# il doppio, con lei vera (nascosta) e i suoi materiali
+		if _specchio == null:
+			_specchio = AcquaDiLei.new()
+			_radice.add_child(_specchio)
+			_specchio.set_physics_process(false)
+			_specchio._assicura_lei()
+		var cam := get_viewport().get_camera_3d()
+		var d := WaterManager.lingua.doppio
+		if d == null:
+			d = DoppioAcqua.new()
+			WaterManager.lingua.doppio = d
+			WaterManager.lingua.add_child(d)
+		LinguaAcqua.segno(LinguaAcqua.Stato.ARRIVA, p)
+		_passa(3.0)
+		if q == "riflesso":
+			LinguaAcqua.segno(LinguaAcqua.Stato.SPECCHIO, p)
+			_passa(0.4)
+		if not d.in_corso:
+			d.comincia(_specchio._lei, _acqua, Vector3(p.x, _acqua.level, p.z), cam.global_position)
+			for m in d._copia.find_children("*", "GeometryInstance3D", true, false):
+				m.visible = not String(m.name).contains("Cornea") and not String(m.name) in ["Medusa_Denti", "Medusa_Gola", "Medusa_Strappo"]
+			d._ap.advance(1.9)
+			d._quanto = 1.0
 	WaterManager.lingua._scrivi()
 	for i in 2:
 		await get_tree().process_frame
 
 
+var _specchio: AcquaDiLei
 var _stile_dopo: WaterStyle
 
 
