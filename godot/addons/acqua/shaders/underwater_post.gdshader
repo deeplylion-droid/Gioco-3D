@@ -10,6 +10,7 @@ shader_type spatial;
 render_mode unshaded, depth_test_disabled, depth_draw_never, cull_disabled, fog_disabled, blend_mix;
 
 #include "res://addons/acqua/shaders/water_common.gdshaderinc"
+#include "res://addons/acqua/shaders/water_vetro.gdshaderinc"
 
 uniform sampler2D screen_tex : hint_screen_texture, filter_linear_mipmap, repeat_disable;
 uniform sampler2D depth_tex : hint_depth_texture, filter_nearest, repeat_disable;
@@ -75,8 +76,30 @@ void fragment() {
 			+ 0.012 * sin(near_w.x * 2.1 + t * 1.7) + 0.01 * sin(near_w.z * 2.7 - t * 1.3);
 	// Sotto il fondo (un tunnel che passa sotto la vasca) non si e' sott'acqua.
 	bool under = has_body && near_w.y < surf && near_w.y > body_bottom - 0.05;
+	float men = 0.0;   // -1..1 attraverso il menisco, 0 in mezzo
+	bool nel_menisco = false;
+	if (distanza_vetro > 0.0 && has_body) {
+		near_w = punto_vetro(CAMERA_POSITION_WORLD, ray_w, ray_v.z);
+		surf = pelo_sul_vetro(near_w, CAMERA_POSITION_WORLD, body_level, t);
+		under = near_w.y < surf;
+		b = water_body_at(vec3(near_w.x, body_level - 0.1, near_w.z), 0.0);
+		men = (near_w.y - surf) / max(menisco, 1e-5);
+		nel_menisco = menisco > 0.0 && abs(men) < 1.0;
+	}
 
-	if (!under) {
+	if (nel_menisco) {
+		// l'acqua che sale sul vetro: una lente cilindrica che capovolge quello che c'è dietro, scura sotto,
+		// con un filo di luce sul bordo di sopra
+		vec2 uvm = clamp(SCREEN_UV + vec2(0.0, men * 0.055), vec2(0.001), vec2(0.999));
+		vec3 cm = textureLod(screen_tex, uvm, 1.5).rgb;
+		vec3 alto = textureLod(screen_tex, clamp(SCREEN_UV - vec2(0.0, 0.16), vec2(0.001), vec2(0.999)), 5.0).rgb;
+		vec3 bagliore = water_glow_inscatter(CAMERA_POSITION_WORLD, normalize(ray_w - vec3(0.0, 0.05, 0.0)), 6.0,
+				b.absorption + vec3(b.turbidity), (b.turbidity + 0.04) * density * glow_scatter);
+		float filo = smoothstep(0.45, 0.8, men) * (1.0 - smoothstep(0.85, 1.0, men));
+		cm = cm * mix(0.45, 0.9, men * 0.5 + 0.5) + bagliore * 0.6 + (alto * 1.4 + bagliore * 0.8 + vec3(0.004, 0.006, 0.008)) * filo;
+		ALBEDO = (any(isnan(cm)) || any(isinf(cm))) ? b.fog_color : cm;
+		ALPHA = 1.0;
+	} else if (!under) {
 		if (lens_wet <= 0.001) {
 			ALPHA = 0.0;
 			ALBEDO = vec3(0.0);

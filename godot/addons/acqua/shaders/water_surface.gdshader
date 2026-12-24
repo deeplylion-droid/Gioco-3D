@@ -13,6 +13,7 @@ shader_type spatial;
 render_mode blend_mix, depth_draw_always, cull_disabled, specular_occlusion_disabled;
 
 #include "res://addons/acqua/shaders/water_common.gdshaderinc"
+#include "res://addons/acqua/shaders/water_vetro.gdshaderinc"
 
 uniform sampler2D screen_tex : hint_screen_texture, filter_linear_mipmap, repeat_disable;
 uniform sampler2D depth_tex : hint_depth_texture, filter_nearest, repeat_disable;
@@ -282,6 +283,16 @@ void fragment() {
 	float cam_dist = length(to_frag);
 	vec3 vdir = to_frag / cam_dist;
 	float tt = water_time * wave_speed;
+	if (distanza_vetro > 0.0) {
+		// col vetro davanti: la faccia di sopra si vede solo dove il vetro è fuori dall'acqua, quella di sotto solo
+		// dove è immerso (stessa quota di underwater_post)
+		float vz = (VIEW_MATRIX * vec4(vdir, 0.0)).z;
+		vec3 pv = punto_vetro(cam, vdir, vz);
+		float dh = pv.y - pelo_sul_vetro(pv, cam, level, water_time);
+		if (FRONT_FACING ? dh < menisco : dh > -menisco) {
+			discard;
+		}
+	}
 
 	// --- normale: onde (trascinate dal flusso), imbuto dei gorghi, simulazione interattiva ---
 	vec2 flow_v = flow_velocity(wp.xz);
