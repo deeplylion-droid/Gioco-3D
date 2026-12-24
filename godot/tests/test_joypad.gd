@@ -262,8 +262,8 @@ func _run() -> void:
 	_asse(JOY_AXIS_RIGHT_X, 0.0)
 	await _fisica(2)
 	var gradi := rad_to_deg(-p.yaw)
-	var attesi := p.velocita_levetta * p._sensibilita_levetta * tempo
-	check(absf(gradi - attesi) < 15.0, "tutta a destra per %.1f s: si gira a destra di circa %.0f gradi (%.0f)" % [tempo, attesi, gradi])
+	var previsti := p.velocita_levetta * p._sensibilita_levetta * tempo
+	check(absf(gradi - previsti) < 15.0, "tutta a destra per %.1f s: si gira a destra di circa %.0f gradi (%.0f)" % [tempo, previsti, gradi])
 	p.set_look(0.0, 0.0)
 	_asse(JOY_AXIS_RIGHT_Y, -1.0)
 	await _secondi(0.3)

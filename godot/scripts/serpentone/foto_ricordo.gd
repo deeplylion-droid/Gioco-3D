@@ -287,7 +287,7 @@ func _posa_lei(st: StrozzaTubo, corpo: Node3D, cam: Camera3D) -> void:
 	st.guida_dita = [0.36, 0.12]
 	st.bersaglio = cam.global_position
 	_lei.global_position = centro
-	var vivo: Object = CorpoVivo.di(_lei)
+	var vivo: Object = CorpoLei.di(_lei)
 	if vivo:
 		vivo.call(&"stato", &"tenera", 0.0)
 
