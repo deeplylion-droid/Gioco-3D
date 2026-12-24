@@ -163,6 +163,15 @@ def pelle(rng, i):
     return coda(out, FERRO, 0.3)
 
 
+def fiato_scappa(rng):
+    """Il fiato che scappa: un singhiozzo d'aria, poi l'aria che rientra di corsa."""
+    n = n_of(0.95)
+    fuori = bp(white(n, rng), 500, 2600, 2) * env_points([(0, 0), (0.02, 1), (0.13, 0.25), (0.22, 0), (0.95, 0)], n)
+    dentro = bp(white(n, rng), 900, 4200, 2) * env_points([(0, 0), (0.24, 0), (0.55, .75), (0.72, .2), (0.95, 0)], n)
+    corpo = comb(fuori + dentro * 0.8, 1 / 510.0, 0.45)
+    return fade(corpo, 0, 0.1)
+
+
 def main():
     rng = np.random.default_rng(2412)
     salva(CART, 'lancia_grilletto', grilletto(rng), loudness=-25, corto=True, qualita=3)
@@ -171,6 +180,7 @@ def main():
     for i in range(2):
         salva(CART, f'lancia_sputo_{i + 1:02d}', sputo(rng), loudness=-21, corto=True, qualita=3)
     salva(CART, 'lancia_manometro', manometro(rng), loudness=-25, corto=True, qualita=3)
+    salva(CART, 'fiato_scappa', fiato_scappa(rng), loudness=-17, corto=True, qualita=3)
     for i in range(3):
         salva(CART, f'lancia_tosse_{i + 1:02d}', tosse(rng), loudness=-19, corto=True, qualita=3)
     for nome, fn, quanti, l in [('metallo', metallo, 3, -14), ('grata', grata, 2, -16), ('vetro', vetro, 2, -16),

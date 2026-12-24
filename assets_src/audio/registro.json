@@ -1329,6 +1329,16 @@
   "lufs": -30.9,
   "lufs_max": -26.0
  },
+ "giocatore/fiato_scappa": {
+  "file": "res://audio/giocatore/fiato_scappa.ogg",
+  "canali": 1,
+  "durata": 0.95,
+  "loop": false,
+  "fonte": "sintesi",
+  "nota": "",
+  "lufs": -21.2,
+  "lufs_max": -17.0
+ },
  "giocatore/getto_su_gomma_01": {
   "file": "res://audio/giocatore/getto_su_gomma_01.ogg",
   "canali": 1,

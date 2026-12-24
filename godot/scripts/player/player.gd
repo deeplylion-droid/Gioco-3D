@@ -285,6 +285,9 @@ func _ready() -> void:
 	add_child(SlideFx.new(self))
 	# il richiamo: quanto ti sente lei
 	SensoDiLei.aggancia(self)
+	# il fiato quando lei è vicina, e i tuoi gesti
+	add_child(Respiro.new(self))
+	add_child(RegistroGesti.new(self))
 	# la vibrazione del joypad: al morso e alla presa, e a impulsi quando lei è vicina
 	add_child(Vibrazione.new())
 	_update_head(1.0)
