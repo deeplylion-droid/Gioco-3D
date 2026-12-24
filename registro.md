@@ -977,3 +977,6 @@ Alla ripartenza, nell'ordine:
 - (19:40 UTC) Controllo delle 19:40: questionario ancora vuoto. Niente solleciti oggi; controllo domattina alle 08:40 UTC (un solo promemoria se ancora vuoto).
 - (23 dic 08:41 UTC) Controllo del mattino: questionario ancora vuoto. Dato all'utente il solo promemoria previsto; controlli silenziosi ogni mattina fino al 26, poi si aspetta che scriva lui.
 - (24 dic 08:40 UTC) Controllo silenzioso: questionario vuoto. Nessun messaggio all'utente; prossimo controllo il 25.
+
+### 24 dic 19:23 UTC — L'UTENTE HA SCRITTO «Compilo la pagina» (il pulsante del riquadro)
+- Nel questionario c'è già la prima risposta: rapide = «A, dopo la sala pompe» (19:23:40 UTC), senza nota. Le altre voci ancora vuote: aspetto che finisca prima di partire.
