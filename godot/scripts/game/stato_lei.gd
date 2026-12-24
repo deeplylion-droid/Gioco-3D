@@ -15,6 +15,8 @@ static var offesa_fino := -1.0
 static var nascondigli := {}
 ## Quello che si è portata via (la terza volta ce l'ha in braccio lei).
 static var giocattolo_preso := &""
+## Quante volte la sala al buio è cominciata in questa partita.
+static var sale := 0
 ## I punti dove ti ha preso: [x, y, z].
 static var prese := []
 ## Le risposte già date: ognuna una volta.
@@ -29,6 +31,7 @@ static func azzera() -> void:
 	offesa_fino = -1.0
 	nascondigli.clear()
 	giocattolo_preso = &""
+	sale = 0
 	prese.clear()
 	risposte.clear()
 
@@ -79,7 +82,7 @@ static func preso_in(p: Vector3) -> void:
 
 
 static func salva() -> Dictionary:
-	return {"dimostrate": dimostrate.keys(), "spruzzi": spruzzi, "nascondigli": _chiavi(nascondigli),
+	return {"dimostrate": dimostrate.keys(), "spruzzi": spruzzi, "sale": sale, "nascondigli": _chiavi(nascondigli),
 			"giocattolo_preso": String(giocattolo_preso), "prese": prese.duplicate(true), "risposte": _chiavi(risposte)}
 
 
@@ -87,6 +90,7 @@ static func carica(d: Dictionary) -> void:
 	for k in d.get("dimostrate", []):
 		dimostrate[k] = true
 	spruzzi = int(d.get("spruzzi", spruzzi))
+	sale = int(d.get("sale", sale))
 	for k in d.get("nascondigli", {}):
 		nascondigli[StringName(k)] = int(d.nascondigli[k])
 	giocattolo_preso = StringName(d.get("giocattolo_preso", giocattolo_preso))
