@@ -37,6 +37,7 @@ def main():
     rele()
     cera()
     pausa()
+    pastello()
 
 
 def rele():
@@ -74,6 +75,31 @@ def cera():
         x = white(n, rng) * grana * env
         y = bp(x, 700, 3400, 2) + 0.35 * bp(x, 260, 620, 2)
         salva(CART, f'cera_{k + 1:02d}', fade(y, 0.004, 0.02), loudness=-30, corto=True, qualita=3, nota='pastello a cera')
+
+
+def pastello():
+    """Un pastello di cera che cade e rotola sul ferro: due rimbalzi, poi le facce della cera che ticchettano sempre più
+    piano, e si ferma dondolando."""
+    from lib_audio import lp, resonator_bank, white
+    rng = np.random.default_rng(902)
+    n = n_of(2.6)
+    x = np.zeros(n)
+    colpi = [(0.0, 1.0), (0.16, 0.45), (0.25, 0.22)]
+    t, passo = 0.34, 0.062
+    while passo < 0.26:
+        colpi.append((t, 0.20 * (0.062 / passo) ** 0.5 * rng.uniform(0.75, 1.1)))
+        t += passo
+        passo *= 1.10
+    for k in range(4):
+        colpi.append((t, 0.06 / (k + 1)))
+        t += 0.10 - 0.018 * k
+    for tt, g in colpi:
+        i, m = n_of(tt), n_of(0.0022)
+        if i + m < n:
+            x[i:i + m] += white(m, rng) * np.hanning(m) * g
+    legno = resonator_bank(x, [1650, 2480, 3900], [0.018, 0.012, 0.008], [0.6, 0.45, 0.25])
+    ferro = resonator_bank(x, [312, 517, 861, 1290], [0.22, 0.16, 0.10, 0.06], [0.30, 0.24, 0.16, 0.10])
+    salva('bambini', 'pastello_rotola', fade(lp(legno + ferro, 7000, 2), 0.0, 0.2), loudness=-27, corto=True, qualita=3, nota='pastello sul ferro')
 
 
 def bocca_chiusa(nome, semitoni=0.0):

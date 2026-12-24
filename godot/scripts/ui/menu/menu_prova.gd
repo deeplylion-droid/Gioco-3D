@@ -26,18 +26,23 @@ const PARTENZE := [
 	{"id": "torre", "nome": "Torre degli scivoli", "nota": "oltre il portone"},
 	{"id": "inseguimento", "nome": "Inseguimento", "nota": "le condotte, dal fondo della torre"},
 	{"id": "tunnel", "nome": "Tunnel sottomarino", "nota": "dopo SB1, all'ingresso del tunnel"},
+	{"id": "finale", "nome": "Finale, passo per passo", "nota": "dopo il portello; i tasti 1-9 saltano alle fasi", "scena": "res://scenes/racconto/finale_passo.tscn"},
 ]
 
 ## Si sceglie una partenza (l'id). Il titolo fa partire "inizio" con la sua nuova partita.
 signal scelta(id: String)
 signal chiuso
 
+## «Notti via»: la partenza si fa come se fossero passate tante notti (le lune sul muro, LuneSulMuro).
+const NOTTI := [0, 1, 4, 7, 30]
+static var notti := 0
+
 var _voci: Array[Button] = []
 
 
 ## Le partenze che ci sono davvero: "inizio" sempre, le altre se c'è il loro file.
 static func disponibili() -> Array:
-	return PARTENZE.filter(func(p): return p["id"] == "inizio" or FileAccess.file_exists(CARTELLA + p["id"] + ".json"))
+	return PARTENZE.filter(func(p): return p["id"] == "inizio" or p.has("scena") or FileAccess.file_exists(CARTELLA + p["id"] + ".json"))
 
 
 ## L'istantanea della partenza [param id] (vuota se non c'è o non è leggibile).
@@ -51,10 +56,16 @@ static func istantanea(id: String) -> Dictionary:
 
 ## Parte dalla partenza [param id] (non "inizio"): l'istantanea in GameState, poi la schermata di caricamento.
 static func parti(albero: SceneTree, id: String) -> bool:
+	for p: Dictionary in PARTENZE:
+		if p["id"] == id and p.has("scena"):
+			albero.change_scene_to_file(p["scena"])
+			return true
 	var d := istantanea(id)
 	if d.is_empty():
 		return false
 	GameState.prepara_ripresa(d)
+	if notti > 0:
+		GameState.riprende = {"notti": notti, "dorme": FotoDiChiDorme.immagine(notti) != null}
 	# (la schermata di caricamento apre sempre la sala: una zona che è ancora un livello a sé, la vasca dello show, si apre da sola)
 	var scena := String(d.get("scene", ""))
 	albero.change_scene_to_file(SCENA_CARICAMENTO if scena == GameState.SCENA_SALA else scena)
@@ -89,6 +100,14 @@ func _ready() -> void:
 		b.pressed.connect(func(): scelta.emit(String(p["id"])))
 		box.add_child(b)
 		_voci.append(b)
+	var n := Button.new()
+	n.add_theme_font_size_override(&"font_size", 20)
+	Lingua.segui(n, func(): n.text = Lingua.t("Notti via: %d") % notti)
+	n.pressed.connect(func():
+		notti = NOTTI[(NOTTI.find(notti) + 1) % NOTTI.size()]
+		n.text = Lingua.t("Notti via: %d") % notti)
+	box.add_child(n)
+	_voci.append(n)
 	var esci := Button.new()
 	esci.text = "Indietro"
 	esci.add_theme_font_size_override(&"font_size", 20)

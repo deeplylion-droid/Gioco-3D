@@ -54,6 +54,8 @@ var presenza := 0.0
 var raggio := RAGGIO_CE
 var arrivo := 0.0
 var fiato := 0.0
+## Quanto l'acqua intorno a lei è velata: resta piena finché è fuori, e nasconde da dove è salita.
+var velo := 0.0
 
 var _t := 0.0
 var _fase := 0.0
@@ -98,6 +100,8 @@ func _exit_tree() -> void:
 func _process(delta: float) -> void:
 	if not _a_mano:
 		_leggi_specchi()
+	_rifletti()
+	_bagnala(delta)
 	avanza(delta)
 	_scrivi()
 
@@ -105,6 +109,7 @@ func _process(delta: float) -> void:
 ## Il tempo che passa nello stato di adesso (staccato da _process: i test e gli scatti lo chiamano da sé).
 func avanza(delta: float) -> void:
 	_t += delta
+	velo = move_toward(velo, 0.0 if stato == Stato.CALMA else 1.0, delta / (SFUMA if stato == Stato.CALMA else APPARE))
 	var verso := 1.0
 	match stato:
 		Stato.CALMA:
@@ -217,9 +222,69 @@ func lascia_luce(luce: Light3D) -> void:
 		get_parent().unregister_glow(luce)
 
 
+## Lei che esce e rientra bagnata (UscitaBagnata): si segue la sua testa, chiunque comandi gli stati.
+var uscita: UscitaBagnata
+
+
+## Il riflesso che la mostra prima (DoppioAcqua).
+var doppio: DoppioAcqua
+var _fase_prima := {}
+
+
+func _rifletti() -> void:
+	for s in get_tree().get_nodes_in_group(GRUPPO_SPECCHI):
+		var f: Variant = s.get(&"fase")
+		if f == null:
+			continue
+		var prima: int = _fase_prima.get(s.get_instance_id(), 0)
+		if int(f) == prima:
+			continue
+		_fase_prima[s.get_instance_id()] = int(f)
+		if int(f) == 1:
+			var q: Variant = s.get(&"_punto")
+			var lei: Variant = s.get(&"_lei")
+			var solo: Variant = s.get(&"_solo_avviso")
+			var cam := get_viewport().get_camera_3d()
+			if not (q is Node3D and is_instance_valid(q) and lei is Node3D and is_instance_valid(lei) and cam) \
+					or (solo is Callable and solo.is_valid()):
+				continue
+			var massa: Node = get_parent().get_body_at(q.global_position + Vector3.DOWN * 0.1, 0.3)
+			if doppio == null:
+				doppio = DoppioAcqua.new()
+				doppio.name = "Doppio"
+				add_child(doppio)
+			if doppio.puo(s, massa, cam.global_position, q.global_position):
+				doppio.comincia(lei, massa, q.global_position, cam.global_position, float(s.get(&"profondita")))
+		elif int(f) >= 4 or int(f) == 0:
+			if doppio and doppio.in_corso:
+				doppio.finisci()
+
+
+func _bagnala(delta: float) -> void:
+	for s in get_tree().get_nodes_in_group(GRUPPO_SPECCHI):
+		var f: Variant = s.get(&"fase")
+		if f == null or int(f) < 4 or int(f) > 7 or s.get(&"modo") != 0:
+			continue
+		var lei: Variant = s.get(&"_lei")
+		if not (lei is Node3D and is_instance_valid(lei) and lei.visible and lei.has_method(&"get_eye_position")):
+			continue
+		var testa: Vector3 = lei.get_eye_position()
+		if testa == Vector3.ZERO:
+			continue
+		if uscita == null:
+			uscita = UscitaBagnata.new()
+			uscita.name = "UscitaBagnata"
+			add_child(uscita)
+		uscita.guarda(testa, quota, delta)
+		return
+	if uscita:
+		uscita.dimentica()
+
+
 func _scrivi() -> void:
 	var a := Vector4(punto.x, punto.z, raggio, presenza if attiva else 0.0)
 	var b := Vector4(arrivo, fiato, quota, _fase) if attiva else Vector4(0, 0, -1000, 0)
+	RenderingServer.global_shader_parameter_set("water_lei_velo", velo if attiva else 0.0)
 	if a != _ultimo_lei:
 		_ultimo_lei = a
 		RenderingServer.global_shader_parameter_set("water_lei", a)
