@@ -1,6 +1,6 @@
 extends Node
 ## La vasca dello show col giocatore vero (in fretta, senza schermo): la soluzione intera, i salti, il getto, la caduta.
-##   run.gd -- res://tests/show/test_show_vasca.gd [soluzione|acqua|salti|note]
+##   run.gd -- res://tests/show/test_show_vasca.gd [soluzione|acqua|salti|note|spettacolo|argano|attacco|tappe]
 
 const PROVA := preload("res://tests/show/prova_show.gd")
 var ok := 0
@@ -114,7 +114,7 @@ func _nuova(t: StringName) -> void:
 func _run() -> void:
 	Engine.time_scale = 1.0
 	var solo := OS.get_cmdline_user_args().slice(1)
-	for t in ["salti", "acqua", "soluzione", "note"]:
+	for t in ["salti", "acqua", "soluzione", "note", "spettacolo", "argano", "attacco", "tappe"]:
 		if solo.is_empty() or t in solo:
 			print("== ", t)
 			await call("_" + t)
@@ -196,3 +196,91 @@ func _note() -> void:
 	await cammina(Vector3(10.9, 0, -18.4), 0.3)
 	prova("la scala porta in galleria (%s)" % qui(), qui().y < -3.0)
 	prova("si percorre la galleria", await cammina(Vector3(10.8, 0, 8.0), 0.4, true, 20.0))
+
+
+## Segue una scena: la luce di lei non salta mai e sta sempre in acqua. Ritorna i secondi che dura (o max_s).
+func _segui(max_s: float, finita: Callable) -> float:
+	var prima := v.to_local(v.luce_di_lei())
+	var salti := 0
+	var fuori := 0
+	var t := 0.0
+	while t < max_s and not finita.call():
+		await get_tree().physics_frame
+		t += 1.0 / 60.0
+		var q := v.to_local(v.luce_di_lei())
+		if q.distance_to(prima) > 0.35:
+			salti += 1
+			if salti < 4:
+				print("       salto a %.1f s: %s -> %s (%s)" % [t, prima, q, v.regia.scena])
+		if not ReteShow.in_acqua(q):
+			fuori += 1
+		prima = q
+	prova("la luce non salta mai (%d) e resta in acqua (%d fuori)" % [salti, fuori], salti == 0 and fuori == 0)
+	return t
+
+
+func _spettacolo() -> void:
+	if v:
+		v.get_parent().free()
+	v = PROVA.crea(self, true, &"tribuna", true)
+	p = GameState.player
+	await attendi(0.4)
+	prova("lo spettacolo comincia da solo", v.regia.scena == "spettacolo")
+	prova("il giocatore ha i comandi", p.input_enabled)
+	var t := await _segui(100.0, func(): return v.regia.scena == "")
+	prova("dura fra 45 e 80 s (%.0f)" % t, t > 45.0 and t < 80.0)
+	await attendi(4.0)
+	prova("poi lei torna a cullare", v.rete.fase in [ReteShow.Fase.CULLA, ReteShow.Fase.TORNA])
+	prova("si scende al bordo dal corridoio", await cammina(Vector3(0.0, 0, 15.0), 0.4, false, 12.0) and absf(qui().y) < 0.1)
+	prova("checkpoint del bordo", v.tappa == &"bordo")
+
+
+func _argano() -> void:
+	await _nuova(&"isola")
+	v.tappa = &"bordo"
+	v.rete.riparti(&"bordo")
+	v.argano.imposta(false)
+	v._apri_sipario(false)
+	for i in range(1, 5):
+		v.gommoni[i].intero()
+	await cammina(Vector3(0.1, 0, 0.1), 0.15)
+	v.argano._uso.interact(p)
+	prova("tre secondi e l'argano ha girato", await finche(func(): return v.argano.fatto, 3.6) and v.regia.scena == "argano")
+	prova("checkpoint dell'isola", v.tappa == &"isola")
+	var t := await _segui(60.0, func(): return v.regia.scena == "")
+	prova("la scena dura fra 20 e 45 s (%.0f)" % t, t > 20.0 and t < 45.0)
+	await _segui(6.0, func(): return v.rete.fase == ReteShow.Fase.CULLA)
+	prova("il gommone 2 è scoppiato, lei ha il 3", v.gommoni[2].scoppiato and v.rete.canotti[3] == ReteShow.Canotto.BRACCIO)
+	await attendi(8.0)
+	prova("sull'isola non ti tocca", not GameState.is_dying)
+
+
+func _attacco() -> void:
+	await _nuova(&"isola")
+	# da solo sul gommone 4 senza musica (la rete lo crede all'ormeggio)
+	v.con_spina = false
+	p.teleport(v.to_global(ReteShow.ORMEGGI[4] + Vector3(0, 0.6, 0)), 0.0)
+	prova("lei lo punta", await finche(func(): return v.rete.fase == ReteShow.Fase.ATTACCO, 3.0))
+	var t := 0.0
+	while t < 12.0 and not GameState.is_dying:
+		await get_tree().physics_frame
+		t += 1.0 / 60.0
+	prova("lo prende dopo l'avviso intero (%.1f s)" % t, GameState.is_dying and t > 5.5 and t < 8.5)
+	prova("la morte è quella in scena", v.morte.attiva)
+	await attendi(1.6)
+	var dir := -p.camera.global_basis.z
+	var verso := (v.to_global(Vector3(0, 1.6, 19.5)) - p.camera.global_position).normalized()
+	prova("la camera guarda la platea (%.2f)" % dir.dot(verso), dir.dot(verso) > 0.95)
+	GameState._death_sequence.free()
+	GameState._death_sequence = null
+	GameState.is_dying = false
+
+
+func _tappe() -> void:
+	for t in [&"tribuna", &"bordo", &"isola", &"palco"]:
+		await _nuova(t)
+		var d := v.save_state()
+		v.load_state(d)
+		await attendi(0.5)
+		prova("ripartenza da %s: in piedi (%s), nessun attacco" % [t, qui()], p.is_on_floor() and v.tappa == t and not GameState.is_dying \
+				and v.rete.sipario_aperto == (t in [&"isola", &"palco"]))

@@ -128,10 +128,10 @@ func _iride() -> ImageTexture:
 
 func _fari() -> void:
 	# [posizione sul traliccio, mira, colore, energia, angolo]
-	for f in [[Vector3(-7.5, 8.1, -9.0), Vector3(-5.0, 1.5, -20.8), Color(1.0, 0.12, 0.55), 9.0, 26.0],
-			[Vector3(7.5, 8.1, -9.0), Vector3(5.0, 1.5, -20.8), Color(1.0, 0.50, 0.12), 9.0, 26.0],
-			[Vector3(-8.0, 8.1, 7.0), Vector3(-3.0, -0.4, -3.0), Color(0.30, 0.20, 1.0), 7.0, 24.0],
-			[Vector3(8.0, 8.1, 7.0), Vector3(4.0, -0.4, -5.0), Color(1.0, 0.16, 0.42), 5.0, 24.0]]:
+	for f in [[Vector3(-7.5, 8.1, -9.0), Vector3(-5.0, 1.5, -20.8), Color(1.0, 0.12, 0.55), 24.0, 28.0],
+			[Vector3(7.5, 8.1, -9.0), Vector3(5.0, 1.5, -20.8), Color(1.0, 0.50, 0.12), 24.0, 28.0],
+			[Vector3(-8.0, 8.1, 7.0), Vector3(-3.0, -0.4, -3.0), Color(0.34, 0.26, 1.0), 16.0, 24.0],
+			[Vector3(8.0, 8.1, 7.0), Vector3(4.0, -0.4, -5.0), Color(1.0, 0.16, 0.42), 11.0, 24.0]]:
 		var s := SpotLight3D.new()
 		s.position = f[0]
 		s.light_color = f[2]
@@ -173,8 +173,8 @@ func _muri_lavati() -> void:
 	for q: Vector3 in [Vector3(0, 9.5, 16.0), Vector3(0, 9.5, 0.0)]:
 		var o := OmniLight3D.new()
 		o.position = q
-		o.light_color = Color(0.36, 0.48, 1.0)
-		o.light_energy = 0.55
+		o.light_color = Color(0.46, 0.60, 1.0)
+		o.light_energy = 1.7
 		o.omni_range = 20.0
 		o.omni_attenuation = 0.8
 		o.shadow_enabled = false
@@ -333,22 +333,22 @@ func _scrivi() -> void:
 	var tinta := Color(0.55, 0.35, 1.0).lerp(Color(1.0, 0.955, 0.87), caldo)
 	var on := faro
 	spot.light_color = tinta
-	spot.light_energy = 5.5 * on * lerpf(0.35, 1.0, caldo)
+	spot.light_energy = 6.5 * on * lerpf(0.35, 1.0, caldo)
 	spot.visible = on > 0.01
 	cono.visible = on > 0.01
 	cono.transform = Transform3D(spot.basis * Basis.from_scale(Vector3(raggio / 3.2, raggio / 3.2, d / 30.0)), da)
 	_mat_cono.set_shader_parameter("colore", tinta)
-	_mat_cono.set_shader_parameter("forza", 0.085 * on)
+	_mat_cono.set_shader_parameter("forza", 0.10 * on)
 	_lente.emission = tinta
 	_lente.emission_energy_multiplier = 14.0 * on
 	for c in _colorati:
 		c[0].light_energy = c[1] * corrente
 		c[0].visible = corrente > 0.01
-		(c[2] as ShaderMaterial).set_shader_parameter("forza", 0.035 * corrente)
+		(c[2] as ShaderMaterial).set_shader_parameter("forza", 0.045 * corrente)
 	for c in _lavati:
-		c[0].light_energy = c[1] * lerpf(0.25, 1.0, corrente)
+		c[0].light_energy = 2.2 * c[1] * lerpf(0.25, 1.0, corrente)
 	for o in _ribalta:
-		o.light_energy = 0.9 * corrente
+		o.light_energy = 2.0 * corrente
 		o.visible = corrente > 0.01
 	_mat_ribalta.emission_energy_multiplier = 2.4 * corrente
-	_mat_sipario.set_shader_parameter("forza_luce", 0.05 + 0.40 * corrente)
+	_mat_sipario.set_shader_parameter("forza_luce", 0.08 + 1.25 * corrente)

@@ -112,7 +112,7 @@ func _spettacolo() -> void:
 	z.luci.faro = 0.0
 	z.luci.corrente = 0.0
 	z.luci.segue = "punto"
-	z.luci.punto = Vector3(0, ReteShow.PELO, 7.4)
+	z.luci.punto = Vector3(-2.6, ReteShow.PELO, 7.4)
 	if not await _dopo(5.0, id): return
 	SuoniShow.suona("rele", z.to_global(LuciShow.CABINA))
 	z.luci.accendi_faro(2.2)
@@ -120,7 +120,7 @@ func _spettacolo() -> void:
 	z.casse["A"].suona(true)
 	z.casse["A"].resta = 1.0
 	z.luci.corrente_a(1.0, 3.0)
-	if not await _va("s", 3.0, id): return
+	if not await _va("scena", 3.0, id): return
 	z.luci.segue = "lei"
 	# si alza una cupola d'acqua: di spalle, poi si gira sul battere
 	z.acque["Vasca"].splash(z.to_global(z.rete.pos), 1.6)
@@ -158,7 +158,7 @@ func _spettacolo() -> void:
 	z.casse["B"].resta = 0.0
 	SuoniShow.suona("nastro_strappa", z.casse["B"].global_position)
 	if not await _dopo(0.8, id): return
-	if not await _va("s", 4.5, id): return
+	if not await _va("scena", 4.5, id): return
 	_su("aspetta_applauso", gente, 1.0, ReteShow.PELO + 0.35)
 	if not await _dopo(3.4, id): return
 	SuoniShow.suona("applauso_due", z.to_global(Vector3(8.0, 1.0, 19.0)))
@@ -209,6 +209,7 @@ func argano() -> void:
 	z.casse["A"].visible = false
 	z.casse["A"].viva = false
 	# risale col gommone 2
+	z.rete.scena_porta = true
 	z.rete._canotto(2, ReteShow.Canotto.BRACCIO)
 	var g: GommoneShow = z.gommoni[2]
 	_su("abbraccia", Vector3.ZERO, 0.95)

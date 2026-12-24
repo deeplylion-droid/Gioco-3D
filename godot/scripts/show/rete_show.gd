@@ -63,7 +63,7 @@ const DISCO := Vector3(-9.0, 1.2, -9.8)
 
 ## Punti della strada d'acqua (la luce sta 0,6 m sotto il pelo; più giù dove passa sotto il proscenio).
 const NODI := {
-	"so": Vector3(-6.6, -1.0, 8.4), "s": Vector3(0.0, -1.0, 7.4), "se": Vector3(6.4, -1.0, 7.0),
+	"scena": Vector3(-2.6, -1.0, 7.4), "so": Vector3(-6.6, -1.0, 8.4), "s": Vector3(0.0, -1.0, 7.4), "se": Vector3(6.4, -1.0, 7.0),
 	"o": Vector3(-6.2, -1.0, 0.0), "e": Vector3(6.4, -1.0, 0.0),
 	"no": Vector3(-6.2, -1.0, -6.0), "n": Vector3(0.0, -1.0, -8.0), "ne": Vector3(6.4, -1.0, -7.0),
 	"bocca_a": Vector3(-7.0, -1.0, 12.4), "canale_1": Vector3(-7.0, -1.0, 14.6), "canale_2": Vector3(-13.0, -1.0, 14.6),
@@ -74,7 +74,7 @@ const NODI := {
 }
 ## Gli archi; il terzo valore dice se è un canale (più lento), il quarto se in mezzo c'è la grata.
 const ARCHI := [
-	["so", "s"], ["s", "se"], ["so", "o"], ["se", "e"], ["o", "no"], ["e", "ne"], ["no", "n"], ["n", "ne"], ["so", "bocca_a"],
+	["so", "s"], ["so", "scena"], ["scena", "s"], ["s", "se"], ["so", "o"], ["se", "e"], ["o", "no"], ["e", "ne"], ["no", "n"], ["n", "ne"], ["so", "bocca_a"],
 	["bocca_a", "canale_1"], ["canale_1", "canale_2", true], ["canale_2", "A", true],
 	["no", "sbarre"], ["sbarre", "dentro_b", true, true], ["dentro_b", "B", true],
 	["n", "proscenio"], ["proscenio", "sotto", true], ["sotto", "pozzo", true], ["ne", "C"],
@@ -99,6 +99,8 @@ var casse_vive := {"A": true, "B": true, "C": true}
 var sipario_aperto := false
 var spina := false
 var preso_ora := false
+## In una scena: il gommone che ha in braccio la segue (se no resta dov'è).
+var scena_porta := false
 ## Dove sta il giocatore (lo dice la zona a ogni passo).
 var posto := Posto.SALVO
 var giocatore := Vector3(0, 0, 14)
@@ -280,15 +282,15 @@ func gira_argano() -> bool:
 	return true
 
 
-## Fine della scena dell'argano: il gommone 2 non c'è più, lei ha in braccio il 3.
+## Fine della scena dell'argano: il gommone 2 non c'è più, lei va a prendersi il 3.
 func fine_argano() -> void:
+	scena_porta = false
 	_canotto(2, Canotto.SCOPPIATO)
 	_canotto(4, Canotto.ORMEGGIO)
 	suo = 3
-	_canotto(3, Canotto.BRACCIO)
-	_strada.clear()
-	pos = _accanto(BRACCIO[3])
-	_cambia(Fase.CULLA)
+	# va a prendersi il 3 per la sua strada (non compare mai dove non è arrivata)
+	_cambia(Fase.TORNA)
+	_verso_casa()
 
 
 ## Il giocatore tocca l'ultimo gommone col sipario aperto: tutto si spegne, una volta sola.
@@ -316,6 +318,7 @@ func comincia_scena() -> void:
 
 ## Fine di una scena: lei torna a cullare il suo gommone (o a girare, se non ne ha più).
 func fine_scena() -> void:
+	scena_porta = false
 	_strada.clear()
 	_cambia(Fase.TORNA)
 	_verso_casa()
@@ -413,6 +416,7 @@ func riparti(da: StringName) -> void:
 	spina = false
 	preso_ora = false
 	_strada.clear()
+	scena_porta = false
 	posto = Posto.SALVO
 	var dopo := da == &"isola" or da == &"palco"
 	sipario_aperto = dopo
@@ -670,6 +674,8 @@ func _metti(q: Vector3, dt: float) -> void:
 func posto_canotto(i: int) -> Vector3:
 	if canotti[i] != Canotto.BRACCIO:
 		return ORMEGGI[i]
+	if fase == Fase.SCENA and not scena_porta:
+		return BRACCIO[i]       # nelle scene galleggia dove lei l'ha lasciato
 	var dentro := Vector3(-pos.x, 0.0, -pos.z).normalized()
 	var q := pos + dentro * (CANOTTO_R * 0.55)
 	return Vector3(q.x, PELO, q.z)

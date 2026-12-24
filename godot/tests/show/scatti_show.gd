@@ -5,8 +5,8 @@ extends Node
 
 const PROVA := preload("res://tests/show/prova_show.gd")
 const SCATTI := {
-	"cartolina1": [&"bordo", "riverenza", Vector3(-1.05, 3.05, 22.6), Vector3(0.0, 0.55, 5.0), 62.0],
-	"cartolina1b": [&"bordo", "riverenza", Vector3(-2.4, 2.2, 19.9), Vector3(0.3, 0.75, 6.0), 70.0],
+	"cartolina1": [&"bordo", "riverenza", Vector3(-4.0, 2.72, 20.25), Vector3(-2.0, 0.55, 5.0), 56.0],
+	"cartolina1b": [&"bordo", "riverenza", Vector3(-3.4, 3.1, 21.6), Vector3(-2.2, 0.7, 6.0), 50.0],
 	"tribuna": [&"bordo", "culla", Vector3(0.0, 4.2, 25.0), Vector3(0.0, 0.0, 0.0), 75.0],
 	"bordo": [&"bordo", "culla", Vector3(-1.0, 1.6, 14.6), Vector3(-1.5, 0.3, 0.0), 75.0],
 	"isola": [&"isola", "culla", Vector3(0.2, 1.93, 0.4), Vector3(0.0, 1.2, -14.0), 75.0],
@@ -83,7 +83,7 @@ func _prepara(v: VascaShow, come: String) -> void:
 	var l := v.lei
 	match come:
 		"riverenza":
-			v.rete.pos = ReteShow.NODI["s"]
+			v.rete.pos = ReteShow.NODI["scena"]
 			v.gommoni[1].metti_subito(ReteShow.BRACCIO[1])
 			l.modo = LeiShow.Modo.SU
 			l.dove = v.rete.pos

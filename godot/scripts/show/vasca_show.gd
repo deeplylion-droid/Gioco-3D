@@ -38,6 +38,7 @@ var luci: LuciShow
 var regia: RegiaShow
 var arredo: ArredoShow
 var pubblico: PubblicoCartone
+var morte: MorteShow
 var acque := {}
 var argano: ArganoShow
 var tappa: StringName = &""
@@ -96,6 +97,11 @@ func _ready() -> void:
 	acqua.pelo = to_global(Vector3(0, ReteShow.PELO, 0)).y
 	acqua.respinta.connect(func(): _respinta = true)
 	acqua.tornata_sotto.connect(_su_tornata_sotto)
+	morte = MorteShow.new()
+	morte.name = "Morte"
+	morte.zona = self
+	add_child(morte)
+	acqua.presa.connect(func(): morte.comincia(AcquaDiLei._lei))
 	lei = LeiShow.new()
 	lei.name = "Lei"
 	add_child(lei)

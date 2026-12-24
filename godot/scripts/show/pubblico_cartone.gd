@@ -96,7 +96,7 @@ func _figura(d: Dictionary, faccia: Material, retro: Material) -> ArrayMesh:
 			var giro := [tri[k], tri[k + 1], tri[k + 2]]
 			var orario := (pts[giro[1]] - pts[giro[0]]).cross(pts[giro[2]] - pts[giro[0]]) < 0.0
 			# (Godot: faccia davanti in senso orario; la faccia si guarda da −Z, quindi x si specchia)
-			if orario == (lato == 0):
+			if orario != (lato == 0):
 				giro.reverse()
 			for i: int in giro:
 				st.set_normal(Vector3(0, 0, -1.0 if lato == 0 else 1.0))

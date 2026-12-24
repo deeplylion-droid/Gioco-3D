@@ -30,11 +30,11 @@ void vertex() {
 void fragment() {
 	// il bordo si spegne dove il cono si vede di taglio
 	float taglio = abs(dot(normalize(NORMAL), VIEW));
-	float bordo = smoothstep(0.02, 0.75, taglio);
-	bordo *= bordo;
-	float lungo = mix(1.0, 0.16, pow(clamp(v_f, 0.0, 1.0), 0.55)) * smoothstep(0.0, 0.015, v_f) * smoothstep(1.0, 0.93, v_f);
-	float n = rumore(v_pos * 1.3 + vec3(water_time * 0.10, -water_time * 0.05, water_time * 0.07));
-	n = mix(1.0, 0.45 + 1.1 * n * rumore(v_pos * 4.1 - vec3(0.0, water_time * 0.12, 0.0)) * 1.8, polvere);
+	float bordo = smoothstep(0.0, 1.0, taglio);
+	bordo = pow(bordo, 2.6);
+	float lungo = mix(1.0, 0.16, pow(clamp(v_f, 0.0, 1.0), 0.55)) * smoothstep(0.0, 0.015, v_f) * smoothstep(1.0, 0.72, v_f);
+	float n = rumore(v_pos * 0.55 + vec3(water_time * 0.10, -water_time * 0.05, water_time * 0.07));
+	n = mix(1.0, 0.45 + 1.1 * n * rumore(v_pos * 2.3 - vec3(0.0, water_time * 0.12, 0.0)) * 1.8, polvere);
 	float d = texture(depth_tex, SCREEN_UV).r;
 	vec4 vp = INV_PROJECTION_MATRIX * vec4(SCREEN_UV * 2.0 - 1.0, d, 1.0);
 	float dietro = -(vp.z / vp.w);
