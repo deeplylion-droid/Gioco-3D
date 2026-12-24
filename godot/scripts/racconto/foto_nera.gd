@@ -1,0 +1,133 @@
+class_name FotoNera
+extends Node
+## La foto nera: la prima cosa che si vede nel gioco. Sta in tasca, in cima al mazzo, e si sviluppa solo con la luce di lei.
+## Un numero solo, da 0 a 1, che sale e non scende mai, salvato coi checkpoint. Tre strati: la barca sotto la luna, la gente ai
+## lati e le corde, il bambino. Nel finale, per dieci secondi, è una finestra.
+##
+##   FotoNera.monta(livello)          nel livello: ascolta LuceDiLei e salva (gruppo "persist")
+##   FotoNera.oggetto() -> Node3D     la Polaroid da mettere in mano, 8,8 x 10,7 cm, l'immagine verso +Z
+##   FotoNera.materiale()             lo stesso materiale per l'album
+##   FotoNera.sviluppo() · FotoNera.tetto(0.62) · FotoNera.finestra(0-1, base)
+
+const CARTELLA := "res://assets/racconto/foto/"
+const SHADER := preload("res://scripts/racconto/foto_nera.gdshader")
+## Fin dove può arrivare in ogni tappa: chi le sta vicino vede prima, ma non oltre.
+const TETTI := {&"interni": 0.06, &"sala": 0.14, &"rapide": 0.30, &"fiume": 0.40, &"infermeria": 0.50, &"show": 0.62, &"torre": 0.74, &"tunnel": 0.86, &"finale": 1.0}
+## Sopra questa vicinanza la carta prende luce; in quanti secondi, a lei addosso, fa tutta la strada.
+const SOGLIA := 0.5
+const SECONDI_PIENA := 70.0
+
+static var accesa := true
+static var _valore := 0.0
+static var _tetto := 0.14
+static var _materiale: ShaderMaterial
+
+
+static func sviluppo() -> float:
+	return _valore
+
+
+## Cambia tappa. Chi si è sempre nascosto non resta indietro: entrando nella tappa dopo la foto ha almeno il tetto di due tappe prima.
+static func tappa(quale: StringName) -> void:
+	var i := TETTI.keys().find(quale)
+	if i < 0:
+		return
+	_tetto = maxf(_tetto, TETTI[quale])
+	if quale == &"finale":
+		_metti(1.0)
+	elif i >= 2:
+		_metti(maxf(_valore, TETTI.values()[i - 2]))
+
+
+static func esponi(vicinanza: float, delta: float) -> void:
+	if vicinanza > SOGLIA and _valore < _tetto:
+		_metti(minf(_tetto, _valore + (vicinanza - SOGLIA) / (1.0 - SOGLIA) * delta / SECONDI_PIENA))
+
+
+static func _metti(v: float) -> void:
+	_valore = clampf(v, 0.0, 1.0)
+	if _materiale:
+		_materiale.set_shader_parameter(&"sviluppo", _valore)
+
+
+static func ricomincia() -> void:
+	_valore = 0.0
+	_tetto = 0.14
+	if _materiale:
+		_materiale.set_shader_parameter(&"sviluppo", 0.0)
+
+
+static func materiale() -> ShaderMaterial:
+	if _materiale == null:
+		_materiale = ShaderMaterial.new()
+		_materiale.shader = SHADER
+		for c: Array in [[&"allora", "allora.jpg"], [&"senza", "senza.jpg"], [&"soglie", "soglie.png"]]:
+			if ResourceLoader.exists(CARTELLA + c[1]):
+				_materiale.set_shader_parameter(c[0], load(CARTELLA + c[1]))
+		_materiale.set_shader_parameter(&"sviluppo", _valore)
+	return _materiale
+
+
+## Apre la finestra: [param quanto] 0-1; [param base] è com'era messa la macchina di allora (asse X destra, Y su, -Z dove guardava).
+static func finestra(quanto: float, base := Basis.IDENTITY, cam: Camera3D = null) -> void:
+	var m := materiale()
+	m.set_shader_parameter(&"finestra", quanto)
+	m.set_shader_parameter(&"base_x", base.x)
+	m.set_shader_parameter(&"base_y", base.y)
+	m.set_shader_parameter(&"base_z", -base.z)
+	if cam:
+		m.set_shader_parameter(&"tan_mezzo_fov", tan(deg_to_rad(cam.fov * 0.5)))
+
+
+static func oggetto() -> Node3D:
+	var n := Node3D.new()
+	n.name = "FotoNera"
+	var carta := MeshInstance3D.new()
+	var b := BoxMesh.new()
+	b.size = Vector3(0.088, 0.107, 0.0009)
+	carta.mesh = b
+	var mc := StandardMaterial3D.new()
+	mc.albedo_color = Color(0.66, 0.63, 0.55)
+	mc.roughness = 0.55
+	carta.material_override = mc
+	n.add_child(carta)
+	var foto := MeshInstance3D.new()
+	foto.name = "Immagine"
+	var q := QuadMesh.new()
+	q.size = Vector2(0.0788, 0.0788)
+	foto.mesh = q
+	foto.position = Vector3(0, 0.0088, 0.0006)
+	foto.material_override = materiale()
+	foto.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	n.add_child(foto)
+	# dietro, a pastello, una balena
+	var d := Contrassegni.segno(&"balena", 0.05)
+	d.rotation.y = PI
+	d.position = Vector3(0, 0, -0.0007)
+	n.add_child(d)
+	return n
+
+
+static func monta(livello: Node) -> FotoNera:
+	var f := FotoNera.new()
+	f.name = "FotoNera"
+	livello.add_child(f)
+	return f
+
+
+func _ready() -> void:
+	add_to_group(&"persist")
+	set_process(accesa)
+
+
+func _process(delta: float) -> void:
+	esponi(LuceDiLei.vicinanza, delta)
+
+
+func save_state() -> Dictionary:
+	return {"sviluppo": _valore, "tetto": _tetto}
+
+
+func load_state(dati: Dictionary) -> void:
+	_tetto = maxf(0.14, float(dati.get("tetto", 0.14)))
+	_metti(float(dati.get("sviluppo", 0.0)))
