@@ -115,7 +115,8 @@ func _ready() -> void:
 	_spunta(t, "Grana della pellicola", "grana")
 	_spunta(t, "Vignettatura", "vignetta")
 	_spunta(t, "Aberrazione cromatica", "aberrazione")
-	_spunta(t, "Profondità di campo (lontano)", "profondita_campo")
+	_scelta(t, "Profondità di campo", "profondita_campo", ["Mai", "Solo nelle scene", "Sempre"])
+	_spunta(t, "Gocce sugli occhi", "gocce_occhi")
 	_spunta(t, "Riduci i lampi (fotosensibilità)", "riduci_lampi")
 	_spunta(t, "Forme sui colori", "forme_colori")
 
