@@ -67,10 +67,13 @@ static var due_tempi := true
 ## «La riga di marea»: la stanza si è riempita d'acqua fino a [constant MAREA] m.
 static var marea := true
 const MAREA := 1.12
+## Il centro della grata nel pavimento (PozzettoInfermeria).
+const GRATA := Vector3(0.9, 0.0, 1.35)
 const GRADI_CATENELLA := 14.0
 ## La luce della stanza (0-1): la abbassa SalaAttesa quando manca la corrente.
 var corrente := 1.0
 var sala_attesa: SalaAttesa
+var pozzetto: PozzettoInfermeria
 var sedia_medico: Node3D
 var fonendoscopio: Node3D
 
@@ -138,6 +141,11 @@ func _costruisci() -> void:
 		sala_attesa.name = "SalaAttesa"
 		add_child(sala_attesa)
 		sala_attesa.costruisci(self)
+		pozzetto = PozzettoInfermeria.new()
+		pozzetto.name = "Pozzetto"
+		pozzetto.position = GRATA
+		add_child(pozzetto)
+		pozzetto.costruisci(self, _mat("intonaco", Color(0.30, 0.33, 0.33), 1.0), negatoscopio, cassaforte)
 		await _pausa()
 	_metti_listelli()
 	if marea:
@@ -329,7 +337,19 @@ func _luce(pos: Vector3, colore: Color, energia: float, raggio: float, ombre := 
 # --- la stanza -------------------------------------------------------------------------------------
 
 func _stanza() -> void:
-	_box(Vector3(2 * L + 0.2, 0.1, 2 * L + 0.2), Vector3(0, -0.05, 0), mat_pavimento, self, true)
+	if SalaAttesa.attiva:
+		# (col buco della grata, PozzettoInfermeria: si vede solo; si cammina su tutto)
+		var a := L + 0.1
+		var h := PozzettoInfermeria.LATO * 0.5 + 0.03
+		var x0 := GRATA.x - h
+		var x1 := GRATA.x + h
+		var z0 := GRATA.z - h
+		var z1 := GRATA.z + h
+		for r in [[-a, a, -a, z0], [-a, a, z1, a], [-a, x0, z0, z1], [x1, a, z0, z1]]:
+			_box(Vector3(r[1] - r[0], 0.1, r[3] - r[2]), Vector3((r[0] + r[1]) * 0.5, -0.05, (r[2] + r[3]) * 0.5), mat_pavimento).name = "Pavimento"
+		_forma(Vector3(2 * L + 0.2, 0.1, 2 * L + 0.2), Vector3(0, -0.05, 0))
+	else:
+		_box(Vector3(2 * L + 0.2, 0.1, 2 * L + 0.2), Vector3(0, -0.05, 0), mat_pavimento, self, true)
 	_box(Vector3(2 * L + 0.2, 0.1, 2 * L + 0.2), Vector3(0, H + 0.05, 0), mat_soffitto, self, true)
 	var listello := _colore(Color(0.55, 0.75, 0.9), 0.0, 0.4)
 	# nord e sud, con il vano della porta; ovest pieno; est col vano della cassaforte
@@ -1343,6 +1363,10 @@ func _marker() -> void:
 
 func _process(delta: float) -> void:
 	_t += delta
+	# (la keycard già presa in un salvataggio può sparire dopo che il pulsante si è riacceso)
+	if due_tempi and _arrivo_nord == GRADI_CATENELLA and _apertura_nord < 0.0 and keycard_presa():
+		negatoscopio.mostra_ultima()
+		_apri_porta_nord(false)
 	# il lampeggiante: lampi gialli finché non lo colpisci, poi verde fisso
 	var on := interruttore.powered
 	var k := 1.0 if on else (1.0 if fmod(_t, 1.6) < 0.25 else 0.0)
@@ -1396,7 +1420,8 @@ func _applica_corrente() -> void:
 		return
 	if _luci_stanza.is_empty():
 		for l: Light3D in find_children("*", "Light3D", true, false):
-			if l != _luce_negatoscopio and l != _luce_lampeggiante and l != _lama and l != _luce_medico:
+			if l != _luce_negatoscopio and l != _luce_lampeggiante and l != _lama and l != _luce_medico \
+					and not (pozzetto and pozzetto.is_ancestor_of(l)):
 				_luci_stanza.append(l)
 				_energie_stanza.append(l.light_energy)
 	for i in _luci_stanza.size():

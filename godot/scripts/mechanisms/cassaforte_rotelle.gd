@@ -10,6 +10,8 @@ extends Node3D
 ## cigolando, coi tempi del suono (Audio.CASSAFORTE_CIGOLIO_DA e _A). Col codice sbagliato nient'altro.
 
 signal aperta
+## La rotella [param i] è passata alla cifra [param cifra] (la infermeria ci fa rispondere lei).
+signal girata(i: int, cifra: int)
 
 @export var codice := PackedInt32Array([4, 1, 7])
 ## Cosa c'è dentro (Interactable, di solito Pickup): si attiva quando si apre.
@@ -239,6 +241,7 @@ func gira(i: int) -> void:
 	cifre[i] = (cifre[i] + 1) % 10
 	Audio.suona(CLIC[i % CLIC.size()], _rotelle[i].global_position if _rotelle[i].is_inside_tree() else null)
 	_metti()
+	girata.emit(i, cifre[i])
 	if cifre == codice:
 		aperta_ora = true
 		_metti(true)

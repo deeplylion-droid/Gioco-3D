@@ -51,6 +51,12 @@ func check(cond: bool, what: String) -> void:
 
 
 func _run() -> void:
+	# (i gesti di lei hanno il loro test, tests/squadre/infermeria/test_mosca_cieca.gd: qui il motore di prima)
+	GestiPozze.specchio = false
+	GestiPozze.pianola = false
+	GestiPozze.cerca_a_tentoni = false
+	GestiPozze.applaude = false
+	GestiPozze.tende_mano = false
 	Game.pause_on_focus_loss = false
 	GameState.save_to_disk = false
 	GameState.imposta_luci(GameState.Luci.BLACKOUT)
@@ -164,7 +170,7 @@ func _run() -> void:
 	check(viste.all(func(u): return String(u.fill_pigment) != WaterMix.ROSA), "solo sotto pozze piene")
 	check(giro["di_fila"], "da una pozza a una accanto, senza salti")
 	check(giro["vicinanza"] > 0.05, "e il canto sale da sotto (vicinanza fino a %.2f)" % giro["vicinanza"])
-	check(giro["energia_centro_min"] >= 0.5 and giro["salti"] == 0,
+	check(giro["energia_centro_min"] >= 0.19 * acqua.luce_sotto() and giro["salti"] == 0,
 		"la luce non salta, ed è accesa al centro di ogni pozza dove passa (energia minima lì %.2f, salti %d)" % [giro["energia_centro_min"], giro["salti"]])
 	# (sotto i bordini il motore la abbassa in 0,25 s: com'è, per decisione del coordinatore la luce che gira resta
 	# così; qui solo la misura)

@@ -105,6 +105,8 @@ static var scena_visita := true
 
 ## Il motore di lei.
 var acqua: AcquaDiLei
+## Lo specchio, la pianola, mosca cieca, l'applauso, la mano tesa.
+var gesti: GestiPozze
 ## Il punto d'uscita dove sta venendo (o null).
 var uscita_scelta: Marker3D
 var fase := Fase.DORME
@@ -193,6 +195,10 @@ func _metti_motore() -> void:
 		sotto.global_position = _enigma.global_position + Vector3.DOWN * SottoLePozze.GIU
 	acqua.respinta.connect(func(): respinte += 1)
 	acqua.percorso_finito.connect(_su_percorso_finito)
+	gesti = GestiPozze.new()
+	gesti.name = "Gesti"
+	add_child(gesti)
+	gesti.prepara(self)
 
 
 ## I punti d'uscita della pozza del bordo [param t], con +Z verso fuori. MANO: dove sbatte la mano, sul grigliato a filo
@@ -233,6 +239,8 @@ func _posa(q: Vector3, fuori: Vector3) -> Transform3D:
 ## Il punto d'uscita della pozza [param t]: con due (pozza d'angolo con la mano), quello più vicino al giocatore.
 func uscita_di(t: WaterTank) -> Marker3D:
 	var ms: Array = _uscite.get(t, [])
+	if gesti and gesti.marker_per(t):
+		return gesti.marker_per(t)
 	if ms.size() <= 1:
 		return ms[0] if ms.size() == 1 else null
 	var g := _giocatore()
@@ -278,7 +286,9 @@ func _su_colore_tolto(_c: String) -> void:
 
 func _sveglia() -> void:
 	bersaglio = null
-	luce_in = _pozza_a_caso(null)
+	# (se giocava allo specchio riparte da dov'è)
+	if luce_in == null or not _piena(luce_in) or not acqua.in_giro():
+		luce_in = _pozza_a_caso(null)
 	_in_giro = false
 	_vai(Fase.GIRA)
 	_t = -prima_attesa
@@ -308,10 +318,27 @@ func _su_risolto() -> void:
 	if fase == Fase.VIENE or acqua.in_giro():
 		_manda_via()
 	bersaglio = null
-	if acqua:
+	# (l'ultima cosa che fa: tende la mano accanto alla porta)
+	if gesti and GestiPozze.tende_mano:
+		_dopo_risolto()
+	elif acqua:
 		acqua.abilitata = false
 	if fase != Fase.FINITA:
 		_vai(Fase.FINITA)
+
+
+## Risolto: passato un attimo dalla porta che si apre, la mano; se no se ne va.
+func _dopo_risolto() -> void:
+	for i in 150:
+		await get_tree().physics_frame
+		if not is_inside_tree():
+			return
+	while acqua.fase != AcquaDiLei.Fase.LONTANA or acqua._fine_giro:
+		await get_tree().physics_frame
+		if not is_inside_tree():
+			return
+	if not gesti.offri():
+		acqua.abilitata = false
 
 
 ## Manda via lei: se non è ancora uscita (la luce che gira o l'avviso) la luce se ne va, se è fuori torna sotto. Falso
@@ -339,6 +366,8 @@ func _manda_via() -> bool:
 func _su_fase_motore(f: AcquaDiLei.Fase) -> void:
 	if fase == Fase.VIENE and (f == AcquaDiLei.Fase.CALMA or f == AcquaDiLei.Fase.LONTANA):
 		_riposa()
+	elif fase == Fase.FINITA and gesti and gesti.gesto == &"offre":
+		pass
 	elif fase == Fase.FINITA and (f == AcquaDiLei.Fase.CALMA or f == AcquaDiLei.Fase.LONTANA):
 		# (risolto mentre era fuori: tornata sotto, se ne va del tutto, senza la luce che riprenderebbe a girare)
 		acqua.lascia()
@@ -437,12 +466,18 @@ static func _in_pianta_tra(a: Vector3, b: Vector3) -> float:
 	return Vector2(a.x - b.x, a.z - b.z).length()
 
 
+var _delta_f := 0.0
+
+
 func _physics_process(delta: float) -> void:
+	_delta_f = delta
 	match fase:
 		Fase.DORME:
 			# ripreso da un salvataggio con un colore già tolto: si sveglia subito
 			if _enigma.stato == EnigmaPozze.Stato.APERTO and not _enigma.tolti.is_empty():
 				_sveglia()
+			else:
+				gesti.specchia(_delta_f)
 		Fase.GIRA:
 			_t += delta
 			if _enigma.stato == EnigmaPozze.Stato.RISOLTO:
@@ -486,7 +521,13 @@ func _prossimo_tratto() -> void:
 					strada.push_front(da)
 					if _percorri(strada, velocita_avvicinamento):
 						return
-	_percorri(_giro_a_caso(), velocita_luce)
+	_percorri(_giro_a_caso() if not GestiPozze.pianola else _giro_pianola(), velocita_luce)
+
+
+## La pianola (GestiPozze): da dov'è la luce, le prossime note.
+func _giro_pianola() -> Array:
+	var t := luce_in if luce_in and _piena(luce_in) else _pozza_a_caso(null)
+	return gesti.giro(t, passi_giro) if t else []
 
 
 func _su_percorso_finito() -> void:
@@ -592,6 +633,11 @@ func _distanza_punto(p: Vector3, t: WaterTank) -> float:
 	return Vector2(p.x - c.x, p.z - c.z).length()
 
 
+## Distanza in pianta di [param p] da un punto d'uscita.
+func _distanza_da(p: Vector3, m: Node3D) -> float:
+	return Vector2(p.x - m.global_position.x, p.z - m.global_position.z).length()
+
+
 func _distanza(g: Node3D, t: WaterTank) -> float:
 	return _distanza_punto(g.global_position, t)
 
@@ -639,8 +685,10 @@ func _bersaglio() -> WaterTank:
 		return null
 	var migliore: WaterTank
 	var d_min := INF
+	# (mosca cieca: va dove ha sentito l'ultimo rumore; se no la più vicina a te)
+	var rumore := gesti.ultimo_rumore() if gesti else Vector3.INF
 	for t in _pozze_buone():
-		var d := _distanza(g, t)
+		var d := _distanza(g, t) if rumore == Vector3.INF else _distanza_punto(rumore, t)
 		if d < d_min:
 			d_min = d
 			migliore = t
@@ -660,6 +708,9 @@ func _bersaglio_dimostrativo() -> WaterTank:
 	var g := _giocatore()
 	if not _puntabile(g):
 		return null
+	var coi_sandali := gesti.pozza_sandali() if gesti else null
+	if coi_sandali:
+		return coi_sandali
 	var vista: WaterTank
 	var d_vista := -1.0
 	var lontana: WaterTank

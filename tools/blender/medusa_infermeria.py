@@ -80,12 +80,12 @@ def pose_visita(arm, C, Z, t):
     # la mano destra (alla sinistra di chi guarda): il polso nel mondo del modello
     # sotto, fuori vista -> l'indice sotto il mento -> giù -> di fianco all'occhio sinistro -> via
     giu = P + Vector((-0.12, 0.34, -0.75))
-    mento = P + Vector((-0.035, 0.285, -0.240))
+    mento = P + Vector((-0.035, 0.285, -0.262))
     riposo = P + Vector((-0.30, 0.42, -0.62))
     fianco = P + Vector((-0.33, 0.24, -0.14))
     via = P + Vector((-0.42, 0.30, -0.25))
-    pol = Vector(chiavi(t, [(0.0, tuple(giu)), (0.85, tuple(giu)), (1.35, tuple(mento + Vector((0, 0.03, -0.03)))), (1.9, tuple(mento)),
-                            (2.15, tuple(mento + Vector((0.02, 0.0, 0.0)))), (2.8, tuple(riposo)), (3.05, tuple(riposo)), (3.42, tuple(fianco)),
+    pol = Vector(chiavi(t, [(0.0, tuple(giu)), (0.85, tuple(giu)), (1.35, tuple(mento + Vector((0, 0.03, -0.03)))), (1.85, tuple(mento)),
+                            (2.0, tuple(mento + Vector((0.01, 0.0, -0.01)))), (2.5, tuple(riposo)), (3.05, tuple(riposo)), (3.42, tuple(fianco)),
                             (4.45, tuple(fianco + Vector((0.004, 0, 0)))), (4.62, tuple(via)), (4.9, tuple(via))]))
     # direzione delle dita e dorso: in su con l'indice sotto il mento; poi di piatto accanto alla tempia
     kf = liscio(0.0, 1.0, 2.9, 3.4, t)
