@@ -207,7 +207,7 @@ func imposta_fase(nuova: StringName, secondi := 0.0) -> void:
 	for i in _neon.size():
 		var n := _neon[i]
 		if festa:
-			_energia_neon(n, LuciBuio.finale(colore_flash, 0.9), colore_flash, 1.0)
+			_energia_neon(n, LuciBuio.finale(LuciBuio.FESTA, 0.5), LuciBuio.FESTA, 1.0)
 			n.call(&"accendi", 0)
 			n.call(&"_applica", 1.0)
 		else:
@@ -232,7 +232,7 @@ func imposta_fase(nuova: StringName, secondi := 0.0) -> void:
 	for e in _emissioni_servizio:
 		(e[0] as BaseMaterial3D).emission_energy_multiplier = e[1] * (1.0 if festa else (0.25 if nuova == &"nave" else 0.0))
 	_monitor(muore)
-	ambiente.ambient_light_energy = {&"nave": 0.07, &"festa": 0.10, &"muore": 0.03}.get(nuova, 0.0)
+	ambiente.ambient_light_energy = {&"nave": 0.07, &"festa": 0.05, &"muore": 0.03}.get(nuova, 0.0)
 	ambiente.volumetric_fog_density = {&"nave": 0.022, &"festa": 0.012, &"muore": 0.028}.get(nuova, 0.018)
 	_ricattura()
 	fase_cambiata.emit(nuova)

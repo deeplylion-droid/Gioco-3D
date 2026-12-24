@@ -13,6 +13,7 @@ signal se_ne_va
 
 const LUNGHI := 0.45
 const RITARDO := 0.4
+const INDIETRO := 1.8
 ## Quanta strada fa il giocatore prima che cominci (dodici passi).
 const DOPO := 3.2
 ## La strada del giocatore: dalla porta del ponte alla porta di servizio di C2.
@@ -167,6 +168,8 @@ func _process(delta: float) -> void:
 		if qui and not _storia.is_empty():
 			# dov'era lui quattro decimi fa; mai più avanti di lui
 			testa = lerpf(testa, minf(_storia[0].y, q.x), 1.0 - exp(-9.0 * delta))
+			# (di corsa quattro decimi sarebbero più di due metri: non resta mai così indietro)
+			testa = clampf(testa, q.x - INDIETRO, q.x)
 		if q.x > lunghezza() - 1.4 or not qui:
 			attiva = false
 			finita = true

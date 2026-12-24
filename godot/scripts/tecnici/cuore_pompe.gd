@@ -209,7 +209,7 @@ func _applica() -> void:
 		var m: ShaderMaterial = d["materiale"]
 		m.set_shader_parameter("accese", a)
 		m.set_shader_parameter("tutte", d["tutte"])
-		m.set_shader_parameter("energia", lerpf(2.2, 5.0, d["tutte"]))
+		m.set_shader_parameter("energia", lerpf(2.2, 8.0, d["tutte"]))
 		m.set_shader_parameter("battito", _t)
 		m.set_shader_parameter("colpo", _colpi[n])
 		var l: OmniLight3D = d["luce"]
@@ -300,9 +300,7 @@ func _paio(i: int, dove: Vector3, verso: Vector3) -> void:
 	var lato := verso.cross(Vector3.UP)
 	for k in 2:
 		var s := 1.0 if k == 0 else -1.0
-		var b := Basis(Vector3.UP, y + deg_to_rad(rng.randf_range(-7.0, 7.0) - s * 4.0))
-		if k == 1:
-			b = b * Basis.from_scale(Vector3(-1, 1, 1))
+		var b := Basis(Vector3.UP, y + deg_to_rad(rng.randf_range(-7.0, 7.0) - s * 6.0))   # (lo stesso stivaletto per i due piedi: specchiato, la MultiMesh lo disegna al rovescio)
 		var x := Transform3D(b, dove + lato * s * rng.randf_range(0.058, 0.068) + verso * rng.randf_range(-0.012, 0.012))
 		stivaletti.multimesh.set_instance_transform(i * 2 + k, x)
 		while _pose.size() <= i * 2 + k:

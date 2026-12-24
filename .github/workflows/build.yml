@@ -324,6 +324,10 @@ jobs:
         if: steps.progetto.outputs.presente == 'si'
         run: godot --headless --path godot --fixed-fps 60 --script res://tests/run.gd -- res://tests/tecnici/test_regia_risveglio.gd
 
+      - name: Test di vene, passi sulla griglia e mano nel monitor (tecnici)
+        if: steps.progetto.outputs.presente == 'si'
+        run: godot --headless --path godot --fixed-fps 60 --script res://tests/run.gd -- res://tests/tecnici/test_vene_passi.gd
+
       - name: Test dell'enigma dei giocattoli (spinti col getto sull'acqua e sul fondo vuoto, nei due ordini; i piatti, il lampeggiante e la botola)
         if: steps.progetto.outputs.presente == 'si'
         run: godot --headless --path godot --fixed-fps 60 --script res://tests/run.gd -- res://tests/test_enigma_giocattoli.gd
