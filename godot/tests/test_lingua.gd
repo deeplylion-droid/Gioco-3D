@@ -18,7 +18,7 @@ const SCENE := ["res://scenes"]
 const SPOT := "res://scenes/spot/spot_inquadrature.json"
 ## Nomi e sigle che restano uguali in tutte le lingue (a schermo non sono traduzioni del CSV).
 ## Il contatore degli FPS (F3) è uno strumento di prova, in italiano.
-const SALTA := ["fps_counter.gd", "bilancio.gd"]
+const SALTA := ["fps_counter.gd", "bilancio.gd", "banco_spaventi.gd"]
 const UGUALI := ["VoxelGI", "SDFGI", "FXAA", "AMD FSR 1.0", "AMD FSR 2.2", "MSAA 2×", "MSAA 4×", "MSAA 8×",
 		"Italiano", "English", "Ctrl", "Alt", "Esc", "Tab", "Backspace", "LB", "RB", "LT", "RT", "L3", "R3", "Back",
 		"Start", "CAM 3", "● REC"]

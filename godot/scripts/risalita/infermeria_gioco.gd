@@ -1073,7 +1073,7 @@ func _bambini() -> void:
 		var w := h * float(t.get_width()) / float(t.get_height())
 		_quad(Vector2(w, h), posti[i][0], Vector3(0, posti[i][1], 0), m)
 	_metti("orsetto", Vector3(2.75, 0.686, 1.95 - 0.08), 180.0)
-	_metti("trenino", Vector3(-0.9, 0, 1.3), 35.0)
+	_metti("trenino", Vector3(-0.9, 0, 1.55 if SalaAttesa.attiva else 1.3), 35.0)
 	_metti("cavallo_dondolo", Vector3(-2.45, 0, 0.95), 60.0)
 	_forma(Vector3(0.4, 0.8, 1.0), Vector3(-2.45, 0.4, 0.95), 60.0)
 	var luna := MeshInstance3D.new()
@@ -1146,12 +1146,13 @@ func _checkpoint() -> void:
 	negatoscopio.radiografia_appoggiata.connect(func(): _raggiunto(2))
 
 
-func _su_keycard(_by: Node) -> void:
+## (senza nessuno che la prende, dalle prove, la porta è subito aperta)
+func _su_keycard(by: Node) -> void:
 	negatoscopio.mostra_ultima()
 	if sala_attesa:
 		sala_attesa.armato = true
 	if interruttore.powered:
-		_apri_porta_nord(true)
+		_apri_porta_nord(by != null)
 
 
 func _porta_senza_colpo() -> void:
@@ -1161,7 +1162,8 @@ func _porta_senza_colpo() -> void:
 
 ## Vero se la keycard non è più nella cassaforte (presa adesso o in un salvataggio).
 func keycard_presa() -> bool:
-	return not is_instance_valid(keycard) or keycard.is_queued_for_deletion() or not keycard.is_inside_tree()
+	var g := GameState.player
+	return (g and is_instance_valid(g) and g.has_item(&"keycard")) or not is_instance_valid(keycard) or keycard.is_queued_for_deletion() or not keycard.is_inside_tree()
 
 
 ## Fin dove si apre la porta nord adesso.

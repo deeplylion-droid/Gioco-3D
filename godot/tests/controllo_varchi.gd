@@ -45,6 +45,8 @@ const VARCHI := [
 		[Vector3(-4.9, -5.4, 49.2), Vector3(-4.9, -5.4, 66.0), Vector3(-7.6, -5.4, 66.0)]],
 	["risalita: dall'approdo all'infermeria (porta di servizio, porta sud)", "inizio",
 		[Vector3(-35.0, -5.4, 54.0), Vector3(-35.0, -5.4, 46.6)]],   # (1 m dentro l'infermeria, prima del carrello)
+	["risalita: l'infermeria, dalla porta sud per il centro della stanza alla porta nord", "inizio",
+		[Vector3(-35.0, -5.4, 47.6), Vector3(-34.8, -5.4, 46.4), Vector3(-36.6, -5.4, 44.8), Vector3(-38.8, -5.4, 42.4)]],
 	["risalita: dalla porta nord dell'infermeria nella stanza delle pozze (si apre col pulsantone)", "aperte",
 		[Vector3(-38.8, -5.4, 43.0), Vector3(-38.8, -5.4, 40.9)]],
 	# (sulla passerella intorno alle pozze, fino alla porta stagna nel muro nord e sul pianerottolo della scala)
@@ -163,6 +165,7 @@ func _apri_tutto(level: Node) -> void:
 	var inter := level.get_node_or_null(^"Risalita/Infermeria/Interruttore")
 	if inter:
 		inter.set(&"powered", true)
+		inter.get_parent().call(&"_su_keycard", null)   # (in due tempi: la keycard la spalanca)
 	else:
 		push_warning("controllo dei varchi: l'interruttore dell'infermeria non c'è ancora")
 

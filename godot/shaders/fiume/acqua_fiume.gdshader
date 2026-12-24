@@ -185,7 +185,7 @@ void fragment() {
 		vec3 q = o + dl * ((stelle_quota - o.y) / max(dl.y, 0.02));
 		if (q.x > stelle_zona.x && q.z > stelle_zona.y && q.x < stelle_zona.z && q.z < stelle_zona.w) {
 			vec2 sc = vec2(stelle_piano.z, stelle_piano.w);
-			float lod = mosso * 2.0 + length(q - o) * 0.05;
+			float lod = mosso * 3.5 + length(q - o) * 0.05;
 			vec3 m = textureLod(stelle_tex, (q.xz - stelle_piano.xy) * sc, lod).rgb;
 			m.r *= 1.0 + 0.9 * lod;
 			float da = stelle_onda - q.z - m.g * 1.6;
