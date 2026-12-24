@@ -52,6 +52,7 @@ static func mostra(genitore: Node) -> RiepilogoCapitolo:
 
 
 func _ready() -> void:
+	MenuMemoria.segna_capitolo_finito()      # l'alba del titolo
 	layer = LIVELLO
 	Traguardi.dai(&"fine")
 	if morti == 0:

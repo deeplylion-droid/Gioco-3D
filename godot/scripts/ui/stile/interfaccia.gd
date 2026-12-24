@@ -141,3 +141,10 @@ static func svegliati(albero: SceneTree) -> void:
 		g.input_enabled = true
 	if di_riserva:
 		Hud.guasto("Ho ripreso da un po' prima.")
+
+
+## Si chiude il gioco: le funzioni tenute nelle variabili statiche vanno lasciate prima che il motore spenga gli script, se no
+## la memoria si rompe in uscita («corrupted size vs. prev_size»).
+func _exit_tree() -> void:
+	Preferenze.lascia_tutti()
+	Traguardi.adattatore = Callable()
