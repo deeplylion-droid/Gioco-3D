@@ -27,7 +27,7 @@ const LUCE := {
 	WaterMix.ARANCIONE: Vector3(1.0, 0.24, 0.004),
 	WaterMix.ROSA: Vector3(0.95, 0.17, 0.42),
 	WaterMix.VIOLA: Vector3(0.36, 0.055, 1.05),
-	WaterMix.TURCHESE: Vector3(0.0, 0.52, 0.45),
+	WaterMix.TURCHESE: Vector3(0.0, 0.54, 0.42),
 	WaterMix.BIANCO_LATTE: Vector3(0.50, 0.46, 0.36),
 }
 
