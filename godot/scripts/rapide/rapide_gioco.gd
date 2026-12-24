@@ -20,7 +20,6 @@ const RIPARTENZE := [
 	[83, Vector3(21.6, -0.2, -3.6), Vector3(31, 0, 0), Vector3(1.8, 2.0, 1.8)], [84, Vector3(31.4, -0.5, -0.1), Vector3(41, 0, 8), Vector3(2.6, 2.0, 2.6)],
 	[85, Vector3(35.8, -0.9, 17.2), Vector3(31, -1, 24), Vector3(2.6, 2.4, 2.0)], [86, Vector3(22.4, -2.6, 27.0), Vector3(17, -2, 25), Vector3(1.6, 2.4, 2.4)],
 	[87, Vector3(4.0, 3.62, -8.6), Vector3(0.5, 3.6, -7), Vector3(4.0, 2.4, 3.0)]]
-const SATURAZIONE := 1.48
 
 ## Vero: si costruisce un pezzo a fotogramma (dietro la porta chiusa), senza fermare il gioco.
 var a_pezzi := false
@@ -44,7 +43,7 @@ var agnellino: AgnellinoRapide
 var gola: GolaRapide
 var giro: GiroRapide
 var _t_pedana := 0.0
-var _env: Environment
+var _grado: StringName = &""
 var _in_acqua := 0.0
 var _attesa := 4.0
 
@@ -257,6 +256,11 @@ func _specchio(nome: StringName, pelo: float, punti: Array[Transform3D], acque: 
 
 # --- Ogni passo -----------------------------------------------------------------------------------------------------
 
+## Dove salire sul gommone del giro (mondo).
+func gommone_giallo() -> Vector3:
+	return giro.gommone.global_position + Vector3.UP * 0.4
+
+
 ## I piedi del giocatore in coordinate R (o INF).
 func piedi() -> Vector3:
 	var p := GameState.player
@@ -424,25 +428,18 @@ func dopo_il_giro() -> void:
 
 # --- Il colore del tramonto ------------------------------------------------------------------------------------------
 
-## L'AgX spegne gli arancioni. Finché non c'è il grado «tramonto» della post-camera, qui la saturazione sale.
-func _process(delta: float) -> void:
-	var cam := get_viewport().get_camera_3d()
-	if cam == null or sole == null:
-		return
-	var env := cam.environment if cam.environment else cam.get_world_3d().environment
-	if env == null:
+## L'AgX spegne gli arancioni: li rimette il grado «tramonto» della LUT viva (gradi.json), finché la camera è qui.
+func _process(_delta: float) -> void:
+	if sole == null:
 		return
 	var dentro := RegiaLuce.zona == &"rapide"
-	if not dentro and _env == null:
-		return
-	var base := float(Grafica.valore("saturazione"))
-	var k := (1.0 - 0.6 * sole.notte) if dentro else 0.0
-	var ora := move_toward(env.adjustment_saturation, base * lerpf(1.0, SATURAZIONE, k), delta * 1.2)
-	env.adjustment_saturation = ora
-	_env = env if dentro or not is_equal_approx(ora, base) else null
+	var quale: StringName = (&"rapide_notte" if sole.notte > 0.5 else &"tramonto") if dentro else &""
+	if quale != _grado:
+		_grado = quale
+		LutViva.grado(quale, 1.2)
 
 
 func _exit_tree() -> void:
 	RegiaLuce.imposta_stato(&"rapide", &"")
-	if _env:
-		_env.adjustment_saturation = float(Grafica.valore("saturazione"))
+	if _grado != &"":
+		LutViva.grado(&"")

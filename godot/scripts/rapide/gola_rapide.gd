@@ -18,7 +18,9 @@ func prepara(z: RapideGioco) -> void:
 	zona = z
 	for k in ORDINE:
 		stato[k] = &"piena"
-		var g := z.guscio.modello("griglia_scolo", (z.vasche[k] as Node3D).position + Vector3.UP * 0.0, 0.0)
+		var q := (z.vasche[k] as Node3D).position
+		q.y = z.guscio.a_terra(q.x, q.z, q.y + 0.5) - 0.03
+		var g := z.guscio.modello("griglia_scolo", q, 0.0)
 		g.scale = Vector3(0.9, 0.25, 0.9)
 		(z.vasche[k] as WaterTank).level_changed.connect(_livello.bind(k))
 
@@ -32,7 +34,7 @@ func chiuse() -> int:
 
 func _livello(fill: float, k: StringName) -> void:
 	var t: WaterTank = zona.vasche[k]
-	var pelo := zona.guscio.get_node_or_null("Pelo%s" % k) as Node3D
+	var pelo := zona.guscio.get_node_or_null("Acqua_%s" % k) as Node3D
 	if pelo:
 		pelo.position.y = t.position.y + t.get_level()
 		pelo.visible = fill > 0.03

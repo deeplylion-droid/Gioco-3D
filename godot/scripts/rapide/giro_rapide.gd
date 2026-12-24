@@ -23,6 +23,8 @@ const SPINTA := 20.5
 const SALTO := 25.1
 const GALLEGGIA := 28.1
 const SU := 47.1
+## Quanto si può guardare di lato, seduti (rad).
+const SGUARDO := 1.22
 
 var zona: RapideGioco
 var gommone: GommoneRapide
@@ -91,7 +93,7 @@ func prepara(z: RapideGioco) -> void:
 	luce_bocca.set_meta(&"risveglio_ignora", true)
 	add_child(luce_bocca)
 	_m_cintura = StandardMaterial3D.new()
-	_m_cintura.albedo_color = Color(0.90, 0.30, 0.05)
+	_m_cintura.albedo_color = Color(0.80, 0.33, 0.08)
 	_m_cintura.roughness = 0.8
 	_m_cintura.cull_mode = BaseMaterial3D.CULL_DISABLED
 	for i in 3:
@@ -187,6 +189,7 @@ func _nastro_lungo(punti: PackedVector3Array, largo: float, su: float, da_m := 0
 	mi.material_override = m_onda
 	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	mi.extra_cull_margin = 3.0
+	mi.name = "Acqua_onda"
 	add_child(mi)
 	_acque.append(mi)
 	return mi
@@ -221,13 +224,14 @@ func _acqua_del_giro() -> void:
 	_nastro_lungo(fuori, 3.4, 0.0, _lunga_gola + 12.0)
 	var fondo := MeshInstance3D.new()
 	var pm := PlaneMesh.new()
-	pm.size = Vector2(9.0, 4.6)
+	pm.size = Vector2(9.0, 3.1)
 	fondo.mesh = pm
 	fondo.material_override = zona.guscio.m_acqua
-	fondo.position = Vector3(30.4, -5.9, -10.0)
+	fondo.position = Vector3(28.8, -5.9, -10.05)
+	fondo.name = "Acqua_fondo"
 	add_child(fondo)
 	var gorgo := MeshInstance3D.new()
-	gorgo.name = "Gorgo"
+	gorgo.name = "Acqua_gorgo"
 	var k := zona.guscio._griglia(64, 22, func(u: float, w: float) -> Vector3: return Vector3(cos(u * TAU), 0, sin(u * TAU)) * 6.9 * w, true)
 	gorgo.mesh = k
 	gorgo.material_override = m_gorgo
@@ -254,7 +258,7 @@ func _nastro_e_balcone() -> void:
 	var muro: Material = load("res://assets/fiume_lento/mat_cemento.tres")
 	var letto := BoxMesh.new()
 	letto.size = Vector3(1.9, 0.12, v.length() + 1.0)
-	var l := zona.guscio._mesh(letto, gomma, (a + b) * 0.5 - base.y * 0.10, true, _nastro)
+	var l := zona.guscio._mesh(letto, gomma, (a + b) * 0.5 - base.y * 0.09, true, _nastro)
 	l.basis = base
 	var st := StaticBody3D.new()
 	st.collision_layer = Layers.WORLD
@@ -267,7 +271,7 @@ func _nastro_e_balcone() -> void:
 	st.transform = Transform3D(base, (a + b) * 0.5 - base.y * 0.10)
 	for i in 36:
 		var t2 := BoxMesh.new()
-		t2.size = Vector3(1.8, 0.07, 0.09)
+		t2.size = Vector3(1.97, 0.07, 0.09)
 		var r := zona.guscio._mesh(t2, gomma, a + v * i / 36.0, false, _nastro)
 		r.basis = base
 		r.set_meta(&"i", i)
@@ -285,7 +289,7 @@ func _nastro_e_balcone() -> void:
 			# il muro di dentro ha il buco da cui arriva il canale (x 31-34) e si ferma sotto la terrazza
 			bx.size.x = 23.6
 			q[1].x = 18.9
-		zona.guscio._mesh(bx, muro, q[1], true, _nastro)
+		zona.guscio._mesh(bx, muro, q[1], true, _nastro).name = "Muro"
 		zona.guscio.scatola(bx.size, q[1], &"cemento")
 	# il muro della nave, con le due porte: l'entrata (z 0) e l'uscita (z -7,08)
 	for q in [[Vector3(0.3, 16.0, 6.48), Vector3(-0.1, 1.5, -3.84 + 0.0)], [Vector3(0.3, 16.0, 33.4), Vector3(-0.1, 1.5, 17.3)], [Vector3(0.3, 13.8, 1.2), Vector3(-0.1, 9.1, 0)], [Vector3(0.3, 6.5, 1.2), Vector3(-0.1, -3.25, 0)]]:
@@ -294,17 +298,29 @@ func _nastro_e_balcone() -> void:
 		if q[0].z == 6.48:
 			bx.size.z = 5.88
 			q[1].z = -3.54
-		zona.guscio._mesh(bx, muro, q[1], true, _nastro)
+		zona.guscio._mesh(bx, muro, q[1], true, _nastro).name = "Muro"
 		zona.guscio.scatola(bx.size, q[1], &"cemento")
 	for q in [[Vector3(0.3, 9.5, 1.2), Vector3(-0.1, -1.14, -7.08)], [Vector3(0.3, 4.0, 1.2), Vector3(-0.1, 7.83, -7.08)], [Vector3(0.3, 16.0, 4.2), Vector3(-0.1, 1.5, -9.78)]]:
 		var bx := BoxMesh.new()
 		bx.size = q[0]
-		zona.guscio._mesh(bx, muro, q[1], true, _nastro)
+		zona.guscio._mesh(bx, muro, q[1], true, _nastro).name = "Muro"
 		zona.guscio.scatola(bx.size, q[1], &"cemento")
+	# tre lampade a gabbia lungo la salita, attaccate al muro di fuori
+	for i in 3:
+		var q := a.lerp(b, 0.12 + 0.36 * i) + Vector3(0, 1.9, -1.52)
+		var lm := LampadaMuro.monta(self, q, Vector3(0, -0.4, 1))
+		var o := OmniLight3D.new()
+		o.light_color = Color(1.0, 0.62, 0.26)
+		o.light_energy = 1.6
+		o.omni_range = 6.5
+		o.omni_attenuation = 1.2
+		o.position = lm.position + Vector3(0, -0.15, 0.35)
+		o.set_meta(&"risveglio_ignora", true)
+		add_child(o)
 	# lo sbarco: dal nastro alla terrazza
 	var sb := BoxMesh.new()
 	sb.size = Vector3(5.7, 0.3, 3.4)
-	zona.guscio._mesh(sb, muro, Vector3(3.0, 3.45, -10.0), true, _nastro)
+	zona.guscio._mesh(sb, muro, Vector3(3.0, 3.45, -10.0), true, _nastro).name = "Pavimento_sbarco"
 	zona.guscio.scatola(sb.size, Vector3(3.0, 3.45, -10.0), &"cemento")
 	for q in [[Vector3(5.9, 3.55, -2.6), 90.0], [Vector3(5.9, 3.55, -4.6), 90.0], [Vector3(5.9, 3.55, -6.6), 90.0], [Vector3(5.9, 3.55, -0.6), 90.0]]:
 		zona.guscio.modello("corrimano_bambu", q[0], q[1], 0.97)
@@ -414,22 +430,31 @@ func _siedi() -> void:
 	if p == null or seduto:
 		return
 	seduto = true
+	_mani(p, true)
 	p.set_physics_process(false)
 	p.velocity = Vector3.ZERO
-	_yaw_prima = gommone.global_rotation.y
-	# chi guardava altrove si ritrova verso la prua: lo sguardo resta suo, è il corpo che si siede
-	if fase == Fase.NOTTE or fase == Fase.GIRO:
-		p.look_at_point(zona.to_global(Vector3(14.2, -1.4, 21.6)))
+	_yaw_prima = gommone.global_rotation.y + PI
 
 
-## Il giocatore gira col gommone; guarda dove vuole.
+## Seduto, la lancia sta appesa: le mani sono libere e davanti c'è lei.
+func _mani(p: Player, libere: bool) -> void:
+	var c := p.find_child("Corpo", true, false)
+	if c is Corpo:
+		(c as Corpo).lancia(Corpo.Lancia.APPESA if libere else Corpo.Lancia.AUTO)
+
+
+## Il giocatore gira col gommone; guarda dove vuole, fino a 70 gradi per parte. Nei primi secondi, mentre l'onda lo mette a sedere, il
+## corpo si gira verso la prua, e lo sguardo con lui: da lì in poi la camera non si muove mai da sola.
 func _guarda_col_gommone() -> void:
 	if not seduto or GameState.player == null:
 		return
-	var y := gommone.global_rotation.y
 	var p := GameState.player
-	p.set_look(p.yaw + wrapf(y - _yaw_prima, -PI, PI), p.pitch)
-	_yaw_prima = y
+	var prua := gommone.global_rotation.y + PI
+	var scarto := wrapf(p.yaw - _yaw_prima, -PI, PI)
+	if fase == Fase.GIRO and t < 3.2:
+		scarto *= exp(-get_physics_process_delta_time() * 2.2)
+	p.set_look(prua + clampf(scarto, -SGUARDO, SGUARDO), clampf(p.pitch * (0.97 if t < 3.2 else 1.0), -1.0, 0.8))
+	_yaw_prima = prua
 	p.global_position = posto()
 	p.velocity = Vector3.ZERO
 
@@ -502,7 +527,7 @@ func _lei(x: float, centro: Vector3) -> void:
 	zona.luce_di_scena(centro + via * dist, 1.0, 0.0)
 	zona.lei.luce.light_color = ColoriLuce.LEI
 	zona.lei.luce.global_position = o + petto + via * lerpf(0.5, 1.15, vicino) + Vector3.UP * lerpf(0.5, 1.05, vicino)
-	zona.lei.luce.light_energy = 1.35
+	zona.lei.luce.light_energy = 0.85
 	zona.lei.luce.visible = true
 	zona.lei.luce.light_specular = 0.15
 	var br: BracciaDiLei = zona.lei.braccia
@@ -610,6 +635,7 @@ func slaccia() -> void:
 	fase = Fase.FATTO
 	zona.chiudi_scena()
 	var p := GameState.player
+	_mani(p, false)
 	p.set_physics_process(true)
 	p.teleport(zona.to_global(Vector3(4.2, 3.75, -9.2)), p.yaw, 0.0)
 	slacciato.emit()

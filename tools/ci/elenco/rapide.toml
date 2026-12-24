@@ -1,0 +1,15 @@
+[[test]]
+nome = "Rapide: la strada, le due vie, la regola dell'asciutto"
+file = "test_rapide_strada.gd"
+
+[[test]]
+nome = "Rapide: riga del sale, traghetto, gola, agnellino"
+file = "test_rapide_scene.gd"
+
+[[test]]
+nome = "Rapide: la notte e il giro (tre partenze, mani, cintura, vista sotto i 58 gradi al secondo)"
+file = "test_rapide_giro.gd"
+
+[[test]]
+nome = "Rapide: le sette ripartenze"
+file = "test_rapide_ripartenze.gd"

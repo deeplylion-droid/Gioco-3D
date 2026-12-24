@@ -5,6 +5,8 @@
 	"sala_accesa": {"nero": [1, 2, 4], "contrasto": 1.22, "ombre": [0.9, 0.99, 1.12], "larghezza": 0.35, "luci": [1.02, 1.0, 0.96], "saturazione": 0.96},
 	"tecnici": {"nero": [1, 3, 2], "contrasto": 1.16, "ombre": [0.94, 1.04, 1.0], "larghezza": 0.34, "luci": [0.99, 1.02, 0.95], "saturazione": 0.9},
 	"fiume": {"nero": [3, 2, 1], "contrasto": 1.28, "ombre": [1.05, 1.0, 0.93], "larghezza": 0.34, "luci": [1.04, 1.0, 0.92], "saturazione": 0.95},
+	"tramonto": {"nero": [2, 2, 3], "contrasto": 1.14, "ombre": [1.0, 1.0, 1.02], "larghezza": 0.35, "luci": [1.03, 1.0, 0.95], "saturazione": 1.30},
+	"rapide_notte": {"nero": [1, 2, 4], "contrasto": 1.16, "ombre": [0.96, 1.0, 1.10], "larghezza": 0.35, "luci": [1.02, 1.0, 0.97], "saturazione": 1.12},
 	"infermeria": {"nero": [2, 3, 2], "contrasto": 1.2, "ombre": [0.98, 1.05, 0.98], "larghezza": 0.4, "luci": [0.98, 1.02, 0.97], "saturazione": 0.88},
 	"pozze": {"nero": [4, 4, 5], "contrasto": 1.06, "ombre": [1.0, 1.0, 1.04], "larghezza": 0.45, "luci": [1.02, 1.0, 1.0], "saturazione": 0.92},
 	"sala_buio": {"nero": [1, 2, 5], "contrasto": 1.27, "ombre": [0.88, 0.98, 1.14], "larghezza": 0.35, "luci": [1.02, 0.99, 0.98], "saturazione": 0.98},

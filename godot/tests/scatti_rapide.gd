@@ -62,6 +62,14 @@ func _run() -> void:
 		var g := z.giro
 		z.traghetto.set_physics_process(false)
 		z.guscio.accendi_lucine(0.0)
+		if v[2] > 0.0 and not n.begins_with("not") and z.giro.luce_lava.visible:
+			g.luce_lava.visible = false
+			g.luce_bocca.visible = false
+			z.guscio.m_roccia.set_shader_parameter(&"lava", 0.0)
+			z.guscio.fuoco(1.0)
+			for f in z.guscio.fiamme:
+				f.set_instance_shader_parameter(&"aria", 1.0)
+			RegiaLuce.imposta_stato(&"rapide", &"viva", 0.0)
 		cam.fov = 26.0 if n == "fen" else cam.fov
 		z.agnellino.set_process(false)
 		z.fenicotteri.set_process(n != "fen")
@@ -108,5 +116,5 @@ func _run() -> void:
 			z._process(1.0)
 		await RenderingServer.frame_post_draw
 		get_viewport().get_texture().get_image().save_jpg(cart.path_join(n + ".jpg"), 0.92)
-		print("salvato ", n)
+		print("salvato ", n, " chiamate ", RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_DRAW_CALLS_IN_FRAME), " triangoli ", RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_PRIMITIVES_IN_FRAME), " texture MB ", RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TEXTURE_MEM_USED) / 1048576)
 	get_tree().quit()

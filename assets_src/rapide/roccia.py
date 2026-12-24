@@ -141,6 +141,7 @@ for j, y in enumerate(ys):
     arco = 1.05*np.sqrt(np.clip(1-max((y-1.3)/1.45, 0)**2, 0, 1)) if y < 2.75 else np.full_like(dgal, 0)
     d = smax(d, -np.maximum(dgal-arco, qgal-y), 0.12) if y < 2.8 else d
     pd = P.PEDANA; c = np.maximum(np.maximum(np.maximum(pd['x'][0]-0.1-XX, XX-pd['x'][1]), np.maximum(pd['z'][0]-ZZ, ZZ-pd['z'][1])), np.maximum(pd['y']-0.42-y, y-6)); d = smax(d, -c, 0.1)
+    d = np.where((XX > 6.9) | (ZZ > 7.8), np.maximum(d, R-21.38), d)      # la tela resta davanti
     # la terrazza in cima al nastro: roccia tagliata piana, da cui si rivede tutto
     if y > 3.3: d = smax(d, -np.maximum(np.maximum(XX-6.9-0.3*n1, ZZ-1.2-0.6*n1), 3.55-y), 0.1)
     vol[:, j, :] = d

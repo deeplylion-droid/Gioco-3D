@@ -114,16 +114,26 @@ func _mesh(m: Mesh, mat: Material, pos := Vector3.ZERO, ombra := true, padre: No
 	return mi
 
 
-## La tela: 263 gradi, dal muro nord fino dietro la gola, da sotto la roccia fin quasi al soffitto.
+## Più pezzi in una mesh sola: [[mesh, trasformazione]]. Meno chiamate, e nel mondo è una cosa sola.
+func unisci(pezzi: Array, mat: Material, nome: String, ombra := true, padre: Node = self) -> MeshInstance3D:
+	var st := SurfaceTool.new()
+	for q in pezzi:
+		st.append_from(q[0], 0, q[1])
+	var mi := _mesh(st.commit(), mat, Vector3.ZERO, ombra, padre)
+	mi.name = nome
+	return mi
+
+
+## La tela: 250 gradi, dal muro nord fino dietro la gola, da sotto la roccia fin quasi al soffitto.
 func _tela() -> void:
 	var t := _mesh(_griglia(180, 10, func(u: float, w: float) -> Vector3:
-		return PiantaRapide.pol(lerpf(-62.0, 206.0, u), 21.5, lerpf(-4.0, 9.4, w))), m_tela, Vector3.ZERO, false)
+		return PiantaRapide.pol(lerpf(-60.5, 189.0, u), 21.5, lerpf(-4.0, 9.4, w))), m_tela, Vector3.ZERO, false)
 	t.name = "Tela"
 
 
 func _acqua() -> void:
 	# il velo del bacino nord (due quote, la soglia a R5), le due pozze della spiaggia
-	for q in [["VeloA", -164.0, -91.0, -0.95], ["VeloB", -91.0, -40.0, -1.15]]:
+	for q in [["Acqua_velo_a", -164.0, -91.0, -0.95], ["Acqua_velo_b", -91.0, -40.0, -1.15]]:
 		var y: float = q[3]
 		_mesh(_griglia(36, 20, func(u: float, w: float) -> Vector3:
 			return PiantaRapide.pol(lerpf(q[1], q[2], u), lerpf(8.2, 21.2, w), y), true), m_acqua, Vector3.ZERO, false).name = q[0]
@@ -138,7 +148,7 @@ func _acqua() -> void:
 			m = pm
 		else:
 			m = _griglia(40, 5, func(u: float, w: float) -> Vector3: return Vector3(cos(u * TAU) * s.x * w * 1.12, 0, sin(u * TAU) * s.y * w * 1.12), true)
-		_mesh(m, m_acqua, c, false).name = "Pelo%s" % k
+		_mesh(m, m_acqua, c, false).name = "Acqua_%s" % k
 
 
 func _pedana() -> void:
@@ -153,17 +163,17 @@ func _pedana() -> void:
 	var y: float = d["y"]
 	var rng := RandomNumberGenerator.new()
 	rng.seed = 4
-	var n := int((x1 - x0) / 0.2)
-	for i in n:
+	var pezzi := []
+	for i in int((x1 - x0) / 0.2):
 		var b := BoxMesh.new()
-		var l := z1 - z0 + rng.randf_range(-0.10, 0.10)
-		b.size = Vector3(0.186, 0.05, l)
-		var t := _mesh(b, _legno, Vector3(x0 + 0.1 + i * 0.2, y - 0.025 + rng.randf_range(-0.004, 0.004), (z0 + z1) * 0.5 + rng.randf_range(-0.04, 0.04)), true, g)
-		t.rotation = Vector3(rng.randf_range(-0.001, 0.001), rng.randf_range(-0.004, 0.004), rng.randf_range(-0.012, 0.012))
+		b.size = Vector3(0.186, 0.05, z1 - z0 + rng.randf_range(-0.10, 0.10))
+		var giro := Basis.from_euler(Vector3(rng.randf_range(-0.001, 0.001), rng.randf_range(-0.004, 0.004), rng.randf_range(-0.012, 0.012)))
+		pezzi.append([b, Transform3D(giro, Vector3(x0 + 0.1 + i * 0.2, y - 0.025 + rng.randf_range(-0.004, 0.004), (z0 + z1) * 0.5 + rng.randf_range(-0.04, 0.04)))])
 	for z in [z0 + 0.4, 0.2, 1.9, z1 - 0.4]:
 		var b := BoxMesh.new()
-		b.size = Vector3(x1 - x0, 0.16, 0.12)
-		_mesh(b, _legno, Vector3((x0 + x1) * 0.5, y - 0.13, z), true, g)
+		b.size = Vector3(x1 - x0, 0.40, 0.12)
+		pezzi.append([b, Transform3D(Basis.IDENTITY, Vector3((x0 + x1) * 0.5, y - 0.24, z))])
+	unisci(pezzi, _legno, "Pavimento_pedana", true, g)
 	scatola(Vector3(x1 - x0, 0.3, z1 - z0), Vector3((x0 + x1) * 0.5, y - 0.15, (z0 + z1) * 0.5), &"legno")
 	# il corrimano di bambù: aperto davanti al primo scoglio
 	for q in [[Vector3(x1 - 0.08, y, z0 + 1.0), 90.0], [Vector3(x1 - 0.08, y, 2.45), 90.0], [Vector3(x1 - 0.08, y, 3.9), 90.0],
@@ -227,13 +237,13 @@ func _torce() -> void:
 	var v := PackedVector4Array()
 	# a nord della pozza A, attorno a B, sulla spiaggia, nella gola (labs/visione/rapide/rapide_lav/torce.py)
 	for q in [[15.6, -6.0], [18.4, -6.1], [23.6, -5.9], [32.9, -3.4], [36.6, 0.2], [38.9, 1.2], [41.6, 13.4], [37.4, 14.6], [30.6, 22.4], [24.0, 24.6], [13.4, 4.9]]:
-		var y := a_terra(q[0], q[1])
+		var y := a_terra(q[0], q[1]) - 0.06
 		var h := 1.55
 		var c := CylinderMesh.new()
 		c.top_radius = 0.035
 		c.bottom_radius = 0.045
-		c.height = h + 0.3
-		_mesh(c, _legno, Vector3(q[0], y + h * 0.5 - 0.15, q[1])).name = "Asta"
+		c.height = h + 0.34
+		_mesh(c, _legno, Vector3(q[0], y + h * 0.5 - 0.13, q[1])).name = "Asta"
 		var t := CylinderMesh.new()
 		t.top_radius = 0.13
 		t.bottom_radius = 0.06
@@ -253,10 +263,10 @@ func _torce() -> void:
 
 func _giungla() -> void:
 	# [modello, x, z, gradi, altezza, inclinazione]
-	for q in [["palma_finta", 13.9, -5.3, 20, 5.2, 0.10], ["palma_finta", 25.6, -6.3, 200, 6.2, -0.06], ["palma_finta", 28.4, -6.2, 80, 4.6, 0.12], ["palma_finta", 34.4, -4.4, 130, 6.6, 0.10],
+	for q in [["palma_finta", 12.7, -6.3, 20, 5.2, 0.10], ["palma_finta", 25.6, -6.3, 200, 6.2, -0.06], ["palma_finta", 28.4, -6.2, 80, 4.6, 0.12], ["palma_finta", 34.4, -4.4, 130, 6.6, 0.10],
 			["palma_finta", 36.6, -2.6, 40, 5.0, -0.16], ["palma_finta", 41.0, 3.6, 300, 6.0, 0.12], ["palma_finta", 39.9, 17.0, 10, 5.6, -0.14], ["palma_finta", 38.0, 19.6, 160, 4.8, 0.10],
 			["palma_finta", 8.0, 6.6, 60, 5.4, 0.12], ["palma_finta", 30.4, 6.0, 250, 0.0, 0.0], ["totem_tiki", 19.9, -6.2, 170, 3.3, 0.05], ["totem_tiki", 36.3, -0.6, 235, 2.9, -0.06],
-			["fiori", 12.9, -4.9, 0, 0.9, 0.0], ["fiori", 34.9, 0.6, 90, 0.8, 0.0], ["fiori", 40.1, 13.8, 30, 0.9, 0.0], ["fiori", 23.2, -6.1, 200, 0.8, 0.0], ["corallo", 39.9, 6.4, 0, 1.1, 0.0],
+			["fiori", 14.4, -6.4, 0, 0.9, 0.0], ["fiori", 34.9, 0.6, 90, 0.8, 0.0], ["fiori", 41.4, 9.8, 30, 0.9, 0.0], ["fiori", 23.2, -6.1, 200, 0.8, 0.0], ["corallo", 39.9, 6.4, 0, 1.1, 0.0],
 			["scimmia", 29.6, 2.1, -60, 1.25, 0.0], ["pappagallo", 36.9, 16.3, 210, 0.9, 0.0], ["tartaruga", 37.6, 12.9, 120, 0.7, 0.0], ["capanna_tiki", 12.6, 8.2, 120, 2.6, 0.0]]:
 		if q[4] == 0.0:
 			continue
@@ -265,9 +275,14 @@ func _giungla() -> void:
 		n.rotation.z = q[5]
 	# le liane dall'alto, solo dove non si passa
 	for q in [[16.8, -6.3, 6.2, 3.4], [26.6, -6.4, 6.4, 3.8], [31.0, -6.1, 6.2, 3.0], [6.9, -1.9, 4.9, 2.4], [6.8, 5.0, 4.6, 2.2]]:
-		modello("liane", Vector3(q[0], q[2], q[1]), q[0] * 40.0, q[3])
+		# (attaccate alla roccia: un raggio trova la parete)
+		var sp := get_world_3d().direct_space_state
+		var verso := Vector3(0, 0, -1) if q[1] < -5.0 else Vector3(-1, 0, 0)
+		var da := global_position + Vector3(q[0], q[2] - 0.25, q[1]) - verso * 3.0
+		var h := sp.intersect_ray(PhysicsRayQueryParameters3D.create(da, da + verso * 6.0, Layers.WORLD))
+		if not h.is_empty():
+			modello("liane", h["position"] - global_position + Vector3.UP * 0.25 - verso * 0.05, q[0] * 40.0, q[3])
 	# le barche in secca
-	gommone(Vector3(18.4, -1.05, -5.2), Color(0.75, 0.16, 0.08), Vector3(0.14, 0.5, 0.10))
 	gommone(Vector3(13.2, -1.02, -4.0), Color(0.88, 0.62, 0.10), Vector3(-0.10, 1.4, 0.20))
 	gommone(Vector3(40.4, -0.35, 14.9), Color(0.75, 0.16, 0.08), Vector3(0.12, 0.2, 0.55))
 
@@ -309,7 +324,7 @@ func gommone(pos: Vector3, colore: Color, giro := Vector3.ZERO) -> Node3D:
 		h.rings = 12
 		h.ring_segments = 6
 		var b := a + PI / 6.0
-		var u := _mesh(h, _ferro, Vector3(cos(b) * 1.43, 0.56, sin(b) * 1.43), false, n)
+		var u := _mesh(h, _ferro, Vector3(cos(b) * 1.40, 0.55, sin(b) * 1.40), false, n)
 		u.basis = Basis(Vector3.UP, -b) * Basis(Vector3.BACK, PI * 0.5)
 	return n
 
@@ -326,12 +341,14 @@ func _soffitto() -> void:
 	var trave := nero.duplicate() as StandardMaterial3D
 	trave.albedo_color = Color(0.010, 0.0075, 0.006)
 	var q := BoxMesh.new()
-	q.size = Vector3(46.0, 9.0, 0.2)
-	_mesh(q, nero, Vector3(22.5, 5.2, -8.35), false).name = "FondoNord"
+	q.size = Vector3(32.8, 4.6, 0.2)
+	_mesh(q, nero, Vector3(16.9, 7.05, -8.02), false).name = "Muro_fondo_nord"
+	var travi := []
 	for k in 9:
 		var t := BoxMesh.new()
-		t.size = Vector3(0.16, 0.34, 40.0)
-		_mesh(t, trave, Vector3(3.0 + k * 4.9, 9.15, 12.5), false)
+		t.size = Vector3(0.16, 0.34, 41.6)
+		travi.append([t, Transform3D(Basis.IDENTITY, Vector3(3.0 + k * 4.9, 9.19, 12.5))])
+	unisci(travi, trave, "Soffitto_travi", false)
 
 
 ## Le lucine dell'attrazione: fili di lampadine sopra il canale d'uscita e la spiaggia, spente da trent'anni. Si accendono una volta.
@@ -354,13 +371,21 @@ func lucine() -> void:
 	sfera.height = 0.16
 	sfera.radial_segments = 10
 	sfera.rings = 6
+	# il palo in mezzo, fra il vulcano e la cengia
+	var palo := CylinderMesh.new()
+	palo.top_radius = 0.05
+	palo.bottom_radius = 0.07
+	palo.height = 5.4
+	_mesh(palo, _legno, Vector3(29.9, 1.42, 5.6)).name = "Palo"
+	var bulbi := [[], [], [], []]
 	# [da, a, cala]: da una palma all'altra, da una torcia al muro; mai sotto i 2,3 m sulla strada
-	for q in [[Vector3(25.6, 4.4, -6.3), Vector3(35.0, 4.6, -4.6), 0.9], [Vector3(35.0, 4.6, -4.6), Vector3(30.6, 4.2, 5.2), 1.0], [Vector3(30.6, 4.2, 5.2), Vector3(40.6, 4.4, 3.8), 0.9], [Vector3(35.0, 4.6, -4.6), Vector3(40.6, 4.4, 3.8), 0.8]]:
+	for q in [[Vector3(25.7, 3.6, -6.3), Vector3(34.4, 4.2, -4.4), 0.7], [Vector3(34.4, 4.2, -4.4), Vector3(29.9, 4.0, 5.6), 0.9], [Vector3(29.9, 4.0, 5.6), Vector3(41.0, 4.0, 3.6), 0.9], [Vector3(34.4, 4.2, -4.4), Vector3(41.0, 4.0, 3.6), 0.7]]:
 		var n := int(q[0].distance_to(q[1]) / 0.55)
+		var filo := []
 		for i in n + 1:
 			var k := float(i) / n
 			var p: Vector3 = q[0].lerp(q[1], k) + Vector3.DOWN * q[2] * sin(k * PI)
-			_mesh(sfera, _m_lucine[i % 4], p, false)
+			bulbi[i % 4].append([sfera, Transform3D(Basis.IDENTITY, p)])
 			if i < n:
 				var k2 := float(i + 1) / n
 				var p2: Vector3 = q[0].lerp(q[1], k2) + Vector3.DOWN * q[2] * sin(k2 * PI)
@@ -369,8 +394,8 @@ func lucine() -> void:
 				c.bottom_radius = 0.008
 				c.height = p.distance_to(p2)
 				c.radial_segments = 4
-				var f := _mesh(c, _ferro, (p + p2) * 0.5 + Vector3.UP * 0.08, false)
-				f.basis = Basis(Quaternion(Vector3.UP, (p2 - p).normalized()))
+				filo.append([c, Transform3D(Basis(Quaternion(Vector3.UP, (p2 - p).normalized())), (p + p2) * 0.5 + Vector3.UP * 0.075)])
+		unisci(filo, _ferro, "Lucine_corda", false)
 		var o := OmniLight3D.new()
 		o.position = (q[0] + q[1]) * 0.5 + Vector3.DOWN * q[2] * 1.3
 		o.light_color = Color(1.0, 0.66, 0.30)
@@ -380,6 +405,19 @@ func lucine() -> void:
 		o.set_meta(&"risveglio_ignora", true)
 		add_child(o)
 		_lucine.append(o)
+	# le due che accendono l'acqua del canale, sotto gli scogli
+	for q: Vector3 in [Vector3(30.8, -0.7, 3.5), Vector3(34.0, 0.2, -2.6)]:
+		var o := OmniLight3D.new()
+		o.position = q
+		o.light_color = Color(1.0, 0.60, 0.24)
+		o.omni_range = 8.0
+		o.light_energy = 0.0
+		o.visible = false
+		o.set_meta(&"risveglio_ignora", true)
+		add_child(o)
+		_lucine.append(o)
+	for k in 4:
+		unisci(bulbi[k], _m_lucine[k], "Lucine_%d" % k, false)
 
 
 ## Quanto sono accese le lucine (0-1).
