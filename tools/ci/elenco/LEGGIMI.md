@@ -1,7 +1,15 @@
 # Aggiungere un test alla CI
 
-I test della «Build del gioco» stanno qui, non in `build.yml`. **Ogni squadra ha il suo file**: `tools/ci/elenco/<squadra>.toml`.
-Crealo se non c'è, e aggiungi un blocco:
+I test della «Build del gioco» non si scrivono più in `build.yml`. Due modi:
+
+**1. Il più semplice: metti il file in `godot/tests/squadre/<squadra>/test_<cosa>.gd`.** La CI lo trova da sola. Se serve
+un'opzione, una riga fra le prime 40 del file, con le chiavi della tabella qui sotto:
+
+```gdscript
+## CI: {"nome": "La nave che respira", "fps": 0, "vulkan": true}
+```
+
+**2. Per un test già in `godot/tests/`, o con più comandi:** un blocco in `tools/ci/elenco/<squadra>.toml`, un file per squadra:
 
 ```toml
 [[test]]
@@ -9,7 +17,7 @@ nome = "La nave che respira (un angolo solo, cose appese, fulmine)"
 file = "test_nave.gd"
 ```
 
-Basta questo: `file` è dentro `godot/tests/`. La CI sceglie da sola in quale lavoro parallelo eseguirlo.
+`file` è dentro `godot/tests/`. La CI sceglie da sola in quale lavoro parallelo eseguirlo.
 
 Facoltativi:
 

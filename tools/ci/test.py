@@ -68,6 +68,27 @@ def leggi():
             t["id"] = hashlib.sha1(nome.encode()).hexdigest()[:10]
             t["secondi"] = tempi.get(nome, SECONDI_NUOVO)
             test.append(t)
+    # i test delle squadre si trovano da soli: godot/tests/squadre/<squadra>/test_*.gd, senza nessun elenco. Le opzioni, se
+    # servono, in una riga del file: ## CI: {"fps": 0, "vulkan": true}
+    scritti = {t.get("file") for t in test}
+    for percorso in sorted(glob.glob(os.path.join(RADICE, "godot/tests/squadre/*/test_*.gd"))):
+        f = os.path.relpath(percorso, os.path.join(RADICE, "godot/tests"))
+        if f in scritti:
+            continue
+        righe = open(percorso, encoding="utf-8").read().splitlines()
+        t = {"file": f, "nome": f}
+        for r in righe[:40]:
+            if r.startswith("## CI:"):
+                try:
+                    t.update(json.loads(r[6:]))
+                except ValueError as e:
+                    errori.append(f"godot/tests/{f}: la riga «## CI:» non è JSON: {e}")
+        if set(t) - CHIAVI:
+            errori.append(f"godot/tests/{f}: chiavi sconosciute {sorted(set(t) - CHIAVI)}")
+        t["da"] = "godot/tests/" + f
+        t["id"] = hashlib.sha1(f.encode()).hexdigest()[:10]
+        t["secondi"] = tempi.get(t["nome"], SECONDI_NUOVO)
+        test.append(t)
     if errori:
         print("\n".join("::error::" + e if CI else e for e in errori))
         sys.exit(1)
@@ -161,7 +182,7 @@ def esegui_uno(t):
     righe = []
     if motivi:
         righe = [r.strip()[:300] for r in testo.splitlines()
-                 if re.search(r"FALLITO|^\s*FAIL|SCRIPT ERROR|Parse Error|ERROR: BUG|signal \d+|NUOVO |::error", r)][:12]
+                 if re.search(r"FALLITO|^\s*KO\s|^\s*FAIL|SCRIPT ERROR|Parse Error|ERROR: BUG|signal \d+|NUOVO |::error", r)][:12]
         print(f"{'::error::' if CI else ''}{t['nome'][:120]}: {'; '.join(motivi)}" + (f" ({t['da']})" if t["da"] else ""))
         for r in righe:
             print("    " + r)

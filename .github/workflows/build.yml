@@ -80,17 +80,21 @@ jobs:
           if [ "$DA_ZERO" = true ]; then bash tools/godot_importa.sh godot; else bash tools/importazione_pronta.sh; fi
           df -h / | tail -1
 
-      - name: Il pacchetto dell'importazione
-        run: bash tools/ci/pacchetto_importazione.sh fai /home/runner/importazione
+      - name: La cartella importata, per gli altri lavori
+        run: bash tools/ci/pacchetto_importazione.sh cartella /home/runner/cartella
 
       - uses: actions/upload-artifact@v4
         with:
-          name: importazione
-          path: /home/runner/importazione
+          name: cartella
+          path: /home/runner/cartella
           compression-level: 0
           retention-days: 1
 
-      # la stessa, col nome che cerca tools/importazione_pronta.sh (le macchine nuove e la CI degli altri branch)
+      # l'importazione da sola, che scaricano le macchine nuove e la CI degli altri branch (tools/importazione_pronta.sh)
+      - name: L'importazione pronta
+        if: github.ref == 'refs/heads/lavoro/stupore' || github.ref == 'refs/heads/main'
+        run: bash tools/ci/pacchetto_importazione.sh importazione /home/runner/importazione
+
       - uses: actions/upload-artifact@v4
         if: github.ref == 'refs/heads/lavoro/stupore' || github.ref == 'refs/heads/main'
         with:
@@ -121,15 +125,18 @@ jobs:
       matrix:
         gruppo: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
     steps:
-      - uses: actions/checkout@v4
+      - name: La cartella importata dal primo lavoro (senza checkout)
+        uses: actions/download-artifact@v4
         with:
-          filter: blob:none
-          sparse-checkout: |
-            godot
-            tools
-            docs/tecnico
-            docs/release
-            .github
+          name: cartella
+          path: /home/runner/pacchetto
+
+      - name: Estrae la cartella
+        run: |
+          cat /home/runner/pacchetto/commit.txt
+          zstd -d -q -c /home/runner/pacchetto/cartella.tar.zst | tar -xf -
+          rm /home/runner/pacchetto/cartella.tar.zst
+          df -h / | tail -1
 
       - name: Cache di Godot e dei template
         uses: actions/cache@v4
@@ -141,15 +148,6 @@ jobs:
 
       - name: Godot, i template e l'involucro
         run: bash tools/ci/prepara_godot.sh
-
-      - name: L'importazione fatta dal primo lavoro
-        uses: actions/download-artifact@v4
-        with:
-          name: importazione
-          path: /home/runner/importazione
-
-      - name: Estrae l'importazione
-        run: bash tools/ci/pacchetto_importazione.sh estrai /home/runner/importazione
 
       - name: Test, gruppo ${{ matrix.gruppo }}
         run: python3 tools/ci/test.py esegui --gruppo ${{ matrix.gruppo }}/$GRUPPI
@@ -193,15 +191,18 @@ jobs:
     env:
       V: ${{ needs.importa.outputs.versione }}
     steps:
-      - uses: actions/checkout@v4
+      - name: La cartella importata dal primo lavoro (senza checkout)
+        uses: actions/download-artifact@v4
         with:
-          filter: blob:none
-          sparse-checkout: |
-            godot
-            tools
-            docs/tecnico
-            docs/release
-            .github
+          name: cartella
+          path: /home/runner/pacchetto
+
+      - name: Estrae la cartella
+        run: |
+          cat /home/runner/pacchetto/commit.txt
+          zstd -d -q -c /home/runner/pacchetto/cartella.tar.zst | tar -xf -
+          rm /home/runner/pacchetto/cartella.tar.zst
+          df -h / | tail -1
 
       - name: Cache di Godot e dei template
         uses: actions/cache@v4
@@ -213,15 +214,6 @@ jobs:
 
       - name: Godot, i template e l'involucro
         run: bash tools/ci/prepara_godot.sh
-
-      - name: L'importazione fatta dal primo lavoro
-        uses: actions/download-artifact@v4
-        with:
-          name: importazione
-          path: /home/runner/importazione
-
-      - name: Estrae l'importazione
-        run: bash tools/ci/pacchetto_importazione.sh estrai /home/runner/importazione
 
       - name: Esporta ${{ matrix.pacchetto }}
         run: bash tools/ci/esporta.sh ${{ matrix.pacchetto }} "$V"
