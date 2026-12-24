@@ -179,7 +179,7 @@ def letto(C, cx, cy, lx, ly):
     C.scatola('pelle_legno', (x1 - 0.035, y0 - 0.04, 0.0), (x1 + 0.02, y1 + 0.04, 1.02), 0.012, lg)
     C.scatola('pelle_legno', (x1 - 0.050, y0 + 0.08, 0.52), (x1 - 0.030, y1 - 0.08, 0.93), 0.012, lg)
     # materasso, col lenzuolo: in mezzo, fra i due, una conca piccola ancora umida (G del colore)
-    C.scatola('stoffa_spugna', (x0 + 0.01, y0 + 0.01, 0.26), (x1 - 0.06, y1 - 0.01, 0.42), 0.04, (0, 0.05, 0, 0))
+    C.scatola('stoffa_spugna', (x0 + 0.01, y0 + 0.01, 0.26), (x1 - 0.06, y1 - 0.01, 0.405), 0.03, (0, 0.05, 0, 0))
     def conca(x, y):
         dx, dy = (x - (x1 - 0.86)) / 0.36, (y - cy - 0.02) / 0.135
         q = math.exp(-(dx * dx + dy * dy) ** 1.3)
@@ -228,8 +228,9 @@ def letto(C, cx, cy, lx, ly):
     def risvolto(s, t):
         x = x0 + LC - 0.17 + 0.18 * s
         p = coperta((x - (x0 - marg)) / (LC + marg), t)
-        return p + Vector((0, 0, 0.012 + 0.010 * math.sin(math.pi * s)))
-    C.griglia('stoffa_spugna', risvolto, 8, ny, lambda s, t: (s * 0.23, t * 2.0))
+        fuori = max(0, abs(p.y - cy) - (ly / 2 - 0.02)) * 0.5 + (0.010 if abs(p.y - cy) > ly / 2 else 0)
+        return p + Vector((0, math.copysign(fuori, p.y - cy), 0.012 + 0.010 * math.sin(math.pi * s)))
+    C.griglia('stoffa_spugna', risvolto, 8, ny, lambda s, t: (s * 0.23, t * 2.0), salta=lambda s, t: abs(t - 0.5) > 0.44)
     # due cuscini
     for yc in (ya, yb):
         def cusc(s, t, yc=yc, su=1):
@@ -294,6 +295,8 @@ def cabina(M):
     L.col_scatola((0, 9.64, 0), (0.54, y1, 0.85))
     C.oggetto()
 
+    K_ = K.Mucchio('cabina_applique'); K.applique(K_, W, 8.75, 1.88, True); K_.oggetto()
+
     # ---- i grandi: due corpi di spugna rimboccati fino al petto; le teste sono oggetti a parte (una si gira)
     # il corpo di Meshy è lungo z o y: lo si stende con la testa a est
     grandi(bx0, bx1, ya, yb)
@@ -329,11 +332,14 @@ def testa(nome, lungo, dove, giro=0.0, orient='letto'):
     if prima and nome != 'testa_lui':
         ob.data.materials[0] = prima
     lo, hi = _scatola(ob); h = hi.z - lo.z
-    _taglia(ob, lambda c: c.z > lo.z + h * 0.36)
+    _taglia(ob, lambda c: c.z > lo.z + h * 0.25)
+    ob.data.transform(Matrix.Rotation(R(-41), 4, 'Z'))       # il davanti liscio del modello è un po' di sbieco
     lo, hi = _scatola(ob); c = (lo + hi) / 2; k = lungo / (hi.z - lo.z)
     ob.data.transform(Matrix.Scale(k, 4) @ Matrix.Translation(-c))
     if orient == 'letto':        # cima verso +x, davanti verso l'alto
         ob.data.transform(Matrix(((0, 0, 1, 0), (0, 1, 0, 0), (-1, 0, 0, 0), (0, 0, 0, 1))))
+    else:                        # dritta, davanti verso -y
+        ob.data.transform(Matrix.Rotation(math.pi / 2, 4, 'Z'))
     ob.location = dove
     ob.rotation_euler = (giro, 0, 0)
     bpy.context.view_layer.update()
@@ -356,8 +362,8 @@ def grandi(bx0, bx1, ya, yb):
     collo = bx1 - 0.44
     corpo_a_letto('grande_lui', 'lui', collo, yb, 1.52, 0.62, 0.30, 0.445, bx0 + 0.62)
     corpo_a_letto('grande_lei', 'lei', collo, ya, 1.46, 0.52, 0.27, 0.445, bx0 + 0.62)
-    testa('testa_lui', 0.30, (bx1 - 0.315, yb, 0.655), R(3))
-    testa('testa_lei', 0.28, (bx1 - 0.325, ya, 0.645), R(-6))
+    testa('testa_lui', 0.37, (bx1 - 0.310, yb, 0.660), R(3))
+    testa('testa_lei', 0.35, (bx1 - 0.318, ya, 0.650), R(-6))
 
 
 # ------------------------------------------------------------------ la biancheria
@@ -403,11 +409,11 @@ def biancheria(M):
         for i, z in enumerate(quote):
             C.scatola('pelle_ferro_piatto', (a, yf, z - 0.018), (b, y_retro, z), 0.004, (0, 0.25, 0.4, 0))
             su = quote[i + 1] if i + 1 < len(quote) else 2.24
-            n = max(1, int((su - z - 0.05) / 0.053))
+            n = max(1, int((su - z - 0.06) / 0.0745))
             k = max(1, round((b - a - 0.05) / 0.335)); w = (b - a - 0.05) / k
             for j in range(k):
                 # le pile hanno tutte la riga azzurra alla stessa altezza: chi le ha fatte non sbaglia mai
-                K.pila(A, (a + 0.025 + w * (j + 0.5), yf + prof * 0.5, z), w * 0.955, prof * 0.90, n if i + 1 < len(quote) else min(n, 3), seme=seme, storta=0.0)
+                K.pila(A, (a + 0.025 + w * (j + 0.5), yf + prof * 0.5, z), w * 0.955, prof * 0.90, n if i + 1 < len(quote) else min(n, 3), seme=seme, storta=0.0025)
                 seme += 1
     scaffale(0.02, 1.18, 0.40, (0.16, 0.60, 1.04, 1.48, 1.90), y1)
     scaffale(2.22, 2.78, 0.30, (0.16, 0.60, 1.04, 1.48, 1.90), y1)
@@ -419,11 +425,13 @@ def biancheria(M):
         for y in (12.49, 12.85):
             C.cilindro('pelle_ferro_piatto', (x, y, 0), (x, y, 0.80), 0.018, 12, (0, 0.2, 0.4, 0))
     C.scatola('pelle_ferro_piatto', (1.24, 12.46, 0.24), (2.16, 12.88, 0.26), 0.004, (0, 0.2, 0.4, 0))
-    K.pila(A, (1.42, 12.67, 0.26), 0.30, 0.30, 6, seme=901); K.pila(A, (1.98, 12.67, 0.26), 0.30, 0.30, 4, seme=902)
+    K.pila(A, (1.42, 12.67, 0.26), 0.30, 0.30, 5, seme=901); K.pila(A, (1.98, 12.67, 0.26), 0.30, 0.30, 3, seme=902)
     K.pila(A, (1.335, 12.60, 0.84), 0.19, 0.26, 2, seme=903)
     L.col_scatola((0, 12.5, 0), (1.18, y1, 2.1)); L.col_scatola((1.18, 12.44, 0), (2.22, y1, 0.84)); L.col_scatola((2.22, 12.6, 0), (2.8, y1, 2.1))
     C.oggetto(); A.oggetto(angolo=60)
-    importa('figura_meta', 'figura_meta', 0.74, 'z', (1.74, 12.70, 0.84), 0)
+    fig = importa('figura_meta', 'figura_meta', 0.74, 'z', (1.74, 12.70, 0.84), 0)
+    _taglia(fig, lambda q: q.z < 0.74 * 0.735)           # la palla che aveva per testa: al suo posto quella di spugna annodata
+    testa('testa_figura', 0.30, (1.74, 12.71, 0.84 + 0.74 * 0.735 + 0.115), orient='su')
     return st
 
 

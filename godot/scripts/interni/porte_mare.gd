@@ -23,6 +23,8 @@ class Porta:
 	var est := false
 	var storta := false
 	var ordine := 0
+	var centro := Vector3.ZERO   # il centro del vano, nello spazio degli ambienti
+	var corpo: CollisionObject3D
 	var angolo := 0.0         # gradi, adesso
 	var chiusa := true
 
@@ -50,7 +52,8 @@ func prepara(radice: Node3D) -> void:
 		# dal cardine al bordo libero: aprendosi deve andare verso la cabina (est: +x, ovest: -x)
 		var braccio := p.riposo.basis * bb.get_center()
 		p.verso = signf(Vector3.UP.cross(braccio).x) * (1.0 if p.est else -1.0)
-		_corpo(p.nodo, bb)
+		p.centro = p.riposo * bb.get_center()
+		p.corpo = _corpo(p.nodo, bb)
 		porte.append(p)
 	porte.sort_custom(func(a: Porta, b: Porta) -> bool: return a.nodo.position.z > b.nodo.position.z)
 	for i in porte.size():
@@ -60,7 +63,7 @@ func prepara(radice: Node3D) -> void:
 	add_to_group(&"persist")
 
 
-func _corpo(n: Node3D, bb: AABB) -> void:
+func _corpo(n: Node3D, bb: AABB) -> CollisionObject3D:
 	var c := AnimatableBody3D.new()
 	c.name = "Corpo"
 	c.collision_layer = Layers.WORLD
@@ -73,6 +76,7 @@ func _corpo(n: Node3D, bb: AABB) -> void:
 	cs.position = bb.get_center()
 	c.add_child(cs)
 	n.add_child(c)
+	return c
 
 
 func _maniglia(p: Porta) -> void:
@@ -104,7 +108,15 @@ func spalanca() -> void:
 	stato = 2
 	if _usa:
 		_usa.enabled = false
+	_libera_vano()
 	_suona(porta_storta(), &"porta_aperta", -10.0, 1.15)
+
+
+## Spalancata contro il muro della cabina l'anta non deve stringere il vano (75 cm): lì non ferma più nessuno.
+func _libera_vano() -> void:
+	var p := porta_storta()
+	if p and p.corpo:
+		p.corpo.collision_layer = 0
 
 
 func _physics_process(delta: float) -> void:
@@ -159,7 +171,7 @@ func _guarda_storta(g: float, giocatore: Node3D) -> void:
 	# solo chi è nel corridoio delle cabine
 	if q.x > -0.2 or q.x < -1.75:
 		return
-	var avanti := p.riposo.origin.z - q.z       # quanto l'ha superata (verso nord, -z)
+	var avanti := p.centro.z - q.z       # quanto l'ha superata (verso nord, -z)
 	var d := absf(avanti)
 	if avanti > 1.5:
 		_oltre = true
@@ -191,3 +203,5 @@ func load_state(d: Dictionary) -> void:
 	var p := porta_storta()
 	if p and stato > 0:
 		p.angolo = STORTA if stato == 1 else SPALANCATA
+		if stato == 2:
+			_libera_vano()

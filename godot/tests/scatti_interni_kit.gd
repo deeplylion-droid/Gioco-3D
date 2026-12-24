@@ -15,6 +15,21 @@ const VISTE := {
 	"scafo_oblo": [10.9, 1.35, 1.62, 10.6, -0.25, 1.5],
 	"scafo_cancello": [9.2, 0.8, 1.62, 6.6, 3.2, 1.0],
 	"scafo_porta": [3.6, 1.3, 1.62, 0.0, 1.3, 1.25],
+	"cabine": [-0.95, 1.6, 1.62, -0.95, 12.9, 1.15],
+	"cabine_sud": [-0.95, 9.6, 1.62, -0.95, 0.6, 1.2],
+	"cabina": [0.25, 7.4, 1.62, 2.2, 9.2, 0.75],
+	"cabina_vicino": [1.0, 8.1, 1.62, 2.3, 9.2, 0.6],
+	"biancheria": [-0.6, 12.1, 1.62, 2.8, 12.2, 1.1],
+	"biancheria_tavolo": [1.0, 11.75, 1.62, 1.75, 12.7, 1.15],
+	"docce": [3.4, 11.9, 1.62, 7.9, 13.7, 1.3],
+	"spogliatoi": [6.2, 10.6, 1.62, 9.1, 3.0, 1.35],
+	"stanzino": [11.6, 8.5, 1.62, 15.1, 8.4, 1.25],
+	"lavapiedi": [9.7, 11.5, 1.62, 9.7, 16.4, 0.9],
+	"saracinesca": [9.7, 18.9, 1.0, 9.7, 20.6, 1.1],
+	"cigno": [1.4, 1.3, 1.62, 3.3, 1.3, 0.3],
+	"facce": [1.55, 9.0, 1.75, 2.35, 9.0, 0.6],
+	"lui_porta": [0.35, 7.6, 1.62, 2.45, 9.4, 0.65],
+	"targa": [-0.95, 3.1, 1.6, -1.7, 3.0, 1.5],
 	"unghiate": [15.2, 0.9, 1.62, 16.8, 2.6, 1.45],
 	"porta_vicina": [1.7, 1.1, 1.62, 0.0, 1.35, 1.15],
 	"oblo_vicino": [10.9, 0.85, 1.6, 10.6, -0.25, 1.5],
@@ -50,13 +65,18 @@ func _run() -> void:
 	if hud:
 		hud.visible = false
 	for z in azioni:
-		var kv := z.split("=")
-		level.callv(StringName(kv[0]), [str_to_var(kv[1])] if kv.size() > 1 else [])
+		# Nodo:metodo[:argomento] (il nodo cercato per nome sotto la scena)
+		var kv := z.split(":")
+		var chi := level.find_child(kv[0], true, false)
+		if chi:
+			chi.callv(StringName(kv[1]), [str_to_var(kv[2])] if kv.size() > 2 else [])
+		else:
+			push_error("scatti: non trovo %s" % kv[0])
 	# SOLO=Corridoio: le altre stanze non si disegnano (il ciclo corto delle prove); GI=0: senza VoxelGI
 	var solo := OS.get_environment("SOLO")
 	if solo != "":
 		for s in level.get_node(^"Ambienti").get_children():
-			(s as Node3D).visible = String(s.name) == solo
+			(s as Node3D).visible = String(s.name) in solo.split("+")
 	if OS.get_environment("GI") == "0":
 		for g in level.find_children("*", "VoxelGI", true, false):
 			(g as Node3D).visible = false

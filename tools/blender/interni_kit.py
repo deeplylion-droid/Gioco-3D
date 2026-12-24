@@ -787,6 +787,11 @@ def parete_carta(C, par, u0, u1, h, aperture, strappo, muffa, gonfio, seme, zc=N
         C.parete_scatola('pelle_legno', par, a, b, -spess, 0.0, za - 0.012, za, 0.0, (0, 0.3, 0, 0))
         if zc - (za + t) > 0.03:
             carta(C, par, a - t, b + t, za + t - 0.005, zc + 0.01, strappo, muffa, gonfio, seme=seme, mat=mat)
+    # il ferro dietro la carta: si vede dagli strappi
+    u = u0
+    for a, b, za in ap + [(u1, u1, 0)]:
+        C.griglia('pelle_ferro', lambda s, t, u=u, a=a: par.p(u + (a - u) * s, 0.001, 0.9 + (zc - 0.9) * t), max(1, round((a - u) / 0.3)), 4, lambda s, t, u=u, a=a: (u + (a - u) * s, 0.9 + (zc - 0.9) * t), (0.0, 0.3, 0.4, 0), gira=par.specchia())
+        u = b
     cornice(C, par, u0, u1, z=zc)
     C.griglia('pelle_ferro', lambda s, t: par.p(u0 + (u1 - u0) * s, 0.002, zc + (h - zc) * t), max(2, int(u1 - u0)), 1, lambda s, t: (u0 + (u1 - u0) * s, zc + (h - zc) * t), (0.4, 0.5, 0.4, 0), gira=par.specchia())
 
@@ -867,7 +872,7 @@ def sagoma(nome):
     return out
 
 
-def targa(K, par, u, z, nome, alto=0.17, sp=0.009, d=0.0):
+def targa(K, par, u, z, nome, alto=0.21, sp=0.009, d=0.0):
     """L'animale d'ottone al posto del numero della cabina."""
     from mathutils.geometry import tessellate_polygon
     for an in sagoma(nome):
@@ -890,7 +895,7 @@ def targa(K, par, u, z, nome, alto=0.17, sp=0.009, d=0.0):
         K.pezzo('pelle_ottone', q0 + q1 + q2, fs + tt, None, (0, 0.2, 0.15, 0))
 
 
-def porta_cabina(nome, par, a, b, za, animale, cardine_b=False, sp=0.038, rientro=0.16):
+def porta_cabina(nome, par, a, b, za, animale, cardine_b=False, sp=0.038, rientro=0.075):
     """L'anta di una cabina: mogano a due specchiature, l'animale d'ottone, la maniglia a leva, lo zoccolo d'ottone.
     Origine sul cardine, in fondo alla mazzetta: si apre verso la cabina."""
     K = Mucchio(nome)
@@ -926,11 +931,11 @@ def asciugamano_piegato(K, c, w, p, h, ang=0.0, seme=0, mat='stoffa_spugna'):
     for i in range(n):
         for k in range(7):
             a = -math.pi / 2 + math.pi * k / 6
-            q.append((-p / 2 - math.cos(a) * hh * 0.42 + hh * 0.42 + r.uniform(-0.001, 0.001), hh * (i + 0.5) + math.sin(a) * hh * 0.5))
+            q.append((-p / 2 - math.cos(a) * hh * 0.55 + hh * 0.55 + r.uniform(-0.001, 0.001), hh * (i + 0.5) + math.sin(a) * hh * 0.5))
     q += [(p / 2, h - 0.004), (p / 2, 0.004)]
     m = len(q)
     M = Matrix.Translation(c) @ Matrix.Rotation(ang, 4, 'Z')
-    xs = [-w / 2, -w / 2 + 0.008, -w * 0.36, -w * 0.30, -w * 0.29, 0.0, w * 0.29, w * 0.30, w * 0.36, w / 2 - 0.008, w / 2]
+    xs = [-w / 2, -w / 2 + 0.010, -w * 0.335, -w * 0.33, -w * 0.285, -w * 0.28, 0.0, w * 0.28, w * 0.285, w * 0.33, w * 0.335, w / 2 - 0.010, w / 2]
     vs, uv, co = [], [], []
     gonf = r.uniform(0.002, 0.007)
     s = [0.0]
@@ -942,7 +947,8 @@ def asciugamano_piegato(K, c, w, p, h, ang=0.0, seme=0, mat='stoffa_spugna'):
             f = 0.93 if bordo else 1.0
             zz = h / 2 + (z - h / 2) * f + (gonf * math.cos(math.pi * x / w) if z > h * 0.7 else 0)
             vs.append(M @ Vector((x, y * (0.985 if bordo else 1.0), zz))); uv.append((x + seme * 0.37, s[j]))
-            co.append((1.0 if i in (3, 7) or i in (4, 6) and False else 0.0, 0, 0, 0))
+            solco = 1.0 if j < 21 and j % 7 in (0, 6) else (0.25 if j < 21 and j % 7 in (1, 5) else 0.0)
+            co.append((1.0 if i in (3, 4, 8, 9) else 0.0, 0, solco, 0))
     fs = []
     for i in range(len(xs) - 1):
         for j in range(m):
@@ -955,7 +961,7 @@ def asciugamano_piegato(K, c, w, p, h, ang=0.0, seme=0, mat='stoffa_spugna'):
         K.pezzo(mat, [vs[i * m + j] for j in range(m)], [list(range(m))[::(-1 if gira else 1)]], [(q_[0], q_[1]) for q_ in q], (0, 0, 0, 0))
 
 
-def pila(K, c, w, p, n, h=0.052, seme=0, storta=0.0):
+def pila(K, c, w, p, n, h=0.074, seme=0, storta=0.0):
     r = random.Random(seme); z = 0.0
     for i in range(n):
         hh = h * r.uniform(0.94, 1.06)

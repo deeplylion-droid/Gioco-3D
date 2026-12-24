@@ -3,7 +3,7 @@ shader_type spatial;
 // Colore dei vertici: R la riga, G umido.
 #include "res://addons/grafica/interni/pelle_comune.gdshaderinc"
 
-uniform vec3 colore : source_color = vec3(0.80, 0.78, 0.72);
+uniform vec3 colore : source_color = vec3(0.66, 0.645, 0.60);
 uniform vec3 riga : source_color = vec3(0.25, 0.45, 0.62);
 uniform float riccio = 1.0;
 uniform bool disegno = false;      // la coperta: una conchiglia grande tono su tono
@@ -16,17 +16,21 @@ void vertex() {
 
 void fragment() {
 	vec2 q = UV;
-	float a = rum(q * 13.0);
-	float b = rum(q * 41.0 + 0.3);
+	// i riccioli: grumi di 6 mm e fili di 2 mm
+	float a = vrum(q * 165.0) * 0.6 + rum2(q * 2.3) * 0.4;
+	float b = vrum(q * 480.0 + 3.7);
 	float vicino = 1.0 - smoothstep(1.5, 5.0, length(VERTEX));
-	vec3 alb = colore * mix(0.86, 1.04, rum2(q * 1.3 + pz.xz * 0.7)) * mix(1.0, mix(0.72, 1.08, b), vicino);
+	vec3 alb = colore * mix(0.86, 1.04, rum2(q * 1.3 + pz.xz * 0.7)) * mix(1.0, mix(0.88, 1.03, b), vicino);
 	if (disegno) {
 		alb *= mix(1.0, 1.55, texture(goffratura, q * 1.9).b);
 	}
 	alb = mix(alb, riga * mix(0.8, 1.1, b), smoothstep(0.35, 0.65, COLOR.r));
-	float um = smoothstep(0.25, 0.75, COLOR.g + (a - 0.5) * 0.35);
-	alb *= mix(1.0, 0.52, um);
-	NORMAL = rilievo(NORMAL, VERTEX, (a * 0.0022 + b * 0.0016) * riccio);
+	float um = smoothstep(0.25, 0.75, COLOR.g + (a - 0.5) * 0.16);
+	alb *= mix(1.0, 0.68, um);
+	NORMAL = rilievo(NORMAL, VERTEX, (a * 0.0016 + b * 0.0010) * riccio * vicino);
+	alb *= 1.0 - 0.72 * COLOR.b;       // il solco fra una piega e l'altra
+	AO = 1.0 - 0.8 * COLOR.b;
+	AO_LIGHT_AFFECT = 0.5;
 	ALBEDO = alb;
 	ROUGHNESS = mix(1.0, 0.62, um);
 	SPECULAR = 0.2;

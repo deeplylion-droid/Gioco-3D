@@ -22,6 +22,14 @@ float hash21(vec2 p) {
 	return fract(p.x * p.y);
 }
 
+// rumore fine calcolato: da vicino la texture compressa mostra i suoi quadretti, questo no
+float vrum(vec2 p) {
+	vec2 i = floor(p);
+	vec2 f = fract(p);
+	f = f * f * (3.0 - 2.0 * f);
+	return mix(mix(hash21(i), hash21(i + vec2(1.0, 0.0)), f.x), mix(hash21(i + vec2(0.0, 1.0)), hash21(i + vec2(1.0, 1.0)), f.x), f.y);
+}
+
 // quanto il punto è sotto la vecchia linea: 1 sotto, 0 sopra, col bordo frastagliato
 float sotto_linea(vec3 p, out float distanza) {
 	distanza = p.y - (linea_mare.x + linea_mare.y * p.x) - (rum(vec2(p.x - p.z, 0.3) * 0.7) - 0.5) * 0.05;

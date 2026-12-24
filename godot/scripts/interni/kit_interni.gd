@@ -14,16 +14,16 @@ const PELLI := {
 	"pelle_ferro": ["pelle_ferro", {"scrostato": 0.42}],
 	"pelle_ferro_piatto": ["pelle_ferro", {"scrostato": 0.36, "vernice": Color(0.47, 0.50, 0.43)}],
 	"pelle_cornice": ["pelle_ferro", {"scrostato": 0.34, "vernice": Color(0.60, 0.55, 0.44), "vernice_sotto": Color(0.30, 0.24, 0.17), "minio": Color(0.26, 0.19, 0.12), "bagnato": 0.1, "linea": false}],
-	"pelle_ottone": ["pelle_ferro", {"scrostato": 0.16, "vernice": Color(0.78, 0.55, 0.24), "vernice_sotto": Color(0.20, 0.17, 0.10), "minio": Color(0.10, 0.20, 0.15), "lucido": 0.24, "metallo": 1.0, "bagnato": 0.3}],
+	"pelle_ottone": ["pelle_ferro", {"scrostato": 0.16, "vernice": Color(0.78, 0.55, 0.24), "vernice_sotto": Color(0.20, 0.17, 0.10), "minio": Color(0.10, 0.20, 0.15), "lucido": 0.36, "metallo": 1.0, "bagnato": 0.3}],
 	"pelle_rosso": ["pelle_ferro", {"scrostato": 0.36, "vernice": Color(0.42, 0.035, 0.022), "vernice_sotto": Color(0.22, 0.03, 0.02), "lucido": 0.30}],
 	# le tre unghiate dello squalo, fra x 16 e 17,5: metri lungo il muro e in altezza
 	"pelle_carta": ["pelle_carta", {"unghia": [Vector4(16.02, 1.98, 17.10, 1.50), Vector4(16.20, 1.83, 17.34, 1.33), Vector4(16.46, 1.70, 17.46, 1.20)]}],
 	# nelle cabine la stessa carta, più scaldata dalla lampada: ambra
 	"pelle_carta_cabine": ["pelle_carta", {"ingiallita": 0.95}],
-	"pelle_soffitto": ["pelle_ferro", {"scrostato": 0.20, "vernice": Color(0.62, 0.58, 0.48), "vernice_sotto": Color(0.36, 0.28, 0.17), "minio": Color(0.24, 0.15, 0.08), "bagnato": 0.55, "lucido": 0.45, "linea": false}],
+	"pelle_soffitto": ["pelle_ferro", {"scrostato": 0.20, "vernice": Color(0.62, 0.58, 0.48), "vernice_sotto": Color(0.36, 0.28, 0.17), "minio": Color(0.24, 0.15, 0.08), "bagnato": 0.22, "lucido": 0.5, "linea": false}],
 	"pelle_moquette": ["pelle_moquette", {}],
 	"stoffa_spugna": ["pelle_stoffa", {}],
-	"stoffa_coperta": ["pelle_stoffa", {"colore": Color(0.075, 0.150, 0.165), "riccio": 0.5, "disegno": true}],
+	"stoffa_coperta": ["pelle_stoffa", {"colore": Color(0.14, 0.27, 0.30), "riccio": 0.5, "disegno": true}],
 	"pelle_legno": ["pelle_legno", {}],
 	"oblo_mare": ["oblo_mare", {"luce": 0.42}],
 }
@@ -198,7 +198,8 @@ static func accendi(interni: Node3D) -> void:
 static func _cabine(interni: Node3D) -> void:
 	if interni.find_child("cabine_corridoio", true, false) == null:
 		return
-	for l in [["LuceCabineA", Vector3(-1.47, 1.97, -4.2), 2.6, 4.6], ["LuceCabineB", Vector3(-0.43, 1.97, -11.05), 1.7, 3.6]]:
+	for l in [["LuceCabineA", Vector3(-1.40, 1.98, -4.2), 6.0, 6.0], ["LuceCabineB", Vector3(-0.50, 1.98, -11.05), 4.0, 5.0],
+			["LuceCabinaGrandi", Vector3(0.24, 1.96, -8.75), 2.6, 4.5]]:
 		var c := LuceConchiglia.new()
 		c.name = l[0]
 		c.piena = l[2]
@@ -208,7 +209,7 @@ static func _cabine(interni: Node3D) -> void:
 	var comodino := OmniLight3D.new()
 	comodino.name = "LuceComodino"
 	comodino.light_color = Color(1.0, 0.62, 0.30)
-	comodino.light_energy = 3.4
+	comodino.light_energy = 4.5
 	comodino.omni_range = 5.0
 	comodino.omni_attenuation = 1.2
 	comodino.light_size = 0.09
@@ -219,11 +220,11 @@ static func _cabine(interni: Node3D) -> void:
 	# (il paralume non deve spegnere la sua lampada)
 	var letto := interni.find_child("cabina_grandi", true, false) as GeometryInstance3D
 	if letto:
-		comodino.position.y = 0.99
+		comodino.position.y = 1.02
 	var latte := SpotLight3D.new()
 	latte.name = "LuceLatte"
 	latte.light_color = Color(0.80, 0.92, 1.0)
-	latte.light_energy = 11.0
+	latte.light_energy = 7.0
 	latte.spot_range = 7.0
 	latte.spot_angle = 34.0
 	latte.spot_angle_attenuation = 0.6
@@ -269,11 +270,12 @@ static func _facce(ambienti: Node3D) -> void:
 		var d := Decal.new()
 		d.name = "Faccia"
 		d.texture_albedo = load(file)
-		d.size = Vector3(0.21, 0.16, 0.21)
+		d.size = Vector3(0.215, 0.18, 0.215)
 		d.upper_fade = 0.0
 		d.lower_fade = 0.0
 		d.normal_fade = 0.15
 		t.add_child(d)
 		# la decal proietta lungo il suo -Y: sul davanti della testa, che nel letto guarda in su; la cima del disegno verso +x
 		d.global_basis = t.global_basis * Basis(Vector3(0, 0, 1), Vector3(0, 1, 0), Vector3(-1, 0, 0))
-		d.position = Vector3(0, 0.08, 0)
+		# (un po' verso la fronte: il centro della testa comprende il nodo del collo)
+		d.position = Vector3(0.028, 0.09, 0)
