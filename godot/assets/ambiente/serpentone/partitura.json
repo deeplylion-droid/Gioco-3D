@@ -34,7 +34,7 @@
   ]},
   {"nome": "G4", "tubo": "ins_A_tubo_3", "v0": 6.0, "sipario": 5.0, "uscita": 3.0, "colori": [[0.95, 0.42, 0.06], [0.8, 0.1, 0.05]], "tratti": [
    {"nome": "via", "metri": 8, "giro": 0, "pendenza": 14, "corrente": 8, "attrito": 0.35, "corda": 9},
-   {"nome": "spirale", "riparte": true, "metri": 90, "giro": 720, "pendenza": 8, "corrente": 13, "attrito": 0.45, "corda": 6, "evento": "spirale"},
+   {"nome": "spirale", "riparte": true, "metri": 90, "giro": 720, "pendenza": 8, "corrente": 13, "attrito": 0.45, "corda": 6, "evento": "spirale", "colori": [[0.8, 0.78, 0.68], [0.8, 0.1, 0.05]], "lampada_b": [0.18, 0.5, 1.0]},
    {"nome": "muore", "metri": 16, "giro": 20, "pendenza": 1.5, "corrente": 4.5, "attrito": 1.5, "corda": 12, "evento": "muore", "fuori": 0.12, "acqua": 0.6, "colori": [[0.8, 0.78, 0.68], [0.16, 0.58, 0.60]]},
    {"nome": "nero", "riparte": true, "metri": 24, "giro": -15, "pendenza": 1.5, "corrente": 4.0, "attrito": 1.5, "corda": 99, "evento": "nero", "fuori": 0.0, "acqua": 0.45, "colori": [[0.8, 0.78, 0.68], [0.16, 0.58, 0.60]]},
    {"nome": "braccia", "metri": 36, "giro": 0, "pendenza": 3, "corrente": 4.0, "attrito": 1.5, "corda": 99, "evento": "braccia", "fuori": 0.0, "acqua": 0.45, "colori": [[0.8, 0.78, 0.68], [0.16, 0.58, 0.60]]},
