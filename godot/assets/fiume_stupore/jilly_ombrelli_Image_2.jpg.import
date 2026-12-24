@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cjbx8nvt27ixl"
-path="res://.godot/imported/jilly_ombrelli_Image_2.jpg-6fc7a6fbf401f310bbc77c3e9a189cd4.ctex"
+path.s3tc="res://.godot/imported/jilly_ombrelli_Image_2.jpg-6fc7a6fbf401f310bbc77c3e9a189cd4.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "a60f4d612a413a3972db59ce31e9e2f8"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/fiume_stupore/jilly_ombrelli_Image_2.jpg"
-dest_files=["res://.godot/imported/jilly_ombrelli_Image_2.jpg-6fc7a6fbf401f310bbc77c3e9a189cd4.ctex"]
+dest_files=["res://.godot/imported/jilly_ombrelli_Image_2.jpg-6fc7a6fbf401f310bbc77c3e9a189cd4.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0
@@ -40,4 +41,4 @@ process/normal_map_invert_y=false
 process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
 process/size_limit=0
-detect_3d/compress_to=1
+detect_3d/compress_to=0

@@ -1,0 +1,12 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://addons/grafica/interni/telo_cade.gdshader" id="1_y035l"]
+
+[resource]
+resource_name = "campione"
+render_priority = 0
+shader = ExtResource("1_y035l")
+shader_parameter/cade = null
+shader_parameter/alto = null
+shader_parameter/suolo = null
+shader_parameter/verso = null

@@ -152,9 +152,13 @@ func _interni() -> void:
 		p.partito.connect(func():
 			for n in neon:
 				while is_instance_valid(n) and Vista.vede(n):
+					if not is_inside_tree():
+						return
 					await get_tree().create_timer(0.2, false).timeout
 				if is_instance_valid(n):
 					n.call(&"spegni")
+				if not is_inside_tree():
+					return
 				await get_tree().create_timer(2.4, false).timeout)
 
 
@@ -264,6 +268,8 @@ func _sala() -> void:
 			for k in 2:
 				corpo.call(&"add_impulse", acqua.global_position, 1.3, 0.035)
 				Audio.suona(&"bagnato_a_terra", acqua.global_position, -4.0, 0.6)
+				if not is_inside_tree():
+					return
 				await get_tree().create_timer(3.6, false).timeout)
 	# 16. il lampione della vasca esita: solo prima che lei si giri
 	var sfarf := sala.get_node_or_null(^"Vasca/Sfarfallio")
@@ -363,6 +369,8 @@ func _tecnici() -> void:
 		var da := g.global_position.z - avanti * 7.0
 		for k in 5:
 			Audio.suona(&"zampette_condotto", Vector3(0.6, g.global_position.y + 3.0, da + avanti * k * 3.4), 2.0 - absf(k - 2) * 1.5)
+			if not is_inside_tree():
+				return
 			await get_tree().create_timer(0.62, false).timeout)
 	# 19. cerchi e bolle nella vasca nera, che smettono quando guardi
 	var acqua := tec.find_child("AcquaVascaRaccolta", true, false) as Node3D
@@ -379,6 +387,8 @@ func _tecnici() -> void:
 				if Vista.guarda(qui, 22.0) or not is_instance_valid(corpo):
 					break
 				corpo.call(&"add_impulse", qui + Vector3(randf_range(-0.15, 0.15), 0.0, randf_range(-0.15, 0.15)), 0.16, 0.05)
+				if not is_inside_tree():
+					return
 				await get_tree().create_timer(0.25, false).timeout
 			Audio.dissolvi(s, 0.15))
 

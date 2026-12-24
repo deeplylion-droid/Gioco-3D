@@ -80,3 +80,15 @@ file = "test_ti_cerca.gd"
 [[test]]
 nome = "La regia dei bambini (doccia, tubi)"
 file = "test_regia_bambini.gd"
+
+[[test]]
+nome = "Le cabine: la strada nuova degli interni a piedi"
+file = "test_cabine.gd"
+
+[[test]]
+nome = "Le docce che suonano"
+file = "test_docce_note.gd"
+
+[[test]]
+nome = "Quanto dura il giro in barca"
+file = "test_tempo_fiume.gd"

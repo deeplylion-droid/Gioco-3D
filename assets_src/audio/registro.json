@@ -3019,6 +3019,16 @@
   "lufs": -38.0,
   "lufs_max": -35.5
  },
+ "effetti/tubo_colpo": {
+  "file": "res://audio/effetti/tubo_colpo.ogg",
+  "canali": 1,
+  "durata": 2.2,
+  "loop": false,
+  "fonte": "sintesi",
+  "nota": "qualcuno batte sul tubo, dall altra parte",
+  "lufs": -35.9,
+  "lufs_max": -23.0
+ },
  "effetti/turbina_bloccata": {
   "file": "res://audio/effetti/turbina_bloccata.ogg",
   "canali": 1,
@@ -7439,6 +7449,16 @@
   "lufs": -19.3,
   "lufs_max": -17.0
  },
+ "lei/lei_finisce_la_sigla": {
+  "file": "res://audio/lei/lei_finisce_la_sigla.ogg",
+  "canali": 2,
+  "durata": 8.6,
+  "loop": false,
+  "fonte": "sintesi",
+  "nota": "",
+  "lufs": -22.0,
+  "lufs_max": -15.9
+ },
  "lei/lei_firma_lontano_01": {
   "file": "res://audio/lei/lei_firma_lontano_01.ogg",
   "canali": 1,
@@ -9369,6 +9389,36 @@
   "lufs": -18.0,
   "lufs_max": -9.7
  },
+ "tecnici/banco_lampade_01": {
+  "file": "res://audio/tecnici/banco_lampade_01.ogg",
+  "canali": 2,
+  "durata": 0.9,
+  "loop": false,
+  "fonte": "sintesi",
+  "nota": "",
+  "lufs": -26.6,
+  "lufs_max": -15.3
+ },
+ "tecnici/banco_lampade_02": {
+  "file": "res://audio/tecnici/banco_lampade_02.ogg",
+  "canali": 2,
+  "durata": 0.9,
+  "loop": false,
+  "fonte": "sintesi",
+  "nota": "",
+  "lufs": -27.0,
+  "lufs_max": -15.7
+ },
+ "tecnici/banco_lampade_03": {
+  "file": "res://audio/tecnici/banco_lampade_03.ogg",
+  "canali": 2,
+  "durata": 0.9,
+  "loop": false,
+  "fonte": "sintesi",
+  "nota": "",
+  "lufs": -26.0,
+  "lufs_max": -15.0
+ },
  "tecnici/cancello_stagno_apre_01": {
   "file": "res://audio/tecnici/cancello_stagno_apre_01.ogg",
   "canali": 1,
@@ -9399,6 +9449,16 @@
   "lufs": -19.5,
   "lufs_max": -15.0
  },
+ "tecnici/corrente_taglio": {
+  "file": "res://audio/tecnici/corrente_taglio.ogg",
+  "canali": 1,
+  "durata": 0.34,
+  "loop": false,
+  "fonte": "sintesi",
+  "nota": "",
+  "lufs": null,
+  "lufs_max": -18.1
+ },
  "tecnici/crt_neve_loop": {
   "file": "res://audio/tecnici/crt_neve_loop.ogg",
   "canali": 1,
@@ -9408,6 +9468,26 @@
   "nota": "la neve di un televisore senza segnale: si sente anche col ruggito delle pompe",
   "lufs": -22.0,
   "lufs_max": -20.8
+ },
+ "tecnici/cuore_cuore": {
+  "file": "res://audio/tecnici/cuore_cuore.ogg",
+  "canali": 1,
+  "durata": 0.62,
+  "loop": false,
+  "fonte": "sintesi",
+  "nota": "",
+  "lufs": -26.5,
+  "lufs_max": -19.0
+ },
+ "tecnici/cuore_goccia": {
+  "file": "res://audio/tecnici/cuore_goccia.ogg",
+  "canali": 1,
+  "durata": 0.62,
+  "loop": false,
+  "fonte": "sintesi",
+  "nota": "",
+  "lufs": -26.3,
+  "lufs_max": -19.0
  },
  "tecnici/cuore_pompa": {
   "file": "res://audio/tecnici/cuore_pompa.ogg",
@@ -9419,6 +9499,26 @@
   "lufs": null,
   "lufs_max": -16.0
  },
+ "tecnici/cuore_sole": {
+  "file": "res://audio/tecnici/cuore_sole.ogg",
+  "canali": 1,
+  "durata": 0.62,
+  "loop": false,
+  "fonte": "sintesi",
+  "nota": "",
+  "lufs": -26.6,
+  "lufs_max": -19.0
+ },
+ "tecnici/cuore_ultimo": {
+  "file": "res://audio/tecnici/cuore_ultimo.ogg",
+  "canali": 2,
+  "durata": 2.6,
+  "loop": false,
+  "fonte": "sintesi",
+  "nota": "",
+  "lufs": -20.7,
+  "lufs_max": -15.0
+ },
  "tecnici/maniglione_bloccato": {
   "file": "res://audio/tecnici/maniglione_bloccato.ogg",
   "canali": 1,
@@ -9429,6 +9529,26 @@
   "lufs": -24.2,
   "lufs_max": -17.4
  },
+ "tecnici/orecchio_fischio": {
+  "file": "res://audio/tecnici/orecchio_fischio.ogg",
+  "canali": 1,
+  "durata": 3.6,
+  "loop": false,
+  "fonte": "sintesi",
+  "nota": "",
+  "lufs": -38.0,
+  "lufs_max": -33.3
+ },
+ "tecnici/paperella_colpetti": {
+  "file": "res://audio/tecnici/paperella_colpetti.ogg",
+  "canali": 2,
+  "durata": 2.2,
+  "loop": false,
+  "fonte": "sintesi",
+  "nota": "",
+  "lufs": -27.3,
+  "lufs_max": -20.0
+ },
  "tecnici/paratia_scende_loop": {
   "file": "res://audio/tecnici/paratia_scende_loop.ogg",
   "canali": 1,
@@ -9438,6 +9558,36 @@
   "nota": "",
   "lufs": -19.0,
   "lufs_max": -17.2
+ },
+ "tecnici/passetti_gomma": {
+  "file": "res://audio/tecnici/passetti_gomma.ogg",
+  "canali": 2,
+  "durata": 2.6,
+  "loop": false,
+  "fonte": "sintesi",
+  "nota": "",
+  "lufs": -24.9,
+  "lufs_max": -20.0
+ },
+ "tecnici/passo_griglia_01": {
+  "file": "res://audio/tecnici/passo_griglia_01.ogg",
+  "canali": 2,
+  "durata": 2.2,
+  "loop": false,
+  "fonte": "sintesi",
+  "nota": "",
+  "lufs": -25.1,
+  "lufs_max": -17.0
+ },
+ "tecnici/passo_griglia_02": {
+  "file": "res://audio/tecnici/passo_griglia_02.ogg",
+  "canali": 2,
+  "durata": 2.2,
+  "loop": false,
+  "fonte": "sintesi",
+  "nota": "",
+  "lufs": -25.5,
+  "lufs_max": -17.0
  },
  "tecnici/plastica_piega_lontano": {
   "file": "res://audio/tecnici/plastica_piega_lontano.ogg",
@@ -9648,15 +9798,5 @@
   "nota": "",
   "lufs": -25.5,
   "lufs_max": -20.0
- },
- "effetti/tubo_colpo": {
-  "file": "res://audio/effetti/tubo_colpo.ogg",
-  "canali": 1,
-  "durata": 2.2,
-  "loop": false,
-  "fonte": "sintesi",
-  "nota": "qualcuno batte sul tubo, dall altra parte",
-  "lufs": -35.9,
-  "lufs_max": -23.0
  }
 }

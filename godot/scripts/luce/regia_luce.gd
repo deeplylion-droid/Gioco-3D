@@ -157,7 +157,7 @@ func imposta_fattore(nome: StringName, valore: float) -> void:
 
 ## Il guadagno della scheda di adesso per un ruolo (lo legge VarianteLuci quando disegna).
 func guadagno(quale_ruolo: StringName) -> float:
-	return _scheda_ora.guadagno(quale_ruolo) if _scheda_ora else 1.0
+	return ContiScheda.guadagno(_scheda_ora, quale_ruolo) if _scheda_ora else 1.0
 
 
 # --- Luci --------------------------------------------------------------------------------------
@@ -396,7 +396,7 @@ func _process(delta: float) -> void:
 	if _k < 1.0:
 		_k = minf(_k + delta / maxf(_durata, 0.001), 1.0)
 		if _verso:
-			_ora.mischia(_da, _verso, smoothstep(0.0, 1.0, _k))
+			ContiScheda.mischia(_ora, _da, _verso, smoothstep(0.0, 1.0, _k))
 	elif _via:
 		_rimetti_tutto()
 		_scheda_ora = null
@@ -404,12 +404,12 @@ func _process(delta: float) -> void:
 		_via = false
 		return
 	else:
-		_ora.copia(_verso)
+		ContiScheda.copia(_ora, _verso)
 	_scheda_ora = _ora
 	var z := _zona_di(pos) if _fissa == null else null
 	var lei: SchedaLuce = z.scheda(&"lei") if z else null
 	if lei and LuceDiLei.vicinanza > 0.0:
-		_con_lei.mischia(_ora, lei, LuceDiLei.vicinanza * LuceDiLei.vicinanza)
+		ContiScheda.mischia(_con_lei, _ora, lei, LuceDiLei.vicinanza * LuceDiLei.vicinanza)
 		_scheda_ora = _con_lei
 	_scrivi(env, _attributi(cam), _scheda_ora)
 
@@ -436,12 +436,12 @@ func _scegli(pos: Vector3, env: Environment, salto: bool) -> void:
 		_via = true
 	elif nuova != _verso:
 		if _scheda_ora == null:
-			_ora.copia(_base_di(env))
+			ContiScheda.copia(_ora, _base_di(env))
 			_scheda_ora = _ora
 		_via = false
 		var d := _durata_chiesta
 		if d < 0.0:
-			d = SFUMA_BUIO if nuova.peso() < _ora.peso() else SFUMA
+			d = SFUMA_BUIO if ContiScheda.peso(nuova) < ContiScheda.peso(_ora) else SFUMA
 			if st == &"festa":
 				d = 0.05
 		_parti(nuova, 0.0 if salto else d)
@@ -451,7 +451,7 @@ func _scegli(pos: Vector3, env: Environment, salto: bool) -> void:
 
 
 func _parti(verso: SchedaLuce, durata: float) -> void:
-	_da.copia(_ora)
+	ContiScheda.copia(_da, _ora)
 	_verso = verso
 	_durata = durata
 	_k = 0.0

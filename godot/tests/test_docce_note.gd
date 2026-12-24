@@ -99,7 +99,7 @@ func _specchio() -> void:
 	check(s != null, "c'è")
 	if s == null:
 		return
-	p.teleport(Vector3(9.0, 0, -4.05), PI, 0.0)
+	p.teleport(Vector3(8.6, 0, -4.05), PI, 0.0)
 	await _frames(5)
 	p.look_at_point(s.global_position)
 	await _frames(4)

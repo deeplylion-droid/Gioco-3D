@@ -127,11 +127,14 @@ func _run() -> void:
 		await get_tree().physics_frame
 		if acqua.fase == AcquaDiLei.Fase.ESCE or acqua.fase == AcquaDiLei.Fase.SU:
 			uscita = true
+		if uscita:
+			# (dal 24 dicembre chi sta fermo al buio non lo trova, lo prova test_lei_sente: qui batte i piedi)
+			SensoDiLei.tieni(&"corsa", bordo, 0.9)
 		if GameState.is_dying:
 			presa = true
 			break
 	check(uscita, "la luce passa sotto il punto vicino al bordo: lei esce dalla vasca grande")
-	check(presa and GameState.last_death_cause == &"medusa", "e prende il giocatore rimasto sul bordo")
+	check(presa and GameState.last_death_cause == &"medusa", "e prende il giocatore rimasto sul bordo che si fa sentire")
 	if presa:
 		# la ripartenza: la sala si ricarica
 		for i in 60 * 30:
