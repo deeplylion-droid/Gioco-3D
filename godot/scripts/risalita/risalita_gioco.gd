@@ -101,6 +101,8 @@ const ARREDO_CORRIDOIO := preload("res://assets/ambienti_tecnici/corridoio_fiume
 var fiume: Node3D
 var infermeria: Node3D
 var pozze: Node3D
+## Le quinte dello show, dietro la porta degli artisti.
+var quinte: ZonaQuinte
 ## Vero mentre la stanza delle pozze, costruita subito, si disegna fuori vista con lei in posa.
 var riscaldo_pozze := false
 var _in_caricamento := false
@@ -423,7 +425,18 @@ func _scala_di_servizio() -> void:
 	_corridoio(Vector3(x, 0.0, z0), Vector3(xe, 0.0, c0), 2.6, "ne")
 	_muro(Vector3(0.2, 2.6, c0 - z1), Vector3(x - 0.1, 1.3, (z1 + c0) * 0.5), 0.0)
 	# il corridoio in piano fino a C3: chiuso a ovest e a sud; a nord il muro con l'oblò comincia dopo l'angolo
-	_corridoio(Vector3(x, 0.0, c0), Vector3(PORTA_C3.x - 0.15, 0.0, c1), 2.6, "so")
+	_corridoio(Vector3(x, 0.0, c0), Vector3(PORTA_C3.x - 0.15, 0.0, c1), 2.6, "o")
+	# il muro sud, col vano della porta degli artisti (le quinte dello show, scripts/show_quinte/zona_quinte.gd): dopo l'oblò
+	var pa := ZonaQuinte.PORTA.x
+	var s1 := PORTA_C3.x + 0.05
+	_muro(Vector3(pa - 0.525 - (x - 0.2), 2.6, 0.2), Vector3((pa - 0.525 + x - 0.2) * 0.5, 1.3, c1 + 0.1), 0.0)
+	_muro(Vector3(s1 - pa - 0.525, 2.6, 0.2), Vector3((s1 + pa + 0.525) * 0.5, 1.3, c1 + 0.1), 0.0)
+	_muro(Vector3(1.05, 0.5, 0.2), Vector3(pa, 2.35, c1 + 0.1), 0.0)
+	_box(Vector3(1.05, 0.2, 0.2), Vector3(pa, -0.1, c1 + 0.1), _mat_pav)
+	_box(Vector3(s1 - x + 0.2, 0.2, 0.2), Vector3((s1 + x - 0.2) * 0.5, 2.7, c1 + 0.1), _mat_cemento)
+	quinte = ZonaQuinte.new()
+	quinte.name = "ZonaQuinte"
+	add_child(quinte)
 	var n0 := xe + 0.2
 	var n1 := PORTA_C3.x - 0.15 + 0.2
 	_muro(Vector3(n1 - n0, 2.6, 0.2), Vector3((n0 + n1) * 0.5, 1.3, c0 - 0.1), 0.0, [OBLO_SERVIZIO, ObloLei.PIASTRA * 0.5, FORO_OBLO])
@@ -1121,7 +1134,7 @@ func _libera(nodi: Array[Node3D]) -> void:
 ## Vero mentre le stanze si costruiscono, si disegnano fuori vista o si riaccendono a pezzi: prima di liberare la sala
 ## (ripartenza, ritorno al titolo) si aspetta che finiscano (Game.aspetta_caricamenti, SalaPrincipale.lavori_in_corso).
 func lavori_in_corso() -> bool:
-	return is_instance_valid(_fiume_nuovo) or _riaccendendo
+	return is_instance_valid(_fiume_nuovo) or _riaccendendo or (is_instance_valid(quinte) and quinte.lavori_in_corso())
 
 
 ## Le stanze via, con lo stato dei loro oggetti messo da parte in GameState.
