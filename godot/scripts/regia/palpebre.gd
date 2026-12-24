@@ -1,14 +1,18 @@
 class_name Palpebre
 extends ColorRect
-## Gli occhi del giocatore chiusi e riaperti, a tutto schermo (assets/regia/palpebre.gdshader). Le usa DeathSequence.
+## Gli occhi del giocatore chiusi e riaperti, a tutto schermo. Le usano DeathSequence e Dissolvenza (chi continua una
+## partita). A schermo: shaders/ui/palpebre.gdshader (interfaccia); il primo, assets/regia/palpebre.gdshader, torna con
+## [member shader_del_regista].
 ##   chiudi(secondi, luce)   si chiudono e, dentro, comincia a passare la luce di lei che culla
 ##   apri(secondi)           si aprono con un battito, e il nodo si nasconde
 
-const SHADER := preload("res://assets/regia/palpebre.gdshader")
+const SHADER := preload("res://shaders/ui/palpebre.gdshader")
+static var shader_del_regista := false
 ## La culla: da un lato all'altro e ritorno in questi secondi (lo stesso della ninna nanna, genera_regia.py).
 const CULLA := 4.2
-const ROSA := Color(1.0, 0.30, 0.50)
-const ACQUA := Color(0.16, 0.42, 0.46)
+const ROSA := Color(1.0, 0.30, 0.64)
+const TURCHESE := Color(0.157, 0.667, 0.686)
+const ACQUA := Color(0.24, 0.70, 0.74)
 
 var apertura := 1.0
 var luce := 0.0
@@ -22,7 +26,7 @@ var _tw: Tween
 
 func _init() -> void:
 	_mat = ShaderMaterial.new()
-	_mat.shader = SHADER
+	_mat.shader = load("res://assets/regia/palpebre.gdshader") if shader_del_regista else SHADER
 	material = _mat
 	set_anchors_preset(Control.PRESET_FULL_RECT)
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -73,5 +77,5 @@ func _aggiorna() -> void:
 	_mat.set_shader_parameter(&"sfoca", 1.0 - smoothstep(0.35, 0.95, apertura))
 	_mat.set_shader_parameter(&"tempo", _t)
 	# respira appena, e va da una parte all'altra coi suoi passi
-	_mat.set_shader_parameter(&"luce", luce * (0.86 + 0.14 * sin(a * 2.0)))
+	_mat.set_shader_parameter(&"luce", (0.25 * signf(luce_meta) if DisegnoPastello.fermi else luce) * (0.86 + 0.14 * sin(a * 2.0)))
 	_mat.set_shader_parameter(&"dove", Vector2(0.5 + 0.17 * sin(a), 0.44 + 0.035 * cos(a * 2.0)))

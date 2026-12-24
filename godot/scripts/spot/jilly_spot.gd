@@ -7,12 +7,12 @@ extends MedusaAffacciata
 ## La regia (ambienti-2, scenes/spot/spot_inquadrature.json) la cerca per nome ("Jilly") e chiama, a tempi fissi:
 ## - saluta(durata): il saluto (tools/blender/medusa_spot.py, libreria medusa_spot.res: spot/saluta_su, spot/saluta
 ##   in ciclo per [param durata] secondi, spot/saluta_giu), poi di nuovo ferma. Mentre saluta sorride (scelta
-##   dell'utente del 23 ottobre, "c"): l'occhio a mezzaluna (instance uniform "sorriso" di medusa_occhio.gdshader: la
+##   dell'utente del 23 ottobre, "c"): l'occhio a mezzaluna (instance uniform "sorriso" di medusa_occhio_spot.gdshader: la
 ##   palpebra di sotto che sale) e la campana che pulsa allegra; le spalle su e la testa inclinata sono nel saluto;
 ## - pupilla_battito(durata): il finale. Se nella scena c'è l'OcchioIpnotico di enigmi lo collega al suo occhio (pupilla e
 ##   vene); il progresso lo fa salire la regia (chiave "occhio" del JSON, la stessa del lettore: così l'effetto sullo
 ##   schermo e l'occhio vero battono insieme). Se non c'è, un battito semplice che accelera in [param durata] secondi,
-##   sulla pupilla e sulle vene (instance uniform di medusa_occhio.gdshader).
+##   sulla pupilla e sulle vene (instance uniform di medusa_occhio_spot.gdshader).
 ## Per le camere (ambienti-2) c'è il figlio "CentroOcchio" (Marker3D): a ogni fotogramma sta al centro dell'occhio, con
 ## -Z verso dove guarda lei (il +Z del nodo); l'occhio ha un raggio di 0,24 m. Lo sguardo che segue il giocatore è spento
 ## (nello spot non c'è un giocatore: girerebbe l'occhio di lato).
@@ -20,7 +20,7 @@ extends MedusaAffacciata
 
 const SPOT := "res://assets/models/medusa/medusa_spot.res"
 ## Il materiale dell'occhio con pupilla, vene e sorriso (instance uniform): sempre, anche senza material_map.
-const OCCHIO := "res://assets/models/medusa/medusa_occhio.tres"
+const OCCHIO := "res://assets/models/medusa/medusa_occhio_spot.tres"
 ## Il raggio dell'occhio (m), per la distanza delle camere.
 const RAGGIO_OCCHIO := 0.24
 

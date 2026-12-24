@@ -73,6 +73,7 @@ func _prova(bambini: bool, tutto: bool) -> void:
 	var sott: SalaSottomarino = await _carica()
 	var p := GameState.player
 	sott.finale_bambini = bambini
+	sott.finale_culla = false     # (qui si prova il finale della 0.6.1; quello nuovo ha test_finale_culla)
 	sott.lei_stato = SalaSottomarino.Lei.VIA
 	var L := sott.lunghezza()
 	var d := sott.direzione(L)
