@@ -55,7 +55,8 @@ func _run() -> void:
 
 	print("La riga dei comandi")
 	check(bloccato and not riga_nella_scena, "durante il risveglio non c'è la riga dei comandi sopra la scena")
-	check(_riga_comandi(), "compare quando il giocatore riprende i comandi")
+	# (dal 24 dicembre i cartelli ci sono solo con «Aiuti: tutti», di serie no: Hud.tutto)
+	check(_riga_comandi() == Hud.tutto(), "quando il giocatore riprende i comandi compare solo con «Aiuti: tutti» (%s)" % Hud.tutto())
 
 	print("La sala: architettura, collisioni e medusa")
 	check(level.get_node_or_null("Sala/Architettura") != null, "l'architettura della sala è caricata")
@@ -101,10 +102,11 @@ func _run() -> void:
 	var medusa := level.get_node("Vasca/Medusa") as MedusaAffacciata
 	check(medusa != null and medusa.get_model_instance() != null, "la medusa è affacciata alla vasca")
 	var strappo := medusa.get_model_instance().find_child("Medusa_Strappo", true, false) as MeshInstance3D
-	var sm := strappo.get_surface_override_material(0) as BaseMaterial3D if strappo else null
-	check(strappo != null and not strappo.visible and sm != null and sm.vertex_color_use_as_albedo
-			and sm.albedo_color.is_equal_approx(Color(0.7, 0.76, 0.96)), "lo strappo della fauce è nascosto, con la tinta della pelle bagnata")
 	var ap := medusa.get_model_instance().find_child("AnimationPlayer", true, false) as AnimationPlayer
+	# (la pelle viva di jilly-corpo: lo stesso controllo di test_menu)
+	var sm := strappo.get_surface_override_material(0) as ShaderMaterial if strappo else null
+	check(strappo != null and not strappo.visible and sm != null and sm.shader.resource_path.ends_with("medusa_bocca.gdshader"),
+			"lo strappo della fauce è nascosto, con la pelle viva della bocca")
 	check(ap != null and ap.is_playing() and ap.current_animation == "affacciata", "con l'animazione affacciata in ciclo")
 	var eye := medusa.get_eye_position()
 	check(absf(eye.y - 1.63) < 0.1 and absf(eye.x) < 0.15 and eye.z > 11.5 and eye.z < 12.1, "l'occhio è sopra il bordo, all'altezza dei tuoi occhi (%s)" % eye)
