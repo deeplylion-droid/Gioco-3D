@@ -62,7 +62,7 @@ func _metti_pozza() -> void:
 	specchio = MeshInstance3D.new()
 	specchio.name = "PozzaSpecchio"
 	var p := PlaneMesh.new()
-	p.size = Vector2(5.6, 3.6)
+	p.size = Vector2(4.4, 3.4)
 	specchio.mesh = p
 	var m := ShaderMaterial.new()
 	m.shader = POZZA
