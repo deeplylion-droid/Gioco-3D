@@ -64,7 +64,7 @@ func _process(delta: float) -> void:
 	# il pelo e il fondo per lo shader sono quelli di questa massa d'acqua (vedi underwater_post.gdshader)
 	_mat.set_shader_parameter("has_body", wb != null)
 	if wb:
-		_mat.set_shader_parameter("body_level", float(wb.level))
+		_mat.set_shader_parameter("body_level", float(wb.quota_in(p)))
 		_mat.set_shader_parameter("body_bottom", float(wb.bottom))
 	if under != is_underwater:
 		is_underwater = under

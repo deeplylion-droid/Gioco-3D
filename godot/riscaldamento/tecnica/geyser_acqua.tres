@@ -1,0 +1,15 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://addons/grafica/geyser_acqua.gdshader" id="1_dw8ka"]
+
+[resource]
+resource_name = "campione"
+render_priority = 0
+shader = ExtResource("1_dw8ka")
+shader_parameter/altezza = null
+shader_parameter/raggio = null
+shader_parameter/piede = null
+shader_parameter/piede_alto = null
+shader_parameter/coprente = null
+shader_parameter/crollo = null
+shader_parameter/seme = null

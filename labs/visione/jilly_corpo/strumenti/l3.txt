@@ -1,0 +1,6 @@
+modo=vivo scena=presa stato=furiosa anim=fauce_apre t=0.95 d=0.75 uscita=p3_fauce gola=1.2
+modo=vivo scena=presa stato=furiosa anim=inseguimento/insegue_aperta t=0.4 d=1.6 uscita=p3_aperta gola=1.2
+modo=oggi scena=presa anim=inseguimento/insegue_aperta t=0.4 d=1.6 uscita=p3_aperta_oggi
+modo=vivo scena=oblo stato=curiosa galleggia=1 uscita=p3_oblo
+modo=vivo scena=oblo stato=tenera galleggia=1 posa=occhio uscita=p3_oblo_occhio
+modo=vivo scena=viso stato=affamata uscita=p3_viso

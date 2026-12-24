@@ -121,6 +121,29 @@ I file originali usati sono copiati in `assets_src/audio/sorgenti/kenney/` con l
 | `enigmi/cassaforte_clic_c.ogg` | 0.2 s | Kenney RPG Audio (CC0), rielaborati + sintesi | il clic di una cifra della rotella coda (enigmi-2 A, 4 novembre) |
 | `enigmi/disco_lamiera_colpo.ogg` | 2.6 s | Kenney Impact Sounds (CC0), rielaborati + sintesi | il getto che prende il disco del fiume: colpo di lamiera come un gong (enigmi-3 A, 4 novembre) |
 | `enigmi/giusto.ogg` | 0.8 s | sintesi (originale) | il jingle della botola accorciato e stonato, a ogni enigma risolto (enigmi-4 A, 4 novembre) |
+| `fiume/applauso_mani.ogg` | 5.6 s | sintesi (originale) |  |
+| `fiume/applauso_nastro.ogg` | 3.4 s | sintesi (originale) |  |
+| `fiume/asciugamano.ogg` | 2.2 s | sintesi (originale) |  |
+| `fiume/carillon_festa.ogg` | 9.2 s | sintesi (originale) |  |
+| `fiume/carillon_ninna.ogg` | 20.8 s | sintesi (originale) |  |
+| `fiume/chiusa_colpi.ogg` | 2.8 s | sintesi (originale) |  |
+| `fiume/chiusa_schianto.ogg` | 4.4 s | sintesi (originale) |  |
+| `fiume/lei_mano_vinile.ogg` | 2.6 s | sintesi (originale) |  |
+| `fiume/lei_ninna_a.ogg` | 14.5 s | sintesi (originale) |  |
+| `fiume/lei_ninna_b.ogg` | 14.5 s | sintesi (originale) |  |
+| `fiume/lei_ninna_c.ogg` | 14.5 s | sintesi (originale) |  |
+| `fiume/lucina_tic_01.ogg` | 0.2 s | sintesi (originale) |  |
+| `fiume/lucina_tic_02.ogg` | 0.2 s | sintesi (originale) |  |
+| `fiume/lucina_tic_03.ogg` | 0.2 s | sintesi (originale) |  |
+| `fiume/lucina_tic_04.ogg` | 0.2 s | sintesi (originale) |  |
+| `fiume/onda_gonfia.ogg` | 3.6 s | sintesi (originale) |  |
+| `fiume/rele_clac.ogg` | 1.4 s | sintesi (originale) |  |
+| `fiume/tre_colpetti.ogg` | 2.2 s | sintesi (originale) |  |
+| `fiume/vinile_aria.ogg` | 2.4 s | sintesi (originale) |  |
+| `fiume/vinile_stride_01.ogg` | 0.9 s | sintesi (originale) |  |
+| `fiume/vinile_stride_02.ogg` | 1.1 s | sintesi (originale) |  |
+| `fiume/vinile_stride_03.ogg` | 1.4 s | sintesi (originale) |  |
+| `fiume/vinile_unghie.ogg` | 1.7 s | sintesi (originale) |  |
 | `giocatore/atterraggio_acqua_01.ogg` | 0.7 s | Kenney Impact Sounds (CC0), rielaborati + sintesi |  |
 | `giocatore/atterraggio_acqua_02.ogg` | 0.6 s | Kenney Impact Sounds (CC0), rielaborati + sintesi |  |
 | `giocatore/atterraggio_bagnato_01.ogg` | 0.5 s | sintesi (originale) | scarpe di gomma: tonfo morbido e smorzato, senza tic (scelta A dell'utente, 30 ottobre; assets_src/passi/genera_passi.py) |
@@ -134,6 +157,32 @@ I file originali usati sono copiati in `assets_src/audio/sorgenti/kenney/` con l
 | `giocatore/cuore_battito_03.ogg` | 0.8 s | sintesi (originale) | tunnel, inseguimento (25 ottobre sera): il battito del cuore, uno alla volta col tempo che segue lei |
 | `giocatore/cuore_battito_04.ogg` | 0.8 s | sintesi (originale) | tunnel, inseguimento (25 ottobre sera): il battito del cuore, uno alla volta col tempo che segue lei |
 | `giocatore/cuore_battito_05.ogg` | 0.8 s | sintesi (originale) | tunnel, inseguimento (25 ottobre sera): il battito del cuore, uno alla volta col tempo che segue lei |
+| `giocatore/getto_su_gomma_01.ogg` | 0.8 s | sintesi (originale) |  |
+| `giocatore/getto_su_gomma_02.ogg` | 0.8 s | sintesi (originale) |  |
+| `giocatore/getto_su_grata_01.ogg` | 1.3 s | sintesi (originale) |  |
+| `giocatore/getto_su_grata_02.ogg` | 1.4 s | sintesi (originale) |  |
+| `giocatore/getto_su_lei_01.ogg` | 1.4 s | sintesi (originale) |  |
+| `giocatore/getto_su_lei_02.ogg` | 1.4 s | sintesi (originale) |  |
+| `giocatore/getto_su_metallo_01.ogg` | 1.7 s | sintesi (originale) |  |
+| `giocatore/getto_su_metallo_02.ogg` | 1.5 s | sintesi (originale) |  |
+| `giocatore/getto_su_metallo_03.ogg` | 2.1 s | sintesi (originale) |  |
+| `giocatore/getto_su_piastrella_01.ogg` | 0.6 s | sintesi (originale) |  |
+| `giocatore/getto_su_piastrella_02.ogg` | 0.7 s | sintesi (originale) |  |
+| `giocatore/getto_su_piastrella_03.ogg` | 0.6 s | sintesi (originale) |  |
+| `giocatore/getto_su_tessuto_01.ogg` | 0.4 s | sintesi (originale) |  |
+| `giocatore/getto_su_tessuto_02.ogg` | 0.4 s | sintesi (originale) |  |
+| `giocatore/getto_su_vetro_01.ogg` | 0.7 s | sintesi (originale) |  |
+| `giocatore/getto_su_vetro_02.ogg` | 0.8 s | sintesi (originale) |  |
+| `giocatore/lancia_colpo_01.ogg` | 0.9 s | sintesi (originale) |  |
+| `giocatore/lancia_colpo_02.ogg` | 0.9 s | sintesi (originale) |  |
+| `giocatore/lancia_colpo_03.ogg` | 0.9 s | sintesi (originale) |  |
+| `giocatore/lancia_grilletto.ogg` | 0.1 s | sintesi (originale) |  |
+| `giocatore/lancia_manometro.ogg` | 0.2 s | sintesi (originale) |  |
+| `giocatore/lancia_sputo_01.ogg` | 0.2 s | sintesi (originale) |  |
+| `giocatore/lancia_sputo_02.ogg` | 0.2 s | sintesi (originale) |  |
+| `giocatore/lancia_tosse_01.ogg` | 0.3 s | sintesi (originale) |  |
+| `giocatore/lancia_tosse_02.ogg` | 0.3 s | sintesi (originale) |  |
+| `giocatore/lancia_tosse_03.ogg` | 0.3 s | sintesi (originale) |  |
 | `giocatore/passo_acqua_01.ogg` | 0.8 s | sintesi (originale) |  |
 | `giocatore/passo_acqua_02.ogg` | 0.8 s | sintesi (originale) |  |
 | `giocatore/passo_acqua_03.ogg` | 0.8 s | sintesi (originale) |  |
@@ -197,6 +246,10 @@ I file originali usati sono copiati in `assets_src/audio/sorgenti/kenney/` con l
 | `interfaccia/cera_04.ogg` | 0.5 s | sintesi (originale) | pastello a cera |
 | `interfaccia/cera_05.ogg` | 0.4 s | sintesi (originale) | pastello a cera |
 | `interfaccia/cera_06.ogg` | 0.4 s | sintesi (originale) | pastello a cera |
+| `interfaccia/pausa_acqua_cala.ogg` | 0.9 s | sintesi (originale) | acqua che cala |
+| `interfaccia/pausa_acqua_sale.ogg` | 0.8 s | sintesi (originale) | acqua che copre |
+| `interfaccia/pausa_canto_a.ogg` | 14.0 s | sintesi (originale) | canto a bocca chiusa |
+| `interfaccia/pausa_canto_b.ogg` | 12.2 s | sintesi (originale) | canto a bocca chiusa |
 | `interfaccia/ui_apri.ogg` | 0.4 s | Kenney Interface Sounds (CC0) | open_002 |
 | `interfaccia/ui_chiudi.ogg` | 0.4 s | Kenney Interface Sounds (CC0) | close_002 |
 | `interfaccia/ui_clic.ogg` | 0.1 s | Kenney Interface Sounds (CC0) | click_001 |
@@ -324,4 +377,4 @@ I file originali usati sono copiati in `assets_src/audio/sorgenti/kenney/` con l
 | `torre/portone_torre_apre.ogg` | 8.5 s | sintesi (originale) | motore (A, scelto il 16 ottobre): il portone si muove da 0,7 s e sbatte a 6,4 s |
 | `torre/scivolo_loop.ogg` | 3.0 s | sintesi (originale) | scivolare sull'acquascivolo bagnato; volume e tono seguono la velocità |
 
-Totale: 299 file, 9.1 MB (OGG Vorbis, 44,1 kHz; mono i suoni posizionati, stereo i fondi, la musica e i tuoni).
+Totale: 352 file, 10.6 MB (OGG Vorbis, 44,1 kHz; mono i suoni posizionati, stereo i fondi, la musica e i tuoni).

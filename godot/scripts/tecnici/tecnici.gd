@@ -48,6 +48,8 @@ const SENZA_COLLISIONE := ["QUADRO_elettrico", "QUADRO_strumenti", "SALA_arredo"
 
 
 func _ready() -> void:
+	# le cose delle altre squadre, a zona pronta (innesti/LEGGIMI.md)
+	Innesti.monta.call_deferred(self, &"tecnici")
 	_applica_materiali(ambienti)
 	_collisioni_mancanti()
 	_chiudi_fessura_onde()
