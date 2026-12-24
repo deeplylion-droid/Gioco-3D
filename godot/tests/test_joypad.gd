@@ -256,12 +256,22 @@ func _run() -> void:
 			"a metà levetta molto più piano che in fondo (%.3f contro %.3f: risposta non lineare)" % [piano, tutto])
 	p.set_look(0.0, 0.0)
 	_asse(JOY_AXIS_RIGHT_X, 1.0)
-	await _secondi(1.0)
+	# (prima della spinta: tenuta in fondo per levetta_spinta_dopo, la levetta poi accelera)
+	var tenuta := p.levetta_spinta_dopo * 0.9
+	await _secondi(tenuta)
 	_asse(JOY_AXIS_RIGHT_X, 0.0)
 	await _fisica(2)
 	var gradi := rad_to_deg(-p.yaw)
-	check(absf(gradi - p.velocita_levetta * p._sensibilita_levetta) < 15.0,
-			"tutta a destra per 1 s: si gira a destra di circa %.0f gradi (%.0f)" % [p.velocita_levetta * p._sensibilita_levetta, gradi])
+	var circa := p.velocita_levetta * p._sensibilita_levetta * tenuta
+	check(absf(gradi - circa) < 15.0,
+			"tutta a destra per %.2f s: si gira a destra di circa %.0f gradi (%.0f)" % [tenuta, circa, gradi])
+	p.set_look(0.0, 0.0)
+	_asse(JOY_AXIS_RIGHT_X, 1.0)
+	await _secondi(1.0)
+	_asse(JOY_AXIS_RIGHT_X, 0.0)
+	await _fisica(2)
+	var in_un_secondo := fposmod(rad_to_deg(-p.yaw), 360.0)
+	check(in_un_secondo > p.velocita_levetta * p._sensibilita_levetta + 15.0, "tenuta in fondo accelera (%.0f gradi in un secondo)" % in_un_secondo)
 	p.set_look(0.0, 0.0)
 	_asse(JOY_AXIS_RIGHT_Y, -1.0)
 	await _secondi(0.3)
