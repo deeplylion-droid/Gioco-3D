@@ -1,0 +1,3 @@
+{
+ "sala_ingresso": {"zona": "sala", "pos": [0, 1.6, 18.6], "yaw": 0, "pitch": -3, "classe": "L", "stati": ["viva", "morta", "lampo"]}
+}

@@ -45,6 +45,9 @@ static func materiali() -> Array[Material]:
 		out.append(m as Material)
 	# il serbatoio della lancia (i suoi materiali sono fatti nel codice: tutti insieme con la lancia erano 16 pipeline)
 	out.append_array(ReservoirGauge.materiali_campione())
+	# le mani del giocatore (pelle, guanto, manica) e la lancia, che ha la profondità schiacciata come loro
+	for m in Corpo.materiali_campione():
+		out.append(m)
 	# la nebbia viola delle zone (infermeria, sala, tunnel): la nebbia e il colore sullo schermo
 	var nv := _nebbia_viola()
 	if nv:

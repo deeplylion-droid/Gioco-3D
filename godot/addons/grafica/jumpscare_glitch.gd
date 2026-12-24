@@ -17,6 +17,12 @@ const GLITCH := [0.14, 0.33, 0.52, 0.66, 0.8, 1.0, 1.12, 1.31, 1.5, 1.68]
 const DURATA_RAFFICA := 0.09
 const SHADER := preload("res://addons/grafica/glitch_schermo.gdshader")
 
+## Dalla seconda volta gli strappi cambiano (il seme e gli istanti li dà il Regista) e l'urlo è più basso.
+var seme := 316
+var sposta := 0.0
+var urlo_db := 0.0
+var istanti: Array = GLITCH.duplicate()
+
 var _t := 0.0
 var _rng := RandomNumberGenerator.new()
 var _mat: ShaderMaterial
@@ -31,7 +37,10 @@ func _ready() -> void:
 	layer = 95
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	process_priority = 1000
-	_rng.seed = 316
+	_rng.seed = seme
+	if sposta > 0.0:
+		for i in istanti.size():
+			istanti[i] += _rng.randf_range(-sposta, sposta)
 	var r := ColorRect.new()
 	r.set_anchors_preset(Control.PRESET_FULL_RECT)
 	r.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -42,7 +51,7 @@ func _ready() -> void:
 	_lei = get_tree().get_first_node_in_group(&"medusa_che_prende") as Node3D
 	var audio := get_node_or_null(^"/root/Audio")
 	if audio:
-		_urlo = audio.call(&"suona", &"lei_urlo")
+		_urlo = audio.call(&"suona", &"lei_urlo", null, urlo_db)
 
 
 func _exit_tree() -> void:
@@ -77,7 +86,7 @@ func _process(delta: float) -> void:
 ## Quanto è rotto lo schermo adesso (0..1).
 func _forza_glitch() -> float:
 	var f := 0.12 + 0.18 * smoothstep(0.0, 1.0, _t)
-	for g in GLITCH:
+	for g in istanti:
 		var d: float = _t - g
 		if d >= 0.0 and d < DURATA_RAFFICA:
 			f = maxf(f, 1.0 - d / DURATA_RAFFICA * 0.5)
@@ -89,7 +98,7 @@ func _scuoti() -> void:
 	var p := GameState.player
 	if p == null or not is_instance_valid(p) or _t > 2.2:
 		return
-	for g in GLITCH:
+	for g in istanti:
 		if _t >= g and _scatto_t < g:
 			_scatto_t = _t
 			_scatto_cam = Transform3D(Basis.from_euler(Vector3(_rng.randf_range(-0.09, 0.09),
