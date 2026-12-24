@@ -32,6 +32,6 @@ void fragment() {
 	acc *= smoothstep(1.5, 5.0, px);
 	ALBEDO = vec3(0.6, 0.68, 0.75);
 	ROUGHNESS = 0.1;
-	EMISSION = vec3(0.6, 0.7, 0.85) * (0.03 + 0.9 * nave_lampo);
+	EMISSION = vec3(0.6, 0.7, 0.85) * (0.05 + 1.5 * nave_lampo);
 	ALPHA = clamp(acc, 0.0, 1.0) * smoothstep(1.0, 0.55, r) * nave_acqua.x * (1.0 - nave_acqua.w) * 0.6;
 }
