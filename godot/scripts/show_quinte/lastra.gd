@@ -32,6 +32,8 @@ var rollio := 0.0
 var ritorni := 0
 ## Dove sta l'ombra del giocatore sul telo, in punti.
 var x_ombra := 840.0
+## L'occhio rosa che si accende nel nero (0-1).
+var occhio := 0.0
 
 
 func _process(_d: float) -> void:
@@ -311,8 +313,13 @@ func _spettacolo() -> void:
 		_conto()
 	if t > 5.0 and t < 36.0:
 		_festa()
-	if t >= 33.0 and t < 90.0:
+	if t >= 33.0 and t < 92.0:
 		_i_soli()
+	if occhio > 0.01:
+		for i in 12:
+			draw_circle(Vector2(840, 208), lerpf(74.0, 26.0, i / 11.0), Color(1.0, 0.25, 0.5, occhio * 0.16))
+		draw_circle(Vector2(840, 208), 25.0, Color(1.0, 0.45, 0.66, occhio))
+		draw_circle(Vector2(840, 208), 9.0, Color(0.05, 0.0, 0.02, occhio))
 
 
 ## La mano che mette a fuoco, poi tre dita, due, una.
@@ -340,18 +347,18 @@ func _festa() -> void:
 	var c := Vector2(x, y_acqua - 62 + _quota(x, onda) * 0.7 + giu_nave)
 	if t > 23.0:
 		_onda(lerpf(-300.0, 640.0, _su(24.0, 29.0, t)), lerpf(430.0, 170.0, _su(23.0, 28.0, t)) + 420.0 * _su(31.0, 34.0, t), 1.18, Color(0.02, 0.05, 0.16))
-	var ponte := Transform2D(giro, c)
 	if t < 31.0:
 		var ballo := 1.0 - _su(22.5, 24.0, t)
 		for i in 4:
-			var q := ponte * Vector2(-168 + i * 96, -91 if absf(-168 + i * 96) < 215 else -50)
-			_grande(q - Vector2(0, absf(sin(t * 5.2 + i)) * 12 * ballo), 104, i, 0.6 if ballo > 0.5 and i == int(t) % 4 else 0.0, giro)
+			var lato := -1.0 if i < 2 else 1.0
+			var q := Transform2D(giro + lato * piega, c) * Vector2([-196, -112, 112, 196][i], -91)
+			_grande(q - Vector2(0, absf(sin(t * 5.2 + i)) * 12 * ballo), 104, i, 0.6 if ballo > 0.5 and i == int(t) % 4 else 0.0, giro + lato * piega)
 		for i in 6:
 			var px := [-296.0, -262.0, 244.0, 270.0, 296.0, -232.0][i] as float
-			var q2 := ponte * Vector2(px, -58)
+			var q2 := Transform2D(giro + signf(px) * piega, c) * Vector2(px, -56 if px < 0.0 else -64)
 			var su := absf(sin(t * 6.4 + i * 1.1)) * 15.0 * ballo
 			_piccolo(q2 - Vector2(0, su), ALTI[i] * 0.50, i, 100.0 + 50 * sin(t * 6.4 + i), 100.0 + 50 * sin(t * 6.4 + i + 1.0), 0.0, 0.0, false)
-		_bambolina(ponte * Vector2(330, -74), 1.0)
+		_bambolina(Transform2D(giro + piega, c) * Vector2(326, -72), 1.0)
 	_nave(c, giro, piega, 12 - int(12.0 * _su(28.6, 31.5, t)))
 	_acqua(y_acqua, onda, Color(0.05, 0.12, 0.30).lerp(BLU, 0.25))
 
@@ -361,8 +368,8 @@ func _festa() -> void:
 func _i_soli() -> void:
 	var entra := _su(33.5, 36.0, t)
 	var terra := TERRA + 160.0 * (1.0 - entra)
-	draw_colored_polygon(PackedVector2Array([Vector2(180, terra - 24 + 560 * rollio), Vector2(520, terra - 6), Vector2(1150, terra + 4), Vector2(1500, terra - 18 - 560 * rollio),
-			Vector2(1500, A + 30), Vector2(180, A + 30)]), N)
+	_ritaglia(PackedVector2Array([Vector2(90, terra + 14), Vector2(420, terra - 8), Vector2(840, terra - 2), Vector2(1260, terra - 8), Vector2(1590, terra + 14),
+			Vector2(1590, A + 40), Vector2(90, A + 40)]), N, 4.0, 5.0)
 	var tempi := [36.2, 39.0, 42.0, 46.4]
 	for i in 4:
 		var x := [470.0, 660.0, 1020.0, 1210.0][i] as float
@@ -387,6 +394,13 @@ func _i_soli() -> void:
 		var tira := 10.0 * preso * absf(sin(t * 1.7 + i))
 		_piccolo(Vector2(x, terra - 4 - tira * 0.4), ALTI[i], i, lerpf(br, 150.0, preso if i < 3 else 0.0), lerpf(br, 150.0, preso if i >= 3 else 0.0),
 				(-0.30 if i >= 3 else 0.30) * su_testa, 6.0 * _su(47.0, 48.6, t))
+		if preso > 0.0:
+			_nastro(Vector2(840 + (i - 2.5) * 26.0, 318), Vector2(x + (-1.0 if i < 3 else 1.0) * ALTI[i] * 0.21, terra - 4 - ALTI[i] * 0.83), _su(55.0 + i * 2.0, 56.0 + i * 2.0, t), 9.0)
+	# il settimo resta aperto, girato verso la platea: è il tuo
+	if t > 68.0:
+		var sett := _su(68.2, 71.0, t)
+		_nastro(Vector2(840, 330), Vector2(838, 330 + 118 * sett), 1.0, 11.0)
+		draw_circle(Vector2(838 + 10 * sin(t * 1.6), 334 + 120 * sett), 13.0 * sett, N)
 	# l'omino arancione, tante volte quante sei morto
 	if t > 72.0 and t < 80.5:
 		var n := clampi(ritorni, 0, 4)
@@ -403,7 +417,24 @@ func _i_soli() -> void:
 		var scappa := _su(85.4, 86.2, t)
 		var giu_m := _su(80.4, 82.0, t)
 		var strattone := 26.0 * absf(sin((t - 82.4) * 5.0)) * _su(82.4, 82.8, t) * (1.0 - scappa)
+		if t > 82.2 and t < 85.4:
+			_nastro(Vector2(905, 318), Vector2(1172, 236.0 - strattone), 1.0, 9.0)
 		_mano(Vector2(1190, lerpf(-80.0, 262.0, giu_m) - strattone - 640.0 * scappa), 1.05, 0.12, _su(82.0, 82.4, t) * (1.0 - scappa))
+
+
+## Un nastro di lei che scende da a verso b, lungo [param quanto] (0-1), con una pancia e la punta sottile.
+func _nastro(a: Vector2, b: Vector2, quanto: float, largo: float) -> void:
+	var su := PackedVector2Array()
+	var sotto := PackedVector2Array()
+	var pancia := Vector2(0, -46.0 - absf(b.x - a.x) * 0.10)
+	for i in 21:
+		var u := i / 20.0 * quanto
+		var p := a.lerp(b, u) + pancia * sin(u * PI) + Vector2(5.0 * sin(u * 9.0 + t * 1.7), 0)
+		var l := largo * (1.0 - 0.72 * i / 20.0) * (0.85 + 0.2 * sin(u * 26.0))
+		su.append(p + Vector2(0.35, -1).normalized() * l)
+		sotto.append(p - Vector2(0.35, -1).normalized() * l)
+	for i in 20:
+		draw_colored_polygon(PackedVector2Array([su[i], su[i + 1], sotto[i + 1], sotto[i]]), N)
 
 
 ## Sul sipario: i sei, tre per parte, prendono per mano la tua ombra; poi abbassano la testa.

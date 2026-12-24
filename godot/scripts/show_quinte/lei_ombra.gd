@@ -11,7 +11,7 @@ const ROSA := Color(1.0, 0.24, 0.50)
 ## Dove sta lei, un metro e poco dietro la stoffa.
 const Z := -3.75
 
-@export var energia := 13.0
+@export var energia := 9.0
 var lei: MedusaAffacciata
 var lampada: SpotLight3D
 ## 0-1: quanto è lì (la sua luce).
@@ -20,9 +20,14 @@ var voluta := 0.0
 var rapidita := 1.6
 var altezza := -1.9
 var _altezza := -1.9
+## Nello spettacolo la luce è quella della lavagna: la sua lampada rosa resta spenta.
+var solo_ombra_calda := false
+## Un'altezza decisa dalla scena (NAN: la decide [method tocca]).
+var altezza_fissa := NAN
 var _x := 0.0
 var _x_voluta := 0.0
 var _sk: Skeleton3D
+var _guarda := Vector3(0, 1.75, TeatroOmbre.TELO_Z)
 var _t := 0.0
 ## 0-1: quanto la mano preme.
 var preme := 0.0
@@ -41,9 +46,9 @@ func _ready() -> void:
 	lampada.light_color = ROSA
 	lampada.light_energy = 0.0
 	lampada.spot_range = 20.0
-	lampada.spot_angle = 60.0
+	lampada.spot_angle = 40.0
 	lampada.spot_attenuation = 0.7
-	lampada.spot_angle_attenuation = 0.7
+	lampada.spot_angle_attenuation = 1.1
 	lampada.light_size = 0.04
 	lampada.light_volumetric_fog_energy = 0.0
 	lampada.shadow_enabled = true
@@ -155,6 +160,8 @@ func _process(delta: float) -> void:
 	presenza = move_toward(presenza, voluta, delta * rapidita)
 	preme = move_toward(preme, preme_voluto * presenza, delta * 1.8)
 	_x = lerpf(_x, _x_voluta, 1.0 - exp(-delta * 3.2))
+	if not is_nan(altezza_fissa):
+		altezza = altezza_fissa
 	_altezza = lerpf(_altezza, altezza, 1.0 - exp(-delta * 3.0))
 	var c := smoothstep(0.0, 1.0, presenza)
 	# sale dal canale e ci ridiscende
@@ -162,4 +169,8 @@ func _process(delta: float) -> void:
 	if lei.visible != (presenza > 0.005):
 		lei.visible = presenza > 0.005
 	lampada.light_energy = energia * c * (0.94 + 0.06 * sin(_t * 2.3))
-	lampada.visible = c > 0.003
+	lampada.visible = c > 0.003 and not solo_ombra_calda
+	# un lume, non un'alba: la lampada guarda dove siete voi due, il resto del telo resta nero
+	var verso_x := lerpf(_guarda.x, sul_telo(Vector3(lei.position.x, 1.9, Z)).x + 0.5, 1.0 - exp(-delta * 4.0))
+	_guarda = Vector3(verso_x, 1.75, TeatroOmbre.TELO_Z)
+	lampada.look_at(to_global(_guarda))

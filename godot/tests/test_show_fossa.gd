@@ -111,7 +111,7 @@ func _run() -> void:
 	GameState.player_died.connect(func(_c): morto += 1)
 	await fisica(5)
 	var g := zona.regola
-
+	zona.stato_recita = 2
 	print("1. La geometria")
 	for i in 3:
 		var x := g.x_ombra(zona.to_global(TeatroOmbre.passerella(OmbraEsca.SEGNI[i])))
@@ -166,12 +166,17 @@ func _run() -> void:
 	await stato_fino(OmbraEsca.Stato.BUIO, 14.0)
 	var f0 := Engine.get_physics_frames()
 	await cammina(6.6)
-	while morto == 0 and Engine.get_physics_frames() - f0 < 720:
+	while morto == 0 and Engine.get_physics_frames() - f0 < 900:
 		await get_tree().physics_frame
 	var tm := (Engine.get_physics_frames() - f0) / 60.0
-	check(morto == 1 and tm > 6.4 and tm < 8.4, "secondo tratto: ti prende a %.1f s" % tm)
+	check(morto == 1 and tm > 6.4 + 3.2 and tm < 8.4 + 3.2, "secondo tratto: ti prende a %.1f s, poi 3,2 s di scena" % (tm - 3.2))
 	rinasci()
 
+	print("3b. Ripartire")
+	for q: Array in [[153, 0, OmbraEsca.Stato.INVITO], [154, 2, OmbraEsca.Stato.INVITO], [155, 3, OmbraEsca.Stato.PALCO]]:
+		zona.riprendi(q[0])
+		check(g.segno == q[1] and g.stato == q[2] and zona.stato_recita == 2, "dall'ordine %d si riparte dal segno %d" % [q[0], q[1]])
+	zona.sipario.fase = SiparioBagnato.Fase.ASPETTA
 	print("4. Se te ne vai dalla luce, il telo resta vuoto e viene")
 	await ricomincia(1, TeatroOmbre.passerella(OmbraEsca.SEGNI[1]))
 	await fisica(120)
@@ -181,6 +186,26 @@ func _run() -> void:
 	p.teleport(zona.to_global(TeatroOmbre.passerella(OmbraEsca.SEGNI[1])))
 	await fisica(60 * 3)
 	check(morto == 1 and g.lei.presenza > 0.9, "torni nella luce e la mano ricompare")
+
+	print("5. Il sipario bagnato")
+	await ricomincia(3, SiparioBagnato.POSTO)
+	zona.sipario.comincia()
+	await fisica(60 * 15)
+	var sp := zona.sipario
+	check(sp.fase == SiparioBagnato.Fase.PRONTO, "i cartoni sono scesi, la boa aspetta (%s)" % SiparioBagnato.Fase.keys()[sp.fase])
+	check(zona.teatro.telo.barriera.collision_layer != 0, "il telo chiude ancora la strada")
+	p.look_at_point(sp.boa.global_position)
+	var nel_mirino := 99.0
+	for i in 60 * 5:
+		if sp.fase < SiparioBagnato.Fase.CEDE:
+			sp.bersaglio.receive_water(0.03, sp.boa.global_position, Vector3.FORWARD)
+		await get_tree().physics_frame
+		if sp._dal_colpo >= 1.0 and nel_mirino > 98.0:
+			var occhio := sp.lei.get_eye_position()
+			nel_mirino = rad_to_deg((occhio - p.get_eye_position()).angle_to(p.get_aim_direction()))
+	check(nel_mirino < 8.0, "a un secondo dal primo colpo l'occhio è a %.1f gradi dal mirino" % nel_mirino)
+	check(sp.fase == SiparioBagnato.Fase.FINITO and zona.teatro.telo.barriera.collision_layer == 0, "il nodo cede e si passa")
+	check(sp.lei == null or sp.lei.lei == null or not sp.lei.lei.visible, "dietro non c'è nessuno")
 
 	print("RISULTATO: %d ok, %d no" % [_ok, _no])
 	get_tree().quit(1 if _no > 0 else 0)

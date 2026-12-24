@@ -158,13 +158,13 @@ static func colore(nome: String, c: Color, ruvido := 0.8, metallo := 0.0, luce :
 
 
 static func assi() -> StandardMaterial3D:
-	return materiale("assi", TI + "legno_panca", Color(0.42, 0.30, 0.22), 1.6, 0.55)
+	return materiale("assi", TI + "legno_panca", Color(0.72, 0.52, 0.38), 1.6, 0.5)
 
 static func assi_nere() -> StandardMaterial3D:
-	return materiale("assi_nere", TI + "legno_panca", Color(0.13, 0.10, 0.09), 1.6, 0.7)
+	return materiale("assi_nere", TI + "legno_panca", Color(0.30, 0.22, 0.19), 1.6, 0.65)
 
 static func lamiera() -> StandardMaterial3D:
-	return materiale("lamiera", TI + "lamiera_petrolio", Color(0.35, 0.28, 0.30), 2.2, 0.9)
+	return materiale("lamiera", TI + "lamiera_petrolio", Color(0.55, 0.44, 0.46), 2.2, 0.9)
 
 static func cemento() -> StandardMaterial3D:
 	return materiale("cemento", TI + "cemento", Color(0.5, 0.46, 0.45), 2.0, 0.95)

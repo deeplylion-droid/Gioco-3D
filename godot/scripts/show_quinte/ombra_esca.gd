@@ -13,7 +13,7 @@ signal segno_raggiunto(i: int)
 signal tradita
 signal sul_palco
 
-enum Stato { FERMO, INVITO, SEGNO, CALA, BUIO, SFILATA, TRADIMENTO, PALCO, FINITO }
+enum Stato { FERMO, DUE_OMBRE, INVITO, SEGNO, CALA, BUIO, SFILATA, TRADIMENTO, PALCO, FINITO }
 
 const SEGNI := [0.75, 4.83, 8.23]       ## metri lungo la passerella
 const QUARTO := 12.8
@@ -51,7 +51,6 @@ var _inceppo := -1.0
 var _aiuto := 0.0
 var _nastri: Array[MeshInstance3D] = []
 var _mat_nastro: ShaderMaterial
-var _carillon: AudioStreamPlayer3D
 
 
 func prepara(t: TeatroOmbre) -> void:
@@ -91,6 +90,11 @@ func prepara(t: TeatroOmbre) -> void:
 	acqua.add_child(da)
 	acqua.partenza_luce = da
 	add_child(acqua)
+	var pr := PresaInOmbra.new()
+	pr.name = "PresaInOmbra"
+	pr.regola = self
+	add_child(pr)
+	acqua.scena = pr
 	_fai_segni()
 
 
@@ -130,6 +134,16 @@ func comincia(da := 0) -> void:
 	_invita(segno)
 
 
+## «Due ombre»: finito lo spettacolo, il faro si accende alle tue spalle. Dovunque tu sia in platea.
+func due_ombre() -> void:
+	var p := _giocatore()
+	if p == null:
+		return
+	faro.punta(_mira(p.global_position), true)
+	faro.accendi()
+	_vai(Stato.DUE_OMBRE)
+
+
 func _vai(s: Stato) -> void:
 	stato = s
 	_t = 0.0
@@ -142,7 +156,11 @@ func _invita(i: int) -> void:
 	_vuoto = 0.0
 	_chiamata = false
 	_segna(i)
-	faro.punta(_mira(teatro.to_global(punto_segno(i))), true)
+	# (da «due ombre»: il faro si sposta, il telo resta vuoto, la grande ombra lo guarda e se ne va)
+	if lei.voluta > 0.0:
+		lei.anima("cerca")
+		lei.vattene(2.6)
+	faro.punta(_mira(teatro.to_global(punto_segno(i))), stato != Stato.DUE_OMBRE)
 	faro.accendi()
 	_vai(Stato.INVITO)
 
@@ -178,7 +196,7 @@ func _sul_telo_dal_faro(m: Vector3) -> Vector3:
 
 ## La guancia sinistra della tua ombra (o la spalla, quando aspetta).
 func _guancia(p: Player) -> Vector3:
-	return _sul_telo_dal_faro(p.global_position + Vector3(0, 1.56, 0)) + Vector3(-0.16, 0, 0)
+	return _sul_telo_dal_faro(p.global_position + Vector3(-0.10, 1.56, 0))
 
 
 func _giocatore() -> Player:
@@ -194,6 +212,10 @@ func _physics_process(delta: float) -> void:
 	var p := _giocatore()
 	if p == null or teatro == null:
 		return
+	if acqua.fase == AcquaDiLei.Fase.PRESA:
+		corpo.visible = true
+		corpo.segui(p, delta)
+		return
 	_t += delta
 	var l := teatro.to_local(p.global_position)
 	var dentro := absf(l.x) < TeatroOmbre.X + 0.5 and l.z > TeatroOmbre.Z0 - 0.5 and l.z < TeatroOmbre.Z1 + 0.5 and absf(l.y) < 5.0
@@ -201,7 +223,17 @@ func _physics_process(delta: float) -> void:
 	if dentro:
 		corpo.segui(p, delta)
 	acqua.letale = letale and (stato == Stato.TRADIMENTO or segno > 0)
+	corpo.tende = 1.0 if stato == Stato.SFILATA else 0.0
 	match stato:
+		Stato.DUE_OMBRE:
+			faro.punta(_mira(p.global_position))
+			if _t > 3.0 and lei.voluta <= 0.0:
+				lei.vieni((x_ombra(p.global_position) - 3.0) / LeiOmbra.ingrandisce(), 1.6)
+				lei.anima("carezza")
+			if _t > 5.5:
+				lei.preme_voluto = 1.0
+			if lei.voluta > 0.0:
+				lei.tocca(_guancia(p))
 		Stato.INVITO:
 			if _in_pianta(p.global_position, teatro.to_global(punto_segno(segno))) <= RAGGIO_SEGNO:
 				_arrivato(p)
@@ -356,7 +388,7 @@ func _sfila(p: Player, delta: float) -> void:
 	var d := absf(s - passo_faro)
 	var dove_faro := TeatroOmbre.passerella(passo_faro)
 	faro.punta(_mira(teatro.to_global(dove_faro)).lerp(_mira(p.global_position), 0.6 if d < 1.6 else 0.0))
-	teatro.accendi_lampadine(passo_faro - 0.9, passo_faro + 1.3, 0.8, 0.0)
+	teatro.accendi_lampadine(passo_faro - 0.9, passo_faro + 1.3, 0.85, 0.10)
 	var x := x_ombra(p.global_position)
 	# lei cammina davanti alla tua ombra, dalla parte dove andate
 	lei.tocca(_sul_telo_dal_faro(corpo.mano_sinistra()))
@@ -382,6 +414,7 @@ func _strappo(p: Player, quanto: float) -> Vector3:
 
 func _tradisci() -> void:
 	Audio.suona(&"zampette_condotto", faro.global_position)
+	SuoniShow.suona(self, "risatina", faro.global_position, 0.0)
 	tradita.emit()
 	teatro.telo.parametro(&"strappo", Vector3.ZERO)
 	teatro.accendi_lampadine(0, 0, 0.0, 0.0)

@@ -59,7 +59,7 @@ func scatto(nome: String, attesa := 10) -> void:
 	await fotogrammi(attesa)
 	await RenderingServer.frame_post_draw
 	get_viewport().get_texture().get_image().save_jpg(out.path_join(nome + ".jpg"), 0.92)
-	print("scatto ", nome)
+	print("scatto %s %d ms" % [nome, Time.get_ticks_msec()])
 
 
 func _platea() -> void:
@@ -119,12 +119,31 @@ func _un_segno(i: int) -> void:
 	await scatto("segno_%s" % ["a", "b", "c"][i], 4)
 
 
-## Tempo di gioco senza disegnare: i fotogrammi costano secondi con la scheda finta.
+## Tempo di gioco senza disegnare: con la scheda finta ogni fotogramma costa secondi (anche il riflesso dell'acqua).
 func fisica(n: int) -> void:
-	get_viewport().disable_3d = true
-	for i in n:
+	disegna(false)
+	Engine.time_scale = 4.0
+	for i in n / 4:
 		await get_tree().physics_frame
-	get_viewport().disable_3d = false
+	Engine.time_scale = 1.0
+	disegna(true)
+
+
+var _viste := {}
+
+
+func disegna(si: bool) -> void:
+	get_viewport().disable_3d = not si
+	zona.teatro.acqua.process_mode = Node.PROCESS_MODE_INHERIT if si else Node.PROCESS_MODE_DISABLED
+	for v in get_tree().root.find_children("*", "SubViewport", true, false):
+		var sv := v as SubViewport
+		if si and _viste.has(sv):
+			sv.render_target_update_mode = _viste[sv]
+		elif not si and sv.render_target_update_mode != SubViewport.UPDATE_DISABLED:
+			_viste[sv] = sv.render_target_update_mode
+			sv.render_target_update_mode = SubViewport.UPDATE_DISABLED
+	if si:
+		_viste.clear()
 
 
 func _sfilata() -> void:
@@ -136,3 +155,97 @@ func _sfilata() -> void:
 	metti(TeatroOmbre.passerella(10.4), Vector3(-0.2, 1.3, TeatroOmbre.TELO_Z))
 	await fisica(70)
 	await scatto("sfilata", 4)
+
+
+## Lo spettacolo dalla sedia da grandi: un fotogramma per ogni secondo chiesto in SECONDI (variabile d'ambiente).
+func _recita() -> void:
+	metti(Vector3(0, TeatroOmbre.PLATEA, 11.6), Vector3(0, 2.7, TeatroOmbre.TELO_Z))
+	(p.get_node(^"Head/Camera3D") as Camera3D).fov = 54.0
+	var tempi := OS.get_environment("SECONDI")
+	for s in (tempi if tempi != "" else "20,60").split(","):
+		if not zona.recita.in_corso:
+			zona.recita.comincia(maxf(0.0, float(s) - 1.0))
+		else:
+			zona.recita.t = float(s) - 1.0
+		if float(s) > 51.0:
+			var l := zona.regola.lei
+			l.solo_ombra_calda = true
+			l.altezza_fissa = -0.75
+			l._altezza = -0.75
+			l.anima("tirata" if float(s) > 82.3 and float(s) < 84.0 else "abbraccio", 0.0)
+			l.vieni(0.0, 0.1)
+		await fisica(60)
+		await scatto("recita_%s" % s, 3)
+
+
+## Il sipario bagnato: 0 (asciutto coi cartoni), 0,4, 0,9, 1,5, 2,4, aperto.
+func _sipario() -> void:
+	var g := zona.regola
+	metti(SiparioBagnato.POSTO, Vector3(0, 1.72, TeatroOmbre.TELO_Z))
+	g.faro.punta(g._mira(p.global_position), true)
+	g.comincia(3)
+	g.faro.accendi()
+	zona.sipario.comincia()
+	await fisica(60 * 8)
+	if OS.get_environment("SOLO") == "":
+		await scatto("sipario_0", 3)
+	await fisica(60 * 5)
+	var fatti := {}
+	for i in 60 * 5:
+		disegna(false)
+		if zona.sipario.fase < SiparioBagnato.Fase.CEDE:
+			zona.sipario.bersaglio.receive_water(0.03, zona.sipario.boa.global_position, Vector3.FORWARD)
+		await get_tree().physics_frame
+		for s: float in ([1.6] if OS.get_environment("SOLO") != "" else [0.4, 0.9, 1.5, 2.4, 2.9]):
+			if zona.sipario._dal_colpo >= s and not fatti.has(s):
+				fatti[s] = true
+				disegna(true)
+				zona.sipario.set_process(false)
+				await scatto("sipario_%s" % s, 9)
+				zona.sipario.set_process(true)
+	if OS.get_environment("SOLO") != "":
+		return
+	disegna(true)
+	await scatto("sipario_aperto", 3)
+
+
+func mondo(da: Vector3, a: Vector3) -> void:
+	metti(da - QuinteShow.ORIGINE, a - QuinteShow.ORIGINE)
+
+
+## I camerini, dagli occhi del giocatore.
+func _camerini() -> void:
+	mondo(Vector3(-18.9, 0, 40.3), Vector3(-22.5, 1.2, 42.4))
+	await fisica(90)
+	await scatto("cam_vestibolo", 3)
+	mondo(Vector3(-24.0, 0, 42.1), Vector3(-30.0, 1.05, 42.0))
+	await fisica(90)
+	await scatto("cam_corridoio", 3)
+	mondo(Vector3(-33.6, 0, 42.6), Vector3(-37.5, 1.75, 40.6))
+	await fisica(60)
+	await scatto("cam_buio", 3)
+	zona.camerini.specchio.accendi()
+	await fisica(260)
+	await scatto("cam_acceso", 3)
+	mondo(Vector3(-36.6, 0, 40.9), Vector3(-36.2, 1.45, 39.0))
+	await fisica(60)
+	await scatto("cam_specchio", 3)
+
+
+func _camerini2() -> void:
+	zona.camerini.specchio.accendi()
+	mondo(Vector3(-36.6, 0, 41.8), Vector3(-40.4, 1.4, 41.6))
+	await fisica(260)
+	await scatto("cam_ricambi", 3)
+	mondo(Vector3(-36.0, 0, 41.6), Vector3(-34.6, 1.2, 44.6))
+	await fisica(40)
+	await scatto("cam_costumi", 3)
+	mondo(Vector3(-33.9, 0, 46.3), Vector3(-39.0, 1.35, 46.35))
+	await fisica(60)
+	await scatto("cam_foresta", 3)
+	mondo(Vector3(-41.6, 0, 46.9), Vector3(-46.5, 0.75, 47.7))
+	await fisica(40)
+	await scatto("cam_tana", 3)
+	mondo(Vector3(-46.6, 0, 46.9), Vector3(-52.0, 0.9, 47.0))
+	await fisica(40)
+	await scatto("cam_macchina", 3)

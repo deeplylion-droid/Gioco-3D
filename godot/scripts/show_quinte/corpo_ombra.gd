@@ -7,6 +7,12 @@ extends Node3D
 const CORPO_VERO := "res://scenes/player/corpo/corpo.tscn"
 
 var _braccio: Node3D
+var _sinistro: Node3D
+## 0-1: la mano sinistra tesa verso quella di lei (nella sfilata).
+var tende := 0.0
+var _teso := 0.0
+## Quanto è sollevato da terra (m): la presa.
+var solleva := 0.0
 var _gambe: Array[Node3D] = []
 var _busto: Node3D
 var _passo := 0.0
@@ -29,12 +35,12 @@ func _ready() -> void:
 	_capsula(_busto, 0.17, 0.46, Vector3(0, 0.95, 0), Vector3.ZERO, Vector3(1.2, 1, 0.85))
 	_capsula(_busto, 0.075, 0.5, Vector3(0, 1.38, 0), Vector3(0, 0, PI * 0.5))
 	_capsula(_busto, 0.055, 0.2, Vector3(0, 1.48, 0), Vector3.ZERO)
-	_sfera(_busto, 0.108, Vector3(0, 1.63, -0.01), Vector3(0.92, 1.18, 1.05))
+	_sfera(_busto, 0.108, Vector3(0, 1.66, -0.02), Vector3(0.92, 1.20, 1.05))
 	_sfera(_busto, 0.10, Vector3(0, 1.46, 0.08), Vector3(1.25, 0.6, 0.9))
 	# lo zaino-pompa: la tanica e i due attacchi
-	_scatola(_busto, Vector3(0.36, 0.50, 0.20), Vector3(0, 1.20, 0.27))
-	_capsula(_busto, 0.075, 0.34, Vector3(0.10, 1.52, 0.27), Vector3.ZERO)
-	_capsula(_busto, 0.045, 0.22, Vector3(-0.10, 1.52, 0.27), Vector3.ZERO)
+	_scatola(_busto, Vector3(0.33, 0.46, 0.18), Vector3(0, 1.10, 0.24))
+	_capsula(_busto, 0.06, 0.22, Vector3(0.10, 1.38, 0.25), Vector3.ZERO)
+	_capsula(_busto, 0.035, 0.18, Vector3(-0.10, 1.36, 0.25), Vector3.ZERO)
 	for s in [-1.0, 1.0]:
 		var g := Node3D.new()
 		g.position = Vector3(s * 0.10, 0.86, 0)
@@ -43,10 +49,13 @@ func _ready() -> void:
 		_capsula(g, 0.085, 0.50, Vector3(0, -0.20, 0), Vector3.ZERO)
 		_capsula(g, 0.072, 0.50, Vector3(0, -0.56, 0.01), Vector3.ZERO)
 		_scatola(g, Vector3(0.11, 0.09, 0.27), Vector3(0, -0.815, -0.05))
-	# il braccio sinistro lungo il corpo, un po' staccato: è la mano che lei tiene
-	_capsula(_busto, 0.052, 0.34, Vector3(-0.27, 1.24, 0), Vector3(0, 0, -0.28))
-	_capsula(_busto, 0.043, 0.34, Vector3(-0.34, 0.98, -0.03), Vector3(0.12, 0, -0.16))
-	_sfera(_busto, 0.052, Vector3(-0.37, 0.80, -0.05), Vector3(0.8, 1.3, 0.8))
+	# il braccio sinistro un po' staccato dal corpo: è la mano che lei tiene ([member tende] lo alza)
+	_sinistro = Node3D.new()
+	_sinistro.position = Vector3(-0.23, 1.38, 0)
+	_busto.add_child(_sinistro)
+	_capsula(_sinistro, 0.052, 0.36, Vector3(-0.03, -0.15, 0), Vector3(0, 0, -0.15))
+	_capsula(_sinistro, 0.043, 0.36, Vector3(-0.06, -0.41, -0.02), Vector3(0.10, 0, -0.05))
+	_sfera(_sinistro, 0.052, Vector3(-0.07, -0.61, -0.04), Vector3(0.8, 1.3, 0.8))
 	# il destro con la lancia: segue lo sguardo
 	_braccio = Node3D.new()
 	_braccio.position = Vector3(0.24, 1.34, 0)
@@ -92,12 +101,14 @@ func _scatola(padre: Node3D, d: Vector3, p: Vector3) -> void:
 
 ## Segue il giocatore: il corpo gira con lui, la lancia col suo sguardo, le gambe coi passi.
 func segui(p: Node3D, delta: float) -> void:
-	global_position = p.global_position
+	global_position = p.global_position + Vector3(0, solleva, 0)
 	var yaw: float = p.get(&"yaw") if &"yaw" in p else p.global_rotation.y
 	var pitch: float = p.get(&"pitch") if &"pitch" in p else 0.0
 	rotation = Vector3(0, yaw, 0)
 	if not segnaposto:
 		return
+	_teso = move_toward(_teso, tende, delta * 1.6)
+	_sinistro.rotation = Vector3(0, 0, -0.10 - 0.85 * smoothstep(0.0, 1.0, _teso))
 	_braccio.rotation.x = lerp_angle(_braccio.rotation.x, pitch, 1.0 - exp(-delta * 14.0))
 	var mosso := 0.0 if _prima == Vector3.INF else Vector2(p.global_position.x - _prima.x, p.global_position.z - _prima.z).length()
 	_prima = p.global_position
@@ -105,9 +116,12 @@ func segui(p: Node3D, delta: float) -> void:
 	var v := clampf(mosso / maxf(delta, 0.001) / 3.4, 0.0, 1.3)
 	for i in 2:
 		_gambe[i].rotation.x = lerpf(_gambe[i].rotation.x, sin(_passo + PI * i) * 0.48 * v, 1.0 - exp(-delta * 12.0))
+	if solleva > 0.05:
+		for i in 2:
+			_gambe[i].rotation.x = 0.35 * sin(Time.get_ticks_msec() * 0.011 + PI * i) + 0.2
 	_busto.position.y = absf(cos(_passo)) * 0.02 * v
 
 
 ## Dove sta la mano sinistra (nel mondo).
 func mano_sinistra() -> Vector3:
-	return global_transform * Vector3(-0.37, 0.80, -0.05)
+	return _sinistro.global_transform * Vector3(-0.07, -0.66, -0.04) if _sinistro else global_transform * Vector3(-0.45, 0.95, -0.05)

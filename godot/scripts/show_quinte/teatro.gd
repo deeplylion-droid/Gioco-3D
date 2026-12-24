@@ -19,7 +19,7 @@ const LARGA := 1.6
 const LUNGA := DRITTO * 2.0 + PI * RAGGIO      ## 21,5 m
 const PLATEA_Z := 9.3               ## dove comincia la platea
 const CORSIA_X := 6.9
-const FARO := Vector3(1.2, 0.9, 15.2)
+const FARO := Vector3(0.9, 0.9, 15.2)
 const CANALE_X := 6.0               ## mezza larghezza del canale dietro il telo
 const CANALE_Z := -5.35
 ## La porta verso la vasca dello show, in cima alla scala: mondo (-48; 2,6; 21,5).
@@ -36,6 +36,9 @@ var lampadine: MultiMeshInstance3D
 var _accese: PackedFloat32Array = []
 var _volute: PackedFloat32Array = []
 var seggioline: Array[Transform3D] = []
+var grancassa: Node3D
+var _gt := 0.0
+var _colpo := 0.0
 
 
 ## Il punto a [param s] metri dall'inizio della passerella (dal braccio destro a quello sinistro), sul piano x-z.
@@ -227,6 +230,16 @@ func accendi_lampadine(da: float, a: float, quanto: float, resto := 0.0) -> void
 
 
 func _process(delta: float) -> void:
+	if grancassa:
+		_gt += delta
+		_colpo -= delta
+		var u := Nave.gradi
+		var spinta := clampf(-u * 0.10, -0.03, 0.42)
+		grancassa.position = Vector3(-X + 0.50 + maxf(spinta, 0.0), PELO + 0.09 + 0.02 * sin(_gt * 0.9), 6.4 + 0.12 * sin(_gt * 0.23))
+		grancassa.rotation = Vector3(-PI * 0.5 + 0.10 + 0.05 * sin(_gt * 0.7), 0.6 + 0.2 * sin(_gt * 0.11), 0.04 * u)
+		if spinta < 0.02 and _colpo <= 0.0 and u > 0.8:
+			_colpo = 5.0
+			SuoniShow.suona(self, "grancassa", grancassa.global_position, -5.0, randf_range(0.94, 1.04))
 	for i in _volute.size():
 		if not is_equal_approx(_accese[i], _volute[i]):
 			_accese[i] = move_toward(_accese[i], _volute[i], delta * 2.2)
@@ -289,6 +302,13 @@ func _palco_e_retro() -> void:
 	p.tubo(Vector3(xp, USCITA.y + 0.95, Z0 + 1.17), Vector3(xp, USCITA.y + 0.95, Z0 + 1.35), 0.022, PezziShow.ferro())
 	p.forma_box(Vector3(X - xp, 2.4, 0.06), Vector3((X + xp) * 0.5, USCITA.y + 1.2, Z0 + 1.38), &"barriera")
 	p.chiudi(self, "Palco")
+	# il buio oltre la porta della vasca dello show: lo toglie chi attacca la parte 2 (nodo «BuioVasca»)
+	var b := PezziShow.new()
+	b.box(Vector3(1.5, 2.4, 0.02), USCITA + Vector3(0, 1.1, -0.28), PezziShow.nero(), &"metallo")
+	var buio := Node3D.new()
+	buio.name = "BuioVasca"
+	add_child(buio)
+	b.chiudi(buio, "Buio", false)
 
 
 ## Un parapetto d'ottone con la rete, da a a b (la rete dell'orchestra).
@@ -375,6 +395,18 @@ func _orchestra() -> void:
 		p.box(Vector3(0.46, 0.33, 0.012), Transform3D(b * Basis(Vector3.RIGHT, -0.45), q + Vector3(0, 0.50, 0)), nero, &"")
 		p.box(Vector3(0.46, 0.012, 0.06), Transform3D(b, q + Vector3(0, 0.35, 0) + b * Vector3(0, 0, 0.09)), nero, &"")
 	p.chiudi(self, "Leggii")
+	# la grancassa a galla, contro il muro di sinistra: batte a ogni rollio
+	grancassa = preload("res://assets/show_quinte/grancassa.glb").instantiate() as Node3D
+	grancassa.name = "Grancassa"
+	grancassa.position = Vector3(-X + 0.62, PELO + 0.10, 6.4)
+	add_child(grancassa)
+	# in platea, sulla sedia di un bambino, la testa di gommapiuma di qualcuno che lavorava qui
+	for q: Array in [[Vector3(-1.48, PLATEA + 0.31, 11.60), 0.62, 0.15], [Vector3(2.22, PLATEA + 0.31, 12.65), 0.66, -0.2]]:
+		var t := preload("res://assets/show_quinte/pupazzo_polpo.glb").instantiate() as Node3D
+		t.position = q[0]
+		t.scale = Vector3.ONE * q[1]
+		t.rotation.y = PI + q[2]
+		add_child(t)
 
 
 func _acqua() -> void:

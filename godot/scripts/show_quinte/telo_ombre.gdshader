@@ -15,7 +15,9 @@ uniform float sfocato = 0.0;
 uniform vec2 misura = vec2(16.8, 6.2);
 uniform float trasmette = 0.85;
 uniform float trasparente = 0.0;
-uniform float alfa_bagnato = 0.26;
+// quanto si vede attraverso, al piu' (sotto, la stoffa resta)
+uniform float limpido = 0.80;
+uniform sampler2D schermo : hint_screen_texture, repeat_disable, filter_linear_mipmap;
 // palmi e dita che premono da dietro: x, y (m, dall'angolo in basso a sinistra), raggio, spinta verso chi guarda
 uniform vec4 palle[26];
 uniform int quante_palle = 0;
@@ -159,7 +161,18 @@ void fragment() {
 		p = texture(proiezione, uvp).rgb;
 	}
 	v_proj = mix(vec3(1.0), p, usa_proiezione);
-	ALPHA = mix(1.0, alfa_bagnato + 0.45 * v_seam, ww * trasparente);
+	// bagnato: un vetro sporco. Quello che c'e' dietro passa sfocato, piegato dall'acqua che cola, tinto dal cotone;
+	// dove e' appena umido si intravede e basta
+	float passa = smoothstep(0.25, 0.95, ww) * trasparente * limpido * (1.0 - 0.75 * v_seam) * (0.82 + 0.18 * noise(m * 7.0));
+	if (passa > 0.003) {
+		vec2 piega = NORMAL.xy * 0.010 + vec2(noise(m * vec2(30.0, 6.0) + vec2(0.0, TIME * 0.5)) - 0.5, 0.0) * 0.007;
+		vec3 dietro = textureLod(schermo, SCREEN_UV + piega, mix(4.2, 1.1, smoothstep(0.3, 1.0, ww))).rgb;
+		dietro = mix(vec3(dot(dietro, vec3(0.3, 0.55, 0.15))), dietro, 0.80);
+		EMISSION = dietro * vec3(0.92, 0.80, 0.74) * passa;
+		ALBEDO *= 1.0 - passa * 0.85;
+	}
+	// aperto: la colonna di stoffa in mezzo non si tende fra i due lati
+	if (apertura > 0.01 && abs(UV.x - 0.5) < 0.5 / 280.0) { discard; }
 }
 
 void light() {

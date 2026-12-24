@@ -11,11 +11,11 @@ extends Node3D
 signal acceso_cambiato(acceso: bool)
 signal giri_cambiati(giri: float)
 
-const CALDO := Color(1.0, 0.70, 0.36)
+const CALDO := Color(1.0, 0.60, 0.29)
 const BRACE := Color(1.0, 0.30, 0.06)
 
 ## Energia piena, mezzo angolo del cono, portata.
-@export var energia := 7.0
+@export var energia := 9.0
 @export var angolo := 10.5
 @export var portata := 27.0
 ## Ritardo con cui insegue (s).
@@ -33,6 +33,8 @@ var _voluta := Vector3.ZERO
 var _lente: MeshInstance3D
 var _mat_lente: StandardMaterial3D
 var _t := 0.0
+## Il carillon sulla stessa catena: riprende da dove si era fermato, mai da capo.
+var _carillon: AudioStreamPlayer3D
 
 
 func _ready() -> void:
@@ -71,6 +73,7 @@ func _ready() -> void:
 	_mat_lente.emission_energy_multiplier = 0.0
 	_lente.material_override = _mat_lente
 	luce.add_child(_lente)
+	_carillon = SuoniShow.continuo(self, "carillon_manovella")
 	if _voluta == Vector3.ZERO:
 		_voluta = global_position + global_basis * Vector3(0, 0, -10)
 	_mira = _voluta
@@ -93,6 +96,7 @@ func spegni(col_suono := true) -> void:
 		Audio.suona(&"faro_acceso", global_position, 0.0, 0.7)
 	giri = 0.0
 	_voluti = 0.0
+	_suona()
 	_applica()
 	if acceso:
 		acceso = false
@@ -128,7 +132,22 @@ func _process(delta: float) -> void:
 	if acceso and giri <= 0.0 and _voluti <= 0.0:
 		acceso = false
 		acceso_cambiato.emit(false)
+	_suona()
 	_applica()
+
+
+## Il suono è la manovella: rallenta e scende di tono coi giri; ferma, tace subito.
+func _suona() -> void:
+	if _carillon == null or not suoni:
+		return
+	if giri > 0.03:
+		if not _carillon.playing:
+			_carillon.play()
+		_carillon.stream_paused = false
+		_carillon.pitch_scale = 0.30 + 0.70 * giri
+		_carillon.volume_db = linear_to_db(clampf(giri * 1.6, 0.05, 1.0)) - 4.0
+	elif _carillon.playing and not _carillon.stream_paused:
+		_carillon.stream_paused = true
 
 
 func _applica() -> void:
