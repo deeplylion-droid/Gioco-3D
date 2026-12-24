@@ -189,7 +189,7 @@ func _parti(n: Node) -> void:
 	if _bocca.playing and arriva < SESTA_A:
 		_bocca.seek(SESTA_A - arriva)
 	_audio.conteggio[&"lei_firma"] = int(_audio.conteggio.get(&"lei_firma", 0)) + 1
-	_audio.suono_partito.emit(&"lei_firma", _bocca.global_position, &"Lei")
+	_audio.suono_partito.emit(&"lei_firma", _bocca.global_position)
 	firma_partita.emit(n, arriva)
 	if _tanica_sua():
 		_audio.suona(&"testa_nuca")

@@ -373,9 +373,10 @@ func _zona_personale() -> void:
 	# (a 2 m la sua pelle entrava di 6 mm nella parete). Lei sbircia dal bordo destro (a sud, verso l'infermeria): si vede entrando dalla porta
 	# del capannone. Il corridoio è largo 2 m: "troppo vicino" è col naso sul vetro. Compare già mentre arrivi dal
 	# capannone, col muro in mezzo.
-	_oblo("ObloPersonale", OBLO_PERSONALE, Vector3.RIGHT, "sbircia", AABB(Vector3(-37.0, Y - 0.2, 48.1), Vector3(4.0, 3.0, 6.0)),
+	# (qui si può posare la mano sul vetro, contro la sua: squadra mani, PalmoOblo)
+	PalmoOblo.metti(_oblo("ObloPersonale", OBLO_PERSONALE, Vector3.RIGHT, "sbircia", AABB(Vector3(-37.0, Y - 0.2, 48.1), Vector3(4.0, 3.0, 6.0)),
 			{"vasca_larga": 2.56, "vasca_spostata": 0.2, "vasca_fonda": 5.6, "vasca_sotto": 7.0, "vasca_gradino": Vector2(1.6, -1.8),
-			"vicino": 0.9, "lato_sbircia": 1.0})
+			"vicino": 0.9, "lato_sbircia": 1.0}))
 	# le due porte sono nei muri del capannone e dell'infermeria: qui i muri di testa non servono
 	# (la sua luce non prende il cartello delle pozze, a 70 cm: i quadratini restano dei colori delle pozze)
 	_lampada_rossa(Vector3(x + 0.95, Y + 2.25, 49.5), Vector3(-1, -0.5, 0), CartelloPozze.STRATO)

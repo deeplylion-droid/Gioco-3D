@@ -584,7 +584,7 @@ func _suoni_mancanti(cartella: String) -> Array:
 			for re in modi:
 				for m in (re as RegEx).search_all(riga):
 					var nome := m.get_string(1)
-					if not Catalogo.SUONI.has(StringName(nome)):
+					if not (Catalogo.SUONI.has(StringName(nome)) or audio.SINONIMI.has(StringName(nome))):
 						mancanti.append("%s: %s" % [f.get_file(), nome])
 	return mancanti
 

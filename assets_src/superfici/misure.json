@@ -1,7 +1,7 @@
 {
  "vernice": {
   "strato": 0,
-  "pendenza": 1.9,
+  "pendenza": 3.0,
   "contrasto": 0.005,
   "ruvidita": 0.42
  },
@@ -20,7 +20,7 @@
  "cemento": {
   "strato": 3,
   "pendenza": 2.8,
-  "contrasto": 0.01,
+  "contrasto": 0.004,
   "ruvidita": 0.82
  },
  "intonaco": {
@@ -49,7 +49,7 @@
  },
  "vetroresina": {
   "strato": 8,
-  "pendenza": 1.7,
+  "pendenza": 1.9,
   "contrasto": 0.004,
   "ruvidita": 0.33
  },
@@ -116,7 +116,7 @@
  "mosaico": {
   "strato": 19,
   "pendenza": 10.61,
-  "contrasto": 0.023,
+  "contrasto": 0.022,
   "ruvidita": 0.3
  }
 }

@@ -1,0 +1,16 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://shaders/serpentone/pioggia_vuoto.gdshader" id="1_ps7o5"]
+
+[resource]
+resource_name = "campione"
+render_priority = 0
+shader = ExtResource("1_ps7o5")
+shader_parameter/alto = null
+shader_parameter/basso = null
+shader_parameter/velocita = null
+shader_parameter/vento = null
+shader_parameter/quanta = null
+shader_parameter/lampo = null
+shader_parameter/rosa = null
+shader_parameter/rosa_forza = null

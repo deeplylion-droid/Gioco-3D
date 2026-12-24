@@ -142,6 +142,44 @@ func apri_occhi(secondi := 1.1) -> void:
 	queue_free()
 
 
+## Fra le ciglia, una macchia turchese fuori fuoco si stacca dal muro (dal punto [param da], nel mondo) e corre via.
+func scappa(g: Player, da: Vector3) -> void:
+	var cam := g.get_viewport().get_camera_3d()
+	var schermo := g.get_viewport().get_visible_rect().size
+	var qui := schermo * Vector2(0.62, 0.55)
+	if cam and not cam.is_position_behind(da):
+		var u := cam.unproject_position(da)
+		if Rect2(Vector2.ZERO, schermo).grow(200).has_point(u):
+			qui = u
+	var lato := 1.0 if qui.x > schermo.x * 0.5 else -1.0
+	var m := TextureRect.new()
+	var t := GradientTexture2D.new()
+	t.gradient = Gradient.new()
+	t.gradient.offsets = PackedFloat32Array([0.0, 0.45, 1.0])
+	t.gradient.colors = PackedColorArray([Color(TreMani.TURCHESE * 0.8, 0.85), Color(TreMani.TURCHESE * 0.6, 0.40), Color(TreMani.TURCHESE * 0.5, 0.0)])
+	t.fill = GradientTexture2D.FILL_RADIAL
+	t.fill_from = Vector2(0.5, 0.5)
+	t.fill_to = Vector2(1.0, 0.5)
+	m.texture = t
+	m.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	m.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	m.size = Vector2(210, 300)
+	m.position = qui - m.size * 0.5
+	add_child(m)
+	move_child(m, 0)
+	var tw := create_tween().set_parallel()
+	tw.tween_property(m, ^"position:x", qui.x + lato * schermo.x * 0.75 - 105.0, 0.75).set_delay(0.38).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+	tw.tween_property(m, ^"size", Vector2(120, 190), 0.75).set_delay(0.38)
+	tw.tween_property(m, ^"modulate:a", 0.0, 0.25).set_delay(0.95)
+	var dove := da + Vector3.DOWN * 0.5
+	var via := g.global_basis.x * lato
+	Audio.suona(&"pastello_rotola", dove)
+	for i in 7:
+		var passo := create_tween()
+		passo.tween_interval(0.30 + 0.19 * i)
+		passo.tween_callback(func(): Audio.suona(&"passo_bambino_muta", dove + via * 0.55 * i, 2.0 - 1.6 * i))
+
+
 func _ferma() -> void:
 	_giro += 1
 	if _tween and _tween.is_valid():

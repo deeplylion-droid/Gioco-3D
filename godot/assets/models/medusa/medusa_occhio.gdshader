@@ -103,8 +103,8 @@ void light() {
 	float raccolta = clamp(-dot(lato, dir) * 1.6, 0.0, 1.0);
 	DIFFUSE_LIGHT += l * iride * (1.0 - nero) * pow(raccolta, 2.5) * 1.6;
 	// tapeto: la pupilla rimanda la luce a chi la tiene in mano
-	float indietro = pow(clamp(dot(LIGHT, VIEW), 0.0, 1.0), 48.0);
-	SPECULAR_LIGHT += l * lei_rosa * nero * indietro * 2.2;
+	float indietro = pow(clamp(dot(LIGHT, VIEW), 0.0, 1.0), 220.0) * exp(-dot(lato, lato) * 26.0);
+	SPECULAR_LIGHT += l * lei_rosa * nero * indietro * 1.6;
 	// riflesso bagnato
 	vec3 hh = normalize(LIGHT + VIEW);
 	float nh = clamp(dot(NORMAL, hh), 0.0, 1.0);

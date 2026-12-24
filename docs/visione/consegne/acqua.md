@@ -10,13 +10,17 @@
 - Le 12 masse d'acqua più vicine; cubemap rifatta quando cambiano le luci (`WaterManager.rifai_riflessi`).
 - `SchizzoTuffo`: gocce e corona che rifrangono, al posto di capsule grigie. Lo usa la fossa: lì non è ancora stato riguardato.
 
+- **Nell'acqua succede prima** (`DoppioAcqua`, secondo treno): per tutto l'avviso il riflesso la mostra già, capovolta, e sopra
+  l'acqua non c'è nessuno. Solo dove lei esce intera, col giocatore entro 9 m, mai nelle pozze opache. Una copia senza script sullo
+  strato 11, una SubViewport (480x270, 720x405 o 960x540 secondo il preset) accesa solo durante l'avviso.
+
 ## Dentro, spento o da collegare
-- `UscitaBagnata.attiva` (lenzuolo d'acqua, onde, gocciolio) e `DoppioAcqua.attivo` (il riflesso che la mostra prima): falsi di serie.
+- `UscitaBagnata.attiva` (lenzuolo d'acqua, onde, gocciolio): falso di serie, la resa non è finita.
 - `acqua_corrente.gdshader` con `acqua_canale.tres` e `acqua_bassa_veloce.tres`: ricette per tunnel e torre.
-- `distanza_vetro` in `underwater_post` e `water_surface`: per il menu.
+- `distanza_vetro` in `underwater_post` e `water_surface`: per il menu. La rifrazione è `ingrandisce`, spenta (1) di serie.
 
 ## Come si torna indietro
-- `LinguaAcqua.attiva = false`; `onde_forza = 0` negli stili; `rimbalzo = 0`.
+- `DoppioAcqua.attivo = false`; `LinguaAcqua.attiva = false`; `onde_forza = 0` negli stili; `rimbalzo = 0`.
 - Stili della 0.6.1: `godot/proposte/acqua/stile_3_scura_prima.tres` e `stile_2_torbida_prima.tres`.
 
 ## Scelte approvate toccate

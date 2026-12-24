@@ -48,9 +48,12 @@ enum Modo { INTERA, MANO }
 
 const GRUPPO := &"lei_nell_acqua"
 ## La luce rosa sott'acqua: la LuceSottacqua di LeiSbuca (colore, forza, portata).
-const ROSA := Color(1.0, 0.45, 0.75)
-const LUCE_SOTTO := 2.6
-const LUCE_SOTTO_PORTATA := 4.5
+const ROSA := ColoriLuce.LEI
+## Dal 24 dicembre fa ombra: passando sotto un grigliato le sbarre salgono sui muri e ti girano intorno (la gabbia). Per
+## tornare a prima: LUCE_SOTTO 2.6, portata 4.5, GABBIA false.
+const LUCE_SOTTO := 5.0
+const LUCE_SOTTO_PORTATA := 7.0
+const GABBIA := true
 ## Fuori dall'acqua la luce le sta addosso come nelle condotte (SalaInseguimento.LUCE_LEI).
 const LUCE_SU := 6.0
 const LUCE_SU_PORTATA := 9.0
@@ -98,6 +101,8 @@ const LUCE_POZZA_PORTATA := 1.6
 ## (vero, la proposta del coordinatore) o dentro la pozza che guarda indietro il braccio che esce (falso). Vedi
 ## [method camera_morte_mano].
 @export var camera_morte_avanti := true
+## Nel modo MANO: la causa della morte. &"medusa_sotto" (la mette LeiPozze) fa partire «La visita» (MorteVisita).
+var causa_mano: StringName = &"medusa"
 ## Nel modo MANO: da su, quanto aspetta la mano prima di prenderti alla caviglia (s).
 @export var tempo_presa_mano := 0.35
 ## Secondi di getto in faccia che la ricacciano sotto.
@@ -383,7 +388,7 @@ func chiama(punto: Node3D = null) -> bool:
 		_da.y = arrivo.y - 0.4
 		_luce.light_energy = 0.0
 	_luce.omni_range = LUCE_SOTTO_PORTATA
-	_luce.shadow_enabled = false
+	_luce.shadow_enabled = GABBIA
 	_luce.global_position = _da
 	_luce.visible = true
 	_cambia(Fase.ARRIVA)
@@ -466,14 +471,14 @@ func _physics_process(delta: float) -> void:
 				_cambia(Fase.SPEGNE)
 		Fase.SPEGNE:
 			vicinanza = 1.0
-			_luce.light_energy = luce_sotto() * (0.85 + 0.15 * sin(_t * 9.0))
+			_luce.light_energy = luce_sotto()
 			punto_luce = _luce.global_position
 			if _t >= spegnimento:
 				_cambia(Fase.SILENZIO)
 		Fase.SILENZIO:
 			vicinanza = 1.0
 			# la luce ferma, che pulsa piano
-			_luce.light_energy = luce_sotto() * (0.85 + 0.15 * sin(_t * 9.0))
+			_luce.light_energy = luce_sotto()
 			punto_luce = _luce.global_position
 			if _t >= silenzio and _solo_avviso.is_valid():
 				var poi := _solo_avviso
@@ -571,7 +576,7 @@ func gira(punti: PackedVector3Array, velocita := 1.6) -> bool:
 		_luce.global_position = punti[0]
 	_giro_i = 1
 	_luce.omni_range = LUCE_SOTTO_PORTATA
-	_luce.shadow_enabled = false
+	_luce.shadow_enabled = GABBIA
 	if not gia:
 		_luce.light_energy = 0.0
 	_luce.visible = true
@@ -651,7 +656,7 @@ func _muovi_giro(delta: float, p: Node3D) -> void:
 		_luce.reparent(self, false)
 		_brilla(true)
 		_luce.omni_range = LUCE_SOTTO_PORTATA
-		_luce.shadow_enabled = false
+		_luce.shadow_enabled = GABBIA
 		if _punto:
 			_luce.global_position = _sotto(_punto)
 		_giro_i = _vicino_del_giro(_luce.global_position)
@@ -807,7 +812,7 @@ func affiora(punto: Node3D, guarda: Vector3, occhio_sul_pelo := 0.72, clip := "a
 	_lei.visible = true
 	_luce.reparent(self, false)
 	_brilla(true)
-	_luce.shadow_enabled = false
+	_luce.shadow_enabled = GABBIA
 	_luce.omni_range = LUCE_SOTTO_PORTATA
 	_luce.global_position = Vector3(punto.global_position.x, pelo_a(punto) - 0.7, punto.global_position.z)
 	_luce.visible = true
@@ -893,7 +898,7 @@ func _esci_mano() -> void:
 	_luce.global_position = _sotto(_punto)
 	_luce.light_energy = LUCE_POZZA
 	_luce.omni_range = LUCE_POZZA_PORTATA
-	_luce.shadow_enabled = false
+	_luce.shadow_enabled = GABBIA
 	_durata = _anima("pozza_esce")
 	var ap := _ap()
 	if ap:
@@ -918,7 +923,7 @@ func _prendi() -> void:
 		_lei.set_meta(&"camera_morte", camera_morte_mano())
 		_lei.add_to_group(&"medusa_che_prende")
 		presa.emit()
-		GameState.kill_player(&"medusa")
+		GameState.kill_player(causa_mano)
 		return
 	if _lei.has_meta(&"camera_morte"):
 		_lei.remove_meta(&"camera_morte")
@@ -1093,7 +1098,7 @@ func posa_per_il_riscaldamento(acceso: bool, animazione := "") -> void:
 		_luce.global_position = _sotto(q)
 		_luce.light_energy = LUCE_POZZA
 		_luce.omni_range = LUCE_POZZA_PORTATA
-		_luce.shadow_enabled = false
+		_luce.shadow_enabled = GABBIA
 	else:
 		_lei.global_position = q.global_position
 		_luce.reparent(_lei, false)
@@ -1145,9 +1150,17 @@ func _assicura_lei() -> void:
 		_luce.light_energy = 0.0
 		_luce.omni_range = LUCE_SOTTO_PORTATA
 		_luce.light_volumetric_fog_energy = 3.0
-		_luce.shadow_enabled = false
+		_luce.shadow_enabled = GABBIA
 		_luce.visible = false
 		_luce.set_meta(&"risveglio_ignora", true)
+		# le sbarre nitide anche al preset basso; la luce batte col cuore di lei (LuceDiLei, VarianteLuci)
+		_luce.omni_shadow_mode = OmniLight3D.SHADOW_CUBE
+		_luce.omni_attenuation = 0.8
+		_luce.shadow_bias = 0.02
+		_luce.shadow_normal_bias = 0.3
+		_luce.shadow_blur = 0.6
+		_luce.set_meta(&"grafica_priorita_ombra", 0)
+		_luce.set_meta(&"luce_cuore", 0.55)
 		add_child(_luce)
 		_brilla(true)
 	if not (_viso and is_instance_valid(_viso)):
@@ -1180,13 +1193,24 @@ class Bagliore extends Node3D:
 	## Quota del pelo (NAN: dove sta la luce).
 	var pelo := NAN
 	var forza := BRILLA_FORZA
+	## (più satura della luce: nel volume si somma al colore dell'acqua, e il rosa pallido diventa bianco)
+	const TINTA := Color(1.0, 0.24, 0.58)
+	var acceso := false
+
+	func _enter_tree() -> void:
+		if acceso:
+			WaterManager.register_glow(self)
+
+	# (la sala che si ricarica toglie la luce dall'albero prima di liberarla: fuori di lì non ha un posto nel mondo)
+	func _exit_tree() -> void:
+		WaterManager.unregister_glow(self)
 
 	func get_glow_rows() -> Array:
 		var l := get_parent() as Light3D
 		var p := global_position
 		if not is_nan(pelo):
 			p.y = clampf(pelo - 0.13, p.y, p.y + 0.6)
-		var c := l.light_color * l.light_energy * forza
+		var c := TINTA * l.light_energy * forza
 		return [Color(p.x, p.y, p.z, BRILLA_RAGGIO), Color(c.r, c.g, c.b, (l as OmniLight3D).omni_range if l is OmniLight3D else 5.0)]
 
 
@@ -1201,8 +1225,11 @@ static func fai_brillare(l: Light3D, sotto: bool, pelo_acqua := NAN, forza := BR
 			l.add_child(b)
 		b.pelo = pelo_acqua
 		b.forza = forza
-		WaterManager.register_glow(b)
+		b.acceso = true
+		if b.is_inside_tree():
+			WaterManager.register_glow(b)
 	elif b:
+		b.acceso = false
 		WaterManager.unregister_glow(b)
 
 
@@ -1216,7 +1243,7 @@ func _brilla(sotto: bool) -> void:
 	var p := pelo
 	if is_nan(p) and not punti_uscita.is_empty() and punti_uscita[0]:
 		p = punti_uscita[0].global_position.y
-	fai_brillare(_luce, sotto, p, 16.0 if modo == Modo.MANO else BRILLA_FORZA)
+	fai_brillare(_luce, sotto, p, 9.0 if modo == Modo.MANO else BRILLA_FORZA)
 
 
 ## Quando questo specchio viene liberato, quello che ha sotto di condiviso (lei, la luce, il viso) se ne va con lui:

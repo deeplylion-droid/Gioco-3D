@@ -299,10 +299,13 @@ def visita():
     salva('lei', 'lei_visita', e, loudness=-17, picco=-1.5, qualita=6, nota='ti rimette a posto: la presa, l\'acqua, il cerotto')
 
 
+# fatti anche da un'altra squadra: nel gioco c'è il suo (i miei in scartati/doppioni)
+DOPPIONI = set('''finale_giu finale_lanterna finale_piedini finale_tela gomma_cade gomma_striscia gomma_tocca gorgoglio_tubo lei_manata lei_nocca lei_nota_cala lei_sospiro lei_tre_note lei_visita manina pastello_rotola tre_colpi'''.split())
+
 if __name__ == '__main__':
     solo = sys.argv[1:]
     for nome, (cartella, quanti, l, corto, f) in COSE.items():
-        if solo and not any(nome.startswith(s) for s in solo):
+        if nome in DOPPIONI or (solo and not any(nome.startswith(s) for s in solo)):
             continue
         for k in range(quanti):
             r = np.random.default_rng([zlib.crc32(nome.encode()), k])
@@ -312,7 +315,7 @@ if __name__ == '__main__':
             n = nome if quanti == 1 else f'{nome}_{k + 1:02d}'
             salva(cartella, n, y, loudness=l, corto=bool(corto), picco=-1.5, qualita=5)
     for f in (conta_di_lei, ninna, visita):
-        if not solo or f.__name__ in solo:
+        if (not solo or f.__name__ in solo) and f is not visita:
             f()
     p = QUI + '/altezze.json'
     v = json.load(open(p, encoding='utf-8'))

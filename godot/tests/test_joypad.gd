@@ -256,12 +256,14 @@ func _run() -> void:
 			"a metà levetta molto più piano che in fondo (%.3f contro %.3f: risposta non lineare)" % [piano, tutto])
 	p.set_look(0.0, 0.0)
 	_asse(JOY_AXIS_RIGHT_X, 1.0)
-	await _secondi(1.0)
+	# (prima che parta la spinta di chi la tiene in fondo: levetta_spinta_dopo)
+	var tempo := minf(p.levetta_spinta_dopo, 1.0)
+	await _secondi(tempo)
 	_asse(JOY_AXIS_RIGHT_X, 0.0)
 	await _fisica(2)
 	var gradi := rad_to_deg(-p.yaw)
-	check(absf(gradi - p.velocita_levetta * p._sensibilita_levetta) < 15.0,
-			"tutta a destra per 1 s: si gira a destra di circa %.0f gradi (%.0f)" % [p.velocita_levetta * p._sensibilita_levetta, gradi])
+	var previsti := p.velocita_levetta * p._sensibilita_levetta * tempo
+	check(absf(gradi - previsti) < 15.0, "tutta a destra per %.1f s: si gira a destra di circa %.0f gradi (%.0f)" % [tempo, previsti, gradi])
 	p.set_look(0.0, 0.0)
 	_asse(JOY_AXIS_RIGHT_Y, -1.0)
 	await _secondi(0.3)
@@ -442,7 +444,7 @@ func _run() -> void:
 		var ctrl: Dictionary = mo.get(&"_controlli")
 		var sl := ctrl.get("sensibilita_levetta") as HSlider
 		var vib := ctrl.get("vibrazione") as Control
-		check(sl != null and vib != null and vib is BaseButton and (vib as BaseButton).button_pressed,
+		check(sl != null and vib is HSlider and (vib as HSlider).value > 0.0,
 				"ci sono la sensibilità della levetta e la vibrazione (accesa)")
 		giri = 0
 		while _focus() != sl and giri < 6:
