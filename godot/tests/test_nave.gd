@@ -187,6 +187,19 @@ func _fiato() -> void:
 	check(Nave.tempo > t and WaterManager.time > w and Nave.ritmo == 1.0, "e poi riparte da dov'era")
 
 
+	var lei := Node3D.new()
+	mondo.add_child(lei)
+	lei.position = Vector3(3, 1, 0)
+	Regista.azzera()
+	check(SalaNave.trattieni_il_fiato(lei, 1.0), "la scena parte")
+	check(not SalaNave.trattieni_il_fiato(lei, 1.0), "e non due volte")
+	await _passi(40)
+	check(Nave.ritmo == 0.0 and Nave.richiamo == lei.position and Nave.richiamo_quanto == 1.0, "tutto fermo, il rosa viene da lei")
+	await _passi(80)
+	check(get_tree().root.get_node_or_null(^"FiatoDelMare") == null and Nave.richiamo_di == null and Nave.ritmo == 1.0, "si libera da sé")
+	check(not SalaNave.trattieni_il_fiato(lei), "una volta sola per partita")
+
+
 func _passi(n: int) -> void:
 	for i in n:
 		await get_tree().process_frame

@@ -267,16 +267,20 @@ vec4 trace_ssr(vec3 origin_v, vec3 dir_v, mat4 proj, mat4 inv_proj, mat4 inv_vie
 	return vec4(col / wsum, conf);
 }
 
+// quanto sale il pelo per metro dal centro della vasca (la nave pende, l'acqua no): lo scrive WaterBody
+uniform vec2 pendenza = vec2(0.0);
+
 void vertex() {
 	vec3 wp = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
-	float h = water_ripple_height_tex(ripple_tex, ripple_rect, wp.xz) * ripple_height_scale - flow_dip(wp.xz);
+	float h = water_ripple_height_tex(ripple_tex, ripple_rect, wp.xz) * ripple_height_scale - flow_dip(wp.xz)
+			+ dot(wp.xz - MODEL_MATRIX[3].xz, pendenza);
 	VERTEX.y += h;
 	v_world = wp + vec3(0.0, h, 0.0);
 }
 
 void fragment() {
 	vec3 wp = v_world;
-	float level = (MODEL_MATRIX * vec4(0.0, 0.0, 0.0, 1.0)).y;
+	float level = MODEL_MATRIX[3].y + dot(wp.xz - MODEL_MATRIX[3].xz, pendenza);
 	vec3 cam = CAMERA_POSITION_WORLD;
 	vec3 to_frag = wp - cam;
 	float cam_dist = length(to_frag);
@@ -312,7 +316,7 @@ void fragment() {
 	float e = 0.03;
 	vec2 dip_slope = vec2(flow_dip(wp.xz + vec2(e, 0.0)) - flow_dip(wp.xz - vec2(e, 0.0)),
 			flow_dip(wp.xz + vec2(0.0, e)) - flow_dip(wp.xz - vec2(0.0, e))) / (2.0 * e);
-	s -= dip_slope;
+	s += pendenza - dip_slope;
 	vec4 rip = water_ripple_sample_tex(ripple_tex, ripple_rect, wp.xz);
 	s += rip.xy * ripple_normal_strength;
 	if (any(isnan(s)) || any(isinf(s))) {

@@ -59,6 +59,12 @@ const FOAM_TEX := preload("res://addons/acqua/textures/foam.png")
 ## Velocita' con cui la banda bagnata sulle pareti si asciuga (m/s).
 @export var dry_speed := 0.01
 
+@export_group("Nave")
+## Quanto il pelo segue la verticale vera (autoload Nave): 0 fermo, 1 orizzontale davvero. Il livello di gioco non cambia.
+@export_range(0.0, 1.0, 0.05) var guadagno_pendenza := 0.4
+## Quanto può salire il pelo a un'estremità (m). -1: fino a 3 cm sotto [member max_level].
+@export var spazio_pendenza := -1.0
+
 @export_group("Scarico")
 ## Se vero, quando il livello scende si forma un gorgo sullo scarico.
 @export var vortex_on_drain := false
@@ -93,6 +99,11 @@ var wet_level := -0.3
 var material: ShaderMaterial
 var ripple_sim: WaterRippleSim
 
+## Quanto sale il pelo per metro verso +X e +Z, dal centro (la nave che pende).
+var pendenza := Vector2.ZERO
+var _pendenza_vista := Vector2.ZERO   # la più grande di recente: la fascia di parete rimasta bagnata
+var _nave: Node
+
 var _surface: MeshInstance3D
 var _animating := false
 var _planar: Node3D
@@ -115,6 +126,7 @@ func _ready() -> void:
 	_rebuild_surface()
 	_apply_style()
 	_apply_level()
+	_nave = get_node_or_null(^"/root/Nave")
 	var wm := _wm()
 	if wm:
 		wm.register_body(self)
@@ -155,6 +167,7 @@ func _process(delta: float) -> void:
 		wet_level = level
 	else:
 		wet_level = maxf(level, wet_level - dry_speed * delta)
+	_pendi(delta)
 	# gorgo sullo scarico mentre si svuota
 	if vortex_on_drain:
 		var draining := level < old - 1e-6
@@ -175,6 +188,33 @@ func _process(delta: float) -> void:
 	_mark_dirty()
 	if ripple_sim:
 		ripple_sim.step(delta)
+
+
+## Il pelo resta orizzontale davvero mentre la nave pende: sale da una parte, sempre 3 cm sotto il bordo (se la vasca è
+## piena fino all'orlo, al più 3,5 cm).
+func _pendi(delta: float) -> void:
+	var p := Vector2.ZERO
+	if _nave and guadagno_pendenza > 0.0:
+		var g: Vector3 = _nave.giu
+		p = Vector2(g.x, g.z) / maxf(-g.y, 0.2) * guadagno_pendenza
+		var sale := absf(p.x) * size.x * 0.5 + absf(p.y) * size.y * 0.5
+		var bordo := spazio_pendenza if spazio_pendenza >= 0.0 else maxf(max_level - level - 0.03, 0.035)
+		var spazio := minf(bordo, maxf(level - bottom, 0.0) * 0.5)
+		if sale > spazio:
+			p *= spazio / sale
+	_pendenza_vista = Vector2(maxf(absf(p.x), _pendenza_vista.x - 0.0006 * delta),
+			maxf(absf(p.y), _pendenza_vista.y - 0.0006 * delta))
+	if p != pendenza:
+		pendenza = p
+		if material:
+			material.set_shader_parameter("pendenza", p)
+
+
+## La quota del pelo in un punto, con la nave che pende e senza le onde.
+func quota_in(p: Vector3) -> float:
+	var c := global_position
+	return level + clampf(p.x - c.x, -size.x * 0.5, size.x * 0.5) * pendenza.x \
+			+ clampf(p.z - c.z, -size.y * 0.5, size.y * 0.5) * pendenza.y
 
 
 # --- API -------------------------------------------------------------------------------------
@@ -224,7 +264,7 @@ func get_surface_height(p: Vector3) -> float:
 	var wm := _wm()
 	var t: float = wm.time if wm else 0.0
 	var w := 0.006 * sin(p.x * 1.7 + t * 1.3) + 0.005 * sin(p.z * 2.3 - t * 1.1)
-	return level + w - _flow_dip(Vector2(p.x, p.z))
+	return quota_in(p) + w - _flow_dip(Vector2(p.x, p.z))
 
 
 ## Velocita' dell'acqua in superficie (m/s, in pianta) dovuta a gorghi e aspirazione.
@@ -285,7 +325,7 @@ func splash(world_pos: Vector3, strength := 1.0) -> void:
 		s.play(strength)
 
 
-## Righe per la tabella globale degli shader (4 colori RGBA float).
+## Righe per la tabella globale degli shader (5 colori RGBA float).
 func get_shader_rows() -> Array:
 	var c := global_position
 	var st := style if style else WaterStyle.new()
@@ -295,6 +335,7 @@ func get_shader_rows() -> Array:
 		Color(level, wet_level, st.caustics_strength if not is_empty() else 0.0, st.caustics_scale),
 		Color(st.absorption.x, st.absorption.y, st.absorption.z, st.turbidity),
 		Color(fog.r, fog.g, fog.b, bottom),
+		Color(pendenza.x, pendenza.y, _pendenza_vista.x, _pendenza_vista.y),
 	]
 
 

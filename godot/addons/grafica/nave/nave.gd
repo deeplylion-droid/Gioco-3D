@@ -17,6 +17,7 @@ extends Node
 ##   Nave.spinta(1.5, 1.2)         un colpo sullo scafo; Nave.respinta() quello che dà il mare quando la spruzzi.
 ##   Nave.grande_onda()            falso se adesso non si può (lei è vicina, scale, scivoli, troppo presto).
 ##   Nave.trattieni(6.0)           il mare trattiene il fiato.
+##   Nave.aria_vicina.di_altri(p)  una nuvoletta di fiato dove non c'è nessuno. Fascio.metti(lampada) il cono di luce nell'aria.
 ##   Nave.ferma(t)                 scatti e controlli: tutto fermo al tempo t; Nave.ferma_a(-1.0) a un estremo;
 ##                                 Nave.riparti() toglie il fermo.
 ##   segnali: estremo (gemiti, porte, grate), onda, lampo, tuono, colpo, fiato_mare
@@ -87,12 +88,16 @@ var zona: ZonaNave = null
 var aria := 0.0
 var pioggia := 1.0
 var bagnato := 0.0
+## I granelli e il fiato attorno a chi guarda.
+var aria_vicina: AriaVicina
 ## Il lampo adesso (0-1 e oltre, «riduci lampi» già dentro) e da dove viene (unitario, verso il fulmine).
 var lampo_adesso := 0.0
 var lampo_verso := Vector3.UP
 ## Dove tira lei, e quanto è vicina (0-1).
 var richiamo := Vector3.ZERO
 var richiamo_quanto := 0.0
+## Un nodo da cui tira lei per forza (una scena scritta): vale finché non torna null.
+var richiamo_di: Node3D = null
 
 var _forza_passo := 0.05
 var _forza_base := 0.3
@@ -140,6 +145,8 @@ func _enter_tree() -> void:
 func _ready() -> void:
 	_caso.seed = 7
 	attiva = not OS.get_cmdline_args().has("--script")
+	aria_vicina = AriaVicina.new()
+	add_child(aria_vicina)
 
 
 # --- Il moto ---------------------------------------------------------------------------------
@@ -262,6 +269,9 @@ func _process(delta: float) -> void:
 			a.muovi(self, dt)
 	else:
 		_calcola()
+	if richiamo_di and is_instance_valid(richiamo_di) and richiamo_di.is_inside_tree():
+		richiamo = richiamo_di.global_position
+		richiamo_quanto = 1.0
 	_muovi_fulmine(delta)
 	_scrivi()
 
