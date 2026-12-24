@@ -160,7 +160,7 @@ for z in (-1.06, -.66):                         # i montanti della scaletta, fin
 F0, F1 = Y1 - .055, Y1 - .004
 ob.append(scatola((CX - M - .01, F0, CZ - M - .01), (CX - M + .13, F1, CZ + M + .01), 'ferro_arrugginito'))
 ob.append(scatola((CX + M - .15, F0, CZ - M - .01), (CX + M + .01, F1, CZ + M + .01), 'ferro_arrugginito'))
-ob.append(scatola((CX - M, F0, CZ - .035), (CX + M, F1, CZ + .035), 'ferro_arrugginito'))
+ob.append(scatola((CX - M + .1, F0 + .006, CZ - .035), (CX + M - .1, F1 - .001, CZ + .035), 'ferro_arrugginito'))
 for x in (-1.0, .95):                            # le staffe dei tubi, nel muro
     for y in (6.4, 7.5): ob.append(scatola((CX - M - .01, y, CZ + x - .02), (CX - M + .11, y + .04, CZ + x + .02), 'ferro_arrugginito'))
 for x in (-1.0, .95):                            # due tubi che salgono negli angoli
