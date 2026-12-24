@@ -10,6 +10,8 @@ extends Node
 
 var current: Interactable = null
 var player: Player
+var _punto := Vector3.ZERO
+var _normale := Vector3.UP
 
 
 func setup(p: Player) -> void:
@@ -24,7 +26,10 @@ func _physics_process(_delta: float) -> void:
 		current = found
 		player.interaction_target_changed.emit(current)
 	if current and player.input_enabled and Input.is_action_just_pressed("interact"):
-		current.interact(player)
+		# la mano va all'oggetto e interact() parte al contatto (GestiMani); senza corpo o senza gesti, subito
+		var corpo := Corpo.di(player)
+		if corpo == null or not corpo.gesti.esegui(current, _punto, _normale):
+			current.interact(player)
 		# L'oggetto può essere sparito o cambiato: aggiorna il testo al prossimo tick.
 		current = null
 		player.interaction_target_changed.emit(null)
@@ -40,6 +45,8 @@ func _find_target() -> Interactable:
 	if hit.is_empty():
 		return null
 	var target := hit.collider as Interactable
+	_punto = hit.position
+	_normale = hit.normal
 	if target and not target.is_queued_for_deletion() and target.can_interact(player):
 		return target
 	return null
