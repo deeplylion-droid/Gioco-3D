@@ -232,6 +232,9 @@ func _scena_squalo(start: Marker3D) -> void:
 	# (dalla 0.3.23) il buio coi tre lampi, ti annusa con la goccia sullo schermo, i morsi imprevedibili
 	var luce_t: float = s.tempi.get("luce", 0.0)
 	var apre_t: float = s.tempi.get("apre", minaccia_t - 0.4)
+	# (24 dicembre, il bagnino) fra la luce e il fiuto ci sono le tre spinte sul petto: qui la camera è ancora sdraiata
+	var su_t: float = s.tempi.get("annusa_da", luce_t)
+	var petto_min := INF
 	var goccia_t: float = s.tempi.get("goccia", 4.4)
 	var morsi: Array = s.tempi.get("morsi", [])
 	var pausa: Array = s.tempi.get("pausa", [0.0, 0.0])
@@ -306,7 +309,7 @@ func _scena_squalo(start: Marker3D) -> void:
 		var av := -cam.global_basis.z
 		if avanti_prima != Vector3.ZERO:
 			var vel := rad_to_deg(av.angle_to(avanti_prima)) * 60.0
-			if vel_prima >= 0.0 and t > luce_t + 1.0 and absf(vel - vel_prima) > scatto:
+			if vel_prima >= 0.0 and t > su_t + 1.0 and absf(vel - vel_prima) > scatto:
 				scatto = absf(vel - vel_prima)
 				scatto_quando = "a %.2f s" % t
 			vel_prima = vel
@@ -326,6 +329,9 @@ func _scena_squalo(start: Marker3D) -> void:
 			morso_min = minf(morso_min, (s.call(&"_bone_mondo", "bocca") as Vector3).distance_to(s.call(&"_bone_mondo", "mento_punta")))
 		if s.squalo == null or not s.squalo.visible:
 			continue
+		if t > luce_t + 0.2 and t < su_t - 0.15:
+			var mano_l: Vector3 = s.call(&"_bone_mondo", "mano.L")
+			petto_min = minf(petto_min, mano_l.y - p.global_position.y)
 		if mani_oggetti == "":
 			for lato in ["L", "R"]:
 				var im := sch.find_bone("mano." + lato)
@@ -352,10 +358,10 @@ func _scena_squalo(start: Marker3D) -> void:
 		var bocca: Vector3 = s.call(&"_punto_bocca")
 		var apertura: float = s.call(&"_bone_mondo", "bocca").distance_to(s.call(&"_bone_mondo", "mento_punta"))
 		# ti annusa: la bocca chiusa, il muso dalla sua sinistra alla sua destra (rispetto a dove guarda all'inizio)
-		if t > luce_t + 0.3 and t < apre_t - 0.1:
+		if t > su_t + 0.3 and t < apre_t - 0.1:
 			annusa_chiusa = maxf(annusa_chiusa, apertura)
 		# (rispetto alla camera: è lì che si sente il fiuto, attaccato alla bocca)
-		if absf(t - (luce_t + 0.8)) < 0.009 or absf(t - (apre_t - 0.45)) < 0.009:
+		if absf(t - (su_t + 0.8)) < 0.009 or absf(t - (apre_t - 0.45)) < 0.009:
 			annusa_lato.append((bocca - occhio).dot(p.camera.global_basis.x.normalized()))
 		# la pausa: la testa ferma (meno di 4 cm/s), la bocca spalancata
 		var testa_q: Vector3 = s.call(&"_bone_mondo", "testa")
@@ -478,6 +484,8 @@ func _scena_squalo(start: Marker3D) -> void:
 		"a ogni lampo lui è più vicino (la testa a %s m)" % str(lampi_dist.map(func(x): return snappedf(x, 0.01))))
 	check(lampi_angolo < 30.0, "e nei lampi la camera lo guarda (al più %.0f° di lato)" % lampi_angolo)
 	check(lampo_luce > 5.0, "e una luce lo illumina davanti (forza %.1f, nel primo lampo)" % lampo_luce)
+	check((s.tempi.get("spinte", []) as Array).size() == 3 and petto_min > 0.22 and petto_min < 0.45,
+		"tre spinte, con la mano sul petto (il polso scende a %.2f m da terra)" % petto_min)
 	check(annusa_chiusa < chiusa_rif + 0.03, "annusando la bocca è chiusa (labbro-mento al più %.3f m)" % annusa_chiusa)
 	check(annusa_lato.size() == 2 and annusa_lato[0] < -0.1 and annusa_lato[1] > 0.1,
 		"il muso (e il fiuto) passa dalla sinistra alla destra della camera (%s m)" % str(annusa_lato.map(func(x): return snappedf(x, 0.01))))
