@@ -1,6 +1,6 @@
 extends Node
 ## Test delle ripartenze, parte B (scelta C = A+B dell'utente, GDD "Dopo la 0.3.20"): la prima morte a un checkpoint ha
-## la scena intera (2 s, poi gli occhi chiusi); dalla seconda di fila allo stesso checkpoint dura 1,1 s (la presa fino al morso, poi nero).
+## la scena intera (2,7 s, con gli occhi già chiusi); dalla seconda di fila allo stesso checkpoint dura 1,1 s (la presa fino al morso, poi nero).
 ## Un checkpoint nuovo o una nuova partita ricominciano dalla scena intera. Senza ricaricare il livello: la sequenza si
 ## stacca da GameState prima che finisca.
 ## Uso: godot --headless --path godot --fixed-fps 60 --script res://tests/run.gd -- res://tests/test_morte_breve.gd
@@ -24,7 +24,7 @@ func _run() -> void:
 	GameState.snapshot = {"scene": "res://prova.tscn", "checkpoint": "a"}
 
 	var s1 := await _muori()
-	check(not bool(s1[0]) and is_equal_approx(float(s1[1]), 2.0), "prima morte al checkpoint a: scena intera (%.1f s)" % s1[1])
+	check(not bool(s1[0]) and is_equal_approx(float(s1[1]), 2.7), "prima morte al checkpoint a: scena intera (%.1f s)" % s1[1])
 	var s2 := await _muori()
 	check(bool(s2[0]) and float(s2[1]) <= 1.1, "seconda morte allo stesso checkpoint: scena breve (%.1f s)" % s2[1])
 	var s3 := await _muori()

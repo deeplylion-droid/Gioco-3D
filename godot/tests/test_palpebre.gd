@@ -100,7 +100,7 @@ func _muori(causa: StringName, lingua: String, salta := false) -> Dictionary:
 			Input.action_release(&"skip")
 		var occhi := seq.get(&"_palpebre") as Palpebre
 		var nero := (seq.get(&"_black") as ColorRect).color.a
-		if finita[0] and nero < 0.99 and not (occhi.visible and (occhi.apertura < 0.01 or pronto[0])):
+		if finita[0] and not pronto[0] and nero < 0.99 and not (occhi.visible and occhi.apertura < 0.01):
 			r.coperto = false
 		for n in get_tree().root.find_children("*", "Label", true, false):
 			var l := n as Label

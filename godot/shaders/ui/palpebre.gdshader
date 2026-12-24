@@ -50,7 +50,7 @@ void fragment() {
 	float pelle = 0.78 + 0.30 * n2(q * 3.0 + 4.0) + 0.12 * n2(q * 70.0);
 	// il nero non è mai nero: un rosso di carne, appena
 	vec3 col = vec3(0.012, 0.0028, 0.0034) * pelle;
-	col += (colore * colore * vec3(1.0, 0.62, 0.68) + vec3(0.10, 0.010, 0.012)) * g * dita * pelle * 0.46 * luce;
+	col += (colore * colore * vec3(1.0, 0.62, 0.68) + vec3(0.10, 0.010, 0.012) * colore.r) * g * dita * pelle * 0.66 * luce;
 	col *= 1.0 - 0.34 * vene * smoothstep(0.05, 0.35, g) * luce;
 	// la fessura fa luce sull'orlo
 	col += vec3(0.10, 0.035, 0.030) * smoothstep(0.5, 0.0, abs(q.y - 0.03)) * smoothstep(0.0, 0.25, a) * (1.0 - smoothstep(0.6, 1.2, a)) * 0.35;

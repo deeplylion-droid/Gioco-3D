@@ -10,9 +10,9 @@ const SHADER := preload("res://shaders/ui/palpebre.gdshader")
 static var shader_del_regista := false
 ## La culla: da un lato all'altro e ritorno in questi secondi (lo stesso della ninna nanna, genera_regia.py).
 const CULLA := 4.2
-const ROSA := Color(1.0, 0.30, 0.50)
+const ROSA := Color(1.0, 0.30, 0.64)
 const TURCHESE := Color(0.157, 0.667, 0.686)
-const ACQUA := Color(0.16, 0.42, 0.46)
+const ACQUA := Color(0.24, 0.70, 0.74)
 
 var apertura := 1.0
 var luce := 0.0

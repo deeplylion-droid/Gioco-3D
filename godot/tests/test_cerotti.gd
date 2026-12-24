@@ -33,7 +33,7 @@ func _run() -> void:
 		check(int(Audio.conteggio.get(&"ninna_nanna", 0)) == ninne + 1 and int(Audio.conteggio.get(&"cerotto_strappo", 0)) == strappi + 1 \
 				and r["comandi"] and r["camera"] and _accesi() == mini(k + 1, 8),
 				"presa %d: canta, il cerotto, comandi e camera a posto dopo %.1f s, %d cerotti" % [k + 1, r["risveglio"], _accesi()])
-	check(durate[0] > 4.8 and durate[1] < 1.2 and durate[2] < 1.9 and durate[9] < 1.9, "durate: %.1f, %.1f, poi %.1f s" % [durate[0], durate[1], durate[2]])
+	check(durate[0] > 2.5 and durate[0] < 3.0 and durate[1] < 1.2 and durate[2] < 1.9 and durate[9] < 1.9, "durate: %.1f, %.1f, poi %.1f s" % [durate[0], durate[1], durate[2]])
 	check(is_instance_valid(TiRimetteAPosto._corrente) and TiRimetteAPosto._corrente.strada.size() >= 3, "le impronte arrivano fino al giocatore")
 	var caduti := int(Audio.conteggio.get(&"caduta_vuoto", 0))
 	var c := await _muori(&"caduta")
