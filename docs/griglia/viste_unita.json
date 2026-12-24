@@ -1,0 +1,99 @@
+{
+"u1_ingresso": {
+"zona": "sala",
+"carica": "unita",
+"stato": "viva",
+"pos": [
+0,
+1.6,
+18.6
+],
+"yaw": 0,
+"pitch": -3
+},
+"u2_lei_vicina": {
+"zona": "sala",
+"carica": "unita",
+"stato": "viva",
+"pos": [
+0,
+1.6,
+12.6
+],
+"yaw": 0,
+"pitch": -3
+},
+"u3_bordo_piscina": {
+"zona": "sala",
+"carica": "unita",
+"stato": "viva",
+"pos": [
+0,
+1.6,
+9.5
+],
+"yaw": 0,
+"pitch": -15
+},
+"u4_porta_interni": {
+"zona": "sala",
+"carica": "unita",
+"stato": "viva",
+"pos": [
+3,
+1.6,
+8
+],
+"yaw": 165,
+"pitch": -3
+},
+"u5_lampo": {
+"zona": "sala",
+"carica": "unita",
+"stato": "lampo",
+"pos": [
+0,
+1.6,
+18.6
+],
+"yaw": 0,
+"pitch": -3
+},
+"u6_buio_ingresso": {
+"zona": "sala",
+"carica": "unita",
+"stato": "morta",
+"pos": [
+0,
+1.6,
+18.6
+],
+"yaw": 0,
+"pitch": -3
+},
+"u7_acquari": {
+"zona": "sala",
+"carica": "unita",
+"stato": "morta",
+"pos": [
+12.04,
+1.6,
+-13.47
+],
+"yaw": -80,
+"pitch": -3
+},
+"u8_lei_sbuca": {
+"zona": "sala",
+"carica": "unita",
+"stato": "morta",
+"pos": [
+-14.28,
+1.6,
+-3.78
+],
+"yaw": 0,
+"pitch": -10,
+"lei_fossa": true
+}
+}

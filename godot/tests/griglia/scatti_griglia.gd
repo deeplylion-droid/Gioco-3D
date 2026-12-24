@@ -13,6 +13,8 @@ const PARTI := {
 	"tecnici": ["Tecnici"],
 	"sala": ["Sala", "LuciSala", "Vasca", "Vasche", "Piscina"],
 	"acquari": ["Sala", "LuciSala", "Vasche", "Gioco/EnigmaAcquari"],
+	# la sala unita: tutto quello che si vede insieme, con gli innesti delle squadre (serve la memoria di scorta)
+	"unita": ["Sala", "LuciSala", "Vasca", "Vasche", "Piscina", "Gioco/EnigmaAcquari", "Gioco/LeiSbuca"],
 }
 
 var ps: RefCounted
@@ -48,11 +50,24 @@ func _run() -> void:
 		Engine.set_meta(m, true)
 	Grafica.applica_preset(OS.get_environment("PRESET") if OS.get_environment("PRESET") != "" else "alto")
 	await _carica(parte)
+	printerr("CRONO: caricata la parte %s, preset %s, %.0f s dall'avvio" % [parte, Grafica.preset_attuale() if Grafica.has_method(&"preset_attuale") else "?", Time.get_ticks_msec() / 1000.0])
 	cam = Camera3D.new()
 	cam.near = 0.05
 	radice.add_child(cam)
 	cam.make_current()
 	cam.fov = float(Grafica.valore("fov"))
+	# ANISO=0: senza filtro anisotropico (llvmpipe lo fa con un ciclo sui texel: con derivate enormi non finisce più)
+	if OS.get_environment("ANISO") != "":
+		get_viewport().anisotropic_filtering_level = int(OS.get_environment("ANISO")) as Viewport.AnisotropicFiltering
+		print("ANISO %d" % get_viewport().anisotropic_filtering_level)
+	# SENZA=ReflectionProbe,VoxelGI: spegne tutti i nodi di quelle classi (per cercare che cosa pianta il fotogramma)
+	for classe in OS.get_environment("SENZA").split(",", false):
+		for n in get_tree().root.find_children("*", classe, true, false):
+			(n as Node3D).visible = false
+			print("SENZA %s" % n.get_path())
+	if OS.get_environment("GRUPPI") != "":
+		await _per_gruppi(viste[0])
+		return
 	await _fisica(30)
 	# prima gli stati vivi, poi il lampo, poi i morti: il blackout non torna indietro pulito
 	var ordine := {"viva": 0, "lampo": 1, "morta": 2}
@@ -64,9 +79,18 @@ func _run() -> void:
 			ora = v["stato"]
 			GameState.imposta_luci(GameState.Luci.BLACKOUT if ora == "morta" else GameState.Luci.PRIMA_DEL_RISVEGLIO)
 		_vai(v)
+		if v.get("lei_fossa", false):
+			STATI.applica(radice, "lei_fossa")
+			var fossa := radice.get_node(^"Gioco/LeiSbuca").get(&"superficie_fossa") as Node3D
+			var c := (fossa as MeshInstance3D).global_transform * (fossa as MeshInstance3D).get_aabb().get_center()
+			cam.look_at(c + Vector3.UP * 0.9)
+			print("FOSSA %s dalla camera %s" % [c, cam.global_position])
 		Engine.time_scale = 12.0
 		for i in int(v.get("fermi", 14)):
+			var t1 := Time.get_ticks_msec()
 			await get_tree().process_frame
+			if OS.get_environment("CRONO") != "":
+				printerr("CRONO %s fotogramma %d: %.1f s" % [v["nome"], i, (Time.get_ticks_msec() - t1) / 1000.0])
 		Engine.time_scale = 1.0
 		_fermi(ora)
 		for i in 6:
@@ -127,11 +151,18 @@ func _carica(parte: String) -> void:
 	if PARTI.has(parte):
 		ps = PARTI_SALA.new()
 		ps.raggio = 22.0
-		radice = await ps.carica(get_tree(), PARTI[parte])
+		# SOLO_PARTI=Sala,LuciSala: solo quei pezzi (per cercare quello che pianta il fotogramma)
+		var pezzi: Array = PARTI[parte]
+		if OS.get_environment("SOLO_PARTI") != "":
+			pezzi = Array(OS.get_environment("SOLO_PARTI").split(","))
+		radice = await ps.carica(get_tree(), pezzi)
 		giocatore = ps.giocatore
 		UnificaMateriali.unifica(radice)
-		if parte in ["sala", "acquari"]:
+		if parte in ["sala", "acquari", "unita"]:
 			_nebbia_della_sala()
+		if parte in ["sala", "unita"] and ResourceLoader.exists("res://scripts/zone/innesti.gd"):
+			# (la sala li monta da sé, ma qui il suo script non c'è)
+			(load("res://scripts/zone/innesti.gd") as GDScript).call(&"monta", radice, &"sala")
 		if parte == "acquari":
 			STATI.applica(radice, "risolto" if OS.get_environment("RISOLTO") != "" else "ritorno")
 	elif parte == "risalita":
@@ -198,3 +229,97 @@ func _nebbia_della_sala() -> void:
 func _fisica(n: int) -> void:
 	for i in n:
 		await get_tree().physics_frame
+
+
+## Quale materiale pianta il fotogramma: si parte con tutte le mesh spente e si accendono per shader, un gruppo alla volta,
+## scrivendo prima e dopo. L'ultima riga «accendo» senza il suo tempo è il colpevole. (GRUPPI=1)
+func _per_gruppi(v: Dictionary) -> void:
+	_vai(v)
+	var gruppi := {}
+	for n in radice.find_children("*", "GeometryInstance3D", true, false):
+		var g := n as GeometryInstance3D
+		if not g.is_visible_in_tree():
+			continue
+		var chiave := "standard"
+		var mats: Array = [g.material_override, g.material_overlay]
+		if g is MeshInstance3D and (g as MeshInstance3D).mesh:
+			for i in (g as MeshInstance3D).mesh.get_surface_count():
+				mats.append((g as MeshInstance3D).get_active_material(i))
+		elif g is MultiMeshInstance3D and (g as MultiMeshInstance3D).multimesh and (g as MultiMeshInstance3D).multimesh.mesh:
+			for i in (g as MultiMeshInstance3D).multimesh.mesh.get_surface_count():
+				mats.append((g as MultiMeshInstance3D).multimesh.mesh.surface_get_material(i))
+		for m in mats:
+			if m is ShaderMaterial and (m as ShaderMaterial).shader:
+				var via := (m as ShaderMaterial).shader.resource_path
+				chiave = via if via != "" else "shader senza file (%s)" % g.name
+				break
+		if g is GPUParticles3D or g is CPUParticles3D:
+			chiave = "particelle " + chiave
+		if not gruppi.has(chiave):
+			gruppi[chiave] = []
+		gruppi[chiave].append(g)
+	for k in gruppi:
+		for g in gruppi[k]:
+			(g as GeometryInstance3D).visible = false
+	_crono("vuoto (luci, nebbia, cielo, effetti)")
+	await get_tree().process_frame
+	await get_tree().process_frame
+	await get_tree().process_frame
+	if OS.get_environment("GRUPPI") == "luci":
+		await _per_luci(gruppi)
+		return
+	var ordine := gruppi.keys()
+	ordine.sort()
+	for k in ordine:
+		_crono("%s: %d nodi, il primo %s" % [k, gruppi[k].size(), radice.get_path_to(gruppi[k][0])])
+		for g in gruppi[k]:
+			if is_instance_valid(g):
+				(g as GeometryInstance3D).visible = true
+		await get_tree().process_frame
+		await get_tree().process_frame
+	_crono("fine")
+	get_tree().quit()
+
+
+var _t_crono := 0
+
+
+func _crono(cosa: String) -> void:
+	var ora := Time.get_ticks_msec()
+	printerr("   fatto in %.1f s" % ((ora - _t_crono) / 1000.0) if _t_crono > 0 else "")
+	printerr("GRUPPO accendo %s" % cosa)
+	_t_crono = ora
+
+
+## Quale luce: con le sole mesh del bagnato (wet_surface) accese, prima senza luci, poi una luce alla volta. (GRUPPI=luci)
+func _per_luci(gruppi: Dictionary) -> void:
+	radice.process_mode = Node.PROCESS_MODE_DISABLED
+	var luci: Array[Light3D] = []
+	for n in get_tree().root.find_children("*", "Light3D", true, false):
+		if (n as Light3D).is_visible_in_tree():
+			luci.append(n)
+			(n as Light3D).visible = false
+	var gi: Array[Node3D] = []
+	for classe in ["VoxelGI", "ReflectionProbe", "Decal"]:
+		for n in get_tree().root.find_children("*", classe, true, false):
+			if (n as Node3D).is_visible_in_tree():
+				gi.append(n)
+				(n as Node3D).visible = false
+	_crono("le mesh del bagnato, senza luci (%d) né GI, sonde e decal (%d)" % [luci.size(), gi.size()])
+	for g in gruppi.get("res://addons/acqua/shaders/wet_surface.gdshader", []):
+		(g as GeometryInstance3D).visible = true
+	for i in 2:
+		await get_tree().process_frame
+	for g in gi:
+		_crono("%s %s" % [g.get_class(), radice.get_path_to(g)])
+		g.visible = true
+		for i in 2:
+			await get_tree().process_frame
+	for l in luci:
+		_crono("%s %s in %s energia %.2f portata %s ombra %s proiettore %s" % [l.get_class(), radice.get_path_to(l), l.global_position.snapped(Vector3.ONE * 0.1),
+				l.light_energy, l.get(&"omni_range") if l is OmniLight3D else l.get(&"spot_range"), l.shadow_enabled, l.light_projector != null])
+		l.visible = true
+		for i in 2:
+			await get_tree().process_frame
+	_crono("fine")
+	get_tree().quit()
