@@ -1059,3 +1059,11 @@ Alla ripartenza, nell'ordine:
 - Spento finché non si guarda: regalo alla fossa (LeiSbuca.fa_regali), colpi 3/8/9 del regista, regalo_attivo/vaschetta_muore/serranda_cade negli interni.
 - MANCANO per congelare: tecnica (operatori nei thread, attese, strati, Innesti), sala (portello, WaterTank.fill, test).
 - Credito: 80% alle 22:29.
+
+### 24 dic 23:15 UTC — CANDIDATA 0.7.0 in preparazione (testa lavoro/stupore aa1dd7f7, CI 51684088186 partita 23:11)
+- Entrate per ultime: sala 0a5fdeca (una luna, lampione), tunnel 13e576e8, tecnici 7960e87b (SALA POMPE NUOVA, 28 s di risveglio: rientrata), tecnica 9ca6896e (isole in 1 GB, impronte, importazione pronta), fosfene nel riscaldamento.
+- Provato qui su 9cefa9ee: strada 37/37, varchi, sala 108/108, sala al buio 15/15 (test aggiornato: chi sta fermo non viene preso), strada pompe 11/11, tappe 5-6 110/110, mai_uno_scatto 239.
+- Pacchetto: 1.926 MB senza shader cotti; limite dell'exe portato a 2140 MB (GitHub 2147).
+- APERTO: 147 pezzi staccati nei modelli nuovi (interni 132, tecnici 15): le due squadre li attaccano entro le 23:35; tecnica misura quali toccano già. Senza, «Pezzi staccati» è rosso e non si pubblica.
+- Collaudo: titolo guardato, strada e varchi verdi su 9cefa9ee; in coda sala pompe, interni, prima presa, Ti cerca, sala, lei nell'acqua, posizionamento.
+- Note della versione: scratchpad/note/v0.7.0.md; GDD con la tabella delle 41 scelte cambiate già nel ramo.

@@ -194,7 +194,7 @@ def unisci(percorso, base, noi, loro):
     if n == "registro.json": return registro(base, noi, loro)
     if n in ("project.godot", "export_presets.cfg"): return ini(base, noi, loro)
     if n.endswith(".csv"): return csv(base, noi, loro)
-    if n in ("build.yml", "prova_vulkan.yml"): return noi, []       # (dal 24 dicembre la CI la scrive solo tecnica)
+    if n in ("build.yml", "prova_vulkan.yml"): return loro if os.environ.get("CI_LORO") else noi, []       # (dal 24 dicembre la CI la scrive solo tecnica: CI_LORO=1)
     if n in ("LEGGIMI.md", "LICENZE.md", "catalogo.gd"):
         t, d = aggiunte(base, noi, loro)
         return senza_doppi(n, t), d
