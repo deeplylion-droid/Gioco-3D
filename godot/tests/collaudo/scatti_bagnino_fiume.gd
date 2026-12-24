@@ -57,9 +57,7 @@ func _run() -> void:
 	l.light_energy = 3.0
 	await _scatto("2_pinna_schiuma", occhi, Vector3(0, 0, -0.3), 60.0, 5)
 	q._scia.visible = false
-	for p in [["3_in_piedi", &"in_piedi", 0.0], ["4_voltato", &"voltato", PI], ["5_braccia_aperte", &"braccia_aperte", 0.0], ["6_mano", &"mano", 0.0]]:
-		q.posa(p[1])
-		q.squalo.rotation.y = p[2]
-		q.squalo.position.z = 1.3 if p[1] == &"mano" else 0.0
+	for p in [["3_in_piedi", &"in_piedi_fronte"], ["4_voltato", &"in_piedi_spalle"], ["5_braccia_aperte", &"braccia_aperte"], ["6_mano", &"mano"]]:
+		q.posa(p[1], Transform3D(Basis.IDENTITY, Vector3(0, 0, 1.3 if p[1] == &"mano" else 0.0)))
 		await _scatto(p[0], occhi, Vector3(0, 0.55, 0), 65.0, 6)
 	get_tree().quit(0)

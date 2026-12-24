@@ -999,6 +999,16 @@
   "lufs": -28.7,
   "lufs_max": -19.0
  },
+ "effetti/tubo_colpo": {
+  "file": "res://audio/effetti/tubo_colpo.ogg",
+  "canali": 1,
+  "durata": 2.2,
+  "loop": false,
+  "fonte": "sintesi",
+  "nota": "qualcuno batte sul tubo, dall altra parte",
+  "lufs": -35.9,
+  "lufs_max": -23.0
+ },
  "effetti/turbina_bloccata": {
   "file": "res://audio/effetti/turbina_bloccata.ogg",
   "canali": 1,

@@ -33,6 +33,8 @@ func _run() -> void:
 	check(fiume != null and squalo != null, "nel fiume c'è lo squalo (SqualoFiume, figlio di FiumeLento, con la guida)")
 	if squalo == null:
 		return _fine()
+	# (questo test prova i tre attacchi da dietro della 0.6.1; i quattro arrivi nuovi li prova test_squalo_arrivi)
+	level.find_child("Arrivi", true, false).attivi = false
 	squalo.respinto.connect(func(): _respinte += 1)
 	fiume.morso_dallo_squalo.connect(func(): _morsi_visti += 1)
 	var p1 := fiume.get_node(^"Paratia1") as ParatiaFiume
