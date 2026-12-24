@@ -101,6 +101,7 @@ func _run() -> void:
 	await _aspetta(3.0)
 	check(_g.tirato > 0.9, "con la sua di nuovo sì")
 	_lei.fase = AcquaDiLei.Fase.SILENZIO
+	LanternaViva.annuncia(1.5)   # (la lanterna legge gli specchi veri, AcquaDiLei: a lei finta serve l'annuncio)
 	await _aspetta(0.4)
 	check(_g.tirato < 0.05, "quando sta per uscire la tanica si spegne e il pelo la lascia andare")
 	_lei.queue_free()

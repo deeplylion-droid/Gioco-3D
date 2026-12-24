@@ -123,7 +123,15 @@ void fragment() {
 		// distorsione ondulata
 		vec2 w = vec2(sin(SCREEN_UV.y * 23.0 + t * 1.9) + sin(SCREEN_UV.y * 41.0 - t * 2.7) * 0.5,
 				cos(SCREEN_UV.x * 19.0 + t * 1.6) + cos(SCREEN_UV.x * 37.0 + t * 2.3) * 0.5);
-		vec2 uv = clamp(SCREEN_UV + w * distortion, vec2(0.001), vec2(0.999));
+		vec2 base = SCREEN_UV;
+		if (distanza_vetro > 0.0 && has_body) {
+			// dietro il vetro c'è acqua: tutto è un terzo più grande e più vicino, e sulla linea del pelo le cose si
+			// spezzano (come un cucchiaio nel bicchiere). Si ingrandisce dal pelo in giù: niente di sopra finisce sotto.
+			float sotto = (surf - near_w.y) / distanza_vetro * PROJECTION_MATRIX[1][1] * 0.5;
+			base.x = 0.5 + (base.x - 0.5) / rifrazione_vetro;
+			base.y -= max(sotto, 0.0) * (1.0 - 1.0 / rifrazione_vetro);
+		}
+		vec2 uv = clamp(base + w * distortion, vec2(0.001), vec2(0.999));
 		float raw = textureLod(depth_tex, uv, 0.0).r;
 		float dist = length(view_from_depth(uv, raw, INV_PROJECTION_MATRIX));
 		if (raw <= 0.0) {

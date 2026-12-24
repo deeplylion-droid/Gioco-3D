@@ -1,0 +1,4 @@
+[[test]]
+nome = "Le fondamenta comuni (due squadre che dichiarano la stessa classe, globale o frase; innesti che nessuno monterebbe)"
+subito = true
+comando = "python3 tools/ci/fondamenta.py godot"

@@ -40,7 +40,12 @@ const BASE := {
 
 static var _valori := {}
 static var _seguaci: Array = []        # [riferimento al nodo, Callable]
-static var salva_su_disco := not OS.get_cmdline_args().has("--script")
+static var salva_su_disco := true
+
+
+## Mai nei test (--script). (Non nel valore della static var: gira quando la classe si carica, anche nel thread.)
+static func _si_salva() -> bool:
+	return salva_su_disco and not OS.get_cmdline_args().has("--script")
 
 
 static func valore(chiave: StringName) -> Variant:
@@ -74,7 +79,7 @@ static func segui(nodo: Node, cosa: Callable) -> void:
 
 static func carica() -> void:
 	_valori = BASE.duplicate()
-	if not salva_su_disco:
+	if not _si_salva():
 		return
 	var cfg := ConfigFile.new()
 	if cfg.load(PERCORSO) != OK:
@@ -95,7 +100,7 @@ static func _dal_sistema() -> void:
 
 
 static func _salva() -> void:
-	if not salva_su_disco:
+	if not _si_salva():
 		return
 	var cfg := ConfigFile.new()
 	cfg.load(PERCORSO)

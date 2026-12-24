@@ -207,7 +207,8 @@ func _svegliati() -> void:
 	_palpebre.chiudi()
 	# (due passi di fisica: i corpi del livello nuovo, per sapere dove sono pavimento, muri e acqua)
 	for i in 2:
-		await get_tree().physics_frame
+		if is_inside_tree():
+			await get_tree().physics_frame
 	var p := GameState.player
 	if p == null or not is_instance_valid(p) or not is_inside_tree():
 		queue_free()

@@ -239,14 +239,13 @@ func _crea_gi(stanza: Node3D, box: AABB) -> void:
 	gi.subdiv = VoxelGI.SUBDIV_128
 	var file := cartella_gi.path_join(String(stanza.name) + ".res")
 	if cartella_gi != "" and ResourceLoader.exists(file):
-		gi.data = load(file)
-		gi.set_meta("grafica_bake_automatico", false)
+		DatiGI.metti(gi, file)
 	gi.set_meta("stanza", stanza)
-	if gi.data == null:
+	if gi.data == null and DatiGI.percorso(gi) == "":
 		gi.set_meta("grafica_bake_automatico", false)  # il bake generico cercherebbe nei figli sbagliati
 	add_child(gi)
 	gi.global_position = box.get_center()
-	if gi.data == null and is_instance_valid(Grafica) and int(Grafica.valore("gi")) == 1:
+	if gi.data == null and DatiGI.percorso(gi) == "" and is_instance_valid(Grafica) and int(Grafica.valore("gi")) == 1:
 		gi.bake(stanza)  # senza dati cotti: calcolo all'avvio (lento, solo per le prove)
 
 

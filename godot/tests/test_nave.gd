@@ -26,6 +26,7 @@ func _run() -> void:
 	await _fulmine()
 	await _onda()
 	await _fiato()
+	await _culla()
 	print("RISULTATO: %d controlli ok, %d falliti" % [_ok, _no])
 	get_tree().quit(1 if _no > 0 else 0)
 
@@ -148,6 +149,7 @@ func _fulmine() -> void:
 
 func _onda() -> void:
 	print("La grande onda")
+	Nave.onde_grandi = true
 	Nave.imposta_forza(0.3, 0.0)
 	Nave.vieta_onda(&"scala", true)
 	check(not Nave.grande_onda(), "sulla scala no")
@@ -185,6 +187,50 @@ func _fiato() -> void:
 	check(Nave.tempo == t and WaterManager.time == w and Nave.ritmo == 0.0, "tutto fermo, anche l'acqua")
 	await _passi(60)
 	check(Nave.tempo > t and WaterManager.time > w and Nave.ritmo == 1.0, "e poi riparte da dov'era")
+
+
+	var lei := Node3D.new()
+	mondo.add_child(lei)
+	lei.position = Vector3(3, 1, 0)
+	Regista.azzera()
+	check(SalaNave.trattieni_il_fiato(lei, 1.0), "la scena parte")
+	check(not SalaNave.trattieni_il_fiato(lei, 1.0), "e non due volte")
+	await _passi(40)
+	check(Nave.ritmo == 0.0 and Nave.richiamo == lei.position and Nave.richiamo_quanto == 1.0, "tutto fermo, il rosa viene da lei")
+	await _passi(80)
+	check(get_tree().root.get_node_or_null(^"FiatoDelMare") == null and Nave.richiamo_di == null and Nave.ritmo == 1.0, "si libera da sé")
+	check(not SalaNave.trattieni_il_fiato(lei), "una volta sola per partita")
+
+
+func _culla() -> void:
+	print("La culla e la quiete")
+	var quando: Array[float] = []
+	var f := func(): quando.append(Nave.tempo)
+	Nave.zero.connect(f)
+	await _passi(60 * 55)
+	Nave.zero.disconnect(f)
+	var peggio := 0.0
+	for i in range(1, quando.size()):
+		peggio = maxf(peggio, absf(quando[i] - quando[i - 1] - Nave.CULLA))
+	check(quando.size() in [5, 6] and peggio < 0.6, "un battito ogni 10,7 s (%d, scarto %.2f s)" % [quando.size(), peggio])
+	var l := Node3D.new()
+	mondo.add_child(l)
+	var a := Nave.appendi(l, Vector3(0, 1, 0), 3.0)
+	Nave.imposta_forza(0.9, 0.0)
+	await _passi(200)
+	Nave.quiete(0.4)
+	await _passi(30)
+	check(Nave.gradi == 0.0 and Nave.u == 0.0 and Nave.forza == 0.0 and Nave.giu == Vector3.DOWN, "in quattro decimi tutto a piombo")
+	check(a.pende.length() < 0.0005 and a.velocita.length() < 0.0005, "anche le cose appese, ferme")
+	Nave.fulmine(1.0, 0.1)
+	await _passi(120)
+	check(Nave.lampo_adesso == 0.0 and Nave.gradi == 0.0, "niente fulmini, e ci resta")
+	Nave.spinta(2.0, 1.0)
+	await _passi(12)
+	check(Nave.gradi > 0.8, "il colpo si sente (%.1f gradi)" % Nave.gradi)
+	await _passi(60)
+	check(Nave.gradi == 0.0, "e finisce")
+	Nave.riparti()
 
 
 func _passi(n: int) -> void:

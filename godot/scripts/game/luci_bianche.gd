@@ -49,7 +49,8 @@ var fattore := 1.0
 
 var _luci: Array[Light3D] = []
 var _materiali: Array[BaseMaterial3D] = []
-var _gi: Array[VoxelGIData] = []
+# i nodi, non i loro dati: una VoxelGIData tenuta qui restava in memoria video (da 31 a 526 MB) anche con la zona liberata
+var _gi: Array[VoxelGI] = []
 var _visti := {}                    # oggetti già raccolti (instance id -> true)
 var _base_luci: Array = []          # [Light3D, energia] applicate in questo fotogramma
 var _base_materiali: Array = []     # [BaseMaterial3D, emissione]
@@ -192,8 +193,14 @@ func applica() -> void:
 			continue
 		_base_materiali.append([m, m.emission_energy_multiplier])
 		m.emission_energy_multiplier *= fattore
-	for d in _gi:
-		if d:
+	var gi_visti := {}
+	for i in range(_gi.size() - 1, -1, -1):
+		if not is_instance_valid(_gi[i]):
+			_gi.remove_at(i)
+			continue
+		var d := _gi[i].data
+		if d and not gi_visti.has(d):
+			gi_visti[d] = true
 			_base_gi.append([d, d.energy])
 			d.energy *= fattore
 
@@ -263,10 +270,8 @@ func _raccogli(radice: Node) -> void:
 				_id_geometrie.append(n.get_instance_id())
 			_materiali_di(n)
 		elif n is VoxelGI:
-			var d := (n as VoxelGI).data
-			if d and not _visti.has(d.get_instance_id()):
-				_visti[d.get_instance_id()] = true
-				_gi.append(d)
+			if not n in _gi:
+				_gi.append(n as VoxelGI)
 
 
 func _materiali_di(g: GeometryInstance3D) -> void:
@@ -408,4 +413,4 @@ func materiali_raccolti() -> Array:
 
 
 func gi_raccolti() -> Array:
-	return _gi.duplicate()
+	return _gi.filter(func(g): return is_instance_valid(g) and g.data != null).map(func(g): return g.data)

@@ -91,6 +91,9 @@ group_uniforms riflessi;
 uniform int reflection_mode = 1;
 uniform float reflection_strength : hint_range(0.0, 2.0) = 1.0;
 uniform sampler2D planar_reflection_tex : filter_linear, repeat_disable;
+/** Il riflesso che la mostra prima (DoppioAcqua): la sua copia vista dallo specchio, sfondo trasparente. 0 = spento. */
+uniform sampler2D doppio_tex : filter_linear, repeat_disable, hint_default_transparent;
+uniform float doppio : hint_range(0.0, 12.0) = 0.0;
 uniform float planar_distortion : hint_range(0.0, 0.5) = 0.08;
 /** Riflessi allungati in verticale (frazione dell'altezza dello schermo): le scie delle luci
  *  sull'acqua increspata. 0 = riflesso netto. */
@@ -289,7 +292,7 @@ void vertex() {
 
 void fragment() {
 	vec3 wp = v_world;
-	float level = (MODEL_MATRIX * vec4(0.0, 0.0, 0.0, 1.0)).y;
+	float level = MODEL_MATRIX[3].y + nave_pendenza_acqua(wp.xz - onde_centro) * onde_pende;
 	vec3 cam = CAMERA_POSITION_WORLD;
 	vec3 to_frag = wp - cam;
 	float cam_dist = length(to_frag);
@@ -336,7 +339,9 @@ void fragment() {
 	}
 	// le onde vive sopra la grana fine; dove lei trattiene il fiato non resta che lo specchio
 	float lod_onde = max(log2(max(length(dFdx(wp.xz)), length(dFdy(wp.xz))) * 128.0 / onde_scala), 0.0);
-	s = s * mix(1.0, 0.45, clamp(onde_forza, 0.0, 1.0)) + acqua_onde(wp.xz, onde_scala, lod_onde).xy * onde_forza;
+	s = s * mix(1.0, 0.45, clamp(onde_forza, 0.0, 1.0));
+	vec4 onda_viva = acqua_onde(wp.xz, onde_scala, lod_onde);
+	s += onda_viva.xy * onde_forza;
 	s *= 1.0 - quiete;
 	s += nave_giu.xz / max(-nave_giu.y, 0.2) * onde_pende;
 	float e = 0.03;
@@ -365,7 +370,9 @@ void fragment() {
 	if (raw0 <= 0.0) {
 		path0 = 1e4;
 	}
-	vec3 sigma_t = absorption + vec3(turbidity);
+	// dove lei è, o è appena uscita, l'acqua si vela: non si vede da dove sale
+	float velata = water_lei_velo * (1.0 - smoothstep(1.4, 3.0, r_lei)) * acqua_sua(level);
+	vec3 sigma_t = absorption + vec3(turbidity + 2.2 * velata);
 
 	if (!from_below) {
 		NORMAL = normalize((VIEW_MATRIX * vec4(n_world, 0.0)).xyz);
@@ -433,6 +440,13 @@ void fragment() {
 			refl = mix(refl, ssr.rgb, ssr.a);
 		}
 
+		if (doppio > 0.0) {
+			// sotto gli anelli arriva a pezzi; nel fiato si ricompone da sola
+			vec2 duv = vec2(1.0 - SCREEN_UV.x, SCREEN_UV.y) + vec2(-s.x, s.y) * far_fade * 0.16;
+			vec4 dd = textureLod(doppio_tex, clamp(duv, vec2(0.001), vec2(0.999)), 0.0);
+			refl = mix(refl, dd.rgb / max(dd.a, 0.05) * doppio, clamp(dd.a, 0.0, 1.0) * min(doppio, 1.0));
+		}
+
 		// --- schiuma e sporco ---
 		float noise_lo = texture(water_noise_tex, wp.xz * 0.11 + vec2(tt * 0.02)).r;
 		float shore = 1.0 - smoothstep(0.0, foam_shore_width * (0.5 + noise_lo), path0);
@@ -461,9 +475,21 @@ void fragment() {
 
 		// --- composizione ---
 		// la luce diffusa dal volume la calcolano le luci di Godot sull'albedo
+		// la luce passa meglio dove l'onda è sottile: le creste si accendono, i cavi si scuriscono (nel fiato, uniforme)
+		float cresta_viva = mix(1.0, 0.45 + 2.6 * onda_viva.a * onda_viva.a + 1.2 * max(dot(onda_viva.xy, -vdir.xz), 0.0) * 4.0, clamp(onde_forza, 0.0, 1.0) * (1.0 - quiete));
 		vec3 inscatter = scatter_color * (vec3(1.0) - tr);
 		ALBEDO = mix(inscatter * kt, mix(scum_color, foam_color, foam / max(cover, 1e-4)), cover);
-		EMISSION = (refr * tr + scatter_color * scatter_ambient * (vec3(1.0) - tr) + glow) * kt * (1.0 - cover * 0.85);
+		EMISSION = (refr * tr + scatter_color * scatter_ambient * cresta_viva * (vec3(1.0) - tr) + glow) * kt * (1.0 - cover * 0.85);
+		// la scia di lei: l'acqua dov'è passata resta sua per una quarantina di secondi, a filamenti
+		if (ripple_rect.z > 0.0) {
+			vec2 ruv = (wp.xz - ripple_rect.xy) / ripple_rect.zw;
+			float sua = textureLod(ripple_tex, ruv, 0.0).a;
+			if (sua > 0.004 && sua <= 1.0 && textureSize(ripple_tex, 0).x > 2) {
+				float sfuma = smoothstep(0.0, 0.8, sua);
+				float fili = smoothstep(0.85 - 0.6 * sfuma, 1.25 - 0.6 * sfuma, fpat + noise_lo * 0.5);
+				EMISSION += vec3(1.0, 0.16, 0.50) * sfuma * (0.012 + 0.07 * fili) * kt;
+			}
+		}
 		RADIANCE = vec4(refl * reflection_strength, 1.0);
 		ROUGHNESS = mix(ruvida, 0.75, cover);
 		SPECULAR = mix(0.354, 0.3, cover);
