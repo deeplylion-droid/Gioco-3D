@@ -290,10 +290,10 @@ func _run() -> void:
 	if b_comandi:
 		b_comandi.pressed.emit()
 		await _frames(3)
-		check(Game.find_child("Comandi", true, false) is SchermataComandi and not overlay.visible, "Comandi apre la schermata sopra la pausa")
+		check(not Game.find_children("*", "SchermataComandi", true, false).is_empty() and not overlay.visible, "Comandi apre la schermata sopra la pausa")
 		await _premi(&"ui_cancel")
 		await _frames(3)
-		check(Game.find_child("Comandi", true, false) == null, "Esc chiude i comandi")
+		check(Game.find_children("*", "SchermataComandi", true, false).is_empty(), "Esc chiude i comandi")
 		check(overlay.visible and get_tree().paused, "e si torna al menu di pausa")
 	if b_titolo:
 		b_titolo.pressed.emit()

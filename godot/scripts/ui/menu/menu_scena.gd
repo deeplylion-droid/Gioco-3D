@@ -23,7 +23,7 @@ const ROSA := Color(1.0, 0.16, 0.46)
 const ENERGIA_MARE := 1.0
 const MED := "res://assets/models/medusa/"
 const CATALOGO := preload("res://addons/audio/catalogo.gd")
-const FACCINA := "res://assets/menu/vetro_faccina.png"
+const FACCINA := "res://assets/menu/vetro/faccina.png"
 ## Dove sta il vetro nelle pose degli oblò (LeiOblo.OBLO): davanti alla sua origine e sopra.
 const FARETTO := 18.0
 const OCCHIO_LONTANO := 2.4

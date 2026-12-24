@@ -35,7 +35,7 @@ func _ready() -> void:
 	r.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	_mat = ShaderMaterial.new()
 	_mat.shader = preload("res://shaders/menu/vetro_rotto.gdshader")
-	_mat.set_shader_parameter(&"tex_crepa", preload("res://assets/menu/vetro_crepa.png"))
+	_mat.set_shader_parameter(&"tex_crepa", preload("res://assets/menu/vetro/crepa.png"))
 	r.material = _mat
 	add_child(r)
 	if is_instance_valid(_scena):
