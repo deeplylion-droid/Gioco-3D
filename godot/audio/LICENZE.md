@@ -162,6 +162,32 @@ I file originali usati sono copiati in `assets_src/audio/sorgenti/kenney/` con l
 | `giocatore/cuore_battito_03.ogg` | 0.8 s | sintesi (originale) | tunnel, inseguimento (25 ottobre sera): il battito del cuore, uno alla volta col tempo che segue lei |
 | `giocatore/cuore_battito_04.ogg` | 0.8 s | sintesi (originale) | tunnel, inseguimento (25 ottobre sera): il battito del cuore, uno alla volta col tempo che segue lei |
 | `giocatore/cuore_battito_05.ogg` | 0.8 s | sintesi (originale) | tunnel, inseguimento (25 ottobre sera): il battito del cuore, uno alla volta col tempo che segue lei |
+| `giocatore/getto_su_gomma_01.ogg` | 0.8 s | sintesi (originale) |  |
+| `giocatore/getto_su_gomma_02.ogg` | 0.8 s | sintesi (originale) |  |
+| `giocatore/getto_su_grata_01.ogg` | 1.3 s | sintesi (originale) |  |
+| `giocatore/getto_su_grata_02.ogg` | 1.4 s | sintesi (originale) |  |
+| `giocatore/getto_su_lei_01.ogg` | 1.4 s | sintesi (originale) |  |
+| `giocatore/getto_su_lei_02.ogg` | 1.4 s | sintesi (originale) |  |
+| `giocatore/getto_su_metallo_01.ogg` | 1.7 s | sintesi (originale) |  |
+| `giocatore/getto_su_metallo_02.ogg` | 1.5 s | sintesi (originale) |  |
+| `giocatore/getto_su_metallo_03.ogg` | 2.1 s | sintesi (originale) |  |
+| `giocatore/getto_su_piastrella_01.ogg` | 0.6 s | sintesi (originale) |  |
+| `giocatore/getto_su_piastrella_02.ogg` | 0.7 s | sintesi (originale) |  |
+| `giocatore/getto_su_piastrella_03.ogg` | 0.6 s | sintesi (originale) |  |
+| `giocatore/getto_su_tessuto_01.ogg` | 0.4 s | sintesi (originale) |  |
+| `giocatore/getto_su_tessuto_02.ogg` | 0.4 s | sintesi (originale) |  |
+| `giocatore/getto_su_vetro_01.ogg` | 0.7 s | sintesi (originale) |  |
+| `giocatore/getto_su_vetro_02.ogg` | 0.8 s | sintesi (originale) |  |
+| `giocatore/lancia_colpo_01.ogg` | 0.9 s | sintesi (originale) |  |
+| `giocatore/lancia_colpo_02.ogg` | 0.9 s | sintesi (originale) |  |
+| `giocatore/lancia_colpo_03.ogg` | 0.9 s | sintesi (originale) |  |
+| `giocatore/lancia_grilletto.ogg` | 0.1 s | sintesi (originale) |  |
+| `giocatore/lancia_manometro.ogg` | 0.2 s | sintesi (originale) |  |
+| `giocatore/lancia_sputo_01.ogg` | 0.2 s | sintesi (originale) |  |
+| `giocatore/lancia_sputo_02.ogg` | 0.2 s | sintesi (originale) |  |
+| `giocatore/lancia_tosse_01.ogg` | 0.3 s | sintesi (originale) |  |
+| `giocatore/lancia_tosse_02.ogg` | 0.3 s | sintesi (originale) |  |
+| `giocatore/lancia_tosse_03.ogg` | 0.3 s | sintesi (originale) |  |
 | `giocatore/passo_acqua_01.ogg` | 0.8 s | sintesi (originale) |  |
 | `giocatore/passo_acqua_02.ogg` | 0.8 s | sintesi (originale) |  |
 | `giocatore/passo_acqua_03.ogg` | 0.8 s | sintesi (originale) |  |
@@ -225,6 +251,10 @@ I file originali usati sono copiati in `assets_src/audio/sorgenti/kenney/` con l
 | `interfaccia/cera_04.ogg` | 0.5 s | sintesi (originale) | pastello a cera |
 | `interfaccia/cera_05.ogg` | 0.4 s | sintesi (originale) | pastello a cera |
 | `interfaccia/cera_06.ogg` | 0.4 s | sintesi (originale) | pastello a cera |
+| `interfaccia/pausa_acqua_cala.ogg` | 0.9 s | sintesi (originale) | acqua che cala |
+| `interfaccia/pausa_acqua_sale.ogg` | 0.8 s | sintesi (originale) | acqua che copre |
+| `interfaccia/pausa_canto_a.ogg` | 14.0 s | sintesi (originale) | canto a bocca chiusa |
+| `interfaccia/pausa_canto_b.ogg` | 12.2 s | sintesi (originale) | canto a bocca chiusa |
 | `interfaccia/ui_apri.ogg` | 0.4 s | Kenney Interface Sounds (CC0) | open_002 |
 | `interfaccia/ui_chiudi.ogg` | 0.4 s | Kenney Interface Sounds (CC0) | close_002 |
 | `interfaccia/ui_clic.ogg` | 0.1 s | Kenney Interface Sounds (CC0) | click_001 |
@@ -318,6 +348,7 @@ I file originali usati sono copiati in `assets_src/audio/sorgenti/kenney/` con l
 | `piscina/pulsante_botola_attiva.ogg` | 1.4 s | sintesi (originale) | richiamo (B, scelto il 16 ottobre): scatto del contattore e jingle che cala |
 | `piscina/pulsante_botola_bibu.ogg` | 0.4 s | sintesi (originale) | un bi-bu a ogni lampo del lampeggiante (ogni 1,6 s) |
 | `piscina/pulsante_botola_lampeggiante_loop.ogg` | 3.2 s | sintesi (originale) | il lampeggiante giallo che gira |
+| `regia/anta_chiude.ogg` | 1.5 s | sintesi (originale) | una grata o un'anta che si chiude |
 | `regia/bagnato_a_terra_01.ogg` | 0.2 s | sintesi (originale) | un piede bagnato che si posa |
 | `regia/bagnato_a_terra_02.ogg` | 0.2 s | sintesi (originale) | un piede bagnato che si posa |
 | `regia/bagnato_a_terra_03.ogg` | 0.2 s | sintesi (originale) | un piede bagnato che si posa |
@@ -327,9 +358,11 @@ I file originali usati sono copiati in `assets_src/audio/sorgenti/kenney/` con l
 | `regia/ninna_nanna_02.ogg` | 6.5 s | sintesi (originale) | nel nero dopo la presa, a un palmo dall'orecchio, l'ultima nota mezzo tono sopra |
 | `regia/ninna_nanna_03.ogg` | 6.2 s | sintesi (originale) | nel nero dopo la presa, a un palmo dall'orecchio, l'ultima nota mezzo tono sopra |
 | `regia/ninna_nanna_giusta_01.ogg` | 5.7 s | sintesi (originale) | dopo lo show: l'ultima nota giusta |
+| `regia/pallone_rotola.ogg` | 4.4 s | sintesi (originale) | il pallone col rollio |
 | `regia/passo_eco_grata_01.ogg` | 0.9 s | sintesi (originale) | il passo in più sul grigliato |
 | `regia/passo_eco_grata_02.ogg` | 0.9 s | sintesi (originale) | il passo in più sul grigliato |
 | `regia/passo_eco_grata_03.ogg` | 0.9 s | sintesi (originale) | il passo in più sul grigliato |
+| `regia/radio_tre_note.ogg` | 3.6 s | sintesi (originale) | la radio dello stanzino si accende da sola |
 | `squalo/jilly_richiamo.ogg` | 10.8 s | sintesi (originale) | il verso lontano e profondo di Jilly che lo chiama, dietro la porta tagliafuoco |
 | `squalo/squalo_annusa.ogg` | 6.3 s | sintesi (originale) | il fiato nel buio e le gocce di bava, poi il fiuto (0.3.23) |
 | `squalo/squalo_denti_01.ogg` | 1.4 s | sintesi (originale) | i denti che scattano a ogni morso nell'aria |
@@ -365,3 +398,4 @@ Totale: 296 file, 9.0 MB (OGG Vorbis, 44,1 kHz; mono i suoni posizionati, stereo
 
 - `finale/`: i suoni del finale «Tutti giù per terra», di sintesi (assets_src/audio/finale_culla.py). Del progetto.
 Totale: 288 file, 9.0 MB (OGG Vorbis, 44,1 kHz; mono i suoni posizionati, stereo i fondi, la musica e i tuoni).
+Totale: 352 file, 10.6 MB (OGG Vorbis, 44,1 kHz; mono i suoni posizionati, stereo i fondi, la musica e i tuoni).

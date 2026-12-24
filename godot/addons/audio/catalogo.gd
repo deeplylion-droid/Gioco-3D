@@ -12,6 +12,7 @@ const SIGLA_PULITA_BPM := 120.0
 const SUONI := {
 	&"acqua_testa": ["res://audio/bambini/acqua_testa_01.ogg", "res://audio/bambini/acqua_testa_02.ogg", "res://audio/bambini/acqua_testa_03.ogg"],
 	&"applauso_bagnato": ["res://audio/infermeria/applauso_bagnato.ogg"],
+	&"anta_chiude": ["res://audio/regia/anta_chiude.ogg"],
 	&"applauso_mani": ["res://audio/fiume/applauso_mani.ogg"],
 	&"applauso_nastro": ["res://audio/fiume/applauso_nastro.ogg"],
 	&"asciugamano": ["res://audio/fiume/asciugamano.ogg"],
@@ -124,6 +125,7 @@ const SUONI := {
 	&"orecchio_cuore_loop": ["res://audio/infermeria/orecchio_cuore_loop.ogg"],
 	&"orecchio_nenia": ["res://audio/infermeria/orecchio_nenia.ogg"],
 	&"orecchio_stoffa_loop": ["res://audio/infermeria/orecchio_stoffa_loop.ogg"],
+	&"pallone_rotola": ["res://audio/regia/pallone_rotola.ogg"],
 	&"paratia_scende_loop": ["res://audio/tecnici/paratia_scende_loop.ogg"],
 	&"passo_acqua": ["res://audio/giocatore/passo_acqua_01.ogg", "res://audio/giocatore/passo_acqua_02.ogg", "res://audio/giocatore/passo_acqua_03.ogg", "res://audio/giocatore/passo_acqua_04.ogg", "res://audio/giocatore/passo_acqua_05.ogg", "res://audio/giocatore/passo_acqua_06.ogg"],
 	&"passo_agnellino": ["res://audio/bambini/passo_agnellino_01.ogg", "res://audio/bambini/passo_agnellino_02.ogg", "res://audio/bambini/passo_agnellino_03.ogg", "res://audio/bambini/passo_agnellino_04.ogg", "res://audio/bambini/passo_agnellino_05.ogg", "res://audio/bambini/passo_agnellino_06.ogg"],
@@ -163,6 +165,7 @@ const SUONI := {
 	&"pulsante_premuto": ["res://audio/effetti/pulsante_premuto.ogg"],
 	&"pulsante_rilasciato": ["res://audio/effetti/pulsante_rilasciato.ogg"],
 	&"quadro_scintille": ["res://audio/effetti/quadro_scintille.ogg"],
+	&"radio_tre_note": ["res://audio/regia/radio_tre_note.ogg"],
 	&"rele_clac": ["res://audio/fiume/rele_clac.ogg"],
 	&"riemersione": ["res://audio/giocatore/riemersione.ogg"],
 	&"riempie_loop": ["res://audio/effetti/riempie_loop.ogg"],
