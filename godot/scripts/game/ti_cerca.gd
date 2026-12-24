@@ -109,10 +109,10 @@ static func _giocattolo(sala: Node, che: String, alto: float) -> StaticBody3D:
 		giro = Basis(Vector3.BACK, PI * 0.5)       # sul fianco
 	elif che == "pallone":
 		giro = Basis(Vector3(0.6, 0.2, 0.77).normalized(), 0.9)
-	var b := giro * da.mesh.get_aabb()
+	var b: AABB = Transform3D(giro, Vector3.ZERO) * da.mesh.get_aabb()
 	var s := alto / b.size.y
 	var base := Basis.from_scale(Vector3.ONE * s) * giro
-	var bb := base * da.mesh.get_aabb()
+	var bb: AABB = Transform3D(base, Vector3.ZERO) * da.mesh.get_aabb()
 	m.transform = Transform3D(base, -Vector3(bb.get_center().x, bb.position.y, bb.get_center().z))
 	m.gi_mode = GeometryInstance3D.GI_MODE_DYNAMIC
 	var corpo := StaticBody3D.new()
@@ -292,6 +292,10 @@ func _prepara_il_giro(p: Player) -> void:
 		faro = LuceOcchio.new()
 		AcquaDiLei._lei.add_child(faro)
 		faro.trovato.connect(_su_trovato)
+	var lei := AcquaDiLei._lei
+	lei.bambola = 1.0
+	lei.pausa.inclinata = 1.0 if Lei.gioca() else 0.0
+	lei.volto.pupilla(1.7, 0.4)
 	var o := _uscita.global_position
 	var a_te := _verso(o, p.global_position)
 	# i due nascondigli dove indugia: vicino a dove ti ha sentito, e quello che ti piace di più
@@ -372,7 +376,7 @@ func _spazza(delta: float, p: Player) -> void:
 ## La palpebra scende, la luce si spegne con lei, e torna sotto.
 func _chiudi() -> void:
 	_chiude = 0.0
-	AcquaDiLei._lei.chiudi_occhio(1.6)
+	AcquaDiLei._lei.volto.palpebra(1.0, 0.28)
 
 
 func _dopo_la_palpebra(delta: float) -> void:
@@ -397,6 +401,8 @@ func _su_trovato() -> void:
 	if stato != Stato.FUORI:
 		return
 	volte_trovato += 1
+	AcquaDiLei._lei.volto.pupilla(0.6, 0.35)
+	AcquaDiLei._lei.pausa.adesso()
 	trovato.emit(volte_trovato)
 	var p := GameState.player
 	if volte_trovato == 1:
@@ -511,6 +517,9 @@ func _su_spruzzo() -> void:
 	tradita = true
 	Lei._smessa = true
 	_RICORDI.spruzzata(Lei._orologio)
+	AcquaDiLei._lei.pausa.inclinata = 0.0
+	AcquaDiLei._lei.pausa.immobile = 1.1
+	AcquaDiLei._lei.volto.fermo = true
 	stato = Stato.RIDE
 	_t = -1.6         # (resta immobile, l'acqua le cola dall'occhio)
 	faro.riconosce = false
