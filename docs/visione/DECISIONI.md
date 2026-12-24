@@ -21,7 +21,7 @@ parola, perché da piccolo ci ha giocato; la paura è riconoscerlo.
 
 ## Il tema
 **«C'è un posto anche per te.»** Sei bambini (turchese col cubo, agnellino, rosso, verde, viola, blu) e un settimo posto, da adulto, sempre
-vuoto: la fila davanti al cuore della nave, la settima tazza e il settimo letto sulla giostra del fiume, la settima sedia in infermeria, il
+vuoto (**una volta per atto bene in vista, altrove solo per chi cerca: mai inquadrato, mai illuminato, o diventa un tic**): la fila davanti al cuore della nave, la settima tazza e il settimo letto sulla giostra del fiume, la settima sedia in infermeria, il
 settimo letto nei camerini, il posto vuoto in platea, il cerchio aperto del finale, il bordo della piscina nel menu dopo la fine. Mai spiegato.
 
 ## I quattro atti
@@ -81,6 +81,11 @@ settimo letto nei camerini, il posto vuoto in platea, il cerchio aperto del fina
     corrente fa vedere la sala di quando ci sei entrato, con i tuoi passi e i tuoi sguardi veri; lei si muove solo negli scatti in cui le davi le spalle, e
     ti raddrizza la cinghia dello zaino. È il raccolto di CAM 3 (che è la semina, in diretta). Lo fa **tecnica** (registratore e nastro), il corpo è di mani,
     le otto pose sono di jilly-corpo. Chi non le ha mai dato le spalle trova solo neve.
+30. **Il mare fuori non è l'acqua di lei.** È qualcosa che anche lei teme. Nell'abisso del tunnel il nero si apre: un occhio di quarantasei metri, rosa
+    come il suo. Lei si mette fra te e quello, di spalle, e apre le braccia (`reparti/tunnel_finale.md`, 4). Prima se ne vedono due semi: la cupola della
+    sala che si stringe come un'iride (sala) e un lampo di mezzo secondo dall'anello delle condotte (torre). Stesso shader per tutti e tre, `occhio_mare`,
+    della squadra tunnel. Mai una bocca, mai un corpo, mai un verso, mai una spiegazione.
+31. **Vetri e grate fermano lei, sempre.** Il vetro del tunnel lo rompe la nave (l'àncora), mai lei.
 
 ## Chi monta le scene di più squadre
 | Scena | La monta | Consegnano i pezzi |
@@ -89,7 +94,7 @@ settimo letto nei camerini, il posto vuoto in platea, il cerchio aperto del fina
 | Traversata | apertura | atmosfera, luce, sala, audio, bambini-squalo |
 | Soglia della sala | sala | apertura, luce, atmosfera |
 | Presa e morte | jilly-mente (`morte_lei.gd`); regista per la ripartenza | mani, post-camera, jilly-corpo, audio, interfaccia |
-| Finale coi bambini | tunnel | bambini-squalo, post-camera, mani, materiali (pastello bianco), audio |
+| Finale coi bambini, portello, scialuppe | tunnel (partitura coi tempi, una riga per reparto, ognuna col suo interruttore) | bambini-squalo, post-camera, mani, materiali (pastello bianco), audio, jilly-corpo, meccaniche, atmosfera |
 
 ## Quanto, e quando (il biglietto d'ingresso)
 Il rischio più grosso siamo noi: 28 documenti, trecento idee belle una per una. Insieme sarebbero l'errore di Requiem («prova a fare un po' troppo»).
@@ -102,10 +107,13 @@ Il rischio più grosso siamo noi: 28 documenti, trecento idee belle una per una.
   costole della cupola, fili che battono, lampade sfasate) vive in **un posto solo** ciascuno, scritto nel documento della zona. Niente pulci di mare.
 - **I ritratti del giocatore, cinque gradini, ognuno con un mezzo diverso:** l'occhio (la cornea del menu), la diretta (CAM 3), il nastro (i tuoi primi
   passi), la fotografia (la foto ricordo), il disegno (il foglio finale). (Più gli otto fogli dell'agnellino nel deposito, che sono l'enigma.) Nessun altro.
-- **Un finale solo.** Schianto del portello, nero. Sulle pareti bagnate compaiono tutti i disegni bianchi. Il foglio che ti porgono. Il girotondo col posto
-  aperto. La lanterna si spegne, una mano di lana prende la tua sinistra. Nero. *Clic*: il lumino, turchese. Tre secondi. Poi, piano, diventa **rosa**, e nella
-  sua luce si vede che le mani che ti tengono sono due. La settima nota, a bocca chiusa. Titolo. È l'ultima immagine e l'ultimo suono: niente altro.
-  **Il settimo posto occupato da te nel riflesso** sta nel menu dopo la fine: sopra l'acqua sei bambini e un posto vuoto, nel riflesso siete in sette.
+- **Un finale solo: la partitura di `reparti/tunnel_finale.md`, 6 e 7.** Il portello lo chiudi tu; lo schianto, il commiato, lo specchio coi sei bambini
+  alle tue spalle; la lanterna, i disegni bianchi sui muri bagnati, il foglio, il mare che smette, il girotondo aperto e la mano di lana nella tua
+  sinistra. Poi **tre colpi, da dentro il tuo zaino**: hai chiuso fuori lei e ti sei portato dentro il suo mare. L'ombra di lei si apre dalle tue spalle e
+  posa un nastro su ogni testa. Nero; il segno al polso: le mani che ti tengono sono due, una sola è di lana. La settima nota, a bocca chiusa. Titolo.
+  Nella 0.8.0, dopo il riepilogo, **le scialuppe**: ci sono ancora tutte, i ventuno adulti di stoffa seduti, un posto libero col giubbotto arancione
+  piegato, il lumino che da turchese diventa rosa, una nuvoletta di fiato. È l'ultima immagine del gioco. (Il lumino e le due mani della versione
+  precedente di questa pagina sono confluiti qui.) **Il settimo posto occupato da te nel riflesso** sta nel menu dopo la fine.
 - **Tetti** (li conta il diario di regia): la stessa carica nella fuga 2 volte di fila; urlo in faccia 2 più il tunnel; enigmi risolti copiando un foglio 2;
   «colpisci e si apre» 8 in quattro famiglie; zone di nascondino 1 obbligata più il deposito; una regola nuova ogni 10 minuti.
 - **Una regola si vede in dieci secondi:** è lei che la subisce davanti a te (le dita che si fermano dove comincia l'asciutto).
