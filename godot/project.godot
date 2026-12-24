@@ -31,7 +31,10 @@ Game="*res://scripts/game/game.gd"
 GameState="*res://scripts/game/game_state.gd"
 Audio="*res://addons/audio/audio.gd"
 Regista="*res://scripts/regia/regista.gd"
+Lei="*res://scripts/creature/mente_lei.gd"
 LuciBianche="*res://scripts/game/luci_bianche.gd"
+LuceDiLei="*res://scripts/luce/luce_di_lei.gd"
+RegiaLuce="*res://scripts/luce/regia_luce.gd"
 
 [display]
 
@@ -43,6 +46,11 @@ window/stretch/aspect="expand"
 [gioco]
 
 luci_bianche=0.4
+buio=1.0
+
+[gui]
+
+theme/custom="res://ui/tema/tema.tres"
 
 [input]
 
@@ -189,10 +197,23 @@ anti_aliasing/quality/msaa_3d=2
 anti_aliasing/quality/use_debanding=true
 environment/defaults/default_clear_color=Color(0.02, 0.02, 0.025, 1)
 anti_aliasing/quality/screen_space_aa=2
+anti_aliasing/quality/smaa_edge_detection_threshold=0.02
 rendering_device/d3d12/max_resource_descriptors=524288
 
 [shader_globals]
 
+lei_battito={
+"type": "float",
+"value": 0.0
+}
+lei_dove={
+"type": "vec4",
+"value": Vector4(0, 0, 0, 0)
+}
+lei_rosa={
+"type": "vec3",
+"value": Vector3(1, 0.17, 0.52)
+}
 water_time={
 "type": "float",
 "value": 0.0
@@ -292,6 +313,10 @@ nave_richiamo={
 nave_onda={
 "type": "vec4",
 "value": Vector4(0, 0, 0, 0)
+}
+sup_qualita={
+"type": "int",
+"value": 2
 }
 
 [internationalization]
