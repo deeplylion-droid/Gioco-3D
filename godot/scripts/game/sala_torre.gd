@@ -192,6 +192,7 @@ static func risorse() -> Array:
 	out.append_array(BAMBINI)
 	for f in ["Color", "NormalGL", "Metalness-MetalPlates013_Roughness"]:
 		out.append("res://assets/ambienti_tecnici/texture/MetalPlates013_%s.jpg" % f)
+	out.append_array(Innesti.risorse(&"torre"))
 	return out
 
 
@@ -330,6 +331,8 @@ func _passi() -> Array:
 		out.append(func(): if oblo: oblo.prepara_lei(fase))
 	if crea_luci:
 		out.append_array(_passi_luci())
+	# le cose delle altre squadre (innesti/LEGGIMI.md)
+	out.append_array(Innesti.passi(self, &"torre"))
 	out.append(_luce_lei)
 	out.append(_aggiungi_inseguimento)
 	out.append(_fuori_dal_blackout)
