@@ -488,6 +488,8 @@ func _su_voce_pausa(v: StringName) -> void:
 func riprendi() -> void:
 	if not get_tree().paused:
 		return
+	if _overlay.dice_rimani():
+		Traguardi.dai(&"rimani")
 	await _overlay.cala()
 	set_paused(false)
 

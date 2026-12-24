@@ -54,6 +54,8 @@ func _ready() -> void:
 	_mat.set_shader_parameter(&"ritaglio_nastri", Vector4((k % 4) * 0.25, (k / 4) * 0.5, 0.25, 0.5) if k >= 0 else Vector4.ZERO)
 	rosa = _luce_di_lei()
 	_mat.set_shader_parameter(&"rosa", rosa)
+	if rosa > 0.3:
+		Traguardi.dai(&"luce")
 	if Interfaccia.volte(&"foto_girata") < VOLTE_AIUTO:
 		_metti_aiuto()
 	if riprendi:
@@ -77,9 +79,19 @@ static func _luce_di_lei() -> float:
 	return clampf(sqrt(WaterMix.litri(pack.water_mix, pack.tank_amount, WaterMix.VIVA) / 8.0), 0.0, 1.0)
 
 
+## I retri visti, di tutte le partite: tutti e sedici fanno «Un foglio solo».
+func _segna_retro() -> void:
+	for n in range(1, PolaroidPhoto.NOMI_RACCOLTA.size() + 1):
+		if texture == PolaroidPhoto.texture_di(n):
+			Interfaccia.memoria["retro_%d" % n] = true
+	if range(1, PolaroidPhoto.NOMI_RACCOLTA.size() + 1).all(func(n): return Interfaccia.memoria.has("retro_%d" % n)):
+		Traguardi.dai(&"foglio")
+
+
 func gira() -> void:
 	girata = not girata
 	Interfaccia.conta(&"foto_girata")
+	_segna_retro()
 	Audio.suona(&"polaroid_chiudi", null, -8.0, 1.25)
 	if _aiuto:
 		_aiuto.create_tween().tween_property(_aiuto, ^"modulate:a", 0.0, 0.25)

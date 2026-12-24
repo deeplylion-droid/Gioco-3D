@@ -61,6 +61,7 @@ const SPIEGA := {
 	"forme_colori": ["Una forma accanto a ogni colore degli enigmi.", 0],
 	"pausa_tranquilla": ["Mentre sei in pausa nessuno viene a vederti.", 0],
 	"avvisi_lunghi": ["Disegni e avvisi restano sullo schermo più a lungo.", 0],
+	"diretta": ["Per chi trasmette: un angolo per la webcam, picchi più bassi e «Torno subito» in pausa.", 0],
 	"aiuti": ["I disegni che insegnano i gesti.", 0],
 }
 ## Tieni o scatta: tutte uguali.
@@ -306,6 +307,43 @@ func _scheda_comodita(t: VBoxContainer) -> void:
 func _scheda_gioco(t: VBoxContainer) -> void:
 	_lingua(t)
 	_scelta(t, "Aiuti", "aiuti", ["Mai", "Quando servono", "Tutti"])
+	_scelta(t, "Diretta: angolo libero", "diretta", ["No", "In basso a sinistra", "In basso a destra", "In alto a sinistra", "In alto a destra"])
+	_adesivi(t)
+
+
+## I traguardi presi, come adesivi; quelli che mancano sono tondi vuoti. Il nome e come si prende stanno nella riga sotto.
+func _adesivi(t: VBoxContainer) -> void:
+	var l := Label.new()
+	l.text = "Traguardi"
+	l.add_theme_font_override("font", TreMani.oswald(500, 2))
+	l.add_theme_color_override("font_color", TreMani.CREMA_SPENTA)
+	l.custom_minimum_size.y = 44
+	l.vertical_alignment = VERTICAL_ALIGNMENT_BOTTOM
+	t.add_child(l)
+	var g := GridContainer.new()
+	g.name = "Adesivi"
+	g.columns = 7
+	g.add_theme_constant_override("h_separation", 8)
+	g.add_theme_constant_override("v_separation", 8)
+	t.add_child(g)
+	for x in Traguardi.TUTTI:
+		var preso := Traguardi.ha(x[0])
+		var b := Button.new()
+		b.name = "Adesivo_%s" % x[0]
+		b.custom_minimum_size = Vector2(92, 92)
+		b.accessibility_name = Lingua.t(x[1])
+		var r := TextureRect.new()
+		r.texture = Traguardi.immagine(x[0])
+		r.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		r.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT, Control.PRESET_MODE_MINSIZE, 5)
+		r.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		# (quelli da prendere: l'ombra di un adesivo, senza svelare il disegno)
+		r.modulate = Color.WHITE if preso else Color(0.0, 0.0, 0.0, 0.38)
+		b.add_child(r)
+		var dillo := func(): _scrivi(Lingua.t(x[1]) + ". " + Lingua.t(x[2]))
+		b.focus_entered.connect(func(): dillo.call_deferred())
+		b.mouse_entered.connect(dillo)
+		g.add_child(b)
 
 
 # --- I tasti ---------------------------------------------------------------------------------

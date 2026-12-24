@@ -20,7 +20,7 @@ const ACQUA := 4.0
 const RAGGIO := 4.5
 ## Il muro si guarda di fronte: il coseno più piccolo ammesso (circa 50 gradi). E quanto conta che sia illuminato.
 const DRITTO := 0.64
-const LUCE_CONTA := 1.5
+const LUCE_CONTA := 2.2
 const FOGLIO := "res://assets/ui/lune/lune.png"          # 4 x 3: otto lune turchesi, poi la rosa grande
 
 static var attive := true
@@ -125,14 +125,16 @@ static func _fila(n: int, rosa: bool, per_riga: int) -> ArrayMesh:
 	var righe := ceili(float(n) / per_riga)
 	var passo := passo_di(per_riga)
 	var lato := 0.105 if n <= 14 else 0.088
+	# (oltre due settimane non è più una fila: è un cielo)
+	var storto := 0.016 if n <= 14 else 0.045
 	var st := SurfaceTool.new()
 	st.begin(Mesh.PRIMITIVE_TRIANGLES)
 	var quale_rosa := mini(n - 2, 5) if rosa else -1
 	for i in n:
 		var c := i % per_riga
 		var in_riga := mini(per_riga, n - (i / per_riga) * per_riga)
-		var x := (c - (mini(per_riga, n) - 1) * 0.5) * passo + r.randf_range(-0.016, 0.016)
-		var y := ((righe - 1) * 0.5 - i / per_riga) * RIGA_ALTA + r.randf_range(-0.02, 0.02) - 0.012 * sin(c * 1.3)
+		var x := (c - (mini(per_riga, n) - 1) * 0.5) * passo + r.randf_range(-storto, storto)
+		var y := ((righe - 1) * 0.5 - i / per_riga) * RIGA_ALTA + r.randf_range(-storto, storto) * 1.1 - 0.012 * sin(c * 1.3)
 		if in_riga < 0:
 			continue
 		if i == quale_rosa:
@@ -171,7 +173,7 @@ static func _materiale() -> StandardMaterial3D:
 	m.emission_texture = t
 	m.emission = Color.BLACK
 	m.emission_operator = BaseMaterial3D.EMISSION_OP_ADD
-	m.emission_energy_multiplier = 0.10
+	m.emission_energy_multiplier = 0.20
 	m.render_priority = 1
 	m.distance_fade_mode = BaseMaterial3D.DISTANCE_FADE_PIXEL_ALPHA
 	m.distance_fade_min_distance = 14.0
@@ -281,7 +283,7 @@ static func _il_meglio(g: Player, misura: Vector2, luci: Array[Light3D]) -> Tran
 				# (mai di taglio, mai col naso sul muro)
 				if dritto < DRITTO or lontano < 0.8:
 					continue
-				var cresce := clampf(lontano / 1.8, 1.0, 1.5)
+				var cresce := clampf(lontano / 1.8, 1.0, 2.0)
 				var v := absf(a) * 0.35 + absf(lontano - 1.6) * 0.3 + (1.0 - dritto) * 1.6 + absf(alto - ALTEZZE[0]) * 0.6 - LUCE_CONTA
 				if v >= voto:
 					continue
@@ -353,11 +355,32 @@ static func ingombro(g: Player, dove: Transform3D, misure: Vector3) -> bool:
 		var m := instance_from_id(id) as GeometryInstance3D
 		if m == null or not m.is_visible_in_tree() or m is GPUParticles3D or m is CPUParticles3D or g.is_ancestor_of(m) or m is LuneSulMuro:
 			continue
+		# (le pile di casse sono istanze: sui listelli il disegno starebbe sospeso)
+		if m is MultiMeshInstance3D:
+			if _istanza_dentro(m, dove * AABB(-misure * 0.5 - Vector3(0, 0, 0.1), misure + Vector3(0, 0, 0.1))):
+				ultimo_ingombro = "istanze di %s" % m.name
+				return true
+			continue
 		var b := m.global_transform * m.get_aabb()
 		if b.get_longest_axis_size() > 3.5 or b.get_shortest_axis_size() < 0.004:
 			continue
 		if b.intersects(scatola):
 			ultimo_ingombro = "%s %s" % [m.name, b]
+			return true
+	return false
+
+
+static func _istanza_dentro(m: MultiMeshInstance3D, scatola: AABB) -> bool:
+	var mm := m.multimesh
+	if mm == null or mm.mesh == null or mm.instance_count > 6000:
+		return false
+	var base := mm.mesh.get_aabb()
+	# (briciole, goccioline, erba: troppo piccole per contare)
+	if base.get_longest_axis_size() < 0.15:
+		return false
+	var n := mm.visible_instance_count if mm.visible_instance_count >= 0 else mm.instance_count
+	for i in n:
+		if (m.global_transform * mm.get_instance_transform(i) * base).intersects(scatola):
 			return true
 	return false
 

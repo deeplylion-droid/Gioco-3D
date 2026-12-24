@@ -31,6 +31,9 @@ func _ready() -> void:
 	add_child(FotoDelLuogo.new())
 	add_child(Comodita.new())
 	add_child(Didascalie.new())
+	add_child(Diretta.new())
+	add_child(Traguardi.new())
+	add_child(Pagine.new())
 	GameState.player_respawned.connect(func(): LuneSulMuro.rimetti(get_tree().current_scene))
 
 
@@ -64,6 +67,13 @@ static func gesto_imparato(gesto: StringName) -> void:
 
 static func gesto_fatto(gesto: StringName) -> bool:
 	return bool(memoria.get("gesto_" + gesto, false))
+
+
+## Il segno di questa partita: cambia solo con una partita nuova.
+static func partita() -> String:
+	if not memoria.has("partita"):
+		memoria["partita"] = "%d" % Time.get_unix_time_from_system()
+	return String(memoria["partita"])
 
 
 func save_state() -> Dictionary:
@@ -102,6 +112,7 @@ static func congedo() -> void:
 ## fra le ciglia una macchia turchese scappa, sette passi scalzi, e un pastello rotola sul ferro.
 static func svegliati(albero: SceneTree) -> void:
 	var notti := int(GameState.riprende.get("notti", 0))
+	var di_riserva := bool(GameState.riprende.get("di_riserva", false))
 	GameState.riprende = {}
 	var velo := Dissolvenza.di(albero)
 	for i in 2:
@@ -114,6 +125,9 @@ static func svegliati(albero: SceneTree) -> void:
 	if notti > 0:
 		memoria["notti"] = int(memoria.get("notti", 0)) + notti
 		lune = LuneSulMuro.disegna(g, notti)
+		Traguardi.dai(&"luna")
+		if notti >= 7:
+			Traguardi.dai(&"luna_sua")
 		if notti >= 2:
 			LuneSulMuro.asciugamano(g)
 	g.input_enabled = false
@@ -125,3 +139,5 @@ static func svegliati(albero: SceneTree) -> void:
 	await velo.apri_occhi(1.3 if notti > 0 else 0.9)
 	if is_instance_valid(g) and g == GameState.player and not GameState.is_dying:
 		g.input_enabled = true
+	if di_riserva:
+		Hud.guasto("Ho ripreso da un po' prima.")

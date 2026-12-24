@@ -507,6 +507,8 @@ func _aggiorna_salvato(delta: float) -> void:
 		d.name = "Salvato"
 		d.set_anchors_preset(Control.PRESET_BOTTOM_RIGHT)
 		d.position = _radice.size - Vector2(44 + 36, 44 + 30)
+		if Diretta.angolo() == Diretta.BASSO_DESTRA:
+			d.position.y -= Diretta.ANGOLO.y
 		d.modulate.a = 0.85
 		_radice.add_child(d)
 		d.traccia(0.35, false)

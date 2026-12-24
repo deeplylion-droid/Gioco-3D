@@ -473,7 +473,19 @@ func salva_contatori() -> void:
 
 # --- Disco ---------------------------------------------------------------------------------
 
+## La copia di riserva: il salvataggio del checkpoint prima. Se quello buono si rompe (disco pieno, corrente che salta) si
+## riprende da lì, e il gioco lo dice («Ho ripreso da un po' prima»).
+const RISERVA := SAVE_PATH + ".prima"
+var _scritto := ""
+
+
 func _write_disk() -> void:
+	var adesso := String(snapshot.get("checkpoint", ""))
+	if adesso != _scritto:
+		_scritto = adesso
+		var vecchio := _leggi_salvataggio(SAVE_PATH)
+		if not vecchio.is_empty() and String(vecchio["checkpoint"]) != adesso:
+			DirAccess.copy_absolute(SAVE_PATH, RISERVA)
 	# prima su un file a parte, poi lo si rinomina: un crash a metà scrittura non lascia un salvataggio rotto
 	var tmp := SAVE_PATH + ".tmp"
 	var f := FileAccess.open(tmp, FileAccess.WRITE)
@@ -505,6 +517,11 @@ func salvataggio() -> Dictionary:
 			var err := DirAccess.rename_absolute(tmp, SAVE_PATH)
 			if err != OK:
 				push_warning("Salvataggio ripreso dal file temporaneo, ma non rinominato: %s" % error_string(err))
+	# (la riserva vale solo se il salvataggio c'è ma non si legge: senza file, non c'è una partita)
+	if data.is_empty() and FileAccess.file_exists(SAVE_PATH):
+		data = _leggi_salvataggio(RISERVA)
+		if not data.is_empty():
+			data["di_riserva"] = true
 	return data
 
 
@@ -549,8 +566,10 @@ func continue_from_disk() -> bool:
 	var data := salvataggio()
 	if data.is_empty():
 		return false
+	var di_riserva := data.has("di_riserva")
+	data.erase("di_riserva")
 	prepara_ripresa(data)
-	riprende = {"notti": Assenza.di(data), "dorme": bool(data.get("foto_dorme", false))}
+	riprende = {"di_riserva": di_riserva, "notti": Assenza.di(data), "dorme": bool(data.get("foto_dorme", false))}
 	if String(data["scene"]) == SCENA_SALA:
 		get_tree().change_scene_to_file(SCENA_CARICAMENTO)
 	else:

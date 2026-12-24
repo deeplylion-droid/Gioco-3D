@@ -99,7 +99,7 @@ func _run() -> void:
 	check(LuneSulMuro.disegna(g, 9).con_rosa, "nove con l'acqua vicina: ce n'è una sua")
 	acqua.queue_free()
 	for n in [1, 2, 7, 13, 30, 60]:
-		var m := LuneSulMuro._fila(n, false)
+		var m := LuneSulMuro._fila(n, false, LuneSulMuro.forme(n)[0])
 		check(m.surface_get_arrays(0)[Mesh.ARRAY_VERTEX].size() == n * 6, "%d notti, %d lune" % [n, n])
 
 	print("Restano per tutta la partita")

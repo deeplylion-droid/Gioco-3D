@@ -18,6 +18,7 @@ const BASE := {
 	&"didascalie": 0,            # 0 no, 1 pericoli, 2 tutte
 	&"testo": 0,                 # 0 100%, 1 125%, 2 150%
 	&"avvisi_lunghi": false,
+	&"diretta": 0,               # l'angolo della webcam: 0 no, poi basso sinistra, basso destra, alto sinistra, alto destra
 	&"pausa_tranquilla": false,
 	&"meno_movimento": false,    # disegni fermi, palpebre senza luce che passa, onde brevi
 	# quanto si muove quello che hai addosso (0-100): li leggono post-camera, mani, atmosfera

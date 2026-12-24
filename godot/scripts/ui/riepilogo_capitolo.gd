@@ -53,6 +53,11 @@ static func mostra(genitore: Node) -> RiepilogoCapitolo:
 
 func _ready() -> void:
 	layer = LIVELLO
+	Traguardi.dai(&"fine")
+	if morti == 0:
+		Traguardi.dai(&"mai_avuto")
+	if Pagine.segna_fine() > 1:
+		Traguardi.dai(&"ci_sei_gia")
 	_fondo = ColorRect.new()
 	_fondo.color = Color.BLACK
 	_fondo.set_anchors_preset(Control.PRESET_FULL_RECT)
