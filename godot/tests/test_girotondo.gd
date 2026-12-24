@@ -23,6 +23,7 @@ func _ready() -> void:
 func _run() -> void:
 	Game.pause_on_focus_loss = false
 	var g := Girotondo.new()
+	g.ombra_di_lei = true
 	get_tree().root.add_child(g)
 	for i in 5:
 		await get_tree().process_frame
