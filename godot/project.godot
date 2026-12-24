@@ -26,6 +26,7 @@ DatiVecchi="*res://scripts/game/dati_vecchi.gd"
 Lingua="*res://scripts/game/lingua.gd"
 Grafica="*res://addons/grafica/impostazioni_grafiche.gd"
 WaterManager="*res://addons/acqua/scripts/water_manager.gd"
+Nave="*res://addons/grafica/nave/nave.gd"
 Game="*res://scripts/game/game.gd"
 GameState="*res://scripts/game/game_state.gd"
 Audio="*res://addons/audio/audio.gd"
@@ -239,6 +240,34 @@ water_glow_tex={
 water_glow_count={
 "type": "int",
 "value": 0
+}
+nave_giu={
+"type": "vec4",
+"value": Vector4(0, -1, 0, 0)
+}
+nave_moto={
+"type": "vec4",
+"value": Vector4(0, 0, 0, 0)
+}
+nave_lampo={
+"type": "float",
+"value": 0.0
+}
+nave_lampo_dir={
+"type": "vec3",
+"value": Vector3(0, 1, 0)
+}
+nave_acqua={
+"type": "vec4",
+"value": Vector4(0, 0, 0, 0)
+}
+nave_richiamo={
+"type": "vec4",
+"value": Vector4(0, 0, 0, 0)
+}
+nave_onda={
+"type": "vec4",
+"value": Vector4(0, 0, 0, 0)
 }
 
 [internationalization]
