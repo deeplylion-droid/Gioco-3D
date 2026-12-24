@@ -103,6 +103,9 @@ I file originali usati sono copiati in `assets_src/audio/sorgenti/kenney/` con l
 | `ambiente/tuono_vicino_01.ogg` | 8.8 s | sintesi + Kenney Sci-Fi Sounds (CC0) | lowFrequency_explosion come sub |
 | `ambiente/tuono_vicino_02.ogg` | 8.5 s | sintesi + Kenney Sci-Fi Sounds (CC0) | lowFrequency_explosion come sub |
 | `ambiente/tuono_vicino_03.ogg` | 7.5 s | sintesi + Kenney Sci-Fi Sounds (CC0) | lowFrequency_explosion come sub |
+| `bambini/acqua_testa_01.ogg` | 1.5 s | sintesi (originale) | l'acqua dentro la testa del cubo |
+| `bambini/acqua_testa_02.ogg` | 1.5 s | sintesi (originale) | l'acqua dentro la testa del cubo |
+| `bambini/acqua_testa_03.ogg` | 1.5 s | sintesi (originale) | l'acqua dentro la testa del cubo |
 | `bambini/bimbi_coro_sei.ogg` | 5.4 s | sintesi (originale) | sei bambini, una nota per uno |
 | `bambini/bimbo_canticchia.ogg` | 4.2 s | sintesi (originale) | il cubo: sei note a bocca chiusa |
 | `bambini/bimbo_nocche_01.ogg` | 1.3 s | sintesi (originale) | tre nocche di mattonella: dicono sempre il vero |
@@ -119,6 +122,8 @@ I file originali usati sono copiati in `assets_src/audio/sorgenti/kenney/` con l
 | `bambini/bimbo_risatina_04.ogg` | 0.6 s | sintesi (originale) |  |
 | `bambini/bimbo_risatina_05.ogg` | 0.7 s | sintesi (originale) |  |
 | `bambini/bimbo_risatina_06.ogg` | 0.8 s | sintesi (originale) |  |
+| `bambini/cera_cola.ogg` | 1.3 s | sintesi (originale) | la faccia di cera del cubo che cola |
+| `bambini/clic_lanterna.ogg` | 0.9 s | sintesi (originale) | la lanterna del cubo |
 | `bambini/cubo_acqua_01.ogg` | 0.9 s | sintesi (originale) |  |
 | `bambini/cubo_acqua_02.ogg` | 0.8 s | sintesi (originale) |  |
 | `bambini/cubo_acqua_03.ogg` | 0.8 s | sintesi (originale) |  |
@@ -131,6 +136,7 @@ I file originali usati sono copiati in `assets_src/audio/sorgenti/kenney/` con l
 | `bambini/lana_strizzata_01.ogg` | 0.9 s | sintesi (originale) |  |
 | `bambini/lana_strizzata_02.ogg` | 0.8 s | sintesi (originale) |  |
 | `bambini/lana_strizzata_03.ogg` | 0.8 s | sintesi (originale) |  |
+| `bambini/manina.ogg` | 1.6 s | sintesi (originale) | la manina di lana bagnata che prende la tua, nel finale |
 | `bambini/manina_01.ogg` | 0.3 s | sintesi (originale) |  |
 | `bambini/manina_02.ogg` | 0.3 s | sintesi (originale) |  |
 | `bambini/mano_petto_01.ogg` | 0.2 s | sintesi (originale) |  |
@@ -157,6 +163,12 @@ I file originali usati sono copiati in `assets_src/audio/sorgenti/kenney/` con l
 | `bambini/punti_saltano_01.ogg` | 0.5 s | sintesi (originale) |  |
 | `bambini/punti_saltano_02.ogg` | 0.5 s | sintesi (originale) |  |
 | `bambini/punti_saltano_03.ogg` | 0.5 s | sintesi (originale) |  |
+| `bambini/risatina_01.ogg` | 2.3 s | sintesi (originale) | la risatina dell'agnellino dietro le zampe |
+| `bambini/risatina_02.ogg` | 2.2 s | sintesi (originale) | la risatina dell'agnellino dietro le zampe |
+| `bambini/risatina_03.ogg` | 2.3 s | sintesi (originale) | la risatina dell'agnellino dietro le zampe |
+| `bambini/risatina_04.ogg` | 2.1 s | sintesi (originale) | la risatina dell'agnellino dietro le zampe |
+| `bambini/risatina_05.ogg` | 2.3 s | sintesi (originale) | la risatina dell'agnellino dietro le zampe |
+| `bambini/risatina_06.ogg` | 2.3 s | sintesi (originale) | la risatina dell'agnellino dietro le zampe |
 | `bambini/sonaglio_01.ogg` | 0.5 s | sintesi (originale) |  |
 | `bambini/sonaglio_02.ogg` | 0.4 s | sintesi (originale) |  |
 | `bambini/sonaglio_03.ogg` | 0.4 s | sintesi (originale) |  |
@@ -329,6 +341,9 @@ I file originali usati sono copiati in `assets_src/audio/sorgenti/kenney/` con l
 | `effetti/vetro_scalda_03.ogg` | 0.1 s | sintesi (originale) |  |
 | `effetti/vetro_scalda_04.ogg` | 0.1 s | sintesi (originale) |  |
 | `effetti/vetro_strofinato.ogg` | 4.0 s | sintesi (originale) |  |
+| `effetti/vetroresina_01.ogg` | 2.4 s | sintesi (originale) | una statua che si volta alle tue spalle |
+| `effetti/vetroresina_02.ogg` | 2.4 s | sintesi (originale) | una statua che si volta alle tue spalle |
+| `effetti/vetroresina_03.ogg` | 2.4 s | sintesi (originale) | una statua che si volta alle tue spalle |
 | `effetti/volantino_stride_01.ogg` | 1.1 s | sintesi (originale) |  |
 | `effetti/volantino_stride_02.ogg` | 1.1 s | sintesi (originale) |  |
 | `effetti/volantino_stride_03.ogg` | 1.1 s | sintesi (originale) |  |
@@ -344,13 +359,23 @@ I file originali usati sono copiati in `assets_src/audio/sorgenti/kenney/` con l
 | `finale/appendi_pompa.ogg` | 0.5 s | sintesi (originale) |  |
 | `finale/batte_materasso_01.ogg` | 0.4 s | sintesi (originale) |  |
 | `finale/batte_materasso_02.ogg` | 0.4 s | sintesi (originale) |  |
+| `finale/finale_acqua.ogg` | 7.4 s | sintesi (originale) |  |
 | `finale/finale_colpo_nave.ogg` | 2.9 s | sintesi (originale) |  |
+| `finale/finale_commiato.ogg` | 5.0 s | sintesi (originale) |  |
+| `finale/finale_fiati_01.ogg` | 0.5 s | sintesi (originale) |  |
+| `finale/finale_fiati_02.ogg` | 0.7 s | sintesi (originale) |  |
+| `finale/finale_fiati_03.ogg` | 0.6 s | sintesi (originale) |  |
+| `finale/finale_fiati_04.ogg` | 0.5 s | sintesi (originale) |  |
+| `finale/finale_fiati_05.ogg` | 0.7 s | sintesi (originale) |  |
+| `finale/finale_fiati_06.ogg` | 0.5 s | sintesi (originale) |  |
 | `finale/finale_flash.ogg` | 0.1 s | sintesi (originale) |  |
 | `finale/finale_giu_01.ogg` | 0.5 s | sintesi (originale) |  |
 | `finale/finale_giu_02.ogg` | 0.5 s | sintesi (originale) |  |
 | `finale/finale_giusto.ogg` | 1.9 s | sintesi (originale) |  |
+| `finale/finale_lana.ogg` | 0.9 s | sintesi (originale) |  |
 | `finale/finale_lanterna_01.ogg` | 0.5 s | sintesi (originale) |  |
 | `finale/finale_lanterna_02.ogg` | 0.5 s | sintesi (originale) |  |
+| `finale/finale_mare_smette.ogg` | 2.9 s | sintesi (originale) |  |
 | `finale/finale_motorino.ogg` | 1.7 s | sintesi (originale) |  |
 | `finale/finale_nota.ogg` | 2.9 s | sintesi (originale) |  |
 | `finale/finale_piedini_01.ogg` | 0.9 s | sintesi (originale) |  |
@@ -358,8 +383,11 @@ I file originali usati sono copiati in `assets_src/audio/sorgenti/kenney/` con l
 | `finale/finale_piedini_03.ogg` | 0.9 s | sintesi (originale) |  |
 | `finale/finale_piedini_04.ogg` | 0.9 s | sintesi (originale) |  |
 | `finale/finale_quiete.ogg` | 5.9 s | sintesi (originale) |  |
+| `finale/finale_settima.ogg` | 2.9 s | sintesi (originale) |  |
 | `finale/finale_tela_01.ogg` | 1.1 s | sintesi (originale) |  |
 | `finale/finale_tela_02.ogg` | 1.1 s | sintesi (originale) |  |
+| `finale/finale_toc.ogg` | 0.1 s | sintesi (originale) |  |
+| `finale/finale_volantino.ogg` | 3.6 s | sintesi (originale) |  |
 | `finale/tre_colpi_01.ogg` | 0.8 s | sintesi (originale) |  |
 | `finale/tre_colpi_02.ogg` | 0.8 s | sintesi (originale) |  |
 | `fiume/applauso_mani.ogg` | 5.6 s | sintesi (originale) |  |
@@ -766,15 +794,15 @@ I file originali usati sono copiati in `assets_src/audio/sorgenti/kenney/` con l
 | `lei/lei_mm_01.ogg` | 0.6 s | sintesi (originale) |  |
 | `lei/lei_mm_02.ogg` | 0.7 s | sintesi (originale) |  |
 | `lei/lei_mm_03.ogg` | 0.7 s | sintesi (originale) |  |
-| `lei/lei_ninna_lontana_01.ogg` | 11.5 s | sintesi (originale) | la ninna nanna, a bocca chiusa |
-| `lei/lei_ninna_lontana_02.ogg` | 11.5 s | sintesi (originale) | la ninna nanna, a bocca chiusa |
-| `lei/lei_ninna_lontana_03.ogg` | 11.5 s | sintesi (originale) | la ninna nanna, a bocca chiusa |
-| `lei/lei_ninna_orecchio_01.ogg` | 11.5 s | sintesi (originale) | la ninna nanna, a bocca chiusa |
-| `lei/lei_ninna_orecchio_02.ogg` | 11.5 s | sintesi (originale) | la ninna nanna, a bocca chiusa |
-| `lei/lei_ninna_orecchio_03.ogg` | 11.5 s | sintesi (originale) | la ninna nanna, a bocca chiusa |
-| `lei/lei_ninna_vicina_01.ogg` | 11.5 s | sintesi (originale) | la ninna nanna, a bocca chiusa |
-| `lei/lei_ninna_vicina_02.ogg` | 11.5 s | sintesi (originale) | la ninna nanna, a bocca chiusa |
-| `lei/lei_ninna_vicina_03.ogg` | 11.5 s | sintesi (originale) | la ninna nanna, a bocca chiusa |
+| `lei/lei_ninna_lontana_01.ogg` | 13.1 s | sintesi (originale) | la ninna nanna, a bocca chiusa |
+| `lei/lei_ninna_lontana_02.ogg` | 13.1 s | sintesi (originale) | la ninna nanna, a bocca chiusa |
+| `lei/lei_ninna_lontana_03.ogg` | 13.1 s | sintesi (originale) | la ninna nanna, a bocca chiusa |
+| `lei/lei_ninna_orecchio_01.ogg` | 13.1 s | sintesi (originale) | la ninna nanna, a bocca chiusa |
+| `lei/lei_ninna_orecchio_02.ogg` | 13.1 s | sintesi (originale) | la ninna nanna, a bocca chiusa |
+| `lei/lei_ninna_orecchio_03.ogg` | 13.1 s | sintesi (originale) | la ninna nanna, a bocca chiusa |
+| `lei/lei_ninna_vicina_01.ogg` | 13.1 s | sintesi (originale) | la ninna nanna, a bocca chiusa |
+| `lei/lei_ninna_vicina_02.ogg` | 13.1 s | sintesi (originale) | la ninna nanna, a bocca chiusa |
+| `lei/lei_ninna_vicina_03.ogg` | 13.1 s | sintesi (originale) | la ninna nanna, a bocca chiusa |
 | `lei/lei_nocca_01.ogg` | 0.1 s | sintesi (originale) |  |
 | `lei/lei_nocca_02.ogg` | 0.1 s | sintesi (originale) |  |
 | `lei/lei_nocca_03.ogg` | 0.1 s | sintesi (originale) |  |
@@ -897,7 +925,7 @@ I file originali usati sono copiati in `assets_src/audio/sorgenti/kenney/` con l
 | `squalo/bagnino_vetroresina_02.ogg` | 0.6 s | sintesi (originale) |  |
 | `squalo/bagnino_vetroresina_03.ogg` | 0.6 s | sintesi (originale) |  |
 | `squalo/jilly_richiamo.ogg` | 10.8 s | sintesi (originale) | il verso lontano e profondo di Jilly che lo chiama, dietro la porta tagliafuoco |
-| `squalo/squalo_annusa.ogg` | 6.3 s | sintesi (originale) | il fiato nel buio e le gocce di bava, poi il fiuto (0.3.23) |
+| `squalo/squalo_annusa.ogg` | 8.2 s | sintesi (originale) | il fiato nel buio e le gocce di bava, le spinte sul petto, poi il fiuto (24 dicembre) |
 | `squalo/squalo_denti_01.ogg` | 1.4 s | sintesi (originale) | i denti che scattano a ogni morso nell'aria |
 | `squalo/squalo_denti_02.ogg` | 1.4 s | sintesi (originale) | i denti che scattano a ogni morso nell'aria |
 | `squalo/squalo_denti_03.ogg` | 1.4 s | sintesi (originale) | i denti che scattano a ogni morso nell'aria |
@@ -908,6 +936,8 @@ I file originali usati sono copiati in `assets_src/audio/sorgenti/kenney/` con l
 | `squalo/squalo_passo_04.ogg` | 0.8 s | sintesi + Kenney Impact Sounds (CC0) | passo pesante e bagnato con gli artigli, con il colpo grave sotto |
 | `squalo/squalo_ringhio.ogg` | 2.3 s | sintesi (originale) | il ringhio corto e aggressivo verso la porta; versione B del 23 ottobre |
 | `squalo/squalo_sbuffo.ogg` | 1.9 s | sintesi (originale) | sbuffo di gola quando si volta a guardarti |
+| `squalo/squalo_soffio.ogg` | 1.1 s | sintesi (originale) | il bagnino che ti soffia in bocca |
+| `squalo/squalo_spinta.ogg` | 0.7 s | sintesi (originale) | la mano che preme sul petto, sentita da dentro |
 | `tecnici/anello_pompa.ogg` | 2.5 s | sintesi (originale) |  |
 | `tecnici/cancello_stagno_apre_01.ogg` | 3.7 s | sintesi (originale) | cancello stagno che si apre da solo: si muove da 0,55 s e sbatte a 2,55 s |
 | `tecnici/cancello_stagno_apre_02.ogg` | 3.7 s | sintesi (originale) | cancello stagno che si apre da solo: si muove da 0,55 s e sbatte a 2,55 s |
@@ -937,4 +967,4 @@ I file originali usati sono copiati in `assets_src/audio/sorgenti/kenney/` con l
 | `torre/tenda_gomma_02.ogg` | 0.5 s | sintesi (originale) |  |
 | `torre/tenda_gomma_03.ogg` | 0.5 s | sintesi (originale) |  |
 
-Totale: 924 file, 15.8 MB (OGG Vorbis, 44,1 kHz; mono i suoni posizionati, stereo i fondi, la musica e i tuoni).
+Totale: 954 file, 16.4 MB (OGG Vorbis, 44,1 kHz; mono i suoni posizionati, stereo i fondi, la musica e i tuoni).

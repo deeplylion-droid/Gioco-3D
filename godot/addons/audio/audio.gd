@@ -2667,6 +2667,11 @@ class CantoPrima:
 		t -= delta
 		if t > 0.0:
 			return true
+		# (la nave è una culla: il canto lontano parte quando il rollio passa da zero)
+		var nave: Node = audio.get_node_or_null(^"/root/Nave")
+		if fase == &"lontana" and nave and bool(nave.get(&"attiva")) \
+				and float(nave.call(&"angolo")) * float(nave.call(&"fra", -maxf(delta, 0.02))) > 0.0:
+			return true
 		t = randf_range(PAUSA.x, PAUSA.y)
 		var k := randi() % (f[0] as Array).size()
 		if k == ultima and (f[0] as Array).size() > 1:

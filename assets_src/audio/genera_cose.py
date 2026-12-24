@@ -202,6 +202,14 @@ COSE = {
     'tre_colpi': ('finale', 2, -21, 1, lambda r: M(1.4, [(colpo(r, [410, 980, 2150], [.06, .04, .02], rumore=.3) * f, i * .38 + r.uniform(-.01, .01)) for i, f in enumerate((.8, .85, 1))])),
     'finale_flash': ('finale', 1, -20, 1, lambda r: M(1.0, [(colpo(r, [1500, 3400], .02, scatto=.0008), 0), (bp(white(n_of(.12), r), 900, 8000, 1) * env_ad(n_of(.12), .001, .08) * .5, .004)])),
     'finale_motorino': ('finale', 1, -26, 0, lambda r: M(2.2, [(motore_loop(r, 84, 1.6, 9, .3) * env_points([(0, 0), (.05, 1), (1.5, 1), (1.6, 0)], n_of(1.6)), 0), (colpo(r, PLASTICA, .04), 1.62)])),
+    'finale_volantino': ('finale', 1, -19, 0, lambda r: M(4.2, [(attrito(r, 1.1, 340, 560, 11, 5, corpo=FERRO), t) for t in (0, 1.4, 2.8)])),
+    'finale_commiato': ('finale', 1, -26, 0, lambda r: M(6.2, [(lp(R.firma(np.random.default_rng(5250), -24, .8), 1500), 0)])),
+    'finale_fiati': ('finale', 6, -33, 1, lambda r: hp(R.fiato(r, r.random() < .5, r.uniform(.45, .7), 0), 600)),
+    'finale_acqua': ('finale', 1, -26, 0, lambda r: M(7.6, [(bolle(r, 7.2, 120, 400, 1700) * .5, 0), (scroscio(r, 7.4, 400, 3800, .8, .8) * .4, 0)])),
+    'finale_mare_smette': ('finale', 1, -22, 0, lambda r: M(4.2, [(scroscio(r, .45, 200, 5000, .02, .8), 0), (lp(attrito(r, 2.6, 95, 62, 6, 2, corpo=[71, 113, 187]), 700), .3)])),
+    'finale_lana': ('finale', 1, -28, 1, lambda r: COSE['lana_strizzata'][4](r)),
+    'finale_toc': ('finale', 1, -22, 1, lambda r: COSE['vetro_toc'][4](r)),
+    'finale_settima': ('finale', 1, -27, 0, lambda r: R.in_testa(np.random.default_rng(5300), [(0, 2.8, R.hz(60), 'u')], 1.0)),
     # la settima: la stessa voce che al risveglio canticchiava nella tua testa
     'finale_nota': ('finale', 1, -27, 0, lambda r: R.in_testa(np.random.default_rng(5300), [(0, 2.8, R.hz(60), 'u')], 1.0)),
     # bambini, bagnino, agnellino
@@ -271,9 +279,11 @@ def ninna():
     from genera_canto_sigla import vicina
     for k, linea in enumerate(([64, 62, 59, 62, 64, 62], [59, 62, 64, 62, 59, 57], [64, 64, 62, 59, 57, 59])):
         r = np.random.default_rng(900 + k)
-        note = [(i * .85, .85, R.hz(m), 'u') for i, m in enumerate(linea)]
+        # la nave è una culla: 89,7 battiti (quattro battute = un rollio), lunga e breve
+        tempi = [0, 1.338, 2.007, 3.345, 4.014, 5.352, 6.69]
+        note = [(tempi[i], tempi[i + 1] - tempi[i], R.hz(m), 'u') for i, m in enumerate(linea)]
         x = R.in_testa(r, note, .8)
-        for nome, y, l in zip(('lontana', 'vicina', 'orecchio'), R.tre_piani(r, x, [i * .85 for i in range(len(linea))]), (-34, -27, -32)):
+        for nome, y, l in zip(('lontana', 'vicina', 'orecchio'), R.tre_piani(r, x, tempi[:6]), (-34, -27, -32)):
             salva('lei', f'lei_ninna_{nome}_{k + 1:02d}', y, loudness=l, picco=-4, qualita=6, nota='la ninna nanna, a bocca chiusa')
     salva('interfaccia', 'canto_chiuso', mono(reverb(R.in_testa(np.random.default_rng(951), [(i * .95, .95, R.hz(m), 'u') for i, m in enumerate([64, 62, 59, 62, 64, 62, 59, 57, 59, 62])], 1.2), ir_piccola(), wet=.2, dry=1)), loudness=-34, picco=-6, qualita=5)
 

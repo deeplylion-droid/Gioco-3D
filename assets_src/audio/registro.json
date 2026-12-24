@@ -86,8 +86,8 @@
   "loop": true,
   "fonte": "sintesi",
   "nota": "lei a bocca chiusa, sotto la soglia di mascheramento della pioggia",
-  "lufs": -29.9,
-  "lufs_max": -24.2
+  "lufs": -30.0,
+  "lufs_max": -24.3
  },
  "ambiente/colpi_tubo_01": {
   "file": "res://audio/ambiente/colpi_tubo_01.ogg",
@@ -839,6 +839,36 @@
   "lufs": -27.0,
   "lufs_max": -23.7
  },
+ "bambini/acqua_testa_01": {
+  "file": "res://audio/bambini/acqua_testa_01.ogg",
+  "canali": 1,
+  "durata": 1.5,
+  "loop": false,
+  "fonte": "sintesi",
+  "nota": "l'acqua dentro la testa del cubo",
+  "lufs": -32.9,
+  "lufs_max": -27.0
+ },
+ "bambini/acqua_testa_02": {
+  "file": "res://audio/bambini/acqua_testa_02.ogg",
+  "canali": 1,
+  "durata": 1.5,
+  "loop": false,
+  "fonte": "sintesi",
+  "nota": "l'acqua dentro la testa del cubo",
+  "lufs": -34.4,
+  "lufs_max": -27.0
+ },
+ "bambini/acqua_testa_03": {
+  "file": "res://audio/bambini/acqua_testa_03.ogg",
+  "canali": 1,
+  "durata": 1.5,
+  "loop": false,
+  "fonte": "sintesi",
+  "nota": "l'acqua dentro la testa del cubo",
+  "lufs": -32.4,
+  "lufs_max": -27.0
+ },
  "bambini/bimbi_coro_sei": {
   "file": "res://audio/bambini/bimbi_coro_sei.ogg",
   "canali": 2,
@@ -999,6 +1029,26 @@
   "lufs": -35.9,
   "lufs_max": -30.0
  },
+ "bambini/cera_cola": {
+  "file": "res://audio/bambini/cera_cola.ogg",
+  "canali": 1,
+  "durata": 1.3,
+  "loop": false,
+  "fonte": "sintesi",
+  "nota": "la faccia di cera del cubo che cola",
+  "lufs": -26.8,
+  "lufs_max": -23.0
+ },
+ "bambini/clic_lanterna": {
+  "file": "res://audio/bambini/clic_lanterna.ogg",
+  "canali": 1,
+  "durata": 0.9,
+  "loop": false,
+  "fonte": "sintesi",
+  "nota": "la lanterna del cubo",
+  "lufs": -28.0,
+  "lufs_max": -20.0
+ },
  "bambini/cubo_acqua_01": {
   "file": "res://audio/bambini/cubo_acqua_01.ogg",
   "canali": 1,
@@ -1118,6 +1168,16 @@
   "nota": "",
   "lufs": -33.8,
   "lufs_max": -29.0
+ },
+ "bambini/manina": {
+  "file": "res://audio/bambini/manina.ogg",
+  "canali": 1,
+  "durata": 1.6,
+  "loop": false,
+  "fonte": "sintesi",
+  "nota": "la manina di lana bagnata che prende la tua, nel finale",
+  "lufs": -27.5,
+  "lufs_max": -24.0
  },
  "bambini/manina_01": {
   "file": "res://audio/bambini/manina_01.ogg",
@@ -1378,6 +1438,66 @@
   "nota": "",
   "lufs": -32.1,
   "lufs_max": -28.0
+ },
+ "bambini/risatina_01": {
+  "file": "res://audio/bambini/risatina_01.ogg",
+  "canali": 1,
+  "durata": 2.283,
+  "loop": false,
+  "fonte": "sintesi",
+  "nota": "la risatina dell'agnellino dietro le zampe",
+  "lufs": -29.5,
+  "lufs_max": -25.0
+ },
+ "bambini/risatina_02": {
+  "file": "res://audio/bambini/risatina_02.ogg",
+  "canali": 1,
+  "durata": 2.202,
+  "loop": false,
+  "fonte": "sintesi",
+  "nota": "la risatina dell'agnellino dietro le zampe",
+  "lufs": -29.4,
+  "lufs_max": -25.0
+ },
+ "bambini/risatina_03": {
+  "file": "res://audio/bambini/risatina_03.ogg",
+  "canali": 1,
+  "durata": 2.342,
+  "loop": false,
+  "fonte": "sintesi",
+  "nota": "la risatina dell'agnellino dietro le zampe",
+  "lufs": -29.2,
+  "lufs_max": -25.0
+ },
+ "bambini/risatina_04": {
+  "file": "res://audio/bambini/risatina_04.ogg",
+  "canali": 1,
+  "durata": 2.102,
+  "loop": false,
+  "fonte": "sintesi",
+  "nota": "la risatina dell'agnellino dietro le zampe",
+  "lufs": -29.6,
+  "lufs_max": -25.0
+ },
+ "bambini/risatina_05": {
+  "file": "res://audio/bambini/risatina_05.ogg",
+  "canali": 1,
+  "durata": 2.314,
+  "loop": false,
+  "fonte": "sintesi",
+  "nota": "la risatina dell'agnellino dietro le zampe",
+  "lufs": -30.6,
+  "lufs_max": -25.0
+ },
+ "bambini/risatina_06": {
+  "file": "res://audio/bambini/risatina_06.ogg",
+  "canali": 1,
+  "durata": 2.252,
+  "loop": false,
+  "fonte": "sintesi",
+  "nota": "la risatina dell'agnellino dietro le zampe",
+  "lufs": -30.1,
+  "lufs_max": -25.0
  },
  "bambini/sonaglio_01": {
   "file": "res://audio/bambini/sonaglio_01.ogg",
@@ -3129,6 +3249,36 @@
   "lufs": -32.0,
   "lufs_max": -28.8
  },
+ "effetti/vetroresina_01": {
+  "file": "res://audio/effetti/vetroresina_01.ogg",
+  "canali": 1,
+  "durata": 2.4,
+  "loop": false,
+  "fonte": "sintesi",
+  "nota": "una statua che si volta alle tue spalle",
+  "lufs": -28.8,
+  "lufs_max": -22.3
+ },
+ "effetti/vetroresina_02": {
+  "file": "res://audio/effetti/vetroresina_02.ogg",
+  "canali": 1,
+  "durata": 2.4,
+  "loop": false,
+  "fonte": "sintesi",
+  "nota": "una statua che si volta alle tue spalle",
+  "lufs": -29.7,
+  "lufs_max": -22.0
+ },
+ "effetti/vetroresina_03": {
+  "file": "res://audio/effetti/vetroresina_03.ogg",
+  "canali": 1,
+  "durata": 2.4,
+  "loop": false,
+  "fonte": "sintesi",
+  "nota": "una statua che si volta alle tue spalle",
+  "lufs": -29.1,
+  "lufs_max": -22.5
+ },
  "effetti/volantino_stride_01": {
   "file": "res://audio/effetti/volantino_stride_01.ogg",
   "canali": 1,
@@ -3279,6 +3429,16 @@
   "lufs": null,
   "lufs_max": -24.0
  },
+ "finale/finale_acqua": {
+  "file": "res://audio/finale/finale_acqua.ogg",
+  "canali": 1,
+  "durata": 7.401,
+  "loop": false,
+  "fonte": "sintesi",
+  "nota": "",
+  "lufs": -26.0,
+  "lufs_max": -21.5
+ },
  "finale/finale_colpo_nave": {
   "file": "res://audio/finale/finale_colpo_nave.ogg",
   "canali": 1,
@@ -3288,6 +3448,76 @@
   "nota": "",
   "lufs": -20.0,
   "lufs_max": -15.8
+ },
+ "finale/finale_commiato": {
+  "file": "res://audio/finale/finale_commiato.ogg",
+  "canali": 1,
+  "durata": 5.032,
+  "loop": false,
+  "fonte": "sintesi",
+  "nota": "",
+  "lufs": -26.0,
+  "lufs_max": -21.5
+ },
+ "finale/finale_fiati_01": {
+  "file": "res://audio/finale/finale_fiati_01.ogg",
+  "canali": 1,
+  "durata": 0.541,
+  "loop": false,
+  "fonte": "sintesi",
+  "nota": "",
+  "lufs": -35.7,
+  "lufs_max": -33.0
+ },
+ "finale/finale_fiati_02": {
+  "file": "res://audio/finale/finale_fiati_02.ogg",
+  "canali": 1,
+  "durata": 0.655,
+  "loop": false,
+  "fonte": "sintesi",
+  "nota": "",
+  "lufs": -35.2,
+  "lufs_max": -33.0
+ },
+ "finale/finale_fiati_03": {
+  "file": "res://audio/finale/finale_fiati_03.ogg",
+  "canali": 1,
+  "durata": 0.624,
+  "loop": false,
+  "fonte": "sintesi",
+  "nota": "",
+  "lufs": -35.2,
+  "lufs_max": -33.0
+ },
+ "finale/finale_fiati_04": {
+  "file": "res://audio/finale/finale_fiati_04.ogg",
+  "canali": 1,
+  "durata": 0.493,
+  "loop": false,
+  "fonte": "sintesi",
+  "nota": "",
+  "lufs": null,
+  "lufs_max": -33.0
+ },
+ "finale/finale_fiati_05": {
+  "file": "res://audio/finale/finale_fiati_05.ogg",
+  "canali": 1,
+  "durata": 0.688,
+  "loop": false,
+  "fonte": "sintesi",
+  "nota": "",
+  "lufs": -34.7,
+  "lufs_max": -33.0
+ },
+ "finale/finale_fiati_06": {
+  "file": "res://audio/finale/finale_fiati_06.ogg",
+  "canali": 1,
+  "durata": 0.47,
+  "loop": false,
+  "fonte": "sintesi",
+  "nota": "",
+  "lufs": null,
+  "lufs_max": -33.0
  },
  "finale/finale_flash": {
   "file": "res://audio/finale/finale_flash.ogg",
@@ -3329,6 +3559,16 @@
   "lufs": -24.2,
   "lufs_max": -20.0
  },
+ "finale/finale_lana": {
+  "file": "res://audio/finale/finale_lana.ogg",
+  "canali": 1,
+  "durata": 0.868,
+  "loop": false,
+  "fonte": "sintesi",
+  "nota": "",
+  "lufs": -33.4,
+  "lufs_max": -28.0
+ },
  "finale/finale_lanterna_01": {
   "file": "res://audio/finale/finale_lanterna_01.ogg",
   "canali": 1,
@@ -3348,6 +3588,16 @@
   "nota": "",
   "lufs": null,
   "lufs_max": -24.0
+ },
+ "finale/finale_mare_smette": {
+  "file": "res://audio/finale/finale_mare_smette.ogg",
+  "canali": 1,
+  "durata": 2.915,
+  "loop": false,
+  "fonte": "sintesi",
+  "nota": "",
+  "lufs": -22.0,
+  "lufs_max": -16.6
  },
  "finale/finale_motorino": {
   "file": "res://audio/finale/finale_motorino.ogg",
@@ -3419,6 +3669,16 @@
   "lufs": -26.0,
   "lufs_max": -16.7
  },
+ "finale/finale_settima": {
+  "file": "res://audio/finale/finale_settima.ogg",
+  "canali": 1,
+  "durata": 2.912,
+  "loop": false,
+  "fonte": "sintesi",
+  "nota": "",
+  "lufs": -27.0,
+  "lufs_max": -26.0
+ },
  "finale/finale_tela_01": {
   "file": "res://audio/finale/finale_tela_01.ogg",
   "canali": 1,
@@ -3438,6 +3698,26 @@
   "nota": "",
   "lufs": -28.0,
   "lufs_max": -24.0
+ },
+ "finale/finale_toc": {
+  "file": "res://audio/finale/finale_toc.ogg",
+  "canali": 1,
+  "durata": 0.087,
+  "loop": false,
+  "fonte": "sintesi",
+  "nota": "",
+  "lufs": null,
+  "lufs_max": -22.0
+ },
+ "finale/finale_volantino": {
+  "file": "res://audio/finale/finale_volantino.ogg",
+  "canali": 1,
+  "durata": 3.59,
+  "loop": false,
+  "fonte": "sintesi",
+  "nota": "",
+  "lufs": -19.0,
+  "lufs_max": -13.2
  },
  "finale/tre_colpi_01": {
   "file": "res://audio/finale/tre_colpi_01.ogg",
@@ -7502,92 +7782,92 @@
  "lei/lei_ninna_lontana_01": {
   "file": "res://audio/lei/lei_ninna_lontana_01.ogg",
   "canali": 1,
-  "durata": 11.46,
+  "durata": 13.05,
   "loop": false,
   "fonte": "sintesi",
   "nota": "la ninna nanna, a bocca chiusa",
-  "lufs": -33.9,
-  "lufs_max": -28.8
+  "lufs": -34.0,
+  "lufs_max": -28.6
  },
  "lei/lei_ninna_lontana_02": {
   "file": "res://audio/lei/lei_ninna_lontana_02.ogg",
   "canali": 1,
-  "durata": 11.46,
-  "loop": false,
-  "fonte": "sintesi",
-  "nota": "la ninna nanna, a bocca chiusa",
-  "lufs": -33.7,
-  "lufs_max": -28.3
- },
- "lei/lei_ninna_lontana_03": {
-  "file": "res://audio/lei/lei_ninna_lontana_03.ogg",
-  "canali": 1,
-  "durata": 11.46,
+  "durata": 13.05,
   "loop": false,
   "fonte": "sintesi",
   "nota": "la ninna nanna, a bocca chiusa",
   "lufs": -33.9,
-  "lufs_max": -28.3
+  "lufs_max": -27.4
+ },
+ "lei/lei_ninna_lontana_03": {
+  "file": "res://audio/lei/lei_ninna_lontana_03.ogg",
+  "canali": 1,
+  "durata": 13.05,
+  "loop": false,
+  "fonte": "sintesi",
+  "nota": "la ninna nanna, a bocca chiusa",
+  "lufs": -33.9,
+  "lufs_max": -27.9
  },
  "lei/lei_ninna_orecchio_01": {
   "file": "res://audio/lei/lei_ninna_orecchio_01.ogg",
   "canali": 1,
-  "durata": 11.46,
+  "durata": 13.05,
   "loop": false,
   "fonte": "sintesi",
   "nota": "la ninna nanna, a bocca chiusa",
   "lufs": -32.0,
-  "lufs_max": -27.1
+  "lufs_max": -27.2
  },
  "lei/lei_ninna_orecchio_02": {
   "file": "res://audio/lei/lei_ninna_orecchio_02.ogg",
   "canali": 1,
-  "durata": 11.46,
+  "durata": 13.05,
   "loop": false,
   "fonte": "sintesi",
   "nota": "la ninna nanna, a bocca chiusa",
   "lufs": -32.0,
-  "lufs_max": -25.3
+  "lufs_max": -24.9
  },
  "lei/lei_ninna_orecchio_03": {
   "file": "res://audio/lei/lei_ninna_orecchio_03.ogg",
   "canali": 1,
-  "durata": 11.46,
+  "durata": 13.05,
   "loop": false,
   "fonte": "sintesi",
   "nota": "la ninna nanna, a bocca chiusa",
   "lufs": -32.0,
-  "lufs_max": -25.0
+  "lufs_max": -26.3
  },
  "lei/lei_ninna_vicina_01": {
   "file": "res://audio/lei/lei_ninna_vicina_01.ogg",
   "canali": 1,
-  "durata": 11.46,
+  "durata": 13.05,
   "loop": false,
   "fonte": "sintesi",
   "nota": "la ninna nanna, a bocca chiusa",
   "lufs": -27.0,
-  "lufs_max": -23.3
+  "lufs_max": -23.2
  },
  "lei/lei_ninna_vicina_02": {
   "file": "res://audio/lei/lei_ninna_vicina_02.ogg",
   "canali": 1,
-  "durata": 11.46,
-  "loop": false,
-  "fonte": "sintesi",
-  "nota": "la ninna nanna, a bocca chiusa",
-  "lufs": -26.9,
-  "lufs_max": -21.6
- },
- "lei/lei_ninna_vicina_03": {
-  "file": "res://audio/lei/lei_ninna_vicina_03.ogg",
-  "canali": 1,
-  "durata": 11.46,
+  "durata": 13.05,
   "loop": false,
   "fonte": "sintesi",
   "nota": "la ninna nanna, a bocca chiusa",
   "lufs": -27.0,
-  "lufs_max": -21.9
+  "lufs_max": -21.5
+ },
+ "lei/lei_ninna_vicina_03": {
+  "file": "res://audio/lei/lei_ninna_vicina_03.ogg",
+  "canali": 1,
+  "durata": 13.05,
+  "loop": false,
+  "fonte": "sintesi",
+  "nota": "la ninna nanna, a bocca chiusa",
+  "lufs": -27.0,
+  "lufs_max": -22.4
  },
  "lei/lei_nocca_01": {
   "file": "res://audio/lei/lei_nocca_01.ogg",
@@ -8842,12 +9122,12 @@
  "squalo/squalo_annusa": {
   "file": "res://audio/squalo/squalo_annusa.ogg",
   "canali": 1,
-  "durata": 6.302,
+  "durata": 8.202,
   "loop": false,
   "fonte": "sintesi",
-  "nota": "il fiato nel buio e le gocce di bava, poi il fiuto (0.3.23)",
+  "nota": "il fiato nel buio e le gocce di bava, le spinte sul petto, poi il fiuto (24 dicembre)",
   "lufs": -18.0,
-  "lufs_max": -12.5
+  "lufs_max": -11.7
  },
  "squalo/squalo_denti_01": {
   "file": "res://audio/squalo/squalo_denti_01.ogg",
@@ -8948,6 +9228,26 @@
   "nota": "sbuffo di gola quando si volta a guardarti",
   "lufs": -23.5,
   "lufs_max": -16.0
+ },
+ "squalo/squalo_soffio": {
+  "file": "res://audio/squalo/squalo_soffio.ogg",
+  "canali": 1,
+  "durata": 1.1,
+  "loop": false,
+  "fonte": "sintesi",
+  "nota": "il bagnino che ti soffia in bocca",
+  "lufs": -18.2,
+  "lufs_max": -16.0
+ },
+ "squalo/squalo_spinta": {
+  "file": "res://audio/squalo/squalo_spinta.ogg",
+  "canali": 1,
+  "durata": 0.7,
+  "loop": false,
+  "fonte": "sintesi",
+  "nota": "la mano che preme sul petto, sentita da dentro",
+  "lufs": -22.5,
+  "lufs_max": -15.0
  },
  "tecnici/anello_pompa": {
   "file": "res://audio/tecnici/anello_pompa.ogg",

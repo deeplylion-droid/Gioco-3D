@@ -29,7 +29,8 @@ BARK = [20, 100, 200, 300, 400, 510, 630, 770, 920, 1080, 1270, 1480, 1720, 2000
 # la coda, due ottave sotto: mi re re si sol si; ogni tre frasi ci prova: do diesis
 CODA = [64, 62, 62, 59, 55, 59]
 SBAGLIATA = 61
-NOTA, SESTA, SETTIMA = .7, 1.5, 2.2
+# (89,7 battiti al minuto: quattro battute sono un rollio di Nave)
+NOTA, SESTA, SETTIMA = .669, 1.338, 2.007
 
 
 def hz(m, c=0.0):
