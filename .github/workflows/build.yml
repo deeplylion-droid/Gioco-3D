@@ -1,5 +1,6 @@
 # Compila il gioco Godot (cartella godot/) a ogni push, su tutti i branch. In parallelo dal 24 dicembre:
-#   importa   importa il progetto una volta sola, fa i controlli veloci e passa l'importazione agli altri lavori
+#   importa   importa il progetto una volta sola, e la passa agli altri lavori
+#   veloci    i controlli che non sono test
 #   test      i test, divisi in GRUPPI lavori sui tempi veri (tools/ci/tempi.json)
 #   verdetto  tutti i test dell'elenco eseguiti e verdi: l'elenco dei rossi è nel riepilogo della pagina del run
 #   esporta   Windows, Linux e l'exe unico di Windows, solo col verdetto verde
@@ -116,9 +117,49 @@ jobs:
           compression-level: 0
           retention-days: 30
 
-      # (un rosso qui non ferma i test: lo conta il verdetto, così un giro solo dice tutto quello che non va)
-      - name: Controlli veloci (texture, thread, attese, luci, isole, script)
-        continue-on-error: true
+  # I controlli che non sono test (texture, thread, attese, luci, isole, suoni, script): in un lavoro a parte, così uno che
+  # finisce la memoria non porta con sé tutto il giro (24 dicembre). Li conta il verdetto.
+  veloci:
+    needs: importa
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: La cartella importata dal primo lavoro (senza checkout)
+        uses: actions/download-artifact@v4
+        with:
+          name: cartella
+          path: /home/runner/pacchetto
+
+      - name: Estrae la cartella
+        run: |
+          cat /home/runner/pacchetto/commit.txt
+          zstd -d -q -c /home/runner/pacchetto/cartella.tar.zst | tar -xf -
+          rm /home/runner/pacchetto/cartella.tar.zst
+
+      - name: Le immagini e i modelli originali (l'esportazione guarda anche loro)
+        uses: actions/download-artifact@v4
+        with:
+          name: sorgenti
+          path: /home/runner/pacchetto
+
+      - name: Li estrae
+        run: |
+          zstd -d -q -c /home/runner/pacchetto/sorgenti.tar.zst | tar -xf -
+          rm /home/runner/pacchetto/sorgenti.tar.zst
+          df -h / | tail -1
+
+      - name: Cache di Godot e dei template
+        uses: actions/cache@v4
+        with:
+          path: |
+            /home/runner/godot-bin
+            ~/.local/share/godot/export_templates
+          key: godot-${{ env.GODOT_VERSION }}-templates-v1
+
+      - name: Godot, i template e l'involucro
+        run: bash tools/ci/prepara_godot.sh
+
+      - name: Controlli veloci
         run: |
           python3 -m pip install --quiet numpy scipy
           python3 tools/ci/test.py esegui --subito
@@ -183,7 +224,7 @@ jobs:
           retention-days: 7
 
   verdetto:
-    needs: [importa, test]
+    needs: [importa, veloci, test]
     if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
