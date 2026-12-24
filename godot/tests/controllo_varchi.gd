@@ -21,6 +21,9 @@ const MARGINE := 0.10
 const VARCHI := [
 	["interni: dal corridoio del risveglio agli spogliatoi", "inizio",
 		[Vector3(4.3, 0, 39.6), Vector3(-2.9, 0, 39.6), Vector3(-2.9, 0, 37.45)]],
+	["interni: il corridoio delle cabine e la biancheria, fino alle docce", "inizio",
+		# (in fondo si gira intorno al carrello della biancheria: resta un metro)
+		[Vector3(-10.65, 0, 39.3), Vector3(-10.65, 0, 30.4), Vector3(-10.33, 0, 29.9), Vector3(-10.33, 0, 28.95), Vector3(-7.4, 0, 28.98), Vector3(-6.95, 0, 28.75), Vector3(-5.7, 0, 28.75)]],
 	["interni: dagli spogliatoi allo stanzino del bagnino", "inizio",
 		# (arrivando un po' da nord: l'anta aperta, a 165 gradi, sta di sbieco davanti alla metà sud del vano)
 		[Vector3(-1.0, 0, 32.85), Vector3(0.6, 0, 32.85), Vector3(1.1, 0, 32.53), Vector3(1.6, 0, 32.5), Vector3(2.5, 0, 32.45)]],

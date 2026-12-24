@@ -83,7 +83,7 @@ func _bagna_panca() -> void:
 		d.albedo_mix = 0.85
 		d.size = Vector3(0.34, 0.18, 0.30)
 		_macchie.add_child(d)
-		d.global_position = get_parent_node_3d().to_global(Vector3(9.35, 0.47, -4.95 - i * 0.50))
+		d.global_position = get_parent_node_3d().to_global(Vector3(9.35, 0.47, -4.45 - i * 0.50))
 		d.rotation.y = i * 1.3
 
 
