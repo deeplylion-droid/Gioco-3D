@@ -38,7 +38,7 @@ signal sb1_in_attesa
 const DIR := "res://assets/ambiente/inseguimento/"
 const ROSSO := Color(1.0, 0.035, 0.02)
 const CALDO := Color(1.0, 0.66, 0.36)
-const ROSA := Color(1.0, 0.32, 0.62)
+const ROSA := ColoriLuce.LEI_CACCIA
 ## L'energia della luce rosa di lei (si spegne piano quando torna sotto: _scendi).
 const LUCE_LEI := 6.0
 const VERDE := Color(0.25, 1.0, 0.45)

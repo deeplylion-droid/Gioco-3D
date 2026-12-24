@@ -44,9 +44,12 @@ enum Modo { INTERA, MANO }
 
 const GRUPPO := &"lei_nell_acqua"
 ## La luce rosa sott'acqua: la LuceSottacqua di LeiSbuca (colore, forza, portata).
-const ROSA := Color(1.0, 0.45, 0.75)
-const LUCE_SOTTO := 2.6
-const LUCE_SOTTO_PORTATA := 4.5
+const ROSA := ColoriLuce.LEI
+## Dal 24 dicembre fa ombra: passando sotto un grigliato le sbarre salgono sui muri e ti girano intorno (la gabbia). Per
+## tornare a prima: LUCE_SOTTO 2.6, portata 4.5, GABBIA false.
+const LUCE_SOTTO := 5.0
+const LUCE_SOTTO_PORTATA := 7.0
+const GABBIA := true
 ## Fuori dall'acqua la luce le sta addosso come nelle condotte (SalaInseguimento.LUCE_LEI).
 const LUCE_SU := 6.0
 const LUCE_SU_PORTATA := 9.0
@@ -376,7 +379,7 @@ func chiama(punto: Node3D = null) -> bool:
 		_da.y = arrivo.y - 0.4
 		_luce.light_energy = 0.0
 	_luce.omni_range = LUCE_SOTTO_PORTATA
-	_luce.shadow_enabled = false
+	_luce.shadow_enabled = GABBIA
 	_luce.global_position = _da
 	_luce.visible = true
 	_cambia(Fase.ARRIVA)
@@ -459,14 +462,14 @@ func _physics_process(delta: float) -> void:
 				_cambia(Fase.SPEGNE)
 		Fase.SPEGNE:
 			vicinanza = 1.0
-			_luce.light_energy = LUCE_SOTTO * (0.85 + 0.15 * sin(_t * 9.0))
+			_luce.light_energy = LUCE_SOTTO
 			punto_luce = _luce.global_position
 			if _t >= spegnimento:
 				_cambia(Fase.SILENZIO)
 		Fase.SILENZIO:
 			vicinanza = 1.0
 			# la luce ferma, che pulsa piano
-			_luce.light_energy = LUCE_SOTTO * (0.85 + 0.15 * sin(_t * 9.0))
+			_luce.light_energy = LUCE_SOTTO
 			punto_luce = _luce.global_position
 			if _t >= silenzio and _solo_avviso.is_valid():
 				var poi := _solo_avviso
@@ -561,7 +564,7 @@ func gira(punti: PackedVector3Array, velocita := 1.6) -> bool:
 		_luce.global_position = punti[0]
 	_giro_i = 1
 	_luce.omni_range = LUCE_SOTTO_PORTATA
-	_luce.shadow_enabled = false
+	_luce.shadow_enabled = GABBIA
 	if not gia:
 		_luce.light_energy = 0.0
 	_luce.visible = true
@@ -640,7 +643,7 @@ func _muovi_giro(delta: float, p: Node3D) -> void:
 		# (era su di lei: riparte da dove è scesa)
 		_luce.reparent(self, false)
 		_luce.omni_range = LUCE_SOTTO_PORTATA
-		_luce.shadow_enabled = false
+		_luce.shadow_enabled = GABBIA
 		if _punto:
 			_luce.global_position = _sotto(_punto)
 		_giro_i = _vicino_del_giro(_luce.global_position)
@@ -794,7 +797,7 @@ func _esci_mano() -> void:
 	_luce.global_position = _sotto(_punto)
 	_luce.light_energy = LUCE_POZZA
 	_luce.omni_range = LUCE_POZZA_PORTATA
-	_luce.shadow_enabled = false
+	_luce.shadow_enabled = GABBIA
 	_durata = _anima("pozza_esce")
 	var ap := _ap()
 	if ap:
@@ -987,7 +990,7 @@ func posa_per_il_riscaldamento(acceso: bool, animazione := "") -> void:
 		_luce.global_position = _sotto(q)
 		_luce.light_energy = LUCE_POZZA
 		_luce.omni_range = LUCE_POZZA_PORTATA
-		_luce.shadow_enabled = false
+		_luce.shadow_enabled = GABBIA
 	else:
 		_lei.global_position = q.global_position
 		_luce.reparent(_lei, false)
@@ -1038,9 +1041,17 @@ func _assicura_lei() -> void:
 		_luce.light_energy = 0.0
 		_luce.omni_range = LUCE_SOTTO_PORTATA
 		_luce.light_volumetric_fog_energy = 3.0
-		_luce.shadow_enabled = false
+		_luce.shadow_enabled = GABBIA
 		_luce.visible = false
 		_luce.set_meta(&"risveglio_ignora", true)
+		# le sbarre nitide anche al preset basso; la luce batte col cuore di lei (LuceDiLei, VarianteLuci)
+		_luce.omni_shadow_mode = OmniLight3D.SHADOW_CUBE
+		_luce.omni_attenuation = 0.8
+		_luce.shadow_bias = 0.02
+		_luce.shadow_normal_bias = 0.3
+		_luce.shadow_blur = 0.6
+		_luce.set_meta(&"grafica_priorita_ombra", 0)
+		_luce.set_meta(&"luce_cuore", 0.55)
 		add_child(_luce)
 	if not (_viso and is_instance_valid(_viso)):
 		_viso = WaterHitbox.new()

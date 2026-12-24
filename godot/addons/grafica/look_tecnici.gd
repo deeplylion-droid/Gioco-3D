@@ -81,6 +81,9 @@ func _prepara() -> void:
 		return
 	_zona = _aabb(ambienti).grow(0.5)
 	_crea_ambiente()
+	var z := ZonaLuce.nuova(&"tecnici", _zona)
+	add_child(z)
+	z.global_transform = Transform3D.IDENTITY
 	_prepara_neon(ambienti)
 	_prepara_emergenza(ambienti)
 	_prepara_quadri(ambienti)
@@ -244,6 +247,7 @@ func _prepara_neon(ambienti: Node3D) -> void:
 			luce.shadow_enabled = true
 			luce.shadow_blur = 1.5
 			luce.light_volumetric_fog_energy = 0.4
+			RegiaLuce.ruolo(luce, &"chiave")   # la luce piena, il tubo al 40% (VarianteLuci)
 			luce.light_specular = 0.4
 			if luce is OmniLight3D:
 				(luce as OmniLight3D).omni_range = 8.0
@@ -395,6 +399,7 @@ func _prepara_quadri(ambienti: Node3D) -> void:
 		s.light_size = 0.05
 		s.light_specular = 0.6
 		s.light_volumetric_fog_energy = 0.3
+		RegiaLuce.ruolo(s, &"accento")
 		_quadri.append(s)
 
 

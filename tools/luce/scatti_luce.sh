@@ -4,5 +4,5 @@
 # RISOLUZIONE (960x540 di serie; 1920x1080 per le cartoline), LOG (/tmp/scatti_luce.log).
 export RISOLUZIONE=${RISOLUZIONE:-960x540} LOG=${LOG:-/tmp/scatti_luce.log}
 bash "$(dirname "$0")/../memoria_di_scorta.sh"
-export LIMITE_MB=${LIMITE_MB:-14800}
+export LIMITE_MB=${LIMITE_MB:-29000}
 exec bash "$(dirname "$0")/../scatto_sicuro.sh" res://tests/scatti_luce.gd "$@"

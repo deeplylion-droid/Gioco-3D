@@ -41,7 +41,7 @@ const CARTELLONI_ROVINATI := {
 }
 const ROSSO := Color(1.0, 0.035, 0.02)
 const CALDO := Color(1.0, 0.66, 0.36)
-const ROSA := Color(1.0, 0.32, 0.62)
+const ROSA := ColoriLuce.LEI
 ## La quota del fondo della sala (Blender, torre_proposte.FONDO).
 const FONDO_Z := -20.0
 const BAMBINI := ["res://scenes/creature/bambino_cubo.tscn", "res://scenes/creature/bambino_agnello.tscn"]

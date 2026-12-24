@@ -62,6 +62,9 @@ func _prepara() -> void:
 			if crea_gi:
 				_crea_gi(stanza, box)
 	_zona = _zona.grow(0.3)
+	var z := ZonaLuce.nuova(&"interni", _zona)
+	add_child(z)
+	z.global_transform = Transform3D.IDENTITY
 
 
 func _regola_luci() -> void:
@@ -82,6 +85,7 @@ func _regola_luci() -> void:
 				o.omni_range = portata_emergenza
 				o.omni_attenuation = 1.8
 				o.light_specular = 0.5
+				RegiaLuce.ruolo(o, &"contro")
 		elif cls == "Neon":
 			# I neon fanno la luce "di lavoro": freddi, morbidi, con ombre.
 			for l in n.find_children("*", "Light3D", true, false):
@@ -89,6 +93,9 @@ func _regola_luci() -> void:
 				luce.light_color = colore_neon
 				luce.light_energy = energia_neon_per_nome.get(n.name, energia_neon)
 				luce.light_volumetric_fog_energy = 0.25
+				# la luce del neon è la chiave della stanza, piena come nel corridoio approvato il 15 ottobre; il tubo che
+				# si vede resta al 40% (il suo materiale, VarianteLuci)
+				RegiaLuce.ruolo(luce, &"chiave")
 				luce.shadow_enabled = true
 				luce.shadow_blur = 1.5
 				if luce is OmniLight3D:

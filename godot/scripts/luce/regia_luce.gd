@@ -59,6 +59,11 @@ var buio := 1.0
 var zona: StringName = &""
 var stato: StringName = &"viva"
 
+## La tempesta, una per tutta la nave: luna, respiro, lampo.
+var tempesta: TempestaNave
+## I lumini da notte di lei: quale si accende e quando.
+var lumini: GuidaLumini
+
 var _stati := {}                 # zona -> stato chiesto (&"" vale per tutte)
 var _fattori := {}
 var _fissa: SchedaLuce
@@ -79,6 +84,14 @@ var _prossimo_rimbalzo := 0
 var _t_conto := 0.0
 var _sfoltite := {}              # luce (instance id) -> [il suo light_bake_mode di prima, chi l'ha esclusa]
 var _spente := {}                # luce (instance id) -> [energia, visibile]
+
+
+func _enter_tree() -> void:
+	tempesta = TempestaNave.new()
+	add_child(tempesta)
+	lumini = GuidaLumini.new()
+	lumini.name = "Lumini"
+	add_child(lumini)
 
 
 func _ready() -> void:
