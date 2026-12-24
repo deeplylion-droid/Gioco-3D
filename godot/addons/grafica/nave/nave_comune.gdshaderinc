@@ -41,4 +41,36 @@ vec3 nave_appeso(float l, float k) {
 	vec2 g = nave_giu.xz * k;
 	return vec3(g.x, 1.0 - sqrt(max(1.0 - dot(g, g), 0.0)), g.y) * l;
 }
+
+// I muri che piangono: rivoli in colonne che scendono lungo la verticale vera, solo sulle pareti. wp e n nel mondo,
+// "quanto" di regola nave_acqua.y, "px" i metri per pixel (length(fwidth(wp))). Restituisce x quanto è bagnato (0..1), y le
+// teste delle gocce che corrono (0..1). Da usare: albedo *= 1 - 0.45 * x; roughness = mix(roughness, 0.07, x).
+vec2 nave_velo(vec3 wp, vec3 n, float quanto, float px) {
+	float parete = smoothstep(0.55, 0.3, abs(n.y));
+	if (quanto * parete < 0.01) {
+		return vec2(0.0);
+	}
+	vec3 lato = normalize(vec3(n.z, 0.0, -n.x) + vec3(1e-4, 0.0, 0.0));
+	float u = dot(wp, lato) + wp.y * dot(nave_giu.xyz, lato) / max(-nave_giu.y, 0.2);
+	float acqua = 0.0;
+	float teste = 0.0;
+	for (int k = 0; k < 2; k++) {
+		float fitte = 3.1 + 4.6 * float(k);
+		float x = u * fitte + 0.35 * sin(wp.y * 2.3 + u * 1.7) + 0.12 * sin(wp.y * 7.1 + float(k) * 2.0) + float(k) * 11.3;
+		float c = floor(x);
+		float h = nave_hash(vec2(c, 5.0 + float(k)));
+		float dx = abs(fract(x) - 0.5) / fitte;                     // metri dal centro del rivolo
+		float vivo = smoothstep(1.0 - quanto, 1.15 - quanto, h);    // ne nascono sempre di più
+		float largo = (0.006 + 0.03 * h * quanto) * (0.6 + 0.8 * nave_rumore(vec2(wp.y * 1.6 + h * 40.0, c)));
+		float r = smoothstep(largo + 0.012 + px, largo * 0.4, dx) * vivo;
+		float y = wp.y * 0.55 + nave_moto.w * (0.10 + 0.25 * h) + h * 23.0;
+		float corsa = smoothstep(0.0, 0.03, fract(y)) * smoothstep(0.16, 0.03, fract(y));
+		acqua = max(acqua, r);
+		teste = max(teste, corsa * smoothstep(0.008, 0.002, dx) * vivo);
+	}
+	// una macchia larga sotto i rivoli, più in alto che in basso
+	acqua = max(acqua, 0.55 * quanto * smoothstep(0.62 - 0.35 * quanto, 0.8, nave_fbm3(vec2(u * 0.7, wp.y * 0.35))));
+	teste *= smoothstep(0.006, 0.002, px);                          // sotto i tre pixel niente scintille
+	return vec2(acqua, teste) * parete;
+}
 #endif

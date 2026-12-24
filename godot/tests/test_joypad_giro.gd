@@ -74,7 +74,7 @@ func _focus() -> Control:
 
 func _pulsante(radice: Node, testo: String) -> Button:
 	for b in radice.find_children("*", "Button", true, false):
-		if (b as Button).text == testo:
+		if (b as Button).text.to_lower() == testo.to_lower():
 			return b
 	return null
 

@@ -47,6 +47,9 @@ func _ready() -> void:
 	if Engine.is_editor_hint():
 		return
 	_hitbox.water_hit.connect(_on_water_hit)
+	var r := RispostaBersaglio.new()
+	r.suono_scatto = &""   # (lo suona già l'audio al segnale pressed)
+	_hitbox.add_child(r)
 	powered_changed.connect(_on_powered_changed)
 	add_to_group(&"persist")
 
@@ -62,6 +65,7 @@ func load_state(data: Dictionary) -> void:
 
 
 func _on_water_hit(amount: float, _point: Vector3, _direction: Vector3) -> void:
+	_hitbox.attivo = enabled
 	if not enabled:
 		return
 	pressure = minf(pressure + amount, liters_to_press * 1.5)
@@ -87,8 +91,9 @@ func _physics_process(delta: float) -> void:
 		_hold_left -= delta
 		if _hold_left <= 0.0:
 			powered = false
-	# Il tappo rientra quando è premuto.
-	var target_z := 0.06 if is_pressed else 0.12
+	_hitbox.dichiara(1.0 if is_pressed else pressure / maxf(liters_to_press, 0.001))
+	# Il tappo rientra già mentre l'acqua spinge, e fino in fondo quando è premuto.
+	var target_z := 0.06 if is_pressed else lerpf(0.12, 0.085, clampf(pressure / maxf(liters_to_press, 0.001), 0.0, 1.0))
 	_cap.position.z = move_toward(_cap.position.z, target_z, delta * 0.6)
 
 

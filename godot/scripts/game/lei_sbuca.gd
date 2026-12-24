@@ -688,6 +688,7 @@ func _fuga() -> void:
 	_luce.shadow_enabled = false
 	_luce.set_meta(&"risveglio_ignora", true)
 	add_child(_luce)
+	AcquaDiLei.fai_brillare(_luce, true)
 	if punto_sbuca:
 		_luce.global_position = punto_sbuca.global_position + Vector3(0.0, 0.2 - profondita * 0.6, 0.0)
 
@@ -695,6 +696,7 @@ func _fuga() -> void:
 func _finita() -> void:
 	fase = Fase.FINITA
 	if is_instance_valid(_luce):
+		AcquaDiLei.fai_brillare(_luce, false)
 		_luce.queue_free()
 	_luce = null
 	andata_via.emit()
@@ -955,6 +957,7 @@ func _ricomincia() -> void:
 	_non_vista_t = 0.0
 	_nascondi()
 	if is_instance_valid(_luce):
+		AcquaDiLei.fai_brillare(_luce, false)
 		_luce.queue_free()
 	_luce = null
 

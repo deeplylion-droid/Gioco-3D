@@ -53,6 +53,8 @@ var _pausa_fuoco := true
 var _riscaldamento: RiscaldamentoShader
 ## L'avanzamento del caricamento della sala (0..1), da solo.
 var _vero_sala := 0.0
+## Gli innesti della sala (innesti/LEGGIMI.md), caricati nel thread con lei.
+var _innesti: Array = []
 ## Il video di Jilly (null se il file manca).
 var _video: VideoStreamPlayer
 
@@ -69,9 +71,13 @@ func _ready() -> void:
 	if scena == SCENA_SALA:
 		_riscaldamento = RiscaldamentoShader.new()
 		add_child(_riscaldamento)
+		for zona in Innesti.ZONE_SALA:
+			_innesti.append_array(Innesti.risorse(zona))
 	var err := Game.carica_in_thread(scena, "PackedScene")
 	if err != OK:
 		_riserva()
+	for r: String in _innesti:
+		Game.carica_in_thread(r, "PackedScene")
 	if Dissolvenza.presente(get_tree()):
 		Dissolvenza.di(get_tree()).schiarisci(0.6)
 
@@ -112,6 +118,8 @@ func _process(delta: float) -> void:
 		_vero = _vero_sala * 0.75 + _riscaldamento.avanzamento() * 0.25
 		if not _riscaldamento.concluso:
 			_vero = minf(_vero, 0.99)
+	if _innesti.any(func(r: String) -> bool: return Game.stato_thread(r) == ResourceLoader.THREAD_LOAD_IN_PROGRESS):
+		_vero = minf(_vero, 0.99)
 	# Al massimo il 60% al secondo: la barra scorre senza salti.
 	avanzamento = move_toward(avanzamento, _vero, delta * 0.6)
 	_barra.value = avanzamento

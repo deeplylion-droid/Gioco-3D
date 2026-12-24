@@ -8,6 +8,8 @@ uniform vec4 colore : source_color = vec4(0.7, 0.85, 0.92, 1.0);
 uniform float torsione = 5.0;     // giri della spirale lungo la colonna
 uniform float velocita = 3.5;     // quanto in fretta sale l'acqua
 uniform float rifrazione = 0.06;
+// La luce propria dell'acqua: 0,06 la chiara (al buio si legge appena), 1,2 quella di lei.
+uniform float bagliore = 0.0;
 uniform float forza : hint_range(0.0, 1.0) = 1.0;
 
 float hash(vec2 p) {
@@ -37,6 +39,7 @@ void fragment() {
 	vec3 dietro = texture(schermo, SCREEN_UV + off).rgb;
 	ALBEDO = mix(colore.rgb * 0.2, vec3(0.9, 0.94, 0.97), schiuma);
 	EMISSION = dietro * colore.rgb * (1.0 - schiuma) * 0.85;
+	EMISSION += colore.rgb * bagliore * (0.3 + 0.7 * fres + 0.7 * schiuma);
 	ROUGHNESS = mix(0.03, 0.4, schiuma);
 	SPECULAR = 1.0;
 	// Si stacca dalla superficie a brandelli e si assottiglia vicino all'ugello.
