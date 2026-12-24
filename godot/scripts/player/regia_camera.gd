@@ -14,11 +14,13 @@ extends Node
 ##                                               fotogramma; il peso sale da 0 a 1 in [param secondi]
 ##   RegiaCamera.lascia(&"presa", 0.4)           la ridà al giocatore, senza stacco
 ##   RegiaCamera.fuoco(0.5, 1.0, 0.3)            il fuoco a mezzo metro (solo nelle scene); fuoco_via(0.3) lo toglie
+##   RegiaCamera.scia(1.0, 0.5)                  le pareti si sciolgono ai lati: nei tubi, nella presa, nella caduta. 0: via
 ##   RegiaCamera.ferma(0.5)                      una fotografia: colpi e campo si congelano per mezzo secondo
 ##   RegiaCamera.azzera()                        tutto a posto, subito (lo fa da sé a ogni ripartenza)
 ##
 ## Mai un tremito continuo: un seno a regime è un ronzio, e l'autore l'ha bocciato. La nave non fa rollare la camera.
-## Chi ha spento «Oscillazione della camera» non riceve colpi né onde; le scene sì.
+## Chi ha spento «Oscillazione della camera» non riceve colpi né onde; le scene sì. «Movimento della testa» (Grafica,
+## "movimento_testa", 0-1) li scala.
 
 const PRIORITA := 900
 const FREQUENZA := 7.0
@@ -45,6 +47,10 @@ var _congelata := 0.0
 var _fuoco := {"d": 2.0, "ora": 0.0, "vuole": 0.0, "passo": 1.0}
 var _messa := false             # abbiamo scritto noi sulla camera: quando non serve più si rimette dritta una volta
 var _fuoco_messo := false
+var _scia: SciaCamera
+var _scia_ora := 0.0
+var _scia_vuole := 0.0
+var _scia_passo := 1.0
 
 
 ## Il giocatore nel livello, o null (una ripartenza lo libera: si guarda prima di usarlo).
@@ -61,6 +67,9 @@ static func colpo(verso: Vector3, gradi: float, cm: float) -> void:
 	var g := giocatore()
 	if g and not g.head_bob_enabled:
 		return
+	var misura := float(Grafica.valore("movimento_testa"))
+	gradi *= misura
+	cm *= misura
 	var v := verso.normalized()
 	# spinta all'indietro o in giù: la testa alza il mento; di lato: si volta e si piega da quella parte
 	var r := Vector3(v.z + v.y * 0.6, -v.x, -v.x * 0.5) * gradi
@@ -79,7 +88,7 @@ static func campo(nome: StringName, gradi: float, secondi := 0.8) -> void:
 
 static func onda(gradi: float, secondi := 4.0) -> void:
 	if attiva:
-		attiva._onda = Vector3(gradi, secondi, 0.0)
+		attiva._onda = Vector3(gradi * float(Grafica.valore("movimento_testa")), secondi, 0.0)
 
 
 ## [param campo_gradi] 0: resta quello del giocatore.
@@ -128,6 +137,13 @@ static func fuoco_via(secondi := 0.3) -> void:
 		attiva._fuoco["passo"] = 1.0 / maxf(secondi, 0.001)
 
 
+static func scia(quanto: float, secondi := 0.4) -> void:
+	if attiva == null:
+		return
+	attiva._scia_vuole = clampf(quanto, 0.0, 1.0)
+	attiva._scia_passo = 1.0 / maxf(secondi, 0.001)
+
+
 static func ferma(secondi: float) -> void:
 	if attiva:
 		attiva._congelata = maxf(attiva._congelata, secondi)
@@ -148,6 +164,8 @@ static func azzera() -> void:
 	a._congelata = 0.0
 	a._fuoco["vuole"] = 0.0
 	a._fuoco["ora"] = 0.0
+	a._scia_ora = 0.0
+	a._scia_vuole = 0.0
 
 
 func _init() -> void:
@@ -179,6 +197,7 @@ func _process(delta: float) -> void:
 		_avanza(delta, g)
 	_metti(cam)
 	_metti_fuoco(cam)
+	_metti_scia(cam, delta)
 
 
 func _avanza(delta: float, g: Player) -> void:
@@ -270,3 +289,23 @@ func _metti_fuoco(cam: Camera3D) -> void:
 	a.dof_blur_near_distance = d * 0.86
 	a.dof_blur_near_transition = d * 0.5
 	a.dof_blur_amount = 0.12 * forza
+
+
+## La scia segue l'opzione «Scia nei tubi» e il preset; al basso non c'è.
+func _metti_scia(cam: Camera3D, delta: float) -> void:
+	_scia_ora = move_toward(_scia_ora, _scia_vuole, _scia_passo * delta)
+	var livello := int(Grafica.valore("ssr"))        # 0 al basso, poi 1, 2, 3 coi preset
+	var forza := _scia_ora if bool(Grafica.valore("scia_tubi")) and livello > 0 else 0.0
+	if forza <= 0.0:
+		if _scia and _scia.enabled:
+			_scia.spegni()
+		return
+	if _scia == null:
+		_scia = SciaCamera.new()
+	if cam.compositor == null:
+		cam.compositor = Compositor.new()
+	if not cam.compositor.compositor_effects.has(_scia):
+		cam.compositor.compositor_effects = cam.compositor.compositor_effects + [_scia]
+	_scia.quanto = forza
+	_scia.letture = [4, 4, 8, 12][livello]
+	_scia.enabled = true
