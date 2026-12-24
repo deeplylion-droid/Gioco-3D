@@ -66,6 +66,7 @@ func _run() -> void:
 	look.crea_gi = gi
 	radice.add_child(look)
 	var medusa := (load("res://assets/models/medusa/medusa.glb") as PackedScene).instantiate() as Node3D
+	medusa.name = "medusa"
 	radice.add_child(medusa)
 	medusa.position = Vector3(0, 0, 10.15)
 	var ap := medusa.find_child("AnimationPlayer", true, false) as AnimationPlayer
@@ -139,6 +140,7 @@ func _giro(radice: Node3D, sala: Node3D, cam: Camera3D, tempi: PackedStringArray
 		return
 	var tr: Node3D = forma.new()
 	radice.add_child(tr)
+	tr.bambola = radice.get_node_or_null(^"medusa")
 	tr.prepara(sala, get_viewport().find_world_3d().environment)
 	tr.set_process(false)
 	for v in viste:

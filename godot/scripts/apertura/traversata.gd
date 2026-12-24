@@ -4,7 +4,9 @@ extends Node3D
 ## Un tempo solo, [method vai_a]: uguale ogni volta, quindi si scatta e si prova. Non toglie mai un comando al giocatore,
 ## non gira la camera, non apre bocca. Alla fine tutto torna com'era: materiali, luci, ambiente.
 ##
-## Tappa A: il solo mare (0-6 s e 19-21 s). Lei arriva con la tappa B.
+## Lei non si vede mai intera e non si vede l'occhio: la campana (più larga della cupola) e nove nastri, dentro lo shader del
+## mare. Un numero solo, lei_c, la porta da ovest a est; la sua luce cammina con lei e fa girare le ombre delle costole.
+## Mentre passa lo dice a LuceDiLei: il segno al polso e il cuore la sentono come ogni altra volta.
 
 signal finita
 
@@ -23,7 +25,21 @@ const SALA := AABB(Vector3(-20.6, -4.0, -24.6), Vector3(41.2, 24.0, 45.4))
 ## 2 tutto, 1 solo il mare, 0 niente (il ritorno alla 0.6.1).
 static var traversata := 2
 
+const LEI_VERSO := Vector2(0.96, -0.28)
+const COLONNA_SUA := 6
+const SUONO := "res://audio/apertura/traversata.ogg"
+
 var t := -1.0
+## Quanto è vicina, per il cuore e il segno al polso (LuceDiLei.segnala).
+var vicinanza := 0.0
+var punto_luce := Vector3.ZERO
+var bambola: Node3D
+var _luce_lei: SpotLight3D
+var _nastro: MeshInstance3D
+var _mat_nastro: ShaderMaterial
+var _luce_nastro: OmniLight3D
+var _voltata := false
+var _suono: AudioStreamPlayer
 var in_corso := false
 var _vetro: MeshInstance3D
 var _vetro_prima: Material
@@ -78,6 +94,7 @@ func prepara(sala: Node3D, env: Environment) -> void:
 	_crea_reti()
 	_crea_tetto()
 	_crea_ritratto(sala)
+	_crea_lei()
 	var d := VERSO_ONDA.normalized()
 	for n in sala.get_parent().find_children("*", "Light3D", true, false):
 		var l := n as Light3D
@@ -173,6 +190,70 @@ func _crea_ritratto(sala: Node3D) -> void:
 	_ritratto.global_transform = lamp.global_transform
 
 
+func _crea_lei() -> void:
+	_luce_lei = SpotLight3D.new()
+	_luce_lei.name = "LuceDiLeiSopra"
+	_luce_lei.light_color = Color(1.0, 0.20, 0.55)
+	_luce_lei.spot_range = 70.0
+	_luce_lei.spot_angle = 50.0
+	_luce_lei.spot_attenuation = 0.35
+	_luce_lei.spot_angle_attenuation = 0.5
+	_luce_lei.shadow_enabled = true
+	_luce_lei.light_size = 0.0
+	_luce_lei.light_volumetric_fog_energy = 0.35
+	_luce_lei.visible = false
+	_luce_lei.set_meta(&"grafica_priorita_ombra", 0)
+	add_child(_luce_lei)
+
+
+## Il nastro: giù nella colonna dietro la bambola, sotto il pelo della vasca, su, fino al mento.
+func _crea_nastro() -> void:
+	if bambola == null:
+		return
+	var o := (bambola.call(&"get_eye_position") as Vector3) if bambola.has_method(&"get_eye_position") else bambola.global_position + Vector3(0.0, 1.5, 1.7)
+	var c := Curve3D.new()
+	c.add_point(Vector3(1.04, 13.6, 5.6), Vector3.ZERO, Vector3(0.10, -4.0, 0.0))
+	c.add_point(Vector3(1.06, 2.6, 5.7), Vector3(-0.05, 3.0, 0.0), Vector3(0.0, -1.6, 0.2))
+	c.add_point(Vector3(1.05, 1.5, 7.4), Vector3(0.0, -0.9, -0.9), Vector3(0.0, 0.9, 0.9))
+	c.add_point(o + Vector3(0.62, 0.45, -0.25), Vector3(0.15, 0.35, -0.7), Vector3(-0.08, -0.18, 0.28))
+	c.add_point(o + Vector3(0.18, -0.24, 0.10), Vector3(0.16, 0.12, 0.06), Vector3.ZERO)
+	var st := SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var lungo := c.get_baked_length()
+	var n := 160
+	var prec: Array[Vector3] = []
+	for i in n + 1:
+		var q := float(i) / n
+		var p := c.sample_baked(lungo * q, true)
+		var tg := (c.sample_baked(minf(lungo * q + 0.05, lungo), true) - c.sample_baked(maxf(lungo * q - 0.05, 0.0), true)).normalized()
+		var lato := tg.cross(Vector3(0.25, 0.1, 1.0).normalized()).normalized().rotated(tg, sin(q * 9.0) * 0.5)
+		var w := lerpf(0.15, 0.022, pow(q, 1.6)) * (1.0 + 0.12 * sin(q * 70.0))
+		var nn := lato.cross(tg).normalized()
+		if i > 0:
+			var q0 := float(i - 1) / n
+			for v: Array in [[prec[0], prec[2], Vector2(0, q0)], [prec[1], prec[2], Vector2(1, q0)], [p + lato * w, nn, Vector2(1, q)],
+					[prec[0], prec[2], Vector2(0, q0)], [p + lato * w, nn, Vector2(1, q)], [p - lato * w, nn, Vector2(0, q)]]:
+				st.set_normal(v[1])
+				st.set_uv(v[2])
+				st.add_vertex(v[0])
+		prec = [p - lato * w, p + lato * w, nn]
+	_nastro = MeshInstance3D.new()
+	_nastro.name = "Nastro"
+	_nastro.mesh = st.commit()
+	_mat_nastro = ShaderMaterial.new()
+	_mat_nastro.shader = load("res://shaders/apertura/nastro_lei.gdshader")
+	_nastro.material_override = _mat_nastro
+	_nastro.visible = false
+	add_child(_nastro)
+	_nastro.global_transform = Transform3D.IDENTITY
+	_luce_nastro = OmniLight3D.new()
+	_luce_nastro.light_color = Color(1.0, 0.28, 0.60)
+	_luce_nastro.omni_range = 3.4
+	_luce_nastro.visible = false
+	add_child(_luce_nastro)
+	_luce_nastro.global_position = o + Vector3(0.75, 0.35, 0.15)
+
+
 ## Il pavimento bagnato specchia la cupola accesa dal mare: una sonda sola, presa una volta appena il vetro è coperto.
 func _crea_sonda() -> void:
 	_sonda = ReflectionProbe.new()
@@ -237,12 +318,33 @@ func _crea_colonne() -> void:
 		_spruzzi.append(fv)
 
 
+## Tre fotogrammi con tutto disegnato ma trasparente: le pipeline si compilano adesso, non nel momento del colpo.
+func riscalda() -> void:
+	_mat_guscio.set_shader_parameter(&"cresta", 0.0)
+	_guscio.visible = true
+	for m in _mesh_colonne:
+		m.visible = true
+	for i in 3:
+		await get_tree().process_frame
+		if not is_inside_tree() or in_corso:
+			return
+	_guscio.visible = false
+	for m in _mesh_colonne:
+		m.visible = false
+
+
 func avvia() -> void:
 	if in_corso or traversata == 0:
 		return
 	_comincia()
 	t = 0.0
 	vai_a(0.0)
+	if ResourceLoader.exists(SUONO):
+		_suono = AudioStreamPlayer.new()
+		_suono.stream = load(SUONO)
+		_suono.bus = &"Effetti" if AudioServer.get_bus_index(&"Effetti") >= 0 else &"Master"
+		add_child(_suono)
+		_suono.play()
 
 
 func _comincia() -> void:
@@ -255,6 +357,9 @@ func _comincia() -> void:
 	for r in _luci:
 		r[1] = (r[0] as Light3D).light_cull_mask
 		r[2] = (r[0] as Light3D).light_volumetric_fog_energy
+	_voltata = false
+	if traversata >= 2:
+		_crea_nastro()
 	for k in ["ambient_light_color", "ambient_light_energy", "volumetric_fog_density", "volumetric_fog_albedo"]:
 		_env_prima[k] = _env.get(k)
 
@@ -279,6 +384,15 @@ func finisci() -> void:
 		_vetro.set_surface_override_material(0, _vetro_prima)
 	for r in _luci:
 		_accendi(r, true)
+	vicinanza = 0.0
+	_luce_lei.visible = false
+	for n: Node3D in [_nastro, _luce_nastro]:
+		if n:
+			n.queue_free()
+	_nastro = null
+	_luce_nastro = null
+	if _suono and not _suono.finished.is_connected(_suono.queue_free):
+		_suono.finished.connect(_suono.queue_free)
 	_guscio.visible = false
 	_luce.visible = false
 	_tetto.visible = false
@@ -312,6 +426,44 @@ func _accendi(r: Array, accesa: bool) -> void:
 		_spente[l] = true
 	l.light_cull_mask = r[1] if accesa else 0
 	l.light_volumetric_fog_energy = r[2] if accesa else 0.0
+
+
+## Lei al tempo [param x]: da ovest a est, la campana fra 8 e 12, i nastri e le sei note fra 12 e 15,6, poi la colonna.
+func _lei(x: float) -> void:
+	var c := -60.0
+	if traversata >= 2 and x >= 7.6 and x < 19.6:
+		c = lerpf(-36.0, 6.0, smoothstep(7.2, 13.4, x)) if x < 12.0 else 0.0
+		if x >= 12.0:
+			var c12 := lerpf(-36.0, 6.0, smoothstep(7.2, 13.4, 12.0))
+			c = lerpf(c12, 46.0, clampf((x - 12.0) / 5.0, 0.0, 1.0))
+	var forza := smoothstep(7.6, 9.4, x) * (1.0 - smoothstep(16.0, 17.6, x)) if traversata >= 2 else 0.0
+	vicinanza = forza
+	for m: ShaderMaterial in [_mat, _mat_guscio]:
+		m.set_shader_parameter(&"lei_c", c)
+		m.set_shader_parameter(&"lei_forza", forza)
+	var e := LEI_VERSO.normalized()
+	_luce_lei.visible = forza > 0.0
+	_luce_lei.light_energy = 330.0 * forza
+	_luce_lei.global_position = CENTRO + Vector3(e.x * c * 0.8, 15.0, e.y * c * 0.8)
+	_luce_lei.look_at(Vector3(e.x * c * 0.12, 0.0, 3.0), Vector3.FORWARD)
+	punto_luce = _luce_lei.global_position
+	if forza > 0.0:
+		LuceDiLei.segnala(self, forza, punto_luce)
+	# la luce cade nella colonna, il nastro sale dalla vasca, la volta, si gira verso di te, si affloscia
+	var dentro := smoothstep(16.1, 16.4, x) * (1.0 - smoothstep(19.2, 20.0, x)) if traversata >= 2 else 0.0
+	for j in range(COLONNA_SUA * 3, COLONNA_SUA * 3 + 3):
+		_colonne[j].set_shader_parameter(&"lei", dentro)
+		_colonne[j].set_shader_parameter(&"battito_giu", clampf((x - 16.1) / 0.9, 0.0, 1.0) * 0.95)
+	if _nastro:
+		_nastro.visible = dentro > 0.0
+		_mat_nastro.set_shader_parameter(&"tempo", x)
+		_mat_nastro.set_shader_parameter(&"quanto", smoothstep(16.2, 18.0, x) * 1.001)
+		_mat_nastro.set_shader_parameter(&"molle", clampf((x - 19.1) / 0.9, 0.0, 1.0))
+		_luce_nastro.visible = _nastro.visible
+		_luce_nastro.light_energy = 5.0 * smoothstep(17.0, 17.9, x) * (1.0 - smoothstep(19.1, 19.8, x))
+	if x >= 18.1 and not _voltata and bambola and bambola.has_method(&"segui_con_la_testa"):
+		_voltata = true
+		bambola.call(&"segui_con_la_testa", 1.0, 0.35)
 
 
 func _specchia(mare: bool) -> void:
@@ -369,6 +521,8 @@ func vai_a(x: float) -> void:
 		m.set_shader_parameter(&"torbido", torbido)
 		m.set_shader_parameter(&"luce", 1.35 * chiaro)
 	_guscio.visible = x >= 1.2
+	_lei(x)
+	var rosa := vicinanza
 	_specchia(x > 5.3 and x < 19.6)
 	# la luce del mare dondola: le reti e le ombre delle costole camminano sul pavimento
 	_luce.visible = sotto > 0.0
@@ -376,7 +530,7 @@ func vai_a(x: float) -> void:
 	if _ritratto:
 		_ritratto.visible = sotto > 0.0
 		_ritratto.light_energy = 11.0 * sotto
-	_luce.light_energy = 420.0 * sotto * chiaro
+	_luce.light_energy = 420.0 * sotto * chiaro * lerpf(1.0, 0.30, rosa)
 	# da nord e dall'alto, come la luna di «sala» (3.1): le ombre delle costole arrivano fino alla soglia, in controluce
 	var da_dove := Vector3(-0.06, 1.0, -1.0).normalized() * 34.0 + Vector3(1.3 * sin(x * 0.55), 0.0, 1.0 * cos(x * 0.43))
 	_luce.global_position = CENTRO + Vector3(0.0, 1.5, 0.0) + da_dove
@@ -384,7 +538,8 @@ func vai_a(x: float) -> void:
 	for i in _reti.size():
 		var gira := (0.012 * x + 0.4) * (1.0 if i == 0 else -1.7)
 		_reti[i].visible = sotto > 0.0
-		_reti[i].emission_energy = 0.34 * sotto * chiaro
+		_reti[i].emission_energy = 0.34 * sotto * chiaro * lerpf(1.0, 0.7, rosa)
+		_reti[i].modulate = Color(0.34, 0.92, 0.95).lerp(Color(1.0, 0.42, 0.72), rosa * 0.85)
 		_reti[i].global_transform = Transform3D(Basis(Vector3.UP, gira).scaled(Vector3.ONE), Vector3(
 				0.7 * sin(x * 0.5 + i * 2.0), 2.2, 2.0 + 0.7 * cos(x * 0.41 + i)))
 	for i in BUCHI.size():
@@ -405,7 +560,7 @@ func vai_a(x: float) -> void:
 	for r in _luci:
 		_accendi(r, x < float(r[3]) or x > 20.6)
 	_lampade_spente(x > 5.0 and x < 20.6)
-	_env.ambient_light_color = (_env_prima["ambient_light_color"] as Color).lerp(Color(0.015, 0.085, 0.135), sotto)
+	_env.ambient_light_color = (_env_prima["ambient_light_color"] as Color).lerp(Color(0.015, 0.085, 0.135).lerp(Color(0.13, 0.03, 0.09), rosa), sotto)
 	_env.ambient_light_energy = lerpf(_env_prima["ambient_light_energy"], 1.0, sotto)
 	_env.volumetric_fog_density = lerpf(_env_prima["volumetric_fog_density"], 0.0065, sotto)
-	_env.volumetric_fog_albedo = (_env_prima["volumetric_fog_albedo"] as Color).lerp(Color(0.34, 0.74, 0.80), sotto)
+	_env.volumetric_fog_albedo = (_env_prima["volumetric_fog_albedo"] as Color).lerp(Color(0.34, 0.74, 0.80).lerp(Color(0.85, 0.45, 0.65), rosa), sotto)

@@ -38,6 +38,8 @@ func _ora(chiave: String, t: float) -> bool:
 func _process(dt: float) -> void:
 	if not attive or not is_instance_valid(scena) or not is_instance_valid(corpo):
 		return
+	if scena.in_prologo():
+		return
 	if not scena.in_corso():
 		if _t >= 0.0:
 			_fine()

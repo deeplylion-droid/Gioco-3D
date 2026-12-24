@@ -23,6 +23,13 @@ uniform vec2 verso_onda = vec2(0.93, 0.36);
 uniform vec3 colore_fondo : source_color = vec3(0.015, 0.16, 0.21);
 uniform vec3 colore_luce : source_color = vec3(0.36, 0.90, 0.88);
 
+group_uniforms lei;
+uniform float lei_c = -60.0;              // il centro della sua campana lungo la traversata, in metri dal centro della cupola
+uniform vec2 lei_verso = vec2(0.96, -0.28);
+uniform float lei_raggio = 17.0;          // più grande della cupola (13): intera non si vede mai
+uniform float lei_forza = 0.0;
+uniform vec3 colore_lei : source_color = vec3(1.0, 0.17, 0.52);
+
 float h2(vec2 p) {
 	vec3 p3 = fract(vec3(p.xyx) * 0.1031);
 	p3 += dot(p3, p3.yzx + 33.33);
@@ -59,6 +66,51 @@ float rete(vec2 p, float t) {
 		r += pow(c * a, 7.0) * 0.8;
 	}
 	return r;
+}
+
+// La sua campana, 4 m sopra il vetro: velo, sedici canali, anello, i quattro ferri di cavallo nel mezzo, l'orlo a festoni.
+vec4 campana(vec2 m) {
+	vec2 e = normalize(lei_verso);
+	float u = dot(m, e) - lei_c;
+	float v = dot(m, vec2(-e.y, e.x));
+	float r = length(vec2(u, v)) / lei_raggio;
+	float an = atan(v, u);
+	float orlo = 1.0 + 0.03 * cos(an * 16.0);
+	float dentro = smoothstep(orlo, orlo - 0.03, r);
+	float per_canale = abs(fract(an * 16.0 / TAU + 0.5 + 0.03 * sin(r * 17.0 + an * 3.0)) - 0.5) * TAU / 16.0 * r * lei_raggio;
+	float canali = exp(-per_canale / 0.20) * smoothstep(0.10, 0.34, r);
+	float rami = exp(-abs(per_canale - 0.9 * smoothstep(0.35, 0.9, r) * (0.6 + 0.8 * vn(vec2(r * 22.0, floor(an * 16.0 / TAU))))) / 0.09) * smoothstep(0.3, 0.6, r) * 0.45;
+	float anello = exp(-pow((r - 0.94 * orlo) / 0.014, 2.0));
+	float quarto = cos(an * 4.0);
+	float lobi = exp(-pow((r - 0.25 - 0.035 * quarto) / 0.040, 2.0)) * smoothstep(-0.75, 0.05, quarto);
+	float velo = 0.13 + 0.42 * exp(-r * r * 6.0) + 0.16 * fbm(m * 0.30 + vec2(tempo * 0.12, 0.0));
+	float frangia = smoothstep(orlo + 0.075, orlo, r) * (1.0 - dentro) * smoothstep(0.35, 0.8, vn(vec2(an * 70.0, r * 3.0)));
+	vec3 c = colore_lei * dentro * (velo + canali * 0.85 + rami + anello * 1.5) + mix(colore_lei, vec3(1.0, 0.62, 0.80), 0.7) * lobi * dentro * 2.0 + colore_lei * frangia * 0.7;
+	return vec4(c, dentro * 0.75 + frangia * 0.4);
+}
+
+// Nove nastri larghi un metro che strisciano sul vetro dietro di lei.
+vec4 nastri(vec2 m) {
+	vec2 e = normalize(lei_verso);
+	float u = dot(m, e) - lei_c;
+	float v = dot(m, vec2(-e.y, e.x));
+	vec3 c = vec3(0.0);
+	float a = 0.0;
+	for (int k = 0; k < 9; k++) {
+		float fk = float(k);
+		float coda = -36.0 - 8.0 * h2(vec2(fk, 3.0));
+		float apre = 0.45 + 0.55 * smoothstep(-6.0, -20.0, u);
+		float vk = mix(-11.0, 11.0, fk / 8.0) * apre + sin(u * 0.21 + fk * 1.9 + tempo * 0.45) * 1.7 + sin(u * 0.53 + fk * 0.7) * 0.55;
+		float largo = 0.62 * smoothstep(coda, coda + 16.0, u);
+		float d = abs(v - vk);
+		float copre = smoothstep(largo, largo - 0.09, d) * smoothstep(-5.0, -9.0, u) * step(coda, u);
+		float piega = 0.5 + 0.5 * sin((v - vk) * 13.0 + sin(u * 1.3 + fk) * 1.4);
+		float filo = exp(-pow((d - largo + 0.08) / 0.055, 2.0)) * step(coda, u) * smoothstep(-5.0, -9.0, u);
+		vec3 cn = colore_lei * (0.22 + 0.34 * piega + 0.30 * vn(vec2(u * 1.5, fk * 9.0))) * copre + mix(colore_lei, vec3(1.0, 0.55, 0.78), 0.5) * filo * 0.9;
+		c = mix(c, cn, clamp(copre + filo, 0.0, 1.0));
+		a = max(a, copre * 0.92);
+	}
+	return vec4(c, a);
 }
 
 void fragment() {
@@ -140,6 +192,14 @@ void fragment() {
 				float anello = smoothstep(r0 + px, r0, db) * (0.35 + 0.65 * smoothstep(r0 * 0.4, r0, db));
 				acqua += vec3(0.45, 0.80, 0.78) * anello * step(1.0 - (0.10 * smoothstep(0.55, 0.85, vn(ib * 0.17 + fk * 7.0)) + 0.5 * torbido), h2(ib + 5.3)) * smoothstep(0.7, 0.2, px) * 0.35 * luce;
 			}
+		}
+		// lei, su due piani: la campana più in alto (con la parallasse), i nastri appoggiati al vetro
+		if (lei_forza > 0.0) {
+			vec2 scorre = vista.xz / max(vista.y, 0.22);
+			vec4 c1 = campana(m + scorre * 4.0);
+			vec4 c2 = nastri(m + scorre * 0.3);
+			vec3 cl = mix(c1.rgb * 0.85, c2.rgb, c2.a);
+			acqua = acqua * (1.0 - 0.82 * max(c1.a, c2.a) * lei_forza) + cl * lei_forza;
 		}
 		// la schiuma: bianca e fitta sul fronte, poi un pizzo che si strappa e scivola via
 		float gr = fbm(vec2(s * 0.28 - t * 2.6, v * 0.42)) * 0.62 + fbm(vec2(s * 1.1 - t * 4.2, v * 1.3)) * 0.38;

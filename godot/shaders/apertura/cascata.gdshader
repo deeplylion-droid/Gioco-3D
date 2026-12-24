@@ -8,6 +8,9 @@ uniform float tempo = 0.0;
 uniform float seme = 0.0;
 uniform float fuori = 1.0;       // 0 il cuore del getto, 1 il velo che si sfilaccia, 2 gli spruzzi larghi
 uniform vec3 colore_luce : source_color = vec3(0.42, 0.95, 0.86);
+uniform float lei = 0.0;          // quanta luce di lei c'è dentro
+uniform float battito_giu = -1.0; // dove sta il colpo di luce lungo la colonna (0 in alto, 1 in basso)
+uniform vec3 colore_lei : source_color = vec3(1.0, 0.17, 0.52);
 float h2(vec2 p) {
 	vec3 p3 = fract(vec3(p.xyx) * 0.1031);
 	p3 += dot(p3, p3.yzx + 33.33);
@@ -50,4 +53,6 @@ void fragment() {
 	ALPHA = clamp(velo * forza * bordo * testa, 0.0, 1.0);
 	// la luce che scende dal vetro ci corre dentro, più forte in alto
 	EMISSION = colore_luce * forza * (0.02 + 0.30 * vuoti * vuoti) * (0.12 + 0.88 * exp(-giu * 2.6));
+	float colpo = exp(-pow((giu - battito_giu) / 0.13, 2.0));
+	EMISSION += colore_lei * lei * (0.16 + 0.55 * vuoti + 3.2 * colpo * (0.4 + vuoti));
 }
