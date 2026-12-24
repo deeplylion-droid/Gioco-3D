@@ -52,10 +52,13 @@ func _stanza() -> void:
 	var m := FinaleCulla.MEZZA
 	var f := FinaleCulla.FONDO
 	var h := FinaleCulla.ALTA
+	var i := FinaleCulla.INIZIO
+	var c0 := 1.4
 	for s: Array in [
 			[Vector3(m * 2 + 0.4, 0.2, f + 0.4), Vector3(0, -0.1, -f / 2), "cemento_bagnato"], [Vector3(m * 2 + 0.4, 0.2, f + 0.4), Vector3(0, h + 0.1, -f / 2), "vernice_navale"],
-			[Vector3(0.2, h, f), Vector3(-m - 0.1, h / 2, -f / 2), "lamiera_petrolio"], [Vector3(0.2, h, f), Vector3(m + 0.1, h / 2, -f / 2), "lamiera_petrolio"],
-			[Vector3(m * 2, h, 0.2), Vector3(0, h / 2, -f - 0.1), "lamiera_petrolio"], [Vector3(m * 2, h, 0.2), Vector3(0, h / 2, 0.1), "lamiera_petrolio"]]:
+			[Vector3(0.2, h, f - i), Vector3(-m - 0.1, h / 2, -(f + i) / 2), "lamiera_crema"], [Vector3(0.2, h, f - i), Vector3(m + 0.1, h / 2, -(f + i) / 2), "lamiera_crema"],
+			[Vector3(m - c0, h, i), Vector3(-(m + c0) / 2, h / 2, -i / 2), "lamiera_crema"], [Vector3(m - c0, h, i), Vector3((m + c0) / 2, h / 2, -i / 2), "lamiera_crema"],
+			[Vector3(m * 2, h, 0.2), Vector3(0, h / 2, -f - 0.1), "lamiera_crema"], [Vector3(m * 2, h, 0.2), Vector3(0, h / 2, 0.1), "lamiera_crema"]]:
 		var b := StaticBody3D.new()
 		var mi := MeshInstance3D.new()
 		mi.mesh = Superfici.scatola(s[0])

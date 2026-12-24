@@ -22,7 +22,7 @@ void fragment() {
 	float giu = mix(-arco - 0.05, -0.08 * arco, chiusa);
 	float aperta = smoothstep(0.0, 0.035, su - (-q.y)) * smoothstep(0.0, 0.035, (-q.y) - giu);
 	vec3 luna = mix(vec3(0.80, 0.70, 0.74), vec3(0.98, 0.90, 0.92), macchie);
-	float raggi = 0.5 + 0.5 * sin(atan(q.y, q.x) * 26.0 + macchie * 5.0);
+	float raggi = 0.5 + 0.5 * sin(atan(q.y, q.x) * 41.0 + macchie * 9.0) * (0.35 + 0.65 * morbido(vec2(atan(q.y, q.x) * 7.0, r * 9.0)));
 	float iride = smoothstep(0.44, 0.36, r) * smoothstep(0.13, 0.17, r);
 	luna = mix(luna, mix(vec3(0.85, 0.30, 0.55), vec3(1.0, 0.62, 0.80), raggi), iride * pupilla);
 	luna = mix(luna, vec3(0.05, 0.0, 0.03), smoothstep(0.165, 0.13, r) * pupilla);

@@ -20,10 +20,13 @@ const SALTABILI: Array[StringName] = [&"foglio", &"girotondo", &"giu", &"foto", 
 const MEZZA := 3.2
 const FONDO := 9.5
 const ALTA := 2.75
+## Fin qui la stanza è un corridoio largo 2,8 m (il primo tratto della camera stagna).
+const INIZIO := 3.0
 ## Dove sta chi gioca, e dove sta il centro della barca.
-const TU := Vector3(0, 0, -3.2)
+const TU := Vector3(0, 0, -4.1)
 const BARCA := Vector3(0, 0, -7.45)
-const RAGGIO := 1.0
+const RAGGIO := 1.12
+const LANTERNA := 5.0
 ## Un passo per nota: la ninna nanna va a 89,7 battiti, una nota ogni battito e mezzo.
 const PASSO := 60.0 / 89.7 * 1.6
 const OBLO := Vector3(0, 2.02, -9.44)
@@ -114,11 +117,11 @@ func _costruisci() -> void:
 	_lanterna = OmniLight3D.new()
 	_lanterna.light_color = CALDA
 	_lanterna.omni_range = 11.0
-	_lanterna.omni_attenuation = 0.75
+	_lanterna.omni_attenuation = 0.45
 	_lanterna.light_energy = 0.0
 	_lanterna.shadow_enabled = true
 	_lanterna.shadow_bias = 0.03
-	_lanterna.shadow_blur = 0.6
+	_lanterna.shadow_blur = 1.6
 	_lanterna.position = TU + Vector3(0, 0.17, 0)
 	add_child(_lanterna)
 	barca = BarcaCulla.new()
@@ -248,9 +251,9 @@ func _teli_bianchi() -> void:
 	var tex: Texture2D = load("res://assets/racconto/soffitto_bianco.png")
 	# soffitto, due fianchi, fondo: [misura, posizione, base, spostamento, da dove arriva l'acqua (locale), quanto è lontano il centro]
 	for t: Array in [
-			[Vector2(MEZZA * 2.0, FONDO - 2.2), Vector3(0, ALTA - 0.006, -(FONDO + 2.2) * 0.5), Basis(Vector3.RIGHT, PI / 2.0), Vector2(0.13, 0.31), 1.0],
-			[Vector2(FONDO - 2.2, ALTA), Vector3(-MEZZA + 0.006, ALTA * 0.5, -(FONDO + 2.2) * 0.5), Basis(Vector3.UP, PI / 2.0), Vector2(0.55, 0.12), 0.0],
-			[Vector2(FONDO - 2.2, ALTA), Vector3(MEZZA - 0.006, ALTA * 0.5, -(FONDO + 2.2) * 0.5), Basis(Vector3.UP, -PI / 2.0), Vector2(0.21, 0.63), 0.0],
+			[Vector2(MEZZA * 2.0, FONDO - INIZIO), Vector3(0, ALTA - 0.006, -(FONDO + INIZIO) * 0.5), Basis(Vector3.RIGHT, PI / 2.0), Vector2(0.13, 0.31), 1.0],
+			[Vector2(FONDO - INIZIO, ALTA), Vector3(-MEZZA + 0.006, ALTA * 0.5, -(FONDO + INIZIO) * 0.5), Basis(Vector3.UP, PI / 2.0), Vector2(0.55, 0.12), 0.0],
+			[Vector2(FONDO - INIZIO, ALTA), Vector3(MEZZA - 0.006, ALTA * 0.5, -(FONDO + INIZIO) * 0.5), Basis(Vector3.UP, -PI / 2.0), Vector2(0.21, 0.63), 0.0],
 			[Vector2(MEZZA * 2.0, ALTA), Vector3(0, ALTA * 0.5, -FONDO + 0.012), Basis.IDENTITY, Vector2(0.77, 0.40), 0.0]]:
 		var q := QuadMesh.new()
 		q.size = t[0]
@@ -388,7 +391,7 @@ func _guarda_dentro() -> bool:
 
 func _accendi_lanterna(energia: float) -> void:
 	_lanterna.light_energy = energia
-	(_lanterna_corpo.get_meta(&"vetro") as StandardMaterial3D).emission_energy_multiplier = 2.6 * energia / 1.7
+	(_lanterna_corpo.get_meta(&"vetro") as StandardMaterial3D).emission_energy_multiplier = 2.6 * energia / LANTERNA
 
 
 ## I sei in fila dietro al giocatore, per lo specchio del portello (squadra tunnel).
@@ -429,11 +432,12 @@ func _prepara_fino_a(da: StringName) -> void:
 		return
 	for a in attori:
 		a.visible = true
-	_accendi_lanterna(1.7)
+	_accendi_lanterna(LANTERNA)
 	if _vm:
 		_vm.visible = n >= FASI.find(&"barca") and n < FASI.find(&"culla")
 	_pl.teleport(to_global(TU), global_rotation.y)
 	_fermo(true)
+	_pl.set_look(global_rotation.y, deg_to_rad(-13.0))
 	if n >= FASI.find(&"girotondo"):
 		_in_cerchio(0.0)
 	if n >= FASI.find(&"giu"):
@@ -453,9 +457,9 @@ func _salta(f: StringName) -> void:
 	match f:
 		&"barca":
 			_ombra_piccola.visible = false
-			_accendi_lanterna(0.5)
+			_accendi_lanterna(0.9)
 			barca.visible = true
-			_lampada_barca.light_energy = 3.2
+			_lampada_barca.light_energy = 5.5
 			_mare.set_shader_parameter(&"forza", 0.55)
 			for i in 6:
 				attori[i].mani(Vector3.ZERO, Vector3.ZERO, 0.0)
@@ -489,14 +493,14 @@ func _fase_girata() -> void:
 	if not _guarda_dentro():
 		_sguardo(TU + Vector3(0, 0.95, -1.5), 1.6)
 		await _dopo(1.2)
-	_porta(TU, 1.1)
-	await _dopo(0.9)
+	_porta(TU, 1.9)
+	await _dopo(1.7)
 	_pl.input_enabled = false
 	_sguardo(attori[0].position + Vector3(0.25, 0.85, 0), 0.9)
 	for a in attori:
 		a.visible = true
 	_suona(&"finale_lanterna", TU, &"neon_clic")
-	_accendi_lanterna(1.7)
+	_accendi_lanterna(LANTERNA)
 	if _vm:
 		var y := _vm.position
 		var tw := create_tween()
@@ -541,7 +545,7 @@ func _fase_foglio() -> void:
 			_in_cerchio(0.0, 1)
 		await get_tree().process_frame
 		t += get_process_delta_time()
-	_pl.set_look(global_rotation.y, deg_to_rad(-8.0))
+	_pl.set_look(global_rotation.y, deg_to_rad(-13.0))
 	RegiaCamera.lascia(&"finale_foglio", 1.5)
 	await _dopo(0.9)
 
@@ -606,6 +610,7 @@ func _fase_girotondo() -> void:
 	for a in attori:
 		a.guarda(_pl.get_eye_position() + Vector3.DOWN * 0.15, 0.6)
 	create_tween().tween_property(self, "_tenuti", 1.0, 0.5)
+	_pl.set_look(_pl.yaw, deg_to_rad(-13.0))
 	_pl.input_enabled = true
 	await _dopo(1.6)
 	var da := _giro
@@ -650,7 +655,12 @@ func _fase_giu() -> void:
 		a.clip(&"fermo_vivo", 0.2)
 		a.anima(&"giu", 1.0, 0.42)
 	create_tween().tween_property(self, "_tenuti", 0.0, 0.25)
-	await _dopo(4.6)
+	# gli occhi vanno da soli al muro dove una sagoma è rimasta su
+	_pl.input_enabled = false
+	_sguardo(TU + _nel_cerchio(6).normalized() * MEZZA + Vector3(0, 1.22, 0), 1.5)
+	await _dopo(1.7)
+	_pl.input_enabled = true
+	await _dopo(2.9)
 
 
 # --- 40: clic, in fondo
@@ -662,10 +672,10 @@ func _fase_barca() -> void:
 		await _dopo(0.09)
 	barca.visible = true
 	_suona(&"finale_lanterna", BARCA + Vector3.UP * 2, &"neon_clic", 2.0)
-	_lampada_barca.light_energy = 3.2
+	_lampada_barca.light_energy = 5.5
 	create_tween().tween_method(func(v: float): _mare.set_shader_parameter(&"forza", v), 0.0, 0.55, 3.0)
 	await _dopo(1.7)
-	create_tween().tween_method(_accendi_lanterna, 1.7, 0.5, 2.5)
+	create_tween().tween_method(_accendi_lanterna, LANTERNA, 0.9, 2.5)
 	_ombra_piccola.visible = false
 	for i in 6:
 		attori[i].metti(&"guarda", 0.0)
@@ -802,7 +812,7 @@ func _fase_quiete() -> void:
 	create_tween().tween_property(barca, "mani", 1.0, 3.5)
 	await _dopo(1.4)
 	create_tween().tween_method(_accendi_lanterna, _lanterna.light_energy, 0.22, 3.0)
-	create_tween().tween_property(_lampada_barca, "light_energy", 0.55, 3.0)
+	create_tween().tween_property(_lampada_barca, "light_energy", 2.4, 3.0)
 	# prima i muri, poi dal fondo dei piedi al soffitto sopra la testa
 	for m in _teli:
 		var soffitto := float(m.get_meta(&"soffitto")) > 0.5

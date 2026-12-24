@@ -22,7 +22,7 @@ var dentro: Node3D
 
 static func materiali() -> Dictionary:
 	return {
-		"scafo": ["vernice", {"tinta": Color(0.62, 0.21, 0.035), "lucido": -0.10, "usura": 0.020, "proiezione": 1}],
+		"scafo": ["vernice", {"tinta": Color(0.82, 0.37, 0.06), "lucido": -0.10, "usura": 0.020, "proiezione": 1}],
 		"bordo": ["vernice", {"tinta": Color(0.62, 0.55, 0.42), "lucido": -0.05, "usura": 0.022, "proiezione": 1}],
 		"dentro": ["legno", {"tinta": Color(0.30, 0.19, 0.10), "proiezione": 1}],
 		"corda": ["tela", {"tinta": Color(0.40, 0.32, 0.20), "proiezione": 1}],

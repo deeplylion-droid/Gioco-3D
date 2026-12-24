@@ -15,6 +15,8 @@ func _run() -> void:
 	var a := OS.get_cmdline_user_args()
 	var fuori := a[1]
 	var fasi: Array = a.slice(2) if a.size() > 2 else QUANDO.keys()
+	# (si disegna solo quando si scatta: il resto del tempo la scena va avanti al buio, e il giro dura un minuto)
+	RenderingServer.render_loop_enabled = false
 	for f in fasi:
 		var fase := StringName(f)
 		var s := (load("res://scenes/racconto/finale_passo.tscn") as PackedScene).instantiate()
@@ -36,7 +38,14 @@ func _run() -> void:
 			if fase == &"foto" and is_instance_valid(GameState.player):
 				GameState.player.set_look(0.0, deg_to_rad(-6))
 				await get_tree().process_frame
+			RenderingServer.render_loop_enabled = true
+			var ora := Engine.time_scale
+			Engine.time_scale = 0.0 if fase == &"flash" else 0.02
+			for i in 4:
+				await get_tree().process_frame
 			await RenderingServer.frame_post_draw
+			Engine.time_scale = ora
+			RenderingServer.render_loop_enabled = false
 			get_viewport().get_texture().get_image().save_jpg("%s/fin_%02d_%s_%d.jpg" % [fuori, FinaleCulla.FASI.find(fase), fase, n], 0.9)
 			n += 1
 		print("scatto ", fase)

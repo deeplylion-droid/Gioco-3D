@@ -25,6 +25,7 @@ const PARTENZE := [
 	{"id": "torre", "nome": "Torre degli scivoli", "nota": "oltre il portone"},
 	{"id": "inseguimento", "nome": "Inseguimento", "nota": "le condotte, dal fondo della torre"},
 	{"id": "tunnel", "nome": "Tunnel sottomarino", "nota": "dopo SB1, all'ingresso del tunnel"},
+	{"id": "finale", "nome": "Finale, passo per passo", "nota": "dopo il portello; i tasti 1-9 saltano alle fasi", "scena": "res://scenes/racconto/finale_passo.tscn"},
 ]
 
 ## Si sceglie una partenza (l'id). Il titolo fa partire "inizio" con la sua nuova partita.
@@ -36,7 +37,7 @@ var _voci: Array[Button] = []
 
 ## Le partenze che ci sono davvero: "inizio" sempre, le altre se c'è il loro file.
 static func disponibili() -> Array:
-	return PARTENZE.filter(func(p): return p["id"] == "inizio" or FileAccess.file_exists(CARTELLA + p["id"] + ".json"))
+	return PARTENZE.filter(func(p): return p["id"] == "inizio" or p.has("scena") or FileAccess.file_exists(CARTELLA + p["id"] + ".json"))
 
 
 ## L'istantanea della partenza [param id] (vuota se non c'è o non è leggibile).
@@ -50,6 +51,10 @@ static func istantanea(id: String) -> Dictionary:
 
 ## Parte dalla partenza [param id] (non "inizio"): l'istantanea in GameState, poi la schermata di caricamento.
 static func parti(albero: SceneTree, id: String) -> bool:
+	for p: Dictionary in PARTENZE:
+		if p["id"] == id and p.has("scena"):
+			albero.change_scene_to_file(p["scena"])
+			return true
 	var d := istantanea(id)
 	if d.is_empty():
 		return false

@@ -4,7 +4,7 @@ render_mode blend_mix, cull_back, shadows_disabled, depth_draw_never;
 // soffitto. La cera è asciutta e chiara in mezzo al bagnato, e tiene un filo della sua luce, come le stelline delle camerette.
 uniform sampler2D disegni : hint_default_black, filter_linear_mipmap_anisotropic, repeat_enable;
 uniform float bagnato : hint_range(0.0, 1.0) = 0.0;
-uniform float brilla = 0.05;
+uniform float brilla = 0.17;
 uniform vec3 luce_sua : source_color = vec3(1.0, 0.42, 0.72);
 uniform float rosa = 0.0;
 uniform float lato = 3.2;          // metri del foglio che si ripete
