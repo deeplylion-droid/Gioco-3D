@@ -213,6 +213,9 @@ var suoni_interfaccia := true
 var inietta_nel_menu := true
 ## Scricchiolii, gemiti, colpi lontani e sirena casuali.
 var eventi_casuali := true
+## Vero: la nave parla solo quando rolla. Gemiti e scricchiolii cadono agli estremi del rollio, dalla parte dove si
+## inclina, uno ogni 14-30 s, e tacciono quando il Regista lo vuole ([method nave]). Falso: i rumori a caso della 0.6.1.
+var nave_al_rollio := true
 ## Se falso i volumi non vengono scritti su disco (test automatici).
 var salva_su_disco := true
 var percorso_impostazioni := "user://settings.cfg"
@@ -258,6 +261,19 @@ var _silenzio_t := 0.0
 var _silenzio_db := 0.0
 var _silenzio_ora := 0.0
 const SILENZIO_ATTACCO := 0.15
+# I suoni della nave che non partono in silenzio, neanche chiesti da altri (le gocce stanno sugli effetti).
+const TACE_NEL_SILENZIO := [&"nave_gemito", &"nave_scricchiolio", &"nave_tic", &"nave_colpo_lontano", &"sirena_lontana",
+	&"goccia_acqua", &"goccia_pavimento"]
+# La nave che parla o tace (vedi [method nave]), e di quanto sono abbassati i fondi (dB): cambia piano.
+var _nave_parla := true
+var _fondi_db := 0.0
+var _fondi_ora := 0.0
+const FONDI_DB_AL_SECONDO := 2.0
+## Il rollio della nave: se c'è un nodo nel gruppo "nave_viva" col segnale estremo(lato) comanda lui; se no, uno suo.
+const ROLLIO_PERIODO := 11.0
+var _rollio_t := 0.0
+var _rollio_lato := 1.0
+var _nave_viva: Node = null
 const SILENZIO_RITORNO := 1.4
 var _neon_vicini: SorgentiVicine
 var _emergenza_vicine: SorgentiVicine
@@ -296,7 +312,7 @@ func _ready() -> void:
 ## o null (non posizionale). Restituisce il player usato, o null.
 func suona(nome: StringName, dove: Variant = null, volume_db := 0.0, tono := 1.0) -> Node:
 	var stream := stream_di(nome)
-	if stream == null:
+	if stream == null or (in_silenzio() and nome in TACE_NEL_SILENZIO):
 		return null
 	var t := taratura(nome)
 	var var_tono: float = t[4]
@@ -386,6 +402,17 @@ func silenzio(secondi := 0.5, db := -24.0) -> void:
 
 func in_silenzio() -> bool:
 	return _silenzio_t > 0.0
+
+
+## Il Regista: la nave può scricchiolare? E quanto si abbassano pioggia, vento e mare ([param fondi_db], 0 = come sempre).
+## Cambia piano, 2 dB al secondo: non ci si deve accorgere che smette, solo che ha smesso.
+func nave(parla: bool, fondi_db := 0.0) -> void:
+	_nave_parla = parla
+	_fondi_db = fondi_db
+
+
+func nave_parla() -> bool:
+	return _nave_parla and not in_silenzio()
 
 
 ## Ferma tutti i suoni (pool, musica, sigla, stinger, fondi e loop sulle sorgenti).
@@ -766,7 +793,7 @@ func _applica_volumi() -> void:
 		AudioServer.set_bus_mute(i, v <= 0.001)
 		var db := linear_to_db(maxf(v, 0.001)) + float(_offset.get(BUS_DEL_VOLUME[k], 0.0))
 		if k == "ambiente":
-			db += _silenzio_ora
+			db += minf(_silenzio_ora, _fondi_ora)
 		if k == "generale":
 			db += ABBASSAMENTO_GENERALE_DB
 		AudioServer.set_bus_volume_db(i, db)
@@ -963,6 +990,9 @@ func _aggiorna_bus(delta: float) -> void:
 	# il silenzio: giù in SILENZIO_ATTACCO secondi (la sfumatura qui sotto ce ne metterebbe più di mezzo), su piano
 	if not pausa:
 		_silenzio_t = maxf(0.0, _silenzio_t - delta)
+	if not pausa and not is_equal_approx(_fondi_ora, _fondi_db):
+		_fondi_ora = move_toward(_fondi_ora, _fondi_db, FONDI_DB_AL_SECONDO * delta)
+		cambiato = true
 	var meta := _silenzio_db if _silenzio_t > 0.0 else 0.0
 	if not is_equal_approx(_silenzio_ora, meta):
 		var fondo := maxf(absf(_silenzio_db), 1.0)
@@ -982,6 +1012,9 @@ func _aggiorna_eventi(delta: float) -> void:
 	if in_silenzio():
 		return
 	if not eventi_casuali or _morte or not is_instance_valid(_giocatore) or get_tree().paused:
+		return
+	if nave_al_rollio:
+		_nave_che_rolla(delta)
 		return
 	for chiave in _prossimo_evento.keys():
 		_prossimo_evento[chiave] -= delta
@@ -1005,6 +1038,45 @@ func _aggiorna_eventi(delta: float) -> void:
 			"sirena":
 				suona(&"sirena_lontana")
 				_prossimo_evento[chiave] = randf_range(110.0, 200.0)
+
+
+## La nave parla quando ha un motivo: arrivata in fondo al rollio il metallo si carica da quella parte.
+func _nave_che_rolla(delta: float) -> void:
+	for k in ["gemito", "sirena"]:
+		_prossimo_evento[k] = float(_prossimo_evento.get(k, 14.0)) - delta
+	if not is_instance_valid(_nave_viva):
+		_nave_viva = get_tree().get_first_node_in_group(&"nave_viva")
+		if _nave_viva and _nave_viva.has_signal(&"estremo"):
+			_nave_viva.connect(&"estremo", _all_estremo)
+	if _nave_viva and _nave_viva.has_signal(&"estremo"):
+		return
+	_rollio_t += delta
+	if _rollio_t >= ROLLIO_PERIODO * 0.5:
+		_rollio_t = 0.0
+		_rollio_lato = -_rollio_lato
+		_all_estremo(_rollio_lato)
+
+
+## In fondo al rollio: [param lato] è -1 o 1 (i fianchi della nave, l'asse X del mondo).
+func _all_estremo(lato: float) -> void:
+	if not eventi_casuali or not nave_al_rollio or _morte or not is_instance_valid(_giocatore) or get_tree().paused \
+			or not nave_parla() or float(_prossimo_evento.get("gemito", 0.0)) > 0.0:
+		return
+	_prossimo_evento["gemito"] = randf_range(14.0, 30.0)
+	if float(_prossimo_evento.get("sirena", 1.0)) <= 0.0:
+		_prossimo_evento["sirena"] = randf_range(240.0, 420.0)
+		suona(&"sirena_lontana")
+		return
+	var verso := Vector3(signf(lato), 0.0, randf_range(-0.7, 0.7)).normalized()
+	var tiro := randf()
+	if tiro < 0.45:
+		suona(&"nave_scricchiolio", ascoltatore() + verso * randf_range(8.0, 18.0) + Vector3.UP * randf_range(3.0, 10.0))
+	elif tiro < 0.8:
+		suona(&"nave_gemito", ascoltatore() + verso * randf_range(12.0, 22.0) + Vector3.UP * randf_range(2.0, 9.0))
+	elif tiro < 0.92:
+		suona(&"nave_tic", ascoltatore() + verso * randf_range(6.0, 16.0) + Vector3.UP * randf_range(4.0, 11.0))
+	else:
+		suona(&"nave_colpo_lontano", ascoltatore() + verso * randf_range(25.0, 40.0) + Vector3.DOWN * 3.0)
 
 
 # =============================================================================================
