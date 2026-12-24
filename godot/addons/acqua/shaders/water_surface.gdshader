@@ -12,7 +12,7 @@
 shader_type spatial;
 render_mode blend_mix, depth_draw_always, cull_disabled, specular_occlusion_disabled;
 
-#include "res://addons/acqua/shaders/water_common.gdshaderinc"
+#include "res://addons/acqua/shaders/acqua_ottica.gdshaderinc"
 
 uniform sampler2D screen_tex : hint_screen_texture, filter_linear_mipmap, repeat_disable;
 uniform sampler2D depth_tex : hint_depth_texture, filter_nearest, repeat_disable;
@@ -48,6 +48,13 @@ uniform vec4 ripple_rect = vec4(0.0);
 uniform float ripple_normal_strength : hint_range(0.0, 4.0) = 1.0;
 uniform float ripple_height_scale : hint_range(0.0, 4.0) = 1.0;
 uniform float roughness : hint_range(0.0, 1.0) = 0.035;
+/** Onde vive (le stesse che disegnano le caustiche): metri per ripetizione e forza (0 = l'acqua di prima). */
+uniform float onde_scala = 2.0;
+uniform float onde_forza : hint_range(0.0, 3.0) = 0.9;
+/** Quanto il pelo segue la pendenza della nave (0..1): lo calcola WaterBody perché l'acqua non esca dal bordo. */
+uniform float onde_pende : hint_range(0.0, 1.0) = 0.0;
+/** Il centro dell'acqua nel mondo (x, z): intorno a lui pende. */
+uniform vec2 onde_centro = vec2(0.0);
 
 group_uniforms rifrazione;
 uniform float refraction_strength : hint_range(0.0, 1.0) = 0.18;
@@ -269,14 +276,19 @@ vec4 trace_ssr(vec3 origin_v, vec3 dir_v, mat4 proj, mat4 inv_proj, mat4 inv_vie
 
 void vertex() {
 	vec3 wp = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
-	float h = water_ripple_height_tex(ripple_tex, ripple_rect, wp.xz) * ripple_height_scale - flow_dip(wp.xz);
+	float quota = (MODEL_MATRIX * vec4(0.0, 0.0, 0.0, 1.0)).y;
+	float quiete = acqua_quiete(wp.xz, quota);
+	float h = (water_ripple_height_tex(ripple_tex, ripple_rect, wp.xz) * ripple_height_scale
+			+ acqua_onde(wp.xz, onde_scala, 1.0).z * onde_forza) * (1.0 - quiete) - flow_dip(wp.xz);
+	h += nave_pendenza_acqua(wp.xz - onde_centro) * onde_pende;
+	h += acqua_anelli(length(wp.xz - water_lei.xy), quota).x;
 	VERTEX.y += h;
 	v_world = wp + vec3(0.0, h, 0.0);
 }
 
 void fragment() {
 	vec3 wp = v_world;
-	float level = (MODEL_MATRIX * vec4(0.0, 0.0, 0.0, 1.0)).y;
+	float level = MODEL_MATRIX[3].y + nave_pendenza_acqua(wp.xz - onde_centro) * onde_pende;
 	vec3 cam = CAMERA_POSITION_WORLD;
 	vec3 to_frag = wp - cam;
 	float cam_dist = length(to_frag);
@@ -284,6 +296,7 @@ void fragment() {
 	float tt = water_time * wave_speed;
 
 	// --- normale: onde (trascinate dal flusso), imbuto dei gorghi, simulazione interattiva ---
+	float quiete = acqua_quiete(wp.xz, level);
 	vec2 flow_v = flow_velocity(wp.xz);
 	float flow_len = length(flow_v);
 	vec2 s;
@@ -309,12 +322,21 @@ void fragment() {
 		float ftex2 = texture(foam_tex, fuv * 0.53 - vec2(tt * 0.21, -tt * 0.12), 0.6).r;
 		fpat = max(ftex, ftex2 * 0.9);
 	}
+	// le onde vive sopra la grana fine; dove lei trattiene il fiato non resta che lo specchio
+	float lod_onde = max(log2(max(length(dFdx(wp.xz)), length(dFdy(wp.xz))) * 128.0 / onde_scala), 0.0);
+	s = s * mix(1.0, 0.45, clamp(onde_forza, 0.0, 1.0)) + acqua_onde(wp.xz, onde_scala, lod_onde).xy * onde_forza;
+	s *= 1.0 - quiete;
+	s += nave_giu.xz / max(-nave_giu.y, 0.2) * onde_pende;
 	float e = 0.03;
 	vec2 dip_slope = vec2(flow_dip(wp.xz + vec2(e, 0.0)) - flow_dip(wp.xz - vec2(e, 0.0)),
 			flow_dip(wp.xz + vec2(0.0, e)) - flow_dip(wp.xz - vec2(0.0, e))) / (2.0 * e);
 	s -= dip_slope;
 	vec4 rip = water_ripple_sample_tex(ripple_tex, ripple_rect, wp.xz);
-	s += rip.xy * ripple_normal_strength;
+	s += rip.xy * ripple_normal_strength * (1.0 - quiete * 0.9);
+	vec2 da_lei = wp.xz - water_lei.xy;
+	float r_lei = length(da_lei) + 1e-4;
+	s += da_lei / r_lei * acqua_anelli(r_lei, level).y;
+	float ruvida = mix(roughness, min(roughness, 0.02), quiete);
 	if (any(isnan(s)) || any(isinf(s))) {
 		s = vec2(0.0);
 	}
@@ -366,15 +388,15 @@ void fragment() {
 		}
 
 		float n_dot_v = clamp(dot(n_world, -vdir), 0.0, 1.0);
-		float fres = water_env_fresnel(roughness, n_dot_v);
+		float fres = water_env_fresnel(ruvida, n_dot_v);
 		float kt = 1.0 - fres;
 
 		// --- riflessi ---
 		vec3 rdir_w = reflect(vdir, n_world);
 		rdir_w.y = abs(rdir_w.y);
-		vec3 refl = env_lookup(wp, rdir_w, roughness);
+		vec3 refl = env_lookup(wp, rdir_w, ruvida);
 		// le scie si allungano di piu' guardando l'acqua di taglio
-		float stretch = reflection_stretch * mix(0.35, 1.0, 1.0 - n_dot_v);
+		float stretch = reflection_stretch * mix(0.35, 1.0, 1.0 - n_dot_v) * (1.0 - quiete);
 		if (reflection_mode == 2) {
 			vec2 puv = vec2(1.0 - SCREEN_UV.x, SCREEN_UV.y);
 			vec2 dist = vec2(-s.x, s.y) * far_fade * planar_distortion;
@@ -395,7 +417,7 @@ void fragment() {
 			refl = acc / wsum;
 		} else if (reflection_mode == 1) {
 			vec3 rdir_v = normalize((VIEW_MATRIX * vec4(rdir_w, 0.0)).xyz);
-			vec4 ssr = trace_ssr(VERTEX, rdir_v, PROJECTION_MATRIX, INV_PROJECTION_MATRIX, INV_VIEW_MATRIX, level - 0.03, roughness, stretch);
+			vec4 ssr = trace_ssr(VERTEX, rdir_v, PROJECTION_MATRIX, INV_PROJECTION_MATRIX, INV_VIEW_MATRIX, level - 0.03, ruvida, stretch);
 			refl = mix(refl, ssr.rgb, ssr.a);
 		}
 
@@ -431,7 +453,7 @@ void fragment() {
 		ALBEDO = mix(inscatter * kt, mix(scum_color, foam_color, foam / max(cover, 1e-4)), cover);
 		EMISSION = (refr * tr + scatter_color * scatter_ambient * (vec3(1.0) - tr) + glow) * kt * (1.0 - cover * 0.85);
 		RADIANCE = vec4(refl * reflection_strength, 1.0);
-		ROUGHNESS = mix(roughness, 0.75, cover);
+		ROUGHNESS = mix(ruvida, 0.75, cover);
 		SPECULAR = mix(0.354, 0.3, cover);
 		METALLIC = 0.0;
 		// attenua il bordo duro dove la superficie taglia pareti e pavimento

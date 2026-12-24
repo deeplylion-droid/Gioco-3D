@@ -11,6 +11,8 @@ uniform float rifrazione = 0.05;
 uniform float turbolenza = 1.0;
 // Quanto è bianco già all'uscita (0 = trasparente lucido, 1 = tutto schiuma).
 uniform float bianco_base : hint_range(0.0, 1.0) = 0.12;
+// La luce propria dell'acqua: 0,06 la chiara (al buio si legge appena), 1,2 quella di lei.
+uniform float bagliore = 0.0;
 uniform float opacita : hint_range(0.0, 1.0) = 0.9;
 
 float hash(vec2 p) {
@@ -28,30 +30,37 @@ float noise(vec2 p) {
 void fragment() {
 	float x = UV.x * 2.0 - 1.0;
 	float l = UV.y;   // scorre con l'acqua (nascita del pezzetto)
-	// Turbolenza: la superficie del getto si increspa e ondeggia.
-	float t1 = noise(vec2(x * 2.0 + 7.0, l * 1.3 + TIME * 0.7));
-	float t2 = noise(vec2(x * 5.0 - 3.0, l * 4.1 - TIME * 1.3));
-	float turb = (t1 * 0.6 + t2 * 0.4 - 0.5) * turbolenza;
-	float xr = clamp(x + turb * 0.35, -1.0, 1.0);
-	vec3 side = normalize(TANGENT);
-	vec3 n = normalize(side * xr + VIEW * sqrt(max(1.0 - xr * xr, 0.0)) + side * turb * 0.4);
-	NORMAL = n;
-	float fres = pow(1.0 - clamp(dot(n, VIEW), 0.0, 1.0), 3.0);
-	// Dove si sfalda: schiuma bianca a chiazze.
 	float vis = COLOR.a;
 	float rotto = clamp(1.0 - vis, 0.0, 1.0);
-	float chiazze = noise(vec2(x * 3.0, l * 6.0)) * 0.6 + noise(vec2(x * 9.0 + 4.0, l * 17.0)) * 0.4;
-	float schiuma = clamp(smoothstep(0.6, 0.9, chiazze + rotto * 0.9 + bianco_base) + fres * 0.08, 0.0, 1.0);
-	// Il centro rifrange lo sfondo (come un cilindro d'acqua), i bordi lo riflettono.
-	vec2 off = (n.xy) * rifrazione * (1.0 - abs(xr));
-	vec3 dietro = texture(schermo, SCREEN_UV + off).rgb;
-	ALBEDO = mix(colore.rgb * 0.18, vec3(0.88, 0.93, 0.97), schiuma);
-	EMISSION = dietro * colore.rgb * (1.0 - schiuma) * 0.9;
-	ROUGHNESS = mix(0.02, 0.45, schiuma);
+	// Fili: tante vene sottili e lunghe che corrono col getto e si intrecciano piano, a due grane.
+	float storto = (noise(vec2(l * 0.8, 3.0)) - 0.5) * 0.7 + (noise(vec2(l * 2.7, 11.0)) - 0.5) * 0.3 * turbolenza;
+	float f1 = noise(vec2(x * 5.0 + storto * 3.0, l * 0.55));
+	float f2 = noise(vec2(x * 13.0 - storto * 5.0 + 9.0, l * 1.4));
+	float f3 = noise(vec2(x * 29.0 + 4.0, l * 3.6));
+	float vene = f1 * 0.45 + f2 * 0.35 + f3 * 0.2;
+	float turb = (vene - 0.5) * 2.0 * turbolenza;
+	float xr = clamp(x + storto * 0.12, -1.0, 1.0);
+	vec3 side = normalize(TANGENT);
+	vec3 n = normalize(side * (xr + turb * 0.75) + VIEW * sqrt(max(1.0 - xr * xr, 0.03)));
+	NORMAL = n;
+	float fres = pow(1.0 - clamp(dot(n, VIEW), 0.0, 1.0), 3.0);
+	// Il bordo non e' una riga: i fili di fuori si staccano, sempre di piu' lontano dalla lancia.
+	float frangia = (f2 * 0.6 + f3 * 0.4 - 0.5) * (0.35 + 1.1 * rotto);
+	float bordo = 1.0 - smoothstep(0.62, 0.95, abs(x) + frangia);
+	// Il cuore e' pieno e bianco d'aria; ai lati si vede attraverso.
+	float cuore = exp(-x * x * 5.0);
+	float schiuma = clamp(smoothstep(0.56, 0.78, vene + rotto * 0.45 + bianco_base + cuore * 0.1), 0.0, 1.0);
+	vec2 off = n.xy * rifrazione * (1.0 - abs(xr));
+	vec3 dietro = textureLod(schermo, SCREEN_UV + off, 1.5 * schiuma).rgb;
+	ALBEDO = mix(colore.rgb * 0.12, colore.rgb * 0.35 + vec3(0.5), schiuma);
+	vec3 intorno = textureLod(schermo, SCREEN_UV, 5.5).rgb;
+	EMISSION = (dietro * mix(1.0, 0.3, schiuma) + intorno * (1.6 * schiuma + 1.2 * fres + 0.4 * cuore)) * colore.rgb;
+	EMISSION += colore.rgb * bagliore * (0.3 + 0.7 * fres + 0.9 * schiuma + 0.5 * cuore);
+	ROUGHNESS = mix(0.03, 0.35, schiuma);
 	SPECULAR = 1.0;
 	METALLIC = 0.0;
-	// Erosione alla fine del volo e alle estremità.
-	float erosione = smoothstep(0.0, 0.2, chiazze - rotto * 1.05 + 0.1);
-	float bordo = smoothstep(1.0, 0.8, abs(x));
-	ALPHA = clamp(mix(opacita, 1.0, fres) * bordo * erosione * min(vis * 3.0, 1.0), 0.0, 1.0);
+	BACKLIGHT = colore.rgb * 0.4 * schiuma;
+	// Lontano si apre in fili separati, non sbiadisce tutto insieme.
+	float erosione = smoothstep(rotto * 0.75 - 0.12, rotto * 0.75 + 0.16, vene + cuore * 0.15);
+	ALPHA = clamp(mix(0.45, 1.0, max(fres, schiuma)) * opacita * bordo * erosione * min(vis * 3.0, 1.0), 0.0, 1.0);
 }

@@ -444,6 +444,8 @@ func _passi() -> Array:
 	out.append(_nebbia_viola)
 	for i in bambini_finale.size():
 		out.append(_bambino_finale.bind(i))
+	# le cose delle altre squadre (innesti/LEGGIMI.md)
+	out.append_array(Innesti.passi(self, &"tunnel"))
 	return out
 
 
@@ -2161,8 +2163,8 @@ enum Lei { VIA, SALE, INSEGUE, RESPINTA, PRESA, CARICA, SCATTO }
 ## I checkpoint lungo la strada (m): all'ingresso e poi lungo il tunnel. Si riparte col serbatoio pieno e lei a
 ## [member distanza_max] metri.
 @export var checkpoint_s := PackedFloat32Array([6.0, 160.0, 300.0, 445.0])
-## Il primo ordine dei checkpoint del tunnel (dopo quelli dell'inseguimento, che partono da 40).
-@export var ordine_base := 60
+## Il primo ordine dei checkpoint del tunnel (dopo quelli dell'inseguimento, che partono da 400).
+@export var ordine_base := 600
 ## Appena parte (riemersa dalla presa, a pochi metri dalla porta), se il giocatore è più vicino di
 ## [member distanza_min] lei resta lì a mordere per questi secondi: il tempo di voltarsi e correre.
 @export var vantaggio := 2.5
@@ -2242,6 +2244,7 @@ static func risorse() -> Array:
 	out.append(CampioniTunnel.FILE)
 	# (il disegno del finale, DZ: caricato nel thread con il resto)
 	out.append(DISEGNO_FINALE)
+	out.append_array(Innesti.risorse(&"tunnel"))
 	return out.filter(func(p): return ResourceLoader.exists(p))
 
 
@@ -2265,7 +2268,7 @@ func _checkpoint() -> void:
 	for s in checkpoint_s:
 		var a := Checkpoint.new()
 		a.name = "Checkpoint_%d" % int(s)
-		a.order = ordine_base + i
+		a.order = ordine_base + i * Checkpoint.PASSO
 		var forma := CollisionShape3D.new()
 		var box := BoxShape3D.new()
 		box.size = Vector3(muro * 2.0, 2.4, 2.0)

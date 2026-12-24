@@ -511,7 +511,7 @@ func _crea_gi(stanza: Node3D) -> void:
 	gi.set_meta(&"stanza", stanza)
 	var percorso := cartella_gi.path_join(String(stanza.name) + ".res")
 	if ResourceLoader.exists(percorso):
-		gi.data = load(percorso)
+		DatiGI.metti(gi, percorso)
 
 
 ## Cuoce il GI di ogni stanza e lo salva in [member cartella_gi]. Le emissioni si spengono

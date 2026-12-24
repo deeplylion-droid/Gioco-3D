@@ -76,12 +76,16 @@ func _run() -> void:
 	await _aspetta(1.0)
 	_ok("ferma, resta com'è", is_equal_approx(r, t.respiro))
 	t.ferma(false)
-	t.vicina = 1.0
+	Nave.attiva = true
+	Nave.imposta_forza(1.0, 0.0)
+	await _aspetta(1.0)
+	Nave._prossimo = 1.0
 	t.automatica = true
 	quando[1] = 0
 	await _aspetta(60.0)
 	_ok("vicina: un lampo ogni 7 s (%d in un minuto)" % quando[1], quando[1] >= 6 and quando[1] <= 11)
 	t.automatica = false
+	Nave.attiva = false
 
 	print("Il lumino")
 	var pavimento := StaticBody3D.new()

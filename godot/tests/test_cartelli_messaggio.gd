@@ -31,6 +31,9 @@ func check(cond: bool, what: String, extra: Variant = null) -> void:
 
 
 func _run() -> void:
+	# (i cartelli e i messaggi della 0.6.1 ci sono ancora, con «Aiuti: tutti» e «Mirino: sempre»)
+	Preferenze.imposta(&"aiuti", 2)
+	Preferenze.imposta(&"mirino", 2)
 	for forma in FORME:
 		var vp := SubViewport.new()
 		vp.size = FORME[forma]
