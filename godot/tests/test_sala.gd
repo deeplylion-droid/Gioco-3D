@@ -253,7 +253,7 @@ func _run() -> void:
 	p.water_pack.set_tank_amount(20.0)
 	p.teleport(Vector3(0.6, -1.95, 1.0), PI, 0.0)
 	await _frames(10)
-	p.look_at_point(hatch_button.global_position + Vector3(0, 0.4, 0))
+	p.look_at_point(hatch_button.global_position)
 	await _hold(&"spray", 50)
 	check(not hatch_button.powered, "il getto sul pulsante spento non apre niente")
 	# Dal bordo est della vasca: l'acqua sparata dentro la vasca (sulla spiaggia) ci ritorna.
@@ -323,7 +323,7 @@ func _run() -> void:
 	await _hold(&"spray", 60)
 	await _frames(30)
 	check(puddle.fill <= 0.0001, "l'acqua sparata nella piscina vuota scola via (fill %.4f)" % puddle.fill)
-	p.look_at_point(hatch_button.global_position + Vector3(0, 0.4, 0))
+	p.look_at_point(hatch_button.global_position)
 	await _frames(3)
 	await _hold(&"spray", 60)
 	if not hatch_button.powered:
