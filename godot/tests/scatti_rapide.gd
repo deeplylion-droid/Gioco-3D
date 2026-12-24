@@ -14,8 +14,8 @@ const VISTE := {   # occhio, mira, quota del sole, campo
 	"tra_3": [Vector3(21.6, 1.4, -3.6), Vector3(26.0, -1.2, -2.0), 3.2, 3.0], "tra_4": [Vector3(21.6, 1.4, -3.6), Vector3(24.8, -1.0, -2.4), 3.2, 1.5], "tra_5": [Vector3.ZERO, Vector3.ZERO, 3.2, 3.2],
 	"fen": [Vector3(32.1, 2.6, 9.4), Vector3(38.9, -0.9, 11.2), 1.3, 0.0], "agn": [Vector3(31.0, 1.1, -0.3), Vector3(40.8, 0.2, 7.0), 1.8, 0.0],
 	"not_0": [Vector3(24.0, -0.8, 25.6), Vector3(17.0, 0.4, 19.0), 0.1, 0.35], "not_1": [Vector3(24.0, -0.8, 25.6), Vector3(17.0, 0.4, 19.0), 0.1, 5.1], "not_2": [Vector3(17.4, -1.4, 25.2), Vector3(26.0, -1.6, 26.6), 0.1, 7.6],
-	"giro_2": [Vector3.ZERO, Vector3.ZERO, 0.0, 2.4], "giro_7": [Vector3.ZERO, Vector3.ZERO, 0.0, 8.0], "giro_12": [Vector3.ZERO, Vector3.ZERO, 0.0, 16.35], "giro_14": [Vector3.ZERO, Vector3.ZERO, 0.0, 17.7], "giro_15": [Vector3.ZERO, Vector3.ZERO, 0.0, 18.85],
-	"giro_19": [Vector3.ZERO, Vector3.ZERO, 0.0, 22.0], "giro_30": [Vector3.ZERO, Vector3.ZERO, 0.0, 33.4], "balcone": [Vector3(4.6, 5.2, -3.2), Vector3(22.0, 0.0, 6.0), 0.0, 60.0],
+	"giro_2": [Vector3.ZERO, Vector3.ZERO, 0.0, 2.4], "giro_7": [Vector3.ZERO, Vector3.ZERO, 0.0, 8.0], "giro_12": [Vector3.ZERO, Vector3.ZERO, 0.0, 16.9], "giro_14": [Vector3.ZERO, Vector3.ZERO, 0.0, 18.2], "giro_15": [Vector3.ZERO, Vector3.ZERO, 0.0, 19.35],
+	"giro_19": [Vector3.ZERO, Vector3.ZERO, 0.0, 22.5], "giro_30": [Vector3.ZERO, Vector3.ZERO, 0.0, 34.0], "balcone": [Vector3(4.6, 5.2, -3.2), Vector3(22.0, 0.0, 6.0), 0.0, 60.0],
 	"alto": [Vector3(2.0, 24.0, 34.0), Vector3(23.0, -2.0, 9.0), 4.2, 70.0],
 }
 
@@ -94,12 +94,12 @@ func _run() -> void:
 				z.fenicotteri.a_braccio(v[0], 0.0)
 			if n.begins_with("giro"):
 				g.metti(v[3])
-				z.guscio.accendi_lucine(1.0 if v[3] > 21.1 and v[3] < 27.4 else 0.0)
+				z.guscio.accendi_lucine(1.0 if v[3] > 21.6 and v[3] < 27.9 else 0.0)
 				var e := g.posto() + Vector3.UP * 1.6
 				var m := g.gommone.global_transform * Vector3(0, 0.95, 2.2)
-				if v[3] > 21.1 or v[3] < 3.0:
+				if v[3] > 21.6 or v[3] < 3.0:
 					m = e + (g.gommone.global_basis * Vector3(0, -0.12, 1.0))
-				if v[3] > 27.4:
+				if v[3] > 27.9:
 					m = g.gommone.global_transform * Vector3(1.2, 0.7, 1.5)
 				cam.look_at_from_position(e, m)
 			if n.begins_with("lez"):

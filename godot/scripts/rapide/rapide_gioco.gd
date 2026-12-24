@@ -16,7 +16,7 @@ const TAPPE := [
 	[&"gola", Vector3(35.8, -0.9, 17.4), 1.7, 0.6], [&"gomito", Vector3(31.0, -1.8, 24.2), 1.7, 0.1], [&"fondo", Vector3(21.6, -2.7, 27.0), 1.8, 0.1]]
 ## Le ripartenze: [ordine, dove si riparte (R), verso dove si guarda, quanto è grande l'area]. Ordini 81-87 (col ×10 del regista).
 const RIPARTENZE := [
-	[81, Vector3(0.8, 0, 0), Vector3(3, 0, 0), Vector3(1.2, 2.4, 2.0)], [82, Vector3(8.4, 0.6, 2.6), Vector3(20, 0, -1), Vector3(3.0, 2.4, 4.0)],
+	[81, Vector3(1.5, 0, 0), Vector3(3, 0, 1), Vector3(1.6, 2.4, 2.0)], [82, Vector3(8.4, 0.6, 2.6), Vector3(20, 0, -1), Vector3(3.0, 2.4, 4.0)],
 	[83, Vector3(21.6, -0.2, -3.6), Vector3(31, 0, 0), Vector3(1.8, 2.0, 1.8)], [84, Vector3(31.4, -0.5, -0.1), Vector3(41, 0, 8), Vector3(2.6, 2.0, 2.6)],
 	[85, Vector3(35.8, -0.9, 17.2), Vector3(31, -1, 24), Vector3(2.6, 2.4, 2.0)], [86, Vector3(22.4, -2.6, 27.0), Vector3(17, -2, 25), Vector3(1.6, 2.4, 2.4)],
 	[87, Vector3(4.0, 3.62, -8.6), Vector3(0.5, 3.6, -7), Vector3(4.0, 2.4, 3.0)]]

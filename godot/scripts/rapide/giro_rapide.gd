@@ -18,11 +18,11 @@ const CRATERE := 4.4
 const ONDA := 5.2
 const VELOCITA_ONDA := 5.5
 ## Il giro (s): vedi _tabella.
-const TOCCA := 14.6
-const SPINTA := 20.0
-const SALTO := 24.6
-const GALLEGGIA := 27.6
-const SU := 46.6
+const TOCCA := 15.1
+const SPINTA := 20.5
+const SALTO := 25.1
+const GALLEGGIA := 28.1
+const SU := 47.1
 
 var zona: RapideGioco
 var gommone: GommoneRapide
@@ -91,7 +91,7 @@ func prepara(z: RapideGioco) -> void:
 	luce_bocca.set_meta(&"risveglio_ignora", true)
 	add_child(luce_bocca)
 	_m_cintura = StandardMaterial3D.new()
-	_m_cintura.albedo_color = Color(0.62, 0.16, 0.03)
+	_m_cintura.albedo_color = Color(0.90, 0.30, 0.05)
 	_m_cintura.roughness = 0.8
 	_m_cintura.cull_mode = BaseMaterial3D.CULL_DISABLED
 	for i in 3:
