@@ -1,0 +1,65 @@
+# L'importazione del progetto già fatta, da scaricare: su una macchina nuova l'importazione dura quasi un'ora, e le
+# squadre della «build di stupore» sono più di venti. Qui la fa GitHub una volta sola e la mette in un artifact;
+# tools/importazione_pronta.sh la scarica e la estrae, poi Godot controlla solo le differenze.
+# Gira solo sui branch lavoro/importazione*, che non contengono gli altri workflow.
+name: Importazione pronta
+
+on:
+  push:
+    branches: ["lavoro/importazione*"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: importazione-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  GODOT_VERSION: "4.7.2"
+  GODOT_BIN_DIR: /home/runner/godot-bin
+
+jobs:
+  importa:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Cache di Godot e dei template
+        uses: actions/cache@v4
+        with:
+          path: |
+            /home/runner/godot-bin
+            ~/.local/share/godot/export_templates
+          key: godot-${{ env.GODOT_VERSION }}-templates-v1
+
+      - name: Scarica Godot e i template
+        run: |
+          bash tools/godot_ci_setup.sh
+          echo "$GODOT_BIN_DIR" >> "$GITHUB_PATH"
+
+      - name: Spazio sul disco
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /usr/local/.ghcup /opt/hostedtoolcache/CodeQL || true
+          df -h / | tail -1
+
+      - name: Importa il progetto
+        run: time bash tools/godot_importa.sh godot
+
+      - name: Pacchetto (tutto quello che l'importazione ha creato o cambiato)
+        run: |
+          cd godot
+          git ls-files -o -m -z . > /tmp/lista.txt
+          tr '\0' '\n' < /tmp/lista.txt | awk -F/ '{print $1"/"$2}' | sort | uniq -c | sort -rn | head -20
+          mkdir -p /tmp/pacchetto
+          tar --null -T /tmp/lista.txt -cf - | zstd -6 -T0 -q -o /tmp/pacchetto/importazione.tar.zst
+          git rev-parse HEAD > /tmp/pacchetto/commit.txt
+          du -sh .godot; ls -la /tmp/pacchetto
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: importazione-pronta
+          path: /tmp/pacchetto
+          compression-level: 0
+          retention-days: 30
