@@ -39,5 +39,5 @@ Controlli sulla candidata aa45fca988f757a54b05b2f874d9d8023f078c6e (lavoro/candi
 
 Note della Release in docs/release/v0.6.1.md.
 
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01Ub9Z8mJaiFbdfRfYi8QhGz
