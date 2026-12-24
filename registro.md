@@ -976,3 +976,4 @@ Alla ripartenza, nell'ordine:
 - (16:05 UTC) Compito 6 CHIUSO: Build 51073355340 (lavoro/correzione-water-time 86e8b999, involucro leggero) VERDE (13:46 → 15:51), verificata con l'API e nel log: 164 success, 1 skipped; passo 7 «godot = /home/runner/godot-involucro/godot», «RISULTATO: involucro ok» (9 prove); passo 158 «146, sopra 5 ms: 0»; nessun rilancio del crash noto. Il ramo entra con la prossima build (non in main da solo). Questionario dell'allungamento ancora senza risposte alle 16:04.
 - (19:40 UTC) Controllo delle 19:40: questionario ancora vuoto. Niente solleciti oggi; controllo domattina alle 08:40 UTC (un solo promemoria se ancora vuoto).
 - (23 dic 08:41 UTC) Controllo del mattino: questionario ancora vuoto. Dato all'utente il solo promemoria previsto; controlli silenziosi ogni mattina fino al 26, poi si aspetta che scriva lui.
+- (24 dic 08:40 UTC) Controllo silenzioso: questionario vuoto. Nessun messaggio all'utente; prossimo controllo il 25.
