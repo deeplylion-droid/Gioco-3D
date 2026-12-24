@@ -140,7 +140,7 @@ const CORDA_LASCO := 0.012
 ## della 0.6.1. I bordi stanno sulla griglia delle sezioni (mezzi metri), così le sezioni non cambiano.
 static var vetrate: Array = [[33.5, 64.5], [168.5, 200.5], [222.5, 239.5], [393.5, 467.5], [486.5, 506.5]]
 ## I tratti di muro che restano pieni dentro una vetrata, dove c'è appeso qualcosa: [da s, a s, lato].
-static var vetrate_piene: Array = [[188.5, 191.5, 1.0], [487.5, 490.5, 1.0]]
+static var vetrate_piene: Array = [[188.5, 191.5, 1.0], [492.5, 495.5, 1.0]]
 ## Quanto è alto il parapetto pieno sotto il vetro (m).
 const PARAPETTO := 0.8
 ## La fessura di vetro nella galleria bassa dell'abisso: da che altezza a che altezza (m).

@@ -31,7 +31,7 @@ const RETE_ALTA := 0.9
 ## Le bitte dell'approdo sul bordo delle banchine (s, lato): basse, sotto i 35 cm.
 const BITTE := [[497.0, -1.0], [503.0, 1.0], [517.0, -1.0], [524.0, 1.0]]
 ## I cartelli a disegni (il portello col volantino e la freccia), a bandiera sui muri, girati verso chi arriva.
-const CARTELLI := [[489.0, 1.0], [521.0, -1.0]]
+const CARTELLI := [[494.0, 1.0], [521.0, -1.0]]
 ## I fanali d'approdo: rosso a sinistra, verde a destra, dove l'approdo si apre sul portello.
 const FANALI_S := 531.0
 ## Il salvagente fosforescente al muro destro.
