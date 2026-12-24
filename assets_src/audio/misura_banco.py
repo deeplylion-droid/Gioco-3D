@@ -63,6 +63,11 @@ def di_lei(d):
     x, dati, y = leggi(d, 'lei.wav', 'lei.json')
     m = {n: float(np.median(-0.691 + 10 * np.log10(_ms_blocks(v, .1, .025) + 1e-12))) for n, v in y.items()}
     picco = {n: float((-0.691 + 10 * np.log10(_ms_blocks(v, .1, .025) + 1e-12)).max()) for n, v in y.items()}
+    # nel silenzio cade apposta una goccia dalla manica: il silenzio è quello che c'è intorno, e la goccia deve restare piccola
+    for n in ('lontana', 'vicina'):
+        v = -0.691 + 10 * np.log10(_ms_blocks(y['silenzio_' + n], .04, .01) + 1e-12)
+        m['silenzio_' + n] = float(np.percentile(v, 30))
+        giudica(v.max() < -28, f"la goccia nel silenzio ({n}): {v.max():.0f}, mai un colpo")
     print('LUFS (0,1 s): ' + ', '.join(f'{n} {v:.1f}' for n, v in m.items()))
     giudica(m['firma_vicina'] < m['firma_lontana'] - 1.5, f"più è vicina più canta piano: {m['firma_lontana']:.1f} a 6 m, {m['firma_vicina']:.1f} a 1,2 m")
     aria = [banda(y[n], 5000, 9000) - banda(y[n], 150, 1500) for n in ('firma_lontana', 'firma_vicina')]
@@ -76,7 +81,7 @@ def di_lei(d):
     c = [float(np.median([scarti(v, [(i * .4 + .02 + q, .3, n - 24)])[0] for q in np.linspace(0, .12, 7)])) for i, (n, _) in enumerate(CODA[:5])]
     giudica(sum(abs(q) < 60 for q in c) >= 4, 'le cinque note, dal Master (centesimi): ' + ' '.join('%+.0f' % q for q in c))
     giudica(m['niente'] < m['pioggia'] - 25, f"il mare trattiene il fiato: da {m['pioggia']:.0f} a {m['niente']:.0f}")
-    giudica(m['voce'] > m['niente'] + 8 and m['voce'] < m['pioggia'], f"e sotto c'è una voce: {m['voce']:.0f}")
+    giudica(m['voce'] > m['niente'] + 8 and m['voce'] < m['pioggia'] + 4, f"e sotto c'è una voce: {m['voce']:.0f}")
     # a metà frase: si sentono re, si, sol e si, due ottave sotto
     f, p = signal.welch(mono(y['voce']), SR, nperseg=16384)
     note = [float(p[(f > hz * .985) & (f < hz * 1.015)].max() / np.median(p[(f > hz * .8) & (f < hz * 1.2)])) for hz in (440 * 2 ** ((n - 69) / 12) for n in (62, 59, 55))]

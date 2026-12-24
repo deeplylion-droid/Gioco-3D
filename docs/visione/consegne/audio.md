@@ -39,10 +39,12 @@ I numeri del «prima» sono quelli del reparto, sulla 0.6.1.
 - Il documento chiedeva scatole e varchi scritti a mano: li ho sostituiti con raggi e col nome del pavimento. Nessuna zona nuova deve mettere niente, solo una riga in `stanze.json`.
 
 ## File comuni toccati
-`build.yml` (sei passi), `lingue/testi.csv` (cinque righe), `tests/test_audio.gd`, `test_regista_api.gd`, `test_canto_prima.gd`, `test_inseguimento_suoni.gd`,
+`tools/ci/elenco/audio.toml` (i test nuovi), `lingue/testi.csv` (cinque righe), `tests/test_audio.gd`, `test_regista_api.gd`, `test_canto_prima.gd`, `test_inseguimento_suoni.gd`,
 `tools/setup_ambiente.sh` (soundfile), `scenes/risalita/risorse_stanze.json` (due nomi).
 
 ## Che cosa manca, detto chiaro
+- Ultimo treno: ci sono i suoni della partitura del finale e il canto lontano a 89,7 sul rollio. La ninna nanna della morte (`ninna_nanna`, del
+  regista) non è ancora agganciata al rollio, lo scivolo della torre e il mare fuori dal tunnel restano com'erano.
 - **Nessuno l'ha ascoltato.** Le misure dicono che i suoni sono puliti, intonati e al loro posto; se fanno paura lo dicono solo delle orecchie. I più a rischio: il
   sussurro all'orecchio, il respiro del giocatore, le risatine, le voci dei bambini.
 - I copioni (`copioni.json`) sono scritti e provati, ma ognuno parte solo quando la squadra della scena chiama `Audio.copione(...)`.
