@@ -6,13 +6,13 @@ Base: 0.6.1 e `lavoro/stupore`. Percorsi relativi a `godot/`. **M** = misurato s
 
 1. **La sua luce non entra nell'acqua.** `scripts/creature/acqua_di_lei.gd:1035` crea una `OmniLight3D` qualsiasi; `register_underwater_light()` esiste (`addons/acqua/scripts/water_manager.gd:198`) e non lo chiama nessuno. Al banco lo stesso codice dà piastrelle rosa e acqua nera (P). Il segnale più importante del gioco si vede dappertutto tranne che nell'acqua.
 2. **L'acqua di oggi trattiene sempre il fiato.** Una lampada rossa riflessa resta una lampada: 4 pezzi, l'86% della luce in uno solo (P). L'acqua vera la fa in venti pezzi. È il dettaglio che fa dire «videogioco», ed è il posto dove nascondere il segnale migliore che abbiamo.
-3. **Tre metri di creatura escono dall'acqua e non la bagnano.** All'uscita e al ritorno (`acqua_di_lei.gd:785`, `:806`, `:884`) ci sono solo suoni: nessun anello, nessuna schiuma, nessuna goccia. `WaterFloater` (scie, schizzi, galleggiamento) è scritto e non lo usa nessuno: né lei, né lo squalo, né i bambini, né tu.
+3. **Esce dall'acqua e non la bagna.** All'uscita e al ritorno (`acqua_di_lei.gd:785`, `:806`, `:884`) ci sono solo suoni: nessun anello, nessuna schiuma, nessuna goccia. `WaterFloater` (scie, schizzi, galleggiamento) è scritto e non lo usa nessuno: né lei, né lo squalo, né i bambini, né tu.
 4. **È nera.** Stessa vasca, stesso stile: prova di ottobre mediana 40, oggi 4, con l'81% dei pixel sotto 8 (M, `sala_accesa_02` g011_n). Piscina 6-7 (g009_o). Canale del tunnel fra 2 e 6: sembra asfalto bagnato (g018_e).
 5. **Sono sei acque diverse:** `water_surface` (vasche), `water_flow` (fiume, tunnel, scivoli), `water_inseguimento` (torre), `water_murky` (condotte, menu), `acqua_acquario` (pannelli luminosi), tre veli scuri sull'oblò (`oblo_lei.gd:436`: lei sembra appesa in aria, `lei_oblo.jpg`). Solo la prima rifrange, assorbe e riflette. In `water_flow.gdshader:96` il riflesso è un numero fisso, 0,02: 552 m di tunnel non riflettono niente.
 6. **Si muove come carta da parati.** Due normali che scorrono. Le caustiche nascono da 48 onde vere, il pelo da altre due: la luce che vedi non la disegnano le onde che vedi. L'unica onda lunga del progetto sta nello spot (`shaders/spot/acqua_onde_spot.gdshader:294`); la piscina a onde non ne ha.
 7. **I muri non sanno di avere l'acqua davanti.** Fuori dall'acqua niente vene di luce (`water_receiver.gdshaderinc:99`). Eppure tutti i muri e i soffitti della sala hanno già `wet_surface` (`sala_principale.tscn:268`): manca solo la luce.
 8. **Riflette lampade spente.** La cubemap si scatta al caricamento (`water_body.gd:474`) e mai dopo il blackout. La tabella tiene le prime 12 masse registrate, non le 12 vicine (`water_manager.gd:158`). Le pozzanghere senza SSR sono buchi neri (`reflected_light_source = 1` in `ambiente_sala.tres`, `ambiente_interni.tres`).
-9. **Il bagnato è uno stampino, il getto è fatto di palline.** 80 decal che sbiadiscono insieme in 33 s (`getto_potente.gd:502`), niente che coli; 1.870 particelle e nessun corpo d'acqua.
+9. **Il bagnato è uno stampino, il getto è fatto di palline.** 80 decal che sbiadiscono insieme in 33 s (`addons/grafica/getto_potente.gd:502`), niente che coli; 1.870 particelle fra spruzzo e impatto e nessun corpo d'acqua.
 10. **Sotto il pelo non c'è un sotto:** nessuna lama di luce, nessuna finestra tonda sul mondo di sopra, un pelo senza spessore.
 
 **Da tenere:** l'ottica di `water_surface` (è buona: va data a tutti), la simulazione delle increspature, i pigmenti di `WaterMix`, `SchizzoTuffo`, il risucchio, le onde dello spot.
@@ -23,7 +23,7 @@ Base: 0.6.1 e `lavoro/stupore`. Percorsi relativi a `godot/`. **M** = misurato s
 > Finché sono a pezzi, l'acqua è solo acqua. Quando ne vedi una intera, ferma, come in uno specchio, qualcosa là sotto sta trattenendo il fiato. Hai mezzo secondo.
 > I cerchi, qui, non si allargano: si chiudono. La sua acqua, se la versi, si rialza e torna a casa da sola. E lo specchio la mostra mentre esce, quando fuori non c'è ancora nessuno.
 
-**Altrove fa paura l'acqua che si muove. Qui fa paura quella che si ferma.** Una sola acqua dal menu al portello, che dondola con la nave. Il rosa non è una luce dentro l'acqua: è l'acqua che diventa sua. La lingua è una sola e non cambia mai (col regista):
+**Altrove fa paura l'acqua che si muove. Qui fa paura quella che si ferma.** Una sola acqua dal menu al portello, che dondola con la nave. Il rosa non è una luce dentro l'acqua: è l'acqua che diventa sua. Pilastri: li seguo tutti; il 4 lo rovescio, perché il segnale più forte è la quiete. La lingua è una sola e non cambia mai (col regista):
 
 | Cosa guardi | Calma | Lei c'è | Arriva, 3,0 s | Fiato, 0,5 s | Esce |
 |---|---|---|---|---|---|
@@ -34,6 +34,8 @@ Base: 0.6.1 e `lavoro/stupore`. Percorsi relativi a `godot/`. **M** = misurato s
 
 È la tabella di `jilly_mente` 7 e lo «specchio» di `risalita_fiume`, disegnati. Si legge in bianco e nero, al preset basso e senza audio. **Lo squalo è il contrario di lei:** lui rompe l'acqua (gobba di 9-12 cm, schiuma, scia che si apre), lei la stira. Le gocce ferme a mezz'aria no: quelle succedono una volta sola, nel «fiato» di `atmosfera`; questo mezzo secondo è il seme che lo prepara.
 
+**Tre cartoline.** (1) Buio, e sul soffitto una rete di luce verde con dentro una macchia rosa. (2) Il canale del tunnel, mezzo chilometro di lampade rotte. (3) Lei intera e capovolta nello specchio, e sopra l'acqua nessuno.
+
 ## 3. Interventi
 
 ### 3.1 L'acqua trattiene il fiato · M · prima build
@@ -42,7 +44,7 @@ Base: 0.6.1 e `lavoro/stupore`. Percorsi relativi a `godot/`. **M** = misurato s
 ```glsl
 float quiete(vec2 xz){ float d = length(xz - water_lei.xy);            // 1 = specchio
   return clamp(max(water_lei.w * (1.0 - smoothstep(water_lei.z*.45, water_lei.z, d)), water_lei_stato.y), 0., 1.); }
-vec2 anelli(float r){ float k = 9., f = r*k + water_time*7.;           // il + li fa correre verso il centro; x altezza, y pendenza
+vec2 anelli(float r){ float k = 9., f = r*k + sign(water_lei_stato.x)*water_time*7.;  // + si chiudono, - si aprono; x altezza, y pendenza
   float e = abs(water_lei_stato.x) * (1.-water_lei_stato.y) * exp(-r*.55) * smoothstep(.05, .4, r);
   float g = .05 * max(water_lei_stato.x, 0.) * exp(-r*r/.22);          // la gobba
   return vec2(sin(f)*.02*e + g, cos(f)*k*.02*e - g*2.*r/.22); }
@@ -77,8 +79,8 @@ vec2 anelli(float r){ float k = 9., f = r*k + water_time*7.;           // il + l
 
 ### 3.5 La piscina torna a fare le onde · M · prima build
 - **Vivi.** La macchina delle onde è spenta da ieri notte. Eppure, ogni dieci secondi, una cresta sola parte dal muro, attraversa il buio e si rompe sulla spiaggia: un metro di piastrelle che si bagna, coriandoli trascinati indietro, silenzio. È la nave. Dopo un po' cammini contando. Poi, una volta, l'onda arriva prima.
-- **Perché è vero.** Una vasca dondola col suo periodo, `T = 2L/√(g·h)`. La pozza misura 14 × 9,3 m con 0,7 d'acqua: 10,7 e 7,1 secondi. Il rollio di `atmosfera` ha due periodi: 10,7 e 7,3. La piscina è in risonanza con la nave, l'unica a bordo.
-- **Come.** *Onde (P):* `onde_3d.png`, 128×128×64 RGBA (pendenza, altezza, cresta), dalle stesse 48 onde di `caustics_3d.png` (stesso seme 1997). Le caustiche ricalcolate somigliano a quelle dell'addon per 0,974: **l'onda che vedi disegna la luce che vedi**. Due copie ruotate, scala 2,0 m, forza 0,9. *Pendenza:* le sei righe di `atmosfera` 3.4. *Cresta:* `onda_lunga()` dello spot portata in `acqua_ottica`, fase legata a `nave_moto.w`, 12 cm al largo e 20 a riva, 2,6 m/s. La spiaggia ha pendenza 0,15: il bagnasciuga corre 1,1 m su e giù. *Galleggianti:* `get_surface_height()` somma le sei onde maggiori. «Arriva prima» si usa una volta sola (`Nave.sfasa`, regista).
+- **Perché è vero.** Una vasca dondola col suo periodo, `T = 2L/√(g·h)`. La pozza misura 14 × 9,3 m con 0,7 d'acqua: 10,7 e 7,1 secondi. Il rollio di `atmosfera` ha due periodi: 10,7 e 7,3. La piscina è in risonanza con la nave, e nessuno l'ha deciso (la vasca d'arrivo, 6,8, quasi).
+- **Come.** *Onde (P):* `onde_3d.png`, 128×128×64 RGBA (pendenza, altezza, cresta), dalle stesse 48 onde di `caustics_3d.png` (stesso seme 1997). Le caustiche ricalcolate somigliano a quelle dell'addon per 0,974: **l'onda che vedi disegna la luce che vedi**. Due copie ruotate, scala 2,0 m, forza 0,9. *Schiuma:* nasce dalle creste (canale A) e dagli impulsi, muore sciogliendosi in pizzo (`smoothstep(1.-quanta, 1.-quanta+.12, foam)`), e prende la luce della stanza. *Pendenza:* le sei righe di `atmosfera` 3.4. *Cresta:* `onda_lunga()` dello spot portata in `acqua_ottica`, fase legata a `nave_moto.w`, 12 cm al largo e 20 a riva, 2,6 m/s. La spiaggia ha pendenza 0,15: il bagnasciuga corre 1,1 m su e giù. *Galleggianti:* `get_surface_height()` somma le sei onde maggiori. «Arriva prima» si usa una volta sola (`Nave.sfasa`, regista).
 - **Costo** zero sulla scheda: toglie due normali e mette due letture. **Rischio 2:** soglie di gioco sulla quota ferma (`test_enigma_giocattoli`). **Prova** otto fotogrammi in 10,7 s dalla spiaggia. **Tocca** l'acqua quasi ferma della pozza. **Indietro** `onda_altezza = 0`.
 
 ### 3.6 Il verde che si beve la luce · M · prima build
@@ -87,13 +89,13 @@ vec2 anelli(float r){ float k = 9., f = r*k + water_time*7.;           // il + l
 - **Costo** zero. **Rischio 1.** **Prova** g011_n rifatto: P95 da 37 a oltre 60, pixel sotto 8 dall'81% a meno del 50%, almeno due lampade riflesse. **Tocca** i valori degli stili di ottobre, non i nomi; pozze opache e liquido opaco come sono. **Indietro** i `.tres` vecchi in `presets/scartati/`.
 
 ### 3.7 La sua acqua torna a casa · L · prima build (con `meccaniche`)
-- **Vivi.** Vuoti la tanica rosa contro il muro per farti luce. La macchia resta accesa e cola, come tutte. Arriva a terra. E non si asciuga: si raccoglie in fili e si mette in cammino, piano, tutta dalla stessa parte, anche in salita. La segui con gli occhi fino alla vasca in fondo. Sta tornando da lei. A dirle dove sei.
+- **Vivi.** Vuoti la tanica rosa contro il muro per farti luce. La macchia resta accesa e cola, come tutte. Arriva a terra. E non si asciuga: si raccoglie in fili e si mette in cammino, piano, tutta dalla stessa parte, anche quando la nave pende dall'altra. La segui con gli occhi fino alla vasca in fondo. Sta tornando da lei. A dirle dove sei.
 - **Come.** `VolumeBagnato`: 96×40×96 celle da 12,5 cm intorno a te, due `Texture3DRD` da 3 MB, un passo di compute ogni 50 ms. **R, l'acqua chiara:** cola e si asciuga dov'è, in 60-90 s. **G, la sua:** cola, poi a terra si sposta di cella in cella verso lo specchio più vicino, a 0,4 m/s, e brilla finché non ci entra. La bagnano getto, passi, tuffi, lei che gocciola, la riva che si ritira. I muri la leggono con una lettura sola; la soglia è un rumore stirato in verticale, così il bagnato scende in fili e non in blocco. Quando un filo arriva all'acqua, `SensoDiLei` lo sente (quanto, lo decide `meccaniche`): la tua scia è una spia, e intanto ti indica da dove verrà lei.
 - **Costo** 0,1 ms di media, 6 MB; al basso 64×32×64 (S). Toglie 80 decal. **Rischio 3:** la quota del pavimento viene da un raggio sotto il giocatore; su scale e pozzi la sua acqua cola e basta. **Prova** `prova_bagnato.tscn`: colpo, 2, 4 e 8 secondi. **Tocca** le chiazze del getto B: identiche all'impatto, poi colano. **Indietro** `volume_bagnato = false` rimette le decal.
 
 ### 3.8 Il getto è una corda · M · prima build (con `meccaniche`)
 - **Vivi.** Non escono palline: esce una corda di vetro grossa come un polso. A due metri comincia a tremare, a cinque si strozza in perle, a otto è pioggia. Sulle piastrelle apre un piatto d'acqua largo un metro che corre in fuori; sul canotto rimbalza; sulla tela sparisce e la scurisce. Su di lei si piega, e le gira intorno alla faccia come se la conoscesse.
-- **Come.** Sul tubo che c'è, raggio `r = r0*(1 + .45*smoothstep(1.5,5.,s)*sin(s*6.283/(9.*r0) - w*t))` (un filo d'acqua si spezza così, ogni nove raggi), `discard` dove si strozza; rifrazione, ruvidità 0,03, `bagliore` 0,06 chiara e 1,2 sua. `ventaglio.gdshader`: disco 24×6 sulla normale del colpo, strisce che corrono in fuori a 4 m/s, orlo di perle, piega in basso sui muri. Particelle da 1.870 a 520. Il materiale colpito sceglie il ventaglio.
+- **Come.** Sul tubo che c'è, raggio `r = r0*(1 + .45*smoothstep(1.5,5.,s)*sin(s*6.283/(9.*r0) - w*t))` (un filo d'acqua si spezza così, ogni nove raggi), `discard` dove si strozza; rifrazione, ruvidità 0,03, `bagliore` 0,06 chiara e 1,2 sua. `ventaglio.gdshader`: disco 24×6 sulla normale del colpo, strisce che corrono in fuori a 4 m/s, orlo di perle, piega in basso sui muri. Particelle da 1.870 a 520. Il materiale colpito sceglie il ventaglio. *Aspirare:* il pelo si incava di 8 cm (`set_flow` 1) e le lampade riflesse ci cadono dentro a spirale; la chiara sale in una colonna che gira, la sua in un nastro solo, che tira indietro.
 - **Costo** −0,2 ms: meno trasparenze una sull'altra (S). **Rischio 2:** lo stile B è approvato, foglio affiancato a 1, 4, 8 m. **Indietro** `corda = false`.
 
 ### 3.9 Sotto il pelo · L · prima build in quattro posti: menu, caduta, SB1, galleria dello show
@@ -119,11 +121,11 @@ Memoria: +5 MB onde, +6 bagnato, +2 cubemap; −80 decal, −3 shader in uso. Ne
 
 ## 4. L'idea che nessuno si aspetta: nell'acqua succede prima
 
-Sei sul bordo. La vasca è nera, la luce rosa ti arriva sotto. Guardi giù e nell'acqua, capovolta, a un metro dalla tua faccia riflessa, **lei sta già uscendo**: le dita sul bordo, la testa che sale, l'occhio che si apre. Alzi gli occhi. Sul bordo non c'è nessuno. Riabbassi lo sguardo: ti sta guardando. Poi l'acqua si ferma, lo specchio diventa perfetto, e per mezzo secondo la vedi tutta. Poi la realtà la raggiunge.
+Sei sul bordo. La vasca è nera, la luce rosa ti arriva sotto. Guardi giù e nell'acqua, capovolta, proprio sotto di te, **lei sta già uscendo**: le dita, la testa che sale, l'occhio che si apre. Alzi gli occhi. Sopra l'acqua non c'è nessuno. Riabbassi lo sguardo: ti sta guardando. Poi l'acqua si ferma, lo specchio diventa perfetto, e per mezzo secondo la vedi tutta. Poi la realtà la raggiunge.
 
 - **È una legge, non un evento.** L'acqua corre 3,5 secondi avanti. Chi guarda solo avanti ha l'avviso di sempre; chi guarda l'acqua sa anche da che lato e con quale mossa. Il gioco ti insegna a fissare la cosa di cui hai più paura.
 - **L'ultima volta** non sono tre secondi. Prima del portello c'è un'ultima acqua ferma. Guardi giù: i sei bambini sono seduti in cerchio, e il settimo posto non è vuoto. Ci sei tu, seduto. Tu sei in piedi. Hai imparato che nell'acqua succede prima.
-- **Come.** `WaterPlanarReflection` c'è già. Una copia di lei da 20.000 triangoli sul livello 14, che vede solo la camera riflessa (`cull_mask` = quel livello, `transparent_bg`, 960×540), con la clip avanti di 3,5 s e una luce rosa sua (`light_cull_mask` uguale). `water_surface` la mette sopra l'SSR con l'alfa: `mix(riflesso, lei.rgb, lei.a)`. Sotto gli anelli arriva a pezzi, nel fiato si ricompone da sola: la 3.1 è il suo fuoco. Fresnel a 48° riflette il 3%: `avanti_forza` 9. Quando esce, copia e realtà coincidono per tre fotogrammi, poi la copia si spegne. Per l'ultimo riflesso serve il corpo-ombra del giocatore (`mani`), seduto.
+- **Come.** `WaterPlanarReflection` c'è già. Una copia di lei da 20.000 triangoli sul livello 11 (`1 << 10`, libero), che vede solo la camera riflessa (`cull_mask` = quel livello, `transparent_bg`, 960×540; quella del giocatore lo esclude), con la clip avanti di 3,5 s e una luce rosa sua (`light_cull_mask` uguale). `water_surface` la mette sopra l'SSR con l'alfa: `mix(riflesso, lei.rgb, lei.a)`. Sotto gli anelli arriva a pezzi, nel fiato si ricompone da sola: la 3.1 è il suo fuoco. Fresnel a 48° riflette il 3%: `avanti_forza` 9. Quando esce, copia e realtà coincidono per tre fotogrammi, poi la copia si spegne. Per l'ultimo riflesso serve il corpo-ombra del giocatore (`mani`), seduto.
 - **Dove.** Solo acqua scura e ferma, lei intera, tu entro 4 m: rapide, show, sala al buio, tunnel, SB1. Mai nelle pozze opache. La prima volta il regista fa in modo che tu stia guardando giù.
 - **Costo** 0,4 ms per 3,5 secondi; al basso 480×270. **Rischio 3:** se è debole nessuno la vede, se è forte sembra un errore; si tara su un foglio solo. **Prova** `prova_riflesso.tscn`: niente, lei nell'acqua e non sopra, fiato, uscita; test: durante l'avviso nessun pixel suo fuori dallo specchio. **Tocca** i riflessi che «dicono la verità»: la dicono in anticipo. **Indietro** `avanti = false`.
 
