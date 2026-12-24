@@ -59,6 +59,7 @@ var _canto_t := 0.0
 var _rimani := -1.0                # da quanti secondi si sta scrivendo «Rimani»
 var _fps_prima := -1
 var _x := X
+var _aperta_da := 0
 var _torno: Button
 var _scritta_torno: Label
 var _in_diretta := false
@@ -166,6 +167,11 @@ func torno_subito(si: bool) -> void:
 		_torno.grab_focus.call_deferred()
 
 
+## Da quanti secondi si è in pausa.
+func da_quanto_aperta() -> float:
+	return (Time.get_ticks_msec() - _aperta_da) / 1000.0
+
+
 ## «Rimani» è già scritto al posto di «Riprendi».
 func dice_rimani() -> bool:
 	return _rimani >= 1.2
@@ -181,6 +187,7 @@ func voce(quale: StringName) -> Button:
 ## Il gioco è appena andato in pausa. [param avviso]: una riga sopra le voci («Joypad scollegato»).
 func apri(avviso := "") -> void:
 	_aperta = true
+	_aperta_da = Time.get_ticks_msec()
 	_calando = false
 	visible = true
 	_acqua.visible = true

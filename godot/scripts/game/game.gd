@@ -490,8 +490,12 @@ func riprendi() -> void:
 		return
 	if _overlay.dice_rimani():
 		Traguardi.dai(&"rimani")
+	var ferma: float = _overlay.da_quanto_aperta()
 	await _overlay.cala()
 	set_paused(false)
+	if ferma >= PastelloCheRotola.DOPO and GameState.luci == GameState.Luci.BLACKOUT and not Interfaccia.memoria.has("pastello") \
+			and not Regista.lei_comanda() and PastelloCheRotola.rotola(GameState.player):
+		Interfaccia.memoria["pastello"] = true
 
 
 ## Prima di andarsene: da quanto si è salvato, col fuoco su No. Senza niente da perdere non si chiede.

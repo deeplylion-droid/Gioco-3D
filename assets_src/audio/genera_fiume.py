@@ -191,7 +191,8 @@ def lei_ninna(rng, giu):
     pezzo = [n for n in FRASE_A_1_6 if 12 <= n[0] < 16] + FINE_A2
     for k, (b, m, d) in enumerate(pezzo):
         dur = max(0.44, d * 0.86) * (2.0 if k == len(pezzo) - 1 else rng.uniform(.95, 1.08))
-        alza = 100 if k == len(pezzo) - 1 else 0                              # l'ultima nota, mezzo tono sopra
+        # l'ultima nota, mezzo tono sopra (140: il nastro e lo scivolo la tiravano giù a un quarto di tono, e quasi suonava giusta)
+        alza = 140 if k == len(pezzo) - 1 else 0
         note.append((t, dur, hz(m - 19 - giu, rng.normal(-6, 9) + alza), str(rng.choice(['u', 'o', 'u', 'a']))))
         t += dur
     x = norm(voce(rng, note, t + 0.5, scivola=0.2))

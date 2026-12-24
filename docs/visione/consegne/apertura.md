@@ -26,3 +26,14 @@ Tutti in `scripts/apertura/copione_apertura.gd`. La traversata è una funzione d
 
 ## Prove
 `tests/apertura/test_copione.gd`, `test_traversata.gd`; scatti: `scatti_prologo.gd`, `scatti_mano_foto.gd`, `scatti_traversata.gd`.
+
+## Che cosa manca, e che cosa non è verificato
+- **Non fatti, per la 0.8.0**: lo spot nuovo coi semi e la settima sedia, il vetro spento del televisore, le scarpe, il cavo arancione, i sei
+  bambini sul bordo durante la traversata, la bambola che guarda in su prima dell'onda, le tre cose cambiate dopo.
+- Gli scatti della traversata sono della sala montata per parti, prima di passare dal banco di `RegiaLuce` (due schede: mare e lei). Nella sala
+  intera la logica è provata (`test_soglia`), l'aspetto no: va guardato su una scheda vera.
+- Mai misurata su una scheda vera. Il preset basso non ha ancora una versione più leggera.
+- Le orme piccole ci sono ma nello scatto non si leggono: da rinforzare.
+- Il controllo di posizionamento non è stato rilanciato sul contorno e sulle orme (disegni a terra, senza collisione).
+- Su llvmpipe, ridimensionando la finestra durante la traversata, compaiono macchie nere e bianche: causa non trovata, da provare su una scheda vera.
+- Il colpo di camera dell'ultimo morso è 2 cm invece di 3 (`ripresa_risveglio.gd`): col bagnino superava i 5 cm per fotogramma del test.
