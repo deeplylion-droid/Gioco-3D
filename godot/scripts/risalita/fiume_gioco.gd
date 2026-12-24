@@ -199,6 +199,10 @@ func _costruisci() -> void:
 		giostra.casa = self
 		add_child(giostra)
 		await giostra.costruisci(_pausa)
+	# le cose delle altre squadre (innesti/LEGGIMI.md)
+	for passo: Callable in Innesti.passi(self, &"fiume"):
+		await _pausa()
+		passo.call()
 	costruita = true
 
 

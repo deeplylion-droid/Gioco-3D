@@ -14,6 +14,8 @@ global uniform vec4 water_lei;
 // Arrivo -1..1 (sopra zero gli anelli si chiudono su di lei, sotto si aprono), fiato trattenuto 0..1 (tutto lo
 // specchio), quota del suo pelo (m), fase degli anelli (rad).
 global uniform vec4 water_lei_stato;
+// Quanto l'acqua intorno a lei è velata (0..1): da quando c'è a quando torna la calma.
+global uniform float water_lei_velo;
 
 // 1 se quest'acqua (col pelo a questa quota) è la sua: la vasca al piano di sotto non risponde.
 float acqua_sua(float quota) {
@@ -55,6 +57,54 @@ vec2 acqua_anelli(float r, float quota) {
 	float alti = ar >= 0.0 ? 0.026 : 0.05;
 	float g = 0.05 * max(ar, 0.0) * exp(-r * r / 0.22) * acqua_sua(quota);
 	return vec2(sin(f) * alti * e + g, cos(f) * k * alti * e - g * 2.0 * r / 0.22);
+}
+
+// La luce che batte su ogni acqua (rgb) e fin dove rimbalza (m); la mappa dell'acqua più vicina (64 x 64 m intorno a chi
+// guarda, 0 = nessuna).
+global uniform sampler2D water_rimbalzo_tex : filter_nearest, repeat_disable;
+global uniform sampler2D water_mappa_tex : filter_nearest, repeat_disable;
+global uniform vec4 water_mappa_box;
+
+// La luce delle lampade che rimbalza sul pelo e balla sui muri e sui soffitti intorno. Una lettura della mappa dice quale
+// acqua: niente ciclo. Mai sui pavimenti. Quando l'acqua trattiene il fiato le vene si fermano e muoiono.
+vec3 acqua_rimbalzo(vec3 wp, vec3 n) {
+	float su = clamp(1.0 - n.y, 0.0, 1.0);
+	if (water_quality < 1 || water_mappa_box.w < 0.5 || su < 0.3) {
+		return vec3(0.0);
+	}
+	vec2 muv = (wp.xz + n.xz * 0.3 - water_mappa_box.xy) / water_mappa_box.z;
+	if (any(lessThan(muv, vec2(0.0))) || any(greaterThan(muv, vec2(1.0)))) {
+		return vec3(0.0);
+	}
+	int i = int(textureLod(water_mappa_tex, muv, 0.0).r * 255.0 + 0.5) - 1;
+	if (i < 0 || i >= water_body_count) {
+		return vec3(0.0);
+	}
+	vec4 e = texelFetch(water_rimbalzo_tex, ivec2(i, 0), 0);
+	vec4 r = texelFetch(water_bodies_tex, ivec2(i * 4, 0), 0);
+	vec4 a = texelFetch(water_bodies_tex, ivec2(i * 4 + 1, 0), 0);
+	float h = wp.y - a.x;
+	if (h < 0.0) {
+		return vec3(0.0);
+	}
+	float d = length(wp.xz - clamp(wp.xz, r.xy, r.zw));
+	float w = exp(-(h + d * 1.2) / max(e.a, 0.1)) * (1.0 - smoothstep(4.5, 6.5, d));
+	if (w < 0.01) {
+		return vec3(0.0);
+	}
+	// più in alto sul muro = acqua più lontana dal muro (è uno specchio): il disegno non si stira in verticale
+	vec2 q = wp.xz + n.xz * h * 0.8;
+	float scala = max(a.w, 0.05) * (1.0 + h * 0.22);
+	float t = water_time * 0.22;
+	float lod = clamp(0.8 + h * 0.45, 0.0, 3.0);
+	q += (vec2(textureLod(water_noise_tex, q * 0.11 + vec2(t * 0.11, 0.0), 0.0).r,
+			textureLod(water_noise_tex, q * 0.11 + vec2(0.43, 0.71 - t * 0.09), 0.0).r) - 0.5) * 1.6;
+	float chiazze = 0.25 + 1.5 * smoothstep(0.35, 0.75, textureLod(water_noise_tex, q * 0.06 + vec2(0.2, t * 0.05), 0.0).r);
+	float c1 = water_caustics_raw(q / scala, t, lod);
+	float c2 = water_quality < 2 ? 1.0 : water_caustics_raw(mat2(vec2(0.8, -0.6), vec2(0.6, 0.8)) * (q / (scala * 1.37))
+			+ vec2(0.31, 0.77), t * 0.83 + 0.5, lod + 0.5);
+	float v = smoothstep(0.3, 2.6, c1 * mix(1.0, c2, 0.7)) * chiazze;
+	return e.rgb * v * w * su * smoothstep(0.0, 0.12, h) * (1.0 - water_lei_stato.y * acqua_sua(a.x));
 }
 
 // La luce immersa che sta in quella direzione: la distanza (-1 se non ce n'è) e 1 se è quella di lei.
