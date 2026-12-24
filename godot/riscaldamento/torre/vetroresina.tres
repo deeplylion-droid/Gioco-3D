@@ -1,0 +1,34 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://shaders/serpentone/vetroresina.gdshader" id="1_kvxep"]
+
+[resource]
+resource_name = "campione"
+render_priority = 0
+shader = ExtResource("1_kvxep")
+shader_parameter/colore_a = null
+shader_parameter/colore_b = null
+shader_parameter/uguali = null
+shader_parameter/anello = null
+shader_parameter/rosa = null
+shader_parameter/lei_s = null
+shader_parameter/lei_forza = null
+shader_parameter/rosa_avanti = null
+shader_parameter/gonfia = null
+shader_parameter/lampo = null
+shader_parameter/fine_s = null
+shader_parameter/fine_forza = null
+shader_parameter/corsa_acqua = null
+shader_parameter/acqua = null
+shader_parameter/fuori = null
+shader_parameter/fuori_ogni = null
+shader_parameter/fuori_a = null
+shader_parameter/fuori_b = null
+shader_parameter/fianco_forza = null
+shader_parameter/lei_verso = null
+shader_parameter/buco_n = null
+shader_parameter/buco = null
+shader_parameter/buco_r = null
+shader_parameter/buco_apre = null
+shader_parameter/buco_led = null
+shader_parameter/rotto_s = null

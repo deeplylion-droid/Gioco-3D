@@ -22,6 +22,8 @@ const POSE := {
 	&"pinza": [30, 16, 8, 14, 18, 44, 8, 40, 20, 40, 3, 46, 24, 40, -5, 48, 24, 38, -12, 46, 24],
 	## tiene un foglio o una foto fra pollice e dita
 	&"foglio": [26, 12, 6, 4, 10, 40, 7, 18, 8, 44, 3, 22, 10, 48, -5, 26, 12, 52, -12, 28, 12],
+	## la foto fra il pollice (davanti) e le dita (dietro, quasi dritte)
+	&"foto": [24, 18, 12, 6, 16, 2, 4, 6, 3, 3, 1, 8, 4, 6, -3, 14, 6, 10, -8, 20, 8],
 	## attorno a una barra sottile (pioli, maniglie: circa 3-4 cm)
 	&"barra": [34, 8, 12, 26, 34, 62, 9, 74, 40, 66, 3, 76, 40, 68, -5, 76, 40, 68, -14, 74, 40],
 	## dita a uncino in una maniglia

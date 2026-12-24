@@ -81,6 +81,9 @@ func _prepara() -> void:
 		return
 	_zona = _aabb(ambienti).grow(0.5)
 	_crea_ambiente()
+	var z := ZonaLuce.nuova(&"tecnici", _zona)
+	add_child(z)
+	z.global_transform = Transform3D.IDENTITY
 	_prepara_neon(ambienti)
 	_prepara_emergenza(ambienti)
 	_prepara_quadri(ambienti)
@@ -90,6 +93,7 @@ func _prepara() -> void:
 		for stanza in ambienti.get_children():
 			if stanza is Node3D and _aabb(stanza).size != Vector3.ZERO:
 				_crea_gi(stanza)
+	_metti_lumini.call_deferred()
 	# Le altre luci della scena dei tecnici fuori da Ambienti (LuceLeva): non a batteria.
 	for c in _tecnici.get_children():
 		if c is Light3D:
@@ -104,6 +108,19 @@ func _prepara() -> void:
 		imposta_stato(int(gs.get(&"luci")))
 	else:
 		imposta_stato(stato_iniziale)
+
+
+## I primi tre lumini da notte: ai piedi della scala che sale dalla sala pompe, nel corridoio del personale, all'uscita dal
+## magazzino dei gonfiabili. (dopo un fotogramma di fisica: si fissano al muro con un raggio)
+func _metti_lumini() -> void:
+	await get_tree().physics_frame
+	await get_tree().physics_frame
+	if not is_inside_tree():
+		return
+	var y := _tecnici.global_position.y + 9.05
+	LuminoNotte.metti(self, Vector3(-0.95, y - 8.58, 53.55), Vector3.FORWARD, 0)
+	LuminoNotte.metti(self, Vector3(-5.35, y - 4.95, 60.0), Vector3.RIGHT, 1)
+	LuminoNotte.metti(self, Vector3(-15.35, y + 0.47, 27.2), Vector3.RIGHT, 2)
 
 
 func _game_state() -> Node:
@@ -244,6 +261,7 @@ func _prepara_neon(ambienti: Node3D) -> void:
 			luce.shadow_enabled = true
 			luce.shadow_blur = 1.5
 			luce.light_volumetric_fog_energy = 0.4
+			RegiaLuce.ruolo(luce, &"chiave")   # la luce piena, il tubo al 40% (VarianteLuci)
 			luce.light_specular = 0.4
 			if luce is OmniLight3D:
 				(luce as OmniLight3D).omni_range = 8.0
@@ -395,6 +413,7 @@ func _prepara_quadri(ambienti: Node3D) -> void:
 		s.light_size = 0.05
 		s.light_specular = 0.6
 		s.light_volumetric_fog_energy = 0.3
+		RegiaLuce.ruolo(s, &"accento")
 		_quadri.append(s)
 
 

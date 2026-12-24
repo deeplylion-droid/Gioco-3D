@@ -450,7 +450,7 @@ func _run() -> void:
 		var ctrl: Dictionary = mo.get(&"_controlli")
 		var sl := ctrl.get("sensibilita_levetta") as HSlider
 		var vib := ctrl.get("vibrazione") as Control
-		check(sl != null and vib != null and vib is BaseButton and (vib as BaseButton).button_pressed,
+		check(sl != null and vib is HSlider and (vib as HSlider).value > 0.0,
 				"ci sono la sensibilità della levetta e la vibrazione (accesa)")
 		giri = 0
 		while _focus() != sl and giri < 6:

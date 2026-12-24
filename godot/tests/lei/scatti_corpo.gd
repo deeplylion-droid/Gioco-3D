@@ -44,7 +44,7 @@ func _scatta(d: Dictionary) -> void:
 	_ambiente()
 	_crea_lei(d)
 	var vista: String = d.get("vista", "viso")
-	if d.get("bordo", "1") == "1" and String(d.get("anim", "affacciata")) == "affacciata":
+	if d.get("bordo", "1") == "1" and String(d.get("anim", "affacciata")) == "affacciata" or String(d.get("anim", "")).begins_with("gesti/") and d.get("bordo", "1") == "1":
 		_bordo()
 	_luci(d.get("luce", "rossa"), vista)
 	for i in 3:
@@ -57,6 +57,24 @@ func _scatta(d: Dictionary) -> void:
 		await get_tree().process_frame
 	await RenderingServer.frame_post_draw
 	var im := get_viewport().get_texture().get_image()
+	if d.has("tempi"):
+		# un foglio: la stessa scena a più istanti dell'animazione (tempi=0,0.5,1.2)
+		var ap := _lei.get_model_instance().find_child("AnimationPlayer", true, false) as AnimationPlayer
+		var tt: PackedStringArray = String(d.tempi).split(",")
+		var w := im.get_width() / 2
+		var h := im.get_height() / 2
+		var col := int(d.get("colonne", "4"))
+		var foglio := Image.create(w * col, h * ceili(tt.size() / float(col)), false, Image.FORMAT_RGB8)
+		for i in tt.size():
+			ap.seek(float(tt[i]), true)
+			for k in 3:
+				await get_tree().process_frame
+			await RenderingServer.frame_post_draw
+			im = get_viewport().get_texture().get_image()
+			im.convert(Image.FORMAT_RGB8)
+			im.resize(w, h, Image.INTERPOLATE_LANCZOS)
+			foglio.blit_rect(im, Rect2i(0, 0, w, h), Vector2i(i % col * w, i / col * h))
+		im = foglio
 	im.save_png(uscita.path_join(d.nome + ".png"))
 	print("SCATTO ", d.nome, " ms ", Time.get_ticks_msec(), " tri ", RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_PRIMITIVES_IN_FRAME))
 
@@ -201,6 +219,12 @@ func _inquadra(vista: String, d: Dictionary) -> void:
 	var gira := deg_to_rad(float(d.get("gira", "16")))
 	var dir := (f * cos(gira) + lato * sin(gira) + Vector3.UP * float(d.get("su", "0.05"))).normalized()
 	var mira := p + Vector3.UP * float(d.get("alza", "0.0"))
+	if vista == "fissa":
+		var c := String(d.cam).split(",")
+		var m := String(d.mira).split(",")
+		_cam.fov = float(d.get("fov", "45"))
+		_cam.look_at_from_position(Vector3(float(c[0]), float(c[1]), float(c[2])), Vector3(float(m[0]), float(m[1]), float(m[2])), Vector3.UP)
+		return
 	match vista:
 		"viso":
 			mira += Vector3.UP * 0.02

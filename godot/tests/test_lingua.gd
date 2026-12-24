@@ -295,12 +295,12 @@ func _a_schermo() -> void:
 	await _frames(5)
 	var tabs := opz.find_children("*", "TabContainer", true, false)
 	var tc: TabContainer = tabs[0] if not tabs.is_empty() else null
-	check(tc != null and tc.get_tab_count() >= 6, "le opzioni hanno le loro schede (%d)" % (tc.get_tab_count() if tc else 0))
+	check(tc != null and tc.get_tab_count() >= 5, "le opzioni hanno le loro schede (%d)" % (tc.get_tab_count() if tc else 0))
 	if tc:
 		var titoli := []
 		for i in tc.get_tab_count():
 			titoli.append(tc.get_tab_title(i))
-		check("Display" in titoli and "Audio" in titoli and "Brightness" in titoli, "i titoli delle schede in inglese", titoli)
+		check("Image" in titoli and "Audio" in titoli and "Comfort" in titoli, "i titoli delle schede in inglese", titoli)
 		for i in tc.get_tab_count():
 			tc.current_tab = i
 			await _frames(2)
