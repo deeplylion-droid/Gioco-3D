@@ -207,6 +207,9 @@ func _sulla_scheda() -> void:
 		var d := 0
 		for x in range(3, nuda.get_width(), 31):
 			for y in range(3, nuda.get_height(), 29):
+				# (non sulla riga fra una fascia e l'altra: lì lavora l'antialiasing, non la Lente)
+				if absf(y - nuda.get_height() * 0.33) < 4.0 or absf(y - nuda.get_height() * 0.66) < 4.0:
+					continue
 				var a := nuda.get_pixel(x, y)
 				var b := con.get_pixel(x, y)
 				var q0 := d

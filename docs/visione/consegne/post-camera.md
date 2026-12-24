@@ -35,15 +35,17 @@ testa a ogni file. Nessuno mette più un `CanvasLayer` a schermo intero, né scr
 **Provati:** `tests/test_lut_neutra.gd` e `tests/test_finitura.gd` (in CI).
 
 ## Che cosa succede agli occhi
-- **Colori.** Dodici gradi, uno per zona, più il viola della nebbia e il vino di lei. Finché le zone non hanno la loro
-  `ZonaRegista` il grado si indovina: menu, interni, sala accesa e al buio, tunnel, infermeria. Fiume, pozze, torre e
-  tecnici devono dirlo (una `ZonaRegista`, la meta `grado` o `LutViva.grado`).
+- **Colori.** Dodici gradi, uno per zona, più il viola della nebbia e il vino di lei. Il grado si
+  trova da sé: la scheda di RegiaLuce, la `ZonaRegista`, le zone della nebbia viola (tunnel, infermeria, sala), l'ultimo
+  checkpoint (tecnici, fiume, pozze, torre, interni). Una zona nuova può dirlo con la meta `grado` o `LutViva.grado`.
+  Il nero puro resta nero (il primo texel della LUT è lo zero vero) e i rossi forti si piegano invece di bruciarsi.
 - **Le gocce** (`Percezione`): 18 riemergendo, 6 col getto contro un muro a meno di un metro, 3 al secondo negli scivoli,
   8 quando esce, 10 dopo una presa. Vanno da lei quando è vicina, si fermano nel silenzio, ricadono se la respingi.
 - **La paura toglie:** il nero va al vino in 6 s, i lati perdono il fuoco, nel mezzo secondo di silenzio la camera si ferma.
 - **La pupilla:** dopo un lampo nella sala, fino a -1,1 EV; mai sopra l'esposizione della zona. La retina due volte in tutta
   la partita, a 120 s l'una dall'altra; dopo la bugia dei tecnici (`Regista.fatto(&"retina_bugia")`) mai più.
-- **Il risveglio** (`scripts/interni/ripresa_risveglio.gd`): occhio a 6 cm, 78°, l'acqua che copre prima di ogni lampo, il
+- **Il risveglio** (`scripts/interni/ripresa_risveglio.gd`; l'aggancio in `risveglio_squalo.gd` lo mette **apertura**: finché
+  non c'è, il risveglio resta quello di prima): occhio a 6 cm, 78°, l'acqua che copre prima di ogni lampo, il
   fuoco sui denti, le gocce che vanno verso la porta quando lei chiama.
 - **La presa** (la fauce): 0,9 s in cui ti gira il viso verso la sua iride, poi il morso a tempo col suono, tre raffiche
   invece di dieci, l'acqua rosa. **La caduta:** 1,7 s, orizzonte a 78°, l'acqua sull'occhio.
@@ -70,13 +72,14 @@ testa a ogni file. Nessuno mette più un `CanvasLayer` a schermo intero, né scr
 `project.godot` (soglia dell'SMAA a 0,02) · `lingue/testi.csv` (sei righe) · `scenes/ui/hud.tscn` (livello 60) ·
 `addons/grafica/menu_opzioni.gd` (due voci) · `addons/grafica/nebbia_viola/nebbia_viola.gd` (il colore viola passa nella LUT) ·
 `.github/workflows/build.yml` (un passo).
-File di altre squadre: `scripts/interni/risveglio_squalo.gd` (la funzione `_camera` e la fine), `scripts/ui/death_sequence.gd`,
+File di altre squadre: `scripts/ui/death_sequence.gd` (unito al «Ti rimette a posto» del regista),
 `tests/test_interni.gd` (rollio e distanza dal pavimento, spiegati lì).
 
 ## Prove
-- `docs/visione/scatti/post-camera/`: 1 prima e dopo di tre zone, 2 il risveglio, 3 la presa, 4 gocce, alone, lei vicina, caduta.
+- `docs/visione/scatti/post-camera/`: 1 prima e dopo di tre zone, 2 il risveglio, 3 la presa, 4 gli interni coi
+  neri veri (alto), 5 le pompe al preset basso.
 - `tests/scatti_finitura.gd <cartella> <interni|tecnici|tunnel>`: prima e dopo nello stesso processo, col gioco fermo.
   `tests/scatti_percezione.gd <cartella> <risveglio,gocce,alone,vicina,caduta|presa>`: gli effetti.
 - `tools/finitura/scheda_immagine.py --boccia [--buio] scatti...`: boccia uno scatto fuori soglia.
-- `tests/test_regia_camera.gd` vieta agli altri file di scrivere sulla camera del giocatore; l'elenco di chi deve ancora
+- `tests/squadre/post-camera/test_regia_camera.gd` vieta agli altri file di scrivere sulla camera del giocatore; l'elenco di chi deve ancora
   passare sta in testa al test e può solo accorciarsi.
