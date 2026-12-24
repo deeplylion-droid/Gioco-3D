@@ -114,6 +114,11 @@ func vattene(secondi := 0.7) -> void:
 	preme_voluto = 0.0
 
 
+## La sposta a [param x] (del teatro, non del telo).
+func sposta(x: float) -> void:
+	_x_voluta = clampf(x, -5.6, 5.6)
+
+
 ## Lei si mette in modo che l'ombra della sua mano cada in [param p] (coordinate del teatro, sul telo): la guancia o la
 ## mano della tua ombra. Le mani combaciano sempre.
 func tocca(p: Vector3) -> void:

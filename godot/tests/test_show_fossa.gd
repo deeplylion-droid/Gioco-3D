@@ -40,7 +40,7 @@ func cammina(s1: float, corri := false, limite := 20.0) -> float:
 		verso(meta)
 		Input.action_press(&"move_forward")
 		if corri:
-			Input.action_press(&"run")
+			Input.action_press(&"sprint")
 		await get_tree().physics_frame
 		t += 1.0 / 60.0
 	fermo()
@@ -54,8 +54,8 @@ func verso(meta: Vector3) -> void:
 
 func fermo() -> void:
 	Input.action_release(&"move_forward")
-	if InputMap.has_action(&"run"):
-		Input.action_release(&"run")
+	if InputMap.has_action(&"sprint"):
+		Input.action_release(&"sprint")
 
 
 func stato_fino(s: OmbraEsca.Stato, limite: float) -> float:
@@ -108,6 +108,8 @@ func _run() -> void:
 	p = (load("res://scenes/player/player.tscn") as PackedScene).instantiate()
 	r.add_child(p)
 	GameState.imposta_luci(GameState.Luci.BLACKOUT)
+	# (la ripartenza vera ricaricherebbe la scena: qui il giocatore resta)
+	GameState._ripartenza_in_corso = true
 	GameState.player_died.connect(func(_c): morto += 1)
 	await fisica(5)
 	var g := zona.regola
@@ -170,6 +172,7 @@ func _run() -> void:
 		await get_tree().physics_frame
 	var tm := (Engine.get_physics_frames() - f0) / 60.0
 	check(morto == 1 and tm > 6.4 + 3.2 and tm < 8.4 + 3.2, "secondo tratto: ti prende a %.1f s, poi 3,2 s di scena" % (tm - 3.2))
+	check(GameState.last_death_cause == &"ombra" and not g.acqua.scena.in_corso(), "la presa è in ombra, e finisce")
 	rinasci()
 
 	print("3b. Ripartire")
@@ -180,7 +183,7 @@ func _run() -> void:
 	print("4. Se te ne vai dalla luce, il telo resta vuoto e viene")
 	await ricomincia(1, TeatroOmbre.passerella(OmbraEsca.SEGNI[1]))
 	await fisica(120)
-	await cammina(7.0)
+	await cammina(6.8)
 	await fisica(270)
 	check(g.acqua.fase != AcquaDiLei.Fase.LONTANA, "telo vuoto a faro acceso: lei parte (%s)" % AcquaDiLei.Fase.keys()[g.acqua.fase])
 	p.teleport(zona.to_global(TeatroOmbre.passerella(OmbraEsca.SEGNI[1])))
