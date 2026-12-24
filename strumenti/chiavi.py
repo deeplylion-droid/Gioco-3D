@@ -174,12 +174,27 @@ def passi(base, noi, loro):
     return testa + "\n".join(val[k] for k in ordine) + "\n", dis
 
 
+def registro(base, noi, loro):
+    """assets_src/audio/registro.json: un oggetto per suono. Cambiato da tutti e due: vince loro."""
+    import json
+    B, N, L = [json.loads(x or "{}") for x in (base, noi, loro)]
+    fuori = {}
+    for k in sorted(set(N) | set(L)):
+        if k not in L:
+            if not (k in B and B[k] == N[k]): fuori[k] = N[k]
+        elif k not in N:
+            if not (k in B and B[k] == L[k]): fuori[k] = L[k]
+        else: fuori[k] = N[k] if (N[k] == L[k] or B.get(k) == L[k]) else L[k]
+    return json.dumps(fuori, ensure_ascii=False, indent=1) + "\n", []
+
+
 def unisci(percorso, base, noi, loro):
     """None se il file non è di quelli che so unire."""
     n = os.path.basename(percorso)
+    if n == "registro.json": return registro(base, noi, loro)
     if n in ("project.godot", "export_presets.cfg"): return ini(base, noi, loro)
     if n.endswith(".csv"): return csv(base, noi, loro)
-    if n in ("build.yml", "prova_vulkan.yml"): return passi(base, noi, loro)
+    if n in ("build.yml", "prova_vulkan.yml"): return noi, []       # (dal 24 dicembre la CI la scrive solo tecnica)
     if n in ("LEGGIMI.md", "LICENZE.md", "catalogo.gd"):
         t, d = aggiunte(base, noi, loro)
         return senza_doppi(n, t), d

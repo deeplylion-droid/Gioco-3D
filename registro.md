@@ -1049,3 +1049,13 @@ Alla ripartenza, nell'ordine:
   tecnica: CI in parallelo funziona (12 lavori), secondo giro in corso, SHA verde in arrivo; dopo quella build.yml non si tocca più (tools/ci/elenco/*.toml, tests/squadre/<squadra>/).
   Anteprime: traversata (l'immagine del gioco, mandata all'autore alle 21:26 con tunnel e faccia), finale «Tutti giù per terra» giocabile da capo a fondo (89 s), vasca dello show giocabile
   (la lascio chiudere entro le 22:30, poi stop; esce con la 0.8.0).
+
+### 24 dic 22:50 UTC — TRENO 2 della 0.7.0, quasi chiuso (testa lavoro/stupore c7d26ee8)
+- Entrate dopo il treno 1: bambini-squalo (c58457d8), racconto (370a69c2), torre (d6528169, Serpentone), menu (90298293), interfaccia (6c1ced7f), sala parziale (b64b7b20), mani (b3bcbefd), apertura (84e03374), materiali (b4aa4b48), jilly-corpo (fe039dc9), acqua (8789117e), infermeria (853c452d), jilly-mente (933366c9), luce (7c5cbc89), fiume (0a1cd3bb), meccaniche (d4736956), regista (3dc74143), atmosfera (7377a954), audio (4c66ea53), tunnel (2d328935), interni (bf75cf2e, corridoio nuovo).
+- CRASH ALLA CHIUSURA (134, memoria corrotta) entrato con interfaccia 5744c04f: `Preferenze._seguaci` teneva funzioni vive; corretto in 4d9cf1e5. Trovato per bisezione da acqua, interfaccia, atmosfera e me.
+- STRADA ROTTA dal treno: transenna nella fila del fiume (corretta f70f013f), sedie in infermeria (853c452d), serranda che si inceppa apposta (il test aspetta). Collaudo: 37 su 37 su bbcc9fde.
+- Shader del finale che non compilavano (4e80d10a, collaudo). Texture: 82 in VRAM, 9 eccezioni. 16 campioni del riscaldamento: test_mai_uno_scatto 229 su 229. Mano di dorme.glb riattaccata.
+- FUORI dalla 0.7.0: tecnici (sala pompe nuova, 9 conflitti; la stiva leggera è rossa nel posizionamento), show-vasca (4bb9da2e), show-quinte (da12229f), rapide (692f6554). Tutte con le note in docs/visione/consegne e i primi tre passi.
+- Spento finché non si guarda: regalo alla fossa (LeiSbuca.fa_regali), colpi 3/8/9 del regista, regalo_attivo/vaschetta_muore/serranda_cade negli interni.
+- MANCANO per congelare: tecnica (operatori nei thread, attese, strati, Innesti), sala (portello, WaterTank.fill, test).
+- Credito: 80% alle 22:29.

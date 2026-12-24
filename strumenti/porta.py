@@ -22,6 +22,8 @@ opz = [a for a in sys.argv[1:] if a.startswith("--")]
 squadra, rif, riga = [a for a in sys.argv[1:] if not a.startswith("--")][:3]
 git("fetch", "-q", "--filter=blob:none", "--shallow-since=2026-11-05", "origin", "+refs/heads/lavoro/stupore:" + BASE,
     "+refs/heads/lavoro/%s:refs/remotes/origin/lavoro/%s" % (rif, rif) if not all(c in "0123456789abcdef" for c in rif.lower()) else "+refs/heads/lavoro/stupore:" + BASE)
+if all(c in "0123456789abcdef" for c in rif.lower()) and git("rev-parse", "-q", "--verify", rif + "^{commit}", check=False).returncode:
+    git("fetch", "-q", "--filter=blob:none", "--shallow-since=2026-11-05", "origin", "+refs/heads/lavoro/*:refs/remotes/origin/lavoro/*", check=False)
 sha = git("rev-parse", ("origin/lavoro/" + rif) if git("rev-parse", "-q", "--verify", rif + "^{commit}", check=False).returncode else rif + "^{commit}").stdout.strip()
 base = git("rev-parse", BASE).stdout.strip()
 print("base", base[:8], "| porta", sha[:8], git("log", "-1", "--format=%s", sha).stdout.strip()[:100])
