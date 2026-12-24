@@ -30,7 +30,7 @@ const LUCI := [
 	["pala_2", "s", Vector3(9.1, 3.45, -4.8), Vector3(10.3, 0.5, -0.6), FREDDO, 9.0, 40.0, true, 4.0, {"nave": 9.0}],
 	["pala_3", "s", Vector3(13.1, 3.45, -4.8), Vector3(14.3, 0.5, -0.6), FREDDO, 9.0, 40.0, true, 4.0, {"nave": 9.0}],
 	["terra_pozzo", "o", Vector3(2.5, 0.62, 1.75), Vector3.ZERO, GRIGIO_AZZURRO, 6.5, 0.0, true, 1.4, {"nave": 2.4}],
-	["terra_onde", "o", Vector3(19.2, 0.62, 1.75), Vector3.ZERO, GRIGIO_AZZURRO, 7.0, 0.0, true, 1.4, {"nave": 2.4}],
+	["terra_onde", "o", Vector3(20.0, 0.62, 1.75), Vector3.ZERO, GRIGIO_AZZURRO, 7.0, 0.0, true, 1.4, {"nave": 2.4}],
 	["terra_tunnel", "o", Vector3(26.4, 0.62, -0.95), Vector3.ZERO, GRIGIO_AZZURRO, 6.0, 0.0, false, 1.2, {"nave": 1.6}],
 	["terra_ovest", "o", Vector3(28.75, 0.62, 2.4), Vector3.ZERO, GRIGIO_AZZURRO, 8.0, 0.0, true, 1.4, {"nave": 2.6}],
 	["schema", "s", Vector3(45.0, 3.3, -2.6), Vector3(46.27, 1.95, -2.6), CALDO, 4.0, 40.0, false, 0.2, {"nave": 2.4}],
@@ -50,7 +50,7 @@ const LAMPADE := [
 	["terra", Vector3(40.5, 0.45, -8.2), Vector3.BACK],
 	["terra", Vector3(5.1, 3.55, -5.1), Vector3.BACK], ["terra", Vector3(9.1, 3.55, -5.1), Vector3.BACK],
 	["terra", Vector3(13.1, 3.55, -5.1), Vector3.BACK],
-	["terra", Vector3(2.5, 0.5, 2.2), Vector3.FORWARD], ["terra", Vector3(19.2, 0.5, 2.2), Vector3.FORWARD], ["terra", Vector3(26.4, 0.5, -1.3), Vector3.BACK],
+	["terra", Vector3(2.5, 0.5, 2.2), Vector3.FORWARD], ["terra", Vector3(20.0, 0.5, 2.2), Vector3.FORWARD], ["terra", Vector3(26.4, 0.5, -1.3), Vector3.BACK],
 	["terra", Vector3(28.3, 0.5, 2.4), Vector3.RIGHT],
 	["bassa", Vector3(46.3, 0.34, -1.2), Vector3.LEFT], ["bassa", Vector3(33.6, 0.34, 3.8), Vector3.FORWARD],
 	["porta", Vector3(46.3, 2.95, 1.4), Vector3.LEFT],
@@ -136,6 +136,22 @@ func _lampade(sala: Node3D) -> void:
 					v.emission_energy_multiplier = 0.0
 					_vetri[d[0]] = v
 				c.material_override = _vetri[d[0]]
+		if d[0] == "bassa":
+			_ferma(perno, corpo.mesh.get_aabb(), Transform3D(corpo.transform.basis, corpo.position - base))
+
+
+## Le lampade rosse basse sono dove si cammina: ci si ferma contro, non ci si passa attraverso.
+func _ferma(perno: Node3D, box: AABB, xf: Transform3D) -> void:
+	var b := xf * box
+	var forma := BoxShape3D.new()
+	forma.size = b.size
+	var cs := CollisionShape3D.new()
+	cs.shape = forma
+	var corpo := StaticBody3D.new()
+	corpo.name = "Urto"
+	corpo.position = b.get_center()
+	corpo.add_child(cs)
+	perno.add_child(corpo)
 
 
 func _lampada_da_tavolo(sala: Node3D) -> void:
