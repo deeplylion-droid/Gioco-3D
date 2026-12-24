@@ -269,8 +269,14 @@ vec3 water_glow_inscatter(vec3 o, vec3 d, float len, vec3 sigma_t, float sigma_s
 		float tc = clamp(t0, 0.0, len);
 		float dc = length(o + d * tc - a.xyz);
 		float fade = 1.0 - smoothstep(a.w * 0.4, a.w, dc);
-		vec3 ext = exp(-sigma_t * (tc + dc));
-		acc += c.rgb * (ang / h) * ext * fade;
+		if (c.a < 0.0) {
+			// la luce di lei (portata negativa): non è una luce nell'acqua, è l'acqua che diventa sua. Si spegne prima
+			// il verde e mai il rosso, se no il rosa diventa una luna grigia.
+			vec3 sg = sigma_t * 0.25 + vec3(0.08, 0.95, 0.42);
+			acc += c.rgb * vec3(1.0, 0.30, 0.62) * (ang / h) * exp(-sg * (tc + dc)) * fade;
+		} else {
+			acc += c.rgb * (ang / h) * exp(-sigma_t * (tc + dc)) * fade;
+		}
 	}
 	return acc * sigma_s * 0.0796; // 1 / (4 pi)
 }

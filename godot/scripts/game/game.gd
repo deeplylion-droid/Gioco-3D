@@ -17,6 +17,8 @@ signal paused_changed(is_paused: bool)
 const ATTESA_MASSIMA := 30.0
 ## Dopo quanti secondi di attesa dei caricamenti, prima di un cambio di scena, si mostra la spia del caricamento.
 const ATTESA_SPIA := 1.5
+## Dopo una presa si aspetta a occhi chiusi, con lei che canta (DeathSequence): la spia solo se è davvero lunga.
+const ATTESA_SPIA_CULLATO := 12.0
 ## Il nome della scena vuota fra un livello e l'altro (cambia_scena_in_due_tempi).
 const SCENA_VUOTA := &"CambioDiScena"
 const SCENE_DEMO := "res://scenes/sala_principale.tscn"
@@ -64,6 +66,8 @@ func _ready() -> void:
 		Grafica.valori["qualita_provata"] = false
 	# Contatore delle prestazioni (F3), spento all'avvio.
 	add_child(load("res://scripts/ui/fps_counter.gd").new())
+	# Il suono della scelta che si sposta e l'accento ottone o rosso, per ogni schermata.
+	add_child.call_deferred(load("res://scripts/ui/stile/interfaccia.gd").new())
 	# Aberrazione cromatica più leggera di quella dell'addon (frange colorate ai bordi).
 	var post := Grafica.get_node_or_null(^"PostProcessing")
 	if post and post.get_child_count() > 0 and post.get_child(0) is CanvasItem:
@@ -178,7 +182,7 @@ func aspetta_caricamenti(sala: Node = null, massimo := ATTESA_MASSIMA, disegnati
 				libero_f = Engine.get_process_frames()
 			if not occupato or (Time.get_ticks_msec() - libero_ms >= 1000 and Engine.get_process_frames() - libero_f >= 30):
 				break
-		if spia == null and Time.get_ticks_msec() - t0 >= ATTESA_SPIA * 1000.0:
+		if spia == null and Time.get_ticks_msec() - t0 >= (ATTESA_SPIA_CULLATO if DeathSequence.culla() else ATTESA_SPIA) * 1000.0:
 			spia = _mostra_attesa()
 		await get_tree().process_frame
 	var attesa := (Time.get_ticks_msec() - t0) / 1000.0

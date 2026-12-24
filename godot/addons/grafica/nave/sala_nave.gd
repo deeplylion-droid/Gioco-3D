@@ -56,9 +56,10 @@ func _ready() -> void:
 	add_child(zona)
 	GameState.luci_cambiate.connect(func(fase: GameState.Luci):
 		zona.cambia_forza(FORZA_AL_BUIO if fase == GameState.Luci.BLACKOUT else FORZA))
-	# La pozza della piscina è piena rispetto a sé, ma il bordo vero è un metro e mezzo più su.
-	for a in get_tree().root.find_children("AcquaPozza", "WaterBody", true, false):
-		(a as WaterBody).spazio_pendenza = 0.2
+	# Quanta parete asciutta c'è davvero sopra il pelo: la pozza ha il bordo un metro e mezzo più su.
+	for b in [["AcquaPozza", 0.2], ["AcquaVascaArrivo", 0.13]]:
+		for a in get_tree().root.find_children(b[0], "WaterBody", true, false):
+			(a as WaterBody).bordo_libero = b[1]
 
 
 ## Dove tocca terra adesso la colonna [param i].

@@ -59,12 +59,6 @@ const FOAM_TEX := preload("res://addons/acqua/textures/foam.png")
 ## Velocita' con cui la banda bagnata sulle pareti si asciuga (m/s).
 @export var dry_speed := 0.01
 
-@export_group("Nave")
-## Quanto il pelo segue la verticale vera (autoload Nave): 0 fermo, 1 orizzontale davvero. Il livello di gioco non cambia.
-@export_range(0.0, 1.0, 0.05) var guadagno_pendenza := 0.4
-## Quanto può salire il pelo a un'estremità (m). -1: fino a 3 cm sotto [member max_level].
-@export var spazio_pendenza := -1.0
-
 @export_group("Scarico")
 ## Se vero, quando il livello scende si forma un gorgo sullo scarico.
 @export var vortex_on_drain := false
@@ -82,6 +76,13 @@ const FOAM_TEX := preload("res://addons/acqua/textures/foam.png")
 @export var ripple_cell_size := Vector3(0.1, 0.05, 0.025)
 @export var ripple_max_resolution := 512
 @export var ripple_wave_speed := 0.55
+
+@export_group("Onde e nave")
+## Quanta parete asciutta c'è sopra il pelo (m): la pendenza della nave non fa mai salire l'acqua più di così.
+@export var bordo_libero := 0.06:
+	set(v):
+		bordo_libero = v
+		_applica_onde()
 
 @export_group("Riflessi")
 ## Riflesso planare quando la qualita' e' alta (rende di nuovo la scena a mezza risoluzione:
@@ -113,6 +114,7 @@ var _quality := 2
 # flussi: [punto (x, z, raggio, intensita'), forma (rotazione, imbuto, richiamo, schiuma)]
 var _flows: Array = [[Vector4(0, 0, 1, 0), Vector4(1, 0.3, 0.35, 0.8)], [Vector4(0, 0, 1, 0), Vector4(0.2, 0.08, 1.0, 0.5)]]
 var _was_empty := false
+var _pende := 0.0
 
 
 func _ready() -> void:
@@ -190,24 +192,16 @@ func _process(delta: float) -> void:
 		ripple_sim.step(delta)
 
 
-## Il pelo resta orizzontale davvero mentre la nave pende: sale da una parte, sempre 3 cm sotto il bordo (se la vasca è
-## piena fino all'orlo, al più 3,5 cm).
+## La pendenza del pelo con la nave, per la tabella degli shader (caustiche, fascia bagnata) e per chi galleggia. Lo
+## stesso conto di water_surface.gdshader (onde_pende).
 func _pendi(delta: float) -> void:
 	var p := Vector2.ZERO
-	if _nave and guadagno_pendenza > 0.0:
+	if _nave and _pende > 0.0:
 		var g: Vector3 = _nave.giu
-		p = Vector2(g.x, g.z) / maxf(-g.y, 0.2) * guadagno_pendenza
-		var sale := absf(p.x) * size.x * 0.5 + absf(p.y) * size.y * 0.5
-		var bordo := spazio_pendenza if spazio_pendenza >= 0.0 else maxf(max_level - level - 0.03, 0.035)
-		var spazio := minf(bordo, maxf(level - bottom, 0.0) * 0.5)
-		if sale > spazio:
-			p *= spazio / sale
+		p = Vector2(g.x, g.z) / maxf(-g.y, 0.2) * _pende
 	_pendenza_vista = Vector2(maxf(absf(p.x), _pendenza_vista.x - 0.0006 * delta),
 			maxf(absf(p.y), _pendenza_vista.y - 0.0006 * delta))
-	if p != pendenza:
-		pendenza = p
-		if material:
-			material.set_shader_parameter("pendenza", p)
+	pendenza = p
 
 
 ## La quota del pelo in un punto, con la nave che pende e senza le onde.
@@ -265,6 +259,12 @@ func get_surface_height(p: Vector3) -> float:
 	var t: float = wm.time if wm else 0.0
 	var w := 0.006 * sin(p.x * 1.7 + t * 1.3) + 0.005 * sin(p.z * 2.3 - t * 1.1)
 	return quota_in(p) + w - _flow_dip(Vector2(p.x, p.z))
+
+
+## Rifà la cubemap dei riflessi di riserva (le luci sono cambiate): vedi WaterManager.rifai_riflessi.
+func rifai_riflessi() -> void:
+	if _env_capture and capture_env_cubemap:
+		await _env_capture.capture(self)
 
 
 ## Velocita' dell'acqua in superficie (m/s, in pianta) dovuta a gorghi e aspirazione.
@@ -391,6 +391,7 @@ func _rebuild_surface() -> void:
 		material.set_shader_parameter("normal_b", NORMAL_B)
 		material.set_shader_parameter("foam_tex", FOAM_TEX)
 	_surface.material_override = material
+	_applica_onde()
 	_surface.extra_cull_margin = 0.5
 
 
@@ -433,6 +434,14 @@ static func _griglia(misura: Vector2, larghe: int, fonde: int) -> PlaneMesh:
 	return pm
 
 
+func _applica_onde() -> void:
+	# 3,5 gradi: il massimo della nave (Nave.ampiezza)
+	_pende = clampf(bordo_libero / (tan(deg_to_rad(3.5)) * maxf(size.length() * 0.5, 0.1)), 0.0, 1.0)
+	if material and is_inside_tree():
+		material.set_shader_parameter("onde_pende", _pende)
+		material.set_shader_parameter("onde_centro", Vector2(global_position.x, global_position.z))
+
+
 func _apply_level() -> void:
 	if _surface:
 		_surface.position = Vector3(0.0, level - global_position.y if is_inside_tree() else level, 0.0)
@@ -456,6 +465,8 @@ func _apply_style() -> void:
 	material.set_shader_parameter("refraction_strength", st.refraction_strength)
 	material.set_shader_parameter("reflection_strength", st.reflection_strength)
 	material.set_shader_parameter("reflection_stretch", st.reflection_stretch)
+	material.set_shader_parameter("onde_forza", st.onde_forza)
+	material.set_shader_parameter("onde_scala", maxf(st.caustics_scale, 0.05))
 	material.set_shader_parameter("foam_color", st.foam_color)
 	material.set_shader_parameter("foam_shore_amount", st.foam_shore_amount)
 	material.set_shader_parameter("foam_shore_width", st.foam_shore_width)
