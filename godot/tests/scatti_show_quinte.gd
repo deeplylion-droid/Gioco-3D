@@ -33,6 +33,7 @@ func _run() -> void:
 	r.add_child(zona)
 	p = (load("res://scenes/player/player.tscn") as PackedScene).instantiate()
 	r.add_child(p)
+	zona.stato_recita = 2
 	GameState.imposta_luci(GameState.Luci.BLACKOUT)
 	await fotogrammi(4)
 	for n in nomi:
@@ -56,6 +57,11 @@ func secondi(s: float) -> void:
 
 
 func scatto(nome: String, attesa := 10) -> void:
+	if OS.get_environment("LUCI") != "":
+		for n in get_tree().root.find_children("*", "Light3D", true, false):
+			var l := n as Light3D
+			if l.is_visible_in_tree() and l.light_energy > 0.001:
+				print("  luce %s e=%.2f c=%s ombra=%s mask=%x" % [str(l.get_path()).right(70), l.light_energy, l.light_color.to_html(false), l.shadow_enabled, l.light_cull_mask])
 	await fotogrammi(attesa)
 	await RenderingServer.frame_post_draw
 	get_viewport().get_texture().get_image().save_jpg(out.path_join(nome + ".jpg"), 0.92)
@@ -201,7 +207,7 @@ func _sipario() -> void:
 				fatti[s] = true
 				disegna(true)
 				zona.sipario.set_process(false)
-				await scatto("sipario_%s" % s, 9)
+				await scatto("sipario_%s" % s, 5)
 				zona.sipario.set_process(true)
 	if OS.get_environment("SOLO") != "":
 		return

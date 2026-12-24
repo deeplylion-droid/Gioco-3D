@@ -26,6 +26,7 @@ var costumi: Array[CostumiAppesi] = []
 var occhi: OcchiRicambio
 var _lampade: Array = []        # [OmniLight3D, materiale, x]
 var _parato: ShaderMaterial
+var _quante := 0
 var _pioggia: AudioStreamPlayer3D
 var _applauso: AudioStreamPlayer3D
 var stanza: Node3D
@@ -78,7 +79,9 @@ func costruisci() -> void:
 func _lampadina(dove: Vector3, padre: Node3D, energia := 0.55, portata := 3.6, filo := 0.35, ombre := false) -> Array:
 	# una lampadina gialla a filo: filo, portalampada, bulbo, luce (sotto «jilly_luci»: non finisce al 40%)
 	var n := Node3D.new()
-	n.name = "jilly_luci"
+	# (un nome suo: due «jilly_luci» vicini diventerebbero «@Node3D@12» e la luce finirebbe al 40%)
+	_quante += 1
+	n.name = "jilly_lampadina_%d" % _quante
 	n.position = dove
 	padre.add_child(n)
 	var p := PezziShow.new()

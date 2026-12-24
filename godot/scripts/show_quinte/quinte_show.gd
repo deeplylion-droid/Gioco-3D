@@ -80,7 +80,21 @@ func _costruisci() -> void:
 	_aria()
 	_checkpoint()
 	_posto_dei_grandi()
+	_zone()
 	costruita = true
+
+
+## Dove siamo, per il Regista (tensione) e per la nave (tempesta e aria).
+func _zone() -> void:
+	var o := ORIGINE
+	for z: Array in [[&"camerini", Vector3(-28.8, 1.6, 43.0), Vector3(24.0, 4.0, 8.6), 2.0, 4.0, 0.25, 0.35],
+			[&"tana", Vector3(-47.8, 1.4, 47.6), Vector3(13.8, 3.2, 3.6), 3.0, 3.0, 0.2, 0.3],
+			[&"teatro_ombre", Vector3(-53.5, 2.4, 33.6), Vector3(17.0, 11.5, 23.6), 5.0, 9.0, 0.45, 0.6]]:
+		var r := ZonaRegista.crea(z[0], (z[1] as Vector3) - o, z[2], z[3])
+		r.tensione_fine = z[4]
+		r.riposo = z[0] == &"tana"
+		add_child(r)
+		add_child(ZonaNave.crea(z[0], (z[1] as Vector3) - o, z[2], z[5], z[6]))
 
 
 ## Riprende dall'ordine dell'ultimo checkpoint: lo spettacolo non si rivede mai dopo una morte.

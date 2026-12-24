@@ -64,7 +64,7 @@ func costruisci() -> void:
 	_luce = OmniLight3D.new()
 	_luce.name = "LuceTeglia"
 	_luce.light_color = Color(1.0, 0.34, 0.52)
-	_luce.light_energy = 1.5
+	_luce.light_energy = 3.2
 	_luce.omni_range = 6.5
 	_luce.omni_attenuation = 1.1
 	_luce.shadow_enabled = false
