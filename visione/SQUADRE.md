@@ -29,3 +29,6 @@ Raccordi fra zone nuove che tengo io: show-quinte entra nella vasca in (−48; +
 (−36; −3,2; +4) guardando a sud, verso il deposito dei premi (squadra tecnici).
 | show-quinte | session_01678uB8e6yyCo3mjL48cc22 | lavoro/show-quinte | show_quinte.md |
 | tecnica | session_01678uB4LWTGAD2WWY8gkYFR | lavoro/tecnica | tecnica.md |
+| apertura | session_01678uB64XaTpycTsXhNWE8X | lavoro/apertura | apertura.md |
+| rapide | session_01678uB8ekgY6Ub4fn3ieZ6N | lavoro/rapide | rapide.md |
+| collaudo | session_01678uB6JfeAyK8yEgNm8gPo | lavoro/griglia | ricerca.md |

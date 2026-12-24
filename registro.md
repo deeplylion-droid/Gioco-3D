@@ -1019,3 +1019,7 @@ Alla ripartenza, nell'ordine:
 - 24 Dec 20:35 UTC: squadre show-quinte e tecnica create (22 in tutto). Unite: post-camera A (LUT, i neri tornano visibili), atmosfera A (autoload Nave).
   Fulmine: Nave decide, Tempesta (luce) disegna. Mandate all'utente sei prime prove (menu, Jilly, sala, inseguimento). Mancano i documenti di apertura,
   tunnel_finale, rapide, jilly_corpo, racconto, tecnica, ricerca: appena arrivano, squadre apertura, tunnel, rapide, jilly-corpo.
+- 24 Dec 20:46 UTC: squadre apertura, rapide e collaudo create (25 in tutto). Unite: luce A (8579c1ef), post-camera B (a59afeb9; conflitto in nebbia_viola.gd risolto
+  tenendo le due funzioni). Arrivato e approvato tecnica.md: regole tecniche comuni in DECISIONI (Innesti, griglie 64/128, tetti, borsa dei MB), adottata
+  «I tuoi primi passi» (nastro dei passi veri del giocatore, squadra tecnica, monitor in cima alla scala delle pompe). lavoro/stupore 3ee54627.
+  porta.py ora accetta --risolti=<cartella> per i conflitti. Mancano: tunnel_finale, jilly_corpo, racconto.

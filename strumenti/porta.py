@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
 """Unisce il lavoro di una squadra nel branch comune lavoro/stupore, in memoria (merge-tree + commit-tree).
 Uso: porta.py <squadra> <sha o branch> "<riga su cosa porta>" [--ci] [--spingi]
-Senza --spingi fa solo la prova e stampa lo SHA. Senza --ci il commit ha [skip ci]. Se ci sono conflitti li elenca e si ferma."""
-import os, subprocess, sys
+Senza --spingi fa solo la prova e stampa lo SHA. Senza --ci il commit ha [skip ci]. Se ci sono conflitti li elenca, scrive i file coi
+segni di conflitto in <scratchpad>/conflitti/ e si ferma; dopo averli sistemati a mano: --risolti=<cartella> (stessi percorsi del repo)."""
+import os, shutil, subprocess, sys, tempfile
+CONF = "/tmp/claude-0/s/039842774802/scratchpad/conflitti"
 REPO = "/home/user/Gioco-3D"
 CODA = ("Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>\n"
         "Claude-Session: https://claude.ai/code/session_01Ub9Z8mJaiFbdfRfYi8QhGz\n")
@@ -24,11 +26,30 @@ print("base", base[:8], "| porta", sha[:8], git("log", "-1", "--format=%s", sha)
 print(git("diff", "--stat=110", "%s...%s" % (base, sha)).stdout[-3500:])
 r = git("merge-tree", "--write-tree", "--name-only", base, sha, check=False)
 righe = r.stdout.split("\n")
+albero = righe[0].strip()
 if r.returncode:
     fine = righe.index("") if "" in righe else len(righe)
-    print("CONFLITTI:", *sorted(set(x for x in righe[1:fine] if x)), sep="\n  ")
-    raise SystemExit(2)
-albero = righe[0].strip()
+    conf = sorted(set(x for x in righe[1:fine] if x))
+    ris = next((a.split("=", 1)[1] for a in opz if a.startswith("--risolti=")), "")
+    mancano = [c for c in conf if not ris or not os.path.exists(os.path.join(ris, c)) or "<<<<<<<" in open(os.path.join(ris, c), encoding="utf-8", errors="replace").read()]
+    if mancano:
+        shutil.rmtree(CONF, ignore_errors=True)
+        for c in conf:
+            os.makedirs(os.path.dirname(os.path.join(CONF, c)), exist_ok=True)
+            open(os.path.join(CONF, c), "w", encoding="utf-8").write(git("show", albero + ":" + c, check=False).stdout)
+        print("CONFLITTI (scritti in %s):" % CONF, *mancano, sep="\n  ")
+        raise SystemExit(2)
+    with tempfile.TemporaryDirectory() as d:
+        amb = dict(os.environ, GIT_INDEX_FILE=os.path.join(d, "i"))
+        def gi(*a):
+            q = subprocess.run(["git", "-C", REPO, *a], capture_output=True, text=True, env=amb)
+            if q.returncode: raise SystemExit(q.stderr)
+            return q.stdout.strip()
+        gi("read-tree", albero)
+        for c in conf:
+            gi("update-index", "--add", "--cacheinfo", "100644,%s,%s" % (gi("hash-object", "-w", "--", os.path.join(ris, c)), c))
+        albero = gi("write-tree")
+    print("conflitti risolti a mano:", *conf)
 grandi = [l for l in git("ls-tree", "-r", "-l", albero).stdout.split("\n") if l and l.split()[3].isdigit() and int(l.split()[3]) > 50 * 1024 * 1024]
 if grandi:
     raise SystemExit("file sopra i 50 MB:\n" + "\n".join(grandi))
