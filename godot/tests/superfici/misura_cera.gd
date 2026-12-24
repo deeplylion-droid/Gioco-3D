@@ -56,11 +56,11 @@ func _scatta() -> Image:
 	return root.get_texture().get_image()
 
 
-## Il 99o percentile dello scarto di chiaro (0-255).
+## Il 99,9o percentile dello scarto di chiaro (0-255).
 func _scarto(a: Image, b: Image) -> float:
 	var v := PackedFloat32Array()
 	for y in range(100, 412, 2):
 		for x in range(60, 452, 2):
 			v.append(absf(a.get_pixel(x, y).get_luminance() - b.get_pixel(x, y).get_luminance()) * 255.0)
 	v.sort()
-	return v[int(v.size() * 0.99)]
+	return v[int(v.size() * 0.999)]

@@ -43,7 +43,7 @@ void fragment() {
 	float resta = quando > 0.0 ? 1.0 - (ora - quando) / dura : 0.0;
 	float riga = allagato * 1.25 - (c - 0.5) * 0.35 * smoothstep(0.0, 0.1, allagato) - UV.y;
 	resta = max(resta, smoothstep(0.0, 0.08, riga) * step(0.001, allagato));
-	float w = smoothstep(0.02, 0.30, resta + (n - 0.5) * 0.22 + (n2 - 0.5) * 0.08);
+	float w = smoothstep(0.02, 0.30, resta + (n - 0.5) * 0.22 + (n2 - 0.5) * 0.08) * smoothstep(0.0, 0.06, resta);
 	vec2 bordo = min(m, quadro - m);
 	w *= smoothstep(0.0, 0.12, min(bordo.x, bordo.y)) * (ripeti.x > 1.5 ? 0.0 : 1.0) + (ripeti.x > 1.5 ? 1.0 : 0.0);
 	// la cera
