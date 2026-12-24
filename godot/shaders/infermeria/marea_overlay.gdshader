@@ -4,7 +4,7 @@
 shader_type spatial;
 render_mode blend_mix, depth_draw_never, cull_back, shadows_disabled;
 
-uniform sampler2D rumore : repeat_enable, filter_linear_mipmap;
+global uniform sampler2D water_noise_tex;
 /** Il pavimento della stanza, nel mondo. */
 uniform float pavimento = 0.0;
 uniform float quota = 1.12;
@@ -29,10 +29,10 @@ float riga(float y, float centro, float larga) {
 void fragment() {
 	vec3 a = abs(normalize(v_norm));
 	vec2 uv = a.y > 0.7 ? v_mondo.xz : (a.x > a.z ? v_mondo.zy : v_mondo.xy);
-	float n1 = texture(rumore, uv * vec2(0.55, 0.9)).r;
-	float n2 = texture(rumore, uv * vec2(2.3, 1.7) + 0.37).r;
-	float n3 = texture(rumore, uv * vec2(7.0, 6.0) + 0.11).r;
-	float cola = texture(rumore, vec2(uv.x * 3.1, uv.y * 0.16)).r;
+	float n1 = texture(water_noise_tex, uv * vec2(0.55, 0.9)).r;
+	float n2 = texture(water_noise_tex, uv * vec2(2.3, 1.7) + 0.37).r;
+	float n3 = texture(water_noise_tex, uv * vec2(7.0, 6.0) + 0.11).r;
+	float cola = texture(water_noise_tex, vec2(uv.x * 3.1, uv.y * 0.16)).r;
 	float y = v_mondo.y - pavimento + (n1 - 0.5) * 0.035 + (n2 - 0.5) * 0.014;
 	float sotto = 1.0 - smoothstep(quota - 0.012, quota + 0.006, y);
 	float piano = smoothstep(0.7, 0.95, normalize(v_norm).y);
@@ -47,7 +47,7 @@ void fragment() {
 	vec3 bianco = vec3(0.60, 0.63, 0.60);
 	float al = max(umido * (1.0 - 0.5 * piano), sale);
 	ALBEDO = mix(scuro, bianco, clamp(sale / max(al, 0.001), 0.0, 1.0));
-	ROUGHNESS = mix(mix(0.55, 0.10, bagnato), 0.95, clamp(sale * 1.5, 0.0, 1.0));
+	ROUGHNESS = mix(mix(0.55, 0.10 + 0.16 * piano, bagnato), 0.95, clamp(sale * 1.5, 0.0, 1.0));
 	SPECULAR = 0.55;
 	ALPHA = clamp(al * forza, 0.0, 0.92);
 }

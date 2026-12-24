@@ -15,7 +15,7 @@ SPEC = {
     'pel_coniglio': ('N', 0.42, 'z', 'basso', 1024), 'pel_papera': ('N', 0.36, 'z', 'basso', 1024),
     'pel_polpo': ('N', 0.33, 'z', 'basso', 1024), 'pel_elefante': ('N', 0.40, 'z', 'basso', 1024),
     'pel_foca': ('N', 0.38, 'z', 'basso', 1024), 'bambola_souvenir': ('N', 0.40, 'z', 'basso', 1024),
-    'seggiolina': ('B', 0.56, 'z', 'basso', 512), 'sedia_attesa': ('N', 0.86, 'z', 'basso', 1024),
+    'seggiolina': ('B', 0.56, 'z', 'basso', 512),
     'giostrina': ('N', 0.55, 'z', 'alto', 512), 'sandaletti': ('N', 0.17, 'x', 'basso', 512),
     'vassoio': ('N', 0.28, 'x', 'basso', 512),
 }
@@ -80,7 +80,7 @@ def colpo(bvh, x, z, y0):
 
 def cerotto(bvh, bm, x, z, lungo, largo, gradi, alt, strati):
     """Un cerotto steso sulla stoffa: una griglia proiettata da davanti, spesso 1 mm, col tampone al centro."""
-    nu, nv = 14, 6
+    nu, nv = 10, 4
     ca, sa = math.cos(math.radians(gradi)), math.sin(math.radians(gradi))
     griglia = {}
     for i in range(nu + 1):
@@ -116,6 +116,7 @@ def fai(nome):
     asp, misura, asse, origine, lato = SPEC[nome]
     bpy.ops.wm.read_factory_settings(use_empty=True)
     bpy.ops.import_scene.gltf(filepath=os.path.join(QUI, 'meshy', '%s_%s.glb' % (nome, asp)))
+    bersaglio = {'bambola_souvenir': 3200, 'giostrina': 2600, 'seggiolina': 1400, 'sandaletti': 1600, 'vassoio': 300}.get(nome, 2300)
     for img in bpy.data.images:
         if img.size[0] > lato:
             img.scale(lato, lato)
@@ -124,6 +125,20 @@ def fai(nome):
         o.select_set(True)
     bpy.context.view_layer.objects.active = ms[0]
     bpy.ops.object.transform_apply(location=True, rotation=True, scale=True)
+    n = sum(len(o.data.polygons) for o in ms)
+    if n > bersaglio:
+        for o in ms:
+            # (i vertici doppi delle cuciture UV vanno uniti prima, se no la decimazione apre crepe)
+            bm = bmesh.new()
+            bm.from_mesh(o.data)
+            bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=1e-4)
+            bm.to_mesh(o.data)
+            for f in o.data.polygons:
+                f.use_smooth = True
+            md = o.modifiers.new('d', 'DECIMATE')
+            md.ratio = bersaglio / n
+            bpy.context.view_layer.objects.active = o
+            bpy.ops.object.modifier_apply(modifier='d')
     pts = np.array([v.co for o in ms for v in o.data.vertices])
     mn, mx = pts.min(0), pts.max(0)
     d = mx - mn
@@ -193,7 +208,7 @@ def fai(nome):
         base = max((p - ps[0]).dot(n) for p in ps)
         fondo = min((p - ps[0]).dot(n) for p in ps)
         bm = bmesh.new()
-        bmesh.ops.create_uvsphere(bm, u_segments=28, v_segments=20, radius=1.0)
+        bmesh.ops.create_uvsphere(bm, u_segments=20, v_segments=14, radius=1.0)
         bmesh.ops.delete(bm, geom=[w for w in bm.verts if w.co.z < -0.45], context='VERTS')
         for f in bm.faces:
             f.smooth = True

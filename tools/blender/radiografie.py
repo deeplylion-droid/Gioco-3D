@@ -174,58 +174,66 @@ def dita(base, punte, lung, r, curva=0.0):
     return a
 
 
+def capsula(p, q, r):
+    p, q = np.array(p, float), np.array(q, float)
+    d = q - p; L = np.hypot(*d); u = d / L
+    t = np.clip((X - p[0]) * u[0] + (Y - p[1]) * u[1], 0, L)
+    return np.hypot(X - p[0] - u[0] * t, Y - p[1] - u[1] * t) / r
+
+
 def mano():
-    """Una mano piccola, da bambino, con la pelle fra le dita e un braccialetto di perline."""
+    """Una mano piccola, da bambino, dentro un guanto da grande: le ossa arrivano a metà delle dita (racconto.md, 10)."""
     a = np.zeros_like(X)
-    s = 0.80
-    polso = np.array([0.0, -0.085])
+    s = 0.62
     teste = [(-0.052, 0.128), (-0.018, 0.158), (0.020, 0.150), (0.055, 0.112)]
     radici = [(-0.020, -0.050), (-0.007, -0.047), (0.007, -0.048), (0.019, -0.053)]
-    carne = np.zeros_like(X)
-    for (tx, ty), (bx, by) in zip(teste, radici):
-        p, q = np.array((bx, by)) * s, np.array((tx, ty)) * s
-        a += dita(p, q, [0.36, 0.28, 0.20, 0.15], 0.0040) * 0.62
-        d = q - p; L = np.hypot(*d); u = d / L
-        t = np.clip(((X - p[0]) * u[0] + (Y - p[1]) * u[1]), 0, L * 1.03)
-        dist = np.hypot(X - p[0] - u[0] * t, Y - p[1] - u[1] * t)
-        carne = np.maximum(carne, np.sqrt(np.clip(1 - (dist / 0.0092) ** 2, 0, None)))
-    p, q = np.array((0.026, -0.062)) * s, np.array((0.094, 0.030)) * s
-    a += dita(p, q, [0.42, 0.33, 0.25], 0.0045) * 0.62
-    d = q - p; L = np.hypot(*d); u = d / L
-    t = np.clip(((X - p[0]) * u[0] + (Y - p[1]) * u[1]), 0, L * 1.03)
-    carne = np.maximum(carne, np.sqrt(np.clip(1 - (np.hypot(X - p[0] - u[0] * t, Y - p[1] - u[1] * t) / 0.0105) ** 2, 0, None)))
-    # il palmo e la pelle fra le dita: un ventaglio con l'orlo a festoni, fino all'ultima falange
-    ang = np.arctan2(X - 0.002, Y + 0.052)
-    rag = np.hypot(X - 0.002, Y + 0.052)
-    angs = [np.arctan2(q[0] * s - 0.002, q[1] * s + 0.052) for q in teste] + [np.arctan2(0.094 * s - 0.002, 0.030 * s + 0.052)]
-    lun = [np.hypot(q[0] * s - 0.002, q[1] * s + 0.052) for q in teste] + [np.hypot(0.094 * s - 0.002, 0.030 * s + 0.052)]
-    orlo = np.interp(ang, angs, lun, left=0, right=0)
-    mezzo = np.zeros_like(X)
-    for i in range(4):
-        m = (ang - angs[i]) / (angs[i + 1] - angs[i])
-        mezzo = np.where((m >= 0) & (m <= 1), np.sin(np.pi * np.clip(m, 0, 1)), mezzo)
-    bordo = orlo * (0.86 - 0.20 * mezzo)
-    ragna = (rag < bordo) * (0.32 + 0.08 * rumore(5, 21) * 0.5)
-    ragna += np.exp(-((rag - bordo) / 0.0010) ** 2) * (orlo > 0) * 0.16
-    # le venature della pelle
-    ragna += (rag < bordo) * np.clip(np.sin(ang * 46 + rumore(14, 23) * 1.6) - 0.86, 0, 1) * 0.5
-    palmo = np.sqrt(np.clip(1 - ((X - 0.001) / 0.033) ** 2 - ((Y + 0.045) / 0.040) ** 2, 0, None))
-    avam = (np.abs(X) < 0.021 + 0.002 * np.sin(Y * 40)) * (Y < -0.05) * np.sqrt(np.clip(1 - (X / 0.0235) ** 2, 0, None))
-    a += np.maximum(np.maximum(carne * 0.30, palmo * 0.40), avam * 0.40) + ragna * 0.95
-    # il carpo: sassolini
+    T = lambda p: np.array(p) * s + (0, -0.030)
+    pelle = np.full_like(X, 9.0)
+    for (t, b) in zip(teste, radici):
+        a += dita(T(b), T(t), [0.36, 0.28, 0.20, 0.15], 0.0034) * 0.66
+        pelle = np.minimum(pelle, capsula(T(b), T(t), 0.0072))
+    a += dita(T((0.026, -0.062)), T((0.094, 0.030)), [0.42, 0.33, 0.25], 0.0037) * 0.66
+    pelle = np.minimum(pelle, capsula(T((0.026, -0.062)), T((0.094, 0.030)), 0.0082))
+    pelle = np.minimum(pelle, np.sqrt((X / 0.027) ** 2 + ((Y + 0.060) / 0.034) ** 2))
+    pelle = np.minimum(pelle, np.where(Y < -0.07, np.abs(X) / (0.0165 + 0.001 * np.sin(Y * 50)), 9))
+    a += np.sqrt(np.clip(1 - pelle ** 2, 0, None)) * 0.34
     for (cx, cy, r) in [(-.012, -.054, .0052), (-.002, -.052, .0058), (.009, -.055, .0050), (-.010, -.065, .0050), (.001, -.064, .0056), (.011, -.066, .0048), (.018, -.059, .0040)]:
-        e = np.hypot(X - cx, Y - cy) / r
+        c = T((cx, cy)); e = np.hypot(X - c[0], Y - c[1]) / (r * s * 1.1)
         a += np.sqrt(np.clip(1 - e ** 2, 0, None)) * 0.42 + np.exp(-((e - .92) / .16) ** 2) * 0.22
-    a += osso((-0.0095, -0.078), (-0.011, -0.24), 0.0052) * 0.62 + osso((0.0095, -0.077), (0.0105, -0.24), 0.0060) * 0.62
-    # il braccialetto: perline di vetro su un filo
-    for i in range(15):
-        t = i / 14 * 2 - 1
-        for lato, k in ((1, 1.0), (-1, 0.6)):
-            cx = 0.0265 * t
-            cy = -0.113 + 0.0052 * lato * np.sqrt(max(1 - t * t, 0)) - 0.002 * t
-            e = np.hypot(X - cx, Y - cy) / (0.0027 if i % 3 else 0.0036)
-            a += (np.sqrt(np.clip(1 - e ** 2, 0, None)) * 1.1 - np.exp(-(e / 0.28) ** 2) * 0.7).clip(0) * k
-    salva(pellicola(a, 14, 1.05), 'mano')
+    a += osso((-0.0072, -0.082), (-0.009, -0.24), 0.0042) * 0.64 + osso((0.0072, -0.081), (0.009, -0.24), 0.0048) * 0.64
+    # il guanto: vuoto in punta, la stoffa si vede solo dove è di taglio (l'orlo della sagoma)
+    G = [((-0.030, -0.030), (-0.066, 0.110)), ((-0.010, -0.026), (-0.022, 0.150)), ((0.012, -0.028), (0.026, 0.142)),
+         ((0.032, -0.036), (0.070, 0.098)), ((0.034, -0.068), (0.118, 0.018))]
+    g = np.full_like(X, 9.0)
+    for k, (p, q) in enumerate(G):
+        g = np.minimum(g, capsula(p, q, [0.0150, 0.0160, 0.0155, 0.0140, 0.0165][k]) )
+    palmo = np.maximum(np.abs(X - 0.002) / 0.054, np.abs(Y + 0.062) / 0.062)
+    palmo = np.sqrt(((X - 0.002) / 0.056) ** 4 + ((Y + 0.060) / 0.066) ** 4) ** 0.5
+    g = np.minimum(g, palmo)
+    polsino = np.where((Y < -0.10) & (Y > -0.168), np.abs(X - 0.002) / (0.040 + (-0.10 - Y) * 0.16), 9)
+    g = np.minimum(g, polsino)
+    dentro = (g < 1).astype(np.float32)
+    morb = gaussian_filter(dentro, 1.0)
+    orlo = np.clip(morb * (1 - gaussian_filter(dentro, 3.2)) * 3.2, 0, 1)
+    a += morb * (0.10 + 0.012 * rumore(3, 31)) + orlo * 0.26
+    a += cuciture((0.0, -0.050), (0, 1), 0.016, 0.052)
+    a += dentro * (np.exp(-((Y + 0.158) / 0.0018) ** 2) * 0.34 + np.exp(-((Y + 0.150) / 0.0011) ** 2) * 0.20)
+    e = np.hypot(X - 0.002, Y + 0.135) / 0.0055
+    a += (e < 1) * 0.9 - np.exp(-(e / 0.3) ** 2) * 0.4
+    salva(pellicola(a, 14, 1.12), 'mano')
+
+
+def cuciture(centro, dir_, passo, lungo):
+    """Le tre cuciture sul dorso del guanto: trattini di filo."""
+    c, d = np.array(centro, float), np.array(dir_, float)
+    d = d / np.hypot(*d)
+    t = (X - c[0]) * d[0] + (Y - c[1]) * d[1]
+    n = -(X - c[0]) * d[1] + (Y - c[1]) * d[0]
+    a = np.zeros_like(X)
+    for k in (-1, 0, 1):
+        nn = n - k * passo * (1 + t * 3.0)
+        a += np.exp(-(nn / 0.0011) ** 2) * (np.abs(t) < lungo / 2) * (0.35 + 0.65 * (np.sin(t * 2200) > -0.3)) * 0.42
+    return a
 
 
 def torace():
@@ -344,6 +352,8 @@ def pugno():
     a += ((n > 0.030) & (n < 0.0345) & (t > -0.01) & (t < 0.044)) * 0.20
     e = np.hypot(X - braccio0[0] - k[0] * 0.030, Y - braccio0[1] - k[1] * 0.030) / 0.0055
     a += (e < 1) * 0.9 - np.exp(-(e / 0.3) ** 2) * 0.4
+    dd = np.array(P(0.084, 0.0)) - np.array(P(0.066, -0.055))
+    a += cuciture(P(0.071, -0.024), dd, 0.0125, 0.052)
     salva(pellicola(a, 15, 1.0), 'pugno')
 
 

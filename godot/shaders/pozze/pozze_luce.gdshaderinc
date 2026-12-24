@@ -40,10 +40,9 @@ vec3 pozze_proiezione(vec2 p, float h) {
 	for (int dz = -1; dz <= 1; dz++) {
 		for (int dx = -1; dx <= 1; dx++) {
 			ivec2 k = ivec2(cella) + ivec2(dx, dz);
-			if (k.x < 0 || k.y < 0 || k.x > 4 || k.y > 4) {
-				continue;
-			}
-			vec4 z = pozze[k.y * 5 + k.x];
+			// (niente continue nei cicli: pianta il Vulkan software, DECISIONI)
+			float c_e = (k.x < 0 || k.y < 0 || k.x > 4 || k.y > 4) ? 0.0 : 1.0;
+			vec4 z = pozze[clamp(k.y, 0, 4) * 5 + clamp(k.x, 0, 4)] * c_e;
 			vec2 d = abs(q - (vec2(k) - 2.0) * POZZE_PASSO) - (0.5 + 0.3 * z.a);
 			float e = length(max(d, vec2(0.0))) + min(max(d.x, d.y), 0.0);
 			c += z.rgb * (1.0 - smoothstep(-sfuma, sfuma, e)) * (0.72 + 0.75 * smoothstep(0.0, 0.45, -e));
