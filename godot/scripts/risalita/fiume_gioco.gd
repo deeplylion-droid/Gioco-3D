@@ -3304,6 +3304,8 @@ func _approdo() -> void:
 func _approdo_galleria() -> void:
 	var sc := _metti("scaletta_banchina", Vector3(APPRODO.x + 1.1, FONDO + 0.05, 2.5), 180.0)
 	sc.name = "Scaletta"
+	# (i corrimano stanno sull'orlo: non ci si passa attraverso)
+	_muro_box(Vector3(0.8, 0.75, 0.5), Vector3(APPRODO.x + 1.1, 0.375, 2.37), null)
 	_a_terra(_metti("ciambella", Vector3(X0 + 1.0, 0, PORTA_Z - 2.5), 15.0))
 	_metti("salvagente", Vector3(-35.9, 0, PORTA_Z - 2.7), 0.0)
 	_ostacolo(Vector3(-35.9, 0, PORTA_Z - 2.7), 0.5, 1.4)
