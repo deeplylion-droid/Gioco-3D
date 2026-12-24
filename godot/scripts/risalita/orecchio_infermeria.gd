@@ -35,6 +35,7 @@ var _battito := 0.0
 var _volume := 0.0
 var _piastra: Node3D
 var _dove := Transform3D.IDENTITY
+var _qui_g := Vector3.ZERO
 
 
 ## Un punto da ascoltare: si usa solo col fonendoscopio.
@@ -213,7 +214,14 @@ func _comincia(p: Punto) -> void:
 	_piastra.global_transform = Transform3D(Basis(n.cross(giu), n, giu), qui)
 	_piastra.visible = true
 	var corpo := Corpo.di(g) if g and Corpo.attivo else null
-	if corpo and g.camera.global_position.distance_to(qui) < 1.05:
+	# ti chini lì: la faccia a due spanne dalla cosa
+	_qui_g = g.global_position if g else Vector3.ZERO
+	if g:
+		var da := g.camera.global_position - qui
+		var occhi := qui + da.normalized() * minf(0.62, da.length())
+		occhi.y = maxf(occhi.y, qui.y + 0.16)
+		RegiaCamera.scena(&"orecchio", Transform3D(Basis.looking_at(qui + Vector3.UP * (0.10 if su != &"grata" else 0.0) - occhi, Vector3.UP if su != &"grata" else -g.global_basis.z), occhi), 0.0, 0.40)
+	if corpo:
 		_dove = Transform3D(Corpo.base_mano(-giu, n), qui + n * 0.030 + giu * 0.125)
 		corpo.mano(Corpo.SINISTRA).vai(_dove, &"pinza", 0.22)
 	set_process(true)
@@ -239,7 +247,7 @@ func _process(delta: float) -> void:
 	var p := punti[su] as Punto
 	if su == &"agnello":
 		(p.get_meta(&"sala") as SalaAttesa).ascoltato = true
-	var lontano := g.camera.global_position.distance_to(_piastra.global_position) > 2.6
+	var lontano := g.global_position.distance_to(_qui_g) > 0.35
 	if not Input.is_action_pressed(&"interact") or lontano or GameState.is_dying or not g.input_enabled:
 		smetti()
 		return
@@ -271,6 +279,7 @@ func smetti() -> void:
 	_voce.stop()
 	_seconda.stop()
 	_piastra.visible = false
+	RegiaCamera.lascia(&"orecchio", 0.35)
 	var g := _giocatore()
 	var corpo := Corpo.di(g) if g and Corpo.attivo else null
 	if corpo:

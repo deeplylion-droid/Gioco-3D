@@ -150,6 +150,7 @@ func _inquadra(k: float) -> void:
 		occhi += Vector3(-0.24, 0.20, 0.42) * smoothstep(3.5, 4.8, k)
 		campo = lerpf(CAMPO, CAMPO_ORSO, smoothstep(4.2, 5.3, k))
 	else:
+		occhi += Vector3(-0.16, 0.24, 0.40) * smoothstep(-0.4, 0.9, k)
 		guarda = Vector3(2.3, 1.7, 2.6).lerp(Vector3(1.70, 0.68, 1.75), smoothstep(0.1, 0.9, k))
 		rollio = lerpf(0.10, 0.0, smoothstep(0.0, 1.0, k))
 	var posa := Transform3D(Basis.looking_at((guarda - occhi).normalized(), Vector3.UP), occhi)
@@ -236,7 +237,7 @@ func _apri_tela(k: float) -> void:
 		var fuori: float = q["fuori"]
 		var dentro: float = q["dentro"]
 		var largo := lerpf((_varco + 0.03 * signf(dentro - fuori) - fuori) / (dentro - fuori), 1.0, k)
-		(q["nodo"] as Node3D).transform = (q["posa"] as Transform3D) * Transform3D(Basis.from_scale(Vector3(largo, lerpf(LUNGA_TELA, 1.0, k), 1.0)), Vector3(fuori * (1.0 - largo), 0.0, 0.0))
+		(q["nodo"] as Node3D).transform = Transform3D(Basis.from_scale(Vector3(largo, lerpf(LUNGA_TELA, 1.0, k), 1.0)), Vector3(fuori * (1.0 - largo), 0.0, 0.0)) * (q["posa"] as Transform3D)
 
 
 # --- L'acqua --------------------------------------------------------------------------------------------------------
@@ -335,7 +336,8 @@ func _taglia_tenda() -> void:
 	var tenda := infermeria.get(&"tenda") as Node3D
 	var mi := tenda.find_children("*", "MeshInstance3D", true, false)[0] as MeshInstance3D
 	var a := mi.mesh.surface_get_arrays(0)
-	var v: PackedVector3Array = a[Mesh.ARRAY_VERTEX]
+	# (i conti nello spazio della tenda, in metri: la mesh ha le sue unità)
+	var v: PackedVector3Array = tenda.global_transform.affine_inverse() * mi.global_transform * (a[Mesh.ARRAY_VERTEX] as PackedVector3Array)
 	var ind: PackedInt32Array = a[Mesh.ARRAY_INDEX]
 	# (il varco fra i due teli: il tratto più lungo senza stoffa)
 	var pieno := PackedByteArray()
@@ -388,9 +390,9 @@ func _taglia_tenda() -> void:
 		tela.mesh = m
 		tela.material_override = tm
 		tela.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-		mi.get_parent().add_child(tela)
-		tela.transform = mi.transform
-		_teli.append({"nodo": tela, "posa": mi.transform, "fuori": x0 if k == 1 else x1, "dentro": x1 if k == 1 else x0})
+		tenda.add_child(tela)
+		tela.global_transform = mi.global_transform
+		_teli.append({"nodo": tela, "posa": tela.transform, "fuori": x0 if k == 1 else x1, "dentro": x1 if k == 1 else x0})
 	_apri_tela(0.0)
 
 
@@ -400,7 +402,7 @@ func varco_tenda() -> float:
 		return -1.0
 	var x := []
 	for q in _teli:
-		x.append(((q["nodo"] as Node3D).transform * Vector3(q["dentro"], 0, 0)).x)
+		x.append(((q["nodo"] as Node3D).transform * (q["posa"] as Transform3D).affine_inverse() * Vector3(q["dentro"], 0, 0)).x)
 	return absf(x[0] - x[1])
 
 
