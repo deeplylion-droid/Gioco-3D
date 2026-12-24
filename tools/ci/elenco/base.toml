@@ -51,6 +51,7 @@ python3 tools/ci/controllo_isole.py
 
 [[test]]
 nome = "Controllo degli script"
+vietato = ["SHADER ERROR"]
 subito = true
 comando = '''
 godot --headless --path godot --script res://tests/check_scripts.gd

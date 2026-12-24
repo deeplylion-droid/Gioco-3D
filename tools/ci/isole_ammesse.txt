@@ -22,7 +22,10 @@ assets/ambiente/sala/sala_vasca_centrale.glb | sala_vasca_offerte | 5.0 | disegn
 assets/ambienti_interni/stanzino.gltf | porta_stanzino | 10.5 | anta che si apre: fessura col telaio
 assets/ambienti_interni/stanzino.gltf | luce_emergenza_stanzino_01 | 101 | fissata al muro ovest, che sta nel modello degli spogliatoi accanto: nel gioco montato tocca
 assets/ambiente/inseguimento/inseguimento_struttura.glb | ins_A_collare | 60 | collare attorno al tubo della torre sul muro ovest: il tubo sta nel modello della torre (qui il collare sembra a 6 cm da tutto); nel gioco montato è a 3,9 mm dal tubo, il gioco dell'intaglio (4 mm, come i collari della torre)
-# Build di stupore, 24 dicembre: misurati dal coordinatore contro le altre mesh dello stesso modello (il controllo guarda una mesh sola)
-assets/infermeria/sala_attesa/pel_polpo.glb | Cerotti | 23 | cerotto incollato sull'occhio del pupazzo, che è un'altra mesh: la tocca (0,03 mm)
-assets/infermeria/sala_attesa/pel_foca.glb | Cerotti | 43 | cerotto incollato sull'occhio del pupazzo, che è un'altra mesh: la tocca (0,06 mm)
-assets/lumino/lumino.glb | Viso | 14 | palpebre e bocca disegnate sulla cupola del lumino, che è un'altra mesh: la toccano (0,04 mm)
+# Decisione del coordinatore del 24 dicembre: si ammettono se toccano davvero. Misurato: tutti e 16 i pezzi incrociano la mesh
+# dello scafo e quella della corda (stesso modello, un'altra mesh: il controllo guarda solo la loro).
+assets/racconto/finale/scialuppa_culla.glb | Ferro_ferro | 410 | anelli e ganci di ferro infilati nello scafo, con la corda che ci passa dentro
+# Stessa regola, misurato il 24 dicembre (gli spigoli di una mesh bucano l'altra):
+assets/infermeria/sala_attesa/pel_foca.glb | Cerotti | 43 | il cerotto incrocia la mesh del corpo del peluche
+assets/infermeria/sala_attesa/pel_polpo.glb | Cerotti | 23 | il cerotto incrocia la mesh del corpo del peluche
+assets/lumino/lumino.glb | Viso | 14 | il viso del lumino incrocia la mesh della cupola

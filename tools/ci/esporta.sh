@@ -12,6 +12,8 @@ if ! command -v xvfb-run > /dev/null || ! ls /usr/share/vulkan/icd.d/lvp_icd*.js
   sudo apt-get install -y -qq mesa-vulkan-drivers xvfb > /dev/null
 fi
 esporta() {
+  # (le scene già convertite da un'esportazione di prima non passano più dalla cottura: 16 shader invece di 158)
+  rm -rf godot/.godot/exported
   xvfb-run -a -s "-screen 0 320x180x24" godot --path godot --rendering-driver vulkan --export-release "$@" 2>&1 | tee build/esporta.log
   local cotti; cotti=$(grep -c "vulkan.cache" build/esporta.log || true)
   echo "shader cotti nel pacchetto: $cotti"

@@ -41,6 +41,7 @@ jobs:
             tools
             docs/tecnico
             docs/release
+            assets_src/audio
             .github
 
       - name: Cache di Godot e dei template
@@ -54,8 +55,9 @@ jobs:
       - name: Godot, i template e l'involucro
         run: bash tools/ci/prepara_godot.sh
 
-      - name: Gli elenchi dei test sono scritti bene e nessun test è rimasto fuori
-        run: python3 tools/ci/test.py controlla
+      # (un test rimasto fuori dagli elenchi è un rosso del verdetto, tools/ci/elenco/tecnica.toml: non ferma gli altri)
+      - name: Gli elenchi dei test sono scritti bene
+        run: python3 tools/ci/test.py elenca > /dev/null || { python3 tools/ci/test.py elenca; exit 1; }
 
       - name: L'involucro di godot rilancia una volta solo il crash noto del renderer finto (prova con un godot finto)
         run: |
