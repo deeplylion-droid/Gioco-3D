@@ -96,6 +96,9 @@ static func b(v: Array) -> Vector3:
 ## Lei conta fino a dieci e la torre si spegne un piano per colpo (ContaTorre, 24 dicembre). Falso: le luci restano accese.
 @export var conta := true
 var conta_nodo: ContaTorre
+## La lanterna di vetro al posto del soffitto, la pioggia nel vuoto e i vetri che cedono (TempestaTorre, 24 dicembre).
+@export var lanterna := true
+var tempesta_torre: TempestaTorre
 ## Le condotte sono nella sala (anche costruite a pezzi, dopo).
 signal inseguimento_aggiunto(nodo: Node3D)
 var inseguimento: Node3D
@@ -334,6 +337,11 @@ func _passi() -> Array:
 	if crea_luci:
 		out.append_array(_passi_luci())
 	out.append(_luce_lei)
+	if lanterna:
+		tempesta_torre = TempestaTorre.new()
+		tempesta_torre.torre = self
+		out.append(func(): add_child(tempesta_torre))
+		out.append_array(tempesta_torre.passi())
 	out.append(_conta_crea)
 	out.append(_aggiungi_inseguimento)
 	out.append(_fuori_dal_blackout)
@@ -1517,6 +1525,9 @@ func _faro(radice: Node3D, p: Vector3, mira: Vector3, attacco = null) -> void:
 	corpo.add_child(lente)
 	lente.rotation_degrees = Vector3(90, 0, 0)
 	lente.position = Vector3(0, 0, -0.145)
+	if not has_meta(&"fari"):
+		set_meta(&"fari", [])
+	(get_meta(&"fari") as Array).append([lente])
 	# staffa a U attorno al corpo e braccio fino alla colonna; i due perni reggono il corpo nella staffa (senza, il
 	# corpo stava sospeso a 4 cm dai bracci)
 	for sg in [-1.0, 1.0]:
@@ -1529,6 +1540,7 @@ func _faro(radice: Node3D, p: Vector3, mira: Vector3, attacco = null) -> void:
 		var da := corpo.to_global(Vector3(0, -0.26, 0))
 		_asta(radice, da, _fino_al_sostegno(da, attacco), 0.04, metallo)
 	var l := SpotLight3D.new()
+	(get_meta(&"fari") as Array)[-1].append(l)
 	l.light_color = Color(1.0, 0.88, 0.72)
 	l.light_energy = 16.0
 	l.spot_range = 30.0
