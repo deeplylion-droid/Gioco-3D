@@ -1,0 +1,3 @@
+# I godot/tests/test_*.gd che la CI non esegue, uno per riga, col motivo dopo il #.
+# Quelli «mai in CI» non c'erano nemmeno nel vecchio build.yml (24 dicembre): sono prototipi o prove a mano.
+test_strati_luci.gd            # lo esegue la Prova su Vulkan (prova_vulkan.yml, lavoro di debug della torre)

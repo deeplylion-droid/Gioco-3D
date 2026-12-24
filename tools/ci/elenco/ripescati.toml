@@ -1,0 +1,53 @@
+# Test che esistevano ma che nessuna build eseguiva: li ha trovati «test.py controlla» il 24 dicembre.
+
+[[test]]
+nome = "test_agnellino: L'agnellino della scala di C2 (tappa 7 B) inseguito dal giocatore che corre: compare col blackout salendo la"
+file = "test_agnellino.gd"
+
+[[test]]
+nome = "test_api_meccaniche: Le API comuni della squadra meccaniche: SensoDiLei, WaterMix.VIVA, LanternaViva (curve), WaterHitbox a classi,"
+file = "test_api_meccaniche.gd"
+
+[[test]]
+nome = "test_effetti_inseguimento: Test degli effetti dell'inseguimento nel tunnel (EffettiInseguimento), senza schermo: un bersaglio finto va lu"
+file = "test_effetti_inseguimento.gd"
+fps = 0
+
+[[test]]
+nome = "test_lei_tunnel: Test di lei nel tunnel del viaggio sottomarino (LeiTunnel), in un tunnel finto con le misure del piano di"
+file = "test_lei_tunnel.gd"
+
+[[test]]
+nome = "test_lei_tunnel_strada: Test di lei lungo la strada vera del tunnel del viaggio sottomarino (SalaSottomarino di ambienti-2, la collisi"
+file = "test_lei_tunnel_strada.gd"
+
+[[test]]
+nome = "test_luci_accese: Test (renderer vero; llvmpipe con xvfb): le luci che si accendono o si spengono durante il gioco non compilano"
+file = "test_luci_accese.gd"
+fps = 0
+vulkan = true
+
+[[test]]
+nome = "test_sottomarino: Test del tunnel del viaggio sottomarino (SalaSottomarino), senza schermo: la geometria costruita dalla strada."
+file = "test_sottomarino.gd"
+fps = 0
+
+[[test]]
+nome = "test_sottomarino_arredi: Test degli arredi di ambienti-1 nel tunnel del viaggio sottomarino (SottomarinoArrediA1), senza schermo:"
+file = "test_sottomarino_arredi.gd"
+fps = 0
+
+[[test]]
+nome = "test_sottomarino_gioco: Test di gioco del tunnel del viaggio sottomarino, col giocatore vero, nella scena di prova"
+file = "test_sottomarino_gioco.gd"
+
+[[test]]
+nome = "test_sottomarino_lei: Test di lei che insegue nel tunnel sottomarino (SalaSottomarino), senza schermo, con un bersaglio finto al pos"
+file = "test_sottomarino_lei.gd"
+fps = 0
+
+[[test]]
+nome = "spot/test_occhio_passo: Lo spot si fa in due (regia e lettore): l'occhio vero nel video pulsa con un OcchioIpnotico in [member"
+file = "spot/test_occhio_passo.gd"
+fps = 0
+

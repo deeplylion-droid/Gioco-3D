@@ -1,0 +1,268 @@
+#!/usr/bin/env python3
+"""I test della CI: li legge da tools/ci/elenco/*.toml, li divide fra i lavori paralleli e li esegue.
+
+    python3 tools/ci/test.py controlla               l'elenco è scritto bene e nessun godot/tests/test_*.gd è rimasto fuori
+    python3 tools/ci/test.py elenca [parola...]      i test (o solo quelli che contengono una delle parole)
+    python3 tools/ci/test.py esegui parola...        esegue qui quelli che contengono una delle parole (nome o file)
+    python3 tools/ci/test.py esegui --subito         quelli veloci che la CI fa subito dopo l'importazione
+    python3 tools/ci/test.py esegui --gruppo 3/10    il terzo di dieci gruppi (lo usa la CI)
+    python3 tools/ci/test.py dividi 10               come vengono i gruppi
+    python3 tools/ci/test.py riepilogo cartella      il verdetto: tutti eseguiti, tutti verdi (lo usa la CI)
+    python3 tools/ci/test.py tempi cartella          aggiorna tools/ci/tempi.json dagli esiti di un giro
+
+Com'è fatto un elenco: tools/ci/elenco/LEGGIMI.md. In una sessione gli "esegui" passano da soli dal lucchetto dei render.
+"""
+import glob
+import hashlib
+import json
+import os
+import re
+import shutil
+import signal
+import subprocess
+import sys
+import time
+import tomllib
+
+RADICE = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+ELENCO = os.path.join(RADICE, "tools/ci/elenco")
+TEMPI = os.path.join(RADICE, "tools/ci/tempi.json")
+FUORI = os.path.join(ELENCO, "fuori_dalla_ci.txt")
+REGISTRI = os.environ.get("REGISTRI", os.path.join(RADICE, "build/registri"))
+LUCCHETTO = "/home/user/tools/render.lock"
+CHIAVI = {"nome", "file", "fps", "argomenti", "ambiente", "vulkan", "thread", "limite_minuti", "vietato", "subito", "comando"}
+LIMITE_MINUTI = 25       # un test che dura di più viene fermato e conta come fallito
+SECONDI_NUOVO = 45       # la stima per un test che non è ancora in tempi.json
+CI = os.environ.get("GITHUB_ACTIONS") == "true"
+
+
+def leggi():
+    """Tutti i test, in ordine; esce con un errore chiaro se un elenco è scritto male."""
+    tempi = json.load(open(TEMPI)) if os.path.exists(TEMPI) else {}
+    test, errori, nomi = [], [], {}
+    for percorso in sorted(glob.glob(os.path.join(ELENCO, "*.toml"))):
+        breve = os.path.relpath(percorso, RADICE)
+        try:
+            with open(percorso, "rb") as f:
+                dati = tomllib.load(f)
+        except tomllib.TOMLDecodeError as e:
+            errori.append(f"{breve}: non si legge: {e}")
+            continue
+        if set(dati) - {"test"}:
+            errori.append(f"{breve}: fuori dai blocchi [[test]] c'è {sorted(set(dati) - {'test'})}")
+        for t in dati.get("test", []):
+            nome = t.get("nome", "")
+            if not nome:
+                errori.append(f"{breve}: un [[test]] senza nome")
+                continue
+            if set(t) - CHIAVI:
+                errori.append(f"{breve}: «{nome[:70]}»: chiavi sconosciute {sorted(set(t) - CHIAVI)}")
+            if ("file" in t) == ("comando" in t):
+                errori.append(f"{breve}: «{nome[:70]}»: serve o file o comando, uno solo")
+            if "file" in t and not os.path.exists(os.path.join(RADICE, "godot/tests", t["file"])):
+                errori.append(f"{breve}: «{nome[:70]}»: godot/tests/{t['file']} non c'è")
+            if nome in nomi:
+                errori.append(f"{breve}: «{nome[:70]}» c'è già in {nomi[nome]}")
+            nomi[nome] = breve
+            t["da"] = breve
+            t["id"] = hashlib.sha1(nome.encode()).hexdigest()[:10]
+            t["secondi"] = tempi.get(nome, SECONDI_NUOVO)
+            test.append(t)
+    if errori:
+        print("\n".join("::error::" + e if CI else e for e in errori))
+        sys.exit(1)
+    return test
+
+
+def usa_vulkan(t):
+    return t.get("vulkan", False) or "vulkan" in t.get("comando", "")
+
+
+def gruppi(test, n):
+    """Divide i test (tranne quelli subito) in n gruppi: i più lunghi per primi, ognuno nel gruppo più scarico."""
+    g = [[] for _ in range(n)]
+    carico = [0.0] * n
+    for t in sorted((t for t in test if not t.get("subito")), key=lambda t: (-t["secondi"], t["nome"])):
+        i = carico.index(min(carico))
+        g[i].append(t)
+        # chi usa Vulkan paga una volta l'installazione dei driver
+        carico[i] += t["secondi"] + 2 + (25 if usa_vulkan(t) and not any(usa_vulkan(x) for x in g[i][:-1]) else 0)
+    ordine = {t["id"]: k for k, t in enumerate(test)}
+    return [(sorted(x, key=lambda t: ordine[t["id"]]), c) for x, c in zip(g, carico)]
+
+
+def comando(t):
+    if "comando" in t:
+        return t["comando"]
+    fps = t.get("fps", 60)
+    parti = ["godot"] + ([] if t.get("vulkan") else ["--headless"]) + ["--path", "godot"]
+    if t.get("vulkan"):
+        parti += ["--rendering-driver", "vulkan", "--resolution", "320x180"]
+    if fps:
+        parti += ["--fixed-fps", str(fps)]
+    parti += ["--script", "res://tests/run.gd", "--", "res://tests/" + t["file"]]
+    riga = " ".join(parti) + (" " + t["argomenti"] if t.get("argomenti") else "")
+    if t.get("vulkan"):
+        riga = 'tools/ci/senza_bug.sh xvfb-run -a -s "-screen 0 320x180x24" ' + riga
+    return riga
+
+
+def prepara_vulkan():
+    if shutil.which("xvfb-run") and glob.glob("/usr/share/vulkan/icd.d/lvp_icd*.json"):
+        return
+    subprocess.run("sudo apt-get update -qq && sudo apt-get install -y -qq mesa-vulkan-drivers xvfb > /dev/null", shell=True, check=True)
+
+
+def esegui_uno(t):
+    os.makedirs(REGISTRI, exist_ok=True)
+    registro = os.path.join(REGISTRI, f"{t['id']}.log")
+    if CI:
+        # ogni test parte coi dati dell'utente vuoti: l'esito non dipende da quali test ha prima nel gruppo
+        shutil.rmtree(os.path.expanduser("~/.local/share/godot/app_userdata"), ignore_errors=True)
+        if usa_vulkan(t):
+            prepara_vulkan()
+    pool = os.path.join(RADICE, "godot/override.cfg")
+    if t.get("thread"):
+        with open(pool, "w") as f:
+            f.write(f"[threading]\n\nworker_pool/max_threads={t['thread']}\n")
+    limite = t.get("limite_minuti", LIMITE_MINUTI) * 60
+    ambiente = {**os.environ, **{k: str(v) for k, v in t.get("ambiente", {}).items()}}
+    inizio = time.monotonic()
+    scaduto = False
+    # l'uscita va in un file e non in una pipe: con una pipe le righe dei test costavano millisecondi (Build 51039577674)
+    try:
+        with open(registro, "wb") as f:
+            p = subprocess.Popen(["bash", "-e", "-c", comando(t)], cwd=RADICE, stdout=f, stderr=subprocess.STDOUT,
+                                 env=ambiente, start_new_session=True)
+            try:
+                codice = p.wait(timeout=limite)
+            except subprocess.TimeoutExpired:
+                scaduto = True
+                os.killpg(p.pid, signal.SIGKILL)
+                codice = p.wait()
+    finally:
+        if t.get("thread") and os.path.exists(pool):
+            os.remove(pool)
+    secondi = time.monotonic() - inizio
+    testo = open(registro, encoding="utf-8", errors="replace").read()
+    motivi = []
+    if scaduto:
+        motivi.append(f"fermato dopo {limite // 60} minuti")
+    elif codice:
+        motivi.append(f"codice d'uscita {codice}")
+    for v in t.get("vietato", []):
+        if v in testo:
+            motivi.append(f"nell'uscita c'è «{v}»")
+    print(f"::group::{'ROSSO' if motivi else 'verde'} {secondi:5.0f} s  {t['nome']}" if CI else f"--- {t['nome']}")
+    print(comando(t).strip())
+    print(testo if CI or motivi else "\n".join(testo.splitlines()[-3:]))
+    if CI:
+        print("::endgroup::")
+    righe = []
+    if motivi:
+        righe = [r.strip()[:300] for r in testo.splitlines()
+                 if re.search(r"FALLITO|^\s*FAIL|SCRIPT ERROR|Parse Error|ERROR: BUG|signal \d+|NUOVO |::error", r)][:12]
+        print(f"{'::error::' if CI else ''}{t['nome'][:120]}: {'; '.join(motivi)}" + (f" ({t['da']})" if t["da"] else ""))
+        for r in righe:
+            print("    " + r)
+    sys.stdout.flush()
+    return {"nome": t["nome"], "id": t["id"], "da": t["da"], "secondi": round(secondi, 1), "ok": not motivi, "motivi": motivi, "righe": righe}
+
+
+def esegui(test, etichetta):
+    if not test:
+        print("nessun test")
+        sys.exit(1)
+    if not CI and os.path.isdir(os.path.dirname(LUCCHETTO)) and not os.environ.get("LUCCHETTO_PRESO"):
+        os.environ["LUCCHETTO_PRESO"] = "1"
+        os.execvp("flock", ["flock", LUCCHETTO, sys.executable] + sys.argv)
+    esiti = [esegui_uno(t) for t in test]
+    with open(os.path.join(REGISTRI, f"esiti-{etichetta}.json"), "w") as f:
+        json.dump(esiti, f, ensure_ascii=False, indent=1)
+    rossi = [e for e in esiti if not e["ok"]]
+    print(f"TEST: {len(esiti) - len(rossi)} verdi, {len(rossi)} rossi, {sum(e['secondi'] for e in esiti) / 60:.1f} minuti")
+    for e in rossi:
+        print("  ROSSO", e["nome"])
+    sys.exit(1 if rossi else 0)
+
+
+def leggi_esiti(cartella):
+    esiti = {}
+    for p in glob.glob(os.path.join(cartella, "**/esiti-*.json"), recursive=True):
+        for e in json.load(open(p)):
+            esiti[e["id"]] = e
+    return esiti
+
+
+def riepilogo(test, cartella):
+    esiti = leggi_esiti(cartella)
+    mancano = [t for t in test if t["id"] not in esiti]
+    rossi = [e for e in esiti.values() if not e["ok"]]
+    r = [f"## {'Rosso' if rossi or mancano else 'Verde'}: {len(esiti) - len(rossi)} test verdi, {len(rossi)} rossi, {len(mancano)} non eseguiti", ""]
+    for e in rossi:
+        r += [f"- **{e['nome']}** ({e['da']}): {'; '.join(e['motivi'])}"] + [f"    - `{x}`" for x in e["righe"]]
+    r += [f"- NON ESEGUITO: {t['nome']} ({t['da']})" for t in mancano]
+    r += ["", "I dieci più lunghi:", ""]
+    r += [f"- {e['secondi']:.0f} s · {e['nome'][:100]}" for e in sorted(esiti.values(), key=lambda e: -e["secondi"])[:10]]
+    testo = "\n".join(r)
+    print(testo)
+    if os.environ.get("GITHUB_STEP_SUMMARY"):
+        with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as f:
+            f.write(testo + "\n")
+    sys.exit(1 if rossi or mancano else 0)
+
+
+def controlla(test):
+    fuori = {r.split("#")[0].strip() for r in open(FUORI)} - {""}
+    citati = " ".join(comando(t) for t in test)
+    cartella = os.path.join(RADICE, "godot/tests")
+    male = 0
+    for p in sorted(glob.glob(os.path.join(cartella, "**/test_*.gd"), recursive=True)):
+        f = os.path.relpath(p, cartella)
+        if "res://tests/" + f not in citati and f not in fuori:
+            print(f"{'::error::' if CI else ''}godot/tests/{f} non è in nessun elenco: mettilo in tools/ci/elenco/<squadra>.toml "
+                  "(o, col motivo, in tools/ci/elenco/fuori_dalla_ci.txt)")
+            male += 1
+    print(f"elenco: {len(test)} test, {len(fuori)} fuori dalla CI col motivo, {male} dimenticati")
+    sys.exit(1 if male else 0)
+
+
+def scelti(test, parole):
+    parole = [p.lower() for p in parole]
+    return [t for t in test if any(p in (t["nome"] + " " + t.get("file", "") + " " + t["da"]).lower() for p in parole)]
+
+
+def main():
+    a = sys.argv[1:]
+    cosa = a[0] if a else ""
+    test = leggi()
+    if cosa == "controlla":
+        controlla(test)
+    elif cosa == "elenca":
+        for t in scelti(test, a[1:]) if a[1:] else test:
+            print(f"{t['secondi']:5.0f} s  {t['nome'][:100]}  [{t['da']}]")
+    elif cosa == "dividi":
+        for i, (g, c) in enumerate(gruppi(test, int(a[1])), 1):
+            print(f"gruppo {i}: {len(g)} test, circa {c / 60:.1f} minuti")
+    elif cosa == "esegui" and len(a) > 1:
+        if a[1] == "--subito":
+            esegui([t for t in test if t.get("subito")], "subito")
+        elif a[1] == "--gruppo":
+            k, n = map(int, a[2].split("/"))
+            esegui(gruppi(test, n)[k - 1][0], str(k))
+        else:
+            esegui(scelti(test, a[1:]), "scelti")
+    elif cosa == "riepilogo":
+        riepilogo(test, a[1])
+    elif cosa == "tempi":
+        tempi = {t["nome"]: t["secondi"] for t in test}
+        tempi.update({e["nome"]: max(1, round(e["secondi"])) for e in leggi_esiti(a[1]).values() if e["nome"] in tempi and e["ok"]})
+        json.dump(tempi, open(TEMPI, "w"), ensure_ascii=False, indent=0, sort_keys=True)
+        print(f"{len(tempi)} tempi scritti")
+    else:
+        print(__doc__)
+        sys.exit(2)
+
+
+if __name__ == "__main__":
+    main()

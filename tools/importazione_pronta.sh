@@ -6,7 +6,6 @@ set -uo pipefail
 cd "$(dirname "$0")/.."
 REPO="deeplylion-droid/Gioco-3D"
 TMP="$(mktemp -d /home/user/importazione.XXXX 2>/dev/null || mktemp -d)"
-GODOT=${GODOT:-godot}
 esito=1
 ID=$(gh api "repos/$REPO/actions/artifacts?name=importazione-pronta&per_page=5" --jq '[.artifacts[] | select(.expired|not)][0].id' 2>/dev/null || true)
 if [ -n "${ID:-}" ] && [ "$ID" != "null" ]; then
@@ -25,7 +24,8 @@ if [ $esito -ne 0 ]; then
   echo "importazione pronta non disponibile: faccio quella normale (lunga)"
   exec bash tools/godot_importa.sh godot
 fi
-"$GODOT" --headless --path godot --import > /dev/null 2>&1 || true
+# Nel pacchetto ci sono anche i file del repository che l'importazione cambia (i .import): sono quelli del commit del
+# pacchetto, e coprirebbero le versioni nuove. Si rimettono quelli di qui, poi la conversione rifà le stesse modifiche.
+git ls-files -m -z godot | xargs -0 -r git checkout -q --
 python3 tools/godot_vram_textures.py godot
-"$GODOT" --headless --path godot --import > /dev/null 2>&1 || true
-echo "importazione completata"
+exec bash tools/godot_importa.sh godot

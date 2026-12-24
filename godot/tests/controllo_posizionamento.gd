@@ -214,7 +214,19 @@ func _run() -> void:
 	# le stanze della Risalita sempre caricate (nascoste col giocatore lontano), come prima del 23 ottobre: nel giro
 	# iniziale il corridoio della zona del personale poggia su di loro, e lì si guarda nel giro che le mostra
 	Engine.set_meta(&"risalita_subito", true)
-	var solo := OS.get_cmdline_user_args().slice(1)
+	var solo := Array(OS.get_cmdline_user_args().slice(1))
+	# parte=K/N: solo i giri K, K+N, K+2N... di ZONE. La CI li fa in lavori paralleli: tutte le parti insieme sono tutti i giri
+	var parte := 0
+	var parti := 1
+	for arg in solo.duplicate():
+		if String(arg).begins_with("parte="):
+			parte = int(String(arg).trim_prefix("parte=").get_slice("/", 0)) - 1
+			parti = int(String(arg).get_slice("/", 1))
+			solo.erase(arg)
+			if parti < 1 or parte < 0 or parte >= parti:
+				check(false, "argomento %s: serve parte=K/N con K fra 1 e N" % arg)
+				get_tree().quit(1)
+				return
 	# una scena da sola (res://...tscn) come argomento: la si controlla come una zona sua (per le prove)
 	for arg in solo:
 		if String(arg).begins_with("res://"):
@@ -224,7 +236,10 @@ func _run() -> void:
 			print("RISULTATO: %d controlli ok, %d falliti" % [_passed, _failed])
 			get_tree().quit(1 if _failed > 0 else 0)
 			return
-	for z in ZONE:
+	for i in ZONE.size():
+		if i % parti != parte:
+			continue
+		var z: Dictionary = ZONE[i]
 		var nome_scena := String(z["scena"]).get_file().get_basename()
 		if not solo.is_empty() and not solo.has(nome_scena) and not solo.has(z.get("zona", "")) and not solo.has(z.get("stato", "")):
 			continue
