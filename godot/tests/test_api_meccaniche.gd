@@ -47,6 +47,13 @@ func _run() -> void:
 	check(LanternaViva.battiti(0.0) == 55.0 and LanternaViva.battiti(1.0) == 140.0, "da 55 a 140 battiti")
 	check(LanternaViva.onda(0.12) > 0.98 and LanternaViva.onda(0.8) < 0.01, "due colpi e poi il riposo")
 
+	print("— di che materia è")
+	for c in [["M_amb_parete", &"piastrella"], ["M_amb_alfa_grata", &"grata"], ["M_amb_vetro_oblo", &"vetro"], ["lamiere_rivettate", &"metallo"],
+			["M_prop_paperella_gigante", &"gomma"], ["M_det_asciugamano_tinta_rosa", &"tessuto"], ["cemento_bagnato", &"cemento"],
+			["M_amb_tsc_rosso", &"gomma"], ["hq_quadro_elettrico", &"metallo"], ["M_pelle", &"lei"], ["piscina_e_1_griglia", &"grata"],
+			["cordolo_cs_col", &"piastrella"], ["pavimento_bagnato", &"piastrella"], ["Boh", &""]]:
+		check(Superfici.dal_nome(c[0]) == c[1], "%s è %s (%s)" % [c[0], c[1], Superfici.dal_nome(c[0])])
+
 	print("— bersagli")
 	var b := _bersaglio(WaterHitbox.Classe.TENUTA)
 	var visti: Array = []

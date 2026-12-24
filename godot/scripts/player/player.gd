@@ -682,7 +682,9 @@ func get_surface_under_feet() -> Array:
 	var hit := get_world_3d().direct_space_state.intersect_ray(q)
 	if not hit.is_empty() and hit.collider:
 		var c: Object = hit.collider
-		surface = c.get_meta(&"superficie", SURFACE_DEFAULT)
+		surface = Superfici.di(c, hit.normal)
+		if surface == &"":
+			surface = SURFACE_DEFAULT
 		if bool(c.get_meta(&"bagnato", false)) or (c is Node and (c as Node).is_in_group(&"bagnato")):
 			wet = true
 	return [surface, wet]

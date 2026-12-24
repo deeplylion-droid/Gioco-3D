@@ -156,13 +156,8 @@ static func _su_passo(superficie: StringName, bagnato: bool, _intensita: float, 
 	rumore(p.global_position, v, come, 0.35)
 
 
-static func _su_colpo(cosa: Object, punto: Vector3, _normale: Vector3) -> void:
-	var s := &""
-	if cosa is Node and (cosa as Node).is_in_group(&"water_catchers"):
-		s = &"acqua"
-	elif cosa and is_instance_valid(cosa):
-		s = cosa.get_meta(&"superficie", &"")
-	var v: float = COLPO.get(s, COLPO_ALTRO)
+static func _su_colpo(cosa: Object, punto: Vector3, normale: Vector3) -> void:
+	var v: float = COLPO.get(Superfici.di(cosa, normale), COLPO_ALTRO)
 	rumore(punto, v, &"metallo" if v >= COLPO[&"grata"] else &"colpo", 0.3)
 
 

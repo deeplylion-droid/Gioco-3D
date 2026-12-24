@@ -23,9 +23,13 @@ static var attuale: LanternaViva
 static var acqua_viva := true
 static var fattore_zona := 1.0
 
+## Il rosa della luce: più caldo del liquido, se no la nebbia e il buio lo tirano al viola.
+const LUCE := Color(1.0, 0.35, 0.6)
 const PIENA := 20.0
 ## Energia misurata dal reparto luce: con 2,8 dieci litri danno 40/255 sul pavimento a 3 m (con 1,6 erano 7).
 const ENERGIA := 2.8
+## Il disegno delle caustiche toglie luce in media: la si rimette (misurata sul pavimento).
+const CAUSTICHE_PIENE := 3.0
 const PORTATA := Vector2(2.2, 4.0)
 const BATTITI := Vector2(55.0, 140.0)
 ## Litri al secondo che tornano acqua chiara, fuori dal suo corpo.
@@ -45,6 +49,12 @@ var spenta := false
 
 var _pack: WaterPack
 var _omni: OmniLight3D
+var _vicina: OmniLight3D
+var _acqua: ShaderMaterial
+var _giro := Vector3.ZERO
+var _onda := Vector3.ZERO
+var _guardo := Vector2.ZERO
+var _mostrata := 0.0
 var _fase := 0.0
 var _accesa := 1.0
 var _lampo := 0.0
@@ -114,12 +124,37 @@ func _ready() -> void:
 	_annuncio = 0.0
 	_omni = OmniLight3D.new()
 	_omni.name = "LuceViva"
-	_omni.light_color = WaterMix.COLORI[WaterMix.VIVA]
+	_omni.light_color = LUCE
 	_omni.light_energy = 0.0
 	_omni.light_bake_mode = Light3D.BAKE_DISABLED
 	_omni.omni_shadow_mode = OmniLight3D.SHADOW_DUAL_PARABOLOID
+	# Le caustiche: la luce passa nell'acqua della tanica, che si muove (con l'ombra accesa, da Medio in su).
+	_omni.light_projector = load("res://addons/grafica/caustiche_lanterna.png")
+	_omni.omni_attenuation = 0.9
+	_omni.light_size = 0.0
+	_omni.shadow_enabled = true
+	_omni.shadow_bias = 0.03
+	_omni.shadow_opacity = 1.0
+	_omni.light_volumetric_fog_energy = 0.9
+	_omni.light_cull_mask &= ~2
+	_omni.set_meta(&"grafica_priorita_ombra", 0)
+	_omni.set_meta(&"risveglio_ignora", true)
 	_omni.visible = false
+	_omni.top_level = true
 	add_child(_omni)
+	# (la lancia e i guanti stanno troppo vicini: hanno una luce loro, piccola, senza ombra)
+	_vicina = OmniLight3D.new()
+	_vicina.name = "LuceVivaLancia"
+	_vicina.light_color = _omni.light_color
+	_vicina.light_energy = 0.0
+	_vicina.omni_range = 0.8
+	_vicina.omni_attenuation = 1.4
+	_vicina.light_cull_mask = 2
+	_vicina.light_volumetric_fog_energy = 0.0
+	_vicina.light_bake_mode = Light3D.BAKE_DISABLED
+	_vicina.set_meta(&"risveglio_ignora", true)
+	_vicina.visible = false
+	add_child(_vicina)
 	_trova.call_deferred()
 
 
@@ -189,6 +224,35 @@ func _spegni_e_riaccendi(delta: float) -> void:
 
 func _mostra() -> void:
 	var e := energia(litri) * luce * fattore_zona * (1.0 + 1.5 * _lampo)
-	_omni.visible = e > 0.002
-	_omni.light_energy = e
 	_omni.omni_range = maxf(portata(litri), 0.1)
+	_mostrata = e
+	_omni.visible = e > 0.002
+	_vicina.visible = _omni.visible
+	_omni.light_energy = e * CAUSTICHE_PIENE
+	_vicina.light_energy = e * 0.10
+
+
+## Le caustiche girano piano e sciabordano quando ti muovi o ti volti: l'acqua è dentro la tanica che porti.
+func _process(delta: float) -> void:
+	if not _omni.visible or _pack == null:
+		_dai_al_liquido(0.0)
+		return
+	var p := _pack.player
+	var look := Vector2(p.yaw, p.pitch)
+	var d := Vector2(wrapf(look.x - _guardo.x, -PI, PI), look.y - _guardo.y)
+	_guardo = look
+	_onda += Vector3(d.y * 0.9, -d.x * 0.6, 0.0) + Vector3(p.get_step_bob().x, 0.0, p.get_step_bob().y) * delta * 0.7
+	_onda *= exp(-1.6 * delta)
+	_giro += Vector3(0.037, 0.061, 0.023) * delta * (1.0 + 1.4 * batte)
+	_omni.global_transform = Transform3D(Basis.from_euler(_giro * TAU * 0.6 + _onda), global_position)
+	_dai_al_liquido(luce * (1.0 + 1.5 * _lampo))
+
+
+func _dai_al_liquido(l: float) -> void:
+	if _acqua == null:
+		var g := get_parent()
+		if g is ReservoirGauge:
+			_acqua = (g as ReservoirGauge).materiale_dell_acqua()
+	if _acqua and _pack:
+		_acqua.set_shader_parameter(&"viva", WaterMix.frazione(_pack.water_mix, WaterMix.VIVA) if acqua_viva else 0.0)
+		_acqua.set_shader_parameter(&"luce_viva", l * 1.5)

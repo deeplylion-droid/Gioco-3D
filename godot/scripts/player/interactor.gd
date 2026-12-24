@@ -24,6 +24,8 @@ func _physics_process(_delta: float) -> void:
 		current = found
 		player.interaction_target_changed.emit(current)
 	if current and player.input_enabled and Input.is_action_just_pressed("interact"):
+		if LanternaViva.attuale:
+			LanternaViva.attuale.scopri_per(0.6)
 		current.interact(player)
 		# L'oggetto può essere sparito o cambiato: aggiorna il testo al prossimo tick.
 		current = null
