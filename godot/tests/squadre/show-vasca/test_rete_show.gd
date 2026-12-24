@@ -3,7 +3,8 @@ extends Node
 ## dell'enigma e la strada di lei sempre nell'acqua.
 ##   godot --headless --path godot --script res://tests/run.gd -- res://tests/squadre/show-vasca/test_rete_show.gd
 
-const DT := 0.05
+## Il passo del tempo (più largo nella visita di tutti gli stati, che ne fa milioni).
+var DT := 0.05
 const LUOGHI := {
 	"bordo": Vector3(-1, 0, 13.6), "c1": Vector3(-1, 0, 9.8), "c2": Vector3(1, 0, 5.1), "isola": Vector3(0, 0.33, 0),
 	"c3": Vector3(1, 0, -5.1), "c4": Vector3(3, 0, -9.8), "palco": Vector3(3, 0.3, -13.6),
@@ -133,6 +134,7 @@ func chiave(r: ReteShow, luogo: String) -> String:
 
 ## Visita tutti gli stati con le azioni permesse. Ritorna {stati, uscite, ciechi}.
 func visita(senza: Array, acrobata := false) -> Dictionary:
+	DT = 0.1
 	var r := ReteShow.new()
 	r.riparti(&"bordo")
 	metti(r, "bordo")

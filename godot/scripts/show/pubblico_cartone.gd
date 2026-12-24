@@ -20,8 +20,10 @@ var _mmi: Array[MultiMeshInstance3D] = []
 var _fuori_vista := 0.0
 var _voltati := false
 var _verso := Vector3(0, 0, -30)
-## In piedi sul bordo dell'acqua (la prima fila, una volta).
+## In piedi sul bordo dell'acqua (la prima fila): dall'isola li hai visti voltati, ti rigiri un attimo, e sono lì. Restano
+## seduti quelli che starebbero davanti alla scaletta e all'approdo dell'ultimo salto.
 var in_piedi := false
+var _visti := false
 
 
 ## I sedili (posizione del piano, fila, colonna), uguali per il pubblico e per l'arredo.
@@ -118,10 +120,15 @@ func _figura(d: Dictionary, faccia: Material, retro: Material) -> ArrayMesh:
 
 func _posa(s: Dictionary) -> Transform3D:
 	var p: Vector3 = s["pos"] + Vector3(0, 0.0, 0.10)
-	if in_piedi and s["fila"] == 0:
+	if in_piedi and s["fila"] == 0 and si_alza(s):
 		p = Vector3(s["pos"].x, 0.0, 13.75)
 	var b := Basis(Vector3.UP, float(s["giro"]) + float(s["storto"])) * Basis(Vector3.RIGHT, float(s["pende"]) * 0.6)
 	return Transform3D(b.scaled(Vector3.ONE * float(s["scala"])), p)
+
+
+func si_alza(s: Dictionary) -> bool:
+	var x: float = s["pos"].x
+	return absf(x - ReteShow.SCALETTA_BORDO.x) > 0.75 and absf(x + 1.0) > 0.9 and x > -4.2
 
 
 func _scrivi() -> void:
@@ -160,6 +167,7 @@ func _process(delta: float) -> void:
 		return
 	if in_vista():
 		_fuori_vista = 0.0
+		_visti = _visti or _verso.z > -29.0
 		return
 	_fuori_vista += delta
 	var p := GameState.player
@@ -167,8 +175,17 @@ func _process(delta: float) -> void:
 		return
 	var l := to_local(p.global_position)
 	# finché sei fra loro guardano il palco; dall'isola in poi guardano te
+	var piedi := in_piedi
 	if l.z > 12.0:
 		l = Vector3(0, 0, -30)
+		_visti = false
+		piedi = false
+	elif _visti and l.z < 3.0:
+		piedi = true
+	if piedi != in_piedi:
+		in_piedi = piedi
+		_verso = l
+		volta(l)
 	if l.distance_to(_verso) > 0.8:
 		_verso = l
 		volta(l)

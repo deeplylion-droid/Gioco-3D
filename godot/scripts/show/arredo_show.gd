@@ -94,6 +94,35 @@ func _sedili() -> void:
 	mi.multimesh = mm
 	mi.set_meta(&"trasformazioni", lista)
 	add_child(mi)
+	_ciabatte(posti)
+
+
+## Le scarpe vere: un paio di ciabatte da bambino allineate davanti a ogni sedile della prima fila, tranne al posto vuoto.
+func _ciabatte(posti: Array) -> void:
+	var s: Node = (load("res://assets/fiume_lento/ciabatta.glb") as PackedScene).instantiate()
+	var fonte: MeshInstance3D = s.find_children("*", "MeshInstance3D", true, false)[0]
+	var mm := MultiMesh.new()
+	mm.transform_format = MultiMesh.TRANSFORM_3D
+	mm.mesh = fonte.mesh
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 11
+	var lista := []
+	for q in posti:
+		if q["fila"] != 0 or Vector2i(q["fila"], q["col"]) == PubblicoCartone.VUOTO:
+			continue
+		for lato: float in [-1.0, 1.0]:
+			var b := Basis(Vector3.UP, PI * 0.5 + rng.randf_range(-0.08, 0.08)).scaled(Vector3.ONE * 0.85)
+			lista.append(Transform3D(b, Vector3(q["pos"].x + lato * 0.055, StrutturaShow.FILA_H, q["pos"].z - 0.33 + rng.randf_range(-0.01, 0.01))))
+	mm.instance_count = lista.size()
+	for i in lista.size():
+		mm.set_instance_transform(i, lista[i])
+	var mi := MultiMeshInstance3D.new()
+	mi.name = "Ciabatte"
+	mi.multimesh = mm
+	mi.visibility_range_end = 22.0
+	mi.set_meta(&"trasformazioni", lista)
+	add_child(mi)
+	s.free()
 
 
 ## La nave allegra su sei lenzuola cucite, appesa in fondo al palco: un telo con le pieghe.

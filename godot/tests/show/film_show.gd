@@ -66,6 +66,9 @@ func _run() -> void:
 		"morte":
 			p.teleport(v.to_global(ReteShow.ORMEGGI[4] + Vector3(0, 0.6, 0)), PI)
 			v.con_spina = false
+			for i in 4:
+				await get_tree().process_frame   # (un fotogramma vero, per compilare)
+			_disegna(false)
 			while not v.morte.attiva:
 				await get_tree().physics_frame
 		"note":

@@ -114,12 +114,33 @@ func _nuova(t: StringName) -> void:
 func _run() -> void:
 	Engine.time_scale = 1.0
 	var solo := OS.get_cmdline_user_args().slice(1)
-	for t in ["salti", "acqua", "acrobata", "soluzione", "note", "spettacolo", "argano", "attacco", "tappe"]:
+	for t in ["salti", "acqua", "acrobata", "soluzione", "note", "spettacolo", "argano", "attacco", "tappe", "pubblico"]:
 		if solo.is_empty() or t in solo:
 			print("== ", t)
 			await call("_" + t)
 	print("RISULTATO: %d ok, %d falliti" % [ok, no])
 	get_tree().quit(1 if no else 0)
+
+
+## I cartoni si muovono solo quando non li guardi: si voltano, e la volta dopo la prima fila è sul bordo.
+func _pubblico() -> void:
+	await _nuova(&"isola")
+	var c: PubblicoCartone = v.pubblico
+	p.teleport(v.to_global(Vector3(0, 0.4, 0)), 0.0)
+	p.set_look(0.0, 0.0)
+	await attendi(1.2)
+	prova("voltati verso l'isola", absf(c.posti[0]["giro"]) > 2.0)
+	prova("ancora seduti", not c.in_piedi)
+	p.set_look(PI, 0.05)
+	await attendi(0.2)
+	var prima: Transform3D = c._mm[c.posti[0]["tipo"]].get_instance_transform(c.posti[0]["i"])
+	await attendi(1.5)
+	prova("guardati, stanno fermi", c.in_vista() and not c.in_piedi and prima == c._mm[c.posti[0]["tipo"]].get_instance_transform(c.posti[0]["i"]))
+	p.set_look(0.0, 0.0)
+	await attendi(0.8)
+	prova("la prima fila è sul bordo", c.in_piedi)
+	var su := c.posti.filter(func(s): return s["fila"] == 0 and c.si_alza(s))
+	prova("quanti in piedi: %d, nessuno davanti alla scaletta" % su.size(), su.size() >= 6 and su.all(func(s): return absf(s["pos"].x + 3.6) > 0.7))
 
 
 func _salti() -> void:
@@ -290,6 +311,8 @@ func _spettacolo() -> void:
 	await attendi(0.4)
 	prova("lo spettacolo comincia da solo", v.regia.scena == "spettacolo")
 	prova("il giocatore ha i comandi", p.input_enabled)
+	var c := Corpo.di(p)
+	prova("la lancia pende mentre guarda", c != null and c._forza_lancia == Corpo.Lancia.APPESA)
 	var t := await _segui(100.0, func(): return v.regia.scena == "")
 	prova("dura fra 45 e 80 s (%.0f)" % t, t > 45.0 and t < 80.0)
 	await attendi(4.0)

@@ -31,21 +31,42 @@ const AIUTO_GRATA := 240.0
 
 
 var _bassa := false
+var _usa_lancia := 0.0
 
 
-## Mentre guardi il numero la lancia pende: se no copre lei, che sta in mezzo allo schermo. Appena spruzzi o scendi al bordo
-## torna su.
-func _lancia_giu(giu: bool) -> void:
+## Quando lei è in scena davanti a te la lancia pende: se no la copre, che sta in mezzo allo schermo. Appena spruzzi o
+## aspiri torna su, e si riabbassa due secondi e mezzo dopo.
+func _tieni_la_lancia(delta: float) -> void:
+	var p := GameState.player
+	if p == null or not is_instance_valid(p):
+		_bassa = false   # (la zona nasce prima del giocatore: la posa si mette quando lui c'è)
+		return
+	_usa_lancia = maxf(_usa_lancia - delta, 0.0)
+	if Input.is_action_pressed(&"spray") or Input.is_action_pressed(&"suck"):
+		_usa_lancia = 2.5
+	var giu := _usa_lancia <= 0.0 and _da_guardare(p)
 	if giu == _bassa:
 		return
-	_bassa = giu
-	var c := Corpo.di(GameState.player) if GameState.player and is_instance_valid(GameState.player) else null
+	var c := Corpo.di(p)
 	if c:
 		c.lancia(Corpo.Lancia.APPESA if giu else Corpo.Lancia.AUTO)
+		_bassa = giu
+
+
+func _da_guardare(p: Player) -> bool:
+	match scena:
+		"spettacolo": return zona.to_local(p.global_position).z > 17.2
+		"argano", "applauso": return true
+		"ultima_nota":
+			# solo se guardi lei: verso le campane la lancia resta pronta
+			if altezza_note < 1:
+				return false
+			var cam := p.get_viewport().get_camera_3d()
+			return cam != null and (-cam.global_basis.z).angle_to(zona.lei.occhio() - cam.global_position) < deg_to_rad(20.0 if _bassa else 14.0)
+	return false
 
 
 func ferma() -> void:
-	_lancia_giu(false)
 	_id += 1
 	scena = ""
 	_note_vive = false
@@ -120,7 +141,6 @@ func _apri_scena(nome: String) -> int:
 func _chiudi_scena(id: int) -> void:
 	if id != _id:
 		return
-	_lancia_giu(false)
 	scena = ""
 	zona.in_scena = false
 	zona.rete.fine_scena()
@@ -142,7 +162,6 @@ func _spettacolo() -> void:
 	z.luci.corrente = 0.0
 	z.luci.segue = "punto"
 	z.luci.punto = ReteShow.NODI["s"] + Vector3.UP * 0.6
-	_lancia_giu(true)
 	if not await _dopo(5.0, id): return
 	SuoniShow.suona("rele", z.to_global(LuciShow.CABINA))
 	z.luci.accendi_faro(2.2)
@@ -515,8 +534,7 @@ func fase(_f: ReteShow.Fase) -> void:
 func _physics_process(delta: float) -> void:
 	if zona == null or not zona.pronta:
 		return
-	if _bassa and (Input.is_action_pressed(&"spray") or Input.is_action_pressed(&"suck") or zona.rete.giocatore.z < 17.2):
-		_lancia_giu(false)
+	_tieni_la_lancia(delta)
 	if _porta_cassa:
 		var c: Node3D = zona.casse["A"]
 		c.position = c.position.lerp(zona.rete.pos + Vector3(0, -0.2, 0), 1.0 - exp(-8.0 * delta))

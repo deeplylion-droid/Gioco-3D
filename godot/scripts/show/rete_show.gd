@@ -158,7 +158,6 @@ func passo(dt: float) -> void:
 	elif acqua_t > 0.0:
 		# è risalito in tempo: riprende da dov'era
 		acqua_t = 0.0
-		pos.y = -1.0
 		if fase == Fase.VA or fase == Fase.TORNA:
 			_parti(_meta if _meta in NODI else "casa")
 	match fase:
