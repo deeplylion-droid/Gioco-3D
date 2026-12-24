@@ -1,6 +1,6 @@
 # Atmosfera viva: la nave respira
 
-Reparto `atmosfera`, 24 dicembre, sulla 0.6.1. **(P)** provato in un prototipo con Godot 4.7.2 e i modelli veri della sala; **(M)** misurato sui file o calcolato; **(S)** stimato, da misurare in gioco. Taglie: S un file, M uno shader o uno strumento, L una squadra per una settimana.
+Reparto `atmosfera`, 24 dicembre, sulla 0.6.1. **(P)** provato in un prototipo con Godot 4.7.2 e i modelli veri della sala; **(M)** misurato sui file o calcolato; **(S)** stimato, da misurare in gioco. Taglie: S un file, M uno shader o uno strumento, L un sistema intero.
 Prototipo, shader e scatti in `/tmp/claude-0/s/039842774802/scratchpad/atmosfera_prova/` (`nave/*.gdshader`, `prova.gd`, `scatti/*.jpg`): da copiare in `labs/nave/` il primo giorno, lo scratchpad non dura. Da guardare subito: `ingresso_lampo.jpg`, `ovest_lampo.jpg`, e `vasca_a.jpg` accanto a `vasca_b.jpg`.
 
 ## 1. Diagnosi
@@ -34,6 +34,7 @@ Poi, in fondo al corridoio, una lampada sola pende dalla parte sbagliata.
 | 44,5-49,5 | Infermeria | 0,05 per due minuti, poi 0,45 | vapore fermo | niente si muove: è il riposo del `regista` |
 | 55-78,5 | Show, magazzino | 0,50 | polvere nei fari, film che scintilla | sipario, fari appesi, bancali |
 | 78,5-81,5 | Sala al buio | 0,65 | piove dappertutto | **il mare trattiene il fiato** (sezione 4) |
+| 81,5-85,5 | Acquari, portone | 0,20 | verde degli acquari, aria ferma | il mare si è sfogato: quasi fermo, e lei non c'è |
 | 85,5-96 | Torre, condotte | 0,80, poi 0,85 | pioggia nel vuoto | la catena in risonanza, gli stendardi |
 | 96-108 | Tunnel, stazione | 0,60 più lento; stazione 0,05 | neve marina | scafo che scricchiola, alghe negli oblò |
 | 108-110 | Finale | da 1,0 a 0 in un secondo | niente | tutto a piombo, di colpo |
@@ -131,7 +132,7 @@ Globali degli shader, registrati come in `water_manager.gd:74`: `nave_giu` (w = 
 |---|---|---|---|
 | 1 | L'orizzonte e il livello del mare negli oblò | 1,6 | quasi zero |
 | 2 | Lampade e catene che pendono, e le ombre che portano con sé | 2,5 | 0,8 ms |
-| 3 | L'ombra della cupola che cammina sul pavimento (la direzionale segue `giu`): 1,8 m nella sala accesa, 3,3 al buio (M) | 2 | zero |
+| 3 | L'ombra della cupola che cammina sul pavimento (la direzionale segue `giu`): 1,4 m nella sala accesa, 2,6 al buio (M) | 2 | zero |
 | 4 | L'acqua delle vasche e il velo sui pavimenti | 0,4 | zero |
 | 5 | Le colonne di pioggia e ogni goccia | 1 | zero |
 | 6 | Il suono: gemiti solo al fine corsa, l'acqua nei tubi che passa da un orecchio all'altro | | zero |
