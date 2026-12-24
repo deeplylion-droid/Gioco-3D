@@ -5,6 +5,9 @@ class_name Bilancio
 
 const VOCI := ["triangoli", "disegni", "particelle", "luci", "ombre", "luci_nel_rimbalzo", "texture_mb", "rimbalzo_mb", "shader"]
 
+## Quanto pesa in memoria video un VoxelGI coi suoi dati, per griglia (misurato: docs/visione/reparti/tecnica.md, 3.1).
+const RIMBALZO_MB := {VoxelGI.SUBDIV_64: 31, VoxelGI.SUBDIV_128: 126, VoxelGI.SUBDIV_256: 526, VoxelGI.SUBDIV_512: 2100}
+
 
 ## I conti di [param radice]. [param senza]: rami da non contare (zone dentro la zona, il giocatore). La radice conta come accesa
 ## anche se è nascosta.
@@ -28,12 +31,12 @@ static func misura(radice: Node, senza: Array[Node] = []) -> Dictionary:
 	var peggio := 0
 	for g in griglie:
 		if g.data:
-			gi += g.data.get_octree_cells().size() + g.data.get_data_cells().size() + g.data.get_distance_field().size()
+			gi += int(RIMBALZO_MB.get(g.subdiv, 526))
 		var scatola := g.global_transform * AABB(-g.size * 0.5, g.size)
 		# (nel rimbalzo entrano solo le luci dinamiche; il motore le ricalcola a ogni cambiamento: è il tetto delle 28 per volume)
 		var dentro := luci.filter(func(l: Light3D): return l.light_bake_mode == Light3D.BAKE_DYNAMIC and scatola.intersects(_scatola(l))).size()
 		peggio = maxi(peggio, dentro)
-	c["rimbalzo_mb"] = snappedf(gi / 1048576.0, 0.1)
+	c["rimbalzo_mb"] = gi
 	c["luci_nel_rimbalzo"] = peggio
 	return c
 

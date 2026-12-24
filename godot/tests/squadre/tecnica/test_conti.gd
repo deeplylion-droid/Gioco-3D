@@ -95,12 +95,12 @@ func _confronta() -> void:
 	var base := _json(BASE)
 	var rossi := 0
 	var avvisi := 0
-	print("CONTI zona           " + " ".join(Bilancio.VOCI.map(func(v): return v.rpad(20))))
+	print("CONTI zona           " + " ".join(PackedStringArray(Bilancio.VOCI.map(func(v): return v.rpad(20)))))
 	for zona: StringName in _conti:
 		var ora: Dictionary = _conti[zona]
 		var prima: Dictionary = base.get(String(zona), {})
 		var decisi: Dictionary = _json(BILANCI + String(zona) + ".json").get("tetti", {})
-		print("CONTI %s" % String(zona).rpad(15) + " ".join(Bilancio.VOCI.map(func(v): return ("%s (%s)" % [_n(ora[v]), _n(prima.get(v, 0))]).rpad(20))))
+		print("CONTI %s" % String(zona).rpad(15) + " ".join(PackedStringArray(Bilancio.VOCI.map(func(v): return ("%s (%s)" % [_n(ora[v]), _n(prima.get(v, 0))]).rpad(20)))))
 		for v: String in Bilancio.VOCI:
 			var tetto := float(decisi[v]) if decisi.has(v) else maxf(float(prima.get(v, 0)) * MARGINE, float(prima.get(v, 0)) + float(MINIMI[v]))
 			var valore := float(ora[v])

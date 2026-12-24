@@ -81,12 +81,23 @@ jobs:
           df -h / | tail -1
 
       - name: La cartella importata, per gli altri lavori
-        run: bash tools/ci/pacchetto_importazione.sh cartella /home/runner/cartella
+        run: |
+          python3 tools/ci/orfani_importazione.py godot
+          bash tools/ci/pacchetto_importazione.sh cartella /home/runner/cartella
+          bash tools/ci/pacchetto_importazione.sh sorgenti /home/runner/sorgenti
 
       - uses: actions/upload-artifact@v4
         with:
           name: cartella
           path: /home/runner/cartella
+          compression-level: 0
+          retention-days: 1
+
+      # (le usa solo l'esportazione, molto dopo)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sorgenti
+          path: /home/runner/sorgenti
           compression-level: 0
           retention-days: 1
 
@@ -202,6 +213,17 @@ jobs:
           cat /home/runner/pacchetto/commit.txt
           zstd -d -q -c /home/runner/pacchetto/cartella.tar.zst | tar -xf -
           rm /home/runner/pacchetto/cartella.tar.zst
+
+      - name: Le immagini e i modelli originali (l'esportazione guarda anche loro)
+        uses: actions/download-artifact@v4
+        with:
+          name: sorgenti
+          path: /home/runner/pacchetto
+
+      - name: Li estrae
+        run: |
+          zstd -d -q -c /home/runner/pacchetto/sorgenti.tar.zst | tar -xf -
+          rm /home/runner/pacchetto/sorgenti.tar.zst
           df -h / | tail -1
 
       - name: Cache di Godot e dei template

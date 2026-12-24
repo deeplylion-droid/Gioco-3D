@@ -9,11 +9,6 @@ nome = "test_api_meccaniche: Le API comuni della squadra meccaniche: SensoDiLei,
 file = "test_api_meccaniche.gd"
 
 [[test]]
-nome = "test_effetti_inseguimento: Test degli effetti dell'inseguimento nel tunnel (EffettiInseguimento), senza schermo: un bersaglio finto va lu"
-file = "test_effetti_inseguimento.gd"
-fps = 0
-
-[[test]]
 nome = "test_lei_tunnel: Test di lei nel tunnel del viaggio sottomarino (LeiTunnel), in un tunnel finto con le misure del piano di"
 file = "test_lei_tunnel.gd"
 
