@@ -70,7 +70,10 @@ La 12 si fa per prima: serve a tutti. Poi 1, 2 e 3 insieme.
 
 ### 3. Ogni stanza ha una voce, ogni muro pesa · M · prima build
 - **Vivi.** Chiudi la porta dello stanzino, e la tempesta diventa un filo sotto la porta. Qui la tua tosse non torna indietro. Fuori passa qualcuno che canticchia: il suono arriva dalla porta, non dal muro. Quando riapri, la sala ti cade addosso.
-- **Come.** `addons/audio/stanze.gd` e `stanze.json`: scatole come `ZonaNebbiaViola.contiene()`, con riverbero, `cielo` (quanta tempesta arriva, da 0 a 1) e varchi. Godot non ha HRTF né convoluzione (M): lo spazio si fa con quattro cose vere. *La stanza della sorgente:* STANZA_QUI. *I muri:* MURI_QUI; se c'è un varco a meno di 6 metri il suono si sposta sul varco. *La profondità:* sotto coperta la pioggia è un fruscio sotto i 500 Hz e il tuono solo un colpo nello scafo, col ritardo di `Nave`. *Alle spalle:* ciò che sta dietro perde 7 dB sopra i 3.500 Hz e 2 in tutto: basta girarsi per capire.
+- **Come.** `addons/audio/stanze.gd` e `stanze.json`: scatole come `ZonaNebbiaViola.contiene()`, con riverbero, `cielo` (quanta tempesta arriva, da 0 a 1) e varchi. Godot non ha HRTF né convoluzione (M): lo spazio si fa con tre cose vere.
+  - *La stanza di chi suona:* un'`Area3D` per categoria con la stessa scatola, ognuna su uno strato di fisica suo, col bus della categoria (`audio_bus_override`) e il riverbero della stanza (`reverb_bus`). Il suono diretto resta sul suo bus, la coda è quella di dove sta lui (P).
+  - *I muri:* tre raggi per fotogramma, a turno. Il filtro è della singola sorgente, senza bus in più: `emission_angle_degrees = 0.1`, poi `attenuation_filter_cutoff_hz` ed `emission_angle_filter_attenuation_db`. Un muro 1.200 Hz e −12, due 450 e −18, un vetro 900 e −14, chi ti sta alle spalle 3.500 e −3,5; di volume −5, −10, −7, −2. Si muove a suono acceso senza uno scatto (P). Con un varco entro 6 metri il suono si sposta sul varco.
+  - *La profondità:* sotto coperta la pioggia è un fruscio sotto i 500 Hz e il tuono solo un colpo nello scafo, col ritardo di `Nave`.
 
 | Zona | Coda (`room_size`) | Cielo | A occhi chiusi la riconosci da |
 |---|---|---|---|
@@ -191,7 +194,7 @@ Circa 280 file, 14 minuti, 13 MB (S), sotto i 14 che ci dà `tecnica`: Jilly 96,
 - **racconto:** sì o no alla voce nella testa, all'inizio e alla fine. È del giocatore, o di lei? **apertura:** 3 s di nero prima degli occhi. **menu:** segnale di voce sfiorata (la gomma sul vetro suona la nota dopo, la settima è muta).
 - **interni:** le docce sulla coda. **infermeria_pozze:** bianco sol, rosa do. **show_vasca:** un segnale quando suona il do. **tecnici_tessera:** sol, si, re alle tre pompe. **torre_inseguimento:** sei pedane, `corda` come distanza.
 - **materiali, meccaniche:** campo `passo` su ogni pavimento e muro, anche nelle stanze fatte da codice. **mani:** `bagnato`, stati del fiato, il punto dove tocchi. **jilly_mente, jilly_corpo:** `vicinanza`, `punto_luce`, umore, osso della testa, istante dello strappo.
-- **interfaccia:** «Ascolto», «Colpi attenuati», didascalie a disegno con la direzione. **zone nuove:** scatole, varchi e dodici ossa in `stanze.json`. **tecnica:** strati di fisica per l'audio, banco in CI, volumi salvati da convertire.
+- **interfaccia:** «Ascolto», «Colpi attenuati», didascalie a disegno con la direzione. **zone nuove:** scatole, varchi e dodici ossa in `stanze.json`. **tecnica:** quattro strati di fisica oltre al 10 dei raggi, banco in CI, volumi salvati da convertire.
 
 ## 7. Trappole: cosa non fare
 
@@ -200,5 +203,5 @@ Circa 280 file, 14 minuti, 13 MB (S), sotto i 14 che ci dà `tecnica`: Jilly 96,
 3. **Lei forte da vicino.** È l'errore di tutti. Il volume è della mano che sbatte, non della sua bocca.
 4. **Sporcare la grammatica.** La firma non cambia mai, non finge mai, non si accorcia sotto i 2,6 s. Le tre nocche nemmeno.
 5. **Musica in ciclo, ticchettii regolari, raschi ritmici, bollicine, tremolii.** Li ha già bocciati lui, uno per uno.
-6. **Le trappole del motore, tutte misurate.** TRAPPOLE_QUI Nel riverbero `damping` è al contrario: alto vuol dire coda brillante. Sotto 0,6 s di coda non si va: le stanze sorde si fanno abbassando la mandata. `wet` e il taglio dei filtri non si muovono a ogni fotogramma. Il compressore schiaccia circa il doppio di quanto dichiara, e non serve a fare silenzio.
+6. **Le trappole del motore, tutte misurate.** `area_mask` di un `AudioStreamPlayer3D` di serie vale 0: il riverbero d'area tace senza un errore. `Area3D` col solo `reverb_bus` fa sparire il suono diretto: serve anche `audio_bus_override`. I decibel dei filtri di `AudioStreamPlayer3D` valgono doppio: −12 scritti sono −24 veri. Nel riverbero `damping` è al contrario: alto vuol dire coda brillante. Sotto 0,6 s di coda non si va: le stanze sorde si fanno abbassando la mandata. `wet` e i filtri dei bus non si muovono a ogni fotogramma. Il compressore schiaccia circa il doppio di quanto dichiara, e non serve a fare silenzio.
 7. **Fidarsi dei numeri e basta.** Dicono che un suono è pulito, mai che fa paura. Per quello ci sono le sue orecchie, venti secondi alla volta.
