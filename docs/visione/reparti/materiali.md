@@ -41,7 +41,7 @@ Tre regole, che valgono più di ogni texture:
 | torre_inseguimento, show_vasca | vetroresina, plastica, ottone, cartone | strati della biblioteca |
 | meccaniche | `superficie` per passi e impatti | campo `passo` della ricetta: il nome del materiale dice anche il suono |
 
-**Se c'è posto per tre cose sole:** la pelle con la memoria (3.1 e 3.2), il mazzo di mattonelle (3.4), il pastello bianco (sezione 4).
+**Ordine di lavoro:** 3.12, poi 3.1 con 3.2 negli interni, 3.11 e 3.4 in sala, 3.7, 3.6, 3.3, 3.5, il pastello bianco. **Se c'è posto per tre cose sole:** la pelle con la memoria (3.1 e 3.2), il mazzo di mattonelle (3.4), il pastello bianco (sezione 4).
 
 ### 3.1 La pelle della nave · L · prima build
 - **Vivi.** Ti alzi con la faccia a mezzo metro dal muro. Oggi lì non c'è niente. Adesso vedi le passate del rullo, una goccia di vernice secca lasciata da chi aveva fretta, la lamiera bombata fra una costa e l'altra che piega il riflesso rosso. Fai tre passi indietro, ed è un muro calmo.
@@ -53,7 +53,7 @@ Tre regole, che valgono più di ogni texture:
 |---|---|---|
 | Letture di texture: muro sano · scrostato · dove cresce lei | 18-21 sempre | 10 · 14 · 18; preset basso 6 (S) |
 | Stesso muro a tutto schermo, llvmpipe, misure alternate (P) | 69,7 ms | **57,6 ms** (tinta unita 29,2; triplanare di Godot 39,8) |
-| Texture delle superfici in memoria (S) | 173 MB fra interni, tecnici e risalita, più la sala | 56 MB in tutto, più 2-6 MB di memoria per zona |
+| Texture delle superfici in memoria (S) | 173 MB fra interni, tecnici e risalita, più la sala | 56 MB in tutto, più 1-6 MB di volume per zona (3.2) |
 
 - **Parallasse**: 8 passi, solo su fughe, mattonelle mancanti e bordi della vernice staccata, entro 3 metri, preset alto e ultra.
 - **Rischio 2.** **Prova** `prova_1`: stesso corridoio, stesse luci, prima e dopo; poi il metro di 3.12. **Tocca** «texture dei muri più calme» (23 ottobre): il colore resta nei numeri approvati quel giorno, torna solo il rilievo, a metà fra il prima e il dopo. **Indietro** `Superfici.NUOVE = false` ridà i materiali di oggi, che restano nel repository.
@@ -79,7 +79,7 @@ Tre regole, che valgono più di ogni texture:
 - **Dove.** Pavimento e pareti della sala, docce, infermeria, pozze, vasche, tunnel. Le fughe della sala tornano da 1,6 a 0,8.
 - **Costo** come oggi. **Rischio 2**: le «chiazze a quadretti» corrette il 15 ottobre; scarto massimo fra due mattonelle 8%. **Prova** `test_mazzo.gd`: nell'autocorrelazione dello scatto nessun picco sopra 0,3 al passo della texture. **Indietro** `mazzo = false`.
 
-### 3.5 Lei cresce · L · prima build fino allo stadio 2
+### 3.5 Lei cresce · L · prima build, fino a presenza 0,5
 - **Vivi.** Minuto 5: nella grata della doccia c'è un filo scuro. Potrebbe essere un capello. Minuto 60: sul muro i fili sono radici, passano da un tubo all'altro, evitano con cura i giocattoli in fila. Li guardi e stanno fermi. Ti volti, torni a guardare: sono arrivati alla maniglia. Poi battono, uno dopo l'altro, e capisci che il battito **corre**. Viene da dove sta lei.
 - **Come, tre strati.**
   - *Fiumi* (P): da mille punti si torna all'acqua per la via più corta camminando sulle superfici (3,8 secondi di calcolo per il corridoio). Le vie si fondono e fanno i tronchi. Tubi mezzi affondati, un disegno solo, opachi: crescono e si gonfiano con un parametro, senza geometria nuova.
@@ -114,27 +114,27 @@ Tre regole, che valgono più di ogni texture:
 - **Costo** 16 byte a vertice e triangoli separati: solo per l'architettura. **Rischio 1.** **Prova** la porta verde di `risalita_03` g005_n, prima e dopo. **Indietro** `usura = 0`.
 
 ### 3.8 Vetri e plastica che lascia passare la luce · M · seconda build
-Sale agli angoli, graffi in controluce, condensa che si richiude (`Lavabile`), il palmo che resta. Su un oblò del tunnel l'impronta è dalla parte del mare, e non si pulisce. La vetroresina degli scivoli fa passare la luce: un'ombra dietro la plastica si vede prima di chi la fa. `superficie_vetro.gdshader` prende il posto di `vetro_sporco`, `vetro_acquario` e `vetro_cupola`. **Costo** (S) 0,3 ms. **Rischio 2**: trasparenze sovrapposte. **Prova** quattro vetri, asciutti, bagnati, appannati e in controluce.
+Sale agli angoli, graffi in controluce, condensa che si richiude (`Lavabile`), il palmo che resta. Su un oblò del tunnel l'impronta è dalla parte del mare, e non si pulisce. La vetroresina degli scivoli fa passare la luce: un'ombra dietro la plastica si vede prima di chi la fa. `superficie_vetro.gdshader` prende il posto di `vetro_sporco`, `vetro_acquario` e `vetro_cupola`. **Costo** (S) 0,3 ms. **Rischio 2**: trasparenze sovrapposte. **Prova** quattro vetri: asciutto, bagnato, appannato, in controluce. **Indietro** i tre shader di oggi.
 
 ### 3.9 Quello che marcisce: carta, moquette, cartone, tela · M · nella prima build solo la carta degli interni
-La moquette fradicia che si schiaccia e tiene l'orma chiara per quattro secondi. Il cartone delle pile, molle e gonfio nella fascia bassa, asciutto in alto. La carta da parati che si stacca a strisce, con dietro il ferro. Uno shader solo, con spostamento dei vertici sotto i 3 cm. **Costo** (S) 0,2 ms. **Rischio 1.** **Prova** `test_orme_moquette.gd`.
+La moquette fradicia che si schiaccia e tiene l'orma chiara per quattro secondi. Il cartone delle pile, molle e gonfio nella fascia bassa, asciutto in alto. La carta da parati che si stacca a strisce, con dietro il ferro. Uno shader solo, con spostamento dei vertici sotto i 3 cm. **Costo** (S) 0,2 ms. **Rischio 1.** **Prova** `test_orme_moquette.gd`. **Indietro** materiali di oggi, per nome.
 
 ### 3.10 I kit: pochi pezzi, una grammatica · L · seconda build, con le zone nuove
 Ogni 8 metri di parete: **1 pezzo grande, 3 medi, 9 piccoli**, e fra due gruppi almeno 3 metri di vuoto. A terra niente sulla strada. Tutti con `Posa`, in MultiMesh, coi materiali della biblioteca (solo geometria: circa 35 MB in tutto).
 - **Bordo** (24): flange, staffe, canaline, bocchette, coibente strappato. **Rotto** (14): mattonelle intere e mezze, schegge, pannelli del soffitto, cavi. **Mare** (10): cirripedi, mitili, cristalli di sale, alghe, cunei di sabbia.
 - **Festa** (18): palloncini sgonfi, cappellini, festoni, coriandoli incollati dall'umido, una torta diventata di sale con le candeline intatte. **In ordine** (8): scarpine in fila per misura, giochi divisi per colore. È lei che riordina: questo kit non si mescola mai con «Rotto».
-- **Rischio 2.** **Prova** posizionamento, varchi e un conteggio per zona.
+- **Costo** (S) 0,3 ms. **Rischio 2.** **Prova** posizionamento, varchi e un conteggio per zona. **Indietro** un kit per volta.
 
 ### 3.11 La sala e il resto, senza sforare la memoria · L · prima build per interni, tecnici e sala
 Mettere un materiale sopra quello vecchio **non libera niente**: il GLB si tiene i suoi. Le texture si staccano nello script di importazione, dove il materiale resta solo un nome. Un GLB per volta; ogni passo entra solo se `tests/collaudo/memoria_video.gd` scende.
 
 | Ordine | Zona | Dove si aggancia | Esce (S) | Entra |
 |---|---|---|---|---|
-| 1 | Interni | `MaterialiInterni.materiale()` | 14 serie, 69 MB | biblioteca, 56 MB una volta sola; memoria 3 |
-| 2 | Tecnici | `tecnici._applica_materiali()` | 60 MB | 4 MB |
-| 3 | Sala | `ambiente_post_import._sistema()`, `WetSurfaceConverter._wet_material_for()` | 110 MB o più | 6 MB |
-| 4 | Risalita, infermeria, pozze | `_materiale()`, `_mat()`, `_mat()` | 44 MB | 6 MB |
-| 5 | Torre, condotte, tunnel | `torre_post_import.gd`, `sala_sottomarino._mat()` | da misurare | 6 MB e vertici |
+| 1 | Interni | `MaterialiInterni.materiale()` | 14 serie, 69 MB | biblioteca, 56 MB una volta sola; volume, 3 MB |
+| 2 | Tecnici | `tecnici._applica_materiali()` | 13 serie, 60 MB | volume, 4 MB |
+| 3 | Sala | `ambiente_post_import._sistema()`, `WetSurfaceConverter._wet_material_for()` | 110 MB o più | volume, 6 MB |
+| 4 | Risalita, infermeria, pozze | `_materiale()`, `_mat()`, `_mat()` | 9 serie, 44 MB | volumi, 6 MB |
+| 5 | Torre, condotte, tunnel | `torre_post_import.gd`, `sala_sottomarino._mat()` | da misurare | volume, 6 MB; nel tunnel i vertici |
 
 La sala carica 176 immagini, di cui 101 diverse (M, `gltf_sala/LEGGIMI.md`): i doppioni spariscono da soli. **Bersaglio**: sala almeno 60 MB sotto oggi; exe da 1,83 a circa 1,7 GB, e il limite è 1,95. Meno shader vuol dire anche meno pipeline: è la strada più promettente per tornare a fotografare la sala intera su llvmpipe (S). **Rischio 3.** **Indietro** i GLB coi materiali vecchi, tenuti fuori dal pacchetto.
 

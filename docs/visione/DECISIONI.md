@@ -65,6 +65,10 @@ settimo letto nei camerini, il posto vuoto in platea, il cerchio aperto del fina
 21. **Il mare trattiene il fiato** una volta sola, nella sala al buio: pioggia ferma a mezz'aria, gocce che si accendono del suo rosa. E nel finale la
     tempesta smette di colpo, perché lei è contenta.
 
+22. **Il pastello bianco.** I bambini si scrivono col pastello che nessuno usa: bagna il muro e il disegno compare. La prima volta dove il getto è
+    obbligatorio; mai una chiave; nel finale compaiono tutti insieme. Se leggi con l'acqua di lei, legge anche lei.
+23. **Le due righe sui muri:** la mano dei bambini a 85 cm porta sempre dalla parte giusta; dal raccordo in poi ce n'è una a 2,30 m. Mai spiegate.
+
 ## Quanto, e quando
 - **Il valore predefinito è il silenzio.** Ogni zona ha una scena madre, una cartolina, un riposo. Se una zona ha tre scene madri, due si tolgono.
 - Lei intera si vede meno di quattro minuti prima dell'atto IV. Le facce aperte dei bambini meno di due secondi l'una.
