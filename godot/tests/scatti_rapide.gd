@@ -3,7 +3,7 @@ extends Node
 ##   xvfb-run -a -s "-screen 0 1920x1080x24" godot --path godot --rendering-driver vulkan --resolution 960x540 --fixed-fps 60 \
 ##     --script res://tests/run.gd -- res://tests/scatti_rapide.gd <cartella> [viste, con la virgola] [preset]
 const VISTE := {   # occhio, mira, quota del sole, campo
-	"cart1": [Vector3(9.6, 2.2, -0.6), Vector3(30.0, 1.5, 5.6), 4.2, 75.0],
+	"cart1": [Vector3(10.6, 2.2, -1.2), Vector3(30.0, 1.9, 4.6), 4.2, 75.0],
 	"galleria": [Vector3(6.4, 2.0, 3.2), Vector3(30.0, 3.2, 6.6), 5.0, 75.0],
 	"pozza_a": [Vector3(14.7, 1.65, 0.2), Vector3(17.6, -0.9, -4.0), 3.2, 75.0],
 	"bivio": [Vector3(31.4, 1.1, -0.2), Vector3(41.0, 0.4, 7.4), 1.8, 75.0],

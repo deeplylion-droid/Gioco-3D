@@ -7,6 +7,9 @@ const FILE := "res://assets/rapide/pianta.json"
 ## Dove sta R nella sala principale (senza rotazione).
 const ORIGINE := Vector3(9.4, -5.425, 52.96)
 
+## Quanto sale la mano sopra il pelo, sulla riva di una pozza (m).
+const ALTA := 1.0
+
 static var _d := {}
 
 
@@ -46,7 +49,7 @@ static func scoglio(nome: String) -> Vector3:
 ## Le pozze di lei: nome -> {centro (sul pelo), semi (x, z), quadrata}.
 static func pozze() -> Dictionary:
 	var out := {}
-	for k in dati()["FONDE"]:
+	for k in ["D1", "D2"]:
 		var q: Dictionary = dati()["FONDE"][k]
 		out[StringName(k)] = {"centro": Vector3(q["c"][0], q["pelo"], q["c"][1]), "semi": Vector2(q["r"][0], q["r"][1]), "quadrata": false}
 	for k in dati()["PICC"]:
@@ -61,7 +64,9 @@ static func dal_bordo(p: Vector3, quali: Dictionary = {}) -> float:
 	var meglio := INF
 	var tutte: Dictionary = quali if not quali.is_empty() else pozze()
 	for k in tutte:
-		meglio = minf(meglio, dal_bordo_di(p, tutte[k]))
+		# (la mano sale al più di un metro sopra il pelo: la cengia sta più su)
+		if p.y < tutte[k]["centro"].y + ALTA:
+			meglio = minf(meglio, dal_bordo_di(p, tutte[k]))
 	return meglio
 
 
@@ -74,3 +79,21 @@ static func dal_bordo_di(p: Vector3, q: Dictionary) -> float:
 	var e := v / s
 	var l := e.length()
 	return signf(l - 1.0) * v.distance_to(e / maxf(l, 0.001) * s)
+
+
+## Il pelo della laguna in quel punto (NAN fuori dalla laguna).
+static func pelo_laguna(p: Vector3) -> float:
+	var l: Dictionary = dati()["laguna"]
+	var c := centro()
+	var a := rad_to_deg(atan2(p.z - c.y, p.x - c.x))
+	if a <= float(l["da"]) or a >= float(l["fino"]) or Vector2(p.x, p.z).distance_to(c) < 8.2 or p.x < 11.5:
+		return NAN
+	return float(l["a"]) if a < float(l["soglia"]) else float(l["b"])
+
+
+## Fin dove arriva lei: vero se chi ha i piedi in [param p] sta sulla roccia scura (o in acqua).
+static func bagnato(p: Vector3, quali: Dictionary = {}) -> bool:
+	var y := pelo_laguna(p)
+	if not is_nan(y):
+		return p.y < y + float(dati()["laguna"]["mano"])
+	return dal_bordo(p, quali) < float(dati()["BAGNATO"])

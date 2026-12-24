@@ -38,8 +38,8 @@ def seg(px, pz, pts):              # distanza in pianta da una spezzata e quota 
     return best, q
 # ---------------------------------------------------------------- pianta (mappe x,z)
 XX, ZZ = np.meshgrid(xs, zs, indexing='ij'); R = np.hypot(XX-P.C[0], ZZ-P.C[1]); A = np.degrees(np.arctan2(ZZ-P.C[1], XX-P.C[0]))
-ta = [-180, -155, -141, -93.5, -90, -50, -40, -34, 5, 25, 40, 60, 90, 125, 152, 168, 180]
-qa = [-0.2, -0.5, -1.30, -1.30, -1.52, -1.52, -1.1, -0.76, -0.88, -0.98, -1.6, -2.2, -2.95, -3.2, -3.2, -0.6, -0.2]
+ta = [-180, -155, -141, -95, -92.5, -89.5, -86, -56, -51, -40, -34, 5, 25, 40, 60, 90, 125, 152, 168, 180]
+qa = [-0.2, -0.5, -1.64, -1.64, -1.75, -1.75, -3.7, -3.7, -1.75, -1.1, -0.76, -0.88, -0.98, -1.6, -2.2, -2.95, -3.2, -3.2, -0.6, -0.2]
 G = np.interp(A, ta, qa).astype(f32)
 n1 = rumore(XX, 0, ZZ, 0.55, 1); n2 = rumore(XX, 0, ZZ, 2.0, 2)
 piano = (A > -36) & (A < 27) & (R > 11.8) & (R < 19.6)
@@ -55,7 +55,7 @@ pareti = np.where(dg < 1.55, qg, qg+alta*ss(1.55, 2.3, dg)+0.6*ss(2.3, 4.0, dg))
 largo = np.hypot(XX-17.4, ZZ-25.2); pareti = np.where(largo < 3.0, np.minimum(pareti, qg+alta*ss(2.2, 3.0, largo)), pareti)
 G = np.where(A > 0, G*(1-ing)+pareti*ing, G).astype(f32)
 sud = ss(100, 118, A)*ss(176, 160, A); G = G*(1-sud)+sud*np.minimum(1.6, -3.2+4.6*ss(2.6, 4.2, seg(XX, ZZ, [(q[0], 0, q[1]) for q in P.corsa[:4]])[0])+n1)
-ovest = np.where((XX < 12.5) & (ZZ > 5.4) & (np.abs(A) > 150), 1.0, 0.0); G = np.maximum(G, ovest*(0.2+1.8*ss(5.4, 8, ZZ)*n1))
+ovest = np.where((XX < 12.5) & (ZZ > 5.4) & (np.abs(A) > 150), 1.0, 0.0); G = np.where(ovest > 0, np.maximum(G, 0.2+1.8*ss(5.4, 8, ZZ)*n1), G).astype(f32)
 # il walk: scogli, spiaggia, gola -> quota dove si cammina (NaN altrove)
 W = np.full(XX.shape, np.nan, f32); W[piano] = G[piano]; m = (dg < 1.35) & (A > 20); W[m] = qg[m]
 tutti = P.CUBO+P.ALTA
@@ -75,6 +75,8 @@ def rotta(px, py, pz):             # quanto la superficie esce (+) o rientra (-)
         out += val[i[:, 0]]*amp-cr*np.exp(-((d[:, 1]-d[:, 0])/(0.07*passo+0.02))**2)
     return out.astype(f32)
 vol = np.empty((nx, ny, nz), f32)
+# i gradini per risalire dall'acqua: (sotto la cima, raggio, giro)
+GRADINI = {k: ((0.52, 0.50, 0.0), (1.08, 0.55, 0.9)) for k in ('R1', 'R2', 'R4', 'R5')}; GRADINI['R3'] = ((0.52, 0.55, 0.0),); GRADINI['F0'] = ((0.55, 0.6, 0.0), (1.0, 0.6, 0.8))
 raggio_v = lambda y: 1.75+(8.7-1.75)*np.power(np.clip((8.0-y)/9.0, 0, 1.6), 1.18)
 bordo_v = 7.6+0.8*(rumore(np.cos(np.radians(A))*3, 0, np.sin(np.radians(A))*3, 1.0, 9)-0.3)
 coste = 0.45*(rumore(np.cos(np.radians(A))*4, 0, np.sin(np.radians(A))*4, 1.0, 5)-0.5)*2
@@ -105,8 +107,10 @@ for j, y in enumerate(ys):
     for q in tutti:
         fr = an[q['n']]; giu = max(q['y']-y, 0.0); r = q['r']+0.03*giu+0.07*giu*giu
         c = smax(fr-r, np.full_like(fr, y-q['y']), 0.10); d = smin(d, c, 0.10)
-        t = ord(q['n'][-1])*2.1; ex, ez = q['p'][0]+math.cos(t)*(q['r']+0.22), q['p'][1]+math.sin(t)*(q['r']+0.22); b = q['y']-0.52
-        rr = np.hypot(XX-ex, ZZ-ez); d = smin(d, smax(rr-0.5-0.12*max(b-y, 0), np.full_like(rr, y-b), 0.08), 0.08)
+        t = ord(q['n'][-1])*2.1
+        for giu_, r_, dt in GRADINI.get(q['n'], ((0.52, 0.5, 0.0),)):
+            ex, ez = q['p'][0]+math.cos(t+dt)*(q['r']+0.22+0.35*(giu_ > 0.8)), q['p'][1]+math.sin(t+dt)*(q['r']+0.22+0.35*(giu_ > 0.8)); b = q['y']-giu_
+            rr = np.hypot(XX-ex, ZZ-ez); d = smin(d, smax(rr-r_-0.12*max(b-y, 0), np.full_like(rr, y-b), 0.08), 0.08)
     for mx, mz, my, r, al, k in massi:
         if y > my+al*1.2: continue
         q = np.sqrt(((XX-mx)/r)**2+((y-my)/al)**2+((ZZ-mz)/r)**2)
@@ -115,7 +119,7 @@ for j, y in enumerate(ys):
     rv = raggio_v(y)+coste*(0.4+0.6*ss(8, 0, y)); v = (R-rv)*0.8; v = smax(v, (y-bordo_v)*0.9, 0.3)
     d = smin(d, v, 0.5)
     # vuoto dentro: il gorgo
-    ri = 6.2*np.sqrt(max(1-max((y+0.4)/8.6, 0)**2, 0.0)) if y < 8.2 else 1.2; ri = max(ri*(1-0.35*ss(2.0, 7.0, y)), 1.25)
+    ri = 6.2*np.sqrt(max(1-max((y+0.4)/8.6, 0)**2, 0.0)) if y < 8.2 else 1.2; ri = float(np.clip(min(ri, raggio_v(y)-1.15), 1.0, 6.2)); ri = max(ri, 0.75*raggio_v(y)) if y > 5.5 else ri
     d = smax(d, -(R-ri-0.25*coste), 0.25) if y > -4.6 else d
     # canale: bocca del vulcano, uscita, gallerie sotto H1 e il bivio
     for dc, qc, lar in ((d_can1, q_can1, 1.55), (d_can2, q_can2, 1.45)):

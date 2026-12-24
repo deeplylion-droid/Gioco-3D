@@ -11,12 +11,12 @@ static func scheda(stato: StringName) -> SchedaLuce:
 			s.classe = SchedaLuce.Classe.L
 			s.grado = &"tramonto"
 			# il riempimento è il cielo dipinto: petrolio dall'alto, un'ombra calda dalla roccia
-			s.alto = Color(0.105, 0.095, 0.125)
-			s.basso = Color(0.115, 0.055, 0.024)
-			s.energia = 0.85
-			s.esposizione = 1.15
+			s.alto = Color(0.13, 0.12, 0.155)
+			s.basso = Color(0.17, 0.085, 0.04)
+			s.energia = 1.1
+			s.esposizione = 1.25
 			s.contrasto = 1.12
-			s.nebbia = 0.0022
+			s.nebbia = 0.0012
 		&"nera":
 			s.classe = SchedaLuce.Classe.N
 			s.grado = &"notte"

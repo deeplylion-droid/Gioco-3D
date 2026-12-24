@@ -19,15 +19,20 @@ var _ferro: StandardMaterial3D
 var _gomma := {}
 
 
-func costruisci() -> void:
+## Quello che non ha bisogno della fisica.
+func prima_parte() -> void:
 	_materiali()
 	_roccia()
 	_tela()
 	_acqua()
 	_pedana()
+	_soffitto()
+
+
+## Due passi di fisica dopo: quello che si appoggia sulla roccia con un raggio.
+func seconda_parte() -> void:
 	_torce()
 	_giungla()
-	_soffitto()
 
 
 func materiali_cielo() -> Array[ShaderMaterial]:
@@ -137,8 +142,6 @@ func _acqua() -> void:
 			return PiantaRapide.pol(lerpf(q[1], q[2], u), lerpf(8.2, 21.2, w), y), true), m_acqua, Vector3.ZERO, false).name = q[0]
 	var p := PiantaRapide.pozze()
 	for k in p:
-		if k in [&"A", &"B"]:
-			continue
 		var c: Vector3 = p[k]["centro"]
 		var s: Vector2 = p[k]["semi"]
 		var m: Mesh
@@ -230,9 +233,8 @@ func a_terra(x: float, z: float, da := 8.0) -> float:
 
 
 func _torce() -> void:
-	var fm := _griglia(6, 12, func(u: float, w: float) -> Vector3:
-		var l := 0.115 * pow(1.0 - w, 0.7) * (0.55 + 1.5 * w)
-		return Vector3((u - 0.5) * 2.0 * l, w * 0.52, 0.0))
+	var fm := _griglia(4, 12, func(u: float, w: float) -> Vector3:
+		return Vector3((u - 0.5) * 0.27, w * 0.60, 0.0))
 	var mat := ShaderMaterial.new()
 	mat.shader = load(S + "seta.gdshader")
 	var v := PackedVector4Array()
@@ -278,8 +280,8 @@ func _giungla() -> void:
 		modello("liane", Vector3(q[0], q[2], q[1]), q[0] * 40.0, q[3])
 	# le barche in secca
 	gommone(Vector3(21.9, -1.02, -5.0), Color(0.95, 0.42, 0.10), Vector3(0.14, 0.5, 0.10))
-	gommone(Vector3(13.4, -0.72, -3.6), Color(0.88, 0.62, 0.10), Vector3(-0.10, 1.4, 0.20))
-	gommone(Vector3(37.6, -0.62, 16.4), Color(0.75, 0.16, 0.08), Vector3(0.0, 0.2, 1.15))
+	gommone(Vector3(13.2, -1.02, -4.0), Color(0.88, 0.62, 0.10), Vector3(-0.10, 1.4, 0.20))
+	gommone(Vector3(40.4, -0.35, 14.9), Color(0.75, 0.16, 0.08), Vector3(0.12, 0.2, 0.55))
 
 
 ## Un gommone delle rapide a sei posti (quello del tunnel, qui da solo). Origine sotto il fondo.
@@ -328,15 +330,17 @@ func gommone(pos: Vector3, colore: Color, giro := Vector3.ZERO) -> Node3D:
 func _soffitto() -> void:
 	var nero := StandardMaterial3D.new()
 	nero.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-	nero.albedo_color = Color(0.006, 0.007, 0.010)
+	nero.albedo_color = Color(0.003, 0.0035, 0.005)
 	nero.cull_mode = BaseMaterial3D.CULL_DISABLED
 	var b := BoxMesh.new()
 	b.size = Vector3(46.0, 0.2, 42.0)
 	_mesh(b, nero, Vector3(22.5, 9.45, 12.5), false).name = "Soffitto"
+	var trave := nero.duplicate() as StandardMaterial3D
+	trave.albedo_color = Color(0.010, 0.0075, 0.006)
 	var q := BoxMesh.new()
 	q.size = Vector3(46.0, 9.0, 0.2)
 	_mesh(q, nero, Vector3(22.5, 5.2, -8.35), false).name = "FondoNord"
 	for k in 9:
 		var t := BoxMesh.new()
 		t.size = Vector3(0.16, 0.34, 40.0)
-		_mesh(t, _ferro, Vector3(3.0 + k * 4.9, 9.15, 12.5), false)
+		_mesh(t, trave, Vector3(3.0 + k * 4.9, 9.15, 12.5), false)

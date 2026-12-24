@@ -18,7 +18,7 @@ varying vec3 v_r;
 void vertex() { v_r = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz - rap_origine; }
 float alt(vec2 p, float quiete) {
 	vec2 c = corrente.xz * TIME * corrente.w;
-	float h = (vn((p - c) * 0.8 + vec2(TIME * 0.13, 0.0)) - 0.5) * 0.030 + (vn((p - c * 1.3) * 2.6 - vec2(0.0, TIME * 0.22)) - 0.5) * 0.010 + (vn(p * 6.5 + vec2(TIME * 0.4)) - 0.5) * 0.0026;
+	float h = (vn((p - c) * 0.8 + vec2(TIME * 0.13, 0.0)) - 0.5) * 0.034 + (vn((p - c * 1.3) * 2.6 - vec2(0.0, TIME * 0.22)) - 0.5) * 0.016 + (vn(p * 6.5 + vec2(TIME * 0.4)) - 0.5) * 0.0026;
 	h *= quiete;
 	for (int i = 0; i < 6; i++) if (anelli[i].w > 0.0) { float r = distance(p, anelli[i].xy), t = anelli[i].z; h += anelli[i].w * 0.012 * sin((r - t * 1.1) * 16.0) * exp(-pow((r - t * 1.1) * 2.6, 2.0)) * exp(-t * 0.9); }
 	return h;
@@ -28,7 +28,7 @@ void fragment() {
 	vec2 e = vec2(0.035, 0.0); float h0 = alt(v_r.xz, quiete);
 	vec3 n = normalize(vec3(-(alt(v_r.xz + e.xy, quiete) - h0) / e.x, 1.0, -(alt(v_r.xz + e.yx, quiete) - h0) / e.x));
 	vec3 cam = INV_VIEW_MATRIX[3].xyz - rap_origine, V = normalize(v_r - cam); float lont = length(v_r - cam);
-	n = normalize(mix(n, vec3(0.0, 1.0, 0.0), smoothstep(6.0, 40.0, lont) * 0.55));
+	n = normalize(mix(n, vec3(0.0, 1.0, 0.0), smoothstep(14.0, 60.0, lont) * 0.4));
 	vec3 R = reflect(V, n); R.y = max(abs(R.y), 0.012);
 	vec2 o = v_r.xz - RAP_C; float A = dot(R.xz, R.xz), B = dot(o, R.xz), Cc = dot(o, o) - RAP_R * RAP_R;
 	float t = (-B + sqrt(max(B * B - A * Cc, 0.0))) / max(A, 1e-5); vec3 q = v_r + R * t;
@@ -46,17 +46,17 @@ void fragment() {
 		float c = smoothstep(-0.04, 0.10, a - r.y); if (c > cop) { cop = c; quota = r.y; dove = r.xz; } if (cop > 0.98) break;
 	}
 	vec2 vs = normalize(vec2(cos(rap_sole.x), sin(rap_sole.x))); float contro = clamp(dot(normalize(R.xz), vs), 0.0, 1.0);
-	vec3 roc = mix(vec3(0.115, 0.055, 0.026), vec3(0.012, 0.008, 0.007), contro) * (0.5 + 0.9 * vn(vec2(quota * 6.0, dot(dove, vec2(1.7, 1.3))))) * mix(rap_sole.w, 0.06, rap_notte);
+	vec3 roc = mix(vec3(0.070, 0.028, 0.010), vec3(0.012, 0.008, 0.007), contro) * (0.5 + 0.9 * vn(vec2(quota * 6.0, dot(dove, vec2(1.7, 1.3))))) * mix(rap_sole.w, 0.06, rap_notte);
 	cr = mix(cr, roc, cop);
-	float f = 0.02 + 0.98 * pow(1.0 - clamp(dot(-V, n), 0.0, 1.0), 5.0); f = mix(f, 1.0, 0.07);
+	float f = 0.02 + 0.98 * pow(1.0 - clamp(dot(-V, n), 0.0, 1.0), 5.0); f = mix(f, 1.0, 0.30);
 	// quanta acqua c'è sotto
 	float z = texture(profondo, SCREEN_UV).r; vec4 pv = INV_PROJECTION_MATRIX * vec4(SCREEN_UV * 2.0 - 1.0, z, 1.0); float spesso = max(-pv.z / pv.w + VERTEX.z, 0.0);
 	float giu = spesso * abs(V.y); float vela = 1.0 - exp(-giu * 3.2);
-	vec3 fondo = vec3(0.0035, 0.0085, 0.0075) * (0.4 + rap_sole.w);
+	vec3 fondo = vec3(0.0010, 0.0024, 0.0020) * (0.4 + rap_sole.w);
 	float dl = length(vec3(v_r.xz - lei.xz, (v_r.y - lei.y) * 0.8));
 	fondo += vec3(1.0, 0.20, 0.56) * lei_luce * (1.5 * exp(-dl * dl * 0.60) + 0.32 * exp(-dl * 0.85)) * (0.70 + 0.6 * vn(v_r.xz * 2.7 + TIME * 0.35)) * smoothstep(0.05, 0.6, giu);
 	float al = clamp(f + (1.0 - f) * vela, 0.0, 1.0) * smoothstep(0.0, 0.03, spesso);
-	ALBEDO = vec3(0.0); ROUGHNESS = 0.06; SPECULAR = 0.5; NORMAL = normalize((VIEW_MATRIX * vec4(n, 0.0)).xyz);
+	ALBEDO = vec3(0.0); ROUGHNESS = 0.25; SPECULAR = 0.0; NORMAL = normalize((VIEW_MATRIX * vec4(n, 0.0)).xyz);
 	EMISSION = (cr * f + fondo * vela * (1.0 - f)) / max(clamp(f + (1.0 - f) * vela, 0.0, 1.0), 0.02);
 	ALPHA = al;
 }

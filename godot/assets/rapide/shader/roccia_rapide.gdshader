@@ -6,13 +6,15 @@ render_mode diffuse_burley;
 uniform sampler2D col_tex : source_color, repeat_enable, filter_linear_mipmap_anisotropic;
 uniform sampler2D nrm_tex : hint_normal, repeat_enable, filter_linear_mipmap_anisotropic;
 uniform sampler2D orh_tex : repeat_enable, filter_linear_mipmap_anisotropic;
-uniform vec3 tinta : source_color = vec3(1.0, 0.86, 0.72);
+uniform vec3 tinta : source_color = vec3(0.86, 0.90, 0.86);
 uniform float scala = 0.34;
 uniform vec4 pozze[8];        // centro x z, semiassi (tonde), quota del pelo in pozze_y
 uniform vec4 pozze_dati[8];   // pelo, 1 = quadrata, attiva, -
 uniform int n_pozze = 0;
 uniform float bagnato_fin = 1.35;
 uniform float anello = 1.0;
+uniform vec3 laguna = vec3(-2.862, -1.588, -0.750);     // angoli: da, soglia, fino
+uniform vec3 laguna_y = vec3(-0.95, -1.15, 0.5);        // i due peli, quanto sale la mano
 uniform vec3 lei = vec3(0.0, -90.0, 0.0);
 uniform float lei_luce = 0.0;
 uniform float lava = 0.0;     // il vulcano di notte
@@ -40,7 +42,7 @@ void fragment() {
 	// il colore: ocra, ma dipinto a macchie, più rosso nelle cavità, più chiaro sugli spigoli
 	float mac = fbm(v_r.xz * 0.31 + v_r.y * 0.22), strato = vn(vec2(v_r.y * 3.3 + v_r.x * 0.5 + mac, 2.0));
 	a *= tinta * mix(vec3(0.62, 0.50, 0.44), vec3(1.12, 1.02, 0.90), smoothstep(0.25, 0.7, mac)) * mix(0.72, 1.1, strato);
-	a = mix(a, a * vec3(0.50, 0.33, 0.27), cav * 0.85); a = mix(a, a * 1.5 + 0.02, smoothstep(0.35, 0.0, cav) * 0.30);
+	a = mix(a, a * vec3(0.46, 0.37, 0.32), cav * 0.85); a = mix(a, a * 1.5 + 0.02, smoothstep(0.35, 0.0, cav) * 0.30);
 	float rug = clamp(o.g * 0.95 + 0.06, 0.45, 1.0);
 	// vernice venuta via: gesso chiaro, col bordo; dentro, dove è venuto via anche quello, la rete di ferro
 	float sc = fbm(v_r.xz * 1.25 + vec2(v_r.y * 1.1, -v_r.y * 0.7) + 3.0) + 0.10 * (0.5 - cav);
@@ -54,18 +56,22 @@ void fragment() {
 	float bagn = 0.0, sale = 0.0, riva = 0.0;
 	float mosso = (vn(v_r.xz * 3.3) - 0.5) * 0.10 + (vn(v_r.xz * 11.0) - 0.5) * 0.04;
 	for (int i = 0; i < n_pozze; i++) {
-		float d = dal_bordo(v_r.xz, i) + mosso; float vale = pozze_dati[i].z;
+		float d = dal_bordo(v_r.xz, i) + mosso; float vale = pozze_dati[i].z * smoothstep(0.02, -0.03, v_r.y - pozze_dati[i].x - 1.0 + mosso);
 		bagn = max(bagn, vale * smoothstep(bagnato_fin + 0.02, bagnato_fin - 0.05, d));
 		sale = max(sale, vale * exp(-pow((d - bagnato_fin - 0.035) / 0.028, 2.0)) + 0.35 * vale * exp(-pow((d - bagnato_fin - 0.13) / 0.05, 2.0)) * vn(v_r.xz * 22.0));
 	}
 	bagn *= anello; sale *= anello * smoothstep(0.25, 0.7, n.y) * (0.65 + 0.5 * vn(v_r.xz * 17.0));
-	// (umido anche vicino al velo d'acqua, ma solo un orlo; e i ristagni sulla spiaggia piana)
-	float pelo = v_r.x + (v_r.z - 11.0) * 0.2 < 40.0 && v_r.z < 1.6 ? (atan(v_r.z - 11.0, v_r.x - 22.0) < -1.588 ? -0.95 : -1.15) : -9.0;
-	riva = smoothstep(0.16, 0.0, v_r.y - pelo - 0.05 * vn(v_r.xz * 4.0));
+	// la laguna: la sua mano arriva a mezzo metro sopra il pelo, tutto attorno a ogni scoglio (PiantaRapide.bagnato)
+	float ang = atan(v_r.z - RAP_C.y, v_r.x - RAP_C.x);
+	if (ang > laguna.x && ang < laguna.z) {
+		float pelo = ang < laguna.y ? laguna_y.x : laguna_y.y, h = v_r.y - pelo - laguna_y.z + mosso * 0.8;
+		bagn = max(bagn, smoothstep(0.02, -0.03, h) * anello);
+		sale = max(sale, (exp(-pow((h - 0.03) / 0.022, 2.0)) + 0.4 * exp(-pow((h - 0.09) / 0.03, 2.0)) * vn(v_r.xz * 22.0)) * anello * (0.65 + 0.5 * vn(v_r.xz * 17.0 + v_r.y * 9.0)) * smoothstep(9.0, 9.6, length(v_r.xz - RAP_C)));
+	}
 	float ristagno = su * cammina * smoothstep(0.54, 0.62, fbm(v_r.xz * 0.9 + 11.0) + 0.12 * cav) * step(v_r.y, -0.45);
 	riva = max(riva, smoothstep(0.35, 0.0, v_r.y - piena));
 	float umido = max(max(bagn, riva), ristagno * 0.85);
-	a = mix(a, a * vec3(0.24, 0.25, 0.27), umido * 0.92); a = mix(a, vec3(0.66, 0.64, 0.58), clamp(sale, 0.0, 1.0) * 0.78 * (1.0 - riva));
+	a = mix(a, a * vec3(0.17, 0.18, 0.20), umido * 0.95); a = mix(a, vec3(0.66, 0.64, 0.58), clamp(sale, 0.0, 1.0) * 0.78 * (1.0 - riva));
 	rug = mix(rug, mix(0.16, 0.05, ristagno), umido); float piatto = mix(1.0, 0.45, umido) * (1.0 - 0.92 * ristagno);
 	vec3 nn = normalize(n + (t.x * (abs(n.y) > 0.6 ? vec3(1, 0, 0) : normalize(cross(vec3(0, 1, 0), n))) + t.y * (abs(n.y) > 0.6 ? vec3(0, 0, 1) : vec3(0, 1, 0))) * 0.95 * piatto);
 	ALBEDO = clamp(a, 0.0, 0.85); ROUGHNESS = rug; SPECULAR = mix(0.28, 0.5, umido); AO = ao * mix(1.0, o.r, 0.7); AO_LIGHT_AFFECT = 0.35;

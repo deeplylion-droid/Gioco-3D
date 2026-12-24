@@ -53,19 +53,19 @@ vec3 rap_scala(vec3 a, vec3 b, vec3 c, vec3 d, float v) {
 vec3 cielo_rapide(float a, float y, float fine) {
 	float x = a * RAP_R, xs = (a - rap_sole.x) * RAP_R - rap_pende;
 	float v = clamp((y + 0.6) / 9.6, 0.0, 1.0), o = rap_ora, n = rap_notte;
-	float lato = exp(-xs * xs / 190.0);                    // la meta del cielo verso il sole è più calda
-	vec3 alto = mix(vec3(0.012, 0.018, 0.034), vec3(0.007, 0.010, 0.022), o);
+	float lato = exp(-xs * xs / 260.0);                    // la meta del cielo verso il sole è più calda
+	vec3 alto = mix(vec3(0.007, 0.017, 0.022), vec3(0.004, 0.010, 0.014), o);
 	vec3 g = rap_scala(vec3(0.92, 0.36, 0.055), vec3(0.62, 0.17, 0.022), vec3(0.22, 0.062, 0.022), alto, v);
 	vec3 b = rap_scala(vec3(0.80, 0.16, 0.012), vec3(0.36, 0.062, 0.010), vec3(0.085, 0.026, 0.018), alto, v);
 	vec3 col = mix(g, b, o);
-	vec3 fred = rap_scala(vec3(0.21, 0.072, 0.016), vec3(0.10, 0.038, 0.014), vec3(0.026, 0.021, 0.026), alto, v);
-	col = mix(mix(fred, fred * 0.55, o), col, 0.20 + 0.80 * lato);
+	vec3 fred = rap_scala(vec3(0.21, 0.072, 0.016), vec3(0.10, 0.038, 0.014), vec3(0.030, 0.022, 0.016), alto, v);
+	col = mix(mix(fred, fred * 0.55, o), col, 0.20 + 0.80 * lato) * mix(vec3(1.35, 1.25, 1.15), vec3(1.70, 1.30, 0.75), lato);
 	// nuvole a pennellate larghe, coricate, accese da sotto dalla parte del sole
 	vec2 pn = vec2(x * 0.115 + 0.04 * y, y * 0.62 - 0.05 * x);
 	float w = fbm(pn * 1.3 + 3.0); float nu = fbm(pn + vec2(w * 1.1, w * 0.5) + 1.7), nu2 = fbm(pn + vec2(w * 1.1, w * 0.5) + vec2(1.7, 1.93));
 	float banco = smoothstep(0.42, 0.60, nu) * smoothstep(0.05, 0.22, v) * (1.0 - 0.45 * smoothstep(0.75, 1.0, v));
 	float acc = clamp((nu2 - nu) * 5.0 + 0.45, 0.0, 1.0);
-	vec3 scura = mix(vec3(0.085, 0.026, 0.012), vec3(0.014, 0.010, 0.013), smoothstep(0.25, 0.95, v)) * (1.0 - 0.45 * o);
+	vec3 scura = mix(vec3(0.085, 0.026, 0.012), vec3(0.012, 0.010, 0.009), smoothstep(0.25, 0.95, v)) * (1.0 - 0.45 * o);
 	vec3 accesa = mix(vec3(0.26, 0.070, 0.012), mix(vec3(1.10, 0.36, 0.045), vec3(0.95, 0.15, 0.012), o), lato);
 	col = mix(col, mix(scura, accesa, acc * acc * (1.0 - 0.55 * v)), banco * 0.88);
 	// mare dipinto in fondo, con la strada di luce
@@ -105,12 +105,12 @@ vec3 cielo_rapide(float a, float y, float fine) {
 	float bimbo = rap_sagoma.z > 0.5 ? rap_bimbo(vec2((xs - rap_sagoma.x) * rap_sagoma.w, y - rap_sole.y - rap_sagoma.y), rap_sagoma.z) : 0.0;
 	float opaco = clamp(ossa * 0.9 + catena + bimbo, 0.0, 1.0);
 	vec3 lam = vec3(0.60, 0.76, 1.0) * rap_lampo * (0.7 + 0.6 * vn(vec2(x * 0.25, y * 0.3)));
-	vec3 dietro = vec3(0.020, 0.018, 0.020) * (0.5 + vn(vec2(x * 1.1, y * 1.6))) * (1.0 - 0.7 * ossa) + lam * 2.0 * (1.0 - opaco);
-	dietro += cs * f * 0.10 * exp(-max(d - rs, 0.0) * 0.5) * (1.0 - ossa * 0.5);
+	vec3 dietro = vec3(0.0045, 0.0040, 0.0045) * (0.5 + vn(vec2(x * 1.1, y * 1.6))) * (1.0 - 0.7 * ossa) + lam * 2.0 * (1.0 - opaco);
+	dietro += cs * f * 0.035 * exp(-max(d - rs, 0.0) * 0.5) * (1.0 - ossa * 0.5);
 	// (nello strappo il disco è nudo: ferro e lampadine)
 	vec2 gq = vec2(xs, y - rap_sole.y) / 0.62; gq.x += 0.5 * mod(floor(gq.y), 2.0); vec2 fg = fract(gq) - 0.5;
 	float viva = step(0.18 + 0.45 * n, h21(floor(gq) + 3.0)); float den = step(d, rs);
-	dietro += den * (viva * exp(-dot(fg, fg) * 38.0) * vec3(1.0, 0.60, 0.24) * 2.2 * max(f, 0.05) + vec3(0.24, 0.09, 0.025) * f);
+	dietro += den * (viva * exp(-dot(fg, fg) * 38.0) * vec3(1.0, 0.60, 0.24) * 1.1 * max(f, 0.05) + vec3(0.07, 0.022, 0.004) * f);
 	dietro *= 1.0 - 0.85 * clamp(step(abs(d - rs), 0.06) + den * (step(abs(xs), 0.03) + step(abs(y - rap_sole.y), 0.03)), 0.0, 1.0);
 	col = mix(col, col * 0.4 + lam * 1.3 * (1.0 - opaco), clamp(rap_lampo, 0.0, 1.0) * 0.88);
 	float cu2 = abs(fract(x / 3.05) - 0.5) * 3.05;
@@ -118,6 +118,6 @@ vec3 cielo_rapide(float a, float y, float fine) {
 	vec2 qs = vec2(xs + rap_pende, y); float st = rap_strappo(qs, 1.0);
 	float ap = max(buchi, st);
 	float lembo = clamp(rap_strappo(qs + vec2(0.0, 0.02), 1.07) - st, 0.0, 1.0) + smoothstep(0.64, 0.665, fbm(vec2(x * 1.15 + 7.0, y * 0.42 + 3.0)) + 0.13 * smoothstep(0.45, 0.0, cu2) + 0.05 * smoothstep(0.6, 1.0, v) - 0.05 - 0.4 * disco) * (1.0 - buchi);
-	if (fine > 0.5) col = mix(col, col * 0.55 + vec3(0.20, 0.13, 0.08) * (0.25 + lato) * (1.0 - n), clamp(lembo, 0.0, 1.0) * 0.75);
+	if (fine > 0.5) col = mix(col, col * 0.45 + vec3(0.05, 0.022, 0.008) * lato * (1.0 - n), clamp(lembo, 0.0, 1.0) * 0.75);
 	return max(mix(col, dietro, ap), vec3(0.0));
 }

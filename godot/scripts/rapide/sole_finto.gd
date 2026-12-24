@@ -7,7 +7,7 @@ signal scattato(quota: float)
 signal caduto
 
 const QUOTE := {&"inizio": 5.0, &"pedana": 4.2, &"passata_a": 3.2, &"bivio": 1.8, &"agnellino": 1.3, &"gola": 0.6, &"seconda": 0.1}
-const DISCO := 3.4
+const DISCO := 3.9
 const PERNO := 12.0
 
 var quota := 5.0
@@ -38,7 +38,7 @@ func _ready() -> void:
 	luce.spot_angle_attenuation = 0.35
 	luce.spot_attenuation = 0.30
 	luce.light_size = 0.35
-	luce.light_volumetric_fog_energy = 0.7
+	luce.light_volumetric_fog_energy = 0.45
 	luce.shadow_bias = 0.04
 	luce.shadow_normal_bias = 1.0
 	luce.light_specular = 0.6
@@ -118,7 +118,7 @@ func _applica() -> void:
 	var mira := Vector3(17.0, minf(0.2, quota - 1.2), 3.0)
 	luce.basis = Basis.looking_at(mira - luce.position, Vector3.UP)
 	luce.light_color = Color(1.0, 0.55, 0.20).lerp(Color(1.0, 0.36, 0.085), smoothstep(0.0, 0.9, o))
-	luce.light_energy = lerpf(30.0, 17.0, o) * forza * (1.0 if notte < 0.5 else 0.0)
+	luce.light_energy = lerpf(44.0, 22.0, o) * forza * (1.0 if notte < 0.5 else 0.0)
 	luce.visible = luce.light_energy > 0.01
 	for m in materiali:
 		m.set_shader_parameter(&"rap_sole", Vector4(angolo, quota, DISCO, forza))
