@@ -58,6 +58,8 @@ static var _registro_prova := ""
 
 
 func _ready() -> void:
+	# le cose delle altre squadre, a zona pronta (innesti/LEGGIMI.md)
+	Innesti.monta.call_deferred(self, &"menu")
 	# Nel titolo niente pausa (né con Esc né quando la finestra perde il fuoco) e mouse libero.
 	_pausa_fuoco = Game.pause_on_focus_loss
 	Game.pause_on_focus_loss = false

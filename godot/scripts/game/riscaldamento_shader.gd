@@ -15,6 +15,8 @@ signal finito
 
 ## Quanto lavoro per fotogramma (la schermata non deve mai fermarsi più di 100 ms).
 const MS_PER_FOTOGRAMMA := 30.0
+## I campioni delle squadre: materiali (.tres) e scene piccole (.tscn), una cartella per squadra (LEGGIMI.md lì dentro).
+const CAMPIONI := "res://riscaldamento/"
 const RISALITA := "res://scenes/risalita/materiali_campione.tres"
 const AMBIENTE := "res://addons/grafica/sala/ambiente_sala.tres"
 
@@ -45,10 +47,34 @@ static func materiali() -> Array[Material]:
 		out.append(m as Material)
 	# il serbatoio della lancia (i suoi materiali sono fatti nel codice: tutti insieme con la lancia erano 16 pipeline)
 	out.append_array(ReservoirGauge.materiali_campione())
+	for p in campioni(".tres"):
+		var m := load(p) as Material
+		if m and _modo(m) == Shader.MODE_SPATIAL:
+			out.append(m)
 	# la nebbia viola delle zone (infermeria, sala, tunnel): la nebbia e il colore sullo schermo
 	var nv := _nebbia_viola()
 	if nv:
 		out.append_array(nv.materiali())
+	return out
+
+
+## Che tipo di shader ha un campione: quelli del cielo e dello schermo non si possono mettere su una sfera
+## ([method _disegna_campioni_schermo]).
+static func _modo(m: Material) -> Shader.Mode:
+	if m is ShaderMaterial and (m as ShaderMaterial).shader:
+		return (m as ShaderMaterial).shader.get_mode()
+	return Shader.MODE_SPATIAL
+
+
+## I file lasciati dalle squadre in [constant CAMPIONI] con l'estensione [param estensione], in ordine.
+static func campioni(estensione: String) -> PackedStringArray:
+	var out := PackedStringArray()
+	for squadra in ResourceLoader.list_directory(CAMPIONI):
+		if squadra.ends_with("/"):
+			for f in ResourceLoader.list_directory(CAMPIONI + squadra):
+				if f.ends_with(estensione):
+					out.append(CAMPIONI + squadra + f)
+	out.sort()
 	return out
 
 
@@ -154,6 +180,7 @@ func _disegna() -> void:
 	sv.add_child(cam)
 	cam.current = true
 	_luci = [sole, punto, faro]
+	_camera_prova = cam
 	var sfera := SphereMesh.new()
 	sfera.radial_segments = 8
 	sfera.rings = 4
@@ -192,6 +219,13 @@ func _disegna() -> void:
 	# gli effetti che compaiono solo con un evento a metà partita (ritocco "scatti" dell'utente del 4 novembre, scelta A;
 	# tests/sonda_primo_uso_effetti.gd): il gorgo dello scarico, il vapore e le medusine, coi loro nodi veri
 	await _disegna_effetti(sv)
+	if not is_inside_tree():
+		return
+	# le scene campione delle squadre (res://riscaldamento/<squadra>/*.tscn)
+	await _disegna_scene_campione(sv)
+	if not is_inside_tree():
+		return
+	await _disegna_campioni_schermo(sv)
 	if not is_inside_tree():
 		return
 	# lei dietro gli oblò (mascotte, 25 ottobre) con l'oblò vero: le sue mesh con lo scheletro (le ossa cambiano il
@@ -258,6 +292,7 @@ static func riscalda_morte(sv: Viewport, fotogrammi := 2, forza := 1.0) -> void:
 
 
 var _luci: Array[Light3D] = []
+var _camera_prova: Camera3D
 ## Gli effetti a metà partita come li fa il gioco, davanti alla camera del riscaldamento: il gorgo dello scarico
 ## (DrainVortex: un piano con vortex.gdshader), il vapore (Vapore: particelle a cartellone e il volume di nebbia) e le
 ## medusine della piscina a onde (Medusine: due MultiMesh con colori e dati, i loro shader). Senza, al primo uso il
@@ -358,6 +393,66 @@ func _disegna_effetti(sv: SubViewport) -> void:
 					_tenuti.append(pp.draw_pass_1.surface_get_material(0))
 			if g is FogVolume and (g as FogVolume).material:
 				_tenuti.append((g as FogVolume).material)
+		n.queue_free()
+
+
+## I campioni che non stanno su una mesh: un cielo per volta nell'ambiente di prova, un elemento dello schermo per volta.
+func _disegna_campioni_schermo(sv: SubViewport) -> void:
+	for percorso in campioni(".tres"):
+		var m := load(percorso) as ShaderMaterial
+		if m == null or _modo(m) == Shader.MODE_SPATIAL:
+			continue
+		pezzo = percorso
+		var n: Node
+		if _modo(m) == Shader.MODE_SKY:
+			var env := Environment.new()
+			env.background_mode = Environment.BG_SKY
+			env.ambient_light_source = Environment.AMBIENT_SOURCE_SKY
+			env.sky = Sky.new()
+			env.sky.sky_material = m
+			_camera_prova.environment = env
+		elif _modo(m) == Shader.MODE_CANVAS_ITEM:
+			var r := ColorRect.new()
+			r.size = Vector2(sv.size)
+			r.material = m
+			n = r
+			sv.add_child(r)
+		for i in 3:
+			await get_tree().process_frame
+			if not is_inside_tree():
+				return
+		_camera_prova.environment = null
+		if n:
+			n.queue_free()
+		_tenuti.append(m)
+
+
+func _disegna_scene_campione(sv: SubViewport) -> void:
+	for percorso in campioni(".tscn"):
+		pezzo = percorso
+		var scena := load(percorso) as PackedScene
+		if scena == null:
+			continue
+		var n := scena.instantiate() as Node3D
+		if n == null:
+			continue
+		for l in _luci:
+			l.visible = false
+		sv.add_child(n)
+		for g in n.find_children("*", "GPUParticles3D", true, false):
+			(g as GPUParticles3D).emitting = true
+		await get_tree().process_frame
+		for l in _luci:
+			l.visible = true
+			await get_tree().process_frame
+			if not is_inside_tree():
+				return
+		await _passi_ombre()
+		if not is_inside_tree():
+			return
+		# (i suoi materiali tenuti per la partita, come gli altri)
+		for m: Material in MaterialiUsati.di(n).values():
+			_tenuti.append(m)
 		n.queue_free()
 
 

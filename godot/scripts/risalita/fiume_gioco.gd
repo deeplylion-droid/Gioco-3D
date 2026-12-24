@@ -173,6 +173,10 @@ func _costruisci() -> void:
 	await _ciambelle_a_riva()
 	_marker()
 	_checkpoint()
+	# le cose delle altre squadre (innesti/LEGGIMI.md)
+	for passo: Callable in Innesti.passi(self, &"fiume"):
+		await _pausa()
+		passo.call()
 	costruita = true
 
 

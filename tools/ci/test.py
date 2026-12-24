@@ -155,6 +155,8 @@ def esegui_uno(t):
         with open(registro, "wb") as f:
             p = subprocess.Popen(["bash", "-e", "-c", comando(t)], cwd=RADICE, stdout=f, stderr=subprocess.STDOUT,
                                  env=ambiente, start_new_session=True)
+            # (se fermano questo script, si ferma anche il test: se no resta a occupare la macchina)
+            signal.signal(signal.SIGTERM, lambda *_: (os.killpg(p.pid, signal.SIGKILL), sys.exit(143)))
             try:
                 codice = p.wait(timeout=limite)
             except subprocess.TimeoutExpired:
@@ -190,6 +192,20 @@ def esegui_uno(t):
     return {"nome": t["nome"], "id": t["id"], "da": t["da"], "secondi": round(secondi, 1), "ok": not motivi, "motivi": motivi, "righe": righe}
 
 
+def aggiorna_classi():
+    """Uno script nuovo con class_name non si vede finché Godot non rilegge il progetto: qui da solo, se serve."""
+    cache = os.path.join(RADICE, "godot/.godot/global_script_class_cache.cfg")
+    quando = os.path.getmtime(cache) if os.path.exists(cache) else 0
+    note = open(cache, encoding="utf-8").read() if quando else ""
+    for p in glob.glob(os.path.join(RADICE, "godot/**/*.gd"), recursive=True):
+        if os.path.getmtime(p) > quando:
+            m = re.search(r"^class_name\s+(\w+)", open(p, encoding="utf-8").read(), re.M)
+            if m and f'"{m[1]}"' not in note:
+                print(f"classe nuova {m[1]}: rileggo il progetto")
+                subprocess.run(["godot", "--headless", "--path", "godot", "--import"], cwd=RADICE, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+                return
+
+
 def esegui(test, etichetta):
     if not test:
         print("nessun test")
@@ -197,6 +213,8 @@ def esegui(test, etichetta):
     if not CI and os.path.isdir(os.path.dirname(LUCCHETTO)) and not os.environ.get("LUCCHETTO_PRESO"):
         os.environ["LUCCHETTO_PRESO"] = "1"
         os.execvp("flock", ["flock", LUCCHETTO, sys.executable] + sys.argv)
+    if not CI:
+        aggiorna_classi()
     esiti = [esegui_uno(t) for t in test]
     with open(os.path.join(REGISTRI, f"esiti-{etichetta}.json"), "w") as f:
         json.dump(esiti, f, ensure_ascii=False, indent=1)

@@ -170,6 +170,8 @@ func _passi() -> Array:
 	out.append_array(StendardiInseguimento.passi(self))
 	if crea_luci:
 		out.append_array(_passi_luci())
+	# le cose delle altre squadre (innesti/LEGGIMI.md)
+	out.append_array(Innesti.passi(self, &"condotte"))
 	return out
 
 
@@ -1682,6 +1684,7 @@ static func risorse() -> Array:
 			var p := _percorso_fonte(String(a["f"]))
 			if not out.has(p):
 				out.append(p)
+	out.append_array(Innesti.risorse(&"condotte"))
 	return out
 
 
