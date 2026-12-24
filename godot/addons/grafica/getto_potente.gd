@@ -17,6 +17,7 @@ extends Node3D
 
 const NUCLEO := preload("res://addons/grafica/getto_nucleo.gdshader")
 const COLONNA := preload("res://addons/grafica/colonna_aspirata.gdshader")
+const VENTAGLIO := preload("res://addons/grafica/ventaglio_getto.gdshader")
 const GOCCIA_CHIARA := preload("res://addons/grafica/goccia_chiara.gdshader")
 
 const STILI := {
@@ -34,7 +35,7 @@ const STILI := {
 		"velocita": 27.0, "volo": 1.05,
 		"raggio": 0.05, "allarga": 0.95, "sfalda": 0.5, "bianco": 0.04,
 		"spruzzo": 700, "nebbia": 50, "nebbia_dim": 0.75,
-		"ventaglio": 1.5, "schizzi": 800, "lame": 90, "goccioloni": 160, "rivoli": 120, "impatto_vel": 10.0,
+		"ventaglio": 1.5, "schizzi": 1000, "lame": 140, "goccioloni": 160, "rivoli": 120, "impatto_vel": 10.0,
 		"nebbia_resta": 80, "bagnato": 1.8,
 		"rinculo": 0.08, "rinculo_avvio": 1.6, "vibra": 0.012, "scossa": 0.009, "strattoni": 0.028,
 		"carica": 0.35,
@@ -89,6 +90,13 @@ var _prossimo_strattone := 0.0
 var _scossa_k := 0.0
 var _avvio := 0.0          # rinculo all'avvio del getto (1 -> 0)
 var _spruzzava := false
+var _colpo := 0.0          # il colpo (1 -> 0): la lancia sale di 3 gradi e torna
+var _materia := &""
+var _tinte_impatto: Array = []
+var _ventaglio: MeshInstance3D
+var _ventaglio_mat: ShaderMaterial
+var _ventaglio_k := 0.0
+var _ventaglio_giro := 0.0
 var _carica := 0.0         # tempo di carica rimasto (stile B)
 var _carica_tot := 0.0
 var _tex_bagnato: Texture2D
@@ -157,13 +165,21 @@ func aggancia(p_pack: Node) -> void:
 			(n.get(&"_suck_drops") as Node3D).visible = false
 			(n.get(&"_suck_mist") as Node3D).visible = false
 			n.set(&"suction_radius", s.vortice_r)
-	pack.set(&"spray_delay", s.carica)
+	pack.set(&"spray_delay", s.carica if bool(pack.get(&"carica_vecchia")) else 0.0)
 	# Il getto e la colonna hanno il colore dell'acqua del serbatoio (enigma degli acquari).
 	if pack.has_signal(&"water_mix_changed"):
 		pack.connect(&"water_mix_changed", _colora)
 	if pack.has_signal(&"spray_charge_started"):
 		pack.connect(&"spray_charge_started", func(): carica(s.carica))
 	pack.connect(&"spray_stopped", func(): _suona(&"zaino_gocce"))
+	if pack.has_signal(&"colpo_partito") and not bool(pack.get(&"carica_vecchia")):
+		pack.connect(&"colpo_partito", _su_colpo)
+		pack.connect(&"spray_started", func():
+			if _colpo < 1.0:
+				_suona(&"lancia_sputo")
+				Vibrazione.vibra(0.25, 0.1, 0.06, "sputo"))
+		pack.connect(&"pressione_pronta", func(): _suona(&"lancia_manometro"))
+		pack.connect(&"tank_empty", _tossisce)
 	_audio = get_node_or_null(^"/root/Audio")
 	if _audio:
 		_risucchio = _audio.call(&"crea_loop_2d", &"zaino_risucchio_loop", self, -2.0)
@@ -173,7 +189,7 @@ func aggancia(p_pack: Node) -> void:
 	var chiara := ShaderMaterial.new()
 	chiara.shader = GOCCIA_CHIARA
 	chiara.set_shader_parameter(&"tint", Color(0.88, 0.94, 1.0))
-	chiara.set_shader_parameter(&"opacity", 0.9)
+	chiara.set_shader_parameter(&"opacity", 1.0)
 	chiara.set_shader_parameter(&"rim_light", 0.8)
 	for p in _spruzzi + [_bocca]:
 		(p.draw_pass_1 as QuadMesh).material = chiara
@@ -184,6 +200,7 @@ func aggancia(p_pack: Node) -> void:
 	for p in [_schizzi, _lame, _goccioloni, _rivoli]:
 		(p.draw_pass_1 as QuadMesh).material = chiara_impatto
 	_tinte.append([chiara_impatto, Color(0.88, 0.94, 1.0)])
+	_tinte_impatto.append([chiara_impatto, Color(0.88, 0.94, 1.0)])
 	# La nebbia ha il suo materiale (quello dell'addon è in comune con le altre nebbie).
 	var nebbia := WaterParticles.mist_material().duplicate() as ShaderMaterial
 	for nb in _nebbie:
@@ -194,9 +211,11 @@ func aggancia(p_pack: Node) -> void:
 	nebbia_impatto.set_shader_parameter(&"near_camera", VICINO.sparisce_nebbia)
 	(_nebbia_impatto.draw_pass_1 as QuadMesh).material = nebbia_impatto
 	_tinte.append([nebbia_impatto, tn if tn is Color else Color(0.8, 0.85, 0.88)])
+	_tinte_impatto.append([nebbia_impatto, tn if tn is Color else Color(0.8, 0.85, 0.88)])
 	for p in [_schizzi, _lame, _goccioloni, _rivoli, _nebbia_impatto]:
 		var pm := (p as GPUParticles3D).process_material as ParticleProcessMaterial
 		_base_impatto[p] = [pm.scale_min, pm.scale_max, pm.initial_velocity_min, pm.initial_velocity_max]
+	_crea_ventaglio()
 	_crea_colonna()
 	_colore_getto = m.get_shader_parameter(&"colore")
 	_colore_colonna = _colonna_mat.get_shader_parameter(&"colore")
@@ -210,6 +229,30 @@ func aggancia(p_pack: Node) -> void:
 	add_child(prepara)
 
 
+## Il colpo: un verso solo, indietro e in su. Il suono, il polso e la canna nello stesso fotogramma.
+func _su_colpo() -> void:
+	_colpo = 1.0
+	_avvio = 1.0
+	_spruzzava = true
+	_suona(&"lancia_colpo")
+	Vibrazione.vibra(0.35, 0.8, 0.09, "colpo")
+
+
+var _tosse := 0.0
+var _polso := 0.0
+
+
+## A vuoto la lancia lo dice da sola: tre colpi di tosse nella mano.
+func _tossisce() -> void:
+	if _tosse > 0.0:
+		return
+	_tosse = 0.45
+	_suona(&"lancia_grilletto")
+	_suona(&"lancia_tosse")
+	for i in 3:
+		get_tree().create_timer(0.13 * i, false).timeout.connect(func(): Vibrazione.vibra(0.3, 0.15, 0.05, "vuoto"))
+
+
 ## Stile B: un attimo di carica prima del colpo (la pressione sale nella lancia).
 func carica(durata: float) -> void:
 	_carica = durata
@@ -220,7 +263,7 @@ func carica(durata: float) -> void:
 func _crea_particelle() -> void:
 	# Spruzzo lungo il getto, dove il nucleo si apre.
 	for i in 3:
-		var p := WaterParticles.make_droplets(int(s.spruzzo / 3), 0.55, Vector2(0.02, 0.07) * (1.3 if stile == "B" else 1.0))
+		var p := WaterParticles.make_droplets(int(s.spruzzo / 3), 0.55, Vector2(0.012, 0.085) * (1.3 if stile == "B" else 1.0))
 		var pm: ParticleProcessMaterial = p.process_material
 		pm.spread = 6.0 + i * 5.0
 		pm.emission_shape = ParticleProcessMaterial.EMISSION_SHAPE_SPHERE
@@ -235,7 +278,7 @@ func _crea_particelle() -> void:
 		_aggiungi(nb)
 		_nebbie.append(nb)
 	# Impatto: ventaglio di schizzi, lame d'acqua, goccioloni che tornano indietro, rivoli che colano.
-	_schizzi = WaterParticles.make_droplets(s.schizzi, 0.75, Vector2(0.025, 0.09) * (1.3 if stile == "B" else 1.0))
+	_schizzi = WaterParticles.make_droplets(s.schizzi, 0.75, Vector2(0.014, 0.075) * (1.3 if stile == "B" else 1.0))
 	var sm: ParticleProcessMaterial = _schizzi.process_material
 	sm.spread = 75.0
 	sm.initial_velocity_min = s.impatto_vel * 0.35
@@ -243,7 +286,7 @@ func _crea_particelle() -> void:
 	sm.emission_shape = ParticleProcessMaterial.EMISSION_SHAPE_SPHERE
 	sm.emission_sphere_radius = s.ventaglio * 0.12
 	_aggiungi(_schizzi)
-	_lame = WaterParticles.make_droplets(s.lame, 0.35, Vector2(0.035, 0.32) * (1.25 if stile == "B" else 1.0))
+	_lame = WaterParticles.make_droplets(s.lame, 0.35, Vector2(0.016, 0.34) * (1.25 if stile == "B" else 1.0))
 	var lm: ParticleProcessMaterial = _lame.process_material
 	lm.spread = 60.0
 	lm.initial_velocity_min = s.impatto_vel * 0.6
@@ -252,7 +295,7 @@ func _crea_particelle() -> void:
 	lm.emission_sphere_radius = s.ventaglio * 0.1
 	_aggiungi(_lame)
 	# Goccioloni: allungati e pesanti, cadono prima di arrivare alla camera (niente dischi tondi).
-	_goccioloni = WaterParticles.make_droplets(s.goccioloni, 1.1, Vector2(0.03, 0.13) * (1.2 if stile == "B" else 1.0))
+	_goccioloni = WaterParticles.make_droplets(s.goccioloni, 1.1, Vector2(0.02, 0.1) * (1.2 if stile == "B" else 1.0))
 	var gm: ParticleProcessMaterial = _goccioloni.process_material
 	gm.spread = 45.0
 	gm.initial_velocity_min = 1.5
@@ -296,6 +339,39 @@ func _aggiungi(p: GPUParticles3D) -> void:
 	p.emitting = false
 	p.visibility_aabb = AABB(Vector3(-12, -12, -12), Vector3(24, 24, 24))
 	add_child(p)
+
+
+func _crea_ventaglio() -> void:
+	var d := PlaneMesh.new()
+	d.size = Vector2.ONE
+	d.subdivide_width = 22
+	d.subdivide_depth = 22
+	_ventaglio_mat = ShaderMaterial.new()
+	_ventaglio_mat.shader = VENTAGLIO
+	_ventaglio = MeshInstance3D.new()
+	_ventaglio.mesh = d
+	_ventaglio.material_override = _ventaglio_mat
+	_ventaglio.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	_ventaglio.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
+	_ventaglio.visible = false
+	add_child(_ventaglio)
+	_tinte.append([_ventaglio_mat, Color(0.88, 0.94, 1.0)])
+	_tinte_impatto.append([_ventaglio_mat, Color(0.88, 0.94, 1.0)])
+
+
+## Il ventaglio segue il punto colpito, si allarga in un decimo di secondo e si ritira quando il getto si stacca.
+func _aggiorna_ventaglio(colpisce: bool, punto: Vector3, normale: Vector3, delta: float) -> void:
+	var piatto := _materia != &"acqua"
+	_ventaglio_k = move_toward(_ventaglio_k, 1.0 if colpisce and piatto else 0.0, delta / (0.07 if colpisce else 0.16))
+	_ventaglio.visible = _ventaglio_k > 0.01
+	if not _ventaglio.visible:
+		return
+	_ventaglio_mat.set_shader_parameter(&"forza", _ventaglio_k)
+	if colpisce:
+		var y := normale
+		var x := y.cross(Vector3.FORWARD if absf(y.z) < 0.9 else Vector3.RIGHT).normalized()
+		var grande: float = float(s.ventaglio) * (0.85 + 0.5 * _colpo) * float(_riga.schizzi) * lerpf(0.55, 1.0, lontananza_impatto)
+		_ventaglio.global_transform = Transform3D(Basis(x, y, x.cross(y)).orthonormalized().scaled(Vector3.ONE * grande), punto + normale * 0.02)
 
 
 func _crea_colonna() -> void:
@@ -355,6 +431,8 @@ func _process(delta: float) -> void:
 		_avvio = 1.0
 	_spruzzava = spruzza
 	_avvio = move_toward(_avvio, 0.0, delta / 0.3)
+	_colpo = move_toward(_colpo, 0.0, delta / 0.42)
+	_tosse = maxf(0.0, _tosse - delta)
 	_carica = maxf(_carica - delta, 0.0)
 	var stream = pack.get(&"stream")
 	_aggiorna_getto(stream, spruzza)
@@ -416,12 +494,15 @@ func _aggiorna_impatto(colpisce: bool, delta: float) -> void:
 	for p in [_schizzi, _lame, _goccioloni, _rivoli, _nebbia_impatto]:
 		(p as GPUParticles3D).emitting = colpisce
 	if not colpisce:
+		_aggiorna_ventaglio(false, Vector3.ZERO, Vector3.UP, delta)
 		_bagnato_t = 0.0
 		_asciuga(delta)
 		return
 	var punto: Vector3 = pack.get(&"hit_point")
 	var normale: Vector3 = (pack.get(&"hit_normal") as Vector3).normalized()
+	_materia_colpita()
 	_impatto_da_vicino(punto)
+	_aggiorna_ventaglio(true, punto, normale, delta)
 	var stream = pack.get(&"stream")
 	var arrivo := _punto_getto(stream, 0.95)
 	var dentro := Vector3.ZERO
@@ -434,7 +515,7 @@ func _aggiorna_impatto(colpisce: bool, delta: float) -> void:
 		(p as GPUParticles3D).global_position = punto + normale * 0.05
 		((p as GPUParticles3D).process_material as ParticleProcessMaterial).direction = dir
 	# Rivoli: colano sul muro sotto il punto colpito (solo su superfici verticali).
-	_rivoli.emitting = absf(normale.y) < 0.6
+	_rivoli.emitting = absf(normale.y) < 0.6 and float(_riga.get("rivoli", 1.0)) > 0.0
 	_rivoli.global_position = punto + normale * 0.03 + Vector3.DOWN * 0.1
 	(_rivoli.process_material as ParticleProcessMaterial).emission_box_extents = Vector3(0.35, 0.15, 0.35) * s.ventaglio
 	# Bagnato lucido che si allarga sul muro colpito e sul pavimento sotto.
@@ -454,6 +535,26 @@ func _aggiorna_impatto(colpisce: bool, delta: float) -> void:
 			d.modulate.a = minf(d.modulate.a + delta * 2.0, 1.0)
 
 
+var _riga: Dictionary = ImpattiGetto.TABELLA[ImpattiGetto.ALTRO]
+
+
+## Il ventaglio cambia con la materia: largo sulla lamiera, una lastra che cola sul vetro, quasi niente sulla stoffa.
+func _materia_colpita() -> void:
+	var imp = pack.get(&"impatti")
+	var m: StringName = imp.materia if imp else ImpattiGetto.ALTRO
+	if m == _materia:
+		return
+	_materia = m
+	_riga = ImpattiGetto.riga(m)
+	(_schizzi.process_material as ParticleProcessMaterial).spread = _riga.apre
+	(_lame.process_material as ParticleProcessMaterial).spread = maxf(float(_riga.apre) - 15.0, 25.0)
+	var rosa := float(_riga.get("rosa", 0.0))
+	var mix: Dictionary = pack.get(&"water_mix")
+	for t in _tinte_impatto:
+		(t[0] as ShaderMaterial).set_shader_parameter(&"tint",
+				WaterMix.colore(mix, t[1]).lerp(WaterMix.COLORI[WaterMix.VIVA], rosa))
+
+
 ## Da vicino meno particelle d'impatto, più brevi, più piccole e più lente (vedi [constant VICINO]).
 func _impatto_da_vicino(punto: Vector3) -> void:
 	var cam := _cam if _cam and _cam.is_inside_tree() else get_viewport().get_camera_3d()
@@ -464,7 +565,8 @@ func _impatto_da_vicino(punto: Vector3) -> void:
 	for p in _base_impatto:
 		var b: Array = _base_impatto[p]
 		var pm := (p as GPUParticles3D).process_material as ParticleProcessMaterial
-		(p as GPUParticles3D).amount_ratio = lerpf(VICINO.quanti, 1.0, k)
+		var quanti: float = _riga.rivoli if p == _rivoli else (_riga.nebbia if p == _nebbia_impatto else _riga.schizzi)
+		(p as GPUParticles3D).amount_ratio = clampf(lerpf(VICINO.quanti, 1.0, k) * quanti, 0.0, 1.0)
 		pm.lifetime_randomness = lerpf(VICINO.vita, 0.0, k)
 		pm.scale_min = b[0] * lerpf(VICINO.grandezza, 1.0, k)
 		pm.scale_max = b[1] * lerpf(VICINO.grandezza, 1.0, k)
@@ -525,6 +627,7 @@ func _aggiorna_aspirazione(aspira: bool, delta: float) -> void:
 			corpo.set_flow(1, base, s.vortice_r, _vortice_k, 1.6, s.imbuto, 1.6, 0.0)
 	_costruisci_colonna(base, cima)
 	_colonna_mat.set_shader_parameter(&"forza", _vortice_k)
+	_colora_colonna(base, delta)
 	var mm := _vortice.multimesh
 	var n := mm.instance_count
 	var cam_pos := _cam.global_position if _cam else Vector3.ZERO
@@ -603,23 +706,37 @@ func _aggiorna_sensazioni(spruzza: bool, aspira: bool, delta: float) -> void:
 	var caricando := _carica > 0.0
 	_scossa_k = move_toward(_scossa_k, 1.0 if spruzza else (0.5 if aspira or caricando else 0.0), delta * 6.0)
 	if _cam:
-		var a: float = s.scossa * (_scossa_k + _avvio * 2.0)
-		if caricando:
-			a = s.scossa * 1.5 * (1.0 - _carica / maxf(_carica_tot, 0.01))
-		_cam.h_offset = (sin(_t * 61.0) * 0.6 + sin(_t * 37.0 + 1.0) * 0.4) * a
-		_cam.v_offset = (sin(_t * 53.0 + 2.0) * 0.6 + sin(_t * 29.0) * 0.4) * a + _avvio * _avvio * s.scossa * 3.0
+		# La camera non trema (DECISIONI, 19): il colpo le dà una spinta sola, in su, e torna.
+		_cam.h_offset = 0.0
+		_cam.v_offset = _colpo * _colpo * sin(_colpo * PI) * 0.03
 	if vm == null:
 		return
 	# Rinculo all'avvio: la lancia scatta indietro e in su, poi torna.
-	var k := _avvio * _avvio * float(s.rinculo_avvio)
+	var k := _avvio * _avvio * float(s.rinculo_avvio) * (0.35 if _colpo <= 0.0 else 0.0)
 	vm.position += Vector3(0.0, 0.03, 0.09) * k
 	vm.rotate_object_local(Vector3.RIGHT, 0.14 * k)
+	# Il colpo: la canna sale di 3 gradi in 40 ms, torna con un piccolo rimbalzo.
+	if _colpo > 0.0:
+		var u := 1.0 - _colpo
+		var salto := exp(-5.5 * u) * cos(u * 7.5) * smoothstep(0.0, 0.09, u)
+		vm.rotate_object_local(Vector3.RIGHT, deg_to_rad(5.0) * salto)
+		vm.position += Vector3(0.0, 0.012, 0.085) * salto
+	if _tosse > 0.0:
+		var c := absf(sin(_tosse / 0.15 * PI))
+		vm.position += Vector3(0.0, -0.004, 0.012) * c
+		vm.rotate_object_local(Vector3.RIGHT, 0.012 * c)
 	# Carica (B): la lancia trema sempre di più mentre sale la pressione.
 	if caricando:
 		var c := 1.0 - _carica / maxf(_carica_tot, 0.01)
 		vm.position += Vector3(randf_range(-1, 1), randf_range(-1, 1), 0.0) * 0.006 * c
 	if s.strattoni <= 0.0:
 		return
+	# Il filo si sente nel polso: impulsi piccoli, mai continui.
+	if spruzza and _colpo < 0.6:
+		_polso -= delta
+		if _polso <= 0.0:
+			_polso = 0.17
+			Vibrazione.vibra(0.16, 0.0, 0.07, "filo")
 	if spruzza:
 		_prossimo_strattone -= delta
 		if _prossimo_strattone <= 0.0:
@@ -634,13 +751,38 @@ func _aggiorna_sensazioni(spruzza: bool, aspira: bool, delta: float) -> void:
 ## Getto, colonna dell'aspirazione, schizzi, gocce e nebbia del colore dell'acqua nel serbatoio
 ## (WaterMix).
 func _colora(m: Dictionary) -> void:
+	_materia = &""
+	# Al buio: quella chiara si legge appena, la sua fa luce.
+	var viva := smoothstep(0.0, 0.5, WaterMix.frazione(m, WaterMix.VIVA))
+	var bagliore := lerpf(0.03, 1.2, viva)
+	if viva > 0.0:
+		# (nella stessa tanica la sua vince: mezza basta a tingere tutto il getto)
+		m = WaterMix.mescola(m, 1.0 - viva, WaterMix.pura(WaterMix.VIVA), viva)
 	for t in _tinte:
 		(t[0] as ShaderMaterial).set_shader_parameter(&"tint", WaterMix.colore(m, t[1]))
+		(t[0] as ShaderMaterial).set_shader_parameter(&"bagliore", bagliore)
 	var stream = pack.get(&"stream")
 	var mat := stream.material_override as ShaderMaterial if stream else null
 	if mat:
 		var base: Color = _colore_getto if _colore_getto is Color else Color(0.72, 0.86, 0.95)
 		mat.set_shader_parameter(&"colore", WaterMix.colore(m, base))
+		mat.set_shader_parameter(&"bagliore", bagliore)
 	if _colonna_mat:
 		var base: Color = _colore_colonna if _colore_colonna is Color else Color(0.7, 0.85, 0.92)
 		_colonna_mat.set_shader_parameter(&"colore", WaterMix.colore(m, base))
+		_colonna_mat.set_shader_parameter(&"bagliore", bagliore)
+
+
+var _colonna_viva := 0.0
+
+
+## Aspirando dove è passata lei (o dalla sua bava) la colonna si accende prima ancora della tanica.
+func _colora_colonna(base: Vector3, delta: float) -> void:
+	var fonte = pack.get(&"suck_source")
+	var viva := fonte is SorgenteBava or SciaViva.litri_vicino(base) > 0.05
+	_colonna_viva = move_toward(_colonna_viva, 1.0 if viva and bool(pack.get(&"is_sucking")) else 0.0, delta * 5.0)
+	var mix: Dictionary = pack.get(&"water_mix")
+	var suo := maxf(_colonna_viva, WaterMix.frazione(mix, WaterMix.VIVA) * 0.3)
+	var chiaro: Color = _colore_colonna if _colore_colonna is Color else Color(0.7, 0.85, 0.92)
+	_colonna_mat.set_shader_parameter(&"colore", WaterMix.colore(mix, chiaro).lerp(WaterMix.COLORI[WaterMix.VIVA], suo))
+	_colonna_mat.set_shader_parameter(&"bagliore", lerpf(0.03, 1.1, suo))

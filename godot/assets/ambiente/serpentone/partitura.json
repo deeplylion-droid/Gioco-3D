@@ -1,0 +1,44 @@
+{
+ "nota": "La partitura del Serpentone: una riga per tratto. metri; giro in gradi (+ a sinistra); pendenza a fine tratto (gradi in giu'); corrente (m/s) e attrito (1/s) dell'acqua; corda = distanza voluta di lei (m, 99 = non c'e'); colori a/b dei giunti; fuori = luce delle lampade viste dalla plastica; acqua 0-1; evento = quello che succede entrando nel tratto. Dopo aver cambiato metri, giro o pendenza: godot --headless --script res://tools/serpentone_cuoci.gd",
+ "tubi": [
+  {"nome": "G1", "tubo": "ins_A_tubo_0", "v0": 3.0, "sipario": 6.0, "uscita": 2.5, "colori": [[0.8, 0.78, 0.68], [0.16, 0.58, 0.60]], "tratti": [
+   {"nome": "risucchio", "riparte": true, "metri": 12, "giro": 0, "pendenza": 3, "corrente": 3.0, "attrito": 0.6, "corda": 99, "evento": "risucchio", "fuori": 0.35},
+   {"nome": "ciglio", "metri": 10, "giro": 0, "pendenza": 36, "corrente": 3.5, "attrito": 0.35, "corda": 60, "fuori": 0.5},
+   {"nome": "salto", "metri": 22, "giro": 0, "pendenza": 36, "corrente": 6, "attrito": 0.35, "corda": 40, "evento": "salto"},
+   {"nome": "risale", "metri": 14, "giro": 20, "pendenza": 6, "corrente": 10, "attrito": 0.35, "corda": 26},
+   {"nome": "anelli_a", "riparte": true, "metri": 40, "giro": 150, "pendenza": 6, "corrente": 11, "attrito": 0.45, "corda": 20, "evento": "lei_entra"},
+   {"nome": "anelli_b", "metri": 40, "giro": -150, "pendenza": 6, "corrente": 11, "attrito": 0.45, "corda": 16},
+   {"nome": "dritto", "riparte": true, "metri": 30, "giro": 0, "pendenza": 5, "corrente": 11, "attrito": 0.45, "corda": 14, "evento": "ombra", "fuori": 0.35},
+   {"nome": "chicane_a", "metri": 24, "giro": -100, "pendenza": 5, "corrente": 11, "attrito": 0.45, "corda": 12},
+   {"nome": "chicane_b", "metri": 20, "giro": 90, "pendenza": 4, "corrente": 10, "attrito": 0.45, "corda": 11},
+   {"nome": "uscita", "metri": 22, "giro": 0, "pendenza": 3, "corrente": 7, "attrito": 0.6, "corda": 10}
+  ]},
+  {"nome": "G2", "tubo": "ins_A_tubo_1", "v0": 4.0, "sipario": 5.0, "uscita": 2.5, "colori": [[0.16, 0.58, 0.60], [0.8, 0.78, 0.68]], "tratti": [
+   {"nome": "via", "metri": 10, "giro": 0, "pendenza": 12, "corrente": 7, "attrito": 0.35, "corda": 16},
+   {"nome": "curvone", "riparte": true, "metri": 50, "giro": -200, "pendenza": 7, "corrente": 11, "attrito": 0.45, "corda": 11, "evento": "lei_entra"},
+   {"nome": "affiancata", "metri": 56, "giro": 25, "pendenza": 5, "corrente": 11, "attrito": 0.45, "corda": 99, "evento": "affiancata", "fuori": 0.15},
+   {"nome": "buio_scafo", "metri": 12, "giro": 0, "pendenza": 3, "corrente": 10, "attrito": 0.6, "corda": 99, "evento": "buio", "fuori": 0.0},
+   {"nome": "anello_a", "riparte": true, "metri": 18, "giro": 0, "pendenza": 2, "corrente": 9.5, "attrito": 0.6, "corda": 99, "evento": "anello", "vetro": true},
+   {"nome": "anello_b", "metri": 60, "giro": 150, "pendenza": 2, "corrente": 9.5, "attrito": 0.6, "corda": 99, "vetro": true},
+   {"nome": "anello_c", "metri": 18, "giro": 0, "pendenza": 3, "corrente": 9.5, "attrito": 0.6, "corda": 99, "evento": "davanti", "vetro": true},
+   {"nome": "rientro", "metri": 14, "giro": 0, "pendenza": 12, "corrente": 11, "attrito": 0.45, "corda": 99, "evento": "flash", "fuori": 0.2},
+   {"nome": "verso_v2", "riparte": true, "metri": 36, "giro": -90, "pendenza": 3, "corrente": 7, "attrito": 0.6, "corda": 99, "fuori": 0.4}
+  ]},
+  {"nome": "G3", "tubo": "ins_A_tubo_2", "v0": 4.0, "sipario": 5.0, "uscita": 5.6, "moncone": [[77.0, -18.55, -5.0], [71.4, -19.0, -5.0]], "colori": [[0.8, 0.78, 0.68], [0.16, 0.58, 0.60]], "tratti": [
+   {"nome": "via", "metri": 10, "giro": 0, "pendenza": 12, "corrente": 7, "attrito": 0.35, "corda": 14},
+   {"nome": "tuffo", "riparte": true, "metri": 30, "giro": -90, "pendenza": 22, "corrente": 9, "attrito": 0.4, "corda": 10},
+   {"nome": "cuscino", "metri": 4, "giro": 0, "pendenza": 8, "corrente": 9, "attrito": 0.6, "corda": 9, "evento": "cuscino"},
+   {"nome": "spalle_a", "riparte": true, "metri": 36, "giro": 70, "pendenza": 5, "corrente": 9.5, "attrito": 0.6, "corda": 8, "evento": "affondo", "fuori": 0.3},
+   {"nome": "spalle_b", "metri": 36, "giro": -80, "pendenza": 5, "corrente": 9.5, "attrito": 0.6, "corda": 6.5, "evento": "affondo", "fuori": 0.3},
+   {"nome": "spalle_c", "metri": 34, "giro": 50, "pendenza": 5, "corrente": 9.5, "attrito": 0.6, "corda": 5.5, "evento": "affondo", "fuori": 0.3}
+  ]},
+  {"nome": "G4", "tubo": "ins_A_tubo_3", "v0": 6.0, "sipario": 5.0, "uscita": 3.0, "colori": [[0.95, 0.42, 0.06], [0.8, 0.1, 0.05]], "tratti": [
+   {"nome": "via", "metri": 8, "giro": 0, "pendenza": 14, "corrente": 8, "attrito": 0.35, "corda": 9},
+   {"nome": "spirale", "riparte": true, "metri": 90, "giro": 720, "pendenza": 8, "corrente": 13, "attrito": 0.45, "corda": 6, "evento": "spirale"},
+   {"nome": "muore", "metri": 16, "giro": 20, "pendenza": 1.5, "corrente": 4.5, "attrito": 1.5, "corda": 12, "evento": "muore", "fuori": 0.12, "acqua": 0.6, "colori": [[0.8, 0.78, 0.68], [0.16, 0.58, 0.60]]},
+   {"nome": "nero", "riparte": true, "metri": 24, "giro": -15, "pendenza": 1.5, "corrente": 4.0, "attrito": 1.5, "corda": 99, "evento": "nero", "fuori": 0.0, "acqua": 0.45, "colori": [[0.8, 0.78, 0.68], [0.16, 0.58, 0.60]]},
+   {"nome": "braccia", "metri": 36, "giro": 0, "pendenza": 3, "corrente": 4.0, "attrito": 1.5, "corda": 99, "evento": "braccia", "fuori": 0.0, "acqua": 0.45, "colori": [[0.8, 0.78, 0.68], [0.16, 0.58, 0.60]]},
+   {"nome": "botola", "metri": 9, "giro": 60, "pendenza": 38, "corrente": 8, "attrito": 0.4, "corda": 99, "evento": "botola", "fuori": 0.1, "colori": [[0.8, 0.78, 0.68], [0.16, 0.58, 0.60]]}
+  ]}
+ ]
+}

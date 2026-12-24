@@ -1,0 +1,12 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://addons/grafica/lente/alone_di_lei.gdshader" id="1_frj6a"]
+
+[resource]
+resource_name = "campione"
+render_priority = 0
+shader = ExtResource("1_frj6a")
+shader_parameter/colore = null
+shader_parameter/forza = null
+shader_parameter/raggio = null
+shader_parameter/minimo = null

@@ -1,7 +1,7 @@
 // Il corpo vivo di lei: quello che pelle, occhio, campana, tentacoli, capelli e bocca hanno in comune.
 // CUSTOM0 = posizione di riposo (x, y, z), così le trame 3D restano attaccate alla pelle mentre si muove; w «sottile» (1 lascia passare la luce).
 // CUSTOM1 = x «lungo» (0 radice, 1 punta; sulla pelle 1 = busto liscio), y occlusione. Li cuoce tools/blender/medusa_dati_cotti.py.
-// Gli «instance uniform» li muove CorpoLei (scripts/creature/corpo_lei.gd): un materiale solo per tutti i corpi di lei.
+// Gli «instance uniform» li muove CorpoVivo (scripts/creature/corpo_vivo.gd): un materiale solo per tutti i corpi di lei.
 uniform sampler3D trama : repeat_enable, filter_linear;   // R crepa, G vene, B macchie, A gocce
 global uniform vec3 lei_rosa;                             // il rosa di adesso (LuceDiLei)
 instance uniform float fase : instance_index(0) = 0.60;                                   // del cuore, 0..1 (LuceDiLei)

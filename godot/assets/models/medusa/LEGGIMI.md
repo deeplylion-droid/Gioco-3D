@@ -6,7 +6,7 @@
 > ciocche, toglie `Medusa_Interno` e le immagini grandi (stanno come file) e cuoce posa di riposo, spessore e occlusione in CUSTOM0 e CUSTOM1.
 > Dopo averlo rifatto: `tests/genera_sezioni_tentacoli.gd`. Gli shader sono `medusa_pelle`, `_occhio`, `_cornea`, `_capelli`, `_tentacoli`, `_campana`,
 > `_bocca` con `medusa_vivo.gdshaderinc`; crepe e trame le fanno `medusa_crepe.py`, `medusa_trama3d.py`, `medusa_ditate.py`. I numeri (cuore, crepe,
-> luce, pupilla) li muove `CorpoLei` (`scripts/creature/corpo_lei.gd`; `medusa.vivo`). I materiali vivi sono i `*_bagnata.tres`; quelli asciutti e i
+> luce, pupilla) li muove `CorpoVivo` (`scripts/creature/corpo_vivo.gd`; `medusa.vivo`). I materiali vivi sono i `*_bagnata.tres`; quelli asciutti e i
 > `*_spot.*` sono lei nuova, per lo spot. Per tornare indietro: `git show 0bcd3eda:godot/assets/models/medusa/<file>`.
 > I gesti (`medusa_gesti.res`, "gesti/<nome>", `medusa.gesto(&"offre")`) li fa `tools/blender/medusa_gesti.py`; i segni coi tempi stanno in
 > `godot/assets/lei/gesti.json`.

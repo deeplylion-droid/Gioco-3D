@@ -78,7 +78,7 @@ const PARTI_VIVE := {"M_capelli": "res://assets/models/medusa/medusa_capelli_bag
 	"M_strappo": "res://assets/models/medusa/medusa_strappo.tres"}
 
 ## Il corpo vivo (cuore, crepe, pupilla), o null se è una bambola asciutta (lo spot).
-var vivo: CorpoLei
+var vivo: CorpoVivo
 
 var _instance: Node3D
 var _bell: ShaderMaterial
@@ -278,9 +278,9 @@ func _rebuild() -> void:
 	_dopo_rebuild()
 
 
-## Se la pelle è quella viva: cornea e bocca coi loro materiali, e chi muove il cuore (CorpoLei).
+## Se la pelle è quella viva: cornea e bocca coi loro materiali, e chi muove il cuore (CorpoVivo).
 func _vesti_viva() -> void:
-	vivo = CorpoLei.su(_instance) if not Engine.is_editor_hint() else null
+	vivo = CorpoVivo.su(_instance) if not Engine.is_editor_hint() else null
 	if vivo == null:
 		return
 	for mi: MeshInstance3D in _instance.find_children("*", "MeshInstance3D", true, false):

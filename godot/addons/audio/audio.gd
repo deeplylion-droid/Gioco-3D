@@ -23,6 +23,8 @@ extends Node
 ## Vedi addons/audio/README.md.
 
 signal volume_cambiato(chiave: String, valore: float)
+## Un suono è partito: il suo nome e da dove (null = addosso al giocatore). Lo ascoltano le didascalie.
+signal suono_partito(nome: StringName, dove: Variant)
 
 const Catalogo := preload("res://addons/audio/catalogo.gd")
 
@@ -278,7 +280,7 @@ var _nave_parla := true
 var _fondi_db := 0.0
 var _fondi_ora := 0.0
 const FONDI_DB_AL_SECONDO := 2.0
-## Il rollio della nave: se c'è un nodo nel gruppo "nave_viva" col segnale estremo(lato) comanda lui; se no, uno suo.
+## Il rollio è quello dell'autoload Nave (segnale estremo); con Nave spenta (nei test) ce n'è uno suo, uguale.
 const ROLLIO_PERIODO := 11.0
 var _rollio_t := 0.0
 var _rollio_lato := 1.0
@@ -347,6 +349,7 @@ func suona(nome: StringName, dove: Variant = null, volume_db := 0.0, tono := 1.0
 	_avvia(player)
 	conteggio[nome] = int(conteggio.get(nome, 0)) + 1
 	ultimo_suono = nome
+	suono_partito.emit(nome, dove if in_3d else null)
 	return player
 
 
@@ -1053,11 +1056,11 @@ func _aggiorna_eventi(delta: float) -> void:
 func _nave_che_rolla(delta: float) -> void:
 	for k in ["gemito", "sirena"]:
 		_prossimo_evento[k] = float(_prossimo_evento.get(k, 14.0)) - delta
-	if not is_instance_valid(_nave_viva):
-		_nave_viva = get_tree().get_first_node_in_group(&"nave_viva")
+	if _nave_viva == null:
+		_nave_viva = get_node_or_null(^"/root/Nave")
 		if _nave_viva and _nave_viva.has_signal(&"estremo"):
-			_nave_viva.connect(&"estremo", _all_estremo)
-	if _nave_viva and _nave_viva.has_signal(&"estremo"):
+			_nave_viva.connect(&"estremo", func(lato: int, _u: float): if eventi_casuali and nave_al_rollio: _all_estremo(lato))
+	if _nave_viva and bool(_nave_viva.get(&"attiva")):
 		return
 	_rollio_t += delta
 	if _rollio_t >= ROLLIO_PERIODO * 0.5:
@@ -2432,6 +2435,7 @@ class CantoPrima:
 		vic.volume_db = -80.0
 		a._avvia(lon)
 		a._avvia(vic)
+		a.suono_partito.emit(VICINO, vic.global_position)
 		a.conteggio[LONTANO] = int(a.conteggio.get(LONTANO, 0)) + 1
 
 	func _volumi(vetro: bool) -> void:
