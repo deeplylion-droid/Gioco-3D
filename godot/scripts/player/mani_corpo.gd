@@ -93,7 +93,7 @@ static func di(p: Node) -> Corpo:
 
 
 func _ready() -> void:
-	process_priority = 50
+	process_priority = RegiaCamera.PRIORITA + 10      # (dopo la camera: le mani si posano nel suo spazio)
 	_casa = get_parent() as Node3D
 	var n: Node = self
 	while n and not (n is Player):
@@ -139,23 +139,30 @@ func _ready() -> void:
 	_luce.light_specular = 0.3
 	_luce.shadow_enabled = false
 	_luce.visible = false
-	_luce.light_cull_mask &= ~2
+	_luce.light_cull_mask &= ~2   # strati: fuori scena
 	add_child(_luce)
 	# (la mano e la lancia hanno un lume loro, più debole e più lontano: quello del mondo da così vicino le brucia)
 	_luce_mano = _luce.duplicate() as OmniLight3D
 	_luce_mano.name = "LuceSegnoMano"
-	_luce_mano.light_cull_mask = 2
+	_luce_mano.light_cull_mask = 2   # strati: fuori scena
 	_luce_mano.omni_range = 0.6
 	_luce_mano.omni_attenuation = 0.7
 	add_child(_luce_mano)
 	# (il segnale può arrivare nello stesso _ready del giocatore: ci si collega subito)
 	GameState.player_respawned.connect(func() -> void:
+		# (se il regista ti sveglia lui, TiRimetteAPosto con la destra, la sinistra aspetta)
 		if GameState.last_death_cause == &"medusa":
-			prese.ti_riporta.call_deferred())
+			_dopo_la_presa.call_deferred())
 	if player and player.is_node_ready():
 		_aggancia()
 	elif player:
 		player.ready.connect(_aggancia)
+
+
+func _dopo_la_presa() -> void:
+	await get_tree().process_frame
+	if is_inside_tree() and player and player.input_enabled:
+		prese.ti_riporta()
 
 
 func _aggancia() -> void:
@@ -344,6 +351,7 @@ func _process(dt: float) -> void:
 	_scegli_lancia(dt)
 	_muovi_lancia(dt)
 	_ozia(dt)
+	_copri_tanica()
 	for g in guide:
 		g.passo(dt)
 	for b in braccia:
@@ -399,14 +407,10 @@ func _misura_moto(dt: float) -> void:
 
 ## Il rollio della nave (radianti), se c'è chi lo tiene (NaveViva della squadra atmosfera).
 func _rollio_nave() -> Vector2:
-	var n := get_node_or_null(^"/root/NaveViva")
-	if n and n.has_method(&"rollio"):
-		var r: Variant = n.call(&"rollio")
-		if r is Vector2:
-			return r
-		if r is float:
-			return Vector2(r, 0.0)
-	return Vector2.ZERO
+	if player == null:
+		return Vector2.ZERO
+	var g := Basis(Vector3.UP, player.yaw).inverse() * Nave.giu
+	return Vector2(g.x, g.z)
 
 
 func _atterra(_s: StringName, _w: bool, velocita: float) -> void:
@@ -486,6 +490,40 @@ func _muovi_lancia(dt: float) -> void:
 		g += Vector3(sin(t * 56.5), sin(t * 61.0 + 1.3), 0.0) * 0.0016 * paura
 	var bs := Basis(q).scaled(Vector3.ONE * SCALA_LANCIA)
 	vm.transform = Transform3D(bs, g - bs * IMPUGNATURA)
+
+
+## La mano nuda sul vetro della tanica (gesto 14, LanternaViva.coperta di meccaniche): il rosa passa nella carne e si vedono
+## le ossa. Quando copre lei, la manica copre anche il segno: sei spento.
+var _copre := false
+
+
+func _copri_tanica() -> void:
+	var l := LanternaViva.attuale
+	var k := l.coperta if l and is_instance_valid(l) else 0.0
+	var g := guide[SINISTRA]
+	if k > 0.02 and not _copre and pack and pack.lance_rig and (g.libera() or strada._attaccata):
+		var t := pack.lance_rig.get_node_or_null(^"Indicatore") as Node3D
+		if t:
+			_copre = true
+			strada._attaccata = false
+			var chi := t.get_instance_id()
+			g.vai(func() -> Transform3D:
+				var tubo := instance_from_id(chi) as Node3D
+				if tubo == null or not tubo.is_inside_tree():
+					return global_transform * braccia[SINISTRA].polso
+				var asse := tubo.global_basis.y.normalized()
+				var via := global_basis.z.normalized()        # verso chi guarda
+				var lato := asse.cross(via).normalized()
+				# il palmo sul vetro dalla parte degli occhi, le dita che girano attorno
+				var b := base_mano((lato * 0.86 + asse * 0.42 - via * 0.12).normalized(), (via + lato * 0.05).normalized())
+				return Transform3D(b, tubo.global_position - b * Vector3(0.0, -0.042, -0.078)), &"barra", LanternaViva.MANO_TEMPO)
+			g.occupa_davanti = false
+	elif _copre and k <= 0.02:
+		_copre = false
+		g.lascia(0.25)
+	materiali[0].set_shader_parameter(&"carne", clampf(l._mostrata * 0.5, 0.0, 1.0) * k + 0.75 * k * clampf(l.litri / 8.0, 0.0, 1.0) * (0.35 + 0.65 * l.batte) * l._accesa if l and _copre else 0.0)
+	if _copre:
+		materiali[0].set_shader_parameter(&"carne_colore", Color(1.0, 0.13, 0.20))
 
 
 ## Quando si prende lo zaino la lancia sale dal basso anche nelle posizioni nuove.

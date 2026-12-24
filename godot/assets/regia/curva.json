@@ -1,0 +1,33 @@
+{
+"_nota": "La curva voluta (docs/visione/reparti/regista.md, 3.0). minuti: la prima partita di 110 minuti, servono solo alle prove. tensione: entrando e alla fine. regola: quota di tempo in cui comandano lei, lo squalo o una scena scritta (solo per le prove).",
+"tempi": {"attesa": [8, 40], "fra_eventi": [40, 120], "dopo_colpo": 90, "prima_di_un_colpo": 40, "respiro": [0, 20, 45, 90], "noia_da": 60, "noia_a": 180, "grazia_morte": 45, "attesa_annoiato": 20},
+"zone": {
+	"risveglio": {"minuti": [0, 1.5], "tensione": [9, 3], "colpo": "", "riposo": false, "regola": 0.6},
+	"spogliatoi": {"minuti": [1.5, 4], "tensione": [3, 5], "colpo": "", "riposo": false, "regola": 0},
+	"stanzino": {"minuti": [4, 5], "tensione": [2, 3], "colpo": "", "riposo": true, "regola": 0},
+	"lavapiedi": {"minuti": [5, 7], "tensione": [4, 6], "colpo": "orme", "riposo": false, "regola": 0},
+	"sala": {"minuti": [7, 13], "tensione": [3, 5], "colpo": "", "riposo": false, "regola": 0},
+	"piscina": {"minuti": [13, 16], "tensione": [5, 8], "colpo": "si_e_girata", "riposo": false, "regola": 0},
+	"onde": {"minuti": [16, 18], "tensione": [4, 6], "colpo": "", "riposo": false, "regola": 0},
+	"sala_pompe": {"minuti": [18, 21.5], "tensione": [4, 9], "colpo": "cam3", "riposo": false, "regola": 0.25},
+	"rapide": {"minuti": [21.5, 29.5], "tensione": [5, 8], "colpo": "gommone", "riposo": false, "regola": 0.35},
+	"raccordo": {"minuti": [29.5, 32.5], "tensione": [3, 5], "colpo": "", "riposo": false, "regola": 0},
+	"fiume": {"minuti": [32.5, 38], "tensione": [2, 8], "colpo": "", "riposo": false, "regola": 0.4},
+	"disegni": {"minuti": [38, 44.5], "tensione": [5, 8], "colpo": "fogli", "riposo": false, "regola": 0},
+	"infermeria": {"minuti": [44.5, 49.5], "tensione": [5, 3], "colpo": "", "riposo": false, "regola": 0},
+	"pozze": {"minuti": [49.5, 53.5], "tensione": [6, 9], "colpo": "", "riposo": false, "regola": 0.4},
+	"scala_servizio": {"minuti": [53.5, 55], "tensione": [6, 4], "colpo": "passo_in_piu", "riposo": false, "regola": 0},
+	"camerini": {"minuti": [55, 59], "tensione": [2, 5], "colpo": "", "riposo": false, "regola": 0},
+	"teatro": {"minuti": [59, 65.5], "tensione": [3, 9], "colpo": "due_ombre", "riposo": false, "regola": 0.45},
+	"vasca_show": {"minuti": [65.5, 72.5], "tensione": [5, 8], "colpo": "", "riposo": false, "regola": 0.6},
+	"deposito": {"minuti": [72.5, 78.5], "tensione": [3, 6], "colpo": "", "riposo": false, "regola": 0.35},
+	"sala_buio": {"minuti": [78.5, 81.5], "tensione": [7, 9], "colpo": "sei_piedi", "riposo": false, "regola": 0.6},
+	"acquari": {"minuti": [81.5, 85.5], "tensione": [2, 5], "colpo": "occhio_lente", "riposo": false, "regola": 0},
+	"torre": {"minuti": [85.5, 90.5], "tensione": [5, 8], "colpo": "", "riposo": false, "regola": 0.15},
+	"condotte": {"minuti": [90.5, 96], "tensione": [7, 9], "colpo": "", "riposo": false, "regola": 0.8},
+	"tunnel": {"minuti": [96, 99.5], "tensione": [8, 9], "colpo": "", "riposo": false, "regola": 1},
+	"stazione": {"minuti": [99.5, 104.5], "tensione": [2, 6], "colpo": "bussa", "riposo": false, "regola": 0},
+	"tunnel_fine": {"minuti": [104.5, 108], "tensione": [9, 10], "colpo": "", "riposo": false, "regola": 1},
+	"bambini": {"minuti": [108, 110], "tensione": [6, 1], "colpo": "", "riposo": false, "regola": 1}
+}
+}

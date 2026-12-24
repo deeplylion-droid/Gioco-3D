@@ -40,7 +40,7 @@ func _ready() -> void:
 	cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	custom_aabb = AABB(Vector3.ONE * -4.0, Vector3.ONE * 8.0)
 	Strati.metti(self, 2)
-	process_priority = 60
+	process_priority = RegiaCamera.PRIORITA + 15
 
 
 func _process(dt: float) -> void:

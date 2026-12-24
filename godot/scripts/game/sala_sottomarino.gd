@@ -444,6 +444,8 @@ func _passi() -> Array:
 	out.append(_nebbia_viola)
 	for i in bambini_finale.size():
 		out.append(_bambino_finale.bind(i))
+	# le cose delle altre squadre (innesti/LEGGIMI.md)
+	out.append_array(Innesti.passi(self, &"tunnel"))
 	return out
 
 
@@ -1808,6 +1810,9 @@ func _dopo_lo_schianto() -> void:
 	await get_tree().create_timer(finale_silenzio, false).timeout
 	if not is_inside_tree() or not is_instance_valid(pl):
 		return
+	if finale_culla:
+		await _finale_culla()
+		return
 	# la girata: 180 gradi attorno a sé, lo sguardo dall'oblò ai visi dei due davanti
 	_fase("girata")
 	for b in _bambini_finale:
@@ -1954,6 +1959,28 @@ func _crea_foglio() -> Node3D:
 	if ResourceLoader.exists(DISEGNO_FINALE):
 		f.disegno = load(DISEGNO_FINALE)
 	return f
+
+
+## Il finale «Tutti giù per terra» (0.7.0, squadra racconto: scripts/game/finale_culla.gd). Spento: quello della 0.6.1.
+@export var finale_culla := true
+var _culla: FinaleCulla
+
+
+func _finale_culla() -> void:
+	_fase("culla")
+	var L := lunghezza()
+	_culla = FinaleCulla.nuovo()
+	var o := _al(punto(L), destra(L), Vector2(0.0, piano + SOGLIA))
+	_culla.transform = Transform3D(Basis(destra(L), Vector3.UP, -direzione(L)), o)
+	for b in _bambini_finale:
+		b.visible = false
+		b.process_mode = Node.PROCESS_MODE_DISABLED
+	add_child(_culla)
+	for l in find_children("LuceStanza", "Light3D", true, false):
+		(l as Light3D).visible = false
+	await _culla.parti()
+	_fase("nero")
+	fine_demo.emit()
 
 
 func _nero() -> void:
@@ -2161,8 +2188,8 @@ enum Lei { VIA, SALE, INSEGUE, RESPINTA, PRESA, CARICA, SCATTO }
 ## I checkpoint lungo la strada (m): all'ingresso e poi lungo il tunnel. Si riparte col serbatoio pieno e lei a
 ## [member distanza_max] metri.
 @export var checkpoint_s := PackedFloat32Array([6.0, 160.0, 300.0, 445.0])
-## Il primo ordine dei checkpoint del tunnel (dopo quelli dell'inseguimento, che partono da 40).
-@export var ordine_base := 60
+## Il primo ordine dei checkpoint del tunnel (dopo quelli dell'inseguimento, che partono da 400).
+@export var ordine_base := 600
 ## Appena parte (riemersa dalla presa, a pochi metri dalla porta), se il giocatore è più vicino di
 ## [member distanza_min] lei resta lì a mordere per questi secondi: il tempo di voltarsi e correre.
 @export var vantaggio := 2.5
@@ -2242,6 +2269,7 @@ static func risorse() -> Array:
 	out.append(CampioniTunnel.FILE)
 	# (il disegno del finale, DZ: caricato nel thread con il resto)
 	out.append(DISEGNO_FINALE)
+	out.append_array(Innesti.risorse(&"tunnel"))
 	return out.filter(func(p): return ResourceLoader.exists(p))
 
 
@@ -2265,7 +2293,7 @@ func _checkpoint() -> void:
 	for s in checkpoint_s:
 		var a := Checkpoint.new()
 		a.name = "Checkpoint_%d" % int(s)
-		a.order = ordine_base + i
+		a.order = ordine_base + i * Checkpoint.PASSO
 		var forma := CollisionShape3D.new()
 		var box := BoxShape3D.new()
 		box.size = Vector3(muro * 2.0, 2.4, 2.0)

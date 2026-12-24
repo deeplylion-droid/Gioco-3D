@@ -12,7 +12,6 @@ const DAVANTI := Vector3(0.004, -0.004, -0.182)
 var corpo: Corpo
 var _t := 0.0
 var _via := false
-var _fov0 := 62.0
 var _dove0 := Vector3.ZERO
 var _luce: OmniLight3D
 var _molla := MollaMano.new(2.2, 0.55)
@@ -47,18 +46,18 @@ func _prendi(foto: Node3D) -> void:
 	# parte da dov'era
 	transform = corpo.global_transform.affine_inverse() * foto.global_transform
 	_da = transform
-	_fov0 = corpo.player.camera.fov
 	_dove0 = corpo.player.global_position
 	_g0 = Vector2(corpo.player.yaw, corpo.player.pitch)
 	_luce = OmniLight3D.new()
 	_luce.light_color = Color(1.0, 0.90, 0.78)
 	_luce.omni_range = 0.6
 	_luce.light_energy = 0.0
-	_luce.light_cull_mask = 2
+	_luce.light_cull_mask = 2      # strati: fuori scena
 	_luce.shadow_enabled = false
 	_luce.position = Vector3(0.10, 0.12, 0.02)
 	corpo.add_child(_luce)
-	process_priority = 55
+	RegiaCamera.campo(&"foto", CAMPO - 62.0, 0.42)
+	process_priority = 905
 
 
 var _da := Transform3D.IDENTITY
@@ -88,20 +87,18 @@ func _process(dt: float) -> void:
 		var j := smoothstep(0.0, 0.40, _t)
 		var giu := Transform3D(Basis.from_euler(Vector3(-0.9, 0.3, 0.2)) * posto.basis, Vector3(-0.16, -0.34, -0.26))
 		transform = Transform3D(Basis(posto.basis.get_rotation_quaternion().slerp(giu.basis.get_rotation_quaternion(), j)), posto.origin.lerp(giu.origin, j))
-		p.camera.fov = lerpf(CAMPO * _fov0 / 62.0, _fov0, j)
 		_luce.light_energy = 0.16 * (1.0 - j)
 		if _t > 0.42:
-			p.camera.fov = _fov0
 			queue_free()
 	else:
 		transform = Transform3D(Basis(_da.basis.get_rotation_quaternion().slerp(posto.basis.get_rotation_quaternion(), k)), _da.origin.lerp(posto.origin, k) + Vector3(0.0, 0.03, 0.0) * sin(PI * k))
-		p.camera.fov = lerpf(_fov0, CAMPO * _fov0 / 62.0, k)
 		_luce.light_energy = 0.16 * k
 		var lascia := _t > 0.7 and (Input.is_action_just_pressed(&"interact") or Input.is_action_just_pressed(&"skip"))
 		lascia = lascia or _t > 0.45 and (Input.is_action_pressed(&"spray") or Input.is_action_pressed(&"suck") or p.global_position.distance_to(_dove0) > 0.9 \
 				or not p.input_enabled or AcquaDiLei.distanza_lei(p.global_position) < 6.0)
 		if lascia:
 			_via = true
+			RegiaCamera.campo(&"foto", 0.0, 0.40)
 			_t = 0.0
 	# la mano: le dita dietro la foto, il pollice davanti, sull'angolo in basso a sinistra
 	var b := PoseMani.base_oggetto(&"foto")
@@ -110,6 +107,7 @@ func _process(dt: float) -> void:
 
 
 func _exit_tree() -> void:
+	RegiaCamera.campo(&"foto", 0.0, 0.3)
 	if is_instance_valid(_luce):
 		_luce.queue_free()
 	if corpo and is_instance_valid(corpo) and corpo.is_inside_tree():

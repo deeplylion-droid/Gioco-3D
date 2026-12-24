@@ -1,8 +1,8 @@
 {
- "version": 1,
+ "version": 2,
  "scene": "res://scenes/sala_principale.tscn",
  "checkpoint": "Risalita/StanzaPozze/Checkpoint/CheckpointIngresso",
- "order": 14,
+ "order": 145,
  "player": {
   "position": [
    -38.7999992370605,
