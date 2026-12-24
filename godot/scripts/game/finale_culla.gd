@@ -25,7 +25,7 @@ const INIZIO := 3.0
 ## Dove sta chi gioca, e dove sta il centro della barca.
 const TU := Vector3(0, 0, -4.1)
 const BARCA := Vector3(0, 0, -7.45)
-const RAGGIO := 1.0
+const RAGGIO := 0.93
 ## L'ombra piccola sta un passo più in fuori, così sul muro ci sta tutta intera (e le altre no).
 const RAGGIO_OMBRA := 1.16
 const LANTERNA := 6.0
@@ -33,6 +33,7 @@ const LANTERNA := 6.0
 const PASSO := 60.0 / 89.7 * 1.6
 const OBLO := Vector3(0, 2.02, -9.44)
 const FOGLIO_FOV := 55.0
+const DB_MIEI := -4.0
 const CALDA := Color(1.0, 0.66, 0.32)
 const ROSA := Color(1.0, 0.30, 0.62)
 const TURCHESE := Color(0.20, 0.95, 0.88)
@@ -376,9 +377,22 @@ func _dopo(s: float) -> void:
 	await get_tree().create_timer(maxf(s, 0.001), false).timeout
 
 
+## Un suono del finale: quello del catalogo se audio l'ha messo, se no il mio (res://audio/finale), se no un ripiego.
 func _suona(nome: StringName, dove: Vector3, riserva := &"", db := 0.0, tono := 1.0) -> void:
 	if SUONI.has(nome):
 		Audio.suona(nome, to_global(dove), db)
+		return
+	var mio := "res://audio/finale/%s.ogg" % nome
+	if ResourceLoader.exists(mio):
+		var p := AudioStreamPlayer3D.new()
+		p.stream = load(mio)
+		p.volume_db = db + DB_MIEI
+		p.unit_size = 4.0
+		p.bus = &"Effetti"
+		p.finished.connect(p.queue_free)
+		add_child(p)
+		p.position = dove
+		p.play()
 	elif riserva != &"":
 		Audio.suona(riserva, to_global(dove), db, tono)
 
@@ -635,8 +649,8 @@ func _tieniti_per_mano() -> void:
 		var destra := TU + _nel_cerchio(ordine[(k + 6) % 7])
 		var sinistra := TU + _nel_cerchio(ordine[(k + 1) % 7])
 		# (chi guarda verso il centro ha alla sua sinistra il posto dopo, in senso orario visto dall'alto)
-		var s := io.lerp(sinistra, 0.5) + Vector3(0, 0.63, 0)
-		var d := io.lerp(destra, 0.5) + Vector3(0, 0.63, 0)
+		var s := io.lerp(sinistra, 0.5) + Vector3(0, 0.68, 0)
+		var d := io.lerp(destra, 0.5) + Vector3(0, 0.68, 0)
 		var sx_piu := attori[i].transform.basis.x.dot(sinistra - io) > 0.0
 		attori[i].mani(to_global(s if sx_piu else d), to_global(d if sx_piu else s), _tenuti)
 
