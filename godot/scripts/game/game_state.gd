@@ -578,6 +578,10 @@ func reset_progress() -> void:
 	var regista := get_node_or_null(^"/root/Regista")
 	if regista:
 		regista.call(&"azzera")
+	# (la mente di lei: autoload dopo questo)
+	var lei := get_node_or_null(^"/root/Lei")
+	if lei:
+		lei.call(&"azzera")
 	_removed.clear()
 	_parcheggiati.clear()
 	_collected.clear()
