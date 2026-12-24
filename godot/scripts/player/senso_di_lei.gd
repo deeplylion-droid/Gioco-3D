@@ -157,7 +157,7 @@ static func _su_passo(superficie: StringName, bagnato: bool, _intensita: float, 
 
 
 static func _su_colpo(cosa: Object, punto: Vector3, normale: Vector3) -> void:
-	var v: float = COLPO.get(Superfici.di(cosa, normale), COLPO_ALTRO)
+	var v: float = COLPO.get(Materie.di(cosa, normale), COLPO_ALTRO)
 	rumore(punto, v, &"metallo" if v >= COLPO[&"grata"] else &"colpo", 0.3)
 
 

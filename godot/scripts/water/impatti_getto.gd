@@ -47,7 +47,7 @@ static func riga(m: StringName) -> Dictionary:
 
 
 func _su_colpo(cosa: Object, punto: Vector3, normale: Vector3) -> void:
-	var m := Superfici.di(cosa, normale)
+	var m := Materie.di(cosa, normale)
 	materia = m if TABELLA.has(m) else ALTRO
 	var id := cosa.get_instance_id() if cosa else 0
 	var nuova := id != _cosa or _t - _ultimo > PAUSA

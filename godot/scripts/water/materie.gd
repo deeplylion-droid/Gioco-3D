@@ -1,7 +1,7 @@
-class_name Superfici
+class_name Materie
 extends RefCounted
 ## Di che materia è una cosa: un posto solo per tutto il gioco (l'impatto del getto, i passi, il richiamo).
-##   Superfici.di(corpo, normale)   # &"metallo", &"grata", &"vetro", &"piastrella", &"gomma", &"tessuto", &"legno",
+##   Materie.di(corpo, normale)   # &"metallo", &"grata", &"vetro", &"piastrella", &"gomma", &"tessuto", &"legno",
 ##                                  # &"cemento", &"lei", &"scivolo", &"acqua"; &"" se non si capisce
 ## Vale prima la meta "superficie" del corpo; se non c'è, si capisce dal nome del corpo e da quelli dei materiali della sua
 ## mesh ([constant PAROLE]). Se il corpo è di una materia sola la meta si scrive lì, e la volta dopo è già pronta. I

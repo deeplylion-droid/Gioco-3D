@@ -52,7 +52,7 @@ func _run() -> void:
 			["M_prop_paperella_gigante", &"gomma"], ["M_det_asciugamano_tinta_rosa", &"tessuto"], ["cemento_bagnato", &"cemento"],
 			["M_amb_tsc_rosso", &"gomma"], ["hq_quadro_elettrico", &"metallo"], ["M_pelle", &"lei"], ["piscina_e_1_griglia", &"grata"],
 			["cordolo_cs_col", &"piastrella"], ["pavimento_bagnato", &"piastrella"], ["Boh", &""]]:
-		check(Superfici.dal_nome(c[0]) == c[1], "%s è %s (%s)" % [c[0], c[1], Superfici.dal_nome(c[0])])
+		check(Materie.dal_nome(c[0]) == c[1], "%s è %s (%s)" % [c[0], c[1], Materie.dal_nome(c[0])])
 
 	print("— bersagli")
 	var b := _bersaglio(WaterHitbox.Classe.TENUTA)
