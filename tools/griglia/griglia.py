@@ -35,8 +35,10 @@ def verde(g):
 
 
 def scatti(cartella, prefisso=""):
+    v = os.path.join(RISPOSTE, "viste.json")
+    confine = {n + ".jpg" for n, q in json.load(open(v)).items() if q.get("confine")} if os.path.exists(v) else set()
     for f in sorted(os.listdir(cartella)):
-        if f.lower().endswith((".jpg", ".png")) and f.startswith(prefisso):
+        if f.lower().endswith((".jpg", ".png")) and f.startswith(prefisso) and f not in confine:
             im = Image.open(os.path.join(cartella, f)).convert("RGB")
             r = misura(im)
             yield os.path.splitext(f)[0], im, r, giudica(r)

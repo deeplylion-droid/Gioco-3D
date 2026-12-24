@@ -97,7 +97,8 @@
 1.6,
 23.57
 ],
-"yaw": 0.0
+"yaw": 0.0,
+"confine": true
 },
 "sala_01": {
 "zona": "sala",

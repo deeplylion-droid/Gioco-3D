@@ -51,13 +51,14 @@ static func leggi(testo: String) -> Array:
 
 
 static func conta(righe: Array) -> Dictionary:
-	var n := {"carica_di_fila": 0, "pausa_nella_fuga": 0.0, "fughe": 0, "urli": 0, "copiati": 0, "colore": 0, "colpisci": 0,
+	var n := {"carica_di_fila": 0, "pausa_nella_fuga": 0.0, "fughe": 0, "fughe_stesso_verbo": 0, "urli": 0, "copiati": 0, "colore": 0, "colpisci": 0,
 			"famiglie_colpisci": 0, "nascondino": 0, "regole_vicine": 0, "regole_stanza": 0}
 	var fila := 0
 	var mossa := ""
 	var da := -1.0            # l'inizio del tratto di fuga senza pause
 	var ultima_regola := -INF
 	var famiglie := {}
+	var verbi := {}
 	var regole := {}
 	var nascosti := {}
 	for r in righe:
@@ -68,6 +69,8 @@ static func conta(righe: Array) -> Dictionary:
 				n["carica_di_fila"] = maxi(n["carica_di_fila"], fila)
 			"fuga":
 				n["fughe"] += 1
+				n["fughe_stesso_verbo"] += 1 if verbi.has(r["famiglia"]) else 0
+				verbi[r["famiglia"]] = true
 				da = r["t"]
 				fila = 0
 				mossa = ""
@@ -76,7 +79,7 @@ static func conta(righe: Array) -> Dictionary:
 					n["pausa_nella_fuga"] = maxf(n["pausa_nella_fuga"], r["t"] - da)
 				da = r["t"] if r["tipo"] == "pausa" and da >= 0.0 else -1.0
 			"urlo":
-				n["urli"] += 1
+				n["urli"] += 1 if r["zona"] != "tunnel" else 0
 			"enigma":
 				n["copiati"] += 1 if "copiato" in r["famiglia"] else 0
 				n["colore"] += 1 if "colore" in r["famiglia"] else 0
@@ -104,7 +107,7 @@ func _prova_il_conto(tetti: Dictionary) -> void:
 	var testo := "0;a;regola;r1;\n10;a;regola;r2;\n20;c;fuga;f;corri\n"
 	for i in 9:
 		testo += "%d;c;carica;%d;dritta\n%d;c;urlo;u;\n%d;x;colpisci;b;fam%d\n%d;x;enigma;e;copiato+colore\n%d;z%d;nascondino;n;\n" % [30 + i, i, 40 + i, 50 + i, i, 60 + i, 70 + i, i]
-	testo += "300;c;fuga_fine;f;\n301;c;fuga;g;\n302;c;fuga;h;"
+	testo += "300;c;fuga_fine;f;\n301;c;fuga;g;\n302;c;fuga;h;corri"
 	var cattivo := conta(leggi(testo))
 	for k in tetti:
 		_check(cattivo[k] > float(tetti[k]["massimo"]), "diario cattivo: %s %s sopra il tetto" % [k, cattivo[k]])

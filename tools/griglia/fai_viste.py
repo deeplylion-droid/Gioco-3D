@@ -46,6 +46,8 @@ I = [((51.4, 15, -21.0), (55, 16.4, -21)), ((57.6, 17.7, -22.6), (60.5, 21, -23)
 for i, (a, b) in enumerate(I): verso("condotte_%02d" % (i + 1), "condotte", "inseguimento", a, b, i == 2, -5)
 for i, s in enumerate([4, 40, 90, 125, 160, 199, 262, 330, 400, 476, 538]):
     V["tunnel_%02d" % (i + 1)] = dict(zona="tunnel", carica="sottomarino", stato="morta", s=s, lato=[-1, 1][i % 2], yaw=0, **({"cartolina": True} if s == 40 else {}))
+# al confine con una parte che nel giro non è caricata: si fotografa, ma non si giudica (griglia.py la salta)
+for n in ["interni_09"]: V[n]["confine"] = True
 json.dump(V, open("docs/griglia/viste.json", "w"), indent=0, ensure_ascii=False)
 from collections import Counter
 print(len(V), Counter(v["carica"] for v in V.values()))

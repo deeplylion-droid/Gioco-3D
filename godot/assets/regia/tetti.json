@@ -4,7 +4,8 @@
 "tetti": {
 	"carica_di_fila": {"cosa": "la stessa carica nella fuga, di fila", "massimo": 2},
 	"pausa_nella_fuga": {"cosa": "secondi di fuga senza una pausa", "massimo": 180},
-	"fughe": {"cosa": "fughe, con un verbo diverso ciascuna", "massimo": 2},
+	"fughe": {"cosa": "fughe", "massimo": 2},
+	"fughe_stesso_verbo": {"cosa": "fughe con lo stesso verbo di un'altra", "massimo": 0},
 	"urli": {"cosa": "urlo in faccia (il tunnel non conta)", "massimo": 2},
 	"copiati": {"cosa": "enigmi risolti copiando un foglio", "massimo": 2},
 	"colore": {"cosa": "enigmi sul colore, dove la forma non basta", "massimo": 2},
