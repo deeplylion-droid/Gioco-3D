@@ -75,3 +75,29 @@ func _stile() -> void:
 	await _frames(3)
 	await _scatta("stile_pastello")
 	fila.queue_free()
+
+
+func _pausa() -> void:
+	var p := Game.get_node(^"PauseOverlay") as Pausa
+	Nave.ferma_a(0.8)
+	for blackout in [false, true]:
+		GameState.imposta_luci(GameState.Luci.BLACKOUT if blackout else GameState.Luci.PRIMA_DEL_RISVEGLIO)
+		for t in ([0.0, 1.0] if not blackout else [1.0, 18.0, 27.2, 58.0, 78.0]):
+			Game.set_paused(true)
+			await _frames(3)
+			p.set_process(false)
+			p.dopo(t)
+			if t == 0.0:
+				p.set(&"_livello", 0.55)
+				p.call(&"_scrivi_shader")
+			elif t == 78.0:
+				p.voce(&"esci").grab_focus()
+				p.set(&"_guarda", 1.0)
+				p.set(&"_rimani", 5.0)
+				p.call(&"_scrivi_rimani")
+				p.call(&"_scrivi_shader")
+			await _frames(3)
+			await _scatta("pausa_%s_%04.1f" % ["dopo" if blackout else "prima", t])
+			p.set_process(true)
+			Game.set_paused(false)
+			await _frames(2)

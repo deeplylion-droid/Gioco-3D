@@ -6,6 +6,10 @@ extends Node
 ## La scelta si è spostata (e ha suonato).
 signal scelta_spostata
 
+## Quello che l'interfaccia ricorda in questa partita: i gesti già imparati, «Rimani» già detto... Va nel salvataggio; una
+## ripartenza non lo disimpara, una partita nuova lo azzera.
+static var memoria := {}
+
 const ATTESA_SUONO := 0.045
 
 var _ultimo: Control
@@ -15,6 +19,7 @@ var _t := 0.0
 func _ready() -> void:
 	name = "Interfaccia"
 	process_mode = Node.PROCESS_MODE_ALWAYS
+	add_to_group(&"persist")
 	TreMani.collega_progetto()
 	get_viewport().gui_focus_changed.connect(_su_fuoco)
 	GameState.luci_cambiate.connect(func(l): TreMani.rovina(l == GameState.Luci.BLACKOUT))
@@ -33,3 +38,16 @@ func _su_fuoco(c: Control) -> void:
 		_t = 0.0
 		Audio.suona(&"ui_fuoco")
 		scelta_spostata.emit()
+
+
+func save_state() -> Dictionary:
+	return memoria.duplicate(true)
+
+
+func load_state(d: Dictionary) -> void:
+	memoria.merge(d.duplicate(true), false)
+
+
+## Partita nuova (lo chiama GameState.reset_progress).
+func azzera() -> void:
+	memoria.clear()

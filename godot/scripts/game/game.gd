@@ -29,7 +29,7 @@ const SCENE_ALBUM := "res://scenes/ui/album_polaroid.tscn"
 ## Al primo avvio (nessun user://settings.cfg) parte con questo preset dell'addon grafica.
 @export var first_run_preset := "alto"
 
-var _overlay: CanvasLayer
+var _overlay: Pausa
 ## I caricamenti nel thread chiesti con carica_in_thread() in questa partita: all'uscita si aspetta che
 ## finiscano, e poi ancora un po'.
 var _caricamenti: PackedStringArray = []
@@ -53,6 +53,11 @@ func _ready() -> void:
 	# (il segno della sessione aperta: rimasto dalla volta prima vuol dire una chiusura di colpo, e il titolo propone
 	# l'avvio sicuro; si cancella all'uscita normale)
 	AvvioSicuro.all_avvio()
+	# Il joypad che si stacca mentre lo si usa mette in pausa.
+	Input.joy_connection_changed.connect(func(_d: int, collegato: bool):
+		if not collegato and Tasti.usa_joypad() and is_instance_valid(GameState.player) and not get_tree().paused:
+			_avviso_pausa = "Joypad scollegato"
+			set_paused(true))
 	# La X della finestra passa da esci() (NOTIFICATION_WM_CLOSE_REQUEST in _notification).
 	get_tree().auto_accept_quit = false
 	_build_overlay()
@@ -404,6 +409,10 @@ func release_mouse() -> void:
 		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 
 
+## La riga sopra le voci della prossima pausa («Joypad scollegato»).
+var _avviso_pausa := ""
+
+
 func is_paused() -> bool:
 	return get_tree().paused
 
@@ -412,11 +421,12 @@ func set_paused(value: bool) -> void:
 	if get_tree().paused == value:
 		return
 	get_tree().paused = value
-	_overlay.visible = value
 	if value:
 		release_mouse()
-		_resume_button.grab_focus.call_deferred()
+		_overlay.apri(_avviso_pausa)
+		_avviso_pausa = ""
 	else:
+		_overlay.chiudi()
 		if is_instance_valid(_menu_layer):
 			_menu_layer.queue_free()
 			_menu_layer = null
@@ -442,7 +452,10 @@ func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("pause"):
 		if get_tree().paused and not _overlay.visible:
 			return  # in pausa per altro (Polaroid)
-		set_paused(not get_tree().paused)
+		if get_tree().paused:
+			riprendi()
+		else:
+			set_paused(true)
 		get_viewport().set_input_as_handled()
 	elif event is InputEventMouseButton and event.pressed and not get_tree().paused:
 		if Input.mouse_mode != Input.MOUSE_MODE_CAPTURED:
@@ -465,40 +478,55 @@ func _notification(what: int) -> void:
 			set_paused(true)
 
 
+## La pausa (scripts/ui/menu/pausa.gd): l'acqua che sale, le voci, e chi ti viene a vedere.
 func _build_overlay() -> void:
-	_overlay = CanvasLayer.new()
-	_overlay.name = "PauseOverlay"
-	_overlay.layer = 100
-	_overlay.visible = false
+	_overlay = Pausa.new()
 	add_child(_overlay)
-	var dim := ColorRect.new()
-	dim.color = Color(0, 0, 0, 0.6)
-	dim.set_anchors_preset(Control.PRESET_FULL_RECT)
-	_overlay.add_child(dim)
-	var center := CenterContainer.new()
-	center.set_anchors_preset(Control.PRESET_FULL_RECT)
-	_overlay.add_child(center)
-	var col := VBoxContainer.new()
-	col.add_theme_constant_override("separation", 14)
-	center.add_child(col)
-	var label := Label.new()
-	label.text = "PAUSA"
-	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	label.add_theme_font_size_override("font_size", 34)
-	col.add_child(label)
-	_resume_button = _menu_button(col, "Riprendi", func(): set_paused(false))
-	_menu_button(col, "Polaroid", open_album)
-	_menu_button(col, "Opzioni", open_options)
-	_menu_button(col, "Comandi", open_controls)
-	_menu_button(col, "Torna al titolo", return_to_title)
-	_menu_button(col, "Esci dal gioco", func(): esci())
+	_resume_button = _overlay.voce(&"riprendi")
+	_overlay.riprendi_chiesto.connect(riprendi)
+	_overlay.scelta.connect(_su_voce_pausa)
 
 
-func _menu_button(parent: Control, text: String, action: Callable) -> Button:
-	var b := Button.new()
-	b.text = text
-	b.custom_minimum_size = Vector2(280, 46)
-	b.add_theme_font_size_override("font_size", 20)
-	b.pressed.connect(action)
-	parent.add_child(b)
-	return b
+func _su_voce_pausa(v: StringName) -> void:
+	match v:
+		&"polaroid": open_album()
+		&"opzioni": open_options()
+		&"comandi": open_controls()
+		&"titolo": _chiedi_uscita("Torna al titolo", return_to_title)
+		&"esci": _chiedi_uscita("Esci dal gioco", esci)
+
+
+## Riprendi, «Rimani», Esc e Start: l'acqua cala e il gioco riparte a schermo libero.
+func riprendi() -> void:
+	if not get_tree().paused:
+		return
+	await _overlay.cala()
+	set_paused(false)
+
+
+## Prima di andarsene: da quanto si è salvato, col fuoco su No. Senza niente da perdere non si chiede.
+func _chiedi_uscita(cosa: String, poi: Callable) -> void:
+	var quando := float(GameState.snapshot.get("time", 0.0))
+	if is_automated() or GameState.snapshot.is_empty() or is_instance_valid(_menu_layer):
+		poi.call()
+		return
+	_overlay.visible = false
+	var salvato := String(GameState.snapshot.get("checkpoint", "")) != "inizio"
+	var nota := da_quanto(Time.get_unix_time_from_system() - quando) if salvato else Lingua.t("Non hai ancora salvato.")
+	var d: CanvasLayer = load("res://scripts/ui/menu/domanda_menu.gd").new(cosa + "?", nota)
+	_menu_layer = d
+	add_child(d)
+	d.connect(&"risposta", func(si: bool):
+		_menu_layer = null
+		_overlay.visible = get_tree().paused
+		_resume_button.grab_focus.call_deferred()
+		if si:
+			poi.call())
+
+
+## «Hai salvato 40 secondi fa.», in parole.
+static func da_quanto(secondi: float) -> String:
+	var s := maxi(1, roundi(secondi))
+	if s < 90:
+		return Lingua.t("Hai salvato %d secondi fa.") % s if s > 1 else Lingua.t("Hai appena salvato.")
+	return Lingua.t("Hai salvato %d minuti fa.") % roundi(s / 60.0)

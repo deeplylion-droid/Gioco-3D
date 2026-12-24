@@ -179,6 +179,11 @@ jobs:
       - name: Le tre mani dell'interfaccia (ogni schermata in due lingue e quattro formati, font, misure, bordi; disegni che si tracciano, accento, tema)
         if: steps.progetto.outputs.presente == 'si'
         run: godot --headless --path godot --fixed-fps 60 --script res://tests/run.gd -- res://tests/test_interfaccia_stile.gd
+      - name: La pausa in cui l'acqua sale (lei solo dopo il blackout e ai suoi tempi, Rimani una volta) e il pelo che s'inclina verso di lei
+        if: steps.progetto.outputs.presente == 'si'
+        run: |
+          godot --headless --path godot --fixed-fps 60 --script res://tests/run.gd -- res://tests/test_pausa_vetro.gd
+          godot --headless --path godot --fixed-fps 60 --script res://tests/run.gd -- res://tests/test_tubicino.gd
 
       - name: Cartelli d'aiuto e messaggi (il messaggio mai sotto un cartello, a 16:9, 16:10, 4:3 e 21:9, tastiera e joypad; tasti scuri sul cartello)
         if: steps.progetto.outputs.presente == 'si'

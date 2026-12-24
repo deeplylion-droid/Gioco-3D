@@ -10,3 +10,12 @@
 - Suoni nuovi: `ui_fuoco` (relè e smalto, 5; suona da solo quando la scelta si sposta), `cera` (6).
 - Se cambia `TreMani`: `godot --headless --path godot --script res://tools/genera_tema.gd`.
 - Indietro: togliere `[gui] theme/custom`; il tema vecchio delle opzioni è in `addons/grafica/scartati/tema_opzioni_061.gd`.
+
+## B. La pausa e il pelo
+- `Pausa` (`scripts/ui/menu/pausa.gd`, il nodo `PauseOverlay` di Game). `Game.riprendi()` fa calare l'acqua e poi riparte;
+  `Game.set_paused(false)` resta immediato. L'occhio è il modello vero (`scenes/ui/pausa/registra_occhio.gd`).
+  Interruttori: `Pausa.vetro`, `Pausa.tranquilla`. Prima di «Torna al titolo» ed «Esci» c'è la domanda, col fuoco su No.
+- Con la tensione voluta della zona da 7 in su i tempi di lei in pausa si accorciano (×0,7).
+- `ReservoirGauge`: il pelo pende con `Nave.giu`, con gli scossoni e verso `ReservoirGauge.dove_lei()` (l'autoload `Lei` se c'è, se no
+  `Nave.richiamo`). Solo con la sua acqua nella tanica. Interruttori: `ReservoirGauge.tira`, `tira_zona` (0 nello show).
+- `Interfaccia.memoria`: quello che l'interfaccia ricorda in una partita (va nel salvataggio, la partita nuova lo azzera).

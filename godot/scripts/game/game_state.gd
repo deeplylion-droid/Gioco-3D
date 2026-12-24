@@ -578,6 +578,10 @@ func reset_progress() -> void:
 	var regista := get_node_or_null(^"/root/Regista")
 	if regista:
 		regista.call(&"azzera")
+	# (quello che l'interfaccia ricorda in una partita: i gesti imparati, «Rimani»)
+	var interfaccia := get_node_or_null(^"/root/Game/Interfaccia")
+	if interfaccia:
+		interfaccia.call(&"azzera")
 	_removed.clear()
 	_parcheggiati.clear()
 	_collected.clear()
