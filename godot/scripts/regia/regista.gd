@@ -436,7 +436,10 @@ func _nave() -> void:
 ## Il silenzio vero prima che lei esca (AcquaDiLei) e prima che carichi nel tunnel: si ascolta il loro segnale, così chi
 ## fa una vasca nuova non deve ricordarsi niente. Vale anche col Regista spento: è una regola, non uno spavento.
 func _su_nodo(n: Node) -> void:
-	if n is AcquaDiLei:
+	if n is Corpo:
+		var c := n as Corpo
+		c.ready.connect(func(): Cerotti.su_corpo(c), CONNECT_ONE_SHOT)
+	elif n is AcquaDiLei:
 		var a := n as AcquaDiLei
 		if not a.fase_cambiata.is_connected(_su_fase_di_lei):
 			a.fase_cambiata.connect(_su_fase_di_lei.bind(a))
