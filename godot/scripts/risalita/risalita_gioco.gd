@@ -500,7 +500,7 @@ func _scala_fiume() -> void:
 	_box(Vector3(0.5, 0.2, porta1 - porta0), Vector3(xc - 0.25, Y - 0.1, (porta0 + porta1) * 0.5), _mat_pav)
 	_fondo_vano(xc, porta0, porta1)
 	_lampada_rossa(Vector3(x_cima + 1.95, y0 + 2.25, (z0 + z1) * 0.5), Vector3(-1, -0.5, 0), 0, 0.5)
-	_lampada_rossa(Vector3(xc + 1.95, Y + 2.25, z1 + 1.0), Vector3(-1, -0.5, 0), 0, 0.12)
+	_lampada_rossa(Vector3(xc + 1.95, Y + 2.25, z1 + 1.0), Vector3(-1, -0.5, 0), 0, 0.68)
 	_lampada_rossa(Vector3(xc + 1.95, Y + 2.25, porta0 - 3.0), Vector3(-1, -0.5, 0), 0, 0.0)
 	var m := get_node("Marker") as Node3D
 	for d in [["PortaC2", Vector3(PORTA_C2.x, y0, PORTA_C2.z - 0.8)], ["CimaScalaFiume", Vector3(x_cima + 1.0, y0, (z0 + z1) * 0.5)],

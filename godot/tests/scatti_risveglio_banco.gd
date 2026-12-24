@@ -76,6 +76,7 @@ func _run() -> void:
 	for i in 40:       # (il riscaldamento degli shader disegna il glitch per un attimo)
 		await get_tree().physics_frame
 	GameState.morti_totali = int(a[2]) if a.size() > 2 else 1
+	Cerotti.aggiorna_tutti()
 	var t := TiRimetteAPosto.prepara(p)
 	t.alzati(true, 0.0)
 	print("TRACCE acqua ", t.acqua, " impronte ", t.strada.size())

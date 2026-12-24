@@ -11,6 +11,7 @@ uniform sampler2D screen_tex : hint_screen_texture, filter_linear_mipmap, repeat
 uniform vec3 tint : source_color = vec3(0.75, 0.82, 0.85);
 /** Opacita' complessiva (le gocce piccole e lontane vanno tenute leggere). */
 uniform float opacity : hint_range(0.0, 1.0) = 0.75;
+uniform float bagliore = 0.0;
 uniform float refraction = 0.012;
 uniform float rim_light = 0.25;
 /** Distanza dalla camera (m) sotto cui la goccia sparisce: si rimpicciolisce da 2 volte questa
@@ -47,18 +48,28 @@ void vertex() {
 
 void fragment() {
 	vec2 p = UV * 2.0 - 1.0;
-	float r2 = dot(p, p);
-	float inside = 1.0 - smoothstep(0.75, 1.0, r2);
-	float z = sqrt(max(1.0 - min(r2, 1.0), 0.0));
+	// Una goccia in corsa: la testa tonda e piena davanti (y in alto e' il verso del moto), la coda che si sfila.
+	float lungo = clamp(p.y * -1.0, -1.0, 1.0);
+	float coda = 0.5 - 0.5 * lungo;                       // 0 in testa, 1 in fondo alla coda
+	float largo = mix(0.95, 0.18, pow(coda, 0.7)) * sqrt(max(1.0 - lungo * lungo, 0.0));
+	float x = largo > 0.001 ? p.x / largo : 2.0;
+	float inside = 1.0 - smoothstep(0.6, 1.0, abs(x));
+	float z = sqrt(max(1.0 - min(x * x, 1.0), 0.0));
 	vec3 to_cam = normalize(CAMERA_POSITION_WORLD - (INV_VIEW_MATRIX * vec4(VERTEX, 1.0)).xyz);
-	vec3 n_world = normalize(v_axis_x * p.x + v_axis_y * (-p.y) + to_cam * z);
+	vec3 n_world = normalize(v_axis_x * x + v_axis_y * (-p.y) * 0.4 + to_cam * z);
 	NORMAL = normalize((VIEW_MATRIX * vec4(n_world, 0.0)).xyz);
-	vec3 bg = textureLod(screen_tex, SCREEN_UV - p * refraction, 0.0).rgb;
+	vec3 bg = textureLod(screen_tex, SCREEN_UV - vec2(x, p.y) * refraction, 1.0).rgb;
 	float fres = pow(1.0 - z, 3.0);
-	ALBEDO = tint * 0.55;
-	EMISSION = bg * 0.45 * (1.0 - fres) + tint * (0.12 + fres * rim_light * 0.4);
-	ROUGHNESS = 0.05;
-	SPECULAR = 0.5;
+	float corpo = inside * mix(1.0, 0.12, coda);
+	// Acqua, non carta: prende il colore di quello che ha dietro e delle luci, quasi niente di suo.
+	ALBEDO = tint * 0.5;
+	// (la luce che c'e' intorno: lo schermo sfocato, cosi' davanti a un muro nero la goccia si accende lo stesso)
+	vec3 intorno = textureLod(screen_tex, SCREEN_UV, 5.5).rgb;
+	EMISSION = (bg * 0.7 + intorno * (0.8 + 2.2 * fres * rim_light + 1.2 * (1.0 - coda))) * tint;
+	EMISSION += tint * bagliore * (0.6 + 0.4 * fres);
+	ROUGHNESS = 0.06;
+	SPECULAR = 1.0;
 	METALLIC = 0.0;
-	ALPHA = inside * opacity * COLOR.a * (0.55 + 0.45 * fres);
+	BACKLIGHT = tint * 0.35;
+	ALPHA = corpo * opacity * COLOR.a * (0.5 + 0.5 * fres);
 }

@@ -97,6 +97,12 @@ static func _acceso(s: Resource, proprieta: StringName, alfa: float) -> void:
 	_accesi.append([s, proprieta, alfa])
 
 
+## Un colore di un tuo stile che segue l'accento: ottone, poi rosso.
+static func segui_accento(s: Resource, proprieta: StringName, alfa := 1.0) -> void:
+	tema()
+	_acceso(s, proprieta, alfa)
+
+
 static func _lastra(colore: Color, margine_x := 14.0, margine_y := 5.0, raggio := 3) -> StyleBoxFlat:
 	var s := StyleBoxFlat.new()
 	s.bg_color = colore

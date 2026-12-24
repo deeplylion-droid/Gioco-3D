@@ -45,6 +45,15 @@ static func elenco(zona: StringName) -> PackedStringArray:
 	return out
 
 
+## Tutti gli innesti di tutte le zone, anche quelli spenti (menu di prova).
+static func tutti() -> PackedStringArray:
+	var out := PackedStringArray()
+	for zona in ZONE:
+		elenco(zona)
+		out.append_array(_elenchi[zona])
+	return out
+
+
 ## Come [method elenco], per i [code]risorse()[/code] delle zone caricate nel thread.
 static func risorse(zona: StringName) -> Array:
 	return Array(elenco(zona))
