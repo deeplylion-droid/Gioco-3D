@@ -174,6 +174,11 @@ Il gioco oggi pesa più della scheda dell'autore (4 GB): la sala ne occupa 4.062
 - **A gioco avviato non si accendono funzioni di un materiale** (emissione, trasparenza, rilievo): si porta il numero a zero. Mai cambiare MSAA, rimbalzo, SSR.
 - `find_children` e `get_nodes_in_group` mai in `_process` o `_physics_process`. `SubViewport` spenti o `UPDATE_ONCE`, con l'atlante d'ombra a 0. Decal
   fino a 512 px. Oggetti a 1024, muri e pavimenti dalla biblioteca di materiali.
+- Negli shader mai un `continue` dentro un ciclo sulle luci: pianta il Vulkan software appena la luce si accende (trovato da acqua). Si usa if/else.
+- **Le cose che esistono già, una per tutti** (guide in `docs/visione/consegne/` e nei LEGGIMI): `Regista` e `Vista` · `Nave` · `RegiaLuce`/`ZonaLuce`/`SchedaLuce` e
+  `LuceDiLei` · `Lei` (la sua mente) · `LinguaAcqua` (l'acqua che diventa vetro un attimo prima che esca; la chiama solo `Lei`) · `SensoDiLei` · `Corpo` (le mani) ·
+  `Lente`, `RegiaCamera`, `GocceOcchi`, `LutViva`, `Pupilla`, `Percezione` · `Superfici` (muri e pavimenti) · `TreMani` e `DisegnoPastello` (interfaccia e disegni che si
+  tracciano) · `LanternaViva`, `WaterHitbox`, `RispostaBersaglio` (la pompa e i bersagli).
 - **Triangoli:** fino a 40 cm 2.000; fino a un metro 6.000; oltre 15.000; chi recita 80.000.
 - **Strati 3D:** 2 lancia; 11 doppio di lei nell'acqua; 12 monitor; 13 macchina fotografica; 14 fosfene; 15-20 già presi. Fisica 10: raggi dell'audio.
   Livelli a schermo: Lente 45, HUD 60, dissolvenza 120. Nessun altro `CanvasLayer` a schermo intero, nessuno scrive su `player.camera` (solo `RegiaCamera`).
