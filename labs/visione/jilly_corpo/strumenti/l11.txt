@@ -1,0 +1,4 @@
+modo=vivo scena=oblo stato=curiosa galleggia=1 acqua=0.13 uscita=z_oblo
+modo=vivo scena=viso campana=1 guanti=6 stato=curiosa uscita=z_guanti fase=0.25
+modo=vivo scena=viso stato=affamata uscita=z_affamata
+modo=vivo scena=occhio stato=tenera d=0.62 uscita=z_bambino riflesso=bambino n=9
