@@ -45,6 +45,7 @@ var _scivolo := 0.0
 var _getto_ms := -10000
 var _zaino: WaterPack
 var _esposta := false
+var _presa := false
 var _t_guarda := 0.0
 var _fissa := 0.0
 var _tunnel: SalaSottomarino
@@ -151,6 +152,10 @@ func _ready() -> void:
 
 ## Si riparte: camera, vetro e occhi a posto. Le gocce restano se la scena ne ha lasciate (la presa: dieci, sue).
 func _riparte() -> void:
+	if GameState.last_death_cause == &"medusa" and _presa:
+		GocceOcchi.asciuga()
+		GocceOcchi.bagna(10)
+	_presa = false
 	azzera()
 	RegiaCamera.azzera()
 	for k in Lente.ORDINE:
@@ -165,10 +170,13 @@ func _nodo(n: Node) -> void:
 		(n as UnderwaterEffect).exited_water.connect(func(): GocceOcchi.bagna(BAGNA_USCITA))
 	elif n is SalaSottomarino:
 		_tunnel = n
+	elif n is OmniLight3D and n.name == &"LuceSottacqua":
+		AloneDiLei.su(n)          # (finché la luce rosa non è di LuceDiLei, che se lo mette da sé)
 
 
 func _process(delta: float) -> void:
 	Pupilla.passo(delta)
+	_presa = _presa or GameState.is_dying
 	var g := RegiaCamera.giocatore()
 	var cam := Vista.camera()
 	if g == null or cam == null or GameState.is_dying:
