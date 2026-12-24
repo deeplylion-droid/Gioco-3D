@@ -34,6 +34,15 @@ dicembre). Il branch è `lavoro/show-vasca`, con dentro `lavoro/stupore` fino a 
   vera del bambino col cubo, le ciabatte nelle altre file, la sigla che si sente sott'acqua, `MorbidezzaLei`.
 - Il raccordo con `show_quinte`, che aspetta un varco a (−50; 2,6; 19,8) mentre il mio ingresso è a (−48; 2,6; 21,4), e il montaggio nella sala.
 
+### Chiesto dal direttore creativo il 24 dicembre, letto a zona già chiusa: non fatto
+- **L'ultima nota era la tua.** Leggere «Il tema» e i motivi 32-36 in `DECISIONI.md`, e `reparti/racconto.md` (2.2, 2.4, riga show_vasca della sezione 6).
+  Dopo la nota giusta, un istante in cui lei ti guarda come si guarda un figlio, poi l'applauso.
+- Sulla campana del Do un cappellino da festa impolverato con la balena: `Contrassegni.segno(&"balena", 0.05)`, sul branch `lavoro/racconto` (3663d936).
+- La foto dal palco: è la diciassettesima, l'album dirà «17 su 16».
+- Muri laterali non neri.
+- Raccordi, da confermare alla ripresa: i camerini arrivano a (−48; 2,6; 21,8), e al giunto si toglie il pannello «BuioVasca» di show-quinte; dalla mia
+  uscita un corridoio di servizio corto riporta sulla strada di oggi oltre la grata di C3, con checkpoint, il tutto dietro `RisalitaGioco.show_attivo`.
+
 ### I primi tre passi per riprendere
 1. **Lei attraversa l'isola.** `test_rete_show.gd` conta 958 passi fuori dall'acqua: nella fase 11 di `ReteShow` torna a «casa» in linea retta, per esempio
    da (1,03; −1,22) a (−0,08; 0,19). Correggere la strada in `rete_show.gd`, non la prova.
