@@ -98,6 +98,8 @@ const LUCE_POZZA_PORTATA := 1.6
 ## (vero, la proposta del coordinatore) o dentro la pozza che guarda indietro il braccio che esce (falso). Vedi
 ## [method camera_morte_mano].
 @export var camera_morte_avanti := true
+## Nel modo MANO: la causa della morte. &"medusa_sotto" (la mette LeiPozze) fa partire «La visita» (MorteVisita).
+var causa_mano: StringName = &"medusa"
 ## Nel modo MANO: da su, quanto aspetta la mano prima di prenderti alla caviglia (s).
 @export var tempo_presa_mano := 0.35
 ## Secondi di getto in faccia che la ricacciano sotto.
@@ -918,7 +920,7 @@ func _prendi() -> void:
 		_lei.set_meta(&"camera_morte", camera_morte_mano())
 		_lei.add_to_group(&"medusa_che_prende")
 		presa.emit()
-		GameState.kill_player(&"medusa")
+		GameState.kill_player(causa_mano)
 		return
 	if _lei.has_meta(&"camera_morte"):
 		_lei.remove_meta(&"camera_morte")

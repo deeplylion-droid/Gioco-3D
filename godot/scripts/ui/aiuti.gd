@@ -59,6 +59,11 @@ static func fatto(gesto: StringName) -> void:
 			attuale._via()
 
 
+## Vero se adesso c'è un aiuto a schermo (gli altri avvisi aspettano).
+static func a_schermo() -> bool:
+	return is_instance_valid(attuale) and attuale.mostrato != &""
+
+
 static func imparato(gesto: StringName) -> bool:
 	return Interfaccia.gesto_fatto(gesto)
 

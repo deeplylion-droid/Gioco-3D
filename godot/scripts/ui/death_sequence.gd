@@ -63,6 +63,8 @@ var dolce := false
 var _palpebre: Palpebre
 var _ninna: Node
 var _cantato := false
+## «La visita» (causa &"medusa_sotto", le pozze): camera, set e suono sono suoi; qui il nero, le palpebre e il salto.
+var _visita: MorteVisita
 
 
 func _ready() -> void:
@@ -78,7 +80,7 @@ func _ready() -> void:
 	if dolce:
 		duration = DURATA_DOLCE
 	_in_corso = self
-	if GameState.morte_varia and cause in [&"medusa", &"caduta"]:
+	if GameState.morte_varia and cause in [&"medusa", &"caduta", &"medusa_sotto"]:
 		_palpebre = Palpebre.new()
 		add_child(_palpebre)
 		if cause == &"caduta":
@@ -95,6 +97,12 @@ func _ready() -> void:
 				g.sposta = 0.07
 				g.urlo_db = -3.0 * mini(GameState.morti_al_checkpoint - 1, 3)
 			add_child(g)
+	elif cause == &"medusa_sotto":
+		for n in get_tree().get_nodes_in_group(AcquaDiLei.GRUPPO):
+			if n is AcquaDiLei and (n as AcquaDiLei).fase == AcquaDiLei.Fase.PRESA:
+				_visita = MorteVisita.comincia(self, n, breve, dolce)
+		if not breve and not dolce and _visita:
+			duration = MorteVisita.DURATA
 	var p := RegiaCamera.giocatore()
 	if p:
 		_camera_da = p.camera.global_transform
@@ -142,7 +150,10 @@ func _process(delta: float) -> void:
 		return
 	elapsed += delta
 	_culla()
-	if cause == &"caduta" and GameState.morte_varia and presa_061:
+	if _visita and is_instance_valid(_visita):
+		_flash.color.a = 0.0
+		_black.color.a = _visita.nero
+	elif cause == &"caduta" and GameState.morte_varia and presa_061:
 		_black.color.a = smoothstep(0.0, 0.12, elapsed)
 	elif dolce:
 		_black.color.a = 0.0          # si chiudono gli occhi, piano
@@ -195,6 +206,8 @@ func _culla() -> void:
 			_palpebre.luce_passo = 0.3
 		return
 	var quando: float = CANTA_DOPO["dolce" if dolce else ("breve" if breve else "intera")]
+	if _visita:
+		quando = MorteVisita.CANTA["dolce" if dolce else ("breve" if breve else "intera")]
 	if elapsed >= quando and not _cantato:
 		_canta()
 		if dolce:
@@ -231,7 +244,7 @@ func _svegliati() -> void:
 	if p == null or not is_instance_valid(p) or not is_inside_tree():
 		queue_free()
 		return
-	var tracce := TiRimetteAPosto.prepara(p, cause == &"medusa")
+	var tracce := TiRimetteAPosto.prepara(p, cause != &"caduta")
 	Cerotti.aggiorna_tutti()
 	var da_terra := GameState.morti_al_checkpoint <= 1 and not Regista.lei_comanda() and p.is_on_floor() and not p.is_in_water()
 	Audio.suona(&"cerotto_strappo")
@@ -271,7 +284,7 @@ func _finish(skipped: bool) -> void:
 	_done = true
 	_black.color.a = 1.0
 	_flash.color.a = 0.0
-	if _palpebre and cause == &"medusa":
+	if _palpebre and cause != &"caduta":
 		if not _cantato:
 			_canta()          # (saltata: la ninna nanna c'è lo stesso, per il tempo che serve al livello)
 		_palpebre.chiudi()

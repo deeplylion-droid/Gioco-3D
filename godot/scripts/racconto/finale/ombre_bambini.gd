@@ -74,7 +74,7 @@ static func _corpo(chi: StringName, mani: Vector2, st: Dictionary, alza := false
 			for i in 4:
 				var d := Vector3(0.42 * (i - 1.5) * 0.62 + 0.25, 1.0, 0).normalized()
 				_osso(st.pelle, mano + d * 0.045, mano + d * 0.085, 0.0125, 0.010)
-		_palla(st.pelle, Vector3(s * t * 0.92, h - t * 1.08, 0), Vector3(0.018, 0.026, 0.016), 8)
+		_palla(st.pelle, Vector3(s * t * 0.92 + (0.042 if alza else 0.0), h - t * 1.08 - (0.012 + 0.022 * s if alza else 0.0), 0), Vector3(0.018, 0.026, 0.016), 8)
 		if chi == &"balena":
 			# i braccioli: due cuscinetti gonfi, larghi quasi come la testa
 			var c := Vector3(s * 0.10, spalla - 0.02, 0).lerp(gomito, 0.62)
@@ -88,13 +88,16 @@ static func _corpo(chi: StringName, mani: Vector2, st: Dictionary, alza := false
 	_osso(st.maglia, Vector3(0, anca + 0.01, 0), Vector3(0, spalla - 0.045, 0), 0.112 + 0.016 * piccolo, 0.088)
 	if chi != &"balena":
 		_osso(st.arancio, Vector3(0, h * 0.50, 0.012), Vector3(0, spalla - 0.05, 0.012), 0.118, 0.102)
-	_osso(st.pelle, Vector3(0, spalla - 0.03, 0), Vector3(0, h - t * 1.7, 0), 0.040, 0.040)
-	_palla(st.pelle, Vector3(0, h - t, 0), Vector3(t * 0.90, t, t * 0.92), 18)
-	_palla(st.capelli, Vector3(0, h - t * 0.90, -t * 0.12), Vector3(t * 0.95, t * 0.98, t * 0.92), 18)
+	# (il più piccolo tiene la testa un po' piegata, verso la mano che alza)
+	var testa := Vector3(0.042 if alza else 0.0, h - t - (0.012 if alza else 0.0), 0)
+	_osso(st.pelle, Vector3(0, spalla - 0.03, 0), testa - Vector3(0, t * 0.7, 0), 0.040, 0.040)
+	_palla(st.pelle, testa, Vector3(t * 0.90, t, t * 0.92), 18)
+	_palla(st.capelli, testa + Vector3(0, t * 0.10, -t * 0.12), Vector3(t * 0.95, t * 0.98, t * 0.92), 18)
 	match chi:
 		&"balena":
 			for i in 5:
-				_palla(st.capelli, Vector3((i - 2) * t * 0.36, h - t * (0.14 + 0.09 * absf(i - 2.0) * absf(i - 2.0)), 0), Vector3.ONE * t * 0.25, 10)
+				var a := (i - 2) * 0.38 + (0.24 if alza else 0.0)
+				_palla(st.capelli, testa + Vector3(sin(a), cos(a), 0) * t * 0.90, Vector3.ONE * t * [0.20, 0.27, 0.24, 0.29, 0.19][i], 10)
 		&"berretto":
 			_palla(st.arancio, Vector3(0, h - t * 0.72, 0), Vector3(t * 0.98, t * 0.80, t * 1.02))
 			_osso(st.arancio, Vector3(0, h - t * 0.78, t * 0.5), Vector3(t * 0.9, h - t * 0.82, t * 1.3), 0.05, 0.03)

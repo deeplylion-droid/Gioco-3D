@@ -9,8 +9,8 @@ extends Node3D
 const STRATO := 1 << 10
 const ANIM := &"inseguimento/sale_dall_acqua"
 const FERMA := &"inseguimento/incombe"
-## Quanto è forte nello specchio. Fresnel a 48 gradi riflette il 3%: senza una spinta non la vede nessuno.
-const FORZA := 5.0
+## Quanto si vedono i suoi colori nello specchio. Uno specchio vero ne darebbe il 3%: non la vedrebbe nessuno.
+const FORZA := 0.22
 const DISTANZA := 9.0
 ## Nel riflesso resta più bassa di quella vera (m): il viso finisce dove guarda chi sta sul bordo, non fuori quadro.
 const ABBASSA := 3.0
@@ -18,7 +18,7 @@ const PELLE := preload("res://addons/acqua/shaders/doppio_lei.gdshader")
 ## Oltre questa torbidità (1/m) l'acqua è un liquido opaco e non fa da specchio.
 const TORBIDA := 2.0
 
-static var attivo := false
+static var attivo := true
 
 var viewport: SubViewport
 var camera: Camera3D
@@ -115,13 +115,16 @@ func _prepara(lei: Node3D) -> void:
 					var suo: Material = n.material_override if n.material_override else n.get_active_material(i)
 					n.set_surface_override_material(i, _pelle(suo))
 				n.material_override = null
+			if String(n.name).contains("Cornea"):
+				n.visible = false       # è vetro: qui coprirebbe l'occhio
 		elif n is Light3D or n is AudioStreamPlayer3D or n is GPUParticles3D or n is CollisionObject3D:
 			n.queue_free()
 	_ap = corpo.find_child("AnimationPlayer", true, false) as AnimationPlayer
 	_luce = OmniLight3D.new()
-	_luce.light_color = Color(1.0, 0.55, 0.75)
+	_luce.light_color = Color(1.0, 0.78, 0.88)
 	_luce.light_energy = 3.0
 	_luce.omni_range = 7.0
+	_luce.layers = STRATO      # strati: fuori scena (la camera dello specchio vede solo questo, lampade comprese)
 	_luce.light_cull_mask = STRATO   # strati: fuori scena
 	_luce.shadow_enabled = false
 	_luce.light_volumetric_fog_energy = 0.0
@@ -161,8 +164,19 @@ func _pelle(suo: Material) -> ShaderMaterial:
 		if b.emission_enabled and b.emission_texture:
 			m.set_shader_parameter(&"luce_tex", b.emission_texture)
 			m.set_shader_parameter(&"luce", minf(b.emission_energy_multiplier, 1.5))
-	else:
-		m.set_shader_parameter(&"colore", Color(0.9, 0.35, 0.6))    # la campana, che è vetro rosa
+	elif suo is ShaderMaterial:
+		# i materiali di lei (assets/models/medusa): stessi nomi per tutti
+		var t: Variant = suo.get_shader_parameter(&"tex_colore")
+		if t == null:
+			t = suo.get_shader_parameter(&"tex_calmo")      # l'occhio
+		if t is Texture2D:
+			m.set_shader_parameter(&"colore_tex", t)
+		else:
+			m.set_shader_parameter(&"colore", Color(0.9, 0.35, 0.6))    # la campana, che è vetro rosa
+		var l: Variant = suo.get_shader_parameter(&"tex_luce")
+		if l is Texture2D:
+			m.set_shader_parameter(&"luce_tex", l)
+			m.set_shader_parameter(&"luce", 0.8)
 	_pelli.append(m)
 	return m
 

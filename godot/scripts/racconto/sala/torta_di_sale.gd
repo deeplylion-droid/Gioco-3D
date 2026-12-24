@@ -7,6 +7,7 @@ const FIAMMA := Color(1.0, 0.68, 0.30)
 
 var _fiamme: MultiMeshInstance3D
 var _mat: StandardMaterial3D
+var _pasta: Array[StandardMaterial3D] = []
 var _luce: OmniLight3D
 var _k := 0.0
 var _vuole := 0.0
@@ -27,6 +28,12 @@ func _ready() -> void:
 	var rosa := StandardMaterial3D.new()
 	rosa.albedo_color = Color(0.56, 0.36, 0.38)
 	rosa.roughness = 0.7
+	# (la luce delle candeline nella pasta e nel sale, che da vicino la fanno passare)
+	for m: StandardMaterial3D in [sale, rosa]:
+		m.emission_enabled = true
+		m.emission = m.albedo_color * FIAMMA
+		m.emission_energy_multiplier = 0.0
+		_pasta.append(m)
 	var caso := RandomNumberGenerator.new()
 	caso.seed = 812
 	# due piani, e il sale che è colato e cresciuto a grumi lungo l'orlo
@@ -127,7 +134,7 @@ func _ready() -> void:
 	_luce.light_color = FIAMMA
 	_luce.light_energy = 0.0
 	_luce.omni_range = 3.2
-	_luce.position = Vector3(0, 0.30, 0)
+	_luce.position = Vector3(0, 0.40, 0.05)
 	_luce.distance_fade_enabled = true
 	_luce.distance_fade_begin = 22.0
 	_luce.distance_fade_length = 6.0
@@ -150,6 +157,8 @@ func _process(delta: float) -> void:
 	var trema := 0.90 + 0.07 * sin(t * 9.1) * sin(t * 5.3) + 0.03 * sin(t * 23.0)
 	_mat.emission_energy_multiplier = 4.0 * _k * trema
 	_luce.light_energy = 0.9 * _k * trema
+	for m in _pasta:
+		m.emission_energy_multiplier = 0.16 * _k * trema
 	if _k <= 0.0 and _vuole <= 0.0:
 		_luce.light_energy = 0.0
 		set_process(false)

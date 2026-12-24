@@ -35,7 +35,7 @@ func _ready() -> void:
 	for i in posti.size():
 		if posti[i].origin.distance_squared_to(ingresso) < posti[prima].origin.distance_squared_to(ingresso):
 			prima = i
-	var mesh := barchetta(0.17)
+	var mesh := barchetta(0.27)
 	var mm := MultiMesh.new()
 	mm.transform_format = MultiMesh.TRANSFORM_3D
 	mm.mesh = mesh

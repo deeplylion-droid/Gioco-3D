@@ -95,8 +95,9 @@ static func vibra(debole: float, forte: float, durata: float, motivo := "") -> v
 		return
 	if registro != null:
 		(registro as Array).append([debole, forte, durata, motivo])
+	var quanto := Preferenze.parte(&"vibrazione")
 	for j in Input.get_connected_joypads():
-		Input.start_joy_vibration(j, clampf(debole, 0.0, 1.0), clampf(forte, 0.0, 1.0), durata)
+		Input.start_joy_vibration(j, clampf(debole * quanto, 0.0, 1.0), clampf(forte * quanto, 0.0, 1.0), durata)
 
 
 static func ferma() -> void:

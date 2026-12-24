@@ -80,6 +80,9 @@ var _appena_caricata := 0.0
 var acqua: AcquaDiLei
 ## Il nascondino (24 dicembre): al posto del giro a tempo, fra la serranda e la fossa. Spento con TiCerca.gioco = false.
 var cerca: TiCerca
+## Lei arriva dallo scivolo rosso e, dopo il nascondino, ti passa sopra la testa nel turchese (sala). Una volta per caricamento.
+var scivolo: ArrivaDalloScivolo
+var _scivolo_fatto := false
 var _punti: Array[Node3D] = []
 ## Quando è partito l'avviso della fossa (ms, Time.get_ticks_msec; -1: mai): per i test.
 var avviso_fossa_da := -1
@@ -116,6 +119,9 @@ func _ready() -> void:
 	cerca.vasca = vasca_grande
 	cerca.uscite = _punti
 	add_child(cerca)
+	scivolo = ArrivaDalloScivolo.new()
+	scivolo.name = "ArrivaDalloScivolo"
+	add_child(scivolo)
 	acqua.arriva.connect(func(_dove: Vector3): prepara_uscita(acqua.get(&"_punto"), 1.6))
 	# la fossa aspetta il giro (anche se la sala si carica prima del blackout: ripartendo da più avanti o con le luci
 	# del lampo lei non deve affacciarsi alla fossa da sola, al blackout, lontano dal giocatore)
@@ -152,6 +158,12 @@ func _physics_process(_delta: float) -> void:
 				acqua.abilitata = false
 				return
 			if not in_sala:
+				scivolo.ferma()
+				return
+			if scivolo.passo(_delta):
+				return
+			if not _scivolo_fatto and not vicino_fossa and scivolo.comincia(acqua, acqua.pelo):
+				_scivolo_fatto = true
 				return
 			if vicino_fossa:
 				# ripartendo vicino alla fossa: appena caricata la sala (lo schermo è ancora nero) lei è già affacciata, come
@@ -200,6 +212,8 @@ func _physics_process(_delta: float) -> void:
 			if q and AcquaDiLei._in_pianta(p.global_position, q.global_position) <= distanza_bordo:
 				acqua.chiama(q)
 		Stato.FINITO:
+			if scivolo.passo(_delta):
+				return
 			# l'avviso della fossa interrotto (il giocatore uscito dalla zona, o lei non poteva venire): si riprova, così
 			# lei non arriva mai alla fossa senza l'avviso
 			if lei_sbuca and lei_sbuca.aspetta_il_giro and acqua.abilitata and acqua.fase == AcquaDiLei.Fase.LONTANA \
@@ -232,6 +246,8 @@ func _finisci(_con_la_luce: bool) -> void:
 	# fossa non arriva mai senza l'avviso.
 	if acqua.fase != AcquaDiLei.Fase.LONTANA:
 		acqua.lascia()
+	if _con_la_luce and scivolo.sopra_di_te(acqua, _annuncia_la_fossa):
+		return
 	_annuncia_la_fossa()
 
 

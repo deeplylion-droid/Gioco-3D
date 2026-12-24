@@ -81,3 +81,6 @@ res://assets/ui/cartelli/usa.png | cartello d'aiuto nell'HUD, interfaccia a sche
 res://assets/ui/icone/* | icone e disegni dei comandi, interfaccia a schermo
 res://assets/ui/lune/* | le lune del salvataggio, interfaccia a schermo
 res://assets/ui/pausa/occhio.webp | l'occhio della pausa, interfaccia a schermo
+res://assets/ui/foto/* | la foto ricordo, interfaccia a schermo
+res://assets/ui/polaroid/* | le Polaroid a schermo pieno, interfaccia
+res://assets/ui/traguardi.webp | i traguardi, interfaccia a schermo
