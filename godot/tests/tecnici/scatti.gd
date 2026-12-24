@@ -26,6 +26,8 @@ const VISTE := {
 	"ovest": [Vector3(42.8, 0, 1.0), Vector3(30.0, 1.6, -2.0)],
 	"onde": [Vector3(1.4, 0, 0.9), Vector3(20.0, 1.9, -0.4)],
 	"onde_meta": [Vector3(9.0, 0, 0.9), Vector3(18.0, 1.4, -1.6)],
+	"monitor": [Vector3(41.45, 0, 1.55), Vector3(41.6, 1.04, 2.95)],
+	"scala": [Vector3(51.6, 0.4, 0.2), Vector3(51.9, 5.4, -4.0)],
 	"r1": [Vector3(47.0, 0, 1.4), Vector3(52.0, 1.4, 1.2)],
 }
 const GIRO := [Vector3(2.0, 0, 0.6), Vector3(8.0, 0, 0.8), Vector3(14.0, 0, 0.8), Vector3(19.5, 0, 0.3), Vector3(26.5, 0, 0.0),
@@ -89,6 +91,13 @@ func _run() -> void:
 		for i in int(opz["pompe"]):
 			(tec.find_child("Risveglio", true, false) as RisveglioSalaPompe)._turbina_accesa(i)
 		await _frames(30)
+	if opz.has("passi"):
+		# i passi sulla griglia, fermati a un certo secondo
+		tec.get(&"passi").call(&"avvia")
+		await _frames(int(float(opz["passi"]) * 30.0))
+	if opz.has("mano"):
+		(tec.find_child("Monitor", true, false) as MonitorCrt).mano_sul_vetro()
+		opz["attesa"] = "12"
 	var lista := []
 	if viste[0] == "giro":
 		for i in GIRO.size():

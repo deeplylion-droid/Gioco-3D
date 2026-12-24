@@ -29,6 +29,8 @@ const VISTA := 10.0
 var a_richiesta := true
 ## Il raccordo, quando c'è.
 var raccordo: Node3D
+## I manicotti di vetro dove il rosa accompagna il giocatore (Vene).
+var vene: Vene
 
 var _tecnici: Node3D
 var _in_caricamento := false
@@ -154,6 +156,10 @@ func _costruisci(scena: PackedScene) -> void:
 
 func _finisci_preparazione() -> void:
 	SERRANDA.togli_dal_raccordo(raccordo.get_node_or_null(^"RACCORDO_dettagli") as MeshInstance3D)
+	if bool(_tecnici.get(&"vene_nel_raccordo")):
+		vene = Vene.new()
+		vene.name = "Vene"
+		raccordo.add_child(vene)
 	UnificaMateriali.unifica(raccordo)
 	for c in _tecnici.get_children():
 		if c is LookTecnici:

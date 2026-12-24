@@ -78,3 +78,32 @@ for k in (o, z, c): k.select_set(True)
 bpy.context.view_layer.objects.active = o; bpy.ops.object.join(); bpy.ops.object.transform_apply(location=True, rotation=True, scale=True)
 o.name = 'SAGOMA'; o.data.calc_loop_triangles(); print('sagoma', len(o.data.loop_triangles), [round(k, 2) for k in o.dimensions])
 bpy.ops.export_scene.gltf(filepath=os.path.join(OUT, 'sagoma_giocatore.glb'), export_format='GLB', export_animations=False)
+
+# ---- chi cammina sulla griglia, visto da sotto: il corpo e una gamba col piede largo (due copie), solo ombra e nero
+pulisci()
+corpo = pelle('PASSI_corpo', [(0, .86, 0), (0, 1.10, 0), (0, 1.38, 0), (0, 1.52, .03), (0, 1.66, .10), (0, 1.80, .02), (-.27, 1.36, .02), (-.36, 1.05, .10), (.27, 1.36, .02), (.36, 1.05, .10), (0, .80, -.25), (0, .62, -.52)],
+              [(0, 1), (1, 2), (2, 3), (3, 4), (4, 5), (2, 6), (6, 7), (2, 8), (8, 9), (0, 10), (10, 11)], [(.23, .19), (.25, .20), (.24, .18), .12, (.17, .20), .06, .09, .07, .09, .07, .10, .03], 1)
+gamba = pelle('PASSI_gamba', [(0, .90, 0), (0, .48, .03), (0, .10, -.02), (0, .045, .04), (0, .035, .20), (0, .025, .32)], [(k, k + 1) for k in range(5)],
+              [.12, .09, .075, (.08, .05), (.12, .035), (.13, .02)], 1)
+bpy.ops.object.select_all(action='SELECT')
+bpy.ops.export_scene.gltf(filepath=os.path.join(OUT, 'passi_griglia.glb'), export_format='GLB', export_animations=False)
+print('passi', [round(k, 2) for k in corpo.dimensions], [round(k, 2) for k in gamba.dimensions])
+# ---- l'impronta della mano premuta dentro il vetro del monitor (texture, bianco su nero, sfocata)
+bpy.ops.wm.read_factory_settings(use_empty=True)
+bpy.ops.import_scene.gltf(filepath=os.path.join(OUT, 'mano_ombra.glb'))
+sc = bpy.context.scene; sc.render.engine = 'CYCLES'; sc.cycles.samples = 4; sc.render.resolution_x = 320; sc.render.resolution_y = 240
+w = bpy.data.worlds.new('w'); sc.world = w; w.use_nodes = True; w.node_tree.nodes['Background'].inputs[0].default_value = (0, 0, 0, 1)
+m = bpy.data.materials.new('b'); m.use_nodes = True; nt = m.node_tree; nt.nodes.clear()
+e = nt.nodes.new('ShaderNodeEmission'); u = nt.nodes.new('ShaderNodeOutputMaterial'); nt.links.new(e.outputs[0], u.inputs[0])
+for o in bpy.data.objects:
+    if o.type == 'MESH': o.data.materials.clear(); o.data.materials.append(m)
+c = bpy.data.objects.new('c', bpy.data.cameras.new('c')); sc.collection.objects.link(c); sc.camera = c
+c.data.type = 'ORTHO'; c.data.ortho_scale = .66; c.location = (.20, 0, 2); c.rotation_euler = (0, 0, math.radians(-78))
+sc.view_settings.view_transform = 'Standard'
+sc.render.filepath = '/tmp/mano_vetro.png'; bpy.ops.render.render(write_still=True)
+import numpy as np
+from PIL import Image
+from scipy.ndimage import gaussian_filter
+a = np.asarray(Image.open('/tmp/mano_vetro.png').convert('L'), float) / 255
+premuta = gaussian_filter(a, 2.2) * .75 + .5 * np.clip(gaussian_filter(a, 6) * 1.6 - .45, 0, 1)
+Image.fromarray((np.clip(premuta, 0, 1) * 255).astype(np.uint8)).save(os.path.join(OUT, 'mano_sul_vetro.png'))

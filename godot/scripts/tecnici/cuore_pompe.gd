@@ -245,6 +245,7 @@ func _fila() -> void:
 	var mesh := (modello if modello is MeshInstance3D else modello.find_children("*", "MeshInstance3D", true, false)[0]) as MeshInstance3D
 	var mat := (mesh.mesh.surface_get_material(0) as BaseMaterial3D).duplicate() as BaseMaterial3D
 	mat.vertex_color_use_as_albedo = true
+	mat.vertex_color_is_srgb = true
 	mat.metallic = 0.0
 	mat.metallic_texture = null
 	mat.roughness_texture = null

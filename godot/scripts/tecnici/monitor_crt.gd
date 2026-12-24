@@ -45,6 +45,7 @@ var _ultimo_secondo := -1
 
 
 func _ready() -> void:
+	add_to_group(&"persist")
 	_componi()
 	var schermo := get_node_or_null(schermo_path) as MeshInstance3D
 	if schermo:
@@ -300,6 +301,47 @@ func mostra_neve_attiva() -> bool:
 	return _materiale != null and float(_materiale.get_shader_parameter(&"neve")) > 0.5
 
 
+## Dopo il risveglio, la prima volta che il giocatore va a vedere la neve da vicino: cinque dita troppo lunghe si
+## premono da dentro contro il vetro, e se ne vanno. Una volta sola (si salva con la partita).
+const VICINO := 2.6
+var mano_fatta := false
+var _guarda := 0.0
+
+
+func _cerca_mano(delta: float) -> void:
+	if mano_fatta or _al_buio or not mostra_neve_attiva() or _luce == null:
+		return
+	var cam := get_viewport().get_camera_3d()
+	if cam == null or not (GameState.player and is_instance_valid(GameState.player)):
+		return
+	var v := _luce.global_position - cam.global_position
+	var guarda := v.length() < VICINO and (-cam.global_basis.z).dot(v.normalized()) > 0.86
+	_guarda = _guarda + delta if guarda else 0.0
+	# (ci si mette davanti, non succede niente, ci si sta per voltare)
+	if _guarda > 1.8:
+		mano_sul_vetro()
+
+
+func mano_sul_vetro() -> void:
+	mano_fatta = true
+	if _materiale == null:
+		return
+	_materiale.set_shader_parameter(&"mano_vetro", load("res://assets/tecnici/cuore/mano_sul_vetro.png"))
+	Audio.suona(&"paperella_colpetti", _luce.global_position if _luce else null, -8.0, 0.55)
+	var tw := create_tween().set_trans(Tween.TRANS_QUAD)
+	tw.tween_method(func(k: float): _materiale.set_shader_parameter(&"mano", k), 0.0, 1.0, 0.16).set_ease(Tween.EASE_OUT)
+	tw.tween_interval(0.75)
+	tw.tween_method(func(k: float): _materiale.set_shader_parameter(&"mano", k), 1.0, 0.0, 0.35).set_ease(Tween.EASE_IN)
+
+
+func save_state() -> Dictionary:
+	return {"mano": mano_fatta}
+
+
+func load_state(data: Dictionary) -> void:
+	mano_fatta = bool(data.get("mano", false))
+
+
 var _al_buio := false
 
 
@@ -332,6 +374,7 @@ func _applica(fase: GameState.Luci) -> void:
 
 
 func _process(delta: float) -> void:
+	_cerca_mano(delta)
 	_t += delta
 	_secondi += delta
 	var s := int(_secondi) % 86400

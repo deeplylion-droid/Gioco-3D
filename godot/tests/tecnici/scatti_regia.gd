@@ -21,6 +21,9 @@ const SCENE := {
 	"mano": [[20.8, Vector3(42.0, 0, -0.9), Vector3(36.4, 3.4, 0.8)], [22.3, Vector3(42.0, 0, -0.9), Vector3(37.0, 5.2, 0.8)],
 		[22.6, Vector3(42.0, 0, -0.9), Vector3(37.0, 5.2, 0.8)], [24.55, Vector3(36.6, 0, 3.05), Vector3(36.4, -0.6, 0.9)],
 		[24.7, Vector3(42.0, 0, -0.9), Vector3(37.4, 3.2, 0.8)], [26.35, Vector3(42.0, 0, -0.9), Vector3(37.0, 5.2, 0.8)]],
+	"anteprima": [[5.6, POSTO, Vector3(39.4, 1.0, -1.6)], [7.95, Vector3(43.7, 0, -1.5), Vector3(40.0, 0.9, -0.9)],
+		[11.15, POSTO, Vector3(40.4, 0.1, -1.5)], [22.32, Vector3(43.2, 0, -0.6), Vector3(37.4, 4.6, 0.8)], [24.55, Vector3(36.6, 0, 3.05), Vector3(36.4, -0.6, 0.9)]],
+	"porta1": [[22.32, Vector3(49.6, 0, 1.4), Vector3(52.6, 1.3, 1.45)]],
 	"porta": [[20.8, Vector3(49.6, 0, 1.4), Vector3(52.6, 1.3, 1.45)], [22.3, Vector3(49.6, 0, 1.4), Vector3(52.6, 1.3, 1.45)],
 		[22.62, Vector3(49.6, 0, 1.4), Vector3(52.6, 1.3, 1.45)], [24.4, Vector3(49.6, 0, 1.4), Vector3(52.6, 1.3, 1.45)]],
 }
@@ -31,7 +34,7 @@ func _run() -> void:
 	for k in range(3, a.size()):
 		var kv := a[k].split("=")
 		opz[kv[0]] = kv[1]
-	if a[2] == "porta":
+	if a[2].begins_with("porta"):
 		opz["raccordo"] = "1"
 	DirAccess.make_dir_recursive_absolute(a[1])
 	await prepara()
@@ -42,7 +45,7 @@ func _run() -> void:
 	for i in 3:
 		ris._turbina_accesa(i)
 	await _frames(4)
-	if a[2] == "porta":
+	if a[2].begins_with("porta"):
 		(tec.get_node(^"Logica/SalaPompe/Maniglione") as PortaManiglione).apri()
 	ris._risveglio()
 	await _frames(1)

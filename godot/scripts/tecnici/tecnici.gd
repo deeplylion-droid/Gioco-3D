@@ -40,10 +40,14 @@ const TINTE_TURBINE := {"TURBINA_1": Color(1.35, 1.05, 0.25), "TURBINA_2": Color
 
 ## Le insegne attorno alle pompe, il cavedio e la fila degli stivaletti (CuorePompe).
 @export var cuore_della_nave := true
+## I manicotti di vetro sui tubi del raccordo, col rosa che accompagna il giocatore (Vene).
+@export var vene_nel_raccordo := true
 
 @onready var ambienti: Node3D = $Ambienti
 
 var cuore: CuorePompe
+## Qualcosa di pesante sulla griglia del cavedio (PassiSullaGriglia): il momento lo sceglie il regista, o da solo.
+var passi: PassiSullaGriglia
 
 ## Chi carica e tiene il raccordo.
 var raccordo_richiesta: RaccordoARichiesta
@@ -68,6 +72,9 @@ func _ready() -> void:
 		cuore.name = "CuorePompe"
 		add_child(cuore)
 		cuore.costruisci(ambienti.get_node(^"SalaPompe") as Node3D)
+		passi = PassiSullaGriglia.new()
+		passi.name = "PassiSullaGriglia"
+		add_child(passi)
 	_collisioni_mancanti()
 	_chiudi_fessura_onde()
 	_fogli()

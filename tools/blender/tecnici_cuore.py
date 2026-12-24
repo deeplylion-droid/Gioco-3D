@@ -132,8 +132,19 @@ insegna('sole', fs, an, 'vernice_giallo', [(-6.28, .72), (-4.72, .72)], bulbi=eq
 CX, CZ, M, Y0, Y1 = -1.5, 3.1, 1.2, 5.5, 8.4
 S = .08
 ob = []
-ob.append(scatola((CX - M - S, Y0 - .0, CZ - M - S), (CX - M, Y1, CZ + M + S), 'cemento'))
-ob.append(scatola((CX + M, Y0, CZ - M - S), (CX + M + S, Y1, CZ + M + S), 'cemento'))
+# le due pareti corte hanno una bocca alta 2,1 (un cunicolo di servizio, buio): di lì passa chi cammina sulla griglia
+BZ, BH, PF = .55, 2.1, .85
+for lato in (-1, 1):
+    a, b = sorted((CX + lato * M, CX + lato * (M + S)))
+    ob.append(scatola((a, Y0, CZ - M - S), (b, Y1, CZ - BZ), 'cemento'))
+    ob.append(scatola((a, Y0, CZ + BZ), (b, Y1, CZ + M + S), 'cemento'))
+    ob.append(scatola((a, Y0 + BH, CZ - BZ), (b, Y1, CZ + BZ), 'cemento'))
+    c, d = sorted((CX + lato * (M + S), CX + lato * (M + S + PF)))
+    ob.append(scatola((c, Y0 + .302, CZ - BZ - .05), (d, Y0 + .34, CZ + BZ + .05), 'cemento'))      # sopra il solaio
+    ob.append(scatola((c, Y0 + BH, CZ - BZ - .05), (d, Y0 + BH + .05, CZ + BZ + .05), 'cemento'))
+    for z in (-1, 1):
+        e, f = sorted((CZ + z * BZ, CZ + z * (BZ + .05))); ob.append(scatola((c, Y0, e), (d, Y0 + BH, f), 'cemento'))
+    e, f = sorted((d if lato > 0 else c, (d if lato > 0 else c) + lato * .05)); ob.append(scatola((e, Y0, CZ - BZ - .05), (f, Y0 + BH, CZ + BZ + .05), 'cemento'))
 ob.append(scatola((CX - M, Y0, CZ - M - S), (CX + M, Y1, CZ - M), 'cemento'))
 ob.append(scatola((CX - M, Y0, CZ + M), (CX + M, Y1, CZ + M + S), 'cemento'))
 ob.append(scatola((CX - M - S, Y1, CZ - M - S), (CX + M + S, Y1 + .1, CZ + M + S), 'cemento'))
@@ -141,9 +152,9 @@ unisci('CAVEDIO', ob)
 ob = []
 for k in range(8):                              # la scaletta sul lato est
     y = 5.9 + k * .3
-    ob.append(cil((CX + M - .12, y, CZ - .22), (CX + M - .12, y, CZ + .22), .013, 'ferro_arrugginito', 8))
-    for z in (-.22, .22): ob.append(cil((CX + M - .13, y, CZ + z), (CX + M + .01, y, CZ + z), .013, 'ferro_arrugginito', 8))
-for x in (-.62, .5):                            # due tubi che salgono negli angoli
+    ob.append(cil((CX + M - .12, y, CZ - 1.06), (CX + M - .12, y, CZ - .66), .013, 'ferro_arrugginito', 8))
+    for z in (-1.06, -.66): ob.append(cil((CX + M - .13, y, CZ + z), (CX + M + .01, y, CZ + z), .013, 'ferro_arrugginito', 8))
+for x in (-1.0, .95):                            # due tubi che salgono negli angoli
     ob.append(cil((CX - M + .11, Y0 + .06, CZ + x), (CX - M + .11, Y1, CZ + x), .055, 'tubo_ruggine'))
 ob.append(cil((CX, Y1 - .30, CZ), (CX, Y1 - .06, CZ), .30, 'ferro_arrugginito', 28))     # il faro
 ob.append(cil((CX, Y1 - .36, CZ), (CX, Y1 - .30, CZ), .34, 'ferro_arrugginito', 28))
