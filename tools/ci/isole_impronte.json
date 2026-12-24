@@ -10756,7 +10756,7 @@
 ]
 },
 "assets/ambienti_interni/spogliatoi.gltf": {
-"impronta": "073e31ffdd3f5aeb177a47677b4204b1ef03cbc9aeffbb61cc2f66b35460b28c",
+"impronta": "eba02293f6eb5fd402aaa296593fc9ce673adfbdcac5dc74da96c57a83ebd479",
 "casi": [
 {
 "modello": "assets/ambienti_interni/spogliatoi.gltf",
@@ -11598,6 +11598,10 @@
 },
 "assets/fiume_stupore/gambe.glb": {
 "impronta": "df9ad4eac34a7d848c66eb2adb9918bf2035c9c643c9605a2a69d1f336c2f42f",
+"casi": []
+},
+"assets/fiume_stupore/roccia_leggera.glb": {
+"impronta": "d681c1bf55ac698302274133cea9854fac079a26b88b8be437ec5dd23ee51e4a",
 "casi": []
 },
 "assets/infermeria/sala_attesa/pel_coniglio.glb": {
@@ -13641,29 +13645,8 @@
 "casi": []
 },
 "assets/models/dorme/dorme.glb": {
-"impronta": "5bfbf146d687b40b5d88464a0e832acf3002dc88428b00f37ca89833ed06ea0d",
-"casi": [
-{
-"modello": "assets/models/dorme/dorme.glb",
-"pezzo": [
-"dorme/dorme"
-],
-"punto": [
-0.53,
-0.056,
-0.433
-],
-"misure_m": [
-0.117,
-0.066,
-0.076
-],
-"dimensione_m": 0.154,
-"distacco_mm": 11.1,
-"vicino": "dorme/dorme",
-"triangoli": 100
-}
-]
+"impronta": "896a798c03c6223cd1517f3d564bd7460ff3bae57006fd878a5975379905f8cf",
+"casi": []
 },
 "assets/models/mascotte/jilly/insegna.glb": {
 "impronta": "ca005ef2e20961cece90675911df6203754b6f9e63991818fa7b4991c5dad49f",
@@ -14040,6 +14023,332 @@
 },
 "assets/storia_disegni/pastello.glb": {
 "impronta": "620c9b397c28785726666826d3751cf195309108bfacb9fbc113098fc60dfda4",
+"casi": []
+},
+"assets/tecnici/cuore/cuore_pompe.glb": {
+"impronta": "097dd2fbd2e38b0f198c53f768083b4341aaf4f6122eb5dc84a90c0cb98d71ee",
+"casi": [
+{
+"modello": "assets/tecnici/cuore/cuore_pompe.glb",
+"pezzo": [
+"CAVEDIO_ferri/CAVEDIO_ferri"
+],
+"punto": [
+-1.5,
+8.22,
+3.1
+],
+"misure_m": [
+0.68,
+0.36,
+0.68
+],
+"dimensione_m": 1.027,
+"distacco_mm": null,
+"vicino": "",
+"triangoli": 268
+},
+{
+"modello": "assets/tecnici/cuore/cuore_pompe.glb",
+"pezzo": [
+"CAVEDIO_ferri/CAVEDIO_ferri"
+],
+"punto": [
+-0.362,
+5.9,
+2.24
+],
+"misure_m": [
+0.143,
+0.026,
+0.426
+],
+"dimensione_m": 0.45,
+"distacco_mm": 274.0,
+"vicino": "CAVEDIO_ferri/CAVEDIO_ferri",
+"triangoli": 84
+},
+{
+"modello": "assets/tecnici/cuore/cuore_pompe.glb",
+"pezzo": [
+"CAVEDIO_ferri/CAVEDIO_ferri"
+],
+"punto": [
+-0.362,
+6.2,
+2.24
+],
+"misure_m": [
+0.143,
+0.026,
+0.426
+],
+"dimensione_m": 0.45,
+"distacco_mm": 274.0,
+"vicino": "CAVEDIO_ferri/CAVEDIO_ferri",
+"triangoli": 84
+},
+{
+"modello": "assets/tecnici/cuore/cuore_pompe.glb",
+"pezzo": [
+"CAVEDIO_ferri/CAVEDIO_ferri"
+],
+"punto": [
+-0.362,
+6.5,
+2.24
+],
+"misure_m": [
+0.143,
+0.026,
+0.426
+],
+"dimensione_m": 0.45,
+"distacco_mm": 274.0,
+"vicino": "CAVEDIO_ferri/CAVEDIO_ferri",
+"triangoli": 84
+},
+{
+"modello": "assets/tecnici/cuore/cuore_pompe.glb",
+"pezzo": [
+"CAVEDIO_ferri/CAVEDIO_ferri"
+],
+"punto": [
+-0.362,
+6.8,
+2.24
+],
+"misure_m": [
+0.143,
+0.026,
+0.426
+],
+"dimensione_m": 0.45,
+"distacco_mm": 274.0,
+"vicino": "CAVEDIO_ferri/CAVEDIO_ferri",
+"triangoli": 84
+},
+{
+"modello": "assets/tecnici/cuore/cuore_pompe.glb",
+"pezzo": [
+"CAVEDIO_ferri/CAVEDIO_ferri"
+],
+"punto": [
+-0.362,
+7.1,
+2.24
+],
+"misure_m": [
+0.143,
+0.026,
+0.426
+],
+"dimensione_m": 0.45,
+"distacco_mm": 274.0,
+"vicino": "CAVEDIO_ferri/CAVEDIO_ferri",
+"triangoli": 84
+},
+{
+"modello": "assets/tecnici/cuore/cuore_pompe.glb",
+"pezzo": [
+"CAVEDIO_ferri/CAVEDIO_ferri"
+],
+"punto": [
+-0.362,
+7.4,
+2.24
+],
+"misure_m": [
+0.143,
+0.026,
+0.426
+],
+"dimensione_m": 0.45,
+"distacco_mm": 274.0,
+"vicino": "CAVEDIO_ferri/CAVEDIO_ferri",
+"triangoli": 84
+},
+{
+"modello": "assets/tecnici/cuore/cuore_pompe.glb",
+"pezzo": [
+"CAVEDIO_ferri/CAVEDIO_ferri"
+],
+"punto": [
+-0.362,
+7.7,
+2.24
+],
+"misure_m": [
+0.143,
+0.026,
+0.426
+],
+"dimensione_m": 0.45,
+"distacco_mm": 274.0,
+"vicino": "CAVEDIO_ferri/CAVEDIO_ferri",
+"triangoli": 84
+},
+{
+"modello": "assets/tecnici/cuore/cuore_pompe.glb",
+"pezzo": [
+"CAVEDIO_ferri/CAVEDIO_ferri"
+],
+"punto": [
+-0.362,
+8.0,
+2.24
+],
+"misure_m": [
+0.143,
+0.026,
+0.426
+],
+"dimensione_m": 0.45,
+"distacco_mm": 274.0,
+"vicino": "CAVEDIO_ferri/CAVEDIO_ferri",
+"triangoli": 84
+}
+]
+},
+"assets/tecnici/cuore/mano_ombra.glb": {
+"impronta": "cbde49459ba9f83b143121a3f90cfeddd1e6dfaccdb99bea1a73c111847f10c3",
+"casi": []
+},
+"assets/tecnici/cuore/passi_griglia.glb": {
+"impronta": "359b9b2b7d2cb2d0b3ce36c170b103b4f7fb46859d59747940ac7ca9b2662958",
+"casi": []
+},
+"assets/tecnici/cuore/sagoma_giocatore.glb": {
+"impronta": "11e67834f59d9a2c24d13814d4f0f9d6a5bf38125d8f8afe3fe403350f7475b5",
+"casi": []
+},
+"assets/tecnici/cuore/sagome_bambini.glb": {
+"impronta": "90cc70339678cb04ba217e441a67f73822f650ec451c2658ffc7218db4c07ee8",
+"casi": [
+{
+"modello": "assets/tecnici/cuore/sagome_bambini.glb",
+"pezzo": [
+"SAGOMA_verde/SAGOMA_verde"
+],
+"punto": [
+0.0,
+0.552,
+-0.229
+],
+"misure_m": [
+0.078,
+0.102,
+0.125
+],
+"dimensione_m": 0.179,
+"distacco_mm": 11.7,
+"vicino": "SAGOMA_verde/SAGOMA_verde",
+"triangoli": 20
+},
+{
+"modello": "assets/tecnici/cuore/sagome_bambini.glb",
+"pezzo": [
+"SAGOMA_verde/SAGOMA_verde"
+],
+"punto": [
+0.0,
+0.672,
+-0.214
+],
+"misure_m": [
+0.078,
+0.102,
+0.125
+],
+"dimensione_m": 0.179,
+"distacco_mm": 35.7,
+"vicino": "SAGOMA_verde/SAGOMA_verde",
+"triangoli": 20
+},
+{
+"modello": "assets/tecnici/cuore/sagome_bambini.glb",
+"pezzo": [
+"SAGOMA_verde/SAGOMA_verde"
+],
+"punto": [
+0.0,
+0.792,
+-0.199
+],
+"misure_m": [
+0.078,
+0.102,
+0.125
+],
+"dimensione_m": 0.179,
+"distacco_mm": 35.7,
+"vicino": "SAGOMA_verde/SAGOMA_verde",
+"triangoli": 20
+},
+{
+"modello": "assets/tecnici/cuore/sagome_bambini.glb",
+"pezzo": [
+"SAGOMA_viola/SAGOMA_viola"
+],
+"punto": [
+0.118,
+1.04,
+0.46
+],
+"misure_m": [
+0.044,
+0.421,
+0.039
+],
+"dimensione_m": 0.426,
+"distacco_mm": 5.8,
+"vicino": "SAGOMA_viola/SAGOMA_viola",
+"triangoli": 20
+},
+{
+"modello": "assets/tecnici/cuore/sagome_bambini.glb",
+"pezzo": [
+"SAGOMA_viola/SAGOMA_viola"
+],
+"punto": [
+0.41,
+1.065,
+0.347
+],
+"misure_m": [
+0.043,
+0.372,
+0.039
+],
+"dimensione_m": 0.376,
+"distacco_mm": 13.8,
+"vicino": "SAGOMA_viola/SAGOMA_viola",
+"triangoli": 20
+},
+{
+"modello": "assets/tecnici/cuore/sagome_bambini.glb",
+"pezzo": [
+"SAGOMA_viola/SAGOMA_viola"
+],
+"punto": [
+0.513,
+1.09,
+0.075
+],
+"misure_m": [
+0.023,
+0.321,
+0.039
+],
+"dimensione_m": 0.324,
+"distacco_mm": 6.5,
+"vicino": "SAGOMA_viola/SAGOMA_viola",
+"triangoli": 20
+}
+]
+},
+"assets/tecnici/cuore/stivaletto.glb": {
+"impronta": "125e25d4a7a1b3fbaf6f0b67e57e10c4486429d742d9796a7da3925e199aa04c",
 "casi": []
 }
 }
