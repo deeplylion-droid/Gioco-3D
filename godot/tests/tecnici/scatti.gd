@@ -28,6 +28,8 @@ const VISTE := {
 	"onde_meta": [Vector3(9.0, 0, 0.9), Vector3(18.0, 1.4, -1.6)],
 	"monitor": [Vector3(41.45, 0, 1.55), Vector3(41.6, 1.04, 2.95)],
 	"scala": [Vector3(51.6, 0.4, 0.2), Vector3(51.9, 5.4, -4.0)],
+	"vena": [Vector3(49.5, 0, 1.6), Vector3(50.0, 2.15, 0.6)],
+	"vena_scala": [Vector3(51.5, 2.2, -2.4), Vector3(52.25, 6.4, -4.6)],
 	"r1": [Vector3(47.0, 0, 1.4), Vector3(52.0, 1.4, 1.2)],
 }
 const GIRO := [Vector3(2.0, 0, 0.6), Vector3(8.0, 0, 0.8), Vector3(14.0, 0, 0.8), Vector3(19.5, 0, 0.3), Vector3(26.5, 0, 0.0),
@@ -139,6 +141,10 @@ func _run() -> void:
 	for v in lista:
 		p.teleport(tec.global_transform * (v[1] + Vector3(0, 0.02, 0)), 0.0, 0.0)
 		p.look_at_point(tec.global_transform * v[2])
+		if String(v[0]).begins_with("vena"):
+			p.process_mode = Node.PROCESS_MODE_DISABLED
+			p.head.global_position = p.global_position + Vector3(0, 1.6, 0)
+			await _frames(40)
 		await _frames(int(opz["attesa"]))
 		await RenderingServer.frame_post_draw
 		get_viewport().get_texture().get_image().save_jpg(cartella.path_join(v[0] + ".jpg"), 0.93)
