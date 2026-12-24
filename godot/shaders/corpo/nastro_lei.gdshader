@@ -17,14 +17,14 @@ void fragment() {
 	float onda = 0.5 + 0.5 * sin(l * 62.0 - TIME * 6.0 + sin(l * 23.0 + TIME * 1.7) * 1.6);
 	vec2 g = vec2(UV.x * 6.0, l / 0.0074);
 	g.x += 0.5 * step(1.0, mod(g.y, 2.0));
-	float p = 1.0 - smoothstep(0.10, 0.26, length(fract(g) - 0.5));
+	float p = 1.0 - smoothstep(0.04, 0.17, length(fract(g) - 0.5));
 	vec3 n = normalize(NORMAL + (VIEW_MATRIX * vec4(sin(l * 260.0 + TIME * 3.0) * 0.16, sin(l * 190.0 - TIME * 4.0) * 0.16, sin(l * 120.0) * 0.1, 0.0)).xyz);
 	float fr = pow(1.0 - clamp(dot(n, VIEW), 0.0, 1.0), 2.4);
 	NORMAL = n;
-	ALBEDO = vec3(0.10, 0.004, 0.025);
+	ALBEDO = vec3(0.055, 0.002, 0.014);
 	ROUGHNESS = 0.05;
 	SPECULAR = 0.9;
-	EMISSION = rosa * forza * (0.035 + 0.10 * onda + 0.42 * fr + 0.75 * p * (0.35 + 0.65 * onda));
+	EMISSION = rosa * forza * (0.02 + 0.075 * onda + 0.62 * fr + 0.38 * p * onda);
 	// al centro si vede attraverso, al bordo è piena
-	ALPHA = clamp(0.42 + 0.5 * fr + 0.45 * p, 0.0, 1.0);
+	ALPHA = clamp(0.30 + 0.65 * fr + 0.2 * p + 0.12 * onda, 0.0, 1.0);
 }

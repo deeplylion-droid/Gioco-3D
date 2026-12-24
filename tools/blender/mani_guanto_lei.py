@@ -49,7 +49,7 @@ for v in bm.verts:
     c = np.array([0.60, 0.565, 0.49]) * (1 + 0.18 * n); sp = min(1, max(0, 0.35 + 0.9 * fractal(p * (14 / U), 1.0, 2.0, 5) + 0.35 * max(0, s - 0.6))); c = c * (1 - sp) + np.array([0.24, 0.19, 0.17]) * sp
     for i in range(3):
         f = (nocche[i] + nocche[i + 1]) / 2 - asse * 0.008 * U; g = polso + asse * 0.026 * U + (f - polso - asse * (f - polso).dot(asse)) * 0.62; ab = f - g; q = p - dorso * (p - g).dot(dorso); q0 = g; t = max(0, min(1, (q - q0).dot(ab) / ab.length_squared)); d = (q - q0 - ab * t).length / U
-        if h < 0 and d < 0.00185 * (0.4 + 0.6 * math.sin(max(0.03, min(0.97, t)) * math.pi) ** 0.5): c = np.array([0.02, 0.018, 0.02])
+        if h < 0 and d < 0.0036 * (0.4 + 0.6 * math.sin(max(0.03, min(0.97, t)) * math.pi) ** 0.5): c = np.array([0.02, 0.018, 0.02])
     v[col] = (*c, 1.0)
 for v in bm.verts: v.co += v.normal * (0.0030 * U * (0.9 + 0.35 * noise(P0[v] * (60 / U)) + 0.5 * abs(noise(P0[v] * (30 / U)))))
 bmesh.ops.delete(bm, geom=list(set(toglie)), context='VERTS')

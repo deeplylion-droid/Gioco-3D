@@ -122,16 +122,20 @@ func _occhi() -> float:
 	return (_base.affine_inverse() * corpo.global_position).y
 
 
+## Dritto davanti allo sguardo (solo l'imbardata della camera: l'orizzonte non c'entra).
+func _davanti() -> Transform3D:
+	var f := -corpo.global_basis.z
+	return Transform3D(Basis(Vector3.UP, atan2(-f.x, -f.z)), corpo.global_position)
+
+
 ## Il polso davanti alla faccia, il palmo verso di lui: più in basso della bocca, mai in mezzo allo schermo.
 func _difesa() -> Transform3D:
-	var y := _occhi()
-	var o := Vector3(-0.115, y - 0.165, -0.335 + 0.10 * _indietro)
-	return _fuori(_base * Transform3D(Corpo.base_mano(Vector3(0.22, 1.0, -0.22 + 0.25 * _indietro), Vector3(-0.18, 0.12, 1.0)), o))
+	var o := Vector3(-0.135, -0.205, -0.335 + 0.10 * _indietro)
+	return _fuori(_davanti() * Transform3D(Corpo.base_mano(Vector3(0.24, 1.0, -0.06 + 0.22 * _indietro), Vector3(-0.22, 0.05, 1.0)), o))
 
 
 func _difesa_destra() -> Transform3D:
-	var y := _occhi()
-	return _fuori(_base * Transform3D(Corpo.base_mano(Vector3(-0.30, 1.0, -0.40), Vector3(0.45, 0.1, 1.0)), Vector3(0.165, y - 0.235, -0.30 + 0.09 * _indietro)))
+	return _fuori(_davanti() * Transform3D(Corpo.base_mano(Vector3(-0.30, 1.0, -0.22), Vector3(0.45, 0.05, 1.0)), Vector3(0.185, -0.255, -0.31 + 0.09 * _indietro)))
 
 
 ## Mai dentro la pelle di lui: se palmo o dita sono a meno di 3 cm la mano arretra verso la camera.

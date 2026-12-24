@@ -65,6 +65,7 @@ func _run() -> void:
 	await _da_terra()
 	await _maniglione()
 	await _muro()
+	await _scala()
 	print("test_gesti: ", _ok, " ok, ", _ko, " ko")
 	get_tree().quit(1 if _ko else 0)
 
@@ -200,3 +201,38 @@ func _muro() -> void:
 	Input.action_release(&"crouch")
 	_check(appoggi >= 1, "la mano si appoggia al muro (%d)" % appoggi)
 	_check(peggio > -0.006, "e le dita non ci entrano (%.1f mm)" % (peggio * 1000.0))
+
+
+## Sulla scala: le mani stanno sui pioli (il palmo entro 1 cm), una tiene sempre, mai tutte e due sullo stesso.
+func _scala() -> void:
+	var l := Ladder.new()
+	l.height = 5.0
+	stanza.add_child(l)
+	l.position = Vector3(-10, 0, 0)
+	await _passi(3)
+	p.teleport(Vector3(-10, 0, 0.75), 0.0, 0.0)
+	await _passi(3)
+	Input.action_press(&"move_forward")
+	var prese := {}
+	var peggio := 0.0
+	var tiene := true
+	for i in 90:
+		await get_tree().process_frame
+		if not p.is_on_ladder():
+			continue
+		var s: ManiScala = c.scala
+		prese[s._piolo.duplicate()] = true
+		if s._piolo[0] == s._piolo[1] and s._piolo[0] >= 0:
+			tiene = false
+		if prese.size() > 3 and c.mano(0).quanto < 0.85 and c.mano(1).quanto < 0.85:
+			tiene = false
+		for lato in 2:
+			if c.mano(lato).quanto >= 1.0 and s._piolo[lato] >= 0:
+				var q := c.global_transform * (c.braccia[lato].polso * Vector3(0.0, -0.030, -0.086))
+				var piolo := l.global_transform * Vector3(0.0, s._quota(s._piolo[lato]), ManiScala.Z_PIOLO)
+				peggio = maxf(peggio, Vector2(q.y - piolo.y, q.z - piolo.z).length())
+	Input.action_release(&"move_forward")
+	_check(prese.size() >= 4, "le mani salgono (%d prese)" % prese.size())
+	_check(tiene, "una mano tiene sempre")
+	_check(peggio < 0.01, "stanno sui pioli (%.1f mm)" % (peggio * 1000.0))
+	_check(c.stato_lancia == Corpo.Lancia.APPESA, "e la lancia è appesa")

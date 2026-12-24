@@ -132,6 +132,18 @@ jobs:
         if: steps.progetto.outputs.presente == 'si'
         run: godot --headless --path godot --fixed-fps 60 --script res://tests/run.gd -- res://tests/test_mechanics.gd
 
+      - name: Test delle mani (braccia, lancia, segno, pose)
+        if: steps.progetto.outputs.presente == 'si'
+        run: godot --headless --path godot --fixed-fps 60 --script res://tests/run.gd -- res://tests/test_mani.gd
+
+      - name: Test dei gesti (contatto, scala, muro, foto)
+        if: steps.progetto.outputs.presente == 'si'
+        run: godot --headless --path godot --fixed-fps 60 --script res://tests/run.gd -- res://tests/test_gesti.gd
+
+      - name: Test della camera ferma (l'orizzonte non si muove da solo)
+        if: steps.progetto.outputs.presente == 'si'
+        run: godot --headless --path godot --fixed-fps 60 --script res://tests/run.gd -- res://tests/test_camera_ferma.gd
+
       - name: Test dell'esportazione (i file esclusi dal pacchetto non servono al gioco)
         if: steps.progetto.outputs.presente == 'si'
         run: godot --headless --path godot --script res://tests/run.gd -- res://tests/test_esportazione.gd

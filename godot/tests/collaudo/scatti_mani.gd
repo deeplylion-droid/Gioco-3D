@@ -147,6 +147,69 @@ func _run() -> void:
 				await _scatto(nome)
 				p.camera.make_current()
 				q3.queue_free()
+			"foto":
+				GestiMani.forza_nei_test = true
+				p.teleport(Vector3(0.0, 0.0, 1.0), 0.0, -0.05)
+				var f := (load("res://scenes/props/polaroid.tscn") as PackedScene).instantiate() as Node3D
+				f.set(&"snap_to_surface", false)
+				f.set(&"photo", int(v[1]) if v.size() > 1 else 3)
+				f.set(&"ferma", true)
+				get_tree().current_scene.add_child(f)
+				f.global_position = Vector3(0.0, 0.8, 0.3)
+				await _frames(6)
+				FotoInMano.comincia(c, f)
+				f.visible = false
+				await _frames(60)
+				await _scatto(nome)
+				for q4 in c.get_children():
+					if q4 is FotoInMano:
+						q4.free()
+				await _frames(40)
+			"muro":
+				c._fermo = 9.0
+				p.teleport(Vector3(-0.92, 0.0, 3.0), 0.0, -0.12)
+				Input.action_press("crouch")
+				Input.action_press("move_forward")
+				for q5 in 60:
+					await _frames(2)
+					if c.strada._attaccata and c.mano(0).quanto >= 1.0:
+						break
+				await _scatto(nome)
+				await _frames(40)
+				await _scatto(nome + "_dopo")
+				Input.action_release("move_forward")
+				Input.action_release("crouch")
+				await _frames(40)
+			"scala":
+				var l := Ladder.new()
+				l.height = 2.6
+				get_tree().current_scene.add_child(l)
+				l.global_position = Vector3(0.0, 0.0, -3.25)
+				p.teleport(Vector3(0.0, 0.0, -2.5), 0.0, 0.0)
+				await _frames(8)
+				Input.action_press("move_forward")
+				await _frames(26)
+				await _scatto(nome)
+				Input.action_release("move_forward")
+				await _frames(10)
+				await _scatto(nome + "_ferma")
+				p.teleport(Vector3(0.0, 0.0, 2.0), 0.0, 0.0)
+				l.queue_free()
+				await _frames(20)
+			"presa":
+				c.prese.comincia(StringName(v[1]))
+				await _frames(34)
+				await _scatto(nome)
+				c.prese.tipo = &""
+				c.paura = 0.0
+				for lt in 2:
+					c.mano(lt).a_casa_subito()
+				await _frames(10)
+			"riporta":
+				c.prese.ti_riporta()
+				await _frames(50)
+				await _scatto(nome)
+				await _frames(130)
 			"ferma":
 				c.lancia(Corpo.Lancia.AUTO)
 				await _frames(100)

@@ -188,6 +188,9 @@ func _fai(o: Interactable, punto: Vector3, n: Vector3) -> void:
 			return
 		if cass and cass.aperto:
 			_tira_cassetto(cass, g, dita_dir, arretra)
+	if o is PackPickup or tipo == &"zaino":
+		_zaino(g)
+		return
 	var dopo := float(dati[1]) / k
 	if _in_mano:
 		# se la porta via: verso di sé e giù
@@ -207,6 +210,34 @@ func _fai(o: Interactable, punto: Vector3, n: Vector3) -> void:
 		await get_tree().create_timer(dopo, false).timeout
 	if id == _id and in_corso:
 		_chiudi(0.40 / k)
+
+
+## Lo zaino addosso: la sinistra infila lo spallaccio, il peso arriva (la vista scende di 5 cm e torna), la fibbia, e due
+## strette a vuoto al grilletto. I comandi ci sono sempre.
+func _zaino(g: GuidaMano) -> void:
+	var id := _id
+	if _in_mano:
+		_in_mano.queue_free()
+		_in_mano = null
+	corpo.camera_corpo.china = 0.0
+	g.vai(Transform3D(Corpo.base_mano(Vector3(0.10, 0.85, 0.50), Vector3(-0.9, 0.2, -0.2)), Vector3(-0.155, -0.20, -0.215)), &"uncino", 0.45, true, Vector3(0.0, -0.03, -0.06))
+	await g.arrivata
+	corpo.suona(&"zaino_spallaccio", null, -4.0)
+	corpo.camera_corpo.china = 0.05
+	corpo._onda.colpo(Vector3(0.4, 0.0, 1.0))
+	await get_tree().create_timer(0.22, false).timeout
+	corpo.camera_corpo.china = 0.0
+	await get_tree().create_timer(0.35, false).timeout
+	corpo.suona(&"zaino_fibbia", null, -4.0)
+	if id == _id:
+		_chiudi(0.5)
+	corpo.lancia(Corpo.Lancia.RIPOSO)
+	await get_tree().create_timer(0.75, false).timeout
+	corpo.stringi_grilletto()
+	await get_tree().create_timer(0.27, false).timeout
+	corpo.stringi_grilletto()
+	await get_tree().create_timer(0.8, false).timeout
+	corpo.lancia(Corpo.Lancia.AUTO)
 
 
 func _chiudi(durata: float) -> void:

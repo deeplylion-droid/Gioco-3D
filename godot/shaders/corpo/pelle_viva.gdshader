@@ -43,7 +43,7 @@ void fragment() {
 	float alone = textureLod(tex_segno, UV, 5.0).r * 0.55 + textureLod(tex_segno, UV, 6.5).r * 0.5;
 	float onda = segno_fronte < 0.0 ? 1.0 : 0.35 + 1.1 * exp(-pow((s.g - segno_fronte) / 0.13, 2.0));
 	float f = segno_forza * onda;
-	vec3 e = segno_colore * f * (s.r * 0.80 + alone * 0.40);
+	vec3 e = segno_colore * f * (s.r * 1.05 + alone * 0.46);
 	// il cuore dei puntini schiarisce appena quando è forte
 	e += vec3(0.10, 0.05, 0.07) * s.r * max(f - 0.7, 0.0);
 	// carne in controluce: le ossa restano scure, i puntini si leggono come ombre rosa

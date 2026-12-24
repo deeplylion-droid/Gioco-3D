@@ -48,6 +48,7 @@ var pack: WaterPack
 var gesti: GestiMani
 var strada: ManiStrada
 var prese: PreseMani
+var scala: ManiScala
 var ombra: CorpoOmbra
 var camera_corpo: CameraCorpo
 var braccia: Array[BraccioMano] = []
@@ -107,6 +108,9 @@ func _ready() -> void:
 	strada = ManiStrada.new(self)
 	strada.name = "Strada"
 	add_child(strada)
+	scala = ManiScala.new(self)
+	scala.name = "Scala"
+	add_child(scala)
 	prese = PreseMani.new(self)
 	prese.name = "Prese"
 	add_child(prese)
@@ -332,7 +336,8 @@ func _process(dt: float) -> void:
 	if not attivo:
 		visible = false
 		return
-	visible = true
+	# (nei filmati con un'altra camera le braccia non restano appese nell'aria)
+	visible = _camera != null or player == null or player.camera.current
 	dt = minf(dt, 0.1)
 	_misura_moto(dt)
 	_fiato = fmod(_fiato + dt * lerpf(0.25, 0.55, paura), 1.0)
@@ -343,6 +348,7 @@ func _process(dt: float) -> void:
 		g.passo(dt)
 	for b in braccia:
 		b.tremito = paura * 0.8
+		b.grilletto = maxf(grilletto, pack.flow if pack and pack.is_spraying else 0.0) if b == braccia[DESTRA] and guide[DESTRA].libera() else 0.0
 		b.passo(dt)
 	_segno(dt)
 	for m in materiali:
@@ -516,6 +522,17 @@ func _ozia(dt: float) -> void:
 	if _ozio_fase > 5.6:
 		_ozio_fase = -1.0
 		_ozio = -20.0
+
+
+## Le strette a vuoto del grilletto (*tk tk*): 0-1, si somma all'indice della posa «lancia».
+var grilletto := 0.0
+
+
+func stringi_grilletto() -> void:
+	var tw := create_tween()
+	tw.tween_property(self, ^"grilletto", 1.0, 0.07)
+	tw.tween_property(self, ^"grilletto", 0.0, 0.13)
+	suona(&"grilletto_vuoto", null, -6.0)
 
 
 func guarda_polso() -> void:

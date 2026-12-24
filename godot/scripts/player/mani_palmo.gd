@@ -198,7 +198,7 @@ func comincia() -> void:
 	_corpo.segno_vai(0.02, 0.3)
 	_luce = OmniLight3D.new()
 	_luce.name = "LuceDiLa"
-	_luce.light_color = Color(1.0, 0.27, 0.47)
+	_luce.light_color = Color(1.0, 0.46, 0.60)
 	_luce.omni_range = 1.5
 	_luce.omni_attenuation = 1.2
 	_luce.light_energy = 0.0
@@ -254,7 +254,7 @@ func _scena(dt: float, p: Player) -> void:
 			_scrivi_mani()
 	# niente. Poi il segno si accende, dal polso alle dita, e la sua luce passa il vetro
 	if _ora("segno", 1.2):
-		_corpo.segno_vai(0.95, 0.7)
+		_corpo.segno_vai(1.15, 0.7)
 		_corpo.segno_batti()
 	if _ora("secondo", 2.1) or _ora("terzo", 3.5) or _ora("quarto", 5.2):
 		_corpo.segno_batti()
@@ -275,7 +275,7 @@ func _scena(dt: float, p: Player) -> void:
 				_dita.disteso[f2 + 1] = maxf(smoothstep(1.5, 2.4, t) * 0.55, smoothstep(2.55 + 0.45 * f2, 2.80 + 0.45 * f2, t))
 		_dita.normale = global_basis.z.normalized()
 		_dita.su = (global_basis * _su).normalized()
-		_dita.centro = global_transform * (_punto + _su * 0.045 + Vector3(0.0, 0.0, -0.032))
+		_dita.centro = global_transform * (_punto + _su * 0.004 + _su.cross(Vector3.BACK) * 0.052 + Vector3(0.0, 0.0, -0.032))
 		for q in TOC:
 			var dito: int = TOC[q]
 			var x: float = t - float(q)
