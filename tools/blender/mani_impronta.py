@@ -23,3 +23,4 @@ A *= np.clip(.74 + .30 * macchie + .16 * fine, 0, 1)
 for x, y, l in ((.004, -.030, .034), (-.020, -.012, .022)):
     d = np.abs(P[..., 0] - x - .0008 * np.sin(P[..., 1] * 300)) - .0011; A = np.maximum(A, s(d, .0004) * (P[..., 1] < y) * np.clip((P[..., 1] - y + l) / l, 0, 1) * .7)
 cv2.imwrite(sys.argv[2], np.dstack([np.full((W, W, 3), 255, np.uint8), (np.clip(A, 0, 1) * 255).astype(np.uint8)]), [9, 9])
+cv2.imwrite(sys.argv[2].replace('.png', '_luce.png'), np.repeat((np.clip(A, 0, 1) * 255).astype(np.uint8)[..., None], 3, 2), [9, 9])

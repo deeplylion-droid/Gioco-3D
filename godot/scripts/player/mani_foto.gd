@@ -104,7 +104,8 @@ func _process(dt: float) -> void:
 			_via = true
 			_t = 0.0
 	# la mano: le dita dietro la foto, il pollice davanti, sull'angolo in basso a sinistra
-	var presa := Transform3D(transform.basis * Corpo.base_mano(Vector3(0.52, 0.0, -0.85), Vector3(-0.05, -1.0, 0.0)), transform * Vector3(-0.088, -0.0165, 0.118))
+	var b := PoseMani.base_oggetto(&"foto")
+	var presa := (transform * b).orthonormalized()
 	corpo.mano(Corpo.SINISTRA).vai(presa, &"foto", 0.0, true)
 
 

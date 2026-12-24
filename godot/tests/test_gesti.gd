@@ -199,7 +199,7 @@ func _muro() -> void:
 				peggio = minf(peggio, (c.global_transform * c.braccia[Corpo.SINISTRA].punta(k)).x - 9.5)
 	Input.action_release(&"move_forward")
 	Input.action_release(&"crouch")
-	_check(appoggi >= 1, "la mano si appoggia al muro (%d)" % appoggi)
+	_check(appoggi >= 1 and appoggi <= 4, "la mano si appoggia al muro, e non saltella (%d volte in 4,3 s)" % appoggi)
 	_check(peggio > -0.006, "e le dita non ci entrano (%.1f mm)" % (peggio * 1000.0))
 
 

@@ -167,18 +167,28 @@ func _run() -> void:
 				await _frames(40)
 			"muro":
 				c._fermo = 9.0
-				p.teleport(Vector3(-0.92, 0.0, 3.0), 0.0, -0.12)
+				p.teleport(Vector3(-0.94, 0.0, 3.6), 0.0, -0.12)
 				Input.action_press("crouch")
 				Input.action_press("move_forward")
-				for q5 in 60:
-					await _frames(2)
+				for q5 in 26:
+					await get_tree().process_frame
+					await get_tree().process_frame
+					if c.strada._attaccata and c.mano(0).quanto >= 1.0:
+						break
 					if c.strada._attaccata and c.mano(0).quanto >= 1.0:
 						break
 				await _scatto(nome)
-				await _frames(40)
-				await _scatto(nome + "_dopo")
+				c.bagnato = 1.0
+				c.segno_vai(0.5, 0.1)
+				await _frames(20)
+				c.strada._impronta()
 				Input.action_release("move_forward")
 				Input.action_release("crouch")
+				c.strada._stacca(0.3)
+				p.teleport(p.global_position + Vector3(0.5, 0, 0.5), 0.5, -0.45)
+				await _frames(20)
+				await _scatto(nome + "_impronta")
+				c.segno_riposo()
 				await _frames(40)
 			"scala":
 				var l := Ladder.new()

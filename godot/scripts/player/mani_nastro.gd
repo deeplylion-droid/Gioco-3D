@@ -109,7 +109,7 @@ func _disegna() -> void:
 		if prima.size() > 0:
 			var passo := p[i].distance_to(p[i - 1])
 			for j in LATI:
-				for q in [[0, j], [0, j + 1], [1, j], [1, j], [0, j + 1], [1, j + 1]]:
+				for q in [[0, j], [1, j], [0, j + 1], [1, j], [1, j + 1], [0, j + 1]]:
 					var nuovo: bool = q[0] == 1
 					_im.surface_set_normal(norm[q[1]] if nuovo else prima_n[q[1]])
 					_im.surface_set_uv(Vector2(float(q[1]) / LATI, lungo + (passo if nuovo else 0.0)))

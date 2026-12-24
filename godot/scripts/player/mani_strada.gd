@@ -15,6 +15,9 @@ const STRISCIA := 0.45
 const ASCIUGA := 45.0
 const MASSIME := 12
 const TEX := "res://assets/models/corpo/impronta.png"
+const TEX_LUCE := "res://assets/models/corpo/impronta_luce.png"
+## Di quanto la mano sta davanti agli occhi (m): così si vede entrare dal bordo sinistro.
+const DAVANTI := 0.74
 
 var corpo: Corpo
 var _attaccata := false
@@ -26,6 +29,7 @@ var _prossima := 0
 var _sott_acqua := false
 var _altra := false
 var _camminato := 0.0
+var _strisciata := 0.0
 
 
 func _init(c: Corpo = null) -> void:
@@ -85,19 +89,31 @@ func _muro(p: Player, dt: float) -> void:
 		var d := _punto - occhi
 		var avanti := p.get_aim_basis() * Vector3.FORWARD
 		var lungo := Vector3(d.x, 0.0, d.z).dot(Vector3(avanti.x, 0.0, avanti.z).normalized())
-		if not puo or Vector3(d.x, 0, d.z).length() > PORTATA + 0.22 or v < 0.1 and _camminato > 6.0:
+		if not puo or Vector3(d.x, 0, d.z).length() > 1.16 or v < 0.1 and _camminato > 6.0:
 			_stacca(0.45)
-		elif lungo < 0.52 - STRISCIA:
+		elif v > 0.7:
+			# il muro scorre sotto le dita: la mano resta con te e striscia
+			var prima := _punto
+			if _cerca(p, DAVANTI - 0.05):
+				_punto = prima.lerp(_punto, 1.0 - exp(-14.0 * dt)) + (p.velocity - _n * p.velocity.dot(_n)) * dt * exp(-14.0 * dt)
+				_strisciata += v * dt
+				if _strisciata > 1.6:
+					_strisciata = 0.0
+					_impronta()
+			else:
+				_punto = prima
+				_stacca(0.4)
+		elif lungo < DAVANTI - STRISCIA:
 			# il passo della mano: si stacca, si riposa più avanti
 			_impronta()
-			if not _cerca(p, 0.52):
+			if not _cerca(p, DAVANTI):
 				_stacca(0.4)
 			else:
 				_posa(0.30)
 		_camminato = _camminato + dt if v < 0.1 else 0.0
 		return
 	# (solo se si cammina piano davvero, o se ci si ferma accanto al muro col buio addosso)
-	if puo and _pausa <= 0.0 and g.libera() and v > 0.25 and _cerca(p, 0.52):
+	if puo and _pausa <= 0.0 and g.libera() and v > 0.25 and _cerca(p, DAVANTI):
 		_attaccata = true
 		_camminato = 0.0
 		_posa(0.42)
@@ -111,8 +127,8 @@ func _cerca(p: Player, davanti: float) -> bool:
 	var da := p.get_eye_position() + Vector3.DOWN * 0.34
 	var primo := Vector3.ZERO
 	for q in [davanti, davanti + 0.16, davanti - 0.12]:
-		var verso := y * Vector3(-PORTATA, 0.0, -float(q))
-		var r := PhysicsRayQueryParameters3D.create(da, da + verso.normalized() * (verso.length() + 0.05), Layers.WORLD, [p.get_rid()])
+		var verso := y * Vector3(-PORTATA, 0.0, 0.0)
+		var r := PhysicsRayQueryParameters3D.create(da + y * Vector3(0.0, 0.0, -float(q)), da + y * Vector3(0.0, 0.0, -float(q)) + verso, Layers.WORLD, [p.get_rid()])
 		var h := spazio.intersect_ray(r)
 		if h.is_empty() or absf((h.normal as Vector3).y) > 0.2 or (y.x).dot(h.normal) < 0.55:
 			return false
@@ -122,7 +138,7 @@ func _cerca(p: Player, davanti: float) -> bool:
 		elif absf((h.position - primo).dot(_n)) > 0.025 or (h.normal as Vector3).dot(_n) < 0.97:
 			return false      # uno spigolo, una tubatura: la mano non ci sta
 	var occhi := p.get_eye_position()
-	if Vector2(primo.x - occhi.x, primo.z - occhi.z).length() > PORTATA + 0.1:
+	if Vector2(primo.x - occhi.x, primo.z - occhi.z).length() > 1.02:
 		return false
 	_punto = primo
 	return true
@@ -133,8 +149,9 @@ func _posa(durata: float) -> void:
 	var avanti := Basis(Vector3.UP, p.yaw) * Vector3.FORWARD
 	avanti = (avanti - _n * avanti.dot(_n)).normalized()
 	var dita := (avanti * 0.80 + Vector3.UP * 0.60).normalized()
-	var t := Transform3D(Corpo.base_mano(dita, _n), _punto + _n * 0.0245 - dita * 0.075)
-	corpo.mano(Corpo.SINISTRA).vai(t, &"appoggio", durata, false, _n * 0.0 + Vector3(0.05, 0.02, 0.02))
+	var dove := func() -> Transform3D:
+		return Transform3D(Corpo.base_mano(dita, _n), _punto + _n * 0.0242 - dita * 0.075)
+	corpo.mano(Corpo.SINISTRA).vai(dove, &"appoggio", durata, false, Vector3(0.05, 0.02, 0.02))
 	corpo.mano(Corpo.SINISTRA).occupa_davanti = false
 	_suono.call_deferred(durata)
 
@@ -188,7 +205,7 @@ func _impronta() -> void:
 	var rosa := corpo.segno_forza()
 	if rosa > 0.12:
 		# col segno sveglio, per sei secondi, sono rosa
-		d.texture_emission = load(TEX)
+		d.texture_emission = load(TEX_LUCE)
 		d.emission_energy = 0.9
 		d.modulate = Color(1.0, 0.10, 0.34, acqua)
 		var tw := d.create_tween()
