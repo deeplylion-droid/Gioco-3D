@@ -25,7 +25,7 @@ static func costruisci(albero: SceneTree, con_mare := false) -> SalaSottomarino:
 		var m := c.get_method()
 		if m == &"_pezzo" and float(c.get_bound_arguments()[1]) < 520.0:
 			continue
-		if m in tieni or m == &"_pezzo" or (con_mare and (m == &"_mare_fuori" or c.get_object() is MareFuori)) or c.get_object() is SottomarinoArrediA2 \
+		if m in tieni or m == &"_pezzo" or (con_mare and (m == &"_mare_fuori" or c.get_object() is MareFuori or c.get_object() is MareEntra)) or c.get_object() is SottomarinoArrediA2 \
 				or (c.is_custom() and m == &"") or m == &"<anonymous lambda>":
 			c.call()
 	sala.costruita = true

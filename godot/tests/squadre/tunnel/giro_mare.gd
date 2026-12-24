@@ -84,6 +84,24 @@ func _run() -> void:
 	Nave.ferma(float(o.get("tempo", "7")))
 	if sala.mare:
 		sala.mare.cose_affondano = false
+	if o.has("ancora"):            # ancora=-7.4 (m verso il quarto ramo) | colpo | entra,4 (secondi da quando entra il mare)
+		var q := String(o["ancora"]).split(",")
+		var e := sala.entra
+		sala.attivo = true
+		sala._s_bersaglio = 505.0
+		e._process(0.01)
+		if q[0] == "colpo":
+			e._ang = asin(-14.0 / MareEntra.FUNE)
+			e._ancora.rotation.z = e._ang
+			e._stella.visible = true
+			(e._stella.material_override as ShaderMaterial).set_shader_parameter(&"apre", 1.0)
+		elif q[0] == "entra":
+			e._rompi()
+			for k in int(float(q[1]) * 30.0):
+				e._process(1.0 / 30.0)
+		else:
+			e._ancora.rotation.z = asin(float(q[0]) / MareEntra.FUNE)
+		e.set_process(false)
 	if o.has("cosa"):              # cosa=sdraio,48,-1,2.2,14,10: nome, s, lato, metri fuori, da che altezza, secondi
 		var c := String(o["cosa"]).split(",")
 		sala.mare.set_process(true)
@@ -106,11 +124,14 @@ func _run() -> void:
 				await RenderingServer.frame_post_draw
 				var file := "%s_%s%s%s" % [nome, st, "" if pr == "alto" else "_" + pr, "_ieri" if o.get("modo", "") == "ieri" else ""]
 				get_viewport().get_texture().get_image().save_jpg(cartella.path_join(file + ".jpg"), 0.93)
-				print("salvato ", file, " ", Time.get_ticks_msec())
+				print("salvato ", file, " ", Time.get_ticks_msec(), "  disegni ", RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_DRAW_CALLS_IN_FRAME),
+						"  triangoli ", RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_PRIMITIVES_IN_FRAME),
+						"  texture MB ", RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TEXTURE_MEM_USED) / 1048576,
+						"  buffer MB ", RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_BUFFER_MEM_USED) / 1048576)
 				n += 1
 			_lampo(0.0)
 	print("SCATTI: finito, %d" % n)
-	get_tree().quit()
+	OS.kill(OS.get_process_id())
 
 
 var _lampo_ora := 0.0
@@ -158,7 +179,7 @@ func _scena(quale: String, tempi: PackedFloat64Array, passo: float, cartella: St
 		get_viewport().get_texture().get_image().save_jpg(cartella.path_join(f + ".jpg"), 0.93)
 		print("salvato ", f, " fase ", sala.scene.fase, " s ", snappedf(s, 0.1))
 	print("SCATTI: finito")
-	get_tree().quit()
+	OS.kill(OS.get_process_id())       # (all'uscita normale Godot resta fermo un minuto e mezzo col blocco in mano)
 
 
 func _lampo(v: float) -> void:
@@ -174,6 +195,7 @@ func _vai(v: Array) -> void:
 	var q := sala._al(sala.punto(v[3]), sala.destra(v[3]), Vector2(v[4], sala.piano + float(v[5])))
 	cam.fov = v[6]
 	cam.look_at_from_position(p, q)
+	sala._s_bersaglio = v[0]
 	giocatore.global_position = p - Vector3(0, 1.6, 0)
 
 
@@ -224,7 +246,7 @@ func _costruisci_attorno(nomi: Array) -> void:
 		var c: Callable = sala._coda.pop_front()
 		var m := c.get_method()
 		var a := c.get_bound_arguments()
-		if c.get_object() is MareFuori or m in tieni:
+		if c.get_object() is MareFuori or c.get_object() is MareEntra or m in tieni:
 			if m == &"_pezzo" and not vicino.call(a[0], a[1]):
 				continue
 			if m in [&"_lampada_gabbia", &"_oblo"] and not vicino.call(a[1], a[1]):

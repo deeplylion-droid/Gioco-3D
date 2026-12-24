@@ -3,6 +3,8 @@ shader_type spatial;
 render_mode blend_premul_alpha, depth_draw_never, cull_disabled, fog_disabled, shadows_disabled, specular_schlick_ggx, ambient_light_disabled;
 #include "mare_comune.gdshaderinc"
 uniform float piede = -29.2;
+/** il vetro rotto: centro nel mondo e raggio (0: intero) */
+uniform vec4 buco = vec4(0.0);
 varying vec3 wp;
 varying vec3 wn;
 void vertex() {
@@ -10,6 +12,12 @@ void vertex() {
 	wn = NORMAL;
 }
 void fragment() {
+	if (buco.w > 0.0) {
+		vec3 q = wp - buco.xyz;
+		float an = atan(q.y, q.z);
+		float r = buco.w * (0.80 + 0.28 * nave_hash(vec2(floor(an * 3.2), 2.0)) - 0.10 * abs(fract(an * 3.2) - 0.5));
+		if (length(q) < r) discard;
+	}
 	vec3 v = CAMERA_POSITION_WORLD - wp;
 	float dist = length(v);
 	float cs = clamp(abs(dot(normalize(wn), v / dist)), 0.0, 1.0);

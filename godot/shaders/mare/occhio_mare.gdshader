@@ -71,15 +71,15 @@ void fragment() {
 	float f2 = fibre(a + 0.05, rr * 0.8, 29.0, 7.0);
 	float f = pow(f1 * 0.55 + f2 * 0.45, 1.6) * 2.2;
 	vec3 chiaro = vec3(0.95, 0.20, 0.34);
-	vec3 scuro = vec3(0.30, 0.015, 0.10);
+	vec3 scuro = vec3(0.52, 0.03, 0.16);
 	vec3 iride = mix(chiaro, scuro, smoothstep(0.02, 0.70, rr)) * (0.10 + 1.05 * f * f);
 	// le cripte: buchi scuri fra le fibre, in fondo
 	float cripte = smoothstep(0.62, 0.30, nave_rumore(vec2(cos(a), sin(a)) * 9.0 + rr * 3.0));
-	iride *= 1.0 - 0.75 * cripte * smoothstep(0.15, 0.5, rr);
+	iride *= 1.0 - 0.6 * cripte * smoothstep(0.15, 0.5, rr);
 	iride += vec3(1.0, 0.34, 0.40) * exp(-rr * 16.0) * 0.40 * (0.35 + f1);
 	float corona = smoothstep(0.03, 0.0, abs(rr - 0.27 - 0.09 * (f1 - 0.5)));
 	iride += vec3(0.80, 0.16, 0.26) * corona * 0.16;
-	iride *= mix(1.0, 0.12, smoothstep(0.80, 1.0, rr));
+	iride *= mix(1.0, 0.10, smoothstep(0.88, 1.0, rr));
 	bulbo = mix(iride, bulbo, smoothstep(lim - 0.02, lim + 0.05, r));
 	float orlo = pupilla * (1.0 + 0.035 * (nave_rumore(vec2(cos(a), sin(a)) * 5.0 + 3.0) - 0.5));
 	bulbo = mix(vec3(0.0012, 0.0006, 0.0014), bulbo, smoothstep(orlo - 0.012, orlo + 0.022, r));

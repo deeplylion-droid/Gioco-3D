@@ -317,7 +317,7 @@ func _scena_occhio() -> void:
 	var parte := qui + fuori * 7.0 + lato * 15.0 + Vector3.UP * -4.5
 	lt.fuori(Transform3D(Basis.looking_at(posto - parte, Vector3.UP, true), parte), &"nuota")
 	lt._canta(false)
-	lt.quanta_luce(0.16)             # (in controluce: davanti all'occhio è una sagoma, resta accesa la campana)
+	lt.quanta_luce(0.06)             # (in controluce: davanti all'occhio è una sagoma, resta accesa la campana)
 	var tw := create_tween()
 	tw.tween_method(func(k: float) -> void:
 		posto = _fra_te_e_quello()
@@ -337,7 +337,7 @@ func _scena_occhio() -> void:
 		return
 	lt.clip(&"in_mezzo", 0.3)
 	occhio.guarda(posto + Vector3.UP * 4.0, 0.6)
-	occhio.stringi(0.30, 0.8)
+	occhio.stringi(0.23, 0.8)
 	await _dorme(2.5)
 	if not _viva():
 		return
@@ -382,10 +382,10 @@ var _scudo := false
 
 ## Il posto di lei: sulla linea fra i tuoi occhi e l'iride (non la pupilla: sul nero le braccia sparirebbero).
 func _fra_te_e_quello() -> Vector3:
-	var e := occhio.global_position + occhio.global_basis.x * 5.9 - Vector3.UP * 0.6
+	var e := occhio.global_position + occhio.global_basis.x * 5.3
 	var o := _occhi()
 	var v := (e - o).normalized()
-	return o + v * MEZZO_LONTANO - Vector3.UP * 2.75
+	return o + v * MEZZO_LONTANO - Vector3.UP * 3.05
 
 
 func _tieni_in_mezzo(delta: float) -> void:
@@ -397,6 +397,9 @@ func _tieni_in_mezzo(delta: float) -> void:
 
 
 func _occhi() -> Vector3:
+	var cam := get_viewport().get_camera_3d()
+	if cam:
+		return cam.global_position
 	var p := _pg()
 	return p.get_eye_position() if p else sala._al(sala.punto(OCCHIO_DOVE), sala.destra(OCCHIO_DOVE), Vector2(-7.0, sala.piano + 1.0))
 

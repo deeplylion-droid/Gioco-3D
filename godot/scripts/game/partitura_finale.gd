@@ -543,18 +543,18 @@ func _luce_stanza(v: float) -> void:
 
 # --- i pezzi ---------------------------------------------------------------------------------------------------------------
 
-## I sei in cerchio aperto verso di te: il primo (col cubo) a sinistra dell'apertura, l'ultimo a destra.
-const CERCHIO := Vector2(0.0, 4.75)
-const CERCHIO_R := 1.32
-const APERTURA := 104.0
+## I sei in cerchio aperto verso di te, [di lato, dal portello] (m): il primo (col cubo) a sinistra dell'apertura, l'ultimo a
+## destra. Fra uno e l'altro meno di un metro (si tengono per mano), e dai tuoi occhi nessuno copre un altro.
+const POSTI: Array[Vector2] = [Vector2(-1.22, 4.05), Vector2(-1.12, 5.0), Vector2(-0.45, 5.65), Vector2(0.45, 5.65), Vector2(1.12, 5.0), Vector2(1.22, 4.05)]
+const CERCHIO := Vector2(0.0, 4.85)
 
 
-func posto(i: int, n: int) -> Transform3D:
-	var a := deg_to_rad(-90.0) - deg_to_rad(APERTURA * 0.5) - deg_to_rad(360.0 - APERTURA) * float(i) / float(maxi(n - 1, 1))
-	var p := luogo(CERCHIO.x + cos(a) * CERCHIO_R, CERCHIO.y + sin(a) * CERCHIO_R)
+func posto(i: int, _n := 6) -> Transform3D:
+	var q := POSTI[clampi(i, 0, POSTI.size() - 1)]
+	var p := luogo(q.x, q.y)
 	var occhi := luogo(0.0, SalaSottomarino.CAMERA_DOVE_GUARDA)
 	var c := luogo(CERCHIO.x, CERCHIO.y)
-	# (guardano te; quelli in fondo al cerchio dritti, quelli ai lati un po' verso il centro)
+	# (guardano te; quelli ai lati un po' verso il centro)
 	var v := (occhi - p).normalized().lerp((c - p).normalized(), 0.22)
 	v.y = 0.0
 	return Transform3D(Basis.looking_at(v.normalized(), Vector3.UP, true), p)
@@ -879,7 +879,6 @@ func testa_sul_muro(da: int, q: int) -> Vector2:
 	if i >= bambini.size():
 		return Vector2(-1.5 + 0.6 * i, 0.6)
 	var o := Vector2(0.0, 2.15)
-	var a := deg_to_rad(-90.0) - deg_to_rad(APERTURA * 0.5) - deg_to_rad(360.0 - APERTURA) * float(i) / 5.0
-	var p := CERCHIO + Vector2(cos(a), sin(a)) * CERCHIO_R
+	var p := POSTI[clampi(i, 0, POSTI.size() - 1)]
 	var f := (sala.stanza_fondo - o.y) / maxf(p.y - o.y, 0.6)
 	return Vector2(clampf(o.x + (p.x - o.x) * f, -4.2, 4.2), 0.6)

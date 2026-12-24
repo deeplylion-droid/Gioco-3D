@@ -65,4 +65,4 @@ func _run() -> void:
 		get_viewport().get_texture().get_image().save_jpg(cartella.path_join(f + ".jpg"), 0.92)
 		print("salvato ", f, " a t ", snappedf(p.t, 0.01), " ms ", Time.get_ticks_msec())
 	print("SCATTI: finito")
-	get_tree().quit()
+	OS.kill(OS.get_process_id())       # (all'uscita normale Godot resta fermo un minuto e mezzo col blocco in mano)

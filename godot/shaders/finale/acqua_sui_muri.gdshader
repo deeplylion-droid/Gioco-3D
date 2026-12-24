@@ -1,7 +1,7 @@
 shader_type spatial;
 // Il mare che trova le fessure e scende sui muri della stanza del finale: scurisce e fa lucido, a rivoli. Si ferma quando
 // "scorre" smette di crescere (il mare smette).
-render_mode blend_mix, depth_draw_never, cull_back, shadows_disabled;
+render_mode blend_mix, depth_draw_never, cull_back;
 uniform float fronte = 1000.0;
 uniform float scorre = 0.0;
 varying vec3 wp;
