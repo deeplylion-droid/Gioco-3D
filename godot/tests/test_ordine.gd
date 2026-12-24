@@ -30,6 +30,7 @@ func _run() -> void:
 	GameState.save_to_disk = false
 	GameState.reset_progress()
 	Engine.set_meta(&"precarica_torre_spento", true)
+	OrdineSala.gioco = true
 	get_tree().change_scene_to_file(LEVEL)
 	for i in 600:
 		await get_tree().process_frame

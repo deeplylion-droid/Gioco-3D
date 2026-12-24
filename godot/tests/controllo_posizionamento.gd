@@ -38,9 +38,10 @@ const ZONE := [
 	# gli stati indicati dalle squadre (22 ottobre): quello che cambia più avanti nel gioco
 	{"scena": "res://scenes/sala_principale.tscn", "zona": "interni", "stato": "interni_dopo", "parti": ["Interni"]},
 	{"scena": "res://scenes/sala_principale.tscn", "zona": "sala", "stato": "lei_fossa", "parti": ["Gioco/LeiSbuca"]},
+	# (spento fino alla 0.8.0: OrdineSala.gioco; quando si accende si toglie il commento)
 	# sala (24 dicembre): dopo il blackout qualcuno ha riordinato (OrdineSala): sdrai accatastati, pila, palma dritta, piscina piena
-	{"scena": "res://scenes/sala_principale.tscn", "zona": "sala", "stato": "riordinato",
-			"parti": ["Gioco/Ordine", "CieloSala", "Sala/Oggetti"]},
+	#{"scena": "res://scenes/sala_principale.tscn", "zona": "sala", "stato": "riordinato",
+	#		"parti": ["Gioco/Ordine", "CieloSala", "Sala/Oggetti"]},
 	# mascotte (0.4.0): nella sala al buio, quando lei sta per uscire da uno dei quattro punti della vasca grande, i
 	# giocattoli che galleggiano si scostano (LeiSalaAlBuio.prepara_uscita): uno stato per punto
 	{"scena": "res://scenes/sala_principale.tscn", "zona": "sala", "stato": "galleggianti_0", "parti": GALLEGGIANTI},

@@ -262,7 +262,7 @@ func _run() -> void:
 	check(p.is_on_floor() and absf(p.global_position.y) < 0.1, "si sta sul bordo est della piscina (%s)" % p.global_position)
 	p.water_pack.set_tank_amount(20.0)
 	var prima_spiaggia := puddle.get_liters()
-	p.look_at_point(Vector3(2.0, 1.0, -9.0))
+	p.look_at_point(Vector3(2.0, -0.7, -8.0))
 	# Il getto B parte dopo un attimo di carica (WaterPack.spray_delay): lo si tiene premuto di più.
 	await _hold(&"spray", 60 + int(p.water_pack.spray_delay * 60.0))
 	var dove_spiaggia := p.water_pack.hit_point

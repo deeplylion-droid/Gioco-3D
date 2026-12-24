@@ -27,6 +27,8 @@ const PELO := -0.14
 const RIVA := -12.65             # dove l'acqua finisce sulla spiaggia (z)
 const RIVA_MURO := -11.85        # fin dove si entra coi piedi: la strada della spiaggia (z -12,75) resta libera
 
+## Rimandato alla 0.8.0 (direttore creativo, 24 dicembre): si accende qui.
+static var gioco := false
 @export var attivo := true
 @export var piena := true
 @export var sala: NodePath = ^"../../Sala"
@@ -47,7 +49,7 @@ var _t := 0.0
 
 
 func _ready() -> void:
-	if not attivo:
+	if not attivo or not gioco:
 		return
 	_dimezza()
 	GameState.luci_cambiate.connect(_su_luci)
