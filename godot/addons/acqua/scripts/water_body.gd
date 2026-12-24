@@ -100,6 +100,11 @@ var wet_level := -0.3
 var material: ShaderMaterial
 var ripple_sim: WaterRippleSim
 
+## Quanto sale il pelo per metro verso +X e +Z, dal centro (la nave che pende).
+var pendenza := Vector2.ZERO
+var _pendenza_vista := Vector2.ZERO   # la più grande di recente: la fascia di parete rimasta bagnata
+var _nave: Node
+
 var _surface: MeshInstance3D
 var _animating := false
 var _planar: Node3D
@@ -123,6 +128,7 @@ func _ready() -> void:
 	_rebuild_surface()
 	_apply_style()
 	_apply_level()
+	_nave = get_node_or_null(^"/root/Nave")
 	var wm := _wm()
 	if wm:
 		wm.register_body(self)
@@ -163,6 +169,7 @@ func _process(delta: float) -> void:
 		wet_level = level
 	else:
 		wet_level = maxf(level, wet_level - dry_speed * delta)
+	_pendi(delta)
 	# gorgo sullo scarico mentre si svuota
 	if vortex_on_drain:
 		var draining := level < old - 1e-6
@@ -183,6 +190,25 @@ func _process(delta: float) -> void:
 	_mark_dirty()
 	if ripple_sim:
 		ripple_sim.step(delta)
+
+
+## La pendenza del pelo con la nave, per la tabella degli shader (caustiche, fascia bagnata) e per chi galleggia. Lo
+## stesso conto di water_surface.gdshader (onde_pende).
+func _pendi(delta: float) -> void:
+	var p := Vector2.ZERO
+	if _nave and _pende > 0.0:
+		var g: Vector3 = _nave.giu
+		p = Vector2(g.x, g.z) / maxf(-g.y, 0.2) * _pende
+	_pendenza_vista = Vector2(maxf(absf(p.x), _pendenza_vista.x - 0.0006 * delta),
+			maxf(absf(p.y), _pendenza_vista.y - 0.0006 * delta))
+	pendenza = p
+
+
+## La quota del pelo in un punto, con la nave che pende e senza le onde.
+func quota_in(p: Vector3) -> float:
+	var c := global_position
+	return level + clampf(p.x - c.x, -size.x * 0.5, size.x * 0.5) * pendenza.x \
+			+ clampf(p.z - c.z, -size.y * 0.5, size.y * 0.5) * pendenza.y
 
 
 # --- API -------------------------------------------------------------------------------------
@@ -232,16 +258,7 @@ func get_surface_height(p: Vector3) -> float:
 	var wm := _wm()
 	var t: float = wm.time if wm else 0.0
 	var w := 0.006 * sin(p.x * 1.7 + t * 1.3) + 0.005 * sin(p.z * 2.3 - t * 1.1)
-	return level + w - _flow_dip(Vector2(p.x, p.z)) + _pendenza(p)
-
-
-## Quanto il pelo sale in un punto (m) perché la nave pende: lo stesso conto dello shader.
-func _pendenza(p: Vector3) -> float:
-	var nave := get_node_or_null("/root/Nave") if is_inside_tree() else null
-	if nave == null or _pende <= 0.0:
-		return 0.0
-	var g: Vector3 = nave.giu
-	return ((p.x - global_position.x) * g.x + (p.z - global_position.z) * g.z) / maxf(-g.y, 0.2) * _pende
+	return quota_in(p) + w - _flow_dip(Vector2(p.x, p.z))
 
 
 ## Rifà la cubemap dei riflessi di riserva (le luci sono cambiate): vedi WaterManager.rifai_riflessi.
@@ -308,7 +325,7 @@ func splash(world_pos: Vector3, strength := 1.0) -> void:
 		s.play(strength)
 
 
-## Righe per la tabella globale degli shader (4 colori RGBA float).
+## Righe per la tabella globale degli shader (5 colori RGBA float).
 func get_shader_rows() -> Array:
 	var c := global_position
 	var st := style if style else WaterStyle.new()
@@ -318,6 +335,7 @@ func get_shader_rows() -> Array:
 		Color(level, wet_level, st.caustics_strength if not is_empty() else 0.0, st.caustics_scale),
 		Color(st.absorption.x, st.absorption.y, st.absorption.z, st.turbidity),
 		Color(fog.r, fog.g, fog.b, bottom),
+		Color(pendenza.x, pendenza.y, _pendenza_vista.x, _pendenza_vista.y),
 	]
 
 
