@@ -1006,3 +1006,8 @@ Alla ripartenza, nell'ordine:
   meccaniche, tecnici, fiume, infermeria, bambini-squalo, show-vasca. Base comune lavoro/stupore fda5285f (main + involucro della CI +
   importazione pronta + docs/visione). Regista e meccaniche consegnano per prima cosa le API comuni (Regista, Vista, Audio.silenzio, SensoDiLei,
   LanternaViva, RispostaBersaglio): le unisco subito in lavoro/stupore. Gli altri direttori stanno ancora scrivendo (locale).
+- 24 Dec 20:15 UTC: **ALTRE CINQUE SQUADRE**: interni, luce, mani, torre, menu (sessioni in visione/SQUADRE.md). Il canone è in
+  visione/DECISIONI.md, pubblicato su lavoro/stupore (docs/visione/DECISIONI.md): «Le regole le sai già», ogni zona è un gioco da bambini;
+  tema «C'è un posto anche per te»; quattro atti; tredici motivi fissi. Le prove dei direttori stanno in labs/visione/<reparto>/ sullo stesso
+  branch; si aggiornano con strumenti/raccogli_prove.py e strumenti/pubblica_visione.sh "<titolo>".
+  Decisione mia: il «rito» della prima accensione non parte da solo (l'autore ha tolto la calibrazione il 7 novembre), sta nelle Opzioni.

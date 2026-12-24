@@ -1,35 +1,71 @@
-# Decisioni del direttore creativo (prima stesura, mentre arrivano i documenti)
+# Decisioni del direttore creativo
+
+Il canone comune. Vince sui documenti dei reparti quando si contraddicono. Si aggiorna man mano: rileggilo quando riprendi `lavoro/stupore`.
+
+## La frase del gioco
+**«Le regole le sai già.»** Ogni zona è un gioco da bambini, giocato con qualcuno che non sa quando smettere. Il giocatore capisce senza una
+parola, perché da piccolo ci ha giocato; la paura è riconoscerlo.
+
+| Zona | Il gioco | La regola che sai già |
+|---|---|---|
+| Sala, piscina (atto I) | le belle statuine | sta ferma finché la guardi; non ti attacca, cambia posa |
+| Rapide | il pavimento è lava | solo sugli scogli: l'acqua non si tocca |
+| Fiume, Galleria della nanna | fai finta di dormire | occhi chiusi, fermo |
+| Disegni falsi | la caccia al tesoro | si seguono gli indizi, ma qualcuno bara |
+| Stanza delle pozze | mosca cieca | lei non vede, ti cerca a tentoni |
+| Show | facciamo lo spettacolo | tu metti la musica, lei balla |
+| Deposito dei premi | nascondino | lei conta, poi cerca |
+| Torre, condotte | acchiapparella | conta fino a dieci, poi corre |
+| Stazione | ripeti il ritmo | un colpo tu, un colpo lei |
+| Finale | il girotondo | ci si prende per mano, e c'è un posto |
 
 ## Il tema
-«C'è un posto anche per te.» Sei bambini e un settimo posto, sempre della tua misura, sempre vuoto. Lo si vede sei volte prima di
-capirlo (la fila davanti al cuore della nave, la settima tazza sulla giostra, la settima sedia in infermeria, il settimo letto nei camerini,
-il posto vuoto in platea, il cerchio aperto del finale) e non si spiega mai.
+**«C'è un posto anche per te.»** Sei bambini (turchese col cubo, agnellino, rosso, verde, viola, blu) e un settimo posto, da adulto, sempre
+vuoto: la fila davanti al cuore della nave, la settima tazza e il settimo letto sulla giostra del fiume, la settima sedia in infermeria, il
+settimo letto nei camerini, il posto vuoto in platea, il cerchio aperto del finale, il bordo della piscina nel menu dopo la fine. Mai spiegato.
 
 ## I quattro atti
-| Atto | Da - a | Lei è | Lei vuole | Colore che comanda | La sigla |
+| Atto | Zone | Lei è | Lei vuole | Colore che comanda | La sigla |
 |---|---|---|---|---|---|
-| I. La bambola | menu, spot, risveglio, interni, sala, piscina, sala pompe | una statua, forse | niente, o così sembra | rosso della nave, blu della tempesta, giallo caldo dei ripari | intera solo nello spot e nel menu, ma si ferma sempre una nota prima della fine |
+| I. La bambola | menu, spot, risveglio, interni, sala, piscina, sala pompe | una bambola, forse | niente, così sembra | rosso della nave, azzurro della tempesta, giallo dei ripari | si ferma sempre una nota prima della fine |
 | II. Il gioco | rapide, corridoio, fiume, disegni falsi, infermeria, pozze, scala | una compagna di giochi | che tu giochi | il rosa entra nell'acqua, il turchese ti guida | la canta lei, l'ultima nota mezzo tono sopra |
-| III. Lo spettacolo | camerini, teatro d'ombre, vasca, tessera, sala al buio, acquari, torre | una star | un applauso | luci di scena: ambra, magenta, bianco del faro | tu suoni l'ultima nota: da qui la canta giusta |
-| IV. La famiglia | condotte, tunnel, stazione, portello | una madre che non ti lascia andare | che tu resti | abisso nero-verde, rosa che batte, lampi bianchi | giusta, vicina, senza musica sotto |
+| III. Lo spettacolo | camerini, teatro d'ombre, vasca, deposito, sala al buio, acquari, torre | una star | un applauso | luci di scena: ambra, magenta, il bianco del faro | l'ultima nota la suoni tu: da qui la canta giusta |
+| IV. La famiglia | condotte, tunnel, stazione, portello, bambini | una madre che non ti lascia andare | che tu resti | abisso nero-verde, rosa che batte, lampi bianchi | giusta, vicina, senza musica sotto |
 
-## Motivi fissi (uguali per tutti i reparti)
-1. **Il settimo posto.** Sei bambini: turchese (il cubo), agnellino, rosso, verde, viola, blu. Il settimo posto è da adulto.
-2. **L'ultima nota.** La sigla non arriva mai all'ultimo do. Lei lo canta mezzo tono sopra. Lo suoni tu, nello show. Dopo, la canta giusta, e fa più paura.
-3. **Le due acque.** La chiara è l'arma, la rosa è luce e ti tradisce.
-4. **Se ti prende non ti uccide: ti rimette a posto.** Cerotto sul guanto a ogni presa, cullata nel nero, impronte piccole. Nelle pozze, il ricovero vero.
-5. **Ombre, riflessi e lampi dicono la verità** sui bambini.
-6. **La grammatica del pericolo non cambia mai:** luce che arriva, canto, canto che muore, mezzo secondo di silenzio vero, uscita.
-7. **Le due ombre**, in crescendo: sala pompe (ti imita), teatro (ti accarezza), vasca (l'aspetti e non arriva).
-8. **Lingua dei colori:** rosso la nave che muore, rosa lei, turchese il cubo che aiuta, giallo caldo riparo (tradisce una volta sola, alla Festa),
-   verde fosforo la via di casa.
-9. **Un solo rollio, una sola tempesta**, per lampade, acqua, porte, gemiti.
+## Motivi fissi, uguali per tutti
+1. **Il settimo posto** (sopra).
+2. **L'ultima nota.** Nessuna sigla in tutto il gioco arriva all'ultimo do, menu compreso. Lei lo canta mezzo tono sopra. Lo suoni tu, nella vasca
+   dello show. Da lì lei la canta giusta, e fa più paura. La cadenza intera si sente solo lì e nell'alba del menu a capitolo finito.
+3. **Le due acque.** La chiara è l'arma, la rosa è luce e ti tradisce. O vedi, o ti difendi.
+4. **Se ti prende non ti uccide: ti rimette a posto.** Un cerotto a ogni presa, cullata nel nero, impronte piccole. Nelle pozze, il ricovero vero.
+   Gli stessi cerotti tengono insieme il vetro del menu e stanno nel disegno finale.
+5. **Le tue mani.** La destra ha il guanto bianco degli animatori e tiene la lancia. **La sinistra è nuda**, con la frustata di puntini rosa al polso
+   (il segno) che si accende quando lei arriva. Il guanto che manca ce l'ha lei, sulla sua destra. Niente secondo guanto per il giocatore.
+   Arancione = tu e le scialuppe.
+6. **Ombre, riflessi, lampi e disegni del cubo dicono la verità** sui bambini. Turchese è solo il cubo; agnellino e squalo hanno il rosa di lei.
+7. **Lo squalo è il bagnino**, ancora in servizio: ti salva, non ti divora. Mai detto.
+8. **Gli adulti che mancano**: i grandi di asciugamano, solo negli interni e, se serve, due sullo sfondo della sala e in platea.
+9. **Il lumino da notte** di lei: undici lungo la strada, si accende dove hai paura, non mente mai.
+10. **La grammatica del pericolo non cambia mai:** la luce arriva, il canto, il canto muore, mezzo secondo di silenzio vero, esce. Avviso di 3,5 s
+    mai accorciato. Il rosa non mente mai.
+11. **Le due ombre**, in crescendo: sala pompe (ti imita), teatro (ti accarezza), vasca (l'aspetti e non arriva).
+12. **Un solo rollio e una sola tempesta** per lampade, acqua, porte, gemiti, lampi: `NaveViva`.
+13. **Lingua dei colori** (`scripts/luce/colori_luce.gd`): rosso la nave che muore, azzurro la tempesta, rosa lei, turchese il cubo, giallo caldo
+    riparo (tradisce una volta sola, alla Festa del fiume), verde fosforo la via giusta, arancione tu.
+
+## Quanto, e quando
+- **Il valore predefinito è il silenzio.** Ogni zona ha una scena madre, una cartolina, un riposo. Se una zona ha tre scene madri, due si tolgono.
+- Lei intera si vede meno di quattro minuti prima dell'atto IV. Le facce aperte dei bambini meno di due secondi l'una.
+- Prima build (0.7.0): menu, apertura, zone che esistono, sistemi, personaggi. Build delle due ore: tutte le zone nuove insieme.
 
 ## Doppioni e conflitti risolti
-- «Adesso conta lei» (magazzino): **nascondino coi ripari**, non «un due tre stella» (è di altri giochi, e i bambini l'hanno scritto nelle loro
-  trappole). Mentre conta ti sposti da un riparo all'altro; quando ha finito di contare cerca, e conta solo se sei coperto. Resta «la prima volta
-  fa finta di niente».
+- «Adesso conta lei» (deposito): **nascondino coi ripari**, non «un due tre stella», che è di altri giochi. Mentre conta ti sposti da un riparo
+  all'altro; quando smette cerca, e conta solo se sei coperto. Resta «la prima volta fa finta di niente».
 - «Ti rimette a posto» (regista) e «Non muori, ti ricovera» (infermeria): una cosa sola, stessa conta, stessi cerotti.
-- `Vista` del regista è l'unico «lo sta vedendo?». `SensoDiLei` di meccaniche è l'unico richiamo. `AiutoMuto` di meccaniche e gli aiuti del
-  regista: un sistema solo, lo decide il regista, lo esegue meccaniche.
-- Applauso: fiume (registrato), pozze (se sbagli), show (vero). Nessun altro.
+- `Vista` (regista) è l'unico «lo sta vedendo?». `SensoDiLei` (meccaniche) è l'unico richiamo, lo usa il cervello di jilly-mente. `RegiaLuce` e
+  `LuceDiLei` (luce) sono gli unici a scrivere esposizione e rosa. Gli aiuti: li decide il regista (`smarrimento`), li eseguono lumino (lei) e pastello
+  turchese (bambini).
+- Applauso: fiume (registrato, più una coppia di mani), pozze (se sbagli), show (vero). Nessun altro.
+- Il corpo-ombra del giocatore (giacca arancione, zaino, senza volto) lo fa **mani** una volta sola, per tecnici, show, luce, torre, regista.
+- La calibrazione della luminosità non torna al primo avvio: l'autore l'ha tolta il 7 novembre. Il «rito» del menu sta dentro le Opzioni.
+- Checkpoint: ordini moltiplicati per 10 (`SAVE_VERSION` 2), li fa il regista.
