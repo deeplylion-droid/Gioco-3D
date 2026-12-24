@@ -133,13 +133,16 @@ func aggiungi_filo(nome: StringName, ancore: Array, pancia := 0.2) -> void:
 	mm.use_custom_data = true
 	mm.mesh = _mesh_lampadina
 	mm.instance_count = f.pos.size()
+	var xf: Array[Transform3D] = []
 	for i in f.pos.size():
 		var storta := Basis(Vector3(sin(i * 12.9), 0.0, cos(i * 7.3)).normalized(), 0.12 * sin(i * 3.7))
-		mm.set_instance_transform(i, Transform3D(storta, f.pos[i]))
+		xf.append(Transform3D(storta, f.pos[i]))
+		mm.set_instance_transform(i, xf[i])
 		mm.set_instance_custom_data(i, Color(f.s[i], 0.0, 0.0, 0.0))
 	f.mm = MultiMeshInstance3D.new()
 	f.mm.name = "Lampadine" + String(nome)
 	f.mm.multimesh = mm
+	f.mm.set_meta(&"trasformazioni", xf)      # (per il controllo di posizionamento, senza schermo)
 	f.mm.material_override = _mat_lampadina
 	f.mm.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	add_child(f.mm)
@@ -207,6 +210,7 @@ func chiudi() -> void:
 	var p := MultiMeshInstance3D.new()
 	p.name = "PaliLampadine"
 	p.multimesh = mm
+	p.set_meta(&"trasformazioni", _pali_xf)
 	p.material_override = verde
 	add_child(p)
 
