@@ -133,6 +133,7 @@ func _ready() -> void:
 	UnificaMateriali.unifica(self)
 	_setup_hall()
 	_nebbia_viola()
+	SogliaApertura.monta(self)      # la prima volta nella sala: il mare copre la cupola (scripts/apertura)
 	if lamp_trigger:
 		lamp_trigger.body_entered.connect(_on_lamp_trigger)
 		# Ripartendo da un checkpoint già oltre il lampione la lampada è accesa: il trigger è
