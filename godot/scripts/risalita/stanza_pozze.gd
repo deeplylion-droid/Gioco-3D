@@ -112,6 +112,10 @@ func _costruisci() -> void:
 	_checkpoint()
 	_enigma()
 	_forme()
+	# le cose delle altre squadre (innesti/LEGGIMI.md)
+	for passo: Callable in Innesti.passi(self, &"pozze"):
+		await _pausa()
+		passo.call()
 	costruita = true
 
 

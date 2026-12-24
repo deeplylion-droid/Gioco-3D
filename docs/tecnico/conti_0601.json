@@ -1,0 +1,112 @@
+{
+	"condotte": {
+		"disegni": 394,
+		"luci": 39,
+		"luci_nel_rimbalzo": 0,
+		"ombre": 28,
+		"particelle": 0,
+		"rimbalzo_mb": 0,
+		"shader": 19,
+		"texture_mb": 207.6,
+		"triangoli": 649915
+	},
+	"fiume": {
+		"disegni": 584,
+		"luci": 47,
+		"luci_nel_rimbalzo": 0,
+		"ombre": 1,
+		"particelle": 0,
+		"rimbalzo_mb": 0,
+		"shader": 12,
+		"texture_mb": 75.5,
+		"triangoli": 13243285
+	},
+	"infermeria": {
+		"disegni": 181,
+		"luci": 9,
+		"luci_nel_rimbalzo": 0,
+		"ombre": 3,
+		"particelle": 0,
+		"rimbalzo_mb": 0,
+		"shader": 8,
+		"texture_mb": 84.3,
+		"triangoli": 344874
+	},
+	"interni": {
+		"disegni": 263,
+		"luci": 25,
+		"luci_nel_rimbalzo": 6,
+		"ombre": 14,
+		"particelle": 1280,
+		"rimbalzo_mb": 378,
+		"shader": 14,
+		"texture_mb": 230.3,
+		"triangoli": 1836363
+	},
+	"menu": {
+		"disegni": 94,
+		"luci": 14,
+		"luci_nel_rimbalzo": 0,
+		"ombre": 4,
+		"particelle": 122,
+		"rimbalzo_mb": 0,
+		"shader": 14,
+		"texture_mb": 51.0,
+		"triangoli": 221538
+	},
+	"pozze": {
+		"disegni": 106,
+		"luci": 5,
+		"luci_nel_rimbalzo": 0,
+		"ombre": 1,
+		"particelle": 0,
+		"rimbalzo_mb": 0,
+		"shader": 5,
+		"texture_mb": 23.3,
+		"triangoli": 92245
+	},
+	"sala": {
+		"disegni": 1007,
+		"luci": 85,
+		"luci_nel_rimbalzo": 85,
+		"ombre": 30,
+		"particelle": 7470,
+		"rimbalzo_mb": 526,
+		"shader": 31,
+		"texture_mb": 484.0,
+		"triangoli": 4119819
+	},
+	"tecnici": {
+		"disegni": 588,
+		"luci": 22,
+		"luci_nel_rimbalzo": 18,
+		"ombre": 13,
+		"particelle": 208,
+		"rimbalzo_mb": 378,
+		"shader": 13,
+		"texture_mb": 168.3,
+		"triangoli": 3394955
+	},
+	"torre": {
+		"disegni": 320,
+		"luci": 55,
+		"luci_nel_rimbalzo": 0,
+		"ombre": 18,
+		"particelle": 0,
+		"rimbalzo_mb": 0,
+		"shader": 20,
+		"texture_mb": 176.0,
+		"triangoli": 589760
+	},
+	"tunnel": {
+		"disegni": 1020,
+		"luci": 116,
+		"luci_nel_rimbalzo": 0,
+		"ombre": 1,
+		"particelle": 0,
+		"rimbalzo_mb": 0,
+		"shader": 9,
+		"texture_mb": 34.0,
+		"triangoli": 2711986
+	}
+}

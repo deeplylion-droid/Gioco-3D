@@ -1,0 +1,7 @@
+[[test]]
+nome = "Il corpo seduto"
+file = "test_seduto.gd"
+
+[[test]]
+nome = "test_guarda_dietro: Correre guardando indietro, la levetta che accelera, le mani più tolleranti e i bersagli che rispondono."
+file = "test_guarda_dietro.gd"
