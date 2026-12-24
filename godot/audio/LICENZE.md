@@ -47,7 +47,6 @@ I file originali usati sono copiati in `assets_src/audio/sorgenti/kenney/` con l
 | `ambiente/nave_gemito_02.ogg` | 8.4 s | sintesi + Kenney RPG Audio (CC0) | creak rallentato e lamiera sintetica |
 | `ambiente/nave_gemito_03.ogg` | 7.8 s | sintesi + Kenney RPG Audio (CC0) | creak rallentato e lamiera sintetica |
 | `ambiente/nave_gemito_04.ogg` | 6.8 s | sintesi + Kenney RPG Audio (CC0) | creak rallentato e lamiera sintetica |
-| `ambiente/nave_loop.ogg` | 40.0 s | sintesi (originale) | ronzio elettrico a 50 Hz, macchine lontane, onde contro lo scafo |
 | `ambiente/nave_scricchiolio_01.ogg` | 3.8 s | Kenney RPG Audio (CC0), rielaborato |  |
 | `ambiente/nave_scricchiolio_02.ogg` | 4.0 s | Kenney RPG Audio (CC0), rielaborato |  |
 | `ambiente/nave_scricchiolio_03.ogg` | 3.0 s | Kenney RPG Audio (CC0), rielaborato |  |
@@ -57,14 +56,12 @@ I file originali usati sono copiati in `assets_src/audio/sorgenti/kenney/` con l
 | `ambiente/pioggia_cupola_loop.ogg` | 40.0 s | sintesi (originale) | pioggia battente sulla cupola di vetro sentita dalla sala (senza le bollicine dei rivoli dal 16 ottobre) |
 | `ambiente/sirena_lontana_01.ogg` | 10.8 s | sintesi (originale) |  |
 | `ambiente/sirena_lontana_02.ogg` | 9.8 s | sintesi (originale) |  |
-| `ambiente/sottacqua_loop.ogg` | 16.0 s | sintesi (originale) | fondo ovattato sott'acqua |
 | `ambiente/tuono_lontano_01.ogg` | 9.3 s | sintesi + Kenney Sci-Fi Sounds (CC0) | lowFrequency_explosion come sub |
 | `ambiente/tuono_lontano_02.ogg` | 10.6 s | sintesi + Kenney Sci-Fi Sounds (CC0) | lowFrequency_explosion come sub |
 | `ambiente/tuono_lontano_03.ogg` | 11.8 s | sintesi + Kenney Sci-Fi Sounds (CC0) | lowFrequency_explosion come sub |
 | `ambiente/tuono_vicino_01.ogg` | 8.8 s | sintesi + Kenney Sci-Fi Sounds (CC0) | lowFrequency_explosion come sub |
 | `ambiente/tuono_vicino_02.ogg` | 8.5 s | sintesi + Kenney Sci-Fi Sounds (CC0) | lowFrequency_explosion come sub |
 | `ambiente/tuono_vicino_03.ogg` | 7.5 s | sintesi + Kenney Sci-Fi Sounds (CC0) | lowFrequency_explosion come sub |
-| `ambiente/vento_loop.ogg` | 45.0 s | sintesi (originale) | vento e ululati fuori dalla cupola |
 | `bambini/passo_agnellino_01.ogg` | 0.2 s | sintesi + Kenney Sci-Fi Sounds (CC0) | peluche zuppo: tonfo sordo e acqua strizzata (slime filtrato, 0.3.21) |
 | `bambini/passo_agnellino_02.ogg` | 0.1 s | sintesi + Kenney Sci-Fi Sounds (CC0) | peluche zuppo: tonfo sordo e acqua strizzata (slime filtrato, 0.3.21) |
 | `bambini/passo_agnellino_03.ogg` | 0.2 s | sintesi + Kenney Sci-Fi Sounds (CC0) | peluche zuppo: tonfo sordo e acqua strizzata (slime filtrato, 0.3.21) |
@@ -88,7 +85,6 @@ I file originali usati sono copiati in `assets_src/audio/sorgenti/kenney/` con l
 | `effetti/gonfiabile_colpito.ogg` | 0.3 s | sintesi (originale) |  |
 | `effetti/gonfiabile_libero.ogg` | 2.2 s | sintesi (originale) |  |
 | `effetti/lucchetto_scatto.ogg` | 0.3 s | sintesi + Kenney RPG Audio (CC0) |  |
-| `effetti/medusa_presenza_loop.ogg` | 8.0 s | sintesi + Kenney Sci-Fi Sounds (CC0) | slime rallentato |
 | `effetti/medusa_risveglio.ogg` | 4.5 s | sintesi + Kenney Sci-Fi Sounds (CC0) | slime rallentato |
 | `effetti/neon_clic_01.ogg` | 0.1 s | sintesi (originale) |  |
 | `effetti/neon_clic_02.ogg` | 0.1 s | sintesi (originale) |  |
@@ -105,10 +101,8 @@ I file originali usati sono copiati in `assets_src/audio/sorgenti/kenney/` con l
 | `effetti/pulsante_rilasciato.ogg` | 0.2 s | sintesi (originale) |  |
 | `effetti/quadro_scintille.ogg` | 2.2 s | sintesi (originale) |  |
 | `effetti/riempie_loop.ogg` | 3.0 s | sintesi (originale) |  |
-| `effetti/ruota_pale_loop.ogg` | 2.4 s | sintesi (originale) |  |
 | `effetti/saracinesca_fine.ogg` | 1.0 s | Kenney Impact Sounds + RPG Audio (CC0), rielaborati |  |
 | `effetti/saracinesca_loop.ogg` | 2.0 s | sintesi (originale) |  |
-| `effetti/scarico_loop.ogg` | 4.0 s | sintesi (originale) |  |
 | `effetti/scivolo_loop.ogg` | 3.0 s | sintesi (originale) |  |
 | `effetti/secchio_ribalta.ogg` | 4.5 s | sintesi + Kenney RPG Audio (CC0) |  |
 | `effetti/secchio_ritorno.ogg` | 3.0 s | Kenney RPG Audio (CC0), rielaborato |  |
@@ -243,7 +237,6 @@ I file originali usati sono copiati in `assets_src/audio/sorgenti/kenney/` con l
 | `lei/lei_tunnel_canto_08.ogg` | 8.2 s | sintesi (originale) | tunnel, la sigla lenta e storpiata con la gola di lei (scelta B del 15 novembre, al posto del canto del 25 ottobre): una frase ogni 8-15 s mentre insegue |
 | `lei/lei_tunnel_canto_09.ogg` | 7.3 s | sintesi (originale) | tunnel, la sigla lenta e storpiata con la gola di lei (scelta B del 15 novembre, al posto del canto del 25 ottobre): una frase ogni 8-15 s mentre insegue |
 | `lei/lei_tunnel_canto_10.ogg` | 6.5 s | sintesi (originale) | tunnel, la sigla lenta e storpiata con la gola di lei (scelta B del 15 novembre, al posto del canto del 25 ottobre): una frase ogni 8-15 s mentre insegue |
-| `lei/lei_tunnel_fiato_loop.ogg` | 8.0 s | sintesi (originale) | tunnel, voce (24 ottobre): fiato roco e basso a bocca aperta, in ciclo |
 | `lei/lei_tunnel_verso_01.ogg` | 1.3 s | sintesi (originale) | tunnel, voce (24 ottobre): verso a bocca spalancata, uno ogni 4-6 s |
 | `lei/lei_tunnel_verso_02.ogg` | 1.4 s | sintesi (originale) | tunnel, voce (24 ottobre): verso a bocca spalancata, uno ogni 4-6 s |
 | `lei/lei_tunnel_verso_03.ogg` | 1.2 s | sintesi (originale) | tunnel, voce (24 ottobre): verso a bocca spalancata, uno ogni 4-6 s |
@@ -252,8 +245,8 @@ I file originali usati sono copiati in `assets_src/audio/sorgenti/kenney/` con l
 | `lei/morso.ogg` | 1.8 s | sintesi + Kenney Sci-Fi Sounds (CC0) | versione gutturale (16 ottobre): ringhio, la fauce si chiude a 1,0 s; slime_000, slime_001 |
 | `musica/polaroid_chiudi.ogg` | 0.3 s | sintesi (originale) |  |
 | `musica/polaroid_raccolta.ogg` | 2.6 s | sintesi (originale) |  |
-| `musica/sigla_pulita.ogg` | 37.6 s | sintesi (originale) | melodia e arrangiamento originali; carillon, organetto, percussioni giocattolo |
-| `musica/sigla_rovinata.ogg` | 31.0 s | sintesi (originale) | 96 BPM, primo battito a 0.05 s |
+| `musica/sigla_pulita.ogg` | 35.9 s | sintesi (originale) | melodia e arrangiamento originali; carillon, organetto, percussioni giocattolo; senza l'ultimo do |
+| `musica/sigla_rovinata.ogg` | 31.0 s | sintesi (originale) | 96 BPM, primo battito a 0.05 s; senza l'ultimo do |
 | `musica/stinger_bambini.ogg` | 6.0 s | sintesi (originale) |  |
 | `musica/stinger_morte.ogg` | 7.5 s | sintesi (originale) |  |
 | `piscina/medusina_aspirata_01.ogg` | 0.8 s | sintesi (originale) | vetro (A, scelto il 16 ottobre): tintinnii che scendono nel tubo |
@@ -268,7 +261,6 @@ I file originali usati sono copiati in `assets_src/audio/sorgenti/kenney/` con l
 | `piscina/piscina_vuota.ogg` | 6.5 s | sintesi (originale) | A: ultimo risucchio, sorso grave a 2,2 s, gocce nella piscina vuota |
 | `piscina/pulsante_botola_attiva.ogg` | 1.4 s | sintesi (originale) | richiamo (B, scelto il 16 ottobre): scatto del contattore e jingle che cala |
 | `piscina/pulsante_botola_bibu.ogg` | 0.4 s | sintesi (originale) | un bi-bu a ogni lampo del lampeggiante (ogni 1,6 s) |
-| `piscina/pulsante_botola_lampeggiante_loop.ogg` | 3.2 s | sintesi (originale) | il lampeggiante giallo che gira |
 | `squalo/jilly_richiamo.ogg` | 10.8 s | sintesi (originale) | il verso lontano e profondo di Jilly che lo chiama, dietro la porta tagliafuoco |
 | `squalo/squalo_annusa.ogg` | 6.3 s | sintesi (originale) | il fiato nel buio e le gocce di bava, poi il fiuto (0.3.23) |
 | `squalo/squalo_denti_01.ogg` | 1.4 s | sintesi (originale) | i denti che scattano a ogni morso nell'aria |
@@ -289,7 +281,6 @@ I file originali usati sono copiati in `assets_src/audio/sorgenti/kenney/` con l
 | `tecnici/paratia_scende_loop.ogg` | 3.0 s | sintesi (originale) |  |
 | `tecnici/plastica_piega_lontano.ogg` | 12.0 s | sintesi (originale) | si deve sentire sotto il ruggito delle pompe (che lascia liberi i medi) |
 | `tecnici/pompa_avvio.ogg` | 3.4 s | sintesi (originale) |  |
-| `tecnici/pompe_ruggito_loop.ogg` | 4.0 s | sintesi (originale) | una pompa a pieno regime, ruggito basso; tre pompe = tre loop |
 | `tecnici/porta_ponte_apre.ogg` | 3.4 s | Kenney RPG Audio (CC0) + sintesi | metalLatch, creak, doorClose |
 | `tecnici/tonfo_acqua_lontano.ogg` | 6.0 s | sintesi (originale) |  |
 | `tecnici/zampette_condotto.ogg` | 8.0 s | sintesi (originale) | l'agnellino che corre via dentro il condotto della grata di C2 (v0.3.6) |
@@ -298,4 +289,4 @@ I file originali usati sono copiati in `assets_src/audio/sorgenti/kenney/` con l
 | `torre/portone_torre_apre.ogg` | 8.5 s | sintesi (originale) | motore (A, scelto il 16 ottobre): il portone si muove da 0,7 s e sbatte a 6,4 s |
 | `torre/scivolo_loop.ogg` | 3.0 s | sintesi (originale) | scivolare sull'acquascivolo bagnato; volume e tono seguono la velocità |
 
-Totale: 273 file, 8.6 MB (OGG Vorbis, 44,1 kHz; mono i suoni posizionati, stereo i fondi, la musica e i tuoni).
+Totale: 273 file, 7.4 MB (OGG Vorbis, 44,1 kHz; mono i suoni posizionati, stereo i fondi, la musica e i tuoni).

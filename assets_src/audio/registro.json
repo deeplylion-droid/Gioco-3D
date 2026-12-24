@@ -230,7 +230,7 @@
   "lufs_max": -14.8
  },
  "ambiente/nave_loop": {
-  "file": "res://audio/ambiente/nave_loop.ogg",
+  "file": "res://audio/ambiente/nave_loop.wav",
   "canali": 2,
   "durata": 40.0,
   "loop": true,
@@ -330,7 +330,7 @@
   "lufs_max": -21.5
  },
  "ambiente/sottacqua_loop": {
-  "file": "res://audio/ambiente/sottacqua_loop.ogg",
+  "file": "res://audio/ambiente/sottacqua_loop.wav",
   "canali": 2,
   "durata": 16.0,
   "loop": true,
@@ -400,7 +400,7 @@
   "lufs_max": -11.1
  },
  "ambiente/vento_loop": {
-  "file": "res://audio/ambiente/vento_loop.ogg",
+  "file": "res://audio/ambiente/vento_loop.wav",
   "canali": 2,
   "durata": 45.0,
   "loop": true,
@@ -640,7 +640,7 @@
   "lufs_max": -18.0
  },
  "effetti/medusa_presenza_loop": {
-  "file": "res://audio/effetti/medusa_presenza_loop.ogg",
+  "file": "res://audio/effetti/medusa_presenza_loop.wav",
   "canali": 1,
   "durata": 8.0,
   "loop": true,
@@ -810,7 +810,7 @@
   "lufs_max": -19.2
  },
  "effetti/ruota_pale_loop": {
-  "file": "res://audio/effetti/ruota_pale_loop.ogg",
+  "file": "res://audio/effetti/ruota_pale_loop.wav",
   "canali": 1,
   "durata": 2.4,
   "loop": true,
@@ -840,7 +840,7 @@
   "lufs_max": -18.0
  },
  "effetti/scarico_loop": {
-  "file": "res://audio/effetti/scarico_loop.ogg",
+  "file": "res://audio/effetti/scarico_loop.wav",
   "canali": 1,
   "durata": 4.0,
   "loop": true,
@@ -2190,7 +2190,7 @@
   "lufs_max": -16.8
  },
  "lei/lei_tunnel_fiato_loop": {
-  "file": "res://audio/lei/lei_tunnel_fiato_loop.ogg",
+  "file": "res://audio/lei/lei_tunnel_fiato_loop.wav",
   "canali": 1,
   "durata": 8.0,
   "loop": true,
@@ -2282,10 +2282,10 @@
  "musica/sigla_pulita": {
   "file": "res://audio/musica/sigla_pulita.ogg",
   "canali": 2,
-  "durata": 37.627,
+  "durata": 35.921,
   "loop": false,
   "fonte": "sintesi",
-  "nota": "melodia e arrangiamento originali; carillon, organetto, percussioni giocattolo",
+  "nota": "melodia e arrangiamento originali; carillon, organetto, percussioni giocattolo; senza l'ultimo do",
   "lufs": -16.0,
   "lufs_max": -11.3
  },
@@ -2295,7 +2295,7 @@
   "durata": 30.983,
   "loop": false,
   "fonte": "sintesi",
-  "nota": "96 BPM, primo battito a 0.05 s",
+  "nota": "96 BPM, primo battito a 0.05 s; senza l'ultimo do",
   "lufs": -17.0,
   "lufs_max": -10.9
  },
@@ -2440,7 +2440,7 @@
   "lufs_max": -16.0
  },
  "piscina/pulsante_botola_lampeggiante_loop": {
-  "file": "res://audio/piscina/pulsante_botola_lampeggiante_loop.ogg",
+  "file": "res://audio/piscina/pulsante_botola_lampeggiante_loop.wav",
   "canali": 1,
   "durata": 3.2,
   "loop": true,
@@ -2650,7 +2650,7 @@
   "lufs_max": -16.0
  },
  "tecnici/pompe_ruggito_loop": {
-  "file": "res://audio/tecnici/pompe_ruggito_loop.ogg",
+  "file": "res://audio/tecnici/pompe_ruggito_loop.wav",
   "canali": 1,
   "durata": 4.0,
   "loop": true,
