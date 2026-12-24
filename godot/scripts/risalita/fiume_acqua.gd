@@ -9,7 +9,7 @@ extends Node
 
 const SHADER := preload("res://shaders/fiume/acqua_fiume.gdshader")
 const N_CORPI := 4
-## I corpi di serie: la ciambella e lui; gli altri due sono liberi.
+## Le masse di serie: la ciambella e lui; gli altri due sono liberi.
 enum Massa { CIAMBELLA, SQUALO, TERZO, QUARTO }
 
 var fiume: FiumeLento

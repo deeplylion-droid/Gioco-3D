@@ -13,6 +13,10 @@ uniform float emission_energy = 0.12;
 uniform float opacita_min = 0.0;
 uniform float bolle = 0.15;                       // 0-1: salgono di più quando lo sbatti
 uniform float tempo = 0.0;
+// Acqua viva (LanternaViva): quanta ce n'è (0-1) e quanto fa luce adesso (battito, mano, spegnimento).
+uniform float viva : hint_range(0.0, 1.0) = 0.0;
+uniform float luce_viva = 0.0;
+uniform vec3 colore_vivo : source_color = vec3(1.0, 0.16, 0.5);
 
 // La profondità schiacciata della lancia in mano (LanceRig.CLIP_VICINO).
 uniform float clip_vicino = 0.35;
@@ -24,6 +28,13 @@ float caso(vec2 p) {
 	vec3 p3 = fract(vec3(p.xyx) * 0.1031);
 	p3 += dot(p3, p3.yzx + 33.33);
 	return fract((p3.x + p3.y) * p3.z);
+}
+
+float rumore(vec2 p) {
+	vec2 i = floor(p);
+	vec2 f = fract(p);
+	vec2 u = f * f * (3.0 - 2.0 * f);
+	return mix(mix(caso(i), caso(i + vec2(1.0, 0.0)), u.x), mix(caso(i + vec2(0.0, 1.0)), caso(i + vec2(1.0, 1.0)), u.x), u.y);
 }
 
 void vertex() {
@@ -53,11 +64,26 @@ void fragment() {
 	vec2 id = floor(g);
 	vec2 q = fract(g) - 0.5 - (vec2(caso(id + 3.1), caso(id + 9.7)) - 0.5) * 0.5;
 	float r = mix(0.10, 0.22, caso(id + 5.3));
-	float viva = step(1.0 - 0.32 * bolle, caso(id)) * (1.0 - smoothstep(r * 0.75, r, length(q)));
-	c += viva * 0.22 * (1.0 - pelo);
+	float bolla = step(1.0 - 0.32 * bolle, caso(id)) * (1.0 - smoothstep(r * 0.75, r, length(q)));
+	c += bolla * 0.22 * (1.0 - pelo);
 	ALBEDO = mix(c, vec3(0.78, 0.93, 1.0), interno * 0.28);
 	ALPHA = max(color.a, opacita_min);
 	ROUGHNESS = 0.07;
 	SPECULAR = 0.7;
-	EMISSION = c * emission_energy * (1.0 + pelo * 1.1 + viva * 0.6);
+	EMISSION = c * emission_energy * (1.0 + pelo * 1.1 + bolla * 0.6);
+	if (viva > 0.0) {
+		// Il centro è un cuore caldo, i fianchi scendono nel magenta scuro: si legge tondo. Dentro, fili di luce che si
+		// torcono e salgono; le bolle diventano faville.
+		float y = dentro_tubo.y * 34.0;
+		float torce = rumore(vec2(y * 0.35 - tempo * 0.23, 3.0)) * 1.6;
+		float fili = rumore(vec2((ang + 0.5) * 7.0 + torce + tempo * 0.11, y * 0.55 - tempo * 0.35));
+		fili = pow(1.0 - abs(fili * 2.0 - 1.0), 5.0);
+		float cuore = 1.0 - taglio;
+		vec3 chiaro = mix(colore_vivo, vec3(1.0, 0.6, 0.72), 0.5);
+		vec3 corpo = mix(colore_vivo * vec3(0.22, 0.1, 0.24), colore_vivo * 1.1, cuore * cuore);
+		float pieno = smoothstep(0.0, 0.25, viva);
+		EMISSION = mix(EMISSION, corpo * (0.1 + luce_viva * 0.75) + luce_viva * chiaro * (fili * 0.22 + bolla * 0.9 + pelo * 0.35), pieno);
+		ALBEDO = mix(ALBEDO, colore_vivo * 0.12, pieno);
+		SPECULAR = mix(0.7, 0.35, pieno);
+	}
 }

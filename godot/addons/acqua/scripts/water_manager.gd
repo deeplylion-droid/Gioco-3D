@@ -307,7 +307,8 @@ func _update_glow_table() -> void:
 	for g in _glows:
 		if count >= MAX_GLOWS:
 			break
-		if not is_instance_valid(g) or not g.is_visible_in_tree():
+		# (al cambio di scena una luce può essere già fuori dall'albero: la sua posizione non esiste più)
+		if not is_instance_valid(g) or not g.is_inside_tree() or not g.is_visible_in_tree():
 			continue
 		var rows: Array = g.get_glow_rows() if g.has_method("get_glow_rows") else _glow_rows_for_light(g)
 		_glow_img.set_pixel(count * 2, 0, rows[0])

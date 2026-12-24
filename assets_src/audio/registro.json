@@ -1339,6 +1339,266 @@
   "lufs": -30.9,
   "lufs_max": -26.0
  },
+ "giocatore/getto_su_gomma_01": {
+  "file": "res://audio/giocatore/getto_su_gomma_01.ogg",
+  "canali": 1,
+  "durata": 0.781,
+  "loop": false,
+  "fonte": "sintesi",
+  "nota": "",
+  "lufs": -22.1,
+  "lufs_max": -15.0
+ },
+ "giocatore/getto_su_gomma_02": {
+  "file": "res://audio/giocatore/getto_su_gomma_02.ogg",
+  "canali": 1,
+  "durata": 0.774,
+  "loop": false,
+  "fonte": "sintesi",
+  "nota": "",
+  "lufs": -22.1,
+  "lufs_max": -15.0
+ },
+ "giocatore/getto_su_grata_01": {
+  "file": "res://audio/giocatore/getto_su_grata_01.ogg",
+  "canali": 1,
+  "durata": 1.281,
+  "loop": false,
+  "fonte": "sintesi",
+  "nota": "",
+  "lufs": -24.7,
+  "lufs_max": -16.0
+ },
+ "giocatore/getto_su_grata_02": {
+  "file": "res://audio/giocatore/getto_su_grata_02.ogg",
+  "canali": 1,
+  "durata": 1.362,
+  "loop": false,
+  "fonte": "sintesi",
+  "nota": "",
+  "lufs": -25.7,
+  "lufs_max": -16.0
+ },
+ "giocatore/getto_su_lei_01": {
+  "file": "res://audio/giocatore/getto_su_lei_01.ogg",
+  "canali": 1,
+  "durata": 1.445,
+  "loop": false,
+  "fonte": "sintesi",
+  "nota": "",
+  "lufs": -18.5,
+  "lufs_max": -14.0
+ },
+ "giocatore/getto_su_lei_02": {
+  "file": "res://audio/giocatore/getto_su_lei_02.ogg",
+  "canali": 1,
+  "durata": 1.408,
+  "loop": false,
+  "fonte": "sintesi",
+  "nota": "",
+  "lufs": -20.9,
+  "lufs_max": -14.0
+ },
+ "giocatore/getto_su_metallo_01": {
+  "file": "res://audio/giocatore/getto_su_metallo_01.ogg",
+  "canali": 1,
+  "durata": 1.697,
+  "loop": false,
+  "fonte": "sintesi",
+  "nota": "",
+  "lufs": -26.1,
+  "lufs_max": -15.2
+ },
+ "giocatore/getto_su_metallo_02": {
+  "file": "res://audio/giocatore/getto_su_metallo_02.ogg",
+  "canali": 1,
+  "durata": 1.495,
+  "loop": false,
+  "fonte": "sintesi",
+  "nota": "",
+  "lufs": -26.2,
+  "lufs_max": -15.9
+ },
+ "giocatore/getto_su_metallo_03": {
+  "file": "res://audio/giocatore/getto_su_metallo_03.ogg",
+  "canali": 1,
+  "durata": 2.107,
+  "loop": false,
+  "fonte": "sintesi",
+  "nota": "",
+  "lufs": -23.6,
+  "lufs_max": -14.0
+ },
+ "giocatore/getto_su_piastrella_01": {
+  "file": "res://audio/giocatore/getto_su_piastrella_01.ogg",
+  "canali": 1,
+  "durata": 0.62,
+  "loop": false,
+  "fonte": "sintesi",
+  "nota": "",
+  "lufs": -23.4,
+  "lufs_max": -15.0
+ },
+ "giocatore/getto_su_piastrella_02": {
+  "file": "res://audio/giocatore/getto_su_piastrella_02.ogg",
+  "canali": 1,
+  "durata": 0.699,
+  "loop": false,
+  "fonte": "sintesi",
+  "nota": "",
+  "lufs": -23.3,
+  "lufs_max": -15.0
+ },
+ "giocatore/getto_su_piastrella_03": {
+  "file": "res://audio/giocatore/getto_su_piastrella_03.ogg",
+  "canali": 1,
+  "durata": 0.647,
+  "loop": false,
+  "fonte": "sintesi",
+  "nota": "",
+  "lufs": -23.4,
+  "lufs_max": -15.0
+ },
+ "giocatore/getto_su_tessuto_01": {
+  "file": "res://audio/giocatore/getto_su_tessuto_01.ogg",
+  "canali": 1,
+  "durata": 0.4,
+  "loop": false,
+  "fonte": "sintesi",
+  "nota": "",
+  "lufs": null,
+  "lufs_max": -18.0
+ },
+ "giocatore/getto_su_tessuto_02": {
+  "file": "res://audio/giocatore/getto_su_tessuto_02.ogg",
+  "canali": 1,
+  "durata": 0.4,
+  "loop": false,
+  "fonte": "sintesi",
+  "nota": "",
+  "lufs": null,
+  "lufs_max": -18.0
+ },
+ "giocatore/getto_su_vetro_01": {
+  "file": "res://audio/giocatore/getto_su_vetro_01.ogg",
+  "canali": 1,
+  "durata": 0.734,
+  "loop": false,
+  "fonte": "sintesi",
+  "nota": "",
+  "lufs": -23.6,
+  "lufs_max": -16.0
+ },
+ "giocatore/getto_su_vetro_02": {
+  "file": "res://audio/giocatore/getto_su_vetro_02.ogg",
+  "canali": 1,
+  "durata": 0.805,
+  "loop": false,
+  "fonte": "sintesi",
+  "nota": "",
+  "lufs": -23.4,
+  "lufs_max": -16.0
+ },
+ "giocatore/lancia_colpo_01": {
+  "file": "res://audio/giocatore/lancia_colpo_01.ogg",
+  "canali": 1,
+  "durata": 0.88,
+  "loop": false,
+  "fonte": "sintesi",
+  "nota": "",
+  "lufs": -20.1,
+  "lufs_max": -13.0
+ },
+ "giocatore/lancia_colpo_02": {
+  "file": "res://audio/giocatore/lancia_colpo_02.ogg",
+  "canali": 1,
+  "durata": 0.881,
+  "loop": false,
+  "fonte": "sintesi",
+  "nota": "",
+  "lufs": -20.1,
+  "lufs_max": -13.0
+ },
+ "giocatore/lancia_colpo_03": {
+  "file": "res://audio/giocatore/lancia_colpo_03.ogg",
+  "canali": 1,
+  "durata": 0.88,
+  "loop": false,
+  "fonte": "sintesi",
+  "nota": "",
+  "lufs": -20.2,
+  "lufs_max": -13.0
+ },
+ "giocatore/lancia_grilletto": {
+  "file": "res://audio/giocatore/lancia_grilletto.ogg",
+  "canali": 1,
+  "durata": 0.09,
+  "loop": false,
+  "fonte": "sintesi",
+  "nota": "",
+  "lufs": null,
+  "lufs_max": -25.0
+ },
+ "giocatore/lancia_manometro": {
+  "file": "res://audio/giocatore/lancia_manometro.ogg",
+  "canali": 1,
+  "durata": 0.16,
+  "loop": false,
+  "fonte": "sintesi",
+  "nota": "",
+  "lufs": null,
+  "lufs_max": -25.0
+ },
+ "giocatore/lancia_sputo_01": {
+  "file": "res://audio/giocatore/lancia_sputo_01.ogg",
+  "canali": 1,
+  "durata": 0.22,
+  "loop": false,
+  "fonte": "sintesi",
+  "nota": "",
+  "lufs": null,
+  "lufs_max": -21.0
+ },
+ "giocatore/lancia_sputo_02": {
+  "file": "res://audio/giocatore/lancia_sputo_02.ogg",
+  "canali": 1,
+  "durata": 0.22,
+  "loop": false,
+  "fonte": "sintesi",
+  "nota": "",
+  "lufs": null,
+  "lufs_max": -21.0
+ },
+ "giocatore/lancia_tosse_01": {
+  "file": "res://audio/giocatore/lancia_tosse_01.ogg",
+  "canali": 1,
+  "durata": 0.34,
+  "loop": false,
+  "fonte": "sintesi",
+  "nota": "",
+  "lufs": null,
+  "lufs_max": -19.0
+ },
+ "giocatore/lancia_tosse_02": {
+  "file": "res://audio/giocatore/lancia_tosse_02.ogg",
+  "canali": 1,
+  "durata": 0.34,
+  "loop": false,
+  "fonte": "sintesi",
+  "nota": "",
+  "lufs": null,
+  "lufs_max": -19.0
+ },
+ "giocatore/lancia_tosse_03": {
+  "file": "res://audio/giocatore/lancia_tosse_03.ogg",
+  "canali": 1,
+  "durata": 0.34,
+  "loop": false,
+  "fonte": "sintesi",
+  "nota": "",
+  "lufs": null,
+  "lufs_max": -19.0
+ },
  "giocatore/passo_acqua_01": {
   "file": "res://audio/giocatore/passo_acqua_01.ogg",
   "canali": 1,

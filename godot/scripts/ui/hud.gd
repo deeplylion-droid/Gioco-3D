@@ -14,6 +14,9 @@ extends CanvasLayer
 @export var player: Player
 ## Secondi in cui resta visibile un messaggio.
 @export var message_time := 2.5
+## Le frasi «Serbatoio vuoto» e «Serbatoio pieno» (17 dicembre): dal 24 dicembre lo dicono la lancia che tossisce e l'ago.
+@export var messaggi_zaino := false
+var mirino: Mirino
 
 var _prompt: Label
 ## Il disegno del gesto e il tasto accanto (la lettera nel tasto disegnato).
@@ -97,6 +100,7 @@ func _ready() -> void:
 		player = get_parent() as Player
 	if player == null:
 		return
+	mirino.player = player
 	aiuti = Aiuti.new(_radice)
 	aiuti.player = player
 	add_child(aiuti)
@@ -380,6 +384,9 @@ func _process(delta: float) -> void:
 		_aggiorna_comando()
 	_aggiorna_centro(delta)
 	_aggiorna_salvato(delta)
+	# (il mirino della pompa, squadra meccaniche: tace quando c'è l'anello di una cosa da usare)
+	if mirino:
+		mirino.modulate.a = 0.0 if _anello.visible else 1.0
 	if player and player.water_pack:
 		var pack := player.water_pack
 		_tank_bar.visible = pack.equipped and pack.tank_enabled and pack.tank_indicator == WaterPack.TankIndicator.HUD_BAR
@@ -479,7 +486,7 @@ func _aggiorna_centro(delta: float) -> void:
 	else:
 		_punto_t = maxf(0.0, _punto_t - delta)
 	var libero := player == null or player.input_enabled
-	_puntino.visible = not _anello.visible and _segno_t <= 0.0 and libero and (modo == 2 or modo == 1 and _punto_t > 0.0)
+	_puntino.visible = not _anello.visible and not (mirino and mirino.occupa) and _segno_t <= 0.0 and libero and (modo == 2 or modo == 1 and _punto_t > 0.0)
 	_puntino.modulate.a = 1.0 if modo == 2 else clampf(_punto_t / 0.2, 0.0, 1.0)
 	if _segno_t > 0.0:
 		_segno_t -= delta
@@ -583,6 +590,8 @@ func _build() -> void:
 	_anello.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_anello.visible = false
 	root.add_child(_anello)
+	mirino = Mirino.new()
+	root.add_child(mirino)
 	_prompt = _label(root, 0.56, 20)
 	# il disegno del gesto col tasto accanto, sotto il mirino
 	# (a 1280×720 il disegno è sui 75 px, il tasto in proporzione; con lo stretch canvas_items scala con l'altezza

@@ -21,6 +21,12 @@ var lingua := "it"
 
 
 func _ready() -> void:
+	# i testi delle squadre: res://lingue/<squadra>.csv, fatti come testi.csv (keys, it, en). Si trovano da soli
+	for f in ResourceLoader.list_directory("res://lingue"):
+		if f.ends_with(".translation") and not f.begins_with("testi."):
+			var tr_squadra := load("res://lingue/" + f) as Translation
+			if tr_squadra:
+				TranslationServer.add_translation(tr_squadra)
 	var da_env := OS.get_environment("LINGUA")
 	if da_env in LINGUE:
 		lingua = da_env

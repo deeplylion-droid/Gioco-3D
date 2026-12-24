@@ -85,6 +85,11 @@ func _ready() -> void:
 	_find_pack.call_deferred()
 
 
+## Il materiale dell'acqua dentro (LanternaViva ci fa battere la luce).
+func materiale_dell_acqua() -> ShaderMaterial:
+	return _water_mat
+
+
 ## I materiali del serbatoio, uguali a quelli che crea [method _ready]: il riscaldamento degli shader li disegna uno
 ## alla volta dietro la schermata di caricamento (RiscaldamentoShader.materiali). Creati tutti insieme con la lancia
 ## erano 16 pipeline in un fotogramma, e la luce di lei sul serbatoio ne compilava una a gioco avviato
