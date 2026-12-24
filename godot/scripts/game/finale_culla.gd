@@ -845,6 +845,14 @@ func _batti() -> void:
 
 
 func _appendi() -> void:
+	# la tanica vera, con l'acqua che si ha davvero (squadra meccaniche); se no la mia
+	var zaino: Object = _pl.get(&"water_pack") if _pl else null
+	if zaino and zaino.has_method(&"copia_appesa"):
+		var vera := zaino.call(&"copia_appesa") as Node3D
+		if vera:
+			_tanica.queue_free()
+			_tanica = vera
+			add_child(_tanica)
 	_tanica.visible = true
 	_rosa.position = Vector3.ZERO
 
@@ -985,6 +993,8 @@ func _fase_tocchi() -> void:
 			Percezione.verso_di_te(true)
 		_suona(&"tre_colpi", BARCA + BarcaCulla.GANCIO + Vector3.DOWN * 0.3, &"gonfiabile_colpito", 2.0)
 		_rosa_vuole = [0.5, 1.0, 1.8][i]
+		if _tanica.has_method(&"batti"):
+			_tanica.call(&"batti", [0.5, 0.75, 1.0][i])
 		_tanica.position += Vector3(0.012, 0, 0)
 		if i == 0:
 			for a in attori:
@@ -1094,7 +1104,8 @@ func _process(delta: float) -> void:
 		if _rosa_vuole > 0.0 or _rosa.light_energy > 0.001:
 			var batte := 0.62 + 0.38 * LuceDiLei.onda(fmod(Time.get_ticks_msec() * 0.001 * 1.1, 1.0))
 			_rosa.light_energy = lerpf(_rosa.light_energy, _rosa_vuole * batte, 1.0 - exp(-delta * 9.0))
-			(_tanica.get_meta(&"acqua") as StandardMaterial3D).emission_energy_multiplier = _rosa.light_energy * 1.6
+			if _tanica.has_meta(&"acqua"):
+				(_tanica.get_meta(&"acqua") as StandardMaterial3D).emission_energy_multiplier = _rosa.light_energy * 1.6
 			for m in _teli:
 				m.set_shader_parameter(&"rosa", _rosa.light_energy * 0.20)
 	if _a_letto and is_instance_valid(_pl) and fase != &"culla":
