@@ -25,10 +25,10 @@ const INIZIO := 3.0
 ## Dove sta chi gioca, e dove sta il centro della barca.
 const TU := Vector3(0, 0, -4.1)
 const BARCA := Vector3(0, 0, -7.45)
-const RAGGIO := 0.90
+const RAGGIO := 1.0
 ## L'ombra piccola sta un passo più in fuori, così sul muro ci sta tutta intera (e le altre no).
 const RAGGIO_OMBRA := 1.16
-const LANTERNA := 5.0
+const LANTERNA := 6.0
 ## Un passo per nota: la ninna nanna va a 89,7 battiti, una nota ogni battito e mezzo.
 const PASSO := 60.0 / 89.7 * 1.6
 const OBLO := Vector3(0, 2.02, -9.44)
@@ -120,7 +120,7 @@ func _costruisci() -> void:
 	_lanterna = OmniLight3D.new()
 	_lanterna.light_color = CALDA
 	_lanterna.omni_range = 11.0
-	_lanterna.omni_attenuation = 0.8
+	_lanterna.omni_attenuation = 0.5
 	_lanterna.light_energy = 0.0
 	_lanterna.shadow_enabled = true
 	_lanterna.shadow_bias = 0.03
@@ -159,6 +159,7 @@ func _costruisci() -> void:
 	_flash.shadow_enabled = true
 	add_child(_flash)
 	_teli_bianchi()
+	_barchette()
 	_oblo()
 	_tanica = _crea_tanica()
 	_tanica.visible = false
@@ -167,7 +168,7 @@ func _costruisci() -> void:
 	foto.visible = false
 	add_child(foto)
 	var cl := CanvasLayer.new()
-	cl.layer = 80
+	cl.layer = 44     # (sotto la Lente: dopo il flash, sul nero resta l'impronta delle ombre)
 	_nero = ColorRect.new()
 	_nero.color = Color(0, 0, 0, 0)
 	_nero.set_anchors_preset(Control.PRESET_FULL_RECT)
@@ -276,7 +277,7 @@ func _teli_bianchi() -> void:
 		var arr := q.get_mesh_arrays()
 		var uv: PackedVector2Array = arr[Mesh.ARRAY_TEX_UV]
 		for i in uv.size():
-			uv[i] = uv[i] * (t[0] as Vector2) / 3.2
+			uv[i] = uv[i] * (t[0] as Vector2) / 4.6
 		arr[Mesh.ARRAY_TEX_UV] = uv
 		var am := ArrayMesh.new()
 		am.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arr)
@@ -288,6 +289,27 @@ func _teli_bianchi() -> void:
 		mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		add_child(mi)
 		_teli.append(m)
+
+
+## Per terra, lungo i muri, le loro barchette di carta: tutte con la prua al vetro tondo.
+func _barchette() -> void:
+	var caso := RandomNumberGenerator.new()
+	caso.seed = 8
+	var flotta: GDScript = preload("res://scripts/racconto/sala/flotta.gd")
+	var mm := MultiMesh.new()
+	mm.transform_format = MultiMesh.TRANSFORM_3D
+	mm.mesh = flotta.barchetta(0.17)
+	mm.instance_count = 34
+	for i in mm.instance_count:
+		var lato := -1.0 if i % 2 == 0 else 1.0
+		var p := Vector3(lato * caso.randf_range(2.05, MEZZA - 0.18), 0.001, -caso.randf_range(INIZIO + 0.3, FONDO - 0.3))
+		var verso := (Vector3(OBLO.x, 0, OBLO.z - 1.0) - p).normalized().rotated(Vector3.UP, caso.randf_range(-0.16, 0.16))
+		mm.set_instance_transform(i, Transform3D(Basis.looking_at(verso).scaled(Vector3.ONE * caso.randf_range(0.8, 1.15)), p))
+	var m := MultiMeshInstance3D.new()
+	m.name = "Barchette"
+	m.multimesh = mm
+	m.material_override = flotta._carta(Color(0.70, 0.68, 0.62))
+	add_child(m)
 
 
 func _oblo() -> void:
@@ -472,7 +494,7 @@ func _salta(f: StringName) -> void:
 	match f:
 		&"barca":
 			_ombra_piccola.visible = false
-			_accendi_lanterna(0.9)
+			_accendi_lanterna(1.6)
 			barca.visible = true
 			_lampada_barca.light_energy = 5.5
 			_mare.set_shader_parameter(&"forza", 0.55)
@@ -688,7 +710,7 @@ func _fase_barca() -> void:
 	_lampada_barca.light_energy = 5.5
 	create_tween().tween_method(func(v: float): _mare.set_shader_parameter(&"forza", v), 0.0, 0.55, 3.0)
 	await _dopo(1.7)
-	create_tween().tween_method(_accendi_lanterna, LANTERNA, 0.9, 2.5)
+	create_tween().tween_method(_accendi_lanterna, LANTERNA, 1.6, 2.5)
 	_ombra_piccola.visible = false
 	for i in 6:
 		attori[i].metti(&"guarda", 0.0)
@@ -825,6 +847,9 @@ func _ti_guardano(secondi: float) -> void:
 	for a in attori:
 		_voltati(a, BARCA + Vector3(0, 0, 0.75))
 		a.guarda(to_global(BARCA + BarcaCulla.OCCHI), secondi)
+	# l'agnellino e chi gli sta di fronte si sporgono dentro, oltre il bordo
+	for i: int in [1, 3]:
+		attori[i].create_tween().tween_property(attori[i], "rotation:x", 0.24, secondi * 1.6).set_trans(Tween.TRANS_SINE)
 
 
 func _guarda_dal_letto(_s: float) -> void:
@@ -925,9 +950,16 @@ func _fase_mani() -> void:
 
 # --- 76: toc. Toc. Toc. Hai chiuso fuori lei, e ti sei portato dentro il suo mare
 func _fase_tocchi() -> void:
-	Percezione.verso_di_te(true)
+	# le gocce sugli occhi si fermano (è qui), e al terzo colpo vengono verso di te
+	if GocceOcchi.quante() < 10:
+		GocceOcchi.bagna(10, 1.2)
+	await _dopo(1.4)
+	Percezione.trattieni(1.0)
+	await _dopo(1.0)
 	for i in 3:
-		_suona(&"tre_colpi", BARCA + BarcaCulla.GANCIO + Vector3.DOWN * 0.3, &"vetro_toc", 2.0)
+		if i == 2:
+			Percezione.verso_di_te(true)
+		_suona(&"tre_colpi", BARCA + BarcaCulla.GANCIO + Vector3.DOWN * 0.3, &"gonfiabile_colpito", 2.0)
 		_rosa_vuole = [0.5, 1.0, 1.8][i]
 		_tanica.position += Vector3(0.012, 0, 0)
 		if i == 0:
@@ -986,6 +1018,8 @@ func _fase_flash() -> void:
 func _fase_fotografia() -> void:
 	_nero.color.a = 1.0
 	Percezione.verso_di_te(false)
+	Percezione.libera()
+	GocceOcchi.asciuga()
 	_pl.input_enabled = false
 	_a_letto = false
 	await _dopo(1.6)
@@ -1004,10 +1038,9 @@ func _fase_fotografia() -> void:
 	var quadro := PrimaInquadratura.nuova()
 	quadro.position = Vector3(0, 1.2, -5.2)
 	add_child(quadro)
-	quadro.due_mani = true
 	RegiaCamera.lascia(&"finale_letto", 0.0)
 	RegiaCamera.scena(&"finale_foto", quadro.camera(), quadro.CAMPO)
-	quadro.prendi(_pl, attori[1])
+	quadro.prendi(_pl)
 	quadro.lumino(TURCHESE.lerp(Color.WHITE, 0.25), 0.34, 1.4)
 	create_tween().tween_property(_nero, "color:a", 0.0, 1.2)
 	await _dopo(3.2)
