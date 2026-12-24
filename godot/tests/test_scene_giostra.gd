@@ -1,6 +1,6 @@
 extends Node
 ## I teatrini della giostra del fiume (ScenaGiostra: Colazione, Bagnetto, Festa; docs/visione/reparti/risalita_fiume.md, 4 e 7),
-## nel fiume vero, allo svelto (si salta da un punto all'altro): al primo giro ogni scena si accende prima della sua fermata, la
+## nel fiume vero, allo svelto (si salta da un punto all'altro): al primo giro ogni scena si accende prima di arrivarci (Colazione e Bagnetto si vedono passando), alla Festa la
 ## corrente si ferma lì davanti e poi riparte, e la scena si spegne passata; alla Festa le sagome sono sette, poi sei, e il
 ## cappellino finisce in acqua; dal secondo giro niente fermate, e al settimo posto c'è un grande; dal terzo i pupazzi stanno
 ## sull'orlo dell'acqua. Dopo un morso si riparte dall'ultima scena passata.
@@ -63,8 +63,9 @@ func _run() -> void:
 			fl.v = 2.0
 			await _passi(3)
 			var accesa := await _fino(func() -> bool: return sc.viva, 6.0)
-			var ferma := await _fino(func() -> bool: return sc.ferma, 8.0) if giro == 0 else false
-			if giro == 0:
+			var sosta: bool = giro == 0 and sc.durata > 0.0
+			var ferma := await _fino(func() -> bool: return sc.ferma, 8.0) if sosta else false
+			if sosta:
 				var c := sc.to_local(fl.ciambella())
 				check(accesa and ferma and absf(c.x) < 0.5, "%s: accesa, e la corrente si ferma davanti (%.1f m)" % [nome, c.x])
 				if nome == "Festa":
@@ -76,7 +77,8 @@ func _run() -> void:
 			else:
 				await _passi(60)
 				check(accesa and not sc.ferma and fl.v > 1.0, "%s: niente fermata" % nome)
-				check((sc.get("_grande") as Node3D).is_visible_in_tree(), "al settimo posto c'è un grande")
+				if giro > 0:
+					check((sc.get("_grande") as Node3D).is_visible_in_tree(), "al settimo posto c'è un grande")
 				if giro == 2:
 					var p := sc._pupazzi[0]
 					check(absf(sc.to_local(p.global_position).z + 1.2) < 0.5, "i pupazzi sull'orlo dell'acqua (%.1f)" % sc.to_local(p.global_position).z)
