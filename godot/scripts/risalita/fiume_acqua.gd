@@ -10,7 +10,7 @@ extends Node
 const SHADER := preload("res://shaders/fiume/acqua_fiume.gdshader")
 const N_CORPI := 4
 ## I corpi di serie: la ciambella e lui; gli altri due sono liberi.
-enum Corpo { CIAMBELLA, SQUALO, TERZO, QUARTO }
+enum Massa { CIAMBELLA, SQUALO, TERZO, QUARTO }
 
 var fiume: FiumeLento
 var calma := 0.0
@@ -46,7 +46,7 @@ static func materiale(lastra := false) -> ShaderMaterial:
 
 ## Un corpo che gonfia il pelo in [param dove] (globale): raggio e altezza della gobba (m), verso, scia (0-1) e schiuma
 ## (0-1). Altezza e scia a 0 lo tolgono.
-func corpo(chi: int, dove: Vector3, raggio: float, alto: float, verso := Vector3.ZERO, scia := 0.0, schiuma := 0.0) -> void:
+func corpo(chi: Massa, dove: Vector3, raggio: float, alto: float, verso := Vector3.ZERO, scia := 0.0, schiuma := 0.0) -> void:
 	if absf(alto) < 0.0005 and scia < 0.005:
 		_corpi[chi] = Vector4.ZERO
 		return
@@ -91,9 +91,9 @@ func _process(delta: float) -> void:
 	if fiume and fiume.a_bordo():
 		var c := fiume.ciambella()
 		var d := fiume.tratto.direzione(fiume.s)
-		corpo(Corpo.CIAMBELLA, c, 0.75, -0.02, d, clampf(va / 3.0, 0.0, 1.0) * 0.5 * (1.0 - calma), 0.15)
+		corpo(Massa.CIAMBELLA, c, 0.75, -0.02, d, clampf(va / 3.0, 0.0, 1.0) * 0.5 * (1.0 - calma), 0.15)
 	else:
-		corpo(Corpo.CIAMBELLA, Vector3.ZERO, 0.0, 0.0)
+		corpo(Massa.CIAMBELLA, Vector3.ZERO, 0.0, 0.0)
 	for m in materiali:
 		m.set_shader_parameter(&"metri", _metri)
 		m.set_shader_parameter(&"calma", calma)
