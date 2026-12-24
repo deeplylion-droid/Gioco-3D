@@ -110,6 +110,7 @@ var _attacco_t := 0.0
 var _pausa := 0.0
 var _colpi := 0
 var _riordina_da := Vector3.ZERO
+var _vicina := false
 
 
 ## Un passo del tempo.
@@ -141,9 +142,9 @@ func passo(dt: float) -> void:
 			var i := _in_braccio()
 			if i > 0:
 				# lo porta fino all'ormeggio: lei gli sta accanto, dalla parte opposta al giocatore che aspetta
-				var k := smoothstep(0.0, 1.0, clampf(_t / (RIORDINA_T - 0.5), 0.0, 1.0))
-				_metti(_fuori_dall_isola(_riordina_da.lerp(_accanto(ORMEGGI[i]), k)), dt)
-			if _t >= RIORDINA_T:
+				var a := _accanto(ORMEGGI[i])
+				_vicina = _avanza_verso(dt, a, maxf(_pianta(_riordina_da, a) * 1.4 / (RIORDINA_T - 0.5), 1.5), 0.15)
+			if _t >= RIORDINA_T and (_vicina or _t >= RIORDINA_T * 2.0):
 				if i > 0:
 					_canotto(i, Canotto.ORMEGGIO)
 				if cassa != "":
@@ -251,6 +252,11 @@ func colpisci_disco() -> bool:
 			_parti("B")
 	elif not grata_aperta and fase == Fase.VA and _meta == "B" and not _oltre_la_grata():
 		_parti("B")
+	elif not grata_aperta and fase == Fase.VA and _oltre_la_grata():
+		# (chiamata da un'altra cassa mentre usciva: resta dentro ad ascoltare)
+		_strada.clear()
+		_meta = "dentro"
+		_cambia(Fase.ASCOLTA)
 	elif not grata_aperta and fase == Fase.TORNA and _oltre_la_grata():
 		_strada.clear()
 		_cambia(Fase.CHIUSA)
@@ -519,6 +525,7 @@ func _ferma_alle_sbarre() -> bool:
 func _riordina() -> void:
 	_strada.clear()
 	_riordina_da = pos
+	_vicina = false
 	_cambia(Fase.RIORDINA)
 
 
@@ -633,12 +640,12 @@ func _avanza(dt: float, v: float, v_canale: float) -> bool:
 
 
 ## Dritta a un punto della vasca girando intorno all'isola. Vero quando ci arriva (entro 1 m).
-func _avanza_verso(dt: float, q: Vector3, vel: float) -> bool:
+func _avanza_verso(dt: float, q: Vector3, vel: float, entro := 1.0) -> bool:
 	_strada.clear()
 	var dir := q - pos
-	if dir.length() < 1.0:
+	if dir.length() < entro:
 		return true
-	var avanti := pos + dir.normalized() * vel * dt
+	var avanti := pos + dir.normalized() * minf(vel * dt, dir.length())
 	var r := Vector2(avanti.x, avanti.z)
 	if r.length() < ISOLA_R + 0.7:
 		# scivola lungo l'isola

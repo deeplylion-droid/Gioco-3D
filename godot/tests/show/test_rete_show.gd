@@ -38,14 +38,16 @@ func avanti(r: ReteShow, s: float) -> bool:
 		r.passo(DT)
 		if not ReteShow.in_acqua(r.pos):
 			fuori += 1
-			if fuori < 4:
+			if fuori < 6:
 				print("       fuori: %s fase %d meta %s" % [r.pos, r.fase, r._meta])
 		if prima.distance_to(r.pos) > 1.2 and r.fase != ReteShow.Fase.CULLA:
 			fuori += 1
-			if fuori < 4:
+			if fuori < 6:
 				print("       salto: %s -> %s fase %d" % [prima, r.pos, r.fase])
 		if prima.z < 0.0 and (prima.x < -9.0) != (r.pos.x < -9.0) and not r.grata_aperta:
 			fuori += 1
+			if fuori < 6:
+				print("       grata: %s -> %s fase %d meta %s" % [prima, r.pos, r.fase, r._meta])
 		if r.preso_ora:
 			return false
 	return true
