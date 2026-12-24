@@ -32,6 +32,9 @@ void vertex() {
 	NORMAL = normalize((VIEW_MATRIX * vec4(CAMERA_POSITION_WORLD - p, 0.0)).xyz);
 	v_uv = UV;
 	v_a = nave_acqua.x * mix(min(goccia.x * 1.6 / w, 1.0), 1.0, ferma) * step(s.w, 0.25 + 0.75 * nave_acqua.x) * smoothstep(0.0, 0.03, k);
+	// righe irregolari: a raffiche, e ognuna con la sua forza
+	float raffica = 0.35 + 1.1 * nave_rumore(vec2(s.x * 6.0 + nave_moto.w * 0.7, o.x * 3.0 + s.y * 2.0));
+	v_a *= mix(raffica * (0.35 + 1.0 * s.z), 1.0, max(ferma, clamp(nave_lampo * 2.0, 0.0, 1.0)));
 	// vicinissima agli occhi sparisce
 	v_a *= smoothstep(0.25, 0.7, dist);
 }
@@ -44,6 +47,6 @@ void fragment() {
 	a = mix(a, perla, ferma);
 	ALBEDO = tinta;
 	BACKLIGHT = vec3(0.8);
-	EMISSION = tinta * (0.09 + 0.05 * ferma + 1.5 * nave_lampo) + rosa * v_rosa * 1.4;
+	EMISSION = tinta * (0.012 + 0.10 * ferma + 1.5 * nave_lampo) + rosa * v_rosa * 1.4;
 	ALPHA = a * v_a * 0.85;
 }

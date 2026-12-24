@@ -17,7 +17,11 @@ uniform float luce = 1.0;
 uniform float condensa : hint_range(0.0, 1.0) = 0.3;
 // il disegno col dito dall'altra parte: 0 niente, 1 finito
 uniform float disegno : hint_range(0.0, 1.0) = 0.0;
-uniform float disegno_z = 1e6;             // su quale oblo' (z del suo centro)
+uniform vec3 disegno_dove = vec3(1e6);     // il centro dell'oblo' col disegno
+// il palmo o il getto che puliscono (vetri_appannati.gd): la maschera, su quale oblo', quanto e' ancora aperta
+uniform sampler2D pulito_tex : hint_default_black, repeat_disable;
+uniform vec3 pulito_c = vec3(1e6);
+uniform float pulito : hint_range(0.0, 1.0) = 0.0;
 
 // gli oblo' che non danno sul mare (in sala i sette a est contro la torre): x > cieco.x e z < cieco.y restano appannati e neri
 uniform vec2 cieco = vec2(1e6, -1e6);
@@ -176,14 +180,19 @@ void fragment() {
 	float c = condensa * (0.55 + 0.45 * nave_fbm3(pv * 7.0)) * (0.75 + 0.5 * smoothstep(0.3, 1.0, r) - 0.25 * q.y);
 	float colata = smoothstep(0.55, 0.9, nave_rumore(vec2(pv.x * 45.0, pv.y * 1.3 + 4.0)));
 	c *= 1.0 - 0.6 * colata * smoothstep(0.6, -0.2, q.y);
-	if (abs(v_w.z - disegno_z) < 0.4 && v_w.y < 3.0) {
+	bool col_dito = distance(v_w, disegno_dove) < 0.45;
+	if (pulito > 0.0 && distance(v_w, pulito_c) < 0.45) {
+		vec2 pu = vec2(v_w.z - pulito_c.z, pulito_c.y - v_w.y) / 0.8 + 0.5;
+		c *= 1.0 - 0.95 * smoothstep(1.0 - pulito, 1.05 - pulito * 0.7, texture(pulito_tex, pu).r);
+	}
+	if (col_dito) {
 		vec2 qd = vec2(q.x, q.y);
-		c = max(c, 0.8 * step(0.0, disegno));
+		c = max(c, 0.8 * smoothstep(0.0, 0.12, disegno));
 		c *= 1.0 - 0.92 * dito(vec2(qd.x, qd.y), disegno);
 	}
 	c = clamp(c, 0.0, 0.95);
 	vec3 media = e_cieco ? buio * 0.5 : mix(orizzonte * 0.5, sotto * 0.5, step(su, 0.0)) + colore_lampo * nave_lampo * 0.35;
-	col = mix(col, media * (0.55 + 0.6 * step(0.0, disegno) * step(abs(v_w.z - disegno_z), 0.4)), c);
+	col = mix(col, media * (0.55 + 0.6 * (col_dito ? smoothstep(0.0, 0.12, disegno) : 0.0)), c);
 	col *= mix(1.0, 0.3, smoothstep(0.75, 1.0, r));
 	ALBEDO = mix(vec3(0.004), vec3(0.32, 0.36, 0.37), c * 0.55);
 	ROUGHNESS = mix(0.05, 0.65, c);

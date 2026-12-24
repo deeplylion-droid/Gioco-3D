@@ -16,21 +16,26 @@ const BUCHI := [
 ]
 const PROFONDO := 1.6
 const STRISCE := 320
+const SCHIZZI := 40
 const FORZA := 0.35
 const FORZA_AL_BUIO := 0.65
 
 const OBLO := preload("res://addons/grafica/nave/oblo_mare.gdshader")
 const PIOGGIA := preload("res://addons/grafica/nave/pioggia_buco.gdshader")
 const VELO := preload("res://addons/grafica/nave/velo_pioggia.gdshader")
+const SPRUZZI := preload("res://addons/grafica/nave/spruzzi_pioggia.gdshader")
 const CERCHI := preload("res://addons/grafica/nave/cerchi_pioggia.gdshader")
 
 ## La radice della sala (dove stanno gli oblò).
 var sala: Node3D
 var zona: ZonaNave
 var onda: OndaSala
+## La condensa sugli oblò (vetri_appannati.gd): si pulisce col palmo o col getto.
+var vetri: Node3D
 var _pioggia: MultiMeshInstance3D
 var _cerchi: MultiMeshInstance3D
 var _velo: MultiMeshInstance3D
+var _spruzzi: MultiMeshInstance3D
 var _nebbie: Array[FogVolume] = []
 var _giu := Vector3.ZERO
 var _tocco := 0.0
@@ -83,7 +88,7 @@ static func campioni() -> Array[Node3D]:
 	var out: Array[Node3D] = []
 	var q := QuadMesh.new()
 	var piano := PlaneMesh.new()
-	for f in ["pioggia_buco", "velo_pioggia", "cerchi_pioggia", "aria_vicina", "fiato", "perle", "oblo_mare", "lama_onda", "fascio"]:
+	for f in ["pioggia_buco", "velo_pioggia", "cerchi_pioggia", "spruzzi_pioggia", "aria_vicina", "fiato", "perle", "oblo_mare", "lama_onda", "fascio"]:
 		var m := ShaderMaterial.new()
 		m.shader = load("res://addons/grafica/nave/%s.gdshader" % f)
 		var g: GeometryInstance3D
@@ -93,7 +98,7 @@ static func campioni() -> Array[Node3D]:
 		else:
 			var mm := MultiMesh.new()
 			mm.transform_format = MultiMesh.TRANSFORM_3D
-			mm.use_custom_data = f in ["pioggia_buco", "aria_vicina", "fiato", "perle"]
+			mm.use_custom_data = f in ["pioggia_buco", "spruzzi_pioggia", "aria_vicina", "fiato", "perle"]
 			mm.mesh = piano if f == "cerchi_pioggia" else q
 			mm.instance_count = 1
 			mm.set_instance_transform(0, Transform3D.IDENTITY)
@@ -123,6 +128,10 @@ func _oblo() -> void:
 		var mat := o.mesh.surface_get_material(i)
 		if mat and mat.resource_name == "M_amb_vetro_oblo":
 			o.set_surface_override_material(i, m)
+	vetri = preload("res://addons/grafica/nave/vetri_appannati.gd").new()
+	vetri.name = "VetriAppannati"
+	vetri.mat = m
+	add_child(vetri)
 	# I muri hanno i fori veri: senza l'ombra dei vetri il lampo radente stampa i dischi sul pavimento.
 	o.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 
@@ -238,6 +247,7 @@ func _colonne() -> void:
 	piano.size = Vector2.ONE
 	_cerchi = _multi(piano, CERCHI, BUCHI.size(), false)
 	_velo = _multi(q, VELO, BUCHI.size(), false)
+	_spruzzi = _multi(q, SPRUZZI, BUCHI.size() * SCHIZZI, true)
 	for i in BUCHI.size():
 		var b: Array = BUCHI[i]
 		var alta: float = b[0].y - b[2]
@@ -245,6 +255,10 @@ func _colonne() -> void:
 			var n := i * STRISCE + k
 			_pioggia.multimesh.set_instance_transform(n, Transform3D(Basis.from_scale(Vector3(b[1], alta, PROFONDO)), b[0]))
 			_pioggia.multimesh.set_instance_custom_data(n, Color(caso.randf(), caso.randf(), caso.randf(), caso.randf()))
+		for k in SCHIZZI:
+			_spruzzi.multimesh.set_instance_transform(i * SCHIZZI + k, Transform3D(Basis.from_scale(Vector3(b[1], alta, PROFONDO)),
+					Vector3(b[0].x, b[2], b[0].z)))
+			_spruzzi.multimesh.set_instance_custom_data(i * SCHIZZI + k, Color(caso.randf(), caso.randf(), caso.randf(), caso.randf()))
 		_velo.multimesh.set_instance_transform(i, Transform3D(Basis.from_scale(Vector3(b[1], alta, PROFONDO)), b[0]))
 		_cerchi.multimesh.set_instance_transform(i, Transform3D(Basis.from_scale(Vector3(b[1] + 0.8, alta, 2.4)),
 				Vector3(b[0].x, b[2] + 0.02, b[0].z)))
@@ -253,7 +267,7 @@ func _colonne() -> void:
 		fv.shape = RenderingServer.FOG_VOLUME_SHAPE_CYLINDER
 		fv.size = Vector3(b[1] + 0.6, alta, PROFONDO + 0.6)
 		var fm := FogMaterial.new()
-		fm.density = 0.05
+		fm.density = 0.035
 		fm.albedo = Color(0.75, 0.82, 0.9)
 		fm.edge_fade = 0.7
 		fv.material = fm
@@ -289,8 +303,12 @@ func _process(delta: float) -> void:
 	_pioggia.visible = piove
 	_cerchi.visible = piove
 	_velo.visible = piove
+	_spruzzi.visible = piove
+	var chiara: float = clampf(Nave.lampo_adesso * 1.5, 0.0, 1.0)
 	for f in _nebbie:
-		f.visible = piove
+		f.visible = piove and chiara > 0.02   # in calma niente nebbia: sembrava una tenda
+		if f.visible:
+			(f.material as FogMaterial).density = 0.05 * chiara
 	if not piove:
 		return
 	if not Nave.giu.is_equal_approx(_giu):

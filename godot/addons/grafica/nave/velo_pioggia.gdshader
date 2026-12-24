@@ -1,4 +1,4 @@
-// La colonna di pioggia vista da lontano: un nastro per buco, girato verso chi guarda e lungo la verticale vera, con le
+// Solo nel lampo (in calma non c'è: la pioggia si vede davanti alle luci). La colonna di pioggia vista da lontano: un nastro per buco, girato verso chi guarda e lungo la verticale vera, con le
 // strisce che corrono in giù. Tiene insieme le gocce (pioggia_buco), che da sole a quindici metri sono puntini.
 // La base dell'istanza: x e z le misure del buco, y quanto è alta la caduta.
 shader_type spatial;
@@ -44,8 +44,8 @@ void fragment() {
 	// raffiche: la colonna non è mai uguale
 	a *= 0.55 + 0.9 * nave_rumore(vec2(v_m.y * 0.35 - t * 2.6, v_seme));
 	float bordo = abs(v_m.x) / v_largo;
-	a *= smoothstep(1.0, 0.1, bordo + 0.35 * nave_rumore(vec2(v_m.x * 3.0 + v_seme, v_m.y * 0.8 - t * 3.0)));
-	a *= smoothstep(0.0, 0.12, v_alto) * smoothstep(1.8, 5.0, -VERTEX.z);
+	a *= smoothstep(1.0, 0.25, bordo + 0.25 * nave_rumore(vec2(v_m.x * 3.0 + v_seme, v_m.y * 0.8 - t * 3.0)));
+	a *= smoothstep(0.0, 0.03, v_alto) * smoothstep(1.8, 5.0, -VERTEX.z);
 	a *= nave_acqua.x * (1.0 - nave_acqua.w);
-	ALBEDO = (tinta * (0.035 + 0.55 * nave_lampo) + rosa * v_rosa * 0.25) * a;
+	ALBEDO = (tinta * 0.75 * nave_lampo + rosa * v_rosa * 0.12) * a;
 }
