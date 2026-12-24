@@ -81,6 +81,10 @@ func _ready() -> void:
 	cervello.carica_dati(_json(SPECCHI), _json(CARTE), _json(SCENE))
 	GameState.player_respawned.connect(_su_ripartenza)
 	GameState.luci_cambiate.connect(_su_luci)
+	GameState.player_died.connect(func(causa: StringName) -> void:
+		if causa == &"medusa" and GameState.player:
+			# (dopo la scelta della scena di morte: la prima volta è la prima)
+			_RICORDI.preso_in.call_deferred(GameState.player.global_position))
 
 
 static func _json(p: String) -> Dictionary:
@@ -128,6 +132,24 @@ func gioca() -> bool:
 	if _smessa:
 		return false
 	return umore in [CervelloLei.Umore.CURIOSA, CervelloLei.Umore.COMPAGNA] and not _RICORDI.offesa(_orologio)
+
+
+## Come ti prende, secondo quello che ti ha tradito (MorteLei): le spalle voltate, la luce (la sua o la tua tanica), i
+## rumori. Finché «In fila» non c'è, i rumori valgono come la luce.
+func presa_per(_causa: StringName) -> StringName:
+	var g := GameState.player
+	if g and is_instance_valid(g) and c_e:
+		var d := (punto_luce - g.camera.global_position) * Vector3(1, 0, 1)
+		var avanti := g.get_aim_direction() * Vector3(1, 0, 1)
+		if d.length() > 0.2 and avanti.length() > 0.1 and rad_to_deg(avanti.angle_to(d)) > 95.0:
+			return &"abbraccio"
+	return &"pupilla"
+
+
+## Questa morte è una presa dolce (MorteLei), senza morso né urlo: lo chiede l'audio.
+func presa_dolce() -> bool:
+	var l := get_tree().get_first_node_in_group(&"medusa_che_prende") as Node3D
+	return l != null and MorteLei.scegli(l) != &"fauce"
 
 
 ## Il faro acceso adesso, o null.

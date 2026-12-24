@@ -1180,13 +1180,15 @@ class Bagliore extends Node3D:
 	## Quota del pelo (NAN: dove sta la luce).
 	var pelo := NAN
 	var forza := BRILLA_FORZA
+	## (più satura della luce: nel volume si somma al colore dell'acqua, e il rosa pallido diventa bianco)
+	const TINTA := Color(1.0, 0.24, 0.58)
 
 	func get_glow_rows() -> Array:
 		var l := get_parent() as Light3D
 		var p := global_position
 		if not is_nan(pelo):
 			p.y = clampf(pelo - 0.13, p.y, p.y + 0.6)
-		var c := l.light_color * l.light_energy * forza
+		var c := TINTA * l.light_energy * forza
 		return [Color(p.x, p.y, p.z, BRILLA_RAGGIO), Color(c.r, c.g, c.b, (l as OmniLight3D).omni_range if l is OmniLight3D else 5.0)]
 
 
@@ -1216,7 +1218,7 @@ func _brilla(sotto: bool) -> void:
 	var p := pelo
 	if is_nan(p) and not punti_uscita.is_empty() and punti_uscita[0]:
 		p = punti_uscita[0].global_position.y
-	fai_brillare(_luce, sotto, p, 16.0 if modo == Modo.MANO else BRILLA_FORZA)
+	fai_brillare(_luce, sotto, p, 9.0 if modo == Modo.MANO else BRILLA_FORZA)
 
 
 ## Quando questo specchio viene liberato, quello che ha sotto di condiviso (lei, la luce, il viso) se ne va con lui:

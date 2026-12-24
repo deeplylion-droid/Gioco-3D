@@ -14,8 +14,13 @@ signal finita(esito: StringName)
 
 enum Stato { FERMO, SOTTO, FUORI, RIDE, ADDOSSO, FINITO }
 
-## (nei test e negli scatti è spento, come il Regista: chi lo vuole lo accende)
-static var gioco := false      # (si accende con la tappa D)
+## Vero o falso; null (di serie): acceso nel gioco, spento nei test e negli scatti, come il Regista.
+static var gioco: Variant = null
+
+
+static func acceso() -> bool:
+	return bool(gioco) if gioco != null else not Game.is_automated()
+
 
 ## Dove stanno, dalla serranda alla fossa: che cosa, (x, z), altezza (m), giro (gradi). Misurati sulle mesh della sala
 ## (tools/mente/sim_nascondino3.py): l'ombra copre il 13-17 % del pavimento, il tratto scoperto più lungo è 4,3-6,6 m.
@@ -42,6 +47,8 @@ var uscite: Array[Node3D] = []
 var stato := Stato.FERMO
 var volte_trovato := 0
 var tradita := false
+## Quante volte è affiorata (chi corre dritto alla fossa non ha giocato: lei è già lì che lo aspetta).
+var uscita_n := 0
 var esito: StringName = &""
 var faro: LuceOcchio
 ## I giocattoli della fila (StaticBody3D) e dove stavano.
@@ -95,7 +102,8 @@ func metti_la_fila(sala: Node) -> void:
 
 ## Un giocattolo grande: la mesh che la sala ha già, scalata, con la sua forma convessa. L'origine è a terra, al centro.
 static func _giocattolo(sala: Node, che: String, alto: float) -> StaticBody3D:
-	var trovati := sala.find_children(SORGENTI[che], "MeshInstance3D", true, false)
+	var trovati := sala.find_children(SORGENTI[che], "MeshInstance3D", true, false).filter(
+			func(n: Node) -> bool: return (n as MeshInstance3D).mesh != null)
 	if trovati.is_empty():
 		return null
 	var da := trovati[0] as MeshInstance3D
@@ -109,10 +117,11 @@ static func _giocattolo(sala: Node, che: String, alto: float) -> StaticBody3D:
 		giro = Basis(Vector3.BACK, PI * 0.5)       # sul fianco
 	elif che == "pallone":
 		giro = Basis(Vector3(0.6, 0.2, 0.77).normalized(), 0.9)
-	var b: AABB = Transform3D(giro, Vector3.ZERO) * da.mesh.get_aabb()
-	var s := alto / b.size.y
-	var base := Basis.from_scale(Vector3.ONE * s) * giro
-	var bb: AABB = Transform3D(base, Vector3.ZERO) * da.mesh.get_aabb()
+	# (le misure dai punti della forma, non dalla scatola: girato, un pallone resterebbe sospeso)
+	var forma := da.mesh.create_convex_shape(true, true)
+	var b := _scatola(forma.points, Transform3D(giro, Vector3.ZERO))
+	var base := Basis.from_scale(Vector3.ONE * (alto / b.size.y)) * giro
+	var bb := _scatola(forma.points, Transform3D(base, Vector3.ZERO))
 	m.transform = Transform3D(base, -Vector3(bb.get_center().x, bb.position.y, bb.get_center().z))
 	m.gi_mode = GeometryInstance3D.GI_MODE_DYNAMIC
 	var corpo := StaticBody3D.new()
@@ -121,7 +130,6 @@ static func _giocattolo(sala: Node, che: String, alto: float) -> StaticBody3D:
 	corpo.set_meta(&"superficie", &"gomma")
 	corpo.add_child(m)
 	var cs := CollisionShape3D.new()
-	var forma := da.mesh.create_convex_shape(true, true)
 	var punti := PackedVector3Array()
 	for p in forma.points:
 		punti.append(m.transform * p)
@@ -130,6 +138,13 @@ static func _giocattolo(sala: Node, che: String, alto: float) -> StaticBody3D:
 	corpo.add_child(cs)
 	corpo.set_meta(&"misure", bb.size)
 	return corpo
+
+
+static func _scatola(punti: PackedVector3Array, t: Transform3D) -> AABB:
+	var b := AABB(t * punti[0], Vector3.ZERO)
+	for p in punti:
+		b = b.expand(t * p)
+	return b
 
 
 ## I giocattoli piccoli che stavano dove adesso ce n'è uno grande: li ha tolti di mezzo lei.
@@ -183,7 +198,7 @@ func _finisci() -> void:
 		return
 	stato = Stato.FINITO
 	acqua.annuncio = &""
-	esito = &"tradita" if tradita else (&"non_trovato" if volte_trovato == 0 else &"trovato")
+	esito = &"tradita" if tradita else (&"non_trovato" if volte_trovato == 0 and uscita_n >= 2 else &"trovato")
 	finita.emit(esito)
 
 
@@ -204,6 +219,7 @@ func passo(delta: float, p: Player) -> void:
 				_t = 0.0
 				_chiude = -1.0
 				_prepara_il_giro(p)
+				uscita_n += 1
 				affiorata.emit(_uscita)
 		Stato.FUORI:
 			_spazza(delta, p)

@@ -52,6 +52,10 @@ func _ready() -> void:
 		duration = DURATA_BREVE
 	if cause == &"medusa":
 		_lei = get_tree().get_first_node_in_group(&"medusa_che_prende") as Node3D
+		var presa := MorteLei.scegli(_lei) if _lei else &"fauce"
+		if presa != &"fauce":
+			_comincia_presa(presa)
+			return
 		# Il jumpscare: glitch, scosse e il suo urlo (addons/grafica/jumpscare_glitch.gd).
 		add_child(JumpscareGlitch.new())
 		var p := GameState.player
@@ -74,6 +78,35 @@ func _ready() -> void:
 	add_child(_bar)
 
 
+## La presa che dice l'errore (MorteLei): niente glitch, niente lampo; l'invito a saltare compare solo premendo un tasto.
+var _presa: MorteLei
+
+
+func _comincia_presa(quale: StringName) -> void:
+	_presa = MorteLei.new()
+	add_child(_presa)
+	duration = MorteLei.PRESE[quale][0]
+	if breve:
+		elapsed = MorteLei.PRESE[quale][3]
+	var p := GameState.player
+	if p and is_instance_valid(p):
+		_camera_da = p.camera.global_transform
+	_hint = _label("", 0.88, 18)
+	_hint.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+	_aggiorna_invito()
+	_hint.visible = false
+	_bar = ProgressBar.new()
+	_bar.visible = false
+	_bar.max_value = 1.0
+	add_child(_bar)
+	_presa.comincia(_lei as MedusaAffacciata, _camera_da, quale)
+
+
+func _unhandled_input(e: InputEvent) -> void:
+	if _presa and not breve and not _done and e.is_pressed() and not e.is_echo():
+		_hint.visible = true
+
+
 func _process(delta: float) -> void:
 	if _fading_in:
 		_black.color.a = move_toward(_black.color.a, 0.0, delta / maxf(fade_in_time, 0.01))
@@ -83,7 +116,11 @@ func _process(delta: float) -> void:
 	if _done:
 		return
 	elapsed += delta
-	if _lei and is_instance_valid(_lei):
+	if _presa:
+		if is_instance_valid(_lei) and GameState.player and is_instance_valid(GameState.player):
+			GameState.player.camera.global_transform = _presa.passo(elapsed)
+		_black.color.a = _presa.nero(elapsed)
+	elif _lei and is_instance_valid(_lei):
 		# Il morso dopo un attimo: lampo, poi nero.
 		_flash.color.a = clampf(1.0 - absf(elapsed - 1.0) / 0.35, 0.0, 1.0) * 0.6
 		_black.color.a = smoothstep(1.0, 1.08, elapsed) if breve else smoothstep(1.1, 2.0, elapsed)
