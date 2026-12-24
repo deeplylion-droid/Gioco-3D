@@ -286,6 +286,8 @@ func _riga_specchio(dura: float) -> void:
 	_luce_stanza(0.0)
 	# (mai un bambino insieme a lei: compaiono quando non c'è più)
 	while _ancora() and sala.lei_tunnel and sala.lei_tunnel.stato != LeiTunnel.Stato.VIA and accesa(&"commiato") and t < 11.5:
+		if not is_inside_tree():
+			return
 		await get_tree().process_frame
 	if not _ancora():
 		return
@@ -458,6 +460,8 @@ func _riga_mano(dura: float) -> void:
 		ultimo.call(&"tende_lo_zoccolo")
 	var da := t
 	while _ancora() and not _mano_presa and t - da < dura:
+		if not is_inside_tree():
+			return
 		await get_tree().process_frame
 	if _ancora():
 		suona(&"finale_lana", luogo(0.4, 2.7, 0.7))
@@ -853,7 +857,7 @@ func _fai_ombra() -> Dictionary:
 	_burattino.name = "Burattino"
 	(_burattino as MeshInstance3D).mesh = ArrayMesh.new()
 	(_burattino as MeshInstance3D).cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY
-	(_burattino as MeshInstance3D).layers = 1 << 18
+	(_burattino as MeshInstance3D).layers = 1 << 18   # strati: fuori scena
 	(_burattino as MeshInstance3D).custom_aabb = AABB(Vector3.ONE * -2.0, Vector3.ONE * 4.0)
 	var m := StandardMaterial3D.new()
 	m.cull_mode = BaseMaterial3D.CULL_DISABLED

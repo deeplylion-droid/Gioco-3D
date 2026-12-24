@@ -1,0 +1,9 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://shaders/creature/palpebra.gdshader" id="1_c0oub"]
+
+[resource]
+resource_name = "campione"
+render_priority = 0
+shader = ExtResource("1_c0oub")
+shader_parameter/chiusa = null

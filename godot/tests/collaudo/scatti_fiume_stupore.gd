@@ -94,6 +94,10 @@ func _run() -> void:
 		if nome in solo:
 			await (mie[nome] as Callable).call(nome)
 	if "giro" in solo:
+		# (GIRO_PASSO: ogni quanti metri)
+		var passo := OS.get_environment("GIRO_PASSO").to_float() if OS.has_environment("GIRO_PASSO") else 12.0
+		_fiume.galleria.accendi(1.0)
+		(_fiume.giostra as Node).set(&"_carillon", true)
 		for t: String in ["Imbarco", "Giusto1", "Giusto2", "Uscita", "Sbagliato1", "Sbagliato2", "Sbagliato3"]:
 			var l: float = (_fl.get_node(t) as TrattoFiume).lunghezza()
 			var s := 0.0
@@ -101,7 +105,7 @@ func _run() -> void:
 			while s < l:
 				for v: Array in [["a", 0.0], ["s", 70.0], ["d", -70.0]]:
 					await _seduto("%s_%03d_%s" % [t, int(s), v[0]], t, s, v[1], -5.0, [6.0, 14.0, NAN][k % 3], 5)
-				s += 12.0
+				s += passo
 				k += 1
 	print("nero medio %.0f%%, luminanza media %.1f, oltre l'80%%: %d su %d" % [_misure.reduce(func(x, m): return x + m[0], 0.0) / maxi(_misure.size(), 1),
 			_misure.reduce(func(x, m): return x + m[1], 0.0) / maxi(_misure.size(), 1), _misure.filter(func(m): return m[0] > 80.0).size(), _misure.size()])

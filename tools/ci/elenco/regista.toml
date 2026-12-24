@@ -10,3 +10,7 @@ file = "test_silenzio.gd"
 [[test]]
 nome = "Il Regista: i cerotti"
 file = "test_cerotti.gd"
+
+[[test]]
+nome = "Il Regista: i colpi e gli eventi dell'atto I"
+file = "test_colpi.gd"

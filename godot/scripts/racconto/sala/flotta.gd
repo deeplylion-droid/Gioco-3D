@@ -8,6 +8,9 @@ static var ACCESA := true
 const PRUA := Vector3(0, 0, -1)
 ## Quanto sbandano, a mano di bambino (gradi).
 const STORTE := 11.0
+## Posti dove il foglio ci stava e la barchetta no (entrava nell'anello della luce, nella panca, in uno scatolone: controllo di
+## posizionamento): lì non si mette.
+const NIENTE_QUI := [Vector3(0.67, -2.17, 2.87), Vector3(19.39, 0.04, 14.87), Vector3(-19.12, 0.04, 17.52)]
 
 var barchette: MultiMeshInstance3D
 var arancione: MeshInstance3D
@@ -36,7 +39,6 @@ func _ready() -> void:
 	var mm := MultiMesh.new()
 	mm.transform_format = MultiMesh.TRANSFORM_3D
 	mm.mesh = mesh
-	mm.instance_count = posti.size() - 1
 	var tr: Array[Transform3D] = []
 	for i in posti.size():
 		var verso := PRUA.rotated(Vector3.UP, deg_to_rad(caso.randf_range(-STORTE, STORTE)))
@@ -50,9 +52,11 @@ func _ready() -> void:
 			arancione.material_override = _carta(Color(0.80, 0.27, 0.04))
 			arancione.transform = t
 			add_child(arancione)
-		else:
-			mm.set_instance_transform(tr.size(), t)
+		elif not NIENTE_QUI.any(func(q: Vector3) -> bool: return q.distance_to(t.origin) < 0.25):
 			tr.append(t)
+	mm.instance_count = tr.size()
+	for i in tr.size():
+		mm.set_instance_transform(i, tr[i])
 	barchette = MultiMeshInstance3D.new()
 	barchette.name = "Flotta"
 	barchette.multimesh = mm

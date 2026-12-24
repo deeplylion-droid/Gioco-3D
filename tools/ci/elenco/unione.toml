@@ -66,10 +66,6 @@ nome = "Lei: i primi tre ricordi"
 file = "test_ricordi.gd"
 
 [[test]]
-nome = "La regia dell'atto I nella sala vera: ogni evento parte dal suo punto"
-file = "test_colpi.gd"
-
-[[test]]
 nome = "Fai finta di dormire, nella Galleria della nanna"
 file = "test_ninna_nanna.gd"
 
@@ -78,5 +74,21 @@ nome = "I teatrini della giostra del fiume"
 file = "test_scene_giostra.gd"
 
 [[test]]
-nome = "La tempesta sola e il lumino da notte"
-file = "test_tempesta.gd"
+nome = "Ti cerca: il suo faro fra i giocattoli"
+file = "test_ti_cerca.gd"
+
+[[test]]
+nome = "La regia dei bambini (doccia, tubi)"
+file = "test_regia_bambini.gd"
+
+[[test]]
+nome = "Le cabine: la strada nuova degli interni a piedi"
+file = "test_cabine.gd"
+
+[[test]]
+nome = "Le docce che suonano"
+file = "test_docce_note.gd"
+
+[[test]]
+nome = "Quanto dura il giro in barca"
+file = "test_tempo_fiume.gd"

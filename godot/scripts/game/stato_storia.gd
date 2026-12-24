@@ -10,3 +10,4 @@ static func azzera() -> void:
 	agnellino_pozze = false
 	# (la faccia di cera del cubo e la sua fiducia, visione «bambini e squalo», 6)
 	preload("res://scripts/creature/faccia_cera.gd").azzera()
+	preload("res://scripts/creature/regia_bambini.gd").azzera()

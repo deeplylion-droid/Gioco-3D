@@ -65,7 +65,7 @@ const SENZA_COLLISIONE := ["QUADRO_elettrico", "QUADRO_strumenti", "SALA_arredo"
 
 func _ready() -> void:
 	# le cose delle altre squadre, a zona pronta (innesti/LEGGIMI.md)
-	Innesti.monta.call_deferred(self, &"tecnici")
+	Innesti.monta_dopo(self, &"tecnici")
 	if cuore_della_nave:
 		CuorePompe.buca_soffitto(ambienti.get_node(^"SalaPompe") as Node3D)
 	_applica_materiali(ambienti)
