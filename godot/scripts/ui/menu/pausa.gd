@@ -220,7 +220,7 @@ func cala() -> void:
 	_zitta(0.25)
 	if _mat and not DisegnoPastello.fermi:
 		Audio.suona(&"pausa_acqua_cala")
-		while _livello > 0.0 and _aperta:
+		while is_inside_tree() and _livello > 0.0 and _aperta:
 			await get_tree().process_frame
 
 

@@ -62,6 +62,8 @@ const PREDEFINITI := {
 	"vignetta": true,
 	"aberrazione": false,
 	"profondita_campo": 1,      # 0 mai, 1 solo nelle scene (RegiaCamera.fuoco), 2 sempre lontano (com'era fino alla 0.6.1)
+	"movimento_testa": 1.0,     # 0-1: quanto si sentono i colpi alla testa e le onde (RegiaCamera); le scene no
+	"scia_tubi": true,          # la scia della camera nei tubi, nella presa e nella caduta (RegiaCamera.scia)
 	"gocce_occhi": true,        # le gocce sugli occhi (GocceOcchi)
 	"nebbia_viola": true,       # la nebbia viola nelle sue zone (scelta dell'utente del 29 ottobre: accesa di serie)
 	"riduci_lampi": false,      # accessibilità: lampi più deboli e senza sfarfallio
@@ -81,7 +83,7 @@ const PREDEFINITI := {
 }
 
 const PRESET := {
-	"basso": {"scala_rendering": 0.67, "upscaler": 1, "nitidezza_fsr": 0.3, "antialiasing": 1,
+	"basso": {"scala_rendering": 0.67, "upscaler": 1, "nitidezza_fsr": 0.3, "antialiasing": 2,
 		"ombre": 0, "gi": 0, "nebbia": 0, "ssr": 0, "ssao": 0, "ssil": 0,
 		"qualita_texture": 0, "particelle": 0},
 	"medio": {"scala_rendering": 0.85, "upscaler": 1, "nitidezza_fsr": 0.25, "antialiasing": 2,
@@ -442,8 +444,9 @@ func _applica_environment() -> void:
 			env.fog_light_color = env.volumetric_fog_albedo * 0.04
 			env.fog_density = base["volumetric_fog_density"] * 0.35
 			env.fog_sky_affect = 0.0
-		var dim: int = [48, 64, 96][nebbia]
-		RenderingServer.environment_set_volumetric_fog_volume_size(dim, dim)
+		# (all'ultra la nebbia è più fine; in profondità bastano 64 fette, 96 all'ultra)
+		var dim: int = [48, 96, 128][nebbia] if int(valori["ssr"]) >= 2 else [48, 64, 96][nebbia]
+		RenderingServer.environment_set_volumetric_fog_volume_size(dim, 96 if nebbia == 2 else 64)
 		RenderingServer.environment_set_volumetric_fog_filter_active(nebbia >= 1)
 	# Riflessi nello spazio schermo
 	var ssr := int(valori["ssr"])
@@ -460,7 +463,7 @@ func _applica_environment() -> void:
 	env.ssil_enabled = base["ssil_enabled"] and ssil > 0
 	if ssil > 0:
 		RenderingServer.environment_set_ssil_quality(ssil as RenderingServer.EnvironmentSSILQuality,
-			ssil <= 2, 0.5, 4, 50.0, 300.0)
+			ssil <= 2, 0.5, 6 if ssil >= 3 else 4, 50.0, 300.0)
 	# Illuminazione globale
 	env.sdfgi_enabled = int(valori["gi"]) == 2
 	RenderingServer.environment_set_sdfgi_ray_count(RenderingServer.ENV_SDFGI_RAY_COUNT_32)

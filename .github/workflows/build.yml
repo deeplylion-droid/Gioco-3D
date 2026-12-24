@@ -114,7 +114,9 @@ jobs:
           compression-level: 0
           retention-days: 30
 
+      # (un rosso qui non ferma i test: lo conta il verdetto, così un giro solo dice tutto quello che non va)
       - name: Controlli veloci (texture, thread, attese, luci, isole, script)
+        continue-on-error: true
         run: |
           python3 -m pip install --quiet numpy scipy
           python3 tools/ci/test.py esegui --subito
