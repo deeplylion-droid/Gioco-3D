@@ -9,8 +9,8 @@ const TECNICI := "res://scenes/tecnici/tecnici.tscn"
 const VISTE := {
 	"arrivo": [Vector3(-10.6, 1.6, 8.6), Vector3(-13.6, 0.1, 1.0)],
 	"accucciato": [Vector3(-8.3, 1.0, 5.2), Vector3(-14.5, 0.2, 0.2)],
-	"piscina": [Vector3(4.6, -0.3, 6.6), Vector3(-2.0, -1.6, -1.5)],
-	"pompe": [Vector3(33.6, 1.6, 4.4), Vector3(37.2, -0.6, 0.4)],
+	"piscina": [Vector3(1.5, 0.7, -8.6), Vector3(-0.6, -1.7, 0.5)],
+	"pompe": [Vector3(36.0, 1.5, 3.9), Vector3(36.7, -0.4, 0.2)],
 	"soffitto": [Vector3(-8.6, 1.6, 6.8), Vector3(-15.5, 1.6, 0.0)],
 }
 const LEI := Vector3(-12.9, 0.0, 3.2)
@@ -41,7 +41,7 @@ func _run() -> void:
 	Game.pause_on_focus_loss = false
 	Grafica.salva_su_disco = false
 	Grafica.applica_preset(preset)
-	GameState.imposta_luci(GameState.Luci.BLACKOUT)
+	GameState.imposta_luci(GameState.Luci.PRIMA_DEL_RISVEGLIO if viste[0] == "pompe" else GameState.Luci.BLACKOUT)
 	_radice = Node3D.new()
 	get_tree().node_added.connect(_aggiunto)
 	# la vista "pompe" sta da sola nei tecnici: si carica quella scena al posto della sala
@@ -83,7 +83,8 @@ func _run() -> void:
 	_luce.omni_range = AcquaDiLei.LUCE_SOTTO_PORTATA
 	_luce.light_volumetric_fog_energy = 3.0
 	_radice.add_child(_luce)
-	_luce.global_position = Vector3(LEI.x, _acqua.level - 0.6, LEI.z)
+	_luce.global_position = Vector3(LEI.x, _acqua.level - 0.6, LEI.z) if viste[0] not in NOMI \
+			else Vector3(_acqua.global_position.x, _acqua.level - 0.5, _acqua.global_position.z - 1.0)
 	_luce.visible = false
 	Nave.ferma_a(0.6)
 	_accendi(VISTE[viste[0]][0], VISTE[viste[0]][1])
@@ -151,6 +152,8 @@ var _stile_dopo: WaterStyle
 func _di_prima(st: WaterStyle) -> WaterStyle:
 	if st.resource_path.ends_with("stile_3_scura.tres"):
 		return load("res://proposte/acqua/stile_3_scura_prima.tres")
+	if st.resource_path.ends_with("stile_2_torbida.tres"):
+		return load("res://proposte/acqua/stile_2_torbida_prima.tres")
 	var v := st.duplicate() as WaterStyle
 	v.onde_forza = 0.0
 	return v

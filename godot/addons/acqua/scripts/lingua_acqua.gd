@@ -100,6 +100,7 @@ func _exit_tree() -> void:
 func _process(delta: float) -> void:
 	if not _a_mano:
 		_leggi_specchi()
+	_rifletti()
 	_bagnala(delta)
 	avanza(delta)
 	_scrivi()
@@ -223,6 +224,40 @@ func lascia_luce(luce: Light3D) -> void:
 
 ## Lei che esce e rientra bagnata (UscitaBagnata): si segue la sua testa, chiunque comandi gli stati.
 var uscita: UscitaBagnata
+
+
+## Il riflesso che la mostra prima (DoppioAcqua).
+var doppio: DoppioAcqua
+var _fase_prima := {}
+
+
+func _rifletti() -> void:
+	for s in get_tree().get_nodes_in_group(GRUPPO_SPECCHI):
+		var f: Variant = s.get(&"fase")
+		if f == null:
+			continue
+		var prima: int = _fase_prima.get(s.get_instance_id(), 0)
+		if int(f) == prima:
+			continue
+		_fase_prima[s.get_instance_id()] = int(f)
+		if int(f) == 1:
+			var q: Variant = s.get(&"_punto")
+			var lei: Variant = s.get(&"_lei")
+			var solo: Variant = s.get(&"_solo_avviso")
+			var cam := get_viewport().get_camera_3d()
+			if not (q is Node3D and is_instance_valid(q) and lei is Node3D and is_instance_valid(lei) and cam) \
+					or (solo is Callable and solo.is_valid()):
+				continue
+			var massa: Node = get_parent().get_body_at(q.global_position + Vector3.DOWN * 0.1, 0.3)
+			if doppio == null:
+				doppio = DoppioAcqua.new()
+				doppio.name = "Doppio"
+				add_child(doppio)
+			if doppio.puo(s, massa, cam.global_position, q.global_position):
+				doppio.comincia(lei, massa, q.global_position, cam.global_position, float(s.get(&"profondita")))
+		elif int(f) >= 4 or int(f) == 0:
+			if doppio and doppio.in_corso:
+				doppio.finisci()
 
 
 func _bagnala(delta: float) -> void:

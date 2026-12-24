@@ -91,6 +91,9 @@ group_uniforms riflessi;
 uniform int reflection_mode = 1;
 uniform float reflection_strength : hint_range(0.0, 2.0) = 1.0;
 uniform sampler2D planar_reflection_tex : filter_linear, repeat_disable;
+/** Il riflesso che la mostra prima (DoppioAcqua): la sua copia vista dallo specchio, sfondo trasparente. 0 = spento. */
+uniform sampler2D doppio_tex : filter_linear, repeat_disable, hint_default_transparent;
+uniform float doppio : hint_range(0.0, 12.0) = 0.0;
 uniform float planar_distortion : hint_range(0.0, 0.5) = 0.08;
 /** Riflessi allungati in verticale (frazione dell'altezza dello schermo): le scie delle luci
  *  sull'acqua increspata. 0 = riflesso netto. */
@@ -432,6 +435,13 @@ void fragment() {
 			vec3 rdir_v = normalize((VIEW_MATRIX * vec4(rdir_w, 0.0)).xyz);
 			vec4 ssr = trace_ssr(VERTEX, rdir_v, PROJECTION_MATRIX, INV_PROJECTION_MATRIX, INV_VIEW_MATRIX, level - 0.03, ruvida, stretch);
 			refl = mix(refl, ssr.rgb, ssr.a);
+		}
+
+		if (doppio > 0.0) {
+			// sotto gli anelli arriva a pezzi; nel fiato si ricompone da sola
+			vec2 duv = vec2(1.0 - SCREEN_UV.x, SCREEN_UV.y) + vec2(-s.x, s.y) * far_fade * 0.16;
+			vec4 dd = textureLod(doppio_tex, clamp(duv, vec2(0.001), vec2(0.999)), 0.0);
+			refl = mix(refl, dd.rgb / max(dd.a, 0.05) * doppio, clamp(dd.a, 0.0, 1.0) * min(doppio, 1.0));
 		}
 
 		// --- schiuma e sporco ---

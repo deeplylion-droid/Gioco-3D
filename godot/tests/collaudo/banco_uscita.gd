@@ -34,6 +34,9 @@ func _run() -> void:
 	for i in 3:
 		await get_tree().process_frame
 	GameState.player = p
+	if a.size() > 4 and a[4] == "riflesso":
+		await _riflesso(s, q, out)
+		OS.kill(OS.get_process_id())
 	print("chiamata ", s.chiama(q))
 	var t := 0.0
 	var l: LinguaAcqua = WaterManager.lingua
@@ -55,3 +58,22 @@ func _run() -> void:
 			await get_tree().process_frame
 	print("memoria massima del processo")
 	OS.kill(OS.get_process_id())
+
+
+## L'avviso intero (3,5 s) guardando giù nell'acqua dal bordo: il riflesso che la mostra prima.
+func _riflesso(s: AcquaDiLei, q: Marker3D, out: String) -> void:
+	UscitaBagnata.attiva = false
+	DoppioAcqua.attivo = true
+	s.avviso = 3.5
+	s.spegnimento = 1.0
+	_camera(Vector3(-0.9, 1.6, 2.35), Vector3(0.4, -0.1, -1.0)).make_current()
+	s.chiama(q)
+	var t := 0.0
+	for quando in [0.4, 1.2, 2.2, 3.2, 3.45, 3.75]:
+		while t < quando:
+			t += 1.0 / 60.0
+			await get_tree().process_frame
+		await RenderingServer.frame_post_draw
+		get_viewport().get_texture().get_image().save_jpg(out.path_join("r_%.2f.jpg" % quando), 0.92)
+		print("salvato %.2f stato %s doppio %s" % [quando, LinguaAcqua.stato_adesso(), WaterManager.lingua.doppio and WaterManager.lingua.doppio.in_corso])
+	print("memoria massima del processo")
