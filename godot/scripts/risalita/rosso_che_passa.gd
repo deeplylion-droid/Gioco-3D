@@ -8,7 +8,7 @@ extends Node3D
 @export var periodo := 3.0
 ## Sfasamento (giri): lungo un corridoio le lampade si passano la luce, una dopo l'altra.
 @export var fase := 0.0
-@export var energia := 7.0
+@export var energia := 12.0
 @export var portata := 11.0
 @export var ferma := false
 
@@ -22,7 +22,7 @@ func _ready() -> void:
 	_fascio.name = "FascioRosso"
 	_fascio.light_color = ROSSO
 	_fascio.spot_range = portata
-	_fascio.spot_angle = 34.0
+	_fascio.spot_angle = 44.0
 	_fascio.spot_angle_attenuation = 0.7
 	_fascio.spot_attenuation = 0.9
 	_fascio.light_volumetric_fog_energy = 3.0
@@ -34,7 +34,7 @@ func _ready() -> void:
 	_resto = OmniLight3D.new()
 	_resto.name = "RestoRosso"
 	_resto.light_color = ROSSO
-	_resto.omni_range = 5.0
+	_resto.omni_range = 6.0
 	_resto.omni_attenuation = 1.3
 	_resto.set_meta(&"risveglio_ignora", true)
 	add_child(_resto)
@@ -68,5 +68,5 @@ func metti(g: float) -> void:
 	_fascio.visible = forza > 0.001
 	_fascio.light_energy = energia * forza
 	_fascio.basis = Basis(Vector3.UP, a) * Basis(Vector3.UP, PI) * Basis(Vector3.RIGHT, -0.16)
-	_resto.omni_range = 5.0
-	_resto.light_energy = 0.05 + 0.5 * forza
+	_resto.omni_range = 6.0
+	_resto.light_energy = 0.22 + 0.5 * forza

@@ -25,6 +25,10 @@ const SGUARDO := -17.0
 const DOVE_MANO := Vector3(0.045, 0.145, 0.215)
 ## Appena sveglio si mette a fuoco la mano: il campo è più stretto di così, poi torna il suo.
 const CAMPO := 0.76
+## La mano vera, rispetto alla camera piegata: dov'è il polso, dove vanno le dita, dove guarda il dorso.
+const MANO_POLSO := Vector3(0.055, -0.105, -0.315)
+const MANO_DITA := Vector3(-0.20, 0.86, -0.42)
+const MANO_DORSO := Vector3(0.10, 0.40, 0.92)
 const DORSO := Vector2(0.55, 0.80)
 const BRACCIO := Vector3(0.95, 0.15, 0.20)
 const ASSE_BRACCIO := Vector3(0.0, -0.63, 0.78)
@@ -229,12 +233,21 @@ func alzati(lento: bool, occhi_chiusi := 0.0) -> float:
 	var campo := cam.fov
 	cam.fov = campo * CAMPO
 	p.set_look(yaw_da, deg_to_rad(SGUARDO))
-	_metti_la_mano(p.global_position)
+	# (la mano vera della squadra mani; senza il corpo, il guanto della 0.6.1 posato in terra)
+	var corpo := Corpo.di(p) if Corpo.attivo else null
+	if corpo:
+		corpo.lancia(Corpo.Lancia.APPESA)
+		corpo.mano(Corpo.DESTRA).vai(Transform3D(Corpo.base_mano(MANO_DITA, MANO_DORSO), MANO_POLSO), &"riposo", 0.01, true)
+	else:
+		_metti_la_mano(p.global_position)
 	if acqua != Vector3.INF:
 		_luce_che_se_ne_va(occhi_chiusi + (0.75 if lento else 0.35))
 	_tw = create_tween()
 	_tw.tween_interval(fermo)
-	_tw.tween_callback(_scappano)
+	_tw.tween_callback(func():
+		_scappano()
+		if is_instance_valid(corpo):
+			corpo.mano(Corpo.DESTRA).lascia(0.55))
 	_tw.tween_method(func(k: float):
 		if not is_instance_valid(p) or GameState.is_dying:
 			return
@@ -248,6 +261,8 @@ func alzati(lento: bool, occhi_chiusi := 0.0) -> float:
 		finito = true
 		if is_instance_valid(_mano):
 			_mano.queue_free()
+		if is_instance_valid(corpo):
+			corpo.lancia(Corpo.Lancia.AUTO)
 		if not is_instance_valid(p) or GameState.is_dying:
 			return
 		cam.fov = campo
