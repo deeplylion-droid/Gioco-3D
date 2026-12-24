@@ -66,6 +66,17 @@ func scatto(nome: String, attesa := 10) -> void:
 	await RenderingServer.frame_post_draw
 	get_viewport().get_texture().get_image().save_jpg(out.path_join(nome + ".jpg"), 0.92)
 	print("scatto %s %d ms" % [nome, Time.get_ticks_msec()])
+	var ombre := 0
+	var luci := 0
+	for n in zona.find_children("*", "Light3D", true, false):
+		var l := n as Light3D
+		if l.is_visible_in_tree() and l.light_energy > 0.001:
+			luci += 1
+			ombre += int(l.shadow_enabled)
+	print("  costo %s: %d draw call, %d k triangoli, %d luci (%d con ombra), texture %d MB" % [nome,
+			RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_DRAW_CALLS_IN_FRAME),
+			RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_PRIMITIVES_IN_FRAME) / 1000,
+			luci, ombre, RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TEXTURE_MEM_USED) >> 20])
 
 
 func _platea() -> void:
@@ -305,6 +316,18 @@ func _fossa() -> void:
 		await get_tree().physics_frame
 	disegna(true)
 	await scatto("fossa_su", 4)
+
+
+## Dietro il telo, a sipario aperto: la teglia rosa, i contorni al muro, le orme che salgono la scala.
+func _dietro() -> void:
+	zona.sipario.gia_aperto()
+	zona.dietro.accendi(true)
+	metti(Vector3(-0.6, 0, -5.4), Vector3(2.4, 0.8, -8.0))
+	await fisica(60)
+	await scatto("dietro_scala", 4)
+	metti(Vector3(-0.6, 0, -4.6), Vector3(-3.4, 1.4, -8.2))
+	await fisica(30)
+	await scatto("dietro_muro", 4)
 
 
 ## Controllo: dentro la stanza gemella, con una camera libera (nel gioco non ci si va).

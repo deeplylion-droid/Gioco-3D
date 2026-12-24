@@ -1,0 +1,21 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://scripts/show_quinte/telo_ombre.gdshader" id="1_bgjsh"]
+
+[resource]
+resource_name = "campione"
+render_priority = 0
+shader = ExtResource("1_bgjsh")
+shader_parameter/usa_proiezione = null
+shader_parameter/ombre_davanti = null
+shader_parameter/sfocato = null
+shader_parameter/misura = null
+shader_parameter/trasmette = null
+shader_parameter/trasparente = null
+shader_parameter/limpido = null
+shader_parameter/palle = null
+shader_parameter/quante_palle = null
+shader_parameter/strappo = null
+shader_parameter/apertura = null
+shader_parameter/respiro = null
+shader_parameter/pende = null

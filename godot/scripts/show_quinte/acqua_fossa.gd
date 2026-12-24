@@ -5,6 +5,8 @@ extends AcquaDiLei
 ## orlata di rosa.
 
 const LUCE_DIETRO := 3.2
+## Quanto si spegne la campana (1: resta solo quello che c'è dietro). Un filo di luce sul bordo serve alla sagoma.
+const CAMPANA_SCURA := 0.86
 
 ## La scena della presa: sul telo, in ombra ([PresaInOmbra]). Senza, quella di sempre.
 var scena: PresaInOmbra
@@ -26,10 +28,17 @@ func _spenta(si: bool) -> void:
 	if si == _e_spenta or _lei == null or not is_instance_valid(_lei):
 		return
 	_e_spenta = si
+	# i canali della campana hanno una luce loro, che CorpoVivo non governa: si spengono nel materiale
+	for n in _lei.find_children("*", "MeshInstance3D", true, false):
+		var g := n as MeshInstance3D
+		for i in g.get_surface_override_material_count():
+			var m := g.get_active_material(i) as ShaderMaterial
+			if m and m.shader and m.shader.resource_path.ends_with("medusa_campana.gdshader"):
+				m.set_shader_parameter(&"scurisci", CAMPANA_SCURA if si else 0.0)
 	var c := CorpoVivo.di(_lei)
 	if c == null:
 		return
-	for k: StringName in [&"luce", &"cuore", &"faro", &"capillari", &"vene"]:
+	for k: StringName in [&"luce", &"cuore", &"crepe", &"faro", &"capillari", &"vene"]:
 		if si:
 			c.mette(k, 0.0, 0.01)
 		else:

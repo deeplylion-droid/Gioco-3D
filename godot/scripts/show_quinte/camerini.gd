@@ -30,6 +30,8 @@ var _quante := 0
 var _pioggia: AudioStreamPlayer3D
 var _applauso: AudioStreamPlayer3D
 var stanza: Node3D
+## La lampadina della foresta dei costumi che può esitare: [luce, materiale del bulbo, energia].
+var lampada_costumi: Array = []
 var _mat_lampadina_spenta: StandardMaterial3D
 
 
@@ -434,7 +436,7 @@ func _guardaroba() -> void:
 			c.libero = 0.2
 		add_child(c)
 		costumi.append(c)
-	_lampadina(Vector3(-35.2, 2.55, 46.3), self, 2.3, 4.6, 0.375, true)
+	lampada_costumi = _lampadina(Vector3(-35.2, 2.55, 46.3), self, 2.3, 4.6, 0.375, true)
 	_lampadina(Vector3(-39.2, 2.55, 46.6), self, 2.4, 4.4, 0.375, false)
 
 

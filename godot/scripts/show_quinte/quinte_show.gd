@@ -81,6 +81,11 @@ func _costruisci() -> void:
 	_checkpoint()
 	_posto_dei_grandi()
 	_zone()
+	var eventi := EventiQuinte.new()
+	eventi.name = "Eventi"
+	eventi.position = -ORIGINE
+	add_child(eventi)
+	eventi.prepara(self)
 	# le lampadine lontane non costano
 	for n in camerini.find_children("*", "OmniLight3D", true, false):
 		var o := n as OmniLight3D
@@ -94,14 +99,16 @@ func _costruisci() -> void:
 ## Dove siamo, per il Regista (tensione) e per la nave (tempesta e aria).
 func _zone() -> void:
 	var o := ORIGINE
-	for z: Array in [[&"camerini", Vector3(-28.8, 1.6, 43.0), Vector3(24.0, 4.0, 8.6), 2.0, 4.0, 0.25, 0.35],
-			[&"tana", Vector3(-47.8, 1.4, 47.6), Vector3(13.8, 3.2, 3.6), 3.0, 3.0, 0.2, 0.3],
-			[&"teatro_ombre", Vector3(-53.5, 2.4, 33.6), Vector3(17.0, 11.5, 23.6), 5.0, 9.0, 0.45, 0.6]]:
-		var r := ZonaRegista.crea(z[0], (z[1] as Vector3) - o, z[2], z[3])
-		r.tensione_fine = z[4]
-		r.riposo = z[0] == &"tana"
+	# Nome, centro, misure, tempesta, aria, riposo. La tensione è quella di curva.json; la tana è l'angolo di riposo dei camerini.
+	for z: Array in [[&"camerini", Vector3(-28.8, 1.6, 43.0), Vector3(24.0, 4.0, 8.6), 0.25, 0.35, false],
+			[&"camerini", Vector3(-47.8, 1.4, 47.6), Vector3(13.8, 3.2, 3.6), 0.2, 0.3, true],
+			[&"teatro", Vector3(-53.5, 2.4, 33.6), Vector3(17.0, 11.5, 23.6), 0.45, 0.6, false]]:
+		var r := ZonaRegista.crea(z[0], (z[1] as Vector3) - o, z[2], 2.0 if z[5] else -1.0)
+		r.riposo = z[5]
+		if z[5]:
+			r.name = "ZonaRegista_tana"
 		add_child(r)
-		add_child(ZonaNave.crea(z[0], (z[1] as Vector3) - o, z[2], z[5], z[6]))
+		add_child(ZonaNave.crea(&"tana" if z[5] else z[0], (z[1] as Vector3) - o, z[2], z[3], z[4]))
 
 
 ## Riprende dall'ordine dell'ultimo checkpoint: lo spettacolo non si rivede mai dopo una morte.

@@ -105,7 +105,7 @@ func _orme() -> void:
 		m.albedo_color = Color(0.05, 0.035, 0.03, 0.85)
 		m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 		m.roughness = 0.05
-		m.specular = 0.9
+		m.metallic_specular = 0.9
 		mi.material_override = m
 		mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		add_child(mi)

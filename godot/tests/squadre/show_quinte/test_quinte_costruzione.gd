@@ -28,6 +28,7 @@ func _run() -> void:
 	check(z.costruita, "costruita in %d ms" % (Time.get_ticks_msec() - t0))
 	var p := (load("res://scenes/player/player.tscn") as PackedScene).instantiate() as Player
 	r.add_child(p)
+	p.teleport(Vector3(-18.6, 0.05, 40.5))
 	GameState.imposta_luci(GameState.Luci.BLACKOUT)
 	var tri := 0
 	var draw := 0
@@ -36,6 +37,19 @@ func _run() -> void:
 			draw += (n as MeshInstance3D).mesh.get_surface_count()
 			tri += (n as MeshInstance3D).mesh.get_faces().size() / 3
 	print("  triangoli %d, superfici %d, luci %d" % [tri, draw, z.find_children("*", "Light3D", true, false).size()])
+	# le zone si chiamano come le chiamano la curva, la nave e i colori; il Regista ha i suoi punti, e partono
+	for n in z.find_children("*", "ZonaRegista", true, false):
+		check(Regista.curva["zone"].has(String((n as ZonaRegista).id)), "la zona «%s» è nella curva" % (n as ZonaRegista).id)
+	var punti := z.find_children("*", "PuntoRegista", true, false)
+	check(punti.size() >= 6, "%d punti del Regista" % punti.size())
+	for n: PuntoRegista in punti:
+		check(n.parti(), "parte «%s»" % n.evento)
+	for f in ["sx", "dx"]:
+		check(ResourceLoader.exists("res://assets/storia_disegni/impronta_%s.png" % f), "l'orma %s c'è" % f)
+	for i in 240:
+		await get_tree().process_frame
+	var l: Array = z.camerini.lampada_costumi
+	check(is_equal_approx((l[0] as OmniLight3D).light_energy, l[2]), "la lampadina dei costumi torna com'era")
 	# il giro a piedi: da ogni posto si arriva al successivo
 	var strada := [Vector3(-18.6, 0, 40.5), Vector3(-19.2, 0, 42.1), Vector3(-26, 0, 42.1), Vector3(-32.4, 0, 42.1), Vector3(-34.0, 0, 42.6), Vector3(-34.0, 0, 44.75),
 		Vector3(-34.0, 0, 46.3), Vector3(-40.3, 0, 46.4), Vector3(-40.8, 0, 47.0), Vector3(-42.6, 0, 47.0), Vector3(-44.6, 0, 46.62), Vector3(-46.9, 0, 46.5), Vector3(-46.9, -0.36, 44.8),
