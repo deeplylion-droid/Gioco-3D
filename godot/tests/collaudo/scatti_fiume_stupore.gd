@@ -1,0 +1,210 @@
+extends Node
+## Scatti del fiume lento della build di stupore, dagli occhi del giocatore seduto sulla ciambella vera (Player, FiumeLento)
+## o in piedi nella fila, con ambiente ed esposizione della sala e le luci del blackout. Per ogni scatto misura anche il
+## nero (pixel sotto 10/255) e la luminanza media.
+## Uso (sotto il render.lock):
+##   xvfb-run -a -s "-screen 0 960x540x24" godot --path godot --rendering-driver vulkan --resolution 960x540 \
+##     --script res://tests/run.gd -- res://tests/collaudo/scatti_fiume_stupore.gd <cartella> [nomi separati da virgole]
+## PRESET=alto|medio|basso. VECCHIO=1: gli occhi in piedi (per il «prima»).
+## I nomi: vedi SCATTI; «giro»: le inquadrature ogni 12 m di tutti i tratti (avanti, sinistra, destra).
+
+const F := preload("res://scripts/risalita/fiume_gioco.gd")
+## nome -> [tratto, metro, gradi a sinistra, gradi in su, dove sta la testa della lucina (m davanti; NAN: spenta)]
+const SCATTI := {
+	"imbarco": ["Imbarco", 9.0, 0.0, -4.0, 9.0],
+	"curva": ["Imbarco", 22.0, 14.0, -3.0, 7.0],
+	"giu": ["Imbarco", 9.0, 0.0, -62.0, 5.0],
+	"giusto1": ["Giusto1", 14.0, -14.0, -3.0, 8.0],
+	"giusto1_buio": ["Giusto1", 14.0, -14.0, -3.0, NAN],
+	"bivio1": ["Imbarco", 45.0, -8.0, 2.0, 6.0],
+	"giusto2": ["Giusto2", 10.0, -10.0, -2.0, 6.0],
+	"bivio3": ["Giusto2", 29.0, -10.0, 1.0, 8.0],
+}
+## In piedi: nome -> [occhi, verso, metri della lucina sul filo della fila (NAN: spenta)]
+const A_PIEDI := {
+	"fila": [Vector3(-24.9, 1.6, -26.4), Vector3(-2.9, 0.1, -2.9), 14.0],
+	"fila_dentro": [Vector3(-18.0, 1.6, -18.7), Vector3(-2.9, 0.4, -2.9), 14.0],
+	"alto_cosi": [Vector3(-19.4, 1.6, -19.3), Vector3(-16.9, 0.95, -17.6), 13.0],
+}
+
+var _cartella := ""
+var _fiume: Node3D
+var _fl: FiumeLento
+var _p: Player
+var _misure := []
+
+
+func _ready() -> void:
+	_run.call_deferred()
+
+
+func _frames(n: int) -> void:
+	for i in n:
+		await get_tree().process_frame
+
+
+func _run() -> void:
+	var a := OS.get_cmdline_user_args()
+	_cartella = a[1] if a.size() > 1 else "/tmp/fiume"
+	var solo: PackedStringArray = a[2].split(",") if a.size() > 2 else PackedStringArray()
+	DirAccess.make_dir_recursive_absolute(_cartella)
+	Game.pause_on_focus_loss = false
+	GameState.save_to_disk = false
+	Grafica.salva_su_disco = false
+	GameState.luci = GameState.Luci.BLACKOUT
+	var preset := OS.get_environment("PRESET") if OS.has_environment("PRESET") else "alto"
+	Grafica.applica_preset(preset)
+	var radice := Node3D.new()
+	radice.name = "ProvaFiume"
+	get_tree().root.add_child(radice)
+	get_tree().current_scene = radice
+	var we := WorldEnvironment.new()
+	we.environment = load("res://addons/grafica/sala/ambiente_sala.tres") as Environment
+	we.camera_attributes = load("res://addons/grafica/sala/attributi_camera_sala.tres")
+	radice.add_child(we)
+	var t0 := Time.get_ticks_msec()
+	_fiume = (load("res://scenes/risalita/fiume.tscn") as PackedScene).instantiate()
+	radice.add_child(_fiume)
+	print("costruito in %d ms" % (Time.get_ticks_msec() - t0))
+	_fl = _fiume.get_node(^"FiumeLento")
+	_fl.squalo_attivo = false
+	_p = (load("res://scenes/player/player.tscn") as PackedScene).instantiate()
+	radice.add_child(_p)
+	_p.global_position = Vector3(-4.05, 0.0, -4.05)
+	_p.add_item(&"zaino_pompa", 1, "Zaino-pompa")
+	_p.water_pack.set_equipped(true, false)
+	var hud := _p.get_node_or_null(^"HUD")
+	if hud:
+		hud.visible = false
+	_p.camera.make_current()
+	await _frames(4)
+	if OS.has_environment("SERVO"):
+		await _servo(OS.get_environment("SERVO"))
+		return
+	var mie := _nomi_extra()
+	for nome: String in A_PIEDI:
+		if solo.is_empty() or nome in solo:
+			var d: Array = A_PIEDI[nome]
+			await _in_piedi(nome, d[0], d[1], d[2])
+	for nome: String in SCATTI:
+		if solo.is_empty() or nome in solo:
+			var d: Array = SCATTI[nome]
+			await _seduto(nome, d[0], d[1], d[2], d[3], d[4])
+	for nome: String in mie:
+		if nome in solo:
+			await (mie[nome] as Callable).call(nome)
+	if "giro" in solo:
+		for t: String in ["Imbarco", "Giusto1", "Giusto2", "Uscita", "Sbagliato1", "Sbagliato2", "Sbagliato3"]:
+			var l: float = (_fl.get_node(t) as TrattoFiume).lunghezza()
+			var s := 0.0
+			var k := 0
+			while s < l:
+				for v: Array in [["a", 0.0], ["s", 70.0], ["d", -70.0]]:
+					await _seduto("%s_%03d_%s" % [t, int(s), v[0]], t, s, v[1], -5.0, [6.0, 14.0, NAN][k % 3], 5)
+				s += 12.0
+				k += 1
+	print("nero medio %.0f%%, luminanza media %.1f, oltre l'80%%: %d su %d" % [_misure.reduce(func(x, m): return x + m[0], 0.0) / maxi(_misure.size(), 1),
+			_misure.reduce(func(x, m): return x + m[1], 0.0) / maxi(_misure.size(), 1), _misure.filter(func(m): return m[0] > 80.0).size(), _misure.size()])
+	print("FINITO")
+	get_tree().quit()
+
+
+## Per tarare senza riavviare: guarda la cartella [param dir]; quando arriva fai.gd (func fai(t: Node) -> void, anche con
+## await) ricarica gli shader del fiume, lo esegue e scrive fatto. Finisce con un file fine o dopo 20 minuti fermo.
+func _servo(dir: String) -> void:
+	print("SERVO pronto")
+	var fermo := Time.get_ticks_msec()
+	var k := 0
+	while Time.get_ticks_msec() - fermo < 1200000 and not FileAccess.file_exists(dir + "/fine"):
+		await get_tree().process_frame
+		if not FileAccess.file_exists(dir + "/fai.gd"):
+			OS.delay_msec(200)
+			continue
+		k += 1
+		var testo := FileAccess.get_file_as_string(dir + "/fai.gd")
+		DirAccess.remove_absolute(dir + "/fai.gd")
+		for f in DirAccess.get_files_at("res://shaders/fiume"):
+			if f.ends_with(".gdshader") and ResourceLoader.has_cached("res://shaders/fiume/" + f):
+				var sh := load("res://shaders/fiume/" + f) as Shader
+				var nuovo := FileAccess.get_file_as_string("res://shaders/fiume/" + f)
+				if sh.code != nuovo:
+					sh.code = nuovo
+					print("ricaricato ", f)
+		var g := GDScript.new()
+		g.source_code = testo
+		if g.reload() == OK:
+			var t0 := Time.get_ticks_msec()
+			await (g.new() as RefCounted).call(&"fai", self)
+			print("fatto %d in %d ms" % [k, Time.get_ticks_msec() - t0])
+		FileAccess.open(dir + "/fatto", FileAccess.WRITE).store_string(str(k))
+		fermo = Time.get_ticks_msec()
+	get_tree().quit()
+
+
+func _nomi_extra() -> Dictionary:
+	return {}
+
+
+func _in_piedi(nome: String, occhi: Vector3, verso: Vector3, lucina: float) -> void:
+	if _fl.a_bordo():
+		_fl.scendi(occhi)
+	_p.set_physics_process(false)
+	_p.global_position = occhi - Vector3.UP * 1.6
+	_p.reset_physics_interpolation()
+	_p.look_at_point(verso)
+	_lucina(func(f: FiloLampadine) -> void: f.corri([[&"Fila", lucina - 3.0, 30.0]], 9.0, 0.0), 3.0, lucina)
+	await _scatta(nome, 10)
+
+
+func _seduto(nome: String, tratto: String, s: float, giro: float, su: float, lucina: float, fermi := 10) -> void:
+	if not _fl.a_bordo():
+		_p.set_physics_process(true)
+		_fl.sali(_p)
+	_fl.set_physics_process(false)
+	_fl.tratto = _fl.get_node(tratto)
+	_fl.s = s
+	_fl._giro = 0.0
+	_p._seduta_t = 10.0
+	_fl._porta_giocatore()
+	var d := _fl.tratto.direzione(s)
+	_p.set_look(atan2(-d.x, -d.z) + deg_to_rad(giro), deg_to_rad(su))
+	_fl._porta_giocatore()
+	_p.reset_physics_interpolation()
+	var g: Variant = _fiume.get(&"giostra")
+	if g:
+		(g as Node).call(&"_aggiorna_settori")
+	_lucina(func(f: FiloLampadine) -> void: f.corri((g as Node).call(&"strada_davanti", lucina - 3.0, lucina + 12.0), 9.0, 0.0), 3.0, lucina)
+	await _scatta(nome, fermi)
+
+
+## Ferma la lucina con la testa a [param dopo] m dall'inizio della corsa.
+func _lucina(corri: Callable, dopo: float, dove: float) -> void:
+	var g: Variant = _fiume.get(&"giostra")
+	if g == null:
+		return
+	(g as Node).set(&"lucina_di", &"scatti")
+	var f: FiloLampadine = (g as Node).get(&"filo")
+	f.ferma()
+	f.set_process(false)
+	if not is_nan(dove):
+		corri.call(f)
+		f._process(dopo / 9.0)
+
+
+func _scatta(nome: String, fermi: int) -> void:
+	await _frames(fermi)
+	await RenderingServer.frame_post_draw
+	var im := get_viewport().get_texture().get_image()
+	im.save_jpg(_cartella.path_join(nome + ".jpg"), 0.92)
+	var pic := im.duplicate() as Image
+	pic.resize(160, 90, Image.INTERPOLATE_BILINEAR)
+	var neri := 0
+	var tot := 0.0
+	for y in 90:
+		for x in 160:
+			var l := pic.get_pixel(x, y).get_luminance() * 255.0
+			tot += l
+			neri += 1 if l < 10.0 else 0
+	_misure.append([neri / 144.0, tot / 14400.0])
+	print("%s nero %.0f%% luminanza %.1f  chiamate %d" % [nome, neri / 144.0, tot / 14400.0,
+			RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_DRAW_CALLS_IN_FRAME)])

@@ -1,0 +1,5 @@
+config_version=5
+[application]
+config/name="tex"
+run/main_scene="res://t.tscn"
+config/features=PackedStringArray("4.7", "Forward Plus")
