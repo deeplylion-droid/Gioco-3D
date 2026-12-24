@@ -25,3 +25,7 @@ assets/ambiente/inseguimento/inseguimento_struttura.glb | ins_A_collare | 60 | c
 # Decisione del coordinatore del 24 dicembre: si ammettono se toccano davvero. Misurato: tutti e 16 i pezzi incrociano la mesh
 # dello scafo e quella della corda (stesso modello, un'altra mesh: il controllo guarda solo la loro).
 assets/racconto/finale/scialuppa_culla.glb | Ferro_ferro | 410 | anelli e ganci di ferro infilati nello scafo, con la corda che ci passa dentro
+# Stessa regola, misurato il 24 dicembre (gli spigoli di una mesh bucano l'altra):
+assets/infermeria/sala_attesa/pel_foca.glb | Cerotti | 43 | il cerotto incrocia la mesh del corpo del peluche
+assets/infermeria/sala_attesa/pel_polpo.glb | Cerotti | 23 | il cerotto incrocia la mesh del corpo del peluche
+assets/lumino/lumino.glb | Viso | 14 | il viso del lumino incrocia la mesh della cupola
