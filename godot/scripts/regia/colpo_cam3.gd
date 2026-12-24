@@ -10,7 +10,7 @@ extends Colpo
 const CORPO := "res://scripts/player/mani_corpo_ombra.gd"
 const BAMBINO := "res://scenes/creature/bambino_cubo.tscn"
 const CARTA := "res://assets/regia/telecamera_di_carta.png"
-const STRATO := 1 << 18
+const STRATO := 1 << 11
 const LATO := Vector2i(320, 240)
 const AL_SECONDO := 8.0
 const DURATA := 9.0
@@ -98,7 +98,7 @@ func _monta() -> void:
 	add_child(_bimbo)
 	for r in [_corpo, _bimbo]:
 		for n in r.find_children("*", "GeometryInstance3D", true, false):
-			(n as GeometryInstance3D).layers = STRATO
+			Strati.metti(n as GeometryInstance3D, STRATO)
 			(n as GeometryInstance3D).cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	_corpo.visible = false
 	_bimbo.visible = false

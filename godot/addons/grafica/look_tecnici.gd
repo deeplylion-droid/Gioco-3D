@@ -16,6 +16,7 @@ signal stato_cambiato(stato: Stato)
 
 enum Stato { PRIMA_DEL_RISVEGLIO, FLASH, BLACKOUT }
 
+const NELLA_NAVE := Transform3D(Basis(Vector3(0, 0, 1), Vector3(0, 1, 0), Vector3(-1, 0, 0)), Vector3(0, -9.05, 1.36))
 const NEON_SCRIPT := preload("res://addons/grafica/neon.gd")
 
 ## La radice di tecnici.tscn (con Ambienti/ dentro). Vuoto: il genitore.
@@ -64,6 +65,7 @@ var _flash_resta := 0.0
 var _dopo_flash := Stato.BLACKOUT
 var _zona := AABB()
 var _dentro := false
+var _lumini_messi := 0
 var _cam_env_prima: Environment
 var _sale_flash: Array = []
 
@@ -110,17 +112,18 @@ func _prepara() -> void:
 		imposta_stato(stato_iniziale)
 
 
-## I primi tre lumini da notte: ai piedi della scala che sale dalla sala pompe, nel corridoio del personale, all'uscita dal
-## magazzino dei gonfiabili. (dopo un fotogramma di fisica: si fissano al muro con un raggio)
+## I lumini da notte dei tecnici: ai piedi della scala che sale dalla sala pompe e nel magazzino dei gonfiabili. (dopo un fotogramma di fisica: si fissano al muro con un raggio)
 func _metti_lumini() -> void:
 	await get_tree().physics_frame
 	await get_tree().physics_frame
 	if not is_inside_tree():
 		return
-	var y := _tecnici.global_position.y + 9.05
-	LuminoNotte.metti(self, Vector3(-0.95, y - 8.58, 53.55), Vector3.FORWARD, 0)
-	LuminoNotte.metti(self, Vector3(-5.35, y - 4.95, 60.0), Vector3.RIGHT, 1)
-	LuminoNotte.metti(self, Vector3(-15.35, y + 0.47, 27.2), Vector3.RIGHT, 2)
+	# (i punti sono quelli della nave intera; NELLA_NAVE è dove stanno i tecnici in sala_principale.tscn)
+	var tr := _tecnici.global_transform * NELLA_NAVE.affine_inverse()
+	# (0 e 2: l'1, nel corridoio del personale, è della Risalita)
+	for q in [[Vector3(-0.95, -8.58, 53.55), Vector3.FORWARD], [Vector3(-15.35, 0.47, 27.2), Vector3.RIGHT]]:
+		LuminoNotte.metti(self, tr * (q[0] as Vector3), tr.basis * (q[1] as Vector3), _lumini_messi * 2)
+		_lumini_messi += 1
 
 
 func _game_state() -> Node:
