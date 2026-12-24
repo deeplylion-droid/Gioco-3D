@@ -538,6 +538,11 @@ func _paratie() -> void:
 		hb.global_position = b(d["bersaglio"])
 		hb.water_hit.connect(func(litri: float, _p: Vector3, _dir: Vector3): _colpita(k, litri))
 		d["bersaglio_nodo"] = hb
+		var risposta := RispostaBersaglio.new()   # (meccaniche: con lei alle spalle devi sapere quanto manca)
+		risposta.corpo = pannello
+		risposta.sobbalza = false
+		risposta.suono_scatto = &""
+		hb.add_child(risposta)
 		paratie.append(d)
 
 
@@ -546,6 +551,7 @@ func _colpita(k: int, _litri: float) -> void:
 	if d["apre"]:
 		return
 	d["getto"] = float(d["getto"]) + get_physics_process_delta_time()
+	(d["bersaglio_nodo"] as WaterHitbox).dichiara(float(d["getto"]) / maxf(getto_per_aprire, 0.001))
 	if float(d["getto"]) >= getto_per_aprire:
 		apri_paratia(k)
 
