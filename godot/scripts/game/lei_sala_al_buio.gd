@@ -90,6 +90,7 @@ func _ready() -> void:
 	acqua.name = "AcquaDiLei"
 	acqua.letale = letale
 	add_child(acqua)
+	tree_exiting.connect(func(): AcquaDiLei.fai_brillare(_luce_fossa, false))
 	# un punto d'uscita a metà di ogni lato della vasca grande, sul fondo (la posa vuole il pelo 0,88 m sopra)
 	var mezzo := vasca_grande.inner_size * 0.5
 	for d in [Vector3(mezzo.x - rientro, 0, 0), Vector3(-mezzo.x + rientro, 0, 0), Vector3(0, 0, mezzo.z - rientro), Vector3(0, 0, -mezzo.z + rientro)]:
@@ -310,6 +311,7 @@ func _aggiorna_luce_fossa(delta: float) -> void:
 		_luce_fossa.shadow_enabled = false
 		_luce_fossa.light_energy = 0.0
 		add_child(_luce_fossa)
+		AcquaDiLei.fai_brillare(_luce_fossa, true)
 		var c := lei_sbuca.punto_sbuca.global_transform * Vector3(0.0, 0.0, 1.4)
 		_luce_fossa.global_position = Vector3(c.x, lei_sbuca.pelo_fossa() - 0.6, c.z)
 	_t_luce += delta

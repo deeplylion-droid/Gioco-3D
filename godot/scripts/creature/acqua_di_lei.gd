@@ -359,6 +359,7 @@ func chiama(punto: Node3D = null) -> bool:
 	# (col giro o alla fine di un percorso la luce c'è già: parte da dove sta)
 	var gia := _luce.visible and _luce.light_energy > 0.05 and _luce.get_parent() == self
 	_luce.reparent(self, false)
+	fai_brillare(_luce, true)
 	var arrivo := _sotto(_punto)
 	if gia:
 		_da = _luce.global_position
@@ -557,6 +558,7 @@ func gira(punti: PackedVector3Array, velocita := 1.6) -> bool:
 	velocita_giro = velocita
 	_fine_giro = false
 	_luce.reparent(self, false)
+	fai_brillare(_luce, true)
 	if not gia or _luce.global_position.distance_to(punti[0]) > 0.3:
 		_luce.global_position = punti[0]
 	_giro_i = 1
@@ -639,6 +641,7 @@ func _muovi_giro(delta: float, p: Node3D) -> void:
 	if _luce.get_parent() != self:
 		# (era su di lei: riparte da dove è scesa)
 		_luce.reparent(self, false)
+		fai_brillare(_luce, true)
 		_luce.omni_range = LUCE_SOTTO_PORTATA
 		_luce.shadow_enabled = false
 		if _punto:
@@ -758,6 +761,7 @@ func _esci() -> void:
 	_lei.global_position = _punto.global_position
 	_lei.visible = true
 	_luce.reparent(_lei, false)
+	fai_brillare(_luce, false)
 	_luce.position = Vector3(0, 2.4, 0.9)
 	_luce.light_energy = LUCE_SU
 	_luce.omni_range = LUCE_SU_PORTATA
@@ -791,6 +795,7 @@ func _esci() -> void:
 func _esci_mano() -> void:
 	_lei.global_transform = _punto.global_transform
 	_luce.reparent(self, false)
+	fai_brillare(_luce, true)
 	_luce.global_position = _sotto(_punto)
 	_luce.light_energy = LUCE_POZZA
 	_luce.omni_range = LUCE_POZZA_PORTATA
@@ -967,6 +972,7 @@ func posa_per_il_riscaldamento(acceso: bool, animazione := "") -> void:
 			_luce.visible = false
 			_luce.light_energy = 0.0
 			_luce.reparent(self, false)
+			fai_brillare(_luce, true)
 		if _proprietaria == self and _giro.is_empty():
 			_proprietaria = null
 		return
@@ -984,6 +990,7 @@ func posa_per_il_riscaldamento(acceso: bool, animazione := "") -> void:
 	if modo == Modo.MANO:
 		_lei.global_transform = q.global_transform
 		_luce.reparent(self, false)
+		fai_brillare(_luce, true)
 		_luce.global_position = _sotto(q)
 		_luce.light_energy = LUCE_POZZA
 		_luce.omni_range = LUCE_POZZA_PORTATA
@@ -991,6 +998,7 @@ func posa_per_il_riscaldamento(acceso: bool, animazione := "") -> void:
 	else:
 		_lei.global_position = q.global_position
 		_luce.reparent(_lei, false)
+		fai_brillare(_luce, false)
 		_luce.position = Vector3(0, 2.4, 0.9)
 		_luce.light_energy = LUCE_SU
 		_luce.omni_range = LUCE_SU_PORTATA
@@ -1042,6 +1050,7 @@ func _assicura_lei() -> void:
 		_luce.visible = false
 		_luce.set_meta(&"risveglio_ignora", true)
 		add_child(_luce)
+		fai_brillare(_luce, true)
 	if not (_viso and is_instance_valid(_viso)):
 		_viso = WaterHitbox.new()
 		_viso.name = "Viso"
@@ -1057,11 +1066,30 @@ func _assicura_lei() -> void:
 				_proprietaria._su_getto(litri, pt, d))
 
 
+## «L'acqua non mente» (24 dicembre): con [param sotto] la luce [param l] sta dentro l'acqua e l'acqua intorno a lei
+## brilla (WaterManager, bagliore del volume: forza 3, raggio 5 m), invece di accendere solo i muri; senza, è una luce
+## d'aria come le altre (quando lei è fuori). Vale per la luce rosa di qualunque scena di lei. Per tornare a prima:
+## [member acqua_brilla] = false.
+static var acqua_brilla := true
+const BRILLA_FORZA := 3.0
+const BRILLA_RAGGIO := 5.0
+
+
+static func fai_brillare(l: Light3D, sotto: bool) -> void:
+	if l == null or not is_instance_valid(l):
+		return
+	if sotto and acqua_brilla:
+		WaterManager.register_underwater_light(l, BRILLA_FORZA, BRILLA_RAGGIO)
+	else:
+		WaterManager.unregister_glow(l)
+
+
 ## Quando questo specchio viene liberato, quello che ha sotto di condiviso (lei, la luce, il viso) se ne va con lui:
 ## gli altri specchi lo ricreano ([method _assicura_lei]) invece di toccare un oggetto liberato.
 func _notification(what: int) -> void:
 	if what == NOTIFICATION_PREDELETE:
 		if _luce and is_instance_valid(_luce) and is_ancestor_of(_luce):
+			fai_brillare(_luce, false)
 			_luce = null
 		if _lei and is_instance_valid(_lei) and is_ancestor_of(_lei):
 			_lei = null
