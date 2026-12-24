@@ -167,6 +167,7 @@ jobs:
           godot --headless --path godot --script res://tests/run.gd -- res://tests/test_ordini.gd
           godot --headless --path godot --script res://tests/run.gd -- res://tests/test_regista_mente.gd
           godot --headless --path godot --fixed-fps 60 --script res://tests/run.gd -- res://tests/test_silenzio.gd
+          godot --headless --path godot --fixed-fps 60 --script res://tests/run.gd -- res://tests/test_cerotti.gd
       - name: Test del joypad in tutto il gioco (eventi finti; InputMap, ogni azione col giocatore vero, corsa a levetta premuta, sguardo con zona morta e curva, scambio di dispositivo dei tasti a schermo, scena di morte saltata con A)
         if: steps.progetto.outputs.presente == 'si'
         run: godot --headless --path godot --fixed-fps 60 --script res://tests/run.gd -- res://tests/test_joypad.gd

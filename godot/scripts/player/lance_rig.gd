@@ -119,6 +119,8 @@ func _add_hand(scene: PackedScene, pos: Vector3, rot_deg: Vector3, mirror: bool)
 	_vis.add_child(h)
 	if mani_col_materiale_del_modello:
 		_materiale_del_modello(h)
+	if scene == right_hand_scene and not Engine.is_editor_hint():
+		Cerotti.su(h)          # quelli che ti ha messo lei, uno per presa
 
 
 func _materiale_del_modello(mano: Node3D) -> void:

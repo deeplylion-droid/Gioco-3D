@@ -60,9 +60,16 @@ const PER_CARTELLA := {
 	# i passi di corsa dei bambini (0.3.21): dal piede, piano come i passi del giocatore, e si sentono anche alle spalle
 	"bambini": [BUS_EFFETTI, -4.0, 2.5, 30.0, 0.6],
 	"enigmi": [BUS_EFFETTI, 0.0, 4.0, 45.0, 0.0],
+	# il Regista: i suoni nello spazio; quelli «dentro la testa» stanno sotto, coi loro nomi
+	"regia": [BUS_EFFETTI, 0.0, 3.0, 40.0, 0.0],
 }
 ## Taratura dei singoli suoni (sovrascrive quella della cartella). Stessi campi.
 const TARATURA := {
+	# «Ti rimette a posto»: a un palmo dall'orecchio, a occhi chiusi. Sul bus dell'interfaccia: la morte abbassa il mondo
+	&"ninna_nanna": [BUS_INTERFACCIA, -14.0, 0.0, 0.0, 0.0],
+	&"ninna_nanna_giusta": [BUS_INTERFACCIA, -14.0, 0.0, 0.0, 0.0],
+	&"cerotto_strappo": [BUS_INTERFACCIA, -13.0, 0.0, 0.0, 0.3],
+	&"caduta_vuoto": [BUS_INTERFACCIA, -14.0, 0.0, 0.0, 0.0],
 	# il canto di sirena di lei nel tunnel: dalla sua bocca, più forte quando si avvicina (25 ottobre)
 	&"lei_tunnel_canto": [BUS_EFFETTI, 0.0, 3.0, 40.0, 0.0],
 	# l'inseguimento nel tunnel (25 ottobre sera): il cuore del giocatore dentro la testa (niente riverbero), il ritmo nello
@@ -1422,13 +1429,15 @@ func _su_morte(causa: StringName) -> void:
 		var tw := create_tween()
 		tw.tween_property(_sigla, ^"volume_db", -60.0, 0.8)
 		tw.tween_callback(_sigla.stop)
+	if GameState.presa_dolce():
+		return      # dalla terza volta di fila non urla e non morde: canta (DeathSequence)
 	if causa == &"medusa":
 		# Ti prende lei: lo scatto, la pelle che si strappa, e lo stinger quando la fauce si chiude.
 		_morso = suona(&"morso")
 		get_tree().create_timer(MORSO_COLPO, false).timeout.connect(func():
 			if _morte:
 				_suona_stinger())
-	else:
+	elif causa != &"caduta":     # (chi cade sente l'acqua: DeathSequence)
 		_suona_stinger()
 
 
