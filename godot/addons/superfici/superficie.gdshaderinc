@@ -219,7 +219,7 @@ void sup_pannelli(inout Sup s, float passo, float giunto, float bombe) {
 	if (s.vert < 0.5) {
 		return;
 	}
-	s.alb *= mix(0.965, 1.035, hp);
+	s.alb *= mix(0.982, 1.018, hp);
 	float gx = (0.5 - abs(u01 - 0.5)) * passo;
 	float gy = abs(s.alt - giunto);
 	float y0 = riga > 0.5 ? giunto : 0.0;
@@ -235,8 +235,8 @@ void sup_pannelli(inout Sup s, float passo, float giunto, float bombe) {
 	g.y += sg * smoothstep(0.006, 0.0, gy) * 0.8 * fin;
 	float lx = max(0.004, s.px * 0.75);
 	s.solco = max(1.0 - smoothstep(lx * 0.4, lx * 1.3, gx), 1.0 - smoothstep(lx * 0.4, lx * 1.3, gy)) * clamp(0.0055 / lx, 0.0, 1.0);
-	s.alb *= 1.0 - 0.65 * s.solco;
-	s.cav *= 1.0 - 0.6 * s.solco;
+	s.alb *= 1.0 - 0.27 * s.solco;
+	s.cav *= 1.0 - 0.35 * s.solco;
 	vec2 rv = vec2(gx - 0.036, abs(fract(s.alt / 0.18) - 0.5) * 0.18);
 	float lr = length(rv);
 	float rfin = 1.0 - smoothstep(0.003, 0.008, s.px);
