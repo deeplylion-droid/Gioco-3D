@@ -86,7 +86,7 @@ def saluta():
 
 # ---------------------------------------------------------------- le mani dei vicini
 # per mano: le mani a questa distanza dal centro, a questa altezza, un poco avanti (m, mondo di Blender)
-PER_MANO = {'x': .315 if not AGN else .33, 'y': -.035, 'z': .52 if not AGN else .40}
+PER_MANO = {'x': .315 if not AGN else .33, 'y': -.035, 'z': .52 if not AGN else .485}
 def _per_mano(t, periodo=8.0, k=1.0, lati=('Left', 'Right')):
     base(t, {'Head': [(Y, 3 * onda(t, periodo))]}, periodo); allunga(1 + .06 * k); bpy.context.view_layer.update()
     for l in lati:
@@ -125,7 +125,8 @@ if AGN:
         for asse, g, o in ((X, -8, 'neck'), (X, -10, 'Head'), (Y, 9, 'Head')):
             ruota_mondo(pb_(o), Quaternion(Vector(asse), math.radians(g * k)), wa(pb_(o).head))
         allunga(1 + .18 * k); bpy.context.view_layer.update(); S = SPALLA['Left']
-        braccio('Left', S + Vector((.07, -.30, .02 + .006 * onda(t, 3.0))), S + Vector((.35, .15, -.35)), k, Vector((.05, -.93, .30)))
+        # (nel cerchio guarda il centro: chi deve prendergli la mano sta davanti a lui, alla sua sinistra)
+        braccio('Left', S + Vector((.235, -.185, .015 + .006 * onda(t, 3.0))), S + Vector((.30, .20, -.35)), k, Vector((.76, -.58, .28)))
     azione('tende_lo_zoccolo', 1.4, lambda t, u: tende(liscio(u, 0, 1), t))
     azione('zoccolo_teso', 6.0, lambda t, u: tende(1.0, t))
 else:

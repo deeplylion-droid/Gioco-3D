@@ -34,7 +34,23 @@ uniform float tentacoli = 0.0;              // ampiezza (m)
 uniform float allunga = 0.0;                // nell'ombra: di quanto escono di più (1: il doppio)
 uniform float bozzi = 0.0;                  // ampiezza (m)
 
+group_uniforms faccia_di_cera;
+// La faccia del cubo (FacciaCera): -1 quella cotta nella texture; 0..7 una delle otto a pastello, sopra la piastrella pulita.
+uniform int faccia = -1;
+uniform float scioglie : hint_range(0.0, 1.0) = 0.0;
+uniform sampler2D facce_tex : source_color, filter_linear_mipmap, repeat_disable, hint_default_transparent;
+uniform sampler2D pulita_tex : source_color, filter_linear_mipmap, repeat_disable, hint_default_white;
+const vec4 ISOLA = vec4(512.0, 1816.0, 732.0, 2036.0) / 2048.0;    // il quadrato della faccia nella texture
+
 varying vec3 corpo;
+
+vec4 cera(vec2 f, vec2 dx, vec2 dy) {
+	if (f.x < 0.01 || f.x > 0.99 || f.y < 0.01 || f.y > 0.99) {
+		return vec4(0.0);
+	}
+	vec2 cella = vec2(float(faccia % 4), float(faccia / 4));
+	return textureGrad(facce_tex, (cella + f) * vec2(0.25, 0.5), dx * vec2(0.25, 0.5), dy * vec2(0.25, 0.5));
+}
 
 void vertex() {
 	vec3 w = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
@@ -67,10 +83,38 @@ void vertex() {
 void fragment() {
 	vec4 c = texture(colore_tex, UV) * tinta;
 	vec4 orm = texture(orm_tex, UV);
+	float cera_qui = 0.0;
+	if (faccia >= 0) {
+		vec2 q = (UV - ISOLA.xy) / (ISOLA.zw - ISOLA.xy);
+		if (q.x > 0.0 && q.x < 1.0 && q.y > 0.0 && q.y < 1.0) {
+			c.rgb = texture(pulita_tex, q).rgb * tinta.rgb;
+			// (nella texture la faccia è coricata: il su va verso +x; la sinistra di chi guarda è y piccolo)
+			vec2 f = vec2(0.5 + (q.y - 0.528) * 0.84, 0.44 - (q.x - 0.63) * 0.84);
+			vec2 dx = dFdx(f);
+			vec2 dy = dFdy(f);
+			vec4 w = cera(f, dx, dy) * (1.0 - smoothstep(0.35, 1.0, scioglie) * 0.75);
+			if (scioglie > 0.0) {
+				// cola: ogni colonna scende di quanto vuole lei, e lascia la riga
+				float n = sin(f.x * 61.0) * 0.5 + sin(f.x * 137.0 + 1.3) * 0.3 + sin(f.x * 23.0 + 0.7) * 0.2;
+				float lungo = scioglie * (0.26 + 0.24 * n);
+				for (int k = 1; k <= 9; k++) {
+					float u = float(k) / 9.0;
+					vec2 g = vec2(f.x + 0.007 * sin(f.y * 34.0 + f.x * 20.0) * scioglie, f.y - lungo * u);
+					vec4 z = cera(g, dx, dy);
+					z.a *= (1.0 - 0.45 * u) * smoothstep(0.0, 0.25, scioglie);
+					w = z.a > w.a ? z : w;
+				}
+			}
+			c.rgb = mix(c.rgb, w.rgb, w.a);
+			cera_qui = w.a;
+		}
+	}
 	ALBEDO = c.rgb;
 	ROUGHNESS = orm.g * ruvidita;
 	METALLIC = orm.b * metallo;
 	NORMAL_MAP = texture(normale_tex, UV).rgb;
+	// (la cera è liscia e un poco lucida; sopra i suoi tratti le fughe non brillano)
+	ROUGHNESS = mix(ROUGHNESS, 0.38, cera_qui);
 	float lontano = length(VERTEX);
 	if (bagnato > 0.0 && lontano < 9.0) {
 		float goccia;
@@ -92,6 +136,7 @@ void fragment() {
 		float k = smoothstep(6.0, 11.0, lontano);
 		float m = mix(mm.r, mm.g, k) * mix(1.0, 1.8, smoothstep(8.0, 18.0, lontano));
 		float taglio = pow(1.0 - clamp(abs(dot(normalize(NORMAL), normalize(VIEW))), 0.0, 1.0), 2.5);
+		m *= 1.0 - cera_qui;
 		EMISSION = firma_colore.rgb * m * e * (1.0 + firma_bordo * taglio);
 	}
 }

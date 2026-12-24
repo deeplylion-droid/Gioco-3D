@@ -675,6 +675,8 @@ func _luci_del_buio() -> void:
 			for k in lampi.size():
 				if _t >= float(lampi[k][0]) and _t < float(lampi[k][0]) + float(lampi[k][1]):
 					e = float(LAMPO_SU_DI_LUI[mini(k, LAMPO_SU_DI_LUI.size() - 1)])
+					# (il primo lampo è più bianco: in tutto rosso l'azzurro dell'occhio dipinto diventava nero)
+					_luce_lampo.light_color = Color(1.0, 0.80, 0.70) if k == 0 else Color(1.0, 0.32, 0.22)
 		_luce_lampo.light_energy = e
 		if e > 0.0 and _p:
 			# dalla parte della camera, in alto (come la lampada sopra il giocatore): lo illumina davanti, la testa e il
