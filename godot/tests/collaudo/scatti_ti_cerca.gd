@@ -191,7 +191,9 @@ func _momenti(che: String, buio: LeiSalaAlBuio, p: Player) -> void:
 
 ## Toglie prima di metterle nella scena le mesh lontane dalla vasca d'arrivo: il motore prepara le pipeline anche di quelle
 ## nascoste, ed è lì che il renderer software finisce la memoria. Restano la strada, la vasca, i muri a ovest e a nord.
-const TIENI := AABB(Vector3(-21, -3, -5), Vector3(17, 12, 26))
+const TIENI_SALA := AABB(Vector3(-21, -3, -5), Vector3(17, 12, 26))
+## (PALCO=1: solo la vasca e quello che le sta attaccato, per provare in pochi minuti una posa di lei)
+var TIENI := AABB(Vector3(-16.5, -3, -3.5), Vector3(8, 3.4, 11)) if OS.has_environment("PALCO") else TIENI_SALA
 
 
 func _sfoltisci() -> void:
@@ -210,7 +212,7 @@ func _sfoltisci() -> void:
 			b = t * (g as MeshInstance3D).mesh.get_aabb()
 		elif g is MultiMeshInstance3D and (g as MultiMeshInstance3D).multimesh:
 			b = t * (g as MultiMeshInstance3D).multimesh.get_aabb()
-		if g is GPUParticles3D or not TIENI.intersects(b) or (String(g.name).begins_with("ogg_") and tenute > 0 and b.size.length() < 0.35):
+		if g is GPUParticles3D or not TIENI.intersects(b) or (String(g.name).begins_with("ogg_") and (b.size.length() < 0.35 or OS.has_environment("PALCO"))):
 			if g is MeshInstance3D and not String(g.name).begins_with("ogg_"):
 				(g as MeshInstance3D).mesh = null
 				g.visible = false
