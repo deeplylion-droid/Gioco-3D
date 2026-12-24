@@ -239,6 +239,7 @@ func _su_colpo() -> void:
 
 
 var _tosse := 0.0
+var _polso := 0.0
 
 
 ## A vuoto la lancia lo dice da sola: tre colpi di tosse nella mano.
@@ -730,6 +731,12 @@ func _aggiorna_sensazioni(spruzza: bool, aspira: bool, delta: float) -> void:
 		vm.position += Vector3(randf_range(-1, 1), randf_range(-1, 1), 0.0) * 0.006 * c
 	if s.strattoni <= 0.0:
 		return
+	# Il filo si sente nel polso: impulsi piccoli, mai continui.
+	if spruzza and _colpo < 0.6:
+		_polso -= delta
+		if _polso <= 0.0:
+			_polso = 0.17
+			Vibrazione.vibra(0.16, 0.0, 0.07, "filo")
 	if spruzza:
 		_prossimo_strattone -= delta
 		if _prossimo_strattone <= 0.0:

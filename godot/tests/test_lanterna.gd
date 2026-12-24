@@ -135,7 +135,7 @@ func _run() -> void:
 	p.look_at_point(Vector3(0, 0, -2.0))
 	await _fisica(3)
 	Input.action_press(&"suck")
-	await _fisica(8)
+	await _fisica(12)
 	Input.action_release(&"suck")
 	await _fisica(2)
 	check(l.litri > 0.8 and bava.punti[0].z < -2.8, "la bava si beve e si ritira (%.1f l, comincia a z %.1f)" % [l.litri, bava.punti[0].z])

@@ -10,6 +10,9 @@ extends CanvasLayer
 @export var player: Player
 ## Secondi in cui resta visibile un messaggio.
 @export var message_time := 2.5
+## Le frasi «Serbatoio vuoto» e «Serbatoio pieno» (17 dicembre): dal 24 dicembre lo dicono la lancia che tossisce e l'ago.
+@export var messaggi_zaino := false
+var mirino: Mirino
 
 var _prompt: Label
 ## Il disegno del gesto e il tasto accanto (la lettera nel tasto disegnato).
@@ -53,13 +56,14 @@ func _ready() -> void:
 		player = get_parent() as Player
 	if player == null:
 		return
+	mirino.player = player
 	player.interaction_target_changed.connect(_on_target_changed)
 	player.item_added.connect(_on_item_added)
 	if player.water_pack:
 		var pack := player.water_pack
 		pack.tank_changed.connect(_on_tank_changed)
-		pack.tank_empty.connect(func() -> void: show_message(Lingua.t("Serbatoio vuoto: aspira con %s") % _tasto_in_frase(&"suck")))
-		pack.tank_full.connect(func() -> void: show_message("Serbatoio pieno"))
+		pack.tank_empty.connect(func() -> void: if messaggi_zaino: show_message(Lingua.t("Serbatoio vuoto: aspira con %s") % _tasto_in_frase(&"suck")))
+		pack.tank_full.connect(func() -> void: if messaggi_zaino: show_message("Serbatoio pieno"))
 		_on_tank_changed(pack.tank_amount, pack.tank_capacity)
 	GameState.collectible_collected.connect(_on_collectible)
 
@@ -286,6 +290,9 @@ func _process(delta: float) -> void:
 	# (il dispositivo può cambiare mentre si guarda la stessa cosa, e lo stato del bersaglio anche: la keycard presa)
 	if _comando and (_comando.visible or _anello.visible or is_instance_valid(_bersaglio)):
 		_aggiorna_comando()
+	if mirino:
+		mirino.modulate.a = 0.0 if _anello.visible else 1.0
+		_puntino.visible = not _anello.visible and not mirino.occupa
 	if player and player.water_pack:
 		var pack := player.water_pack
 		_tank_bar.visible = pack.equipped and pack.tank_enabled and pack.tank_indicator == WaterPack.TankIndicator.HUD_BAR
@@ -307,7 +314,7 @@ func _aggiorna_comando() -> void:
 	# (con la keycard che manca non c'è niente da premere: niente tasto)
 	_tasto.visible = nome != "manca_tessera"
 	_anello.visible = nome != ""
-	_puntino.visible = nome == ""
+	_puntino.visible = nome == "" and not mirino.occupa
 	if tex:
 		_gesto.texture = tex
 		var joy := Tasti.usa_joypad()
@@ -384,6 +391,8 @@ func _build() -> void:
 	_anello.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_anello.visible = false
 	root.add_child(_anello)
+	mirino = Mirino.new()
+	root.add_child(mirino)
 	_prompt = _label(root, 0.56, 20)
 	# il disegno del gesto col tasto accanto, sotto il mirino
 	# (a 1280×720 il disegno è sui 75 px, il tasto in proporzione; con lo stretch canvas_items scala con l'altezza

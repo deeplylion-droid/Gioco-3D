@@ -28,6 +28,7 @@ const SALE := 1.58
 @export var tremito := 0.006
 @export var tremito_gradi := 0.8
 @export var energia_luci := 1.4
+## (vuoto: lo scatto lo suona già qualcun altro)
 ## Falso: niente nota (la cosa ha già la sua voce).
 @export var nota := true
 
@@ -75,7 +76,8 @@ func _su_riuscito() -> void:
 		return
 	_colpo = 1.0
 	set_process(true)
-	Audio.suona(suono_scatto, _dove())
+	if suono_scatto != &"":
+		Audio.suona(suono_scatto, _dove())
 	Vibrazione.vibra(0.5, 0.2, 0.05, "bersaglio")
 	scattato.emit()
 
