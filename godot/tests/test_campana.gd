@@ -81,6 +81,7 @@ func _run() -> void:
 	check("con la direzione della 0.6.1 no", not _per_il_foro(Vector3(0, 0, 15), Vector3(0.25, -1, 0.18)))
 	var luna := sala.find_child("luce_luna", true, false) as DirectionalLight3D
 	var ferro := sala.find_child("sala_cupola_ferro", true, false) as MeshInstance3D
+	var di_sempre := ferro.get_surface_override_material(0)     # (null, o quello delle Superfici)
 	check("finché la soglia non parte la nuvola è chiusa", c.tenuta and is_equal_approx(luna.light_energy, c.luna_bassa))
 
 	print("--- la soglia")
@@ -99,12 +100,12 @@ func _run() -> void:
 		await get_tree().process_frame
 		alta = maxf(alta, luna.light_energy)
 	check("e arriva alla sua luce piena (%.2f)" % alta, alta > c.luna_alta * 0.95)
-	check("prima del blackout la cupola è quella di sempre", ferro.get_surface_override_material(0) == null and c.accesa == 0.0)
+	check("prima del blackout la cupola è quella di sempre", ferro.get_surface_override_material(0) == di_sempre and c.accesa == 0.0)
 
 	print("--- respira")
 	GameState.imposta_luci(GameState.Luci.BLACKOUT)
 	await _passa(30)
-	check("al blackout, senza lei nella sala, è spenta", c.accesa == 0.0 and ferro.get_surface_override_material(0) is ShaderMaterial)
+	check("al blackout, senza lei nella sala, è spenta", c.accesa == 0.0 and ferro.get_surface_override_material(0) in c._m_ferro)
 	var inizi := []
 	c.respiro.connect(func(_s: float) -> void: inizi.append(Engine.get_process_frames()))
 	c.comanda(&"sotto")
@@ -167,7 +168,7 @@ func _run() -> void:
 	GameState.imposta_luci(GameState.Luci.PRIMA_DEL_RISVEGLIO)
 	c.attiva = false
 	await _passa(3)
-	check("spenta (attiva = false) tutto torna com'era", ferro.get_surface_override_material(0) == null and is_equal_approx(luna.light_angular_distance, c_prima(sala)))
+	check("spenta (attiva = false) tutto torna com'era", ferro.get_surface_override_material(0) == di_sempre and is_equal_approx(luna.light_angular_distance, c_prima(sala)))
 	print("RISULTATO: %d controlli ok, %d falliti" % [_ok, _no])
 	get_tree().quit(1 if _no else 0)
 

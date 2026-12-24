@@ -8,10 +8,10 @@ const F := preload("res://scripts/risalita/fiume_gioco.gd")
 
 ## La velocità della corrente lungo i tratti (metro, m/s): parte piano, è il primo minuto di meraviglia.
 const PROFILO := {
-	&"Imbarco": [Vector2(0.0, 1.3), Vector2(10.0, 1.7), Vector2(24.0, 2.0)],
-	&"Giusto1": [Vector2(0.0, 2.0)],
-	&"Giusto2": [Vector2(0.0, 2.0), Vector2(22.0, 2.2)],
-	&"Uscita": [Vector2(0.0, 1.8), Vector2(9.0, 1.5), Vector2(16.0, 1.1), Vector2(23.0, 0.8), Vector2(27.0, 1.0), Vector2(40.0, 1.6)],
+	&"Imbarco": [Vector2(0.0, 1.3), Vector2(10.0, 2.0), Vector2(18.0, 2.4)],
+	&"Giusto1": [Vector2(0.0, 2.4)],
+	&"Giusto2": [Vector2(0.0, 2.4)],
+	&"Uscita": [Vector2(0.0, 2.4), Vector2(9.0, 2.2), Vector2(16.0, 1.6), Vector2(23.0, 1.2), Vector2(27.0, 1.8), Vector2(34.0, 2.4)],
 }
 ## Il filo: quanto stanno distanti i pali e quanto fuori dal bordo dell'acqua.
 const CAMPATA := 5.2
@@ -115,6 +115,9 @@ func _posto_palo(t: TrattoFiume, s: float, ingombri: Array) -> Array:
 		var p := casa.to_local(t.punto(ss)) - d.cross(Vector3.UP).normalized() * (F.W * 0.5 + PALO_FUORI)
 		p.y = 0.0
 		if not casa._sulla_banchina(p, 0.12):
+			continue
+		# (niente pali davanti ai teatrini: lì il filo passa alto da una quinta all'altra)
+		if casa.scene.values().any(func(sc: ScenaGiostra) -> bool: return sc._sul_palco(p)):
 			continue
 		if ingombri.any(func(i: Array) -> bool: return (i[0] as Vector2).distance_to(Vector2(p.x, p.z)) < i[1]):
 			continue
@@ -339,6 +342,8 @@ func _process(delta: float) -> void:
 		_accendi_tutto()
 	if _a_bordo:
 		_a_bordo = false
+		casa.acqua.calma_in = 2.0
+		casa.acqua.calma_voluta = 0.0
 		_lancia_messa = -1
 		var c := Corpo.di(GameState.player) if is_instance_valid(GameState.player) else null
 		if c:
@@ -357,7 +362,7 @@ func _process(delta: float) -> void:
 		filo.corri([[&"Fila", clampf(s + 1.0, f.s[0], f.s[-1] - 3.0), f.s[-1]]], LUCINA_V, 1.0)
 
 
-## Seduti la lancia sta a riposo sulle ginocchia (se no copre gli stivali e l'acqua), e torna in mira appena spruzzi, mentre
+## Seduti la lancia sta bassa, in una mano sola (se no copre gli stivali e l'acqua), e torna in mira appena spruzzi, mentre
 ## lui attacca e davanti ai dischi.
 var _in_mira := 0.0
 var _lancia_messa := -1
@@ -371,7 +376,7 @@ func _tieni_la_lancia(delta: float, fl: FiumeLento) -> void:
 	_in_mira = maxf(0.0, _in_mira - delta)
 	if pack and pack.is_spraying or arrivi.in_corso in [FiumeArrivi.Arrivo.MANO, FiumeArrivi.Arrivo.DIETRO]:
 		_in_mira = 1.6
-	var vuole := Corpo.Lancia.AUTO if _in_mira > 0.0 else Corpo.Lancia.RIPOSO
+	var vuole := Corpo.Lancia.AUTO if _in_mira > 0.0 else Corpo.Lancia.UNA_MANO
 	if vuole != _lancia_messa:
 		_lancia_messa = vuole
 		var c := Corpo.di(fl.giocatore)
@@ -380,6 +385,7 @@ func _tieni_la_lancia(delta: float, fl: FiumeLento) -> void:
 
 
 ## Entrando nella Galleria: clac, la luce nera, le stelle a onda, e il carillon che si scarica. Uscendo resta accesa.
+const CALMA_GALLERIA := 0.82
 var _carillon := false
 
 
@@ -388,10 +394,15 @@ func _galleria(fl: FiumeLento) -> void:
 	if dentro and not _carillon:
 		_carillon = true
 		casa.galleria.si_accende()
+		# (qui dentro il pelo è già quasi fermo: il cielo si specchia per tutta la strada)
+		casa.acqua.calma_in = 5.0
+		casa.acqua.calma_voluta = CALMA_GALLERIA
 		Audio.suona(&"carillon_ninna", casa.to_global(Vector3(GalleriaNanna.ISOLA, 0.6, 14.0)), 2.0)
 	elif not dentro and _carillon and StringName(fl.tratto.name) != &"Uscita":
 		_carillon = false
 		casa.galleria.spegni()
+		casa.acqua.calma_in = 2.0
+		casa.acqua.calma_voluta = 0.0
 
 
 # --- i settori ----------------------------------------------------------------------------------------------

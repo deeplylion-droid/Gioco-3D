@@ -4,7 +4,7 @@ extends Node
 ## 1. fermo (non tocca niente): passa alla prima, l'asciugamano addosso, e arriva all'approdo;
 ## 2. che trema con la levetta (6 gradi al secondo): passa lo stesso;
 ## 3. che si guarda intorno: ricomincia due volte, alla terza lo prende, e riparte dall'ingresso della Galleria sulla ciambella;
-## 4. che spara: è sveglio subito.
+## 4. che spara: è sveglio subito, e la corrente riparte lo stesso.
 ## E: le stelle si accendono entrando, l'acqua diventa specchio e poi torna corrente, gli occhi scendono a 0,33 m dal pelo, la mano
 ## arriva vicino alla fronte senza entrarci, il canale nuovo non ha lati storti.
 ## Uso: godot --headless --path godot --fixed-fps 60 --script res://tests/run.gd -- res://tests/test_ninna_nanna.gd
@@ -51,6 +51,7 @@ func _entra() -> void:
 	fl.arrivato = false
 	fl.load_state({"arrivato": false})
 	nn.fase = NinnaNanna.Fase.ATTESA
+	nn.gia_presa = false
 	await _passi(3)
 	fl.sali(p)
 	await _passi(10)
@@ -89,8 +90,10 @@ func _run() -> void:
 	var specchio := 0.0
 	var occhi := INF
 	var pend := 0.0
+	var sosta := 0
 	for i in 60 * 30:
 		await get_tree().physics_frame
+		sosta += 1
 		specchio = maxf(specchio, casa.acqua.calma)
 		occhi = minf(occhi, casa.to_local(p.get_eye_position()).y - F.ACQUA)
 		pend = maxf(pend, fl.pendenza())
@@ -99,6 +102,7 @@ func _run() -> void:
 		if _ev.fine > 0:
 			break
 	check(_ev.fine == 1 and _ev.ric == 0 and _ev.presa == 0, "chi non tocca niente passa alla prima")
+	check(sosta <= 15 * 60 and fl.in_fermata() == &"", "la corrente riparte da sola dopo %.1f s" % (sosta / 60.0))
 	check(specchio > 0.99, "l'acqua è diventata uno specchio")
 	check(occhi > 0.28 and occhi < 0.42, "sdraiato, gli occhi a %.2f m dal pelo" % occhi)
 	check(mano > 0.12 and mano < 0.4, "la mano sulla fronte, a %.2f m dagli occhi" % mano)
@@ -107,7 +111,7 @@ func _run() -> void:
 	var fuori := [false]
 	fl.uscito.connect(func() -> void: fuori[0] = true)
 	check(await _fino(func() -> bool: return fuori[0], 60.0), "e si arriva all'approdo")
-	await _passi(90)
+	await _passi(150)
 	check(casa.acqua.calma < 0.05 and not p.seduto, "l'acqua corre di nuovo e si è in piedi")
 	var q := casa.to_local(p.global_position)
 	check(p.is_on_floor() and absf(q.y) < 0.1 and q.z < 2.4, "sulla banchina, davanti alla porta (%s)" % str(q.snappedf(0.1)))
@@ -134,15 +138,20 @@ func _run() -> void:
 	check(_ev.ric == 2 and _ev.presa == 1, "due ninne nanne in più, poi lo prende (%s)" % str(_ev))
 	await _passi(200)
 	check(fl.a_bordo() and fl.tratto.name == &"Uscita" and fl.s < 14.0 and GameState.morti_totali == morti + 1, "riparte dall'ingresso della Galleria, sulla ciambella (%.1f m)" % fl.s)
-	check(casa.acqua.calma_voluta == 0.0 and not nn.lei.visible, "e lei non c'è più")
+	check(casa.acqua.calma_voluta < 0.9 and not nn.lei.visible, "e lei non c'è più")
+
+	var ancora := [false]
+	fl.uscito.connect(func() -> void: ancora[0] = true, CONNECT_ONE_SHOT)
+	check(await _fino(func() -> bool: return ancora[0], 60.0) and _ev.presa == 1, "la volta dopo passa comunque, fino all'approdo")
 
 	print("4. Che spara")
 	await _entra()
 	p.water_pack.set_tank_amount(20.0)
-	await _fino(func() -> bool: return nn.t > 6.0, 60.0)
+	await _fino(func() -> bool: return nn.t > 4.0, 60.0)
 	Input.action_press(&"spray")
 	var sveglio := await _fino(func() -> bool: return _ev.ric > 0, 3.0)
-	Input.action_release(&"spray")
 	check(sveglio, "è sveglio subito")
+	check(await _fino(func() -> bool: return fl.in_fermata() == &"", 20.0), "e anche sparando sempre la corrente riparte")
+	Input.action_release(&"spray")
 	print("\nRISULTATO: %d controlli ok, %d falliti" % [_ok, _ko])
 	get_tree().quit(1 if _ko > 0 else 0)

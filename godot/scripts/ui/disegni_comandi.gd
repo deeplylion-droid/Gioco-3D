@@ -18,6 +18,7 @@ const GRUPPI := {
 	"Appoggia la radiografia": "appoggiare",
 	"Sdraiati": "sdraiati",
 	"Gira": "volantino",
+	"Posa la mano": "appoggiare",
 }
 ## Le rotelle della cassaforte (CassaforteRotelle), nell'ordine: la parte dell'agnello che segnano.
 const ROTELLE := ["girare_testa", "girare_corpo", "girare_coda"]

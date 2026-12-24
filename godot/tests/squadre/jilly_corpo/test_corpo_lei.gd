@@ -6,6 +6,8 @@ extends Node
 const M := "res://assets/models/medusa/"
 const PRIMA_BUILD := ["affiora", "si_copre", "coperta", "scivola_sotto", "cucu", "manata", "offre", "offre_attesa", "ripassa_orma",
 	"ripassa_orma_palmo", "prova_sorriso", "nasconde_dietro", "io_e_te", "prende_viso", "abbraccia", "tocca_segno"]
+const ACQUA_E_VETRO := ["nuota", "passa_sopra", "traversata_suona", "in_mezzo", "in_mezzo_tiene", "vetro_posa", "vetro_fermo", "vetro_bussa",
+	"vetro_ciao", "commiato", "saluta_loro"]
 ## Il tetto (chi recita: 80.000) vale per quello che si vede: bocca chiusa e palpebra raccolta sono a parte. Con un margine del 15%.
 const TETTO := 92000
 
@@ -77,7 +79,7 @@ func _run() -> void:
 	# i gesti
 	var ap := lei.get_model_instance().find_child("AnimationPlayer", true, false) as AnimationPlayer
 	var sk := lei.get_model_instance().find_children("*", "Skeleton3D", true, false)[0] as Skeleton3D
-	for g: String in PRIMA_BUILD:
+	for g: String in PRIMA_BUILD + ACQUA_E_VETRO:
 		_check(ap.has_animation(StringName("gesti/" + g)), "c'è il gesto " + g)
 	var segni := lei.gesto(&"manata")
 	_check(absf(float(segni.get("colpo", 0.0)) - 0.46) < 0.01, "la manata dice quando colpisce")

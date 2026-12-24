@@ -3,19 +3,20 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://di3kv6x8vi4rv"
-path="res://.godot/imported/meshy_grande_lui_0.jpg-209cc87cafb794f737aa14c98b828c68.ctex"
+path.s3tc="res://.godot/imported/meshy_grande_lui_0.jpg-209cc87cafb794f737aa14c98b828c68.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/interni/texture/meshy_grande_lui_0.jpg"
-dest_files=["res://.godot/imported/meshy_grande_lui_0.jpg-209cc87cafb794f737aa14c98b828c68.ctex"]
+dest_files=["res://.godot/imported/meshy_grande_lui_0.jpg-209cc87cafb794f737aa14c98b828c68.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0
@@ -23,7 +24,7 @@ compress/rdo_quality_loss=0.0
 compress/hdr_compression=1
 compress/normal_map=0
 compress/channel_pack=0
-mipmaps/generate=false
+mipmaps/generate=true
 mipmaps/limit=-1
 roughness/mode=0
 roughness/src_normal=""
@@ -37,4 +38,4 @@ process/normal_map_invert_y=false
 process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
 process/size_limit=0
-detect_3d/compress_to=1
+detect_3d/compress_to=0

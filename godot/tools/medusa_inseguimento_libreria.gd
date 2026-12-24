@@ -91,6 +91,15 @@ func _gesto(ap: AnimationPlayer, a: Animation, an: Dictionary, fps: float) -> vo
 				var t := a.add_track(Animation.TYPE_BLEND_SHAPE)
 				a.track_set_path(t, src.track_get_path(i))
 				a.blend_shape_track_insert_key(t, 0.0, 1.0)
+	if an.has("contrai"):
+		# la campana che si chiude e si apre (nuota): le stesse tracce di «fluttua»
+		var fl := ap.get_animation(&"fluttua")
+		for i in fl.get_track_count():
+			if fl.track_get_type(i) == Animation.TYPE_BLEND_SHAPE and String(fl.track_get_path(i)).ends_with("campana_contrai"):
+				var t := a.add_track(Animation.TYPE_BLEND_SHAPE)
+				a.track_set_path(t, fl.track_get_path(i))
+				for k in (an["contrai"] as Array).size():
+					a.blend_shape_track_insert_key(t, minf(k / fps, a.length), float(an["contrai"][k]))
 	for cosa: String in ["palpebra", "sorriso"]:
 		if not an.has(cosa):
 			continue

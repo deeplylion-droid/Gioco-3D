@@ -22,14 +22,15 @@ const BUIO := 0.7
 ## Il piano di una seggiolina (m, misurato sul modello) e quello della sedia del medico.
 const SEDUTA := 0.322
 const SEDUTA_MEDICO := 0.532
-## [nome, posto (x, z), giro in gradi, dove guarda l'occhio]
+## [nome, posto (x, z), giro in gradi, dove guarda l'occhio]. Stanno a ovest della strada (porta sud, centro della stanza,
+## porta nord): fra le sedie e la linea di mezzo restano almeno 45 cm (test_sala_attesa lo misura).
 const POSTI := [
-	["pel_coniglio", Vector2(-1.42, -0.38), 4.0, Vector2(0.1, 0.1)],
-	["pel_papera", Vector2(-0.80, -0.35), -3.0, Vector2(0.0, 0.2)],
-	["pel_polpo", Vector2(-0.16, -0.40), -6.0, Vector2(-0.1, 0.15)],
-	["pel_elefante", Vector2(-1.12, 0.30), 5.0, Vector2(0.15, 0.1)],
-	["agnello", Vector2(-0.49, 0.33), 0.0, Vector2.ZERO],
-	["pel_foca", Vector2(0.14, 0.28), -7.0, Vector2(-0.15, 0.1)],
+	["pel_coniglio", Vector2(-2.09, 0.18), 4.0, Vector2(0.1, 0.1)],
+	["pel_papera", Vector2(-1.47, 0.22), -3.0, Vector2(0.0, 0.2)],
+	["pel_polpo", Vector2(-0.87, 0.20), -6.0, Vector2(-0.1, 0.15)],
+	["pel_elefante", Vector2(-1.66, 0.88), 5.0, Vector2(0.15, 0.1)],
+	["agnello", Vector2(-1.04, 0.90), 0.0, Vector2.ZERO],
+	["pel_foca", Vector2(-0.43, 0.88), -7.0, Vector2(-0.15, 0.1)],
 ]
 ## I colori delle seggioline.
 const TINTE := [Color(0.95, 0.66, 0.70), Color(0.62, 0.86, 0.80), Color(0.66, 0.78, 0.95), Color(0.97, 0.88, 0.60),
@@ -388,7 +389,7 @@ func _vai_via() -> void:
 
 ## Le zampette, di corsa, dalla sua sedia alla porta delle pozze.
 func _zampette() -> void:
-	var strada := PackedVector3Array([Vector3(-0.5, 0, 0.7), Vector3(-1.7, 0, 0.6), Vector3(-1.95, 0, -0.8), Vector3(-2.2, 0, -2.6), Vector3(-2.2, 0, -4.4)])
+	var strada := PackedVector3Array([Vector3(-1.0, 0, 1.2), Vector3(-0.1, 0, 0.7), Vector3(-1.2, 0, -1.2), Vector3(-2.2, 0, -2.6), Vector3(-2.2, 0, -4.4)])
 	var passi := 15
 	for i in passi:
 		var u := float(i) / (passi - 1) * (strada.size() - 1)

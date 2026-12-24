@@ -17,7 +17,7 @@ signal finito_arrivo(come: Arrivo, respinto: bool)
 
 const VUOTO := 8.0
 ## Il primo giro: tratto e metro di ogni arrivo.
-const PRIMO_GIRO := [[&"Giusto1", 1.5, Arrivo.SOTTO], [&"Giusto1", 16.0, Arrivo.MANO], [&"Giusto2", 1.0, Arrivo.DIETRO],
+const PRIMO_GIRO := [[&"Giusto1", 1.5, Arrivo.SOTTO], [&"Giusto1", 18.8, Arrivo.MANO], [&"Giusto2", 1.0, Arrivo.DIETRO],
 	[&"Giusto2", 22.0, Arrivo.DAVANTI]]
 ## Quanto pesa la mano (gradi), quanto aspetta prima di artigliare (s), quanto getto la stacca (s).
 const MANO_GRADI := 9.0
@@ -85,6 +85,10 @@ func _physics_process(delta: float) -> void:
 	if not attivi or fiume == null or not fiume.a_bordo() or not fiume.squalo_attivo or fiume._nel_nero:
 		return
 	var sq := squalo()
+	if fiume.tratto.uscita and in_corso < 0:
+		if sq and sq.stato == SqualoFiume.Stato.SEGUE:
+			sq.ferma()
+		return
 	if sq and sq.stato == SqualoFiume.Stato.SEGUE:
 		# (gli attacchi li decide questo nodo; finché segue è sott'acqua e non si vede)
 		sq._prossimo = 1000.0
@@ -302,6 +306,20 @@ func posto_davanti(m: float) -> Transform3D:
 	return casa.global_transform * Transform3D(Basis.looking_at(v.normalized(), Vector3.UP, true), p)
 
 
+## Dietro la chiusa calata del bivio 3, dritto contro la lamiera, con gli artigli in cima (SqualoFiume.ARTIGLI_CHIUSA).
+func dietro_la_chiusa() -> Transform3D:
+	var c := FiumeGiostra.F.anello(270.0)
+	var d := -c.normalized()
+	var a := SqualoFiume.ARTIGLI_CHIUSA
+	var cima := c + d * (FiumeGiostra.F.CONCA + 0.25) + Vector3.UP * (FiumeGiostra.F.FONDO + CHIUSA_ALTA)
+	var b := Basis.looking_at(-d, Vector3.UP, true)
+	return (giostra.casa as Node3D).global_transform * Transform3D(b, cima - b * Vector3(0.0, a.y, a.z - 0.06))
+
+
+## Quanto è alta la chiusa (paratia.glb, m).
+const CHIUSA_ALTA := 2.61
+
+
 ## La chiusa del bivio 3 è arrivata in fondo (la chiama fiume_gioco): se lui era lì, i colpi, le unghie, poi due mani sole che
 ## applaudono nel buio.
 func schianto(dove: Vector3) -> void:
@@ -316,6 +334,6 @@ func schianto(dove: Vector3) -> void:
 		return
 	var sq := squalo()
 	if sq and sq.has_method(&"posa"):
-		sq.call(&"posa", &"unghie_chiusa", posto_davanti(4.1))
+		sq.call(&"posa", &"unghie_chiusa", dietro_la_chiusa())
 	get_tree().create_timer(0.9, false).timeout.connect(func() -> void: Audio.suona(&"chiusa_colpi", dove, 2.0))
 	get_tree().create_timer(5.2, false).timeout.connect(func() -> void: Audio.suona(&"applauso_mani", dove, 0.0))

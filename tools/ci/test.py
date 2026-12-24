@@ -62,7 +62,9 @@ def leggi():
             if "file" in t and not os.path.exists(os.path.join(RADICE, "godot/tests", t["file"])):
                 errori.append(f"{breve}: «{nome[:70]}»: godot/tests/{t['file']} non c'è")
             if nome in nomi:
-                errori.append(f"{breve}: «{nome[:70]}» c'è già in {nomi[nome]}")
+                # (scritto due volte, di solito dopo un'unione: si esegue una volta sola, la prima)
+                print(f"avviso: «{nome[:70]}» sta in {breve} e in {nomi[nome]}", file=sys.stderr)
+                continue
             nomi[nome] = breve
             t["da"] = breve
             t["id"] = hashlib.sha1(nome.encode()).hexdigest()[:10]
