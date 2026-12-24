@@ -27,3 +27,12 @@ Preset basso, costo sulla scheda vera, metriche del buio per le scene mie, contr
 
 ## Non fatto
 Punti 10, 11 e «il bambino ti disegna»; impronte e pozzetta; riflessi veri nelle vasche; fischio visibile nella sala al buio; pollice della statua animato.
+
+## Richieste delle altre squadre non soddisfatte
+Arrivate mentre lavoravo, ma lette solo dopo la consegna.
+
+- **Racconto** (`finale_culla.gd`): ci sono `per_mano` e `tende_lo_zoccolo`. **Mancano** `BambinoCoro.crea(chi)`, `spegni_faccia` e le clip `passo_di_lato`, `giu`, `giu_fermo`, `al_posto`, `posto_fermo`, `batte_materasso`, `infila_bracciolo`, `chiude_le_dita`; `testa_su` non è una clip di tutti e sei. Le mani stanno a passo 0,66 m, non alla misura chiesta (0,98 m fra un bambino e l'altro): da accordare.
+- **Tunnel** (`partitura_finale.gd`): `per_mano`, `tende_lo_zoccolo`, `guarda_qui` e la lanterna GLB ci sono; il montaggio insieme non è provato.
+- **Direttore creativo**: l'ombra vera con la testa a cubo che si piega sul soffitto e cinque o sei tentacoli staccati; il bracciolo arancione dell'agnellino. Non fatti.
+- **Collaudo**: nel girotondo le ombre si fondono e hanno i bordi seghettati; verde e viola col viso nero; i sei corpi con altezze e inclinazioni troppo uguali; due riquadri del bagnino quasi neri; nella balconata pose e distanze troppo uguali; il foglio blu che fa da aureola al cubo. Aperti.
+- **CI**: `test_regia_bambini` non è ancora in un elenco di `tools/ci/elenco/`, quindi la CI non lo lancia.
