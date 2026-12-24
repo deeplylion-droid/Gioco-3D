@@ -15,7 +15,9 @@ Squadra meccaniche, 24 dicembre 2026, branch `lavoro/meccaniche`. L'uso di ogni 
 - **Il fiato** si trattiene da solo, accovacciato e fermo con lei entro 6 m: 7 s, 4 se hai corso.
 - **Q o R3:** un tocco è mezzo giro; tenuto, corri avanti e guardi (e spari) dietro.
 - **Mirino:** punto, anello, goccia, corona che si chiude col progresso.
-- **All'oblò del personale** lei rifà i tuoi primi otto secondi con lo zaino. Non si scrive nelle note della build.
+- **La tanica bussa** (finale): `LanternaViva.attuale.bussa(n, ogni)`, `comanda(forza, battiti)`, `lascia()`, `LanternaViva.almeno(3.0)`; posata sul gancio,
+  `WaterPack.copia_appesa()` con `batti`, `bussa`, `muori`. Non l'ho ancora vista appesa in scena.
+- **Per la 0.8.0, spenta:** all'oblò del personale lei rifà i tuoi primi otto secondi con lo zaino.
 
 ## Numeri che valgono per tutti
 
@@ -36,13 +38,13 @@ Squadra meccaniche, 24 dicembre 2026, branch `lavoro/meccaniche`. L'uso di ogni 
 | Niente torcia (23 ottobre) | la tanica viva: niente fascio, non è gratis, ti tradisce | `LanternaViva.acqua_viva = false` |
 | Mezzo secondo di getto la respinge; a portata ti prende (15 novembre) | contano i litri, che acqua è, e se ti sente o ti vede | `AcquaDiLei.senso_acceso = false` |
 | «Serbatoio vuoto / pieno» a parole (17 dicembre) | la lancia tossisce, l'ago fa tic | `Hud.messaggi_zaino = true` |
-| Oblò del personale: sbircia | ti rifà, una volta; chi è rimasto fermo vede quello di prima | `LeiTiRifa.acceso = false` |
+| Oblò del personale: sbircia | come prima; «lei ti rifà» è pronta ma **spenta** fino alla 0.8.0 | si accende con `LeiTiRifa.acceso = true` |
 
 ## File di altri toccati
 
 `player.gd` (sguardo, passo, tre nodi figli), `hud.gd` (mirino, frasi sul serbatoio), `acqua_di_lei.gd` (fase `BEVE` in fondo, `_ti_cerca`, `_su_getto` a litri,
 tregua), `mente_lei.gd` (una parola: `BEVE` fra le fasi «fuori»), `liquid_fill.gdshader` (unito a quello di interfaccia), `medusine.gd` (una riga), `project.godot`
-(azioni `copri` e `guarda_dietro`), `catalogo.gd` (rigenerato).
+(azioni `copri` e `guarda_dietro`), `catalogo.gd` (rigenerato), `leva_grande.gd` e `sala_inseguimento.gd` (RispostaBersaglio su leva e paratie).
 
 ## Per chi costruisce le zone
 
@@ -54,6 +56,9 @@ tregua), `mente_lei.gd` (una parola: `BEVE` fra le fasi «fuori»), `liquid_fill
 
 ## Che cosa manca
 
+- **`test_enigma_giocattoli`: 91 controlli ok, 3 falliti**, tutti su un ostacolo solo, il cerchio in (0; 2,02) sul fondo della piscina: spinto 4 s contro quello, il pallone
+  ci passa sopra (124 cm dentro, 58 sopra il fondo). L'enigma si risolve comunque. Succede uguale con `carica_vecchia`: la causa non è trovata.
+- `test_mai_uno_scatto`: manca il campione di `pulci.gdshader` (atmosfera); i miei ci sono.
 - Boccioli ed esche (lamiere, campane, boe): servono modelli e posti nelle zone.
 - Interventi 7, 8, 9, 12 e il resto di 11: sono per la build delle zone nuove.
 - Nessuno ha ascoltato i suoni nuovi: sono sintesi controllata solo nei livelli.
