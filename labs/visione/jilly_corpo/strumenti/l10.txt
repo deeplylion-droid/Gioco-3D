@@ -1,0 +1,7 @@
+modo=vivo scena=oblo stato=curiosa galleggia=1 acqua=0.13 uscita=f_oblo
+modo=vivo scena=oblo stato=tenera galleggia=1 posa=capovolta acqua=0.13 uscita=f_capovolta
+modo=oggi scena=oblo posa=capovolta uscita=f_capovolta_oggi
+modo=vivo scena=lontano t=0.4 d=14 stato=furiosa acqua=0.09 uscita=f_lontano
+modo=vivo scena=lontano t=0.4 d=5 stato=furiosa acqua=0.09 uscita=f_medio
+modo=vivo scena=fossa stato=curiosa uscita=f_fossa cz=3.2
+modo=oggi scena=fossa uscita=f_fossa_oggi cz=3.2

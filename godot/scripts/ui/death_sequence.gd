@@ -1,20 +1,27 @@
 class_name DeathSequence
 extends CanvasLayer
-## Sequenza di morte: quello che vedi finché non chiudi gli occhi. Poi il nero non è un nero, sono le tue palpebre
-## (Dissolvenza.chiudi_occhi): chi ti riporta indietro ti passa davanti con la sua luce. Alla fine emette [signal finished]:
-## GameState ricarica il livello dall'ultimo checkpoint e poi chiama fade_in(), che ti fa riaprire gli occhi. Nessuna parola.
-## Si salta tenendo premuto "skip" (Spazio, E o Invio; A sul joypad) per [member hold_to_skip] secondi: l'anello si vede solo
-## mentre lo tieni.
+## Sequenza di morte. Nessuna parola a schermo, mai. Si salta tenendo premuto "skip" (Spazio, E o Invio; A sul joypad) per
+## [member hold_to_skip] secondi: l'anello si vede solo mentre lo tieni. Alla fine emette [signal finished]: GameState ricarica il
+## livello dall'ultimo checkpoint e poi chiama fade_in().
 ## - Se ti prende lei (causa &"medusa", con la medusa nel gruppo "medusa_che_prende"): la camera
 ##   viene tirata verso il suo viso mentre la fauce si apre e l'occhio si riempie di vene (lo fa
 ##   la medusa, MedusaStatue.attacca()), lampo rosso al morso, poi nero; sopra, il jumpscare
 ##   (JumpscareGlitch: glitch dello schermo, scosse, il suo urlo).
-## - Le altre cause (la caduta nella torre): la camera cade, lampo rosso, poi nero ([constant DURATA_CADUTA] s).
+## - Chi cade nella torre: buio di colpo, l'acqua addosso ([constant DURATA_CADUTA] s).
+## - Le altre cause: la camera cade, lampo rosso, poi nero.
+##
+## «Ti rimette a posto» (reparto regista, GameState.morte_varia): non si muore. Dopo il morso il nero sono le tue palpebre
+## chiuse ([Palpebre]): fuori c'è lei che ti culla e canta, finché il livello non è pronto. Poi uno strappo di cerotto, gli
+## occhi si aprono da terra ([TiRimetteAPosto]) e i piedini scappano. La seconda volta di fila la presa è breve; dalla terza
+## non urla più, ti stringe e basta ([method GameState.presa_dolce]). La ripartenza da terra c'è solo la prima volta a ogni
+## checkpoint, e mai con lei addosso: le attese non si allungano.
 
 signal finished(skipped: bool)
 
 ## Durata della sequenza se non viene saltata (s).
-@export var duration := 2.0
+## (Con lei: il morso, le palpebre che si chiudono a 2 s, la ninna nanna. Il livello si ricarica da qui, mentre canta: prima
+## si aspettavano 5 s di nero e solo dopo si cominciava a caricare.)
+@export var duration := 2.7
 ## Secondi da tenere premuto per saltarla.
 @export var hold_to_skip := 0.4
 ## Durata della dissolvenza dal nero dopo la ripartenza (s).
@@ -29,6 +36,14 @@ var breve := false
 const DURATA_BREVE := 1.1
 ## Chi cade: niente da vedere dopo il nero, si riparte presto (prima 5 s, con una scritta provvisoria).
 const DURATA_CADUTA := 1.7
+const DURATA_DOLCE := 1.7
+## Quando comincia a cantare (s), secondo la presa.
+const CANTA_DOPO := {"intera": 2.0, "breve": 1.05, "dolce": 0.25}
+## A occhi chiusi, col livello pronto: il tempo di sentire il cerotto (la prima volta a un checkpoint).
+const CEROTTO_PRIMA := 0.95
+## Il risveglio da terra anche nelle prove automatiche (di serie no: toglie i comandi per due secondi).
+static var risveglio_nei_test := false
+static var _in_corso: DeathSequence
 var elapsed := 0.0
 var hold := 0.0
 
@@ -40,6 +55,10 @@ var _anello: Control
 # Lei che ti prende, e da dove partiva la camera.
 var _lei: Node3D
 var _camera_da := Transform3D.IDENTITY
+var dolce := false
+var _palpebre: Palpebre
+var _ninna: Node
+var _cantato := false
 
 
 func _ready() -> void:
@@ -51,10 +70,28 @@ func _ready() -> void:
 		duration = minf(duration, DURATA_CADUTA)
 	if breve:
 		duration = DURATA_BREVE
+	dolce = GameState.presa_dolce()
+	if dolce:
+		duration = DURATA_DOLCE
+	_in_corso = self
+	if GameState.morte_varia and cause in [&"medusa", &"caduta"]:
+		_palpebre = Palpebre.new()
+		add_child(_palpebre)
+		if cause == &"caduta":
+			_palpebre.colore(Palpebre.ACQUA)
+			var acqua := Audio.suona(&"caduta_vuoto")
+			if acqua and acqua.get(&"playing"):
+				acqua.call(&"seek", 1.06)       # la caduta l'hai fatta: resta l'acqua
 	if cause == &"medusa":
 		_lei = get_tree().get_first_node_in_group(&"medusa_che_prende") as Node3D
 		# Il jumpscare: glitch, scosse e il suo urlo (addons/grafica/jumpscare_glitch.gd).
-		add_child(JumpscareGlitch.new())
+		if not dolce:
+			var g := JumpscareGlitch.new()
+			if GameState.morte_varia and GameState.morti_totali > 1:
+				g.seme = Regista.caso(&"morte_%d" % GameState.morti_totali).randi() & 0xffffff
+				g.sposta = 0.07
+				g.urlo_db = -3.0 * mini(GameState.morti_al_checkpoint - 1, 3)
+			add_child(g)
 		var p := GameState.player
 		if p and is_instance_valid(p):
 			_camera_da = p.camera.global_transform
@@ -71,11 +108,6 @@ func _ready() -> void:
 	add_child(_anello)
 
 
-## Chi ti riporta indietro: i bambini se sei caduto o ti ha tirato su lo squalo, se no lei.
-func chi_ti_riporta() -> StringName:
-	return &"bambini" if cause in [&"caduta", &"squalo"] else &"lei"
-
-
 ## L'anello dello spot, uguale.
 func _disegna_anello() -> void:
 	var c := _anello.size * 0.5
@@ -85,6 +117,8 @@ func _disegna_anello() -> void:
 
 
 func _process(delta: float) -> void:
+	if _sveglia:
+		return
 	if _fading_in:
 		_black.color.a = move_toward(_black.color.a, 0.0, delta / maxf(fade_in_time, 0.01))
 		if _black.color.a <= 0.0:
@@ -93,7 +127,14 @@ func _process(delta: float) -> void:
 	if _done:
 		return
 	elapsed += delta
-	if _lei and is_instance_valid(_lei):
+	_culla()
+	if cause == &"caduta" and GameState.morte_varia:
+		_black.color.a = smoothstep(0.0, 0.12, elapsed)
+	elif dolce:
+		_black.color.a = 0.0          # si chiudono gli occhi, piano
+		if _lei and is_instance_valid(_lei):
+			_camera_medusa()
+	elif _lei and is_instance_valid(_lei):
 		# Il morso dopo un attimo: lampo, poi nero.
 		_flash.color.a = clampf(1.0 - absf(elapsed - 1.0) / 0.35, 0.0, 1.0) * 0.6
 		_black.color.a = smoothstep(1.0, 1.08, elapsed) if breve else smoothstep(1.1, 2.0, elapsed)
@@ -120,45 +161,103 @@ func skip() -> void:
 		_finish(true)
 
 
+## Vero mentre si aspetta il livello a occhi chiusi, con lei che canta: niente «Caricamento…».
+static func culla() -> bool:
+	return is_instance_valid(_in_corso) and _in_corso._palpebre != null and _in_corso._done
+
+
+## Il nero dopo la presa: le palpebre si chiudono, la sua luce passa attraverso, e canta.
+func _culla() -> void:
+	if _palpebre == null:
+		return
+	if cause == &"caduta":
+		if elapsed > 0.12 and not _palpebre.visible:
+			_palpebre.chiudi()
+			_palpebre.luce = 0.5
+			_palpebre.luce_passo = 0.3
+		return
+	var quando: float = CANTA_DOPO["dolce" if dolce else ("breve" if breve else "intera")]
+	if elapsed >= quando and not _cantato:
+		_canta()
+		if dolce:
+			_palpebre.chiudi(1.0)
+			_palpebre.luce = 0.35
+		else:
+			_palpebre.chiudi()
+		_anello.visible = false
+		_palpebre.luce_passo = 0.7
+		_palpebre.luce_meta = 1.0
+
+
+func _canta() -> void:
+	_cantato = true
+	# (l'ultima nota mezzo tono sopra, finché non gliela insegni tu nella vasca dello show: poi la canta giusta)
+	_ninna = Audio.suona(&"ninna_nanna_giusta" if Regista.visto(&"ultima_nota") else &"ninna_nanna")
+
+
+## Il livello è pronto e il giocatore è al suo posto: uno strappo di cerotto, e si aprono gli occhi.
+var _sveglia := false
+
+
+func _svegliati() -> void:
+	_sveglia = true
+	_done = true
+	_black.color.a = 0.0
+	_anello.visible = false
+	_palpebre.chiudi()
+	# (due passi di fisica: i corpi del livello nuovo, per sapere dove sono pavimento, muri e acqua)
+	for i in 2:
+		await get_tree().physics_frame
+	var p := GameState.player
+	if p == null or not is_instance_valid(p) or not is_inside_tree():
+		queue_free()
+		return
+	var tracce := TiRimetteAPosto.prepara(p, cause == &"medusa")
+	Cerotti.aggiorna_tutti()
+	var da_terra := GameState.morti_al_checkpoint <= 1 and not Regista.lei_comanda() and p.is_on_floor() and not p.is_in_water()
+	Audio.suona(&"cerotto_strappo")
+	if is_instance_valid(_ninna):
+		Audio.dissolvi(_ninna, 1.1 if da_terra else 0.6)
+	if da_terra:
+		var lento := GameState.morti_totali <= 1
+		_palpebre.luce_meta = 0.25
+		_palpebre.luce_passo = 0.6
+		tracce.alzati(lento, CEROTTO_PRIMA)
+		await get_tree().create_timer(CEROTTO_PRIMA, false).timeout
+		_palpebre.apri(1.15 if lento else 0.8, true)
+	else:
+		_palpebre.apri(0.55)
+	while is_inside_tree() and _palpebre.visible:
+		await get_tree().process_frame
+	queue_free()
+
+
 ## Dissolvenza dal nero dopo la ripartenza, poi la sequenza si chiude.
 func fade_in() -> void:
-	_done = true
-	_anello.visible = false
-	if _occhi and is_instance_valid(_occhi):
-		_black.color.a = 0.0
-		_riapri()
+	if _palpebre and (risveglio_nei_test or not Game.is_automated()):
+		_svegliati()
 		return
+	if _palpebre:
+		_palpebre.visible = false
+		if is_instance_valid(_ninna):
+			Audio.dissolvi(_ninna, 0.6)
+		Cerotti.aggiorna_tutti()
+	_done = true
 	_fading_in = true
 	_black.color.a = 1.0
-
-
-var _occhi: Dissolvenza
-
-
-## Gli occhi si aprono; i comandi tornano 0,35 s dopo la fessura.
-func _riapri() -> void:
-	var p := GameState.player
-	if p and is_instance_valid(p):
-		p.input_enabled = false
-		_occhi.fessura.connect(func():
-			await get_tree().create_timer(0.35, false).timeout
-			if is_instance_valid(p) and p == GameState.player and not GameState.is_dying:
-				p.input_enabled = true
-			if is_inside_tree():
-				queue_free(), CONNECT_ONE_SHOT)
-	else:
-		queue_free()
-	_occhi.apri_occhi()
+	_anello.visible = false
 
 
 func _finish(skipped: bool) -> void:
 	_done = true
 	_black.color.a = 1.0
 	_flash.color.a = 0.0
+	if _palpebre and cause == &"medusa":
+		if not _cantato:
+			_canta()          # (saltata: la ninna nanna c'è lo stesso, per il tempo che serve al livello)
+		_palpebre.chiudi()
+		_palpebre.luce_meta = 1.0
 	_anello.visible = false
-	if Dissolvenza.palpebre:
-		_occhi = Dissolvenza.di(get_tree())
-		_occhi.chiudi_occhi(chi_ti_riporta(), breve)
 	finished.emit(skipped)
 
 

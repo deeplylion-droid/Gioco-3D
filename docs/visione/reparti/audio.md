@@ -1,6 +1,6 @@
 # Suono, musica, voce, silenzio: «La settima nota»
 
-Reparto `audio`, 24 dicembre 2026, sulla 0.6.1. (M) misurato: il vero `audio.gd` fatto girare in Godot 4.7.2 col Master registrato, o i 273 file letti uno per uno; (P) provato con un prototipo; (S) stimato. LUFS è il volume come lo sente l'orecchio, LU la sua differenza. Banco, ricette e provini da ascoltare: `/tmp/claude-0/s/039842774802/scratchpad/audio_banco/` (`*.py`, `prog/`, `gioco/`, `uscita/*.wav`): da copiare subito in `labs/audio/`, lo scratchpad non dura.
+Reparto `audio`, 24 dicembre 2026, sulla 0.6.1. (M) misurato: il vero `audio.gd` fatto girare in Godot 4.7.2 col Master registrato, o i 273 file letti uno per uno; (P) provato con un prototipo; (S) stimato. LUFS è il volume come lo sente l'orecchio, LU la sua differenza. Banco, ricette e provini da ascoltare: `/tmp/claude-0/s/039842774802/scratchpad/audio_banco/` (`*.py`, `prog/`, `gioco/`, `uscita/*.wav`): da copiare subito in `labs/audio/`, lo scratchpad non dura. «Canone» è `DECISIONI.md`: se qui e là si litiga, vince lui.
 
 ## 1. Diagnosi
 
@@ -31,7 +31,7 @@ Tutto il resto serve a far sentire questo: un fondo così basso che ti accorgi d
 
 ## 3. Interventi
 
-La 12 si fa per prima: serve a tutti. Poi 1, 2 e 3 insieme.
+La 12 si fa per prima: serve a tutti. Poi 1, 2 e 3 insieme. Nella 0.7.0 vanno curati i primi ventun minuti (canone); nel resto del gioco bastano subito la pioggia spenta, il silenzio vero e la firma. I test stanno in `tests/squadre/audio/`, e nelle scene degli altri non si entra: le aree le crea `Stanze` da codice.
 
 ### 1. Il silenzio ha un padrone · M · prima build
 - **Vivi.** Sei in ginocchio davanti alla grata. Sotto di te qualcuno canta piano. Smette. E in un decimo di secondo smette anche la nave: niente ferro, niente mare, niente. Cade una goccia dalla tua manica. Poi una mano bagnata sbatte sulle sbarre, ed è la cosa più forte che hai sentito in dieci minuti.
@@ -44,8 +44,8 @@ La 12 si fa per prima: serve a tutti. Poi 1, 2 e 3 insieme.
 - **Come.** `addons/audio/missaggio.gd`, figlio di `Audio`. Bus sotto `Mondo`: Fondo, Nave, Stanza (oggi Effetti), Lei, Bimbi, Corpo, Zaino, Musica, più i riverberi; Interfaccia fuori. Ogni bus ha un `AudioEffectAmplify`, **l'unica manopola che si sfuma**: `set_bus_volume_db` a ogni fotogramma, come fa oggi `_applica_volumi` (`:741`), lascia scatti 50 volte sopra il normale (M).
 - **I quadri** sono righe di `missaggio.json`, e chi li vuole li chiede per nome, `Audio.quadro(&"ascolto", 1.5)`: ascolto (l'ATTESA del regista: fondo −6, nave −12), sorda (intervento 5), festa (−12), sott'acqua (600 Hz), fonendoscopio (350 Hz, −18 in 0,25 s), anello sul mare (via i riverberi, 700 Hz), stazione (−40 in 1,2 s), orecchie che fischiano.
 - **`Audio.silenzio(secondi, db := -60.0, salvo := [])`** chiude ogni bus in 0,12 s. Provato sul codice vero: sotto −60 in 0,11 s, e il colpo dopo arriva intero (P). La goccia dalla manica resta sempre: dice che il gioco non si è rotto. I lettori diventano 48 e la priorità batte l'età: Lei, Corpo e Bimbi non si rubano mai. A ogni suono parte `suono_partito(nome, dove)`, per le didascalie di `interfaccia`.
-- **Il volume dell'autore.** `ABBASSAMENTO_GENERALE_DB` da −20 a −3 e cursore quadratico, di serie al 70%: −9 in tutto. Il fondo che sente lui scende di 11 dB, i colpi salgono di 14. Opzione «Ascolto»: Cuffie, Casse, Notte (18-24, 12-15 e 8-10 LU fra piano e forte), più «Mono» e «Colpi attenuati». Nessuna domanda al primo avvio: la calibrazione l'ha già bocciata.
-- **Costo** 48 lettori e 6 riverberi, 16% di un nucleo a 2,1 GHz (M); GPU zero. **Rischio** 2: sulle casse di un portatile il fondo si perde, per questo c'è «Casse». **Prova** `banco_suono.gd` (intervento 12), rosso se il silenzio passa −55 o il salto scende sotto 30 LU. **Tocca** i −20 dB del 18 ottobre. **Indietro** `Missaggio.attivo = false`.
+- **Il volume dell'autore.** `ABBASSAMENTO_GENERALE_DB` da −20 a −3 e cursore quadratico, di serie al 70%: −9 in tutto. Il fondo che sente lui scende di 11 dB, i colpi salgono di 14; il limitatore sul Master c'è già, da −0,5 passa a −1. Opzione «Ascolto»: Cuffie, Casse, Notte (18-24, 12-15 e 8-10 LU fra piano e forte), più «Mono» e «Colpi attenuati». Nessuna domanda al primo avvio: la calibrazione l'ha già bocciata.
+- **Costo** 48 lettori e 6 riverberi, 16% di un nucleo a 2,1 GHz (M); GPU zero. **Rischio** 2: sulle casse di un portatile il fondo si perde, per questo c'è «Casse». **Prova** `test_banco_suono.gd` (intervento 12), rosso se il silenzio passa −55 o il salto scende sotto 30 LU. **Tocca** i −20 dB del 18 ottobre. **Indietro** `Missaggio.attivo = false`.
 
 ### 2. La settima nota · M · prima build
 - **Vivi.** Rapide, minuto 26. Acqua ferma. Cinque note, piano, da sotto. La sesta si spegne a metà. La settima la finisci tu, in testa, e in quel momento la pozza si apre.
@@ -62,9 +62,9 @@ La 12 si fa per prima: serve a tutti. Poi 1, 2 e 3 insieme.
 | Pozze | turchese mi, viola re, arancione si, bianco sol | il rosa è il do, muto: un tonfo vuoto |
 | Show | le campane | **il do, tuo**, e lo scafo in 6 s si posa su do |
 | Torre | sei salti, ogni pedana una nota | la bocca del serpente: silenzio |
-| Portello | lei, tutte giuste | si ferma, e la lascia a te |
+| Portello, finale | lei; poi il girotondo, un passo per nota | la lascia a te; nel nero la canticchi tu |
 
-- **Lo scafo che risolve:** sol-si-re (98, 123,5 e 146,8 Hz) scivola su sol-do-mi con `pitch_scale` a 1,0595 e 1,1225; il do sale di 27 dB, il si scende di 29 (P). Nessuno saprà dire perché si sente meglio.
+- **Lo scafo che risolve:** sol-si-re (98, 123,5 e 146,8 Hz) scivola su sol-do-mi con `pitch_scale` a 1,0595 e 1,1225; il do sale di 27 dB, il si scende di 29 (P). Nessuno saprà dire perché si sente meglio. `giusto` invece resta sospeso fino all'ultimo: si chiude una volta sola, col do sotto, quando ti sdrai nel finale.
 - **Chi cambia per colpa mia:** le docce degli interni suonano la coda e non la prima battuta, così la frase la impari dall'acqua, con calma, prima che lei la suoni sopra la cupola; nelle pozze bianco sol e rosa do.
 - **Costo** 1 MB. **Rischio** 2: se la coda si chiude una volta prima del tempo, l'idea muore. **Prova** `test_settima.gd`: nessun file con la coda chiusa prima dello show, altezze entro 30 centesimi. **Tocca** la cadenza della sigla nel titolo; il canto del 15 novembre resta, quando lei è lontana. **Indietro** `Spartito.attivo = false`.
 
@@ -99,15 +99,14 @@ La 12 si fa per prima: serve a tutti. Poi 1, 2 e 3 insieme.
 
 ### 4. La nave geme con un respiro solo · M · prima build
 - **Vivi.** Pende: la lamiera si tira, un lamento basso che sale di tono. In cima, uno schiocco. Poi si muove tutto quello che è appeso, catene, sportelli, una palla che rotola via. Dopo cinque minuti respiri con lei. Al ventesimo la nave pende, la lamiera si tira, e lo schiocco non arriva. Trattiene il fiato. Anche tu.
-- **Come.** `addons/audio/respiro_nave.gd` ascolta `Nave.estremo(lato, u)` e legge `Nave.fra(2.2)`: la tensione comincia 2,2 s prima del fine corsa e il tono segue la velocità (0,94 → 1,04). Un gemito ogni 14-30 s, non a ogni rollio. **Dodici ossa per zona**, punti fissi e visibili (un'ordinata, un tubo, una porta), mai un punto a caso. `trattieni(n)` è del regista, sei volte in tutto. Grande onda: a −1,2 s silenzio, a 0 le catene si allentano, a 0,5 il colpo. Se la spruzzi, due secondi dopo il mare batte sullo scafo. Ogni luce che nasce o muore ha il suo relè.
+- **Come.** `addons/audio/respiro_nave.gd` ascolta `Nave.estremo(lato, u)` e legge `Nave.fra(2.2)`: la tensione comincia 2,2 s prima del fine corsa e il tono segue la velocità (0,94 → 1,04). Un gemito ogni 14-30 s, non a ogni rollio. **Dodici ossa per zona**, punti fissi e visibili (un'ordinata, un tubo, una porta), mai un punto a caso. `trattieni(n)` è del regista, sei volte in tutto. **La nave è una culla** (canone, 34): ninna nanna e canto lontano vanno a 89,7 battiti e partono quando `Nave.angolo` passa da zero. Quattro battute fanno un rollio, e lo schiocco, spostato al più di un terzo di secondo, cade sempre su un battito (P, due ore simulate): il ferro tiene il tempo della culla, e nessuno se ne accorge finché non smette. Grande onda: a −1,2 s silenzio, a 0 le catene si allentano, a 0,5 il colpo. Se la spruzzi, due secondi dopo il mare batte sullo scafo. Ogni luce che nasce o muore ha il suo relè.
 - **Costo** nullo. **Rischio** 1. **Prova** `test_respiro_nave.gd`: in 20 minuti nessun gemito lontano dal fine corsa, nessuno da un punto senza oggetto. **Tocca** i rumori a caso (`eventi_casuali = false`). **Indietro** lo stesso interruttore.
 
 ### 5. L'acqua dice dove è lei · M · prima build
-- **Vivi.** Acqua nera: sciaborda a tempo con la nave. Ti avvicini, e qualcosa non torna: quell'acqua si muove **fuori tempo**. Dal tubo le gocce hanno cominciato a cadere intonate. Un altro passo, e la tua eco sparisce: i tuoi piedi suonano come dentro un armadio. C'è una cosa grande e morbida, qui, che si mangia i suoni.
-- **Come.** `addons/audio/voce_acqua.gd` legge `AcquaDiLei.fase_cambiata` e dà un suono a ogni stato di `acqua`. *Calma:* sciabordio in passo con `Nave`. *C'è:* **una goccia al contrario ogni 2,4 s**, per l'anello che si chiude, e `Gocce.goccia_caduta` che prende le note della coda, una alla volta, sbagliando il tempo (goccia intonata a +13 centesimi, P). *Arriva:* la firma. *Trattiene il fiato:* niente.
-- **La bolla sorda.** Entro 6 metri da lei i riverberi scendono di 18 dB e il fondo di 8, in proporzione, con 1,5 s di sfumatura. Lo impari al minuto 8 davanti alla statua, quando è ancora «solo una statua»: la sala rimbomba dappertutto, e lì smette.
+- **Vivi.** Sala, minuto 9. Ogni tuo passo torna dal fondo, un quarto di secondo dopo. Ti avvicini alla statua, e l'eco sparisce: i tuoi piedi suonano come dentro un armadio. C'è una cosa grande e morbida, qui, che si mangia i suoni. Un passo indietro, e la sala torna. Settanta minuti dopo, al buio, la sala smette di rimbombare. Davanti a te non c'è nessuna statua.
+- **Come.** `addons/audio/voce_acqua.gd` legge `AcquaDiLei.fase_cambiata`. *Calma:* sciabordio in passo con `Nave`. *C'è:* il canto. *Arriva:* la firma. *Trattiene il fiato:* niente. Vale ovunque, e nell'orecchio non c'è altro (canone: tre segnali alla volta).
+- **Tre segni in più, un posto ciascuno.** *La bolla sorda*, in sala: entro 6 metri da lei i riverberi scendono di 18 dB e il fondo di 8, in proporzione, con 1,5 s di sfumatura. *Le gocce che si intonano*, alle pozze: `Gocce.goccia_caduta` prende le note della coda, una alla volta, sbagliando il tempo (+13 centesimi, P). *La goccia al contrario*, ai boccaporti dei disegni falsi: una ogni 2,4 s, il suono dell'anello che si chiude di `acqua`.
 - **La tanica.** Con acqua sua sulle spalle, a ogni firma qualcosa canticchia dietro la tua nuca **mezzo secondo prima**. L'acqua sa prima di te. Non mente mai: chi ascolta ha un vantaggio vero.
-- **Un segnale per volta** (`ricerca`, 3.2). La goccia al contrario è ovunque. Le gocce intonate solo dove piove da un tubo, la bolla solo davanti a lei ferma (statua, oblò, fossa, stazione), la tanica solo con acqua sua.
 - **Costo** 8 lettori. **Rischio** 2: la bolla non deve sembrare un guasto. **Prova** nel banco: a 8, 4 e 2 metri la coda cala di 0, 6 e 12 dB. **Tocca** niente. **Indietro** tre interruttori.
 
 ### 6. Il tuo corpo · M · prima build
@@ -127,14 +126,14 @@ La 12 si fa per prima: serve a tutti. Poi 1, 2 e 3 insieme.
 | Scena | Copione |
 |---|---|
 | **Menu** | 0,0 sott'acqua, 600 Hz, pompa a 54 battiti · 1,9 il pelo si rompe, da 600 a 20.000 Hz in 0,35 s · 6,5 sigla da un altoparlante · 38,0-39,5 la pioggia si abbassa e restano sole le sei note · 40 il colpo da sotto, **al posto della settima** · 42,5 dall'acqua una voce ci prova: do♯ · 53-58 pioggia −12, e ti accorgi che canticchiava già (cap. 4) · «Nuova partita»: crepa, 0,25 s di silenzio vero, acqua |
-| **Risveglio** | nero: il ronzio del televisore è già quello del neon, lo stesso file che si sposta · a 3 s, da dentro la testa, qualcuno canticchia sei note a bocca chiusa, e non sai chi è · la prima boccata apre il mondo, da 500 a 20.000 Hz in 0,35 s · fischio nelle orecchie, 6 s, a −40 · squalo di gomma e fiato, mai un ruggito · poi 40 s con solo la nave |
+| **Risveglio** | il ronzio del televisore è già quello del neon, lo stesso file che si sposta · tre secondi di nero: dentro la testa qualcuno canticchia sei note a bocca chiusa, e non sai chi è · la prima boccata apre il mondo, da 500 a 20.000 Hz in 0,35 s · fischio nelle orecchie, 6 s, a −40 · squalo di gomma e fiato, mai un ruggito · poi 40 s con solo la nave |
 | **Sala** (`sala`, `apertura`) | la serranda cade · 0,25 s, il muro in fondo risponde: è lì che capisci quanto è grande · il tuono fa suonare seicento metri quadri di vetro · sei secondi di niente · poi la traversata: da 20.000 a 420 Hz in 1,2 s, le sei note a 12,0-15,6, il vuoto, lei |
 | **Sala pompe** | tre anelli a 120 battiti, sol, si, re · leva · 1,0-6,0 la festa da quattro altoparlanti, 3 ms di ritardo ogni metro, dal secondo 28,0 della sigla, **strappata a 32,98** · il cuore rallenta · 12,9-15,9 silenzio e una goccia · 15,9 dal fondo dell'acqua: re, si, sol, si… do♯ · da qui lo scafo ronza su quell'accordo |
 | **Show** | il do suona per la prima volta: la campana, poi la sala, poi lei, giusta, poi lo scafo |
 | **Torre e tubi** | portone: 6 s senza un suono, poi la pioggia nel vuoto · dieci colpi, dall'alto fin dietro il muro · tre silenzi diversi: il risucchio (l'aria se ne va), l'anello (ovattato, il tuo fiato), l'acqua morta (solo gocce) |
-| **Finale** | schianto · lei al portello, sei note, si ferma, aspetta · i bambini zitti, come ha voluto lui: solo sei fiati piccoli · le gocce, la mano, il nero · **la settima, a bocca chiusa: la stessa voce del risveglio.** Eri tu |
+| **Finale** (canone) | schianto · lei morde, poi più piano · sei note, si ferma, aspetta · silenzio, *clic* · il girotondo: piedini sul ferro, un passo per nota, nessuna voce · ti sdrai: *tum*, poi `giusto`, **e sotto c'è il do**; la tempesta smette di colpo, per la prima volta in due ore · *toc, toc, toc* dalla tanica, accanto all'orecchio · flash, nero, un motorino · **la settima, a bocca chiusa.** È la voce del risveglio. È la tua, di quando avevi cinque anni |
 
-- **Come.** `Copione`, una lista di istanti e azioni agganciata a `fase_finale_cambiata` e ai segnali di menu e tecnici: un orologio solo per suono e luce. La voce nella testa non ha riverbero, sta al centro e sotto i 900 Hz, com'è la tua quando canti a orecchie tappate. **Costo** 2 MB. **Rischio** 2. **Prova** il banco registra ogni copione e controlla gli istanti a ±30 ms. **Tocca** il nero muto prima del risveglio e dopo il finale. **Indietro** uno per uno.
+- **Come.** `Copione`, una lista di istanti e azioni agganciata a `fase_finale_cambiata` e ai segnali di menu e tecnici: un orologio solo per suono e luce. La voce nella testa è una gola di bambino nella stessa ottava di lei, senza riverbero, al centro, sotto i 900 Hz: com'è la tua quando canti a orecchie tappate. **Costo** 2 MB. **Rischio** 2. **Prova** il banco registra ogni copione e controlla gli istanti a ±30 ms. **Tocca** il nero muto prima del risveglio e dopo il finale. **Indietro** uno per uno.
 
 ### 9. La caccia: due ritmi, il tuo e il suo · M · dopo la prima build
 - **Vivi.** Corri nel nero. I tuoi stivali. Dietro, sulle pareti, mani bagnate: *pam*, *pam*, più lente di te. Poi un colpo cade insieme a un tuo passo. Poi due. Quando ogni tuo passo ha sotto il suo, non serve voltarsi.
@@ -154,7 +153,7 @@ La 12 si fa per prima: serve a tutti. Poi 1, 2 e 3 insieme.
 ### 12. L'officina: chi non ha orecchie deve avere numeri · M · la prima cosa da fare
 - **Vivi.** Lui apre F9, «Suoni», e sente sei provini da venti secondi, prima e dopo. Tutto il resto l'ha già bocciato la macchina.
 - **Come.** `assets_src/audio/controllo.py` legge ogni file **dopo la compressione**. Su 269 di oggi (P): picco vero sotto −1,0 dBTP, 3 rossi · ultimi 4 ms sotto −46 dB dal picco, 18 rossi · novità dello spettro alla giunta sotto 1,25 volte il tipico, 11 rossi su 31 · componente continua sotto 0,002, 8 rossi. Da aggiungere: cinque varianti per ogni suono che torna e mai lo stesso file in 20 s (`ricerca`, 18), volume per famiglia ±1,5 LU (`livelli.json`), altezze ±30 centesimi, scatti sopra 6 kHz in finestre di 5 ms (contati solo sopra −60 dBFS, se no il silenzio dà falsi allarmi).
-- **Il banco.** `godot/tests/banco_suono.gd`, senza schermo, registra il Master con `AudioEffectRecord` (funziona, M) in otto scene: sala, pozzo, corridoio, firma, leva, tunnel, stazione, menu. Rosso se il fondo esce da −44 ±4, se il silenzio passa −55, se la sua voce non supera il fondo di 6 dB in almeno tre terzi d'ottava, se due stanze hanno la stessa coda. Quattro minuti di CI (S). **Costo** zero nel gioco. **Rischio** 1. **Tocca** niente.
+- **Il banco.** `test_banco_suono.gd`, senza schermo, registra il Master con `AudioEffectRecord` (funziona, M) in otto scene: sala, pozzo, corridoio, firma, leva, tunnel, stazione, menu. Rosso se il fondo esce da −44 ±4, se il silenzio passa −55, se la sua voce non supera il fondo di 6 dB in almeno tre terzi d'ottava, se due stanze hanno la stessa coda. Quattro minuti di CI (S). **Costo** zero nel gioco. **Rischio** 1. **Tocca** niente.
 
 ## 4. L'idea che nessuno si aspetta: canta dal primo secondo
 
@@ -191,7 +190,7 @@ Circa 280 file, 14 minuti, 13 MB (S), sotto i 14 che ci dà `tecnica`: Jilly 96,
 ## 6. Che cosa mi serve dagli altri
 
 - **atmosfera:** `estremo`, `fra()`, `forza`, `lampo` e `tuono` di `Nave`; nel fiato del mare, un secondo di niente prima della voce. **regista:** `tensione` e stati. **luce:** `lei_battito` è anche il mio cuore. **acqua:** gli stati di `lingua_acqua.gd`.
-- **racconto:** sì o no alla voce nella testa, all'inizio e alla fine. È del giocatore, o di lei? **apertura:** 3 s di nero prima degli occhi. **menu:** segnale di voce sfiorata (la gomma sul vetro suona la nota dopo, la settima è muta).
+- **racconto:** gli istanti del finale (`finale_culla.gd`): *tum*, tempesta che smette, tre *toc*, nero. **apertura:** 3 s di nero prima degli occhi. **menu:** segnale di voce sfiorata (la gomma sul vetro suona la nota dopo, la settima è muta).
 - **interni:** le docce sulla coda. **infermeria_pozze:** bianco sol, rosa do. **show_vasca:** un segnale quando suona il do. **tecnici_tessera:** sol, si, re alle tre pompe. **torre_inseguimento:** sei pedane, `corda` come distanza.
 - **materiali, meccaniche:** campo `passo` su ogni pavimento e muro, anche nelle stanze fatte da codice. **mani:** `bagnato`, stati del fiato, il punto dove tocchi. **jilly_mente, jilly_corpo:** `vicinanza`, `punto_luce`, umore, osso della testa, istante dello strappo.
 - **interfaccia:** «Ascolto», «Colpi attenuati», didascalie a disegno con la direzione. **zone nuove:** scatole, varchi e dodici ossa in `stanze.json`. **tecnica:** quattro strati di fisica oltre al 10 dei raggi, banco in CI, volumi salvati da convertire.
@@ -201,7 +200,7 @@ Circa 280 file, 14 minuti, 13 MB (S), sotto i 14 che ci dà `tecnica`: Jilly 96,
 1. **Riempire il silenzio.** Ogni reparto, a zona finita, vorrà «un po' di ambiente». No: chi lo chiede ascolti prima un minuto col quadro `ascolto`.
 2. **Chiudere la coda prima dello show**, anche in un effetto, in una campanella, nella turbina. Un test la cerca.
 3. **Lei forte da vicino.** È l'errore di tutti. Il volume è della mano che sbatte, non della sua bocca.
-4. **Sporcare la grammatica.** La firma non cambia mai, non finge mai, non si accorcia sotto i 2,6 s. Le tre nocche nemmeno.
+4. **Sporcare la grammatica.** La firma non cambia mai, non finge mai, dura 3,5 s e non si accorcia (2,6 solo nel modo «Da solo» del regista). Le tre nocche nemmeno.
 5. **Musica in ciclo, ticchettii regolari, raschi ritmici, bollicine, tremolii.** Li ha già bocciati lui, uno per uno.
 6. **Le trappole del motore, tutte misurate.** `area_mask` di un `AudioStreamPlayer3D` di serie vale 0: il riverbero d'area tace senza un errore. `Area3D` col solo `reverb_bus` fa sparire il suono diretto: serve anche `audio_bus_override`. I decibel dei filtri di `AudioStreamPlayer3D` valgono doppio: −12 scritti sono −24 veri. Nel riverbero `damping` è al contrario: alto vuol dire coda brillante. Sotto 0,6 s di coda non si va: le stanze sorde si fanno abbassando la mandata. `wet` e i filtri dei bus non si muovono a ogni fotogramma. Il compressore schiaccia circa il doppio di quanto dichiara, e non serve a fare silenzio.
 7. **Fidarsi dei numeri e basta.** Dicono che un suono è pulito, mai che fa paura. Per quello ci sono le sue orecchie, venti secondi alla volta.

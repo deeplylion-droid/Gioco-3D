@@ -104,21 +104,23 @@ func _pausa() -> void:
 
 
 func _palpebre() -> void:
-	Dissolvenza.palpebre = false     # (niente suoni)
-	var d := Dissolvenza.di(get_tree())
-	await _frames(3)
-	d.set_process(false)
-	for x in [["lei_1", &"lei", 0.75, 0.0, false], ["lei_2", &"lei", 1.5, 0.0, false], ["bambini", &"bambini", 1.2, 0.0, false],
-			["fessura", &"lei", 1.15, 0.12, true], ["mezza", &"lei", 1.15, 0.30, true], ["quasi", &"lei", 1.15, 0.8, true]]:
-		d.chiudi_occhi(x[1])
-		d.set(&"_luce_t", x[2])
-		d.set(&"_apertura", x[3])
-		if x[4]:
-			d.set(&"_ferma_da", 0.45)
-		d.call(&"_scrivi_palpebre")
+	var cl := CanvasLayer.new()
+	cl.layer = 90
+	add_child(cl)
+	var o := Palpebre.new()
+	cl.add_child(o)
+	o.visible = true
+	o.set_process(false)
+	for x in [["lei_1", Palpebre.ROSA, 0.9, 0.0], ["lei_2", Palpebre.ROSA, 3.0, 0.0], ["acqua", Palpebre.ACQUA, 2.0, 0.0],
+			["fessura", Palpebre.ROSA, 1.0, 0.10], ["mezza", Palpebre.ROSA, 1.0, 0.28], ["quasi", Palpebre.ROSA, 1.0, 0.6]]:
+		o.colore(x[1])
+		o.set(&"_t", x[2])
+		o.luce = 1.0 if x[3] == 0.0 else 0.25
+		o.apertura = x[3]
+		o.call(&"_aggiorna")
 		await _frames(3)
 		await _scatta("palpebre_" + x[0])
-	d.queue_free()
+	cl.queue_free()
 
 
 ## Gli aiuti e gli inviti, sopra uno scatto del gioco.
