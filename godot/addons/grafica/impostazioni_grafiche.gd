@@ -758,3 +758,10 @@ static func _azione(nome: String, tasto: Key) -> void:
 	var ev := InputEventKey.new()
 	ev.physical_keycode = tasto
 	InputMap.action_add_event(nome, ev)
+
+
+## I valori statici di Preferenze si lasciano andare prima che il motore si smonti: liberati dopo, Godot andava in crash
+## all'uscita («corrupted size vs. prev_size»), anche in un test vuoto.
+func _exit_tree() -> void:
+	Preferenze._valori.clear()
+	Preferenze._seguaci.clear()
