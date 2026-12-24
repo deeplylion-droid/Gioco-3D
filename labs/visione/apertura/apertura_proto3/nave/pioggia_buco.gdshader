@@ -1,0 +1,45 @@
+// La pioggia che entra da una lastra rotta della cupola: ogni istanza e' una goccia allungata che cade lungo la
+// verticale vera (nave_giu): quando la nave pende, la colonna pende. Tutto nel vertex shader, una MultiMesh per buco.
+shader_type spatial;
+render_mode blend_add, depth_draw_never, cull_disabled, skip_vertex_transform, vertex_lighting, specular_disabled, shadows_disabled, ambient_light_disabled;
+#include "res://nave/nave_comune.gdshaderinc"
+uniform vec2 lastra = vec2(1.0, 1.0);
+uniform float fino_a = 0.0;
+uniform float velocita = 9.0;
+uniform vec2 goccia = vec2(0.006, 0.42);
+uniform vec3 tinta : source_color = vec3(0.72, 0.8, 0.9);
+uniform float ferma : hint_range(0.0, 1.0) = 0.0;   // il mare trattiene il fiato: la goccia si ferma e torna tonda
+uniform vec3 rosa : source_color = vec3(1.0, 0.3, 0.62);
+varying float v_a;
+varying float v_rosa;
+varying vec2 v_uv;
+void vertex() {
+	vec3 o = MODEL_MATRIX[3].xyz;
+	vec4 s = INSTANCE_CUSTOM;
+	vec3 giu = normalize(nave_giu.xyz);
+	float lungo = (o.y - fino_a) / max(-giu.y, 0.2);
+	float k = fract(s.x + nave_moto.w * velocita * (0.85 + 0.3 * s.w) / lungo);
+	vec3 p = o + vec3((s.y - 0.5) * lastra.x, 0.0, (s.z - 0.5) * lastra.y) + giu * k * lungo;
+	vec3 lato = normalize(cross(giu, CAMERA_POSITION_WORLD - p));
+	float dist = distance(CAMERA_POSITION_WORLD, p);
+	float w = max(mix(goccia.x, 0.013 * (0.6 + 0.8 * s.w), ferma), dist * 0.0011);
+	float lunga = mix(goccia.y * (0.6 + 0.8 * s.w), w * 1.25, ferma);
+	p += lato * VERTEX.x * w + giu * VERTEX.y * lunga;
+	vec3 dl = nave_richiamo.xyz - p;
+	v_rosa = nave_richiamo.w * 9.0 / (1.5 + dot(dl, dl));
+	VERTEX = (VIEW_MATRIX * vec4(p, 1.0)).xyz;
+	NORMAL = normalize((VIEW_MATRIX * vec4(CAMERA_POSITION_WORLD - p, 0.0)).xyz);
+	v_uv = UV;
+	v_a = nave_cielo.z * mix(goccia.x / w, 1.0, ferma) * step(s.w, 0.25 + 0.75 * nave_cielo.z) * smoothstep(0.0, 0.03, k);
+}
+void fragment() {
+	float a = smoothstep(0.5, 0.1, abs(v_uv.x - 0.5)) * smoothstep(0.0, 0.3, v_uv.y) * smoothstep(1.0, 0.6, v_uv.y);
+	vec2 q = v_uv * 2.0 - 1.0;
+	float r2 = dot(q, q);
+	float perla = smoothstep(1.0, 0.7, r2) * (0.12 + 0.55 * smoothstep(0.35, 0.95, r2) + 1.6 * smoothstep(0.12, 0.0, length(q - vec2(-0.35, -0.4))));
+	a = mix(a, perla, ferma);
+	ALBEDO = tinta;
+	BACKLIGHT = vec3(0.8);
+	EMISSION = tinta * (0.05 + 0.05 * ferma + 1.3 * nave_cielo.x) + rosa * v_rosa * 1.4;
+	ALPHA = a * v_a * 0.85;
+}

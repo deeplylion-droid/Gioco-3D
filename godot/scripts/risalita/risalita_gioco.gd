@@ -45,9 +45,9 @@ const DENTRO := 1.0
 ## sopra cui, se non servono, si scaricano.
 const RITORNO := 10.0
 const LONTANO := 14.0
-## I checkpoint della strada nuova: dalla sala pompe (6) al magazzino escluso (la serranda, 16).
-const ORDINE_DA := 6
-const ORDINE_A := 16
+## I checkpoint della strada nuova: dalla sala pompe (60) al magazzino escluso (la serranda, 160).
+const ORDINE_DA := 60
+const ORDINE_A := 160
 const F := preload("res://scripts/risalita/fiume_gioco.gd")
 const I := preload("res://scripts/risalita/infermeria_gioco.gd")
 const P := preload("res://scripts/risalita/stanza_pozze.gd")

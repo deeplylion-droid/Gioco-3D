@@ -478,7 +478,7 @@ func _deliver(liters: float) -> void:
 	var dir := (_v0 + Vector3(0.0, -jet_gravity, 0.0) * hit_time).normalized()
 	jet_hit.emit(hit_collider, hit_point, hit_normal)
 	if hit_collider is WaterHitbox:
-		(hit_collider as WaterHitbox).receive_water(liters, hit_point, dir)
+		(hit_collider as WaterHitbox).receive_water(liters, hit_point, dir, water_mix)
 	elif hit_collider is RigidBody3D:
 		var body := hit_collider as RigidBody3D
 		body.apply_impulse(dir * push_impulse * liters, hit_point - body.global_position)
