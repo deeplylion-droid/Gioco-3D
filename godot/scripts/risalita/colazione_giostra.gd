@@ -19,7 +19,7 @@ func _init() -> void:
 	angolo = 42.0
 	s_da = 23.5
 	s_ferma = 31.0
-	durata = 0.0
+	durata = 3.0
 	s_fino = 38.5
 
 
