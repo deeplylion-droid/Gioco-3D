@@ -13,8 +13,8 @@ rng = np.random.default_rng(12)
 # (x, z, raggio lungo x, raggio lungo z, forza)
 POZZE = [
     # sala pompe: sotto la goccia del cavedio attorno alla vasca, sotto le perdite delle pompe, lungo la canaletta
-    (33.6, 0.5, .5, 1.5, 1), (39.5, 0.4, .55, 1.6, 1), (40.4, -1.2, 1.3, .7, 1), (36.4, -1.5, 1.9, .5, .95),
-    (31.6, -1.9, 1.3, .6, .95), (43.6, -0.2, .7, 1.0, .9), (29.6, 1.7, .9, .7, .95), (38.6, 3.1, 1.3, .4, .85),
+    (33.6, 0.5, .5, 1.5, 1), (39.5, 0.4, .55, 1.6, 1), (40.9, -.4, .9, .35, .95), (36.4, -1.5, 1.9, .5, .95),
+    (31.6, -1.9, 1.3, .6, .95), (29.6, 1.7, .9, .7, .95), (38.6, 3.1, 1.3, .4, .85),
     (44.6, 2.2, .5, .45, .8), (30.2, -5.8, .6, 1.2, .9), (42.6, -6.4, 1.6, .7, .9),
     # camera delle onde: la canaletta davanti alle nicchie trabocca, sotto le bocchette
     (3.2, .9, .8, .5, .9), (6.4, 1.2, 1.0, .45, .95), (9.7, -.5, 1.2, .5, .95), (13.6, .9, 1.1, .6, .95), (18.9, .4, .7, 1.0, .9),
@@ -32,7 +32,7 @@ for px, pz, rx, rz, f in POZZE:
     d = 1 - np.sqrt(((XX - px) / rx) ** 2 + ((ZZ - pz) / rz) ** 2)
     campo = np.maximum(campo, d + (f - 1))
 campo = campo + n1 * .13 + n2 * .035               # bordi mangiati, qualche isola asciutta
-m = np.clip((campo + .02) / .07, 0, 1)
+m = np.clip((campo + .008) / .022, 0, 1)
 img = Image.fromarray((m * 255).astype(np.uint8), 'L')
 img.save('godot/assets/ambienti_tecnici/texture/pozze_tecnici.png', optimize=True)
 print(img.size, 'coperto', round(float((m > .5).mean()), 3), 'rettangolo mondo', (-Z1, X0 + 1.36, Z1 - Z0, X1 - X0))

@@ -12,6 +12,10 @@ const SCENA := "res://tests/tecnici/tecnici_gioco.tscn"
 const PLAYER := preload("res://scenes/player/player.tscn")
 ## nome -> [piedi, dove guarda] (coordinate di Tecnici)
 const VISTE := {
+	"bordo": [Vector3(36.6, 0, 2.95), Vector3(36.3, 0.0, -3.2)],
+	"stivali": [Vector3(41.7, 0, -0.55), Vector3(41.0, 0.1, -1.75)],
+	"fila": [Vector3(43.6, 0, -1.4), Vector3(38.0, 0.9, -2.6)],
+	"cavedio": [Vector3(38.9, 0, -1.8), Vector3(35.8, 5.6, 0.9)],
 	"tunnel": [Vector3(27.6, 0, 0.1), Vector3(36.0, 1.5, -0.4)],
 	"soglia": [Vector3(29.4, 0, 0.6), Vector3(38.0, 1.4, -1.6)],
 	"cuore": [Vector3(36.5, 0, 3.4), Vector3(40.6, 1.6, -4.0)],
@@ -27,7 +31,7 @@ const VISTE := {
 const GIRO := [Vector3(2.0, 0, 0.6), Vector3(8.0, 0, 0.8), Vector3(14.0, 0, 0.8), Vector3(19.5, 0, 0.3), Vector3(26.5, 0, 0.0),
 	Vector3(30.2, 0, 0.2), Vector3(33.0, 0, -1.8), Vector3(38.0, 0, -1.9), Vector3(42.2, 0, 0.6), Vector3(44.4, 0, 1.4)]
 
-var opz := {"stato": "nave", "preset": "alto", "attesa": "24", "vecchio": "0", "mani": "1", "raccordo": "0"}
+var opz := {"stato": "nave", "preset": "alto", "attesa": "14", "vecchio": "0", "mani": "1", "raccordo": "0"}
 var tec: Node3D
 var p: Player
 
@@ -50,7 +54,7 @@ func prepara() -> void:
 	if opz["raccordo"] == "1":
 		Engine.set_meta(&"risalita_subito", true)
 	if opz["vecchio"] == "1":
-		LookTecnici.set(&"piano_061", true)
+		LookTecnici.piano_061 = true
 	var scena := (load(SCENA) as PackedScene).instantiate()
 	get_tree().root.add_child(scena)
 	get_tree().current_scene = scena
@@ -81,6 +85,10 @@ func _run() -> void:
 		GameState.imposta_luci(fasi[opz["stato"]])
 	elif opz["stato"] != "nave":
 		tec.get_node(^"LuciTecnici").call(&"imposta_fase", StringName(opz["stato"]))
+	if opz.has("pompe"):
+		for i in int(opz["pompe"]):
+			(tec.find_child("Risveglio", true, false) as RisveglioSalaPompe)._turbina_accesa(i)
+		await _frames(30)
 	var lista := []
 	if viste[0] == "giro":
 		for i in GIRO.size():

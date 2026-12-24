@@ -38,7 +38,12 @@ const TINTE_TURBINE := {"TURBINA_1": Color(1.35, 1.05, 0.25), "TURBINA_2": Color
 ## Falso: c'è dall'inizio, com'era fino alla 0.6.1.
 @export var raccordo_a_richiesta := true
 
+## Le insegne attorno alle pompe, il cavedio e la fila degli stivaletti (CuorePompe).
+@export var cuore_della_nave := true
+
 @onready var ambienti: Node3D = $Ambienti
+
+var cuore: CuorePompe
 
 ## Chi carica e tiene il raccordo.
 var raccordo_richiesta: RaccordoARichiesta
@@ -55,7 +60,14 @@ const SENZA_COLLISIONE := ["QUADRO_elettrico", "QUADRO_strumenti", "SALA_arredo"
 
 
 func _ready() -> void:
+	if cuore_della_nave:
+		CuorePompe.buca_soffitto(ambienti.get_node(^"SalaPompe") as Node3D)
 	_applica_materiali(ambienti)
+	if cuore_della_nave:
+		cuore = CuorePompe.new()
+		cuore.name = "CuorePompe"
+		add_child(cuore)
+		cuore.costruisci(ambienti.get_node(^"SalaPompe") as Node3D)
 	_collisioni_mancanti()
 	_chiudi_fessura_onde()
 	_fogli()
@@ -186,6 +198,7 @@ func _applica_materiali(radice: Node) -> void:
 				sm.set_shader_parameter("profondita_fughe", 0.0)
 				if nome == "pavimento_bagnato":
 					sm.set_shader_parameter("chiazze_rumore", 0.0)
+					sm.set_shader_parameter("sporco", 0.12)
 					sm.set_shader_parameter("maschera_pozze", load(POZZE))
 					sm.set_shader_parameter("rettangolo_pozze", RETTANGOLO_POZZE)
 				nuovo = sm
@@ -247,9 +260,10 @@ func _applica_materiali(radice: Node) -> void:
 
 ## [nodo del kit, posizione nella sala pompe (coordinate del glTF), rotazione in gradi, scala]: due
 ## fogli e un appunto sul piano della scrivania, accanto al monitor; tre carte per terra.
+## (24 dicembre: i due fogli hanno fatto posto alla lampada della scrivania, LuciBuio: uno davanti, uno caduto per terra)
 const FOGLI := [
-	["det_foglio_1", Vector3(4.98, 0.781, 5.43), 12.0, 0.8],
-	["det_foglio_3", Vector3(5.12, 0.783, 5.36), -28.0, 0.7],
+	["det_foglio_1", Vector3(5.0, 0.781, 5.22), 82.0, 0.8],
+	["det_foglio_3", Vector3(3.55, 0.004, 4.85), -28.0, 0.7],
 	["det_carta_accartocciata_2", Vector3(4.82, 0.78, 5.62), 0.0, 1.0],
 	["det_foglio_2", Vector3(-1.5, 0.004, 0.4), 30.0, 1.0],
 	["det_foglio_4", Vector3(1.1, 0.004, -0.4), -10.0, 1.0],
@@ -378,7 +392,7 @@ func _decal() -> void:
 	# sala pompe: colature sotto il collettore (muro nord, z = -6 nel glTF) e sopra la vasca
 	for x in [-7.0, -3.5, 0.5, 4.0, 7.5]:
 		MaterialiInterni.decal(sala, "ruggine", Vector3(x, 3.6, -5.98), Vector3(0, 0, 1), 0.8, 1.8, 0.8)
-	for p in [Vector3(-2.0, 5.48, 2.0), Vector3(4.0, 5.48, -2.0), Vector3(-6.0, 5.48, 3.5)]:
+	for p in [Vector3(-4.4, 5.48, 0.6), Vector3(4.0, 5.48, -2.0), Vector3(-6.0, 5.48, 3.5)]:
 		MaterialiInterni.decal(sala, "macchia", p, Vector3.DOWN, 2.2, 2.2, 0.7, rng.randf_range(0, TAU))
 	for p in [Vector3(-4.6, 0.0, -1.2), Vector3(2.2, 0.0, 1.0), Vector3(6.4, 0.0, 3.4)]:
 		MaterialiInterni.decal(sala, "macchia", p, Vector3.UP, 1.6, 1.6, 0.6, rng.randf_range(0, TAU))
@@ -402,7 +416,8 @@ func _decal_raccordo(racc: Node3D) -> void:
 ## sinistra del centro (x -6,05; la turbina va da -6,25 a -4,75): al centro il tubo di gomma che sale sul basamento a
 ## x -5,3, 16 cm davanti, ne copriva un bordo a chi arriva dalla stanza (ritocco del coordinatore del 17 dicembre;
 ## misurata dalla strada, dall'ingresso del tunnel fino alla pompa rossa, si vede tutta da ogni punto).
-const FORME_TURBINE := [[-6.05, "giallo"], [-1.0, "rosso"], [3.5, "blu"]]
+## (24 dicembre: anche quella blu a sinistra, x 2,9: al centro la copre il fondo dell'insegna a goccia)
+const FORME_TURBINE := [[-6.05, "giallo"], [-1.0, "rosso"], [2.9, "blu"]]
 const FORMA_TURBINA_MISURA := 0.28
 ## Nello schema delle pompe sul muro est (uv della texture schema_pompe_Color.jpg, assets_src: ambienti2_texture_derivate.py):
 ## sotto ogni pompa disegnata, nella fascia libera fra i puntini dell'ordine e la cornice. Da sinistra blu, giallo, rosso.

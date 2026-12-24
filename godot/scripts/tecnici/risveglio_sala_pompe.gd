@@ -118,6 +118,7 @@ func _ready() -> void:
 				motore[0].queue_free()
 			motore[0] = null)
 	_prepara_lezione()
+	_cuore.call_deferred()
 	for v in vapori:
 		var punto := get_node_or_null(v) as Node3D
 		if punto:
@@ -129,6 +130,22 @@ func _ready() -> void:
 			add_child(vap)
 			vap.global_position = punto.global_position
 			_vapori.append(vap)
+
+
+## Le insegne a lampadine seguono le pompe (CuorePompe, sotto Tecnici).
+var cuore: CuorePompe
+
+
+func _cuore() -> void:
+	var tec: Node = get_parent()
+	while tec and not (&"cuore" in tec and tec != self):
+		tec = tec.get_parent()
+	cuore = tec.get(&"cuore") as CuorePompe if tec else null
+	if cuore == null:
+		return
+	for i in mini(pompe.size(), 3):
+		pompe[i].stato_cambiato.connect(func(s: Pompa.Stato): cuore.pompa(i, s != Pompa.Stato.FERMA and not finito))
+		cuore.pompa(i, pompe[i].stato != Pompa.Stato.FERMA and not finito)
 
 
 func _turbina_accesa(i: int) -> void:

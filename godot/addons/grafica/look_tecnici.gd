@@ -13,10 +13,15 @@ extends Node3D
 ## Va messo come figlio della radice di tecnici.tscn (scenes/tecnici/luci_tecnici.tscn).
 
 signal stato_cambiato(stato: Stato)
+## Le luci della build di stupore hanno cambiato fase (nave, festa, nero, lei, muore).
+signal fase_cambiata(fase: StringName)
 
 enum Stato { PRIMA_DEL_RISVEGLIO, FLASH, BLACKOUT }
 
 const NEON_SCRIPT := preload("res://addons/grafica/neon.gd")
+
+## Vero: le luci della 0.6.1 (neon fiochi, flash bianco, rosse alte), per tornare indietro.
+static var piano_061 := false
 
 ## La radice di tecnici.tscn (con Ambienti/ dentro). Vuoto: il genitore.
 @export var percorso_tecnici := NodePath()
@@ -46,6 +51,11 @@ const NEON_SCRIPT := preload("res://addons/grafica/neon.gd")
 @export var ambiente_blackout := 0.0
 
 var stato := Stato.PRIMA_DEL_RISVEGLIO
+## La fase delle luci nuove (vedi LuciBuio), e chi le fa.
+var fase := &"nave"
+var buio: LuciBuio
+## Vero mentre la regia del risveglio comanda le luci: i cambi di GameState.luci non le toccano.
+var copione := false
 var ambiente: Environment
 
 var _tecnici: Node3D
@@ -86,6 +96,11 @@ func _prepara() -> void:
 	_prepara_quadri(ambienti)
 	_prepara_monitor(ambienti)
 	_prepara_emissioni(ambienti)
+	if not piano_061:
+		buio = LuciBuio.new()
+		buio.name = "Buio"
+		_tecnici.add_child(buio)
+		buio.costruisci(ambienti.get_node(^"SalaPompe") as Node3D)
 	if crea_gi:
 		for stanza in ambienti.get_children():
 			if stanza is Node3D and _aabb(stanza).size != Vector3.ZERO:
@@ -130,6 +145,14 @@ func _game_state() -> Node:
 
 ## Mette le luci in uno stato. Il FLASH resta acceso finché non arriva un altro stato.
 func imposta_stato(nuovo: Stato) -> void:
+	if buio:
+		stato = nuovo
+		if not copione:
+			imposta_fase([&"nave", &"festa", &"muore"][nuovo])
+		if nuovo == Stato.FLASH:
+			_flash_della_sala()
+		stato_cambiato.emit(stato)
+		return
 	if nuovo == Stato.FLASH:
 		_accendi_tutto()
 		return
@@ -165,6 +188,82 @@ func imposta_stato(nuovo: Stato) -> void:
 	ambiente.ambient_light_energy = ambiente_servizio if prima else ambiente_blackout
 	ambiente.volumetric_fog_density = 0.02 if prima else 0.03
 	stato_cambiato.emit(stato)
+
+
+## Le luci nuove, fase per fase: nave (ferma, prima della leva), festa, nero, lei, muore.
+## [param secondi]: in quanto ci si arriva.
+func imposta_fase(nuova: StringName, secondi := 0.0) -> void:
+	if buio == null:
+		return
+	fase = nuova
+	buio.fase(nuova, secondi)
+	var cuore := _tecnici.get(&"cuore") as CuorePompe
+	if cuore:
+		cuore.faro(nuova in [&"nave", &"festa"])
+		if nuova in [&"nero", &"lei", &"muore"]:
+			cuore.spegni()
+	var festa := nuova == &"festa"
+	var muore := nuova == &"muore"
+	for i in _neon.size():
+		var n := _neon[i]
+		if festa:
+			_energia_neon(n, LuciBuio.finale(colore_flash, 2.6), colore_flash, 1.0)
+			n.call(&"accendi", 0)
+			n.call(&"_applica", 1.0)
+		else:
+			n.call(&"spegni", false)
+		_vetro_neon(n, festa)
+	# le rosse a muro del modello: nella sala pompe solo il vetro e un alone (la luce la fanno quelle basse), altrove
+	# com'erano
+	for i in _emergenza.size():
+		var l := _emergenza[i]
+		l.visible = muore
+		l.light_energy = _energie_emergenza[i] * (0.3 if _in_sala(l) else 1.0)
+	for m in _vetri_emergenza:
+		m.emission_energy_multiplier = m.get_meta(&"piena", 14.0) if muore else 0.0
+	for q in _quadri:
+		q.visible = festa or nuova == &"nave"
+		q.light_energy = energia_quadri * (2.0 if festa else 0.5)
+	if _portello:
+		_portello.visible = nuova == &"nave"
+		_portello.light_energy = LuciBuio.finale(_portello.light_color, 1.6)
+	for l in _altre:
+		l.visible = festa or nuova == &"nave"
+	for e in _emissioni_servizio:
+		(e[0] as BaseMaterial3D).emission_energy_multiplier = e[1] * (1.0 if festa else (0.25 if nuova == &"nave" else 0.0))
+	_monitor(muore)
+	ambiente.ambient_light_energy = {&"nave": 0.07, &"festa": 0.22, &"muore": 0.03}.get(nuova, 0.0)
+	ambiente.volumetric_fog_density = {&"nave": 0.022, &"festa": 0.012, &"muore": 0.028}.get(nuova, 0.018)
+	_ricattura()
+	fase_cambiata.emit(nuova)
+
+
+func _in_sala(l: Node3D) -> bool:
+	return (_tecnici.get_node(^"Ambienti/SalaPompe") as Node3D).is_ancestor_of(l)
+
+
+## Le sonde dei riflessi sono UPDATE_ONCE: spostate di un millimetro si rifanno con le luci nuove.
+var _passo_sonde := 0.001
+
+
+func _ricattura() -> void:
+	_passo_sonde = -_passo_sonde
+	for s in _tecnici.find_children("*", "ReflectionProbe", true, false):
+		(s as ReflectionProbe).position.y += _passo_sonde
+	# e l'acqua della vasca, che si riflette addosso la stanza com'era (WaterEnvCapture): si rifà dopo che le luci si
+	# sono assestate
+	if _riflesso_t <= 0.0:
+		_riflesso_t = 0.7
+
+
+var _riflesso_t := 0.0
+
+
+func _rifai_riflesso() -> void:
+	for corpo in _tecnici.get_node(^"Acqua").find_children("*", "Node3D", true, false):
+		var c = corpo.get(&"_env_capture")
+		if c != null and is_instance_valid(c) and (corpo as Node3D).is_visible_in_tree():
+			c.call(&"capture", corpo)
 
 
 ## Un attimo in cui si accende tutto, poi [param poi]. Con GameState passa da lì (così
@@ -203,13 +302,17 @@ func _accendi_tutto() -> void:
 		(e[0] as BaseMaterial3D).emission_energy_multiplier = e[1]
 	_monitor(false)
 	ambiente.ambient_light_energy = ambiente_flash
+	_flash_della_sala()
+	stato_cambiato.emit(stato)
+
+
+func _flash_della_sala() -> void:
 	# La sala grande: se il ripiego LuciRisveglio è spento, il flash lo fa la LookSala.
 	var ripiego := get_tree().current_scene.find_child("LuciRisveglio", true, false) if get_tree().current_scene else null
 	if ripiego == null or not bool(ripiego.get(&"attivo")):
 		for s in get_tree().get_nodes_in_group(&"look_sala"):
 			if s.has_method(&"flash"):
 				s.call(&"flash", maxf(_flash_resta, durata_flash))
-	stato_cambiato.emit(stato)
 
 
 func _process(delta: float) -> void:
@@ -223,6 +326,10 @@ func _process(delta: float) -> void:
 				imposta_stato(_dopo_flash)
 	if _luce_monitor and _luce_monitor.visible:
 		_luce_monitor.light_energy = energia_monitor * randf_range(0.6, 1.0)
+	if _riflesso_t > 0.0:
+		_riflesso_t -= delta
+		if _riflesso_t <= 0.0 and _dentro:
+			_rifai_riflesso()
 	_aggiorna_zona()
 
 
