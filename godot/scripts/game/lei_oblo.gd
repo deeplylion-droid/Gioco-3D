@@ -234,6 +234,11 @@ func stacca() -> void:
 	var d := _durata("oblo_" + posa + "_stacca")
 	if _tw:
 		_tw.kill()
+	# (nella posa «occhio» la testa tira indietro e le ciocche nuove, che restano indietro, uscivano di 13 cm dal vetro:
+	# arretra tutta di 16 cm appena parte)
+	if posa == "occhio":
+		create_tween().tween_property(self, ^"global_position", global_position - global_basis.z * 0.16, 0.22) \
+				.set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 	_tw = create_tween()
 	_tw.tween_property(_luce, "light_energy", 0.0, d).set_ease(Tween.EASE_IN)
 	_tw.tween_callback(func():

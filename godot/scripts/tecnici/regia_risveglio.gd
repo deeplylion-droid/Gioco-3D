@@ -24,7 +24,7 @@ const ROSA := Color(1.0, 0.34, 0.66)
 const ROSA_LATTE := Color(0.34, 0.07, 0.19, 1.0)
 ## Strato di quello che fa ombra alla luce di lei: la mano, i muri attorno alla porta, il giocatore (non i tubi, non la
 ## ringhiera: ne farebbero una macchia).
-const OMBRA := 1 << 16
+const OMBRA := 1 << 7   # (il 16 è dello squalo)
 const E_SU := 21.0
 const E_RIMBALZO := 0.5
 const E_ACQUA := 1.7
