@@ -480,7 +480,12 @@ func _process(_d: float) -> void:
 	if cam == null or sala == null:
 		return
 	var c := cam.global_position
-	_s = float(sala.proietta_vicino(c, _s)[0])
+	# (dopo un salto, come la ripartenza da un checkpoint, il ramo vicino a prima non è quello giusto: si cerca su tutta la
+	# strada; senza, oltre il vetro si vedeva il cielo)
+	var pr := sala.proietta_vicino(c, _s)
+	if absf(float(pr[1])) > sala.muro + 2.5 or c.distance_to(sala.punto(float(pr[0]))) > 14.0:
+		pr = sala.proietta(c)
+	_s = float(pr[0])
 	var qui := false
 	if c.y < -21.0:
 		for v in SalaSottomarino.vetrate:
