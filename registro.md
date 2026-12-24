@@ -1043,3 +1043,9 @@ Alla ripartenza, nell'ordine:
   campana, uno per presa più un bracciolo) e 38 (sei leggi del corpo). Tutti e 28 i direttori hanno finito. FiumeAcqua.Corpo rinominato Massa (scontro col Corpo delle mani). Testa e84a8b2b.
   Anteprime viste: mare fuori dal tunnel (splendido, via la trama a puntini), gradi delle zone (pixel morti a zero). test_ti_cerca ha 2 controlli rossi (è lavoro in corso di jilly-mente).
   Promemoria a me alle 21:46 e 22:31 UTC per i due treni. Restano aperte per l'utente solo: prova con persone nuove, testo per Steam, voce dello spot.
+- 24 Dec 21:33 UTC: credito al 69% alle 21:24 (ritmo sceso a circa 0,2% al minuto). Unite: fiume (4 arrivi), regista (cerotti sulla mano vera), interfaccia C+D (pausa che si allaga, RIMANI),
+  jilly-corpo A (faccia nuova), meccaniche (acqua viva, lancia, mirino; conflitto in hud.gd risolto tenendo i due disegni). Testa 72eb53e6. chiavi.py ora unisce la CI passo per passo
+  (un'unione aveva storpiato un passo: corretto). test_menu ha 4 controlli rossi: 2 di interfaccia (Comandi dalla pausa), 2 di jilly-corpo (nomi dei materiali): avvisate.
+  tecnica: CI in parallelo funziona (12 lavori), secondo giro in corso, SHA verde in arrivo; dopo quella build.yml non si tocca più (tools/ci/elenco/*.toml, tests/squadre/<squadra>/).
+  Anteprime: traversata (l'immagine del gioco, mandata all'autore alle 21:26 con tunnel e faccia), finale «Tutti giù per terra» giocabile da capo a fondo (89 s), vasca dello show giocabile
+  (la lascio chiudere entro le 22:30, poi stop; esce con la 0.8.0).

@@ -115,11 +115,73 @@ def aggiunte(base, noi, loro):
     return r.stdout, []
 
 
+def senza_doppi(n, t):
+    """Dopo un'unione «tutte le aggiunte» una stessa voce può comparire due volte: resta la prima."""
+    if n == "catalogo.gd":
+        viste, out = set(), []
+        for r in t.split("\n"):
+            m = re.match(r'^\t&"([^"]+)"\s*:', r)
+            if m:
+                if r in viste: continue
+                viste.add(r)
+            out.append(r)
+        return "\n".join(out)
+    if n in ("build.yml", "prova_vulkan.yml"):
+        pezzi = re.split(r"(?m)^(?=      - (?:name|uses):)", t)
+        viste, out = {}, []
+        for q in pezzi:
+            m = re.match(r"      - name: (.*)", q)
+            if m:
+                if m.group(1) in viste:       # lo stesso passo in due versioni: resta quella coi comandi in più
+                    i = viste[m.group(1)]
+                    if len(q) > len(out[i]): out[i] = q
+                    continue
+                viste[m.group(1)] = len(out)
+            out.append(q)
+        return "".join(out)
+    return t
+
+
+def passi(base, noi, loro):
+    """La CI, passo per passo (il nome del passo è la chiave)."""
+    def leggi(t):
+        q = re.split(r"(?m)^(?=      - (?:name|uses):)", t)
+        out, visti = [], {}
+        for b in q[1:]:
+            k = b.split("\n", 1)[0].strip()
+            if k in visti: k += " #%d" % (visti[k.split(" #")[0]] + 1)
+            visti[k.split(" #")[0]] = visti.get(k.split(" #")[0], 0) + 1
+            out.append((k, b.rstrip("\n")))
+        return q[0], out
+    (tb, B), (tn, N), (tl, L) = leggi(base), leggi(noi), leggi(loro)
+    dB, dN, dL = dict(B), dict(N), dict(L)
+    dis, ordine, val = [], [k for k, _ in N], dict(N)
+    prec = None
+    for k, b in L:
+        if k not in dN and k not in dB:
+            ordine.insert(ordine.index(prec) + 1 if prec in ordine else len(ordine), k); val[k] = b
+        elif k in dN and b != dN[k] and b != dB.get(k):
+            if dN[k] == dB.get(k): val[k] = b
+            else:
+                nuove = [r for r in b.split("\n") if r.strip() and r not in dN[k].split("\n") and r not in dB.get(k, "").split("\n")]
+                if all(r.startswith("          ") for r in nuove) and "run: |" in dN[k]: val[k] = dN[k] + "\n" + "\n".join(nuove)
+                else: dis.append(k[:90])
+        prec = k
+    for k in dB:
+        if k not in dL and k in dN and dN[k] == dB[k]: ordine.remove(k)
+    testa = tl if tn == tb else tn
+    if tn != tb and tl != tb and tl != tn: dis.append("testa del file")
+    return testa + "\n".join(val[k] for k in ordine) + "\n", dis
+
+
 def unisci(percorso, base, noi, loro):
     """None se il file non è di quelli che so unire."""
     n = os.path.basename(percorso)
     if n in ("project.godot", "export_presets.cfg"): return ini(base, noi, loro)
     if n.endswith(".csv"): return csv(base, noi, loro)
-    if n in ("build.yml", "prova_vulkan.yml", "LEGGIMI.md", "LICENZE.md", "catalogo.gd"): return aggiunte(base, noi, loro)
+    if n in ("build.yml", "prova_vulkan.yml"): return passi(base, noi, loro)
+    if n in ("LEGGIMI.md", "LICENZE.md", "catalogo.gd"):
+        t, d = aggiunte(base, noi, loro)
+        return senza_doppi(n, t), d
     if n.endswith(".uid") or n.endswith(".import"): return noi, []
     return None
