@@ -106,6 +106,8 @@ func _run() -> void:
 	var hud: CanvasLayer = (load("res://scenes/ui/hud.tscn") as PackedScene).instantiate()
 	add_child(hud)
 	await _frames(2)
+	# (i messaggi a schermo ci sono con «Aiuti: tutti»; di suo adesso lo schermo è vuoto)
+	Preferenze.imposta(&"aiuti", 2)
 	hud.call(&"_on_collectible", &"polaroid", &"p16", 6, 7)
 	var msg := hud.get(&"_message") as Label
 	check(msg.text == "Polaroid: 5 su 16", "il HUD dice \"Polaroid: 5 su 16\", non il totale delle zone caricate (%s)" % msg.text)
