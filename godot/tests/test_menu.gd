@@ -43,15 +43,15 @@ func _run() -> void:
 		check(mod.scale.is_equal_approx(Vector3.ONE), "la statua ha la sua grandezza vera (4,5 m, nessuna scala)")
 		var mani := mod.find_child("Medusa_Mani", true, false) as MeshInstance3D
 		var mm := mani.get_surface_override_material(0) if mani else null
-		check(mm != null and mm.resource_name.trim_suffix("_bagnata") == "M_mani", "le mani nuove hanno il vinile della medusa")
+		check(mm != null and mm.resource_name.begins_with("M_mani"), "le mani nuove hanno il vinile della medusa")
 		var occhio := mod.find_child("Medusa_Occhio", true, false) as MeshInstance3D
 		var om := occhio.get_surface_override_material(0) as ShaderMaterial if occhio else null
 		check(om != null and om.shader.resource_path.ends_with("medusa_occhio.gdshader"), "l'occhio usa lo shader con la venatura")
 		var strappo := mod.find_child("Medusa_Strappo", true, false) as MeshInstance3D
-		# (col corpo vivo lo strappo ha il suo materiale: la tinta sta lì, MedusaStatue.PARTI_VIVE)
-		var sm := strappo.get_surface_override_material(0) if strappo else null
-		check(strappo != null and not strappo.visible and sm != null and sm.resource_name == "M_strappo",
-			"lo strappo della fauce è nascosto e ha il materiale del corpo vivo")
+		var sm := strappo.get_surface_override_material(0) as ShaderMaterial if strappo else null
+		check(medusa.vivo != null, "nel titolo ha il corpo vivo")
+		check(strappo != null and not strappo.visible and sm != null and sm.shader.resource_path.ends_with("medusa_bocca.gdshader"),
+				"lo strappo della fauce è nascosto e ha la tinta della pelle")
 	var piedistallo := menu.get_node_or_null("Statua/Piedistallo")
 	check(piedistallo != null and piedistallo.find_child("amb_piedistallo", true, false) is MeshInstance3D,
 		"c'è il piedistallo della sala")
@@ -290,10 +290,10 @@ func _run() -> void:
 	if b_comandi:
 		b_comandi.pressed.emit()
 		await _frames(3)
-		check(Game.find_child("Comandi", true, false) is SchermataComandi and not overlay.visible, "Comandi apre la schermata sopra la pausa")
+		check(not Game.find_children("*", "SchermataComandi", true, false).is_empty() and not overlay.visible, "Comandi apre la schermata sopra la pausa")
 		await _premi(&"ui_cancel")
 		await _frames(3)
-		check(Game.find_child("Comandi", true, false) == null, "Esc chiude i comandi")
+		check(Game.find_children("*", "SchermataComandi", true, false).is_empty(), "Esc chiude i comandi")
 		check(overlay.visible and get_tree().paused, "e si torna al menu di pausa")
 	if b_titolo:
 		b_titolo.pressed.emit()

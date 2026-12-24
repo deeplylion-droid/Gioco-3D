@@ -128,8 +128,8 @@ void fragment() {
 			// dietro il vetro c'è acqua: tutto è un terzo più grande e più vicino, e sulla linea del pelo le cose si
 			// spezzano (come un cucchiaio nel bicchiere). Si ingrandisce dal pelo in giù: niente di sopra finisce sotto.
 			float sotto = (surf - near_w.y) / distanza_vetro * PROJECTION_MATRIX[1][1] * 0.5;
-			base.x = 0.5 + (base.x - 0.5) / 1.333;
-			base.y -= max(sotto, 0.0) * (1.0 - 1.0 / 1.333);
+			base.x = 0.5 + (base.x - 0.5) / rifrazione_vetro;
+			base.y -= max(sotto, 0.0) * (1.0 - 1.0 / rifrazione_vetro);
 		}
 		vec2 uv = clamp(base + w * distortion, vec2(0.001), vec2(0.999));
 		float raw = textureLod(depth_tex, uv, 0.0).r;

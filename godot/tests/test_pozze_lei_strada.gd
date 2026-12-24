@@ -107,7 +107,7 @@ func _run() -> void:
 		if GameState.is_dying:
 			morto = true
 			break
-	check(morto and GameState.last_death_cause == &"medusa" and e.lei.prese == 1, "dopo la pausa esce vicino a lui e lo prende: si muore (%s)" % GameState.last_death_cause)
+	check(morto and GameState.last_death_cause == &"medusa_sotto" and e.lei.prese == 1, "dopo la pausa esce vicino a lui e lo prende: si muore (%s)" % GameState.last_death_cause)
 	if not morto:
 		return _fine()
 	# la scena della morte vera, poi la ripartenza (se non finisce da sola in 12 s, la si salta come col tasto)

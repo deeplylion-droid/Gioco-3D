@@ -95,6 +95,25 @@ func _run() -> void:
 		await get_tree().process_frame
 	check(scena.regia.fermo == 0.0 and is_equal_approx(scena.livello, MenuRegia.LIVELLO_BASSO), "coi comandi aperti non sale")
 
+	(menu.call(&"sottomenu") as Node).queue_free()
+	menu.set(&"_sottomenu", null)
+	await _frames(2)
+
+	print("Il vetro si rompe")
+	for fretta in [false, true]:
+		var p := PassaggioMenu.rompi(get_tree(), scena)
+		var fatto := [false]
+		p.finito.connect(func(): fatto[0] = true)
+		var n := 0
+		while not fatto[0] and n < 600:
+			if fretta and n == 20:
+				_manda(KEY_SPACE, true)
+				_manda(KEY_SPACE, false)
+			n += 1
+			await get_tree().process_frame
+		check(fatto[0] and (n < 75 if fretta else n > 120 and n < 200), "si affonda in %.1f s%s" % [n / 60.0, " con un tasto" if fretta else ""])
+		p.queue_free()
+
 	print("L'interruttore: messa_in_scena = false è il titolo di prima")
 	menu.queue_free()
 	await _frames(3)
