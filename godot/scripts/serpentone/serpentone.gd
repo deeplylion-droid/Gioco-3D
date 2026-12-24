@@ -85,6 +85,30 @@ static func risorse() -> Array:
 			"res://shaders/serpentone/tenda.gdshader", "res://shaders/serpentone/corsa_schermo.gdshader"]
 
 
+## Un materiale per ogni shader nuovo, per il riscaldamento (RiscaldamentoShader.materiali, da SalaTorre): a metà corsa
+## non si compila niente.
+static func materiali_campione() -> Array[Material]:
+	var out: Array[Material] = []
+	for n in ["vetroresina", "tenda", "acrilico", "mare_notte", "muro_pioggia", "fiancata", "alone_fondo", "vetro_lanterna", "pioggia_vuoto"]:
+		var m := ShaderMaterial.new()
+		m.shader = load("res://shaders/serpentone/%s.gdshader" % n)
+		m.set_shader_parameter(&"rumore", load(DIR + "rumore.jpg"))
+		out.append(m)
+	return out
+
+
+## Parte da un tratto (le partenze di prova di F9 e i test): il giocatore è già sdraiato nel tubo.
+func parti_da(p: Player, tubo: String, tratto: String) -> void:
+	for nome in tubi:
+		var d: Dictionary = tubi[nome]
+		if d["nome"] != tubo:
+			continue
+		for tr: Dictionary in d["dati"]["tratti"]:
+			if tr["nome"] == tratto:
+				entra(p, nome, float(d["inizio"]) + float(tr["s0"]) + 0.1, 9.0)
+				return
+
+
 ## I passi della costruzione (SalaInseguimento li mette nella sua coda, uno per fotogramma).
 func passi() -> Array:
 	var out: Array = [_leggi]
@@ -242,7 +266,7 @@ func materiale(tr: Dictionary, colori: Array) -> ShaderMaterial:
 ## La tenda di strisce di gomma a [param s] metri, nel pezzo [param k] del binario.
 func _tenda(b: BinarioTubo, s: float, k: int, dove: Node3D) -> MeshInstance3D:
 	var mi := MeshInstance3D.new()
-	mi.name = "Tenda"
+	mi.name = "Tenda_%s_%d" % [String(dove.name), dove.find_children("Tenda_*", "MeshInstance3D", false, false).size()]
 	mi.mesh = _mesh_tenda()
 	var m := ShaderMaterial.new()
 	m.shader = load("res://shaders/serpentone/tenda.gdshader")
@@ -284,6 +308,17 @@ static func _mesh_tenda() -> ArrayMesh:
 			for w in [q, q + 1, q + 2, q + 1, q + 3, q + 2]:
 				st.add_index(w)
 		base += (RIGHE + 1) * 2
+	# l'anello di ferro che le regge, incastrato nella parete del tubo (UV2.y = 0: non si piega)
+	const G := 40
+	for i in G:
+		for q: Array in [[i, 0.735], [i + 1, 0.735], [i + 1, 0.80], [i, 0.735], [i + 1, 0.80], [i, 0.80]]:
+			var a := TAU * float(q[0]) / G
+			st.set_uv(Vector2(float(q[0]) / G, 0.0))
+			st.set_uv2(Vector2(0, 0))
+			st.set_normal(Vector3.BACK)
+			st.add_vertex(Vector3(sin(a), -cos(a), 0.0) * float(q[1]))
+			st.add_index(base)
+			base += 1
 	_tenda_mesh = st.commit()
 	return _tenda_mesh
 
@@ -408,7 +443,7 @@ func _lei_luci() -> void:
 	viso.light_color = Color(1.0, 0.62, 0.78)
 	viso.light_energy = 0.0
 	viso.omni_range = 2.6
-	viso.light_cull_mask = STRATO_LEI
+	viso.light_cull_mask = STRATO_LEI  # strati: fuori scena
 	viso.light_volumetric_fog_energy = 0.0
 	viso.set_meta(&"risveglio_ignora", true)
 	viso.visible = false

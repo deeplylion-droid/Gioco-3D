@@ -40,9 +40,15 @@ func scatta() -> Image:
 	_monta()
 	for i in 3:
 		await get_tree().process_frame
+		if not is_inside_tree():
+			return null
 	_sv.render_target_update_mode = SubViewport.UPDATE_ONCE
 	await RenderingServer.frame_post_draw
+	if not is_inside_tree():
+		return null
 	await get_tree().process_frame
+	if not is_inside_tree():
+		return null
 	var carta := await _stampa()
 	_sv.queue_free()
 	_sv = null
@@ -304,6 +310,8 @@ func _stampa() -> Image:
 	sv.add_child(r)
 	for i in 2:
 		await get_tree().process_frame
+		if not is_inside_tree():
+			return null
 	await RenderingServer.frame_post_draw
 	var im := sv.get_texture().get_image()
 	sv.queue_free()

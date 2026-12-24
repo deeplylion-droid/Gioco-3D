@@ -46,8 +46,15 @@ func _ready() -> void:
 	rett.set_anchors_preset(Control.PRESET_FULL_RECT)
 	rett.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(rett)
-	visible = false
+	# (due fotogrammi accesa e trasparente, mentre la torre si prepara: la sua pipeline si compila lì)
 	set_process(false)
+	if DisplayServer.get_name() != "headless":
+		await get_tree().process_frame
+		if not is_inside_tree():
+			return
+		await get_tree().process_frame
+	if binario == null:
+		visible = false
 
 
 static func opzione(chiave: String, se_manca: Variant) -> Variant:

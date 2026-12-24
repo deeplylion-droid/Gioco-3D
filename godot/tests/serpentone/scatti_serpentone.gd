@@ -97,8 +97,8 @@ func _vai() -> void:
 			for mi in serp.ora["mesh"]:
 				mi.transparency = 0.0
 				mi.position = Vector3(0, -500, 0)
-			serp.luce.light_cull_mask = 0
-			serp.alone.light_cull_mask = 0
+			Strati.maschera_luce(serp.luce, 0)
+			Strati.maschera_luce(serp.alone, 0)
 			env.ambient_light_color = Color(1, 1, 1)
 			env.ambient_light_energy = 1.0
 			env.background_mode = Environment.BG_COLOR

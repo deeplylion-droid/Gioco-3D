@@ -377,12 +377,12 @@ func _baracchino() -> void:
 	var radice := Node3D.new()
 	radice.name = "Televisore"
 	add_child(radice)
-	var su := baracchino.position + Vector3.UP * (BaracchinoFoto.ALTO + 0.034)
+	var su := baracchino.position + Vector3.UP * (BaracchinoFoto.ALTO + 0.0355)
 	_arredo(radice, {"f": "pompe", "n": "MONITOR_CRT", "p": [su.x, -su.z, su.y], "ry": 239.0, "a": "base", "nrm": null, "s": 0.92})
 	# (il vetro del televisore, nelle coordinate della sala pompe: SCHERMO_CRT)
 	var gruppo := radice.get_child(0) as Node3D
 	var fuori := Vector3(-0.342, 0.0, -0.940)
-	var vetro := gruppo.global_transform * Transform3D(Basis(Vector3.UP.cross(fuori), Vector3.UP, fuori), Vector3(4.273, 1.048, 5.158) + fuori * 0.006)
+	var vetro := gruppo.global_transform * Transform3D(Basis(Vector3.UP.cross(fuori), Vector3.UP, fuori), Vector3(4.273, 1.048, 5.158) + fuori * 0.003)
 	baracchino.schermo(baracchino.global_transform.affine_inverse() * vetro, Vector2(0.285, 0.222))
 
 
@@ -1431,6 +1431,11 @@ func _physics_process(delta: float) -> void:
 		return
 	p.accovacciato_forzato = p.binario != null or in_tubo(p.global_position)
 	if serp:
+		if GameState.snapshot.has("serpentone") and serp.corsa and p.input_enabled:
+			# (una partenza di prova dentro i tubi: F9)
+			var da: Array = GameState.snapshot["serpentone"]
+			GameState.snapshot.erase("serpentone")
+			serp.parti_da(p, String(da[0]), String(da[1]))
 		serp.guarda_ingresso(p)
 		if p.binario:
 			_vasca = -1

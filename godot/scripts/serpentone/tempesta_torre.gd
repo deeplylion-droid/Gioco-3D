@@ -62,6 +62,16 @@ func _togli_soffitto() -> void:
 				m.set_surface_override_material(s, niente)
 
 
+static var _spento: StandardMaterial3D
+static func _vetro_spento() -> StandardMaterial3D:
+	if _spento == null:
+		_spento = StandardMaterial3D.new()
+		_spento.albedo_color = Color(0.05, 0.05, 0.055)
+		_spento.roughness = 0.15
+		_spento.metallic_specular = 0.7
+	return _spento
+
+
 ## Un punto della lanterna: tetto a due falde col colmo lungo z, testate inclinate. [param u], [param w] 0-1.
 func _p(u: float, w: float) -> Vector3:
 	var x := lerpf(X.x, X.y, u)
@@ -239,8 +249,8 @@ func _spegni_fari() -> void:
 				if n is Light3D:
 					(n as Light3D).visible = false
 				elif n is MeshInstance3D:
-					(n as MeshInstance3D).material_override = null
-					(n as MeshInstance3D).visible = false
+					# la lente spenta resta al suo posto
+					(n as MeshInstance3D).material_override = _vetro_spento()
 
 
 func _process(delta: float) -> void:

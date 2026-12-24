@@ -1,0 +1,44 @@
+# Torre e inseguimento: che cosa c'è adesso
+
+Tappe A–E di `docs/visione/reparti/torre_inseguimento.md` (interventi 1-8 e 11, e la foto ricordo). La F (torre con le vene, tre vasche) resta per la build delle zone nuove.
+
+## Che cosa vive il giocatore
+- **La torre.** Al posto del soffitto una lanterna di vetro col temporale dietro. La pioggia cade nel vuoto, bianca in alto e rosa in fondo; una
+  paperella scivola giù e dopo due secondi e mezzo fa *ciac*; scendendo, tre vetri cedono e gli passano accanto girando.
+- **La conta.** Lei si stacca dall'oblò, silenzio, dieci colpi sullo scafo: a ogni colpo si spegne un piano, dall'alto. Chi resta al decimo ha 3,5 s
+  di rosa nella vasca, poi viene preso.
+- **Il Serpentone.** 841 m di tubi, 84 s, 57 km/h. Lei vera nel tubo, distesa lungo la curva; il rosa arriva prima di lei; l'ombra accanto; l'anello di vetro
+  sul mare e l'occhio (una volta per partita, solo per chi guarda da quella parte); il cuscino che ti gira, tre affondi; la caduta di nove metri e lei
+  che scende con la campana aperta; la spirale; il buio; in fondo lei a braccia aperte.
+- **La presa** nei tubi non ricarica niente: rosa, nero, e dopo 1,35 s si sta già scivolando dall'ultimo tratto `riparte` della partitura.
+- **La foto.** Il flash alla fine dell'anello la scatta (un vero fotogramma 3D: sguardo, parete, acqua, lancia di quel secondo). In fondo al bacino il
+  baracchino la stampa; chi la guarda, abbassandola trova SB1. Resta in `user://foto_ricordo/` e in `FotoRicordo.ultima` per il riepilogo.
+
+## Come è fatto
+| Cosa | File |
+|---|---|
+| La partitura (una riga per tratto) | `godot/assets/ambiente/serpentone/partitura.json`; se cambia la forma: `godot/tools/serpentone_cuoci.gd` |
+| Binario, corda, velocità | `scripts/serpentone/binario_tubo.gd`, `corda_lei.gd`, `corsa.gd` |
+| Lei nel tubo, a braccia aperte, in posa | `strozza_tubo.gd` (posa calcolata, nessuna clip) |
+| La regia dei tubi | `serpentone.gd`, `anello_mare.gd`, `fondo_scivolo.gd`, `ombrello_lei.gd`, `saluto_grata.gd` |
+| La torre | `tempesta_torre.gd`, `conta_torre.gd` |
+| La foto | `foto_ricordo.gd`, `baracchino_foto.gd`, `tools/blender/corpo_foto.py` |
+| Prove | `tests/serpentone/` (tre test in CI, sei script di scatti) |
+
+## Come si torna indietro
+`SalaInseguimento.serpentone`, `SalaInseguimento.finale_abbraccio`, `Serpentone.lei_nei_tubi`, `Serpentone.spalle`, `SalaTorre.lanterna`, `SalaTorre.conta`: falso, e torna
+com'era. `Engine.set_meta(&"serpentone_spento", true)` riporta i tubi di prima (lo usano i test di prima).
+
+## Scelte approvate cambiate
+La scivolata fisica nelle condotte (22 ottobre), «lei nei tubi non entra» (19 ottobre), i tre colpi alla grata (22 ottobre), il soffitto chiuso della torre
+(7 novembre) e le sue luci (18 ottobre), la salita di lei nella vasca 3 (6 novembre).
+
+## Nausea ed epilessia
+«Oscillazione della camera» spenta: campo fisso, niente inclinazione, niente bordi allungati, niente colpi ai giunti, e il giro di spalle diventa un battito di nero.
+«Riduci i lampi»: flash e lampi a un quarto o un terzo, anelli dei tubi di un colore solo.
+
+## Per le altre squadre
+- **mani:** il corpo per ombra e foto è `corpo_foto.glb`, dal vostro stesso corpo CC0. Nei tubi l'ombra è ancora fatta di capsule (`Serpentone._corpo_ombra`).
+- **audio:** per ora suoni che c'erano già. Servono: giunti a due velocità, tenda di gomma, risucchio, vetro che cede, pioggia sul vetro, flash col condensatore, stampa.
+- **regista:** `Serpentone.preso(abbraccio)` e `ripartito(s)` per cerotti e aiuti.
+- **luce, atmosfera, apertura:** `mare_notte`, `muro_pioggia`, `fiancata`, `vetro_lanterna` in `shaders/serpentone/` possono diventare comuni.

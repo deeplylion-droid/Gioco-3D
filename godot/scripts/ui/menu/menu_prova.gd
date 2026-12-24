@@ -24,6 +24,10 @@ const PARTENZE := [
 	{"id": "sala_buio", "nome": "Sala al buio", "nota": "alla serranda, prima del giro della luce e della fossa"},
 	{"id": "torre", "nome": "Torre degli scivoli", "nota": "oltre il portone"},
 	{"id": "inseguimento", "nome": "Inseguimento", "nota": "le condotte, dal fondo della torre"},
+	{"id": "serpentone", "nome": "Serpentone", "nota": "lei ti insegue nel primo tubo"},
+	{"id": "anello", "nome": "Anello sul mare", "nota": "il tubo di vetro fuori dalla nave"},
+	{"id": "spalle", "nome": "Di spalle", "nota": "scivoli all'indietro, tre affondi, la caduta"},
+	{"id": "braccia", "nome": "Braccia aperte", "nota": "in fondo allo scivolo, al buio"},
 	{"id": "tunnel", "nome": "Tunnel sottomarino", "nota": "dopo SB1, all'ingresso del tunnel"},
 ]
 
