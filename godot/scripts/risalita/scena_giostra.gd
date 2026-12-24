@@ -52,7 +52,9 @@ func costruisci() -> void:
 	_libera_il_palco()
 	_metti()
 	visible = false
-	fiume.fermate.append({"id": StringName("scena_" + String(name)), "tratto": tratto, "s": s_ferma, "durata": durata, "giri": 0})
+	# (durata 0: la scena si vede passando, senza sosta. Il giro intero deve stare sotto i due minuti: tests/test_tempo_fiume.gd)
+	if durata > 0.0:
+		fiume.fermate.append({"id": StringName("scena_" + String(name)), "tratto": tratto, "s": s_ferma, "durata": durata, "giri": 0})
 	fiume.fermata.connect(func(id: StringName, inizio: bool) -> void:
 		if id == StringName("scena_" + String(name)):
 			ferma = inizio

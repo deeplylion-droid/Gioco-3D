@@ -757,8 +757,8 @@ def spogliatoi(M):
 
     # ---- panche
     statico.append(panca('panca_ovest', 4.45, 4.0, 4.85, 9.8, M))
-    statico.append(panca('panca_est', 9.15, 4.6 if KIT else 4.0, 9.55, 7.8 if KIT else 7.4, M, rotta=True))
-    L.col_scatola((4.45, 4.0, 0), (4.85, 9.8, 0.45)); L.col_scatola((9.15, 4.6 if KIT else 4.0, 0), (9.55, 7.8 if KIT else 7.4, 0.45))
+    statico.append(panca('panca_est', 9.15, 4.0, 9.55, 7.4, M, rotta=True))
+    L.col_scatola((4.45, 4.0, 0), (4.85, 9.8, 0.45)); L.col_scatola((9.15, 4.0, 0), (9.55, 7.4, 0.45))
     # cartello con i pittogrammi vicino all'ingresso
     statico.append(L.piano('cartello_regole_spogliatoi', (8.2, 10.990, 1.65) if KIT else (8.6, 3.012, 1.65), 0.45, 0.6, M['cartello_regole'], rot=(R(90), 0, R(180) if KIT else 0)))
     statico.append(L.tubo_percorso('tubi_spogliatoi', [(3.0, 10.75, 2.6), (11.0, 10.75, 2.6)], 0.07, M['ruggine']))

@@ -48,7 +48,7 @@ func _run() -> void:
 	m.global_position = Vector3(-12.5, 0.5 - 1.63, 4.6)
 	m.look_at(Vector3(-16.5, m.global_position.y, 11.0), Vector3.UP, true)
 	for n in m.find_children("*", "GeometryInstance3D", true, false):
-		(n as GeometryInstance3D).layers = 0
+		Strati.metti(n as GeometryInstance3D, 0)
 	var faro := LuceOcchio.new()
 	m.add_child(faro)
 	var rng := RandomNumberGenerator.new()

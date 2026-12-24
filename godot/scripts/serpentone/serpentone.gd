@@ -23,7 +23,7 @@ const FRA_TUBI := Vector3(420.0, 0.0, 0.0)
 const VISTA := 62.0
 const ROSA := Color(1.0, 0.24, 0.55)
 ## Lo strato delle mesh di lei che non fanno ombra nella sua luce (solo le mani la fanno).
-const STRATO_LEI := 1 << 13
+const STRATO_LEI := 1 << 9
 
 ## Falso: lei nei tubi non entra (come prima del 24 dicembre).
 @export var lei_nei_tubi := true
