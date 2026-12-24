@@ -9,8 +9,8 @@ extends Node3D
 const STRATO := 1 << 10
 const ANIM := &"inseguimento/sale_dall_acqua"
 const FERMA := &"inseguimento/incombe"
-## Quanto è forte nello specchio. Fresnel a 48 gradi riflette il 3%: senza una spinta non la vede nessuno.
-const FORZA := 4.0
+## Quanto si vedono i suoi colori nello specchio. Uno specchio vero ne darebbe il 3%: non la vedrebbe nessuno.
+const FORZA := 0.22
 const DISTANZA := 9.0
 ## Nel riflesso resta più bassa di quella vera (m): il viso finisce dove guarda chi sta sul bordo, non fuori quadro.
 const ABBASSA := 3.0

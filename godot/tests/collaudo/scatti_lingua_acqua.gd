@@ -105,6 +105,11 @@ func _run() -> void:
 			await RenderingServer.frame_post_draw
 			var f := _out.path_join("%s_%s_%s.jpg" % [nome, q, preset])
 			get_viewport().get_texture().get_image().save_jpg(f, 0.92)
+			var dd := WaterManager.lingua.doppio
+			if dd and dd.in_corso:
+				dd.viewport.get_texture().get_image().save_png(f.get_basename() + "_specchio.png")
+				print("doppio %s copia %s visibile %s camera %s" % [_acqua.material.get_shader_parameter(&"doppio"),
+						dd._copia.global_position, dd._copia.is_visible_in_tree(), dd.camera.global_position])
 			print("salvato ", f, " a %d ms" % Time.get_ticks_msec())
 	print("memoria massima del processo %d MB" % (OS.get_static_memory_peak_usage() / 1048576))
 	# (di netto: col renderer software la chiusura normale a volte resta appesa)
