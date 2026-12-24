@@ -90,7 +90,8 @@ func _guscio() -> void:
 	var s := MeshInstance3D.new()
 	s.name = "VoltaStelle"
 	var b := BoxMesh.new()
-	b.size = Vector3(X1 - X0 + 0.1, 0.12, Z1 - Z0 + 0.3)
+	# (finisce dentro lo spessore dei due muri della Galleria, senza entrare nel cemento del capannone)
+	b.size = Vector3(X1 - X0 - 0.02, 0.12, Z1 - Z0 + 0.3)
 	s.mesh = b
 	s.material_override = _mat_volta
 	s.position = Vector3(cx, ALTO + 0.06, cz)
@@ -130,7 +131,7 @@ func _letti() -> void:
 				_mat_letti.append(m)
 		var s := testa(i, visi, _mat_letti)
 		# il cuscino sta verso la testa del letto (-Z del modello), a 40 cm da terra
-		s.transform = Transform3D(Basis(Vector3.RIGHT, 0.10) * Basis(Vector3.UP, 0.12 * sin(i * 1.7)), Vector3(0.0, 0.395, -0.40))
+		s.transform = Transform3D(Basis(Vector3.RIGHT, 0.10) * Basis(Vector3.UP, 0.12 * sin(i * 1.7)), Vector3(0.0, 0.419 if CHI[i] == &"turchese" else 0.41, -0.40))
 		l.add_child(s)
 		secchielli.append(s)
 

@@ -146,11 +146,11 @@ func _servo(dir: String) -> void:
 
 
 func _nomi_extra() -> Dictionary:
-	return {"festa": _scena.bind("Festa", 4.0, 0), "festa_sei": _scena.bind("Festa", 13.6, 0), "festa_giro2": _scena.bind("Festa", 2.0, 2), "colazione": _scena.bind("Colazione", 9.0, 0),
-		"bagnetto": _scena.bind("Bagnetto", 7.0, 0), "bagnetto_telo": _scena.bind("Bagnetto", 11.4, 0),
+	return {"festa": _scena.bind("Festa", 4.0, 0), "festa_sei": _scena.bind("Festa", 13.6, 0), "festa_giro2": _scena.bind("Festa", 2.0, 2), "colazione": _scena.bind("Colazione", 2.5, 0), "colazione_teste": _scena.bind("Colazione", 4.6, 0),
+		"bagnetto": _scena.bind("Bagnetto", 3.0, 0), "bagnetto_telo": _scena.bind("Bagnetto", 5.4, 0),
 		"nanna_entra": _galleria.bind(9.0, 6.0, 0.0), "nanna_letti": _galleria.bind(16.0, -52.0, -4.0), "nanna_ritorno": _galleria.bind(41.0, -58.0, -5.0),
-		"nanna_specchio": _nanna.bind(3.0), "nanna_arriva": _nanna.bind(7.6), "nanna_mano": _nanna.bind(12.0), "nanna_colpetti": _nanna.bind(15.4),
-		"nanna_telo": _nanna.bind(17.6), "nanna_presa": _nanna.bind(-1.0)}
+		"nanna_specchio": _nanna.bind(1.2), "nanna_arriva": _nanna.bind(4.3), "nanna_mano": _nanna.bind(6.8), "nanna_colpetti": _nanna.bind(9.0),
+		"nanna_telo": _nanna.bind(10.9), "nanna_presa": _nanna.bind(-1.0)}
 
 
 ## Un teatrino [param quando] s dopo che si è acceso, al giro [param giro], dalla fermata, guardandolo.
@@ -162,7 +162,9 @@ func _scena(nome: String, quale: String, quando: float, giro: int) -> void:
 	_fl.set_physics_process(false)
 	sc.set_physics_process(false)
 	_fl.tratto = _fl.get_node(NodePath(sc.tratto))
-	_fl.s = sc.s_ferma
+	# (le scene senza sosta si guardano da dove si è davvero in quel momento, passando a 2,3 m/s)
+	var passa := sc.durata <= 0.0
+	_fl.s = sc.s_da + 0.01 if passa else sc.s_ferma
 	_fl._giro = 0.0
 	_fl.giri = giro
 	_p._seduta_t = 10.0
@@ -174,7 +176,9 @@ func _scena(nome: String, quale: String, quando: float, giro: int) -> void:
 		tw.custom_step(5.0)
 	var dt := 1.0 / 30.0
 	for i in int(quando / dt):
-		if i == int(3.6 / dt) and giro == 0:
+		if passa:
+			_fl.s += 2.3 * dt
+		if i == int(3.6 / dt) and giro == 0 and not passa:
 			sc.ferma = true
 			sc.t_ferma = 0.0
 		sc._physics_process(dt)
@@ -217,7 +221,7 @@ func _nanna(nome: String, quando: float, guarda := Vector2(-14.0, 30.0)) -> void
 	nn._forma(0.0, 0.0)
 	nn._su_fermata(&"ninna", true)
 	var dt := 1.0 / 30.0
-	for i in int((quando if quando > 0.0 else 12.0) / dt):
+	for i in int((quando if quando > 0.0 else 7.0) / dt):
 		_passo_nanna(nn, dt, guarda)
 	if quando < 0.0:
 		nn._vai(NinnaNanna.Fase.PRESA)
@@ -241,7 +245,7 @@ func _passo_nanna(nn: NinnaNanna, dt: float, guarda: Vector2) -> void:
 		_fl._indietro = move_toward(_fl._indietro, 0.22, dt * 0.2)
 	_p._process(dt)
 	var d := _fl.tratto.direzione(_fl.s)
-	var k := clampf((nn.t - 5.0) / 1.7, 0.0, 1.0)
+	var k := clampf((nn.t - 2.2) / 1.7, 0.0, 1.0)
 	_p.set_look(atan2(-d.x, -d.z) + deg_to_rad(guarda.x), deg_to_rad(lerpf(-2.0, guarda.y, k)))
 	_fl._porta_giocatore()
 	_p.reset_physics_interpolation()
