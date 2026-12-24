@@ -119,6 +119,8 @@ static func _base(su: Vector3, rot: float) -> Basis:
 
 ## I decal del pezzo campione: corridoio, zona del tornello e stanzino (posizioni scelte a mano).
 static func metti_decal(radice: Node3D) -> void:
+	# il primo pastello bianco: accanto al vetro del gabbiotto, dove per forza si spara al pulsante del tornello
+	PastelloBianco.metti(radice, &"mano_per_mano", Vector3(10.6, 0.82, -14.5), Vector3(-1, 0, 0))
 	if Superfici.NUOVE:
 		return   # ruggine, colature e macchie stanno nella memoria della zona, con la loro causa
 	ruggine_contate = 0

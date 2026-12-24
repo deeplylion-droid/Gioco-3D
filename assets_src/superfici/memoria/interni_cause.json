@@ -32,19 +32,11 @@
 ]
 },
 {
-"nome": "luce_emergenza_05",
+"nome": "luce_emergenza_04",
 "p": [
-22.0,
-2.4,
--1.3
-]
-},
-{
-"nome": "luce_emergenza_06",
-"p": [
-0.0,
-2.35,
--1.3
+17.5,
+2.48,
+-0.01
 ]
 },
 {
@@ -61,6 +53,14 @@
 17.5,
 2.11,
 -2.6
+]
+},
+{
+"nome": "sprinkler_corridoio_3",
+"p": [
+8.6,
+2.24,
+-2.12
 ]
 },
 {
@@ -136,6 +136,14 @@
 ]
 },
 {
+"nome": "luce_emergenza_spogliatoi_01",
+"p": [
+6.8,
+2.45,
+-3.0
+]
+},
+{
 "nome": "luce_emergenza_spogliatoi_02",
 "p": [
 3.0,
@@ -160,19 +168,19 @@
 ]
 },
 {
-"nome": "luce_emergenza_spogliatoi_06",
+"nome": "luce_emergenza_spogliatoi_05",
 "p": [
-13.2,
-2.3,
--16.0
+9.7,
+2.5,
+-11.2
 ]
 },
 {
-"nome": "sprinkler_lavapiedi_2",
+"nome": "sprinkler_lavapiedi_1",
 "p": [
 10.4,
 2.44,
--16.8
+-12.0
 ]
 },
 {
@@ -184,19 +192,19 @@
 ]
 },
 {
-"nome": "sprinkler_stanzino_1",
+"nome": "luce_emergenza_stanzino_01",
 "p": [
-11.9,
-2.19,
--6.45
+11.2,
+2.3,
+-9.6
 ]
 },
 {
-"nome": "sprinkler_stanzino_2",
+"nome": "luce_emergenza_stanzino_02",
 "p": [
-14.4,
-2.19,
--6.45
+15.2,
+2.3,
+-7.6
 ]
 }
 ]

@@ -14,6 +14,8 @@ static var NUOVE := true
 const CARTELLA := "res://addons/superfici/strati/"
 const MURO := preload("res://addons/superfici/superficie.gdshader")
 const MAZZO := preload("res://addons/superfici/superficie_mattonelle.gdshader")
+## Con l'acqua dell'addon (caustiche, riva, pozzanghere): solo dove ci sono vasche, chiave "vasca": true.
+const VASCA := "res://addons/superfici/superficie_vasca.gdshader"
 
 ## L'ordine e' quello di assets_src/superfici/genera_biblioteca.py.
 const STRATI: Array[String] = ["vernice", "ruggine", "antiruggine", "cemento", "intonaco", "malta", "zinco", "ottone",
@@ -106,6 +108,9 @@ static func materiale(nome: String, zona := "", extra := {}) -> ShaderMaterial:
 	var m := ShaderMaterial.new()
 	m.resource_name = nome
 	m.shader = MAZZO if ric.has("per_lato") else MURO
+	if ric.get("vasca", false):
+		m.shader = load(VASCA)
+		m.set_shader_parameter(&"mazzo", ric.has("per_lato"))
 	_biblioteca()
 	m.set_shader_parameter(&"bib_a", _bib_a)
 	m.set_shader_parameter(&"bib_b", _bib_b)
@@ -119,7 +124,7 @@ static func materiale(nome: String, zona := "", extra := {}) -> ShaderMaterial:
 		m.set_shader_parameter(&"strato_ferro", STRATI.find("malta"))
 		m.set_shader_parameter(&"tinta_ferro", Color(0.27, 0.25, 0.22))
 	for k in ric:
-		if not k in ["strato", "sotto", "passo"]:
+		if not k in ["strato", "sotto", "passo", "vasca"]:
 			m.set_shader_parameter(k, ric[k])
 	for z in _madri(zona):
 		for k in _zone.get(z, {}):
@@ -300,6 +305,12 @@ static func _quattro(q: Array) -> Vector4:
 ## Carica la biblioteca (56 MB in memoria video, una volta sola): chiamala durante un caricamento per non farlo al primo muro.
 static func precarica() -> void:
 	_biblioteca()
+
+
+## Una maschera della biblioteca: rumore, colature, fili.
+static func maschera(nome: StringName) -> Texture2D:
+	_biblioteca()
+	return _maschere[nome]
 
 
 static func _biblioteca() -> void:

@@ -39,4 +39,5 @@ static func vesti(scena: Node) -> void:
 					nudi[nome] = Superfici.nudo(nome)
 				nuova.surface_set_material(s, nudi[nome])
 			nuova.surface_set_name(s, am.surface_get_name(s))
+		nuova.shadow_mesh = am.shadow_mesh   # le ombre restano sulla mesh piccola
 		mi.mesh = nuova

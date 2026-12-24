@@ -28,6 +28,10 @@ func _run() -> void:
 	for i in 6:
 		await get_tree().process_frame
 	get_tree().call_group(&"hud", &"hide")
+	for n in get_tree().current_scene.find_children("*", "Node3D", true, false):   # neon fermi: stesse luci in tutti gli scatti
+		if n.get_script() and n.get_script().get_global_name() == &"Neon":
+			n.process_mode = Node.PROCESS_MODE_DISABLED
+			n.call(&"_applica", 0.0 if n.modalita in [Neon.Modalita.SPENTO, Neon.Modalita.MORENTE] else 1.0)
 	for c in get_tree().root.find_children("*", "CanvasLayer", true, false):
 		(c as CanvasLayer).visible = c.name.begins_with("Post") or "post" in String(c.name).to_lower()
 	var cam := Camera3D.new()
@@ -37,6 +41,12 @@ func _run() -> void:
 	var pl := GameState.player as Node3D
 	if pl:
 		pl.visible = false
+	if o.has("bagna"):       # nome del disegno:viva(0/1): bagna un pastello bianco prima degli scatti
+		for p in get_tree().get_nodes_in_group(&"pastello_bianco"):
+			if String(p.disegno) == String(o["bagna"]).get_slice(":", 0):
+				for y in [0.3, 0.0, -0.25]:
+					for x in [-0.45, -0.15, 0.2, 0.5]:
+						p.bagna(p.to_global(Vector3(x, y, 0)), String(o["bagna"]).ends_with(":1"))
 	for v in String(o["viste"]).split(";"):
 		var p := v.split(":")
 		cam.look_at_from_position(_v(p[1]), _v(p[2]))

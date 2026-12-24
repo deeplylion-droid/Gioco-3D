@@ -311,7 +311,7 @@ void sup_mazzo(inout Sup s, float carte, vec3 fuga_col, float mezza, float pende
 void sup_mare(inout Sup s) {
 	float dove = s.mem.g * forza_ferro * (0.60 + 0.30 * s.solco + 0.25 * smoothstep(0.20, 0.0, s.dc));
 	// (da lontano lo spigolo consumato sta sotto un pixel: si spegne invece di sfarfallare)
-	float w = usura * (0.25 + 1.5 * max(s.mem.b, s.mem.g) + 0.9 * smoothstep(0.35, 0.65, s.n1));
+	float w = usura * (1.5 * max(s.mem.b, s.mem.g) + 1.3 * smoothstep(0.48, 0.66, s.n1)) + 1e-5;
 	dove = max(dove, 0.95 * (1.0 - smoothstep(0.0, w, s.dv + (s.n2 - 0.5) * w * 1.3)) * (1.0 - smoothstep(w * 0.35, w * 1.2, s.px)));
 	if (dove > 0.02) {
 		float q = s.n1 * 0.55 + s.n2 * 0.30 + s.h * 0.25;

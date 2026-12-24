@@ -76,7 +76,8 @@ for s in S + [dict(nome=x['nome'], p=x['p'], tipo=None, **{'d': x}) for x in J.g
     p = p0 + np.c_[R.normal(0, d['largo'], n), R.uniform(-.05, .05, n), R.normal(0, d['largo'], n)]
     vita = R.exponential(1.3 * d['forza'] + .45, n)
     dm, im = Km.query(p, distance_upper_bound=0.42)
-    su = np.isfinite(dm)                                  # chi trova un muro ci cola, gli altri gocciolano per terra
+    su = np.isfinite(dm)
+    su[su] = pm[im[su], 1] <= p0[1] + .05                  # l'acqua non sale. Chi trova un muro ci cola, gli altri gocciolano per terra
     q, nn = p[su].copy(), nmm[im[su]]
     q = pm[im[su]].copy()
     vita, vx = vita[su], np.zeros(su.sum())
