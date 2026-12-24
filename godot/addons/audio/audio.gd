@@ -32,7 +32,7 @@ const Stanze := preload("res://addons/audio/stanze.gd")
 const RespiroNave := preload("res://addons/audio/respiro_nave.gd")
 const Nascosta := preload("res://addons/audio/nascosta.gd")
 const VoceAcqua := preload("res://addons/audio/voce_acqua.gd")
-const Corpo := preload("res://addons/audio/corpo.gd")
+const CorpoSuono := preload("res://addons/audio/corpo.gd")
 const Copione := preload("res://addons/audio/copione.gd")
 const Spartito := preload("res://addons/audio/spartito.gd")
 
@@ -306,7 +306,7 @@ var stanze: Stanze
 var respiro: RespiroNave
 var nascosta: Nascosta
 var acqua: VoceAcqua
-var corpo: Corpo
+var corpo: CorpoSuono
 var copioni: Copione
 var ascolto: StringName = &"cuffie"
 var colpi_attenuati := false
@@ -327,7 +327,7 @@ func _ready() -> void:
 		respiro = RespiroNave.new()
 		nascosta = Nascosta.new()
 		acqua = VoceAcqua.new()
-		corpo = Corpo.new()
+		corpo = CorpoSuono.new()
 		copioni = Copione.new()
 		for n: Array in [[missaggio, "Missaggio"], [stanze, "Stanze"], [respiro, "Respiro"], [nascosta, "Nascosta"],
 				[acqua, "Acqua"], [corpo, "Corpo"], [copioni, "Copione"]]:
