@@ -49,7 +49,7 @@ settimo letto nei camerini, il posto vuoto in platea, il cerchio aperto del fina
 10. **La grammatica del pericolo non cambia mai:** la luce arriva, il canto, il canto muore, mezzo secondo di silenzio vero, esce. Avviso di 3,5 s
     mai accorciato. Il rosa non mente mai.
 11. **Le due ombre**, in crescendo: sala pompe (ti imita), teatro (ti accarezza), vasca (l'aspetti e non arriva).
-12. **Un solo rollio e una sola tempesta** per lampade, acqua, porte, gemiti, lampi: `NaveViva`.
+12. **Un solo rollio e una sola tempesta** per lampade, acqua, porte, gemiti, lampi: l'autoload `Nave` (squadra atmosfera; nei primi messaggi l'ho chiamato NaveViva, è la stessa cosa).
 13. **Lingua dei colori** (`scripts/luce/colori_luce.gd`): rosso la nave che muore, azzurro la tempesta, rosa lei, turchese il cubo, giallo caldo
     riparo (tradisce una volta sola, alla Festa del fiume), verde fosforo la via giusta, arancione tu.
 
@@ -60,6 +60,10 @@ settimo letto nei camerini, il posto vuoto in platea, il cerchio aperto del fina
 18. **La fauce si vede tre volte:** intera alla prima presa che uccide (è il jumpscare approvato, e deve far saltare), tre decimi nella «Visita»,
     intera nel tunnel. Tutte le altre prese dicono l'errore (jilly-mente, 5) e fanno paura con la tenerezza.
 19. **La camera non rolla con la nave**, non trema: colpi con un verso, mai ronzii. La paura sta nelle mani, nel suono, in quello che manca.
+
+20. **L'unisono è la nave, lo sfasamento è lei.** Tutto pende insieme; quando una cosa sola va fuori tempo, è lei. La tempesta è il suo umore.
+21. **Il mare trattiene il fiato** una volta sola, nella sala al buio: pioggia ferma a mezz'aria, gocce che si accendono del suo rosa. E nel finale la
+    tempesta smette di colpo, perché lei è contenta.
 
 ## Quanto, e quando
 - **Il valore predefinito è il silenzio.** Ogni zona ha una scena madre, una cartolina, un riposo. Se una zona ha tre scene madri, due si tolgono.
