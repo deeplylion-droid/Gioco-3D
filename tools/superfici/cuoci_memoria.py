@@ -40,7 +40,7 @@ def campiona(T, passo):
     return p, n[i], i
 
 
-V = J['passo']
+V = np.broadcast_to(np.array(J['passo'], float), 3).copy()      # un numero, o [x, y, z]
 pt, nm, _ = campiona(T, 0.03)
 MIN = np.floor((T.min((0, 1)) - 0.25) / V) * V
 DIM = np.ceil((T.max((0, 1)) + 0.25 - MIN) / V).astype(int)
@@ -133,24 +133,24 @@ if len(P):
 # ---------------------------------------------------------------- le mani dei bambini
 vol[..., 2] = 0
 QM = J.get('mani_quota', .85)
-cont = np.zeros(vol.shape[:3])
-vicini = pm[(pm[:, 1] > QM - .45) & (pm[:, 1] < QM + .55)]
-nv = nmm[(pm[:, 1] > QM - .45) & (pm[:, 1] < QM + .55)]
+vicini, nv = pm, nmm
 forza = np.zeros(len(vicini))
 stip = np.array(J.get('stipiti', [])).reshape(-1, 2)
-for linea in J.get('mani', []):
-    L = np.array(linea, float)
-    for a, c in zip(L[:-1], L[1:]):
+# ogni linea: punti [x, z] a mani_quota dal pavimento 0, oppure [x, z, y] con la quota della mano scritta punto per punto
+for linea in J.get('mani', []) + J.get('mani_alte', []):
+    L = np.array([(q + [QM])[:3] for q in linea], float)
+    alta = 2.0 if linea in J.get('mani_alte', []) else 1.0        # quella alta e' larga il doppio
+    for a3, c3 in zip(L[:-1], L[1:]):
+        a, c = a3[:2], c3[:2]
         ab = c - a
         t = np.clip(((vicini[:, [0, 2]] - a) @ ab) / (ab @ ab + 1e-9), 0, 1)
         d = np.linalg.norm(vicini[:, [0, 2]] - (a + t[:, None] * ab), axis=1)
-        largo = np.full(len(vicini), .085)
+        largo = np.full(len(vicini), .085 * alta)
         if len(stip):
             ds = np.min([np.hypot(*(vicini[:, [0, 2]] - s).T) for s in stip], axis=0)
             largo += .09 * np.exp(-(ds / .35) ** 2)        # sugli stipiti la mano si ferma e si allarga
-        quota = QM + .03 * np.sin(vicini[:, 0] * .9 + vicini[:, 2] * 1.1)
+        quota = a3[2] + (c3[2] - a3[2]) * t + .03 * np.sin(vicini[:, 0] * .9 + vicini[:, 2] * 1.1)
         forza = np.maximum(forza, np.exp(-((vicini[:, 1] - quota) / largo) ** 2) * (d < .22))
-conta = np.zeros(vol.shape[:3])
 versa(vicini + nv * .03, forza, 2)
 m1 = vol[..., 2].copy(); vol[..., 2] = 0
 versa(vicini + nv * .03, np.ones(len(vicini)), 2)
@@ -172,7 +172,7 @@ for a in range(-1, 2):
             q = np.where(ok, ident[tuple(np.clip(j, 0, DIM - 1).T)], -1)
             k = q >= 0
             I.append(np.where(k)[0]); K.append(q[k])
-            W.append(V * np.sqrt(a * a + bb * bb + c * c) * costo[tuple(cel[k].T)])
+            W.append(np.linalg.norm(np.array([a, bb, c]) * V) * costo[tuple(cel[k].T)])
 G = coo_matrix((np.concatenate(W), (np.concatenate(I), np.concatenate(K))), shape=(len(cel),) * 2).tocsr()
 Kc = cKDTree(MIN + (cel + .5) * V)
 da = np.unique(Kc.query(np.array(J['lei_da'], float))[1])
@@ -214,7 +214,7 @@ script = ExtResource("1")
 fette = ExtResource("2")
 dimensioni = Vector3i({d[0]}, {d[1]}, {d[2]})
 minimo = Vector3({m[0]:.3f}, {m[1]:.3f}, {m[2]:.3f})
-misura = Vector3({d[0] * V:.3f}, {d[1] * V:.3f}, {d[2] * V:.3f})
+misura = Vector3({d[0] * V[0]:.3f}, {d[1] * V[1]:.3f}, {d[2] * V[2]:.3f})
 ''')
     imp = f'{RAD}/godot/addons/superfici/memorie/{n}.png.import'
     if not os.path.exists(imp):

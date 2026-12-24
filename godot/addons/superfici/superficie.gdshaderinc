@@ -57,8 +57,8 @@ uniform float poroso = 0.35;
 group_uniforms memoria;
 /** volume della zona: r acqua, g ferro, b mani dei bambini, a tempo d'arrivo di lei */
 uniform sampler3D memoria : hint_default_black, filter_linear, repeat_disable;
-uniform vec3 mem_min = vec3(0.0);
-uniform vec3 mem_misura = vec3(1.0);
+/** dal mondo al volume (0..1): le zone possono essere girate */
+uniform mat4 mem_da_mondo = mat4(1.0);
 /** la riga del mare: quattro quote nel mondo (m), la prima e' quella viva, le altre righe vecchie; -1000 = niente */
 uniform vec4 marea = vec4(-1000.0);
 /** salita della riga (m per m) lungo x e z: la nave era storta quando si allago' */
@@ -154,7 +154,7 @@ Sup sup_nuova(vec3 p, vec3 ng, vec2 uv, vec4 bordi, vec3 vista, vec3 nv, mat4 da
 	s.dist = length(vista);
 	s.vert = 1.0 - smoothstep(0.55, 0.75, abs(ng.y));
 	s.alt = sup_altezza(p.y);
-	s.mem = texture(memoria, (p + ng * 0.03 - mem_min) / mem_misura);
+	s.mem = texture(memoria, (mem_da_mondo * vec4(p + ng * 0.03, 1.0)).xyz);
 	s.n1 = texture(rumore, uv * 0.62 + 0.17).r;
 	s.n2 = texture(rumore, uv * 2.9 + 0.53).r;
 	s.macro = texture(rumore, uv * 0.11 + 0.4).r;

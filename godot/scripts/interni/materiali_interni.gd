@@ -32,8 +32,9 @@ static func applica(radice: Node) -> int:
 		# la pelle della nave (addons/superfici): una zona per volume di memoria
 		for stanza in radice.get_children():
 			var zona := "interni/corridoio" if stanza.name == &"Corridoio" else "interni/spogliatoi"
-			Superfici.memoria_di(zona, (radice as Node3D).global_position)
+			Superfici.memoria_di(zona, (radice as Node3D).global_transform)
 			n += Superfici.applica(stanza, zona)
+			n += Superfici.converti(stanza, zona)
 		return n
 	for mi in radice.find_children("*", "MeshInstance3D", true, false):
 		var m3 := mi as MeshInstance3D

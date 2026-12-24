@@ -11,6 +11,8 @@ func _ready() -> void:
 	_ricette()
 	_zone()
 	_spigoli()
+	_oggetti()
+	_cresce()
 	print("SUPERFICI: ", "TUTTO BENE" if _errori == 0 else "%d ERRORI" % _errori)
 	get_tree().quit(1 if _errori else 0)
 
@@ -63,6 +65,11 @@ func _zone() -> void:
 	for m in [prima, dopo]:
 		_v(m.get_shader_parameter("marea") == Vector4(1.0, 0.5, -1000, -1000), "la marea arriva a chi c'era e a chi nasce dopo")
 	_v(Superfici.materiale("cemento", "a").get_shader_parameter("marea") == null, "la marea resta nella sua zona")
+	# una zona girata di un quarto e spostata: l'angolo della scatola va a 0, quello opposto a 1
+	var dove := Transform3D(Basis(Vector3.UP, PI / 2.0), Vector3(5, -9, 2))
+	Superfici.memoria("z", null, AABB(Vector3(1, 0, 2), Vector3(4, 3, 8)), dove)
+	var xf: Transform3D = dopo.get_shader_parameter("mem_da_mondo")
+	_v((xf * (dove * Vector3(1, 0, 2))).length() < 0.001 and (xf * (dove * Vector3(5, 3, 10)) - Vector3.ONE).length() < 0.001, "memoria di una zona girata")
 	var mi := MeshInstance3D.new()
 	mi.mesh = Superfici.scatola(Vector3.ONE)
 	add_child(mi)
@@ -82,3 +89,45 @@ func _spigoli() -> void:
 			_v(c[i + j] >= 0.0, "una scatola non ha angoli rientranti")
 			piani_ += int(c[i + j] == 9.0)
 	_v(piani_ == 36, "la diagonale di ogni faccia e' in piano (%d)" % piani_)
+
+
+func _oggetti() -> void:
+	var r := Node3D.new()
+	add_child(r)
+	for nome in ["hq_panca", "hq_testa_mascotte", "meshy_radio", "vetro"]:
+		var mi := MeshInstance3D.new()
+		var b := BoxMesh.new()
+		var m := StandardMaterial3D.new()
+		m.resource_name = nome
+		b.material = m
+		mi.mesh = b
+		r.add_child(mi)
+	_v(Superfici.converti(r, "ogg") == 2, "converti: la panca e la radio si', la mascotte e il vetro no")
+	var o := (r.get_child(0) as MeshInstance3D).get_active_material(0) as ShaderMaterial
+	Superfici.marea("ogg", [0.7])
+	_v(o.get_shader_parameter("marea").x == 0.7, "la riga del mare arriva anche agli oggetti")
+	var tolti := Superfici.per_cottura(r)
+	_v((r.get_child(0) as MeshInstance3D).get_active_material(0) is StandardMaterial3D, "alla cottura l'oggetto torna col suo materiale")
+	Superfici.fine_cottura(tolti)
+	_v((r.get_child(0) as MeshInstance3D).get_active_material(0) == o, "e dopo la cottura si riveste")
+	var w := weakref(o)
+	o = null
+	tolti.clear()
+	r.free()
+	_v(w.get_ref() == null, "gli oggetti di una zona chiusa non restano in memoria")
+
+
+func _cresce() -> void:
+	var m := Superfici.materiale("cemento", "cresce")
+	var c := CrescitaDiLei.nuova(self, "cresce", 0.1, [])
+	_v(is_equal_approx(m.get_shader_parameter("presenza"), 0.1) and not c.is_processing(), "cresce: parte ferma")
+	c.fino_a(0.3)
+	for i in 40:
+		c._process(0.3)
+	_v(is_equal_approx(m.get_shader_parameter("presenza"), 0.1 + CrescitaDiLei.PEZZO), "cresce: un pezzo per volta che non guardi")
+	c._di_questa_volta = 0.0      # l'ha guardata e si e' voltato di nuovo, piu' volte
+	for g in 4:
+		c._di_questa_volta = 0.0
+		for i in 40:
+			c._process(0.3)
+	_v(is_equal_approx(m.get_shader_parameter("presenza"), 0.3) and not c.is_processing(), "cresce: arriva dove deve e si ferma")

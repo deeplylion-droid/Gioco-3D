@@ -1,0 +1,117 @@
+{
+ "scene": [
+  {
+   "file": "res://assets/ambienti_tecnici/camera_onde.gltf",
+   "dove": [
+    0,
+    0,
+    0
+   ]
+  }
+ ],
+ "architettura": [
+  "CAMERA_struttura",
+  "CAMERA_costole",
+  "CAMERA_pozzo"
+ ],
+ "pozze": [],
+ "sorgenti": {
+  "lampada_*": {
+   "forza": 0.25,
+   "ferro": 1.0,
+   "largo": 0.05,
+   "asciutte": 0.4
+  },
+  "*alvola*": {
+   "forza": 0.9,
+   "ferro": 1.0,
+   "largo": 0.09
+  },
+  "emit_goccia*": {
+   "forza": 1.0,
+   "ferro": 0.4,
+   "largo": 0.12
+  }
+ },
+ "altre_sorgenti": [
+  {
+   "nome": "CAMERA_bocchette 6",
+   "p": [
+    6,
+    2.35,
+    2.1
+   ],
+   "forza": 0.9,
+   "ferro": 0.8,
+   "largo": 0.12
+  },
+  {
+   "nome": "CAMERA_bocchette 14",
+   "p": [
+    14,
+    2.35,
+    2.1
+   ],
+   "forza": 0.9,
+   "ferro": 0.8,
+   "largo": 0.12
+  }
+ ],
+ "passo": [
+  0.15,
+  0.1,
+  0.1
+ ],
+ "mani_quota": 0.85,
+ "mani": [
+  [
+   [
+    0.4,
+    2.2
+   ],
+   [
+    23.9,
+    2.2
+   ],
+   [
+    23.9,
+    1.25
+   ],
+   [
+    28.2,
+    1.25
+   ]
+  ]
+ ],
+ "lei_da": [
+  [
+   6,
+   -0.3,
+   -2.3
+  ],
+  [
+   10,
+   -0.3,
+   -2.3
+  ],
+  [
+   14,
+   -0.3,
+   -2.3
+  ]
+ ],
+ "volumi": {
+  "": [
+   [
+    -2.4,
+    -0.4,
+    -2.7
+   ],
+   [
+    28.6,
+    4.7,
+    2.7
+   ]
+  ]
+ }
+}

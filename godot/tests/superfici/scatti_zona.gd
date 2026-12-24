@@ -44,9 +44,10 @@ func _run() -> void:
 	if o.has("bagna"):       # nome del disegno:viva(0/1): bagna un pastello bianco prima degli scatti
 		for p in get_tree().get_nodes_in_group(&"pastello_bianco"):
 			if String(p.disegno) == String(o["bagna"]).get_slice(":", 0):
-				for y in [0.3, 0.0, -0.25]:
-					for x in [-0.45, -0.15, 0.2, 0.5]:
-						p.bagna(p.to_global(Vector3(x, y, 0)), String(o["bagna"]).ends_with(":1"))
+				var m: Vector2 = p.misura
+				for y in [0.35, 0.0, -0.3]:
+					for x in range(-5, 6):
+						p.bagna(p.to_global(Vector3(m.x * 0.1 * x, m.y * y, 0)), String(o["bagna"]).ends_with(":1"))
 	for v in String(o["viste"]).split(";"):
 		var p := v.split(":")
 		cam.look_at_from_position(_v(p[1]), _v(p[2]))

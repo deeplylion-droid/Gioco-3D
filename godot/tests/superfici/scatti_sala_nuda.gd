@@ -23,6 +23,7 @@ func _run() -> void:
 	Game.pause_on_focus_loss = false
 	Grafica.salva_su_disco = false
 	Grafica.applica_preset(a[4] if a.size() > 4 else "alto")
+	Superfici.NUOVE = not "nuove=0" in a
 	seed(1997)      # i neon difettosi si scelgono a caso: sempre gli stessi, se no prima e dopo non si confrontano
 	var scena: Node = (load("res://scenes/sala_principale.tscn") as PackedScene).instantiate()
 	for c in scena.get_children():
@@ -42,6 +43,12 @@ func _run() -> void:
 		if n.get_script() and n.get_script().get_global_name() == &"Neon":
 			n.process_mode = Node.PROCESS_MODE_DISABLED
 			n.call(&"_applica", 0.0 if n.modalita in [Neon.Modalita.SPENTO, Neon.Modalita.MORENTE] else 1.0)
+	# LookSala fa sfarfallare i neon difettosi a tempo: dipende dalla velocita' del disegno. Qui stanno tutti accesi e fermi.
+	var look := scena.get_node(^"LuciSala")
+	for s in look.get(&"_sfarfallanti"):
+		(s[0] as Light3D).visible = true
+		(s[0] as Light3D).light_energy = s[1]
+	(look.get(&"_sfarfallanti") as Array).clear()
 	for v in viste:
 		cam.look_at_from_position(VISTE[v][0], VISTE[v][1])
 		for i in (int(a[5]) if a.size() > 5 else 4):

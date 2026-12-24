@@ -13,10 +13,12 @@ func _ready() -> void:
 		if not f.ends_with(".tres"):
 			continue
 		var m: MemoriaZona = load("res://addons/superfici/memorie/" + f)
-		var zona := f.get_basename().get_slice("_", 0)
+		var zona := f.get_basename()        # un volume per zona, o uno per stanza della stessa zona
+		if not FileAccess.file_exists(ProjectSettings.globalize_path("res://").path_join("../assets_src/superfici/memoria/%s_cause.json" % zona)):
+			zona = zona.get_slice("_", 0)
 		var cause: Array = JSON.parse_string(FileAccess.get_file_as_string(ProjectSettings.globalize_path("res://").path_join("../assets_src/superfici/memoria/%s_cause.json" % zona)))
 		var d := m.dimensioni
-		var v := m.misura.x / d.x
+		var v := m.misura / Vector3(d)
 		var dati := m.fette.get_data()
 		var senza := 0
 		var ferro := 0
