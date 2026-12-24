@@ -26,6 +26,21 @@ func _run() -> void:
 	var out := a[1]
 	DirAccess.make_dir_recursive_absolute(out)
 	Game.pause_on_focus_loss = false
+	_stanza(3.3)
+	_giro(a, out)
+
+
+func _camera(da: Vector3, a: Vector3) -> Camera3D:
+	var cam := Camera3D.new()
+	cam.fov = 66.0
+	cam.near = 0.05
+	add_child(cam)
+	cam.position = da
+	cam.look_at(a)
+	return cam
+
+
+func _stanza(alta: float) -> void:
 	var env := Environment.new()
 	env.background_mode = Environment.BG_COLOR
 	env.background_color = Color(0.002, 0.003, 0.004)
@@ -36,10 +51,10 @@ func _run() -> void:
 	we.environment = env
 	add_child(we)
 	var muro := load("res://addons/acqua/materials/piastrelle_vasca.tres")
-	_scatola(Vector3(8.4, 0.2, 7.4), Vector3(0, 3.3, 0), muro)
-	_scatola(Vector3(8.4, 5.0, 0.2), Vector3(0, 0.8, -3.6), muro)
-	_scatola(Vector3(0.2, 5.0, 7.4), Vector3(4.1, 0.8, 0), muro)
-	_scatola(Vector3(0.2, 5.0, 7.4), Vector3(-4.1, 0.8, 0), muro)
+	_scatola(Vector3(8.4, 0.2, 7.4), Vector3(0, alta, 0), muro)
+	_scatola(Vector3(8.4, alta + 1.7, 0.2), Vector3(0, (alta - 1.7) * 0.5, -3.6), muro)
+	_scatola(Vector3(0.2, alta + 1.7, 7.4), Vector3(4.1, (alta - 1.7) * 0.5, 0), muro)
+	_scatola(Vector3(0.2, alta + 1.7, 7.4), Vector3(-4.1, (alta - 1.7) * 0.5, 0), muro)
 	_scatola(Vector3(8.0, 1.5, 1.9), Vector3(0, -0.75, 2.55), muro)
 	_scatola(Vector3(8.2, 0.2, 7.2), Vector3(0, -1.4, 0), muro)
 	for l in [[Vector3(1.6, 2.35, -3.3), Color(1, 0.05, 0.03), 3.0], [Vector3(-1.8, 2.6, -3.3), Color(0.7, 1.0, 0.9), 1.5]]:
@@ -70,13 +85,10 @@ func _run() -> void:
 	_luce.position = Vector3(0.8, -0.72, -0.9)
 	_luce.visible = false
 	add_child(_luce)
-	var cam := Camera3D.new()
-	cam.fov = 66.0
-	cam.near = 0.05
-	add_child(cam)
-	cam.position = Vector3(-1.7, 1.55, 2.9)
-	cam.look_at(Vector3(0.6, 0.4, -1.6))
-	cam.make_current()
+
+
+func _giro(a: PackedStringArray, out: String) -> void:
+	_camera(Vector3(-1.7, 1.55, 2.9), Vector3(0.6, 0.4, -1.6)).make_current()
 	var l: LinguaAcqua = WaterManager.lingua
 	l.set_process(false)
 	for q in (a[2] if a.size() > 2 else "calma,ce,arriva,specchio,esce").split(","):
@@ -101,4 +113,5 @@ func _run() -> void:
 		get_viewport().get_texture().get_image().save_jpg(out.path_join("banco_%s.jpg" % q), 0.92)
 		print("salvato %s a %d ms" % [q, Time.get_ticks_msec()])
 	print("memoria massima del processo")
-	get_tree().quit()
+	# (di netto: col renderer software la chiusura normale a volte resta appesa)
+	OS.kill(OS.get_process_id())

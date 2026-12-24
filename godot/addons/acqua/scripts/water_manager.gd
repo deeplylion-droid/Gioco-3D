@@ -69,6 +69,9 @@ const GLOBALS := [
 	["water_glow_tex", RenderingServer.GLOBAL_VAR_TYPE_SAMPLER2D, null],
 	["water_glow_count", RenderingServer.GLOBAL_VAR_TYPE_INT, 0],
 	["water_onde_tex", RenderingServer.GLOBAL_VAR_TYPE_SAMPLER3D, "res://addons/acqua/textures/onde_3d.png"],
+	["water_rimbalzo_tex", RenderingServer.GLOBAL_VAR_TYPE_SAMPLER2D, null],
+	["water_mappa_tex", RenderingServer.GLOBAL_VAR_TYPE_SAMPLER2D, null],
+	["water_mappa_box", RenderingServer.GLOBAL_VAR_TYPE_VEC4, Vector4.ZERO],
 	["water_lei", RenderingServer.GLOBAL_VAR_TYPE_VEC4, Vector4(0, 0, 1.7, 0)],
 	["water_lei_stato", RenderingServer.GLOBAL_VAR_TYPE_VEC4, Vector4(0, 0, -1000, 0)],
 ]
@@ -102,6 +105,12 @@ func _enter_tree() -> void:
 	_drop_tex = ImageTexture.create_from_image(_drop_img)
 	_glow_img = Image.create_empty(MAX_GLOWS * 2, 1, false, Image.FORMAT_RGBAF)
 	_glow_tex = ImageTexture.create_from_image(_glow_img)
+	_rimb_img = Image.create_empty(MAX_BODIES, 1, false, Image.FORMAT_RGBAF)
+	_rimb_tex = ImageTexture.create_from_image(_rimb_img)
+	_mappa_img = Image.create_empty(MAPPA_LATO, MAPPA_LATO, false, Image.FORMAT_R8)
+	_mappa_tex = ImageTexture.create_from_image(_mappa_img)
+	RenderingServer.global_shader_parameter_set("water_rimbalzo_tex", _rimb_tex)
+	RenderingServer.global_shader_parameter_set("water_mappa_tex", _mappa_tex)
 	RenderingServer.global_shader_parameter_set("water_glow_tex", _glow_tex)
 	RenderingServer.global_shader_parameter_set("water_glow_count", 0)
 	RenderingServer.global_shader_parameter_set("water_bodies_tex", _body_tex)
@@ -134,6 +143,7 @@ func _process(delta: float) -> void:
 	RenderingServer.global_shader_parameter_set("water_time", time)
 	if _bodies_dirty:
 		_update_body_table()
+	_aggiorna_mappa()
 	if _drops_dirty:
 		_drop_tex.update(_drop_img)
 		_drops_dirty = false
@@ -222,9 +232,55 @@ func _update_body_table() -> void:
 		var rows: Array = b.get_shader_rows()
 		for j in TEXELS_PER_BODY:
 			_body_img.set_pixel(count * TEXELS_PER_BODY + j, 0, rows[j])
+		var luce: Color = b.luce_media * (b.rimbalzo if not b.is_empty() else 0.0)
+		_rimb_img.set_pixel(count, 0, Color(luce.r, luce.g, luce.b, b.rimbalzo_portata))
 		count += 1
 	_body_tex.update(_body_img)
+	_rimb_tex.update(_rimb_img)
 	RenderingServer.global_shader_parameter_set("water_body_count", count)
+
+
+# --- la mappa: quale acqua è la più vicina a ogni muro ---------------------------------------
+
+const MAPPA_LATO := 128
+const MAPPA_METRI := 64.0
+## Fin dove un muro sente un'acqua (m): oltre, la mappa dice "nessuna".
+const MAPPA_ORLO := 7.0
+
+var _rimb_img: Image
+var _rimb_tex: ImageTexture
+var _mappa_img: Image
+var _mappa_tex: ImageTexture
+var _mappa_centro := Vector3.INF
+var _mappa_scelte: Array[Node] = []
+
+
+## Ridisegna la mappa quando chi guarda si è spostato di 4 m o le masse scelte sono cambiate. Un pixel ogni mezzo metro:
+## 0 nessuna acqua, se no il suo numero nella tabella più uno.
+func _aggiorna_mappa() -> void:
+	var cam: Camera3D = get_viewport().get_camera_3d() if get_viewport() else null
+	if cam == null:
+		return
+	var p := cam.global_position
+	if p.distance_to(_mappa_centro) < 4.0 and _mappa_scelte == _scelte:
+		return
+	_mappa_centro = p
+	_mappa_scelte = _scelte.duplicate()
+	var passo := MAPPA_METRI / MAPPA_LATO
+	var o := Vector2(snappedf(p.x - MAPPA_METRI * 0.5, passo), snappedf(p.z - MAPPA_METRI * 0.5, passo))
+	_mappa_img.fill(Color(0, 0, 0))
+	# le acque dello stesso piano per ultime: dove due orli si toccano vince quella al piano di chi guarda
+	var ordine := range(_scelte.size())
+	ordine.sort_custom(func(x, y): return absf(_scelte[x].level - p.y) > absf(_scelte[y].level - p.y))
+	for giro in [MAPPA_ORLO, MAPPA_ORLO * 0.5, MAPPA_ORLO * 0.2, 0.0]:
+		for i in ordine:
+			if not is_instance_valid(_scelte[i]):
+				continue
+			var r: Rect2 = _scelte[i].get_rect().grow(giro)
+			_mappa_img.fill_rect(Rect2i(Vector2i(((r.position - o) / passo).floor()), Vector2i((r.size / passo).ceil())),
+					Color((i + 1) / 255.0, 0, 0))
+	_mappa_tex.update(_mappa_img)
+	RenderingServer.global_shader_parameter_set("water_mappa_box", Vector4(o.x, o.y, MAPPA_METRI, 1.0))
 
 
 # --- gocce sui pavimenti ---------------------------------------------------------------------

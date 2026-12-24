@@ -98,6 +98,7 @@ func _exit_tree() -> void:
 func _process(delta: float) -> void:
 	if not _a_mano:
 		_leggi_specchi()
+	_bagnala(delta)
 	avanza(delta)
 	_scrivi()
 
@@ -215,6 +216,31 @@ func lascia_luce(luce: Light3D) -> void:
 		luce.tree_exiting.disconnect(lascia_luce)
 	if get_parent():
 		get_parent().unregister_glow(luce)
+
+
+## Lei che esce e rientra bagnata (UscitaBagnata): si segue la sua testa, chiunque comandi gli stati.
+var uscita: UscitaBagnata
+
+
+func _bagnala(delta: float) -> void:
+	for s in get_tree().get_nodes_in_group(GRUPPO_SPECCHI):
+		var f: Variant = s.get(&"fase")
+		if f == null or int(f) < 4 or int(f) > 7 or s.get(&"modo") != 0:
+			continue
+		var lei: Variant = s.get(&"_lei")
+		if not (lei is Node3D and is_instance_valid(lei) and lei.visible and lei.has_method(&"get_eye_position")):
+			continue
+		var testa: Vector3 = lei.get_eye_position()
+		if testa == Vector3.ZERO:
+			continue
+		if uscita == null:
+			uscita = UscitaBagnata.new()
+			uscita.name = "UscitaBagnata"
+			add_child(uscita)
+		uscita.guarda(testa, quota, delta)
+		return
+	if uscita:
+		uscita.dimentica()
 
 
 func _scrivi() -> void:

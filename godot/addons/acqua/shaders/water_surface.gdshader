@@ -452,6 +452,15 @@ void fragment() {
 		vec3 inscatter = scatter_color * (vec3(1.0) - tr);
 		ALBEDO = mix(inscatter * kt, mix(scum_color, foam_color, foam / max(cover, 1e-4)), cover);
 		EMISSION = (refr * tr + scatter_color * scatter_ambient * (vec3(1.0) - tr) + glow) * kt * (1.0 - cover * 0.85);
+		// la scia di lei: l'acqua dov'è passata resta sua per una quarantina di secondi, a filamenti
+		if (ripple_rect.z > 0.0) {
+			vec2 ruv = (wp.xz - ripple_rect.xy) / ripple_rect.zw;
+			float sua = textureLod(ripple_tex, ruv, 0.0).a;
+			if (sua > 0.004 && sua <= 1.0 && textureSize(ripple_tex, 0).x > 2) {
+				float fili = smoothstep(1.0 - sua, 1.0 - sua + 0.5, 0.25 + 0.75 * fpat);
+				EMISSION += vec3(1.0, 0.16, 0.50) * (0.035 * sua + 0.10 * sua * fili) * kt;
+			}
+		}
 		RADIANCE = vec4(refl * reflection_strength, 1.0);
 		ROUGHNESS = mix(ruvida, 0.75, cover);
 		SPECULAR = mix(0.354, 0.3, cover);

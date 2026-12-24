@@ -77,6 +77,12 @@ func _run() -> void:
 	_accendi(VISTE[viste[0]][0], VISTE[viste[0]][1])
 	for i in 3:
 		await get_tree().process_frame
+	# i riflessi di riserva devono esserci già (in gioco si fanno durante il caricamento)
+	for i in 60:
+		if _acqua.material.get_shader_parameter("env_cubemap_valid"):
+			break
+		await get_tree().process_frame
+	print("cubemap a %d ms, luce media sul pelo %s" % [Time.get_ticks_msec(), _acqua.luce_media])
 	for nome in viste:
 		cam.global_position = VISTE[nome][0]
 		cam.look_at(VISTE[nome][1])
@@ -88,7 +94,8 @@ func _run() -> void:
 			get_viewport().get_texture().get_image().save_jpg(f, 0.92)
 			print("salvato ", f, " a %d ms" % Time.get_ticks_msec())
 	print("memoria massima del processo %d MB" % (OS.get_static_memory_peak_usage() / 1048576))
-	get_tree().quit()
+	# (di netto: col renderer software la chiusura normale a volte resta appesa)
+	OS.kill(OS.get_process_id())
 
 
 func _stato(q: String) -> void:
