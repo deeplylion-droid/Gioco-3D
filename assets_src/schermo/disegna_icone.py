@@ -3,7 +3,7 @@
 Stessa mano dei disegni del bambino con la scatola (assets_src/storia_disegni): tratti a pastello a cera, un po' tremolanti,
 con la grana della carta; sotto ogni tratto un bordo scuro, perché si leggano sul chiaro e sul buio. Senza parole.
 Escono PNG con la trasparenza in godot/assets/ui/icone/ (512 px: a schermo stanno a 48-64 px).
-Per il disegno vivo (DisegnoPastello: si traccia da solo e poi «bolle») ogni disegno esce anche in icone/vivi/ a 256 px:
+Per il disegno vivo (DisegnoPastello: si traccia da solo e poi «bolle») ogni disegno esce anche in icone/vivi/ a 192 px:
 _b e _c, lo stesso disegno rifatto due volte dalla stessa mano, e _tempo, in che ordine sono nati i tratti (0-255). La
 prima variante è il disegno di sempre, uguale punto per punto.
 Uso: /home/user/tools/blender-venv/bin/python assets_src/schermo/disegna_icone.py [anteprima.jpg]
@@ -113,10 +113,10 @@ class Foglio:
             if not vuoto.all():
                 iy, ix = ndimage.distance_transform_edt(vuoto, return_distances=False, return_indices=True)
                 q = self.quando[iy, ix] / max(self.passo, 1)
-                Image.fromarray((np.clip(q, 0, 1) * 255).astype(np.uint8), "L").resize((256, 256), Image.LANCZOS).save(
+                Image.fromarray((np.clip(q, 0, 1) * 255).astype(np.uint8), "L").resize((192, 192), Image.LANCZOS).save(
                     os.path.join(VIVI, nome + "_tempo.png"))
         else:
-            _dimezza(im).save(os.path.join(VIVI, nome + "_" + "abc"[VARIANTE] + ".png"))
+            _dimezza(im).resize((192, 192), Image.LANCZOS).save(os.path.join(VIVI, nome + "_" + "abc"[VARIANTE] + ".png"))
 
 
 def _dimezza(im):

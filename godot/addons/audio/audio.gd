@@ -23,6 +23,8 @@ extends Node
 ## Vedi addons/audio/README.md.
 
 signal volume_cambiato(chiave: String, valore: float)
+## Un suono è partito: il suo nome e da dove (null = addosso al giocatore). Lo ascoltano le didascalie.
+signal suono_partito(nome: StringName, dove: Variant)
 
 const Catalogo := preload("res://addons/audio/catalogo.gd")
 
@@ -347,6 +349,7 @@ func suona(nome: StringName, dove: Variant = null, volume_db := 0.0, tono := 1.0
 	_avvia(player)
 	conteggio[nome] = int(conteggio.get(nome, 0)) + 1
 	ultimo_suono = nome
+	suono_partito.emit(nome, dove if in_3d else null)
 	return player
 
 
@@ -1433,13 +1436,16 @@ func _su_morte(causa: StringName) -> void:
 		tw.tween_callback(_sigla.stop)
 	if GameState.presa_dolce():
 		return      # dalla terza volta di fila non urla e non morde: canta (DeathSequence)
+	var mente := get_node_or_null(^"/root/Lei")
+	if causa == &"medusa" and mente and mente.call(&"presa_dolce"):
+		return      # (le prese che dicono l'errore, MorteLei: i loro suoni li fanno loro)
 	if causa == &"medusa":
 		# Ti prende lei: lo scatto, la pelle che si strappa, e lo stinger quando la fauce si chiude.
 		_morso = suona(&"morso")
 		get_tree().create_timer(MORSO_COLPO, false).timeout.connect(func():
 			if _morte:
 				_suona_stinger())
-	elif causa != &"caduta":     # (chi cade sente l'acqua: DeathSequence)
+	elif causa != &"caduta" and causa != &"medusa_sotto":     # (chi cade sente l'acqua: DeathSequence; «La visita» ha la sua traccia)
 		_suona_stinger()
 
 
@@ -2432,6 +2438,7 @@ class CantoPrima:
 		vic.volume_db = -80.0
 		a._avvia(lon)
 		a._avvia(vic)
+		a.suono_partito.emit(VICINO, vic.global_position)
 		a.conteggio[LONTANO] = int(a.conteggio.get(LONTANO, 0)) + 1
 
 	func _volumi(vetro: bool) -> void:

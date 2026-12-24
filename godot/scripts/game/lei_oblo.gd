@@ -40,7 +40,7 @@ const OBLO := Vector2(0.95, 4.62)
 ## Il raggio del vetro per cui sono fatte le pose (medusa_inseguimento.py, OBLO_R).
 const OBLO_R := 0.55
 const POSE: Array[String] = ["schiacciata", "sbircia", "sbircia_altro", "capovolta", "occhio"]
-const ROSA := Color(1.0, 0.35, 0.6)
+const ROSA := ColoriLuce.LEI
 
 ## Da che bordo sbircia nella posa "sbircia": +1 a destra per chi guarda dal corridoio, -1 a sinistra (ObloLei).
 var lato_sbircia := 1
