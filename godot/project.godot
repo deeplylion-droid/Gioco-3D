@@ -241,6 +241,18 @@ water_glow_count={
 "type": "int",
 "value": 0
 }
+water_onde_tex={
+"type": "sampler3D",
+"value": "res://addons/acqua/textures/onde_3d.png"
+}
+water_lei={
+"type": "vec4",
+"value": Vector4(0, 0, 1.7, 0)
+}
+water_lei_stato={
+"type": "vec4",
+"value": Vector4(0, 0, -1000, 0)
+}
 nave_giu={
 "type": "vec4",
 "value": Vector4(0, -1, 0, 0)
