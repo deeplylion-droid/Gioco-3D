@@ -20,3 +20,16 @@ Come si usa: `docs/luce/LEGGIMI.md`. Il perché: `docs/visione/reparti/luce.md`.
 | Luce di lei sott'acqua (15 novembre) | 2,6, portata 4,5, senza ombre | `AcquaDiLei.GABBIA`, `LUCE_SOTTO`, `LUCE_SOTTO_PORTATA` |
 | Lampo del risveglio | al 40% | `VarianteLuci._fattore_di` |
 | Lumini da notte | non c'erano | `LuminoNotte.attivi = false` |
+
+Lo spegnimento dei tubi e delle rosse in sala è approvato dal direttore (24 dicembre). I lumini sono spenti nella 0.7.0: `LuminoNotte.attivi`.
+
+## Da dove riprendere (0.8.0)
+1. **La gabbia** (`AcquaDiLei.GABBIA`, luce a 5, portata 7) è nel codice ma nessuno l'ha ancora guardata in scena: sei fotogrammi in pozze, onde e rapide. Il raggio del bagliore nell'acqua è rimasto a 5 m.
+2. **Passi di luce**: `scripts/luce/passi_di_luce.gd` e `.gdshaderinc` sono pronti, non collegati. La squadra acqua dà l'ok a metterli in `wet_surface.gdshader`: l'include; `EMISSION += passi_di_luce(wp.xz) * max(puddle, wet * 0.6)` **dopo** l'assegnazione di `EMISSION` che c'è già; `min(d.w, 1.5)` in `water_drop_rings`.
+3. **Sala**: misurarla fra un respiro e l'altro (gli scatti sono all'80% del respiro) e nella vista `sala_torre`. `Tempesta.luna(direzione, energia, colore)` c'è, la chiamerà `campana.gd`: mai provata in scena. Guardare `WaterManager.register_underwater_light(l, 1.0, 4.0)` nel ramo `luce_subacquea` di `look_sala.gd`.
+4. **Sala pompe**: l'ingresso è al 91-93% di nero. Le luci motivate sono della squadra tecnici, qui si accordano.
+5. **Schede che mancano**: rapide, fiume, infermeria, pozze, show, torre, condotte, tunnel, `finale` (quasi nera e neutra, esposizione ferma; le lanterne con la meta `luce_piena`). Via il riempimento uniforme.
+6. **Rimbalzo**: col VoxelGI acceso il riempimento arriva per un quarto, quindi si tara due volte, con e senza. I volumi si ricuociono una volta sola con `Superfici.per_cottura()`, insieme a materiali e tecnica.
+7. `RegiaLuce` deve ancora chiamare `LutViva.grado(scheda.grado)`.
+8. Lumini (dove vanno: `LuminoNotte.metti`; i due dei tecnici non sono stati visti in uno scatto), impronta della luce, tua ombra nel tunnel, ombre senza corpo.
+9. Mai fatti per questa parte: controllo di posizionamento, preset basso, costo in millisecondi.

@@ -114,6 +114,8 @@ func _prepara() -> void:
 
 ## I lumini da notte dei tecnici: ai piedi della scala che sale dalla sala pompe e nel magazzino dei gonfiabili. (dopo un fotogramma di fisica: si fissano al muro con un raggio)
 func _metti_lumini() -> void:
+	if not LuminoNotte.attivi:
+		return
 	await get_tree().physics_frame
 	await get_tree().physics_frame
 	if not is_inside_tree():

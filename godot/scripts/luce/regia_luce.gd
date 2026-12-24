@@ -329,6 +329,21 @@ func luci_nel_volume(gi: VoxelGI, tutte := false) -> Array[Light3D]:
 	return out
 
 
+## Le luci e gli ambienti del livello di prima (a ogni morte il livello si ricarica) escono dagli elenchi.
+func _dimentica_liberate() -> void:
+	for id in _sfoltite.keys():
+		if not is_instance_id_valid(id):
+			_sfoltite.erase(id)
+	for id in _spente.keys():
+		if not is_instance_id_valid(id):
+			_spente.erase(id)
+	for id in _basi.keys():
+		# (2: l'elenco e questa variabile; nessun altro lo usa più)
+		var o: RefCounted = _basi[id][0]
+		if o.get_reference_count() <= 2:
+			_basi.erase(id)
+
+
 ## Lascia nel rimbalzo di [param gi] solo le [constant LUCI_NEL_RIMBALZO] luci più importanti.
 func sfoltisci(gi: VoxelGI) -> void:
 	var l := luci_nel_volume(gi, true)
@@ -345,9 +360,12 @@ func sfoltisci(gi: VoxelGI) -> void:
 
 func _conta_luci(delta: float, pos: Vector3) -> void:
 	_t_conto -= delta
-	if _t_conto > 0.0 or _rimbalzi.is_empty():
+	if _t_conto > 0.0:
 		return
 	_t_conto = OGNI_CONTO
+	_dimentica_liberate()
+	if _rimbalzi.is_empty():
+		return
 	_prossimo_rimbalzo = (_prossimo_rimbalzo + 1) % _rimbalzi.size()
 	var gi: Variant = _rimbalzi[_prossimo_rimbalzo]
 	if not is_instance_valid(gi) or not (gi as VoxelGI).is_inside_tree():
