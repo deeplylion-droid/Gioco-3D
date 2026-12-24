@@ -95,10 +95,10 @@ def lavabo():
     C.tubo('pelle_ottone', [(x0 + 0.05, y0 + 0.03, 1.02), (x1 - 0.05, y0 + 0.03, 1.02)], 0.013, 12, (0, 0.3, 0.3, 0))
     for i in range(5):
         x = x0 + 0.24 + i * 0.48
-        C.tornito('pelle_ottone', (x, y0, 1.02), (0, 1, 0), [(0.028, 0.0), (0.028, 0.006), (0.016, 0.012), (0.016, 0.07), (0.0, 0.075)], 18, (0, 0.3, 0.3, 0))
+        C.tornito('pelle_ottone', (x, y0 - 0.004, 1.02), (0, 1, 0), [(0.0, 0.0), (0.028, 0.0), (0.028, 0.006), (0.016, 0.012), (0.016, 0.07), (0.0, 0.075)], 18, (0, 0.3, 0.3, 0))
         C.tubo('pelle_ottone', [(x, y0 + 0.06, 1.02), (x, y0 + 0.13, 1.03), (x, y0 + 0.16, 0.99), (x, y0 + 0.16, 0.96)], 0.010, 10, (0, 0.3, 0.3, 0), curva=4)
         for a in range(4):
-            C.cilindro('pelle_ottone', (x, y0 + 0.045, 1.045), (x + math.cos(a * math.pi / 2 + .4) * 0.030, y0 + 0.045 + math.sin(a * math.pi / 2 + .4) * 0.030, 1.052), 0.005, 8)
+            C.cilindro('pelle_ottone', (x, y0 + 0.045, 1.028), (x + math.cos(a * math.pi / 2 + .4) * 0.030, y0 + 0.045 + math.sin(a * math.pi / 2 + .4) * 0.030, 1.052), 0.005, 8)
     # cornice dello specchio
     zx0, zx1, a, b = 1.15, 2.0, 7.92, 10.38
     for u0, u1, w0, w1 in ((a, b, zx0 - 0.03, zx0), (a, b, zx1, zx1 + 0.03), (a - 0.03, a, zx0 - 0.03, zx1 + 0.03), (b, b + 0.03, zx0 - 0.03, zx1 + 0.03)):
@@ -116,11 +116,12 @@ DOCCE_X = (3.7, 4.65, 5.6, 6.55, 7.5)
 
 def docce():
     """Cinque tende sull'asta (una per doccia, oggetti separati col perno sull'asta) e i cinque recipienti che suonano."""
-    ya, za = 13.62, 1.98
+    # (sopra i 2,05 m, e sopra la finestra di vetrocemento, che finisce a 2,10: a 1,98 il capo est stava nel suo vano)
+    ya, za = 13.62, 2.14
     A = K.Mucchio('docce_asta')
     A.tubo('pelle_ottone', [(3.0, ya, za), (8.2, ya, za)], 0.0125, 12, (0, 0.3, 0.2, 0))
     for x in (3.0, 8.2):
-        A.tornito('pelle_ottone', (x, ya, za), (1 if x < 5 else -1, 0, 0), [(0.034, 0.0), (0.034, 0.008), (0.018, 0.016)], 20, (0, 0.3, 0.2, 0))
+        A.tornito('pelle_ottone', (x, ya, za), (1 if x < 5 else -1, 0, 0), [(0.034, 0.0), (0.034, 0.008), (0.010, 0.016)], 20, (0, 0.3, 0.2, 0))
     A.oggetto()
     for i, x in enumerate(DOCCE_X):
         T = K.Mucchio(f'tenda_doccia_{i + 1}')
@@ -130,14 +131,14 @@ def docce():
         pieghe = 7.0
         ph = rn.uniform(0, 3)
         def fn(s, t, x0=x0, w=w, ph=ph, i=i):
-            zz = za - 0.02 - 1.72 * t
+            zz = za - 0.034 - 1.80 * t
             am = 0.030 * (0.55 + 0.75 * t)
             y = ya + am * math.sin(s * pieghe * 2 * math.pi + ph + 0.8 * math.sin(t * 2.4 + i)) + 0.02 * K.rum(s * 3, t * 3, i) * t
             return Vector((x0 + w * s + 0.03 * t * K.rum(s * 4, t * 2, i + 7), y, zz + 0.012 * abs(math.sin(s * pieghe * math.pi)) * (1 if t < 0.02 else 0)))
-        T.griglia('tenda_doccia', fn, 84, 26, lambda s, t, w=w: (s * w * 2.2, 1.72 * (1 - t)), lambda q: (0, max(0, min(1, 0.1 + 1.1 * max(0, 0.75 - q.z) + 0.4 * K.rum(q.x * 3, q.z * 3, 2))), 0, 0))
+        T.griglia('tenda_doccia', fn, 84, 26, lambda s, t, w=w: (s * w * 2.2, 1.80 * (1 - t)), lambda q: (0, max(0, min(1, 0.1 + 1.1 * max(0, 0.75 - q.z) + 0.4 * K.rum(q.x * 3, q.z * 3, 2))), 0, 0))
         for k in range(8):
             xx = x0 + w * (k + 0.5) / 8
-            T.tubo('pelle_ottone', [(xx, ya + 0.019 * math.cos(a), za + 0.019 * math.sin(a) - 0.005) for a in [2 * math.pi * j / 10 for j in range(11)]], 0.0022, 6, (0, 0.2, 0.2, 0), tappi=False)
+            T.tubo('pelle_ottone', [(xx, ya + 0.026 * math.cos(a), za + 0.026 * math.sin(a) - 0.0125) for a in [2 * math.pi * j / 10 for j in range(11)]], 0.0022, 6, (0, 0.2, 0.2, 0), tappi=False)
         L.origine(T.oggetto(angolo=70), (x, ya, za))
     # i recipienti, ognuno sotto la sua goccia (y 14,22)
     V = K.Mucchio('docce_recipienti')
@@ -183,14 +184,14 @@ def tana():
         T.griglia('stoffa_spugna', fn, 60, 20, lambda s, t: (s * 0.42, 0.70 * t), lambda q: (1.0 if 0.115 < q.z < 0.15 else 0.0, 0, 0, 0))
         for k in range(4):    # le puntine
             u = xa + (xb - xa) * (0.06 + 0.29 * k)
-            T.tornito('plastica_rossa' if (k + lato) % 2 else 'plastica_gialla', (u, yf + 0.012, 0.725), (0, 1, 0), [(0.0, 0.0), (0.003, 0.0), (0.003, 0.006), (0.007, 0.008), (0.006, 0.013), (0.0, 0.015)], 14)
+            T.tornito('plastica_rossa' if (k + lato) % 2 else 'plastica_gialla', (u, yf + 0.012, 0.725), (0, 1, 0), [(0.0, -0.045), (0.002, -0.045), (0.003, 0.0), (0.003, 0.006), (0.007, 0.008), (0.006, 0.013), (0.0, 0.015)], 14)
     # il listello a cui sono appuntati, sotto il bordo del piano
-    T.scatola('pelle_legno', (11.80, yf - 0.030, 0.70), (12.80, yf - 0.006, 0.775), 0.004, (0, 0.2, 0, 0))
+    T.scatola('pelle_legno', (11.80, yf - 0.060, 0.70), (12.80, yf - 0.006, 0.775), 0.004, (0, 0.2, 0, 0))
     # cuscino e coperta dentro
     def cus(s, t, su=1):
         u, v = (s - .5) * 2, (t - .5) * 2
         f = max(0, (1 - abs(u) ** 3) * (1 - abs(v) ** 3)) ** 0.45
-        return Vector((12.30 + u * 0.24, 6.52 + v * 0.17, 0.065 + su * 0.055 * f + 0.004 * K.rum(u * 4, v * 4, 1) * f))
+        return Vector((12.30 + u * 0.24, 6.52 + v * 0.17, 0.055 + su * 0.057 * f + 0.004 * K.rum(u * 4, v * 4, 1) * f))
     T.griglia('stoffa_coperta', cus, 20, 18, lambda s, t: (s * .48, t * .34)); T.griglia('stoffa_coperta', lambda s, t: cus(s, t, -1), 10, 10, lambda s, t: (s * .48, t * .34), gira=True)
     # le tazze: sei piccole in cerchio, di sei tinte, e una grande capovolta
     tinte = ['tazza_turchese', 'ceramica', 'tazza_rossa', 'tazza_verde', 'tazza_viola', 'tazza_blu']
@@ -245,6 +246,8 @@ def lanterna():
     nu, nv = 208, 84
     G.griglia('latta_lanterna', lambda s, t: Vector((cx + r * math.cos(2 * math.pi * s), cy + r * math.sin(2 * math.pi * s), z0 + 0.026 + h * t)), nu, nv, lambda s, t: (s * per, t * h), salta=buco)
     top = z0 + 0.026 + h
+    for a in range(3):      # i tre raggi del fondo la appoggiano sul perno della base
+        G.cilindro('latta_lanterna', (cx, cy, z0 + 0.030), (cx + math.cos(a * 2.094) * r, cy + math.sin(a * 2.094) * r, z0 + 0.030), 0.0016, 6)
     G.tornito('latta_lanterna', (cx, cy, top), (0, 0, 1), [(r, 0.0), (r + 0.003, 0.002), (r, 0.006), (r * 0.55, 0.020), (r * 0.52, 0.020)], 48)
     G.tornito('latta_lanterna', (cx, cy, z0 + 0.026), (0, 0, 1), [(r, 0.0), (r + 0.003, 0.003), (r, 0.006)], 48)
     ob = G.oggetto()

@@ -208,7 +208,7 @@ def cancelletto(a, b, za):
     for k in range(61):
         t = k / 60; f = t * 2 * math.pi * 2.5
         P.append(N.p(um + 0.045 * math.cos(f) + 0.055, d + 0.034 * math.sin(f), 1.08 - 0.05 * t + 0.008 * math.sin(f * 2)))
-    P += [N.p(um + 0.04, d + 0.045, 1.00), N.p(um + 0.035, d + 0.040, 0.93), N.p(um + 0.03, d + 0.036, 0.85)]
+    P += [N.p(um + 0.075, d + 0.050, 1.040), N.p(um + 0.100, d + 0.051, 1.036), N.p(um + 0.118, d + 0.050, 1.022)]      # finisce nell'arco del lucchetto
     maglie(G, P)
     G.scatola('pelle_ottone', N.p(um + 0.075, d + 0.040, 0.925), N.p(um + 0.125, d + 0.062, 0.985), 0.005, (0, 0.2, 0.1, 0))
     G.tubo('pelle_cavo', [N.p(um + 0.084, d + 0.051, 0.98), N.p(um + 0.084, d + 0.051, 1.02), N.p(um + 0.100, d + 0.051, 1.036), N.p(um + 0.116, d + 0.051, 1.02), N.p(um + 0.116, d + 0.051, 0.98)], 0.005, 8, curva=4)
