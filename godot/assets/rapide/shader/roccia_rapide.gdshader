@@ -1,0 +1,87 @@
+shader_type spatial;
+// Roccia di vetroresina dipinta: gesso sotto la vernice, giunti di stampo, buchi con la rete dentro. Il bagnato è la stessa
+// misura della presa di lei: fin dove la roccia è scura lei arriva, poi una riga di sale, poi è asciutto.
+render_mode diffuse_burley;
+#include "res://assets/rapide/shader/cielo_rapide.gdshaderinc"
+uniform sampler2D col_tex : source_color, repeat_enable, filter_linear_mipmap_anisotropic;
+uniform sampler2D nrm_tex : hint_normal, repeat_enable, filter_linear_mipmap_anisotropic;
+uniform sampler2D orh_tex : repeat_enable, filter_linear_mipmap_anisotropic;
+uniform vec3 tinta : source_color = vec3(1.0, 0.86, 0.72);
+uniform float scala = 0.34;
+uniform vec4 pozze[8];        // centro x z, semiassi (tonde), quota del pelo in pozze_y
+uniform vec4 pozze_dati[8];   // pelo, 1 = quadrata, attiva, -
+uniform int n_pozze = 0;
+uniform float bagnato_fin = 1.35;
+uniform float anello = 1.0;
+uniform vec3 lei = vec3(0.0, -90.0, 0.0);
+uniform float lei_luce = 0.0;
+uniform float lava = 0.0;     // il vulcano di notte
+uniform float piena = -90.0;  // il pelo della piena (dopo l'onda)
+varying vec3 v_r; varying vec3 v_n;
+void vertex() { v_r = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz - rap_origine; v_n = normalize((MODEL_MATRIX * vec4(NORMAL, 0.0)).xyz); }
+float dal_bordo(vec2 p, int i) {
+	vec4 q = pozze[i];
+	if (pozze_dati[i].y > 0.5) { vec2 b = abs(p - q.xy) - q.zw; return length(max(b, 0.0)) + min(max(b.x, b.y), 0.0); }
+	vec2 e = (p - q.xy) / q.zw; float l = length(e); vec2 bordo = q.xy + e / max(l, 0.001) * q.zw; return (l - 1.0 > 0.0 ? 1.0 : -1.0) * distance(p, bordo);
+}
+void fragment() {
+	vec3 n = normalize(v_n), w = pow(abs(n), vec3(6.0)); w /= w.x + w.y + w.z;
+	float dist = length(VERTEX); vec3 p = v_r * scala + vec3(0.13, 0.41, 0.77), p2 = v_r * scala * 3.7;
+	vec3 a = texture(col_tex, p.zy).rgb * w.x + texture(col_tex, p.xz).rgb * w.y + texture(col_tex, p.xy).rgb * w.z;
+	vec3 o = texture(orh_tex, p.zy).rgb * w.x + texture(orh_tex, p.xz).rgb * w.y + texture(orh_tex, p.xy).rgb * w.z;
+	vec3 t = (texture(nrm_tex, p.zy).rgb * w.x + texture(nrm_tex, p.xz).rgb * w.y + texture(nrm_tex, p.xy).rgb * w.z) * 2.0 - 1.0;
+	float vicino = smoothstep(7.0, 1.5, dist);
+	if (vicino > 0.0) {
+		vec3 t2 = (texture(nrm_tex, p2.zy).rgb * w.x + texture(nrm_tex, p2.xz).rgb * w.y + texture(nrm_tex, p2.xy).rgb * w.z) * 2.0 - 1.0;
+		float l2 = dot(texture(col_tex, p2.xz).rgb * w.y + texture(col_tex, p2.zy).rgb * w.x + texture(col_tex, p2.xy).rgb * w.z, vec3(0.33));
+		t.xy += t2.xy * 0.55 * vicino; a *= mix(1.0, 0.72 + l2 * 1.5, vicino * 0.7);
+	}
+	float ao = COLOR.r, cav = COLOR.g, cammina = COLOR.b, su = smoothstep(0.35, 0.8, n.y);
+	// il colore: ocra, ma dipinto a macchie, più rosso nelle cavità, più chiaro sugli spigoli
+	float mac = fbm(v_r.xz * 0.31 + v_r.y * 0.22), strato = vn(vec2(v_r.y * 3.3 + v_r.x * 0.5 + mac, 2.0));
+	a *= tinta * mix(vec3(0.62, 0.50, 0.44), vec3(1.12, 1.02, 0.90), smoothstep(0.25, 0.7, mac)) * mix(0.72, 1.1, strato);
+	a = mix(a, a * vec3(0.50, 0.33, 0.27), cav * 0.85); a = mix(a, a * 1.5 + 0.02, smoothstep(0.35, 0.0, cav) * 0.30);
+	float rug = clamp(o.g * 0.95 + 0.06, 0.45, 1.0);
+	// vernice venuta via: gesso chiaro, col bordo; dentro, dove è venuto via anche quello, la rete di ferro
+	float sc = fbm(v_r.xz * 1.25 + vec2(v_r.y * 1.1, -v_r.y * 0.7) + 3.0) + 0.10 * (0.5 - cav);
+	float gesso = smoothstep(0.655, 0.67, sc) * (1.0 - 0.75 * cammina); a = mix(a, vec3(0.40, 0.36, 0.30) * (0.65 + 0.5 * vn(v_r.xz * 9.0 + v_r.y * 7.0)), gesso * 0.80);
+	a *= 1.0 - 0.45 * smoothstep(0.635, 0.655, sc) * (1.0 - smoothstep(0.655, 0.665, sc));
+	// giunti di stampo: ogni 2,6 m, a filo, con lo stucco spaccato
+	vec3 gj = abs(fract((v_r + vec3(0.25 * sin(v_r.y * 1.3), 0.2 * sin(v_r.x * 0.9), 0.25 * sin(v_r.x * 1.1 + v_r.y))) / vec3(2.63, 3.10, 2.63)) - 0.5) * 2.63;
+	float gi = min(mix(9.0, gj.x, step(0.35, 1.0 - w.x)), mix(9.0, gj.z, step(0.35, 1.0 - w.z))); float fw = fwidth(gi) + 0.006;
+	float giunto = smoothstep(0.012 + fw, 0.012, abs(gi - 0.03)) * step(0.4, vn(v_r.zx * 0.9 + 4.0)); a *= 1.0 - 0.6 * giunto * (1.0 - 0.6 * smoothstep(6.0, 14.0, dist));
+	// quanto è lontano dall'acqua di lei: lo stesso numero della presa
+	float bagn = 0.0, sale = 0.0, riva = 0.0;
+	float mosso = (vn(v_r.xz * 3.3) - 0.5) * 0.10 + (vn(v_r.xz * 11.0) - 0.5) * 0.04;
+	for (int i = 0; i < n_pozze; i++) {
+		float d = dal_bordo(v_r.xz, i) + mosso; float vale = pozze_dati[i].z;
+		bagn = max(bagn, vale * smoothstep(bagnato_fin + 0.02, bagnato_fin - 0.05, d));
+		sale = max(sale, vale * exp(-pow((d - bagnato_fin - 0.035) / 0.028, 2.0)) + 0.35 * vale * exp(-pow((d - bagnato_fin - 0.13) / 0.05, 2.0)) * vn(v_r.xz * 22.0));
+	}
+	bagn *= anello; sale *= anello * smoothstep(0.25, 0.7, n.y) * (0.65 + 0.5 * vn(v_r.xz * 17.0));
+	// (umido anche vicino al velo d'acqua, ma solo un orlo; e i ristagni sulla spiaggia piana)
+	float pelo = v_r.x + (v_r.z - 11.0) * 0.2 < 40.0 && v_r.z < 1.6 ? (atan(v_r.z - 11.0, v_r.x - 22.0) < -1.588 ? -0.95 : -1.15) : -9.0;
+	riva = smoothstep(0.16, 0.0, v_r.y - pelo - 0.05 * vn(v_r.xz * 4.0));
+	float ristagno = su * cammina * smoothstep(0.54, 0.62, fbm(v_r.xz * 0.9 + 11.0) + 0.12 * cav) * step(v_r.y, -0.45);
+	riva = max(riva, smoothstep(0.35, 0.0, v_r.y - piena));
+	float umido = max(max(bagn, riva), ristagno * 0.85);
+	a = mix(a, a * vec3(0.24, 0.25, 0.27), umido * 0.92); a = mix(a, vec3(0.66, 0.64, 0.58), clamp(sale, 0.0, 1.0) * 0.78 * (1.0 - riva));
+	rug = mix(rug, mix(0.16, 0.05, ristagno), umido); float piatto = mix(1.0, 0.45, umido) * (1.0 - 0.92 * ristagno);
+	vec3 nn = normalize(n + (t.x * (abs(n.y) > 0.6 ? vec3(1, 0, 0) : normalize(cross(vec3(0, 1, 0), n))) + t.y * (abs(n.y) > 0.6 ? vec3(0, 0, 1) : vec3(0, 1, 0))) * 0.95 * piatto);
+	ALBEDO = clamp(a, 0.0, 0.85); ROUGHNESS = rug; SPECULAR = mix(0.28, 0.5, umido); AO = ao * mix(1.0, o.r, 0.7); AO_LIGHT_AFFECT = 0.35;
+	NORMAL = normalize((VIEW_MATRIX * vec4(nn, 0.0)).xyz);
+	vec3 em = vec3(0.0);
+	// la rete di luce che lei fa ballare sulla roccia attorno alla sua pozza
+	if (lei_luce > 0.0) {
+		float dl = length(v_r - lei); vec2 cq = v_r.xz * 1.9 + v_r.y * 1.1;
+		float ca = pow(clamp(1.0 - abs(vn(cq + TIME * 0.45) - vn(cq * 1.27 - TIME * 0.36 + 5.0)) * 1.7, 0.0, 1.0), 7.0);
+		em += vec3(1.0, 0.24, 0.60) * lei_luce * ca * exp(-dl * 0.55) * 0.55 * a * 6.0;
+	}
+	if (lava > 0.0) {
+		float r = length(v_r.xz - RAP_C); float ang = atan(v_r.z - RAP_C.y, v_r.x - RAP_C.x);
+		float sulv = smoothstep(9.8, 8.6, r) * smoothstep(-1.2, 1.0, v_r.y);
+		float c = abs(vn(vec2(ang * 7.0 + sin(v_r.y * 1.1) * 0.7, v_r.y * 0.35)) - 0.5);
+		em += vec3(1.0, 0.15, 0.025) * lava * sulv * (smoothstep(0.05, 0.0, c) * 7.0 * step(0.3, vn(vec2(ang * 5.0, v_r.y * 0.8))) + 0.25 * cav);
+	}
+	EMISSION = em;
+}

@@ -1,0 +1,123 @@
+// Il cielo dipinto delle rapide: una funzione sola per la tela, per il riflesso nelle pozze e per le scaglie cadute.
+// Quello che si vede e quello che si specchia non possono litigare. Coordinate R della pianta (assets/rapide/pianta.json).
+// Nel tramonto il rosa non c'è: nessun colore fra 300 e 350 gradi di tinta (test_rapide_cielo).
+uniform vec3 rap_origine = vec3(0.0);        // l'origine R nel mondo
+uniform vec4 rap_sole = vec4(-0.0886, 4.2, 2.5, 1.0);   // angolo (rad), quota, raggio, forza della lampada
+uniform float rap_ora = 0.0;                 // 0 tramonto alto, 1 sole all'orizzonte
+uniform float rap_notte = 0.0;               // 1: il sole è caduto
+uniform float rap_lampo = 0.0;               // il fulmine dietro la tela
+uniform float rap_pende = 0.0;               // il sole appeso si sposta (m, lungo la tela)
+uniform vec4 rap_sagoma = vec4(0.0, 0.0, 0.0, 0.0);     // x,y del bambino rispetto al sole, z: 0 niente 1 tira 2 in piedi, w: lato
+const vec2 RAP_C = vec2(22.0, 11.0);
+const float RAP_R = 21.5;
+const float RAP_ALTO = 9.2;
+
+float h21(vec2 p) { p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
+float vn(vec2 p) {
+	vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f);
+	return mix(mix(h21(i), h21(i + vec2(1, 0)), f.x), mix(h21(i + vec2(0, 1)), h21(i + vec2(1, 1)), f.x), f.y);
+}
+float fbm(vec2 p) { float s = 0.0, a = 0.5; for (int i = 0; i < 4; i++) { s += a * vn(p); p = mat2(vec2(1.6, 1.2), vec2(-1.2, 1.6)) * p + 7.1; a *= 0.5; } return s; }
+
+// lo strappo di traverso sotto il sole: una bocca sotto un occhio
+float rap_strappo(vec2 q, float largo) {
+	float w = 5.4 * largo; float k = max(1.0 - (q.x * q.x) / (w * w), 0.0);
+	float c = 0.95 + 0.055 * q.x + 0.030 * q.x * q.x;
+	float fr = (vn(vec2(q.x * 1.3, 3.0)) - 0.5) * 0.35 + (vn(vec2(q.x * 13.0, 7.0)) - 0.5) * 0.10;
+	float su = c + 0.40 * largo * sqrt(k) + fr * k, giu = c - 0.55 * largo * sqrt(k) - fr * 0.7 * k;
+	return step(abs(q.x), w) * smoothstep(0.0, 0.03, su - q.y) * smoothstep(0.0, 0.03, q.y - giu);
+}
+float rap_seg(vec2 p, vec2 a, vec2 b, float r) { vec2 pa = p - a, ba = b - a; return length(pa - ba * clamp(dot(pa, ba) / dot(ba, ba), 0.0, 1.0)) - r; }
+// il bambino con la testa a cubo: 1,05 m; tira la catena con tutto il peso, o sta in piedi con la catena rotta in mano
+float rap_bimbo(vec2 p, float posa) {
+	float d; vec2 t;
+	if (posa < 1.5) {
+		d = rap_seg(p, vec2(0.10, 0.40), vec2(0.34, 0.68), 0.125);                 // busto, buttato indietro
+		d = min(d, rap_seg(p, vec2(0.10, 0.40), vec2(-0.16, 0.24), 0.065)); d = min(d, rap_seg(p, vec2(-0.16, 0.24), vec2(-0.34, 0.03), 0.06));
+		d = min(d, rap_seg(p, vec2(0.12, 0.38), vec2(-0.02, 0.10), 0.065)); d = min(d, rap_seg(p, vec2(-0.02, 0.10), vec2(-0.16, 0.02), 0.055));
+		d = min(d, rap_seg(p, vec2(0.30, 0.72), vec2(-0.02, 0.86), 0.05)); d = min(d, rap_seg(p, vec2(0.34, 0.66), vec2(-0.10, 0.80), 0.05));
+		t = p - vec2(0.46, 0.94); t = mat2(vec2(0.90, 0.43), vec2(-0.43, 0.90)) * t;
+	} else {
+		d = rap_seg(p, vec2(0.0, 0.42), vec2(0.0, 0.70), 0.13);
+		d = min(d, rap_seg(p, vec2(-0.07, 0.40), vec2(-0.10, 0.04), 0.06)); d = min(d, rap_seg(p, vec2(0.07, 0.40), vec2(0.10, 0.04), 0.06));
+		d = min(d, rap_seg(p, vec2(-0.12, 0.72), vec2(-0.24, 0.40), 0.05)); d = min(d, rap_seg(p, vec2(0.12, 0.72), vec2(0.25, 0.42), 0.05));
+		t = p - vec2(0.0, 1.02);
+	}
+	vec2 b = abs(t) - vec2(0.19); d = min(d, length(max(b, 0.0)) + min(max(b.x, b.y), 0.0) - 0.02);
+	return smoothstep(0.012, -0.012, d);
+}
+vec3 rap_scala(vec3 a, vec3 b, vec3 c, vec3 d, float v) {
+	return v < 0.22 ? mix(a, b, smoothstep(0.0, 0.22, v)) : v < 0.55 ? mix(b, c, smoothstep(0.22, 0.55, v)) : mix(c, d, smoothstep(0.55, 1.0, v));
+}
+// a = angolo attorno al vulcano (rad), y = quota R (m). fine = 0 per i riflessi. Ritorna il colore (HDR).
+vec3 cielo_rapide(float a, float y, float fine) {
+	float x = a * RAP_R, xs = (a - rap_sole.x) * RAP_R - rap_pende;
+	float v = clamp((y + 0.6) / 9.6, 0.0, 1.0), o = rap_ora, n = rap_notte;
+	float lato = exp(-xs * xs / 190.0);                    // la meta del cielo verso il sole è più calda
+	vec3 alto = mix(vec3(0.012, 0.018, 0.034), vec3(0.007, 0.010, 0.022), o);
+	vec3 g = rap_scala(vec3(0.92, 0.36, 0.055), vec3(0.62, 0.17, 0.022), vec3(0.22, 0.062, 0.022), alto, v);
+	vec3 b = rap_scala(vec3(0.80, 0.16, 0.012), vec3(0.36, 0.062, 0.010), vec3(0.085, 0.026, 0.018), alto, v);
+	vec3 col = mix(g, b, o);
+	vec3 fred = rap_scala(vec3(0.21, 0.072, 0.016), vec3(0.10, 0.038, 0.014), vec3(0.026, 0.021, 0.026), alto, v);
+	col = mix(mix(fred, fred * 0.55, o), col, 0.20 + 0.80 * lato);
+	// nuvole a pennellate larghe, coricate, accese da sotto dalla parte del sole
+	vec2 pn = vec2(x * 0.115 + 0.04 * y, y * 0.62 - 0.05 * x);
+	float w = fbm(pn * 1.3 + 3.0); float nu = fbm(pn + vec2(w * 1.1, w * 0.5) + 1.7), nu2 = fbm(pn + vec2(w * 1.1, w * 0.5) + vec2(1.7, 1.93));
+	float banco = smoothstep(0.42, 0.60, nu) * smoothstep(0.05, 0.22, v) * (1.0 - 0.45 * smoothstep(0.75, 1.0, v));
+	float acc = clamp((nu2 - nu) * 5.0 + 0.45, 0.0, 1.0);
+	vec3 scura = mix(vec3(0.085, 0.026, 0.012), vec3(0.014, 0.010, 0.013), smoothstep(0.25, 0.95, v)) * (1.0 - 0.45 * o);
+	vec3 accesa = mix(vec3(0.26, 0.070, 0.012), mix(vec3(1.10, 0.36, 0.045), vec3(0.95, 0.15, 0.012), o), lato);
+	col = mix(col, mix(scura, accesa, acc * acc * (1.0 - 0.55 * v)), banco * 0.88);
+	// mare dipinto in fondo, con la strada di luce
+	float oriz = 0.62; float m = smoothstep(0.05, -0.05, y - oriz + 0.05 * sin(x * 0.7));
+	float onda = vn(vec2(x * 0.9, y * 8.0)) * 0.6 + vn(vec2(x * 2.3, y * 19.0)) * 0.4;
+	vec3 mare = mix(vec3(0.050, 0.040, 0.045), vec3(0.45, 0.19, 0.06), onda * onda * (0.35 + lato)) * (1.0 - 0.4 * o);
+	mare += mix(vec3(1.5, 0.75, 0.25), vec3(1.4, 0.36, 0.07), o) * exp(-xs * xs / (3.0 + 2.5 * max(oriz - y, 0.0))) * smoothstep(0.42, 0.62, onda);
+	col = mix(col, mare, m);
+	// la notte: petrolio, quasi nero
+	vec3 nott = rap_scala(vec3(0.010, 0.017, 0.028), vec3(0.007, 0.012, 0.022), vec3(0.004, 0.007, 0.014), vec3(0.002, 0.003, 0.008), v) * (0.7 + 0.6 * nu);
+	col = mix(col, nott, n);
+	// la lampada dietro la tela: disco, orlo, alone nella trama
+	float d = length(vec2(xs, y - rap_sole.y)), rs = rap_sole.z, f = rap_sole.w;
+	vec3 cs = mix(vec3(1.0, 0.46, 0.070), vec3(1.0, 0.20, 0.015), smoothstep(0.0, 0.85, o));
+	float disco = smoothstep(rs + 0.05, rs - 0.10, d);
+	float cuore = 1.0 - 0.30 * smoothstep(0.0, rs, d);
+	// il disco è seta su un telaio: raggi appena più scuri, un orlo
+	float rag = abs(fract(atan(y - rap_sole.y, xs) * 8.0 / TAU) - 0.5) * 2.0; float telaio = 1.0 - 0.10 * smoothstep(0.94, 1.0, rag) * smoothstep(0.3, 1.0, d / rs);
+	float alone = 0.62 * exp(-max(d - rs, 0.0) * 0.60) + 0.16 * exp(-max(d - rs, 0.0) * 0.20);
+	col += cs * f * alone * (1.0 - 0.35 * banco);
+	col = mix(col, cs * (0.25 + 2.7 * f) * cuore * telaio, disco * smoothstep(0.0, 0.25, f) * (1.0 - 0.9 * n));
+	// centine e catene, 1,2 m dietro: si intuiscono dove la luce le stampa sulla tela
+	float cost = abs(fract(a / 0.12566) - 0.5) * 0.12566 * RAP_R; float ombra_c = smoothstep(0.16, 0.02, cost);
+	if (fine > 0.5) {
+		col *= 1.0 - 0.22 * ombra_c * (0.35 + 0.65 * lato) * (1.0 - n) * (1.0 - disco * 0.6);
+		// pennello, trama, cuciture, pieghe, colature
+		col *= 0.86 + 0.28 * vn(vec2(x * 1.1 + y * 0.8, y * 11.0 + sin(x * 0.7)));
+		col *= 0.93 + 0.14 * vn(vec2(x * 38.0, y * 38.0));
+		float cu = abs(fract(x / 3.05) - 0.5) * 3.05; col *= mix(0.55, 1.0, smoothstep(0.0, 0.03, cu)) * (1.0 + 0.10 * exp(-cu * 9.0));
+		col *= 0.93 + 0.10 * sin(x * 2.05 + sin(y * 0.8) * 0.9);
+		float cr = smoothstep(0.62, 0.86, vn(vec2(x * 2.3, 1.0))) * vn(vec2(x * 7.0, y * 0.6)); col *= mix(vec3(1.0), vec3(0.50, 0.36, 0.26), cr * smoothstep(0.1, 0.8, v));
+	}
+	// dietro la tela: il ferro della nave. Si vede dagli strappi e, per un decimo di secondo, dappertutto
+	float corr = step(abs(fract((y + 0.4) / 2.3) - 0.5) * 2.3, 0.06); float ossa = max(step(cost, 0.085), corr);
+	float catena = step(rap_seg(vec2(xs, y - rap_sole.y), vec2(0.0, rs), vec2(rap_sagoma.x - 0.05 * rap_sagoma.w, rap_sagoma.y + 0.83), 0.035), 0.0) * step(0.5, rap_sagoma.z) * step(rap_sagoma.z, 1.5);
+	catena = max(catena, step(abs(xs), 0.035) * step(rap_sole.y + rs, y)) * step(0.35, fract(y * 9.0));
+	float bimbo = rap_sagoma.z > 0.5 ? rap_bimbo(vec2((xs - rap_sagoma.x) * rap_sagoma.w, y - rap_sole.y - rap_sagoma.y), rap_sagoma.z) : 0.0;
+	float opaco = clamp(ossa * 0.9 + catena + bimbo, 0.0, 1.0);
+	vec3 lam = vec3(0.60, 0.76, 1.0) * rap_lampo * (0.7 + 0.6 * vn(vec2(x * 0.25, y * 0.3)));
+	vec3 dietro = vec3(0.020, 0.018, 0.020) * (0.5 + vn(vec2(x * 1.1, y * 1.6))) * (1.0 - 0.7 * ossa) + lam * 2.0 * (1.0 - opaco);
+	dietro += cs * f * 0.10 * exp(-max(d - rs, 0.0) * 0.5) * (1.0 - ossa * 0.5);
+	// (nello strappo il disco è nudo: ferro e lampadine)
+	vec2 gq = vec2(xs, y - rap_sole.y) / 0.62; gq.x += 0.5 * mod(floor(gq.y), 2.0); vec2 fg = fract(gq) - 0.5;
+	float viva = step(0.18 + 0.45 * n, h21(floor(gq) + 3.0)); float den = step(d, rs);
+	dietro += den * (viva * exp(-dot(fg, fg) * 38.0) * vec3(1.0, 0.60, 0.24) * 2.2 * max(f, 0.05) + vec3(0.24, 0.09, 0.025) * f);
+	dietro *= 1.0 - 0.85 * clamp(step(abs(d - rs), 0.06) + den * (step(abs(xs), 0.03) + step(abs(y - rap_sole.y), 0.03)), 0.0, 1.0);
+	col = mix(col, col * 0.4 + lam * 1.3 * (1.0 - opaco), clamp(rap_lampo, 0.0, 1.0) * 0.88);
+	float cu2 = abs(fract(x / 3.05) - 0.5) * 3.05;
+	float buchi = smoothstep(0.665, 0.69, fbm(vec2(x * 1.15 + 7.0, y * 0.42 + 3.0)) + 0.13 * smoothstep(0.45, 0.0, cu2) + 0.05 * smoothstep(0.6, 1.0, v) - 0.05 - 0.4 * disco);
+	vec2 qs = vec2(xs + rap_pende, y); float st = rap_strappo(qs, 1.0);
+	float ap = max(buchi, st);
+	float lembo = clamp(rap_strappo(qs + vec2(0.0, 0.02), 1.07) - st, 0.0, 1.0) + smoothstep(0.64, 0.665, fbm(vec2(x * 1.15 + 7.0, y * 0.42 + 3.0)) + 0.13 * smoothstep(0.45, 0.0, cu2) + 0.05 * smoothstep(0.6, 1.0, v) - 0.05 - 0.4 * disco) * (1.0 - buchi);
+	if (fine > 0.5) col = mix(col, col * 0.55 + vec3(0.20, 0.13, 0.08) * (0.25 + lato) * (1.0 - n), clamp(lembo, 0.0, 1.0) * 0.75);
+	return max(mix(col, dietro, ap), vec3(0.0));
+}

@@ -1,0 +1,342 @@
+class_name GuscioRapide
+extends Node3D
+## La scenografia delle rapide: roccia, tela, acqua, pedana, giungla di plastica, torce. Nessuna logica: la monta RapideGioco.
+
+const RES := "res://assets/rapide/"
+const GIUNGLA := "res://assets/fiume_lento/"
+const TEX := "res://assets/fiume_lento/texture/roccia_ocra_"
+const S := "res://assets/rapide/shader/"
+
+var m_roccia: ShaderMaterial
+var m_tela: ShaderMaterial
+var m_acqua: ShaderMaterial
+var corpo: StaticBody3D
+## Undici torce finte: posizione della fiamma (R).
+var torce: Array[Vector3] = []
+var fiamme: Array[MeshInstance3D] = []
+var _legno: StandardMaterial3D
+var _ferro: StandardMaterial3D
+var _gomma := {}
+
+
+func costruisci() -> void:
+	_materiali()
+	_roccia()
+	_tela()
+	_acqua()
+	_pedana()
+	_torce()
+	_giungla()
+	_soffitto()
+
+
+func materiali_cielo() -> Array[ShaderMaterial]:
+	return [m_tela, m_roccia, m_acqua]
+
+
+## Le stesse pozze per il disegno e per la presa: [param attive] le pozze con l'acqua.
+func aggiorna_pozze(attive: Dictionary = {}) -> void:
+	var p := PiantaRapide.pozze()
+	var a := PackedVector4Array()
+	var b := PackedVector4Array()
+	for k in p:
+		var q: Dictionary = p[k]
+		a.append(Vector4(q["centro"].x, q["centro"].z, q["semi"].x, q["semi"].y))
+		b.append(Vector4(q["centro"].y, 1.0 if q["quadrata"] else 0.0, float(attive.get(k, 1.0)), 0.0))
+	m_roccia.set_shader_parameter(&"pozze", a)
+	m_roccia.set_shader_parameter(&"pozze_dati", b)
+	m_roccia.set_shader_parameter(&"n_pozze", a.size())
+
+
+func _materiali() -> void:
+	m_roccia = ShaderMaterial.new()
+	m_roccia.shader = load(S + "roccia_rapide.gdshader")
+	for k in ["col", "nrm", "orh"]:
+		m_roccia.set_shader_parameter(StringName(k + "_tex"), load(TEX + k + ".jpg"))
+	m_roccia.set_shader_parameter(&"bagnato_fin", float(PiantaRapide.dati()["BAGNATO"]))
+	m_tela = ShaderMaterial.new()
+	m_tela.shader = load(S + "tela_rapide.gdshader")
+	m_acqua = ShaderMaterial.new()
+	m_acqua.shader = load(S + "pozza_rapide.gdshader")
+	m_acqua.set_shader_parameter(&"alture", load(RES + "alture.png"))
+	for m in materiali_cielo():
+		m.set_shader_parameter(&"rap_origine", global_position)
+	aggiorna_pozze()
+	_legno = StandardMaterial3D.new()
+	_legno.albedo_color = Color(0.30, 0.19, 0.11)
+	_legno.roughness = 0.62
+	_legno.normal_enabled = true
+	_legno.normal_texture = load("res://assets/fiume_lento/texture/cemento_nrm.jpg")
+	_legno.uv1_triplanar = true
+	_legno.uv1_scale = Vector3(0.6, 4.0, 4.0)
+	_ferro = StandardMaterial3D.new()
+	_ferro.albedo_color = Color(0.02, 0.019, 0.02)
+	_ferro.roughness = 0.7
+	_ferro.metallic = 0.0
+
+
+func _roccia() -> void:
+	var s := (load(RES + "roccia_rapide.glb") as PackedScene).instantiate() as Node3D
+	s.name = "Roccia"
+	add_child(s)
+	for m in s.find_children("*", "MeshInstance3D", true, false):
+		(m as MeshInstance3D).material_override = m_roccia
+	corpo = StaticBody3D.new()
+	corpo.name = "Corpo"
+	corpo.collision_layer = Layers.WORLD
+	corpo.collision_mask = 0
+	corpo.set_meta(&"superficie", &"roccia")
+	add_child(corpo)
+	var c := (load(RES + "corpo_rapide.glb") as PackedScene).instantiate()
+	for m in c.find_children("*", "MeshInstance3D", true, false):
+		var f := CollisionShape3D.new()
+		f.shape = (m as MeshInstance3D).mesh.create_trimesh_shape()
+		corpo.add_child(f)
+	c.free()
+
+
+func _griglia(nu: int, nv: int, f: Callable, gira := false) -> ArrayMesh:
+	var st := SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	for j in nv + 1:
+		for i in nu + 1:
+			st.set_uv(Vector2(float(i) / nu, float(j) / nv))
+			st.add_vertex(f.call(float(i) / nu, float(j) / nv))
+	for j in nv:
+		for i in nu:
+			var a := j * (nu + 1) + i
+			var c := a + nu + 1
+			for k in ([a, c, a + 1, a + 1, c, c + 1] if gira else [a, a + 1, c, a + 1, c + 1, c]):
+				st.add_index(k)
+	st.generate_normals()
+	return st.commit()
+
+
+func _mesh(m: Mesh, mat: Material, pos := Vector3.ZERO, ombra := true, padre: Node = self) -> MeshInstance3D:
+	var mi := MeshInstance3D.new()
+	mi.mesh = m
+	mi.material_override = mat
+	mi.position = pos
+	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON if ombra else GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	padre.add_child(mi)
+	return mi
+
+
+## La tela: 263 gradi, dal muro nord fino dietro la gola, da sotto la roccia fin quasi al soffitto.
+func _tela() -> void:
+	var t := _mesh(_griglia(180, 10, func(u: float, w: float) -> Vector3:
+		return PiantaRapide.pol(lerpf(-62.0, 206.0, u), 21.5, lerpf(-4.0, 9.4, w))), m_tela, Vector3.ZERO, false)
+	t.name = "Tela"
+
+
+func _acqua() -> void:
+	# il velo del bacino nord (due quote, la soglia a R5), le due pozze della spiaggia
+	for q in [["VeloA", -164.0, -91.0, -0.95], ["VeloB", -91.0, -40.0, -1.15]]:
+		var y: float = q[3]
+		_mesh(_griglia(36, 20, func(u: float, w: float) -> Vector3:
+			return PiantaRapide.pol(lerpf(q[1], q[2], u), lerpf(8.2, 21.2, w), y), true), m_acqua, Vector3.ZERO, false).name = q[0]
+	var p := PiantaRapide.pozze()
+	for k in p:
+		if k in [&"A", &"B"]:
+			continue
+		var c: Vector3 = p[k]["centro"]
+		var s: Vector2 = p[k]["semi"]
+		var m: Mesh
+		if p[k]["quadrata"]:
+			var pm := PlaneMesh.new()
+			pm.size = s * 2.0 + Vector2(0.12, 0.12)
+			m = pm
+		else:
+			m = _griglia(40, 5, func(u: float, w: float) -> Vector3: return Vector3(cos(u * TAU) * s.x * w * 1.12, 0, sin(u * TAU) * s.y * w * 1.12), true)
+		_mesh(m, m_acqua, c, false).name = "Pelo%s" % k
+
+
+func _pedana() -> void:
+	var d: Dictionary = PiantaRapide.dati()["PEDANA"]
+	var g := Node3D.new()
+	g.name = "Pedana"
+	add_child(g)
+	var x0: float = d["x"][0]
+	var x1: float = d["x"][1]
+	var z0: float = d["z"][0]
+	var z1: float = d["z"][1]
+	var y: float = d["y"]
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 4
+	var n := int((x1 - x0) / 0.2)
+	for i in n:
+		var b := BoxMesh.new()
+		var l := z1 - z0 + rng.randf_range(-0.10, 0.10)
+		b.size = Vector3(0.186, 0.05, l)
+		var t := _mesh(b, _legno, Vector3(x0 + 0.1 + i * 0.2, y - 0.025 + rng.randf_range(-0.004, 0.004), (z0 + z1) * 0.5 + rng.randf_range(-0.04, 0.04)), true, g)
+		t.rotation = Vector3(rng.randf_range(-0.001, 0.001), rng.randf_range(-0.004, 0.004), rng.randf_range(-0.012, 0.012))
+	for z in [z0 + 0.4, 0.2, 1.9, z1 - 0.4]:
+		var b := BoxMesh.new()
+		b.size = Vector3(x1 - x0, 0.16, 0.12)
+		_mesh(b, _legno, Vector3((x0 + x1) * 0.5, y - 0.13, z), true, g)
+	scatola(Vector3(x1 - x0, 0.3, z1 - z0), Vector3((x0 + x1) * 0.5, y - 0.15, (z0 + z1) * 0.5), &"legno")
+	# il corrimano di bambù: aperto davanti al primo scoglio
+	for q in [[Vector3(x1 - 0.08, y, z0 + 1.0), 90.0], [Vector3(x1 - 0.08, y, 2.45), 90.0], [Vector3(x1 - 0.08, y, 3.9), 90.0],
+			[Vector3(x1 - 1.1, y, z0 + 0.08), 0.0], [Vector3(x1 - 3.1, y, z0 + 0.08), 0.0], [Vector3(x1 - 1.1, y, z1 - 0.08), 0.0], [Vector3(x1 - 3.1, y, z1 - 0.08), 0.0]]:
+		if q[0].z > 3.0 and q[1] == 90.0:
+			modello("corrimano_bambu", q[0], q[1], 0.97, Vector3(0.9, 1, 1))
+		else:
+			modello("corrimano_bambu", q[0], q[1], 0.97)
+		scatola(Vector3(2.0, 1.0, 0.1) if q[1] == 0.0 else Vector3(0.1, 1.0, 2.0), q[0] + Vector3.UP * 0.5, &"legno")
+
+
+func scatola(misura: Vector3, pos: Vector3, superficie := &"roccia") -> StaticBody3D:
+	var b := StaticBody3D.new()
+	b.collision_layer = Layers.WORLD
+	b.collision_mask = 0
+	b.set_meta(&"superficie", superficie)
+	var f := CollisionShape3D.new()
+	var s := BoxShape3D.new()
+	s.size = misura
+	f.shape = s
+	b.add_child(f)
+	b.position = pos
+	add_child(b)
+	return b
+
+
+static var _alti := {}
+
+
+## Un modello della giungla finta, alto [param alto] m, coi piedi in [param pos].
+func modello(nome: String, pos: Vector3, yaw := 0.0, alto := 0.0, k := Vector3.ONE) -> Node3D:
+	var n := (load(GIUNGLA + nome + ".glb") as PackedScene).instantiate() as Node3D
+	add_child(n)
+	if not _alti.has(nome):
+		var h := 0.0
+		for m in n.find_children("*", "MeshInstance3D", true, false):
+			var b: AABB = (m as MeshInstance3D).mesh.get_aabb()
+			h = maxf(h, b.size.y)
+		_alti[nome] = h
+	var s: float = alto / float(_alti[nome]) if alto > 0.0 else 1.0
+	n.scale = k * s
+	n.position = pos
+	n.rotation_degrees.y = yaw
+	return n
+
+
+## La quota della roccia sotto (x, z), con un raggio (la fisica dev'essere già attiva).
+func a_terra(x: float, z: float, da := 8.0) -> float:
+	var sp := get_world_3d().direct_space_state
+	var o := global_position
+	var q := PhysicsRayQueryParameters3D.create(o + Vector3(x, da, z), o + Vector3(x, -6.0, z), Layers.WORLD)
+	var h := sp.intersect_ray(q)
+	return h["position"].y - o.y if not h.is_empty() else -1.0
+
+
+func _torce() -> void:
+	var fm := _griglia(6, 12, func(u: float, w: float) -> Vector3:
+		var l := 0.115 * pow(1.0 - w, 0.7) * (0.55 + 1.5 * w)
+		return Vector3((u - 0.5) * 2.0 * l, w * 0.52, 0.0))
+	var mat := ShaderMaterial.new()
+	mat.shader = load(S + "seta.gdshader")
+	var v := PackedVector4Array()
+	# a nord della pozza A, attorno a B, sulla spiaggia, nella gola (labs/visione/rapide/rapide_lav/torce.py)
+	for q in [[15.6, -6.0], [18.4, -6.1], [23.6, -5.9], [32.9, -3.4], [36.6, 0.2], [38.9, 1.2], [41.2, 7.0], [37.4, 14.6], [30.6, 22.4], [24.0, 24.6], [13.4, 4.9]]:
+		var y := a_terra(q[0], q[1])
+		var h := 1.55
+		var c := CylinderMesh.new()
+		c.top_radius = 0.035
+		c.bottom_radius = 0.045
+		c.height = h + 0.3
+		_mesh(c, _legno, Vector3(q[0], y + h * 0.5 - 0.15, q[1])).name = "Asta"
+		var t := CylinderMesh.new()
+		t.top_radius = 0.13
+		t.bottom_radius = 0.06
+		t.height = 0.20
+		_mesh(t, _ferro, Vector3(q[0], y + h + 0.08, q[1])).name = "Braciere"
+		for g in 3:
+			var f := _mesh(fm, mat, Vector3(q[0], y + h + 0.16, q[1]), false)
+			f.rotation.y = g * PI / 3.0 + q[0]
+			f.set_instance_shader_parameter(&"fase", fmod(q[0] * 0.37 + g * 0.21, 1.0))
+			fiamme.append(f)
+		torce.append(Vector3(q[0], y + h + 0.40, q[1]))
+		v.append(Vector4(q[0], y + h + 0.40, q[1], 1.0))
+	v.append(Vector4.ZERO)
+	m_acqua.set_shader_parameter(&"torce", v)
+
+
+func _giungla() -> void:
+	# [modello, x, z, gradi, altezza, inclinazione]
+	for q in [["palma_finta", 13.9, -5.3, 20, 5.2, 0.10], ["palma_finta", 21.2, -5.9, 200, 6.2, -0.12], ["palma_finta", 22.2, -5.4, 80, 4.6, 0.20], ["palma_finta", 34.4, -4.4, 130, 6.6, 0.10],
+			["palma_finta", 36.6, -2.6, 40, 5.0, -0.16], ["palma_finta", 41.0, 3.6, 300, 6.0, 0.12], ["palma_finta", 39.9, 17.0, 10, 5.6, -0.14], ["palma_finta", 38.0, 19.6, 160, 4.8, 0.10],
+			["palma_finta", 8.0, 6.6, 60, 5.4, 0.12], ["palma_finta", 30.4, 6.0, 250, 0.0, 0.0], ["totem_tiki", 19.9, -6.2, 170, 3.3, 0.05], ["totem_tiki", 36.3, -0.6, 235, 2.9, -0.06],
+			["fiori", 12.9, -4.9, 0, 0.9, 0.0], ["fiori", 34.9, 0.6, 90, 0.8, 0.0], ["fiori", 40.1, 13.8, 30, 0.9, 0.0], ["fiori", 24.8, -5.7, 200, 0.8, 0.0], ["corallo", 39.9, 6.4, 0, 1.1, 0.0],
+			["scimmia", 29.6, 2.1, -60, 1.25, 0.0], ["pappagallo", 36.9, 16.3, 210, 0.9, 0.0], ["tartaruga", 37.6, 12.9, 120, 0.7, 0.0], ["capanna_tiki", 12.6, 8.2, 120, 2.6, 0.0]]:
+		if q[4] == 0.0:
+			continue
+		var y := a_terra(q[1], q[2])
+		var n := modello(q[0], Vector3(q[1], y - 0.05, q[2]), q[3], q[4])
+		n.rotation.z = q[5]
+	# le liane dall'alto, solo dove non si passa
+	for q in [[16.8, -6.3, 6.2, 3.4], [26.6, -6.4, 6.4, 3.8], [31.0, -6.1, 6.2, 3.0], [6.9, -1.9, 4.9, 2.4], [6.8, 5.0, 4.6, 2.2]]:
+		modello("liane", Vector3(q[0], q[2], q[1]), q[0] * 40.0, q[3])
+	# le barche in secca
+	gommone(Vector3(21.9, -1.02, -5.0), Color(0.95, 0.42, 0.10), Vector3(0.14, 0.5, 0.10))
+	gommone(Vector3(13.4, -0.72, -3.6), Color(0.88, 0.62, 0.10), Vector3(-0.10, 1.4, 0.20))
+	gommone(Vector3(37.6, -0.62, 16.4), Color(0.75, 0.16, 0.08), Vector3(0.0, 0.2, 1.15))
+
+
+## Un gommone delle rapide a sei posti (quello del tunnel, qui da solo). Origine sotto il fondo.
+func gommone(pos: Vector3, colore: Color, giro := Vector3.ZERO) -> Node3D:
+	var n := Node3D.new()
+	n.position = pos
+	n.rotation = giro
+	add_child(n)
+	if not _gomma.has(colore):
+		var g := StandardMaterial3D.new()
+		g.albedo_color = colore
+		g.roughness = 0.48
+		_gomma[colore] = g
+	var gom: Material = _gomma[colore]
+	var t := TorusMesh.new()
+	t.inner_radius = 0.86
+	t.outer_radius = 1.44
+	t.rings = 56
+	t.ring_segments = 20
+	for y in [0.27, 0.58]:
+		_mesh(t, gom, Vector3.UP * y, true, n).scale = Vector3.ONE * (1.0 if y < 0.4 else 0.97)
+	var c := CylinderMesh.new()
+	c.top_radius = 1.1
+	c.bottom_radius = 1.1
+	c.height = 0.05
+	_mesh(c, _ferro, Vector3.UP * 0.16, true, n)
+	for k in 6:
+		var a := TAU * k / 6.0
+		var m := CapsuleMesh.new()
+		m.radius = 0.17
+		m.height = 0.78
+		var s := _mesh(m, gom, Vector3(cos(a) * 0.72, 0.42, sin(a) * 0.72), true, n)
+		s.basis = Basis(Vector3.UP, -a) * Basis(Vector3.RIGHT, PI * 0.5)
+		var h := TorusMesh.new()
+		h.inner_radius = 0.05
+		h.outer_radius = 0.08
+		h.rings = 12
+		h.ring_segments = 6
+		var b := a + PI / 6.0
+		var u := _mesh(h, _ferro, Vector3(cos(b) * 1.43, 0.56, sin(b) * 1.43), false, n)
+		u.basis = Basis(Vector3.UP, -b) * Basis(Vector3.BACK, PI * 0.5)
+	return n
+
+
+## Il soffitto: lamiera nera, travi che scendono a raggiera verso la tela, due altoparlanti spenti.
+func _soffitto() -> void:
+	var nero := StandardMaterial3D.new()
+	nero.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	nero.albedo_color = Color(0.006, 0.007, 0.010)
+	nero.cull_mode = BaseMaterial3D.CULL_DISABLED
+	var b := BoxMesh.new()
+	b.size = Vector3(46.0, 0.2, 42.0)
+	_mesh(b, nero, Vector3(22.5, 9.45, 12.5), false).name = "Soffitto"
+	var q := BoxMesh.new()
+	q.size = Vector3(46.0, 9.0, 0.2)
+	_mesh(q, nero, Vector3(22.5, 5.2, -8.35), false).name = "FondoNord"
+	for k in 9:
+		var t := BoxMesh.new()
+		t.size = Vector3(0.16, 0.34, 40.0)
+		_mesh(t, _ferro, Vector3(3.0 + k * 4.9, 9.15, 12.5), false)
