@@ -474,7 +474,8 @@ func _arredi() -> void:
 	_metti("timbri", Vector3(0.82, piano, -3.0), -10.0)
 	_metti("bicchiere", Vector3(0.88, piano, -2.7), 0.0)
 	_metti("cerotti", Vector3(0.66, piano, -3.02), 15.0)
-	_metti("cestino", Vector3(1.15, 0, -2.9), 0.0)
+	# (contro il muro accanto alla scrivania, con la sua collisione)
+	_forma_di(_metti("cestino", Vector3(1.15, 0, -L + 0.125), 0.0))
 	_metti("lettino", Vector3(L - 0.45, 0, 1.95), 0.0)
 	_forma(Vector3(0.8, 0.65, 1.9), Vector3(L - 0.45, 0.325, 1.95))
 	_metti("tenda_binario", Vector3(2.3, H, 1.55), 90.0)
@@ -617,10 +618,12 @@ func _schermo_lungo(c: Vector3) -> void:
 	for d in LASTRE + [["", -0.15]]:
 		for k in [-0.09, 0.09]:
 			_box(Vector3(0.028, 0.045, 0.012), Vector3(c.x + float(d[1]) - SCHERMO_X + k, h * 0.5 - 0.004, 0.120), acciaio, n)
-	# il tubo zincato della corrente, dalla cornice al pulsante
+	# il tubo zincato della corrente, dalla cornice al bordo di sopra della cassetta gialla del pulsante (a 1,72 m), a sinistra
+	# della gabbia del lampeggiante
 	var x0 := SCHERMO_X + SCHERMO * 0.5 + 0.05
-	_box(Vector3(PULSANTE_LUNGO_X - x0 + 0.011, 0.022, 0.022), Vector3((x0 + PULSANTE_LUNGO_X + 0.011) * 0.5, cy, -L + 0.013), acciaio)
-	_box(Vector3(0.022, cy - 1.25, 0.022), Vector3(PULSANTE_LUNGO_X, (cy + 1.25) * 0.5, -L + 0.0131), acciaio)
+	var x1 := PULSANTE_LUNGO_X - 0.22
+	_box(Vector3(x1 - x0 + 0.011, 0.022, 0.022), Vector3((x0 + x1 + 0.011) * 0.5, cy, -L + 0.013), acciaio)
+	_box(Vector3(0.022, cy - 1.712, 0.022), Vector3(x1, (cy + 1.712) * 0.5, -L + 0.0131), acciaio)
 
 
 ## «La riga di marea»: un velo solo per quota nel mondo, sopra i materiali di muri, pavimento e mobili. Restano fuori le
