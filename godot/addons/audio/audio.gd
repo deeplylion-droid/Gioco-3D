@@ -33,6 +33,8 @@ const RespiroNave := preload("res://addons/audio/respiro_nave.gd")
 const Nascosta := preload("res://addons/audio/nascosta.gd")
 const VoceAcqua := preload("res://addons/audio/voce_acqua.gd")
 const Corpo := preload("res://addons/audio/corpo.gd")
+const Copione := preload("res://addons/audio/copione.gd")
+const Spartito := preload("res://addons/audio/spartito.gd")
 
 const BUS_MUSICA := &"Musica"
 const BUS_AMBIENTE := &"Ambiente"
@@ -305,6 +307,7 @@ var respiro: RespiroNave
 var nascosta: Nascosta
 var acqua: VoceAcqua
 var corpo: Corpo
+var copioni: Copione
 var ascolto: StringName = &"cuffie"
 var colpi_attenuati := false
 var _loop: Array[AudioLoop] = []     # tutti i loop creati (per ferma_tutto)
@@ -325,8 +328,9 @@ func _ready() -> void:
 		nascosta = Nascosta.new()
 		acqua = VoceAcqua.new()
 		corpo = Corpo.new()
+		copioni = Copione.new()
 		for n: Array in [[missaggio, "Missaggio"], [stanze, "Stanze"], [respiro, "Respiro"], [nascosta, "Nascosta"],
-				[acqua, "Acqua"], [corpo, "Corpo"]]:
+				[acqua, "Acqua"], [corpo, "Corpo"], [copioni, "Copione"]]:
 			(n[0] as Node).name = n[1]
 			add_child(n[0])
 			n[0].call(&"prepara", self)
@@ -404,6 +408,17 @@ func _priorita(bus: StringName) -> int:
 func quadro(nome: StringName, secondi := 1.0, acceso := true) -> void:
 	if missaggio:
 		missaggio.quadro(nome, secondi, acceso)
+
+
+## Un momento chiave al decimo di secondo (addons/audio/copioni.json): vedi copione.gd.
+func copione(nome: StringName, posti := {}, da := 0.0) -> void:
+	if copioni:
+		copioni.comincia(nome, posti, da)
+
+
+func ferma_copione(nome: StringName, dissolvenza := 0.4) -> void:
+	if copioni:
+		copioni.ferma(nome, dissolvenza)
 
 
 ## Un suono che corre lungo un percorso (un tubo sopra la testa) a [param velocita] metri al secondo; alla fine muore.
@@ -526,7 +541,17 @@ func _avvia(p: Node) -> void:
 		p.play()
 	else:
 		var s: AudioStream = p.get(&"stream")
-		p.set_meta(&"finto_fino", _orologio + (s.get_length() if s else 0.0))
+		p.set_meta(&"finto_fino", _orologio + durata(s))
+
+
+## Quanto dura uno stream (di uno con le varianti, la più lunga).
+static func durata(s: AudioStream) -> float:
+	if s is AudioStreamRandomizer:
+		var d := 0.0
+		for i in (s as AudioStreamRandomizer).streams_count:
+			d = maxf(d, durata((s as AudioStreamRandomizer).get_stream(i)))
+		return d
+	return s.get_length() if s else 0.0
 
 
 func _finto(p: Node) -> bool:
@@ -1100,9 +1125,9 @@ func _aggiorna_bus(delta: float) -> void:
 		amb -= 12.0
 		eff -= 14.0
 	if missaggio:
-		taglio = minf(taglio, missaggio.taglio())
+		taglio = minf(taglio, minf(missaggio.taglio(), copioni.taglio()))
 	var k := 1.0 - exp(-4.0 * delta)
-	_lpf_attuale = exp(lerpf(log(_lpf_attuale), log(taglio), 1.0 - exp(-(10.0 if pausa else 5.0) * delta)))
+	_lpf_attuale = exp(lerpf(log(_lpf_attuale), log(taglio), 1.0 - exp(-(10.0 if pausa else (30.0 if copioni and copioni.taglio() < 19000.0 else 5.0)) * delta)))
 	var im := AudioServer.get_bus_index(BUS_MONDO)
 	if _lpf and im >= 0:
 		_lpf.cutoff_hz = _lpf_attuale

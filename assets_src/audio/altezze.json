@@ -27,6 +27,13 @@
    43
   ]
  ],
+ "effetti/gomma_vetro": [
+  [
+   0.02,
+   null,
+   84
+  ]
+ ],
  "enigmi/nota_campana": [
   [
    0.05,
@@ -60,6 +67,27 @@
    0.5,
    1.6,
    61
+  ]
+ ],
+ "musica/carillon_nota": [
+  [
+   0.02,
+   null,
+   84
+  ]
+ ],
+ "tecnici/anello_pompa": [
+  [
+   0.02,
+   null,
+   60
+  ]
+ ],
+ "torre/cavo_canta": [
+  [
+   0.02,
+   null,
+   67
   ]
  ]
 }

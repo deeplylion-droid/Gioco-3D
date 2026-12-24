@@ -1,0 +1,99 @@
+{
+ "menu": [
+  {"t": 0.0,  "fai": "quadro", "nome": "menu_sotto", "in": 0.01},
+  {"t": 0.05, "fai": "suona", "nome": "cuore_pompa", "db": -14},
+  {"t": 0.5,  "fai": "suona", "nome": "acqua_copre", "db": -12},
+  {"t": 1.16, "fai": "suona", "nome": "cuore_pompa", "db": -14},
+  {"t": 1.9,  "fai": "quadro", "nome": "menu_sotto", "in": 0.35, "acceso": false},
+  {"t": 1.9,  "fai": "suona", "nome": "riemersione", "db": -2},
+  {"t": 2.1,  "fai": "suona", "nome": "nave_catena", "db": 4},
+  {"t": 2.6,  "fai": "suona", "nome": "tuono_vicino", "db": -4},
+  {"t": 6.5,  "fai": "sigla", "da": 0.0, "a": 33.0, "db": -14, "dove": "altoparlante"},
+  {"t": 8.0,  "fai": "suona", "nome": "lei_striscia", "db": -6, "dove": "luce"},
+  {"t": 14.0, "fai": "suona", "nome": "mare_colpo", "db": 6},
+  {"t": 14.6, "fai": "suona", "nome": "nave_gemito", "db": 4},
+  {"t": 14.9, "fai": "suona", "nome": "lei_palpebra", "db": -2, "dove": "lei"},
+  {"t": 18.5, "fai": "suona", "nome": "goccia_acqua", "db": 0, "dove": "lei"},
+  {"t": 36.4, "fai": "pioggia", "db": -12, "in": 1.2},
+  {"t": 39.5, "fai": "suona", "nome": "mare_colpo", "db": 12},
+  {"t": 40.0, "fai": "pioggia", "db": 0, "in": 2.0},
+  {"t": 42.5, "fai": "suona", "nome": "lei_settima_sbagliata", "db": -6, "dove": "lei"},
+  {"t": 53.0, "fai": "pioggia", "db": -12, "in": 3.0},
+  {"t": 58.0, "fai": "pioggia", "db": 0, "in": 4.0}
+ ],
+ "menu_parte": [
+  {"t": 0.0,  "fai": "suona", "nome": "vetro_crepa"},
+  {"t": 0.12, "fai": "silenzio", "per": 0.36},
+  {"t": 0.48, "fai": "rompi"},
+  {"t": 0.48, "fai": "suona", "nome": "tuffo", "db": 6},
+  {"t": 0.50, "fai": "suona", "nome": "acqua_copre", "db": 4}
+ ],
+ "risveglio": [
+  {"t": 0.0,  "fai": "taglio", "hz": 500, "in": 0.01},
+  {"t": 0.0,  "fai": "quadro", "nome": "fischio", "in": 0.01},
+  {"t": 0.0,  "fai": "suona", "nome": "fischio_orecchie"},
+  {"t": 3.0,  "fai": "suona", "nome": "testa_canticchia"},
+  {"t": 9.6,  "fai": "segna", "nome": "occhi"},
+  {"t": 9.6,  "fai": "suona", "nome": "fiato_boccata"},
+  {"t": 9.6,  "fai": "taglio", "hz": 20000, "in": 0.35},
+  {"t": 9.6,  "fai": "quadro", "nome": "fischio", "in": 5.0, "acceso": false}
+ ],
+ "sala": [
+  {"t": 0.0,  "fai": "suona", "nome": "serranda_cade", "dove": "serranda"},
+  {"t": 0.25, "fai": "suona", "nome": "serranda_cade", "dove": "muro_in_fondo", "db": -13, "tono": 0.94},
+  {"t": 2.0,  "fai": "segna", "nome": "lampo"},
+  {"t": 3.2,  "fai": "suona", "nome": "tuono_vicino", "db": 2},
+  {"t": 3.35, "fai": "suona", "nome": "vetri_tremano", "db": 4},
+  {"t": 6.6,  "fai": "pioggia", "db": -26, "in": 1.5},
+  {"t": 13.0, "fai": "pioggia", "db": 0, "in": 4.0}
+ ],
+ "pompa_1": [{"t": 0.0, "fai": "suona", "nome": "anello_pompa", "nota": 55, "campione": 60, "dove": "pompa"}],
+ "pompa_2": [{"t": 0.0, "fai": "suona", "nome": "anello_pompa", "nota": 59, "campione": 60, "dove": "pompa"}],
+ "pompa_3": [{"t": 0.0, "fai": "suona", "nome": "anello_pompa", "nota": 62, "campione": 60, "dove": "pompa"}],
+ "pompe": [
+  {"t": 0.0,  "fai": "suona", "nome": "lampadine_banco"},
+  {"t": 0.6,  "fai": "quadro", "nome": "festa", "in": 0.4},
+  {"t": 1.0,  "fai": "sigla", "da": 28.0, "a": 32.98, "strappata": true, "dove": "altoparlanti", "db": 2},
+  {"t": 5.98, "fai": "suona", "nome": "nastro_sala_strappa", "dove": "altoparlanti"},
+  {"t": 6.0,  "fai": "quadro", "nome": "festa", "in": 1.0, "acceso": false},
+  {"t": 6.4,  "fai": "suona", "nome": "cuore_pompa"},
+  {"t": 7.3,  "fai": "suona", "nome": "cuore_pompa", "db": -2},
+  {"t": 8.5,  "fai": "suona", "nome": "cuore_pompa", "db": -4},
+  {"t": 10.1, "fai": "suona", "nome": "cuore_pompa", "db": -6},
+  {"t": 12.2, "fai": "suona", "nome": "cuore_pompa", "db": -9},
+  {"t": 12.9, "fai": "silenzio", "per": 3.0, "salvo": ["Lei"]},
+  {"t": 14.4, "fai": "suona", "nome": "goccia_nota", "nota": 86, "bus": "Testa", "db": -16},
+  {"t": 15.9, "fai": "suona", "nome": "lei_firma_vicino", "dove": "vasca", "db": -4},
+  {"t": 19.6, "fai": "suona", "nome": "lei_settima_sbagliata", "dove": "vasca"},
+  {"t": 21.0, "fai": "scafo", "come": "appeso", "in": 6.0}
+ ],
+ "show_do": [
+  {"t": 0.0,  "fai": "suona", "nome": "nota_campana", "nota": 72, "campione": 72, "dove": "campana", "db": 3},
+  {"t": 0.9,  "fai": "silenzio", "per": 1.1, "salvo": ["Effetti", "Lei"]},
+  {"t": 2.0,  "fai": "suona", "nome": "lei_settima_giusta", "dove": "lei", "db": 2},
+  {"t": 3.6,  "fai": "scafo", "come": "risolto", "in": 6.0}
+ ],
+ "torre_portone": [
+  {"t": 0.0,  "fai": "silenzio", "per": 6.0, "db": -50},
+  {"t": 6.0,  "fai": "segna", "nome": "lampo"},
+  {"t": 6.0,  "fai": "rompi"},
+  {"t": 7.4,  "fai": "suona", "nome": "tuono_vicino"},
+  {"t": 7.6,  "fai": "suona", "nome": "vetri_tremano", "db": 3}
+ ],
+ "stazione": [
+  {"t": 0.0,  "fai": "quadro", "nome": "stazione", "in": 1.2}
+ ],
+ "portello": [
+  {"t": 0.0,  "fai": "quadro", "nome": "stazione", "in": 0.8},
+  {"t": 0.8,  "fai": "suona", "nome": "lei_portello_sei", "dove": "lei"},
+  {"t": 5.0,  "fai": "segna", "nome": "aspetta"}
+ ],
+ "finale": [
+  {"t": 0.0,  "fai": "silenzio", "per": 9.0, "db": -80},
+  {"t": 1.2,  "fai": "suona", "nome": "goccia_pavimento", "bus": "Testa", "db": -8},
+  {"t": 3.1,  "fai": "suona", "nome": "goccia_pavimento", "bus": "Testa", "db": -10},
+  {"t": 4.4,  "fai": "suona", "nome": "manina", "bus": "Testa", "db": -2},
+  {"t": 6.5,  "fai": "segna", "nome": "nero"},
+  {"t": 7.6,  "fai": "suona", "nome": "testa_settima"}
+ ]
+}

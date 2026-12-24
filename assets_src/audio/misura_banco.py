@@ -73,7 +73,7 @@ def di_lei(d):
         giudica(picco['mano_' + n] - m['silenzio_' + n] > 30, f"dal silenzio al colpo ({n}): {picco['mano_' + n] - m['silenzio_' + n]:.0f} LU")
     v = np.concatenate([mono(y['firma_lontana']), mono(y['spegne_lontana'])])
     # (nella stanza le code si sovrappongono: la mediana di sette letture dentro ogni nota)
-    c = [float(np.median([scarti(v, [(i * .4 + .06 + q, .3, n - 24)])[0] for q in np.linspace(0, .2, 7)])) for i, (n, _) in enumerate(CODA[:5])]
+    c = [float(np.median([scarti(v, [(i * .4 + .02 + q, .3, n - 24)])[0] for q in np.linspace(0, .12, 7)])) for i, (n, _) in enumerate(CODA[:5])]
     giudica(sum(abs(q) < 60 for q in c) >= 4, 'le cinque note, dal Master (centesimi): ' + ' '.join('%+.0f' % q for q in c))
     giudica(m['niente'] < m['pioggia'] - 25, f"il mare trattiene il fiato: da {m['pioggia']:.0f} a {m['niente']:.0f}")
     giudica(m['voce'] > m['niente'] + 8 and m['voce'] < m['pioggia'], f"e sotto c'è una voce: {m['voce']:.0f}")

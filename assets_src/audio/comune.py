@@ -88,7 +88,7 @@ def rifinisci(x: np.ndarray, ciclo: bool = False) -> np.ndarray:
     """Quello che ogni suono deve avere (controllo.py lo misura): niente componente continua, e una coda che muore."""
     from controllo import CC, CODA, coda
     x = f32(x)
-    if abs(float(mono(x).mean())) > CC * .8:
+    if abs(float(mono(x).mean())) > CC * .6:
         x = f32(x - x.mean(axis=0)) if ciclo or len(x) < SR * .3 else hp(x, 18, 1)
         if len(x) < SR * .3 and not ciclo:      # (corto: tolta la media, i bordi devono tornare a zero)
             k = n_of(.002)
@@ -102,14 +102,14 @@ def rifinisci(x: np.ndarray, ciclo: bool = False) -> np.ndarray:
         e = np.cos(np.linspace(0, np.pi / 2, k)) ** 2
         x = x.copy()
         x[-k:] *= e[:, None] if x.ndim == 2 else e
-        x = np.concatenate([x, np.zeros((n_of(.008),) + x.shape[1:], np.float32)])      # (il fiato che serve all'ogg)
+        x = np.concatenate([x, np.zeros((n_of(.02),) + x.shape[1:], np.float32)])      # (il fiato che serve all'ogg)
     return x
 
 
 def scrivi(cartella: str, nome: str, x: np.ndarray, qualita: float = 4.0) -> None:
     """Scrive il file rifinito e lo riascolta dopo la compressione: se il picco vero buca -1 dBTP abbassa, e se il ciclo
     in ogg si sente girare lo scrive in WAV a 16 bit (Godot lo importa in QOA: la giunta resta quella del disegno)."""
-    from controllo import GIUNTA, PICCO, giunta, picco_vero
+    from controllo import CODA, GIUNTA, PICCO, coda, giunta, picco_vero
     ciclo = nome.endswith('_loop')
     x = rifinisci(x, ciclo)
     base = os.path.join(AUDIO, cartella, nome)
@@ -117,6 +117,9 @@ def scrivi(cartella: str, nome: str, x: np.ndarray, qualita: float = 4.0) -> Non
         write_ogg(base + '.ogg', x, qualita)
         y = read_audio(base + '.ogg', 2)
         p = picco_vero(y)
+        if not ciclo and coda(y) > CODA:         # (l'ogg sporca gli ultimi campioni: gli si dà un po' di niente)
+            x = np.concatenate([x, np.zeros((n_of(.025),) + x.shape[1:], np.float32)])
+            continue
         if p <= PICCO:
             break
         x = f32(x * 10 ** ((PICCO - p - .15) / 20))

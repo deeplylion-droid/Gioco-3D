@@ -158,6 +158,9 @@ jobs:
       - name: Le stanze e il respiro della nave (gemiti solo al fine corsa e da punti veri, muri, varchi)
         if: steps.progetto.outputs.presente == 'si'
         run: godot --headless --path godot --fixed-fps 20 --script res://tests/run.gd -- res://tests/audio/test_respiro_nave.gd
+      - name: I momenti chiave dell'audio (ogni copione coi suoi suoni, ogni riga al suo istante, la settima nota)
+        if: steps.progetto.outputs.presente == 'si'
+        run: godot --headless --path godot --fixed-fps 60 --script res://tests/run.gd -- res://tests/audio/test_copioni.gd
       - name: Il banco del suono (il Master registrato, il fondo, il silenzio e il colpo, la coda delle stanze, i muri, la sua voce sopra il fondo)
         if: steps.progetto.outputs.presente == 'si'
         run: |
