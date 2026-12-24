@@ -35,6 +35,7 @@ func _run() -> void:
 	await _girata()
 	await _passo()
 	await _piedi()
+	await _lente()
 	print("RISULTATO: %d controlli ok, %d falliti" % [_ok, _no])
 	get_tree().quit(1 if _no > 0 else 0)
 
@@ -182,6 +183,33 @@ func _piedi() -> void:
 	check(c._fila.is_empty() and c._orme.all(func(d): return d.visible), "poi nessuno: sei file di impronte")
 	await _passi(400)
 	check(c.serranda.is_open and not c.in_corso, "e la serranda si apre come sempre")
+
+
+func _lente() -> void:
+	print("Colpo 9: l'occhio nella lente")
+	Regista.azzera()
+	var c := regia.get_node_or_null(^"Colpo9Lente") as ColpoLente
+	check(c != null and c.acceso, "c'è")
+	if c == null:
+		return
+	var a := c.acquario
+	g.teleport(a.global_position * Vector3(1, 0, 1) + Vector3(-1.0, 0.95, 2.8), 0.0)
+	g.set_physics_process(false)
+	g.look_at_point(a.global_position + Vector3.UP * 1.5)
+	await _passi(5)
+	c.scena_di_prova(g)
+	g.set_physics_process(false)
+	await _passi(3)
+	c.prova()
+	await _passi(260)
+	check(c.in_corso and c._cresce >= 1.0 and c._occhio.visible, "aspirando il punto diventa un occhio che riempie il vetro")
+	g.global_position += Vector3(3.4, 0.0, -0.6)
+	g.look_at_point(a.global_position + Vector3.UP * 1.5)
+	await _passi(10)
+	check(not c._occhio.visible and c._lucina.visible, "un passo di lato e non c'è più: una lucina va sotto, laggiù")
+	await _passi(260)
+	check(not c._lucina.visible, "e si spegne")
+	g.set_physics_process(true)
 
 
 func _passi(k: int) -> void:

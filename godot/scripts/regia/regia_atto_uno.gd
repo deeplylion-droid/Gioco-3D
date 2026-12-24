@@ -407,6 +407,13 @@ func _colpi() -> void:
 		cam3.risveglio = ris
 		cam3.guarda = Vector3(-1.35, -9.05, 42.93)
 		add_child(cam3)
+	var giallo := sala.get_node_or_null(^"Gioco/EnigmaAcquari/AcquarioGiallo") as Node3D
+	if giallo:
+		var lente := ColpoLente.new()
+		lente.name = "Colpo9Lente"
+		lente.id = &"occhio_lente"
+		lente.acquario = giallo
+		add_child(lente)
 	var serranda := sala.get_node_or_null(^"Tecnici/Logica/SerrandaMagazzino") as PoweredDoor
 	if serranda:
 		var piedi := ColpoPiedi.new()
