@@ -76,6 +76,11 @@ var sala_attesa: SalaAttesa
 var pozzetto: PozzettoInfermeria
 var sedia_medico: Node3D
 var fonendoscopio: Node3D
+var orsetto: Node3D
+var tenda: Node3D
+var lenzuolo: Node3D
+var orecchio: OrecchioInfermeria
+var ricovero: RicoveroInfermeria
 
 var _collisioni: StaticBody3D
 ## Il cardine dell'anta della porta nord.
@@ -146,6 +151,15 @@ func _costruisci() -> void:
 		pozzetto.position = GRATA
 		add_child(pozzetto)
 		pozzetto.costruisci(self, _mat("intonaco", Color(0.30, 0.33, 0.33), 1.0), negatoscopio, cassaforte)
+		if OrecchioInfermeria.ascolto:
+			orecchio = OrecchioInfermeria.new()
+			orecchio.name = "Orecchio"
+			add_child(orecchio)
+			orecchio.costruisci(self, sala_attesa)
+		ricovero = RicoveroInfermeria.new()
+		ricovero.name = "Ricovero"
+		add_child(ricovero)
+		ricovero.infermeria = self
 		await _pausa()
 	_metti_listelli()
 	if marea:
@@ -497,11 +511,12 @@ func _arredi() -> void:
 	_metti("cestino", Vector3(1.15, 0, -2.9), 0.0)
 	_metti("lettino", Vector3(L - 0.45, 0, 1.95), 0.0)
 	_forma(Vector3(0.8, 0.65, 1.9), Vector3(L - 0.45, 0.325, 1.95))
-	_metti("tenda_binario", Vector3(2.3, H, 1.55), 90.0)
+	tenda = _metti("tenda_binario", Vector3(2.3, H, 1.55), 90.0)
 	# il materasso è piano a 0,686 (da z -0,3 a 0,7 del lettino, dietro sale lo schienale): il lenzuolo ci appoggia
 	# verso i piedi e l'orsetto davanti allo schienale (prima stavano 5 cm dentro il materasso)
 	var lz := _metti("lenzuolo", Vector3(2.75, 0.686, 1.95 + 0.405), 0.0)
 	lz.scale = Vector3(0.8, 0.35, 0.6)
+	lenzuolo = lz
 	_metti("asciugamani", Vector3(2.7, 0.64, 2.75), 5.0)
 	_metti("asta_flebo", Vector3(2.2, 0, 1.05), 0.0)
 	_metti("sedia_rotelle", Vector3(0.35, 0, 2.55), 160.0)
@@ -1092,7 +1107,7 @@ func _bambini() -> void:
 		var h: float = posti[i][2]
 		var w := h * float(t.get_width()) / float(t.get_height())
 		_quad(Vector2(w, h), posti[i][0], Vector3(0, posti[i][1], 0), m)
-	_metti("orsetto", Vector3(2.75, 0.686, 1.95 - 0.08), 180.0)
+	orsetto = _metti("orsetto", Vector3(2.75, 0.686, 1.95 - 0.08), 180.0)
 	_metti("trenino", Vector3(-0.9, 0, 1.55 if SalaAttesa.attiva else 1.3), 35.0)
 	_metti("cavallo_dondolo", Vector3(-2.45, 0, 0.95), 60.0)
 	_forma(Vector3(0.4, 0.8, 1.0), Vector3(-2.45, 0.4, 0.95), 60.0)

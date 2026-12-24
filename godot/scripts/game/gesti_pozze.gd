@@ -97,6 +97,14 @@ func _anima(nome: String, fondi := 0.0, indietro := false) -> float:
 	return ap.get_animation(n).length
 
 
+## Come [method _anima], ma alla fine di questo passo: entrando in SU il motore mette la sua posa ferma subito dopo il
+## segnale, e coprirebbe il gesto. Ritorna subito la durata.
+func _anima_dopo(nome: String, fondi := 0.0) -> float:
+	_anima.call_deferred(nome, fondi)
+	var a := (load(SottoLePozze.LIBRERIA) as AnimationLibrary).get_animation(nome)
+	return a.length if a else 1.0
+
+
 # --- Lo specchio ----------------------------------------------------------------------------------------------------
 
 ## A ogni passo della fisica mentre nessun colore è stato tolto (LeiPozze in DORME).
@@ -317,16 +325,16 @@ func _su_fase(f: AcquaDiLei.Fase) -> void:
 		AcquaDiLei.Fase.SU:
 			match gesto:
 				&"sandali":
-					acqua.tempo_su = _anima("pozza_sandali") + 0.05
+					acqua.tempo_su = _anima_dopo("pozza_sandali") + 0.05
 				&"cerca":
 					acqua.tempo_su = CERCA + 0.05
 					_palpate = 0
 					_in_moto = 0.0
-					_anima("pozza_tasta")
+					_anima_dopo("pozza_tasta")
 				&"offre":
 					_chiusa = false
 					acqua.tempo_su = 1.0e6
-					_anima("pozza_offre", 0.1)
+					_anima_dopo("pozza_offre", 0.1)
 				&"applauso":
 					_via()
 		AcquaDiLei.Fase.CALMA, AcquaDiLei.Fase.LONTANA:

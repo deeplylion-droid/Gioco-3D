@@ -156,7 +156,7 @@ def pose_tasta(arm, C, Z, t):
 def pose_sandali(arm, C, Z, t):
     S = Vector(M.POZZA_SLAM[0])
     sx, sy = SANDALI
-    su = Vector((sx, sy + 0.115, 0.13))
+    su = Vector((sx - 0.02, sy + 0.29, 0.13))        # (dal polso alla punta del medio ci sono 37 cm: li prende con le dita)
     k = chiavi(t, [(0.0, tuple(S)), (0.25, tuple(S)), (0.75, tuple(S + Vector((0.12, -0.05, 0.05)))), (1.05, tuple(S + Vector((0.16, -0.10, 0.02)))),
                    (1.45, tuple(su + Vector((0.05, 0.02, 0.01)))), (1.9, tuple(su + Vector((0.045, 0, 0)))), (2.35, tuple(su + Vector((-0.045, 0, 0)))),
                    (2.8, tuple(su + Vector((-0.03, 0, 0.005)))), (3.05, tuple(su + Vector((0, 0, 0.055)))),

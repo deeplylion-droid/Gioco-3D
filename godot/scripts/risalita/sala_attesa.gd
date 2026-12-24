@@ -48,6 +48,11 @@ var partito := false
 ## La keycard è stata presa: al primo sguardo succede.
 var armato := false
 
+## Vero mentre il fonendoscopio è sull'agnello.
+var ascoltato := false
+
+var _perni: Array[Node3D] = []
+var _forme: Array[Node3D] = []
 var _sedia_agnello: Node3D
 var _sk: Skeleton3D
 var _mat_agnello: Array[StandardMaterial3D] = []
@@ -84,6 +89,9 @@ func _posto(i: int) -> void:
 	perno.add_child(s)
 	_tingi(s, TINTE[i])
 	infermeria.call(&"_forma", Vector3(0.38, 0.62, 0.40), Vector3(q.x, 0.31, q.y), rad_to_deg(perno.rotation.y))
+	var corpo := infermeria.get(&"_collisioni") as Node3D
+	_perni.append(perno)
+	_forme.append(corpo.get_child(corpo.get_child_count() - 1) as Node3D)
 	if String(d[0]) == "agnello":
 		_sedia_agnello = s
 		_metti_agnello(perno)
@@ -273,6 +281,24 @@ func _vassoio() -> void:
 	v.add_child(o)
 
 
+# --- Per il ricovero (RicoveroInfermeria) -------------------------------------------------------------------------
+
+## Sulla sedia dell'agnello, che è vuota, [param n] (l'orsetto: guarda -Z). Se l'agnello c'era ancora, se n'è andato.
+func siedi_al_suo_posto(n: Node3D) -> void:
+	if not partito:
+		_vai_via()
+	n.reparent(_sedia_agnello.get_parent(), false)
+	n.transform = Transform3D(Basis(Vector3.UP, PI), Vector3(0.0, SEDUTA, 0.02))
+
+
+## Le seggioline tutte intorno al letto: [param posti] = [x, z, gradi] per ognuna, nell'ordine di [constant POSTI].
+func in_cerchio(posti: Array) -> void:
+	for i in mini(posti.size(), _perni.size()):
+		var t := Transform3D(Basis(Vector3.UP, deg_to_rad(float(posti[i][2]))), Vector3(posti[i][0], 0.0, posti[i][1]))
+		_perni[i].transform = t
+		_forme[i].transform = Transform3D(t.basis, t.origin + Vector3(0.0, 0.31, 0.0))
+
+
 # --- Le regole ------------------------------------------------------------------------------------------------------
 
 func _giocatore() -> Player:
@@ -333,6 +359,8 @@ func _guarda(p: Dictionary, g: Player) -> void:
 func _aspetta_il_colpo(g: Player, delta: float) -> void:
 	var testa := agnello.global_position + Vector3.UP * 0.85
 	var d := testa.distance_to(g.get_eye_position())
+	if ascoltato:
+		return          # (gli stai sentendo il cuore: decide OrecchioInfermeria quando non ce la fa più)
 	_vicino = _vicino + delta if d < 1.15 else 0.0
 	if _vicino >= 3.0:
 		colpo()

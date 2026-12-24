@@ -63,12 +63,12 @@ func _run() -> void:
 		await _metti(dav + Vector3(0.3, 0, 1.5), dav + Vector3(0, 0.05, 0))
 		await _scatta("sandali_prima")
 		acqua.chiama(m)
-		await _tempi("sandali", [1.3, 2.4, 3.6])
+		await _tempi("sandali", [1.65, 2.5, 3.2])
 	if "cerca" in quali:
 		acqua.prima_volta_dimostrativa = false
 		await _metti(Vector3(0, 0, 3.6), Vector3(0, 0.0, 2.65))
 		acqua.chiama(e.lei.uscita_di(e.get_node(^"Pozza_2_4") as WaterTank))
-		await _tempi("cerca", [0.4, 0.8, 2.0, 3.0])
+		await _tempi("cerca", [0.6, 1.0, 1.9, 2.6])
 	if "applauso" in quali:
 		await _metti(Vector3(0, 0, 3.35), Vector3(0, 0.25, 0.0))
 		e.call(&"_fine_ricarica")

@@ -101,21 +101,40 @@ func _run() -> void:
 	e.lei._t = 0.0
 	var prima := gesti._sandali[0].transform
 	check(await _fase(F.SU, 14.0) and gesti.gesto == &"sandali", "la prima uscita trova i sandaletti (%s)" % gesti.gesto)
+	await _secondi(1.65)
+	var vicino := INF
+	var sk := acqua._scheletro()
+	for i in sk.get_bone_count():
+		if sk.get_bone_name(i).ends_with(".R") and sk.get_bone_name(i).get_slice("_", 0) in ["indice", "medio", "anulare", "mignolo", "pollice"]:
+			for s in gesti._sandali:
+				vicino = minf(vicino, (sk.global_transform * sk.get_bone_global_pose(i).origin).distance_to(_centro(s)))
+	check(vicino < 0.09, "le dita sono sui sandaletti (%.0f cm)" % (vicino * 100.0))
 	check(await _fase(F.CALMA, 12.0) and e.lei.prese == 0, "li lascia e torna giù")
 	check(not gesti._sandali[0].transform.is_equal_approx(prima), "e non sono più com'erano")
 
 	print("4. Mosca cieca")
 	var prese := 0
 	var tastate := 0
+	var largo := 0.0
 	for k in 10:
 		if not await _chiama(Vector3(0, 0, 3.65)):
 			continue
 		if await _fase(F.SU, 6.0) and gesti.gesto == &"cerca":
 			tastate += 1
+			if k == 0:
+				var a := INF
+				var b2 := -INF
+				while acqua.fase == F.SU:
+					var x := (acqua._punto.global_transform.affine_inverse() * _dita()).x
+					a = minf(a, x)
+					b2 = maxf(b2, x)
+					await get_tree().physics_frame
+				largo = b2 - a
 		await _fase(F.CALMA, 8.0)
 		if GameState.is_dying:
 			prese += 1
 			break
+	check(largo > 0.25, "la mano spazza %.0f cm da una parte all'altra" % (largo * 100.0))
 	check(tastate == 10 and prese == 0, "fermo a 85 cm: tasta %d volte su 10 e non ti trova (%d prese)" % [tastate, prese])
 	await _chiama(Vector3(0, 0, 3.65))
 	await _fase(F.SU, 6.0)
@@ -183,6 +202,17 @@ func _run() -> void:
 	check(int(Audio.conteggio.get(&"lei_nocca", 0)) == 12, "una volta sola")
 	print("RISULTATO: %d controlli ok, %d falliti" % [_ok, _no])
 	get_tree().quit(1 if _no > 0 else 0)
+
+
+## La punta del medio di lei, nel mondo.
+func _dita() -> Vector3:
+	var sk := acqua._scheletro()
+	return sk.global_transform * sk.get_bone_global_pose(sk.find_bone("medio_3.R")).origin
+
+
+func _centro(n: Node3D) -> Vector3:
+	var m := (n if n is MeshInstance3D else n.find_children("*", "MeshInstance3D", true, false)[0]) as MeshInstance3D
+	return m.global_transform * m.get_aabb().get_center()
 
 
 ## Il giocatore in [param q], zitto, e lei chiamata nella pozza in mezzo al lato sud, coi tempi corti.

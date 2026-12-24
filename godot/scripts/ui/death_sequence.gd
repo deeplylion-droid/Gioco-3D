@@ -276,6 +276,15 @@ func _svegliati() -> void:
 	if p == null or not is_instance_valid(p) or not is_inside_tree():
 		queue_free()
 		return
+	# (preso nelle pozze: le prime tre volte non ti rimette dov'eri, ti ricovera; RicoveroInfermeria, squadra infermeria)
+	var letto := RicoveroInfermeria.pronto(cause)
+	if letto:
+		Cerotti.aggiorna_tutti()
+		if is_instance_valid(_ninna):
+			Audio.dissolvi(_ninna, 1.4)
+		await letto.sveglia(_palpebre)
+		queue_free()
+		return
 	var tracce := TiRimetteAPosto.prepara(p, cause != &"caduta")
 	Cerotti.aggiorna_tutti()
 	var da_terra := GameState.morti_al_checkpoint <= 1 and not Regista.lei_comanda() and p.is_on_floor() and not p.is_in_water()

@@ -22,6 +22,9 @@ static var prese := []
 ## Le risposte già date: ognuna una volta.
 static var risposte := {}
 
+## Quante volte ti sei svegliato sul lettino dell'infermeria (RicoveroInfermeria): le prime tre morti nelle pozze.
+static var ricoveri := 0
+
 const OFFESA := 300.0
 
 
@@ -34,6 +37,7 @@ static func azzera() -> void:
 	sale = 0
 	prese.clear()
 	risposte.clear()
+	ricoveri = 0
 
 
 static func acceso(quale: StringName) -> bool:
