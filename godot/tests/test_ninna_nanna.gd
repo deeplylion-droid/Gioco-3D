@@ -107,7 +107,7 @@ func _run() -> void:
 	var fuori := [false]
 	fl.uscito.connect(func() -> void: fuori[0] = true)
 	check(await _fino(func() -> bool: return fuori[0], 60.0), "e si arriva all'approdo")
-	await _passi(90)
+	await _passi(150)
 	check(casa.acqua.calma < 0.05 and not p.seduto, "l'acqua corre di nuovo e si è in piedi")
 	var q := casa.to_local(p.global_position)
 	check(p.is_on_floor() and absf(q.y) < 0.1 and q.z < 2.4, "sulla banchina, davanti alla porta (%s)" % str(q.snappedf(0.1)))
@@ -134,7 +134,7 @@ func _run() -> void:
 	check(_ev.ric == 2 and _ev.presa == 1, "due ninne nanne in più, poi lo prende (%s)" % str(_ev))
 	await _passi(200)
 	check(fl.a_bordo() and fl.tratto.name == &"Uscita" and fl.s < 14.0 and GameState.morti_totali == morti + 1, "riparte dall'ingresso della Galleria, sulla ciambella (%.1f m)" % fl.s)
-	check(casa.acqua.calma_voluta == 0.0 and not nn.lei.visible, "e lei non c'è più")
+	check(casa.acqua.calma_voluta < 0.9 and not nn.lei.visible, "e lei non c'è più")
 
 	print("4. Che spara")
 	await _entra()

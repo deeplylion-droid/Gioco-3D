@@ -142,9 +142,47 @@ func _servo(dir: String) -> void:
 
 
 func _nomi_extra() -> Dictionary:
-	return {"nanna_entra": _galleria.bind(9.0, 6.0, 0.0), "nanna_letti": _galleria.bind(16.0, -52.0, -4.0), "nanna_ritorno": _galleria.bind(43.0, -55.0, -4.0),
+	return {"festa": _scena.bind("Festa", 4.0, 0), "festa_sei": _scena.bind("Festa", 13.6, 0), "festa_giro2": _scena.bind("Festa", 2.0, 2), "colazione": _scena.bind("Colazione", 9.0, 0),
+		"bagnetto": _scena.bind("Bagnetto", 7.0, 0), "bagnetto_telo": _scena.bind("Bagnetto", 11.4, 0),
+		"nanna_entra": _galleria.bind(9.0, 6.0, 0.0), "nanna_letti": _galleria.bind(16.0, -52.0, -4.0), "nanna_ritorno": _galleria.bind(41.0, -58.0, -5.0),
 		"nanna_specchio": _nanna.bind(3.0), "nanna_arriva": _nanna.bind(7.6), "nanna_mano": _nanna.bind(12.0), "nanna_colpetti": _nanna.bind(15.4),
 		"nanna_telo": _nanna.bind(17.6), "nanna_presa": _nanna.bind(-1.0)}
+
+
+## Un teatrino [param quando] s dopo che si è acceso, al giro [param giro], dalla fermata, guardandolo.
+func _scena(nome: String, quale: String, quando: float, giro: int) -> void:
+	var sc: ScenaGiostra = _fiume.scene[quale]
+	if not _fl.a_bordo():
+		_p.set_physics_process(true)
+		_fl.sali(_p)
+	_fl.set_physics_process(false)
+	sc.set_physics_process(false)
+	_fl.tratto = _fl.get_node(NodePath(sc.tratto))
+	_fl.s = sc.s_ferma
+	_fl._giro = 0.0
+	_fl.giri = giro
+	_p._seduta_t = 10.0
+	_fl._porta_giocatore()
+	sc.viva = false
+	sc.vestita = -1
+	sc._physics_process(0.001)
+	for tw in get_tree().get_processed_tweens():
+		tw.custom_step(5.0)
+	var dt := 1.0 / 30.0
+	for i in int(quando / dt):
+		if i == int(3.6 / dt) and giro == 0:
+			sc.ferma = true
+			sc.t_ferma = 0.0
+		sc._physics_process(dt)
+	for tw in get_tree().get_processed_tweens():
+		tw.custom_step(5.0)
+	var c := sc.to_global(Vector3(0, 1.0, -2.6))
+	_p.look_at_point(c)
+	_fl._porta_giocatore()
+	_p.reset_physics_interpolation()
+	(_fiume.giostra as Node).call(&"_aggiorna_settori")
+	_lucina(Callable(), 0.0, NAN)
+	await _scatta(nome, 10)
 
 
 ## La Galleria accesa, seduto a [param s] m del ramo d'uscita.
