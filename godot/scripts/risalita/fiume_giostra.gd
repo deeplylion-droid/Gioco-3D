@@ -25,6 +25,7 @@ const SETTORE := 78.0
 
 var casa: Node3D
 var filo: FiloLampadine
+var arrivi: FiumeArrivi
 ## Chi ha in mano la lucina: vuoto = la regia normale; chi la prende (lui, le scene) la rimette a &"" quando ha finito.
 var lucina_di := &""
 
@@ -54,7 +55,14 @@ func costruisci(pausa: Callable) -> void:
 	fl.salito.connect(func() -> void:
 		filo.ferma()
 		_attesa = 2.0)
-	fl.salito.connect(_verde_a.bind(0.1, 2.5))
+	fl.salito.connect(_verde_a.bind(0.08, 2.5))
+	arrivi = FiumeArrivi.new()
+	arrivi.name = "Arrivi"
+	arrivi.giostra = self
+	arrivi.fiume = fl
+	arrivi.acqua = casa.acqua
+	add_child(arrivi)
+	fl.artigli_prima_del_morso = 2
 	_raccogli_settori()
 
 
