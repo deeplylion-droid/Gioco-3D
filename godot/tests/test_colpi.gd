@@ -18,6 +18,7 @@ func _run() -> void:
 	Game.pause_on_focus_loss = false
 	GameState.save_to_disk = false
 	Nave.attiva = true
+	Regista.colpi_in_prova = true
 	get_tree().change_scene_to_file("res://scenes/sala_principale.tscn")
 	while GameState.player == null or not GameState.player.is_inside_tree():
 		await get_tree().process_frame
