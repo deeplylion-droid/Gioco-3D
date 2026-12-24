@@ -1539,6 +1539,16 @@
   "lufs": -30.9,
   "lufs_max": -26.0
  },
+ "giocatore/fiato_scappa": {
+  "file": "res://audio/giocatore/fiato_scappa.ogg",
+  "canali": 1,
+  "durata": 0.95,
+  "loop": false,
+  "fonte": "sintesi",
+  "nota": "",
+  "lufs": -21.2,
+  "lufs_max": -17.0
+ },
  "giocatore/getto_su_gomma_01": {
   "file": "res://audio/giocatore/getto_su_gomma_01.ogg",
   "canali": 1,
@@ -2108,6 +2118,16 @@
   "nota": "cloth",
   "lufs": null,
   "lufs_max": -24.0
+ },
+ "giocatore/tanica_bussa": {
+  "file": "res://audio/giocatore/tanica_bussa.ogg",
+  "canali": 1,
+  "durata": 0.5,
+  "loop": false,
+  "fonte": "sintesi",
+  "nota": "",
+  "lufs": null,
+  "lufs_max": -20.8
  },
  "giocatore/torcia_accesa": {
   "file": "res://audio/giocatore/torcia_accesa.ogg",
@@ -3029,6 +3049,26 @@
   "lufs": -16.5,
   "lufs_max": -11.0
  },
+ "lei/lei_fa_la_pompa_01": {
+  "file": "res://audio/lei/lei_fa_la_pompa_01.ogg",
+  "canali": 1,
+  "durata": 0.62,
+  "loop": false,
+  "fonte": "sintesi",
+  "nota": "",
+  "lufs": -19.3,
+  "lufs_max": -17.0
+ },
+ "lei/lei_fa_la_pompa_02": {
+  "file": "res://audio/lei/lei_fa_la_pompa_02.ogg",
+  "canali": 1,
+  "durata": 0.62,
+  "loop": false,
+  "fonte": "sintesi",
+  "nota": "",
+  "lufs": -19.3,
+  "lufs_max": -17.0
+ },
  "lei/lei_insegue_grata_01": {
   "file": "res://audio/lei/lei_insegue_grata_01.ogg",
   "canali": 1,
@@ -3589,6 +3629,16 @@
   "lufs": -24.0,
   "lufs_max": -22.5
  },
+ "regia/anta_chiude": {
+  "file": "res://audio/regia/anta_chiude.ogg",
+  "canali": 1,
+  "durata": 1.5,
+  "loop": false,
+  "fonte": "sintesi",
+  "nota": "una grata o un'anta che si chiude",
+  "lufs": -30.2,
+  "lufs_max": -22.0
+ },
  "regia/bagnato_a_terra_01": {
   "file": "res://audio/regia/bagnato_a_terra_01.ogg",
   "canali": 1,
@@ -3679,6 +3729,16 @@
   "lufs": -25.0,
   "lufs_max": -20.2
  },
+ "regia/pallone_rotola": {
+  "file": "res://audio/regia/pallone_rotola.ogg",
+  "canali": 1,
+  "durata": 4.4,
+  "loop": false,
+  "fonte": "sintesi",
+  "nota": "il pallone col rollio",
+  "lufs": -31.1,
+  "lufs_max": -25.0
+ },
  "regia/passo_eco_grata_01": {
   "file": "res://audio/regia/passo_eco_grata_01.ogg",
   "canali": 1,
@@ -3707,6 +3767,16 @@
   "fonte": "sintesi",
   "nota": "il passo in più sul grigliato",
   "lufs": -32.7,
+  "lufs_max": -24.0
+ },
+ "regia/radio_tre_note": {
+  "file": "res://audio/regia/radio_tre_note.ogg",
+  "canali": 1,
+  "durata": 3.6,
+  "loop": false,
+  "fonte": "sintesi",
+  "nota": "la radio dello stanzino si accende da sola",
+  "lufs": -26.7,
   "lufs_max": -24.0
  },
  "squalo/jilly_richiamo": {

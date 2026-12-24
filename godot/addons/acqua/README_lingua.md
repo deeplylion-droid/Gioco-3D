@@ -48,5 +48,5 @@ collegata): l'acqua non riflette più lampade spente.
 # Il vetro davanti alla camera (menu)
 
 `distanza_vetro`, `pendenza` e `menisco` vanno messi uguali nel materiale di `underwater_post` e in quello del `WaterBody`. Con
-`ingrandisce` = 1.333 (solo in `underwater_post`, di serie 1) sotto la linea tutto è più grande di un terzo a partire dal pelo: le cose
+`rifrazione_vetro` (di serie 1,333 come l'acqua vera; 1 = niente) sotto la linea tutto è più grande di un terzo a partire dal pelo: le cose
 si spezzano sulla linea. Con `distanza_vetro` = 0 non cambia niente.

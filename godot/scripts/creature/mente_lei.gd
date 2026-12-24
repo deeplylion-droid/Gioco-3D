@@ -412,7 +412,7 @@ func _segni_dell_acqua() -> void:
 				s = &"arriva"
 			AcquaDiLei.Fase.SILENZIO:
 				s = &"specchio"
-			AcquaDiLei.Fase.ESCE, AcquaDiLei.Fase.SU, AcquaDiLei.Fase.PRESA, AcquaDiLei.Fase.SCENDE:
+			AcquaDiLei.Fase.ESCE, AcquaDiLei.Fase.SU, AcquaDiLei.Fase.PRESA, AcquaDiLei.Fase.SCENDE, AcquaDiLei.Fase.BEVE:
 				s = &"fuori"
 			_:
 				if a.annuncio != &"" and a.fase == AcquaDiLei.Fase.LONTANA:

@@ -105,6 +105,18 @@ func _ready() -> void:
 		n.text = Lingua.t("Notti via: %d") % notti)
 	box.add_child(n)
 	_voci.append(n)
+	# (il banco di regia: colpi ed eventi da provare uno per uno; scripts/regia/banco_spaventi.gd)
+	var spaventi := Button.new()
+	spaventi.text = "Spaventi…"
+	spaventi.add_theme_font_size_override(&"font_size", 22)
+	spaventi.pressed.connect(func():
+		var banco := BancoSpaventi.new()
+		banco.scelto.connect(func(id: String, partenza: String):
+			Regista.prova_fra_poco(StringName(id))
+			scelta.emit(partenza))
+		add_child(banco))
+	box.add_child(spaventi)
+	_voci.append(spaventi)
 	var esci := Button.new()
 	esci.text = "Indietro"
 	esci.add_theme_font_size_override(&"font_size", 20)

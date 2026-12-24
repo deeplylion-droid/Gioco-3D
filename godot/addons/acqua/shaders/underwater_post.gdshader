@@ -11,8 +11,6 @@ render_mode unshaded, depth_test_disabled, depth_draw_never, cull_disabled, fog_
 
 #include "res://addons/acqua/shaders/water_common.gdshaderinc"
 #include "res://addons/acqua/shaders/water_vetro.gdshaderinc"
-/** Dietro il vetro (distanza_vetro) quanto l'acqua ingrandisce: 1,333 come l'acqua vera, 1 = niente. */
-uniform float ingrandisce : hint_range(1.0, 2.0) = 1.0;
 
 uniform sampler2D screen_tex : hint_screen_texture, filter_linear_mipmap, repeat_disable;
 uniform sampler2D depth_tex : hint_depth_texture, filter_nearest, repeat_disable;
@@ -126,12 +124,12 @@ void fragment() {
 		vec2 w = vec2(sin(SCREEN_UV.y * 23.0 + t * 1.9) + sin(SCREEN_UV.y * 41.0 - t * 2.7) * 0.5,
 				cos(SCREEN_UV.x * 19.0 + t * 1.6) + cos(SCREEN_UV.x * 37.0 + t * 2.3) * 0.5);
 		vec2 base = SCREEN_UV;
-		if (distanza_vetro > 0.0 && has_body && ingrandisce > 1.0) {
+		if (distanza_vetro > 0.0 && has_body) {
 			// dietro il vetro c'è acqua: tutto è un terzo più grande e più vicino, e sulla linea del pelo le cose si
 			// spezzano (come un cucchiaio nel bicchiere). Si ingrandisce dal pelo in giù: niente di sopra finisce sotto.
 			float sotto = (surf - near_w.y) / distanza_vetro * PROJECTION_MATRIX[1][1] * 0.5;
-			base.x = 0.5 + (base.x - 0.5) / ingrandisce;
-			base.y -= max(sotto, 0.0) * (1.0 - 1.0 / ingrandisce);
+			base.x = 0.5 + (base.x - 0.5) / rifrazione_vetro;
+			base.y -= max(sotto, 0.0) * (1.0 - 1.0 / rifrazione_vetro);
 		}
 		vec2 uv = clamp(base + w * distortion, vec2(0.001), vec2(0.999));
 		float raw = textureLod(depth_tex, uv, 0.0).r;
