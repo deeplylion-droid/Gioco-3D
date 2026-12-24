@@ -172,6 +172,19 @@ def fiato_scappa(rng):
     return fade(corpo, 0, 0.1)
 
 
+def fa_la_pompa(rng, i):
+    """Lei fa il verso della pompa a bocca chiusa: un «mmpf» che sale, con le labbra che vibrano. Gommoso, vicino, sbagliato."""
+    n = n_of(0.62)
+    t = t_axis(n)
+    f = [300, 335][i] * (1 + 0.42 * (1 - np.exp(-t / 0.09))) * np.exp(-t * 0.35)
+    ph = 2 * np.pi * np.cumsum(f) / 44100
+    voce = np.sin(ph) + 0.45 * np.sin(2 * ph) + 0.2 * np.sin(3 * ph) + 0.1 * np.sin(5 * ph)
+    labbra = 0.72 + 0.28 * np.sign(np.sin(2 * np.pi * 27 * t))
+    e = env_points([(0, 0), (0.03, .5), (0.1, 1), (0.4, .7), (0.62, 0)], n)
+    soffio = bp(white(n, rng), 700, 3800, 2) * env_points([(0, 0), (0.05, .2), (0.12, 1), (0.42, .5), (0.62, 0)], n)
+    return fade(lp(voce * labbra * e, 1500) * 0.5 + soffio * labbra * 0.16, 0, 0.06)
+
+
 def main():
     rng = np.random.default_rng(2412)
     salva(CART, 'lancia_grilletto', grilletto(rng), loudness=-25, corto=True, qualita=3)
@@ -181,6 +194,8 @@ def main():
         salva(CART, f'lancia_sputo_{i + 1:02d}', sputo(rng), loudness=-21, corto=True, qualita=3)
     salva(CART, 'lancia_manometro', manometro(rng), loudness=-25, corto=True, qualita=3)
     salva(CART, 'fiato_scappa', fiato_scappa(rng), loudness=-17, corto=True, qualita=3)
+    for i in range(2):
+        salva('lei', f'lei_fa_la_pompa_{i + 1:02d}', fa_la_pompa(rng, i), loudness=-17, corto=True, qualita=4)
     for i in range(3):
         salva(CART, f'lancia_tosse_{i + 1:02d}', tosse(rng), loudness=-19, corto=True, qualita=3)
     for nome, fn, quanti, l in [('metallo', metallo, 3, -14), ('grata', grata, 2, -16), ('vetro', vetro, 2, -16),

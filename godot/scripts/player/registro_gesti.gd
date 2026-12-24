@@ -4,6 +4,7 @@ extends Node
 ## dodici secondi; quando succede qualcosa di tuo si tiene una clip, e lei poi la rifà (ImitaGesti).
 ##
 ##   RegistroGesti.tieni(&"primo_zaino", 8.0)     # fra 8 s mette via gli 8 s che stanno per cominciare
+##                                                # (il terzo numero: comincia fra tanti s)
 ##   RegistroGesti.tieni_adesso(&"girata", 1.2)   # mette via gli ultimi 1,2 s
 ##   RegistroGesti.la_piu_mossa()                 # la clip da rifare, o {} se sei stato sempre fermo: allora niente scena
 ## Una clip è {nome, dt, n, yaw, pitch, occhi, getto, aspira, passo, mossa}; al più tre, e si salvano coi checkpoint.
@@ -39,6 +40,7 @@ func _init(p: Player) -> void:
 func _ready() -> void:
 	_attuale = self
 	add_to_group(&"persist")
+	get_tree().node_added.connect(LeiTiRifa.aggancia_a)
 
 
 func _physics_process(delta: float) -> void:
@@ -60,9 +62,9 @@ func _physics_process(delta: float) -> void:
 	_n = mini(_n + 1, int(HZ * SECONDI))
 
 
-static func tieni(nome: StringName, secondi: float) -> void:
+static func tieni(nome: StringName, secondi: float, tra := 0.0) -> void:
 	if is_instance_valid(_attuale):
-		_attuale._attese.append([nome, secondi, secondi])
+		_attuale._attese.append([nome, secondi + tra, secondi])
 
 
 static func tieni_adesso(nome: StringName, secondi: float) -> void:

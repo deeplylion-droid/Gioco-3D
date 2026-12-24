@@ -537,6 +537,8 @@ func _guarda_dietro(delta: float) -> void:
 
 
 func _fine_dietro() -> void:
+	if _dietro != Dietro.NO:
+		RegistroGesti.tieni_adesso(&"girata", 1.2)
 	_dietro = Dietro.NO
 	guarda_dietro = false
 	yaw_corpo = yaw

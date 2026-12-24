@@ -2559,6 +2559,26 @@
   "lufs": -16.5,
   "lufs_max": -11.0
  },
+ "lei/lei_fa_la_pompa_01": {
+  "file": "res://audio/lei/lei_fa_la_pompa_01.ogg",
+  "canali": 1,
+  "durata": 0.62,
+  "loop": false,
+  "fonte": "sintesi",
+  "nota": "",
+  "lufs": -19.3,
+  "lufs_max": -17.0
+ },
+ "lei/lei_fa_la_pompa_02": {
+  "file": "res://audio/lei/lei_fa_la_pompa_02.ogg",
+  "canali": 1,
+  "durata": 0.62,
+  "loop": false,
+  "fonte": "sintesi",
+  "nota": "",
+  "lufs": -19.3,
+  "lufs_max": -17.0
+ },
  "lei/lei_insegue_grata_01": {
   "file": "res://audio/lei/lei_insegue_grata_01.ogg",
   "canali": 1,

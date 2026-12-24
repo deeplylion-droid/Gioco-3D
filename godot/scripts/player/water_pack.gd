@@ -292,6 +292,8 @@ func _on_stream_impact(point: Vector3, normal: Vector3) -> void:
 
 ## Mette o toglie lo zaino. Con [param animate] la pistola sale dal basso.
 func set_equipped(on: bool, animate := true) -> void:
+	if on and animate and not equipped:
+		RegistroGesti.tieni(&"primo_zaino", 8.0, 0.8)   # i tuoi primi otto secondi con lo zaino
 	equipped = on
 	if view_model:
 		view_model.visible = on
