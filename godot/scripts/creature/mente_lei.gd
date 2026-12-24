@@ -69,6 +69,7 @@ var _scia: Array = []          # [tempo, posizione degli occhi del giocatore]: l
 var _orologio := 0.0
 var _file: FileAccess
 var _esito: StringName = &""
+var _scena: ScenaSola
 ## Ha smesso di giocare adesso (l'hai spruzzata): la testa si raddrizza. La mette la scena.
 var _smessa := false
 
@@ -140,6 +141,8 @@ func occhio_acceso() -> LuceOcchio:
 ## Dove deve guardare [param m] (MedusaAffacciata). Col faro: dove lo punta, e te solo se ti vede. Bambola: il punto dov'eri
 ## due secondi fa, e ferma appena la inquadri. Se no te, come prima.
 func sguardo(m: MedusaAffacciata, camera: Vector3) -> Vector3:
+	if m.has_meta(&"guarda_qui"):
+		return m.get_meta(&"guarda_qui")
 	for o in occhi:
 		if o._medusa == m and o.acceso:
 			return camera if o.visto else o.mira
@@ -226,6 +229,7 @@ func _pensa(g: Player, dt: float) -> void:
 	l.bloccata = _bloccata(g, l.zona)
 	l.permesso = Regista.chiedi(&"lei")
 	l.respiro = Regista.stato == Regista.Stato.RESPIRO
+	l.la_vede = _scena == null or not is_instance_valid(_scena) or g.camera.is_position_in_frustum(AcquaDiLei._lei.global_position + Vector3.UP * 1.4)
 	l.lanterna_coperta = SensoDiLei.segno(&"luce") < 0.12
 	l.esito = _esito
 	_esito = &""
@@ -277,7 +281,7 @@ func _esegui(o: Dictionary) -> void:
 			va.emit(p, o.durata)
 			_gorgoglio(p, o.durata)
 			var c: Dictionary = _corpi.get(o.strada[-1], {})
-			if not c.is_empty() and p.size() > 1:
+			if not c.is_empty() and p.size() > 1 and (c.acqua as AcquaDiLei).fase == AcquaDiLei.Fase.LONTANA:
 				var a: AcquaDiLei = c.acqua
 				var lunga := 0.0
 				var giu := PackedVector3Array()
@@ -291,10 +295,26 @@ func _esegui(o: Dictionary) -> void:
 				cervello._annulla("il corpo non può")
 				return
 			(c.acqua as AcquaDiLei).letale = cervello.letale
+		&"sola":
+			var c: Dictionary = _corpi.get(o.specchio, {})
+			if not c.is_empty():
+				_scena = ScenaSola.crea(c.acqua, c.marker, StringName(o.scena.id), o.durata)
+				if _scena:
+					_scena.finita.connect(func(tutta: bool) -> void:
+						if tutta:
+							_RICORDI.risposto(StringName(o.scena.id)))
+		&"colta":
+			if _scena and is_instance_valid(_scena):
+				_scena.ti_ha_visto()
 		&"vattene":
 			for id: StringName in cervello.di_zona(_lettura.zona):
 				if _corpi.has(id):
-					(_corpi[id].acqua as AcquaDiLei).manda_via()
+					var a := _corpi[id].acqua as AcquaDiLei
+					if a.fase == AcquaDiLei.Fase.AFFIORA:
+						if _scena and is_instance_valid(_scena):
+							_scena.finisci()
+					else:
+						a.manda_via()
 					break
 		&"segno":
 			Audio.suona(&"gorgoglio_tubo", o.dove if (o.dove as Vector3).is_finite() else null, -6.0)
