@@ -1,6 +1,6 @@
 {
 "sala": {
-"impronta": "cfcbf8386e1f0e14555b52ef8092693449d669df167f3b883cc5b062636bcdb3",
+"impronta": "d952c1f76b3e04cf5ad8bd1054606849c3b9ecb74f6a2c612fe9e42bb124c6ed",
 "casi": [
 {
 "modello": "assets/ambiente/sala/sala_architettura.glb",
@@ -9962,6 +9962,14 @@
 "impronta": "e3909fe08a17b1e3c19e0854b9585a4cccfbf7716814feef1279167674ae2635",
 "casi": []
 },
+"assets/ambiente/sala/oggetti_leggeri.glb": {
+"impronta": "f07bbb3ff1c050f62d9491d5335d91d47283a4d1321003c5ec4c48a32d6b9f16",
+"casi": []
+},
+"assets/ambiente/sala/palma_sala.glb": {
+"impronta": "0ec61f03bc1ceb483a7bd8e5a624dbd16542f877cff61823dc34bccdda10d5f0",
+"casi": []
+},
 "assets/ambienti_interni/corridoio.gltf": {
 "impronta": "fe02740530b54fa1a4abba7d17a3f94f515fc542c4f692d211f0d5bfc7137840",
 "casi": [
@@ -10508,6 +10516,10 @@
 }
 ]
 },
+"assets/bambini_oggetti/lanterna_campeggio.glb": {
+"impronta": "1aba3d815cb95c7b74609aa5b82c0d6f44fb216c8ffc034d6f41562c9d4ea6b9",
+"casi": []
+},
 "assets/enigma_acquari/cilindro_base.glb": {
 "impronta": "a801b10c5853796d1f9e5081bf42c66ce41d9307cad2d7febd789762f36b4c3f",
 "casi": []
@@ -10519,6 +10531,125 @@
 "assets/enigma_acquari/lampada_gabbia.glb": {
 "impronta": "4187bff073d14db5a079ebd7990742caf47d3cb742652c1d0350683970eb19c4",
 "casi": []
+},
+"assets/fiume_stupore/gambe.glb": {
+"impronta": "4948ae87b22ff451e922231e3d34d22bf4907a81a039c36422275c618d16dbff",
+"casi": []
+},
+"assets/infermeria/sala_attesa/pel_coniglio.glb": {
+"impronta": "2336798f9342aa831f8a9b37e0a25ef5baddcea056c04ba4014957b61d92ba4e",
+"casi": []
+},
+"assets/infermeria/sala_attesa/pel_elefante.glb": {
+"impronta": "05795a9f8707b0c069cb989854bd9259cbbbbb7b345ecf14b4accdb9f4bcb62f",
+"casi": []
+},
+"assets/infermeria/sala_attesa/pel_foca.glb": {
+"impronta": "18a1f2c7eea9129088882f2ab75943821580ee681a1f325695f85da9c110485d",
+"casi": [
+{
+"modello": "assets/infermeria/sala_attesa/pel_foca.glb",
+"pezzo": [
+"Cerotti/Cerotti"
+],
+"punto": [
+-0.05,
+0.324,
+-0.015
+],
+"misure_m": [
+0.058,
+0.036,
+0.05
+],
+"dimensione_m": 0.085,
+"distacco_mm": 42.4,
+"vicino": "Cerotti/Cerotti",
+"triangoli": 80
+}
+]
+},
+"assets/infermeria/sala_attesa/pel_papera.glb": {
+"impronta": "c26725aae812c808573b2ae33edc83d6d98f82024727575c2815c27f0f4dcfa8",
+"casi": []
+},
+"assets/infermeria/sala_attesa/pel_polpo.glb": {
+"impronta": "e6e18dbaa20b432031ffdeb9b9c83a84e7b241fb8e597aa322405134b705be13",
+"casi": [
+{
+"modello": "assets/infermeria/sala_attesa/pel_polpo.glb",
+"pezzo": [
+"Cerotti/Cerotti"
+],
+"punto": [
+0.05,
+0.239,
+0.095
+],
+"misure_m": [
+0.099,
+0.063,
+0.045
+],
+"dimensione_m": 0.125,
+"distacco_mm": 22.8,
+"vicino": "Cerotti/Cerotti",
+"triangoli": 80
+}
+]
+},
+"assets/models/corpo/corpo_foto.glb": {
+"impronta": "6f118994a18d3feea39906da99056e70088496c7d6f52aabff45ea588585555c",
+"casi": []
+},
+"assets/models/corpo/corpo_giocatore.glb": {
+"impronta": "eeaf02d06499b7a05903f76dd78cb83272ca1923fe98293283382a097c6c32db",
+"casi": []
+},
+"assets/models/corpo/guanto_strappato.glb": {
+"impronta": "1426e060b8682f08fec434aefb2d4bcf106fc0761d20030900818fd9caf54f6e",
+"casi": []
+},
+"assets/models/corpo/mano_destra.glb": {
+"impronta": "357b229240f432cfea938e435da6dab2a4365845af656d3136b9b719d6ea969f",
+"casi": []
+},
+"assets/models/corpo/mano_sinistra.glb": {
+"impronta": "5965ac25c6f1416289b6c441f48da93a7f768856fa2b21fa79932f821dd4136f",
+"casi": []
+},
+"assets/models/dorme/asciugamano.glb": {
+"impronta": "b5dbd803ef471f27ed1a3dc39a60de456dbc52c4eeafdc3ce17f066842344993",
+"casi": []
+},
+"assets/models/dorme/coperta.glb": {
+"impronta": "293d2bbf397807ac76f95dfd5d27a0809ffc9d1ec96d458da1eed9beb4e34c21",
+"casi": []
+},
+"assets/models/dorme/dorme.glb": {
+"impronta": "5d63a54ca64194c42cff8a29db16bd116c4aff73afbc1f37d6eaa541dbcc35fc",
+"casi": [
+{
+"modello": "assets/models/dorme/dorme.glb",
+"pezzo": [
+"dorme/dorme"
+],
+"punto": [
+0.53,
+0.056,
+0.433
+],
+"misure_m": [
+0.117,
+0.066,
+0.076
+],
+"dimensione_m": 0.154,
+"distacco_mm": 11.1,
+"vicino": "dorme/dorme",
+"triangoli": 100
+}
+]
 },
 "assets/models/mascotte/jilly/insegna.glb": {
 "impronta": "1a7f50568361248c79e207d860ff212bfef784f5e0a90190c1c11bbca300f51a",
@@ -10558,6 +10689,339 @@
 },
 "assets/models/zaino/mano_tubo/mano_tubo.gltf": {
 "impronta": "869c4a5e026ee4472683b5a23842a4b44f94a60c296b807b527cd576a4f691ed",
+"casi": []
+},
+"assets/racconto/finale/scialuppa_culla.glb": {
+"impronta": "e1b907edc9f55c38c10de92f3dbb5f9c08ef46b25cdd652e7050bf9470dcca66",
+"casi": [
+{
+"modello": "assets/racconto/finale/scialuppa_culla.glb",
+"pezzo": [
+"Ferro_ferro/Ferro_ferro"
+],
+"punto": [
+-0.783,
+0.829,
+-0.413
+],
+"misure_m": [
+0.044,
+0.042,
+0.01
+],
+"dimensione_m": 0.061,
+"distacco_mm": 403.0,
+"vicino": "Ferro_ferro/Ferro_ferro",
+"triangoli": 100
+},
+{
+"modello": "assets/racconto/finale/scialuppa_culla.glb",
+"pezzo": [
+"Ferro_ferro/Ferro_ferro"
+],
+"punto": [
+-0.783,
+0.829,
+0.413
+],
+"misure_m": [
+0.044,
+0.042,
+0.01
+],
+"dimensione_m": 0.061,
+"distacco_mm": 403.0,
+"vicino": "Ferro_ferro/Ferro_ferro",
+"triangoli": 100
+},
+{
+"modello": "assets/racconto/finale/scialuppa_culla.glb",
+"pezzo": [
+"Ferro_ferro/Ferro_ferro"
+],
+"punto": [
+-0.705,
+0.858,
+-0.825
+],
+"misure_m": [
+0.044,
+0.042,
+0.01
+],
+"dimensione_m": 0.061,
+"distacco_mm": 257.9,
+"vicino": "Ferro_ferro/Ferro_ferro",
+"triangoli": 100
+},
+{
+"modello": "assets/racconto/finale/scialuppa_culla.glb",
+"pezzo": [
+"Ferro_ferro/Ferro_ferro"
+],
+"punto": [
+-0.705,
+0.858,
+0.825
+],
+"misure_m": [
+0.044,
+0.042,
+0.01
+],
+"dimensione_m": 0.061,
+"distacco_mm": 257.9,
+"vicino": "Ferro_ferro/Ferro_ferro",
+"triangoli": 100
+},
+{
+"modello": "assets/racconto/finale/scialuppa_culla.glb",
+"pezzo": [
+"Ferro_ferro/Ferro_ferro"
+],
+"punto": [
+-0.591,
+0.897,
+-1.085
+],
+"misure_m": [
+0.076,
+0.074,
+0.014
+],
+"dimensione_m": 0.107,
+"distacco_mm": 148.2,
+"vicino": "Ferro_ferro/Ferro_ferro",
+"triangoli": 168
+},
+{
+"modello": "assets/racconto/finale/scialuppa_culla.glb",
+"pezzo": [
+"Ferro_ferro/Ferro_ferro"
+],
+"punto": [
+-0.591,
+0.897,
+1.085
+],
+"misure_m": [
+0.076,
+0.074,
+0.014
+],
+"dimensione_m": 0.107,
+"distacco_mm": 148.2,
+"vicino": "Ferro_ferro/Ferro_ferro",
+"triangoli": 168
+},
+{
+"modello": "assets/racconto/finale/scialuppa_culla.glb",
+"pezzo": [
+"Ferro_ferro/Ferro_ferro"
+],
+"punto": [
+-0.497,
+0.922,
+-1.238
+],
+"misure_m": [
+0.044,
+0.042,
+0.01
+],
+"dimensione_m": 0.061,
+"distacco_mm": 148.2,
+"vicino": "Ferro_ferro/Ferro_ferro",
+"triangoli": 100
+},
+{
+"modello": "assets/racconto/finale/scialuppa_culla.glb",
+"pezzo": [
+"Ferro_ferro/Ferro_ferro"
+],
+"punto": [
+-0.497,
+0.922,
+1.238
+],
+"misure_m": [
+0.044,
+0.042,
+0.01
+],
+"dimensione_m": 0.061,
+"distacco_mm": 148.2,
+"vicino": "Ferro_ferro/Ferro_ferro",
+"triangoli": 100
+},
+{
+"modello": "assets/racconto/finale/scialuppa_culla.glb",
+"pezzo": [
+"Ferro_ferro/Ferro_ferro"
+],
+"punto": [
+0.497,
+0.922,
+-1.238
+],
+"misure_m": [
+0.044,
+0.042,
+0.01
+],
+"dimensione_m": 0.061,
+"distacco_mm": 148.2,
+"vicino": "Ferro_ferro/Ferro_ferro",
+"triangoli": 100
+},
+{
+"modello": "assets/racconto/finale/scialuppa_culla.glb",
+"pezzo": [
+"Ferro_ferro/Ferro_ferro"
+],
+"punto": [
+0.497,
+0.922,
+1.238
+],
+"misure_m": [
+0.044,
+0.042,
+0.01
+],
+"dimensione_m": 0.061,
+"distacco_mm": 148.2,
+"vicino": "Ferro_ferro/Ferro_ferro",
+"triangoli": 100
+},
+{
+"modello": "assets/racconto/finale/scialuppa_culla.glb",
+"pezzo": [
+"Ferro_ferro/Ferro_ferro"
+],
+"punto": [
+0.591,
+0.897,
+-1.085
+],
+"misure_m": [
+0.076,
+0.074,
+0.014
+],
+"dimensione_m": 0.107,
+"distacco_mm": 148.2,
+"vicino": "Ferro_ferro/Ferro_ferro",
+"triangoli": 168
+},
+{
+"modello": "assets/racconto/finale/scialuppa_culla.glb",
+"pezzo": [
+"Ferro_ferro/Ferro_ferro"
+],
+"punto": [
+0.591,
+0.897,
+1.085
+],
+"misure_m": [
+0.076,
+0.074,
+0.014
+],
+"dimensione_m": 0.107,
+"distacco_mm": 148.2,
+"vicino": "Ferro_ferro/Ferro_ferro",
+"triangoli": 168
+},
+{
+"modello": "assets/racconto/finale/scialuppa_culla.glb",
+"pezzo": [
+"Ferro_ferro/Ferro_ferro"
+],
+"punto": [
+0.705,
+0.858,
+-0.825
+],
+"misure_m": [
+0.044,
+0.042,
+0.01
+],
+"dimensione_m": 0.061,
+"distacco_mm": 257.9,
+"vicino": "Ferro_ferro/Ferro_ferro",
+"triangoli": 100
+},
+{
+"modello": "assets/racconto/finale/scialuppa_culla.glb",
+"pezzo": [
+"Ferro_ferro/Ferro_ferro"
+],
+"punto": [
+0.705,
+0.858,
+0.825
+],
+"misure_m": [
+0.044,
+0.042,
+0.01
+],
+"dimensione_m": 0.061,
+"distacco_mm": 257.9,
+"vicino": "Ferro_ferro/Ferro_ferro",
+"triangoli": 100
+},
+{
+"modello": "assets/racconto/finale/scialuppa_culla.glb",
+"pezzo": [
+"Ferro_ferro/Ferro_ferro"
+],
+"punto": [
+0.783,
+0.829,
+-0.413
+],
+"misure_m": [
+0.044,
+0.042,
+0.01
+],
+"dimensione_m": 0.061,
+"distacco_mm": 403.0,
+"vicino": "Ferro_ferro/Ferro_ferro",
+"triangoli": 100
+},
+{
+"modello": "assets/racconto/finale/scialuppa_culla.glb",
+"pezzo": [
+"Ferro_ferro/Ferro_ferro"
+],
+"punto": [
+0.783,
+0.829,
+0.413
+],
+"misure_m": [
+0.044,
+0.042,
+0.01
+],
+"dimensione_m": 0.061,
+"distacco_mm": 403.0,
+"vicino": "Ferro_ferro/Ferro_ferro",
+"triangoli": 100
+}
+]
+},
+"assets/regia/cerotti_guanto.glb": {
+"impronta": "d9ed58e223477fd25cc72f27c9443203b08e5ab3fa71e3162885e694f645bbca",
+"casi": []
+},
+"assets/regia/cerotti_mano.glb": {
+"impronta": "d71931111fc55e62aa7a34f3c54dd9bb2d91d40a20b68b23c42d73baa4821668",
 "casi": []
 },
 "assets/storia_disegni/pastello.glb": {
