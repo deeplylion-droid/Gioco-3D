@@ -106,10 +106,10 @@ func _fondale() -> void:
 	telo.name = "Fondale"
 	telo.position = Vector3(0, StrutturaShow.PALCO + 0.04 + 3.45, -21.1)
 	add_child(telo)
-	var t := Graybox.cylinder(self, 0.04, 15.4, Vector3(0, StrutturaShow.PALCO + 0.04 + 6.9, -21.1), _ferro, "AstaFondale")
+	var t := PezziShow.cylinder(self, 0.04, 14.62, Vector3(0, StrutturaShow.PALCO + 0.04 + 6.9, -21.1), _ferro, "AstaFondale")
 	t.rotation_degrees.z = 90
-	for x: float in [-7.0, 0.0, 7.0]:
-		Graybox.cylinder(self, 0.012, StrutturaShow.ALTO - 7.24, Vector3(x, (StrutturaShow.ALTO + 7.24) * 0.5, -21.1), _ferro, "TiranteFondale")
+	for x: float in [-7.3, 0.0, 7.3]:
+		PezziShow.cylinder(self, 0.012, StrutturaShow.ALTO - 7.24, Vector3(x, (StrutturaShow.ALTO + 7.24) * 0.5, -21.1), _ferro, "TiranteFondale")
 
 
 func _quinte() -> void:
@@ -129,10 +129,12 @@ func _quinte() -> void:
 			var q := _telo(2.3 - k * 0.3, 6.85, 0.17, 16.0, v)
 			q.name = "Quinta"
 			q.position = Vector3(lato * (7.85 + k * 1.0), StrutturaShow.PALCO + 0.02 + 3.425, -14.6 - k * 2.6)
-			add_child(q)
-			var t := Graybox.cylinder(self, 0.035, 2.6, q.position + Vector3(0, 3.42, 0), _ferro, "AstaQuinta")
+			add_child(q, true)
+			var t := PezziShow.cylinder(self, 0.035, 2.6, q.position + Vector3(0, 3.42, 0), _ferro, "AstaQuinta")
 			t.rotation_degrees.z = 90
-			Graybox.cylinder(self, 0.012, StrutturaShow.ALTO - q.position.y - 3.42, Vector3(q.position.x, (StrutturaShow.ALTO + q.position.y + 3.42) * 0.5, q.position.z), _ferro, "TiranteQuinta")
+			for k2: float in [-1.29, 1.29]:
+				var su := q.position + Vector3(k2, 3.42, 0)
+				PezziShow.tra(self, su, Vector3(su.x, StrutturaShow.ALTO, su.z), 0.012, _ferro, "TiranteQuinta")
 	# la mantovana in alto
 	var m := _telo(18.0, 1.3, 0.13, 40.0, v)
 	m.name = "Mantovana"
@@ -200,16 +202,16 @@ func _castello() -> void:
 	var y0 := StrutturaShow.FILA_H * 5.0
 	var y1 := StrutturaShow.FILA_H * 6.0
 	for x: float in [c.x - 1.05, c.x + 1.55]:
-		Graybox.cylinder(self, 0.035, 8.6 - y0, Vector3(x, (8.6 + y0) * 0.5, c.z - 0.45), _ferro, "MontanteCastello")
-		Graybox.cylinder(self, 0.035, 8.6 - y1, Vector3(x, (8.6 + y1) * 0.5, 25.75), _ferro, "MontanteCastello")
+		PezziShow.cylinder(self, 0.035, 8.6 - y0, Vector3(x, (8.6 + y0) * 0.5, c.z - 0.34), _ferro, "MontanteCastello")
+		PezziShow.cylinder(self, 0.035, 8.6 - y1, Vector3(x, (8.6 + y1) * 0.5, 25.75), _ferro, "MontanteCastello")
 	var piano := c.y - 1.1
-	Graybox.box(self, Vector3(2.72, 0.06, 3.15), Vector3(c.x + 0.25, piano, 24.25), _ferro, "PianoCastello")
-	for y: float in [4.2, piano + 0.95]:
-		for z: float in [c.z - 0.45, 25.75]:
-			var t := Graybox.cylinder(self, 0.024, 2.6, Vector3(c.x + 0.25, y, z), _ferro, "TraversoCastello")
+	PezziShow.box(self, Vector3(2.72, 0.06, 3.15), Vector3(c.x + 0.25, piano, 24.25), _ferro, "PianoCastello")
+	for y: float in [4.2, piano + 0.45]:      # (sotto la lente: un tubo davanti al faro le taglia la testa a metà)
+		for z: float in [c.z - 0.34, 25.75]:
+			var t := PezziShow.cylinder(self, 0.024, 2.6, Vector3(c.x + 0.25, y, z), _ferro, "TraversoCastello")
 			t.rotation_degrees.z = 90
 	# il piede del faro
-	Graybox.cylinder(self, 0.03, 0.88, Vector3(c.x, piano + 0.03 + 0.44, c.z), _ferro, "PiedeFaro")
+	PezziShow.cylinder(self, 0.03, 0.88, Vector3(c.x, piano + 0.03 + 0.44, c.z), _ferro, "PiedeFaro")
 	# il bambino col cubo: solo un'ombra dietro la lente
 	var nero := StandardMaterial3D.new()
 	nero.albedo_color = Color(0.004, 0.004, 0.006)
@@ -218,7 +220,7 @@ func _castello() -> void:
 	s.name = "OmbraInCabina"
 	s.position = Vector3(c.x + 0.1, piano + 0.03, c.z + 1.25)
 	add_child(s)
-	Graybox.cylinder(s, 0.16, 0.72, Vector3(0, 0.36, 0), nero, "Corpo")
+	PezziShow.cylinder(s, 0.16, 0.72, Vector3(0, 0.36, 0), nero, "Corpo")
 	var t := MeshInstance3D.new()
 	var sm := SphereMesh.new()
 	sm.radius = 0.15
@@ -237,9 +239,9 @@ func _ringhiere() -> void:
 		var b: Vector3 = r[1]
 		var n := int(a.distance_to(b) / 1.3) + 1
 		for i in n + 1:
-			Graybox.cylinder(self, 0.022, 1.05, a.lerp(b, float(i) / n) + Vector3.UP * 0.525, _ferro, "Montante")
+			PezziShow.cylinder(self, 0.022, 1.05, a.lerp(b, float(i) / n) + Vector3.UP * 0.525, _ferro, "Montante")
 		for y: float in [0.5, 1.05]:
-			var t := Graybox.cylinder(self, 0.022, a.distance_to(b), (a + b) * 0.5 + Vector3.UP * y, _ferro, "Corrimano")
+			var t := PezziShow.cylinder(self, 0.022, a.distance_to(b), (a + b) * 0.5 + Vector3.UP * y, _ferro, "Corrimano")
 			t.rotation_degrees.z = 90
 
 
@@ -257,13 +259,13 @@ func _vetri() -> void:
 	for f in StrutturaShow.FINESTRE:
 		var alto := StrutturaShow.FIN_Y1 - StrutturaShow.FIN_Y0
 		var q := Vector3(StrutturaShow.GX0 - 0.12, (StrutturaShow.FIN_Y1 + StrutturaShow.FIN_Y0) * 0.5, f)
-		var g := Graybox.box(c, Vector3(0.06, alto, StrutturaShow.FIN_L), q, v, "Vetro")
+		var g := PezziShow.box(c, Vector3(0.06, alto, StrutturaShow.FIN_L), q, v, "Vetro")
 		g.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		g.layers = WaterBody.POOL_INTERIOR_LAYER
 		Graybox.box_shape(c, Vector3(0.10, alto, StrutturaShow.FIN_L), q)
 		for s: float in [-1.0, 1.0]:
-			var a := Graybox.box(c, Vector3(0.10, 0.09, StrutturaShow.FIN_L), Vector3(StrutturaShow.GX0 - 0.03, q.y + s * (alto * 0.5 - 0.045), f), _ferro, "Cornice")
-			var b := Graybox.box(c, Vector3(0.10, alto, 0.09), Vector3(StrutturaShow.GX0 - 0.03, q.y, f + s * (StrutturaShow.FIN_L * 0.5 - 0.045)), _ferro, "Cornice")
+			var a := PezziShow.box(c, Vector3(0.10, 0.09, StrutturaShow.FIN_L), Vector3(StrutturaShow.GX0 - 0.03, q.y + s * (alto * 0.5 - 0.045), f), _ferro, "Cornice")
+			var b := PezziShow.box(c, Vector3(0.10, alto, 0.09), Vector3(StrutturaShow.GX0 - 0.03, q.y, f + s * (StrutturaShow.FIN_L * 0.5 - 0.045)), _ferro, "Cornice")
 			a.layers = WaterBody.POOL_INTERIOR_LAYER
 			b.layers = WaterBody.POOL_INTERIOR_LAYER
 
@@ -287,6 +289,7 @@ func _nido() -> void:
 	mm.instance_count = n
 	var lista := []
 	var centro := Vector3(5.2, StrutturaShow.FONDO, 1.6)
+	var punti := sorgente.mesh.get_faces()
 	for i in n:
 		var a := i * 2.399
 		var giro := 0.55 + 0.34 * sqrt(float(i)) 
@@ -297,9 +300,9 @@ func _nido() -> void:
 		var t := Transform3D(bas, centro + dir * giro)
 		# appoggiato: il punto più basso della scatola ruotata tocca il fondo (o quelli sotto)
 		var basso := INF
-		for j in 8:
-			basso = minf(basso, (t * (b.position + Vector3(b.size.x * (j & 1), b.size.y * ((j >> 1) & 1), b.size.z * ((j >> 2) & 1)))).y)
-		t.origin.y += StrutturaShow.FONDO - basso - 0.01
+		for w in punti:
+			basso = minf(basso, (t * w).y)
+		t.origin.y += StrutturaShow.FONDO - basso - 0.004
 		mm.set_instance_transform(i, t)
 		lista.append(t)
 	var mi := MultiMeshInstance3D.new()

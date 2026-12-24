@@ -32,6 +32,10 @@ const ZONE := [
 			"Tecnici": "tecnici", "Piscina": "sala", "Vasche": "sala", "Vasca": "sala", "Gioco": "sala",
 			"Polaroid": "sala", "LuciSala": "sala", "BambiniBalconata": "sala", "Atmosfera": "sala"}},
 	{"scena": "res://scenes/sala/torre/sala_torre.tscn", "zona": "torre"},
+	# la vasca dello show, per tappe (l'argano girato, il gommone scoppiato, la botola aperta): VascaShow.vai_alla_tappa
+	{"scena": "res://scenes/show/livello_show.tscn", "zona": "show", "stato": "show_bordo", "parti": ["VascaShow"]},
+	{"scena": "res://scenes/show/livello_show.tscn", "zona": "show", "stato": "show_isola", "parti": ["VascaShow"]},
+	{"scena": "res://scenes/show/livello_show.tscn", "zona": "show", "stato": "show_fine", "parti": ["VascaShow"]},
 	# Le zone che cambiano dopo l'inizio, come le vede il giocatore (riscontro dell'utente sulla v0.3.8: gli
 	# acquari davanti al portone "tutto compenetrato o fluttuante"). Si prepara lo stato ([method _prepara]) e
 	# si controllano solo le parti elencate; i casi già trovati nello stato iniziale non si ripetono.
@@ -110,7 +114,7 @@ const SQUADRE := [
 	["ArredoRisalita", "enigmi"], ["Piscina/EnigmaGiocattoli", "enigmi"],
 ]
 const SQUADRE_ZONA := {"sala": "ambienti-1", "interni": "ambienti-1", "torre": "ambienti-2", "tecnici": "ambienti-2",
-	"risalita": "enigmi", "mascotte": "mascotte", "acquari": "enigmi", "giocattoli": "enigmi"}   # tecnici: tools/blender/ambienti2_*.py
+	"risalita": "enigmi", "mascotte": "mascotte", "acquari": "enigmi", "giocattoli": "enigmi", "show": "show-vasca"}   # tecnici: tools/blender/ambienti2_*.py
 ## Effetti a tempo (schizzi, getti, vapore, particelle): durano pochi secondi e si sovrappongono per natura, non sono
 ## oggetti di scena (riscontro di ambienti-1 sul controllo severo). Si riconoscono dalle parole del nome di un nodo
 ## del percorso o della classe del suo script: una parola che comincia con una di queste (vedi _parole). Non basta
@@ -350,6 +354,16 @@ func _prepara(stato: String) -> void:
 				if saracinesca and saracinesca.has_method(&"load_state"):
 					saracinesca.call(&"load_state", {"latched": true, "open": 1.0})
 			for i in 10:
+				await get_tree().physics_frame
+			return
+		"show_bordo", "show_isola", "show_fine":
+			# show-vasca: la zona com'è a ogni tappa, senza la regia che la muove
+			var show := _radice.get_node(^"VascaShow")
+			show.call(&"vai_alla_tappa", {"show_bordo": &"bordo", "show_isola": &"isola", "show_fine": &"palco"}[stato])
+			show.get(&"regia").call(&"ferma")
+			if stato == "show_fine":
+				show.call(&"apri_botola", true, true)
+			for i in 30:
 				await get_tree().physics_frame
 			return
 		"galleggianti_0", "galleggianti_1", "galleggianti_2", "galleggianti_3":

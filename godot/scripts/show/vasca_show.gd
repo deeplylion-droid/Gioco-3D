@@ -199,7 +199,7 @@ static func stile(quale: String) -> WaterStyle:
 
 func _gommoni() -> void:
 	var colori := [Color.BLACK, Color(0.9, 0.34, 0.1), Color(0.93, 0.7, 0.12), Color(0.75, 0.12, 0.1), Color(0.9, 0.38, 0.1)]
-	var anelli := [Vector3.ZERO, Vector3(-2.6, -0.14, 12.97), Vector3(0.75, -0.25, 1.86), Vector3(0.75, -0.25, -1.86), Vector3(4.6, -0.14, -12.97)]
+	var anelli := [Vector3.ZERO, Vector3(-2.6, -0.14, 12.95), Vector3(0.66, -0.25, 1.64), Vector3(0.66, -0.25, -1.64), Vector3(4.6, -0.20, -12.95)]
 	for i in range(1, 5):
 		var g := GommoneShow.new()
 		g.name = "Gommone%d" % i
@@ -215,21 +215,21 @@ func _gommoni() -> void:
 		ferro.metallic = 0.7
 		ferro.roughness = 0.6
 		var via := Vector3(anelli[i].x if i in [2, 3] else 0.0, 0.0, anelli[i].z).normalized() * (1.0 if i in [2, 3] else -1.0)
-		var pi := Graybox.box(self, Vector3(0.13, 0.13, 0.03), anelli[i] - via * 0.02, ferro, "PiastraOrmeggio%d" % i)
+		var pi := PezziShow.box(self, Vector3(0.13, 0.13, 0.03), anelli[i] - via * 0.034, ferro, "PiastraOrmeggio%d" % i)
 		pi.basis = Basis.looking_at(via, Vector3.UP)
 
 
 func _casse() -> void:
 	# A: su un palo nel bacino, girata verso il grigliato; B: appesa al soffitto della nicchia; C: sulla colonna del palco
 	for c in [["A", Vector3(-13.0, 2.15, 8.35), Vector3(-5.5, 1.4, 14.4)], ["B", Vector3(-12.2, 2.3, -6.0), Vector3(0, 1.8, 0)],
-			["C", Vector3(6.2, 2.0, -12.9), Vector3(0, 1.8, 0)]]:
+			["C", Vector3(6.2, 2.0, -12.30), Vector3(0, 1.8, 0)]]:
 		var k := CassaShow.new()
 		k.name = "Cassa" + c[0]
 		k.nome = c[0]
 		k.position = c[1]
 		add_child(k)
 		var verso: Vector3 = c[2] - c[1]
-		verso.y *= 0.35
+		verso.y = 0.0
 		k.basis = Basis.looking_at(-verso.normalized(), Vector3.UP)
 		k.premuta.connect(func(n: String): rete.suona(n))
 		casse[c[0]] = k
@@ -237,12 +237,11 @@ func _casse() -> void:
 	ferro.albedo_color = Color(0.25, 0.26, 0.28)
 	ferro.metallic = 0.6
 	ferro.roughness = 0.5
-	var a: Vector3 = casse["A"].position - casse["A"].basis.z * 0.06
-	Graybox.cylinder(self, 0.06, a.y + 3.0 + 0.2, Vector3(a.x, (a.y + 0.2 - 3.0) * 0.5, a.z), ferro, "PaloA")
-	var b: Vector3 = casse["B"].position - casse["B"].basis.z * 0.05
-	Graybox.cylinder(self, 0.05, 4.5 - b.y + 0.45, Vector3(b.x, (4.5 + b.y - 0.45) * 0.5, b.z), ferro, "PaloB")
-	var q: Vector3 = casse["C"].position - casse["C"].basis.z * 0.06
-	Graybox.cylinder(self, 0.05, 7.25 + 0.45 - q.y, Vector3(q.x, (7.25 + q.y - 0.45) * 0.5, q.z), ferro, "PaloC")
+	# i pali, dietro (a contatto col pannello e con la tromba): A dal fondo del bacino, B e C dal soffitto
+	for c in [["A", 0.06, -3.0], ["B", 0.05, 4.5], ["C", 0.05, StrutturaShow.ALTO]]:
+		var q: Vector3 = casse[c[0]].position - casse[c[0]].basis.z * (float(c[1]) - 0.002)
+		var y1: float = q.y + (1.0 if c[2] < 0.0 else -0.8)
+		PezziShow.tra(self, Vector3(q.x, c[2], q.z), Vector3(q.x, y1, q.z), c[1], ferro, "Palo" + c[0])
 
 
 func _barriere() -> void:
@@ -279,7 +278,7 @@ func _fai_botola() -> void:
 		perno.position = Vector3(x0 + larga * 0.5, 0.29, b[2] if s == 0 else b[3])
 		add_child(perno)
 		var meta: float = (b[3] - b[2]) * 0.5
-		var m := Graybox.box(perno, Vector3(larga - 0.02, 0.05, meta - 0.01), Vector3(0, -0.02, meta * 0.5 * (1.0 if s == 0 else -1.0)),
+		var m := PezziShow.box(perno, Vector3(larga, 0.05, meta - 0.004), Vector3(0, -0.02, (meta - 0.004) * 0.5 * (1.0 if s == 0 else -1.0)),
 				struttura.materiale("metallo"), "Lamiera")
 		m.name = "Lamiera"
 		_botola.append(perno)
@@ -444,12 +443,11 @@ func _applica_lei() -> void:
 	lei.dove = rete.pos
 	lei.quota = NAN
 	lei.sguardo = 1.0 if rete.fase == ReteShow.Fase.INTERDETTA else 0.0
-	var centro := Vector3(-rete.pos.x, 0, -rete.pos.z)
 	match rete.fase:
 		ReteShow.Fase.CULLA:
 			lei.modo = LeiShow.Modo.SU
-			lei.emersa = 0.95
-			lei.guarda = centro
+			lei.emersa = 0.80
+			lei.guarda = Vector3.BACK
 			lei.clip("culla")
 		ReteShow.Fase.SENTE:
 			lei.modo = LeiShow.Modo.SU
@@ -459,18 +457,19 @@ func _applica_lei() -> void:
 			lei.clip("ascolta")
 		ReteShow.Fase.RIORDINA:
 			lei.modo = LeiShow.Modo.SU
-			lei.emersa = 0.95
-			lei.guarda = centro
+			lei.emersa = 0.80
+			lei.guarda = Vector3.BACK
 			lei.clip("culla")
 		ReteShow.Fase.VA, ReteShow.Fase.TORNA:
 			if rete._in_braccio() > 0:
 				lei.modo = LeiShow.Modo.SU
 				lei.emersa = 0.7
 				lei.clip("culla")
+				lei.guarda = Vector3.BACK
 			else:
 				lei.modo = LeiShow.Modo.SOTTO
 				lei.clip("supina")
-			lei.guarda = rete.verso
+				lei.guarda = rete.verso
 		ReteShow.Fase.ASCOLTA, ReteShow.Fase.SBARRE, ReteShow.Fase.INTERDETTA:
 			lei.modo = LeiShow.Modo.SU
 			lei.emersa = 0.9

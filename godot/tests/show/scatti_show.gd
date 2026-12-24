@@ -5,15 +5,19 @@ extends Node
 
 const PROVA := preload("res://tests/show/prova_show.gd")
 const SCATTI := {
-	"cartolina1": [&"bordo", "riverenza", Vector3(-3.55, 2.62, 19.95), Vector3(-1.9, 0.75, 7.0), 68.0],
-	"cartolina1b": [&"bordo", "riverenza", Vector3(-3.0, 1.75, 16.6), Vector3(-2.2, 0.8, 7.0), 75.0],
-	"tribuna": [&"bordo", "culla", Vector3(0.0, 4.2, 25.0), Vector3(0.0, 0.0, 0.0), 75.0],
-	"bordo": [&"bordo", "culla", Vector3(-1.0, 1.6, 14.6), Vector3(-1.5, 0.3, 0.0), 75.0],
-	"isola": [&"isola", "culla", Vector3(0.2, 1.93, 0.4), Vector3(0.0, 1.2, -14.0), 75.0],
-	"isola_indietro": [&"isola", "culla", Vector3(0.0, 1.93, 0.0), Vector3(0.0, 2.0, 20.0), 75.0],
-	"isola_b": [&"isola", "culla", Vector3(0.0, 1.93, 0.0), Vector3(-11.0, 1.6, -6.4), 75.0],
-	"palco": [&"palco", "note", Vector3(0.0, 1.9, -19.4), Vector3(0.0, 2.4, -10.0), 75.0],
-	"galleria": [&"palco", "galleria", Vector3(11.3, -1.6, 3.5), Vector3(8.6, -2.3, -1.5), 75.0],
+	"cartolina1": [&"bordo", "riverenza", Vector3(-3.75, 2.75, 19.95), Vector3(-2.0, 0.3, 7.0), 62.0],
+	"viso": [&"bordo", "riverenza", Vector3(-3.9, 2.95, 20.9), Vector3(-2.6, 1.3, 7.0), 13.0],
+	"viso_senza_ombra": [&"bordo", "riverenza senza ombra", Vector3(-3.9, 2.95, 20.9), Vector3(-2.6, 1.3, 7.0), 13.0],
+	"viso_solo_faro": [&"bordo", "riverenza solo faro", Vector3(-3.9, 2.95, 20.9), Vector3(-2.6, 1.3, 7.0), 13.0],
+	"cartolina1c": [&"bordo", "riverenza", Vector3(-3.9, 2.95, 20.9), Vector3(-2.15, 0.35, 7.0), 47.0],
+	"cartolina1b": [&"bordo", "riverenza", Vector3(-3.0, 1.75, 16.6), Vector3(-2.2, 0.8, 7.0), 62.0],
+	"tribuna": [&"bordo", "culla", Vector3(0.0, 4.2, 25.0), Vector3(0.0, 0.0, 0.0), 62.0],
+	"bordo": [&"bordo", "culla", Vector3(-1.0, 1.6, 14.6), Vector3(-1.5, 0.3, 0.0), 62.0],
+	"isola": [&"isola", "culla", Vector3(0.2, 1.93, 0.4), Vector3(0.0, 1.2, -14.0), 62.0],
+	"isola_indietro": [&"isola", "culla", Vector3(0.0, 1.93, 0.0), Vector3(0.0, 2.0, 20.0), 62.0],
+	"isola_b": [&"isola", "culla", Vector3(0.0, 1.93, 0.0), Vector3(-11.0, 1.6, -6.4), 62.0],
+	"palco": [&"palco", "note", Vector3(0.0, 1.9, -19.4), Vector3(0.0, 2.4, -10.0), 62.0],
+	"galleria": [&"palco", "galleria", Vector3(11.3, -1.6, 3.5), Vector3(8.6, -2.3, -1.5), 62.0],
 	"alto": [&"bordo", "culla", Vector3(-8.5, 10.5, 24.5), Vector3(0.0, 0.0, -4.0), 80.0],
 }
 
@@ -54,7 +58,18 @@ func _run() -> void:
 		_prepara(v, s[1])
 		var quanti := int(OS.get_environment("SHOW_FRAME")) if OS.has_environment("SHOW_FRAME") else 26
 		if v.lei.corpo._bersaglio:
+			# (senza il mezzo giro dell'occhio dei primi fotogrammi: misura_occhio.gd)
+			v.lei.corpo._occhio.duration = 0.0
+			v.lei.corpo._testa.duration = 0.0
 			v.lei.corpo._bersaglio.global_position = cam.global_position
+		if s[1] == "galleria":
+			var l := v.lei
+			await get_tree().process_frame
+			for k in l.sk.get_bone_count():
+				var q := v.to_local(l.sk.global_transform * l.sk.get_bone_global_pose(k).origin)
+				if q.x > 8.3:
+					print("  oltre il vetro: ", l.sk.get_bone_name(k), q)
+			print("  lei ", l._pos, " corpo ", l.corpo.position)
 		for i in quanti:
 			var t0 := Time.get_ticks_msec()
 			await get_tree().process_frame
@@ -83,9 +98,13 @@ func _prepara(v: VascaShow, come: String) -> void:
 	v.luci.corrente = 1.0
 	v.luci.segue = "lei"
 	var l := v.lei
-	match come:
+	v.luci.spot.shadow_enabled = not come.contains("senza ombra")
+	if come.contains("solo faro"):
+		v.luci.corrente = 0.0
+	match come.get_slice(" ", 0):
 		"riverenza":
 			v.rete.pos = ReteShow.NODI["scena"]
+			v.gommoni[1].ormeggiato = false
 			v.gommoni[1].metti_subito(ReteShow.BRACCIO[1])
 			l.modo = LeiShow.Modo.SU
 			l.dove = v.rete.pos
@@ -111,7 +130,7 @@ func _prepara(v: VascaShow, come: String) -> void:
 			v.luci.riflesso_a = 1.0
 			v.luci.riflesso.light_energy = 1.5
 		"galleria":
-			v.rete.pos = Vector3(6.4, -1.9, 0.0)
+			v.rete.pos = Vector3(5.0, -1.9, 0.6)
 			l.modo = LeiShow.Modo.SOTTO
 			l.dove = v.rete.pos
 			l.guarda = Vector3(0, 0, 1)
@@ -121,5 +140,5 @@ func _prepara(v: VascaShow, come: String) -> void:
 			for o in v.luci._mare:
 				o.light_energy = 2.6
 			l.subito()
-	v.luci._mira = l._pos + Vector3.UP * 1.3 if v.luci.segue == "lei" else v.luci.punto
+	v.luci._mira = l._pos + Vector3.UP * 2.15 if v.luci.segue == "lei" else v.luci.punto
 	v._tieni_la_luce()

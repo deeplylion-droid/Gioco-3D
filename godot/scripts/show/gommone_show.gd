@@ -28,6 +28,7 @@ var corpo: AnimatableBody3D
 var _q := Vector3.ZERO     # (con sync_to_physics la posizione del corpo arriva un passo dopo: il conto si tiene qui)
 var _t := 0.0
 var _corda: MeshInstance3D
+var _matassa: MeshInstance3D
 var _maniglia := Vector3.ZERO
 var _tubo: MeshInstance3D
 var _pende := 0.0
@@ -166,11 +167,11 @@ func _disegna() -> void:
 	_tubo.material_override = gomma
 	_tubo.position = Vector3.UP * T
 	_pezzo(_tubo)
-	var disco := Graybox.cylinder(corpo, R, 0.06, Vector3.UP * 0.03, nera, "Fondo")
+	var disco := PezziShow.cylinder(corpo, R, 0.06, Vector3.UP * 0.03, nera, "Fondo")
 	_parti.append(disco)
 	for k in 6:
 		var a := TAU * float(k) / 6.0
-		var s := Graybox.box(corpo, Vector3(0.84, 0.36, 0.26), Vector3.ZERO, gomma)
+		var s := PezziShow.box(corpo, Vector3(0.84, 0.36, 0.26), Vector3.ZERO, gomma, "Sedile")
 		s.transform = Transform3D(Basis(Vector3.UP, -a), Vector3(cos(a), 0, sin(a)) * 0.55 + Vector3.UP * 0.22)
 		_parti.append(s)
 	for k in 6:
@@ -178,6 +179,7 @@ func _disegna() -> void:
 		var m := Vector3(cos(a), 0.0, sin(a))
 		var q := m * (R + T * 0.9) + Vector3.UP * T * 1.2
 		var man := MeshInstance3D.new()
+		man.name = "Maniglia"
 		var mm := TorusMesh.new()
 		mm.inner_radius = 0.045
 		mm.outer_radius = 0.07
@@ -207,10 +209,23 @@ func _disegna() -> void:
 	_corda.material_override = mc
 	_corda.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	add_child(_corda)
+	# slegato, la corda sta arrotolata sul suo anello
+	_matassa = MeshInstance3D.new()
+	_matassa.name = "Matassa"
+	var tm2 := TorusMesh.new()
+	tm2.inner_radius = 0.07
+	tm2.outer_radius = 0.125
+	tm2.rings = 24
+	tm2.ring_segments = 8
+	_matassa.mesh = tm2
+	_matassa.material_override = mc
+	var fuori := Vector3(anello.x if indice in [2, 3] else 0.0, 0.0, anello.z).normalized() * (1.0 if indice in [2, 3] else -1.0)
+	_matassa.transform = Transform3D(Basis(fuori.cross(Vector3.UP), fuori, Vector3.UP), anello + fuori * 0.007)
+	add_child(_matassa)
 
 
 func _pezzo(m: MeshInstance3D) -> void:
-	corpo.add_child(m)
+	corpo.add_child(m, true)
 	_parti.append(m)
 
 
@@ -250,9 +265,12 @@ func _aggiorna_corda() -> void:
 	var im := _corda.mesh as ImmediateMesh
 	im.clear_surfaces()
 	var da := anello
-	var a := anello + Vector3(0.03, -0.75, 0.0)
+	var a := anello
 	var vicino := ormeggiato and Vector2(_q.x - dove.x, _q.z - dove.z).length() < 0.4
-	_corda.visible = anello != Vector3.ZERO
+	_corda.visible = vicino
+	_matassa.visible = not vicino
+	if not vicino:
+		return
 	if vicino:
 		var meglio := INF
 		for k in 6:

@@ -71,21 +71,21 @@ func _seguipersona() -> void:
 	spot.shadow_enabled = true
 	spot.shadow_bias = 0.04
 	spot.light_projector = _iride()
-	spot.light_volumetric_fog_energy = 0.7
+	spot.light_volumetric_fog_energy = 0.22
 	add_child(spot)
 	_testa = Node3D.new()
 	_testa.name = "Faro"
 	_testa.position = CABINA
 	add_child(_testa)
 	var ferro := _ferro()
-	var c := Graybox.cylinder(_testa, 0.24, 0.95, Vector3(0, 0, 0.42), ferro, "Corpo")
+	var c := PezziShow.cylinder(_testa, 0.24, 0.95, Vector3(0, 0, 0.42), ferro, "Corpo")
 	c.rotation_degrees.x = 90
-	var o := Graybox.cylinder(_testa, 0.29, 0.10, Vector3(0, 0, -0.08), ferro, "Orlo")
+	var o := PezziShow.cylinder(_testa, 0.29, 0.10, Vector3(0, 0, -0.08), ferro, "Orlo")
 	o.rotation_degrees.x = 90
 	for m in [c, o]:
 		m.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	_lente = Graybox.lamp_material(Color(1.0, 0.95, 0.85), 0.0)
-	var l := Graybox.cylinder(_testa, 0.21, 0.02, Vector3(0, 0, -0.14), _lente, "Lente")
+	var l := PezziShow.cylinder(_testa, 0.21, 0.02, Vector3(0, 0, -0.14), _lente, "Lente")
 	l.rotation_degrees.x = 90
 	l.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	cono = _cono(0.22, 3.2, 30.0)
@@ -107,7 +107,7 @@ func _cono(r0: float, r1: float, lungo: float) -> MeshInstance3D:
 			st.set_uv(Vector2(float(i + k[0]) / lati, k[1]))
 			st.add_vertex(Vector3(cos(a) * r, sin(a) * r, -lungo * k[1]))
 	var m := MeshInstance3D.new()
-	m.name = "Fascio"
+	m.name = "Nebbia_fascio"
 	m.mesh = st.commit()
 	var sm := ShaderMaterial.new()
 	sm.shader = preload("res://assets/show/fascio_show.gdshader")
@@ -150,21 +150,21 @@ func _fari() -> void:
 		add_child(s)
 		s.look_at(to_global(f[1]), Vector3.UP)
 		var ferro := _ferro()
-		var m := Graybox.cylinder(self, 0.16, 0.34, (f[0] as Vector3) + s.basis.z * 0.20, ferro, "FaroColorato")
+		var m := PezziShow.cylinder(self, 0.16, 0.34, (f[0] as Vector3) + s.basis.z * 0.20, ferro, "FaroColorato")
 		m.basis = s.basis * Basis(Vector3.RIGHT, PI * 0.5)
-		Graybox.box(self, Vector3(0.04, 0.42, 0.04), (f[0] as Vector3) + s.basis.z * 0.20 + Vector3.UP * 0.22, ferro, "Staffa")
+		PezziShow.tra(self, (f[0] as Vector3) + s.basis.z * 0.20, Vector3(f[0].x, 8.43, f[0].z), 0.022, ferro, "Staffa")
 		var c := _cono(0.13, 3.6, 15.0)
 		c.transform = s.transform
 		(c.material_override as ShaderMaterial).set_shader_parameter("colore", f[2])
-		add_child(c)
+		add_child(c, true)
 		_colorati.append([s, f[3], c.material_override])
 
 
 ## Le luci che lavano i muri dal basso e il chiarore freddo del lucernario: la sala si legge anche dove non batte il faro.
 func _muri_lavati() -> void:
-	for w in [[Vector3(-9.9, 0.4, 3.0), Vector3(-10.3, 6.0, 3.0), Color(0.45, 0.16, 1.0), 3.2], [Vector3(-9.9, 0.4, -10.6), Vector3(-10.3, 6.0, -10.2), Color(1.0, 0.14, 0.5), 3.2],
-			[Vector3(10.0, 0.4, -5.8), Vector3(10.4, 6.0, -5.8), Color(1.0, 0.46, 0.14), 2.6], [Vector3(10.0, 0.4, 3.8), Vector3(10.4, 6.0, 3.8), Color(1.0, 0.14, 0.42), 2.6],
-			[Vector3(10.0, 0.4, 13.0), Vector3(10.4, 6.0, 13.4), Color(0.35, 0.2, 1.0), 2.6]]:
+	for w in [[Vector3(-9.15, 0.4, 3.0), Vector3(-10.4, 4.2, 3.0), Color(0.45, 0.16, 1.0), 3.2], [Vector3(-9.15, 0.4, -10.6), Vector3(-10.4, 4.2, -10.6), Color(1.0, 0.14, 0.5), 3.2],
+			[Vector3(9.3, 0.4, -5.8), Vector3(10.5, 4.2, -5.8), Color(1.0, 0.46, 0.14), 2.6], [Vector3(9.3, 0.4, 3.8), Vector3(10.5, 4.2, 3.8), Color(1.0, 0.14, 0.42), 2.6],
+			[Vector3(9.3, 0.4, 13.0), Vector3(10.5, 4.2, 13.0), Color(0.35, 0.2, 1.0), 2.6]]:
 		var s := SpotLight3D.new()
 		s.position = w[0]
 		s.light_color = w[2]
@@ -174,7 +174,7 @@ func _muri_lavati() -> void:
 		s.light_volumetric_fog_energy = 0.6
 		add_child(s)
 		s.look_at(to_global(w[1]), Vector3.BACK)
-		var c := Graybox.box(self, Vector3(0.18, 0.14, 0.30), (w[0] as Vector3) - Vector3(0, 0.30, 0), _ferro(), "Lavamuro")
+		var c := PezziShow.box(self, Vector3(0.18, 0.14, 0.30), Vector3((w[0] as Vector3).x, 0.07, (w[0] as Vector3).z), _ferro(), "Lavamuro")
 		c.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		_lavati.append([s, w[3]])
 	for q: Vector3 in [Vector3(0, 9.5, 16.0), Vector3(0, 9.5, 0.0)]:
@@ -208,8 +208,8 @@ func _fai_ribalta() -> void:
 		g.position = Vector3(x, StrutturaShow.PALCO + 0.10, -13.13)
 		g.rotation_degrees = Vector3(90, 0, 0)
 		g.scale = Vector3(1, 1, 0.6)
-		g.name = "Conchiglia%d" % i
-		add_child(g)
+		g.name = "Conchiglia"
+		add_child(g, true)
 		var b := MeshInstance3D.new()
 		var bm := SphereMesh.new()
 		bm.radius = 0.045
@@ -217,8 +217,8 @@ func _fai_ribalta() -> void:
 		b.mesh = bm
 		b.material_override = _mat_ribalta
 		b.position = Vector3(x, StrutturaShow.PALCO + 0.045, -13.20)
-		b.name = "LampadaRibalta%d" % i
-		add_child(b)
+		b.name = "LampadaRibalta"
+		add_child(b, true)
 	for x: float in [-6.0, 0.0, 6.0]:
 		var o := OmniLight3D.new()
 		o.position = Vector3(x, 0.75, -13.8)
@@ -232,7 +232,7 @@ func _fai_ribalta() -> void:
 
 func _fai_sipario() -> void:
 	sipario = MeshInstance3D.new()
-	sipario.name = "SiparioAcqua"
+	sipario.name = "Schizzi_sipario"
 	var q := QuadMesh.new()
 	q.size = Vector2(18.0, 7.5)
 	sipario.mesh = q
@@ -247,33 +247,29 @@ func _fai_sipario() -> void:
 	sipario.layers = 1
 	add_child(sipario)
 	# il tubo forato da cui cade
-	var t := Graybox.cylinder(self, 0.07, 18.2, Vector3(0, ReteShow.PELO + 7.5, -12.75), _ferro(), "TuboSipario")
+	var t := PezziShow.cylinder(self, 0.07, 20.9, Vector3(0.05, ReteShow.PELO + 7.5, -12.75), _ferro(), "TuboSipario")
 	t.rotation_degrees.z = 90
 	for x: float in [-8.0, 0.0, 8.0]:
-		Graybox.box(self, Vector3(0.05, 0.05, 0.60), Vector3(x, ReteShow.PELO + 7.5, -13.0), _ferro(), "StaffaSipario")
+		PezziShow.box(self, Vector3(0.05, 0.05, 0.60), Vector3(x, ReteShow.PELO + 7.5, -13.0), _ferro(), "StaffaSipario")
 
 
 ## Le luci calde dove lei non ti tocca: la porta, l'isola, il fondo del palco (giallo: riparo).
 func _ripari() -> void:
-	for r in [[Vector3(0, 5.3, 25.6), 12.0, 2.4], [Vector3(-8.2, 3.6, 16.9), 7.0, 1.0], [Vector3(5.2, 3.0, -20.6), 5.5, 1.3]]:
+	# [dove, portata, energia, da dove pende o sporge]
+	for r in [[Vector3(0, 5.3, 25.6), 12.0, 2.4, Vector3(0, 5.3, 26.0)], [Vector3(-10.0, 3.6, 18.0), 8.0, 1.2, Vector3(-10.4, 3.6, 18.0)],
+			[Vector3(8.0, 2.6, -20.2), 6.5, 1.4, Vector3(8.0, 0.30, -20.2)]]:
 		var o := OmniLight3D.new()
 		o.position = r[0]
 		o.light_color = Color(1.0, 0.66, 0.30)
 		o.omni_range = r[1]
 		o.light_energy = r[2]
-		o.set_meta(&"piena", r[2])
 		o.shadow_enabled = false
 		add_child(o)
 		_riparo.append(o)
-		var b := MeshInstance3D.new()
-		var bm := SphereMesh.new()
-		bm.radius = 0.07
-		bm.height = 0.14
-		b.mesh = bm
-		b.material_override = Graybox.lamp_material(Color(1.0, 0.70, 0.35), 3.0)
-		b.position = r[0]
-		b.name = "LampadinaRiparo"
-		add_child(b)
+		PezziShow.sfera(self, 0.07, r[0], Graybox.lamp_material(Color(1.0, 0.70, 0.35), 3.0), "LampadinaRiparo")
+		var via: Vector3 = ((r[3] as Vector3) - r[0]).normalized()
+		PezziShow.tra(self, r[0] + via * 0.055, r[3], 0.022, _ferro(), "BraccioRiparo")
+		PezziShow.tra(self, (r[3] as Vector3) - via * 0.03, r[3], 0.08, _ferro(), "PiastraRiparo")
 
 
 func _altre() -> void:
@@ -297,9 +293,9 @@ func _altre() -> void:
 		_mare.append(o)
 	# le lampade stagne della galleria, basse e calde, fra una finestra e l'altra
 	for z: float in [-16.6, -7.3, -2.4, 2.6, 7.6]:
-		var q := Vector3(StrutturaShow.GX1 - 0.06, -1.35, z)
-		Graybox.box(self, Vector3(0.10, 0.14, 0.26), q, _ferro(), "LampadaGalleria")
-		var v := Graybox.box(self, Vector3(0.04, 0.08, 0.20), q - Vector3(0.06, 0, 0), Graybox.lamp_material(Color(1.0, 0.62, 0.3), 2.2), "VetroLampada")
+		var q := Vector3(StrutturaShow.GX1 - 0.049, -1.35, z)
+		PezziShow.box(self, Vector3(0.10, 0.14, 0.26), q, _ferro(), "LampadaGalleria")
+		var v := PezziShow.box(self, Vector3(0.04, 0.08, 0.20), q - Vector3(0.06, 0, 0), Graybox.lamp_material(Color(1.0, 0.62, 0.3), 2.2), "VetroLampada")
 		v.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		var l := OmniLight3D.new()
 		l.position = q - Vector3(0.35, 0, 0)
@@ -356,7 +352,7 @@ func _process(delta: float) -> void:
 			if zona.lei.modo == LeiShow.Modo.VIA or zona.rete.fase == ReteShow.Fase.ATTACCO:
 				dove = to_local(zona.luce_di_lei())
 			else:
-				var k: float = 1.35 if zona.lei.modo == LeiShow.Modo.SU else 0.2
+				var k: float = 2.15 if zona.lei.modo == LeiShow.Modo.SU else 0.2
 				dove = zona.lei._pos + Vector3.UP * k
 				dove.y = maxf(dove.y, ReteShow.PELO + 0.1)
 		elif segue == "giocatore" and GameState.player:
@@ -373,7 +369,7 @@ func _scrivi() -> void:
 	# il cerchio resta largo uguale (raggio 2,3 m) vicino e lontano
 	var raggio := 2.35 if segue != "giocatore" else 1.7
 	spot.spot_angle = rad_to_deg(atan(raggio / maxf(d, 1.0)))
-	var tinta := Color(0.55, 0.35, 1.0).lerp(Color(1.0, 0.955, 0.87), caldo)
+	var tinta := Color(0.55, 0.35, 1.0).lerp(Color(1.0, 0.93, 0.80), caldo)
 	var on := faro
 	spot.light_color = tinta
 	spot.light_energy = 4.6 * on * lerpf(0.35, 1.0, caldo)
@@ -381,7 +377,7 @@ func _scrivi() -> void:
 	cono.visible = on > 0.01
 	cono.transform = Transform3D(spot.basis * Basis.from_scale(Vector3(raggio / 3.2, raggio / 3.2, d / 30.0)), da)
 	_mat_cono.set_shader_parameter("colore", tinta)
-	_mat_cono.set_shader_parameter("forza", 0.13 * on)
+	_mat_cono.set_shader_parameter("forza", 0.050 * on)
 	_lente.emission = tinta
 	_lente.emission_energy_multiplier = 14.0 * on
 	for c in _colorati:

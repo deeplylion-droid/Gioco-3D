@@ -55,17 +55,19 @@ const RESPINTA_PAUSA := 6.0
 const ISOLA_R := 2.0
 const CANOTTO_R := 1.47
 const PELO := -0.40
+## Quanto sta dietro al gommone che ha in braccio (dal centro della gomma al suo).
+const DIETRO := 2.05
 ## Gli ormeggi dei quattro gommoni (indice 1-4) e dove li tiene in braccio.
 const ORMEGGI: Array[Vector3] = [Vector3.ZERO, Vector3(-1.0, PELO, 9.8), Vector3(1.0, PELO, 5.1),
 		Vector3(1.0, PELO, -5.1), Vector3(3.0, PELO, -9.8)]
 const BRACCIO: Array[Vector3] = [Vector3.ZERO, Vector3(-6.6, PELO, 4.6), Vector3(6.4, PELO, 3.4),
 		Vector3(7.3, PELO, -4.6), Vector3(7.3, PELO, -4.6)]
-const CASSE := {"A": Vector3(-16.0, 2.0, 9.8), "B": Vector3(-10.0, 2.0, -2.6), "C": Vector3(6.0, 2.0, -12.9)}
+const CASSE := {"A": Vector3(-16.0, 2.0, 9.8), "B": Vector3(-10.0, 2.0, -2.6), "C": Vector3(6.2, 2.0, -12.3)}
 const DISCO := Vector3(-9.0, 1.2, -9.8)
 
 ## Punti della strada d'acqua (la luce sta 0,6 m sotto il pelo; più giù dove passa sotto il proscenio).
 const NODI := {
-	"scena": Vector3(-2.6, -1.0, 9.2), "so": Vector3(-6.6, -1.0, 8.4), "s": Vector3(0.0, -1.0, 7.4), "se": Vector3(6.4, -1.0, 7.0),
+	"scena": Vector3(-2.6, -1.0, 7.0), "so": Vector3(-6.6, -1.0, 8.4), "s": Vector3(0.0, -1.0, 7.4), "se": Vector3(6.4, -1.0, 7.0),
 	"o": Vector3(-6.2, -1.0, 0.0), "e": Vector3(6.4, -1.0, 0.0),
 	"no": Vector3(-6.2, -1.0, -6.0), "n": Vector3(0.0, -1.0, -8.0), "ne": Vector3(6.4, -1.0, -7.0),
 	"bocca_a": Vector3(-7.0, -1.0, 12.4), "canale_1": Vector3(-7.0, -1.0, 14.6), "canale_2": Vector3(-13.0, -1.0, 14.6),
@@ -545,11 +547,9 @@ func _fuori_dall_isola(q: Vector3) -> Vector3:
 	return Vector3(r.x, q.y, r.y)
 
 
-## Lei accanto al gommone che tiene, dalla parte lontana dall'isola.
+## Lei dietro al gommone che tiene (dalla parte del palco), con la gomma fra sé e chi guarda dalla tribuna.
 func _accanto(c: Vector3) -> Vector3:
-	var via := Vector3(c.x, 0.0, c.z).normalized()
-	var q := c + via * (CANOTTO_R * 0.55)
-	return Vector3(clampf(q.x, -8.2, 8.2), -1.0, clampf(q.z, -12.2, 12.2))
+	return Vector3(clampf(c.x, -8.0, 8.0), -1.0, clampf(c.z - DIETRO, -12.2, 12.2))
 
 
 func _chiusa_dentro() -> bool:
@@ -621,12 +621,17 @@ func _vede(a: Vector3, b: Vector3) -> bool:
 		var q := a.lerp(b, float(i) / n)
 		if not in_acqua(q):
 			return false
-	if (a.x < -9.0) != (b.x < -9.0) and a.z < 0.0 and b.z < 0.0 and not grata_aperta:
-		return false
-	# (dentro la vasca basta non toccare l'isola; fra vasca e canali si passa solo dagli archi)
-	var va := absf(a.x) <= 9.0 and absf(a.z) <= 13.0
-	var vb := absf(b.x) <= 9.0 and absf(b.z) <= 13.0
-	return va == vb
+	# (dentro la vasca basta non toccare l'isola; fra vasca, bacini e pozzo si passa solo dagli archi)
+	return _dove(a) == _dove(b)
+
+
+## In che acqua sta un punto: 0 la vasca, 1 il canale e il bacino di A, 2 il bacino di B, 3 il pozzo del palco.
+static func _dove(p: Vector3) -> int:
+	if absf(p.x) <= 9.0 and absf(p.z) <= 13.0:
+		return 0
+	if p.z < -13.0:
+		return 3
+	return 2 if p.z < 0.0 else 1
 
 
 func _avanza(dt: float, v: float, v_canale: float) -> bool:
@@ -683,9 +688,7 @@ func posto_canotto(i: int) -> Vector3:
 		return ORMEGGI[i]
 	if fase == Fase.SCENA and not scena_porta:
 		return BRACCIO[i]       # nelle scene galleggia dove lei l'ha lasciato
-	var dentro := Vector3(-pos.x, 0.0, -pos.z).normalized()
-	var q := pos + dentro * (CANOTTO_R * 0.55)
-	return Vector3(q.x, PELO, q.z)
+	return Vector3(clampf(pos.x, -7.45, 7.45), PELO, clampf(pos.z + DIETRO, -11.45, 11.45))
 
 
 static func _pianta(a: Vector3, b: Vector3) -> float:

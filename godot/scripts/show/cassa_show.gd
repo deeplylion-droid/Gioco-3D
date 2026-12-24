@@ -15,6 +15,7 @@ var resta := 0.0
 var viva := true
 var _lamp: Array[StandardMaterial3D] = []
 var _luce: OmniLight3D
+var _tappo: MeshInstance3D
 var _suono: AudioStreamPlayer3D
 
 
@@ -25,15 +26,18 @@ func _ready() -> void:
 	var box := _ingombro(tromba)
 	var k := 0.95 / maxf(box.size.x, maxf(box.size.y, 0.01))
 	tromba.scale = Vector3.ONE * k
-	tromba.position = -box.get_center() * k + Vector3(0, 0.62, 0)
+	# (il dietro della tromba a filo del palo)
+	tromba.position = Vector3(-box.get_center().x * k, 0.56 - box.get_center().y * k, -box.position.z * k)
 	pulsante = WaterButton.new()
 	pulsante.name = "Pulsante"
 	pulsante.mode = WaterButton.Mode.MOMENTARY
 	pulsante.hold_time = 0.2
 	pulsante.radius = 0.3
+	pulsante.show_model = false
 	pulsante.position = Vector3(0, -0.42, 0)
 	add_child(pulsante)
 	pulsante.pressed.connect(func(): premuta.emit(nome))
+	_pannello()
 	for i in LAMPADINE:
 		var a := TAU * i / LAMPADINE - PI * 0.5
 		var m := Graybox.lamp_material(Color(1.0, 0.72, 0.35), 0.0)
@@ -48,7 +52,7 @@ func _ready() -> void:
 		s.material_override = m
 		s.name = "Lampadina%d" % i
 		# sulla cornice gialla del pulsante, in tondo
-		s.position = pulsante.position + Vector3(cos(a) * 0.405, sin(a) * 0.405, 0.085)
+		s.position = pulsante.position + Vector3(cos(a) * 0.385, sin(a) * 0.385, 0.08 + 0.034)
 		add_child(s)
 	_luce = OmniLight3D.new()
 	_luce.name = "LuceCassa"
@@ -64,6 +68,27 @@ func _ready() -> void:
 	_suono.max_distance = 60.0
 	_suono.bus = &"Musica" if AudioServer.get_bus_index(&"Musica") >= 0 else &"Master"
 	add_child(_suono)
+
+
+## La cornice gialla e il tappo rosso, come il pulsante dei bambini in sala.
+func _pannello() -> void:
+	var giallo := StandardMaterial3D.new()
+	giallo.albedo_color = Color(0.86, 0.62, 0.10)
+	giallo.roughness = 0.5
+	var rosso := StandardMaterial3D.new()
+	rosso.albedo_color = Color(0.78, 0.07, 0.05)
+	rosso.roughness = 0.28
+	rosso.clearcoat_enabled = true
+	var corpo := StaticBody3D.new()
+	corpo.name = "Pannello"
+	corpo.collision_layer = Layers.WORLD
+	corpo.collision_mask = 0
+	corpo.position = pulsante.position
+	add_child(corpo)
+	PezziShow.box(corpo, Vector3(0.94, 0.94, 0.08), Vector3(0, 0, 0.04), giallo, "Cornice")
+	Graybox.box_shape(corpo, Vector3(0.94, 0.94, 0.08), Vector3(0, 0, 0.04))
+	_tappo = PezziShow.cylinder(corpo, 0.29, 0.09, Vector3(0, 0, 0.125), rosso, "Tappo")
+	_tappo.rotation_degrees.x = 90
 
 
 static func _ingombro(n: Node3D) -> AABB:
@@ -91,7 +116,8 @@ func suona(on: bool) -> void:
 		_suono.stop()
 
 
-func _process(_delta: float) -> void:
+func _process(delta: float) -> void:
+	_tappo.position.z = move_toward(_tappo.position.z, 0.085 if pulsante.is_pressed or resta > 0.0 else 0.125, delta * 0.5)
 	var accese := ceili(resta * LAMPADINE - 0.001)
 	for i in LAMPADINE:
 		_lamp[i].emission_energy_multiplier = 3.5 if i < accese else 0.0

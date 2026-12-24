@@ -122,7 +122,7 @@ func _spettacolo() -> void:
 	z.luci.faro = 0.0
 	z.luci.corrente = 0.0
 	z.luci.segue = "punto"
-	z.luci.punto = Vector3(-2.6, ReteShow.PELO, 9.2)
+	z.luci.punto = Vector3(-2.6, ReteShow.PELO, 7.0)
 	if not await _dopo(5.0, id): return
 	SuoniShow.suona("rele", z.to_global(LuciShow.CABINA))
 	z.luci.accendi_faro(2.2)
@@ -551,7 +551,7 @@ func _nuota(id: int) -> void:
 		await get_tree().physics_frame
 		if id != _id: return
 		var dt := get_physics_process_delta_time()
-		var meta := Vector3(6.6, -1.7, clampf(r.giocatore.z + 0.5, -10.5, 6.0))
+		var meta := Vector3(5.0, -1.8, clampf(r.giocatore.z + 0.5, -10.5, 6.0))
 		var prima := r.pos
 		r.pos = r.pos.move_toward(meta, 3.4 * dt)
 		z.lei.dove = r.pos

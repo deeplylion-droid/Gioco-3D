@@ -35,6 +35,7 @@ func metti(r: ReteShow, luogo: String) -> void:
 func avanti(r: ReteShow, s: float) -> bool:
 	for i in int(s / DT):
 		var prima := r.pos
+		var st := r.stato()
 		r.passo(DT)
 		if not ReteShow.in_acqua(r.pos):
 			fuori += 1
@@ -47,7 +48,7 @@ func avanti(r: ReteShow, s: float) -> bool:
 		if prima.z < 0.0 and (prima.x < -9.0) != (r.pos.x < -9.0) and not r.grata_aperta:
 			fuori += 1
 			if fuori < 6:
-				print("       grata: %s -> %s fase %d meta %s" % [prima, r.pos, r.fase, r._meta])
+				print("       grata: %s -> %s fase %d -> %d meta %s -> %s strada %s" % [prima, r.pos, st["fase"], r.fase, st["meta"], r._meta, st["strada"]])
 		if r.preso_ora:
 			return false
 	return true
