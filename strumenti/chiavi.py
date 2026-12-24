@@ -120,6 +120,6 @@ def unisci(percorso, base, noi, loro):
     n = os.path.basename(percorso)
     if n in ("project.godot", "export_presets.cfg"): return ini(base, noi, loro)
     if n.endswith(".csv"): return csv(base, noi, loro)
-    if n in ("build.yml", "prova_vulkan.yml", "LEGGIMI.md"): return aggiunte(base, noi, loro)
+    if n in ("build.yml", "prova_vulkan.yml", "LEGGIMI.md", "LICENZE.md", "catalogo.gd"): return aggiunte(base, noi, loro)
     if n.endswith(".uid") or n.endswith(".import"): return noi, []
     return None

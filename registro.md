@@ -1032,3 +1032,10 @@ Alla ripartenza, nell'ordine:
   Unite in lavoro/stupore: post-camera B, interfaccia A, materiali A, jilly-mente A+B (autoload Lei). Testa 91fab9b7. Importazione e check_scripts su ad527041 verdi.
   Anteprime viste e corrette: vetrata delle pozze (infermeria), menu «bassa», lei nel tubo e serpentone (torre), ombra vera e balconata (bambini). Tre mandate all'autore alle 20:52.
   Giro di messaggi a tutte le squadre con la storia e le API. Chiuso un Xvfb orfano del reparto acqua che teneva il render.lock.
+- 24 Dec 21:06 UTC: **IL CREDITO DELLA SETTIMANA COMANDA.** Misurato dagli eventi: 58% alle 20:37, 64% alle 20:58, cioè circa 1% ogni 4 minuti con 28 squadre; reset il 30 dicembre 19:00 UTC,
+  niente extra. Decisione: tutto sulla 0.7.0 STANOTTE; treni alle 21:45 e 22:30 UTC, candidata alle 22:40; rapide, show-quinte e show-vasca in PAUSA (scrivono docs/visione/consegne/);
+  tessera, disegni falsi, stazione, àncora, foto ricordo ecc. alla 0.8.0. Tenere una riserva di almeno il 5%. Fermati i direttori locali che stavano solo rifinendo (wf_ef690844).
+  Collaudo giudica gli scatti e scrive direttamente alle squadre.
+  Unite: Lei, mani (Corpo), LinguaAcqua, racconto A, fiume A, regista B+C, jilly-mente Ti cerca. Testa 95e233b1. check_scripts e i test delle API verdi su cc634f20 (13 test).
+  Errore mio: avevo unito la tappa B di jilly-mente senza check_scripts, ti_cerca.gd non compilava; corretto in cc634f20 dopo un quarto d'ora. Da ora: prova locale dopo ogni gruppo di unioni.
+  Interni: corridoio rifatto, è il metro della qualità; mandato all'autore alle 21:06.

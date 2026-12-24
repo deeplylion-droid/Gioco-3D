@@ -38,7 +38,7 @@ if r.returncode:
     auto = CONF + "_auto"
     shutil.rmtree(auto, ignore_errors=True)
     for c in conf:
-        if ris and os.path.exists(os.path.join(ris, c)): continue
+        if ris and os.path.exists(os.path.join(ris, c)) and "<<<<<<<" not in open(os.path.join(ris, c), encoding="utf-8", errors="replace").read(): continue
         u = chiavi.unisci(c, *[git("show", x + ":" + c, check=False).stdout for x in (comune, base, sha)])
         if u is None: continue
         if u[1]:
@@ -47,13 +47,13 @@ if r.returncode:
         open(os.path.join(auto, c), "w", encoding="utf-8").write(u[0])
         print("unito voce per voce:", c)
     def dove(c):
-        for r_ in (ris, auto):
+        for r_ in (auto, ris):
             if r_ and os.path.exists(os.path.join(r_, c)): return os.path.join(r_, c)
         return ""
     mancano = [c for c in conf if not dove(c) or "<<<<<<<" in open(dove(c), encoding="utf-8", errors="replace").read()]
     if mancano:
         shutil.rmtree(CONF, ignore_errors=True)
-        for c in conf:
+        for c in mancano:
             os.makedirs(os.path.dirname(os.path.join(CONF, c)), exist_ok=True)
             open(os.path.join(CONF, c), "w", encoding="utf-8").write(git("show", albero + ":" + c, check=False).stdout)
         print("CONFLITTI (scritti in %s):" % CONF, *mancano, sep="\n  ")
