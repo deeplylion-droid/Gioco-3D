@@ -7,13 +7,14 @@ Il documento del reparto è `docs/visione/reparti/atmosfera.md`; qui c'è quello
 |---|---|---|
 | `Nave`: un orologio, un angolo, una verticale; cose appese, tempesta, fulmine, grande onda, fiato | `addons/grafica/nave/nave.gd` | `Nave.attiva = false` |
 | `ZonaNave`: quanta tempesta, che aria, quanta pioggia in ogni stanza | `zona_nave.gd` | si toglie la zona |
-| L'acqua pende: il pelo resta orizzontale, fascia bagnata compresa. Livelli di gioco, guado e nuoto non cambiano | `WaterBody.guadagno_pendenza` (0,4), `spazio_pendenza` | guadagno 0 |
+| L'acqua pende: il pelo resta orizzontale, fascia bagnata compresa. Livelli di gioco, guado e nuoto non cambiano | `WaterBody.bordo_libero` (squadra acqua): quanta parete asciutta c'è sopra il pelo | `bordo_libero = 0` |
 | Trentaquattro oblò della sala sul mare, sette ciechi verso la torre | `oblo_mare.gdshader`, `SalaNave` | si toglie l'override del materiale |
-| Otto colonne di pioggia dai buchi veri della cupola | `pioggia_buco`, `velo_pioggia`, `cerchi_pioggia` | `Nave.pioggia_dentro = false` |
+| Otto colonne di pioggia dai buchi veri della cupola: in calma righe sottili davanti alle luci e schizzi, nel lampo d'argento | `pioggia_buco`, `velo_pioggia` (solo nel lampo), `cerchi_pioggia`, `spruzzi_pioggia` | `Nave.pioggia_dentro = false` |
 | I due teli con la mascotte pendono coi loro cavi | `SalaNave._teli` | `Nave.attiva = false` |
 | Granelli e fiato attorno a chi guarda, coni di luce | `AriaVicina`, `Fascio` | `aria = 0` nella zona |
 | Il mare trattiene il fiato | `FiatoDelMare`, `SalaNave.trattieni_il_fiato(lei)` | `Nave.fiato = false` |
-| La grande onda, con la lama d'acqua in sala e la cupola che va sotto | `Nave.grande_onda()`, `OndaSala` | `Nave.onde_grandi = false` |
+| La quiete del finale e il battito della culla (10,7 s) | `Nave.quiete(0.4)`, segnale `Nave.zero` | non si chiama |
+| Tempesta e aria delle stanze senza ZonaNave, dal nome della ZonaRegista | `Nave.ZONE` | si toglie la riga |
 | L'ombra sulla cupola, una volta per partita | `SalaNave.ombra_sulla_cupola()` | non si chiama |
 
 ## Come si aggancia una zona
@@ -36,3 +37,14 @@ Nave.sfasa(a, &"ferma", 4.0)                                     # «è lei»: a
   mezzo minuto a scatto e senza per la qualità piena.
 - Memoria degli scatti: circa 7 GB invece dei 14 della sala intera, perché `tests/nave/parti_sala.gd` toglie le parti lontane prima che
   entrino in scena.
+
+## Scritto ma spento (0.8.0): mai guardato in uno scatto
+- **La grande onda** (`Nave.onde_grandi = false`): il moto è provato in `test_nave`, la lama d'acqua (`OndaSala`) e la cupola sommersa no.
+- **Il viso col dito** sull'oblò (`vetri_appannati.gd`, `col_dito = false`). La condensa che si pulisce col getto è accesa, non guardata.
+- **I muri che piangono**: `nave_velo()` è già in `wet_surface`, ma vale solo con `ZonaNave.bagnato` sopra zero, e nessuna zona lo usa.
+- **Le pulci di mare** (`PulciDiMare`) e **i coni di luce** (`Fascio`): nessuna zona li mette ancora.
+- **L'ombra sulla cupola**: nessuno la chiama ancora.
+
+## Non misurato
+Il costo sulla scheda del giocatore, la memoria della sala intera, le metriche del buio leggibile. Gli scatti sono della sala montata a
+pezzi; tranne `ingresso_prima` e `buco_prima` sono senza VoxelGI né sonde (`LEGGERA=1`), quindi col rimbalzo della luce diverso dal gioco.
