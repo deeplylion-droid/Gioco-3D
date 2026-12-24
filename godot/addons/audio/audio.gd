@@ -1442,7 +1442,7 @@ func _su_morte(causa: StringName) -> void:
 		get_tree().create_timer(MORSO_COLPO, false).timeout.connect(func():
 			if _morte:
 				_suona_stinger())
-	elif causa != &"caduta":     # (chi cade sente l'acqua: DeathSequence)
+	elif causa != &"caduta" and causa != &"medusa_sotto":     # (chi cade sente l'acqua: DeathSequence; «La visita» ha la sua traccia)
 		_suona_stinger()
 
 

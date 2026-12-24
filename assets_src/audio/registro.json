@@ -2319,6 +2319,196 @@
   "lufs": -23.6,
   "lufs_max": -19.0
  },
+ "infermeria/applauso_bagnato": {
+  "file": "res://audio/infermeria/applauso_bagnato.ogg",
+  "canali": 2,
+  "durata": 4.2,
+  "loop": false,
+  "fonte": "sintesi",
+  "nota": "tre battute, lente",
+  "lufs": -25.3,
+  "lufs_max": -16.0
+ },
+ "infermeria/lei_nocca_01": {
+  "file": "res://audio/infermeria/lei_nocca_01.ogg",
+  "canali": 2,
+  "durata": 1.0,
+  "loop": false,
+  "fonte": "sintesi",
+  "nota": "bussa da sotto il pavimento",
+  "lufs": -28.9,
+  "lufs_max": -20.0
+ },
+ "infermeria/lei_nocca_02": {
+  "file": "res://audio/infermeria/lei_nocca_02.ogg",
+  "canali": 2,
+  "durata": 1.0,
+  "loop": false,
+  "fonte": "sintesi",
+  "nota": "bussa da sotto il pavimento",
+  "lufs": -28.0,
+  "lufs_max": -20.0
+ },
+ "infermeria/lei_nocca_03": {
+  "file": "res://audio/infermeria/lei_nocca_03.ogg",
+  "canali": 2,
+  "durata": 1.0,
+  "loop": false,
+  "fonte": "sintesi",
+  "nota": "bussa da sotto il pavimento",
+  "lufs": -27.9,
+  "lufs_max": -20.0
+ },
+ "infermeria/lei_tasta_01": {
+  "file": "res://audio/infermeria/lei_tasta_01.ogg",
+  "canali": 1,
+  "durata": 0.95,
+  "loop": false,
+  "fonte": "sintesi",
+  "nota": "il palmo che cerca",
+  "lufs": -25.9,
+  "lufs_max": -19.0
+ },
+ "infermeria/lei_tasta_02": {
+  "file": "res://audio/infermeria/lei_tasta_02.ogg",
+  "canali": 1,
+  "durata": 0.95,
+  "loop": false,
+  "fonte": "sintesi",
+  "nota": "il palmo che cerca",
+  "lufs": -26.6,
+  "lufs_max": -19.0
+ },
+ "infermeria/lei_tasta_03": {
+  "file": "res://audio/infermeria/lei_tasta_03.ogg",
+  "canali": 1,
+  "durata": 0.95,
+  "loop": false,
+  "fonte": "sintesi",
+  "nota": "il palmo che cerca",
+  "lufs": -24.6,
+  "lufs_max": -19.0
+ },
+ "infermeria/lei_tasta_04": {
+  "file": "res://audio/infermeria/lei_tasta_04.ogg",
+  "canali": 1,
+  "durata": 0.95,
+  "loop": false,
+  "fonte": "sintesi",
+  "nota": "il palmo che cerca",
+  "lufs": -26.6,
+  "lufs_max": -19.0
+ },
+ "infermeria/lei_visita": {
+  "file": "res://audio/infermeria/lei_visita.ogg",
+  "canali": 2,
+  "durata": 8.2,
+  "loop": false,
+  "fonte": "sintesi",
+  "nota": "La visita, 6,3 s",
+  "lufs": -13.2,
+  "lufs_max": -2.7
+ },
+ "infermeria/lei_visita_breve": {
+  "file": "res://audio/infermeria/lei_visita_breve.ogg",
+  "canali": 2,
+  "durata": 1.9,
+  "loop": false,
+  "fonte": "sintesi",
+  "nota": "dalla seconda morte",
+  "lufs": -8.8,
+  "lufs_max": -3.0
+ },
+ "infermeria/orecchio_cuore_loop": {
+  "file": "res://audio/infermeria/orecchio_cuore_loop.ogg",
+  "canali": 1,
+  "durata": 4.615,
+  "loop": true,
+  "fonte": "sintesi",
+  "nota": "il cuore dell'agnellino",
+  "lufs": -26.9,
+  "lufs_max": -20.0
+ },
+ "infermeria/orecchio_nenia": {
+  "file": "res://audio/infermeria/orecchio_nenia.ogg",
+  "canali": 2,
+  "durata": 6.5,
+  "loop": false,
+  "fonte": "sintesi",
+  "nota": "la sigla dietro il muro",
+  "lufs": -24.0,
+  "lufs_max": -18.8
+ },
+ "infermeria/orecchio_stoffa_loop": {
+  "file": "res://audio/infermeria/orecchio_stoffa_loop.ogg",
+  "canali": 1,
+  "durata": 7.0,
+  "loop": true,
+  "fonte": "sintesi",
+  "nota": "ovatta e mare",
+  "lufs": -28.0,
+  "lufs_max": -18.4
+ },
+ "infermeria/pozza_mi": {
+  "file": "res://audio/infermeria/pozza_mi.ogg",
+  "canali": 2,
+  "durata": 4.2,
+  "loop": false,
+  "fonte": "sintesi",
+  "nota": "nota di vetro delle pozze",
+  "lufs": -32.3,
+  "lufs_max": -26.0
+ },
+ "infermeria/pozza_re": {
+  "file": "res://audio/infermeria/pozza_re.ogg",
+  "canali": 2,
+  "durata": 4.2,
+  "loop": false,
+  "fonte": "sintesi",
+  "nota": "nota di vetro delle pozze",
+  "lufs": -34.6,
+  "lufs_max": -26.0
+ },
+ "infermeria/pozza_si": {
+  "file": "res://audio/infermeria/pozza_si.ogg",
+  "canali": 2,
+  "durata": 4.2,
+  "loop": false,
+  "fonte": "sintesi",
+  "nota": "nota di vetro delle pozze",
+  "lufs": -31.5,
+  "lufs_max": -26.0
+ },
+ "infermeria/pozza_sol": {
+  "file": "res://audio/infermeria/pozza_sol.ogg",
+  "canali": 2,
+  "durata": 4.2,
+  "loop": false,
+  "fonte": "sintesi",
+  "nota": "nota di vetro delle pozze",
+  "lufs": -36.0,
+  "lufs_max": -26.0
+ },
+ "infermeria/pozza_tonfo": {
+  "file": "res://audio/infermeria/pozza_tonfo.ogg",
+  "canali": 2,
+  "durata": 1.8,
+  "loop": false,
+  "fonte": "sintesi",
+  "nota": "la pozza che non suona",
+  "lufs": -34.8,
+  "lufs_max": -24.0
+ },
+ "infermeria/stanza_si_svuota": {
+  "file": "res://audio/infermeria/stanza_si_svuota.ogg",
+  "canali": 2,
+  "durata": 8.0,
+  "loop": false,
+  "fonte": "sintesi",
+  "nota": "l'infermeria che si svuota",
+  "lufs": -17.0,
+  "lufs_max": -9.9
+ },
  "interfaccia/cera_01": {
   "file": "res://audio/interfaccia/cera_01.ogg",
   "canali": 1,
