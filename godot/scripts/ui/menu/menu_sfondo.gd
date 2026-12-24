@@ -114,6 +114,8 @@ func _parete() -> void:
 	var mat := ORMMaterial3D.new()
 	mat.albedo_texture = load(MURO_COL)
 	mat.albedo_color = Color(0.3, 0.3, 0.32)
+	if get_parent() and get_parent().get(&"messa_in_scena") == true:
+		mat.albedo_color = Color(0.09, 0.09, 0.10)   # quasi nero: il fondale è la cupola coi lampi
 	mat.normal_enabled = true
 	mat.normal_texture = load(MURO_NRM)
 	mat.orm_texture = load(MURO_ORM)

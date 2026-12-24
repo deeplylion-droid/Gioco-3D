@@ -9,6 +9,7 @@ extends Node3D
 
 ## Metri dall'obiettivo al vetro contro cui batte l'acqua.
 const VETRO := 0.65
+const MENISCO := 0.011
 const FOV := 42.0
 const SOPRA_IL_PELO := 0.02
 ## La camera per livello dell'acqua: [livello, raggio, angolo, quota di mira, spostamento di lei a destra].
@@ -20,9 +21,17 @@ static var passi := [
 const ROSA := Color(1.0, 0.16, 0.46)
 ## La luce che cerca illumina poco le cose (sopra il pelo lei resta spenta) e molto l'acqua.
 const ENERGIA_MARE := 1.0
-const TEX_VENE := "res://assets/models/medusa/tentacoli_emissione.jpg"
+const MED := "res://assets/models/medusa/"
+const CATALOGO := preload("res://addons/audio/catalogo.gd")
+const FACCINA := "res://assets/menu/vetro_faccina.png"
+## Dove sta il vetro nelle pose degli oblò (LeiOblo.OBLO): davanti alla sua origine e sopra.
+const OBLO := Vector2(0.95, 4.62)
+## Di quanto il suo viso sta sopra il pelo quando è al vetro (m).
+const ALZATA := 0.25
 const PIASTRELLE := "res://addons/acqua/materials/piastrelle_vasca.tres"
 const STILE_ACQUA := "res://addons/acqua/presets/stile_3_scura.tres"
+## Il mare visto oltre la cupola (dietro il muro, contro il cielo).
+const MARE := Vector3(0.0, 17.2, -34.0)
 const RUMORE := "res://addons/acqua/textures/noise_rgba.png"
 
 var camera: Camera3D
@@ -48,15 +57,49 @@ var colata := 0.0
 ## 0..1: i due faretti su di lei e il logo.
 var accensione := 1.2
 
+## Chi dirige e la luce che cerca. Con [member dirige] falso i numeri qui sopra li mette chi prova.
+var regia := MenuRegia.new()
+var luce := MenuLuce.new()
+var dirige := true
+## Vero finché c'è un pannello aperto: la marea resta giù.
+var sospesa := false
+## 0..1: il fiato di lei sul vetro e quanto è disegnata la faccina.
+var fiato := 0.0
+var disegno := 0.0
+var ombra := 0.0
+var palpebra := 0.0
+## Dove guarda lei: il centro (schermo) della voce scelta, o il puntatore.
+var guarda_schermo := Vector2(300, 340)
+var sguardo := 0.0
+## Il punto arancione nel mare, solo prima della prima partita (racconto): lampi visti finora.
+var qualcuno_arriva := false
+var lampi := 0
+var tentacoli: MenuTentacoli
+
 var acqua: WaterBody
 var sotto: UnderwaterEffect
 var luce_mare: WaterGlowLight
-var _vene: ShaderMaterial
+var _vene: Array[ShaderMaterial] = []
 var _vetro: ShaderMaterial
 var _logo_mat: ShaderMaterial
 var _fasci: Array[ShaderMaterial] = []
 var _pulviscolo: ShaderMaterial
 var _t := 0.0
+var _abiti: Array = []       # [mesh, superficie, asciutto, bagnato]
+var _posto := Transform3D.IDENTITY
+var _luce_vetro: OmniLight3D
+var _al_vetro := false
+var _occhio_mat: ShaderMaterial
+## Quando è al vetro: quanto sta a destra del suo posto e quanto è scivolata giù (m). Il posto si rifà a ogni fotogramma,
+## perché il vetro si muove con la camera.
+var _destra := 0.0
+var _giu := 0.0
+var _scossa := 0.0
+var _colpo_di_nave := false
+var _punto: MeshInstance3D
+var _pulito: Image
+var _pulito_tex: ImageTexture
+var _tw_vetro: Tween
 
 
 ## Prepara la scena: spegne le luci del titolo di prima, allaga la sala e mette le luci nuove.
@@ -69,6 +112,11 @@ func prepara(menu: Node3D) -> void:
 	_vene_di_lei()
 	_sotto_la_camera()
 	_vetro_davanti()
+	_mare_oltre()
+	regia.evento.connect(_su_evento)
+	luce.tonfo.connect(func(): scossa(1.0))
+	if tempesta:
+		tempesta.lampo.connect(_su_lampo)
 	aggiorna(0.0)
 
 
@@ -94,7 +142,7 @@ func _ambiente(menu: Node3D) -> void:
 	var we := menu.get_node_or_null(^"WorldEnvironment") as WorldEnvironment
 	if we == null or we.environment == null:
 		return
-	we.environment.volumetric_fog_density = 0.035
+	we.environment.volumetric_fog_density = 0.020
 
 
 ## L'acqua vera: da muro a muro, sul pavimento a piastrelle.
@@ -131,7 +179,7 @@ func _allaga() -> void:
 	acqua.global_position = Vector3(0, 0, -5)
 	acqua.level = livello
 	acqua.material.set_shader_parameter(&"distanza_vetro", VETRO)
-	acqua.material.set_shader_parameter(&"menisco", 0.007)
+	acqua.material.set_shader_parameter(&"menisco", MENISCO)
 
 
 func _luci() -> void:
@@ -141,13 +189,35 @@ func _luci() -> void:
 	luce_mare.light_energy = ENERGIA_MARE
 	luce_mare.omni_range = 5.0
 	luce_mare.omni_attenuation = 1.2
-	luce_mare.glow_strength = 70.0
-	luce_mare.glow_radius = 5.0
+	luce_mare.glow_strength = 14.0
+	luce_mare.glow_radius = 2.6
 	luce_mare.light_volumetric_fog_energy = 0.0
 	add_child(luce_mare)
-	# il controluce freddo che scende dalla cupola, e il faro stanco della galleria sul viso
-	_faro("ControluceCupola", Vector3(-2.2, 10.5, -5.5), Vector3(0, 4.6, 0), Color(0.62, 0.78, 1.0), 18.0, 16.0, 16.0, 1.6)
-	_faro("FaroViso", Vector3(3.4, 7.6, 6.4), Vector3(0, 4.9, 0.2), Color(1.0, 0.86, 0.68), 5.0, 16.0, 9.0, 0.5)
+	# l'alone largo intorno al nocciolo (due bagliori: uno solo, da vicino, ha il bordo netto)
+	var alone := WaterGlowLight.new()
+	alone.name = "Alone"
+	alone.light_color = ROSA
+	alone.light_energy = 0.05
+	alone.omni_range = 3.0
+	alone.light_volumetric_fog_energy = 0.0
+	alone.glow_strength = 640.0
+	alone.glow_radius = 7.0
+	luce_mare.add_child(alone)
+	# il controluce freddo che scende dalla cupola
+	_faro("ControluceCupola", Vector3(-2.2, 10.5, -5.5), Vector3(0, 4.6, 0), Color(0.62, 0.78, 1.0), 16.0, 16.0, 13.0, 0.7)
+# due lame strette da dietro, ai lati: accendono solo il bordo dei capelli e delle spalle. Il viso resta nero
+	_faro("BordoDestro", Vector3(3.6, 6.6, -4.2), Vector3(0, 5.0, 0), Color(0.80, 0.88, 1.0), 14.0, 12.0, 9.0, 0.0)
+	_faro("BordoSinistro", Vector3(-4.0, 5.6, -3.6), Vector3(0, 4.9, 0), Color(1.0, 0.50, 0.70), 5.0, 12.0, 9.0, 0.0)
+	_luce_vetro = OmniLight3D.new()
+	_luce_vetro.name = "LuceAlVetro"
+	_luce_vetro.light_color = Color(1.0, 0.35, 0.6)
+	_luce_vetro.light_energy = 0.30
+	_luce_vetro.light_size = 0.1
+	_luce_vetro.light_specular = 0.12
+	_luce_vetro.omni_range = 4.0
+	_luce_vetro.light_volumetric_fog_energy = 0.0
+	_luce_vetro.visible = false
+	add_child(_luce_vetro)
 
 
 func _faro(nome: String, da: Vector3, a: Vector3, c: Color, en: float, port: float, ang: float, neb: float) -> SpotLight3D:
@@ -204,23 +274,56 @@ func _dentro_l_acqua() -> void:
 
 
 func _vene_di_lei() -> void:
-	_vene = ShaderMaterial.new()
-	_vene.shader = preload("res://shaders/menu/menu_vene.gdshader")
-	_vene.set_shader_parameter(&"tex", load(TEX_VENE))
 	if statua == null or statua.get_model_instance() == null:
 		return
-	statua.idle_channel_light = 0.4
+	_posto = statua.global_transform
+	statua.idle_channel_light = MenuRegia.CAMPANA_SPENTA
+	var bagnati := {"M_pelle": "medusa_pelle_bagnata", "M_orbita": "medusa_orbita_bagnata", "M_ciocche": "medusa_ciocche_bagnata",
+			"M_mani": "medusa_mani_bagnata", "M_capelli": "medusa_capelli_bagnata"}
+	var ten := [_materiale_tentacoli(false), _materiale_tentacoli(true)]
+	# l'occhio è la cosa più luminosa del quadro
+	_occhio_mat = (load(MED + "medusa_occhio.tres") as ShaderMaterial).duplicate() as ShaderMaterial
+	_occhio_mat.set_shader_parameter(&"luce_propria", 1.15)
+	_occhio_mat.set_shader_parameter(&"ruvidita", 0.16)
 	for mi: MeshInstance3D in statua.get_model_instance().find_children("*", "MeshInstance3D", true, false):
 		if mi.mesh == null:
 			continue
 		for s in mi.mesh.get_surface_count():
 			var orig := mi.mesh.surface_get_material(s)
-			if orig == null or orig.resource_name != "M_tentacoli":
-				continue
-			var m := mi.get_surface_override_material(s)
-			if m is BaseMaterial3D:
-				(m as BaseMaterial3D).emission_energy_multiplier = 0.25
-				m.next_pass = _vene
+			var nome := orig.resource_name if orig else ""
+			if nome == "M_tentacoli":
+				mi.set_surface_override_material(s, ten[0])
+				_abiti.append([mi, s, ten[0], ten[1]])
+			elif nome == "M_occhio_bulbo":
+				mi.set_surface_override_material(s, _occhio_mat)
+			elif bagnati.has(nome):
+				_abiti.append([mi, s, mi.get_surface_override_material(s), load(MED + bagnati[nome] + ".tres")])
+	var sks := statua.get_model_instance().find_children("*", "Skeleton3D", true, false)
+	if not sks.is_empty():
+		tentacoli = MenuTentacoli.new()
+		tentacoli.name = "MenuTentacoli"
+		sks[0].add_child(tentacoli)
+	var ap := _anima()
+	if ap and not ap.has_animation_library(&"inseguimento"):
+		ap.add_animation_library(&"inseguimento", load(MED + "medusa_inseguimento.res"))
+
+
+func _anima() -> AnimationPlayer:
+	return statua.get_model_instance().find_child("AnimationPlayer", true, false) as AnimationPlayer if statua and statua.get_model_instance() else null
+
+
+func _materiale_tentacoli(bagnato: bool) -> ShaderMaterial:
+	var m := ShaderMaterial.new()
+	m.shader = preload("res://shaders/menu/tentacoli_menu.gdshader")
+	m.set_shader_parameter(&"tex_colore", load(MED + "tentacoli_base.jpg"))
+	m.set_shader_parameter(&"tex_luce", load(MED + "tentacoli_emissione.jpg"))
+	m.set_shader_parameter(&"tex_normale", load(MED + "tentacoli_normal.png"))
+	if bagnato:
+		m.set_shader_parameter(&"ruvidita", 0.10)
+		m.set_shader_parameter(&"lacca", 1.0)
+		m.set_shader_parameter(&"lacca_ruvida", 0.03)
+	_vene.append(m)
+	return m
 
 
 func _sotto_la_camera() -> void:
@@ -230,9 +333,12 @@ func _sotto_la_camera() -> void:
 	sotto.name = "SottAcqua"
 	sotto.bubbles = false
 	camera.add_child(sotto)
+	# (c'è un vetro davanti: l'acqua cola su quello, non sugli occhi)
+	sotto.exited_water.connect(func(): GocceOcchi.asciuga.call_deferred())
 	var m := _post()
 	m.set_shader_parameter(&"distanza_vetro", VETRO)
-	m.set_shader_parameter(&"menisco", 0.007)
+	m.set_shader_parameter(&"menisco", MENISCO)
+	m.set_shader_parameter(&"filo_colore", Vector3(0.9, 0.20, 0.46))
 
 
 func _post() -> ShaderMaterial:
@@ -242,7 +348,8 @@ func _post() -> ShaderMaterial:
 func _vetro_davanti() -> void:
 	var l := CanvasLayer.new()
 	l.name = "Vetro"
-	l.layer = 45
+	# (fra il logo, 40, e la Lente, 45: è un vetro della scena, non l'occhio del giocatore)
+	l.layer = 42
 	add_child(l)
 	var r := ColorRect.new()
 	r.name = "Gocce"
@@ -250,6 +357,11 @@ func _vetro_davanti() -> void:
 	r.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_vetro = ShaderMaterial.new()
 	_vetro.shader = preload("res://shaders/menu/vetro_gocce.gdshader")
+	_vetro.set_shader_parameter(&"rumore", load(RUMORE))
+	_vetro.set_shader_parameter(&"faccina", load(FACCINA))
+	_pulito = Image.create_empty(160, 90, false, Image.FORMAT_L8)
+	_pulito_tex = ImageTexture.create_from_image(_pulito)
+	_vetro.set_shader_parameter(&"pulito", _pulito_tex)
 	r.material = _vetro
 	l.add_child(r)
 	if logo:
@@ -267,7 +379,9 @@ func _vetro_davanti() -> void:
 func rollio() -> float:
 	if not is_nan(rollio_fisso):
 		return rollio_fisso
-	return 0.95 * sin(_t * TAU / 11.0) + 0.45 * sin(_t * TAU / 6.7 + 1.3)
+	# ogni tanto (la prima volta a 14 s) uno sbandamento più forte
+	var s := fposmod(_t, 47.0) - 14.0
+	return 0.75 * sin(_t * TAU / 11.0) + 0.35 * sin(_t * TAU / 6.7 + 1.3) + 1.7 * exp(-s * s / 3.0)
 
 
 func _process(delta: float) -> void:
@@ -278,11 +392,14 @@ func aggiorna(delta: float) -> void:
 	if camera == null or acqua == null:
 		return
 	_t += delta
+	if dirige:
+		_dirigi(delta)
 	acqua.level = livello
 	var gradi := rollio()
 	var p := _passo(livello)
 	var a: float = p[1] + sin(_t * 0.11) * 0.012
 	var r: float = p[0]
+	_scossa = maxf(_scossa - delta * 3.5, 0.0)
 	var pos := Vector3(sin(a) * r, livello + SOPRA_IL_PELO - tuffo, cos(a) * r)
 	var guarda := Vector3(0.0, p[2], 0.0)
 	var avanti := guarda - pos
@@ -290,16 +407,23 @@ func aggiorna(delta: float) -> void:
 	guarda += avanti.normalized().cross(Vector3.UP) * float(p[3])
 	camera.look_at_from_position(pos, guarda, Vector3.UP)
 	camera.rotate_object_local(Vector3.BACK, deg_to_rad(gradi * 0.6))
+	# (la scossa, due pixel, solo sull'immagine: l'acqua resta dov'è)
+	camera.h_offset = 0.0016 * sin(_t * 90.0) * _scossa
+	camera.v_offset = 0.0024 * cos(_t * 77.0) * _scossa
 	var d := camera.global_basis.x
 	var pend := Vector2(d.x, d.z).normalized() * tan(deg_to_rad(gradi))
 	var post := _post()
 	if post:
 		post.set_shader_parameter(&"pendenza", pend)
+		# (UnderwaterEffect l'ha letto prima di noi: mentre la pompa tira giù l'acqua resterebbe indietro)
+		post.set_shader_parameter(&"body_level", livello)
 	acqua.material.set_shader_parameter(&"pendenza", pend)
 	luce_mare.global_position = luce_a
-	_vene.set_shader_parameter(&"pelo", livello)
-	_vene.set_shader_parameter(&"sale", sale)
-	_vene.set_shader_parameter(&"vita", vita)
+	for m in _vene:
+		m.set_shader_parameter(&"pelo", livello)
+		m.set_shader_parameter(&"sale", sale)
+		m.set_shader_parameter(&"vita", vita)
+	_lei(gradi)
 	var lampo := tempesta.intensita if tempesta else 0.0
 	for m in _fasci:
 		m.set_shader_parameter(&"pelo", livello)
@@ -310,6 +434,24 @@ func aggiorna(delta: float) -> void:
 	_vetro.set_shader_parameter(&"pelo", linea.x)
 	_vetro.set_shader_parameter(&"pende", linea.y)
 	_vetro.set_shader_parameter(&"colata", colata)
+	var mis := camera.get_viewport().get_visible_rect().size
+	_vetro.set_shader_parameter(&"vetro_sx", camera.project_position(Vector2(0, linea.x * mis.y), VETRO))
+	_vetro.set_shader_parameter(&"vetro_dx", camera.project_position(Vector2(mis.x, linea.x * mis.y), VETRO))
+	_vetro.set_shader_parameter(&"vetro_alto", 2.0 * VETRO * tan(deg_to_rad(camera.fov * 0.5)) * camera.global_basis.y.y)
+	_vetro.set_shader_parameter(&"orizzonte", camera.unproject_position(camera.global_position
+			+ Vector3(-camera.global_basis.z.x, 0, -camera.global_basis.z.z).normalized() * 100.0).y / mis.y)
+	_vetro.set_shader_parameter(&"menisco", MENISCO)
+	# (tutti sott'acqua, durante l'emersione, non c'è una linea su cui spezzarsi)
+	var intero := 1.0 - smoothstep(0.04, 0.20, tuffo)
+	_vetro.set_shader_parameter(&"rifrazione", lerpf(1.0, 1.33, intero))
+	_vetro.set_shader_parameter(&"specchio", 0.75 * intero)
+	_vetro.set_shader_parameter(&"tempo", _t)
+	_vetro.set_shader_parameter(&"fiato", fiato)
+	_vetro.set_shader_parameter(&"disegno", disegno)
+	_vetro.set_shader_parameter(&"ombra", ombra)
+	if _punto:
+		_punto.visible = qualcuno_arriva and lampo > 0.02
+		(_punto.material_override as StandardMaterial3D).albedo_color = Color(1.0, 0.36, 0.06) * clampf(lampo * 3.0, 0.0, 1.6)
 	if _logo_mat:
 		logo.rotation = deg_to_rad(gradi * 0.45)
 		_logo_mat.set_shader_parameter(&"lampo", clampf(lampo, 0.0, 1.2))
@@ -317,6 +459,261 @@ func aggiorna(delta: float) -> void:
 		var s := camera.unproject_position(luce_a)
 		var vicino := 1.0 - smoothstep(150.0, 900.0, s.distance_to(logo.position + logo.size * Vector2(0.5, 1.4)))
 		_logo_mat.set_shader_parameter(&"rosa", vicino * luce_mare.light_energy / ENERGIA_MARE)
+
+
+# --- La regia ---------------------------------------------------------------------------------------
+
+func _dirigi(delta: float) -> void:
+	# l'emersione: mezzo secondo di nero sott'acqua, il lampo, poi l'obiettivo rompe il pelo
+	tuffo = 0.95 * (1.0 - smoothstep(0.9, 2.0, _t)) + 0.05 * sin(clampf(_t - 1.9, 0.0, 9.0) * 2.6) * exp(-maxf(_t - 1.9, 0.0) * 0.9) * smoothstep(1.9, 2.1, _t)
+	tuffo = maxf(tuffo, 0.0)
+	colata = clampf(1.0 - (_t - 1.75) / 2.0, 0.0, 1.0) if _t > 1.75 else 0.0
+	accensione = 1.2 * (1.0 if _t > 2.35 else (0.75 if _t > 1.95 and _t < 2.05 or _t > 2.2 else 0.12))
+	if sospesa and regia.fase != MenuRegia.Fase.RITIRA:
+		regia.fermo = 0.0
+	else:
+		regia.avanza(delta)
+	livello = regia.livello
+	sale = regia.sale
+	vita = 5.0 * regia.vita
+	statua.idle_channel_light = regia.campana
+	luce.avanza(delta, livello, regia.fase)
+	luce_a = luce.posizione
+	# l'ultima parola sulla luce: quando le entra dentro, sotto si spegne
+	luce_mare.light_energy = ENERGIA_MARE * lerpf(1.0, 0.45, smoothstep(0.0, MenuRegia.SALE_ALTEZZA, sale))
+	var f := regia.fermo
+	palpebra = regia.palpebra
+	sguardo = 1.0 if regia.al_vetro() else smoothstep(33.0, 36.5, f) * (1.0 if regia.fase != MenuRegia.Fase.RITIRA else 0.0)
+	if tentacoli:
+		tentacoli.arriccia = smoothstep(31.0, 32.6, f) * (1.0 - smoothstep(34.0, 36.5, f))
+	fiato = move_toward(fiato, 1.0 if regia.fase == MenuRegia.Fase.VETRO and f >= MenuRegia.T_RESPIRA else 0.0, delta * (0.42 if regia.fase == MenuRegia.Fase.VETRO else 0.8))
+	if regia.fase == MenuRegia.Fase.VETRO:
+		disegno = clampf((f - MenuRegia.T_DISEGNA) / 5.5, 0.0, 1.0)
+	if not _colpo_di_nave and qualcuno_arriva and _t >= 240.0:
+		# (racconto) un colpo piccolo sullo scafo, sotto i piedi: è lui che arriva
+		_colpo_di_nave = true
+		scossa(0.7)
+		_suona(&"nave_colpo_lontano", -4.0)
+
+
+## Lei, ogni fotogramma: i tentacoli sott'acqua, l'occhio, la palpebra (del copione o del peso, quando la nave sbanda).
+func _lei(gradi: float) -> void:
+	if statua == null or not statua.visible:
+		return
+	if _al_vetro:
+		statua.global_transform = posto_al_vetro(_destra).translated(Vector3.DOWN * _giu)
+		_luce_vetro.global_position = camera.global_position - camera.global_basis.z * 0.55 + Vector3.DOWN * 0.55 + camera.global_basis.x * 0.75
+	var peso := 0.5 * smoothstep(1.55, 2.0, absf(gradi))
+	var chiusa := maxf(palpebra, 0.0 if _al_vetro else peso)
+	statua.call(&"_imposta_chiusura", chiusa)
+	if tentacoli == null:
+		return
+	tentacoli.quota = livello + sale
+	tentacoli.sguardo = sguardo * (1.0 - chiusa)
+	tentacoli.guarda = camera.project_position(guarda_schermo, 0.35 if _al_vetro else VETRO)
+
+
+func _su_evento(nome: StringName) -> void:
+	match nome:
+		&"quasi":
+			scossa(0.6)
+			_suona(&"nave_colpo_lontano", -8.0)
+		&"lampo_vuoto":
+			_nel_lampo(func(): statua.visible = _al_vetro or not regia.piedistallo_vuoto())
+		&"spunta":
+			_metti_al_vetro("sbircia", -0.16)
+		&"al_vetro":
+			_metti_al_vetro("schiacciata", 0.09)
+		&"bussa":
+			_bussa()
+		&"se_ne_va":
+			if _tw_vetro:
+				_tw_vetro.kill()
+			_tw_vetro = create_tween()
+			_tw_vetro.tween_property(self, ^"_giu", 1.6, MenuRegia.SCIVOLA).set_ease(Tween.EASE_IN).set_trans(Tween.TRANS_QUAD)
+		&"rimessa_a_posto":
+			_nel_lampo(_rimetti_a_posto)
+
+
+## Quello che cambia mentre nessuno guarda: un lampo vicino, e nel fotogramma più chiaro si fa.
+func _nel_lampo(cosa: Callable) -> void:
+	if tempesta:
+		tempesta.lampo_ora(1.3, 0.35, PI * 0.82)
+	await get_tree().create_timer(0.05).timeout
+	cosa.call()
+
+
+func _vesti(bagnata: bool) -> void:
+	# (da vicino l'occhio riempie lo schermo: la stessa luce lo brucerebbe)
+	_occhio_mat.set_shader_parameter(&"luce_propria", 0.42 if bagnata else 1.15)
+	for a in _abiti:
+		(a[0] as MeshInstance3D).set_surface_override_material(a[1], a[3 if bagnata else 2])
+
+
+func _rimetti_a_posto() -> void:
+	if _tw_vetro:
+		_tw_vetro.kill()
+	_al_vetro = false
+	_luce_vetro.visible = false
+	var ap := _anima()
+	if ap:
+		ap.stop()
+	for sk: Skeleton3D in statua.get_model_instance().find_children("*", "Skeleton3D", true, false):
+		sk.reset_bone_poses()
+	statua.global_transform = _posto
+	statua.visible = true
+	_vesti(false)
+	if disegno > 0.0:
+		ombra = 1.0
+	disegno = 0.0
+
+
+## Lei al vetro in una delle pose degli oblò, [param a_destra] metri a destra del suo posto; se spunta, arriva da fuori.
+func _metti_al_vetro(posa: String, a_destra: float) -> void:
+	var ap := _anima()
+	if ap == null:
+		return
+	var arriva := not _al_vetro
+	_al_vetro = true
+	_vesti(true)
+	statua.visible = true
+	ap.play(StringName("inseguimento/oblo_" + posa), 0.0 if arriva else 0.8)
+	if _tw_vetro:
+		_tw_vetro.kill()
+	_tw_vetro = create_tween()
+	if arriva:
+		_giu = 0.0
+		_destra = a_destra + 0.75
+	_tw_vetro.tween_property(self, ^"_destra", a_destra, 2.4 if arriva else 2.0).set_trans(Tween.TRANS_SINE) \
+			.set_ease(Tween.EASE_OUT if arriva else Tween.EASE_IN_OUT)
+	_luce_vetro.visible = true
+
+
+func posto_al_vetro(a_destra: float) -> Transform3D:
+	var f := -camera.global_basis.z
+	var avanti := Vector3(f.x, 0, f.z).normalized()
+	var destra := avanti.cross(Vector3.UP)
+	var centro := Vector3(camera.global_position.x, livello + ALZATA, camera.global_position.z) + avanti * (VETRO + 0.10) + destra * (0.21 + a_destra)
+	return Transform3D(Basis.looking_at(avanti, Vector3.UP), centro - Vector3.UP * OBLO.y + avanti * OBLO.x)
+
+
+## Tre colpi sul vetro. Il suono è quello dei tre colpi del finale (racconto): finché non c'è, solo la scossa.
+func _bussa() -> void:
+	for t in [0.0, 0.42, 0.95]:
+		get_tree().create_timer(t).timeout.connect(func():
+			if regia.fase == MenuRegia.Fase.VETRO:
+				scossa(0.9)
+				_suona(&"tre_colpi", 0.0))
+
+
+func scossa(quanto: float) -> void:
+	_scossa = maxf(_scossa, quanto)
+
+
+func _suona(nome: StringName, db: float) -> void:
+	var audio := get_node_or_null(^"/root/Audio")
+	if audio and CATALOGO.SUONI.has(nome):
+		audio.call(&"suona", nome, null, db)
+
+
+func _su_lampo(_forza: float) -> void:
+	if _punto == null or not qualcuno_arriva or _t < 5.0:
+		return
+	lampi += 1
+	_avvicina()
+
+
+# --- Il giocatore -----------------------------------------------------------------------------------
+
+## Un tasto, un clic, la croce: la pompa.
+func tocco() -> void:
+	regia.tocco()
+
+
+## La voce scelta cambia: la luce ci va sotto, e lei la guarda.
+func voce_scelta(centro: Vector2) -> void:
+	guarda_schermo = centro
+	luce.cerca(sotto_a(centro))
+
+
+## Il mouse si muove: la luce gli va dietro, la condensa si pulisce.
+func puntatore(p: Vector2, velocita: float) -> void:
+	regia.mosso()
+	if regia.al_vetro():
+		guarda_schermo = p
+	luce.strattone(velocita, camera.project_position(p, VETRO + 0.5))
+	luce.cerca(sotto_a(p))
+	if fiato > 0.05:
+		_pulisci(p)
+
+
+## Il punto dell'acqua sotto un punto dello schermo, a quattro metri e mezzo.
+func sotto_a(p: Vector2) -> Vector3:
+	var w := camera.project_position(p, 4.6)
+	return Vector3(clampf(w.x, -3.4, 2.2), livello - MenuLuce.SOTTO, clampf(w.z, 1.2, 4.0))
+
+
+func _pulisci(p: Vector2) -> void:
+	var m := camera.get_viewport().get_visible_rect().size
+	var c := Vector2i(p / m * Vector2(160, 90))
+	for y in range(-4, 5):
+		for x in range(-4, 5):
+			var q := c + Vector2i(x, y)
+			if x * x + y * y <= 16 and q.x >= 0 and q.y >= 0 and q.x < 160 and q.y < 90:
+				_pulito.set_pixelv(q, Color.WHITE)
+	_pulito_tex.update(_pulito)
+
+
+# --- Il mare oltre la cupola -------------------------------------------------------------------------
+
+## Il profilo nero del mare contro il cielo dei lampi, dietro il bordo della cupola, e il punto arancione: una scialuppa,
+## piccolissima, che a ogni lampo è più vicina.
+func _mare_oltre() -> void:
+	var st := SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var n := 240
+	for i in n:
+		for v in [[i, 0], [i, 1], [i + 1, 1], [i, 0], [i + 1, 1], [i + 1, 0]]:
+			st.add_vertex(Vector3(lerpf(-14.0, 26.0, float(v[0]) / n), -8.0 if v[1] == 0 else _cresta(lerpf(-14.0, 26.0, float(v[0]) / n)), 0.0))
+	var mi := MeshInstance3D.new()
+	mi.name = "MareLontano"
+	mi.mesh = st.commit()
+	var nero := StandardMaterial3D.new()
+	nero.albedo_color = Color.BLACK
+	nero.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	nero.disable_fog = true
+	nero.cull_mode = BaseMaterial3D.CULL_DISABLED
+	mi.material_override = nero
+	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	add_child(mi)
+	mi.position = MARE
+	_punto = MeshInstance3D.new()
+	_punto.name = "PuntoArancione"
+	var sm := SphereMesh.new()
+	sm.radius = 0.5
+	sm.height = 0.7
+	sm.radial_segments = 12
+	sm.rings = 6
+	_punto.mesh = sm
+	var m := nero.duplicate() as StandardMaterial3D
+	m.albedo_color = Color(1.0, 0.36, 0.06)
+	_punto.material_override = m
+	_punto.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	_punto.visible = false
+	add_child(_punto)
+	_avvicina()
+
+
+func _cresta(x: float) -> float:
+	return 0.28 * sin(x * 0.42) + 0.16 * sin(x * 0.97 + 0.8) + 0.05 * sin(x * 2.3)
+
+
+## Più lampi, più vicino: scende dalla cresta verso di noi e cresce da un pixel a pochi.
+func _avvicina() -> void:
+	var k := 1.0 - exp(-lampi / 9.0)
+	var x := lerpf(13.0, 9.6, k)
+	_punto.position = MARE + Vector3(x, _cresta(x) + 0.05 - 0.5 * k, 0.4)
+	_punto.scale = Vector3.ONE * lerpf(0.16, 0.55, k)
 
 
 ## Raggio, angolo, mira e spostamento della camera per un livello dell'acqua.

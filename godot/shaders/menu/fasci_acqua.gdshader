@@ -2,7 +2,7 @@
 // dell'acqua. Si spengono scendendo e dove non c'è il pelo sopra.
 shader_type spatial;
 render_mode unshaded, blend_add, depth_draw_never, cull_disabled, fog_disabled, shadows_disabled;
-uniform vec3 tinta = vec3(0.42, 0.50, 0.66);
+uniform vec3 tinta = vec3(0.58, 0.42, 0.60);
 uniform float forza = 0.075;
 uniform float lampo = 0.0;
 uniform float pelo = 2.0;
@@ -29,6 +29,6 @@ void fragment() {
 	float alto = smoothstep(0.0, 0.05, giu) * exp(-giu * 0.75);
 	vec4 v = INV_PROJECTION_MATRIX * vec4(SCREEN_UV * 2.0 - 1.0, textureLod(depth_tex, SCREEN_UV, 0.0).r, 1.0);
 	float morbido = clamp((VERTEX.z - v.z / v.w) * 1.5, 0.0, 1.0);
-	ALBEDO = tinta * raggi * bordi * alto * morbido * forza * (1.0 + lampo * 6.0);
+	ALBEDO = tinta * raggi * bordi * alto * morbido * forza * (1.0 + lampo * 1.6);
 	ALPHA = 1.0;
 }

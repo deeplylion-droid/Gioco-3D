@@ -10,8 +10,8 @@ const SCATTI := {
 	"bassa": {"rollio": 1.2},
 	"lampo": {"rollio": -1.6, "lampo": 0.85, "luce": Vector3(0.6, 1.2, 2.2)},
 	"emersione": {"tuffo": 0.95, "lampo": 0.8, "luce": Vector3(0.9, 1.0, 1.9), "rollio": 0.0},
-	"mezza": {"livello": 2.95, "luce": Vector3(0.0, 2.35, 0.9), "rollio": 0.8, "vita": 7.0, "sale": 0.5},
-	"alta": {"livello": 3.70, "luce": Vector3(0.2, 3.0, 1.2), "rollio": -0.6, "vita": 7.0, "sale": 0.9},
+	"mezza": {"livello": 2.95, "luce": Vector3(0.0, 2.35, 0.9), "rollio": 0.8, "vita": 7.0, "sale": 0.0},
+	"alta": {"livello": 3.70, "luce": Vector3(0.2, 3.0, 1.2), "rollio": -0.6, "vita": 7.0, "sale": 0.9, "campana": 3.0},
 }
 
 
@@ -41,12 +41,15 @@ func _run() -> void:
 	var scena: MenuScena = menu.call(&"scena")
 	var tempesta: Tempesta = menu.get_node("Tempesta")
 	tempesta.automatica = false
+	scena.dirige = false
 	for n in nomi:
 		var s: Dictionary = SCATTI[n]
 		scena.livello = s.get("livello", 2.05)
 		scena.tuffo = s.get("tuffo", 0.0)
 		scena.rollio_fisso = s.get("rollio", 1.0)
 		scena.vita = s.get("vita", 5.0)
+		scena.statua.idle_channel_light = s.get("campana", 0.4)
+		scena.palpebra = s.get("palpebra", 0.0)
 		scena.sale = s.get("sale", 0.0)
 		scena.luce_a = s.get("luce", Vector3(-0.35, 1.25, -0.9))
 		for i in fotogrammi:

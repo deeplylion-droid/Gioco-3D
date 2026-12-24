@@ -58,6 +58,9 @@ var _pausa_fuoco := true
 var _scena: MenuScena
 ## La partenza da riga di comando (vedi [method _partenza_da_riga]) si guarda una volta sola, al primo titolo.
 static var _riga_fatta := false
+## Quello che il titolo ricorda, e la visita di questo avvio (MenuRegia).
+static var _memoria: MenuMemoria
+static var visita := &"normale"
 ## Il file di --registro-prova (vuoto: nessuno).
 static var _registro_prova := ""
 
@@ -74,7 +77,8 @@ func _ready() -> void:
 	# Si entra dal nero (anche tornando dal gioco), con la sigla pulita.
 	var velo := Dissolvenza.di(get_tree())
 	velo.nero()
-	velo.schiarisci(2.4, 2)
+	# (con la messa in scena il nero lo fa già l'acqua: si emerge)
+	velo.schiarisci(0.8 if messa_in_scena else 2.4, 2)
 	_audio(&"ferma_tutto")
 	_audio(&"musica_titolo")
 	_voci[0].grab_focus.call_deferred()
@@ -227,6 +231,10 @@ func _exit_tree() -> void:
 func _process(delta: float) -> void:
 	_t += delta
 	_aggiorna_camera(delta)
+	if _scena:
+		_scena.sospesa = is_instance_valid(_sottomenu) or _avviato
+		# con lei al vetro le voci si attenuano appena: si leggono e rispondono sempre
+		_menu.modulate.a = move_toward(_menu.modulate.a, 0.75 if _scena.regia.al_vetro() else 1.0, delta)
 	if _scena == null and not _lampo_finale and _t > durata_salita * 0.93 and tempesta:
 		# Quando la camera arriva al viso, un lampo vicino.
 		_lampo_finale = true
@@ -352,6 +360,9 @@ func apri_comandi() -> void:
 
 
 func esci() -> void:
+	if _memoria:
+		_memoria.uscito_da_esci = true
+		_memoria.scrivi()
 	Game.esci()
 
 
@@ -435,6 +446,44 @@ func _metti_in_scena() -> void:
 	_scena.logo = _logo
 	add_child(_scena)
 	_scena.prepara(self)
+	# la memoria: un'apertura per avvio del gioco, non per ogni ritorno al titolo
+	if _memoria == null:
+		_memoria = MenuMemoria.leggi()
+		var giorni := _memoria.apri(Time.get_unix_time_from_system())
+		var caso := RandomNumberGenerator.new()
+		caso.randomize()
+		visita = MenuRegia.scegli_visita({"aperture": _memoria.aperture, "chiuso_male": AvvioSicuro.da_chiedere(), "giorni_via": giorni,
+				"ora": Time.get_datetime_dict_from_system()["hour"], "ultima": _memoria.ultima_visita}, caso)
+		_memoria.uscito_da_esci = false
+		_memoria.segna_visita(visita)
+		_memoria.scrivi()
+	_scena.ombra = 1.0 if _memoria.faccina else 0.0
+	_scena.qualcuno_arriva = not GameState.has_save() and not _memoria.capitolo_finito and visita != &"avvio_sicuro"
+	_scena.regia.marea = visita != &"avvio_sicuro"
+	_scena.regia.evento.connect(func(nome: StringName):
+		if nome == &"disegna" and not _memoria.faccina:
+			_memoria.faccina = true
+			_memoria.scrivi()
+		elif nome == &"al_vetro":
+			_memoria.volte_al_vetro += 1
+			_memoria.scrivi())
+	for v in _voci:
+		v.focus_entered.connect(func(): _scena.voce_scelta(v.get_global_rect().get_center()))
+
+
+## Solo guardare: chi si muove e chi preme. Le voci ricevono tutto come sempre, nello stesso fotogramma.
+func _input(event: InputEvent) -> void:
+	if _scena == null or _avviato:
+		return
+	if event is InputEventMouseMotion:
+		var m := event as InputEventMouseMotion
+		if m.relative.length() > 0.5:
+			_scena.puntatore(m.position, m.velocity.length())
+	elif (event is InputEventKey or event is InputEventMouseButton or event is InputEventJoypadButton) and event.is_pressed() \
+			and not event.is_echo():
+		_scena.tocco()
+	elif event is InputEventJoypadMotion and absf((event as InputEventJoypadMotion).axis_value) > 0.5:
+		_scena.tocco()
 
 
 ## La messa in scena «Il vetro» (null con messa_in_scena spenta).

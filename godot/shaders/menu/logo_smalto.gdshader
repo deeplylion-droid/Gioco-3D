@@ -9,15 +9,15 @@ uniform float accensione = 1.0;
 uniform float bagnato = 1.0;
 uniform sampler2D rumore : filter_linear_mipmap, repeat_enable;
 
-float alt(sampler2D t, vec2 uv) {
-	vec4 c = textureLod(t, uv, 1.0);
+// (TEXTURE non si può passare a una funzione)
+float alt(vec4 c) {
 	return dot(c.rgb, vec3(0.3, 0.55, 0.15)) * c.a + c.a * 0.8;
 }
 void fragment() {
 	vec4 c = texture(TEXTURE, UV);
 	vec2 px = TEXTURE_PIXEL_SIZE * 2.0;
-	vec2 g = vec2(alt(TEXTURE, UV + vec2(px.x, 0.0)) - alt(TEXTURE, UV - vec2(px.x, 0.0)),
-			alt(TEXTURE, UV + vec2(0.0, px.y)) - alt(TEXTURE, UV - vec2(0.0, px.y)));
+	vec2 g = vec2(alt(textureLod(TEXTURE, UV + vec2(px.x, 0.0), 1.0)) - alt(textureLod(TEXTURE, UV - vec2(px.x, 0.0), 1.0)),
+			alt(textureLod(TEXTURE, UV + vec2(0.0, px.y), 1.0)) - alt(textureLod(TEXTURE, UV - vec2(0.0, px.y), 1.0)));
 	// le colature: colonne strette di acqua che scende
 	float col_a = texture(rumore, vec2(UV.x * 3.1, UV.y * 0.16 - TIME * 0.018)).r;
 	float col_b = texture(rumore, vec2(UV.x * 7.3 + 0.4, UV.y * 0.28 - TIME * 0.035)).g;
