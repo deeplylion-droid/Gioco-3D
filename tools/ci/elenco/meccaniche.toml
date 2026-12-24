@@ -1,0 +1,7 @@
+[[test]]
+nome = "test_lancia_tatto: La lancia (24 dicembre): ritardo zero, colpo, mira vera, un'acqua sola."
+file = "test_lancia_tatto.gd"
+
+[[test]]
+nome = "test_lanterna: L'acqua viva (24 dicembre): la tanica fa luce, batte, si spegne 1,5 s prima che lei esca, si copre, muore, si "
+file = "test_lanterna.gd"

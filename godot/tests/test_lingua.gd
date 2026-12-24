@@ -18,7 +18,7 @@ const SCENE := ["res://scenes"]
 const SPOT := "res://scenes/spot/spot_inquadrature.json"
 ## Nomi e sigle che restano uguali in tutte le lingue (a schermo non sono traduzioni del CSV).
 ## Il contatore degli FPS (F3) è uno strumento di prova, in italiano.
-const SALTA := ["fps_counter.gd"]
+const SALTA := ["fps_counter.gd", "bilancio.gd"]
 const UGUALI := ["VoxelGI", "SDFGI", "FXAA", "AMD FSR 1.0", "AMD FSR 2.2", "MSAA 2×", "MSAA 4×", "MSAA 8×",
 		"Italiano", "English", "Ctrl", "Alt", "Esc", "Tab", "Backspace", "LB", "RB", "LT", "RT", "L3", "R3", "Back",
 		"Start", "CAM 3", "● REC"]
@@ -70,25 +70,26 @@ func _run() -> void:
 # --- 1 -------------------------------------------------------------------------------------------------------------
 
 func _leggi_csv() -> void:
-	var f := FileAccess.open(CSV, FileAccess.READ)
-	check(f != null, "c'è il CSV delle lingue")
-	if f == null:
-		return
-	var testa := f.get_csv_line()
-	check(testa == PackedStringArray(["keys", "it", "en"]), "le colonne sono chiave, it, en", testa)
+	# testi.csv e quelli delle squadre (lingue/<squadra>.csv)
 	var vuote := []
 	var doppie := []
-	while not f.eof_reached():
-		var r := f.get_csv_line()
-		if r.size() == 1 and r[0] == "":
+	for nome in DirAccess.get_files_at(CSV.get_base_dir()):
+		if not nome.ends_with(".csv"):
 			continue
-		if r.size() != 3 or r[0].strip_edges() == "" or r[1].strip_edges() == "" or r[2].strip_edges() == "":
-			vuote.append(r)
-			continue
-		if _en.has(r[0]):
-			doppie.append(r[0])
-		_it[r[0]] = r[1]
-		_en[r[0]] = r[2]
+		var f := FileAccess.open(CSV.get_base_dir().path_join(nome), FileAccess.READ)
+		var testa := f.get_csv_line()
+		check(testa == PackedStringArray(["keys", "it", "en"]), "%s: le colonne sono chiave, it, en" % nome, testa)
+		while not f.eof_reached():
+			var r := f.get_csv_line()
+			if r.size() == 1 and r[0] == "":
+				continue
+			if r.size() != 3 or r[0].strip_edges() == "" or r[1].strip_edges() == "" or r[2].strip_edges() == "":
+				vuote.append(r)
+				continue
+			if _en.has(r[0]):
+				doppie.append(r[0])
+			_it[r[0]] = r[1]
+			_en[r[0]] = r[2]
 	check(_en.size() > 150 and vuote.is_empty(), "%d frasi, nessuna chiave o traduzione vuota" % _en.size(), vuote)
 	check(doppie.is_empty(), "nessuna chiave doppia", doppie)
 	var diverse := _it.keys().filter(func(k): return _it[k] != k)
