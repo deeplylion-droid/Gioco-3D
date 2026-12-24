@@ -52,6 +52,7 @@ var attiva := true:
 			_verso = null
 		if Grafica.nebbia_viola:
 			Grafica.nebbia_viola.colore_di_ieri(not v)
+			Grafica.nebbia_viola.imposta_forza(1.0)
 		attiva_cambiata.emit(v)
 ## La manopola «Buio»: 1 com'è pensato, di più più buio.
 var buio := 1.0
@@ -511,6 +512,9 @@ func _scrivi(env: Environment, attr: CameraAttributesPractical, s: SchedaLuce) -
 	var e := s.esposizione * float(Grafica.valore("esposizione")) / maxf(buio, 0.05)
 	for f in _fattori:
 		e *= float(_fattori[f])
+	# la nebbia viola resta sullo schermo com'era: segue l'esposizione, e scende di quanto prima la scuriva il suo colore
+	if Grafica.nebbia_viola:
+		Grafica.nebbia_viola.imposta_forza(0.6 / maxf(e, 0.1))
 	_metti(env, &"ambient_light_energy", s.energia)
 	_metti(env, &"tonemap_exposure", e)
 	_metti(env, &"tonemap_agx_contrast", s.contrasto)

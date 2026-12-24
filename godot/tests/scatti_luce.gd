@@ -179,7 +179,17 @@ func _stato(st: String, v: Dictionary) -> void:
 	LuceDiLei.vicinanza = 0.0
 	GameState.imposta_luci(GameState.Luci.BLACKOUT if st in ["morta", "lei"] or v.get("buio", false) else GameState.Luci.PRIMA_DEL_RISVEGLIO)
 	for t in get_tree().root.find_children("*", "Tempesta", true, false):
-		(t as Tempesta).ferma(1.0 if st == "lampo" else 0.0, 0.9, 0.8)
+		(t as Tempesta).ferma(1.0 if st == "lampo" else 0.0, TempestaNave.LUNA_NORD - 0.25, 0.8)
+	# il lampione su di lei, che nel gioco si accende uscendo dagli spogliatoi
+	for f in radice.find_children("*", "FlickerLight", true, false):
+		f.process_mode = Node.PROCESS_MODE_DISABLED
+	var lamp := radice.find_child("luce_lampione", true, false) as Light3D
+	if lamp:
+		lamp.light_energy = 6.0
+		lamp.visible = GameState.luci != GameState.Luci.BLACKOUT
+		var lei := radice.get_node_or_null(^"Vasca/Medusa") as Node3D
+		if lei:
+			lei.visible = lamp.visible
 	match st:
 		"lei":
 			_punto_lei = Vector3(v["lei"][0], v["lei"][1], v["lei"][2])

@@ -16,6 +16,11 @@ const OGNI := Vector2(28.0, 7.0)          # secondi fra un lampo e l'altro, lont
 const LONTANO_KM := Vector2(5.0, 0.3)
 const SECONDI_PER_KM := 2.9
 const GIRA := deg_to_rad(4.0)             # la luna gira durante il respiro
+## La luna sta a nord e va avanti e indietro lì (radianti, 0 = verso +Z): nella sala il cerchio della cupola cade sulla vasca
+## di lei, che resta in controluce, e le ombre dei costoloni le girano intorno.
+const LUNA_NORD := PI
+const LUNA_ARCO := deg_to_rad(34.0)
+const LUNA_ALTA := deg_to_rad(50.0)
 
 ## Quanto è vicina (0..1).
 var vicina := 0.35
@@ -29,7 +34,7 @@ var fulmine := 0.0
 var seme := 0.0
 ## Il respiro della luna adesso (0..1) e la direzione da cui viene.
 var respiro := 0.0
-var luna := Vector3(0.3, 0.85, 0.4).normalized()
+var luna := _verso(LUNA_NORD, LUNA_ALTA)
 
 var _attesa := 9.0
 var _t := 0.0
@@ -40,7 +45,8 @@ var _elevazione := deg_to_rad(60.0)
 var _t_respiro := 0.0
 var _lungo := 3.2
 var _pausa := 3.0
-var _azimut_luna := 0.6
+var _azimut_luna := LUNA_NORD - 0.35
+var _verso_luna := 1.0
 var _fermo := false
 var _rng := RandomNumberGenerator.new()
 
@@ -81,7 +87,7 @@ func scarica(forza := 1.0, km := -1.0, azimut := NAN, radente := false) -> void:
 
 
 ## Per gli scatti e le scene: la tempesta ferma su un istante ([param i] il lampo, [param r] il respiro, 0..1).
-func posa(i: float, r := 0.0, azimut := 0.6) -> void:
+func posa(i: float, r := 0.0, azimut := LUNA_NORD) -> void:
 	automatica = false
 	_fermo = true
 	_impulsi.clear()
@@ -89,7 +95,7 @@ func posa(i: float, r := 0.0, azimut := 0.6) -> void:
 	respiro = r
 	fulmine = 0.0
 	direzione = _verso(azimut, deg_to_rad(58.0))
-	luna = _verso(azimut, deg_to_rad(58.0))
+	luna = _verso(azimut, LUNA_ALTA)
 	_scrivi()
 
 
@@ -114,10 +120,12 @@ func _process(delta: float) -> void:
 	var k := clampf(_t_respiro / _lungo, 0.0, 1.0)
 	respiro = pow(sin(k * PI), 2.0) * lerpf(0.75, 1.0, vicina)
 	if respiro > 0.0:
-		_azimut_luna = wrapf(_azimut_luna + GIRA * delta, 0.0, TAU)
+		_azimut_luna += GIRA * _verso_luna * delta
+		if absf(_azimut_luna - LUNA_NORD) > LUNA_ARCO:
+			_verso_luna = signf(LUNA_NORD - _azimut_luna)
 	if _t_respiro > _lungo + _pausa:
 		_nuovo_respiro()
-	luna = _verso(_azimut_luna, deg_to_rad(56.0))
+	luna = _verso(_azimut_luna, LUNA_ALTA)
 	if nave and nave.get(&"giu") is Vector3:
 		luna = (Quaternion(Vector3.DOWN, (nave.get(&"giu") as Vector3).normalized()) * luna).normalized()
 	# il lampo

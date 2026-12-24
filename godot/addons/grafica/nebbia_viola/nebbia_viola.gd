@@ -58,6 +58,7 @@ var quanto := 0.0:
 			_strato.visible = quanto > 0.0
 
 var colore_mat: ShaderMaterial
+var _forza := 1.0
 var _mat: ShaderMaterial
 var _quad: MeshInstance3D
 var _strato: CanvasLayer
@@ -113,6 +114,13 @@ func _ready() -> void:
 	_strato.add_child(r)
 	imposta_luci([])
 	quanto = 0.0
+
+
+## Tutta la luce della nebbia, rispetto alla sua forza di serie (1). La scrive RegiaLuce.
+func imposta_forza(f: float) -> void:
+	if not is_equal_approx(f, _forza):
+		_forza = f
+		_mat.set_shader_parameter(&"forza", FORZA * f)
 
 
 ## Il colore com'era fino alla 0.6.1 (contrasto, scurimento, vignetta), o quello di adesso (solo la tinta).

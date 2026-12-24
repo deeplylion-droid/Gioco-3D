@@ -27,6 +27,7 @@ var _tempesta: Tempesta
 var _spente: Array = []       # [luce, energia di prima, portata di prima]
 var _nuove: Array[Light3D] = []
 var _basse: Array[Light3D] = []
+var _vive: Array = []         # [rossa d'uscita, energia di prima, portata di prima]
 var _lampade: MeshInstance3D  # le plafoniere della sala sono una mesh sola: quelle morte hanno il vetro spento
 var _mesh_di_prima: Mesh
 
@@ -43,17 +44,12 @@ func prepara(sala: Node3D, tempesta: Tempesta) -> void:
 func _costruisci() -> void:
 	# il controluce di lei: dalla cupola a nord, stacca capelli e spalle dal buio
 	var k := RegiaLuce.chiave(self, Vector3(-1.6, 7.4, 4.2), Vector3(0, 1.7, 11.8), ColoriLuce.TEMPESTA, 9.0,
-			{"ruolo": &"contro", "cono": 13.0, "portata": 13.0, "attenuazione": 0.4, "nebbia": 1.2})
+			{"ruolo": &"contro", "cono": 13.0, "portata": 13.0, "attenuazione": 0.4, "nebbia": 0.3})
 	k.name = "ControluceLei"
 	_nuove.append(k)
-	# il bordo della piscina: luce fredda radente dal fondo sud, l'acqua e le piastrelle bagnate la riflettono
-	var p := RegiaLuce.chiave(self, Vector3(0, 9.6, -14.5), Vector3(0, -1.2, -1.0), ColoriLuce.TEMPESTA, 7.0,
-			{"ruolo": &"contro", "cono": 30.0, "portata": 24.0, "attenuazione": 0.5, "nebbia": 1.0, "sagoma": &"costoloni"})
-	p.name = "PiscinaDallaCupola"
-	_nuove.append(p)
 	for b in BASSE:
-		var l := RegiaLuce.chiave(self, b[0], b[1], ColoriLuce.NAVE, 7.0, {"ruolo": &"contro", "cono": 52.0, "portata": 13.0,
-				"attenuazione": 0.9, "nebbia": 0.6, "ombra": _basse.size() < 5, "priorita": 2})
+		var l := RegiaLuce.chiave(self, b[0], b[1], ColoriLuce.NAVE, 26.0, {"ruolo": &"contro", "cono": 52.0, "portata": 18.0,
+				"attenuazione": 0.7, "nebbia": 0.6, "ombra": _basse.size() < 5, "priorita": 2})
 		l.name = "RossaBassa%d" % _basse.size()
 		l.set_meta(&"risveglio_ignora", true)
 		l.set_meta(RegiaLuce.STRADA, true)
@@ -68,10 +64,16 @@ func _applica() -> void:
 	for l in _basse:
 		l.visible = si and buio
 	if _tempesta:
-		_tempesta.energia_luna = 1.5 if si else 0.0
+		_tempesta.energia_luna = 2.6 if si else 0.0
+		_tempesta.luce.light_volumetric_fog_energy = 0.5 if si else 1.2
 	if si and _spente.is_empty():
 		_spegni_le_vecchie()
 	elif not si:
+		for v in _vive:
+			if is_instance_valid(v[0]):
+				v[0].light_energy = v[1]
+				v[0].omni_range = v[2]
+		_vive.clear()
 		for s in _spente:
 			if is_instance_valid(s[0]):
 				s[0].light_energy = s[1]
@@ -95,8 +97,15 @@ func _spegni_le_vecchie() -> void:
 		elif nome.begins_with("luce_emergenza"):
 			muore = numero not in ROSSE_VIVE
 			RegiaLuce.ruolo(l, &"contro")
+			if not muore:
+				# le due della porta sud stanno accanto a chi entra: più piccole, se no tingono tutto il primo piano
+				_vive.append([l, l.light_energy, (l as OmniLight3D).omni_range])
+				l.light_energy = 3.0 if numero in [38, 39] else 6.0
+				(l as OmniLight3D).omni_range = 8.0
 		elif nome.begins_with("luce_luna"):
 			muore = true
+		elif nome == "luce_lampione":
+			RegiaLuce.ruolo(l, &"chiave")   # la lampada calda su di lei: piena, la prima cosa che si guarda
 		if muore:
 			_spente.append([l, l.light_energy])
 			l.set_meta(&"risveglio_ignora", true)

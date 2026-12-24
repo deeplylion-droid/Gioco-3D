@@ -96,7 +96,7 @@ func lampo_ora(forza := 1.0, distanza_km := -1.0, azimut := NAN) -> void:
 
 ## Ferma la tempesta con il lampo a [param i] (0: nessun lampo) e il respiro a [param r], da [param az] (radianti): per gli
 ## scatti e le scene. Con [param i] negativo riparte da sola.
-func ferma(i: float, az := 0.6, r := 0.5) -> void:
+func ferma(i: float, az := TempestaNave.LUNA_NORD, r := 0.5) -> void:
 	if i < 0.0:
 		automatica = true
 		RegiaLuce.tempesta.ferma(false)
