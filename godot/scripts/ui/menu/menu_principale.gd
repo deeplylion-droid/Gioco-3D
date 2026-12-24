@@ -25,6 +25,8 @@ const LOGO_RETTANGOLO := Rect2(91, 30, 431, 225)
 
 ## La messa in scena «Il vetro» (MenuScena, docs/visione/reparti/menu.md). Spenta: il titolo di prima, identico.
 @export var messa_in_scena := true
+## Il vetro che si rompe su «Nuova partita» (PassaggioMenu). Spento: la dissolvenza di prima.
+@export var passaggio := true
 
 @export_group("Camera")
 ## Secondi della salita dal piedistallo al viso; poi la camera resta sul viso e respira appena.
@@ -342,7 +344,14 @@ func _avvia_nuova_partita() -> void:
 		v.disabled = true
 	GameState.reset_progress()
 	_audio(&"ferma_musica", [0.9])
-	await Dissolvenza.di(get_tree()).scurisci(0.9)
+	if _scena and passaggio:
+		# il vetro si rompe e si affonda: il nero in fondo è già quello dello spot
+		var rotto := PassaggioMenu.rompi(get_tree(), _scena)
+		await rotto.finito
+		Dissolvenza.di(get_tree()).nero()
+		rotto.queue_free()
+	else:
+		await Dissolvenza.di(get_tree()).scurisci(0.9)
 	# lo spot VHS della crociera (GDD, "Lo spot della crociera Jubilee"), poi il risveglio: si salta tenendo premuto un
 	# tasto, alla fine il lettore passa da solo al caricamento. Il titolo sotto si ferma e non si disegna più.
 	process_mode = Node.PROCESS_MODE_DISABLED
@@ -573,7 +582,7 @@ func _costruisci_interfaccia() -> void:
 	fondo.add_child(testata)
 	_testata = testata
 	var linea := ColorRect.new()
-	linea.color = StileMenu.ROSSO
+	linea.color = TreMani.accento()
 	linea.custom_minimum_size = Vector2(72, 3)
 	linea.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	testata.add_child(linea)

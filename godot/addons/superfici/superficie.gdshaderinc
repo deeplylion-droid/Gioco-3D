@@ -34,6 +34,10 @@ uniform float forza_rilievo = 1.0;
 uniform float metallo = 0.0;
 /** 0 dal mondo (muri), 1 dal modello (porte, cose che si muovono), 2 dalle UV in metri (tubi, curve) */
 uniform int proiezione = 0;
+/** solo con le UV: metri per ripetizione delle UV del modello */
+uniform float uv_metri = 1.0;
+/** moltiplica per il colore dei vertici (lo sporco cotto nei modelli della sala) */
+uniform bool usa_vertici = false;
 
 group_uniforms degrado;
 /** larghezza dello spigolo consumato (m): serve la mesh passata da Superfici.con_bordi() o Superfici.scatola() */
@@ -57,6 +61,8 @@ uniform vec3 mem_min = vec3(0.0);
 uniform vec3 mem_misura = vec3(1.0);
 /** la riga del mare: quattro quote nel mondo (m), la prima e' quella viva, le altre righe vecchie; -1000 = niente */
 uniform vec4 marea = vec4(-1000.0);
+/** salita della riga (m per m) lungo x e z: la nave era storta quando si allago' */
+uniform vec2 marea_pende = vec2(0.0);
 uniform float marea_forza : hint_range(0.0, 1.0) = 1.0;
 /** lei: 0..1, quanto e' arrivata in questa zona (Superfici.presenza) */
 uniform float presenza : hint_range(0.0, 1.0) = 0.0;
@@ -217,7 +223,7 @@ void sup_pannelli(inout Sup s, float passo, float giunto, float bombe) {
 	if (s.vert < 0.5) {
 		return;
 	}
-	s.alb *= mix(0.965, 1.035, hp);
+	s.alb *= mix(0.982, 1.018, hp);
 	float gx = (0.5 - abs(u01 - 0.5)) * passo;
 	float gy = abs(s.alt - giunto);
 	float y0 = riga > 0.5 ? giunto : 0.0;
@@ -233,8 +239,8 @@ void sup_pannelli(inout Sup s, float passo, float giunto, float bombe) {
 	g.y += sg * smoothstep(0.006, 0.0, gy) * 0.8 * fin;
 	float lx = max(0.004, s.px * 0.75);
 	s.solco = max(1.0 - smoothstep(lx * 0.4, lx * 1.3, gx), 1.0 - smoothstep(lx * 0.4, lx * 1.3, gy)) * clamp(0.0055 / lx, 0.0, 1.0);
-	s.alb *= 1.0 - 0.65 * s.solco;
-	s.cav *= 1.0 - 0.6 * s.solco;
+	s.alb *= 1.0 - 0.27 * s.solco;
+	s.cav *= 1.0 - 0.35 * s.solco;
 	vec2 rv = vec2(gx - 0.036, abs(fract(s.alt / 0.18) - 0.5) * 0.18);
 	float lr = length(rv);
 	float rfin = 1.0 - smoothstep(0.003, 0.008, s.px);
@@ -249,9 +255,9 @@ void sup_pannelli(inout Sup s, float passo, float giunto, float bombe) {
 
 // Il mazzo di mattonelle: ogni cella pesca una carta (per_lato x per_lato, piu' lo specchio), la sua inclinazione, le crepe,
 // quelle che mancano. L'acqua riempie prima le fughe, poi le basse, poi fa la pozza. origine in metri.
-void sup_mazzo(inout Sup s, float carte, vec3 fuga_col, float mezza, float pende, float crepate, float vuote, vec2 griglia) {
+void sup_mazzo(inout Sup s, float carte, vec3 seconda, vec3 fuga_col, float mezza, float pende, float crepate, float vuote, vec2 griglia) {
 	float lato = metri / carte;                 // metri di una mattonella
-	vec2 q = vec2(s.uv.x, s.vert > 0.5 ? -s.alt : s.uv.y) + griglia;
+	vec2 q = vec2(s.uv.x, s.vert > 0.5 && proiezione == 0 ? -s.alt : s.uv.y) + griglia;
 	vec2 g = q / lato;
 	vec2 cella = floor(g);
 	vec2 d = g - cella;
@@ -270,7 +276,8 @@ void sup_mazzo(inout Sup s, float carte, vec3 fuga_col, float mezza, float pende
 	float aa = max(s.px / lato, 0.002);
 	float fg = 1.0 - smoothstep(mezza - aa * 0.5, mezza + aa, bordo);
 	fg *= clamp(mezza * 2.0 / aa, 0.0, 1.0);
-	s.alb = mix(tinta * mix(0.975, 1.025, h2), fuga_col * 1.22, fg) * a.rgb * 4.673 * mix(0.93, 1.05, s.macro);
+	vec3 smalto = mod(cella.x + cella.y, 2.0) < 0.5 ? tinta : seconda;
+	s.alb = mix(smalto * mix(0.985, 1.015, h2), fuga_col * 1.22, fg) * a.rgb * 4.673 * mix(0.93, 1.05, s.macro);
 	s.n = (b.rg * 2.0 - 1.0) * sp * forza_rilievo;
 	// ognuna risponde alla luce per conto suo
 	float lontano = 1.0 - smoothstep(0.25, 0.8, aa);
@@ -309,7 +316,7 @@ void sup_mazzo(inout Sup s, float carte, vec3 fuga_col, float mezza, float pende
 void sup_mare(inout Sup s) {
 	float dove = s.mem.g * forza_ferro * (0.60 + 0.30 * s.solco + 0.25 * smoothstep(0.20, 0.0, s.dc));
 	// (da lontano lo spigolo consumato sta sotto un pixel: si spegne invece di sfarfallare)
-	float w = usura * (0.25 + 1.5 * max(s.mem.b, s.mem.g) + 0.9 * smoothstep(0.35, 0.65, s.n1));
+	float w = usura * (1.5 * max(s.mem.b, s.mem.g) + 1.3 * smoothstep(0.48, 0.66, s.n1)) + 1e-5;
 	dove = max(dove, 0.95 * (1.0 - smoothstep(0.0, w, s.dv + (s.n2 - 0.5) * w * 1.3)) * (1.0 - smoothstep(w * 0.35, w * 1.2, s.px)));
 	if (dove > 0.02) {
 		float q = s.n1 * 0.55 + s.n2 * 0.30 + s.h * 0.25;
@@ -330,10 +337,13 @@ void sup_mare(inout Sup s) {
 		s.cav = mix(s.cav, b2.a, marcio) * mix(1.0, 0.72, stacco * (1.0 - smoothstep(so + 0.012, so + 0.05, q)));
 		s.met = mix(s.met, 0.2 * step(0.5, float(strato_ferro == 1)), stacco * (1.0 - marcio));
 	}
-	float acqua = max(s.mem.r * forza_acqua, sup_velo(s.p, s.ng));
+	float acqua = max(s.mem.r * forza_acqua, sup_velo(s.p, s.ng, s.px));
 	if (acqua > 0.015) {
 		float giu = s.alt;
-		float x = s.uv.x + giu * sup_pende(s.p);
+		vec3 asse;
+		vec3 su_muro;
+		sup_assi(s.ng, asse, su_muro);
+		float x = s.uv.x + giu * sup_pende(asse);
 		float c = texture(colature, vec2(x * 0.62 + 0.012 * s.n1, giu * 0.13)).r;
 		float cola = s.vert * smoothstep(0.78 - acqua * 0.34, 1.02 - acqua * 0.34, c * 0.72 + s.n1 * 0.28) * smoothstep(0.03, 0.30, acqua);
 		s.alb = mix(s.alb, s.alb * mix(vec3(0.66, 0.60, 0.50), vec3(0.64, 0.42, 0.27), clamp(s.mem.g * 1.3, 0.0, 1.0)), cola * 0.5);
@@ -365,7 +375,8 @@ void sup_pozza(inout Sup s) {
 
 // LA RIGA DEL MARE: dritta e morbida, con sotto un cambiamento vero (piu' scuro, verdino, lucido). Mai un tracciato a denti.
 void sup_marea(inout Sup s) {
-	float d = marea.x - s.p.y;                      // positivo sotto
+	float y = s.p.y - dot(s.p.xz, marea_pende);
+	float d = marea.x - y;                      // positivo sotto
 	if (d < -0.3) {
 		return;
 	}
@@ -377,7 +388,7 @@ void sup_marea(inout Sup s) {
 	float grana = mix(0.6, 1.0, s.n2) * mix(0.5, 1.0, s.macro);
 	float sale = 0.0;
 	for (int k = 0; k < 4; k++) {
-		float e = marea[k] - s.p.y;
+		float e = marea[k] - y;
 		float largo = max(k == 0 ? 0.016 : 0.009, s.px);
 		sale = max(sale, exp(-pow(e / largo, 2.0)) * (k == 0 ? 1.0 : 0.3));
 	}
@@ -414,25 +425,26 @@ void sup_bagna(inout Sup s) {
 	s.n *= bagna(s.alb, s.rgh, s.bagnato, poroso);
 }
 
-// LEI: velo e rete dei fili, carne scura. Si accendono solo con la sua luce (sup_lei).
+// LEI: non un'infezione, una pettinatura. Trecce alla stessa distanza, tenute da punti di cucito coi grani in fila: ordinata e
+// premurosa. Carne scura; si accendono solo con la sua luce (sup_lei).
 void sup_lei_cresce(inout Sup s) {
 	if (presenza <= 0.001) {
 		return;
 	}
 	float pres = smoothstep(s.mem.a - 0.02, s.mem.a + 0.13, presenza + (s.n1 - 0.5) * 0.12) * step(0.004, s.mem.a + s.mem.r + s.mem.g + s.mem.b);
+	// due o tre trecce e poi muro vuoto: se copre tutto diventa una carta da parati
+	float gruppo = sin(s.uv.x * 1.55 + 0.4) + 0.7 * sin(s.uv.x * 0.67 + 2.1);      // solo di lato: ogni treccia resta intera
+	pres *= smoothstep(0.75 - 2.6 * presenza, 1.25 - 2.6 * presenza, gruppo);
 	if (pres <= 0.002) {
 		return;
 	}
-	// due orientamenti e due scale: la rete non mostra la sua ripetizione
-	bool primo = texture(rumore, s.uv * 0.23 + 0.71).r > 0.5;
-	mat2 giro = primo ? mat2(vec2(0.82, 0.57), vec2(-0.57, 0.82)) * (1.0 / 1.55) : mat2(vec2(0.94, -0.34), vec2(0.34, 0.94)) * (1.0 / 0.95);
-	vec2 uf = giro * s.uv + (primo ? 0.0 : 0.37);
-	vec2 fx = giro * s.dx;
-	vec2 fy = giro * s.dy;
+	// trecce pettinate che salgono dall'acqua: il disegno segue il muro (v in su), una curva larga lo piega e nasconde il passo (mai un rumore: le attorciglia)
+	vec2 uf = vec2(s.uv.x + 0.16 * sin(s.uv.y * 1.3 + s.uv.x * 0.45) + 0.07 * sin(s.uv.y * 2.9 - s.uv.x * 0.8 + 1.7), s.uv.y) / 1.2;
+	vec2 fx = s.dx / 1.2;
+	vec2 fy = s.dy / 1.2;
 	const float PF = 0.0028;
 	vec3 f = textureGrad(fili, uf, fx, fy).rgb;
 	vec2 df = vec2(textureGrad(fili, uf + vec2(PF, 0.0), fx, fy).r, textureGrad(fili, uf + vec2(0.0, PF), fx, fy).r) - f.r;
-	df = df * giro;                                 // torna negli assi del muro
 	float s2 = (1.0 - pres) * 0.62;
 	float filo = smoothstep(s2, s2 + 0.10, f.r) * 0.62;
 	float velo = mix(0.55, 1.0, f.g) * smoothstep(0.30, 1.0, pres) * smoothstep(0.25, 0.60, s.n1 * 0.6 + s.n2 * 0.4);
@@ -442,11 +454,10 @@ void sup_lei_cresce(inout Sup s) {
 	s.rgh = mix(s.rgh, 0.14, filo);
 	s.n = mix(s.n, vec2(-df.x, df.y) * 2.4, filo);
 	s.met *= 1.0 - filo;
-	vec4 lei = sup_lei();
-	if (lei.w > 0.0) {
-		vec3 dl = lei.xyz - s.p;
-		float onda = pow(0.5 + 0.5 * cos(TAU * (length(dl) * 0.35 - sup_tempo() * 0.7)), 9.0);
-		s.emi += vec3(1.0, 0.016, 0.26) * pres * (filo * 0.55 + f.b * 0.9 + velo * 0.03) * onda * lei.w * exp(-length(dl) * 0.16);
+	if (lei_dove.w > 0.0) {             // spenti senza di lei: il rosa non mente mai
+		vec3 dl = lei_dove.xyz - s.p;
+		float onda = 0.15 + 0.85 * pow(0.5 + 0.5 * cos(TAU * (length(dl) * 0.35 - sup_tempo() * 0.7)), 9.0);
+		s.emi += lei_rosa * lei_rosa * pres * (filo * f.r * 1.3 + f.b * 2.4 + velo * 0.05) * onda * lei_dove.w * exp(-length(dl) * 0.16);
 	}
 }
 
