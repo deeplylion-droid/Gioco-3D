@@ -19,7 +19,7 @@ const ENERGIA_PIENA := 2.6
 static var accesi := true
 
 ## Quanto è forte (con una luce sotto si moltiplica per quanto è accesa).
-var forza := 0.55
+var forza := 0.8
 var raggio := 1.1:
 	set(v):
 		raggio = v
@@ -32,7 +32,7 @@ var colore := Color(1.0, 0.35, 0.62):
 var _mat := ShaderMaterial.new()
 
 
-static func su(sorgente: Node3D, raggio_m := 1.1, quanto := 0.55) -> AloneDiLei:
+static func su(sorgente: Node3D, raggio_m := 1.1, quanto := 0.8) -> AloneDiLei:
 	var a := sorgente.get_node_or_null(NodePath(NOME)) as AloneDiLei
 	if a == null:
 		a = AloneDiLei.new()

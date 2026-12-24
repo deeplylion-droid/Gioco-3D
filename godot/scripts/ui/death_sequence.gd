@@ -65,7 +65,7 @@ func _ready() -> void:
 	# (il tasto del dispositivo in uso: Spazio o A, e cambia se si passa dall'uno all'altro)
 	_hint.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
 	_aggiorna_invito()
-	_hint.visible = not breve
+	_hint.visible = not breve and presa_061
 	_bar = ProgressBar.new()
 	_bar.show_percentage = false
 	_bar.max_value = 1.0
@@ -74,7 +74,7 @@ func _ready() -> void:
 	_bar.anchor_top = 0.92
 	_bar.anchor_bottom = 0.92
 	_bar.offset_bottom = 6
-	_bar.visible = not breve
+	_bar.visible = not breve and presa_061
 	add_child(_bar)
 
 
@@ -89,7 +89,11 @@ func _process(delta: float) -> void:
 	elapsed += delta
 	if _lei and is_instance_valid(_lei):
 		# Il morso dopo un attimo: lampo, poi nero.
-		_flash.color.a = clampf(1.0 - absf(elapsed - 1.0) / 0.35, 0.0, 1.0) * (0.0 if Grafica.valore("riduci_lampi") else 0.6)
+		var lampo := clampf(1.0 - absf(elapsed - 1.0) / 0.35, 0.0, 1.0) * 0.6
+		if not presa_061:
+			# (il rosso scatta col morso, non prima: fino a lì c'è la sua iride)
+			lampo = 0.4 * clampf(1.0 - (elapsed - 1.0) / 0.22, 0.0, 1.0) if elapsed >= 1.0 else 0.0
+		_flash.color.a = 0.0 if Grafica.valore("riduci_lampi") else lampo
 		_black.color.a = smoothstep(1.0, 1.08, elapsed) if breve else smoothstep(1.1, 2.0, elapsed)
 		_camera_medusa()
 	else:
@@ -102,6 +106,10 @@ func _process(delta: float) -> void:
 	else:
 		hold = maxf(0.0, hold - delta * 2.0)
 	_bar.value = hold / hold_to_skip
+	# (l'invito a saltare compare solo se si preme: scritto sopra la sua iride rovinava tutto)
+	if not presa_061:
+		_hint.visible = hold > 0.0
+		_bar.visible = hold > 0.0
 	if hold >= hold_to_skip:
 		_finish(true)
 	elif elapsed >= duration:

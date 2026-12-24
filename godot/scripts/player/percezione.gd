@@ -46,6 +46,7 @@ var _getto_ms := -10000
 var _zaino: WaterPack
 var _esposta := false
 var _presa := false
+var _retina_t := -1000.0
 var _t_guarda := 0.0
 var _fissa := 0.0
 var _tunnel: SalaSottomarino
@@ -171,6 +172,8 @@ func _nodo(n: Node) -> void:
 	elif n is SalaSottomarino:
 		_tunnel = n
 		RipreseFinale.segui.call_deferred(n)
+	elif n is Tempesta:
+		(n as Tempesta).lampo.connect(_lampo)
 	elif n is OmniLight3D and n.name == &"LuceSottacqua":
 		AloneDiLei.su(n)          # (finché la luce rosa non è di LuceDiLei, che se lo mette da sé)
 
@@ -238,6 +241,34 @@ func _process(delta: float) -> void:
 		gocce.punto = Vector2(0.5, 0.5) if _centro else _uv(cam)
 	_togli(delta, vicina if accesa else 0.0, cam)
 	_esposizione()
+
+
+## Il lampo ti regala la sala, e poi la paghi: per un paio di secondi il buio è più buio. Due volte in tutta la partita,
+## nella sala, quello che hai visto ti resta negli occhi: sempre vero. La bugia (la terza) è dei tecnici, che chiamano
+## Lente.retina dopo Regista.fatto(&"retina_bugia"): da lì non succede più.
+func _lampo(forza: float) -> void:
+	if not accesa or LutViva.attiva == null or not LutViva.attiva.nome in [&"sala_accesa", &"sala_buio"]:
+		return
+	var cam := Vista.camera()
+	if cam == null or RegiaCamera.giocatore() == null or GameState.is_dying:
+		return
+	await get_tree().create_timer(0.05, false).timeout
+	if forza >= 0.9 and LutViva.attiva.nome == &"sala_accesa" and _puo_restare():
+		var id := &"retina_1" if not Regista.visto(&"retina_1") else &"retina_2"
+		if Regista.chiedi(&"retina"):
+			Regista.fatto(id, 1)
+			_retina_t = Regista.tempo
+			Lente.retina(1.0)
+	await get_tree().create_timer(0.04, false).timeout
+	if not is_instance_valid(cam):
+		return
+	# (chi guardava la cupola la paga tutta, chi guardava per terra meno della metà)
+	var su := smoothstep(-0.2, 0.6, -cam.global_basis.z.y)
+	Pupilla.ferisci(1.1 * clampf(forza, 0.0, 1.0) * lerpf(0.4, 1.0, su))
+
+
+func _puo_restare() -> bool:
+	return Regista.tempo - _retina_t > 120.0 and not Regista.visto(&"retina_2") and not Regista.visto(&"retina_bugia")
 
 
 func _togli(delta: float, vicina: float, cam: Camera3D) -> void:

@@ -84,7 +84,7 @@ func vetro(t: float, porta: Vector3) -> void:
 		var r := deg_to_rad(rollio(t))
 		Lente.pelo(quota(t), Vector2(sin(r), -cos(r)), 0.0, TINTA)
 	_una(luce + 0.45, t, func(): Lente.pelo_via(0.0))
-	_una(luce + 0.2, t, func(): GocceOcchi.bagna(14))
+	_una(luce + 0.2, t, func(): GocceOcchi.bagna(18, 1.3))
 	_una(_morso(), t, func():
 		RegiaCamera.colpo(Vector3.BACK, 1.2, 3.0)
 		GocceOcchi.bagna(4))
