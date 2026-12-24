@@ -1,10 +1,15 @@
-[gd_resource type="StandardMaterial3D" format=3]
+[gd_resource type="ShaderMaterial" load_steps=5 format=3]
+
+[ext_resource type="Shader" path="medusa_pelle.gdshader" id="1"]
+[ext_resource type="Texture3D" path="medusa_trama.png" id="2"]
+[ext_resource type="Texture2D" path="medusa_ditate.png" id="3"]
+[ext_resource type="Texture2D" path="medusa_crepe.png" id="c"]
 
 [resource]
 resource_name = "M_palpebre_bagnata"
-albedo_color = Color(0.486, 0.552, 0.845, 1)
-roughness = 0.1
-metallic_specular = 0.6
-clearcoat_enabled = true
-clearcoat = 1.0
-clearcoat_roughness = 0.03
+shader = ExtResource("1")
+shader_parameter/trama = ExtResource("2")
+shader_parameter/tex_ditate = ExtResource("3")
+shader_parameter/con_texture = false
+shader_parameter/tinta = Color(0.5, 0.56, 0.85, 1)
+shader_parameter/tex_crepe = ExtResource("c")

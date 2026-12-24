@@ -8,6 +8,7 @@ const DT := 1.0 / 60.0
 const AMMESSI := {
 	"res://scripts/player/regia_camera.gd": "è il padrone",
 	"res://addons/grafica/impostazioni_grafiche.gd": "il campo di base delle Opzioni, per ogni camera che nasce",
+	"res://scripts/regia/ti_rimette_a_posto.gd": "il risveglio da terra coi cerotti, regista: Ripresa",
 	"res://scripts/interni/interni.gd": "il risveglio semplice, senza squalo: squadra interni",
 	"res://scripts/creature/squalo_fiume.gd": "lo squalo del fiume, bambini_squalo",
 	"res://addons/grafica/getto_potente.gd": "il contraccolpo del getto, meccaniche: RegiaCamera.colpo",

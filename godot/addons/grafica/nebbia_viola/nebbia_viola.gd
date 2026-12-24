@@ -115,6 +115,14 @@ func _ready() -> void:
 	quanto = 0.0
 
 
+## Il colore com'era fino alla 0.6.1 (contrasto, scurimento, vignetta), o quello di adesso (solo la tinta).
+func colore_di_ieri(si: bool) -> void:
+	colore_mat.set_shader_parameter(&"tinta", 0.9 if si else 0.35)
+	colore_mat.set_shader_parameter(&"contrasto", 0.45 if si else 0.0)
+	colore_mat.set_shader_parameter(&"vignetta", 0.5 if si else 0.0)
+	colore_mat.set_shader_parameter(&"scurisce", 1.0 if si else 0.0)
+
+
 ## Il colore viola: con la LUT viva (di serie) è un suo peso, prima del dither; il passaggio sullo schermo resta per gli
 ## altri «Color grading».
 func _colori() -> void:
