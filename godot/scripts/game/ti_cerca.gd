@@ -109,10 +109,10 @@ static func _giocattolo(sala: Node, che: String, alto: float) -> StaticBody3D:
 		giro = Basis(Vector3.BACK, PI * 0.5)       # sul fianco
 	elif che == "pallone":
 		giro = Basis(Vector3(0.6, 0.2, 0.77).normalized(), 0.9)
-	var b := giro * da.mesh.get_aabb()
+	var b: AABB = Transform3D(giro, Vector3.ZERO) * da.mesh.get_aabb()
 	var s := alto / b.size.y
 	var base := Basis.from_scale(Vector3.ONE * s) * giro
-	var bb := base * da.mesh.get_aabb()
+	var bb: AABB = Transform3D(base, Vector3.ZERO) * da.mesh.get_aabb()
 	m.transform = Transform3D(base, -Vector3(bb.get_center().x, bb.position.y, bb.get_center().z))
 	m.gi_mode = GeometryInstance3D.GI_MODE_DYNAMIC
 	var corpo := StaticBody3D.new()
