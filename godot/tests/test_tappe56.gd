@@ -364,6 +364,9 @@ func _run() -> void:
 	check(raccolta.get_liters() < prima - 5.0, "e la vasca di raccolta scende")
 
 	var ris: RisveglioSalaPompe = level.get(&"risveglio")
+	# (qui si prova il risveglio della 0.6.1, che resta come strada di riserva; quello della build di stupore, con la regia
+	# secondo per secondo, ha il suo test: tests/tecnici/test_regia_risveglio.gd)
+	ris.regia_nuova = false
 	var leva: LevaGrande = ris.leva
 	print("Il monitor della telecamera")
 	var mon: MonitorCrt = ris.monitor
