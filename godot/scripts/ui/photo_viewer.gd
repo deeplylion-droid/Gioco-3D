@@ -1,7 +1,16 @@
 extends CanvasLayer
-## Guarda da vicino una Polaroid appena raccolta (o riaperta dall'album del menu di pausa): la foto riempie lo schermo,
-## un po' storta, il gioco resta in pausa finché non premi E, Spazio, Esc, A o B sul joypad o un tasto del mouse (lo dice il
-## suggerimento sotto la foto, coi bottoni del joypad: #128, scelta A dell'utente).
+## Una Polaroid in mano (build di stupore, interfaccia 8): appena raccolta, o riaperta dall'album. Il gioco è fermo finché la
+## guardi. Il mouse o la levetta destra la inclinano, E (X) la gira: dietro c'è un pezzo di disegno, e i sedici retri sono un
+## foglio solo. Se nella tanica hai la sua acqua, la carta è più onesta: nastri rosa attorno alle caviglie di chi sorride.
+## Si mette via con Esc, Spazio, un clic, A o B, o camminando. Nessuna parola: le prime due volte, il disegno di come si gira.
+## Il visore della 0.6.1: scripts/ui/scartati/photo_viewer_061.gd.
+
+const CARTELLA := "res://assets/ui/polaroid/"
+## Le foto che hanno i nastri, nell'ordine del loro foglio (4 x 2; assets_src/polaroid/retri_e_nastri.py).
+const NASTRI := [1, 2, 3, 4, 12, 13, 14, 15]
+const INCLINA := 16.0
+const GIRA := 0.45
+const VOLTE_AIUTO := 2
 
 var texture: Texture2D
 ## Falso: chiudendo il gioco resta in pausa (dall'album, che sta nel menu di pausa).
@@ -9,67 +18,116 @@ var riprendi := true
 ## Il livello del CanvasLayer: dall'album sopra il menu di pausa (100).
 var livello := 90
 
+## Vero quando si vede il retro.
+var girata := false
+## Quanto è illuminata dalla sua acqua (0-1).
+var rosa := 0.0
+
 var _t := 0.0
-var _card: TextureRect
+var _mat: ShaderMaterial
 var _closing := false
+var _mira := Vector2.ZERO          # dove tende l'inclinazione (-1..1)
+var _ora := Vector2.ZERO
+var _faccia := 0.0                 # 0 davanti, 1 dietro
+var _aiuto: Control
+var _tacche: Control
 
 
 func _ready() -> void:
 	layer = livello
 	process_mode = Node.PROCESS_MODE_ALWAYS
-	var dim := ColorRect.new()
-	dim.color = Color(0.0, 0.0, 0.0, 0.78)
-	dim.set_anchors_preset(Control.PRESET_FULL_RECT)
-	add_child(dim)
-	_card = TextureRect.new()
-	_card.texture = texture
-	_card.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	_card.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-	_card.set_anchors_preset(Control.PRESET_FULL_RECT)
-	_card.anchor_left = 0.5
-	_card.anchor_right = 0.5
-	_card.anchor_top = 0.08
-	_card.anchor_bottom = 0.88
-	add_child(_card)
-	var hint := Label.new()
-	hint.text = "E · Spazio · clic · A · B per continuare"
-	hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	hint.set_anchors_preset(Control.PRESET_BOTTOM_WIDE)
-	hint.offset_top = -48
-	hint.add_theme_font_size_override("font_size", 18)
-	hint.add_theme_color_override("font_color", Color(0.85, 0.85, 0.85, 0.8))
-	add_child(hint)
+	var r := ColorRect.new()
+	r.name = "Foto"
+	r.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	r.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_mat = ShaderMaterial.new()
+	_mat.shader = load("res://shaders/ui/foto_in_mano.gdshader")
+	r.material = _mat
+	add_child(r)
+	var n := numero()
+	_mat.set_shader_parameter(&"foto", texture)
+	_mat.set_shader_parameter(&"retri", load(CARTELLA + "retri.jpg"))
+	_mat.set_shader_parameter(&"nastri", load(CARTELLA + "nastri.png"))
+	var i := maxi(n - 1, 0)
+	_mat.set_shader_parameter(&"ritaglio_retro", Vector4((i % 4) * 0.25, (i / 4) * 0.25, 0.25, 0.25))
+	var k := NASTRI.find(n)
+	_mat.set_shader_parameter(&"ritaglio_nastri", Vector4((k % 4) * 0.25, (k / 4) * 0.5, 0.25, 0.5) if k >= 0 else Vector4.ZERO)
+	rosa = _luce_di_lei()
+	_mat.set_shader_parameter(&"rosa", rosa)
+	if Interfaccia.volte(&"foto_girata") < VOLTE_AIUTO:
+		_metti_aiuto()
+	if riprendi:
+		_metti_tacche()
 	get_tree().paused = true
-	_layout()
-	get_viewport().size_changed.connect(_layout)
+	_scrivi()
 
 
-func _layout() -> void:
-	var size := get_viewport().get_visible_rect().size
-	var h := size.y * 0.8
-	var w := h * (1024.0 / 1245.0)
-	_card.offset_left = -w * 0.5
-	_card.offset_right = w * 0.5
-	_card.pivot_offset = Vector2(w * 0.5, h * 0.5)
+## Il numero della foto (1-16), dalla texture; 0 se non è una delle sedici.
+func numero() -> int:
+	var f := texture.resource_path.get_file() if texture else ""
+	return int(f.substr(1, 2)) if f.begins_with("P") else 0
+
+
+## La luce della tanica: quanta della sua acqua ci porti.
+static func _luce_di_lei() -> float:
+	var g := GameState.player
+	if not is_instance_valid(g) or g.water_pack == null or not g.water_pack.equipped:
+		return 0.0
+	var pack := g.water_pack
+	return clampf(sqrt(WaterMix.litri(pack.water_mix, pack.tank_amount, WaterMix.VIVA) / 8.0), 0.0, 1.0)
+
+
+func gira() -> void:
+	girata = not girata
+	Interfaccia.conta(&"foto_girata")
+	Audio.suona(&"polaroid_chiudi", null, -8.0, 1.25)
+	if _aiuto:
+		_aiuto.create_tween().tween_property(_aiuto, ^"modulate:a", 0.0, 0.25)
 
 
 func _process(delta: float) -> void:
 	_t += delta
-	# Entra ruotando un poco, come una foto presa in mano.
-	var k := clampf(_t / 0.35, 0.0, 1.0)
-	k = 1.0 - pow(1.0 - k, 3.0)
-	_card.rotation = lerpf(-0.18, -0.035, k)
-	_card.scale = Vector2.ONE * lerpf(0.86, 1.0, k)
-	_card.modulate.a = k
+	var lev := Vector2(Input.get_joy_axis(0, JOY_AXIS_RIGHT_X), Input.get_joy_axis(0, JOY_AXIS_RIGHT_Y))
+	if lev.length() > 0.18:
+		_mira = _mira.lerp(lev.limit_length(1.0), 1.0 - exp(-8.0 * delta))
+	elif Tasti.usa_joypad():
+		_mira = _mira.lerp(Vector2.ZERO, 1.0 - exp(-3.0 * delta))
+	_ora = _ora.lerp(_mira, 1.0 - exp(-10.0 * delta))
+	_faccia = move_toward(_faccia, 1.0 if girata else 0.0, delta / GIRA)
+	_scrivi()
+
+
+func _scrivi() -> void:
+	# sale dal basso, un po' storta, come presa in mano; respira appena
+	var k := 1.0 - pow(1.0 - clampf(_t / 0.35, 0.0, 1.0), 3.0)
+	var respiro := Vector2(sin(_t * 0.9), sin(_t * 1.25)) * (0.0 if DisegnoPastello.fermi else 0.010)
+	var yaw := deg_to_rad(INCLINA) * _ora.x + PI * smoothstep(0.0, 1.0, _faccia) + respiro.x
+	var pitch := deg_to_rad(INCLINA) * _ora.y + respiro.y
+	var b := Basis(Vector3.RIGHT, -pitch) * Basis(Vector3.UP, yaw) * Basis(Vector3.BACK, lerpf(-0.20, -0.035, k) * (1.0 - 2.0 * smoothstep(0.0, 1.0, _faccia)))
+	_mat.set_shader_parameter(&"giro", b)
+	_mat.set_shader_parameter(&"centro", Vector3(0.0, lerpf(-0.30, 0.02, k), 1.62 + 0.10 * sin(PI * _faccia)))
+	_mat.set_shader_parameter(&"comparsa", k)
+	_mat.set_shader_parameter(&"tempo", _t)
 
 
 func _input(event: InputEvent) -> void:
-	if _t < 0.3 or _closing:
+	if _closing:
 		return
-	var close: bool = event.is_action_pressed("interact") or event.is_action_pressed("skip") \
-		or event.is_action_pressed("pause") or event.is_action_pressed("ui_cancel") or event.is_action_pressed("ui_accept") \
-		or (event is InputEventMouseButton and event.pressed)
-	if close:
+	if event is InputEventMouseMotion:
+		_mira = (_mira + (event as InputEventMouseMotion).screen_relative * 0.0032).limit_length(1.0)
+		get_viewport().set_input_as_handled()
+		return
+	if _t < 0.3:
+		return
+	if event.is_action_pressed("interact"):
+		get_viewport().set_input_as_handled()
+		gira()
+		return
+	var via: bool = event.is_action_pressed("skip") or event.is_action_pressed("pause") or event.is_action_pressed("ui_cancel") \
+		or event.is_action_pressed("ui_accept") or (event is InputEventMouseButton and event.pressed)
+	for a in [&"move_forward", &"move_back", &"move_left", &"move_right"]:
+		via = via or _t > 0.8 and event.is_action_pressed(a, false, true)
+	if via:
 		chiudi()
 
 
@@ -81,3 +139,60 @@ func chiudi() -> void:
 	if riprendi:
 		get_tree().paused = false
 	queue_free()
+
+
+## Il disegno di come si gira, e il suo tasto: le prime due volte, dopo un attimo.
+func _metti_aiuto() -> void:
+	_aiuto = VBoxContainer.new()
+	_aiuto.name = "Aiuto"
+	_aiuto.add_theme_constant_override("separation", 0)
+	_aiuto.set_anchors_preset(Control.PRESET_CENTER)
+	_aiuto.offset_left = 330
+	_aiuto.offset_top = 90
+	_aiuto.modulate.a = 0.0
+	add_child(_aiuto)
+	var d := DisegnoPastello.nuovo("gira_foto", 96, 0.4)
+	d.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	_aiuto.add_child(d)
+	_aiuto.add_child(TastoDisegnato.nuovo([&"interact"]))
+	var tw := _aiuto.create_tween()
+	tw.tween_interval(1.4)
+	tw.tween_callback(func():
+		if not girata:
+			_aiuto.modulate.a = 1.0
+			d.traccia())
+
+
+## Quante ne hai: una riga di sedici tacche sotto la foto, per due secondi e mezzo («Polaroid 9 su 16», senza dirlo).
+func _metti_tacche() -> void:
+	var fila := HBoxContainer.new()
+	fila.name = "Tacche"
+	fila.add_theme_constant_override("separation", 5)
+	fila.set_anchors_preset(Control.PRESET_CENTER_BOTTOM)
+	fila.grow_horizontal = Control.GROW_DIRECTION_BOTH
+	fila.offset_top = -26
+	fila.offset_bottom = -12
+	var n := numero()
+	for i in PolaroidPhoto.NOMI_RACCOLTA.size():
+		var r := ColorRect.new()
+		r.custom_minimum_size = Vector2(12, 14)
+		r.color = Color(TreMani.TU if i + 1 == n else TreMani.CREMA, 0.95 if i + 1 == n else (0.75 if PolaroidPhoto.trovata(i + 1) else 0.16))
+		r.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		fila.add_child(r)
+	add_child(fila)
+	_tacche = fila
+	var tw := fila.create_tween()
+	tw.tween_interval(2.5)
+	tw.tween_property(fila, ^"modulate:a", 0.0, 0.5)
+
+
+## Per gli scatti: inclinata e girata così, da subito.
+func posa(inclinazione: Vector2, dietro: bool, luce := -1.0) -> void:
+	_t = 5.0
+	_mira = inclinazione
+	_ora = inclinazione
+	girata = dietro
+	_faccia = 1.0 if dietro else 0.0
+	if luce >= 0.0:
+		_mat.set_shader_parameter(&"rosa", luce)
+	_scrivi()

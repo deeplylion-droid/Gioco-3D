@@ -529,6 +529,16 @@
   "lufs": null,
   "lufs_max": -21.2
  },
+ "bambini/pastello_rotola": {
+  "file": "res://audio/bambini/pastello_rotola.ogg",
+  "canali": 1,
+  "durata": 2.6,
+  "loop": false,
+  "fonte": "sintesi",
+  "nota": "pastello sul ferro",
+  "lufs": -40.7,
+  "lufs_max": -27.0
+ },
  "effetti/cancello_fine": {
   "file": "res://audio/effetti/cancello_fine.ogg",
   "canali": 1,

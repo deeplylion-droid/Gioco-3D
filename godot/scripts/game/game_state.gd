@@ -74,6 +74,9 @@ var _in_costruzione: Array[Node] = []
 var _collected: Dictionary = {}     # collezione -> { voce: true }
 var _registry: Dictionary = {}      # collezione -> { voce: true }, tutte quelle viste
 var _restore_pending := false
+## Si sta continuando una partita dal disco: {"notti": passate da quando si è chiusa, "dorme": c'è la foto di chi dorme}.
+## Vuoto nelle altre ripartenze. Lo azzera chi ti sveglia (Interfaccia).
+var riprende := {}
 var _death_sequence: Node = null
 ## Le morti di fila dall'ultimo checkpoint ([member _morti_dove]: scena e checkpoint). Dalla seconda la scena della
 ## presa dura 1 s (ripartenze, parte B: scelta C = A+B dell'utente, GDD "Dopo la 0.3.20").
@@ -463,6 +466,7 @@ func salva_contatori() -> void:
 		return
 	snapshot["tempo_gioco"] = tempo_gioco
 	snapshot["morti_totali"] = morti_totali
+	snapshot["visto"] = Time.get_unix_time_from_system()     # (le notti in cui non giochi: Assenza)
 	if save_to_disk and String(snapshot.get("checkpoint", "")) not in ["", "inizio"] and not snapshot.has("partenza_prova"):
 		_write_disk()
 
@@ -540,11 +544,13 @@ static func converti(data: Dictionary) -> Dictionary:
 ## Continua dal salvataggio su disco (la voce Continua del titolo): si riparte dall'ultimo checkpoint salvato, con lo
 ## stato, lo zaino, le Polaroid e le luci di quel momento; la sala passa dalla schermata di caricamento, come le
 ## partenze del menu di prova. Falso se non c'è un salvataggio valido.
+## Le notti e la foto valgono per il prossimo risveglio ([member riprende], lo legge Interfaccia).
 func continue_from_disk() -> bool:
 	var data := salvataggio()
 	if data.is_empty():
 		return false
 	prepara_ripresa(data)
+	riprende = {"notti": Assenza.di(data), "dorme": bool(data.get("foto_dorme", false))}
 	if String(data["scene"]) == SCENA_SALA:
 		get_tree().change_scene_to_file(SCENA_CARICAMENTO)
 	else:
@@ -598,6 +604,7 @@ func reset_progress() -> void:
 	_parcheggiati.clear()
 	_collected.clear()
 	_restore_pending = false
+	riprende = {}
 	is_dying = false
 	morti_al_checkpoint = 0
 	_morti_dove = ""

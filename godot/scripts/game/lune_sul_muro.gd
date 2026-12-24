@@ -27,7 +27,7 @@ var con_rosa := false
 static func disegna(g: Player, notti: int) -> LuneSulMuro:
 	if not attive or notti <= 0 or g == null:
 		return null
-	var posto := cerca_posto(g)
+	var posto := cerca_posto(g, notti)
 	if posto == Transform3D():
 		return null
 	var l := metti(g.get_tree().current_scene, posto, notti, Assenza.rosa(notti) and acqua_vicina(g, posto.origin))
@@ -60,6 +60,51 @@ static func metti(scena: Node, posto: Transform3D, notti: int, rosa: bool) -> Lu
 	scena.add_child(l)
 	l.global_transform = posto
 	return l
+
+
+## Dalla seconda notte ti avevano coperto: l'asciugamano a righe è lì per terra, dove ti sei alzato.
+static func asciugamano(g: Player) -> Node3D:
+	var scena := load("res://assets/models/dorme/asciugamano.glb") as PackedScene
+	if scena == null:
+		return null
+	var avanti := -Basis(Vector3.UP, g.yaw).z
+	var spazio := g.get_world_3d().direct_space_state
+	for a in [2.5, -2.5, 1.9, -1.9, PI]:
+		var p := g.global_position + avanti.rotated(Vector3.UP, a) * 0.95
+		# (steso davvero per terra: nove punti alla stessa altezza)
+		var alto := INF
+		var piano := true
+		for ix in [-1, 0, 1]:
+			for iz in [-1, 0, 1]:
+				var q := p + Vector3(ix * 0.5, 0, iz * 0.5)
+				var h := spazio.intersect_ray(PhysicsRayQueryParameters3D.create(q + Vector3.UP * 0.5, q + Vector3.DOWN * 0.3, Layers.WORLD | Layers.PROPS, [g.get_rid()]))
+				if h.is_empty() or h.normal.y < 0.99 or alto != INF and absf(h.position.y - alto) > 0.01:
+					piano = false
+					break
+				alto = h.position.y
+			if not piano:
+				break
+		if not piano or ingombro(g, Transform3D(Basis.IDENTITY, Vector3(p.x, alto + 0.35, p.z)), Vector3(1.0, 0.6, 1.0)):
+			continue
+		var n := scena.instantiate() as Node3D
+		n.name = "AsciugamanoDeiBambini"
+		g.get_tree().current_scene.add_child(n)
+		n.global_transform = Transform3D(Basis(Vector3.UP, a * 1.7), Vector3(p.x, alto, p.z))
+		for m in n.find_children("*", "GeometryInstance3D", true, false):
+			(m as GeometryInstance3D).material_override = spugna()
+			(m as GeometryInstance3D).visibility_range_end = 18.0
+		return n
+	return null
+
+
+## La spugna a righe, una per tutti gli asciugamani.
+static func spugna() -> StandardMaterial3D:
+	var m := StandardMaterial3D.new()
+	m.albedo_texture = load("res://assets/models/dorme/asciugamano_righe.jpg")
+	m.roughness = 0.95
+	m.metallic_specular = 0.2
+	m.cull_mode = BaseMaterial3D.CULL_DISABLED
+	return m
 
 
 # --- Il disegno --------------------------------------------------------------------------------
@@ -168,9 +213,15 @@ func ultima() -> Vector3:
 
 # --- Il posto ----------------------------------------------------------------------------------
 
-## Il muro dove stanno: quello scelto a mano, se c'è entro 3 m, o il primo libero e piatto da 1,4 × 0,8 m entro 2,6 m.
-## La trasformazione ha +Z che esce dal muro. Quella vuota se non c'è posto.
-static func cerca_posto(g: Player) -> Transform3D:
+## Quanto muro ci vuole per tante lune: poche stanno in mezzo metro.
+static func foglio(notti: int) -> Vector2:
+	return Vector2(minf(0.19 * notti + 0.14, LARGO), 0.34 if notti <= 7 else (0.5 if notti <= 14 else ALTO))
+
+
+## Il muro dove stanno: quello scelto a mano, se c'è entro 3 m, o il primo libero e piatto abbastanza per [param notti] lune,
+## entro 3,2 m. La trasformazione ha +Z che esce dal muro. Quella vuota se non c'è posto.
+static func cerca_posto(g: Player, notti := 30) -> Transform3D:
+	var misura := foglio(notti)
 	var piedi := g.global_position
 	for m in g.get_tree().get_nodes_in_group(GRUPPO):
 		if m is Node3D and (m as Node3D).global_position.distance_to(piedi) < 3.0:
@@ -184,32 +235,59 @@ static func cerca_posto(g: Player) -> Transform3D:
 	for i in 24:
 		var a := (i + 1) / 2 * (TAU / 24.0) * (1.0 if i % 2 == 0 else -1.0)
 		var dir := Vector3(-sin(guarda + a), 0.0, -cos(guarda + a))
-		var q := PhysicsRayQueryParameters3D.create(piedi + Vector3.UP * CENTRO_ALTO, piedi + Vector3.UP * CENTRO_ALTO + dir * 2.6, Layers.WORLD, [g.get_rid()])
+		var q := PhysicsRayQueryParameters3D.create(piedi + Vector3.UP * CENTRO_ALTO, piedi + Vector3.UP * CENTRO_ALTO + dir * 3.2, Layers.WORLD, [g.get_rid()])
 		var h := spazio.intersect_ray(q)
 		if h.is_empty() or absf(h.normal.y) > 0.05 or not h.collider is StaticBody3D or h.collider is AnimatableBody3D:
 			continue
 		var n: Vector3 = h.normal
 		var lato := Vector3.UP.cross(n).normalized()
 		# (si prova a centrare il foglio un po' più avanti, dove l'occhio cade)
-		for sposta in [0.0, 0.35, -0.35, 0.7, -0.7]:
+		for sposta: float in [0.0, 0.3, -0.3, 0.6, -0.6, 1.0, -1.0, 1.4, -1.4]:
 			var c: Vector3 = h.position + lato * sposta
 			var v := absf(a) * 0.7 + piedi.distance_to(c) * 0.25 + absf(sposta) * 0.1
-			if v < voto and _libero(spazio, c, n, lato, g):
+			if v < voto and _libero(spazio, c, n, lato, g, misura) and si_vede(spazio, g, c + n * 0.02, lato, misura.x):
 				voto = v
 				meglio = Transform3D(Basis(lato, Vector3.UP, n), c + n * DAL_MURO)
 	return meglio
 
 
 ## Quindici raggi sul foglio: il muro è tutto alla stessa distanza, e davanti non c'è niente.
-static func _libero(spazio: PhysicsDirectSpaceState3D, c: Vector3, n: Vector3, lato: Vector3, g: Player) -> bool:
+static func _libero(spazio: PhysicsDirectSpaceState3D, c: Vector3, n: Vector3, lato: Vector3, g: Player, misura := Vector2(LARGO, ALTO)) -> bool:
 	for ix in 5:
 		for iy in 3:
-			var p := c + lato * (ix - 2) * LARGO * 0.25 + Vector3.UP * (iy - 1) * ALTO * 0.5
+			var p := c + lato * (ix - 2) * misura.x * 0.25 + Vector3.UP * (iy - 1) * misura.y * 0.5
 			var q := PhysicsRayQueryParameters3D.create(p + n * 0.6, p - n * 0.05, Layers.WORLD | Layers.PROPS, [g.get_rid()])
 			var h := spazio.intersect_ray(q)
 			if h.is_empty() or absf((h.position - p).dot(n)) > 0.006 or h.normal.dot(n) < 0.999:
 				return false
+	# (e gli arredi senza collisioni: quello che si disegna davanti al foglio, o appeso lì)
+	return not ingombro(g, Transform3D(Basis(lato, Vector3.UP, n), c + n * 0.21), Vector3(misura.x, misura.y, 0.38))
+
+
+## Da dove ti svegli, in piedi e da terra, si vedono il centro e i lati del foglio.
+static func si_vede(spazio: PhysicsDirectSpaceState3D, g: Player, c: Vector3, lato: Vector3, largo := LARGO) -> bool:
+	for alto: float in [0.45, 1.6]:
+		var occhio: Vector3 = g.global_position + Vector3.UP * alto
+		for x: float in [-0.42, 0.0, 0.42]:
+			var h := spazio.intersect_ray(PhysicsRayQueryParameters3D.create(occhio, c + lato * x * largo, Layers.WORLD | Layers.PROPS, [g.get_rid()]))
+			if not h.is_empty():
+				return false
 	return true
+
+
+## C'è una mesh (non un muro, non una stanza intera) dentro questa scatola?
+static func ingombro(g: Player, dove: Transform3D, misure: Vector3) -> bool:
+	var scatola := dove * AABB(-misure * 0.5, misure)
+	for id in RenderingServer.instances_cull_aabb(scatola, g.get_world_3d().scenario):
+		var m := instance_from_id(id) as GeometryInstance3D
+		if m == null or not m.is_visible_in_tree() or m is GPUParticles3D or m is CPUParticles3D or g.is_ancestor_of(m) or m is LuneSulMuro:
+			continue
+		var b := m.global_transform * m.get_aabb()
+		if b.get_longest_axis_size() > 3.5 or b.get_shortest_axis_size() < 0.004:
+			continue
+		if b.intersects(scatola):
+			return true
+	return false
 
 
 ## L'acqua arriva a quattro metri da qui? (La regola dell'asciutto vale anche quando non giochi.)

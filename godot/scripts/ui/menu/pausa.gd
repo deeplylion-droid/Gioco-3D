@@ -380,7 +380,7 @@ func _tema() -> Theme:
 
 func _voce(quale: StringName, testo: String) -> Button:
 	var b := StileMenu.voce(testo)
-	b.name = String(quale).capitalize()
+	b.name = "Voce" + String(quale).capitalize()
 	b.set_meta(&"testo", testo)
 	b.accessibility_name = Lingua.t(testo)
 	b.pressed.connect(func():
