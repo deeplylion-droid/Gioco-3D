@@ -62,7 +62,7 @@ func _run() -> void:
 	p.set_process(true)
 	Game.set_paused(false)
 	await _frames(4)
-	Dissolvenza.palpebre = true
+	# (Dissolvenza.palpebre non c'è più: le palpebre adesso sono quelle del regista, sempre)
 	GameState.kill_player(&"medusa")
 	var t := 0.0
 	var d: Dissolvenza = null
