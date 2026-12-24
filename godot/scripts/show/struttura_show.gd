@@ -317,7 +317,9 @@ func _galleria() -> void:
 	# la scala dalla botola: scende verso est (14 alzate) fino alla galleria
 	var x0: float = BOTOLA[0]
 	var n := 14
-	var passo := (GX0 - x0) / n
+	var fine := 8.6            # (più ripida della galleria: sotto l'orlo della botola ci si passa in piedi)
+	var passo := (fine - x0) / n
+	scatola("galleria", "pavimento", Vector3(fine, GY0 - 0.3, BOTOLA[2]), Vector3(GX0, GY0, BOTOLA[3]))
 	for i in n:
 		var y := PALCO - (PALCO - GY0) * float(i + 1) / n
 		scatola("galleria", s, Vector3(x0 + i * passo, GY0 - 0.3, BOTOLA[2]), Vector3(x0 + (i + 1) * passo, y, BOTOLA[3]))
