@@ -46,11 +46,21 @@ var _sil_attacco := ATTACCO
 var _sil_salvo: Array = []
 var _asciutto := {}        # bus -> dB del riverbero adesso
 var _comp: AudioEffectCompressor
+var _base := {}
+var _valori := {}          # nome del quadro -> bus (o taglio, riverbero) -> valore
 var _dove := {}            # nome del suono -> bus
 
 
 func prepara(audio: Node) -> void:
 	dati = JSON.parse_string(FileAccess.get_file_as_string(FILE))
+	for b in MANOPOLE:
+		_base[b] = float(dati["base"].get(String(b), 0.0))
+	# (le chiavi già pronte: si leggono a ogni fotogramma)
+	for n: String in dati["quadri"]:
+		var q := {}
+		for k: String in dati["quadri"][n]:
+			q[StringName(k)] = float(dati["quadri"][n][k])
+		_valori[StringName(n)] = q
 	for b in NUOVI:
 		audio.call(&"_assicura_bus", b, NUOVI[b])
 	for b in MANOPOLE:
@@ -83,7 +93,7 @@ func prepara(audio: Node) -> void:
 
 
 func base(bus: StringName) -> float:
-	return float(dati["base"].get(String(bus), 0.0))
+	return _base.get(bus, 0.0)
 
 
 ## Il bus di un suono: dal nome (il prefisso più lungo in dove_nome), dalla cartella, o quello che chiede chi lo suona.
@@ -128,9 +138,9 @@ func ha_quadro(nome: StringName) -> bool:
 func taglio() -> float:
 	var t := 20000.0
 	for n in _quadri:
-		var q: Dictionary = dati["quadri"][String(n)]
-		if q.has("taglio"):
-			t = minf(t, exp(lerpf(log(20000.0), log(float(q["taglio"])), float(_quadri[n][0]))))
+		var q: Dictionary = _valori[n]
+		if q.has(&"taglio"):
+			t = minf(t, exp(lerpf(log(20000.0), log(float(q[&"taglio"])), float(_quadri[n][0]))))
 	return t
 
 
@@ -176,7 +186,7 @@ func aggiorna(delta: float, in_pausa: bool) -> void:
 	for b: StringName in _manopola:
 		var db := base(b) + (_fondi if b == &"Fondo" or b == &"Nave" else 0.0)
 		for n in _quadri:
-			db += float(dati["quadri"][String(n)].get(String(b), 0.0)) * float(_quadri[n][0])
+			db += float(_valori[n].get(b, 0.0)) * float(_quadri[n][0])
 		if b in TACE:
 			var meta := _sil_db if _sil_t > 0.0 and not b in _sil_salvo else 0.0
 			var passo := absf(_sil_db) * delta / (_sil_attacco if meta < _sil[b] else float(RITORNO.get(b, 0.02)))
@@ -194,7 +204,7 @@ func aggiorna(delta: float, in_pausa: bool) -> void:
 func asciutto() -> float:
 	var d := 0.0
 	for n in _quadri:
-		d += float(dati["quadri"][String(n)].get("riverbero", 0.0)) * float(_quadri[n][0])
+		d += float(_valori[n].get(&"riverbero", 0.0)) * float(_quadri[n][0])
 	return d
 
 

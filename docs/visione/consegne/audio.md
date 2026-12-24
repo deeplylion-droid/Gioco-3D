@@ -16,14 +16,18 @@ Dal Master registrato, nelle stanze del banco (`tests/audio/banco_suono.gd`, `ba
 
 | | prima | adesso |
 |---|---|---|
-| sotto coperta, fermo | −21 | −41 |
-| in sala, sotto la pioggia | −21 | −24 |
+| sotto coperta, fermo | −21 | −43 |
+| in sala, sotto la pioggia | −21 | −30 |
 | il «silenzio» prima che esca | −22 | sotto −55 (di solito sotto −90) |
 | dal silenzio al colpo | 10 LU | sempre oltre 30 |
-| lei a 6 m · a 1,2 m | più forte da vicino | −25 · −33, e l'aria sale |
+| lei a 6 m · a 1,2 m | più forte da vicino | −23 · −34, e l'aria sale |
 | il canto sotto la pioggia: udibile a pioggia piena · a −18 dB | | 0% · 86% del tempo |
 
-Peso: `godot/audio` da 17 a 40 MB nel repository; i 13 cicli in WAV si comprimono in QOA all'esportazione. Processore: vedi sotto. GPU: niente.
+Peso: `godot/audio` da 17 a 43 MB nel repository; i 12 cicli in WAV si comprimono in QOA all'importazione. Processore, su questa macchina senza
+scheda: `Audio._process` nella sala da 0,40 a 0,66 ms a fotogramma (`tests/audio/misura_costo.gd`); la mistura non l'ho rimisurata, il reparto dava il 16% di un nucleo
+con 48 lettori. GPU: niente. Prima e dopo da ascoltare: `scatti/audio/`.
+
+I numeri del «prima» sono quelli del reparto, sulla 0.6.1.
 
 ## Scelte cambiate, e come si torna indietro
 - **I −20 dB del 18 ottobre** sono diventati missaggio: generale di serie al 70% (−9 dB), fondo molto più basso, colpi più alti. I volumi salvati

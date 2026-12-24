@@ -13,7 +13,7 @@ extends Node
 
 const FILE := "res://addons/audio/stanze.json"
 const TRASPARENTE := &"si_vede_attraverso"
-const RAGGI_PER_GIRO := 8
+const RAGGI_PER_GIRO := 3
 const PASSO := 0.05
 const VENTAGLIO: Array[float] = [0.35, -0.35, 0.75, -0.75, 1.2, -1.2, 1.75, -1.75]
 const VARCO_MAX := 9.0
@@ -260,13 +260,27 @@ func _applica(s: Array, k: float) -> void:
 		s[5] = meta.duplicate()
 		p.emission_angle_enabled = true       # (cono di 0,1 gradi: chi ascolta è sempre fuori, il filtro vale sempre)
 		p.emission_angle_degrees = 0.1
+	var mosso := k >= 1.0
 	for i in 4:
-		s[5][i] = lerpf(s[5][i], meta[i], k)
+		if absf(s[5][i] - meta[i]) > 0.02:
+			s[5][i] = lerpf(s[5][i], meta[i], k)
+			mosso = true
+	if mosso:
+		_metti(p, s)
+	_sposta(p, s)
+
+
+func _metti(p: AudioStreamPlayer3D, s: Array) -> void:
 	p.attenuation_filter_cutoff_hz = exp(s[5][0])
 	p.attenuation_filter_db = s[5][1]
 	p.emission_angle_filter_attenuation_db = s[5][2]
 	p.unit_size = maxf(s[4] * db_to_linear(s[5][3]), 0.1)
+
+
+func _sposta(p: AudioStreamPlayer3D, s: Array) -> void:
 	var ciclo := p.get_parent() is AudioLoop
+	if ciclo and s[2] == Vector3.INF and p.position == Vector3.ZERO:
+		return
 	if not ciclo and p.global_position != s[7]:
 		s[3] = p.global_position          # (chi lo suona l'ha spostato: comanda lui)
 	if s[2] != Vector3.INF:
