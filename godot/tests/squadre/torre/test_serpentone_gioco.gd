@@ -184,7 +184,7 @@ func _tubo(nome: String, i: int) -> void:
 		if GameState.is_dying:
 			break
 		# (il giro dei tubi non prova il fondo: la botola si apre da sola)
-		if nome == "ins_A_tubo_3" and p.binario and not sala.serp.fondo.aperta and p.binario.s > 150.0:
+		if nome == "ins_A_tubo_3" and p.binario and sala.serp.fondo and not sala.serp.fondo.aperta and p.binario.s > 150.0:
 			sala.serp.fondo.apri()
 	Input.action_release(&"move_forward")
 	ok(preso, "%s: il binario prende il giocatore" % nome)

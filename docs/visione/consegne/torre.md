@@ -1,6 +1,8 @@
 # Torre e inseguimento: che cosa c'è adesso
 
-Tappe A–E di `docs/visione/reparti/torre_inseguimento.md` (interventi 1-8 e 11, e la foto ricordo). La F (torre con le vene, tre vasche) resta per la build delle zone nuove.
+**Nella 0.7.0:** il Serpentone col binario, lei nel tubo, l'affiancata, il silenzio e lei davanti, di spalle coi tre affondi, la caduta e l'ombrello, le
+ripartenze in corsa. **Spente, aspettano la 0.8.0** (`Serpentone.OTTO = true` le riaccende tutte): anello di vetro sul mare, braccia aperte, saluto alla
+grata, conta, tempesta nella torre, foto ricordo. Con OTTO spento il tratto dell'anello è tubo chiuso, buio e silenzio, e in fondo si scende dritti nel bacino.
 
 ## Che cosa vive il giocatore
 - **La torre.** Al posto del soffitto una lanterna di vetro col temporale dietro. La pioggia cade nel vuoto, bianca in alto e rosa in fondo; una
@@ -23,7 +25,7 @@ Tappe A–E di `docs/visione/reparti/torre_inseguimento.md` (interventi 1-8 e 11
 | La regia dei tubi | `serpentone.gd`, `anello_mare.gd`, `fondo_scivolo.gd`, `ombrello_lei.gd`, `saluto_grata.gd` |
 | La torre | `tempesta_torre.gd`, `conta_torre.gd` |
 | La foto | `foto_ricordo.gd`, `baracchino_foto.gd`, `tools/blender/corpo_foto.py` |
-| Prove | `tests/serpentone/` (tre test in CI, sei script di scatti) |
+| Prove | `tests/serpentone/` (scatti) e `tests/squadre/torre/` (tre test in CI) |
 
 ## Come si torna indietro
 `SalaInseguimento.serpentone`, `SalaInseguimento.finale_abbraccio`, `Serpentone.lei_nei_tubi`, `Serpentone.spalle`, `SalaTorre.lanterna`, `SalaTorre.conta`: falso, e torna

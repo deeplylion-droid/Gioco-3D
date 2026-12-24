@@ -824,6 +824,9 @@ func _su_finito() -> void:
 
 
 func _smonta() -> void:
+	# (la chiede la fine del tubo, e nello stesso fotogramma il giocatore già libero)
+	if ora.is_empty():
+		return
 	corsa.finisci()
 	if anello:
 		anello.spegni()
