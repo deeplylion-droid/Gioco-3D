@@ -39,7 +39,7 @@ Quando scegli «Nuova partita», il vetro si rompe.
 | 6,5 | | Da un altoparlante della cupola parte la sigla, carillon stanco. Si ferma sempre una nota prima della fine |
 | 8,0 | La luce rosa passa sotto le voci da destra a sinistra, illumina «Esci» da sotto, si ferma sotto la voce scelta | Un sibilo d'acqua spostata |
 | 11,5 | Lampo lontano. Sulla torre, oltre il vetro, sei sagome piccole in fila | |
-| 14,0 | La nave sbanda di 2,2°: acqua, logo, lampade e corde insieme. Alla bambola la palpebra cade a metà, per il peso, come alle bambole vere, e torna su | Metallo che geme. *Toc* di vinile |
+| 14,0 | Un colpo di mare. Pende tutto, acqua, logo, lampade, corde. **Lei no: resta a piombo.** Per il colpo la palpebra le cade a metà, come alle bambole vere, e torna su | Metallo che geme. *Toc* di vinile |
 | 18,5 | Una goccia dalla cupola le cade sull'occhio e scende come una lacrima | *Plic* |
 | 20,0 | L'acqua comincia a salire, 3 cm al secondo | |
 | 23,0 | Lampo: sulla torre non c'è più nessuno | Tuono lungo |
@@ -47,7 +47,7 @@ Quando scegli «Nuova partita», il vetro si rompe.
 | 35,0 | La pupilla non guarda più l'orizzonte. Guarda la voce che hai scelto | |
 | 38-40 | | La pioggia si abbassa per due secondi. Un colpo solo, da sotto |
 
-**Se resti fermo:** a 50 s l'acqua tocca la campana e la luce rosa si ferma sotto di lei. 53-58 s: le risale i tentacoli e si accende; la pioggia cala di 12 dB. A 59 s la palpebra si chiude, resta giù 0,6 s, si rialza piano: ti guarda. La camera sale con la marea, quindi è il suo viso che scende verso il tuo. A 75 s lampo e tuono insieme: **piedistallo vuoto**. Otto secondi in cui non succede niente. A 83 s mezzo viso e una mano sbucano dal bordo destro, a sessanta centimetri. A 90 s faccia e palmi sul vetro. A 95 s ci respira sopra e col dito disegna una faccina che sorride. Con un occhio solo. A 104 s bussa tre volte. Poi resta. **Nessun urlo, mai:** vuole solo compagnia.
+**Se resti fermo:** a 50 s l'acqua tocca la campana e la luce rosa si ferma sotto di lei. 53-58 s: le risale i tentacoli e si accende; la pioggia cala di 12 dB. A 59 s la palpebra si chiude, resta giù 0,6 s, si rialza piano: ti guarda. La camera sale con la marea, quindi è il suo viso che scende verso il tuo. A 75 s lampo e tuono insieme: **piedistallo vuoto**. Otto secondi in cui non succede niente. A 83 s mezzo viso e una mano sbucano dal bordo destro, a sessanta centimetri. A 90 s faccia e palmi sul vetro, immobile; poi la testa si piega a sinistra, in un gesto solo. A 97 s ci respira sopra e col dito disegna una faccina che sorride. Con un occhio solo. A 106 s bussa tre volte. Poi resta. **Nessun urlo, mai:** vuole solo compagnia.
 
 ### La mappa dei passaggi
 
@@ -58,7 +58,7 @@ Quando scegli «Nuova partita», il vetro si rompe.
 | Titolo → Comandi | due mani piccole premono un foglio contro il vetro, dall'altra parte | 0,35 s | |
 | Titolo → Polaroid | le foto trovate, attaccate col nastro dall'altra parte | 0,35 s | |
 | Titolo → «Esci» col fuoco | la camera va sotto di 20 cm: per uscire devi guardare in acqua | 0,35 s | |
-| Esci premuto | una mano si posa sul vetro, due dita fanno ciao, le luci muoiono una alla volta, l'ultima è l'iride | al massimo 1,6 s; un secondo tasto chiude subito | `Game.esci()` parte al primo istante |
+| Esci premuto | una mano si posa sul vetro e fa ciao come i bambini piccoli, chiudendo le dita due volte; le luci muoiono una alla volta, l'ultima è l'iride | al massimo 1,6 s; un secondo tasto chiude subito | `Game.esci()` parte al primo istante |
 | Titolo → Nuova partita | colpo, crepa, silenzio, l'acqua entra, si affonda verso un televisore acceso sul fondo: è lo spot | 4,4 s; un tasto la porta a 1,4 | la sala si carica da qui |
 | Spot → risveglio | l'occhio, il nero, il ronzio del tubo che continua nel buio del corridoio | nessun caricamento visibile se la sala è pronta | |
 | Titolo → Continua | un angolo di cerotto si stacca, un'onda copre il vetro, si riemerge dove eri con le gocce sull'obiettivo | 1,4 s più il caricamento | dietro l'onda, la schermata con Jilly già approvata |
@@ -78,23 +78,23 @@ Quando scegli «Nuova partita», il vetro si rompe.
 | 2,95 m, a 50 s | 6,0 m, -0,06 | 4,35, -1,45 | 858, 218 | la campana |
 | 3,70 m, a 75 s | 5,2 m, 0 | 4,75, -1,25 | 858, 272 | la vita |
 
-- **Rollio:** un solo `Mare.angolo(t)` per tutto il gioco (tecnica, atmosfera). Qui muove camera (0,6 volte), pelo, logo, lampade, palpebra. **Logo:** stesso file e stesso posto (`LOGO_RETTANGOLO`), con uno shader 2D da smalto bagnato che prende il lampo e il rosa, colature, e un'oscillazione di ±0,8° come se fosse appeso.
+- **Rollio:** `Nave.angolo(t)` di atmosfera, lo stesso di tutto il gioco, con un colpo a 14 s. Pendono camera, pelo, logo e lampade; la statua gira al contrario e resta a piombo. **Logo:** stesso file e stesso posto (`LOGO_RETTANGOLO`), con uno shader 2D da smalto bagnato che prende il lampo e il rosa, colature, e pende con la nave come se fosse appeso.
 - **Costo:** 2 ms in più a 1080p su RTX 3060 (S), meno di 10 MB: i modelli sono quelli di oggi. Preset basso: acqua a qualità 0, niente nebbia volumetrica; il bagliore rosa resta, perché lo calcola lo shader dell'acqua. **Rischio 3:** la compilazione degli shader all'emersione; per questo il primo mezzo secondo è nero e disegna già tutto.
 - **Prova:** `scatti_menu_vetro.gd bassa,lampo,emersione,mezza,alta` (il prototipo è il suo seme). La linea dell'acqua fra 540 e 600 px per 10 s simulati.
 - **Tocca:** lo sfondo A+B, con la camera che sale in 40 s e l'acqua quasi invisibile. Il «più buio» del 23 ottobre resta. **Indietro:** `messa_in_scena = false` in `menu_principale.tscn` ridà il titolo di oggi, identico.
 
 ### 3.2 La luce che cerca, la bambola che si riempie (L, prima build)
 - **Vive.** Muove il mouse e sotto il pelo la luce rosa gli va dietro, un secondo in ritardo. Se lo strattona, la luce scatta e sbatte contro il vetro da sotto: *tonf*, due pixel di scossa. Se la lascia stare, la luce trova la bambola e ci entra. È tutta la storia del gioco in cinque secondi, e nessuno la spiega.
-- **Come.** `menu_luce.gd`: una `WaterGlowLight` (rosa 1 0,32 0,62) 70 cm sotto il pelo, che va a 1,1 m/s verso il punto sotto il puntatore o sotto la voce col fuoco. Un secondo strato sui tentacoli accende le vene solo sotto la quota del pelo **(P)**; nella possessione quella quota sale di 0,9 m in 4 s, poi `luce_canali` della campana va da 0,4 a 3. `MorbidezzaLei` prende un'opzione `solo_in_acqua`: i punti sopra il pelo restano inchiodati alla posa. Occhio con `LookAtModifier3D` come in `MedusaAffacciata`, mai oltre 15°. Palpebra dal rollio: oltre 1,6° scende fino a metà.
+- **Come.** `menu_luce.gd`: una `WaterGlowLight` (rosa 1 0,32 0,62) 70 cm sotto il pelo, che va a 1,1 m/s verso il punto sotto il puntatore o sotto la voce col fuoco. Un secondo strato sui tentacoli accende le vene solo sotto la quota del pelo **(P)**; nella possessione quella quota sale di 0,9 m in 4 s, poi `luce_canali` della campana va da 0,4 a 3. `MorbidezzaLei` prende un'opzione `solo_in_acqua`: i punti sopra il pelo restano inchiodati alla posa. Occhio con `LookAtModifier3D` come in `MedusaAffacciata`, mai oltre 15°, sempre due secondi in ritardo su di te (jilly_mente).
 - **Costo:** 0,2 ms GPU, 1 ms CPU (S). **Rischio 3.** **Prova:** scatti a 45, 56 e 60 s; test che sopra il pelo nessun osso si muova più di 1 mm.
 - **Tocca:** la statua «ferma davvero» del titolo. **Indietro:** `possessione = false`.
 
 ### 3.3 Viene al vetro (L, prima build)
-- **Vive.** È andato a rispondere al telefono. Torna, e lei è lì con la guancia schiacciata sullo schermo. Muove il mouse e l'occhio lo segue. Passa il mouse sulla condensa e la pulisce; prova a pulire la faccina e non va via: è dall'altra parte. Fa clic due volte. Dopo un secondo, dal vetro: *toc, toc*. Il secondo arriva tardi.
-- **Come.** Non serve animare: le pose contro un vetro ci sono già, fatte per gli oblò (`oblo_sbircia`, `oblo_schiacciata`, `oblo_capovolta` e i distacchi, in `medusa_inseguimento.res`; misure in `lei_oblo.gd`). Si usa **la stessa istanza** della statua, cambiata di posa e di materiali (`*_bagnata.tres`) durante il lampo: nessun secondo modello in memoria. Tutto quello che succede sul vetro è un solo shader, `vetro_menu.gdshader`, su un livello sotto le voci: condensa, gocce, disegno, crepa **(P)**. La pulizia è una maschera di 320×180 aggiornata solo se ti muovi. Joypad: levetta destra pulisce, X bussa; tastiera: B.
+- **Vive.** È andato a rispondere al telefono. Torna, e lei è lì con la guancia schiacciata sullo schermo. Muove il mouse. Due secondi dopo l'occhio va dove era il mouse. Passa il mouse sulla condensa e la pulisce; prova a pulire la faccina e non va via: è dall'altra parte. Fa clic due volte. Dopo un secondo, dal vetro: *toc, toc*. Il secondo arriva tardi.
+- **Come.** Non serve animare: le pose contro un vetro ci sono già, fatte per gli oblò (`oblo_sbircia`, `oblo_schiacciata`, `oblo_capovolta` e i distacchi, in `medusa_inseguimento.res`; misure in `lei_oblo.gd`). Si usa **la stessa istanza** della statua, cambiata di posa e di materiali (`*_bagnata.tres`) durante il lampo: nessun secondo modello in memoria. Condensa e gocce sono quelle della Lente di post_camera; sopra, un solo shader, `vetro_menu.gdshader`, tiene faccina, crepa, manata e alghe **(P)**. La pulizia è una maschera di 320×180 aggiornata solo se ti muovi. Joypad: levetta destra pulisce, X bussa; tastiera: B.
 - **Al primo tasto** la voce agisce subito; lei scivola giù in 1 s, il livello scende a 0,6 m/s col rumore della pompa, un lampo, ed è sul piedistallo. La faccina resta sul vetro, e al prossimo avvio se ne vede ancora l'ombra.
 - **Costo:** 0,4 ms (S), 2 MB di texture. **Rischio 3:** non deve sembrare un blocco del gioco: le voci si attenuano al 60%, mai di più. **Prova:** scatti a 76, 84, 92 e 100 s; test: in ogni fase una voce premuta agisce entro un fotogramma.
-- **Tocca:** niente. **Indietro:** `viene_al_vetro = false`. Nelle opzioni, scheda Immagine, «Menu tranquillo»: la marea non sale.
+- **Indietro:** `viene_al_vetro = false`. Nelle opzioni, scheda Immagine, «Menu tranquillo»: la marea non sale.
 
 ### 3.4 Il vetro si rompe: da «Nuova partita» al risveglio senza uno stacco (L, prima build)
 - **Vive.** Clic. La luce rosa arriva di corsa, un palmo batte sul vetro. La crepa attraversa tutto, logo e scritte compresi. Un quarto di secondo di silenzio assoluto. Poi l'acqua entra **dalla sua parte alla tua**. Si affonda al buio, la bambola lassù si spegne. Sul fondo c'è un televisore acceso, schermo blu. Gli cadiamo dentro: «PLAY». È lo spot. Era l'unica cosa che la fermava, e l'hai tolta tu.
@@ -110,7 +110,7 @@ Quando scegli «Nuova partita», il vetro si rompe.
 | Quando | Che cosa trovi | Build |
 |---|---|---|
 | Sei morto | un cerotto nuovo, messo davanti a te da due mani piccole; al primo ritorno dopo una presa di lei, lei accarezza la crepa dall'altra parte | prima |
-| Capitolo finito | **L'alba.** Ha smesso di piovere. Il piedistallo è vuoto. Sul bordo, di spalle, sei bambini coi piedi nell'acqua ferma, per mano. In mezzo un posto libero. Se aspetti, il cubo ci batte sopra la mano due volte. La sigla finalmente finisce | prima |
+| Capitolo finito | **L'alba.** Ha smesso di piovere. Il piedistallo è vuoto. Sul bordo, di spalle, sei bambini coi piedi nell'acqua ferma, per mano. In mezzo un posto libero, col lumino da notte acceso. Se aspetti, il cubo ci batte sopra la mano due volte. La sigla finalmente finisce | prima |
 | Fra le 0 e le 5 | **Dorme.** Palpebra chiusa, la campana respira. Qui stare fermi è sicuro. Se strattoni il mouse o corri fra le voci, apre l'occhio e tutto tace per 2 s | prima |
 | Decima apertura | **La festa.** Ghirlande accese (lo strato C del 22 ottobre, già nel codice), cappellini, tutti girati verso di te; 12 s, poi un lampo e sono lampadine morte | seconda |
 | Assente da 7 giorni | il vetro è verde di alghe; lo pulisci col mouse, e lei è già lì dietro | seconda |
@@ -165,7 +165,7 @@ Ti volti. Quando torni a guardare, lei sbatte la palpebra, e la porta è chiusa.
 | Vetro: faccina, crepa, cerotti (4 colori, 8 disegni), manata, alghe | script in `assets_src/menu/`, numpy e pastello: già scritti per il prototipo |
 | Riflesso: la tua sagoma, la porta, il bambino | render del modello vero più disegno procedurale |
 | Logo: normali e maschera della ruggine | `assets_src/logo/logo_jilly.py`, che ha già i livelli separati |
-| `mano_vetro.glb`: mano e avambraccio di Jilly, tre gesti (batte, si posa, fa ciao con due dita) | Blender, dalla mesh di `medusa.glb`; meno di 2 MB |
+| `mano_vetro.glb`: mano e avambraccio di Jilly, tre gesti (batte, si posa, fa ciao) | Blender, dalla mesh di `medusa.glb`; meno di 2 MB |
 | Mani dei bambini coi fogli e i cerotti | render dal cubo, clip `porge_tiene`; da due a quattro immagini |
 | Bambini seduti di spalle | posa nuova in Blender (`seduto_vuoto` è già nella lista di bambini_squalo) |
 | Sei sagome sulla torre | sagome dal modello, una mesh sola |
@@ -173,11 +173,11 @@ Ti volti. Quando torni a guardare, lei sbatte la palpebra, e la porta è chiusa.
 
 ## 6. Che cosa mi serve dagli altri
 
-- **acqua:** `distanza_vetro`, menisco e pendenza nell'addon (la differenza è pronta), l'acqua entrata dal vetro. **tecnica, atmosfera:** `Mare.angolo(t)` e una tempesta sola; caricamento della sala durante lo spot; il titolo nel giro degli scatti.
-- **apertura:** ricevere dal menu un nero col ronzio del tubo, il corridoio bagnato, le gocce sull'obiettivo; togliere il nero di 0,4 s in coda allo spot. **post_camera:** le stesse gocce e la stessa condensa del gioco, un solo shader.
-- **jilly_corpo:** le pose degli oblò rifatte sul modello nuovo, la palpebra comandata da un numero, la mano. **jilly_mente:** la luce che insegue è la stessa di `AcquaDiLei`; bussare è il seme della stazione.
+- **acqua:** `distanza_vetro`, menisco e pendenza nell'addon (la differenza è pronta), l'acqua entrata dal vetro. **atmosfera:** `Nave.angolo(t)` col colpo a 14 s, una tempesta sola, l'alba senza vento. **tecnica:** la sala caricata durante lo spot, il titolo nel giro degli scatti.
+- **apertura:** ricevere dal menu un nero col ronzio del tubo, il corridoio bagnato, le gocce sull'obiettivo; togliere il nero di 0,4 s in coda allo spot. **post_camera:** la Lente anche nel titolo, con la quota del pelo decisa da me.
+- **jilly_corpo:** le pose degli oblò rifatte sul modello nuovo, la palpebra comandata da un numero, la mano. **jilly_mente:** lo sguardo in ritardo e la testa a sinistra, visti qui per la prima volta; la luce che insegue è quella di `AcquaDiLei`; bussare è il seme della stazione.
 - **bambini_squalo:** cubo che siede, che batte la mano, che attacca un cerotto; il cubo sulla ciambella ormeggiata ai piedi della statua dopo il primo incontro. **regista:** cerotti, mazzo di carte comune, tre modi. **racconto:** via libera all'alba col settimo posto e alla faccina con un occhio.
-- **audio:** sigla senza cadenza, voce che sbaglia l'ultima nota. **interfaccia:** la condensa come materiale di tutti i pannelli, pausa compresa; i nomi delle zone per «Continua». **materiali:** lo smalto bagnato. **luce:** le quattro tinte della lingua dei colori in un file solo.
+- **audio:** sigla senza cadenza, voce che sbaglia l'ultima nota. **interfaccia:** la condensa come materiale di tutti i pannelli, pausa compresa; i nomi delle zone per «Continua». **materiali:** lo smalto bagnato. **luce:** le quattro tinte della lingua dei colori in un file solo, il lumino per l'alba.
 - **meccaniche, mani, zone:** niente.
 
 ## 7. Trappole
