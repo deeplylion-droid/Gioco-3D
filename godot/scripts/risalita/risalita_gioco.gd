@@ -48,6 +48,9 @@ const LONTANO := 14.0
 ## I checkpoint della strada nuova: dalla sala pompe (6) al magazzino escluso (la serranda, 16).
 const ORDINE_DA := 6
 const ORDINE_A := 16
+## Il rosso che passa (risalita_fiume.md, 12): nella scala di servizio e nel corridoio verso il fiume le lampade d'emergenza
+## girano. Falso: ferme, com'erano (scelta «luce di adesso» del 30 ottobre).
+const ROSSO_CHE_PASSA := true
 const F := preload("res://scripts/risalita/fiume_gioco.gd")
 const I := preload("res://scripts/risalita/infermeria_gioco.gd")
 const P := preload("res://scripts/risalita/stanza_pozze.gd")
@@ -328,9 +331,16 @@ func _corridoio(lo: Vector3, hi: Vector3, alto := 2.6, muri := "", buchi := {}) 
 
 ## [param pos]: 5 cm davanti al muro, all'altezza della lampada; la lampada si appoggia al muro con la staffa.
 ## [param esclusi]: gli strati che la sua luce non prende (il cartello delle pozze accanto: i suoi colori restano veri).
-func _lampada_rossa(pos: Vector3, verso: Vector3, esclusi := 0) -> void:
+## [param fase]: con ROSSO_CHE_PASSA la lampada gira (RossoChePassa), sfasata di tanto (giri); negativa: luce ferma.
+func _lampada_rossa(pos: Vector3, verso: Vector3, esclusi := 0, fase := -1.0) -> void:
 	var n := Vector3(verso.x, 0.0, verso.z).normalized()
 	var l := LampadaMuro.monta(self, pos - n * 0.05, verso)
+	if ROSSO_CHE_PASSA and fase >= 0.0:
+		var g := RossoChePassa.new()
+		g.fase = fase
+		g.transform = Transform3D(Basis(Vector3.UP.cross(n).normalized(), Vector3.UP, n), l.position + n * 0.22)
+		add_child(g)
+		return
 	var o := OmniLight3D.new()
 	o.position = l.position + verso.normalized() * 0.3
 	o.light_color = Color(1.0, 0.18, 0.12)
@@ -436,9 +446,9 @@ func _scala_di_servizio() -> void:
 	# pianerottolo in basso
 	# (5 cm più in alto, col fondo a 2,03 m: scelta A dell'utente del 4 novembre, "lampade"; anche quella del
 	# pianerottolo, che era rimasta a 2,2: collaudo finale di enigmi)
-	_lampada_rossa(Vector3(x + 1.0, 2.25, z0 + 0.05), Vector3(0, -0.5, 1))
-	_lampada_rossa(Vector3(x + 1.0, 2.25, c1 - 0.05), Vector3(0, -0.5, -1))
-	_lampada_rossa(Vector3(xs + 0.6, Y + 2.25, z0 + 0.05), Vector3(0, -0.5, 1))
+	_lampada_rossa(Vector3(x + 1.0, 2.25, z0 + 0.05), Vector3(0, -0.5, 1), 0, 0.66)
+	_lampada_rossa(Vector3(x + 1.0, 2.25, c1 - 0.05), Vector3(0, -0.5, -1), 0, 0.33)
+	_lampada_rossa(Vector3(xs + 0.6, Y + 2.25, z0 + 0.05), Vector3(0, -0.5, 1), 0, 0.0)
 	_strisce_cima_scala(x, xe, z0, z1, c0, c1)
 	var m := Node3D.new()
 	m.name = "Marker"
@@ -489,9 +499,9 @@ func _scala_fiume() -> void:
 	# tra il nostro muro e quello del capannone (x -6,1): il pavimento sotto la porta
 	_box(Vector3(0.5, 0.2, porta1 - porta0), Vector3(xc - 0.25, Y - 0.1, (porta0 + porta1) * 0.5), _mat_pav)
 	_fondo_vano(xc, porta0, porta1)
-	_lampada_rossa(Vector3(x_cima + 1.95, y0 + 2.25, (z0 + z1) * 0.5), Vector3(-1, -0.5, 0))
-	_lampada_rossa(Vector3(xc + 1.95, Y + 2.25, z1 + 1.0), Vector3(-1, -0.5, 0))
-	_lampada_rossa(Vector3(xc + 1.95, Y + 2.25, porta0 - 3.0), Vector3(-1, -0.5, 0))
+	_lampada_rossa(Vector3(x_cima + 1.95, y0 + 2.25, (z0 + z1) * 0.5), Vector3(-1, -0.5, 0), 0, 0.5)
+	_lampada_rossa(Vector3(xc + 1.95, Y + 2.25, z1 + 1.0), Vector3(-1, -0.5, 0), 0, 0.12)
+	_lampada_rossa(Vector3(xc + 1.95, Y + 2.25, porta0 - 3.0), Vector3(-1, -0.5, 0), 0, 0.0)
 	var m := get_node("Marker") as Node3D
 	for d in [["PortaC2", Vector3(PORTA_C2.x, y0, PORTA_C2.z - 0.8)], ["CimaScalaFiume", Vector3(x_cima + 1.0, y0, (z0 + z1) * 0.5)],
 			["FondoScalaFiume", Vector3(xc + 1.0, Y, (z0 + z1) * 0.5)], ["PortaFiume", Vector3(xc + 1.0, Y, (porta0 + porta1) * 0.5)]]:

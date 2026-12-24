@@ -57,6 +57,8 @@ const PER_CARTELLA := {
 	"piscina": [BUS_EFFETTI, 0.0, 5.0, 50.0, 0.0],
 	"torre": [BUS_EFFETTI, 2.0, 8.0, 90.0, 0.0],
 	"squalo": [BUS_EFFETTI, 0.0, 3.0, 40.0, 0.0],
+	# la giostra del fiume (build di stupore): la lucina, le scene, la chiusa, la ninna nanna
+	"fiume": [BUS_EFFETTI, 0.0, 5.0, 55.0, 0.0],
 	# i passi di corsa dei bambini (0.3.21): dal piede, piano come i passi del giocatore, e si sentono anche alle spalle
 	"bambini": [BUS_EFFETTI, -4.0, 2.5, 30.0, 0.6],
 	"enigmi": [BUS_EFFETTI, 0.0, 4.0, 45.0, 0.0],
