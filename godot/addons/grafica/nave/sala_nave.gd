@@ -133,6 +133,12 @@ func _oblo() -> void:
 	vetri.name = "VetriAppannati"
 	vetri.mat = m
 	add_child(vetri)
+	# Il soffitto e le pareti alte sono fogli a una faccia sola: la luce del lampo li attraversava da fuori, e la sala
+	# restava tagliata da una diagonale (collaudo del 24 dicembre). Così il lampo entra solo dalla cupola e dagli oblò.
+	for nome in ["sala_soffitto", "sala_pareti_alte"]:
+		var p := sala.find_child(nome, true, false) as MeshInstance3D
+		if p:
+			p.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_DOUBLE_SIDED
 	# I muri hanno i fori veri: senza l'ombra dei vetri il lampo radente stampa i dischi sul pavimento.
 	o.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 

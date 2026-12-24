@@ -100,7 +100,7 @@ func _scatto(out: String, c: PackedStringArray) -> void:
 	# «dito»: il viso sull'oblò a z 9; «palmo»: pulito con la mano; «muri»: i muri che piangono, al massimo
 	viva.vetri.mat.set_shader_parameter("disegno", 1.0 if op.has("dito") else 0.0)
 	viva.vetri.mat.set_shader_parameter("disegno_dove", Vector3(-20.07, 1.52, 9.0) if op.has("dito") else Vector3.ONE * 1e6)
-	viva.vetri.mat.set_shader_parameter("condensa", 0.75 if op.has("palmo") else 0.3)
+	viva.vetri.mat.set_shader_parameter("condensa", 0.75 if op.has("palmo") else 0.16)
 	if op.has("palmo"):
 		for k in 9:
 			viva.vetri.pulisci(Vector3(-20.07, 1.45 + k * 0.022, 8.86 + k * 0.035), 0.07)
