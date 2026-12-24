@@ -109,6 +109,12 @@ della stazione), ti ci sdrai (finale). Nessun altro: niente sedia in infermeria.
 35. **La riga alta:** sopra la riga lasciata dalle mani dei bambini ce n'è un'altra, a due metri e trenta, solo dove è asciutto. Non è lei. Una dei bambini è cresciuta. Nel
     capitolo 1 quattro segni e basta (riga, tacche in infermeria, corda rossa nella torre, un disegno bianco): non si vede mai. È il gancio del capitolo 2.
 36. **La flotta:** i fogli bianchi per terra nella sala sono barchette di carta con la prua al mare; una è arancione e va dalla parte opposta. Al blackout galleggiano.
+37. **I pesci rossi** (`reparti/jilly_corpo.md`, 4): nella sua campana accesa nuotano piano dei lembi arancioni. Sono pezzi della tua giacca, con la cucitura e mezzo
+    bottone: uno per ogni volta che ti ha preso, **più uno** che c'era già la prima volta: un bracciolo da bambino, intero, annodato con cura. Compaiono solo di spalle; nessuna
+    scritta, nessun conto, nessuna spiegazione.
+38. **Le sei leggi del suo corpo** (`reparti/jilly_corpo.md`, 2): la luce viene solo da dentro, mai una lampada davanti a lei; la pupilla è il punto più nero dell'immagine; il
+    battito viaggia dalla campana all'occhio in mezzo secondo; quando fa la statua è ferma davvero, zero; il petto è liscio, senza dettagli e senza luce, dietro i nastri o gli
+    avambracci; dentro di lei c'è luce, non sangue. La bocca si apre poche volte: per tutte le altre ore ci sono i denti che premono sotto il vinile.
 
 ## Chi monta le scene di più squadre
 | Scena | La monta | Consegnano i pezzi |

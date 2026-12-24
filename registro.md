@@ -1039,3 +1039,7 @@ Alla ripartenza, nell'ordine:
   Unite: Lei, mani (Corpo), LinguaAcqua, racconto A, fiume A, regista B+C, jilly-mente Ti cerca. Testa 95e233b1. check_scripts e i test delle API verdi su cc634f20 (13 test).
   Errore mio: avevo unito la tappa B di jilly-mente senza check_scripts, ti_cerca.gd non compilava; corretto in cc634f20 dopo un quarto d'ora. Da ora: prova locale dopo ogni gruppo di unioni.
   Interni: corridoio rifatto, è il metro della qualità; mandato all'autore alle 21:06.
+- 24 Dec 21:14 UTC: arrivato jilly_corpo.md col pacchetto pronto (labs/visione/jilly_corpo: medusa.glb 15,1 MB, sette shader, strumenti): approvato; motivi 37 (i pesci rossi: pezzi della giacca nella
+  campana, uno per presa più un bracciolo) e 38 (sei leggi del corpo). Tutti e 28 i direttori hanno finito. FiumeAcqua.Corpo rinominato Massa (scontro col Corpo delle mani). Testa e84a8b2b.
+  Anteprime viste: mare fuori dal tunnel (splendido, via la trama a puntini), gradi delle zone (pixel morti a zero). test_ti_cerca ha 2 controlli rossi (è lavoro in corso di jilly-mente).
+  Promemoria a me alle 21:46 e 22:31 UTC per i due treni. Restano aperte per l'utente solo: prova con persone nuove, testo per Steam, voce dello spot.
