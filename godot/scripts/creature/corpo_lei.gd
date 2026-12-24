@@ -1,9 +1,9 @@
-class_name CorpoVivo
+class_name CorpoLei
 extends Node
 ## Il corpo vivo di lei: muove gli «instance uniform» di medusa_vivo.gdshaderinc (cuore, crepe, luce di dentro, capillari,
 ## denti che premono, pupilla) su tutte le mesh di un modello. I materiali restano uguali per tutti i corpi: niente copie, niente
 ## pipeline nuove. Lo crea da sé MedusaStatue quando la pelle è quella viva; si prende con [method di].
-##   var c := CorpoVivo.di(medusa)
+##   var c := CorpoLei.di(medusa)
 ##   c.stato(&"tenera", 1.5)        # uno di STATI, in tanti secondi
 ##   c.mette(&"crepe", 0.9, 0.4)    # un valore solo, sopra lo stato (torna con c.lascia(&"crepe"))
 ##   c.pupilla_a(0.5, 0.1)          # la pupilla di forza (poi c.lascia(&"pupilla"))
@@ -30,6 +30,23 @@ var galleggia := 0.0
 ## I capelli che arrivano dopo (m, nello spazio del modello): li scrive il movimento secondario.
 var trascina := Vector3.ZERO
 
+## Quello che chiede il viso (VoltoLei): si somma allo stato.
+var volto := {&"pupilla": 1.0, &"vene": 0.0, &"sorriso": 0.0}
+## Quello che muovono i gesti (medusa_gesti.res): la palpebra (0 aperta, 1 chiusa) e l'occhio a mezzaluna.
+var palpebra_clip := 0.0:
+	set(v):
+		if v != palpebra_clip and is_instance_valid(_medusa):
+			_medusa._imposta_chiusura(v)
+			_medusa._occhio_dritto(1.0 if v > 0.001 else 0.0, 0.08)
+		palpebra_clip = v
+var sorriso_clip := 0.0
+var _medusa: MedusaStatue
+## Lo stato segue l'umore della sua mente (Lei). La furia no: la chiede chi la fa attaccare (attacca, il tunnel).
+var segue_umore := true
+
+const DI_UMORE := {CervelloLei.Umore.BAMBOLA: &"bambola", CervelloLei.Umore.CURIOSA: &"curiosa", CervelloLei.Umore.COMPAGNA: &"tenera",
+	CervelloLei.Umore.SOLA: &"tenera", CervelloLei.Umore.DELUSA: &"affamata", CervelloLei.Umore.CACCIATRICE: &"affamata"}
+
 var _mesh: Array[GeometryInstance3D] = []
 var _ora := {}
 var _da := {}
@@ -41,27 +58,34 @@ var _hippus := 0.0
 var _scritti := {}
 
 
-static func di(chi: Node) -> CorpoVivo:
-	return chi.find_child("CorpoVivo", true, false) as CorpoVivo if chi else null
+static func di(chi: Node) -> CorpoLei:
+	return chi.find_child("CorpoLei", true, false) as CorpoLei if chi else null
 
 
 ## Lo mette sul modello [param istanza] se ha la pelle viva (se no null).
-static func su(istanza: Node3D) -> CorpoVivo:
-	var gia := istanza.get_node_or_null(^"CorpoVivo") as CorpoVivo
+static func su(istanza: Node3D) -> CorpoLei:
+	var gia := istanza.get_node_or_null(^"CorpoLei") as CorpoLei
 	if gia:
 		return gia
 	var corpo := istanza.find_child("Medusa", true, false) as MeshInstance3D
 	var m := corpo.get_active_material(0) as ShaderMaterial if corpo and corpo.mesh else null
 	if m == null or m.shader == null or not m.shader.resource_path.ends_with(SHADER_PELLE):
 		return null
-	var c := CorpoVivo.new()
-	c.name = "CorpoVivo"
+	var c := CorpoLei.new()
+	c.name = "CorpoLei"
 	for mi in istanza.find_children("*", "MeshInstance3D", true, false):
 		c._mesh.append(mi)
-	c._ora = (STATI[&"curiosa"] as Dictionary).duplicate()
+	c.nome_stato = DI_UMORE.get(Lei.umore, &"curiosa")
+	c._ora = (STATI[c.nome_stato] as Dictionary).duplicate()
 	istanza.add_child(c)
-	c.owner = null
+	c._medusa = istanza.get_parent() as MedusaStatue
 	return c
+
+
+func _ready() -> void:
+	Lei.umore_cambiato.connect(func(u: CervelloLei.Umore) -> void:
+		if segue_umore and nome_stato != &"furiosa":
+			stato(DI_UMORE.get(u, &"curiosa"), 1.5))
 
 
 func stato(nome: StringName, secondi := 1.0) -> void:
@@ -106,18 +130,20 @@ func _process(delta: float) -> void:
 	_hippus += delta
 	var viva := clampf(float(_ora[&"cuore"]), 0.0, 1.0)
 	var luce := clampf(maxf(abbaglio, Nave.lampo_adesso * 0.8), 0.0, 1.0) * viva
-	var meta := float(_ora[&"pupilla"]) * lerpf(1.0, 0.52, luce) + 0.030 * viva * sin(_hippus * 2.3) * sin(_hippus * 0.71)
+	var meta := float(_ora[&"pupilla"]) * float(volto.pupilla) * lerpf(1.0, 0.52, luce) + 0.030 * viva * sin(_hippus * 2.3) * sin(_hippus * 0.71)
 	_pupilla = lerpf(_pupilla, meta, 1.0 - exp(-delta * (STRINGE if meta < _pupilla else RIAPRE))) if not _sopra.has(&"pupilla") else meta
 	_metti(&"fase", LuceDiLei.fase())
 	_metti(&"bpm", LuceDiLei.battiti)
 	_metti(&"pupilla", _pupilla)
 	_metti(&"galleggia", galleggia)
+	_metti(&"sorriso", maxf(volto.sorriso, sorriso_clip))
+	_metti(&"vene", maxf(_ora[&"vene"], volto.vene))
 	if _scritti.get(&"trascina") != trascina:
 		_scritti[&"trascina"] = trascina
 		for m in _mesh:
 			m.set_instance_shader_parameter(&"trascina", trascina)
 	for k in _ora:
-		if k != &"pupilla":
+		if k != &"pupilla" and k != &"vene":
 			_metti(k, float(_ora[k]) * (LuceDiLei.fiato if k == &"cuore" else 1.0))
 
 
