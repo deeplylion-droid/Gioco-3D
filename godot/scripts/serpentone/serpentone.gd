@@ -552,6 +552,8 @@ func _lei_luci() -> void:
 	luce.shadow_normal_bias = 0.8
 	luce.shadow_caster_mask = 0xFFFFF & ~STRATO_LEI & ~2
 	luce.light_specular = 0.35
+	# (nasce a una spanna dalla sua fronte: le bruciava il ciuffo di rosso. Illumina il tubo e te, non lei)
+	luce.light_cull_mask = 0xFFFFF & ~STRATO_LEI  # strati: fuori scena
 	luce.light_volumetric_fog_energy = 0.7
 	luce.set_meta(&"risveglio_ignora", true)
 	luce.visible = false
@@ -573,6 +575,7 @@ func _lei_luci() -> void:
 	viso.light_color = Color(1.0, 0.62, 0.78)
 	viso.light_energy = 0.0
 	viso.omni_range = 2.6
+	viso.light_specular = 0.25
 	viso.light_cull_mask = STRATO_LEI  # strati: fuori scena
 	viso.light_volumetric_fog_energy = 0.0
 	viso.set_meta(&"risveglio_ignora", true)
