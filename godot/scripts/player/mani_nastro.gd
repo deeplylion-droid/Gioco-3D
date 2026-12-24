@@ -4,13 +4,13 @@ extends MeshInstance3D
 ## Si ricostruisce ogni fotogramma (28 anelli da 8 lati): si usa solo nelle scene, poi si toglie da solo.
 ## [member giri]: quanti giri restano attorno al polso (3 = stretto, 0 = libero). [member coda]: dove va a finire, nel mondo.
 
-const LATI := 8
-const ANELLI := 60
+const LATI := 10
+const ANELLI := 96
 
 var corpo: Corpo
 var giri := 3.0
 var coda := Vector3.ZERO
-var raggio := 0.0068
+var raggio := 0.0056
 ## 0-1: quanto la coda è già scivolata via (1 = sparita).
 var via := 0.0
 var forza := 0.6
@@ -98,7 +98,7 @@ func _disegna() -> void:
 		su = t.cross(x).normalized()
 		var k := float(i - da) / (n - 1 - da)
 		# la punta è un filo, poi si ingrossa verso di lei
-		var r := raggio * smoothstep(0.0, 0.10, k + 0.006) * (0.8 + 0.9 * k)
+		var r := raggio * smoothstep(0.0, 0.22, k + 0.01) * (0.72 + 1.5 * k * k) * (1.0 + 0.16 * sin(k * 38.0 - _t * 7.0))
 		var anello := PackedVector3Array()
 		var norm := PackedVector3Array()
 		for j in LATI + 1:

@@ -204,7 +204,7 @@ func comincia() -> void:
 	_luce.light_energy = 0.0
 	_luce.shadow_enabled = false
 	add_child(_luce)
-	_luce.position = _punto + Vector3(0.0, -0.05, -0.16)
+	_luce.position = _punto + Vector3(-0.06, -0.16, -0.07)
 	_vetro.visible = true
 	toccata.emit()
 
@@ -248,7 +248,7 @@ func _scena(dt: float, p: Player) -> void:
 	var f := smoothstep(0.4, 1.6, t)
 	if not _lascia:
 		_mat.set_shader_parameter(&"preme", f)
-		_mat.set_shader_parameter(&"alone", 0.17 * f + 0.05 * smoothstep(2.0, 9.0, t))
+		_mat.set_shader_parameter(&"alone", 0.105 * f + 0.05 * smoothstep(2.0, 9.0, t))
 		_mat.set_shader_parameter(&"appanna", f * (0.85 + 0.15 * _corpo.fiato()))
 		if t > 0.6 and t < 1.6:
 			_scrivi_mani()
@@ -259,7 +259,7 @@ func _scena(dt: float, p: Player) -> void:
 	if _ora("secondo", 2.1) or _ora("terzo", 3.5) or _ora("quarto", 5.2):
 		_corpo.segno_batti()
 	var acceso := smoothstep(1.25, 2.0, t) * (0.0 if _lascia else 1.0)
-	_luce.light_energy = move_toward(_luce.light_energy, 0.85 * acceso * (0.88 + 0.12 * sin(t * 5.6)), dt * 1.6)
+	_luce.light_energy = move_toward(_luce.light_energy, 0.34 * acceso * (0.88 + 0.12 * sin(t * 5.6)), dt * 1.6)
 	# toc: un dito alla volta sul tuo, come si insegna a contare
 	for q in TOC:
 		var dito: int = TOC[q]
@@ -267,6 +267,15 @@ func _scena(dt: float, p: Player) -> void:
 			_suona(&"toc_vetro", _punto_dito(dito), -4.0, 1.0 + 0.06 * (dito - 2))
 			_corpo.segno_lampo(1.2, 0.35)
 	if _dita:
+		# adesso la vedi: si apre, viene dritta sulla tua, e le dita si stendono una dopo l'altra
+		if not _lascia:
+			_dita.peso = smoothstep(0.9, 2.3, t)
+			_dita.disteso[0] = smoothstep(1.6, 2.4, t)
+			for f2 in 4:
+				_dita.disteso[f2 + 1] = maxf(smoothstep(1.5, 2.4, t) * 0.55, smoothstep(2.55 + 0.45 * f2, 2.80 + 0.45 * f2, t))
+		_dita.normale = global_basis.z.normalized()
+		_dita.su = (global_basis * _su).normalized()
+		_dita.centro = global_transform * (_punto + _su * 0.045 + Vector3(0.0, 0.0, -0.032))
 		for q in TOC:
 			var dito: int = TOC[q]
 			var x: float = t - float(q)
@@ -312,6 +321,8 @@ func _finisci() -> void:
 	_mat.set_shader_parameter(&"impronta_sua", 1.0)
 	if _dita:
 		_dita.gradi.clear()
+		var dd := _dita
+		dd.create_tween().tween_property(dd, ^"peso", 0.0, 1.2)
 	if _luce:
 		_luce.queue_free()
 		_luce = null
@@ -330,9 +341,8 @@ func _punto_dito(k: int) -> Vector3:
 
 
 func _suona(nome: StringName, dove: Vector3, volume := 0.0, tono := 1.0) -> void:
-	var a := get_node_or_null(^"/root/Audio")
-	if a and a.has_method(&"suona"):
-		a.call(&"suona", nome, global_transform * dove, volume, tono)
+	if _corpo:
+		_corpo.suona(nome, global_transform * dove, volume, tono)
 
 
 ## Le due mani come capsule sul vetro: 15 falangi e 3 fasce di palmo.

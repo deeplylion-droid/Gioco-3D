@@ -60,8 +60,8 @@ func _process(dt: float) -> void:
 	if _ora("molla", 0.95):
 		sin.posa(&"difesa")
 	if _ora("cade", 1.22):
-		# lasciata andare, la mano ricade sulle piastrelle, piano
-		sin.vai(func() -> Transform3D: return _base * Transform3D(Corpo.base_mano(Vector3(0.30, -0.10, -1.0), Vector3(-0.15, 1.0, 0.1)), Vector3(-0.10, 0.045, -0.30)), &"riposo", 0.55, false, Vector3.ZERO)
+		# lasciata andare, la mano ricade davanti alla faccia, e piano si chiude
+		sin.vai(Transform3D(Corpo.base_mano(Vector3(0.66, 0.10, -0.74), Vector3(0.05, 0.80, 0.60)), Vector3(-0.165, -0.150, -0.345)), &"riposo", 0.55, true, Vector3(0.0, -0.015, 0.0))
 		corpo.segno_vai(0.30, 1.2)
 	if _ora("chiude", 1.85):
 		sin.posa(&"pugno")
@@ -180,7 +180,7 @@ func _inizio() -> void:
 	corpo.mano(Corpo.DESTRA).a_casa_subito()
 	corpo.segno_vai(0.85, 0.02)
 	_nastro = NastroPolso.crea(corpo)
-	_nastro.coda = _base * Vector3(-1.25, 0.02, -1.9)
+	_nastro.coda = _base * Vector3(-1.15, 0.0, 0.15)
 
 
 static func sin_lento(_c: Corpo) -> float:

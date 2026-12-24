@@ -141,9 +141,8 @@ func _posa(durata: float) -> void:
 
 func _suono(dopo: float) -> void:
 	await get_tree().create_timer(dopo, false).timeout
-	var a := get_node_or_null(^"/root/Audio")
-	if _attaccata and a:
-		a.call(&"suona_limitato", "palmo", 0.5, &"palmo_muro", _punto, -14.0 + 5.0 * corpo.bagnato, 1.0 - 0.12 * corpo.bagnato)
+	if _attaccata:
+		corpo.suona(&"palmo_muro", _punto, -14.0 + 5.0 * corpo.bagnato, 1.0 - 0.12 * corpo.bagnato)
 
 
 func _stacca(durata: float) -> void:

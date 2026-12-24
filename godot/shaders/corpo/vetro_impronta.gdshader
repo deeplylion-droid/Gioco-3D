@@ -52,10 +52,10 @@ void fragment() {
 	float orlo = smoothstep(0.0035, 0.0, abs(dm)) * impronta * (0.5 + n);
 	// la sua: grande, unta, opaca, dall'altra parte
 	float suo = smoothstep(0.004, -0.012, ds) * impronta_sua * (0.35 + 0.65 * n) * 0.5 + smoothstep(0.007, 0.0, abs(ds)) * impronta_sua * 0.35;
-	float a = clamp(fog * 0.62 + orlo * 0.5 + suo * (1.0 - tocco * preme), 0.0, 0.85);
-	ALBEDO = mix(vec3(0.62, 0.68, 0.72), vec3(0.42, 0.34, 0.44), clamp(suo, 0.0, 1.0));
+	float a = clamp(fog * 0.34 + orlo * 0.5 + suo * (1.0 - tocco * preme), 0.0, 0.85);
+	ALBEDO = mix(vec3(0.42, 0.47, 0.50), vec3(0.42, 0.34, 0.44), clamp(suo, 0.0, 1.0));
 	ALPHA = a;
 	ROUGHNESS = mix(0.55, 0.12, clamp(orlo, 0.0, 1.0));
 	SPECULAR = 0.4;
-	BACKLIGHT = vec3(0.45, 0.30, 0.38);
+	BACKLIGHT = vec3(0.10, 0.07, 0.09);
 }

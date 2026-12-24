@@ -349,6 +349,17 @@ func _process(dt: float) -> void:
 		m.set_shader_parameter(&"bagnato", bagnato)
 
 
+## Un suono del catalogo, se c'è già (quelli delle mani li aggiunge la squadra audio: elenco in consegne/mani.md).
+func suona(nome: StringName, dove: Variant = null, volume := 0.0, tono := 1.0) -> void:
+	var a := get_node_or_null(^"/root/Audio")
+	if a and _suoni().has(nome):
+		a.call(&"suona", nome, dove, volume, tono)
+
+
+static func _suoni() -> Dictionary:
+	return (load("res://addons/audio/catalogo.gd") as Script).get_script_constant_map().get("SUONI", {})
+
+
 func fiato() -> float:
 	return sin(_fiato * TAU)
 
