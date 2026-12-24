@@ -10,6 +10,12 @@
 | Clip `tunnel/nuota`, `in_mezzo`, `in_mezzo_apre`, `commiato`, `saluta_loro` | `tools/blender/medusa_tunnel.py` → `medusa_tunnel.res` | |
 | F9: «L'abisso» e «Il portello»; checkpoint nuovi a s 400 (ordine 625) e s 535 (635) | `menu_prova.gd`, `assets/prova/` | `checkpoint_nuovi = []` |
 
+## Nella 0.7.0 e nella 0.8.0
+- **Accesi:** le vetrate e il mare, l'abisso, il portello coi tre giri, il commiato, lo specchio; poi `FinaleCulla.parti()` (racconto).
+- **Pronti ma spenti (0.8.0):** `SceneTunnel.entrata_di_vetro` (visto negli scatti, test verde), `MareEntra.ancora_c_e` e `MareEntra.mare_entra` (scritti, mai visti né provati).
+- La stanza che avevo fatto io resta dietro `PartituraFinale.stanza_mia` (scartata: la fa racconto). Le mani al volantino sono ancora un segnaposto.
+- `test_finale_tunnel` e `test_finale_gioco` provano il finale del 15 novembre (`finale_050 = true`); quello nuovo sta in `test_finale_partitura` e `test_finale_culla`.
+
 ## Firme per le altre squadre
 - `OcchioMare.nuovo(46.0, 23.0)`, `.metti(centro, verso)`, `.apri(quanto, s)`, `.guarda(punto, s)`, `.stringi(pupilla, s)`, `.chiudi(s)`, `await .lampo(0.5)`, `.nel_mare`.
 - `PartituraFinale.sostituisci(&"riga", Callable)`, segnale `riga(nome, secondi)`, gruppo `partitura_finale`, `luogo(di lato, dal portello, alto)`.
