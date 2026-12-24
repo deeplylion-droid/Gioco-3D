@@ -41,6 +41,7 @@ const OBLO := Vector2(0.95, 4.62)
 ## Quando la faccia tocca il vetro nello schianto (s).
 const SCHIANTO_CONTRO := 0.35
 const ROSA := Color(1.0, 0.35, 0.6)
+const LUCE := 6.0
 ## Le animazioni della carica (2 s: si tira indietro a bocca spalancata e resta ferma col tremito) e dello scatto
 ## (0,8 s, in avanti con la testa) di mascotte (medusa_inseguimento.res, lavoro/acqua-di-lei).
 const CARICA := "carica"
@@ -67,6 +68,7 @@ var lei: MedusaAffacciata
 var stato := Stato.VIA
 var morbidezza: MorbidezzaLei
 var _ap: AnimationPlayer
+var _luce: OmniLight3D
 var _viso: WaterHitbox
 var _getto := 0.0
 var _t := 0.0
@@ -98,7 +100,7 @@ func _ready() -> void:
 	add_child(lei)
 	var luce := OmniLight3D.new()
 	luce.light_color = ROSA
-	luce.light_energy = 6.0
+	luce.light_energy = LUCE
 	luce.omni_range = 9.0
 	luce.light_volumetric_fog_energy = 3.0
 	luce.shadow_enabled = true
@@ -107,6 +109,7 @@ func _ready() -> void:
 	# (la sua luce rosa fa l'alone nella nebbia viola del tunnel prima delle lampade)
 	luce.add_to_group(NebbiaViola.GRUPPO_ALONE)
 	lei.add_child(luce)
+	_luce = luce
 	# il viso: lì il getto la fa ritrarre (segue l'occhio a ogni fotogramma)
 	_viso = WaterHitbox.new()
 	_viso.name = "Viso"
@@ -327,6 +330,16 @@ func clip(nome: StringName, sfuma := 0.3) -> void:
 		_anima("insegue_aperta", sfuma)
 
 
+## Quanto è accesa la sua luce (1: com'è sempre).
+func quanta_luce(quanta: float, secondi := 0.0) -> void:
+	if _luce == null:
+		return
+	if secondi <= 0.0:
+		_luce.light_energy = LUCE * quanta
+	else:
+		create_tween().tween_property(_luce, "light_energy", LUCE * quanta, secondi)
+
+
 func ha_clip(nome: StringName) -> bool:
 	return _ap != null and _ap.has_animation(StringName("tunnel/" + nome))
 
@@ -414,6 +427,7 @@ func via() -> void:
 		lei.remove_meta(CANTO_DIETRO)
 	_canta(true)
 	stato = Stato.VIA
+	quanta_luce(1.0)
 	lei.guarda(Vector3.INF)
 	lei.visible = false
 	_in_scena(false)

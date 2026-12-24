@@ -2310,6 +2310,9 @@ enum Lei { VIA, SALE, INSEGUE, RESPINTA, PRESA, CARICA, SCATTO }
 @export var checkpoint_s := PackedFloat32Array([6.0, 160.0, 300.0, 445.0])
 ## Il primo ordine dei checkpoint del tunnel (dopo quelli dell'inseguimento, che partono da 400).
 @export var ordine_base := 600
+## I checkpoint aggiunti dalla build di stupore, fra quelli di prima (i salvataggi vecchi restano buoni): [s, ordine]. 400: prima
+## dell'occhio dell'abisso; 535: davanti alla scala del portello.
+@export var checkpoint_nuovi: Array = [[400.0, 625], [535.0, 635]]
 ## Appena parte (riemersa dalla presa, a pochi metri dalla porta), se il giocatore è più vicino di
 ## [member distanza_min] lei resta lì a mordere per questi secondi: il tempo di voltarsi e correre.
 @export var vantaggio := 2.5
@@ -2412,11 +2415,16 @@ func _lei_crea() -> void:
 ## I checkpoint del tunnel, lungo la strada ([member checkpoint_s]): un'area da banchina a banchina, la ripartenza
 ## sulla banchina sinistra (dove si arriva) girata verso l'approdo.
 func _checkpoint() -> void:
-	var i := 0
-	for s in checkpoint_s:
+	var tutti: Array = []
+	for i in checkpoint_s.size():
+		tutti.append([checkpoint_s[i], ordine_base + i * Checkpoint.PASSO])
+	tutti.append_array(checkpoint_nuovi)
+	tutti.sort_custom(func(a, b): return a[1] < b[1])
+	for q in tutti:
+		var s: float = q[0]
 		var a := Checkpoint.new()
 		a.name = "Checkpoint_%d" % int(s)
-		a.order = ordine_base + i * Checkpoint.PASSO
+		a.order = q[1]
 		var forma := CollisionShape3D.new()
 		var box := BoxShape3D.new()
 		box.size = Vector3(muro * 2.0, 2.4, 2.0)
@@ -2432,7 +2440,6 @@ func _checkpoint() -> void:
 				_al(p, destra(s), Vector2(-(canale + banchina * 0.5), piano)))
 		a.spawn_point = rip
 		checkpoint.append(a)
-		i += 1
 
 
 func _bersaglio() -> Node3D:
@@ -2760,6 +2767,8 @@ func riparti_da(s: float) -> void:
 	if s < 20.0:
 		lei_stato = Lei.VIA
 		lei_tunnel.via()
+		if scene and scene.aspetta_il_vetro():
+			return                 # (non l'ha ancora vista fuori dal vetro: la prima volta è lì, anche da F9 o da Continua)
 		get_tree().create_timer(2.0, false).timeout.connect(riemergi)
 	else:
 		insegui_da(s - distanza_max)

@@ -25,6 +25,8 @@ const PARTENZE := [
 	{"id": "torre", "nome": "Torre degli scivoli", "nota": "oltre il portone"},
 	{"id": "inseguimento", "nome": "Inseguimento", "nota": "le condotte, dal fondo della torre"},
 	{"id": "tunnel", "nome": "Tunnel sottomarino", "nota": "dopo SB1, all'ingresso del tunnel"},
+	{"id": "abisso", "nome": "L'abisso", "nota": "il tunnel di vetro, prima della galleria bassa"},
+	{"id": "portello", "nome": "Il portello", "nota": "l'ultimo tratto del tunnel, poi il finale"},
 ]
 
 ## Si sceglie una partenza (l'id). Il titolo fa partire "inizio" con la sua nuova partita.

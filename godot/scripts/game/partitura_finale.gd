@@ -197,6 +197,7 @@ func _riga_commiato(_dura: float) -> void:
 		var tw := create_tween()
 		tw.tween_property(lt._ap, "speed_scale", 0.35, 1.4)
 	suona(&"finale_commiato", oblo)
+	_giu_la_lancia()
 	await _aspetta(1.4)
 	if not _ancora() or not is_instance_valid(lt.lei):
 		return
@@ -254,6 +255,8 @@ func _riga_specchio(dura: float) -> void:
 		(s["vetro"] as Node3D).visible = false
 
 
+## L'oblò è una lente spessa: da questa parte fa da specchio bombato, e in venti centimetri ci sta tutta la stanza.
+## La camera sta nel vetro e guarda verso di te; lo shader rivolta l'immagine e la curva.
 func _specchia() -> void:
 	var s: Dictionary = _nodi.get("specchio", {})
 	if s.is_empty() or not (s["vetro"] as Node3D).visible:
@@ -261,17 +264,7 @@ func _specchia() -> void:
 	var cam := get_viewport().get_camera_3d()
 	if cam == null:
 		return
-	var n := (luogo(0, 1) - luogo(0, 0)).normalized()
-	var p := (s["vetro"] as Node3D).global_position
-	var c := cam.global_transform
-	var o := c.origin - n * 2.0 * (c.origin - p).dot(n)
-	var gira := func(v: Vector3) -> Vector3: return v - n * 2.0 * v.dot(n)
-	# (la base riflessa ha la mano sbagliata: si volta la x, e lo shader rivolta l'immagine)
-	var b := Basis(-(gira.call(c.basis.x) as Vector3), gira.call(c.basis.y), gira.call(c.basis.z))
 	var cs := s["cam"] as Camera3D
-	cs.global_transform = Transform3D(b, o)
-	cs.fov = cam.fov
-	cs.near = maxf(0.05, (p - o).length() * 0.8)
 	cs.environment = cam.environment
 	cs.attributes = cam.attributes
 
@@ -283,12 +276,7 @@ func _riga_sguardo(dura: float) -> void:
 		return
 	sala._guarda_oblo = false
 	_guarda_tu = true
-	_vm = _pl.get_node_or_null(^"Head/Camera3D/ViewModel") as Node3D
-	if _vm:
-		var su := _vm.position
-		var tv := create_tween()
-		tv.tween_property(_vm, "position", su + Vector3.DOWN * 0.5, 1.2)
-		tv.tween_callback(func() -> void: _vm.visible = false)
+	_giu_la_lancia()
 	await _aspetta(dura - 1.5)
 	if not _ancora() or not is_instance_valid(_pl):
 		return
@@ -303,6 +291,18 @@ func _riga_sguardo(dura: float) -> void:
 	var tw := create_tween()
 	tw.tween_method(func(k: float) -> void: _pl.set_look(y0 + d * k, lerpf(p0, pitch1, k)), 0.0, 1.0, clampf(absf(d) / PI * 1.45, 0.3, 1.45)) \
 			.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+
+
+## La lancia scende fuori dalla vista: da qui in poi le mani servono ad altro.
+func _giu_la_lancia() -> void:
+	if _vm or _pl == null:
+		return
+	_vm = _pl.get_node_or_null(^"Head/Camera3D/ViewModel") as Node3D
+	if _vm == null:
+		return
+	var tv := create_tween()
+	tv.tween_property(_vm, "position", _vm.position + Vector3.DOWN * 0.5, 1.4).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	tv.tween_callback(func() -> void: _vm.visible = false)
 
 
 func _riga_lanterna(_dura: float) -> void:
@@ -455,6 +455,14 @@ func _riga_ombra(dura: float) -> void:
 	tw.tween_property(luce, "light_energy", float(o["energia"]), 0.9).set_trans(Tween.TRANS_SINE)
 	if _lampada:
 		tw.tween_property(_lampada, "light_energy", float(_nodi["lanterna"]["energia"]) * 0.10, 0.9)
+	# (gli occhi vanno dove guardano loro: su, sul muro)
+	var cam := _camera()
+	var da := cam.global_transform.basis.orthonormalized()
+	var su := Basis.looking_at(luogo(0.0, sala.stanza_fondo, 1.55) - cam.global_position, Vector3.UP)
+	var f0 := cam.fov
+	tw.tween_method(func(k: float) -> void:
+		cam.global_basis = da.slerp(su, k)
+		cam.fov = lerpf(f0, 56.0, k), 0.0, 1.0, 1.9).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 	tw.tween_method(_apri_ombra, 0.0, 1.0, dura - 0.5).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 
 
@@ -480,6 +488,7 @@ func _riga_nota(_dura: float) -> void:
 
 func _fine() -> void:
 	in_corso = false
+	_vm = null
 	_guarda_tu = false
 	set_process(false)
 	set_process_unhandled_input(false)
@@ -607,15 +616,16 @@ func _fai_lanterna() -> Dictionary:
 	var l := OmniLight3D.new()
 	l.light_color = Color(1.0, 0.74, 0.45)
 	l.omni_range = 7.5
-	l.omni_attenuation = 1.1
+	l.omni_attenuation = 1.5
 	l.shadow_enabled = true
 	l.shadow_bias = 0.03
 	l.light_size = 0.03
 	l.position.y = -0.77
 	l.set_meta(&"risveglio_ignora", true)
+	l.set_meta("grafica_priorita_ombra", 0)
 	n.add_child(l)
 	Nave.appendi(n, perno, 0.8)
-	return {"nodo": n, "luce": l, "vetro": vetro, "energia": 2.6}
+	return {"nodo": n, "luce": l, "vetro": vetro, "energia": 1.7}
 
 
 ## L'acqua sui muri e i disegni di cera bianca: centinaia, dal pavimento a un metro e trenta.
@@ -668,17 +678,17 @@ func _fai_muri() -> Node3D:
 			while lungo < largo - 0.1:
 				var k := caso.randi() % testi.size()
 				var tx := testi[k]
-				var hh := caso.randf_range(0.15, 0.30)
+				var hh := caso.randf_range(0.17, 0.46)
 				var ll := hh * float(tx.get_width()) / float(tx.get_height())
 				if lungo + ll > largo:
 					break
 				if not per_disegno.has(k):
 					per_disegno[k] = []
-				var p := a + x * (lungo + ll * 0.5) + Vector3.UP * (alto + caso.randf_range(-0.05, 0.05)) + dentro * (0.011 + 0.0006 * float(k))
-				var giro := caso.randfn(0.0, 0.10)
+				var p := a + x * (lungo + ll * 0.5) + Vector3.UP * (alto + caso.randf_range(-0.12, 0.12)) + dentro * (0.011 + 0.0006 * float(k))
+				var giro := caso.randfn(0.0, 0.16)
 				per_disegno[k].append(Transform3D(base * Basis(Vector3.BACK, giro) * Basis.from_scale(Vector3(ll, hh, 1.0)), p))
 				lungo += ll * caso.randf_range(0.80, 1.05)
-			alto += 0.21
+			alto += 0.25
 	for k in per_disegno:
 		var m := ShaderMaterial.new()
 		m.shader = load("res://shaders/finale/pastello_bianco.gdshader")
@@ -712,7 +722,7 @@ func quanti_disegni() -> int:
 func _fai_specchio() -> Dictionary:
 	var v := SubViewport.new()
 	v.name = "Specchio"
-	v.size = Vector2i(384, 216)
+	v.size = Vector2i(512, 512)
 	v.world_3d = get_viewport().find_world_3d()
 	v.positional_shadow_atlas_size = 0
 	v.render_target_update_mode = SubViewport.UPDATE_DISABLED
@@ -720,6 +730,9 @@ func _fai_specchio() -> Dictionary:
 	var cam := Camera3D.new()
 	v.add_child(cam)
 	cam.current = true
+	cam.fov = 47.0
+	cam.near = 0.3
+	cam.cull_mask &= ~2                  # (senza la lancia in mano)
 	var mi := MeshInstance3D.new()
 	mi.name = "VetroSpecchio"
 	var qm := QuadMesh.new()
@@ -735,16 +748,17 @@ func _fai_specchio() -> Dictionary:
 	var dentro := (luogo(0, 1) - luogo(0, 0)).normalized()
 	# (sul vetro dell'oblò, dalla parte della stanza, dentro la cornice)
 	mi.global_transform = Transform3D(Basis(Vector3.UP.cross(dentro), Vector3.UP, dentro), sala._oblo_chiuso() + dentro * 0.004)
+	cam.look_at_from_position(sala._oblo_chiuso() + dentro * 0.05, luogo(0.0, 5.2, 0.86))
 	# un filo di luce dietro di loro, che nella stanza non si vede: nello specchio sono sagome
 	var f := SpotLight3D.new()
 	f.light_color = Color(0.45, 0.62, 0.75)
-	f.light_energy = 1.1
+	f.light_energy = 5.0
 	f.spot_range = 6.0
-	f.spot_angle = 42.0
+	f.spot_angle = 62.0
 	f.shadow_enabled = false
 	f.visible = false
 	add_child(f)
-	f.look_at_from_position(luogo(0.0, sala.stanza_fondo - 0.2, 2.5), luogo(0.0, 4.4, 0.6))
+	f.look_at_from_position(luogo(0.0, 7.0, 2.6), luogo(0.0, sala.stanza_fondo, 0.7))
 	return {"vista": v, "cam": cam, "vetro": mi, "mat": m, "filo": f}
 
 
@@ -763,7 +777,7 @@ func _fai_ombra() -> Dictionary:
 	var luce := SpotLight3D.new()
 	luce.light_color = Color(1.0, 0.24, 0.46)
 	luce.spot_range = 14.0
-	luce.spot_angle = 38.0
+	luce.spot_angle = 44.0
 	luce.spot_angle_attenuation = 0.35
 	luce.spot_attenuation = 0.35
 	luce.shadow_enabled = true
@@ -771,8 +785,9 @@ func _fai_ombra() -> Dictionary:
 	luce.shadow_blur = 0.6
 	luce.shadow_caster_mask = 1 << 18
 	luce.set_meta(&"risveglio_ignora", true)
+	luce.set_meta("grafica_priorita_ombra", 0)     # (senza la sua ombra questa luce non serve a niente)
 	n.add_child(luce)
-	luce.look_at_from_position(luogo(OMBRA_LUCE.x, OMBRA_LUCE.y, OMBRA_LUCE.z), luogo(0.0, sala.stanza_fondo, 1.45))
+	luce.look_at_from_position(luogo(OMBRA_LUCE.x, OMBRA_LUCE.y, OMBRA_LUCE.z), luogo(0.0, sala.stanza_fondo, 1.75))
 	_burattino = MeshInstance3D.new()
 	_burattino.name = "Burattino"
 	(_burattino as MeshInstance3D).mesh = ArrayMesh.new()
@@ -783,8 +798,9 @@ func _fai_ombra() -> Dictionary:
 	m.cull_mode = BaseMaterial3D.CULL_DISABLED
 	(_burattino as MeshInstance3D).material_override = m
 	n.add_child(_burattino)
+	_burattino.global_position = _sul_velo(0.0, 1.4)
 	_apri_ombra(0.0)
-	return {"nodo": n, "luce": luce, "energia": 9.0}
+	return {"nodo": n, "luce": luce, "energia": 4.2}
 
 
 ## Un punto del muro in fondo (di lato, alto) riportato sul piano dei burattini, a un metro dalla luce.
@@ -802,7 +818,7 @@ func _apri_ombra(k: float) -> void:
 	var poli := func(pts: Array) -> void:
 		for i in range(1, pts.size() - 1):
 			for q in [pts[0], pts[i], pts[i + 1]]:
-				st.add_vertex(_burattino.to_local(_sul_velo(q.x, q.y)) if _burattino.is_inside_tree() else Vector3.ZERO)
+				st.add_vertex(_burattino.to_local(_sul_velo(q.x * 1.15, q.y * 1.12)) if _burattino.is_inside_tree() else Vector3.ZERO)
 	var striscia := func(pts: Array, largo: Callable) -> void:
 		for i in pts.size() - 1:
 			var a: Vector2 = pts[i]
@@ -821,21 +837,23 @@ func _apri_ombra(k: float) -> void:
 	poli.call([Vector2(-0.07, 1.6), Vector2(-0.07, 1.85), Vector2(0.07, 1.85), Vector2(0.07, 1.6)])
 	poli.call([Vector2(0.0, 1.72), Vector2(-0.16, 1.69), Vector2(-0.31, 1.58), Vector2(-0.36, 1.35), Vector2(-0.35, 0.5), Vector2(0.35, 0.5), Vector2(0.36, 1.35), Vector2(0.31, 1.58), Vector2(0.16, 1.69)])
 	poli.call([Vector2(0.17, 1.0), Vector2(0.17, 1.80), Vector2(0.42, 1.76), Vector2(0.45, 1.05)])
+	# l'orlo dello zaino: sotto non passa luce, e i sei restano neri contro il muro acceso
+	poli.call([Vector2(-14.0, -9.0), Vector2(-14.0, 0.74), Vector2(14.0, 0.74), Vector2(14.0, -9.0)])
 	# lei: due braccia lunghe che escono dalle tue spalle, si alzano e si aprono; le dita; i nastri che scendono
 	for l: float in [-1.0, 1.0]:
 		var spalla := Vector2(l * 0.22, 1.62)
-		var gomito := spalla + Vector2(l * lerpf(0.05, 0.95, k), lerpf(0.05, 0.62, k))
-		var polso := gomito + Vector2(l * lerpf(0.02, 1.05, k), lerpf(0.10, -0.02, k))
+		var gomito := spalla + Vector2(l * lerpf(0.05, 1.45, k), lerpf(0.05, 0.80, k))
+		var polso := gomito + Vector2(l * lerpf(0.02, 1.75, k), lerpf(0.10, -0.12, k))
 		var pts: Array = []
 		for i in 13:
 			var f := float(i) / 12.0
 			pts.append(spalla.lerp(gomito, f).lerp(gomito.lerp(polso, f), f))
-		striscia.call(pts, func(f: float) -> float: return lerpf(0.052, 0.030, f) * smoothstep(0.0, 0.12, k))
+		striscia.call(pts, func(f: float) -> float: return lerpf(0.12, 0.062, f) * smoothstep(0.0, 0.12, k))
 		var dir := (polso - (pts[10] as Vector2)).normalized()
 		for d in 4:
 			var ang := (float(d) - 1.5) * 0.24 - l * 0.35
-			var v := dir.rotated(ang) * lerpf(0.05, 0.25, k)
-			striscia.call([polso, polso + v * 0.55, polso + v + Vector2(0, -0.05 * k)], func(f: float) -> float: return lerpf(0.018, 0.006, f) * smoothstep(0.1, 0.3, k))
+			var v := dir.rotated(ang) * lerpf(0.05, 0.42, k)
+			striscia.call([polso, polso + v * 0.55, polso + v + Vector2(0, -0.05 * k)], func(f: float) -> float: return lerpf(0.040, 0.012, f) * smoothstep(0.1, 0.3, k))
 		# tre nastri per braccio, uno per testa
 		for q in 3:
 			var da: Vector2 = pts[6 + q * 3]
@@ -848,7 +866,7 @@ func _apri_ombra(k: float) -> void:
 			for i in 15:
 				var f := float(i) / 14.0
 				np.append(Vector2(lerpf(a.x, fino.x, f * f) + sin(f * 9.0 + q * 2.0 + l) * 0.05 * (1.0 - f), lerpf(a.y, fino.y, f)))
-			striscia.call(np, func(f: float) -> float: return lerpf(0.030, 0.012, f))
+			striscia.call(np, func(f: float) -> float: return lerpf(0.058, 0.022, f))
 	st.generate_normals()
 	var am := (_burattino as MeshInstance3D).mesh as ArrayMesh
 	am.clear_surfaces()
@@ -864,4 +882,4 @@ func testa_sul_muro(da: int, q: int) -> Vector2:
 	var a := deg_to_rad(-90.0) - deg_to_rad(APERTURA * 0.5) - deg_to_rad(360.0 - APERTURA) * float(i) / 5.0
 	var p := CERCHIO + Vector2(cos(a), sin(a)) * CERCHIO_R
 	var f := (sala.stanza_fondo - o.y) / maxf(p.y - o.y, 0.6)
-	return Vector2(clampf(o.x + (p.x - o.x) * f, -2.9, 2.9), 0.6)
+	return Vector2(clampf(o.x + (p.x - o.x) * f, -4.2, 4.2), 0.6)

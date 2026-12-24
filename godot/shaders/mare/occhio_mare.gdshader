@@ -60,28 +60,33 @@ void fragment() {
 	float a = atan(e.y, e.x);
 	float lim = 0.80;
 	// la sclera, scura e viva
-	vec3 bulbo = vec3(0.150, 0.045, 0.080) * (0.55 + 0.5 * nave_rumore(p * 2.0));
-	float capillari = smoothstep(0.86, 0.99, 1.0 - abs(nave_rumore(vec2(a * 5.0, r * 2.4) + nave_rumore(p * 4.0) * 1.2) - 0.5) * 2.0);
-	bulbo += vec3(0.30, 0.015, 0.05) * capillari * 0.6;
+	vec3 bulbo = vec3(0.060, 0.016, 0.026) * (0.35 + 0.9 * nave_fbm3(p * 2.3)) * smoothstep(2.1, 0.7, r);
+	// (vene sottili che convergono verso l'iride, non disegnate: appena sotto la superficie)
+	float ramo = nave_rumore(vec2(a * 9.0 + nave_rumore(p * 3.0) * 1.6, r * 1.6));
+	float capillari = smoothstep(0.93, 1.0, 1.0 - abs(ramo - 0.5) * 2.0) * smoothstep(1.9, 0.9, r);
+	bulbo += vec3(0.16, 0.006, 0.020) * capillari * 0.5;
 	// l'iride: due piani di fibre, uno piu' in fondo (si sposta poco con lo sguardo)
 	float rr = clamp((r - pupilla) / max(lim - pupilla, 0.01), 0.0, 1.0);
 	float f1 = fibre(a, rr, 13.0, 1.0);
 	float f2 = fibre(a + 0.05, rr * 0.8, 29.0, 7.0);
 	float f = pow(f1 * 0.55 + f2 * 0.45, 1.6) * 2.2;
-	vec3 chiaro = vec3(1.0, 0.36, 0.52);
-	vec3 scuro = vec3(0.34, 0.03, 0.17);
-	vec3 iride = mix(chiaro, scuro, smoothstep(0.05, 0.85, rr)) * (0.25 + 1.05 * f);
-	iride += vec3(1.0, 0.62, 0.60) * exp(-rr * 13.0) * 0.55 * (0.5 + f1);
+	vec3 chiaro = vec3(0.95, 0.20, 0.34);
+	vec3 scuro = vec3(0.30, 0.015, 0.10);
+	vec3 iride = mix(chiaro, scuro, smoothstep(0.02, 0.70, rr)) * (0.10 + 1.05 * f * f);
+	// le cripte: buchi scuri fra le fibre, in fondo
+	float cripte = smoothstep(0.62, 0.30, nave_rumore(vec2(cos(a), sin(a)) * 9.0 + rr * 3.0));
+	iride *= 1.0 - 0.75 * cripte * smoothstep(0.15, 0.5, rr);
+	iride += vec3(1.0, 0.34, 0.40) * exp(-rr * 16.0) * 0.40 * (0.35 + f1);
 	float corona = smoothstep(0.03, 0.0, abs(rr - 0.27 - 0.09 * (f1 - 0.5)));
-	iride += vec3(0.85, 0.25, 0.36) * corona * 0.35;
+	iride += vec3(0.80, 0.16, 0.26) * corona * 0.16;
 	iride *= mix(1.0, 0.12, smoothstep(0.80, 1.0, rr));
 	bulbo = mix(iride, bulbo, smoothstep(lim - 0.02, lim + 0.05, r));
 	float orlo = pupilla * (1.0 + 0.035 * (nave_rumore(vec2(cos(a), sin(a)) * 5.0 + 3.0) - 0.5));
 	bulbo = mix(vec3(0.0012, 0.0006, 0.0014), bulbo, smoothstep(orlo - 0.012, orlo + 0.022, r));
 	// l'ombra della palpebra sul bulbo, e il lucido: il pelo del mare riflesso, molto in alto
-	bulbo *= 0.18 + 0.82 * smoothstep(0.0, 0.42, da_su) * smoothstep(-0.02, 0.10, da_giu);
+	bulbo *= 0.10 + 0.90 * smoothstep(0.0, 0.62, da_su) * smoothstep(-0.02, 0.10, da_giu);
 	float lucido = smoothstep(0.30, 0.0, length((p - vec2(-0.34, 0.30)) * vec2(1.0, 2.6) + 0.05 * (nave_rumore(p * 6.0 + t * 0.4) - 0.5)));
-	bulbo += vec3(0.30, 0.52, 0.56) * lucido * lucido * 0.42;
+	bulbo += vec3(0.16, 0.42, 0.46) * lucido * lucido * 0.30;
 
 	vec3 c = mix(pelle, bulbo * luce, dentro);
 	// ai margini la pelle e' il mare: nessun bordo del disco
@@ -93,7 +98,10 @@ void fragment() {
 		vec3 d = v / dist;
 		vec3 mare = mare_dentro(o, d, 95.0, 8, FRAGCOORD.xy);
 		vec3 davanti = mare_dentro(o, d, dist, 5, FRAGCOORD.xy) * densita;
-		ALBEDO = mix(mare, c * mare_resta(dist * densita) + davanti, sfuma);
+		// (il rosso di questa cosa passa nell'acqua: e' suo)
+		vec3 resta = mare_resta(dist * densita);
+		resta.r = mix(resta.r, 0.78, 0.8);
+		ALBEDO = mix(mare, c * resta + davanti * (0.35 + 0.65 * (1.0 - apre)), sfuma);
 	} else {
 		ALBEDO = c;
 	}

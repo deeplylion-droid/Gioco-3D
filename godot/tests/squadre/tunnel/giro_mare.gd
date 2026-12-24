@@ -120,7 +120,7 @@ var _lampo_ora := 0.0
 func _scena(quale: String, tempi: PackedFloat64Array, passo: float, cartella: String) -> void:
 	Nave.attiva = true
 	var carponi := quale == "occhio"
-	var s := 429.2 if carponi else 35.4
+	var s := 429.2 if carponi else 31.5
 	var u := -7.35 if carponi else -4.9
 	var alto := 0.86 if carponi else 1.62
 	sala.set_process(false)
@@ -148,7 +148,7 @@ func _scena(quale: String, tempi: PackedFloat64Array, passo: float, cartella: St
 			elif sala.scene.fase == &"miccia" or t > 14.0:
 				mira = sala._al(sala.punto(s - 12.0), sala.destra(s - 12.0), Vector2(0.0, sala.piano + 0.6))
 			cam.look_at_from_position(p, mira)
-			Engine.time_scale = 6.0 if q - t > 0.5 else 2.0
+			Engine.time_scale = 14.0 if q - t > 0.7 else 4.0
 			await get_tree().process_frame
 		Engine.time_scale = 0.001
 		for i in 4:

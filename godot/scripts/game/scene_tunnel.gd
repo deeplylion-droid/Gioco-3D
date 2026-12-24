@@ -22,11 +22,11 @@ signal occhio_chiuso
 const DISTANZA := 18.0
 ## La prima scena: da dove a dove (s), quanto sta fuori dall'asse (m), la quota dell'origine sopra le banchine, quanto dura al
 ## più l'affiancata.
-const FUORI_DA := 35.0
+const FUORI_DA := 31.0
 const FUORI_LATO := 8.6
 const FUORI_QUOTA := -1.1
 const FUORI_DURA := 11.0
-const FUORI_FINO := 58.0
+const FUORI_FINO := 55.0
 const MICCIA_V := 12.0
 const MICCIA_LUNGA := 60.0
 ## La galleria dell'abisso.
@@ -34,7 +34,7 @@ const OCCHIO_S := 429.0
 const OCCHIO_FINO := 442.0
 const OCCHIO_DOVE := 431.5
 const OCCHIO_LONTANO := 26.0
-const MEZZO_LONTANO := 13.5
+const MEZZO_LONTANO := 10.5
 
 var sala: SalaSottomarino
 ## &"", &"arriva", &"affianca", &"sopra", &"silenzio", &"miccia", &"occhio".
@@ -50,6 +50,9 @@ var _luce_occhio: SpotLight3D
 var _miccia_s := 0.0
 var _posa := Transform3D.IDENTITY
 var _lato := -1.0
+var _v := 0.0
+var _s_prima := 0.0
+var _fretta := 1.0
 
 
 ## Vero se adesso lei è in una scena: il resto del tunnel (inseguimento, riemersione) aspetta.
@@ -74,13 +77,21 @@ func _process(delta: float) -> void:
 	if fase == &"":
 		_guarda_se(delta)
 	else:
-		_t += delta
+		if delta > 0.0:
+			# (chi corre vede la stessa scena, più svelta: finisce prima che finisca il vetro)
+			_v = lerpf(_v, clampf((sala._s_bersaglio - _s_prima) / delta, 0.0, 8.0), 1.0 - exp(-2.0 * delta))
+			_s_prima = sala._s_bersaglio
+			_fretta = clampf(_v / 2.3, 1.0, 1.9)
+		_t += delta * (_fretta if fase in [&"arriva", &"affianca", &"sopra"] else 1.0)
 		match fase:
 			&"arriva": _arriva(delta)
 			&"affianca": _affianca(delta)
 			&"sopra": _sopra(delta)
 			&"silenzio": _silenzio()
 			&"miccia": _miccia(delta)
+			&"occhio":
+				if _scudo:
+					_tieni_in_mezzo(delta)
 	_luce_nel_mare()
 
 
@@ -107,12 +118,13 @@ func _guarda_se(_d: float) -> void:
 func aspetta_il_vetro() -> bool:
 	const STATO := preload("res://scripts/game/stato_tunnel.gd")
 	return entrata_di_vetro and not STATO.fuori_vista and not SalaSottomarino.vetrate.is_empty() and sala.lei_stato == SalaSottomarino.Lei.VIA \
-			and sala.bersaglio == null and not sala.ripartito
+			and sala.bersaglio == null and sala._s_bersaglio < FUORI_FINO + 10.0
 
 
 ## Ferma tutto (morte, ripartenza).
 func azzera() -> void:
 	fase = &""
+	_scudo = false
 	_scia.visible = false
 	if occhio:
 		occhio.aperto = 0.0
@@ -126,11 +138,15 @@ func azzera() -> void:
 func _comincia_fuori() -> void:
 	fase = &"arriva"
 	_t = 0.0
-	_lato = 1.0                 # dalla parte della nave: viene da sotto la chiglia
-	_s = sala._s_bersaglio + 13.0
-	_u = 21.0
-	_y = 5.5
+	# (viene da sotto la chiglia, scavalca il tubo davanti a te e ti si mette accanto, dalla tua parte)
+	var p := _pg()
+	_lato = -1.0 if p == null or float(sala.proietta_vicino(p.global_position, sala._s_bersaglio)[1]) <= 0.0 else 1.0
+	_s = sala._s_bersaglio + 17.0
+	_u = -17.0
+	_y = 7.5
 	_ciclo = 0.0
+	_v = 0.0
+	_s_prima = sala._s_bersaglio
 	sala.lei_tunnel.fuori(_transform(_s, _u, _y, Vector3.ZERO), &"nuota")
 	fuori_cominciata.emit()
 
@@ -157,15 +173,16 @@ func _metti(verso: Vector3, delta: float, rolla := 0.0, molle := 3.0) -> void:
 
 
 func _arriva(delta: float) -> void:
-	var k := clampf(_t / 4.2, 0.0, 1.0)
+	var k := clampf(_t / 5.4, 0.0, 1.0)
 	var e := smoothstep(0.0, 1.0, k)
 	var prima := _transform(_s, _u, _y, Vector3.ZERO).origin
-	_s = lerpf(_s, sala._s_bersaglio + lerpf(13.0, 3.2, e), 1.0 - exp(-2.2 * delta))
-	_u = lerpf(21.0, FUORI_LATO, e)
-	_y = lerpf(5.5, FUORI_QUOTA, smoothstep(0.0, 1.0, minf(k * 1.1, 1.0)))
+	_s = lerpf(_s, sala._s_bersaglio + lerpf(17.0, 3.4, e), 1.0 - exp(-2.2 * delta))
+	var a := lerpf(0.62, PI, e)
+	_u = -cos(a) * lerpf(20.0, FUORI_LATO, e)
+	_y = FUORI_QUOTA + sin(a) * 10.6
 	_spinta(delta)
 	var v := _transform(_s, _u, _y, Vector3.ZERO).origin - prima
-	_metti(v.normalized().lerp(sala.direzione(_s), e) if v.length() > 1e-4 else Vector3.ZERO, delta, 0.25 * (1.0 - e))
+	_metti(v.normalized().slerp(sala.direzione(_s), smoothstep(0.72, 1.0, k)) if v.length() > 1e-4 else Vector3.ZERO, delta, 0.0)
 	if k >= 1.0:
 		fase = &"affianca"
 		_t = 0.0
@@ -180,18 +197,18 @@ func _affianca(delta: float) -> void:
 	_y = FUORI_QUOTA + 0.18 * sin(_t * 0.9)
 	_u = FUORI_LATO + 0.25 * sin(_t * 0.6)
 	_metti(Vector3.ZERO, delta, 0.06 * sin(_t * 0.8))
-	if _t > FUORI_DURA or sala._s_bersaglio > FUORI_FINO:
+	if _t > FUORI_DURA or sala._s_bersaglio > FUORI_FINO - 7.0 * (_fretta - 1.0):
 		fase = &"sopra"
 		_t = 0.0
 
 
 ## Sale e ti passa sopra: i nastri scorrono sul tetto uno per uno.
 func _sopra(delta: float) -> void:
-	const DURA := 5.6
+	const DURA := 5.4
 	var k := clampf(_t / DURA, 0.0, 1.0)
 	var prima := _posa.origin
 	var a := PI * smoothstep(0.0, 1.0, k)
-	var alto := sala.chiave - sala.piano + 1.6
+	var alto := sala.chiave - sala.piano + 2.4
 	_u = cos(a) * (FUORI_LATO + 1.5 * k)
 	_y = lerpf(FUORI_QUOTA, alto, sin(minf(a, PI * 0.5))) if a < PI * 0.5 else lerpf(alto, alto + 9.0, smoothstep(0.5, 1.0, k))
 	_s = lerpf(_s, sala._s_bersaglio + lerpf(2.4, -5.0, k), 1.0 - exp(-2.0 * delta))
@@ -296,12 +313,14 @@ func _scena_occhio() -> void:
 	var qui := sala._al(sala.punto(s), sala.destra(s), Vector2(-(sala.muro + 1.4), sala.piano))
 	# (davanti all'iride, non alla pupilla: sul nero le braccia sparirebbero)
 	var lato := sala.direzione(s)
-	var posto := qui + fuori * MEZZO_LONTANO - lato * 1.9 + Vector3.UP * -2.35
+	var posto := _fra_te_e_quello()
 	var parte := qui + fuori * 7.0 + lato * 15.0 + Vector3.UP * -4.5
 	lt.fuori(Transform3D(Basis.looking_at(posto - parte, Vector3.UP, true), parte), &"nuota")
 	lt._canta(false)
+	lt.quanta_luce(0.16)             # (in controluce: davanti all'occhio è una sagoma, resta accesa la campana)
 	var tw := create_tween()
 	tw.tween_method(func(k: float) -> void:
+		posto = _fra_te_e_quello()
 		var p := parte.lerp(posto, k)
 		var verso := (posto - parte).normalized().lerp(fuori, smoothstep(0.55, 1.0, k))
 		verso.y *= 1.0 - k
@@ -311,6 +330,7 @@ func _scena_occhio() -> void:
 	await tw.finished
 	if not _viva():
 		return
+	_scudo = true               # (e ci resta: se cammini, si sposta con te)
 	in_mezzo.emit()
 	await _dorme(0.55)
 	if not _viva():
@@ -331,11 +351,13 @@ func _scena_occhio() -> void:
 	occhio_chiuso.emit()
 	# le braccia le tremano ancora un momento
 	await _dorme(1.7)
+	_scudo = false
 	if not _viva():
 		return
 	_luce_occhio.visible = false
 	# poi si volta verso di te, e la fauce è di nuovo aperta
 	lt._canta(true)
+	lt.quanta_luce(1.0, 0.8)
 	lt._anima("insegue_aperta", 0.45)
 	var b0 := lt.global_transform
 	var verso_te := (_occhi() - b0.origin)
@@ -353,6 +375,25 @@ func _scena_occhio() -> void:
 	lt.via()
 	fase = &""
 	sala.insegui_da(maxf(minf(sala._s_bersaglio - DISTANZA, da_s + 40.0), 0.5))
+
+
+var _scudo := false
+
+
+## Il posto di lei: sulla linea fra i tuoi occhi e l'iride (non la pupilla: sul nero le braccia sparirebbero).
+func _fra_te_e_quello() -> Vector3:
+	var e := occhio.global_position + occhio.global_basis.x * 5.9 - Vector3.UP * 0.6
+	var o := _occhi()
+	var v := (e - o).normalized()
+	return o + v * MEZZO_LONTANO - Vector3.UP * 2.75
+
+
+func _tieni_in_mezzo(delta: float) -> void:
+	var lt := sala.lei_tunnel
+	var p := lt.global_position.lerp(_fra_te_e_quello(), 1.0 - exp(-3.0 * delta))
+	var v := occhio.global_position - p
+	v.y = 0.0
+	lt.sposta_fuori(Transform3D(Basis.looking_at(v.normalized(), Vector3.UP, true), p))
 
 
 func _occhi() -> Vector3:
