@@ -32,6 +32,10 @@ const PARTENZE := [
 signal scelta(id: String)
 signal chiuso
 
+## «Notti via»: la partenza si fa come se fossero passate tante notti (le lune sul muro, LuneSulMuro).
+const NOTTI := [0, 1, 4, 7, 30]
+static var notti := 0
+
 var _voci: Array[Button] = []
 
 
@@ -59,6 +63,8 @@ static func parti(albero: SceneTree, id: String) -> bool:
 	if d.is_empty():
 		return false
 	GameState.prepara_ripresa(d)
+	if notti > 0:
+		GameState.riprende = {"notti": notti, "dorme": FotoDiChiDorme.immagine(notti) != null}
 	albero.change_scene_to_file(SCENA_CARICAMENTO)
 	return true
 
@@ -91,6 +97,14 @@ func _ready() -> void:
 		b.pressed.connect(func(): scelta.emit(String(p["id"])))
 		box.add_child(b)
 		_voci.append(b)
+	var n := Button.new()
+	n.add_theme_font_size_override(&"font_size", 20)
+	Lingua.segui(n, func(): n.text = Lingua.t("Notti via: %d") % notti)
+	n.pressed.connect(func():
+		notti = NOTTI[(NOTTI.find(notti) + 1) % NOTTI.size()]
+		n.text = Lingua.t("Notti via: %d") % notti)
+	box.add_child(n)
+	_voci.append(n)
 	var esci := Button.new()
 	esci.text = "Indietro"
 	esci.add_theme_font_size_override(&"font_size", 20)

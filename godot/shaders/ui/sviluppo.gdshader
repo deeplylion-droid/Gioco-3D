@@ -3,7 +3,7 @@
 // punto più buio, c'è una lucina rosa: quando hai smesso non c'era.
 shader_type canvas_item;
 
-uniform sampler2D foto : source_color, filter_linear, repeat_disable;
+uniform sampler2D foto : filter_linear, repeat_disable;
 uniform float c_e_foto = 1.0;                              // 0: solo la gelatina bianca che si asciuga
 uniform float sviluppo : hint_range(0.0, 1.0) = 0.0;       // l'avanzamento vero
 uniform vec2 dove = vec2(0.72, 0.42);
@@ -48,7 +48,7 @@ void fragment() {
 	c = mix(c, mix(velo, vec3(0.62, 0.61, 0.55), s), 1.0 - c_e_foto);
 	// lei, che quando hai salvato non c'era: due braci e un filo di alone, in fondo
 	vec2 q = p - dove;
-	float luce = exp(-dot(q, q) * 1500.0) * 1.3 + 0.55 * exp(-dot(q, q) * 160.0) + 0.16 * exp(-dot(q, q) * 26.0);
+	float luce = exp(-dot(q, q) * 4200.0) * 0.9 + 0.34 * exp(-dot(q, q) * 420.0) + 0.13 * exp(-dot(q, q) * 26.0);
 	c += vec3(1.0, 0.24, 0.52) * luce * intruso * (0.9 + 0.1 * sin(tempo * 1.7));
 	c += (h1(floor(p * 420.0)) - 0.5) * 0.045 * smoothstep(0.1, 0.6, s);
 	// il lucido: una striscia di luce che attraversa piano la foto

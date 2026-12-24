@@ -13,6 +13,8 @@ extends Node
 
 var current: Interactable = null
 var player: Player
+var _punto := Vector3.ZERO
+var _normale := Vector3.UP
 
 
 func setup(p: Player) -> void:
@@ -29,7 +31,10 @@ func _physics_process(_delta: float) -> void:
 	if current and player.input_enabled and Input.is_action_just_pressed("interact"):
 		if LanternaViva.attuale:
 			LanternaViva.attuale.scopri_per(0.6)
-		current.interact(player)
+		# la mano va all'oggetto e interact() parte al contatto (GestiMani); senza corpo o senza gesti, subito
+		var corpo := Corpo.di(player)
+		if corpo == null or not corpo.gesti.esegui(current, _punto, _normale):
+			current.interact(player)
 		# L'oggetto può essere sparito o cambiato: aggiorna il testo al prossimo tick.
 		current = null
 		player.interaction_target_changed.emit(null)
@@ -43,6 +48,9 @@ func _find_target() -> Interactable:
 	q.collide_with_areas = true
 	var hit := player.get_world_3d().direct_space_state.intersect_ray(q)
 	var target := hit.collider as Interactable if not hit.is_empty() else null
+	if target:
+		_punto = hit.position
+		_normale = hit.normal
 	if _va_bene(target):
 		return target
 	# Mani più tolleranti: lungo lo stesso sguardo, fin dove arriva, una sfera di 12 cm (le Polaroid al buio si prendono

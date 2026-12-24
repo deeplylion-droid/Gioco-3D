@@ -245,9 +245,9 @@ func _run() -> void:
 		_fine()
 		return
 	check(car.find_child("Barra", true, false) is ProgressBar, "c'è la barra di avanzamento")
-	var consiglio := car.find_child("Consiglio", true, false) as Label
-	check(consiglio != null and consiglio.text != "" and not consiglio.text.contains("{"), "c'è un consiglio: %s" % (consiglio.text if consiglio else "-"))
-	check(car.find_child("Elenco", true, false) is GridContainer, "ci sono i comandi")
+	check(car.find_child("Consiglio", true, false) == null and car.find_child("Elenco", true, false) == null
+			and not (car.find_child("Barra", true, false) as Control).visible, "niente consigli, niente tasti, niente percentuale: solo lei")
+	check(car.find_child("VideoJilly", true, false) != null, "Jilly che ti guarda c'è")
 	check(not _scrive_il_nome(car), "il nome provvisorio non è scritto nel caricamento")
 	await _premi(&"pause")
 	check(not get_tree().paused, "Esc durante il caricamento non apre la pausa")
@@ -290,10 +290,10 @@ func _run() -> void:
 	if b_comandi:
 		b_comandi.pressed.emit()
 		await _frames(3)
-		check(Game.find_child("Comandi", true, false) is SchermataComandi and not overlay.visible, "Comandi apre la schermata sopra la pausa")
+		check(not Game.find_children("*", "SchermataComandi", true, false).is_empty() and not overlay.visible, "Comandi apre la schermata sopra la pausa")
 		await _premi(&"ui_cancel")
 		await _frames(3)
-		check(Game.find_child("Comandi", true, false) == null, "Esc chiude i comandi")
+		check(Game.find_children("*", "SchermataComandi", true, false).is_empty(), "Esc chiude i comandi")
 		check(overlay.visible and get_tree().paused, "e si torna al menu di pausa")
 	if b_titolo:
 		b_titolo.pressed.emit()
