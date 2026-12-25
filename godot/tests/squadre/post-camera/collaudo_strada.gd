@@ -2,7 +2,7 @@ extends Node
 ## Collaudo di una zona nuova: la strada vista dagli occhi del giocatore vero, con la zona che gira come nel gioco. Non accende
 ## niente a mano: mette il giocatore su ogni punto, lascia passare un po' di tempo e scatta avanti e indietro.
 ## Uso (render.lock): ... --script res://tests/run.gd -- res://tests/squadre/post-camera/collaudo_strada.gd <cartella> <zona> <stato> [preset] [filtro]
-## Zone: rapide (giorno, notte, dopo), labirinto (strada, anelli, fogli, lei).
+## Zone: rapide (giorno, notte, dopo), labirinto (strada, anelli, fogli, lei), infermeria (chiusa, pozze).
 
 var cartella := ""
 var p: Player
@@ -29,6 +29,8 @@ func _run() -> void:
 			await _rapide(a[3])
 		"labirinto":
 			await _labirinto(a[3])
+		"infermeria":
+			await _infermeria(a[3])
 	get_tree().quit()
 
 
@@ -132,21 +134,21 @@ func _labirinto(stato: String) -> void:
 			var b := lab.incroci[3].get_node(^"Bambino") as Node3D
 			var c8 := fiume.to_global(LabirintoCieli.centro("C8") + Vector3.UP * 0.05)
 			await _guarda("lei_00_bambino", c8, b.global_position + Vector3.UP * 0.6, 8)
-			for cella: String in ["D5", "A8", "A6", "A4"]:
+			for cella: String in ["D5", "B9", "A7", "A4"]:
 				var i := LabirintoCieli.STRADA.find(cella)
 				var poi := LabirintoCieli.centro(LabirintoCieli.STRADA[i + 1])
 				p.teleport(fiume.to_global(LabirintoCieli.centro(cella) + Vector3.UP * 0.05), 0.0, 0.0)
 				p.look_at_point(fiume.to_global(poi + Vector3.UP * 0.2))
 				# (il giro cominciato dov'ero prima finisce, e lei ricomincia da qui)
 				Engine.time_scale = 9.0
-				await _f(150 if cella == "D5" else 16)
-				for k in 5 if cella == "D5" else 2:
+				await _f(100 if cella == "D5" else 24)
+				for k in 2:
 					Engine.time_scale = 9.0
 					await _f(9)
 					Engine.time_scale = 1.0
 					await _f(2)
 					await _salva("lei_%s_%d" % [cella, k])
-					print("lei fase %s in_giro %s a %s" % [lab.lei.fase, lab.lei.in_giro(), lab.lei.punto_luce.snappedf(0.1)])
+					print("lei fase %s in_giro %s energia %.2f a %s" % [lab.lei.fase, lab.lei.in_giro(), AcquaDiLei._luce.light_energy if AcquaDiLei._luce else -1.0, lab.lei.punto_luce.snappedf(0.1)])
 		"fogli":
 			for n in lab.incroci:
 				for m: Marker3D in n.find_children("*", "Marker3D", true, false):
@@ -157,6 +159,36 @@ func _labirinto(stato: String) -> void:
 					var t := m.global_position + m.global_basis.z * 0.12 + m.global_basis.x * 0.7
 					t.y = a.y
 					await _guarda("%s_%s_taglio" % [n.name, m.name], t, m.global_position, 4)
+
+
+## L'infermeria da sola, al buio della risalita. Stati: chiusa (com'è quando si entra), pozze (il pulsante premuto).
+func _infermeria(stato: String) -> void:
+	var r := Node3D.new()
+	get_tree().root.add_child(r)
+	get_tree().current_scene = r
+	GameState.imposta_luci(GameState.Luci.BLACKOUT)
+	var we := WorldEnvironment.new()
+	we.environment = RiscaldamentoShader.ambiente()
+	r.add_child(we)
+	var inf := (load("res://scenes/risalita/infermeria.tscn") as PackedScene).instantiate() as Node3D
+	r.add_child(inf)
+	_giocatore(r, Vector3(1.6, 0.05, 2.6))
+	p.add_item(&"zaino_pompa", 1, "Zaino-pompa")
+	p.water_pack.set_equipped(true, false)
+	if stato == "pozze":
+		(inf.get(&"interruttore") as WaterButton).powered = true
+	await _f(60)
+	var viste := {
+		"ingresso": [Vector3(1.6, 0, 2.6), Vector3(-0.5, 1.0, -2.5)], "indietro": [Vector3(-1.0, 0, -0.5), Vector3(1.7, 1.2, 3.2)],
+		"lettino": [Vector3(1.2, 0, 0.6), Vector3(2.75, 0.7, 2.1)], "armadietto": [Vector3(1.5, 0, 0.1), Vector3(3.2, 1.1, 0.35)],
+		"lavandino": [Vector3(-0.6, 0, 1.6), Vector3(-0.6, 0.8, 3.2)], "soccorso": [Vector3(-1.8, 0, 0.5), Vector3(-3.2, 1.2, 0.35)],
+		"schedario": [Vector3(-1.4, 0, -0.4), Vector3(-3.0, 0.8, -1.1)], "cassaforte": [Vector3(2.2, 0, -0.7), Vector3(3.2, 1.3, -1.05)],
+		"porta_nord": [Vector3(-1.4, 0, -1.2), Vector3(-2.2, 1.1, -3.2)], "negatoscopio": [Vector3(0.5, 0, -1.6), Vector3(0.5, 1.5, -3.2)],
+		"attesa": [Vector3(0.4, 0, -0.2), Vector3(-1.0, 0.5, 1.2)], "soffitto": [Vector3(1.2, 0, 0.9), Vector3(1.6, 2.9, 2.6)],
+	}
+	for n: String in viste:
+		if filtro == "" or n in filtro.split(","):
+			await _guarda("inf_%s_%s" % [stato, n], (viste[n][0] as Vector3) + Vector3.UP * 0.05, viste[n][1], 10)
 
 
 func _celle(nome: String, celle: Array, casa: Node3D) -> void:
