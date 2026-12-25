@@ -177,9 +177,13 @@ func _stato(st: String, v: Dictionary) -> void:
 	if _luce_lei:
 		_luce_lei.visible = false
 	LuceDiLei.vicinanza = 0.0
-	GameState.imposta_luci(GameState.Luci.BLACKOUT if st in ["morta", "lei", "respiro"] or v.get("buio", false) else GameState.Luci.PRIMA_DEL_RISVEGLIO)
+	GameState.imposta_luci(GameState.Luci.BLACKOUT if st in ["morta", "lei", "respiro"] or (st == "calma" and radice.name == &"ZonaSola") or v.get("buio", false) else GameState.Luci.PRIMA_DEL_RISVEGLIO)
 	for t in get_tree().root.find_children("*", "Tempesta", true, false):
 		(t as Tempesta).ferma(1.0 if st == "lampo" else 0.0, TempestaNave.LUNA_NORD - 0.25, 0.8)
+	# il deposito: il rosa di lei che passa sotto i bancali, al colmo (morta) o via (calma)
+	for d in radice.find_children("*", "DepositoPremi", true, false):
+		d.set_process(false)
+		(d as DepositoPremi).rosa.light_energy = 0.0 if st == "calma" else 5.0
 	for c in get_tree().get_nodes_in_group(&"campana"):
 		var calma := GameState.luci != GameState.Luci.BLACKOUT
 		c.set_process(not calma and st != "respiro")

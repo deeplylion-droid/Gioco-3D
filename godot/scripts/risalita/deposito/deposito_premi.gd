@@ -501,9 +501,15 @@ func _luci() -> void:
 	add_child(ZonaLuce.nuova(&"deposito", AABB(Vector3(X0, POZZO_FONDO, Z0), Vector3(X1 - X0, SOFFITTO - POZZO_FONDO + 0.2, Z1 - Z0)), 1))
 	lampada = _lampada("LampadaStorta", Vector3(-26.2, SOFFITTO - 0.32, 26.1), 5.0, true)
 	# nel canyon nord una sola, quasi spenta, dietro la svolta
-	_lampada("LampadaNord", Vector3(-26.2, SOFFITTO - 0.32, 23.2), 1.7, false)
-	_omni("LuceBuco", Vector3(-38.4, PIANO + 0.9, 26.3), CALDO, 4.5, 8.0, true)
-	_omni("LuceCovo", Vector3(-40.8, PIANO + 2.2, 24.4), CALDO, 3.0, 7.0)
+	_lampada("LampadaNord", Vector3(-26.2, SOFFITTO - 0.32, 23.2), 3.4, false)
+	_omni("LuceBuco", Vector3(-38.4, PIANO + 0.9, 26.3), CALDO, 1.6, 5.0)
+	_omni("LuceCovo", Vector3(-40.8, PIANO + 2.2, 24.4), CALDO, 1.8, 7.0)
+	# la luce che racconta la stanza (squadra luce): dal buco del covo esce una lama calda, larga come il buco, che taglia i
+	# bancali e allunga le ombre dei ripari. Quando il rosa non passa, è l'unica cosa che si vede: si va lì.
+	var lama := RegiaLuce.chiave(self, Vector3(-40.6, PIANO + 1.75, 26.15), Vector3(-33.5, PIANO, 25.6), CALDO, 17.0,
+			{"cono": 34.0, "portata": 15.0, "attenuazione": 0.6, "nebbia": 1.4, "morbida": 0.03})
+	lama.name = "LamaDalBuco"
+	lama.set_meta(&"risveglio_ignora", true)
 	rosa = _omni("RosaBoccaporto", Vector3(-32.9, ACQUA + 0.25, 25.3), ROSA, 0.0, 9.0, true)
 	rosa.light_volumetric_fog_energy = 1.6
 	_omni("SpiaMontacarichi", Vector3(-20.75, PIANO + 2.45, 21.5), Color(0.55, 1.0, 0.62), 0.30, 3.6)

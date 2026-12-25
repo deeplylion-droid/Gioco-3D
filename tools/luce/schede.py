@@ -7,7 +7,7 @@ QUI = os.path.join(os.path.dirname(__file__), "../../godot/scripts/luce/schede")
 C, L, B, N = 0, 1, 2, 3
 # zona_stato: classe, alto, basso, energia, esposizione, contrasto, nebbia, fuoco, sfuma[, {guadagni per ruolo, grado della LUT}]
 SCHEDE = {
-    "interni_viva": (L, (.12, .17, .20), (.05, .025, .03), .6, 1.12, 1.08, .006, 14, 10, {"contro": .9, "chiave": 1.35}),
+    "interni_viva": (L, (.12, .17, .20), (.05, .025, .03), .6, .9, 1.08, .006, 14, 10, {"contro": .9, "chiave": 1.35}),
     "interni_festa": (C, (.30, .36, .38), (.12, .10, .10), 1.0, 1.3, 1.05, .006, 20, 14),
     "interni_morta": (B, (.07, .11, .15), (.05, .015, .02), .7, 1.3, 1.05, .008, 14, 10),
     "lavapiedi_viva": (L, (.10, .15, .17), (.04, .025, .03), .4, 1.0, 1.15, .006, 14, 10),       # una luce sola, dietro il tornello
