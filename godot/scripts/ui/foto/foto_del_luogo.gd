@@ -97,21 +97,32 @@ func _arrivata(byte: PackedByteArray) -> void:
 	var buio := GameState.luci == GameState.Luci.BLACKOUT
 	# (schiarire e scrivere su disco non sul thread del gioco. Un metodo, e il compito si aspetta sempre: uno mai aspettato
 	# resta al pool fino alla fine del motore, e una funzione anonima che vive più degli script interrompe l'uscita, codice 134)
-	_chiudi_compito()
+	_raccogli_compito()
+	if _compito >= 0:
+		return      # (la foto di prima si sta ancora scrivendo: questa si salta)
 	_compito = WorkerThreadPool.add_task(_scrivi.bind(im, buio))
 
 
 var _compito := -1
 
 
-func _chiudi_compito() -> void:
-	if _compito >= 0:
+## Uscendo: aspetta che la foto in corso sia sul disco, al più un secondo (scrive 40 KB, e non usa il motore grafico).
+func chiudi_compito() -> void:
+	var fino := Time.get_ticks_msec() + 1000
+	while _compito >= 0 and not WorkerThreadPool.is_task_completed(_compito) and Time.get_ticks_msec() < fino:
+		OS.delay_msec(2)
+	_raccogli_compito()
+
+
+## Restituisce al pool il compito, se ha finito.
+func _raccogli_compito() -> void:
+	if _compito >= 0 and WorkerThreadPool.is_task_completed(_compito):
 		WorkerThreadPool.wait_for_task_completion(_compito)
 		_compito = -1
 
 
 func _exit_tree() -> void:
-	_chiudi_compito()
+	chiudi_compito()
 
 
 ## Nel thread.

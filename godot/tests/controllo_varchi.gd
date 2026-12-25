@@ -47,7 +47,8 @@ const VARCHI := [
 	["risalita: il corridoio fino alla porta del capannone", "inizio",
 		[Vector3(-4.9, -5.4, 49.2), Vector3(-4.9, -5.4, 66.0), Vector3(-7.6, -5.4, 66.0)]],
 	["risalita: dall'approdo all'infermeria (porta di servizio, porta sud)", "inizio",
-		[Vector3(-35.0, -5.4, 54.0), Vector3(-35.0, -5.4, 46.6)]],   # (1 m dentro l'infermeria, prima del carrello)
+		[Vector3(-35.0, -5.4, 52.1), Vector3(-35.0, -5.4, 46.6)]],   # (di qua dalla grata: la strada dall'approdo è il labirinto dei cieli, test_labirinto_cieli)
+		# (arriva 1 m dentro l'infermeria, prima del carrello)
 	["risalita: l'infermeria, dalla porta sud per il centro della stanza alla porta nord", "inizio",
 		[Vector3(-35.0, -5.4, 47.6), Vector3(-34.8, -5.4, 46.4), Vector3(-36.6, -5.4, 44.8), Vector3(-38.8, -5.4, 42.4)]],
 	["risalita: dalla porta nord dell'infermeria nella stanza delle pozze (si apre col pulsantone)", "aperte",
@@ -58,8 +59,11 @@ const VARCHI := [
 		Vector3(-40.5, -5.4, 32.1)]],
 	["risalita: dalla cima della scala di servizio alla porta di C3", "inizio",
 		[Vector3(-28.6, 0, 32.1), Vector3(-28.6, 0, 38.45), Vector3(-15.4, 0, 38.45)]],
-	["raccordo: da C3 al magazzino dei gonfiabili", "inizio",
-		[Vector3(-15.4, 0, 38.45), Vector3(-15.3, 0, 37.3), Vector3(-15.0, 0, 36.5), Vector3(-15.0, 0, 29.0)]],
+	# (0.8.0: C3 è chiusa dalla grata verde, UscitaShow.GRATA_Z. Si passa dallo show: quinte, vasca, galleria, e da qui si torna)
+	["show: il corridoio d'uscita, dalla saracinesca al vano nel muro di C3", "inizio",
+		[Vector3(-35.95, 0, 14.0), Vector3(-35.95, 0, 29.8), Vector3(-21.8, 0, 29.8), Vector3(-21.7, 0, 30.96), Vector3(-15.0, 0, 30.96)]],
+	["raccordo: dal vano in C3, oltre la grata, al magazzino dei gonfiabili", "inizio",
+		[Vector3(-15.0, 0, 30.96), Vector3(-15.0, 0, 28.0)]],
 	["raccordo: la serranda del magazzino", "aperte",
 		[Vector3(-15.0, 0, 21.8), Vector3(-15.0, 0, 18.8)]],
 	["sala: il portone della torre", "aperte",

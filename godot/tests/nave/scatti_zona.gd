@@ -35,6 +35,8 @@ func _run() -> void:
 	cam.make_current()
 	var prima := a[5].split(",")
 	cam.look_at_from_position(Vector3(float(prima[1]), float(prima[2]), float(prima[3])), Vector3(float(prima[4]), float(prima[5]), float(prima[6])))
+	if z is SalaSottomarino:
+		z.costruisci()
 	# (mentre si costruisce non si disegna: col renderer software trecento fotogrammi sono dieci minuti)
 	get_viewport().disable_3d = true
 	for i in int(a[2]):
@@ -48,7 +50,12 @@ func _run() -> void:
 			vesti._vesti_torre(z.get_node(muro))
 	if z.get(&"arredo") is ArredoShow:
 		vesti._vesti_show(z.get(&"arredo"))
+		var luci: LuciShow = z.get(&"luci")
+		luci.sipario.visible = false      # (il sipario d'acqua li copre)
+		luci.riaccendi()
 		print("teli appesi: %d" % Nave._appesi.size())
+	if z is SalaSottomarino:
+		vesti._vesti_tunnel(z)
 	var oro := z is DepositoPremi
 	if oro:
 		vesti._vesti_deposito(z)
@@ -65,7 +72,9 @@ func _run() -> void:
 			Nave.aria = 0.85 if dopo else 0.0
 			Nave.aria_vicina._quanta = Nave.aria
 			Nave.aria_vicina._tinta = zona.tinta
+			Nave.aria_vicina._viva = 0.0 if zona.aria_ferma else 1.0
 			Nave.ferma_a(1.0 if dopo else 0.0)
+			vesti._velo_dove_serve()
 			for i in 6:
 				await get_tree().process_frame
 			await RenderingServer.frame_post_draw

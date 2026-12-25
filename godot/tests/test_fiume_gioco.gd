@@ -67,7 +67,9 @@ func _run() -> void:
 	var imbarco := level.get_node(^"Fiume/Marker/Imbarco") as Node3D
 	p.teleport(ingresso.global_position, 0.0, 0.0)
 	await _secondi(0.3)
-	var arrivato := await _cammina_verso((level.get_node(^"Fiume/Marker/FineFila") as Node3D).global_position, 25.0)
+	var arrivato := true
+	for q: Vector3 in preload("res://scripts/risalita/fiume_gioco.gd").fila_a_piedi():
+		arrivato = arrivato and await _cammina_verso((level.get_node(^"Fiume") as Node3D).to_global(q), 25.0)
 	arrivato = arrivato and await _cammina_verso(imbarco.global_position, 10.0)
 	check(arrivato, "dall'ingresso si arriva a piedi all'imbarco (%s)" % str(p.global_position))
 	# verso l'acqua: la barriera ferma
@@ -158,7 +160,11 @@ func _run() -> void:
 	await _secondi(0.5)
 	var porta := level.get_node(^"Fiume/Marker/PortaPersonale") as Node3D
 	check(p.is_on_floor() and absf(p.global_position.y) < 0.1, "si sta in piedi sulla banchina dell'approdo (%s)" % str(p.global_position))
-	check(await _cammina_verso(porta.global_position + Vector3(0.8, 0, 0), 8.0), "e si arriva alla porta di servizio")
+	var alla_porta := true
+	if LabirintoCieli.attivo:      # (attraverso il labirinto dei cieli)
+		for q: Vector3 in LabirintoCieli.a_piedi():
+			alla_porta = alla_porta and await _cammina_verso((level.get_node(^"Fiume") as Node3D).to_global(q), 8.0)
+	check(alla_porta and await _cammina_verso(porta.global_position + Vector3(0.8, 0, 0), 8.0), "e si arriva alla porta di servizio")
 
 	print("5. Il bersaglio 2 (già giusto) colpito sbaglia la paratia; dopo il bivio non risponde")
 	var cp := _salva("TestFiumeImbarco")
