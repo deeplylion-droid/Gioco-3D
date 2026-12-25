@@ -68,3 +68,10 @@ un'acqua di lei; i due vani nei muri dei tecnici guardati a occhio (i test passa
 Lo scatto della luce sulla parete ovest della sala resta senza spiegazione.
 
 **Non fatto.** Camerini e quinte (le righe da usare sono state mandate alla squadra), rapide (la roccia ha già il suo bagnato), stazione, primi piani a 30 cm.
+
+## 0.8.0, il peso del pacchetto (25 dicembre)
+`.pck` Windows con gli shader cotti: 2028 → **1934 MB** (misurato prima dell'ultima unione con ottanta, 71 commit).
+- Luce cotta compressa, dati identici: `godot/tools/comprimi_risorse.gd` (vuole il renderer vero) e FLAG_COMPRESS negli script che la cuociono.
+- Sedici arredi di infermeria e fiume che nessuna scena carica: esclusi in `export_presets.cfg`, restano nel repository.
+- Quinte dello show: lamiera, cemento e ferro dalla pelle, approvati dalla squadra (`080_quinte.jpg`; ferro definitivo in basso in `080_ferro_e_inseguimento.jpg`).
+- Inseguimento con normali e ORM a 1024: tubo da fuori e vasche uguali a 2048 (stessa immagine, in alto). Dentro il tubo lo scatto è nero: non giudicato.
