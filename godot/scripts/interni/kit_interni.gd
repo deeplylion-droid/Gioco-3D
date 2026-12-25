@@ -17,7 +17,7 @@ const PELLI := {
 	"pelle_ottone": ["pelle_ferro", {"scrostato": 0.16, "vernice": Color(0.78, 0.55, 0.24), "vernice_sotto": Color(0.20, 0.17, 0.10), "minio": Color(0.10, 0.20, 0.15), "lucido": 0.36, "metallo": 1.0, "bagnato": 0.3}],
 	"pelle_rosso": ["pelle_ferro", {"scrostato": 0.36, "vernice": Color(0.42, 0.035, 0.022), "vernice_sotto": Color(0.22, 0.03, 0.02), "lucido": 0.30}],
 	# le tre unghiate dello squalo, fra x 16 e 17,5: metri lungo il muro e in altezza
-	"pelle_carta": ["pelle_carta", {"unghia": [Vector4(16.02, 1.98, 17.10, 1.50), Vector4(16.20, 1.83, 17.34, 1.33), Vector4(16.46, 1.70, 17.46, 1.20)]}],
+	"pelle_carta": ["pelle_carta", {"tesa": Vector4(8.10, 1.00, 9.10, 1.75), "unghia": [Vector4(16.02, 1.98, 17.10, 1.50), Vector4(16.20, 1.83, 17.34, 1.33), Vector4(16.46, 1.70, 17.46, 1.20)]}],
 	# nelle cabine la stessa carta, più scaldata dalla lampada: ambra
 	"pelle_carta_cabine": ["pelle_carta", {"ingiallita": 0.95}],
 	"pelle_soffitto": ["pelle_ferro", {"scrostato": 0.20, "vernice": Color(0.62, 0.58, 0.48), "vernice_sotto": Color(0.36, 0.28, 0.17), "minio": Color(0.24, 0.15, 0.08), "bagnato": 0.22, "lucido": 0.5, "linea": false}],
