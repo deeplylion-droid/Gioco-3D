@@ -393,7 +393,9 @@ func _prepara_luci() -> void:
 	for tubo in ambienti.find_children("*_tubo_sfarfalla", "MeshInstance3D", true, false):
 		var neon: Node3D = NEON_SCRIPT.new()
 		neon.name = String(tubo.name).replace("_tubo_sfarfalla", "_neon")
-		neon.set(&"modalita", 1)          # SFARFALLA
+		# SFARFALLA; quello degli spogliatoi è MORENTE: quasi sempre spento, ogni tanto ci prova. La stanza si legge con la
+		# lampada dello stanzino, il vapore delle docce e il bianco in fondo; accesa fissa era un verde piatto (25 dicembre)
+		neon.set(&"modalita", 3 if String(neon.name).begins_with("neon_spogliatoi") else 1)
 		neon.set(&"colore", Color(0.78, 1.0, 0.9))
 		# Il Neon va montato completo (tubo del modello + luce) PRIMA di entrare nella scena:
 		# se entra vuoto si costruisce da solo un'altra plafoniera con un'altra luce (neon doppi)

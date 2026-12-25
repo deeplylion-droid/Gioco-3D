@@ -226,6 +226,20 @@ def fai(nome):
         rot = Matrix((x, y, z)).transposed().to_4x4()
         e.matrix_world = Matrix.Translation(ps[0] + n * (base * 0.5 + fondo * 0.5)) @ rot @ Matrix.Diagonal((r, r * 0.72, r, 1))
         print(nome, 'muso cx %.3f' % cx, 'normale', [round(q, 2) for q in n])
+    if nome == 'sandaletti':
+        # due oggetti, ognuno col suo centro: nelle pozze lei li gira uno per volta
+        o = ms[0]
+        for lato, nm in ((-1, 'Sinistro'), (1, 'Destro')):
+            k = o.copy(); k.data = o.data.copy(); k.name = nm
+            bpy.context.collection.objects.link(k)
+            bm = bmesh.new(); bm.from_mesh(k.data)
+            bmesh.ops.delete(bm, geom=[f for f in bm.faces if f.calc_center_median().x * lato < 0], context='FACES')
+            xs = [v.co.x for v in bm.verts]; ys = [v.co.y for v in bm.verts]
+            c = Vector(((min(xs) + max(xs)) / 2, (min(ys) + max(ys)) / 2, 0))
+            bmesh.ops.translate(bm, verts=bm.verts, vec=-c)
+            bm.to_mesh(k.data); bm.free()
+            k.location = c
+        bpy.data.objects.remove(o)
     for o in bpy.data.objects:
         o.select_set(o.type == 'MESH')
     os.makedirs(OUT, exist_ok=True)

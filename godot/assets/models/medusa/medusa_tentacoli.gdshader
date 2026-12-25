@@ -36,7 +36,7 @@ void fragment() {
 		float fila = abs(lato - 0.42);
 		float dv = length(vec2(c.x, fila));
 		vent = (1.0 - smoothstep(0.30, 0.36, dv)) * smoothstep(0.98, 0.88, giro.x) * vicino;
-		orlo = exp(-pow((dv - 0.25) / 0.060, 2.0)) * vent;
+		orlo = exp(-(((dv - 0.25) / 0.060) * ((dv - 0.25) / 0.060))) * vent;
 		pozzo = (1.0 - smoothstep(0.04, 0.22, dv)) * vent;
 	}
 	float ventre = (1.0 - smoothstep(0.30, 0.55, giro.w)) * step(0.001, mezzo);

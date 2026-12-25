@@ -49,9 +49,16 @@ Regola scritta: nessun colpo e nessun evento nell'abisso (tunnel, s 393-440) né
 
 Da sapere: coi preset senza VoxelGI il pavimento degli spogliatoi è quasi nero, anche senza le cose del Regista; lì le impronte non si vedono.
 
-Mancano: colpi 4, 5, 7, 10; tre modi di giocare; eventi delle cinque zone nuove (si accendono quando sono unite); mossa «sotto»; ripartire sul posto senza ricaricare il livello.
+Accesi e guardati: colpi 3 (CAM 3), 8 (sei paia di piedi), 9 (l'occhio nella lente). Acceso e provato senza schermo: 10 (bussa col tuo ritmo, `colpo_bussa.gd`).
+Il 4 lo fanno le rapide (il traghetto), il 7 lo show (due ombre).
+Spenti: `stanzino_fischietto` (visto: non si nota), `sala_secchio`, `onde_pala`, `sala_orsacchiotto` (da vedere).
+
+Mancano: colpo 5; tre modi di giocare; eventi delle zone nuove; mossa «sotto»; ripartire sul posto senza ricaricare il livello.
 
 ### I primi tre passi per riprendere
 1. Dal banco F9 provare uno per uno colpi ed eventi spenti, e accendere solo quelli che funzionano; per l'8 rifare gli scatti con le luci vere (`scatti_regia.gd piedi`).
 2. Ascoltare ninna nanna, cerotto e passo sul grigliato; rivedere le orme nel corridoio dopo il tornello (`scatti_regia.gd orme`).
 3. Lanciare `controllo_posizionamento.gd` con le pose alternative, poi 3.8 e 3.9.
+
+### La scaletta
+Il ritmo di tutta la partita sta in `docs/visione/scaletta_080.md`. Le meraviglie passano da `Regista.chiedi_meraviglia`.

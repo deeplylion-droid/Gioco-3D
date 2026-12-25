@@ -50,7 +50,7 @@ void fragment() {
 	}
 	// le facce interne sono il pelo visto da sopra: più chiare
 	float interno = FRONT_FACING ? 0.0 : 1.0;
-	float taglio = 1.0 - abs(dot(normalize(NORMAL), normalize(VIEW)));
+	float taglio = max(1.0 - abs(dot(normalize(NORMAL), normalize(VIEW))), 0.0);
 	vec3 c = color.rgb * mix(1.0, 0.20, pow(taglio, 1.35)) * mix(0.30, 1.0, smoothstep(-0.085, 0.0, d));
 	float pelo = smoothstep(-0.0065, -0.0005, d);
 	c = mix(c, min(color.rgb * 1.3 + 0.10, vec3(1.0)), pelo * 0.75);
