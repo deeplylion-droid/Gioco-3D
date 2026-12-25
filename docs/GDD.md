@@ -994,3 +994,22 @@ Sempre scelte del coordinatore, per la delega del 24 dicembre. L'autore non le h
 - Con la sala che entra a pezzi, chi rimandava di un fotogramma per trovare la sala finita usa `CodaSala.dopo`, non `call_deferred`. Chi disegna una cosa una volta sola (riscaldamenti, cubemap, sonde dei riflessi) aspetta `CodaSala.stato_tornato`; chi vuole passare i suoi fotogrammi a schermo nero resta su `call_deferred`.
 - Un momento pensato per chi corre si prova correndo coi comandi veri, da più punti di partenza: gli scatti fermi del finale erano perfetti, e chi correva non vedeva l'acqua.
 - I caricamenti nel thread si chiedono solo con `Game.carica_in_thread` e si guardano solo con `Game.stato_thread`: ne partono al più «thread del pool meno due» per volta. Se occupano tutto il pool mentre uno shader è ancora da compilare, il gioco si ferma per sempre (visto con 4 thread, dal progetto con la cache vuota; il pacchetto esportato ha gli shader già cotti). Perché: `docs/tecnico/thread/LEGGIMI.md`, quinta regola.
+
+## La 0.8.2: il primo minuto (25 dicembre)
+
+L'autore ha provato la 0.8.1: «Non vedo il trailer iniziale, schermo nero e sento l'audio», e poi, sul caricamento, «è tutto scattoso e non va avanti». Tre difetti veri, nessuno nuovo della 0.8.1.
+
+| Voce | Causa | Correzione |
+|---|---|---|
+| Spot nero (dalla 0.7.0) | il velo del vetro rotto entra nell'albero alla fine del fotogramma; il lettore dello spot, nato nello stesso, non lo trovava e non lo toglieva | `Dissolvenza` si ricorda del velo appena creato |
+| Scatti la prima volta che si vede qualcosa (dalla 0.3.14 almeno) | il progetto diceva MSAA 4x, i preset usano SMAA: il motore prepara le pipeline nei thread per l'antialiasing del progetto, quindi quelle giuste nascevano tutte disegnando | tolto dal progetto; `ImpostazioniGrafiche` scrive nelle impostazioni del progetto quello che si usa |
+| Caricamento a scatti e senza fine | 270 materiali disegnati appena messi, ognuno fermava il fotogramma; e si aspettavano tutti | prima fuori dall'inquadratura, dove li preparano i thread, poi davanti; un tetto (4 s dopo che il resto è pronto, mai più di 30); quelli rimasti in gioco, senza disegnare (`RiscaldamentoDopo`) |
+
+**Regole tecniche nuove.**
+- L'antialiasing e i bit delle ombre scritti in `project.godot` devono essere quelli che il gioco usa davvero, con ogni preset (`test_riscaldamento_nei_thread.gd`).
+- Una cosa nuova non si disegna nel fotogramma in cui nasce, se si può: un attimo fuori dall'inquadratura e il motore la prepara nei suoi thread. Dove non c'è nessuna camera 3D (schermate, neri) serve `OcchioVuoto`, se no non prepara niente.
+- Una mesh che si carica in un thread aspetta le sue pipeline, in coda dietro a tutte le altre: finché si legge la sala i materiali campione vanno uno per volta, a lotti da 24 solo dopo. Durante lo spot non si prepara niente che disegni in 3D.
+- La camera nascosta non scende sotto i 64 pixel: con 16 il motore scrive una ventina di errori a fotogramma (`test_occhio_vuoto.gd`).
+- Nessuna attesa senza un tetto, e una schermata che dura più di cinque secondi dice a che punto è.
+- I passaggi fra due pezzi giusti si provano insieme: spot, menu e velo erano provati ognuno da solo (`test_spot_si_vede.gd`).
+- Gli shader si cuociono solo per Vulkan: l'avvio sicuro non passa a DirectX 12 al primo colpo.

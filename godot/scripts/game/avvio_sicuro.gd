@@ -9,6 +9,10 @@ extends RefCounted
 ## - Il driver si cambia col file [constant OVERRIDE], che Godot legge all'avvio prima di scegliere il driver
 ##   (application/config/project_settings_override in project.godot); poi il gioco si riavvia da solo.
 ## Nei test (--script) e senza schermo non fa niente.
+##
+## Gli shader cotti nel pacchetto sono solo per Vulkan: con DirectX 12 il motore li rifà tutti, e il primo caricamento dura minuti, a
+## scatti. Perciò dalla 0.8.2 la prima volta l'avvio sicuro abbassa solo la qualità, e prova l'altro driver solo se il gioco si chiude di
+## colpo anche così; e chi era passato a DirectX 12 con l'avvio sicuro di prima torna a Vulkan da solo, una volta ([method torna_a_vulkan]).
 
 const SEGNO := "user://sessione_aperta"
 const OVERRIDE := "user://avvio.cfg"
@@ -20,6 +24,8 @@ static var chiusa_di_colpo := false
 static var chiesto := false
 ## Solo per i test (tests/test_avvio_sicuro.gd): attivo anche con --script.
 static var forza := false
+## Solo per i test: come se fosse Windows con questo driver ("vulkan" o "d3d12").
+static var driver_finto := ""
 
 
 ## All'avvio del gioco: guarda il segno di prima e ne scrive uno nuovo.
@@ -37,6 +43,46 @@ static func all_avvio() -> void:
 static func all_uscita() -> void:
 	if attivo() and FileAccess.file_exists(SEGNO):
 		DirAccess.remove_absolute(SEGNO)
+	# (una partita chiusa bene: la prossima chiusura di colpo ricomincia dalla sola qualità bassa)
+	if attivo() and _basso_provato():
+		var cfg := ConfigFile.new()
+		cfg.load(OVERRIDE)
+		cfg.erase_section_key("jilly", "basso_provato")
+		cfg.save(OVERRIDE)
+
+
+## La qualità bassa da sola è già stata provata, e il gioco si è chiuso di colpo lo stesso.
+static func _basso_provato() -> bool:
+	var cfg := ConfigFile.new()
+	return cfg.load(OVERRIDE) == OK and bool(cfg.get_value("jilly", "basso_provato", false))
+
+
+## Chi sta ancora con DirectX 12 perché ce l'aveva messo l'avvio sicuro fino alla 0.8.1: si rimette Vulkan, la qualità la rimisura la prova
+## automatica, e il gioco si riavvia da solo. Una volta sola: se poi con Vulkan si chiude ancora di colpo, l'avvio sicuro ci riporta qui.
+static func torna_a_vulkan(albero: SceneTree) -> bool:
+	if not attivo() or (OS.get_name() != "Windows" and driver_finto == ""):
+		return false
+	var cfg := ConfigFile.new()
+	if cfg.load(OVERRIDE) != OK or String(cfg.get_value("rendering", "rendering_device/driver.windows", "")) != "d3d12" \
+			or bool(cfg.get_value("jilly", "vulkan_rimesso", false)):
+		return false
+	cfg.set_value("rendering", "rendering_device/driver.windows", "vulkan")
+	cfg.set_value("jilly", "vulkan_rimesso", true)
+	if cfg.save(OVERRIDE) != OK:
+		return false
+	Grafica.applica_preset(PRESET_DI_SERIE)
+	Grafica.imposta("qualita_provata", false)
+	Grafica.salva()      # (subito: fra un attimo si chiude)
+	if driver_adesso() != "d3d12":
+		return false
+	all_uscita()      # (questa chiusura è voluta)
+	if driver_finto == "":
+		OS.set_restart_on_exit(true, OS.get_cmdline_args())
+		albero.quit()
+	return true
+
+
+const PRESET_DI_SERIE := "alto"
 
 
 static func attivo() -> bool:
@@ -49,11 +95,11 @@ static func attivo() -> bool:
 
 ## Il driver grafico di adesso e l'altro da provare ("" se non ce n'è un altro: fuori da Windows c'è solo Vulkan).
 static func driver_adesso() -> String:
-	return RenderingServer.get_current_rendering_driver_name()
+	return RenderingServer.get_current_rendering_driver_name() if driver_finto == "" else driver_finto
 
 
 static func altro_driver() -> String:
-	if OS.get_name() != "Windows":
+	if OS.get_name() != "Windows" and driver_finto == "":
 		return ""
 	return "vulkan" if driver_adesso() == "d3d12" else "d3d12"
 
@@ -70,7 +116,7 @@ static func da_chiedere() -> bool:
 ## Il testo sotto la domanda, con l'altro driver se c'è.
 static func nota() -> String:
 	var d := altro_driver()
-	if d == "":
+	if d == "" or not _basso_provato():
 		return Lingua.t("L'ultima volta il gioco si è chiuso di colpo. L'avvio sicuro mette la qualità bassa.")
 	return Lingua.t("L'ultima volta il gioco si è chiuso di colpo. L'avvio sicuro mette la qualità bassa e prova l'altro driver grafico (%s).") % nome_driver(d)
 
@@ -89,6 +135,12 @@ static func rispondi(sicuro: bool, albero: SceneTree) -> bool:
 		return false
 	var cfg := ConfigFile.new()
 	cfg.load(OVERRIDE)
+	if not bool(cfg.get_value("jilly", "basso_provato", false)):
+		# (prima solo la qualità: con l'altro driver il caricamento dura minuti)
+		cfg.set_value("jilly", "basso_provato", true)
+		cfg.save(OVERRIDE)
+		return false
+	cfg.erase_section_key("jilly", "basso_provato")
 	cfg.set_value("rendering", "rendering_device/driver.windows", d)
 	if cfg.save(OVERRIDE) != OK:
 		return false

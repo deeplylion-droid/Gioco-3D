@@ -1256,9 +1256,7 @@ func _tunnel() -> bool:
 			s.molla()
 			print("  (a %.0f m lei e' davanti, a %.1f m: getto in faccia, %.1f l)" % [sp, t.lei_s - sp, _acqua()])
 			if _acqua() < 4.0:
-				var qua := t.punto(sp)
-				var bordo := qua + t.destra(sp) * signf(float(pr[1])) * (t.canale - 0.6)
-				await s.aspira(Vector3(bordo.x, t.acqua, bordo.z), 12.0, 1.2)
+				await _sorso(t, sp, float(pr[1]), 12.0, 1.2)
 			Input.action_press(&"spray")
 			while p != null and not GameState.is_dying and t.mosse.passo in [&"sale", &"aspetta", &"scatto"] and _acqua() > 0.1:
 				# (la pistola fa da sola l'arco giusto, ma l'acqua arriva a una ventina di metri: da piu' lontano le si va incontro)
@@ -1276,9 +1274,7 @@ func _tunnel() -> bool:
 		if t.lei_stato == SalaSottomarino.Lei.CARICA or t.lei_stato == SalaSottomarino.Lei.INSEGUE and sp - t.lei_s < 6.0 and sp - t.lei_s > 0.0:
 			s.molla()
 			if _acqua() < 4.0:      # (a secco: una sorsata dal canale, poi il getto)
-				var qua := t.punto(sp)
-				var bordo := qua + t.destra(sp) * signf(float(pr[1])) * (t.canale - 0.6)
-				await s.aspira(Vector3(bordo.x, t.acqua, bordo.z), 8.0, 1.0)
+				await _sorso(t, sp, float(pr[1]), 8.0, 1.0)
 				tempo += 0.8
 				print("  (a %.0f m: a secco con lei a %.1f m, bevuto fino a %.1f l)" % [sp, t._s_bersaglio - t.lei_s, _acqua()])
 			fermo = 0.0
@@ -1292,9 +1288,7 @@ func _tunnel() -> bool:
 			Input.action_release(&"spray")
 			continue
 		if _acqua() < 5.0 and t.lei_stato == SalaSottomarino.Lei.RESPINTA:
-			var centro := t.punto(sp)
-			centro += t.destra(sp) * signf(float(pr[1])) * (t.canale - 0.6)
-			await s.aspira(Vector3(centro.x, t.acqua, centro.z), 16.0, 1.6)
+			await _sorso(t, sp, float(pr[1]), 16.0, 1.6)
 			tempo += 1.0
 		# l'attraversamento prima di un ostacolo dalla nostra parte
 		var fatto := false
@@ -1421,13 +1415,25 @@ func _stazione(t: SalaSottomarino) -> bool:
 	return not _fermo
 
 
+## Una sorsata dal canale stando a [param fianco] metri dal centro: si guarda l'acqua 2,6 m più in là. Se in mezzo c'è qualcosa (a 143 m,
+## dove lei carica la prima volta, un arredo sul bordo) si prova un poco più avanti e un poco più indietro, come farebbe chiunque: prima
+## la prova restava a secco, e con la DOPPIA lei la prendeva (25 dicembre: tre volte su cinque).
+func _sorso(t: SalaSottomarino, sp: float, fianco: float, litri: float, secondi: float) -> void:
+	var prima := _acqua()
+	for ds: float in [0.0, 1.4, -1.4, 2.4]:
+		var q := t.punto(sp + ds) + t.destra(sp + ds) * signf(fianco) * minf(t.canale - 0.6, absf(fianco) - 2.6)
+		var dove := Vector3(q.x, t.acqua, q.z)
+		await s.aspira(dove, litri, 0.15)
+		if p == null or _acqua() > prima + 0.2:
+			await s.aspira(dove, litri, secondi - 0.15)
+			return
+
+
 ## Ci si gira e la si ricaccia col getto in faccia; a secco, prima una sorsata dal canale.
 func _ricaccia(t: SalaSottomarino, sp: float, fianco: float) -> void:
 	s.molla()
 	if _acqua() < 4.0:
-		var qua := t.punto(sp)
-		var bordo := qua + t.destra(sp) * signf(fianco) * (t.canale - 0.6)
-		await s.aspira(Vector3(bordo.x, t.acqua, bordo.z), 8.0, 1.0)
+		await _sorso(t, sp, fianco, 8.0, 1.0)
 	Input.action_press(&"spray")
 	for i in 150:
 		if p == null or GameState.is_dying or not t.lei_stato in [SalaSottomarino.Lei.CARICA, SalaSottomarino.Lei.INSEGUE] or _acqua() < 0.1:
