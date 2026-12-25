@@ -2335,19 +2335,26 @@ func _lampada_gabbia(nodo: Node3D, s: float, lato: float) -> void:
 static var lampade_muoiono := true
 ## Le ultime, all'approdo, restano: lì si deve vedere il portello.
 const LAMPADE_FINO := 530.0
+## Quante volte più forte è l'ultimo lampo di una lampada che muore.
+const LAMPO_MORTE := 6.0
 ## [s, luce, globo, viva, energia, materiale acceso]
 var _lampade: Array = []
 
 
 func _spegni_lampade() -> void:
+	_spegni_fra(-INF, lei_s)
+
+
+## Spegne le lampade vive fra [param da] e [param a].
+func _spegni_fra(da: float, a: float) -> void:
 	for l in _lampade:
-		if l[3] and float(l[0]) < lei_s and float(l[0]) < LAMPADE_FINO:
+		if l[3] and float(l[0]) > da and float(l[0]) < a and float(l[0]) < LAMPADE_FINO:
 			l[3] = false
 			var luce: OmniLight3D = l[1]
 			var tw := create_tween()
-			# (un ultimo guizzo, poi niente)
-			tw.tween_property(luce, "light_energy", float(l[4]) * 1.7, 0.05)
-			tw.tween_property(luce, "light_energy", 0.0, 0.20)
+			# (un ultimo lampo che si vede anche con la coda dell'occhio, poi niente)
+			tw.tween_property(luce, "light_energy", float(l[4]) * LAMPO_MORTE, 0.05)
+			tw.tween_property(luce, "light_energy", 0.0, 0.22)
 			tw.tween_callback(func() -> void:
 				if not l[3]:
 					luce.visible = false)
@@ -2470,7 +2477,7 @@ signal giocatore_preso
 signal lei_carica
 signal lei_scatta
 
-enum Lei { VIA, SALE, INSEGUE, RESPINTA, PRESA, CARICA, SCATTO }
+enum Lei { VIA, SALE, INSEGUE, RESPINTA, PRESA, CARICA, SCATTO, MOSSA }
 
 ## Fra quanti metri (lungo la strada) lei ti sta dietro: sotto [member distanza_min] si avvicina (ti raggiunge se
 ## ti fermi, se vai a guado o se sbagli), sopra [member distanza_max] corre per rientrare. Sotto
@@ -2557,6 +2564,7 @@ var _v_bersaglio := 0.0
 ## Da quanto il giocatore è sulla banchina fuori da un passaggio obbligato (s), la finestra della carica in corso e di
 ## quanto torna indietro lei respinta (m).
 var _banchina_t := 0.0
+var _buio_carica := INF
 var _finestra := 0.0
 var _indietro := 0.0
 var checkpoint: Array[Checkpoint] = []
@@ -2600,6 +2608,10 @@ func _lei_crea() -> void:
 	scene.name = "SceneTunnel"
 	scene.sala = self
 	add_child(scene)
+	mosse = MosseTunnel.new()
+	mosse.name = "MosseTunnel"
+	mosse.sala = self
+	add_child(mosse)
 	effetti = EffettiInseguimento.su(self)
 
 
@@ -2708,6 +2720,7 @@ func _carica() -> void:
 		_finestra = carica_finestra_prima
 	lei_tunnel.carica()
 	lei_carica.emit()
+	_buio_carica = 0.0 if lei_tunnel.muta else INF
 
 
 ## La finestra è passata senza un getto in faccia: scatta.
@@ -2785,6 +2798,12 @@ func _process(delta: float) -> void:
 			if absf(fatti) < 3.0:
 				_v_bersaglio = clampf(lerpf(_v_bersaglio, fatti / delta, minf(1.0, delta * 3.0)), 0.0, 12.0)
 	var gap := _s_bersaglio - lei_s
+	var lei_prima := lei_s
+	if mosse:
+		if lei_stato == Lei.MOSSA:
+			mosse.avanti(delta)
+			return
+		mosse.guarda_come_scappi(delta, gap)
 	match lei_stato:
 		Lei.SALE:
 			pass
@@ -2794,7 +2813,7 @@ func _process(delta: float) -> void:
 			var v := velocita_rincorsa if gap > distanza_max else velocita_lei
 			if carica_attiva and gap <= distanza_max:
 				# (guadagna terreno anche se corri: da distanza_max a distanza_min in avvicinamento secondi)
-				v = maxf(v, _v_bersaglio + (distanza_max - distanza_min) / maxf(avvicinamento if battito.fissa else battito.avvicinamento, 0.1))
+				v = maxf(v, _v_bersaglio + (distanza_max - distanza_min) / maxf(avvicinamento if battito.fissa else battito.avvicinamento * avvicinamento / 15.0, 0.1))
 			if gap < distanza_min and _lei_t < vantaggio:
 				v = 0.0
 			var perde := battito.perde_terreno(delta, _s_bersaglio / lunghezza(), distanza_max - distanza_min)
@@ -2812,7 +2831,8 @@ func _process(delta: float) -> void:
 			gap = _s_bersaglio - lei_s
 			if carica_attiva and banchina and _banchina_t >= carica_dopo_passaggio and gap <= distanza_min + 0.05 \
 					and battito.carica_adesso(delta, _v_bersaglio):
-				_carica()
+				if mosse == null or not mosse.comincia():
+					_carica()
 			if gap < distanza_morsi:
 				_morso_tra -= delta
 				if _morso_tra <= 0.0:
@@ -2835,6 +2855,10 @@ func _process(delta: float) -> void:
 			# resta a distanza_min dietro di lui (se corre lo segue); se entra in un passaggio obbligato la carica
 			# finisce (mai una carica lì)
 			lei_s = maxf(lei_s, _s_bersaglio - distanza_min)
+			if _buio_carica < 1.0:
+				# (senza canto l'avviso si vede: le lampade fra lei e te si spengono una dopo l'altra)
+				_buio_carica = minf(_buio_carica + delta, 1.0)
+				_spegni_fra(-INF, lerpf(lei_s, _s_bersaglio - 1.0, _buio_carica))
 			if b and _passaggio_obbligato(b.global_position, delta):
 				lei_stato = Lei.INSEGUE
 				_lei_t = vantaggio
@@ -2853,6 +2877,19 @@ func _process(delta: float) -> void:
 					lei_stato = Lei.INSEGUE
 					_lei_t = vantaggio
 					lei_tunnel.insegui()
+	if stazione and lei_s > StazioneTunnel.DAVANTI_PARATIA - 6.0 and lei_s < StazioneTunnel.RIENTRA_S and lei_s > lei_prima:
+		# (frena arrivandoci: ferma di colpo i tentacoli frustavano)
+		lei_s = minf(lei_s, lei_prima + maxf(StazioneTunnel.DAVANTI_PARATIA - lei_prima, 0.0) * 1.4 * delta)
+	if stazione and lei_s > StazioneTunnel.DAVANTI_PARATIA - 1.0 and lei_s < StazioneTunnel.RIENTRA_S:
+		# (la paratia è calata fino in fondo: di lì non passa. Aspetta, e rientra dall'acqua di là quando sei avanti)
+		lei_s = minf(lei_s, StazioneTunnel.DAVANTI_PARATIA)
+		if lei_stato in [Lei.CARICA, Lei.SCATTO]:
+			lei_stato = Lei.INSEGUE
+			lei_tunnel.insegui()
+		if lei_stato == Lei.INSEGUE and _s_bersaglio >= StazioneTunnel.RIPARTE_S:
+			lei_tunnel.via()
+			insegui_da(StazioneTunnel.RIENTRA_S)
+			return
 	if lampade_muoiono and not finito:
 		_spegni_lampade()
 	_metti_lei(delta)
@@ -2963,6 +3000,8 @@ func attiva_tunnel() -> void:
 
 ## Le scene di lei fuori dal vetro ([SceneTunnel]).
 var scene: SceneTunnel
+## La volta che ti supera e la seconda fuga ([MosseTunnel]).
+var mosse: MosseTunnel
 ## Vero dopo una ripartenza da un checkpoint del tunnel: niente entrata dal vetro, lei c'è già.
 var ripartito := false
 
@@ -2978,6 +3017,9 @@ func riparti_da(s: float) -> void:
 		entra.azzera(s)
 	_curva_passata = s > PRIMA_CURVA
 	_s_bersaglio = s
+	if mosse:
+		mosse.ferma()
+		mosse.seconda_fuga(stazione != null and s > StazioneTunnel.CP_DENTRO + 1.0)
 	var ferma := stazione != null and stazione.riparti_da(s)
 	_rimetti_lampade(s - distanza_max if s > 20.0 else -TESTA - 1.0)
 	# (il serbatoio pieno quando il giocatore è rimesso al checkpoint: la ripartenza rimette anche lo zaino com'era)
@@ -2988,6 +3030,9 @@ func riparti_da(s: float) -> void:
 	if s < 20.0:
 		lei_stato = Lei.VIA
 		lei_tunnel.via()
+		if GameState.morti_al_checkpoint > 0:
+			# (dopo una morte niente scena: la si ritrova subito, al timer di sempre)
+			preload("res://scripts/game/stato_tunnel.gd").fuori_vista = true
 		if scene and scene.aspetta_il_vetro():
 			return                 # (non l'ha ancora vista fuori dal vetro: la prima volta è lì, anche da F9 o da Continua)
 		get_tree().create_timer(2.0, false).timeout.connect(riemergi)
@@ -3325,7 +3370,8 @@ func _stazione(o: Dictionary) -> void:
 	add_child(stazione)
 	var lato: float = o["lato"]
 	_crollo_lastre(stazione, float(o["s"]), float(o["lungo"]), lato, true)
-	var fuori: Array = [_galleria_bocca.bind(stazione, float(o["s"]) - GALLERIA_BOCCA * 0.5, lato, piano + GALLERIA_ALTA),
+	# (davanti alla bocca bassa solo la fascia: la luce sta dietro, in fondo al collo, così si legge che si passa carponi)
+	var fuori: Array = [_fascia_bocca.bind(stazione, float(o["s"]) - GALLERIA_BOCCA * 0.5, lato, piano + GALLERIA_ALTA),
 			_lampada.bind(stazione, float(o["s"]) + float(o["lungo"]) + GALLERIA_BOCCA * 0.5, lato, piano + 2.6, 3.0)]
 	aggiungi_passi(stazione.passi() + fuori + [func() -> void:
 		# (un nome fisso anche alle strisce nere della fascia, la mesh dopo le gialle, per il controllo di posizionamento)

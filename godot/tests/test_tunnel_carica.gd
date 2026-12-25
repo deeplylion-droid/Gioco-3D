@@ -132,7 +132,7 @@ func _run() -> void:
 	preso = false
 	sala.lei_tunnel.via()
 	c0 = cariche
-	var s5 := 200.0
+	var s5 := 232.0          # (dopo la stazione: a 209 m la paratia la ferma, e rientra solo quando sei a 224)
 	b.global_position = _banchina(s5)
 	sala._s_bersaglio = s5
 	sala.insegui_da(s5 - 18.0)

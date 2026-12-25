@@ -6,6 +6,8 @@ extends "res://tests/squadre/tunnel/giro_mare.gd"
 const POSTI := {
 	"da_lontano": [Vector3(-1.4, -28.4, 79.0), Vector3(-7.5, -28.0, 60.0), 60.0, "calma"],
 	"bocca": [Vector3(2.2, -28.4, 70.5), Vector3(0.4, -29.2, 65.6), 75.0, "aperta"],
+	"bocca_vicina": [Vector3(1.75, -28.4, 69.0), Vector3(0.35, -29.3, 65.6), 75.0, "aperta"],
+	"carponi": [Vector3(0.5, -29.1, 65.7), Vector3(-3.0, -29.2, 64.6), 75.0, "aperta"],
 	"entra": [Vector3(-1.7, -28.4, 65.2), Vector3(-5.2, -29.2, 60.6), 75.0, "calma"],
 	"panca": [Vector3(-2.6, -28.4, 61.6), Vector3(-7.6, -29.2, 60.2), 70.0, "calma"],
 	"davanzale": [Vector3(-5.0, -28.5, 63.6), Vector3(-6.6, -29.2, 65.2), 60.0, "calma"],
