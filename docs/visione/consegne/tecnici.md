@@ -90,7 +90,7 @@ La passerella nord, il canyon nord, il montacarichi che sale in otto secondi fin
 
 **Com'è fatto.** `scripts/risalita/deposito/`: `deposito_a_richiesta` (caricamento, vani nel muro del magazzino), `deposito_premi` (la stanza),
 `scivolo_pacchi` (sul `BinarioTubo` della torre), `montacarichi`, `tessera_rubata` (furto e stato), `taglia_muro`. Il film è
-`shaders/risalita/film_estensibile.gdshader`. Tutto da codice: nessuna texture, nessun modello, nessun suono nuovo. Checkpoint 152, 154 e 156.
+`shaders/risalita/film_estensibile.gdshader`. Tutto da codice: nessuna texture, nessun modello, nessun suono nuovo. Checkpoint 162, 164 e 166 (dopo lo show, 159); la serranda passa da 160 a 169.
 
 **Diverso dal documento.** La bocca è a z 28,8 e non accanto al lettore, così i due canyon fanno davvero zigzag. L'alone dell'agnellino è caldo e non
 rosa: il rosa è solo di lei, e si impara prima quale seguire. Dal magazzino spariscono due scaffali e tre mucchi, che stavano davanti alle due bocche.

@@ -7,7 +7,7 @@ extends Node3D
 
 const ZONA := &"deposito"
 const DA := 140
-const A := 160
+const A := 169
 ## Dentro: la stanza, lo scivolo e il montacarichi.
 const SOTTO := AABB(Vector3(-43.6, -9.6, 20.2), Vector3(25.4, 9.3, 10.4))
 ## Il magazzino, da cui si vedono la bocca e il montacarichi.
@@ -72,7 +72,8 @@ func _tecnici() -> Node3D:
 
 func _serve() -> bool:
 	var o := int(GameState.snapshot.get("order", -1))
-	return o >= DA and o < A
+	# (un salvataggio della 0.7.0 ha 160 alla serranda: lì il lettore è già aperto)
+	return o >= DA and o < A and not (tessera.lettore and tessera.lettore.aperto)
 
 
 func _process(_delta: float) -> void:

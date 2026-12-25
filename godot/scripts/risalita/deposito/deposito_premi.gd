@@ -539,14 +539,14 @@ func posto_tessera() -> Vector3:
 	return Vector3(-41.6, PIANO + 0.80, 24.0)
 
 
-## I tre checkpoint: in fondo allo scivolo, entrando nella sala, nel covo (gli ordini fra il magazzino, 150, e la serranda, 160).
+## I tre checkpoint: in fondo allo scivolo, entrando nella sala, nel covo (gli ordini fra lo show, 159, e la serranda, 169).
 func _checkpoint() -> void:
 	var n := Node3D.new()
 	n.name = "Checkpoint"
 	add_child(n)
-	for d in [["CheckpointCanyon", 152, Vector3(-26.1, PIANO, 28.8), Vector3(1.4, 2.2, 2.2), 0.0],
-			["CheckpointPremi", 154, Vector3(-31.2, PIANO, 29.1), Vector3(1.0, 2.2, 1.6), 90.0],
-			["CheckpointCovo", 156, Vector3(-38.0, PIANO, 26.0), Vector3(1.0, 2.2, 2.0), 90.0]]:
+	for d in [["CheckpointCanyon", 162, Vector3(-26.1, PIANO, 28.8), Vector3(1.4, 2.2, 2.2), 0.0],
+			["CheckpointPremi", 164, Vector3(-31.2, PIANO, 29.1), Vector3(1.0, 2.2, 1.6), 90.0],
+			["CheckpointCovo", 166, Vector3(-38.0, PIANO, 26.0), Vector3(1.0, 2.2, 2.0), 90.0]]:
 		var c := Checkpoint.new()
 		c.name = d[0]
 		c.order = d[1]
