@@ -125,7 +125,7 @@ func _process(delta: float) -> void:
 	if fase != Fase.CARICAMENTO or Game.uscendo:
 		return
 	var p := []
-	var st := ResourceLoader.load_threaded_get_status(scena, p)
+	var st := Game.stato_thread(scena, p)
 	if not p.is_empty():
 		_vero_sala = maxf(_vero_sala, float(p[0]))
 	match st:

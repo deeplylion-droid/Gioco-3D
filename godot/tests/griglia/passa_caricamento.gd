@@ -40,15 +40,20 @@ func _run() -> void:
 			await get_tree().process_frame
 			t += 1
 		_dico("titolo lasciato dopo %d fotogrammi: %s" % [t, not is_instance_valid(titolo) or get_tree().current_scene != titolo])
+	if not ResourceLoader.exists("res://assets/models/medusa/medusa.glb"):
+		_dico("PROVA NON VALIDA: mancano i modelli importati")
+		OS.kill(OS.get_process_id())
 	var iniziata := false
+	var letta := false
 	for t in 60 * 120:
 		await get_tree().process_frame
 		var st := ResourceLoader.load_threaded_get_status(GameState.SCENA_SALA)
 		iniziata = iniziata or st == ResourceLoader.THREAD_LOAD_IN_PROGRESS or st == ResourceLoader.THREAD_LOAD_LOADED
+		letta = letta or st == ResourceLoader.THREAD_LOAD_LOADED or CodaSala.attiva
 		if t % 60 == 0:
 			_dico("t %d, stato della sala %d, caricamenti in corso %s" % [t, st, Game.caricamenti_in_corso()])
 		if iniziata and st != ResourceLoader.THREAD_LOAD_IN_PROGRESS and not Game.caricamenti_in_corso():
-			_dico("CARICAMENTO PASSATO, stato della sala %d (3 = letta)" % st)
+			_dico("CARICAMENTO PASSATO" if letta else "PROVA NON VALIDA: la sala non si è letta (stato %d)" % st)
 			break
 	print("FINITO")
 	OS.kill(OS.get_process_id())

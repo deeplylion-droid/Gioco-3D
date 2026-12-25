@@ -47,7 +47,7 @@ func quante_pronte() -> int:
 
 func _process(_delta: float) -> void:
 	for r in chieste.duplicate():
-		var s := ResourceLoader.load_threaded_get_status(r)
+		var s := Game.stato_thread(r)
 		if s == ResourceLoader.THREAD_LOAD_IN_PROGRESS:
 			continue
 		chieste.erase(r)

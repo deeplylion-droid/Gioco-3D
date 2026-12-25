@@ -82,7 +82,7 @@ func _process(_delta: float) -> void:
 	elif not _in_caricamento:
 		if _serve():
 			_in_caricamento = true
-			var st := ResourceLoader.load_threaded_get_status(SCENA)
+			var st := Game.stato_thread(SCENA)
 			if st != ResourceLoader.THREAD_LOAD_IN_PROGRESS and st != ResourceLoader.THREAD_LOAD_LOADED:
 				Game.carica_in_thread(SCENA)
 	else:
