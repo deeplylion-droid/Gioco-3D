@@ -1,0 +1,40 @@
+extends RefCounted
+# giro della sala dagli occhi del giocatore, stato buio e respiro; poi la catasta e la pila da vicino
+const P := [
+	[0.0, 18.0, 0.0, 6.0], [-8.0, 12.5, -13.0, 0.0], [-14.5, 12.5, -20.0, 3.0], [-17.4, 3.0, -14.0, -8.0], [-10.6, -7.4, 0.0, -8.0],
+	[-1.5, -13.6, 0.0, 0.0], [5.0, -13.4, 14.0, -18.0], [14.0, -13.4, 20.0, -15.0], [13.5, -6.0, 6.0, 4.0], [12.0, 6.0, 0.0, 0.0], [6.0, 14.0, 0.0, 18.8], [2.5, 16.0, 0.0, 18.8]]
+const V := {
+	"z_catasta": [Vector3(0, 1.6, 16.6), Vector3(0, 0.7, 18.8), 50.0],
+	"z_catasta_lato": [Vector3(2.2, 1.6, 17.4), Vector3(0, 0.6, 18.8), 50.0],
+	"z_pila": [Vector3(-0.9, 1.6, 17.3), Vector3(-0.53, 1.05, 18.42), 32.0],
+	"z_palma": [Vector3(6.5, 1.6, -11.8), Vector3(9.3, 1.2, -10.4), 65.0],
+	"z_palma_piede": [Vector3(7.6, 1.6, -11.4), Vector3(9.3, 0.1, -10.4), 45.0],
+	"z_flotta": [Vector3(-1.5, 1.6, -13.4), Vector3(-0.5, -0.14, -10.5), 50.0],
+	"z_riva": [Vector3(4.0, 1.6, -13.4), Vector3(1.0, -0.2, -12.2), 60.0]}
+
+func uno(b: Node, nome: String, da: Vector3, verso: Vector3, campo: float) -> void:
+	b.cam.fov = campo
+	b.cam.look_at_from_position(da, verso)
+	b.look.ambiente.volumetric_fog_temporal_reprojection_enabled = false
+	await b.aspetta(b.attesa)
+	await RenderingServer.frame_post_draw
+	b.get_viewport().get_texture().get_image().save_jpg("/tmp/claude-0/s/897776188583/scratchpad/sala/%s.jpg" % nome, 0.92)
+	b.dico("salvato " + nome)
+
+func fai(b: Node) -> void:
+	DirAccess.make_dir_recursive_absolute("/tmp/claude-0/s/897776188583/scratchpad/sala")
+	b._stato("buio")
+	for i in P.size():
+		var p: Array = P[i]
+		await uno(b, "p%02d_a" % i, Vector3(p[0], 1.6, p[1]), Vector3(p[2], 1.5, p[3]), 70.0)
+		if i % 3 == 0:
+			await uno(b, "p%02d_b_giu" % i, Vector3(p[0], 1.6, p[1]), Vector3(p[0], 1.6, p[1]) + (Vector3(p[2] - p[0], 0, p[3] - p[1]).normalized() + Vector3.DOWN) * 2.0, 70.0)
+	for n in b.radice.find_children("*", "GeometryInstance3D", true, false):
+		if n.global_position.distance_to(Vector3(0, 0.5, 18.5)) < 4.0 and n.get_aabb().size.length() * n.scale.x < 0.22:
+			n.visible = true
+	for k in V:
+		await uno(b, k, V[k][0], V[k][1], V[k][2])
+	b._stato("respiro")
+	for i in [0, 3, 5, 9]:
+		await uno(b, "q%02d_respiro" % i, Vector3(P[i][0], 1.6, P[i][1]), Vector3(P[i][2], 3.0, P[i][3]), 70.0)
+	b._stato("lampo")
