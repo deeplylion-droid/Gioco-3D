@@ -92,6 +92,7 @@ func _run() -> void:
 		# test_riscaldamento_pipeline)
 		RiscaldamentoShader.senza_squadre = true
 		RiscaldamentoShader.senza_lei = true
+		RiscaldamentoShader.col_tetto = false      # (fino in fondo, anche sul renderer lento)
 		var r := RiscaldamentoShader.new()
 		add_child(r)
 		var t := Time.get_ticks_msec()

@@ -131,8 +131,8 @@ func _run() -> void:
 		d.free()
 
 	var car: GDScript = load("res://scripts/ui/menu/caricamento.gd")
-	check(is_equal_approx(car.profondita(1.0, 1.0), 1.0) and is_zero_approx(car.profondita(0.0, 0.0)) and car.profondita(0.5, 0.5) < 0.3,
-			"la profondità: letta mezza sala e creati gli shader si è ancora in alto, il grosso è disegnarli")
+	check(is_equal_approx(car.profondita(1.0, 1.0, 1.0), 1.0) and is_zero_approx(car.profondita(0.0, 0.0, 0.0)) and car.profondita(1.0, 1.0, 0.0) > 0.6,
+			"la profondità: letta e preparata la sala si è già oltre metà, i materiali non la tengono ferma in alto")
 	Discesa.vista = false
 	for x in ["prima", "seconda", "tasto"]:
 		if x == "tasto":
