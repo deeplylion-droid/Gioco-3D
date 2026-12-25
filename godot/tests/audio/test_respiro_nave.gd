@@ -62,8 +62,27 @@ func _run() -> void:
 	check(v != Vector3.INF and v.x > 1.0, "dalla porta il suono gira l'angolo (%s)" % v)
 	check(Audio.stanze._varco(cam.global_position, s[3]) == Vector3.INF, "da fuori no")
 
-	print("Il respiro")
+	print("La tempesta respira")
 	Nave.attiva = true
+	var minimo := 0.0
+	var massimo := -99.0
+	var piatta := 0.0
+	var peggio := 0.0
+	var da := 0.0
+	for i in 2400:
+		Nave.tempo = i * 0.25
+		var q: float = Audio.raffica(0.0)
+		minimo = minf(minimo, q)
+		massimo = maxf(massimo, q)
+		if absf(q - da) > 4.0:
+			da = q
+			piatta = 0.0
+		piatta += 0.25
+		peggio = maxf(peggio, piatta)
+	check(minimo < -13.0 and massimo > -4.0, "raffiche e bonacce (da %.0f a %.0f dB)" % [minimo, massimo])
+	check(peggio < 30.0, "mai ferma più di trenta secondi (%.0f)" % peggio)
+
+	print("Il respiro")
 	Nave.onde_grandi = false
 	Nave.imposta_forza(0.6, 0.0)
 	var r: Node = Audio.respiro

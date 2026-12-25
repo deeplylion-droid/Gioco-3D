@@ -9117,7 +9117,7 @@
   "fonte": "sintesi",
   "nota": "la sigla dello show, una voce per cassa, senza l'ultimo do",
   "lufs": -20.0,
-  "lufs_max": -12.1
+  "lufs_max": -12.0
  },
  "show/sigla_voce_carillon": {
   "file": "res://audio/show/sigla_voce_carillon.ogg",
@@ -9127,7 +9127,7 @@
   "fonte": "sintesi",
   "nota": "la sigla dello show, una voce per cassa, senza l'ultimo do",
   "lufs": -20.0,
-  "lufs_max": -15.6
+  "lufs_max": -14.9
  },
  "show/sigla_voce_organetto": {
   "file": "res://audio/show/sigla_voce_organetto.ogg",
@@ -9137,7 +9137,7 @@
   "fonte": "sintesi",
   "nota": "la sigla dello show, una voce per cassa, senza l'ultimo do",
   "lufs": -21.0,
-  "lufs_max": -14.2
+  "lufs_max": -13.9
  },
  "squalo/bagnino_branchie_01": {
   "file": "res://audio/squalo/bagnino_branchie_01.ogg",

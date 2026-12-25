@@ -286,12 +286,16 @@ def sigla_pulita(rng):
 
 def sigla_tre_voci():
     """La sigla dello show in tre voci (carillon, organetto, banda), una per cassa, della stessa lunghezza e in passo al
-    campione: i 17,5 secondi che finiscono dove dovrebbe cadere il do, e la coda delle campane."""
-    da, a = n_of(15.5), n_of(33.0 + 2.5)
+    campione: i 28 battiti a 96 (17,5 s) che finiscono dove dovrebbe cadere il do, e la coda delle campane."""
+    global BEAT
+    prima, BEAT = BEAT, 60.0 / 96.0            # (96 al minuto: il passo del suo ballo, e della campana della sala)
+    posto = (4 + 32 + 30) * BEAT               # dove cadrebbe il do
+    da, a = n_of(posto - 28 * BEAT), n_of(posto + 2.5)
     out = []
     for x in rendi(np.random.default_rng(1994), voci=True):
         x = reverb(x, ir_piccola(), wet=0.15, dry=1.0, tail=False)[da:a]
         out.append(fade(f32(bp(mono(x), 160, 5200, 1)), .02, 2.2))      # (l'altoparlante di una cassa)
+    BEAT = prima
     return out
 
 
