@@ -45,6 +45,8 @@ func _check(cond: bool, msg: String) -> void:
 
 
 func _run() -> void:
+	# (il furto della tessera e il deposito li provano test_deposito e la strada: qui il lettore si usa subito)
+	RisalitaGioco.deposito_attivo = false
 	Game.pause_on_focus_loss = false
 	GameState.save_to_disk = true
 	var solo := PackedStringArray()

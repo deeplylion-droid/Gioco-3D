@@ -269,6 +269,12 @@
     0
    ]
   },
+  "Risalita/Deposito/Tessera": {
+   "stato": 0
+  },
+  "Risalita/Deposito/Zona/Montacarichi": {
+   "su": false
+  },
   "Interni": {
    "tornello": true,
    "docce": true,
@@ -299,7 +305,7 @@
   },
   "Interni/PorteMare": {
    "stato": 0,
-   "respiri": 1
+   "respiri": 0
   },
   "Interni/DocceNote": {
    "fatto": true,
@@ -310,7 +316,7 @@
    "girati": false
   },
   "Interni/Regalo": {
-   "aperto": true
+   "aperto": false
   },
   "Interni/VaschettaLuce": {
    "spenta": false
@@ -321,6 +327,13 @@
   },
   "Interni/Tocca": {
    "usate": {}
+  },
+  "Interni/SemiRacconto": {
+   "braccioli": false,
+   "omino": false
+  },
+  "Interni/SeiSullaPanca": {
+   "fatto": false
   },
   "Piscina/Pozza": {
    "fill": 0.0,
@@ -460,15 +473,23 @@
   "Gioco/SogliaSala": {
    "fatta": true
   },
+  "Player/Head/Camera3D/Corpo/Timore": {
+   "orecchio": false
+  },
   "Player/RegistroGesti": {
    "clip": []
   },
   "SogliaApertura": {
    "fatta": true
   },
+  "31_racconto_torta": {
+   "spente": 0,
+   "pronta": false
+  },
   "50_racconto_foto": {
    "sviluppo": 0.0,
-   "tetto": 0.14
+   "tetto": 0.14,
+   "seconda": false
   },
   "60_rapide_innesto/PortaRapide/Porta": {
    "aperta": false,
@@ -541,7 +562,7 @@
   ]
  },
  "luci": 2,
- "time": 1798163885.55417,
+ "time": 1798165934.58177,
  "tempo_gioco": 0.700000000000001,
  "morti_totali": 0,
  "partenza_prova": "rapide"

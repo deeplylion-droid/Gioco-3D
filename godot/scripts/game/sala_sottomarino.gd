@@ -2457,11 +2457,12 @@ func _mat_ottone() -> StandardMaterial3D:
 
 func _mat_oblo() -> StandardMaterial3D:
 	if _vetro_oblo == null:
+		# (il colore del mare dietro le vetrate: prima, più acceso di tutto, sembrava un adesivo celeste)
 		_vetro_oblo = StandardMaterial3D.new()
-		_vetro_oblo.albedo_color = Color(0.05, 0.25, 0.35)
+		_vetro_oblo.albedo_color = Color(0.02, 0.09, 0.11)
 		_vetro_oblo.emission_enabled = true
-		_vetro_oblo.emission = Color(0.1, 0.45, 0.6)
-		_vetro_oblo.emission_energy_multiplier = 2.2
+		_vetro_oblo.emission = Color(0.07, 0.36, 0.42)
+		_vetro_oblo.emission_energy_multiplier = 0.28
 		_vetro_oblo.roughness = 0.1
 	return _vetro_oblo
 

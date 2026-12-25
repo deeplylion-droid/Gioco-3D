@@ -124,16 +124,13 @@ func corre(k: StringName, secondi := 1.6) -> void:
 	_dov_e = b
 	if a == b:
 		a = clampi(b - 6 if b >= 6 else b + 6, 0, linea.size() - 1)
-	var s := Audio.suona(&"gorgoglio_tubo", zona.to_global(linea[a]), 0.0) as Node3D
 	_trema = secondi
-	if s == null:
-		return
-	var tw := s.create_tween()
+	var giri := PackedVector3Array()
 	var passo := 1 if b > a else -1
-	var n := absi(b - a)
-	for i in n:
-		tw.tween_property(s, ^"global_position", zona.to_global(linea[a + passo * (i + 1)]), secondi * 0.8 / n)
-	tw.tween_property(s, ^"global_position", zona.to_global(PiantaRapide.pozze()[k]["centro"]), secondi * 0.2)
+	for i in absi(b - a) + 1:
+		giri.append(zona.to_global(linea[a + passo * i]))
+	giri.append(zona.to_global(PiantaRapide.pozze()[k]["centro"]))
+	Audio.viaggia(&"gorgoglio_bambu", giri, 4.2)
 
 
 func _process(delta: float) -> void:

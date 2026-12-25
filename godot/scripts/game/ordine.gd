@@ -15,20 +15,24 @@ const VETRI := ["det_vetri_rotti_", "det_mucchio_piastrelle_", "det_pannello_con
 ## Gli sdrai del mucchio (quello di mezzo a est, il 22, resta al suo posto) e dove vanno: due cataste contro la porta.
 const SDRAI := ["ogg_lettino_plastica_21", "ogg_lettino_plastica_23", "ogg_lettino_plastica_24",
 		"ogg_lettino_plastica_25", "ogg_lettino_plastica_73", "ogg_lettino_plastica_74"]
-const CATASTA := Vector3(0.0, 0.0, 18.85)
+const CATASTA := Vector3(-0.36, 0.0, 18.85)   # di lato: l'anta della porta stagna, aperta, sporge fino a x 0,87
 const CATASTA_LARGA := 0.53      # mezza distanza fra le due cataste (m)
 const CATASTA_PASSO := 0.34      # ognuno coi piedi sul lettino di sotto (alto 34 cm)
 ## Sull'ultimo sdraio di destra, in cima: si vede da dove rientri.
-const PILA := Vector3(-0.53, 1.02, 18.42)
+const PILA := Vector3(-0.89, 1.02, 18.42)
 const PALMA_DRITTA := Vector3(9.3, 0.0, -10.4)
 ## La piscina in pianta (x da -7 a 7, z da -13,2 a 5) e la quota dell'acqua: a filo dell'orlo.
 const PISCINA := Rect2(-7.0, -13.2, 14.0, 18.2)
 const PELO := -0.14
+const PAPERE := ["ogg_paperella_gigante_0", "ogg_paperella_gigante_1"]
+## Dove galleggiano, vicino alla riva: ci si passa accanto a due metri, andando e tornando dagli acquari.
+const PAPERE_POSTI := [Vector2(-2.4, -10.7), Vector2(3.6, -10.5)]
+const PESCA := 0.14              # quanta paperella sta sott'acqua
 const RIVA := -12.65             # dove l'acqua finisce sulla spiaggia (z)
 const RIVA_MURO := -11.85        # fin dove si entra coi piedi: la strada della spiaggia (z -12,75) resta libera
 
-## Rimandato alla 0.8.0 (direttore creativo, 24 dicembre): si accende qui.
-static var gioco := false
+## Acceso con la 0.8.0 (direttore creativo, 25 dicembre). Indietro: falso.
+static var gioco := true
 @export var attivo := true
 @export var piena := true
 @export var sala: NodePath = ^"../../Sala"
@@ -42,6 +46,9 @@ var _arancione: Node3D
 var _a_terra: Array[Transform3D] = []
 var _in_acqua: Array[Transform3D] = []
 var acqua: MeshInstance3D
+## Le due paperelle giganti (a galla quando la piscina è piena) e la paperella sulla pila: le usa RitorniSala.
+var papere: Array[Node3D] = []
+var fermacarte: MeshInstance3D
 var _prima := {}            # nodo -> Transform3D
 var _spenti: Array[Node3D] = []
 var _nuovi: Node3D
@@ -115,7 +122,8 @@ func _vara_la_flotta() -> void:
 		var posto := Vector3.INF
 		for prova in 40:
 			var q := Vector3(caso.randf_range(-6.2, 6.2), PELO - 0.015, caso.randf_range(-10.6, 4.2))
-			if _in_acqua.all(func(t: Transform3D) -> bool: return t.origin.distance_to(q) > 0.95):
+			if _in_acqua.all(func(t: Transform3D) -> bool: return t.origin.distance_to(q) > 0.95) \
+					and PAPERE_POSTI.all(func(v: Vector2) -> bool: return v.distance_to(Vector2(q.x, q.z)) > 0.8):
 				posto = q
 				break
 		if posto == Vector3.INF:
@@ -123,6 +131,10 @@ func _vara_la_flotta() -> void:
 		_in_acqua.append(Transform3D((tr[i] as Transform3D).basis, posto))
 	_flotta.custom_aabb = AABB(Vector3(-20, -1, -24), Vector3(40, 3, 44))
 	_flotta.set_meta(&"trasformazioni", _in_acqua.duplicate())
+	# (in acqua dondola sempre: la sua ombra sull'acqua scura non si vede, e farebbe rifare quelle di ogni lampada lì vicino)
+	if not _flotta.has_meta(&"ombra_a_terra"):
+		_flotta.set_meta(&"ombra_a_terra", _flotta.cast_shadow)
+	_flotta.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	_muovi_flotta()
 	if _arancione:
 		_sposta(_arancione, Transform3D(_arancione.global_basis, Vector3(1.1, PELO - 0.015, -10.9)))
@@ -190,21 +202,21 @@ func _cordone() -> void:
 	m.rim_enabled = true
 	m.rim = 0.6
 	m.rim_tint = 0.8
-	var x := CATASTA_LARGA + 0.50
-	var z0 := CATASTA.z - 0.99
-	var z1 := CATASTA.z + 0.70
+	var x := CATASTA_LARGA + 0.53
+	var z0 := CATASTA.z - 1.01
+	var z1 := CATASTA.z + 1.01   # (dietro gli schienali, contro la porta)
 	var st := SurfaceTool.new()
 	st.begin(Mesh.PRIMITIVE_TRIANGLES)
 	for y in [0.76, 0.83]:
 		var giro := PackedVector3Array()
-		for k in 49:
-			var a := TAU * k / 48.0
+		for k in 73:
+			var a := TAU * k / 72.0
 			# un rettangolo smussato, tirato sugli spigoli e molle davanti
 			var v := Vector2(cos(a), sin(a))
-			var e := 1.0 / pow(pow(absf(v.x), 6.0) + pow(absf(v.y), 6.0), 1.0 / 6.0)
-			giro.append(Vector3(v.x * e * x, y - 0.03 * maxf(-v.y, 0.0) * (1.0 - v.x * v.x), lerpf(z0, z1, v.y * e * 0.5 + 0.5)))
+			var e := 1.0 / pow(pow(absf(v.x), 11.0) + pow(absf(v.y), 11.0), 1.0 / 11.0)
+			giro.append(Vector3(CATASTA.x + v.x * e * x, y - 0.03 * maxf(-v.y, 0.0) * (1.0 - v.x * v.x), lerpf(z0, z1, v.y * e * 0.5 + 0.5)))
 		_corda(st, giro, 0.021)
-	var nodo := Vector3(0.0, 0.76, z0 - 0.02)
+	var nodo := Vector3(CATASTA.x, 0.76, z0 - 0.02)
 	for l in [-1.0, 1.0]:
 		var asola := PackedVector3Array()
 		for k in 17:
@@ -239,15 +251,14 @@ func _pila(s: Node) -> void:
 			papera = me
 	if foglio == null:
 		return
-	# il blocco: un parallelepipedo di carta, e sopra due fogli veri
+	# la risma: fogli a mazzetti, pareggiati a mano (qualcuno sporge di qualche millimetro), e sopra un foglio vero
 	var alto := 0.11
 	var blocco := MeshInstance3D.new()
 	blocco.name = "pila_di_fogli"
-	var bm := BoxMesh.new()
-	bm.size = Vector3(0.30, alto, 0.42)
-	blocco.mesh = bm
+	blocco.mesh = _risma(Vector3(0.30, alto, 0.42), 27)
 	var m := StandardMaterial3D.new()
-	m.albedo_color = Color(0.62, 0.61, 0.56)
+	m.albedo_color = Color(0.66, 0.65, 0.60)
+	m.vertex_color_use_as_albedo = true
 	m.roughness = 0.95
 	blocco.material_override = m
 	_nuovi.add_child(blocco)
@@ -262,8 +273,34 @@ func _pila(s: Node) -> void:
 		p.name = "paperella_fermacarte"
 		p.mesh = papera
 		_nuovi.add_child(p)
+		fermacarte = p
 		var k := 1.5
 		p.global_transform = Transform3D(Basis(Vector3.UP, PI * 0.75).scaled(Vector3.ONE * k), PILA + Vector3(0.0, alto + 0.0045 - papera.get_aabb().position.y * k, 0.0))
+
+
+## Una risma di [param quanti] mazzetti, grande [param mis], col centro in mezzo: ognuno un po' girato, spostato e di un bianco suo.
+static func _risma(mis: Vector3, quanti: int) -> ArrayMesh:
+	var caso := RandomNumberGenerator.new()
+	caso.seed = 5
+	var st := SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var h := mis.y / quanti
+	for i in quanti:
+		var fuori := 0.011 if caso.randf() < 0.18 else 0.003
+		var g := Transform3D(Basis(Vector3.UP, deg_to_rad(caso.randf_range(-1.0, 1.0))),
+				Vector3(caso.randf_range(-fuori, fuori), -mis.y * 0.5 + h * i, caso.randf_range(-fuori, fuori)))
+		var x := mis.x * 0.5
+		var z := mis.z * 0.5
+		var su := h * 0.86     # (un filo d'ombra tra un mazzetto e l'altro)
+		var tono := caso.randf_range(0.80, 1.0)
+		st.set_color(Color(tono, tono, tono * caso.randf_range(0.93, 1.0)))
+		for f in [[Vector3(-x, su, -z), Vector3(x, su, -z), Vector3(x, su, z), Vector3(-x, su, z)],
+				[Vector3(-x, 0, z), Vector3(-x, su, z), Vector3(x, su, z), Vector3(x, 0, z)], [Vector3(x, 0, -z), Vector3(x, su, -z), Vector3(-x, su, -z), Vector3(-x, 0, -z)],
+				[Vector3(x, 0, z), Vector3(x, su, z), Vector3(x, su, -z), Vector3(x, 0, -z)], [Vector3(-x, 0, -z), Vector3(-x, su, -z), Vector3(-x, su, z), Vector3(-x, 0, z)]]:
+			st.set_normal(g.basis * ((f[2] - f[0]) as Vector3).cross(f[1] - f[0]).normalized())
+			for k in [0, 1, 2, 0, 2, 3]:
+				st.add_vertex(g * (f[k] as Vector3))
+	return st.commit()
 
 
 # --- La piscina piena --------------------------------------------------------------------------
@@ -287,11 +324,33 @@ func _riempi() -> void:
 	if c:
 		c.call(&"aggiungi_specchio", m)
 	_riva()
+	_papere()
 	_vara_la_flotta.call_deferred()
 	# la Polaroid che non avevi preso l'ha ripescata lei: sull'orlo, asciutta
 	var p := get_node_or_null(polaroid) as Node3D
 	if p and is_instance_valid(p) and p.is_inside_tree() and p.global_position.y < -0.3:
 		_sposta(p, Transform3D(Basis.IDENTITY, Vector3(1.2, 0.02, -13.75)))
+
+
+## Le due paperelle giganti stavano coricate sul fondo asciutto: con l'acqua galleggiano, dritte, girate verso la cupola.
+func _papere() -> void:
+	papere.clear()
+	var s := get_node_or_null(sala)
+	for n in PAPERE:
+		var p := s.find_child(n, true, false) as MeshInstance3D if s else null
+		if p == null or p.mesh == null:
+			continue
+		papere.append(p)
+		var k := p.global_basis.get_scale().x
+		var y := PELO - p.mesh.get_aabb().position.y * k - p.mesh.get_aabb().size.y * k * PESCA
+		_sposta(p, Transform3D(Basis.from_scale(Vector3.ONE * k), Vector3(PAPERE_POSTI[papere.size() - 1].x, y, PAPERE_POSTI[papere.size() - 1].y)))
+		gira_papera(p, Vector3(0.0, 0.0, -3.0))
+
+
+## Gira [param p] (dritta, col muso a +Z) verso [param dove].
+func gira_papera(p: Node3D, dove: Vector3) -> void:
+	var v := dove - p.global_position
+	_sposta(p, Transform3D(Basis(Vector3.UP, atan2(v.x, v.z)).scaled(Vector3.ONE * p.global_basis.get_scale().x), p.global_position))
 
 
 ## L'acqua è sua: non ci si entra. Un muro invisibile basso lungo l'orlo, sul livello delle barriere come il cordone della vasca
@@ -329,9 +388,12 @@ func disfa() -> void:
 		for i in _a_terra.size():
 			_flotta.multimesh.set_instance_transform(i, _a_terra[i])
 		_flotta.set_meta(&"trasformazioni", _a_terra.duplicate())
+		_flotta.cast_shadow = _flotta.get_meta(&"ombra_a_terra", _flotta.cast_shadow)
 	_a_terra.clear()
 	_in_acqua.clear()
 	_flotta = null
+	papere.clear()
+	fermacarte = null
 	if acqua:
 		var c := get_node_or_null(campana)
 		if c:
