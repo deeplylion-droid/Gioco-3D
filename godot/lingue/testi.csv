@@ -128,6 +128,8 @@
 "Vignettatura","Vignettatura","Vignette"
 "Nebbia viola","Nebbia viola","Purple fog"
 "Risoluzione dinamica","Risoluzione dinamica","Dynamic resolution"
+"La grafica è passata da %s a %s: così va liscia.","La grafica è passata da %s a %s: così va liscia.","Graphics went from %s to %s: it runs smoothly this way."
+"Tieni premuto per tornare com'era","Tieni premuto per tornare com'era","Hold to go back to how it was"
 "Se la scheda non ce la fa, il gioco abbassa da solo la risoluzione e poi la rialza.","Se la scheda non ce la fa, il gioco abbassa da solo la risoluzione e poi la rialza.","If the graphics card can't keep up, the game lowers the resolution by itself, then raises it again."
 "Aberrazione cromatica","Aberrazione cromatica","Chromatic aberration"
 "Profondità di campo","Profondità di campo","Depth of field"

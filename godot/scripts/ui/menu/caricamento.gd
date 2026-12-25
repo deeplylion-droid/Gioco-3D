@@ -190,7 +190,7 @@ func _entra() -> void:
 	albero.change_scene_to_packed(pacchetto)
 	if prova:
 		# (il primo avvio: la prova della qualità dietro lo schermo ancora nero, che poi si schiarisce da sé)
-		QualitaAutomatica.avvia(albero, frame_di_assestamento)
+		QualitaAutomatica.avvia(albero, frame_di_assestamento).sveglia = si_sveglia
 		return
 	if si_sveglia:
 		# (gli stessi fotogrammi di assestamento, a occhi chiusi; poi Interfaccia li apre)
