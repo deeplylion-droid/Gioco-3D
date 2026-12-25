@@ -40,8 +40,6 @@ func _init(p: Player) -> void:
 func _ready() -> void:
 	_attuale = self
 	add_to_group(&"persist")
-	if not get_tree().node_added.is_connected(LeiTiRifa.aggancia_a):
-		get_tree().node_added.connect(LeiTiRifa.aggancia_a)
 
 
 func _physics_process(delta: float) -> void:

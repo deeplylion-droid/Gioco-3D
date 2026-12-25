@@ -14,6 +14,7 @@ var costruita := false
 ## 0 da vedere, 1 in corso, 2 vista.
 var stato_recita := 0
 var sedia: Node3D
+var _corpo_sedia: StaticBody3D
 var _siediti: Interactable
 var _seduto_ora := false
 var _vicino_sedia := 0.0
@@ -148,6 +149,20 @@ func _posto_dei_grandi() -> void:
 	sedia.position = c + Vector3(0, 0, 0.12)
 	sedia.rotation.y = PI
 	add_child(sedia)
+	# (solida: il piano e lo schienale. Da seduti è spenta, e torna quando ci si è allontanati)
+	_corpo_sedia = StaticBody3D.new()
+	_corpo_sedia.name = "Corpo"
+	_corpo_sedia.collision_layer = Layers.WORLD
+	_corpo_sedia.collision_mask = 0
+	_corpo_sedia.set_meta(&"superficie", &"legno")
+	for q: Array in [[Vector3(0.56, 0.48, 0.56), Vector3(0, 0.24, 0)], [Vector3(0.56, 0.56, 0.12), Vector3(0, 0.72, -0.25)]]:
+		var fs := CollisionShape3D.new()
+		var bs := BoxShape3D.new()
+		bs.size = q[0]
+		fs.shape = bs
+		fs.position = q[1]
+		_corpo_sedia.add_child(fs)
+	sedia.add_child(_corpo_sedia)
 	var i := Interactable.new()
 	i.name = "Siediti"
 	i.prompt = "Siediti"
@@ -167,6 +182,7 @@ func _seduto(_chi: Node) -> void:
 	var p := GameState.player
 	if p and is_instance_valid(p):
 		_seduto_ora = true
+		_corpo_sedia.collision_layer = 0
 		p.accovacciato_forzato = true
 		var d := to_global(Vector3(0, TeatroOmbre.PLATEA + 0.02, 11.52))
 		p.global_position = d
@@ -230,6 +246,10 @@ func _physics_process(delta: float) -> void:
 			var c := camerini.get_node("Costumi%d" % k) as Node3D
 			if c.visible != si:
 				c.visible = si
+	if _corpo_sedia.collision_layer == 0 and not _seduto_ora:
+		var ds := p.global_position - sedia.global_position
+		if Vector2(ds.x, ds.z).length() > 0.80:
+			_corpo_sedia.collision_layer = Layers.WORLD
 	# seduto, ci si alza camminando
 	if _seduto_ora and (Input.is_action_pressed(&"move_forward") or Input.is_action_pressed(&"move_back")
 			or Input.is_action_pressed(&"move_left") or Input.is_action_pressed(&"move_right")):

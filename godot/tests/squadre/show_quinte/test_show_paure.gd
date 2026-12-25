@@ -39,10 +39,38 @@ func _run() -> void:
 	p = (load("res://scenes/player/player.tscn") as PackedScene).instantiate() as Player
 	r.add_child(p)
 	GameState.imposta_luci(GameState.Luci.BLACKOUT)
+	await _sedia()
 	await _ombra()
 	await _specchio()
 	print("RISULTATO: %d ok, %d no" % [_ok, _no])
 	get_tree().quit(1 if _no else 0)
+
+
+func _avanti(giro: float, s: float) -> void:
+	p.set_look(giro, 0.0)
+	Input.action_press(&"move_forward")
+	await fisica(int(s * 60))
+	Input.action_release(&"move_forward")
+
+
+func _sedia() -> void:
+	print("0. La sedia da grandi")
+	zona.spettacolo = false
+	zona.stato_recita = 2          # (non deve cominciare niente)
+	var c := zona.sedia.global_position
+	p.teleport(c + Vector3(0, 0.05, 1.6))
+	await fisica(20)
+	await _avanti(0.0, 2.0)
+	check(p.global_position.z > c.z + 0.45, "non si attraversa (%.2f m)" % (p.global_position.z - c.z))
+	zona._seduto(null)
+	await fisica(30)
+	check(zona._seduto_ora and zona._corpo_sedia.collision_layer == 0, "seduto, e la sedia non spinge")
+	await _avanti(0.0, 1.5)
+	check(p.global_position.z < c.z - 1.0 and not p.accovacciato_forzato, "ci si alza andando dritti (%.1f m)" % (c.z - p.global_position.z))
+	check(zona._corpo_sedia.collision_layer != 0, "e la sedia torna solida")
+	await _avanti(-PI * 0.5, 3.5)
+	check(zona.to_local(p.global_position).x > 6.0, "e si va alla corsia (x %.1f)" % zona.to_local(p.global_position).x)
+	zona.spettacolo = true
 
 
 func _ombra() -> void:
