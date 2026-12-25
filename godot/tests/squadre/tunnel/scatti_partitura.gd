@@ -1,6 +1,7 @@
 extends Node
 ## Gli scatti del finale, ai loro istanti (secondi dallo schianto), dalla camera del gioco.
 ##   tools/scatto_sicuro.sh res://tests/squadre/tunnel/scatti_partitura.gd cartella=/tmp/finale tempi=8,12,20,24,31,40,46,48,51 [spente=disegni,ombra]
+##   giri=1: le tre tirate del volantino con le mani.
 ##   da=N: salta le righe prima di N secondi (per rifare un pezzo solo).  volta=S: a S secondi il giocatore si volta (di serie 16)
 const SCENA := preload("res://tests/squadre/tunnel/scena_finale.gd")
 
@@ -31,6 +32,23 @@ func _run() -> void:
 	for c in GameState.player.find_children("*", "CanvasLayer", true, false):
 		(c as CanvasLayer).visible = false
 	var p := sala.partitura
+	if o.has("giri"):                # giri=1: le tre tirate del volantino, coi secondi da quando si chiude il portello
+		Input.action_press(&"interact")
+		sala.chiudi_portello()
+		var tg := 0.0
+		for q in String(o.get("tempi", "1.5,2.0,2.4,3.0,3.6")).split_floats(","):
+			while tg < q:
+				tg += get_process_delta_time()
+				await get_tree().process_frame
+			Engine.time_scale = 0.001
+			for i in 3:
+				await get_tree().process_frame
+			await RenderingServer.frame_post_draw
+			get_viewport().get_texture().get_image().save_jpg(cartella.path_join("giro_%.1f.jpg" % q), 0.92)
+			print("salvato giro ", q, " volantino ", snappedf(sala._volantino.rotation.z, 0.01))
+			Engine.time_scale = 1.0
+		print("SCATTI: finito")
+		OS.kill(OS.get_process_id())
 	# il portello già chiuso
 	sala._perno.global_transform.basis = sala._perno_chiuso
 	GameState.player.input_enabled = false

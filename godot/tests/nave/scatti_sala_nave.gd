@@ -12,9 +12,12 @@ const VISTE := {
 	"buco": [Vector3(1.2, 1.6, 7.6), Vector3(-3.0, 4.6, -8.0)],
 	"conca": [Vector3(4.6, 1.75, 5.4), Vector3(-1.0, -1.2, -5.0)],
 	"pavimento": [Vector3(3.0, 1.6, 17.5), Vector3(-6.0, 0.0, 3.0)],
+	"r3": [Vector3(5, 1.6, -10.5), Vector3(14.66, 0.73, -13.09)],
+	"r4": [Vector3(-14.3, 1.6, -3.8), Vector3(-4.34, 0.73, -4.67)],
+	"pulci": [Vector3(9.4, 1.6, -9.7), Vector3(10.3, 0.0, -11.4)],
 	"vicino": [Vector3(-19.0, 1.62, 9.25), Vector3(-20.07, 1.52, 9.0)],
 	"spiaggia": [Vector3(-10.8, 1.6, -1.0), Vector3(-6.0, 1.2, -6.0)],
-	"lama": [Vector3(2.0, 1.62, 9.6), Vector3(0.6, 0.0, 5.4)],
+	"lama": [Vector3(-10.6, 1.62, -7.4), Vector3(-8.2, 0.0, -8.4)],
 	"su": [Vector3(3.0, 1.62, 8.0), Vector3(-2.0, 9.0, -4.0)],
 	"fiato": [Vector3(3.6, 1.6, 6.6), Vector3(-5.5, 2.6, -4.0)],
 }
@@ -78,7 +81,11 @@ func _scatto(out: String, c: PackedStringArray) -> void:
 	var lampo := float(c[3])
 	var t := look.tempesta
 	var az := -PI * 0.5 + 0.25
-	t._elevazione = deg_to_rad(66.0 if (prima or op.has("alto")) else 21.0)
+	# (la tempesta la disegna TempestaNave: ferma su un istante, col respiro della luna a metà)
+	var alto := prima or op.has("alto")
+	t.ferma(lampo, az if lampo > 0.0 else TempestaNave.LUNA_NORD, 0.5)
+	if lampo > 0.0 and not alto:
+		RegiaLuce.tempesta.direzione = TempestaNave._verso(az, deg_to_rad(21.0))
 	# «fiato»: la scena vera, con una lei finta (una luce rosa) alla fossa. «onda3.0»: la grande onda a 3 secondi dal vuoto.
 	var f_mare: FiatoDelMare = null
 	var rosa: OmniLight3D = null
@@ -98,13 +105,26 @@ func _scatto(out: String, c: PackedStringArray) -> void:
 		get_tree().root.add_child(f_mare)
 		f_mare.global_position = Vector3(cam.global_position.x, -1.0, cam.global_position.z - 6.0)
 	# «dito»: il viso sull'oblò a z 9; «palmo»: pulito con la mano; «muri»: i muri che piangono, al massimo
-	viva.vetri.mat.set_shader_parameter("disegno", 1.0 if op.has("dito") else 0.0)
-	viva.vetri.mat.set_shader_parameter("disegno_dove", Vector3(-20.07, 1.52, 9.0) if op.has("dito") else Vector3.ONE * 1e6)
+	viva.vetri.mat.set_shader_parameter("disegno", (1.0 if op.has("dito") else (0.45 if op.has("dito_a_meta") else 0.0)))
+	viva.vetri.mat.set_shader_parameter("disegno_dove", Vector3(-20.07, 1.52, 9.0) if op.has("dito") or op.has("dito_a_meta") else Vector3.ONE * 1e6)
 	viva.vetri.mat.set_shader_parameter("condensa", 0.75 if op.has("palmo") else 0.16)
 	if op.has("palmo"):
 		for k in 9:
 			viva.vetri.pulisci(Vector3(-20.07, 1.45 + k * 0.022, 8.86 + k * 0.035), 0.07)
 	Nave.bagnato = 0.8 if op.has("muri") else 0.0
+	# «ombra»: la cosa sulla cupola (solo ombra), da guardare con un lampo dall'alto
+	var cosa: Node3D = null
+	for o_ in op:
+		if o_.begins_with("striscia"):   # «striscia1.3»: a 1,3 secondi
+			cosa = SalaNave._cosa_fuori()
+			viva.add_child(cosa)
+			cosa.visible = true
+			SalaNave.striscia(cosa, float(o_.trim_prefix("striscia")) / SalaNave.OMBRA_S)
+	if op.has("ombra"):
+		cosa = SalaNave._cosa_fuori()
+		viva.add_child(cosa)
+		SalaNave.striscia(cosa, 0.45)
+		cosa.visible = true   # (parti_sala spegne quello che entra)
 	Nave._onda_t = NAN
 	viva.onda.set_process(true)
 	viva.onda._t = 60.1
@@ -115,17 +135,15 @@ func _scatto(out: String, c: PackedStringArray) -> void:
 			viva.onda.lancia(Vector3(cam.global_position.x, 0.0, cam.global_position.z))
 			viva.onda._t = Nave._onda_t - 0.5
 			viva.onda.arrivata = OndaSala.CORSA
+			viva.onda._lama.visible = true
 	for i in _attese:
-		t._imposta_direzione(az)
-		t.luce.visible = lampo > 0.0
-		t.luce.light_energy = t.energia_lampo * lampo
-		t._imposta_parametri(lampo, 0.0)
-		Nave.segna_lampo(lampo, Vector3(sin(az) * cos(t._elevazione), sin(t._elevazione), cos(az) * cos(t._elevazione)))
 		await get_tree().process_frame
 	await RenderingServer.frame_post_draw
 	var f := out.path_join(c[0] + ".jpg")
 	get_viewport().get_texture().get_image().save_jpg(f, 0.9)
 	print("salvato ", f)
+	if cosa:
+		cosa.free()
 	if f_mare:
 		f_mare.free()
 		rosa.free()

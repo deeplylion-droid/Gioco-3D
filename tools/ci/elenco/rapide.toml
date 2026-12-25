@@ -27,3 +27,7 @@ argomenti = "ripartenze"
 [[test]]
 nome = "Rapide: dalla gola d'ingresso alla pedana, a sette distanze dalle pareti"
 file = "test_rapide_ingresso.gd"
+
+[[test]]
+nome = "Rapide: i tre lampi, l'orma ripassata, il momento prima, le scaglie, il tubo"
+file = "test_rapide_stupore.gd"

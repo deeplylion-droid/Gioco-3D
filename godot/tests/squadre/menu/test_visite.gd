@@ -45,6 +45,26 @@ func _ritorno(s: MenuScena) -> void:
 	var visto := s.camera.global_transform.affine_inverse() * testa
 	check(s.di_spalle and visto.z > -2.0 and visto.z < -1.0 and visto.x > 0.3, "lei è qui davanti, a destra (%s)" % visto.snappedf(0.01))
 	check(sk.global_basis.z.dot(-s.camera.global_basis.z) > 0.8, "di spalle")
+	# ferma, ogni tanto le pare di sentire qualcosa
+	var massimo := 0.0
+	var quando := [s.visite.ascolta_a]
+	for i in 60 * 125:
+		await get_tree().process_frame
+		massimo = maxf(massimo, absf(rad_to_deg(s.tentacoli.testa.x)))
+		if s.visite.ascolta_a != quando[-1]:
+			quando.append(s.visite.ascolta_a)
+	var gi := s.visite.girate
+	var diverse := true
+	for i in range(1, gi.size()):
+		diverse = diverse and absf(gi[i] - gi[i - 1]) >= 3.0
+	var passi := []
+	for i in range(1, quando.size()):
+		passi.append(quando[i] - quando[i - 1])
+	check(gi.size() >= 3 and gi.size() <= 6 and passi.all(func(x): return x >= 19.9 and x <= 40.1), "gira appena la testa ogni 20-40 s (%d volte)" % gi.size())
+	check(diverse and massimo > 4.0 and massimo <= 13.1, "pochi gradi (%.1f), mai due volte uguale" % massimo)
+	s.visite.abbassa()
+	await _frames(70)
+	check(s.tentacoli.testa.y > 0.3 and s.visite.spalle == 1.0, "con Nuova partita abbassa la testa e non si gira")
 	var t := s.visite.girati()
 	check(t > 0.0 and t <= 1.0, "si gira in %.1f s" % t)
 	await _frames(int(t * 60.0) + 12)

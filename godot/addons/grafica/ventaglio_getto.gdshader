@@ -6,6 +6,8 @@ render_mode blend_mix, depth_draw_never, cull_disabled, specular_schlick_ggx;
 uniform sampler2D schermo : hint_screen_texture, filter_linear_mipmap, repeat_disable;
 uniform vec3 tint : source_color = vec3(0.88, 0.94, 1.0);
 uniform float bagliore = 0.0;
+/** Luce minima al buio: conta solo dove intorno è quasi nero (l'arma deve dire dove cade), in una stanza illuminata è zero. */
+uniform float minimo = 0.0;
 uniform float forza : hint_range(0.0, 1.0) = 0.0;
 // Quanto l'orlo si alza dalla superficie (la meta' del raggio per il metallo, quasi zero sul vetro).
 uniform float alza = 0.35;
@@ -53,6 +55,7 @@ void fragment() {
 	ALBEDO = mix(tint * 0.15, tint * 0.3 + vec3(0.5), schiuma);
 	vec3 intorno = textureLod(schermo, SCREEN_UV, 5.5).rgb;
 	EMISSION = (dietro * mix(1.0, 0.3, schiuma) + intorno * (1.8 * schiuma + 1.2 * fres)) * tint + tint * bagliore * (0.35 + 0.9 * schiuma + 0.5 * fres);
+	EMISSION += tint * minimo * (1.0 - smoothstep(0.0, 0.08, dot(intorno, vec3(0.33)))) * (0.15 + 0.85 * schiuma);
 	ROUGHNESS = mix(0.04, 0.35, schiuma);
 	SPECULAR = 1.0;
 	BACKLIGHT = tint * 0.35 * schiuma;

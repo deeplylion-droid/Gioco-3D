@@ -42,7 +42,7 @@ void fragment() {
 	float macchia = smoothstep(0.42, 0.80, texture(trama, vec3(r.x * 1.9, r.y * 0.55, r.z * 1.9) + 0.27).b);
 	col *= mix(1.0, 0.62, macchia * sporco);
 	float mano = texture(tex_ditate, r.xy * 1.6 + vec2(0.31, 0.0)).r * ditate * smoothstep(0.0, 0.15, r.z);
-	float cucitura = exp(-pow((r.z - 0.012 - 0.004 * sin(r.y * 23.0)) / 0.0017, 2.0)) * smoothstep(2.72, 2.80, r.y) * liscio;
+	float cucitura = exp(-(((r.z - 0.012 - 0.004 * sin(r.y * 23.0)) / 0.0017) * ((r.z - 0.012 - 0.004 * sin(r.y * 23.0)) / 0.0017))) * smoothstep(2.72, 2.80, r.y) * liscio;
 	float ruvido = mix(0.36, 0.26, bagnato) + 0.14 * (t2.b - 0.5) + 0.10 * macchia * sporco + 0.18 * mano;
 	// --- dove cede. Le crepe nascono dall'orbita e corrono all'indietro: con «crepe» crescono, si biforcano, si aprono
 	vec3 dt = r - TESTA;
@@ -55,7 +55,7 @@ void fragment() {
 	float mezza = quanto * (0.45 + 4.2 * cr.b) * (0.55 + 0.55 * crepe) * mix(0.75, 1.25, t2.b);   // mm, mezza larghezza
 	float sfuma = max(fwidth(da), 0.25);
 	float crepa = smoothstep(-sfuma, sfuma, mezza - da) * step(0.02, quanto) * vicino;
-	float labbro = exp(-pow((da - mezza - 1.3) / 1.2, 2.0)) * quanto * vicino;
+	float labbro = exp(-(((da - mezza - 1.3) / 1.2) * ((da - mezza - 1.3) / 1.2))) * quanto * vicino;
 	// la ragnatela sottile della vernice, solo accanto alle crepe: scura, senza luce
 	float rete = (1.0 - smoothstep(0.10, 0.45, cr.a * 6.0)) * exp(-da / 7.0) * quanto * vicino * (1.0 - crepa);
 	// --- acqua: gocce (celle 3D tagliate dalla superficie) e rivoli che scendono
@@ -71,7 +71,7 @@ void fragment() {
 	float rivolo = smoothstep(0.55, 0.95, texture(trama, vec3(r.x * 3.1, r.y * 0.33 + TIME * 0.035, r.z * 3.1)).g) * bagnato;
 	// --- i denti che premono da dentro
 	float yb = 3.700 + 1.05 * r.x * r.x;
-	float arco = exp(-pow((r.y - yb) / 0.020, 2.0)) * (1.0 - smoothstep(0.10, 0.145, abs(r.x))) * smoothstep(0.12, 0.2, r.z);
+	float arco = exp(-(((r.y - yb) / 0.020) * ((r.y - yb) / 0.020))) * (1.0 - smoothstep(0.10, 0.145, abs(r.x))) * smoothstep(0.12, 0.2, r.z);
 	float dente = pow(abs(cos(r.x * PI / 0.026 + 0.6 * sin(r.x * 31.0))), 0.7);
 	float spinge = preme * arco;
 	float h = 0.0006 * rivolo - 0.0050 * crepa + 0.0012 * labbro - 0.0004 * rete + 0.0006 * cucitura + 0.0100 * spinge * dente;

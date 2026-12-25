@@ -133,6 +133,7 @@ func _prepara(lei: Node3D) -> void:
 	viewport.name = "Specchio"
 	viewport.size = [Vector2i(480, 270), Vector2i(720, 405), Vector2i(960, 540)][clampi(WaterManager.quality, 0, 2)]
 	viewport.transparent_bg = true
+	viewport.msaa_3d = Viewport.MSAA_4X if WaterManager.quality > 0 else Viewport.MSAA_2X
 	viewport.use_hdr_2d = true
 	viewport.positional_shadow_atlas_size = 0
 	viewport.audio_listener_enable_3d = false

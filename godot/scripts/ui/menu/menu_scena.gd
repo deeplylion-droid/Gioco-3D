@@ -47,6 +47,8 @@ var logo: TextureRect
 
 ## Quota del pelo dell'acqua (m, mondo).
 var livello := 2.05
+## L'apertura: 1 siamo sotto, vicini, e guardiamo in su (lei intera ed enorme nel cerchio della superficie); 0 al nostro posto.
+var emerge := 0.0
 ## Di quanto la camera è scesa sotto la sua quota (m): l'emersione, «Esci».
 var tuffo := 0.0
 ## Quanto sono accese le vene sott'acqua, e di quanto la luce le risale oltre il pelo (la possessione).
@@ -113,6 +115,9 @@ var _punto: MeshInstance3D
 var _pulito: Image
 var _pulito_tex: ImageTexture
 var _tw_vetro: Tween
+var _cerchio: ShaderMaterial
+var _rett_cerchio: ColorRect
+var _lampeggiato := false
 
 
 ## Prepara la scena: spegne le luci del titolo di prima, allaga la sala e mette le luci nuove.
@@ -416,6 +421,21 @@ func _vetro_davanti() -> void:
 	_vetro.set_shader_parameter(&"pulito", _pulito_tex)
 	r.material = _vetro
 	l.add_child(r)
+	_rett_cerchio = ColorRect.new()
+	_rett_cerchio.name = "Cerchio"
+	_rett_cerchio.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	_rett_cerchio.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_cerchio = ShaderMaterial.new()
+	_cerchio.shader = preload("res://shaders/menu/da_sotto.gdshader")
+	_cerchio.set_shader_parameter(&"rumore", load(RUMORE))
+	_rett_cerchio.material = _cerchio
+	_rett_cerchio.visible = false
+	# (un livello suo: due passaggi che leggono lo schermo nello stesso livello leggono la stessa copia)
+	var su := CanvasLayer.new()
+	su.name = "VetroSotto"
+	su.layer = 43
+	add_child(su)
+	su.add_child(_rett_cerchio)
 	if logo:
 		_logo_mat = ShaderMaterial.new()
 		_logo_mat.shader = preload("res://shaders/menu/logo_smalto.gdshader")
@@ -459,11 +479,22 @@ func aggiorna(delta: float) -> void:
 	var avanti := guarda - pos
 	avanti.y = 0.0
 	guarda += avanti.normalized().cross(Vector3.UP) * float(p[3])
+	camera.fov = FOV
+	if emerge > 0.0:
+		# sotto, a tre metri, lo sguardo in su: la si vede dai tentacoli al ricciolo
+		var e := emerge * emerge * (3.0 - 2.0 * emerge)
+		pos = pos.lerp(Vector3(sin(a) * 3.7 - 0.15, 1.35 + 0.25 * smoothstep(0.0, T_SALE, _t), cos(a) * 3.7), e)
+		guarda = guarda.lerp(Vector3(-1.25, 3.55, 0.0), e)
+		camera.fov = lerpf(FOV, 63.0, e)
 	camera.look_at_from_position(pos, guarda, Vector3.UP)
 	camera.rotate_object_local(Vector3.BACK, deg_to_rad(gradi * 0.6))
 	# (la scossa, due pixel, solo sull'immagine: l'acqua resta dov'è)
 	camera.h_offset = 0.0016 * sin(_t * 90.0) * _scossa
 	camera.v_offset = 0.0024 * cos(_t * 77.0) * _scossa
+	if emerge > 0.0:
+		# il cerchio sta intorno a lei, qualunque sia la forma dello schermo
+		var c := camera.unproject_position(Vector3(0.12, 3.5, 0.0)) / camera.get_viewport().get_visible_rect().size
+		_cerchio.set_shader_parameter(&"centro", Vector2(clampf(c.x, 0.3, 0.8), 0.43))
 	var d := camera.global_basis.x
 	var pend := Vector2(d.x, d.z).normalized() * tan(deg_to_rad(gradi))
 	var post := _post()
@@ -481,12 +512,13 @@ func aggiorna(delta: float) -> void:
 	_luce_cupola.visible = int(Grafica.valore("nebbia")) == 0
 	var lampo := tempesta.intensita if tempesta else 0.0
 	for m in _fasci:
+		m.set_shader_parameter(&"forza", 0.075 if emerge <= 0.0 else 0.0)
 		m.set_shader_parameter(&"pelo", livello)
 		m.set_shader_parameter(&"lampo", lampo)
 	_pulviscolo.set_shader_parameter(&"pelo", livello)
 	_pulviscolo.set_shader_parameter(&"luce", luce_a)
 	var linea := linea_schermo()
-	_vetro.set_shader_parameter(&"pelo", linea.x)
+	_vetro.set_shader_parameter(&"pelo", linea.x if emerge <= 0.0 else 3.0)
 	_vetro.set_shader_parameter(&"pende", linea.y)
 	_vetro.set_shader_parameter(&"colata", colata)
 	var mis := camera.get_viewport().get_visible_rect().size
@@ -519,11 +551,7 @@ func aggiorna(delta: float) -> void:
 # --- La regia ---------------------------------------------------------------------------------------
 
 func _dirigi(delta: float) -> void:
-	# l'emersione: mezzo secondo di nero sott'acqua, il lampo, poi l'obiettivo rompe il pelo
-	tuffo = 0.95 * (1.0 - smoothstep(0.9, 2.0, _t)) + 0.05 * sin(clampf(_t - 1.9, 0.0, 9.0) * 2.6) * exp(-maxf(_t - 1.9, 0.0) * 0.9) * smoothstep(1.9, 2.1, _t)
-	tuffo = maxf(tuffo, 0.0)
-	colata = clampf(1.0 - (_t - 1.75) / 2.0, 0.0, 1.0) if _t > 1.75 else 0.0
-	accensione = 1.2 * (1.0 if _t > 2.35 else (0.75 if _t > 1.95 and _t < 2.05 or _t > 2.2 else 0.12))
+	_apertura()
 	if sospesa and regia.fase != MenuRegia.Fase.RITIRA:
 		regia.fermo = 0.0
 	else:
@@ -552,6 +580,39 @@ func _dirigi(delta: float) -> void:
 		scossa(0.7)
 		Nave.spinta(0.5, 0.8)
 		suona(&"nave_colpo_lontano", -4.0)
+
+
+## Le prime battute (s): il cerchio si apre, il lampo, si sale, si è fuori.
+const T_LAMPO := 0.55
+const T_SALE := 1.45
+const T_FUORI := 2.25
+
+func _apertura() -> void:
+	# (di spalle o all'alba non c'è lei lassù: si comincia già fuori, col vetro che cola)
+	var sotto_il_pelo := visite == null or not visite.visita in [&"ritorno", &"alba"]
+	if sotto_il_pelo and _t < T_FUORI:
+		emerge = 1.0 - smoothstep(T_SALE, T_FUORI + 0.25, _t)
+		var apre := smoothstep(0.10, 0.95, _t)
+		_cerchio.set_shader_parameter(&"raggio", 0.46 * apre + 1.9 * pow(clampf((_t - T_SALE) / (T_FUORI - T_SALE), 0.0, 1.0), 2.2))
+		_cerchio.set_shader_parameter(&"tempo", _t)
+		if not _lampeggiato and _t >= T_LAMPO and tempesta:
+			_lampeggiato = true
+			tempesta.lampo_ora(1.25, 0.9, PI * 0.82)
+	else:
+		emerge = 0.0
+	_dentro_il_cerchio(emerge > 0.0)
+	var da := T_FUORI if sotto_il_pelo else 0.0
+	colata = clampf(1.0 - (_t - da) / 2.0, 0.0, 1.0) if _t >= da else 0.0
+	accensione = 1.2 * (1.0 if _t > da + 0.6 else (0.75 if (_t > da + 0.2 and _t < da + 0.3) or _t > da + 0.45 else 0.10))
+
+
+## Sotto: il pelo vero e la nebbia dell'acqua non servono (il cerchio li fa sull'immagine finita, campana compresa).
+func _dentro_il_cerchio(si: bool) -> void:
+	if _rett_cerchio.visible == si and acqua.visible != si:
+		return
+	_rett_cerchio.visible = si
+	acqua.visible = not si
+	sotto.visible = not si
 
 
 ## Lei, ogni fotogramma: i tentacoli sott'acqua, l'occhio, la palpebra (del copione o del peso, quando la nave sbanda).
@@ -689,10 +750,10 @@ func scossa(quanto: float) -> void:
 	_scossa = maxf(_scossa, quanto)
 
 
-func suona(nome: StringName, db: float) -> void:
+func suona(nome: StringName, db: float, tono := 1.0) -> void:
 	var audio := get_node_or_null(^"/root/Audio")
 	if audio and CATALOGO.SUONI.has(nome):
-		audio.call(&"suona", nome, null, db)
+		audio.call(&"suona", nome, null, db, tono)
 		return
 	# lo stesso file del finale (FinaleCulla._suona), finché non è nel catalogo
 	var mio := "res://audio/finale/%s.ogg" % nome
@@ -753,6 +814,26 @@ func _pulisci(p: Vector2) -> void:
 			if x * x + y * y <= 16 and q.x >= 0 and q.y >= 0 and q.x < 160 and q.y < 90:
 				_pulito.set_pixelv(q, Color.WHITE)
 	_pulito_tex.update(_pulito)
+
+
+## Una voce scelta o premuta suona d'acqua: ognuna la sua goccia, «Esci» sta sotto e suona sorda. Mai un clic, e mai il do che
+## chiude la sigla.
+const GOCCE := {&"Continua": &"goccia_sol", &"NuovaPartita": &"goccia_mi", &"Opzioni": &"goccia_la", &"Comandi": &"goccia_si"}
+
+## [suono, dB, tono] di una voce scelta o premuta. (I due ui_goccia li porta audio: finché mancano, l'ondina di prima.)
+static func suono_della_voce(voce: StringName, premuta := false) -> Array:
+	var esci := voce == &"Esci"
+	if premuta:
+		return [&"ui_goccia_premi", 0.0, 0.7 if esci else 1.0] if CATALOGO.SUONI.has(&"ui_goccia_premi") \
+				else [&"goccia_sciabordio", -8.0, 0.55 if esci else 1.0]
+	if esci:
+		return [&"ui_goccia_esci", -2.0, 1.0] if CATALOGO.SUONI.has(&"ui_goccia_esci") else [&"goccia_sciabordio", -11.0, 0.62]
+	return [GOCCE.get(voce, &"goccia_mi"), -13.0, 1.0]
+
+
+func goccia(voce: StringName, premuta := false) -> void:
+	var g := suono_della_voce(voce, premuta)
+	suona(g[0], g[1], g[2])
 
 
 # --- Il mare oltre la cupola -------------------------------------------------------------------------

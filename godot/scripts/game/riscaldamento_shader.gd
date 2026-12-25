@@ -13,7 +13,7 @@ extends Node
 
 signal finito
 
-## Solo per i test col renderer vero (su llvmpipe tutto insieme non sta in memoria, o nel tempo): senza i campioni delle
+## Solo per i test col renderer vero e per la prova su Vulkan della CI (--riscaldamento-base) (su llvmpipe tutto insieme non sta in memoria, o nel tempo): senza i campioni delle
 ## squadre, che compila test_campioni_squadre; e senza lei all'oblò e la lancia, che guarda test_riscaldamento_pipeline.
 static var senza_squadre := false
 static var senza_lei := false
@@ -38,6 +38,10 @@ var _peggiore_ms := 0.0
 
 
 func _ready() -> void:
+	# (la prova su Vulkan della CI: su llvmpipe ogni pipeline resta in RAM, e con tutte il runner non arriva in gioco)
+	if OS.get_cmdline_user_args().has("--riscaldamento-base"):
+		senza_squadre = true
+		senza_lei = true
 	_materiali = materiali()
 	totale = _materiali.size() * 2
 	_run.call_deferred()
@@ -134,7 +138,10 @@ func _run() -> void:
 		if not is_inside_tree():
 			return
 	# 2. le pipeline: i materiali disegnati fuori vista (solo col renderer vero)
-	if DisplayServer.get_name() != "headless" and RenderingServer.get_rendering_device() != null:
+	# (--senza-riscaldamento: solo per le partenze della Prova su Vulkan; niente disegni prima, e llvmpipe compila quello che
+	# si vede. Quello che si prova lì è arrivare, morire, ripartire e uscire)
+	if DisplayServer.get_name() != "headless" and RenderingServer.get_rendering_device() != null \
+			and not OS.get_cmdline_user_args().has("--senza-riscaldamento"):
 		await _disegna()
 	fatti = totale
 	concluso = true

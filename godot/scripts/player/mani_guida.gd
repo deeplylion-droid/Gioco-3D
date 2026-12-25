@@ -122,7 +122,7 @@ func passo(dt: float) -> void:
 			var trema := corpo.tremore()
 			if trema > 0.01:
 				var t := Time.get_ticks_msec() * 0.001
-				b.origin += Vector3(sin(t * 57.0 + lato), sin(t * 63.0), cos(t * 51.0)) * 0.002 * trema
+				b.origin += Vector3(sin(t * 57.0 + lato), sin(t * 63.0), cos(t * 51.0)) * (0.0036 if lato == Corpo.SINISTRA else 0.002) * trema
 	braccio.polso = b
 
 

@@ -457,6 +457,8 @@ func _apply_level() -> void:
 	if _surface:
 		_surface.position = Vector3(0.0, level - global_position.y if is_inside_tree() else level, 0.0)
 		_surface.visible = level > bottom + 0.005
+	if material:
+		material.set_shader_parameter(&"alta", maxf(level - bottom, 0.0))
 	_mark_dirty()
 
 
@@ -464,6 +466,7 @@ func _apply_style() -> void:
 	if material == null:
 		return
 	var st := style if style else WaterStyle.new()
+	material.set_shader_parameter(&"alta", maxf(level - bottom, 0.0))
 	material.set_shader_parameter("absorption", st.absorption)
 	material.set_shader_parameter("turbidity", st.turbidity)
 	material.set_shader_parameter("scatter_color", st.scatter_color)
@@ -499,7 +502,7 @@ func _on_quality_changed(q: int) -> void:
 	# riflessi
 	var mode := 1
 	if q == 0:
-		mode = 0
+		mode = 0 if capture_env_cubemap else 1   # (senza cubemap non avrebbe niente da riflettere: una lastra nera)
 	elif q == 2 and planar_reflection_on_high:
 		mode = 2
 	material.set_shader_parameter("ssr_steps", [12, 20, 28][q])

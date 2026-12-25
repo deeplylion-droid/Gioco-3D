@@ -38,14 +38,30 @@ Nave.sfasa(a, &"ferma", 4.0)                                     # «è lei»: a
 - Memoria degli scatti: circa 7 GB invece dei 14 della sala intera, perché `tests/nave/parti_sala.gd` toglie le parti lontane prima che
   entrino in scena.
 
-## Scritto ma spento (0.8.0): mai guardato in uno scatto
-- **La grande onda** (`Nave.onde_grandi = false`): il moto è provato in `test_nave`, la lama d'acqua (`OndaSala`) e la cupola sommersa no.
-- **Il viso col dito** sull'oblò (`vetri_appannati.gd`, `col_dito = false`). La condensa che si pulisce col getto è accesa, non guardata.
-- **I muri che piangono**: `nave_velo()` è già in `wet_surface`, ma vale solo con `ZonaNave.bagnato` sopra zero, e nessuna zona lo usa.
-- Il lampo e il soffitto: `SalaNave._fogli` chiude soffitto e pareti alte alla luce del lampo (prima la attraversava); si torna indietro svuotando la lista.
-- **Le pulci di mare** (`PulciDiMare`) e **i coni di luce** (`Fascio`): nessuna zona li mette ancora.
-- **L'ombra sulla cupola**: nessuno la chiama ancora.
+## Acceso nella 0.8.0
+| Cosa | Quando | Si spegne con |
+|---|---|---|
+| L'ombra sulla cupola: 2,6 s, un corpo e nove nastri strisciano fuori dal vetro in tre strattoni, un lampo lungo per ognuno (0,42, 1,24 e 2,05 s); la bambola la segue con l'occhio | una volta, prima del blackout, nella piscina, fermo da 2 s a guardare in alto (`Regista.chiedi_meraviglia(&"ombra_cupola")`) | `Nave.attiva = false` |
+| La grande onda, l'unica del capitolo: 3 s di pendenza, il vuoto, il colpo, la cupola sott'acqua, i buchi che versano, la lama sul pavimento con una mano dentro | dal portone della sala aperto (`&"grande_onda"`), riprova ogni 5 s finché si è in sala | `Nave.onde_grandi = false` |
+| Il viso col dito sull'oblò | una volta, da vicino, guardandolo per 1,8 s | `vetri_appannati.gd`, `col_dito` |
+| I muri che piangono | torre 0,5 e condotte 0,6: un velo (`velo_muro.gdshader`) steso sopra i materiali del modello, solo dove è bagnato e mai col preset basso. La roccia delle rapide ha uno shader suo e non piange; la stazione è asciutta | `ZonaNave.bagnato`, `ZoneCapitolo._piangi` |
+| Le pulci di mare | due posti nella sala; col preset basso la metà | `PulciDiMare.accese`, opzione «pulci» |
+| Il cono di luce del lampione, uno solo in sala; uno sulla lanterna della stazione | sempre che la lampada sia accesa | `Fascio`, forza 0,08 |
+| La pioggia porta la luce che ha dietro: mai una riga accesa contro il nero | sempre | |
+| Il deposito dei premi: asciutto, aria ferma, polvere d'oro, due lampade che pendono, un cono | la pioggia si risente e l'oro si spegne quando rubano la tessera | `ZoneCapitolo._vesti_deposito` |
+| Pendono: lucine e liane delle rapide, le quattro quinte e la mantovana del palco (le quinte di lato, un grado). Le campane dello show no, sono un enigma | quando la zona è pronta | `_vesti_rapide`, `_vesti_show` |
+| La stazione: tutto fermo, si muove solo la barchetta; il cono si spegne con la lanterna | sempre | |
+| Preset basso (particelle basse): strisce di pioggia 3/5, schizzi, granelli e pulci la metà, niente velo sui muri | da solo | |
+| Zone: rapide, vasca dello show, torre, condotte, tunnel, stazione (`innesti/sala/20_atmosfera.tscn`) | da sole | `--senza-innesti=20_atmosfera` |
 
-## Non misurato
-Il costo sulla scheda del giocatore, la memoria della sala intera, le metriche del buio leggibile. Gli scatti sono della sala montata a
-pezzi; tranne `ingresso_prima` e `buco_prima` sono senza VoxelGI né sonde (`LEGGERA=1`), quindi col rimbalzo della luce diverso dal gioco.
+Gli scatti sono in `docs/visione/scatti/atmosfera/080/`, della sala montata a pezzi, senza VoxelGI né sonde (`LEGGERA=1`): il rimbalzo della
+luce nel gioco è diverso. Ombra, onda e mano sono messe in posa a un istante: il movimento non è stato guardato.
+
+
+### I conti (25 dicembre, `test_conti`, preset alto)
+- `test_conti` misura le zone caricate da sole, senza `ZoneCapitolo`: il velo sui muri va aggiunto a mano, uno shader per zona. Torre 27+1
+  su 28 (al limite), condotte 23+1 su 27.
+- Sala: 48 shader. Cinque sono della nave (oblò, cono, pioggia, cerchi, schizzi); quelli della grande onda e dell'ombra ci sono solo mentre si
+  vedono. Chi porta gli altri lo dice `tests/nave/sonda_shader_sala.gd`: cinque vengono dalla torta, uno dalla flotta, uno dalle rapide.
+- Il costo vero sulla scheda video non è misurato: qui c'è solo il renderer software.
+- Fogli: `foglio_C.jpg` (prima e dopo, preset alto) e `foglio_D_basso.jpg`. Lo scatto delle condotte è di prima dell'ultimo ritocco ai rivoli.

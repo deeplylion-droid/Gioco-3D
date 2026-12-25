@@ -25,6 +25,9 @@ var _altezza := -1.9
 var solo_ombra_calda := false
 ## Un'altezza decisa dalla scena (NAN: la decide [method tocca]).
 var altezza_fissa := NAN
+## La sua distanza dal telo adesso: più è vicina alla lampada, più l'ombra è enorme ([constant VICINA]: tre volte lei).
+const VICINA := -6.0
+var fondo := Z
 var _x := 0.0
 var _x_voluta := 0.0
 var _sk: Skeleton3D
@@ -130,9 +133,9 @@ func tocca(p: Vector3) -> void:
 	if _sk == null:
 		return
 	var m := to_local(osso(chi_preme))
-	var k := ingrandisce()
+	var k := (TeatroOmbre.TELO_Z - LAMPADA.z) / (fondo - LAMPADA.z)
 	# (il polso: il palmo sta 12 cm più in là)
-	var o := LAMPADA + (Vector3(p.x - 0.14, p.y, TeatroOmbre.TELO_Z) - LAMPADA) / k
+	var o := LAMPADA + (Vector3(p.x - 0.11 * k, p.y, TeatroOmbre.TELO_Z) - LAMPADA) / k
 	_x_voluta = clampf(lei.position.x + o.x - m.x, -5.6, 5.6)
 	altezza = clampf(_altezza + (o.y - m.y), -2.9, -0.9) if presenza > 0.6 else altezza
 	if presenza < 0.3:
@@ -175,7 +178,7 @@ func _process(delta: float) -> void:
 	_altezza = lerpf(_altezza, altezza, 1.0 - exp(-delta * 3.0))
 	var c := smoothstep(0.0, 1.0, presenza)
 	# sale dal canale e ci ridiscende
-	lei.position = Vector3(_x, _altezza - (1.0 - c) * 2.6, Z)
+	lei.position = Vector3(_x, _altezza - (1.0 - c) * 2.6, fondo)
 	if lei.visible != (presenza > 0.005):
 		lei.visible = presenza > 0.005
 	lampada.light_energy = energia * c * (0.94 + 0.06 * sin(_t * 2.3))
@@ -183,6 +186,6 @@ func _process(delta: float) -> void:
 	if telo:
 		telo.rimanda(&"lei", ROSA, 0.55 * c if lampada.visible else 0.0, _guarda.x)
 	# un lume, non un'alba: la lampada guarda dove siete voi due, il resto del telo resta nero
-	var verso_x := lerpf(_guarda.x, sul_telo(Vector3(lei.position.x, 1.9, Z)).x + 0.5, 1.0 - exp(-delta * 4.0))
+	var verso_x := lerpf(_guarda.x, sul_telo(Vector3(lei.position.x, 1.9, fondo)).x + 0.5, 1.0 - exp(-delta * 4.0))
 	_guarda = Vector3(verso_x, 1.75, TeatroOmbre.TELO_Z)
 	lampada.look_at(to_global(_guarda))

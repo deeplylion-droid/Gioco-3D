@@ -179,8 +179,10 @@ func _run() -> void:
 		ris.call(&"carica_subito")
 		await _frames(30)
 	var fiume := ris.get_node(^"Fiume/FiumeLento") as FiumeLento
-	await _vai("nel capannone fino all'imbarco", [(ris.get_node(^"Fiume/Marker/Ingresso") as Node3D).global_position,
-		(ris.get_node(^"Fiume/Marker/FineFila") as Node3D).global_position, (ris.get_node(^"Fiume/Marker/Imbarco") as Node3D).global_position])
+	var casa_fiume := ris.get_node(^"Fiume") as Node3D
+	var nel_mondo := func(q: Vector3) -> Vector3: return casa_fiume.to_global(q)
+	await _vai("nel capannone fino all'imbarco", [(ris.get_node(^"Fiume/Marker/Ingresso") as Node3D).global_position]
+			+ preload("res://scripts/risalita/fiume_gioco.gd").fila_a_piedi().map(nel_mondo) + [(ris.get_node(^"Fiume/Marker/Imbarco") as Node3D).global_position])
 	print("  (scorciatoia: le paratie girate per il giro giusto, lo prova test_risalita)")
 	(fiume.get_node(^"Paratia1") as ParatiaFiume).a_destra = false
 	(fiume.get_node(^"Paratia3") as ParatiaFiume).a_destra = false
@@ -203,6 +205,8 @@ func _run() -> void:
 	inf.get_node(^"Interruttore").set(&"powered", true)
 	inf.call(&"_su_keycard", null)   # (la porta è in due tempi: la keycard la spalanca, test_infermeria_gioco)
 	await _frames(200)   # (l'anta si apre verso dentro in 2,6 s: si passa quando è contro il muro)
+	if LabirintoCieli.attivo:
+		await _vai("il labirinto dei cieli", LabirintoCieli.a_piedi().map(nel_mondo))
 	await _vai("dall'approdo, porta di servizio, zona del personale, infermeria, porta nord", [
 		porta.global_position + porta.global_basis.z * 0.8, porta.global_position - porta.global_basis.z * 1.5,
 		inf.to_global(Vector3(1.6, 0, 3.6)), inf.to_global(Vector3(1.8, 0, 1.6)), inf.to_global(Vector3(0.0, 0, 0.0)),

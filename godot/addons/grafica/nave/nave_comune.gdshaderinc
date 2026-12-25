@@ -50,13 +50,14 @@ vec2 nave_velo(vec3 wp, vec3 n, float quanto, float px) {
 	if (quanto * parete < 0.01) {
 		return vec2(0.0);
 	}
-	vec3 lato = normalize(vec3(n.z, 0.0, -n.x) + vec3(1e-4, 0.0, 0.0));
+	// l'asse del mondo più vicino, non la tangente: su una colonna la tangente gira e schiaccia i rivoli in righe fitte
+	vec3 lato = abs(n.x) > abs(n.z) * 1.07 ? vec3(0.0, 0.0, 1.0) : vec3(1.0, 0.0, 0.0);
 	float u = dot(wp, lato) + wp.y * dot(nave_giu.xyz, lato) / max(-nave_giu.y, 0.2);
 	float acqua = 0.0;
 	float teste = 0.0;
 	for (int k = 0; k < 2; k++) {
 		float fitte = 3.1 + 4.6 * float(k);
-		float x = u * fitte + 0.35 * sin(wp.y * 2.3 + u * 1.7) + 0.12 * sin(wp.y * 7.1 + float(k) * 2.0) + float(k) * 11.3;
+		float x = u * fitte + 0.9 * (nave_rumore(vec2(u * 0.9, wp.y * 0.55 + float(k) * 7.0)) - 0.5) + 0.22 * (nave_rumore(vec2(u * 2.7 + 5.0, wp.y * 2.1)) - 0.5) + float(k) * 11.3;
 		float c = floor(x);
 		float h = nave_hash(vec2(c, 5.0 + float(k)));
 		float dx = abs(fract(x) - 0.5) / fitte;                     // metri dal centro del rivolo

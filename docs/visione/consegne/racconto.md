@@ -25,9 +25,9 @@ passo». 90 s; chi non si sdraia arriva in fondo in 117 s. Scatti: `C_finale.jpg
 - File di altri toccati: `sala_sottomarino.gd` (una chiamata e una funzione, da `tunnel`), `menu_prova.gd` (una voce F9), `test_finale_tunnel.gd` (una riga).
 
 ## D. Sala e tecnici
-- Flotta: `innesti/sala/30_racconto_flotta.tscn`, 112 bianche e una arancione al posto dei fogli. **Manca:** che galleggino nella piscina al blackout.
+- Flotta: `innesti/sala/30_racconto_flotta.tscn`, 112 bianche e una arancione al posto dei fogli. A galla al blackout le mette `sala` (`OrdineSala`, spento finché `OrdineSala.gioco` è falso); da lì l'arancione torna: 40 s, si ferma davanti agli stivali.
 - Torta di sale: `TortaDiSale.nuova()`, il posto lo dà `sala`. Muro delle notti: `MuroNotti.nuovo(largo, alto)`, il muro lo dà `tecnici`.
-- **Manca:** le orme nei cinque posti.
+- Orme piccole: risveglio (`apertura`), stazione (`tunnel`), scala di servizio e fondo della torre (`innesti/fiume` e `innesti/torre`, `32_racconto_orme`). **Manca:** rapide.
 
 ## Secondo treno (24 dicembre, 22:25)
 - Soffitto rifatto: 298 disegni a grappoli, di misure e inclinazioni diverse, uno sopra l'altro. Nella luna c'è l'iride della medusa, scura: si scopre dopo.
@@ -67,3 +67,15 @@ Scatti: `E_disegni_falsi.jpg`.
   aperto da F9 non conta. Indietro: `FotoNera.seconda_accesa = false`. Scatto: `H_seconda_foto.jpg`.
 - **Gli incroci nel labirinto di fiume** (`innesti/fiume/31_racconto_falsi.tscn`, `IncrociLabirinto`): fogli, buche con la mano, foglio che cambia, il «no».
   Acceso solo con `LabirintoCieli.attivo`. Prova: `test_incroci_labirinto.gd`. Scatti: `G_labirinto.jpg`, fatti senza il fiume attorno e con una luce da scatto.
+- **La torta ha un perché:** tovaglia di carta, cinque piattini di cui uno solo sporco. Al buio, a due metri, una candelina si spegne da sola; a ogni ritorno ne manca
+  un'altra, cinque in tutto, e si salva. Scatto: `I_torta_candelina.jpg`.
+- **Orme:** l'acqua ora ha il pelo in rilievo e prende la luce. Sul cemento scuro senza una lampada vicina restano poco leggibili.
+- **I sedici retri** ci sono già: li ha disegnati `interfaccia` (`assets/ui/polaroid/retri.jpg`), coi soggetti di `racconto.md` 12.
+- **J1:** chi torna non trova né il falso né i nastri: sembra un posto nuovo. **J3:** sotto il falso c'è lo stesso foglio venuto male, coi colori fuori dai bordi; dopo 2,4 s cade
+  da solo e scopre il vero. Scatto: `L_j3_tre_strati.jpg`.
+- **Quadro dell'appello:** due classi con lo stesso nome in `ottanta`. Vale quella dei bambini; la nostra è in `scripts/racconto/scartati/`.
+- **Orme:** tolta la fila dietro l'angolo della scala, dove non c'è luce radente.
+- **La flotta sull'acqua vera:** a terra fino al blackout; al buio, a piscina vuota, non si vede; quando `RicordoSala` l'ha riempita e nessuno la guarda, galleggia. Il livello
+  si legge ogni volta da `Piscina/AcquaPozza` (`get_surface_height`), mai un numero fisso. Prova nel livello intero: `test_flotta_a_galla.gd`.
+- **Le lastre, le tacche, la riga alta e le orme nelle rapide** le hanno fatte `infermeria`, `materiali` e `rapide`. Resta la treccia rossa nella torre (`racconto`).
+

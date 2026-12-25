@@ -96,13 +96,14 @@ func _run() -> void:
 	await _volantino()
 	await _paura()
 	await _orecchio()
+	await _tradisce()
 	await _corpo()
 	print("test_gesti_interni: ", _ok, " ok, ", _ko, " ko")
 	get_tree().quit(1 if _ko else 0)
 
 
 func _semplici() -> void:
-	for nome: StringName in [&"carta", &"maniglia", &"specchio", &"fiocco"]:
+	for nome: StringName in [&"carta", &"maniglia", &"specchio", &"fiocco", &"telo"]:
 		var m := _cosa(Vector3(0.12, 0.3, 0.03), Vector3(0, 1.45, -1.0))
 		var volte := [0]
 		var o := await _uso(nome, m, volte)
@@ -253,4 +254,37 @@ func _orecchio() -> void:
 	_check(bool(t.save_state()["orecchio"]), "orecchio: si salva")
 	t._guarda = 0.0
 	Lei.vicinanza = 0.0
+	Lei.set_process(true)
+
+
+func _tradisce() -> void:
+	var t := c.tradisce
+	var g := c.mano(Corpo.SINISTRA)
+	Lei.set_process(false)
+	t._avvisa_tra = 0.0
+	t._armato = true
+	Lei.vicinanza = 0.6
+	await _passi(30)
+	_check(t.fa == &"segno" and c.segno_forza() > 0.3, "corpo: il segno si accende prima che lei si veda (%s %.2f)" % [t.fa, c.segno_forza()])
+	await _passi(160)
+	_check(t.fa == &"" and g.libera(), "corpo: e la mano torna giù")
+	_check(t._avvisa_tra > 30.0, "corpo: non lo rifà subito")
+	Lei.vicinanza = 0.0
+	t.scrolla()
+	await _passi(30)
+	_check(not g.libera(), "corpo: le dita scrollate")
+	p.water_pack.set_equipped(true, false)
+	p.water_pack.set_tank_amount(14.0)
+	Input.action_press(&"spray")
+	await _passi(6)
+	Input.action_release(&"spray")
+	_check(t.fa == &"" and g.libera(), "corpo: sparando si salta")
+	await _passi(60)
+	p.water_pack.set_tank_amount(0.0)
+	Input.action_press(&"spray")
+	await _passi(3)
+	Input.action_release(&"spray")
+	_check(t._scuote >= 0.0, "corpo: a vuoto la destra scuote la lancia")
+	await _passi(40)
+	_check(t._scuote < 0.0 and t.scossa() == Vector3.ZERO, "corpo: una volta sola")
 	Lei.set_process(true)

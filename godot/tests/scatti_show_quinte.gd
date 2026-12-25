@@ -31,6 +31,16 @@ func _run() -> void:
 	zona = (load("res://scenes/show_quinte/quinte_show.tscn") as PackedScene).instantiate()
 	zona.position = QuinteShow.ORIGINE
 	r.add_child(zona)
+	if OS.get_environment("SENZA_TEATRO") != "":
+		zona.set_physics_process(false)
+		for c: Node in [zona.dietro, zona.sipario, zona.recita, zona.regola, zona.teatro]:
+			c.free()
+	if OS.get_environment("SENZA_CAMERINI") != "":
+		# (per stare nella memoria del renderer software: solo il teatro)
+		zona.set_physics_process(false)
+		zona.camerini.set_process(false)
+		for c in zona.camerini.get_children():
+			c.free()
 	p = (load("res://scenes/player/player.tscn") as PackedScene).instantiate()
 	r.add_child(p)
 	zona.stato_recita = 2
@@ -39,6 +49,7 @@ func _run() -> void:
 	for n in nomi:
 		if has_method(StringName("_" + n)):
 			await call(StringName("_" + n))
+	print("SCATTI FINITI")
 	get_tree().quit()
 
 
@@ -151,7 +162,8 @@ var _viste := {}
 
 func disegna(si: bool) -> void:
 	get_viewport().disable_3d = not si
-	zona.teatro.acqua.process_mode = Node.PROCESS_MODE_INHERIT if si else Node.PROCESS_MODE_DISABLED
+	if is_instance_valid(zona.teatro):
+		zona.teatro.acqua.process_mode = Node.PROCESS_MODE_INHERIT if si else Node.PROCESS_MODE_DISABLED
 	for v in get_tree().root.find_children("*", "SubViewport", true, false):
 		var sv := v as SubViewport
 		if si and _viste.has(sv):
@@ -260,23 +272,34 @@ func _specchio() -> void:
 	await scatto("specchio_2", 3)
 
 
+## I camerini un posto per volta (tutti insieme finiscono la memoria del renderer software): SOLO=cam_tana, cam_costumi...
 func _camerini2() -> void:
 	zona.camerini.specchio.accendi()
-	mondo(Vector3(-36.6, 0, 41.8), Vector3(-40.4, 1.4, 41.6))
-	await fisica(260)
-	await scatto("cam_ricambi", 3)
-	mondo(Vector3(-36.0, 0, 41.6), Vector3(-34.6, 1.2, 44.6))
-	await fisica(40)
-	await scatto("cam_costumi", 3)
-	mondo(Vector3(-33.9, 0, 46.3), Vector3(-39.0, 1.35, 46.35))
-	await fisica(60)
-	await scatto("cam_foresta", 3)
-	mondo(Vector3(-41.6, 0, 46.9), Vector3(-46.5, 0.75, 47.7))
-	await fisica(40)
-	await scatto("cam_tana", 3)
-	mondo(Vector3(-46.6, 0, 47.6), Vector3(-51.6, 1.0, 46.3))
-	await fisica(40)
-	await scatto("cam_macchina", 3)
+	var solo := OS.get_environment("SOLO")
+	if solo in ["", "cam_ricambi"]:
+		mondo(Vector3(-36.6, 0, 41.8), Vector3(-40.4, 1.4, 41.6))
+		await fisica(200)
+		await scatto("cam_ricambi", 3)
+	if solo in ["", "cam_costumi"]:
+		mondo(Vector3(-36.0, 0, 41.6), Vector3(-34.6, 1.2, 44.6))
+		await fisica(200)
+		await scatto("cam_costumi", 3)
+	if solo in ["", "cam_foresta"]:
+		mondo(Vector3(-33.9, 0, 46.3), Vector3(-39.0, 1.35, 46.35))
+		await fisica(200)
+		await scatto("cam_foresta", 3)
+	if solo in ["", "cam_tana"]:
+		mondo(Vector3(-41.6, 0, 46.9), Vector3(-46.5, 0.75, 47.7))
+		await fisica(200)
+		await scatto("cam_tana", 3)
+	if solo in ["", "cam_carta"]:
+		mondo(Vector3(-45.6, 0, 46.45), Vector3(-45.4, 0.5, 47.3))
+		await fisica(200)
+		await scatto("cam_carta", 3)
+	if solo in ["", "cam_macchina"]:
+		mondo(Vector3(-46.6, 0, 47.6), Vector3(-51.6, 1.0, 46.3))
+		await fisica(200)
+		await scatto("cam_macchina", 3)
 
 
 ## La presa in ombra: 0,5 1,2 2,0 s, sul secondo tratto.
@@ -300,15 +323,17 @@ func _presa() -> void:
 ## Lei che esce dalla fossa: solo una sagoma orlata di rosa.
 func _fossa() -> void:
 	var g := zona.regola
-	g.comincia(1)
-	metti(TeatroOmbre.passerella(6.4), TeatroOmbre.passerella(6.4) * 0.0 + Vector3(0.5, 0.9, 2.6))
+	g.ruba = false
+	metti(TeatroOmbre.passerella(OmbraEsca.SEGNI[1]), Vector3(0.9, 1.5, TeatroOmbre.TELO_Z))
 	await fisica(8)
 	g.letale = false
-	g.faro.spegni(false)
 	g.stato = OmbraEsca.Stato.FERMO
 	g.lei.vattene(0.01)
 	await fisica(120)
-	print("chiamata: ", g.acqua.chiama())
+	# (la fine dell'ombra rubata: il telo acceso e vuoto, lei davanti)
+	g.faro.accendi()
+	g.faro.punta(p.global_position + Vector3(RubaOmbra.LUCE_DOVE.x, 1.12 + RubaOmbra.LUCE_DOVE.y, 0), true)
+	print("chiamata: ", g.acqua.chiama(g._davanti))
 	disegna(false)
 	var t := 0
 	while g.acqua.fase != AcquaDiLei.Fase.SU and t < 900:
@@ -342,3 +367,68 @@ func _gemella() -> void:
 	c.make_current()
 	await scatto("gemella_porta", 3)
 	c.queue_free()
+
+
+## Quanto costa ogni gruppo del camerino: si spegne uno alla volta e si rilegge il conto dei triangoli.
+func _conto() -> void:
+	zona.camerini.specchio.accendi()
+	mondo(Vector3(-37.4, 0, 41.2), Vector3(-36.2, 1.40, 39.0))
+	await fisica(260)
+	await _leggi("tutto")
+	for n: Node3D in [zona.camerini.specchio, zona.camerini.get_node("CamerinoStella"), zona.camerini.get_node("CamerinoStella/CostumiCamerino"), p]:
+		n.visible = false
+		await _leggi(String(n.name))
+		n.visible = true
+
+
+func _leggi(che: String) -> void:
+	await fotogrammi(3)
+	await RenderingServer.frame_post_draw
+	print("  conto %7d k  %4d  %s" % [RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_PRIMITIVES_IN_FRAME) / 1000,
+			RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_DRAW_CALLS_IN_FRAME), che])
+
+
+## L'ombra rubata, un fotogramma per ogni secondo chiesto in SECONDI (più «su»: lei fuori dall'acqua, sempre).
+func _rubata() -> void:
+	var g := zona.regola
+	metti(TeatroOmbre.passerella(OmbraEsca.SEGNI[1]), Vector3(2.6, 1.3, TeatroOmbre.TELO_Z))
+	await fisica(30)
+	g.comincia(1)
+	disegna(false)
+	var voluti := []
+	for q in OS.get_environment("SECONDI").split(",", false):
+		voluti.append(float(q))
+	var t := 0.0
+	while g.stato != OmbraEsca.Stato.RUBATA:
+		await get_tree().physics_frame
+	while g.stato == OmbraEsca.Stato.RUBATA:
+		await get_tree().physics_frame
+		t += 1.0 / 60.0
+		if not voluti.is_empty() and t >= float(voluti[0]):
+			disegna(true)
+			await scatto("rubata_%.1f" % float(voluti.pop_front()), 3)
+			disegna(false)
+		if g.acqua.fase == AcquaDiLei.Fase.SU and g._rubata._su > 0.9:
+			disegna(true)
+			await scatto("rubata_su", 3)
+			return
+
+
+## Il riflesso che alza la mano, e poi che se ne va verso i costumi.
+func _riflesso() -> void:
+	var s := zona.camerini.specchio
+	s.accendi()
+	mondo(Vector3(-37.2, 0, 41.2), Vector3(-36.4, 1.45, 39.0))
+	disegna(false)
+	await fisica(200)
+	s._giacca.fase = GemellaGiacca.Fase.COPIA
+	s._giacca._corpo.visible = true
+	while s._giacca.fase != GemellaGiacca.Fase.MANO or s._giacca._t < 1.2:
+		await get_tree().physics_frame
+	disegna(true)
+	await scatto("riflesso_mano", 3)
+	disegna(false)
+	while s._giacca.fase != GemellaGiacca.Fase.VA or s._giacca._t < 1.6:
+		await get_tree().physics_frame
+	disegna(true)
+	await scatto("riflesso_va", 3)

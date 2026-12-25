@@ -43,6 +43,8 @@ func _vai() -> void:
 		await _tubo(tubo, i)
 		i += 1
 	print("eventi: ", eventi)
+	var nastri := sala.serp.lei.find_child("NastriPetto", true, false) as NastriPetto if sala.serp.lei else null
+	ok(nastri != null and nastri.skin != null and nastri.visible and nastri.get_node_or_null(nastri.skeleton) is Skeleton3D, "il petto di lei è sempre coperto dai suoi nastri")
 	await _spalle()
 	if Serpentone.BRACCIA:
 		await _fondo()
