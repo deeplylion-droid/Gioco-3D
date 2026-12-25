@@ -48,5 +48,8 @@ func _run() -> void:
 	f.close()
 	f = FileAccess.open(a[1] + ".json", FileAccess.WRITE)
 	f.store_string(JSON.stringify(sorg))
+	for s2 in root.find_children("*", "MeshInstance3D", true, false):
+		if "elenco" in a:
+			print("MESH ", s2.get_parent().name, "/", s2.name, " ", (s2.global_transform * s2.get_aabb()).position.snapped(Vector3.ONE * 0.1), " ", s2.get_aabb().size.snapped(Vector3.ONE * 0.1))
 	print("triangoli ", tri.size() / 9, " pozze ", acqua.size() / 9, " sorgenti ", sorg.size())
 	quit()

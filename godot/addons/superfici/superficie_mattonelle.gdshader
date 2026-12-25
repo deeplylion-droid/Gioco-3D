@@ -16,6 +16,9 @@ uniform float fuga_meta = 0.012;
 uniform float inclina = 0.014;
 uniform float rotte = 0.04;
 uniform float mancanti = 0.0;
+/** quante sono state rimesse con mattonelle di un'altra partita, e il loro colore */
+uniform float rimesse : hint_range(0.0, 1.0) = 0.0;
+uniform vec3 tinta_rimesse : source_color = vec3(0.3);
 /** sposta la griglia (m) */
 uniform vec2 origine = vec2(0.0);
 
@@ -54,7 +57,7 @@ void fragment() {
 		}
 	}
 	Sup s = sup_nuova(v_p, ng, uv, v_bordi, VERTEX, NORMAL, INV_VIEW_MATRIX);
-	sup_mazzo(s, per_lato, scacchi ? tinta_due : tinta, fuga, fuga_meta, inclina, rotte, mancanti, origine);
+	sup_mazzo(s, per_lato, scacchi ? tinta_due : tinta, fuga, fuga_meta, inclina, rotte, mancanti, rimesse, tinta_rimesse, origine);
 	if (usa_vertici) {
 		s.alb *= v_col;
 	}
