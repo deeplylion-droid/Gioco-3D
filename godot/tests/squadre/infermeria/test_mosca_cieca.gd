@@ -121,6 +121,19 @@ func _run() -> void:
 			continue
 		if await _fase(F.SU, 6.0) and gesti.gesto == &"cerca":
 			tastate += 1
+			if k == 1:
+				var m := (poz.get_node(^"Vetrata") as VetrataPozze).mano
+				await _secondi(1.6)
+				var te := e.to_local(g.global_position)
+				var d := m.punta.distance_to(Vector2(te.x, te.z))
+				check(m.su_di_te and m.forza > 0.95 and d < 1.6, "sul soffitto le dita della sua ombra sono sopra di te (a %.1f m)" % d)
+				check(m.polso.distance_to(m.punta) > 1.8, "ed è enorme (%.1f m dal polso alla punta)" % m.polso.distance_to(m.punta))
+				await _fase(F.CALMA, 8.0)
+				for i in 180:
+					if m.forza <= 0.0 or not m.su_di_te:
+						break
+					await get_tree().process_frame
+				check(m.forza <= 0.01 or not m.su_di_te, "torna giù, e la mano ti lascia")
 			if k == 0:
 				var a := INF
 				var b2 := -INF
@@ -130,7 +143,8 @@ func _run() -> void:
 					b2 = maxf(b2, x)
 					await get_tree().physics_frame
 				largo = b2 - a
-		await _fase(F.CALMA, 8.0)
+		if k != 1:
+			await _fase(F.CALMA, 8.0)
 		if GameState.is_dying:
 			prese += 1
 			break
