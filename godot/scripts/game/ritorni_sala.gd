@@ -3,8 +3,8 @@ extends Node3D
 ## La sala si attraversa quattro volte, e ogni volta è cambiata una cosa sola, piccola, che nessuno annuncia:
 ## 1. l'andata è il «prima»;
 ## 2. tornando al buio, qualcuno ha riordinato (OrdineSala);
-## 3. dopo la prima acqua versata nell'acquario del miscuglio: le due paperelle a galla vicino alla riva, che erano girate verso la cupola,
-##    sono girate verso di te, e dove eri fermo a versare c'è una barchetta di carta;
+## 3. dopo la prima acqua versata nell'acquario del miscuglio: le due paperelle in piedi vicino alla riva, che erano girate verso la
+##    cupola, sono girate verso di te, e dove eri fermo a versare c'è una barchetta di carta;
 ## 4. a miscuglio riuscito: la paperella che teneva fermi i fogli non è più sulla pila. È sulla soglia del portone, e guarda dentro.
 ## Si cambia solo da lontano, fuori vista e ad almeno 60° dallo sguardo. Con la sala non riordinata (OrdineSala.gioco falso) non succede niente.
 ## Indietro: RitorniSala.attivi = false.

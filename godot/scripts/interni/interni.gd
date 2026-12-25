@@ -59,20 +59,19 @@ func _ready() -> void:
 	# le cose delle altre squadre, a zona pronta (innesti/LEGGIMI.md)
 	Innesti.monta_dopo(self, &"interni")
 	add_to_group(&"persist")
-	MaterialiInterni.applica(ambienti)
-	KitInterni.applica(ambienti, global_position)
-	MaterialiInterni.metti_decal(self)
-	_prepara_ambienti()
-	_rastrelliera()
-	_prepara_luci()
-	KitInterni.accendi(self)
-	_prepara_docce()
-	KitInterni.meccanismi(self, ambienti)
+	# (un pezzo per fotogramma quando si entra dalla schermata di caricamento, se no tutti adesso: CodaSala)
+	for pezzo: Callable in [MaterialiInterni.applica.bind(ambienti), KitInterni.applica.bind(ambienti, global_position), MaterialiInterni.metti_decal.bind(self),
+			_prepara_ambienti, _rastrelliera, _prepara_luci, KitInterni.accendi.bind(self), _prepara_docce, KitInterni.meccanismi.bind(self, ambienti),
+			_collega]:
+		CodaSala.fai(self, pezzo)
+
+
+func _collega() -> void:
 	pulsante_tornello.pressed.connect(_sblocca_tornello)
 	passaggio_tornello.body_entered.connect(_on_passaggio_tornello)
 	trigger_docce.body_entered.connect(_on_trigger_docce)
 	trigger_armadietto.body_entered.connect(_on_trigger_armadietto)
-	_polaroid_sportello.call_deferred()
+	CodaSala.dopo(self, _polaroid_sportello)
 	if giocatore_proprio:
 		_crea_ambiente()
 		_crea_giocatore()
@@ -357,10 +356,12 @@ func _polaroid_sportello() -> void:
 	add_child(punto)
 	var fuori := -INF
 	pol.visible = false   # Posa guarda le mesh visibili: la foto stessa non è il sostegno
+	# (le mesh lì attorno, una volta sola: nove raggi su tutte quelle della sala erano 90 ms)
+	var vicine := Posa.mesh_vicine(punto, AABB(pol.global_position, Vector3.ZERO).grow(3.1))
 	for u in [-0.04, 0.0, 0.04]:
 		for v in [-0.05, 0.0, 0.05]:
 			punto.global_position = pol.global_transform * Vector3(u, 0.0, v)
-			if Posa.fissa_al_muro(punto, fuori_verso, 0.0):
+			if Posa.fissa_al_muro(punto, fuori_verso, 0.0, false, [], vicine):
 				fuori = maxf(fuori, punto.global_position.dot(fuori_verso))
 	punto.queue_free()
 	pol.visible = true

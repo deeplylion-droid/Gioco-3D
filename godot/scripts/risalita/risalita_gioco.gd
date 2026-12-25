@@ -170,9 +170,12 @@ func _ready() -> void:
 	_campioni.append(_mat_fascia)
 	_mat_nastro.get_rid()
 	_mat_fascia.get_rid()
-	_zona_personale()
-	_scala_di_servizio()
-	_scala_fiume()
+	# (un pezzo per fotogramma quando si entra dalla schermata di caricamento, se no tutti adesso: CodaSala)
+	for pezzo: Callable in [_zona_personale, _scala_di_servizio, _scala_fiume, _pronta]:
+		CodaSala.fai(self, pezzo)
+
+
+func _pronta() -> void:
 	# le zone dove le stanze si vedono: il capannone, l'infermeria con i corridoi, e un margine
 	_zone.append(AABB(Vector3(-64.0, Y - 2.0, 50.0), Vector3(58.5, 12.0, 71.0)))
 	_zone.append(AABB(Vector3(-41.0, Y - 2.0, 36.5), Vector3(26.0, 11.0, 15.0)))
