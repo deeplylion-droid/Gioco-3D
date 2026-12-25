@@ -359,6 +359,13 @@ func _spettacolo() -> void:
 	prova("poi lei torna a cullare", v.rete.fase in [ReteShow.Fase.CULLA, ReteShow.Fase.TORNA])
 	prova("si scende al bordo dal corridoio", await cammina(Vector3(0.0, 0, 15.0), 0.4, false, 12.0) and absf(qui().y) < 0.1)
 	prova("checkpoint del bordo", v.tappa == &"bordo")
+	var q := PhysicsShapeQueryParameters3D.new()
+	var palla := SphereShape3D.new()
+	palla.radius = 0.2
+	q.shape = palla
+	q.collision_mask = Layers.BARRIERS
+	q.transform = Transform3D(Basis(), v.to_global(Vector3(9.95, 1.0, 13.2)))
+	prova("sulla banchina delle quinte non si entra dal bordo", not v.get_world_3d().direct_space_state.intersect_shape(q, 1).is_empty())
 	prova("la porta alle spalle si è chiusa: di là non c'è più niente", v._sipario_porta.visible and v._sipario_porta.collision_layer != 0)
 
 

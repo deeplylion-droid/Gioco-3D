@@ -121,7 +121,7 @@ func _cono(r0: float, r1: float, lungo: float) -> MeshInstance3D:
 	return m
 
 
-## La sagoma dell'iride: un disco dal bordo netto, appena più chiaro al centro, coi segni delle lamelle.
+## La sagoma dell'iride: un disco dal bordo sfumato, appena più chiaro al centro, coi segni delle lamelle.
 func _iride() -> ImageTexture:
 	var n := 256
 	var im := Image.create_empty(n, n, true, Image.FORMAT_RGBA8)
@@ -131,8 +131,8 @@ func _iride() -> ImageTexture:
 			var r := q.length()
 			var a := atan2(q.y, q.x)
 			var orlo := 0.90 + 0.012 * absf(sin(a * 5.0))
-			var v := smoothstep(orlo + 0.02, orlo - 0.03, r) * (0.86 + 0.14 * exp(-r * r * 3.0))
-			v *= 1.0 + 0.10 * smoothstep(0.80, 0.88, r)
+			var v := smoothstep(orlo + 0.05, orlo - 0.16, r) * (0.86 + 0.14 * exp(-r * r * 3.0))
+			v *= 1.0 + 0.06 * smoothstep(0.55, 0.72, r)
 			im.set_pixel(x, y, Color(v, v * 0.985, v * 0.95, 1.0))
 	im.generate_mipmaps()
 	return ImageTexture.create_from_image(im)
