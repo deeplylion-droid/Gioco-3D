@@ -65,7 +65,37 @@ func costruisci(soffitto: float) -> void:
 		m.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		add_child(m)
 		_corde.append(m)
+	_lampada()
 	_tira()
+
+
+## La lampadina di servizio accanto al vano, nella sua gabbietta: dal buio dietro il telo si vede dove si va.
+func _lampada() -> void:
+	var n := Node3D.new()
+	n.name = "jilly_luci"
+	n.position = Vector3(-1.06, 2.02, 0.0)
+	add_child(n)
+	var p := PezziShow.new()
+	p.box(Vector3(0.11, 0.15, 0.03), Vector3(0, 0, 0.015), PezziShow.ferro(), &"")
+	p.tubo(Vector3(0, 0, 0.03), Vector3(0, 0, 0.055), 0.024, PezziShow.ottone(), 10)
+	p.sfera(Vector3(0, 0, 0.088), 0.034, PezziShow.colore("bulbo_servizio", Color(1.0, 0.66, 0.34), 0.2, 0.0, 3.0))
+	for k in 6:
+		var a := TAU * k / 6.0
+		var q := Vector3(cos(a) * 0.05, sin(a) * 0.05, 0.03)
+		p.tubo(q, Vector3(q.x, q.y, 0.115), 0.0022, PezziShow.ferro(), 4)
+		p.tubo(Vector3(q.x, q.y, 0.115), Vector3(0, 0, 0.142), 0.0022, PezziShow.ferro(), 4)
+	p.tubo(Vector3(0, 0.075, 0.012), Vector3(0, _alto, 0.012), 0.008, PezziShow.nero(), 6)
+	p.chiudi(n, "Lampada", false)
+	var l := OmniLight3D.new()
+	l.name = "Luce"
+	l.light_color = Color(1.0, 0.66, 0.34)
+	l.light_energy = 3.2
+	l.omni_range = 5.5
+	l.omni_attenuation = 1.2
+	# (un metro davanti al muro: a filo la luce strisciava e la quinta restava nera)
+	l.position = Vector3(0.25, 0.1, 0.95)
+	l.set_meta(&"risveglio_ignora", true)
+	n.add_child(l)
 
 
 func _tira() -> void:
