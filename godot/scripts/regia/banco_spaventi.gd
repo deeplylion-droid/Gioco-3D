@@ -40,7 +40,7 @@ static func voci() -> Array:
 ## Gli eventi che hanno già il loro punto nel livello.
 const FATTI := ["stanzino_fischietto", "stanzino_radio", "spogliatoi_annusa", "spogliatoi_doccia", "spogliatoi_armadietto", "spogliatoi_grata",
 	"lavapiedi_neon", "sala_pallone", "sala_orsacchiotto", "sala_sigla", "sala_secchio", "sala_onda_cupola", "sala_vasca_respira", "piscina_mano",
-	"onde_pala", "onde_corre_nel_tubo", "sala_pompe_bolle", "fiume_teste", "fiume_festa", "fiume_scatolone", "infermeria_attesa", "infermeria_giostrina", "infermeria_cavallo",
+	"onde_pala", "onde_corre_nel_tubo", "sala_pompe_bolle", "fiume_teste", "fiume_festa", "fiume_scatolone", "infermeria_attesa", "infermeria_giostrina", "infermeria_cavallo", "infermeria_tenda",
 	"pozze_cerchi", "torre_pallone", "tunnel_bussa", "rapide_ciabattine"]
 
 

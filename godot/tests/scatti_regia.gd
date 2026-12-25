@@ -265,6 +265,20 @@ func _infermeria() -> void:
 	await _scatta("attesa_1", 6)
 
 
+func _tenda() -> void:
+	var casa := await _zona("res://scenes/risalita/infermeria.tscn")
+	var c := casa.find_child("CerottoOrsetto", true, false) as Node3D
+	c.visible = true
+	_da(Vector3(0.5, 0.0, 1.7), Vector3(2.3, 1.6, 1.4))
+	await _scatta("tenda_0", 14)
+	casa.find_child("Punto_infermeria_tenda", true, false).partito.emit()
+	await _scatta("tenda_1", 27)
+	RegiaCamera.scena(&"scatto", Transform3D(Basis.looking_at(Vector3(0.1, -0.35, 1.0), Vector3.UP), c.global_position + Vector3(-0.08, 0.22, -0.6)), 34.0)
+	g.water_pack.view_model.visible = false
+	Corpo.di(g).visible = false
+	await _scatta("tenda_2_orsetto", 12)
+
+
 func _ciabatte() -> void:
 	var casa := await _zona("res://scenes/rapide/rapide.tscn") as RapideGioco
 	casa.progresso = 4

@@ -170,6 +170,8 @@ func _infermeria() -> void:
 		if n:
 			seduti.append(n)
 	_girate(&"infermeria_attesa", seduti, 1.6, 7.0, 55.0)
+	if _nuovo(&"infermeria_tenda") and _n("tenda_binario_B") and _n("orsetto_N"):
+		_prepara_tenda(_n("tenda_binario_B"), _n("orsetto_N"))
 	if _nuovo(&"infermeria_giostrina") and _n("Giostrina"):
 		var g := _n("Giostrina")
 		var p := _punto(&"infermeria_giostrina", g.position + Vector3.DOWN * 0.3, 0.8, 7.0)
@@ -179,6 +181,87 @@ func _infermeria() -> void:
 		_cavallo = _n("cavallo_dondolo_N")
 		var p := _punto(&"infermeria_cavallo", _cavallo.position + Vector3.UP * 0.4, 1.4, 7.0, true, 1.0)
 		p.partito.connect(_dondola)
+
+
+## La finta: la tenda del lettino respira. La nave si abbassa, il telo si gonfia verso di te e torna, quattro volte, sempre più piano; poi
+## è una tenda. Dietro non c'è nessuno: l'orsetto di prima, con un cerotto sulla fronte che prima non aveva.
+func _prepara_tenda(tenda: Node3D, orso: Node3D) -> void:
+	var cerotto := _cerotto_in_fronte(orso)
+	var p := _punto(&"infermeria_tenda", Vista.ingombro(tenda).get_center() - casa.global_position, 1.3, 4.6)
+	p.condizione = func():
+		var g := _g()
+		return casa.to_local(g.global_position).x < 1.9 and Vista.guarda(p.global_position, 28.0, 6.0)
+	p.partito.connect(func(): _respira(tenda, orso, cerotto))
+	if Regista.visto(&"infermeria_tenda") and cerotto:
+		cerotto.visible = true
+
+
+func _respira(tenda: Node3D, orso: Node3D, cerotto: Node3D) -> void:
+	const FIATO := 2.7
+	var com_era := tenda.transform
+	# (l'asta della flebo sta contro il telo: si inclina con lui, spinta)
+	var asta := _n("asta_flebo_N")
+	var asta_era := asta.transform if asta else Transform3D.IDENTITY
+	Audio.quadro(&"ascolto", 0.8)
+	var t := 0.0
+	while t < FIATO * 4.0 and is_instance_valid(tenda):
+		await get_tree().process_frame
+		var dt := get_process_delta_time()
+		if int(t / FIATO) != int((t - dt) / FIATO) or t == 0.0:
+			Audio.suona(&"altoparlante_respira", tenda.global_position + Vector3.DOWN * 1.3, -4.0 - 3.0 * int(t / FIATO), 0.72)
+		t += dt
+		# (solo verso la stanza: dall'altra parte c'è il lettino)
+		var a := 0.085 * (0.5 - 0.5 * cos(t * TAU / FIATO)) * (1.0 - 0.2 * int(t / FIATO))
+		tenda.transform = Transform3D(Basis(Vector3.BACK, -a) * com_era.basis, com_era.origin)
+		if asta:
+			asta.transform = Transform3D(Basis(Vector3.BACK, a) * asta_era.basis, asta_era.origin)
+	if not is_instance_valid(tenda):
+		return
+	tenda.transform = com_era
+	if asta:
+		asta.transform = asta_era
+	Audio.suona(&"tenda_asta", tenda, -12.0)
+	for i in 100:
+		if cerotto and is_instance_valid(orso) and not Vista.vede(orso, 2.0):
+			cerotto.visible = true
+			break
+		await get_tree().create_timer(0.3, false).timeout
+	await get_tree().create_timer(6.0, false).timeout
+	Audio.quadro(&"ascolto", 3.0, false)
+
+
+## Un cerotto dei bambini appoggiato sulla fronte dell'orsetto, nascosto. Il punto si trova sulla mesh vera, da davanti.
+func _cerotto_in_fronte(orso: Node3D) -> MeshInstance3D:
+	var mi := orso.find_children("*", "MeshInstance3D", true, false)
+	if mi.is_empty():
+		return null
+	var m := mi[0] as MeshInstance3D
+	var b := Vista.ingombro(orso)
+	var davanti := orso.global_basis.z.normalized()
+	var da := Vector3(b.get_center().x, b.position.y + b.size.y * 0.875, b.get_center().z) + orso.global_basis.x.normalized() * 0.022 + davanti * 0.6
+	var inv := m.global_transform.affine_inverse()
+	var tri := m.mesh.generate_triangle_mesh()
+	var u := tri.intersect_ray(inv * da, (inv.basis * -davanti).normalized()) if tri else {}
+	if u.is_empty():
+		return null
+	var dove: Vector3 = m.global_transform * (u.position as Vector3)
+	var q := QuadMesh.new()
+	q.size = Vector2(0.066, 0.0263)
+	var c := MeshInstance3D.new()
+	c.name = "CerottoOrsetto"
+	c.mesh = q
+	var mat := Cerotti.materiale().duplicate() as StandardMaterial3D
+	mat.uv1_scale = Vector3(Cerotti.PEZZO.x / 1024.0, Cerotti.PEZZO.y / 1020.0, 1.0)
+	mat.uv1_offset = Vector3(0.0, 3.0 * Cerotti.PEZZO.y / 1020.0, 0.0)      # (il cuore)
+	c.material_override = mat
+	c.visible = false
+	add_child(c)
+	# (steso sulla fronte, che è inclinata all'indietro, sopra il pelo)
+	var su := ((m.global_basis.inverse().transposed() * (u.normal as Vector3)).normalized() * 0.6 + davanti * 0.4).normalized()
+	if su.dot(davanti) < 0.2:
+		su = davanti
+	c.global_transform = Transform3D(Basis.looking_at(-su, Vector3.UP).rotated(su, 0.35), dove + su * 0.009)
+	return c
 
 
 ## Il cavallo va avanti da solo finché non lo guardi. Allora è fermo.
