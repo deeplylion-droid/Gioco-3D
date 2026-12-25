@@ -1,0 +1,11 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://shaders/serpentone/tenda.gdshader" id="1_4bngf"]
+
+[resource]
+resource_name = "campione"
+render_priority = 0
+shader = ExtResource("1_4bngf")
+shader_parameter/apre = null
+shader_parameter/tempo_da = null
+shader_parameter/colore = null

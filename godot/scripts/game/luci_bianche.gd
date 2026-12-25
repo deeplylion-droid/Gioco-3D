@@ -116,6 +116,10 @@ func _process(_delta: float) -> void:
 	for i in range(_luci.size() - 1, -1, -1):
 		if not is_instance_valid(_luci[i]):
 			_luci.remove_at(i)
+	# e i volumi (senza schermo applica non li toglie: +7 a ogni morte)
+	for i in range(_gi.size() - 1, -1, -1):
+		if not is_instance_valid(_gi[i]):
+			_gi.remove_at(i)
 	for id in _luci_morte():
 		_visti.erase(id)
 		_esclusi_cache.erase(id)
@@ -193,13 +197,15 @@ func applica() -> void:
 			continue
 		_base_materiali.append([m, m.emission_energy_multiplier])
 		m.emission_energy_multiplier *= fattore
+	# solo il rimbalzo cotto con le lampade accese (gli interni): negli altri la luce delle lampade, già ridotta, entra dal
+	# vivo, e tagliare il volume intero spegneva due volte anche il rosso, il rosa e la tempesta
 	var gi_visti := {}
 	for i in range(_gi.size() - 1, -1, -1):
 		if not is_instance_valid(_gi[i]):
 			_gi.remove_at(i)
 			continue
 		var d := _gi[i].data
-		if d and not gi_visti.has(d):
+		if d and not gi_visti.has(d) and (not RegiaLuce.attiva or d.resource_path.contains("/interni/")):
 			gi_visti[d] = true
 			_base_gi.append([d, d.energy])
 			d.energy *= fattore
@@ -207,12 +213,18 @@ func applica() -> void:
 
 ## Per quanto si moltiplica la luce [param l]: le bianche delle lampade per [member fattore]; quelle della regia (la meta
 ## "ruolo_luce" di RegiaLuce) per il guadagno del loro ruolo nella scheda di adesso, e solo le pratiche, le lampade che si
-## vedono, anche per [member fattore]. Con la meta "luce_piena" (i fulmini) non si tocca.
+## vedono, anche per [member fattore]. Con la meta "luce_piena" (i fulmini) non si tocca; con "luce_cuore" (0..1) batte col cuore di lei.
 func _fattore_di(l: Light3D) -> float:
 	if l.has_meta(&"luce_piena"):
 		return 1.0
+	# le luci di lei battono tutte insieme: la meta dice quanto ne resta fra un colpo e l'altro
+	if l.has_meta(&"luce_cuore"):
+		return LuceDiLei.pulsa(float(l.get_meta(&"luce_cuore")), 1.0)
+	# il lampo del risveglio: torna la corrente, ogni lampada è piena
+	if RegiaLuce.attiva and GameState.luci == GameState.Luci.FLASH:
+		return 1.0
 	var f := 1.0
-	if l.has_meta(&"ruolo_luce"):
+	if RegiaLuce.attiva and l.has_meta(&"ruolo_luce"):
 		var r: StringName = l.get_meta(&"ruolo_luce")
 		f = RegiaLuce.guadagno(r)
 		if r != &"pratica":

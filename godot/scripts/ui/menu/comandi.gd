@@ -16,6 +16,8 @@ const RIGHE := [
 	["Abbassarsi", [&"crouch"], "tieni premuto", "tieni premuto"],
 	["Saltare", [&"jump"], "", ""],
 	["Usare, raccogliere", [&"interact"], "", ""],
+	["Coprire la lanterna", [&"copri"], "tieni premuto", "tieni premuto"],
+	["Guardare indietro", [&"guarda_dietro"], "tieni premuto", "tieni premuto"],
 	["Zaino: spruzzare", [&"spray"], "tieni premuto", "tieni premuto"],
 	["Zaino: aspirare l'acqua", [&"suck"], "tieni premuto", "tieni premuto"],
 	["Pausa", [&"pause"], "", ""],
@@ -116,6 +118,9 @@ static func _tasti_riga(riga: Array, joypad: bool, dimensione: int) -> HBoxConta
 		return tasti
 	for n in Tasti.nomi_italiani(riga[1], joypad):
 		tasti.add_child(StileMenu.tasto(n, maxi(dimensione - 2, 18)))
+	for coppia in [[&"sprint", &"corsa"], [&"crouch", &"abbassarsi"], [&"spray", &"getto"], [&"suck", &"aspira"]]:
+		if riga[1] == [coppia[0]] and int(Preferenze.valore(coppia[1])) == 1:
+			nota = "premi una volta"
 	if riga[1] == [&"crouch"] and _abbassarsi_a_scatto():
 		nota = "premi una volta"
 	if nota != "":

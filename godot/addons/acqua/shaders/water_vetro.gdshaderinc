@@ -10,6 +10,11 @@ uniform float distanza_vetro = 0.0;
 uniform vec2 pendenza = vec2(0.0);
 /** Mezza altezza del menisco sul vetro (m). */
 uniform float menisco = 0.0;
+/** Quanto ingrandisce l'acqua dietro il vetro (1 = niente: il titolo la fa sull'immagine finita, campana compresa). */
+uniform float rifrazione_vetro = 1.333;
+/** Il filo di luce dove qualcosa buca il pelo, entro questa distanza dalla camera (m). */
+uniform vec3 filo_colore = vec3(0.0);
+uniform float filo_entro = 9.0;
 
 // Il punto del vetro sotto il pixel: `ray_w` direzione nel mondo, `ray_vz` la sua z di vista (negativa).
 vec3 punto_vetro(vec3 cam, vec3 ray_w, float ray_vz) {
@@ -17,9 +22,11 @@ vec3 punto_vetro(vec3 cam, vec3 ray_w, float ray_vz) {
 }
 
 // Quota del pelo contro il vetro: il livello, la pendenza, l'onda lunga e lo sciabordio.
-float pelo_sul_vetro(vec3 p, vec3 cam, float livello, float t) {
+float onda_sul_vetro(vec3 p, float t) {
 	float o = 0.008 * sin(p.x * 2.1 + t * 1.7) + 0.006 * sin(p.z * 2.7 - t * 1.3);
-	o += 0.0035 * sin(p.x * 11.0 - t * 2.9) + 0.002 * sin(p.x * 23.0 + p.z * 9.0 + t * 4.3);
-	return livello + dot(pendenza, p.xz - cam.xz) + o;
+	return o + 0.0035 * sin(p.x * 11.0 - t * 2.9) + 0.002 * sin(p.x * 23.0 + p.z * 9.0 + t * 4.3);
+}
+float pelo_sul_vetro(vec3 p, vec3 cam, float livello, float t) {
+	return livello + dot(pendenza, p.xz - cam.xz) + onda_sul_vetro(p, t);
 }
 #endif

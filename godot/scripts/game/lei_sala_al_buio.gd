@@ -80,6 +80,9 @@ var _appena_caricata := 0.0
 var acqua: AcquaDiLei
 ## Il nascondino (24 dicembre): al posto del giro a tempo, fra la serranda e la fossa. Spento con TiCerca.gioco = false.
 var cerca: TiCerca
+## Lei arriva dallo scivolo rosso e, dopo il nascondino, ti passa sopra la testa nel turchese (sala). Una volta per caricamento.
+var scivolo: ArrivaDalloScivolo
+var _scivolo_fatto := false
 var _punti: Array[Node3D] = []
 ## Quando è partito l'avviso della fossa (ms, Time.get_ticks_msec; -1: mai): per i test.
 var avviso_fossa_da := -1
@@ -115,8 +118,16 @@ func _ready() -> void:
 	cerca.acqua = acqua
 	cerca.vasca = vasca_grande
 	cerca.uscite = _punti
+	cerca.finita.connect(func(come: StringName) -> void:
+		if lei_sbuca:
+			lei_sbuca.esito = come)
 	add_child(cerca)
+	scivolo = ArrivaDalloScivolo.new()
+	scivolo.name = "ArrivaDalloScivolo"
+	add_child(scivolo)
 	acqua.arriva.connect(func(_dove: Vector3): prepara_uscita(acqua.get(&"_punto"), 1.6))
+	if lei_sbuca:
+		lei_sbuca.andata_via.connect(_dopo_la_fossa)
 	# la fossa aspetta il giro (anche se la sala si carica prima del blackout: ripartendo da più avanti o con le luci
 	# del lampo lei non deve affacciarsi alla fossa da sola, al blackout, lontano dal giocatore)
 	if lei_sbuca:
@@ -141,7 +152,7 @@ func _physics_process(_delta: float) -> void:
 	var vicino_fossa := d_fossa <= distanza_fossa or (d_fossa <= distanza_fossa_lontano and _lontano_dal_bordo(p))
 	_aggiorna_luce_fossa(_delta)
 	var in_sala := zona.has_point(p.global_position)
-	if TiCerca.gioco and cerca.fila.is_empty() and stato != Stato.FINITO and (not in_sala or _appena_caricata < 0.5):
+	if TiCerca.acceso() and cerca.fila.is_empty() and stato != Stato.FINITO and (not in_sala or _appena_caricata < 0.5):
 		cerca.metti_la_fila(_radice_sala())
 	match stato:
 		Stato.ATTESA:
@@ -150,8 +161,15 @@ func _physics_process(_delta: float) -> void:
 				stato = Stato.FINITO
 				acqua.lascia()
 				acqua.abilitata = false
+				_dopo_la_fossa()
 				return
 			if not in_sala:
+				scivolo.ferma()
+				return
+			if scivolo.passo(_delta):
+				return
+			if not _scivolo_fatto and not vicino_fossa and scivolo.comincia(acqua, acqua.pelo):
+				_scivolo_fatto = true
 				return
 			if vicino_fossa:
 				# ripartendo vicino alla fossa: appena caricata la sala (lo schermo è ancora nero) lei è già affacciata, come
@@ -200,6 +218,8 @@ func _physics_process(_delta: float) -> void:
 			if q and AcquaDiLei._in_pianta(p.global_position, q.global_position) <= distanza_bordo:
 				acqua.chiama(q)
 		Stato.FINITO:
+			if scivolo.passo(_delta):
+				return
 			# l'avviso della fossa interrotto (il giocatore uscito dalla zona, o lei non poteva venire): si riprova, così
 			# lei non arriva mai alla fossa senza l'avviso
 			if lei_sbuca and lei_sbuca.aspetta_il_giro and acqua.abilitata and acqua.fase == AcquaDiLei.Fase.LONTANA \
@@ -207,8 +227,20 @@ func _physics_process(_delta: float) -> void:
 				_annuncia_la_fossa()
 
 
+## Se n'è andata: la vasca grande torna sua, ma ci viene solo se crede di essere sola (sezione 4 di jilly-mente).
+func _dopo_la_fossa() -> void:
+	if not _si_cerca():
+		return
+	acqua.abilitata = true
+	acqua.pelo = vasca_grande.get_surface_global_y()
+	acqua.acque_extra = []
+	for k in _punti.size():
+		Lei.lega([&"sala_est", &"sala_ovest", &"sala_nord", &"sala_sud"][k], acqua, _punti[k])
+	Lei.guida[&"sala"] = &"sole"
+
+
 func _si_cerca() -> bool:
-	return TiCerca.gioco and not cerca.fila.is_empty()
+	return TiCerca.acceso() and not cerca.fila.is_empty()
 
 
 ## Il nodo più in alto della sala: lì sotto ci sono le mesh dei giocattoli.
@@ -232,6 +264,8 @@ func _finisci(_con_la_luce: bool) -> void:
 	# fossa non arriva mai senza l'avviso.
 	if acqua.fase != AcquaDiLei.Fase.LONTANA:
 		acqua.lascia()
+	if _con_la_luce and scivolo.sopra_di_te(acqua, _annuncia_la_fossa):
+		return
 	_annuncia_la_fossa()
 
 

@@ -19,6 +19,8 @@ global uniform int water_glow_count;
 
 const float WATER_IOR = 1.333;
 const int WATER_MAX_BODIES = 12;
+// Le caselle di ogni massa nella tabella: come WaterManager.TEXELS_PER_BODY. Chi la legge usa questa, mai il numero.
+const int WATER_CASELLE = 5;
 
 // Dati di una massa d'acqua letti dalla tabella globale (5 texel per vasca).
 struct WaterBody {
@@ -46,34 +48,33 @@ WaterBody water_body_at(vec3 wp, float margin) {
 	b.turbidity = 0.05;
 	b.fog_color = vec3(0.0);
 	b.bottom = -1e6;
+	// (niente continue, break o return nel ciclo: nel Vulkan software non ne uscivano piu', e la sala restava su un
+	// fotogramma infinito. Vale la prima massa trovata, come prima)
 	for (int i = 0; i < WATER_MAX_BODIES; i++) {
-		if (i >= water_body_count) {
-			break;
-		}
-		vec4 r = texelFetch(water_bodies_tex, ivec2(i * 5, 0), 0);
-		if (wp.x >= r.x - margin && wp.x <= r.z + margin && wp.z >= r.y - margin && wp.z <= r.w + margin) {
-			vec4 a = texelFetch(water_bodies_tex, ivec2(i * 5 + 1, 0), 0);
-			vec4 c = texelFetch(water_bodies_tex, ivec2(i * 5 + 2, 0), 0);
-			vec4 d = texelFetch(water_bodies_tex, ivec2(i * 5 + 3, 0), 0);
-			// la nave pende: quanto sale il pelo per metro (xy) e quanto è salito di recente (zw), dal centro
-			vec4 pn = texelFetch(water_bodies_tex, ivec2(i * 5 + 4, 0), 0);
-			vec2 dal_centro = clamp(wp.xz, r.xy, r.zw) - 0.5 * (r.xy + r.zw);
-			// sotto il fondo di una vasca rialzata (gli acquari dell'enigma) non si è dentro: il
-			// pavimento sotto e intorno non prende caustiche né colore
-			if (wp.y < d.a - 0.25) {
-				continue;
+		if (i < water_body_count && !b.found) {
+			vec4 r = texelFetch(water_bodies_tex, ivec2(i * WATER_CASELLE, 0), 0);
+			if (wp.x >= r.x - margin && wp.x <= r.z + margin && wp.z >= r.y - margin && wp.z <= r.w + margin) {
+				vec4 d = texelFetch(water_bodies_tex, ivec2(i * WATER_CASELLE + 3, 0), 0);
+				// sotto il fondo di una vasca rialzata (gli acquari dell'enigma) non si è dentro: il
+				// pavimento sotto e intorno non prende caustiche né colore
+				if (wp.y >= d.a - 0.25) {
+					vec4 a = texelFetch(water_bodies_tex, ivec2(i * WATER_CASELLE + 1, 0), 0);
+					vec4 c = texelFetch(water_bodies_tex, ivec2(i * WATER_CASELLE + 2, 0), 0);
+					// la nave pende: quanto sale il pelo per metro (xy) e quanto è salito di recente (zw), dal centro
+					vec4 pn = texelFetch(water_bodies_tex, ivec2(i * WATER_CASELLE + 4, 0), 0);
+					vec2 dal_centro = clamp(wp.xz, r.xy, r.zw) - 0.5 * (r.xy + r.zw);
+					b.found = true;
+					b.rect = r;
+					b.level = a.x + dot(dal_centro, pn.xy);
+					b.wet_level = max(a.y, b.level) + dot(abs(dal_centro), pn.zw) - dot(dal_centro, pn.xy);
+					b.caustics = a.z;
+					b.caustics_scale = max(a.w, 0.05);
+					b.absorption = c.rgb;
+					b.turbidity = c.a;
+					b.fog_color = d.rgb;
+					b.bottom = d.a;
+				}
 			}
-			b.found = true;
-			b.rect = r;
-			b.level = a.x + dot(dal_centro, pn.xy);
-			b.wet_level = max(a.y, b.level) + dot(abs(dal_centro), pn.zw) - dot(dal_centro, pn.xy);
-			b.caustics = a.z;
-			b.caustics_scale = max(a.w, 0.05);
-			b.absorption = c.rgb;
-			b.turbidity = c.a;
-			b.fog_color = d.rgb;
-			b.bottom = d.a;
-			return b;
 		}
 	}
 	return b;
@@ -222,27 +223,22 @@ vec3 water_drop_rings(vec2 p) {
 	vec2 slope = vec2(0.0);
 	float energy = 0.0;
 	for (int i = 0; i < 24; i++) {
-		if (i >= water_drop_count) {
-			break;
+		if (i < water_drop_count) {
+			vec4 d = texelFetch(water_drops_tex, ivec2(i, 0), 0);
+			float age = water_time - d.z;
+			vec2 dv = p - d.xy;
+			float r = length(dv);
+			float radius = 0.02 + age * 0.32;
+			if (age >= 0.0 && age <= 1.4 && r <= radius + 0.06) {
+				float fade = (1.0 - age / 1.4);
+				fade *= fade * d.w;
+				float x = (r - radius) / 0.022;
+				// pacchetto d'onda: due o tre creste concentriche
+				float dh = cos(x * 3.1) * exp(-x * x * 0.35) * fade;
+				slope += normalize(dv + vec2(1e-5)) * dh;
+				energy += abs(dh);
+			}
 		}
-		vec4 d = texelFetch(water_drops_tex, ivec2(i, 0), 0);
-		float age = water_time - d.z;
-		if (age < 0.0 || age > 1.4) {
-			continue;
-		}
-		vec2 dv = p - d.xy;
-		float r = length(dv);
-		float radius = 0.02 + age * 0.32;
-		if (r > radius + 0.06) {
-			continue;
-		}
-		float fade = (1.0 - age / 1.4);
-		fade *= fade * d.w;
-		float x = (r - radius) / 0.022;
-		// pacchetto d'onda: due o tre creste concentriche
-		float dh = cos(x * 3.1) * exp(-x * x * 0.35) * fade;
-		slope += normalize(dv + vec2(1e-5)) * dh;
-		energy += abs(dh);
 	}
 	return vec3(slope * 0.35, energy);
 }

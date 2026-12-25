@@ -7,4 +7,5 @@
 resource_name = "M_campana"
 shader = ExtResource("1")
 shader_parameter/trama = ExtResource("2")
-shader_parameter/luce_canali = 1.1
+shader_parameter/luce_canali = 0.7
+shader_parameter/giallo_in_alto = 0.18

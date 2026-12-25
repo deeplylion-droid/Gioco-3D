@@ -59,7 +59,7 @@ func trattieni(chi: Node, si: bool) -> void:
 		_fiato_chiesto.erase(chi.get_instance_id())
 
 
-## A che punto del battito siamo (0..1), per l'onda che corre sul suo corpo (CorpoVivo).
+## A che punto del battito siamo (0..1), per l'onda che corre sul suo corpo (CorpoLei).
 func fase() -> float:
 	return _fase
 

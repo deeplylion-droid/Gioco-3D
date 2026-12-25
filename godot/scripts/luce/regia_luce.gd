@@ -52,12 +52,18 @@ var attiva := true:
 			_verso = null
 		if Grafica.nebbia_viola:
 			Grafica.nebbia_viola.colore_di_ieri(not v)
+			Grafica.nebbia_viola.imposta_forza(1.0)
 		attiva_cambiata.emit(v)
 ## La manopola «Buio»: 1 com'è pensato, di più più buio.
 var buio := 1.0
 ## La zona e lo stato di adesso.
 var zona: StringName = &""
 var stato: StringName = &"viva"
+
+## La tempesta, una per tutta la nave: luna, respiro, lampo.
+var tempesta: TempestaNave
+## I lumini da notte di lei: quale si accende e quando.
+var lumini: GuidaLumini
 
 var _stati := {}                 # zona -> stato chiesto (&"" vale per tutte)
 var _fattori := {}
@@ -79,6 +85,14 @@ var _prossimo_rimbalzo := 0
 var _t_conto := 0.0
 var _sfoltite := {}              # luce (instance id) -> [il suo light_bake_mode di prima, chi l'ha esclusa]
 var _spente := {}                # luce (instance id) -> [energia, visibile]
+
+
+func _enter_tree() -> void:
+	tempesta = TempestaNave.new()
+	add_child(tempesta)
+	lumini = GuidaLumini.new()
+	lumini.name = "Lumini"
+	add_child(lumini)
 
 
 func _ready() -> void:
@@ -143,7 +157,7 @@ func imposta_fattore(nome: StringName, valore: float) -> void:
 
 ## Il guadagno della scheda di adesso per un ruolo (lo legge VarianteLuci quando disegna).
 func guadagno(quale_ruolo: StringName) -> float:
-	return _scheda_ora.guadagno(quale_ruolo) if _scheda_ora else 1.0
+	return ContiScheda.guadagno(_scheda_ora, quale_ruolo) if _scheda_ora else 1.0
 
 
 # --- Luci --------------------------------------------------------------------------------------
@@ -315,6 +329,21 @@ func luci_nel_volume(gi: VoxelGI, tutte := false) -> Array[Light3D]:
 	return out
 
 
+## Le luci e gli ambienti del livello di prima (a ogni morte il livello si ricarica) escono dagli elenchi.
+func _dimentica_liberate() -> void:
+	for id in _sfoltite.keys():
+		if not is_instance_id_valid(id):
+			_sfoltite.erase(id)
+	for id in _spente.keys():
+		if not is_instance_id_valid(id):
+			_spente.erase(id)
+	for id in _basi.keys():
+		# (2: l'elenco e questa variabile; nessun altro lo usa più)
+		var o: RefCounted = _basi[id][0]
+		if o.get_reference_count() <= 2:
+			_basi.erase(id)
+
+
 ## Lascia nel rimbalzo di [param gi] solo le [constant LUCI_NEL_RIMBALZO] luci più importanti.
 func sfoltisci(gi: VoxelGI) -> void:
 	var l := luci_nel_volume(gi, true)
@@ -331,9 +360,12 @@ func sfoltisci(gi: VoxelGI) -> void:
 
 func _conta_luci(delta: float, pos: Vector3) -> void:
 	_t_conto -= delta
-	if _t_conto > 0.0 or _rimbalzi.is_empty():
+	if _t_conto > 0.0:
 		return
 	_t_conto = OGNI_CONTO
+	_dimentica_liberate()
+	if _rimbalzi.is_empty():
+		return
 	_prossimo_rimbalzo = (_prossimo_rimbalzo + 1) % _rimbalzi.size()
 	var gi: Variant = _rimbalzi[_prossimo_rimbalzo]
 	if not is_instance_valid(gi) or not (gi as VoxelGI).is_inside_tree():
@@ -364,7 +396,7 @@ func _process(delta: float) -> void:
 	if _k < 1.0:
 		_k = minf(_k + delta / maxf(_durata, 0.001), 1.0)
 		if _verso:
-			_ora.mischia(_da, _verso, smoothstep(0.0, 1.0, _k))
+			ContiScheda.mischia(_ora, _da, _verso, smoothstep(0.0, 1.0, _k))
 	elif _via:
 		_rimetti_tutto()
 		_scheda_ora = null
@@ -372,12 +404,12 @@ func _process(delta: float) -> void:
 		_via = false
 		return
 	else:
-		_ora.copia(_verso)
+		ContiScheda.copia(_ora, _verso)
 	_scheda_ora = _ora
 	var z := _zona_di(pos) if _fissa == null else null
 	var lei: SchedaLuce = z.scheda(&"lei") if z else null
 	if lei and LuceDiLei.vicinanza > 0.0:
-		_con_lei.mischia(_ora, lei, LuceDiLei.vicinanza * LuceDiLei.vicinanza)
+		ContiScheda.mischia(_con_lei, _ora, lei, LuceDiLei.vicinanza * LuceDiLei.vicinanza)
 		_scheda_ora = _con_lei
 	_scrivi(env, _attributi(cam), _scheda_ora)
 
@@ -404,12 +436,12 @@ func _scegli(pos: Vector3, env: Environment, salto: bool) -> void:
 		_via = true
 	elif nuova != _verso:
 		if _scheda_ora == null:
-			_ora.copia(_base_di(env))
+			ContiScheda.copia(_ora, _base_di(env))
 			_scheda_ora = _ora
 		_via = false
 		var d := _durata_chiesta
 		if d < 0.0:
-			d = SFUMA_BUIO if nuova.peso() < _ora.peso() else SFUMA
+			d = SFUMA_BUIO if ContiScheda.peso(nuova) < ContiScheda.peso(_ora) else SFUMA
 			if st == &"festa":
 				d = 0.05
 		_parti(nuova, 0.0 if salto else d)
@@ -419,7 +451,7 @@ func _scegli(pos: Vector3, env: Environment, salto: bool) -> void:
 
 
 func _parti(verso: SchedaLuce, durata: float) -> void:
-	_da.copia(_ora)
+	ContiScheda.copia(_da, _ora)
 	_verso = verso
 	_durata = durata
 	_k = 0.0
@@ -498,6 +530,9 @@ func _scrivi(env: Environment, attr: CameraAttributesPractical, s: SchedaLuce) -
 	var e := s.esposizione * float(Grafica.valore("esposizione")) / maxf(buio, 0.05)
 	for f in _fattori:
 		e *= float(_fattori[f])
+	# la nebbia viola resta sullo schermo com'era: segue l'esposizione, e scende di quanto prima la scuriva il suo colore
+	if Grafica.nebbia_viola:
+		Grafica.nebbia_viola.imposta_forza(0.6 / maxf(e, 0.1))
 	_metti(env, &"ambient_light_energy", s.energia)
 	_metti(env, &"tonemap_exposure", e)
 	_metti(env, &"tonemap_agx_contrast", s.contrasto)

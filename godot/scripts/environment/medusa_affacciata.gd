@@ -13,6 +13,9 @@ const MATERIALE_PALPEBRE_BAGNATA := "res://assets/models/medusa/medusa_palpebre_
 ## Le animazioni dell'inseguimento (tools/blender/medusa_inseguimento.py): "inseguimento/<nome>".
 const ANIMAZIONI_INSEGUIMENTO := "res://assets/models/medusa/medusa_inseguimento.res"
 
+## I gesti (tools/blender/medusa_gesti.py): "gesti/<nome>", coi segni in res://assets/lei/gesti.json. Si aggiungono con le altre.
+const GESTI := "res://assets/models/medusa/medusa_gesti.res"
+
 ## L'animazione della posa, messa in ciclo e fatta partire subito.
 @export var animazione: StringName = &"affacciata"
 ## L'osso dell'occhio: il suo asse Y è la direzione dello sguardo.
@@ -75,6 +78,17 @@ func _dopo_rebuild() -> void:
 	if ap and animazioni_inseguimento and not ap.has_animation_library(&"inseguimento") \
 			and ResourceLoader.exists(ANIMAZIONI_INSEGUIMENTO):
 		ap.add_animation_library(&"inseguimento", load(ANIMAZIONI_INSEGUIMENTO) as AnimationLibrary)
+	if ap and animazioni_inseguimento and not ap.has_animation_library(&"gesti") and ResourceLoader.exists(GESTI):
+		ap.add_animation_library(&"gesti", load(GESTI) as AnimationLibrary)
+	# alla vasca i nastri si incrociano sul petto: la posa nuova al posto di quella del GLB
+	if ap and animazione == &"affacciata" and vivo and ResourceLoader.exists(GESTI):
+		var g := load(GESTI) as AnimationLibrary
+		if g.has_animation(&"affacciata"):
+			var base := ap.get_animation_library(&"").duplicate() as AnimationLibrary
+			base.remove_animation(&"affacciata")
+			base.add_animation(&"affacciata", g.get_animation(&"affacciata"))
+			ap.remove_animation_library(&"")
+			ap.add_animation_library(&"", base)
 	if ap and ap.has_animation(animazione):
 		ap.get_animation(animazione).loop_mode = Animation.LOOP_LINEAR
 		ap.play(animazione)
@@ -166,9 +180,20 @@ func _dopo_rebuild() -> void:
 		_gocce.append(g)
 
 
+## Guarda [param punto] (nel mondo) invece del giocatore; Vector3.INF: torna a guardare lui.
+func guarda(punto: Vector3) -> void:
+	_guarda_qui = punto
+
+
+var _guarda_qui := Vector3.INF
+
+
 func _process(delta: float) -> void:
 	super._process(delta)
 	if Engine.is_editor_hint() or _bersaglio == null:
+		return
+	if _guarda_qui != Vector3.INF:
+		_bersaglio.global_position = _bersaglio.global_position.lerp(_guarda_qui, 1.0 - exp(-4.0 * delta))
 		return
 	var p := GameState.player
 	if p and is_instance_valid(p):
@@ -212,6 +237,22 @@ func _materiale_palpebre() -> Material:
 	if ResourceLoader.exists(MATERIALE_PALPEBRE_BAGNATA):
 		return load(MATERIALE_PALPEBRE_BAGNATA) as Material
 	return super._materiale_palpebre()
+
+
+## Un gesto ("affiora", "offre", ...), poi [param dopo] (un altro gesto in ciclo, o "" per tornare alla posa di prima). Ritorna i segni
+## coi tempi ({"colpo": 0.46, ...}); vuoto se il gesto non c'è.
+func gesto(nome: StringName, dopo: StringName = &"", fusione := 0.25) -> Dictionary:
+	var ap := _instance.find_child("AnimationPlayer", true, false) as AnimationPlayer if _instance else null
+	var clip := StringName("gesti/" + nome)
+	if ap == null or not ap.has_animation(clip):
+		return {}
+	ap.play(clip, fusione)
+	ap.queue(StringName("gesti/" + dopo) if dopo != &"" else animazione)
+	var segni := {}
+	var a := ap.get_animation(clip)
+	for m in a.get_marker_names():
+		segni[String(m)] = a.get_marker_time(m)
+	return segni
 
 
 ## Dove sta l'occhio adesso (coordinate del mondo, con lo sguardo applicato).

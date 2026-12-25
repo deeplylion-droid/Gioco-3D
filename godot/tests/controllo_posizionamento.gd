@@ -30,7 +30,7 @@ const GALLEGGIANTI := ["Sala/Oggetti/ogg_ciambella_gonfiabile_76", "Sala/Oggetti
 const ZONE := [
 	{"scena": "res://scenes/sala_principale.tscn", "sotto": {"Sala": "sala", "Interni": "interni",
 			"Tecnici": "tecnici", "Piscina": "sala", "Vasche": "sala", "Vasca": "sala", "Gioco": "sala",
-			"Polaroid": "sala", "LuciSala": "sala", "BambiniBalconata": "sala", "Atmosfera": "sala"}},
+			"Polaroid": "sala", "LuciSala": "sala", "BambiniBalconata": "sala", "Atmosfera": "sala", "CieloSala": "sala"}},
 	{"scena": "res://scenes/sala/torre/sala_torre.tscn", "zona": "torre"},
 	{"scena": "res://scenes/rapide/rapide.tscn", "zona": "rapide"},
 	# Le zone che cambiano dopo l'inizio, come le vede il giocatore (riscontro dell'utente sulla v0.3.8: gli
@@ -39,12 +39,18 @@ const ZONE := [
 	# gli stati indicati dalle squadre (22 ottobre): quello che cambia più avanti nel gioco
 	{"scena": "res://scenes/sala_principale.tscn", "zona": "interni", "stato": "interni_dopo", "parti": ["Interni"]},
 	{"scena": "res://scenes/sala_principale.tscn", "zona": "sala", "stato": "lei_fossa", "parti": ["Gioco/LeiSbuca"]},
+	# (spento fino alla 0.8.0: OrdineSala.gioco; quando si accende si toglie il commento)
+	# sala (24 dicembre): dopo il blackout qualcuno ha riordinato (OrdineSala): sdrai accatastati, pila, palma dritta, piscina piena
+	#{"scena": "res://scenes/sala_principale.tscn", "zona": "sala", "stato": "riordinato",
+	#		"parti": ["Gioco/Ordine", "CieloSala", "Sala/Oggetti"]},
 	# mascotte (0.4.0): nella sala al buio, quando lei sta per uscire da uno dei quattro punti della vasca grande, i
 	# giocattoli che galleggiano si scostano (LeiSalaAlBuio.prepara_uscita): uno stato per punto
 	{"scena": "res://scenes/sala_principale.tscn", "zona": "sala", "stato": "galleggianti_0", "parti": GALLEGGIANTI},
 	{"scena": "res://scenes/sala_principale.tscn", "zona": "sala", "stato": "galleggianti_1", "parti": GALLEGGIANTI},
 	{"scena": "res://scenes/sala_principale.tscn", "zona": "sala", "stato": "galleggianti_2", "parti": GALLEGGIANTI},
 	{"scena": "res://scenes/sala_principale.tscn", "zona": "sala", "stato": "galleggianti_3", "parti": GALLEGGIANTI},
+	# jilly-mente (24 dicembre): i sette giocattoli grandi in fila di «Ti cerca», dalla serranda alla fossa
+	{"scena": "res://scenes/sala_principale.tscn", "zona": "sala", "stato": "ti_cerca", "parti": ["Gioco/LeiSalaAlBuio/TiCerca"]},
 	# le stanze della Risalita si disegnano solo col giocatore vicino (risalita_gioco.gd): nei due stati si mostrano,
 	# come quando ci arriva (enigmi non risolti) e dopo (risolti)
 	{"scena": "res://scenes/sala_principale.tscn", "zona": "risalita", "stato": "risalita_arrivo", "parti": ["Risalita"]},
@@ -242,7 +248,8 @@ func _run() -> void:
 			continue
 		var z: Dictionary = ZONE[i]
 		var nome_scena := String(z["scena"]).get_file().get_basename()
-		if not solo.is_empty() and not solo.has(nome_scena) and not solo.has(z.get("zona", "")) and not solo.has(z.get("stato", "")):
+		if not solo.is_empty() and not solo.has(nome_scena) and not solo.has(z.get("zona", "")) and not solo.has(z.get("stato", "")) \
+				and not (solo.has("inizio_sala") and nome_scena == "sala_principale" and not z.has("stato")):
 			continue
 		await _controlla_scena(z)
 	_confronta()
@@ -368,6 +375,13 @@ func _prepara(stato: String) -> void:
 			for i in 10:
 				await get_tree().physics_frame
 			return
+		"riordinato":
+			var ordine := _radice.get_node_or_null(^"Gioco/Ordine") as OrdineSala
+			if ordine:
+				ordine.riordina()
+			for i in 10:
+				await get_tree().physics_frame
+			return
 		"galleggianti_0", "galleggianti_1", "galleggianti_2", "galleggianti_3":
 			# mascotte: lei sta per uscire dal punto N della vasca grande, i giocattoli si sono scostati
 			var buio := _radice.find_child("LeiSalaAlBuio", true, false)
@@ -376,6 +390,13 @@ func _prepara(stato: String) -> void:
 				var n := int(stato.substr(stato.length() - 1))
 				if n < punti.size():
 					buio.call(&"prepara_uscita", punti[n], 0.0)
+			for i in 5:
+				await get_tree().physics_frame
+			return
+		"ti_cerca":
+			var buio := _radice.find_child("LeiSalaAlBuio", true, false) as LeiSalaAlBuio
+			if buio and buio.cerca:
+				buio.cerca.metti_la_fila(_radice)
 			for i in 5:
 				await get_tree().physics_frame
 			return

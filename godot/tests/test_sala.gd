@@ -55,7 +55,8 @@ func _run() -> void:
 
 	print("La riga dei comandi")
 	check(bloccato and not riga_nella_scena, "durante il risveglio non c'è la riga dei comandi sopra la scena")
-	check(_riga_comandi(), "compare quando il giocatore riprende i comandi")
+	# (dal 24 dicembre i cartelli ci sono solo con «Aiuti: tutti», di serie no: Hud.tutto)
+	check(_riga_comandi() == Hud.tutto(), "quando il giocatore riprende i comandi compare solo con «Aiuti: tutti» (%s)" % Hud.tutto())
 
 	print("La sala: architettura, collisioni e medusa")
 	check(level.get_node_or_null("Sala/Architettura") != null, "l'architettura della sala è caricata")
@@ -101,10 +102,11 @@ func _run() -> void:
 	var medusa := level.get_node("Vasca/Medusa") as MedusaAffacciata
 	check(medusa != null and medusa.get_model_instance() != null, "la medusa è affacciata alla vasca")
 	var strappo := medusa.get_model_instance().find_child("Medusa_Strappo", true, false) as MeshInstance3D
-	var sm := strappo.get_surface_override_material(0) as BaseMaterial3D if strappo else null
-	check(strappo != null and not strappo.visible and sm != null and sm.vertex_color_use_as_albedo
-			and sm.albedo_color.is_equal_approx(Color(0.7, 0.76, 0.96)), "lo strappo della fauce è nascosto, con la tinta della pelle bagnata")
 	var ap := medusa.get_model_instance().find_child("AnimationPlayer", true, false) as AnimationPlayer
+	# (la pelle viva di jilly-corpo: lo stesso controllo di test_menu)
+	var sm := strappo.get_surface_override_material(0) as ShaderMaterial if strappo else null
+	check(strappo != null and not strappo.visible and sm != null and sm.shader.resource_path.ends_with("medusa_bocca.gdshader"),
+			"lo strappo della fauce è nascosto, con la pelle viva della bocca")
 	check(ap != null and ap.is_playing() and ap.current_animation == "affacciata", "con l'animazione affacciata in ciclo")
 	var eye := medusa.get_eye_position()
 	check(absf(eye.y - 1.63) < 0.1 and absf(eye.x) < 0.15 and eye.z > 11.5 and eye.z < 12.1, "l'occhio è sopra il bordo, all'altezza dei tuoi occhi (%s)" % eye)
@@ -175,7 +177,9 @@ func _run() -> void:
 	Input.action_press(&"move_forward")
 	await _frames(50)
 	Input.action_release(&"move_forward")
-	check(lamp.is_on, "avvicinandosi la lampada si accende")
+	check(not lamp.is_on, "sulla soglia la lampada aspetta il suo momento (SogliaSala)")
+	await _frames(60 * 7)
+	check(lamp.is_on, "sette secondi dopo la porta la lampada si accende")
 	# Ripartendo da un checkpoint oltre il lampione, o con "Continua" da un salvataggio (anche
 	# della v0.2.0), la lampada è già accesa: lo stesso percorso di GameState al caricamento.
 	lamp.turn_off()
@@ -251,7 +255,7 @@ func _run() -> void:
 	p.water_pack.set_tank_amount(20.0)
 	p.teleport(Vector3(0.6, -1.95, 1.0), PI, 0.0)
 	await _frames(10)
-	p.look_at_point(hatch_button.global_position + Vector3(0, 0.4, 0))
+	p.look_at_point(hatch_button.global_position)
 	await _hold(&"spray", 50)
 	check(not hatch_button.powered, "il getto sul pulsante spento non apre niente")
 	# Dal bordo est della vasca: l'acqua sparata dentro la vasca (sulla spiaggia) ci ritorna.
@@ -260,7 +264,7 @@ func _run() -> void:
 	check(p.is_on_floor() and absf(p.global_position.y) < 0.1, "si sta sul bordo est della piscina (%s)" % p.global_position)
 	p.water_pack.set_tank_amount(20.0)
 	var prima_spiaggia := puddle.get_liters()
-	p.look_at_point(Vector3(2.0, 1.0, -9.0))
+	p.look_at_point(Vector3(2.0, -0.7, -8.0))
 	# Il getto B parte dopo un attimo di carica (WaterPack.spray_delay): lo si tiene premuto di più.
 	await _hold(&"spray", 60 + int(p.water_pack.spray_delay * 60.0))
 	var dove_spiaggia := p.water_pack.hit_point
@@ -321,7 +325,7 @@ func _run() -> void:
 	await _hold(&"spray", 60)
 	await _frames(30)
 	check(puddle.fill <= 0.0001, "l'acqua sparata nella piscina vuota scola via (fill %.4f)" % puddle.fill)
-	p.look_at_point(hatch_button.global_position + Vector3(0, 0.4, 0))
+	p.look_at_point(hatch_button.global_position)
 	await _frames(3)
 	await _hold(&"spray", 60)
 	if not hatch_button.powered:

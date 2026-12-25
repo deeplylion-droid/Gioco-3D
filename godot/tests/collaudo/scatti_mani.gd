@@ -16,8 +16,9 @@ func _ready() -> void:
 	_run.call_deferred()
 
 
+## I fotogrammi sono contati a 60 al secondo: con --fixed-fps 12 se ne aspetta un quinto (llvmpipe è lento).
 func _frames(n: int) -> void:
-	for i in n:
+	for i in maxi(2, int(ceil(n * float(Engine.get_meta(&"passo_scatti", 1.0))))):
 		await get_tree().process_frame
 
 
@@ -31,6 +32,8 @@ func _run() -> void:
 	var a := OS.get_cmdline_user_args()
 	cart = a[1]
 	DirAccess.make_dir_recursive_absolute(cart)
+	if OS.get_environment("SCATTI_FPS") != "":
+		Engine.set_meta(&"passo_scatti", float(OS.get_environment("SCATTI_FPS")) / 60.0)
 	Game.pause_on_focus_loss = false
 	GameState.save_to_disk = false
 	Grafica.salva_su_disco = false
@@ -39,17 +42,18 @@ func _run() -> void:
 		Grafica.applica_preset(a[4] if a.size() > 4 else "alto")
 		get_tree().change_scene_to_file(LEVEL if a[3] == "livello" else a[3])
 	else:
-		Grafica.applica_preset("basso")
+		Grafica.applica_preset(OS.get_environment("PRESET") if OS.get_environment("PRESET") != "" else "basso")
 		_stanza()
 	print("T caricata ", Time.get_ticks_msec())
 	await _frames(12)
 	print("T dodici fotogrammi ", Time.get_ticks_msec())
 	p = GameState.player
 	for i in 200:
-		if p and p.input_enabled:
+		if p:
 			break
 		await get_tree().process_frame
 		p = GameState.player
+	p.input_enabled = true
 	var hud := p.get_node_or_null(^"HUD")
 	if hud:
 		hud.visible = false
@@ -104,6 +108,136 @@ func _run() -> void:
 				p.teleport(Vector3(q[0], q[1], q[2]), 0.0, 0.0)
 				p.look_at_point(Vector3(q[3], q[4], q[5]))
 				await _frames(20)
+			"tecnici":
+				var look := get_tree().current_scene.find_child("LuciTecnici", true, false) as LookTecnici
+				if look:
+					look.imposta_stato(LookTecnici.Stato.BLACKOUT if v[1] == "blackout" else LookTecnici.Stato.PRIMA_DEL_RISVEGLIO)
+			"ombra":
+				# una lampada bassa alle spalle: l'ombra del corpo davanti
+				_luci("buio")
+				c.ombra.segue = p
+				c.ombra.solo_ombra = true
+				var o := OmniLight3D.new()
+				o.add_to_group(&"luce_prova")
+				o.light_color = Color(1.0, 0.25, 0.12)
+				o.light_energy = 9.0
+				o.omni_range = 12.0
+				o.shadow_enabled = true
+				get_tree().current_scene.add_child(o)
+				o.global_position = p.global_position + p.get_aim_basis() * Vector3(0.35, 0.0, 1.5) + Vector3.UP * 2.3
+				p.pitch = -0.42
+				if v.size() > 1:
+					Input.action_press("move_forward")
+				await _frames(24)
+				await _scatto(nome)
+				Input.action_release("move_forward")
+			"fuori":
+				c.ombra.segue = null
+				c.ombra.global_position = Vector3(0, 0, 1.0)
+				c.ombra.solo_ombra = false
+				c.ombra.posa(StringName(v[1]), float(v[2]) if v.size() > 2 else 0.5)
+				var q3 := Camera3D.new()
+				q3.fov = 38.0
+				q3.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
+				add_child(q3)
+				q3.global_position = c.ombra.global_position + Vector3(1.5, 1.4, -2.9)
+				q3.look_at(c.ombra.global_position + Vector3.UP * 0.9)
+				q3.make_current()
+				await _frames(6)
+				await _scatto(nome)
+				p.camera.make_current()
+				q3.queue_free()
+			"foto":
+				GestiMani.forza_nei_test = true
+				p.teleport(Vector3(0.0, 0.0, 1.0), 0.0, -0.05)
+				var f := (load("res://scenes/props/polaroid.tscn") as PackedScene).instantiate() as Node3D
+				f.set(&"snap_to_surface", false)
+				f.set(&"photo", int(v[1]) if v.size() > 1 else 3)
+				f.set(&"ferma", true)
+				get_tree().current_scene.add_child(f)
+				f.global_position = Vector3(0.0, 0.8, 0.3)
+				await _frames(6)
+				FotoInMano.comincia(c, f)
+				f.visible = false
+				await _frames(60)
+				await _scatto(nome)
+				for q4 in c.get_children():
+					if q4 is FotoInMano:
+						q4.free()
+				await _frames(40)
+			"muro":
+				c._fermo = 9.0
+				p.teleport(Vector3(-0.94, 0.0, 3.6), 0.0, -0.12)
+				Input.action_press("crouch")
+				Input.action_press("move_forward")
+				for q5 in 26:
+					await get_tree().process_frame
+					await get_tree().process_frame
+					if c.strada._attaccata and c.mano(0).quanto >= 1.0:
+						break
+					if c.strada._attaccata and c.mano(0).quanto >= 1.0:
+						break
+				await _scatto(nome)
+				c.bagnato = 1.0
+				c.segno_vai(0.5, 0.1)
+				await _frames(20)
+				c.strada._impronta()
+				Input.action_release("move_forward")
+				Input.action_release("crouch")
+				c.strada._stacca(0.3)
+				p.teleport(p.global_position + Vector3(0.5, 0, 0.5), 0.5, -0.45)
+				await _frames(20)
+				await _scatto(nome + "_impronta")
+				c.segno_riposo()
+				await _frames(40)
+			"scala":
+				var l := Ladder.new()
+				l.height = 2.6
+				get_tree().current_scene.add_child(l)
+				l.global_position = Vector3(0.0, 0.0, -3.25)
+				p.teleport(Vector3(0.0, 0.0, -2.5), 0.0, 0.0)
+				await _frames(8)
+				Input.action_press("move_forward")
+				await _frames(26)
+				await _scatto(nome)
+				Input.action_release("move_forward")
+				await _frames(10)
+				await _scatto(nome + "_ferma")
+				p.teleport(Vector3(0.0, 0.0, 2.0), 0.0, 0.0)
+				l.queue_free()
+				await _frames(20)
+			"tanica":
+				p.water_pack.set_tank_amount(0.0)
+				p.water_pack._add_water(16.0, {WaterMix.VIVA: 1.0})
+				await _frames(20)
+				await _scatto(nome + "_accesa")
+				Input.action_press("copri")
+				await _frames(40)
+				await _scatto(nome + "_coperta")
+				Input.action_release("copri")
+				await _frames(30)
+			"vecchio":
+				Corpo.attivo = false
+				p.water_pack.lance_rig.call(&"mostra_mani", true)
+				await _frames(20)
+				await _scatto(nome)
+				Corpo.attivo = true
+				p.water_pack.lance_rig.call(&"mostra_mani", false)
+				await _frames(10)
+			"presa":
+				c.prese.comincia(StringName(v[1]))
+				await _frames(34)
+				await _scatto(nome)
+				c.prese.tipo = &""
+				c.paura = 0.0
+				for lt in 2:
+					c.mano(lt).a_casa_subito()
+				await _frames(10)
+			"riporta":
+				c.prese.ti_riporta()
+				await _frames(50)
+				await _scatto(nome)
+				await _frames(130)
 			"ferma":
 				c.lancia(Corpo.Lancia.AUTO)
 				await _frames(100)

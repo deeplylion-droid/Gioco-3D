@@ -156,3 +156,45 @@ if __name__ == '__main__' and sys.argv[2] == 'lancia':
     f = sys.argv[3]; tutte = json.load(open(f)) if os.path.exists(f) else {}
     tutte['lancia'] = dict(posa=[round(float(x), 2) for x in seq], base=M[:3, :3].round(5).tolist(), origine=(M[:3, 3] / SCALA).round(5).tolist()); json.dump(tutte, open(f, 'w'), indent=1)
     if len(sys.argv) > 4: mostra(mano, posa, M, V, F, sys.argv[4], (0.01, -0.15, 0.34), [(1, .1, 0), (-1, .1, 0), (.4, .2, 1), (-.4, .1, -1)], 0.30)
+
+
+if __name__ == '__main__' and sys.argv[2] == 'foto':
+    # la Polaroid (8,8 x 10,7 cm, faccia verso +Y, alto verso -Z) fra il pollice davanti e le dita dietro, per l'angolo in basso a sinistra
+    bpy.ops.wm.open_mainfile(filepath=sys.argv[1]); mano = Mano('sinistra'); w, h, t = 0.044, 0.0535, 0.0008
+    V = np.array([[x, y, z] for x in (-w, w) for y in (-t, t) for z in (-h, h)]); F = [(0, 1, 3), (0, 3, 2), (4, 6, 7), (4, 7, 5), (0, 4, 5), (0, 5, 1), (2, 3, 7), (2, 7, 6), (0, 2, 6), (0, 6, 4), (1, 5, 7), (1, 7, 3)]
+    ogg = Oggetto(V, F); y = lambda v: v / np.linalg.norm(v)
+    def base(d, dorso): z = -y(np.array(d, float)); x = y(np.cross(np.array(dorso, float), z)); return np.stack([x, np.cross(z, x), z], 1)
+    M = np.eye(4); M[:3, :3] = base((0.62, -0.10, -0.78), (0.0, -1.0, 0.0)); M[:3, 3] = [-0.080, -0.030, 0.130]
+    # le dita stanno dietro: si parte aperte all'indietro e ci si ferma a mezzo millimetro dal retro
+    part = dict(pollice=(0, 0, 0, 0, 0), indice=(-24, 6, 2, 0), medio=(-24, 2, 2, 0), anulare=(-24, -4, 4, 0), mignolo=(-22, -10, 8, 2))
+    posa = {k: list(v) for k, v in part.items()}
+    for k in DITA[1:]:
+        idx = np.nonzero(np.isin(mano.capo, [mano.nomi.index('%s_%d' % (k, i)) for i in (1, 2, 3)]))[0][::3]
+        while posa[k][0] < 40:
+            P = mano.vertici(posa, idx) @ M[:3, :3].T + M[:3, 3]; vic = P[(np.abs(P[:, 0]) < w + .004) & (np.abs(P[:, 2]) < h + .004)]
+            if len(vic) and vic[:, 1].max() > -0.0012: break
+            posa[k][0] += 1
+    idx = np.nonzero(np.isin(mano.capo, [mano.nomi.index('pollice_%d' % i) for i in (1, 2, 3)]))[0][::6]; rng = np.random.default_rng(2); best, bv = None, 9e9
+    for g in range(2600):
+        c = [rng.uniform(-10, 62), rng.uniform(-45, 42), rng.uniform(-40, 48), rng.uniform(0, 58), rng.uniform(0, 65)] if g < 1500 else [best[i] + rng.normal() * 5 for i in range(5)]
+        c = [min(max(a, lo), hi) for a, lo, hi in zip(c, (-12, -45, -40, 0, 0), (62, 42, 48, 58, 65))]; q = dict(posa, pollice=c); P = mano.vertici(q, idx) @ M[:3, :3].T + M[:3, 3]; T3 = M[:3, :3] @ (mano.ossa(q)['pollice_3'] @ [0, 0.012, 0, 1])[:3] + M[:3, 3]
+        dentro = (np.abs(P[:, 0]) < w) & (np.abs(P[:, 2]) < h); sotto = np.maximum(0, 0.0010 - P[dentro, 1]).max() if dentro.any() else 0
+        e = np.linalg.norm(T3 - [-0.020, 0.0095, 0.042]) + 3.0 * sotto + 0.00002 * sum(abs(a) for a in c)
+        if e < bv: best, bv = c, e
+    posa['pollice'] = best; print('foto', round(bv, 4), {k: [round(a) for a in v] for k, v in posa.items()})
+    f = sys.argv[3]; tutte = json.load(open(f)) if os.path.exists(f) else {}; tutte['foto'] = dict(posa=[round(float(a), 2) for k in DITA for a in posa[k]], base=M[:3, :3].round(5).tolist(), origine=M[:3, 3].round(5).tolist()); json.dump(tutte, open(f, 'w'), indent=1)
+    if len(sys.argv) > 4: mostra(mano, posa, M, V, F, sys.argv[4], (-0.02, 0, 0.03), [(0, 1, 0.01), (0, -1, 0.01), (-1, .2, .3), (-.5, .7, .8)], 0.26)
+
+
+if __name__ == '__main__' and sys.argv[2] == 'piano':
+    # la mano aperta su un piano (muro, vetro): ogni falange scende finché la pelle tocca. Il piano sta 2,4 cm sotto il polso
+    bpy.ops.wm.open_mainfile(filepath=sys.argv[1]); f = sys.argv[3]; tutte = json.load(open(f)) if os.path.exists(f) else {}
+    for nome, apre, quota in (('appoggio', (4, 1, -3, -8), -0.0240), ('aperta', (-2, 0, 0, 2), -0.0235)):
+        mano = Mano('sinistra'); posa = dict(pollice=[-14, -6, 0, 0, 0], **{k: [-34, a, 0, 0] for k, a in zip(DITA[1:], apre)}); giu = lambda k, ii: mano.vertici(posa, np.nonzero(np.isin(mano.capo, [mano.nomi.index('%s_%d' % (k, i)) for i in ii]))[0][::2])[:, 1].min()
+        palmo = mano.V[mano.capo == mano.nomi.index('mano')]; print('palmo piu basso', palmo[palmo[:, 2] < -0.03][:, 1].min().round(4))
+        for k in DITA:
+            g = (0, 3, 4) if k == 'pollice' else (0, 2, 3)
+            for q in range(3):
+                while posa[k][g[q]] < (30, 25, 25)[q] and giu(k, (1, 2, 3)[q:]) > quota + 0.0002: posa[k][g[q]] += 1
+        print(nome, posa); tutte[nome] = dict(posa=[round(float(a), 2) for k in DITA for a in posa[k]])
+    json.dump(tutte, open(f, 'w'), indent=1)

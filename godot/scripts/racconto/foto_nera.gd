@@ -145,3 +145,14 @@ func save_state() -> Dictionary:
 func load_state(dati: Dictionary) -> void:
 	_tetto = maxf(0.14, float(dati.get("tetto", 0.14)))
 	_metti(float(dati.get("sviluppo", 0.0)))
+
+
+## La foto [param n] (da [method oggetto]) è in mano: carta e immagine con la stessa profondità schiacciata delle mani, così le dita dietro
+## restano dietro. [param si] falso quando torna un oggetto del mondo.
+static func in_mano(n: Node3D, si := true) -> void:
+	for m: MeshInstance3D in n.find_children("*", "MeshInstance3D", true, false):
+		var s := m.material_override as ShaderMaterial
+		if s:
+			s.set_shader_parameter(&"clip_vicino", LanceRig.CLIP_VICINO if si else 1.0)
+		elif si:
+			m.material_override = LanceRig.materiale_vicino(m.material_override)

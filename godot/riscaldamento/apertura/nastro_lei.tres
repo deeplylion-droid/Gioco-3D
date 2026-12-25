@@ -1,0 +1,11 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://shaders/apertura/nastro_lei.gdshader" id="1_153x3"]
+
+[resource]
+resource_name = "campione"
+render_priority = 0
+shader = ExtResource("1_153x3")
+shader_parameter/quanto = null
+shader_parameter/molle = null
+shader_parameter/tempo = null

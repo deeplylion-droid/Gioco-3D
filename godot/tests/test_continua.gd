@@ -62,6 +62,8 @@ func _run() -> void:
 	await _titolo_senza_e_con()
 	var prima := true
 	for p in MenuProva.disponibili():
+		if p.has("scena"):
+			continue     # (una scena da sola, senza istantanea: il finale passo per passo)
 		var id: String = p["id"]
 		if id == "inizio" or (not solo.is_empty() and not id in solo):
 			continue

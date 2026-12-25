@@ -1,0 +1,16 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://shaders/ui/foto_in_mano.gdshader" id="1_8h7ok"]
+
+[resource]
+resource_name = "campione"
+shader = ExtResource("1_8h7ok")
+shader_parameter/ritaglio_retro = null
+shader_parameter/ritaglio_nastri = null
+shader_parameter/giro = null
+shader_parameter/centro = null
+shader_parameter/mezzo_campo = null
+shader_parameter/rosa = null
+shader_parameter/tempo = null
+shader_parameter/buio = null
+shader_parameter/comparsa = null
