@@ -512,10 +512,25 @@ def _stringe(s, r):
             'onda': lambda t: 1.5 * math.sin(2.0 * t)}
 
 
-GESTI['abbraccia'] = Gesto(3.2, famiglia='presa', occhio_a=[(0, _dritta(0.0, 0.62, 0.02)), (0.36, _dritta(0.0, 0.44, 0.0), 'scatto'), (1.55, _dritta(0.0, 0.44, 0.0)), (2.0, _dritta(-0.46, -0.30, -0.02)), (3.2, _dritta(-0.44, -0.36, -0.03))],
+GESTI['abbraccia'] = Gesto(4.2, famiglia='presa', occhio_a=[(0, _dritta(0.0, 0.62, 0.02)), (0.36, _dritta(0.0, 0.44, 0.0), 'scatto'), (1.55, _dritta(0.0, 0.44, 0.0)), (2.0, _dritta(-0.46, -0.30, -0.02)), (2.35, _dritta(-0.46, -0.36, -0.02)), (3.0, _dritta(-0.30, -0.62, -0.02), 'su'), (4.2, _dritta(-0.24, -0.60, -0.02))],
                            corpo=[(0, (0.0, 0.0, 0.0)), (0.5, (6.0, 0.0, 0.0)), (0.95, (6.0, 6.0, 0.0)), (1.40, (6.0, -6.0, 0.0)), (1.85, (6.0, 6.0, 0.0)), (2.3, (6.0, -4.0, 0.0)), (3.0, (7.0, 0.0, 0.0))],
-                           viso=[(0, (0.0, 0.0, 0.0)), (0.6, (-6.0, 0.0, 0.0)), (1.5, (-6.0, 0.0, 0.0)), (2.0, (-2.0, 34.0, -12.0)), (3.2, (-2.0, 44.0, -13.0))], destra=_stringe('.R', 0.0), sinistra=_stringe('.L', 0.12),
-                           segni={'stringe': 0.38, 'solleva': 0.5, 'dondola': 0.95, 'tempia': 2.0, 'acqua': 2.6}, occhi=OC)
+                           viso=[(0, (0.0, 0.0, 0.0)), (0.6, (-6.0, 0.0, 0.0)), (1.5, (-6.0, 0.0, 0.0)), (2.0, (-2.0, 34.0, -12.0)), (2.35, (-2.0, 40.0, -12.0)), (3.0, (-2.0, 128.0, -8.0), 'su'), (4.2, (-1.0, 134.0, -10.0))], destra=_stringe('.R', 0.0), sinistra=_stringe('.L', 0.12),
+                           segni={'stringe': 0.38, 'solleva': 0.5, 'dondola': 0.95, 'tempia': 2.0, 'viso': 3.0, 'acqua': 3.3}, occhi=OC)
+
+# In fila (ti hanno tradito i rumori): ti ha seduto accanto agli altri. Due dita sulla testa, tac, dritto. Si allontana, guarda la fila, piega la testa;
+# torna e ti raddrizza ancora, di un niente. Il viso si vede sempre, a meno di un metro.
+_tocco = _dritta(-0.13, 0.33, 0.20)
+_via_mano = _dritta(-0.46, 0.55, -0.20)
+_sopra_testa = (sp('.R', -0.22, -0.93, 0.02), (0.0, 0.05, 1.0))
+GESTI['in_fila'] = Gesto(4.0, famiglia='presa', occhio_a=[(0, _dritta(0.0, 0.95, 0.0)), (0.4, _dritta(0.03, 0.72, 0.02)), (1.5, _dritta(0.02, 0.70, 0.02)), (2.1, _dritta(0.10, 1.12, 0.05)), (2.75, _dritta(0.10, 1.12, 0.05)), (3.3, _dritta(0.0, 0.60, 0.02)), (4.0, _dritta(0.0, 0.57, 0.02))],
+                         corpo=[(0, (4.0, 0.0, 0.0)), (0.5, (9.0, 0.0, 0.0)), (2.1, (0.0, 0.0, 0.0)), (3.3, (10.0, 0.0, 0.0))],
+                         viso=[(0, (3.0, 0.0, 0.0)), (1.5, (3.0, 0.0, 0.0)), (2.1, (0.0, 24.0, 0.0)), (2.45, (0.0, -18.0, 0.0)), (2.60, (2.0, 0.0, -16.0), 'scatto'), (3.1, (2.0, 0.0, -16.0)), (3.3, (4.0, 0.0, -10.0))],
+                         destra={'polso': [(0, _via_mano), (0.65, (_tocco[0], _tocco[1], _tocco[2] + 0.07)), (0.80, _tocco, 'cade'), (0.95, (_tocco[0] + 0.02, _tocco[1], _tocco[2]), 'scatto'), (1.40, (_tocco[0] + 0.02, _tocco[1], _tocco[2])), (1.9, _via_mano),
+                                           (3.0, (_tocco[0], _tocco[1], _tocco[2] + 0.05)), (3.30, _tocco, 'su'), (3.40, (_tocco[0] + 0.006, _tocco[1], _tocco[2]), 'scatto'), (4.0, (_tocco[0] + 0.006, _tocco[1], _tocco[2]))],
+                                 'verso': [(0, (sp('.R', 0.1, -0.9, 0.3), sp('.R', 0.6, 0.2, 0.7))), (0.6, _sopra_testa), (1.45, _sopra_testa), (1.9, (sp('.R', 0.1, -0.9, 0.3), sp('.R', 0.6, 0.2, 0.7))), (2.9, _sopra_testa)],
+                                 'dita': [(0, 'morbida'), (0.55, 'due_dita'), (1.5, 'due_dita'), (1.9, 'morbida'), (2.8, 'due_dita')], 'gomito': (0.75, 0.10, 0.10)},
+                         sinistra={'polso': [(0, _dritta(0.44, 0.52, -0.62))], 'verso': [(0, (sp('.L', -0.3, -0.7, -0.2), (0.0, -0.1, 1.0)))], 'dita': [(0, 'morbida')], 'gomito': (0.6, 0.15, -0.5)},
+                         palpebra=[(0, 0.0), (3.55, 0.0), (3.85, 1.0), (4.0, 1.0)], segni={'tac': 0.80, 'si_allontana': 1.5, 'piega': 2.45, 'tac_2': 3.30, 'palpebra': 3.55}, occhi=OC)
 
 # Ce l'hai: dal bordo, la mano si chiude sullo stivale, due colpetti, poi il dito sale e segue i puntini sul tuo polso
 STIVALE = (-0.10, -2.30, 1.06)
@@ -540,6 +555,84 @@ GESTI['tocca_segno'] = Gesto(4.2, viso=[(0, (-4.0, 0.0, 0.0)), (1.2, (-4.0, 0.0,
                                      'verso': [(0, _porta), (0.16, _afferra), (1.95, _afferra), (2.35, _punta_su), (3.25, _punta_su), (4.1, GRIP['.R'])], 'dita': [(0, 'tesa'), (0.10, 'tesa'), (0.24, 'conca'), (1.36, 'conca'), (1.44, 'morbida'), (1.95, 'conca'), (2.30, 'indice'), (3.25, 'indice'), (3.7, 'morbida'), (4.15, 'base')],
                                      'gomito': [(0, GOM), (1.95, GOM), (2.4, (0.55, -0.15, -0.45)), (3.25, (0.55, -0.15, -0.45)), (4.1, GOM)], 'segue': _dito_segno, 'fra': (1.95, 3.6)},
                              segni={'stringe': 0.18, 'colpetto_1': 1.52, 'colpetto_2': 1.75, 'segno': 2.35, 'segno_fine': 3.15, 'lascia': 3.25}, occhi=(-0.05, -2.55, 2.45))
+
+
+# ------------------------------------------------------------------------------------------------ in scena (dritta, come le prese)
+# Tempi della ninna nanna: un battito dura 60 / 89,7 s. Le mani sono lente e grandi: arrivano dopo il corpo e restano un momento di troppo.
+BATT = 60.0 / 89.7
+
+
+def _gonna(s, t0, t1, t2, r):
+    """Due dita alla campana, di lato, e la solleva appena."""
+    giu, orlo, alto = sp(s, 0.52, -0.52, 3.55), sp(s, 0.70, -0.22, 3.16), sp(s, 0.84, -0.26, 3.34)
+    v0, v1 = (sp(s, 0.2, -0.75, -0.6), sp(s, 0.75, -0.35, 0.5)), (sp(s, 0.05, -0.20, -0.98), sp(s, 0.98, 0.05, 0.10))
+    return {'polso': [(0, giu), (t0 + r, orlo), (t1 + r, alto, 'oltre'), (t2 + r, alto), (t2 + 0.9 + r, giu)], 'verso': [(0, v0), (t0 + r, v1), (t2 + r, v1), (t2 + 0.9 + r, v0)],
+            'dita': [(0, 'morbida'), (t0 + r, 'morbida'), (t0 + 0.25 + r, 'pizzico'), (t2 + r, 'pizzico'), (t2 + 0.9 + r, 'morbida')], 'gomito': (0.75, 0.25, -0.35)}
+
+
+GESTI['riverenza'] = Gesto(4.6, famiglia='presa', corpo=[(0, (0.0, 0.0, 0.0)), (0.7, (-5.0, 0.0, 0.0)), (1.9, (36.0, 0.0, 0.0)), (2.8, (38.0, 0.0, 0.0)), (4.2, (0.0, 0.0, 0.0))],
+                           viso=[(0, (0.0, 0.0, 0.0)), (0.8, (6.0, 0.0, 0.0)), (2.0, (-24.0, 0.0, 0.0)), (2.9, (-24.0, 0.0, 0.0)), (3.3, (4.0, 0.0, -8.0)), (4.6, (0.0, 0.0, 0.0))],
+                           sposta=[(0, (0.0, 0.0, 0.0)), (1.9, (0.0, 0.0, -0.22)), (2.8, (0.0, 0.0, -0.22)), (4.2, (0.0, 0.0, 0.0))], destra=_gonna('.R', 0.65, 1.25, 2.9, 0.0), sinistra=_gonna('.L', 0.65, 1.25, 2.9, 0.12),
+                           segni={'prende': 0.75, 'giu': 1.9, 'guarda': 3.1, 'su': 4.2})
+
+
+def _applausi(s):
+    apre, chiude = sp(s, 0.34, -0.74, 3.98), sp(s, 0.052, -0.80, 4.02)
+    v0, v1 = (sp(s, 0.10, -0.72, 0.68), sp(s, 0.96, -0.10, 0.10)), (sp(s, -0.06, -0.70, 0.71), sp(s, 1.0, 0.0, 0.05))
+    T = 4 * BATT
+    p, v = [(0, apre)], [(0, v0)]
+    for i in range(2):
+        c = BATT * (2 * i + 1)
+        p += [(c - 0.02, chiude, 'cade'), (c + 0.24, chiude), (c + BATT - 0.05, apre, 'su')]
+        v += [(c - 0.02, v1), (c + 0.24, v1), (c + BATT - 0.05, v0)]
+    return {'polso': p + [(T, apre)], 'verso': v + [(T, v0)], 'dita': [(0, 'tesa')], 'gomito': (0.70, 0.05, -0.55), 'onda': lambda t: 3.0 * math.sin(2 * math.pi * t / (2 * BATT))}
+
+
+GESTI['applaude'] = Gesto(4 * BATT, True, famiglia='presa', corpo=[(0, (4.0, 1.5, 0.0)), (2 * BATT, (5.0, -1.5, 0.0)), (4 * BATT, (4.0, 1.5, 0.0))], viso=[(0, (-2.0, 0.0, -11.0)), (2 * BATT, (-4.0, 0.0, -13.0)), (4 * BATT, (-2.0, 0.0, -11.0))],
+                          destra=_applausi('.R'), sinistra=_applausi('.L'), sorriso=[(0, 0.7)], segni={'clap_1': round(BATT, 3), 'clap_2': round(3 * BATT, 3)})
+
+T_CULLA = 8 * BATT
+
+
+def _culla(s):
+    a = 1 if s == '.L' else -1
+    dolce = lambda t: 0.10 * math.sin(2 * math.pi * t / T_CULLA)
+    if s == '.L':         # il braccio che regge: l'avambraccio per traverso, la mano a conca
+        return {'polso': lambda t: (-0.10 + dolce(t), -0.74, 3.80 + 0.025 * math.cos(4 * math.pi * t / T_CULLA)), 'verso': [(0, ((-0.93, -0.28, 0.20), (0.05, -0.55, -0.83)))], 'dita': [(0, 'conca')], 'gomito': (0.75, 0.05, -0.55)}
+    # la destra accarezza piano, due volte per dondolio
+    def carezza(t):
+        u = 0.5 - 0.5 * math.cos(4 * math.pi * t / T_CULLA)
+        return (-0.22 + 0.22 * u + dolce(t), -0.86, 4.02 - 0.05 * math.sin(math.pi * u))
+    return {'polso': carezza, 'verso': [(0, ((0.72, -0.55, -0.42), (0.30, -0.45, 0.84)))], 'dita': [(0, 'morbida')], 'gomito': (0.70, -0.05, -0.45), 'onda': lambda t: 4.0 * math.sin(4 * math.pi * t / T_CULLA)}
+
+
+GESTI['culla'] = Gesto(T_CULLA, True, famiglia='presa', corpo=[(0, (7.0, 0.0, 0.0)), (T_CULLA * 0.25, (7.0, 6.0, 3.0)), (T_CULLA * 0.75, (7.0, -6.0, -3.0)), (T_CULLA, (7.0, 0.0, 0.0))],
+                       viso=[(0, (-24.0, 4.0, -10.0)), (T_CULLA * 0.25, (-25.0, 6.0, -6.0)), (T_CULLA * 0.75, (-25.0, 2.0, -14.0)), (T_CULLA, (-24.0, 4.0, -10.0))], destra=_culla('.R'), sinistra=_culla('.L'),
+                       palpebra=[(0, 0.35), (T_CULLA * 0.5, 0.48), (T_CULLA, 0.35)], segni={'da_un_lato': round(T_CULLA * 0.25, 3), 'dall_altro': round(T_CULLA * 0.75, 3)})
+
+_orecchio = (-0.36, -0.42, 4.30)
+GESTI['aspetta_applauso'] = Gesto(3.4, famiglia='presa', corpo=[(0, (0.0, 0.0, 0.0)), (1.0, (12.0, -7.0, 12.0)), (3.4, (13.0, -8.0, 13.0))], viso=[(0, (0.0, 0.0, 0.0)), (0.75, (0.0, 26.0, -10.0)), (3.4, (0.0, 28.0, -13.0))],
+                                  destra={'polso': [(0, (-0.52, -0.52, 3.55)), (1.05, _orecchio, 'su'), (3.4, _orecchio)], 'verso': [(0, (sp('.R', 0.2, -0.75, -0.6), sp('.R', 0.75, -0.35, 0.5))), (1.05, (sp('.R', 0.05, -0.12, 0.99), sp('.R', 0.35, 0.93, 0.10)))],
+                                          'dita': [(0, 'morbida'), (1.05, 'conca')], 'gomito': (0.75, 0.10, -0.40)},
+                                  sinistra={'polso': [(0, (0.52, -0.52, 3.55)), (1.2, (0.70, -0.20, 3.20))], 'verso': [(0, (sp('.L', 0.2, -0.75, -0.6), sp('.L', 0.75, -0.35, 0.5)))], 'dita': [(0, 'morbida')], 'gomito': (0.75, 0.25, -0.35)}, segni={'orecchio': 1.05})
+
+
+def _bacchetta(t):
+    """Dirige in quattro: giù, dentro, fuori, su (il polpastrello)."""
+    P = [(-0.22, -0.98, 3.78), (0.02, -1.00, 3.92), (-0.50, -0.94, 3.95), (-0.26, -0.92, 4.32)]
+    u = (t / BATT) % 4
+    i = int(u)
+    k = (u - i)
+    a, b = Vector(P[i - 1]), Vector(P[i])
+    q = a.lerp(b, su(min(k * 1.15, 1.0)))
+    q.z += 0.07 * math.sin(math.pi * min(k * 1.15, 1.0)) * (1 if i else 0)
+    return tuple(q)
+
+
+GESTI['dirige'] = Gesto(4 * BATT, True, famiglia='presa', corpo=[(0, (3.0, 0.0, 0.0)), (BATT, (8.0, 0.0, 0.0)), (3 * BATT, (3.0, 3.0, -4.0)), (4 * BATT, (3.0, 0.0, 0.0))], viso=[(0, (4.0, 0.0, -8.0)), (BATT, (-6.0, 0.0, -8.0)), (4 * BATT, (4.0, 0.0, -8.0))],
+                        destra={'punta': _bacchetta, 'verso': [(0, (sp('.R', -0.10, -0.90, 0.42), sp('.R', 0.35, 0.35, 0.87)))], 'dita': [(0, 'indice')], 'gomito': (0.75, 0.05, -0.35)},
+                        sinistra={'polso': [(0, (0.40, -0.70, 3.80)), (2 * BATT, (0.42, -0.72, 3.90)), (4 * BATT, (0.40, -0.70, 3.80))], 'verso': [(0, (sp('.L', 0.0, -0.95, 0.30), (0.0, -0.30, -0.95)))], 'dita': [(0, 'morbida')], 'gomito': (0.75, 0.05, -0.45)},
+                        segni={'uno': 0.0})
 
 
 # ------------------------------------------------------------------------------------------------ nell'acqua aperta (famiglia ACQUA)
@@ -774,6 +867,7 @@ def main():
     C = M.campioni(arm)
     reg = M.Registro(arm)
     Z = M.Zampe(arm)
+    Z.prepara(C)
     solo = sys.argv[sys.argv.index('--solo') + 1].split(',') if '--solo' in sys.argv else None
     out = {'fps': M.FPS, 'ossa': reg.giunti, 'animazioni': {}}
     if solo and os.path.exists(M.USCITA):

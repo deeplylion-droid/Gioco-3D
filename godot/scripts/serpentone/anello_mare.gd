@@ -30,6 +30,7 @@ var _m_vetro: ShaderMaterial
 var _m_pioggia: ShaderMaterial
 var _occhio: OcchioMare
 var _luce: DirectionalLight3D
+var _pioggia: Node
 var _cielo: ShaderMaterial
 var _t := -1.0
 var _lampo := 0.0
@@ -160,6 +161,7 @@ func aggiorna(delta: float, s: float) -> void:
 	if visible != c_e:
 		visible = c_e
 		_ambiente(c_e)
+		_suono_pioggia(c_e)
 	if not c_e:
 		_t = -1.0
 		return
@@ -276,8 +278,20 @@ func _ambiente(fuori: bool) -> void:
 		_cielo = null
 
 
+## Là fuori resta solo la pioggia sul vetro, sentita da dentro.
+func _suono_pioggia(c_e: bool) -> void:
+	if _pioggia == null:
+		if not c_e:
+			return
+		_pioggia = Audio.crea_loop_2d(&"pioggia_vetro_loop", self, 0.0)
+		if _pioggia == null:
+			return
+	_pioggia.volume = 1.0 if c_e else 0.0
+
+
 func spegni() -> void:
 	if visible:
 		visible = false
 		_ambiente(false)
+		_suono_pioggia(false)
 	_t = -1.0

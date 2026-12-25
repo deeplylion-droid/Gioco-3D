@@ -52,7 +52,7 @@ Nave.sfasa(a, &"ferma", 4.0)                                     # «è lei»: a
 | Pendono: lucine e liane delle rapide, le quattro quinte e la mantovana del palco (le quinte di lato, un grado). Le campane dello show no, sono un enigma | quando la zona è pronta | `_vesti_rapide`, `_vesti_show` |
 | La stazione: tutto fermo, si muove solo la barchetta; il cono si spegne con la lanterna | sempre | |
 | Preset basso (particelle basse): strisce di pioggia 3/5, schizzi, granelli e pulci la metà, niente velo sui muri | da solo | |
-| Zone: rapide, vasca dello show, torre, condotte, tunnel, stazione (`innesti/sala/20_atmosfera.tscn`) | da sole | `--senza-innesti=20_atmosfera` |
+| Zone: rapide, vasca dello show, torre, condotte, tunnel, stazione (`innesti/sala/20_atmosfera_zone.tscn`) | da sole | `--senza-innesti=20_atmosfera_zone` |
 
 Gli scatti sono in `docs/visione/scatti/atmosfera/080/`, della sala montata a pezzi, senza VoxelGI né sonde (`LEGGERA=1`): il rimbalzo della
 luce nel gioco è diverso. Ombra, onda e mano sono messe in posa a un istante: il movimento non è stato guardato.
