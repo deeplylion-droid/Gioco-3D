@@ -1,7 +1,7 @@
 extends Node
 ## Disegna i semi dello spot (festa_spot.gd) su sfondo trasparente, un PNG per fotogramma, con le camere vere dello spot
 ## (scenes/spot/spot_inquadrature.json). Li monta tools/spot/semi_spot.py, che lancia anche questo.
-## Uso: run.gd -- res://scripts/spot/regia_semi.gd <festa|voltati|bagnino> <A|B> <cartella> [un fotogramma ogni n]
+## Uso: run.gd -- res://tests/apertura/regia_semi.gd <festa|voltati|bagnino> <A|B> <cartella> [un fotogramma ogni n]
 
 const DATI := "res://scenes/spot/spot_inquadrature.json"
 const RIS := Vector2i(1280, 720)

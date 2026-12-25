@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""I semi dello spot (docs/visione/reparti/apertura.md, 3.5 e 4): le figure disegnate da scripts/spot/regia_semi.gd si montano
+"""I semi dello spot (docs/visione/reparti/apertura.md, 3.5 e 4): le figure disegnate da tests/apertura/regia_semi.gd si montano
 sopra le riprese approvate (assets_src/spot/spot_060.ogv). Durata, voce, musica e sottotitoli non cambiano.
   16,6-19,0  il bagnino preme tre volte sul petto di un pupazzo (sopra un fotogramma dell'inquadratura 3, da vicino)
   19,0-26,0  davanti a Jilly, di spalle, sei cappellini e una sedia da adulto vuota
@@ -18,7 +18,7 @@ for v in 'AB':
         shutil.rmtree(c, ignore_errors=True)
         subprocess.run(['flock', '/home/user/tools/render.lock', 'xvfb-run', '-a', '-s', '-screen 0 320x240x24', 'godot', '--path', 'godot',
             '--rendering-driver', 'vulkan', '--resolution', '160x120', '--fixed-fps', '30', '--script', 'res://tests/run.gd', '--',
-            'res://scripts/spot/regia_semi.gd', nome, v, c], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+            'res://tests/apertura/regia_semi.gd', nome, v, c], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
         print(v, nome, len(os.listdir(c)), flush=True)
 subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', PRIMA, '-vf', 'select=eq(n\\,270)', '-frames:v', '1', f'{D}/fermo.png'], check=True)
 subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-loop', '1', '-framerate', '30', '-t', '2.4', '-i', f'{D}/fermo.png', '-framerate', '30', '-i', f'{D}/A/bagnino/%04d.png',

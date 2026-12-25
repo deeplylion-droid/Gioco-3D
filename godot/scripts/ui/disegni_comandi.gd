@@ -30,6 +30,7 @@ const GRUPPI := {
 	"Tira la carta": "tira_carta",
 	"Prova la maniglia": "maniglia",
 	"Suona il fischietto": "fischietto",
+	"Infilati le scarpe": "infila_scarpe",
 }
 ## Le rotelle della cassaforte (CassaforteRotelle), nell'ordine: la parte dell'agnello che segnano.
 const ROTELLE := ["girare_testa", "girare_corpo", "girare_coda"]
