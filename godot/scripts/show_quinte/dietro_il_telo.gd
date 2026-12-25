@@ -73,12 +73,9 @@ func costruisci() -> void:
 	_luce.set_meta(&"risveglio_ignora", true)
 	g.add_child(_luce)
 	_orme()
-	# due inviti a guardare (mai un ordine): girato il telo la teglia ancora accesa, poi il muro, fra i due contorni senza chiodo
-	var i1 := InvitoSguardo.crea(&"telo_dietro", AABB(Vector3(-3.0, 0, TeatroOmbre.TELO_Z - 1.7), Vector3(6.0, 2.6, 1.5)), null, to_global(c))
-	add_child(i1)
-	var i2 := InvitoSguardo.crea(&"telo_contorni", AABB(Vector3(-6.0, 0, TeatroOmbre.Z0 + 0.6), Vector3(5.0, 2.6, 2.2)), null, to_global(Vector3(-2.75, 1.0, TeatroOmbre.Z0 + 0.05)))
-	i2.campo = 0.0
-	add_child(i2)
+	# un invito a guardare (mai un ordine): la teglia ancora accesa. I due contorni senza chiodo non li indica nessuno
+	var invito := InvitoSguardo.crea(&"telo_dietro", AABB(Vector3(-3.0, 0, TeatroOmbre.TELO_Z - 1.7), Vector3(6.0, 2.6, 1.5)), null, to_global(c))
+	add_child(invito)
 	accendi(false)
 
 

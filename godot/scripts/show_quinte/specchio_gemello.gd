@@ -230,6 +230,8 @@ func _process(delta: float) -> void:
 	if _giacca:
 		_giacca.visible = vede
 	if not qui:
+		if _giacca:
+			_giacca.uscito()
 		return
 	for o in _dritte:
 		o.global_basis = Basis.IDENTITY
