@@ -50,6 +50,7 @@ var _mat: ShaderMaterial
 var _giro := 1.0
 var _prossima := 2.5
 var _luce: SpotLight3D
+var _filo: SpotLight3D
 var _biglietto: MeshInstance3D
 var _bambola: Node3D
 var _casa_bambola: Transform3D
@@ -136,6 +137,18 @@ func costruisci(inf: Node3D, s: SalaAttesa) -> void:
 	# (da dietro la sedia: in piedi vedi la seduta col biglietto, da seduto prende in faccia chi hai sulle ginocchia)
 	_luce.position = perno.position + Vector3(0.0, 2.93, 0.75)
 	_luce.rotation.x = -PI * 0.5 + atan2(1.05, 2.5)
+	# un filo di luce sul viso di lei quando ce l'hai sulle ginocchia: l'occhio e il bordo dei capelli, il resto resta buio
+	_filo = SpotLight3D.new()
+	_filo.name = "FiloDiLuce"
+	_filo.light_color = Color(1.0, 0.84, 0.66)
+	_filo.light_energy = 2.6
+	_filo.light_specular = 2.0
+	_filo.spot_range = 1.1
+	_filo.spot_angle = 13.0
+	_filo.spot_angle_attenuation = 1.6
+	_filo.light_volumetric_fog_energy = 0.0
+	_filo.visible = false
+	add_child(_filo)
 	_bambola = infermeria.find_child("BambolaMedico", true, false) as Node3D
 	if _bambola:
 		_padre_bambola = _bambola.get_parent() as Node3D
@@ -164,6 +177,7 @@ func _process(delta: float) -> void:
 	_sedia.enabled = tu and not seduto
 	_biglietto.visible = tu and not seduto
 	_luce.visible = mostra_sedia or acceso and (tu or seduto) and quale == TU
+	_filo.visible = visitato and _bambola != null and _bambola.get_parent() == _perno()
 	if _giro < 1.0:
 		_giro = minf(1.0, _giro + delta / 0.35)
 		_mat.set_shader_parameter(&"giro", _giro)
@@ -288,6 +302,8 @@ func _visita(p: Player) -> void:
 	if _bambola:
 		_bambola.reparent(_perno(), false)
 		_bambola.transform = Transform3D(Basis(Vector3.UP, PI) * Basis(Vector3.RIGHT, 0.10) * Basis.from_scale(Vector3.ONE * 1.4), Vector3(-0.09, SalaAttesa.SEDUTA + 0.13, 0.50))
+		var viso := _bambola.global_position + Vector3.UP * 0.34
+		_filo.look_at_from_position(viso + infermeria.global_basis * Vector3(0.34, 0.30, 0.52), viso)
 		# (al buio la testa ti si abbassa: quando torna la luce la guardi negli occhi)
 		p.look_at_point(_bambola.global_position + Vector3.UP * 0.40)
 	while is_inside_tree() and seduto and t < LUCE:

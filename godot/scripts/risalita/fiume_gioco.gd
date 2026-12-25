@@ -257,6 +257,9 @@ func _pausa() -> void:
 		if not is_inside_tree():
 			await tree_entered
 		await get_tree().process_frame
+		# (anche dopo: la partenza può cambiare proprio in quel fotogramma, e il pezzo che segue chiede i posti nel mondo)
+		if not is_inside_tree():
+			await tree_entered
 		_t_pezzo = Time.get_ticks_usec()
 		# fra un fotogramma e l'altro il generatore comune l'hanno usato altri (luci che sfarfallano, suoni): lo si
 		# rimette dov'era, così rocce, palme e transenne vengono come costruite tutte insieme

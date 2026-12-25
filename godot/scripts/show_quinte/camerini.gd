@@ -215,6 +215,8 @@ func _stella(p: PezziShow, c: Vector3, r: float, verso: float) -> void:
 		for t: Vector3 in tri:
 			st.set_normal(n)
 			st.add_vertex(t)
+	# (con gli indici, come il resto dell'ottone: senza, nella mesh unita le stelle sparivano)
+	st.index()
 	p.mesh(st.commit(), Transform3D(Basis.IDENTITY, c), PezziShow.ottone())
 
 

@@ -3,7 +3,8 @@ extends Node3D
 ## La parete dei premi (deposito, 9): tanti agnellini di pezza tutti uguali, seduti in fila. Quando non li guardi girano tutti la testa verso di te. Uno
 ## è lui, e all'inizio non si distingue: ha gli occhi accesi come gli altri. Ti avvicini, ti volti, riguardi: i suoi sono spenti (regola del direttore
 ## creativo, 25 dicembre). Se gli stai davanti per un secondo respira, salta giù e scappa, e i peluche che cadono aprono il buco. Se gli punti il getto
-## non scappa: chiude gli occhi. Se te ne vai, dietro di te cade un peluche solo, e quando ti volti il buco c'è già.
+## non scappa: chiude gli occhi. Se te ne vai, dietro di te cade un peluche solo, e quando ti volti il buco c'è già. Se lo fissi senza mai voltarti, a
+## tre secondi non resiste lui: gli occhi gli si spengono mentre lo guardi, e salta giù.
 ## Origine: in basso a sinistra della parete (guardandola da davanti), le file salgono verso +Y, le facce verso +Z. Gli scaffali li fa la zona, coi piani
 ## a [method quota]. Nessuna testa si muove mai dentro l'inquadratura.
 
@@ -38,6 +39,8 @@ const DIR := "res://assets/models/bambini/zone/"
 ## Da quanto vicino bisogna averla vista perché i suoi occhi si spengano (m), e da quanto lontano, senza guardare, lui se ne va.
 @export var vicino := 4.5
 @export var se_ne_va := 7.0
+## Quanto resiste a chi lo fissa da vicino senza averlo mai perso di vista (s). Se no chi non si volta resterebbe chiuso qui.
+@export var resiste := 3.0
 
 var bambino: Bambino
 var in_scena := false
@@ -175,6 +178,7 @@ func _spegni() -> void:
 	if spento:
 		return
 	spento = true
+	_da_quanto = 0.0
 	_mm[_sosia[3]].set_instance_transform(_sosia[4], Transform3D(Basis.from_scale(Vector3.ONE * 0.0001), _sosia[0]))
 	_sosia[3] = -1
 	bambino.visible = true
@@ -277,9 +281,13 @@ func trova(subito := false) -> void:
 	trovato.emit()
 	if not subito:
 		await get_tree().create_timer(1.0, false).timeout
+		if not is_inside_tree():
+			return
 		bambino.gesto(&"seduto_respira", 0.2)
 		_suona(&"fiato_trattiene", -8.0, 1.6)
 		await get_tree().create_timer(1.6, false).timeout
+		if not is_inside_tree():
+			return
 	bambino.gesto(&"salta_giu", 0.05)
 	var firma := bambino.get_node_or_null(^"Firma") as FirmaLuce
 	if firma:
@@ -364,9 +372,9 @@ func _process(delta: float) -> void:
 		if d > se_ne_va and _fuori > 1.0:
 			_se_ne_va()
 			return
-	if spento and d < 1.8 and Vista.guarda(testa, 14.0, 1.8, bambino):
+	if d < 1.8 and Vista.guarda(testa, 14.0, 1.8, bambino):
 		_da_quanto += delta
-		if _da_quanto > 1.0:
+		if _da_quanto > (1.0 if spento else resiste):
 			trova()
 			return
 	else:

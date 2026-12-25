@@ -172,10 +172,11 @@ func _run() -> void:
 		Vector3(_mr("CimaScala").x, 0, pozze.to_global(Vector3(0, 0, -5.4)).z), _mr("CimaScala"), _mr("PortaC3")])
 
 	print("C3, il magazzino, la serranda, la sala")
+	print("  (scorciatoia: la keycard della cassaforte, la provano test_infermeria_gioco e test_risalita)")
+	if not p.has_item(&"keycard"):
+		p.add_item(&"keycard", 1, "Keycard")     # (prima di arrivare al lettore: è lì che la rubano)
 	await _vai("da C3 al magazzino dei gonfiabili", [tec.to_global(Vector3(37.09, 9.05, 15.0)), tec.to_global(Vector3(30.0, 9.05, 15.0)),
 		tec.to_global(Vector3(26.5, 9.05, 15.0)), tec.to_global(Vector3(21.0, 9.05, 15.9))])
-	print("  (scorciatoia: la keycard della cassaforte, la provano test_infermeria_gioco e test_risalita)")
-	p.add_item(&"keycard", 1, "Keycard")
 	await strada.deposito(level)
 	# (la prima volta la serranda si inceppa: il colpo «Sei paia di piedi» del Regista, circa 9 s; chi gioca aspetta)
 	var serranda := tec.get_node(^"Logica/SerrandaMagazzino") as PoweredDoor
