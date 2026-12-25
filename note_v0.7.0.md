@@ -65,8 +65,8 @@ Le avevi approvate diverse. Ognuna si può riportare com'era.
 
 ## Da sapere
 
-- **Non provato**: niente è stato visto su una scheda video vera, e la fluidità non è misurata. Nessuno ha ascoltato i suoni con le orecchie. La qualità «Basso» è poco provata. Il corpo nuovo di lei e il mare sulla cupola li ho visti solo a parte.
-- **Difetti aperti**: nel fiume lo squalo potrebbe non mordere: causa non trovata. In sala la parete ovest è più chiara del dovuto. Le impronte nel corridoio si leggono poco. Le mani sul volantino del portello sono provvisorie. Coi joypad PlayStation i segni restano quelli Xbox.
+- **Non provato**: niente è stato visto su una scheda video vera, e la fluidità non è misurata. Nessuno ha ascoltato i suoni con le orecchie. La qualità «Basso» è poco provata.
+- **Difetti aperti**: in sala la parete ovest è più chiara del dovuto. Nella sala pompe gli stivaletti si vedono poco. In una curva del tunnel, dopo che la respingi, lei torna più tardi del dovuto. Le impronte nel corridoio si leggono poco. Le mani sul volantino del portello sono provvisorie. Coi joypad PlayStation i segni restano quelli Xbox.
 - **Volume**: parte dal 70%, anche se lo avevi già regolato. I salvataggi della 0.6.1 si convertono da soli.
 - **Menu di prova**: nel titolo premi **F9** e scegli da dove partire. Voci nuove: «L'abisso», «Il portello», «Finale, passo per passo», «Notti via» e «Spaventi» (mai aperta finora).
 - **Arriva con la 0.8.0**: rapide, show di Jilly, deposito con la tessera, stazione, disegni falsi. Già costruiti ma spenti: sala in ordine con la piscina di nuovo piena, tempesta e conta nella torre, anello di vetro e foto ricordo negli scivoli, grande onda in sala, lumini da notte, lei che ti imita all'oblò, lei fuori dai vetri all'ingresso del tunnel.

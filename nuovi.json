@@ -1,0 +1,614 @@
+[
+ {
+  "zona": "interni",
+  "nodo": "Interni/Ambienti/Cabine/cabine_dietro",
+  "squadra": "ambienti-1",
+  "problema": "compenetra",
+  "pos": [
+   -7.96,
+   1.13,
+   32.95
+  ],
+  "dettaglio": "passa dentro Interni/Ambienti/Spogliatoi/spogliatoi_statico per 129 cm (nel pieno, per esempio, in (-6.9, 0.0, 31.35)) (stato: interni_dopo)"
+ },
+ {
+  "zona": "interni",
+  "nodo": "Interni/Ambienti/Spogliatoi/tenda_doccia_1",
+  "squadra": "ambienti-1",
+  "problema": "compenetra",
+  "pos": [
+   -6.18,
+   1.97,
+   27.28
+  ],
+  "dettaglio": "passa dentro Interni/Ambienti/Spogliatoi/docce_asta per 13 cm (nel pieno, per esempio, in (-6.01, 1.99, 27.28)) (stato: interni_dopo)"
+ },
+ {
+  "zona": "interni",
+  "nodo": "Interni/Ambienti/Spogliatoi/tenda_doccia_2",
+  "squadra": "ambienti-1",
+  "problema": "compenetra",
+  "pos": [
+   -5.23,
+   1.97,
+   27.28
+  ],
+  "dettaglio": "passa dentro Interni/Ambienti/Spogliatoi/docce_asta per 43 cm (nel pieno, per esempio, in (-5.23, 1.97, 27.28)) (stato: interni_dopo)"
+ },
+ {
+  "zona": "interni",
+  "nodo": "Interni/Ambienti/Spogliatoi/tenda_doccia_3",
+  "squadra": "ambienti-1",
+  "problema": "compenetra",
+  "pos": [
+   -4.28,
+   1.97,
+   27.28
+  ],
+  "dettaglio": "passa dentro Interni/Ambienti/Spogliatoi/docce_asta per 13 cm (nel pieno, per esempio, in (-4.11, 1.99, 27.28)) (stato: interni_dopo)"
+ },
+ {
+  "zona": "interni",
+  "nodo": "Interni/Ambienti/Spogliatoi/tenda_doccia_4",
+  "squadra": "ambienti-1",
+  "problema": "compenetra",
+  "pos": [
+   -3.33,
+   1.97,
+   27.28
+  ],
+  "dettaglio": "passa dentro Interni/Ambienti/Spogliatoi/docce_asta per 13 cm (nel pieno, per esempio, in (-3.16, 1.99, 27.28)) (stato: interni_dopo)"
+ },
+ {
+  "zona": "interni",
+  "nodo": "Interni/Ambienti/Stanzino/stanzino_pelle",
+  "squadra": "ambienti-1",
+  "problema": "compenetra",
+  "pos": [
+   2.6,
+   1.3,
+   32.5
+  ],
+  "dettaglio": "passa dentro Interni/Ambienti/Spogliatoi/spogliatoi_statico per 139 cm (nel pieno, per esempio, in (1.51, 0.81, 31.92)) (stato: interni_dopo)"
+ },
+ {
+  "zona": "interni",
+  "nodo": "Interni/Pastello_bianco_otto/@MeshInstance3D@2234",
+  "squadra": "ambienti-1",
+  "problema": "compenetra",
+  "pos": [
+   0.89,
+   0.57,
+   26.95
+  ],
+  "dettaglio": "passa dentro Interni/Ambienti/Spogliatoi/spogliatoi_statico per 4 cm (nel pieno, per esempio, in (0.89, -0.04, 26.5)) (stato: interni_dopo) [modello: interni.tscn]"
+ },
+ {
+  "zona": "interni",
+  "nodo": "Interni/Ambienti/Spogliatoi/docce_asta",
+  "squadra": "ambienti-1",
+  "problema": "estremita_libera",
+  "pos": [
+   -1.5,
+   1.98,
+   27.28
+  ],
+  "dettaglio": "un capo del pezzo (asta) finisce nel vuoto: nessuna superficie vera a meno di 5 mm, e non è infilato in niente (né muro, pavimento, soffitto, né un altro pezzo o un macchinario) (stato: interni_dopo)"
+ },
+ {
+  "zona": "interni",
+  "nodo": "Interni/Ambienti/Cabine/cabine_corridoio",
+  "squadra": "ambienti-1",
+  "problema": "ingombro",
+  "pos": [
+   -11.25,
+   0.0,
+   31.25
+  ],
+  "dettaglio": "nello spazio di chi cammina, all'altezza della testa: a meno di 10 cm dall'asse del giocatore (20 cm sopra 1,2 m), fra 0.35 e 2.00 m sopra il pavimento (1 celle da 25 cm) (pavimento a y -0.00), senza collisione (si attraversa) (stato: risalita_oblo)"
+ },
+ {
+  "zona": "interni",
+  "nodo": "Interni/Ambienti/Cabine/cabine_dietro",
+  "squadra": "ambienti-1",
+  "problema": "ingombro",
+  "pos": [
+   -11.25,
+   0.0,
+   31.25
+  ],
+  "dettaglio": "nello spazio di chi cammina, all'altezza della testa: a meno di 10 cm dall'asse del giocatore (20 cm sopra 1,2 m), fra 0.35 e 2.00 m sopra il pavimento (1 celle da 25 cm) (pavimento a y -0.00), senza collisione (si attraversa) (stato: risalita_oblo)"
+ },
+ {
+  "zona": "interni",
+  "nodo": "Interni/Ambienti/Spogliatoi/docce_asta",
+  "squadra": "ambienti-1",
+  "problema": "ingombro",
+  "pos": [
+   -3.25,
+   0.0,
+   27.25
+  ],
+  "dettaglio": "nello spazio di chi cammina, all'altezza della testa: a meno di 10 cm dall'asse del giocatore (20 cm sopra 1,2 m), fra 1.95 e 2.00 m sopra il pavimento (7 celle da 25 cm) (pavimento a y -0.00), senza collisione (si attraversa) (stato: interni_dopo)"
+ },
+ {
+  "zona": "interni",
+  "nodo": "Interni/Ambienti/Spogliatoi/tenda_doccia_1",
+  "squadra": "ambienti-1",
+  "problema": "ingombro",
+  "pos": [
+   -6.0,
+   0.0,
+   27.5
+  ],
+  "dettaglio": "nello spazio di chi cammina, all'altezza della testa: a meno di 10 cm dall'asse del giocatore (20 cm sopra 1,2 m), fra 0.35 e 2.00 m sopra il pavimento (4 celle da 25 cm) (pavimento a y -0.00), senza collisione (si attraversa) (stato: interni_dopo)"
+ },
+ {
+  "zona": "interni",
+  "nodo": "Interni/Ambienti/Spogliatoi/tenda_doccia_2",
+  "squadra": "ambienti-1",
+  "problema": "ingombro",
+  "pos": [
+   -5.0,
+   0.0,
+   27.5
+  ],
+  "dettaglio": "nello spazio di chi cammina, all'altezza della testa: a meno di 10 cm dall'asse del giocatore (20 cm sopra 1,2 m), fra 0.35 e 2.00 m sopra il pavimento (3 celle da 25 cm) (pavimento a y -0.00), senza collisione (si attraversa) (stato: interni_dopo)"
+ },
+ {
+  "zona": "interni",
+  "nodo": "Interni/Ambienti/Spogliatoi/tenda_doccia_3",
+  "squadra": "ambienti-1",
+  "problema": "ingombro",
+  "pos": [
+   -4.25,
+   0.0,
+   27.5
+  ],
+  "dettaglio": "nello spazio di chi cammina, all'altezza della testa: a meno di 10 cm dall'asse del giocatore (20 cm sopra 1,2 m), fra 0.35 e 2.00 m sopra il pavimento (2 celle da 25 cm) (pavimento a y -0.00), senza collisione (si attraversa) (stato: interni_dopo)"
+ },
+ {
+  "zona": "interni",
+  "nodo": "Interni/Ambienti/Spogliatoi/tenda_doccia_4",
+  "squadra": "ambienti-1",
+  "problema": "ingombro",
+  "pos": [
+   -3.25,
+   0.0,
+   27.5
+  ],
+  "dettaglio": "nello spazio di chi cammina, all'altezza della testa: a meno di 10 cm dall'asse del giocatore (20 cm sopra 1,2 m), fra 0.35 e 2.00 m sopra il pavimento (2 celle da 25 cm) (pavimento a y -0.00), senza collisione (si attraversa) (stato: interni_dopo)"
+ },
+ {
+  "zona": "interni",
+  "nodo": "Interni/Ambienti/Spogliatoi/tenda_doccia_5",
+  "squadra": "ambienti-1",
+  "problema": "ingombro",
+  "pos": [
+   -2.0,
+   0.0,
+   27.5
+  ],
+  "dettaglio": "nello spazio di chi cammina, all'altezza della testa: a meno di 10 cm dall'asse del giocatore (20 cm sopra 1,2 m), fra 0.35 e 2.00 m sopra il pavimento (4 celle da 25 cm) (pavimento a y -0.00), senza collisione (si attraversa) (stato: interni_dopo)"
+ },
+ {
+  "zona": "interni",
+  "nodo": "Interni/Pastello_bianco_otto/@MeshInstance3D@2234",
+  "squadra": "ambienti-1",
+  "problema": "ingombro",
+  "pos": [
+   0.75,
+   -0.2,
+   28.25
+  ],
+  "dettaglio": "nello spazio di chi cammina, all'altezza del busto: a meno di 10 cm dall'asse del giocatore (20 cm sopra 1,2 m), fra 0.35 e 1.38 m sopra il pavimento (7 celle da 25 cm) (pavimento a y -0.20), senza collisione (si attraversa) (stato: interni_dopo) [modello: interni.tscn]"
+ },
+ {
+  "zona": "risalita",
+  "nodo": "Risalita/Fiume/Scaletta/Mesh_0",
+  "squadra": "enigmi",
+  "problema": "ingombro",
+  "pos": [
+   -37.25,
+   -5.4,
+   54.5
+  ],
+  "dettaglio": "nello spazio di chi cammina, all'altezza delle gambe: a meno di 10 cm dall'asse del giocatore (20 cm sopra 1,2 m), fra 0.35 e 0.70 m sopra il pavimento (2 celle da 25 cm) (pavimento a y -5.40), senza collisione (si attraversa) (stato: risalita_oblo)"
+ },
+ {
+  "zona": "risalita",
+  "nodo": "Risalita/Infermeria/cestino_B/Mesh_0",
+  "squadra": "enigmi",
+  "problema": "ingombro",
+  "pos": [
+   -35.25,
+   -5.4,
+   42.0
+  ],
+  "dettaglio": "nello spazio di chi cammina, all'altezza delle gambe: a meno di 10 cm dall'asse del giocatore (20 cm sopra 1,2 m), fra 0.35 e 0.50 m sopra il pavimento (1 celle da 25 cm) (pavimento a y -5.40), senza collisione (si attraversa) (stato: risalita_oblo)"
+ },
+ {
+  "zona": "sala",
+  "nodo": "Gioco/LeiSalaAlBuio/TiCerca/Fila1_lettino/@MeshInstance3D@22148",
+  "squadra": "ambienti-1",
+  "problema": "staccato",
+  "pos": [
+   -16.59,
+   0.48,
+   12.99
+  ],
+  "dettaglio": "non tocca niente entro 5 mm (è a meno di 5 cm da qualcosa, ma non appoggia; sotto, il primo appoggio è a 1.5 cm) (stato: ti_cerca)"
+ },
+ {
+  "zona": "sala",
+  "nodo": "Gioco/LeiSalaAlBuio/TiCerca/Fila4_lettino/@MeshInstance3D@22154",
+  "squadra": "ambienti-1",
+  "problema": "staccato",
+  "pos": [
+   -18.18,
+   0.48,
+   7.19
+  ],
+  "dettaglio": "non tocca niente entro 5 mm (è a meno di 5 cm da qualcosa, ma non appoggia; sotto, il primo appoggio è a 1.2 cm) (stato: ti_cerca)"
+ },
+ {
+  "zona": "sottomarino",
+  "nodo": "Galleria_205/struttura_guscio",
+  "squadra": "da assegnare",
+  "problema": "ingombro",
+  "pos": [
+   1.75,
+   -30.0,
+   55.25
+  ],
+  "dettaglio": "nello spazio di chi cammina, all'altezza della testa: a meno di 10 cm dall'asse del giocatore (20 cm sopra 1,2 m), fra 0.35 e 1.41 m sopra il pavimento (173 celle da 25 cm) (pavimento a y -30.00), con la collisione (ci si sbatte contro) (stato: sottomarino_t0)"
+ },
+ {
+  "zona": "sottomarino",
+  "nodo": "Galleria_425/struttura_guscio",
+  "squadra": "da assegnare",
+  "problema": "ingombro",
+  "pos": [
+   -37.0,
+   -30.0,
+   128.5
+  ],
+  "dettaglio": "nello spazio di chi cammina, all'altezza della testa: a meno di 10 cm dall'asse del giocatore (20 cm sopra 1,2 m), fra 0.35 e 1.41 m sopra il pavimento (367 celle da 25 cm) (pavimento a y -30.00), con la collisione (ci si sbatte contro) (stato: sottomarino_t0)"
+ },
+ {
+  "zona": "sottomarino",
+  "nodo": "MareFuori/Riflesso_393",
+  "squadra": "da assegnare",
+  "problema": "ingombro",
+  "pos": [
+   -38.75,
+   -30.79,
+   117.5
+  ],
+  "dettaglio": "nello spazio di chi cammina, all'altezza delle gambe: a meno di 10 cm dall'asse del giocatore (20 cm sopra 1,2 m), fra 0.35 e 0.81 m sopra il pavimento (12 celle da 25 cm) (pavimento a y -30.81), senza collisione (si attraversa) (stato: sottomarino_t0)"
+ },
+ {
+  "zona": "sottomarino",
+  "nodo": "Tunnel_024/struttura_costole",
+  "squadra": "da assegnare",
+  "problema": "ingombro",
+  "pos": [
+   26.75,
+   -30.0,
+   30.75
+  ],
+  "dettaglio": "nello spazio di chi cammina, all'altezza della testa: a meno di 10 cm dall'asse del giocatore (20 cm sopra 1,2 m), fra 0.35 e 2.00 m sopra il pavimento (4 celle da 25 cm) (pavimento a y -30.00), senza collisione (si attraversa) (stato: sottomarino_t0)"
+ },
+ {
+  "zona": "sottomarino",
+  "nodo": "Tunnel_048/struttura_costole",
+  "squadra": "da assegnare",
+  "problema": "ingombro",
+  "pos": [
+   25.25,
+   -30.0,
+   36.0
+  ],
+  "dettaglio": "nello spazio di chi cammina, all'altezza della testa: a meno di 10 cm dall'asse del giocatore (20 cm sopra 1,2 m), fra 0.35 e 2.00 m sopra il pavimento (15 celle da 25 cm) (pavimento a y -30.00), senza collisione (si attraversa) (stato: sottomarino_t0)"
+ },
+ {
+  "zona": "sottomarino",
+  "nodo": "Tunnel_168/struttura_costole",
+  "squadra": "da assegnare",
+  "problema": "ingombro",
+  "pos": [
+   -3.0,
+   -30.0,
+   103.25
+  ],
+  "dettaglio": "nello spazio di chi cammina, all'altezza della testa: a meno di 10 cm dall'asse del giocatore (20 cm sopra 1,2 m), fra 0.35 e 2.00 m sopra il pavimento (30 celle da 25 cm) (pavimento a y -30.00), senza collisione (si attraversa) (stato: sottomarino_t0)"
+ },
+ {
+  "zona": "sottomarino",
+  "nodo": "Tunnel_192/struttura_costole",
+  "squadra": "da assegnare",
+  "problema": "ingombro",
+  "pos": [
+   -1.5,
+   -30.0,
+   69.25
+  ],
+  "dettaglio": "nello spazio di chi cammina, all'altezza della testa: a meno di 10 cm dall'asse del giocatore (20 cm sopra 1,2 m), fra 0.35 e 2.00 m sopra il pavimento (15 celle da 25 cm) (pavimento a y -30.00), senza collisione (si attraversa) (stato: sottomarino_t0)"
+ },
+ {
+  "zona": "sottomarino",
+  "nodo": "Tunnel_192/struttura_guscio",
+  "squadra": "da assegnare",
+  "problema": "ingombro",
+  "pos": [
+   -1.0,
+   -30.0,
+   64.75
+  ],
+  "dettaglio": "nello spazio di chi cammina, all'altezza della testa: a meno di 10 cm dall'asse del giocatore (20 cm sopra 1,2 m), fra 0.35 e 2.00 m sopra il pavimento (5 celle da 25 cm) (pavimento a y -30.00), con la collisione (ci si sbatte contro) (stato: sottomarino_t0)"
+ },
+ {
+  "zona": "sottomarino",
+  "nodo": "Tunnel_216/struttura_costole",
+  "squadra": "da assegnare",
+  "problema": "ingombro",
+  "pos": [
+   11.25,
+   -30.0,
+   45.25
+  ],
+  "dettaglio": "nello spazio di chi cammina, all'altezza della testa: a meno di 10 cm dall'asse del giocatore (20 cm sopra 1,2 m), fra 0.35 e 2.00 m sopra il pavimento (12 celle da 25 cm) (pavimento a y -30.00), senza collisione (si attraversa) (stato: sottomarino_t0)"
+ },
+ {
+  "zona": "sottomarino",
+  "nodo": "Tunnel_216/struttura_guscio",
+  "squadra": "da assegnare",
+  "problema": "ingombro",
+  "pos": [
+   1.25,
+   -30.0,
+   55.5
+  ],
+  "dettaglio": "nello spazio di chi cammina, all'altezza della testa: a meno di 10 cm dall'asse del giocatore (20 cm sopra 1,2 m), fra 0.35 e 2.00 m sopra il pavimento (3 celle da 25 cm) (pavimento a y -30.00), con la collisione (ci si sbatte contro) (stato: sottomarino_t0)"
+ },
+ {
+  "zona": "sottomarino",
+  "nodo": "Tunnel_240/struttura_costole",
+  "squadra": "da assegnare",
+  "problema": "ingombro",
+  "pos": [
+   -3.0,
+   -30.0,
+   33.75
+  ],
+  "dettaglio": "nello spazio di chi cammina, all'altezza della testa: a meno di 10 cm dall'asse del giocatore (20 cm sopra 1,2 m), fra 0.35 e 2.00 m sopra il pavimento (3 celle da 25 cm) (pavimento a y -30.00), senza collisione (si attraversa) (stato: sottomarino_t0)"
+ },
+ {
+  "zona": "sottomarino",
+  "nodo": "Tunnel_408/struttura_graniglia",
+  "squadra": "da assegnare",
+  "problema": "ingombro",
+  "pos": [
+   -22.75,
+   -30.0,
+   118.5
+  ],
+  "dettaglio": "nello spazio di chi cammina, all'altezza della testa: a meno di 10 cm dall'asse del giocatore (20 cm sopra 1,2 m), fra 0.35 e 1.50 m sopra il pavimento (23 celle da 25 cm) (pavimento a y -30.00), con la collisione (ci si sbatte contro) (stato: sottomarino_t0)"
+ },
+ {
+  "zona": "sottomarino",
+  "nodo": "Tunnel_408/struttura_guscio",
+  "squadra": "da assegnare",
+  "problema": "ingombro",
+  "pos": [
+   -22.75,
+   -30.0,
+   118.5
+  ],
+  "dettaglio": "nello spazio di chi cammina, all'altezza della testa: a meno di 10 cm dall'asse del giocatore (20 cm sopra 1,2 m), fra 0.35 e 1.50 m sopra il pavimento (10 celle da 25 cm) (pavimento a y -30.00), con la collisione (ci si sbatte contro) (stato: sottomarino_t0)"
+ },
+ {
+  "zona": "sottomarino",
+  "nodo": "Tunnel_408/struttura_vetro",
+  "squadra": "da assegnare",
+  "problema": "ingombro",
+  "pos": [
+   -22.75,
+   -30.0,
+   117.5
+  ],
+  "dettaglio": "nello spazio di chi cammina, all'altezza della testa: a meno di 10 cm dall'asse del giocatore (20 cm sopra 1,2 m), fra 0.80 e 2.00 m sopra il pavimento (11 celle da 25 cm) (pavimento a y -30.00), con la collisione (ci si sbatte contro) (stato: sottomarino_t0)"
+ },
+ {
+  "zona": "sottomarino",
+  "nodo": "Tunnel_432/struttura_costole",
+  "squadra": "da assegnare",
+  "problema": "ingombro",
+  "pos": [
+   -47.0,
+   -30.0,
+   115.5
+  ],
+  "dettaglio": "nello spazio di chi cammina, all'altezza della testa: a meno di 10 cm dall'asse del giocatore (20 cm sopra 1,2 m), fra 0.35 e 2.00 m sopra il pavimento (10 celle da 25 cm) (pavimento a y -30.00), con la collisione (ci si sbatte contro) (stato: sottomarino_t0)"
+ },
+ {
+  "zona": "sottomarino",
+  "nodo": "Tunnel_432/struttura_graniglia",
+  "squadra": "da assegnare",
+  "problema": "ingombro",
+  "pos": [
+   -37.0,
+   -30.0,
+   128.5
+  ],
+  "dettaglio": "nello spazio di chi cammina, all'altezza della testa: a meno di 10 cm dall'asse del giocatore (20 cm sopra 1,2 m), fra 0.35 e 1.50 m sopra il pavimento (22 celle da 25 cm) (pavimento a y -30.00), con la collisione (ci si sbatte contro) (stato: sottomarino_t0)"
+ },
+ {
+  "zona": "sottomarino",
+  "nodo": "Tunnel_432/struttura_guscio",
+  "squadra": "da assegnare",
+  "problema": "ingombro",
+  "pos": [
+   -37.25,
+   -30.0,
+   129.25
+  ],
+  "dettaglio": "nello spazio di chi cammina, all'altezza della testa: a meno di 10 cm dall'asse del giocatore (20 cm sopra 1,2 m), fra 0.35 e 1.50 m sopra il pavimento (10 celle da 25 cm) (pavimento a y -30.00), con la collisione (ci si sbatte contro) (stato: sottomarino_t0)"
+ },
+ {
+  "zona": "sottomarino",
+  "nodo": "Tunnel_432/struttura_vetro",
+  "squadra": "da assegnare",
+  "problema": "ingombro",
+  "pos": [
+   -37.0,
+   -30.0,
+   128.5
+  ],
+  "dettaglio": "nello spazio di chi cammina, all'altezza della testa: a meno di 10 cm dall'asse del giocatore (20 cm sopra 1,2 m), fra 0.80 e 2.00 m sopra il pavimento (10 celle da 25 cm) (pavimento a y -30.00), con la collisione (ci si sbatte contro) (stato: sottomarino_t0)"
+ },
+ {
+  "zona": "sottomarino",
+  "nodo": "Tunnel_456/struttura_costole",
+  "squadra": "da assegnare",
+  "problema": "ingombro",
+  "pos": [
+   -51.0,
+   -30.0,
+   105.0
+  ],
+  "dettaglio": "nello spazio di chi cammina, all'altezza della testa: a meno di 10 cm dall'asse del giocatore (20 cm sopra 1,2 m), fra 0.35 e 2.00 m sopra il pavimento (8 celle da 25 cm) (pavimento a y -30.00), senza collisione (si attraversa) (stato: sottomarino_t0)"
+ },
+ {
+  "zona": "sottomarino",
+  "nodo": "Tunnel_480/struttura_costole",
+  "squadra": "da assegnare",
+  "problema": "ingombro",
+  "pos": [
+   -60.5,
+   -30.0,
+   72.5
+  ],
+  "dettaglio": "nello spazio di chi cammina, all'altezza della testa: a meno di 10 cm dall'asse del giocatore (20 cm sopra 1,2 m), fra 0.35 e 2.00 m sopra il pavimento (5 celle da 25 cm) (pavimento a y -30.00), senza collisione (si attraversa) (stato: sottomarino_t0)"
+ },
+ {
+  "zona": "sottomarino",
+  "nodo": "Tunnel_504/struttura_costole",
+  "squadra": "da assegnare",
+  "problema": "ingombro",
+  "pos": [
+   -58.0,
+   -30.0,
+   65.75
+  ],
+  "dettaglio": "nello spazio di chi cammina, all'altezza della testa: a meno di 10 cm dall'asse del giocatore (20 cm sopra 1,2 m), fra 0.35 e 2.00 m sopra il pavimento (7 celle da 25 cm) (pavimento a y -30.00), senza collisione (si attraversa) (stato: sottomarino_t0)"
+ },
+ {
+  "zona": "tecnici",
+  "nodo": "Tecnici/Buio/Lampada_bassa2/corpo",
+  "squadra": "ambienti-2",
+  "problema": "ingombro",
+  "pos": [
+   -3.5,
+   -9.05,
+   35.0
+  ],
+  "dettaglio": "nello spazio di chi cammina, all'altezza delle gambe: a meno di 10 cm dall'asse del giocatore (20 cm sopra 1,2 m), fra 0.35 e 0.46 m sopra il pavimento (1 celle da 25 cm) (pavimento a y -9.05), senza collisione (si attraversa) (stato: interni_dopo)"
+ },
+ {
+  "zona": "tecnici",
+  "nodo": "Tecnici/Buio/Lampada_bassa2/vetro",
+  "squadra": "ambienti-2",
+  "problema": "ingombro",
+  "pos": [
+   -3.5,
+   -9.05,
+   35.0
+  ],
+  "dettaglio": "nello spazio di chi cammina, all'altezza delle gambe: a meno di 10 cm dall'asse del giocatore (20 cm sopra 1,2 m), fra 0.35 e 0.44 m sopra il pavimento (1 celle da 25 cm) (pavimento a y -9.05), senza collisione (si attraversa) (stato: interni_dopo)"
+ },
+ {
+  "zona": "tecnici",
+  "nodo": "Tecnici/CuorePompe/INSEGNA_cuore",
+  "squadra": "ambienti-2",
+  "problema": "ingombro",
+  "pos": [
+   3.5,
+   -9.05,
+   36.25
+  ],
+  "dettaglio": "nello spazio di chi cammina, all'altezza della testa: a meno di 10 cm dall'asse del giocatore (20 cm sopra 1,2 m), fra 0.35 e 2.00 m sopra il pavimento (10 celle da 25 cm) (pavimento a y -9.05), con la collisione (ci si sbatte contro) (stato: interni_dopo)"
+ },
+ {
+  "zona": "tecnici",
+  "nodo": "Tecnici/CuorePompe/Lampadine_cuore_10",
+  "squadra": "ambienti-2",
+  "problema": "ingombro",
+  "pos": [
+   3.25,
+   -9.05,
+   38.75
+  ],
+  "dettaglio": "nello spazio di chi cammina, all'altezza della testa: a meno di 10 cm dall'asse del giocatore (20 cm sopra 1,2 m), fra 1.67 e 1.77 m sopra il pavimento (2 celle da 25 cm) (pavimento a y -9.05), con la collisione (ci si sbatte contro) (stato: interni_dopo)"
+ },
+ {
+  "zona": "tecnici",
+  "nodo": "Tecnici/CuorePompe/Lampadine_cuore_20",
+  "squadra": "ambienti-2",
+  "problema": "ingombro",
+  "pos": [
+   3.25,
+   -9.05,
+   36.5
+  ],
+  "dettaglio": "nello spazio di chi cammina, all'altezza della testa: a meno di 10 cm dall'asse del giocatore (20 cm sopra 1,2 m), fra 1.67 e 1.77 m sopra il pavimento (2 celle da 25 cm) (pavimento a y -9.05), con la collisione (ci si sbatte contro) (stato: interni_dopo)"
+ },
+ {
+  "zona": "tecnici",
+  "nodo": "Tecnici/CuorePompe/Lampadine_cuore_21",
+  "squadra": "ambienti-2",
+  "problema": "ingombro",
+  "pos": [
+   3.25,
+   -9.05,
+   36.25
+  ],
+  "dettaglio": "nello spazio di chi cammina, all'altezza della testa: a meno di 10 cm dall'asse del giocatore (20 cm sopra 1,2 m), fra 1.89 e 2.00 m sopra il pavimento (4 celle da 25 cm) (pavimento a y -9.05), con la collisione (ci si sbatte contro) (stato: interni_dopo)"
+ },
+ {
+  "zona": "tecnici",
+  "nodo": "Tecnici/CuorePompe/Lampadine_cuore_9",
+  "squadra": "ambienti-2",
+  "problema": "ingombro",
+  "pos": [
+   3.25,
+   -9.05,
+   39.0
+  ],
+  "dettaglio": "nello spazio di chi cammina, all'altezza della testa: a meno di 10 cm dall'asse del giocatore (20 cm sopra 1,2 m), fra 1.89 e 2.00 m sopra il pavimento (4 celle da 25 cm) (pavimento a y -9.05), con la collisione (ci si sbatte contro) (stato: interni_dopo)"
+ },
+ {
+  "zona": "torre",
+  "nodo": "ObloLei/Lei/Lei/Modello/Medusa_Scheletro/Skeleton3D/Medusa_Cornea",
+  "squadra": "mascotte",
+  "problema": "compenetra",
+  "pos": [
+   40.38,
+   -18.34,
+   -13.71
+  ],
+  "dettaglio": "il 29% dei suoi vertici è dentro ObloLei/Vetro (stato: torre_oblo)"
+ },
+ {
+  "zona": "torre",
+  "nodo": "ObloLei/Vetro",
+  "squadra": "ambienti-2",
+  "problema": "compenetra",
+  "pos": [
+   40.38,
+   -18.32,
+   -13.7
+  ],
+  "dettaglio": "passa dentro ObloLei/Lei/Lei/Modello/Medusa_Scheletro/Skeleton3D/Medusa per 18 cm (nel pieno, per esempio, in (40.37, -18.07, -13.77)) (stato: torre_oblo)"
+ }
+]

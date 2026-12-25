@@ -1067,3 +1067,13 @@ Alla ripartenza, nell'ordine:
 - APERTO: 147 pezzi staccati nei modelli nuovi (interni 132, tecnici 15): le due squadre li attaccano entro le 23:35; tecnica misura quali toccano già. Senza, «Pezzi staccati» è rosso e non si pubblica.
 - Collaudo: titolo guardato, strada e varchi verdi su 9cefa9ee; in coda sala pompe, interni, prima presa, Ti cerca, sala, lei nell'acqua, posizionamento.
 - Note della versione: scratchpad/note/v0.7.0.md; GDD con la tabella delle 41 scelte cambiate già nel ramo.
+
+### 25 dic 00:30 UTC — CREDITO AZZERATO alle 23:49 (dall'87% allo 0; scade sempre il 30 dic alle 19:00). Candidata 0.7.0 in CI
+- Candidata 0.7.0 = 931ccb50 su lavoro/candidata-070 (sopra lavoro/stupore 7630f292). CI 51693322836, Vulkan 51693322823, partite 00:22. La seguono tecnica e io.
+- SALA: non finiva un fotogramma nel Vulkan software per i cicli con `continue` in water_common.gdshaderinc; corretto da sala (b9285311), test che li boccia. Sala unita vista da collaudo e da sala: splendida.
+- Unite dopo le 23:15: sala 6d246571, tecnici e000056b, fiume 07804ac3, infermeria edcfce0f (branch infermeria-070; lavoro/infermeria è già 0.8.0: non unirlo), interni 6cc16449, tunnel a1f2e299, tecnica 62fb41aa.
+- Miei: tonfo sugli scivoli (era sparito), pastello bianco del tornello (stava a 20 cm dal muro), lettini di Ti cerca a terra, oblò della torre (ciocche nel vetro), partenze F9 rifatte, 36 testi e didascalie in inglese, 3 campioni.
+- Posizionamento: 46 casi voluti uniti con strumenti/eccezioni.py (tecnici 23, tunnel 12, interni 8, miei 3). Strumenti nuovi: rossi.py (rossi di un run), raccogli_miei.py (mie modifiche dal congelo).
+- 0.8.0 PARTITA: branch d'unione lavoro/ottanta (= 931ccb50). Al lavoro: rapide, show-vasca (guida lo show), show-quinte, tecnici (deposito dei premi), tunnel (stazione), torre (scarichi), racconto (disegni falsi),
+  materiali (DIETA: 668 MB di texture identiche su 2.294), jilly-corpo (3 rossi, poi morte col viso), jilly-mente, regista, audio, mani. Ferme per ora: luce, atmosfera, acqua, sala, interni, fiume, infermeria, menu, apertura, interfaccia, meccaniche, bambini-squalo, post-camera.
+- Piano credito: circa 60% per la 0.8.0, 35% da tenere per i riscontri dell'autore sulla 0.7.0 fino al 30.

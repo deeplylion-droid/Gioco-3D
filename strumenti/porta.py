@@ -13,7 +13,7 @@ CODA = ("Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>\n"
 BASE = "refs/remotes/origin/lavoro/stupore"
 
 def git(*a, stdin=None, check=True):
-    r = subprocess.run(["git", "-C", REPO, *a], input=stdin, capture_output=True, text=True)
+    r = subprocess.run(["git", "-C", REPO, *a], input=stdin, capture_output=True, text=True, errors="replace")
     if check and r.returncode:
         raise SystemExit("git %s\n%s%s" % (" ".join(a)[:200], r.stdout[-2000:], r.stderr[-2000:]))
     return r
