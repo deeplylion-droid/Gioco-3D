@@ -197,6 +197,7 @@ func _run() -> void:
 			if v > lontano:
 				lontano = v
 				dove_z = "%s a %.2f s" % [nome, float(DURATE[nome]) * k / 8.0]
+	# (quelle appoggiate alla pancia cedono quando la schiena si inarca: il petto lo copre il corpetto, test_corpo_lei)
 	check(lontano < 0.10, "le due zampe incrociate restano sul petto come in incombe, in tutte le animazioni (al massimo %.2f m di scarto: %s)" % [lontano, dove_z])
 
 	print("RISULTATO: %d controlli ok, %d falliti" % [_passed, _failed])
@@ -250,7 +251,7 @@ func _salto_massimo(nome: StringName) -> float:
 ## cui è appoggiata (il più vicino nella posa insegue), come in tools/blender/medusa_inseguimento.py.
 const OSSA_ZAMPE := ["tentacolo_01_02", "tentacolo_01_03", "tentacolo_01_04", "tentacolo_01_05",
 	"tentacolo_06_02", "tentacolo_06_03", "tentacolo_06_04", "tentacolo_06_05"]
-const BUSTO := ["colonna_1", "colonna_2", "petto", "collo", "clavicola.L", "clavicola.R", "campana"]
+const BUSTO := ["colonna_1", "colonna_2", "petto", "campana"]
 var _rif_zampe := {}
 var _appoggio := {}
 
@@ -258,7 +259,9 @@ var _appoggio := {}
 func _zampe_nel_petto() -> Dictionary:
 	if _appoggio.is_empty():
 		for n in OSSA_ZAMPE:
-			var p := sk.get_bone_global_pose(sk.find_bone(n)).origin
+			# (il centro dell'osso, come nel generatore)
+			var io := sk.find_bone(n)
+			var p := (sk.get_bone_global_pose(io).origin + sk.get_bone_global_pose(sk.get_bone_children(io)[0]).origin) * 0.5
 			var meglio := ""
 			var dmin := 99.0
 			for b in BUSTO:
@@ -283,5 +286,10 @@ func _zampe_dal_petto() -> float:
 	var ora := _zampe_nel_petto()
 	var m := 0.0
 	for n in ora:
-		m = maxf(m, (ora[n] as Vector3).distance_to(_rif_zampe[n]))
+		if _appoggio[n] != "petto":
+			continue
+		var d := (ora[n] as Vector3).distance_to(_rif_zampe[n])
+		if d > m:
+			m = d
+			peggiore = "%s su %s" % [n, _appoggio[n]]
 	return m

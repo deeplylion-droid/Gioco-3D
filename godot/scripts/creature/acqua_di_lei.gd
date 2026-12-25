@@ -1344,7 +1344,8 @@ func _anima(nome: String, fondi := 0.0) -> float:
 	var ap := _ap()
 	if ap == null or not ap.has_animation(n):
 		return 1.0
-	ap.play(n, fondi)
+	n = MedusaAffacciata.clip_da_suonare(ap, n)      # (incombe ha tre sagome che si alternano)
+	ap.play(n, 0.25 if n != _lei.animazione and fondi < 0.25 else fondi)
 	return ap.get_animation(n).length
 
 

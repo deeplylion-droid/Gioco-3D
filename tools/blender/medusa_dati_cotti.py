@@ -1,6 +1,7 @@
 """Cuoce nel GLB di lei i dati per vertice degli shader vivi (medusa_vivo.gdshaderinc), senza toccare altro.
 
   CUSTOM0 (TEXCOORD_2, TEXCOORD_3) = posizione di riposo x, y, z e «sottile» (0 spesso, 1 lascia passare la luce)
+  (il corpetto che copre sempre il petto lo aggiunge medusa_corpetto.py)
   CUSTOM1 (TEXCOORD_4, TEXCOORD_5) = «lungo» (0 radice, 1 punta; sulla pelle: 1 sul busto, dove resta liscia) e occlusione;
                                      sui tentacoli anche quante ventose dalla radice e quanto si gira intorno
 
@@ -22,13 +23,14 @@ from mathutils import Vector
 from mathutils.bvhtree import BVHTree
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import medusa_corpetto as corpetto  # noqa: E402
 import medusa_tentacoli_carne as carne  # noqa: E402
 
 CT = {5121: np.uint8, 5123: np.uint16, 5125: np.uint32, 5126: np.float32}
 NC = {'SCALAR': 1, 'VEC2': 2, 'VEC3': 3, 'VEC4': 4}
 SFOLTISCI = {'M_mani': 0.42, 'M_campana': 0.30, 'M_ciocche': 0.60, 'M_occhio_cornea': 0.5}
 PELLE = ('M_pelle', 'M_mani', 'M_orbita', 'M_palpebre')
-CHI = PELLE + ('M_capelli', 'M_ciocche', 'M_campana', 'M_tentacoli', 'M_denti', 'M_strappo', 'M_campana_interno')
+CHI = PELLE + ('M_capelli', 'M_ciocche', 'M_campana', 'M_tentacoli', 'M_denti', 'M_strappo', 'M_campana_interno', 'M_corpetto')
 
 
 def apri(p):
@@ -150,6 +152,33 @@ def alleggerisci(j, b, extra):
                     nuovi['NORMAL'], T2 = -nuovi['NORMAL'], T2[:, ::-1]
                 ber = [{q: leggi(j, b, v)[k] for q, v in t.items()} for t in pr.get('targets', [])]
                 rimpiazza(j, b, pr, {q: (d,) + tipo[q] for q, d in nuovi.items()}, T2, ber)
+
+
+def vesti(j, b):
+    """Il corpetto: un nodo in più accanto alle mani, con lo stesso scheletro. La pelle che copre se ne va."""
+    ossa = [j['nodes'][k]['name'] for k in j['skins'][0]['joints']]
+    pr = next(p for m in j['meshes'] for p in m['primitives'] if j['materials'][p['material']]['name'] == 'M_pelle')
+    a = pr['attributes']
+    T = leggi(j, b, pr['indices']).reshape(-1, 3).astype(int)
+    c, coperta = corpetto.crea(leggi(j, b, a['POSITION']).astype(float), T, leggi(j, b, a['JOINTS_0']).astype(int),
+                               leggi(j, b, a['WEIGHTS_0']).astype(float), ossa)
+    pr['indices'] = aggiungi(j, b, T[~coperta].reshape(-1, 1), 'SCALAR', 5125, 34963)
+    j['materials'].append({'name': 'M_corpetto', 'doubleSided': True, 'pbrMetallicRoughness': {
+        'baseColorFactor': [0.42, 0.045, 0.07, 1.0], 'metallicFactor': 0.0, 'roughnessFactor': 0.55}})
+    nuovo = {'material': len(j['materials']) - 1}
+    n = len(c['P'])
+    rimpiazza(j, b, nuovo, {'POSITION': (c['P'], 'VEC3', 5126), 'NORMAL': (c['N'], 'VEC3', 5126),
+                            'TEXCOORD_0': (c['UV'], 'VEC2', 5126), 'JOINTS_0': (c['J'], 'VEC4', 5123),
+                            'WEIGHTS_0': (c['W'], 'VEC4', 5126)}, c['T'])
+    j['meshes'].append({'name': 'Medusa_Corpetto', 'primitives': [nuovo]})
+    mani = next(i for i, x in enumerate(j['nodes']) if x['name'] == 'Medusa_Mani')
+    j['nodes'].append({'name': 'Medusa_Corpetto', 'mesh': len(j['meshes']) - 1, 'skin': j['nodes'][mani]['skin']})
+    for x in j['nodes'] + j['scenes']:
+        for k in ('children', 'nodes'):
+            if mani in x.get(k, []):
+                x[k].append(len(j['nodes']) - 1)
+    print('corpetto: %d vertici, %d triangoli; pelle tolta sotto: %d' % (n, len(c['T']), coperta.sum()))
+    return c['orlo']
 
 
 def togli_nodo(j, nome):
@@ -278,6 +307,7 @@ def main(src, dst):
     extra = {}
     togli_nodo(j, 'Medusa_Interno')
     alleggerisci(j, b, extra)
+    orlo_corpetto = vesti(j, b)
     pezzi = []
     for n in j['nodes']:
         if 'mesh' not in n:
@@ -312,7 +342,7 @@ def main(src, dst):
                 if mat in ('M_pelle', 'M_mani'):
                     h = suoi[mat].ray_cast(Vector(p - n * 0.003), Vector(-n), 0.6)
                     sottile[i] = np.exp(-(h[3] if h[0] else 0.6) / 0.06)
-                if mat in ('M_pelle', 'M_capelli', 'M_ciocche', 'M_orbita', 'M_mani', 'M_tentacoli'):
+                if mat in ('M_pelle', 'M_capelli', 'M_ciocche', 'M_orbita', 'M_mani', 'M_tentacoli', 'M_corpetto'):
                     t1, t2 = base(n)
                     o = Vector(p + n * 0.004)
                     libero = 0.0
@@ -327,6 +357,8 @@ def main(src, dst):
                 lungo = np.clip((3.36 - P[:, 1]) / 0.06, 0, 1)
             elif mat in ('M_tentacoli', 'M_ciocche'):
                 lungo = 1 - uv[:, 1]
+            elif mat == 'M_corpetto':
+                lungo = orlo_corpetto                          # 0 all'orlo strappato
             elif mat == 'M_denti':
                 lungo = alti(P + leggi(j, b, pr['targets'][0]['POSITION']), P, T)
         q = lambda x, passo: np.round(np.asarray(x) / passo) * passo

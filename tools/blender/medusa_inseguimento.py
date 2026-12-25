@@ -86,6 +86,7 @@ VASCA = (2.4, 3.38)
 Y0 = -0.10 - 0.06 * math.sin(0.6)   # incombe all'inizio del ciclo: quanto e' spostata in avanti
 
 BUSTO = ('colonna_1', 'colonna_2', 'petto', 'collo', 'clavicola.L', 'clavicola.R', 'campana')
+CEDE_PETTO = 0.03                              # quanto cedono le giunture appoggiate al petto (le altre 1)
 ZAMPE = ('tentacolo_01', 'tentacolo_06')        # le due zampe incrociate sul petto (le piu' davanti)
 DITA = ('pollice', 'indice', 'medio', 'anulare', 'mignolo')
 
@@ -250,7 +251,10 @@ def rot_giro(arm):
     return Matrix.Rotation(math.atan2(f.x, -f.y), 4, 'Z')
 
 
-def braccio(arm, suf, polso, polo, dir_mano, dorso):
+LUNGHE = 1.0             # (la pelle delle braccia e' rigida: allungando le ossa il polso si stacca. Le allunga in scala il gioco, PosaMinaccia)
+
+
+def braccio(arm, suf, polso, polo, dir_mano, dorso, lungo=1.0):
     """IK del braccio; polso e polo rispetto alla spalla, direzioni e posizioni nel riferimento del busto
     girato (senza inclinazione: x verso la sua sinistra per .L, -y davanti, z su). Per .R la x si specchia."""
     s = 1 if suf == '.L' else -1
@@ -259,6 +263,13 @@ def braccio(arm, suf, polso, polo, dir_mano, dorso):
 
     def v(p):
         return R @ Vector((s * p[0], p[1], p[2]))
+    if lungo > 1.0:
+        a, b = POSE.lunghezza(arm, 'braccio' + suf) * lungo, POSE.lunghezza(arm, 'avambraccio' + suf) * lungo
+        gomito, W = POSE.ik_due_ossa(sp, sp + v(polso), a, b, sp + v(polo))
+        POSE.orienta(arm, 'braccio' + suf, sp, gomito - sp)
+        POSE.orienta(arm, 'avambraccio' + suf, gomito, W - gomito)
+        POSE.orienta(arm, 'mano' + suf, W, v(dir_mano), v(dorso))
+        return
     POSE.posa_braccio(arm, suf, sp + v(polso), sp + v(polo), v(dir_mano), v(dorso))
 
 
@@ -354,7 +365,7 @@ class Zampe:
                 pb = arm.pose.bones[n]
                 c = (pb.head + pb.tail) / 2
                 migliore, dmin = 'petto', 1e9
-                for b in BUSTO:
+                for b in ('colonna_1', 'colonna_2', 'petto', 'campana'):       # (non le clavicole: salgono con le braccia)
                     q = arm.pose.bones[b]
                     ab = q.tail - q.head
                     u = max(0.0, min(1.0, (c - q.head).dot(ab) / max(ab.length_squared, 1e-9)))
@@ -364,22 +375,34 @@ class Zampe:
                 self.rel[n] = (migliore, busto[migliore].inverted() @ pb.matrix)
 
     def segui(self):
+        """Le giunture vanno dove le vuole il busto, con le ossa della loro lunghezza: la correzione si divide lungo
+        la catena (compreso il primo osso, che ruota sull'attacco), e quelle sul petto cedono per ultime."""
         arm = self.arm
         for nomi in self.catene:
-            for k, n in enumerate(nomi[1:], 1):
+            L = [arm.data.bones[n].length for n in nomi]
+            M = [None] + [arm.pose.bones[self.rel[n][0]].matrix @ self.rel[n][1] for n in nomi[1:]]
+            attacco = arm.pose.bones[nomi[0]].head.copy()
+            vuole = [attacco] + [m.translation.copy() for m in M[1:]]
+            vuole.append(M[-1].translation + M[-1].col[1].xyz.normalized() * L[-1])
+            cede = [0.0] + [CEDE_PETTO if self.rel[n][0] == 'petto' else 1.0 for n in nomi[1:]] + [1.0]
+            P = [v.copy() for v in vuole]
+            for _ in range(60):
+                for k in range(len(L)):
+                    d = P[k + 1] - P[k]
+                    e = d.normalized() * (d.length - L[k])
+                    w = cede[k] + cede[k + 1]
+                    P[k] += e * (cede[k] / w)
+                    P[k + 1] -= e * (cede[k + 1] / w)
+            testa = attacco
+            for k, n in enumerate(nomi):
                 pb = arm.pose.bones[n]
-                b, rel = self.rel[n]
-                M = arm.pose.bones[b].matrix @ rel
-                L = arm.data.bones[n].length
-                testa = arm.pose.bones[nomi[k - 1]].tail.copy()
-                coda = M.translation + M.col[1].xyz.normalized() * L
-                y_vuole = (coda - testa).normalized()
-                R = M.to_3x3().normalized()
-                q = R.col[1].normalized().rotation_difference(y_vuole)
+                R = (M[k] if k else pb.matrix).to_3x3().normalized()
+                q = R.col[1].normalized().rotation_difference((P[k + 1] - testa).normalized())
                 N = (q.to_matrix() @ R).to_4x4()
                 N.translation = testa
                 pb.matrix = N
                 aggiorna()
+                testa = pb.tail.copy()
 
 
 # --------------------------------------------------------------------------------------------- le pose
@@ -421,17 +444,57 @@ def mascella(arm, gradi):
     ruota(arm, 'mascella', (1, 0, 0), -gradi)
 
 
-# posa delle braccia tese verso il giocatore (riferimento del petto, metri)
+# La posa di minaccia (0.8.0, regista: prima «esultava»): le mani aperte, dita lunghe e separate, i palmi verso di te come chi vuole
+# prenderti il viso; mai alla stessa altezza: la destra avanti e alta, la sinistra piu' indietro e bassa. Riferimento del petto, metri.
+PIEGA_MINACCIA = 50.0     # la testa inclinata troppo (gradi)
+
+
+def teso(suf, t=0.0, k=1.0):
+    """Polso, gomito, direzione delle dita, dorso della mano (per braccio()) al tempo t (0-1) del ciclo."""
+    a, c = math.sin(2 * math.pi * t), math.cos(2 * math.pi * t)
+    if suf == '.R':
+        return ((0.20 + 0.03 * a * k, -0.90 - 0.06 * a * k, 0.10 + 0.04 * c * k), (0.95, 0.0, 0.75),
+                (-0.34, -0.62, 0.60), (0.05, 0.70, 0.70))
+    return ((0.42 + 0.03 * c * k, -0.68 + 0.07 * a * k, -0.38 - 0.05 * a * k), (0.95, 0.20, 0.55),
+            (-0.12, -0.85, 0.45), (0.05, 0.47, 0.88))
+
+
+def tra(p, q, k):
+    """Fra due pose del braccio (polso, gomito, dita, dorso): la mano gira, non si capovolge."""
+    if k <= 0:
+        return p
+    if k >= 1:
+        return q
+    d, z = gira_mano(p[2], p[3], q[2], q[3], k)
+    return (tuple(x + (y - x) * k for x, y in zip(p[0], q[0])), tuple(x + (y - x) * k for x, y in zip(p[1], q[1])), d, z)
+
+
+def spalle(arm, gradi, scarto=0.0):
+    """Le spalle che salgono verso le orecchie (gradi); scarto: la destra di piu'."""
+    ruota(arm, 'clavicola.L', (0, 1, 0), -(gradi - scarto))
+    ruota(arm, 'clavicola.R', (0, 1, 0), gradi + scarto)
+
+
 def braccia_tese(arm, t, fase=0.0, k=1.0):
-    for suf, sfasa in (('.L', 0.0), ('.R', 0.5)):
-        a = math.sin(2 * math.pi * (t + sfasa) + fase)
-        polso = (0.30 - 0.04 * a, -0.95 - 0.10 * a * k, 0.10 + 0.08 * math.cos(2 * math.pi * (t + sfasa)) * k)
-        braccio(arm, suf, polso, (0.7, 0.0, -0.4), (0.12, -1.0, 0.05), (0.1, 0.1, 1.0))
+    for suf in ('.L', '.R'):
+        braccio(arm, suf, *teso(suf, t + fase / (2 * math.pi), k), lungo=LUNGHE)
 
 
 def dita_incombe(C, u=0.0):
-    return mix(campiona(C, 'insegue', 0.0), campiona(C, 'fauce_apre', 1.0, False), 0.5 + 0.5 * math.sin(2 * math.pi * u),
-               DITA_OSSA)
+    """Le dita aperte e separate, appena uncinate in punta; si aprono e si chiudono piano, una dopo l'altra."""
+    p = dict(campiona(C, 'insegue', 0.0))
+    for n in DITA_OSSA:
+        nome, f = n.split('.')[0].rsplit('_', 1)
+        i = DITA.index(nome)
+        s = 1 if n.endswith('.L') else -1
+        onda = math.sin(2 * math.pi * (u - 0.09 * i))
+        if nome == 'pollice':
+            x, z = (12, 10, 0)[int(f) - 1], (-28 if f == '1' else 0)
+        else:
+            x = (36, 26, 4)[int(f) - 1] - (3 + 3 * onda)
+            z = (-19, -6, 8, 23)[i - 1] if f == '1' else 0
+        p[n] = (Matrix.Rotation(math.radians(z * s), 4, 'Z') @ Matrix.Rotation(math.radians(x), 4, 'X'))
+    return p
 
 
 def tent_incombe(C, t, T=2.4):
@@ -453,11 +516,48 @@ def pose_incombe(arm, C, Z, t, T=2.4):
     Z.leggi()
     sposta(arm, (0.05 * math.sin(2 * math.pi * u), -0.10 - 0.06 * math.sin(2 * math.pi * u + 0.6),
                  -0.12 + 0.05 * math.sin(4 * math.pi * u)))
-    busto(arm, avanti=6 + 4 * math.sin(2 * math.pi * u + 0.6), lato=4 * math.sin(2 * math.pi * u),
+    busto(arm, avanti=17 + 4 * math.sin(2 * math.pi * u + 0.6), lato=4 * math.sin(2 * math.pi * u),
           giro=5 * math.sin(2 * math.pi * u + 1.2))
-    testa(arm, su=0 - 3 * math.sin(2 * math.pi * u + 0.6), giro=-4 * math.sin(2 * math.pi * u + 1.2),
-          piega=-6 * math.sin(2 * math.pi * u))
+    testa(arm, su=10 - 3 * math.sin(2 * math.pi * u + 0.6), giro=-4 * math.sin(2 * math.pi * u + 1.2),
+          piega=PIEGA_MINACCIA + 3 * math.sin(2 * math.pi * u))
+    spalle(arm, 11, 4)
     braccia_tese(arm, u)
+    Z.segui()
+
+
+def pose_incombe_ragno(arm, C, Z, t, T=2.4):
+    """Seconda sagoma: si abbassa sul bordo come un ragno. Busto rovesciato in avanti, gomiti piu' alti delle spalle, le mani giu' a
+    dita larghe, una avanti e una di lato; il viso resta su verso di te, piegato. Dondola appena, una mano tasta."""
+    u = (t / T) % 1.0
+    a = math.sin(2 * math.pi * u)
+    tasta = max(0.0, math.sin(2 * math.pi * u - 0.6)) ** 2
+    applica(arm, base(C, campiona(C, 'insegue', 0.0), tent_incombe(C, u * 2.4), dita_incombe(C, u)))
+    Z.leggi()
+    sposta(arm, (0.04 * a, -0.16, -0.20 + 0.02 * math.sin(4 * math.pi * u)))
+    busto(arm, avanti=36 + 3 * a, lato=5 * a, giro=-9)
+    testa(arm, su=30 - 2 * a, giro=6, piega=-40 - 2 * a)
+    spalle(arm, 16, -5)
+    braccio(arm, '.L', (0.36, -0.86 - 0.10 * tasta, -0.34 + 0.12 * tasta), (0.75, -0.35, 0.95), (0.10, -0.90, -0.10 + 0.4 * tasta),
+            (0.0, -0.1, 1.0), lungo=LUNGHE)
+    braccio(arm, '.R', (0.66, -0.42, -0.52), (0.95, -0.05, 0.95), (0.45, -0.80, -0.15), (0.0, -0.1, 1.0), lungo=LUNGHE)
+    Z.segui()
+
+
+def pose_incombe_ferma(arm, C, Z, t, T=3.0):
+    """Terza sagoma: sta ferma, troppo, con la testa girata al contrario e le mani a meta', poi scatta (1,5 s): in due fotogrammi la
+    testa e' dall'altra parte e la sinistra ti e' davanti. Resta li', e torna."""
+    k = liscio(0.0, 1.0, 1.50, 1.58, t) * liscio(1.0, 0.0, 2.45, 3.0, t)
+    respiro = math.sin(2 * math.pi * t / T)
+    applica(arm, base(C, campiona(C, 'insegue', 0.0), tent_incombe(C, t / T * 2.4), dita_incombe(C, 0.2 + 0.1 * k)))
+    Z.leggi()
+    sposta(arm, (0.0, -0.08 - 0.16 * k, -0.10 - 0.05 * k))
+    busto(arm, avanti=2 + 15 * k + 0.6 * respiro, giro=10 - 24 * k)
+    testa(arm, su=-3 + 4 * k, giro=-7 + 14 * k, piega=-44 + 90 * k)
+    spalle(arm, 8 + 6 * k, 3 - 9 * k)
+    braccio(arm, '.L', *tra(((0.24, -0.34, -0.42), (0.9, 0.3, -0.3), (-0.05, -0.80, 0.55), (0.10, 0.55, 0.80)),
+                            ((0.32, -1.02, -0.06), (0.9, 0.0, 0.7), (-0.08, -0.55, 0.83), (0.05, 0.83, 0.55)), k), lungo=LUNGHE)
+    braccio(arm, '.R', *tra(((0.20, -0.46, -0.06), (0.9, 0.3, -0.2), (-0.12, -0.40, 0.90), (0.15, 0.90, 0.40)),
+                            ((0.38, -0.58, -0.22), (0.9, 0.3, 0.0), (0.18, -0.70, 0.68), (0.05, 0.70, 0.70)), k), lungo=LUNGHE)
     Z.segui()
 
 
@@ -473,20 +573,16 @@ def pose_sale(arm, C, Z, t, T):
     Z.leggi()
     # alla fine coincide con incombe(0): stessa traslazione, busto, testa e braccia
     sposta(arm, (0.0, liscio(0.0, Y0, 0.55, 1.0, u), sal + liscio(0.0, -0.12, 0.55, 1.0, u)))
-    busto(arm, avanti=chiavi(u, [(0.0, -28.0), (0.55, -22.0), (1.0, 6 + 4 * math.sin(0.6))]),
+    busto(arm, avanti=chiavi(u, [(0.0, -20.0), (0.55, -16.0), (1.0, 17 + 4 * math.sin(0.6))]),
           giro=liscio(0.0, 5 * math.sin(1.2), 0.55, 1.0, u))
-    testa(arm, su=chiavi(u, [(0.0, 12.0), (0.5, 8.0), (1.0, 0 - 3 * math.sin(0.6))]),
-          giro=liscio(0.0, -4 * math.sin(1.2), 0.6, 1.0, u))
+    testa(arm, su=chiavi(u, [(0.0, 12.0), (0.5, 8.0), (1.0, 10 - 3 * math.sin(0.6))]),
+          giro=liscio(0.0, -4 * math.sin(1.2), 0.6, 1.0, u), piega=liscio(0.0, PIEGA_MINACCIA, 0.6, 1.0, u))
+    spalle(arm, 11 * liscio(0.0, 1.0, 0.55, 1.0, u), 4 * liscio(0.0, 1.0, 0.55, 1.0, u))
     for suf in ('.L', '.R'):
         # salendo le braccia stanno indietro lungo i fianchi, poi si aprono in avanti
         lungo = ((0.30, -0.12, -1.0), (0.5, 0.5, 0.0), (0.05, -0.15, -1.0), (1.0, 0.0, 0.0))
-        sfasa = 0.0 if suf == '.L' else 0.5
-        a = math.sin(2 * math.pi * sfasa)
-        teso = ((0.30 - 0.04 * a, -0.95 - 0.10 * a, 0.10 + 0.08 * math.cos(2 * math.pi * sfasa)), (0.7, 0.0, -0.4),
-                (0.12, -1.0, 0.05), (0.1, 0.1, 1.0))
         k = liscio(0.0, 1.0, 0.55, 1.0, u)
-        p = [tuple(x + (y - x) * k for x, y in zip(a_, b_)) for a_, b_ in zip(lungo, teso)]
-        braccio(arm, suf, *p)
+        braccio(arm, suf, *tra(lungo, teso(suf), k), lungo=1 + (LUNGHE - 1) * k)
     Z.segui()
 
 
@@ -504,20 +600,16 @@ def pose_sale_puntata(arm, C, Z, t, T=1.6):
     Z.leggi()
     # alla fine coincide con incombe(0), come pose_sale
     sposta(arm, (0.0, liscio(0.0, Y0, 0.65, T, t), sal + liscio(0.0, -0.12, 0.65, 1.05, t)))
-    busto(arm, avanti=chiavi(t, [(0.0, 10.0), (0.74, 16.0), (1.1, 16.0), (T, 6 + 4 * math.sin(0.6))]),
+    busto(arm, avanti=chiavi(t, [(0.0, 10.0), (0.74, 16.0), (1.1, 16.0), (T, 17 + 4 * math.sin(0.6))]),
           giro=liscio(0.0, 5 * math.sin(1.2), 0.65, T, t))
     # la testa gia' giu' verso di te (l'occhio puntato: nella vasca 2 sei 4,6 m piu' in basso di lei; il resto lo fa
     # l'occhio, che ti segue da solo), poi la posa di incombe
-    testa(arm, su=chiavi(t, [(0.0, -25.0), (1.1, -25.0), (T, 0 - 3 * math.sin(0.6))]),
-          giro=liscio(0.0, -4 * math.sin(1.2), 0.65, T, t))
+    testa(arm, su=chiavi(t, [(0.0, -25.0), (1.1, -25.0), (T, 10 - 3 * math.sin(0.6))]),
+          giro=liscio(0.0, -4 * math.sin(1.2), 0.65, T, t), piega=liscio(0.0, PIEGA_MINACCIA, 0.85, T, t))
+    spalle(arm, 11 * apri, 4 * apri)
     for suf in ('.L', '.R'):
         lungo = ((0.30, -0.12, -1.0), (0.5, 0.5, 0.0), (0.05, -0.15, -1.0), (1.0, 0.0, 0.0))
-        sfasa = 0.0 if suf == '.L' else 0.5
-        a = math.sin(2 * math.pi * sfasa)
-        teso = ((0.30 - 0.04 * a, -0.95 - 0.10 * a, 0.10 + 0.08 * math.cos(2 * math.pi * sfasa)), (0.7, 0.0, -0.4),
-                (0.12, -1.0, 0.05), (0.1, 0.1, 1.0))
-        p = [tuple(x + (y - x) * apri for x, y in zip(a_, b_)) for a_, b_ in zip(lungo, teso)]
-        braccio(arm, suf, *p)
+        braccio(arm, suf, *tra(lungo, teso(suf), apri), lungo=1 + (LUNGHE - 1) * apri)
     Z.segui()
 
 
@@ -553,23 +645,17 @@ def pose_sale_mano(arm, C, Z, t, T=1.6):
     applica(arm, base(C, campiona(C, 'insegue', 0.0), tent, dita))
     Z.leggi()
     sposta(arm, (0.0, avanti, sal + liscio(0.0, -0.12, 1.1, T, t)))
-    busto(arm, avanti=chiavi(t, [(0.0, 12.0), (0.82, 28.0), (1.05, 28.0), (T, 6 + 4 * math.sin(0.6))]),
+    busto(arm, avanti=chiavi(t, [(0.0, 12.0), (0.82, 28.0), (1.05, 28.0), (T, 17 + 4 * math.sin(0.6))]),
           giro=liscio(0.0, 5 * math.sin(1.2), 1.1, T, t))
-    testa(arm, su=chiavi(t, [(0.0, 16.0), (0.82, 10.0), (1.05, 4.0), (T, 0 - 3 * math.sin(0.6))]),
-          giro=liscio(0.0, -4 * math.sin(1.2), 1.1, T, t))
+    testa(arm, su=chiavi(t, [(0.0, 16.0), (0.82, 10.0), (1.05, 4.0), (T, 10 - 3 * math.sin(0.6))]),
+          giro=liscio(0.0, -4 * math.sin(1.2), 1.1, T, t), piega=liscio(0.0, PIEGA_MINACCIA, 1.0, T, t))
+    spalle(arm, 11 * apri, 4 * apri)
     # i tentacoli stretti sotto la campana mentre e' avanti, verso il muro (il tentacolo 4 ci entrava, nei tentacoli
     # morbidi); si riaprono piano tornando al suo posto, fino alla posa di incombe
     raccogli(arm, chiavi(t, [(0.0, 0.1), (0.6, 0.1), (0.82, 0.7), (0.95, 0.7), (1.35, 0.0)]))
     lungo = ((0.30, -0.12, -1.0), (0.5, 0.5, 0.0), (0.05, -0.15, -1.0), (1.0, 0.0, 0.0))
-
-    def teso(suf):
-        sfasa = 0.0 if suf == '.L' else 0.5
-        a = math.sin(2 * math.pi * sfasa)
-        return ((0.30 - 0.04 * a, -0.95 - 0.10 * a, 0.10 + 0.08 * math.cos(2 * math.pi * sfasa)), (0.7, 0.0, -0.4),
-                (0.12, -1.0, 0.05), (0.1, 0.1, 1.0))
     # la sinistra: lungo il fianco, poi si apre in avanti come in sale_dall_acqua
-    pl = [tuple(x + (y - x) * apri for x, y in zip(a_, b_)) for a_, b_ in zip(lungo, teso('.L'))]
-    braccio(arm, '.L', *pl)
+    braccio(arm, '.L', *tra(lungo, teso('.L'), apri), lungo=1 + (LUNGHE - 1) * apri)
     # la destra: alzata in avanti, sopra la testa
     G = presa_bordo_v3()
     dir_g, dorso_g = (0.0, -1.0, -0.25), (0.0, 0.0, 1.0)
@@ -613,12 +699,12 @@ def pose_sale_mano(arm, C, Z, t, T=1.6):
                 sposta(arm, tuple(dd * (1.0 - portata / dd.length) * (1.0 - liscio(0.0, 1.0, MANO_V3_LASCIA, MANO_V3_LASCIA + 0.15, t))))
             braccio_mondo(arm, '.R', lascia, polo_g, dm, zm)
         else:
-            braccio(arm, '.R', *teso('.R'))
+            braccio(arm, '.R', *teso('.R'), lungo=LUNGHE)
             pb = arm.pose.bones['mano.R']
             fine = arm.matrix_world @ pb.head
             braccio_mondo(arm, '.R', lascia.lerp(fine, liscio(0.0, 1.0, MANO_V3_LASCIA + 0.2, MANO_V3_LASCIA + 0.35, t)), polo_g, dm, zm)
             if t >= MANO_V3_LASCIA + 0.35:
-                braccio(arm, '.R', *teso('.R'))
+                braccio(arm, '.R', *teso('.R'), lungo=LUNGHE)
     Z.segui()
 
 
@@ -631,24 +717,20 @@ def pose_presa(arm, C, Z, t):
     avanti_rad = chiavi(t, [(0.0, Y0), (0.25, 0.15), (0.5, -0.85), (0.6, -0.80), (1.2, -0.55)])
     giu = chiavi(t, [(0.0, -0.12), (0.25, -0.02), (0.5, -0.55), (1.2, -0.35)])
     sposta(arm, (0.0, avanti_rad, giu))
-    busto(arm, avanti=chiavi(t, [(0.0, 6 + 4 * math.sin(0.6)), (0.25, -10.0), (0.5, 18.0), (1.2, 12.0)]),
+    busto(arm, avanti=chiavi(t, [(0.0, 17 + 4 * math.sin(0.6)), (0.25, -10.0), (0.5, 18.0), (1.2, 12.0)]),
           giro=chiavi(t, [(0.0, 5 * math.sin(1.2)), (0.4, 0.0)]))
-    testa(arm, su=chiavi(t, [(0.0, 0 - 3 * math.sin(0.6)), (0.25, 12.0), (0.5, -6.0), (1.2, -14.0)]),
-          giro=chiavi(t, [(0.0, -4 * math.sin(1.2)), (0.4, 0.0)]))
+    testa(arm, su=chiavi(t, [(0.0, 10 - 3 * math.sin(0.6)), (0.25, 12.0), (0.5, -6.0), (1.2, -14.0)]),
+          giro=chiavi(t, [(0.0, -4 * math.sin(1.2)), (0.4, 0.0)]), piega=chiavi(t, [(0.0, PIEGA_MINACCIA), (0.25, PIEGA_MINACCIA), (0.55, 12.0)]))
+    spalle(arm, liscio(11.0, 0.0, 0.25, 0.5, t), liscio(4.0, 0.0, 0.25, 0.5, t))
     # la mascella come le blend shape della fauce (la libreria le apre da FAUCE_DA = 0,45 s alla fine)
     fauce_mascella(arm, C, liscio(0.0, 1.0, 0.45, 1.2, t))
     k = liscio(0.0, 1.0, 0.27, 0.5, t)
     for suf, s in (('.L', 1), ('.R', -1)):
-        a = math.sin(2 * math.pi * (0.0 if s > 0 else 0.5))
-        teso = (0.30 - 0.04 * a, -0.95 - 0.10 * a, 0.10 + 0.08 * math.cos(2 * math.pi * (0.0 if s > 0 else 0.5)))
         carica = (0.75, -0.25, 0.40)
         if t < 0.27:
             w = liscio(0.0, 1.0, 0.0, 0.25, t)
-            polso = tuple(x + (y - x) * w for x, y in zip(teso, carica))
-            def lr(x, y):
-                return tuple(p + (q - p) * w for p, q in zip(x, y))
-            braccio(arm, suf, polso, lr((0.7, 0.0, -0.4), (0.7, 0.2, -0.3)), lr((0.12, -1.0, 0.05), (0.3, -0.9, 0.3)),
-                    lr((0.1, 0.1, 1.0), (0.2, 0.2, 1.0)))
+            braccio(arm, suf, *tra(teso(suf), (carica, (0.7, 0.2, -0.3), (0.3, -0.9, 0.3), (0.2, 0.2, 1.0)), w),
+                    lungo=1 + (LUNGHE - 1) * (1 - w))
         else:
             # i polsi ai lati della testa di chi e' afferrato, le mani che si chiudono intorno
             g = Vector(GRAB) + Vector((0, chiavi(t, [(0.5, 0.0), (1.2, 0.30)]), chiavi(t, [(0.5, 0.0), (1.2, 0.18)])))
@@ -666,21 +748,21 @@ def pose_respinta(arm, C, Z, t):
     dita = mix(dita_incombe(C), campiona(C, 'statua', 0.0, False), liscio(0.0, 1.0, 0.05, 0.3, t), DITA_OSSA)
     applica(arm, base(C, campiona(C, 'insegue', 0.0), tent, dita))
     Z.leggi()
-    giu = chiavi(t, [(0.0, -0.12), (0.12, -0.05), (0.45, -0.25), (1.2, GIU)])
+    giu = chiavi(t, [(0.0, -0.12), (0.12, -0.10), (0.45, -0.25), (1.2, GIU)])
     if t > 0.45:   # cade sempre piu' in fretta
         w = (t - 0.45) / 0.75
         giu = -0.25 + (GIU + 0.25) * w * w
     sposta(arm, (0.0, chiavi(t, [(0.0, Y0), (0.15, 0.35), (0.6, 0.25)]), giu))
-    busto(arm, avanti=chiavi(t, [(0.0, 6 + 4 * math.sin(0.6)), (0.15, -26.0), (0.4, -6.0), (1.2, 0.0)]),
+    busto(arm, avanti=chiavi(t, [(0.0, 17 + 4 * math.sin(0.6)), (0.15, -26.0), (0.4, -6.0), (1.2, 0.0)]),
           lato=chiavi(t, [(0.0, 0.0), (0.12, -6.0), (0.5, 3.0)]),
           giro=chiavi(t, [(0.0, 5 * math.sin(1.2)), (0.12, -10.0), (0.5, 4.0)]))
-    testa(arm, su=chiavi(t, [(0.0, 0 - 3 * math.sin(0.6)), (0.14, 30.0), (0.32, 10.0), (0.6, -22.0), (1.2, -25.0)]),
+    testa(arm, su=chiavi(t, [(0.0, 10 - 3 * math.sin(0.6)), (0.14, 24.0), (0.32, 10.0), (0.6, -22.0), (1.2, -25.0)]),
           giro=chiavi(t, [(0.0, -4 * math.sin(1.2)), (0.14, 16.0), (0.4, 6.0)]),
-          piega=chiavi(t, [(0.0, 0.0), (0.14, 10.0), (0.4, 4.0)]))
+          piega=chiavi(t, [(0.0, PIEGA_MINACCIA), (0.16, 30.0), (0.45, 4.0)]))
+    spalle(arm, liscio(11.0, 0.0, 0.0, 0.3, t), liscio(4.0, 0.0, 0.0, 0.3, t))
     k = liscio(0.0, 1.0, 0.06, 0.32, t)
     for suf, s in (('.L', 1), ('.R', -1)):
-        a = math.sin(2 * math.pi * (0.0 if s > 0 else 0.5))
-        teso = (0.30 - 0.04 * a, -0.95 - 0.10 * a, 0.10 + 0.08 * math.cos(2 * math.pi * (0.0 if s > 0 else 0.5)))
+        parte = teso(suf)
         # le mani davanti al viso (all'occhio), palmi verso di lei, dita in su, dorso verso il getto
         Rt = rot_osso(arm, 'testa')
         avanti_t = (Rt @ Vector((0, -1, 0))).normalized()
@@ -689,18 +771,18 @@ def pose_respinta(arm, C, Z, t):
         occhio = arm.pose.bones['occhio'].head
         viso = occhio + avanti_t * 0.26 - su_t * 0.20 + lato_t * (s * 0.11)
         sp = arm.pose.bones['braccio' + suf].head
-        ini = sp + rot_giro(arm) @ Vector((s * teso[0], teso[1], teso[2]))
+        ini = sp + rot_giro(arm) @ Vector((s * parte[0][0], parte[0][1], parte[0][2]))
         polso = ini.lerp(viso, k)
         # in due tempi, passando per le dita verso l'interno e il dorso in su: tutto insieme sarebbe quasi mezzo
         # giro e la mano potrebbe girare da una parte o dall'altra tra un fotogramma e l'altro
-        d0, z0 = rot_giro(arm) @ Vector((s * 0.12, -1.0, 0.05)), rot_giro(arm) @ Vector((s * 0.1, 0.1, 1.0))
+        d0, z0 = (rot_giro(arm) @ Vector((s * v[0], v[1], v[2])) for v in parte[2:])
         dm_, zm_ = -lato_t * s + avanti_t * 0.3, su_t
         d1, z1 = su_t - lato_t * (s * 0.25), avanti_t
         if k < 0.5:
             dm, do = gira_mano(d0, z0, dm_, zm_, k * 2)
         else:
             dm, do = gira_mano(dm_, zm_, d1, z1, k * 2 - 1)
-        polo = Vector((0.7, 0.0, -0.4)).lerp(Vector((0.75, 0.1, -0.5)), k)
+        polo = Vector(parte[1]).lerp(Vector((0.75, 0.1, -0.5)), k)
         POSE.posa_braccio(arm, suf, polso, sp + rot_giro(arm) @ Vector((s * polo.x, polo.y, polo.z)), dm, do)
     Z.segui()
 
@@ -714,17 +796,14 @@ def pose_scende(arm, C, Z, t, T=1.0):
     Z.leggi()
     w = liscio(0.0, 1.0, 0.1, 1.0, u)
     sposta(arm, (0.0, Y0 - Y0 * w, -0.12 + (GIU + 0.12) * w * w))
-    busto(arm, avanti=liscio(6 + 4 * math.sin(0.6), -20.0, 0.0, 0.7, u), giro=liscio(5 * math.sin(1.2), 0.0, 0.0, 0.5, u))
-    testa(arm, su=chiavi(u, [(0.0, 0 - 3 * math.sin(0.6)), (0.4, 6.0), (1.0, 18.0)]),
-          giro=liscio(-4 * math.sin(1.2), 0.0, 0.0, 0.5, u))
+    busto(arm, avanti=liscio(17 + 4 * math.sin(0.6), -20.0, 0.0, 0.7, u), giro=liscio(5 * math.sin(1.2), 0.0, 0.0, 0.5, u))
+    testa(arm, su=chiavi(u, [(0.0, 10 - 3 * math.sin(0.6)), (0.4, 6.0), (1.0, 18.0)]),
+          giro=liscio(-4 * math.sin(1.2), 0.0, 0.0, 0.5, u), piega=liscio(PIEGA_MINACCIA, 0.0, 0.0, 0.6, u))
+    spalle(arm, liscio(11.0, 0.0, 0.0, 0.5, u), liscio(4.0, 0.0, 0.0, 0.5, u))
     k = liscio(0.0, 1.0, 0.0, 0.7, u)
     for suf, s in (('.L', 1), ('.R', -1)):
-        a = math.sin(2 * math.pi * (0.0 if s > 0 else 0.5))
-        teso = ((0.30 - 0.04 * a, -0.95 - 0.10 * a, 0.10 + 0.08 * math.cos(2 * math.pi * (0.0 if s > 0 else 0.5))),
-                (0.7, 0.0, -0.4), (0.12, -1.0, 0.05), (0.1, 0.1, 1.0))
         lungo = ((0.30, -0.12, -1.0), (0.5, 0.5, 0.0), (0.05, -0.15, -1.0), (1.0, 0.0, 0.0))
-        p = [tuple(x + (y - x) * k for x, y in zip(a_, b_)) for a_, b_ in zip(teso, lungo)]
-        braccio(arm, suf, *p)
+        braccio(arm, suf, *tra(teso(suf), lungo, k), lungo=1 + (LUNGHE - 1) * (1 - k))
     Z.segui()
 
 
@@ -918,11 +997,9 @@ def pose_ritrae(arm, C, Z, t, T=2.0):
     for suf, s in (('.L', 1), ('.R', -1)):
         if w <= 1e-4:
             continue
-        a = math.sin(2 * math.pi * (0.0 if s > 0 else 0.5))
-        teso = (0.30 - 0.04 * a, -0.95 - 0.10 * a, 0.10 + 0.08 * math.cos(2 * math.pi * (0.0 if s > 0 else 0.5)))
         raccolto = (0.42, -0.42, 0.30)
-        polso = tuple(x + (y - x) * w for x, y in zip(teso, raccolto))
-        braccio(arm, suf, polso, (0.7, 0.1, -0.5), (0.2, -0.9, 0.35), (0.15, 0.2, 1.0))
+        braccio(arm, suf, *tra(teso(suf), (raccolto, (0.7, 0.1, -0.5), (0.2, -0.9, 0.35), (0.15, 0.2, 1.0)), min(w, 1.0)),
+                lungo=1 + (LUNGHE - 1) * (1 - w))
     Z.segui()
 
 
@@ -946,14 +1023,11 @@ def _caricata(arm, C, Z, tc, w, l=0.0, vib=0.0):
         # le braccia: dalla posa tesa della corsa (braccia_tese, stesso tempo del ciclo) indietro o avanti, con gli stessi
         # assi della mano (cosi' a w = l = 0 e' la corsa)
         t2 = 2.0 * ((tc / T_APERTA) % 1.0)
-        for suf, sfasa in (('.L', 0.0), ('.R', 0.5)):
-            a = math.sin(2 * math.pi * (t2 + sfasa))
-            teso = (0.30 - 0.04 * a, -0.95 - 0.10 * a * k, 0.10 + 0.08 * math.cos(2 * math.pi * (t2 + sfasa)) * k)
-            indietro = (0.48, -0.18, 0.40)
-            avanti = (0.22, -1.10, 0.20)
-            polso = tuple(x + (y - x) * w for x, y in zip(teso, indietro))
-            polso = tuple(x + (y - x) * l for x, y in zip(polso, avanti))
-            braccio(arm, suf, polso, (0.7, 0.0, -0.4), (0.12, -1.0, 0.05), (0.1, 0.1, 1.0))
+        for suf in ('.L', '.R'):
+            corsa = teso(suf, t2, k)
+            indietro = ((0.48, -0.18, 0.40), (0.8, 0.2, 0.0)) + corsa[2:]
+            avanti = ((0.14, -1.18, 0.30) if suf == '.R' else (0.26, -1.02, 0.02), (0.8, 0.0, -0.2)) + corsa[2:]
+            braccio(arm, suf, *tra(tra(corsa, indietro, w), avanti, l), lungo=LUNGHE)
     fauce_mascella(arm, C, 1.0 + 0.15 * w + 0.1 * l)
     Z.segui()
 
@@ -1480,12 +1554,7 @@ def pose_riemerge(arm, C, Z, t, T=1.8):
     if k < 1.0:
         # salendo le braccia stanno lungo i fianchi, poi si aprono in avanti
         for suf, s in (('.L', 1), ('.R', -1)):
-            a = math.sin(2 * math.pi * (0.0 if s > 0 else 0.5))
-            teso = ((0.30 - 0.04 * a, -0.95 - 0.10 * a, 0.10 + 0.08 * math.cos(2 * math.pi * (0.0 if s > 0 else 0.5))),
-                    (0.7, 0.0, -0.4), (0.12, -1.0, 0.05), (0.1, 0.1, 1.0))
-            lungo = ((0.30, -0.12, -1.0), (0.5, 0.5, 0.0), (0.05, -0.15, -1.0), (1.0, 0.0, 0.0))
-            p = [tuple(x + (y - x) * k for x, y in zip(a_, b_)) for a_, b_ in zip(lungo, teso)]
-            braccio(arm, suf, *p)
+            braccio(arm, suf, *tra(((0.30, -0.12, -1.0), (0.5, 0.5, 0.0), (0.05, -0.15, -1.0), (1.0, 0.0, 0.0)), teso(suf), k), lungo=1 + (LUNGHE - 1) * k)
         Z.segui()
 
 
@@ -1512,15 +1581,14 @@ def pose_schianto(arm, C, Z, t, T=2.4):
     fauce_mascella(arm, C, 1.0 + 0.25 * contro)
     for suf, s in (('.L', 1), ('.R', -1)):
         pc = mondo(arm, arm.pose.bones['braccio' + suf].head)
-        a = math.sin(2 * math.pi * (0.0 if s > 0 else 0.5))
-        teso = pc + rot_giro(arm) @ Vector((s * (0.30 - 0.04 * a), -0.95 - 0.10 * a,
-                                            0.10 + 0.08 * math.cos(2 * math.pi * (0.0 if s > 0 else 0.5))))
+        q = teso(suf)[0]
+        ini = pc + rot_giro(arm) @ Vector((s * q[0], q[1], q[2]))
         alto = pc + rot_giro(arm) @ Vector((s * 0.5, -0.8, 0.45))
         # i palmi sul telaio del portello, a 0,71 m dall'asse (il telaio va da 0,65 a 0,78, la sua faccia sul piano
         # dell'oblò: ambienti-2, 24 ottobre); il polso a PALMO (+4 mm) dal piano: il palmo e le dita a filo
         contatto = Vector((s * 0.71, -dd + PALMO + 0.004, hh + 0.05 - 0.05 * liscio(0.0, 1.0, 0.7, T, t)))
         # dalle braccia tese della corsa, su ai lati della testa, e giu' piatte sul portello
-        polso = teso.lerp(alto, liscio(0.0, 1.0, 0.0, 0.18, t)).lerp(contatto, liscio(0.0, 1.0, 0.18, 0.36, t))
+        polso = ini.lerp(alto, liscio(0.0, 1.0, 0.0, 0.18, t)).lerp(contatto, liscio(0.0, 1.0, 0.18, 0.36, t))
         braccio_mondo(arm, suf, polso, (0.8, 0.3, -0.5), (0.0, -0.25, 1.0), (0.0, 1.0, 0.0))
     Z.segui()
 
@@ -1762,6 +1830,8 @@ ANIMAZIONI = {
     'sale_puntata': (1.6, False, lambda a, C, Z, t: pose_sale_puntata(a, C, Z, t, 1.6)),
     'sale_mano': (1.6, False, lambda a, C, Z, t: pose_sale_mano(a, C, Z, t, 1.6)),
     'incombe': (2.4, True, lambda a, C, Z, t: pose_incombe(a, C, Z, t)),
+    'incombe_ragno': (2.4, True, pose_incombe_ragno),
+    'incombe_ferma': (3.0, True, pose_incombe_ferma),
     'presa': (1.2, False, pose_presa),
     'respinta': (1.2, False, pose_respinta),
     'scende': (1.0, False, lambda a, C, Z, t: pose_scende(a, C, Z, t)),

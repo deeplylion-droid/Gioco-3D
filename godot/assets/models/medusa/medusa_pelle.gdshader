@@ -60,10 +60,13 @@ void fragment() {
 	float rete = (1.0 - smoothstep(0.10, 0.45, cr.a * 6.0)) * exp(-da / 7.0) * quanto * vicino * (1.0 - crepa);
 	// --- acqua: gocce (celle 3D tagliate dalla superficie) e rivoli che scendono
 	float goccia = 0.0;
+	float scia = 0.0;
+	vec3 pende = vec3(0.0);
+	vec3 segno = vec3(0.0);
 	if (vicino > 0.0) {
-		float rg = mix(0.10, 0.40, smoothstep(0.30, 0.75, t1.b)) * bagnato;
-		float ag = texture(trama, r * 6.5 + 0.77).a;
-		goccia = rg > 0.03 ? sqrt(max(1.0 - (ag * ag) / (rg * rg), 0.0)) * vicino : 0.0;
+		float px = max(length(dFdx(r)), length(dFdy(r)));
+		gocce(r, mix(0.25, 1.0, smoothstep(0.30, 0.75, t1.b)) * bagnato, (t2.rgb - 0.5) * 0.9, px, pende, segno, scia);
+		goccia = segno.x;
 	}
 	float rivolo = smoothstep(0.55, 0.95, texture(trama, vec3(r.x * 3.1, r.y * 0.33 + TIME * 0.035, r.z * 3.1)).g) * bagnato;
 	// --- i denti che premono da dentro
@@ -71,7 +74,7 @@ void fragment() {
 	float arco = exp(-pow((r.y - yb) / 0.020, 2.0)) * (1.0 - smoothstep(0.10, 0.145, abs(r.x))) * smoothstep(0.12, 0.2, r.z);
 	float dente = pow(abs(cos(r.x * PI / 0.026 + 0.6 * sin(r.x * 31.0))), 0.7);
 	float spinge = preme * arco;
-	float h = 0.0011 * goccia + 0.0006 * rivolo - 0.0050 * crepa + 0.0012 * labbro - 0.0004 * rete + 0.0006 * cucitura + 0.0100 * spinge * dente;
+	float h = 0.0006 * rivolo - 0.0050 * crepa + 0.0012 * labbro - 0.0004 * rete + 0.0006 * cucitura + 0.0100 * spinge * dente;
 	float unghia = 0.0;
 	if (mani && vicino > 0.0) {
 		float nocca = clamp(dita.x, 0.0, 1.0);
@@ -79,12 +82,12 @@ void fragment() {
 		float dorso = smoothstep(0.45, 0.75, dita.z);
 		unghia = smoothstep(0.42, 0.50, dita.y) * smoothstep(0.86, 0.93, dita.z);
 		// le pieghe della pelle sulle nocche, tante e irregolari sul dorso, tre sole sul palmo
-		float piega = pow(0.5 + 0.5 * cos((da_nocca + 0.0012 * (t2.b - 0.5)) * TAU / mix(0.0065, 0.0036, dorso)), 4.0) * smoothstep(0.10, 0.60, nocca);
+		float piega = pow(0.5 + 0.5 * cos((da_nocca + 0.0060 * (t2.b - 0.5) + 0.004 * (t1.b - 0.5)) * TAU / mix(0.0100, 0.0062, dorso)), 3.0) * smoothstep(0.10, 0.60, nocca);
 		// trent'anni in acqua: i polpastrelli raggrinziti
-		float grinza = smoothstep(0.22, 0.02, texture(trama, r * vec3(15.0, 15.0, 15.0)).r) * smoothstep(0.10, 0.55, dita.y) * (1.0 - unghia);
+		float grinza = smoothstep(0.30, 0.0, texture(trama, r * 15.0).r) * smoothstep(0.10, 0.55, dita.y) * (1.0 - unghia);
 		float vena = pow(texture(trama, r * 3.4 + 0.6).g, 2.0) * dorso * (1.0 - nocca) * (1.0 - smoothstep(0.0, 0.2, dita.y));
 		float poro = texture(trama, r * 27.0).b - 0.5;
-		h += -0.0011 * piega - 0.0010 * grinza + 0.0011 * vena + 0.00025 * poro + 0.0009 * unghia;
+		h += -0.0006 * piega - 0.0006 * grinza + 0.0011 * vena + 0.00025 * poro + 0.0009 * unghia;
 		// il sangue sta nelle nocche e nelle punte; le vene sotto pelle, livide
 		col = mix(col, col * vec3(1.22, 0.66, 0.78), 0.65 * max(0.7 * nocca, smoothstep(0.1, 0.8, dita.y)));
 		col = mix(col, col * vec3(0.55, 0.62, 0.95), 0.55 * vena);
@@ -95,6 +98,11 @@ void fragment() {
 		ruvido = mix(ruvido + 0.12, 0.16, unghia);
 	}
 	vec3 ns = rilievo(n, VERTEX, h);
+	// la goccia: una lente. Tonda, col riflesso in alto, chiara in basso dove la luce l'attraversa, e l'ombra sotto
+	if (goccia + scia > 0.001) { ns = normalize(mix(ns, rilievo_da(n, VERTEX, r, pende), max(goccia, 0.7 * scia))); }
+	col *= 1.0 - 0.42 * segno.y;
+	col *= mix(1.0, 0.72 + 0.62 * smoothstep(-0.7, 0.9, segno.z), goccia);
+	col *= 1.0 - 0.18 * scia;
 	NORMAL = ns;
 	// --- la luce di dentro
 	float d_occhio = length((r - OCCHIO) * vec3(1.0, 1.0, 0.55));
@@ -131,7 +139,7 @@ void fragment() {
 	ALBEDO = col * buio * mix(0.72, 1.0, smoothstep(0.0, 0.7, occ));
 	AO = smoothstep(0.0, 0.75, occ);
 	AO_LIGHT_AFFECT = 0.25;
-	ROUGHNESS = clamp(mix(ruvido, 0.10, max(goccia > 0.02 ? 0.9 : 0.0, 0.8 * rivolo)), 0.06, 1.0);
+	ROUGHNESS = clamp(mix(ruvido, 0.07, max(max(goccia, 0.8 * scia), 0.8 * rivolo)), 0.06, 1.0);
 	SPECULAR = 0.5 * buio;
 	CLEARCOAT = (mani ? mix(0.22, 0.6, unghia) : 0.55) * bagnato * (1.0 - crepa) * buio;
 	CLEARCOAT_ROUGHNESS = 0.12 + 0.30 * mano + 0.25 * t1.b;
