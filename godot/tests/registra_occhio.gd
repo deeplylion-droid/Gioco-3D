@@ -4,7 +4,7 @@ extends Node
 ## tools/caricamento/occhio_pausa.py li mette insieme in assets/ui/pausa/occhio.webp. Lo sfoca lo shader (acqua_pausa).
 ## Uso (sotto il render.lock):
 ##   xvfb-run -a -s "-screen 0 640x640x24" godot --path godot --rendering-driver vulkan --resolution 640x640 \
-##     --fixed-fps 30 --script res://tests/run.gd -- res://scenes/ui/pausa/registra_occhio.gd <cartella>
+##     --fixed-fps 30 --script res://tests/run.gd -- res://tests/registra_occhio.gd <cartella>
 
 const SALA := "res://scenes/sala_principale.tscn"
 @export var distanza := 0.62
