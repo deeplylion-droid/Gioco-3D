@@ -13,7 +13,7 @@ signal quality_changed(quality: int)
 
 enum Quality { LOW, MEDIUM, HIGH }
 
-const MAX_BODIES := 12
+const MAX_BODIES := 48
 const TEXELS_PER_BODY := 5
 const MAX_DROPS := 24
 const MAX_GLOWS := 4
@@ -108,7 +108,7 @@ func _enter_tree() -> void:
 	_glow_tex = ImageTexture.create_from_image(_glow_img)
 	_rimb_img = Image.create_empty(MAX_BODIES, 1, false, Image.FORMAT_RGBAF)
 	_rimb_tex = ImageTexture.create_from_image(_rimb_img)
-	_mappa_img = Image.create_empty(MAPPA_LATO, MAPPA_LATO, false, Image.FORMAT_R8)
+	_mappa_img = Image.create_empty(MAPPA_LATO * (MAPPA_FOGLI + 1), MAPPA_LATO, false, Image.FORMAT_R8)
 	_mappa_tex = ImageTexture.create_from_image(_mappa_img)
 	RenderingServer.global_shader_parameter_set("water_rimbalzo_tex", _rimb_tex)
 	RenderingServer.global_shader_parameter_set("water_mappa_tex", _mappa_tex)
@@ -138,9 +138,18 @@ func _process(delta: float) -> void:
 		var nave := get_node_or_null("/root/Nave")
 		time = fmod(time + delta * (float(nave.ritmo) if nave else 1.0), TIME_ROLLOVER)
 	_giro_masse -= delta
-	if _giro_masse <= 0.0 and _bodies.size() > MAX_BODIES:
+	if _giro_masse <= 0.0:
 		_giro_masse = 0.25
-		_scegli_masse()
+		if _bodies.size() > MAX_BODIES:
+			_scegli_masse()
+		# (una vasca può spostarsi o cambiare misura dopo essersi registrata: WaterTankLink la copia dal gioco)
+		var forme := []
+		for b in _scelte:
+			if is_instance_valid(b):
+				forme.append(b.get_rect())
+		if forme != _mappa_forme:
+			_mappa_forme = forme
+			_mappa_centro = Vector3.INF
 	RenderingServer.global_shader_parameter_set("water_time", time)
 	if _bodies_dirty:
 		_update_body_table()
@@ -243,8 +252,13 @@ func _update_body_table() -> void:
 
 # --- la mappa: quale acqua è la più vicina a ogni muro ---------------------------------------
 
-const MAPPA_LATO := 128
-const MAPPA_METRI := 64.0
+const MAPPA_LATO := 256
+const MAPPA_METRI := 128.0
+## Quanto oltre il bordo di una vasca un punto è ancora "suo" (m): il margine più largo che gli shader chiedono, più un
+## quadretto. Dentro, il conto esatto lo fa lo shader.
+const MAPPA_MARGINE := 0.7
+## Acque una sopra l'altra (piani diversi, vasca nella vasca): ognuna sul suo foglio della mappa, al più tante così.
+const MAPPA_FOGLI := 4
 ## Fin dove un muro sente un'acqua (m): oltre, la mappa dice "nessuna".
 const MAPPA_ORLO := 7.0
 
@@ -254,10 +268,13 @@ var _mappa_img: Image
 var _mappa_tex: ImageTexture
 var _mappa_centro := Vector3.INF
 var _mappa_scelte: Array[Node] = []
+var _mappa_forme := []
 
 
-## Ridisegna la mappa quando chi guarda si è spostato di 4 m o le masse scelte sono cambiate. Un pixel ogni mezzo metro:
-## 0 nessuna acqua, se no il suo numero nella tabella più uno.
+## Ridisegna la mappa quando chi guarda si è spostato di 4 m o le masse sono cambiate. È una striscia di fogli da
+## [constant MAPPA_LATO] quadretti: il primo dice l'acqua più vicina (per le vene sui muri), gli altri quali acque coprono
+## il punto. Nei quadretti il numero dell'acqua nella tabella più uno; 0 nessuna. Così lo shader guarda una o due acque e
+## non tutte: quante ce ne sono non conta più.
 func _aggiorna_mappa() -> void:
 	var cam: Camera3D = get_viewport().get_camera_3d() if get_viewport() else null
 	if cam == null:
@@ -272,16 +289,60 @@ func _aggiorna_mappa() -> void:
 	_mappa_img.fill(Color(0, 0, 0))
 	# le acque dello stesso piano per ultime: dove due orli si toccano vince quella al piano di chi guarda
 	var ordine := range(_scelte.size())
+	ordine = ordine.filter(func(i): return is_instance_valid(_scelte[i]))
 	ordine.sort_custom(func(x, y): return absf(_scelte[x].level - p.y) > absf(_scelte[y].level - p.y))
 	for giro in [MAPPA_ORLO, MAPPA_ORLO * 0.5, MAPPA_ORLO * 0.2, 0.0]:
 		for i in ordine:
-			if not is_instance_valid(_scelte[i]):
-				continue
-			var r: Rect2 = _scelte[i].get_rect().grow(giro)
-			_mappa_img.fill_rect(Rect2i(Vector2i(((r.position - o) / passo).floor()), Vector2i((r.size / passo).ceil())),
-					Color((i + 1) / 255.0, 0, 0))
+			_mappa_riempi(0, _quadretti(_scelte[i].get_rect().grow(giro), o, passo), i)
+	# ogni acqua sul primo foglio libero nei suoi quadretti, ma dopo quelle registrate prima che le stanno davvero sopra o
+	# sotto: lì lo shader le trova nell'ordine di registrazione, come quando le girava tutte
+	var fogli := 1
+	var messe: Array = []      # [quadretti, foglio, rettangolo]
+	for i in _scelte.size():
+		if not is_instance_valid(_scelte[i]):
+			continue
+		var vero: Rect2 = _scelte[i].get_rect().grow(0.15)
+		var q := _quadretti(_scelte[i].get_rect().grow(MAPPA_MARGINE), o, passo)
+		var foglio := 0
+		var presi := {}
+		for m in messe:
+			if (m[0] as Rect2i).intersects(q):
+				presi[int(m[1])] = true
+				if (m[2] as Rect2).intersects(vero):
+					foglio = maxi(foglio, int(m[1]) + 1)
+		while presi.has(foglio):
+			foglio += 1
+		if foglio >= MAPPA_FOGLI:
+			push_warning("WaterManager: più di %d acque una sopra l'altra, %s non prende caustiche" % [MAPPA_FOGLI, _scelte[i].name])
+			continue
+		messe.append([q, foglio, vero])
+		fogli = maxi(fogli, foglio + 1)
+		_mappa_riempi(foglio + 1, q, i)
 	_mappa_tex.update(_mappa_img)
-	RenderingServer.global_shader_parameter_set("water_mappa_box", Vector4(o.x, o.y, MAPPA_METRI, 1.0))
+	RenderingServer.global_shader_parameter_set("water_mappa_box", Vector4(o.x, o.y, MAPPA_METRI, float(fogli)))
+
+
+static func _quadretti(r: Rect2, o: Vector2, passo: float) -> Rect2i:
+	var da := Vector2i(((r.position - o) / passo).floor())
+	return Rect2i(da, Vector2i(((r.end - o) / passo).ceil()) - da).intersection(Rect2i(0, 0, MAPPA_LATO, MAPPA_LATO))
+
+
+func _mappa_riempi(foglio: int, q: Rect2i, i: int) -> void:
+	if q.has_area():
+		_mappa_img.fill_rect(Rect2i(q.position + Vector2i(foglio * MAPPA_LATO, 0), q.size), Color((i + 1) / 255.0, 0, 0))
+
+
+## Quali acque lo shader guarda in un punto (i test).
+func acque_della_mappa(p: Vector3) -> Array[Node]:
+	var q := Vector2i(((Vector2(p.x, p.z) - (Vector2(_mappa_centro.x, _mappa_centro.z) - Vector2.ONE * MAPPA_METRI * 0.5)
+			.snappedf(MAPPA_METRI / MAPPA_LATO)) / (MAPPA_METRI / MAPPA_LATO)).floor())
+	var out: Array[Node] = []
+	if Rect2i(0, 0, MAPPA_LATO, MAPPA_LATO).has_point(q):
+		for f in MAPPA_FOGLI:
+			var i := roundi(_mappa_img.get_pixel(q.x + (f + 1) * MAPPA_LATO, q.y).r * 255.0) - 1
+			if i >= 0:
+				out.append(_mappa_scelte[i])
+	return out
 
 
 # --- gocce sui pavimenti ---------------------------------------------------------------------

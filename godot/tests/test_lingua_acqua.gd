@@ -181,25 +181,63 @@ func _masse() -> void:
 	print("Le masse d'acqua")
 	var prima: int = WaterManager.get_bodies().size()
 	var tutte: Array[WaterBody] = []
-	for i in 20:
+	for i in 60:
 		var w := WaterBody.new()
 		w.size = Vector2(2, 2)
 		w.simulate_ripples = false
 		w.capture_env_cubemap = false
-		w.position = Vector3(i * 10.0, 0, 0)
+		w.position = Vector3(i * 3.0, 0, 0)
 		add_child(w)
 		tutte.append(w)
-	_cam.global_position = Vector3(190, 1.6, 0)
+	_cam.global_position = Vector3(177, 1.6, 0)
 	for i in 30:
 		await get_tree().process_frame
 	var s: Array = WaterManager._scelte
-	check(prima == 0 and s.size() == 12, "agli shader ne vanno 12")
-	check(tutte[19] in s and tutte[8] in s and not tutte[7] in s, "le 12 più vicine, non le prime registrate")
-	check(WaterManager.get_bodies().size() == 20, "il gioco le vede tutte")
+	check(prima == 0 and s.size() == 48, "agli shader ne vanno 48")
+	check(tutte[59] in s and tutte[12] in s and not tutte[11] in s, "le 48 più vicine, non le prime registrate")
+	check(WaterManager.get_bodies().size() == 60, "il gioco le vede tutte")
 	_cam.global_position = Vector3(0, 1.6, 0)
 	for i in 30:
 		await get_tree().process_frame
-	check(WaterManager._scelte == tutte.slice(0, 12), "camminando cambiano, sempre nell'ordine di registrazione")
+	check(WaterManager._scelte == tutte.slice(0, 48), "camminando cambiano, sempre nell'ordine di registrazione")
+	# una sopra l'altra: l'acqua del piano di sotto, una vasca nella vasca, una che si sposta
+	var sopra := WaterBody.new()
+	sopra.size = Vector2(9, 9)
+	sopra.level = 5.0
+	sopra.bottom = 4.0
+	sopra.simulate_ripples = false
+	sopra.capture_env_cubemap = false
+	sopra.position = Vector3(6, 5, 1)
+	add_child(sopra)
+	for w in tutte.slice(20):
+		w.free()
+	for i in 30:
+		await get_tree().process_frame
+	# la mappa contro il conto di prima (tutte, una per una) in punti a caso, bordi compresi
+	var caso := RandomNumberGenerator.new()
+	caso.seed = 3
+	var mancate := 0
+	var ordine_no := 0
+	var viste := 0
+	for i in 20000:
+		var q := Vector3(caso.randf_range(-10, 70), 0, caso.randf_range(-8, 8))
+		var dalla_mappa: Array[Node] = WaterManager.acque_della_mappa(q)
+		viste += dalla_mappa.size()
+		var vere := WaterManager._scelte.filter(func(b): return b.contains_xz(q, 0.1))
+		for b in vere:
+			if not b in dalla_mappa:
+				mancate += 1
+		var trovate := dalla_mappa.filter(func(b): return b in vere)
+		if trovate != vere:
+			ordine_no += 1
+	check(mancate == 0, "la mappa non perde nessuna acqua (20000 punti)")
+	check(ordine_no == 0, "e le dà nell'ordine di prima")
+	check(viste < 20000, "lo shader ne guarda %.2f a punto invece di %d" % [viste / 20000.0, WaterManager._scelte.size()])
+	sopra.position.x = 40.0
+	for i in 30:
+		await get_tree().process_frame
+	check(sopra in WaterManager.acque_della_mappa(Vector3(40, 0, 1)) and not sopra in WaterManager.acque_della_mappa(Vector3(6, 0, 4)),
+			"una vasca che si sposta la mappa la segue")
 
 
 func check(cond: bool, cosa: String) -> void:
