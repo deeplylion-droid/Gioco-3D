@@ -304,6 +304,7 @@ func _physics_process(delta: float) -> void:
 		if sbagliato and tratto == imbarco:
 			giri += 1
 			_fatte.clear()
+			ripresa_tratto = null
 			v = velocita
 			# (di nuovo nel tratto d'imbarco: calmo, lo squalo se ne va e torna dopo il primo bivio)
 			if squalo:
@@ -649,6 +650,9 @@ func velocita_ciambella() -> float:
 func puo_attaccare() -> bool:
 	if giocatore == null or arrivato or _nel_nero or not corrente_accesa() or tratto == null or tratto == imbarco:
 		return false
+	# (nella Galleria della nanna c'è lei: la chiusa del bivio 3 è il confine, lo squalo non passa)
+	if tratto.uscita and tratto.lunghezza() > 30.0:
+		return false
 	if tratto.ramo_sbagliato and s > tratto.lunghezza() - calmo_in_fondo_ai_rami:
 		return false
 	if tratto.paratia and s > tratto.lunghezza() - calmo_prima_del_bivio:
@@ -656,12 +660,13 @@ func puo_attaccare() -> bool:
 	return true
 
 
-## Quanto dura un giro (s): i tratti giusti, alla velocità della corrente.
+## Quanto dura un giro per lo squalo (s): i tratti giusti dove può attaccare, alla velocità della corrente.
 func durata_giro() -> float:
 	var l := 0.0
-	for t in find_children("*", "TrattoFiume", true, false):
-		if not (t as TrattoFiume).ramo_sbagliato:
-			l += (t as TrattoFiume).lunghezza()
+	for t: TrattoFiume in find_children("*", "TrattoFiume", true, false):
+		# (la Galleria della nanna non conta: lì lo squalo non passa, vedi puo_attaccare)
+		if not t.ramo_sbagliato and not (t.uscita and t.lunghezza() > 30.0):
+			l += t.lunghezza()
 	return l / maxf(velocita, 0.1)
 
 

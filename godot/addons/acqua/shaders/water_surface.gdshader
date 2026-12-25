@@ -99,6 +99,9 @@ uniform float planar_distortion : hint_range(0.0, 0.5) = 0.08;
  *  sull'acqua increspata. 0 = riflesso netto. */
 uniform float reflection_stretch : hint_range(0.0, 0.2) = 0.0;
 uniform int ssr_steps : hint_range(4, 96) = 28;
+// 1: il riflesso passa dall'emissione e non da RADIANCE. Dentro un VoxelGI Godot sostituisce RADIANCE coi riflessi del GI
+// (anche con gi_mode spento) e l'acqua non riflette più niente. 0 di serie: com'era (tecnici, 24 dicembre)
+uniform float riflesso_in_emissione : hint_range(0.0, 1.0) = 0.0;
 uniform float ssr_max_distance = 30.0;
 uniform float ssr_thickness = 0.6;
 uniform samplerCube env_cubemap : filter_linear_mipmap;
@@ -497,7 +500,8 @@ void fragment() {
 		}
 		// dove c'è lei lo specchio vince sul fondo: anche in un'acqua chiara si legge
 		EMISSION = mix(EMISSION, EMISSION * 0.2 + lei_colore, lei_specchio);
-		RADIANCE = vec4(refl * reflection_strength, 1.0);
+		RADIANCE = vec4(refl * reflection_strength * (1.0 - riflesso_in_emissione), 1.0);
+		EMISSION += refl * reflection_strength * fres * (1.0 - cover) * riflesso_in_emissione;
 		ROUGHNESS = mix(ruvida, 0.75, cover);
 		SPECULAR = mix(0.354, 0.3, cover);
 		METALLIC = 0.0;
