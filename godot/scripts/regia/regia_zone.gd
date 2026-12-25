@@ -206,6 +206,8 @@ func _respira(tenda: Node3D, orso: Node3D, cerotto: Node3D) -> void:
 	var t := 0.0
 	while t < FIATO * 4.0 and is_instance_valid(tenda):
 		await get_tree().process_frame
+		if not is_inside_tree():
+			return
 		var dt := get_process_delta_time()
 		if int(t / FIATO) != int((t - dt) / FIATO) or t == 0.0:
 			Audio.suona(&"altoparlante_respira", tenda.global_position + Vector3.DOWN * 1.3, -4.0 - 3.0 * int(t / FIATO), 0.72)
@@ -226,6 +228,8 @@ func _respira(tenda: Node3D, orso: Node3D, cerotto: Node3D) -> void:
 			cerotto.visible = true
 			break
 		await get_tree().create_timer(0.3, false).timeout
+		if not is_inside_tree():
+			return
 	await get_tree().create_timer(6.0, false).timeout
 	Audio.quadro(&"ascolto", 3.0, false)
 
@@ -270,6 +274,8 @@ func _dondola() -> void:
 	var t := 0.0
 	while t < 25.0 and is_instance_valid(_cavallo):
 		await get_tree().process_frame
+		if not is_inside_tree():
+			return
 		var dt := get_process_delta_time()
 		t += dt
 		if Vista.vede(_cavallo, 14.0):
@@ -301,6 +307,8 @@ func _pozze() -> void:
 					if a:
 						a.call(&"add_impulse", v.global_position + Vector3.UP * 0.7, 0.22, 0.05)
 			await get_tree().create_timer(0.42, false).timeout)
+			if not is_inside_tree():
+				return
 
 
 # --- Torre --------------------------------------------------------------------------------------
@@ -377,6 +385,8 @@ func _tunnel() -> void:
 			var destra := Vector3(cos(g.yaw), 0.0, -sin(g.yaw))
 			Audio.suona(&"bussata_corta", g.global_position + destra * lato * 3.6 + Vector3.UP * 1.4, 2.0 - k * 2.0)
 			await get_tree().create_timer(0.55, false).timeout)
+			if not is_inside_tree():
+				return
 
 
 ## Colpo 10, nella stazione: il tunnel si costruisce a pezzi, si aspetta che ci sia.
@@ -390,6 +400,8 @@ func _bussa() -> void:
 			add_child(c)
 			return
 		await get_tree().create_timer(1.0, false).timeout
+		if not is_inside_tree():
+			return
 
 
 ## Nell'abisso (s 393-440) la nave tace e resta il respiro.

@@ -109,6 +109,8 @@ func sveglia(palp: Palpebre) -> void:
 	_inquadra(0.0)
 	for i in 2:
 		await get_tree().process_frame
+		if not is_inside_tree():
+			return
 	Audio.suona(&"cerotto_strappo")
 	Audio.suona(&"stanza_si_svuota", infermeria.to_global(Vector3(0.9, 0.1, 1.35)))
 	palp.luce_meta = 0.0

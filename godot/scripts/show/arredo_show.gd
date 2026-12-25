@@ -324,13 +324,13 @@ func _vetri() -> void:
 		var q := Vector3(StrutturaShow.GX0 - 0.12, (StrutturaShow.FIN_Y1 + StrutturaShow.FIN_Y0) * 0.5, f)
 		var g := PezziVasca.box(c, Vector3(0.06, alto, StrutturaShow.FIN_L), q, v, "Vetro")
 		g.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-		g.layers = WaterBody.POOL_INTERIOR_LAYER
+		Strati.metti(g, WaterBody.POOL_INTERIOR_LAYER)
 		Graybox.box_shape(c, Vector3(0.10, alto, StrutturaShow.FIN_L), q)
 		for s: float in [-1.0, 1.0]:
 			var a := PezziVasca.box(c, Vector3(0.10, 0.09, StrutturaShow.FIN_L), Vector3(StrutturaShow.GX0 - 0.03, q.y + s * (alto * 0.5 - 0.045), f), _ferro, "Cornice")
 			var b := PezziVasca.box(c, Vector3(0.10, alto, 0.09), Vector3(StrutturaShow.GX0 - 0.03, q.y, f + s * (StrutturaShow.FIN_L * 0.5 - 0.045)), _ferro, "Cornice")
-			a.layers = WaterBody.POOL_INTERIOR_LAYER
-			b.layers = WaterBody.POOL_INTERIOR_LAYER
+			Strati.metti(a, WaterBody.POOL_INTERIOR_LAYER)
+			Strati.metti(b, WaterBody.POOL_INTERIOR_LAYER)
 
 
 ## Sul fondo della vasca, davanti alle finestre: una trentina di altoparlanti presi a tutta la nave, in tondo e in fila per
@@ -372,7 +372,7 @@ func _nido() -> void:
 	mi.name = "Nido"
 	mi.multimesh = mm
 	mi.material_override = sorgente.get_active_material(0)
-	mi.layers = WaterBody.POOL_INTERIOR_LAYER
+	Strati.metti(mi, WaterBody.POOL_INTERIOR_LAYER)
 	mi.set_meta(&"trasformazioni", lista)
 	add_child(mi)
 	nido.append(mi)

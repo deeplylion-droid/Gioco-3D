@@ -248,8 +248,8 @@ func _fai_sipario() -> void:
 	_mat_sipario.set_shader_parameter("misura", q.size)
 	sipario.material_override = _mat_sipario
 	sipario.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	sipario.layers = WaterBody.WATER_LAYER >> 1 | 1
-	sipario.layers = 1
+	Strati.metti(sipario, WaterBody.WATER_LAYER >> 1 | 1)
+	Strati.metti(sipario, 1)
 	add_child(sipario)
 	# il tubo forato da cui cade
 	var t := PezziVasca.cylinder(self, 0.07, 20.9, Vector3(0.05, ReteShow.PELO + 7.5, -12.75), _ferro(), "TuboSipario")
