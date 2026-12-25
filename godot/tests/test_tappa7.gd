@@ -202,6 +202,12 @@ func _run() -> void:
 	# La serranda con il lettore della keycard (strada nuova della risalita, GDD "Allungare il
 	# capitolo"): senza keycard resta chiusa anche arrivandoci davanti; la keycard è nella cassaforte
 	# dell'infermeria (test_infermeria_gioco, test_risalita), qui la si dà al giocatore.
+	# (qui si comincia dopo il deposito dei premi, con la tessera già rubata e ripresa: quella strada la prova test_deposito)
+	var dep := level.get_node_or_null(^"Risalita/Deposito") as DepositoARichiesta
+	if dep:
+		dep.tessera.gia_ripresa()
+		while p.has_item(&"keycard"):
+			p.remove_item(&"keycard")
 	var lettore := tec.find_child("LettoreTessera", true, false) as LettoreTessera
 	check(lettore != null and not lettore.aperto, "accanto alla serranda c'è il lettore della keycard, rosso")
 	if lettore:

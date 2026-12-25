@@ -277,9 +277,13 @@ func trova(subito := false) -> void:
 	trovato.emit()
 	if not subito:
 		await get_tree().create_timer(1.0, false).timeout
+		if not is_inside_tree():
+			return
 		bambino.gesto(&"seduto_respira", 0.2)
 		_suona(&"fiato_trattiene", -8.0, 1.6)
 		await get_tree().create_timer(1.6, false).timeout
+		if not is_inside_tree():
+			return
 	bambino.gesto(&"salta_giu", 0.05)
 	var firma := bambino.get_node_or_null(^"Firma") as FirmaLuce
 	if firma:

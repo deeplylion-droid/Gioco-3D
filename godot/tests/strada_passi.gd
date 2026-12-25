@@ -164,10 +164,11 @@ func deposito(sala: Node) -> void:
 	var parete := d.stanza.premi
 	var lui := parete.parete.bambino.global_position + Vector3.UP * 0.5
 	await cammina(Vector3(-35.35, 0, clampf(lui.z, 23.6, 29.3)))
-	for i in 420:
+	# (visto da vicino, ci si volta un attimo e si riguarda: i suoi occhi sono spenti)
+	for i in 600:
 		if parete.risolta:
 			break
-		guarda(lui)
+		guarda(lui if i < 60 or i > 120 else p.global_position + Vector3(6, 1.6, 0))
 		await passi(1)
 	await passi(200)
 	check.call(parete.risolta, "fra i peluche si trova lui guardandolo: scappa e la tenda cade")
@@ -186,12 +187,24 @@ func deposito(sala: Node) -> void:
 	var conta := (d.stanza.get_node(^"ContaDeposito") as ContaDeposito).conta
 	await finche(func() -> bool: return conta.fase == ContaLei.Fase.CONTA, 30.0)
 	await vai("mentre lei conta, fino all'argano", [Vector3(-38.4, 0, 21.5), Vector3(-34.6, 0, 21.3), Vector3(-33.35, 0, 21.3)])
-	await usa(d.argano, func() -> bool: return d.montacarichi.stato != Montacarichi.Stato.FERMO_SU)
-	check.call(d.montacarichi.stato == Montacarichi.Stato.SCENDE, "l'argano fa scendere il montacarichi")
-	await vai("dietro il riparo", [Vector3(-32.0, 0, 21.55)])
-	Input.action_press(&"crouch")
-	await finche(func() -> bool: return d.montacarichi.stato == Montacarichi.Stato.FERMO_GIU, 45.0)
-	Input.action_release(&"crouch")
+	# (si tiene premuto finché conta; quando tace, dietro il riparo; poi si torna a girare)
+	for giro in 6:
+		guarda(d.argano.centro())
+		await passi(4)
+		Input.action_press(&"interact")
+		check.call(await finche(func() -> bool: return d.argano.gira(), 2.0), "col tasto giù le mani prendono la ruota")
+		await passi(4)     # (la cabina parte al fotogramma dopo: a chiederlo subito sembra ferma)
+		await finche(func() -> bool: return conta.fase != ContaLei.Fase.CONTA or d.montacarichi.stato != Montacarichi.Stato.SCENDE, 12.0)
+		Input.action_release(&"interact")
+		if giro == 0:
+			check.call(d.montacarichi.manca() < 0.9, "l'argano fa scendere il montacarichi (manca %.2f)" % d.montacarichi.manca())
+		if d.montacarichi.stato == Montacarichi.Stato.FERMO_GIU:
+			break
+		await vai("dietro il riparo", [Vector3(-32.0, 0, 21.55)])
+		Input.action_press(&"crouch")
+		await finche(func() -> bool: return conta.fase == ContaLei.Fase.CONTA, 30.0)
+		Input.action_release(&"crouch")
+		await vai("di nuovo all'argano", [Vector3(-33.35, 0, 21.3)])
 	check.call(d.montacarichi.stato == Montacarichi.Stato.FERMO_GIU and not GameState.is_dying, "il montacarichi è giù e dietro il riparo lei non ti trova")
 	await finche(func() -> bool: return conta.fase == ContaLei.Fase.CONTA, 30.0)
 	await vai("fino al montacarichi", [Vector3(-29.0, 0, 21.5), Vector3(-27.7, 0, 22.0), Vector3(-27.6, 0, 23.2), Vector3(-23.0, 0, 23.2),
