@@ -25,16 +25,18 @@ func _run() -> void:
 	var clic := int(c.get(&"ui_clic", 0)) + int(c.get(&"ui_fuoco", 0))
 	var visti := {}
 	for v: Button in voci:
-		visti[MenuScena.GOCCE[v.name][0]] = true
-		var prima := int(c.get(MenuScena.GOCCE[v.name][0], 0))
+		visti[MenuScena.suono_della_voce(v.name)[0]] = true
+		var prima := int(c.get(MenuScena.suono_della_voce(v.name)[0], 0))
 		voci[(voci.find(v) + 1) % voci.size()].grab_focus()
 		await _frames(12)
 		v.grab_focus()
 		await _frames(12)
-		check(int(c.get(MenuScena.GOCCE[v.name][0], 0)) > prima, "%s ha la sua goccia" % v.name)
+		check(int(c.get(MenuScena.suono_della_voce(v.name)[0], 0)) > prima, "%s ha la sua goccia" % v.name)
 	check(visti.size() == voci.size(), "sono tutte diverse")
 	check(int(c.get(&"ui_clic", 0)) + int(c.get(&"ui_fuoco", 0)) == clic, "nessun clic")
 	print("Nuova partita")
+	var affondo := AffondoNero.prepara(get_tree())
+	check(affondo._p.stream != null and affondo._p.stream.get_length() > 15.0 and not affondo.suona, "il suono che copre il nero è pronto, e tace")
 	(voci[0] as Button).pressed.emit()
 	var p: PrecaricaSala = null
 	for i in 60:

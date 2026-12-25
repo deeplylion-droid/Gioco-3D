@@ -818,15 +818,22 @@ func _pulisci(p: Vector2) -> void:
 
 ## Una voce scelta o premuta suona d'acqua: ognuna la sua goccia, «Esci» sta sotto e suona sorda. Mai un clic, e mai il do che
 ## chiude la sigla.
-const GOCCE := {&"Continua": [&"goccia_sol", 1.0], &"NuovaPartita": [&"goccia_mi", 1.0], &"Opzioni": [&"goccia_la", 1.0],
-		&"Comandi": [&"goccia_si", 1.0], &"Esci": [&"ui_goccia_esci", 1.0]}
+const GOCCE := {&"Continua": &"goccia_sol", &"NuovaPartita": &"goccia_mi", &"Opzioni": &"goccia_la", &"Comandi": &"goccia_si"}
+
+## [suono, dB, tono] di una voce scelta o premuta. (I due ui_goccia li porta audio: finché mancano, l'ondina di prima.)
+static func suono_della_voce(voce: StringName, premuta := false) -> Array:
+	var esci := voce == &"Esci"
+	if premuta:
+		return [&"ui_goccia_premi", 0.0, 0.7 if esci else 1.0] if CATALOGO.SUONI.has(&"ui_goccia_premi") \
+				else [&"goccia_sciabordio", -8.0, 0.55 if esci else 1.0]
+	if esci:
+		return [&"ui_goccia_esci", -2.0, 1.0] if CATALOGO.SUONI.has(&"ui_goccia_esci") else [&"goccia_sciabordio", -11.0, 0.62]
+	return [GOCCE.get(voce, &"goccia_mi"), -13.0, 1.0]
+
 
 func goccia(voce: StringName, premuta := false) -> void:
-	var g: Array = GOCCE.get(voce, [&"goccia_mi", 1.0])
-	if premuta:
-		suona(&"ui_goccia_premi", 0.0, 1.0 if voce != &"Esci" else 0.7)
-	else:
-		suona(g[0], -13.0 if voce != &"Esci" else -2.0, g[1])
+	var g := suono_della_voce(voce, premuta)
+	suona(g[0], g[1], g[2])
 
 
 # --- Il mare oltre la cupola -------------------------------------------------------------------------
