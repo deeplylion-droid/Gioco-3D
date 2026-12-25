@@ -56,9 +56,14 @@ Scatti: `E_disegni_falsi.jpg`.
 | Torta di sale e muro delle notti senza posto | il numero alla fine non torna da nessuna parte | il conto non si può fare | fatto: tavolino basso in sala, parete della camera delle onde |
 | A colori sei: mancavano al fiume | i bianchi non dicono niente senza il confronto | era il cuore della regola | fatto |
 | Le due lastre, la riga alta | - | manca chi è cresciuta | `infermeria`, `materiali`, `torre` |
-| La stessa fine alla seconda partita | - | la foto dovrebbe essere un'altra | `racconto` |
+| La stessa fine alla seconda partita | - | la foto dovrebbe essere un'altra | fatto |
 
 - **La torta** (`innesti/sala/31_racconto_torta.tscn`): su un tavolino tondo e basso a (-9, 0, 19), senza sedie. **Il muro delle notti** (`innesti/tecnici/30_racconto_notti.tscn`):
   15 x 1,3 m sulla parete sud della camera delle onde, con una luce radente che lo fa leggere. Una lampada a muro già lì copre qualche tacca.
 - Il «no» del cubo al J4 è guardato in uno scatto: fissa il foglio, poi te, poi scuote la testa tre volte.
 - Prova: `test_innesti_racconto.gd` (niente dentro altri oggetti, parete piana e libera). Scatti: `F_muro_torta_no.jpg`, fatti fuori dal livello intero, con la luce e le misure vere.
+- **La foto della seconda partita** (`seconda.jpg`): chi ricomincia dopo aver visto il finale ha in tasca una foto che si sviluppa uguale fino all'80%; poi la gente ai lati
+  non c'è più e nella barca ci sei tu, col guanto contro il flash. Chi continua una partita vecchia tiene la sua. Il ricordo sta in `user://foto_nera.cfg`; il finale
+  aperto da F9 non conta. Indietro: `FotoNera.seconda_accesa = false`. Scatto: `H_seconda_foto.jpg`.
+- **Gli incroci nel labirinto di fiume** (`innesti/fiume/31_racconto_falsi.tscn`, `IncrociLabirinto`): fogli, buche con la mano, foglio che cambia, il «no».
+  Acceso solo con `LabirintoCieli.attivo`. Prova: `test_incroci_labirinto.gd`. Scatti: `G_labirinto.jpg`, fatti senza il fiume attorno e con una luce da scatto.

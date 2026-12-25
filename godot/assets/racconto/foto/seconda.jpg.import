@@ -2,6 +2,9 @@
 
 importer="texture"
 type="CompressedTexture2D"
+uid="uid://cta5thrdhyvo7"
+path.s3tc="res://.godot/imported/seconda.jpg-0a4bf49fd6132f950bb82afdb803e4a6.s3tc.ctex"
+metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
@@ -9,6 +12,7 @@ type="CompressedTexture2D"
 [deps]
 
 source_file="res://assets/racconto/foto/seconda.jpg"
+dest_files=["res://.godot/imported/seconda.jpg-0a4bf49fd6132f950bb82afdb803e4a6.s3tc.ctex"]
 
 [params]
 

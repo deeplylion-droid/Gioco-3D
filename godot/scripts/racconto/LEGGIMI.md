@@ -35,6 +35,9 @@ Prova: `tests/squadre/racconto/test_finale_culla.gd`. Scatti: `tests/squadre/rac
 `FotoNera.monta(livello)` la fa crescere con la luce di lei e la salva; `FotoNera.tappa(&"fiume")` quando si entra in una zona;
 `FotoNera.oggetto()` è la Polaroid da mettere in mano. `PrimaInquadratura` è la prima e l'ultima immagine del gioco.
 
+La seconda partita ha un'altra foto: `FotoNera.finita()` alla fine, poi sceglie `ricomincia()`; `FotoNera.seconda()` dice quale è. Si rifà con
+`rendi_foto.gd <cartella> seconda` e `assets_src/finale/foto_nera.py <cartella> seconda`.
+
 ## I disegni falsi
 ```gdscript
 var d := DisegniFalsi.new(); d.acqua = acqua_di_lei          # AcquaDiLei in modo MANO, sotto la griglia
