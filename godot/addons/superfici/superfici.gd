@@ -441,9 +441,12 @@ static func _vettore(quale: String) -> Texture2DArray:
 static func scatola(misure: Vector3) -> ArrayMesh:
 	var b := BoxMesh.new()
 	b.size = misure
-	var m := ArrayMesh.new()
-	m.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, b.get_mesh_arrays())
-	return conbordi(m)
+	# (gli array dalla BoxMesh, senza passare da una mesh già consegnata al renderer: riletta da lì, ogni tanto tornava vuota e
+	# la costruzione della stanza si fermava a metà)
+	var out := ArrayMesh.new()
+	out.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, bordi(b.get_mesh_arrays()), [], {},
+			Mesh.ARRAY_CUSTOM_RGBA_FLOAT << Mesh.ARRAY_FORMAT_CUSTOM0_SHIFT)
+	return out
 
 
 ## La mesh coi triangoli separati e, in CUSTOM0, la distanza di ogni punto dai tre lati del triangolo (m): positiva se il lato

@@ -8,6 +8,7 @@ func _ready() -> void:
 
 
 func _run() -> void:
+	SemiRacconto.unisce = false     # (nel gioco quelle degli sportelli chiusi sono una mesh sola, negli stessi posti)
 	var interni := (load("res://scenes/interni/interni.tscn") as PackedScene).instantiate()
 	add_child(interni)
 	for i in 5:

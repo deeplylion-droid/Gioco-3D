@@ -264,6 +264,7 @@ func _macchinetta() -> void:
 	var g := (load(ScaffaliPeluche.PELUCHE) as PackedScene).instantiate()
 	var mesh := (g.find_child("PELUCHE_vicino", true, false) as MeshInstance3D).mesh
 	g.free()
+	var pelle: PackedVector3Array = mesh.surface_get_arrays(0)[Mesh.ARRAY_VERTEX]
 	var mm := MultiMesh.new()
 	mm.transform_format = MultiMesh.TRANSFORM_3D
 	mm.use_custom_data = true
@@ -278,6 +279,15 @@ func _macchinetta() -> void:
 		var raggio := 0.24 * sqrt(float(i % 13) / 13.0)
 		var b := Basis(Vector3.UP, rng.randf() * TAU) * Basis(Vector3.RIGHT, rng.randf_range(-1.7, -1.1))
 		var xf := Transform3D(b.scaled(Vector3.ONE * 0.5), Vector3(cos(ang) * raggio, 0.745 + 0.06 * piano, sin(ang) * raggio))
+		# (dentro i vetri con tutto il corpo: qualche zampa usciva di cinque centimetri)
+		var lo := Vector3.INF
+		var hi := -Vector3.INF
+		for punto in pelle:
+			lo = lo.min(xf * punto)
+			hi = hi.max(xf * punto)
+		const VETRO := 0.365
+		for asse: int in [0, 2]:
+			xf.origin[asse] += maxf(0.0, -VETRO - lo[asse]) - maxf(0.0, hi[asse] - VETRO)
 		posti.append(xf)
 		mm.set_instance_transform(i, xf)
 		mm.set_instance_custom_data(i, Color(rng.randf_range(-0.8, 0.8), 0, 1, rng.randf()))

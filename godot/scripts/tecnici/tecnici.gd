@@ -347,6 +347,11 @@ func prepara_raccordo(racc: Node3D) -> void:
 		var l := racc.get_node_or_null(nome) as Node3D
 		if l:
 			l.position.y -= 0.35
+	# sul pianerottolo T si apre la porta d'uscita delle rapide: la lampada che ci stava sopra sale di 45 cm
+	for nome in ["lampada_rc3", "lampada_rc3_vetro", "LUCE_rossa_rc3"]:
+		var l := racc.get_node_or_null(nome) as Node3D
+		if l:
+			l.position.y += 0.45
 	_applica_materiali(racc)
 	_prepara_luci(racc)
 	_decal_raccordo(racc)

@@ -19,7 +19,7 @@ const VISTE := {
 	"soffitto": [Vector3(0.3, 0, -1.3), Vector3(0.2, 2.6, 1.2)],
 	"grata": [Vector3(0.75, 0, 0.55), Vector3(0.9, -0.1, 1.35)],
 	"bambola": [Vector3(0.45, 0, -1.15), Vector3(0.12, 0.72, -2.1)],
-	"tacche": [Vector3(-1.45, 0, 1.75), Vector3(-1.5, 1.45, 3.2)],
+	"tacche": [Vector3(-1.45, 0, 1.75), Vector3(-1.4, 1.42, 3.2)],
 	"occhio": [Vector3(-0.2, -0.75, -1.05), Vector3(-0.16, 0.56, -0.42)],
 }
 
