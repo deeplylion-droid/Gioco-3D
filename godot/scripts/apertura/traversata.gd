@@ -290,9 +290,11 @@ static func impronte(padre: Node3D) -> Node3D:
 	n.name = "ImprontePiscina"
 	padre.add_child(n)
 	n.global_transform = Transform3D(Basis.IDENTITY, Vector3(0.0, 0.001, 0.0))
+	var piedi := []
 	for x: float in SEI:
 		for destro: bool in [false, true]:
-			OrmeBagnate.una(n, Vector3(x + (0.06 if destro else -0.06), 0.0, ORME_Z), Vector3.FORWARD, destro)
+			piedi.append([Vector3(x + (0.06 if destro else -0.06), 0.0, ORME_Z), Vector3.FORWARD, destro])
+	OrmeBagnate.metti(n, piedi)
 	return n
 
 

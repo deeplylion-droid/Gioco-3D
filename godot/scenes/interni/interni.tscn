@@ -136,7 +136,8 @@ sources = [NodePath("../TurbinaSaracinesca")]
 stay_open = true
 size = Vector3(1.2, 2.2, 0.1)
 open_offset = Vector3(0, 2.15, 0)
-open_speed = 0.12
+open_speed = 0.2
+close_speed = 0.06
 modello = NodePath("../../Ambienti/Spogliatoi/saracinesca")
 
 [node name="Zaino" type="Node3D" parent="."]

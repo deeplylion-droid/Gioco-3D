@@ -77,6 +77,18 @@ uno scivolo. Stessa durata, stesse mani, stesse battute.
 - Passate le rapide le due porte si richiudono a chiave; finché la zona non è caricata, dietro c'è un fondo nero e solido (prima, dalla porta di T
   rimasta aperta, si vedeva fuori dalla nave).
 
+## Collaudo di post-camera (25 dicembre, `docs/griglia/cand_080/rapide.jpg` sul loro ramo)
+
+| Trovato | Adesso |
+|---|---|
+| gommone rosso sospeso sopra i fenicotteri | arenato: cerca il posto più piano fuori dalla strada e ci si posa; il test ne misura l'appoggio in 24 punti |
+| le due mani di lei una dentro l'altra alla fibbia | ai due lati, coi polsi in fuori e le dita che si vengono incontro |
+| triangolo di cielo sopra la terrazza | il soffitto copre anche la galleria del nastro |
+| terrazza e imbarco illeggibili | una lampadina calda sopra l'uscita, una torcia all'imbarco |
+| scheggia nera a 30 s, mano destra sospesa a 12 s | era la fibbia, un foglietto piatto a un palmo dagli occhi: è piena e finisce in grembo; la mano è scesa di 3 cm sul bordo |
+| paletti dei bracieri staccati di 1-2 cm | piantati per quattro centimetri |
+| agnellino viola, piedi | materiale sbiadito; i piedi poggiano (`agn_v`) |
+
 ## Non fatto o non verificato
 
 - Mai girata su una scheda vera, né vista in movimento: solo scatti fermi col renderer software e test senza schermo.
@@ -85,4 +97,3 @@ uno scivolo. Stessa durata, stesse mani, stesse battute.
 - La testa aperta nell'ombra dell'agnellino non si distingue: si vede un'ombra lunga, sua, che arriva verso chi guarda.
 - L'orma: la mano è in posa col comando delle braccia (palmo sulla pietra, dita intere), non con la clip `ripassa_orma`.
 - Lei nel vulcano ha ancora le mani giunte: la posa nuova di jilly-corpo non era arrivata.
-- Manca il collaudo di una squadra che non ha costruito la zona.

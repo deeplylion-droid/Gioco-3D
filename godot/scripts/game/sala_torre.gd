@@ -408,8 +408,6 @@ func _aggiungi_inseguimento() -> void:
 				discesa_finita.emit())
 
 
-## Mette nella sala il GLB [param i] (0 struttura, 1 scivoli, 2 prop): da [member modelli] (caricati
-## col thread insieme alla scena) o, se la sala è creata da codice, da DIR.
 ## Pezzi dei modelli che non si mettono più. La balena sgonfia sul fondo: coi tubi degli scarichi davanti restava una forma chiara stesa
 ## a terra che al buio sembrava un corpo piccolo (regola di contenuto, 25 dicembre). Nel GLB c'è ancora: per riaverla si toglie da qui.
 const TOLTI: Array[StringName] = [&"prop_balena_gonfiabile_sgonfia_1"]
@@ -423,6 +421,8 @@ func _togli_pezzi(glb: Node) -> void:
 			n.free()
 
 
+## Mette nella sala il GLB [param i] (0 struttura, 1 scivoli, 2 prop): da [member modelli] (caricati
+## col thread insieme alla scena) o, se la sala è creata da codice, da DIR.
 func _modello(i: int) -> void:
 	var nome: String = ["torre_struttura", "torre_scivoli", "torre_prop"][i]
 	var nodo: String = nome.capitalize().replace(" ", "")

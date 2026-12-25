@@ -241,6 +241,7 @@ func modello(nome: String, pos: Vector3, yaw := 0.0, alto := 0.0, k := Vector3.O
 	n.scale = k * s
 	n.position = pos
 	n.rotation_degrees.y = yaw
+	n.set_meta(&"modello", nome)
 	return n
 
 
@@ -260,7 +261,7 @@ func _torce() -> void:
 	mat.shader = load(S + "seta.gdshader")
 	var v := PackedVector4Array()
 	# a nord della pozza A, attorno a B, sulla spiaggia, nella gola (labs/visione/rapide/rapide_lav/torce.py)
-	for q in [[15.6, -6.0], [18.4, -6.1], [23.6, -5.9], [32.9, -3.4], [36.6, 0.2], [38.9, 1.2], [41.6, 13.4], [37.4, 14.6], [30.6, 22.4], [24.0, 24.6], [13.4, 4.9]]:
+	for q in [[15.6, -6.0], [18.4, -6.1], [23.6, -5.9], [32.9, -3.4], [36.6, 0.2], [38.9, 1.2], [41.6, 13.4], [37.4, 14.6], [30.6, 22.4], [24.0, 24.6], [13.4, 4.9], [20.7, 24.9]]:
 		var y := a_terra(q[0], q[1])
 		# (piantata nell'acqua: la fiamma sta sempre a un metro e mezzo dal pelo)
 		var pelo := PiantaRapide.pelo_laguna(Vector3(q[0], 0, q[1]))
@@ -268,8 +269,9 @@ func _torce() -> void:
 		var c := CylinderMesh.new()
 		c.top_radius = 0.035
 		c.bottom_radius = 0.045
-		c.height = h + 0.02
-		_mesh(c, _legno, Vector3(q[0], y + h * 0.5 - 0.01, q[1])).name = "Paletto"
+		# (piantato per quattro centimetri: su una roccia in pendenza il piede, da una parte, restava staccato)
+		c.height = h + 0.04
+		_mesh(c, _legno, Vector3(q[0], y + h * 0.5 - 0.02, q[1])).name = "Paletto"
 		var t := CylinderMesh.new()
 		t.top_radius = 0.13
 		t.bottom_radius = 0.06
@@ -295,7 +297,9 @@ func _torce() -> void:
 			o.set_meta(&"risveglio_ignora", true)
 			add_child(o)
 			_luci_torce.append(o)
-		v.append(Vector4(q[0], y + h + 0.40, q[1], 1.0))
+		# (nel riflesso dell'acqua ce ne stanno dodici, contando quella vuota: l'ultima, all'imbarco, non si specchia in niente)
+		if v.size() < 11:
+			v.append(Vector4(q[0], y + h + 0.40, q[1], 1.0))
 	v.append(Vector4.ZERO)
 	_v_torce = v
 	# l'ingresso: il riverbero del tramonto dietro la curva, basso e radente. È la luce d'oro che si vedeva sotto la porta
@@ -338,11 +342,71 @@ func _giungla() -> void:
 			modello("liane", h["position"] - global_position + Vector3.UP * 0.25 - verso * 0.05, q[0] * 40.0, q[3])
 			await zona.respiro()
 	# le barche in secca
-	gommone(Vector3(14.3, -1.02, -3.9), Color(0.88, 0.62, 0.10), Vector3(-0.10, 1.4, 0.20))
-	gommone(Vector3(40.4, -0.35, 14.9), Color(0.75, 0.16, 0.08), Vector3(0.12, 0.2, 0.55))
+	gommone(Vector3(14.3, -0.95 - GommoneRapide.PESCA, -3.9), Color(0.88, 0.62, 0.10), Vector3(0.02, 1.4, 0.03))
+	await _in_secca(Vector2(40.4, 14.9), Color(0.75, 0.16, 0.08))
 
 
 ## Un gommone delle rapide a sei posti (quello del tunnel, qui da solo). Origine sotto il fondo.
+## Un gommone arenato: cerca lì attorno il posto più piano fuori dalla strada e ce lo posa, inclinato come la roccia che ha sotto.
+func _in_secca(dove: Vector2, colore: Color) -> void:
+	var strada := PackedVector3Array()
+	for n: String in ["ALTA", "BASSA", "GOLA"]:
+		strada.append_array(PiantaRapide.strada(n))
+	var meglio := INF
+	var piano := Plane()
+	var centro := Vector3.ZERO
+	for i in 25:
+		await zona.respiro()
+		for j in 25:
+			var c := dove + Vector2(i - 12, j - 12) * 0.35
+			if PiantaRapide.pol(0.0, 0.0, 0.0).distance_to(Vector3(c.x, 0, c.y)) > 19.6:
+				continue
+			var libero := true
+			for q in strada:
+				libero = libero and Vector2(q.x - c.x, q.z - c.y).length() > 2.0
+			for t in torce:
+				libero = libero and Vector2(t.x - c.x, t.z - c.y).length() > 1.65
+			for f in get_children():
+				if f is Node3D and f.has_meta(&"modello") and Vector2(f.position.x - c.x, f.position.z - c.y).length() < 2.1:
+					libero = false
+			if not libero:
+				continue
+			# dodici punti sotto il tubolare: il piano che li segue, e quanto se ne scostano
+			var p := PackedVector3Array()
+			var m := Vector3.ZERO
+			for k in 12:
+				var x := c.x + cos(TAU * k / 12.0) * 1.15
+				var z := c.y + sin(TAU * k / 12.0) * 1.15
+				p.append(Vector3(x, a_terra(x, z, 3.0), z))
+				m += p[k] / 12.0
+			if not libero:
+				continue
+			var sx := 0.0
+			var sz := 0.0
+			for q in p:
+				sx += (q.y - m.y) * (q.x - m.x)
+				sz += (q.y - m.y) * (q.z - m.z)
+			var n := Vector3(-sx / (6.0 * 1.15 * 1.15), 1.0, -sz / (6.0 * 1.15 * 1.15)).normalized()
+			var alto := 0.0
+			for q in p:
+				alto = maxf(alto, absf((q - m).dot(n)))
+			# (tutto sulla roccia: mai a cavallo di una pozza)
+			if alto > 0.06 or n.y < 0.90:
+				continue
+			var voto := alto * 3.0 + 0.15 * (1.0 - n.y) + 0.004 * c.distance_to(dove)
+			if voto < meglio:
+				meglio = voto
+				piano = Plane(n, m)
+				centro = m
+	if meglio == INF:
+		push_warning("rapide: nessun posto piano per il gommone arenato")
+		return
+	var g := gommone(centro - piano.normal * 0.012, colore)
+	g.name = "GommoneArenato"
+	g.basis = Basis(Quaternion(Vector3.UP, piano.normal)) * Basis(Vector3.UP, 0.7)
+	g.set_meta(&"scarto", meglio)
+
+
 func gommone(pos: Vector3, colore: Color, giro := Vector3.ZERO) -> Node3D:
 	var n := Node3D.new()
 	n.position = pos
@@ -391,8 +455,9 @@ func _soffitto() -> void:
 	nero.albedo_color = Color(0.003, 0.0035, 0.005)
 	nero.cull_mode = BaseMaterial3D.CULL_DISABLED
 	var b := BoxMesh.new()
-	b.size = Vector3(46.0, 0.2, 42.0)
-	_mesh(b, nero, Vector3(22.5, 9.45, 12.5), false).name = "Soffitto"
+	# (copre anche la galleria del nastro e la terrazza, fino al muro di fuori)
+	b.size = Vector3(46.0, 0.2, 46.0)
+	_mesh(b, nero, Vector3(22.5, 9.45, 10.5), false).name = "Soffitto"
 	var trave := nero.duplicate() as StandardMaterial3D
 	trave.albedo_color = Color(0.010, 0.0075, 0.006)
 	var q := BoxMesh.new()

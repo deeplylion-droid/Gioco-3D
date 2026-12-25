@@ -19,6 +19,9 @@ Fogli: `docs/visione/scatti/apertura/080_tappa_a.jpg`, `080_tappa_b.jpg`, `080_s
 ## Tempi (misurati da `test_primo_minuto`)
 Dalla foto nera ai comandi 23,3 s (tetto 35). Il tratto più lungo in cui niente si muove o suona: 1,1 s (tetto 4).
 
+## Peso
+I due spot pesano 13,6 MB in tutto (erano 57): 960×540 senza rumore, perché grana, righe e tracking li mette già `shaders/spot/vhs.gdshader`.
+
 ## Come si torna indietro
 `TelevisoreTrascinato.acceso = false` · `ScarpeInFila.scalzo = false` · `PrologoFoto.acceso = false` · `RipresaRisveglio.accesa = false` ·
 `Traversata.traversata = 1` (solo il mare) o `0` · lo spot di prima è `assets_src/spot/spot_060.ogv`, da ricopiare su `assets/spot/spot.ogv`.
@@ -27,6 +30,7 @@ Dalla foto nera ai comandi 23,3 s (tetto 35). Il tratto più lungo in cui niente
 - `addons/audio/audio.gd`: `scalzo`, e il passo che cambia suono.
 - `scripts/spot/lettore_spot.gd`: quale dei due video; `scripts/spot/festa_spot.gd`; `assets/spot/spot.ogv` rimontato (`tools/spot/semi_spot.py`).
 - `scripts/interni/risveglio_squalo.gd`: contorno e orme.
+- `scripts/ui/disegni_comandi.gd`: il disegno di «Infilati le scarpe» (`assets_src/apertura/disegna_scarpe.py`).
 
 ## Prove
 Zona: `test_interni`, `test_primo_ingresso`, `test_squalo_viola`, `test_mani`. Squadra (`tests/squadre/apertura/`): copione, traversata, soglia,
@@ -34,9 +38,10 @@ primo minuto, seconda volta, scarpe. Posizionamento degli interni senza casi nuo
 Lo squalo non tocca mai il televisore: il posto è scelto sullo spazio che la sua pelle spazza in tutta la scena.
 
 ## Che cosa manca, e che cosa non è verificato
+- Conti degli interni sopra il tetto: 411 disegni (405) e 33 shader (30). Miei sono sei disegni (televisore, vetro, cavo con la presa, stampo, due
+  di scarpe) più i due delle orme: serve un tetto di 412 e 34, da decidere col coordinatore e con interni.
 - Mai misurata su una scheda vera: tutti gli scatti sono di llvmpipe, e quelli della sala vengono dalla sala ridotta.
 - Gli scatti della traversata nel preset alto sono di prima dell'unione con ottanta; quelli del basso di dopo.
-- `spot_b.ogv` aggiunge 19 MB: supera la borsa di menu e apertura, da decidere col coordinatore.
 - I sei cuscini e il videoregistratore nella tana, del documento, non ci sono.
 - Foglio B, ultima riga: coi sei presenti le impronte si vedono già solo perché le mette il banco; nel gioco compaiono a traversata finita.
 - Lo spot non è rigirato: le figure sono montate sopra il video approvato.
