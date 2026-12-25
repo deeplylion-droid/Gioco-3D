@@ -72,12 +72,25 @@
 
 ## Per la 0.8.0: cosa manca
 - **Riepilogo:** le foto devono essere tre (ieri, stanotte dalla torre, una ancora nera); oggi ci sono i due ritratti.
-- **Album:** la foto nera di racconto (`FotoNera`) in cima al mazzo, e «17 su 16» con la foto dal palco.
 - **Camera stagna:** pronta e provata, ma non è in nessuna zona. Tre traguardi (`ninna_nanna`, `palmo`, `in_posa`) aspettano le zone.
 - **Opzioni:** i modi del regista, «buio», ascolto, mono, colpi attenuati, contorni, pulci, riconoscimenti.
-- **Tasti:** coi joypad PlayStation i segni sono ancora quelli Xbox. `skip` (salta la scena) non si cambia.
+- **Tasti:** `skip` (salta la scena) non si cambia.
 - **Non provato:** `test_joypad_giro` sulla sala intera dopo le ultime modifiche, scatti a 1080p e nel preset basso, costo su una scheda
   vera, pacchetto esportato. Le lune sono state guardate in infermeria e al fiume, non nelle altre zone; al fiume finivano anche sulle casse
   a listelli: ora si scartano, ma non è stato riscattato.
 - **Peso:** le immagini e i modelli nuovi stimati sui 3-4 MB nel pacchetto, contro 1 previsto. Da misurare sull'esportazione.
 - I testi nuovi stanno ancora in `lingue/testi.csv`, da spostare in `lingue/interfaccia.csv`.
+
+## H. 0.8.0, primo giro
+- **La foto nera.** Raccogliendo una Polaroid, per 0,6 s c'è lei sopra il mazzo (0,9 se è cresciuta), poi scivola via. Nell'album è a sinistra
+  delle due file, fuori dal conto; quando è cresciuta da quando l'hai guardata sta un po' storta, e guardata torna dritta. Nessuno lo spiega.
+- **Le stampe in più** (`FotoSpeciali`): `await FotoSpeciali.dal_palco(giocatore, camera_transform)` per la foto dal palco (l'album dice «17 su
+  16»), `FotoSpeciali.tieni(&"scivoli", carta)` per la foto ricordo, già chiamata da `FotoRicordo`. **La foto dal palco aspetta la zona dello show.**
+- **Joypad:** `Tasti.marca()` riconosce PlayStation e Nintendo dal nome; le quattro forme le disegna `SegnoJoypad`. Chi usa `Tasti`,
+  `TastoDisegnato` o `StileMenu.tasto` non deve fare niente.
+- **Disegni nuovi:** fischietto, fiocco, tira_carta, passa_mano, maniglia (tasto giù).
+- **Il caricamento di una partita nuova** (`Discesa`, `shaders/ui/discesa.gdshader`): si affonda lungo la nave, e in fondo c'è il video di Jilly
+  dietro un vetro. La profondità è l'avanzamento vero; la prima volta di ogni sessione almeno 6 s più 1,4
+  davanti a lei; dopo, o premendo un tasto passato il primo secondo, circa 2,5. I pesi (`profondita`): sala 0,3, creare gli shader 0,1, disegnarli
+  0,6. Prova col caricamento vero: `tests/prova_caricamento_vero.gd`. Indietro:
+  `Caricamento.senza_discesa = true` (il video a tutto schermo, com'era). «Continua» resta la foto che si sviluppa.

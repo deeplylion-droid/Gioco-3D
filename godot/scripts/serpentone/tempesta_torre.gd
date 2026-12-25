@@ -24,6 +24,10 @@ const CEDONO := [-5.4, -11.4, -17.2]
 const STRISCE := 2600
 ## I vetri già rotti (colonna, fila sulla falda): da lì entra l'acqua, sopra il vuoto.
 const ROTTI := [[3, 4], [4, 4], [4, 5], [3, 3], [1, 6], [6, 2]]
+## Il ferro, i vetri, la pioggia e il rumore: SalaTorre.risorse() li chiede al thread prima dei passi.
+const RISORSE := ["res://assets/ambiente/inseguimento/inseguimento_struttura_metallo_grigio_col.jpg",
+	"res://shaders/serpentone/vetro_lanterna.gdshader", "res://shaders/serpentone/pioggia_vuoto.gdshader",
+	"res://assets/ambiente/serpentone/rumore.jpg", "res://shaders/serpentone/scarico.gdshader"]
 
 var torre: Node3D
 var pioggia: MeshInstance3D
@@ -47,10 +51,12 @@ func passi() -> Array:
 ## Il soffitto di torre_A è una superficie sola: non si disegna e non fa ombra (la collisione resta).
 func _togli_soffitto() -> void:
 	name = "TempestaTorre"
-	var niente := ShaderMaterial.new()
-	var sh := Shader.new()
-	sh.code = "shader_type spatial;\nrender_mode unshaded;\nvoid fragment() { discard; }\n"
-	niente.shader = sh
+	# (uno shader che la torre ha già, il ritaglio della gabbia delle lampade: con l'alfa a zero si scarta tutto, ombra compresa)
+	var niente := SalaTorre._materiale_gabbia().duplicate() as StandardMaterial3D
+	niente.albedo_color.a = 0.0
+	# (lo tiene la torre, che muore dopo i suoi muri: su di loro c'è anche il velo dei muri che piangono, e liberando un nodo col velo
+	# il motore ripassa i suoi materiali quando questo, solo loro, è già morto: «Parameter "material" is null»)
+	torre.set_meta(&"soffitto_niente", niente)
 	var a := torre.find_child("torre_A", true, false) as MeshInstance3D
 	if a == null:
 		push_warning("TempestaTorre: torre_A non c'è")
@@ -83,7 +89,7 @@ func _p(u: float, w: float) -> Vector3:
 func _ferri() -> void:
 	var ferro := StandardMaterial3D.new()
 	ferro.albedo_color = Color(0.085, 0.08, 0.075)
-	ferro.albedo_texture = load("res://assets/ambiente/inseguimento/inseguimento_struttura_metallo_grigio_col.jpg")
+	ferro.albedo_texture = load(RISORSE[0])
 	ferro.metallic = 0.5
 	ferro.roughness = 0.6
 	ferro.uv1_triplanar = true
@@ -121,8 +127,8 @@ func _ferri() -> void:
 
 func _vetri() -> void:
 	_m_vetro = ShaderMaterial.new()
-	_m_vetro.shader = load("res://shaders/serpentone/vetro_lanterna.gdshader")
-	_m_vetro.set_shader_parameter(&"rumore", load(Serpentone.DIR + "rumore.jpg"))
+	_m_vetro.shader = load(RISORSE[1])
+	_m_vetro.set_shader_parameter(&"rumore", load(RISORSE[3]))
 	var st := SurfaceTool.new()
 	st.begin(Mesh.PRIMITIVE_TRIANGLES)
 	var rng := RandomNumberGenerator.new()
@@ -210,7 +216,7 @@ func _pioggia_crea() -> void:
 	var am := ArrayMesh.new()
 	am.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arr)
 	_m_pioggia = ShaderMaterial.new()
-	_m_pioggia.shader = load("res://shaders/serpentone/pioggia_vuoto.gdshader")
+	_m_pioggia.shader = load(RISORSE[2])
 	_m_pioggia.set_shader_parameter(&"alto", ALTO_PIOGGIA)
 	_m_pioggia.set_shader_parameter(&"basso", BASSO_PIOGGIA)
 	am.custom_aabb = AABB(Vector3(X.x, BASSO_PIOGGIA, Z.x), Vector3(X.y - X.x, ALTO_PIOGGIA - BASSO_PIOGGIA, Z.y - Z.x))
@@ -312,8 +318,8 @@ func cedi(q: Vector3) -> void:
 	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	add_child(mi)
 	mi.position = Vector3(dove.x, Y0 - 0.2, dove.y)
-	_cadono.append({"nodo": mi, "v": Vector3.ZERO, "giro": Vector3(1.7, 0.6, 2.3), "fino": -19.6, "suono": &"cancello_fine", "tono": 2.3, "db": -2.0})
-	Audio.suona(&"cancello_fine", torre.global_transform * mi.position, 2.0, 2.0)
+	_cadono.append({"nodo": mi, "v": Vector3.ZERO, "giro": Vector3(1.7, 0.6, 2.3), "fino": -19.6, "suono": &"vetro_cede", "tono": 1.0, "db": 2.0})
+	Audio.suona(&"vetro_crepa", torre.global_transform * mi.position, 4.0)
 	if _tempesta:
 		# il lampo lo accende mentre passa
 		var t := sqrt(2.0 * maxf(Y0 - q.y - 2.0, 0.5) / 9.8)

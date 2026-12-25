@@ -14,6 +14,7 @@ const STRATO := 1 << 11
 const LATO := Vector2i(320, 240)
 const AL_SECONDO := 8.0
 const DURATA := 9.0
+const ESPOSIZIONE := 3.2
 
 var monitor: MonitorCrt
 var risveglio: Node
@@ -61,12 +62,23 @@ func _trova_il_muro() -> bool:
 	var fuori := (guarda - tubo.global_position) * Vector3(1, 0, 1)
 	var spazio := get_world_3d().direct_space_state
 	var da := guarda + Vector3.UP * 2.05
-	for giro in [0.35, -0.35, 0.6, -0.6, 0.0, 0.85, -0.85]:
-		var q := PhysicsRayQueryParameters3D.create(da, da + fuori.normalized().rotated(Vector3.UP, giro) * 7.0 + Vector3.UP * 0.5, Layers.WORLD)
-		var u := spazio.intersect_ray(q)
-		if not u.is_empty() and absf((u.normal as Vector3).y) < 0.1 and (u.position as Vector3).distance_to(da) > 2.0:
+	# (le tre insegne delle pompe non hanno collisione: il foglio non ci deve finire dentro, né loro davanti alla ripresa)
+	var insegne: Array[AABB] = []
+	var cuore := monitor.get_node_or_null(^"../../../CuorePompe")     # (Tecnici/Logica/SalaPompe/Monitor)
+	if cuore:
+		for n in cuore.find_children("INSEGNA*", "MeshInstance3D", true, false):
+			insegne.append(Vista.ingombro(n as Node3D))
+	for su: float in [1.35, 1.9, 0.9]:
+		for giro in [0.35, -0.35, 0.6, -0.6, 0.0, 0.85, -0.85]:
+			var q := PhysicsRayQueryParameters3D.create(da, da + fuori.normalized().rotated(Vector3.UP, giro) * 7.0 + Vector3.UP * su, Layers.WORLD)
+			var u := spazio.intersect_ray(q)
+			if u.is_empty() or absf((u.normal as Vector3).y) >= 0.1 or (u.position as Vector3).distance_to(da) <= 2.0:
+				continue
+			var qui: Vector3 = u.position
+			if insegne.any(func(b: AABB): return b.grow(0.3).has_point(qui) or b.intersects_segment(qui, guarda + Vector3.UP * 0.9) != null):
+				continue
 			_normale = u.normal
-			angolo = u.position + _normale * 0.012
+			angolo = qui + _normale * 0.003
 			return true
 	return false
 
@@ -83,7 +95,11 @@ func _monta() -> void:
 	_vista.world_3d = get_viewport().world_3d
 	add_child(_vista)
 	_cam = Camera3D.new()
-	_cam.fov = 66.0
+	# (stretta su chi guarda: lo schermo è piccolo, e la figura deve leggersi da due metri. E più esposta: una telecamera vede al buio)
+	_cam.fov = 36.0
+	var luce := CameraAttributesPractical.new()
+	luce.exposure_multiplier = ESPOSIZIONE
+	_cam.attributes = luce
 	_cam.far = 14.0
 	# (non vede le mani del viewmodel, strato 2)
 	_cam.cull_mask = (0xfffff & ~2) | STRATO
@@ -107,13 +123,17 @@ func _monta() -> void:
 func _telecamera_di_carta() -> MeshInstance3D:
 	var m := MeshInstance3D.new()
 	var q := QuadMesh.new()
-	q.size = Vector2(0.34, 0.25)
+	q.size = Vector2(0.44, 0.32)
 	m.mesh = q
 	var mat := StandardMaterial3D.new()
 	mat.albedo_texture = load(CARTA)
 	mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA_SCISSOR
 	mat.cull_mode = BaseMaterial3D.CULL_DISABLED
 	mat.roughness = 0.95
+	# (un filo di luce propria, come gli altri pastelli al buio: nell'angolo non c'è una lampada)
+	mat.emission_enabled = true
+	mat.emission_texture = mat.albedo_texture
+	mat.emission_energy_multiplier = 0.22
 	m.material_override = mat
 	add_child(m)
 	m.global_transform = Transform3D(Basis.looking_at(-_normale, Vector3.UP), angolo)

@@ -106,8 +106,9 @@ static func _orma(padre: Node3D, punto: Vector3, verso: Vector3, lunga: float, p
 	d.size = Vector3(lunga * 0.5, 0.06, lunga)
 	d.texture_albedo = load(nome + ".png")
 	d.texture_orm = load(nome + "_orm.png")
+	d.texture_normal = load(nome + "_nrm.png")     # (il pelo gonfio dell'acqua: al buio si legge da lì)
 	d.modulate = Color(0.10, 0.12, 0.14, forza)
-	d.albedo_mix = 0.55
+	d.albedo_mix = 0.75
 	d.upper_fade = 0.1
 	d.lower_fade = 0.1
 	d.distance_fade_enabled = true
@@ -118,6 +119,11 @@ static func _orma(padre: Node3D, punto: Vector3, verso: Vector3, lunga: float, p
 	d.transform = Transform3D(gira * Basis(-verso.cross(Vector3.DOWN), Vector3.UP, -verso), punto)
 	padre.add_child(d, true)
 	return d
+
+
+## Il metro delle altezze (torre): un cartone di 0,62 x 1,50 m, origine al centro sul muro. Il centro va a 1,15 m da terra, o le tacche mentono.
+static func metro() -> MeshInstance3D:
+	return quadro(load(CARTELLA + "metro_torre.png"), Vector2(0.62, 1.50), Rect2(0, 0, 1, 1), "MetroDelleAltezze")
 
 
 ## Un rettangolo opaco a ritaglio con un pezzo di texture, rivolto verso +Z e staccato 2 mm dal suo sostegno.

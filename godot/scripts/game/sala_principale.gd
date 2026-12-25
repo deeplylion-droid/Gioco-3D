@@ -128,12 +128,18 @@ func _nebbia_viola() -> void:
 func _ready() -> void:
 	# le cose delle altre squadre, a zona pronta (innesti/LEGGIMI.md)
 	Innesti.monta_dopo(self, &"sala")
+	# (un pezzo per fotogramma quando si entra dalla schermata di caricamento, se no tutti adesso: CodaSala)
+	for pezzo: Callable in [_alleggerisci, _setup_hall, _nebbia_viola, SogliaApertura.monta.bind(self), _collega, _setup_tecnici, _parti, _setup_torre]:
+		CodaSala.fai(self, pezzo)
+
+
+func _alleggerisci() -> void:
 	# Prima del primo frame: meno varianti di shader, a parità di aspetto (UnificaMateriali).
 	DietaSala.applica(get_node_or_null(^"Sala"))
 	UnificaMateriali.unifica(self)
-	_setup_hall()
-	_nebbia_viola()
-	SogliaApertura.monta(self)      # la prima volta nella sala: il mare copre la cupola (scripts/apertura)
+
+
+func _collega() -> void:
 	if lamp_trigger:
 		lamp_trigger.body_entered.connect(_on_lamp_trigger)
 		# Ripartendo da un checkpoint già oltre il lampione la lampada è accesa: il trigger è
@@ -153,7 +159,9 @@ func _ready() -> void:
 	if fine_demo_trigger:
 		fine_demo_trigger.body_entered.connect(_on_fine_demo)
 	_faccia_bagnabile.call_deferred()
-	_setup_tecnici()
+
+
+func _parti() -> void:
 	if show_controls_hint:
 		_show_hint.call_deferred()
 	var p := GameState.player
@@ -170,7 +178,6 @@ func _ready() -> void:
 	var interni := get_node_or_null(^"Interni")
 	if p and interni and interni.has_method(&"fai_risveglio") and not GameState.is_restoring():
 		interni.call(&"fai_risveglio", p)
-	_setup_torre()
 
 
 ## La struttura di gioco dell'area bimbi: lo scivolo giallo e i tre tetti a piramide non hanno
@@ -185,17 +192,20 @@ func _collisione_struttura_gioco() -> void:
 			break
 	if mi == null or mi.mesh == null or mi.has_node(^"CollisioneForma"):
 		return
+	# (la forma semplificata e tenuta da FormeTenute; doppia: bordi e testate sottili, niente da attraversare da dietro. A pezzi, un
+	# corpo per pezzo: intera, la fisica la ordinava in 0,35 s, tutti nello stesso fotogramma)
+	var pezzi := FormeTenute.pezzi(FormeTenute.leggera("sala_struttura_gioco", mi.mesh, true))
+	for i in pezzi.size():
+		CodaSala.fai(mi, _pezzo_struttura.bind(mi, pezzi[i], i))
+
+
+func _pezzo_struttura(mi: MeshInstance3D, pezzo: Shape3D, i: int) -> void:
 	var corpo := StaticBody3D.new()
-	corpo.name = "CollisioneForma"
+	corpo.name = "CollisioneForma" if i == 0 else "CollisioneForma_%d" % i
 	corpo.collision_layer = Layers.WORLD
 	corpo.collision_mask = 0
 	var forma := CollisionShape3D.new()
-	# (tenuta fra una ripartenza e l'altra: FormeTenute)
-	var trimesh := FormeTenute.trimesh(mi.mesh)
-	# bordi e testate sottili: niente da attraversare da dietro (solo la prima volta: rimesso, Jolt rifà la forma)
-	if not trimesh.backface_collision:
-		trimesh.backface_collision = true
-	forma.shape = trimesh
+	forma.shape = pezzo
 	corpo.add_child(forma)
 	mi.add_child(corpo)
 
@@ -1104,6 +1114,9 @@ var _tunnel_rimandato := 0
 
 ## Il thread ha finito: il tunnel entra nel livello (fermo, senza lei in giro) e si costruisce a pezzi.
 func _aggiorna_sottomarino() -> void:
+	# (uscendo dal gioco i caricamenti si fermano: qui i materiali campione si leggevano lo stesso, sul thread principale)
+	if Game.uscendo:
+		return
 	var stato := Game.stato_thread(sala_sottomarino_scena)
 	if stato == ResourceLoader.THREAD_LOAD_IN_PROGRESS:
 		return

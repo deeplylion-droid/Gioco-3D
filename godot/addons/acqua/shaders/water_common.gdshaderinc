@@ -17,8 +17,23 @@ global uniform int water_quality;
 global uniform sampler2D water_glow_tex;
 global uniform int water_glow_count;
 
+// La mappa delle acque intorno a chi guarda (WaterManager._aggiorna_mappa): una striscia di fogli, 128 x 128 m, un quadretto
+// ogni mezzo metro. Foglio 0 l'acqua più vicina (per le vene sui muri), dall'1 in poi quelle che coprono il punto. Il numero
+// nella tabella più uno; 0 = nessuna.
+global uniform sampler2D water_mappa_tex : filter_nearest, repeat_disable;
+global uniform vec4 water_mappa_box;   // angolo (x, z), lato (m), quanti fogli di acque sono in uso (0 = mappa non pronta)
+
+// L'acqua scritta sul `foglio` nel punto xz: il suo numero nella tabella, -1 se non c'è.
+int water_mappa(vec2 xz, int foglio) {
+	vec2 q = (xz - water_mappa_box.xy) / max(water_mappa_box.z, 1.0);
+	int lato = textureSize(water_mappa_tex, 0).y;
+	bool dentro = water_mappa_box.w > 0.5 && all(greaterThanEqual(q, vec2(0.0))) && all(lessThan(q, vec2(1.0)));
+	return dentro ? int(texelFetch(water_mappa_tex, ivec2(q * float(lato)) + ivec2(foglio * lato, 0), 0).r * 255.0 + 0.5) - 1 : -1;
+}
+
 const float WATER_IOR = 1.333;
-const int WATER_MAX_BODIES = 12;
+// Quante masse può tenere la tabella (WaterManager.MAX_BODIES). Nessuno ci gira sopra: la mappa dice quali guardare.
+const int WATER_MAX_BODIES = 48;
 // Le caselle di ogni massa nella tabella: come WaterManager.TEXELS_PER_BODY. Chi la legge usa questa, mai il numero.
 const int WATER_CASELLE = 5;
 
@@ -50,8 +65,9 @@ WaterBody water_body_at(vec3 wp, float margin) {
 	b.bottom = -1e6;
 	// (niente continue, break o return nel ciclo: nel Vulkan software non ne uscivano piu', e la sala restava su un
 	// fotogramma infinito. Vale la prima massa trovata, come prima)
-	for (int i = 0; i < WATER_MAX_BODIES; i++) {
-		if (i < water_body_count && !b.found) {
+	for (int k = 0; k < 4; k++) {
+		int i = (float(k) < water_mappa_box.w && !b.found) ? water_mappa(wp.xz, k + 1) : -1;
+		if (i >= 0 && i < water_body_count) {
 			vec4 r = texelFetch(water_bodies_tex, ivec2(i * WATER_CASELLE, 0), 0);
 			if (wp.x >= r.x - margin && wp.x <= r.z + margin && wp.z >= r.y - margin && wp.z <= r.w + margin) {
 				vec4 d = texelFetch(water_bodies_tex, ivec2(i * WATER_CASELLE + 3, 0), 0);

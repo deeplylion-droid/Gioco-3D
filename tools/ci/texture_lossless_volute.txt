@@ -87,8 +87,6 @@ res://assets/ui/traguardi.webp | adesivi dei traguardi, interfaccia a schermo
 res://assets/ui/polaroid/nastri.png | nastri dell'album delle Polaroid, interfaccia a schermo
 res://assets/ui/polaroid/retri.jpg | retri scritti delle Polaroid, da leggere a schermo
 res://assets/ui/foto/carta.png | carta della foto che si sviluppa, interfaccia a schermo
-res://assets/menu/vetro/crepa.png | crepa del vetro del titolo, disegno a tutto schermo
-res://assets/menu/vetro/faccina.png | faccina sul vetro appannato del titolo, disegno a tutto schermo
-res://assets/apertura/reti_di_luce_fili.jpg | fili di luce proiettati, sfumatura: compressa fa le bande
-res://assets/apertura/reti_di_luce.jpg | disegno di luce proiettato, sfumatura: compressa fa le bande
-res://addons/grafica/lente/sporco_lente.png | sporco della lente, sfumature a tutto schermo
+res://assets/racconto/foto/soglie.png | soglie dello sviluppo della foto nera: compresse, la luna viene a quadretti
+res://assets/rapide/alture.png | altezze della roccia lette dallo shader dell'acqua (raggio del riflesso): compressa, i bordi degli scogli riflessi vengono a gradini
+res://assets/models/medusa/medusa_crepe.png | quattro campi di dati (distanza dalla crepa, crescita, larghezza, ragnatela): compressa a blocchi il bordo delle crepe sul viso di lei è a quadretti a un metro; si carica col suo modello

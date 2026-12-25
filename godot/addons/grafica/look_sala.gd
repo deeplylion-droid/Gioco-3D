@@ -104,21 +104,36 @@ func _ready() -> void:
 	else:
 		_sala = get_node(percorso_sala) as Node3D
 		# Dopo il _ready della scena della sala (che regola anche lei alcune luci).
-		_prepara.call_deferred()
+		CodaSala.dopo(self, _prepara)
 
 
 func _prepara() -> void:
+	# (un pezzo per fotogramma quando si entra dalla schermata di caricamento, se no tutti adesso: CodaSala)
+	for pezzo: Callable in [_prepara_luci, _prepara_gi, _prepara_effetti, _prepara_regia]:
+		CodaSala.fai(self, pezzo)
+
+
+func _prepara_luci() -> void:
 	_imposta_ambiente()
 	add_child(ZonaLuce.nuova(&"sala", AABB(sala_centro - sala_dimensioni * 0.5, sala_dimensioni)))
 	_regola_luci(_sala)
 	_prepara_ritratto()
+
+
+func _prepara_gi() -> void:
 	if crea_gi:
 		_crea_voxel_gi()
 	if crea_sonde:
 		_crea_sonde()
+
+
+func _prepara_effetti() -> void:
 	if crea_effetti:
 		_crea_effetti()
-	if crea_controluce:
+
+
+func _prepara_regia() -> void:
+	if crea_controluce and not RegiaLuce.attiva:   # (della statua di prima: su di lei c'è ControluceLei)
 		_crea_controluce()
 	if crea_area_bimbi:
 		_crea_area_bimbi()
@@ -195,12 +210,13 @@ func _crea_area_bimbi() -> void:
 				lamp.material_override = materiali[colore]
 			radice.add_child(lamp)
 			lamp.global_position = p + Vector3.DOWN * 0.06
-			# Una luce vera ogni tre lampadine accese (le altre sono solo emissive).
-			if not rotta and n % 3 == 1:
+			# Una luce vera ogni sei lampadine accese (tre fino alla 0.7.0; le altre sono solo emissive).
+			if not rotta and n % (6 if RegiaLuce.attiva else 3) == 1:
 				var o := OmniLight3D.new()
 				o.light_color = colore
 				o.light_energy = energia_festone
-				o.omni_range = 3.2
+				o.omni_range = 4.0 if RegiaLuce.attiva else 3.2
+				RegiaLuce.ruolo(o, &"accento")
 				o.omni_attenuation = 1.4
 				o.light_volumetric_fog_energy = 1.2
 				o.light_specular = 0.6
@@ -614,7 +630,7 @@ func cuoci_gi() -> void:
 	var spente := LookInterni.spegni_emissioni(_sala)
 	gi.bake(_sala)
 	DirAccess.make_dir_recursive_absolute(dati_gi.get_base_dir())
-	print("GI sala -> ", dati_gi, " ", ResourceSaver.save(gi.data, dati_gi))
+	print("GI sala -> ", dati_gi, " ", ResourceSaver.save(gi.data, dati_gi, ResourceSaver.FLAG_COMPRESS))
 	LookInterni.ripristina_emissioni(spente)
 
 

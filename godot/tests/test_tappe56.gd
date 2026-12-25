@@ -59,6 +59,8 @@ func _ready() -> void:
 
 
 func _run() -> void:
+	# (la strada di prima della 0.8.0: qui le rapide, che vengono prima del fiume, non servono)
+	Engine.set_meta(&"senza_rapide", true)
 	get_tree().change_scene_to_file(LEVEL)
 	for i in 300:
 		await get_tree().process_frame
@@ -84,7 +86,9 @@ func _run() -> void:
 	check(doppione == null or not doppione.visible, "il coperchio doppione in cima al pozzo è nascosto")
 	check(porta_sala != null, "c'è il portello della sala")
 
-	# Lo zaino: quello dello stanzino (con gli interni) o della rastrelliera.
+	# Lo zaino: quello dello stanzino (con gli interni), dentro il regalo da scartare, o della rastrelliera.
+	for r in level.find_children("*", "RegaloZaino", true, false):
+		(r as RegaloZaino).scarta(true)
 	var picks := level.find_children("*", "PackPickup", true, false)
 	if picks.size() > 0:
 		(picks[0] as PackPickup).interact(p)

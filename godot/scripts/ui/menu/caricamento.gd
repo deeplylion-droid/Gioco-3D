@@ -9,12 +9,18 @@ extends Control
 
 ##
 ## Senza parole, senza tasti e senza percentuali (build di stupore, interfaccia 5). Chi continua vede svilupparsi la
-## Polaroid del posto dove ha smesso (FotoSviluppo): lo sviluppo è la barra. Una partita nuova: Jilly, e basta. Oltre
+## Polaroid del posto dove ha smesso (FotoSviluppo): lo sviluppo è la barra. Una partita nuova: la discesa lungo la nave, e in
+## fondo Jilly dietro il vetro (Discesa); la profondità è la barra. [member senza_discesa]: Jilly, e basta. Oltre
 ## [constant ATTESA_VISTA] secondi un filo dice l'avanzamento vero, perché non sembri un blocco. [member schermata_061]: comandi,
 ## consigli e percentuale come prima.
 
 static var schermata_061 := false
+static var senza_discesa := false
 const ATTESA_VISTA := 20.0
+## Quanto conta nella discesa la lettura della sala, e la creazione degli shader. Il resto è disegnarli, che prende più tempo di
+## tutto (10-20 s al primo avvio su una scheda vera): coi pesi della barra si restava fermi a metà strada.
+const PESO_SALA := 0.30
+const PESO_SHADER := 0.10
 
 const SCENA_SALA := "res://scenes/sala_principale.tscn"
 const SCENA_TITOLO := "res://scenes/ui/menu_principale.tscn"
@@ -27,8 +33,10 @@ const VELO_SINISTRA := 0.82
 @export_file("*.tscn") var scena := SCENA_SALA
 ## Secondi minimi a schermo, per fare in tempo a leggere il consiglio.
 @export var tempo_minimo := 2.5
-## Frame da aspettare a schermo nero dopo l'ingresso della sala (shader, ombre, GI).
-@export var frame_di_assestamento := 8
+## Frame da aspettare a schermo nero dopo l'ingresso della sala (shader, ombre, GI e sonde di riflesso: le tre della sala si
+## disegnano una faccia per fotogramma, e sul renderer software fino al ventottesimo si leggevano non ancora pronte, a macchie
+## bianche; docs/griglia/cand_070/sonde_primi_fotogrammi.jpg sul ramo lavoro/griglia).
+@export var frame_di_assestamento := 30
 
 ## Consigli: tra graffe le azioni della InputMap, sostituite con i tasti veri.
 const CONSIGLI := [
@@ -59,8 +67,11 @@ var _consiglio: Label
 var _torna: Button
 var _pausa_fuoco := true
 var _foto: FotoSviluppo
+var _discesa: Discesa
 ## Gli shader delle zone che si caricano a gioco avviato, creati e disegnati intanto (RiscaldamentoShader).
 var _riscaldamento: RiscaldamentoShader
+## I file e i calcoli che la sala farebbe entrando in scena, fatti intanto (AnticipoSala).
+var _anticipo: AnticipoSala
 ## L'avanzamento del caricamento della sala (0..1), da solo.
 var _vero_sala := 0.0
 ## Gli innesti della sala (innesti/LEGGIMI.md), caricati nel thread con lei.
@@ -81,6 +92,10 @@ func _ready() -> void:
 	if scena == SCENA_SALA:
 		_riscaldamento = RiscaldamentoShader.new()
 		add_child(_riscaldamento)
+		if AnticipoSala.acceso:
+			_anticipo = AnticipoSala.new()
+			_anticipo.name = "AnticipoSala"
+			get_tree().root.add_child.call_deferred(_anticipo)
 		for zona in Innesti.ZONE_SALA:
 			_innesti.append_array(Innesti.risorse(zona))
 	var err := Game.carica_in_thread(scena, "PackedScene")
@@ -128,18 +143,33 @@ func _process(delta: float) -> void:
 		_vero = _vero_sala * 0.75 + _riscaldamento.avanzamento() * 0.25
 		if not _riscaldamento.concluso:
 			_vero = minf(_vero, 0.99)
+	if _anticipo and not _anticipo.finito:
+		_vero = minf(_vero, 0.99)
+		if st == ResourceLoader.THREAD_LOAD_LOADED and _pacchetto == null:
+			_pacchetto = ResourceLoader.load_threaded_get(scena) as PackedScene
+		if _pacchetto:
+			_anticipo.parti(_pacchetto)
 	if _innesti.any(func(r: String) -> bool: return Game.stato_thread(r) == ResourceLoader.THREAD_LOAD_IN_PROGRESS):
 		_vero = minf(_vero, 0.99)
 	# Al massimo il 60% al secondo: la barra scorre senza salti.
 	avanzamento = move_toward(avanzamento, _vero, delta * 0.6)
 	_barra.value = avanzamento
-	_barra.visible = schermata_061 or _trascorso > ATTESA_VISTA
+	# (nella discesa l'avanzamento è la profondità: il filo solo se l'attesa è fuori misura)
+	_barra.visible = schermata_061 or _trascorso > ATTESA_VISTA * (2.5 if _discesa else 1.0)
 	if _percento:
 		_percento.text = "%d%%" % roundi(avanzamento * 100.0)
 	if _foto:
 		_foto.avanzamento = avanzamento
-	if st == ResourceLoader.THREAD_LOAD_LOADED and avanzamento >= 1.0 and _trascorso >= tempo_minimo and (_foto == null or _foto.finita()):
+	if _discesa:
+		_discesa.avanzamento = 1.0 if avanzamento >= 1.0 else minf(profondita(_vero_sala, _riscaldamento.avanzamento() if _riscaldamento else 1.0), 0.97)
+	if st == ResourceLoader.THREAD_LOAD_LOADED and avanzamento >= 1.0 and _trascorso >= tempo_minimo and (_foto == null or _foto.finita()) \
+			and (_discesa == null or _discesa.finita()):
 		_entra()
+
+
+## Quanto si è scesi: [param sala] letta e [param materiali] fatti (metà creati, metà disegnati: RiscaldamentoShader), 0-1.
+static func profondita(sala: float, materiali: float) -> float:
+	return sala * PESO_SALA + minf(materiali * 2.0, 1.0) * PESO_SHADER + maxf(materiali * 2.0 - 1.0, 0.0) * (1.0 - PESO_SALA - PESO_SHADER)
 
 
 ## Riserva: se il caricamento nel thread non parte o fallisce, la sala si carica qui, di seguito
@@ -171,15 +201,28 @@ func _entra() -> void:
 	Game.pause_on_focus_loss = _pausa_fuoco
 	Game.capture_mouse()
 	var prova := scena == SCENA_SALA and QualitaAutomatica.da_fare()
-	albero.change_scene_to_packed(pacchetto)
+	# (una partita nuova: i pezzi grossi della sala uno per fotogramma, a schermo ancora nero e tutto fermo. Chi continua no: lo stato
+	# salvato si rimette appena il giocatore entra, e vuole la sala già finita)
+	var a_pezzi := scena == SCENA_SALA and AnticipoSala.acceso and not GameState.is_restoring()
+	if a_pezzi:
+		var ferma := albero.paused
+		albero.paused = true
+		# (come fa change_scene: questa schermata esce adesso, e si libera quando ha finito)
+		albero.current_scene = null
+		get_parent().remove_child(self)
+		await CodaSala.entra(albero, pacchetto.instantiate())
+		albero.paused = ferma
+		queue_free()
+	else:
+		albero.change_scene_to_packed(pacchetto)
 	if prova:
 		# (il primo avvio: la prova della qualità dietro lo schermo ancora nero, che poi si schiarisce da sé)
-		QualitaAutomatica.avvia(albero, frame_di_assestamento)
+		QualitaAutomatica.avvia(albero, frame_di_assestamento).sveglia = si_sveglia
 		return
 	if si_sveglia:
 		# (gli stessi fotogrammi di assestamento, a occhi chiusi; poi Interfaccia li apre)
 		# (i fotogrammi li aspetta Interfaccia, che è statica: un await qui muore con questa schermata, tolta dal cambio di scena, e
-		# lo schermo restava nero per sempre a ogni «Continua»)
+		# lo schermo restava nero per sempre a ogni «Continua»; tests/test_strada_080.gd lo controlla)
 		velo.chiudi_occhi()
 		Interfaccia.svegliati(albero, maxi(frame_di_assestamento, 2))
 		return
@@ -219,6 +262,10 @@ func _costruisci() -> void:
 			var c := get_node(^"CorniceJilly") as Control
 			c.pivot_offset = Vector2(size.x * 0.92, size.y * 0.5)
 			c.scale = Vector2.ONE * 1.22
+			if not senza_discesa:
+				# (il video gira nascosto dietro: lo mostra la discesa, dentro il vetro)
+				_discesa = Discesa.nuova(_video)
+				add_child(_discesa)
 		else:
 			_metti_riflesso()
 		_metti_minimo()

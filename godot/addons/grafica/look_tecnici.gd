@@ -75,7 +75,6 @@ var _flash_resta := 0.0
 var _dopo_flash := Stato.BLACKOUT
 var _zona := AABB()
 var _dentro := false
-var _lumini_messi := 0
 var _cam_env_prima: Environment
 var _sale_flash: Array = []
 
@@ -83,7 +82,7 @@ var _sale_flash: Array = []
 func _ready() -> void:
 	_tecnici = (get_parent() if percorso_tecnici.is_empty() else get_node(percorso_tecnici)) as Node3D
 	# tecnici.gd prepara materiali e luci segnaposto nel suo _ready: si lavora dopo.
-	_prepara.call_deferred()
+	CodaSala.dopo(self, _prepara)
 
 
 func _prepara() -> void:
@@ -116,6 +115,7 @@ func _prepara() -> void:
 		if c is Light3D:
 			_altre.append(c)
 			c.set_meta(&"risveglio_ignora", true)
+	_controluce_stivaletti()
 	# LuciRisveglio (il ripiego generico del livello) non tocca le luci di qui.
 	for l in find_children("*", "Light3D", true, false) + ambienti.find_children("*", "Light3D", true, false):
 		l.set_meta(&"risveglio_ignora", true)
@@ -155,9 +155,33 @@ func _metti_lumini() -> void:
 	# (i punti sono quelli della nave intera; NELLA_NAVE è dove stanno i tecnici in sala_principale.tscn)
 	var tr := _tecnici.global_transform * NELLA_NAVE.affine_inverse()
 	# (0 e 2: l'1, nel corridoio del personale, è della Risalita)
-	for q in [[Vector3(-0.95, -8.58, 53.55), Vector3.FORWARD], [Vector3(-15.35, 0.47, 27.2), Vector3.RIGHT]]:
-		LuminoNotte.metti(self, tr * (q[0] as Vector3), tr.basis * (q[1] as Vector3), _lumini_messi * 2)
-		_lumini_messi += 1
+	LuminoNotte.metti(self, tr * Vector3(-0.95, -8.58, 53.55), tr.basis * Vector3.FORWARD, 0)
+	# (il muro del magazzino arriva col raccordo, che si carica a richiesta)
+	var r: Variant = _tecnici.get(&"raccordo_richiesta")
+	if r is RaccordoARichiesta and (r as RaccordoARichiesta).raccordo == null:
+		await (r as RaccordoARichiesta).pronto
+		await get_tree().physics_frame
+		await get_tree().physics_frame
+		if not is_inside_tree():
+			return
+	LuminoNotte.metti(self, tr * Vector3(-17.9, 0.47, 28.0), tr.basis * Vector3.RIGHT, 2)
+
+
+## Gli stivaletti in fila davanti al cuore: un controluce basso e stretto dalla parte delle pompe. Dal posto da grande si
+## vedono i sei profili accesi, e le ombre lunghe che ti vengono incontro. C'è solo prima del risveglio.
+func _controluce_stivaletti() -> void:
+	var da := CuorePompe.FILA_DA
+	var a := CuorePompe.FILA_A
+	var fila := Vector3(a.x - da.x, 0.0, a.z - da.z).normalized()
+	var dietro := Vector3(CuorePompe.VERSO.z, 0.0, -CuorePompe.VERSO.x)
+	# dalla parte opposta al posto da grande, rispetto alla fila
+	if dietro.dot(CuorePompe.POSTO_GRANDE - (da + a) * 0.5) > 0.0:
+		dietro = -dietro
+	var mezzo := (da + a) * 0.5
+	var l := RegiaLuce.chiave(_tecnici, mezzo + dietro * 1.9 - fila * 0.9 + Vector3.UP * 0.75, mezzo + fila * 0.3 + Vector3.UP * 0.12,
+			ColoriLuce.TEMPESTA, 9.0, {"ruolo": &"contro", "cono": 40.0, "portata": 6.0, "attenuazione": 0.7})
+	l.name = "ControluceStivaletti"
+	_altre.append(l)
 
 
 func _game_state() -> Node:
@@ -420,7 +444,8 @@ func _rifai_neon(n: Node3D) -> void:
 			luce = c
 	if modello:
 		for c in n.get_children():
-			if c != modello and c != luce:
+			# (il ronzio, se Audio l'ha già attaccato, resta)
+			if c != modello and c != luce and not c is AudioLoop:
 				n.remove_child(c)
 				c.queue_free()
 	var luci: Array[Light3D] = []
@@ -672,7 +697,7 @@ func cuoci_gi() -> void:
 		var v := gi as VoxelGI
 		v.bake(v.get_meta(&"stanza"))
 		var percorso := cartella_gi.path_join(String(v.name).trim_prefix("GI_") + ".res")
-		print("GI ", v.name, " -> ", percorso, " ", ResourceSaver.save(v.data, percorso))
+		print("GI ", v.name, " -> ", percorso, " ", ResourceSaver.save(v.data, percorso, ResourceSaver.FLAG_COMPRESS))
 	LookInterni.ripristina_emissioni(spente)
 
 

@@ -223,6 +223,10 @@ func passo(delta: float, p: Player) -> void:
 		in_braccio.visible = su
 		if su:
 			in_braccio.global_transform = AcquaDiLei._lei.global_transform * Transform3D(Basis.IDENTITY, Vector3(0.0, 0.72, 1.62))
+	# (lei è di tutte le acque: se un'altra zona se la porta via mentre è fuori col faro, il giro ricomincia da sotto)
+	if stato == Stato.FUORI and not (is_instance_valid(AcquaDiLei._lei) and is_instance_valid(faro)):
+		stato = Stato.SOTTO
+		_t = 0.0
 	_t += delta
 	_totale += delta
 	match stato:
@@ -383,10 +387,10 @@ func _mira(o: Vector3) -> Vector3:
 
 func _spazza(delta: float, p: Player) -> void:
 	var o := AcquaDiLei._lei.global_position
-	if not faro.acceso and _chiude < 0.0 and _t >= 0.75:
+	if not faro.acceso and _chiude < 0.0 and _t >= (1.3 if acqua._affiora_gesto else 0.75):
 		faro.accendi(_mira(o), 0.5)
 		AcquaDiLei._lei.segui_con_la_testa(0.8, 0.5)
-	if _t >= 1.3 and _chiude < 0.0:
+	if _t >= (1.9 if acqua._affiora_gesto else 1.3) and _chiude < 0.0:
 		faro.riconosce = not _prima
 		if _passo < _passi.size():
 			var meta: float = _passi[_passo][0]
@@ -403,7 +407,7 @@ func _spazza(delta: float, p: Player) -> void:
 		elif not faro.visto:
 			_chiudi()
 		faro.mira = _mira(o)
-	if _t > 9.0 and _chiude < 0.0 and not faro.visto:
+	if _t > 10.0 and _chiude < 0.0 and not faro.visto:
 		_chiudi()
 	_segna_nascondiglio(p)
 	_dopo_la_palpebra(delta)
@@ -446,7 +450,8 @@ func _su_trovato() -> void:
 		stato = Stato.RIDE
 		_t = 0.0
 		Audio.suona(&"lei_tre_note", faro.global_position)
-		get_tree().create_timer(0.7, false).timeout.connect(_manata)
+		var segni := AcquaDiLei._lei.gesto(&"manata", &"affacciata")
+		get_tree().create_timer(float(segni.get("colpo", 0.7)), false).timeout.connect(_manata)
 	elif volte_trovato == 2:
 		# sale dal lato più vicino: l'avviso è intero, e se sei sul bordo ti prende
 		stato = Stato.ADDOSSO
@@ -458,7 +463,7 @@ func _su_trovato() -> void:
 		acqua.tornata_sotto.connect(func() -> void:
 			_prima = false
 			var q := uscite[0]
-			for u in uscite:
+			for u in (uscite if is_instance_valid(p) else ([] as Array[Node3D])):
 				if AcquaDiLei._in_pianta(u.global_position, p.global_position) < AcquaDiLei._in_pianta(q.global_position, p.global_position):
 					q = u
 			_uscita = q
@@ -483,7 +488,7 @@ func _manata() -> void:
 		if a.has_method(&"splash"):
 			a.call(&"splash", bordo, 1.0)
 			break
-	var g := _riparo_di(p)
+	var g := _riparo_di(p) if is_instance_valid(p) else null
 	if g:
 		_spingi(g, d, p)
 
@@ -576,7 +581,7 @@ func _butta_giu_la_fila() -> void:
 		var mis: Vector3 = g.get_meta(&"misure")
 		var p := GameState.player
 		# (mai addosso a te)
-		if p and (g.global_position + via * mis.y).distance_to(p.global_position) < mis.y + 0.4:
+		if is_instance_valid(p) and (g.global_position + via * mis.y).distance_to(p.global_position) < mis.y + 0.4:
 			continue
 		var base := g.global_basis
 		var tw := g.create_tween()

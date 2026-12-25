@@ -24,10 +24,15 @@ var _failed := 0
 
 
 func _ready() -> void:
+	RisalitaGioco.show_attivo = false   # (la strada di C3 com'era: quella con lo show la fa squadre/show-vasca/test_show_montato.gd)
 	_run.call_deferred()
 
 
 func _run() -> void:
+	# (il furto della tessera e il deposito li provano test_deposito e la strada: qui il lettore si usa subito)
+	RisalitaGioco.deposito_attivo = false
+	# (la strada di prima della 0.8.0: qui le rapide, che vengono prima del fiume, non servono)
+	Engine.set_meta(&"senza_rapide", true)
 	get_tree().change_scene_to_file(LEVEL)
 	for i in 300:
 		await get_tree().process_frame
@@ -142,6 +147,7 @@ func _run() -> void:
 	await _frames(10)
 	check(_checkpoint() == CP + "CheckpointT7Inizio", "checkpoint: appena fuori dalla porta col maniglione (%s)" % _checkpoint())
 	var ok := true
+	# (qui le rapide sono spente e la rampa F2 è aperta, com'era: la strada vera, dalle rapide, la fanno test_strada e test_strada_080)
 	for loc in [Vector3(51.6, 0, 1.4), Vector3(51.6, 0, 0.6), Vector3(51.6, 3.625, -6.2), Vector3(50.0, 3.625, -7.8),
 			Vector3(44.55, 7.25, -7.8)]:
 		ok = ok and await _cammina_verso(tec.to_global(loc), 900)
@@ -197,6 +203,12 @@ func _run() -> void:
 	# La serranda con il lettore della keycard (strada nuova della risalita, GDD "Allungare il
 	# capitolo"): senza keycard resta chiusa anche arrivandoci davanti; la keycard è nella cassaforte
 	# dell'infermeria (test_infermeria_gioco, test_risalita), qui la si dà al giocatore.
+	# (qui si comincia dopo il deposito dei premi, con la tessera già rubata e ripresa: quella strada la prova test_deposito)
+	var dep := level.get_node_or_null(^"Risalita/Deposito") as DepositoARichiesta
+	if dep:
+		dep.tessera.gia_ripresa()
+		while p.has_item(&"keycard"):
+			p.remove_item(&"keycard")
 	var lettore := tec.find_child("LettoreTessera", true, false) as LettoreTessera
 	check(lettore != null and not lettore.aperto, "accanto alla serranda c'è il lettore della keycard, rosso")
 	if lettore:

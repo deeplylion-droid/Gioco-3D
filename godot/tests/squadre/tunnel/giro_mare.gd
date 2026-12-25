@@ -11,6 +11,12 @@ extends Node
 
 ## [s, di lato (m, destra positiva), altezza occhi sul piano, s guardata, di lato, altezza guardata, campo]
 const VISTE := {
+	"o_soffitto": [8.7, -4.9, 1.62, 13.0, 0.0, 6.4, 75.0],
+	"o_vetro_su": [37.0, -4.4, 1.62, 47.0, 0.0, 6.6, 75.0],
+	"o_staffa": [44.0, -3.4, 1.62, 48.0, -2.6, 7.3, 40.0],
+	"o_150": [146.5, 4.6, 1.62, 151.5, -5.2, 2.55, 42.0],
+	"o_350": [344.5, 4.6, 1.62, 349.5, -5.2, 2.55, 42.0],
+	"o_520": [515.5, -4.6, 1.62, 520.5, 5.2, 2.55, 42.0],
 	"p0_mosaico": [14.0, -4.9, 1.62, 30.0, 0.0, 1.6, 75.0],
 	"v1_soglia": [28.0, -4.9, 1.62, 42.0, 1.5, 3.2, 75.0],
 	"v1_cartolina": [40.0, -4.7, 1.62, 53.0, -0.4, 7.0, 75.0],
@@ -241,12 +247,12 @@ func _costruisci_attorno(nomi: Array) -> void:
 		return false
 	sala._coda = sala._passi()
 	var tieni := [&"_pezzo", &"_pezzo_sezioni", &"_pezzo_fine", &"_mare_fuori", &"_luci", &"_lampada_gabbia", &"_oblo", &"_nebbia_viola",
-			&"_testa", &"_abisso_lampade", &"_abisso_lucine", &"_palombaro", &"_lei_crea", &"_galleria"]
+			&"_testa", &"_abisso_lampade", &"_abisso_lucine", &"_palombaro", &"_lei_crea", &"_galleria", &"_stazione", &"_galleria_bocca", &"_fascia_bocca", &"_lampada"]
 	while not sala._coda.is_empty():
 		var c: Callable = sala._coda.pop_front()
 		var m := c.get_method()
 		var a := c.get_bound_arguments()
-		if c.get_object() is MareFuori or c.get_object() is MareEntra or m in tieni:
+		if c.get_object() is MareFuori or c.get_object() is MareEntra or c.get_object() is StazioneTunnel or m in tieni:
 			if m == &"_pezzo" and not vicino.call(a[0], a[1]):
 				continue
 			if m in [&"_lampada_gabbia", &"_oblo"] and not vicino.call(a[1], a[1]):

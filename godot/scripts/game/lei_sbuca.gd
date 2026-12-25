@@ -208,7 +208,7 @@ func _process(_delta: float) -> void:
 ## Mentre la scena della fossa è in corso (lei visibile, affacciata, che scivola, fugge o prende) la sua lei sta nel
 ## gruppo AcquaDiLei.LEI_IN_SCENA: lei è qui, gli specchi d'acqua non la chiamano e il loro canto lontano tace.
 func _segna_in_scena() -> void:
-	if medusa == null:
+	if not is_instance_valid(medusa):
 		return
 	var attiva := medusa.visible and (fase == Fase.SBUCA or fase == Fase.GUARDA or fase == Fase.SCIVOLA
 			or fase == Fase.FUGA or fase == Fase.PRESA)
@@ -307,13 +307,16 @@ func _physics_process(delta: float) -> void:
 var esito: StringName = &""
 ## Se non ti ha trovato, alla fossa non prende: canta cucù, posa la Polaroid sul bordo, la spinge con un dito e guarda
 ## altrove, come si fa coi gatti. Presa la foto se ne va da sola: hai vinto senza sparare. Falso: la fossa di sempre.
-static var fa_regali := false      # (spento nella 0.7.0: provato nei tempi, mai guardato in scena)
+static var fa_regali := true
 var _regalo_t := -1.0
 var _cucu := 0
 var _cucu_t := 0.0
 var _foto: Node3D
 var _foto_da := Vector3.ZERO
 var _foto_a := Vector3.ZERO
+var _dono: RegaloFossa
+var _foto_mia := false
+var _rifiutato := false
 var _saluta := -1.0
 
 
@@ -323,10 +326,11 @@ func _regalo(p: Player, delta: float) -> bool:
 	if m == null:
 		return false
 	var d := _in_pianta(p.global_position, punto_sbuca.global_position)
-	if m.bambola < 1.0:
+	if _regalo_t < 0.0 and m.bambola < 1.0:
 		m.bambola = 1.0
 		m.pausa.inclinata = 1.0
 		m.volto.palpebra(0.35, 0.6)
+	_prendi_la_foto()
 	if _saluta >= 0.0:
 		_saluta += delta
 		if _saluta > 1.6:
@@ -351,9 +355,8 @@ func _regalo(p: Player, delta: float) -> bool:
 			_posa_la_foto(m)
 		return true
 	_regalo_t += delta
-	if _foto and is_instance_valid(_foto) and _foto.is_inside_tree():
-		_foto.global_position = _foto_da.lerp(_foto_a, smoothstep(0.7, 2.0, _regalo_t))
-		if _regalo_t > 2.4 and _regalo_t - delta <= 2.4:
+	if is_instance_valid(_foto) and _foto.is_inside_tree() and not _foto.is_queued_for_deletion():
+		if _regalo_t > 3.0 and _regalo_t - delta <= 3.0:
 			# si tira indietro e guarda altrove
 			m.set_meta(&"guarda_qui", punto_sbuca.global_transform * Vector3(3.5, 1.0, 1.0))
 			m.pausa.adesso()
@@ -369,22 +372,59 @@ func _regalo(p: Player, delta: float) -> bool:
 	return true
 
 
-## La Polaroid 9 (se non ce l'hai già) da sotto la sua mano al bordo, dalla tua parte.
-func _posa_la_foto(m: MedusaAffacciata) -> void:
-	var s := get_tree().current_scene
-	_foto = s.get_node_or_null(^"Polaroid/Polaroid09") as Node3D if s else null
-	if _foto == null:
+## Le spari mentre ti fa il regalo: la mano molla, la foto resta sul bordo (la puoi prendere), e lei se ne va offesa. Non prende.
+func _regalo_rifiutato() -> void:
+	_rifiutato = true
+	if is_instance_valid(_dono):
+		_dono.lascia()
+	elif _foto_mia and is_instance_valid(_foto):
+		_foto.global_transform = Transform3D(punto_sbuca.global_basis.orthonormalized(), _sul_bordo_della_fossa(1.98))
+		_foto.visible = true
+		if _foto is Interactable:
+			(_foto as Interactable).enabled = true
+	var m := medusa as MedusaAffacciata
+	if m:
+		m.bambola = 0.0
+		m.volto.palpebra(0.0, 0.1)
+		if m.has_meta(&"guarda_qui"):
+			m.remove_meta(&"guarda_qui")
+	preload("res://scripts/game/stato_lei.gd").spruzzata(Lei._orologio)
+
+
+## La foto l'ha presa lei: sparisce da terra mentre non la guardi, prima che tu arrivi. Se la guardi, o l'hai già, niente foto.
+func _prendi_la_foto() -> void:
+	if _foto_mia:
 		return
-	_foto_da = _sul_bordo_della_fossa(1.98)
-	_foto_a = _sul_bordo_della_fossa(2.26)
-	_foto.global_transform = Transform3D(punto_sbuca.global_basis.orthonormalized(), _foto_da)
-	_foto.visible = true
+	var s := get_tree().current_scene
+	var f := s.get_node_or_null(^"Polaroid/Polaroid09") as Node3D if s else null
+	if f == null or f.is_queued_for_deletion() or Vista.vede(f):
+		return
+	_foto_mia = true
+	_foto = f
+	f.visible = false
+	if f is Interactable:
+		(f as Interactable).enabled = false
+
+
+## La Polaroid 9 dall'acqua al bordo, dalla tua parte (RegaloFossa).
+func _posa_la_foto(m: MedusaAffacciata) -> void:
+	if not is_instance_valid(_foto):
+		return
+	# (il bordo va da 1,81 a 2,11 m davanti a lei e la foto è lunga 10,7 cm: ci sta tutta, prima e dopo)
+	_foto_da = _sul_bordo_della_fossa(1.90)
+	_foto_a = _sul_bordo_della_fossa(2.04)
+	_foto_a.y = _foto_da.y
+	_dono = RegaloFossa.crea(m, _foto, _foto_da, _foto_a)
+	# (la testa la muove il gesto, e l'occhio segue: con la pausa della bambola o la palpebra a metà resterebbero fermi su di te)
+	m.bambola = 0.0
+	m.segui_con_la_testa(0.0, 0.2)
+	m.volto.palpebra(0.0, 0.25)
 	m.set_meta(&"guarda_qui", _foto_a)
 	m.pausa.adesso()
 
 
 func _sul_bordo_della_fossa(z: float) -> Vector3:
-	var q := punto_sbuca.global_transform * Vector3(0.12, 0.0, z)
+	var q := punto_sbuca.global_transform * Vector3(-0.10, 0.0, z)
 	var r := PhysicsRayQueryParameters3D.create(Vector3(q.x, 1.3, q.z), Vector3(q.x, -0.2, q.z), Layers.WORLD)
 	if coperchio:
 		r.exclude = [coperchio.get_rid()]
@@ -811,7 +851,7 @@ func _prendi() -> void:
 
 
 func _controlla_presa(p: Player) -> void:
-	if medusa == null or not medusa.visible or not puo_prendere():
+	if medusa == null or not medusa.visible or _rifiutato or not puo_prendere():
 		return
 	var occhio: Vector3 = medusa.call(&"get_eye_position") if medusa.has_method(&"get_eye_position") else medusa.global_position
 	if _in_pianta(p.global_position, occhio) < distanza_presa:
@@ -992,6 +1032,8 @@ func _on_spruzzata(_litri: float, _punto: Vector3, _dir: Vector3) -> void:
 		return
 	if fase == Fase.GUARDA or fase == Fase.SBUCA:
 		spruzzata.emit()
+		if esito == &"non_trovato" and fa_regali:
+			_regalo_rifiutato()
 		_scivola()
 
 
@@ -1044,6 +1086,9 @@ func _nascondi() -> void:
 
 func _ricomincia() -> void:
 	_regalo_t = -1.0
+	_rifiutato = false
+	if is_instance_valid(_dono):
+		_dono.lascia()
 	_cucu = 0
 	_cucu_t = 0.0
 	_saluta = -1.0

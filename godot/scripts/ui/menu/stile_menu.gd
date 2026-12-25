@@ -120,6 +120,12 @@ static func tasto(testo: String, dimensione := 17) -> PanelContainer:
 	s.content_margin_bottom = 3
 	p.add_theme_stylebox_override("panel", s)
 	p.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var segno := SegnoJoypad.per(testo, dimensione * 1.05, TESTO)
+	if segno:
+		segno.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		segno.tooltip_text = testo
+		p.add_child(segno)
+		return p
 	var l := Label.new()
 	l.text = testo
 	l.add_theme_font_override("font", _BARLOW_FORTE)

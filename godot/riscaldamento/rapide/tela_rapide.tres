@@ -1,0 +1,16 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://assets/rapide/shader/tela_rapide.gdshader" id="1_156ua"]
+
+[resource]
+resource_name = "campione"
+render_priority = 0
+shader = ExtResource("1_156ua")
+shader_parameter/rap_origine = null
+shader_parameter/rap_sole = null
+shader_parameter/rap_ora = null
+shader_parameter/rap_notte = null
+shader_parameter/rap_lampo = null
+shader_parameter/rap_pende = null
+shader_parameter/rap_sagoma = null
+shader_parameter/forza = null

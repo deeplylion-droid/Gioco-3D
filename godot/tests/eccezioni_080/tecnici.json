@@ -1,0 +1,145 @@
+[
+ {
+  "zona": "risalita",
+  "nodo": "Risalita/Deposito/Zona/Stanza/Covo/Sponda1",
+  "squadra": "tecnici",
+  "problema": "ingombro",
+  "pos": [
+   -41.5,
+   -4.6,
+   23.5
+  ],
+  "stato": "voluto",
+  "motivo": "la rulliera del covo: un mobile alto un metro e mezzo contro il muro, si vede e ci si gira intorno; ha la collisione"
+ },
+ {
+  "zona": "risalita",
+  "nodo": "Risalita/Deposito/Zona/Stanza/Covo/Rulli_13",
+  "squadra": "tecnici",
+  "problema": "ingombro",
+  "pos": [
+   -41.5,
+   -4.6,
+   23.5
+  ],
+  "stato": "voluto",
+  "motivo": "la rulliera del covo: un mobile alto un metro e mezzo contro il muro, si vede e ci si gira intorno; ha la collisione"
+ },
+ {
+  "zona": "risalita",
+  "nodo": "Risalita/Deposito/Zona/Stanza/Covo/Rulli_12",
+  "squadra": "tecnici",
+  "problema": "ingombro",
+  "pos": [
+   -41.5,
+   -4.6,
+   23.5
+  ],
+  "stato": "voluto",
+  "motivo": "la rulliera del covo: un mobile alto un metro e mezzo contro il muro, si vede e ci si gira intorno; ha la collisione"
+ },
+ {
+  "zona": "risalita",
+  "nodo": "Risalita/Deposito/Zona/Stanza/Covo/Rulli_14",
+  "squadra": "tecnici",
+  "problema": "ingombro",
+  "pos": [
+   -41.5,
+   -4.6,
+   23.5
+  ],
+  "stato": "voluto",
+  "motivo": "la rulliera del covo: un mobile alto un metro e mezzo contro il muro, si vede e ci si gira intorno; ha la collisione"
+ },
+ {
+  "zona": "risalita",
+  "nodo": "Risalita/Deposito/Zona/Stanza/Covo/Rulli_11",
+  "squadra": "tecnici",
+  "problema": "ingombro",
+  "pos": [
+   -41.5,
+   -4.6,
+   23.5
+  ],
+  "stato": "voluto",
+  "motivo": "la rulliera del covo: un mobile alto un metro e mezzo contro il muro, si vede e ci si gira intorno; ha la collisione"
+ },
+ {
+  "zona": "risalita",
+  "nodo": "Risalita/Deposito/Zona/Stanza/Covo/Sponda-1",
+  "squadra": "tecnici",
+  "problema": "ingombro",
+  "pos": [
+   -41.5,
+   -4.6,
+   23.0
+  ],
+  "stato": "voluto",
+  "motivo": "la rulliera del covo: un mobile alto un metro e mezzo contro il muro, si vede e ci si gira intorno; ha la collisione"
+ },
+ {
+  "zona": "risalita",
+  "nodo": "Risalita/Deposito/Zona/Stanza/Covo/Rulli_21",
+  "squadra": "tecnici",
+  "problema": "ingombro",
+  "pos": [
+   -40.75,
+   -4.6,
+   23.0
+  ],
+  "stato": "voluto",
+  "motivo": "la rulliera del covo: un mobile alto un metro e mezzo contro il muro, si vede e ci si gira intorno; ha la collisione"
+ },
+ {
+  "zona": "risalita",
+  "nodo": "Risalita/Deposito/Zona/Stanza/Covo/Rulli_22",
+  "squadra": "tecnici",
+  "problema": "ingombro",
+  "pos": [
+   -40.75,
+   -4.6,
+   23.0
+  ],
+  "stato": "voluto",
+  "motivo": "la rulliera del covo: un mobile alto un metro e mezzo contro il muro, si vede e ci si gira intorno; ha la collisione"
+ },
+ {
+  "zona": "risalita",
+  "nodo": "Risalita/Deposito/Zona/Stanza/Covo/Rulli_20",
+  "squadra": "tecnici",
+  "problema": "ingombro",
+  "pos": [
+   -40.75,
+   -4.6,
+   23.0
+  ],
+  "stato": "voluto",
+  "motivo": "la rulliera del covo: un mobile alto un metro e mezzo contro il muro, si vede e ci si gira intorno; ha la collisione"
+ },
+ {
+  "zona": "risalita",
+  "nodo": "Risalita/Deposito/Zona/Stanza/Covo/Coperta/coperta_001",
+  "squadra": "tecnici",
+  "problema": "ingombro",
+  "pos": [
+   -42.0,
+   -4.6,
+   29.0
+  ],
+  "stato": "voluto",
+  "motivo": "il nido di coperte dell'agnellino nell'angolo: stoffa morbida alta 36 cm, fuori dalla strada"
+ },
+ {
+  "zona": "risalita",
+  "nodo": "Risalita/Deposito/Zona/Stanza/Covo/Coperta2/coperta_001",
+  "squadra": "tecnici",
+  "problema": "ingombro",
+  "pos": [
+   -42.5,
+   -4.6,
+   29.5
+  ],
+  "stato": "voluto",
+  "motivo": "il nido di coperte dell'agnellino nell'angolo: stoffa morbida alta 36 cm, fuori dalla strada"
+ }
+]

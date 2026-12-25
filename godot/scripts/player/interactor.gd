@@ -13,6 +13,12 @@ extends Node
 
 var current: Interactable = null
 var player: Player
+## Quanto si ricordano il tasto e la cosa guardata (s).
+const MEMORIA := 0.15
+var _premuto := 0.0
+var _libero := 0.0
+var _ultima: Interactable
+var _ultima_da := 1.0
 var _punto := Vector3.ZERO
 var _normale := Vector3.UP
 
@@ -28,13 +34,29 @@ func _physics_process(_delta: float) -> void:
 	if found != current:
 		current = found
 		player.interaction_target_changed.emit(current)
-	if current and player.input_enabled and Input.is_action_just_pressed("interact"):
+	# Il tasto che ha appena ridato i comandi (uscire da un nascondiglio) non si ricorda: sarebbe un secondo E.
+	_libero = _libero + _delta if player.input_enabled else 0.0
+	# E premuto un attimo prima di arrivare sulla cosa, o un attimo dopo averla persa, vale lo stesso.
+	_premuto = MEMORIA if player.input_enabled and Input.is_action_just_pressed("interact") else maxf(0.0, _premuto - _delta)
+	if current:
+		_ultima = current
+		_ultima_da = 0.0
+	else:
+		_ultima_da += _delta
+	var cosa: Interactable = current
+	if _libero < MEMORIA and cosa == null:
+		_premuto = 0.0
+	if cosa == null and _ultima_da <= MEMORIA and is_instance_valid(_ultima) and _va_bene(_ultima):
+		cosa = _ultima
+	if cosa and player.input_enabled and _premuto > 0.0:
+		_premuto = 0.0
+		_ultima = null
 		if LanternaViva.attuale:
 			LanternaViva.attuale.scopri_per(0.6)
 		# la mano va all'oggetto e interact() parte al contatto (GestiMani); senza corpo o senza gesti, subito
 		var corpo := Corpo.di(player)
-		if corpo == null or not corpo.gesti.esegui(current, _punto, _normale):
-			current.interact(player)
+		if corpo == null or not corpo.gesti.esegui(cosa, _punto, _normale):
+			cosa.interact(player)
 		# L'oggetto può essere sparito o cambiato: aggiorna il testo al prossimo tick.
 		current = null
 		player.interaction_target_changed.emit(null)
@@ -48,12 +70,19 @@ func _find_target() -> Interactable:
 	q.collide_with_areas = true
 	var hit := player.get_world_3d().direct_space_state.intersect_ray(q)
 	var target := hit.collider as Interactable if not hit.is_empty() else null
+	# una cosa spenta (il regalo già scartato) non copre quella dietro: la mano le passa attraverso
+	var spente: Array[RID] = [player.get_rid()]
+	while target and not _va_bene(target) and spente.size() < 6:
+		spente.append(target.get_rid())
+		q.exclude = spente
+		hit = player.get_world_3d().direct_space_state.intersect_ray(q)
+		target = hit.collider as Interactable if not hit.is_empty() else null
 	if target:
 		_punto = hit.position
 		_normale = hit.normal
 	if _va_bene(target):
 		return target
-	# Mani più tolleranti: lungo lo stesso sguardo, fin dove arriva, una sfera di 12 cm (le Polaroid al buio si prendono
+	# Mani più tolleranti: lungo lo stesso sguardo, fin dove arriva, una mano larga 12 cm (le Polaroid al buio si prendono
 	# al primo colpo). Solo le cose da usare, e mai oltre un muro.
 	var fino := from.distance_to(hit.position) + 0.05 if not hit.is_empty() else reach
 	target = _con_la_sfera(from, -aim.basis.z, fino)
@@ -67,35 +96,40 @@ func _va_bene(t: Interactable) -> bool:
 	return t != null and not t.is_queued_for_deletion() and t.can_interact(player)
 
 
-var _sfera: SphereShape3D
+var _capsula: CapsuleShape3D
 
 
 func _con_la_sfera(da: Vector3, verso: Vector3, fino: float) -> Interactable:
 	if raggio_mano <= 0.0:
 		return null
-	if _sfera == null:
-		_sfera = SphereShape3D.new()
-	_sfera.radius = raggio_mano
+	if _capsula == null:
+		_capsula = CapsuleShape3D.new()
+	_capsula.radius = raggio_mano
+	_capsula.height = fino + raggio_mano
 	var q := PhysicsShapeQueryParameters3D.new()
-	q.shape = _sfera
+	q.shape = _capsula
 	q.collision_mask = Layers.INTERACTION
 	q.collide_with_areas = true
 	q.collide_with_bodies = false
-	q.transform = Transform3D(Basis.IDENTITY, da)
-	q.motion = verso * fino
+	# la capsula sta lungo Y: la si corica lungo lo sguardo
+	q.transform = Transform3D(Basis(Quaternion(Vector3.UP, verso)) if verso.y > -0.999 else Basis.IDENTITY, da + verso * fino * 0.5)
 	var spazio := player.get_world_3d().direct_space_state
-	var dove := spazio.cast_motion(q)
-	if dove.is_empty() or dove[1] >= 1.0:
-		return null
-	q.transform.origin = da + verso * fino * minf(dove[1] + 0.02, 1.0)
-	q.motion = Vector3.ZERO
-	for r in spazio.intersect_shape(q, 4):
+	# Vince la cosa più vicina al mirino, non la prima che si incontra.
+	var meglio: Interactable = null
+	var meno := INF
+	for r in spazio.intersect_shape(q, 16):
 		var t := r.collider as Interactable
 		if not _va_bene(t):
 			continue
-		# (in vista davvero: niente cose dietro uno spigolo)
-		var occhi := PhysicsRayQueryParameters3D.create(da, t.global_position, Layers.WORLD | Layers.PROPS, [player.get_rid()])
-		var muro := spazio.intersect_ray(occhi)
-		if muro.is_empty() or (muro.position as Vector3).distance_to(t.global_position) < 0.35:
-			return t
-	return null
+		var c := t.centro()
+		var fuori := (c - da).cross(verso).length() / maxf((c - da).dot(verso), 0.2)
+		if fuori < meno and _in_vista(spazio, da, t, c):
+			meno = fuori
+			meglio = t
+	return meglio
+
+
+## In vista davvero: dagli occhi al suo centro non c'è un muro in mezzo.
+func _in_vista(spazio: PhysicsDirectSpaceState3D, da: Vector3, t: Interactable, c: Vector3) -> bool:
+	var muro := spazio.intersect_ray(PhysicsRayQueryParameters3D.create(da, c, Layers.WORLD | Layers.PROPS, [player.get_rid()]))
+	return muro.is_empty() or (muro.position as Vector3).distance_to(c) < t.mezza_misura() + 0.12

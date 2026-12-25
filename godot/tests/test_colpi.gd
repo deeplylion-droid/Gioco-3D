@@ -31,14 +31,20 @@ func _run() -> void:
 		get_tree().quit(1)
 		return
 	Regista.attivo = true
-	await _eventi()
-	await _orme()
-	await _girata()
-	await _passo()
-	await _piedi()
-	await _lente()
+	# (con un nome dopo il test se ne prova uno solo: eventi, orme, girata, passo, piedi, lente, sonno, ricordo)
+	var solo := OS.get_cmdline_user_args().slice(1)
+	for i in 3000:
+		# (si comincia in piedi: il risveglio all'inizio della partita tiene la camera per terra)
+		if g.input_enabled and not RegiaCamera.occupata():
+			break
+		await get_tree().physics_frame
+	# (nel test nessuno tocca niente per minuti: il colpo del sonno partirebbe da solo in mezzo agli altri)
+	(regia.get_node(^"ColpoSonno") as ColpoSonno).acceso = false
+	for q in ["eventi", "orme", "girata", "passo", "cam3", "piedi", "lente", "sonno", "ricordo"]:
+		if solo.is_empty() or q in solo:
+			await call(StringName("_" + q))
 	print("RISULTATO: %d controlli ok, %d falliti" % [_ok, _no])
-	get_tree().quit(1 if _no > 0 else 0)
+	Game.esci(1 if _no > 0 else 0)
 
 
 func _eventi() -> void:
@@ -165,6 +171,19 @@ func _passo() -> void:
 	g.set_physics_process(true)
 
 
+func _cam3() -> void:
+	print("Colpo 3: CAM 3")
+	var c := regia.get_node(^"Colpo3Cam3") as ColpoCam3
+	check(c.acceso, "c'è")
+	print("  angolo ", c.angolo, " guarda ", c.guarda)
+	var insegne := sala.get_node(^"Tecnici/CuorePompe").find_children("INSEGNA*", "MeshInstance3D", true, false)
+	var libero := insegne.size() == 3
+	for n in insegne:
+		var b := Vista.ingombro(n as Node3D)
+		libero = libero and not b.grow(0.2).has_point(c.angolo) and b.intersects_segment(c.angolo, c.guarda + Vector3.UP * 0.9) == null
+	check(libero, "la telecamera di carta è lontana dalle insegne, e fra lei e te non c'è niente")
+
+
 func _piedi() -> void:
 	print("Colpo 8: sei paia di piedi")
 	Regista.azzera()
@@ -189,6 +208,8 @@ func _piedi() -> void:
 func _lente() -> void:
 	print("Colpo 9: l'occhio nella lente")
 	Regista.azzera()
+	GameState.imposta_luci(GameState.Luci.BLACKOUT)
+	await _passi(30)
 	var c := regia.get_node_or_null(^"Colpo9Lente") as ColpoLente
 	check(c != null and c.acceso, "c'è")
 	if c == null:
@@ -210,7 +231,102 @@ func _lente() -> void:
 	check(not c._occhio.visible and c._lucina.visible, "un passo di lato e non c'è più: una lucina va sotto, laggiù")
 	await _passi(260)
 	check(not c._lucina.visible, "e si spegne")
+	# come nella partita: si aspira davvero, il livello scende, e il colpo parte da solo sotto la soglia
+	Regista.azzera()
+	Regista.tempo = 5000.0
+	Regista.mente.tempo = 5000.0
+	Regista._metti(Regista.Stato.QUIETE)
+	c._prova = false
+	c.saltato = false
+	c.in_corso = false
+	a.set(&"suckable", true)
+	g.water_pack.set_process(false)
+	g.water_pack.set_physics_process(false)
+	g.water_pack.is_sucking = true
+	g.global_position = a.global_position * Vector3(1, 0, 1) + Vector3(0.0, 0.95, 2.8)
+	g.look_at_point(a.global_position + Vector3.UP * 1.5)
+	(sala.get_node(^"Gioco/LeiSbuca") as LeiSbuca).load_state({"finita": true})
+	var enigma := sala.get_node(^"Gioco/EnigmaAcquari")
+	enigma.process_mode = Node.PROCESS_MODE_DISABLED
+	a.process_mode = Node.PROCESS_MODE_ALWAYS
+	c.process_mode = Node.PROCESS_MODE_ALWAYS
+	var pieno := float(a.get(&"fill"))
+	for i in 240:
+		a.set(&"fill", maxf(ColpoLente.SOGLIA + 0.03, 1.0 - i * 0.002))
+		await get_tree().physics_frame
+	check(not c.in_corso, "sopra la soglia no")
+	for i in 60:
+		# (l'enigma lo apre solo quando tocca a lui: qui lo si tiene aperto)
+		a.set(&"suckable", true)
+		a.set(&"fill", ColpoLente.SOGLIA + 0.03 - i * 0.001)
+		await get_tree().physics_frame
+	check(c.in_corso and Regista.visto(&"occhio_lente"), "aspirando sotto la soglia parte da solo")
+	g.water_pack.is_sucking = false
+	await _passi(60)
+	var fermo := c._cresce
+	await _passi(60)
+	check(is_equal_approx(c._cresce, fermo), "chi smette di aspirare lo ferma")
+	c.pulisci()
+	c.in_corso = false
+	a.set(&"fill", pieno)
+	for n in [enigma, a, c]:
+		(n as Node).process_mode = Node.PROCESS_MODE_INHERIT
+	g.water_pack.set_process(true)
+	g.water_pack.set_physics_process(true)
 	g.set_physics_process(true)
+
+
+func _sonno() -> void:
+	print("Ti sei addormentato")
+	Regista.azzera()
+	GameState.imposta_luci(GameState.Luci.PRIMA_DEL_RISVEGLIO)
+	var c := regia.get_node(^"ColpoSonno") as ColpoSonno
+	c.acceso = true
+	var prima := Cerotti.quanti()
+	g.teleport(Vector3(-2.7, 0.05, 31.5), 0.0)
+	g.velocity = Vector3.ZERO
+	await _passi(30)
+	Regista.tempo = 100.0
+	check(not c.pronta(), "nei primi minuti no")
+	Regista.tempo = 600.0
+	check(c.pronta(), "negli spogliatoi, fermo, c'è posto")
+	g.teleport(Vector3(0.1, 0.05, 25.5), 0.0)
+	await _passi(20)
+	check(not c._piano(g, 0.0), "davanti al tornello no")
+	g.teleport(Vector3(-2.7, 0.05, 31.5), 0.0)
+	await _passi(20)
+	Regista.tempo = 600.0
+	Regista.mente.tempo = 600.0
+	c._t = ColpoSonno.QUIETO
+	c._cerca = 0.0
+	await _passi(60)
+	check(c.fase == ColpoSonno.Fase.SI_ADDORMENTA, "dopo un minuto fermo gli occhi si chiudono")
+	c._tocco = true
+	await _passi(5)
+	check(c.fase == ColpoSonno.Fase.SVEGLIO and not c.fatto() and g.input_enabled, "un tocco mentre si chiudono: non è successo niente")
+	c._t = ColpoSonno.QUIETO
+	c._cerca = 0.0
+	await _passi(60 * 9)
+	check(c.fase == ColpoSonno.Fase.DORME and Cerotti.quanti() == prima + 1 and Regista.visto(&"sonno"), "dorme: un cerotto in più")
+	check(is_instance_valid(c._cose) and c._cose.get_child_count() == 32, "sei giocattoli e il giro di impronte (%d)" % c._cose.get_child_count())
+	var male := []
+	for n in c._cose.get_children():
+		if not n is Decal:
+			var b := Vista.ingombro(n as Node3D)
+			if absf(b.position.y - g.global_position.y) > 0.03 or b.size.length() > 0.8 or b.get_center().distance_to(g.global_position) < 0.45:
+				male.append([n.name, b])
+	check(male.is_empty(), "tutti a terra, nessuno addosso %s" % [male if not male.is_empty() else ""])
+	await _passi(300)
+	c._tocco = true
+	await _passi(120)
+	check(g.input_enabled and c.fase == ColpoSonno.Fase.SVEGLIO and g.camera.position.length() < 0.01, "al tocco si sveglia, e in due secondi ha i comandi")
+	c._t = ColpoSonno.QUIETO + 10.0
+	await _passi(150)
+	check(c.fase == ColpoSonno.Fase.SVEGLIO, "una volta sola")
+	var salvato: Dictionary = JSON.parse_string(JSON.stringify(Regista.save_state()))
+	Regista.azzera()
+	Regista.load_state(salvato)
+	check(Cerotti.quanti() == prima + 1, "Continua lo ritrova")
 
 
 func _passi(k: int) -> void:
@@ -225,3 +341,59 @@ func check(cond: bool, what: String) -> void:
 	else:
 		_no += 1
 		printerr("  FALLITO ", what)
+
+
+func _ricordo() -> void:
+	print("L'acqua ricorda")
+	Regista.azzera()
+	GameState.imposta_luci(GameState.Luci.BLACKOUT)
+	var r := regia.get_node(^"RicordoSala") as RicordoSala
+	var p := r.piscina
+	p.attivo = true
+	p.piena_di_nuovo = false
+	p.vasca.fill = 0.0
+	r._via = -1.0
+	(r.lei_sbuca as LeiSbuca).load_state({})
+	g.set_physics_process(false)
+	g.teleport(Vector3(0.0, 0.0, -9.0), 0.0)
+	g.look_at_point(Vector3(0, -1.6, 0.5))
+	Regista.tempo = 5000.0
+	await _passi(480)
+	check(p.vasca.fill == 0.0 and not r.in_corso, "finché lei c'è la piscina resta vuota")
+	# (il cambio di luci gira il giocatore: si riguarda la piscina)
+	g.look_at_point(Vector3(0, -1.6, 0.5))
+	await _passi(5)
+	var sbuca := r.lei_sbuca as LeiSbuca
+	sbuca.load_state({"finita": true})
+	await _passi(480)
+	check(p.vasca.fill == 0.0, "mentre la guardi non si riempie")
+	g.look_at_point(Vector3(0, 1.6, -20.0))
+	await _passi(60)
+	check(p.vasca.fill > 0.99, "di spalle: è di nuovo piena")
+	await _passi(120)
+	check(p.vasca.fill > 0.99, "e ci resta")
+	r._via = 60.0
+	g.look_at_point(Vector3(0, -1.6, 0.5))
+	Regista.meraviglia(&"finta")
+	Regista._ultimo = 0.0
+	await _passi(120)
+	check(not r.in_corso, "a meno di tre minuti da un'altra meraviglia no")
+	Regista._meraviglie.clear()
+	await _passi(90)
+	check(r.in_corso and Regista.stato == Regista.Stato.COPIONE and Regista.visto(RicordoSala.ID), "la guardi dalla spiaggia: comincia")
+	check(not r.massa.has_node(^"Ricordo"), "prima due secondi di niente")
+	await _passi(120)
+	check(r.massa.has_node(^"Ricordo"), "l'onda passa")
+	check(not Regista.chiedi(&"altro") and not Regista.chiedi_colpo(&"altro"), "intanto il Regista non concede niente")
+	var t := 0
+	while r.massa.has_node(^"Ricordo") and t < 1200:
+		await _passi(10)
+		t += 10
+	check(t < 900, "finisce in %.1f s" % (t / 60.0))
+	check(r.in_corso, "poi si resta in silenzio")
+	await _passi(960)
+	check(not r.in_corso and Regista.stato != Regista.Stato.COPIONE, "e il gioco riprende")
+	check(not Regista.chiedi_meraviglia(RicordoSala.ID) and not Regista.chiedi_meraviglia(&"grande_onda"), "una volta sola, e la grande onda aspetta tre minuti")
+	Regista.tempo += 181.0
+	check(Regista.chiedi_meraviglia(&"grande_onda"), "poi tocca all'onda")
+	g.set_physics_process(true)

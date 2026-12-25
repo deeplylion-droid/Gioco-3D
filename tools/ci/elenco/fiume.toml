@@ -5,3 +5,11 @@ file = "test_squalo_arrivi.gd"
 [[test]]
 nome = "test_tempo_fiume: Il giro giusto del fiume, con la Festa e la nanna, dura meno di 130 s per chi non tocca niente"
 file = "test_tempo_fiume.gd"
+
+[[test]]
+nome = "test_fermo_sul_fiume: Chi resta seduto sulla ciambella senza fare niente ha paura lo stesso"
+file = "test_fermo_sul_fiume.gd"
+
+[[test]]
+nome = "test_labirinto_cieli: Il labirinto dei cieli dipinti a piedi: la strada giusta, i quattro anelli sbagliati, la grata, i posti dei fogli"
+file = "test_labirinto_cieli.gd"

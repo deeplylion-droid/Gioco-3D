@@ -10,9 +10,14 @@ extends Node3D
 ## I tubi ancora vivi (numero in sala_luci.glb) e le rosse che restano: quelle sulle uscite.
 const NEON_VIVI := [2, 13, 22, 27]
 const ROSSE_VIVE := [38, 39, 48, 45, 36]
+## Le luci che in sala costavano senza vedersi: i fari e il controluce della statua che non c'è più, una calda sul muro ovest.
+const INUTILI := [&"luce_faro_0", &"luce_faro_1", &"luce_calda_2"]
+## Le ombre che non si notano: queste luci stanno contro un muro e davanti non hanno niente.
+const SENZA_OMBRA := [&"luce_neon_02", &"luce_neon_22", &"luce_emergenza_36", &"luce_emergenza_45", &"luce_area_bimbi"]
 ## Le rosse basse del blackout: dove (a 30 cm da terra) e verso dove guardano; dietro la cosa che diventa sagoma.
 const BASSE := [
-	[Vector3(-1.9, 0.3, 8.2), Vector3(0.6, 0.9, 13.0)],       # dietro la vasca di lei, verso chi entra
+	# (guarda via da chi entra: verso di lui passava attraverso le pareti della vasca)
+	[Vector3(-1.9, 0.3, 8.0), Vector3(0.5, 0.5, 1.5)],        # dietro la vasca di lei, sul bordo della piscina
 	[Vector3(9.9, 0.3, -0.6), Vector3(9.2, 1.2, 6.0)],        # dietro lo squalo bagnino
 	[Vector3(-18.4, 0.3, 3.0), Vector3(-10.0, 0.6, 5.5)],     # muro ovest, sotto l'insegna
 	[Vector3(-16.6, 0.3, -21.6), Vector3(-13.6, 1.5, -13.0)], # sotto la struttura dei bimbi
@@ -21,12 +26,28 @@ const BASSE := [
 	[Vector3(18.6, 0.3, -9.6), Vector3(12.0, 0.8, -8.0)],     # accanto al portone
 	[Vector3(17.9, 0.3, 13.6), Vector3(9.0, 0.6, 12.0)],      # gli sdrai a est
 ]
+## Quanto valgono le basse, nello stesso ordine (0.8.0). Erano tutte uguali e l'occhio non sapeva dove andare: ne chiama una
+## sola, quella sotto la struttura dei bimbi, in fondo alla strada che parte dalla serranda; le altre fanno appena la sagoma.
+const BASSE_ENERGIE := [9.0, 9.0, 20.0, 48.0, 12.0, 4.0, 5.0, 6.0]
+## Chi fa ombra: le tre sulla strada. (Le due tolte alla piscina e allo squalo sono andate alle vetrate.)
+const BASSE_OMBRE := [2, 3, 4]
+## Le rosse sopra le uscite, dopo il blackout, valgono tanto così rispetto a prima.
+const USCITE_AL_BUIO := 0.35
+## La strada della sala al buio: i lumini da notte in fila, a 45 cm da terra, dalla serranda alla fossa (muro ovest) e poi
+## sul muro nord fin verso gli acquari. Al blackout sono già accesi. [dove, verso dove guarda]
+const FILA := [
+	[Vector3(-19.9, 0.45, 13.5), Vector3.RIGHT], [Vector3(-19.9, 0.45, 10.0), Vector3.RIGHT], [Vector3(-19.9, 0.45, 6.4), Vector3.RIGHT],
+	[Vector3(-19.9, 0.45, 2.6), Vector3.RIGHT], [Vector3(-19.9, 0.45, -1.2), Vector3.RIGHT], [Vector3(-19.9, 0.45, -5.0), Vector3.RIGHT],
+	[Vector3(-3.0, 0.45, -23.9), Vector3.BACK], [Vector3(1.4, 0.45, -23.9), Vector3.BACK],
+]
 
 var _sala: Node3D
 var _tempesta: Tempesta
 var _spente: Array = []       # [luce, energia di prima, portata di prima]
 var _nuove: Array[Light3D] = []
 var _basse: Array[Light3D] = []
+var _ombre_tolte: Array[Light3D] = []
+var _fila: Array[LuminoNotte] = []
 var _vive: Array = []         # [rossa d'uscita, energia di prima, portata di prima]
 var _lampade: MeshInstance3D  # le plafoniere della sala sono una mesh sola: quelle morte hanno il vetro spento
 var _mesh_di_prima: Mesh
@@ -39,6 +60,22 @@ func prepara(sala: Node3D, tempesta: Tempesta) -> void:
 	RegiaLuce.attiva_cambiata.connect(func(_si: bool) -> void: _applica())
 	GameState.luci_cambiate.connect(func(_f) -> void: _applica())
 	_applica()
+	_metti_fila()
+
+
+## I lumini della strada. (dopo un fotogramma di fisica: si fissano al muro con un raggio)
+func _metti_fila() -> void:
+	if not LuminoNotte.attivi:
+		return
+	await get_tree().physics_frame
+	await get_tree().physics_frame
+	if not is_inside_tree():
+		return
+	for i in FILA.size():
+		var l := LuminoNotte.metti(self, FILA[i][0], FILA[i][1], 30 + i)
+		if l:
+			_fila.append(l)
+	_applica()
 
 
 func _costruisci() -> void:
@@ -48,8 +85,8 @@ func _costruisci() -> void:
 	k.name = "ControluceLei"
 	_nuove.append(k)
 	for b in BASSE:
-		var l := RegiaLuce.chiave(self, b[0], b[1], ColoriLuce.NAVE, 26.0, {"ruolo": &"contro", "cono": 52.0, "portata": 18.0,
-				"attenuazione": 0.7, "nebbia": 0.6, "ombra": _basse.size() < 5, "priorita": 2})
+		var l := RegiaLuce.chiave(self, b[0], b[1], ColoriLuce.NAVE, BASSE_ENERGIE[_basse.size()], {"ruolo": &"contro", "cono": 52.0, "portata": 18.0,
+				"attenuazione": 0.7, "nebbia": 0.6, "ombra": _basse.size() in BASSE_OMBRE, "priorita": 2})
 		l.name = "RossaBassa%d" % _basse.size()
 		l.set_meta(&"risveglio_ignora", true)
 		l.set_meta(RegiaLuce.STRADA, true)
@@ -63,13 +100,27 @@ func _applica() -> void:
 		l.visible = si and not buio
 	for l in _basse:
 		l.visible = si and buio
+	for l in _fila:
+		if si and buio and not l.spenta_da_te:
+			l.accendi(true)
+		elif not (si and buio):
+			l.spegni()
 	if _tempesta:
 		# (dopo il blackout la luna si vede meno: comandano le rosse basse e i lampi)
 		_tempesta.energia_luna = (1.5 if buio else 2.6) if si else 0.0
 		_tempesta.luce.light_volumetric_fog_energy = 0.5 if si else 1.2
 	if si and _spente.is_empty():
 		_spegni_le_vecchie()
+	if si:
+		for v in _vive:
+			if is_instance_valid(v[0]):
+				v[0].light_energy = v[3] * (USCITE_AL_BUIO if buio else 1.0)
 	elif not si:
+		for l in _ombre_tolte:
+			if is_instance_valid(l):
+				l.set_meta(&"grafica_ombra_originale", true)
+				l.shadow_enabled = true
+		_ombre_tolte.clear()
 		for v in _vive:
 			if is_instance_valid(v[0]):
 				v[0].light_energy = v[1]
@@ -91,7 +142,11 @@ func _spegni_le_vecchie() -> void:
 		var l := n as Light3D
 		var nome := String(l.name)
 		var numero := nome.get_slice("_", 2).to_int()
-		var muore := false
+		var muore: bool = l.name in INUTILI
+		if l.name in SENZA_OMBRA and l.shadow_enabled:
+			_ombre_tolte.append(l)
+			l.set_meta(&"grafica_ombra_originale", false)
+			l.shadow_enabled = false
 		if nome.begins_with("luce_neon"):
 			muore = numero not in NEON_VIVI
 			RegiaLuce.ruolo(l, &"contro")
@@ -102,6 +157,7 @@ func _spegni_le_vecchie() -> void:
 				# le due della porta sud stanno accanto a chi entra: più piccole, se no tingono tutto il primo piano
 				_vive.append([l, l.light_energy, (l as OmniLight3D).omni_range])
 				l.light_energy = 3.0 if numero in [38, 39] else 6.0
+				(_vive[-1] as Array).append(l.light_energy)
 				(l as OmniLight3D).omni_range = 8.0
 		elif nome.begins_with("luce_luna"):
 			muore = true
@@ -117,6 +173,17 @@ func _spegni_le_vecchie() -> void:
 ## Il vetro delle lampade morte non fa più luce: i triangoli emissivi della mesh più vicini a una lampada morta che a una viva
 ## vanno su un materiale spento.
 func _vetri_spenti() -> void:
+	# (i fari della statua non fanno più luce: si spegne anche il vetro)
+	for n in _sala.find_children("det_faro*", "MeshInstance3D", true, false):
+		var faro := n as MeshInstance3D
+		for s in faro.get_surface_override_material_count():
+			var v := faro.get_active_material(s) as BaseMaterial3D
+			if v and v.emission_enabled:
+				var spento := v.duplicate() as BaseMaterial3D
+				spento.emission_enabled = false
+				spento.albedo_color = Color(0.22, 0.24, 0.24)
+				spento.cull_mode = BaseMaterial3D.CULL_BACK
+				faro.set_surface_override_material(s, spento)
 	_lampade = _sala.find_child("sala_lampade", true, false) as MeshInstance3D
 	if _lampade == null or _lampade.mesh == null:
 		return
@@ -136,6 +203,8 @@ func _vetri_spenti() -> void:
 			nuova.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, dati)
 			nuova.surface_set_material(nuova.get_surface_count() - 1, mat)
 			continue
+		# (un vetro acceso non ha bisogno dei colori dei vertici: senza, usa uno shader che la sala ha già)
+		b.vertex_color_use_as_albedo = false
 		var punti: PackedVector3Array = dati[Mesh.ARRAY_VERTEX]
 		var indici: PackedInt32Array = dati[Mesh.ARRAY_INDEX]
 		var gruppi := [PackedInt32Array(), PackedInt32Array()]

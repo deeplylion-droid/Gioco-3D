@@ -203,6 +203,9 @@ func _crollo(s: float) -> Array:
 ## saltare: il tempo, o -1 (entro il tempo del guado più [constant RISALITA_MAX]).
 func _esci_dal_crollo(da: Vector3, s: float, lato: float, crollo: Array, fine_forzata := -INF) -> float:
 	var fine: float = fine_forzata if fine_forzata > -INF else (crollo[0] - 1.5 if s - float(crollo[0]) < float(crollo[1]) - s else crollo[1] + 1.5)
+	if fine_forzata == -INF and sala.stazione and (s - StazioneTunnel.PARATIA_S) * (fine - StazioneTunnel.PARATIA_S) < 0.0:
+		# (in mezzo c'è la paratia della stazione, calata fino in fondo: si esce dall'altra parte)
+		fine = crollo[1] + 1.5 if s > StazioneTunnel.PARATIA_S else crollo[0] - 1.5
 	# prima a guado fino a [param fine] (nel canale, davanti al gradino), poi sul gradino e sulla banchina
 	var q0 := sala.punto(fine) + sala.destra(fine) * lato * (sala.canale - SalaSottomarino.GRADINO_LARGO - 0.4)
 	var q := sala.punto(fine) + sala.destra(fine) * lato * (sala.canale + 1.0)

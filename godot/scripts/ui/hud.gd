@@ -35,6 +35,8 @@ const VOLTE_INVITO := 2
 const SEMPRE := ["girare_testa", "girare_corpo", "girare_coda", "manca_tessera"]
 const PUNTO_RESTA := 0.6
 const SALVATO := 1.6
+## (tenuta in memoria: a ogni salvataggio si rileggeva dal disco sul thread principale, 5 ms)
+const FIRMA_SALVATO := preload("res://assets/ui/icone/salvato.png")
 var aiuti: Aiuti
 var _segno: DisegnoPastello
 var _segno_t := 0.0
@@ -215,7 +217,11 @@ const INCHIOSTRO := Color8(22, 20, 24)
 func _tasto_scritto(nome: String, joy: bool, scuro := false) -> Control:
 	var t: Control
 	var suff := "_scuro" if scuro else ""
-	if joy and nome.length() <= 2:
+	var forma := ""
+	for f in SegnoJoypad.FORME:
+		if joy and Lingua.t(f) == nome:
+			forma = f
+	if joy and (nome.length() <= 2 or forma != ""):
 		# il bottone tondo del joypad non si allarga (a nove pezzi diventava un rombo)
 		t = _immagine(load(CARTELLI + "tasto_tondo_scuro.png") if scuro else DisegniComandi.texture("tasto_tondo"), Vector2(50, 50))
 	else:
@@ -227,6 +233,12 @@ func _tasto_scritto(nome: String, joy: bool, scuro := false) -> Control:
 		t = n
 	t.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	t.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var segno := SegnoJoypad.per(forma, 22.0, INCHIOSTRO if scuro else TreMani.CREMA)
+	if segno:
+		t.add_child(segno)
+		segno.position = Vector2(14, 14)
+		segno.size = segno.custom_minimum_size
+		return t
 	var l := Label.new()
 	l.text = nome
 	l.set_anchors_preset(Control.PRESET_FULL_RECT)

@@ -353,8 +353,8 @@ static func is_automated() -> bool:
 	return not come_nel_gioco and OS.get_cmdline_args().has("--script")
 
 
-## Vero solo nelle prove che devono girare come il gioco di chi gioca: anche con --script restano accesi il Regista, «Ti cerca», i gesti
-## delle mani, il risveglio.
+## Vero solo nella prova della strada intera (tests/test_strada_080.gd): anche se gira con --script, tutto quello che di solito si
+## spegne nei test (il Regista, «Ti cerca», i gesti delle mani, il risveglio) resta acceso come per chi gioca.
 static var come_nel_gioco := false
 
 

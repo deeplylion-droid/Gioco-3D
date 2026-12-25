@@ -21,6 +21,9 @@ func _run() -> void:
 	_stati()
 	await _specchio_vero()
 	await _doppio()
+	await _ricordo()
+	await _disco()
+	_luce_media()
 	await _masse()
 	print("RISULTATO: %d controlli ok, %d falliti" % [_ok, _no])
 	get_tree().quit(1 if _no > 0 else 0)
@@ -177,29 +180,137 @@ func _doppio() -> void:
 	await get_tree().process_frame
 
 
+func _ricordo() -> void:
+	print("L'acqua ricorda")
+	var w := WaterBody.new()
+	w.size = Vector2(6, 4)
+	w.level = 0.0
+	w.bottom = -1.0
+	w.capture_env_cubemap = false
+	add_child(w)
+	LinguaAcqua.segno(S.CE, Vector3(0, -0.6, 0))
+	check(not RicordoAcqua.passa(w), "con lei nell'acqua niente ricordi")
+	LinguaAcqua.segno(S.CALMA)
+	check(RicordoAcqua.passa(w, Vector2(0, -1)) and not RicordoAcqua.passa(w), "ne passa uno, e uno solo per volta")
+	var r: RicordoAcqua = w.get_node(^"Ricordo")
+	var finito := [false]
+	r.passato.connect(func(): finito[0] = true)
+	var risate := int(Audio.conteggio.get(&"ricordo_risata", 0))
+	var massimo := 0.0
+	var t := 0.0
+	while is_instance_valid(r) and t < 20.0:
+		massimo = maxf(massimo, r.quanta())
+		await get_tree().process_frame
+		t += 1.0 / 60.0
+	check(finito[0] and massimo == 1.0, "la vasca ricorda tutta, poi l'onda se lo riprende (%.1f s)" % t)
+	check(w.luce_ricordo == Color(0, 0, 0) and w.material.get_shader_parameter(&"ricordo") == 0.0, "e non resta niente acceso")
+	for i in 40:
+		await get_tree().process_frame
+	check(int(Audio.conteggio.get(&"ricordo_risata", 0)) == risate + 1, "poi uno ride, una volta sola")
+	RicordoAcqua.passa(w)
+	r = w.get_node(^"Ricordo")
+	for i in 120:
+		await get_tree().process_frame
+	LinguaAcqua.segno(S.ARRIVA, Vector3(0, -0.6, 0))
+	t = 0.0
+	while is_instance_valid(r) and t < 20.0:
+		await get_tree().process_frame
+		t += 1.0 / 60.0
+	for i in 40:
+		await get_tree().process_frame
+	check(int(Audio.conteggio.get(&"ricordo_risata", 0)) == risate + 1, "con lei nessuno ride")
+	check(t < 3.0, "se arriva lei il ricordo se ne va in fretta (%.1f s)" % t)
+	LinguaAcqua.segno(S.CALMA)
+	w.queue_free()
+	await get_tree().process_frame
+
+
+func _disco() -> void:
+	print("Il disco di mosaico sotto l'acqua")
+	var r := (load("res://assets/ambiente/sala/sala_piscina.glb") as PackedScene).instantiate()
+	add_child(r)
+	var c := WetSurfaceConverter.new()
+	add_child(c)
+	c.convert_root(r)
+	var m := (r.find_child("sala_piscina_rosa_venti", true, false) as MeshInstance3D).get_active_material(0) as ShaderMaterial
+	check(m != null and m.shader == WetSurfaceConverter.WET_SHADER and m.get_shader_parameter("ritaglio") == true,
+			"è una superficie che si bagna, col ritaglio: fra i trasparenti l'acqua non lo vedrebbe")
+	r.queue_free()
+	c.queue_free()
+	await get_tree().process_frame
+
+
+func _luce_media() -> void:
+	print("La luce che rimbalza sui muri")
+	var img := Image.create_empty(128, 128, false, Image.FORMAT_RGBAH)
+	img.fill(Color(0.02, 0.03, 0.04))
+	img.fill_rect(Rect2i(40, 40, 24, 24), Color(60000, INF, NAN))
+	var m := WaterEnvCapture.luce_media(img)
+	check(m.r >= 0.0 and m.g >= 0.0 and m.b >= 0.0 and m.r < 1.0 and is_finite(m.r + m.g + m.b),
+			"mai negativa né infinita, anche con una lampada enorme in vista (%s)" % m)
+
+
 func _masse() -> void:
 	print("Le masse d'acqua")
 	var prima: int = WaterManager.get_bodies().size()
 	var tutte: Array[WaterBody] = []
-	for i in 20:
+	for i in 60:
 		var w := WaterBody.new()
 		w.size = Vector2(2, 2)
 		w.simulate_ripples = false
 		w.capture_env_cubemap = false
-		w.position = Vector3(i * 10.0, 0, 0)
+		w.position = Vector3(i * 3.0, 0, 0)
 		add_child(w)
 		tutte.append(w)
-	_cam.global_position = Vector3(190, 1.6, 0)
+	_cam.global_position = Vector3(177, 1.6, 0)
 	for i in 30:
 		await get_tree().process_frame
 	var s: Array = WaterManager._scelte
-	check(prima == 0 and s.size() == 12, "agli shader ne vanno 12")
-	check(tutte[19] in s and tutte[8] in s and not tutte[7] in s, "le 12 più vicine, non le prime registrate")
-	check(WaterManager.get_bodies().size() == 20, "il gioco le vede tutte")
+	check(prima == 0 and s.size() == 48, "agli shader ne vanno 48")
+	check(tutte[59] in s and tutte[12] in s and not tutte[11] in s, "le 48 più vicine, non le prime registrate")
+	check(WaterManager.get_bodies().size() == 60, "il gioco le vede tutte")
 	_cam.global_position = Vector3(0, 1.6, 0)
 	for i in 30:
 		await get_tree().process_frame
-	check(WaterManager._scelte == tutte.slice(0, 12), "camminando cambiano, sempre nell'ordine di registrazione")
+	check(WaterManager._scelte == tutte.slice(0, 48), "camminando cambiano, sempre nell'ordine di registrazione")
+	# una sopra l'altra: l'acqua del piano di sotto, una vasca nella vasca, una che si sposta
+	var sopra := WaterBody.new()
+	sopra.size = Vector2(9, 9)
+	sopra.level = 5.0
+	sopra.bottom = 4.0
+	sopra.simulate_ripples = false
+	sopra.capture_env_cubemap = false
+	sopra.position = Vector3(6, 5, 1)
+	add_child(sopra)
+	for w in tutte.slice(20):
+		w.free()
+	for i in 30:
+		await get_tree().process_frame
+	# la mappa contro il conto di prima (tutte, una per una) in punti a caso, bordi compresi
+	var caso := RandomNumberGenerator.new()
+	caso.seed = 3
+	var mancate := 0
+	var ordine_no := 0
+	var viste := 0
+	for i in 20000:
+		var q := Vector3(caso.randf_range(-10, 70), 0, caso.randf_range(-8, 8))
+		var dalla_mappa: Array[Node] = WaterManager.acque_della_mappa(q)
+		viste += dalla_mappa.size()
+		var vere := WaterManager._scelte.filter(func(b): return b.contains_xz(q, 0.1))
+		for b in vere:
+			if not b in dalla_mappa:
+				mancate += 1
+		var trovate := dalla_mappa.filter(func(b): return b in vere)
+		if trovate != vere:
+			ordine_no += 1
+	check(mancate == 0, "la mappa non perde nessuna acqua (20000 punti)")
+	check(ordine_no == 0, "e le dà nell'ordine di prima")
+	check(viste < 20000, "lo shader ne guarda %.2f a punto invece di %d" % [viste / 20000.0, WaterManager._scelte.size()])
+	sopra.position.x = 40.0
+	for i in 30:
+		await get_tree().process_frame
+	check(sopra in WaterManager.acque_della_mappa(Vector3(40, 0, 1)) and not sopra in WaterManager.acque_della_mappa(Vector3(6, 0, 4)),
+			"una vasca che si sposta la mappa la segue")
 
 
 func check(cond: bool, cosa: String) -> void:

@@ -40,8 +40,6 @@ func _init(p: Player) -> void:
 func _ready() -> void:
 	_attuale = self
 	add_to_group(&"persist")
-	if not get_tree().node_added.is_connected(LeiTiRifa.aggancia_a):
-		get_tree().node_added.connect(LeiTiRifa.aggancia_a)
 
 
 func _physics_process(delta: float) -> void:
@@ -95,6 +93,15 @@ static func la_piu_mossa(nome: StringName = &"") -> Dictionary:
 		if (nome == &"" or c.nome == String(nome)) and c.mossa >= FERMA and (r.is_empty() or c.mossa > r.mossa):
 			r = c
 	return r
+
+
+## Come ti muovevi [param fa] secondi fa: {yaw, pitch, getto, passo}, per chi ti copia dal vivo. {} se non c'è.
+static func quando(fa: float) -> Dictionary:
+	if not is_instance_valid(_attuale) or _attuale._n < 2:
+		return {}
+	var giro := int(HZ * SECONDI)
+	var k := posmod(_attuale._i - 1 - clampi(int(fa * HZ), 0, _attuale._n - 1), giro)
+	return {"yaw": _attuale._dati[&"yaw"][k], "pitch": _attuale._dati[&"pitch"][k], "getto": _attuale._dati[&"getto"][k], "passo": _attuale._dati[&"passo"][k]}
 
 
 static func azzera() -> void:

@@ -46,6 +46,34 @@ Squadra meccaniche, 24 dicembre 2026, branch `lavoro/meccaniche`. L'uso di ogni 
 tregua), `mente_lei.gd` (una parola: `BEVE` fra le fasi «fuori»), `liquid_fill.gdshader` (unito a quello di interfaccia), `medusine.gd` (una riga), `project.godot`
 (azioni `copri` e `guarda_dietro`), `catalogo.gd` (rigenerato), `leva_grande.gd` e `sala_inseguimento.gd` (RispostaBersaglio su leva e paratie).
 
+## 0.8.0: nuoto, tubi, lucidatura, difesa
+
+**Nuoto** (`Player.nuoto`, `nuoto.gd`): cadi dove non tocchi, torni su, resti a galla con gli occhi un palmo sopra il pelo. 2 m/s, 2,7 di corsa; si parte
+piano e si scivola ancora dopo aver smesso, con la tanica piena si va più piano e più bassi. Contro un bordo (da 35 cm sotto a 75 sopra il pelo) ci si aggrappa e
+si risale. Si accende con `nuotabile = true` su un `WaterVolume` o un `WaterTank`; `non_ci_si_aggrappa` è il gruppo dei bordi vietati, `volume.scalette`
+sono i marker da cui si sale sempre, `corrente` e `metti_risucchio` tirano.
+
+**Tubi** (`Travaso`): due `WaterTank` e una valvola. I litri passano davvero, col loro colore, fino a pareggiare i peli; la bocca aperta tira chi nuota.
+Capienze delle vasche ricontrollate col getto nuovo: tornano, nessuna cambiata.
+
+**Lucidatura** (`tests/banco_attriti.gd`: ogni cosa provata da tutti i posti con un errore di mira di 2 gradi per E e 1,5 per il getto; `tests/banco_fermo.gd`:
+da quanti punti si vede qualcosa da usare). Prese al primo colpo:
+
+| Cosa | Prima | Adesso |
+|---|---|---|
+| Peluche della sala d'attesa (cinque) | 7-14% | 51-73% |
+| Cassetti dell'infermeria, il peggiore | 52% | 68% |
+| Rotelle della cassaforte | 60-63% | 65-77% |
+| Interruttore dell'infermeria | 73% | 77% |
+
+Le cause erano comuni: il corpo solido davanti al bersaglio fermava l'acqua (`WaterHitbox.sotto_la_pelle`); la mano prendeva la prima cosa incontrata e non la più
+vicina al mirino; E premuto un attimo prima o dopo andava perso (adesso si ricorda 0,15 s); un clic più corto di un tick non contava. Il resto degli errori è mira
+vera su cose piccole e vicine: si prende la cosa accanto, e il mirino lo dice. Sala pompe: 98-100%, un invito in vista dal 90-92% dei punti, mai a più di 0,7 s.
+Il banco non è una persona: i secondi in cui uno resta fermo a pensare vanno visti giocando.
+
+**Difesa**: prima non si capiva, lei non reagiva fino al terzo litro. Adesso dalla prima goccia: con la chiara si tira indietro a occhio strizzato, con la sua si sporge
+con la pupilla larga, e beve china su di te a occhio chiuso (`TreRisposte.verso`, `AcquaDiLei._piegala`; scatto `scatti/meccaniche/difesa_gesti.jpg`).
+
 ## Per chi costruisce le zone
 
 - Una fonte di luce viva: `SciaViva.lascia(punto_a_pelo_d_acqua, litri, durata)`. Dopo il blackout serve ogni 90 s di cammino.
@@ -56,8 +84,7 @@ tregua), `mente_lei.gd` (una parola: `BEVE` fra le fasi «fuori»), `liquid_fill
 
 ## Che cosa manca
 
-- **`test_enigma_giocattoli`: 91 controlli ok, 3 falliti**, tutti su un ostacolo solo, il cerchio in (0; 2,02) sul fondo della piscina: spinto 4 s contro quello, il pallone
-  ci passa sopra (124 cm dentro, 58 sopra il fondo). L'enigma si risolve comunque. Succede uguale con `carica_vecchia`: la causa non è trovata.
+- `test_enigma_giocattoli` è tornato verde nella 0.8.0 (94 su 94): il pallone non scavalca più il cerchio in (0; 2,02).
 - `test_mai_uno_scatto`: manca il campione di `pulci.gdshader` (atmosfera); i miei ci sono.
 - Boccioli ed esche (lamiere, campane, boe): servono modelli e posti nelle zone.
 - Interventi 7, 8, 9, 12 e il resto di 11: sono per la build delle zone nuove.
