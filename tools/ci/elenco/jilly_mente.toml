@@ -36,3 +36,7 @@ fps = 0
 [[test]]
 nome = "Lei: le tolgono il corpo a metà scena, e il gioco resta in piedi"
 file = "test_lei_sparisce.gd"
+
+[[test]]
+nome = "Lei: il regalo alla fossa"
+file = "test_regalo.gd"

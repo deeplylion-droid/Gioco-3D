@@ -75,7 +75,6 @@ var _flash_resta := 0.0
 var _dopo_flash := Stato.BLACKOUT
 var _zona := AABB()
 var _dentro := false
-var _lumini_messi := 0
 var _cam_env_prima: Environment
 var _sale_flash: Array = []
 
@@ -156,9 +155,16 @@ func _metti_lumini() -> void:
 	# (i punti sono quelli della nave intera; NELLA_NAVE è dove stanno i tecnici in sala_principale.tscn)
 	var tr := _tecnici.global_transform * NELLA_NAVE.affine_inverse()
 	# (0 e 2: l'1, nel corridoio del personale, è della Risalita)
-	for q in [[Vector3(-0.95, -8.58, 53.55), Vector3.FORWARD], [Vector3(-15.35, 0.47, 27.2), Vector3.RIGHT]]:
-		LuminoNotte.metti(self, tr * (q[0] as Vector3), tr.basis * (q[1] as Vector3), _lumini_messi * 2)
-		_lumini_messi += 1
+	LuminoNotte.metti(self, tr * Vector3(-0.95, -8.58, 53.55), tr.basis * Vector3.FORWARD, 0)
+	# (il muro del magazzino arriva col raccordo, che si carica a richiesta)
+	var r: Variant = _tecnici.get(&"raccordo_richiesta")
+	if r is RaccordoARichiesta and (r as RaccordoARichiesta).raccordo == null:
+		await (r as RaccordoARichiesta).pronto
+		await get_tree().physics_frame
+		await get_tree().physics_frame
+		if not is_inside_tree():
+			return
+	LuminoNotte.metti(self, tr * Vector3(-17.9, 0.47, 28.0), tr.basis * Vector3.RIGHT, 2)
 
 
 ## Gli stivaletti in fila davanti al cuore: un controluce basso e stretto dalla parte delle pompe. Dal posto da grande si

@@ -147,20 +147,12 @@ func _run() -> void:
 	await _frames(10)
 	check(_checkpoint() == CP + "CheckpointT7Inizio", "checkpoint: appena fuori dalla porta col maniglione (%s)" % _checkpoint())
 	var ok := true
-	for loc in [Vector3(51.6, 0, 1.4), Vector3(51.6, 0, 0.6), Vector3(51.6, 3.625, -6.2), Vector3(51.6, 3.625, -7.8)]:
+	# (qui le rapide sono spente e la rampa F2 è aperta, com'era: la strada vera, dalle rapide, la fanno test_strada e test_strada_080)
+	for loc in [Vector3(51.6, 0, 1.4), Vector3(51.6, 0, 0.6), Vector3(51.6, 3.625, -6.2), Vector3(50.0, 3.625, -7.8),
+			Vector3(44.55, 7.25, -7.8)]:
 		ok = ok and await _cammina_verso(tec.to_global(loc), 900)
-	# (0.8.0: la rampa F2 è murata, da L1 si passa dalle rapide)
-	var inn := level.get_node(^"60_rapide_innesto") as InnestoRapide
-	inn.porta_l1.interact(p)
-	await _frames(120)
-	check(inn.porta_l1.is_open and inn.rapide != null, "la porta tiepida di L1 si apre sulle rapide")
-	if inn.rapide:
-		var fermo: String = await RapideAPiedi.new(inn, p).vai()
-		check(fermo == "", "tutte le rapide a piedi, dagli scogli al giro (%s)" % fermo)
-		ok = ok and fermo == ""
-	ok = ok and await _cammina_verso(tec.to_global(Vector3(44.55, 7.25, -7.8)), 900)
 	await _frames(5)
-	check(ok and _checkpoint() == CP + "CheckpointRaccordo", "dalle rapide fuori sul pianerottolo: checkpoint (%s)" % _checkpoint())
+	check(ok and _checkpoint() == CP + "CheckpointRaccordo", "su per le due rampe fino al pianerottolo: checkpoint (%s)" % _checkpoint())
 	var grata := PhysicsRayQueryParameters3D.create(tec.to_global(Vector3(44.2, 8.0, -7.8)), tec.to_global(Vector3(42.5, 8.0, -7.8)))
 	grata.exclude = [p.get_rid()]
 	check(not space.intersect_ray(grata).is_empty(), "la grata chiude la scala degli interni")

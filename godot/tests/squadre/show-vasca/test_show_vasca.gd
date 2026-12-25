@@ -359,6 +359,7 @@ func _spettacolo() -> void:
 	prova("poi lei torna a cullare", v.rete.fase in [ReteShow.Fase.CULLA, ReteShow.Fase.TORNA])
 	prova("si scende al bordo dal corridoio", await cammina(Vector3(0.0, 0, 15.0), 0.4, false, 12.0) and absf(qui().y) < 0.1)
 	prova("checkpoint del bordo", v.tappa == &"bordo")
+	prova("la porta alle spalle si è chiusa: di là non c'è più niente", v._sipario_porta.visible and v._sipario_porta.collision_layer != 0)
 
 
 func _argano() -> void:
