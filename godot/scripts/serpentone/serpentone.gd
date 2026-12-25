@@ -95,7 +95,7 @@ var _voce_t := 0.0
 
 
 static func risorse() -> Array:
-	return [NastriPetto.MESH, DIR + "serpentone_tubi.res", DIR + "rumore.jpg", "res://shaders/serpentone/vetroresina.gdshader",
+	return [DIR + "serpentone_tubi.res", DIR + "rumore.jpg", "res://shaders/serpentone/vetroresina.gdshader",
 			"res://shaders/serpentone/tenda.gdshader", "res://shaders/serpentone/corsa_schermo.gdshader"]
 
 
@@ -713,6 +713,8 @@ func _su_tratto(d: Dictionary) -> void:
 			_davanti_via = 0.0
 		"cuscino":
 			_cuscino()
+		"braccia":
+			Audio.corsa.modo(&"vuoto")
 		"risucchio":
 			Audio.suona(&"risucchio", null, 0.0)
 		"affondo":
@@ -785,6 +787,9 @@ func _affondo(delta: float) -> void:
 	_respinta = move_toward(_respinta, 0.0, delta / 0.9)
 	if affondo_t < 0.0:
 		return
+	# (l'ultimo mezzo secondo dell'avviso è silenzio vero)
+	if affondo_t < AVVISO - 0.5 and affondo_t + delta >= AVVISO - 0.5:
+		Audio.silenzio(0.5)
 	affondo_t += delta
 	if affondo_t > AVVISO + _finestra:
 		affondo_t = -1.0
