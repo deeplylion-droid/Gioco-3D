@@ -1,6 +1,6 @@
 extends Node
 ## La vasca dello show col giocatore vero (in fretta, senza schermo): la soluzione intera, i salti, il getto, la caduta.
-##   run.gd -- res://tests/squadre/show-vasca/test_show_vasca.gd [soluzione|acqua|salti|acrobata|note|spettacolo|argano|attacco|tappe]
+##   run.gd -- res://tests/squadre/show-vasca/test_show_vasca.gd [soluzione|acqua|salti|acrobata|note|spettacolo|argano|attacco|tappe|pubblico|banchina]
 
 const PROVA := preload("res://tests/show/prova_show.gd")
 var ok := 0
@@ -124,7 +124,7 @@ func _somma(d: Dictionary) -> float:
 func _run() -> void:
 	Engine.time_scale = 1.0
 	var solo := OS.get_cmdline_user_args().slice(1)
-	for t in ["salti", "acqua", "acrobata", "soluzione", "note", "spettacolo", "argano", "attacco", "tappe", "pubblico"]:
+	for t in ["salti", "acqua", "acrobata", "soluzione", "note", "spettacolo", "argano", "attacco", "tappe", "pubblico", "banchina"]:
 		if solo.is_empty() or t in solo:
 			print("== ", t)
 			await call("_" + t)
@@ -132,6 +132,92 @@ func _run() -> void:
 		prova("lei in vista %.0f s fra spettacolo, argano, attraversata e ultima nota (al massimo 100)" % _vista, _vista < 100.0)
 	print("RISULTATO: %d ok, %d falliti" % [ok, no])
 	get_tree().quit(1 if no else 0)
+
+
+## Vero se sta dietro la barriera della banchina destra (dove ci sono le quinte accatastate).
+func _dietro() -> bool:
+	return qui().x > 9.25 and qui().z < 13.05 and qui().z > -13.0
+
+
+## Spinge verso [param w] (locale) per [param s] secondi, saltando ogni tanto; vero se non è mai finito dietro.
+func _spinge(w: Vector3, s: float, corri := false) -> bool:
+	var fuori := true
+	if corri:
+		Input.action_press(&"sprint")
+	Input.action_press(&"move_forward")
+	for i in int(s * 60):
+		var d := w - qui()
+		p.set_look(atan2(-d.x, -d.z), 0.0)
+		if i % 40 == 20:
+			Input.action_press(&"jump")
+		elif i % 40 == 30:
+			Input.action_release(&"jump")
+		await get_tree().physics_frame
+		fuori = fuori and not _dietro()
+	for a: StringName in [&"move_forward", &"sprint", &"jump"]:
+		Input.action_release(a)
+	return fuori
+
+
+## La banchina delle quinte: non ci si entra a piedi, di corsa, saltando o a nuoto, e non ci si incastra provandoci.
+func _banchina() -> void:
+	for q: Array in [["dritto", Vector3(9.9, 0.05, 15.8), Vector3(9.95, 0, 6.0)], ["contro il muro", Vector3(10.1, 0.05, 14.6), Vector3(10.4, 0, 6.0)],
+			["dallo spigolo", Vector3(8.4, 0.05, 14.8), Vector3(9.6, 0, 11.8)], ["rasente al bordo", Vector3(9.35, 0.05, 15.0), Vector3(9.3, 0, 8.0)]]:
+		for corri: bool in [false, true]:
+			await _nuova(&"bordo")
+			v.rete.pos = ReteShow.NODI["B"]
+			v.rete._cambia(ReteShow.Fase.CHIUSA)
+			p.teleport(v.to_global(q[1]), 0.0)
+			await attendi(0.4)
+			var fuori := await _spinge(q[2], 4.0, corri)
+			var fin := qui()
+			prova("%s, %s: resta fuori (%s)" % [q[0], "di corsa saltando" if corri else "a piedi saltando", fin.snappedf(0.01)], fuori)
+			if q[0] == "dallo spigolo":
+				await finche(func(): return p.nuoto.attivo(), 1.0)
+			if p.nuoto.attivo():
+				# (dallo spigolo si finisce in vasca: ci si deve staccare)
+				await _spinge(Vector3(4.0, 0, 9.0), 4.0)
+				prova("%s: caduto in acqua, nuota via (%s)" % [q[0], qui().snappedf(0.01)], qui().distance_to(fin) > 1.5)
+			else:
+				prova("%s: torna indietro, non è incastrato" % q[0], await cammina(Vector3(6.0, 0, 15.6), 0.5, false, 5.0))
+	# sul filo del muretto non si cammina: sarebbe una strada che salta la vasca
+	for q: Array in [["est", Vector3(8.88, 0.05, 14.6), 8.88], ["ovest", Vector3(-8.88, 0.05, 6.0), -8.88]]:
+		await _nuova(&"bordo")
+		v.rete.pos = ReteShow.NODI["B"]
+		v.rete._cambia(ReteShow.Fase.CHIUSA)
+		p.teleport(v.to_global(q[1]), 0.0)
+		var lontano := INF
+		Input.action_press(&"move_forward")
+		for i in 60 * 8:
+			var d := Vector3(q[2], 0, -12.0) - qui()
+			p.set_look(atan2(-d.x, -d.z), 0.0)
+			await get_tree().physics_frame
+			if p.is_on_floor() and not p.nuoto.attivo():
+				lontano = minf(lontano, qui().z)
+		Input.action_release(&"move_forward")
+		prova("sul filo del muretto %s non si cammina (in piedi fino a z %.1f)" % [q[0], lontano], lontano > (12.4 if q[2] > 0 else 5.0))
+	# a nuoto, sotto il muretto: al centro della parete, nell'angolo col bordo, vicino al palco
+	for q: Array in [["a nuoto sotto le quinte", Vector3(7.8, -0.5, 10.5), Vector3(10.0, 0, 10.5)], ["a nuoto nell'angolo", Vector3(8.0, -0.5, 12.0), Vector3(9.9, 0, 13.6)],
+			["a nuoto sotto le corde", Vector3(7.8, -0.5, 1.2), Vector3(10.0, 0, 1.2)], ["a nuoto verso il palco", Vector3(7.8, -0.5, -11.5), Vector3(10.0, 0, -12.6)]]:
+		await _nuova(&"bordo")
+		v.rete.pos = ReteShow.NODI["B"]
+		v.rete._cambia(ReteShow.Fase.CHIUSA)
+		p.teleport(v.to_global(q[1]), 0.0)
+		await finche(func(): return p.nuoto.attivo(), 2.0)
+		await attendi(1.0)
+		var fuori := await _spinge(q[2], 6.0)
+		var fin := qui()
+		prova("%s: non sale dietro (%s)" % [q[0], fin.snappedf(0.01)], fuori and p.nuoto.attivo())
+		await _spinge(Vector3(3.5, 0, fin.z * 0.7), 4.0)
+		prova("%s: si stacca (%s)" % [q[0], qui().snappedf(0.01)], Vector2(qui().x - fin.x, qui().z - fin.z).length() > 1.5)
+	# dal palco, lungo il labbro davanti al boccascena
+	await _nuova(&"palco")
+	p.teleport(v.to_global(Vector3(8.4, 0.5, -13.15)), 0.0)
+	await attendi(0.4)
+	prova("dal palco, lungo il labbro: resta fuori", await _spinge(Vector3(10.0, 0, -12.9), 4.0))
+	prova("dal palco: non è incastrato (%s)" % qui().snappedf(0.01), await cammina(Vector3(6.0, 0, -14.5), 0.6, false, 5.0) or p.nuoto.attivo())
+	if GameState.is_dying:
+		_basta_morte()
 
 
 ## I cartoni si muovono solo quando non li guardi: si voltano, e la volta dopo la prima fila è sul bordo.

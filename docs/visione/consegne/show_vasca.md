@@ -70,7 +70,8 @@ corridoio d'uscita). Spento: porta degli artisti chiusa, C3 aperta, com'era.
 - Parete destra (`parete_destra.gd`): quinte dipinte accatastate coi disegni del fondale, scaletta alla marinara fino al traliccio, corde coi contrappesi e due sacchi, altre quinte in fondo. Una lampada di guardia blu, senza ombre (il giallo qui vuol dire riparo). La banchina era aperta dal capo del bordo: ora c'è la barriera.
 - Faro: il disco sul muro era il fondo aperto del cono di foschia. Ora il cono si spegne prima; anche il bordo del cerchio di luce è più sfumato.
 - Costo dalla tribuna, preset alto: 1006 chiamate di disegno (prima 1017) e 887 mila triangoli (prima 926 mila), perché il filo della festa ora è un pezzo solo ripetuto.
-- `test_show_vasca` 71 su 71, `test_show_montato` 24 su 24, `check_scripts` 0 errori, posizionamento della vasca senza casi nuovi. Foglio: `081_prima_dopo.jpg` (le ultime due righe al preset basso).
+- Barriere provate col giocatore vero (`test_show_vasca.gd banchina`). Sul filo del muretto, 20 cm davanti alla barriera, si camminava dal bordo al palco senza toccare la vasca, anche nella 0.8.0: chiuso a est e a ovest.
+- `test_show_vasca` 99 su 99, `test_show_montato` 24 su 24, `check_scripts` 0 errori, posizionamento della vasca senza casi nuovi. Foglio: `081_prima_dopo.jpg` (le ultime due righe al preset basso).
 
 ### Scatti
 `docs/visione/scatti/show-vasca/`: `foglio_alto.jpg` (nove momenti; bordo, palco, riverenza e galleria sono di prima dei valori nuovi di luce), `foglio_basso.jpg` (tre al preset basso), `cartolina1.jpg`, `presa.jpg`; i vecchi in `vecchi/`.
