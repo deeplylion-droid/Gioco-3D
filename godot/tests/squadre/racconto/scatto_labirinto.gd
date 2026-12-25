@@ -1,6 +1,6 @@
 extends Node3D
 ## Il labirinto dei cieli coi disegni falsi, senza il fiume attorno (il fiume intero con llvmpipe non sta in memoria): arrivo, buca, ritorno.
-## Uso: ... --script res://tests/run.gd -- res://tests/squadre/racconto/scatto_labirinto.gd <cartella>
+## Uso: ... --script res://tests/run.gd -- res://tests/squadre/racconto/scatto_labirinto.gd <cartella> [no: solo il gesto]
 
 
 class Casa extends Node3D:
@@ -70,6 +70,19 @@ func _run() -> void:
 	var s := (load("res://innesti/fiume/31_racconto_falsi.tscn") as PackedScene).instantiate() as IncrociLabirinto
 	casa.add_child(s)
 	GameState.luci = GameState.Luci.BLACKOUT
+	if OS.get_cmdline_user_args().has("no"):
+		# solo il gesto del quarto incrocio, con le luci del labirinto: il foglio, te, e i tre no
+		_luce.visible = false
+		var falso := s.strada.falsi.incroci[4].falso as Node3D
+		await _qui(StradaFalsi.INCROCI[4].cella, (falso.global_position + s.cubo.global_position + Vector3.UP * 0.7) * 0.5, 0.6)
+		var prima := 0.0
+		for quando: float in [0.8, 1.7, 2.15, 2.45, 2.75, 3.05]:
+			while s.no._t < quando and prima <= s.no._t:
+				prima = s.no._t
+				await get_tree().process_frame
+			await _scatta("no_%03d" % int(quando * 100))
+		get_tree().quit()
+		return
 	for n: int in [1, 3, 4]:
 		var i: Dictionary = StradaFalsi.INCROCI[n]
 		var mira := (s.strada.falsi.incroci[n].falso as Node3D).global_position
