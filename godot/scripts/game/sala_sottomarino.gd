@@ -2281,6 +2281,53 @@ func _lampada_gabbia(nodo: Node3D, s: float, lato: float) -> void:
 	o.shadow_enabled = false
 	nodo.add_child(o)
 	o.global_position = l.global_position - r * lato * 0.4
+	_lampade.append([s, o, g, true, o.light_energy, null])
+
+
+# --- le lampade che muoiono (squadra tunnel, visione, 3) ---------------------------------------------------------------
+
+## Mentre ti insegue, ogni lampada muore quando ci passa sotto lei: mai davanti a te. Dal vetro dopo si vede il ramo già corso,
+## tutto nero. Ripartendo da un checkpoint quelle davanti sono di nuovo accese. Falso: restano accese (0.7.0).
+static var lampade_muoiono := true
+## Le ultime, all'approdo, restano: lì si deve vedere il portello.
+const LAMPADE_FINO := 530.0
+## [s, luce, globo, viva, energia, materiale acceso]
+var _lampade: Array = []
+
+
+func _spegni_lampade() -> void:
+	for l in _lampade:
+		if l[3] and float(l[0]) < lei_s and float(l[0]) < LAMPADE_FINO:
+			l[3] = false
+			var luce: OmniLight3D = l[1]
+			var tw := create_tween()
+			# (un ultimo guizzo, poi niente)
+			tw.tween_property(luce, "light_energy", float(l[4]) * 1.7, 0.05)
+			tw.tween_property(luce, "light_energy", 0.0, 0.20)
+			tw.tween_callback(func() -> void:
+				if not l[3]:
+					luce.visible = false)
+			_globo(l, false)
+			Audio.suona_limitato("lampada_muore", 0.3, &"rele_clac", luce.global_position, -9.0, 0.85)
+
+
+func _globo(l: Array, acceso: bool) -> void:
+	var g := l[2] as MeshInstance3D
+	if g == null:
+		return
+	if l[5] == null:
+		l[5] = g.material_override
+	g.material_override = l[5] if acceso else _mat("globo_morto", Color(0.10, 0.10, 0.09), 0.35)
+
+
+## Ripartendo a [param s]: morte quelle alle spalle di lei, accese le altre.
+func _rimetti_lampade(s: float) -> void:
+	for l in _lampade:
+		var viva := not lampade_muoiono or float(l[0]) >= s or float(l[0]) >= LAMPADE_FINO
+		l[3] = viva
+		(l[1] as OmniLight3D).light_energy = l[4]
+		(l[1] as OmniLight3D).visible = viva
+		_globo(l, viva)
 
 
 ## Un oblò sul muro (dal lato [param lato]) a [param s]: anello d'ottone e vetro col mare finto illuminato dietro,
@@ -2664,7 +2711,7 @@ func _process(delta: float) -> void:
 	if attivo and not _curva_passata and bersaglio == null and _s_bersaglio > PRIMA_CURVA:
 		_curva_passata = true
 		prima_curva_passata.emit()
-	if attivo and lei and lei_stato == Lei.VIA and bersaglio == null:
+	if attivo and lei and lei_stato == Lei.VIA and bersaglio == null and not finito:
 		_guarda_la_presa()
 	var pg := GameState.player
 	if attivo and pg and is_instance_valid(pg) and bersaglio == null:
@@ -2746,6 +2793,8 @@ func _process(delta: float) -> void:
 					lei_stato = Lei.INSEGUE
 					_lei_t = vantaggio
 					lei_tunnel.insegui()
+	if lampade_muoiono and not finito:
+		_spegni_lampade()
 	_metti_lei(delta)
 
 
@@ -2870,6 +2919,7 @@ func riparti_da(s: float) -> void:
 	_curva_passata = s > PRIMA_CURVA
 	_s_bersaglio = s
 	var ferma := stazione != null and stazione.riparti_da(s)
+	_rimetti_lampade(s - distanza_max if s > 20.0 else -TESTA - 1.0)
 	# (il serbatoio pieno quando il giocatore è rimesso al checkpoint: la ripartenza rimette anche lo zaino com'era)
 	GameState.player_respawned.connect(func():
 		var p := GameState.player
@@ -4005,6 +4055,8 @@ func _lampada(nodo: Node3D, s: float, lato: float, y: float, energia: float) -> 
 	o.omni_attenuation = 1.3
 	nodo.add_child(o)
 	o.global_position = l.global_position - r * 0.4
+	if not nodo is StazioneTunnel:
+		_lampade.append([s, o, g, true, o.light_energy, null])
 
 
 ## L'involucro convesso della lampada a gabbia (SottomarinoArrediA2._involucro: la sua mesh ha 15 mila facce,
