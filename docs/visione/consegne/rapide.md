@@ -50,7 +50,7 @@ tremito, e i lampi diventano un chiarore lento a meno di metà forza.
 ## Stato (25 dicembre)
 
 - **Montata nella sala.** Provato senza schermo col giocatore vero: a piedi dalla sala pompe a L1, dentro fino alla pedana, e dalla terrazza per T e
-  C2 fino al fiume (`test_strada` 42 su 42; in mezzo un teletrasporto, la strada interna la provano gli altri test); le sette ripartenze montate;
+  C2 fino al fiume (`test_strada`, i tratti delle rapide; in mezzo un teletrasporto, la strada interna la provano gli altri test); le sette ripartenze montate;
   caricamento, attesa e liberazione. Il fotogramma più lungo mentre si costruisce: 77-118 ms senza schermo (era 769).
 - Test della zona: strada, scene, giro, ripartenze, ingresso, innesto, stupore.
 - Posizionamento in quattro stati (inizio, notte, dopo il giro, montata nella sala): nessun oggetto sospeso, niente di coperto. Casi voluti, con
@@ -65,7 +65,6 @@ tremito, e i lampi diventano un chiarore lento a meno di metà forza.
 - Mai girata su una scheda vera, né vista in movimento: solo scatti fermi col renderer software e test senza schermo. Tutta la zona a piedi, montata nella sala
   e senza teletrasporti, non l'ha fatta nessuno.
 - Suoni mai ascoltati, nemmeno il nastro degli uccelli (fatto da `assets_src/rapide/uccelli.py`, guardato solo nello spettro).
-- Lei usa ancora la mente semplice della zona (`RapideGioco._mente`), non gli specchi di `Lei` (jilly-mente).
 - La testa aperta nell'ombra dell'agnellino non si distingue: si vede un'ombra lunga, sua, che arriva verso chi guarda.
 - L'orma: la mano è in posa col comando delle braccia, non con la clip `ripassa_orma`; da due metri e mezzo il dito si legge poco.
 - «Riduci movimento» nel giro e la seconda preda «Ce l'hai» mancano.

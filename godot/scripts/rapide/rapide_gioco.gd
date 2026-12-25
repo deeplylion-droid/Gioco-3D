@@ -51,6 +51,7 @@ var _t_pedana := 0.0
 var _grado: StringName = &""
 var _in_acqua := 0.0
 var _disturba := false
+var _specchio_ora: AcquaDiLei
 var _attesa := 4.0
 
 
@@ -382,7 +383,6 @@ func _mente(p: Vector3, delta: float) -> void:
 		var a := specchio_vicino(p)
 		if a and a.chiama():
 			_attesa = randf_range(9.0, 14.0)
-			tubo.corre(StringName(String(a.name).trim_prefix("Lei_")))
 		else:
 			_attesa = 1.0
 
@@ -446,6 +446,11 @@ func luce_adesso() -> Vector4:
 ## La luce di lei negli shader dell'acqua e della roccia.
 func _scrivi_lei() -> void:
 	var a := AcquaDiLei.chi_la_usa()
+	# (chiunque la mandi, la zona o la sua mente: se va a una pozza della gola la si sente passare nel tubo)
+	if a != _specchio_ora:
+		_specchio_ora = a
+		if a and a in specchi.values():
+			tubo.corre(StringName(String(a.name).trim_prefix("Lei_")))
 	var dove := Vector3(0, -90, 0)
 	var k := 0.0
 	var quiete := 0.0
