@@ -25,7 +25,6 @@ func prepara(z: RapideGioco) -> void:
 	bambino = (load("res://scenes/creature/bambino_agnello.tscn") as PackedScene).instantiate() as Bambino
 	add_child(bambino)
 	bambino.remove_from_group(&"bambini")
-	bambino.set_process(false)
 	var calmo := bambino.get_node("Calmo") as Node3D
 	var vero := bambino.get_node("Rivelato") as Node3D
 	calmo.visible = true

@@ -31,14 +31,17 @@ var rapide: RapideGioco
 var porta_l1: PortaManiglione
 var porta_t: PortaManiglione
 var _chiesti: PackedStringArray = []
+var _da_chiedere: PackedStringArray = []
 var _tenuti: Array[Resource] = []
 var _costruendo := false
 var _riga: Array[Node3D] = []
 
 
 static func risorse() -> PackedStringArray:
-	var out := PackedStringArray([SCENA, "res://assets/rapide/roccia_rapide.glb", "res://assets/rapide/fenicottero.glb", "res://assets/rapide/alture.png", "res://assets/rapide/collisioni_rapide.scn", "res://assets/rapide/uccelli_nastro_loop.ogg", "res://assets/storia_disegni/disegno_r2.jpg", "res://scenes/creature/bambino_agnello.tscn",
+	var out := PackedStringArray([SCENA, "res://assets/rapide/roccia_rapide.glb", "res://assets/rapide/fenicottero.glb", "res://assets/rapide/alture.png", "res://assets/rapide/collisioni_rapide.scn", "res://assets/storia_disegni/disegno_r2.jpg", "res://scenes/creature/bambino_agnello.tscn",
 			"res://assets/fiume_lento/mat_cemento.tres"])
+	for k in ["roccia_ocra_col", "roccia_ocra_nrm", "roccia_ocra_orh", "cemento_nrm"]:
+		out.append("res://assets/fiume_lento/texture/%s.jpg" % k)
 	for m in MODELLI:
 		out.append(GIUNGLA % m)
 	for f in ResourceLoader.list_directory("res://assets/rapide/shader/"):
@@ -230,10 +233,15 @@ func _process(_d: float) -> void:
 		return
 	if _chiesti.is_empty():
 		_chiesti = risorse()
-		for f in _chiesti:
-			var st := ResourceLoader.load_threaded_get_status(f)
-			if st != ResourceLoader.THREAD_LOAD_IN_PROGRESS and st != ResourceLoader.THREAD_LOAD_LOADED:
-				Game.carica_in_thread(f)
+		_da_chiedere = _chiesti.duplicate()
+		return
+	# (uno a fotogramma: chiederli tutti insieme ne costava uno da 60 ms)
+	if not _da_chiedere.is_empty():
+		var f := _da_chiedere[-1]
+		_da_chiedere.resize(_da_chiedere.size() - 1)
+		var st := ResourceLoader.load_threaded_get_status(f)
+		if st != ResourceLoader.THREAD_LOAD_IN_PROGRESS and st != ResourceLoader.THREAD_LOAD_LOADED:
+			Game.carica_in_thread(f)
 		return
 	for f in _chiesti:
 		if Game.stato_thread(f) == ResourceLoader.THREAD_LOAD_IN_PROGRESS:
@@ -241,6 +249,9 @@ func _process(_d: float) -> void:
 	for f in _chiesti:
 		var r := ResourceLoader.load_threaded_get(f) if ResourceLoader.load_threaded_get_status(f) == ResourceLoader.THREAD_LOAD_LOADED else load(f)
 		_tenuti.append(r)
+	_costruendo = true
+	await get_tree().process_frame
+	_costruendo = false
 	_metti(true)
 
 
@@ -259,6 +270,8 @@ func _metti(a_pezzi: bool) -> void:
 		await z.pronta
 	if not is_instance_valid(z) or not z.is_inside_tree():
 		return
+	if a_pezzi:
+		await get_tree().process_frame
 	GameState.ripristina(z)
 	rapide = z
 	_costruendo = false

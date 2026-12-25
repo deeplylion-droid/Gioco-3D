@@ -37,7 +37,7 @@ func _process(delta: float) -> void:
 	var sala := get_parent()
 	if sala == null:
 		return
-	var rapide := sala.get_node_or_null(^"Rapide")
+	var rapide := sala.get_node_or_null(^"60_rapide_innesto")
 	if rapide and AttesaZone.e_pronta(&"rapide"):
 		_una_volta(&"rapide", rapide.get(&"rapide") as Node3D, _vesti_rapide)
 	if AttesaZone.e_pronta(&"tunnel"):

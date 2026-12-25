@@ -298,6 +298,19 @@ func _torce() -> void:
 		v.append(Vector4(q[0], y + h + 0.40, q[1], 1.0))
 	v.append(Vector4.ZERO)
 	_v_torce = v
+	# l'ingresso: il riverbero del tramonto dietro la curva, basso e radente. È la luce d'oro che si vedeva sotto la porta
+	var o := OmniLight3D.new()
+	o.name = "RiverberoIngresso"
+	o.light_color = Color(1.0, 0.52, 0.17)
+	o.light_energy = LUCE_TORCIA
+	o.omni_range = 7.0
+	o.omni_attenuation = 0.8
+	o.position = Vector3(3.3, 0.55, 3.1)
+	o.distance_fade_enabled = true
+	o.distance_fade_begin = 16.0
+	o.set_meta(&"risveglio_ignora", true)
+	add_child(o)
+	_luci_torce.append(o)
 	m_acqua.set_shader_parameter(&"torce", v)
 
 
@@ -421,15 +434,17 @@ func lucine() -> void:
 	var y0 := a_terra(29.9, 5.6) - 0.02
 	palo.height = 4.12 - y0
 	_mesh(palo, _legno, Vector3(29.9, (4.12 + y0) * 0.5, 5.6)).name = "Palo"
-	var bulbi := [[], [], [], []]
 	# [da, a, cala]: da una palma all'altra, da una torcia al muro; mai sotto i 2,3 m sulla strada
 	for q in [[Vector3(25.6, 3.6, -5.5), Vector3(34.4, 4.2, -4.4), 0.7], [Vector3(34.4, 4.2, -4.4), Vector3(29.9, 4.0, 5.6), 0.9], [Vector3(29.9, 4.0, 5.6), Vector3(40.3, 3.1, 3.6), 0.9], [Vector3(34.4, 4.2, -4.4), Vector3(40.3, 3.1, 3.6), 0.7]]:
 		var n := int(q[0].distance_to(q[1]) / 0.55)
 		var filo := []
+		var bulbi := [[], [], [], []]
 		for i in n + 1:
 			var k := float(i) / n
 			var p: Vector3 = q[0].lerp(q[1], k) + Vector3.DOWN * q[2] * sin(k * PI)
-			bulbi[i % 4].append([sfera, Transform3D(Basis.IDENTITY, p)])
+			# (niente lampadina sui due attacchi: finirebbe dentro il palo)
+			if i > 0 and i < n:
+				bulbi[i % 4].append([sfera, Transform3D(Basis.IDENTITY, p)])
 			if i < n:
 				var k2 := float(i + 1) / n
 				var p2: Vector3 = q[0].lerp(q[1], k2) + Vector3.DOWN * q[2] * sin(k2 * PI)
@@ -439,7 +454,10 @@ func lucine() -> void:
 				c.height = p.distance_to(p2)
 				c.radial_segments = 4
 				filo.append([c, Transform3D(Basis(Quaternion(Vector3.UP, (p2 - p).normalized())), (p + p2) * 0.5 + Vector3.UP * 0.075)])
-		unisci(filo, _ferro, "Lucine_corda", false)
+		# (le lampadine sono figlie della loro corda: quando la nave la dondola vanno con lei)
+		var corda := unisci(filo, _ferro, "Lucine_corda", false)
+		for k in 4:
+			unisci(bulbi[k], _m_lucine[k], "Lucine_%d" % k, false, corda)
 		var o := OmniLight3D.new()
 		o.position = (q[0] + q[1]) * 0.5 + Vector3.DOWN * q[2] * 1.3
 		o.light_color = Color(1.0, 0.66, 0.30)
@@ -460,8 +478,6 @@ func lucine() -> void:
 		o.set_meta(&"risveglio_ignora", true)
 		add_child(o)
 		_lucine.append(o)
-	for k in 4:
-		unisci(bulbi[k], _m_lucine[k], "Lucine_%d" % k, false)
 
 
 ## Quanto sono accese le lucine (0-1).

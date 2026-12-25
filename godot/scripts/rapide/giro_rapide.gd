@@ -74,8 +74,11 @@ func prepara(z: RapideGioco) -> void:
 	add_child(gommone)
 	gommone.costruisci(z.guscio, Color(0.95, 0.72, 0.10))
 	gommone.transform = Transform3D(Basis(Vector3.UP, 0.4), Vector3(17.4, z.guscio.a_terra(17.4, 25.2, -1.0) + 0.02, 25.2))
+	await z.respiro()
 	_acqua_del_giro()
-	_nastro_e_balcone()
+	await z.respiro()
+	await _nastro_e_balcone()
+	await z.respiro()
 	luce_lava = OmniLight3D.new()
 	luce_lava.name = "jilly_cratere"
 	luce_lava.light_color = Color(1.0, 0.28, 0.08)
@@ -328,6 +331,7 @@ func _nastro_e_balcone() -> void:
 		g.size = Vector3(0.14, 0.5, v.length() + 1.0)
 		var r := zona.guscio._mesh(g, zona.guscio._legno, (a + b) * 0.5 + Vector3(0, 0.10, s * 1.05), true, _nastro)
 		r.basis = base
+	await zona.respiro()
 	# la galleria: pavimento di cemento, muro di fuori, soffitto
 	# (il muro di dentro ha il buco da cui arriva il canale, x 31-34, e si ferma sotto la terrazza)
 	for q in [[Vector3(33.4, 0.3, 3.2), Vector3(16.7, -6.6, -10.05)], [Vector3(33.4, 16.5, 0.3), Vector3(16.7, 1.6, -11.72)], [Vector3(23.6, 9.6, 0.3), Vector3(18.9, -2.0, -8.42)], [Vector3(0.3, 16.0, 3.4), Vector3(33.5, 1.2, -10.05)]]:
@@ -346,6 +350,7 @@ func _nastro_e_balcone() -> void:
 		bx.size = q[0]
 		zona.guscio._mesh(bx, muro, q[1], true, _nastro).name = "Muro"
 		zona.guscio.scatola(bx.size, q[1], &"cemento")
+	await zona.respiro()
 	# tre lampade a gabbia lungo la salita, attaccate al muro di fuori
 	for i in 3:
 		var q := a.lerp(b, 0.12 + 0.36 * i) + Vector3(0, 1.9, -1.52)
@@ -418,7 +423,7 @@ func _cade() -> void:
 			zona.guscio.lucina(3 - i, 0.0)
 			Audio.suona(&"lucina_tic", zona.guscio.posto_lucine(3 - i), 4.0, 0.8 + 0.08 * i))
 		spegne.tween_interval(0.10)
-	Audio.suona(&"catena_tirata", zona.sole.luce, 4.0, 0.7)
+	Audio.suona(&"sole_cade", zona.sole.luce)
 	zona.sole.cadi()
 	RegiaLuce.imposta_stato(&"rapide", &"nera", 0.6)
 	get_tree().create_timer(NERO, false).timeout.connect(func() -> void: Audio.silenzio(3.0))
@@ -486,8 +491,7 @@ func _notte(s: float) -> void:
 		zona.sole.lampeggia(SoleFinto.POSA_IN_PIEDI)
 	if s > CRATERE and _una(&"cratere"):
 		RegiaLuce.imposta_stato(&"rapide", &"morta", 0.8)
-		Audio.suona(&"nave_colpo_lontano", zona, 6.0, 0.7)
-		Audio.suona(&"cancello_fine", zona, 2.0, 0.5)
+		Audio.suona(&"cratere_apre", luce_lava)
 	var k := smoothstep(CRATERE, CRATERE + 0.7, s) * (0.85 + 0.15 * sin(s * 7.0) * sin(s * 3.1))
 	luce_lava.visible = k > 0.01
 	luce_lava.light_energy = 6.0 * k
@@ -500,8 +504,8 @@ func _notte(s: float) -> void:
 		if _una(&"onda"):
 			for a in _acque:
 				a.visible = true
-			Audio.suona(&"piscina_svuota_loop", null, -4.0, 0.6)
-			Audio.suona(&"tuono_vicino", null, -2.0, 0.6)
+			# (nel suono il fronte arriva a 4,2 s: si intona sul tempo vero della gola)
+			Audio.suona(&"onda_gola", null, 0.0, clampf(4.2 * VELOCITA_ONDA / _lunga_gola, 0.85, 1.15))
 		var f := (s - ONDA) * VELOCITA_ONDA
 		m_onda.set_shader_parameter(&"fronte", f)
 		m_onda.set_shader_parameter(&"rosa", clampf(1.0 - (f - _lunga_gola) / 14.0, 0.0, 1.0))
