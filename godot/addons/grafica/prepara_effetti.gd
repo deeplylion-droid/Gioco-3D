@@ -45,6 +45,9 @@ func _process(_delta: float) -> void:
 	var cam := get_viewport().get_camera_3d()
 	if cam == null or not is_instance_valid(pack):
 		return
+	# (ripartendo a pezzi: dopo che il giocatore è tornato al suo checkpoint, con le sue luci)
+	if CodaSala.attiva and GameState.is_restoring():
+		return
 	_f += 1
 	if _f == 1:
 		_raccogli()

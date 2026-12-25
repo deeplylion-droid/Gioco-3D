@@ -77,6 +77,7 @@ static func finita(albero: SceneTree) -> void:
 ## che aspettano la zona finita vengono dopo quelli dei rami, come quando entrava intera (prima i figli, poi lei).
 static func entra(albero: SceneTree, l: Node, ms := 3.0) -> void:
 	attiva = true
+	var riparte := _riparte(albero)
 	if l.has_method(&"prima_di_entrare"):
 		l.call(&"prima_di_entrare")
 	var t_stacca := Time.get_ticks_usec()
@@ -125,11 +126,32 @@ static func entra(albero: SceneTree, l: Node, ms := 3.0) -> void:
 		(e[2] as Array)[0] += 1000000      # (la radice è pronta per ultima)
 	_fila.append_array(fila)
 	_poi.append_array(poi)
-	await svuota(albero, ms)
+	await svuota(albero, ms, l if riparte else null)
+
+
+## Per chi disegna qualcosa una volta sola (riscaldamenti, cubemap dell'acqua): ripartendo, aspetta che lo stato salvato sia tornato. A
+## fila ancora in corso la sala è a metà e con le luci di prima del risveglio. Fuori dalle ripartenze non aspetta niente.
+static func stato_tornato(albero: SceneTree) -> void:
+	while attiva and _riparte(albero):
+		await albero.process_frame
+
+
+static func _riparte(albero: SceneTree) -> bool:
+	return bool(albero.root.get_node(^"GameState").call(&"is_restoring"))
+
+
+## Le sonde dei riflessi si riprendono una volta sola, appena entrano: ripartendo a pezzi avevano ripreso la sala a metà. Spostate di un
+## millimetro si rifanno, con tutto al suo posto e le luci del checkpoint.
+static func _rifai_sonde(l: Node) -> void:
+	if not is_instance_valid(l):
+		return
+	for s: ReflectionProbe in l.find_children("*", "ReflectionProbe", true, false):
+		if s.update_mode == ReflectionProbe.UPDATE_ONCE:
+			s.position.y += 0.001
 
 
 ## Fa la fila, nell'ordine in cui è arrivata: per fotogramma i pezzi che stanno in [param ms], almeno uno. I pezzi possono metterne altri.
-static func svuota(albero: SceneTree, ms := 12.0) -> void:
+static func svuota(albero: SceneTree, ms := 12.0, riparte: Node = null) -> void:
 	var misura := OS.has_environment("CODA_TEMPI")
 	var in_fondo := false
 	while not _fila.is_empty() or not _poi.is_empty():
@@ -159,6 +181,8 @@ static func svuota(albero: SceneTree, ms := 12.0) -> void:
 				if misura and Time.get_ticks_usec() - t > 3000:
 					print("  coda: %s %.0f ms" % [e[1], (Time.get_ticks_usec() - t) / 1000.0])
 		await _fotogramma(albero, "coda")
+	if riparte:
+		_rifai_sonde(riparte)
 	# (si finisce all'inizio di un passo di fisica: chi toglie la pausa da qui fa muovere prima i corpi e poi la camera, come in ogni
 	# fotogramma. Da un fotogramma di disegno, il primo sguardo era ancora da dove il giocatore stava prima di tornare al suo checkpoint)
 	await albero.physics_frame

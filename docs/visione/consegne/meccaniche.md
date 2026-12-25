@@ -130,4 +130,8 @@ apposta.) «Continua» conta anche la dissolvenza e i trenta fotogrammi di asses
   aspettano il fotogramma solo quando il pezzo è durato abbastanza.
 - **Il getto torna alla lancia:** `PreparaEffetti` rimetteva le goccioline nel posto del mondo che avevano prima che il giocatore andasse
   al checkpoint: ripartendo potevano restare a decine di metri dalla lancia. Ora tiene il posto rispetto al genitore.
+- **Quello che si disegna una volta sola** (riscaldamenti di lei, dello squalo, degli oblò, dei bambini e dei giocattoli, effetti dello
+  zaino, cubemap dell'acqua): a fila in corso passava con la sala a metà e le luci di prima del risveglio. Ora aspetta che lo stato
+  salvato sia tornato (`await CodaSala.stato_tornato(get_tree())`), e le sonde dei riflessi si rifanno a fila finita. Da guardare su una
+  scheda vera: senza schermo queste cose non si disegnano.
 - **Indietro:** `CodaSala.anche_ripartenze = false`.
