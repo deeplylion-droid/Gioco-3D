@@ -21,6 +21,8 @@ const PARTENZE := [
 	{"id": "risalita", "nome": "Risalita", "nota": "dopo la sala generatori"},
 	{"id": "fiume", "nome": "Fiume lento", "nota": "all'ingresso del fiume"},
 	{"id": "pozze", "nome": "Stanza delle pozze", "nota": "all'ingresso, l'enigma da fare"},
+	{"id": "camerini", "nome": "Camerini", "nota": "dietro la porta degli artisti"},
+	{"id": "passerella", "nome": "Passerella", "nota": "al teatro d'ombre, dopo lo spettacolo"},
 	{"id": "sala_buio", "nome": "Sala al buio", "nota": "alla serranda, prima del giro della luce e della fossa"},
 	{"id": "torre", "nome": "Torre degli scivoli", "nota": "oltre il portone"},
 	{"id": "inseguimento", "nome": "Inseguimento", "nota": "le condotte, dal fondo della torre"},

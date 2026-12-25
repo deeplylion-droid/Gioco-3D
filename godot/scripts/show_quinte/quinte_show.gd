@@ -24,6 +24,9 @@ var recita: SpettacoloOmbre
 var sipario: SiparioBagnato
 var camerini: CameriniShow
 var dietro: DietroIlTelo
+## Da qui verso est (x del mondo: la fine dei costumi) il teatro non si vede più da nessun punto, e non si disegna.
+const TEATRO_SI_VEDE_DA := -39.0
+var _viva_da := 0.0
 
 
 func _ready() -> void:
@@ -194,6 +197,19 @@ func _physics_process(delta: float) -> void:
 	var p := GameState.player
 	if not costruita or p == null or not is_instance_valid(p):
 		return
+	# (i primi due secondi tutto acceso: la sonda dell'aria e il riscaldamento devono vedere la sala)
+	_viva_da += delta
+	if _viva_da > 2.0:
+		var si := p.global_position.x < TEATRO_SI_VEDE_DA
+		if teatro.visible != si:
+			for n: Node3D in [teatro, regola, recita, sipario, dietro, sedia]:
+				n.visible = si
+		# (la foresta dei costumi sta dietro un muro finché non si arriva ai costumi del camerino: né disegnata né nelle ombre)
+		var q := p.global_position
+		si = q.z > 43.2 or q.x < -40.5
+		if camerini.costumi[0].visible != si:
+			for c in camerini.costumi:
+				c.visible = si
 	# seduto, ci si alza camminando
 	if _seduto_ora and (Input.is_action_pressed(&"move_forward") or Input.is_action_pressed(&"move_back")
 			or Input.is_action_pressed(&"move_left") or Input.is_action_pressed(&"move_right")):
