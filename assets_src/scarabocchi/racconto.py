@@ -766,21 +766,22 @@ def foglio_strada(f, freccia, cielo, firma, bava):
             a = 2 * math.pi * i / 9 if not basso else math.pi + math.pi * i / 8
             f.riga([(x + 0.12 * math.cos(a), y + 0.12 * math.sin(a)), (x + 0.18 * math.cos(a), y + 0.18 * math.sin(a))], c2, 0.7)
     # dove porta: la barca, con le onde
-    bx, by = {'su': (0.0, -0.26), 'destra': (0.40, -0.10), 'sinistra': (-0.40, -0.10)}[freccia]
+    bx, by = {'su': (0.0, -0.29), 'destra': (0.40, -0.20), 'sinistra': (-0.40, -0.20)}[freccia]
     barca(f, bx, by - 0.06, 0.34, 'arancio', 'arancio')
     f.riga([(bx, by - 0.06), (bx, by - 0.24)], 'arancio', 0.8)
     f.riga([(bx, by - 0.24), (bx + 0.09, by - 0.20), (bx, by - 0.16)], 'arancio', 0.8)
     for k in range(3):
         f.riga([(bx - 0.27 + 0.54 * t, by + 0.05 + 0.045 * k + 0.018 * math.sin(14 * t + k)) for t in np.linspace(0, 1, 22)], 'blu', 0.8)
     # la strada: tratti blu dall'omino alla barca, e la punta
-    p0 = (0.0, 0.34)
-    p2 = {'su': (0.0, 0.10), 'destra': (0.32, 0.17), 'sinistra': (-0.32, 0.17)}[freccia]
-    via = curva([p0, ((p0[0] + p2[0]) / 2, (0.24 if freccia == 'su' else 0.15)), p2], n=10)
-    f.riga(via, 'blu', 2.1, volte=3)
+    # (grossa: si deve leggere camminando, tests/squadre/racconto/giro_labirinto.gd)
+    p0 = {'su': (0.0, 0.36), 'destra': (-0.30, 0.34), 'sinistra': (0.30, 0.34)}[freccia]
+    p2 = {'su': (0.0, 0.00), 'destra': (0.46, 0.14), 'sinistra': (-0.46, 0.14)}[freccia]
+    via = curva([p0, ((p0[0] + p2[0]) / 2, 0.18 if freccia == 'su' else 0.13), p2], n=10)
+    f.riga(via, 'blu', 3.8, volte=3)
     d = np.array(via[-1]) - np.array(via[-4])
     a = math.atan2(d[1], d[0])
     for s in (-1, 1):
-        f.riga([p2, (p2[0] - 0.13 * math.cos(a + s * 0.62), p2[1] - 0.13 * math.sin(a + s * 0.62))], 'blu', 1.9, volte=3)
+        f.riga([p2, (p2[0] - 0.23 * math.cos(a + s * 0.68), p2[1] - 0.23 * math.sin(a + s * 0.68))], 'blu', 3.4, volte=3)
     # tu, di spalle
     g = Foglio(f.p, f.cx, f.cy + 0.66 * f.r, f.r * 0.27, False, f.lw)
     omino_arancione(g)
@@ -849,6 +850,67 @@ def fai_falsi():
 
 
 FA['falsi'] = fai_falsi
+
+
+# ------------------------------------------------------------------ il metro delle altezze della torre
+METRO = (0.62, 1.50)          # m; il bordo di sotto sta a 0,40 m da terra
+
+
+def fai_metro():
+    """Un cartone inchiodato all'ingresso: sei file di tacche crescono per tre anni e poi si fermano, sempre alla stessa altezza, ripassate
+    tante volte. In fondo a destra la balena: una tacca sola. Niente numeri."""
+    PX = 1000                                     # punti per metro
+    W, H = int(METRO[0] * PX), int(METRO[1] * PX)
+    y, x = np.mgrid[0:H, 0:W].astype(np.float32)
+    rng = np.random.default_rng(1997)
+    # cartone ondulato: costole verticali, macchie d'umido dal basso, bordi mangiati
+    c = np.ones((H, W, 3), np.float32) * np.array([0.47, 0.345, 0.215], np.float32)
+    c *= (0.90 + 0.05 * np.sin(x * 2 * math.pi / 7.0) + 0.16 * (rumore((H, W), 3, 160) - 0.5) + 0.07 * (rumore((H, W), 5, 9) - 0.5) + 0.04 * (rng.random((H, W)) - 0.5))[..., None]
+    um = np.clip((y / H - 0.72) * 3 + (rumore((H, W), 8, 120) - 0.5) * 1.3, 0, 1)
+    c *= (1 - 0.42 * um)[..., None]
+    c *= (1 - 0.30 * np.exp(-((um - 0.35) / 0.05) ** 2))[..., None]
+    for yy in (0.335, 0.67):                      # era piegato in tre
+        d = np.abs(y - H * yy + 3 * (rumore((H, W), 21, 60) - 0.5))
+        c *= (1 - 0.30 * np.exp(-(d / 2.5) ** 2) + 0.08 * np.exp(-((d - 7) / 4) ** 2))[..., None]
+    b = np.minimum(np.minimum(x, W - 1 - x), np.minimum(y, H - 1 - y))
+    al = np.clip((b - 2 - 13 * np.clip(rumore((H, W), 33, 34) - 0.42, 0, 1) - 40 * np.clip(rumore((H, W), 34, 90) - 0.70, 0, 1)) / 1.5, 0, 1)
+    carta = np.dstack([np.clip(c, 0, 1), al])
+    p = Pastello(W, H, 77, mm=1.0)
+    alto = lambda m: (0.40 + METRO[1] - m) * PX   # noqa: E731   (altezza da terra -> riga)
+    disegni = {'margherita': margherita, 'berretto': berretto, 'squalo': squalo, 'aquilone': aquilone, 'ape': ape, 'balena': balena}
+    # (le stesse altezze delle tacche dell'infermeria: assets_src/infermeria/disegni_infermeria.py, tacche())
+    file = [('margherita', 'rosa', (0.93, 1.02, 1.08, 1.13)), ('berretto', 'rosso', (1.00, 1.09, 1.15, 1.19)), ('squalo', 'verde', (1.02, 1.11, 1.18, 1.22)),
+            ('aquilone', 'viola', (0.96, 1.05, 1.11, 1.16)), ('ape', 'giallo', (1.01, 1.10, 1.16, 1.20)), ('cubo', TURCHESE, (0.90, 0.98, 1.03, 1.07)),
+            ('balena', 'arancio', (1.02,))]
+    for i, (chi, col, anni) in enumerate(file):
+        cx = (0.075 + i * 0.0783) * PX
+        g = Foglio(p, cx, alto(0.52), 0.030 * PX, False, 4.2)
+        if chi == 'cubo':
+            g.riga(curva([(-0.75, -0.70), (0.72, -0.74), (0.76, 0.70), (-0.72, 0.74), (-0.75, -0.70)], n=6), col, volte=2)
+            for s in (-1, 1):
+                g.punto(s * 0.30, -0.20, 0.16, col)
+            g.riga(curva([(-0.42, 0.20), (0.0, 0.44), (0.44, 0.18)]), col)
+        else:
+            disegni[chi](g)
+        def tacca(m, forte):
+            s = rng.uniform(-3, 3)
+            p.tratto([(cx - 27 + s, alto(m) + rng.uniform(-2, 2)), (cx + s, alto(m) + rng.uniform(-2, 2)), (cx + 27 + s, alto(m) + rng.uniform(-2, 2))], col, 9.0 * forte, volte=3, trem=0.8)
+        # tre anni: qualche tacca per anno, sempre più su
+        for a, m in enumerate(anni):
+            tacca(m, 1.0)
+            if a + 1 < len(anni):
+                tacca(m + (anni[a + 1] - m) * 0.52, 0.8)
+        # e poi sempre lì
+        if chi != 'balena':
+            for k in range(26):
+                tacca(anni[-1] + rng.normal(0, 0.0035), rng.uniform(0.7, 1.15))
+    im = Image.alpha_composite(Image.fromarray((carta * 255).astype(np.uint8), 'RGBA'), p.finisci().convert('RGBA'))
+    a = np.asarray(im).copy()
+    a[..., 3] = (al * 255).astype(np.uint8)
+    salva(sbava(Image.fromarray(a, 'RGBA').resize((848, 2048), Image.LANCZOS)), 'metro_torre.png')
+
+
+FA['metro'] = fai_metro
 
 
 if __name__ == '__main__':
