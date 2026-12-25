@@ -121,9 +121,9 @@ func _process(delta: float) -> void:
 			var e := k * k * (3.0 - 2.0 * k)
 			var b := _da.basis.get_rotation_quaternion().slerp(_fronte.basis.get_rotation_quaternion(), clampf(e * 1.2, 0.0, 1.0))
 			l.lei.transform = Transform3D(Basis(b), _da.origin.lerp(_fronte.origin, e))
-			l._luce.light_energy = move_toward(l._luce.light_energy, 3.6, delta)
-			var luce_qui := l._luce.get_parent_node_3d().global_transform.affine_inverse().basis * (-_o.normale() * LUCE_INDIETRO)
-			l._luce.position = l._luce.position.lerp(_luce0 + luce_qui, 1.0 - exp(-3.0 * delta))
+			l._luce.light_energy = move_toward(l._luce.light_energy, 2.7, delta)
+			var luce_qui := _o.centro_vetro() - _o.normale() * LUCE_INDIETRO + Vector3.UP * 0.22
+			l._luce.global_position = l._luce.global_position.lerp(luce_qui, 1.0 - exp(-3.0 * delta))
 			if l.lei.vivo and _t <= delta * 1.5:
 				l.lei.vivo.mette(&"luce", 1.0, 1.2)
 			if k >= 1.0:

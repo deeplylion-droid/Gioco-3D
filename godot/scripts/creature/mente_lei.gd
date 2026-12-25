@@ -15,6 +15,7 @@ extends Node
 ##
 ## PER LE ZONE NUOVE
 ##   Lei.specchio(&"rapide_3", &"rapide", acqua, marker, {&"rapide_2": 7.0}, [riparo, riparo])   acqua: AcquaDiLei
+##   Lei.mappa(&"rapide", specchi, CervelloLei.Tipo.MANO)   la zona intera in una riga: nome -> AcquaDiLei, e guida accesa
 ##   Lei.guida[&"rapide"] = true     da qui viene quando sente, non a tempo; falso: torna la 0.6.1
 ##   Lei.guida[&"sala"] = &"sole"    qui viene solo quando crede di essere sola
 ##   I ripari sono punti asciutti (nel mondo): senza un riparo raggiungibile nell'avviso lei non viene.
@@ -228,6 +229,45 @@ func specchio(id: StringName, z: StringName, acqua: AcquaDiLei, marker: Node3D, 
 		cervello.togli_specchio(id), CONNECT_ONE_SHOT)
 
 
+## Una zona intera in una riga: [param acque] è nome -> AcquaDiLei. Uno specchio ogni [param passo] metri di bordo; nella
+## stessa acqua va dritta, fra un'acqua e l'altra passa dal tubo se stanno entro [param tubo] metri. Accende la guida.
+##   Lei.mappa(&"rapide", specchi, CervelloLei.Tipo.MANO)
+func mappa(z: StringName, acque: Dictionary, tipo := CervelloLei.Tipo.INTERA, passo := 3.0, tubo := 12.0) -> void:
+	var nodi: Array[Dictionary] = []
+	for k in acque:
+		var a := acque[k] as AcquaDiLei
+		var presi: Array[Vector3] = []
+		for m in a.punti_uscita:
+			var qui := m.global_position
+			if presi.any(func(p: Vector3) -> bool: return p.distance_to(qui) < passo):
+				continue
+			var vicini := {}
+			for n in nodi:
+				var d := (n.dove as Vector3).distance_to(qui)
+				if n.acqua == a:
+					vicini[n.id] = maxf(d, 0.5)
+				elif d < tubo:
+					vicini[n.id] = d * 1.3
+			var id := StringName("%s_%s_%d" % [z, k, presi.size()])
+			specchio(id, z, a, m, vicini, [], tipo)
+			presi.append(qui)
+			nodi.append({"id": id, "dove": qui, "acqua": a})
+	guida[z] = true
+
+
+## L'uscita da cui sbuca: quella più vicina a dove crede che tu sia, fra le uscite attorno a questo specchio.
+func _uscita_vicina(c: Dictionary) -> Node3D:
+	var meglio: Node3D = c.marker
+	var dm := INF
+	for m: Node3D in (c.acqua as AcquaDiLei).punti_uscita:
+		if is_instance_valid(m) and m.global_position.distance_to((c.marker as Node3D).global_position) < 3.0:
+			var d := m.global_position.distance_to(cervello.crede)
+			if d < dm:
+				dm = d
+				meglio = m
+	return meglio
+
+
 func _ascolta_il_corpo(acqua: AcquaDiLei) -> void:
 	if not acqua.has_meta(&"mente"):
 		acqua.set_meta(&"mente", true)
@@ -360,7 +400,7 @@ func _esegui(o: Dictionary) -> void:
 				a.percorri(giu, lunga / maxf(o.durata, 0.1), null, 0.0)
 		&"avvisa":
 			var c: Dictionary = _corpi.get(o.specchio, {})
-			if c.is_empty() or not (c.acqua as AcquaDiLei).chiama(c.marker):
+			if c.is_empty() or not (c.acqua as AcquaDiLei).chiama(_uscita_vicina(c)):
 				cervello._annulla("il corpo non può")
 				return
 			(c.acqua as AcquaDiLei).letale = cervello.letale

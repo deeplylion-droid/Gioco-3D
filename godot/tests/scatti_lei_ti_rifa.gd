@@ -76,7 +76,7 @@ func _run() -> void:
 	p.teleport(Vector3(0.15, 0, 1.45), 0.0)
 	p.look_at_point(Vector3(0, 1.5, 0))
 	RenderingServer.render_loop_enabled = false
-	for t: float in [5.2, 10.2, 11.5, 13.0, 15.0, 15.8]:
+	for t: float in [10.2, 13.0, 15.0, 15.8]:
 		while _tempo(o) < t:
 			# (di fronte: giri lo sguardo, e lei lo rifà)
 			if s.fase == LeiTiRifa.Fase.COPIA and s._t < 3.5:
