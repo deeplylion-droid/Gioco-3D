@@ -29,6 +29,8 @@ func _ready() -> void:
 
 
 func _run() -> void:
+	# (il furto della tessera e il deposito li provano test_deposito e la strada: qui il lettore si usa subito)
+	RisalitaGioco.deposito_attivo = false
 	# (la strada di prima della 0.8.0: qui le rapide, che vengono prima del fiume, non servono)
 	Engine.set_meta(&"senza_rapide", true)
 	get_tree().change_scene_to_file(LEVEL)
@@ -200,6 +202,12 @@ func _run() -> void:
 	# La serranda con il lettore della keycard (strada nuova della risalita, GDD "Allungare il
 	# capitolo"): senza keycard resta chiusa anche arrivandoci davanti; la keycard è nella cassaforte
 	# dell'infermeria (test_infermeria_gioco, test_risalita), qui la si dà al giocatore.
+	# (qui si comincia dopo il deposito dei premi, con la tessera già rubata e ripresa: quella strada la prova test_deposito)
+	var dep := level.get_node_or_null(^"Risalita/Deposito") as DepositoARichiesta
+	if dep:
+		dep.tessera.gia_ripresa()
+		while p.has_item(&"keycard"):
+			p.remove_item(&"keycard")
 	var lettore := tec.find_child("LettoreTessera", true, false) as LettoreTessera
 	check(lettore != null and not lettore.aperto, "accanto alla serranda c'è il lettore della keycard, rosso")
 	if lettore:

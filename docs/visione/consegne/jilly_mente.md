@@ -117,6 +117,26 @@ fretta arriva al montacarichi in 3,7 s senza nascondersi mai: aspetta nel canyon
 
 **La mano contro il viso** (squadra mani) va d'accordo con `pupilla`: `presa_con_la_mano.jpg`. Le prese nuove: `prese_nuove.jpg`.
 
+## 0.8.0, quinta tappa (25 dicembre): l'argano
+
+L'argano si gira tenendo il tasto, 11 s in tutto (`Montacarichi.CHIAMATA`), a manovelle da un secondo. La cabina scende solo mentre si gira, se si
+molla resta dov'è, e ci resta anche morendo. File dei tecnici, cambiati d'accordo col coordinatore: `argano_montacarichi.gd`, `montacarichi.gd`.
+
+- **La prima conta del deposito dura 8 s, non 12** (dieci note lo stesso; `ContaDeposito.GIRI`): con 12 bastava per tutte le manovelle.
+- **Quando lei tace tiene la catena:** la ruota trema e non gira. Chi tira ancora dopo 0,7 s perde il «fa finta di niente» (`MOLLA_ENTRO`).
+- **Il rumore la attira:** la prima cosa che guarda è l'argano, e un rumore forte la fa voltare anche mentre cerca.
+- **La sua mano arriva all'argano** (`PORTATA` 4,4 m; era 3,6 e l'argano sta a 4,1).
+- **Il riparo lo porta via alla terza volta, non più alla seconda.** Il rosso in CI («dietro il riparo non trova nessuno») era il gioco, non la prova:
+  alla seconda ricerca toglieva il riparo a chi stava rispettando la regola.
+
+| Misura (`tests/misura_conta.gd`), dalla tessera al canyon | Tempo | Nascosto | Esito |
+|---|---|---|---|
+| Di fretta, si nasconde quando lei tace | 21 s | 1 volta | passa |
+| Con calma | 25 s | 1 volta | passa |
+| Ostinato, gira sempre | | mai | visto a 13,8 s, poi preso |
+
+**Non provato:** mai guardato a schermo (la ruota, le mani che la tengono, la catena che trema). Il gioco non dice a parole che il tasto va tenuto.
+
 ## Che cosa manca per la 0.8.0
 
 1. **Non fatto:** il controllo di posizionamento completo della sala. Interrotto: nello stato `ti_cerca` ha dato zero oggetti

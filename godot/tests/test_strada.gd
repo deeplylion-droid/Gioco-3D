@@ -115,19 +115,9 @@ func _run() -> void:
 	inn.porta_l1.interact(p)
 	await _frames(120)
 	check(inn.porta_l1.is_open and inn.rapide != null, "la porta tiepida di L1 si apre sulle rapide")
-	var r := PiantaRapide.ORIGINE
-	await _vai("nella gola d'ingresso fino alla pedana", [r + Vector3(2.4, 0, 0), r + Vector3(2.6, 0, 3.0), r + Vector3(9.0, 0.6, 2.6)])
-	print("  (scorciatoia: gli scogli, la gola e il giro, li provano test_rapide_strada, _scene e _giro)")
-	inn.rapide.progresso = 8
-	inn.rapide.giro.gia_fatto()
-	p.teleport(r + Vector3(3.5, 3.75, -7.4))
-	var t_fiume := Time.get_ticks_msec()
-	while not AttesaZone.e_pronta(&"risalita") and Time.get_ticks_msec() - t_fiume < 90000:
-		await _frames(10)
-	await _vai("sulla terrazza fino all'uscita", [r + Vector3(1.0, 3.62, -7.08)])
-	inn.porta_t.interact(p)
-	await _frames(120)
-	check(inn.porta_t.is_open, "la porta di T si apre")
+	var rapide := RapideAPiedi.new(inn, p)
+	var fermo: String = await rapide.vai()
+	check(fermo == "", "tutte le rapide a piedi, dagli scogli al giro (%s)" % (fermo if fermo != "" else str(rapide.tempi)))
 	await _vai("fuori sul pianerottolo T", [tec.to_global(Vector3(44.55, 7.25, -7.8))])
 	await _vai("il corridoio C2 fino alla porta di servizio", [tec.to_global(Vector3(44.55, 7.25, -4.0)),
 		tec.to_global(Vector3(44.55, 9.05, 2.0)), tec.to_global(Vector3(44.55, 7.25, -5.1)), _mr("PortaC2")])
@@ -182,10 +172,11 @@ func _run() -> void:
 		Vector3(_mr("CimaScala").x, 0, pozze.to_global(Vector3(0, 0, -5.4)).z), _mr("CimaScala"), _mr("PortaC3")])
 
 	print("C3, il magazzino, la serranda, la sala")
+	print("  (scorciatoia: la keycard della cassaforte, la provano test_infermeria_gioco e test_risalita)")
+	if not p.has_item(&"keycard"):
+		p.add_item(&"keycard", 1, "Keycard")     # (prima di arrivare al lettore: è lì che la rubano)
 	await _vai("da C3 al magazzino dei gonfiabili", [tec.to_global(Vector3(37.09, 9.05, 15.0)), tec.to_global(Vector3(30.0, 9.05, 15.0)),
 		tec.to_global(Vector3(26.5, 9.05, 15.0)), tec.to_global(Vector3(21.0, 9.05, 15.9))])
-	print("  (scorciatoia: la keycard della cassaforte, la provano test_infermeria_gioco e test_risalita)")
-	p.add_item(&"keycard", 1, "Keycard")
 	await strada.deposito(level)
 	# (la prima volta la serranda si inceppa: il colpo «Sei paia di piedi» del Regista, circa 9 s; chi gioca aspetta)
 	var serranda := tec.get_node(^"Logica/SerrandaMagazzino") as PoweredDoor

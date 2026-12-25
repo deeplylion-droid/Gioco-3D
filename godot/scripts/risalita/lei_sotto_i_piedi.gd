@@ -5,10 +5,15 @@ extends Node3D
 ## alle sbarre. Non prende. Resta in fondo, sotto le scale, e va giù. Coordinate del fiume; figlio del Labirinto.
 
 signal arrivata
+## Le nocche hanno risposto a un passo.
+signal nocche
 
-## Quanto sta davanti ai tuoi piedi (m), quanto è veloce al più (m/s), quanto ci mette a salire dal fondo (s).
-const AVANTI := 0.85
-const PASSO := 3.4
+## Quanto sta davanti ai tuoi piedi (m), quanto è pronta a starti dietro (1/s), quanto ci mette a salire dal fondo (s).
+const AVANTI := 1.6
+## Quando l'onda la porta su scivola avanti di altrettanto (m): il viso, 2,1 m sotto i tuoi occhi, entra nel bordo basso dello schermo solo oltre
+## i 3,5 m, e così lo vede anche chi cammina guardando dritto (collaudo di post-camera, 25 dicembre).
+const SCIVOLA := 2.5
+const PASSO := 3.0
 const SALE := 2.6
 ## Quanto sporge l'occhio dal suo osso (m). E a che quota sta: sotto il pelo, e quanto sale l'onda (mai fuori dal pelo: la
 ## cornea che lo buca fa sembrare vuoto l'occhio).
@@ -26,6 +31,12 @@ var _z := 0.0
 var _x := 0.0
 var _in_scena := false
 var _finita := false
+## Il suono (coordinatore, 25 dicembre): SILENZIO secondi di niente, restano solo i tuoi passi; poi le sue nocche scorrono sulle sbarre a ogni
+## tuo passo, un attimo dopo. Ti fermi, si fermano.
+const SILENZIO := 3.0
+const RITARDO := 0.11
+var _t_dentro := 0.0
+var _colpi := 0
 ## Per gli scatti: fermo dove lo si mette.
 var fermo := false
 
@@ -76,10 +87,13 @@ func _process(delta: float) -> void:
 		_esce()
 	if not _in_scena:
 		return
+	_t_dentro += delta
 	_su = move_toward(_su, 1.0 if qui else 0.0, delta / SALE)
 	if not fermo:
-		var voglio := minf(q.z + AVANTI, LabirintoCieli.Z0 - 0.7)
-		_z = move_toward(_z, voglio, delta * PASSO * clampf(absf(voglio - _z), 0.15, 1.0))
+		var voglio := minf(q.z + avanti(), LabirintoCieli.Z0 - 0.7)
+# (il ritardo della rincorsa si compensa con la tua velocità: camminando o correndo sta sempre lì davanti)
+		voglio = minf(voglio + (labirinto.global_basis.inverse() * p.velocity).z / PASSO, LabirintoCieli.Z0 - 0.7)
+		_z = lerpf(_z, voglio, 1.0 - exp(-PASSO * delta))
 		_x = lerpf(_x, clampf(q.x, LabirintoCieli.X0 + 0.7, LabirintoCieli.X0 + LabirintoCieli.LX - 0.7), 1.0 - exp(-1.6 * delta))
 		if _z > LabirintoCieli.Z0 - 0.75 and not _finita:
 			_finita = true
@@ -96,6 +110,25 @@ func _entra(q: Vector3) -> void:
 		labirinto.lei.lascia()
 		labirinto.lei.abilitata = false
 	Lei.occupato(&"labirinto", true)
+	_t_dentro = 0.0
+	_colpi = 0
+	Audio.silenzio(SILENZIO)
+	var p := GameState.player
+	if not p.footstep.is_connected(_su_passo):
+		p.footstep.connect(_su_passo)
+
+
+## Un tuo passo: lei fa scorrere le nocche lì sotto. Piano le prime volte, poi sempre più vicino.
+func _su_passo(_superficie: StringName, _bagnato: bool, _forza: float) -> void:
+	if not _in_scena or _t_dentro < SILENZIO or _su < 0.9:
+		return
+	await get_tree().create_timer(RITARDO, false).timeout
+	if not is_inside_tree() or not _in_scena:
+		return
+	_colpi += 1
+	var lato := 0.32 if _colpi % 2 == 0 else -0.32
+	Audio.suona(&"nocche_sbarre", labirinto.to_global(Vector3(_x + lato, LabirintoCieli.PALCO - 0.05, _z - 0.35)), lerpf(-9.0, 0.0, minf(_colpi / 8.0, 1.0)), 1.0)
+	nocche.emit()
 
 
 func _esce() -> void:
@@ -108,10 +141,21 @@ func _esce() -> void:
 	Lei.occupato(&"labirinto", false)
 
 
+func _onda() -> float:
+	return maxf(0.0, sin(TAU * labirinto._t / LabirintoCieli.PERIODO))
+
+
+## Quanto sta davanti adesso (m).
+func avanti() -> float:
+	# (e una volta di sicuro, appena partono le nocche: chi attraversa di corsa ci mette sette secondi e può non incontrare l'onda)
+	var prima := smoothstep(SILENZIO - 0.4, SILENZIO + 0.5, _t_dentro) * (1.0 - smoothstep(SILENZIO + 2.2, SILENZIO + 3.4, _t_dentro))
+	return AVANTI + SCIVOLA * maxf(smoothstep(0.1, 0.9, _onda()), prima)
+
+
 ## Lei e la sua luce, supine: la testa verso dove vai, il viso in su.
 func metti(_delta: float) -> void:
 	var k := smoothstep(0.0, 1.0, _su)
-	var onda := maxf(0.0, sin(TAU * labirinto._t / LabirintoCieli.PERIODO))
+	var onda := _onda()
 	var occhio := LabirintoCieli.PELO - SOTTO + ONDA * onda * onda - 0.9 * (1.0 - k)
 	lei.visible = k > 0.01
 	lei.basis = Basis(Vector3.LEFT, Vector3.BACK, Vector3.UP) * Basis(Vector3.UP, 0.07 * sin(labirinto._t * 0.8))

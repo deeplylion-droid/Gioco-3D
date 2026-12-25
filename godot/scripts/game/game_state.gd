@@ -121,7 +121,8 @@ func tenuta(percorso: String) -> Resource:
 ## Chiamato dal giocatore quando entra in scena.
 func register_player(p: Player) -> void:
 	player = p
-	_on_level_ready.call_deferred()
+	# (alla fine del fotogramma o, se la sala entra a pezzi, quando è entrata tutta: qui si fotografa lo stato «inizio»)
+	CodaSala.dopo(self, _on_level_ready)
 
 
 func _on_level_ready() -> void:

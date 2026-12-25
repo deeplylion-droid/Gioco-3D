@@ -30,16 +30,31 @@ static func _materiale(lato: String) -> StandardMaterial3D:
 	return _mat[lato]
 
 
-## Un piede a terra in [param punto] (sistema di [param padre]), le dita nel verso [param verso].
-static func una(padre: Node3D, punto: Vector3, verso: Vector3, destro: bool) -> MeshInstance3D:
-	var lato := "dx" if destro else "sx"
-	var m := _materiale(lato)
-	var q := Contrassegni.quadro(m.albedo_texture, Vector2(LUNGA * 0.5, LUNGA), Rect2(0, 0, 1, 1), "OrmaBagnata")
-	q.material_override = m
-	padre.add_child(q, true)
-	var v := verso.normalized().rotated(Vector3.UP, -0.10 if destro else 0.10)
-	q.transform = Transform3D(Basis(v.cross(Vector3.UP), v, Vector3.UP), punto + Vector3.UP * 0.003)
-	return q
+## Le orme di [param piedi] ([[punto, verso, destro], ...], nel sistema di [param padre]): una mesh sola per lato, due disegni in tutto.
+static func metti(padre: Node3D, piedi: Array) -> void:
+	for destro: bool in [false, true]:
+		var st := SurfaceTool.new()
+		st.begin(Mesh.PRIMITIVE_TRIANGLES)
+		var n := 0
+		for o: Array in piedi:
+			if bool(o[2]) != destro:
+				continue
+			n += 1
+			var v := (o[1] as Vector3).normalized().rotated(Vector3.UP, -0.10 if destro else 0.10)
+			var t := Transform3D(Basis(v.cross(Vector3.UP), v, Vector3.UP), (o[0] as Vector3) + Vector3.UP * 0.003)
+			for c: Vector2 in [Vector2(0, 0), Vector2(1, 0), Vector2(1, 1), Vector2(0, 0), Vector2(1, 1), Vector2(0, 1)]:
+				st.set_normal(Vector3.UP)
+				st.set_tangent(Plane(t.basis.x, 1.0))
+				st.set_uv(c)
+				st.add_vertex(t * Vector3((c.x - 0.5) * LUNGA * 0.5, (0.5 - c.y) * LUNGA, 0.0))
+		if n == 0:
+			continue
+		var q := MeshInstance3D.new()
+		q.name = "OrmeBagnateDx" if destro else "OrmeBagnateSx"
+		q.mesh = st.commit()
+		q.material_override = _materiale("dx" if destro else "sx")
+		q.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		padre.add_child(q)
 
 
 ## Una camminata da [param da] ad [param a].
@@ -47,6 +62,8 @@ static func fila(padre: Node3D, da: Vector3, a: Vector3, falcata := 0.36) -> voi
 	var verso := a - da
 	var quante := maxi(1, int(verso.length() / falcata))
 	var fianco := verso.normalized().cross(Vector3.UP) * 0.06
+	var piedi := []
 	for i in quante + 1:
 		var destro := i % 2 == 1
-		una(padre, da.lerp(a, float(i) / quante) + (fianco if destro else -fianco), verso, destro)
+		piedi.append([da.lerp(a, float(i) / quante) + (fianco if destro else -fianco), verso, destro])
+	metti(padre, piedi)

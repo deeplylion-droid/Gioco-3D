@@ -70,6 +70,13 @@ func _find_target() -> Interactable:
 	q.collide_with_areas = true
 	var hit := player.get_world_3d().direct_space_state.intersect_ray(q)
 	var target := hit.collider as Interactable if not hit.is_empty() else null
+	# una cosa spenta (il regalo già scartato) non copre quella dietro: la mano le passa attraverso
+	var spente: Array[RID] = [player.get_rid()]
+	while target and not _va_bene(target) and spente.size() < 6:
+		spente.append(target.get_rid())
+		q.exclude = spente
+		hit = player.get_world_3d().direct_space_state.intersect_ray(q)
+		target = hit.collider as Interactable if not hit.is_empty() else null
 	if target:
 		_punto = hit.position
 		_normale = hit.normal

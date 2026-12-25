@@ -56,6 +56,9 @@ const APPESI_INSIEME := 40
 const ONDA_INTERVALLO := 360.0
 const ONDA_GRADI := 5.5
 ## Da -3 s (la nave pende e non torna) a +6: [istante, fase].
+## Da quando a quando il mare passa sopra la cupola (s dal vuoto): un'onda che attraversa e se ne va. La cupola che resta sott'acqua
+## a lungo è della traversata, all'apertura: qui no.
+const ONDA_PASSA := Vector2(0.55, 1.7)
 const ONDA_FASI := [[-3.0, &"annuncio"], [0.0, &"vuoto"], [0.5, &"colpo"], [2.0, &"coda"], [6.0, &"fine"]]
 ## Le stanze che non hanno una ZonaNave loro, per nome di ZonaRegista: [forza, aria]. Le altre restano com'erano.
 const ZONE := {
@@ -592,6 +595,18 @@ func _muovi_fulmine(delta: float) -> void:
 
 # --- La grande onda --------------------------------------------------------------------------
 
+## Il mare che passa sopra la cupola: da 0 (entra) a 1 (è uscito), -1 quando non c'è.
+func onda_sopra() -> float:
+	if is_nan(_onda_t) or _onda_t <= ONDA_PASSA.x or _onda_t >= ONDA_PASSA.y:
+		return -1.0
+	return inverse_lerp(ONDA_PASSA.x, ONDA_PASSA.y, _onda_t)
+
+
+## Da che parte arriva: 1 da +X, -1 da -X.
+func onda_lato() -> int:
+	return _onda_lato
+
+
 ## La grande onda sta passando.
 func in_onda() -> bool:
 	return not is_nan(_onda_t)
@@ -688,5 +703,5 @@ func _scrivi() -> void:
 	RenderingServer.global_shader_parameter_set("nave_richiamo", Vector4(richiamo.x, richiamo.y, richiamo.z, richiamo_quanto))
 	var o := Vector4.ZERO
 	if not is_nan(_onda_t):
-		o = Vector4(smoothstep(0.5, 1.1, _onda_t) * (1.0 - smoothstep(3.6, 5.4, _onda_t)), _onda_t, _onda_lato, 1.0)
+		o = Vector4(smoothstep(0.6, 1.0, _onda_t) * (1.0 - smoothstep(1.6, 2.6, _onda_t)), onda_sopra(), _onda_lato, 1.0)
 	RenderingServer.global_shader_parameter_set("nave_onda", o)

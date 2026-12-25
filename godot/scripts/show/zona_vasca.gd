@@ -19,6 +19,7 @@ const VOLUME := AABB(Vector3(-64.4, -7.0, -27.0), Vector3(28.8, 19.0, 48.6))
 var vasca: VascaShow
 var uscita: UscitaShow
 var _buio: StaticBody3D
+var _gola: StaticBody3D
 var _chiesta := false
 var _nasce := false
 var _tenute: Array[Resource] = []
@@ -46,24 +47,23 @@ func _oltre() -> bool:
 	return _ordine() >= ORDINE_A or String(GameState.snapshot.get("checkpoint", "")) == "show_uscita"
 
 
-## Il buio nel vano, solido: si toglie quando la vasca c'è.
+## Il vano è chiuso finché la vasca non c'è: qui solo la barriera, quello che si vede è la quinta di show-quinte. La gola fra i
+## due muri compare con la vasca (prima non avrebbe niente a cui stare attaccata).
 func _fai_buio() -> void:
 	_buio = StaticBody3D.new()
 	_buio.name = "BuioVasca"
 	_buio.collision_layer = Layers.WORLD
 	_buio.collision_mask = 0
 	add_child(_buio)
-	var nero := StandardMaterial3D.new()
-	nero.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-	nero.albedo_color = Color.BLACK
 	var q := Vector3(-48.0, 3.75, 21.2)
-	PezziVasca.box(_buio, Vector3(1.2, 2.3, 0.04), q, nero, "Buio")
 	Graybox.box_shape(_buio, Vector3(1.2, 2.3, 0.04), q)
 	# la gola fra il muro del teatro (fino a z 21,5) e quello della vasca (da z 21,4): soglia, fianchi e architrave
 	var legno := StandardMaterial3D.new()
 	legno.albedo_color = Color(0.09, 0.075, 0.07)
 	legno.roughness = 0.8
 	var gola := StaticBody3D.new()
+	_gola = gola
+	gola.visible = false
 	gola.name = "Gola"
 	gola.collision_layer = Layers.WORLD
 	gola.collision_mask = 0
@@ -75,7 +75,7 @@ func _fai_buio() -> void:
 
 
 func _pronta(si: bool) -> void:
-	_buio.visible = not si
+	_gola.visible = si
 	_buio.process_mode = Node.PROCESS_MODE_DISABLED if si else Node.PROCESS_MODE_INHERIT
 	if si:
 		AttesaZone.pronta(ZONA)

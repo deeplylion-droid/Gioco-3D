@@ -22,7 +22,13 @@ const VIA := [Vector3(-25.6, 0, 28.8), Vector3(-26.1, 0, 26.0), Vector3(-28.8, 0
 		Vector3(-32.95, 0, 28.75), Vector3(-34.4, 0, 29.2), Vector3(-35.6, 0, 28.6)]
 const CALDO := Color(1.0, 0.62, 0.28)
 
+## Quanto si aspetta il deposito davanti al lettore, al più (s di gioco).
+const PAZIENZA := 25.0
+## Il primo checkpoint dopo la porta dell'infermeria che si apre con la tessera.
+const OLTRE_INFERMERIA := 145
+
 var stato := Stato.DA_RUBARE
+var _attesa := 0.0
 var lettore: LettoreTessera
 var scivolo: ScivoloPacchi
 var stanza: DepositoPremi
@@ -105,9 +111,21 @@ func _riconta() -> void:
 
 
 func _aggiorna_lettore() -> void:
-	# (finché non succede, il lettore non si può usare: la tessera sparisce sempre prima)
-	if lettore:
-		lettore.enabled = stato != Stato.DA_RUBARE
+	# (finché non succede, il lettore non si può usare: la tessera sparisce sempre prima. Ma nessuno resta mai chiuso qui:
+	# senza tessera il lettore la chiede, e se il deposito non arriva entro PAZIENZA secondi la prende e apre)
+	if lettore == null:
+		return
+	var p := GameState.player
+	var ce_l_ha: bool = p != null and is_instance_valid(p) and p.has_item(TESSERA)
+	var vuole: bool = stato != Stato.DA_RUBARE or not ce_l_ha or _attesa > PAZIENZA
+	if lettore.enabled != vuole:
+		lettore.enabled = vuole
+
+
+## Per le prove e gli strumenti che cominciano dopo il deposito: la tessera è già tornata, il lettore la prende.
+func gia_ripresa() -> void:
+	stato = Stato.RIPRESA
+	_concilia()
 
 
 ## La stanza c'è: la tessera è sulla sua cassa in fondo al covo, se è stata rubata e non ancora ripresa.
@@ -184,7 +202,15 @@ func _process(delta: float) -> void:
 	if _fuga >= 0.0:
 		_scappa(delta)
 	elif stato == Stato.DA_RUBARE:
-		_aspetta(p)
+		# (la tessera apre la porta dell'infermeria: chi è oltre ce l'ha per forza. Se un salvataggio o una partenza di prova
+		# non ce l'ha, gliela si rimette: mai nessuna)
+		if int(GameState.snapshot.get("order", -1)) >= OLTRE_INFERMERIA and lettore and not lettore.aperto and not p.has_item(TESSERA):
+			p.inventory[TESSERA] = 1
+		_aggiorna_lettore()
+		if lettore and lettore.aperto:
+			stato = Stato.RIPRESA     # (aperto senza furto: il deposito non è mai arrivato, o era un salvataggio di prima)
+			return
+		_aspetta(p, delta)
 	elif stato == Stato.RUBATA and stanza and p.global_position.y < -2.0:
 		_guida(p, delta)
 	elif stato == Stato.RIPRESA and stanza and p.global_position.y < -2.0 and not stanza.premi.spenta:
@@ -193,15 +219,18 @@ func _process(delta: float) -> void:
 		stanza.premi.spegni()
 
 
-func _aspetta(p: Player) -> void:
-	if lettore == null or scivolo == null or not p.has_item(TESSERA) or not p.input_enabled:
+func _aspetta(p: Player, delta: float) -> void:
+	if lettore == null or not p.has_item(TESSERA) or not p.input_enabled:
 		return
 	var d := lettore.global_position - p.global_position
 	if Vector2(d.x, d.z).length() > VICINO or absf(d.y) > 2.0 or p.global_position.z < 20.4:
 		return
-	if not pronto:
+	if not pronto or scivolo == null:
 		AttesaZone.attendi(&"deposito")
+		_attesa += delta
 		return
+	if _attesa > PAZIENZA:
+		return     # (ormai il lettore è libero: niente furto a sorpresa mentre la passa)
 	_ruba(p)
 
 

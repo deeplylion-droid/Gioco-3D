@@ -680,6 +680,9 @@ func _schermo_lungo(c: Vector3) -> void:
 	_box(Vector3(0.022, cy - 1.712, 0.022), Vector3(x1, (cy + 1.712) * 0.5, -L + 0.0131), acciaio)
 
 
+var _tinte_vive: Array[Material] = []
+
+
 ## «La riga di marea»: un velo solo per quota nel mondo, sopra i materiali di muri, pavimento e mobili. Restano fuori le
 ## cose accese, quelle ritagliate (adesivi, cartellone) e i peluche, che sono arrivati dopo.
 func _riga_di_marea() -> void:
@@ -701,6 +704,12 @@ func _riga_di_marea() -> void:
 				buono = false
 		if buono:
 			mi.material_overlay = m
+			# Liberando un nodo col velo il motore lo toglie e ripassa i suoi materiali, quando la tinta sua sola è già morta
+			# («Parameter "material" is null», sei volte per le seggioline): le tinte le tiene la stanza, che muore dopo.
+			for k in mi.get_surface_override_material_count():
+				var tinta := mi.get_surface_override_material(k)
+				if tinta:
+					_tinte_vive.append(tinta)
 
 
 ## Il pulsante della botola preso dal GLB della sala (cassetta, fungo e vetro del lampeggiante), girato
@@ -1083,6 +1092,58 @@ func _luci() -> void:
 ## corridoio del personale prima dell'infermeria, lontano dalla sua porta, col suo faretto: CartelloPozze, RisalitaGioco.)
 
 
+## Il contorno di una mezzaluna: il cerchio [param r1] meno il cerchio [param r2] spostato di lato.
+static func _mezzaluna(r1: float, r2: float) -> PackedVector2Array:
+	var giro := PackedVector2Array()
+	var c2 := Vector2(0.034, 0.012)
+	var d := c2.length()
+	# (le due punte: dove i cerchi si incontrano)
+	var a := (d * d + r1 * r1 - r2 * r2) / (2.0 * d)
+	var mezzo := acos(clampf(a / r1, -1.0, 1.0))
+	var mezzo2 := acos(clampf((a - d) / r2, -1.0, 1.0))
+	for i in 33:
+		giro.append(Vector2.from_angle(c2.angle() + lerpf(mezzo, TAU - mezzo, i / 32.0)) * r1)
+	for i in range(1, 24):
+		giro.append(c2 + Vector2.from_angle(c2.angle() + lerpf(TAU - mezzo2, mezzo2, i / 24.0)) * r2)
+	return giro
+
+
+## Un lumino da notte per bambini: la basetta da presa, bianca ingiallita, e davanti la calotta a mezzaluna, l'unica accesa.
+## Origine sul muro, +Z verso la stanza.
+func _lumino_luna() -> Node3D:
+	var n := Node3D.new()
+	n.name = "LuminoLuna"
+	var plastica := _colore(Color(0.66, 0.62, 0.52), 0.0, 0.45)
+	_box(Vector3(0.062, 0.092, 0.007), Vector3(0, -0.012, 0.0035), plastica, n)
+	_box(Vector3(0.046, 0.060, 0.022), Vector3(0, -0.012, 0.018), plastica, n)
+	# la mezzaluna: un cerchio meno un cerchio, spessa 2 cm, con lo spigolo davanti smussato
+	var fuori := _mezzaluna(0.066, 0.052)
+	var smusso := _mezzaluna(0.061, 0.0555)
+	var st := SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	st.set_smooth_group(-1)
+	var facce := Geometry2D.triangulate_polygon(smusso)
+	for i in range(0, facce.size(), 3):
+		for k in [0, 2, 1]:
+			var q := smusso[facce[i + k]]
+			st.add_vertex(Vector3(q.x, q.y, 0.049))
+	for anello in [[fuori, 0.029, fuori, 0.044], [fuori, 0.044, smusso, 0.049]]:
+		var p0: PackedVector2Array = anello[0]
+		var p1: PackedVector2Array = anello[2]
+		for i in p0.size():
+			var j := (i + 1) % p0.size()
+			var q := [Vector3(p0[i].x, p0[i].y, anello[1]), Vector3(p0[j].x, p0[j].y, anello[1]), Vector3(p1[j].x, p1[j].y, anello[3]), Vector3(p1[i].x, p1[i].y, anello[3])]
+			for k in [0, 2, 1, 0, 3, 2]:
+				st.add_vertex(q[k])
+	st.generate_normals()
+	var m := MeshInstance3D.new()
+	m.name = "Calotta"
+	m.mesh = st.commit()
+	m.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	n.add_child(m)
+	return n
+
+
 func _bambini() -> void:
 	if SalaAttesa.attiva:
 		# (al suo posto c'è il pulsante: la giraffa va sul muro sud, accanto alla bilancia, con le tacche degli otto bambini)
@@ -1134,27 +1195,24 @@ func _bambini() -> void:
 	_metti("trenino", Vector3(-0.9, 0, 1.55 if SalaAttesa.attiva else 1.3), 35.0)
 	_metti("cavallo_dondolo", Vector3(-2.45, 0, 0.95), 60.0)
 	_forma(Vector3(0.4, 0.8, 1.0), Vector3(-2.45, 0.4, 0.95), 60.0)
-	var luna := MeshInstance3D.new()
-	var sm := SphereMesh.new()
-	sm.radius = 0.06
-	sm.height = 0.12
-	luna.mesh = sm
+	var luna := _lumino_luna()
 	var ml := StandardMaterial3D.new()
 	ml.albedo_color = Color(1.0, 0.9, 0.7)
 	ml.emission_enabled = true
 	ml.emission = Color(1.0, 0.8, 0.6)
 	ml.emission_energy_multiplier = 3.0
-	luna.material_override = ml
+	ml.cull_mode = BaseMaterial3D.CULL_DISABLED
+	(luna.get_node(^"Calotta") as MeshInstance3D).material_override = ml
 	_mat_lumino = ml
 	add_child(luna)
 	if SalaAttesa.attiva:
 		# (il lumino è accanto alle tacche degli otto bambini, sopra la riga di marea: per questo è ancora acceso)
-		luna.position = Vector3(-1.14, 1.34, L - 0.02)
-		luna.scale = Vector3(1.0, 1.0, 0.5)
+		luna.position = Vector3(-1.14, 1.34, L)
+		luna.rotation_degrees.y = 180.0
 		_luce(Vector3(-1.22, 1.40, L - 0.34), Color(1.0, 0.75, 0.62), 0.75, 3.2, false).name = "LuceLumino"
 	else:
-		luna.position = Vector3(L - 0.02, 0.45, 0.95)
-		luna.scale = Vector3(0.5, 1.0, 1.0)
+		luna.position = Vector3(L, 0.45, 0.95)
+		luna.rotation_degrees.y = -90.0
 		_luce(Vector3(L - 0.3, 0.6, 0.95), Color(1.0, 0.75, 0.7), 0.6, 4.5, false)
 
 
@@ -1199,8 +1257,11 @@ func _checkpoint() -> void:
 	interruttore.powered_changed.connect(func(on: bool): if on: _porta_senza_colpo.call_deferred())
 	if interruttore.powered:
 		_apri_porta_nord(false, _gradi_adesso())
-	keycard.interacted.connect(_su_keycard)
-	radiografia.interacted.connect(func(_by): _raggiunto(1))
+	# (ripartendo con la keycard o la radiografia già prese quei nodi si sono già tolti, prima di arrivare qui)
+	if is_instance_valid(keycard):
+		keycard.interacted.connect(_su_keycard)
+	if is_instance_valid(radiografia):
+		radiografia.interacted.connect(func(_by): _raggiunto(1))
 	negatoscopio.radiografia_appoggiata.connect(func(): _raggiunto(2))
 
 

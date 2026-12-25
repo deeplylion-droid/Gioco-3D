@@ -15,14 +15,19 @@ signal aperto(da_solo: bool)
 
 const DIR := "res://assets/models/bambini/zone/"
 
-@export var colonne := 19
-@export var file := 6
-## Quanto è larga e alta una casella (m). I peluche sono grandi come lui: se fossero più piccoli lo si troverebbe subito.
-@export var casella := Vector2(0.52, 0.80)
+@export var colonne := 11
+@export var file := 4
+## Quanto è larga e alta una casella (m), ripiano compreso. Un peluche seduto è alto 0,91 m e largo 0,63 (peluche.json): con [member scala] ci sta
+## intero, e nessun ripiano gli attraversa la testa (collaudo, 25 dicembre; test_presenze_zone).
+@export var casella := Vector2(0.615, 1.055)
+## Quanto è grosso un ripiano (m).
+@export var ripiano := 0.03
+## Peluche e lui, insieme: se fossero diversi lo si troverebbe subito.
+@export var scala := 0.90
 @export var fondo := 0.42
 ## Fin dove girano la testa (gradi).
 @export var giro_massimo := 75.0
-## Oltre questa distanza i peluche sono quelli da 900 triangoli.
+## Oltre questa distanza i peluche sono quelli da 3.000 triangoli.
 @export var lontano := 5.0
 ## Dopo tanti secondi batte le zampe, piano se sei lontano e svelto se sei vicino (0: mai).
 @export var aiuto_dopo := 40.0
@@ -70,7 +75,7 @@ func _ready() -> void:
 	_dati = JSON.parse_string(FileAccess.get_file_as_string(DIR + "peluche.json"))
 	if lui.x < 0:
 		# (la fila che ha la testa più vicina a 1,5 m)
-		var f := clampi(roundi((1.5 - 0.55) / casella.y), 0, file - 1)
+		var f := clampi(roundi((1.6 - 0.66) / casella.y), 0, file - 1)
 		if buco.has_area():
 			lui = Vector2i(buco.position.x + randi() % buco.size.x, clampi(f, buco.position.y, buco.end.y - 1))
 		else:
@@ -81,10 +86,10 @@ func _ready() -> void:
 	rng.seed = 21
 	for f in file:
 		for c in colonne:
-			var storto := rng.randf_range(-0.10, 0.10)
+			var storto := rng.randf_range(-0.02, 0.02)
 			var tinta := rng.randf()
 			# (vicino: quelli che si possono guardare in faccia)
-			var g := 0 if quota(f) < 2.2 else 1
+			var g := 0 if quota(f) < 2.0 else 1
 			gruppi[g].append([posto(c, f), storto, tinta, Vector2i(c, f)])
 	for g in 2:
 		var mm := MultiMesh.new()
@@ -95,7 +100,7 @@ func _ready() -> void:
 		var tutte := []
 		for i in gruppi[g].size():
 			var d: Array = gruppi[g][i]
-			tutte.append(Transform3D(Basis(Vector3.UP, d[1]), d[0]))
+			tutte.append(Transform3D(Basis(Vector3.UP, d[1]).scaled(Vector3.ONE * scala), d[0]))
 			mm.set_instance_transform(i, tutte[i])
 			mm.set_instance_custom_data(i, Color(0.0, 0.0, 1.0, d[2]))
 			peluche.append([d[0], 0.0, 0.0, g, i, d[1], d[2], d[3]])
@@ -108,11 +113,12 @@ func _ready() -> void:
 		mi.material_override = mat
 		mi.set_meta(&"trasformazioni", tutte)      # (per il controllo di posizionamento)
 		add_child(mi)
-	bambino = Presenze.crea(self, &"agnellino", &"seduto", Transform3D(Basis(Vector3.UP, _sosia[5]), posto(lui.x, lui.y)))
+	bambino = Presenze.crea(self, &"agnellino", &"seduto", Transform3D(Basis(Vector3.UP, _sosia[5]).scaled(Vector3.ONE * scala), posto(lui.x, lui.y) - Vector3(0, _coda(), 0)))
 	bambino.visible = false
 	var firma := bambino.get_node_or_null(^"Firma") as FirmaLuce
 	if firma:
 		firma.accesa = 0.0     # (la macchia rosa lo direbbe a tutti)
+		firma.imposta(&"siede_su", to_global(posto(lui.x, lui.y)).y)
 	var beve := bambino.get_node_or_null(^"Beve")
 	if beve:
 		beve.queue_free()     # (qui non beve: chiude gli occhi)
@@ -130,7 +136,7 @@ func _bersaglio() -> void:
 	sf.radius = 0.36
 	f.shape = sf
 	h.add_child(f)
-	h.position = posto(lui.x, lui.y) + Vector3(0, 0.5, 0.05)
+	h.position = posto(lui.x, lui.y) + Vector3(0, 0.50 * scala, 0.05)
 	add_child(h)
 	h.water_hit.connect(func(_l: float, _p: Vector3, _d: Vector3) -> void: bagna())
 
@@ -190,7 +196,7 @@ func _crea_palpebre() -> void:
 	for o: Array in _dati["occhi"]:
 		var n := Node3D.new()
 		att.add_child(n)
-		n.transform = testa.affine_inverse() * bambino.global_transform * Transform3D(Basis(Vector3.UP, 0.32 * signf(o[0])), Vector3(o[0], o[1], o[2] + 0.014))
+		n.transform = testa.affine_inverse() * bambino.global_transform * Transform3D(Basis(Vector3.UP, 0.32 * signf(o[0])), Vector3(o[0], o[1] + float(_dati["coda"]), o[2] + 0.014))
 		var s := SphereMesh.new()
 		s.radius = float(_dati["raggio_occhi"]) * 1.12
 		s.height = s.radius * 2.0
@@ -209,6 +215,11 @@ func _crea_palpebre() -> void:
 		ti.position.y = -s.radius * 0.18
 		n.add_child(ti)
 		_palpebre.append(n)
+
+
+## Seduto sta sopra la sua coda, schiacciata: il corpo è più giù di così rispetto alla posa (m).
+func _coda() -> float:
+	return float(_dati["coda"]) * scala
 
 
 func _materiale() -> ShaderMaterial:
@@ -232,7 +243,7 @@ static func _mesh(quale: String) -> Mesh:
 
 
 func _scatola(p: Vector3) -> AABB:
-	return global_transform * AABB(p + Vector3(-0.30, 0.0, -0.30), Vector3(0.60, 0.85, 0.65))
+	return global_transform * AABB(p + Vector3(-0.32, 0.0, -0.32), Vector3(0.64, 1.05, 0.70))
 
 
 ## Quelli che non si vedono (o tutti, se [param al_buio]) girano la testa verso [param dove] (mondo). Torna quanti.
@@ -243,7 +254,7 @@ func gira(dove: Vector3, al_buio := false) -> int:
 	for q in peluche:
 		if q[3] < 0 or (not al_buio and cam and Vista.scatola_inquadrata(cam, _scatola(q[0]), 5.0)):
 			continue
-		var v: Vector3 = qui - (q[0] + Vector3(0, 0.5, 0))
+		var v: Vector3 = qui - (q[0] + Vector3(0, 0.55 * scala, 0))
 		var g := clampf(wrapf(atan2(v.x, v.z) - q[5], -PI, PI), -deg_to_rad(giro_massimo), deg_to_rad(giro_massimo))
 		var su := clampf(-atan2(v.y, Vector2(v.x, v.z).length()), -0.6, 0.6)
 		if absf(g - q[1]) < 0.05 and absf(su - q[2]) < 0.05:
@@ -270,12 +281,17 @@ func trova(subito := false) -> void:
 		_suona(&"fiato_trattiene", -8.0, 1.6)
 		await get_tree().create_timer(1.6, false).timeout
 	bambino.gesto(&"salta_giu", 0.05)
+	var firma := bambino.get_node_or_null(^"Firma") as FirmaLuce
+	if firma:
+		firma.imposta(&"siede_su", -1000.0)
 	_suona(&"sonaglio", 0.0)
 	_apri(false)
 	var da := bambino.position
 	var tw := create_tween()
 	tw.tween_interval(0.12)
 	tw.tween_method(func(k: float) -> void:
+		# (nello scaffale è al 90% come gli altri: torna grande com'è mentre salta)
+		bambino.basis = bambino.basis.orthonormalized().scaled_local(Vector3.ONE * lerpf(scala, 1.0, k))
 		bambino.position = Vector3(da.x, lerpf(da.y, 0.0, k * k) + 0.22 * sin(PI * k), da.z + 0.85 * k), 0.0, 1.0, 0.42)
 	await tw.finished
 	_suona(&"stoffa_flop", -2.0)
@@ -337,7 +353,7 @@ func _process(delta: float) -> void:
 	if _prossimo <= 0.0:
 		_prossimo = 0.1
 		gira(cam.global_position)
-	var testa := bambino.global_position + Vector3.UP * 0.5
+	var testa := bambino.global_position + Vector3.UP * 0.66 * scala
 	var d := cam.global_position.distance_to(testa)
 	var si_vede := Vista.scatola_inquadrata(cam, _scatola(posto(lui.x, lui.y)), 5.0)
 	_fuori = 0.0 if si_vede else _fuori + delta
@@ -397,6 +413,6 @@ func _cadi(delta: float) -> void:
 			p.y = 0.24
 			b = Basis(Vector3.UP, r.y) * Basis(Vector3.FORWARD, PI * 0.5 * signf(r.z))
 			_cadono.remove_at(i)
-		_mm[q[3]].set_instance_transform(q[4], Transform3D(b, p + b * Vector3(0, -0.35 if p.y > 0.24 else 0.0, 0) + (Vector3(0, 0.35, 0) if p.y > 0.24 else Vector3.ZERO)))
+		_mm[q[3]].set_instance_transform(q[4], Transform3D(b.scaled_local(Vector3.ONE * scala), p + b * Vector3(0, -0.35 if p.y > 0.24 else 0.0, 0) + (Vector3(0, 0.35, 0) if p.y > 0.24 else Vector3.ZERO)))
 		if p.y <= 0.24:
 			q[3] = -1

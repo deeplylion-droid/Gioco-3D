@@ -71,6 +71,10 @@ func _strada(celle: Array) -> Array:
 					out.append(Vector3(q.x, c.y, c.z + signf(d.z) * 0.62))
 		else:
 			out.append(c)
+		# (fra C3 e C4 c'è in mezzo la quinta che nasconde i fogli di J2: si passa ai lati)
+		if i + 1 < celle.size() and celle[i] == "C3" and celle[i + 1] == "C4":
+			var m := (c + LabirintoCieli.centro("C4")) * 0.5 + Vector3((LabirintoCieli.NASCONDE + LabirintoCieli.LX) * 0.25, 0, 0)
+			out.append_array([m + Vector3(0, 0, 0.45), m - Vector3(0, 0, 0.45)])
 	return out
 
 
@@ -97,7 +101,7 @@ func _run() -> void:
 	p.teleport(casa.to_global(approdo), 0.0, 0.0)
 	await _passi(20)
 	GameState.imposta_luci(GameState.Luci.BLACKOUT)
-	var sotto := {"sotto": 0, "vicina": INF, "sopra": -INF}
+	var sotto := {"sotto": 0, "vicina": INF, "dritto": 0, "sopra": -INF}
 	var guarda := func() -> void:
 		var f := lab.finale
 		if f.lei and f.lei.visible and f._su > 0.95:
@@ -105,15 +109,28 @@ func _run() -> void:
 			var o: Vector3 = lab.to_local(f._sk.global_transform * f._sk.get_bone_global_pose(f._osso).origin)
 			var q := lab.to_local(p.global_position)
 			sotto.vicina = minf(sotto.vicina, Vector2(o.x - q.x, o.z - q.z).length())
+			# (il viso è nello schermo di chi cammina guardando dritto? misurato negli scatti: fino a 32 gradi in giù)
+			if o.z > q.z and rad_to_deg(atan2(p.get_eye_position().y - lab.to_global(o).y, o.z - q.z)) < 32.0:
+				sotto.dritto += 1
 			sotto.sopra = maxf(sotto.sopra, o.y + LeiSottoIPiedi.SPORGE)
 	get_tree().physics_frame.connect(guarda)
+	var suono := {"passi": 0, "nocche": 0, "presto": 0}
+	p.footstep.connect(func(_s: StringName, _b: bool, _f: float) -> void:
+		if lab.finale._in_scena:
+			suono.passi += 1)
+	lab.finale.nocche.connect(func() -> void:
+		suono.nocche += 1
+		if lab.finale._t_dentro < LeiSottoIPiedi.SILENZIO:
+			suono.presto += 1)
 	var su := [Vector3(-34.5, 0, -2.2)] + _strada(LabirintoCieli.STRADA) + [Vector3(-40.1, 0, -5.9), Vector3(-40.1, 0, -3.0), porta]
 	var da := Time.get_ticks_msec()
 	var f0 := Engine.get_physics_frames()
 	var esito := await _vai(su)
 	check(esito == "", "la strada giusta, dall'approdo alla porta in %.0f s %s" % [(Engine.get_physics_frames() - f0) / 60.0, esito])
 	get_tree().physics_frame.disconnect(guarda)
-	check(sotto.sotto > 120 and sotto.vicina < 1.3, "nel corridoio finale lei ti nuota sotto (%d fotogrammi, il viso fino a %.2f m dai piedi)" % [sotto.sotto, sotto.vicina])
+	check(suono.nocche >= 3 and suono.presto == 0 and suono.nocche < suono.passi, "tre secondi di niente, poi le nocche a ogni passo (%s)" % str(suono))
+	check(sotto.sotto > 120 and sotto.vicina < 2.0, "nel corridoio finale lei ti nuota sotto (%d fotogrammi, il viso fino a %.2f m dai piedi)" % [sotto.sotto, sotto.vicina])
+	check(sotto.dritto >= 30, "e il viso lo vede anche chi guarda dritto (%d fotogrammi)" % sotto.dritto)
 	check(sotto.sopra < LabirintoCieli.PALCO - 0.04, "e il viso resta sotto le sbarre (%.2f m, griglia a %.2f)" % [sotto.sopra, LabirintoCieli.PALCO])
 	await _passi(200)
 	check(not lab.finale.lei.visible and not GameState.is_dying, "scesi, lei non c'è più, e non ti ha preso")
@@ -141,14 +158,44 @@ func _run() -> void:
 		await _passi(20)
 		esito = await _vai(_strada(a + [a[0]]))
 		check(esito == "" and absf(alto - LabirintoCieli.PALCO) < 0.05, "l'anello sbagliato %d (%s) riporta all'incrocio %s" % [i + 1, " ".join(a), esito])
+	# il bambino dietro la grata sta in piedi sulla griglia, non sull'acqua: sotto ogni sua scarpa c'è una barra vera
+	var barre: Array = (lab.get_node(^"Griglia") as MultiMeshInstance3D).get_meta(&"trasformazioni")
+	var bimbo := casa.find_child("BambinoDelNo", true, false) as Node3D
+	check(bimbo != null, "il bambino del quarto incrocio c'è")
+	if bimbo:
+		var q := lab.to_local(bimbo.global_position)
+		var sotto_i_piedi := barre.filter(func(b: Transform3D) -> bool: return AABB(b.origin - b.basis.get_scale() * 0.5, b.basis.get_scale()).grow(0.05).has_point(Vector3(q.x, b.origin.y, q.z))).size()
+		check(sotto_i_piedi > 0 and absf(q.y - LabirintoCieli.PALCO) < 0.02, "e ha la griglia sotto i piedi (%d barre, a %.3f m)" % [sotto_i_piedi, q.y])
+	# la luce di lei che gira sotto la griglia si accende davvero, senza che la chiami nessuno
+	lab.lei.abilitata = true
+	p.teleport(casa.to_global(LabirintoCieli.centro("D5") + Vector3.UP * 0.05), 0.0, 0.0)
+	var rosa := 0.0
+	for i in 60 * 14:
+		await get_tree().physics_frame
+		var l := lab.lei.get(&"_luce") as OmniLight3D
+		if l and l.is_visible_in_tree() and l.global_position.distance_to(p.global_position) < 5.0:
+			rosa = maxf(rosa, l.light_energy)
+	check(rosa > 2.0, "la luce di lei gira sotto i piedi (energia fino a %.1f)" % rosa)
+	lab.lei.lascia()
+	lab.lei.abilitata = false
 	var spazio := lab.get_world_3d().direct_space_state
+	# da J1 non si vedono i fogli di J2, da nessun punto della sua cella
+	var visti := 0
+	for nome: String in ["FoglioVero", "FoglioFalso"]:
+		var m2 := lab.incroci[1].get_node(nome) as Marker3D
+		for ix in 5:
+			for iz in 5:
+				var o := lab.incroci[0].global_position + lab.global_basis * Vector3(-0.8 + 0.4 * ix, 1.6, -0.8 + 0.4 * iz)
+				if spazio.intersect_ray(PhysicsRayQueryParameters3D.create(o, m2.global_position + m2.global_basis.z * 0.03)).is_empty():
+					visti += 1
+	check(visti <= 10, "da J1 i fogli di J2 non si vedono, se non dagli angoli della cella (%d sguardi su 50)" % visti)
 	for n in lab.incroci:
 		for nome: String in ["FoglioVero", "FoglioFalso", "Foglio"]:
 			var m := n.get_node_or_null(nome) as Marker3D
 			if m == null:
 				continue
 			var dietro := spazio.intersect_ray(PhysicsRayQueryParameters3D.create(m.global_position + m.global_basis.z * 0.05, m.global_position - m.global_basis.z * 0.05))
-			var occhio := n.global_position + m.global_basis.z * 2.2 + Vector3.UP * 1.6
+			var occhio := n.global_position + m.global_basis.z * (0.8 if n.name == "Incrocio2" else 2.2) + Vector3.UP * 1.6
 			var vista := spazio.intersect_ray(PhysicsRayQueryParameters3D.create(occhio, m.global_position + m.global_basis.z * 0.03))
 			check(not dietro.is_empty() and vista.is_empty(), "%s/%s: sulla quinta, e chi arriva lo vede" % [n.name, nome])
 	LabirintoCieli.attivo = false

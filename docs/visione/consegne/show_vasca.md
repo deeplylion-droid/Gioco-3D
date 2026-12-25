@@ -2,63 +2,59 @@
 
 Documento di partenza: `docs/visione/reparti/show_vasca.md`. Zona intera, costruita da codice.
 
-## Stato: sospesa il 24 dicembre, va nella 0.8.0
-Fermata dal coordinatore a lavoro non finito. **Non è una consegna: non è collaudata e non va unita com'è.** Si riprende quando lo dice lui (dal 30
-dicembre). Il branch è `lavoro/show-vasca`, con dentro `lavoro/stupore` fino a f8864f49; dopo l'unione l'importazione non dà errori di script.
+## Stato: 25 dicembre, montata nel gioco (0.8.0)
+Si gioca a piedi dalla porta degli artisti al magazzino, senza F9. Interruttore unico: `RisalitaGioco.show_attivo` (quinte, vasca, grata verde in C3 e
+corridoio d'uscita). Spento: porta degli artisti chiusa, C3 aperta, com'era.
 
-### Finito (scritto e giocabile da solo)
-- La zona intera a scatola vera: tribuna, bordo, isola, palco, galleria, con vasca a specchio, seguipersona, sipario d'acqua e fondale.
-- L'enigma del documento nuovo, le quattro tappe coi checkpoint, lo spettacolo, l'argano, la spina, l'ultima nota, l'applauso, la galleria, la
-  morte «il bis», gli aiuti; undici animazioni di lei e la sigla in tre voci.
-- Fogli di fotogrammi guardati: spettacolo, argano, ultima nota. Le scene si leggono; la lancia copriva lei e il suo viso.
+### Che cosa vive il giocatore
+1. Entra nel buio in cima alla tribuna. C'è un posto libero fra i cartoni, con un filo di luce. Lo spettacolo comincia **solo quando si siede**.
+2. Il numero: C, B, A, la vasca vuota con la strada fatta, l'applauso. Fra i cartoni quattro sono veri e dondolano a tempo; in cabina il cubo gira la manovella.
+3. L'enigma del documento. Dall'isola, la seconda volta che si rigira, la prima fila è in piedi sul bordo, accesa, che lo guarda.
+4. L'argano, il gommone che scoppia, il sipario che si apre; la spina.
+5. L'ultima nota: campane col getto, il cappellino con la balena vola via, silenzio, lei la canta giusta. Posa il mento sulle mani e lo guarda per 4 secondi. Poi
+   la riverenza, e dalla platea vuota un lampo: è la foto dal palco di racconto (`FotoSpeciali.dal_palco`), una volta sola, anche se il numero si salta.
+6. Botola, galleria, scala, corridoio, una saracinesca che cala alle spalle. **Lei qui non c'è e non si sente.** Si rientra in C3 oltre la grata.
 
-### Scritto dopo, mai visto né provato
-- La lancia che pende quando lei è in scena e torna su appena la usi (`RegiaShow._tieni_la_lancia`).
-- La prima fila di cartone che si alza alle spalle, e le ciabatte sotto i sedili della prima fila. C'è la prova `pubblico`, mai lanciata.
+### Dove
+- Zona nel mondo a (−48; 0; −5). Ingresso (−48; 2,6; 21,4). Fine galleria (−37,2; −3,2; 4). Rientro nel muro ovest di C3: x −16,15, z 30,5-31,4, alto 2,1 m;
+  l'ultimo tratto è largo 0,92 m. Il vano si taglia nella mesh del raccordo a caricamento avvenuto (`UscitaShow.togli`): il gltf dei tecnici non si tocca.
+- Checkpoint 156 tribuna, 157 bordo, 158 isola, 159 palco e uscita.
+- `ZonaVasca` la carica nel thread dal checkpoint 154 e la toglie nel corridoio; le quinte si tolgono quando il giocatore è al bordo.
 
-### Prove: a che punto sono
-| Prova | Ultimo esito |
-|---|---|
-| `test_rete_show.gd` (24 dicembre, dopo l'unione) | **38 bene, 1 no**: vedi il primo passo qui sotto |
-| `test_show_vasca.gd` | era verde a pezzi (42/42, poi 19/19 e 7/7) **prima** delle ultime modifiche e dell'unione: da rifare tutta |
-| F9 (`test_partenze_prova.gd vasca_show`) | 19/19 prima dell'ultima unione; in `menu_prova.gd` c'è stato un conflitto: da rifare |
-| Posizionamento | 1 caso in `show_bordo`, 0 negli altri due, ma misurato **prima** di culle, scalette e tentacoli: da rifare |
-| Buio leggibile (classe B) | sugli scatti vecchi: palco bene, cartolina 1 e isola **no**. Poi ho alzato la luce, non rimisurata |
+### Scelte che si possono girare
+| Scelta | Dove | Perché |
+|---|---|---|
+| Lei prende a tempo fisso, senza «lei sente» | `acqua.usa_senso` in `vasca_show.gd` | con la tregua di 45 s dopo una presa si attraversava senza musica |
+| Niente lei in galleria | `RegiaShow.LEI_IN_GALLERIA` | la quiete prima della tessera |
+| In culla si affaccia 4,5 s ogni 26 | `SI_AFFACCIA`, `SI_AFFACCIA_OGNI` | in vista meno di 100 s |
+| Muri, isola e palco non sono un appiglio | gruppo `non_ci_si_aggrappa` | l'enigma non si salta a nuoto |
 
-### Manca
-- Mai fatti: preset basso e medio, `test_mai_uno_scatto` coi campioni in `riscaldamento/show-vasca/`, `test_conti` e il bilancio, `controllo_varchi`, la CI,
-  i suoni ascoltati, il foglio della morte.
-- **Costo:** 1,2-1,6 milioni di triangoli col riflesso negli scatti vecchi, contro un tetto di 0,9. Luci in vista e MB di texture non contati.
-- Gli scatti in `docs/visione/scatti/show-vasca/` sono della pianta vecchia: da rifare.
-- Del documento non ci sono: il giubbotto da bambino nel gommone 1, l'ombra del giocatore sul soffitto, le quattro teste di mascotte, la figura
-  vera del bambino col cubo, le ciabatte nelle altre file, la sigla che si sente sott'acqua, `MorbidezzaLei`.
-- Il raccordo con `show_quinte`, che aspetta un varco a (−50; 2,6; 19,8) mentre il mio ingresso è a (−48; 2,6; 21,4), e il montaggio nella sala.
+### Misure
+- **Lei in vista:** 52 s misurati fra spettacolo (33), argano (16) e attraversata (3). L'ultima nota la prova non la conta bene, perché il giocatore di prova guarda
+  solo le campane: a occhio, dal foglio dei fotogrammi, 25-35 s.
+- **Costo, renderer software, preset alto:** 0,76-0,92 milioni di triangoli e 230-880 disegni (galleria 0,84; il massimo, 0,92, è la riverenza finale, appena sopra
+  il tetto di 0,9). Preset basso 0,17-0,35. Nessuna misura su una scheda vera.
+- **File:** circa 10 MB fra `assets/show` e sorgenti usati nel gioco.
+- **Costruzione:** il fotogramma più lungo è stato 80 ms il 25 dicembre; coi bambini veri uno senza cache è arrivato a 115.
+- **Buio leggibile (classe B, prima dei valori nuovi di luce):** bene cartolina 1, argano, palco, istante, galleria. Fuori: il buio iniziale (voluto), la fila in piedi (troppo azzurra), la riverenza (strada 3,3 su 4).
+- **Suoni:** misurati come onda, picco massimo 0,88, nessuno tagliato in coda tranne `gomma_stride`, che finisce di netto sullo scoppio. **Nessuno li ha ascoltati.**
 
-### Chiesto dal direttore creativo il 24 dicembre, letto a zona già chiusa: non fatto
-- **L'ultima nota era la tua.** Leggere «Il tema» e i motivi 32-36 in `DECISIONI.md`, e `reparti/racconto.md` (2.2, 2.4, riga show_vasca della sezione 6).
-  Dopo la nota giusta, un istante in cui lei ti guarda come si guarda un figlio, poi l'applauso.
-- Sulla campana del Do un cappellino da festa impolverato con la balena: `Contrassegni.segno(&"balena", 0.05)`, sul branch `lavoro/racconto` (3663d936).
-- La foto dal palco: è la diciassettesima, l'album dirà «17 su 16».
-- Muri laterali non neri.
-- Raccordi, da confermare alla ripresa: i camerini arrivano a (−48; 2,6; 21,8), e al giunto si toglie il pannello «BuioVasca» di show-quinte; dalla mia
-  uscita un corridoio di servizio corto riporta sulla strada di oggi oltre la grata di C3, con checkpoint, il tutto dietro `RisalitaGioco.show_attivo`.
+### Non provato o non fatto
+- Il film della presa col giocatore: il renderer software finisce la memoria. La presa si è vista solo in scatti con la posa calcolata.
+- Lo scatto vero della foto dal palco; la CI; la partita intera a mano; una scheda grafica vera.
+- Mancano il giubbotto da bambino nel gommone 1, l'ombra del giocatore sul soffitto, `MorbidezzaLei` accesa sul palco, l'invito dello sguardo di post-camera, le clip nuove
+  di jilly-corpo (`gesti/riverenza` e le altre: qui si usano ancora le mie).
 
-### I primi tre passi per riprendere
-1. **Lei attraversa l'isola.** `test_rete_show.gd` conta 958 passi fuori dall'acqua: nella fase 11 di `ReteShow` torna a «casa» in linea retta, per esempio
-   da (1,03; −1,22) a (−0,08; 0,19). Correggere la strada in `rete_show.gd`, non la prova.
-2. Unire `lavoro/stupore`, importare, rilanciare tutto `test_show_vasca.gd` (anche `pubblico`), la F9 e il posizionamento nei tre stati.
-3. Rifare i fogli con `film_show.gd` (spettacolo, argano, note, morte), poi gli scatti in tre preset, le misure di luce e il costo.
+### Prove (25 dicembre, 05:53 UTC, dopo l'ultima unione con lavoro/ottanta)
+- Verdi: `test_show_vasca` 69/69, `test_show_montato` 24/24, `test_tappa7` 50/50, `test_lingua` 27/27, `controllo_varchi`. `test_rete_show` 39/39 (05:39).
+- **Posizionamento: 0 casi nuovi** nella vasca (tre stati) e per `ZonaVasca` nella sala; due «voluti». Attenzione: girando su una scena sola il controllo scrive in
+  `build/posizionamento/`, non in `docs/`. I «0 casi» dichiarati nella notte erano letti dal file sbagliato: ce n'erano sette nella vasca e cinque nella sala, corretti.
+- Rosse per il deposito: `test_strada` (8) e `test_presa_vera` (gli stessi 8): l'argano non fa scendere il montacarichi. Lì lo show è spento.
+- `test_mai_uno_scatto`: 3 rossi di altre zone (`superficie_oggetto`, `bambino_agnello`, `piastrelle`), prima dell'ultima unione.
 
-### Come si accende
-Non è montata nel gioco: la strada normale non ci passa. Si apre solo da F9, «Vasca dello show», oppure con la scena
-`godot/scenes/show/livello_show.tscn`. Se si unisce prima della 0.8.0 quella voce F9 compare: per toglierla basta la sua riga in `PARTENZE`
-(`menu_prova.gd`). File comuni toccati: `scripts/ui/menu/menu_prova.gd` e `tests/controllo_posizionamento.gd`.
-
-## Dove sta e come si apre
-- `godot/scenes/show/vasca_show.tscn` (`VascaShow`), nel mondo a (−48; 0; −5), senza girarla. Confermato con `sonda_spazi.gd`.
-- Da sola: `godot/scenes/show/livello_show.tscn`, partenza F9 «Vasca dello show».
-- Ingresso: varco di 1,2 m in cima alla tribuna, mondo (−48; 2,6; 21,4). Uscita: fondo sud della galleria, mondo circa (−36; −3,2; 4).
-- Interruttori su `VascaShow`: `attiva`, `spettacolo`, `con_spina`. `finito` quando la botola si apre.
+### Scatti
+`docs/visione/scatti/show-vasca/`: `foglio_alto.jpg` (nove momenti; bordo, palco, riverenza e galleria sono di prima dei valori nuovi di luce), `foglio_basso.jpg` (tre al preset basso), `cartolina1.jpg`, `presa.jpg`; i vecchi in `vecchi/`.
+Strumenti: `tests/show/scatti_show.gd`, `film_show.gd`, `conti_vasca.gd`.
 
 ## I pezzi
 | File (`godot/scripts/show/`) | Che cosa fa |
@@ -69,7 +65,7 @@ Non è montata nel gioco: la strada normale non ci passa. Si apre solo da F9, «
 | `lei_show.gd` | il corpo di lei che segue la luce |
 | `luci_show.gd` | seguipersona, fari, ribalta, sipario d'acqua |
 | `morte_show.gd` | la morte in scena |
-| `galleggio_show.gd` | stare a galla e risalire, senza toccare `player.gd` |
+| `zona_vasca.gd`, `uscita_show.gd` | il caricatore nella sala; scala, corridoio, saracinesca, vano e grata di C3 |
 | `struttura_show.gd`, `arredo_show.gd`, `pubblico_cartone.gd`, `gommone_show.gd`, `cassa_show.gd`, `grata_show.gd`, `argano_show.gd`, `campane_show.gd`, `suoni_vasca.gd` | il resto |
 
 ## Come sono andate le regole
@@ -85,13 +81,11 @@ Aggiunte mie, che il documento non dice:
 4. Il corrimano del castello sta sotto la lente del seguipersona: davanti le tagliava la testa a metà con la sua ombra.
 
 ## Che cosa serve dagli altri
-- **acqua:** la tabella con le 12 masse più vicine in `water_manager.gd`: la zona ne aggiunge 5.
-- **meccaniche / mani:** quando ci sarà il nuoto comune, `galleggio_show.gd` si toglie (muove il giocatore da fuori, un passo prima di `player.gd`).
 - **jilly-mente:** `morte_show.gd` tiene fermo l'orologio di `DeathSequence` finché la scena dura (3,4 s, poi 1,1), poi la lascia andare: nero,
-  palpebre, canto e ripartenza restano i suoi. Se arriva `morte_lei.gd` ci entra da lì.
-- **bambini-squalo:** la sagoma del cubo in cabina oggi è un cilindro nero con una sfera; le quattro teste di mascotte in platea non ci sono.
+  palpebre, canto e ripartenza restano i suoi.
+- **tecnici:** il deposito comincia nel magazzino; il posto caldo e la Polaroid possono stare nel tratto verso est del corridoio.
 
 ## Prove
 `tests/squadre/show-vasca/test_rete_show.gd` (tutti gli stati, più un acrobata che salta 10,3 m e nuota) e `test_show_vasca.gd` (giocatore vero: `salti
-acqua acrobata soluzione note spettacolo argano attacco tappe`). Scatti: `tests/show/scatti_show.gd`. Fogli di fotogrammi delle scene giocate:
+acqua acrobata soluzione note spettacolo argano attacco tappe pubblico`) e `test_show_montato.gd` (nella sala vera, dalle quinte al magazzino). Scatti: `tests/show/scatti_show.gd`. Fogli di fotogrammi delle scene giocate:
 `tests/show/film_show.gd`.

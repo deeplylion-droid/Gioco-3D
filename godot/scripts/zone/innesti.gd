@@ -72,6 +72,11 @@ static func monta(padre: Node, zona: StringName) -> Array[Node]:
 ## [method monta] alla fine del fotogramma, a zona pronta: è quella da chiamare nel _ready. Passa l'id e non il nodo: una zona
 ## liberata prima della chiamata darebbe un errore nella coda dei messaggi («Cannot convert argument 1 from Object to Object»).
 static func monta_dopo(padre: Node, zona: StringName) -> void:
+	if CodaSala.attiva:
+		# (dalla schermata di caricamento: un innesto per volta, finiti i pezzi della sala)
+		for passo: Callable in passi(padre, zona):
+			CodaSala.dopo(padre, passo)
+		return
 	_monta_id.call_deferred(padre.get_instance_id(), zona)
 
 

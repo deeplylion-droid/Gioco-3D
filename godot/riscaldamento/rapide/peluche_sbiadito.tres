@@ -1,0 +1,10 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://assets/rapide/shader/peluche_sbiadito.gdshader" id="1_ar1ml"]
+
+[resource]
+resource_name = "campione"
+render_priority = 0
+shader = ExtResource("1_ar1ml")
+shader_parameter/sole = null
+shader_parameter/verso_sole = null

@@ -58,11 +58,11 @@ In `godot/scripts/creature/zone/`. Nessuno è nel gruppo «bambini»: lei può v
 
 **La parete dei peluche.** All'inizio sono tutti uguali, con gli occhi accesi, anche lui (al suo posto c'è un sosia). Ti avvicini sotto i 4,5 m, ti volti, riguardi: i suoi sono spenti. Guardandolo in faccia per un secondo respira, salta giù e i peluche del buco cadono. Col getto chiude gli occhi e resta lì. Se te ne vai oltre i 7 m senza guardare, dietro di te cade un peluche solo, e il buco è già aperto. Quindi si finisce sempre.
 - `buco` (Rect2i, in caselle): quali cadono; lui sta lì dentro, e finché ci sono un corpo solido chiude il passaggio. Segnale `aperto(da_solo)`. Dopo un caricamento: `gia_aperta()`.
-- Per il muro vero (`DepositoPremi.MURO_E`, z da 23,1 a 30,0, alto 4,25 m): `colonne = 13`, `file = 5`, `buco = Rect2i(6, 0, 3, 3)` copre z 25,3-26,9 contando da z 30 (buco vero: 25,2-26,8). Origine in (MURO_E + 0,2; PIANO; 30,0), girata di 90 gradi perché le facce guardino la sala. Sono 65 peluche, non 114: il muro è più corto di quello del documento.
-- **Attenzione:** profondi 42 cm, davanti al muro mangerebbero la corsia fra i peluche e i ripari a x -35,5. Meglio scaffali incassati verso il covo.
-- Costo: 7.000 triangoli l'uno sotto i 2,2 m, 900 sopra; 2 chiamate.
+- **Nel muro vero** (`sala_premi.gd`, montata dai tecnici): 11 colonne per 4 file = 44, caselle da 61,5 x 105,5 cm. Scatti: `parete_nel_deposito.jpg`. Difetti del collaudo corretti il 25 dicembre: i ripiani passavano nelle teste perché un agnellino seduto è più alto delle vecchie caselle da 80 cm; adesso nessun legno ne tocca uno, nemmeno a testa girata, e le file non si compenetrano. Peluche e lui sono al 90%, e lui torna grande mentre salta. Prima li reggeva la coda, ora poggiano col sedere e la coda resta schiacciata. `parete_regole.jpg` è di prima di queste correzioni.
+- Se te ne vai da solo si apre anche il tappo del buco (`aperto(true)` -> `SalaPremi._andato_da_solo`): prima si restava chiusi nella sala.
+- Costo: 14.000 triangoli l'uno nelle prime due file, 3.000 sopra, circa 370.000 in tutto; 2 chiamate. Mai misurato su scheda vera.
 
-**Prove:** `test_presenze_zone` 40, `test_bagnino_in_fila` 9, `test_risalita` 18 (il controller vero gli passa accanto), `test_regia_bambini` 12, in `tools/ci/elenco/bambini_squalo.toml`.
+**Prove:** `tests/squadre/bambini_squalo/test_parete_deposito.gd` 10 (nel deposito vero), `test_presenze_zone` 40, `test_bagnino_in_fila` 9, `test_risalita` 18 (il controller vero gli passa accanto), `test_regia_bambini` 12, in `tools/ci/elenco/bambini_squalo.toml`.
 
 **Test aggiornati al gioco nuovo:** `test_bambino_acquari` 25 e `test_acquari` 86 spengono il deposito (il lettore resta spento finché la tessera non è stata rubata e ripresa: quello lo prova `test_deposito`); `test_bambini_sfuggita` 61 sa che nella stazione l'agnellino sparisce dietro il muro del quadro. Il gioco non è cambiato.
 

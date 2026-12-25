@@ -165,7 +165,20 @@ func _costruisci() -> void:
 	veri = PubblicoVero.new()
 	veri.name = "QuattroVeri"
 	add_child(veri)
-	veri.metti(pubblico.posti_veri.map(func(q: Vector3): return Transform3D(Basis(Vector3.UP, PI), q)))
+	var seduti := []
+	for i in pubblico.posti_veri.size():
+		# (i posti escono in ordine di fila, come SEDUTI)
+		var q := PubblicoCartone.SEDUTI[i]
+		seduti.append(Transform3D(Basis(Vector3.UP, PI + deg_to_rad(q.z)), pubblico.posti_veri[i] + Vector3(0, q.x, -q.y)))
+	veri.metti(seduti)
+	# (sono seduti lì davvero: non ci si passa attraverso, né loro né i ginocchi)
+	var corpo := StaticBody3D.new()
+	corpo.name = "CorpiVeri"
+	corpo.collision_layer = Layers.WORLD
+	corpo.collision_mask = 0
+	add_child(corpo)
+	for q in pubblico.posti_veri:
+		Graybox.box_shape(corpo, Vector3(0.56, 1.5, 1.05), q + Vector3(0, 0.30, -0.42))
 	veri.musica(false)
 	Presenze.crea(self, &"cubo", &"manovella", Transform3D(Basis(Vector3.UP, PI), arredo.posto_cubo))
 	await _pausa()
@@ -497,9 +510,10 @@ func _fai_posto() -> void:
 	_luce_posto = SpotLight3D.new()
 	_luce_posto.name = "LucePosto"
 	_luce_posto.light_color = Color(1.0, 0.80, 0.55)
-	_luce_posto.spot_range = 9.0
+	_luce_posto.spot_range = 18.0
+	_luce_posto.spot_attenuation = 0.5
 	_luce_posto.spot_angle = 5.5
-	_luce_posto.light_energy = 5.0
+	_luce_posto.light_energy = 9.0
 	_luce_posto.shadow_enabled = false
 	add_child(_luce_posto)
 	_luce_posto.look_at_from_position(to_global(LuciShow.CABINA + Vector3(-0.3, -0.5, -0.3)), to_global(pubblico.vuoto + Vector3(0, 0.15, 0)), Vector3.UP)

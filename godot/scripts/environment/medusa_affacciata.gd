@@ -121,7 +121,9 @@ func _dopo_rebuild() -> void:
 		_occhio.symmetry_limitation = true
 		_occhio.primary_limit_angle = deg_to_rad(angolo_occhio * 2.0)
 		_occhio.secondary_limit_angle = deg_to_rad(angolo_occhio * 2.0)
-		_occhio.duration = 0.35
+		# (la sfumata solo dopo i primi due giri: LookAtModifier3D la prima volta parte da una rotazione vuota, e per 0,35 s il bulbo era
+		# girato all'indietro, con la testa vuota in vista a ogni prima comparsa. Collaudo delle rapide, 25 dicembre)
+		_occhio.duration = 0.0
 		sk.add_child(_occhio)
 		_occhio.target_node = _occhio.get_path_to(_bersaglio)
 		# la testa che segue il giocatore (spenta: segui_con_la_testa); prima dell'occhio
@@ -166,7 +168,12 @@ func _dopo_rebuild() -> void:
 		volto.prepara(self)
 		var bone := sk.find_bone(osso_occhio)
 		_pos_occhio = _occhio_globale(sk)
+		var giri := [0]
 		sk.skeleton_updated.connect(func():
+			if giri[0] < 2:
+				giri[0] += 1
+				if giri[0] == 2 and is_instance_valid(_occhio):
+					_occhio.duration = 0.35
 			# Mentre il livello si ricarica (morte, ripartenza) lo scheletro può aggiornarsi già
 			# fuori dall'albero: lì non ha una posizione nel mondo.
 			if not sk.is_inside_tree():
