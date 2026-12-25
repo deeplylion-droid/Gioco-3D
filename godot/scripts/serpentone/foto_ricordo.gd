@@ -117,6 +117,7 @@ func _monta() -> void:
 	_lei.animazioni_inseguimento = true
 	_lei.gocce = false
 	_sv.add_child(_lei)
+	NastriPetto.su(_lei)
 	var ap := _lei.find_child("AnimationPlayer", true, false) as AnimationPlayer
 	if ap:
 		ap.stop()
