@@ -10,10 +10,14 @@ signal iniziato
 signal arrivato_in_cima
 signal slacciato
 
-enum Fase { NIENTE, NOTTE, GIRO, NASTRO, FATTO }
+enum Fase { NIENTE, BELLO, NOTTE, GIRO, NASTRO, FATTO }
 
 ## La notte (s): il sole cade, le fiamme si afflosciano, il nero, il cratere, l'onda.
+## Prima di cadere: tutto si accende, tutto sta fermo, troppo bello. Come una lampadina un attimo prima di bruciarsi.
+const BELLO := 3.4
 const NERO := 1.4
+## Nel nero, l'ultimo lampo: è in piedi.
+const IN_PIEDI := 2.5
 const CRATERE := 4.4
 const ONDA := 5.2
 const VELOCITA_ONDA := 5.5
@@ -92,12 +96,14 @@ func prepara(z: RapideGioco) -> void:
 	luce_bocca.visible = false
 	luce_bocca.set_meta(&"risveglio_ignora", true)
 	add_child(luce_bocca)
+	_fai_lapilli()
 	_m_cintura = StandardMaterial3D.new()
 	_m_cintura.albedo_color = Color(0.80, 0.33, 0.08)
 	_m_cintura.roughness = 0.8
 	_m_cintura.cull_mode = BaseMaterial3D.CULL_DISABLED
 	for i in 3:
 		var c := MeshInstance3D.new()
+		c.name = "Cintura%d" % i
 		c.mesh = ImmediateMesh.new()
 		c.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		gommone.add_child(c)
@@ -113,6 +119,47 @@ func prepara(z: RapideGioco) -> void:
 	_slacci.add_child(f)
 	gommone.add_child(_slacci)
 	_slacci.interacted.connect(func(_b: Node) -> void: slaccia())
+
+
+## I lapilli del cratere: scintille di carta stagnola su un ventilatore, come tutto qui. Ricadono sul cono e si spengono.
+func _fai_lapilli() -> void:
+	_lapilli = GPUParticles3D.new()
+	_lapilli.name = "Lapilli"
+	_lapilli.amount = 120
+	_lapilli.lifetime = 2.6
+	_lapilli.randomness = 0.7
+	_lapilli.emitting = false
+	_lapilli.local_coords = false
+	_lapilli.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	_lapilli.visibility_aabb = AABB(Vector3(-8, -8, -8), Vector3(16, 16, 16))
+	var m := ParticleProcessMaterial.new()
+	m.emission_shape = ParticleProcessMaterial.EMISSION_SHAPE_SPHERE
+	m.emission_sphere_radius = 1.1
+	m.direction = Vector3.UP
+	m.spread = 32.0
+	m.initial_velocity_min = 2.5
+	m.initial_velocity_max = 6.8
+	m.gravity = Vector3(0, -6.5, 0)
+	m.damping_min = 0.2
+	m.damping_max = 0.8
+	m.scale_min = 0.35
+	m.scale_max = 1.0
+	var g := Gradient.new()
+	g.set_color(0, Color(1.0, 0.80, 0.35))
+	g.set_color(1, Color(0.25, 0.01, 0.0, 0.0))
+	g.add_point(0.35, Color(1.0, 0.34, 0.05))
+	var gt := GradientTexture1D.new()
+	gt.gradient = g
+	m.color_ramp = gt
+	_lapilli.process_material = m
+	var q := QuadMesh.new()
+	q.size = Vector2(0.06, 0.06)
+	var s := ShaderMaterial.new()
+	s.shader = load("res://assets/rapide/shader/lapillo.gdshader")
+	q.material = s
+	_lapilli.draw_pass_1 = q
+	_lapilli.position = Vector3(22.0, 4.4, 11.0)
+	add_child(_lapilli)
 
 
 ## Quando si è dove: metri lungo la corsa. Il giro dura quanto dura la scena, non quanto è lunga la strada.
@@ -189,7 +236,7 @@ func _nastro_lungo(punti: PackedVector3Array, largo: float, su: float, da_m := 0
 	mi.material_override = m_onda
 	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	mi.extra_cull_margin = 3.0
-	mi.name = "Acqua_onda"
+	mi.name = "Acqua_onda%d" % _acque.size()
 	add_child(mi)
 	_acque.append(mi)
 	return mi
@@ -331,8 +378,9 @@ func _nastro_e_balcone() -> void:
 func comincia() -> void:
 	if fase != Fase.NIENTE:
 		return
-	fase = Fase.NOTTE
+	fase = Fase.BELLO
 	t = 0.0
+	Regista.copione(&"rapide_notte", true)
 	zona._in_scena = true
 	zona.lei.mostra(false)
 	zona.luce_di_scena(Vector3.ZERO, 0.0, 0.0)
@@ -340,6 +388,36 @@ func comincia() -> void:
 		(zona.specchi[k] as AcquaDiLei).lascia()
 		(zona.specchi[k] as AcquaDiLei).abilitata = false
 	iniziato.emit()
+	Audio.suona(&"orecchio_nenia", zona.sole.luce, -8.0, 0.8)
+
+
+## Il momento prima, a [param s] secondi (0-BELLO): il sole cresce, le lucine si accendono una fila dopo l'altra, le fiammelle nell'acqua
+## tornano intere. Negli ultimi tre decimi un tremito. Poi la catena corre.
+func _bello(s: float) -> void:
+	var k := smoothstep(0.0, 2.6, s)
+	var trema := 1.0 - (0.55 if fmod(s * 11.0, 1.0) < 0.4 else 0.0) * smoothstep(BELLO - 0.35, BELLO - 0.30, s)
+	if bool(Grafica.valore("riduci_lampi")):
+		trema = 1.0
+	zona.sole.forza = (1.0 + 0.55 * k) * trema
+	for i in 4:
+		zona.guscio.lucina(i, smoothstep(0.3 + 0.45 * i, 0.8 + 0.45 * i, s) * trema)
+	zona.luce_di_scena(Vector3(0, -90, 0), 0.001, k)
+	if s > BELLO - 0.35 and _una(&"lampadina"):
+		Audio.suona(&"corrente_salta", zona.sole.luce, 2.0, 0.8)
+
+
+func _cade() -> void:
+	fase = Fase.NOTTE
+	t = 0.0
+	zona.sole.forza = 1.0
+	zona.luce_di_scena(Vector3.ZERO, 0.0, 0.0)
+	# le lucine muoiono una fila alla volta: quattro scatti, più in fretta del sole
+	var spegne := create_tween()
+	for i in 4:
+		spegne.tween_callback(func() -> void:
+			zona.guscio.lucina(3 - i, 0.0)
+			Audio.suona(&"lucina_tic", zona.guscio.posto_lucine(3 - i), 4.0, 0.8 + 0.08 * i))
+		spegne.tween_interval(0.10)
 	Audio.suona(&"catena_tirata", zona.sole.luce, 4.0, 0.7)
 	zona.sole.cadi()
 	RegiaLuce.imposta_stato(&"rapide", &"nera", 0.6)
@@ -358,6 +436,10 @@ func _physics_process(delta: float) -> void:
 		return
 	t += delta
 	match fase:
+		Fase.BELLO:
+			_bello(t)
+			if t >= BELLO:
+				_cade()
 		Fase.NOTTE:
 			_notte(t)
 			var p := zona.piedi()
@@ -400,6 +482,8 @@ func _notte(s: float) -> void:
 	for f in zona.guscio.fiamme:
 		f.set_instance_shader_parameter(&"aria", aria)
 	zona.guscio.fuoco(aria)
+	if s > IN_PIEDI and s < CRATERE and fase == Fase.NOTTE and _una(&"in_piedi"):
+		zona.sole.lampeggia(SoleFinto.POSA_IN_PIEDI)
 	if s > CRATERE and _una(&"cratere"):
 		RegiaLuce.imposta_stato(&"rapide", &"morta", 0.8)
 		Audio.suona(&"nave_colpo_lontano", zona, 6.0, 0.7)
@@ -410,6 +494,7 @@ func _notte(s: float) -> void:
 	luce_lava.position = Vector3(22.0, 4.6, 11.0)
 	luce_bocca.visible = luce_lava.visible
 	luce_bocca.light_energy = 5.0 * k
+	_lapilli.emitting = k > 0.3 and fase != Fase.FATTO
 	zona.guscio.m_roccia.set_shader_parameter(&"lava", k)
 	if s > ONDA:
 		if _una(&"onda"):
@@ -522,11 +607,11 @@ func _lei(x: float, centro: Vector3) -> void:
 		zona.lei.modello.segui_con_la_testa(1.0, 0.8)
 	# il petto sta sempre a filo dell'acqua, un palmo sopra: da lì in giù non si vede
 	zona.lei.petto_in(o + centro + via * dist + Vector3.UP * (0.12 - 0.14 * (1.0 - vicino) - 1.6 * (1.0 - _k(x, 1.2, 3.0))), Basis.looking_at(-via, Vector3.UP))
-	var petto := centro + via * (dist + 0.4)
 	zona.luce_di_scena(centro + via * dist, 1.0, 0.0)
 	zona.lei.luce.light_color = ColoriLuce.LEI
-	zona.lei.luce.global_position = o + petto + via * lerpf(0.5, 1.15, vicino) + Vector3.UP * lerpf(0.5, 1.05, vicino)
-	zona.lei.luce.light_energy = 0.85
+	# la luce viene da dentro di lei (DECISIONI, legge del corpo): sta nella campana, e da lì scende sulla faccia, sulle spalle e sull'acqua
+	zona.lei.luce.global_position = o + centro + via * (dist + 0.06) + Vector3.UP * 0.86
+	zona.lei.luce.light_energy = 1.5
 	zona.lei.luce.visible = true
 	zona.lei.luce.light_specular = 0.15
 	var br: BracciaDiLei = zona.lei.braccia
@@ -632,6 +717,7 @@ func slaccia() -> void:
 	_slacci.enabled = false
 	seduto = false
 	fase = Fase.FATTO
+	Regista.copione(&"rapide_notte", false)
 	zona.chiudi_scena()
 	var p := GameState.player
 	_mani(p, false)
@@ -639,6 +725,22 @@ func slaccia() -> void:
 	p.teleport(zona.to_global(Vector3(4.2, 3.75, -9.2)), p.yaw, 0.0)
 	slacciato.emit()
 	zona.dopo_il_giro()
+	_chiudi_il_nastro()
+
+
+## In cima il gommone resta sul nastro e lo tappa: di lì non si torna giù.
+func _chiudi_il_nastro() -> void:
+	var b := StaticBody3D.new()
+	b.name = "TappoNastro"
+	b.collision_layer = Layers.WORLD
+	b.set_meta(&"superficie", &"gomma")
+	var f := CollisionShape3D.new()
+	var c := BoxShape3D.new()
+	c.size = Vector3(0.6, 2.4, 3.2)
+	f.shape = c
+	b.add_child(f)
+	add_child(b)
+	b.position = Vector3(gommone.position.x + 0.9, gommone.position.y + 1.0, -10.05)
 
 
 ## Ripartenze: prima della notte non c'è niente da ricordare; dopo, il giro è fatto e si è sulla terrazza.
@@ -649,4 +751,5 @@ func gia_fatto() -> void:
 	_notte(40.0)
 	metti(SU)
 	zona.lei.mostra(false)
+	_chiudi_il_nastro()
 	gommone.mano_sotto = 0.0
