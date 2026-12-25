@@ -135,7 +135,9 @@ static func _giocattolo(sala: Node, che: String, alto: float) -> StaticBody3D:
 	var b := _scatola(forma.points, Transform3D(giro, Vector3.ZERO))
 	var base := Basis.from_scale(Vector3.ONE * (alto / b.size.y)) * giro
 	var bb := _scatola(forma.points, Transform3D(base, Vector3.ZERO))
-	m.transform = Transform3D(base, -Vector3(bb.get_center().x, bb.position.y, bb.get_center().z))
+	# (a terra con i punti della mesh: la forma semplificata scende fino a 1,5 cm più in basso e i lettini restavano sospesi)
+	var vera := _scatola(da.mesh.get_faces(), Transform3D(base, Vector3.ZERO))
+	m.transform = Transform3D(base, -Vector3(bb.get_center().x, vera.position.y, bb.get_center().z))
 	m.gi_mode = GeometryInstance3D.GI_MODE_DYNAMIC
 	var corpo := StaticBody3D.new()
 	corpo.collision_layer = Layers.WORLD

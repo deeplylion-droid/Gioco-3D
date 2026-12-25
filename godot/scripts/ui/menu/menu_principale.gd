@@ -69,7 +69,7 @@ static var _registro_prova := ""
 
 func _ready() -> void:
 	# le cose delle altre squadre, a zona pronta (innesti/LEGGIMI.md)
-	Innesti.monta.call_deferred(self, &"menu")
+	Innesti.monta_dopo(self, &"menu")
 	# Nel titolo niente pausa (né con Esc né quando la finestra perde il fuoco) e mouse libero.
 	_pausa_fuoco = Game.pause_on_focus_loss
 	Game.pause_on_focus_loss = false
@@ -474,6 +474,7 @@ func _metti_in_scena() -> void:
 	# la memoria: un'apertura per avvio del gioco, non per ogni ritorno al titolo
 	if _memoria == null:
 		_memoria = MenuMemoria.leggi()
+		MenuMemoria.viva = _memoria
 		var giorni := _memoria.apri(Time.get_unix_time_from_system())
 		var caso := RandomNumberGenerator.new()
 		caso.randomize()

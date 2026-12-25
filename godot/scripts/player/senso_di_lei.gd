@@ -69,6 +69,11 @@ static func causa() -> StringName:
 	return _piu_forte(false)[2]
 
 
+## I secondi di gioco contati finora (in pausa si ferma).
+static func adesso() -> float:
+	return _ora
+
+
 ## Il più forte dei soli rumori, senza la luce.
 static func udito() -> float:
 	return _piu_forte(true)[0]

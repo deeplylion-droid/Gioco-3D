@@ -292,6 +292,9 @@ func _ready() -> void:
 	add_child(SlideFx.new(self))
 	# il richiamo: quanto ti sente lei
 	SensoDiLei.aggancia(self)
+	# il fiato quando lei è vicina, e i tuoi gesti
+	add_child(Respiro.new(self))
+	add_child(RegistroGesti.new(self))
 	# la vibrazione del joypad: al morso e alla presa, e a impulsi quando lei è vicina
 	add_child(Vibrazione.new())
 	_update_head(1.0)
@@ -546,6 +549,8 @@ func _guarda_dietro(delta: float) -> void:
 
 
 func _fine_dietro() -> void:
+	if _dietro != Dietro.NO:
+		RegistroGesti.tieni_adesso(&"girata", 1.2)
 	_dietro = Dietro.NO
 	guarda_dietro = false
 	yaw_corpo = yaw

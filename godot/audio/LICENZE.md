@@ -457,6 +457,7 @@ I file originali usati sono copiati in `assets_src/audio/sorgenti/kenney/` con l
 | `giocatore/fiato_paura_fuori_04.ogg` | 0.7 s | sintesi (originale) |  |
 | `giocatore/fiato_paura_fuori_05.ogg` | 0.7 s | sintesi (originale) |  |
 | `giocatore/fiato_paura_fuori_06.ogg` | 0.8 s | sintesi (originale) |  |
+| `giocatore/fiato_scappa.ogg` | 0.9 s | sintesi (originale) |  |
 | `giocatore/fiato_trattiene_01.ogg` | 0.4 s | sintesi (originale) |  |
 | `giocatore/fiato_trattiene_02.ogg` | 0.4 s | sintesi (originale) |  |
 | `giocatore/fibbia_01.ogg` | 0.1 s | sintesi (originale) |  |
@@ -618,6 +619,7 @@ I file originali usati sono copiati in `assets_src/audio/sorgenti/kenney/` con l
 | `giocatore/suola_bagnata_06.ogg` | 0.4 s | sintesi (originale) |  |
 | `giocatore/suola_bagnata_07.ogg` | 0.4 s | sintesi (originale) |  |
 | `giocatore/suola_bagnata_08.ogg` | 0.4 s | sintesi (originale) |  |
+| `giocatore/tanica_bussa.ogg` | 0.5 s | sintesi (originale) |  |
 | `giocatore/testa_canticchia.ogg` | 5.2 s | sintesi (originale) | dentro la testa, a bocca chiusa: sei note |
 | `giocatore/testa_nuca_01.ogg` | 1.3 s | sintesi (originale) | l'acqua di lei nella tanica canticchia dietro la nuca |
 | `giocatore/testa_nuca_02.ogg` | 1.3 s | sintesi (originale) | l'acqua di lei nella tanica canticchia dietro la nuca |
@@ -744,6 +746,9 @@ I file originali usati sono copiati in `assets_src/audio/sorgenti/kenney/` con l
 | `lei/lei_dita_vetro_02.ogg` | 1.6 s | sintesi (originale) |  |
 | `lei/lei_dita_vetro_03.ogg` | 1.9 s | sintesi (originale) |  |
 | `lei/lei_esplosione.ogg` | 3.5 s | sintesi (originale) | il boato del geyser che la copre, versione A (scelta dell'utente, 17 ottobre; proposte_esplosione/genera_boato.py) |
+| `lei/lei_fa_la_pompa_01.ogg` | 0.6 s | sintesi (originale) |  |
+| `lei/lei_fa_la_pompa_02.ogg` | 0.6 s | sintesi (originale) |  |
+| `lei/lei_finisce_la_sigla.ogg` | 8.6 s | sintesi (originale) |  |
 | `lei/lei_firma_lontano_01.ogg` | 8.7 s | sintesi (originale) | la firma: mi re re si sol, e il si che muore; nei tubi |
 | `lei/lei_firma_lontano_02.ogg` | 8.7 s | sintesi (originale) | la firma: mi re re si sol, e il si che muore; nei tubi |
 | `lei/lei_firma_lontano_03.ogg` | 8.7 s | sintesi (originale) | la firma: mi re re si sol, e il si che muore; nei tubi |
@@ -891,6 +896,7 @@ I file originali usati sono copiati in `assets_src/audio/sorgenti/kenney/` con l
 | `piscina/piscina_vuota.ogg` | 6.5 s | sintesi (originale) | A: ultimo risucchio, sorso grave a 2,2 s, gocce nella piscina vuota |
 | `piscina/pulsante_botola_attiva.ogg` | 1.4 s | sintesi (originale) | richiamo (B, scelto il 16 ottobre): scatto del contattore e jingle che cala |
 | `piscina/pulsante_botola_bibu.ogg` | 0.4 s | sintesi (originale) | un bi-bu a ogni lampo del lampeggiante (ogni 1,6 s) |
+| `regia/anta_chiude.ogg` | 1.5 s | sintesi (originale) | una grata o un'anta che si chiude |
 | `regia/bagnato_a_terra_01.ogg` | 0.2 s | sintesi (originale) | un piede bagnato che si posa |
 | `regia/bagnato_a_terra_02.ogg` | 0.2 s | sintesi (originale) | un piede bagnato che si posa |
 | `regia/bagnato_a_terra_03.ogg` | 0.2 s | sintesi (originale) | un piede bagnato che si posa |
@@ -900,9 +906,11 @@ I file originali usati sono copiati in `assets_src/audio/sorgenti/kenney/` con l
 | `regia/ninna_nanna_02.ogg` | 6.5 s | sintesi (originale) | nel nero dopo la presa, a un palmo dall'orecchio, l'ultima nota mezzo tono sopra |
 | `regia/ninna_nanna_03.ogg` | 6.2 s | sintesi (originale) | nel nero dopo la presa, a un palmo dall'orecchio, l'ultima nota mezzo tono sopra |
 | `regia/ninna_nanna_giusta_01.ogg` | 5.7 s | sintesi (originale) | dopo lo show: l'ultima nota giusta |
+| `regia/pallone_rotola.ogg` | 4.4 s | sintesi (originale) | il pallone col rollio |
 | `regia/passo_eco_grata_01.ogg` | 0.9 s | sintesi (originale) | il passo in più sul grigliato |
 | `regia/passo_eco_grata_02.ogg` | 0.9 s | sintesi (originale) | il passo in più sul grigliato |
 | `regia/passo_eco_grata_03.ogg` | 0.9 s | sintesi (originale) | il passo in più sul grigliato |
+| `regia/radio_tre_note.ogg` | 3.6 s | sintesi (originale) | la radio dello stanzino si accende da sola |
 | `squalo/bagnino_branchie_01.ogg` | 1.2 s | sintesi (originale) |  |
 | `squalo/bagnino_branchie_02.ogg` | 1.2 s | sintesi (originale) |  |
 | `squalo/bagnino_branchie_03.ogg` | 1.2 s | sintesi (originale) |  |
@@ -931,13 +939,26 @@ I file originali usati sono copiati in `assets_src/audio/sorgenti/kenney/` con l
 | `squalo/squalo_soffio.ogg` | 1.1 s | sintesi (originale) | il bagnino che ti soffia in bocca |
 | `squalo/squalo_spinta.ogg` | 0.7 s | sintesi (originale) | la mano che preme sul petto, sentita da dentro |
 | `tecnici/anello_pompa.ogg` | 2.5 s | sintesi (originale) |  |
+| `tecnici/banco_lampade_01.ogg` | 0.9 s | sintesi (originale) |  |
+| `tecnici/banco_lampade_02.ogg` | 0.9 s | sintesi (originale) |  |
+| `tecnici/banco_lampade_03.ogg` | 0.9 s | sintesi (originale) |  |
 | `tecnici/cancello_stagno_apre_01.ogg` | 3.7 s | sintesi (originale) | cancello stagno che si apre da solo: si muove da 0,55 s e sbatte a 2,55 s |
 | `tecnici/cancello_stagno_apre_02.ogg` | 3.7 s | sintesi (originale) | cancello stagno che si apre da solo: si muove da 0,55 s e sbatte a 2,55 s |
 | `tecnici/corrente_salta.ogg` | 5.5 s | sintesi (originale) |  |
+| `tecnici/corrente_taglio.ogg` | 0.3 s | sintesi (originale) |  |
 | `tecnici/crt_neve_loop.ogg` | 3.0 s | sintesi (originale) | la neve di un televisore senza segnale: si sente anche col ruggito delle pompe |
+| `tecnici/cuore_cuore.ogg` | 0.6 s | sintesi (originale) |  |
+| `tecnici/cuore_goccia.ogg` | 0.6 s | sintesi (originale) |  |
 | `tecnici/cuore_pompa.ogg` | 0.4 s | sintesi (originale) |  |
+| `tecnici/cuore_sole.ogg` | 0.6 s | sintesi (originale) |  |
+| `tecnici/cuore_ultimo.ogg` | 2.6 s | sintesi (originale) |  |
 | `tecnici/maniglione_bloccato.ogg` | 0.9 s | Kenney RPG Audio + Impact Sounds (CC0) + sintesi | metalLatch, impactMetal_heavy |
+| `tecnici/orecchio_fischio.ogg` | 3.6 s | sintesi (originale) |  |
+| `tecnici/paperella_colpetti.ogg` | 2.2 s | sintesi (originale) |  |
 | `tecnici/paratia_scende_loop.ogg` | 3.0 s | sintesi (originale) |  |
+| `tecnici/passetti_gomma.ogg` | 2.6 s | sintesi (originale) |  |
+| `tecnici/passo_griglia_01.ogg` | 2.2 s | sintesi (originale) |  |
+| `tecnici/passo_griglia_02.ogg` | 2.2 s | sintesi (originale) |  |
 | `tecnici/plastica_piega_lontano.ogg` | 12.0 s | sintesi (originale) | si deve sentire sotto il ruggito delle pompe (che lascia liberi i medi) |
 | `tecnici/pompa_avvio.ogg` | 3.4 s | sintesi (originale) |  |
 | `tecnici/porta_ponte_apre.ogg` | 3.4 s | Kenney RPG Audio (CC0) + sintesi | metalLatch, creak, doorClose |
@@ -959,4 +980,4 @@ I file originali usati sono copiati in `assets_src/audio/sorgenti/kenney/` con l
 | `torre/tenda_gomma_02.ogg` | 0.5 s | sintesi (originale) |  |
 | `torre/tenda_gomma_03.ogg` | 0.5 s | sintesi (originale) |  |
 
-Totale: 946 file, 17.0 MB (OGG Vorbis, 44,1 kHz; mono i suoni posizionati, stereo i fondi, la musica e i tuoni).
+Totale: 967 file, 17.4 MB (OGG Vorbis, 44,1 kHz; mono i suoni posizionati, stereo i fondi, la musica e i tuoni).

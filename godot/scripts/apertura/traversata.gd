@@ -53,6 +53,7 @@ var _spruzzi: Array[FogVolume] = []
 var _luci: Array = []          # [Light3D, maschera, nebbia, quando muore]
 var _spente := {}
 var _lampade_giu := false
+var _scheda_messa := 0
 var _tetto: MeshInstance3D
 var _ritratto: SpotLight3D
 var _reti: Array[Decal] = []
@@ -96,7 +97,8 @@ func prepara(sala: Node3D, env: Environment) -> void:
 	_crea_ritratto(sala)
 	_crea_lei()
 	var d := VERSO_ONDA.normalized()
-	for n in sala.get_parent().find_children("*", "Light3D", true, false):
+	# (la luna e i lampi di RegiaLuce stanno nel suo autoload: sott'acqua non c'è luna)
+	for n in sala.get_parent().find_children("*", "Light3D", true, false) + RegiaLuce.find_children("*", "DirectionalLight3D", true, false):
 		var l := n as Light3D
 		if is_ancestor_of(l):
 			continue
@@ -406,8 +408,12 @@ func finisci() -> void:
 		f.visible = false
 	_lampade_spente(false)
 	_specchia(false)
-	for k in _env_prima:
-		_env.set(k, _env_prima[k])
+	if _scheda_messa != 0:
+		_scheda_messa = 0
+		RegiaLuce.libera(1.5)
+	elif not (RegiaLuce.attiva and RegiaLuce.scheda() != null):
+		for k in _env_prima:
+			_env.set(k, _env_prima[k])
 	finita.emit()
 
 
@@ -424,7 +430,7 @@ func _accendi(r: Array, accesa: bool) -> void:
 		_spente.erase(l)
 	else:
 		_spente[l] = true
-	l.light_cull_mask = r[1] if accesa else 0
+	Strati.maschera_luce(l, int(r[1]) if accesa else 0)
 	l.light_volumetric_fog_energy = r[2] if accesa else 0.0
 
 
@@ -560,7 +566,31 @@ func vai_a(x: float) -> void:
 	for r in _luci:
 		_accendi(r, x < float(r[3]) or x > 20.6)
 	_lampade_spente(x > 5.0 and x < 20.6)
+	if RegiaLuce.attiva and RegiaLuce.scheda() != null:
+		_banco_luci(x)       # nel gioco: l'ambiente lo scrive solo RegiaLuce
+		return
 	_env.ambient_light_color = (_env_prima["ambient_light_color"] as Color).lerp(Color(0.015, 0.085, 0.135).lerp(Color(0.030, 0.022, 0.060), rosa), sotto)
 	_env.ambient_light_energy = lerpf(_env_prima["ambient_light_energy"], 1.0, sotto)
 	_env.volumetric_fog_density = lerpf(_env_prima["volumetric_fog_density"], 0.0065, sotto)
 	_env.volumetric_fog_albedo = (_env_prima["volumetric_fog_albedo"] as Color).lerp(Color(0.34, 0.74, 0.80).lerp(Color(0.42, 0.40, 0.62), rosa), sotto)
+
+
+## Le schede della traversata sul banco di RegiaLuce: il mare, lei, di nuovo il mare; poi torna quella della sala.
+func _banco_luci(x: float) -> void:
+	var quale := 0
+	if x >= 4.0 and x < 19.1:
+		quale = 2 if x >= 7.8 and x < 16.0 and traversata >= 2 else 1
+	if quale == _scheda_messa:
+		return
+	_scheda_messa = quale
+	if quale == 0:
+		RegiaLuce.libera(1.5)
+		return
+	var s := SchedaLuce.new()
+	s.alto = Color(0.015, 0.085, 0.135) if quale == 1 else Color(0.030, 0.022, 0.060)
+	s.basso = s.alto
+	s.energia = 1.0
+	s.esposizione = 1.0
+	s.contrasto = 1.15
+	s.nebbia = 0.0065
+	RegiaLuce.fissa(s, 1.6)

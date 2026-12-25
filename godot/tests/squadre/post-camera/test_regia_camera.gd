@@ -43,6 +43,7 @@ func _run() -> void:
 	var base := float(Grafica.valore("fov"))
 	r.set_process(false)
 
+	# (dritta vuol dire ferma nel corpo: il respiro, ManiCamera, la muove di un paio di millimetri)
 	# i colpi
 	for c: Array in [["getto", Vector3.BACK, 0.6, 1.0], ["petto", Vector3.BACK, 0.0, 3.0], ["onda d'uscita", Vector3(1, 0, 1), 1.6, 3.0], ["presa", Vector3.FORWARD, 4.0, 9.0]]:
 		RegiaCamera.colpo(c[1], c[2], c[3])
@@ -60,7 +61,7 @@ func _run() -> void:
 	_controlla(rad_to_deg(p.camera.rotation.length()) < RegiaCamera.MAX_GRADI + 0.5 and p.camera.position.length() < RegiaCamera.MAX_METRI + 0.01, "sessanta colpi di fila non passano il tetto")
 	for i in 60:
 		r._process(DT)
-	_controlla(p.camera.transform.is_equal_approx(Transform3D.IDENTITY) and is_equal_approx(p.camera.fov, base), "poi la camera è dritta e il campo è quello delle Opzioni")
+	_controlla(p.camera.transform.is_equal_approx(RegiaCamera.corpo) and is_equal_approx(p.camera.fov, base), "poi la camera è dritta e il campo è quello delle Opzioni")
 	# a 30 e a 144 fotogrammi al secondo la stessa molla
 	var esiti := []
 	for fps: float in [30.0, 144.0]:
@@ -75,7 +76,7 @@ func _run() -> void:
 	p.head_bob_enabled = false
 	RegiaCamera.colpo(Vector3.BACK, 4.0, 9.0)
 	r._process(DT)
-	_controlla(p.camera.transform.is_equal_approx(Transform3D.IDENTITY), "con l'oscillazione spenta niente colpi")
+	_controlla(p.camera.transform.is_equal_approx(RegiaCamera.corpo), "con l'oscillazione spenta niente colpi")
 	p.head_bob_enabled = true
 	# il campo
 	RegiaCamera.campo(&"tubo", 14.0, 0.8)
@@ -103,7 +104,7 @@ func _run() -> void:
 	RegiaCamera.lascia(&"prova", 0.4)
 	for i in 30:
 		r._process(DT)
-	_controlla(p.camera.transform.is_equal_approx(Transform3D.IDENTITY) and not RegiaCamera.occupata(), "e la ridà")
+	_controlla(p.camera.transform.is_equal_approx(RegiaCamera.corpo) and not RegiaCamera.occupata(), "e la ridà")
 	# la ripresa
 	var rip := Ripresa.da([{"t": 0.0, "pos": Vector3.ZERO, "guarda": Vector3.FORWARD, "campo": 62.0}, {"t": 1.0, "pos": Vector3(0, 0, -1), "campo": 46.0, "curva": &"svelta"}, {"t": 1.05, "campo": 84.0, "curva": &"cade"}])
 	_controlla(rip.a(-1.0)["campo"] == 62.0 and rip.a(2.0)["campo"] == 84.0 and (rip.a(2.0)["pos"] as Vector3).z == -1.0 and rip.a(0.3)["campo"] < 55.0, "la ripresa riempie le chiavi e segue le curve")

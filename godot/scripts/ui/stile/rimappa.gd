@@ -23,7 +23,7 @@ static func avvia() -> void:
 	if _di_serie.is_empty():
 		for a in InputMap.get_actions():
 			_di_serie[a] = InputMap.action_get_events(a)
-	if not Preferenze.salva_su_disco:
+	if not Preferenze._si_salva():
 		return
 	carica()
 
@@ -75,7 +75,7 @@ static func assegna(azione: StringName, e: InputEvent) -> StringName:
 			_metti(a, prima)
 			break
 	_metti(azione, pulito)
-	if Preferenze.salva_su_disco:
+	if Preferenze._si_salva():
 		salva()
 	return altra
 
@@ -93,7 +93,7 @@ static func ripristina() -> void:
 			for e in _di_serie[a]:
 				InputMap.action_add_event(a, e)
 	scambia_levette(bool(Preferenze.valore(&"levette_scambiate")))
-	if Preferenze.salva_su_disco:
+	if Preferenze._si_salva():
 		salva()
 
 

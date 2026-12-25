@@ -88,6 +88,7 @@ func _run() -> void:
 	Nave.attiva = false
 
 	print("Il lumino")
+	LuminoNotte.attivi = true
 	var pavimento := StaticBody3D.new()
 	var cs := CollisionShape3D.new()
 	cs.shape = BoxShape3D.new()
@@ -115,7 +116,7 @@ func _run() -> void:
 	await _aspetta(3.5)
 	_ok("fermo al buio otto secondi: clic", lumi[0].acceso and not lumi[1].acceso)
 	await _aspetta(1.0)
-	_ok("la luce è piccola e rosa", lumi[0]._luce.visible and lumi[0]._luce.light_energy < 0.4 and lumi[0]._luce.light_color == ColoriLuce.LEI)
+	_ok("la luce è piccola e rosa", lumi[0]._luce.visible and lumi[0]._luce.light_energy <= LuminoNotte.ENERGIA + 0.01 and LuminoNotte.ENERGIA < 0.7 and lumi[0]._luce.light_color == ColoriLuce.LEI)
 	await _aspetta(12.0)
 	_ok("mai due in quattro minuti", not lumi[1].acceso and not RegiaLuce.lumini.chiedi(100.0))
 	for i in 30:

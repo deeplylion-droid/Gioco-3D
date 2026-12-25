@@ -48,6 +48,7 @@ func _run() -> void:
 		get_tree().current_scene.add_child(g)
 		GameState.player = g
 	g.input_enabled = false
+	Preferenze.imposta(&"aiuti", 0)          # (un disegno che insegna passa davanti: l'adesivo aspetta)
 	GameState.collectible_collected.emit(&"polaroid", &"p01", 1, 16)
 	Traguardi.dai(&"in_posa")
 	Traguardi.dai(&"in_posa")
@@ -62,7 +63,7 @@ func _run() -> void:
 	check(a != null and (a.get_node(^"Nome") as Label).text == "Un ricordo", "col suo nome")
 	await _secondi(4.6)
 	check(t.find_child("Adesivo", true, false) == null, "poi si stacca")
-	await _secondi(2.5)
+	await _secondi(3.0)
 	check(t.in_coda() == 0, "e tocca al secondo")
 
 	print("La diretta")

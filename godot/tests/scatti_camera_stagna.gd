@@ -22,6 +22,14 @@ func _scatta(nome: String) -> void:
 	print("SCATTO ", nome)
 
 
+## La stanza va avanti di [param s] secondi senza disegnare niente (llvmpipe è lento).
+func _avanti(c: CameraStagna, s: float) -> void:
+	for i in int(s * 60.0):
+		c._physics_process(1.0 / 60.0)
+		(c.get_node(^"Entrata") as PortaDiCamera)._physics_process(1.0 / 60.0)
+	await _frames(3, false)
+
+
 func _run() -> void:
 	cartella = OS.get_cmdline_user_args()[1]
 	DirAccess.make_dir_recursive_absolute(cartella)
@@ -60,25 +68,27 @@ func _run() -> void:
 	c.set_physics_process(false)
 	g.teleport(c.to_global(Vector3(0, 0.03, 1.45)), 0.0)
 	g.look_at_point(c.to_global(Vector3(0, 0.5, -1.6)))
-	await _frames(90, false)
+	await _frames(20, false)
 	g.teleport(c.to_global(Vector3(0, 0.03, 1.45)), 0.0)
 	g.look_at_point(c.to_global(Vector3(0, 0.5, -1.6)))
 	await _scatta("1_entrando")
 	c.set_physics_process(true)
 	g.teleport(c.to_global(Vector3(-0.35, CameraStagna.FONDO + 0.03, -0.3)), PI)
-	c.set(&"_t", 0.0)
-	await _frames(60 * 3, false)
-	g.look_at_point(c.to_global(Vector3(0.15, 0.7, 1.6)))
+	await _avanti(c, 1.0)
+	await _avanti(c, 1.8)
+	g.look_at_point(c.to_global(Vector3(0.15, 0.25, 1.6)))
 	await _scatta("2_cala")
-	await _frames(int(60 * 2.2), false)
-	g.look_at_point(c.to_global(Vector3(0.84, 1.45, 1.6)))
+	await _avanti(c, 4.6)
+	g.look_at_point(c.to_global(Vector3(0.7, 1.2, 1.6)))
 	await _scatta("3_oblo")
-	await _frames(60 * 4, false)
+	await _avanti(c, 7.0)
 	g.teleport(c.to_global(Vector3(0.2, CameraStagna.FONDO + 0.03, 0.75)), 0.0)
 	g.look_at_point(c.to_global(Vector3(0, 0.75, -1.6)))
 	await _scatta("4_asciutta")
 	c.get_node(^"Uscita").call(&"apri")
-	await _frames(100, false)
+	await _avanti(c, 0.0)
+	for i in 130:
+		c.get_node(^"Uscita").call(&"_physics_process", 1.0 / 60.0)
 	await _scatta("5_aperta")
 	print("SCATTI FINITI")
 	get_tree().quit()

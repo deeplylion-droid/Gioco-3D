@@ -113,6 +113,10 @@ func _guarda(orecchio: Vector3) -> void:
 		var fase := int(n.get(&"fase"))
 		var id := n.get_instance_id()
 		if not _viste.has(id):
+			# (quelle della scena di prima della ripartenza non ci sono più)
+			for vecchia: int in _viste.keys():
+				if not is_instance_id_valid(vecchia):
+					_viste.erase(vecchia)
 			_viste[id] = fase
 			if n.has_signal(&"fase_cambiata"):
 				n.connect(&"fase_cambiata", _su_fase.bind(n))

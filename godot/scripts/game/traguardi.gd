@@ -45,7 +45,7 @@ var _mostra: Control
 func _ready() -> void:
 	name = "Traguardi"
 	_nodo = self
-	if Preferenze.salva_su_disco and FileAccess.file_exists(FILE):
+	if Preferenze._si_salva() and FileAccess.file_exists(FILE):
 		var d = JSON.parse_string(FileAccess.get_file_as_string(FILE))
 		if d is Dictionary:
 			for k in d:
@@ -70,7 +70,7 @@ static func dai(id: StringName) -> void:
 	if not attivi or _presi.has(id) or GameState.snapshot.has("partenza_prova") or not TUTTI.any(func(t): return t[0] == id):
 		return
 	_presi[id] = int(Time.get_unix_time_from_system())
-	if Preferenze.salva_su_disco:
+	if Preferenze._si_salva():
 		var f := FileAccess.open(FILE, FileAccess.WRITE)
 		if f:
 			f.store_string(JSON.stringify(_presi))

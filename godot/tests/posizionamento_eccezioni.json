@@ -1011,5 +1011,603 @@
 		],
 		"stato": "voluto",
 		"motivo": "è la tenda a strisce di gomma del sipario: si apre quando ci scivoli attraverso, non ha collisione e copre il passaggio al tubo lungo"
+	},
+	{
+		"zona": "interni",
+		"nodo": "Interni/Ambienti/Stanzino/stanzino_pelle",
+		"squadra": "interni",
+		"problema": "compenetra",
+		"pos": [
+			2.6,
+			1.3,
+			32.5
+		],
+		"stato": "voluto",
+		"motivo": "è la pelle dei muri dello stanzino: lamiere e fasce chiodate a 6 mm dalla faccia interna; la parete ovest si appoggia al muro degli spogliatoi (x 11,0-11,2) e sta tutta dalla parte dello stanzino"
+	},
+	{
+		"zona": "interni",
+		"nodo": "Interni/Ambienti/Cabine/cabine_corridoio",
+		"squadra": "interni",
+		"problema": "ingombro",
+		"pos": [
+			-11.25,
+			0.0,
+			31.25
+		],
+		"stato": "voluto",
+		"motivo": "sono le pareti, i telai delle porte e la boiserie del corridoio delle cabine (largo 1,5 m, corrimano a 8 cm dal muro est): il muro stesso, non un oggetto nel passaggio"
+	},
+	{
+		"zona": "interni",
+		"nodo": "Interni/Ambienti/Cabine/cabine_dietro",
+		"squadra": "interni",
+		"problema": "ingombro",
+		"pos": [
+			-11.25,
+			0.0,
+			31.25
+		],
+		"stato": "voluto",
+		"motivo": "è il pieno dei muri delle cabine, con la sua collisione"
+	},
+	{
+		"zona": "interni",
+		"nodo": "Interni/Ambienti/Spogliatoi/tenda_doccia_1",
+		"squadra": "interni",
+		"problema": "ingombro",
+		"pos": [
+			-6.0,
+			0.0,
+			27.25
+		],
+		"stato": "voluto",
+		"motivo": "tenda di plastica raccolta davanti alla sua doccia, senza collisione, fuori dalla strada (la corsia è a y 11,2-13,5); segue il rollio ma non si scosta quando la si tocca"
+	},
+	{
+		"zona": "interni",
+		"nodo": "Interni/Ambienti/Spogliatoi/tenda_doccia_2",
+		"squadra": "interni",
+		"problema": "ingombro",
+		"pos": [
+			-5.0,
+			0.0,
+			27.25
+		],
+		"stato": "voluto",
+		"motivo": "come la tenda 1"
+	},
+	{
+		"zona": "interni",
+		"nodo": "Interni/Ambienti/Spogliatoi/tenda_doccia_3",
+		"squadra": "interni",
+		"problema": "ingombro",
+		"pos": [
+			-4.1,
+			0.0,
+			27.25
+		],
+		"stato": "voluto",
+		"motivo": "come la tenda 1"
+	},
+	{
+		"zona": "interni",
+		"nodo": "Interni/Ambienti/Spogliatoi/tenda_doccia_4",
+		"squadra": "interni",
+		"problema": "ingombro",
+		"pos": [
+			-3.2,
+			0.0,
+			27.25
+		],
+		"stato": "voluto",
+		"motivo": "come la tenda 1"
+	},
+	{
+		"zona": "interni",
+		"nodo": "Interni/Ambienti/Spogliatoi/tenda_doccia_5",
+		"squadra": "interni",
+		"problema": "ingombro",
+		"pos": [
+			-2.2,
+			0.0,
+			27.25
+		],
+		"stato": "voluto",
+		"motivo": "come la tenda 1"
+	},
+	{
+		"zona": "tecnici",
+		"nodo": "Tecnici/Ambienti/Raccordo/Vene/Collari_0",
+		"squadra": "tecnici",
+		"problema": "compenetra",
+		"pos": [
+			-0.64,
+			-6.75,
+			48.14
+		],
+		"stato": "voluto",
+		"motivo": "il collare d'ottone stringe il tubo: il tubo ci passa in mezzo apposta"
+	},
+	{
+		"zona": "tecnici",
+		"nodo": "Tecnici/Ambienti/Raccordo/Vene/Collari_1",
+		"squadra": "tecnici",
+		"problema": "compenetra",
+		"pos": [
+			-0.64,
+			-6.75,
+			48.58
+		],
+		"stato": "voluto",
+		"motivo": "il collare d'ottone stringe il tubo: il tubo ci passa in mezzo apposta"
+	},
+	{
+		"zona": "tecnici",
+		"nodo": "Tecnici/Ambienti/Raccordo/Vene/Collari_2",
+		"squadra": "tecnici",
+		"problema": "compenetra",
+		"pos": [
+			-0.64,
+			-6.76,
+			49.09
+		],
+		"stato": "voluto",
+		"motivo": "il collare d'ottone stringe il tubo: il tubo ci passa in mezzo apposta"
+	},
+	{
+		"zona": "tecnici",
+		"nodo": "Tecnici/Ambienti/Raccordo/Vene/Collari_3",
+		"squadra": "tecnici",
+		"problema": "compenetra",
+		"pos": [
+			-0.64,
+			-6.76,
+			49.53
+		],
+		"stato": "voluto",
+		"motivo": "il collare d'ottone stringe il tubo: il tubo ci passa in mezzo apposta"
+	},
+	{
+		"zona": "tecnici",
+		"nodo": "Tecnici/Ambienti/Raccordo/Vene/Collari_4",
+		"squadra": "tecnici",
+		"problema": "compenetra",
+		"pos": [
+			-0.64,
+			-6.76,
+			49.89
+		],
+		"stato": "voluto",
+		"motivo": "il collare d'ottone stringe il tubo: il tubo ci passa in mezzo apposta"
+	},
+	{
+		"zona": "tecnici",
+		"nodo": "Tecnici/Ambienti/Raccordo/Vene/Collari_5",
+		"squadra": "tecnici",
+		"problema": "compenetra",
+		"pos": [
+			-0.64,
+			-6.76,
+			50.33
+		],
+		"stato": "voluto",
+		"motivo": "il collare d'ottone stringe il tubo: il tubo ci passa in mezzo apposta"
+	},
+	{
+		"zona": "tecnici",
+		"nodo": "Tecnici/Ambienti/Raccordo/Vene/Collari_6",
+		"squadra": "tecnici",
+		"problema": "compenetra",
+		"pos": [
+			-0.64,
+			-6.77,
+			51.09
+		],
+		"stato": "voluto",
+		"motivo": "il collare d'ottone stringe il tubo: il tubo ci passa in mezzo apposta"
+	},
+	{
+		"zona": "tecnici",
+		"nodo": "Tecnici/Ambienti/Raccordo/Vene/Collari_7",
+		"squadra": "tecnici",
+		"problema": "compenetra",
+		"pos": [
+			-0.64,
+			-6.77,
+			51.53
+		],
+		"stato": "voluto",
+		"motivo": "il collare d'ottone stringe il tubo: il tubo ci passa in mezzo apposta"
+	},
+	{
+		"zona": "tecnici",
+		"nodo": "Tecnici/Ambienti/Raccordo/Vene/Collari_8",
+		"squadra": "tecnici",
+		"problema": "compenetra",
+		"pos": [
+			-2.22,
+			-5.82,
+			53.71
+		],
+		"stato": "voluto",
+		"motivo": "il collare d'ottone stringe il tubo: il tubo ci passa in mezzo apposta"
+	},
+	{
+		"zona": "tecnici",
+		"nodo": "Tecnici/Ambienti/Raccordo/Vene/Collari_9",
+		"squadra": "tecnici",
+		"problema": "compenetra",
+		"pos": [
+			-2.22,
+			-5.37,
+			53.72
+		],
+		"stato": "voluto",
+		"motivo": "il collare d'ottone stringe il tubo: il tubo ci passa in mezzo apposta"
+	},
+	{
+		"zona": "tecnici",
+		"nodo": "Tecnici/Ambienti/Raccordo/Vene/Collari_10",
+		"squadra": "tecnici",
+		"problema": "compenetra",
+		"pos": [
+			-2.21,
+			-4.53,
+			53.72
+		],
+		"stato": "voluto",
+		"motivo": "il collare d'ottone stringe il tubo: il tubo ci passa in mezzo apposta"
+	},
+	{
+		"zona": "tecnici",
+		"nodo": "Tecnici/Ambienti/Raccordo/Vene/Collari_11",
+		"squadra": "tecnici",
+		"problema": "compenetra",
+		"pos": [
+			-2.21,
+			-4.08,
+			53.73
+		],
+		"stato": "voluto",
+		"motivo": "il collare d'ottone stringe il tubo: il tubo ci passa in mezzo apposta"
+	},
+	{
+		"zona": "tecnici",
+		"nodo": "Tecnici/CuorePompe/Lampadine_cuore_20",
+		"squadra": "tecnici",
+		"problema": "ingombro",
+		"pos": [
+			2.75,
+			-9.05,
+			36.5
+		],
+		"stato": "voluto",
+		"motivo": "è l'insegna a forma di cuore in piedi davanti alla turbina 2: ci si gira intorno; la lamiera ferma il giocatore, le lampadine sono avvitate sulla lamiera e sporgono pochi centimetri"
+	},
+	{
+		"zona": "tecnici",
+		"nodo": "Tecnici/CuorePompe/Lampadine_cuore_21",
+		"squadra": "tecnici",
+		"problema": "ingombro",
+		"pos": [
+			2.75,
+			-9.05,
+			36.5
+		],
+		"stato": "voluto",
+		"motivo": "è l'insegna a forma di cuore in piedi davanti alla turbina 2: ci si gira intorno; la lamiera ferma il giocatore, le lampadine sono avvitate sulla lamiera e sporgono pochi centimetri"
+	},
+	{
+		"zona": "tecnici",
+		"nodo": "Tecnici/CuorePompe/Lampadine_cuore_19",
+		"squadra": "tecnici",
+		"problema": "ingombro",
+		"pos": [
+			2.75,
+			-9.05,
+			36.75
+		],
+		"stato": "voluto",
+		"motivo": "è l'insegna a forma di cuore in piedi davanti alla turbina 2: ci si gira intorno; la lamiera ferma il giocatore, le lampadine sono avvitate sulla lamiera e sporgono pochi centimetri"
+	},
+	{
+		"zona": "tecnici",
+		"nodo": "Tecnici/CuorePompe/Lampadine_cuore_11",
+		"squadra": "tecnici",
+		"problema": "ingombro",
+		"pos": [
+			2.75,
+			-9.05,
+			38.5
+		],
+		"stato": "voluto",
+		"motivo": "è l'insegna a forma di cuore in piedi davanti alla turbina 2: ci si gira intorno; la lamiera ferma il giocatore, le lampadine sono avvitate sulla lamiera e sporgono pochi centimetri"
+	},
+	{
+		"zona": "tecnici",
+		"nodo": "Tecnici/CuorePompe/Lampadine_cuore_9",
+		"squadra": "tecnici",
+		"problema": "ingombro",
+		"pos": [
+			2.75,
+			-9.05,
+			38.75
+		],
+		"stato": "voluto",
+		"motivo": "è l'insegna a forma di cuore in piedi davanti alla turbina 2: ci si gira intorno; la lamiera ferma il giocatore, le lampadine sono avvitate sulla lamiera e sporgono pochi centimetri"
+	},
+	{
+		"zona": "tecnici",
+		"nodo": "Tecnici/CuorePompe/Lampadine_cuore_10",
+		"squadra": "tecnici",
+		"problema": "ingombro",
+		"pos": [
+			2.75,
+			-9.05,
+			38.75
+		],
+		"stato": "voluto",
+		"motivo": "è l'insegna a forma di cuore in piedi davanti alla turbina 2: ci si gira intorno; la lamiera ferma il giocatore, le lampadine sono avvitate sulla lamiera e sporgono pochi centimetri"
+	},
+	{
+		"zona": "tecnici",
+		"nodo": "Tecnici/CuorePompe/INSEGNA_cuore",
+		"squadra": "tecnici",
+		"problema": "ingombro",
+		"pos": [
+			3.25,
+			-9.05,
+			36.25
+		],
+		"stato": "voluto",
+		"motivo": "è l'insegna a forma di cuore in piedi davanti alla turbina 2: ci si gira intorno; la lamiera ferma il giocatore"
+	},
+	{
+		"zona": "tecnici",
+		"nodo": "Tecnici/Ambienti/Raccordo/Vene/Collari_12",
+		"squadra": "tecnici",
+		"problema": "compenetra",
+		"pos": [
+			-2.21,
+			-3.62,
+			53.73
+		],
+		"stato": "voluto",
+		"motivo": "il collare d'ottone stringe il tubo: il tubo ci passa in mezzo apposta"
+	},
+	{
+		"zona": "tecnici",
+		"nodo": "Tecnici/Ambienti/Raccordo/Vene/Collari_13",
+		"squadra": "tecnici",
+		"problema": "compenetra",
+		"pos": [
+			-2.2,
+			-3.18,
+			53.73
+		],
+		"stato": "voluto",
+		"motivo": "il collare d'ottone stringe il tubo: il tubo ci passa in mezzo apposta"
+	},
+	{
+		"zona": "tecnici",
+		"nodo": "Tecnici/Ambienti/Raccordo/Vene/Collari_14",
+		"squadra": "tecnici",
+		"problema": "compenetra",
+		"pos": [
+			-1.13,
+			-2.52,
+			53.75
+		],
+		"stato": "voluto",
+		"motivo": "il collare d'ottone stringe il tubo: il tubo ci passa in mezzo apposta"
+	},
+	{
+		"zona": "tecnici",
+		"nodo": "Tecnici/Ambienti/Raccordo/Vene/Collari_15",
+		"squadra": "tecnici",
+		"problema": "compenetra",
+		"pos": [
+			-0.68,
+			-2.52,
+			53.75
+		],
+		"stato": "voluto",
+		"motivo": "il collare d'ottone stringe il tubo: il tubo ci passa in mezzo apposta"
+	},
+	{
+		"zona": "sottomarino",
+		"nodo": "Galleria_205/struttura_guscio",
+		"squadra": "ambienti-2",
+		"problema": "ingombro",
+		"pos": [
+			1.75,
+			-30.0,
+			55.25
+		],
+		"stato": "voluto",
+		"motivo": "il guscio di ferro dello stesso tratto del caso già voluto Galleria_205/struttura_mosaico (nelle vetrate il muro è diviso per materiale): la galleria di servizio bassa (1,25 m), passaggio basso voluto dall'utente (24 ottobre, scelta 4C): ci si passa accovacciati; i casi sono il soffitto basso, la fascia gialla e nera e le plafoniere sopra le bocche e dentro"
+	},
+	{
+		"zona": "sottomarino",
+		"nodo": "Galleria_425/struttura_guscio",
+		"squadra": "ambienti-2",
+		"problema": "ingombro",
+		"pos": [
+			-37.0,
+			-30.0,
+			128.5
+		],
+		"stato": "voluto",
+		"motivo": "il guscio di ferro dello stesso tratto del caso già voluto Galleria_425/struttura_mosaico (nelle vetrate il muro è diviso per materiale): la galleria di servizio bassa (1,25 m), passaggio basso voluto dall'utente (24 ottobre, scelta 4C): ci si passa accovacciati; i casi sono il soffitto basso, la fascia gialla e nera e le plafoniere sopra le bocche e dentro"
+	},
+	{
+		"zona": "sottomarino",
+		"nodo": "Tunnel_192/struttura_guscio",
+		"squadra": "ambienti-2",
+		"problema": "ingombro",
+		"pos": [
+			-1.0,
+			-30.0,
+			64.75
+		],
+		"stato": "voluto",
+		"motivo": "il guscio di ferro dello stesso tratto del caso già voluto Tunnel_192/struttura_mosaico (nelle vetrate il muro è diviso per materiale): la galleria di servizio bassa (1,25 m), passaggio basso voluto dall'utente (24 ottobre, scelta 4C): ci si passa accovacciati; i casi sono il soffitto basso, la fascia gialla e nera e le plafoniere sopra le bocche e dentro"
+	},
+	{
+		"zona": "sottomarino",
+		"nodo": "Tunnel_216/struttura_guscio",
+		"squadra": "ambienti-2",
+		"problema": "ingombro",
+		"pos": [
+			1.25,
+			-30.0,
+			55.5
+		],
+		"stato": "voluto",
+		"motivo": "il guscio di ferro dello stesso tratto del caso già voluto Tunnel_216/struttura_mosaico (nelle vetrate il muro è diviso per materiale): la galleria di servizio bassa (1,25 m), passaggio basso voluto dall'utente (24 ottobre, scelta 4C): ci si passa accovacciati; i casi sono il soffitto basso, la fascia gialla e nera e le plafoniere sopra le bocche e dentro"
+	},
+	{
+		"zona": "sottomarino",
+		"nodo": "Tunnel_408/struttura_guscio",
+		"squadra": "ambienti-2",
+		"problema": "ingombro",
+		"pos": [
+			-22.75,
+			-30.0,
+			118.5
+		],
+		"stato": "voluto",
+		"motivo": "il guscio di ferro dello stesso tratto del caso già voluto Tunnel_408/struttura_mosaico (nelle vetrate il muro è diviso per materiale): la galleria di servizio bassa (1,25 m), passaggio basso voluto dall'utente (24 ottobre, scelta 4C): ci si passa accovacciati; i casi sono il soffitto basso, la fascia gialla e nera e le plafoniere sopra le bocche e dentro"
+	},
+	{
+		"zona": "sottomarino",
+		"nodo": "Tunnel_408/struttura_vetro",
+		"squadra": "ambienti-2",
+		"problema": "ingombro",
+		"pos": [
+			-22.75,
+			-30.0,
+			117.5
+		],
+		"stato": "voluto",
+		"motivo": "il vetro dello stesso tratto del caso già voluto Tunnel_408/struttura_mosaico (nelle vetrate il muro è diviso per materiale): la galleria di servizio bassa (1,25 m), passaggio basso voluto dall'utente (24 ottobre, scelta 4C): ci si passa accovacciati; i casi sono il soffitto basso, la fascia gialla e nera e le plafoniere sopra le bocche e dentro"
+	},
+	{
+		"zona": "sottomarino",
+		"nodo": "Tunnel_408/struttura_graniglia",
+		"squadra": "ambienti-2",
+		"problema": "ingombro",
+		"pos": [
+			-22.75,
+			-30.0,
+			118.5
+		],
+		"stato": "voluto",
+		"motivo": "la graniglia della banchina dello stesso tratto del caso già voluto Tunnel_408/struttura_mosaico (nelle vetrate il muro è diviso per materiale): la galleria di servizio bassa (1,25 m), passaggio basso voluto dall'utente (24 ottobre, scelta 4C): ci si passa accovacciati; i casi sono il soffitto basso, la fascia gialla e nera e le plafoniere sopra le bocche e dentro"
+	},
+	{
+		"zona": "sottomarino",
+		"nodo": "Tunnel_432/struttura_guscio",
+		"squadra": "ambienti-2",
+		"problema": "ingombro",
+		"pos": [
+			-37.25,
+			-30.0,
+			129.25
+		],
+		"stato": "voluto",
+		"motivo": "il guscio di ferro dello stesso tratto del caso già voluto Tunnel_432/struttura_mosaico (nelle vetrate il muro è diviso per materiale): la galleria di servizio bassa (1,25 m), passaggio basso voluto dall'utente (24 ottobre, scelta 4C): ci si passa accovacciati; i casi sono il soffitto basso, la fascia gialla e nera e le plafoniere sopra le bocche e dentro"
+	},
+	{
+		"zona": "sottomarino",
+		"nodo": "Tunnel_432/struttura_vetro",
+		"squadra": "ambienti-2",
+		"problema": "ingombro",
+		"pos": [
+			-37.0,
+			-30.0,
+			128.5
+		],
+		"stato": "voluto",
+		"motivo": "il vetro dello stesso tratto del caso già voluto Tunnel_432/struttura_mosaico (nelle vetrate il muro è diviso per materiale): la galleria di servizio bassa (1,25 m), passaggio basso voluto dall'utente (24 ottobre, scelta 4C): ci si passa accovacciati; i casi sono il soffitto basso, la fascia gialla e nera e le plafoniere sopra le bocche e dentro"
+	},
+	{
+		"zona": "sottomarino",
+		"nodo": "Tunnel_432/struttura_graniglia",
+		"squadra": "ambienti-2",
+		"problema": "ingombro",
+		"pos": [
+			-37.0,
+			-30.0,
+			128.5
+		],
+		"stato": "voluto",
+		"motivo": "la graniglia della banchina dello stesso tratto del caso già voluto Tunnel_432/struttura_mosaico (nelle vetrate il muro è diviso per materiale): la galleria di servizio bassa (1,25 m), passaggio basso voluto dall'utente (24 ottobre, scelta 4C): ci si passa accovacciati; i casi sono il soffitto basso, la fascia gialla e nera e le plafoniere sopra le bocche e dentro"
+	},
+	{
+		"zona": "sottomarino",
+		"nodo": "MareFuori/Riflesso_393",
+		"squadra": "ambienti-2",
+		"problema": "ingombro",
+		"pos": [
+			-38.75,
+			-30.79,
+			117.5
+		],
+		"stato": "voluto",
+		"motivo": "è il riflesso del mare per terra: un velo di sola luce a 5-6 mm sull'acqua del canale e sulle banchine della vetrata, non un oggetto. È alto 0,81 m solo perché la stessa mesh copre i due piani, acqua e banchine. Si vede da vicino come luce sul pavimento, e ci si passa attraverso di proposito"
+	},
+	{
+		"zona": "sottomarino",
+		"nodo": "Tunnel_432/struttura_costole",
+		"squadra": "ambienti-2",
+		"problema": "ingombro",
+		"pos": [
+			-37.5,
+			-30.0,
+			128.75
+		],
+		"stato": "voluto",
+		"motivo": "la costola della vetrata sopra la bocca della galleria di servizio bassa (1,25 m), passaggio basso voluto dall'utente (24 ottobre, scelta 4C): lì parte dall'architrave, a 1,27 m dal pavimento, e non attraversa la bocca; dal vetro sporge 8 cm"
+	},
+	{
+		"zona": "sala",
+		"nodo": "Gioco/LeiSbuca/MedusaFossa/Modello/Medusa_Scheletro/Skeleton3D/Medusa_Tentacoli",
+		"squadra": "mascotte",
+		"problema": "ingombro",
+		"pos": [
+			-15.0,
+			0.0,
+			-6.25
+		],
+		"stato": "voluto",
+		"motivo": "è lei che sbuca dalla fossa: i tentacoli si appoggiano al bordo e si muovono con lei; mentre c'è, lì non si passa"
+	},
+	{
+		"zona": "torre",
+		"nodo": "ObloLei/Vetro",
+		"squadra": "ambienti-2",
+		"problema": "compenetra",
+		"pos": [
+			40.38,
+			-18.32,
+			-13.7
+		],
+		"stato": "voluto",
+		"motivo": "lei schiaccia l'occhio contro il vetro dell'oblò: pelle e ciocche si appoggiano nei 15 mm fra il filo del muro e la faccia del vetro e restano tutte dalla parte dell'acqua (test_oblo_torre misura ogni vertice)"
+	},
+	{
+		"zona": "torre",
+		"nodo": "ObloLei/Lei/Lei/Modello/Medusa_Scheletro/Skeleton3D/Medusa_Cornea",
+		"squadra": "mascotte",
+		"problema": "compenetra",
+		"pos": [
+			40.38,
+			-18.34,
+			-13.71
+		],
+		"stato": "voluto",
+		"motivo": "è l'occhio di lei schiacciato contro il vetro dell'oblò: la cornea si appoggia alla faccia di dietro del vetro, dalla parte dell'acqua"
 	}
 ]

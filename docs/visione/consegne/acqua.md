@@ -17,7 +17,7 @@
 ## Dentro, spento o da collegare
 - `UscitaBagnata.attiva` (lenzuolo d'acqua, onde, gocciolio): falso di serie, la resa non è finita.
 - `acqua_corrente.gdshader` con `acqua_canale.tres` e `acqua_bassa_veloce.tres`: ricette per tunnel e torre.
-- `distanza_vetro` in `underwater_post` e `water_surface`: per il menu. La rifrazione è `ingrandisce`, spenta (1) di serie.
+- `distanza_vetro` in `underwater_post` e `water_surface`: per il menu. La rifrazione è `rifrazione_vetro`; il menu la tiene a 1 e la fa nel suo vetro.
 
 ## Come si torna indietro
 - `DoppioAcqua.attivo = false`; `LinguaAcqua.attiva = false`; `onde_forza = 0` negli stili; `rimbalzo = 0`.

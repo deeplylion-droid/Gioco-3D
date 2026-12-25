@@ -292,6 +292,8 @@ func _on_stream_impact(point: Vector3, normal: Vector3) -> void:
 
 ## Mette o toglie lo zaino. Con [param animate] la pistola sale dal basso.
 func set_equipped(on: bool, animate := true) -> void:
+	if on and animate and not equipped:
+		RegistroGesti.tieni(&"primo_zaino", 8.0, 0.8)   # i tuoi primi otto secondi con lo zaino
 	equipped = on
 	if view_model:
 		view_model.visible = on
@@ -766,6 +768,14 @@ func refill(liters: float) -> void:
 	_add_water(liters, {})
 
 
+## La pompa posata su un gancio, coi litri che ha davvero (TanicaAppesa: batti, bussa, muori). Quella in mano va tolta a
+## parte, con set_equipped(false).
+func copia_appesa() -> Node3D:
+	var t := TanicaAppesa.new()
+	t.prepara(lance_scene, tank_amount, tank_capacity)
+	return t
+
+
 ## [param liters] litri di acqua viva (una medusina, un bocciolo): se la tanica è piena prendono il posto della chiara.
 func prendi_viva(liters: float) -> void:
 	if not LanternaViva.acqua_viva:
@@ -773,6 +783,17 @@ func prendi_viva(liters: float) -> void:
 	if tank_amount + liters > tank_capacity:
 		_set_amount(tank_capacity - liters)
 	_add_water(liters, WaterMix.pura(WaterMix.VIVA))
+
+
+## La luce di una medusina aspirata: [param liters] litri dell'acqua chiara che c'è già diventano vivi. Non ne aggiunge: la
+## piscina si svuota con quattro pieni, e coi litri regalati ne servivano sei.
+func accendi_acqua(liters: float) -> void:
+	if not LanternaViva.acqua_viva or tank_amount <= 0.001:
+		return
+	var chiara := tank_amount * (1.0 - WaterMix.intensita(water_mix))
+	var m := water_mix.duplicate()
+	m[WaterMix.VIVA] = WaterMix.frazione(m, WaterMix.VIVA) + minf(liters, chiara) / tank_amount
+	set_water_mix(m)
 
 
 ## Mette il serbatoio a [param liters] litri: l'acqua in più è chiara.

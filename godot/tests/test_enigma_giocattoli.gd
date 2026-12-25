@@ -195,6 +195,10 @@ func _run() -> void:
 
 	print("6. Spinto a lungo contro un gonfiabile, non ci entra, non ci sale sopra e ci scivola attorno")
 	vasca.fill = 0.0
+	# (dalla 0.7.0 l'acqua della lancia arriva davvero: qui lo scarico non è aperto e in dieci secondi di getto la piscina
+	# tornava piena, coi giocattoli a galla sopra i gonfiabili. Si tiene vuota come con lo scarico aperto)
+	var scarico := func(): vasca.fill = 0.0
+	get_tree().physics_frame.connect(scarico)
 	_misura_quota = true
 	var ostacoli: Array = enigma.get(&"_ostacoli")
 	var rids: Array = enigma.get(&"_rid_gonfiabili")
@@ -272,6 +276,7 @@ func _run() -> void:
 	check(su_max < 0.03, "e resta sul fondo, non ci sale sopra (al più %.1f cm sopra il fondo)" % (su_max * 100.0))
 	check(di_lato_min > 0.3, "spinto dritto contro, ci scivola attorno invece di fermarsi (di lato almeno %.2f m)" % di_lato_min)
 
+	get_tree().physics_frame.disconnect(scarico)
 	print("7. Calando l'acqua sopra un gonfiabile, il giocattolo ne scivola giù")
 	# (sala ricaricata: svuotata, la piscina scolerebbe l'acqua rimessa)
 	await _carica()
@@ -494,8 +499,8 @@ func _spingi(i: int, max_colpi := 40) -> bool:
 		var v_obiettivo := clampf(d.length() * 0.8, 0.3, 1.8)
 		Input.action_press(&"spray")
 		for f in 70:
-			# (un po' più in alto: il getto scende)
-			var mira := g.global_position + Vector3(0, EnigmaGiocattoli.ALTEZZE[i] * 0.75 + 0.1 * Vector2(gp.x - stand.x, gp.z - stand.z).length(), 0)
+			# (dove si guarda: dal 24 dicembre il getto arriva lì, senza compensare la caduta)
+			var mira := g.global_position + Vector3(0, EnigmaGiocattoli.ALTEZZE[i] * 0.6, 0)
 			if sponda:
 				mira = g.global_position - Vector3(dir.x, 0.0, dir.y) * (EnigmaGiocattoli.RAGGI[i] + 0.3) \
 					+ Vector3(lato.x, 0.0, lato.y) * (EnigmaGiocattoli.RAGGI[i] + 0.1)
@@ -598,7 +603,7 @@ func _colpisci_pulsante() -> void:
 	p.teleport(Vector3(0.6, _fondo_sotto(Vector3(0.6, 0, 1.0), []) + 0.05, 1.0), PI, 0.0)
 	await _frames(10)
 	p.water_pack.set_tank_amount(20.0)
-	p.look_at_point(pulsante.global_position + Vector3(0, 0.4, 0))
+	p.look_at_point(pulsante.global_position)
 	await _frames(3)
 	Input.action_press(&"spray")
 	await _frames(60)

@@ -19,7 +19,8 @@ const PORTATA := 2.4
 const SALE := 0.9          # s per accendersi: un colpo, poi sale piano come una lampadina vecchia
 const GETTO := 0.25        # s di getto che la spengono
 
-static var attivi := true
+## (spenti nella 0.7.0, per scelta del direttore: arrivano con la 0.8.0)
+static var attivi := false
 
 ## L'ordine lungo la strada (0 la prima): la guida non torna mai indietro.
 @export var ordine := 0

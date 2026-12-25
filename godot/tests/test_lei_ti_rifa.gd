@@ -1,0 +1,88 @@
+extends Node
+## La scena all'oblò del personale (LeiTiRifa): l'ordine delle cose, la mano sul petto prima di voltarsi, una volta sola,
+## e niente scena per chi è rimasto fermo.
+## Uso: godot --headless --path godot --fixed-fps 60 --script res://tests/run.gd -- res://tests/test_lei_ti_rifa.gd
+
+const SCATTI := preload("res://tests/scatti_lei_ti_rifa.gd")
+var _ok := 0
+var _ko := 0
+var p: Player
+
+
+func _ready() -> void:
+	_run.call_deferred()
+
+
+func check(c: bool, msg: String) -> void:
+	if c:
+		_ok += 1
+		print("  ok  ", msg)
+	else:
+		_ko += 1
+		print("  KO  ", msg)
+
+
+func _f(n: int) -> void:
+	for i in n:
+		await get_tree().physics_frame
+
+
+func _oblo(x: float) -> ObloLei:
+	var o := ObloLei.new()
+	o.name = LeiTiRifa.OBLO
+	o.posa = "sbircia"
+	o.vicino = 0.9
+	o.position = Vector3(x, 1.5, 0)
+	o.zona = AABB(Vector3(x - 6, -1, 0), Vector3(12, 4, 12))
+	var su := Node3D.new()
+	add_child(su)
+	su.add_child(o)
+	p.teleport(Vector3(x, 0, 5), PI)
+	await _f(30)
+	return o
+
+
+func _run() -> void:
+	Game.pause_on_focus_loss = false
+	GameState.save_to_disk = false
+	LeiTiRifa.acceso = true
+	GameState.imposta_luci(GameState.Luci.BLACKOUT)
+	var suolo := StaticBody3D.new()
+	var cs := CollisionShape3D.new()
+	cs.shape = BoxShape3D.new()
+	(cs.shape as BoxShape3D).size = Vector3(200, 0.2, 60)
+	suolo.add_child(cs)
+	add_child(suolo)
+	suolo.position.y = -0.1
+	p = load("res://scenes/player/player.tscn").instantiate()
+	add_child(p)
+	await _f(10)
+	RegistroGesti.azzera()
+	var o := await _oblo(0.0)
+	check((o.get_node(^"LeiTiRifa") as LeiTiRifa).fase == LeiTiRifa.Fase.ASPETTA and o.lei.posa == "sbircia", "chi non si è mosso vede l'oblò di prima")
+	RegistroGesti.clip.append(SCATTI.clip_finta())
+	o = await _oblo(30.0)
+	var s := o.get_node(^"LeiTiRifa") as LeiTiRifa
+	check(s.fase == LeiTiRifa.Fase.DI_SPALLE, "si è messa di spalle mentre non la guardavi")
+	var verso_te := func() -> float: return o.lei.lei.global_basis.z.normalized().dot(o.normale())
+	check(verso_te.call() < -0.5, "di spalle davvero (%.2f)" % verso_te.call())
+	p.teleport(Vector3(30.1, 0, 1.6), 0.0)
+	p.look_at_point(Vector3(30, 1.5, 0))
+	await _f(60)
+	check(s.fase == LeiTiRifa.Fase.RIFA, "la guardi: comincia")
+	var peggio := -1.0
+	var t := 0
+	while s.fase != LeiTiRifa.Fase.AL_VETRO and t < 900:
+		await get_tree().process_frame
+		t += 1
+		if s._im.peso > 0.02:
+			peggio = maxf(peggio, verso_te.call())
+	check(s.fase == LeiTiRifa.Fase.AL_VETRO and t < 720, "finisce, si gira e viene al vetro (%.1f s)" % (t / 60.0))
+	check(peggio < -0.5, "finché il braccio è teso resta di spalle: si volta solo con la mano sul petto (%.2f)" % peggio)
+	check(verso_te.call() > 0.99 and o.lei.lei.transform.is_equal_approx(Transform3D.IDENTITY), "poi ti guarda")
+	p.set_look(PI, 0.0)
+	await _f(260)
+	check(s.fase == LeiTiRifa.Fase.FINITA and (o.lei == null or o.lei.posa == ""), "ti volti: non c'è più")
+	check(bool(s.save_state().finita), "e non si ripete")
+	print("%d ok, %d KO" % [_ok, _ko])
+	get_tree().quit(1 if _ko else 0)
