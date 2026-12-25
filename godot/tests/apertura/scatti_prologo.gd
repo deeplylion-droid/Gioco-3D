@@ -87,4 +87,4 @@ func _run() -> void:
 			get_viewport().get_texture().get_image().save_jpg(args[1].path_join("z_%s.jpg" % v[0]), 0.92)
 			print("salvato ", v[0])
 	print("memoria massima del processo")
-	get_tree().quit()
+	OS.kill(OS.get_process_id())
