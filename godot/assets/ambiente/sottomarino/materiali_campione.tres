@@ -205,6 +205,8 @@ resource_name = "campione"
 render_priority = 0
 shader = ExtResource("10_xahnj")
 shader_parameter/quanto = null
+shader_parameter/piano = -30.0
+shader_parameter/pelo = -30.0
 shader_parameter/rosa = null
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_swqd8"]
@@ -292,6 +294,7 @@ shader_parameter/testa_raggio = 0.24
 shader_parameter/tentacoli = 0.0
 shader_parameter/allunga = null
 shader_parameter/bozzi = 0.015
+shader_parameter/siede_su = null
 shader_parameter/faccia = null
 shader_parameter/scioglie = null
 
@@ -494,6 +497,7 @@ shader_parameter/testa_raggio = 0.24
 shader_parameter/tentacoli = 0.0
 shader_parameter/allunga = null
 shader_parameter/bozzi = 0.0
+shader_parameter/siede_su = null
 shader_parameter/faccia = 0
 shader_parameter/scioglie = 0.0
 
