@@ -60,6 +60,23 @@ per ogni uscita, poi `Lei.guida[zona] = true`. Senza un riparo raggiungibile a p
 Che cosa dice: prima dell'atto IV la si vede troppo, e un quarto viene dallo show da solo (100 s stimati). La prima comparsa vera
 arriva dopo circa 27 minuti (la bambola della sala non è contata). Fra il minuto 67 e l'82 ci sono quattro scene grosse di fila.
 
+## 0.8.0, seconda tappa (25 dicembre)
+
+| Che cosa | Dove | Come si torna indietro |
+|---|---|---|
+| I due modi di guardarti: fino all'ultima nota dello show il viso ti arriva 0,6 s dopo, da lì è già dove sei | `Lei.sguardo`, `Lei.ti_riconosce()` | `CURIOSA = 0` |
+| La bambola dell'atto I: girata verso dov'eri, ferma finché la guardi | `Lei.sguardo` con l'umore BAMBOLA | togliere la riga in `sguardo` |
+| Le rapide ascoltano: sull'asciutto viene solo se ti sente, sul bagnato la regola resta del posto | `Lei.mappa()`, `rapide_gioco.gd` | `Lei.guida[&"rapide"] = false` |
+| Le quattro mosse del tunnel scelte da come scappi (solo la scelta: le mosse le monta il tunnel) | `occhio_fuga.gd`, `Lei.mossa_tunnel()` | `Lei.fuga.mossa_fissa = &"carica"` |
+| La presa al polso scende con te, il viso resta sempre in quadro | `morte_lei.gd` | `MorteLei.prese_nuove = false` |
+| All'oblò la sua luce indietreggia con lei: la copia dal vivo adesso si legge | `lei_ti_rifa.gd` | `LeiTiRifa.acceso = false` |
+
+Scatti: `docs/visione/scatti/jilly-mente/presa_polso.jpg`, `copia_dal_vivo.jpg` (renderer software, preset basso il primo, palco di prova: valgono per
+pose e tempi, non per le luci della nave). La luce della copia dopo lo scatto è scesa da 3,6 a 2,7: non riguardata.
+
+**Non provato:** le rapide con la mente viste a schermo; i due sguardi visti a occhio; la bambola nella sala intera; «Ce l'hai» e le prese in una
+partita vera; costi e preset alto. La conta aspetta la stanza del deposito.
+
 ## Che cosa manca per la 0.8.0
 
 1. **Non fatto:** il controllo di posizionamento completo della sala. Interrotto: nello stato `ti_cerca` ha dato zero oggetti

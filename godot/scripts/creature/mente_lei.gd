@@ -15,7 +15,7 @@ extends Node
 ##
 ## PER LE ZONE NUOVE
 ##   Lei.specchio(&"rapide_3", &"rapide", acqua, marker, {&"rapide_2": 7.0}, [riparo, riparo])   acqua: AcquaDiLei
-##   Lei.mappa(&"rapide", specchi, CervelloLei.Tipo.MANO)   la zona intera in una riga: nome -> AcquaDiLei, e guida accesa
+##   Lei.mappa(&"rapide", acque, ripari, CervelloLei.Tipo.MANO)   la zona intera in una riga: nome -> AcquaDiLei, e guida accesa
 ##   Lei.guida[&"rapide"] = true     da qui viene quando sente, non a tempo; falso: torna la 0.6.1
 ##   Lei.guida[&"sala"] = &"sole"    qui viene solo quando crede di essere sola
 ##   I ripari sono punti asciutti (nel mondo): senza un riparo raggiungibile nell'avviso lei non viene.
@@ -34,6 +34,8 @@ const SPECCHI := "res://assets/lei/specchi.json"
 const CARTE := "res://assets/lei/carte.json"
 const SCENE := "res://assets/lei/scene_sole.json"
 const LONTANO := 34.0
+## Prima di riconoscerti, il suo sguardo ti segue con questo ritardo (s).
+const CURIOSA := 0.6
 const _RICORDI := preload("res://scripts/game/stato_lei.gd")
 
 var vicinanza := 0.0
@@ -57,6 +59,8 @@ var attiva := true
 var zona: StringName = &""
 var cervello := CervelloLei.new()
 var occhi: Array[LuceOcchio] = []
+## Come scappi nel tunnel ([OcchioFuga]): la riempie la logica del tunnel.
+var fuga := OcchioFuga.new()
 ## Le ultime decisioni col perché (F9 e user://diario_lei.csv).
 var diario: Array[String] = []
 
@@ -109,6 +113,7 @@ func azzera() -> void:
 	c.semina(randi())
 	cervello = c
 	guida.clear()
+	fuga.azzera()
 	_occupato.clear()
 	_segni.clear()
 	diario.clear()
@@ -175,18 +180,38 @@ func sguardo(m: MedusaAffacciata, camera: Vector3) -> Vector3:
 	var qui := _dove_ti_ha_preso(m, camera)
 	if qui.is_finite():
 		return qui
-	if not attiva or not m.sguardo_in_ritardo:
+	if not attiva:
 		return camera
+	# (nell'atto I è la bambola della vasca: la trovi girata verso dov'eri, e finché la guardi sta ferma)
+	if not m.sguardo_in_ritardo and umore != CervelloLei.Umore.BAMBOLA:
+		return camera if ti_riconosce() or GameState.is_dying else _eri_li(CURIOSA, camera)
 	var cam := get_viewport().get_camera_3d()
 	if cam and cam.is_position_in_frustum(m.get_eye_position()) and m.has_meta(&"sguardo_fermo"):
 		return m.get_meta(&"sguardo_fermo")
-	var q := camera
-	for s: Array in _scia:
-		if _orologio - float(s[0]) <= 2.0:
-			break
-		q = s[1]
+	var q := _eri_li(2.0, camera)
 	m.set_meta(&"sguardo_fermo", q)
 	return q
+
+
+## I due modi di guardarti. Fino allo show è curiosa: il viso ti arriva un poco dopo, come chi sta ancora capendo chi sei.
+## Quando suoni l'ultima nota ti riconosce, e da lì gli occhi sono già dove vai.
+func ti_riconosce() -> bool:
+	return Regista.visto(&"ultima_nota")
+
+
+## Dov'erano i tuoi occhi [param fa] secondi fa.
+func _eri_li(fa: float, adesso: Vector3) -> Vector3:
+	var prima := adesso
+	var quando := _orologio
+	for i in range(_scia.size() - 1, -1, -1):
+		var s: Array = _scia[i]
+		var eta := _orologio - float(s[0])
+		if eta >= fa:
+			var passo_t := quando - float(s[0])
+			return (s[1] as Vector3).lerp(prima, clampf((_orologio - fa - float(s[0])) / maxf(passo_t, 0.001), 0.0, 1.0))
+		prima = s[1]
+		quando = s[0]
+	return prima
 
 
 ## Quando ripassi vicino a dove ti ha preso, per tre secondi guarda quel punto e non te. Una volta per punto.
@@ -216,6 +241,11 @@ func occupato(id: StringName, si: bool) -> void:
 		_occupato.erase(id)
 
 
+## La prossima mossa nel tunnel, scelta da come scappi ([OcchioFuga]).
+func mossa_tunnel() -> StringName:
+	return fuga.scegli()
+
+
 ## Uno specchio d'acqua che la mente può usare. [param marker] è uno dei punti_uscita di [param acqua].
 func specchio(id: StringName, z: StringName, acqua: AcquaDiLei, marker: Node3D, vicini := {}, ripari: Array = [],
 		tipo := CervelloLei.Tipo.INTERA) -> void:
@@ -231,8 +261,9 @@ func specchio(id: StringName, z: StringName, acqua: AcquaDiLei, marker: Node3D, 
 
 ## Una zona intera in una riga: [param acque] è nome -> AcquaDiLei. Uno specchio ogni [param passo] metri di bordo; nella
 ## stessa acqua va dritta, fra un'acqua e l'altra passa dal tubo se stanno entro [param tubo] metri. Accende la guida.
-##   Lei.mappa(&"rapide", specchi, CervelloLei.Tipo.MANO)
-func mappa(z: StringName, acque: Dictionary, tipo := CervelloLei.Tipo.INTERA, passo := 3.0, tubo := 12.0) -> void:
+## [param ripari]: punti (mondo) dove non arriva. Senza un riparo raggiungibile durante l'avviso, da lì non esce mai.
+##   Lei.mappa(&"rapide", specchi, asciutti, CervelloLei.Tipo.MANO)
+func mappa(z: StringName, acque: Dictionary, ripari: Array[Vector3], tipo := CervelloLei.Tipo.INTERA, passo := 3.0, tubo := 12.0) -> void:
 	var nodi: Array[Dictionary] = []
 	for k in acque:
 		var a := acque[k] as AcquaDiLei
@@ -249,7 +280,7 @@ func mappa(z: StringName, acque: Dictionary, tipo := CervelloLei.Tipo.INTERA, pa
 				elif d < tubo:
 					vicini[n.id] = d * 1.3
 			var id := StringName("%s_%s_%d" % [z, k, presi.size()])
-			specchio(id, z, a, m, vicini, [], tipo)
+			specchio(id, z, a, m, vicini, ripari.filter(func(q: Vector3) -> bool: return q.distance_to(qui) < 14.0), tipo)
 			presi.append(qui)
 			nodi.append({"id": id, "dove": qui, "acqua": a})
 	guida[z] = true
@@ -329,6 +360,9 @@ func _pensa(g: Player, dt: float) -> void:
 	l.causa = SensoDiLei.causa()
 	l.giocatore = g.global_position
 	l.zona = _zona_di(g.global_position)
+	for id: StringName in cervello.di_zona(l.zona):
+		if _corpi.has(id):
+			cervello.chiudi_specchio(id, not (_corpi[id].acqua as AcquaDiLei).abilitata)
 	l.bloccata = _bloccata(g, l.zona)
 	l.solo_sole = guida.get(l.zona) is StringName and guida[l.zona] == &"sole"
 	l.permesso = Regista.chiedi(&"lei")
@@ -416,15 +450,14 @@ func _esegui(o: Dictionary) -> void:
 			if _scena and is_instance_valid(_scena):
 				_scena.ti_ha_visto()
 		&"vattene":
-			for id: StringName in cervello.di_zona(_lettura.zona):
-				if _corpi.has(id):
-					var a := _corpi[id].acqua as AcquaDiLei
-					if a.fase == AcquaDiLei.Fase.AFFIORA:
-						if _scena and is_instance_valid(_scena):
-							_scena.finisci()
-					else:
-						a.manda_via()
-					break
+			# (una zona può avere più acque: quella che la usa adesso)
+			var a := AcquaDiLei.chi_la_usa()
+			if a and a.has_meta(&"mente"):
+				if a.fase == AcquaDiLei.Fase.AFFIORA:
+					if _scena and is_instance_valid(_scena):
+						_scena.finisci()
+				else:
+					a.manda_via()
 		&"segno":
 			Audio.suona(&"gorgoglio_tubo", o.dove if (o.dove as Vector3).is_finite() else null, -6.0)
 

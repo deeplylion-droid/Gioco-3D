@@ -76,6 +76,8 @@ class Lettura:
 
 ## id -> {posto, tipo, zona, ripari, vicini}
 var specchi := {}
+## Gli specchi vuoti o tappati: di lì non sente e non esce.
+var chiusi := {}
 var carte: Array = []
 var scene: Array = []
 var _di_zona := {}
@@ -135,6 +137,7 @@ func semina(seme: int) -> void:
 
 func carica_dati(dati_specchi: Dictionary, dati_carte: Dictionary = {}, dati_scene: Dictionary = {}) -> void:
 	specchi.clear()
+	chiusi.clear()
 	_di_zona.clear()
 	_strade.clear()
 	for s: Dictionary in dati_specchi.get("specchi", []):
@@ -171,7 +174,19 @@ func aggiungi_specchio(id: StringName, zona: StringName, dove: Vector3, tipo: Ti
 	_peso_dove = Vector3.INF
 
 
+## L'hai svuotato, o si è riempito di nuovo.
+func chiudi_specchio(id: StringName, si: bool) -> void:
+	if si == chiusi.has(id):
+		return
+	if si:
+		chiusi[id] = true
+	else:
+		chiusi.erase(id)
+	_peso_dove = Vector3.INF
+
+
 func togli_specchio(id: StringName) -> void:
+	chiusi.erase(id)
 	if not specchi.has(id):
 		return
 	(_di_zona[specchi[id].zona] as Array).erase(id)
@@ -228,6 +243,8 @@ func piu_vicino(p: Vector3, zona: StringName) -> StringName:
 	var meglio: StringName = &""
 	var dm := INF
 	for id: StringName in _di_zona.get(zona, NIENTE):
+		if chiusi.has(id):
+			continue
 		var dd := (specchi[id].posto as Vector3).distance_squared_to(p)
 		if dd < dm:
 			dm = dd
@@ -452,6 +469,8 @@ func _scegli_specchio(meta: Vector3, l: Lettura, _prende: bool) -> StringName:
 	var meglio: StringName = &""
 	var dm := INF
 	for id: StringName in _di_zona.get(l.zona, NIENTE):
+		if chiusi.has(id):
+			continue
 		var s: Dictionary = specchi[id]
 		if s.tipo != Tipo.INTERA and s.tipo != Tipo.MANO:
 			continue
@@ -516,6 +535,8 @@ func _vai_da_sola(l: Lettura) -> Array[Dictionary]:
 		return NIENTE
 	var b: StringName = &""
 	for id: StringName in _di_zona.get(l.zona, NIENTE):
+		if chiusi.has(id):
+			continue
 		var s: Dictionary = specchi[id]
 		var d := (s.posto as Vector3).distance_to(l.giocatore)
 		if s.tipo == Tipo.INTERA and d >= SOLA_DISTANZA.x and d <= SOLA_DISTANZA.y and (b == &"" or _rng.randf() < 0.5):

@@ -24,7 +24,7 @@ const SUONI := {
 	&"lei_ninna_orecchio": ["ninna nanna, all'orecchio", true], &"lei_firma": ["canta, sta arrivando", true], &"lei_firma_lontano": ["un canto, lontano", true],
 	&"lei_firma_vicino": ["un canto, vicino", true], &"lei_firma_orecchio": ["un fiato, all'orecchio", true],
 	&"lei_applauso_due": ["due mani che applaudono", true], &"lei_applauso_molti": ["tante mani che applaudono", true],
-	&"lei_conta": ["qualcuno conta", true],"lei_conta": ["qualcuno conta", true], &"lei_conta_a": ["qualcuno conta", true], &"lei_conta_l": ["ha finito di contare", true], &"lei_conta_l_giusta": ["ha finito di contare", true], &"lei_conta_ultima": ["ha finito di contare", true],
+	&"lei_conta": ["qualcuno conta", true], &"lei_conta_a": ["qualcuno conta", true], &"lei_conta_l": ["ha finito di contare", true], &"lei_conta_l_giusta": ["ha finito di contare", true], &"lei_conta_ultima": ["ha finito di contare", true],
 	&"ninna_nanna_lontana": ["ninna nanna, lontano", true], &"bimbo_fiato_corto": ["il fiato corto di un bambino", true], &"lei_contenta": ["un verso contento", true], &"lei_delusa": ["un verso deluso", true],
 	&"lei_mm": ["un mugolio", true], &"lei_risata_due": ["una risatina bassa", true], &"lei_imita_pompa": ["una pompa, quasi", true],
 	&"lei_finisce_la_sigla": ["qualcuno finisce la sigla", true], &"lei_settima_giusta": ["una nota sola", true],

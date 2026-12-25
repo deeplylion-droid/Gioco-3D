@@ -10,3 +10,12 @@ fps = 0
 [[test]]
 nome = "Lei: la conta (nascondino coi ripari)"
 file = "test_conta.gd"
+
+[[test]]
+nome = "Lei: nelle rapide viene quando ti sente"
+file = "test_mente_rapide.gd"
+
+[[test]]
+nome = "Lei: le mosse del tunnel scelte da come scappi"
+file = "test_occhio_fuga.gd"
+fps = 0
