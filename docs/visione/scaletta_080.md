@@ -6,7 +6,7 @@ Gli eventi piccoli del Regista (uno ogni 60-170 s, a caso) stanno in mezzo a que
 
 ## In breve
 Aggiornata il 25 dicembre, 02:00 UTC. «Guardato»: visto da me in uno scatto del motore (il ricordo dell'acqua in quello di acqua). «C'è»: acceso, non ancora guardato da me.
-- 99 momenti: 31 spaventi, 28 attese, 18 meraviglie, 15 sollievi, 7 tenerezze. **8 guardati, 74 accesi e da guardare, 10 scritti ma spenti o non provati, 7 mancano.**
+- 99 momenti: 31 spaventi, 28 attese, 18 meraviglie, 15 sollievi, 7 tenerezze. **9 guardati, 74 accesi e da guardare, 10 scritti ma spenti o non provati, 6 mancano.**
 - **Dove il ritmo si ferma, coi soli momenti accesi:**
 
 | Da - a | Vuoto | Che cosa lo riempie | Chi |
@@ -14,7 +14,6 @@ Aggiornata il 25 dicembre, 02:00 UTC. «Guardato»: visto da me in uno scatto de
 | 36:48 - 44:42 | 8 min | I disegni falsi. Alle 07:00 UTC, se non sono percorribili e illuminati, il fiume va dritto in infermeria e il vuoto sparisce | fiume, racconto |
 | 72:12 - 79:36 | 7 min e mezzo | Il deposito dei premi. La quiete prima della tessera (73:00 - 75:24) è voluta: lì nessuno spavento | tecnici, bambini-squalo |
 | 103:00 - 106:00 | 3 min | La seconda fuga, con le lampade che muoiono dietro | tunnel |
-| 45:54 - 48:24 | 2 min e mezzo | La tenda dell'infermeria, una delle tre finte grandi | infermeria |
 | 97:00 - 99:30 | 2 min e mezzo | È la prima fuga: ora cambia ritmo da sola. Il vuoto è solo sulla carta | fatto |
 
 - **Troppo fitto:** più niente. Il bambino in fondo al corridoio del fiume è diventato un'attesa, senza colpo sonoro.
@@ -102,7 +101,7 @@ Non ha un minuto: succede a chi lascia il gioco fermo per più di un minuto in u
 | 43:42 | Disegni falsi | Lei a pancia in su sotto i tuoi stivali, al tuo passo | attesa | manca |
 | 44:42 | Infermeria | La sala d'attesa: i pazienti si voltano se non li guardi | attesa | **guardato** |
 | 45:54 | Infermeria | La cassaforte e le lastre; la giostrina fa quattro note | sollievo | c'è |
-| 47:12 | Infermeria | La tenda: tutto prepara un colpo, dietro c'è l'orsetto (finta) | **spavento** | manca |
+| 47:12 | Infermeria | La tenda respira, quattro volte, sempre più piano. Dietro c'è l'orsetto, con un cerotto che non aveva (finta) | **spavento** | **guardato** |
 | 48:24 | Infermeria | Il foglio dei cerotti: ne mancano quanti ne hai | tenerezza | **guardato** |
 | 49:36 | Pozze | 25 colori; tolto uno, la stanza perde la sua luce | **meraviglia** | c'è |
 | 51:00 | Pozze | I cerchi partono dal centro, da soli | attesa | c'è |
