@@ -86,8 +86,8 @@ static func barchetta(l: float) -> ArrayMesh:
 	st.begin(Mesh.PRIMITIVE_TRIANGLES)
 	var z := l * 0.5
 	var b := l * 0.17                   # mezza larghezza in alto
-	var h := l * 0.20                   # il bordo a metà
-	var p := l * 0.33                   # le punte
+	var h := l * 0.15                   # il bordo a metà
+	var p := l * 0.27                   # le punte
 	var prua := Vector3(0, p, -z)
 	var poppa := Vector3(0, p, z)
 	var c0 := Vector3(0, 0, -z * 0.52)
@@ -107,9 +107,9 @@ static func barchetta(l: float) -> ArrayMesh:
 				st.set_smooth_group(-1)
 				st.add_vertex(v)
 	# la vela: il triangolo che resta su in mezzo, doppio
-	var cima := Vector3(0, l * 0.40, 0)
+	var cima := Vector3(0, l * 0.54, 0)     # (alta: da lontano si riconosce dalla vela)
 	for s: float in [-1.0, 1.0]:
-		for v: Vector3 in [cima, Vector3(s * 0.004, 0.004, z * 0.40), Vector3(s * 0.004, 0.004, -z * 0.40)]:
+		for v: Vector3 in [cima, Vector3(s * 0.004, 0.004, z * 0.50), Vector3(s * 0.004, 0.004, -z * 0.50)]:
 			st.set_smooth_group(-1)
 			st.add_vertex(v)
 	st.generate_normals()
