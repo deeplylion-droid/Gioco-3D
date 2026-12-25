@@ -18,10 +18,7 @@ const Misura := preload("res://tests/misura_morbidezza.gd")
 const CorpiMesh := preload("res://tests/corpi_dalle_mesh.gd")
 ## I casi noti, come i "voluto" del controllo di posizionamento: posto -> [tratti dell'asse ammessi, motivo, data].
 ## Solo il controllo dell'asse: la pelle vera resta bloccante anche lì.
-const NOTI := {
-	# (vasca_2 era tolto dal 24 ottobre; col corpo nuovo, 0.7.0, a 60 fps la punta di un tentacolo tocca uno spigolo)
-	"vasca_2": [4, "a 60 fps, per 4 fotogrammi su 191, l'asse della punta passa in uno spigolo; di pelle dentro il muro ce n'è zero", "25 dicembre"],
-}
+const NOTI := {}
 
 var _ok := 0
 var _ko := 0
@@ -67,6 +64,8 @@ func _run() -> void:
 			break
 	sala = get_tree().current_scene.get_node("SalaInseguimento") as SalaInseguimento
 	sala.tempo_presa = 1e6
+	# (alla grata ora c'è il saluto, con la lei del serpentone: qui si misurano i tre colpi, che restano per chi lo spegne)
+	sala.finale_abbraccio = false
 	for i in 5:
 		await get_tree().process_frame
 	# la pelle si confronta anche con le mesh vere, non solo con le collisioni (le pompe non hanno collisione)
