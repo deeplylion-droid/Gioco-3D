@@ -115,6 +115,8 @@ func _make_bubbles() -> GPUParticles3D:
 	gp.lifetime = 3.0
 	gp.local_coords = false
 	gp.emitting = false
+	# (niente ombra: segue la testa, e ogni lampada vicina a chi gioca ridisegnerebbe la sua a ogni fotogramma)
+	gp.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	gp.visibility_aabb = AABB(Vector3(-4, -4, -4), Vector3(8, 8, 8))
 	var pm := ParticleProcessMaterial.new()
 	pm.emission_shape = ParticleProcessMaterial.EMISSION_SHAPE_BOX
