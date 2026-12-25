@@ -362,7 +362,6 @@ I file originali usati sono copiati in `assets_src/audio/sorgenti/kenney/` con l
 | `finale/appendi_pompa.ogg` | 0.5 s | sintesi (originale) |  |
 | `finale/batte_materasso_01.ogg` | 0.4 s | sintesi (originale) |  |
 | `finale/batte_materasso_02.ogg` | 0.4 s | sintesi (originale) |  |
-| `finale/candelina.ogg` | 0.8 s | sintesi (originale) | una candelina della torta di sale che si spegne da sola |
 | `finale/finale_acqua.ogg` | 7.4 s | sintesi (originale) |  |
 | `finale/finale_colpo_nave.ogg` | 2.9 s | sintesi (originale) |  |
 | `finale/finale_commiato.ogg` | 5.0 s | sintesi (originale) |  |
@@ -390,6 +389,11 @@ I file originali usati sono copiati in `assets_src/audio/sorgenti/kenney/` con l
 | `fiume/chiusa_colpi.ogg` | 2.8 s | sintesi (originale) |  |
 | `fiume/chiusa_schianto.ogg` | 4.4 s | sintesi (originale) |  |
 | `fiume/cratere_apre.ogg` | 5.0 s | sintesi (originale) | rapide: il cratere si accende |
+| `fiume/gommone_roccia_01.ogg` | 1.2 s | sintesi (originale) | rapide: la gomma tesa che tocca lo scoglio |
+| `fiume/gommone_roccia_02.ogg` | 1.2 s | sintesi (originale) | rapide: la gomma tesa che tocca lo scoglio |
+| `fiume/gommone_roccia_03.ogg` | 1.2 s | sintesi (originale) | rapide: la gomma tesa che tocca lo scoglio |
+| `fiume/gorgoglio_bambu_01.ogg` | 5.0 s | sintesi (originale) | rapide: l'acqua che corre in una canna di bambù |
+| `fiume/gorgoglio_bambu_02.ogg` | 5.0 s | sintesi (originale) | rapide: l'acqua che corre in una canna di bambù |
 | `fiume/lei_mano_vinile.ogg` | 2.6 s | sintesi (originale) |  |
 | `fiume/lei_ninna_a.ogg` | 14.5 s | sintesi (originale) |  |
 | `fiume/lei_ninna_b.ogg` | 14.5 s | sintesi (originale) |  |
@@ -692,6 +696,7 @@ I file originali usati sono copiati in `assets_src/audio/sorgenti/kenney/` con l
 | `infermeria/pozza_sol.ogg` | 4.2 s | sintesi (originale) | nota di vetro delle pozze |
 | `infermeria/pozza_tonfo.ogg` | 1.8 s | sintesi (originale) | la pozza che non suona |
 | `infermeria/stanza_si_svuota.ogg` | 8.0 s | sintesi (originale) | l'infermeria che si svuota |
+| `interfaccia/affondo_nero.ogg` | 20.0 s | sintesi (originale) | il nero in cui entra la sala: l'acqua che si chiude, le bolle, il cuore che rallenta (20 s, già montato) |
 | `interfaccia/canto_chiuso.ogg` | 11.7 s | sintesi (originale) |  |
 | `interfaccia/cera_01.ogg` | 0.5 s | sintesi (originale) | pastello a cera |
 | `interfaccia/cera_02.ogg` | 0.4 s | sintesi (originale) | pastello a cera |
@@ -864,6 +869,10 @@ I file originali usati sono copiati in `assets_src/audio/sorgenti/kenney/` con l
 | `lei/lei_portello_sei.ogg` | 4.2 s | sintesi (originale) |  |
 | `lei/lei_risata_due_01.ogg` | 1.0 s | sintesi (originale) |  |
 | `lei/lei_risata_due_02.ogg` | 1.0 s | sintesi (originale) |  |
+| `lei/lei_sale_scarico_01.ogg` | 0.7 s | sintesi (originale) | torre: lei che sale nello scarico, una spinta |
+| `lei/lei_sale_scarico_02.ogg` | 0.7 s | sintesi (originale) | torre: lei che sale nello scarico, una spinta |
+| `lei/lei_sale_scarico_03.ogg` | 0.7 s | sintesi (originale) | torre: lei che sale nello scarico, una spinta |
+| `lei/lei_sale_scarico_04.ogg` | 0.7 s | sintesi (originale) | torre: lei che sale nello scarico, una spinta |
 | `lei/lei_sbuca.ogg` | 7.6 s | sintesi + Kenney Impact Sounds e Sci-Fi Sounds (CC0) | versione gutturale (16 ottobre): gola sott'acqua, respiro umido, rantolo; impactSoft_medium, slime_000 |
 | `lei/lei_scivola_sotto.ogg` | 4.5 s | sintesi (originale) | versione gutturale (16 ottobre): brontolio di gola, l'ultimo fiato che gorgoglia sott'acqua |
 | `lei/lei_settima_giusta.ogg` | 2.5 s | sintesi (originale) |  |
@@ -1031,6 +1040,9 @@ I file originali usati sono copiati in `assets_src/audio/sorgenti/kenney/` con l
 | `torre/atterraggio_scivolo_01.ogg` | 0.9 s | sintesi (originale) |  |
 | `torre/atterraggio_scivolo_02.ogg` | 0.9 s | sintesi (originale) |  |
 | `torre/cavo_canta.ogg` | 6.9 s | sintesi (originale) |  |
+| `torre/conta_scafo_01.ogg` | 2.6 s | sintesi (originale) | la conta della torre: un colpo sullo scafo |
+| `torre/conta_scafo_02.ogg` | 2.6 s | sintesi (originale) | la conta della torre: un colpo sullo scafo |
+| `torre/conta_scafo_03.ogg` | 2.6 s | sintesi (originale) | la conta della torre: un colpo sullo scafo |
 | `torre/flash_condensatore.ogg` | 1.5 s | sintesi (originale) |  |
 | `torre/giunto_tubo_01.ogg` | 0.1 s | sintesi (originale) |  |
 | `torre/giunto_tubo_02.ogg` | 0.1 s | sintesi (originale) |  |
@@ -1061,3 +1073,5 @@ Totale: 1011 file, 18.9 MB (OGG Vorbis, 44,1 kHz; mono i suoni posizionati, ster
 Totale: 990 file, 17.8 MB (OGG Vorbis, 44,1 kHz; mono i suoni posizionati, stereo i fondi, la musica e i tuoni).
 Totale: 1022 file, 19.1 MB (OGG Vorbis, 44,1 kHz; mono i suoni posizionati, stereo i fondi, la musica e i tuoni).
 Totale: 1017 file, 19.0 MB (OGG Vorbis, 44,1 kHz; mono i suoni posizionati, stereo i fondi, la musica e i tuoni).
+Totale: 1044 file, 19.5 MB (OGG Vorbis, 44,1 kHz; mono i suoni posizionati, stereo i fondi, la musica e i tuoni).
+Totale: 1056 file, 19.7 MB (OGG Vorbis, 44,1 kHz; mono i suoni posizionati, stereo i fondi, la musica e i tuoni).

@@ -31,7 +31,10 @@ func _ready() -> void:
 	piscina = sala.get_node_or_null(^"Piscina/SvuotaPiscina") as PiscinaOnde
 	massa = sala.get_node_or_null(^"Piscina/AcquaPozza") as WaterBody
 	lei_sbuca = sala.get_node_or_null(^"Gioco/LeiSbuca") as Node3D
-	set_process(piscina != null and massa != null and lei_sbuca != null)
+	# (OrdineSala ha una piscina piena sua, un piano sopra la vasca: coprirebbe questa. Le due insieme no)
+	var ordine := sala.get_node_or_null(^"Gioco/Ordine") as OrdineSala
+	var coperta := OrdineSala.gioco and ordine != null and ordine.attivo and ordine.piena
+	set_process(piscina != null and massa != null and lei_sbuca != null and not coperta)
 
 
 func _process(delta: float) -> void:

@@ -1,18 +1,19 @@
 class_name BagninoInFila
 extends Node3D
-## Il bagnino in coda per il fiume, come uno del parco: di spalle, in mezzo alla corsia, dove una transenna è caduta e ci si passa. Non fa niente
+## Il bagnino in coda per il fiume, come uno del parco: di spalle, sul lato della corsia dove una transenna è caduta e ci si passa. Non fa niente
 ## (SqualoDiSpalle). Un minuto dopo è in acqua con te. Una volta a partita. Innesto nella zona «fiume» (coordinate del fiume).
 ## Per toglierlo: BagninoInFila.attivo = false, o --senza-innesti=40_bambini_squalo_in_fila.
 
 const F := preload("res://scripts/risalita/fiume_gioco.gd")
-## Quanto dentro la fila (m dall'ingresso) e quanto a sinistra dell'asse (m): così non tocca le transenne in
-## nessun momento del respiro e a destra ci si passa (tests/collaudo/sonda_bagnino_fila.gd, tests/test_bagnino_in_fila.gd).
-const LUNGO := 11.5
-const DI_LATO := -0.03
+## Quanto dentro la fila (m dall'ingresso) e quanto a destra dell'asse (m), dalla parte della transenna caduta: non tocca le transenne
+## in nessun momento del respiro e a sinistra ci si passa andando dritti. In mezzo alla corsia (0,05) ci si scivolava accanto e si
+## restava incastrati fra lui e la transenna dopo (tests/test_bagnino_in_fila.gd, tests/test_strada.gd).
+const LUNGO := 11.7
+const DI_LATO := 0.95
 
 ## La transenna caduta alla sua destra: l'ha scostata lui passando. Sta dritta lungo la fila, col bordo vicino a tanto dall'asse (m): di fianco a lui
 ## restano almeno 90 cm veri, dalla pelle al ferro (richiesta del direttore creativo; test_bagnino_in_fila).
-const SCOSTATA := 1.62
+const SCOSTATA := 1.72
 ## Le due transenne in piedi prima e dopo, sullo stesso lato: aperte a cerniera di tanto (gradi) attorno al loro capo lontano.
 const APERTE := 20.0
 

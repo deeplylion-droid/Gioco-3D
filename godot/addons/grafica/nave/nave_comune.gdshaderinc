@@ -50,7 +50,8 @@ vec2 nave_velo(vec3 wp, vec3 n, float quanto, float px) {
 	if (quanto * parete < 0.01) {
 		return vec2(0.0);
 	}
-	vec3 lato = normalize(vec3(n.z, 0.0, -n.x) + vec3(1e-4, 0.0, 0.0));
+	// l'asse del mondo più vicino, non la tangente: su una colonna la tangente gira e schiaccia i rivoli in righe fitte
+	vec3 lato = abs(n.x) > abs(n.z) * 1.07 ? vec3(0.0, 0.0, 1.0) : vec3(1.0, 0.0, 0.0);
 	float u = dot(wp, lato) + wp.y * dot(nave_giu.xyz, lato) / max(-nave_giu.y, 0.2);
 	float acqua = 0.0;
 	float teste = 0.0;

@@ -302,6 +302,10 @@ func _riga_specchio(dura: float) -> void:
 		culla.visible = true
 		culla.process_mode = Node.PROCESS_MODE_INHERIT
 		culla.sagome_per_lo_specchio(true)
+		# (tre per lato: in mezzo ci sei tu, e li copriresti)
+		for i in culla.attori.size():
+			var k := i - 3 if i >= 3 else i - 2
+			culla.attori[i].position.x = FinaleCulla.TU.x + (1.28 + 0.36 * absi(k)) * (1.0 if i >= 3 else -1.0)
 	var s: Dictionary = _nodi["specchio"]
 	(s["vista"] as SubViewport).render_target_update_mode = SubViewport.UPDATE_ALWAYS
 	(s["vetro"] as Node3D).visible = true
@@ -837,7 +841,7 @@ func _fai_specchio() -> Dictionary:
 	tu.visible = false
 	add_child(tu)
 	for g in tu.find_children("*", "GeometryInstance3D", true, false):
-		(g as GeometryInstance3D).layers = SalaTorre.STRATO_PREPARA      # (la camera del giocatore non lo prende)
+		Strati.metti(g as GeometryInstance3D, SalaTorre.STRATO_PREPARA)      # (la camera del giocatore non lo prende)
 		(g as GeometryInstance3D).cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	return {"vista": v, "cam": cam, "vetro": mi, "mat": m, "filo": f, "tu": tu}
 

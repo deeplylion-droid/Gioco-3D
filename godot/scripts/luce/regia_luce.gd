@@ -541,7 +541,7 @@ func _scrivi(env: Environment, attr: CameraAttributesPractical, s: SchedaLuce) -
 	# la nebbia viola resta sullo schermo com'era: segue l'esposizione, e scende di quanto prima la scuriva il suo colore
 	if Grafica.nebbia_viola:
 		Grafica.nebbia_viola.imposta_forza(0.6 / maxf(e, 0.1))
-	_metti(env, &"ambient_light_energy", s.energia)
+	_metti(env, &"ambient_light_energy", s.energia * (1.0 if env.volumetric_fog_enabled else s.senza_nebbia))
 	_metti(env, &"tonemap_exposure", e)
 	_metti(env, &"tonemap_agx_contrast", s.contrasto)
 	if env.volumetric_fog_enabled:

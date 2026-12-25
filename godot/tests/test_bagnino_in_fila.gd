@@ -107,7 +107,7 @@ func _run() -> void:
 	var t := sq.global_transform
 	var visti := {}
 	var coda: Array[Vector2i] = []
-	for x in range(-10, 30):
+	for x in range(-32, 32):
 		coda.append(Vector2i(x, -18))
 	var arriva := false
 	while not coda.is_empty() and not arriva:

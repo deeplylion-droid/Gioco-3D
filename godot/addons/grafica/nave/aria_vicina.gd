@@ -16,6 +16,8 @@ var _eta := [10.0, 10.0]
 var _quanta := 0.0
 var _freddo := 0.0
 var _deriva := Vector3.ZERO
+var _tinta := Color(0.85, 0.82, 0.75)
+var _viva := 1.0
 var _prossimo := 1.0
 var _guidato := 0.0
 
@@ -69,7 +71,11 @@ func _process(delta: float) -> void:
 	_polvere.visible = _quanta > 0.01
 	if _polvere.visible:
 		_polvere.global_position = cam.global_position
-		var corre: Vector3 = Nave.giu * 0.03
+		_tinta = _tinta.lerp(z.tinta if z else Color(0.85, 0.82, 0.75), minf(delta * 0.6, 1.0))
+		_viva = move_toward(_viva, 0.0 if z and z.aria_ferma else 1.0, delta * 0.5)
+		_mat.set_shader_parameter("tinta", _tinta)
+		_mat.set_shader_parameter("viva", _viva)
+		var corre: Vector3 = Nave.giu * lerpf(0.008, 0.03, _viva)
 		if Nave.richiamo_quanto > 0.05:
 			corre += (Nave.richiamo - cam.global_position).normalized() * 0.55 * Nave.richiamo_quanto
 		_deriva += corre * dt

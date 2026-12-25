@@ -541,6 +541,86 @@ def menu_gocce():
     salva('interfaccia', 'ui_goccia_esci', fade(lp(mono(reverb(x, ir_piccola(), wet=.35)), 1600, 1), .0005, .2), loudness=-28, corto=True, picco=-5, qualita=6, nota='titolo: fermarsi su Esci')
 
 
+def affondo():
+    """Il nero in cui entra la sala (AffondoNero, squadra menu): il gioco è fermo, quindi un file solo già montato. L'acqua si chiude
+    sopra la testa, le bolle salgono, il cuore rallenta. Deve sentirsi anche da un portatile: il cuore ha una seconda voce sopra i 150 Hz."""
+    from comune import AUDIO
+    from lib_audio import read_audio
+    un = lambda x: x / (np.abs(x).max() + 1e-9)
+    leggi = lambda f: mono(read_audio(f'{AUDIO}/giocatore/{f}.ogg', 1)).astype(float)
+    r = np.random.default_rng(1700)
+    n = n_of(20.0)
+    t = t_axis(n)
+    y = np.zeros(n)
+    # il tuffo: subito e chiaro, poi gli acuti se ne vanno in mezzo secondo
+    tuffo = np.pad(un(trim_silence(f32(leggi('tuffo')), -40, 0)), (0, n_of(1.0)))
+    k = np.clip(np.arange(len(tuffo)) / n_of(.5), 0, 1)
+    mix_into(y, tuffo * (1 - k) + un(lp(f32(tuffo), 420, 2)) * k * .8, 0, .95)
+    mix_into(y, colpo(r, [52, 97, 160], [.5, .35, .2], rumore=.2), n_of(.05), .6)
+    # le bolle: fitte appena sotto, poi sempre più rade e più alte sopra la testa
+    a = .3
+    while a < 11:
+        mix_into(y, bollicina(r, r.uniform(230, 520) * (1 + a / 14), r.uniform(.018, .05), rise=.7), n_of(a), .30 * np.exp(-a / 5) * r.uniform(.4, 1))
+        a += r.exponential(.045 + a * .045)
+    # la massa d'acqua addosso
+    massa = tv_biquad(brown(n, r), 'lowpass', 150 + 130 * np.exp(-t / 2.5), .8)
+    y += un(massa) * .20 * np.clip(t / 1.2, 0, 1) * (.85 + .15 * np.sin(2 * np.pi * t / 10.7))
+    # il cuore, che rallenta e si allontana
+    a, passo, i = 1.25, .95, 0
+    while a < 18.5:
+        b = un(leggi(f'cuore_battito_{i % 5 + 1:02d}'))
+        sopra = un(bp(np.tanh(b * 5), 170, 520, 1))
+        mix_into(y, b * .55 + sopra * .28, n_of(a), max(.5, 1 - i * .04))
+        a += passo
+        passo = min(passo * 1.04, 1.6)
+        i += 1
+    salva('interfaccia', 'affondo_nero', fade(f32(y), .001, 2.5), loudness=-22, picco=-3, qualita=5, nota='il nero in cui entra la sala: l\'acqua che si chiude, le bolle, il cuore che rallenta (20 s, già montato)')
+
+
+def rapide_acqua():
+    """Rapide, seconda parte: l'acqua che corre in venti metri di bambù (da mandare in giro con Audio.viaggia) e il gommone sullo scoglio."""
+    canna = lambda r, k=1.0: [f * k * r.uniform(.97, 1.03) for f in (196, 588, 985, 1370)]      # (canna chiusa da un lato: armonici dispari)
+    for k in range(2):
+        r = np.random.default_rng(1800 + k)
+        n = n_of(4.6)
+        e = env_points([(0, 0), (.25, .7), (1.2, 1), (3.4, .8), (4.6, 0)], n)
+        acqua = resonator_bank(f32(bp(pink(n, r), 150, 3000, 1) * (.35 + .65 * np.clip(smooth_noise(n, 7, r), 0, 1))), canna(r), [.03, .02, .014, .01], [1, .7, .4, .25])
+        x = np.zeros(n_of(5.0))
+        mix_into(x, acqua / np.abs(acqua).max() * e, 0, .5)
+        t = .1
+        while t < 4.3:                               # i glu glu: l'aria che risale contro l'acqua, a gruppi
+            for i in range(r.integers(2, 6)):
+                b = resonator_bank(bollicina(r, r.uniform(210, 420), .035, rise=1.1), canna(r), [.025, .015, .01, .006], [1, .5, .25, .1])
+                mix_into(x, b / (np.abs(b).max() + 1e-9), n_of(t + i * r.uniform(.07, .11)), r.uniform(.25, .6) * np.interp(t, [0, 1, 3.4, 4.4], [.4, 1, .8, .2]))
+            t += r.uniform(.35, .75)
+        for t in (.75, 1.9, 2.8, 3.7):               # i nodi della canna che ticchettano quando passa
+            mix_into(x, colpo(r, [870, 1640, 2500], [.02, .014, .008], rumore=.1), n_of(t + r.uniform(-.15, .15)), .16)
+        salva('fiume', f'gorgoglio_bambu_{k + 1:02d}', fade(f32(x), .02, .4), loudness=-24, picco=-3, qualita=5, nota='rapide: l\'acqua che corre in una canna di bambù')
+    for k in range(3):
+        r = np.random.default_rng(1810 + k)
+        f = r.uniform(.94, 1.06)
+        x = M(1.2, [(colpo(r, [74 * f, 133 * f, 221 * f], [.16, .10, .06], rumore=.1, scatto=.008), 0), (attrito(r, .38, 330 * f, 240 * f, 12, 9, corpo=[240, 520, 900]) * .35, .05),
+                    (bp(white(n_of(.3), r), 900, 4200, 1) * env_ad(n_of(.3), .02, .2) * .10, .04), (bolle(r, .7, 14, 350, 1100) * .22, .12)])
+        salva('fiume', f'gommone_roccia_{k + 1:02d}', fade(x, .001, .12), loudness=-21, corto=True, picco=-2, qualita=5, nota='rapide: la gomma tesa che tocca lo scoglio')
+
+
+def torre():
+    """La torre: il colpo sullo scafo con cui lei conta fino a dieci, e lei che sale nello scarico a spinte (una ogni 0,78 s)."""
+    for k in range(3):
+        r = np.random.default_rng(1900 + k)
+        f = r.uniform(.97, 1.03)
+        x = M(2.6, [(colpo(r, [46 * f, 71 * f, 113 * f, 187 * f], [.7, .5, .32, .2], rumore=.15, scatto=.003) * 1.0, 0),
+                    (colpo(r, [312 * f, 505 * f, 890 * f, 1460 * f], [.5, .34, .2, .1], rumore=.3) * .32, .001),
+                    (colpo(r, [98 * f, 204 * f], [.5, .3], rumore=0, scatto=.01) * .25, .19)])      # (il giro lungo della lamiera)
+        salva('torre', f'conta_scafo_{k + 1:02d}', fade(x, .0008, .5), loudness=-16, corto=True, picco=-1.5, qualita=5, nota='la conta della torre: un colpo sullo scafo')
+    for k in range(4):
+        r = np.random.default_rng(1910 + k)
+        f = r.uniform(.95, 1.05)
+        spinta = f32(tv_biquad(pink(n_of(.5), r), 'bandpass', env_points([(0, 260), (.12, 620), (.5, 210)], n_of(.5)), 1.3) * env_points([(0, 0), (.09, 1), (.5, 0)], n_of(.5)))
+        x = M(.74, [(spinta / np.abs(spinta).max() * .5, 0), (colpo(r, [88 * f, 171 * f, 259 * f], [.13, .09, .05], rumore=.1, scatto=.01), .08), (bolle(r, .4, 9, 260, 800) * .25, .2)])
+        salva('lei', f'lei_sale_scarico_{k + 1:02d}', fade(x, .003, .12), loudness=-21, corto=True, picco=-2, qualita=5, nota='torre: lei che sale nello scarico, una spinta')
+
+
 def conta_giusta():
     """Nel deposito, dopo lo show: l'ultima nota della conta è quella che le hai insegnato tu, intera."""
     r = np.random.default_rng(778)
@@ -562,7 +642,7 @@ if __name__ == '__main__':
                 y = fade(trim_silence(f32(y), -58, .03), .001, .03)
             n = nome if quanti == 1 else f'{nome}_{k + 1:02d}'
             salva(cartella, n, y, loudness=l, corto=bool(corto), picco=-1.5, qualita=5)
-    for f in (ninna_che_arriva, show_tre_voci, conta_di_lei, conta_giusta, rapide, stazione, ricordo, ombra_rubata, menu_gocce, ninna, visita):
+    for f in (ninna_che_arriva, show_tre_voci, conta_di_lei, conta_giusta, rapide, stazione, ricordo, ombra_rubata, menu_gocce, affondo, rapide_acqua, torre, ninna, visita):
         if (not solo or f.__name__ in solo) and f is not visita:
             f()
     p = QUI + '/altezze.json'
