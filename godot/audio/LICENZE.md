@@ -290,6 +290,7 @@ I file originali usati sono copiati in `assets_src/audio/sorgenti/kenney/` con l
 | `effetti/neon_scintilla_03.ogg` | 0.5 s | sintesi (originale) |  |
 | `effetti/nodo_cede_01.ogg` | 0.5 s | sintesi (originale) |  |
 | `effetti/nodo_cede_02.ogg` | 0.5 s | sintesi (originale) |  |
+| `effetti/ombra_ricade.ogg` | 1.3 s | sintesi (originale) | teatro d'ombre: l'ombra che ti ricade addosso, senza peso (il tocco a 0,5 s) |
 | `effetti/paperella_01.ogg` | 0.6 s | sintesi (originale) |  |
 | `effetti/paperella_02.ogg` | 0.6 s | sintesi (originale) |  |
 | `effetti/peluche_piovono.ogg` | 3.0 s | sintesi (originale) |  |
@@ -840,6 +841,7 @@ I file originali usati sono copiati in `assets_src/audio/sorgenti/kenney/` con l
 | `lei/lei_ninna_vicina_02.ogg` | 13.1 s | sintesi (originale) | la ninna nanna, a bocca chiusa |
 | `lei/lei_ninna_vicina_03.ogg` | 13.1 s | sintesi (originale) | la ninna nanna, a bocca chiusa |
 | `lei/lei_nota_cala.ogg` | 6.2 s | sintesi (originale) | la mente di lei (24 dicembre), sintesi del progetto: una nota che cala, delusa |
+| `lei/lei_ombra_strappa.ogg` | 1.3 s | sintesi (originale) | teatro d'ombre: la mano si chiude e porta via l'ombra (1,3 s) |
 | `lei/lei_palpebra_01.ogg` | 0.0 s | sintesi (originale) |  |
 | `lei/lei_palpebra_02.ogg` | 0.0 s | sintesi (originale) |  |
 | `lei/lei_pelle_strappa_01.ogg` | 1.3 s | sintesi (originale) |  |
@@ -862,6 +864,7 @@ I file originali usati sono copiati in `assets_src/audio/sorgenti/kenney/` con l
 | `lei/lei_tasta_metallo_01.ogg` | 1.1 s | sintesi (originale) |  |
 | `lei/lei_tasta_metallo_02.ogg` | 1.1 s | sintesi (originale) |  |
 | `lei/lei_tasta_metallo_03.ogg` | 1.2 s | sintesi (originale) |  |
+| `lei/lei_tela_tende.ogg` | 2.5 s | sintesi (originale) | teatro d'ombre: il telo bagnato che si tende (2,2 s) |
 | `lei/lei_tentacolo_01.ogg` | 0.8 s | sintesi (originale) |  |
 | `lei/lei_tentacolo_02.ogg` | 0.8 s | sintesi (originale) |  |
 | `lei/lei_tentacolo_03.ogg` | 0.8 s | sintesi (originale) |  |
@@ -1029,4 +1032,4 @@ I file originali usati sono copiati in `assets_src/audio/sorgenti/kenney/` con l
 | `tunnel/nastri_vetro_03.ogg` | 1.7 s | sintesi (originale) |  |
 | `tunnel/nastri_vetro_04.ogg` | 1.7 s | sintesi (originale) |  |
 
-Totale: 1017 file, 19.0 MB (OGG Vorbis, 44,1 kHz; mono i suoni posizionati, stereo i fondi, la musica e i tuoni).
+Totale: 1020 file, 19.1 MB (OGG Vorbis, 44,1 kHz; mono i suoni posizionati, stereo i fondi, la musica e i tuoni).

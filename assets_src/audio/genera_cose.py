@@ -497,6 +497,38 @@ def ricordo():
     salva('bambini', 'ricordo_risata', y, loudness=-24, corto=True, picco=-4, qualita=6, nota='piscina, «l\'acqua ricorda»: una risata alle spalle, fuori dall\'acqua')
 
 
+def ombra_rubata():
+    """Il teatro d'ombre: il telo bagnato che si tende da dietro, la mano che porta via l'ombra, l'ombra che ricade."""
+    un = lambda x: x / (np.abs(x).max() + 1e-9)
+    r = np.random.default_rng(1500)
+    n = n_of(2.2)
+    u = np.linspace(0, 1, n)
+    tira = u ** 1.6 * np.clip((1 - u) / .12, 0, 1)                    # (cresce, e si ferma: resta teso)
+    fibre = attrito(r, 2.2, 75, 165, 7, 3.0, corpo=[110, 260, 540])[:n]
+    peso = tv_biquad(brown(n, r), 'bandpass', 90 + 170 * u, 1.4)
+    acqua = tv_biquad(pink(n, r), 'bandpass', 500 + 900 * u, 1.0) * (.5 + .5 * np.clip(smooth_noise(n, 5, r), 0, 1))
+    x = f32(un(fibre) * .8 * tira + un(peso) * .6 * np.sin(np.pi * u) ** .6 + un(acqua) * .28 * tira)
+    y = np.zeros(n_of(2.5))
+    mix_into(y, x, 0)
+    for t in (1.35, 1.8, 1.96, 2.2):                                  # (strizzata, gocciola)
+        mix_into(y, bollicina(r, r.uniform(500, 1100), .02), n_of(t), .10)
+    salva('lei', 'lei_tela_tende', fade(y, .15, .1), loudness=-28, picco=-5, qualita=6, nota='teatro d\'ombre: il telo bagnato che si tende (2,2 s)')
+    r = np.random.default_rng(1510)
+    n = n_of(1.25)
+    corre = env_points([(0, 0), (.16, .12), (.24, 1), (.7, .75), (1.05, .5), (1.25, 0)], n)
+    vento = tv_biquad(pink(n, r), 'bandpass', env_points([(0, 300), (.24, 1700), (1.25, 260)], n), 1.2) * corre
+    trascina = attrito(r, 1.25, 260, 95, 8, 8, corpo=[130, 310, 640])[:n] * corre
+    x = M(1.3, [(f32(un(vento) * .8 + un(trascina) * .7), 0), (un(R.mano_bagnata(r)) * .8, .02),
+                (colpo(r, [54, 101, 163], [.3, .2, .1], rumore=.2) * 1.3, .2), (un(COSE['stoffa_flop'][4](r)) * .7, .85)])
+    salva('lei', 'lei_ombra_strappa', fade(x[:n_of(1.28)], .002, .12), loudness=-15, picco=-1.5, qualita=6, nota='teatro d\'ombre: la mano si chiude e porta via l\'ombra (1,3 s)')
+    r = np.random.default_rng(1520)
+    n = n_of(.5)
+    aria = lp(pink(n, r), 700, 2) * np.linspace(0, 1, n) ** 2
+    x = M(1.3, [(un(aria) * .25, 0), (lp(brown(n_of(.35), r), 210, 2) * env_ad(n_of(.35), .02, .22) * 1.0, .48), (un(fruscio(r, .5, 300, 1800, 1, 20)) * .22, .5),
+                (colpo(r, [73, 121], [.10, .07], rumore=0, scatto=.012) * .35, .49)])
+    salva('effetti', 'ombra_ricade', fade(x, .02, .15), loudness=-27, picco=-5, qualita=6, nota='teatro d\'ombre: l\'ombra che ti ricade addosso, senza peso (il tocco a 0,5 s)')
+
+
 def conta_giusta():
     """Nel deposito, dopo lo show: l'ultima nota della conta è quella che le hai insegnato tu, intera."""
     r = np.random.default_rng(778)
@@ -518,7 +550,7 @@ if __name__ == '__main__':
                 y = fade(trim_silence(f32(y), -58, .03), .001, .03)
             n = nome if quanti == 1 else f'{nome}_{k + 1:02d}'
             salva(cartella, n, y, loudness=l, corto=bool(corto), picco=-1.5, qualita=5)
-    for f in (ninna_che_arriva, show_tre_voci, conta_di_lei, conta_giusta, rapide, stazione, ricordo, ninna, visita):
+    for f in (ninna_che_arriva, show_tre_voci, conta_di_lei, conta_giusta, rapide, stazione, ricordo, ombra_rubata, ninna, visita):
         if (not solo or f.__name__ in solo) and f is not visita:
             f()
     p = QUI + '/altezze.json'
