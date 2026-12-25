@@ -53,3 +53,5 @@ Fogli con alto e basso affiancati in `docs/visione/scatti/luce/`: `080_stazione.
 - **Camerini**: solo zona e scheda. Il punto è lo specchio, nella tana il cartamodello. Fuori soglia la tinta, calda per scelta.
 - `tests/scatti_show_quinte.gd` salvava il preset sul disco e i test dopo giravano al basso: corretto.
 - Non misurate: rapide di notte (lo scatto prende la sfumata a metà), torre (la zona non ha ancora la riga `ZonaLuce`), interni con l'esposizione a 0,9, stivaletti, le due rosse dell'area bimbi.
+- **Deposito dopo l'unione**: valgono le luci della squadra tecnici (stanza nuova: gabbia con la cassetta, scaffale dei peluche). I fogli e i numeri del deposito qui sopra sono della stanza di prima: da rifare.
+- Le zone di camerini e teatro le mette la squadra quinte (`_zone()`).

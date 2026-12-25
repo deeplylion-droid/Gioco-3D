@@ -65,3 +65,5 @@ della miccia (tunnel). Poi l'uscita bagnata, la fossa e le pozze da riguardare, 
 - **Il getto al buio** dice dove cade: gli schizzi e la corona dell'impatto hanno una luce minima (`minimo`) che conta solo dove intorno è quasi nero, più
   forte nel colpo d'arrivo. In una stanza illuminata vale zero. `080_getto_al_buio.jpg`: sopra prima, sotto adesso (vicino e lontano).
 - **Preset basso guardato:** ricordo (`080_ricordo_basso.jpg`), piscina, getto normale al buio e getto con l'acqua di lei.
+- **Il boccaporto del deposito in basso** non è più una lastra nera: le acque senza cubemap usano la SSR leggera (12 passi) anche nel preset basso. Vale
+  anche per camera stagna, sottomarino e acquari, che non ho riguardato. `080_boccaporto_basso.jpg`: sopra prima, sotto adesso.

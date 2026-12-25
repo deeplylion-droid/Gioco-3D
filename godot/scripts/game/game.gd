@@ -267,7 +267,7 @@ func _togli_attesa(spia: CanvasLayer, scena: Node) -> void:
 ## dopo ATTESA_MASSIMA esce lo stesso; una seconda richiesta (la X di nuovo) esce subito.
 func esci(codice := 0) -> void:
 	if uscendo:
-		get_tree().quit(codice)
+		_chiudi(codice)
 		return
 	uscendo = true
 	AvvioSicuro.all_uscita()
@@ -301,8 +301,43 @@ func esci(codice := 0) -> void:
 			f += 1
 		if not aspettati.is_empty():
 			print("Uscita: aspettati %d caricamenti nel thread (%.1f s)" % [aspettati.size(), (Time.get_ticks_msec() - t0) / 1000.0])
+	# (le impostazioni appena cambiate si scrivono a fine fotogramma)
 	await get_tree().process_frame
-	get_tree().quit(codice)
+	_chiudi(codice)
+
+
+## Nel gioco esportato il processo si chiude di netto, senza la pulizia finale del motore: lì, ogni tanto, la memoria
+## risulta rovinata e il giocatore vedrebbe un errore uscendo (codice 134: docs/tecnico/codice_134.md). A questo punto è
+## già tutto sul disco. Spento, si esce come sempre.
+static var uscita_netta := true
+## Solo per test_uscita_netta: di netto anche senza essere il gioco esportato.
+static var forza_uscita_netta := false
+
+
+## Di netto solo per chi gioca: non nei test, nelle prove con argomenti (la CI legge il codice d'uscita), con un codice
+## d'errore, né quando il gioco deve ripartire da solo (l'avvio sicuro: lo fa la chiusura normale).
+func _esce_di_netto(codice: int) -> bool:
+	if codice != 0 or OS.is_restart_on_exit_set():
+		return false
+	return forza_uscita_netta or uscita_netta and OS.has_feature("template") and not is_automated() \
+			and DisplayServer.get_name() != "headless" and OS.get_cmdline_user_args().is_empty()
+
+
+func _chiudi(codice: int) -> void:
+	# (chi salva con un attimo di ritardo, mentre si muove un cursore: adesso)
+	if Audio._salvataggio_pendente > 0.0:
+		Audio.salva_impostazioni()
+	if Grafica._salvataggio_pendente:
+		Grafica.salva()
+	if not _esce_di_netto(codice):
+		get_tree().quit(codice)
+		return
+	AudioServer.set_bus_mute(0, true)
+	AvvioSicuro.all_uscita()
+	for f in get_tree().root.find_children("*", "FotoDelLuogo", true, false):
+		(f as FotoDelLuogo).chiudi_compito()
+	if OS.kill(OS.get_process_id()) != OK:
+		get_tree().quit(codice)
 
 
 func _sync_water_quality() -> void:

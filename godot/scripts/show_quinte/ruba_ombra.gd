@@ -24,6 +24,9 @@ const AVVISO := 2.5
 
 var _fatto := {}
 var _via := 0.0
+var _palmo: MeshInstance3D
+var _sk: Skeleton3D
+var _acceso := 0.0
 var _su := -1.0
 var _torna := -1.0
 var _avviso := 3.5
@@ -55,8 +58,11 @@ func passo(r: OmbraEsca, p: Player, t: float, delta: float) -> bool:
 	# il petto della tua ombra sul telo: lì va la mano
 	var petto := r._sul_telo_dal_faro(p.global_position + r.corpo.via + Vector3(0, 1.15 + r.corpo.solleva, 0))
 	if t >= SILENZIO and _una(&"silenzio"):
-		Audio.silenzio(TIRA - SILENZIO, -60.0)
+		# (tace tutto tranne lei: la sua tela che si tende si deve sentire da sola)
+		Audio.silenzio(TIRA - SILENZIO, -60.0, [&"Lei"])
 		RegiaCamera.campo(NOME, -7.0, 2.6)
+	if t >= GONFIA and _una(&"tende"):
+		Audio.suona(&"lei_tela_tende", r.teatro.to_global(petto + Vector3(-1.4, 0.3, 0)))
 	# il telo si gonfia, senza nessuna luce dietro: solo la stoffa che cresce verso di te
 	if t < TIRA:
 		var g := smoothstep(GONFIA, ACCENDE + 0.4, t)
@@ -67,14 +73,13 @@ func passo(r: OmbraEsca, p: Player, t: float, delta: float) -> bool:
 		lei.fondo = LeiOmbra.VICINA
 		lei.vieni((petto.x - 3.0) / 3.0, 0.35)
 		lei.anima("per_mano", 0.0)
-		SuoniShow.suona(r, "nodo_cede", telo.global_position, -4.0, 0.55)
 	if t >= ACCENDE and t < VUOTO:
 		lei.tocca(petto + Vector3(0.9 * (1.0 - smoothstep(ACCENDE, STRINGE, t)) - 0.25, 0.1, 0))
 	if t >= TIRA and _torna < 0.0:
 		if _una(&"tira"):
 			telo.premi([])
-			SuoniShow.suona(r, "attaccapanni", telo.global_position, 2.0, 0.6)
-			SuoniShow.suona(r, "grancassa", telo.global_position, 0.0, 0.7)
+			var lungo := Vector3(minf(petto.x + 8.0, 9.0), 0, 0)
+			Audio.viaggia(&"lei_ombra_strappa", PackedVector3Array([r.teatro.to_global(petto), r.teatro.to_global(petto - lungo)]), lungo.x / 1.1)
 			RegiaCamera.campo(NOME, 5.0, 0.35)
 		# uno strappo: prima piano, poi via
 		_via = minf(_via + delta / (VUOTO - TIRA), 1.0)
@@ -94,6 +99,7 @@ func passo(r: OmbraEsca, p: Player, t: float, delta: float) -> bool:
 			_fatto[&"chiama"] = true
 	if r.acqua.fase == AcquaDiLei.Fase.ESCE and _una(&"esce"):
 		RegiaCamera.campo(NOME, -5.0, 1.6)
+	_nel_palmo(r, p, delta)
 	if r.acqua.fase == AcquaDiLei.Fase.SU:
 		_su = maxf(_su, 0.0) + delta
 		if _su >= GUARDA:
@@ -111,8 +117,9 @@ func passo(r: OmbraEsca, p: Player, t: float, delta: float) -> bool:
 		r.corpo.via = Vector3.ZERO
 		r.corpo.solleva = h
 		r.faro.punta(r._mira(p.global_position))
-		if _torna >= 1.25 and _una(&"cade"):
-			SuoniShow.suona(r, "grancassa", telo.global_position, -5.0, 1.15)
+		# (nel suono il tocco è mezzo secondo dopo l'inizio)
+		if _torna >= 0.75 and _una(&"cade"):
+			Audio.suona(&"ombra_ricade", r.teatro.to_global(petto + Vector3(0, -1.0, 0)))
 		if _torna >= 1.8:
 			r.corpo.solleva = 0.0
 			r.acqua.avviso = _avviso
@@ -120,6 +127,45 @@ func passo(r: OmbraEsca, p: Player, t: float, delta: float) -> bool:
 			Regista.fatto(NOME, 3)
 			return true
 	return false
+
+
+## Quando si alza ce l'ha ancora in mano: nel palmo più alto, una brace rosa e la tua ombra che si dibatte.
+func _nel_palmo(r: OmbraEsca, p: Player, delta: float) -> void:
+	var fuori: bool = r.acqua.fase in [AcquaDiLei.Fase.ESCE, AcquaDiLei.Fase.SU]
+	_acceso = move_toward(_acceso, 1.0 if fuori else 0.0, delta * 1.6)
+	if _acceso <= 0.0 or r.acqua._lei == null or not is_instance_valid(r.acqua._lei):
+		if _palmo:
+			_palmo.visible = false
+		return
+	if _palmo == null:
+		_palmo = MeshInstance3D.new()
+		_palmo.name = "OmbraNelPalmo"
+		var q := QuadMesh.new()
+		q.size = Vector2(0.52, 0.52)
+		_palmo.mesh = q
+		var m := ShaderMaterial.new()
+		m.shader = preload("res://scripts/show_quinte/ombra_palmo.gdshader")
+		_palmo.material_override = m
+		_palmo.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		r.add_child(_palmo)
+	if _sk == null or not is_instance_valid(_sk):
+		var l := r.acqua._lei.find_children("*", "Skeleton3D", true, false)
+		_sk = l[0] as Skeleton3D if l.size() > 0 else null
+	if _sk == null:
+		return
+	var meglio := Vector3(0, -INF, 0)
+	for nome: String in ["mano.L", "mano.R"]:
+		var i := _sk.find_bone(nome)
+		var polso := _sk.global_transform * _sk.get_bone_global_pose(i).origin
+		var braccio := _sk.global_transform * _sk.get_bone_global_pose(_sk.get_bone_parent(i)).origin
+		var palmo := polso + (polso - braccio).normalized() * 0.13
+		if palmo.y > meglio.y:
+			meglio = palmo
+	var occhi := p.get_eye_position()
+	_palmo.visible = true
+	_palmo.global_position = meglio + (occhi - meglio).normalized() * 0.12
+	_palmo.look_at(occhi, Vector3.UP, true)
+	(_palmo.material_override as ShaderMaterial).set_shader_parameter(&"acceso", _acceso)
 
 
 ## La mano da un metro e mezzo che preme la stoffa: il palmo, la gobba intorno e tre falangi per dito.
@@ -136,6 +182,9 @@ static func manona(p: Vector3, spinta: float, giro: float) -> Array:
 
 ## Interrotta (la ripartenza, la zona che se ne va): tutto al suo posto.
 func smetti(r: OmbraEsca) -> void:
+	_acceso = 0.0
+	if _palmo and is_instance_valid(_palmo):
+		_palmo.visible = false
 	r.corpo.via = Vector3.ZERO
 	r.corpo.solleva = 0.0
 	r.lei.fondo = LeiOmbra.Z

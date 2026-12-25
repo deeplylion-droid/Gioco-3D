@@ -40,6 +40,7 @@ const LUCE := {
 
 var enigma: EnigmaPozze
 var neon: Array[Node3D] = []
+var mano: ManoSoffitto
 
 var _mat: Array[ShaderMaterial] = []
 var _pozze := PackedVector4Array()
@@ -64,6 +65,11 @@ static func metti(stanza: Node3D, e: EnigmaPozze, materiali: Array, plafoniere: 
 	v._materiali(stanza, materiali, arredo)
 	v._crea_luci()
 	v._acqua()
+	if ManoSoffitto.attiva:
+		v.mano = ManoSoffitto.new()
+		v.mano.name = "ManoSoffitto"
+		v.add_child(v.mano)
+		v.mano.prepara(e, v._mat.filter(func(m): return m != v._mat_aria))
 	v._aggiorna(1.0)
 	return v
 

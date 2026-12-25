@@ -142,7 +142,7 @@
   ]
  },
  "abbraccia": {
-  "durata": 3.2,
+  "durata": 4.2,
   "ciclo": false,
   "famiglia": "presa",
   "segni": {
@@ -150,7 +150,25 @@
    "solleva": 0.5,
    "dondola": 0.95,
    "tempia": 2.0,
-   "acqua": 2.6
+   "viso": 3.0,
+   "acqua": 3.3
+  },
+  "occhi": [
+   0.0,
+   4.3,
+   1.62
+  ]
+ },
+ "in_fila": {
+  "durata": 4.0,
+  "ciclo": false,
+  "famiglia": "presa",
+  "segni": {
+   "tac": 0.8,
+   "si_allontana": 1.5,
+   "piega": 2.45,
+   "tac_2": 3.3,
+   "palpebra": 3.55
   },
   "occhi": [
    0.0,
@@ -175,6 +193,51 @@
    2.45,
    2.55
   ]
+ },
+ "riverenza": {
+  "durata": 4.6,
+  "ciclo": false,
+  "famiglia": "presa",
+  "segni": {
+   "prende": 0.75,
+   "giu": 1.9,
+   "guarda": 3.1,
+   "su": 4.2
+  }
+ },
+ "applaude": {
+  "durata": 2.6755852842809364,
+  "ciclo": true,
+  "famiglia": "presa",
+  "segni": {
+   "clap_1": 0.669,
+   "clap_2": 2.007
+  }
+ },
+ "culla": {
+  "durata": 5.351170568561873,
+  "ciclo": true,
+  "famiglia": "presa",
+  "segni": {
+   "da_un_lato": 1.338,
+   "dall_altro": 4.013
+  }
+ },
+ "aspetta_applauso": {
+  "durata": 3.4,
+  "ciclo": false,
+  "famiglia": "presa",
+  "segni": {
+   "orecchio": 1.05
+  }
+ },
+ "dirige": {
+  "durata": 2.6755852842809364,
+  "ciclo": true,
+  "famiglia": "presa",
+  "segni": {
+   "uno": 0.0
+  }
  },
  "nuota": {
   "durata": 2.2,

@@ -59,7 +59,7 @@ func _vai() -> void:
 	temp.cielo = env.sky.sky_material
 	for x in a.slice(2):
 		var c := x.split(":")
-		var v: Array = _da_solo(torre, int(c[2]), float(c[3])) if c[0] == "auto" else VISTE[c[0]]
+		var v: Array = _da_solo(torre, int(c[2]), float(c[3])) if c[0] == "auto" else VISTE.get(c[0], VISTE["portone"])
 		var l := float(c[1])
 		cam.look_at_from_position(v[0], v[1], Vector3.UP)
 		temp.ferma(l, 2.2, 0.5)
@@ -91,6 +91,52 @@ func _vai() -> void:
 				ct._batti()
 			for i in 14:
 				await get_tree().process_frame
+		elif c[0] == "mano":
+			# la mano che bussa: "mano:lampo:vasca:secondi"; dagli occhi di chi è sulla pedana dopo
+			var k := int(c[2])
+			var sc := torre.scarichi_torre
+			var prova: Node = load("res://tests/squadre/torre/test_scarichi.gd").new()
+			prova.torre = torre
+			prova.sc = sc
+			var occhi: Vector3 = prova._dove_si_vede(k, SalaTorre.b(torre.dati["checkpoint"][k + 1]["pos"])) + Vector3.UP * 1.6
+			prova.free()
+			if GameState.player == null:
+				var gioc: Player = load("res://scenes/player/player.tscn").instantiate()
+				add_child(gioc)
+				gioc.set_physics_process(false)
+				gioc.visible = false
+				for h in gioc.find_children("*", "CanvasLayer", true, false):
+					h.visible = false
+				GameState.luci = GameState.Luci.BLACKOUT
+				await get_tree().physics_frame
+			GameState.player.global_position = occhi - Vector3.UP * 1.6
+			cam.current = true
+			var ac: AcquaDiLei = sc.vasche[k]["acqua"]
+			if ac.fase == AcquaDiLei.Fase.LONTANA:
+				sc.set_physics_process(false)
+				GameState.player.set_physics_process(true)
+				for z in 240:
+					await get_tree().physics_frame
+					if GameState.player.is_on_floor():
+						break
+				sc._bussa(k)
+				print("scatto mano: bussate ", sc.bussate, " puo ", ac.puo_venire(), " a terra ", GameState.player.is_on_floor(), " pos ", GameState.player.global_position, " luci ", GameState.luci, " fase ", ac.fase)
+				if sc.bussate.is_empty():
+					get_tree().quit(1)
+					return
+				RenderingServer.render_loop_enabled = false
+			while ac.fase != AcquaDiLei.Fase.ESCE and ac.fase != AcquaDiLei.Fase.SU:
+				await get_tree().physics_frame
+			while ac._t < float(c[3]) and ac.fase != AcquaDiLei.Fase.SCENDE:
+				await get_tree().physics_frame
+			RenderingServer.render_loop_enabled = true
+			var bo: Marker3D = sc.vasche[k]["bordo"]
+			cam.fov = 16.0 if c.size() > 4 else 62.0
+			cam.look_at_from_position(occhi, bo.global_position, Vector3.UP)
+			if c.size() > 4 and c[4] == "sotto":
+				# da sotto la vasca: non deve spuntare niente
+				cam.fov = 62.0
+				cam.look_at_from_position(bo.global_position + bo.global_basis.z * 2.6 + Vector3(0.0, -2.2, 0.0), bo.global_position + Vector3.DOWN * 0.6, Vector3.UP)
 		elif torre.scarichi_torre and c.size() > 2:
 			var sc := torre.scarichi_torre
 			sc.set_physics_process(false)
