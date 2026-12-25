@@ -496,6 +496,7 @@ func _lampada(nome: String, pos: Vector3, energia: float, ombra: bool) -> Node3D
 ## Le luci di posa: una lampada storta nel canyon sud che oscilla con la nave, il caldo dal buco, la ghirlanda del covo, il
 ## rosa dal fondo del boccaporto, la spia del montacarichi.
 func _luci() -> void:
+	add_child(ZonaLuce.nuova(&"deposito", AABB(Vector3(X0, POZZO_FONDO, Z0), Vector3(X1 - X0, SOFFITTO - POZZO_FONDO + 0.2, Z1 - Z0)), 1))
 	lampada = _lampada("LampadaStorta", Vector3(-26.2, SOFFITTO - 0.32, 26.1), 5.0, true)
 	# nel canyon nord una sola, quasi spenta, dietro la svolta
 	_lampada("LampadaNord", Vector3(-26.2, SOFFITTO - 0.32, 23.2), 1.7, false)

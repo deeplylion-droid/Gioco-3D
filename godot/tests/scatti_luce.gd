@@ -4,7 +4,7 @@ extends Node
 ## Uso (dalla radice; circa 1 minuto di caricamento e 10-20 s a vista; poi si misura con tools/luce/misura_luce.py):
 ##   tools/luce/scatti_luce.sh zona=tecnici cartella=/tmp/prova viste=tutte stati=viva,morta
 ##   tools/luce/scatti_luce.sh scena=res://scenes/mia_zona.tscn cartella=/tmp/prova viste="0,1.6,5,0,-5;2,1.6,1,90,0"
-## zona: interni, sala, acquari (la sala con l'enigma), tecnici, risalita, torre, inseguimento, sottomarino; oppure scena=<percorso .tscn>.
+## zona: interni, sala, acquari (la sala con l'enigma), tecnici, risalita, torre, inseguimento, sottomarino, deposito; oppure scena=<percorso .tscn>.
 ## viste: tutte (quelle della zona nelle cartoline), nomi separati da virgole, o x,y,z,yaw,pitch separate da punto e virgola
 ##   (yaw 0 guarda verso -z, gradi).
 ## stati: viva (nella sala la luna al colmo del respiro), calma (fra un respiro e l'altro), morta (dopo il risveglio), respiro (la cupola della sala accesa del suo rosa), lampo (la tempesta ferma al colmo), lei (la sua luce nel punto "lei" della vista),
@@ -258,6 +258,9 @@ func _carica(zona: String, scena: String, collaudo: String) -> void:
 			if z.get(&"fiume") != null and z.get(&"infermeria") != null and AttesaZone.e_pronta(&"risalita"):
 				break
 		STATI.mostra_nascosti(radice)
+	elif zona == "deposito":
+		_da_sola(DepositoPremi.new())
+		await _fisica(120)
 	elif zona == "sottomarino":
 		var s := SalaSottomarino.new()
 		s.name = "SalaSottomarino"

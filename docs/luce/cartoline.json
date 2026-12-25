@@ -12,5 +12,9 @@
  "tecnici_leva": {"zona": "tecnici", "pos": [2, -7.45, 46.5], "yaw": 15, "pitch": -4, "classe": "B", "stati": ["viva", "morta"]},
  "tecnici_scala": {"zona": "tecnici", "pos": [-1.6, -7.45, 50.6], "yaw": 198, "pitch": -14, "classe": "B", "stati": ["morta"]},
  "sala_ovest": {"zona": "sala", "pos": [7.5, 1.6, -3], "yaw": 82, "pitch": 2, "classe": "L", "stati": ["viva", "calma"]},
- "interni_lavapiedi": {"zona": "interni", "pos": [0, 1.6, 30.6], "yaw": 0, "pitch": -8, "classe": "L", "stati": ["viva"]}
+ "interni_lavapiedi": {"zona": "interni", "pos": [0, 1.6, 30.6], "yaw": 0, "pitch": -8, "classe": "L", "stati": ["viva"]},
+ "deposito_canyon": {"zona": "deposito", "pos": [-25.6, -3.0, 29.4], "yaw": 12, "pitch": -6, "classe": "B", "stati": ["morta"]},
+ "deposito_sala": {"zona": "deposito", "pos": [-30.3, -3.0, 29.3], "yaw": 62, "pitch": -10, "classe": "B", "stati": ["morta"]},
+ "deposito_covo": {"zona": "deposito", "pos": [-37.6, -3.0, 26.0], "yaw": 80, "pitch": -6, "classe": "B", "stati": ["morta"]},
+ "deposito_nord": {"zona": "deposito", "pos": [-34.6, -3.0, 21.6], "yaw": -92, "pitch": -5, "classe": "B", "stati": ["morta"]}
 }
