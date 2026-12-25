@@ -25,7 +25,7 @@ func costruisci() -> void:
 	_ferro.albedo_color = Color(0.13, 0.13, 0.15)
 	_ferro.metallic = 0.65
 	_ferro.roughness = 0.5
-	for f: Callable in [_sedili, _fondale, _quinte, _grigliato, _castello, _ringhiere, _scalette, _vetri, _nido, _segnapasso, _pareti]:
+	for f: Callable in [_sedili, _fondale, _quinte, _grigliato, _castello, _ringhiere, _scalette, _vetri, _nido, _segnapasso, _pareti, _retropalco]:
 		f.call()
 		if a_pezzi and is_inside_tree():
 			await get_tree().process_frame
@@ -206,6 +206,7 @@ func _pareti() -> void:
 	var x := StrutturaShow.EST - 0.22
 	var lesene := [-5.8, -1.0, 3.8, 8.6, 13.4, 18.2, 23.0]
 	var posti := []
+	var tratti := []
 	for i in lesene.size() - 1:
 		var a := Vector3(x - 0.05, 4.3, lesene[i])
 		var c := Vector3(x - 0.05, 4.3, lesene[i + 1])
@@ -213,12 +214,38 @@ func _pareti() -> void:
 		for k in range(1, 9):
 			var u := k / 8.0
 			var q := a.lerp(c, u) + Vector3.DOWN * 0.42 * 4.0 * u * (1.0 - u)
-			PezziVasca.tra(self, prima, q, 0.006, _ferro, "CavoFesta")
+			var su := (q - prima).normalized()
+			var lato := su.cross(Vector3.RIGHT).normalized()
+			tratti.append(Transform3D(Basis(lato, su * prima.distance_to(q), lato.cross(su)), (prima + q) * 0.5))
 			if k < 8:
 				posti.append(Transform3D(Basis(), q + Vector3.DOWN * 0.036))
 			prima = q
+	# (un pezzo solo di cavo ripetuto, e così i ganci: due chiamate di disegno invece di cinquantacinque)
+	var cavo := CylinderMesh.new()
+	cavo.top_radius = 0.006
+	cavo.bottom_radius = 0.006
+	cavo.height = 1.0
+	cavo.radial_segments = 5
+	cavo.rings = 1
+	var gancio := BoxMesh.new()
+	gancio.size = Vector3(0.06, 0.05, 0.05)
+	var ganci := []
 	for z: float in lesene:
-		PezziVasca.box(self, Vector3(0.06, 0.05, 0.05), Vector3(x - 0.028, 4.3, z), _ferro, "GancioFesta")
+		ganci.append(Transform3D(Basis(), Vector3(x - 0.028, 4.3, z)))
+	for g: Array in [[cavo, tratti, "CavoFesta"], [gancio, ganci, "GanciFesta"]]:
+		var mc := MultiMesh.new()
+		mc.transform_format = MultiMesh.TRANSFORM_3D
+		mc.mesh = g[0]
+		mc.instance_count = (g[1] as Array).size()
+		for i in mc.instance_count:
+			mc.set_instance_transform(i, g[1][i])
+		var mv := MultiMeshInstance3D.new()
+		mv.name = g[2]
+		mv.multimesh = mc
+		mv.material_override = _ferro
+		mv.set_meta(&"trasformazioni", g[1])
+		mv.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		add_child(mv)
 	var sm := SphereMesh.new()
 	sm.radius = 0.034
 	sm.height = 0.085
@@ -254,6 +281,12 @@ func _pareti() -> void:
 	for z: float in [14.7, 16.3]:
 		var l := PezziVasca.cylinder(self, 0.156, 0.04, Vector3(StrutturaShow.EST - 0.158, 0.156, z), _ferro, "Cinghia")
 		l.rotation_degrees.x = 90
+
+
+func _retropalco() -> void:
+	var r := ParetePalco.new()
+	r.name = "ParetePalco"
+	add_child(r)
 
 
 ## Il sipario della porta in cima alla tribuna: aperto finché si sta lì, tirato appena si scende (di là il teatro non c'è più).

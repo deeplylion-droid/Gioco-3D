@@ -363,8 +363,10 @@ func _barriere() -> void:
 	# la nicchia di A oltre il grigliato, e la banchina ovest
 	Graybox.box_shape(c, Vector3(6.4, 5.0, 0.2), Vector3(-12.6, 2.5, 13.1))
 	Graybox.box_shape(c, Vector3(0.2, 5.0, 4.4), Vector3(-9.6, 2.5, 11.0))
-	Graybox.box_shape(c, Vector3(0.2, 5.0, 22.0), Vector3(-9.3, 2.5, -2.0))
-	Graybox.box_shape(c, Vector3(0.2, 5.0, 26.0), Vector3(9.3, 2.5, -0.2))
+	Graybox.box_shape(c, Vector3(0.4, 5.0, 22.0), Vector3(-9.2, 2.5, -2.0))
+	Graybox.box_shape(c, Vector3(0.4, 5.0, 26.5), Vector3(9.2, 2.5, 0.05))
+	# (e il suo capo sul bordo: di là ci sono le quinte accatastate)
+	Graybox.box_shape(c, Vector3(1.4, 5.0, 0.2), Vector3(9.9, 2.5, 13.2))
 	# il grigliato sopra il canale: ci si cammina (il disegno lo fa ArredoShow)
 	Graybox.box_shape(struttura.corpo_di("grata"), Vector3(10.8, 0.06, 3.5), Vector3(-10.0, -0.03, 14.85))
 

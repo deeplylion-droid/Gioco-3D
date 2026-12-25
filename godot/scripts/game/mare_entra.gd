@@ -31,6 +31,8 @@ const PERIODO := 10.5
 const SALE := 0.60
 const SALE_IN := 14.0
 const CRESTA_V := 6.5
+## Dove cade il getto: il centro (di lato), quanto è larga la macchia di schiuma di lato e quanto lungo la strada (mezze misure).
+const CADE := Vector3(-3.7, 2.9, 3.0)
 
 var sala: SalaSottomarino
 ## &"dondola", &"colpo", &"stella", &"entra", &"fatto".
@@ -39,6 +41,7 @@ var _fi := 0.0
 var _ang := 0.0
 var _schiuma: ShaderMaterial
 var _schiuma_canale: Node3D
+var _schiuma_banchina: Node3D
 var _t := 0.0
 var _ancora: Node3D
 var _pannello: MeshInstance3D
@@ -148,7 +151,7 @@ func _fai_tenda() -> void:
 		for i in nx:
 			for j in ny:
 				for q in [[i, j], [i + 1, j], [i + 1, j + 1], [i, j], [i + 1, j + 1], [i, j + 1]]:
-					st.set_uv(Vector2(float(q[0]) / nx, clampf(float(q[1]) / ny + 0.03 * strato * (1.0 if q[1] > 0 and q[1] < ny else 0.0), 0.0, 1.0)))
+					st.set_uv(Vector2(float(q[0]) / nx, clampf(float(q[1]) / ny + 0.03 * strato * (1.0 if q[1] > 0 and q[1] < ny else 0.0), 0.0, 1.0) + 2.0 * strato))
 					st.set_normal(Vector3.UP)
 					st.add_vertex((p.call(q[0], q[1]) as Vector3) - Vector3.UP * (0.85 * strato * (0.35 + 0.65 * float(q[0]) / nx)))
 	_tenda = MeshInstance3D.new()
@@ -161,52 +164,63 @@ func _fai_tenda() -> void:
 	_tenda.set_meta(&"voluto", "il mare che entra dal vetro rotto")
 	_tenda.visible = false
 	add_child(_tenda)
-	# la schiuma dove cade: sul pelo del canale e sulla banchina di fronte
+	m.set_shader_parameter(&"piano", sala.to_global(Vector3(0, sala.piano, 0)).y)
+	m.set_shader_parameter(&"pelo", m.get_shader_parameter(&"piano"))
+	# la schiuma dove cade: una macchia sola a cavallo del bordo, un pezzo sul pelo del canale e uno sulla banchina
 	_schiuma = ShaderMaterial.new()
 	_schiuma.shader = load(MareFuori.DIR + "schiuma_mare.gdshader")
-	for q in [[-0.9, 3.4, sala.acqua + 0.05, true], [-3.9, 2.5, sala.piano + 0.03, false]]:
+	for q in [[-sala.canale, -sala.canale + CADE.y, sala.acqua + 0.05, true], [-sala.muro + 0.02, -sala.canale, sala.piano + 0.03, false]]:
 		var mi := MeshInstance3D.new()
 		mi.name = "Schiuma"
-		var pm2 := PlaneMesh.new()
-		pm2.size = Vector2(q[1], 4.6)
-		mi.mesh = pm2
+		var sm := MareFuori._nuova()
+		for x in [[q[0], -1], [q[1], -1], [q[1], 1], [q[0], -1], [q[1], 1], [q[0], 1]]:
+			sm.set_uv(Vector2((float(x[0]) - CADE.x) / CADE.y, x[1]))
+			sm.set_normal(Vector3.UP)
+			sm.add_vertex(sala._al(sala.punto(_mezzo()) + sala.direzione(_mezzo()) * CADE.z * float(x[1]), sala.destra(_mezzo()), Vector2(x[0], q[2])))
+		mi.mesh = sm.commit()
 		mi.material_override = _schiuma
 		mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		mi.set_meta(&"voluto", "la schiuma del mare che entra")
 		_tenda.add_child(mi)
-		mi.global_transform = sala.global_transform * Transform3D(Basis(sala.destra(_mezzo()), Vector3.UP, -sala.direzione(_mezzo())), sala._al(sala.punto(_mezzo()), sala.destra(_mezzo()), Vector2(q[0], q[2])))
 		if q[3]:
 			_schiuma_canale = mi
-	# gli spruzzi: dove cade e dove entra
-	for q in [[1.0, 90, 1.5, 2.6], [0.06, 30, 0.7, 2.0]]:
+		else:
+			_schiuma_banchina = mi
+	# gli spruzzi: il velo dove cade, le gocce che saltano via, il fiato dove entra
+	var cade := sala._al(sala.punto(_mezzo()), sala.destra(_mezzo()), Vector2(CADE.x, sala.piano + 0.12))
+	for q in [[cade, 130, Vector3(1.6, 0.12, 2.0), 1.0, 2.8, 1.05, -5.0, 1.0],
+			[cade, 130, Vector3(1.3, 0.05, 1.7), 1.8, 4.2, 0.07, -9.8, 0.9],
+			[p.call(int(0.06 * nx), ny / 2), 30, Vector3(0.5, 0.15, 0.7), 1.0, 3.2, 0.7, -6.0, 1.1]]:
 		var g := GPUParticles3D.new()
 		g.name = "Spruzzi"
 		g.amount = q[1]
-		g.lifetime = 1.1
+		g.lifetime = q[7]
 		g.randomness = 0.6
 		g.visibility_aabb = AABB(Vector3.ONE * -6.0, Vector3.ONE * 12.0)
 		var pm := ParticleProcessMaterial.new()
 		pm.emission_shape = ParticleProcessMaterial.EMISSION_SHAPE_BOX
-		pm.emission_box_extents = Vector3(0.5, 0.15, q[2])
+		pm.emission_box_extents = q[2]
 		var via := -sala.destra(_mezzo())
-		pm.direction = via + Vector3.UP * 1.1
-		pm.spread = 38.0
-		pm.initial_velocity_min = 1.0
-		pm.initial_velocity_max = float(q[3]) * 1.6
-		pm.gravity = Vector3(0, -6.0, 0)
+		pm.direction = via * 0.6 + Vector3.UP * 1.2
+		pm.spread = 42.0
+		pm.initial_velocity_min = q[3]
+		pm.initial_velocity_max = q[4]
+		pm.gravity = Vector3(0, q[6], 0)
+		pm.angle_min = -180.0
+		pm.angle_max = 180.0
 		pm.scale_min = 0.5
-		pm.scale_max = 1.6
+		pm.scale_max = 1.5
 		pm.scale_curve = _curva([[0.0, 0.35], [1.0, 1.0]])
 		pm.alpha_curve = _curva([[0.0, 0.0], [0.12, 1.0], [1.0, 0.0]])
 		g.process_material = pm
 		var qm := QuadMesh.new()
-		qm.size = Vector2.ONE * 0.9
+		qm.size = Vector2.ONE * float(q[5])
 		qm.material = _mat_spruzzo()
 		g.draw_pass_1 = qm
 		g.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		g.set_meta(&"voluto", "gli spruzzi del mare che entra")
 		_tenda.add_child(g)
-		g.global_position = sala.to_global(p.call(int(float(q[0]) * nx), ny / 2))
+		g.global_position = sala.to_global(q[0])
 
 
 static func _curva(punti: Array) -> CurveTexture:
@@ -219,6 +233,27 @@ static func _curva(punti: Array) -> CurveTexture:
 	return t
 
 
+static var _tex_sbuffo: ImageTexture
+
+
+## Uno sbuffo d'acqua: grumi e gocce, non un disco sfumato.
+static func _sbuffo() -> ImageTexture:
+	if _tex_sbuffo == null:
+		var n := FastNoiseLite.new()
+		n.seed = 11
+		n.frequency = 0.11
+		n.fractal_octaves = 4
+		var im := Image.create_empty(64, 64, true, Image.FORMAT_RGBA8)
+		for y in 64:
+			for x in 64:
+				var r := Vector2(x - 31.5, y - 31.5).length() / 32.0
+				var a := smoothstep(0.05, 0.95, 0.42 + 0.9 * n.get_noise_2d(x, y) + 0.5 * (0.5 - r)) * smoothstep(1.0, 0.15, r)
+				im.set_pixel(x, y, Color(1, 1, 1, a))
+		im.generate_mipmaps()
+		_tex_sbuffo = ImageTexture.create_from_image(im)
+	return _tex_sbuffo
+
+
 static func _mat_spruzzo() -> StandardMaterial3D:
 	var m := StandardMaterial3D.new()
 	m.resource_name = "spruzzo_mare"
@@ -226,18 +261,11 @@ static func _mat_spruzzo() -> StandardMaterial3D:
 	m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 	m.billboard_mode = BaseMaterial3D.BILLBOARD_PARTICLES
 	m.vertex_color_use_as_albedo = true
-	m.albedo_color = Color(0.42, 0.50, 0.52, 0.34)
-	var g := Gradient.new()
-	g.colors = PackedColorArray([Color(1, 1, 1, 1), Color(1, 1, 1, 0.45), Color(1, 1, 1, 0)])
-	g.offsets = PackedFloat32Array([0.0, 0.4, 1.0])
-	var gt := GradientTexture2D.new()
-	gt.gradient = g
-	gt.width = 64
-	gt.height = 64
-	gt.fill = GradientTexture2D.FILL_RADIAL
-	gt.fill_from = Vector2(0.5, 0.5)
-	gt.fill_to = Vector2(1.0, 0.5)
-	m.albedo_texture = gt
+	m.albedo_color = Color(0.42, 0.50, 0.52, 0.42)
+	# (dove tocca muro e banchina sfuma: niente dischi tagliati)
+	m.proximity_fade_enabled = true
+	m.proximity_fade_distance = 0.35
+	m.albedo_texture = _sbuffo()
 	return m
 
 
@@ -398,7 +426,10 @@ func _entra(delta: float) -> void:
 	var k := clampf(_t / SALE_IN, 0.0, 1.0)
 	_marea.position.y = SALE * k
 	_schiuma.set_shader_parameter(&"quanto", smoothstep(0.25, 0.8, _t))
-	_schiuma_canale.position.y = sala.acqua + 0.05 + SALE * k
+	_schiuma_canale.position.y = SALE * k
+	# (quando l'acqua passa la banchina, la macchia è tutta sul pelo; il getto muore dove c'è acqua o pavimento)
+	_schiuma_banchina.position.y = maxf(sala.acqua + 0.02 + SALE * k - sala.piano, 0.0)
+	(_tenda.material_override as ShaderMaterial).set_shader_parameter(&"pelo", sala.to_global(Vector3(0, maxf(sala.piano, sala.acqua + SALE * k), 0)).y)
 	var acc := smoothstep(0.05, 1.0, k)
 	var m := _marea.material_override as ShaderMaterial
 	m.set_shader_parameter(&"cresta", _cresta)

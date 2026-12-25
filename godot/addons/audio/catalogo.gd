@@ -447,6 +447,7 @@ const SUONI := {
 	&"tenda_asta": ["res://audio/effetti/tenda_asta_01.ogg", "res://audio/effetti/tenda_asta_02.ogg", "res://audio/effetti/tenda_asta_03.ogg"],
 	&"tenda_gomma": ["res://audio/torre/tenda_gomma_01.ogg", "res://audio/torre/tenda_gomma_02.ogg", "res://audio/torre/tenda_gomma_03.ogg"],
 	&"tenda_scorre": ["res://audio/interni/tenda_scorre.ogg"],
+	&"televisore_spegne": ["res://audio/apertura/televisore_spegne.ogg"],
 	&"testa_canticchia": ["res://audio/giocatore/testa_canticchia.ogg"],
 	&"testa_nuca": ["res://audio/giocatore/testa_nuca_01.ogg", "res://audio/giocatore/testa_nuca_02.ogg"],
 	&"testa_settima": ["res://audio/giocatore/testa_settima.ogg"],
