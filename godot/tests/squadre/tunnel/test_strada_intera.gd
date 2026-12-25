@@ -21,6 +21,26 @@ func _ready() -> void:
 	_run.call_deferred()
 
 
+func _stazione(sala: SalaSottomarino, pl: Player) -> float:
+	var via := StazioneTunnel.strada()
+	var t := 0.0
+	var i := 0
+	pl.global_position = via[0]
+	while i < via.size() and t < 200.0:
+		var d := get_process_delta_time()
+		t += d
+		var st := sala.stazione
+		if i == 5 and st.fase != &"guarda" and st.fase != &"cancella":
+			st.accendi()                 # (davanti al quadro: si resta qui finché la porta non si apre)
+		else:
+			pl.global_position = pl.global_position.move_toward(via[i], (1.2 if i < 2 else 2.6) * d)
+			if pl.global_position.distance_to(via[i]) < 0.05:
+				i += 1
+		await get_tree().process_frame
+	print("  la stazione: %.0f s" % t)
+	return t
+
+
 func _run() -> void:
 	Game.pause_on_focus_loss = false
 	GameState.save_to_disk = false
@@ -51,7 +71,13 @@ func _run() -> void:
 	while s < sala.lunghezza() - 1.0 and t < 400.0:
 		var d := get_process_delta_time()
 		t += d
-		var galleria := (s > 204.0 and s < 218.0) or (s > 424.0 and s < 438.0)
+		if s > 204.0 and s < 218.0 and sala.stazione and sala.stazione.fase != &"finita":
+			# la stazione: portato per la sua strada, gira l'interruttore, aspetta la porta, esce
+			t += await _stazione(sala, pl)
+			check(sala.stazione.fase == &"aspetta" or sala.stazione.fase == &"cancella", "la stazione si passa (%s)" % sala.stazione.fase)
+			s = 218.6
+			continue
+		var galleria := s > 424.0 and s < 438.0
 		s += (1.2 if galleria else 4.0) * d
 		pl.global_position = sala._al(sala.punto(s), sala.destra(s), Vector2(-7.4 if galleria else -5.0, sala.piano + 0.02))
 		preso = preso or sala.lei_stato == SalaSottomarino.Lei.PRESA

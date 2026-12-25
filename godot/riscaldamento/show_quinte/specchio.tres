@@ -1,0 +1,11 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://scripts/show_quinte/specchio.gdshader" id="1_q4auf"]
+
+[resource]
+resource_name = "campione"
+render_priority = 0
+shader = ExtResource("1_q4auf")
+shader_parameter/misura = null
+shader_parameter/fiato_p = null
+shader_parameter/fiato = null

@@ -54,7 +54,8 @@ func _run() -> void:
 		var hv := spazio.intersect_ray(PhysicsRayQueryParameters3D.create(Vector3(p.x, sala.acqua + 1.0, p.z), Vector3(p.x, sala.acqua + 30.0, p.z)))
 		# (davanti al portello, contro il muro di fondo, c'è la soglia d'acciaio: lì la volta non si vede da sotto)
 		if s < lung - SalaSottomarino.SOGLIA_PROFONDA - 0.2 and (hv.is_empty() or (hv.position as Vector3).y - sala.acqua < 6.5):
-			volta_bassa.append(snappedf(s, 0.1))
+			if not _paratia(sala, s):
+				volta_bassa.append(snappedf(s, 0.1))
 		s += 1.0
 	_controlla(senza_banchina.is_empty(), "banchine col pavimento a quota piano su tutta la strada", senza_banchina)
 	_controlla(senza_fondo.is_empty(), "canale col fondo su tutta la strada", senza_fondo)
@@ -83,7 +84,8 @@ func _run() -> void:
 		pq.transform = Transform3D(Basis.looking_at(sala.direzione(s), Vector3.UP),
 				Vector3(p.x, (float(lei["quota_bassa"]) + float(lei["quota_alta"])) * 0.5, p.z))
 		if not spazio.intersect_shape(pq, 1).is_empty():
-			occupato.append(snappedf(s, 0.1))
+			if not _paratia(sala, s):
+				occupato.append(snappedf(s, 0.1))
 		s += 1.0
 	_controlla(occupato.is_empty(), "lo spazio di lei è libero su tutta la strada", occupato)
 
@@ -170,3 +172,8 @@ func _controlla(cond: bool, cosa: String, dove: Array) -> void:
 	else:
 		falliti += 1
 		print("  FALLITO " + cosa + ": " + str(dove.slice(0, 12)) + (" ..." if dove.size() > 12 else ""))
+
+
+## La paratia della stazione è calata nel canale apposta: lì lei non passa, fa il giro da fuori (StazioneTunnel).
+func _paratia(sala: SalaSottomarino, s: float) -> bool:
+	return sala.stazione != null and absf(s - StazioneTunnel.PARATIA_S) < 2.0

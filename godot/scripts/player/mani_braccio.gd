@@ -9,6 +9,8 @@ extends Node3D
 const L_BRACCIO := 0.28
 const L_AVAMBRACCIO := 0.255
 const PORTATA := 0.522
+## Di quanto il busto si può sporgere (m) senza che la spalla entri nella vista.
+const SPORGE_SEMPRE := 0.06
 const DITA: Array[StringName] = [&"pollice", &"indice", &"medio", &"anulare", &"mignolo"]
 ## Le dita non si muovono insieme: ognuna parte un po' dopo e con la sua molla.
 const RITARDO := [0.030, 0.0, 0.012, 0.026, 0.040]
@@ -28,11 +30,15 @@ var dita_meta := PackedFloat32Array()
 var svelte := 1.0
 ## Tremito delle dita (0-1) e quanto sono immerse o fredde.
 var tremito := 0.0
+## Gradi in più (o in meno) per dito: la presa che si stringe o cede (PauraMani).
+var stringe := PackedFloat32Array([0.0, 0.0, 0.0, 0.0, 0.0])
 ## 0-1: l'indice tira il grilletto.
 var grilletto := 0.0
 ## Il gomito e la spalla veri dell'ultimo fotogramma (per le prove).
 var gomito := Vector3.ZERO
 var spalla_vera := Vector3.ZERO
+## Vero se il bersaglio è troppo lontano e la mano si è fermata prima.
+var corto := false
 
 var _vel := PackedFloat32Array()
 var _cambio := PackedFloat32Array()
@@ -121,15 +127,35 @@ func passo(dt: float) -> void:
 	_risolvi()
 
 
+## La bocca della manica (8 cm attorno alla spalla) entrerebbe nella vista, col campo più largo delle opzioni.
+func _si_vede(q: Vector3) -> bool:
+	return q.z < -0.02 and absf(q.y) < 0.78 * -q.z + 0.08 and absf(q.x) < 1.38 * -q.z + 0.08
+
+
 func _risolvi() -> void:
 	if skel == null:
 		return
 	var b := polso.origin
+	corto = false
 	# la spalla non si vede mai: se il bersaglio è lontano il busto si sporge
 	var s := spalla
 	var v := b - s
 	if v.length() > PORTATA:
 		s = b - v.normalized() * PORTATA
+		# oltre si vedrebbe la manica aperta: la mano resta indietro finché il corpo non ci arriva
+		var quanto := s.distance_to(spalla)
+		if quanto > SPORGE_SEMPRE and _si_vede(s):
+			corto = true
+			var dir_ := v.normalized()
+			var ok := SPORGE_SEMPRE
+			for i in 8:
+				var m := (ok + quanto) * 0.5
+				if _si_vede(spalla + dir_ * m):
+					quanto = m
+				else:
+					ok = m
+			s = spalla + dir_ * ok
+			b = s + dir_ * PORTATA
 	elif v.length() < 0.10:
 		s = b - (v.normalized() if v.length() > 0.001 else Vector3.FORWARD) * 0.10
 	spalla_vera = s
@@ -160,11 +186,12 @@ func _risolvi() -> void:
 	var seg := 1.0 if sinistra else -1.0
 	for k in 5:
 		var tr := 0.0
+		var st := stringe[k]
 		if tremito > 0.0:
 			tr = tremito * (sin(_t * TAU * (8.6 + k * 0.35) + k * 1.9) * 1.5 + sin(_t * TAU * 11.3 + k * 2.7) * 0.7)
 		if k == 0:
-			_ruota(&"pollice_1", Vector3(-dita[0] - tr * 0.5, dita[2] * seg, dita[1] * seg))
-			_ruota(&"pollice_2", Vector3(-dita[3], 0.0, 0.0))
+			_ruota(&"pollice_1", Vector3(-dita[0] - tr * 0.5 - st * 0.4, dita[2] * seg, dita[1] * seg))
+			_ruota(&"pollice_2", Vector3(-dita[3] - st * 0.5, 0.0, 0.0))
 			_ruota(&"pollice_3", Vector3(-dita[4], 0.0, 0.0))
 		else:
 			var i := 5 + (k - 1) * 4
@@ -174,8 +201,8 @@ func _risolvi() -> void:
 				_ruota(&"indice_2", Vector3(-dita[i + 2] - 17.0 * grilletto, 0.0, 0.0))
 				_ruota(&"indice_3", Vector3(-dita[i + 3] - 9.0 * grilletto, 0.0, 0.0))
 				continue
-			_ruota(StringName(nome + "_1"), Vector3(-dita[i] - tr, 0.0, dita[i + 1] * seg))
-			_ruota(StringName(nome + "_2"), Vector3(-dita[i + 2] - tr * 0.6, 0.0, 0.0))
+			_ruota(StringName(nome + "_1"), Vector3(-dita[i] - tr - st * 0.5, 0.0, dita[i + 1] * seg))
+			_ruota(StringName(nome + "_2"), Vector3(-dita[i + 2] - tr * 0.6 - st, 0.0, 0.0))
 			_ruota(StringName(nome + "_3"), Vector3(-dita[i + 3], 0.0, 0.0))
 
 

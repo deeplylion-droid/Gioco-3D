@@ -35,3 +35,25 @@ passo». 90 s; chi non si sdraia arriva in fondo in 117 s. Scatti: `C_finale.jpg
 - Prima dei tre colpi le gocce sugli occhi si fermano, e al terzo vengono verso di te; dopo il flash resta l'impronta sul nero (`post-camera`).
 - Dieci suoni di sintesi in `audio/finale/`: valgono solo finché il catalogo non ha lo stesso nome.
 - `test_finale_portello.gd`: dal portello vero al titolo, coi muri misurati.
+
+# 0.8.0
+## Tappa 1
+- **I disegni falsi** (`scripts/racconto/falsi/`): otto fogli, uso in `scripts/racconto/LEGGIMI.md`. La cera non si scioglie, la bava sì: bagna un falso e cola; al J3 il foglio
+  di sopra si scolla; al J4 l'acqua non dice niente e la risposta te la dà il bambino col cubo. Chi sbaglia non muore: lei cerca a tentoni, e all'incrocio il foglio è
+  cambiato, solo se non lo si stava guardando. Li rifà l'agnellino, non lei (è già così nel progetto approvato). La scena la fa `fiume`.
+- **Quadro dell'appello** per la stazione. **Sui muri:** a colori sei e due bianchi al fiume e in scala, uno nella torre (`innesti/fiume`, `innesti/torre`).
+- **Foto nera nelle schermate:** `FotoNera.riquadro(alto, retro)`.
+Scatti: `E_disegni_falsi.jpg`.
+
+## Tappa 2: i buchi, riletti nel codice della 0.7.0
+| Buco | Chi non capisce niente | Chi capisce la seconda volta | Chi lo chiude |
+|---|---|---|---|
+| La foto nera si vede al risveglio e poi solo nel finale | se ne dimentica | la firma del gioco non c'è | `interfaccia`: prima dell'album, e un attimo sopra ogni foto raccolta |
+| Le targhette non sono montate | - | manca il primo segno | `interni` |
+| Braccioli in cima alla rastrelliera, che poi spariscono: non ci sono | - | quelli del finale arrivano dal nulla | `interni` |
+| La fotografia sul comodino dei due grandi | niente falsa pista | non c'è la bugia da scoprire | `interni` |
+| Le scarpe in fila | - | il primo posto lasciato da te | `apertura` |
+| Torta di sale e muro delle notti senza posto | il numero alla fine non torna da nessuna parte | il conto non si può fare | `sala`, `tecnici` |
+| A colori sei: mancavano al fiume | i bianchi non dicono niente senza il confronto | era il cuore della regola | fatto |
+| Le due lastre, la riga alta | - | manca chi è cresciuta | `infermeria`, `materiali`, `torre` |
+| La stessa fine alla seconda partita | - | la foto dovrebbe essere un'altra | `racconto` |

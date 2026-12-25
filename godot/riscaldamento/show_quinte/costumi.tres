@@ -1,0 +1,15 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://scripts/show_quinte/costumi.gdshader" id="1_66hhc"]
+
+[resource]
+resource_name = "campione"
+render_priority = 0
+shader = ExtResource("1_66hhc")
+shader_parameter/chi = null
+shader_parameter/prima = null
+shader_parameter/apri = null
+shader_parameter/pende = null
+shader_parameter/scosta = null
+shader_parameter/varco = null
+shader_parameter/lungo = null

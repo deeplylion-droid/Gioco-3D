@@ -35,9 +35,8 @@ func _fine() -> void:
 
 
 func _run() -> void:
-	# (qui si prova il finale del 15 novembre, che resta come ritorno; quello nuovo è in tests/squadre/tunnel/test_finale_partitura.gd
-	# e tests/squadre/racconto/test_finale_culla.gd)
-	SalaSottomarino.finale_050 = true
+	# (il finale vero del gioco: la partitura del tunnel con dentro «Tutti giù per terra». Quello della 0.6.1, che resta come
+	# ritorno, è in test_finale_tunnel.gd)
 	SalaSottomarino.volantino_a_mano = false
 	Game.pause_on_focus_loss = false
 	GameState.save_to_disk = true

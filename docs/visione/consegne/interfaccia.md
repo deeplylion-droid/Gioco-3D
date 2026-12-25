@@ -13,7 +13,7 @@
 
 ## B. La pausa e il pelo
 - `Pausa` (`scripts/ui/menu/pausa.gd`, il nodo `PauseOverlay` di Game). `Game.riprendi()` fa calare l'acqua e poi riparte;
-  `Game.set_paused(false)` resta immediato. L'occhio è il modello vero (`scenes/ui/pausa/registra_occhio.gd`).
+  `Game.set_paused(false)` resta immediato. L'occhio è il modello vero (`tests/registra_occhio.gd`).
   Interruttori: `Pausa.vetro`, `Pausa.tranquilla`. Prima di «Torna al titolo» ed «Esci» c'è la domanda, col fuoco su No.
 - Con la tensione voluta della zona da 7 in su i tempi di lei in pausa si accorciano (×0,7).
 - `ReservoirGauge`: il pelo pende con `Nave.giu`, con gli scossoni e verso `ReservoirGauge.dove_lei()` (l'autoload `Lei` se c'è, se no
@@ -72,12 +72,23 @@
 
 ## Per la 0.8.0: cosa manca
 - **Riepilogo:** le foto devono essere tre (ieri, stanotte dalla torre, una ancora nera); oggi ci sono i due ritratti.
-- **Album:** la foto nera di racconto (`FotoNera`) in cima al mazzo, e «17 su 16» con la foto dal palco.
 - **Camera stagna:** pronta e provata, ma non è in nessuna zona. Tre traguardi (`ninna_nanna`, `palmo`, `in_posa`) aspettano le zone.
 - **Opzioni:** i modi del regista, «buio», ascolto, mono, colpi attenuati, contorni, pulci, riconoscimenti.
-- **Tasti:** coi joypad PlayStation i segni sono ancora quelli Xbox. `skip` (salta la scena) non si cambia.
+- **Tasti:** `skip` (salta la scena) non si cambia.
 - **Non provato:** `test_joypad_giro` sulla sala intera dopo le ultime modifiche, scatti a 1080p e nel preset basso, costo su una scheda
   vera, pacchetto esportato. Le lune sono state guardate in infermeria e al fiume, non nelle altre zone; al fiume finivano anche sulle casse
   a listelli: ora si scartano, ma non è stato riscattato.
 - **Peso:** le immagini e i modelli nuovi stimati sui 3-4 MB nel pacchetto, contro 1 previsto. Da misurare sull'esportazione.
 - I testi nuovi stanno ancora in `lingue/testi.csv`, da spostare in `lingue/interfaccia.csv`.
+
+## H. 0.8.0, primo giro
+- **La foto nera.** Raccogliendo una Polaroid, per 0,6 s c'è lei sopra il mazzo (0,9 se è cresciuta), poi scivola via. Nell'album è a sinistra
+  delle due file, fuori dal conto; quando è cresciuta da quando l'hai guardata sta un po' storta, e guardata torna dritta. Nessuno lo spiega.
+- **Le stampe in più** (`FotoSpeciali`): `await FotoSpeciali.dal_palco(giocatore, camera_transform)` per la foto dal palco (l'album dice «17 su
+  16»), `FotoSpeciali.tieni(&"scivoli", carta)` per la foto ricordo, già chiamata da `FotoRicordo`. **La foto dal palco aspetta la zona dello show.**
+- **Joypad:** `Tasti.marca()` riconosce PlayStation e Nintendo dal nome; le quattro forme le disegna `SegnoJoypad`. Chi usa `Tasti`,
+  `TastoDisegnato` o `StileMenu.tasto` non deve fare niente.
+- **Disegni nuovi:** fischietto, fiocco, tira_carta, passa_mano, maniglia (tasto giù).
+- **Il caricamento di una partita nuova** (`Discesa`, `shaders/ui/discesa.gdshader`): si affonda lungo la nave, e in fondo c'è il video di Jilly
+  dietro un vetro. La profondità è l'avanzamento vero; almeno 6 s più 1,4 davanti a lei, anche col disco veloce. Indietro:
+  `Caricamento.senza_discesa = true` (il video a tutto schermo, com'era). «Continua» resta la foto che si sviluppa.
