@@ -21,17 +21,18 @@ const LONTANO := 5.0
 ## (un riquadro intero fra due costole, a 498 e 501: prima era a 492-498, dove il muro è pieno e il colpo non si vedeva)
 const VETRO := Vector2(498.1, 500.9)
 const BATTE_DA := 506.0
-## Entro qui (s) l'àncora ha battuto comunque: da SERRA_DA in poi l'oscillazione si affretta quanto serve per arrivarci.
-const SERRA_DA := 512.0
-const BATTE_ENTRO := 540.0
+## Dov'è chi scappa quando batte (s): il vetro cede mezzo secondo dopo, e l'acqua fa in tempo a prenderlo prima della scala.
+const COLPO := 508.5
 const PERNO := Vector3(-41.0, 12.0, 0.0)
 const FUNE := 42.6
 ## Quanto l'àncora sporge verso il vetro, dal fusto alla punta della marra (m): è la punta che batte.
 const SPORGE := 2.0
+## Quanto si allontana al massimo dall'altra parte (m): a 4,1 la marra tocca il guscio del terzo ramo.
+const LARGA := 3.5
 const PERIODO := 10.5
 const SALE := 0.60
-## (da quando il vetro si rompe al portello corri otto o nove secondi: sulle banchine arriva dopo cinque)
-const SALE_IN := 8.0
+## (da quando il vetro si rompe al portello corri otto o nove secondi: sulle banchine arriva dopo quattro)
+const SALE_IN := 7.0
 ## Quanto corre la cresta (m/s): chi scappa a 5,8 è già dieci metri avanti quando il vetro si rompe, e lei lo sorpassa attorno a
 ## s 522 (a 6,5 non lo raggiungeva mai: davanti a lui il tunnel restava asciutto).
 const CRESTA_V := 10.5
@@ -53,7 +54,10 @@ const CADE := Vector3(-3.7, 2.9, 3.0)
 var sala: SalaSottomarino
 ## &"dondola", &"colpo", &"stella", &"entra", &"fatto".
 var fase: StringName = &"dondola"
-var _fi := 0.0
+var _fi := 0.0                    # (il dondolo: a che punto è, quant'è ampio in metri, chi lo spinge)
+var _am := 2.0
+var _corrente := Vector2.ZERO
+var _fin_dove := 0.0
 var _ang := 0.0
 var _schiuma: ShaderMaterial
 var _schiuma_canale: Node3D
@@ -63,6 +67,7 @@ var _ancora: Node3D
 var _pannello: MeshInstance3D
 var _stella: MeshInstance3D
 var _tenda: MeshInstance3D
+var _tende: Array[Mesh] = []       # (da vedere dalla banchina sinistra, dalla destra)
 var _marea: MeshInstance3D
 var _luce: OmniLight3D
 var _passi: WaterVolume
@@ -170,16 +175,23 @@ func _fai_tenda() -> void:
 		var u := lerpf(sala.muro, -sala.muro + 0.3, x)
 		var alto := 3.3 - 0.4 * absf(y - 0.5) * 2.0 - 2.9 * x * x
 		return sala._al(sala.punto(s), sala.destra(s), Vector2(u, sala.piano + alto))
-	for strato in 3:
-		for i in nx:
-			for j in ny:
-				for q in [[i, j], [i + 1, j], [i + 1, j + 1], [i, j], [i + 1, j + 1], [i, j + 1]]:
-					st.set_uv(Vector2(float(q[0]) / nx, clampf(float(q[1]) / ny + 0.03 * strato * (1.0 if q[1] > 0 and q[1] < ny else 0.0), 0.0, 1.0) + 2.0 * strato))
-					st.set_normal(Vector3.UP)
-					st.add_vertex((p.call(q[0], q[1]) as Vector3) - Vector3.UP * (0.85 * strato * (0.35 + 0.65 * float(q[0]) / nx)))
+	# due volte, con le file in ordine opposto: è trasparente, e il lontano va disegnato prima del vicino. Con un ordine solo,
+	# dalla banchina destra i triangoli lontani finivano sopra i vicini, a denti ([method _ordina_tenda])
+	for verso in 2:
+		if verso == 1:
+			st = MareFuori._nuova()
+		for strato in 3:
+			for k in nx:
+				var i := k if verso == 0 else nx - 1 - k
+				for j in ny:
+					for q in [[i, j], [i + 1, j], [i + 1, j + 1], [i, j], [i + 1, j + 1], [i, j + 1]]:
+						st.set_uv(Vector2(float(q[0]) / nx, clampf(float(q[1]) / ny + 0.03 * strato * (1.0 if q[1] > 0 and q[1] < ny else 0.0), 0.0, 1.0) + 2.0 * strato))
+						st.set_normal(Vector3.UP)
+						st.add_vertex((p.call(q[0], q[1]) as Vector3) - Vector3.UP * (0.85 * strato * (0.35 + 0.65 * float(q[0]) / nx)))
+		_tende.append(st.commit())
 	_tenda = MeshInstance3D.new()
 	_tenda.name = "Tenda"
-	_tenda.mesh = st.commit()
+	_tenda.mesh = _tende[0]
 	var m := ShaderMaterial.new()
 	m.shader = load(MareFuori.DIR + "tenda_mare.gdshader")
 	m.render_priority = 3
@@ -355,6 +367,10 @@ func _vicino() -> bool:
 func azzera(s: float) -> void:
 	fase = &"dondola"
 	_t = 0.0
+	_corrente = Vector2.ZERO
+	_am = ampiezza()
+	if s < COLPO:        # (ripartendo, l'àncora è già al passo di chi corre)
+		_fi = fposmod(PI * 1.5 - TAU / PERIODO * (COLPO - s) / 5.8, TAU)
 	for n in [_stella, _tenda, _marea]:
 		if n:
 			n.visible = false
@@ -397,32 +413,56 @@ func ampiezza() -> float:
 	return lerpf(2.0, 7.0, smoothstep(393.0, 500.0, sala._s_bersaglio))
 
 
+## Un pendolo pesante: il periodo non cambia mai. Perché batta quando chi scappa arriva a [constant COLPO], la corrente lo spinge
+## un poco per volta (la spinta si somma al dondolo: ne cambia l'ampiezza e il momento, non il passo). Dove non lo puoi vedere, alle
+## tue spalle mentre guardi avanti, spinge forte: così il colpo cade giusto anche dopo una sosta.
 func _dondola(delta: float) -> void:
 	var w := TAU / PERIODO
 	var s := sala._s_bersaglio
+	var v := sala._v_bersaglio
 	var tocca := absf(_punto().x + SPORGE - PERNO.x)
-	if mare_entra and ancora_c_e and s > 470.0 and s < BATTE_DA + 30.0 and sala.attivo:
-		# la fase si corregge di nascosto, del 12% al massimo, perché il colpo cada quando sei passato
-		var manca := maxf(BATTE_DA + 1.5 - s, 0.0) / maxf(sala._v_bersaglio, 2.5)
-		var al_colpo := fposmod(PI * 1.5 - _fi, TAU) / w
-		var giri := roundf((manca - al_colpo) / PERIODO)
-		var errore := manca - (al_colpo + maxf(giri, 0.0) * PERIODO)
-		w *= 1.0 - clampf(errore * 0.12, -0.12, 0.12)
-	if mare_entra and ancora_c_e and s > SERRA_DA and sala.attivo:
-		# (limite duro sulla posizione: soste e ritorni possono rovinare la correzione qui sopra, ma il colpo cade prima del portello)
-		var resta := maxf((BATTE_ENTRO - s) / maxf(sala._v_bersaglio, 2.5), 0.1)
-		w = maxf(w, fposmod(PI * 1.5 - _fi, TAU) / resta)
-	_fi = fposmod(_fi + w * delta, TAU)
-	var x := sin(_fi) * ampiezza()          # negativo: verso il quarto ramo, dove sei tu
-	if s >= BATTE_DA and mare_entra and sala.attivo and s - VETRO.y >= LONTANO:
-		# (adesso può toccare: l'ultima oscillazione arriva fino al vetro)
-		x *= lerpf(1.0, tocca / maxf(ampiezza(), 0.1) * 1.03, smoothstep(0.35, 1.0, -sin(_fi)))
+	var puo := mare_entra and ancora_c_e and sala.attivo
+	var qui := puo and s >= BATTE_DA and s - VETRO.y >= LONTANO
+	var z := Vector2.from_angle(_fi + w * delta) * _am
+	var vuole := Vector2.ZERO
+	if puo and (v > 1.5 or qui):
+		# (il fusto tocca un attimo prima del fondo dell'oscillazione)
+		var ampio := lerpf(ampiezza(), tocca * 1.05, smoothstep(478.0, 505.0, s))
+		var manca := 0.0 if qui and v < 1.5 else maxf(COLPO - s, 0.0) / v
+		var fi := PI * 1.5 - (acos(1.0 / 1.05) + w * manca if manca > 0.0 else 0.0)
+		var nascosta := s > VETRO.y + 2.0 and _guarda_avanti(s)
+		var errore := Vector2.from_angle(fi) * ampio - z
+		vuole = (errore * (4.0 if nascosta else lerpf(0.6, 0.12, smoothstep(7.0, 16.0, manca)))).limit_length(24.0 if nascosta else 3.2)
+		_corrente = _corrente.lerp(vuole, 1.0 - exp(-delta * (12.0 if nascosta else 2.0)))
 	else:
-		x = maxf(x, -tocca + 1.0)             # si ferma a un metro
+		# (chi si ferma: dondola e basta, della sua ampiezza)
+		_corrente = _corrente.lerp(z.normalized() * (ampiezza() - _am) * 0.3, 1.0 - exp(-delta * 2.0))
+	z += _corrente * delta
+	_am = z.length()
+	_fi = fposmod(z.angle(), TAU)
+	# (finché non può toccare si ferma, morbida, a un metro dal vetro)
+	_fin_dove = move_toward(_fin_dove, tocca * 1.3, 6.0 * delta) if qui or (puo and v > 1.5 and s > BATTE_DA - 2.0) else tocca - 1.0
+	var x := z.y                       # negativo: verso il quarto ramo, dove sei tu
+	var piano_da := _fin_dove - 1.5
+	if x < -piano_da:
+		x = -piano_da - 1.5 * (1.0 - exp((x + piano_da) / 1.5))
+	if not qui:
+		x = maxf(x, -tocca + 0.05)
+	# (dall'altra parte c'è il terzo ramo: la marra ci entrava, adesso rallenta e torna a mezzo metro)
+	if x > LARGA - 1.4:
+		x = LARGA - 1.4 * exp((LARGA - 1.4 - x) / 1.4)
 	_ang = asin(clampf(x / FUNE, -0.5, 0.5))
-	if s >= BATTE_DA and s - VETRO.y >= LONTANO and mare_entra and sala.attivo and x <= -tocca:
+	if qui and x <= -tocca:
 		_colpo_ang = _ang
 		_batti()
+
+
+## Vero se guardi verso il portello (o se non c'è nessuno a guardare).
+func _guarda_avanti(s: float) -> bool:
+	var p := GameState.player
+	if p == null or not is_instance_valid(p) or p.camera == null:
+		return true
+	return (-p.camera.global_basis.z).dot(sala.global_basis * sala.direzione(s)) > 0.35
 
 
 func _batti() -> void:
@@ -475,6 +515,7 @@ func _entra(delta: float) -> void:
 	m.set_shader_parameter(&"cresta", _cresta)
 	m.set_shader_parameter(&"quanto", smoothstep(0.0, 1.2, _t))
 	m.set_shader_parameter(&"sopra", sala.acqua + su - sala.piano)
+	_ordina_tenda()
 	_lei_sotto(delta, m)
 	_filamento(delta, m)
 	_passi_bagnati()
@@ -490,6 +531,16 @@ func _entra(delta: float) -> void:
 ## Quanto è salita da quando il vetro si è rotto (m): in fretta sui gradini, poi piano.
 func _salita() -> float:
 	return SALE * (1.0 - pow(1.0 - clampf(_t / SALE_IN, 0.0, 1.0), 1.3)) if fase == &"entra" else 0.0
+
+
+## Il getto disegnato dal lontano al vicino, dalla parte dove sta la camera (con mezzo metro di gioco: a metà non cambia di continuo).
+func _ordina_tenda() -> void:
+	var c := get_viewport().get_camera_3d()
+	if c == null:
+		return
+	var u := float(sala.proietta_vicino(sala.to_local(c.global_position), _mezzo())[1])
+	if absf(u) > 0.25:
+		_tenda.mesh = _tende[1 if u > 0.0 else 0]
 
 
 ## Lei là sotto: la macchia rosa parte da dov'è lei e si allunga verso di te, ogni metro di più. Un getto la ricaccia con lei;
