@@ -15,6 +15,8 @@ const PARTI := {
 	"acquari": ["Sala", "LuciSala", "Vasche", "Gioco/EnigmaAcquari"],
 	# la sala unita: tutto quello che si vede insieme, con gli innesti delle squadre (serve la memoria di scorta)
 	"unita": ["Sala", "LuciSala", "Vasca", "Vasche", "Piscina", "Gioco/EnigmaAcquari", "Gioco/LeiSbuca"],
+	# la sala coi suoi scivoli in cielo e le palme (CieloSala: nelle altre parti non c'è), senza lei e senza vasche
+	"palme": ["Sala", "LuciSala", "Piscina", "CieloSala", "Mascotte"],
 }
 
 var ps: RefCounted
@@ -169,9 +171,9 @@ func _carica(parte: String) -> void:
 		radice = await ps.carica(get_tree(), pezzi)
 		giocatore = ps.giocatore
 		UnificaMateriali.unifica(radice)
-		if parte in ["sala", "acquari", "unita"]:
+		if parte in ["sala", "acquari", "unita", "palme"]:
 			_nebbia_della_sala()
-		if parte in ["sala", "unita"] and ResourceLoader.exists("res://scripts/zone/innesti.gd"):
+		if parte in ["sala", "unita", "palme"] and ResourceLoader.exists("res://scripts/zone/innesti.gd"):
 			# (la sala li monta da sé, ma qui il suo script non c'è)
 			(load("res://scripts/zone/innesti.gd") as GDScript).call(&"monta", radice, &"sala")
 		if parte == "acquari":
