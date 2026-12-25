@@ -34,11 +34,15 @@ const SHADER_SCIA := preload("res://shaders/creature/scia_squalo.gdshader")
 ## alla chiusa. Per ognuna l'animazione e di quanto è girato rispetto al posto che gli danno (rad).
 const POSE := {&"in_piedi_spalle": [&"fiume_voltato", PI], &"in_piedi_fronte": [&"fiume_in_piedi", 0.0],
 		&"braccia_aperte": [&"fiume_braccia_aperte", 0.0], &"strada_spalle": [&"strada_spalle", 0.0], &"unghie_chiusa": [&"fiume_unghie", 0.0], &"mano": [&"fiume_mano", 0.0]}
-## Le pose che toccano qualcosa (la mano sul bordo, le unghie sulla chiusa) sono spente: negli scatti del 24 dicembre la mano resta
-## sospesa sopra la ciambella e le unghie non si leggono. Vero solo quando il collaudo le vede appoggiate.
-static var pose_a_contatto := false
+## Le unghie in cima alla chiusa sono spente: negli scatti del 25 dicembre le mani restano in aria dietro la paratia e nel buio non si leggono.
+## La mano sulla ciambella invece è accesa (test_squalo_arrivi, 3c: l'artiglio resta sul vinile).
+static var unghie_alla_chiusa := false
 ## Dove cadono gli artigli della sinistra, nello spazio dello squalo (+Z avanti, y sopra il pelo): dal JSON ("mano").
 const ARTIGLI_MANO := Vector3(0.655, 0.376, 1.271)
+## La punta dell'artiglio più basso, nello spazio dell'osso mano.L (misurata sulla pelle: tests/collaudo/sonda_mano_bagnino.gd).
+const ARTIGLIO := Vector3(-0.058, 0.199, -0.002)
+## Dove si posa sulla ciambella: a che distanza dal centro e a che altezza (m, ciambella.glb: il vinile in cima è a 0,33), un filo dentro.
+const PRESA := Vector2(0.46, 0.322)
 const ARTIGLI_CHIUSA := Vector3(0.589, 1.708, 0.999)
 ## La mano sul bordo: sale in tanto (s) da tanto sotto (m), e quando lascia scivola giù nello stesso modo.
 const MANO_SALE := 0.35
@@ -290,7 +294,7 @@ func posa(nome: StringName, dove := Transform3D.IDENTITY) -> bool:
 			return true      # (se ne va da solo: vedi _process)
 		_fine_posa()
 		return true
-	if not pose_a_contatto and nome in [&"mano", &"unghie_chiusa"]:
+	if nome == &"unghie_chiusa" and not unghie_alla_chiusa:
 		_fine_posa()
 		return false
 	if not POSE.has(nome) or _anim == null or not _anim.has_animation(POSE[nome][0]):
@@ -335,12 +339,28 @@ func _metti_in_posa(delta: float) -> void:
 	var t := _posa_dove
 	if _posa_segue:
 		t.origin += guida.call(&"ciambella") as Vector3
+		if _posa == &"mano":
+			t.origin = _aggancia(t)
 		t.origin.y -= MANO_SOTTO * (1.0 - smoothstep(0.0, 1.0, _posa_t / MANO_SALE))
 	if _posa_via >= 0.0:
 		t.origin.y -= (MANO_SOTTO if _posa_segue else 2.4) * smoothstep(0.0, 1.0, _posa_via / durata)
 	squalo.global_transform = t
 	squalo.visible = true
 	_scia.visible = false
+
+
+## L'origine perché l'artiglio stia sul vinile della ciambella vera, che pende e sale con l'acqua: si sposta il corpo, la mano resta lì.
+func _aggancia(t: Transform3D) -> Vector3:
+	var fl := guida.get(&"fiume") as Node
+	var anello := fl.get(&"_ciambella") as Node3D if fl else null
+	var osso := _scheletro.find_bone("mano.L")
+	if anello == null or osso < 0:
+		return t.origin
+	var su := anello.global_basis.y.normalized()
+	var fuori := -t.basis.z.slide(su).normalized()
+	var presa := anello.global_position + fuori * PRESA.x + su * PRESA.y
+	var punta := squalo.global_transform.affine_inverse() * (_scheletro.global_transform * _scheletro.get_bone_global_pose(osso) * ARTIGLIO)
+	return presa - t.basis * punta
 
 
 func _fine_posa() -> void:

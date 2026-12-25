@@ -13,15 +13,17 @@ func _ready() -> void:
 		if not f.ends_with(".tres"):
 			continue
 		var m: MemoriaZona = load("res://addons/superfici/memorie/" + f)
-		var zona := f.get_basename().get_slice("_", 0)
-		var file := ProjectSettings.globalize_path("res://").path_join("../assets_src/superfici/memoria/%s_cause.json" % zona)
+		var cartella := ProjectSettings.globalize_path("res://").path_join("../assets_src/superfici/memoria/")
+		var file := cartella + f.get_basename() + "_cause.json"        # un volume per zona, o uno per stanza della stessa zona
+		if not FileAccess.file_exists(file):
+			file = cartella + f.get_basename().get_slice("_", 0) + "_cause.json"
 		if not FileAccess.file_exists(file):   # (senza questo il test restava fermo fino al limite di tempo)
 			print("NO  manca %s\nMEMORIA: 1 ERRORI" % file)
 			get_tree().quit(1)
 			return
 		var cause: Array = JSON.parse_string(FileAccess.get_file_as_string(file))
 		var d := m.dimensioni
-		var v := m.misura.x / d.x
+		var v := m.misura / Vector3(d)
 		var dati := m.fette.get_data()
 		var senza := 0
 		var ferro := 0

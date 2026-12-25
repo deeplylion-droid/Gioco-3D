@@ -35,6 +35,14 @@
 "res://assets/ambiente/sala/sala_architettura_metallo_col.jpg",
 "827db8cace8cf14c372a152c48d16e5d"
 ],
+"res://assets/ambiente/inseguimento/inseguimento_mobili_metallo_verniciato_nrm.jpg": [
+"res://assets/ambiente/sala/sala_architettura_metallo_verniciato_nrm.jpg",
+"0004dd270e4a88f7d96db79bcca9ec8b"
+],
+"res://assets/ambiente/inseguimento/inseguimento_mobili_metallo_verniciato_orm.jpg": [
+"res://assets/ambiente/sala/sala_architettura_metallo_verniciato_orm.jpg",
+"925e252e3fa243d7c67f5c0d809f12ca"
+],
 "res://assets/ambiente/inseguimento/inseguimento_prop_cartello_pavimento_bagnato_0.jpg": [
 "res://assets/ambiente/sala/sala_oggetti_cartello_pavimento_bagnato_0.jpg",
 "041cec6f6976cd0115c6d7542d9bfc6e"
@@ -95,9 +103,21 @@
 "res://assets/ambiente/sala/sala_oggetti_salvagente_nave_2.jpg",
 "d2a93c80f64f013cfb12e0ec69d918d5"
 ],
+"res://assets/ambiente/inseguimento/inseguimento_struttura_antiscivolo_nrm.jpg": [
+"res://assets/ambiente/sala/sala_architettura_antiscivolo_nrm.jpg",
+"9ec3c0d56ec5579dc06573ebc5896bed"
+],
 "res://assets/ambiente/inseguimento/inseguimento_struttura_cemento_col.jpg": [
 "res://assets/ambiente/sala/sala_architettura_cemento_col.jpg",
 "cee41539aa12647c7e4c574bb3adaa08"
+],
+"res://assets/ambiente/inseguimento/inseguimento_struttura_cemento_nrm.jpg": [
+"res://assets/ambiente/sala/sala_architettura_cemento_nrm.jpg",
+"e3b29bf1b3496a876ec3eef7f5cc926e"
+],
+"res://assets/ambiente/inseguimento/inseguimento_struttura_cemento_orm.jpg": [
+"res://assets/ambiente/sala/sala_architettura_cemento_orm.jpg",
+"b8322eb81d0961feaa9c6312b62fba83"
 ],
 "res://assets/ambiente/inseguimento/inseguimento_struttura_gioco_blu_col.jpg": [
 "res://assets/ambiente/sala/sala_vasca_centrale_gioco_blu_col.jpg",
@@ -116,16 +136,28 @@
 "827db8cace8cf14c372a152c48d16e5d"
 ],
 "res://assets/ambiente/inseguimento/inseguimento_struttura_metallo_verniciato_nrm.jpg": [
-"res://assets/ambiente/inseguimento/inseguimento_mobili_metallo_verniciato_nrm.jpg",
+"res://assets/ambiente/sala/sala_architettura_metallo_verniciato_nrm.jpg",
 "0004dd270e4a88f7d96db79bcca9ec8b"
 ],
 "res://assets/ambiente/inseguimento/inseguimento_struttura_metallo_verniciato_orm.jpg": [
-"res://assets/ambiente/inseguimento/inseguimento_mobili_metallo_verniciato_orm.jpg",
+"res://assets/ambiente/sala/sala_architettura_metallo_verniciato_orm.jpg",
 "925e252e3fa243d7c67f5c0d809f12ca"
 ],
 "res://assets/ambiente/inseguimento/inseguimento_struttura_pavimento_col.jpg": [
 "res://assets/ambiente/sala/sala_architettura_pavimento_col.jpg",
 "30d4b39d7888ccef576d9d6ce6ff0adc"
+],
+"res://assets/ambiente/inseguimento/inseguimento_struttura_pavimento_orm.jpg": [
+"res://assets/ambiente/sala/sala_architettura_pavimento_orm.jpg",
+"077508ecbfd03208c88555794beeaf44"
+],
+"res://assets/ambiente/inseguimento/inseguimento_struttura_piastrelle_turchesi_nrm.jpg": [
+"res://assets/ambiente/sala/sala_area_bimbi_piastrelle_turchesi_nrm.jpg",
+"426c712fdc7ac6ffce0ce369b4daf61f"
+],
+"res://assets/ambiente/inseguimento/inseguimento_struttura_piastrelle_turchesi_orm.jpg": [
+"res://assets/ambiente/sala/sala_area_bimbi_piastrelle_turchesi_orm.jpg",
+"347b5aae5287f926f9dfd4831b902b27"
 ],
 "res://assets/ambiente/inseguimento/inseguimento_struttura_portone_torre_col.jpg": [
 "res://assets/ambiente/sala/sala_interattivi_portone_torre_col.jpg",
@@ -143,16 +175,32 @@
 "res://assets/ambiente/sala/sala_piscina_vasca_col.jpg",
 "7b54d74b4dd58c4fd01f6b9c0a5eaa2d"
 ],
+"res://assets/ambiente/inseguimento/inseguimento_struttura_vetroresina_nrm.jpg": [
+"res://assets/ambiente/sala/sala_vasca_centrale_vetroresina_nrm.jpg",
+"c5b07b0753daaf2e5d259c700773bc7c"
+],
+"res://assets/ambiente/inseguimento/inseguimento_struttura_vetroresina_orm.jpg": [
+"res://assets/ambiente/sala/sala_vasca_centrale_vetroresina_orm.jpg",
+"5c89bdc5ebab6af5ac235acec61fa72e"
+],
 "res://assets/ambiente/inseguimento/inseguimento_tubi_acciaio_inox_col.jpg": [
 "res://assets/ambiente/sala/sala_architettura_acciaio_inox_col.jpg",
 "b21081236fb495dab8515eb92b31f6e0"
 ],
+"res://assets/ambiente/inseguimento/inseguimento_tubi_acciaio_inox_nrm.jpg": [
+"res://assets/ambiente/sala/sala_architettura_acciaio_inox_nrm.jpg",
+"e19cf51e64e9eb9e872c3e7aaa257e24"
+],
+"res://assets/ambiente/inseguimento/inseguimento_tubi_acciaio_inox_orm.jpg": [
+"res://assets/ambiente/sala/sala_architettura_acciaio_inox_orm.jpg",
+"7ec1880094b41f9c96700a6bb8e25ed6"
+],
 "res://assets/ambiente/inseguimento/inseguimento_tubi_vetroresina_nrm.jpg": [
-"res://assets/ambiente/inseguimento/inseguimento_struttura_vetroresina_nrm.jpg",
+"res://assets/ambiente/sala/sala_vasca_centrale_vetroresina_nrm.jpg",
 "c5b07b0753daaf2e5d259c700773bc7c"
 ],
 "res://assets/ambiente/inseguimento/inseguimento_tubi_vetroresina_orm.jpg": [
-"res://assets/ambiente/inseguimento/inseguimento_struttura_vetroresina_orm.jpg",
+"res://assets/ambiente/sala/sala_vasca_centrale_vetroresina_orm.jpg",
 "5c89bdc5ebab6af5ac235acec61fa72e"
 ],
 "res://assets/ambiente/sala/sala_area_bimbi_antiscivolo_nrm.jpg": [
@@ -1038,13 +1086,5 @@
 "res://assets/models/mascotte/mostro_squalo_A_rig_mostro_squalo_A_normali.jpg": [
 "res://assets/models/mascotte/mostro_squalo_A_mostro_squalo_A_normali.jpg",
 "b2ee5492dfe46d916d43d8fc79c9f85f"
-],
-"res://assets/models/medusa/medusa_medusa_colore_4k.jpg": [
-"res://assets/models/medusa/medusa_colore_4k.jpg",
-"f2bc06eeea01ed6ad8ecb33d5bbe3dcb"
-],
-"res://assets/models/medusa/medusa_normal_4k.jpg": [
-"res://assets/models/medusa/medusa_medusa_normal_4k.jpg",
-"79e74407d56b5c0d6bfb9ba523624d4c"
 ]
 }

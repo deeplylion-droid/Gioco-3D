@@ -11,12 +11,15 @@ const VISTE := {
 	"accucciato": [Vector3(-8.3, 1.0, 5.2), Vector3(-14.5, 0.2, 0.2)],
 	"bordo": [Vector3(-11.4, 1.6, 7.5), Vector3(-12.6, -0.3, 4.6)],
 	"piscina": [Vector3(1.5, 0.7, -8.6), Vector3(-0.6, -1.7, 0.5)],
+	"riva_soglia": [Vector3(0.0, 1.6, 17.0), Vector3(0.0, -1.0, 0.0)],
+	"riva_meta": [Vector3(2.4, 1.6, 7.2), Vector3(-0.3, -1.6, -2.2)],
+	"riva_vicino": [Vector3(1.6, -0.1, -6.4), Vector3(-0.2, -1.6, -2.6)],
 	"pompe": [Vector3(39.6, 1.6, 3.1), Vector3(36.0, -0.2, 0.4)],
 	"soffitto": [Vector3(-8.6, 1.6, 6.8), Vector3(-15.5, 1.6, 0.0)],
 }
 const LEI := Vector3(-12.9, 0.0, 3.2)
-const RAGGIO := 10.0
-const NOMI := {"piscina": &"AcquaPozza", "pompe": &"AcquaVascaRaccolta"}
+var raggio := 10.0
+const NOMI := {"piscina": &"AcquaPozza", "riva_soglia": &"AcquaPozza", "riva_meta": &"AcquaPozza", "riva_vicino": &"AcquaPozza", "pompe": &"AcquaVascaRaccolta"}
 
 var _radice: Node3D
 var _look: LookSala
@@ -39,10 +42,12 @@ func _run() -> void:
 			else PackedStringArray(["prima", "calma", "ce", "arriva", "specchio", "esce"])
 	var preset := a[4] if a.size() > 4 else "alto"
 	DirAccess.make_dir_recursive_absolute(_out)
+	if viste[0].begins_with("riva"):      # la riva si guarda da lontano
+		raggio = 26.0
 	Game.pause_on_focus_loss = false
 	Grafica.salva_su_disco = false
 	Grafica.applica_preset(preset)
-	GameState.imposta_luci(GameState.Luci.PRIMA_DEL_RISVEGLIO if viste[0] == "pompe" else GameState.Luci.BLACKOUT)
+	GameState.imposta_luci(GameState.Luci.PRIMA_DEL_RISVEGLIO if viste[0] == "pompe" or viste[0].begins_with("riva") else GameState.Luci.BLACKOUT)
 	_radice = Node3D.new()
 	get_tree().node_added.connect(_aggiunto)
 	# la vista "pompe" sta da sola nei tecnici: si carica quella scena al posto della sala
@@ -162,6 +167,15 @@ func _misura() -> void:
 
 
 func _stato(q: String) -> void:
+	# pende-1, pende0, pende1: calma, con la nave ferma a quel punto del rollio
+	# (telo-1, telo1: com'era prima, col disco di mosaico ancora fra i trasparenti)
+	if q.begins_with("pende") or q.begins_with("telo"):
+		Nave.imposta_forza(0.6, 0.0)
+		Nave.ferma_a(float(q.trim_prefix("pende").trim_prefix("telo")))
+		var disco := _radice.find_child("sala_piscina_rosa_venti", true, false) as MeshInstance3D
+		if _disco == null:
+			_disco = disco.get_surface_override_material(0)
+		disco.set_surface_override_material(0, null if q.begins_with("telo") else _disco)
 	var dopo := not q.begins_with("prima")
 	if _stile_dopo == null:
 		_stile_dopo = _acqua.style
@@ -169,7 +183,7 @@ func _stato(q: String) -> void:
 	_acqua.bordo_libero = 0.12 if dopo else 0.0
 	LinguaAcqua.attiva = dopo
 	WaterManager.lingua.set_process(false)
-	_luce.visible = not (q in ["calma", "prima", "esce"] or q.begins_with("ricordo"))
+	_luce.visible = not (q in ["calma", "prima", "esce"] or q.begins_with("ricordo") or q.begins_with("pende") or q.begins_with("telo"))
 	if dopo and _luce.visible:
 		WaterManager.lingua.registra_luce(_luce)
 	else:
@@ -232,6 +246,7 @@ func _stato(q: String) -> void:
 		await get_tree().process_frame
 
 
+var _disco: Material
 var _specchio: AcquaDiLei
 var _stile_dopo: WaterStyle
 
@@ -266,8 +281,8 @@ func _accendi(da: Vector3, a: Vector3) -> void:
 		if not _prima.has(g):
 			_prima[g] = g.visible
 		var b := g.global_transform * g.get_aabb()
-		g.visible = bool(_prima[g]) and (da.clamp(b.position, b.end).distance_to(da) < RAGGIO
-				or a.clamp(b.position, b.end).distance_to(a) < RAGGIO)
+		g.visible = bool(_prima[g]) and (da.clamp(b.position, b.end).distance_to(da) < raggio
+				or a.clamp(b.position, b.end).distance_to(a) < raggio)
 		if g.visible:
 			_accese[g] = true
 	# il pelo delle acque è un figlio interno: si riaccende da sé

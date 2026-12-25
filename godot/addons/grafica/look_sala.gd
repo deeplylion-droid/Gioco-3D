@@ -615,7 +615,7 @@ func cuoci_gi() -> void:
 	var spente := LookInterni.spegni_emissioni(_sala)
 	gi.bake(_sala)
 	DirAccess.make_dir_recursive_absolute(dati_gi.get_base_dir())
-	print("GI sala -> ", dati_gi, " ", ResourceSaver.save(gi.data, dati_gi))
+	print("GI sala -> ", dati_gi, " ", ResourceSaver.save(gi.data, dati_gi, ResourceSaver.FLAG_COMPRESS))
 	LookInterni.ripristina_emissioni(spente)
 
 

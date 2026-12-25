@@ -58,8 +58,11 @@ corrente non si ferma più. Se la scena si inceppa, `FiumeLento` riparte da solo
   quattro anelli sbagliati torna indietro. Il rientro di ogni anello è chiuso da un fondale finché non si è passati dall'incrocio, poi il
   fondale sale: mai un vicolo cieco. Fogli, bambino e mano dalle buche: racconto, `innesti/fiume/31_racconto_falsi.tscn`.
   Prove: `test_labirinto_cieli`; `test_strada` ci passa. Scatti: `labirinto_cieli.jpg`, `labirinto_incroci.jpg`.
-- **Mancano al labirinto**: il corridoio finale (lei a pancia in su sotto gli stivali), i suoni suoi, il retro delle quinte in legno, l'ombra e il riflesso
-  bugiardi, una quinta che da J1 nasconda i fogli di J2, una prova coi tempi di un giocatore vero.
+- **Il corridoio finale** (`lei_sotto_i_piedi.gd`, nodo `CorridoioFinale`): lei nuota a pancia in su sotto la griglia, al tuo passo, l'occhio che ti
+  segue; quando la nave pende l'onda la porta più su. Non prende, e in fondo va giù. `labirinto_corridoio.jpg`.
+- Al primo incrocio l'ora NON torna indietro (`INDIETRO[0]`): lì il giocatore deve cascarci, il dubbio viene al secondo.
+- **Mancano al labirinto**: i suoni suoi, il retro delle quinte in legno, l'ombra e il riflesso bugiardi, una quinta che da J1 nasconda i fogli di J2,
+  una prova coi tempi di un giocatore vero.
 - **Transenne cadute**: cadono sempre verso fuori, così nessun sorteggio può chiudere la fila.
 - **Raccordo con le rapide**: si sbocca al pianerottolo T del raccordo, poi C2 a piedi fino alla porta di servizio.
 

@@ -39,11 +39,14 @@ var gommoni: Array = [null]
 var casse := {}
 var grata: GrataShow
 var campane: CampaneShow
-var galleggio: GalleggioShow
+## Le due scalette (Nuoto): quella del bordo si spegne quando gira l'argano.
+var _scaletta_bordo: Marker3D
 var luci: LuciShow
 var regia: RegiaShow
 var arredo: ArredoShow
 var pubblico: PubblicoCartone
+## I quattro del coro, seduti in mezzo ai cartoni: dondolano a tempo con la sigla.
+var veri: PubblicoVero
 var morte: MorteShow
 var acque := {}
 var argano: ArganoShow
@@ -140,12 +143,7 @@ func _costruisci() -> void:
 	tent.name = "Tentacoli"
 	tent.zona = self
 	add_child(tent)
-	await _pausa()
-	galleggio = GalleggioShow.new()
-	galleggio.name = "Galleggio"
-	galleggio.zona = self
-	galleggio.gommoni = gommoni
-	add_child(galleggio)
+	_scalette()
 	await _pausa()
 	luci = LuciShow.new()
 	luci.name = "jilly_luci"        # (escluso dal 40% delle luci bianche: luci_bianche.gd)
@@ -163,6 +161,13 @@ func _costruisci() -> void:
 	pubblico = PubblicoCartone.new()
 	pubblico.name = "Pubblico"
 	add_child(pubblico)
+	await _pausa()
+	veri = PubblicoVero.new()
+	veri.name = "QuattroVeri"
+	add_child(veri)
+	veri.metti(pubblico.posti_veri.map(func(q: Vector3): return Transform3D(Basis(Vector3.UP, PI), q)))
+	veri.musica(false)
+	Presenze.crea(self, &"cubo", &"manovella", Transform3D(Basis(Vector3.UP, PI), arredo.posto_cubo))
 	await _pausa()
 	_fai_posto()
 	_zona_luce()
@@ -195,9 +200,12 @@ func _zona_luce() -> void:
 	s.classe = SchedaLuce.Classe.B
 	s.alto = Color(0.15, 0.21, 0.36)
 	s.basso = Color(0.06, 0.04, 0.09)
-	s.energia = 0.9
-	s.esposizione = 1.35
+	s.energia = 0.8
+	s.esposizione = 1.3
+	s.contrasto = 1.15
+	s.senza_nebbia = 3.2
 	s.nebbia = 0.010
+	s.grado = &"show"
 	s.fuoco = 30.0
 	s.fuoco_sfuma = 20.0
 	var z := ZonaLuce.nuova(&"show_vasca", AABB(Vector3(-16.5, -7.0, -22.0), Vector3(29.0, 19.0, 49.0)), 1)
@@ -258,6 +266,29 @@ static func stile(quale: String) -> WaterStyle:
 		s.wave_strength_a = 0.01
 		s.wave_strength_b = 0.01
 	return s
+
+
+## Si nuota nella vasca (scripts/player/nuoto.gd). Muri, bordo, isola e palco non sono un appiglio, se no l'enigma si salta a
+## nuoto: si sale dai gommoni all'ormeggio e dalle due scalette.
+const NON_CI_SI_SALE := &"non_ci_si_aggrappa"
+
+
+func _scalette() -> void:
+	var volumi: Array[WaterVolume] = []
+	for n in get_children():
+		if n is WaterVolume:
+			n.nuotabile = true
+			volumi.append(n)
+	for n in struttura.get_children():
+		if n is CollisionObject3D:
+			n.add_to_group(NON_CI_SI_SALE)
+	for q: Array in [["ScalettaIsola", Vector3(ReteShow.SCALETTA_ISOLA.x, 0.12, -1.25)], ["ScalettaBordo", Vector3(ReteShow.SCALETTA_BORDO.x, 0.05, 13.75)]]:
+		var m := Marker3D.new()
+		m.name = q[0]
+		m.position = q[1]
+		add_child(m)
+		(get_node(^"VolumeVasca") as WaterVolume).scalette.append(m)
+		_scaletta_bordo = m
 
 
 func _gommoni() -> void:
@@ -384,7 +415,7 @@ func vai_alla_tappa(t: StringName) -> void:
 	argano.imposta(rete.argano_girato)
 	_apri_sipario(rete.sipario_aperto)
 	apri_botola(not attiva, true)
-	galleggio.bordo_aperto = not rete.argano_girato
+	_scaletta_bordo.visible = not rete.argano_girato
 	luci.riparti(t)
 	for k in casse:
 		casse[k].viva = rete.casse_vive[k]
@@ -508,12 +539,19 @@ func _physics_process(delta: float) -> void:
 			continue
 		g.dove = rete.posto_canotto(i)
 		g.ormeggiato = rete.pronto(i)
+		# (da quello che culla lei non si sale)
+		if g.ormeggiato == g.corpo.is_in_group(NON_CI_SI_SALE):
+			if g.ormeggiato:
+				g.corpo.remove_from_group(NON_CI_SI_SALE)
+			else:
+				g.corpo.add_to_group(NON_CI_SI_SALE)
 		g.pende = 0.05 * sin(Time.get_ticks_msec() * 0.0016 + i) if rete.canotti[i] == ReteShow.Canotto.CULLA else 0.0
 		g.pende_verso = Vector3.RIGHT
 	if rete.cassa != "":
 		casse[rete.cassa].resta = clampf(rete.musica_t / ReteShow.DURATA_SIGLA, 0.0, 1.0)
 	_tieni_la_luce()
 	_applica_lei()
+	_conta_vista(delta)
 	_scia(delta)
 
 
@@ -543,7 +581,7 @@ func _posto_giocatore() -> void:
 		return
 	var l := to_local(p.global_position)
 	rete.giocatore = l
-	if galleggio.in_acqua or galleggio.risale:
+	if p.nuoto.attivo():
 		rete.posto = ReteShow.Posto.ACQUA
 		return
 	for i in range(1, 5):
@@ -592,6 +630,23 @@ func luce_di_lei() -> Vector3:
 	return acqua.punto_luce if AcquaDiLei.chi_la_usa() == acqua else to_global(rete.pos)
 
 
+const SI_AFFACCIA := 4.5
+const SI_AFFACCIA_OGNI := 26.0
+## Quanti secondi la si è vista davvero, per tappa (in campo e fuori dall'acqua): il conto lo tiene la mente di lei.
+var in_vista := {}
+
+
+func _conta_vista(delta: float) -> void:
+	var cam := get_viewport().get_camera_3d()
+	var chi: Node3D = lei.corpo if lei.modo == LeiShow.Modo.SU else (AcquaDiLei._lei if lei.modo == LeiShow.Modo.VIA else null)
+	if cam == null or chi == null or not is_instance_valid(chi) or not chi.is_visible_in_tree():
+		return
+	if lei.modo == LeiShow.Modo.VIA and AcquaDiLei.chi_la_usa() != acqua:
+		return
+	if cam.is_position_in_frustum(chi.global_position + Vector3.UP * 3.6):
+		in_vista[tappa] = float(in_vista.get(tappa, 0.0)) + delta
+
+
 func _applica_lei() -> void:
 	if in_scena:
 		return
@@ -607,6 +662,12 @@ func _applica_lei() -> void:
 		return
 	match rete.fase:
 		ReteShow.Fase.CULLA:
+			# sta su quando ci arriva, e ogni tanto; se no resta la luce sotto i gommoni (in vista meno di 100 s in tutto lo show)
+			if fmod(rete._t, SI_AFFACCIA_OGNI) > SI_AFFACCIA:
+				lei.modo = LeiShow.Modo.SOTTO
+				lei.guarda = Vector3.BACK
+				lei.clip("supina")
+				return
 			lei.modo = LeiShow.Modo.SU
 			lei.guarda = p - rete.pos if Vector2(p.x, p.z).length() < 3.0 else Vector3.BACK
 			if tappa == &"isola":
@@ -699,6 +760,7 @@ func _su_fase(f: ReteShow.Fase) -> void:
 
 
 func _su_musica(c: String) -> void:
+	veri.musica(c != "")
 	for k in casse:
 		casse[k].suona(k == c)
 		if k != c:
@@ -764,7 +826,7 @@ func _su_argano() -> void:
 	if not rete.gira_argano():
 		argano.imposta(false)
 		return
-	galleggio.bordo_aperto = false
+	_scaletta_bordo.visible = false
 	regia.argano()
 
 

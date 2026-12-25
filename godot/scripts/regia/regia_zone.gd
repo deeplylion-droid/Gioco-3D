@@ -93,6 +93,8 @@ func _rapide() -> void:
 		_area(&"rapide", AABB(Vector3(-2.0, -5.0, -12.0), Vector3(48.0, 16.0, 44.0)))
 		# (ogni tappa della strada è un passo capito: chi va avanti non è perso)
 		z.tappa.connect(func(nome: StringName): Regista.progresso(StringName("rapide_" + nome)))
+	if _nuovo(&"rapide_pastello"):
+		_pastello(z)
 	if not _nuovo(&"rapide_ciabattine"):
 		return
 	# (la roccia arriva a pezzi: finché non c'è il terreno sotto la prima, si riprova)
@@ -130,6 +132,28 @@ func _rapide() -> void:
 			n.visible = true)
 
 
+## Un pastello sulla pedana, da dove si guarda il tramonto. Quando ci sei passato non c'era.
+func _pastello(z: RapideGioco) -> void:
+	var dove := casa.to_global(PASTELLO)
+	var u := get_world_3d().direct_space_state.intersect_ray(PhysicsRayQueryParameters3D.create(dove + Vector3.UP, dove + Vector3.DOWN, Layers.WORLD))
+	if u.is_empty() or (u.normal as Vector3).y < 0.97:
+		return
+	var n := (load("res://assets/storia_disegni/pastello.glb") as PackedScene).instantiate() as Node3D
+	n.name = "PastelloPedana"
+	n.visible = false
+	add_child(n)
+	var b := Vista.ingombro(n)
+	n.scale *= 0.13 / maxf(b.size.x, maxf(b.size.y, maxf(b.size.z, 0.001)))
+	n.global_rotation.y = 0.8
+	b = Vista.ingombro(n)
+	n.global_position += (u.position as Vector3) - Vector3(b.get_center().x, b.position.y, b.get_center().z)
+	var p := _punto(&"rapide_pastello", PASTELLO + Vector3.UP * 0.1, 2.0, 9.0, true, 1.0)
+	p.condizione = func(): return z.progresso >= 1 and not Vista.vede_punto(n.global_position)
+	p.partito.connect(func(): n.visible = true)
+
+
+## In coordinate R, sulla pedana di legno.
+const PASTELLO := Vector3(8.6, 0.6, 2.4)
 ## In coordinate R: la riva piana a nord della pozza dei fenicotteri, oltre il bivio. La prima ciabatta; le altre verso -X.
 const CIABATTE := Vector3(39.5, -0.86, 8.75)
 
@@ -150,7 +174,7 @@ func _fiume() -> void:
 	_girate(&"fiume_teste", teste, 3.5, 16.0)
 	_girate(&"fiume_festa", festa, 3.5, 16.0, 180.0)
 	# (altoparlante e pappagallo: nel fiume di oggi non ci sono, i loro due suoni aspettano un oggetto; spenti in eventi.json)
-	if _nuovo(&"fiume_scatolone") and _prove > 1:
+	if _nuovo(&"fiume_scatolone"):
 		var p := _punto(&"fiume_scatolone", Vector3.ZERO, 0.0, 80.0)
 		p.dietro = 7.0
 		p.suono = &"tonfo_acqua_lontano"
