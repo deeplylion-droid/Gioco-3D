@@ -31,7 +31,9 @@ FIRMA_VERSIONE='Engine version: Godot Engine v4\.7\.2\.stable\.official \(ed1daf
 # 3e9207b: RID_Alloc::get_or_null (la ricerca, visto in CI); 3e91384: RID_Alloc::free (il rilascio, visto con la sonda).
 # Dopo il trattino Godot scrive il percorso con cui è stato lanciato («godot()» dal PATH, «/home/runner/godot-bin/godot()»
 # dall'involucro): la firma non lo guarda.
-FIRMA_PUNTO='\[2\] 3e9207b \(main\+3a9207b\) - .*\[0x3e9207b\]|\[2\] 3e91384 \(main\+3a91384\) - .*\[0x3e91384\]'
+# 3e18780-3e18a3f: RendererDummy::Utilities::free, che cerca il RID in ogni magazzino (RID_Owner::owns, senza lucchetto): la stessa corsa,
+# vista in CI il 25 dicembre a 3e1888d, liberando un nodo mentre il thread caricava una zona.
+FIRMA_PUNTO='\[2\] 3e9207b \(main\+3a9207b\) - .*\[0x3e9207b\]|\[2\] 3e91384 \(main\+3a91384\) - .*\[0x3e91384\]|\[2\] 3e18(7[89a-f]|[89][0-9a-f]|a[0-3])[0-9a-f] \(main\+3a18[0-9a-f]{3}\) - .*\[0x3e18[0-9a-f]{3}\]'
 
 FIRMA_MEMORIA='double free or corruption|corrupted (size vs\. prev_size|double-linked list)|(malloc|free|realloc|munmap_chunk|malloc_consolidate)\(\): (invalid|corrupted|unaligned|unsorted|largebin|smallbin|mismatching|memory corruption)'
 

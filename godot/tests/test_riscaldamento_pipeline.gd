@@ -3,8 +3,9 @@ extends Node
 ## la schermata di caricamento dell'avvio (RiscaldamentoShader) e poi niente compilazioni che fermano il gioco (blocchi
 ## al primo avvio, v0.3.14; decisione del coordinatore del 25 ottobre: col renderer software si contano le pipeline,
 ## non i millisecondi):
-## 1. durante il riscaldamento al più [constant AL_PIU] pipeline che bloccano ("surface" e "draw") per fotogramma (un
-##    materiale nuovo per fotogramma: il suo primo disegno ne compila 3-10 insieme; limite del coordinatore, 25 ottobre);
+## 1. durante il riscaldamento al più [constant AL_PIU] pipeline che bloccano per fotogramma. Dalla 0.8.2 i pezzi stanno prima fuori
+##    dall'inquadratura e le loro "surface" nascono nei thread (RiscaldamentoShader._prima_nei_thread): qui contano le "draw", e le "surface"
+##    solo nei fotogrammi in cui la camera di prova guarda i pezzi;
 ## 2. poi lei compare dietro un oblò (ObloLei, come nel gioco): al primo fotogramma in cui si vede, e nei seguenti,
 ##    nessuna compilazione "surface" né "draw" (le "specialization" vanno in sottofondo: si stampano).
 ## 3. il tunnel del viaggio sottomarino costruito come nel gioco (a pezzi, col suo riscaldamento) e poi visto lungo
@@ -25,17 +26,8 @@ const TITOLO := "res://scenes/ui/menu_principale.tscn"
 const CARICAMENTO := "res://scenes/ui/caricamento.tscn"
 const VUOTA := "res://tests/scene/prova_vuota.tscn"
 const AL_PIU := 10
-## Caso noto, da togliere appena corretto (si stampa con la misura): il corpo di lei (la mesh "Medusa", più superfici
-## con formati di vertici diversi) col materiale neutro, nel primo passo del suo modello: 12 pipeline in un fotogramma.
-## (25 ottobre, sera: l'avvio dell'oblò da 32 e gli 8 "draw" di lei all'oblò sono corretti.)
-## (il primo effetto a metà partita, il gorgo dello scarico, probabilmente come primo trasparente disegnato qui: 13 pipeline in un
-## fotogramma della schermata di caricamento qualunque effetto venga primo, anche dopo fotogrammi vuoti e senza luci;
-## prima le compilava in gioco quando compariva. 6 novembre)
-## (0.7.0, 25 dicembre: la pelle di lei con la SSS e il corpo nuovo del giocatore. Dietro la schermata di caricamento, solo la prima
-## volta su un PC: la barra si ferma un attimo)
-## (0.8.0, 25 dicembre: 27 e 61. Il corpo di lei ha due superfici nuove, corpetto e radici; perché il primo effetto trasparente sia salito da 49
-## a 61 non è stato cercato. Succede dietro la schermata di caricamento: a gioco avviato le prove sotto restano dove erano)
-const NOTI := {"lei: Medusa": 28, "effetto Gorgo": 62, "lancia": 34, "oblò: tutto insieme": 30}
+## Casi noti, da togliere appena corretti (si stampano con la misura): nome del pezzo -> pipeline in un fotogramma.
+const NOTI := {}
 ## Quelle in gioco ancora aperte, da togliere nella 0.8.0 (una volta sola per PC: poi restano nella cache). La prima superficie con la
 ## SSS che entra nella vista vera fa compilare 2 materiali opachi che erano già lì (trovato con una spia il 25 dicembre: succede con
 ## la superficie 0 del corpo di lei, a luci spente).
@@ -58,6 +50,11 @@ func check(cond: bool, msg: String) -> void:
 	else:
 		_ko += 1
 		print("  KO  ", msg)
+
+
+## La camera di prova guarda i pezzi (falso: è girata dall'altra parte, e le pipeline si preparano nei thread).
+func _guarda(r: RiscaldamentoShader) -> bool:
+	return r._camera_prova != null and is_instance_valid(r._camera_prova) and absf(r._camera_prova.rotation.y) < 0.1
 
 
 func _conta() -> Array:
@@ -102,6 +99,8 @@ func _run() -> void:
 	print("1. Il riscaldamento dietro la schermata di caricamento")
 	# (i campioni delle squadre li compila test_campioni_squadre, una cartella per volta)
 	RiscaldamentoShader.senza_squadre = true
+	# (fino in fondo: qui si guarda che dopo non ne nasca nessuna, non quanto si aspetta)
+	RiscaldamentoShader.col_tetto = false
 	var r := RiscaldamentoShader.new()
 	add_child(r)
 	# (la barra della schermata segue il riscaldamento, come per la sala)
@@ -111,9 +110,10 @@ func _run() -> void:
 	var n := 0
 	var t0 := Time.get_ticks_msec()
 	while not r.concluso and Time.get_ticks_msec() - t0 < 1200000:
+		var guardava := _guarda(r)
 		await get_tree().process_frame
 		var ora := _conta()
-		var bloccano := int(ora[0] - prima[0] + ora[1] - prima[1])
+		var bloccano := int(ora[1] - prima[1] + (ora[0] - prima[0] if guardava and _guarda(r) else 0))
 		prima = ora
 		n += 1
 		if bloccano > AL_PIU and NOTI.has(r.pezzo) and bloccano <= int(NOTI[r.pezzo]):

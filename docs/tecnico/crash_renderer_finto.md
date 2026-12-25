@@ -64,7 +64,9 @@ nel PATH. Regole decise dal coordinatore il 22 dicembre:
 - rilancia solo se su stderr ci sono tutte e due le righe della firma:
   - `Engine version: Godot Engine v4.7.2.stable.official (ed1daf0bf...`
   - `[2] 3e9207b (main+3a9207b) - godot() [0x3e9207b]` (la ricerca) oppure
-    `[2] 3e91384 (main+3a91384) - godot() [0x3e91384]` (il rilascio).
+    `[2] 3e91384 (main+3a91384) - godot() [0x3e91384]` (il rilascio) oppure un indirizzo fra `3e18780` e `3e18a3f`
+    (`RendererDummy::Utilities::free`, dal 25 dicembre: liberando un nodo cerca il suo RID in ogni magazzino con
+    `RID_Owner::owns`, che è la stessa ricerca senza lucchetto; vista in CI a `3e1888d`, CI 51807953577, gruppo 11).
     Al posto di `godot()` Godot scrive il percorso con cui è stato lanciato: dall'involucro
     `/home/runner/godot-bin/godot()`. La firma non guarda il percorso. Nel primo push lo guardava, e in CI non
     avrebbe mai riconosciuto il crash; l'ha trovato la prova con la sonda vera passata dall'involucro.
