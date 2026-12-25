@@ -103,7 +103,7 @@ static func risorse() -> Array:
 ## non si compila niente.
 static func materiali_campione() -> Array[Material]:
 	var out: Array[Material] = []
-	for n in ["vetroresina", "tenda", "giunto", "scarico", "acrilico", "mare_notte", "muro_pioggia", "fiancata", "alone_fondo", "vetro_lanterna", "pioggia_vuoto", "niente", "schermo_foto"]:
+	for n in ["vetroresina", "tenda", "giunto", "scarico", "acrilico", "mare_notte", "muro_pioggia", "fiancata", "alone_fondo", "vetro_lanterna", "pioggia_vuoto", "schermo_foto"]:
 		var m := ShaderMaterial.new()
 		m.shader = load("res://shaders/serpentone/%s.gdshader" % n)
 		m.set_shader_parameter(&"rumore", load(DIR + "rumore.jpg"))
@@ -519,7 +519,6 @@ func _lei_crea() -> void:
 	sk.move_child(strozza, 0)
 	if lei._occhio:
 		lei._occhio.active = false
-	NastriPetto.su(lei)
 	for m: MeshInstance3D in lei.find_children("*", "MeshInstance3D", true, false):
 		m.extra_cull_margin = 6.0
 		# (l'iride più accesa solo per questa lei: stesso shader, niente pipeline nuove)

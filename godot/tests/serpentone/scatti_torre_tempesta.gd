@@ -18,6 +18,12 @@ const VISTE := {
 	"cvolo": [Vector3(38.2, -15.2, -15.6), Vector3(38.6, -18.8, -17.6)],
 	"cfondo": [Vector3(37.3, -18.3, -12.4), Vector3(39.4, -18.4, -17.4)],
 	"cgradini": [Vector3(36.6, -17.9, -14.6), Vector3(37.9, -18.3, -17.4)],
+	"balena": [Vector3(38.0, -18.4, -14.5), Vector3(28.4, -19.8, -23.4)],
+	"balena_bocca": [Vector3(38.0, -18.4, -14.5), Vector3(38.6, -18.6, -18.0)],
+	"giunto": [Vector3(25.8, -10.4, -19.4), Vector3(27.0, -10.5, -19.2)],
+	"giunto2": [Vector3(25.3, -8.9, -20.6), Vector3(26.6, -9.4, -19.4)],
+	"lampada": [Vector3(21.4, 6.2, -20.0), Vector3(20.24, 5.95, -20.6)],
+	"lampada2": [Vector3(38.0, -15.6, -14.0), Vector3(39.9, -16.0, -15.0)],
 	"csu": [Vector3(36.6, -18.0, -12.8), Vector3(31.0, 6.0, -16.0)],
 	"vetro": [Vector3(26.9, -4.4, -9.5), Vector3(31.0, -3.6, -14.2)],
 }
@@ -54,6 +60,8 @@ func _vai() -> void:
 	cam.current = true
 	await get_tree().physics_frame
 	print("scatto pronti %d ms" % Time.get_ticks_msec())
+	if OS.has_environment("PRESET"):
+		Grafica.applica_preset(OS.get_environment("PRESET"))      # (si salva da solo in settings.cfg: dopo lo scatto va tolto)
 	RenderingServer.render_loop_enabled = true
 	temp.set_process(false)
 	temp.cielo = env.sky.sky_material

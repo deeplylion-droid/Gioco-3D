@@ -102,5 +102,18 @@
   ],
   "stato": "voluto",
   "motivo": "il collo basso d'entrata della stazione (1,25 m), il passaggio basso voluto dall'utente (24 ottobre, scelta 4C) al posto della prima galleria: ci si passa carponi, sotto l'architrave; il guscio esterno del collo"
+ },
+ {
+  "zona": "sottomarino",
+  "nodo": "Stazione/PlafonieraCollo",
+  "squadra": "tunnel",
+  "problema": "ingombro",
+  "pos": [
+   -0.5,
+   -30.0,
+   65.5
+  ],
+  "stato": "voluto",
+  "motivo": "il collo basso d'entrata della stazione (1,25 m), il passaggio basso voluto dall'utente (24 ottobre, scelta 4C): la plafoniera è a filo del suo soffitto, sporge 4 cm, e lo accende da dietro (coordinatore, 25 dicembre)"
  }
 ]

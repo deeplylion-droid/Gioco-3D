@@ -51,6 +51,9 @@ func scorciatoia(cosa: String) -> void:
 
 func _run() -> void:
 	Game.pause_on_focus_loss = false
+	# (come per chi gioca: molte cose nei test si spengono da sole, e la strada con loro spente non è la strada)
+	Game.come_nel_gioco = true
+	Regista.attivo = true
 	s = PASSI.new(self, check)
 	GameState.checkpoint_reached.connect(func(id: Variant) -> void:
 		_checkpoint.append(String(id.get_file()))
@@ -113,6 +116,7 @@ func _aspetta_sala() -> bool:
 	ris = level.get_node_or_null(^"Risalita") as Node3D if level else null
 	check(p != null and tec != null and p.input_enabled, "si gioca, in %s (%.0f s di attesa)" % [
 			p.global_position.snapped(Vector3.ONE * 0.01) if p else "?", (Time.get_ticks_msec() - t0) / 1000.0])
+	check(await s.finche(func() -> bool: return Dissolvenza.schermo_libero(get_tree()), 20.0), "e si vede: il velo nero si è tolto")
 	return not _fermo
 
 
@@ -488,9 +492,383 @@ func _alla_porta_degli_artisti() -> void:
 	check(int(GameState.snapshot.get("order", 0)) == int(QuinteShow.ORDINI["porta"]), "e il gioco salva dietro la porta")
 
 
-func _tratto_3() -> void:
-	check(false, "da scrivere")
+# --- 3. Camerini, teatro d'ombre, vasca dello show, deposito, serranda ----------------------------------------------
 
+func _tratto_3() -> void:
+	var da := OS.get_environment("PEZZO")
+	if da == "":
+		if not (await _camerini() and await _teatro_ombre()):
+			return
+	if da == "" or da == "vasca":
+		if not await _vasca_show():
+			return
+	if await _ritorno_in_c3():
+		await _deposito_e_serranda()
+
+
+func _camerini() -> bool:
+	print("I camerini e la tana")
+	return await s.vai("i camerini, i costumi, la tana, fino alla platea del teatro d'ombre", [Vector3(-19.2, 0, 42.1), Vector3(-26, 0, 42.1), Vector3(-32.4, 0, 42.1),
+			Vector3(-34.0, 0, 42.6), Vector3(-34.0, 0, 44.75), Vector3(-34.0, 0, 46.3), Vector3(-40.3, 0, 46.4), Vector3(-40.8, 0, 47.0), Vector3(-42.6, 0, 47.0),
+			Vector3(-44.6, 0, 46.62), Vector3(-46.9, 0, 46.5), Vector3(-46.9, 0, 44.8)], 12.0)
+
+
+func _teatro_ombre() -> bool:
+	print("Il teatro d'ombre")
+	var q := (ris as RisalitaGioco).quinte.quinte as QuinteShow
+	var g := q.regola
+	if not await s.trova("alla sedia da grandi", q.to_global(Vector3(0.0, TeatroOmbre.PLATEA, 12.5))):
+		return false
+	await s.usa(q._siediti, func() -> bool: return q.stato_recita > 0)
+	check(q.stato_recita == 1, "ci si siede e lo spettacolo d'ombre comincia")
+	check(await s.finche(func() -> bool: return q.stato_recita == 2, 240.0), "lo spettacolo finisce")
+	if _fermo or not await s.trova("alla corsia", Vector3(-45.8, -0.36, 39.0)):
+		return false
+	if not await s.vai("su per la corsia fino alla passerella", [Vector3(-45.8, 0, 31.2), q.to_global(TeatroOmbre.passerella(OmbraEsca.SEGNI[0]))]):
+		return false
+	check(await s.finche(func() -> bool: return g.stato == OmbraEsca.Stato.SEGNO, 8.0), "sul primo segno, nella luce")
+	for i in 2:
+		check(await s.finche(func() -> bool: return g.stato == OmbraEsca.Stato.BUIO, 60.0), "la luce si spegne")
+		await _passerella(q, OmbraEsca.SEGNI[i + 1])
+		check(await s.finche(func() -> bool: return g.segno == i + 1 and g.stato != OmbraEsca.Stato.BUIO, 8.0), "al segno %d prima di lei" % (i + 2))
+		if _fermo:
+			return false
+	check(await s.finche(func() -> bool: return g.stato == OmbraEsca.Stato.SFILATA, 14.0), "la sfilata")
+	for i in 60 * 30:
+		if g.stato != OmbraEsca.Stato.SFILATA or p == null:
+			break
+		await _passerella(q, g.passo_faro, 0.2)
+		await s.passi(1)
+	check(g.stato == OmbraEsca.Stato.TRADIMENTO, "poi il faro tradisce")
+	await s.passi(30)
+	await _passerella(q, TeatroOmbre.LUNGA)
+	Input.action_press(&"move_forward")
+	var palco := q.to_global(Vector3(-4.2, 0, -1.2))
+	await s.finche(func() -> bool:
+		if p:
+			p.look_at_point(Vector3(palco.x, p.get_eye_position().y, palco.z))
+		return g.stato == OmbraEsca.Stato.PALCO or GameState.is_dying, 15.0)
+	s.molla()
+	check(g.stato == OmbraEsca.Stato.PALCO and not GameState.is_dying, "sul palco, vivo")
+	if _fermo or not await s.trova("al centro del palco", q.to_global(SiparioBagnato.POSTO)):
+		return false
+	var sip := q.sipario
+	check(await s.finche(func() -> bool: return sip.fase == SiparioBagnato.Fase.PRONTO, 30.0), "i cartoni scendono e resta la boa")
+	print("  (acqua nella tanica: %.1f l)" % _acqua())
+	check(await s.spruzza(sip.boa, func() -> bool: return sip.fase >= SiparioBagnato.Fase.CEDE, 8.0), "il getto sulla boa: dietro la stoffa c'è lei, e il nodo cede")
+	check(await s.finche(func() -> bool: return sip.fase == SiparioBagnato.Fase.FINITO, 10.0), "il sipario si apre")
+	if _fermo or not await s.trova("dietro il telo e su per la scala delle orme", Vector3(-48.0, 2.6, 22.1)):
+		return false
+	var z := (ris as RisalitaGioco).vasca_show
+	check(await s.finche(func() -> bool: return z.vasca != null and AttesaZone.e_pronta(ZonaVasca.ZONA), 120.0), "la vasca dello show è pronta dietro la porta")
+	return not _fermo and await s.vai("nella tribuna", [Vector3(-48.0, 2.6, 20.2)])
+
+
+## Lungo la passerella del teatro fino a [param s1].
+func _passerella(q: QuinteShow, s1: float, limite := 20.0) -> void:
+	var t := 0.0
+	while t < limite and p and not GameState.is_dying:
+		var qui: Array = TeatroOmbre.dove(q.to_local(p.global_position))
+		if float(qui[0]) >= s1 - 0.15:
+			break
+		var meta := q.to_global(TeatroOmbre.passerella(minf(float(qui[0]) + 0.9, TeatroOmbre.LUNGA)))
+		var d := meta - p.global_position
+		p.set_look(atan2(-d.x, -d.z), 0.0)
+		Input.action_press(&"move_forward")
+		await s.passi(1)
+		t += 1.0 / 60.0
+	Input.action_release(&"move_forward")
+
+
+func _spettacolo_delle_quattro(v: VascaShow) -> bool:
+	if not await s.trova("al posto vuoto fra i cartoni", v.to_global(v.pubblico.vuoto)):
+		return false
+	await s.usa(v._siediti, func() -> bool: return v.regia.scena == "spettacolo")
+	check(v.regia.scena == "spettacolo", "ci si siede e lo spettacolo delle quattro comincia")
+	check(await s.finche(func() -> bool: return v.regia.scena == "", 100.0), "lo spettacolo finisce")
+	await s.passi(120)
+	return not _fermo
+
+
+func _vasca_show() -> bool:
+	print("La vasca dello show")
+	var v := (ris as RisalitaGioco).vasca_show.vasca
+	if v.tappa == &"tribuna" and not await _spettacolo_delle_quattro(v):
+		return false
+	if v.tappa in [&"tribuna", &"bordo"] and not await _dal_bordo_all_isola(v):
+		return false
+	if v.tappa != &"palco" and not await _dall_isola_al_palco(v):
+		return false
+	return await _l_ultima_nota(v)
+
+
+func _dal_bordo_all_isola(v: VascaShow) -> bool:
+	var r := v.rete
+	if _fermo or not await s.trova("giù al bordo della vasca", v.to_global(Vector3(-1.0, 0, 15.0))):
+		return false
+	await s.cammina(v.to_global(Vector3(-1.0, 0, 13.5)), 5.0, 0.12)
+	await _bevi_dalla_vasca(v)
+	check(_acqua() > 10.0, "si beve dal ciglio della vasca (%.1f l)" % _acqua())
+	await s.trova("sul grigliato, di fronte alla cassa", v.to_global(Vector3(-5.4, 0, 14.6)))
+	check(await _spara_alto(v, Vector3(-13.0, 1.73, 8.35), func() -> bool: return r.cassa == "A"), "il getto accende la cassa A")
+	check(await s.finche(func() -> bool: return r.pronto(1) and r.pronto(2), 8.0), "la musica la porta via e i due gommoni tornano ai loro anelli")
+	await s.cammina(v.to_global(Vector3(-1.0, 0, 15.0)))
+	await s.passi(60)
+	if _fermo:
+		return false
+	check(await _salto(v, ReteShow.ORMEGGI[1], func(q: Vector3) -> bool: return q.z < 13.25), "salto sul gommone 1")
+	check(await _salto(v, ReteShow.ORMEGGI[2], func(q: Vector3) -> bool: return ReteShow._pianta(q, ReteShow.ORMEGGI[1]) > 0.85 and q.z < 9.4), "sul gommone 2")
+	check(await _salto(v, Vector3(0, 0, 0.6), func(q: Vector3) -> bool: return ReteShow._pianta(q, ReteShow.ORMEGGI[2]) > 0.85 and q.z < 4.7), "sull'isola")
+	return not _fermo
+
+
+func _dall_isola_al_palco(v: VascaShow) -> bool:
+	var r := v.rete
+	await s.usa(v.argano._uso, func() -> bool: return v.argano.fatto, 3, 240)
+	check(v.argano.fatto, "l'argano apre il sipario")
+	check(await s.finche(func() -> bool: return v.regia.scena == "", 60.0), "la scena dell'argano finisce")
+	await s.cammina(v.to_global(Vector3(0.0, 0, 1.45)), 5.0, 0.12)
+	await _bevi_dalla_vasca(v)
+	await s.cammina(v.to_global(Vector3(-0.5, 0, 0.75)), 6.0, 0.15)
+	check(await _spara_alto(v, ReteShow.DISCO, func() -> bool: return r.grata_aperta), "il disco alza la grata")
+	check(await _spara_alto(v, Vector3(-12.2, 1.88, -6.0), func() -> bool: return r.cassa == "B"), "la cassa B")
+	check(await s.finche(func() -> bool: return r.fase == ReteShow.Fase.ASCOLTA and r.pos.x < -11.0, 16.0), "lei va nel bacino")
+	check(await _spara_alto(v, ReteShow.DISCO, func() -> bool: return not r.grata_aperta), "il disco ce la chiude dentro")
+	await s.cammina(v.to_global(Vector3(-0.2, 0, 0.9)), 6.0, 0.2)
+	if _fermo:
+		return false
+	check(await _salto(v, ReteShow.ORMEGGI[3], func(q: Vector3) -> bool: return q.z < -1.0), "sul gommone 3")
+	check(await _salto(v, ReteShow.ORMEGGI[4], func(q: Vector3) -> bool: return ReteShow._pianta(q, ReteShow.ORMEGGI[3]) > 0.85 and q.z < -5.5), "sul gommone 4")
+	check(await _salto(v, Vector3(3.2, 0, -14.0), func(q: Vector3) -> bool: return q.z < -10.6), "sul palco")
+	await s.passi(30)
+	check(v.tappa == &"palco" and not GameState.is_dying, "e il gioco salva sul palco")
+	return not _fermo
+
+
+func _l_ultima_nota(v: VascaShow) -> bool:
+	if _fermo or not await s.vai("dietro il pozzo delle campane", [v.to_global(Vector3(3.9, 0, -15.5)), v.to_global(Vector3(3.9, 0, -18.4))]):
+		return false
+	await s.cammina(v.to_global(Vector3(0.6, 0, -18.3)), 6.0, 0.15)
+	await _bevi_dalla_vasca(v)
+	check(_acqua() > 10.0, "si beve dal pozzo (%.1f l)" % _acqua())
+	await s.cammina(v.to_global(VascaShow.POSTO_NOTE), 6.0, 0.25)
+	check(await s.finche(func() -> bool: return v.regia.altezza_note == 1 or GameState.is_dying, 60.0), "lei piega la grata, arriva al pozzo e canta le prime due note")
+	if _fermo:
+		return false
+	for c in 3:
+		for i: int in CampaneShow.COPPIE[c]:
+			var n := [false]
+			var f := func(k: int) -> void: n[0] = n[0] or k == i
+			v.campane.suonata.connect(f)
+			await _spara_alto(v, Vector3(CampaneShow.X[i], CampaneShow.CIMA - 0.6, CampaneShow.Z), func() -> bool: return n[0])
+			v.campane.suonata.disconnect(f)
+			await s.passi(48)
+			if p == null or GameState.is_dying:
+				return false
+			if _acqua() < 7.0:
+				await s.cammina(v.to_global(Vector3(0.6, 0, -18.3)), 6.0, 0.15)
+				await _bevi_dalla_vasca(v)
+				await s.cammina(v.to_global(VascaShow.POSTO_NOTE), 6.0, 0.25)
+		check(v.campane.coppia == c + 1, "la coppia di note %d" % (c + 1))
+	await s.passi(120)
+	check(await _spara_alto(v, Vector3(0, CampaneShow.CIMA - 0.7, CampaneShow.Z), func() -> bool: return v.campane.finita), "l'ultima nota")
+	check(await s.finche(func() -> bool: return v.botola_aperta, 14.0), "la botola si apre")
+	return not _fermo and await s.vai("giù per la botola e nella galleria", [v.to_global(Vector3(2.8, 0, -19.4)), v.to_global(Vector3(9.9, 0, -19.4)),
+			v.to_global(Vector3(10.9, 0, -18.4)), v.to_global(Vector3(10.8, 0, 8.6))], 20.0)
+
+
+func _qui(v: Node3D) -> Vector3:
+	return v.to_local(p.global_position)
+
+
+## Rincorsa e salto su [param w] (coordinate della vasca): si stacca quando [param stacca] lo dice.
+func _salto(v: VascaShow, w: Vector3, stacca: Callable) -> bool:
+	Input.action_press(&"move_forward")
+	var saltato := false
+	var r := false
+	for i in 60 * 5:
+		if p == null or GameState.is_dying or p.nuoto.attivo():
+			break
+		var d := (w - _qui(v)) * Vector3(1, 0, 1)
+		p.set_look(atan2(-d.x, -d.z), 0.0)
+		if not saltato and stacca.call(_qui(v)):
+			Input.action_press(&"jump")
+			saltato = true
+		await s.passi(1)
+		if saltato:
+			Input.action_release(&"jump")
+		if saltato and d.length() < 0.9 and p.is_on_floor():
+			r = true
+			break
+	Input.action_release(&"move_forward")
+	Input.action_release(&"jump")
+	if not r and p:
+		print("  (salto verso %s: sei a %s, in acqua %s)" % [w, _qui(v).snapped(Vector3.ONE * 0.1), p.nuoto.attivo()])
+	return r
+
+
+## Il getto su un punto della vasca alzando la mira a tentativi, come chi gioca. Se la tanica si vuota si torna a bere.
+func _spara_alto(v: VascaShow, q: Vector3, f: Callable, max_s := 9.0) -> bool:
+	var fatto := false
+	Input.action_press(&"spray")
+	for i in int(max_s * 60):
+		if p == null:
+			break
+		var d := q - (_qui(v) + Vector3.UP * p.stand_eye_height)
+		var piano := Vector2(d.x, d.z).length()
+		p.set_look(atan2(-d.x, -d.z), atan2(d.y, piano) + lerpf(0.0, 0.42, fmod(i / 90.0, 1.0)) * piano / 14.0)
+		await s.passi(1)
+		if f.call():
+			fatto = true
+			break
+	Input.action_release(&"spray")
+	await s.passi(18)
+	return fatto
+
+
+## Beve dalla vasca dal punto dove si è, guardando giù nell'acqua più vicina.
+func _bevi_dalla_vasca(v: VascaShow) -> void:
+	if _acqua() > 15.0:
+		return
+	for verso: Vector3 in [Vector3(0, 0, -1), Vector3(1, 0, 0), Vector3(-1, 0, 0), Vector3(0, 0, 1)]:
+		for lontano: float in [1.3, 2.0, 2.8]:
+			var prima := _acqua()
+			var qui := _qui(v)
+			await s.aspira(v.to_global(Vector3(qui.x + verso.x * lontano, ReteShow.PELO, qui.z + verso.z * lontano)), 19.0, 0.6)
+			if _acqua() > prima + 1.0:
+				await s.aspira(v.to_global(Vector3(qui.x + verso.x * lontano, ReteShow.PELO, qui.z + verso.z * lontano)), 19.0, 10.0)
+				return
+	print("  (qui non si arriva all'acqua: %s, tanica %.1f l)" % [_qui(v).snapped(Vector3.ONE * 0.1), _acqua()])
+
+
+func _ritorno_in_c3() -> bool:
+	print("Il ritorno in C3")
+	var z := (ris as RisalitaGioco).vasca_show
+	if not await s.vai("dalla galleria su per la scala", [Vector3(-37.0, 0, 4.8), Vector3(-35.95, 0, 5.0), Vector3(-35.95, 0, UscitaShow.SZ1 + 0.3), Vector3(-35.95, 0, 20.0)]):
+		return false
+	check(await s.finche(func() -> bool: return z.uscita.chiusa and z.vasca == null, 10.0), "la saracinesca cala alle spalle e la vasca si toglie")
+	return not _fermo and await s.vai("il corridoio e il passaggio stretto fino a C3", [Vector3(-35.95, 0, 29.8), Vector3(-21.8, 0, 29.8), Vector3(-21.7, 0, 30.96),
+			Vector3(-16.6, 0, 30.96), Vector3(-15.0, 0, 30.96), Vector3(-15.0, 0, 28.0)])
+
+
+func _deposito_e_serranda() -> void:
+	print("Il magazzino, il deposito dei premi, la serranda")
+	var prima := _acqua()
+	await s.deposito(level)
+	if prima < 3.0:
+		_scorciatoie += 1
+	if _fermo:
+		return
+	var serranda := tec.get_node(^"Logica/SerrandaMagazzino") as PoweredDoor
+	check(await s.finche(func() -> bool: return serranda.is_open, 40.0), "la serranda si apre")
+	if not _fermo:
+		await s.vai("sotto la serranda, nella sala morta", [tec.to_global(Vector3(19.3, 9.05, 15.0)), tec.to_global(Vector3(17.9, 9.05, 15.0))], 20.0)
+
+
+# --- 4. La sala morta, la torre, le condotte, il tunnel, il titolo ------------------------------------------------------
 
 func _tratto_4() -> void:
-	check(false, "da scrivere")
+	var da := OS.get_environment("PEZZO")
+	if da in ["", "sala"]:
+		if not (await _sala_morta() and await _acquari()):
+			return
+	if da in ["", "sala", "torre"]:
+		if not await _torre():
+			return
+	check(false, "da scrivere: le condotte")
+
+
+func _sala_morta() -> bool:
+	print("La sala morta: la scia, lei affacciata alla fossa")
+	var lei := level.get(&"lei_sbuca") as LeiSbuca
+	var testa := lei.punto_sbuca.global_transform * Vector3(0.0, 1.63, 1.8)
+	# (l'acqua: la vasca d'arrivo, o quella che si trova; qui si va con quella che resta)
+	print("  (nella tanica %.1f l)" % _acqua())
+	if _acqua() < 6.0 and not await _acqua_della_sala():
+		return false
+	var dir := lei.punto_sbuca.global_basis.z * Vector3(1, 0, 1)
+	var davanti := testa + dir.normalized() * 6.0
+	davanti.y = 0.0
+	if not await s.trova("lungo la spiaggia fin davanti alla fossa", davanti, 25.0):
+		return false
+	check(await s.finche(func() -> bool:
+		if p:
+			p.look_at_point(testa)
+		return lei.fase == LeiSbuca.Fase.GUARDA, 90.0), "lei è affacciata alla fossa")
+	if _fermo:
+		var b := level.get_node(^"Gioco/LeiSalaAlBuio") as LeiSalaAlBuio
+		print("  (diagnosi: fossa %s, sala al buio %s, acqua %s, nascondino %s)" % [LeiSbuca.Fase.keys()[lei.fase], LeiSalaAlBuio.Stato.keys()[b.stato],
+				AcquaDiLei.Fase.keys()[b.acqua.fase], TiCerca.Stato.keys()[b.cerca.stato]])
+		print("  (fossa in vista %s, da %.1f m, testa a %.1f m, sei in %s, punto %s, aspetta %s)" % [lei.fossa_in_vista(p), LeiSbuca._in_pianta(p.global_position, lei.punto_sbuca.global_position),
+				LeiSbuca._in_pianta(p.global_position, lei._testa_prevista()), p.global_position.snapped(Vector3.ONE * 0.1), lei.punto_sbuca.global_position.snapped(Vector3.ONE * 0.1), lei.sta_aspettando()])
+		var q := PhysicsRayQueryParameters3D.create(p.get_eye_position(), lei._testa_prevista(), Layers.WORLD | Layers.PROPS, [p.get_rid()])
+		var h := p.get_world_3d().direct_space_state.intersect_ray(q)
+		print("  (abilitata %s, luci %s, muore %s, riparte %s, schermo libero %s; veli %s)" % [lei.abilitata, GameState.luci, GameState.is_dying, GameState.is_restoring(),
+				Dissolvenza.schermo_libero(get_tree()), get_tree().root.find_children("*", "ColorRect", true, false).filter(func(c: ColorRect) -> bool: return c.is_visible_in_tree() and c.color.a * c.modulate.a > 0.4).map(func(c: Node) -> String: return str(c.get_path()))])
+		print("  (davanti c'è %s)" % [h.collider.get_path() if h else "niente"])
+		return false
+	var occhio := Node3D.new()
+	level.add_child(occhio)
+	occhio.global_position = lei.medusa.call(&"get_eye_position")
+	check(await s.spruzza(occhio, func() -> bool: return lei.fase != LeiSbuca.Fase.GUARDA, 5.0), "un getto in faccia e se ne va")
+	occhio.queue_free()
+	check(await s.finche(func() -> bool: return lei.fase == LeiSbuca.Fase.FINITA, 30.0), "sparisce sott'acqua")
+	return not _fermo
+
+
+## A riempire la tanica nella sala morta: la prima vasca con dell'acqua a cui si arriva.
+func _acqua_della_sala() -> bool:
+	var vasche := level.find_children("*", "WaterTank", true, false).filter(func(t: WaterTank) -> bool:
+		return t.is_visible_in_tree() and t.suckable and t.get_liters() > 15.0 and t.global_position.y > -1.5 and t.global_position.y < 1.5 and t.global_position.z < 20.0 and t.fill_pigment == "")
+	vasche.sort_custom(func(a: Node3D, b: Node3D) -> bool: return a.global_position.distance_to(p.global_position) < b.global_position.distance_to(p.global_position))
+	for t: WaterTank in vasche:
+		var c := t.global_position
+		var verso := (p.global_position - c) * Vector3(1, 0, 1)
+		var q := c + verso.normalized() * (maxf(t.inner_size.x, t.inner_size.z) * 0.5 + 0.9)
+		if s.strada(Vector3(q.x, p.global_position.y, q.z), 14000, 1.2).is_empty():
+			continue
+		if not await s.trova("a prendere acqua (%s)" % t.name, Vector3(q.x, p.global_position.y, q.z)):
+			return false
+		if await s.aspira(Vector3(c.x, t.get_surface_global_y(), c.z).lerp(p.global_position, 0.35) * Vector3(1, 0, 1) + Vector3.UP * t.get_surface_global_y(), 18.0, 8.0):
+			return true
+	check(false, "nella sala morta non si trova acqua")
+	return false
+
+
+func _acquari() -> bool:
+	print("Gli acquari e il portone della torre")
+	var e := level.find_children("*", "EnigmaAcquari", true, false)[0] as EnigmaAcquari
+	var giallo := e.get_node(^"AcquarioGiallo") as WaterTank
+	var blu := e.get_node(^"AcquarioBlu") as WaterTank
+	var misto := e.get_node(^"AcquarioMisto") as WaterTank
+	var ped := e.get_node(^"Pedana") as Node3D
+	var sopra := (ped.get_node(^"PianoForma") as Node3D).global_position
+	var portone := level.get(&"portone") as PortoneTorre
+	for t: WaterTank in [giallo, blu, giallo]:
+		var davanti := t.global_position + t.global_basis.z * (t.inner_size.x * 0.625 + 0.65)
+		if not await s.trova("davanti all'acquario %s" % t.name, Vector3(davanti.x, 0, davanti.z), 25.0):
+			return false
+		# (il colore butta via da solo l'acqua chiara che c'era)
+		await s.aspira(t.global_position + Vector3(0.0, t.get_level() * 0.5, 0.0), 19.9, 8.0)
+		check(WaterMix.frazione(p.water_pack.water_mix, t.fill_pigment) > 0.95 and _acqua() > 18.0, "la tanica è piena di %s" % t.fill_pigment)
+		var piede := sopra + ped.global_basis.x * 2.6
+		if _fermo or not await s.trova("ai piedi della pedana", Vector3(piede.x, 0, piede.z), 25.0) or not await s.vai("su per i gradini", [sopra]):
+			return false
+		var bersaglio := misto.global_position + Vector3(0.0, misto.inner_size.y * 0.6, 0.0) - misto.global_basis.z * misto.inner_size.x * 0.15
+		p.look_at_point(bersaglio)
+		Input.action_press(&"spray")
+		await s.finche(func() -> bool: return _acqua() <= 0.001, 12.0)
+		await s.passi(40)
+		Input.action_release(&"spray")
+		if not await s.vai("giù dalla pedana", [Vector3(piede.x, 0, piede.z)]):
+			return false
+	check(await s.finche(func() -> bool: return portone.is_aperto() and level.get(&"sala_torre") != null, 120.0), "due gialli e un blu: verde, e il portone della torre si apre")
+	return not _fermo
+
+
+func _torre() -> bool:
+	print("La torre")
+	if not await s.trova("al portone", Vector3(18.6, 0, -15.0), 25.0) or not await s.vai("dentro la torre", [Vector3(19.8, 0, -15.0), Vector3(22.4, 0, -15.0)]):
+		return false
+	check(bool(level.get(&"_dentro_torre")), "si entra nella sala della torre")
+	return not _fermo

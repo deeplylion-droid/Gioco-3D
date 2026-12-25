@@ -61,8 +61,17 @@ corrente non si ferma più. Se la scena si inceppa, `FiumeLento` riparte da solo
 - **Il corridoio finale** (`lei_sotto_i_piedi.gd`, nodo `CorridoioFinale`): lei nuota a pancia in su sotto la griglia, al tuo passo, l'occhio che ti
   segue; quando la nave pende l'onda la porta più su. Non prende, e in fondo va giù. `labirinto_corridoio.jpg`.
 - Al primo incrocio l'ora NON torna indietro (`INDIETRO[0]`): lì il giocatore deve cascarci, il dubbio viene al secondo.
-- **Mancano al labirinto**: i suoni suoi, il retro delle quinte in legno, l'ombra e il riflesso bugiardi, una quinta che da J1 nasconda i fogli di J2,
-  una prova coi tempi di un giocatore vero.
+- **Suoni del labirinto** (`genera_fiume.py`): nel corridoio finale tre secondi di silenzio (restano i tuoi passi), poi a ogni passo le nocche di lei
+  scorrono sulle sbarre (`nocche_sbarre`); ti fermi, si fermano (`LeiSottoIPiedi.SILENZIO`, `RITARDO`). Sciacquio sotto la griglia, e ogni 6-13 s
+  una quinta che respira alle tue spalle (`tela_quinta`). **Mai ascoltati da una persona**: controllati solo a numeri.
+- **Il riflesso dice la verità**: nell'acqua dei tre anelli sbagliati dopo il primo, dove sulla tela c'è il sole si riflette un occhio
+  (`riflesso_bugiardo.gdshader`, `BUGIARDI`). Le due facce di ogni quinta portano ognuna il cielo della sua cella.
+- **Da J1 non si vedono i fogli di J2**: fra C3 e C4 c'è una quinta in mezzo e si passa ai lati (82 cm). Dall'approdo le quinte mostrano il retro,
+  assi e tela grezza. Scatti: `labirinto_riflesso_corridoio.jpg`.
+- **Corretti dopo il collaudo**: la luce di lei che gira sotto la griglia in partita non si accendeva (le si dava una mesh come acqua), e gli scatti fino a
+  `labirinto_incroci.jpg` la mostravano perché l'accendeva il banco di prova: quella vera è in `labirinto_luce_vera.jpg`, ultimo riquadro (nome `lab_vera`, niente
+  acceso a mano). Il bambino di J4 ha la griglia sotto i piedi (`labirinto_piedi_j4.jpg`). Cordoli delle buche gialli. Luce del tramonto spostata su J3.
+- **Mancano al labirinto**: una prova coi tempi di un giocatore vero, l'ascolto dei suoni, un po' di luce sul retro delle quinte dall'approdo.
 - **Transenne cadute**: cadono sempre verso fuori, così nessun sorteggio può chiudere la fila.
 - **Raccordo con le rapide**: si sbocca al pianerottolo T del raccordo, poi C2 a piedi fino alla porta di servizio.
 

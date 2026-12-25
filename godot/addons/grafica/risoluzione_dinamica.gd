@@ -67,6 +67,18 @@ func _scelta_cambiata(chiave: String, _v: Variant) -> void:
 	_vai(0)
 
 
+## Si comincia dal gradino [param g] (la prova di QualitaAutomatica): 2 è 0,77 e 3 è 0,67, anche se il preset parte già più in basso.
+func parti_da(g: int) -> void:
+	_calcola_gradini()
+	var quale := 0
+	if g > 0:
+		for i in gradini.size():
+			if is_equal_approx(float(gradini[i].get("scala_rendering", 1.0)), SCALE[g - 1]):
+				quale = i
+				break
+	_vai(quale)
+
+
 ## Ogni gradino è tutta la riduzione da mettere sopra le scelte del giocatore: prima la risoluzione, poi gli effetti.
 func _calcola_gradini() -> void:
 	gradini = [{}]

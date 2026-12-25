@@ -82,7 +82,8 @@ func _tunnel() -> SalaSottomarino:
 
 
 ## Una ripartenza: aspetta il tunnel e il giocatore, poi lo schermo libero, poi 5 s.
-func _ripartenza(nome: String, vecchio: int) -> void:
+## [param dal_vetro]: è la prima entrata, lei non riemerge al timer: arriva da fuori dal vetro (SceneTunnel, 0.8.0).
+func _ripartenza(nome: String, vecchio: int, dal_vetro := false) -> void:
 	var t0 := Time.get_ticks_usec()
 	_riemersa_us = 0
 	# il tunnel nuovo e il momento in cui riparte (riparti_da, nel _ripristina_sottomarino della sala)
@@ -113,11 +114,14 @@ func _ripartenza(nome: String, vecchio: int) -> void:
 	var lungo: float = _lunghi[0] if not _lunghi.is_empty() else 0.0
 	check(lungo <= MASSIMO_MS, "%s: nei 5 s dopo lo schermo libero il fotogramma più lungo è %.1f ms (al più %.0f; i tre più lunghi %s ms)" % [
 			nome, lungo, MASSIMO_MS, ", ".join(PackedStringArray(tre))])
-	while _riemersa_us == 0 and Time.get_ticks_usec() - t_riparte < 20e6:
-		await get_tree().process_frame
-	var dopo := (_riemersa_us - t_riparte) / 1e6
-	check(_riemersa_us > 0 and dopo >= RIEMERGE_DA and dopo <= RIEMERGE_A,
-			"%s: lei riemerge %.2f s dopo la ripartenza nel tunnel, al timer di 2 s (fra %.2f e %.2f)" % [nome, dopo, RIEMERGE_DA, RIEMERGE_A])
+	if dal_vetro:
+		check(_riemersa_us == 0 and tun.scene.aspetta_il_vetro(), "%s: è la prima entrata, lei aspetta fuori dal vetro" % nome)
+	else:
+		while _riemersa_us == 0 and Time.get_ticks_usec() - t_riparte < 20e6:
+			await get_tree().process_frame
+		var dopo := (_riemersa_us - t_riparte) / 1e6
+		check(_riemersa_us > 0 and dopo >= RIEMERGE_DA and dopo <= RIEMERGE_A,
+				"%s: lei riemerge %.2f s dopo la ripartenza nel tunnel, al timer di 2 s (fra %.2f e %.2f)" % [nome, dopo, RIEMERGE_DA, RIEMERGE_A])
 	# le forme del tunnel uguali a quelle calcolate da capo (un tunnel nuovo costruito subito accanto, senza le tenute)
 	var date: Array = FormeTunnel._cache.get(tun.get_instance_id(), [])
 	var tenute := FormeTunnel._TENUTE.dati.duplicate()
@@ -147,7 +151,7 @@ func _run() -> void:
 	check(not FormeTunnel.ha_tenute(), "con una partita nuova nessuna forma tenuta")
 	# F9 Tunnel: il primo checkpoint del tunnel, dalla schermata di caricamento
 	MenuProva.parti(get_tree(), "tunnel")
-	await _ripartenza("F9 Tunnel", 0)
+	await _ripartenza("F9 Tunnel", 0, true)
 	check(FormeTunnel.ha_tenute(), "F9 Tunnel: le forme tenute per le ripartenze")
 	var tenute: Array = FormeTunnel._TENUTE.dati[1]
 	# due morti di fila: le forme sono quelle tenute
@@ -165,7 +169,7 @@ func _run() -> void:
 	var vecchio2 := GameState.player.get_instance_id() if GameState.player else 0
 	GameState.prepara_ripresa(d)
 	get_tree().change_scene_to_file(GameState.SCENA_CARICAMENTO)
-	await _ripartenza("Continua", vecchio2)
+	await _ripartenza("Continua", vecchio2, true)
 	check(FormeTunnel.ha_tenute() and not is_same(FormeTunnel._TENUTE.dati[1], tenute), "Continua: le forme di nuovo tenute, ricalcolate")
 	print("RISULTATO: %d controlli ok, %d falliti" % [_ok, _ko])
 	Game.esci(1 if _ko > 0 else 0)

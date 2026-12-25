@@ -63,7 +63,7 @@ func _run() -> void:
 	var su := 0
 	for n in OrdineSala.SDRAI:
 		var s := level.find_child(n, true, false) as Node3D
-		su += 1 if Vector2(s.global_position.x, s.global_position.z).distance_to(Vector2(0, OrdineSala.CATASTA.z)) < 0.8 else 0
+		su += 1 if Vector2(s.global_position.x, s.global_position.z).distance_to(Vector2(OrdineSala.CATASTA.x, OrdineSala.CATASTA.z)) < 0.8 else 0
 	check(su == 6, "sei sdrai contro la porta (%d)" % su)
 	check((level.find_child("ogg_lettino_plastica_22", true, false) as Node3D).global_position == fermo, "uno resta al suo posto")
 	check(cielo.palma_caduta.global_basis.y.normalized().dot(Vector3.UP) > 0.99, "la palma è in piedi")

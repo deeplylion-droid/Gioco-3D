@@ -724,11 +724,23 @@ func _vista_libera(cam: Camera3D) -> bool:
 ## dei materiali per lo scuro): da chiamare mentre si costruisce la zona, così alla comparsa non si istanzia niente.
 ## Con [param fase] 0, 1, 2 una parte alla volta, in fotogrammi diversi (la costruzione a pezzi della torre): il
 ## modello, le ossa morbide, i materiali. Senza, tutto insieme. Ogni parte una volta sola.
+## Due passi facoltativi prima di [method prepara_lei], uno per fotogramma: 0 il nodo con le sue forme, 1 il modello tirato fuori dalla
+## scena, ancora fuori dall'albero. (Tutto insieme era un passo da 100-118 ms in CI col corpo nuovo di lei.)
+func prima_di_lei(fase: int) -> void:
+	if Engine.has_meta(&"oblo_senza_preparazione"):
+		return
+	if fase == 0 and lei == null:
+		_crea_lei()
+	elif fase == 1 and lei and lei.lei == null:
+		lei.tira_fuori_il_modello()
+
+
 func prepara_lei(fase := -1) -> void:
 	if Engine.has_meta(&"oblo_senza_preparazione"):
 		return
-	if fase <= 0 and lei == null:
-		_crea_lei()
+	if fase <= 0 and (lei == null or lei.lei == null):
+		if lei == null:
+			_crea_lei()
 		lei.prepara(centro_vetro(), normale(), posa, false)
 	if lei == null or not lei.tieni:
 		return

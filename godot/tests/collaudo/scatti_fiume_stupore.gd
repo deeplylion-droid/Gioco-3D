@@ -36,6 +36,9 @@ const LABIRINTO := {
 	"lab_tramonto": ["D6", Vector3(0, 0, 0.9), Vector3.FORWARD, true],
 	"lab_j4": ["C8", Vector3(1.0, 0, 0), Vector3.LEFT, false],
 	"lab_notte": ["A9", Vector3(0, 0, -0.6), Vector3.BACK, true],
+	"lab_riflesso2": ["B4", Vector3(0.9, 0, 0), Vector3(-1, -0.42, 0), false],
+	"lab_riflesso4": ["C7", Vector3(0, 0, -0.9), Vector3(0, -0.42, 1), false],
+	"lab_retro": ["C1", Vector3(-1.5, -1.05, 6.0), Vector3(-0.35, 0.12, -1), false],
 	"lab_giu": ["A6", Vector3.ZERO, Vector3(0, -0.6, 1.0), true],
 }
 
@@ -145,6 +148,28 @@ func _run() -> void:
 			fin._z = c.z + LeiSottoIPiedi.AVANTI
 			fin.metti(0.0)
 			await _in_piedi(nome, c + Vector3.UP * 1.6, c + (Vector3(0, 0.0, 1.05) if nome != "fin_avanti" else Vector3(0, 0.7, 3.0)), NAN)
+	if "lab_vera" in solo:      # (la luce di lei come in partita: niente acceso a mano, si aspetta che passi)
+		var lab: LabirintoCieli = _fiume.labirinto
+		var c := LabirintoCieli.centro("D5")
+		_p.set_physics_process(false)
+		_p.global_position = c
+		_p.reset_physics_interpolation()
+		_p.look_at_point(c + Vector3(0, 0.9, -3.0))
+		for i in 900:
+			await get_tree().process_frame
+			var l: OmniLight3D = lab.lei.get(&"_luce") if lab.lei else null
+			if l and l.visible and l.light_energy > 2.0 and l.global_position.distance_to(c + Vector3(0, -0.6, -1.2)) < 1.4:
+				print("lab_vera: energia %.2f dopo %d fotogrammi" % [l.light_energy, i])
+				break
+		lab.set_process(false)
+		if lab.lei:
+			lab.lei.set_physics_process(false)
+			lab.lei.set_process(false)
+		await _scatta("lab_vera", 3)
+		lab.set_process(true)
+	if "lab_piedi" in solo:      # (i piedi del bambino di J4 sulla griglia)
+		var cb := LabirintoCieli.centro("B8")
+		await _in_piedi("lab_piedi", LabirintoCieli.centro("C8") + Vector3(-0.95, 1.6, 0.35), cb + Vector3(0.45, 0.35, 0.35), NAN)
 	for nome: String in LABIRINTO:
 		if nome in solo:
 			var d: Array = LABIRINTO[nome]
