@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cmy4w0wd85iju"
-path="res://.godot/imported/grancassa_Image_0.jpg-43c6394fd148624e7e6459cd30ec380b.ctex"
+path.s3tc="res://.godot/imported/grancassa_Image_0.jpg-43c6394fd148624e7e6459cd30ec380b.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "ac0dee7badd6d67fb418d07baed8ebca"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/show_quinte/grancassa_Image_0.jpg"
-dest_files=["res://.godot/imported/grancassa_Image_0.jpg-43c6394fd148624e7e6459cd30ec380b.ctex"]
+dest_files=["res://.godot/imported/grancassa_Image_0.jpg-43c6394fd148624e7e6459cd30ec380b.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

@@ -47,7 +47,25 @@ uguali su `lavoro/stupore` senza le mani (provato in un albero a parte).
 - La rastrelliera con la C1 al posto della pistola giocattolo, e il tubo morbido: quello di adesso è rigido.
 - `riposo`: la lancia copre un po' più schermo di prima; se dà fastidio si abbassa in `Corpo.POSTI`.
 - Il fiato (sezione 8): servono 28 registrazioni dell'audio; il ritmo c'è già (`Corpo.fiato()`).
-- Il volantino a tre tirate: la funzione c'è, la chiamata va messa in `chiudi_portello` da chi tiene la stazione.
 - Le otto tracce sulle mani, i giri in più del segno, la mano sul negatoscopio, le mani di lei ai lati del viso.
 - L'ultimo fotogramma del capitolo (le mani che ti tengono sono due): aspetto la scena del finale.
 - Bordi, acqua alta, risalite (11): con le zone nuove.
+
+## 0.8.0
+
+| Cosa vede il giocatore | Dove | Per tornare indietro |
+|---|---|---|
+| Due mani sul volantino: portello del finale (un passo avanti, tre tirate, un passo indietro), porta stagna degli interni, camere stagne | `mani_scala.gd`, `sala_sottomarino.gd`, `porta_stagna_interni.gd`, `camera_stagna.gd` | `SalaSottomarino.mani_sul_volantino = false`; `gesto = &"nessuno"` |
+| Tira la carta, prova la maniglia, suona il fischietto (va alla bocca e torna al suo posto), passa la mano sullo specchio (la striscia si apre con la mano), tira il fiocco, prendi la paperella (sul palmo, una strizzata) | `mani_gesti.gd`, `gesto` e `mano_su` negli interni | `gesto = &"tocca"` |
+| La keycard in mano mentre si striscia | `mani_gesti.gd` | |
+| Tu nel vetro nero del finale: giacca e cappuccio, sotto niente | `partitura_finale.gd`, `CorpoOmbra` | togliere il nodo `TuNelVetro` |
+| Nei tubi l'ombra è il corpo vero, sdraiato con la lancia | `serpentone.gd` (`CorpoOmbra`, posa `sdraiato`) | |
+| Impronte bagnate: più piene, lucide, con le colature; asciugano in 80 secondi | `mani_strada.gd`, `tools/blender/mani_impronta_bagnata.py` | `ManiStrada.impronte = false` |
+| Paura: tremito per 26 secondi dopo una presa, dita che si riassestano e stringono quando lei canta, presa che cede quando va via la luce | `mani_paura.gd` | `PauraMani.attiva = false`; spenta con «meno movimento» |
+| Il segno è una frustata irregolare con la pelle gonfia; pieghe più scure; lancia a riposo più bassa e più a destra | `pelle_viva.gdshader`, `Corpo.POSTI` | |
+
+Corretto: l'oggetto appena preso stava per un fotogramma davanti agli occhi; chinandosi si vedeva la bocca della manica.
+
+Non provato: costo sulla scheda vera, gli interni e le camere stagne interi con lo schermo (solo gli oggetti veri in una stanza
+di prova, e il portello nella stanza vera del finale), il tremito a occhio, l'ombra nuova nei tubi.
+Mancano: la leva della sala pompe (sta dietro la grata e si tira col getto), le valvole della torre (non trovate), il telo del teatro d'ombre (il corpo è pronto: `con_lancia`, `tende`, `solleva`, `mano_sinistra()`; lo aggancia show-quinte sul suo ramo).

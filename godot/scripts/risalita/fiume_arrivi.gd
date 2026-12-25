@@ -18,7 +18,10 @@ signal finito_arrivo(come: Arrivo, respinto: bool)
 const VUOTO := 8.0
 ## Il primo giro: tratto e metro di ogni arrivo.
 const PRIMO_GIRO := [[&"Giusto1", 1.5, Arrivo.SOTTO], [&"Giusto1", 18.8, Arrivo.MANO], [&"Giusto2", 1.0, Arrivo.DIETRO],
-	[&"Giusto2", 22.0, Arrivo.DAVANTI]]
+	[&"Giusto2", 22.0, Arrivo.DAVANTI], [&"Sbagliato1", 1.5, Arrivo.SOTTO]]
+## Dal secondo giro passa sotto anche all'imbarco, a questo metro: ti alza e ti posa, non attacca (lì non si viene morsi). È per chi
+## resta seduto senza fare niente, che sbaglia sempre il bivio 1 e non arriva mai ai posti del primo giro (test_fermo_sul_fiume).
+const ALL_IMBARCO := 7.0
 ## Quanto pesa la mano (gradi), quanto aspetta prima di artigliare (s), quanto getto la stacca (s).
 const MANO_GRADI := 9.0
 const MANO_ARTIGLIA := 5.0
@@ -29,6 +32,7 @@ var fiume: FiumeLento
 var acqua: FiumeAcqua
 ## Falso: lo squalo della 0.6.1, tre attacchi da dietro a giro.
 var attivi := true
+const IMBARCO := 100      # (in _fatti: passato sotto all'imbarco in questo giro)
 var in_corso := -1
 var ultimo := -1
 ## Quando comincia il prossimo a caso (s), dal secondo giro.
@@ -104,6 +108,9 @@ func _physics_process(delta: float) -> void:
 		return
 	_pausa -= delta
 	if fiume.tratto == fiume.imbarco:
+		if fiume.giri > 0 and fiume.s > ALL_IMBARCO and fiume.s < ALL_IMBARCO + 6.0 and not _fatti.has(IMBARCO):
+			_fatti[IMBARCO] = true
+			comincia(Arrivo.SOTTO)
 		return
 	if fiume.giri == 0 and fiume.morsi == 0:
 		for i in PRIMO_GIRO.size():

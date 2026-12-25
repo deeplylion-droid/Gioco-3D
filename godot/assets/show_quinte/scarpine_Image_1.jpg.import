@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cr0myipcpmt0v"
-path="res://.godot/imported/scarpine_Image_1.jpg-0bbc2b502e8474bca065745fbb9249d4.ctex"
+path.s3tc="res://.godot/imported/scarpine_Image_1.jpg-0bbc2b502e8474bca065745fbb9249d4.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "b3350c1e9f56d76fc57508499636894d"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/show_quinte/scarpine_Image_1.jpg"
-dest_files=["res://.godot/imported/scarpine_Image_1.jpg-0bbc2b502e8474bca065745fbb9249d4.ctex"]
+dest_files=["res://.godot/imported/scarpine_Image_1.jpg-0bbc2b502e8474bca065745fbb9249d4.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

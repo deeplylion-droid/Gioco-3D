@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://d4nji7p3bw2yx"
-path="res://.godot/imported/lavagna_luminosa_Image_0.jpg-9b08e5d5277f9f6355efdd3b31ba8248.ctex"
+path.s3tc="res://.godot/imported/lavagna_luminosa_Image_0.jpg-9b08e5d5277f9f6355efdd3b31ba8248.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "6a43845c3d53f831fadce495759e625a"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/show_quinte/lavagna_luminosa_Image_0.jpg"
-dest_files=["res://.godot/imported/lavagna_luminosa_Image_0.jpg-9b08e5d5277f9f6355efdd3b31ba8248.ctex"]
+dest_files=["res://.godot/imported/lavagna_luminosa_Image_0.jpg-9b08e5d5277f9f6355efdd3b31ba8248.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0

@@ -353,7 +353,10 @@ func _adesivi(t: VBoxContainer) -> void:
 func _chiedi_tasto(azione: StringName, joypad: bool, b: Button) -> void:
 	_aspetta = [azione, joypad, b]
 	b.text = Lingua.t("premi…")
-	spiega("Premi un tasto del joypad. Start per lasciare com'è." if joypad else "Premi un tasto o un bottone del mouse. Esc per lasciare com'è.")
+	if joypad:
+		_scrivi(Lingua.t("Premi un tasto del joypad. %s per lasciare com'è.") % Tasti.nome_evento(Rimappa.evento(&"pause", true)))
+	else:
+		spiega("Premi un tasto o un bottone del mouse. Esc per lasciare com'è.")
 
 
 func _prendi_tasto(e: InputEvent) -> void:
