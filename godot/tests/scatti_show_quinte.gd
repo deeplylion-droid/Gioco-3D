@@ -340,6 +340,9 @@ func _fossa() -> void:
 		t += 1
 		await get_tree().physics_frame
 	disegna(true)
+	var ru := RubaOmbra.new()
+	ru._acceso = 1.0
+	ru._nel_palmo(g, p, 0.0)
 	await scatto("fossa_su", 4)
 
 
@@ -432,3 +435,31 @@ func _riflesso() -> void:
 		await get_tree().physics_frame
 	disegna(true)
 	await scatto("riflesso_va", 3)
+
+
+## La quinta che sale, giù e a metà, dal pianerottolo.
+func _quinta() -> void:
+	zona.sipario.gia_aperto()
+	zona.dietro.accendi(true)
+	metti(Vector3(2.9, 1.5, -7.45), Vector3(5.4, 3.5, -8.0))
+	await fisica(60)
+	await scatto("quinta_giu", 4)
+	AttesaZone.pronta(&"vasca_show")
+	metti(Vector3(3.6, 1.95, -7.45), Vector3(5.6, 3.6, -8.1))
+	await fisica(56)
+	await scatto("quinta_su", 4)
+
+
+## Lo specchio la seconda volta: il riflesso di spalle. E i nastri da vicino.
+func _spalle() -> void:
+	var s := zona.camerini.specchio
+	s.accendi()
+	mondo(Vector3(-37.2, 0, 41.2), Vector3(-36.4, 1.45, 39.0))
+	await fisica(200)
+	s._giacca.fase = GemellaGiacca.Fase.ANDATA
+	s._giacca.uscito()
+	await fisica(30)
+	await scatto("riflesso_spalle", 3)
+	mondo(Vector3(-34.6, 0, 43.2), Vector3(-34.9, 1.5, 44.2))
+	await fisica(60)
+	await scatto("nastri_vicino", 3)

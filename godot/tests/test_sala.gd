@@ -147,6 +147,8 @@ func _run() -> void:
 	if interni:
 		# Con gli interni lo zaino è nello stanzino dei bagnini: si prende da lì.
 		check(level.get_node_or_null("PostazioneBagnini") == null, "con gli interni la rastrelliera della sala non c'è")
+		for r in interni.find_children("*", "RegaloZaino", true, false):
+			(r as RegaloZaino).scarta(true)
 		var picks := interni.find_children("*", "PackPickup", true, false)
 		check(picks.size() == 1, "lo zaino è nello stanzino degli interni")
 		var pack_holder: Node = (picks[0] as Node).get(&"remove_node") if picks.size() > 0 else null
