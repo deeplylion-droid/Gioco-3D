@@ -3372,7 +3372,9 @@ func _stazione(o: Dictionary) -> void:
 	_crollo_lastre(stazione, float(o["s"]), float(o["lungo"]), lato, true)
 	# (davanti alla bocca bassa solo la fascia: la luce sta dietro, in fondo al collo, così si legge che si passa carponi)
 	var fuori: Array = [_fascia_bocca.bind(stazione, float(o["s"]) - GALLERIA_BOCCA * 0.5, lato, piano + GALLERIA_ALTA),
-			_lampada.bind(stazione, float(o["s"]) + float(o["lungo"]) + GALLERIA_BOCCA * 0.5, lato, piano + 2.6, 3.0)]
+			_lampada.bind(stazione, float(o["s"]) + float(o["lungo"]) + GALLERIA_BOCCA * 0.5, lato, piano + 2.6, 9.0),
+			# (e una più avanti, forte: uscendo dal buio si vede da che parte si riprende)
+			_lampada.bind(get_node(^"Luci"), 221.0, lato, piano + 2.9, 14.0)]
 	aggiungi_passi(stazione.passi() + fuori + [func() -> void:
 		# (un nome fisso anche alle strisce nere della fascia, la mesh dopo le gialle, per il controllo di posizionamento)
 		var gialla := stazione.get_node_or_null(^"Fascia")
