@@ -51,7 +51,7 @@ func _ready() -> void:
 			# le punte al muro (verso +x), appena aperte, mai due uguali; il sinistro è il destro allo specchio
 			s.transform = Transform3D(Basis(Vector3.UP, PI * 0.5 + (0.07 if lato == 0 else -0.09) + 0.02 * sin(i * 3.1))
 					* Basis.from_scale(Vector3(k if lato == 0 else -k, k, k)), Vector3(0.0, 0.0, (-0.27 if lato == 0 else 0.27) * alto))
-		_colora(paio, COLORI[i], 0.30 if i == 6 else 0.16)
+		_colora(paio, (COLORI[i] as Color).darkened(0.22), 0.09 if i == 6 else 0.045)
 		if i == 6:
 			_tue = paio
 	var cs := CollisionShape3D.new()
