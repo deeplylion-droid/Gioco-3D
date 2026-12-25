@@ -18,6 +18,9 @@ corretto nelle stelle delle porte), si vede la cima a cui è appesa e i capi cad
 (`SiparioBagnato.chiama`), che si spegne quando comincia lo spettacolo; la stoffa rimanda quel tanto che fa vedere le file. Dietro il telo bagnato la luce arriva al
 viso e non alla pancia. La strada della platea misura 1,3 col medio e 2,3 col basso: sotto la soglia di 4, per scelta (una cosa sola che chiama).
 
+La sedia da grandi è solida (spenta da seduti) e in mezzo alle tre file c'è un passaggio: ci si alza andando dritti. La rete della cabina è una lastra
+sola (`rete_fili.gdshader`), i nastri hanno ognuno le sue pieghe, sulla parete dei ricambi ci sono le forme di due mani che mancano.
+
 **Le due paure nuove** (prova: `test_show_paure.gd`)
 - **L'ombra rubata** (`ruba_ombra.gd`, segno B, una volta per partita, 13 s, non ti prende). Silenzio; una mano da un metro e mezzo gonfia il telo;
   si accende il rosa e la mano, enorme, afferra la tua ombra e la porta via. La luce la segue e resta sul telo vuoto; lei si alza dalla fossa lì davanti. Nel suo palmo più alto si vede ancora la tua ombra che si dibatte
