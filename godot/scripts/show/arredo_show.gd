@@ -9,20 +9,24 @@ var nido: Array[Node3D] = []
 var _ferro: StandardMaterial3D
 
 
+## Vero: un pezzo per fotogramma, con [method costruisci]; se no tutto nel _ready.
+var a_pezzi := false
+
+
 func _ready() -> void:
+	if not a_pezzi:
+		costruisci()
+
+
+func costruisci() -> void:
 	_ferro = StandardMaterial3D.new()
 	_ferro.albedo_color = Color(0.13, 0.13, 0.15)
 	_ferro.metallic = 0.65
 	_ferro.roughness = 0.5
-	_sedili()
-	_fondale()
-	_quinte()
-	_grigliato()
-	_castello()
-	_ringhiere()
-	_scalette()
-	_vetri()
-	_nido()
+	for f: Callable in [_sedili, _fondale, _quinte, _grigliato, _castello, _ringhiere, _scalette, _vetri, _nido]:
+		f.call()
+		if a_pezzi and is_inside_tree():
+			await get_tree().process_frame
 
 
 func _sedili() -> void:
@@ -103,7 +107,7 @@ func _ciabatte(posti: Array) -> void:
 	var fonte: MeshInstance3D = s.find_children("*", "MeshInstance3D", true, false)[0]
 	var mm := MultiMesh.new()
 	mm.transform_format = MultiMesh.TRANSFORM_3D
-	mm.mesh = fonte.mesh
+	mm.mesh = PezziVasca.leggera(fonte.mesh, 700)
 	var rng := RandomNumberGenerator.new()
 	rng.seed = 11
 	var lista := []
@@ -255,6 +259,8 @@ func _castello() -> void:
 	var sm := SphereMesh.new()
 	sm.radius = 0.15
 	sm.height = 0.32
+	sm.radial_segments = 16
+	sm.rings = 8
 	t.mesh = sm
 	t.material_override = nero
 	t.position = Vector3(0, 0.84, 0)
@@ -341,12 +347,12 @@ func _nido() -> void:
 	var b := CassaShow._ingombro(g)
 	var mm := MultiMesh.new()
 	mm.transform_format = MultiMesh.TRANSFORM_3D
-	mm.mesh = sorgente.mesh
+	mm.mesh = PezziVasca.leggera(sorgente.mesh, 2000)
 	var n := 32
 	mm.instance_count = n
 	var lista := []
 	var centro := Vector3(5.2, StrutturaShow.FONDO, 1.6)
-	var punti := sorgente.mesh.get_faces()
+	var punti := mm.mesh.get_faces()
 	for i in n:
 		var a := i * 2.399
 		var giro := 0.55 + 0.34 * sqrt(float(i)) 

@@ -7489,6 +7489,116 @@
   "lufs": -26.5,
   "lufs_max": -24.0
  },
+ "lei/lei_conta_a": {
+  "file": "res://audio/lei/lei_conta_a.ogg",
+  "canali": 1,
+  "durata": 5.085,
+  "loop": false,
+  "fonte": "sintesi",
+  "nota": "la mente di lei (24 dicembre), sintesi del progetto: la conta, nota a",
+  "lufs": -24.0,
+  "lufs_max": -19.0
+ },
+ "lei/lei_conta_b": {
+  "file": "res://audio/lei/lei_conta_b.ogg",
+  "canali": 1,
+  "durata": 5.085,
+  "loop": false,
+  "fonte": "sintesi",
+  "nota": "la mente di lei (24 dicembre), sintesi del progetto: la conta, nota b",
+  "lufs": -23.6,
+  "lufs_max": -18.4
+ },
+ "lei/lei_conta_c": {
+  "file": "res://audio/lei/lei_conta_c.ogg",
+  "canali": 1,
+  "durata": 5.083,
+  "loop": false,
+  "fonte": "sintesi",
+  "nota": "la mente di lei (24 dicembre), sintesi del progetto: la conta, nota c",
+  "lufs": -24.0,
+  "lufs_max": -17.5
+ },
+ "lei/lei_conta_d": {
+  "file": "res://audio/lei/lei_conta_d.ogg",
+  "canali": 1,
+  "durata": 5.085,
+  "loop": false,
+  "fonte": "sintesi",
+  "nota": "la mente di lei (24 dicembre), sintesi del progetto: la conta, nota d",
+  "lufs": -24.0,
+  "lufs_max": -17.7
+ },
+ "lei/lei_conta_e": {
+  "file": "res://audio/lei/lei_conta_e.ogg",
+  "canali": 1,
+  "durata": 5.085,
+  "loop": false,
+  "fonte": "sintesi",
+  "nota": "la mente di lei (24 dicembre), sintesi del progetto: la conta, nota e",
+  "lufs": -24.0,
+  "lufs_max": -17.9
+ },
+ "lei/lei_conta_f": {
+  "file": "res://audio/lei/lei_conta_f.ogg",
+  "canali": 1,
+  "durata": 5.085,
+  "loop": false,
+  "fonte": "sintesi",
+  "nota": "la mente di lei (24 dicembre), sintesi del progetto: la conta, nota f",
+  "lufs": -23.7,
+  "lufs_max": -17.2
+ },
+ "lei/lei_conta_g": {
+  "file": "res://audio/lei/lei_conta_g.ogg",
+  "canali": 1,
+  "durata": 5.085,
+  "loop": false,
+  "fonte": "sintesi",
+  "nota": "la mente di lei (24 dicembre), sintesi del progetto: la conta, nota g",
+  "lufs": -24.0,
+  "lufs_max": -18.5
+ },
+ "lei/lei_conta_h": {
+  "file": "res://audio/lei/lei_conta_h.ogg",
+  "canali": 1,
+  "durata": 5.083,
+  "loop": false,
+  "fonte": "sintesi",
+  "nota": "la mente di lei (24 dicembre), sintesi del progetto: la conta, nota h",
+  "lufs": -24.0,
+  "lufs_max": -17.9
+ },
+ "lei/lei_conta_i": {
+  "file": "res://audio/lei/lei_conta_i.ogg",
+  "canali": 1,
+  "durata": 5.085,
+  "loop": false,
+  "fonte": "sintesi",
+  "nota": "la mente di lei (24 dicembre), sintesi del progetto: la conta, nota i",
+  "lufs": -23.6,
+  "lufs_max": -18.2
+ },
+ "lei/lei_conta_l": {
+  "file": "res://audio/lei/lei_conta_l.ogg",
+  "canali": 1,
+  "durata": 5.765,
+  "loop": false,
+  "fonte": "sintesi",
+  "nota": "la mente di lei (24 dicembre), sintesi del progetto: la conta, nota l",
+  "lufs": -24.0,
+  "lufs_max": -20.3
+ },
+ "lei/lei_conta_l_giusta": {
+  "file": "res://audio/lei/lei_conta_l_giusta.ogg",
+  "canali": 1,
+  "durata": 5.765,
+  "loop": false,
+  "fonte": "sintesi",
+  "nota": "la mente di lei (24 dicembre), sintesi del progetto: la conta, nota l_giusta",
+  "lufs": -24.0,
+  "lufs_max": -20.2
+ },
  "lei/lei_conta_ultima": {
   "file": "res://audio/lei/lei_conta_ultima.ogg",
   "canali": 1,

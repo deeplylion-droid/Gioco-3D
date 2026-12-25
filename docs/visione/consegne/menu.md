@@ -35,3 +35,13 @@ Mezzo sopra e mezzo sotto il pelo dell'acqua. Scatti in `docs/visione/scatti/men
 - La barra della voce scelta segue `TreMani` (ottone, rosso dopo il blackout), anche nella pausa.
 - La campana è più bassa: l'occhio è il punto più luminoso sopra il pelo. Col preset basso una luce fredda tiene la cupola.
 - Le texture del vetro stanno in `assets/menu/vetro/`: `assets/menu/*.png` è escluso dal `.gitignore`.
+
+# 0.8.0
+
+## Tappa A, le visite (`menu_visite.gd`)
+- **Ritorno** (c'è un salvataggio e il capitolo non è finito): piedistallo vuoto, lei è davanti al vetro, di spalle. Scegliendo Continua si gira in
+  0,8 s, poi il nero.
+- **Alba** (`capitolo_finito`, scritto dal riepilogo): acqua calma e bassa, il cubo sul piedistallo coi piedi a mollo, niente lampi né luci
+  d'emergenza, la luce rosa lontana sotto. Una partita nuova la toglie.
+- **Notte** (0-5 del computer): sette lampadine rosse, lei le spegne una per volta da 9 s in poi. Si somma alle altre tranne l'alba.
+- Per provarle: `-- --visita=ritorno` (o `alba`, `notte`, `normale`).

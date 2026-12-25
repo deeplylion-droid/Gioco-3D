@@ -43,6 +43,13 @@ func avanzamento() -> float:
 	return clampf(maxf(chiara, sua) / LITRI, 0.0, 1.0)
 
 
+## Da che parte sta andando: da -1 (chiara, si ritrae) a 1 (sua, si sporge); 0 se non la colpisci. Si legge dalla prima
+## goccia: un terzo del gesto arriva subito, il resto coi litri.
+func verso() -> float:
+	var d := sua - chiara
+	return signf(d) * (0.35 + 0.65 * clampf(absf(d) / LITRI, 0.0, 1.0)) if absf(d) > 0.05 else 0.0
+
+
 func passo(delta: float) -> void:
 	_da += delta
 	if _da > PAUSA:

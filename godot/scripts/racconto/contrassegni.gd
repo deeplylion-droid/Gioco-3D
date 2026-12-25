@@ -106,8 +106,9 @@ static func _orma(padre: Node3D, punto: Vector3, verso: Vector3, lunga: float, p
 	d.size = Vector3(lunga * 0.5, 0.06, lunga)
 	d.texture_albedo = load(nome + ".png")
 	d.texture_orm = load(nome + "_orm.png")
+	d.texture_normal = load(nome + "_nrm.png")     # (il pelo gonfio dell'acqua: al buio si legge da lì)
 	d.modulate = Color(0.10, 0.12, 0.14, forza)
-	d.albedo_mix = 0.55
+	d.albedo_mix = 0.75
 	d.upper_fade = 0.1
 	d.lower_fade = 0.1
 	d.distance_fade_enabled = true

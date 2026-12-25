@@ -400,8 +400,8 @@ func _physics_process(delta: float) -> void:
 	if player == null:
 		return
 	var can_act := equipped and player.input_enabled and not player.is_on_ladder()
-	var want_suck := suck_enabled and can_act and Input.is_action_pressed("suck")
-	var want_spray := can_act and Input.is_action_pressed("spray") and not want_suck
+	var want_suck := suck_enabled and can_act and (Input.is_action_pressed("suck") or Input.is_action_just_pressed("suck"))
+	var want_spray := can_act and (Input.is_action_pressed("spray") or Input.is_action_just_pressed("spray")) and not want_suck
 	# Carica: tenendo premuto, il getto parte dopo spray_delay secondi.
 	if carica_vecchia and want_spray and not is_spraying and spray_delay > 0.0 and has_water():
 		if _charge_t == 0.0:
@@ -542,7 +542,7 @@ func _guarda(subito: bool, delta: float) -> void:
 	var f_meglio := 1.0
 	if not r.is_empty():
 		mira_punto = r.position
-		mira_cosa = r.collider
+		mira_cosa = _bersaglio_di(r.collider, r.position)
 		_mira_normale = r.normal
 		f_meglio = da.distance_to(r.position) / mira_lontano
 		mira_distanza = f_meglio * mira_lontano
@@ -610,6 +610,13 @@ func _on_arrivato(litri: float, acqua: Dictionary, cosa: Object, punto: Vector3,
 	_arrivata(litri, acqua, cosa, punto, normale, verso)
 
 
+func _bersaglio_di(cosa: Object, punto: Vector3) -> Object:
+	if cosa is WaterHitbox or cosa is RigidBody3D or cosa is Node and (cosa as Node).is_in_group(&"water_catchers"):
+		return cosa
+	var b := WaterHitbox.sotto_la_pelle(player.get_world_3d().direct_space_state, punto)
+	return b if b else cosa
+
+
 ## L'acqua è arrivata: la riceve quello che ha colpito, e la vasca in cui è caduta.
 func _arrivata(litri: float, acqua: Dictionary, cosa: Object, punto: Vector3, normale: Vector3, verso: Vector3) -> void:
 	if litri <= 0.0:
@@ -617,7 +624,7 @@ func _arrivata(litri: float, acqua: Dictionary, cosa: Object, punto: Vector3, no
 	has_hit = true
 	hit_point = punto
 	hit_normal = normale if normale.length_squared() > 0.0001 else Vector3.UP
-	hit_collider = cosa if is_instance_valid(cosa) else null
+	hit_collider = _bersaglio_di(cosa, punto) if is_instance_valid(cosa) else null
 	litri_arrivati += litri
 	jet_hit.emit(hit_collider, punto, hit_normal)
 	var viva := WaterMix.litri(acqua, litri, WaterMix.VIVA)

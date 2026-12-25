@@ -138,14 +138,18 @@ static func posto(n: int, vero: bool, mezzo := 0.04) -> Transform3D:
 	return Transform3D(base, c - fuori * (mezza_cella - mezzo) + base.x * float(f[1] if vero else f[2]) + Vector3.UP * ALTEZZA_FOGLI)
 
 
-## Mette i fogli. [param boccaporti]: incrocio -> Node3D, i punti d'uscita di lei.
-func prepara(acqua: AcquaDiLei, boccaporti: Dictionary) -> void:
+## Mette i fogli. [param boccaporti]: incrocio -> Node3D, i punti d'uscita di lei. [param posti]: incrocio -> [vero, falso], i Node3D dove
+## vanno i fogli; senza, [method posto].
+func prepara(acqua: AcquaDiLei, boccaporti: Dictionary, posti := {}) -> void:
 	falsi = DisegniFalsi.new()
 	falsi.name = "Falsi"
 	falsi.acqua = acqua
 	add_child(falsi)
 	for n: int in INCROCI:
-		falsi.incrocio(n, global_transform * posto(n, true), global_transform * posto(n, false), boccaporti.get(n) as Node3D)
+		var p: Array[Transform3D] = [global_transform * posto(n, true), global_transform * posto(n, false)]
+		if posti.has(n):
+			p = [(posti[n][0] as Node3D).global_transform, (posti[n][1] as Node3D).global_transform]
+		falsi.incrocio(n, p[0], p[1], boccaporti.get(n) as Node3D)
 
 
 func _physics_process(_delta: float) -> void:

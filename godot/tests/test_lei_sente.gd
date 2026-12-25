@@ -99,6 +99,24 @@ func _run() -> void:
 	z = p.water_pack
 	await _f(20)
 
+	print("— si capisce dai gesti")
+	for sua: bool in [false, true]:
+		await _esce(2.5, AcquaDiLei.Fase.SU)
+		z.set_tank_amount(0.0)
+		z.set_tank_amount(3.0)
+		z.set_water_mix(WaterMix.pura(WaterMix.VIVA) if sua else {})
+		a.risposte.colpita(1.2, WaterMix.pura(WaterMix.VIVA) if sua else {})
+		await _f(8)
+		var via: float = (a._lei.global_basis.y).dot(Vector3(0, 0, 1))   # (il giocatore sta a +Z)
+		check(via > 0.02 if sua else via < -0.1, "%s: %.1f gradi verso di te dopo 0,13 s" % ["la sua, si sporge" if sua else "la chiara, si ritrae", rad_to_deg(asin(via))])
+		if sua:
+			a._bevi()
+			await _f(60)
+			check((a._lei.global_basis.y).dot(Vector3(0, 0, 1)) > 0.15, "e mentre beve resta china su di te")
+			p.teleport(Vector3(0, 0, 9))
+			await _f(330)
+			check(absf((a._lei.global_basis.y).dot(Vector3(0, 0, 1))) < 0.02, "poi torna dritta")
+
 	print("— respingere")
 	await _esce(2.5, AcquaDiLei.Fase.SU)
 	z.set_tank_amount(20.0)
