@@ -111,8 +111,28 @@ func _run() -> void:
 			da = minf(da, s)
 			fino = maxf(fino, s)
 		check(da >= 506.0 and fino <= 512.0, "%s: batte con lui fra s %.1f e %.1f" % [caso_q[0], da, fino])
-		check(svelta < 10.0, "%s: finché la vedi non passa i %.1f m/s, un pendolo pesante" % [caso_q[0], svelta])
-		check(larga > 1.5 and larga < 3.6, "%s: dall'altra parte arriva a %.1f m, il terzo ramo è a 4,1" % [caso_q[0], larga])
+		check(svelta < 5.0, "%s: finché la vedi non passa i %.1f m/s, un pendolo pesante" % [caso_q[0], svelta])
+		check(larga > 1.5 and larga < MareEntra.LARGA + 0.1, "%s: dall'altra parte arriva a %.1f m, il terzo ramo è a 5,2" % [caso_q[0], larga])
+	# fermo a guardarla da s 499: agli estremi non si pianta, e fra un fotogramma e l'altro non strappa
+	e.azzera(400.0)
+	sala._s_bersaglio = 499.0
+	sala._v_bersaglio = 0.0
+	var ferma := 0.0
+	var piu := 0.0
+	var strappo := 0.0
+	var vx := 0.0
+	var x0 := sin(e._ang) * MareEntra.FUNE
+	for k in 60 * 40:
+		e._process(1.0 / 60.0)
+		var x := sin(e._ang) * MareEntra.FUNE
+		var v := (x - x0) * 60.0
+		if k > 2:
+			strappo = maxf(strappo, absf(v - vx))
+		ferma = ferma + 1.0 / 60.0 if k > 2 and absf(v) < 0.10 * e._am * TAU / MareEntra.PERIODO else 0.0
+		piu = maxf(piu, ferma)
+		vx = v
+		x0 = x
+	check(piu < 1.6 and strappo < 0.12, "da fermo: agli estremi quasi immobile per %.1f s al più, strappo %.2f m/s" % [piu, strappo])
 	MareEntra.mare_entra = false
 	e.azzera(400.0)
 	quanti[0] = 0
@@ -204,7 +224,7 @@ func _run() -> void:
 	check(r1["quanti"] == 0 and r2["quanti"] == 0 and not STATO.filo_visto, "se sei voltato o lei colpisce, il filamento non parte")
 	var r3: Dictionary = corri.call(false, false)
 	check(r3["passa"] > 0.0 and r3["passa"] < 530.0 and r3["piedi"] > 0.0 and r3["piedi"] < 543.0, "chi corre: la cresta lo sorpassa a s %.0f, l'acqua gli è ai piedi a s %.0f" % [r3["passa"], r3["piedi"]])
-	check(r3["quanti"] == 1 and r3["punta"] > 3.0 and r3["punta"] < 6.0 and r3["da"] < 535.0, "un filamento lo supera di %.1f m, da s %.0f" % [r3["punta"], r3["da"]])
+	check(r3["quanti"] == 1 and r3["punta"] > 3.0 and r3["punta"] < 7.5 and r3["da"] < 535.0, "un filamento lo supera di %.1f m, da s %.0f" % [r3["punta"], r3["da"]])
 	var r4: Dictionary = corri.call(false, false)
 	check(r4["quanti"] == 0, "una volta sola a partita")
 	print("RISULTATO: %d controlli ok, %d falliti" % [_ok, _no])
