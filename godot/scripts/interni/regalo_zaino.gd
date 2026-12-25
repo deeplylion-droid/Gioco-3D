@@ -37,6 +37,7 @@ func prepara(ambienti: Node3D, zaino: Node3D) -> void:
 		enabled = false
 		aperto = true
 		return
+	_avvolgi()
 	var bb := _pacco.global_transform * _pacco.get_aabb()
 	var cs := CollisionShape3D.new()
 	var b := BoxShape3D.new()
@@ -69,6 +70,28 @@ func prepara(ambienti: Node3D, zaino: Node3D) -> void:
 	# il verso della caduta nello spazio della mesh: verso la stanza (ovest)
 	_mat.set_shader_parameter(&"verso", _pacco.global_basis.inverse() * Vector3(-0.42, 0, 0))
 	_pacco.custom_aabb = _pacco.get_aabb().grow(0.9)
+
+
+## Il pacco sta intorno allo zaino, sul suo gancio (visto in movimento: era sul montante accanto, e lo zaino gli compariva di
+## fianco). Il modello è più stretto dello zaino: si allarga quanto serve per coprirlo.
+func _avvolgi() -> void:
+	var b := _pacco.global_transform * _pacco.get_aabb()
+	var c := b.get_center()
+	var z := _zaino.global_position
+	var primo := true
+	var zb := AABB()
+	for n in _zaino.find_children("*", "MeshInstance3D", true, false):
+		var q: AABB = (n as MeshInstance3D).global_transform * (n as MeshInstance3D).get_aabb()
+		zb = q if primo else zb.merge(q)
+		primo = false
+	if primo:
+		return
+	z = zb.get_center()
+	var a := Vector3(z.x, c.y, z.z - 0.04)
+	var k := Vector3(0.80, 1.0, (zb.size.z + 0.10) / b.size.z)
+	_pacco.global_transform = Transform3D(Basis.from_scale(k), a) * Transform3D(Basis.IDENTITY, -c) * _pacco.global_transform
+	if _telo:
+		_telo.global_position.z += a.z - c.z
 
 
 func _on_interact(_by: Node) -> void:
