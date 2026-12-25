@@ -10,6 +10,13 @@
 	"sala_buio": {"nero": [1, 2, 5], "contrasto": 1.27, "ombre": [0.88, 0.98, 1.14], "larghezza": 0.35, "luci": [1.02, 0.99, 0.98], "saturazione": 0.98},
 	"torre": {"nero": [1, 1, 2], "contrasto": 1.25, "ombre": [0.93, 1.01, 1.05], "larghezza": 0.35, "luci": [1.04, 1.0, 0.93], "saturazione": 1.0},
 	"tunnel": {"nero": [0, 2, 4], "contrasto": 1.24, "ombre": [0.9, 1.03, 1.1], "larghezza": 0.36, "luci": [1.01, 1.0, 0.97], "saturazione": 0.96},
+	"rapide_tramonto": {"nero": [2, 1, 2], "contrasto": 1.2, "ombre": [0.98, 0.94, 1.08], "larghezza": 0.4, "luci": [1.08, 1.0, 0.86], "saturazione": 1.04},
+	"rapide_notte": {"nero": [1, 1, 3], "contrasto": 1.26, "ombre": [0.9, 0.97, 1.16], "larghezza": 0.38, "luci": [1.0, 0.98, 1.0], "saturazione": 0.92},
+	"camerini": {"nero": [2, 1, 1], "contrasto": 1.2, "ombre": [1.04, 0.96, 1.0], "larghezza": 0.36, "luci": [1.06, 1.0, 0.9], "saturazione": 0.98},
+	"show": {"nero": [1, 1, 2], "contrasto": 1.28, "ombre": [1.04, 0.93, 1.1], "larghezza": 0.36, "luci": [1.02, 1.0, 0.99], "saturazione": 1.04},
+	"deposito": {"nero": [1, 1, 1], "contrasto": 1.24, "ombre": [0.96, 1.0, 1.04], "larghezza": 0.34, "luci": [1.05, 1.0, 0.9], "saturazione": 0.9},
+	"stazione": {"nero": [0, 2, 2], "contrasto": 1.2, "ombre": [0.92, 1.05, 1.02], "larghezza": 0.36, "luci": [1.02, 1.01, 0.92], "saturazione": 0.92},
+	"torre_scarichi": {"nero": [1, 2, 2], "contrasto": 1.28, "ombre": [0.9, 1.04, 1.06], "larghezza": 0.36, "luci": [1.06, 1.0, 0.9], "saturazione": 1.0},
 	"finale": {"nero": [3, 3, 3], "contrasto": 1.08, "ombre": [1.0, 1.0, 1.0], "larghezza": 0.4, "luci": [1.03, 1.0, 0.95], "saturazione": 0.96},
 	"viola": {"nero": [1, 1, 3], "contrasto": 1.3, "ombre": [0.95, 0.93, 1.38], "larghezza": 0.55, "luci": [0.97, 1.0, 1.08], "saturazione": 0.88},
 	"lei_vicina": {"nero": [5, 1, 4], "contrasto": 1.27, "ombre": [1.07, 0.94, 1.07], "larghezza": 0.35, "luci": [1.02, 0.98, 1.0], "saturazione": 1.0}

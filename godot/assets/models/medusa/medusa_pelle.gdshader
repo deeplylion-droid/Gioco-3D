@@ -3,6 +3,7 @@
 shader_type spatial;
 render_mode diffuse_burley, specular_schlick_ggx, cull_back;
 #include "medusa_vivo.gdshaderinc"
+uniform float bordo_morbido : hint_range(0.0, 1.0) = 1.0;   // 0: com'era (post-camera, 0.8.0)
 uniform bool con_texture = true;
 uniform sampler2D tex_colore : source_color, filter_linear_mipmap_anisotropic;
 uniform sampler2D tex_crepe : filter_linear_mipmap_anisotropic, repeat_disable;         // tools/blender/medusa_crepe.py
@@ -109,6 +110,11 @@ void fragment() {
 	SPECULAR = 0.5 * buio;
 	CLEARCOAT = 0.55 * bagnato * (1.0 - crepa) * buio;
 	CLEARCOAT_ROUGHNESS = 0.12 + 0.30 * mano + 0.25 * t1.b;
+	// (l'ultimo pixel della sagoma: il lucido radente lì diventa una riga bianca seghettata. Solo quello, il resto resta bagnato)
+	float orlo = (1.0 - smoothstep(0.04, 0.26, dot(NORMAL, VIEW))) * bordo_morbido;
+	ROUGHNESS = mix(ROUGHNESS, 0.75, orlo);
+	SPECULAR *= 1.0 - 0.8 * orlo;
+	CLEARCOAT *= 1.0 - orlo;
 	EMISSION = lume * buio;
 	SSS_STRENGTH = 0.30 + 0.35 * sottile;
 	BACKLIGHT = lei_rosa * 0.45 * sottile * buio;
