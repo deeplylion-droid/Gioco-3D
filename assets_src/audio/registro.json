@@ -8529,6 +8529,46 @@
   "lufs": -35.5,
   "lufs_max": -29.0
  },
+ "lei/lei_sale_scarico_01": {
+  "file": "res://audio/lei/lei_sale_scarico_01.ogg",
+  "canali": 1,
+  "durata": 0.74,
+  "loop": false,
+  "fonte": "sintesi",
+  "nota": "torre: lei che sale nello scarico, una spinta",
+  "lufs": -25.3,
+  "lufs_max": -21.0
+ },
+ "lei/lei_sale_scarico_02": {
+  "file": "res://audio/lei/lei_sale_scarico_02.ogg",
+  "canali": 1,
+  "durata": 0.74,
+  "loop": false,
+  "fonte": "sintesi",
+  "nota": "torre: lei che sale nello scarico, una spinta",
+  "lufs": -25.1,
+  "lufs_max": -21.0
+ },
+ "lei/lei_sale_scarico_03": {
+  "file": "res://audio/lei/lei_sale_scarico_03.ogg",
+  "canali": 1,
+  "durata": 0.74,
+  "loop": false,
+  "fonte": "sintesi",
+  "nota": "torre: lei che sale nello scarico, una spinta",
+  "lufs": -26.0,
+  "lufs_max": -21.0
+ },
+ "lei/lei_sale_scarico_04": {
+  "file": "res://audio/lei/lei_sale_scarico_04.ogg",
+  "canali": 1,
+  "durata": 0.74,
+  "loop": false,
+  "fonte": "sintesi",
+  "nota": "torre: lei che sale nello scarico, una spinta",
+  "lufs": -25.8,
+  "lufs_max": -21.0
+ },
  "lei/lei_sbuca": {
   "file": "res://audio/lei/lei_sbuca.ogg",
   "canali": 1,
@@ -10238,6 +10278,36 @@
   "nota": "",
   "lufs": -30.0,
   "lufs_max": -24.2
+ },
+ "torre/conta_scafo_01": {
+  "file": "res://audio/torre/conta_scafo_01.ogg",
+  "canali": 1,
+  "durata": 2.6,
+  "loop": false,
+  "fonte": "sintesi",
+  "nota": "la conta della torre: un colpo sullo scafo",
+  "lufs": -25.4,
+  "lufs_max": -16.7
+ },
+ "torre/conta_scafo_02": {
+  "file": "res://audio/torre/conta_scafo_02.ogg",
+  "canali": 1,
+  "durata": 2.6,
+  "loop": false,
+  "fonte": "sintesi",
+  "nota": "la conta della torre: un colpo sullo scafo",
+  "lufs": -25.4,
+  "lufs_max": -16.4
+ },
+ "torre/conta_scafo_03": {
+  "file": "res://audio/torre/conta_scafo_03.ogg",
+  "canali": 1,
+  "durata": 2.6,
+  "loop": false,
+  "fonte": "sintesi",
+  "nota": "la conta della torre: un colpo sullo scafo",
+  "lufs": -25.5,
+  "lufs_max": -16.6
  },
  "torre/flash_condensatore": {
   "file": "res://audio/torre/flash_condensatore.ogg",

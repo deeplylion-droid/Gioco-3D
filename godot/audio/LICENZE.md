@@ -869,6 +869,10 @@ I file originali usati sono copiati in `assets_src/audio/sorgenti/kenney/` con l
 | `lei/lei_portello_sei.ogg` | 4.2 s | sintesi (originale) |  |
 | `lei/lei_risata_due_01.ogg` | 1.0 s | sintesi (originale) |  |
 | `lei/lei_risata_due_02.ogg` | 1.0 s | sintesi (originale) |  |
+| `lei/lei_sale_scarico_01.ogg` | 0.7 s | sintesi (originale) | torre: lei che sale nello scarico, una spinta |
+| `lei/lei_sale_scarico_02.ogg` | 0.7 s | sintesi (originale) | torre: lei che sale nello scarico, una spinta |
+| `lei/lei_sale_scarico_03.ogg` | 0.7 s | sintesi (originale) | torre: lei che sale nello scarico, una spinta |
+| `lei/lei_sale_scarico_04.ogg` | 0.7 s | sintesi (originale) | torre: lei che sale nello scarico, una spinta |
 | `lei/lei_sbuca.ogg` | 7.6 s | sintesi + Kenney Impact Sounds e Sci-Fi Sounds (CC0) | versione gutturale (16 ottobre): gola sott'acqua, respiro umido, rantolo; impactSoft_medium, slime_000 |
 | `lei/lei_scivola_sotto.ogg` | 4.5 s | sintesi (originale) | versione gutturale (16 ottobre): brontolio di gola, l'ultimo fiato che gorgoglia sott'acqua |
 | `lei/lei_settima_giusta.ogg` | 2.5 s | sintesi (originale) |  |
@@ -1036,6 +1040,9 @@ I file originali usati sono copiati in `assets_src/audio/sorgenti/kenney/` con l
 | `torre/atterraggio_scivolo_01.ogg` | 0.9 s | sintesi (originale) |  |
 | `torre/atterraggio_scivolo_02.ogg` | 0.9 s | sintesi (originale) |  |
 | `torre/cavo_canta.ogg` | 6.9 s | sintesi (originale) |  |
+| `torre/conta_scafo_01.ogg` | 2.6 s | sintesi (originale) | la conta della torre: un colpo sullo scafo |
+| `torre/conta_scafo_02.ogg` | 2.6 s | sintesi (originale) | la conta della torre: un colpo sullo scafo |
+| `torre/conta_scafo_03.ogg` | 2.6 s | sintesi (originale) | la conta della torre: un colpo sullo scafo |
 | `torre/flash_condensatore.ogg` | 1.5 s | sintesi (originale) |  |
 | `torre/giunto_tubo_01.ogg` | 0.1 s | sintesi (originale) |  |
 | `torre/giunto_tubo_02.ogg` | 0.1 s | sintesi (originale) |  |
@@ -1061,4 +1068,4 @@ I file originali usati sono copiati in `assets_src/audio/sorgenti/kenney/` con l
 | `tunnel/nastri_vetro_03.ogg` | 1.7 s | sintesi (originale) |  |
 | `tunnel/nastri_vetro_04.ogg` | 1.7 s | sintesi (originale) |  |
 
-Totale: 1049 file, 19.6 MB (OGG Vorbis, 44,1 kHz; mono i suoni posizionati, stereo i fondi, la musica e i tuoni).
+Totale: 1056 file, 19.7 MB (OGG Vorbis, 44,1 kHz; mono i suoni posizionati, stereo i fondi, la musica e i tuoni).

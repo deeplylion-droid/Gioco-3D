@@ -604,6 +604,23 @@ def rapide_acqua():
         salva('fiume', f'gommone_roccia_{k + 1:02d}', fade(x, .001, .12), loudness=-21, corto=True, picco=-2, qualita=5, nota='rapide: la gomma tesa che tocca lo scoglio')
 
 
+def torre():
+    """La torre: il colpo sullo scafo con cui lei conta fino a dieci, e lei che sale nello scarico a spinte (una ogni 0,78 s)."""
+    for k in range(3):
+        r = np.random.default_rng(1900 + k)
+        f = r.uniform(.97, 1.03)
+        x = M(2.6, [(colpo(r, [46 * f, 71 * f, 113 * f, 187 * f], [.7, .5, .32, .2], rumore=.15, scatto=.003) * 1.0, 0),
+                    (colpo(r, [312 * f, 505 * f, 890 * f, 1460 * f], [.5, .34, .2, .1], rumore=.3) * .32, .001),
+                    (colpo(r, [98 * f, 204 * f], [.5, .3], rumore=0, scatto=.01) * .25, .19)])      # (il giro lungo della lamiera)
+        salva('torre', f'conta_scafo_{k + 1:02d}', fade(x, .0008, .5), loudness=-16, corto=True, picco=-1.5, qualita=5, nota='la conta della torre: un colpo sullo scafo')
+    for k in range(4):
+        r = np.random.default_rng(1910 + k)
+        f = r.uniform(.95, 1.05)
+        spinta = f32(tv_biquad(pink(n_of(.5), r), 'bandpass', env_points([(0, 260), (.12, 620), (.5, 210)], n_of(.5)), 1.3) * env_points([(0, 0), (.09, 1), (.5, 0)], n_of(.5)))
+        x = M(.74, [(spinta / np.abs(spinta).max() * .5, 0), (colpo(r, [88 * f, 171 * f, 259 * f], [.13, .09, .05], rumore=.1, scatto=.01), .08), (bolle(r, .4, 9, 260, 800) * .25, .2)])
+        salva('lei', f'lei_sale_scarico_{k + 1:02d}', fade(x, .003, .12), loudness=-21, corto=True, picco=-2, qualita=5, nota='torre: lei che sale nello scarico, una spinta')
+
+
 def conta_giusta():
     """Nel deposito, dopo lo show: l'ultima nota della conta è quella che le hai insegnato tu, intera."""
     r = np.random.default_rng(778)
@@ -625,7 +642,7 @@ if __name__ == '__main__':
                 y = fade(trim_silence(f32(y), -58, .03), .001, .03)
             n = nome if quanti == 1 else f'{nome}_{k + 1:02d}'
             salva(cartella, n, y, loudness=l, corto=bool(corto), picco=-1.5, qualita=5)
-    for f in (ninna_che_arriva, show_tre_voci, conta_di_lei, conta_giusta, rapide, stazione, ricordo, ombra_rubata, menu_gocce, affondo, rapide_acqua, ninna, visita):
+    for f in (ninna_che_arriva, show_tre_voci, conta_di_lei, conta_giusta, rapide, stazione, ricordo, ombra_rubata, menu_gocce, affondo, rapide_acqua, torre, ninna, visita):
         if (not solo or f.__name__ in solo) and f is not visita:
             f()
     p = QUI + '/altezze.json'
