@@ -6,6 +6,8 @@ extends Node3D
 
 ## Il bordo della buca dove sbatte la mano: quello verso chi arriva, sempre a nord.
 const MEZZA_BUCA := 0.55
+## I fogli stanno più in alto dei segnaposto (m): all'altezza degli occhi, sopra la lancia, che se no copre quelli di destra.
+const ALZA := 0.32
 
 var strada: StradaFalsi
 var acqua: AcquaDiLei
@@ -39,7 +41,13 @@ func _ready() -> void:
 		bocche[n + 1] = m
 		acqua.punti_uscita.append(m)
 		var vero := i.get_node(^"Foglio" if n == 2 else ^"FoglioVero") as Node3D
-		posti[n + 1] = [vero, vero if n == 2 else i.get_node(^"FoglioFalso")]
+		var due: Array[Node3D] = []
+		for k: Node3D in [vero, vero if n == 2 else i.get_node(^"FoglioFalso") as Node3D]:
+			var su := Marker3D.new()
+			add_child(su)
+			su.global_transform = k.global_transform.translated(global_basis.y * ALZA)
+			due.append(su)
+		posti[n + 1] = due
 	add_child(acqua)
 	strada = StradaFalsi.new()
 	strada.name = "Strada"
@@ -58,7 +66,8 @@ func _bambino(posto: Node3D) -> void:
 	cubo.gira_il_corpo = false
 	cubo.inclina_ogni = 0.0
 	add_child(cubo)
-	cubo.global_transform = posto.global_transform
+	# (un po' a sinistra di chi arriva: in mezzo lo coprirebbe la lancia)
+	cubo.global_transform = posto.global_transform.translated(global_basis.z * 0.35)
 	# (lui sta in un filo di luce turchese: il gesto si deve leggere)
 	var l := OmniLight3D.new()
 	l.name = "LuceDelNo"
