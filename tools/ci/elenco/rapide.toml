@@ -13,3 +13,17 @@ file = "test_rapide_giro.gd"
 [[test]]
 nome = "Rapide: le sette ripartenze"
 file = "test_rapide_ripartenze.gd"
+
+[[test]]
+nome = "Rapide montate nella sala: dalla sala pompe al fiume a piedi, porte, caricamento, liberazione"
+file = "test_rapide_innesto.gd"
+argomenti = "strada"
+
+[[test]]
+nome = "Rapide montate nella sala: le sette ripartenze"
+file = "test_rapide_innesto.gd"
+argomenti = "ripartenze"
+
+[[test]]
+nome = "Rapide: dalla gola d'ingresso alla pedana, a sette distanze dalle pareti"
+file = "test_rapide_ingresso.gd"

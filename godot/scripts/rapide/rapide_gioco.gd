@@ -51,30 +51,32 @@ var _attesa := 4.0
 func _ready() -> void:
 	guscio = GuscioRapide.new()
 	guscio.name = "Guscio"
+	guscio.zona = self
 	add_child(guscio)
 	add_child(LuciRapide.zona())
 	RegiaLuce.imposta_stato(&"rapide", &"viva", 0.0)
 	for f: Callable in [guscio._materiali, guscio._roccia, guscio._corpo, guscio._tela, guscio._acqua, guscio._pedana, guscio._soffitto, _acque]:
-		f.call()
-		if a_pezzi:
-			await get_tree().process_frame
+		await f.call()
+		await respiro()
 	await get_tree().physics_frame
 	await get_tree().physics_frame
 	for f: Callable in [guscio._torce, guscio.lucine, guscio._giungla, _specchi]:
-		f.call()
-		if a_pezzi:
-			await get_tree().process_frame
+		await f.call()
+		await respiro()
 	sole = SoleFinto.new()
 	sole.name = "Sole"
 	sole.materiali = guscio.materiali_cielo()
 	add_child(sole)
+	await respiro()
 	lei = LeiRapide.new()
 	lei.name = "LeiRapide"
 	add_child(lei)
+	await respiro()
 	lezione = LezioneSale.new()
 	lezione.name = "LezioneSale"
 	add_child(lezione)
 	lezione.prepara(self)
+	await respiro()
 	traghetto = TraghettoRapide.new()
 	fenicotteri = FenicotteriRapide.new()
 	agnellino = AgnellinoRapide.new()
@@ -83,9 +85,27 @@ func _ready() -> void:
 	for q in [[traghetto, "Traghetto"], [fenicotteri, "Fenicotteri"], [agnellino, "Agnellino"], [gola, "Gola"], [giro, "Giro"]]:
 		(q[0] as Node).name = q[1]
 		add_child(q[0])
-		q[0].call(&"prepara", self)
+		await q[0].call(&"prepara", self)
+		await respiro()
 	_ripartenze()
 	pronta.emit()
+
+
+## Fra un pezzo e l'altro: un fotogramma di gioco, se si costruisce dietro la porta chiusa. Con --respiro dice quanto è costato il pezzo.
+var _t_pezzo := 0
+var _n_pezzo := 0
+
+
+func respiro() -> void:
+	if not a_pezzi:
+		return
+	if "respiro" in OS.get_cmdline_user_args():
+		var ms := (Time.get_ticks_usec() - _t_pezzo) / 1000
+		if _n_pezzo > 0 and ms > 25:
+			print("INFO pezzo ", _n_pezzo, " ", ms, " ms, figli ", get_child_count(), " guscio ", guscio.get_child_count(), " ultimo ", guscio.get_child(-1).name if guscio.get_child_count() else &"")
+		_n_pezzo += 1
+	await get_tree().process_frame
+	_t_pezzo = Time.get_ticks_usec()
 
 
 func _ripartenze() -> void:

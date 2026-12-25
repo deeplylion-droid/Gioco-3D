@@ -50,6 +50,16 @@ SCENE = {
            f'of her long wavy tentacles comes down to one figure, and every figure raises one arm up to hold the tip of '
            f'a tentacle, like children holding their mother\'s hand; the tall orange stick figure holds one too. No '
            f'boat.'),
+    # (0.8.0, le rapide: R1 all'ingresso, R2 sull'uscita)
+    'R1': (f'in the lower half of the sheet five grey stones in a row, and all the floor between and around the stones is '
+           f'scribbled angrily in red crayon. {OMINO} is jumping from one stone to the next with both arms up. In the upper '
+           f'half of the sheet, on wavy blue water, the same small orange stick figure person sits in a round yellow rubber '
+           f'boat, and behind the boat {MEDUSA} pushes the boat forward with two tentacles. No arrows.'),
+    'R2': (f'at the top of the sheet a very big round orange sun hanging from a long grey chain. The grey chain goes over the '
+           f'top and comes down on the right side to the ground, where two simple stick figures hold the end of the chain '
+           f'together and pull it with both hands, leaning back: one small stick figure whose whole head is a big '
+           f'plain SQUARE coloured in turquoise crayon with two dots and a smile inside the square, like a cardboard box worn on '
+           f'the head, no hair, thin black stick body and stick legs, no dress; and next to it {OMINO}. Lots of empty paper around, very simple. No arrows.'),
     'FIRMA': ('only one tiny thing in the middle of the blank sheet: a small square drawn and coloured in turquoise '
               'crayon with a simple smiling face inside it, like a little smiling box. The rest of the sheet is empty '
               'paper.'),

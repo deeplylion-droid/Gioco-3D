@@ -18,6 +18,8 @@ var _legno: StandardMaterial3D
 var _ferro: StandardMaterial3D
 var _gomma := {}
 
+var zona: RapideGioco
+
 
 func materiali_cielo() -> Array[ShaderMaterial]:
 	return [m_tela, m_roccia, m_acqua]
@@ -73,17 +75,20 @@ func _roccia() -> void:
 
 
 func _corpo() -> void:
-	corpo = StaticBody3D.new()
-	corpo.name = "Corpo"
+	# la collisione è la roccia che si vede (gli oggetti ci poggiano davvero). Le forme sono già pronte in un file, fatto da
+	# tests/rapide_collisioni.gd insieme alla roccia: farle qui costava fino a 100 ms l'una.
+	corpo = (load(RES + "collisioni_rapide.scn") as PackedScene).instantiate() as StaticBody3D
 	corpo.collision_layer = Layers.WORLD
 	corpo.collision_mask = 0
 	corpo.set_meta(&"superficie", &"roccia")
+	var forme := corpo.get_children()
+	for f in forme:
+		corpo.remove_child(f)
 	add_child(corpo)
-	# (la collisione è la roccia che si vede: gli oggetti ci poggiano davvero)
-	for m in get_node(^"Roccia").find_children("*", "MeshInstance3D", true, false):
-		var f := CollisionShape3D.new()
-		f.shape = (m as MeshInstance3D).mesh.create_trimesh_shape()
+	for f in forme:
+		f.owner = null
 		corpo.add_child(f)
+		await zona.respiro()
 
 
 func _griglia(nu: int, nv: int, f: Callable, gira := false) -> ArrayMesh:
@@ -172,7 +177,16 @@ func _pedana() -> void:
 		var b := BoxMesh.new()
 		b.size = Vector3(x1 - x0, 0.40, 0.12)
 		pezzi.append([b, Transform3D(Basis.IDENTITY, Vector3((x0 + x1) * 0.5, y - 0.24, z))])
+	# il gradino dell'ingresso: la gola di roccia arriva a 0,21, la pedana sta a 0,60
+	for q in [[Vector3(0.20, 0.05, 1.86), Vector3(x0 - 0.33, y - 0.215, 3.25)], [Vector3(0.20, 0.05, 1.86), Vector3(x0 - 0.12, y - 0.215, 3.25)],
+			[Vector3(0.04, 0.30, 1.80), Vector3(x0 - 0.40, y - 0.39, 3.25)], [Vector3(0.36, 0.30, 0.05), Vector3(x0 - 0.21, y - 0.39, 2.40)], [Vector3(0.36, 0.30, 0.05), Vector3(x0 - 0.21, y - 0.39, 4.10)]]:
+		var b := BoxMesh.new()
+		b.size = q[0]
+		pezzi.append([b, Transform3D(Basis.IDENTITY, q[1])])
 	unisci(pezzi, _legno, "Pavimento_pedana", true, g)
+	scatola(Vector3(0.43, 0.34, 1.86), Vector3(x0 - 0.215, y - 0.36, 3.25), &"legno")
+	# (la roccia a sinistra sporge all'altezza della testa e sul gradino ci si incastrava: una guida invisibile, a filo della parete)
+	scatola(Vector3(1.7, 2.6, 0.1), Vector3(x0 - 0.85, 1.45, 2.36), &"roccia").rotation.y = -0.12
 	scatola(Vector3(x1 - x0, 0.3, z1 - z0), Vector3((x0 + x1) * 0.5, y - 0.15, (z0 + z1) * 0.5), &"legno")
 	# il corrimano di bambù: aperto davanti al primo scoglio
 	for q in [[Vector3(x1 - 0.08, y, z0 + 1.0), 90.0], [Vector3(x1 - 0.08, y, 2.45), 90.0], [Vector3(x1 - 0.08, y, 3.9), 90.0],
@@ -274,6 +288,7 @@ func _giungla() -> void:
 		var y := a_terra(q[1], q[2])
 		var n := modello(q[0], Vector3(q[1], y - 0.05, q[2]), q[3], q[4])
 		n.rotation.z = q[5]
+		await zona.respiro()
 	# le liane dall'alto, solo dove non si passa
 	for q in [[16.8, -6.3, 6.2, 3.4], [26.6, -6.4, 6.4, 3.8], [31.0, -6.1, 6.2, 3.0], [6.9, -1.9, 4.9, 2.4], [6.8, 5.0, 4.6, 2.2]]:
 		# (attaccate alla roccia: un raggio trova la parete)
@@ -283,6 +298,7 @@ func _giungla() -> void:
 		var h := sp.intersect_ray(PhysicsRayQueryParameters3D.create(da, da + verso * 6.0, Layers.WORLD))
 		if not h.is_empty():
 			modello("liane", h["position"] - global_position + Vector3.UP * 0.25 - verso * 0.05, q[0] * 40.0, q[3])
+			await zona.respiro()
 	# le barche in secca
 	gommone(Vector3(14.3, -1.02, -3.9), Color(0.88, 0.62, 0.10), Vector3(-0.10, 1.4, 0.20))
 	gommone(Vector3(40.4, -0.35, 14.9), Color(0.75, 0.16, 0.08), Vector3(0.12, 0.2, 0.55))

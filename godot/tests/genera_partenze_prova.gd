@@ -93,6 +93,8 @@ const PARTENZE := {
 	# (0.4.0) la sala pompe con le pompe da riavviare: si vede la lezione dopo la leva
 	"sala_pompe": {"fatte": 3, "checkpoint": "Tecnici/Logica/Checkpoint/CheckpointSalaPompe", "prima_del_risveglio": true},
 	"risalita": {"fatte": 4, "checkpoint": "Tecnici/Logica/Checkpoint/CheckpointT7Inizio"},
+	# (0.8.0) appena oltre la porta di L1; la zona la monta l'innesto
+	"rapide": {"fatte": 4, "checkpoint": "60_rapide_innesto/Rapide/Ripartenza81", "rapide": true},
 	# (la P13 sta nel corridoio della scala verso il fiume, prima del capannone: chi parte dal fiume ci è già passato)
 	"fiume": {"fatte": 4, "checkpoint": "Risalita/Fiume/Checkpoint/CheckpointIngresso", "polaroid": ["p13"]},
 	# (0.4.0) all'ingresso della stanza delle pozze, con fiume e infermeria fatti e l'enigma da fare
@@ -147,6 +149,10 @@ func _partenza(id: String, p: Dictionary) -> void:
 	GameState.reset_progress()
 	# le stanze della Risalita subito (se no si caricano solo vicino) e niente precarica a parte della torre
 	Engine.set_meta(&"risalita_subito", true)
+	if p.get("rapide", false):
+		Engine.set_meta(&"rapide_subito", true)
+	else:
+		Engine.remove_meta(&"rapide_subito")
 	get_tree().change_scene_to_file(SCENA)
 	await _aspetta_livello()
 	var fatte: int = p["fatte"]

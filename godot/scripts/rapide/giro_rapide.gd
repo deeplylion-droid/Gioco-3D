@@ -282,22 +282,16 @@ func _nastro_e_balcone() -> void:
 		var r := zona.guscio._mesh(g, zona.guscio._legno, (a + b) * 0.5 + Vector3(0, 0.10, s * 1.05), true, _nastro)
 		r.basis = base
 	# la galleria: pavimento di cemento, muro di fuori, soffitto
-	for q in [[Vector3(33.4, 0.3, 3.2), Vector3(16.7, -6.6, -10.05)], [Vector3(33.4, 16.5, 0.3), Vector3(16.7, 1.6, -11.72)], [Vector3(33.4, 9.6, 0.3), Vector3(16.7, -2.0, -8.42)], [Vector3(0.3, 16.0, 3.4), Vector3(33.5, 1.2, -10.05)]]:
+	# (il muro di dentro ha il buco da cui arriva il canale, x 31-34, e si ferma sotto la terrazza)
+	for q in [[Vector3(33.4, 0.3, 3.2), Vector3(16.7, -6.6, -10.05)], [Vector3(33.4, 16.5, 0.3), Vector3(16.7, 1.6, -11.72)], [Vector3(23.6, 9.6, 0.3), Vector3(18.9, -2.0, -8.42)], [Vector3(0.3, 16.0, 3.4), Vector3(33.5, 1.2, -10.05)]]:
 		var bx := BoxMesh.new()
 		bx.size = q[0]
-		if q[0].y == 9.6:
-			# il muro di dentro ha il buco da cui arriva il canale (x 31-34) e si ferma sotto la terrazza
-			bx.size.x = 23.6
-			q[1].x = 18.9
 		zona.guscio._mesh(bx, muro, q[1], true, _nastro).name = "Muro"
 		zona.guscio.scatola(bx.size, q[1], &"cemento")
 	# il muro della nave, con le due porte: l'entrata (z 0) e l'uscita (z -7,08)
-	for q in [[Vector3(0.3, 16.0, 6.48), Vector3(-0.1, 1.5, -3.84 + 0.0)], [Vector3(0.3, 16.0, 33.4), Vector3(-0.1, 1.5, 17.3)], [Vector3(0.3, 13.8, 1.2), Vector3(-0.1, 9.1, 0)], [Vector3(0.3, 6.5, 1.2), Vector3(-0.1, -3.25, 0)]]:
+	for q in [[Vector3(0.3, 16.0, 5.88), Vector3(-0.1, 1.5, -3.54)], [Vector3(0.3, 16.0, 33.4), Vector3(-0.1, 1.5, 17.3)], [Vector3(0.3, 13.8, 1.2), Vector3(-0.1, 9.1, 0)], [Vector3(0.3, 6.5, 1.2), Vector3(-0.1, -3.25, 0)]]:
 		var bx := BoxMesh.new()
 		bx.size = q[0]
-		if q[0].z == 6.48:
-			bx.size.z = 5.88
-			q[1].z = -3.54
 		zona.guscio._mesh(bx, muro, q[1], true, _nastro).name = "Muro"
 		zona.guscio.scatola(bx.size, q[1], &"cemento")
 	for q in [[Vector3(0.3, 9.5, 1.2), Vector3(-0.1, -1.14, -7.08)], [Vector3(0.3, 4.0, 1.2), Vector3(-0.1, 7.83, -7.08)], [Vector3(0.3, 16.0, 4.2), Vector3(-0.1, 1.5, -9.78)]]:
@@ -322,6 +316,11 @@ func _nastro_e_balcone() -> void:
 	sb.size = Vector3(5.7, 0.3, 3.4)
 	zona.guscio._mesh(sb, muro, Vector3(3.0, 3.45, -10.0), true, _nastro).name = "Pavimento_sbarco"
 	zona.guscio.scatola(sb.size, Vector3(3.0, 3.45, -10.0), &"cemento")
+	# la soglia della porta T: contro il muro la roccia scende fino a 25 cm sotto, il pianerottolo la pareggia
+	var so := BoxMesh.new()
+	so.size = Vector3(2.5, 0.5, 2.5)
+	zona.guscio._mesh(so, muro, Vector3(1.05, 3.37, -7.10), true, _nastro).name = "Pavimento_soglia"
+	zona.guscio.scatola(so.size, Vector3(1.05, 3.37, -7.10), &"cemento")
 	for q in [[Vector3(5.9, 3.55, -2.6), 90.0], [Vector3(5.9, 3.55, -4.6), 90.0], [Vector3(5.9, 3.55, -6.6), 90.0], [Vector3(5.9, 3.55, -0.6), 90.0]]:
 		zona.guscio.modello("corrimano_bambu", q[0], q[1], 0.97)
 		zona.guscio.scatola(Vector3(0.1, 1.0, 2.0), q[0] + Vector3.UP * 0.5, &"legno")

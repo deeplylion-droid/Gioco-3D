@@ -5,6 +5,7 @@ gli acquari). Fogli opachi: JPG qualità 90. Il foglio unico con gli otto disegn
 anteprima/otto_disegni.jpg.
 Uso: python3 prepara_fogli.py"""
 import os
+import sys
 import numpy as np
 from PIL import Image, ImageFilter
 
@@ -14,7 +15,7 @@ GODOT = os.path.join(RADICE, 'godot')
 USCITA = os.path.join(GODOT, 'assets', 'storia_disegni')
 # (D2 e DZ rifatti su richiesta del coordinatore del 15 novembre: la vasca aperta vista dall'alto con una sola freccia;
 # l'omino il più alto in mezzo, l'agnellino bambino in piedi, tutti per mano ai tentacoli. D4 orizzontale.)
-SCELTI = {'D1': 'D1_v2', 'D2': 'D2_v7', 'DF': 'DF_v1', 'D3': 'D3_v2', 'D4': 'D4_v2', 'DZ': 'DZ_v3'}
+SCELTI = {'D1': 'D1_v2', 'D2': 'D2_v7', 'DF': 'DF_v1', 'D3': 'D3_v2', 'D4': 'D4_v2', 'DZ': 'DZ_v3', 'R1': 'R1_v1', 'R2': 'R2_v2'}
 ## I fogli orizzontali (A3 orizzontale nel gioco): 4:3, ritagliati intorno al disegno.
 ORIZZONTALI = {'D4'}
 LATO = (1024, 1365)
@@ -22,7 +23,8 @@ LATO = (1024, 1365)
 FIRMA_LARGA = 0.10
 # dove il foglio non si stacca bene dallo sfondo (carta chiara su fondo chiaro, legno chiaro): il taglio a mano, in px del
 # grezzo (x0, y0, x1, y1), misurato su una griglia
-TAGLI = {'D2_v2': (62, 52, 848, 1152), 'D3_v2': (40, 40, 852, 1160), 'D4_v2': (52, 302, 862, 910)}
+TAGLI = {'D2_v2': (62, 52, 848, 1152), 'D3_v2': (40, 40, 852, 1160), 'D4_v2': (52, 302, 862, 910),
+         'R2_v2': (28, 36, 867, 1166)}
 FIRMA_MARGINE = 0.035
 
 
@@ -123,12 +125,17 @@ def main() -> None:
     os.makedirs(USCITA, exist_ok=True)
     strato = firma()
     fogli = []
+    solo = sys.argv[1:]              # (con dei nomi: solo quei fogli, gli altri restano come sono)
     for nome, grezzo in SCELTI.items():
+        if solo and nome not in solo:
+            continue
         im = Image.open(os.path.join(QUI, 'grezzi', grezzo + '.jpg'))
         foglio = im.crop(TAGLI[grezzo]) if grezzo in TAGLI else taglia_foglio(im)
         f = firma_su(a_misura(foglio, (LATO[1], LATO[0]) if nome in ORIZZONTALI else LATO), strato)
         f.save(os.path.join(USCITA, f'disegno_{nome.lower()}.jpg'), quality=90)
         fogli.append((nome, f))
+    if solo:
+        return
     # i due che c'erano già: dagli originali (senza firma) in assets_src, così si può rifare
     giocattoli = os.path.join(GODOT, 'assets', 'models', 'enigma_giocattoli', 'disegno_piscina.png')
     acquari = os.path.join(GODOT, 'assets', 'enigma_acquari', 'disegno_bambini.jpg')

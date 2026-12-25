@@ -19,6 +19,7 @@ const PARTENZE := [
 	{"id": "inizio", "nome": "Inizio", "nota": "nuova partita"},
 	{"id": "sala_pompe", "nome": "Sala pompe", "nota": "le pompe da riavviare, poi la lezione"},
 	{"id": "risalita", "nome": "Risalita", "nota": "dopo la sala generatori"},
+	{"id": "rapide", "nome": "Rapide", "nota": "la porta tiepida, dopo la sala pompe"},
 	{"id": "fiume", "nome": "Fiume lento", "nota": "all'ingresso del fiume"},
 	{"id": "pozze", "nome": "Stanza delle pozze", "nota": "all'ingresso, l'enigma da fare"},
 	{"id": "sala_buio", "nome": "Sala al buio", "nota": "alla serranda, prima del giro della luce e della fossa"},

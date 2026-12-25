@@ -1191,6 +1191,9 @@ func _vicino(p: Vector3) -> bool:
 ## indietro dopo.
 func _serve(p: Vector3) -> bool:
 	var ordine := int(GameState.snapshot.get("order", -1))
+	# (le rapide vengono prima: finché non si è al loro bivio il fiume aspetta, InnestoRapide)
+	if Engine.get_meta(&"rapide_prima_del_fiume", false):
+		return false
 	return _vicino(p) or (ordine >= ORDINE_DA and (ordine < ORDINE_A or _distanza(p) < RITORNO))
 
 
