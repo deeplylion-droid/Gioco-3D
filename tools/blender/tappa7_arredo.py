@@ -507,6 +507,12 @@ def z_c2(p):
     return min(Z_T + (k + 1) * ALZ2, Z_SALA)
 
 
+def _togli(inizio, obs):
+    """Toglie gli oggetti già posati col nome che comincia così (e le loro forme d'urto)."""
+    for o in [o for o in obs if o.name.startswith(inizio)]:
+        obs.remove(o); bpy.data.objects.remove(o)
+
+
 def percorso_pieno(nome, tav_terra, tav_muro, tav_piccoli, obs, rnd, tubi=None):
     """Riempie tutta la strada con le tre tavolozze: oggetti a terra, roba appesa e roba piccola sui gradini."""
     # R1: muro sud (porta del ponte a ovest: si lascia libero il primo metro) e muro nord
@@ -524,6 +530,9 @@ def percorso_pieno(nome, tav_terra, tav_muro, tav_piccoli, obs, rnd, tubi=None):
     # pianerottolo L1: muro est pieno e muro nord (la strada passa in x 50,6..52,0)
     riempi_muro(f'{nome}_l1e', (X_S1, 4.9), (X_S1, Y_T1), (-1, 0), Z_L1, tav_terra, obs, 0.6 if nome != 'G' else 0.45, rnd)
     riempi_muro(f'{nome}_l1n', (X_S1 - 0.6, Y_T1), (X_S0 + 0.2, Y_T1), (0, -1), Z_L1, tav_terra, obs, 0.4, rnd)
+    # (dalla 0.8 nel muro nord di L1 c'è la porta delle Rapide, x 51,0..52,2: davanti non resta niente. Si tolgono dopo
+    # averli posati, così il caso va avanti uguale e il resto della strada non cambia)
+    _togli(f'{nome}_l1n', obs)
     appendi_muro(f'{nome}_l1_m', (X_S1, 4.7), (X_S1, Y_T1), (-1, 0), Z_L1 + 1.55, tav_muro, obs, rnd)
     # rampa F2: roba piccola sui gradini contro il muro nord, appesa ai due muri
     riempi_muro(f'{nome}_f2', (X_S0 - 0.3, Y_T1), (X_F2 + 0.3, Y_T1), (0, -1), 0, tav_piccoli, obs, 0.35, rnd, passo=(0.3, 0.8), zfun=z_f2)
@@ -531,6 +540,8 @@ def percorso_pieno(nome, tav_terra, tav_muro, tav_piccoli, obs, rnd, tubi=None):
     appendi_muro(f'{nome}_f2n_m', (X_S0, Y_T1), (X_F2, Y_T1), (0, -1), 1.55, tav_muro, obs, rnd, zfun=z_f2)
     # pianerottolo T: davanti alla grata (muro ovest) e nell'angolo nord
     riempi_muro(f'{nome}_t', (X_T0 + 0.1, Y_T1), (X_T0 + 1.2, Y_T1), (0, -1), Z_T, tav_terra, obs, 0.7, rnd)
+    # (e nel muro nord di T la porta da cui si torna dalle Rapide, x 43,92..45,12)
+    _togli(f'{nome}_t_', obs)
     # corridoio C2: tutti e due i lati, sopra e sotto la scala (sulla scala solo roba piccola)
     for lato, x, nn in (('o', XC0, (1, 0)), ('e', XC1, (-1, 0))):
         riempi_muro(f'{nome}_c2{lato}a', (x, Y_T0 - 0.2), (x, Y_SCALA2 + 0.3), nn, Z_T, tav_terra, obs, 0.42, rnd)

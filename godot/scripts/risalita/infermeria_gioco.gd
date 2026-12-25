@@ -1077,7 +1077,8 @@ func _bambini() -> void:
 		var mt := _figura("tacche.png")
 		_quad(Vector2(0.60, 2.0), Vector3(-1.53, 1.70, L - 0.003), Vector3(0, 180, 0), mt).name = "Tacche"
 		# la tavola della vista, di fronte ai pazienti che non hanno più i loro occhi: accanto allo schermo
-		_box(Vector3(0.44, 0.64, 0.012), Vector3(-L + 0.006, 1.80, -0.42), _colore(Color(0.86, 0.85, 0.79), 0.0, 0.8)).name = "TavolaVista"
+		# (piatta sul muro ovest: lo spessore è lungo x; di traverso usciva di 22 cm nella stanza)
+		_box(Vector3(0.012, 0.64, 0.44), Vector3(-L + 0.006, 1.80, -0.42), _colore(Color(0.86, 0.85, 0.79), 0.0, 0.8)).name = "TavolaVista"
 		_quad(Vector2(0.42, 0.62), Vector3(-L + 0.0135, 1.80, -0.42), Vector3(0, 90, 0), _figura("vista.png")).name = "FigureVista"
 		var gi := (load(SalaAttesa.DIR + "giostrina.glb") as PackedScene).instantiate() as Node3D
 		gi.name = "Giostrina"

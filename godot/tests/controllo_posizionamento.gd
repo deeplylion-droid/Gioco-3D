@@ -32,6 +32,13 @@ const ZONE := [
 			"Tecnici": "tecnici", "Piscina": "sala", "Vasche": "sala", "Vasca": "sala", "Gioco": "sala",
 			"Polaroid": "sala", "LuciSala": "sala", "BambiniBalconata": "sala", "Atmosfera": "sala", "CieloSala": "sala"}},
 	{"scena": "res://scenes/sala/torre/sala_torre.tscn", "zona": "torre"},
+	# la vasca dello show, per tappe (l'argano girato, il gommone scoppiato, la botola aperta): VascaShow.vai_alla_tappa
+	{"scena": "res://scenes/show/livello_show.tscn", "zona": "show", "stato": "show_bordo", "parti": ["VascaShow"]},
+	{"scena": "res://scenes/show/livello_show.tscn", "zona": "show", "stato": "show_isola", "parti": ["VascaShow"]},
+	{"scena": "res://scenes/show/livello_show.tscn", "zona": "show", "stato": "show_fine", "parti": ["VascaShow"]},
+	# le quinte dello show (nella sala le carica ZonaQuinte, solo dalle pozze in poi): la scena da sola
+	{"scena": "res://scenes/show_quinte/quinte_show.tscn", "zona": "show_quinte"},
+	{"scena": "res://scenes/rapide/rapide.tscn", "zona": "rapide"},
 	# Le zone che cambiano dopo l'inizio, come le vede il giocatore (riscontro dell'utente sulla v0.3.8: gli
 	# acquari davanti al portone "tutto compenetrato o fluttuante"). Si prepara lo stato ([method _prepara]) e
 	# si controllano solo le parti elencate; i casi già trovati nello stato iniziale non si ripetono.
@@ -93,6 +100,11 @@ const ZONE := [
 			"parti": ["Gommoni"]},
 	{"scena": "res://scenes/sala/sottomarino/sala_sottomarino.tscn", "zona": "sottomarino", "stato": "sottomarino_t2",
 			"parti": ["Gommoni"]},
+	# la stazione (0.8.0): la grata calata e la porta stagna aperta nel muro, poi tutto chiuso alle spalle
+	{"scena": "res://scenes/sala/sottomarino/sala_sottomarino.tscn", "zona": "sottomarino", "stato": "stazione_disegno",
+			"parti": ["Stazione"]},
+	{"scena": "res://scenes/sala/sottomarino/sala_sottomarino.tscn", "zona": "sottomarino", "stato": "stazione_finita",
+			"parti": ["Stazione"]},
 	# il finale (0.5.0): i sei bambini nella stanza dopo la camera stagna, fermi al loro posto e col bambino col cubo
 	# venuto avanti a porgere il foglio. I bambini sono creature (esclusi da _mesh_visibili, come tutti): qui si controlla
 	# la stanza con loro dentro; piedi a terra, posti e distanze li controlla test_finale_tunnel
@@ -120,7 +132,7 @@ const SQUADRE := [
 	["ArredoRisalita", "enigmi"], ["Piscina/EnigmaGiocattoli", "enigmi"],
 ]
 const SQUADRE_ZONA := {"sala": "ambienti-1", "interni": "ambienti-1", "torre": "ambienti-2", "tecnici": "ambienti-2",
-	"risalita": "enigmi", "mascotte": "mascotte", "acquari": "enigmi", "giocattoli": "enigmi"}   # tecnici: tools/blender/ambienti2_*.py
+	"risalita": "enigmi", "mascotte": "mascotte", "acquari": "enigmi", "giocattoli": "enigmi", "show": "show-vasca"}   # tecnici: tools/blender/ambienti2_*.py
 ## Effetti a tempo (schizzi, getti, vapore, particelle): durano pochi secondi e si sovrappongono per natura, non sono
 ## oggetti di scena (riscontro di ambienti-1 sul controllo severo). Si riconoscono dalle parole del nome di un nodo
 ## del percorso o della classe del suo script: una parola che comincia con una di queste (vedi _parole). Non basta
@@ -244,7 +256,7 @@ func _run() -> void:
 			_confronta()
 			print("")
 			print("RISULTATO: %d controlli ok, %d falliti" % [_passed, _failed])
-			get_tree().quit(1 if _failed > 0 else 0)
+			Game.esci(1 if _failed > 0 else 0)
 			return
 	for i in ZONE.size():
 		if i % _parti != parte:
@@ -258,7 +270,7 @@ func _run() -> void:
 	_confronta()
 	print("")
 	print("RISULTATO: %d controlli ok, %d falliti" % [_passed, _failed])
-	get_tree().quit(1 if _failed > 0 else 0)
+	Game.esci(1 if _failed > 0 else 0)
 
 
 # --- una scena ------------------------------------------------------------------------------------------
@@ -378,6 +390,16 @@ func _prepara(stato: String) -> void:
 			for i in 10:
 				await get_tree().physics_frame
 			return
+		"show_bordo", "show_isola", "show_fine":
+			# show-vasca: la zona com'è a ogni tappa, senza la regia che la muove
+			var show := _radice.get_node(^"VascaShow")
+			show.call(&"vai_alla_tappa", {"show_bordo": &"bordo", "show_isola": &"isola", "show_fine": &"palco"}[stato])
+			show.get(&"regia").call(&"ferma")
+			if stato == "show_fine":
+				show.call(&"apri_botola", true, true)
+			for i in 30:
+				await get_tree().physics_frame
+			return
 		"riordinato":
 			var ordine := _radice.get_node_or_null(^"Gioco/Ordine") as OrdineSala
 			if ordine:
@@ -436,7 +458,7 @@ func _prepara(stato: String) -> void:
 			for i in 30:
 				await get_tree().physics_frame
 			return
-		"sottomarino_t0", "sottomarino_t1", "sottomarino_t2":
+		"sottomarino_t0", "sottomarino_t1", "sottomarino_t2", "stazione_disegno", "stazione_finita":
 			# il tunnel si costruisce tutto, poi i gommoni si fermano a un istante del dondolio (0, 1,9 e 4,3 s:
 			# su, giù e girati, con le corde che li seguono)
 			var tunnel := _radice as SalaSottomarino
@@ -446,7 +468,9 @@ func _prepara(stato: String) -> void:
 				if not tunnel.costruita:
 					tunnel.costruisci()
 				tunnel.set_physics_process(false)
-				tunnel.ferma_gommoni({"sottomarino_t0": 0.0, "sottomarino_t1": 1.9, "sottomarino_t2": 4.3}[stato])
+				tunnel.ferma_gommoni({"sottomarino_t0": 0.0, "sottomarino_t1": 1.9, "sottomarino_t2": 4.3}.get(stato, 0.0))
+				if stato.begins_with("stazione_") and tunnel.stazione:
+					tunnel.stazione.mostra(StringName(stato.trim_prefix("stazione_")))
 				# dove si cammina (coordinatore, 24 ottobre): tutte le banchine, la scala, il pontile e la camera stagna
 				# dell'approdo; i checkpoint del tunnel nascono solo costruendolo, quindi i punti li dà il tunnel
 				_semi.append_array(tunnel.punti_dove_si_cammina())

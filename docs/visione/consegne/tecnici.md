@@ -78,3 +78,21 @@ Fermo per decisione del coordinatore, si riprende dal 30 dicembre.
 
 Solo dopo: i peluche (9), il covo (10), la conta (11), che è un **nascondino coi ripari** (`DECISIONI.md`): il testo del reparto, col «fermo» quando
 apre l'occhio, su questo punto è superato e i ripari vanno disegnati nella pianta già al passo 2.
+
+## Il deposito dei premi, tappa 1 (0.8.0)
+Lo spazio è confermato: la sonda, provata su un box più largo (1130 mesh lette), non trova niente nel volume del deposito né sotto il boccaporto.
+
+**Cosa vede il giocatore.** A due passi dal lettore qualcosa gli urta la gamba e la tessera non c'è più: un alone caldo corre lungo il muro e
+si tuffa nella bocca dello scivolo (in fondo al magazzino, a sinistra entrando). Meno di tre secondi al buio, poi il canyon sud: pile alte quattro
+metri avvolte nel film, che si accendono da dentro quando l'alone ci passa dietro (caldo, piccolo, basso) o quando passa lei (rosa, largo). La
+sala col boccaporto, da cui il rosa sale ogni dodici secondi e disegna le ombre dei sei ripari. Il buco nel muro, il covo, la tessera su una cassa.
+La passerella nord, il canyon nord, il montacarichi che sale in otto secondi fino a due passi dal lettore.
+
+**Com'è fatto.** `scripts/risalita/deposito/`: `deposito_a_richiesta` (caricamento, vani nel muro del magazzino), `deposito_premi` (la stanza),
+`scivolo_pacchi` (sul `BinarioTubo` della torre), `montacarichi`, `tessera_rubata` (furto e stato), `taglia_muro`. Il film è
+`shaders/risalita/film_estensibile.gdshader`. Tutto da codice: nessuna texture, nessun modello, nessun suono nuovo. Checkpoint 162, 164 e 166 (dopo lo show, 159); la serranda passa da 160 a 169.
+
+**Diverso dal documento.** La bocca è a z 28,8 e non accanto al lettore, così i due canyon fanno davvero zigzag. L'alone dell'agnellino è caldo e non
+rosa: il rosa è solo di lei, e si impara prima quale seguire. Dal magazzino spariscono due scaffali e tre mucchi, che stavano davanti alle due bocche.
+
+**Indietro:** `RisalitaGioco.deposito_attivo = false`.

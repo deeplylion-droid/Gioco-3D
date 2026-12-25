@@ -19,6 +19,7 @@ func _ready() -> void:
 func _run() -> void:
 	Game.pause_on_focus_loss = false
 	Grafica.salva_su_disco = false
+	(load("res://scripts/ui/menu/menu_principale.gd") as GDScript).set(&"visita_forzata", &"normale")   # (non quella dell'ora)
 	get_tree().change_scene_to_file(TITOLO)
 	await _frames(5)
 	menu = get_tree().current_scene

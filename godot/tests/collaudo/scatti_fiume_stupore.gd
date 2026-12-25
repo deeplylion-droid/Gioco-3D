@@ -6,6 +6,8 @@ extends Node
 ##   xvfb-run -a -s "-screen 0 960x540x24" godot --path godot --rendering-driver vulkan --resolution 960x540 \
 ##     --script res://tests/run.gd -- res://tests/collaudo/scatti_fiume_stupore.gd <cartella> [nomi separati da virgole]
 ## PRESET=alto|medio|basso. VECCHIO=1: gli occhi in piedi (per il «prima»).
+## VICINO=22 INTORNO=x,z: tiene solo le mesh entro 22 m da quel punto del fiume (coordinate locali): col capannone intero le
+## pipeline di llvmpipe finiscono la memoria della macchina (15 GB). La Galleria: INTORNO=-36,14.
 ## I nomi: vedi SCATTI; «giro»: le inquadrature ogni 12 m di tutti i tratti (avanti, sinistra, destra).
 
 const F := preload("res://scripts/risalita/fiume_gioco.gd")
@@ -43,6 +45,30 @@ func _frames(n: int) -> void:
 		await get_tree().process_frame
 
 
+## Toglie le mesh lontane prima che il motore le disegni (e ne compili gli shader).
+func _sfoltisci(raggio: float) -> void:
+	var q := OS.get_environment("INTORNO").split_floats(",")
+	var centro := Vector3(q[0], 1.0, q[1])
+	var tolte := 0
+	var restano := 0
+	for g: GeometryInstance3D in _fiume.find_children("*", "GeometryInstance3D", true, false):
+		if _fiume.get_node(^"FiumeLento/Ciambella").is_ancestor_of(g):      # (viaggia col giocatore)
+			restano += 1
+			continue
+		var b := _fiume.global_transform.affine_inverse() * g.global_transform * g.get_aabb()
+		if b.size != Vector3.ZERO and centro.distance_to(centro.clamp(b.position, b.end)) < raggio:
+			restano += 1
+			continue
+		tolte += 1
+		if g is MeshInstance3D:
+			(g as MeshInstance3D).mesh = ArrayMesh.new()
+		else:
+			g.visible = false
+			if g is MultiMeshInstance3D:
+				(g as MultiMeshInstance3D).multimesh = null
+	print("sfoltito: restano %d, tolte %d" % [restano, tolte])
+
+
 func _run() -> void:
 	var a := OS.get_cmdline_user_args()
 	_cartella = a[1] if a.size() > 1 else "/tmp/fiume"
@@ -66,6 +92,8 @@ func _run() -> void:
 	_fiume = (load("res://scenes/risalita/fiume.tscn") as PackedScene).instantiate()
 	radice.add_child(_fiume)
 	print("costruito in %d ms" % (Time.get_ticks_msec() - t0))
+	if OS.has_environment("VICINO"):
+		_sfoltisci(float(OS.get_environment("VICINO")))
 	_fl = _fiume.get_node(^"FiumeLento")
 	_fl.squalo_attivo = false
 	_p = (load("res://scenes/player/player.tscn") as PackedScene).instantiate()
@@ -150,7 +178,7 @@ func _nomi_extra() -> Dictionary:
 		"bagnetto": _scena.bind("Bagnetto", 3.0, 0), "bagnetto_telo": _scena.bind("Bagnetto", 5.4, 0),
 		"nanna_entra": _galleria.bind(9.0, 6.0, 0.0), "nanna_letti": _galleria.bind(16.0, -52.0, -4.0), "nanna_ritorno": _galleria.bind(41.0, -58.0, -5.0),
 		"nanna_specchio": _nanna.bind(1.2), "nanna_arriva": _nanna.bind(4.3), "nanna_mano": _nanna.bind(6.8), "nanna_colpetti": _nanna.bind(9.0),
-		"nanna_telo": _nanna.bind(10.9), "nanna_presa": _nanna.bind(-1.0)}
+		"nanna_telo": _nanna.bind(10.9), "nanna_presa": _nanna.bind(-1.0), "nanna_mento": _nanna.bind(11.6, Vector2(-6.0, -12.0))}
 
 
 ## Un teatrino [param quando] s dopo che si è acceso, al giro [param giro], dalla fermata, guardandolo.

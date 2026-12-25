@@ -22,6 +22,9 @@ const LUCINA_AVANTI := 27.0
 const LUCINA_PAUSA := Vector2(1.1, 2.2)
 ## Quanto lontano (gradi sull'anello) si disegna ancora quello che sta lungo il canale.
 const SETTORE := 78.0
+## Che cosa sparisce oltre [constant LONTANO] metri (vedi _raccogli_settori).
+const SPENTI_LONTANO: Array[String] = ["roccia_", "transenna", "palma", "ciambella", "CiambellaRiva", "liane", "capanna", "totem", "tornello"]
+const LONTANO := 34.0
 
 var casa: Node3D
 var filo: FiloLampadine
@@ -426,6 +429,19 @@ func _raccogli_settori() -> void:
 		var r := Vector2(p.x, p.z).length()
 		if r > 16.0 and p.x > F.MURO_APPRODO:
 			_settori.append([n, fposmod(rad_to_deg(atan2(p.x, -p.z)), 360.0), r])
+	# oltre i 32 m le luci del capannone sono già sfumate (fiume_gioco.gd, _luce): roccia e arredi lì sono nero su nero, e di
+	# traverso all'anello erano un milione di triangoli. Insegne, paratie, lampade e scene non si toccano.
+	for c in casa.get_children():
+		# (le lampade a gabbia restano, ma da lontano col modello leggero: 15 mila triangoli per 30 cm)
+		if c.scene_file_path.get_file() in ["lampada_gabbia.glb", "lampada_emergenza.glb"]:
+			for g: GeometryInstance3D in c.find_children("*", "GeometryInstance3D", true, false):
+				g.lod_bias = 0.3
+		var nome := String(c.name)
+		if not SPENTI_LONTANO.any(func(k: String) -> bool: return nome.begins_with(k)):
+			continue
+		for g: GeometryInstance3D in c.find_children("*", "GeometryInstance3D", true, false):
+			g.visibility_range_end = LONTANO
+			g.visibility_range_end_margin = 2.0
 
 
 func _aggiorna_settori() -> void:
@@ -438,6 +454,9 @@ func _aggiorna_settori() -> void:
 		return
 	var g := fposmod(rad_to_deg(atan2(q.x, -q.z)), 360.0)
 	var largo := SETTORE if r > F.R - 1.5 else 100.0
+	if F.NANNA and q.x < F.MURO_APPRODO and q.z > 6.0:      # (dentro la Galleria l'anello si vede solo dai due portali)
+		g = 270.0
+		largo = 38.0
 	_tutto_acceso = false
 	for e: Array in _settori:
 		if is_instance_valid(e[0]):

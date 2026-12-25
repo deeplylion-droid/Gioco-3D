@@ -20,7 +20,14 @@ const ZONE := {&"interni": &"interni", &"sala_accesa": &"sala", &"tecnici": &"sa
 const SOGLIA := 0.5
 const SECONDI_PIENA := 70.0
 
+## Quello che resta quando la partita è finita: quante volte si è arrivati in fondo. Una riga sola, a parte dal salvataggio.
+const RICORDO := "user://foto_nera.cfg"
+
 static var accesa := true
+## Chi ricomincia dopo averlo finito ha in tasca un'altra foto. Uguale fino all'ultimo.
+static var seconda_accesa := true
+static var ricordo := RICORDO
+static var _seconda := false
 static var _valore := 0.0
 static var _tetto := 0.14
 static var _materiale: ShaderMaterial
@@ -54,17 +61,46 @@ static func _metti(v: float) -> void:
 
 
 static func ricomincia() -> void:
+	_quale(seconda_accesa and finiti() > 0)
 	_valore = 0.0
 	_tetto = 0.14
 	if _materiale:
 		_materiale.set_shader_parameter(&"sviluppo", 0.0)
 
 
+## Quante volte si è visto il finale.
+static func finiti() -> int:
+	var c := ConfigFile.new()
+	return int(c.get_value("foto", "finiti", 0)) if c.load(ricordo) == OK else 0
+
+
+## Il finale è arrivato in fondo (lo chiama FinaleCulla).
+static func finita() -> void:
+	var c := ConfigFile.new()
+	c.set_value("foto", "finiti", finiti() + 1)
+	c.save(ricordo)
+
+
+## È la foto della seconda partita?
+static func seconda() -> bool:
+	return _seconda
+
+
+static func _quale(altra: bool) -> void:
+	_seconda = altra
+	if _materiale:
+		_materiale.set_shader_parameter(&"allora", load(CARTELLA + _finale()))
+
+
+static func _finale() -> String:
+	return "seconda.jpg" if _seconda else "allora.jpg"
+
+
 static func materiale() -> ShaderMaterial:
 	if _materiale == null:
 		_materiale = ShaderMaterial.new()
 		_materiale.shader = SHADER
-		for c: Array in [[&"allora", "allora.jpg"], [&"senza", "senza.jpg"], [&"soglie", "soglie.png"]]:
+		for c: Array in [[&"allora", _finale()], [&"senza", "senza.jpg"], [&"soglie", "soglie.png"]]:
 			if ResourceLoader.exists(CARTELLA + c[1]):
 				_materiale.set_shader_parameter(c[0], load(CARTELLA + c[1]))
 		_materiale.set_shader_parameter(&"sviluppo", _valore)
@@ -139,12 +175,51 @@ func _process(delta: float) -> void:
 
 
 func save_state() -> Dictionary:
-	return {"sviluppo": _valore, "tetto": _tetto}
+	return {"sviluppo": _valore, "tetto": _tetto, "seconda": _seconda}
 
 
 func load_state(dati: Dictionary) -> void:
+	_quale(bool(dati.get("seconda", false)))
 	_tetto = maxf(0.14, float(dati.get("tetto", 0.14)))
 	_metti(float(dati.get("sviluppo", 0.0)))
+
+
+## La foto nera per le schermate: un riquadro di carta alto [param alto] pixel (proporzioni di Polaroid), con l'immagine al punto di sviluppo
+## di adesso. Dietro ([param retro]) c'è una balena a pastello. Si aggiorna quando lo si crea.
+static func riquadro(alto: float, retro := false) -> Control:
+	var c := Panel.new()
+	c.name = "FotoNera"
+	var st := StyleBoxFlat.new()
+	st.bg_color = Color(0.80, 0.77, 0.69)
+	st.set_corner_radius_all(int(alto * 0.022))
+	c.add_theme_stylebox_override(&"panel", st)
+	c.custom_minimum_size = Vector2(alto * 1024.0 / 1245.0, alto)
+	c.size = c.custom_minimum_size
+	c.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var f := TextureRect.new()
+	f.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	f.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	if retro:
+		var t := AtlasTexture.new()
+		t.atlas = Contrassegni.atlante()
+		var u := Contrassegni.uv(&"balena")
+		t.region = Rect2(u.position * t.atlas.get_size(), u.size * t.atlas.get_size())
+		f.texture = t
+		f.position = Vector2(c.size.x * 0.28, alto * 0.32)
+		f.size = Vector2(c.size.x * 0.44, c.size.x * 0.44)
+		f.rotation = 0.06
+	else:
+		f.texture = load(CARTELLA + "senza.jpg")
+		var m := ShaderMaterial.new()
+		m.shader = preload("res://scripts/racconto/foto_nera_2d.gdshader")
+		for k: Array in [[&"allora", _finale()], [&"senza", "senza.jpg"], [&"soglie", "soglie.png"]]:
+			m.set_shader_parameter(k[0], load(CARTELLA + k[1]))
+		m.set_shader_parameter(&"sviluppo", _valore)
+		f.material = m
+		f.position = Vector2(c.size.x * 0.051, alto * 0.061)
+		f.size = Vector2(c.size.x * 0.896, alto * 0.738)
+	c.add_child(f)
+	return c
 
 
 ## La foto [param n] (da [method oggetto]) è in mano: carta e immagine con la stessa profondità schiacciata delle mani, così le dita dietro

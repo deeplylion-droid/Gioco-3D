@@ -50,6 +50,7 @@ class ContaErrori extends Logger:
 
 
 func _ready() -> void:
+	RisalitaGioco.show_attivo = false   # (la strada di C3 com'era: quella con lo show la fa squadre/show-vasca/test_show_montato.gd)
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	OS.add_logger(_errori)
 	_run.call_deferred()
@@ -188,7 +189,7 @@ func _run() -> void:
 	# (lo squalo del fiume, build 0.5.0, lo prova test_squalo_strada: qui la strada senza)
 	fiume.squalo_attivo = false
 	fiume.sali(p)
-	# (il giro dura circa 125 s da quando il fiume ha tutte le sue scene)
+	# (il giro dura 125 s, più la sosta nella Galleria della nanna: come in test_strada)
 	for i in 60 * 300:
 		await get_tree().physics_frame
 		if giro.fuori:

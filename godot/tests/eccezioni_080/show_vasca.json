@@ -1,0 +1,80 @@
+[
+ {
+  "zona": "show",
+  "nodo": "VascaShow/Arredo/Piede_scaletta4",
+  "squadra": "show-vasca",
+  "problema": "ingombro",
+  "pos": [
+   -51.25,
+   0.0,
+   8.25
+  ],
+  "stato": "voluto",
+  "motivo": "i due maniglioni della scaletta della piscina: stanno sul bordo apposta, ci si passa in mezzo per risalire"
+ },
+ {
+  "zona": "show",
+  "nodo": "VascaShow/Arredo/Curva_scaletta4",
+  "squadra": "show-vasca",
+  "problema": "ingombro",
+  "pos": [
+   -51.25,
+   0.0,
+   8.25
+  ],
+  "stato": "voluto",
+  "motivo": "i due maniglioni della scaletta della piscina: stanno sul bordo apposta, ci si passa in mezzo per risalire"
+ },
+ {
+  "zona": "show",
+  "nodo": "VascaShow/Arredo/Piede_scaletta3",
+  "squadra": "show-vasca",
+  "problema": "ingombro",
+  "pos": [
+   -51.75,
+   0.0,
+   8.25
+  ],
+  "stato": "voluto",
+  "motivo": "i due maniglioni della scaletta della piscina: stanno sul bordo apposta, ci si passa in mezzo per risalire"
+ },
+ {
+  "zona": "show",
+  "nodo": "VascaShow/Arredo/Curva_scaletta3",
+  "squadra": "show-vasca",
+  "problema": "ingombro",
+  "pos": [
+   -51.75,
+   0.0,
+   8.25
+  ],
+  "stato": "voluto",
+  "motivo": "i due maniglioni della scaletta della piscina: stanno sul bordo apposta, ci si passa in mezzo per risalire"
+ },
+ {
+  "zona": "show",
+  "nodo": "VascaShow/Lei/LeiDelloShow/Modello/Medusa_Scheletro/Skeleton3D/Medusa_Tentacoli",
+  "squadra": "mascotte",
+  "problema": "compenetra",
+  "pos": [
+   -48.31,
+   -0.77,
+   -8.14
+  ],
+  "stato": "voluto",
+  "motivo": "i tentacoli di lei si toccano fra loro sott'acqua, dove partono dallo stesso corpo"
+ },
+ {
+  "zona": "show",
+  "nodo": "VascaShow/Gommone3/Corda",
+  "squadra": "show-vasca",
+  "problema": "compenetra",
+  "pos": [
+   -47.52,
+   -0.24,
+   -8.12
+  ],
+  "stato": "voluto",
+  "motivo": "la corda del gommone pende nell'acqua e sfiora i tentacoli di lei, che si muovono"
+ }
+]
