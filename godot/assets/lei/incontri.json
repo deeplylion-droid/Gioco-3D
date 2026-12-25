@@ -1,5 +1,5 @@
 {
- "_nota": "Gli incontri scritti della partita da 110 minuti, per il banco (tests/partita_intera.gd). vista: secondi in cui la si vede. Sono stime di jilly-mente dalla tabella degli incontri: ogni squadra corregge la sua riga.",
+ "_nota": "Gli incontri scritti della partita da 110 minuti, per il banco (tests/partita_intera.gd). vista: secondi in cui la si vede. Sono stime di jilly-mente dalla tabella degli incontri: ogni squadra corregge la sua riga. intera: si vede il corpo intero o il busto fuori dall'acqua; falso per mani, ombra, occhio, dietro un oblo'. Il canone (meno di quattro minuti prima dell'atto IV) conta solo le intere.",
  "zone_della_mente": {
   "rapide": {
    "tipo": "mano",
@@ -23,121 +23,155 @@
    "minuto": 9,
    "che": "Sala: si gira appena",
    "vista": 0,
-   "chi": "regista"
+   "chi": "regista",
+   "intera": false
+  },
+  {
+   "minuto": 13,
+   "che": "Vasca: la bambola alle spalle (solo chi le dà le spalle: media)",
+   "vista": 3,
+   "chi": "jilly-mente",
+   "intera": true
+  },
+  {
+   "minuto": 15,
+   "che": "Sala: l'ombra sulla cupola",
+   "vista": 3,
+   "chi": "atmosfera",
+   "intera": false
   },
   {
    "minuto": 19.5,
    "che": "Sala pompe: solo la sua luce",
    "vista": 0,
-   "chi": "tecnici"
+   "chi": "tecnici",
+   "intera": false
   },
   {
    "minuto": 28.5,
    "che": "Rapide: il gommone",
    "vista": 12,
-   "chi": "fiume"
+   "chi": "fiume",
+   "intera": false
   },
   {
    "minuto": 31,
    "che": "Oblò 1: palmo contro palmo",
    "vista": 12,
-   "chi": "mani"
+   "chi": "mani",
+   "intera": false
   },
   {
    "minuto": 36.5,
    "che": "Fiume: fai finta di dormire",
    "vista": 20,
-   "chi": "fiume"
+   "chi": "fiume",
+   "intera": true
   },
   {
    "minuto": 47,
    "che": "Oblò 2: rifà i tuoi primi secondi, poi ti copia",
    "vista": 28,
-   "chi": "meccaniche"
+   "chi": "meccaniche",
+   "intera": false
   },
   {
    "minuto": 54.3,
    "che": "Oblò 3",
    "vista": 12,
-   "chi": "jilly-mente"
+   "chi": "jilly-mente",
+   "intera": false
   },
   {
    "minuto": 61,
    "che": "Teatro: accarezza la tua ombra",
-   "vista": 25,
-   "chi": "regista"
+   "vista": 20,
+   "chi": "regista",
+   "intera": false
   },
   {
    "minuto": 67,
    "che": "Show: segue la canzone",
-   "vista": 100,
-   "chi": "show"
+   "vista": 80,
+   "chi": "show",
+   "intera": true
   },
   {
-   "minuto": 76,
+   "minuto": 77.5,
    "che": "Deposito: conta",
    "vista": 55,
-   "chi": "tecnici, jilly-mente"
+   "chi": "tecnici, jilly-mente",
+   "intera": false
   },
   {
-   "minuto": 79,
+   "minuto": 81.5,
    "che": "Sala al buio: cerca",
    "vista": 45,
-   "chi": "jilly-mente"
+   "chi": "jilly-mente",
+   "intera": true
   },
   {
-   "minuto": 81.3,
+   "minuto": 83.5,
    "che": "Fossa: il regalo",
    "vista": 20,
-   "chi": "jilly-mente"
+   "chi": "jilly-mente",
+   "intera": true
   },
   {
-   "minuto": 84,
+   "minuto": 86,
    "che": "Acquari: l'occhio nella lente",
    "vista": 4,
-   "chi": "sala"
+   "chi": "sala",
+   "intera": false
   },
   {
    "minuto": 88,
    "che": "Torre: oblò 4",
    "vista": 8,
-   "chi": "torre"
+   "chi": "torre",
+   "intera": false
   },
   {
    "minuto": 91,
    "che": "Condotte",
    "vista": 80,
-   "chi": "torre"
+   "chi": "torre",
+   "intera": true
   },
   {
    "minuto": 96,
    "che": "SB1",
    "vista": 8,
-   "chi": "torre"
+   "chi": "torre",
+   "intera": true
   },
   {
    "minuto": 97.3,
    "che": "Tunnel, prima parte",
    "vista": 60,
-   "chi": "tunnel"
+   "chi": "tunnel",
+   "intera": true
   },
   {
    "minuto": 101,
    "che": "Stazione",
    "vista": 25,
-   "chi": "tunnel"
+   "chi": "tunnel",
+   "intera": false
   },
   {
    "minuto": 105,
    "che": "Tunnel, seconda parte",
    "vista": 130,
-   "chi": "tunnel"
+   "chi": "tunnel",
+   "intera": true
   },
   {
    "minuto": 108.3,
    "che": "Portello",
    "vista": 25,
-   "chi": "tunnel"
+   "chi": "tunnel",
+   "intera": true
   }
  ]
 }
