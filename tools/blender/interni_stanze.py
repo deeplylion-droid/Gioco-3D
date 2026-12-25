@@ -133,7 +133,8 @@ def docce():
         def fn(s, t, x0=x0, w=w, ph=ph, i=i):
             zz = za - 0.034 - 1.80 * t
             am = 0.030 * (0.55 + 0.75 * t)
-            y = ya + am * math.sin(s * pieghe * 2 * math.pi + ph + 0.8 * math.sin(t * 2.4 + i)) + 0.02 * K.rum(s * 3, t * 3, i) * t
+            f = s * pieghe * 2 * math.pi + ph + 0.8 * math.sin(t * 2.4 + i) + 2.4 * K.rum(s * 2.2, 0.4 * t, i + 3.1)
+            y = ya + am * (0.55 + 0.75 * abs(K.rum(s * 3.1, 0.5 * t, i + 9))) * (math.sin(f) + 0.28 * math.sin(2 * f + 1)) + 0.03 * K.rum(s * 3, t * 3, i) * t
             return Vector((x0 + w * s + 0.03 * t * K.rum(s * 4, t * 2, i + 7), y, zz + 0.012 * abs(math.sin(s * pieghe * math.pi)) * (1 if t < 0.02 else 0)))
         T.griglia('tenda_doccia', fn, 84, 26, lambda s, t, w=w: (s * w * 2.2, 1.80 * (1 - t)), lambda q: (0, max(0, min(1, 0.1 + 1.1 * max(0, 0.75 - q.z) + 0.4 * K.rum(q.x * 3, q.z * 3, 2))), 0, 0))
         for k in range(8):
@@ -163,6 +164,18 @@ def stanzino():
     pelle(C, E, 6.2, 10.6, 2.6, [], 1.0, 13, 'pelle_crema', 'pelle_ocra')
     W = K.Parete('W', 11.2)
     pelle(C, W, 6.2, 10.6, 2.6, [(7.92, 8.98, 2.13)], 1.0, 14, 'pelle_crema', 'pelle_ocra')
+    # le mazzette del vano (il muro fra le due cornici era intonaco liscio beige): lamiera come la stanza, con la fascia chiodata
+    for ya, yb, s in ((8.0, 8.008, 1), (8.892, 8.9, -1)):
+        C.scatola('pelle_ocra', (11.0, ya, 0.0), (11.2, yb, 1.0), 0, (0, 0.35, 0.5, 0))
+        C.scatola('pelle_crema', (11.0, ya, 1.0), (11.2, yb, 2.05), 0, (0, 0.3, 0.35, 0))
+        fy = (ya, yb + 0.005) if s > 0 else (ya - 0.005, yb)
+        C.scatola('pelle_ferro_piatto', (11.0, fy[0], 0.985), (11.2, fy[1], 1.025), 0.002, (0, 0.3, 0.4, 0))
+        C.scatola('pelle_ferro_piatto', (11.0, fy[0], 0.0), (11.2, fy[1], 0.09), 0.002, (0, 0.4, 0.7, 0))
+        for z in (0.045, 1.005):
+            for x in (11.04, 11.10, 11.16):
+                y0 = fy[1] if s > 0 else fy[0]
+                C.tornito('pelle_ferro_piatto', (x, y0, z), (0, s, 0), [(0.008, 0.0), (0.0065, 0.003), (0.0, 0.0045)], 10, (0, 0.3, 0.3, 0))
+    C.scatola('pelle_crema', (11.0, 8.008, 2.042), (11.2, 8.892, 2.05), 0, (0, 0.3, 0.3, 0))
     C.oggetto()
     tana(); lanterna(); regalo()
 
