@@ -122,6 +122,8 @@ var luce_media := Color(0, 0, 0):
 	set(v):
 		luce_media = v
 		_mark_dirty()
+## La luce del ricordo (RicordoAcqua), in più sui muri intorno.
+var luce_ricordo := Color(0, 0, 0)
 var _was_empty := false
 var _pende := 0.0
 
@@ -475,6 +477,7 @@ func _apply_style() -> void:
 	material.set_shader_parameter("reflection_strength", st.reflection_strength)
 	material.set_shader_parameter("reflection_stretch", st.reflection_stretch)
 	material.set_shader_parameter("onde_forza", st.onde_forza)
+	material.set_shader_parameter("riflesso_alto", st.riflesso_alto)
 	material.set_shader_parameter("onde_scala", maxf(st.caustics_scale, 0.05))
 	material.set_shader_parameter("foam_color", st.foam_color)
 	material.set_shader_parameter("foam_shore_amount", st.foam_shore_amount)
@@ -499,7 +502,7 @@ func _on_quality_changed(q: int) -> void:
 		mode = 0
 	elif q == 2 and planar_reflection_on_high:
 		mode = 2
-	material.set_shader_parameter("ssr_steps", [12, 24, 40][q])
+	material.set_shader_parameter("ssr_steps", [12, 20, 28][q])
 	_set_planar(mode == 2)
 	material.set_shader_parameter("reflection_mode", mode)
 	# increspature (si ricrea la simulazione solo se cambia la risoluzione)

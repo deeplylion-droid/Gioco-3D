@@ -4,16 +4,16 @@ extends MeshInstance3D
 ## ([method Nave.appendi]), pende con lei.
 ##
 ##   Fascio.metti(lampada)                      SpotLight3D: cono e verso sono i suoi
-##   Fascio.metti(lampada, 2.4, 0.9, 0.3)       lunghezza e raggio in fondo (m), forza; per una OmniLight3D va in giù
+##   Fascio.metti(lampada, 2.4, 0.9, 0.1)       lunghezza e raggio in fondo (m), forza; per una OmniLight3D va in giù
 
 static var _coni := {}
 
 var luce: Light3D
-var forza := 0.25
+var forza := 0.08
 var _mat: ShaderMaterial
 
 
-static func metti(lampada: Light3D, lungo := -1.0, raggio := -1.0, quanta := 0.25) -> Fascio:
+static func metti(lampada: Light3D, lungo := -1.0, raggio := -1.0, quanta := 0.08) -> Fascio:
 	var spot := lampada as SpotLight3D
 	if lungo < 0.0:
 		lungo = minf(spot.spot_range * 0.6, 4.0) if spot else 2.4

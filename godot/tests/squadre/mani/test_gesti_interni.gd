@@ -90,17 +90,20 @@ func _run() -> void:
 	stanza.add_child(p)
 	await _passi(6)
 	c = Corpo.di(p)
+	c.tempo_ozio = 9999.0
 	await _semplici()
 	await _nascosti()
 	await _volantino()
 	await _paura()
+	await _orecchio()
+	await _tradisce()
 	await _corpo()
 	print("test_gesti_interni: ", _ok, " ok, ", _ko, " ko")
 	get_tree().quit(1 if _ko else 0)
 
 
 func _semplici() -> void:
-	for nome: StringName in [&"carta", &"maniglia", &"specchio", &"fiocco"]:
+	for nome: StringName in [&"carta", &"maniglia", &"specchio", &"fiocco", &"telo"]:
 		var m := _cosa(Vector3(0.12, 0.3, 0.03), Vector3(0, 1.45, -1.0))
 		var volte := [0]
 		var o := await _uso(nome, m, volte)
@@ -223,3 +226,65 @@ func _corpo() -> void:
 	await _passi(70)
 	_check(o.mano_sinistra().y > giu.y + 0.4, "corpo: la sinistra si tende (%.2f -> %.2f)" % [giu.y, o.mano_sinistra().y])
 	o.queue_free()
+
+
+func _orecchio() -> void:
+	var storia := preload("res://scripts/game/stato_storia.gd")
+	storia.mano_orecchio = false
+	var t := c.timore
+	var g := c.mano(Corpo.SINISTRA)
+	Lei.set_process(false)
+	for giro in 2:
+		t._ascolta = 0.0
+		for i in 480:
+			t._canta = true
+			t._guarda = 9.0
+			Lei.vicinanza = 0.9
+			await _passi(1)
+			if i == 300:
+				_check(g.libera(), "orecchio: non subito")
+		if giro == 0:
+			_check(not g.libera() and storia.mano_orecchio, "orecchio: dopo sette secondi di canto vicino la mano sale")
+			_check(not c.braccia[Corpo.SINISTRA].corto, "orecchio: il braccio ci arriva")
+		else:
+			_check(g.libera(), "orecchio: una volta sola nella partita")
+		t._canta = false
+		await _passi(200)
+		_check(g.libera(), "orecchio: poi torna giù")
+	_check(bool(t.save_state()["orecchio"]), "orecchio: si salva")
+	t._guarda = 0.0
+	Lei.vicinanza = 0.0
+	Lei.set_process(true)
+
+
+func _tradisce() -> void:
+	var t := c.tradisce
+	var g := c.mano(Corpo.SINISTRA)
+	Lei.set_process(false)
+	t._avvisa_tra = 0.0
+	t._armato = true
+	Lei.vicinanza = 0.6
+	await _passi(30)
+	_check(t.fa == &"segno" and c.segno_forza() > 0.3, "corpo: il segno si accende prima che lei si veda (%s %.2f)" % [t.fa, c.segno_forza()])
+	await _passi(160)
+	_check(t.fa == &"" and g.libera(), "corpo: e la mano torna giù")
+	_check(t._avvisa_tra > 30.0, "corpo: non lo rifà subito")
+	Lei.vicinanza = 0.0
+	t.scrolla()
+	await _passi(30)
+	_check(not g.libera(), "corpo: le dita scrollate")
+	p.water_pack.set_equipped(true, false)
+	p.water_pack.set_tank_amount(14.0)
+	Input.action_press(&"spray")
+	await _passi(6)
+	Input.action_release(&"spray")
+	_check(t.fa == &"" and g.libera(), "corpo: sparando si salta")
+	await _passi(60)
+	p.water_pack.set_tank_amount(0.0)
+	Input.action_press(&"spray")
+	await _passi(3)
+	Input.action_release(&"spray")
+	_check(t._scuote >= 0.0, "corpo: a vuoto la destra scuote la lancia")
+	await _passi(40)
+	_check(t._scuote < 0.0 and t.scossa() == Vector3.ZERO, "corpo: una volta sola")
+	Lei.set_process(true)

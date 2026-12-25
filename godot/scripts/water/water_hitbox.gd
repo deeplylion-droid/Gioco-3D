@@ -59,6 +59,26 @@ func _init() -> void:
 	set_physics_process(false)
 
 
+## Il bersaglio che sta dentro o a fior di pelle della cosa solida colpita in [param punto], o null: un peluche, un
+## interruttore o una leva hanno il corpo solido davanti al loro bersaglio, e senza questo l'acqua si fermava lì.
+static func sotto_la_pelle(spazio: PhysicsDirectSpaceState3D, punto: Vector3, raggio := 0.09) -> WaterHitbox:
+	if _sonda == null:
+		_sonda = PhysicsShapeQueryParameters3D.new()
+		_sonda.shape = SphereShape3D.new()
+		_sonda.collision_mask = Layers.WATER_TARGETS
+		_sonda.collide_with_areas = true
+		_sonda.collide_with_bodies = false
+	(_sonda.shape as SphereShape3D).radius = raggio
+	_sonda.transform = Transform3D(Basis.IDENTITY, punto)
+	for r in spazio.intersect_shape(_sonda, 2):
+		if r.collider is WaterHitbox and (r.collider as WaterHitbox).attivo:
+			return r.collider
+	return null
+
+
+static var _sonda: PhysicsShapeQueryParameters3D
+
+
 func _enter_tree() -> void:
 	add_to_group(GRUPPO)
 

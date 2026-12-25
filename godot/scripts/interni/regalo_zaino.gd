@@ -16,6 +16,7 @@ var _telo: Node3D
 var _prendi: PackPickup
 var _zaino: Node3D
 var _mat: ShaderMaterial
+var _pieno: StaticBody3D
 
 
 func prepara(ambienti: Node3D, zaino: Node3D) -> void:
@@ -43,6 +44,17 @@ func prepara(ambienti: Node3D, zaino: Node3D) -> void:
 	cs.shape = b
 	add_child(cs)
 	global_position = bb.get_center()
+	# finché è chiuso è un pacco: non ci si entra con la testa (più piccolo della presa, che il raggio deve trovare prima)
+	_pieno = StaticBody3D.new()
+	_pieno.name = "Pieno"
+	_pieno.collision_layer = Layers.WORLD
+	_pieno.collision_mask = 0
+	var cs2 := CollisionShape3D.new()
+	var b2 := BoxShape3D.new()
+	b2.size = bb.size * 0.8
+	cs2.shape = b2
+	_pieno.add_child(cs2)
+	add_child(_pieno)
 	_prendi.enabled = false
 	_zaino.visible = false
 	# il telo che cade: la mesh del pacco con le sue texture e la caduta nello shader
@@ -68,6 +80,9 @@ func scarta(subito := false) -> void:
 		return
 	aperto = true
 	enabled = false
+	if _pieno:
+		_pieno.queue_free()
+		_pieno = null
 	_zaino.visible = true
 	if not subito:
 		_pacco.set_surface_override_material(0, _mat)

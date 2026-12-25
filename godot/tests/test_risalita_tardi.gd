@@ -25,6 +25,8 @@ func _ready() -> void:
 
 
 func _run() -> void:
+	# (qui si misura la strada senza le rapide, quella di riserva: con le rapide la rampa F2 è murata e il fiume aspetta)
+	Innesti.accendi("60_rapide_innesto", false)
 	Game.pause_on_focus_loss = false
 	Engine.set_meta(&"precarica_torre_spento", true)
 

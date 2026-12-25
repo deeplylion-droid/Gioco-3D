@@ -16,6 +16,8 @@ const MEMORIA := 3.5
 ## Una reazione ogni tanto, non sempre.
 const PAUSA_TONFO := 45.0
 
+## Capitolo finito: resta lontana, in fondo, e non cerca nessuno.
+var lontana := false
 var posizione := Vector3(-0.35, 1.25, -0.9)
 var _interesse := 0.0
 var _meta := Vector3.ZERO
@@ -54,7 +56,11 @@ func avanza(dt: float, pelo: float, fase: MenuRegia.Fase) -> void:
 	_riposo = maxf(_riposo - dt, 0.0)
 	var meta: Vector3
 	var vel := VELOCITA
-	if fase in [MenuRegia.Fase.TOCCA, MenuRegia.Fase.POSSEDUTA, MenuRegia.Fase.GUARDA]:
+	if lontana:
+		meta = Vector3(-2.6 + 1.2 * sin(_t * 0.09), 0.75, -5.6)
+		if _t < 0.1:
+			posizione = meta
+	elif fase in [MenuRegia.Fase.TOCCA, MenuRegia.Fase.POSSEDUTA, MenuRegia.Fase.GUARDA]:
 		meta = Vector3(0.0, pelo - 0.45, 0.15)      # dentro di lei
 	elif _interesse > 0.0:
 		meta = _meta

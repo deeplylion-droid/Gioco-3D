@@ -49,6 +49,8 @@ var gesti: GestiMani
 var strada: ManiStrada
 ## La paura nelle mani: tremito dopo una presa, stretta quando lei canta, presa che molla al buio.
 var timore: PauraMani
+## I piccoli gesti che non decide lui: il segno che avvisa, le dita scrollate, la lancia scossa a vuoto.
+var tradisce: CorpoTradisce
 var prese: PreseMani
 var scala: ManiScala
 var ombra: CorpoOmbra
@@ -113,6 +115,9 @@ func _ready() -> void:
 	timore = PauraMani.new(self)
 	timore.name = "Timore"
 	add_child(timore)
+	tradisce = CorpoTradisce.new(self)
+	tradisce.name = "Tradisce"
+	add_child(tradisce)
 	scala = ManiScala.new(self)
 	scala.name = "Scala"
 	add_child(scala)
@@ -360,6 +365,11 @@ func _process(dt: float) -> void:
 	_copri_tanica()
 	for g in guide:
 		g.passo(dt)
+	if player and player.camera:
+		var ty := tan(deg_to_rad(player.camera.fov * 0.5))
+		var vista := get_viewport().get_visible_rect().size
+		for b in braccia:
+			b.campo = Vector2(ty * vista.x / maxf(vista.y, 1.0), ty)
 	for b in braccia:
 		b.tremito = tremore() * 0.8
 		b.grilletto = maxf(grilletto, pack.flow if pack and pack.is_spraying else 0.0) if b == braccia[DESTRA] and guide[DESTRA].libera() else 0.0
@@ -508,6 +518,8 @@ func _muovi_lancia(dt: float) -> void:
 	var forza := lerpf(0.35, 1.0, fuori)
 	g += _molla.x * forza
 	var e := _molla_r.x * forza
+	if tradisce:
+		e += tradisce.scossa()
 	q = q * Quaternion.from_euler(e + Vector3(0.0, 0.0, sciabordio.x * 0.07))
 	if timore:
 		g.y -= timore.cede()
