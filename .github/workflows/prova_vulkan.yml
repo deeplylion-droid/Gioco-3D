@@ -40,7 +40,7 @@ env:
   # GitHub (il 17 dicembre i lavori debug hanno perso il runner 3 volte su 4, «lost communication», senza log).
   # I limiti stanno sopra i picchi dei verdi (partenze: rss fino a ~15,1 GB, swap fino a ~20,9 GB; il runner ha 16 GB e
   # lo swap da 24): oltre MemoryMax il gioco va nello swap, l'OOM arriva solo oltre MemoryMax + MemorySwapMax.
-  RECINTO_PARTENZA: "-p MemoryMax=14500M -p MemorySwapMax=65536M"
+  RECINTO_PARTENZA: "-p MemoryMax=13500M -p MemorySwapMax=65536M"
   RECINTO_DEBUG: "-p MemoryMax=13500M -p MemorySwapMax=24576M"
 
 jobs:
@@ -138,7 +138,7 @@ jobs:
             done ) &
           W=$!
           set +e
-          recinto="sudo -E systemd-run --scope --quiet $RECINTO_PARTENZA --uid=$(id -u) --gid=$(id -g) nice -n 10 ionice -c3"
+          recinto="sudo -E systemd-run --scope --quiet $RECINTO_PARTENZA --uid=$(id -u) --gid=$(id -g) nice -n 10 ionice -c3 env MALLOC_ARENA_MAX=1"
           timeout 160m xvfb-run -a -s "-screen 0 640x360x24" $recinto gdb -q -batch -ex "set pagination off" -ex "handle SIGINT stop print" \
             -ex run -ex bt -ex "info threads" -ex "thread apply all bt" \
             --args gioco/JillyJubilee.x86_64 --rendering-driver vulkan --resolution 640x360 -- \
