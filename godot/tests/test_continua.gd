@@ -433,6 +433,13 @@ func _continua_da(id: String, chiusura: bool) -> void:
 	_check(_nomi(t)[0] == "Continua", "%s: nel titolo c'è Continua" % id)
 	(t.call(&"voci")[0] as Button).pressed.emit()
 	await _aspetta_ripresa()
+	# lo schermo si riapre (25 dicembre: restava nero per sempre, perché l'attesa prima di aprire gli occhi moriva con la schermata di
+	# caricamento; il gioco sotto andava avanti e nessuna prova lo vedeva)
+	for i in 900:
+		if Dissolvenza.schermo_libero(get_tree()):
+			break
+		await get_tree().process_frame
+	_check(Dissolvenza.schermo_libero(get_tree()), "%s: lo schermo si riapre" % id)
 	var pl := GameState.player
 	var level := get_tree().current_scene
 	_check(level != null and level.scene_file_path == d["scene"] and pl != null, "%s: la sala è aperta, col giocatore" % id)

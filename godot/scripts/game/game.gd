@@ -350,7 +350,12 @@ func _sync_water_quality() -> void:
 
 ## Vero nelle prove automatiche (test e screenshot lanciati con --script).
 static func is_automated() -> bool:
-	return OS.get_cmdline_args().has("--script")
+	return not come_nel_gioco and OS.get_cmdline_args().has("--script")
+
+
+## Vero solo nelle prove che devono girare come il gioco di chi gioca: anche con --script restano accesi il Regista, «Ti cerca», i gesti
+## delle mani, il risveglio.
+static var come_nel_gioco := false
 
 
 func open_options() -> void:
