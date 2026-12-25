@@ -151,7 +151,7 @@ func presa_per(causa: StringName) -> StringName:
 		if d.length() > 0.2 and avanti.length() > 0.1 and rad_to_deg(avanti.angle_to(d)) > 95.0:
 			return &"abbraccio"
 	if not vede() and causa != &"" and causa != &"luce":
-		return &"polso"
+		return &"fila"
 	return &"pupilla"
 
 
