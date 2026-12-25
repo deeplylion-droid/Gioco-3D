@@ -14,6 +14,9 @@ enum Classe { C, L, B, N }
 @export var alto := Color(0.10, 0.16, 0.24)
 @export var basso := Color(0.03, 0.02, 0.04)
 @export_range(0.0, 4.0, 0.01) var energia := 0.8
+## Quante volte tanto riempimento dove la nebbia volumetrica è spenta (preset basso): lì manca il chiarore che l'aria dà
+## attorno alle lampade, e una stanza con una luce sola diventa nera.
+@export_range(1.0, 8.0, 0.1) var senza_nebbia := 1.0
 @export_group("Immagine")
 @export_range(0.1, 4.0, 0.01) var esposizione := 1.3
 ## Il contrasto dell'AgX (1,0-1,15).
