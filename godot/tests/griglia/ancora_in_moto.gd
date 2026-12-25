@@ -34,12 +34,18 @@ func _run() -> void:
 	while s < da:
 		s = minf(s + 5.8 * dt, da)
 		_passo(e, s, 5.8, dt)
-	var passo := 0.25 if corre else 0.5
-	for n in (28 if corre else 43):
+	var passo := float(o.get("passo", "0.25" if corre else "0.5"))
+	var lato := -4.6 if o.get("banchina", "sinistra") == "sinistra" else 4.6
+	var quanti := int(o.get("quanti", "28" if corre else "43"))
+	var su := float(o.get("su", "3.6"))
+	cam.fov = 75.0
+	while corre and s < float(o.get("da", "478")):
+		_mira(e, s, lato, su)
+		s += 5.8 * dt
+		_passo(e, s, 5.8, dt)
+	for n in quanti:
 		var x := sin(e._ang) * MareEntra.FUNE
-		cam.fov = 75.0
-		cam.global_position = sala.to_global(sala._al(sala.punto(s), sala.destra(s), Vector2(-4.6, sala.piano + 1.62)))
-		cam.look_at(sala.to_global(sala._al(sala.punto(e._mezzo()), sala.destra(e._mezzo()), Vector2(9.0, sala.piano + 3.6))))
+		_mira(e, s, lato, su)
 		for i in 4:
 			await get_tree().process_frame
 		await RenderingServer.frame_post_draw
@@ -52,6 +58,11 @@ func _run() -> void:
 			t += dt
 	print("SCATTI: finito")
 	OS.kill(OS.get_process_id())
+
+
+func _mira(e: MareEntra, s: float, lato: float, su: float) -> void:
+	cam.global_position = sala.to_global(sala._al(sala.punto(s), sala.destra(s), Vector2(lato, sala.piano + 1.62)))
+	cam.look_at(sala.to_global(sala._al(sala.punto(e._mezzo()), sala.destra(e._mezzo()), Vector2(9.0, sala.piano + su))))
 
 
 func _passo(e: MareEntra, s: float, v: float, dt: float) -> void:
