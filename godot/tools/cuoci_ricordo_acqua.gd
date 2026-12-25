@@ -1,0 +1,87 @@
+extends Node
+## Cuoce il ricordo della piscina: la sala dello spot (com'era: pulita, accesa, con Jilly) vista dal pelo dell'acqua, coi sei
+## bambini seduti sul bordo a sud e un posto vuoto. Una striscia di sei facce, che l'acqua specchia dietro un'onda
+## (RicordoAcqua). Luce compressa c/(1+c), così le lampade non si bruciano in 8 bit.
+## Uso: RISOLUZIONE=320x180 tools/scatto_sicuro.sh res://tools/cuoci_ricordo_acqua.gd <file.png> [lato]
+
+const SPOT := "res://scenes/spot/sala_spot.tscn"
+## Il centro della pozza e quanto sopra il suo pelo (-1,5) sta l'occhio.
+const DA := Vector3(0.0, -0.55, 0.35)
+## Sette posti sul bordo a sud (z 5): uno resta vuoto.
+const POSTI := [-2.7, -1.8, -0.9, 0.0, 0.9, 1.8, 2.7]
+const CHI := [2, 5, 0, 1, -1, 3, 4]
+
+
+func _ready() -> void:
+	_run.call_deferred()
+
+
+func _run() -> void:
+	var a := OS.get_cmdline_user_args()
+	var lato := int(a[2]) if a.size() > 2 else 512
+	Game.pause_on_focus_loss = false
+	Grafica.salva_su_disco = false
+	var sala := (load(SPOT) as PackedScene).instantiate()
+	# (la finestra non disegna la sala: la memoria basta per una camera sola. E niente sonde: ognuna sono sei disegni)
+	get_tree().root.disable_3d = true
+	for l in sala.find_children("*", "LookSala", true, false) + [sala.get_node(^"LuciSala")]:
+		l.crea_sonde = false
+	for w in sala.find_children("*", "WaterBody", true, false):
+		w.capture_env_cubemap = false
+	get_tree().root.add_child(sala)
+	var acqua := sala.find_child("AcquaOnde", true, false) as Node3D
+	if acqua:
+		acqua.visible = false
+	var i := 0
+	for x: float in POSTI:
+		if CHI[i] >= 0:
+			var b := AttoreFinale.crea(CHI[i])
+			sala.add_child(b)
+			b.global_transform = Transform3D(Basis(Vector3.UP, PI + randf_range(-0.12, 0.12)), Vector3(x, 0.02, 5.22))
+			for p in b.pose:
+				p.giu = 1.0
+				p.mira = DA
+				p.guarda = 0.9
+		i += 1
+	var vp := SubViewport.new()
+	vp.size = Vector2i(lato, lato)
+	vp.use_hdr_2d = true
+	vp.msaa_3d = Viewport.MSAA_DISABLED
+	vp.render_target_update_mode = SubViewport.UPDATE_ALWAYS
+	sala.add_child(vp)
+	var cam := Camera3D.new()
+	cam.fov = 90.0
+	cam.near = 0.05
+	cam.cull_mask = 0xFFFFF & ~WaterBody.WATER_LAYER
+	vp.add_child(cam)
+	cam.current = true
+	var we := sala.find_children("*", "WorldEnvironment", true, false)
+	var env: Environment = we[0].environment.duplicate() if not we.is_empty() else Environment.new()
+	env.tonemap_mode = Environment.TONE_MAPPER_LINEAR
+	env.tonemap_exposure = 1.0
+	env.glow_enabled = false
+	env.ssr_enabled = false
+	env.volumetric_fog_enabled = false
+	env.adjustment_enabled = false
+	cam.environment = env
+	cam.global_position = DA
+	for k in 12:
+		await get_tree().process_frame
+	var striscia := Image.create_empty(lato * 6, lato, false, Image.FORMAT_RGB8)
+	var f := 0
+	for faccia in WaterEnvCapture.FACES:
+		cam.global_transform = Transform3D(Basis.looking_at(faccia[0], -(faccia[1] as Vector3)), DA)
+		for k in 3:
+			await RenderingServer.frame_post_draw
+		var img := vp.get_texture().get_image()
+		img.flip_x()
+		for y in lato:
+			for x in lato:
+				var c := img.get_pixel(x, y)
+				striscia.set_pixel(f * lato + x, y, Color(c.r / (1.0 + c.r), c.g / (1.0 + c.g), c.b / (1.0 + c.b)).linear_to_srgb())
+		print("faccia ", f)
+		f += 1
+	striscia.save_png(a[1])
+	print("salvato ", a[1])
+	print("memoria massima del processo")
+	OS.kill(OS.get_process_id())

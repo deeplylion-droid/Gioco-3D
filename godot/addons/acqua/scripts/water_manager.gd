@@ -242,7 +242,7 @@ func _update_body_table() -> void:
 		var rows: Array = b.get_shader_rows()
 		for j in TEXELS_PER_BODY:
 			_body_img.set_pixel(count * TEXELS_PER_BODY + j, 0, rows[j])
-		var luce: Color = b.luce_media * (b.rimbalzo if not b.is_empty() else 0.0)
+		var luce: Color = (b.luce_media + b.luce_ricordo) * (b.rimbalzo if not b.is_empty() else 0.0)
 		_rimb_img.set_pixel(count, 0, Color(luce.r, luce.g, luce.b, b.rimbalzo_portata))
 		count += 1
 	_body_tex.update(_body_img)
