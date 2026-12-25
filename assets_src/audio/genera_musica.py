@@ -180,7 +180,7 @@ def spartito(rovinata=False, rng=None):
     return mel, acc, off, zitti
 
 
-def rendi(rng, rovinata=False):
+def rendi(rng, rovinata=False, voci=False):
     mel, acc, fine_b, zitti = spartito(rovinata, rng)
     coda_b = 4.0 if not rovinata else 6.0
     tot = (fine_b + coda_b) * BEAT + 4.0
@@ -267,6 +267,8 @@ def rendi(rng, rovinata=False):
     # mix
     box = eq(box, [('highpass', 220, 0.7, 0), ('peak', 1300, 0.8, 3)])
     org = lp(org, 5000, 2)
+    if voci:
+        return [f32(box * 0.85 + fx * 0.3), f32(org * 0.75), f32(stereo(lp(bas, 900)) * 0.55 + perc * 0.7)]
     mixl = box * 0.85 + org * 0.55 + stereo(lp(bas, 900)) * 0.4 + perc * 0.6 + fx * 0.5
     return f32(mixl), fine_b
 
@@ -280,6 +282,17 @@ def sigla_pulita(rng):
     m = np.abs(mono(x))
     last = np.nonzero(m > 1e-3 * m.max())[0][-1]
     return fade(x[:last + n_of(0.3)], 0, 0.3)
+
+
+def sigla_tre_voci():
+    """La sigla dello show in tre voci (carillon, organetto, banda), una per cassa, della stessa lunghezza e in passo al
+    campione: i 17,5 secondi che finiscono dove dovrebbe cadere il do, e la coda delle campane."""
+    da, a = n_of(15.5), n_of(33.0 + 2.5)
+    out = []
+    for x in rendi(np.random.default_rng(1994), voci=True):
+        x = reverb(x, ir_piccola(), wet=0.15, dry=1.0, tail=False)[da:a]
+        out.append(fade(f32(bp(mono(x), 160, 5200, 1)), .02, 2.2))      # (l'altoparlante di una cassa)
+    return out
 
 
 def sigla_rovinata(rng):

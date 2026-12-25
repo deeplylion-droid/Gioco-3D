@@ -318,6 +318,7 @@ I file originali usati sono copiati in `assets_src/audio/sorgenti/kenney/` con l
 | `effetti/tenda_asta_02.ogg` | 0.8 s | sintesi (originale) |  |
 | `effetti/tenda_asta_03.ogg` | 0.8 s | sintesi (originale) |  |
 | `effetti/tubo_catodico_loop.ogg` | 2.0 s | sintesi (originale) |  |
+| `effetti/tubo_colpo.ogg` | 2.2 s | sintesi (originale) | qualcuno batte sul tubo, dall altra parte |
 | `effetti/turbina_bloccata.ogg` | 0.6 s | sintesi (originale) |  |
 | `effetti/turbina_loop.ogg` | 2.0 s | sintesi (originale) |  |
 | `effetti/vasca_svuotata.ogg` | 2.8 s | sintesi (originale) |  |
@@ -703,6 +704,18 @@ I file originali usati sono copiati in `assets_src/audio/sorgenti/kenney/` con l
 | `interfaccia/ui_fuoco_05.ogg` | 0.2 s | sintesi (originale) | relè e smalto |
 | `interfaccia/ui_pausa.ogg` | 0.4 s | Kenney Interface Sounds (CC0) | switch_002 |
 | `interfaccia/ui_scatto.ogg` | 0.1 s | Kenney Interface Sounds (CC0) | toggle_002 |
+| `interni/carillon_lanterna_loop.ogg` | 11.3 s | sintesi (originale) |  |
+| `interni/carta_strappo.ogg` | 1.1 s | sintesi (originale) |  |
+| `interni/fischietto_risposta.ogg` | 7.4 s | sintesi (originale) |  |
+| `interni/goccia_do.ogg` | 3.3 s | sintesi (originale) |  |
+| `interni/goccia_la.ogg` | 3.3 s | sintesi (originale) |  |
+| `interni/goccia_mi.ogg` | 3.3 s | sintesi (originale) |  |
+| `interni/goccia_si.ogg` | 3.3 s | sintesi (originale) |  |
+| `interni/goccia_sol.ogg` | 3.3 s | sintesi (originale) |  |
+| `interni/goccia_stonata.ogg` | 3.3 s | sintesi (originale) |  |
+| `interni/stoffa_flop.ogg` | 2.2 s | sintesi (originale) |  |
+| `interni/stoffa_scivola.ogg` | 1.3 s | sintesi (originale) |  |
+| `interni/tenda_scorre.ogg` | 0.9 s | sintesi (originale) |  |
 | `lei/fossa_ribolle_loop.ogg` | 5.0 s | sintesi (originale) | gorgoglio profondo e bolle grosse: la fossa che riempie le vasche basse |
 | `lei/gorgoglio_tubo_01.ogg` | 9.0 s | sintesi (originale) | la mente di lei (24 dicembre), sintesi del progetto: il gorgoglio che corre nel tubo |
 | `lei/gorgoglio_tubo_02.ogg` | 9.0 s | sintesi (originale) | la mente di lei (24 dicembre), sintesi del progetto: il gorgoglio che corre nel tubo |
@@ -911,6 +924,9 @@ I file originali usati sono copiati in `assets_src/audio/sorgenti/kenney/` con l
 | `regia/passo_eco_grata_02.ogg` | 0.9 s | sintesi (originale) | il passo in più sul grigliato |
 | `regia/passo_eco_grata_03.ogg` | 0.9 s | sintesi (originale) | il passo in più sul grigliato |
 | `regia/radio_tre_note.ogg` | 3.6 s | sintesi (originale) | la radio dello stanzino si accende da sola |
+| `show/sigla_voce_banda.ogg` | 20.0 s | sintesi (originale) | la sigla dello show, una voce per cassa, senza l'ultimo do |
+| `show/sigla_voce_carillon.ogg` | 20.0 s | sintesi (originale) | la sigla dello show, una voce per cassa, senza l'ultimo do |
+| `show/sigla_voce_organetto.ogg` | 20.0 s | sintesi (originale) | la sigla dello show, una voce per cassa, senza l'ultimo do |
 | `squalo/bagnino_branchie_01.ogg` | 1.2 s | sintesi (originale) |  |
 | `squalo/bagnino_branchie_02.ogg` | 1.2 s | sintesi (originale) |  |
 | `squalo/bagnino_branchie_03.ogg` | 1.2 s | sintesi (originale) |  |
@@ -972,6 +988,11 @@ I file originali usati sono copiati in `assets_src/audio/sorgenti/kenney/` con l
 | `torre/giunto_tubo_02.ogg` | 0.1 s | sintesi (originale) |  |
 | `torre/giunto_tubo_03.ogg` | 0.1 s | sintesi (originale) |  |
 | `torre/giunto_tubo_04.ogg` | 0.1 s | sintesi (originale) |  |
+| `torre/giunto_veloce_01.ogg` | 0.1 s | sintesi (originale) |  |
+| `torre/giunto_veloce_02.ogg` | 0.1 s | sintesi (originale) |  |
+| `torre/giunto_veloce_03.ogg` | 0.1 s | sintesi (originale) |  |
+| `torre/giunto_veloce_04.ogg` | 0.1 s | sintesi (originale) |  |
+| `torre/pioggia_vetro_loop.ogg` | 8.0 s | sintesi (originale) |  |
 | `torre/portone_torre_apre.ogg` | 8.5 s | sintesi (originale) | motore (A, scelto il 16 ottobre): il portone si muove da 0,7 s e sbatte a 6,4 s |
 | `torre/risucchio.ogg` | 3.1 s | sintesi (originale) |  |
 | `torre/scivolo_loop.ogg` | 3.0 s | sintesi (originale) | scivolare sull'acquascivolo bagnato; volume e tono seguono la velocità |
@@ -979,5 +1000,12 @@ I file originali usati sono copiati in `assets_src/audio/sorgenti/kenney/` con l
 | `torre/tenda_gomma_01.ogg` | 0.5 s | sintesi (originale) |  |
 | `torre/tenda_gomma_02.ogg` | 0.5 s | sintesi (originale) |  |
 | `torre/tenda_gomma_03.ogg` | 0.5 s | sintesi (originale) |  |
+| `torre/tubo_vento_loop.ogg` | 6.0 s | sintesi (originale) |  |
+| `torre/vetro_cede_01.ogg` | 2.0 s | sintesi (originale) |  |
+| `torre/vetro_cede_02.ogg` | 2.2 s | sintesi (originale) |  |
+| `tunnel/nastri_vetro_01.ogg` | 1.7 s | sintesi (originale) |  |
+| `tunnel/nastri_vetro_02.ogg` | 1.7 s | sintesi (originale) |  |
+| `tunnel/nastri_vetro_03.ogg` | 1.7 s | sintesi (originale) |  |
+| `tunnel/nastri_vetro_04.ogg` | 1.7 s | sintesi (originale) |  |
 
-Totale: 967 file, 17.4 MB (OGG Vorbis, 44,1 kHz; mono i suoni posizionati, stereo i fondi, la musica e i tuoni).
+Totale: 996 file, 18.3 MB (OGG Vorbis, 44,1 kHz; mono i suoni posizionati, stereo i fondi, la musica e i tuoni).

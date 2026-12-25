@@ -38,6 +38,8 @@ const Spartito := preload("res://addons/audio/spartito.gd")
 const DueRitmi := preload("res://addons/audio/due_ritmi.gd")
 const OrchestraNave := preload("res://addons/audio/orchestra_nave.gd")
 const VoceBimbi := preload("res://addons/audio/voce_bimbi.gd")
+const SiglaVoci := preload("res://addons/audio/sigla_voci.gd")
+const CorsaTubo := preload("res://addons/audio/corsa_tubo.gd")
 
 ## I nomi con cui altre squadre chiamano suoni che ci sono già.
 const SINONIMI := {&"zaino_spallaccio": &"cerata", &"zaino_fibbia": &"fibbia", &"toc_vetro": &"vetro_toc",
@@ -86,6 +88,8 @@ const PER_CARTELLA := {
 	"bambini": [BUS_EFFETTI, -4.0, 2.5, 30.0, 0.6],
 	"enigmi": [BUS_EFFETTI, 0.0, 4.0, 45.0, 0.0],
 	"finale": [BUS_EFFETTI, 0.0, 6.0, 60.0, 0.3],
+	"show": [BUS_MUSICA, 0.0, 8.0, 70.0, 0.0],
+	"tunnel": [BUS_EFFETTI, 0.0, 5.0, 40.0, 0.5],
 	# il Regista: i suoni nello spazio; quelli «dentro la testa» stanno sotto, coi loro nomi
 	"regia": [BUS_EFFETTI, 0.0, 3.0, 40.0, 0.0],
 }
@@ -343,6 +347,8 @@ var corpo: CorpoSuono
 var copioni: Copione
 var orchestra: OrchestraNave
 var bimbi: VoceBimbi
+## Gli scarichi della torre: Audio.corsa.va(metri_al_secondo) a ogni fotogramma (corsa_tubo.gd).
+var corsa: CorsaTubo
 var ascolto: StringName = &"cuffie"
 var colpi_attenuati := false
 var _loop: Array[AudioLoop] = []     # tutti i loop creati (per ferma_tutto)
@@ -366,9 +372,10 @@ func _ready() -> void:
 		copioni = Copione.new()
 		orchestra = OrchestraNave.new()
 		bimbi = VoceBimbi.new()
+		corsa = CorsaTubo.new()
 		for n: Array in [[missaggio, "Missaggio"], [stanze, "Stanze"], [respiro, "Respiro"], [nascosta, "Nascosta"],
 				[acqua, "Acqua"], [corpo, "Corpo"], [copioni, "Copione"],
-				[orchestra, "Orchestra"], [bimbi, "Bimbi"]]:
+				[orchestra, "Orchestra"], [bimbi, "Bimbi"], [corsa, "Corsa"]]:
 			(n[0] as Node).name = n[1]
 			add_child(n[0])
 			n[0].call(&"prepara", self)
@@ -1115,6 +1122,7 @@ func _process(delta: float) -> void:
 		corpo.aggiorna(delta)
 		orchestra.aggiorna(delta)
 		bimbi.aggiorna(delta)
+		corsa.aggiorna(delta)
 	_aggiorna_eventi(delta)
 	_ui_cursore_t = maxf(0.0, _ui_cursore_t - delta)
 	if _salvataggio_pendente > 0.0:

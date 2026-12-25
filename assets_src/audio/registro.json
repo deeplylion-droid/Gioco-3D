@@ -9109,6 +9109,36 @@
   "lufs": -26.7,
   "lufs_max": -24.0
  },
+ "show/sigla_voce_banda": {
+  "file": "res://audio/show/sigla_voce_banda.ogg",
+  "canali": 1,
+  "durata": 20.0,
+  "loop": false,
+  "fonte": "sintesi",
+  "nota": "la sigla dello show, una voce per cassa, senza l'ultimo do",
+  "lufs": -20.0,
+  "lufs_max": -12.1
+ },
+ "show/sigla_voce_carillon": {
+  "file": "res://audio/show/sigla_voce_carillon.ogg",
+  "canali": 1,
+  "durata": 20.0,
+  "loop": false,
+  "fonte": "sintesi",
+  "nota": "la sigla dello show, una voce per cassa, senza l'ultimo do",
+  "lufs": -20.0,
+  "lufs_max": -15.6
+ },
+ "show/sigla_voce_organetto": {
+  "file": "res://audio/show/sigla_voce_organetto.ogg",
+  "canali": 1,
+  "durata": 20.0,
+  "loop": false,
+  "fonte": "sintesi",
+  "nota": "la sigla dello show, una voce per cassa, senza l'ultimo do",
+  "lufs": -21.0,
+  "lufs_max": -14.2
+ },
  "squalo/bagnino_branchie_01": {
   "file": "res://audio/squalo/bagnino_branchie_01.ogg",
   "canali": 1,
@@ -9729,6 +9759,56 @@
   "lufs": null,
   "lufs_max": -20.0
  },
+ "torre/giunto_veloce_01": {
+  "file": "res://audio/torre/giunto_veloce_01.ogg",
+  "canali": 1,
+  "durata": 0.073,
+  "loop": false,
+  "fonte": "sintesi",
+  "nota": "",
+  "lufs": null,
+  "lufs_max": -24.0
+ },
+ "torre/giunto_veloce_02": {
+  "file": "res://audio/torre/giunto_veloce_02.ogg",
+  "canali": 1,
+  "durata": 0.077,
+  "loop": false,
+  "fonte": "sintesi",
+  "nota": "",
+  "lufs": null,
+  "lufs_max": -22.0
+ },
+ "torre/giunto_veloce_03": {
+  "file": "res://audio/torre/giunto_veloce_03.ogg",
+  "canali": 1,
+  "durata": 0.075,
+  "loop": false,
+  "fonte": "sintesi",
+  "nota": "",
+  "lufs": null,
+  "lufs_max": -22.0
+ },
+ "torre/giunto_veloce_04": {
+  "file": "res://audio/torre/giunto_veloce_04.ogg",
+  "canali": 1,
+  "durata": 0.076,
+  "loop": false,
+  "fonte": "sintesi",
+  "nota": "",
+  "lufs": null,
+  "lufs_max": -22.0
+ },
+ "torre/pioggia_vetro_loop": {
+  "file": "res://audio/torre/pioggia_vetro_loop.ogg",
+  "canali": 1,
+  "durata": 8.0,
+  "loop": true,
+  "fonte": "sintesi",
+  "nota": "",
+  "lufs": -26.0,
+  "lufs_max": -25.3
+ },
  "torre/portone_torre_apre": {
   "file": "res://audio/torre/portone_torre_apre.ogg",
   "canali": 1,
@@ -9798,5 +9878,85 @@
   "nota": "",
   "lufs": -25.5,
   "lufs_max": -20.0
+ },
+ "torre/tubo_vento_loop": {
+  "file": "res://audio/torre/tubo_vento_loop.ogg",
+  "canali": 1,
+  "durata": 6.0,
+  "loop": true,
+  "fonte": "sintesi",
+  "nota": "",
+  "lufs": -20.0,
+  "lufs_max": -18.2
+ },
+ "torre/vetro_cede_01": {
+  "file": "res://audio/torre/vetro_cede_01.ogg",
+  "canali": 1,
+  "durata": 2.035,
+  "loop": false,
+  "fonte": "sintesi",
+  "nota": "",
+  "lufs": -20.5,
+  "lufs_max": -15.4
+ },
+ "torre/vetro_cede_02": {
+  "file": "res://audio/torre/vetro_cede_02.ogg",
+  "canali": 1,
+  "durata": 2.248,
+  "loop": false,
+  "fonte": "sintesi",
+  "nota": "",
+  "lufs": -21.2,
+  "lufs_max": -14.8
+ },
+ "tunnel/mare_ovattato_loop": {
+  "file": "res://audio/tunnel/mare_ovattato_loop.wav",
+  "canali": 1,
+  "durata": 10.7,
+  "loop": true,
+  "fonte": "sintesi",
+  "nota": "",
+  "lufs": -28.0,
+  "lufs_max": -23.3
+ },
+ "tunnel/nastri_vetro_01": {
+  "file": "res://audio/tunnel/nastri_vetro_01.ogg",
+  "canali": 1,
+  "durata": 1.723,
+  "loop": false,
+  "fonte": "sintesi",
+  "nota": "",
+  "lufs": -31.5,
+  "lufs_max": -26.0
+ },
+ "tunnel/nastri_vetro_02": {
+  "file": "res://audio/tunnel/nastri_vetro_02.ogg",
+  "canali": 1,
+  "durata": 1.72,
+  "loop": false,
+  "fonte": "sintesi",
+  "nota": "",
+  "lufs": -30.3,
+  "lufs_max": -26.0
+ },
+ "tunnel/nastri_vetro_03": {
+  "file": "res://audio/tunnel/nastri_vetro_03.ogg",
+  "canali": 1,
+  "durata": 1.724,
+  "loop": false,
+  "fonte": "sintesi",
+  "nota": "",
+  "lufs": -29.2,
+  "lufs_max": -26.0
+ },
+ "tunnel/nastri_vetro_04": {
+  "file": "res://audio/tunnel/nastri_vetro_04.ogg",
+  "canali": 1,
+  "durata": 1.722,
+  "loop": false,
+  "fonte": "sintesi",
+  "nota": "",
+  "lufs": -30.8,
+  "lufs_max": -26.0
  }
 }
