@@ -564,6 +564,9 @@ static var _sonde_fotogramma_dopo := -1
 
 
 func _exclude_from_probes(dopo := false) -> void:
+	# (in differita l'acqua può essere già uscita di scena: il giro lo fa un'altra)
+	if not is_inside_tree():
+		return
 	var f := Engine.get_process_frames()
 	if (_sonde_fotogramma_dopo if dopo else _sonde_fotogramma) == f:
 		return

@@ -47,19 +47,17 @@ func _run() -> void:
 	for id: String in (a[1] if a.size() > 1 else PARTENZE).split(","):
 		var foto := []
 		for a_pezzi: bool in [false, false, true]:
-			CodaSala.anche_ripartenze = a_pezzi
-			seed(7)
-			GameState.reset_progress()
-			if not MenuProva.parti(get_tree(), id):
+			var due := []
+			for volta in 3:
+				_a_nan = false
+				due = await _coppia(id, a_pezzi)
+				# (il renderer finto ogni tanto fa nascere una mesh vuota, docs/tecnico/crash_renderer_finto.md: le ciambelle del fiume si
+				# posano sui loro vertici e finivano a nan. Un nan che torna tre volte è un difetto del gioco, e si vede)
+				if not _a_nan:
+					break
+				print("  (%s: posizioni a nan, si rifà)" % id)
+			if due.is_empty():
 				break
-			var due := [await _pronto()]
-			GameState.kill_player(&"prova")
-			for i in 5:
-				await get_tree().process_frame
-			var seq: Node = GameState.get(&"_death_sequence")
-			if is_instance_valid(seq):
-				seq.emit_signal(&"finished", true)
-			due.append(await _pronto())
 			foto.append(due)
 		if foto.size() < 3:
 			check(false, "%s: la partenza c'è" % id)
@@ -72,6 +70,27 @@ func _run() -> void:
 				print("      ", v)
 	print("RISULTATO: %d controlli ok, %d falliti" % [_ok, _ko])
 	get_tree().quit(1 if _ko else 0)
+
+
+var _a_nan := false
+
+
+## Le due foto di una partenza: con «Continua» e dopo una morte (vuoto se la partenza non c'è).
+func _coppia(id: String, a_pezzi: bool) -> Array:
+	CodaSala.anche_ripartenze = a_pezzi
+	seed(7)
+	GameState.reset_progress()
+	if not MenuProva.parti(get_tree(), id):
+		return []
+	var due := [await _pronto()]
+	GameState.kill_player(&"prova")
+	for i in 5:
+		await get_tree().process_frame
+	var seq: Node = GameState.get(&"_death_sequence")
+	if is_instance_valid(seq):
+		seq.emit_signal(&"finished", true)
+	due.append(await _pronto())
+	return due
 
 
 ## Aspetta che si giochi e che sia tutto fermo (caricamenti e costruzioni finiti), poi fotografa.
@@ -105,6 +124,7 @@ func _fotografa() -> Dictionary:
 		var vis: Variant = "sfarfalla" if n is Light3D and n.get_parent() is Neon else n.get(&"visible")
 		var v := "%s vis=%s proc=%d" % [n.get_class(), vis, n.process_mode]
 		if n is Node3D:
+			_a_nan = _a_nan or not (n as Node3D).global_position.is_finite()
 			v += " %s" % (n as Node3D).global_position.snapped(Vector3.ONE * 0.05)
 		if n is Light3D:
 			# (l'energia no: neon, candele e fari lontani sfarfallano ognuno col suo tempo)
@@ -142,18 +162,49 @@ func _diversi(a: Dictionary, b: Dictionary, c: Dictionary) -> Array:
 	return d
 
 
-## Uguali a meno di 15 cm e di un decimo di luce: chi galleggia o dondola non è mai nello stesso punto.
+## Uguali a meno di 35 cm: chi galleggia o dondola non è mai nello stesso punto. I nodi senza nome proprio stanno in una voce sola, in
+## ordine alfabetico: un gommone più alto di 5 cm cambia l'ordine delle sue forme, quindi ognuna cerca la sua più vicina.
 func _uguali(a: Variant, b: Variant) -> bool:
 	if a == b:
 		return true
 	if a == null or b == null:
 		return false
-	var numeri := RegEx.create_from_string("-?\\d+\\.?\\d*")
-	if numeri.sub(a, "#", true) != numeri.sub(b, "#", true):
+	var x := _pezzi(a)
+	var y := _pezzi(b)
+	if x.size() != y.size():
 		return false
-	var x := numeri.search_all(a)
-	var y := numeri.search_all(b)
-	for i in x.size():
-		if absf(float(x[i].get_string()) - float(y[i].get_string())) > 0.35:
+	for v: Array in x:
+		var meglio := -1
+		var quanto := 0.35
+		for j in y.size():
+			var d := _distanza(v, y[j])
+			if d <= quanto:
+				meglio = j
+				quanto = d
+		if meglio < 0:
 			return false
+		y.remove_at(meglio)
 	return true
+
+
+var _numeri := RegEx.create_from_string("-?\\d+\\.?\\d*")
+
+
+## Una voce nei suoi nodi: di ognuno il testo senza numeri, e i numeri.
+func _pezzi(voce: String) -> Array:
+	var out := []
+	for v in voce.split("; "):
+		var n := PackedFloat64Array()
+		for m in _numeri.search_all(v):
+			n.append(float(m.get_string()))
+		out.append([_numeri.sub(v, "#", true), n])
+	return out
+
+
+func _distanza(a: Array, b: Array) -> float:
+	if a[0] != b[0]:
+		return INF
+	var d := 0.0
+	for i in (a[1] as PackedFloat64Array).size():
+		d = maxf(d, absf(a[1][i] - b[1][i]))
+	return d

@@ -21,6 +21,7 @@ import shutil
 import signal
 import subprocess
 import sys
+import threading
 import time
 import tomllib
 
@@ -136,6 +137,42 @@ def prepara_vulkan():
     subprocess.run("sudo apt-get update -qq && sudo apt-get install -y -qq mesa-vulkan-drivers xvfb > /dev/null", shell=True, check=True)
 
 
+# Il renderer software compila le pipeline nella RAM: vicino al limite della macchina il runner non risponde più a GitHub («lost
+# communication», senza registro: tre lavori il 25 dicembre). Come nella prova su Vulkan (prova_vulkan.yml): i test col renderer vero girano
+# in un recinto di memoria e a priorità bassa, e chi lo supera è un rosso col suo registro.
+RECINTO = ["-p", "MemoryMax=13500M", "-p", "MemorySwapMax=16384M"]
+
+
+def recinto(unita):
+    """Le parole da mettere davanti al comando di un test col renderer vero (vuoto dove systemd-run non c'è)."""
+    # (sudo rimette il suo PATH: quello coi comandi di Godot si ripassa a mano)
+    dopo = ["env", f"PATH={os.environ['PATH']}", "nice", "-n", "10", "ionice", "-c3"]
+
+    def davanti(nome):
+        return ["sudo", "-n", "-E", "systemd-run", "--scope", "--quiet", "--unit=" + nome] + RECINTO \
+            + [f"--uid={os.getuid()}", f"--gid={os.getgid()}"] + dopo
+    if subprocess.run(davanti(unita + "-c-e") + ["true"], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL).returncode:
+        print("::warning::niente recinto di memoria su questa macchina")
+        return []
+    return davanti(unita)
+
+
+def ferma(p, unita):
+    """Ferma un test e quello che ha lanciato (dentro il recinto è di un altro gruppo di processi, e sudo è di root)."""
+    if unita:
+        subprocess.run(["sudo", "-n", "systemctl", "kill", "-s", "KILL", unita + ".scope"], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    else:
+        os.killpg(p.pid, signal.SIGKILL)
+
+
+def guarda_memoria(fine, picchi):
+    """Ogni 5 secondi quanta memoria resta e quanto swap è preso: il minimo e il massimo vanno in fondo al registro."""
+    while not fine.wait(5):
+        m = {r.split(":")[0]: int(r.split()[1]) // 1024 for r in open("/proc/meminfo") if r.split()[1:2]}
+        picchi["libera"] = min(picchi["libera"], m["MemAvailable"])
+        picchi["swap"] = max(picchi["swap"], m["SwapTotal"] - m["SwapFree"])
+
+
 MEMORIA_ROVINATA = r"corrupted size vs\. prev_size|double free or corruption|corrupted double-linked list|malloc\(\): |free\(\): "
 
 
@@ -166,20 +203,27 @@ def esegui_uno(t):
     ambiente = {**os.environ, **{k: str(v) for k, v in t.get("ambiente", {}).items()}}
     inizio = time.monotonic()
     scaduto = False
+    unita = "prova-" + re.sub(r"[^a-zA-Z0-9]+", "-", t["id"]).strip("-")[:80]
+    davanti = recinto(unita) if CI and usa_vulkan(t) else []
+    unita = unita if davanti else ""
+    fine, picchi = threading.Event(), {"libera": 1 << 30, "swap": 0}
+    if davanti:
+        threading.Thread(target=guarda_memoria, args=(fine, picchi), daemon=True).start()
     # l'uscita va in un file e non in una pipe: con una pipe le righe dei test costavano millisecondi (Build 51039577674)
     try:
         with open(registro, "wb") as f:
-            p = subprocess.Popen(["bash", "-e", "-c", comando(t)], cwd=RADICE, stdout=f, stderr=subprocess.STDOUT,
+            p = subprocess.Popen(davanti + ["bash", "-e", "-c", comando(t)], cwd=RADICE, stdout=f, stderr=subprocess.STDOUT,
                                  env=ambiente, start_new_session=True)
             # (se fermano questo script, si ferma anche il test: se no resta a occupare la macchina)
-            signal.signal(signal.SIGTERM, lambda *_: (os.killpg(p.pid, signal.SIGKILL), sys.exit(143)))
+            signal.signal(signal.SIGTERM, lambda *_: (ferma(p, unita), sys.exit(143)))
             try:
                 codice = p.wait(timeout=limite)
             except subprocess.TimeoutExpired:
                 scaduto = True
-                os.killpg(p.pid, signal.SIGKILL)
+                ferma(p, unita)
                 codice = p.wait()
     finally:
+        fine.set()
         if t.get("thread") and os.path.exists(pool):
             os.remove(pool)
     secondi = time.monotonic() - inizio
@@ -198,6 +242,8 @@ def esegui_uno(t):
     print(f"::group::{'ROSSO' if motivi else 'verde'} {secondi:5.0f} s  {t['nome']}" if CI else f"--- {t['nome']}")
     print(comando(t).strip())
     print(testo if CI or motivi else "\n".join(testo.splitlines()[-3:]))
+    if davanti and picchi["libera"] < 1 << 30:
+        print(f"MEMORIA della macchina: al minimo {picchi['libera']} MB liberi, swap fino a {picchi['swap']} MB")
     if CI:
         print("::endgroup::")
     righe = []
