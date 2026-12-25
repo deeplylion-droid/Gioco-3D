@@ -1267,3 +1267,11 @@ Alla ripartenza, nell'ordine:
 - **082e = 8f63b122** (lavoro/candidata-082e, commit b9175d55 sopra main ff7f9513): in più `SogliaCaricamento`, niente nero fra la schermata e la sala. **CI 51857592445**, Vulkan 51857592400, spinta alle 22:29 UTC. Se verde: `unisci_main.py 8f63b122f10f4cf504f31dcf316d85137c6798bd <messaggio>`, poi push di main.
 - Commit rifatto con `scratchpad/082/fai_commit.sh` (parte da /home/user/wt/ov083/godot). Le prove di `test_continua` vanno in una cartella dati pulita: con le pagine di riserva di altre prove tre controlli cadono.
 - **llvmpipe compila gli shader al primo disegno, non alla creazione della pipeline**: i suoi tempi del primo fotogramma non dicono niente di una scheda vera; contano i numeri (surface/draw nuove nel fotogramma: 0).
+
+## 25 dicembre, 23:20 UTC — 0.8.2, candidata G
+
+- D (CI 51855649615): il gruppo 1 è verde (14/0, `test_riscaldamento_pipeline` col riscaldamento riordinato). Rossi il 9 (già corretto in F) e il 4: `test_effetti_primo_uso`, 2 pipeline al primo uso di gorgo, vapore e medusine. Causa: il test non apriva OcchioVuoto; fra i materiali della torre c'è la pelle di lei (SSS), che fa scoprire al motore una versione nuova a effetti già passati. Nel gioco l'occhio la dichiara subito. Il test adesso lo apre come la schermata di caricamento.
+- E (CI 51857592445): 3 rosso per `test_oggetti_morti` (+6: i sei materiali di LuciBianche che vanno e vengono, non una perdita: il test adesso guarda quello che cresce), 5 per il renderer finto crollato a `3e17b8a` in un thread (l'involucro adesso guarda gli errori della tabella dei RID), 8 per il controllo già corretto in F. Pacchetto su Vulkan (51857592400): primo avvio, fiume e torre verdi con SogliaCaricamento.
+- F fermata a mano (stesso difetto del gruppo 4).
+- **G = 33b3ea87** (commit 291f74f5, ramo lavoro/candidata-082g), spinta alle 23:16, CI **51862938186**; la Vulkan sua fermata, vale quella di E (stesso codice di gioco).
+- Dopo il verdetto verde: unione.txt con G, unisci_main.py, push su main, Release v0.8.2 (~37 min).
