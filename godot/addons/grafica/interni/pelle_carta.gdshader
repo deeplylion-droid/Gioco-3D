@@ -79,7 +79,17 @@ void fragment() {
 	alb *= 1.0 - 0.38 * scolo * smoothstep(1.2, 2.25, pz.y) * smoothstep(0.35, 0.7, grande);
 	// --- muffa: colonie a puntini che si uniscono
 	float mm = c.g * 0.75 + (medio - 0.5) * 0.55 + (grande - 0.5) * 0.3 + sotto * 0.22;
-	float punti = smoothstep(0.62, 0.42, rum(q * 14.0) * 0.6 + rum(q * 37.0) * 0.4);
+	// (la texture del rumore si ripete ogni 7 cm, e da vicino si vedeva la stessa colonia a griglia: a zone la si legge da
+	// un'altra parte, e fra una zona e l'altra si sfuma)
+	float mk = (grande * 0.65 + medio * 0.35) * 11.0;
+	vec2 qui = fract(sin(vec2(12.7, 47.3) * (floor(mk) + 1.0)) * 43.7);
+	vec2 dopo = fract(sin(vec2(12.7, 47.3) * (floor(mk) + 2.0)) * 43.7);
+	float passa = smoothstep(0.2, 0.8, fract(mk));
+	vec2 qx = dFdx(q);
+	vec2 qy = dFdy(q);
+	float grossi = mix(textureGrad(rumore, q * 9.0 + qui, qx * 9.0, qy * 9.0).r, textureGrad(rumore, q * 9.0 + dopo, qx * 9.0, qy * 9.0).r, passa);
+	float piccoli = mix(textureGrad(rumore, q.yx * 23.0 + dopo, qx.yx * 23.0, qy.yx * 23.0).r, textureGrad(rumore, q.yx * 23.0 + qui.yx, qx.yx * 23.0, qy.yx * 23.0).r, passa);
+	float punti = smoothstep(0.62, 0.42, grossi * 0.6 + piccoli * 0.4);
 	float muf = clamp(smoothstep(0.42, 0.75, mm) * (0.35 + 0.9 * punti), 0.0, 1.0);
 	alb = mix(alb, vec3(0.030, 0.038, 0.028), muf * 0.88);
 	alb = mix(alb, alb * vec3(0.52, 0.56, 0.44), sotto * 0.75);
