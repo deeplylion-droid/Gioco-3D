@@ -165,6 +165,9 @@ func _run() -> void:
 					if q4 is FotoInMano:
 						q4.free()
 				await _frames(40)
+			"gesto":
+				# gesto:<nome>:<fotogrammi;fotogrammi>  la cosa vera, a portata di mano davanti a una parete
+				await _gesto(StringName(v[1]), v[2].split_floats(";"), nome)
 			"muro":
 				c._fermo = 9.0
 				p.teleport(Vector3(-0.94, 0.0, 3.6), 0.0, -0.12)
@@ -351,3 +354,90 @@ func _vicino(nome: String) -> void:
 			k += 1
 	p.camera.make_current()
 	cam.queue_free()
+
+
+const COSE := {
+	&"carta": ["corridoio", "striscia_viva", Vector3(0, 1.95, 1.02)],
+	&"maniglia": ["../interni/cabine", "maniglia_W096", Vector3(0, 1.05, 1.05)],
+	&"fischietto": ["stanzino", "fischietto_1", Vector3(0, 1.32, 1.12)],
+	&"fiocco": ["stanzino", "regalo", Vector3(0, 0.55, 1.0)],
+	&"paperella": ["spogliatoi", "paperella_spogliatoi", Vector3(0, 0.0, 1.0)],
+	&"volantino": ["corridoio", "porta_stagna_ovest_volantino", Vector3(0, 1.1, 1.06)],
+	&"specchio": ["", "", Vector3(0, 1.45, 1.0)],
+	&"tessera": ["", "", Vector3(0, 1.3, 1.02)],
+}
+
+
+func _gesto(tipo: StringName, quando: PackedFloat64Array, nome: String) -> void:
+	GestiMani.forza_nei_test = true
+	c.lancia(Corpo.Lancia.AUTO)
+	var dati: Array = COSE[tipo]
+	var tutto := Node3D.new()
+	get_tree().current_scene.add_child(tutto)
+	var parete := MeshInstance3D.new()
+	parete.mesh = BoxMesh.new()
+	(parete.mesh as BoxMesh).size = Vector3(4, 3, 0.1)
+	var mp := StandardMaterial3D.new()
+	mp.albedo_color = Color(0.42, 0.46, 0.42)
+	mp.roughness = 0.7
+	parete.material_override = mp
+	tutto.add_child(parete)
+	parete.position = Vector3(0, 1.5, 0.95 if tipo != &"fischietto" else 1.0)
+	var su: Node3D = null
+	if dati[0] != "":
+		var scena := (load(("res://assets/ambienti_interni/%s.gltf" % dati[0]).simplify_path()) as PackedScene).instantiate()
+		su = scena.find_child(dati[1], true, false) as Node3D
+		su.get_parent().remove_child(su)
+		su.owner = null
+		scena.free()
+		tutto.add_child(su)
+		su.transform = Transform3D(Basis.IDENTITY, dati[2])
+	var o: Interactable
+	if tipo == &"tessera":
+		var l := LettoreTessera.new()
+		var asp := (load("res://scripts/risalita/lettore_vero.gd") as Script).new() as Node3D
+		l.mostra_segnaposto = false
+		l.aspetto = asp
+		l.add_child(asp)
+		o = l
+		p.call(&"add_item", &"keycard", 1, "Keycard")
+	else:
+		o = Interactable.new()
+		o.gesto = tipo
+	if tipo == &"volantino":
+		su.rotation.y = -PI * 0.5
+		su.set_meta(&"asse", Vector3.RIGHT)
+		su.set_meta(&"raggio", 0.17)
+	o.mano_su = su
+	tutto.add_child(o)
+	o.position = dati[2] as Vector3
+	var riposo := su.transform if su else Transform3D.IDENTITY
+	o.interacted.connect(func(_b: Node) -> void:
+		if su == null:
+			return
+		var tw := su.create_tween()
+		match tipo:
+			&"carta":
+				tw.tween_property(su, ^"position", riposo.origin + Vector3(0, -0.34, 0.05), 0.85).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+			&"maniglia":
+				tw.tween_property(su, ^"rotation:x", 0.42, 0.10)
+				tw.tween_property(su, ^"rotation:x", 0.0, 0.16)
+			&"volantino":
+				tw.tween_method(func(k: float) -> void: su.transform = riposo * Transform3D(Basis(Vector3.RIGHT, k), Vector3.ZERO), 0.0, TAU * 0.75, 1.5)
+			&"paperella":
+				su.visible = false
+	)
+	p.teleport(Vector3(0.05, 0.0, 1.95), 0.0, 0.0)
+	var mira := o.global_position - Vector3(0, 0.28 if tipo == &"carta" else 0.0, 0)
+	p.look_at_point(mira)
+	await _frames(20)
+	c.gesti.esegui(o, mira, Vector3.BACK)
+	var t := 0.0
+	for q in quando:
+		while t < q:
+			await get_tree().process_frame
+			t += 1.0 / float(Engine.get_meta(&"passo_scatti", 1.0))
+		await _scatto("%s_%03d" % [nome, int(q)])
+	await _frames(60)
+	tutto.queue_free()
+	await _frames(3)

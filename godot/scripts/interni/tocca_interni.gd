@@ -19,20 +19,22 @@ func prepara(interni: Node3D, ambienti: Node3D) -> void:
 	# la carta: il telo già aperto a x 11,52, la striscia che pende
 	_striscia = ambienti.find_child("striscia_viva", true, false) as MeshInstance3D
 	if _striscia:
-		_punto(&"carta", "Tira la carta", _striscia.global_transform * _striscia.get_aabb().get_center(), Vector3(0.45, 0.9, 0.35), _strappa)
+		_punto(&"carta", "Tira la carta", _striscia.global_transform * _striscia.get_aabb().get_center(), Vector3(0.45, 0.9, 0.35), _strappa, _striscia)
 	# la maniglia della cabina del gabbiano (est, y 4,1): è chiusa; da dentro la girano
 	_maniglia_porta = ambienti.find_child("porta_cabina_W096", true, false) as Node3D
 	_maniglia = ambienti.find_child("maniglia_W096", true, false) as Node3D
 	if _maniglia:
-		_punto(&"maniglia", "Prova la maniglia", _maniglia.global_position, Vector3(0.45, 0.4, 0.45), _prova_maniglia)
+		_punto(&"maniglia", "Prova la maniglia", _maniglia.global_position, Vector3(0.45, 0.4, 0.45), _prova_maniglia, _maniglia)
 	var f := ambienti.find_child("fischietto_1", true, false) as Node3D
 	if f:
-		_punto(&"fischietto", "Suona il fischietto", f.global_position, Vector3(0.22, 0.4, 0.25), _fischia)
+		_punto(&"fischietto", "Suona il fischietto", f.global_position, Vector3(0.22, 0.4, 0.25), _fischia, f)
 	add_to_group(&"persist")
 
 
-func _punto(nome: StringName, testo: String, dove: Vector3, misura: Vector3, fai: Callable) -> void:
+func _punto(nome: StringName, testo: String, dove: Vector3, misura: Vector3, fai: Callable, su: Node3D = null) -> void:
 	var a := Interactable.new()
+	a.gesto = nome
+	a.mano_su = su
 	a.name = String(nome).capitalize()
 	a.prompt = testo
 	var cs := CollisionShape3D.new()

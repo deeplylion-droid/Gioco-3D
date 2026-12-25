@@ -1714,6 +1714,9 @@ func chiudi_portello() -> void:
 ## Falso: gira da solo, come nella 0.6.1.
 static var volantino_a_mano := true
 const TIRATA := 0.6
+## Le mani vere sulla ruota (squadra mani, 0.8.0): il giocatore ci si avvicina a tanti metri. Falso: gira guardando da lontano.
+static var mani_sul_volantino := true
+const MANI_DA := 0.60
 const TIRATE_TETTO := 6.0
 signal tirata(n: int)
 
@@ -1725,6 +1728,17 @@ func _tre_tirate() -> void:
 	var L := lunghezza()
 	var c_e := lei_tunnel != null and lei_tunnel.stato != LeiTunnel.Stato.VIA
 	var da_lei := lei_s
+	# le due mani sul volantino: un passo avanti fino alla ruota, e dopo l'ultima tirata si torna dove si guarda l'oblò
+	var pl := GameState.player
+	var corpo := Corpo.di(pl) if is_instance_valid(pl) else null
+	var dietro := pl.global_position if is_instance_valid(pl) else Vector3.ZERO
+	if corpo and mani_sul_volantino:
+		var davanti := _volantino.global_position + direzione(L) * MANI_DA
+		davanti.y = dietro.y
+		create_tween().tween_method(func(q: float) -> void:
+			if is_instance_valid(pl):
+				pl.global_position = dietro.lerp(davanti, q), 0.0, 1.0, 0.42).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+		corpo.scala.su_volantino(_volantino, 0.245, Vector3.BACK, false)
 	while fatte < 3:
 		await get_tree().process_frame
 		if not is_inside_tree():
@@ -1750,6 +1764,14 @@ func _tre_tirate() -> void:
 			tirata.emit(fatte)
 			Audio.suona(&"catena_tirata", _volantino.global_position, -4.0, 0.62 + 0.05 * fatte)
 			RegiaCamera.colpo(Vector3(0.3, -1, 0), 0.4, 0.5)
+	if corpo and mani_sul_volantino and is_instance_valid(pl):
+		corpo.scala.lascia_volantino()
+		var qui := pl.global_position
+		var tp := create_tween()
+		tp.tween_method(func(q: float) -> void:
+			if is_instance_valid(pl):
+				pl.global_position = qui.lerp(dietro, q), 0.0, 1.0, 0.45).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+		await tp.finished
 
 
 func _abisso_occupa() -> bool:

@@ -20,6 +20,14 @@ const TIPI := {
 	&"maniglione": [0.35, 0.75, &"tesa", &"barra", 0.095],
 	&"lastra": [0.45, 0.70, &"foglio", &"aperta", 0.155],
 	&"tocca": [0.24, 0.30, &"tesa", &"appoggio", 0.165],
+	# gli interni (0.8.0): qui la mano resta sulla cosa ([member Interactable.mano_su]) finché la cosa si muove
+	&"carta": [0.30, 0.86, &"tesa", &"foglio", 0.150],
+	&"maniglia": [0.30, 0.42, &"tesa", &"uncino", 0.105],
+	&"fischietto": [0.30, 0.60, &"tesa", &"pinza", 0.145],
+	&"specchio": [0.32, 0.80, &"tesa", &"aperta", 0.150],
+	&"fiocco": [0.32, 0.30, &"tesa", &"pinza", 0.145],
+	&"paperella": [0.36, 1.50, &"tesa", &"pinza", 0.145],
+	&"volantino": [0.34, 0.0, &"tesa", &"barra", 0.095],
 }
 
 signal contatto(oggetto: Interactable)
@@ -33,6 +41,8 @@ var _oggetto: Interactable
 var _in_mano: Node3D
 var _verso := Vector3.ZERO
 var _passo_t := 0.0
+var _passo_dura := 0.25
+var _nascosto: Node3D
 var _volte: Array[float] = []
 
 
@@ -94,7 +104,7 @@ func _physics_process(dt: float) -> void:
 	if _passo_t > 0.0:
 		# mezzo passo verso la cosa, mai attraverso i muri
 		_passo_t -= dt
-		var m := _verso * dt / 0.25
+		var m := _verso * dt / _passo_dura
 		if not p.test_move(p.global_transform, m):
 			p.global_position += m
 
@@ -116,6 +126,11 @@ func _fai(o: Interactable, punto: Vector3, n: Vector3) -> void:
 	_id += 1
 	var id := _id
 	var tipo := tipo_di(o, n)
+	if tipo == &"tessera" and not (p_ha(o as LettoreTessera)):
+		tipo = &"tocca"
+	var su := o.mano_su if is_instance_valid(o.mano_su) and o.mano_su.is_inside_tree() else null
+	if su:
+		punto = _presa_su(tipo, su, punto)
 	var dati: Array = TIPI.get(tipo, TIPI[&"tocca"])
 	var k := _svelto()
 	in_corso = true
@@ -128,13 +143,32 @@ func _fai(o: Interactable, punto: Vector3, n: Vector3) -> void:
 	var piano := Vector3(d.x, 0.0, d.z)
 	# prima il passo (o il ginocchio), poi la mano: il braccio arriva a poco più di mezzo metro
 	var lontano := maxf(0.0, piano.length() - 0.50)
-	_verso = piano.normalized() * minf(lontano, 0.90)
-	_passo_t = 0.25 if lontano > 0.03 else 0.0
+	_verso = piano.normalized() * minf(lontano, 1.6 if tipo == &"volantino" else 0.90)
+	_passo_dura = maxf(0.25, _verso.length() / 2.6)
+	_passo_t = _passo_dura if lontano > 0.03 else 0.0
 	corpo.camera_corpo.china = clampf(-d.y - 0.52, 0.0, 0.95)
+	if tipo == &"volantino":
+		_volantino(o, su, id)
+		return
 	var avanti := piano.normalized() if piano.length() > 0.05 else p.get_aim_basis() * Vector3.FORWARD
 	var dita_dir := (-n * 0.9 + avanti * 0.25 + Vector3.UP * 0.12).normalized()
 	var dorso := Vector3.UP
 	match tipo:
+		&"paperella":
+			dita_dir = (avanti * 0.62 - Vector3.UP * 0.80).normalized()
+			dorso = Vector3.UP * 0.62 + avanti * 0.80
+		&"fischietto":
+			dita_dir = (avanti * 0.92 - Vector3.UP * 0.35).normalized()
+			dorso = Vector3.UP
+		&"carta", &"fiocco":
+			dita_dir = (avanti * 0.80 + Vector3.UP * 0.45).normalized()
+			dorso = Vector3.UP * 0.5 - avanti * 0.4
+		&"maniglia":
+			dita_dir = (avanti * 0.94 - Vector3.UP * 0.15).normalized()
+			dorso = Vector3.UP
+		&"specchio":
+			dita_dir = (avanti * 0.40 + Vector3.UP * 0.90).normalized()
+			dorso = -avanti
 		&"terra", &"prendi" when n.y > 0.6:
 			dita_dir = (avanti * 0.62 - Vector3.UP * 0.80).normalized()
 			dorso = (Vector3.UP * 0.62 + avanti * 0.80)
@@ -150,8 +184,9 @@ func _fai(o: Interactable, punto: Vector3, n: Vector3) -> void:
 	# (la sinistra arriva dal suo lato)
 	dita_dir = (dita_dir + p.get_aim_basis().x * 0.18).normalized()
 	var arretra: float = dati[4]
-	var ogg_l := o.global_transform.affine_inverse() * punto
-	var chi := o.get_instance_id()
+	var segue: Node3D = su if su else o
+	var ogg_l := segue.global_transform.affine_inverse() * punto
+	var chi := segue.get_instance_id()
 	var ultimo: Array[Vector3] = [punto]
 	var meta := func() -> Transform3D:
 		var viva := instance_from_id(chi) as Node3D
@@ -159,7 +194,12 @@ func _fai(o: Interactable, punto: Vector3, n: Vector3) -> void:
 			ultimo[0] = viva.global_transform * ogg_l
 		var q := ultimo[0]
 		return Transform3D(Corpo.base_mano(dita_dir, dorso), q - dita_dir * arretra)
-	g.vai(meta, dati[2], float(dati[0]) / k, false, Vector3(0.0, 0.03, 0.03))
+	var parte := meta
+	if tipo == &"specchio":
+		parte = _passata(meta, avanti, {"k": 0.0})
+	elif tipo == &"tessera":
+		_tessera_in_mano(o as LettoreTessera)
+	g.vai(parte, dati[2], float(dati[0]) / k, false, Vector3(0.0, 0.03, 0.03))
 	if tipo == &"maniglione":
 		var lato := n.cross(Vector3.UP).normalized() * 0.30
 		corpo.lancia(Corpo.Lancia.APPESA)
@@ -175,6 +215,9 @@ func _fai(o: Interactable, punto: Vector3, n: Vector3) -> void:
 	var foto := o is PolaroidPhoto and FotoInMano.attiva
 	if tipo in [&"terra", &"prendi", &"stacca"] and not foto:
 		_afferra(o)
+	if tipo in [&"carta", &"maniglia", &"fischietto", &"specchio", &"fiocco", &"paperella"]:
+		await _interni(tipo, o, su, meta, avanti, id, float(dati[1]))
+		return
 	if is_instance_valid(o) and not o.is_queued_for_deletion():
 		var cass := o as CassettoSchedario
 		o.interact(p)
@@ -192,7 +235,7 @@ func _fai(o: Interactable, punto: Vector3, n: Vector3) -> void:
 		_zaino(g)
 		return
 	var dopo := float(dati[1]) / k
-	if _in_mano:
+	if _in_mano and tipo != &"tessera":
 		# se la porta via: verso di sé e giù
 		corpo.camera_corpo.china = 0.0
 		var fine := Transform3D(Corpo.base_mano(Vector3(0.35, 0.30, -0.9), Vector3(-0.5, 0.8, 0.3)), Vector3(-0.16, -0.24, -0.30))
@@ -245,10 +288,14 @@ func _chiudi(durata: float) -> void:
 	in_corso = false
 	_passo_t = 0.0
 	corpo.camera_corpo.china = 0.0
+	corpo.scala.lascia_volantino()
 	corpo.mano(Corpo.SINISTRA).lascia(durata)
 	if not corpo.mano(Corpo.DESTRA).libera():
 		corpo.mano(Corpo.DESTRA).lascia(durata)
 		corpo.lancia(Corpo.Lancia.AUTO)
+	if is_instance_valid(_nascosto):
+		_nascosto.visible = true
+	_nascosto = null
 	if _in_mano:
 		var m := _in_mano
 		_in_mano = null
@@ -258,8 +305,228 @@ func _chiudi(durata: float) -> void:
 	finito.emit(_oggetto if is_instance_valid(_oggetto) else null)
 
 
+# --- Gli interni ---------------------------------------------------------------------------------------------------------
+
+func p_ha(l: LettoreTessera) -> bool:
+	return l != null and corpo.player.has_method(&"has_item") and bool(corpo.player.call(&"has_item", l.oggetto))
+
+
+## Dove la mano prende la cosa vera.
+func _presa_su(tipo: StringName, su: Node3D, punto: Vector3) -> Vector3:
+	var m := su as MeshInstance3D
+	var bb := m.get_aabb() if m else AABB()
+	match tipo:
+		&"carta":
+			# il bordo dalla parte della mano, a metà: la carta si vede tutta
+			var destra := corpo.player.get_aim_basis().x
+			var orlo := -0.085 * signf((su.global_basis.x).dot(destra))
+			return su.global_transform * Vector3(bb.get_center().x + orlo, bb.position.y + bb.size.y * 0.55, bb.end.z)
+		&"fiocco":
+			# il capo del nastro che pende sotto il nodo, dalla parte di chi tira
+			var verso := su.global_basis.inverse() * (corpo.player.get_eye_position() - su.global_position)
+			verso = Vector3(verso.x, 0.0, verso.z).normalized()
+			return su.global_transform * (bb.get_center() * Vector3(1, 0, 1) + verso * bb.size.z * 0.40 + Vector3.UP.cross(verso) * -0.10 + Vector3.UP * bb.size.y * 0.47)
+		&"specchio":
+			return punto
+		&"maniglia":
+			# la punta della leva, non la rosetta
+			var c := bb.get_center()
+			return su.global_transform * (bb.end * 0.35 + c * 0.65 if bb.size.length() > 0.02 else Vector3.ZERO)
+	return su.global_transform * bb.get_center()
+
+
+func _ancora(id: int) -> bool:
+	return id == _id and in_corso
+
+
+## Il palmo sul vetro appannato: un arco da sinistra a destra, il palmo sempre contro il vetro.
+func _passata(meta: Callable, avanti: Vector3, giro: Dictionary) -> Callable:
+	var lato := avanti.cross(Vector3.UP).normalized()
+	return func() -> Transform3D:
+		var x := lerpf(-0.42, 0.26, smoothstep(0.0, 1.0, float(giro["k"])))
+		var t: Transform3D = meta.call()
+		t.origin += lato * x + Vector3.UP * (0.07 - x * x * 0.45)
+		t.basis = Basis(avanti, x * 0.9) * t.basis
+		return t
+
+
+func _interni(tipo: StringName, o: Interactable, su: Node3D, meta: Callable, avanti: Vector3, id: int, dopo: float) -> void:
+	var g := corpo.mano(Corpo.SINISTRA)
+	var chi := o.get_instance_id()
+	match tipo:
+		&"carta":
+			# la striscia viene giù con la mano, che la lascia andare quando si stacca
+			_fallo(chi)
+			await _aspetta(dopo)
+			if _ancora(id):
+				g.posa(&"tesa")
+				_chiudi(0.45)
+			return
+		&"maniglia":
+			# due scosse: è chiusa. La mano resta lì un momento, poi si ritira
+			_fallo(chi)
+			await _aspetta(dopo)
+			if not _ancora(id):
+				return
+			_chiudi(0.40)
+			# un secondo dopo, da dentro, la girano: il corpo se ne accorge
+			await _aspetta(1.45)
+			if is_instance_valid(su) and su.is_inside_tree() and corpo.player.get_eye_position().distance_to(su.global_position) < 1.9:
+				corpo.spavento(0.55, 3.0)
+			return
+		&"specchio":
+			var giro := {"k": 0.0}
+			_fallo(chi)
+			corpo.bagnato = maxf(corpo.bagnato, 0.6)
+			g.vai(_passata(meta, avanti, giro), &"aperta", 0.0)
+			while float(giro["k"]) < 1.0:
+				await get_tree().process_frame
+				if not _ancora(id):
+					return
+				giro["k"] = minf(1.0, float(giro["k"]) + get_process_delta_time() / dopo)
+			_chiudi(0.45)
+			return
+		&"fiocco":
+			# un capo del fiocco fra pollice e indice: tira verso di sé, e il telo viene via
+			var tira := {"k": 0.0}
+			g.vai(func() -> Transform3D:
+				var t: Transform3D = meta.call()
+				var q := smoothstep(0.0, 1.0, float(tira["k"]))
+				t.origin += (-avanti * 0.20 - Vector3.UP * 0.12) * q
+				return t, &"pinza", 0.0)
+			var fatto := false
+			while float(tira["k"]) < 1.0:
+				await get_tree().process_frame
+				if not _ancora(id):
+					return
+				tira["k"] = minf(1.0, float(tira["k"]) + get_process_delta_time() / dopo)
+				if not fatto and float(tira["k"]) > 0.45:
+					fatto = true
+					_fallo(chi)
+			g.posa(&"tesa")
+			await _aspetta(0.12)
+			if _ancora(id):
+				_chiudi(0.50)
+			return
+		&"fischietto":
+			# si prende, si porta alla bocca (sotto il bordo dello schermo), si suona, si rimette al suo posto
+			_afferra(su if su else o)
+			if su:
+				_nascosto = su
+				su.visible = false
+			g.vai(Transform3D(Corpo.base_mano(Vector3(0.55, 0.42, 0.72), Vector3(-0.55, 0.55, -0.25)), Vector3(-0.085, -0.20, -0.235)), &"pinza", 0.34, true, Vector3(0.0, 0.0, -0.05))
+			corpo.camera_corpo.china = 0.0
+			await g.arrivata
+			if not _ancora(id):
+				return
+			_fallo(chi)
+			await _aspetta(dopo)
+			if not _ancora(id):
+				return
+			if is_instance_valid(su) and corpo.player.get_eye_position().distance_to(su.global_position) < 1.15:
+				g.vai(meta, &"pinza", 0.36, false, Vector3(0.0, 0.02, 0.02))
+				await g.arrivata
+				if not _ancora(id):
+					return
+			if _in_mano:
+				_in_mano.queue_free()
+				_in_mano = null
+			g.posa(&"tesa")
+			_chiudi(0.40)
+			return
+		&"paperella":
+			# si raccoglie, si guarda, si stringe una volta, e va in tasca
+			_afferra(su if su else o)
+			_fallo(chi)
+			corpo.camera_corpo.china = 0.0
+			g.vai(Transform3D(Corpo.base_mano(Vector3(0.42, 0.42, -0.80), Vector3(-0.72, 0.30, 0.55)), Vector3(-0.165, -0.205, -0.30)), &"pinza", 0.55, true, Vector3(0.0, 0.04, 0.0))
+			await _aspetta(0.80)
+			if not _ancora(id):
+				return
+			corpo.suona(&"paperella", null, -8.0)
+			if _in_mano:
+				# la gomma cede fra le dita
+				var gomma := _in_mano
+				var tw := gomma.create_tween()
+				tw.tween_method(func(q: float) -> void: _schiaccia(gomma, q), 0.0, 1.0, 0.09)
+				tw.tween_method(func(q: float) -> void: _schiaccia(gomma, q), 1.0, 0.0, 0.22)
+			await _aspetta(dopo - 0.80)
+			if _ancora(id):
+				_chiudi(0.45)
+
+
+func _schiaccia(tieni: Node3D, k: float) -> void:
+	for c in tieni.get_children():
+		if c is MeshInstance3D:
+			if not c.has_meta(&"larga"):
+				c.set_meta(&"larga", c.transform.basis)
+			(c as MeshInstance3D).transform.basis = (c.get_meta(&"larga") as Basis) * Basis.from_scale(Vector3(1.0 - 0.16 * k, 1.0 + 0.08 * k, 1.0 + 0.04 * k))
+
+
+func _aspetta(quanto_: float) -> void:
+	if quanto_ > 0.0:
+		await get_tree().create_timer(quanto_, false).timeout
+
+
+## La cosa succede adesso.
+func _fallo(chi: int) -> void:
+	var o := instance_from_id(chi) as Interactable
+	if o and not o.is_queued_for_deletion():
+		o.interact(corpo.player)
+		contatto.emit(o)
+
+
+## Due mani sul volantino vero: da qui le porta ManiScala, che le lascia quando la ruota si ferma.
+func _volantino(o: Interactable, su: Node3D, id: int) -> void:
+	var ruota: Node3D = su if su else o
+	corpo.scala.su_volantino(ruota, float(ruota.get_meta(&"raggio", 0.17)), ruota.get_meta(&"asse", Vector3.BACK))
+	var chi := o.get_instance_id()
+	await corpo.mano(Corpo.SINISTRA).arrivata
+	if not _ancora(id):
+		return
+	_toccato = true
+	_id += 1
+	in_corso = false
+	corpo.camera_corpo.china = 0.0
+	_fallo(chi)
+	finito.emit(instance_from_id(chi) as Interactable)
+
+
+## La keycard fra pollice e indice, prima di strisciarla.
+func _tessera_in_mano(l: LettoreTessera) -> void:
+	var tieni := Node3D.new()
+	tieni.name = "InMano"
+	var c := MeshInstance3D.new()
+	c.name = "Tessera"
+	var b := BoxMesh.new()
+	b.size = Vector3(0.054, 0.0009, 0.0856)
+	c.mesh = b
+	var bianca := StandardMaterial3D.new()
+	bianca.albedo_color = Color(0.9, 0.9, 0.88)
+	bianca.roughness = 0.4
+	c.material_override = LanceRig.materiale_vicino(bianca)
+	tieni.add_child(c)
+	var faccia := MeshInstance3D.new()
+	var q := QuadMesh.new()
+	q.size = Vector2(0.0856, 0.054)
+	faccia.mesh = q
+	var m := StandardMaterial3D.new()
+	m.albedo_texture = load("res://assets/tessera/texture/tessera_%s.png" % ("2" if l.oggetto != &"keycard" else "1"))
+	m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA_SCISSOR
+	m.roughness = 0.3
+	faccia.material_override = LanceRig.materiale_vicino(m)
+	faccia.transform = Transform3D(Basis(Vector3(0, 0, 1), Vector3(1, 0, 0), Vector3(0, 1, 0)), Vector3(0.0, 0.0007, 0.0))
+	c.add_child(faccia)
+	for v: MeshInstance3D in [c, faccia]:
+		v.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		Strati.metti(v, 2)
+	c.transform = Transform3D(Basis.IDENTITY, Vector3(0.012, -0.034, -0.158))
+	corpo.add_child(tieni)
+	_in_mano = tieni
+
+
 ## L'oggetto preso resta in mano (una copia: quello vero lo toglie la sua logica) e se ne va con lei.
-func _afferra(o: Interactable) -> void:
+func _afferra(o: Node3D) -> void:
 	var fonte: Node = o.get(&"remove_node") if &"remove_node" in o and o.get(&"remove_node") else o
 	if not (fonte is Node3D):
 		return

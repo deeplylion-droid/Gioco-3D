@@ -11,6 +11,8 @@ signal interacted(by: Node)
 @export var enabled := true
 ## Il gesto con cui la mano lo usa (GestiMani.TIPI); vuoto = quello del suo tipo; "nessuno" = subito, senza mano.
 @export var gesto: StringName = &""
+## La cosa vera che la mano tocca, se non è figlia di questo nodo (la striscia di carta, la maniglia, il volantino).
+var mano_su: Node3D
 ## Se vero, dopo il primo uso si disattiva.
 @export var one_shot := false
 

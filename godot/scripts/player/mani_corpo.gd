@@ -47,6 +47,8 @@ var player: Player
 var pack: WaterPack
 var gesti: GestiMani
 var strada: ManiStrada
+## La paura nelle mani: tremito dopo una presa, stretta quando lei canta, presa che molla al buio.
+var timore: PauraMani
 var prese: PreseMani
 var scala: ManiScala
 var ombra: CorpoOmbra
@@ -108,6 +110,9 @@ func _ready() -> void:
 	strada = ManiStrada.new(self)
 	strada.name = "Strada"
 	add_child(strada)
+	timore = PauraMani.new(self)
+	timore.name = "Timore"
+	add_child(timore)
 	scala = ManiScala.new(self)
 	scala.name = "Scala"
 	add_child(scala)
@@ -163,6 +168,7 @@ func _dopo_la_presa() -> void:
 	await get_tree().process_frame
 	if is_inside_tree() and player and player.input_enabled:
 		prese.ti_riporta()
+		timore.spavento(0.75, PauraMani.DOPO_PRESA)
 
 
 func _aggancia() -> void:
@@ -355,7 +361,7 @@ func _process(dt: float) -> void:
 	for g in guide:
 		g.passo(dt)
 	for b in braccia:
-		b.tremito = paura * 0.8
+		b.tremito = tremore() * 0.8
 		b.grilletto = maxf(grilletto, pack.flow if pack and pack.is_spraying else 0.0) if b == braccia[DESTRA] and guide[DESTRA].libera() else 0.0
 		b.passo(dt)
 	_segno(dt)
@@ -372,6 +378,19 @@ func suona(nome: StringName, dove: Variant = null, volume := 0.0, tono := 1.0) -
 
 static func _suoni() -> Dictionary:
 	return (load("res://addons/audio/catalogo.gd") as Script).get_script_constant_map().get("SUONI", {})
+
+
+## Quanto tremano adesso le mani, 0-1 (mai con «meno movimento»).
+func tremore() -> float:
+	if timore == null:
+		return paura
+	return 0.0 if timore.quieto() else maxf(paura, timore.resto)
+
+
+## Uno spavento che passa da solo: le mani tremano, la camera no.
+func spavento(forza := 0.6, durata := 4.0) -> void:
+	if timore:
+		timore.spavento(forza, durata)
 
 
 func fiato() -> float:
@@ -485,9 +504,13 @@ func _muovi_lancia(dt: float) -> void:
 	g += _molla.x * forza
 	var e := _molla_r.x * forza
 	q = q * Quaternion.from_euler(e + Vector3(0.0, 0.0, sciabordio.x * 0.07))
-	if paura > 0.01:
+	if timore:
+		g.y -= timore.cede()
+		g += Vector3(-0.006, 0.008, 0.012) * timore.stretta * fuori
+	var trema := tremore()
+	if trema > 0.01:
 		var t := Time.get_ticks_msec() * 0.001
-		g += Vector3(sin(t * 56.5), sin(t * 61.0 + 1.3), 0.0) * 0.0016 * paura
+		g += Vector3(sin(t * 56.5), sin(t * 61.0 + 1.3), 0.0) * 0.0016 * trema
 	var bs := Basis(q).scaled(Vector3.ONE * SCALA_LANCIA)
 	vm.transform = Transform3D(bs, g - bs * IMPUGNATURA)
 

@@ -12,9 +12,12 @@ const VEL := 2.2
 const PORTATA := 0.72
 ## La mano resta piantata per questi metri di cammino, poi fa il suo «passo».
 const STRISCIA := 0.45
-const ASCIUGA := 45.0
+const ASCIUGA := 80.0
+const MANO_ASCIUGA := 45.0
 const MASSIME := 12
 const TEX := "res://assets/models/corpo/impronta.png"
+const TEX_RILIEVO := "res://assets/models/corpo/impronta_rilievo.png"
+const TEX_ORM := "res://assets/models/corpo/impronta_orm.png"
 const TEX_LUCE := "res://assets/models/corpo/impronta_luce.png"
 ## Di quanto la mano sta davanti agli occhi (m): così si vede entrare dal bordo sinistro.
 const DAVANTI := 0.74
@@ -59,7 +62,7 @@ func _bagna(p: Player, dt: float) -> void:
 		b = 1.0
 	elif p.is_in_water(0.75):
 		b = maxf(b, 0.8)
-	b = maxf(0.0, b - dt / ASCIUGA)
+	b = maxf(0.0, b - dt / MANO_ASCIUGA)
 	corpo.bagnato = b
 
 
@@ -178,7 +181,9 @@ func _impronta() -> void:
 	if _decal.size() < MASSIME:
 		d = Decal.new()
 		d.texture_albedo = load(TEX)
-		d.size = Vector3(0.24, 0.06, 0.24)
+		d.texture_normal = load(TEX_RILIEVO)
+		d.texture_orm = load(TEX_ORM)
+		d.size = Vector3(0.25, 0.06, 0.25)
 		d.upper_fade = 0.02
 		d.lower_fade = 0.02
 		d.cull_mask = 1
@@ -199,20 +204,28 @@ func _impronta() -> void:
 	dita = (dita - su * dita.dot(su)).normalized()
 	# la texture ha le dita in su (-Z del decal) e il pollice a destra
 	d.global_transform = Transform3D(Basis(su.cross(-dita).normalized(), su, -dita), _punto)
-	var acqua := clampf(corpo.bagnato * 1.3, 0.25, 0.9)
-	d.modulate = Color(0.05, 0.06, 0.07, acqua)
-	d.albedo_mix = 0.75
-	var rosa := corpo.segno_forza()
-	if rosa > 0.12:
+	# bagnata davvero: scura, lucida (la texture orm) e col bordo d'acqua in rilievo, che prende la luce
+	var acqua := clampf(corpo.bagnato * 1.5, 0.45, 0.97)
+	var scura := Color(0.035, 0.045, 0.055, acqua)
+	d.albedo_mix = 0.88
+	var tw := d.create_tween()
+	if d.has_meta(&"asciuga") and is_instance_valid(d.get_meta(&"asciuga")):
+		(d.get_meta(&"asciuga") as Tween).kill()
+	d.set_meta(&"asciuga", tw)
+	if corpo.segno_forza() > 0.12:
 		# col segno sveglio, per sei secondi, sono rosa
 		d.texture_emission = load(TEX_LUCE)
 		d.emission_energy = 0.9
 		d.modulate = Color(1.0, 0.10, 0.34, acqua)
-		var tw := d.create_tween()
 		tw.tween_property(d, ^"emission_energy", 0.0, 6.0)
-		tw.parallel().tween_property(d, ^"modulate", Color(0.05, 0.06, 0.07, acqua), 6.0)
+		tw.parallel().tween_property(d, ^"modulate", scura, 6.0)
 	else:
 		d.emission_energy = 0.0
+		d.modulate = scura
+		tw.tween_interval(6.0)
+	# poi asciuga piano: resta un'ombra a lungo, e alla fine niente
+	tw.tween_property(d, ^"modulate:a", acqua * 0.45, ASCIUGA * 0.45)
+	tw.tween_property(d, ^"modulate:a", 0.0, ASCIUGA * 0.55)
 
 
 ## L'impronta che non è tua: più grande, fra le tue (una volta sola: la chiede il regista).

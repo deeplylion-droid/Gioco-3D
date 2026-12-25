@@ -119,9 +119,10 @@ func passo(dt: float) -> void:
 	if _a_casa or _locale:
 		if not (lato == Corpo.DESTRA and _tiene_lancia()):
 			b.origin.y += corpo.fiato() * 0.004
-			if corpo.paura > 0.01:
+			var trema := corpo.tremore()
+			if trema > 0.01:
 				var t := Time.get_ticks_msec() * 0.001
-				b.origin += Vector3(sin(t * 57.0 + lato), sin(t * 63.0), cos(t * 51.0)) * 0.002 * corpo.paura
+				b.origin += Vector3(sin(t * 57.0 + lato), sin(t * 63.0), cos(t * 51.0)) * 0.002 * trema
 	braccio.polso = b
 
 

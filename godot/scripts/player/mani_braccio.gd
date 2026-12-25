@@ -28,6 +28,8 @@ var dita_meta := PackedFloat32Array()
 var svelte := 1.0
 ## Tremito delle dita (0-1) e quanto sono immerse o fredde.
 var tremito := 0.0
+## Gradi in più (o in meno) per dito: la presa che si stringe o cede (PauraMani).
+var stringe := PackedFloat32Array([0.0, 0.0, 0.0, 0.0, 0.0])
 ## 0-1: l'indice tira il grilletto.
 var grilletto := 0.0
 ## Il gomito e la spalla veri dell'ultimo fotogramma (per le prove).
@@ -160,11 +162,12 @@ func _risolvi() -> void:
 	var seg := 1.0 if sinistra else -1.0
 	for k in 5:
 		var tr := 0.0
+		var st := stringe[k]
 		if tremito > 0.0:
 			tr = tremito * (sin(_t * TAU * (8.6 + k * 0.35) + k * 1.9) * 1.5 + sin(_t * TAU * 11.3 + k * 2.7) * 0.7)
 		if k == 0:
-			_ruota(&"pollice_1", Vector3(-dita[0] - tr * 0.5, dita[2] * seg, dita[1] * seg))
-			_ruota(&"pollice_2", Vector3(-dita[3], 0.0, 0.0))
+			_ruota(&"pollice_1", Vector3(-dita[0] - tr * 0.5 - st * 0.4, dita[2] * seg, dita[1] * seg))
+			_ruota(&"pollice_2", Vector3(-dita[3] - st * 0.5, 0.0, 0.0))
 			_ruota(&"pollice_3", Vector3(-dita[4], 0.0, 0.0))
 		else:
 			var i := 5 + (k - 1) * 4
@@ -174,8 +177,8 @@ func _risolvi() -> void:
 				_ruota(&"indice_2", Vector3(-dita[i + 2] - 17.0 * grilletto, 0.0, 0.0))
 				_ruota(&"indice_3", Vector3(-dita[i + 3] - 9.0 * grilletto, 0.0, 0.0))
 				continue
-			_ruota(StringName(nome + "_1"), Vector3(-dita[i] - tr, 0.0, dita[i + 1] * seg))
-			_ruota(StringName(nome + "_2"), Vector3(-dita[i + 2] - tr * 0.6, 0.0, 0.0))
+			_ruota(StringName(nome + "_1"), Vector3(-dita[i] - tr - st * 0.5, 0.0, dita[i + 1] * seg))
+			_ruota(StringName(nome + "_2"), Vector3(-dita[i + 2] - tr * 0.6 - st, 0.0, 0.0))
 			_ruota(StringName(nome + "_3"), Vector3(-dita[i + 3], 0.0, 0.0))
 
 

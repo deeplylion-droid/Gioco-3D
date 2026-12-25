@@ -10,6 +10,8 @@ signal aperta_del_tutto
 signal richiusa
 
 const GIRO := 1.5
+## Quando comincia il passo indietro (s): prima le mani sono sul volantino.
+const PASSO_DOPO := 0.95
 const APRE := 1.7
 const ANGOLO := 102.0
 
@@ -46,6 +48,11 @@ func prepara(anta: Node3D) -> void:
 	_corpo.add_child(cs)
 	anta.add_child(_corpo)
 	prompt = "Gira il volantino"
+	gesto = &"volantino"
+	if _volante:
+		mano_su = _volante
+		_volante.set_meta(&"asse", Vector3.RIGHT)
+		_volante.set_meta(&"raggio", 0.17)
 	var zona := CollisionShape3D.new()
 	var zb := BoxShape3D.new()
 	zb.size = Vector3(0.55, 1.9, 1.0)
@@ -78,13 +85,17 @@ func apri(p: Player) -> void:
 	if p:
 		p.look_at_point(global_position + Vector3(0, 0.1, 0))
 		if dal_lato_scafo:
-			# un passo indietro, piano, tenendo gli occhi sulla porta: il battente ha bisogno di un metro
+			# le mani stanno sul volantino per i primi due terzi del giro; poi, mentre fa l'ultimo pezzo da solo, un passo
+			# indietro, piano, tenendo gli occhi sulla porta: il battente ha bisogno di un metro
 			var da := p.global_position
+			var corpo := Corpo.di(p)
+			if corpo and corpo.scala._ruota != 0:
+				corpo.get_tree().create_timer(PASSO_DOPO, false).timeout.connect(corpo.scala.lascia_volantino)
 			var a := global_position + Vector3(1.62, 0, 0.0)
 			a.y = da.y
 			t.tween_method(func(k: float) -> void:
 				if is_instance_valid(p):
-					p.global_position = da.lerp(a, k), 0.0, 1.0, GIRO).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+					p.global_position = da.lerp(a, k), 0.0, 1.0, GIRO - PASSO_DOPO + 0.25).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT).set_delay(PASSO_DOPO)
 	await t.finished
 	volantino_girato.emit()
 	if p and is_instance_valid(p):

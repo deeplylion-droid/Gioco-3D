@@ -18,11 +18,13 @@ var _luce: SpotLight3D
 var _macchie: Node3D
 var _t := 0.0
 var _x := 0.5
+var _mano := 1.0             # 0-1: quanto è già passata la mano
 
 
 func prepara(vetro: MeshInstance3D, materiale: ShaderMaterial) -> void:
 	mat = materiale
 	prompt = "Passa la mano"
+	gesto = &"specchio"
 	var bb := vetro.global_transform * vetro.get_aabb()
 	var cs := CollisionShape3D.new()
 	var b := BoxShape3D.new()
@@ -55,6 +57,7 @@ func can_interact(by: Node) -> bool:
 func _on_interact(by: Node) -> void:
 	passate += 1
 	_pulito = 1.0
+	_mano = 0.0
 	_voltato = false
 	# la passata sta dove guardi: x del vetro da sinistra a destra per chi guarda verso sud (la x del mondo al contrario)
 	var p := by as Player
@@ -91,6 +94,7 @@ func _process(delta: float) -> void:
 	if mat == null:
 		return
 	_pulito = maxf(0.0, _pulito - delta / RIAPPANNA)
+	_mano = minf(1.0, _mano + delta / 0.8)
 	_t -= delta
 	if _t <= 0.0:
 		_t = 0.1
@@ -116,7 +120,9 @@ func _applica() -> void:
 		return
 	mat.set_shader_parameter(&"girati", 1.0 if si_sono_girati else 0.0)
 	mat.set_shader_parameter(&"pulito", _pulito)
-	mat.set_shader_parameter(&"passata", Vector4(_x, 0.50, 0.27, 0.30))
+	# la striscia si allarga con la mano, da sinistra a destra
+	var w := lerpf(0.04, 0.27, smoothstep(0.0, 1.0, _mano))
+	mat.set_shader_parameter(&"passata", Vector4(_x - (0.27 - w), 0.50, w, 0.30))
 
 
 func save_state() -> Dictionary:

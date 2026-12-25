@@ -29,6 +29,7 @@ func _process(_dt: float) -> void:
 	var p := corpo.player
 	if p == null or not attive or not Corpo.attivo:
 		return
+	_guarda_ruota(_dt)
 	if p.ladder != _scala:
 		if _scala != null:
 			for lato in 2:
@@ -76,40 +77,99 @@ func _prendi(lato: int, k: int) -> void:
 
 
 ## Tutte e due le mani su un volantino che gira (gesto 13): si tengono a due punti del cerchio, lo seguono, e quando il
-## polso non va oltre si staccano e riprendono più indietro. Finisce con [method lascia_volantino].
-## [param volante]: gira attorno al suo asse Z, che esce verso chi lo gira. [param raggio] in metri.
-func su_volantino(volante: Node3D, raggio: float) -> void:
+## polso non va oltre si staccano, una per volta, e riprendono più indietro.
+## [param volante] gira attorno al suo [param asse] (nello spazio del nodo; il verso non conta: vale quello che guarda chi
+## gira); [param raggio] in metri. Con [param da_solo] le mani lasciano quando la ruota si ferma; se no, con
+## [method lascia_volantino].
+const MOLLA_A := 0.75
+
+var _ruota := 0
+var _ruota_ang := 0.0
+var _ruota_ferma := 0.0
+var _ruota_prima := 0.0
+var _ruota_mossa := false
+var _da_solo := true
+
+
+func su_volantino(volante: Node3D, raggio: float, asse := Vector3.BACK, da_solo := true) -> void:
 	corpo.lancia(Corpo.Lancia.APPESA)
+	var chi := volante.get_instance_id()
+	_ruota = chi
+	_ruota_ang = 0.0
+	_ruota_prima = 0.0
+	_ruota_ferma = 0.0
+	_ruota_mossa = false
+	_da_solo = da_solo
+	asse = asse.normalized()
+	var fermo := volante.transform.basis.orthonormalized()
+	var u := asse.cross(Vector3.UP if absf(asse.y) < 0.9 else Vector3.RIGHT).normalized()
+	var w := asse.cross(u)
+	var giro := {"a": 0.0, "f": -1}
+	# l'angolo della ruota da quando la si è presa, senza salti a ogni giro
+	var angolo := func(v: Node3D) -> float:
+		if int(giro["f"]) != Engine.get_process_frames():
+			giro["f"] = Engine.get_process_frames()
+			var q: Vector3 = fermo.inverse() * v.transform.basis.orthonormalized() * u
+			giro["a"] = float(giro["a"]) + wrapf(atan2(q.dot(w), q.dot(u)) - float(giro["a"]), -PI, PI)
+			_ruota_ang = float(giro["a"])
+		return float(giro["a"])
 	for lato in 2:
 		var s := -1.0 if lato == Corpo.SINISTRA else 1.0
-		var chi := volante.get_instance_id()
-		var stato := {"a": deg_to_rad(90.0 - s * 62.0), "r0": volante.rotation.z, "t": 1.0, "da": 0.0}
+		# (la destra è mezza presa più avanti: non si staccano mai insieme)
+		var stato := {"a": deg_to_rad(90.0 - s * 62.0), "r0": 0.0, "t": 1.0, "da": 0.0, "soglia": MOLLA_A * (0.5 if s > 0.0 else 1.0)}
 		corpo.mano(lato).vai(func() -> Transform3D:
 			var v := instance_from_id(chi) as Node3D
 			if v == null or not v.is_inside_tree():
 				return corpo.global_transform * corpo.braccia[lato].polso
-			var g: float = v.rotation.z - float(stato["r0"])
-			# oltre 58 gradi la mano molla e riprende dall'altra parte
-			if absf(g) > deg_to_rad(58.0) and float(stato["t"]) >= 1.0:
-				stato["da"] = g
-				stato["r0"] = v.rotation.z
+			var padre := v.get_parent_node_3d().global_transform.basis if v.get_parent_node_3d() else Basis.IDENTITY
+			var n := (padre * fermo * asse).normalized()
+			var verso := 1.0 if n.dot(corpo.player.get_eye_position() - v.global_position) >= 0.0 else -1.0
+			n *= verso
+			var tot: float = angolo.call(v) * verso
+			var g: float = tot - float(stato["r0"])
+			if absf(g) > float(stato["soglia"]) and float(stato["t"]) >= 1.0:
+				# riprende dall'altra parte, davanti al verso in cui gira
+				stato["r0"] = tot + MOLLA_A * signf(g)
+				stato["da"] = g + MOLLA_A * signf(g)
 				stato["t"] = 0.0
-				g = 0.0
-			stato["t"] = minf(1.0, float(stato["t"]) + corpo.get_process_delta_time() / 0.20)
+				stato["soglia"] = MOLLA_A
+				g = -MOLLA_A * signf(g)
+			stato["t"] = minf(1.0, float(stato["t"]) + corpo.get_process_delta_time() / 0.15)
 			var k := smoothstep(0.0, 1.0, float(stato["t"]))
 			var ang: float = float(stato["a"]) + g + float(stato["da"]) * (1.0 - k)
-			var base := v.global_transform.orthonormalized()
-			base.basis = base.basis * Basis(Vector3.BACK, -v.rotation.z)
-			var fuori := base.basis * Vector3(cos(ang), sin(ang), 0.0)
-			var asse := base.basis.z
-			var q := base.origin + fuori * raggio + asse * 0.05 * sin(PI * k)
-			var tang := asse.cross(fuori)
-			var dita := (-asse * 0.55 - fuori * 0.80).normalized()
-			var b := Corpo.base_mano(dita, (asse * 0.9 - fuori * 0.4 + tang * 0.01).normalized())
-			return Transform3D(b, q - b * Vector3(0.0, -0.030, -0.086)), &"barra", 0.30)
+			var su := (Vector3.UP - n * n.y).normalized()
+			var ds := su.cross(n)
+			var fuori := ds * cos(ang) + su * sin(ang)
+			var q := v.global_position + fuori * raggio + n * 0.045 * sin(PI * k)
+			var dita := (-n * 0.55 - fuori * 0.80).normalized()
+			var b := Corpo.base_mano(dita, (n * 0.9 - fuori * 0.4).normalized())
+			return Transform3D(b, q - b * Vector3(0.0, -0.030, -0.086)), &"barra", 0.34)
+
+
+func _guarda_ruota(dt: float) -> void:
+	if _ruota == 0:
+		return
+	var v := instance_from_id(_ruota) as Node3D
+	if v == null or not v.is_inside_tree() or v.global_position.distance_to(corpo.player.get_eye_position()) > 1.35:
+		lascia_volantino()
+		return
+	if not _da_solo or corpo.mano(Corpo.SINISTRA).quanto < 1.0:
+		return
+	var mosso := absf(_ruota_ang - _ruota_prima) > 0.0005
+	_ruota_prima = _ruota_ang
+	if mosso:
+		_ruota_mossa = true
+		_ruota_ferma = 0.0
+	else:
+		_ruota_ferma += dt
+	if _ruota_ferma > (0.22 if _ruota_mossa else 0.9):
+		lascia_volantino()
 
 
 func lascia_volantino() -> void:
+	if _ruota == 0:
+		return
+	_ruota = 0
 	for lato in 2:
 		corpo.mano(lato).lascia(0.4)
 	corpo.lancia(Corpo.Lancia.AUTO)
