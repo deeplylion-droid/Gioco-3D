@@ -1,18 +1,8 @@
 # Controllo di posizionamento
 
-Scritto da `godot/tests/controllo_posizionamento.gd` il 2026-12-25 01:47:51. Problemi: **sospeso** (niente a meno di 5 cm: né sotto, né una parete, un soffitto o un altro oggetto a cui sia attaccato), **ingombro** (qualcosa di visibile, con o senza collisione, a meno di 10 cm dall'asse del giocatore, fra 0.35 e 2.00 m sopra il pavimento), **compenetrato** e **coperto** (Polaroid, pulsanti, porte, cancelli, oggetti da raccogliere), **compenetra** (due oggetti di scena l'uno dentro l'altro), **estremita_libera** (un tubo o un cavo con un capo che non tocca niente). Come si usa: `LEGGIMI.md` qui accanto.
+Scritto da `godot/tests/controllo_posizionamento.gd` il 2026-12-25 01:57:44. Problemi: **sospeso** (niente a meno di 5 cm: né sotto, né una parete, un soffitto o un altro oggetto a cui sia attaccato), **ingombro** (qualcosa di visibile, con o senza collisione, a meno di 10 cm dall'asse del giocatore, fra 0.35 e 2.00 m sopra il pavimento), **compenetrato** e **coperto** (Polaroid, pulsanti, porte, cancelli, oggetti da raccogliere), **compenetra** (due oggetti di scena l'uno dentro l'altro), **estremita_libera** (un tubo o un cavo con un capo che non tocca niente). Come si usa: `LEGGIMI.md` qui accanto.
 
-Nuovi: 3. Già noti (in `godot/tests/posizionamento_eccezioni.json`): 30. Eccezioni non più trovate: 97.
-
-## Nuovi
-
-### rapide
-
-| Squadra | Problema | Nodo | Posizione | Dettaglio |
-|---|---|---|---|---|
-| da assegnare | compenetra | `60_rapide_innesto/Rapide/Giro/GommoneGiallo/Cintura0` | 15.05, -1.45, 43.55 | il 33% dei suoi vertici è dentro 60_rapide_innesto/Rapide/Giro/GommoneGiallo/@Node3D@6066/@MeshInstance3D@6070 (stato: rapide_sala) |
-| da assegnare | compenetra | `60_rapide_innesto/Rapide/Giro/GommoneGiallo/Cintura1` | 14.95, -1.45, 42.23 | il 25% dei suoi vertici è dentro 60_rapide_innesto/Rapide/Giro/GommoneGiallo/@Node3D@6066/@MeshInstance3D@6074 (stato: rapide_sala) |
-| da assegnare | compenetra | `60_rapide_innesto/Rapide/Giro/GommoneGiallo/Cintura2` | 14.85, -1.38, 43.21 | il 50% dei suoi vertici è dentro 60_rapide_innesto/Rapide/Giro/GommoneGiallo/@Node3D@6066/@MeshInstance3D@6072 (stato: rapide_sala) |
+Nuovi: 0. Già noti (in `godot/tests/posizionamento_eccezioni.json`): 33. Eccezioni non più trovate: 97.
 
 ## Già noti
 
@@ -20,11 +10,11 @@ Nuovi: 3. Già noti (in `godot/tests/posizionamento_eccezioni.json`): 30. Eccezi
 
 | Squadra | Problema | Nodo | Posizione | Dettaglio | Stato |
 |---|---|---|---|---|---|
-| ambienti-1 | ingombro | `Interni/Ambienti/Spogliatoi/tenda_doccia_1` | -6.00, 0.00, 27.50 | nello spazio di chi cammina, all'altezza della testa: a meno di 10 cm dall'asse del giocatore (20 cm sopra 1,2 m), fra 0.35 e 2.00 m sopra il pavimento (4 celle da 25 cm) (pavimento a y -0.00), senza collisione (si attraversa) (stato: rapide_sala) | voluto: tenda di plastica raccolta davanti alla sua doccia, senza collisione, fuori dalla strada (la corsia è a y 11,2-13,5); segue il rollio ma non si scosta quando la si tocca |
-| ambienti-1 | ingombro | `Interni/Ambienti/Spogliatoi/tenda_doccia_2` | -5.00, 0.00, 27.25 | nello spazio di chi cammina, all'altezza della testa: a meno di 10 cm dall'asse del giocatore (20 cm sopra 1,2 m), fra 0.35 e 2.00 m sopra il pavimento (1 celle da 25 cm) (pavimento a y -0.00), senza collisione (si attraversa) (stato: rapide_sala) | voluto: come la tenda 1 |
+| ambienti-1 | ingombro | `Interni/Ambienti/Spogliatoi/tenda_doccia_1` | -6.00, 0.00, 27.25 | nello spazio di chi cammina, all'altezza della testa: a meno di 10 cm dall'asse del giocatore (20 cm sopra 1,2 m), fra 0.35 e 2.00 m sopra il pavimento (2 celle da 25 cm) (pavimento a y -0.00), senza collisione (si attraversa) (stato: rapide_sala) | voluto: tenda di plastica raccolta davanti alla sua doccia, senza collisione, fuori dalla strada (la corsia è a y 11,2-13,5); segue il rollio ma non si scosta quando la si tocca |
+| ambienti-1 | ingombro | `Interni/Ambienti/Spogliatoi/tenda_doccia_2` | -5.00, 0.00, 27.50 | nello spazio di chi cammina, all'altezza della testa: a meno di 10 cm dall'asse del giocatore (20 cm sopra 1,2 m), fra 0.35 e 2.00 m sopra il pavimento (3 celle da 25 cm) (pavimento a y -0.00), senza collisione (si attraversa) (stato: rapide_sala) | voluto: come la tenda 1 |
 | ambienti-1 | ingombro | `Interni/Ambienti/Spogliatoi/tenda_doccia_3` | -4.00, 0.00, 27.50 | nello spazio di chi cammina, all'altezza della testa: a meno di 10 cm dall'asse del giocatore (20 cm sopra 1,2 m), fra 0.35 e 2.00 m sopra il pavimento (3 celle da 25 cm) (pavimento a y -0.00), senza collisione (si attraversa) (stato: rapide_sala) | voluto: come la tenda 1 |
 | ambienti-1 | ingombro | `Interni/Ambienti/Spogliatoi/tenda_doccia_4` | -3.25, 0.00, 27.50 | nello spazio di chi cammina, all'altezza della testa: a meno di 10 cm dall'asse del giocatore (20 cm sopra 1,2 m), fra 0.35 e 2.00 m sopra il pavimento (2 celle da 25 cm) (pavimento a y -0.00), senza collisione (si attraversa) (stato: rapide_sala) | voluto: come la tenda 1 |
-| ambienti-1 | ingombro | `Interni/Ambienti/Spogliatoi/tenda_doccia_5` | -2.00, 0.00, 27.50 | nello spazio di chi cammina, all'altezza della testa: a meno di 10 cm dall'asse del giocatore (20 cm sopra 1,2 m), fra 0.35 e 2.00 m sopra il pavimento (4 celle da 25 cm) (pavimento a y -0.00), senza collisione (si attraversa) (stato: rapide_sala) | voluto: come la tenda 1 |
+| ambienti-1 | ingombro | `Interni/Ambienti/Spogliatoi/tenda_doccia_5` | -2.00, 0.00, 27.25 | nello spazio di chi cammina, all'altezza della testa: a meno di 10 cm dall'asse del giocatore (20 cm sopra 1,2 m), fra 0.35 e 2.00 m sopra il pavimento (2 celle da 25 cm) (pavimento a y -0.00), senza collisione (si attraversa) (stato: rapide_sala) | voluto: come la tenda 1 |
 | ambienti-1 | ingombro | `Interni/Ambienti/Spogliatoi/tornello_rotore` | -0.25, 0.00, 25.25 | nello spazio di chi cammina, all'altezza della testa: a meno di 10 cm dall'asse del giocatore (20 cm sopra 1,2 m), fra 0.35 e 2.00 m sopra il pavimento (4 celle da 25 cm) (pavimento a y -0.00), senza collisione (si attraversa) (stato: rapide_sala) | voluto: si passa dal tornello: il rotore gira quando lo spingi, come una porta |
 | ambienti-1 | ingombro | `Interni/Ambienti/Spogliatoi/tornello_telaio` | -0.75, 0.00, 25.25 | nello spazio di chi cammina, all'altezza della testa: a meno di 10 cm dall'asse del giocatore (20 cm sopra 1,2 m), fra 0.35 e 2.00 m sopra il pavimento (12 celle da 25 cm) (pavimento a y -0.00), senza collisione (si attraversa) (stato: rapide_sala) | voluto: si passa dal tornello: il rotore gira quando lo spingi, come una porta |
 
@@ -32,6 +22,9 @@ Nuovi: 3. Già noti (in `godot/tests/posizionamento_eccezioni.json`): 30. Eccezi
 
 | Squadra | Problema | Nodo | Posizione | Dettaglio | Stato |
 |---|---|---|---|---|---|
+| da assegnare | compenetra | `60_rapide_innesto/Rapide/Giro/GommoneGiallo/Cintura0` | 15.05, -1.45, 43.55 | il 33% dei suoi vertici è dentro 60_rapide_innesto/Rapide/Giro/GommoneGiallo/@Node3D@6059/@MeshInstance3D@6063 (stato: rapide_sala) | voluto: i due capi della cintura sono cuciti nel tubolare del sedile: entrano 3-4 cm nella gomma, il resto (che si vede) passa sopra |
+| da assegnare | compenetra | `60_rapide_innesto/Rapide/Giro/GommoneGiallo/Cintura1` | 14.95, -1.45, 42.23 | il 25% dei suoi vertici è dentro 60_rapide_innesto/Rapide/Giro/GommoneGiallo/@Node3D@6059/@MeshInstance3D@6067 (stato: rapide_sala) | voluto: i due capi della cintura sono cuciti nel tubolare del sedile: entrano 3-4 cm nella gomma, il resto (che si vede) passa sopra |
+| da assegnare | compenetra | `60_rapide_innesto/Rapide/Giro/GommoneGiallo/Cintura2` | 14.85, -1.38, 43.21 | il 50% dei suoi vertici è dentro 60_rapide_innesto/Rapide/Giro/GommoneGiallo/@Node3D@6059/@MeshInstance3D@6065 (stato: rapide_sala) | voluto: i due capi della cintura sono cuciti nel tubolare del sedile: entrano 3-4 cm nella gomma, il resto (che si vede) passa sopra |
 | da assegnare | compenetra | `Giro/GommoneGiallo/Cintura0` | 5.51, 3.97, -9.41 | il 50% dei suoi vertici è dentro Giro/GommoneGiallo/@Node3D@2055/@MeshInstance3D@2061 (stato: rapide_dopo) | voluto: i due capi della cintura sono cuciti nel tubolare del sedile: entrano 3-4 cm nella gomma, il resto (che si vede) passa sopra |
 | da assegnare | compenetra | `Giro/GommoneGiallo/Cintura1` | 5.55, 3.97, -10.73 | il 25% dei suoi vertici è dentro Giro/GommoneGiallo/@Node3D@2055/@MeshInstance3D@2063 (stato: rapide_dopo) | voluto: i due capi della cintura sono cuciti nel tubolare del sedile: entrano 3-4 cm nella gomma, il resto (che si vede) passa sopra |
 | da assegnare | compenetra | `Giro/GommoneGiallo/Cintura2` | 5.45, 4.05, -9.75 | il 50% dei suoi vertici è dentro Giro/GommoneGiallo/@Node3D@2055/@MeshInstance3D@2061 (stato: rapide_dopo) | voluto: i due capi della cintura sono cuciti nel tubolare del sedile: entrano 3-4 cm nella gomma, il resto (che si vede) passa sopra |
@@ -169,7 +162,7 @@ Le parti nascoste nel giro iniziale (compaiono più avanti, o sono le versioni s
 | rapide | `Lei_laguna_a/LeiNellAcqua` | 11 | **mai controllata** |
 | rapide | `Lei_laguna_a/LuceSottacqua/AloneDiLei` | 1 | **mai controllata** |
 | sala_principale | `60_rapide_innesto/Rapide/Agnellino/BambinoAgnello` | 3 | no: creatura, si muove (la guarda il collaudo) |
-| sala_principale | `60_rapide_innesto/Rapide/LeiRapide/@Node3D@6023` | 11 | **mai controllata** |
+| sala_principale | `60_rapide_innesto/Rapide/LeiRapide/@Node3D@6016` | 11 | **mai controllata** |
 | sala_principale | `60_rapide_innesto/RigaDOro` | 1 | no: variante nello stesso posto di una parte controllata |
 
 ### MultiMesh non controllati

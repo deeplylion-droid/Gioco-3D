@@ -1,41 +1,5 @@
 [
 	{
-		"dettaglio": "il 33% dei suoi vertici è dentro 60_rapide_innesto/Rapide/Giro/GommoneGiallo/@Node3D@6066/@MeshInstance3D@6070 (stato: rapide_sala)",
-		"nodo": "60_rapide_innesto/Rapide/Giro/GommoneGiallo/Cintura0",
-		"pos": [
-			15.05,
-			-1.45,
-			43.55
-		],
-		"problema": "compenetra",
-		"squadra": "da assegnare",
-		"zona": "rapide"
-	},
-	{
-		"dettaglio": "il 50% dei suoi vertici è dentro 60_rapide_innesto/Rapide/Giro/GommoneGiallo/@Node3D@6066/@MeshInstance3D@6072 (stato: rapide_sala)",
-		"nodo": "60_rapide_innesto/Rapide/Giro/GommoneGiallo/Cintura2",
-		"pos": [
-			14.85,
-			-1.38,
-			43.21
-		],
-		"problema": "compenetra",
-		"squadra": "da assegnare",
-		"zona": "rapide"
-	},
-	{
-		"dettaglio": "il 25% dei suoi vertici è dentro 60_rapide_innesto/Rapide/Giro/GommoneGiallo/@Node3D@6066/@MeshInstance3D@6074 (stato: rapide_sala)",
-		"nodo": "60_rapide_innesto/Rapide/Giro/GommoneGiallo/Cintura1",
-		"pos": [
-			14.95,
-			-1.45,
-			42.23
-		],
-		"problema": "compenetra",
-		"squadra": "da assegnare",
-		"zona": "rapide"
-	},
-	{
 		"dettaglio": "il 50% dei suoi vertici è dentro Giro/GommoneGiallo/@Node3D@2055/@MeshInstance3D@2061 (stato: rapide_dopo)",
 		"motivo": "i due capi della cintura sono cuciti nel tubolare del sedile: entrano 3-4 cm nella gomma, il resto (che si vede) passa sopra",
 		"nodo": "Giro/GommoneGiallo/Cintura0",
@@ -106,11 +70,25 @@
 		"zona": "interni"
 	},
 	{
-		"dettaglio": "nello spazio di chi cammina, all'altezza della testa: a meno di 10 cm dall'asse del giocatore (20 cm sopra 1,2 m), fra 0.35 e 2.00 m sopra il pavimento (1 celle da 25 cm) (pavimento a y -0.00), senza collisione (si attraversa) (stato: rapide_sala)",
+		"dettaglio": "nello spazio di chi cammina, all'altezza della testa: a meno di 10 cm dall'asse del giocatore (20 cm sopra 1,2 m), fra 0.35 e 2.00 m sopra il pavimento (3 celle da 25 cm) (pavimento a y -0.00), senza collisione (si attraversa) (stato: rapide_sala)",
 		"motivo": "come la tenda 1",
 		"nodo": "Interni/Ambienti/Spogliatoi/tenda_doccia_2",
 		"pos": [
 			-5.0,
+			0.0,
+			27.5
+		],
+		"problema": "ingombro",
+		"squadra": "ambienti-1",
+		"stato": "voluto",
+		"zona": "interni"
+	},
+	{
+		"dettaglio": "nello spazio di chi cammina, all'altezza della testa: a meno di 10 cm dall'asse del giocatore (20 cm sopra 1,2 m), fra 0.35 e 2.00 m sopra il pavimento (2 celle da 25 cm) (pavimento a y -0.00), senza collisione (si attraversa) (stato: rapide_sala)",
+		"motivo": "tenda di plastica raccolta davanti alla sua doccia, senza collisione, fuori dalla strada (la corsia è a y 11,2-13,5); segue il rollio ma non si scosta quando la si tocca",
+		"nodo": "Interni/Ambienti/Spogliatoi/tenda_doccia_1",
+		"pos": [
+			-6.0,
 			0.0,
 			27.25
 		],
@@ -120,27 +98,13 @@
 		"zona": "interni"
 	},
 	{
-		"dettaglio": "nello spazio di chi cammina, all'altezza della testa: a meno di 10 cm dall'asse del giocatore (20 cm sopra 1,2 m), fra 0.35 e 2.00 m sopra il pavimento (4 celle da 25 cm) (pavimento a y -0.00), senza collisione (si attraversa) (stato: rapide_sala)",
-		"motivo": "tenda di plastica raccolta davanti alla sua doccia, senza collisione, fuori dalla strada (la corsia è a y 11,2-13,5); segue il rollio ma non si scosta quando la si tocca",
-		"nodo": "Interni/Ambienti/Spogliatoi/tenda_doccia_1",
-		"pos": [
-			-6.0,
-			0.0,
-			27.5
-		],
-		"problema": "ingombro",
-		"squadra": "ambienti-1",
-		"stato": "voluto",
-		"zona": "interni"
-	},
-	{
-		"dettaglio": "nello spazio di chi cammina, all'altezza della testa: a meno di 10 cm dall'asse del giocatore (20 cm sopra 1,2 m), fra 0.35 e 2.00 m sopra il pavimento (4 celle da 25 cm) (pavimento a y -0.00), senza collisione (si attraversa) (stato: rapide_sala)",
+		"dettaglio": "nello spazio di chi cammina, all'altezza della testa: a meno di 10 cm dall'asse del giocatore (20 cm sopra 1,2 m), fra 0.35 e 2.00 m sopra il pavimento (2 celle da 25 cm) (pavimento a y -0.00), senza collisione (si attraversa) (stato: rapide_sala)",
 		"motivo": "come la tenda 1",
 		"nodo": "Interni/Ambienti/Spogliatoi/tenda_doccia_5",
 		"pos": [
 			-2.0,
 			0.0,
-			27.5
+			27.25
 		],
 		"problema": "ingombro",
 		"squadra": "ambienti-1",
@@ -454,5 +418,47 @@
 		"squadra": "ambienti-2",
 		"stato": "voluto",
 		"zona": "tecnici"
+	},
+	{
+		"dettaglio": "il 33% dei suoi vertici è dentro 60_rapide_innesto/Rapide/Giro/GommoneGiallo/@Node3D@6059/@MeshInstance3D@6063 (stato: rapide_sala)",
+		"motivo": "i due capi della cintura sono cuciti nel tubolare del sedile: entrano 3-4 cm nella gomma, il resto (che si vede) passa sopra",
+		"nodo": "60_rapide_innesto/Rapide/Giro/GommoneGiallo/Cintura0",
+		"pos": [
+			15.05,
+			-1.45,
+			43.55
+		],
+		"problema": "compenetra",
+		"squadra": "da assegnare",
+		"stato": "voluto",
+		"zona": "rapide"
+	},
+	{
+		"dettaglio": "il 50% dei suoi vertici è dentro 60_rapide_innesto/Rapide/Giro/GommoneGiallo/@Node3D@6059/@MeshInstance3D@6065 (stato: rapide_sala)",
+		"motivo": "i due capi della cintura sono cuciti nel tubolare del sedile: entrano 3-4 cm nella gomma, il resto (che si vede) passa sopra",
+		"nodo": "60_rapide_innesto/Rapide/Giro/GommoneGiallo/Cintura2",
+		"pos": [
+			14.85,
+			-1.38,
+			43.21
+		],
+		"problema": "compenetra",
+		"squadra": "da assegnare",
+		"stato": "voluto",
+		"zona": "rapide"
+	},
+	{
+		"dettaglio": "il 25% dei suoi vertici è dentro 60_rapide_innesto/Rapide/Giro/GommoneGiallo/@Node3D@6059/@MeshInstance3D@6067 (stato: rapide_sala)",
+		"motivo": "i due capi della cintura sono cuciti nel tubolare del sedile: entrano 3-4 cm nella gomma, il resto (che si vede) passa sopra",
+		"nodo": "60_rapide_innesto/Rapide/Giro/GommoneGiallo/Cintura1",
+		"pos": [
+			14.95,
+			-1.45,
+			42.23
+		],
+		"problema": "compenetra",
+		"squadra": "da assegnare",
+		"stato": "voluto",
+		"zona": "rapide"
 	}
 ]

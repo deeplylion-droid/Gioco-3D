@@ -47,4 +47,26 @@ tremito, e i lampi diventano un chiarore lento a meno di metà forza.
 - test: `controllo_posizionamento.gd` (tre stati nuovi), `test_conti.gd`, `genera_partenze_prova.gd`, `test_strada.gd` (passa dalle rapide),
   `test_tappa7`, `test_tappe56`, `test_risalita_tardi`, `test_risalita_ripartenza_thread`, `percorri_risalita` (`senza_rapide`).
 
-@@STATO@@
+## Stato (25 dicembre)
+
+- **Montata nella sala.** Provato senza schermo col giocatore vero: a piedi dalla sala pompe a L1, dentro fino alla pedana, e dalla terrazza per T e
+  C2 fino al fiume (`test_strada` 42 su 42; in mezzo un teletrasporto, la strada interna la provano gli altri test); le sette ripartenze montate;
+  caricamento, attesa e liberazione. Il fotogramma più lungo mentre si costruisce: 77-118 ms senza schermo (era 769).
+- Test della zona: strada, scene, giro, ripartenze, ingresso, innesto, stupore.
+- Posizionamento in quattro stati (inizio, notte, dopo il giro, montata nella sala): nessun oggetto sospeso, niente di coperto. Casi voluti, con
+  la misura, in `tests/eccezioni_080/rapide.json` (le cinture cucite nei sedili; una cella sull'orlo della terrazza).
+- Conti: 1,32 M triangoli, 263 disegni, 42,5 MB di texture, 14 shader; tetti in `bilanci/rapide.json`. Pacchetto: circa 21 MB in più
+  (12 la roccia, 4 le sue collisioni, 2,8 i due fogli, 2 i fenicotteri).
+- Rosa (tinta 300-350) nel tramonto: 0,01% nella cartolina e nella gola. L'agnellino è fluorescente rosa, com'è il suo modello: 0,2%.
+- Scatti: `docs/visione/scatti/rapide/foglio_stupore.jpg`.
+
+## Non fatto o non verificato
+
+- Mai girata su una scheda vera, né vista in movimento: solo scatti fermi col renderer software e test senza schermo. Tutta la zona a piedi, montata nella sala
+  e senza teletrasporti, non l'ha fatta nessuno.
+- Suoni mai ascoltati, nemmeno il nastro degli uccelli (fatto da `assets_src/rapide/uccelli.py`, guardato solo nello spettro).
+- Lei usa ancora la mente semplice della zona (`RapideGioco._mente`), non gli specchi di `Lei` (jilly-mente).
+- La testa aperta nell'ombra dell'agnellino non si distingue: si vede un'ombra lunga, sua, che arriva verso chi guarda.
+- L'orma: la mano è in posa col comando delle braccia, non con la clip `ripassa_orma`; da due metri e mezzo il dito si legge poco.
+- «Riduci movimento» nel giro e la seconda preda «Ce l'hai» mancano.
+- Manca il collaudo di una squadra che non ha costruito la zona.
