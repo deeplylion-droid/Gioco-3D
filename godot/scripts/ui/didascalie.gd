@@ -27,6 +27,7 @@ const SUONI := {
 	&"lei_conta": ["qualcuno conta", true], &"lei_conta_a": ["qualcuno conta", true], &"lei_conta_l": ["ha finito di contare", true], &"lei_conta_l_giusta": ["ha finito di contare", true], &"lei_conta_ultima": ["ha finito di contare", true],
 	&"ninna_nanna_lontana": ["ninna nanna, lontano", true], &"bimbo_fiato_corto": ["il fiato corto di un bambino", true], &"lei_contenta": ["un verso contento", true], &"lei_delusa": ["un verso deluso", true],
 	&"lei_mm": ["un mugolio", true], &"lei_risata_due": ["una risatina bassa", true], &"lei_imita_pompa": ["una pompa, quasi", true],
+	&"lei_pollice_vetro": ["un dito sul vetro bagnato", true], &"ricordo_risata": ["un bambino ride, alle tue spalle", false], &"ricordo_festa_loop": ["una festa, sotto l'acqua", false],
 	&"lei_finisce_la_sigla": ["qualcuno finisce la sigla", true], &"lei_settima_giusta": ["una nota sola", true],
 	&"lei_settima_sbagliata": ["una nota sola", true], &"lei_dita_vetro": ["dita sul vetro", true],
 	&"lei_tasta_metallo": ["dita sul metallo", true], &"lei_unghie": ["unghie", true], &"lei_mano": ["una mano che si appoggia", true],

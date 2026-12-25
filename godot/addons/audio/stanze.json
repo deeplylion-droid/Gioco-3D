@@ -26,7 +26,7 @@
   {"nome": "torre",       "nodi": ["Torre"], "coda": 0.95, "damping": 0.5, "bagnato": 0.27, "cielo": 0.9, "pioggia": -5, "acqua": true},
   {"nome": "tubi",        "nodi": ["Condott", "Inseguimento", "Tubo"], "coda": 0.30, "damping": 0.5, "bagnato": 0.30, "cielo": 0.0, "nave": 2, "passo": "metallo"},
   {"nome": "stazione",    "nodi": ["Stazione"], "coda": 0.35, "damping": 0.05, "bagnato": 0.008, "cielo": 0.0, "nave": -30},
-  {"nome": "tunnel",      "nodi": ["Sottomarino", "Tunnel"], "coda": 0.82, "damping": 0.3, "bagnato": 0.22, "cielo": 0.0, "nave": 2, "passo": "metallo"}
+  {"nome": "tunnel",      "nodi": ["Sottomarino", "Tunnel"], "coda": 0.82, "damping": 0.3, "bagnato": 0.22, "cielo": 0.0, "nave": 2}
  ],
  "muri": {
   "libero": {"taglio": 6000, "att": -20, "filtro": 0,   "db": 0},

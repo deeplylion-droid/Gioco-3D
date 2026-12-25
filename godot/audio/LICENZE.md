@@ -163,6 +163,8 @@ I file originali usati sono copiati in `assets_src/audio/sorgenti/kenney/` con l
 | `bambini/punti_saltano_01.ogg` | 0.5 s | sintesi (originale) |  |
 | `bambini/punti_saltano_02.ogg` | 0.5 s | sintesi (originale) |  |
 | `bambini/punti_saltano_03.ogg` | 0.5 s | sintesi (originale) |  |
+| `bambini/ricordo_festa_loop.ogg` | 10.0 s | sintesi (originale) | piscina, «l'acqua ricorda»: la festa da sotto il pelo (10 s) |
+| `bambini/ricordo_risata.ogg` | 1.7 s | sintesi (originale) | piscina, «l'acqua ricorda»: una risata alle spalle, fuori dall'acqua |
 | `bambini/risatina_01.ogg` | 2.3 s | sintesi (originale) | la risatina dell'agnellino dietro le zampe |
 | `bambini/risatina_02.ogg` | 2.2 s | sintesi (originale) | la risatina dell'agnellino dietro le zampe |
 | `bambini/risatina_03.ogg` | 2.3 s | sintesi (originale) | la risatina dell'agnellino dietro le zampe |
@@ -229,6 +231,8 @@ I file originali usati sono copiati in `assets_src/audio/sorgenti/kenney/` con l
 | `effetti/gonfiabile_colpito.ogg` | 0.3 s | sintesi (originale) |  |
 | `effetti/gonfiabile_libero.ogg` | 2.2 s | sintesi (originale) |  |
 | `effetti/gonfiabile_riempie.ogg` | 3.2 s | sintesi (originale) |  |
+| `effetti/grata_scossa_01.ogg` | 0.8 s | sintesi (originale) | stazione: lei scuote la grata |
+| `effetti/grata_scossa_02.ogg` | 0.8 s | sintesi (originale) | stazione: lei scuote la grata |
 | `effetti/grucce_01.ogg` | 0.7 s | sintesi (originale) |  |
 | `effetti/grucce_02.ogg` | 0.8 s | sintesi (originale) |  |
 | `effetti/grucce_03.ogg` | 0.6 s | sintesi (originale) |  |
@@ -257,6 +261,7 @@ I file originali usati sono copiati in `assets_src/audio/sorgenti/kenney/` con l
 | `effetti/lampadine_banco_01.ogg` | 0.1 s | sintesi (originale) |  |
 | `effetti/lampadine_banco_02.ogg` | 0.1 s | sintesi (originale) |  |
 | `effetti/lampadine_banco_03.ogg` | 0.1 s | sintesi (originale) |  |
+| `effetti/lanterna_muore.ogg` | 1.3 s | sintesi (originale) | stazione: la lanterna si spegne |
 | `effetti/lucchetto_scatto.ogg` | 0.3 s | sintesi + Kenney RPG Audio (CC0) |  |
 | `effetti/lumino_clic_01.ogg` | 0.1 s | sintesi (originale) |  |
 | `effetti/lumino_clic_02.ogg` | 0.1 s | sintesi (originale) |  |
@@ -851,6 +856,7 @@ I file originali usati sono copiati in `assets_src/audio/sorgenti/kenney/` con l
 | `lei/lei_palpebra_02.ogg` | 0.0 s | sintesi (originale) |  |
 | `lei/lei_pelle_strappa_01.ogg` | 1.3 s | sintesi (originale) |  |
 | `lei/lei_pelle_strappa_02.ogg` | 1.3 s | sintesi (originale) |  |
+| `lei/lei_pollice_vetro.ogg` | 1.1 s | sintesi (originale) | stazione: il pollice che ti cancella dal vetro (1,1 s) |
 | `lei/lei_portello_sei.ogg` | 4.2 s | sintesi (originale) |  |
 | `lei/lei_risata_due_01.ogg` | 1.0 s | sintesi (originale) |  |
 | `lei/lei_risata_due_02.ogg` | 1.0 s | sintesi (originale) |  |
@@ -1045,6 +1051,4 @@ I file originali usati sono copiati in `assets_src/audio/sorgenti/kenney/` con l
 | `tunnel/nastri_vetro_03.ogg` | 1.7 s | sintesi (originale) |  |
 | `tunnel/nastri_vetro_04.ogg` | 1.7 s | sintesi (originale) |  |
 
-Totale: 991 file, 17.9 MB (OGG Vorbis, 44,1 kHz; mono i suoni posizionati, stereo i fondi, la musica e i tuoni).
-Totale: 1011 file, 18.9 MB (OGG Vorbis, 44,1 kHz; mono i suoni posizionati, stereo i fondi, la musica e i tuoni).
-Totale: 990 file, 17.8 MB (OGG Vorbis, 44,1 kHz; mono i suoni posizionati, stereo i fondi, la musica e i tuoni).
+Totale: 1017 file, 19.0 MB (OGG Vorbis, 44,1 kHz; mono i suoni posizionati, stereo i fondi, la musica e i tuoni).

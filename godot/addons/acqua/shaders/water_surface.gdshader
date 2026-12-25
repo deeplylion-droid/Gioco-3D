@@ -67,6 +67,9 @@ uniform sampler2D foam_tex : filter_linear_mipmap, repeat_enable;
 uniform vec3 foam_color : source_color = vec3(0.82, 0.85, 0.84);
 /** Larghezza della schiuma dove l'acqua tocca pareti e oggetti (m). */
 uniform float foam_shore_width = 0.22;
+/** Quant'è alta l'acqua nel punto più fondo (m, la scrive WaterBody): dove è bassa anche la riva è stretta,
+ * altrimenti il fondo piatto di una vaschetta è tutto riva e la schiuma la copre di bianco. */
+uniform float alta = 100.0;
 uniform float foam_shore_amount : hint_range(0.0, 2.0) = 0.6;
 /** Schiuma generata da schizzi e getti (dalla simulazione). */
 uniform float foam_ripple_amount : hint_range(0.0, 4.0) = 1.0;
@@ -574,7 +577,7 @@ void fragment() {
 
 		// --- schiuma e sporco ---
 		float noise_lo = texture(water_noise_tex, wp.xz * 0.11 + vec2(tt * 0.02)).r;
-		float shore = 1.0 - smoothstep(0.0, foam_shore_width * (0.5 + noise_lo), path0);
+		float shore = 1.0 - smoothstep(0.0, max(min(foam_shore_width, alta * 0.5), 0.001) * (0.5 + noise_lo), path0);
 		// a chiazze lungo la riva, non un anello uniforme
 		float patchy = smoothstep(0.35, 0.7, texture(water_noise_tex, wp.xz * 0.19 + vec2(0.71, 0.23) - vec2(tt * 0.03, 0.0)).r);
 		float foam = smoothstep(0.3, 0.8, shore * (0.25 + 0.75 * patchy) * (0.3 + fpat * 1.1)) * foam_shore_amount;

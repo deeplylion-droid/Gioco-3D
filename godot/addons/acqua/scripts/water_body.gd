@@ -457,6 +457,8 @@ func _apply_level() -> void:
 	if _surface:
 		_surface.position = Vector3(0.0, level - global_position.y if is_inside_tree() else level, 0.0)
 		_surface.visible = level > bottom + 0.005
+	if material:
+		material.set_shader_parameter(&"alta", maxf(level - bottom, 0.0))
 	_mark_dirty()
 
 
@@ -464,6 +466,7 @@ func _apply_style() -> void:
 	if material == null:
 		return
 	var st := style if style else WaterStyle.new()
+	material.set_shader_parameter(&"alta", maxf(level - bottom, 0.0))
 	material.set_shader_parameter("absorption", st.absorption)
 	material.set_shader_parameter("turbidity", st.turbidity)
 	material.set_shader_parameter("scatter_color", st.scatter_color)
