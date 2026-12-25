@@ -1,5 +1,5 @@
 extends "res://tests/squadre/tunnel/giro_mare.gd"
-## L'àncora che dondola, dagli occhi di chi la guarda. modo=fermo: da s 489, uno scatto ogni 0,5 s per due periodi.
+## L'àncora che dondola, dagli occhi di chi la guarda. modo=fermo: da s 499 (posto=), uno scatto ogni 0,5 s per due periodi.
 ## modo=corsa: correndo da s 478 a dopo il colpo, guardandola, uno scatto ogni 0,25 s.
 
 
@@ -30,7 +30,7 @@ func _run() -> void:
 	var s := 440.0
 	var t := 0.0
 	var dt := 1.0 / 60.0
-	var da := 478.0 if corre else 489.0
+	var da := 478.0 if corre else float(o.get("posto", "499"))
 	while s < da:
 		s = minf(s + 5.8 * dt, da)
 		_passo(e, s, 5.8, dt)
