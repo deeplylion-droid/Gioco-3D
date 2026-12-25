@@ -163,6 +163,8 @@ I file originali usati sono copiati in `assets_src/audio/sorgenti/kenney/` con l
 | `bambini/punti_saltano_01.ogg` | 0.5 s | sintesi (originale) |  |
 | `bambini/punti_saltano_02.ogg` | 0.5 s | sintesi (originale) |  |
 | `bambini/punti_saltano_03.ogg` | 0.5 s | sintesi (originale) |  |
+| `bambini/ricordo_festa_loop.ogg` | 10.0 s | sintesi (originale) | piscina, «l'acqua ricorda»: la festa da sotto il pelo (10 s) |
+| `bambini/ricordo_risata.ogg` | 1.7 s | sintesi (originale) | piscina, «l'acqua ricorda»: una risata alle spalle, fuori dall'acqua |
 | `bambini/risatina_01.ogg` | 2.3 s | sintesi (originale) | la risatina dell'agnellino dietro le zampe |
 | `bambini/risatina_02.ogg` | 2.2 s | sintesi (originale) | la risatina dell'agnellino dietro le zampe |
 | `bambini/risatina_03.ogg` | 2.3 s | sintesi (originale) | la risatina dell'agnellino dietro le zampe |
@@ -1027,4 +1029,4 @@ I file originali usati sono copiati in `assets_src/audio/sorgenti/kenney/` con l
 | `tunnel/nastri_vetro_03.ogg` | 1.7 s | sintesi (originale) |  |
 | `tunnel/nastri_vetro_04.ogg` | 1.7 s | sintesi (originale) |  |
 
-Totale: 1015 file, 18.9 MB (OGG Vorbis, 44,1 kHz; mono i suoni posizionati, stereo i fondi, la musica e i tuoni).
+Totale: 1017 file, 19.0 MB (OGG Vorbis, 44,1 kHz; mono i suoni posizionati, stereo i fondi, la musica e i tuoni).

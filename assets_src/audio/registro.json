@@ -1439,6 +1439,26 @@
   "lufs": -32.1,
   "lufs_max": -28.0
  },
+ "bambini/ricordo_festa_loop": {
+  "file": "res://audio/bambini/ricordo_festa_loop.ogg",
+  "canali": 1,
+  "durata": 10.0,
+  "loop": true,
+  "fonte": "sintesi",
+  "nota": "piscina, «l'acqua ricorda»: la festa da sotto il pelo (10 s)",
+  "lufs": -23.0,
+  "lufs_max": -17.3
+ },
+ "bambini/ricordo_risata": {
+  "file": "res://audio/bambini/ricordo_risata.ogg",
+  "canali": 1,
+  "durata": 1.7,
+  "loop": false,
+  "fonte": "sintesi",
+  "nota": "piscina, «l'acqua ricorda»: una risata alle spalle, fuori dall'acqua",
+  "lufs": -29.2,
+  "lufs_max": -24.0
+ },
  "bambini/risatina_01": {
   "file": "res://audio/bambini/risatina_01.ogg",
   "canali": 1,

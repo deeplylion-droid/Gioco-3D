@@ -436,6 +436,67 @@ def stazione():
         salva('effetti', f'grata_scossa_{k + 1:02d}', fade(M(.75, pezzi), .001, .12), loudness=-17, corto=True, picco=-1.5, qualita=5, nota='stazione: lei scuote la grata')
 
 
+def ricordo():
+    """«L'acqua ricorda» (piscina, una volta sola): la festa di allora sentita da sotto il pelo, e una risata che non c'è più sotto."""
+    from genera_lei import gola, tratto
+    from genera_musica import basso, cassa, maracas, organo
+    r = np.random.default_rng(1400)
+    B = 60 / 96
+    L = 16 * B                                      # quattro battute: dieci secondi
+    n = n_of(L + 1.5)
+    musica, gente = np.zeros(n), np.zeros(n)
+    # l'organetto gira attorno al quinto grado e non torna mai a casa: niente do in fondo
+    for t, d, m in ((0, 1, 67), (1, .5, 71), (1.5, .5, 74), (2, 1.5, 76), (4, 1, 74), (5, .5, 71), (5.5, .5, 69), (6, 1.5, 71),
+                    (8, 1, 69), (9, .5, 71), (9.5, .5, 74), (10, 1.5, 77), (12, 1, 76), (13, .5, 74), (13.5, .5, 71), (14, 1.6, 74)):
+        mix_into(musica, organo(r, R.hz(m), d * B * .92, .5), n_of(t * B))
+    for b in range(16):
+        mix_into(musica, basso(r, R.hz((43, 50)[b % 2] + (0, 0, 2, 0)[b // 4]), B * .8, .9), n_of(b * B))
+        if b % 2 == 0:
+            mix_into(musica, cassa(r, .8), n_of(b * B))
+        mix_into(musica, maracas(r, .3), n_of((b + .5) * B))
+
+    def grido(f0, forma, d, h):
+        """Un bambino che chiama da lontano: vocali e basta, nessuna parola."""
+        k = n_of(d)
+        g = gola(r, d, env_points([(0, f0 * .9), (d * .3, f0 * 1.12), (d, f0 * forma)], k), jitter=.015, shimmer=.06, sotto=0, aspira=.12)[:k]
+        v = tratto(r, g, [(820 * h, 4, 1), (1500 * h, 5, .7), (3400, 6, .2)], moto=.08, velocita=4)[:k]
+        return f32(v / (np.abs(v).max() + 1e-9) * np.sin(np.pi * np.linspace(0, 1, k) ** .6))
+    for t in np.sort(r.uniform(0, L, 30)):
+        mix_into(gente, grido(r.uniform(330, 560), r.uniform(.7, 1.15), r.uniform(.14, .55), r.uniform(.8, 1.25)), n_of(t), r.uniform(.12, .5))
+    for t in (.9, 4.2, 6.9):                        # (tre che ridono insieme)
+        for _ in range(3):
+            q, f0 = r.uniform(.12, .16), r.uniform(380, 520)
+            for i in range(r.integers(4, 7)):
+                mix_into(gente, grido(f0 * (1.15 - .05 * i), .85, .1, 1), n_of(t + i * q + r.uniform(0, .03)), .35)
+    tuffi = np.zeros(n)
+    for t, g in ((2.6, 1), (5.6, .7), (8.3, .9)):   # da sotto un tuffo è un tonfo e poi le bolle che salgono
+        mix_into(tuffi, colpo(r, [58, 92, 147], [.22, .15, .1], rumore=.3), n_of(t), g)
+        mix_into(tuffi, bolle(r, 1.1, 40, 240, 900), n_of(t + .05), g * .5)
+    un = lambda x: x / (np.sqrt((x ** 2).mean()) + 1e-9)
+    # l'acqua si mangia gli acuti, e di più quando il pelo si muove
+    sopra = un(musica) * .8 + un(gente)
+    moto = smooth_noise(n, 1.3, r)
+    sotto = tv_biquad(tv_biquad(f32(sopra), 'lowpass', 620 * 2 ** (.45 * moto), 1.0), 'lowpass', 900 * 2 ** (.3 * moto), .7)
+    x = un(sotto) + un(lp(sopra, 1900, 1)) * .10 + un(tuffi) * .55
+    giro = f32(x[:n_of(L)].copy())
+    giro[:n - n_of(L)] += x[n_of(L):]               # (le code rientrano dall'inizio: la musica resta a tempo)
+    salva('bambini', 'ricordo_festa_loop', giro, loudness=-23, picco=-4, qualita=5, nota='piscina, «l\'acqua ricorda»: la festa da sotto il pelo (10 s)')
+    # la risata: una sola gola, asciutta, senza acqua né stanza
+    r = np.random.default_rng(1410)
+    y, t = np.zeros(n_of(1.7)), .02
+    for i in range(5):
+        d = .10 if i < 4 else .19
+        k = n_of(d + .05)
+        f = 415 * (1.04, 1.17, 1.10, 1.0, .88)[i]
+        g = gola(r, d + .05, env_points([(0, f * 1.1), (d * .35, f), (d + .05, f * .84)], k), jitter=.025, shimmer=.1, sotto=0, aspira=.35)[:k]
+        v = tratto(r, g, [(700, 4, 1), (1650, 5, .6), (3500, 6, .25)], moto=.05, velocita=3)[:k]
+        mix_into(y, bp(white(n_of(.05), r), 1100, 5200, 1) * env_ad(n_of(.05), .012, .04), n_of(t), .16)
+        mix_into(y, f32(v / np.abs(v).max() * env_points([(0, 0), (.014, 1), (d * .5, .75), (d + .05, 0)], k)), n_of(t + .02), (.75, 1, .9, .7, .55)[i])
+        t += .152 + .012 * i
+    mix_into(y, R.fiato(r, True, .4, 0), n_of(t + .1), .12)
+    salva('bambini', 'ricordo_risata', y, loudness=-24, corto=True, picco=-4, qualita=6, nota='piscina, «l\'acqua ricorda»: una risata alle spalle, fuori dall\'acqua')
+
+
 def conta_giusta():
     """Nel deposito, dopo lo show: l'ultima nota della conta è quella che le hai insegnato tu, intera."""
     r = np.random.default_rng(778)
@@ -457,7 +518,7 @@ if __name__ == '__main__':
                 y = fade(trim_silence(f32(y), -58, .03), .001, .03)
             n = nome if quanti == 1 else f'{nome}_{k + 1:02d}'
             salva(cartella, n, y, loudness=l, corto=bool(corto), picco=-1.5, qualita=5)
-    for f in (ninna_che_arriva, show_tre_voci, conta_di_lei, conta_giusta, rapide, stazione, ninna, visita):
+    for f in (ninna_che_arriva, show_tre_voci, conta_di_lei, conta_giusta, rapide, stazione, ricordo, ninna, visita):
         if (not solo or f.__name__ in solo) and f is not visita:
             f()
     p = QUI + '/altezze.json'

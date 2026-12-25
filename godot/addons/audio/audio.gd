@@ -97,6 +97,8 @@ const PER_CARTELLA := {
 }
 ## Taratura dei singoli suoni (sovrascrive quella della cartella). Stessi campi.
 const TARATURA := {
+	# alle spalle, a un passo: il tono non cambia mai, si sente una volta sola in tutto il gioco
+	&"ricordo_risata": [BUS_EFFETTI, 0.0, 2.0, 20.0, 0.0],
 	# «Ti rimette a posto»: a un palmo dall'orecchio, a occhi chiusi. Sul bus dell'interfaccia: la morte abbassa il mondo
 	&"ninna_nanna": [BUS_INTERFACCIA, -14.0, 0.0, 0.0, 0.0],
 	&"ninna_nanna_lontana": [BUS_INTERFACCIA, 0.0, 0.0, 0.0, 0.0],
@@ -213,6 +215,8 @@ const TARATURA := {
 }
 ## Loop sulle sorgenti: [volume dB, unit_size, max_distance].
 const LOOP_3D := {
+	# la festa che la piscina ricorda: dal pelo dell'acqua, si sente in tutta la stanza
+	&"ricordo_festa_loop": [0.0, 6.0, 45.0],
 	&"neon_ronzio_loop": [-5.0, 0.9, 8.0],
 	&"emergenza_ronzio_loop": [-6.0, 0.7, 7.0],
 	&"emergenza_rotante_loop": [-8.0, 1.2, 12.0],

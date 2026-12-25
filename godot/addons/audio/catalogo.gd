@@ -366,6 +366,8 @@ const SUONI := {
 	&"radio_tre_note": ["res://audio/regia/radio_tre_note.ogg"],
 	&"rele": ["res://audio/effetti/rele_01.ogg", "res://audio/effetti/rele_02.ogg", "res://audio/effetti/rele_03.ogg", "res://audio/effetti/rele_04.ogg"],
 	&"rele_clac": ["res://audio/fiume/rele_clac.ogg"],
+	&"ricordo_festa_loop": ["res://audio/bambini/ricordo_festa_loop.ogg"],
+	&"ricordo_risata": ["res://audio/bambini/ricordo_risata.ogg"],
 	&"riemersione": ["res://audio/giocatore/riemersione.ogg"],
 	&"riempie_loop": ["res://audio/effetti/riempie_loop.ogg"],
 	&"risatina": ["res://audio/bambini/risatina_01.ogg", "res://audio/bambini/risatina_02.ogg", "res://audio/bambini/risatina_03.ogg", "res://audio/bambini/risatina_04.ogg", "res://audio/bambini/risatina_05.ogg", "res://audio/bambini/risatina_06.ogg"],
