@@ -1192,3 +1192,9 @@ Alla ripartenza, nell'ordine:
 - Dopo la Release: correggere il corpo con `note/v0.8.0_pubblicate.md` (toglie la promessa dell'acqua nel finale, la mette fra i difetti) e portare lo stesso file in main con [skip ci].
 - Pagina «La 0.8.0, stanza per stanza»: https://claude.ai/artifact/77UBMHLHrJLKmTZrM6Ux2U (slug 317e0b3c-672c-4f58-86ff-5c53cc536b59, raccolta `risposte`).
 - **0.8.1 (lavoro/ottantuno 9596318f)**: filamento, ancora che batte sempre a s 510 (24 giri su 24), denti del getto. Manca meccaniche (blocco di Continua). Collaudo al lavoro sull'ancora (13:30 UTC).
+
+## 25 dicembre 2026, 12:31 UTC
+- **0.8.0 PUBBLICATA** alle 12:29:10 (main dd807d70, Release id 497301898): exe 2018413296 byte, zip windows 1295866182, zip linux 1286309113.
+- Il corpo della Release non si puo' correggere da questa sessione (403, «not permitted for this session type»): resta la frase sull'acqua del finale. Il file docs/release/v0.8.0.md in main (5a3f4f84, [skip ci]) e' corretto. Detto all'utente nel messaggio.
+- Pagina: https://claude.ai/artifact/77UBMHLHrJLKmTZrM6Ux2U
+- **0.8.1** = lavoro/ottantuno 59b0270e: ancora, filamento, ripartenze a pezzi, interruttore senza operatori (la CI 51780976294 su 2777e285 aveva i «veloci» rossi per quello). Aspetto tunnel (scatto a s 504, filamento dalla banchina destra) e meccaniche (14 partenze nello stesso giro).
