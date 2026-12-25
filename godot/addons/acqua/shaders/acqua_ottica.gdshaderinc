@@ -59,11 +59,9 @@ vec2 acqua_anelli(float r, float quota) {
 	return vec2(sin(f) * alti * e + g, cos(f) * k * alti * e - g * 2.0 * r / 0.22);
 }
 
-// La luce che batte su ogni acqua (rgb) e fin dove rimbalza (m); la mappa dell'acqua più vicina (64 x 64 m intorno a chi
-// guarda, 0 = nessuna).
+// La luce che batte su ogni acqua (rgb) e fin dove rimbalza (m); la mappa (water_common) dice qual è l'acqua
+// più vicina.
 global uniform sampler2D water_rimbalzo_tex : filter_nearest, repeat_disable;
-global uniform sampler2D water_mappa_tex : filter_nearest, repeat_disable;
-global uniform vec4 water_mappa_box;
 
 // La luce delle lampade che rimbalza sul pelo e balla sui muri e sui soffitti intorno. Una lettura della mappa dice quale
 // acqua: niente ciclo. Mai sui pavimenti. Quando l'acqua trattiene il fiato le vene si fermano e muoiono.
@@ -72,11 +70,7 @@ vec3 acqua_rimbalzo(vec3 wp, vec3 n) {
 	if (water_quality < 1 || water_mappa_box.w < 0.5 || su < 0.3) {
 		return vec3(0.0);
 	}
-	vec2 muv = (wp.xz + n.xz * 0.3 - water_mappa_box.xy) / water_mappa_box.z;
-	if (any(lessThan(muv, vec2(0.0))) || any(greaterThan(muv, vec2(1.0)))) {
-		return vec3(0.0);
-	}
-	int i = int(textureLod(water_mappa_tex, muv, 0.0).r * 255.0 + 0.5) - 1;
+	int i = water_mappa(wp.xz + n.xz * 0.3, 0);
 	if (i < 0 || i >= water_body_count) {
 		return vec3(0.0);
 	}

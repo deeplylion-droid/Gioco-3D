@@ -13,7 +13,7 @@
 
 ## B. La pausa e il pelo
 - `Pausa` (`scripts/ui/menu/pausa.gd`, il nodo `PauseOverlay` di Game). `Game.riprendi()` fa calare l'acqua e poi riparte;
-  `Game.set_paused(false)` resta immediato. L'occhio è il modello vero (`scenes/ui/pausa/registra_occhio.gd`).
+  `Game.set_paused(false)` resta immediato. L'occhio è il modello vero (`tests/registra_occhio.gd`).
   Interruttori: `Pausa.vetro`, `Pausa.tranquilla`. Prima di «Torna al titolo» ed «Esci» c'è la domanda, col fuoco su No.
 - Con la tensione voluta della zona da 7 in su i tempi di lei in pausa si accorciano (×0,7).
 - `ReservoirGauge`: il pelo pende con `Nave.giu`, con gli scossoni e verso `ReservoirGauge.dove_lei()` (l'autoload `Lei` se c'è, se no
@@ -90,5 +90,7 @@
   `TastoDisegnato` o `StileMenu.tasto` non deve fare niente.
 - **Disegni nuovi:** fischietto, fiocco, tira_carta, passa_mano, maniglia (tasto giù).
 - **Il caricamento di una partita nuova** (`Discesa`, `shaders/ui/discesa.gdshader`): si affonda lungo la nave, e in fondo c'è il video di Jilly
-  dietro un vetro. La profondità è l'avanzamento vero; almeno 6 s più 1,4 davanti a lei, anche col disco veloce. Indietro:
+  dietro un vetro. La profondità è l'avanzamento vero; la prima volta di ogni sessione almeno 6 s più 1,4
+  davanti a lei; dopo, o premendo un tasto passato il primo secondo, circa 2,5. I pesi (`profondita`): sala 0,3, creare gli shader 0,1, disegnarli
+  0,6. Prova col caricamento vero: `tests/prova_caricamento_vero.gd`. Indietro:
   `Caricamento.senza_discesa = true` (il video a tutto schermo, com'era). «Continua» resta la foto che si sviluppa.

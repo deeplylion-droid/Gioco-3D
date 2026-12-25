@@ -111,6 +111,7 @@ func _run() -> void:
 	DirAccess.remove_absolute(FotoSpeciali.CARTELLA + "palco.jpg")
 	Interfaccia.memoria.erase("foto_palco")
 	for disco: float in [1.0, 12.0, 40.0]:
+		Discesa.vista = false
 		var d := Discesa.nuova(null)
 		add_child(d)
 		d.set_process(false)
@@ -129,6 +130,30 @@ func _run() -> void:
 		check(d.finita() and s < maxf(disco, Discesa.MINIMO) + 6.0 and not indietro and salto < 0.03, "disco da %.0f s: in fondo in %.1f s, senza salti (%.3f)" % [disco, s, salto])
 		d.free()
 
+	var car: GDScript = load("res://scripts/ui/menu/caricamento.gd")
+	check(is_equal_approx(car.profondita(1.0, 1.0), 1.0) and is_zero_approx(car.profondita(0.0, 0.0)) and car.profondita(0.5, 0.5) < 0.3,
+			"la profondità: letta mezza sala e creati gli shader si è ancora in alto, il grosso è disegnarli")
+	Discesa.vista = false
+	for x in ["prima", "seconda", "tasto"]:
+		if x == "tasto":
+			Discesa.vista = false
+		var d := Discesa.nuova(null)
+		add_child(d)
+		d.set_process(false)
+		d.avanzamento = 1.0
+		var s := 0.0
+		while not d.finita() and s < 30.0:
+			d.avanti(1.0 / 60.0)
+			s += 1.0 / 60.0
+			if x == "tasto" and s > 0.5 and s < 0.52 or x == "tasto" and s > 1.2 and s < 1.22:
+				var e := InputEventKey.new()
+				e.keycode = KEY_SPACE
+				e.pressed = true
+				d._input(e)
+				if s < 1.0:
+					check(not d.svelta, "nel primo secondo i tasti non contano")
+		check(s > 6.0 if x == "prima" else (s < 3.5 if x == "seconda" else s < 4.8), "già pronto, %s: %.1f s" % [{"prima": "la prima volta", "seconda": "la seconda", "tasto": "premendo un tasto"}[x], s])
+		d.free()
 	get_tree().paused = false
 	print("I joypad")
 	for x in [["DualSense Wireless Controller", Tasti.Marca.PLAYSTATION], ["PS4 Controller", Tasti.Marca.PLAYSTATION], ["Wireless Controller", Tasti.Marca.PLAYSTATION],

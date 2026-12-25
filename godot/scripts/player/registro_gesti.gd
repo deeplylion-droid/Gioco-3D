@@ -97,6 +97,15 @@ static func la_piu_mossa(nome: StringName = &"") -> Dictionary:
 	return r
 
 
+## Come ti muovevi [param fa] secondi fa: {yaw, pitch, getto, passo}, per chi ti copia dal vivo. {} se non c'è.
+static func quando(fa: float) -> Dictionary:
+	if not is_instance_valid(_attuale) or _attuale._n < 2:
+		return {}
+	var giro := int(HZ * SECONDI)
+	var k := posmod(_attuale._i - 1 - clampi(int(fa * HZ), 0, _attuale._n - 1), giro)
+	return {"yaw": _attuale._dati[&"yaw"][k], "pitch": _attuale._dati[&"pitch"][k], "getto": _attuale._dati[&"getto"][k], "passo": _attuale._dati[&"passo"][k]}
+
+
 static func azzera() -> void:
 	clip.clear()
 

@@ -118,7 +118,7 @@ func _prepara() -> void:
 		_crea_sonde()
 	if crea_effetti:
 		_crea_effetti()
-	if crea_controluce:
+	if crea_controluce and not RegiaLuce.attiva:   # (della statua di prima: su di lei c'è ControluceLei)
 		_crea_controluce()
 	if crea_area_bimbi:
 		_crea_area_bimbi()
@@ -195,12 +195,13 @@ func _crea_area_bimbi() -> void:
 				lamp.material_override = materiali[colore]
 			radice.add_child(lamp)
 			lamp.global_position = p + Vector3.DOWN * 0.06
-			# Una luce vera ogni tre lampadine accese (le altre sono solo emissive).
-			if not rotta and n % 3 == 1:
+			# Una luce vera ogni sei lampadine accese (tre fino alla 0.7.0; le altre sono solo emissive).
+			if not rotta and n % (6 if RegiaLuce.attiva else 3) == 1:
 				var o := OmniLight3D.new()
 				o.light_color = colore
 				o.light_energy = energia_festone
-				o.omni_range = 3.2
+				o.omni_range = 4.0 if RegiaLuce.attiva else 3.2
+				RegiaLuce.ruolo(o, &"accento")
 				o.omni_attenuation = 1.4
 				o.light_volumetric_fog_energy = 1.2
 				o.light_specular = 0.6

@@ -1,0 +1,143 @@
+{
+ "_nota": "Gli incontri scritti della partita da 110 minuti, per il banco (tests/partita_intera.gd). vista: secondi in cui la si vede. Sono stime di jilly-mente dalla tabella degli incontri: ogni squadra corregge la sua riga.",
+ "zone_della_mente": {
+  "rapide": {
+   "tipo": "mano",
+   "umore": "curiosa"
+  },
+  "fiume": {
+   "tipo": "intera",
+   "umore": "compagna"
+  },
+  "pozze": {
+   "tipo": "mano",
+   "umore": "compagna"
+  },
+  "acquari": {
+   "tipo": "intera",
+   "umore": "compagna"
+  }
+ },
+ "incontri": [
+  {
+   "minuto": 9,
+   "che": "Sala: si gira appena",
+   "vista": 0,
+   "chi": "regista"
+  },
+  {
+   "minuto": 19.5,
+   "che": "Sala pompe: solo la sua luce",
+   "vista": 0,
+   "chi": "tecnici"
+  },
+  {
+   "minuto": 28.5,
+   "che": "Rapide: il gommone",
+   "vista": 12,
+   "chi": "fiume"
+  },
+  {
+   "minuto": 31,
+   "che": "Oblò 1: palmo contro palmo",
+   "vista": 12,
+   "chi": "mani"
+  },
+  {
+   "minuto": 36.5,
+   "che": "Fiume: fai finta di dormire",
+   "vista": 20,
+   "chi": "fiume"
+  },
+  {
+   "minuto": 47,
+   "che": "Oblò 2: rifà i tuoi primi secondi, poi ti copia",
+   "vista": 28,
+   "chi": "meccaniche"
+  },
+  {
+   "minuto": 54.3,
+   "che": "Oblò 3",
+   "vista": 12,
+   "chi": "jilly-mente"
+  },
+  {
+   "minuto": 61,
+   "che": "Teatro: accarezza la tua ombra",
+   "vista": 25,
+   "chi": "regista"
+  },
+  {
+   "minuto": 67,
+   "che": "Show: segue la canzone",
+   "vista": 100,
+   "chi": "show"
+  },
+  {
+   "minuto": 76,
+   "che": "Deposito: conta",
+   "vista": 55,
+   "chi": "tecnici, jilly-mente"
+  },
+  {
+   "minuto": 79,
+   "che": "Sala al buio: cerca",
+   "vista": 45,
+   "chi": "jilly-mente"
+  },
+  {
+   "minuto": 81.3,
+   "che": "Fossa: il regalo",
+   "vista": 20,
+   "chi": "jilly-mente"
+  },
+  {
+   "minuto": 84,
+   "che": "Acquari: l'occhio nella lente",
+   "vista": 4,
+   "chi": "sala"
+  },
+  {
+   "minuto": 88,
+   "che": "Torre: oblò 4",
+   "vista": 8,
+   "chi": "torre"
+  },
+  {
+   "minuto": 91,
+   "che": "Condotte",
+   "vista": 80,
+   "chi": "torre"
+  },
+  {
+   "minuto": 96,
+   "che": "SB1",
+   "vista": 8,
+   "chi": "torre"
+  },
+  {
+   "minuto": 97.3,
+   "che": "Tunnel, prima parte",
+   "vista": 60,
+   "chi": "tunnel"
+  },
+  {
+   "minuto": 101,
+   "che": "Stazione",
+   "vista": 25,
+   "chi": "tunnel"
+  },
+  {
+   "minuto": 105,
+   "che": "Tunnel, seconda parte",
+   "vista": 130,
+   "chi": "tunnel"
+  },
+  {
+   "minuto": 108.3,
+   "che": "Portello",
+   "vista": 25,
+   "chi": "tunnel"
+  }
+ ]
+}

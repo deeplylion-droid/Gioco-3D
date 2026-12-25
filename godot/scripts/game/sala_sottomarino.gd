@@ -1718,6 +1718,10 @@ func chiudi_portello() -> void:
 ## Falso: gira da solo, come nella 0.6.1.
 static var volantino_a_mano := true
 const TIRATA := 0.6
+## Le mani vere sulla ruota (squadra mani, 0.8.0): il giocatore ci si avvicina a tanti metri. Falso: gira guardando da lontano.
+static var mani_sul_volantino := true
+var _sguardo_giu := 0.0          # (mentre tira, gli occhi stanno fra l'oblò e le mani)
+const MANI_DA := 0.60
 const TIRATE_TETTO := 6.0
 signal tirata(n: int)
 
@@ -1729,6 +1733,18 @@ func _tre_tirate() -> void:
 	var L := lunghezza()
 	var c_e := lei_tunnel != null and lei_tunnel.stato != LeiTunnel.Stato.VIA
 	var da_lei := lei_s
+	# le due mani sul volantino: un passo avanti fino alla ruota, e dopo l'ultima tirata si torna dove si guarda l'oblò
+	var pl := GameState.player
+	var corpo := Corpo.di(pl) if is_instance_valid(pl) else null
+	var dietro := pl.global_position if is_instance_valid(pl) else Vector3.ZERO
+	if corpo and mani_sul_volantino:
+		var davanti := _volantino.global_position + direzione(L) * MANI_DA
+		davanti.y = dietro.y
+		create_tween().tween_method(func(q: float) -> void:
+			if is_instance_valid(pl):
+				_sguardo_giu = 0.24 * q
+				pl.global_position = dietro.lerp(davanti, q), 0.0, 1.0, 0.42).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+		corpo.scala.su_volantino(_volantino, 0.245, Vector3.BACK, false)
 	while fatte < 3:
 		await get_tree().process_frame
 		if not is_inside_tree():
@@ -1754,6 +1770,15 @@ func _tre_tirate() -> void:
 			tirata.emit(fatte)
 			Audio.suona(&"catena_tirata", _volantino.global_position, -4.0, 0.62 + 0.05 * fatte)
 			RegiaCamera.colpo(Vector3(0.3, -1, 0), 0.4, 0.5)
+	if corpo and mani_sul_volantino and is_instance_valid(pl):
+		corpo.scala.lascia_volantino()
+		var qui := pl.global_position
+		var tp := create_tween()
+		tp.tween_method(func(q: float) -> void:
+			if is_instance_valid(pl):
+				_sguardo_giu = 0.24 * (1.0 - q)
+				pl.global_position = qui.lerp(dietro, q), 0.0, 1.0, 0.45).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+		await tp.finished
 
 
 func _abisso_occupa() -> bool:
@@ -1783,7 +1808,7 @@ func _process_oblo() -> void:
 		return
 	var pl := GameState.player
 	if pl and is_instance_valid(pl) and not pl.input_enabled:
-		pl.look_at_point(_oblo_chiuso())
+		pl.look_at_point(_oblo_chiuso() + Vector3.DOWN * _sguardo_giu)
 
 
 ## Lei sbatte contro il portello: arriva dal fondo della vasca dell'approdo e ci schiaccia la faccia sull'oblò. Poi il
@@ -2515,6 +2540,8 @@ var _banchina_t := 0.0
 var _finestra := 0.0
 var _indietro := 0.0
 var checkpoint: Array[Checkpoint] = []
+## Che cosa fa lei ogni volta che ti raggiunge, e ogni quanto (squadra regista). Nei test è fermo: la caccia di sempre.
+var battito: BattitoCaccia
 
 
 ## I file che la costruzione del tunnel carica (i modelli del fiume, le lampade, lo shader dell'oblò dell'abisso, lei):
@@ -2603,6 +2630,9 @@ func _bersaglio() -> Node3D:
 ## Lei comincia a inseguire da [param s] (la riemersione dalla presa, o la ripartenza da un checkpoint: 18 m dietro).
 func insegui_da(s: float) -> void:
 	_dai_forme_a_lei()
+	if battito == null:
+		battito = BattitoCaccia.new(not Regista.attivo, avvicinamento, randi())
+	battito.prossima(s / lunghezza())
 	_v_bersaglio = 0.0
 	_banchina_t = 0.0
 	lei_s = s
@@ -2739,9 +2769,12 @@ func _process(delta: float) -> void:
 			var v := velocita_rincorsa if gap > distanza_max else velocita_lei
 			if carica_attiva and gap <= distanza_max:
 				# (guadagna terreno anche se corri: da distanza_max a distanza_min in avvicinamento secondi)
-				v = maxf(v, _v_bersaglio + (distanza_max - distanza_min) / maxf(avvicinamento, 0.1))
+				v = maxf(v, _v_bersaglio + (distanza_max - distanza_min) / maxf(avvicinamento if battito.fissa else battito.avvicinamento, 0.1))
 			if gap < distanza_min and _lei_t < vantaggio:
 				v = 0.0
+			var perde := battito.perde_terreno(delta, _s_bersaglio / lunghezza(), distanza_max - distanza_min)
+			if perde > 0.0:
+				v = maxf(_v_bersaglio - perde, 0.0)
 			var tetto := minf(_s_bersaglio - 0.5, lunghezza() - 2.5)
 			var obbligato := b != null and _passaggio_obbligato(b.global_position, delta)
 			var banchina := b != null and not obbligato and su_banchina(b.global_position)
@@ -2752,7 +2785,8 @@ func _process(delta: float) -> void:
 				tetto = minf(tetto, maxf(_s_bersaglio - distanza_min, lei_s))
 			lei_s = minf(lei_s + v * delta, tetto)
 			gap = _s_bersaglio - lei_s
-			if carica_attiva and banchina and _banchina_t >= carica_dopo_passaggio and gap <= distanza_min + 0.05:
+			if carica_attiva and banchina and _banchina_t >= carica_dopo_passaggio and gap <= distanza_min + 0.05 \
+					and battito.carica_adesso(delta, _v_bersaglio):
 				_carica()
 			if gap < distanza_morsi:
 				_morso_tra -= delta
@@ -2771,6 +2805,7 @@ func _process(delta: float) -> void:
 				lei_s = maxf(lei_s, _s_bersaglio - distanza_max)
 			if _lei_t >= fermo_dopo_getto:
 				lei_stato = Lei.INSEGUE
+				battito.prossima(_s_bersaglio / lunghezza())
 		Lei.CARICA:
 			# resta a distanza_min dietro di lui (se corre lo segue); se entra in un passaggio obbligato la carica
 			# finisce (mai una carica lì)

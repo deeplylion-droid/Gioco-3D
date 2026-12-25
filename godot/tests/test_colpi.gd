@@ -37,8 +37,9 @@ func _run() -> void:
 	await _passo()
 	await _piedi()
 	await _lente()
+	await _sonno()
 	print("RISULTATO: %d controlli ok, %d falliti" % [_ok, _no])
-	get_tree().quit(1 if _no > 0 else 0)
+	Game.esci(1 if _no > 0 else 0)
 
 
 func _eventi() -> void:
@@ -211,6 +212,58 @@ func _lente() -> void:
 	await _passi(260)
 	check(not c._lucina.visible, "e si spegne")
 	g.set_physics_process(true)
+
+
+func _sonno() -> void:
+	print("Ti sei addormentato")
+	Regista.azzera()
+	GameState.imposta_luci(GameState.Luci.PRIMA_DEL_RISVEGLIO)
+	var c := regia.get_node(^"ColpoSonno") as ColpoSonno
+	var prima := Cerotti.quanti()
+	g.teleport(Vector3(-2.7, 0.05, 31.5), 0.0)
+	g.velocity = Vector3.ZERO
+	await _passi(30)
+	Regista.tempo = 100.0
+	check(not c.pronta(), "nei primi minuti no")
+	Regista.tempo = 600.0
+	check(c.pronta(), "negli spogliatoi, fermo, c'è posto")
+	g.teleport(Vector3(0.1, 0.05, 25.5), 0.0)
+	await _passi(20)
+	check(not c._piano(g, 0.0), "davanti al tornello no")
+	g.teleport(Vector3(-2.7, 0.05, 31.5), 0.0)
+	await _passi(20)
+	Regista.tempo = 600.0
+	Regista.mente.tempo = 600.0
+	c._t = ColpoSonno.QUIETO
+	c._cerca = 0.0
+	await _passi(60)
+	check(c.fase == ColpoSonno.Fase.SI_ADDORMENTA, "dopo un minuto fermo gli occhi si chiudono")
+	c._tocco = true
+	await _passi(5)
+	check(c.fase == ColpoSonno.Fase.SVEGLIO and not c.fatto() and g.input_enabled, "un tocco mentre si chiudono: non è successo niente")
+	c._t = ColpoSonno.QUIETO
+	c._cerca = 0.0
+	await _passi(60 * 9)
+	check(c.fase == ColpoSonno.Fase.DORME and Cerotti.quanti() == prima + 1 and Regista.visto(&"sonno"), "dorme: un cerotto in più")
+	check(is_instance_valid(c._cose) and c._cose.get_child_count() == 32, "sei giocattoli e il giro di impronte (%d)" % c._cose.get_child_count())
+	var male := []
+	for n in c._cose.get_children():
+		if not n is Decal:
+			var b := Vista.ingombro(n as Node3D)
+			if absf(b.position.y - g.global_position.y) > 0.03 or b.size.length() > 0.8 or b.get_center().distance_to(g.global_position) < 0.45:
+				male.append([n.name, b])
+	check(male.is_empty(), "tutti a terra, nessuno addosso %s" % [male if not male.is_empty() else ""])
+	await _passi(300)
+	c._tocco = true
+	await _passi(120)
+	check(g.input_enabled and c.fase == ColpoSonno.Fase.SVEGLIO and g.camera.position.length() < 0.01, "al tocco si sveglia, e in due secondi ha i comandi")
+	c._t = ColpoSonno.QUIETO + 10.0
+	await _passi(150)
+	check(c.fase == ColpoSonno.Fase.SVEGLIO, "una volta sola")
+	var salvato: Dictionary = JSON.parse_string(JSON.stringify(Regista.save_state()))
+	Regista.azzera()
+	Regista.load_state(salvato)
+	check(Cerotti.quanti() == prima + 1, "Continua lo ritrova")
 
 
 func _passi(k: int) -> void:

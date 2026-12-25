@@ -43,11 +43,12 @@ func _run() -> void:
 	muro.position = Vector3(0, 100, 0)
 	add_child(muro)
 	var taglio := SpotLight3D.new()
-	taglio.position = Vector3(8.2, 101.7, 1.5)
-	taglio.rotation_degrees = Vector3(-6, 78, 0)
+	taglio.position = Vector3(-8.7, 101.55, 1.05)
+	taglio.rotation = Vector3(-0.055, -PI / 2.0 + 0.115, 0.0)
 	taglio.spot_range = 17
-	taglio.spot_angle = 40
-	taglio.light_energy = 16
+	taglio.spot_angle = 26
+	taglio.light_energy = 10
+	taglio.spot_attenuation = 0.35
 	taglio.light_color = Color(1.0, 0.86, 0.66)
 	add_child(taglio)
 	var tavolo := MeshInstance3D.new()
@@ -66,8 +67,8 @@ func _run() -> void:
 	cam.fov = 62
 	add_child(cam)
 	cam.make_current()
-	for v: Array in [["d_flotta", o + Vector3(1.2, 1.6, 1.9), o + Vector3(-1.4, 0, -1.6), 0], ["d_muro_lontano", Vector3(-1.0, 101.6, 5.0), Vector3(1.5, 100.8, 0), 0],
-			["d_muro_vicino", Vector3(6.9, 100.95, 0.6), Vector3(7.0, 100.72, 0), 0], ["d_torta", Vector3(0.35, 51.35, 1.1), Vector3(0.06, 50.62, 0), 1]]:
+	for v: Array in [["d_flotta", o + Vector3(1.2, 1.6, 1.9), o + Vector3(-1.4, 0, -1.6), 0], ["d_muro_lontano", Vector3(5.5, 101.6, 2.9), Vector3(-2.5, 100.7, 0), 0],
+			["d_muro_vicino", Vector3(-3.0, 101.05, 0.75), Vector3(-3.6, 100.72, 0), 0], ["d_torta", Vector3(0.35, 51.35, 1.1), Vector3(0.06, 50.62, 0), 1]]:
 		cam.look_at_from_position(v[1], v[2])
 		lampo.visible = v[3] == 0
 		if v[3] == 1:

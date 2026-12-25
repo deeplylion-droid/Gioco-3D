@@ -252,7 +252,7 @@ func _run() -> void:
 			_confronta()
 			print("")
 			print("RISULTATO: %d controlli ok, %d falliti" % [_passed, _failed])
-			get_tree().quit(1 if _failed > 0 else 0)
+			Game.esci(1 if _failed > 0 else 0)
 			return
 	for i in ZONE.size():
 		if i % _parti != parte:
@@ -266,7 +266,7 @@ func _run() -> void:
 	_confronta()
 	print("")
 	print("RISULTATO: %d controlli ok, %d falliti" % [_passed, _failed])
-	get_tree().quit(1 if _failed > 0 else 0)
+	Game.esci(1 if _failed > 0 else 0)
 
 
 # --- una scena ------------------------------------------------------------------------------------------
