@@ -77,6 +77,8 @@ var _virata := 0.0
 var _velocita := 0.0
 var _pos_prima := Vector3.ZERO
 var _anim := &""
+## Vero: non canta più (la seconda fuga, dopo la stazione; MosseTunnel.seconda_fuga).
+var muta := false
 
 
 func _ready() -> void:
@@ -512,6 +514,7 @@ func _exit_tree() -> void:
 func _canta(si: bool) -> void:
 	if lei == null:
 		return
+	si = si and not muta
 	if si:
 		lei.remove_meta(CANTO_ZITTO)
 	else:
