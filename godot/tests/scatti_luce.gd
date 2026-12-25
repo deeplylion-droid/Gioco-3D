@@ -4,10 +4,10 @@ extends Node
 ## Uso (dalla radice; circa 1 minuto di caricamento e 10-20 s a vista; poi si misura con tools/luce/misura_luce.py):
 ##   tools/luce/scatti_luce.sh zona=tecnici cartella=/tmp/prova viste=tutte stati=viva,morta
 ##   tools/luce/scatti_luce.sh scena=res://scenes/mia_zona.tscn cartella=/tmp/prova viste="0,1.6,5,0,-5;2,1.6,1,90,0"
-## zona: interni, sala, acquari (la sala con l'enigma), tecnici, risalita, torre, inseguimento, sottomarino; oppure scena=<percorso .tscn>.
+## zona: interni, sala, acquari (la sala con l'enigma), tecnici, risalita, torre, inseguimento, sottomarino, deposito; oppure scena=<percorso .tscn>.
 ## viste: tutte (quelle della zona nelle cartoline), nomi separati da virgole, o x,y,z,yaw,pitch separate da punto e virgola
 ##   (yaw 0 guarda verso -z, gradi).
-## stati: viva, morta (dopo il risveglio), lampo (la tempesta ferma al colmo), lei (la sua luce nel punto "lei" della vista),
+## stati: viva (nella sala la luna al colmo del respiro), calma (fra un respiro e l'altro), morta (dopo il risveglio), respiro (la cupola della sala accesa del suo rosa), lampo (la tempesta ferma al colmo), lei (la sua luce nel punto "lei" della vista),
 ##   riempimento (tutte le luci spente: deve bocciare). preset: basso, medio, alto (di serie), ultra; più d'uno con la virgola.
 ## modo: nuova (di serie), ieri (RegiaLuce spenta), o tutte e due. fermi=N: fotogrammi di attesa per vista
 ## (14, non disegnati); disegni=N: quelli disegnati (6).
@@ -20,7 +20,7 @@ const CARTOLINE := "res://../docs/luce/cartoline.json"
 const PARTI := {
 	"interni": ["Interni"],
 	"tecnici": ["Tecnici"],
-	"sala": ["Sala", "LuciSala", "Vasca", "Vasche", "Piscina"],
+	"sala": ["Sala", "LuciSala", "Vasca", "Vasche", "Piscina", "Gioco/Campana"],
 	"acquari": ["Sala", "LuciSala", "Vasche", "Gioco/EnigmaAcquari"],
 }
 
@@ -163,6 +163,8 @@ func _viste(zona: String, chieste: String) -> Dictionary:
 func _vai(v: Dictionary) -> void:
 	var p := Vector3(v["pos"][0], v["pos"][1], v["pos"][2])
 	cam.global_transform = Transform3D(Basis.from_euler(Vector3(deg_to_rad(v.get("pitch", 0.0)), deg_to_rad(v.get("yaw", 0.0)), 0.0)), p)
+	if v.has("mira"):
+		cam.look_at(Vector3(v["mira"][0], v["mira"][1], v["mira"][2]))
 	giocatore.global_position = p - Vector3(0, 1.6, 0)
 	if ps:
 		ps.accendi(p, p - cam.global_basis.z * 3.0)
@@ -177,9 +179,36 @@ func _stato(st: String, v: Dictionary) -> void:
 	if _luce_lei:
 		_luce_lei.visible = false
 	LuceDiLei.vicinanza = 0.0
-	GameState.imposta_luci(GameState.Luci.BLACKOUT if st in ["morta", "lei"] or v.get("buio", false) else GameState.Luci.PRIMA_DEL_RISVEGLIO)
+	GameState.imposta_luci(GameState.Luci.BLACKOUT if st in ["morta", "lei", "respiro"] or (st == "calma" and radice.name == &"ZonaSola") or v.get("buio", false) else GameState.Luci.PRIMA_DEL_RISVEGLIO)
 	for t in get_tree().root.find_children("*", "Tempesta", true, false):
 		(t as Tempesta).ferma(1.0 if st == "lampo" else 0.0, TempestaNave.LUNA_NORD - 0.25, 0.8)
+	# il deposito: il rosa di lei che passa sotto i bancali, al colmo (morta) o via (calma)
+	for d in radice.find_children("*", "DepositoPremi", true, false):
+		d.set_process(false)
+		(d as DepositoPremi).rosa.light_energy = 0.0 if st == "calma" else 5.0
+	# le quinte dello show: lo specchio acceso, il telo che conta, lo spettacolo d'ombre a metà
+	for q in radice.find_children("*", "QuinteShow", true, false):
+		match String(v.get("scena", "")):
+			"specchio":
+				q.camerini.specchio.accendi()
+			"conta":
+				q.regola.faro.punta(q.to_global(TeatroOmbre.passerella(0.75) + Vector3(0, 1, 0)), true)
+				q.regola.comincia(0)
+			"recita":
+				q.recita.comincia(19.0)
+	for c in get_tree().get_nodes_in_group(&"campana"):
+		var calma := GameState.luci != GameState.Luci.BLACKOUT
+		c.set_process(not calma and st != "respiro")
+		if st == "respiro":
+			c.call(&"_luna_nostra")
+			c.call(&"_vesti")
+			c.call(&"_scrivi", 1.0, 0.8, 0.5)
+			c.call(&"_luna_rosa", 0.8)
+		if calma:
+			c.call(&"_luna_nostra")
+			if c.get(&"_tempesta"):
+				(c.get(&"_tempesta") as Tempesta).energia_luna = 0.0
+			c.call(&"_metti_luna", 5.5 if st == "calma" else 1.3)
 	# il lampione su di lei, che nel gioco si accende uscendo dagli spogliatoi
 	for f in radice.find_children("*", "FlickerLight", true, false):
 		f.process_mode = Node.PROCESS_MODE_DISABLED
@@ -245,6 +274,14 @@ func _carica(zona: String, scena: String, collaudo: String) -> void:
 			if z.get(&"fiume") != null and z.get(&"infermeria") != null and AttesaZone.e_pronta(&"risalita"):
 				break
 		STATI.mostra_nascosti(radice)
+	elif zona == "deposito":
+		_da_sola(DepositoPremi.new())
+		await _fisica(120)
+	elif zona == "quinte":
+		var z := (load("res://scenes/show_quinte/quinte_show.tscn") as PackedScene).instantiate() as Node3D
+		z.position = QuinteShow.ORIGINE
+		_da_sola(z)
+		await _fisica(120)
 	elif zona == "sottomarino":
 		var s := SalaSottomarino.new()
 		s.name = "SalaSottomarino"

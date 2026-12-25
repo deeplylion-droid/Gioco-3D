@@ -91,7 +91,9 @@ func _vicini(radice: Node, anta: MeshInstance3D, raggio: float) -> Array:
 	var out := []
 	for x in radice.find_children("*", "MeshInstance3D", true, false):
 		var m := x as MeshInstance3D
-		if m == anta or m.mesh == null or not m.is_visible_in_tree():
+		# (quello che è incollato sull'anta, come le targhette, gira con lei: sta sulla lamiera, ma dentro la scatola, che comprende la maniglia.
+		# Che stia davvero sulla faccia lo guarda tests/squadre/racconto/test_targhette.gd)
+		if m == anta or anta.is_ancestor_of(m) or m.mesh == null or not m.is_visible_in_tree():
 			continue
 		# (le cerniere e i corpi degli armadietti: l'anta sta nel suo telaio, lo spigolo del cardine contro la fiancata)
 		var nome := String(m.name)

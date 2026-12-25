@@ -156,7 +156,10 @@ else:
         braccio('Right', S + Vector((.02, -.27, .20)), S + Vector((-.35, .05, -.3)), 1.0, Vector((0, -.12, 1)))
     azione('mano_sul_vetro', 6.0, vetro)
 
-GIOCHI = [a.name for a in bpy.data.actions if (not os.environ.get('SOLO') or a.name in os.environ['SOLO'].split(',')) and a.name in ('saluta', 'per_mano', 'si_copre', 'coperto', 'si_scopre', 'soffia', 'batte_le_zampe', 'indica', 'zoccolo_teso',
+ZONE = ('tira_catena', 'catena_rotta', 'manovella', 'seduto_dondola', 'seduto', 'seduto_respira', 'salta_giu', 'ruba', 'corre_stretto')
+exec(open(os.path.join(QUI, 'bambini_zone.py')).read())
+
+GIOCHI = [a.name for a in bpy.data.actions if (not os.environ.get('SOLO') or a.name in os.environ['SOLO'].split(',')) and a.name in ZONE + ('saluta', 'per_mano', 'si_copre', 'coperto', 'si_scopre', 'soffia', 'batte_le_zampe', 'indica', 'zoccolo_teso',
                                                           'si_tocca_la_faccia', 'accucciato', 'mano_sul_vetro')]
 
 
@@ -168,7 +171,7 @@ def provino(uscita):
         if o not in (arm, corpo): o.hide_render = True
     cam = bpy.data.objects.new('c', bpy.data.cameras.new('c')); sc.collection.objects.link(cam); sc.camera = cam; cam.data.lens = 88
     l = bpy.data.objects.new('l', bpy.data.lights.new('l', 'SUN')); l.data.energy = 2.5; l.rotation_euler = (math.radians(50), 0, math.radians(-30)); sc.collection.objects.link(l)
-    pose = [(n, f) for n in GIOCHI for f in ({'saluta': (22,), 'si_copre': (8,), 'coperto': (0,), 'si_scopre': (6,), 'soffia': (14,), 'batte_le_zampe': (0, 12), 'si_tocca_la_faccia': (24,)}.get(n, (0,)))]
+    pose = [(n, f) for n in GIOCHI for f in ({'saluta': (22,), 'si_copre': (8,), 'coperto': (0,), 'si_scopre': (6,), 'soffia': (14,), 'batte_le_zampe': (0, 12), 'si_tocca_la_faccia': (24,), 'tira_catena': (0, 17, 41), 'manovella': (0, 24), 'seduto_dondola': (15, 45), 'salta_giu': (5, 9, 12), 'ruba': (4, 14), 'corre_stretto': (0, 6)}.get(n, (0,)))]
     g = Image.new('RGB', (300 * len(pose), 760))
     for i, (n, f) in enumerate(pose):
         arm.animation_data.action = bpy.data.actions[n]; sc.frame_set(f); print('POSA', i, n, f, 'mani', [tuple(round(c, 3) for c in wa(pb_(x + 'Hand').head)) for x in SEGNO])

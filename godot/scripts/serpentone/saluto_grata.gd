@@ -47,7 +47,8 @@ func avvia(casa: Transform3D, sbarre: Vector3, tubo: Vector3) -> void:
 	st.apertura = 0.6
 	serp.lei.visible = true
 	serp.lei.add_to_group(&"lei_in_scena")
-	serp.viso.visible = true
+	serp.viso.visible = Serpentone.LAMPADA_VISO
+	serp.sente(&"tenera", 0.4)
 	serp.alone.visible = true
 	Audio.suona(&"tuffo", casa.origin + Vector3.UP * 2.5, 0.0, 0.7)
 	aggiorna(0.0)

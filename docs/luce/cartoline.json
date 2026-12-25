@@ -10,5 +10,17 @@
  "tecnici_onde": {"zona": "tecnici", "pos": [0, -7.45, 1.2], "yaw": 180, "pitch": -4, "classe": "B", "stati": ["viva", "morta", "lei"], "lei": [0, -9.6, 7]},
  "tecnici_pompe": {"zona": "tecnici", "pos": [0.5, -7.45, 24], "yaw": 180, "pitch": -4, "classe": "B", "stati": ["viva", "morta"]},
  "tecnici_leva": {"zona": "tecnici", "pos": [2, -7.45, 46.5], "yaw": 15, "pitch": -4, "classe": "B", "stati": ["viva", "morta"]},
- "tecnici_scala": {"zona": "tecnici", "pos": [-1.6, -7.45, 50.6], "yaw": 198, "pitch": -14, "classe": "B", "stati": ["morta"]}
+ "tecnici_scala": {"zona": "tecnici", "pos": [-1.6, -7.45, 50.6], "yaw": 198, "pitch": -14, "classe": "B", "stati": ["morta"]},
+ "sala_ovest": {"zona": "sala", "pos": [7.5, 1.6, -3], "yaw": 82, "pitch": 2, "classe": "L", "stati": ["viva", "calma"]},
+ "interni_lavapiedi": {"zona": "interni", "pos": [0, 1.6, 30.6], "yaw": 0, "pitch": -8, "classe": "L", "stati": ["viva"]},
+ "deposito_canyon": {"zona": "deposito", "pos": [-25.6, -3.0, 29.4], "yaw": 12, "pitch": -6, "classe": "B", "stati": ["morta", "calma"]},
+ "deposito_sala": {"zona": "deposito", "pos": [-33.0, -3.0, 29.45], "yaw": 36, "pitch": -6, "classe": "B", "stati": ["morta", "calma"]},
+ "deposito_covo": {"zona": "deposito", "pos": [-37.6, -3.0, 26.0], "yaw": 62, "pitch": -9, "classe": "B", "stati": ["morta", "calma"]},
+ "deposito_nord": {"zona": "deposito", "pos": [-34.6, -3.0, 21.6], "yaw": -92, "pitch": -5, "classe": "B", "stati": ["morta", "calma"]},
+ "quinte_specchio": {"zona": "quinte", "pos": [-37.4, 1.6, 41.2], "mira": [-36.2, 1.4, 39.0], "classe": "C", "stati": ["morta"], "scena": "specchio"},
+ "quinte_corridoio": {"zona": "quinte", "pos": [-24.0, 1.6, 42.1], "mira": [-30.0, 1.05, 42.0], "classe": "B", "stati": ["morta"], "scena": ""},
+ "quinte_tana": {"zona": "quinte", "pos": [-41.6, 1.6, 46.9], "mira": [-46.5, 0.75, 47.7], "classe": "C", "stati": ["morta"], "scena": "specchio"},
+ "quinte_passerella": {"zona": "quinte", "pos": [-48.3, 1.6, 33.0], "mira": [-53.7, 1.3, 27.4], "classe": "B", "stati": ["morta"], "scena": "conta"},
+ "quinte_platea": {"zona": "quinte", "pos": [-53.1, 1.24, 42.6], "mira": [-53.5, 1.6, 27.4], "classe": "B", "stati": ["morta"], "scena": "conta"},
+ "quinte_recita": {"zona": "quinte", "pos": [-53.1, 1.24, 42.6], "mira": [-53.5, 2.3, 27.4], "classe": "B", "stati": ["morta"], "scena": "recita"}
 }

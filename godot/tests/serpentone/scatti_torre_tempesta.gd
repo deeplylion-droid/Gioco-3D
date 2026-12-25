@@ -9,6 +9,16 @@ const VISTE := {
 	"giu": [Vector3(26.9, 1.6, -21.0), Vector3(31.0, -18.0, -15.2)],
 	"meta": [Vector3(34.2, -7.4, -21.8), Vector3(29.5, 2.0, -12.0)],
 	"fondo": [Vector3(35.2, -18.2, -17.5), Vector3(29.5, 4.0, -13.5)],
+	"s0": [Vector3(36.8, -1.4, -19.5), Vector3(32.0, -8.5, -25.0)],
+	"s1": [Vector3(37.0, -4.4, -9.0), Vector3(35.0, -10.5, -12.0)],
+	"s2": [Vector3(25.6, -7.4, -9.6), Vector3(28.6, -13.0, -11.0)],
+	"s3": [Vector3(25.4, -10.4, -19.5), Vector3(28.0, -16.5, -17.0)],
+	"pozzo": [Vector3(36.0, -16.6, -11.5), Vector3(30.6, -19.6, -15.2)],
+	"c15": [Vector3(35.0, -13.4, -19.4), Vector3(38.2, -16.5, -16.2)],
+	"cvolo": [Vector3(38.2, -15.2, -15.6), Vector3(38.6, -18.8, -17.6)],
+	"cfondo": [Vector3(37.3, -18.3, -12.4), Vector3(39.4, -18.4, -17.4)],
+	"cgradini": [Vector3(36.6, -17.9, -14.6), Vector3(37.9, -18.3, -17.4)],
+	"csu": [Vector3(36.6, -18.0, -12.8), Vector3(31.0, 6.0, -16.0)],
 	"vetro": [Vector3(26.9, -4.4, -9.5), Vector3(31.0, -3.6, -14.2)],
 }
 
@@ -31,7 +41,7 @@ func _vai() -> void:
 	var torre: SalaTorre = load("res://scenes/sala/torre/sala_torre.tscn").instantiate()
 	torre.inseguimento_scena = null
 	torre.oblo_lei = false
-	torre.lanterna = not OS.has_environment("PRIMA")
+	torre.lanterna = OS.has_environment("LANTERNA")
 	add_child(torre)
 	var temp := Tempesta.new()
 	temp.name = "Tempesta"
@@ -49,14 +59,11 @@ func _vai() -> void:
 	temp.cielo = env.sky.sky_material
 	for x in a.slice(2):
 		var c := x.split(":")
-		var v: Array = VISTE[c[0]]
+		var v: Array = _da_solo(torre, int(c[2]), float(c[3])) if c[0] == "auto" else VISTE.get(c[0], VISTE["portone"])
 		var l := float(c[1])
 		cam.look_at_from_position(v[0], v[1], Vector3.UP)
-		temp._elevazione = deg_to_rad(66)
-		temp._imposta_direzione(2.2)
-		temp.luce.light_energy = temp.energia_lampo * l
-		temp.luce.visible = l > 0.0
-		temp._imposta_parametri(l, l)
+		temp.ferma(l, 2.2, 0.5)
+		temp._process(0.0)
 		if torre.tempesta_torre:
 			torre.tempesta_torre.set_process(false)
 			torre.tempesta_torre.forza = 0.8
@@ -66,9 +73,100 @@ func _vai() -> void:
 				var n: Node3D = torre.tempesta_torre._cadono[0]["nodo"]
 				n.position.y = -3.6
 				n.rotation = Vector3(1.0, 0.4, 0.5)
+		if c.size() > 2 and c[2].begins_with("n"):
+			# la conta fino al colpo n: "c15:0:n8"
+			var ct := torre.conta_nodo
+			if ct == null:
+				ct = ContaTorre.new()
+				ct.torre = torre
+				torre.add_child(ct)
+				torre.conta_nodo = ct
+				ct.set_physics_process(false)
+				ct.comincia()
+				for d in ct._luci:
+					if d["piano"] == 10:
+						print("scatto vicino alla bocca: ", d.values()[0], " ", (d.values()[0] as Node3D).global_position)
+			while ct.n < int(c[2].substr(1)):
+				ct.n += 1
+				ct._batti()
+			for i in 14:
+				await get_tree().process_frame
+		elif c[0] == "mano":
+			# la mano che bussa: "mano:lampo:vasca:secondi"; dagli occhi di chi è sulla pedana dopo
+			var k := int(c[2])
+			var sc := torre.scarichi_torre
+			var prova: Node = load("res://tests/squadre/torre/test_scarichi.gd").new()
+			prova.torre = torre
+			prova.sc = sc
+			var occhi: Vector3 = prova._dove_si_vede(k, SalaTorre.b(torre.dati["checkpoint"][k + 1]["pos"])) + Vector3.UP * 1.6
+			prova.free()
+			if GameState.player == null:
+				var gioc: Player = load("res://scenes/player/player.tscn").instantiate()
+				add_child(gioc)
+				gioc.set_physics_process(false)
+				gioc.visible = false
+				for h in gioc.find_children("*", "CanvasLayer", true, false):
+					h.visible = false
+				GameState.luci = GameState.Luci.BLACKOUT
+				await get_tree().physics_frame
+			GameState.player.global_position = occhi - Vector3.UP * 1.6
+			cam.current = true
+			var ac: AcquaDiLei = sc.vasche[k]["acqua"]
+			if ac.fase == AcquaDiLei.Fase.LONTANA:
+				sc.set_physics_process(false)
+				GameState.player.set_physics_process(true)
+				for z in 240:
+					await get_tree().physics_frame
+					if GameState.player.is_on_floor():
+						break
+				sc._bussa(k)
+				print("scatto mano: bussate ", sc.bussate, " puo ", ac.puo_venire(), " a terra ", GameState.player.is_on_floor(), " pos ", GameState.player.global_position, " luci ", GameState.luci, " fase ", ac.fase)
+				if sc.bussate.is_empty():
+					get_tree().quit(1)
+					return
+				RenderingServer.render_loop_enabled = false
+			while ac.fase != AcquaDiLei.Fase.ESCE and ac.fase != AcquaDiLei.Fase.SU:
+				await get_tree().physics_frame
+			while ac._t < float(c[3]) and ac.fase != AcquaDiLei.Fase.SCENDE:
+				await get_tree().physics_frame
+			RenderingServer.render_loop_enabled = true
+			var bo: Marker3D = sc.vasche[k]["bordo"]
+			cam.fov = 16.0 if c.size() > 4 else 62.0
+			cam.look_at_from_position(occhi, bo.global_position, Vector3.UP)
+			if c.size() > 4 and c[4] == "sotto":
+				# da sotto la vasca: non deve spuntare niente
+				cam.fov = 62.0
+				cam.look_at_from_position(bo.global_position + bo.global_basis.z * 2.6 + Vector3(0.0, -2.2, 0.0), bo.global_position + Vector3.DOWN * 0.6, Vector3.UP)
+		elif torre.scarichi_torre and c.size() > 2:
+			var sc := torre.scarichi_torre
+			sc.set_physics_process(false)
+			sc.vasca = int(c[2])
+			sc.s = float(c[3])
+			sc.stato = ScarichiTorre.Stato.STA if c.size() > 4 else ScarichiTorre.Stato.SALE
+			sc._battito = 0.8
+			for z in 12:
+				sc._mostra(0.1)
 		for i in 3:
 			await get_tree().process_frame
 		await RenderingServer.frame_post_draw
-		get_viewport().get_texture().get_image().save_png("%s/%s_%s.png" % [a[1], c[0], c[1]])
+		get_viewport().get_texture().get_image().save_png("%s/%s_%s.png" % [a[1], x.replace(":", "_"), ""])
 		print("scatto %d ms %s" % [Time.get_ticks_msec(), x])
 	get_tree().quit()
+
+
+## Una camera libera intorno al punto [param s] dello scarico [param i]: la direzione con più aria, a 3 m al massimo.
+func _da_solo(torre: SalaTorre, i: int, s: float) -> Array:
+	var q: Vector3 = torre.scarichi_torre.punto(i, s)
+	var spazio := torre.get_world_3d().direct_space_state
+	var meglio := [q + Vector3(0, 0, 0.6), q]
+	var tanto := 0.0
+	for k in 32:
+		var d := Vector3.RIGHT.rotated(Vector3.UP, TAU * k / 16.0)
+		d.y = 0.15 if k < 16 else 0.6
+		d = d.normalized()
+		var h := spazio.intersect_ray(PhysicsRayQueryParameters3D.create(q + d * 0.35, q + d * 3.4))
+		var l: float = 3.0 if h.is_empty() else q.distance_to(h.position) - 0.4
+		if l > tanto:
+			tanto = l
+			meglio = [q + d * l, q]
+	return meglio

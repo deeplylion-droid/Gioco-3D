@@ -41,13 +41,32 @@ scene), nanna 13,5. **La nanna ha un tetto di 15 s** qualunque cosa si faccia; s
 corrente non si ferma più. Se la scena si inceppa, `FiumeLento` riparte da solo a 20 s. Le velocità: `PROFILO` in `fiume_giostra.gd`.
 
 ## Che cosa manca
-- **Non fatti**: il labirinto dei cieli dipinti (10) e «l'acqua dice la verità» (11).
 - **Non misurati**: millisecondi su una scheda vera e preset basso a schermo.
-- **Non guardati a schermo coi tempi nuovi**: la ninna nanna dalla mano in poi (llvmpipe è finito fuori memoria); è provata solo dai test.
-- **La roccia leggera** (`ROCCIA_LEGGERA`, 5 mila triangoli per pezzo) è pronta ma spenta: nessuno l'ha ancora guardata in uno scatto.
 - `docs/visione/scatti/fiume/rosso_che_passa.jpg` mostra una versione vecchia del rosso.
 
-## I primi tre passi per la 0.8.0
+## 0.8.0, che cosa è cambiato
+- **Ninna nanna guardata a schermo** coi tempi nuovi (`nanna_tempi_nuovi.jpg`, `nanna_asciugamano.jpg`).
+- **Triangoli in vista**: il punto peggiore era a 8,3 milioni senza livelli di dettaglio. Ora, coi livelli, è a 1,51 e la mediana a 0,67
+  (`tests/collaudo/triangoli_in_vista_fiume.gd`). La roccia leggera è accesa (`ROCCIA_LEGGERA`, confronto in `roccia_prima_dopo.jpg`); roccia e
+  arredi spariscono oltre i 34 m, dove le luci sono già spente (`LONTANO`); dalla Galleria l'anello si accende solo davanti ai portali.
+- **Chi non fa niente**: sbaglia sempre il bivio 1 e al primo giro non incontrava lo squalo. Ora gli passa sotto anche lì, e dal secondo
+  giro anche all'imbarco (`test_fermo_sul_fiume`: mai più di 35 s vuoti).
+- **L'asciugamano si vede**: quando arriva al mento un lembo a righe, sfocato, entra per un secondo dal bordo basso (`T_LEMBO`, `nanna_lembo.jpg`).
+- **Il labirinto (10, 11) è acceso** (`labirinto_cieli.gd`; `LabirintoCieli.attivo = false` lo toglie, la porta torna accanto all'approdo). Un palco di
+  griglia a 1,05 m con l'acqua del fiume a 35 cm sotto, che si inclina con la nave; lei ci nuota sotto e la griglia diventa una rete rosa sui cieli.
+  Quinte dipinte (`cieli_dipinti.py`). **I cieli dicono la verità**: per la strada giusta l'ora va avanti (alba, mezzogiorno, tramonto, notte), nei
+  quattro anelli sbagliati torna indietro. Il rientro di ogni anello è chiuso da un fondale finché non si è passati dall'incrocio, poi il
+  fondale sale: mai un vicolo cieco. Fogli, bambino e mano dalle buche: racconto, `innesti/fiume/31_racconto_falsi.tscn`.
+  Prove: `test_labirinto_cieli`; `test_strada` ci passa. Scatti: `labirinto_cieli.jpg`, `labirinto_incroci.jpg`.
+- **Il corridoio finale** (`lei_sotto_i_piedi.gd`, nodo `CorridoioFinale`): lei nuota a pancia in su sotto la griglia, al tuo passo, l'occhio che ti
+  segue; quando la nave pende l'onda la porta più su. Non prende, e in fondo va giù. `labirinto_corridoio.jpg`.
+- Al primo incrocio l'ora NON torna indietro (`INDIETRO[0]`): lì il giocatore deve cascarci, il dubbio viene al secondo.
+- **Mancano al labirinto**: i suoni suoi, il retro delle quinte in legno, l'ombra e il riflesso bugiardi, una quinta che da J1 nasconda i fogli di J2,
+  una prova coi tempi di un giocatore vero.
+- **Transenne cadute**: cadono sempre verso fuori, così nessun sorteggio può chiudere la fila.
+- **Raccordo con le rapide**: si sbocca al pianerottolo T del raccordo, poi C2 a piedi fino alla porta di servizio.
+
+## I tre passi, com'erano stati decisi
 1. **Collaudo a schermo della Galleria e delle scene**, in tutti gli stati e nei due preset: ninna nanna coi tempi nuovi, terzo giro, roccia
    leggera sì o no, millisecondi. Poi accendere con bambini-squalo la mano sul bordo e le unghie sulla chiusa, quando si vedono appoggiate.
 2. **Il labirinto dei cieli dipinti (10)**: ala nord del capannone (x da -41 a -31, z da -28,6 a -6,6), 4 x 9 celle, scena e generatore casuale

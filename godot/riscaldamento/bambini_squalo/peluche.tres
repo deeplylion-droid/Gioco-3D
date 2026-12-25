@@ -1,0 +1,13 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://shaders/creature/peluche.gdshader" id="1_q8h3s"]
+
+[resource]
+resource_name = "campione"
+render_priority = 0
+shader = ExtResource("1_q8h3s")
+shader_parameter/collo = null
+shader_parameter/occhio_a = null
+shader_parameter/occhio_b = null
+shader_parameter/raggio = null
+shader_parameter/ritorno = null

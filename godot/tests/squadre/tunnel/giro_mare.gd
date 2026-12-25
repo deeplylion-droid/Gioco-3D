@@ -241,12 +241,12 @@ func _costruisci_attorno(nomi: Array) -> void:
 		return false
 	sala._coda = sala._passi()
 	var tieni := [&"_pezzo", &"_pezzo_sezioni", &"_pezzo_fine", &"_mare_fuori", &"_luci", &"_lampada_gabbia", &"_oblo", &"_nebbia_viola",
-			&"_testa", &"_abisso_lampade", &"_abisso_lucine", &"_palombaro", &"_lei_crea", &"_galleria"]
+			&"_testa", &"_abisso_lampade", &"_abisso_lucine", &"_palombaro", &"_lei_crea", &"_galleria", &"_stazione", &"_galleria_bocca"]
 	while not sala._coda.is_empty():
 		var c: Callable = sala._coda.pop_front()
 		var m := c.get_method()
 		var a := c.get_bound_arguments()
-		if c.get_object() is MareFuori or c.get_object() is MareEntra or m in tieni:
+		if c.get_object() is MareFuori or c.get_object() is MareEntra or c.get_object() is StazioneTunnel or m in tieni:
 			if m == &"_pezzo" and not vicino.call(a[0], a[1]):
 				continue
 			if m in [&"_lampada_gabbia", &"_oblo"] and not vicino.call(a[1], a[1]):

@@ -208,7 +208,7 @@ func _process(_delta: float) -> void:
 ## Mentre la scena della fossa è in corso (lei visibile, affacciata, che scivola, fugge o prende) la sua lei sta nel
 ## gruppo AcquaDiLei.LEI_IN_SCENA: lei è qui, gli specchi d'acqua non la chiamano e il loro canto lontano tace.
 func _segna_in_scena() -> void:
-	if medusa == null:
+	if not is_instance_valid(medusa):
 		return
 	var attiva := medusa.visible and (fase == Fase.SBUCA or fase == Fase.GUARDA or fase == Fase.SCIVOLA
 			or fase == Fase.FUGA or fase == Fase.PRESA)

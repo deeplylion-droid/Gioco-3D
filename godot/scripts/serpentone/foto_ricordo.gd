@@ -57,6 +57,7 @@ func scatta() -> Image:
 	texture = ImageTexture.create_from_image(carta)
 	ultima = texture
 	_salva(carta)
+	FotoSpeciali.tieni(&"scivoli", carta)     # (nell'album: interfaccia)
 	scattata.emit(carta)
 	return carta
 
@@ -116,6 +117,7 @@ func _monta() -> void:
 	_lei.animazioni_inseguimento = true
 	_lei.gocce = false
 	_sv.add_child(_lei)
+	NastriPetto.su(_lei)
 	var ap := _lei.find_child("AnimationPlayer", true, false) as AnimationPlayer
 	if ap:
 		ap.stop()

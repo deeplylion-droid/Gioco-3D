@@ -21,7 +21,7 @@ const SEZIONE := "grafica"
 ## 2: glow e grana spenti di serie (riscontro dell'utente sulla v0.2.1).
 ## 4: la profondità di campo da sì/no diventa Mai / Solo nelle scene / Sempre: chi ce l'aveva accesa passa a «Solo nelle scene».
 ## 3: la grana di nuovo spenta per tutti, una volta (sulla 0.3.16 con la nebbia viola stonava: richiesta dell'utente).
-const VERSIONE := 4
+const VERSIONE := 5
 const POST_SHADER := preload("res://addons/grafica/post_processing.gdshader")
 
 const RISOLUZIONI: Array[Vector2i] = [
@@ -39,6 +39,7 @@ const PREDEFINITI := {
 	"limite_fps": 0,            # 0 = nessun limite
 	"fov": 62.0,                # verticale (circa 92° orizzontali in 16:9)
 	# Resa (dal preset)
+	"risoluzione_dinamica": true,  # se la scheda video non ce la fa il gioco abbassa da solo (RisoluzioneDinamica)
 	"scala_rendering": 1.0,
 	"upscaler": 0,              # 0 bilineare, 1 FSR 1, 2 FSR 2
 	"nitidezza_fsr": 0.2,       # 0 = massima nitidezza, 2 = minima (come in Godot)
@@ -83,10 +84,10 @@ const PREDEFINITI := {
 }
 
 const PRESET := {
-	"basso": {"scala_rendering": 0.67, "upscaler": 1, "nitidezza_fsr": 0.3, "antialiasing": 2,
+	"basso": {"scala_rendering": 0.67, "upscaler": 1, "nitidezza_fsr": 0.9, "antialiasing": 2,
 		"ombre": 0, "gi": 0, "nebbia": 0, "ssr": 0, "ssao": 0, "ssil": 0,
 		"qualita_texture": 0, "particelle": 0},
-	"medio": {"scala_rendering": 0.85, "upscaler": 1, "nitidezza_fsr": 0.25, "antialiasing": 2,
+	"medio": {"scala_rendering": 0.85, "upscaler": 1, "nitidezza_fsr": 0.7, "antialiasing": 2,
 		"ombre": 2, "gi": 0, "nebbia": 1, "ssr": 1, "ssao": 2, "ssil": 0,
 		"qualita_texture": 1, "particelle": 1},
 	"alto": {"scala_rendering": 1.0, "upscaler": 0, "nitidezza_fsr": 0.2, "antialiasing": 2,
@@ -125,6 +126,9 @@ var _lut_cache := {}
 var _salvataggio_pendente := false
 ## Vero mentre la qualità automatica prova i preset: un cambio così non è una scelta del giocatore.
 var prova_automatica := false
+## Quello che RisoluzioneDinamica abbassa sopra le scelte del giocatore, finché serve: non si salva e nelle opzioni non si vede.
+var riduzione := {}
+var risoluzione_dinamica: RisoluzioneDinamica
 ## La nebbia viola delle zone (NebbiaViola): una per tutto il gioco.
 var nebbia_viola: NebbiaViola
 ## I colori (LutViva), il vetro (Lente, livello 45) e le gocce (GocceOcchi, livello 46): si usano dalle loro funzioni statiche.
@@ -142,6 +146,8 @@ func _ready() -> void:
 	add_child(lut_viva)
 	nebbia_viola = NebbiaViola.new()
 	add_child(nebbia_viola)
+	risoluzione_dinamica = RisoluzioneDinamica.new()
+	add_child(risoluzione_dinamica)
 	_attiva_shader_avanzati()
 	get_tree().node_added.connect(_su_nodo_aggiunto)
 	applica_tutto.call_deferred()
@@ -180,6 +186,23 @@ func _attiva_shader_avanzati() -> void:
 
 func valore(chiave: String) -> Variant:
 	return valori.get(chiave, PREDEFINITI.get(chiave))
+
+
+## Il valore che si disegna adesso: la scelta del giocatore, o la riduzione che c'è sopra.
+func in_uso(chiave: String) -> Variant:
+	return riduzione.get(chiave, valori[chiave])
+
+
+## Mette la riduzione [param nuova] (RisoluzioneDinamica) al posto di quella di prima, applicando solo quello che cambia.
+func riduci(nuova: Dictionary) -> void:
+	var prima := riduzione
+	riduzione = nuova
+	var cambia := func(k: String) -> bool: return prima.get(k, valori[k]) != in_uso(k)
+	if ["scala_rendering", "upscaler", "nitidezza_fsr"].any(cambia):
+		_applica_scala()
+		_applica_post()     # (la nitidezza della Lente c'è solo senza FSR)
+	if ["ssil", "ssr", "nebbia"].any(cambia):
+		_applica_environment()
 
 
 ## Cambia un'impostazione, la applica subito e la salva.
@@ -260,6 +283,11 @@ func carica() -> void:
 		valori["grana"] = false
 	if int(cfg.get_value(SEZIONE, "versione", 1)) < 4:
 		valori["profondita_campo"] = 1 if bool(cfg.get_value(SEZIONE, "profondita_campo", true)) else 0
+	# (la 0.8.0 è più pesante: chi non ha mai scelto la qualità a mano rifà la prova, una volta sola. Chi ha una scelta
+	# automatica è sicuro; chi è sull'alto senza traccia di una scelta ha quello di serie da sempre, o l'ha scelto uguale)
+	if int(cfg.get_value(SEZIONE, "versione", 1)) < 5 and not OS.get_cmdline_args().has("--script") \
+			and (String(valori["scelta_automatica"]) != "" or String(valori["preset"]) == "alto"):
+		valori["qualita_provata"] = false
 
 
 func salva() -> void:
@@ -290,8 +318,6 @@ func _applica_chiave(chiave: String) -> void:
 	match chiave:
 		"modalita_finestra", "risoluzione", "vsync", "limite_fps":
 			_applica_finestra()
-		"scala_rendering", "upscaler", "nitidezza_fsr", "antialiasing", "qualita_texture":
-			_applica_viewport()
 		"ombre":
 			_applica_ombre()
 		"gi":
@@ -300,6 +326,9 @@ func _applica_chiave(chiave: String) -> void:
 		"particelle":
 			_applica_particelle()
 		"grana", "vignetta", "aberrazione", "gocce_occhi":
+			_applica_post()
+		"scala_rendering", "upscaler", "nitidezza_fsr", "antialiasing", "qualita_texture":
+			_applica_viewport()
 			_applica_post()
 		"luminosita", "color_grading":
 			_applica_environment()
@@ -342,13 +371,18 @@ func _applica_finestra() -> void:
 	Engine.max_fps = int(valori["limite_fps"])
 
 
+func _applica_scala() -> void:
+	var vp := get_viewport()
+	vp.scaling_3d_mode = [Viewport.SCALING_3D_MODE_BILINEAR, Viewport.SCALING_3D_MODE_FSR,
+		Viewport.SCALING_3D_MODE_FSR2][clampi(int(in_uso("upscaler")), 0, 2)]
+	vp.scaling_3d_scale = clampf(float(in_uso("scala_rendering")), 0.25, 2.0)
+	vp.fsr_sharpness = float(in_uso("nitidezza_fsr"))
+
+
 func _applica_viewport() -> void:
 	var vp := get_viewport()
 	var upscaler := int(valori["upscaler"])
-	vp.scaling_3d_mode = [Viewport.SCALING_3D_MODE_BILINEAR, Viewport.SCALING_3D_MODE_FSR,
-		Viewport.SCALING_3D_MODE_FSR2][clampi(upscaler, 0, 2)]
-	vp.scaling_3d_scale = clampf(float(valori["scala_rendering"]), 0.25, 2.0)
-	vp.fsr_sharpness = float(valori["nitidezza_fsr"])
+	_applica_scala()
 	var aa := int(valori["antialiasing"])
 	vp.screen_space_aa = Viewport.SCREEN_SPACE_AA_FXAA if aa == 1 else (
 		Viewport.SCREEN_SPACE_AA_SMAA if aa == 2 else Viewport.SCREEN_SPACE_AA_DISABLED)
@@ -436,7 +470,7 @@ func _applica_environment() -> void:
 	var rid := env.get_rid()
 	# Nebbia: volumetrica se possibile; con "semplice" una nebbia di profondità
 	# con lo stesso colore, che non reagisce alle luci ma costa poco.
-	var nebbia := int(valori["nebbia"])
+	var nebbia := int(in_uso("nebbia"))
 	if base["volumetric_fog_enabled"]:
 		env.volumetric_fog_enabled = nebbia > 0
 		env.fog_enabled = base["fog_enabled"] or nebbia == 0
@@ -445,11 +479,11 @@ func _applica_environment() -> void:
 			env.fog_density = base["volumetric_fog_density"] * 0.35
 			env.fog_sky_affect = 0.0
 		# (all'ultra la nebbia è più fine; in profondità bastano 64 fette, 96 all'ultra)
-		var dim: int = [48, 96, 128][nebbia] if int(valori["ssr"]) >= 2 else [48, 64, 96][nebbia]
+		var dim: int = [48, 96, 128][nebbia] if int(in_uso("ssr")) >= 2 else [48, 64, 96][nebbia]
 		RenderingServer.environment_set_volumetric_fog_volume_size(dim, 96 if nebbia == 2 else 64)
 		RenderingServer.environment_set_volumetric_fog_filter_active(nebbia >= 1)
 	# Riflessi nello spazio schermo
-	var ssr := int(valori["ssr"])
+	var ssr := int(in_uso("ssr"))
 	env.ssr_enabled = base["ssr_enabled"] and ssr > 0
 	env.ssr_max_steps = [16, 32, 64, 96][ssr]
 	RenderingServer.environment_set_ssr_half_size(ssr < 3)
@@ -459,7 +493,7 @@ func _applica_environment() -> void:
 	if ssao > 0:
 		RenderingServer.environment_set_ssao_quality(ssao as RenderingServer.EnvironmentSSAOQuality,
 			ssao <= 2, 0.5, 2, 50.0, 300.0)
-	var ssil := int(valori["ssil"])
+	var ssil := int(in_uso("ssil"))
 	env.ssil_enabled = base["ssil_enabled"] and ssil > 0
 	if ssil > 0:
 		RenderingServer.environment_set_ssil_quality(ssil as RenderingServer.EnvironmentSSILQuality,
@@ -543,9 +577,13 @@ func _applica_post() -> void:
 	m.set_shader_parameter("grana", 1.0 if valori["grana"] else 0.0)
 	m.set_shader_parameter("vignetta", 1.0 if valori["vignetta"] else 0.0)
 	m.set_shader_parameter("aberrazione", 1.0 if valori["aberrazione"] else 0.0)
-	lente.imposta(Lente.BORDI * Preferenze.parte(&"bordi") if valori["vignetta"] else 0.0, Lente.NITIDEZZA,
+	# (con l'FSR la nitidezza la mette già lui: due insieme facevano aloni attorno ai bordi e grana nel buio)
+	lente.imposta(Lente.BORDI * Preferenze.parte(&"bordi") if valori["vignetta"] else 0.0,
+			Lente.NITIDEZZA if int(in_uso("upscaler")) == 0 else 0.0,
 			1.0 if lut_viva.usata() else float(valori["luminosita"]),
 			1.0 if valori["grana"] else 0.0, 1.0 if valori["aberrazione"] else 0.0)
+	# (al preset basso niente fuoco perso ai lati e niente retina: la lente resta quasi sempre asciutta)
+	lente.povera = int(valori["particelle"]) == 0
 	_gocce.massimo = ceili((GocceOcchi.N_BASSO if int(valori["particelle"]) == 0 else GocceOcchi.N) * Preferenze.parte(&"gocce"))
 	if not valori["gocce_occhi"]:
 		GocceOcchi.asciuga()

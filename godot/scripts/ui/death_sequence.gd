@@ -161,7 +161,8 @@ func _comincia_presa(quale: StringName) -> void:
 	if p:
 		_camera_da = p.camera.global_transform
 	_crea_anello()
-	_presa.comincia(_lei as MedusaAffacciata, _camera_da, quale)
+	var specchio := AcquaDiLei.chi_la_usa()
+	_presa.comincia(_lei as MedusaAffacciata, _camera_da, quale, specchio.pelo_a(specchio._punto) if specchio and specchio._punto else NAN)
 
 
 func _process(delta: float) -> void:
@@ -274,6 +275,15 @@ func _svegliati() -> void:
 			await get_tree().physics_frame
 	var p := GameState.player
 	if p == null or not is_instance_valid(p) or not is_inside_tree():
+		queue_free()
+		return
+	# (preso nelle pozze: le prime tre volte non ti rimette dov'eri, ti ricovera; RicoveroInfermeria, squadra infermeria)
+	var letto := RicoveroInfermeria.pronto(cause)
+	if letto:
+		Cerotti.aggiorna_tutti()
+		if is_instance_valid(_ninna):
+			Audio.dissolvi(_ninna, 1.4)
+		await letto.sveglia(_palpebre)
 		queue_free()
 		return
 	var tracce := TiRimetteAPosto.prepara(p, cause != &"caduta")

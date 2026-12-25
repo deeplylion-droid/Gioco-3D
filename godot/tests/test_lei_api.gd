@@ -70,6 +70,10 @@ func _run() -> void:
 	var visti: Array = []
 	Lei.segno_cambiato.connect(func(_s: Node3D, s: StringName, _q: Vector3) -> void: visti.append(s))
 
+	# (l'acqua parla come lei: mai un'uscita senza specchio, mai acqua ferma senza di lei)
+	var parole: Array = []
+	WaterManager.lingua.stato_cambiato.connect(func(x: int, _q: Vector3) -> void: parole.append(x))
+
 	print("1. La guida spenta")
 	check(Lei.umore == CervelloLei.Umore.CURIOSA, "al blackout la bambola si sveglia: curiosa")
 	Lei.specchio(&"p0", &"prova", a, lista[0], {&"p1": 6.0}, [Vector3(0, 0, -5), Vector3(6, 0, -5)])
@@ -85,6 +89,15 @@ func _run() -> void:
 		await get_tree().physics_frame
 	await _fisica(30)
 	check(visti == [&"arriva", &"specchio", &"fuori", &"calma"], "l'acqua lo racconta: %s" % [visti])
+	var L := LinguaAcqua.Stato
+	check(parole == [L.ARRIVA, L.SPECCHIO, L.ESCE, L.CALMA], "e l'acqua lo dice: %s" % [parole])
+	parole.clear()
+	a.chiama()
+	await _fisica(100)
+	a.lascia()
+	await _fisica(5)
+	check(parole == [L.ARRIVA, L.CALMA], "avviso annullato: torna calma (%s)" % [parole])
+	visti.clear()
 	check(massimo > 0.95, "vicinanza fino a %.2f" % massimo)
 
 	print("2. La guida accesa")
@@ -145,5 +158,55 @@ func _run() -> void:
 	f._dir = Vector3.BACK
 	await _fisica(60)
 	check(not Lei.vede() and f.light_energy < 0.01, "a occhio chiuso è buio e non ti vede")
+
+	print("5. I due modi di guardarti")
+	var medusa := MedusaAffacciata.new()
+	medusa.model = LeiOblo.MODELLO
+	medusa.animazioni_inseguimento = true
+	_r.add_child(medusa)
+	medusa.global_position = Vector3(30, 0, -20)
+	for giro in [false, true]:
+		if giro:
+			Regista.fatto(&"ultima_nota")
+		_p.teleport(Vector3(30, 0.05, -12))
+		await _fisica(60)
+		var ero := _p.camera.global_position
+		_p.teleport(Vector3(34, 0.05, -12))
+		await _fisica(12)
+		var ora := _p.camera.global_position
+		var d := Lei.sguardo(medusa, ora)
+		check(d.distance_to(ora if giro else ero) < 0.3, "dopo l'ultima nota ti riconosce: è già dove sei" if giro else "prima dello show è curiosa: guarda dov'eri un momento fa")
+		await _fisica(50)
+		check(Lei.sguardo(medusa, _p.camera.global_position).distance_to(ora) < 0.3, "       e poi ti ritrova")
+	Lei.umore = CervelloLei.Umore.BAMBOLA
+	_p.teleport(Vector3(30, 0.05, -12))
+	_p.look_at_point(medusa.get_eye_position() + Vector3(0, 0, 40))
+	await _fisica(150)
+	Lei.sguardo(medusa, _p.camera.global_position)
+	_p.teleport(Vector3(33, 0.05, -12))
+	_p.look_at_point(medusa.get_eye_position())
+	await _fisica(150)
+	check(Lei.sguardo(medusa, _p.camera.global_position).x < 30.5, "la bambola: finché la guardi non si muove")
+
+	print("6. Le tre sagome della minaccia")
+	var ap := medusa.find_child("AnimationPlayer", true, false) as AnimationPlayer
+	var ricordi := preload("res://scripts/game/stato_lei.gd")
+	Lei._sfide_risposte = ricordi.sfide
+	medusa.global_position = Vector3(30, 0, -20)
+	_p.teleport(Vector3(30, 0.05, -12))
+	check(Lei.sagoma(ap) == 0, "da lontano si allunga")
+	_p.teleport(Vector3(30, 0.05, -17.5))
+	check(Lei.sagoma(ap) == -1, "da vicino, senza motivo, decide il turno")
+	medusa.global_position.y = 1.2
+	check(Lei.sagoma(ap) == 1, "sopra di te fa il ragno")
+	ricordi.sfidata()
+	check(Lei.sagoma(ap) == 2 and Lei.sagoma(ap) == 1, "l'hai sfidata: sta ferma e scatta, una volta per sfida")
+	var prima := &""
+	var uguali := 0
+	for k in 12:
+		var clip := MedusaAffacciata.clip_da_suonare(ap, MedusaAffacciata.MINACCE[0])
+		uguali += int(clip == prima)
+		prima = clip
+	check(uguali == 0, "mai la stessa due volte di fila")
 	print("RISULTATO: %d controlli ok, %d falliti" % [_ok, _ko])
 	get_tree().quit(0 if _ko == 0 else 1)

@@ -85,7 +85,7 @@ const ACQUA_NUOVA := true
 ## I teatrini dei sette posti lungo l'anello (ScenaGiostra). Falso: al loro posto torna la roccia.
 const SCENE := true
 ## I pannelli di roccia da 5 mila triangoli (con le normali di quelli da 40 mila) al posto di quelli interi: ce ne sono 282.
-const ROCCIA_LEGGERA := false
+const ROCCIA_LEGGERA := true
 ## I fari sommersi con LUCI_GIOSTRA: colore, energia, portata.
 const FARO_COLORE := Color(0.84, 0.93, 0.82)
 const FARO_ENERGIA := 1.0
@@ -94,6 +94,7 @@ const FARO_RAGGIO := 4.2
 var acqua: FiumeAcqua
 var giostra: FiumeGiostra
 var galleria: GalleriaNanna
+var labirinto: LabirintoCieli
 var ninna: NinnaNanna
 ## I teatrini della giostra (ScenaGiostra), per nome.
 var scene := {}
@@ -212,6 +213,12 @@ func _costruisci() -> void:
 		galleria.casa = self
 		add_child(galleria)
 		await galleria.costruisci(_pausa)
+		if LabirintoCieli.attivo:
+			labirinto = LabirintoCieli.new()
+			labirinto.name = "Labirinto"
+			labirinto.casa = self
+			add_child(labirinto)
+			await labirinto.costruisci(_pausa)
 		ninna = NinnaNanna.new()
 		ninna.name = "NinnaNanna"
 		ninna.casa = self
@@ -1142,7 +1149,8 @@ func _lampada_rossa(pos: Vector3, verso: Vector3, roccia: Node3D = null) -> void
 		var pi := l.get_node("Piastra") as Node3D
 		var dietro := to_local(pi.global_position) - n * LampadaMuro.PIASTRA.z * 0.5
 		var punto: Vector3 = await _su_roccia(roccia, dietro, n, LampadaMuro.PIASTRA.x * 0.5 - 0.01, LampadaMuro.PIASTRA.y * 0.5 - 0.01)
-		l.position += n * ((punto - dietro).dot(n) + 0.001)
+		# (la roccia leggera ha facce grandi: fra un punto e l'altro della griglia la piastra restava a più di 5 mm, qui entra di 6)
+		l.position += n * ((punto - dietro).dot(n) + (-0.006 if ROCCIA_LEGGERA else 0.001))
 	_luce(l.position + verso.normalized() * 0.3, Color(1.0, 0.18, 0.12), 2.6, 9.0)
 
 
@@ -2614,10 +2622,18 @@ var dati_pile := {}
 var pile_salvate: Resource
 
 
+## La fila dell'imbarco a piedi, dall'ingresso alla cabina (coordinate del fiume), per i giocatori finti dei test: dritti in fondo. Il
+## bagnino in coda (BagninoInFila) sta di lato, a destra, e si passa senza girargli intorno.
+static func fila_a_piedi() -> Array[Vector3]:
+	return [FINE_FILA]
+
+
 ## Le pile a sud dell'approdo stanno dove adesso c'è la Galleria: nel file restano, qui si saltano.
 static func _senza_galleria(d: Dictionary) -> Dictionary:
 	var out := d.duplicate()
-	var fuori := func(xf: Transform3D) -> bool: return not (xf.origin.x < MURO_APPRODO and xf.origin.z > PORTA_Z + 2.3)
+	# (e col labirinto anche quelle a nord: lì cominciano le scale)
+	var fuori := func(xf: Transform3D) -> bool: return not (xf.origin.x < MURO_APPRODO and (xf.origin.z > PORTA_Z + 2.3
+			or (LabirintoCieli.attivo and xf.origin.z < PORTA_Z - 2.5)))
 	for q: Array in [["casse", ""], ["cartone", ""], ["aperte", ""], ["casse_sciolte", ""], ["scatole", "tinte_scatole"],
 			["colorate", "tinte_colorate"]]:
 		var xf := []
@@ -3129,7 +3145,10 @@ func _imbarco() -> void:
 			if _randf() < 0.12:
 				# una transenna caduta
 				var t := _metti("transenna", tp + lato * sgn * 0.5, rot + _randf_range(-20.0, 20.0))
-				t.rotation_degrees.x = 88.0
+				# (sempre verso fuori: cadendo tutte dallo stesso verso, quelle di un lato finivano 70 cm dentro il passaggio e
+				# qualche sorteggio chiudeva la fila; collaudo, 24 dicembre)
+				var cade := signf((Basis(Vector3.UP, deg_to_rad(t.rotation_degrees.y)) * Vector3.BACK).dot(lato * sgn))
+				t.rotation_degrees.x = 88.0 * cade
 				_a_terra(t)   # (prima a 27 cm a occhio: restava 5 mm sopra il pavimento)
 				# a terra anche lei ferma i piedi (prima ci si passava attraverso)
 				var fc := CollisionShape3D.new()
@@ -3294,7 +3313,7 @@ func _approdo() -> void:
 	_lampada_calda(Vector3(X0, 3.0, PORTA_Z - 1.6), 90.0, 3.0)
 	if not NANNA:      # (il rosso entrava dal portale e spegneva il blu della Galleria: in fondo si vede solo la calda)
 		_lampada_rossa(Vector3(X0, 2.9, PORTA_Z + 1.4), Vector3(1, -0.6, 0))
-	for z in ([-14.0] if NANNA else [-14.0, 14.0]):
+	for z in ([] if LabirintoCieli.attivo else [-14.0] if NANNA else [-14.0, 14.0]):      # (il palco la porterebbe ad altezza testa)
 		_lampada_calda(Vector3(xm - 0.15, 3.0, z), -90.0, 2.5 if z < 0.0 else 0.0)
 
 
@@ -3306,9 +3325,11 @@ func _approdo_galleria() -> void:
 	sc.name = "Scaletta"
 	# (i corrimano stanno sull'orlo: non ci si passa attraverso)
 	_muro_box(Vector3(0.8, 0.75, 0.5), Vector3(APPRODO.x + 1.1, 0.375, 2.37), null)
-	_a_terra(_metti("ciambella", Vector3(X0 + 1.0, 0, PORTA_Z - 2.5), 15.0))
-	_metti("salvagente", Vector3(-35.9, 0, PORTA_Z - 2.7), 0.0)
-	_ostacolo(Vector3(-35.9, 0, PORTA_Z - 2.7), 0.5, 1.4)
+	# (col labirinto davanti alla porta scende la sua scala: la ciambella e il salvagente stanno dall'altra parte)
+	_a_terra(_metti("ciambella", Vector3(-31.6, 0, -2.2) if LabirintoCieli.attivo else Vector3(X0 + 1.0, 0, PORTA_Z - 2.5), 15.0))
+	var xs := -36.9 if LabirintoCieli.attivo else -35.9
+	_metti("salvagente", Vector3(xs, 0, PORTA_Z - 2.7), 0.0)
+	_ostacolo(Vector3(xs, 0, PORTA_Z - 2.7), 0.5, 1.4)
 	_metti("ciabatta", Vector3(-38.9, 0, -1.7), 200.0)
 	PolaroidPhoto.metti(self, 16, Vector3(X0 + 0.45, 0.03, 2.0), 140.0)
 

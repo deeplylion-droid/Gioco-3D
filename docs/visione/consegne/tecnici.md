@@ -78,3 +78,40 @@ Fermo per decisione del coordinatore, si riprende dal 30 dicembre.
 
 Solo dopo: i peluche (9), il covo (10), la conta (11), che è un **nascondino coi ripari** (`DECISIONI.md`): il testo del reparto, col «fermo» quando
 apre l'occhio, su questo punto è superato e i ripari vanno disegnati nella pianta già al passo 2.
+
+## Il deposito dei premi, tappa 1 (0.8.0)
+Lo spazio è confermato: la sonda, provata su un box più largo (1130 mesh lette), non trova niente nel volume del deposito né sotto il boccaporto.
+
+**Cosa vede il giocatore.** A due passi dal lettore qualcosa gli urta la gamba e la tessera non c'è più: un alone caldo corre lungo il muro e
+si tuffa nella bocca dello scivolo (in fondo al magazzino, a sinistra entrando). Meno di tre secondi al buio, poi il canyon sud: pile alte quattro
+metri avvolte nel film, che si accendono da dentro quando l'alone ci passa dietro (caldo, piccolo, basso) o quando passa lei (rosa, largo). La
+sala col boccaporto, da cui il rosa sale ogni dodici secondi e disegna le ombre dei sei ripari. Il buco nel muro, il covo, la tessera su una cassa.
+La passerella nord, il canyon nord, il montacarichi che sale in otto secondi fino a due passi dal lettore.
+
+**Com'è fatto.** `scripts/risalita/deposito/`: `deposito_a_richiesta` (caricamento, vani nel muro del magazzino), `deposito_premi` (la stanza),
+`scivolo_pacchi` (sul `BinarioTubo` della torre), `montacarichi`, `tessera_rubata` (furto e stato), `taglia_muro`. Il film è
+`shaders/risalita/film_estensibile.gdshader`. Tutto da codice: nessuna texture, nessun modello, nessun suono nuovo. Checkpoint 162, 164 e 166 (dopo lo show, 159); la serranda passa da 160 a 169.
+
+**Diverso dal documento.** La bocca è a z 28,8 e non accanto al lettore, così i due canyon fanno davvero zigzag. L'alone dell'agnellino è caldo e non
+rosa: il rosa è solo di lei, e si impara prima quale seguire. Dal magazzino spariscono due scaffali e tre mucchi, che stavano davanti alle due bocche.
+
+**Indietro:** `RisalitaGioco.deposito_attivo = false`.
+
+## Il deposito dei premi, tappa 2
+Sei scatti: `docs/visione/scatti/tecnici/deposito.jpg`.
+
+**La sala dei premi.** Un paradiso: in faccia a chi entra 64 agnellini grandi e lui (`ParetePeluche`, di bambini-squalo), scaffali di peluche piccoli
+in otto colori fino al soffitto, la macchinetta con la pinza che pesca da sola, i palloni nella rete, tre file di lampadine calde. Lei è solo il rosa che
+sale dal boccaporto. Trovato lui, i peluche davanti al buco cadono ai lati e l'agnellino corre nel covo. **Il covo.** Ventuno tessere con una faccia a
+pastello, il ventiduesimo gancio vuoto, otto prove di te sempre di spalle, il foglio con le due regole della conta. Un getto sulla paletta e la tua
+tessera scende dalla rulliera; prenderla è un checkpoint (167). **La conta** (`ContaLei`, `ContaDeposito`, di jilly-mente). Le file di luci si spengono una
+alla volta. Il montacarichi è in alto: lo chiama l'argano sulla passerella, fa rumore (lei lo sente) e la cabina ci mette 30 secondi, con le sue
+lampadine da festa. Una volta sola, mentre cerca, i peluche vicini a te guardano dove sei nascosto. Passata la tessera, da sotto il pavimento
+ricomincia a contare.
+
+**Diverso dal progetto.** I ripari veri sono due, sulla passerella; sul lato sud ci sono due pile basse, perché quelle alte coprivano la parete a chi entra.
+Tessere grandi il doppio del vero, per leggere le facce. La mia prima versione di conta e parete, mai entrata nel gioco, sta in
+`scartati/tecnici_deposito/`.
+
+**File.** `scripts/risalita/deposito/`: `sala_premi`, `scaffali_peluche`, `covo_deposito`, `argano_montacarichi`. `shaders/risalita/peluche.gdshader`,
+`tools/blender/tecnici_peluche.py`, `assets_src/tecnici/deposito/genera_covo.py`. 2,6 MB importati. Tetti in `docs/visione/bilanci/deposito.json`.

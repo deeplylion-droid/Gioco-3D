@@ -19,12 +19,17 @@ const PARTENZE := [
 	{"id": "inizio", "nome": "Inizio", "nota": "nuova partita"},
 	{"id": "sala_pompe", "nome": "Sala pompe", "nota": "le pompe da riavviare, poi la lezione"},
 	{"id": "risalita", "nome": "Risalita", "nota": "dopo la sala generatori"},
+	{"id": "rapide", "nome": "Rapide", "nota": "la porta tiepida, dopo la sala pompe"},
 	{"id": "fiume", "nome": "Fiume lento", "nota": "all'ingresso del fiume"},
 	{"id": "pozze", "nome": "Stanza delle pozze", "nota": "all'ingresso, l'enigma da fare"},
+	{"id": "camerini", "nome": "Camerini", "nota": "dietro la porta degli artisti"},
+	{"id": "passerella", "nome": "Passerella", "nota": "al teatro d'ombre, dopo lo spettacolo"},
+	{"id": "vasca_show", "nome": "Vasca dello show", "nota": "in cima alla tribuna, lo spettacolo delle quattro"},
 	{"id": "sala_buio", "nome": "Sala al buio", "nota": "alla serranda, prima del giro della luce e della fossa"},
 	{"id": "torre", "nome": "Torre degli scivoli", "nota": "oltre il portone"},
 	{"id": "inseguimento", "nome": "Inseguimento", "nota": "le condotte, dal fondo della torre"},
 	{"id": "tunnel", "nome": "Tunnel sottomarino", "nota": "dopo SB1, all'ingresso del tunnel"},
+	{"id": "stazione", "nome": "La stazione", "nota": "il tunnel, quaranta metri prima della campana di vetro"},
 	{"id": "abisso", "nome": "L'abisso", "nota": "il tunnel di vetro, prima della galleria bassa"},
 	{"id": "portello", "nome": "Il portello", "nota": "l'ultimo tratto del tunnel, poi il finale"},
 	{"id": "finale", "nome": "Finale, passo per passo", "nota": "dopo il portello; i tasti 1-9 saltano alle fasi", "scena": "res://scenes/racconto/finale_passo.tscn"},
@@ -67,7 +72,9 @@ static func parti(albero: SceneTree, id: String) -> bool:
 	GameState.prepara_ripresa(d)
 	if notti > 0:
 		GameState.riprende = {"notti": notti, "dorme": FotoDiChiDorme.immagine(notti) != null}
-	albero.change_scene_to_file(SCENA_CARICAMENTO)
+	# (la schermata di caricamento apre sempre la sala: una zona che è ancora un livello a sé, la vasca dello show, si apre da sola)
+	var scena := String(d.get("scene", ""))
+	albero.change_scene_to_file(SCENA_CARICAMENTO if scena == GameState.SCENA_SALA else scena)
 	return true
 
 

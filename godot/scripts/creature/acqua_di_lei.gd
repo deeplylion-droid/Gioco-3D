@@ -459,6 +459,13 @@ func _sotto(q: Node3D) -> Vector3:
 # --- Ogni fotogramma ---------------------------------------------------------------------------------------------
 
 func _physics_process(delta: float) -> void:
+	# (stava sotto uno specchio di un'altra zona, e quella zona è stata tolta: se ne va anche da qui, e si ricrea)
+	if fase != Fase.LONTANA and not is_instance_valid(_lei):
+		_assicura_lei()
+		_cambia(Fase.LONTANA)
+		if _proprietaria == self:
+			_proprietaria = null
+		return
 	_t += delta
 	var p := GameState.player
 	# nessuno specchio tiene lei da lontano: col giocatore fuori dalla zona se ne va (non mentre è fuori dall'acqua)
@@ -513,6 +520,7 @@ func _physics_process(delta: float) -> void:
 			vicinanza = 1.0
 			_aggiorna_viso()
 			_girala_verso(p)
+			_piegala(risposte.verso() if con_senso() else 0.0, delta)
 			if _t >= _durata:
 				_cambia(Fase.SU)
 				if modo == Modo.MANO:
@@ -524,6 +532,7 @@ func _physics_process(delta: float) -> void:
 			vicinanza = 1.0
 			_aggiorna_viso()
 			_girala_verso(p)
+			_piegala(risposte.verso() if con_senso() else 0.0, delta)
 			var vicino := p != null and is_instance_valid(p) \
 					and _in_pianta(p.global_position, _punto.global_position) <= (portata_mano if modo == Modo.MANO else portata)
 			if con_senso() and modo == Modo.INTERA:
@@ -535,6 +544,7 @@ func _physics_process(delta: float) -> void:
 		Fase.BEVE:
 			vicinanza = 1.0
 			_aggiorna_viso()
+			_piegala(1.0, delta)
 			if _t >= TreRisposte.BEVE:
 				_calma = TreRisposte.CALMA_SUA
 				# Adesso ti vuole bene: se sei rimasto lì, ti prende.
@@ -547,6 +557,7 @@ func _physics_process(delta: float) -> void:
 			_aggiorna_viso()
 		Fase.SCENDE:
 			vicinanza = clampf(1.0 - _t / maxf(_durata, 0.01), 0.0, 1.0)
+			_piegala(0.0, delta)
 			if _t >= _durata:
 				_lei.visible = false
 				_luce.visible = false
@@ -809,6 +820,8 @@ var _affiora_k := 0.0
 var _affiora_dir := 1.0
 var _affiora_tempo := 1.1
 var _spruzzata_giocando := false
+var _affiora_gesto := false
+var _affiora_attesa := 0.0
 
 
 ## Esce solo fino alle spalle in [param punto], girata verso [param guarda], col busto sott'acqua e l'occhio
@@ -823,6 +836,7 @@ func affiora(punto: Node3D, guarda: Vector3, occhio_sul_pelo := 0.72, clip := "a
 	_fine_giro = false
 	_punto = punto
 	annuncio = &""
+	_affiora_attesa = 0.0
 	_spruzzata_giocando = false
 	_lei.reparent(self, false)
 	_viso_mano(false)
@@ -841,6 +855,11 @@ func affiora(punto: Node3D, guarda: Vector3, occhio_sul_pelo := 0.72, clip := "a
 	if guarda.distance_to(_lei.global_position) > 0.1:
 		_lei.look_at(guarda, Vector3.UP, true)
 	_lei.segui_con_la_testa(0.0, 0.01)
+	# (il gesto vero sale da sé: prima una mano, poi l'altra, poi l'occhio; senza, sale il nodo)
+	_affiora_gesto = not _lei.gesto(&"affiora", &"affacciata", 0.0).is_empty()
+	if _affiora_gesto:
+		_affiora_k = 1.0
+		_lei.global_position.y = _affiora_y
 	_lei.visible = true
 	_luce.reparent(self, false)
 	_brilla(true)
@@ -856,6 +875,10 @@ func affiora(punto: Node3D, guarda: Vector3, occhio_sul_pelo := 0.72, clip := "a
 func immergi(secondi := 0.9) -> void:
 	if fase == Fase.AFFIORA and _affiora_dir > 0.0:
 		_affiora_dir = -1.0
+		if _affiora_gesto and not _lei.gesto(&"scivola_sotto", &"affacciata", 0.15).is_empty():
+			# (sotto a 0,95 s: il nodo scende solo dopo, quando non si vede più)
+			_affiora_attesa = 0.95
+			secondi = 0.2
 		_affiora_tempo = maxf(secondi, 0.05)
 		_lei.segui_con_la_testa(0.0, 0.2)
 
@@ -863,6 +886,10 @@ func immergi(secondi := 0.9) -> void:
 func _affiorata(delta: float) -> void:
 	vicinanza = 0.85
 	punto_luce = _lei.global_position + Vector3.UP * 1.2
+	if _affiora_attesa > 0.0:
+		_affiora_attesa -= delta
+		_aggiorna_viso()
+		return
 	_affiora_k = clampf(_affiora_k + _affiora_dir * delta / _affiora_tempo, 0.0, 1.0)
 	var e := _affiora_k * _affiora_k * (3.0 - 2.0 * _affiora_k)
 	_lei.global_position.y = _affiora_y - AFFIORA_DA * (1.0 - e)
@@ -903,6 +930,9 @@ func _esci() -> void:
 	_sente_t = 0.0
 	_calma = -1.0
 	risposte.azzera()
+	_piega = 0.0
+	_piega_messa = 0.0
+	_viso_fa = 0
 	_viso.dichiara(0.0)
 	_lei.segui_con_la_testa(0.0, 0.01)
 	if modo == Modo.MANO:
@@ -951,6 +981,13 @@ func _esci_mano() -> void:
 
 
 func _prendi() -> void:
+	# (la prima volta che ti tocca non uccide: «Ce l'hai»)
+	if CeLHai.puo(self):
+		var c := CeLHai.comincia(self)
+		if c:
+			_cambia(Fase.PRESA)
+			c.finito.connect(func() -> void: _scendi(false))
+			return
 	_ultima_presa = SensoDiLei.adesso()
 	_cambia(Fase.PRESA)
 	if modo == Modo.MANO:
@@ -1025,6 +1062,7 @@ func _scendi(da_respinta: bool) -> void:
 			Audio.suona(&"atterraggio_acqua", dove, -2.0 if modo == Modo.MANO else 2.0, 1.2 if modo == Modo.MANO else 0.6))
 	_cambia(Fase.SCENDE)
 	if da_respinta:
+		_STATO.sfidata()
 		respinta.emit()
 
 
@@ -1344,7 +1382,8 @@ func _anima(nome: String, fondi := 0.0) -> float:
 	var ap := _ap()
 	if ap == null or not ap.has_animation(n):
 		return 1.0
-	ap.play(n, fondi)
+	n = MedusaAffacciata.clip_da_suonare(ap, n)      # (incombe ha tre sagome che si alternano)
+	ap.play(n, 0.25 if n != _lei.animazione and fondi < 0.25 else fondi)
 	return ap.get_animation(n).length
 
 
@@ -1384,6 +1423,37 @@ func _girala_verso(p: Node3D) -> void:
 	guarda.y = _lei.global_position.y
 	if guarda.distance_to(_lei.global_position) > 0.1:
 		_lei.look_at(guarda, Vector3.UP, true)
+		_piega_messa = 0.0
+
+
+## Il gesto che dice che acqua è (niente scritte): dalla chiara si ritrae a occhio strizzato, verso la sua si sporge con la
+## pupilla larga. [param verso] da -1 a 1 (TreRisposte.verso). Sempre un verso solo, mai avanti e indietro.
+const PIEGA_VIA := 16.0
+const PIEGA_VERSO := 12.0
+var _piega := 0.0
+var _piega_messa := 0.0
+var _viso_fa := 0
+
+
+func _piegala(verso: float, delta: float) -> void:
+	if modo == Modo.MANO or _lei == null:
+		return
+	# (il ritrarsi è uno scatto, lo sporgersi è lento: ha sete)
+	var gradi := verso * (PIEGA_VERSO if verso > 0.0 else PIEGA_VIA)
+	_piega = lerpf(_piega, gradi, 1.0 - exp(-delta * (14.0 if verso < 0.0 else 5.0)))
+	_lei.rotate_object_local(Vector3.RIGHT, deg_to_rad(_piega - _piega_messa))
+	_piega_messa = _piega
+	var fa := int(signf(verso))
+	if fa == _viso_fa:
+		return
+	_viso_fa = fa
+	if _lei.volto == null or fase == Fase.BEVE:
+		return
+	_lei.volto.palpebra(0.6 if fa < 0 else 0.0, 0.12 if fa < 0 else 0.35)
+	_lei.volto.pupilla([0.55, 1.0, 1.8][fa + 1], 0.12 if fa < 0 else 0.6)
+	_lei.volto.sorriso(0.7 if fa > 0 else 0.0, 0.7)
+	if fase == Fase.SU:
+		_lei.segui_con_la_testa(0.25 if fa < 0 else 1.0, 0.2)
 
 
 ## Il tempo dell'animazione in cui la radice è [param sotto] m sotto la quota della fine (salita) o dell'inizio

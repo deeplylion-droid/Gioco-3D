@@ -28,6 +28,7 @@ func comincia(causa: StringName) -> void:
 	corpo.gesti.interrompi()
 	corpo._ozio_fase = -1.0
 	tipo = causa
+	_fine_viso()
 	t = 0.0
 	_fatti.clear()
 	corpo.lancia(Corpo.Lancia.APPESA)
@@ -49,6 +50,112 @@ func comincia(causa: StringName) -> void:
 			d.vai(Transform3D(Corpo.base_mano(Vector3(-0.2, 0.7, -0.8), Vector3(0.1, 0.5, 0.9)), Vector3(0.18, -0.16, -0.36)), &"difesa", 0.32, true)
 
 
+# --- La morte col viso ---------------------------------------------------------------------------------------------------
+
+## Quando lei ti prende il viso (MorteLei, «pupilla») la tua sinistra le si mette contro la guancia e spinge; la destra di
+## lei le chiude il polso, piano, e la porta giù. Il braccio non lotta più: resta il segno acceso.
+static var viso := true
+const TOCCA := 0.50         # il palmo le arriva sulla guancia (s della presa)
+const PRESO := 0.95         # la mano di lei è sul polso
+const GIU := 1.12           # comincia a scendere: da 1,4 s il suo occhio è libero
+const FONDO := 1.80
+
+var _presa_viso: Node
+var _di_lei: PresaDiLei
+
+
+func _cerca_viso() -> void:
+	var seq: Node = null
+	for n in get_tree().root.get_children():
+		if n is CanvasLayer and n.get(&"_presa") != null:
+			seq = n
+	if seq == null:
+		seq = GameState._death_sequence
+	var p: Variant = seq.get(&"_presa") if is_instance_valid(seq) else null
+	if viso and p is MorteLei and (p as MorteLei).quale == &"pupilla" and is_instance_valid((p as MorteLei).lei):
+		comincia_viso(p as MorteLei)
+
+
+func comincia_viso(p: MorteLei) -> void:
+	_presa_viso = p
+	var sk: Skeleton3D = null
+	for q in p.lei.find_children("*", "Skeleton3D", true, false):
+		if (q as Skeleton3D).find_bone("mano.R") >= 0:
+			sk = q
+	if sk:
+		_di_lei = PresaDiLei.new()
+		_di_lei.name = "PresaPolso"
+		sk.add_child(_di_lei)
+	# (di solito le mani stanno davanti a tutto: qui no, le dita di lei devono poterle coprire)
+	for m in corpo.materiali:
+		m.set_shader_parameter(&"clip_vicino", 1.0)
+	corpo.mano(Corpo.SINISTRA).vai(_sulla_guancia, &"aperta", TOCCA, false, Vector3(-0.05, 0.02, 0.05))
+	corpo.mano(Corpo.DESTRA).lascia(0.3)
+	corpo.lancia(Corpo.Lancia.APPESA)
+
+
+## Il tempo della presa (il replay breve comincia più avanti).
+func _t_viso() -> float:
+	var seq := _presa_viso.get_parent()
+	return float(seq.get(&"elapsed")) if seq and &"elapsed" in seq else t
+
+
+## Dove sta il polso preso, nel mondo: per chi muove lei.
+func polso_preso() -> Transform3D:
+	return corpo.global_transform * corpo.braccia[Corpo.SINISTRA].polso
+
+
+func _sulla_guancia() -> Transform3D:
+	var q := _t_viso()
+	var lei := (_presa_viso as MorteLei).lei if is_instance_valid(_presa_viso) else null
+	if not is_instance_valid(lei):
+		return polso_preso()
+	var cam := corpo.global_transform
+	# la guancia dalla parte della sinistra, sotto l'occhio; il palmo le sta contro e cede quando si avvicina
+	var occhio := cam.affine_inverse() * lei.get_eye_position()
+	var z := clampf(-occhio.z - 0.40, 0.26, 0.42)
+	var spinge := 0.02 * sin(clampf((q - TOCCA) / (PRESO - TOCCA), 0.0, 1.0) * PI)
+	var su := Transform3D(Corpo.base_mano(Vector3(0.16, 0.98, -0.12), Vector3(-0.06, 0.12, 1.0)), Vector3(-0.150, -0.135, -z - spinge))
+	# e poi giù, con la mano di lei attorno: il polso si piega, le dita si aprono
+	var k := smoothstep(GIU, FONDO, q)
+	var giu := Transform3D(Corpo.base_mano(Vector3(0.10, 0.55, -0.85), Vector3(-0.10, 0.80, 0.55)), Vector3(-0.185, -0.335, -0.36))
+	return cam * Transform3D(Basis(su.basis.get_rotation_quaternion().slerp(giu.basis.get_rotation_quaternion(), k)), su.origin.lerp(giu.origin, k))
+
+
+func _fine_viso() -> void:
+	if _presa_viso == null and _di_lei == null:
+		return
+	_presa_viso = null
+	if is_instance_valid(_di_lei):
+		_di_lei.queue_free()
+	_di_lei = null
+	for m in corpo.materiali:
+		m.set_shader_parameter(&"clip_vicino", 0.35)
+
+
+func _viso() -> void:
+	if not is_instance_valid(_presa_viso):
+		_fine_viso()
+		return
+	var q := _t_viso()
+	var s := corpo.mano(Corpo.SINISTRA)
+	if q > PRESO and _ora("preso", 0.0):
+		corpo.segno_vai(1.15, 0.2)
+		corpo.segno_batti()
+		s.posa(&"difesa")
+	if q > GIU + 0.25 and _ora("cede", 0.0):
+		s.posa(&"abbandonata")
+	if is_instance_valid(_di_lei):
+		var w := polso_preso()
+		# il palmo di lei arriva da dietro, dal suo verso, e le dita si chiudono sul davanti, sopra i puntini
+		var fuori := (w.basis * Vector3(-0.35, 0.55, 0.0)).normalized()
+		_di_lei.normale = fuori
+		_di_lei.su = (w.basis * Vector3(1.0, 0.25, 0.0)).normalized()
+		_di_lei.centro = w * Vector3(0.0, 0.0, 0.080) - fuori * 0.050
+		_di_lei.peso = smoothstep(PRESO - 0.42, PRESO, q)
+		_di_lei.stringe = smoothstep(PRESO - 0.12, PRESO + 0.28, q)
+
+
 ## Il palmo in avanti, che cede di due dita quando il petto arriva.
 func _contro_di_lei() -> Transform3D:
 	var cede := 0.045 * smoothstep(0.55, 0.95, t)
@@ -67,6 +174,11 @@ func _process(dt: float) -> void:
 		return
 	t += dt
 	corpo.paura = maxf(corpo.paura, smoothstep(0.0, 0.2, t))
+	if tipo == &"medusa" and _presa_viso == null and t < 0.6:
+		_cerca_viso()
+	if _presa_viso:
+		_viso()
+		return
 	var s := corpo.mano(Corpo.SINISTRA)
 	match tipo:
 		&"medusa":
@@ -82,6 +194,7 @@ func _process(dt: float) -> void:
 				corpo.mano(Corpo.DESTRA).vai(Transform3D(Corpo.base_mano(Vector3(0.35, 1.0, -0.35), Vector3(0.3, 0.3, 1.0)), Vector3(0.28, 0.08, -0.38)), &"difesa", 0.55, true)
 	if t > 6.0:
 		tipo = &""
+		_fine_viso()
 
 
 ## «Ti rimette a posto»: la prima cosa che vedi riaprendo gli occhi è un nastro che ti lascia la sinistra, piano.
@@ -108,4 +221,9 @@ func ti_riporta() -> void:
 		s.posa(&"pugno")
 		corpo.segno_riposo())
 	tw.tween_interval(0.35)
-	tw.tween_callback(func() -> void: s.lascia(0.6))
+	tw.tween_callback(func() -> void:
+		# poi le dita si riaprono, e resta lì a tremare: basta sparare perché torni giù
+		s.posa(&"riposo")
+		corpo.tradisce.trema()
+		if corpo.tradisce.fa != &"trema":
+			s.lascia(0.6))

@@ -72,7 +72,9 @@ const PALPEBRE := "Medusa_Palpebre"
 ## Materiale della palpebra: la pelle senza texture (colore della pelle intorno all'occhio, già con la tinta).
 const MATERIALE_PALPEBRE := "res://assets/models/medusa/medusa_palpebre.tres"
 ## Col corpo vivo (la pelle di medusa_pelle.gdshader): le parti che gli altri override non nominano.
-const PARTI_VIVE := {"M_capelli": "res://assets/models/medusa/medusa_capelli_bagnata.tres",
+const PARTI_VIVE := {"M_radici": "res://assets/models/medusa/medusa_radici_bagnata.tres",
+	"M_corpetto": "res://assets/models/medusa/medusa_corpetto_bagnata.tres",
+	"M_capelli": "res://assets/models/medusa/medusa_capelli_bagnata.tres",
 	"M_occhio_cornea": "res://assets/models/medusa/medusa_occhio_cornea.tres",
 	"M_fauce_carne": "res://assets/models/medusa/medusa_fauce.tres", "M_denti": "res://assets/models/medusa/medusa_denti.tres",
 	"M_strappo": "res://assets/models/medusa/medusa_strappo.tres"}

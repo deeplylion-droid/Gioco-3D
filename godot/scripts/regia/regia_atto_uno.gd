@@ -396,6 +396,12 @@ func _tecnici() -> void:
 # --- I colpi ------------------------------------------------------------------------------------
 
 func _colpi() -> void:
+	var sonno := ColpoSonno.new()
+	sonno.name = "ColpoSonno"
+	add_child(sonno)
+	var ricordo := RicordoSala.new()
+	ricordo.sala = sala
+	add_child(ricordo)
 	if interni:
 		var orme := ColpoOrme.new()
 		orme.name = "Colpo1Orme"
@@ -409,7 +415,7 @@ func _colpi() -> void:
 	add_child(girata)
 	var mon := sala.find_child("Monitor", true, false) as MonitorCrt
 	var ris := sala.get_node_or_null(^"Tecnici/Logica/SalaPompe/Risveglio")
-	if Regista.colpi_in_prova and mon and ris:
+	if mon and ris:
 		var cam3 := ColpoCam3.new()
 		cam3.name = "Colpo3Cam3"
 		cam3.id = &"cam3"
@@ -418,14 +424,14 @@ func _colpi() -> void:
 		cam3.guarda = Vector3(-1.35, -9.05, 42.93)
 		add_child(cam3)
 	var giallo := sala.get_node_or_null(^"Gioco/EnigmaAcquari/AcquarioGiallo") as Node3D
-	if Regista.colpi_in_prova and giallo:
+	if giallo:
 		var lente := ColpoLente.new()
 		lente.name = "Colpo9Lente"
 		lente.id = &"occhio_lente"
 		lente.acquario = giallo
 		add_child(lente)
 	var serranda := sala.get_node_or_null(^"Tecnici/Logica/SerrandaMagazzino") as PoweredDoor
-	if Regista.colpi_in_prova and serranda:
+	if serranda:
 		var piedi := ColpoPiedi.new()
 		piedi.name = "Colpo8Piedi"
 		piedi.id = &"sei_piedi"
