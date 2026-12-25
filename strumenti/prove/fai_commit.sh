@@ -1,0 +1,10 @@
+#!/bin/bash
+# fa il commit della 0.8.2 sopra main e la candidata, senza spingere: stampa i due SHA
+S=/tmp/claude-0/s/039842774802/scratchpad/082; W=/home/user/wt/ov083/godot; cd /home/user/Gioco-3D
+python3 /home/user/coordinatore/strumenti/aggiungi.py ff7f95132dbd113dd7552522c674b42f8e9e8ac8 $S/messaggio.txt \
+ godot/addons/grafica/impostazioni_grafiche.gd=$W/addons/grafica/impostazioni_grafiche.gd \
+ $(for f in scripts/ui/menu/caricamento.gd scripts/ui/menu/soglia_caricamento.gd scripts/ui/menu/soglia_caricamento.gd.uid scripts/ui/menu/dissolvenza.gd scripts/game/game.gd scripts/game/avvio_sicuro.gd scripts/game/occhio_vuoto.gd scripts/game/occhio_vuoto.gd.uid scripts/game/riscaldamento_dopo.gd scripts/game/riscaldamento_dopo.gd.uid scripts/game/riscaldamento_shader.gd tests/test_effetti_primo_uso.gd tests/test_avvio_sicuro.gd tests/test_spot_si_vede.gd tests/test_spot_si_vede.gd.uid tests/test_occhio_vuoto.gd tests/test_occhio_vuoto.gd.uid tests/test_soglia_caricamento.gd tests/test_soglia_caricamento.gd.uid tests/test_riscaldamento_pipeline.gd tests/sonda_caricamento.gd tests/sonda_caricamento.gd.uid tests/test_riscaldamento_nei_thread.gd tests/test_riscaldamento_nei_thread.gd.uid tests/test_luci_accese.gd tests/test_riscaldamento_gruppi.gd tests/squadre/interfaccia/test_nera_e_joypad.gd; do echo "godot/$f=$W/$f"; done) \
+ godot/project.godot=$S/project.godot godot/tests/test_strada_080.gd=$S/da_c0/test_strada_080.gd tools/ci/test.py=$S/da_c0/test.py tools/ci/godot_involucro.sh=$S/da_c0/godot_involucro.sh docs/tecnico/crash_renderer_finto.md=$S/da_c0/crash_renderer_finto.md tools/ci/attese_ammesse.txt=$S/ci_prova/tools/ci/attese_ammesse.txt \
+ tools/ci/elenco/tecnica.toml=$S/tecnica.toml docs/GDD.md=$S/GDD.md docs/release/v0.8.0.md=$S/v0.8.0.md > $S/commit_ora.txt || exit 1
+C=$(tail -1 $S/commit_ora.txt); python3 /home/user/coordinatore/strumenti/candidata.py $C 0.8.2 $S/v0.8.2.md "si vede: lo spot, il caricamento che scorre, niente nero prima della sala" > $S/candidata_ora.txt || exit 1
+echo "$C $(tail -1 $S/candidata_ora.txt)"

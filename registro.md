@@ -1259,3 +1259,11 @@ Alla ripartenza, nell'ordine:
 - **Come funziona il motore (4.7.2, letto nel sorgente)**: una mesh caricata in un thread aspetta le sue pipeline (`mesh_generate_pipelines`, «force the loader to wait»); le pipeline fatte prima del disegno hanno la precedenza alta nel WorkerThreadPool, i caricamenti la bassa (30% dei thread). Quindi ogni pipeline messa in coda durante la lettura la rallenta.
 - Lo spot col renderer vero, dal titolo: si vede (scatto in scratchpad/082/scatti_finali).
 - Prima di spingere una candidata: `controllo_attese.py`, `controllo_attese_albero.py`, `morbidezza_operatori.py`, `strati_luci.py godot`, `fondamenta.py godot`, `test.py controlla` si provano qui in pochi secondi.
+
+## 25 dicembre 2026, 22:35 UTC: la 0.8.2 è la candidata E
+- **082c (466a0e7e)**: undici gruppi verdi, rosso solo «Pipeline del riscaldamento» (gorgo 60 e lancia 34 in un fotogramma: erano fra i NOTI, tolti da me). Sul pacchetto vero, Vulkan 51844510743: primo_avvio arriva (prima finiva la memoria), torre, tunnel e fiume verdi; debug torre e inseguimento persi col runner («lost communication», memoria).
+- **Trovato leggendo quel log**: dalla schermata alla sala un fotogramma solo di 516 s (surface da 383 a 1115): il nero dopo il caricamento.
+- **082d (14231eba)**: riscaldamento riordinato (effetti, lancia, lei, oblò, poi i materiali), tetto anche a metà di un passo, OcchioVuoto con SSS, sonda, griglia VoxelGI e doppio paraboloide. CI 51855649615, tenuta accesa solo per sapere prima del gruppo 1.
+- **082e = 8f63b122** (lavoro/candidata-082e, commit b9175d55 sopra main ff7f9513): in più `SogliaCaricamento`, niente nero fra la schermata e la sala. **CI 51857592445**, Vulkan 51857592400, spinta alle 22:29 UTC. Se verde: `unisci_main.py 8f63b122f10f4cf504f31dcf316d85137c6798bd <messaggio>`, poi push di main.
+- Commit rifatto con `scratchpad/082/fai_commit.sh` (parte da /home/user/wt/ov083/godot). Le prove di `test_continua` vanno in una cartella dati pulita: con le pagine di riserva di altre prove tre controlli cadono.
+- **llvmpipe compila gli shader al primo disegno, non alla creazione della pipeline**: i suoi tempi del primo fotogramma non dicono niente di una scheda vera; contano i numeri (surface/draw nuove nel fotogramma: 0).
