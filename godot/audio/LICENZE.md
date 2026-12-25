@@ -318,6 +318,7 @@ I file originali usati sono copiati in `assets_src/audio/sorgenti/kenney/` con l
 | `effetti/tenda_asta_02.ogg` | 0.8 s | sintesi (originale) |  |
 | `effetti/tenda_asta_03.ogg` | 0.8 s | sintesi (originale) |  |
 | `effetti/tubo_catodico_loop.ogg` | 2.0 s | sintesi (originale) |  |
+| `effetti/tubo_colpo.ogg` | 2.2 s | sintesi (originale) | qualcuno batte sul tubo, dall altra parte |
 | `effetti/turbina_bloccata.ogg` | 0.6 s | sintesi (originale) |  |
 | `effetti/turbina_loop.ogg` | 2.0 s | sintesi (originale) |  |
 | `effetti/vasca_svuotata.ogg` | 2.8 s | sintesi (originale) |  |
@@ -703,6 +704,18 @@ I file originali usati sono copiati in `assets_src/audio/sorgenti/kenney/` con l
 | `interfaccia/ui_fuoco_05.ogg` | 0.2 s | sintesi (originale) | relè e smalto |
 | `interfaccia/ui_pausa.ogg` | 0.4 s | Kenney Interface Sounds (CC0) | switch_002 |
 | `interfaccia/ui_scatto.ogg` | 0.1 s | Kenney Interface Sounds (CC0) | toggle_002 |
+| `interni/carillon_lanterna_loop.ogg` | 11.3 s | sintesi (originale) |  |
+| `interni/carta_strappo.ogg` | 1.1 s | sintesi (originale) |  |
+| `interni/fischietto_risposta.ogg` | 7.4 s | sintesi (originale) |  |
+| `interni/goccia_do.ogg` | 3.3 s | sintesi (originale) |  |
+| `interni/goccia_la.ogg` | 3.3 s | sintesi (originale) |  |
+| `interni/goccia_mi.ogg` | 3.3 s | sintesi (originale) |  |
+| `interni/goccia_si.ogg` | 3.3 s | sintesi (originale) |  |
+| `interni/goccia_sol.ogg` | 3.3 s | sintesi (originale) |  |
+| `interni/goccia_stonata.ogg` | 3.3 s | sintesi (originale) |  |
+| `interni/stoffa_flop.ogg` | 2.2 s | sintesi (originale) |  |
+| `interni/stoffa_scivola.ogg` | 1.3 s | sintesi (originale) |  |
+| `interni/tenda_scorre.ogg` | 0.9 s | sintesi (originale) |  |
 | `lei/fossa_ribolle_loop.ogg` | 5.0 s | sintesi (originale) | gorgoglio profondo e bolle grosse: la fossa che riempie le vasche basse |
 | `lei/gorgoglio_tubo_01.ogg` | 9.0 s | sintesi (originale) | la mente di lei (24 dicembre), sintesi del progetto: il gorgoglio che corre nel tubo |
 | `lei/gorgoglio_tubo_02.ogg` | 9.0 s | sintesi (originale) | la mente di lei (24 dicembre), sintesi del progetto: il gorgoglio che corre nel tubo |
@@ -896,17 +909,27 @@ I file originali usati sono copiati in `assets_src/audio/sorgenti/kenney/` con l
 | `piscina/piscina_vuota.ogg` | 6.5 s | sintesi (originale) | A: ultimo risucchio, sorso grave a 2,2 s, gocce nella piscina vuota |
 | `piscina/pulsante_botola_attiva.ogg` | 1.4 s | sintesi (originale) | richiamo (B, scelto il 16 ottobre): scatto del contattore e jingle che cala |
 | `piscina/pulsante_botola_bibu.ogg` | 0.4 s | sintesi (originale) | un bi-bu a ogni lampo del lampeggiante (ogni 1,6 s) |
+| `regia/altoparlante_respira.ogg` | 5.2 s | sintesi (originale) | l'altoparlante del fiume si apre e respira |
 | `regia/anta_chiude.ogg` | 1.5 s | sintesi (originale) | una grata o un'anta che si chiude |
 | `regia/bagnato_a_terra_01.ogg` | 0.2 s | sintesi (originale) | un piede bagnato che si posa |
 | `regia/bagnato_a_terra_02.ogg` | 0.2 s | sintesi (originale) | un piede bagnato che si posa |
 | `regia/bagnato_a_terra_03.ogg` | 0.2 s | sintesi (originale) | un piede bagnato che si posa |
+| `regia/bussata_corta_01.ogg` | 0.6 s | sintesi (originale) | lei bussa sul vetro |
+| `regia/bussata_corta_02.ogg` | 0.6 s | sintesi (originale) | lei bussa sul vetro |
+| `regia/bussata_corta_03.ogg` | 0.6 s | sintesi (originale) | lei bussa sul vetro |
+| `regia/bussata_lunga_01.ogg` | 1.5 s | sintesi (originale) | lei bussa sul vetro e la mano scivola |
+| `regia/bussata_lunga_02.ogg` | 1.5 s | sintesi (originale) | lei bussa sul vetro e la mano scivola |
+| `regia/bussata_lunga_03.ogg` | 1.5 s | sintesi (originale) | lei bussa sul vetro e la mano scivola |
 | `regia/caduta_vuoto.ogg` | 3.2 s | sintesi (originale) | chi cade nella torre |
+| `regia/carillon_quattro_note.ogg` | 5.2 s | sintesi (originale) | la giostrina dell'infermeria: manca l'ultima nota |
 | `regia/cerotto_strappo.ogg` | 1.4 s | sintesi (originale) | il cerotto sul guanto |
+| `regia/nastro_adesivo.ogg` | 4.6 s | sintesi (originale) | due file più in là nel magazzino |
 | `regia/ninna_nanna_01.ogg` | 5.7 s | sintesi (originale) | nel nero dopo la presa, a un palmo dall'orecchio, l'ultima nota mezzo tono sopra |
 | `regia/ninna_nanna_02.ogg` | 6.5 s | sintesi (originale) | nel nero dopo la presa, a un palmo dall'orecchio, l'ultima nota mezzo tono sopra |
 | `regia/ninna_nanna_03.ogg` | 6.2 s | sintesi (originale) | nel nero dopo la presa, a un palmo dall'orecchio, l'ultima nota mezzo tono sopra |
 | `regia/ninna_nanna_giusta_01.ogg` | 5.7 s | sintesi (originale) | dopo lo show: l'ultima nota giusta |
 | `regia/pallone_rotola.ogg` | 4.4 s | sintesi (originale) | il pallone col rollio |
+| `regia/pappagallo_due_note.ogg` | 1.9 s | sintesi (originale) | il pappagallo di vetroresina |
 | `regia/passo_eco_grata_01.ogg` | 0.9 s | sintesi (originale) | il passo in più sul grigliato |
 | `regia/passo_eco_grata_02.ogg` | 0.9 s | sintesi (originale) | il passo in più sul grigliato |
 | `regia/passo_eco_grata_03.ogg` | 0.9 s | sintesi (originale) | il passo in più sul grigliato |
@@ -980,4 +1003,4 @@ I file originali usati sono copiati in `assets_src/audio/sorgenti/kenney/` con l
 | `torre/tenda_gomma_02.ogg` | 0.5 s | sintesi (originale) |  |
 | `torre/tenda_gomma_03.ogg` | 0.5 s | sintesi (originale) |  |
 
-Totale: 967 file, 17.4 MB (OGG Vorbis, 44,1 kHz; mono i suoni posizionati, stereo i fondi, la musica e i tuoni).
+Totale: 990 file, 17.8 MB (OGG Vorbis, 44,1 kHz; mono i suoni posizionati, stereo i fondi, la musica e i tuoni).

@@ -2462,6 +2462,8 @@ var _banchina_t := 0.0
 var _finestra := 0.0
 var _indietro := 0.0
 var checkpoint: Array[Checkpoint] = []
+## Che cosa fa lei ogni volta che ti raggiunge, e ogni quanto (squadra regista). Nei test è fermo: la caccia di sempre.
+var battito: BattitoCaccia
 
 
 ## I file che la costruzione del tunnel carica (i modelli del fiume, le lampade, lo shader dell'oblò dell'abisso, lei):
@@ -2543,6 +2545,9 @@ func _bersaglio() -> Node3D:
 ## Lei comincia a inseguire da [param s] (la riemersione dalla presa, o la ripartenza da un checkpoint: 18 m dietro).
 func insegui_da(s: float) -> void:
 	_dai_forme_a_lei()
+	if battito == null:
+		battito = BattitoCaccia.new(not Regista.attivo, avvicinamento, randi())
+	battito.prossima(s / lunghezza())
 	_v_bersaglio = 0.0
 	_banchina_t = 0.0
 	lei_s = s
@@ -2679,9 +2684,12 @@ func _process(delta: float) -> void:
 			var v := velocita_rincorsa if gap > distanza_max else velocita_lei
 			if carica_attiva and gap <= distanza_max:
 				# (guadagna terreno anche se corri: da distanza_max a distanza_min in avvicinamento secondi)
-				v = maxf(v, _v_bersaglio + (distanza_max - distanza_min) / maxf(avvicinamento, 0.1))
+				v = maxf(v, _v_bersaglio + (distanza_max - distanza_min) / maxf(avvicinamento if battito.fissa else battito.avvicinamento, 0.1))
 			if gap < distanza_min and _lei_t < vantaggio:
 				v = 0.0
+			var perde := battito.perde_terreno(delta, _s_bersaglio / lunghezza(), distanza_max - distanza_min)
+			if perde > 0.0:
+				v = maxf(_v_bersaglio - perde, 0.0)
 			var tetto := minf(_s_bersaglio - 0.5, lunghezza() - 2.5)
 			var obbligato := b != null and _passaggio_obbligato(b.global_position, delta)
 			var banchina := b != null and not obbligato and su_banchina(b.global_position)
@@ -2692,7 +2700,8 @@ func _process(delta: float) -> void:
 				tetto = minf(tetto, maxf(_s_bersaglio - distanza_min, lei_s))
 			lei_s = minf(lei_s + v * delta, tetto)
 			gap = _s_bersaglio - lei_s
-			if carica_attiva and banchina and _banchina_t >= carica_dopo_passaggio and gap <= distanza_min + 0.05:
+			if carica_attiva and banchina and _banchina_t >= carica_dopo_passaggio and gap <= distanza_min + 0.05 \
+					and battito.carica_adesso(delta, _v_bersaglio):
 				_carica()
 			if gap < distanza_morsi:
 				_morso_tra -= delta
@@ -2711,6 +2720,7 @@ func _process(delta: float) -> void:
 				lei_s = maxf(lei_s, _s_bersaglio - distanza_max)
 			if _lei_t >= fermo_dopo_getto:
 				lei_stato = Lei.INSEGUE
+				battito.prossima(_s_bersaglio / lunghezza())
 		Lei.CARICA:
 			# resta a distanza_min dietro di lui (se corre lo segue); se entra in un passaggio obbligato la carica
 			# finisce (mai una carica lì)
