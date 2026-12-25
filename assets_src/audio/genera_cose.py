@@ -273,6 +273,24 @@ COSE = {
 NOTE = {'gomma_vetro': 84, 'carillon_nota': 84, 'anello_pompa': 60, 'cavo_canta': 67}
 
 
+def ninna_che_arriva():
+    """«Ti sei addormentato» (regista): quattro volte la ninna nanna, prima dietro un muro, alla fine accanto all'orecchio destro.
+    Mai forte: chi è nell'altra stanza deve credere di averla immaginata."""
+    from lib_audio import db, pan
+    y = np.zeros((n_of(28.0), 2))
+    linee = ([64, 62, 59, 62], [59, 62, 64, 62], [64, 62, 59, 57], [59, 62, 64, 62])
+    for k, linea in enumerate(linee):
+        r = np.random.default_rng(980 + k)
+        tempi = [0, 1.338, 2.007, 3.345, 4.68]
+        x = R.in_testa(r, [(tempi[i], tempi[i + 1] - tempi[i], R.hz(m), 'u') for i, m in enumerate(linea)], .7)
+        tubi, stanza, ore = [q / (np.sqrt((q ** 2).mean()) + 1e-9) for q in R.tre_piani(r, x, tempi[:4])]
+        muro = lp(lp(tubi, 260, 2), 420, 2)
+        pesi = [(1, 0, 0), (.35, .5, 0), (0, .8, .25), (0, .3, 1)][k]
+        z = (muro * pesi[0] + stanza * pesi[1] + ore * pesi[2]) * db((-22, -15, -8, -2)[k])
+        mix_into(y, pan(f32(z), (-.5, -.1, .35, .8)[k]), n_of(.4 + k * 6.69))
+    salva('regia', 'ninna_nanna_lontana', fade(f32(y), .3, 1.5), loudness=-27, picco=-6, qualita=6, nota='la ninna nanna che arriva: dietro un muro, nella stanza, accanto all\'orecchio')
+
+
 def show_tre_voci():
     from genera_musica import sigla_tre_voci
     for nome, x, l in zip(('carillon', 'organetto', 'banda'), sigla_tre_voci(), (-20, -21, -20)):
@@ -327,7 +345,7 @@ if __name__ == '__main__':
                 y = fade(trim_silence(f32(y), -58, .03), .001, .03)
             n = nome if quanti == 1 else f'{nome}_{k + 1:02d}'
             salva(cartella, n, y, loudness=l, corto=bool(corto), picco=-1.5, qualita=5)
-    for f in (show_tre_voci, conta_di_lei, ninna, visita):
+    for f in (ninna_che_arriva, show_tre_voci, conta_di_lei, ninna, visita):
         if (not solo or f.__name__ in solo) and f is not visita:
             f()
     p = QUI + '/altezze.json'

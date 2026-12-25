@@ -285,6 +285,7 @@ const SUONI := {
 	&"neon_scintilla": ["res://audio/effetti/neon_scintilla_01.ogg", "res://audio/effetti/neon_scintilla_02.ogg", "res://audio/effetti/neon_scintilla_03.ogg"],
 	&"ninna_nanna": ["res://audio/regia/ninna_nanna_01.ogg", "res://audio/regia/ninna_nanna_02.ogg", "res://audio/regia/ninna_nanna_03.ogg"],
 	&"ninna_nanna_giusta": ["res://audio/regia/ninna_nanna_giusta_01.ogg"],
+	&"ninna_nanna_lontana": ["res://audio/regia/ninna_nanna_lontana.ogg"],
 	&"nodo_cede": ["res://audio/effetti/nodo_cede_01.ogg", "res://audio/effetti/nodo_cede_02.ogg"],
 	&"nota_campana": ["res://audio/enigmi/nota_campana.ogg"],
 	&"nota_vetro": ["res://audio/enigmi/nota_vetro.ogg"],
