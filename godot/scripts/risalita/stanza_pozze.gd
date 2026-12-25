@@ -208,6 +208,14 @@ func _stanza() -> void:
 	# il soffitto e la soletta sotto la passerella (dove non ci sono le pozze)
 	_box(Vector3(2.0 * (m + MURO), 0.2, 2.0 * (m + MURO)), Vector3(0, ALTA + 0.1, 0), mat_soffitto)
 	var g := N * PASSO * 0.5 + 0.05      # metà del quadrato delle pozze, col bordino esterno (2,8)
+	# (il grigliato ha un corpo suo: sotto i piedi è "grata", per i passi e per quanto ti sente lei, SensoDiLei)
+	var muri := _collisioni
+	_collisioni = StaticBody3D.new()
+	_collisioni.name = "CollisioneGrigliato"
+	_collisioni.collision_layer = muri.collision_layer
+	_collisioni.collision_mask = muri.collision_mask
+	_collisioni.set_meta(Materie.META, &"grata")
+	add_child(_collisioni)
 	for d in [[Vector3(2.0 * m, 0.2, m - g), Vector3(0, 0, -(m + g) * 0.5)], [Vector3(2.0 * m, 0.2, m - g), Vector3(0, 0, (m + g) * 0.5)],
 			[Vector3(m - g, 0.2, 2.0 * g), Vector3(-(m + g) * 0.5, 0, 0)], [Vector3(m - g, 0.2, 2.0 * g), Vector3((m + g) * 0.5, 0, 0)]]:
 		# la soletta di cemento 3 cm sotto (sotto il grigliato, il canale di scolo) e il grigliato della passerella a filo
@@ -215,6 +223,7 @@ func _stanza() -> void:
 		_box(d[0], d[1] + Vector3(0, -0.13, 0), mat_cemento, false)
 		var gr := _box(Vector3(d[0].x, 0.03, d[0].z), d[1] + Vector3(0, -0.015, 0), mat_grata)
 		gr.name = "Grigliato"
+	_collisioni = muri
 
 
 ## Le forme sui colori (build 0.6.0, FormeColori; spente finché l'opzione è spenta): sulla passerella, davanti a ogni
