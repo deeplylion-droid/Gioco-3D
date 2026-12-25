@@ -90,3 +90,5 @@ del modello (in `abbraccia` la camera guarda dalla stessa parte sua; a sollevare
   Nel tuffo il vertice da 1,1 cm sfiorava un gioco appeso al cielo della sala, a 3,5 m: quei giochi ora il test non li guarda. Alla grata il test misura i tre colpi col saluto spento.
 - **Per la morte col viso**: `in_fila` (4,0 s: tac 0,80, si_allontana 1,5, piega 2,45, tac_2 3,30, palpebra 3,55) per i rumori; `abbraccia` ora dura 4,2 s e il viso arriva a 3,0.
 - File di altri toccati, poche righe: `acqua_di_lei.gd` e `sala_inseguimento.gd` (`_anima`), `morbidezza_lei.gd` (i giri).
+- **Ritocchi dopo la prima unione**: le pieghe delle dita sono pieghe di pelle, non più linee squadrate (`dita_da_vicino.jpg`). La campana non luccica più a puntini.
+  Guardato l'ombrello della torre a braccia alzate, coi loro nastri spenti: il corpetto copre (`ombrello_torre.jpg`).
