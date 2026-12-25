@@ -81,3 +81,8 @@
   a listelli: ora si scartano, ma non è stato riscattato.
 - **Peso:** le immagini e i modelli nuovi stimati sui 3-4 MB nel pacchetto, contro 1 previsto. Da misurare sull'esportazione.
 - I testi nuovi stanno ancora in `lingue/testi.csv`, da spostare in `lingue/interfaccia.csv`.
+- **La foto nera nelle nostre schermate** (chiesto da racconto il 25 dicembre; pezzo pronto su `lavoro/racconto` 9c8d85d62:
+  `FotoNera.riquadro(alto_px, retro := false) -> Control`). È la prima cosa da fare, perché oggi chi gioca la vede solo al risveglio e nel finale.
+  Album: è la prima, fuori dalle due file da otto e dal conto («n su 16» non cambia), si apre e si gira come le altre. Quando si
+  raccoglie una Polaroid: per 0,6 s c'è lei sopra il mazzo, poi scivola via e si vede quella nuova; 0,9 s se è cresciuta dalla volta prima
+  (`FotoNera.sviluppo()`). Niente suono né testo, e mai un aiuto o una scritta che dica che si sta sviluppando.
