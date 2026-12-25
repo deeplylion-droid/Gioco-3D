@@ -8,6 +8,7 @@ const CARTELLI := "res://assets/ui/cartelli/"
 var azioni: Array = []
 var alto := 50.0
 var _joy := false
+var _marca := 0
 var _testo := ""
 
 
@@ -21,7 +22,7 @@ static func nuovo(quali: Array, altezza := 50.0) -> TastoDisegnato:
 
 
 func _process(_delta: float) -> void:
-	if Tasti.usa_joypad() != _joy:
+	if Tasti.usa_joypad() != _joy or _joy and Tasti.marca() != _marca:
 		_rifai()
 
 
@@ -34,6 +35,7 @@ func _rifai() -> void:
 	for c in get_children():
 		c.queue_free()
 	_joy = Tasti.usa_joypad()
+	_marca = Tasti.marca()
 	if azioni.is_empty():
 		_testo = "RS" if _joy else "mouse"
 		add_child(_scritto(_testo, true) if _joy else _mouse(""))
@@ -52,10 +54,16 @@ func _rifai() -> void:
 		if not n.is_empty() and not nomi.has(Lingua.t(n[0])):
 			nomi.append(Lingua.t(n[0]))
 	_testo = " ".join(nomi) if nomi.size() > 1 else ("" if nomi.is_empty() else nomi[0])
-	add_child(_scritto(_testo, _joy and _testo.length() <= 2))
+	# (la forma si cerca col nome italiano: tradotta non sarebbe più la stessa parola)
+	var primo := Tasti.nomi_italiani([azioni[0]], _joy)
+	add_child(_scritto(_testo, _joy and (_testo.length() <= 2 or _forma(primo)), primo[0] if nomi.size() == 1 and _forma(primo) else ""))
 
 
-func _scritto(nome: String, tondo: bool) -> Control:
+static func _forma(nomi: PackedStringArray) -> bool:
+	return not nomi.is_empty() and SegnoJoypad.FORME.has(nomi[0])
+
+
+func _scritto(nome: String, tondo: bool, forma := "") -> Control:
 	var t: Control
 	if tondo:
 		var r := TextureRect.new()
@@ -72,6 +80,13 @@ func _scritto(nome: String, tondo: bool) -> Control:
 		n.custom_minimum_size = Vector2(maxf(alto, 30.0 + 11.0 * nome.length()), alto)
 		t = n
 	t.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var segno := SegnoJoypad.per(forma, alto * 0.44)
+	if segno:
+		segno.accessibility_name = nome
+		t.add_child(segno)
+		segno.position = Vector2(alto, alto) * 0.28
+		segno.size = segno.custom_minimum_size
+		return t
 	var l := Label.new()
 	l.text = nome
 	l.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED

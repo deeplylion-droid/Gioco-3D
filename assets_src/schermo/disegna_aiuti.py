@@ -184,6 +184,80 @@ def volantino():
     f.salva("volantino")
 
 
+def fischietto():
+    """Il fischietto del bagnino, e il suono che esce."""
+    f = Foglio(62)
+    corpo = arco(.44, .60, .17, 0, 360, 26)
+    f.tratto(corpo, GIALLO)
+    f.pieno(corpo, GIALLO)
+    becco = [(.44, .43), (.78, .43), (.78, .56), (.58, .56)]
+    f.pieno(becco, GIALLO)
+    f.tratto(becco, GIALLO)
+    f.tratto(arco(.44, .60, .06, 0, 360, 14), BORDO, spessore=14, bordo=False)
+    f.tratto([(.27, .60), (.17, .72), (.20, .86)], GRIGIO, spessore=14)
+    for a in (-62, -90, -118):
+        c, z = math.cos(math.radians(a)), math.sin(math.radians(a))
+        f.tratto([(.50 + .24 * c, .42 + .20 * z), (.50 + .38 * c, .42 + .34 * z)], TURCHESE, spessore=20)
+    f.salva("fischietto")
+
+
+def fiocco():
+    """Il fiocco, e il capo da tirare in giù."""
+    f = Foglio(63)
+    for v in (-1, 1):
+        asola = [(.46, .34), (.46 + v * .15, .20), (.46 + v * .30, .24), (.46 + v * .30, .42), (.46 + v * .15, .46), (.46, .34)]
+        f.pieno(asola, BLU)
+        f.tratto(asola, BLU, spessore=20)
+    f.tratto([(.45, .36), (.36, .60)], BLU, spessore=20)
+    f.tratto([(.47, .36), (.60, .58)], BLU, spessore=20)
+    mano(f, .64, .60, .62)
+    freccia(f, (.84, .56), (.84, .86))
+    f.salva("fiocco")
+
+
+def tira_carta():
+    """Un foglio che si stacca: l'angolo già preso fra le dita."""
+    f = Foglio(64)
+    q = [(.18, .16), (.66, .16), (.66, .44), (.48, .66), (.18, .66), (.18, .16)]
+    f.pieno(q, CARTA)
+    f.tratto(q, CARTA, spessore=18)
+    f.tratto([(.26, .30), (.56, .30)], GRIGIO, spessore=12, bordo=False)
+    f.tratto([(.26, .42), (.48, .42)], GRIGIO, spessore=12, bordo=False)
+    lembo = [(.66, .44), (.50, .46), (.48, .66), (.66, .44)]
+    f.pieno(lembo, BIANCO)
+    f.tratto(lembo, BIANCO, spessore=14)
+    mano(f, .64, .60, .58)
+    freccia(f, (.78, .74), (.90, .90))
+    f.salva("tira_carta")
+
+
+def passa_mano():
+    """La mano che passa di lato su qualcosa di appannato, e quello che si vede sotto."""
+    f = Foglio(65)
+    for k in range(3):
+        f.tratto([(.16 + .02 * k, .34 + .13 * k), (.50, .32 + .13 * k)], TURCHESE, spessore=26)
+    mano(f, .64, .44, .85)
+    giro = [(.24, .84), (.50, .88), (.80, .84)]
+    f.tratto(giro, TURCHESE, spessore=20)
+    punta(f, giro[1], giro[2], TURCHESE, .09)
+    punta(f, giro[1], giro[0], TURCHESE, .09)
+    f.salva("passa_mano")
+
+
+def maniglia():
+    """La maniglia da provare: si abbassa, e non è detto che si apra."""
+    f = Foglio(66)
+    piastra = [(.24, .20), (.40, .20), (.40, .80), (.24, .80), (.24, .20)]
+    f.pieno(piastra, GRIGIO)
+    f.tratto(piastra, GRIGIO, spessore=18)
+    f.tratto([(.32, .40), (.74, .40)], ARANCIO, spessore=40)
+    f.tratto([(.32, .62), (.32, .68)], BORDO, spessore=16, bordo=False)
+    a = arco(.34, .40, .42, 12, 52, 10)
+    f.tratto(a, TURCHESE, spessore=22)
+    punta(f, a[-3], a[-1], TURCHESE, .10)
+    f.salva("maniglia")
+
+
 def orecchio():
     f = Foglio(42)
     f.tratto([(0.40, 0.84), (0.30, 0.66), (0.24, 0.42), (0.32, 0.20), (0.50, 0.13), (0.66, 0.22), (0.70, 0.40), (0.62, 0.55),
@@ -275,7 +349,7 @@ def mouse_destro():
     topo("mouse_destro", 1)
 
 
-TUTTI = [mouse, mouse_sinistro, mouse_destro, guarda, cammina, corri, abbassati, salta, sdraiati, siediti, aspira, spruzza, lampada, gira_foto, volantino, orecchio,
+TUTTI = [mouse, mouse_sinistro, mouse_destro, guarda, cammina, corri, abbassati, salta, sdraiati, siediti, aspira, spruzza, lampada, gira_foto, volantino, fischietto, fiocco, tira_carta, passa_mano, maniglia, orecchio,
          salvato, freccia_suono, goccia, corona, cerotto]
 
 

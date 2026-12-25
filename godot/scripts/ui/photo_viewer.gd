@@ -3,6 +3,7 @@ extends CanvasLayer
 ## guardi. Il mouse o la levetta destra la inclinano, E (X) la gira: dietro c'è un pezzo di disegno, e i sedici retri sono un
 ## foglio solo. Se nella tanica hai la sua acqua, la carta è più onesta: nastri rosa attorno alle caviglie di chi sorride.
 ## Si mette via con Esc, Spazio, un clic, A o B, o camminando. Nessuna parola: le prime due volte, il disegno di come si gira.
+## Raccogliendone una, per un attimo sopra il mazzo c'è la foto nera (FotoNera), com'è adesso: poi scivola via. Nessuno lo dice mai.
 ## Il visore della 0.6.1: scripts/ui/scartati/photo_viewer_061.gd.
 
 const CARTELLA := "res://assets/ui/polaroid/"
@@ -11,8 +12,15 @@ const NASTRI := [1, 2, 3, 4, 12, 13, 14, 15]
 const INCLINA := 16.0
 const GIRA := 0.45
 const VOLTE_AIUTO := 2
+## Quanto si vede la foto nera sopra il mazzo; di più se da quella di prima è cresciuta. E quanto ci mette a scivolare via.
+const NERA_S := 0.6
+const NERA_CRESCIUTA_S := 0.9
+const NERA_VIA := 0.38
+const CRESCIUTA := 0.015
 
 var texture: Texture2D
+## Vero: è la foto nera, dall'album (senza texture: se la fa lei).
+var nera := false
 ## Falso: chiudendo il gioco resta in pausa (dall'album, che sta nel menu di pausa).
 var riprendi := true
 ## Il livello del CanvasLayer: dall'album sopra il menu di pausa (100).
@@ -31,6 +39,9 @@ var _ora := Vector2.ZERO
 var _faccia := 0.0                 # 0 davanti, 1 dietro
 var _aiuto: Control
 var _tacche: Control
+var _sopra: ShaderMaterial          # la foto nera sul mazzo
+var _sopra_rett: ColorRect
+var _sopra_s := 0.0                # quando finisce di stare ferma
 
 
 func _ready() -> void:
@@ -52,9 +63,16 @@ func _ready() -> void:
 	_mat.set_shader_parameter(&"ritaglio_retro", Vector4((i % 4) * 0.25, (i / 4) * 0.25, 0.25, 0.25))
 	var k := NASTRI.find(n)
 	_mat.set_shader_parameter(&"ritaglio_nastri", Vector4((k % 4) * 0.25, (k / 4) * 0.5, 0.25, 0.5) if k >= 0 else Vector4.ZERO)
+	if nera:
+		_mat.set_shader_parameter(&"foto", _carta_nera(false))
+		_mat.set_shader_parameter(&"retri", _carta_nera(true))
+		_mat.set_shader_parameter(&"ritaglio_retro", Vector4(0, 0, 1, 1))
+		Interfaccia.memoria["nera_guardata"] = FotoNera.sviluppo()
+	elif riprendi and FotoNera.accesa and n > 0:
+		_metti_sopra()
 	rosa = _luce_di_lei()
 	_mat.set_shader_parameter(&"rosa", rosa)
-	if rosa > 0.3:
+	if rosa > 0.3 and not nera:
 		Traguardi.dai(&"luce")
 	if Interfaccia.volte(&"foto_girata") < VOLTE_AIUTO:
 		_metti_aiuto()
@@ -62,6 +80,37 @@ func _ready() -> void:
 		_metti_tacche()
 	get_tree().paused = true
 	_scrivi()
+
+
+## La foto nera davanti o dietro, come una carta di Polaroid: la disegna FotoNera al punto di sviluppo di adesso.
+func _carta_nera(dietro: bool) -> Texture2D:
+	var v := SubViewport.new()
+	v.size = Vector2i(658, 800)
+	v.disable_3d = true
+	v.positional_shadow_atlas_size = 0
+	v.render_target_update_mode = SubViewport.UPDATE_ONCE
+	var c := FotoNera.riquadro(800.0, dietro)
+	c.size = Vector2(v.size)
+	v.add_child(c)
+	add_child(v)
+	return v.get_texture()
+
+
+func _metti_sopra() -> void:
+	var ora := FotoNera.sviluppo()
+	var cresciuta: bool = ora - float(Interfaccia.memoria.get("nera_mazzo", 0.0)) > CRESCIUTA
+	Interfaccia.memoria["nera_mazzo"] = ora
+	_sopra_s = NERA_CRESCIUTA_S if cresciuta else NERA_S
+	_sopra = ShaderMaterial.new()
+	_sopra.shader = _mat.shader
+	_sopra.set_shader_parameter(&"foto", _carta_nera(false))
+	_sopra.set_shader_parameter(&"buio", 0.0)
+	_sopra_rett = ColorRect.new()
+	_sopra_rett.name = "FotoNeraSulMazzo"
+	_sopra_rett.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	_sopra_rett.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_sopra_rett.material = _sopra
+	add_child(_sopra_rett)
 
 
 ## Il numero della foto (1-16), dalla texture; 0 se non è una delle sedici.
@@ -120,6 +169,18 @@ func _scrivi() -> void:
 	_mat.set_shader_parameter(&"centro", Vector3(0.0, lerpf(-0.30, 0.02, k), 1.62 + 0.10 * sin(PI * _faccia)))
 	_mat.set_shader_parameter(&"comparsa", k)
 	_mat.set_shader_parameter(&"tempo", _t)
+	if _sopra == null:
+		return
+	# stessa mano, un dito più vicina e appena più dritta; poi il pollice la spinge via di lato
+	var via := clampf((_t - 0.35 - _sopra_s) / NERA_VIA, 0.0, 1.0)
+	if via >= 1.0:
+		_sopra = null
+		_sopra_rett.queue_free()
+		return
+	var spinta := via * via
+	_sopra.set_shader_parameter(&"giro", b * Basis(Vector3.BACK, 0.05 - 0.5 * spinta))
+	_sopra.set_shader_parameter(&"centro", Vector3(1.9 * spinta, lerpf(-0.30, 0.02, k) - 0.35 * spinta, 1.60))
+	_sopra.set_shader_parameter(&"comparsa", k)
 
 
 func _input(event: InputEvent) -> void:
@@ -129,7 +190,7 @@ func _input(event: InputEvent) -> void:
 		_mira = (_mira + (event as InputEventMouseMotion).screen_relative * 0.0032).limit_length(1.0)
 		get_viewport().set_input_as_handled()
 		return
-	if _t < 0.3:
+	if _t < 0.3 or _sopra != null:
 		return
 	if event.is_action_pressed("interact"):
 		get_viewport().set_input_as_handled()
@@ -201,6 +262,9 @@ func _metti_tacche() -> void:
 ## Per gli scatti: inclinata e girata così, da subito.
 func posa(inclinazione: Vector2, dietro: bool, luce := -1.0) -> void:
 	_t = 5.0
+	if _sopra:
+		_sopra = null
+		_sopra_rett.queue_free()
 	_mira = inclinazione
 	_ora = inclinazione
 	girata = dietro
