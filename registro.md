@@ -1226,3 +1226,19 @@ Alla ripartenza, nell'ordine:
 - **Vulkan della C (51807209792)**, export cotto: fiume, tunnel, torre, inseguimento e i tre debug verdi; manca primo_avvio.
 - **Morti della strada, tratto 5**: non c'entra la fila (succede anche senza: seme a caso, mossa DOPPIA 45 volte su 100). La prova mirava l'acqua a filo del bordo e da più di un metro lo sguardo finiva sul cordolo: restava a secco. Chi gioca non ha il problema: dalla banchina si beve ovunque, 60 punti su 60 per lato. Corretto il giocatore automatico (`_nel_canale`).
 - Da mettere dopo la 0.8.1 (scratchpad/dopo/): test_strada_080.gd, tools/ci/godot_involucro.sh, docs/tecnico/crash_renderer_finto.md.
+
+## 25 dicembre 2026, 17:40 UTC
+- **L'utente (17:12 UTC): «Dopo fermati e aspetta che la provo».** Uscita la 0.8.1 ci si ferma: nessuna squadra, nessun lavoro nuovo, finché non scrive.
+- **Candidata D (24df1d39, CI 51807953577): verde** al secondo tentativo (`rerun-failed-jobs`: gruppi 1 e 11). Unita in main: **ff7f9513** alle 17:31, Release in corso (run 51822336112).
+- **Vulkan 51816751148** (pacchetto della C, 60 GB di swap): tunnel e inseguimento fanno tutto il giro col renderer vero (arrivo, morte, ripartenza, 300 fotogrammi, uscita normale), senza segnali né errori. primo_avvio arriva e poi finisce anche 61 GB di swap. L'avviso «MuriCheCoprono: manca sala_torre_guscio» è voluto: con la torre vera montata il guscio non c'è più.
+- **Memoria di llvmpipe**: `MALLOC_ARENA_MAX=1` la abbassa del 30% a parità di CPU (7,9 GB contro 11,3 allo stesso punto della prova delle pipeline); jemalloc la alza; LP_NATIVE_VECTOR_WIDTH=128 va in crash. È nei test (tools/ci/test.py) della **candidata E** (94b0cff1, CI 51820123917, non serve più per uscire: solo per vedere se il gruppo 1 regge) e nella Vulkan 51820220345 su lavoro/vulkan-081b.
+- **lavoro/ottantuno = c0fb9b22** ([skip ci]): D più memoria dei test, terza firma del renderer finto, sorsata del giocatore automatico. Da qui riparte il lavoro dopo la 0.8.1.
+- Credito: 68% alle 17:28 UTC, si rinnova il 30 dicembre alle 19:00 UTC.
+
+## 25 dicembre 2026, 18:08 UTC: 0.8.1 PUBBLICATA, si aspetta l'utente
+- **Release v0.8.1 alle 18:05:43 UTC** da main ff7f9513 (run 51822336112, tutto verde). Exe 2.018.438.064 byte: mancano 129 MB al limite di 2 GiB per file di GitHub, da tenere d'occhio con la prossima build.
+- Pagina «stanza per stanza» aggiornata alla 0.8.1 (stesso indirizzo, titolo e scheda del finale); risposte: nessuna alle 17:34.
+- **Fermi come chiesto dall'utente.** Le squadre sono tutte a riposo, nessun promemoria di lavoro acceso. Si riparte solo quando scrive.
+- **Vulkan 51816751148**: anche la torre fa tutto il giro (tre morti e tre ripartenze, memoria video 1751 MB dopo la prima e 1766 dopo la terza). Fiume ancora in corso, primo_avvio senza memoria. Quella con meno memoria (51820220345) finisce da sola: si legge quando si riparte.
+- **Candidata E (51820123917)**, stesso gioco: due rossi da capire quando si riparte, tutti e due mai visti nella D. (1) `test_oggetti_morti`, torre: +5 nodi alla quinta ripartenza una volta sola, poi fermi, e spariscono nell'inseguimento (cambia `RegiaLuce._sfoltite`): sembra un pezzo che dipende dal caso, non una perdita. (2) `test_uscita`, «livello 1»: codice 134 chiudendo il gioco durante il caricamento, senza schermo e senza la riga sul mucchio rotto che il test perdona. Il gruppo 1 con la memoria alleggerita è ancora in corso.
+- Da lavoro/ottantuno (c0fb9b22) si riparte per la prossima. Le prove utili sono in strumenti/prove/.
