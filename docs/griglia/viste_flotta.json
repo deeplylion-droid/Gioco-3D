@@ -1,0 +1,26 @@
+{
+"r1_morta_ingresso": {
+"zona": "sala",
+"carica": "unita",
+"stato": "morta",
+"pos": [
+0,
+1.6,
+18.6
+],
+"yaw": 0,
+"pitch": -3
+},
+"f1_flotta_viva": {
+"zona": "sala",
+"carica": "unita",
+"stato": "viva",
+"pos": [
+0,
+1.6,
+18.6
+],
+"yaw": 0,
+"pitch": -22
+}
+}
