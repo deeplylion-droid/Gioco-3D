@@ -1198,3 +1198,10 @@ Alla ripartenza, nell'ordine:
 - Il corpo della Release non si puo' correggere da questa sessione (403, «not permitted for this session type»): resta la frase sull'acqua del finale. Il file docs/release/v0.8.0.md in main (5a3f4f84, [skip ci]) e' corretto. Detto all'utente nel messaggio.
 - Pagina: https://claude.ai/artifact/77UBMHLHrJLKmTZrM6Ux2U
 - **0.8.1** = lavoro/ottantuno 59b0270e: ancora, filamento, ripartenze a pezzi, interruttore senza operatori (la CI 51780976294 su 2777e285 aveva i «veloci» rossi per quello). Aspetto tunnel (scatto a s 504, filamento dalla banchina destra) e meccaniche (14 partenze nello stesso giro).
+
+## 25 dicembre 2026, 14:53 UTC
+- **0.8.1, candidata A (03d86376)**: CI 51792920105 rossa per tre cause fuori dal gioco. Gruppo 5: falso rosso di test_ripartenza_identica (i pezzi senza nome del gommone cambiano ordine galleggiando). Gruppi 1 e 10: «lost communication with the server», senza registro, tutti e due segnati persi alle 14:45:38. Il gruppo 11 era già andato perso così nella CI 51780976294.
+- **Collaudo della A: ESCE.** Fogli docs/griglia/cand_081a su lavoro/griglia (d89a817f), guardati: àncora e filamento a posto. Mai visti a occhio riflessi, acqua e luci dopo «Continua».
+- **Candidata B (946fe322, lavoro/candidata-081b)**: CI 51802560836, Vulkan 51802560899. È la A più: guardia di water_body (b861c506), niente richieste doppie in risalita_gioco, test corretto, recinto di memoria e priorità bassa per i test con Vulkan (tools/ci/test.py: `recinto`), nota nuova.
+- **Il capitolo intero in un processo solo** (test_strada_080 senza tratto=): due giri in locale, 268 controlli, 0 falliti, nessuna morte; uno a tempo vero col Master registrato (scratchpad/strada_audio/analizza.py): nessun campione al massimo, nessun buco, stazione a -50 LUFS come da scaletta, inseguimento a -15. La memoria non cresce ripetendo «Continua» (statica 1928-1976 MB).
+- La «Prova su Vulkan» intera non girava dal 25 notte (annullata su ogni candidata): sulla B gira. D'ora in poi si guarda prima di ogni unione quando cambiano le ripartenze.
