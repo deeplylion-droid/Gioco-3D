@@ -128,6 +128,9 @@ func _cerca_orfane(tutti: Array[String]) -> Dictionary:
 		tronco = tronco.left(tronco.rfind("_")) if tronco.contains("_") else tronco
 		if tronco.contains("_met-"):
 			tronco = tronco.get_slice("_met-", 0)
+		# (CARTELLA + "nome": lo script carica proprio i file, anche se il nome e' pure quello di una ricetta di Superfici)
+		if testo.contains('+ "%s"' % tronco):
+			continue
 		if (testo.contains('"%s"' % tronco) or testo.contains('"%s_' % tronco)) and Superfici.ricetta(tronco).is_empty():
 			continue
 		orfane[s] = true

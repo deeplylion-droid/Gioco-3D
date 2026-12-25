@@ -60,6 +60,9 @@ func _fai_porta() -> void:
 		for q: Vector2 in [Vector2(0.28, 0.52), Vector2(0.72, 0.52)]:
 			p.box(Vector3(0.34, 0.62, 0.014), Vector3(q.x, q.y, s * 0.03), PezziShow.assi(), &"")
 		p.sfera(Vector3(0.92, 0.98, s * 0.065), 0.032, PezziShow.ottone())
+	# i cardini: dallo stipite all'anta (se no l'anta sta nel vano senza toccare niente)
+	for y: float in [0.32, 1.78]:
+		p.box(Vector3(0.046, 0.12, 0.03), Vector3(-0.003, y, 0), PezziShow.ottone(), &"")
 	p.chiudi(_porta, "Anta")
 	var c := CameriniShow.new()
 	var st := PezziShow.new()

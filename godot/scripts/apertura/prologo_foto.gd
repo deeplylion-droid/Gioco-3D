@@ -68,7 +68,7 @@ func avanza(delta: float) -> bool:
 	RegiaCamera.scena(&"prologo_foto", quadro.camera(), PrimaInquadratura.CAMPO)
 	_una(&"apre", 0.25, func():
 		Lente.palpebre(0.0, 1.1)
-		quadro.lumino(ROSA, 1.3, 1.5))
+		quadro.lumino(ROSA, 0.75, 1.5))
 	_una(&"chiude", 3.3, func():
 		Lente.palpebre(1.0, 0.45)
 		quadro.lumino(ROSA, 0.0, 0.6))

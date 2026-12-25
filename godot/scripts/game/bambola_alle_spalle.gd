@@ -41,7 +41,7 @@ func _ready() -> void:
 
 func _process(delta: float) -> void:
 	var g := GameState.player
-	if not si() or bambola == null or stato in [Stato.TOCCA, Stato.FATTA] or g == null or not is_instance_valid(g):
+	if not si() or not is_instance_valid(bambola) or stato in [Stato.TOCCA, Stato.FATTA] or g == null or not is_instance_valid(g):
 		return
 	if GameState.luci != GameState.Luci.PRIMA_DEL_RISVEGLIO or _RICORDI.risposte.has(&"ce_l_hai"):
 		_torna(true)

@@ -81,4 +81,7 @@ La leva della sala pompe resta al getto (deciso col coordinatore).
 | Il portello del finale: vernice vecchia e ruggine | `sala_sottomarino.gd` (`_pelle_portello`) | `Superfici.NUOVE = false` |
 
 Campo visivo: provate la lancia, il polso, i gesti e il muro a 62, 90 e 100 gradi verticali (100 è il massimo delle opzioni).
-La torre non ha valvole da girare e il deposito non c'è ancora in `lavoro/ottanta`: i gesti (`volantino`, `tessera`, `telo`) sono pronti.
+La torre non ha valvole da girare (confermato dalla squadra torre).
+Deposito dei premi: l'argano del montacarichi si gira a due mani; quando l'agnellino ti strappa la tessera la sinistra sale con le
+dita chiuse su niente e poi si apre (`tradisce.mano_vuota()`); la tessera ritrovata si prende e poi si striscia in mano. Un telo da
+scoprire nel deposito non c'è: il gesto `telo` resta pronto.

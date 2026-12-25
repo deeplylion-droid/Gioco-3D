@@ -7,6 +7,8 @@
 | La prima volta che non ti guarda, e la miccia | `scripts/game/scene_tunnel.gd` | `SceneTunnel.entrata_di_vetro = false` |
 | Lei si mette in mezzo (fessura nella galleria a s 425) | `scene_tunnel.gd`, `scripts/game/occhio_mare.gd` | `SceneTunnel.occhio_abisso = false` |
 | **La stazione** (0.8.0), al posto della prima galleria bassa: campana di vetro, grata, 28 barchette (una per anno, `NottiVere.anni()`) e l'arancione nella vasca, quadro dell'appello (`QuadroAppello` di bambini-squalo; il mio con `quadro_mio = true`), disegno sul vetro, porta stagna, paratia nel canale | `scripts/game/stazione_tunnel.gd`, `shaders/mare/alghe_vetro.gdshader`, `assets_src/scarabocchi/stazione.py` | `StazioneTunnel.attiva = false` |
+| **La volta che ti supera e ti aspetta davanti** (una a partita, dove la strada è libera e la si vede) e **la seconda fuga senza canto**: l'avviso della carica sono le mani che tacciono e le lampade che si spengono fino a te | `scripts/game/mosse_tunnel.gd` | `MosseTunnel.attive = false`, `MosseTunnel.senza_canto = false` |
+| Le lampade che muoiono al passaggio di lei | `sala_sottomarino.gd` | `SalaSottomarino.lampade_muoiono = false` |
 | La partitura del finale | `scripts/game/partitura_finale.gd`, `shaders/finale/` | `SalaSottomarino.finale_050 = true`; una riga sola: `PartituraFinale.accese[&"ombra"] = false` |
 | Clip `tunnel/nuota`, `in_mezzo`, `in_mezzo_apre`, `commiato`, `saluta_loro` | `tools/blender/medusa_tunnel.py` → `medusa_tunnel.res` | |
 | F9: «La stazione», «L'abisso» e «Il portello»; checkpoint nuovi a s 211 (613, dentro la stazione), 224 (616), 400 (625) e 535 (635) | `menu_prova.gd`, `assets/prova/` | `checkpoint_nuovi = []` |
@@ -21,7 +23,6 @@
 ## Da fare per la 0.8.0
 - **I 4,5 m/s, risolti.** In curva la posizione proiettata sulla strada (una spezzata di 2 m) si ferma sugli spigoli e poi salta; il taglio a 12 m/s per fotogramma buttava via i salti, e chi correva a 5,8 m/s ne segnava 4,5. Ora i salti contano interi. `test_tunnel_carica` è tornato a 25 s.
 - Stazione, dal disegno di `tunnel_finale.md` (5) mancano: le tre bocchette da aspirare, il periscopio, il cubo a secco sulla panca, «ripeti il ritmo», il cerchio nell'acqua. Il volantino della grata è automatico (cala da sola).
-- Le mosse di lei (`Lei.mossa_tunnel()` di jilly-mente): sotto, doppia, veglia, e quella che ti supera e ti aspetta davanti. Oggi c'è solo la carica.
 - Acqua: `acqua_canale.tres` nel canale (`segue_uv`, `uv_metri` = (larghezza, 5)), `miccia` in metri al posto della mia striscia, `acqua_onde()` per far coincidere i riflessi.
 - Meccaniche: `LanternaViva.almeno(3.0)` quando si chiude il portello. Post-camera: il tremito ai morsi con `RegiaCamera.colpo`, `bordi_max = 0`.
 - `test_sottomarino_gioco` e `test_effetti_inseguimento`, fuori dalla CI, sono ancora da guardare.

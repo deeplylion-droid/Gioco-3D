@@ -41,9 +41,7 @@ scene), nanna 13,5. **La nanna ha un tetto di 15 s** qualunque cosa si faccia; s
 corrente non si ferma più. Se la scena si inceppa, `FiumeLento` riparte da solo a 20 s. Le velocità: `PROFILO` in `fiume_giostra.gd`.
 
 ## Che cosa manca
-- **«L'acqua dice la verità» (11)**: i fogli e la logica li ha fatti racconto; vanno montati sugli incroci del labirinto.
 - **Non misurati**: millisecondi su una scheda vera e preset basso a schermo.
-- Se guardi le stelle per tutta la ninna nanna, l'asciugamano lo senti e basta: arriva al mento, sotto l'inquadratura.
 - `docs/visione/scatti/fiume/rosso_che_passa.jpg` mostra una versione vecchia del rosso.
 
 ## 0.8.0, che cosa è cambiato
@@ -53,9 +51,29 @@ corrente non si ferma più. Se la scena si inceppa, `FiumeLento` riparte da solo
   arredi spariscono oltre i 34 m, dove le luci sono già spente (`LONTANO`); dalla Galleria l'anello si accende solo davanti ai portali.
 - **Chi non fa niente**: sbaglia sempre il bivio 1 e al primo giro non incontrava lo squalo. Ora gli passa sotto anche lì, e dal secondo
   giro anche all'imbarco (`test_fermo_sul_fiume`: mai più di 35 s vuoti).
-- **Il labirinto (10), pianta grigia**: `labirinto_cieli.gd`, spento (`LabirintoCieli.attivo`). Si cammina tutto (`test_labirinto_cieli`).
-  Il palco è a 1,05 m e l'acqua gli sta sotto, così il pavimento del capannone non si buca. Mancano: cieli dipinti, acqua vera e lei sotto la
-  griglia, quinte che scorrono, corridoio finale, bambino dietro la grata, suoni, posizionamento a labirinto acceso.
+- **L'asciugamano si vede**: quando arriva al mento un lembo a righe, sfocato, entra per un secondo dal bordo basso (`T_LEMBO`, `nanna_lembo.jpg`).
+- **Il labirinto (10, 11) è acceso** (`labirinto_cieli.gd`; `LabirintoCieli.attivo = false` lo toglie, la porta torna accanto all'approdo). Un palco di
+  griglia a 1,05 m con l'acqua del fiume a 35 cm sotto, che si inclina con la nave; lei ci nuota sotto e la griglia diventa una rete rosa sui cieli.
+  Quinte dipinte (`cieli_dipinti.py`). **I cieli dicono la verità**: per la strada giusta l'ora va avanti (alba, mezzogiorno, tramonto, notte), nei
+  quattro anelli sbagliati torna indietro. Il rientro di ogni anello è chiuso da un fondale finché non si è passati dall'incrocio, poi il
+  fondale sale: mai un vicolo cieco. Fogli, bambino e mano dalle buche: racconto, `innesti/fiume/31_racconto_falsi.tscn`.
+  Prove: `test_labirinto_cieli`; `test_strada` ci passa. Scatti: `labirinto_cieli.jpg`, `labirinto_incroci.jpg`.
+- **Il corridoio finale** (`lei_sotto_i_piedi.gd`, nodo `CorridoioFinale`): lei nuota a pancia in su sotto la griglia, al tuo passo, l'occhio che ti
+  segue; quando la nave pende l'onda la porta più su. Non prende, e in fondo va giù. `labirinto_corridoio.jpg`.
+- Al primo incrocio l'ora NON torna indietro (`INDIETRO[0]`): lì il giocatore deve cascarci, il dubbio viene al secondo.
+- **Suoni del labirinto** (`genera_fiume.py`): nel corridoio finale tre secondi di silenzio (restano i tuoi passi), poi a ogni passo le nocche di lei
+  scorrono sulle sbarre (`nocche_sbarre`); ti fermi, si fermano (`LeiSottoIPiedi.SILENZIO`, `RITARDO`). Sciacquio sotto la griglia, e ogni 6-13 s
+  una quinta che respira alle tue spalle (`tela_quinta`). **Mai ascoltati da una persona**: controllati solo a numeri.
+- **Il riflesso dice la verità**: nell'acqua dei tre anelli sbagliati dopo il primo, dove sulla tela c'è il sole si riflette un occhio
+  (`riflesso_bugiardo.gdshader`, `BUGIARDI`). Le due facce di ogni quinta portano ognuna il cielo della sua cella.
+- **Da J1 non si vedono i fogli di J2**: fra C3 e C4 c'è una quinta in mezzo e si passa ai lati (82 cm). Dall'approdo le quinte mostrano il retro,
+  assi e tela grezza. Scatti: `labirinto_riflesso_corridoio.jpg`.
+- **Corretti dopo il collaudo**: la luce di lei che gira sotto la griglia in partita non si accendeva (le si dava una mesh come acqua), e gli scatti fino a
+  `labirinto_incroci.jpg` la mostravano perché l'accendeva il banco di prova: quella vera è in `labirinto_luce_vera.jpg`, ultimo riquadro (nome `lab_vera`, niente
+  acceso a mano). Il bambino di J4 ha la griglia sotto i piedi (`labirinto_piedi_j4.jpg`). Cordoli delle buche gialli. Luce del tramonto spostata su J3.
+- **Mancano al labirinto**: una prova coi tempi di un giocatore vero, l'ascolto dei suoni, un po' di luce sul retro delle quinte dall'approdo.
+- **Transenne cadute**: cadono sempre verso fuori, così nessun sorteggio può chiudere la fila.
+- **Raccordo con le rapide**: si sbocca al pianerottolo T del raccordo, poi C2 a piedi fino alla porta di servizio.
 
 ## I tre passi, com'erano stati decisi
 1. **Collaudo a schermo della Galleria e delle scene**, in tutti gli stati e nei due preset: ninna nanna coi tempi nuovi, terzo giro, roccia

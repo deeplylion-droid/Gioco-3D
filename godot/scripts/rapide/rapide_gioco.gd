@@ -47,7 +47,10 @@ var lampi: LampiRapide
 var scaglie: ScaglieRapide
 var tubo: TuboRapide
 var nastro: NastroRapide
-var _t_pedana := 0.0
+## Quanto dura la vacanza prima che lei arrivi, per chi se la prende (s), e quanto sono accese le lucine intanto.
+const VACANZA := 40.0
+const LUCINE_DI_GIORNO := 0.30
+var _t_vacanza := 0.0
 var _grado: StringName = &""
 var _in_acqua := 0.0
 var _disturba := false
@@ -61,10 +64,10 @@ func _ready() -> void:
 	guscio.zona = self
 	add_child(guscio)
 	add_child(LuciRapide.zona())
+	await respiro()
 	RegiaLuce.imposta_stato(&"rapide", &"viva", 0.0)
-	# il sole e tutto quello che pende seguono la nave; il Regista sa dove si è (notte e giro sono un copione: non mette niente)
+	# (la ZonaNave la mette atmosfera, zone_capitolo.gd) il Regista sa dove si è (notte e giro sono un copione: non mette niente)
 	var volume := AABB(Vector3(0.4, -7.0, -11.6), Vector3(46.0, 17.0, 44.5))
-	add_child(ZonaNave.crea(&"rapide", volume.get_center(), volume.size, 0.45, 0.6))
 	add_child(ZonaRegista.crea(&"rapide", volume.get_center(), volume.size))
 	for f: Callable in [guscio._materiali, guscio._roccia, guscio._corpo, guscio._tela, guscio._acqua, guscio._pedana, guscio._soffitto, guscio._foglio, _acque]:
 		await f.call()
@@ -77,6 +80,9 @@ func _ready() -> void:
 	sole = SoleFinto.new()
 	sole.name = "Sole"
 	sole.materiali = guscio.materiali_cielo()
+	sole.scattato.connect(func(_q: float) -> void:
+		if is_visible_in_tree():
+			Audio.suona(&"sole_scatto", sole.luce))
 	add_child(sole)
 	await respiro()
 	lei = LeiRapide.new()
@@ -108,6 +114,14 @@ func _ready() -> void:
 		await q[0].call(&"prepara", self)
 		await respiro()
 	_ripartenze()
+	await respiro()
+	guscio.accendi_lucine(LUCINE_DI_GIORNO)
+	# le orme piccole, bagnate, nella gola d'ingresso: vanno dove vai tu (racconto)
+	# (asciugandosi hanno lasciato il sale, come sul terzo scoglio: scure e bagnate, su questa roccia, non si leggevano)
+	for d: Decal in Contrassegni.orme(self, Vector3(1.3, 0.0, 0.25), Vector3(2.35, 0.0, 2.2), true):
+		d.modulate = LezioneOrma.SALE
+		d.size.y = 0.3
+	await respiro()
 	Lei.mappa(&"rapide", specchi, asciutti(), CervelloLei.Tipo.MANO)
 	pronta.emit()
 
@@ -122,7 +136,7 @@ func respiro() -> void:
 		return
 	if "respiro" in OS.get_cmdline_user_args():
 		var ms := (Time.get_ticks_usec() - _t_pezzo) / 1000
-		if _n_pezzo > 0 and ms > 25:
+		if _n_pezzo > 0 and ms > 12:
 			print("INFO pezzo ", _n_pezzo, " ", ms, " ms, figli ", get_child_count(), " guscio ", guscio.get_child_count(), " ultimo ", guscio.get_child(-1).name if guscio.get_child_count() else &"")
 		_n_pezzo += 1
 	await get_tree().process_frame
@@ -165,6 +179,8 @@ func load_state(d: Dictionary) -> void:
 	if lezione.fatta and lezione.pallone:
 		lezione.pallone.visible = false
 	orma.fatta = bool(d.get("orma", false))
+	if lezione.fatta:
+		guscio.accendi_lucine(0.0)
 	lampi.fatti = int(d.get("lampi", 0))
 	if bool(d.get("traghetto", false)):
 		traghetto.finito()
@@ -323,16 +339,20 @@ func _physics_process(delta: float) -> void:
 	if giro.fase != GiroRapide.Fase.NIENTE:
 		_disturbo(giro.fase != GiroRapide.Fase.FATTO)
 		return
-	# la regola prima del rischio: chi si affaccia dalla pedana, dopo un respiro, la vede da lei
-	if not lezione.fatta and p.x > 10.2 and p.x < 13.4:
-		_t_pedana += delta
-		if _t_pedana > 2.5 or p.x > 11.8:
+	# prima la vacanza: finché si sta all'ingresso e sulla pedana, per quaranta secondi non c'è nessuno. Uccelli, lucine, il sole. Poi la
+	# regola prima del rischio: la mano sullo scoglio, vista da qui. Chi scende prima sugli scogli la vede subito.
+	var vacanza := not lezione.fatta and lezione.t < 0.0
+	if vacanza:
+		_t_vacanza += delta
+		if p.x > 11.8 and p.x < 13.4 or _t_vacanza > VACANZA and p.x > 9.0:
 			lezione.parte()
-	if lezione.t >= 0.0 or _in_scena:
+			vacanza = false
+			create_tween().tween_method(guscio.accendi_lucine, LUCINE_DI_GIORNO, 0.0, 2.0)
+	if lezione.t >= 0.0 or _in_scena or vacanza:
 		_attesa = maxf(_attesa, 5.0)
 	else:
 		_mente(p, delta)
-	_disturbo(lezione.t >= 0.0 or _in_scena)
+	_disturbo(lezione.t >= 0.0 or _in_scena or vacanza)
 	_scrivi_lei()
 
 

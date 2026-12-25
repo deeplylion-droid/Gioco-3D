@@ -39,14 +39,14 @@ func _ready() -> void:
 		var q := da + dir * caso.randf_range(0.05, lungo - 0.05)
 		p.tubo(q + Vector3(0, 0.022, 0), q + Vector3(0, -0.05, 0), 0.0025, PezziShow.ferro(), 4)
 	p.chiudi(self, "Sbarra")
-	# la striscia: due colonne, dodici righe, alta 1, larga 1
+	# la striscia: tre colonne, diciotto righe, alta 1, larga 1
 	var st := SurfaceTool.new()
 	st.begin(Mesh.PRIMITIVE_TRIANGLES)
-	for y in 12:
-		for x in 2:
+	for y in 18:
+		for x in 3:
 			for d: Vector2i in [Vector2i(0, 0), Vector2i(1, 0), Vector2i(1, 1), Vector2i(0, 0), Vector2i(1, 1), Vector2i(0, 1)]:
-				var u := (x + d.x) / 2.0
-				var v := (y + d.y) / 12.0
+				var u := (x + d.x) / 3.0
+				var v := (y + d.y) / 18.0
 				st.set_uv(Vector2(u, v))
 				st.set_normal(Vector3.BACK)
 				st.add_vertex(Vector3(u - 0.5, -v, 0.0))
@@ -62,7 +62,12 @@ func _ready() -> void:
 		var dove := lungo * (i + caso.randf()) / nastri if i < nastri else (varco - da).dot(dir) + lerpf(-libero, libero, (i - nastri + 0.5) / maxf(fitti, 1))
 		var q := da + dir * dove + Vector3(0, -0.02, caso.randf_range(-0.09, 0.09))
 		var largo := caso.randf_range(0.20, 0.32) if i >= nastri else caso.randf_range(0.035, 0.065) if caso.randf() < 0.72 else caso.randf_range(0.18, 0.34)
-		var tr := Transform3D(Basis(Vector3.UP, caso.randf_range(-0.9, 0.9) if i < nastri else caso.randf_range(-0.3, 0.3)), q)
+		var giro := caso.randf_range(-0.9, 0.9)
+		if largo > 0.15:
+			# (i larghi pendono piatti, ognuno sul suo piano: cinque file a quattro centimetri)
+			giro *= 0.08
+			q.z = da.z + ((i * 2) % 5 - 2) * 0.042 + caso.randf_range(-0.004, 0.004)
+		var tr := Transform3D(Basis(Vector3.UP, giro), q)
 		m.set_instance_transform(i, tr)
 		m.set_instance_custom_data(i, Color(caso.randf(), caso.randf_range(1.05, 1.85), caso.randf(), largo))
 	_mm = MultiMeshInstance3D.new()

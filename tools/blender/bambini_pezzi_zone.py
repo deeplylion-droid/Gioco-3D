@@ -1,5 +1,5 @@
 """Pezzi per le zone della 0.8.0, dai modelli già animati (bambini_zone.py):
-  peluche: godot/assets/models/bambini/zone/peluche_vicino.glb (2.200 triangoli) e peluche_lontano.glb (700), l'agnellino seduto, senza
+  peluche: godot/assets/models/bambini/zone/peluche_vicino.glb (7.000 triangoli) e peluche_lontano.glb (900), l'agnellino seduto, senza
            scheletro. COLOR.r = quanto il vertice segue la testa (0-1), COLOR.g = 1 sugli occhi (i due bottoni). Il gioco gira la testa nello shader
            (shaders/creature/peluche.gdshader) attorno a COLLO, scritto in peluche.json. Nessuna texture: usa quella di bambino_agnello_calmo.
   sagome:  godot/assets/models/bambini/zone/sagome_catena.png (512 x 512): il cubo vero visto dal lato mentre tira la catena (rosso) e in
@@ -51,7 +51,7 @@ def peluche():
     for _ in range(5): C = Q[np.linalg.norm(Q - C, axis=1) < .06].mean(axis=0)
     r = float(np.percentile(np.linalg.norm(Q[np.linalg.norm(Q - C, axis=1) < .065][:, [0, 2]] - C[[0, 2]], axis=1), 85)); print('occhi', len(sc), 'di', len(c), C.round(3), 'raggio', round(r, 3))
     occhi = [((collo.x + s * C[0], C[1], C[2]), r) for s in (1, -1)]
-    for nome, tri in (('vicino', 2200), ('lontano', 700)):
+    for nome, tri in (('vicino', 7000), ('lontano', 900)):
         o = base.copy(); o.data = m.copy(); o.name = o.data.name = 'peluche_' + nome; bpy.context.scene.collection.objects.link(o)
         # (il GLB ha i vertici doppi lungo le cuciture delle UV: senza risaldarli la mesh si strappa. Le UV stanno sugli spigoli e restano)
         bm = bmesh.new(); bm.from_mesh(o.data); bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=.0006); bm.to_mesh(o.data); bm.free()

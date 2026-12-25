@@ -167,11 +167,21 @@ static func assi_calpestate() -> StandardMaterial3D:
 static func assi_nere() -> StandardMaterial3D:
 	return materiale("assi_nere", TI + "legno_panca", Color(0.30, 0.22, 0.19), 1.6, 0.65)
 
-static func lamiera() -> StandardMaterial3D:
-	return materiale("lamiera", TI + "lamiera_petrolio", Color(0.55, 0.44, 0.46), 2.2, 0.9)
+const LAMIERA := Color(0.040, 0.047, 0.036)
+const CEMENTO := Color(0.124, 0.109, 0.098)
+const FERRO := Color(0.055, 0.052, 0.049)      # (piu' scuro della media di prima: col rilievo nuovo prende piu' luce)
 
-static func cemento() -> StandardMaterial3D:
-	return materiale("cemento", TI + "cemento", Color(0.5, 0.46, 0.45), 2.0, 0.95)
+## Lamiera, cemento e ferro vengono dalla pelle della nave (addons/superfici): niente texture proprie nel pacchetto. Le tinte sono
+## il colore medio che si vedeva prima. Senza pelle resta la tinta unita.
+static func _pelle(ricetta: String, tinta: Color, ruvido: float, metallo := 0.0) -> Material:
+	var m := Superfici.materiale(ricetta, "quinte", {"tinta": tinta})
+	return m if m else colore("nudo_" + ricetta, tinta, ruvido, metallo)
+
+static func lamiera() -> Material:
+	return _pelle("lamiera_petrolio", LAMIERA, 0.8)
+
+static func cemento() -> Material:
+	return _pelle("cemento", CEMENTO, 0.9)
 
 static func moquette() -> StandardMaterial3D:
 	return materiale("moquette", TQ + "moquette", Color(0.42, 0.09, 0.10), 1.2, 1.0)
@@ -182,8 +192,8 @@ static func velluto() -> StandardMaterial3D:
 static func ottone() -> StandardMaterial3D:
 	return colore("ottone", Color(0.62, 0.43, 0.18), 0.35, 0.85)
 
-static func ferro() -> StandardMaterial3D:
-	return materiale("ferro", TI + "metallo_grezzo", Color(0.35, 0.34, 0.34), 1.0, 0.6, 0.7)
+static func ferro() -> Material:
+	return _pelle("metallo_grezzo", FERRO, 0.5, 0.7)
 
 static func nero() -> StandardMaterial3D:
 	return colore("nero", Color(0.03, 0.028, 0.03), 0.9)

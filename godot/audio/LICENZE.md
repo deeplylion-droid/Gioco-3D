@@ -403,6 +403,11 @@ I file originali usati sono copiati in `assets_src/audio/sorgenti/kenney/` con l
 | `fiume/lucina_tic_03.ogg` | 0.2 s | sintesi (originale) |  |
 | `fiume/lucina_tic_04.ogg` | 0.2 s | sintesi (originale) |  |
 | `fiume/nastro_uccelli_loop.ogg` | 12.0 s | sintesi (originale) | rapide: la cassetta degli uccelli, che rallenta col sole |
+| `fiume/nocche_sbarre_01.ogg` | 1.3 s | sintesi (originale) |  |
+| `fiume/nocche_sbarre_02.ogg` | 1.3 s | sintesi (originale) |  |
+| `fiume/nocche_sbarre_03.ogg` | 1.3 s | sintesi (originale) |  |
+| `fiume/nocche_sbarre_04.ogg` | 1.3 s | sintesi (originale) |  |
+| `fiume/nocche_sbarre_05.ogg` | 1.3 s | sintesi (originale) |  |
 | `fiume/onda_gola.ogg` | 9.0 s | sintesi (originale) | rapide: l'onda che riempie la gola; il fronte arriva a 4,2 s |
 | `fiume/onda_gonfia.ogg` | 3.6 s | sintesi (originale) |  |
 | `fiume/rele_clac.ogg` | 1.4 s | sintesi (originale) |  |
@@ -415,6 +420,9 @@ I file originali usati sono copiati in `assets_src/audio/sorgenti/kenney/` con l
 | `fiume/sole_scatto_02.ogg` | 1.1 s | sintesi (originale) | rapide: il sole scende di uno scatto |
 | `fiume/sole_scatto_03.ogg` | 1.1 s | sintesi (originale) | rapide: il sole scende di uno scatto |
 | `fiume/tamburi_nastro_loop.ogg` | 10.7 s | sintesi (originale) | rapide: i tamburi della cassetta, nel nero |
+| `fiume/tela_quinta_01.ogg` | 2.4 s | sintesi (originale) |  |
+| `fiume/tela_quinta_02.ogg` | 2.4 s | sintesi (originale) |  |
+| `fiume/tela_quinta_03.ogg` | 2.4 s | sintesi (originale) |  |
 | `fiume/tre_colpetti.ogg` | 2.2 s | sintesi (originale) |  |
 | `fiume/vinile_aria.ogg` | 2.4 s | sintesi (originale) |  |
 | `fiume/vinile_stride_01.ogg` | 0.9 s | sintesi (originale) |  |
@@ -696,6 +704,7 @@ I file originali usati sono copiati in `assets_src/audio/sorgenti/kenney/` con l
 | `infermeria/pozza_sol.ogg` | 4.2 s | sintesi (originale) | nota di vetro delle pozze |
 | `infermeria/pozza_tonfo.ogg` | 1.8 s | sintesi (originale) | la pozza che non suona |
 | `infermeria/stanza_si_svuota.ogg` | 8.0 s | sintesi (originale) | l'infermeria che si svuota |
+| `infermeria/turno_campanello.ogg` | 2.6 s | sintesi (originale) | chiamano il prossimo |
 | `interfaccia/affondo_nero.ogg` | 20.0 s | sintesi (originale) | il nero in cui entra la sala: l'acqua che si chiude, le bolle, il cuore che rallenta (20 s, già montato) |
 | `interfaccia/canto_chiuso.ogg` | 11.7 s | sintesi (originale) |  |
 | `interfaccia/cera_01.ogg` | 0.5 s | sintesi (originale) | pastello a cera |
@@ -1068,10 +1077,4 @@ I file originali usati sono copiati in `assets_src/audio/sorgenti/kenney/` con l
 | `tunnel/nastri_vetro_03.ogg` | 1.7 s | sintesi (originale) |  |
 | `tunnel/nastri_vetro_04.ogg` | 1.7 s | sintesi (originale) |  |
 
-Totale: 991 file, 17.9 MB (OGG Vorbis, 44,1 kHz; mono i suoni posizionati, stereo i fondi, la musica e i tuoni).
-Totale: 1011 file, 18.9 MB (OGG Vorbis, 44,1 kHz; mono i suoni posizionati, stereo i fondi, la musica e i tuoni).
-Totale: 990 file, 17.8 MB (OGG Vorbis, 44,1 kHz; mono i suoni posizionati, stereo i fondi, la musica e i tuoni).
-Totale: 1022 file, 19.1 MB (OGG Vorbis, 44,1 kHz; mono i suoni posizionati, stereo i fondi, la musica e i tuoni).
-Totale: 1017 file, 19.0 MB (OGG Vorbis, 44,1 kHz; mono i suoni posizionati, stereo i fondi, la musica e i tuoni).
-Totale: 1044 file, 19.5 MB (OGG Vorbis, 44,1 kHz; mono i suoni posizionati, stereo i fondi, la musica e i tuoni).
-Totale: 1056 file, 19.7 MB (OGG Vorbis, 44,1 kHz; mono i suoni posizionati, stereo i fondi, la musica e i tuoni).
+Totale: 1065 file, 19.8 MB (OGG Vorbis, 44,1 kHz; mono i suoni posizionati, stereo i fondi, la musica e i tuoni).

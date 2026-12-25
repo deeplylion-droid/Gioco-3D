@@ -14,6 +14,12 @@ uniform float forza = 1.0;
 
 const float POZZE_PASSO = 1.1;
 
+/** La mano di lei sul soffitto (ManoSoffitto): gli ossi, da xy a zw, nella griglia; il raggio all'inizio e alla fine. */
+uniform vec4 mano_ossi[17];
+uniform vec2 mano_raggi[17];
+/** Dove sta (centro e raggio) e quanto è scura: z 0 = non c'è. */
+uniform vec4 mano_dove = vec4(0.0);
+
 vec2 pozze_tremolio(vec2 q) {
 	float t = water_time;
 	vec2 a = vec2(textureLod(water_noise_tex, q * 0.33 + vec2(t * 0.031, t * 0.011), 0.0).r,
@@ -25,6 +31,28 @@ vec2 pozze_tremolio(vec2 q) {
 
 vec3 pozze_vivo(vec3 c, float k) {
 	return max(mix(vec3(dot(c, vec3(0.2126, 0.7152, 0.0722))), c, k), vec3(0.0));
+}
+
+// Quanto la mano toglie luce nel punto p del soffitto (0..1): un'ombra d'acqua, coi bordi che tremano come le caustiche.
+float pozze_mano(vec2 p) {
+	if (mano_dove.z < 0.01 || distance(p, mano_dove.xy) > mano_dove.w) {
+		return 0.0;
+	}
+	float t = water_time;
+	p += pozze_tremolio(p * 1.4) * 0.16;
+	p += (vec2(textureLod(water_noise_tex, p * 1.3 + vec2(t * 0.06, 0.2), 0.0).r,
+			textureLod(water_noise_tex, p * 1.3 + vec2(0.6, t * 0.05), 0.0).r) - 0.5) * 0.07;
+	float d = 9.0;
+	for (int i = 0; i < 17; i++) {
+		vec2 a = mano_ossi[i].xy;
+		vec2 b = mano_ossi[i].zw - a;
+		float k = clamp(dot(p - a, b) / max(dot(b, b), 1e-5), 0.0, 1.0);
+		float e = distance(p, a + b * k) - mix(mano_raggi[i].x, mano_raggi[i].y, k);
+		// (gli ossi si fondono: pelle, non salsicce)
+		float h = clamp(0.5 + 0.5 * (d - e) / 0.05, 0.0, 1.0);
+		d = mix(d, e, h) - 0.05 * h * (1.0 - h);
+	}
+	return (1.0 - smoothstep(-0.055, 0.065, d)) * mano_dove.z;
 }
 
 // I venticinque quadrati proiettati a un'altezza h, con i bordi che tremano: i colori restano separati.
@@ -48,7 +76,7 @@ vec3 pozze_proiezione(vec2 p, float h) {
 			c += z.rgb * (1.0 - smoothstep(-sfuma, sfuma, e)) * (0.72 + 0.75 * smoothstep(0.0, 0.45, -e));
 		}
 	}
-	return c;
+	return h > 2.5 ? c * (1.0 - 0.96 * pozze_mano(p)) : c;
 }
 
 // La somma delle pozze con i due coseni (muri, oggetti).

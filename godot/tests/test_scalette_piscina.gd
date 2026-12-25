@@ -130,6 +130,9 @@ func _run() -> void:
 		p = (load("res://scenes/player/player.tscn") as PackedScene).instantiate() as Player
 		level.add_child(p)
 		await _frames(10)
+	# (la prova resta qui più dei dieci colpi della conta, e alla fine della conta lei ti prende)
+	if torre.conta_nodo:
+		torre.conta_nodo.set_physics_process(false)
 	var ins := torre.inseguimento as SalaInseguimento
 	if ins:
 		# (senza lei: nelle vasche di scolo ti prende)
@@ -283,6 +286,8 @@ func _sali(s: Ladder, modo: String) -> Dictionary:
 	for f in 60 * 12:
 		await get_tree().physics_frame
 		t += 1.0 / 60.0
+		if not is_instance_valid(p):       # (chiamare uno script su un oggetto liberato fa cadere il motore)
+			return {"fuori": false, "tempo": t, "prese": prese, "alto": alto, "fine": "il giocatore è stato liberato: qualcuno ha ricaricato la scena"}
 		if p.is_on_ladder() and not era:
 			prese += 1
 		era = p.is_on_ladder()

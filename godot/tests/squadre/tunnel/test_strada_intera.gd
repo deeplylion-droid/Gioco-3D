@@ -86,10 +86,16 @@ func _run() -> void:
 			break
 		if sala.lei_stato == SalaSottomarino.Lei.CARICA:
 			sala.respingi()
+		if sala.mosse.passo in [&"sale", &"aspetta", &"scatto", &"via"]:
+			s -= 4.0 * d                 # (lei è davanti: ci si ferma, e si spruzza)
+			visto["davanti"] = true
+			if sala.mosse.passo == &"aspetta":
+				sala.lei_tunnel.getto_in_faccia.emit()
 		await get_tree().process_frame
 	check(not preso, "respingendo le cariche non ti prende")
 	check(s >= sala.lunghezza() - 1.0, "si arriva all'approdo (%.0f s di gioco, a s %.0f)" % [t, s])
 	check(visto.has("riemersa"), "lei riemerge e insegue")
+	check(visto.has("davanti"), "una volta ti supera e ti aspetta davanti")
 	check(visto.has("occhio") and visto.has("chiuso"), "l'occhio si apre e si richiude")
 	check(not sala.scene.occupata() and sala.lei_stato != SalaSottomarino.Lei.VIA, "dopo l'occhio l'inseguimento riprende")
 	# dentro la camera stagna: si chiude il portello senza toccare più niente

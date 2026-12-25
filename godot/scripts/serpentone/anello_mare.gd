@@ -163,6 +163,8 @@ func aggiorna(delta: float, s: float) -> void:
 	if not c_e:
 		_t = -1.0
 		return
+	# là fuori tace tutto: resta la pioggia sul vetro, sentita da dentro
+	Audio.corsa.modo(&"vetro" if s > s0 and s < s1 else &"tubo")
 	if s > s0 and s < s1:
 		if _t < 0.0:
 			_t = 0.0
