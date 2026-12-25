@@ -94,6 +94,7 @@ func _run() -> void:
 	await _nascosti()
 	await _volantino()
 	await _paura()
+	await _corpo()
 	print("test_gesti_interni: ", _ok, " ok, ", _ko, " ko")
 	get_tree().quit(1 if _ko else 0)
 
@@ -104,7 +105,12 @@ func _semplici() -> void:
 		var volte := [0]
 		var o := await _uso(nome, m, volte)
 		_check(volte[0] == 0, "%s: non prima del contatto" % nome)
-		await _passi(45)
+		var corto := false
+		for i in 45:
+			await _passi(1)
+			if volte[0] == 1 and c.gesti.in_corso and c.braccia[Corpo.SINISTRA].corto:
+				corto = true
+		_check(not corto, "%s: il braccio ci arriva davvero" % nome)
 		_check(volte[0] == 1, "%s: una volta sola, al contatto (%d)" % [nome, volte[0]])
 		if nome == &"carta":
 			var q := _polso(Corpo.SINISTRA)
@@ -198,3 +204,22 @@ func _paura() -> void:
 	await _passi(6)
 	_check(c.tremore() == 0.0 and c.timore.cede() == 0.0, "paura: con «meno movimento» le mani stanno ferme")
 	Preferenze.imposta(&"meno_movimento", false)
+
+
+func _corpo() -> void:
+	var o := CorpoOmbra.new()
+	o.con_lancia = true
+	stanza.add_child(o)
+	for nome: StringName in [&"fermo", &"seduto", &"sdraiato", &"mira"]:
+		o.posa(nome, 0.3, 1.0)
+	_check(o.find_children("*", "GeometryInstance3D", true, false).all(func(g: GeometryInstance3D) -> bool:
+		return g.cast_shadow == GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY), "corpo: solo ombra, lancia compresa")
+	o.segue = p
+	o.posa(&"fermo")
+	await _passi(3)
+	var giu := o.mano_sinistra()
+	o.tende = 1.0
+	o.solleva = 0.3
+	await _passi(70)
+	_check(o.mano_sinistra().y > giu.y + 0.4, "corpo: la sinistra si tende (%.2f -> %.2f)" % [giu.y, o.mano_sinistra().y])
+	o.queue_free()
