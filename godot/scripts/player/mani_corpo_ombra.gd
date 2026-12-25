@@ -5,7 +5,8 @@ extends Node3D
 ##
 ## Come ombra del giocatore ci pensa Corpo (opzione [member Corpo.ombra_corpo]). Per gli altri:
 ##   var o := CorpoOmbra.new(); add_child(o); o.solo_ombra = false
-##   o.posa(&"cammina", fase, 1.0)      # &"fermo" &"cammina" &"corre" &"chino" &"seduto" &"mira" &"mano_alzata"
+##   o.posa(&"cammina", fase, 1.0)      # &"fermo" &"cammina" &"corre" &"chino" &"seduto" &"sdraiato" &"mira" &"mano_alzata"
+##   o.con_lancia = true; o.tende = 1.0 (la sinistra tesa); o.solleva = 0.3; o.mano_sinistra() nel mondo
 ## Origine a terra, guarda verso -Z, alto 1,74 m. 6.000 triangoli, un materiale solo.
 
 const MODELLO := "res://assets/models/corpo/corpo_giocatore.glb"
@@ -17,6 +18,15 @@ var solo_ombra := true:
 		_aggiorna_ombra()
 ## Segue il giocatore (per la sua ombra): posizione, imbardata, passo, chinarsi, braccia.
 var segue: Player
+## La lancia in mano, come sagoma (dalla destra, lungo lo sguardo).
+var con_lancia := false:
+	set(v):
+		con_lancia = v
+		_fai_lancia()
+## 0-1: la sinistra tesa di lato, verso una mano che la prende.
+var tende := 0.0
+## Quanto è sollevato da terra (m): la presa.
+var solleva := 0.0
 
 var _skel: Skeleton3D
 var _mi: MeshInstance3D
@@ -26,6 +36,8 @@ var _g := {}
 var _abbassa := 0.0
 var _mira := 0.0
 var _alza := 0.0
+var _lancia: Node3D
+var _teso := 0.0
 
 
 func _ready() -> void:
@@ -42,6 +54,7 @@ func _ready() -> void:
 		_rest[n] = _skel.get_bone_rest(i)
 		_g[n] = _skel.get_bone_global_rest(i).basis
 	_mi.material_override = materiale()
+	_fai_lancia()
 	_aggiorna_ombra()
 
 
@@ -57,6 +70,47 @@ static func materiale() -> StandardMaterial3D:
 func _aggiorna_ombra() -> void:
 	if _mi:
 		_mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY if solo_ombra else GeometryInstance3D.SHADOW_CASTING_SETTING_ON
+	if _lancia:
+		for m in _lancia.get_children():
+			(m as GeometryInstance3D).cast_shadow = _mi.cast_shadow
+
+
+func _fai_lancia() -> void:
+	if not con_lancia or _lancia or _skel == null:
+		return
+	_lancia = Node3D.new()
+	_lancia.name = "SagomaLancia"
+	add_child(_lancia)
+	var mat := materiale()
+	mat.vertex_color_use_as_albedo = false
+	mat.albedo_color = Color(0.42, 0.05, 0.03)
+	for q in [[0.024, 0.62, Vector3(0, 0.05, -0.40)], [0.050, 0.26, Vector3(0, 0.05, -0.06)]]:
+		var c := CapsuleMesh.new()
+		c.radius = q[0]
+		c.height = q[1]
+		c.radial_segments = 12
+		c.rings = 3
+		var mi := MeshInstance3D.new()
+		mi.mesh = c
+		mi.material_override = mat
+		mi.position = q[2]
+		mi.rotation.x = PI * 0.5
+		_lancia.add_child(mi)
+	_aggiorna_ombra()
+
+
+func _osso_mondo(nome: String) -> Transform3D:
+	return _skel.global_transform * _skel.get_bone_global_pose(_osso[nome])
+
+
+## Dove sta la mano sinistra (nel mondo).
+func mano_sinistra() -> Vector3:
+	return _osso_mondo("mano_S") * Vector3(0.0, 0.07, 0.0)
+
+
+func _metti_lancia(alza: float) -> void:
+	if _lancia:
+		_lancia.global_transform = Transform3D(global_basis.orthonormalized() * Basis(Vector3.RIGHT, alza), _osso_mondo("mano_D").origin)
 
 
 ## Gira un osso attorno agli assi del corpo (x a destra, y in alto, z indietro), in gradi.
@@ -100,6 +154,12 @@ func posa(nome: StringName, fase := 0.0, forza := 1.0) -> void:
 			cosce = Vector2(84.0, 80.0)
 			stinchi = Vector2(14.0, 20.0)
 			busto = -12.0
+		&"sdraiato":
+			# nei tubi: sulla schiena, i piedi avanti, la testa su a guardare
+			giu = 0.70
+			cosce = Vector2(86.0, 80.0)
+			stinchi = Vector2(4.0, 14.0)
+			busto = -44.0
 	_applica(passo * s, ginocchio * forza, fase, braccia, busto, giu, cosce, stinchi, 1.0 if nome == &"mira" else 0.0, 1.0 if nome == &"mano_alzata" else 0.0)
 
 
@@ -114,18 +174,20 @@ func _applica(passo: float, ginocchio: float, fase: float, braccia: Vector2, bus
 	_ruota("petto", Vector3(-busto * 0.5, -passo * 0.22, 0.0))
 	_ruota("testa", Vector3(busto * 0.7, 0.0, 0.0))
 	# le braccia del modello stanno larghe: si chiudono lungo i fianchi, poi oscillano al contrario delle gambe
-	_ruota("braccio_S", Vector3(lerpf(braccia.x - passo * 0.8, 150.0, alza), 0.0, lerpf(20.0, -8.0, alza)))
-	_ruota("avambraccio_S", Vector3(lerpf(braccia.y, 22.0, alza), 0.0, 6.0))
+	_ruota("braccio_S", Vector3(lerpf(braccia.x - passo * 0.8, 150.0, alza), 0.0, lerpf(lerpf(20.0, -8.0, alza), -52.0, _teso)))
+	_ruota("avambraccio_S", Vector3(lerpf(lerpf(braccia.y, 22.0, alza), 3.0, _teso), 0.0, 6.0))
 	_ruota("braccio_D", Vector3(lerpf(braccia.x + passo * 0.35, 42.0, mira) , 0.0, -20.0))
 	_ruota("avambraccio_D", Vector3(lerpf(52.0, 46.0, mira), 0.0, -6.0))
 	_skel.set_bone_pose_position(_osso["bacino"], (_rest["bacino"] as Transform3D).origin - Vector3(0.0, giu, 0.0))
+	_metti_lancia(segue.pitch if is_instance_valid(segue) else 0.0)
 
 
 func _process(dt: float) -> void:
 	if segue == null or not is_instance_valid(segue):
 		return
 	var p := segue
-	global_transform = Transform3D(Basis(Vector3.UP, p.yaw_corpo), p.get_global_transform_interpolated().origin)
+	global_transform = Transform3D(Basis(Vector3.UP, p.yaw_corpo), p.get_global_transform_interpolated().origin + Vector3(0.0, solleva, 0.0))
+	_teso = move_toward(_teso, tende, dt * 1.6)
 	var v := p.get_slide_speed() if p.is_sliding else Vector2(p.velocity.x, p.velocity.z).length()
 	var k := clampf(v / 3.4, 0.0, 1.0)
 	var corre := clampf((v - 3.6) / 2.0, 0.0, 1.0)

@@ -9,11 +9,13 @@ extends Control
 
 ##
 ## Senza parole, senza tasti e senza percentuali (build di stupore, interfaccia 5). Chi continua vede svilupparsi la
-## Polaroid del posto dove ha smesso (FotoSviluppo): lo sviluppo è la barra. Una partita nuova: Jilly, e basta. Oltre
+## Polaroid del posto dove ha smesso (FotoSviluppo): lo sviluppo è la barra. Una partita nuova: la discesa lungo la nave, e in
+## fondo Jilly dietro il vetro (Discesa); la profondità è la barra. [member senza_discesa]: Jilly, e basta. Oltre
 ## [constant ATTESA_VISTA] secondi un filo dice l'avanzamento vero, perché non sembri un blocco. [member schermata_061]: comandi,
 ## consigli e percentuale come prima.
 
 static var schermata_061 := false
+static var senza_discesa := false
 const ATTESA_VISTA := 20.0
 
 const SCENA_SALA := "res://scenes/sala_principale.tscn"
@@ -59,6 +61,7 @@ var _consiglio: Label
 var _torna: Button
 var _pausa_fuoco := true
 var _foto: FotoSviluppo
+var _discesa: Discesa
 ## Gli shader delle zone che si caricano a gioco avviato, creati e disegnati intanto (RiscaldamentoShader).
 var _riscaldamento: RiscaldamentoShader
 ## L'avanzamento del caricamento della sala (0..1), da solo.
@@ -138,7 +141,10 @@ func _process(delta: float) -> void:
 		_percento.text = "%d%%" % roundi(avanzamento * 100.0)
 	if _foto:
 		_foto.avanzamento = avanzamento
-	if st == ResourceLoader.THREAD_LOAD_LOADED and avanzamento >= 1.0 and _trascorso >= tempo_minimo and (_foto == null or _foto.finita()):
+	if _discesa:
+		_discesa.avanzamento = avanzamento
+	if st == ResourceLoader.THREAD_LOAD_LOADED and avanzamento >= 1.0 and _trascorso >= tempo_minimo and (_foto == null or _foto.finita()) \
+			and (_discesa == null or _discesa.finita()):
 		_entra()
 
 
@@ -219,6 +225,10 @@ func _costruisci() -> void:
 			var c := get_node(^"CorniceJilly") as Control
 			c.pivot_offset = Vector2(size.x * 0.92, size.y * 0.5)
 			c.scale = Vector2.ONE * 1.22
+			if not senza_discesa:
+				# (il video gira nascosto dietro: lo mostra la discesa, dentro il vetro)
+				_discesa = Discesa.nuova(_video)
+				add_child(_discesa)
 		else:
 			_metti_riflesso()
 		_metti_minimo()

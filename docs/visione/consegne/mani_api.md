@@ -46,3 +46,14 @@ Dorme (0,04) e batte da solo quando lei si avvicina (`AcquaDiLei.distanza_lei`).
 - Le mani stanno sul livello di rendering 2 come la lancia e hanno la profondità schiacciata (0,35): non bucano i muri. Le cose
   che tengono in mano devono avere lo stesso: `LanceRig.materiale_vicino(materiale)`.
 - `Corpo.attivo = false` rimette tutto com'era nella 0.6.1.
+
+## Gesti sugli oggetti (0.8.0)
+
+`o.gesto = &"carta|maniglia|fischietto|specchio|fiocco|paperella|volantino"` e `o.mano_su = nodo` (la cosa vera, se non è
+figlia dell'Interactable): la mano la segue finché si muove. `interact()` parte al contatto, come sempre.
+
+Volantino: `nodo.set_meta(&"asse", Vector3.RIGHT)` (asse di rotazione nel nodo, di serie Z) e `set_meta(&"raggio", 0.17)`.
+A mano: `Corpo.di(p).scala.su_volantino(nodo, raggio, asse, da_solo)`; con `da_solo` le mani lasciano quando la ruota si
+ferma, se no con `lascia_volantino()`. Funziona anche con i comandi spenti.
+
+Paura: `Corpo.di(p).spavento(forza, secondi)`. Posa &"abbandonata" e `Corpo.di(p).guarda_dorso(0.5)` per la destra.

@@ -889,6 +889,16 @@
   "lufs": -30.0,
   "lufs_max": -27.5
  },
+ "bambini/bimbo_fiato_corto": {
+  "file": "res://audio/bambini/bimbo_fiato_corto.ogg",
+  "canali": 1,
+  "durata": 0.963,
+  "loop": false,
+  "fonte": "sintesi",
+  "nota": "rapide: il fiato corto di un bambino, al secondo lampo",
+  "lufs": -30.0,
+  "lufs_max": -23.9
+ },
  "bambini/bimbo_nocche_01": {
   "file": "res://audio/bambini/bimbo_nocche_01.ogg",
   "canali": 1,
@@ -3649,6 +3659,16 @@
   "lufs": -18.2,
   "lufs_max": -10.0
  },
+ "fiume/cratere_apre": {
+  "file": "res://audio/fiume/cratere_apre.ogg",
+  "canali": 1,
+  "durata": 5.0,
+  "loop": false,
+  "fonte": "sintesi",
+  "nota": "rapide: il cratere si accende",
+  "lufs": -25.7,
+  "lufs_max": -18.0
+ },
  "fiume/lei_mano_vinile": {
   "file": "res://audio/fiume/lei_mano_vinile.ogg",
   "canali": 1,
@@ -3729,6 +3749,26 @@
   "lufs": null,
   "lufs_max": -22.0
  },
+ "fiume/nastro_uccelli_loop": {
+  "file": "res://audio/fiume/nastro_uccelli_loop.ogg",
+  "canali": 1,
+  "durata": 12.0,
+  "loop": true,
+  "fonte": "sintesi",
+  "nota": "rapide: la cassetta degli uccelli, che rallenta col sole",
+  "lufs": -26.0,
+  "lufs_max": -19.1
+ },
+ "fiume/onda_gola": {
+  "file": "res://audio/fiume/onda_gola.ogg",
+  "canali": 1,
+  "durata": 9.0,
+  "loop": false,
+  "fonte": "sintesi",
+  "nota": "rapide: l'onda che riempie la gola; il fronte arriva a 4,2 s",
+  "lufs": -18.9,
+  "lufs_max": -12.4
+ },
  "fiume/onda_gonfia": {
   "file": "res://audio/fiume/onda_gonfia.ogg",
   "canali": 1,
@@ -3748,6 +3788,96 @@
   "nota": "",
   "lufs": -26.6,
   "lufs_max": -18.5
+ },
+ "fiume/scaglia_tela_01": {
+  "file": "res://audio/fiume/scaglia_tela_01.ogg",
+  "canali": 1,
+  "durata": 0.4,
+  "loop": false,
+  "fonte": "sintesi",
+  "nota": "rapide: un pezzo di cielo che scrocchia",
+  "lufs": null,
+  "lufs_max": -28.0
+ },
+ "fiume/scaglia_tela_02": {
+  "file": "res://audio/fiume/scaglia_tela_02.ogg",
+  "canali": 1,
+  "durata": 0.4,
+  "loop": false,
+  "fonte": "sintesi",
+  "nota": "rapide: un pezzo di cielo che scrocchia",
+  "lufs": null,
+  "lufs_max": -28.0
+ },
+ "fiume/scaglia_tela_03": {
+  "file": "res://audio/fiume/scaglia_tela_03.ogg",
+  "canali": 1,
+  "durata": 0.4,
+  "loop": false,
+  "fonte": "sintesi",
+  "nota": "rapide: un pezzo di cielo che scrocchia",
+  "lufs": null,
+  "lufs_max": -28.0
+ },
+ "fiume/scaglia_tela_04": {
+  "file": "res://audio/fiume/scaglia_tela_04.ogg",
+  "canali": 1,
+  "durata": 0.4,
+  "loop": false,
+  "fonte": "sintesi",
+  "nota": "rapide: un pezzo di cielo che scrocchia",
+  "lufs": null,
+  "lufs_max": -28.0
+ },
+ "fiume/sole_cade": {
+  "file": "res://audio/fiume/sole_cade.ogg",
+  "canali": 1,
+  "durata": 1.4,
+  "loop": false,
+  "fonte": "sintesi",
+  "nota": "rapide: la catena corre, il sole cade nella bocca (1,4 s)",
+  "lufs": -17.1,
+  "lufs_max": -12.6
+ },
+ "fiume/sole_scatto_01": {
+  "file": "res://audio/fiume/sole_scatto_01.ogg",
+  "canali": 1,
+  "durata": 1.1,
+  "loop": false,
+  "fonte": "sintesi",
+  "nota": "rapide: il sole scende di uno scatto",
+  "lufs": -28.0,
+  "lufs_max": -20.0
+ },
+ "fiume/sole_scatto_02": {
+  "file": "res://audio/fiume/sole_scatto_02.ogg",
+  "canali": 1,
+  "durata": 1.1,
+  "loop": false,
+  "fonte": "sintesi",
+  "nota": "rapide: il sole scende di uno scatto",
+  "lufs": -28.1,
+  "lufs_max": -20.0
+ },
+ "fiume/sole_scatto_03": {
+  "file": "res://audio/fiume/sole_scatto_03.ogg",
+  "canali": 1,
+  "durata": 1.1,
+  "loop": false,
+  "fonte": "sintesi",
+  "nota": "rapide: il sole scende di uno scatto",
+  "lufs": -28.0,
+  "lufs_max": -20.0
+ },
+ "fiume/tamburi_nastro_loop": {
+  "file": "res://audio/fiume/tamburi_nastro_loop.ogg",
+  "canali": 1,
+  "durata": 10.702,
+  "loop": true,
+  "fonte": "sintesi",
+  "nota": "rapide: i tamburi della cassetta, nel nero",
+  "lufs": -25.2,
+  "lufs_max": -19.0
  },
  "fiume/tre_colpetti": {
   "file": "res://audio/fiume/tre_colpetti.ogg",
@@ -7359,6 +7489,16 @@
   "lufs": -26.5,
   "lufs_max": -24.0
  },
+ "lei/lei_conta_ultima": {
+  "file": "res://audio/lei/lei_conta_ultima.ogg",
+  "canali": 1,
+  "durata": 2.0,
+  "loop": false,
+  "fonte": "sintesi",
+  "nota": "deposito: la decima nota, giusta: «arrivo»",
+  "lufs": -25.0,
+  "lufs_max": -23.0
+ },
  "lei/lei_contenta": {
   "file": "res://audio/lei/lei_contenta.ogg",
   "canali": 1,
@@ -9058,6 +9198,16 @@
   "nota": "dopo lo show: l'ultima nota giusta",
   "lufs": -25.0,
   "lufs_max": -20.2
+ },
+ "regia/ninna_nanna_lontana": {
+  "file": "res://audio/regia/ninna_nanna_lontana.ogg",
+  "canali": 2,
+  "durata": 28.0,
+  "loop": false,
+  "fonte": "sintesi",
+  "nota": "la ninna nanna che arriva: dietro un muro, nella stanza, accanto all'orecchio",
+  "lufs": -26.8,
+  "lufs_max": -17.3
  },
  "regia/pallone_rotola": {
   "file": "res://audio/regia/pallone_rotola.ogg",
