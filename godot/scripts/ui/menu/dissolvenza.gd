@@ -35,6 +35,13 @@ static func presente(albero: SceneTree) -> bool:
 	return d != null and not d.is_queued_for_deletion()
 
 
+## Una scena aperta senza la schermata di caricamento (le scene di prova): il velo messo dal titolo lo toglie questo. Prima non lo
+## toglieva nessuno, e dalla vasca dello show del menu di prova lo schermo restava nero per sempre.
+static func apri_dopo_il_cambio(albero: SceneTree) -> void:
+	if presente(albero):
+		di(albero).schiarisci(1.2, 10)
+
+
 ## Lo schermo è libero dal velo: non c'è, o è del tutto trasparente (per chi deve aspettare che si veda tutto, come la
 ## scena dello squalo all'inizio).
 static func schermo_libero(albero: SceneTree) -> bool:
