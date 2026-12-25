@@ -32,6 +32,7 @@ func _run() -> void:
 	_ok(torta != null, "la torta è montata")
 	_ok(muro != null, "il muro delle notti è montato")
 	if torta:
+		await _candeline(torta)
 		_libero(liv, torta, AABB(torta.global_position + Vector3(-0.47, 0.02, -0.47), Vector3(0.94, 0.80, 0.94)))
 	if muro:
 		var sp := muro.get_world_3d().direct_space_state
@@ -63,3 +64,43 @@ func _libero(liv: Node, mio: Node3D, a: AABB) -> void:
 			if g.is_visible_in_tree() and (g.global_transform * t * g.multimesh.mesh.get_aabb()).intersects(a):
 				dentro.append("%s %s" % [g.name, t.origin.snappedf(0.01)])
 	_ok(dentro.is_empty(), "%s: niente ci sta dentro %s" % [mio.name, dentro.slice(0, 8)])
+
+
+## La prima si spegne davanti agli occhi, le altre mancano al ritorno, e dopo cinque basta. Chi muore le ritrova com'erano.
+func _candeline(tavolo: Node3D) -> void:
+	var p := GameState.player
+	if p == null or not is_instance_valid(p):
+		_ok(false, "candeline: manca chi gioca")
+		return
+	var prima := p.global_position
+	var luci := GameState.luci
+	var t: TortaDiSale = tavolo.get(&"torta")
+	var qui := tavolo.global_position + Vector3(0, 0.05, -1.4)
+	var via := tavolo.global_position + Vector3(0, 0.05, -9.0)
+	p.teleport(qui, PI, 0.0)
+	await _fermi(90)
+	_ok(t.spente == 0, "prima del blackout le candeline sono intere")
+	GameState.luci = GameState.Luci.BLACKOUT
+	p.look_at_point(t.global_position)
+	await _fermi(90)
+	_ok(t.spente == 1, "la prima si spegne quando ti avvicini (%d)" % t.spente)
+	await _fermi(120)
+	_ok(t.spente == 1, "e restando lì non se ne spegne un'altra")
+	var viste: Array[int] = []
+	for giro in 6:
+		p.teleport(via, 0.0, 0.0)      # (di spalle)
+		await _fermi(20)
+		p.teleport(qui, PI, 0.0)
+		p.look_at_point(t.global_position)
+		await _fermi(20)
+		viste.append(t.spente)
+	_ok(viste == [2, 3, 4, 5, 5, 5], "al ritorno ne manca un'altra, cinque in tutto: %s" % [viste])
+	var s: Dictionary = tavolo.call(&"save_state")
+	_ok(int(s.spente) == 5 and tavolo.is_in_group(&"persist"), "si salvano")
+	GameState.luci = luci
+	p.teleport(prima)
+
+
+func _fermi(n: int) -> void:
+	for i in n:
+		await get_tree().physics_frame
