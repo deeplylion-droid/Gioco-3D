@@ -43,7 +43,7 @@ func _process(delta: float) -> void:
 
 func _su_fuoco(c: Control) -> void:
 	# (il primo fuoco di una schermata che si apre non suona: la schermata ha già il suo)
-	var suona := is_instance_valid(_ultimo) and _ultimo.is_visible_in_tree() and _ultimo != c and _t >= ATTESA_SUONO
+	var suona := is_instance_valid(_ultimo) and _ultimo.is_visible_in_tree() and _ultimo != c and _t >= ATTESA_SUONO and not c.has_meta(&"suono_suo")
 	_ultimo = c
 	if suona:
 		_t = 0.0

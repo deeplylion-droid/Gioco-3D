@@ -60,6 +60,7 @@ func aggiorna(delta: float) -> void:
 	t += delta
 	var a := t - COLPO
 	if prima < COLPO and t >= COLPO:
+		PrecaricaSala.comincia(get_tree())
 		if is_instance_valid(_scena):
 			_scena.scossa(1.6)
 			_scena.suona(&"tre_colpi", 0.0)

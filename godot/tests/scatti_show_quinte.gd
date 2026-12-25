@@ -31,6 +31,10 @@ func _run() -> void:
 	zona = (load("res://scenes/show_quinte/quinte_show.tscn") as PackedScene).instantiate()
 	zona.position = QuinteShow.ORIGINE
 	r.add_child(zona)
+	if OS.get_environment("SENZA_TEATRO") != "":
+		zona.set_physics_process(false)
+		for c: Node in [zona.dietro, zona.sipario, zona.recita, zona.regola, zona.teatro]:
+			c.free()
 	if OS.get_environment("SENZA_CAMERINI") != "":
 		# (per stare nella memoria del renderer software: solo il teatro)
 		zona.set_physics_process(false)
@@ -158,7 +162,8 @@ var _viste := {}
 
 func disegna(si: bool) -> void:
 	get_viewport().disable_3d = not si
-	zona.teatro.acqua.process_mode = Node.PROCESS_MODE_INHERIT if si else Node.PROCESS_MODE_DISABLED
+	if is_instance_valid(zona.teatro):
+		zona.teatro.acqua.process_mode = Node.PROCESS_MODE_INHERIT if si else Node.PROCESS_MODE_DISABLED
 	for v in get_tree().root.find_children("*", "SubViewport", true, false):
 		var sv := v as SubViewport
 		if si and _viste.has(sv):

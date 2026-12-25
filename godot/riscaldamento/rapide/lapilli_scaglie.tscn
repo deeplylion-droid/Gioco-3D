@@ -1,0 +1,67 @@
+[gd_scene format=4]
+
+[ext_resource type="Shader" path="res://assets/rapide/shader/lapillo.gdshader" id="1_5u8lx"]
+[ext_resource type="Shader" path="res://assets/rapide/shader/scaglia.gdshader" id="2_k3rac"]
+
+[sub_resource type="Gradient" id="Gradient_gi7qf"]
+offsets = PackedFloat32Array(0, 1, 0.35)
+colors = PackedColorArray(1, 0.8, 0.35, 1, 0.25, 0.01, 0, 0, 1, 0.34, 0.05, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_8sp1m"]
+gradient = SubResource("Gradient_gi7qf")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_64g8x"]
+emission_shape = 1
+emission_sphere_radius = 1.1
+direction = Vector3(0, 1, 0)
+spread = 32.0
+initial_velocity_min = 2.5
+initial_velocity_max = 6.8
+gravity = Vector3(0, -6.5, 0)
+damping_min = 0.2
+damping_max = 0.8
+scale_min = 0.35
+color_ramp = SubResource("GradientTexture1D_8sp1m")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_rjsw3"]
+render_priority = 0
+shader = ExtResource("1_5u8lx")
+
+[sub_resource type="QuadMesh" id="QuadMesh_c0wu4"]
+material = SubResource("ShaderMaterial_rjsw3")
+size = Vector2(0.06, 0.06)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_45tqe"]
+render_priority = 0
+shader = ExtResource("2_k3rac")
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_163nj"]
+_surfaces = [{
+"aabb": AABB(-0.8829495, 0, -0.76044375, 1.8829495, 0.065, 1.6671267),
+"attribute_data": PackedByteArray("AAAAAAAAAAAAAIA/AAAAAOHX5T5wGxA/AAAAAAAAAADh1+U+cBsQP0DpU75gHGg/AAAAAAAAAABA6VO+YBxoP4pjCr8BSoU+AAAAAAAAAACKYwq/AUqFPvoIYr+ctNm+AAAAAAAAAAD6CGK/nLTZvl+7Mb5xrEK/AAAAAAAAAABfuzG+caxCv+CrBz9kICq/AAAAAAAAAADgqwc/ZCAqvwAAgD8AAAAA"),
+"format": 34359738391,
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 21,
+"vertex_data": PackedByteArray("AAAAAAAAAAAAAAAAAACAP7gehT0AAAAA4dflPoMI6DxwGxA/AAAAAAAAAAAAAAAA4dflPoMI6DxwGxA/QOlTvoWYAjxgHGg/AAAAAAAAAAAAAAAAQOlTvoWYAjxgHGg/imMKv3T5Wz0BSoU+AAAAAAAAAAAAAAAAimMKv3T5Wz0BSoU++ghiv3T5Wz2ctNm+AAAAAAAAAAAAAAAA+ghiv3T5Wz2ctNm+X7sxvoWYAjxxrEK/AAAAAAAAAAAAAAAAX7sxvoWYAjxxrEK/4KsHP4MI6DxkICq/AAAAAAAAAAAAAAAA4KsHP4MI6DxkICq/AACAP7gehT0AAAAA/3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+/")
+}]
+
+[sub_resource type="MultiMesh" id="MultiMesh_4kikd"]
+transform_format = 1
+use_colors = true
+instance_count = 1
+mesh = SubResource("ArrayMesh_163nj")
+
+[node name="CampioniRapide" type="Node3D" unique_id=1732627983]
+
+[node name="Lapilli" type="GPUParticles3D" parent="." unique_id=1930882138]
+cast_shadow = 0
+lifetime = 2.6
+randomness = 0.7
+visibility_aabb = AABB(-8, -8, -8, 16, 16, 16)
+process_material = SubResource("ParticleProcessMaterial_64g8x")
+draw_pass_1 = SubResource("QuadMesh_c0wu4")
+
+[node name="Scaglie" type="MultiMeshInstance3D" parent="." unique_id=358731125]
+material_override = SubResource("ShaderMaterial_45tqe")
+multimesh = SubResource("MultiMesh_4kikd")

@@ -20,6 +20,8 @@ const SCHIZZI := 40
 const FORZA := 0.35
 const CUPOLA_R := 18.35
 const OMBRA_S := 2.6
+const OMBRA_LAMPI := [0.42, 1.24, 2.05]
+const OMBRA_DA := -PI * 0.5 + 0.25
 const FORZA_AL_BUIO := 0.65
 
 const OBLO := preload("res://addons/grafica/nave/oblo_mare.gdshader")
@@ -99,11 +101,11 @@ static func campioni() -> Array[Node3D]:
 	var out: Array[Node3D] = []
 	var q := QuadMesh.new()
 	var piano := PlaneMesh.new()
-	for f in ["pioggia_buco", "velo_pioggia", "cerchi_pioggia", "spruzzi_pioggia", "aria_vicina", "fiato", "perle", "oblo_mare", "lama_onda", "fascio"]:
+	for f in ["pioggia_buco", "velo_pioggia", "cerchi_pioggia", "spruzzi_pioggia", "aria_vicina", "fiato", "perle", "oblo_mare", "lama_onda", "cosa_fuori", "velo_muro", "fascio"]:
 		var m := ShaderMaterial.new()
 		m.shader = load("res://addons/grafica/nave/%s.gdshader" % f)
 		var g: GeometryInstance3D
-		if f in ["oblo_mare", "fascio", "lama_onda"]:
+		if f in ["oblo_mare", "fascio", "lama_onda", "cosa_fuori", "velo_muro"]:
 			g = MeshInstance3D.new()
 			(g as MeshInstance3D).mesh = Fascio.cono(1.0, 0.4) if f == "fascio" else (piano if f == "lama_onda" else q)
 		else:
@@ -155,8 +157,8 @@ func _oblo() -> void:
 
 
 ## L'ombra sulla cupola, una volta sola per partita: per due secondi e mezzo qualcosa striscia fuori dal vetro, da una parte
-## all'altra. Dentro si vede solo la sua ombra, fra quelle dei costoloni: un corpo e nove nastri larghi due metri e mezzo. Un
-## lampo a metà strada. Chi alza la testa vede buio; la bambola nella vasca la segue con l'occhio.
+## all'altra. Dentro si vede solo la sua ombra, fra quelle dei costoloni: un corpo e nove nastri larghi due metri e mezzo. Tre
+## lampi, e a ogni lampo è più avanti. Chi alza la testa vede buio; la bambola nella vasca la segue con l'occhio.
 ## Parte da sé: prima del blackout, col giocatore nella piscina, fermo da 2 s con lo sguardo sopra i 35 gradi. Falso se è già
 ## successa o se non si può.
 func ombra_sulla_cupola() -> bool:
@@ -176,10 +178,19 @@ func ombra_sulla_cupola() -> bool:
 	return true
 
 
-## Strisciando: da ovest a est sopra il vetro. [param k] da 0 a 1.
-func _striscia(k: float) -> void:
-	_ombra.rotation.z = lerpf(1.15, -1.15, smoothstep(0.0, 1.0, k)) + 0.03 * sin(k * 23.0)
-	_ombra.rotation.y = 0.5 * sin(k * 3.0)
+## Strisciando da ovest a est sopra il vetro, in tre strattoni: si raccoglie, si allunga, si ferma un momento, e ogni volta gira
+## un poco. [param k] da 0 a 1. Anche per gli scatti, su un'ombra qualsiasi.
+static func striscia(o: MeshInstance3D, k: float) -> void:
+	var p := k * 3.0
+	var n := minf(floorf(p), 2.0)
+	var f := p - n
+	var passo := (n + smoothstep(0.30, 0.95, f)) / 3.0
+	o.rotation.z = lerpf(1.2, -1.0, passo)
+	o.rotation.y = 0.55 * sin(passo * 4.0) + 0.10 * sin(k * 9.0)
+	o.rotation.x = 0.16 * sin(passo * TAU)
+	var m := o.material_override as ShaderMaterial
+	m.set_shader_parameter("t", k * OMBRA_S)
+	m.set_shader_parameter("tira", sin(PI * clampf(f / 0.75, 0.0, 1.0)))
 
 
 func _muovi_ombra(delta: float) -> void:
@@ -187,9 +198,11 @@ func _muovi_ombra(delta: float) -> void:
 		return
 	var prima := _ombra_t
 	_ombra_t += delta * Nave.ritmo
-	if prima < OMBRA_S * 0.45 and _ombra_t >= OMBRA_S * 0.45:
-		Nave.fulmine(1.2, 0.6, false)
-	_striscia(minf(_ombra_t / OMBRA_S, 1.0))
+	# Tre lampi lunghi dalla stessa parte, uno a ogni strattone: ogni volta è più avanti. Con la luna sola non si vedrebbe.
+	for i in OMBRA_LAMPI.size():
+		if prima < OMBRA_LAMPI[i] and _ombra_t >= OMBRA_LAMPI[i]:
+			Nave.fulmine([0.8, 1.2, 0.9][i], 0.7 if i == 2 else -1.0, false, OMBRA_DA, deg_to_rad(58.0), 0.2)
+	striscia(_ombra, minf(_ombra_t / OMBRA_S, 1.0))
 	var b := _bambola()
 	if _ombra_t >= OMBRA_S:
 		_ombra.queue_free()
@@ -239,9 +252,13 @@ static func _cosa_fuori() -> MeshInstance3D:
 			var p := c + Vector3(sin(phi) * cos(th), cos(phi), sin(phi) * sin(th)) * r
 			var lato := Vector3(-sin(th), 0.0, cos(th)) * w
 			if i > 0:
-				for v: Vector3 in [prima[0], prima[1], p + lato, prima[0], p + lato, p - lato]:
-					st.add_vertex(v)
+				for v: Array in [[prima[0], t - 0.025], [prima[1], t - 0.025], [p + lato, t], [prima[0], t - 0.025], [p + lato, t], [p - lato, t]]:
+					st.set_normal(lato.normalized())
+					st.set_uv(Vector2(v[1], k / 9.0))
+					st.add_vertex(v[0])
 			prima = [p - lato, p + lato]
+	st.set_normal(Vector3.RIGHT)
+	st.set_uv(Vector2.ZERO)
 	for i in 48:
 		var b0 := TAU * i / 48.0
 		var b1 := TAU * (i + 1) / 48.0
@@ -255,8 +272,8 @@ static func _cosa_fuori() -> MeshInstance3D:
 	mi.mesh = st.commit()
 	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY
 	mi.gi_mode = GeometryInstance3D.GI_MODE_DISABLED
-	var m := StandardMaterial3D.new()
-	m.cull_mode = BaseMaterial3D.CULL_DISABLED
+	var m := ShaderMaterial.new()
+	m.shader = preload("res://addons/grafica/nave/cosa_fuori.gdshader")
 	mi.material_override = m
 	return mi
 
@@ -413,9 +430,9 @@ func _process(delta: float) -> void:
 	var piove := Nave.pioggia_dentro and Nave.pioggia > 0.0
 	_pioggia.visible = piove
 	_cerchi.visible = piove
-	_velo.visible = piove
 	_spruzzi.visible = piove
 	var chiara: float = clampf(Nave.lampo_adesso * 1.5, 0.0, 1.0)
+	_velo.visible = piove and (chiara > 0.0 or Nave.in_onda() or Nave.richiamo_quanto > 0.0)   # (se no è nero: niente da disegnare)
 	for f in _nebbie:
 		f.visible = piove and chiara > 0.02   # in calma niente nebbia: sembrava una tenda
 		if f.visible:

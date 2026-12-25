@@ -2,6 +2,8 @@
 - tacche.png: accanto alla giraffa, le tacche dell'altezza di otto bambini, ognuno col suo contrassegno in fondo
   (margherita, berretto, squalo, aquilone, ape, balena, treccia, fiocco). Sei file si fermano; la treccia esce dal foglio
   e sale fino a 2,60 m; la balena ha una tacca sola a 1,02 m e una fresca a 1,60 (racconto.md, 9 e 10).
+- turni.png: i sette disegni del quadretto che chiama i pazienti (coniglio, papera, polpo, elefante, foca, agnello, l'omino
+  arancione che sei tu), in fila, un quadrato l'uno.
 - vista.png: la tavola della vista, a figure; l'ultima riga è un occhio.
 Uso: blender-venv/bin/python assets_src/infermeria/disegni_infermeria.py"""
 import os
@@ -161,5 +163,65 @@ def vista():
     f.salva('vista.png')
 
 
-tacche()
-vista()
+def turni():
+    f = Foglio(1.40, 0.20, 1280)
+    G, GR = (.40, .36, .44), .0085
+    for k in range(7):
+        x, y = 0.10 + 0.20 * k, 0.10
+        c = lambda dx, dy, r, col=G, l=GR, da=0, a=360, sch=1.0: f.cerchio(x + dx, y + dy, r, col, l, da, a, sch)
+        t = lambda pp, col=G, l=GR: f.tratto([(x + a, y + b) for a, b in pp], col, l)
+        def occhio(dx=0.0, dy=0.0):                  # i due cerotti in croce al posto degli occhi, e il suo occhio
+            c(dx, dy, .0085, ROSA, .007)
+            c(dx, dy, .002, NERO, .006)
+        if k == 0:                                   # coniglio
+            c(0, -.022, .040)
+            for q in (-1, 1):
+                t([(q * .014, .014), (q * .022, .066), (q * .034, .064), (q * .030, .008)])
+            occhio(0, -.018)
+        elif k == 1:                                 # papera
+            c(-.006, .030, .028, GIALLO)
+            c(.004, -.028, .042, GIALLO, sch=.72)
+            t([(-.032, .032), (-.056, .026), (-.032, .020)], ARANCIO)
+            occhio(-.008, .032)
+        elif k == 2:                                 # polpo
+            c(0, .020, .040, AZZ)
+            for q in range(5):
+                a = -.044 + q * .022
+                t([(a * .7, -.018), (a * 1.15, -.044), (a * 1.5 + .006, -.062)], AZZ)
+            occhio(0, .020)
+        elif k == 3:                                 # elefante
+            c(0, .012, .034, BLU)
+            for q in (-1, 1):
+                c(q * .046, .020, .022, BLU, sch=1.25)
+            t([(0, -.004), (.002, -.036), (.012, -.056), (.026, -.054)], BLU, .011)
+            occhio(0, .020)
+        elif k == 4:                                 # foca
+            t([(-.060, -.040), (-.020, -.046), (.030, -.040), (.056, -.022), (.060, -.040), (.066, -.020)], VIOLA)
+            t([(-.060, -.040), (-.050, .000), (-.036, .030)], VIOLA)
+            t([(-.004, .024), (.014, -.006), (.050, -.024)], VIOLA)
+            c(-.020, .034, .024, VIOLA)
+            occhio(-.022, .036)
+        elif k == 5:                                 # agnello: ha ancora i suoi bottoni
+            for q in range(9):
+                a = q / 9 * 6.283
+                c(.036 * np.cos(a), .010 + .032 * np.sin(a), .014, (.62, .56, .48), .009)
+            c(0, .002, .024, BRUNO, .007)
+            for q in (-1, 1):
+                c(q * .009, .006, .0035, GIALLO, .006)
+                t([(q * .040, .034), (q * .060, .030), (q * .056, .012)], BRUNO)
+        else:                                        # tu: l'omino della targhetta
+            c(0, .048, .021, ARANCIO, .013)
+            t([(0, .024), (0, -.022)], ARANCIO, .016)
+            t([(-.044, .008), (0, .016), (.046, .022)], ARANCIO, .012)
+            t([(0, -.022), (-.022, -.070)], ARANCIO, .013)
+            t([(0, -.022), (.024, -.070)], ARANCIO, .013)
+            t([(.014, .012), (.028, .010), (.027, -.012), (.013, -.012)], ARANCIO, .008)
+    f.salva('turni.png')
+
+
+if __name__ == '__main__':
+    import sys
+    for n, d in (('tacche', tacche), ('vista', vista), ('turni', turni)):
+        # (il caso è uno solo per tutto il file: gli altri disegni restano com'erano)
+        if len(sys.argv) < 2 or n in sys.argv[1:]:
+            d()

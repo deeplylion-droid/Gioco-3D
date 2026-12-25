@@ -12,6 +12,8 @@ extends Node3D
 ## Indietro: StazioneTunnel.attiva = false (torna la galleria bassa della 0.7.0).
 
 static var attiva := true
+## Vero: il mio primo quadro (24 dicembre) al posto di quello di racconto ([QuadroAppello]).
+static var quadro_mio := false
 
 signal chiusa_dentro
 signal appello
@@ -79,6 +81,7 @@ var _manopola: Node3D
 var _alghe: ShaderMaterial
 var _tratto := 0
 var _alone: MeshInstance3D
+var _appello: QuadroAppello
 ## La porta stagna: dov'è e dove va (0 chiusa, 1 aperta).
 var _porta_ora := 0.0
 var _porta_meta := 0.0
@@ -656,6 +659,11 @@ func _galleggia() -> void:
 
 ## Il quadro dell'appello (racconto, 11): la scialuppa dipinta, gli otto contrassegni, otto lucine e l'interruttore.
 func _quadro() -> void:
+	_rosse = _lucina("lucina_rossa", Color(1.0, 0.05, 0.02))
+	_verde = _lucina("lucina_verde", Color(0.06, 1.0, 0.24))
+	if not quadro_mio:
+		_quadro_di_racconto()
+		return
 	var n := Node3D.new()
 	n.name = "QuadroAppello"
 	add_child(n)
@@ -673,8 +681,6 @@ func _quadro() -> void:
 	var b := Contrassegni.quadro(load(DIR + "quadro_barca.png"), Vector2(0.86, 0.43), Rect2(0, 0, 1, 1), "Scialuppa")
 	n.add_child(b)
 	b.position = Vector3(0, 0.205, 0.026)
-	_rosse = _lucina("lucina_rossa", Color(1.0, 0.05, 0.02))
-	_verde = _lucina("lucina_verde", Color(0.06, 1.0, 0.24))
 	var ghiere := _st()
 	for i in Contrassegni.ID.size():
 		var id := Contrassegni.ID[i]
@@ -701,12 +707,40 @@ func _quadro() -> void:
 			sala._quad(ghiere, [o + a * 0.030, o + c * 0.030, o + c * 0.028 + su, o + a * 0.028 + su], a + c)
 			sala._quad(ghiere, [o + a * 0.028 + su, o + c * 0.028 + su, o + c * 0.018 + su, o + a * 0.018 + su], Vector3.BACK)
 	_mesh(ghiere, "Ghiere", _mat_ottone(), n)
-	# l'interruttore a manopola, sotto le lucine
+	_fai_manopola(n, Vector3(0, -0.375, 0.024))
+
+
+## Il quadro di racconto sul muro, il suo condotto fino al soffitto e la manopola su una piastra lì sotto.
+func _quadro_di_racconto() -> void:
+	_appello = QuadroAppello.new()
+	_appello.name = "QuadroAppello"
+	_appello.secondi = LUCI - 0.1
+	add_child(_appello)
+	_appello.position = QUADRO
+	_appello.rotation.y = -PI * 0.5            # (+Z guarda dentro la stazione)
+	var niente := PackedVector3Array()
+	var ferro := Superfici.materiale("zinco", "tunnel", {"tinta": Color(0.30, 0.30, 0.29), "proiezione": 1})
+	var st := _st()
+	var da := QuadroAppello.ALTO * 0.5
+	var a := alta_a(QUADRO.z + 0.55) - (QUADRO.y - Y) + 0.01
+	sala._scatola(st, niente, Vector3(0.55, (da + a) * 0.5, 0.025), Vector3.RIGHT, Vector3.BACK, Vector3(0.06, a - da, 0.05))
+	# (e un tubo dal quadro alla piastra della manopola)
+	_mesh(st, "Condotto", ferro, _appello)
+	st = _st()
+	sala._scatola(st, niente, Vector3(0, -0.52, 0.012), Vector3.RIGHT, Vector3.BACK, Vector3(0.04, 0.15, 0.024))
+	sala._scatola(st, niente, Vector3(0, -0.68, 0.012), Vector3.RIGHT, Vector3.BACK, Vector3(0.18, 0.18, 0.024))
+	_mesh(st, "Piastra", ferro, _appello)
+	_fai_manopola(_appello, Vector3(0, -0.68, 0.024))
+
+
+## L'interruttore a manopola.
+func _fai_manopola(n: Node3D, dove: Vector3) -> void:
+	var niente := PackedVector3Array()
 	_manopola = Node3D.new()
 	_manopola.name = "Manopola"
 	n.add_child(_manopola)
-	_manopola.position = Vector3(0, -0.375, 0.024)
-	st = _st()
+	_manopola.position = dove
+	var st := _st()
 	for k in 20:
 		var a := Vector3(cos(TAU * k / 20.0), sin(TAU * k / 20.0), 0)
 		var c := Vector3(cos(TAU * (k + 1) / 20.0), sin(TAU * (k + 1) / 20.0), 0)
@@ -725,7 +759,7 @@ func _quadro() -> void:
 	cs.shape = bs
 	_interruttore.add_child(cs)
 	n.add_child(_interruttore)
-	_interruttore.position = Vector3(0, -0.33, 0.08)
+	_interruttore.position = dove + Vector3(0, 0.045, 0.056)
 	_interruttore.interacted.connect(func(_chi: Node) -> void: accendi())
 
 
@@ -768,10 +802,20 @@ func _vetro_disegno() -> void:
 const DIR := "res://assets/ambiente/sottomarino/stazione/"
 
 
+## I suoni nuovi di audio, se nel catalogo ci sono già; se no quelli di prima.
+func _suona(nuovo: StringName, vecchio: StringName, dove: Vector3, db := 0.0, tono := 1.0) -> void:
+	if preload("res://addons/audio/catalogo.gd").SUONI.has(nuovo):
+		Audio.suona(nuovo, dove)
+	elif vecchio != &"":
+		Audio.suona(vecchio, dove, db, tono)
+
+
 ## Le orme piccole (racconto): dalla grata al bordo della vasca, e lì finiscono a piedi uniti. E la goccia di suono della stanza.
 func _segnaposti() -> void:
 	var fine := Vector3(VASCA.x, Y, VASCA.y) + Vector3(0.55, 0, 0.84).normalized() * (VASCA_R.y + 0.16)
 	Contrassegni.orme(self, Vector3(-1.7, Y, 65.4), fine, true, true)
+	# (la scheda «stazione» di luce; priorità 1: vince sulla zona del tunnel)
+	add_child(ZonaLuce.nuova(&"stazione", AABB(Vector3(-8.2, -30.2, 53.8), Vector3(7.4, 5.6, 13.4)), 1))
 
 
 # --- la scena ---------------------------------------------------------------------------------------------------------
@@ -815,8 +859,9 @@ func _process(delta: float) -> void:
 				_vai(&"silenzio")
 				_scuoti()
 		&"luci":
-			_verde.emission_energy_multiplier = 1.5 if _t > 0.9 else 0.0
-			_rosse.emission_energy_multiplier = 1.3
+			if quadro_mio:
+				_verde.emission_energy_multiplier = 1.5 if _t > 0.9 else 0.0
+				_rosse.emission_energy_multiplier = 1.3
 			if _t >= LUCI:
 				_rosse.emission_energy_multiplier = 0.0
 				_verde.emission_energy_multiplier = 0.0
@@ -853,11 +898,13 @@ func _process(delta: float) -> void:
 			_lei(1.0)
 			if q.x > MX - 0.15 and q.z < ESCE_Z.y + 0.4:
 				_vai(&"cancella")
-				Audio.suona(&"vetro_strofinato", _punta(1.0), 0.0, 0.8)
+				_suona(&"lei_pollice_vetro", &"vetro_strofinato", _punta(1.0), 0.0, 0.8)
 				cancellato.emit()
 		&"cancella":
 			_alghe.set_shader_parameter(&"cancella", smoothstep(0.0, 1.0, _t / 1.1))
 			_lei(1.0 if _t < 1.6 else 1.0 - smoothstep(1.6, 4.6, _t))
+			if _t >= 1.0 and _t - delta < 1.0:
+				_suona(&"lanterna_muore", &"", Vector3(VASCA.x, Y + LANTERNA_Y + 0.1, VASCA.y))
 			var l := 1.0 - smoothstep(1.2, 1.5, _t)
 			_luce(l)
 			if _t >= 1.6 and sala.lei_tunnel._anim != &"nuota":
@@ -891,6 +938,7 @@ func _chiudi() -> void:
 	_da_dentro = 0.0
 	Audio.suona(&"cancello_fine", Vector3(MX, Y + 0.6, 65.6), 2.0, 0.9)
 	Audio.quadro(&"stazione", 1.2)
+	Lei.occupato(&"stazione", true)
 	if sala.mare:
 		sala.mare.cose_affondano = false
 	chiusa_dentro.emit()
@@ -902,7 +950,7 @@ func _scuoti() -> void:
 		return
 	sala.lei_stato = SalaSottomarino.Lei.VIA
 	sala.lei_tunnel.stacca(2.2)
-	Audio.suona(&"dita_grigliato", Vector3(MX, Y + 0.8, 65.6), -4.0)
+	_suona(&"grata_scossa", &"dita_grigliato", Vector3(MX, Y + 0.8, 65.6), -4.0)
 	var tw := create_tween()
 	for x: float in [0.018, -0.012, 0.008, 0.0]:
 		tw.tween_property(_grata, "position:x", x, 0.13).set_trans(Tween.TRANS_SINE)
@@ -916,6 +964,8 @@ func accendi() -> void:
 	_interruttore.enabled = false
 	_manopola.rotation.z = -0.7
 	Audio.suona(&"rele_clac", QUADRO, -4.0)
+	if _appello:
+		_appello.corrente()
 	_vai(&"luci")
 	appello.emit()
 
@@ -956,6 +1006,7 @@ func _riparti_forse(p: Player) -> void:
 	if sala._s_bersaglio < RIPARTE_S and not (_t > 14.0 and sala._s_bersaglio > RIENTRA_S + sala.distanza_min + 0.5):
 		return
 	_vai(&"finita")
+	Lei.occupato(&"stazione", false)
 	_porta_meta = 0.0
 	if sala.mare:
 		sala.mare.cose_affondano = true
@@ -968,6 +1019,7 @@ func riparti_da(s: float) -> bool:
 	if _alghe == null:
 		return false
 	Audio.quadro(&"stazione", 0.1, false)
+	Lei.occupato(&"stazione", false)
 	_alghe.set_shader_parameter(&"quanto", 0.0)
 	_alghe.set_shader_parameter(&"cancella", 0.0)
 	_rosse.emission_energy_multiplier = 0.0
@@ -987,6 +1039,7 @@ func riparti_da(s: float) -> bool:
 		_luce(1.0)
 		_vai(&"silenzio")
 		Audio.quadro(&"stazione", 1.0)
+		Lei.occupato(&"stazione", true)
 		if sala.mare:
 			sala.mare.cose_affondano = false
 		return true
@@ -1019,3 +1072,4 @@ func mostra(come: StringName) -> void:
 func _exit_tree() -> void:
 	if trattiene():
 		Audio.quadro(&"stazione", 0.3, false)
+		Lei.occupato(&"stazione", false)

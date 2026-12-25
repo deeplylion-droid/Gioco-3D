@@ -49,3 +49,10 @@ I numeri del «prima» sono quelli del reparto, sulla 0.6.1.
   sussurro all'orecchio, il respiro del giocatore, le risatine, le voci dei bambini.
 - I copioni (`copioni.json`) sono scritti e provati, ma ognuno parte solo quando la squadra della scena chiama `Audio.copione(...)`.
 - L'acqua di lei nella tanica che canticchia prima di lei parte insieme alla firma, non mezzo secondo prima: serve un segnale in anticipo da jilly-mente.
+
+## 0.8.0, seconda tranche
+- **Rapide**: `Audio.NastroUccelli` (la cassetta che rallenta col sole, si pianta alla caduta, riparte coi tamburi), `sole_scatto`, `sole_cade` (1,4 s), `cratere_apre`, `onda_gola` (il fronte arriva a 4,2 s), `scaglia_tela`, `bimbo_fiato_corto`. Li deve agganciare la squadra della zona.
+- **Deposito**: `Audio.ContaLei` (10 note in 12 s, 8 in 8, 6 in 5; segnali `nota(k)` e `finita`); l'ultima è `lei_conta_ultima`, la nota giusta. Stanza audio «deposito».
+- **Lei in mezzo secondo** (`assets_src/audio/misura_mezzo_secondo.py`): la voce è presa per lei 80 volte su 82, il corpo 46 su 91; il 30% dei suoni degli altri somiglia ai suoi. È un confronto di somiglianza, non un ascolto. Da qui la regola: nessun attacco senza la firma prima.
+- **Zone poco mosse**: pompe, pozze e raccordo, che su 7 s sembravano piatte, su 48 s si muovono di 9-10 LU.
+- **Non provato**: nessun suono nuovo è stato ascoltato da una persona, né sentito dentro la sua zona.

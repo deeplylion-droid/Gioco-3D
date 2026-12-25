@@ -49,6 +49,9 @@ func _giro(da: Vector3, tutto: bool) -> void:
 	for i in 20:
 		await get_tree().physics_frame
 	z.giro.comincia()
+	# (prima della caduta c'è il momento troppo bello: il conto parte da quando il sole cade)
+	while z.giro.fase == GiroRapide.Fase.BELLO:
+		await get_tree().physics_frame
 	var t := 0.0
 	var seduto := -1.0
 	var gira := 0.0

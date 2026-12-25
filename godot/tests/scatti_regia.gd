@@ -3,6 +3,8 @@ extends Node
 ## ... scatti_regia.gd <cartella> <quale[,quale]>     quali: orme, girata, orso
 ## Sotto il render.lock, con almeno 13,5 GB liberi.
 
+## Dove sta il nodo Tecnici nella sala.
+const TECNICI := Transform3D(Basis(Vector3(0, 0, 1), Vector3(0, 1, 0), Vector3(-1, 0, 0)), Vector3(0, -9.05, 1.36))
 const PARTI := preload("res://tests/collaudo/parti_sala.gd")
 var cartella := ""
 var ps: RefCounted
@@ -39,6 +41,19 @@ func _carica(parti: Array, raggio := 22.0) -> Node3D:
 	for i in 5:
 		await get_tree().process_frame
 	return r
+
+
+## Le parti dei Tecnici da sole: le luci segnaposto del modello (le spegne tecnici.gd, che qui non c'è) e il posto di quelle vere.
+func _luci_tecnici(r: Node3D) -> void:
+	for l in r.find_children("*", "Light3D", true, false):
+		if (l as Light3D).light_energy > 200.0:
+			(l as Light3D).visible = false
+	var buio := r.get_node_or_null(^"Tecnici/Buio") as Node3D
+	if buio:
+		buio.global_transform = TECNICI
+	var look := r.get_node_or_null(^"Tecnici/LuciTecnici") as Node
+	if look and look.get(&"ambiente"):
+		g.camera.environment = look.get(&"ambiente")
 
 
 func _scatta(nome: String, attesa := 12) -> void:
@@ -120,8 +135,9 @@ func _orso() -> void:
 
 
 func _piedi() -> void:
-	var r: Node3D = await _carica(["Sala/Architettura", "Tecnici/Ambienti/Raccordo", "Tecnici/Logica/SerrandaMagazzino", "Tecnici/Logica/LettoreTessera", "Tecnici/LuciTecnici", "Tecnici/Atmosfera", "LuciSala"], 8.0)
+	var r: Node3D = await _carica(["Sala/Architettura", "Tecnici/Ambienti/Raccordo", "Tecnici/Logica/SerrandaMagazzino", "Tecnici/Logica/LettoreTessera", "Tecnici/LuciTecnici", "Tecnici/Atmosfera", "Tecnici/Acqua", "LuciSala"], 8.0)
 	GameState.imposta_luci(GameState.Luci.BLACKOUT)
+	_luci_tecnici(r)
 	var c := r.get_node(^"Regia/Colpo8Piedi") as ColpoPiedi
 	c.scena_di_prova(g)
 	g.set_physics_process(false)
@@ -165,7 +181,7 @@ func _fischietto() -> void:
 
 
 func _pala() -> void:
-	var r: Node3D = await _carica(["Tecnici/Ambienti/CameraOnde", "Tecnici/LuciTecnici", "Tecnici/Atmosfera"], 7.0)
+	var r: Node3D = await _carica(["Tecnici/Ambienti/CameraOnde", "Tecnici/LuciTecnici", "Tecnici/Atmosfera", "Tecnici/Acqua"], 7.0)
 	var p := (r.find_child("PALA_2", true, false) as Node3D).global_position
 	print("SCATTO pala a ", p)
 	await _evento(r, &"onde_pala", Vector3(p.x - 2.6, p.y - 0.4, p.z + 0.6), p, [20, 40])
@@ -180,7 +196,8 @@ func _secchio() -> void:
 
 ## Il monitor della sala pompe quando parte la seconda pompa, e la telecamera di carta nell'angolo.
 func _cam3() -> void:
-	var r: Node3D = await _carica(["Tecnici/Ambienti/SalaPompe", "Tecnici/Logica/SalaPompe", "Tecnici/LuciTecnici", "Tecnici/Atmosfera"], 7.0)
+	var r: Node3D = await _carica(["Tecnici/Ambienti/SalaPompe", "Tecnici/Logica/SalaPompe", "Tecnici/LuciTecnici", "Tecnici/Atmosfera", "Tecnici/Acqua"], 7.0)
+	_luci_tecnici(r)
 	var c := r.get_node_or_null(^"Regia/Colpo3Cam3") as ColpoCam3
 	if c == null or not c.acceso:
 		print("SCATTO cam3 manca")
@@ -193,12 +210,12 @@ func _cam3() -> void:
 	c.parte()
 	await _scatta("cam3_1", 24)
 	c._t = ColpoCam3.DURATA - 3.0
-	g.camera.fov = 32.0
+	var occhi := tubo.global_position + (c.guarda + Vector3.UP * 1.5 - tubo.global_position).normalized() * 0.95
+	RegiaCamera.scena(&"scatto", Transform3D(Basis.looking_at(tubo.global_position - occhi, Vector3.UP), occhi), 40.0)
 	await _scatta("cam3_2_saluta", 24)
 	c._vista.get_texture().get_image().save_jpg(cartella.path_join("cam3_3_schermo.jpg"), 0.93)
 	c._t = 0.0
-	g.camera.fov = 70.0
-	g.look_at_point(c.angolo)
+	RegiaCamera.scena(&"scatto", Transform3D(Basis.looking_at(c.angolo - c.guarda - Vector3.UP * 1.6, Vector3.UP), c.guarda + Vector3.UP * 1.6), 45.0)
 	c._carta.visible = true
 	await _scatta("cam3_4_angolo", 10)
 

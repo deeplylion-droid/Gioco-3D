@@ -23,6 +23,8 @@ const ORO_FORZA := 1.3
 ## La luce vera che sale dal pelo: arriva dove le vene non arrivano (energia, portata in m).
 const LUCE := 7.0
 const LUCE_PORTATA := 18.0
+## Fra la fine della festa e la risata (s): attaccata sembrerebbe ancora parte del ricordo.
+const VUOTO := 0.4
 
 static var attivo := true
 
@@ -31,6 +33,7 @@ var _fronte := 0.0
 var _mezza := 0.0
 var _verso := Vector2.DOWN
 var _luce: OmniLight3D
+var _festa: AudioLoop
 
 
 static func passa(massa: WaterBody, verso := Vector2(0, -1)) -> bool:
@@ -57,15 +60,24 @@ func _ready() -> void:
 	_luce.light_specular = 0.2
 	_luce.light_energy = 0.0
 	add_child(_luce)
+	# la festa si sente da sotto il pelo, dal pezzo di vasca che ricorda (è già ovattata nel file)
+	_festa = Audio.crea_loop(&"ricordo_festa_loop", _luce)
 	_scrivi()
+
+
+## Vero se è finito prima perché arriva lei: la risata allora non si sente.
+var interrotto := false
 
 
 func _process(delta: float) -> void:
 	# lei arriva: il ricordo si spegne subito, l'acqua è sua
 	var via := LinguaAcqua.stato_adesso() != LinguaAcqua.Stato.CALMA
+	interrotto = interrotto or via
 	_fronte += VELOCE * delta * (4.0 if via else 1.0)
 	if _fronte - LUNGO > _mezza + 1.5 or _massa.is_empty():
 		_spegni()
+		if not interrotto:
+			_ride(get_viewport().get_camera_3d())
 		passato.emit()
 		queue_free()
 		return
@@ -89,6 +101,18 @@ func _scrivi() -> void:
 	var c := _massa.global_position
 	_luce.global_position = Vector3(c.x + _verso.x * meta, _massa.level + 0.9, c.z + _verso.y * meta)
 	_luce.light_energy = LUCE * quanta()
+	if _festa:
+		_festa.volume = quanta()
+
+
+## La festa è finita e uno ride: fuori dall'acqua, alle spalle di chi guarda, all'altezza di un bambino.
+static func _ride(cam: Camera3D) -> void:
+	if cam == null:
+		return
+	await cam.get_tree().create_timer(VUOTO, false).timeout
+	if is_instance_valid(cam) and cam.is_inside_tree() and LinguaAcqua.stato_adesso() == LinguaAcqua.Stato.CALMA:
+		var dietro := Vector3(cam.global_basis.z.x, 0.0, cam.global_basis.z.z).normalized()
+		Audio.suona(&"ricordo_risata", cam.global_position + dietro * 1.6 + Vector3.DOWN * 0.5)
 
 
 func _spegni() -> void:
