@@ -1,37 +1,41 @@
 extends Node3D
-## I semi dello spot (docs/visione/reparti/apertura.md, 3.5): la mette la regia sopra la sala dello spot, per tre inquadrature.
+## I semi dello spot (docs/visione/reparti/apertura.md, 3.5): solo le figure, senza la sala. tools/spot/semi_spot.py le disegna su
+## sfondo trasparente con la camera e il sole dello spot (regia_semi.gd) e le monta sopra le riprese approvate.
 ## - 41, il bagnino: un uomo in un costume da squalo coi calzoncini rossi preme tre volte sul petto di un pupazzo.
 ## - 5, la festa: sei cappellini di spalle davanti a Jilly, e in mezzo una sedia da adulto, vuota.
 ## - 71, quattro fotogrammi nel guasto: sono tutti voltati verso di te.
-## Con [member settima] la sedia è occupata (sezione 4): la registra la seconda volta tools/spot/registra_semi.sh.
+## Con [member settima] la sedia è occupata (sezione 4).
 
 const SQUALO := "res://assets/models/mascotte/mostro_squalo_A_rig.glb"
 const POSTI := 7
 const SEDIA := 4
-const FILA_Z := 14.7
+## La fila è alta 80 cm da terra (il pavimento non si vede mai): se no la camera dello spot, a 2,8 m, taglia le teste.
+const FILA_Z := 14.4
+const ALZATA := 0.80
 const PASSO := 0.56
 ## I colori della festa, da nuovi: il cubo è il cubo e l'agnello è l'agnello, gli altri quattro hanno la tuta del loro colore.
 const TUTE := [Color.WHITE, Color.WHITE, Color(0.86, 0.14, 0.10), Color(0.16, 0.62, 0.24), Color(0.50, 0.26, 0.72), Color(0.14, 0.34, 0.82)]
 const CONI := [Color(1.0, 0.82, 0.15), Color(1.0, 0.42, 0.70), Color(0.20, 0.78, 0.86), Color(1.0, 0.55, 0.14), Color(0.55, 0.88, 0.30), Color(0.98, 0.90, 0.86), Color(0.92, 0.22, 0.24)]
 const BAGNINO_DA := 2.62
-const BAGNINO_POSTO := Vector3(10.6, 0.0, 1.0)
+const BAGNINO_POSTO := Vector3(8.7, 0.0, 2.2)
 
 var settima := false
 var _bimbi: Array[Node3D] = []
 var _squalo: Node3D
 var _anim: AnimationPlayer
 var _pupazzo: CorpoOmbra
+var _ombra: MeshInstance3D
+var _settimo: Node3D
 
 
 func _ready() -> void:
-	settima = OS.get_environment("SPOT_SETTIMA") == "1"
 	var k := 0
 	for i in POSTI:
 		var x := (i - (POSTI - 1) * 0.5) * PASSO
 		if i == SEDIA:
-			_sedia(Vector3(x, 0.0, FILA_Z))
+			_sedia(Vector3(x, ALZATA, FILA_Z))
 			continue
-		_bimbo(k, Vector3(x, 0.0, FILA_Z + 0.10 * sin(i * 2.3)))
+		_bimbo(k, Vector3(x, ALZATA, FILA_Z + 0.10 * sin(i * 2.3)))
 		k += 1
 	_bagnino()
 
@@ -131,9 +135,10 @@ func _sedia(dove: Vector3) -> void:
 	add_child(o)
 	o.global_position = dove
 	o.posa(&"seduto")
+	_settimo = o
 	var c := _cono(CONI[6])
 	add_child(c)
-	c.global_position = dove + Vector3(0.02, 1.36, 0.05)
+	c.global_position = dove + Vector3(0.02, 1.29, 0.05)
 	c.rotation.z = 0.16
 	c.name = "CappellinoTroppoPiccolo"
 
@@ -147,12 +152,46 @@ func _bagnino() -> void:
 		_anim.callback_mode_process = AnimationMixer.ANIMATION_CALLBACK_MODE_PROCESS_MANUAL
 		_anim.play(&"risveglio" if _anim.has_animation(&"risveglio") else _anim.get_animation_list()[0])
 	_squalo.visible = false
+	# il costume da nuovo: colori pieni, e un'ombra morbida per terra (la sala qui non c'è)
+	for mi: MeshInstance3D in _squalo.find_children("*", "MeshInstance3D", true, false):
+		for i in mi.mesh.get_surface_count():
+			var c := mi.get_active_material(i) as BaseMaterial3D
+			if c:
+				c = c.duplicate() as BaseMaterial3D
+				if c.albedo_texture and c.albedo_texture.resource_path.contains("squalo_colore"):
+					var pulito := Image.load_from_file(ProjectSettings.globalize_path("res://") + "../assets_src/spot/semi/costume_pulito.jpg")
+					pulito.generate_mipmaps()
+					c.albedo_texture = ImageTexture.create_from_image(pulito)
+				c.emission_enabled = true
+				c.emission = Color(0.62, 0.62, 0.62)
+				c.emission_texture = c.albedo_texture
+				c.emission_operator = BaseMaterial3D.EMISSION_OP_MULTIPLY
+				mi.set_surface_override_material(i, c)
+	_ombra = MeshInstance3D.new()
+	var q := PlaneMesh.new()
+	q.size = Vector2(2.3, 3.6)
+	_ombra.mesh = q
+	var g := GradientTexture2D.new()
+	g.fill = GradientTexture2D.FILL_RADIAL
+	g.fill_from = Vector2(0.5, 0.5)
+	g.fill_to = Vector2(1.0, 0.5)
+	g.gradient = Gradient.new()
+	g.gradient.set_color(0, Color(0, 0, 0, 0.72))
+	g.gradient.set_color(1, Color(0, 0, 0, 0.0))
+	var mo := StandardMaterial3D.new()
+	mo.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	mo.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	mo.albedo_texture = g
+	_ombra.material_override = mo
+	add_child(_ombra)
+	_ombra.global_position = BAGNINO_POSTO + Vector3(0.1, 0.01, 0.8)
+	_ombra.visible = false
 	# il pupazzo per le prove di soccorso: un manichino color crema
 	_pupazzo = CorpoOmbra.new()
 	_pupazzo.solo_ombra = false
 	add_child(_pupazzo)
-	_pupazzo.global_position = BAGNINO_POSTO + Vector3(0.0, 0.0, 1.55)
-	_pupazzo.posa(&"sdraiato")
+	_pupazzo.posa(&"fermo")
+	_pupazzo.global_transform = Transform3D(Basis(Vector3.RIGHT, PI * 0.5), BAGNINO_POSTO + Vector3(0.0, 0.13, 0.35))
 	var m := StandardMaterial3D.new()
 	m.albedo_color = Color(0.93, 0.80, 0.62)
 	m.roughness = 0.35
@@ -166,9 +205,18 @@ func a_tempo(t: float, n: int) -> void:
 	var soccorso := n == 41
 	_squalo.visible = soccorso
 	_pupazzo.visible = soccorso
+	_ombra.visible = soccorso
 	if soccorso and _anim:
 		_anim.seek(BAGNINO_DA + t, true)
+	if _settimo and n == 71:
+		_settimo.rotation.y = PI       # anche lui
 	for i in _bimbi.size():
 		_bimbi[i].visible = n in [5, 71]
 		if n == 71:
 			_bimbi[i].rotation.y = 0.10 * sin(i * 2.0)
+	for nome in ["SettimaSedia", "CappellinoTroppoPiccolo"]:
+		var x := get_node_or_null(nome) as Node3D
+		if x:
+			x.visible = n in [5, 71]
+	if _settimo:
+		_settimo.visible = n in [5, 71]

@@ -29,6 +29,8 @@ static func monta(livello: Node3D) -> SogliaApertura:
 
 func _ready() -> void:
 	add_to_group(&"persist")
+	if not Game.is_automated():
+		GameState.player_died.connect(func(_causa) -> void: SecondaVolta.preso())
 	copione = CopioneApertura.new()
 	add_child(copione)
 	# il mare sulle orecchie: l'ambiente tace finché la cupola è coperta (il suono della scena è un file solo)
