@@ -83,6 +83,7 @@ uno scivolo. Stessa durata, stesse mani, stesse battute.
 |---|---|
 | gommone rosso sospeso sopra i fenicotteri | arenato: cerca il posto più piano fuori dalla strada e ci si posa; il test ne misura l'appoggio in 24 punti |
 | le due mani di lei una dentro l'altra alla fibbia | avambracci in linea con le mani, che convergono appena; sulla fibbia ci arrivano le punte. I due colpetti più lontani dagli occhi |
+| a 14 s i polsi spezzati a 90 gradi | la catena ha un limite: mai più di 42 gradi fra avambraccio e mano (provato su tutto il tratto). Le braccia erano anche incrociate, ognuna dalla spalla sbagliata: scambiate. Lei sale di 38 cm, gomiti larghi, avambracci sopra la gomma e mai dentro. I colpetti cadono sopra la cinghia. Scatti: `foglio_mani.jpg` |
 | «schegge bianche» nell'occhio | era il globo girato troppo, col retro in vista: solo negli scatti senza giocatore. Nel giro vero non supera i 17 gradi (test) |
 | triangolo di cielo sopra la terrazza | il soffitto copre anche la galleria del nastro |
 | terrazza e imbarco illeggibili | una lampadina calda sopra l'uscita, una torcia all'imbarco |
