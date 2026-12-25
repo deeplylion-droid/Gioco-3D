@@ -124,7 +124,7 @@ func accendi(secondi := 3.0) -> void:
 			ordine.append(i)
 	ordine.append(Contrassegni.ID.find(PARTITA))
 	for k in 8:
-		_luci[ordine[k]].emission_energy_multiplier = 3.2 if k < 7 else 5.0
+		_luci[ordine[k]].emission_energy_multiplier = 0.85 if k < 7 else 0.95     # (di più e il colore brucia in bianco)
 		Audio.suona(&"neon_clic", global_position, -14.0 if k < 7 else -8.0, 1.25 if k < 7 else 0.8)
 		await get_tree().create_timer(0.07 if k < 6 else 0.45, false).timeout
 		if not is_inside_tree():
