@@ -161,6 +161,7 @@ func _costruisci() -> void:
 	pubblico.name = "Pubblico"
 	add_child(pubblico)
 	await _pausa()
+	_fai_posto()
 	_zona_luce()
 	regia = RegiaShow.new()
 	regia.name = "Regia"
@@ -427,11 +428,46 @@ func raggiunta(t: StringName) -> void:
 
 
 func save_state() -> Dictionary:
-	return {"tappa": tappa}
+	return {"tappa": tappa, "foto": _foto_lasciata}
 
 
 func load_state(d: Dictionary) -> void:
+	if bool(d.get("foto", false)):
+		lascia_la_foto()
 	vai_alla_tappa(StringName(d.get("tappa", tappa_iniziale)))
+
+
+# --- Il posto vuoto e la foto -------------------------------------------------------------------------------------------
+
+var _siediti: Interactable
+var _foto_lasciata := false
+
+
+func _fai_posto() -> void:
+	_siediti = Interactable.new()
+	_siediti.name = "PostoLibero"
+	_siediti.prompt = "Siediti"
+	var f := CollisionShape3D.new()
+	var b := BoxShape3D.new()
+	b.size = Vector3(0.55, 0.9, 0.6)
+	f.shape = b
+	_siediti.add_child(f)
+	_siediti.position = pubblico.vuoto + Vector3(0, 0.25, 0)
+	add_child(_siediti)
+	_siediti.interacted.connect(func(_chi: Node): regia.siediti())
+	posto_libero(false)
+
+
+func posto_libero(si: bool) -> void:
+	_siediti.enabled = si
+
+
+## Per chi ha guardato tutto il numero seduto: ai piedi del sedile accanto, una foto.
+func lascia_la_foto() -> void:
+	if _foto_lasciata or PolaroidPhoto.trovata(PolaroidPhoto.DAL_PALCO):
+		return
+	_foto_lasciata = true
+	PolaroidPhoto.metti(self, PolaroidPhoto.DAL_PALCO, pubblico.vuoto + Vector3(0.36, 0.05 - 0.44, -0.40), 187.0)
 
 
 # --- Ogni passo -------------------------------------------------------------------------------------------------------

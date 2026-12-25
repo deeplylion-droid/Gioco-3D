@@ -21,8 +21,12 @@ const IMPRONTA: Array[Vector3] = [Vector3(0, 0, 0), Vector3(0.04, 0, 0.05), Vect
 const NOMI_RACCOLTA: Array[StringName] = [&"p01", &"p02", &"p03", &"p04", &"p05", &"p06", &"p07", &"p08", &"p09", &"Polaroid10",
 	&"PolaroidPecora", &"p12", &"p13", &"p14", &"p15", &"p16"]
 
+## La diciassettesima, fuori dal conto: chi guarda tutto il numero seduto al posto vuoto la trova lì (vasca dello show).
+## Il totale resta 16, e con lei l'album dice «17 su 16».
+const DAL_PALCO := 17
+
 ## Numero della foto (1-10, 11 la pecora che brilla dell'infermeria, 12-16 le nuove): texture Pxx.jpg.
-@export_range(1, 16) var photo := 1:
+@export_range(1, 17) var photo := 1:
 	set(value):
 		photo = value
 		_apply()
@@ -285,16 +289,18 @@ static func texture_di(n: int) -> Texture2D:
 
 ## Vero se la foto [param n] (1-16) è già stata raccolta.
 static func trovata(n: int) -> bool:
+	if n == DAL_PALCO:
+		return GameState.has_collectible(&"polaroid", &"p17")
 	return n >= 1 and n <= NOMI_RACCOLTA.size() and GameState.has_collectible(&"polaroid", NOMI_RACCOLTA[n - 1])
 
 
-## Quante delle 16 sono state raccolte.
+## Quante sono state raccolte (con quella dal palco si arriva a 17 su 16).
 static func quante_trovate() -> int:
 	var k := 0
 	for n in range(1, NOMI_RACCOLTA.size() + 1):
 		if trovata(n):
 			k += 1
-	return k
+	return k + int(trovata(DAL_PALCO))
 
 
 func _apply() -> void:

@@ -68,6 +68,11 @@ func _ready() -> void:
 		var b := _cornice(n)
 		griglia.add_child(b)
 		_cornici.append(b)
+	# quella che non doveva esserci: la cornice compare solo se la foto c'è
+	if PolaroidPhoto.trovata(PolaroidPhoto.DAL_PALCO):
+		var extra := _cornice(PolaroidPhoto.DAL_PALCO)
+		griglia.add_child(extra)
+		_cornici.append(extra)
 
 	var spazio2 := Control.new()
 	spazio2.custom_minimum_size.y = 18
@@ -168,7 +173,7 @@ func _collega_focus() -> void:
 		var b := _cornici[i]
 		var r := i / COLONNE
 		var c := i % COLONNE
-		var sx := _cornici[r * COLONNE + (c - 1 + COLONNE) % COLONNE]
+		var sx := _cornici[mini(r * COLONNE + (c - 1 + COLONNE) % COLONNE, tot - 1)]
 		var dx := _cornici[mini(r * COLONNE + (c + 1) % COLONNE, tot - 1)]
 		b.focus_neighbor_left = b.get_path_to(sx)
 		b.focus_neighbor_right = b.get_path_to(dx)
@@ -183,7 +188,7 @@ func _collega_focus() -> void:
 	if _riparti:
 		_riparti.focus_neighbor_left = _riparti.get_path_to(_indietro)
 		_riparti.focus_neighbor_right = _riparti.get_path_to(_riparti)
-		_riparti.focus_neighbor_top = _riparti.get_path_to(_cornici[(file - 1) * COLONNE + 3])
+		_riparti.focus_neighbor_top = _riparti.get_path_to(_cornici[mini((file - 1) * COLONNE + 3, tot - 1)])
 		_riparti.focus_neighbor_bottom = _riparti.get_path_to(_cornici[3])
 	_indietro.focus_next = _indietro.get_path_to(_cornici[0])
 	_indietro.focus_previous = _indietro.get_path_to(_cornici[tot - 1])

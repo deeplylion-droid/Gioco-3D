@@ -55,7 +55,7 @@ func _tieni_la_lancia(delta: float) -> void:
 
 func _da_guardare(p: Player) -> bool:
 	match scena:
-		"spettacolo": return zona.to_local(p.global_position).z > 17.2
+		"attesa", "spettacolo": return zona.to_local(p.global_position).z > 17.2
 		"argano", "applauso": return true
 		"ultima_nota":
 			# solo se guardi lei: verso le campane la lancia resta pronta
@@ -79,7 +79,7 @@ func comincia(t: StringName) -> void:
 	match t:
 		&"tribuna":
 			if zona.spettacolo and not _seconda_volta:
-				_spettacolo()
+				_attesa()
 			else:
 				zona.luci.riaccendi()
 		&"bordo":
@@ -144,6 +144,71 @@ func _chiudi_scena(id: int) -> void:
 	scena = ""
 	zona.in_scena = false
 	zona.rete.fine_scena()
+
+
+# --- Il posto vuoto -----------------------------------------------------------------------------------------------------
+
+## Buio, e un posto libero in mezzo ai cartoni. Comincia quando ti siedi (o ci resti accanto due secondi, o dopo un po' che
+## stai lì: chi non ha capito non resta fermo). Chi scende dritto al bordo lo spettacolo non lo vede.
+const ACCANTO := 2.0
+const ASPETTA := 45.0
+var seduto := false
+## Vero finché sei rimasto seduto dall'inizio: chi guarda tutto il numero trova la foto.
+var _mai_alzato := false
+
+
+func _attesa() -> void:
+	var id := _apri_scena("attesa")
+	var z = zona
+	z.rete.pos = ReteShow.NODI["casa"]
+	z.lei.modo = LeiShow.Modo.SOTTO
+	z.lei.dove = z.rete.pos
+	z.lei.subito()
+	z.luci.faro = 0.0
+	z.luci.corrente = 0.0
+	z.posto_libero(true)
+	var accanto := 0.0
+	var t := 0.0
+	while not seduto and accanto < ACCANTO and t < ASPETTA:
+		await get_tree().physics_frame
+		if not is_inside_tree() or id != _id:
+			return
+		if get_tree().paused:
+			continue
+		var dt := get_physics_process_delta_time()
+		t += dt
+		var g: Vector3 = z.rete.giocatore
+		var v: Vector3 = z.pubblico.vuoto
+		accanto = accanto + dt if Vector2(g.x - v.x, g.z - v.z).length() < 1.1 else 0.0
+	z.posto_libero(false)
+	_spettacolo()
+
+
+func siediti() -> void:
+	var p := GameState.player
+	if p == null or not is_instance_valid(p) or scena not in ["attesa", "spettacolo"]:
+		return
+	seduto = true
+	_mai_alzato = true
+	p.accovacciato_forzato = true
+	var v: Vector3 = zona.pubblico.vuoto
+	p.global_position = zona.to_global(Vector3(v.x, StrutturaShow.FILA_H + 0.02, v.z - 0.58))
+	p.look_at_point(zona.to_global(Vector3(0, 1.4, 7.4)))
+
+
+## Seduto, ci si alza camminando.
+func _seduta() -> void:
+	if not seduto:
+		return
+	var p := GameState.player
+	if p == null or not is_instance_valid(p) or GameState.is_dying or scena not in ["attesa", "spettacolo"] \
+			or Input.is_action_pressed(&"move_forward") or Input.is_action_pressed(&"move_back") \
+			or Input.is_action_pressed(&"move_left") or Input.is_action_pressed(&"move_right"):
+		if scena in ["attesa", "spettacolo"]:
+			_mai_alzato = false
+		seduto = false
+		if p and is_instance_valid(p):
+			p.accovacciato_forzato = false
 
 
 # --- Lo spettacolo delle quattro --------------------------------------------------------------------------------------
@@ -215,6 +280,8 @@ func _spettacolo() -> void:
 	_su("ascolta", Vector3(-13, 0, 10), 1.0)
 	if not await _dopo(1.6, id): return
 	_vasca_vuota = false
+	if _mai_alzato and seduto:
+		zona.lascia_la_foto()
 	_chiudi_scena(id)
 
 
@@ -497,6 +564,8 @@ func _su_ultima(intero: bool) -> void:
 	var id := _id
 	var z = zona
 	scena = "applauso" if intero else "urlo"
+	Regista.fatto(&"ultima_nota", 3)
+	Audio.copione(&"show_do", {"campana": z.campane._tubi[CampaneShow.DO], "lei": z.lei.corpo})
 	z.raggiunta(&"palco")
 	if not intero:
 		# chi va dritto al do: la botola si apre lo stesso, lei resta col numero a metà
@@ -509,6 +578,14 @@ func _su_ultima(intero: bool) -> void:
 	if not await _dopo(1.6, id): return
 	SuoniVasca.suona("canto_do", z.lei.occhio(), 2.0)
 	if not await _dopo(2.2, id): return
+	# un istante: posa il mento sulle mani e ti guarda, grande, e non c'è altro
+	z.lei.sguardo = 1.0
+	z.lei.guarda = VascaShow.POSTO_NOTE - z.lei.dove
+	z.lei.clip("mento", 0.9)
+	z.luci.riflesso_a = 0.55
+	z.luci.corrente_a(0.12, 1.2)
+	if not await _dopo(4.0, id): return
+	z.luci.corrente_a(0.35, 0.8)
 	z.chiudi_gioco()
 	# la riverenza più profonda, al pubblico
 	z.lei.guarda = Vector3(0, 0, 1)
@@ -535,6 +612,7 @@ func _physics_process(delta: float) -> void:
 	if zona == null or not zona.pronta:
 		return
 	_tieni_la_lancia(delta)
+	_seduta()
 	if _porta_cassa:
 		var c: Node3D = zona.casse["A"]
 		c.position = c.position.lerp(zona.rete.pos + Vector3(0, -0.2, 0), 1.0 - exp(-8.0 * delta))
