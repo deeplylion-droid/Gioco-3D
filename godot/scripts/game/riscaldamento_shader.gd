@@ -13,6 +13,11 @@ extends Node
 
 signal finito
 
+## Solo per test_effetti_primo_uso: il riscaldamento di base, senza i campioni delle squadre, lei all'oblò e la lancia
+## (su llvmpipe tutti insieme non stanno in memoria). I campioni li compila test_campioni_squadre, lei e la lancia le
+## guarda test_riscaldamento_pipeline.
+static var senza_squadre := false
+
 ## Quanto lavoro per fotogramma (la schermata non deve mai fermarsi più di 100 ms).
 const MS_PER_FOTOGRAMMA := 30.0
 ## I campioni delle squadre: materiali (.tres) e scene piccole (.tscn), una cartella per squadra (LEGGIMI.md lì dentro).
@@ -28,6 +33,8 @@ var totale := 0
 var fatti := 0
 var concluso := false
 var _materiali: Array[Material] = []
+## Il fotogramma più lungo dei passi di un gruppo ([method _passi_ombre]), in ms.
+var _peggiore_ms := 0.0
 
 
 func _ready() -> void:
@@ -72,6 +79,8 @@ static func _modo(m: Material) -> Shader.Mode:
 ## I file lasciati dalle squadre in [constant CAMPIONI] con l'estensione [param estensione], in ordine.
 static func campioni(estensione: String) -> PackedStringArray:
 	var out := PackedStringArray()
+	if senza_squadre:
+		return out
 	for squadra in ResourceLoader.list_directory(CAMPIONI):
 		if squadra.ends_with("/"):
 			for f in ResourceLoader.list_directory(CAMPIONI + squadra):
@@ -187,20 +196,9 @@ func _disegna() -> void:
 	var sfera := SphereMesh.new()
 	sfera.radial_segments = 8
 	sfera.rings = 4
-	# un materiale per volta, e per ognuno un passo per fotogramma: prima senza ombre (il colore e la profondità),
-	# poi l'ombra di ogni tipo di luce da sola (ogni passo sono pipeline sue: tutte insieme erano 3-10 per materiale,
-	# test_riscaldamento_pipeline del 25 ottobre)
-	for i in _materiali.size():
-		var mi := MeshInstance3D.new()
-		mi.mesh = sfera
-		mi.material_override = _materiali[i]
-		mi.scale = Vector3.ONE * 0.6
-		sv.add_child(mi)
-		await _passi_ombre()
-		if not is_inside_tree():
-			return
-		mi.queue_free()
-		fatti += 1
+	await _disegna_materiali(sv, sfera)
+	if not is_inside_tree():
+		return
 	# la nebbia viola a schermo intero, accesa, e il suo colore sullo schermo (il quad e il ColorRect veri: le pipeline
 	# sono quelle del gioco, non della sfera)
 	var nv := _nebbia_viola()
@@ -221,26 +219,91 @@ func _disegna() -> void:
 		return
 	# gli effetti che compaiono solo con un evento a metà partita (ritocco "scatti" dell'utente del 4 novembre, scelta A;
 	# tests/sonda_primo_uso_effetti.gd): il gorgo dello scarico, il vapore e le medusine, coi loro nodi veri
+	if _tempi:
+		print("riscaldamento a %d ms: _disegna_effetti" % Time.get_ticks_msec())
 	await _disegna_effetti(sv)
 	if not is_inside_tree():
 		return
 	# le scene campione delle squadre (res://riscaldamento/<squadra>/*.tscn)
+	if _tempi:
+		print("riscaldamento a %d ms: _disegna_scene_campione" % Time.get_ticks_msec())
 	await _disegna_scene_campione(sv)
 	if not is_inside_tree():
 		return
+	if _tempi:
+		print("riscaldamento a %d ms: _disegna_campioni_schermo" % Time.get_ticks_msec())
 	await _disegna_campioni_schermo(sv)
 	if not is_inside_tree():
 		return
+	if senza_squadre:
+		await get_tree().process_frame
+		sv.queue_free()
+		return
 	# lei dietro gli oblò (mascotte, 25 ottobre) con l'oblò vero: le sue mesh con lo scheletro (le ossa cambiano il
 	# formato dei vertici: la sfera non basta) e quelle dell'oblò (piastra, vetro, vasca), un pezzo per volta
+	if _tempi:
+		print("riscaldamento a %d ms: _disegna_oblo" % Time.get_ticks_msec())
 	await _disegna_oblo(sv)
 	if not is_inside_tree():
 		return
+	if _tempi:
+		print("riscaldamento a %d ms: _disegna_lancia" % Time.get_ticks_msec())
 	await _disegna_lancia(sv)
 	if not is_inside_tree():
 		return
 	await get_tree().process_frame
 	sv.queue_free()
+
+
+## Quanti materiali si disegnano insieme: si parte da uno; se il fotogramma peggiore del gruppo sta sotto
+## [constant MS_SVELTO] il prossimo gruppo ne ha uno in più (al più [constant GRUPPO_MASSIMO]), sopra [constant MS_LENTO]
+## si torna a uno. Su una scheda lenta (o con la cache vuota) resta uno per volta, come prima della 0.7.0.
+const GRUPPO_MASSIMO := 8
+const MS_SVELTO := 20.0
+const MS_LENTO := 40.0
+## Solo per i test: quanto durano per finta i fotogrammi del disegno (ms). Sotto zero, il tempo vero.
+static var ms_finti_test := -1.0
+
+
+static func prossimo_gruppo(gruppo: int, ms: float) -> int:
+	if ms > MS_LENTO:
+		return 1
+	return mini(gruppo + 1, GRUPPO_MASSIMO) if ms < MS_SVELTO else gruppo
+
+
+## I materiali campione su una sfera, a gruppi (vedi [method prossimo_gruppo]), e per ogni gruppo un passo per
+## fotogramma: prima senza ombre (il colore e la profondità), poi l'ombra di ogni tipo di luce da sola (ogni passo sono
+## pipeline sue: tutte insieme erano 3-10 per materiale, test_riscaldamento_pipeline del 25 ottobre).
+func _disegna_materiali(sv: SubViewport, sfera: Mesh) -> void:
+	var i := 0
+	var gruppo := 1
+	while i < _materiali.size():
+		var sfere: Array[MeshInstance3D] = []
+		for m in _materiali.slice(i, i + gruppo):
+			var mi := MeshInstance3D.new()
+			mi.mesh = sfera
+			mi.material_override = m
+			mi.scale = Vector3.ONE * 0.6
+			sv.add_child(mi)
+			sfere.append(mi)
+		var t_m := Time.get_ticks_msec()
+		_peggiore_ms = 0.0
+		await _passi_ombre()
+		if not is_inside_tree():
+			return
+		if _tempi:
+			print("riscaldamento %d (%d insieme): %d ms %s" % [i, sfere.size(), Time.get_ticks_msec() - t_m,
+					", ".join(sfere.map(func(q: MeshInstance3D) -> String: return _nome(q.material_override)))])
+		for mi in sfere:
+			mi.queue_free()
+		i += sfere.size()
+		fatti += sfere.size()
+		gruppo = prossimo_gruppo(gruppo, ms_finti_test if ms_finti_test >= 0.0 else _peggiore_ms)
+
+
+static func _nome(m: Material) -> String:
+	var sh: Shader = (m as ShaderMaterial).shader if m is ShaderMaterial else null
+	return sh.resource_path.get_file() if sh else (m.resource_path.get_file() if m.resource_path else m.get_class())
 
 
 ## La goccia di bava sullo schermo (RisveglioSqualo, shader goccia_schermo) accesa, col filo e la scia, sopra il
@@ -473,7 +536,9 @@ func _passi_ombre() -> void:
 			_luci[k - 1].shadow_enabled = true
 			if k > 1:
 				_luci[k - 2].shadow_enabled = false
+		var t0 := Time.get_ticks_usec()
 		await get_tree().process_frame
+		_peggiore_ms = maxf(_peggiore_ms, (Time.get_ticks_usec() - t0) / 1000.0)
 		if not is_inside_tree():
 			return
 	_luci[-1].shadow_enabled = false

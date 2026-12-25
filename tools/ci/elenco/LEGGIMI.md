@@ -32,6 +32,7 @@ Facoltativi:
 | `thread` | quanti thread ha il pool di Godot |
 | `subito` | `true`: controllo di pochi secondi, fatto subito dopo l'importazione, prima di tutti gli altri |
 | `da_zero` | `true`: parte senza nessuno shader già compilato, come un PC nuovo |
+| `crollo_in_chiusura` | il motivo, a parole: se il motore si interrompe (codice 134) dopo un `RISULTATO` senza falliti, è un avviso e non un rosso. Solo per i casi già studiati |
 | `comando` | un comando bash, al posto di `file` |
 
 Prima di consegnare, dalla radice del repository:
