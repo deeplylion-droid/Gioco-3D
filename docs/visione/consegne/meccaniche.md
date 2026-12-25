@@ -91,3 +91,40 @@ con la pupilla larga, e beve china su di te a occhio chiuso (`TreRisposte.verso`
 - Nessuno ha ascoltato i suoni nuovi: sono sintesi controllata solo nei livelli.
 - Costo su una scheda video vera non misurato. La lanterna è una luce mobile con ombra e conta nel tetto delle due.
 - L'opzione per chi soffre il mal di movimento (dissolvenza al posto del giro) non c'è ancora.
+
+## 0.8.1: ripartire senza fermarsi
+
+«Continua» e la rinascita dopo la presa mettevano in scena la sala tutta in un fotogramma. Ora entra a pezzi (`CodaSala`), a schermo nero
+e in pausa, come già faceva la partita nuova; lo stato salvato torna in fondo alla fila, a sala finita.
+
+Misure senza schermo, in ms (`tests/misura_ripartenze.gd`; `SENZA_CODA=1` è com'era). Su una scheda vera i numeri sono altri: da rifare lì.
+
+| Partenza | | Nero prima | Nero ora | Fermo più lungo prima | ora | A schermo acceso prima | ora |
+|---|---|---|---|---|---|---|---|
+| Sala al buio | Continua | 4739 | 4556 | 1777 | 306 | 134 | 12 |
+| | morte | 1634 | 1453 | 1505 | 278 | 103 | 87 |
+| Torre | Continua | 4607 | 4404 | 1947 | 249 | 70 | 55 |
+| | morte | 1508 | 1403 | 1331 | 210 | 90 | 43 |
+| Deposito | Continua | 4129 | 4104 | 1472 | 302 | 66 | 10 |
+| | morte | 1639 | 1583 | 1532 | 250 | 90 | 75 |
+| Fiume | Continua | 6591 | 6820 | 3798 | 306 | 78 | 12 |
+| | morte | 3919 | 4230 | 3790 | 328 | 95 | 86 |
+| Tunnel | Continua | 6771 | 6798 | 4103 | 1277 | 71 | 18 |
+| | morte | 3030 | 3008 | 2919 | 200 | 110 | 66 |
+
+(«morte» è la seconda di fila: alla prima, se un caricamento nel thread è finito da meno di un secondo, il gioco aspetta quel secondo
+apposta.) «Continua» conta anche la dissolvenza e i trenta fotogrammi di assestamento.
+
+- **Come:** `CodaSala.in_testa` (i passi di torre, condotte e tunnel nell'ordine di prima), `in_testa_lunga` (fiume, infermeria e pozze,
+  che sanno già costruirsi a pezzi), `dopo` al posto di `call_deferred` per chi aspetta la sala finita, `finita` al posto di un `await`
+  di un fotogramma. Ogni voce ha il posto che avrebbe avuto entrando tutta insieme.
+- **Non si rifà più:** interni e tecnici ripartendo oltre il portone (si costruivano per buttarli via); i file della sala fra una e
+  l'altra restano in memoria; le copie d'ombra si uniscono una volta sola.
+- **Regola per chi aggiunge cose alla sala:** nel `_ready` niente `call_deferred` né `await process_frame` per aspettare lo stato
+  salvato: `CodaSala.dopo(self, cosa)` e `await CodaSala.finita(get_tree())`.
+- **Lo stato è lo stesso:** `tests/test_ripartenza_identica.gd` confronta ogni nodo e ogni oggetto salvato in 14 partenze, con «Continua»
+  e dopo una morte. Le voci lasciate fuori sono scritte lì col motivo.
+- **Disegni vivi:** `DisegnoPastello.pronto(nome)` li chiede al thread; l'invito compare quando ci sono, mai vuoto.
+- **Resta:** la prima volta nel tunnel con «Continua», 1,3 s fermi al buio (le forme per i tentacoli: a pezzi il nero cresceva di oltre un
+  secondo). Nel fiume il nero è più lungo di circa il 3-8 %.
+- **Indietro:** `CodaSala.anche_ripartenze = false`.

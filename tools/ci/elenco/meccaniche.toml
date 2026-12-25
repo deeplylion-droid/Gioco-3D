@@ -59,3 +59,15 @@ nome = "test_strada_080, tratto 5: le condotte, il tunnel, il finale, il titolo,
 file = "test_strada_080.gd"
 argomenti = "tratto=5"
 limite_minuti = 25
+
+[[test]]
+nome = "test_ripartenza_identica (1): la sala che entra a pezzi ripartendo e' la stessa di quella intera"
+file = "test_ripartenza_identica.gd"
+argomenti = "sala_pompe,risalita,rapide,fiume,pozze"
+limite_minuti = 25
+
+[[test]]
+nome = "test_ripartenza_identica (2): camerini, show, deposito, sala al buio, torre, tunnel"
+file = "test_ripartenza_identica.gd"
+argomenti = "camerini,vasca_show,deposito,sala_buio,torre,tunnel"
+limite_minuti = 25

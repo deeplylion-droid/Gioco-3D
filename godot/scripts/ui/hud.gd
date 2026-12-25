@@ -433,6 +433,7 @@ func _aggiorna_comando() -> void:
 		_comando.visible = false
 		_macchia.visible = false
 		_anello.visible = false
+		_tasto.visible = false
 		_disegnato = ""
 		return
 	_comando.visible = invita

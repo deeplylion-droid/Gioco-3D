@@ -24,3 +24,4 @@ godot/scripts/show/zona_vasca.gd | _chiedi | load_threaded_get solo con lo stato
 godot/scripts/game/anticipo_sala.gd | _process | load_threaded_get solo con lo stato THREAD_LOAD_LOADED (chi sta ancora caricando si salta); la wait solo dopo is_task_completed
 godot/scripts/game/anticipo_sala.gd | _exit_tree | la wait solo dopo is_task_completed: un calcolo ancora in corso non si aspetta
 godot/scripts/ui/menu/caricamento.gd | _process | load_threaded_get della sala solo con lo stato THREAD_LOAD_LOADED
+godot/scripts/ui/stile/disegno_pastello.gd | pronto | si arriva lì solo quando nessuno dei file è più in caricamento, e si prende solo quello con lo stato THREAD_LOAD_LOADED
