@@ -41,7 +41,7 @@ La seconda partita ha un'altra foto: `FotoNera.finita()` alla fine, poi sceglie 
 ## I disegni falsi
 ```gdscript
 var d := DisegniFalsi.new(); d.acqua = acqua_di_lei          # AcquaDiLei in modo MANO, sotto la griglia
-d.incrocio(1, marker_vero.global_transform, marker_falso.global_transform, boccaporto)   # 1-4; al 3 basta il falso, il vero è sotto
+d.incrocio(1, marker_vero.global_transform, marker_falso.global_transform, boccaporto)   # 1-4; al 3 basta il falso: sotto ci sono una prova venuta male, che cade da sola, e il vero
 d.entrato_sbagliato(1)      # dal varco sulla strada sbagliata, vicino alla buca: lei cerca a tentoni
 d.tornato(1)                # ogni volta che si rientra nella cella: il foglio cambia, ma solo se non lo si sta guardando
 ```
@@ -54,4 +54,4 @@ lo guarda. Prova: `test_strada_falsi.gd`.
 Quale è falso non lo dice nessuno, nemmeno il mirino. Prova: `test_disegni_falsi.gd`.
 
 ## L'appello
-`QuadroAppello.nuovo()`, 1,6 x 0,9 m, origine al centro sul muro; `accendi(3.0)` una volta sola, poi `spento`.
+Si usa `QuadroAppello` dei bambini (`scripts/creature/zone/quadro_appello.gd`): `corrente()` una volta sola, poi `spento`. Il nostro è in `scartati/`.

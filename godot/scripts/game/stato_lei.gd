@@ -19,6 +19,8 @@ static var giocattolo_preso := &""
 static var sale := 0
 ## I punti dove ti ha preso: [x, y, z].
 static var prese := []
+## Quante volte l'hai sfidata nel capitolo: spruzzata, respinta, spiata mentre era sola, le spalle date apposta, scoperto.
+static var sfide := 0
 ## Le risposte già date: ognuna una volta.
 static var risposte := {}
 
@@ -32,6 +34,7 @@ static func azzera() -> void:
 	nascondigli.clear()
 	giocattolo_preso = &""
 	sale = 0
+	sfide = 0
 	prese.clear()
 	risposte.clear()
 
@@ -64,6 +67,10 @@ static func risposto(quale: StringName) -> void:
 		offesa_fino = -1.0
 
 
+static func sfidata() -> void:
+	sfide += 1
+
+
 static func nascosto_in(dove: StringName) -> void:
 	nascondigli[dove] = int(nascondigli.get(dove, 0)) + 1
 
@@ -82,7 +89,7 @@ static func preso_in(p: Vector3) -> void:
 
 
 static func salva() -> Dictionary:
-	return {"dimostrate": dimostrate.keys(), "spruzzi": spruzzi, "sale": sale, "nascondigli": _chiavi(nascondigli),
+	return {"dimostrate": dimostrate.keys(), "spruzzi": spruzzi, "sale": sale, "sfide": sfide, "nascondigli": _chiavi(nascondigli),
 			"giocattolo_preso": String(giocattolo_preso), "prese": prese.duplicate(true), "risposte": _chiavi(risposte)}
 
 
@@ -91,6 +98,7 @@ static func carica(d: Dictionary) -> void:
 		dimostrate[k] = true
 	spruzzi = int(d.get("spruzzi", spruzzi))
 	sale = int(d.get("sale", sale))
+	sfide = int(d.get("sfide", sfide))
 	for k in d.get("nascondigli", {}):
 		nascondigli[StringName(k)] = int(d.nascondigli[k])
 	giocattolo_preso = StringName(d.get("giocattolo_preso", giocattolo_preso))

@@ -48,13 +48,14 @@ void fragment() {
 	vec2 corre = vec2(v_p.x, v_p.y - fronte * 0.8);
 	float grana = nave_fbm3(corre * vec2(5.0, 7.0) + t * 0.3);
 	float schiuma = smoothstep(0.55, 0.9, grana + 0.75 * exp(-max(dietro, 0.0) * 5.0) + 0.12 * exp(-max(dietro, 0.0) * 0.6)) * acqua;
+	schiuma *= smoothstep(0.25, 0.75, nave_fbm3(corre * vec2(19.0, 27.0) - t * 0.5) + 0.35 * exp(-max(dietro, 0.0) * 3.0));   // merletto, non nuvole
 	float e = 0.03;
 	float n0 = nave_fbm3(corre * 6.0 + t);
 	vec2 pend = vec2(nave_fbm3((corre + vec2(e, 0.0)) * 6.0 + t) - n0, nave_fbm3((corre + vec2(0.0, e)) * 6.0 + t) - n0) / e * 0.05 * acqua;
 	NORMAL = normalize((VIEW_MATRIX * MODEL_MATRIX * vec4(normalize(vec3(-pend.x, 1.0, -pend.y)), 0.0)).xyz);
-	float m = smoothstep(0.012, -0.004, forma_mano(v_p - mano_dove + pend * 0.05)) * mano * acqua;
-	ALBEDO = mix(mix(vec3(0.01, 0.022, 0.024), vec3(0.62, 0.68, 0.7), schiuma), vec3(0.5, 0.5, 0.47), m * 0.8);
+	float m = smoothstep(0.012, -0.004, forma_mano(v_p - mano_dove + pend * 0.16)) * mano * acqua;
+	ALBEDO = mix(mix(vec3(0.01, 0.022, 0.024), vec3(0.62, 0.68, 0.7), schiuma), vec3(0.30, 0.33, 0.32), m * 0.8);
 	ROUGHNESS = mix(0.04, 0.6, schiuma);
 	SPECULAR = 0.6;
-	ALPHA = max(max(acqua * 0.55, umido * 0.34), max(schiuma * 0.9, m * 0.75));
+	ALPHA = max(max(acqua * 0.55, umido * 0.34), max(schiuma * 0.9, m * 0.55));
 }

@@ -2,8 +2,8 @@ extends Node3D
 ## Le orme bagnate piccole nelle zone degli altri (innesto): lo stesso piede di chi gioca, a 19 cm. Vanno sempre dove va lui.
 ## Coordinate del mondo, sul pavimento misurato con tests/squadre/racconto/sonda_strade.gd. [da, a, finiscono a piedi uniti]
 const STRADE := {
-	# in cima alla scala di servizio, accanto alla strada, e poi dietro l'angolo
-	&"fiume": [[Vector3(-28.28, 0.0, 32.7), Vector3(-28.28, 0.0, 37.9), false], [Vector3(-27.7, 0.0, 38.72), Vector3(-21.6, 0.0, 38.72), false]],
+	# in cima alla scala di servizio, accanto alla strada, verso il fascio rosso che striscia (dietro l'angolo non c'è luce: niente orme)
+	&"fiume": [[Vector3(-28.28, 0.0, 32.7), Vector3(-28.28, 0.0, 37.9), false]],
 	# in fondo alla torre: fin sotto il disegno della riga. Anche lui si è fatto misurare
 	&"torre": [[Vector3(39.6, -20.0, -4.55), Vector3(36.95, -20.0, -4.55), true]],
 }

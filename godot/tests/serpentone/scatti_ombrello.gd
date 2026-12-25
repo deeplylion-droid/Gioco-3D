@@ -24,6 +24,10 @@ func _vai() -> void:
 	env.ssao_enabled = false
 	env.volumetric_fog_enabled = false
 	(get_tree().current_scene.get_node("Ambiente") as WorldEnvironment).environment = env
+	if OS.has_environment("PRESET"):
+		Grafica.applica_preset(OS.get_environment("PRESET"))
+		# (il preset si salva da solo in settings.cfg: dopo lo scatto va tolto)
+		print("scatto preset ", OS.get_environment("PRESET"), " glow ", env.glow_enabled, " scala ", get_viewport().scaling_3d_scale)
 	var c := Vector3(70.5, -23, -5)
 	for m: GeometryInstance3D in sala.find_children("*", "GeometryInstance3D", true, false):
 		if not sala.serp.is_ancestor_of(m) and not (m.global_transform * m.get_aabb()).abs().intersects(AABB(c - Vector3(7, 7, 6), Vector3(14, 14, 12))):

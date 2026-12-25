@@ -22,12 +22,15 @@ extends Area3D
 @export_range(0.0, 1.0, 0.05) var bagnato := 0.0
 
 
-static func crea(nome: StringName, centro: Vector3, misure: Vector3, quanta_forza := 0.35, quanta_aria := 0.5) -> ZonaNave:
+static func crea(nome: StringName, centro: Vector3, misure: Vector3, quanta_forza := 0.35, quanta_aria := 0.5,
+		quanta_pioggia := 1.0, quanto_bagnato := 0.0) -> ZonaNave:
 	var z := ZonaNave.new()
 	z.id = nome
 	z.name = "ZonaNave_" + String(nome)
 	z.forza = quanta_forza
 	z.aria = quanta_aria
+	z.pioggia = quanta_pioggia
+	z.bagnato = quanto_bagnato
 	z.position = centro
 	var forma := CollisionShape3D.new()
 	var b := BoxShape3D.new()

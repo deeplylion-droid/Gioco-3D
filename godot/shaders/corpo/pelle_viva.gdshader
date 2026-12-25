@@ -57,7 +57,7 @@ void fragment() {
 	AO = orm.r;
 	AO_LIGHT_AFFECT = 0.35;
 	// il segno: i puntini, e un alone nella pelle (dalle mipmap: niente glow)
-	float onda = segno_fronte < 0.0 ? 1.0 : 0.35 + 1.1 * exp(-pow((s.g - segno_fronte) / 0.13, 2.0));
+	float onda = segno_fronte < 0.0 ? 1.0 : 0.35 + 1.1 * exp(-(((s.g - segno_fronte) / 0.13) * ((s.g - segno_fronte) / 0.13)));
 	float f = segno_forza * onda;
 	vec3 e = segno_colore * f * (s.r * 1.05 + alone * 0.46);
 	// il cuore dei puntini schiarisce appena quando è forte
