@@ -163,6 +163,8 @@ func _viste(zona: String, chieste: String) -> Dictionary:
 func _vai(v: Dictionary) -> void:
 	var p := Vector3(v["pos"][0], v["pos"][1], v["pos"][2])
 	cam.global_transform = Transform3D(Basis.from_euler(Vector3(deg_to_rad(v.get("pitch", 0.0)), deg_to_rad(v.get("yaw", 0.0)), 0.0)), p)
+	if v.has("mira"):
+		cam.look_at(Vector3(v["mira"][0], v["mira"][1], v["mira"][2]))
 	giocatore.global_position = p - Vector3(0, 1.6, 0)
 	if ps:
 		ps.accendi(p, p - cam.global_basis.z * 3.0)
@@ -184,6 +186,16 @@ func _stato(st: String, v: Dictionary) -> void:
 	for d in radice.find_children("*", "DepositoPremi", true, false):
 		d.set_process(false)
 		(d as DepositoPremi).rosa.light_energy = 0.0 if st == "calma" else 5.0
+	# le quinte dello show: lo specchio acceso, il telo che conta, lo spettacolo d'ombre a metà
+	for q in radice.find_children("*", "QuinteShow", true, false):
+		match String(v.get("scena", "")):
+			"specchio":
+				q.camerini.specchio.accendi()
+			"conta":
+				q.regola.faro.punta(q.to_global(TeatroOmbre.passerella(0.75) + Vector3(0, 1, 0)), true)
+				q.regola.comincia(0)
+			"recita":
+				q.recita.comincia(19.0)
 	for c in get_tree().get_nodes_in_group(&"campana"):
 		var calma := GameState.luci != GameState.Luci.BLACKOUT
 		c.set_process(not calma and st != "respiro")
@@ -264,6 +276,11 @@ func _carica(zona: String, scena: String, collaudo: String) -> void:
 		STATI.mostra_nascosti(radice)
 	elif zona == "deposito":
 		_da_sola(DepositoPremi.new())
+		await _fisica(120)
+	elif zona == "quinte":
+		var z := (load("res://scenes/show_quinte/quinte_show.tscn") as PackedScene).instantiate() as Node3D
+		z.position = QuinteShow.ORIGINE
+		_da_sola(z)
 		await _fisica(120)
 	elif zona == "sottomarino":
 		var s := SalaSottomarino.new()

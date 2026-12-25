@@ -89,6 +89,17 @@ func _run() -> void:
 			_check(vol < 0.0, "le ciocche dei capelli sono girate verso fuori")
 	_check(tri <= TETTO, "triangoli che si vedono: %d (al più %d)" % [tri, TETTO])
 
+	# le radici: ogni tentacolo nasce da un colletto che arriva dentro il soffitto della campana, e lo segue quando si schiaccia
+	var rad := lei.get_model_instance().find_child("Medusa_Radici", true, false) as MeshInstance3D
+	_check(rad != null and rad.get_active_material(0) is ShaderMaterial, "le radici dei tentacoli ci sono, col loro materiale")
+	if rad:
+		var corpo := lei.get_model_instance().find_child("Medusa", true, false) as MeshInstance3D
+		corpo.set_blend_shape_value(corpo.find_blend_shape_by_name(&"campana_schiaccia"), 0.7)
+		await _frames(2)
+		_check(is_equal_approx(rad.get_blend_shape_value(rad.find_blend_shape_by_name(&"campana_schiaccia")),
+				corpo.get_blend_shape_value(corpo.find_blend_shape_by_name(&"campana_schiaccia"))), "e seguono la campana quando si schiaccia")
+		corpo.set_blend_shape_value(corpo.find_blend_shape_by_name(&"campana_schiaccia"), 0.0)
+
 	# i gesti
 	var ap := lei.get_model_instance().find_child("AnimationPlayer", true, false) as AnimationPlayer
 	var sk := lei.get_model_instance().find_children("*", "Skeleton3D", true, false)[0] as Skeleton3D

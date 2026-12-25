@@ -646,9 +646,10 @@ const SCHERMO_X := 0.42
 const PULSANTE_LUNGO_X := 2.42
 ## «Le lastre che non dovrebbero esistere» (tools/blender/radiografie.py), da sinistra: [texture, x dal centro del
 ## negatoscopio, colonne, righe, compare dopo la keycard]. Il posto a -0,15 è quello della radiografia dell'agnello.
+# (la mano da bambino nel guanto grande sta accanto al pugno che compare con la keycard: è lo stesso guanto; racconto.md, 10)
 const LASTRE := [
-	["orsetto", -0.87, 1, 1, false], ["orsetto_spina", -0.51, 1, 1, false], ["mano", 0.23, 1, 1, false],
-	["torace", 0.62, 4, 4, false], ["pugno", 1.02, 1, 1, true],
+	["orsetto", -0.87, 1, 1, false], ["orsetto_spina", -0.51, 1, 1, false], ["mano", 0.62, 1, 1, false],
+	["torace", 0.23, 4, 4, false], ["pugno", 1.02, 1, 1, true],
 ]
 
 

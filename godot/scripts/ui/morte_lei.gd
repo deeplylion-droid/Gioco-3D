@@ -17,12 +17,13 @@ static func accese() -> bool:
 ## nome -> [durata, inizio del nero, fine del nero, da dove comincia dalla seconda morte allo stesso punto (s)]
 const PRESE := {
 	&"pupilla": [2.8, 2.44, 2.6, 1.5],
-	&"abbraccio": [3.2, 2.75, 3.1, 1.75],
+	&"abbraccio": [4.2, 3.7, 4.05, 2.6],
+	&"fila": [4.0, 3.6, 3.85, 2.4],
 	&"polso": [3.3, 2.95, 3.25, 1.9],
 }
-const CLIP := {&"pupilla": &"prende_viso", &"abbraccio": &"abbraccia", &"polso": &"tocca_segno"}
+const CLIP := {&"pupilla": &"prende_viso", &"abbraccio": &"abbraccia", &"polso": &"tocca_segno", &"fila": &"in_fila"}
 ## Dove sta la tua testa, nello spazio del suo corpo (gesti.json, «occhi»).
-const OCCHI := {&"pupilla": Vector3(0.0, 4.3, 1.62), &"abbraccio": Vector3(0.0, 4.3, 1.62), &"polso": Vector3(-0.05, 2.45, 2.55)}
+const OCCHI := {&"pupilla": Vector3(0.0, 4.3, 1.62), &"fila": Vector3(0.0, 4.3, 1.62), &"abbraccio": Vector3(0.0, 4.3, 1.62), &"polso": Vector3(-0.05, 2.45, 2.55)}
 ## Il pelo dell'acqua nello spazio del suo corpo, nei gesti al bordo.
 const PELO := 0.88
 const STIVALE := Vector3(-0.10, 1.06, 2.30)
@@ -81,9 +82,11 @@ func comincia(l: MedusaAffacciata, camera_da: Transform3D, nome: StringName, pel
 	create_tween().tween_property(_dentro, ^"light_energy", 1.1, 0.4)
 	if l.vivo:
 		l.vivo.segue_umore = false
+		# (un gesto senza palpebra lascia quella di prima: qui comincia sempre a occhio aperto)
+		l.vivo.palpebra_clip = 0.0
 		l.vivo.stato(&"tenera", 0.4)
 		l.vivo.mette(&"luce", 0.7, 0.4)
-	if quale != &"pupilla" and not tocco:
+	if quale in [&"abbraccio", &"polso"] and not tocco:
 		_acqua = ColorRect.new()
 		_acqua.set_anchors_preset(Control.PRESET_FULL_RECT)
 		var m := ShaderMaterial.new()
@@ -117,7 +120,7 @@ func _dove_va_lei(pelo: float) -> Transform3D:
 		a_te = -avanti
 	var b := Basis.looking_at(a_te.normalized(), Vector3.UP, true)
 	var pos := _lei_da.origin
-	pos.y = _da.origin.y - o.y if quale == &"pupilla" else (pelo if not is_nan(pelo) else _da.origin.y - 1.75) - PELO
+	pos.y = _da.origin.y - o.y if quale in [&"pupilla", &"fila"] else (pelo if not is_nan(pelo) else _da.origin.y - 1.75) - PELO
 	return Transform3D(b, pos)
 
 
@@ -131,6 +134,15 @@ func _una_volta(id: StringName) -> bool:
 ## La camera al secondo [param t] della presa.
 func passo(t: float) -> Transform3D:
 	var posa := _da
+	# (chiamare una funzione di uno script su un oggetto liberato chiude il gioco: la sua zona può sparire a metà presa)
+	if not is_instance_valid(lei):
+		return posa
+	# (dalla seconda morte si comincia a metà: anche la sua clip)
+	if _una_volta(&"clip") and t > 0.3:
+		var ap := lei.find_child("AnimationPlayer", true, false) as AnimationPlayer
+		if ap and ap.is_playing():
+			ap.play(ap.current_animation, 0.0)
+			ap.seek(t, true)
 	match quale:
 		&"pupilla":
 			posa = _pupilla(t)
@@ -138,6 +150,8 @@ func passo(t: float) -> Transform3D:
 			return _abbraccio(t)
 		&"polso":
 			posa = _polso(t)
+		&"fila":
+			posa = _fila(t)
 	# (anche mentre arriva: mai a meno di due spanne dal suo occhio)
 	var via := posa.origin - lei.get_eye_position()
 	if via.length() < 0.5 and via.length() > 0.01:
@@ -223,16 +237,38 @@ func _abbraccio(t: float) -> Transform3D:
 		Audio.suona(&"lei_sospiro", _da.origin + b.z * 0.3)
 	if t > 2.0 and _una_volta(&"nota"):
 		Audio.suona(&"lei_nota_cala", _da.origin + b.x * 0.25, 4.0)
-	var su := Vector3.UP * (0.40 * smoothstep(0.5, 1.15, t) - 0.7 * smoothstep(2.6, 3.2, t))
+	var su := Vector3.UP * (0.40 * smoothstep(0.5, 1.15, t) - 0.7 * smoothstep(3.5, 4.2, t))
 	if tocco:
 		# (ti solleva appena, ti rimette giù e si ritira alle tue spalle)
 		su = Vector3.UP * 0.10 * (smoothstep(0.6, 1.2, t) - smoothstep(2.0, 2.5, t))
 	var dondolo := b.x * (sin((t - 0.95) * TAU / 0.9) * 0.10 * smoothstep(0.8, 1.05, t) * (1.0 - smoothstep(2.3, 2.8, t)))
-	lei.global_transform = Transform3D(_lei_a.basis, _lei_a.origin + su + dondolo + (b.z * 1.8 * smoothstep(2.65, 3.2, t) if tocco else Vector3.ZERO))
+	lei.global_transform = Transform3D(_lei_a.basis, _lei_a.origin + su + dondolo + (b.z * 1.8 * smoothstep(3.65, 4.2, t) if tocco else Vector3.ZERO))
 	if _acqua:
-		(_acqua.material as ShaderMaterial).set_shader_parameter(&"livello", 1.25 * smoothstep(2.45, 3.05, t))
-	return _miscela(_angoli(-b.z) + Vector2(-0.16 * smoothstep(1.7, 2.1, t), 0.0), _da.origin, smoothstep(0.0, 0.5, t)) \
+		(_acqua.material as ShaderMaterial).set_shader_parameter(&"livello", 1.25 * smoothstep(3.3, 3.95, t))
+	# (la tempia contro la tua; poi si sporge, e ti volti quel tanto che basta per vederle il viso)
+	var q := _angoli(-b.z) + Vector2(-0.16 * smoothstep(1.7, 2.1, t), 0.0)
+	q = _mescola(q, _verso(_da.origin + su + dondolo, lei.get_eye_position()), 0.75 * smoothstep(2.55, 3.0, t) * (1.0 - smoothstep(3.6, 3.9, t) if tocco else 1.0))
+	return _miscela(q, _da.origin, smoothstep(0.0, 0.5, t)) \
 			.translated(su + dondolo)
+
+
+# --- In fila ---------------------------------------------------------------------------------------------------------------
+
+## Ti hanno tradito i rumori. Due dita sulla testa, tac: ti raddrizza. Si allontana, scorre la fila con lo sguardo, piega la
+## testa: non va bene. Torna, tac, di un niente. Chiude la palpebra, e buio. Sei uno di loro.
+func _fila(t: float) -> Transform3D:
+	_lei_al_posto(t)
+	_via_la_lancia(t, 0.05, 0.4)
+	for c in [[0.80, &"t1", 0.0], [3.30, &"t2", -8.0]]:
+		if t > c[0] and _una_volta(c[1]):
+			Audio.suona(&"gomma_tocca", _da.origin + Vector3.UP * 0.2, c[2], 1.2)
+	if t > 3.55 and _una_volta(&"nota"):
+		Audio.suona(&"lei_nota_cala", lei.get_eye_position(), 0.0)
+	var pos := lei.global_transform * (OCCHI[quale] as Vector3)
+	# (guardi un po' in basso, come chi sta fermo male: il primo colpo ti alza il mento, il secondo di un capello)
+	var q := _verso(pos, lei.get_eye_position())
+	q.y += -0.14 * (1.0 - smoothstep(0.80, 0.92, t)) + 0.03 * smoothstep(0.80, 0.92, t) - 0.03 * smoothstep(3.30, 3.38, t)
+	return _miscela(q, pos, smoothstep(0.0, 0.35, t))
 
 
 # --- Il polso --------------------------------------------------------------------------------------------------------------

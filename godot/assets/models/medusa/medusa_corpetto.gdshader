@@ -30,7 +30,9 @@ void fragment() {
 	vec3 t2 = texture(trama, r * 7.3 + 0.41).rgb;
 	// --- la stoffa: trama a spina, pieghe tirate verso i nastri, sale e alga lungo l'orlo sfilacciato
 	float filo = sin(r.y * 1900.0 + sin(UV.x * 160.0) * 1.2) * 0.5 + 0.5;
-	float nitido = clamp(1.0 - fwidth(r.y * 1900.0) / 3.0, 0.0, 1.0);
+	float px = max(length(dFdx(r)), length(dFdy(r)));                   // m per pixel: quello che non ci sta si spegne, se no luccica a puntini
+	float nitido = 1.0 - smoothstep(0.0003, 0.0009, px);
+	float grosso = 1.0 - smoothstep(0.0012, 0.0050, px);
 	filo = mix(0.5, filo, nitido);
 	float piega = sin(UV.y * 95.0 + 5.0 * sin(UV.x * 2.0) + 7.0 * t1.b) * 0.5 + 0.5;
 	float cucitura = exp(-pow((abs(UV.x) - 0.62 - 0.02 * sin(UV.y * 40.0)) * 0.20 / 0.0022, 2.0));
@@ -39,7 +41,7 @@ void fragment() {
 	col = mix(col, vec3(0.62, 0.55, 0.42), 0.6 * punto * vicino);
 	col *= mix(0.45, 1.0, smoothstep(0.0, 0.07, orlo));
 	float ruvido = mix(0.85, 0.52, bagnato) + 0.15 * (t2.b - 0.5);
-	float h = 0.0022 * piega + 0.00025 * filo - 0.0010 * cucitura + 0.0014 * punto;
+	float h = 0.0022 * piega + 0.00025 * filo * nitido - 0.0010 * cucitura + 0.0014 * punto;
 	// --- i nastri: due coppie, larghi 5 e 4 cm; sopra l'uno, sotto l'altro, con l'ombra di uno sull'altro
 	float sopra = 0.0;
 	float satina = 0.0;
@@ -59,13 +61,13 @@ void fragment() {
 		sopra = max(sopra, dentro);
 	}
 	satina = sopra;
-	NORMAL = rilievo(n, VERTEX, h * mix(0.25, 1.0, vicino));
+	NORMAL = normalize(mix(n, rilievo(n, VERTEX, h * mix(0.25, 1.0, vicino)), grosso));
 	float buio = 1.0 - scurisci;
 	float b = battito(length(r - CUORE));
 	ALBEDO = col * buio * mix(0.60, 1.0, smoothstep(0.0, 0.7, occ));
 	AO = smoothstep(0.0, 0.75, occ);
 	AO_LIGHT_AFFECT = 0.25;
-	ROUGHNESS = clamp(mix(ruvido, 0.34, satina), 0.1, 1.0);
+	ROUGHNESS = clamp(mix(ruvido, 0.38, satina) + 0.25 * (1.0 - grosso), 0.1, 1.0);
 	SPECULAR = mix(0.30, 0.5, satina) * buio;
 	// la luce della campana sale attraverso la stoffa, più sotto che sopra
 	EMISSION = lei_rosa * vec3(1.0, 0.45, 0.7) * luce * (0.30 + 0.8 * b) * exp(-max(r.y - 2.80, 0.0) / 0.10) * 0.30 * mix(1.0, 0.5, satina) * buio;

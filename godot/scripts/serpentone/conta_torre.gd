@@ -172,7 +172,7 @@ func _batti() -> void:
 	var p := RegiaCamera.giocatore()
 	var z := p.global_position.z if p else _bocca.z
 	var y := lerpf(ALTO, BASSO, float(n - 1) / (COLPI - 1))
-	Audio.suona(&"nave_colpo_lontano", Vector3(torre.global_position.x + 40.0, torre.global_position.y + y, z), 3.0, 0.72)
+	Audio.suona(&"conta_scafo", Vector3(torre.global_position.x + 40.0, torre.global_position.y + y, z), 0.0, lerpf(1.1, 0.8, float(n - 1) / (COLPI - 1)))
 	_canta()
 	for d in _luci:
 		if int(d["piano"]) == n:

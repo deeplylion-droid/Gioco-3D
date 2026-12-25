@@ -93,14 +93,20 @@ func _rapide() -> void:
 		_area(&"rapide", AABB(Vector3(-2.0, -5.0, -12.0), Vector3(48.0, 16.0, 44.0)))
 		# (ogni tappa della strada è un passo capito: chi va avanti non è perso)
 		z.tappa.connect(func(nome: StringName): Regista.progresso(StringName("rapide_" + nome)))
-	if not _nuovo(&"rapide_ciabattine") or _prove < 2:
+	if _nuovo(&"rapide_pastello"):
+		_pastello(z)
+	if not _nuovo(&"rapide_ciabattine"):
 		return
+	# (la roccia arriva a pezzi: finché non c'è il terreno sotto la prima, si riprova)
 	var paia: Array[Node3D] = []
 	var spazio := get_world_3d().direct_space_state
+	var prima := casa.to_global(CIABATTE)
+	if spazio.intersect_ray(PhysicsRayQueryParameters3D.create(prima + Vector3.UP * 1.2, prima + Vector3.DOWN * 2.0, Layers.WORLD)).is_empty():
+		return
 	var dir := Vector3.BACK       # verso l'acqua
 	var lato := dir.cross(Vector3.UP)
 	for k in 12:
-		var dove := casa.to_global(CIABATTE + lato * (0.30 * (k / 2) + 0.11 * (k % 2)))
+		var dove := casa.to_global(CIABATTE + lato * (0.30 * (k / 2) + 0.12 * (k % 2)))
 		var u := spazio.intersect_ray(PhysicsRayQueryParameters3D.create(dove + Vector3.UP * 1.2, dove + Vector3.DOWN * 2.0, Layers.WORLD))
 		if u.is_empty() or (u.normal as Vector3).y < 0.9:
 			continue
@@ -113,7 +119,7 @@ func _rapide() -> void:
 		n.global_basis = Basis.looking_at((dir - su * dir.dot(su)).normalized(), su).rotated(su, PI + sin(k * 2.7) * 0.08) * Basis.from_scale(n.scale)
 		n.global_position = Vector3.ZERO
 		b = Vista.ingombro(n)
-		n.global_position = (u.position as Vector3) - Vector3(b.get_center().x, b.position.y, b.get_center().z)
+		n.global_position = (u.position as Vector3) - Vector3(b.get_center().x, b.position.y + 0.002, b.get_center().z)
 		paia.append(n)
 	if paia.size() < 8:
 		for n in paia:
@@ -126,8 +132,30 @@ func _rapide() -> void:
 			n.visible = true)
 
 
+## Un pastello sulla pedana, da dove si guarda il tramonto. Quando ci sei passato non c'era.
+func _pastello(z: RapideGioco) -> void:
+	var dove := casa.to_global(PASTELLO)
+	var u := get_world_3d().direct_space_state.intersect_ray(PhysicsRayQueryParameters3D.create(dove + Vector3.UP, dove + Vector3.DOWN, Layers.WORLD))
+	if u.is_empty() or (u.normal as Vector3).y < 0.97:
+		return
+	var n := (load("res://assets/storia_disegni/pastello.glb") as PackedScene).instantiate() as Node3D
+	n.name = "PastelloPedana"
+	n.visible = false
+	add_child(n)
+	var b := Vista.ingombro(n)
+	n.scale *= 0.13 / maxf(b.size.x, maxf(b.size.y, maxf(b.size.z, 0.001)))
+	n.global_rotation.y = 0.8
+	b = Vista.ingombro(n)
+	n.global_position += (u.position as Vector3) - Vector3(b.get_center().x, b.position.y, b.get_center().z)
+	var p := _punto(&"rapide_pastello", PASTELLO + Vector3.UP * 0.1, 2.0, 9.0, true, 1.0)
+	p.condizione = func(): return z.progresso >= 1 and not Vista.vede_punto(n.global_position)
+	p.partito.connect(func(): n.visible = true)
+
+
+## In coordinate R, sulla pedana di legno.
+const PASTELLO := Vector3(8.6, 0.6, 2.4)
 ## In coordinate R: la riva piana a nord della pozza dei fenicotteri, oltre il bivio. La prima ciabatta; le altre verso -X.
-const CIABATTE := Vector3(39.4, -0.86, 9.15)
+const CIABATTE := Vector3(39.5, -0.86, 8.75)
 
 
 # --- Fiume ------------------------------------------------------------------------------------
@@ -146,7 +174,7 @@ func _fiume() -> void:
 	_girate(&"fiume_teste", teste, 3.5, 16.0)
 	_girate(&"fiume_festa", festa, 3.5, 16.0, 180.0)
 	# (altoparlante e pappagallo: nel fiume di oggi non ci sono, i loro due suoni aspettano un oggetto; spenti in eventi.json)
-	if _nuovo(&"fiume_scatolone") and _prove > 1:
+	if _nuovo(&"fiume_scatolone"):
 		var p := _punto(&"fiume_scatolone", Vector3.ZERO, 0.0, 80.0)
 		p.dietro = 7.0
 		p.suono = &"tonfo_acqua_lontano"
@@ -264,7 +292,7 @@ func _cerotto_in_fronte(orso: Node3D) -> MeshInstance3D:
 	var su := ((m.global_basis.inverse().transposed() * (u.normal as Vector3)).normalized() * 0.6 + davanti * 0.4).normalized()
 	if su.dot(davanti) < 0.2:
 		su = davanti
-	c.global_transform = Transform3D(Basis.looking_at(-su, Vector3.UP).rotated(su, 0.35), dove + su * 0.009)
+	c.global_transform = Transform3D(Basis.looking_at(-su, Vector3.UP).rotated(su, 0.35), dove + su * 0.0035)
 	return c
 
 
