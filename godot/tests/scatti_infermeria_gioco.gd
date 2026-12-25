@@ -35,6 +35,9 @@ const CAMERE := {
 	"adesivo_nord": [Vector3(-1.25, 1.6, -2.72), Vector3(-1.25, 2.45, -3.2)],
 	# il soffitto sopra le lampade d'emergenza, dagli occhi del giocatore (25 ottobre: l'ombra nera del corpo della lampada)
 	"soffitto_sud": [Vector3(1.2, 1.6, 0.9), Vector3(1.6, 2.9, 3.0)],
+	# la tavola della vista piatta sul muro ovest (25 dicembre: usciva di 22 cm nella stanza): di fronte e di taglio
+	"tavola_vista": [Vector3(-2.1, 1.6, -0.3), Vector3(-3.3, 1.75, -0.42)],
+	"tavola_taglio": [Vector3(-3.0, 1.65, 0.75), Vector3(-3.28, 1.78, -0.42)],
 	"soffitto_est": [Vector3(0.9, 1.6, -0.7), Vector3(3.0, 2.85, -1.05)],
 }
 

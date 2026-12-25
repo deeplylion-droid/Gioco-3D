@@ -98,6 +98,8 @@ func _run() -> void:
 				_lampo()
 			await get_tree().process_frame
 		await RenderingServer.frame_post_draw
+		var amb: Environment = cam.environment if cam.environment else cam.get_world_3d().environment
+		print("REGIA %s zona=%s stato=%s esposizione=%.3f ambiente=%.3f contrasto=%.2f" % [v["nome"], RegiaLuce.zona, RegiaLuce.stato, amb.tonemap_exposure, amb.ambient_light_energy, amb.tonemap_agx_contrast])
 		get_viewport().get_texture().get_image().save_jpg(cartella.path_join(v["nome"] + ".jpg"), 0.92)
 		print("salvato %s.jpg (%s) %.0f s" % [v["nome"], ora, (Time.get_ticks_msec() - t0) / 1000.0])
 	print("GRIGLIA: finito, %d scatti" % viste.size())

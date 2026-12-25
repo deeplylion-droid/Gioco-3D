@@ -1,0 +1,28 @@
+{
+"s1_sbuca_est": {
+"zona": "sala",
+"carica": "unita",
+"stato": "morta",
+"yaw": 0,
+"pitch": -10,
+"lei_fossa": true,
+"pos": [
+-10.9,
+1.6,
+-4.4
+]
+},
+"s2_sbuca_ovest": {
+"zona": "sala",
+"carica": "unita",
+"stato": "morta",
+"yaw": 0,
+"pitch": -10,
+"lei_fossa": true,
+"pos": [
+-16.4,
+1.6,
+-5.0
+]
+}
+}
