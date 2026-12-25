@@ -40,6 +40,8 @@ const OrchestraNave := preload("res://addons/audio/orchestra_nave.gd")
 const VoceBimbi := preload("res://addons/audio/voce_bimbi.gd")
 const SiglaVoci := preload("res://addons/audio/sigla_voci.gd")
 const CorsaTubo := preload("res://addons/audio/corsa_tubo.gd")
+const NastroUccelli := preload("res://addons/audio/nastro_uccelli.gd")
+const ContaLei := preload("res://addons/audio/conta_lei.gd")
 
 ## I nomi con cui altre squadre chiamano suoni che ci sono già.
 const SINONIMI := {&"zaino_spallaccio": &"cerata", &"zaino_fibbia": &"fibbia", &"toc_vetro": &"vetro_toc",
@@ -97,6 +99,7 @@ const PER_CARTELLA := {
 const TARATURA := {
 	# «Ti rimette a posto»: a un palmo dall'orecchio, a occhi chiusi. Sul bus dell'interfaccia: la morte abbassa il mondo
 	&"ninna_nanna": [BUS_INTERFACCIA, -14.0, 0.0, 0.0, 0.0],
+	&"ninna_nanna_lontana": [BUS_INTERFACCIA, 0.0, 0.0, 0.0, 0.0],
 	&"ninna_nanna_giusta": [BUS_INTERFACCIA, -14.0, 0.0, 0.0, 0.0],
 	&"cerotto_strappo": [BUS_INTERFACCIA, -13.0, 0.0, 0.0, 0.3],
 	&"caduta_vuoto": [BUS_INTERFACCIA, -14.0, 0.0, 0.0, 0.0],
