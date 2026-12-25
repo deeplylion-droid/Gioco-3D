@@ -1,0 +1,6 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/racconto/treccia_rossa.gd" id="1"]
+
+[node name="TrecciaRossa" type="Node3D"]
+script = ExtResource("1")

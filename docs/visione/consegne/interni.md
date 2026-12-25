@@ -32,9 +32,10 @@ persona. Chi si ferma di più la allunga. Nell'elenco **B** è solo bellezza.
 Il vuoto più lungo fra due eventi del gioco è di 20 s (dalle note delle docce allo specchio), e lì ci sono le targhette da guardare.
 
 ## Lo spavento unico: i sei sulla panca
-Nello specchio ce n'erano sei, e la panca era vuota. Esci dallo stanzino con la pompa in spalla: dalla panca cade la goccia stonata. Ti volti e ci
-sono. Quasi un secondo fermi. I cappucci si girano tutti insieme, più di quanto un collo possa, e dentro è nero. Poi gli asciugamani si afflosciano:
-sotto non c'era nessuno. Nessun urlo, nessuna figura addosso alla camera. Chi non si volta li trova già a terra.
+Nello specchio ce n'erano sei, e la panca era vuota. Esci dallo stanzino con la pompa in spalla: il neon è spento, dalla panca cade la goccia
+stonata. Ti volti e ci sono sei sagome. Il neon prova ad accendersi: un lampo, di schiena; un altro, i cappucci si stanno girando insieme; il
+terzo, ti guardano, e dentro è nero. Poi gli asciugamani cadono vuoti: mucchi stropicciati, qualche lembo che pende dalla panca, e un cappuccio che
+resta mezzo in piedi. Nessun urlo, nessuna figura addosso alla camera. Chi non si volta li trova già a terra.
 `scripts/interni/sei_sulla_panca.gd`; si spegne con `acceso = false`.
 
 ## I semi del racconto (`scripts/interni/semi_racconto.gd`)

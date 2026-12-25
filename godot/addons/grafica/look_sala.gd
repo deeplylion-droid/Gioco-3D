@@ -104,20 +104,35 @@ func _ready() -> void:
 	else:
 		_sala = get_node(percorso_sala) as Node3D
 		# Dopo il _ready della scena della sala (che regola anche lei alcune luci).
-		_prepara.call_deferred()
+		CodaSala.dopo(self, _prepara)
 
 
 func _prepara() -> void:
+	# (un pezzo per fotogramma quando si entra dalla schermata di caricamento, se no tutti adesso: CodaSala)
+	for pezzo: Callable in [_prepara_luci, _prepara_gi, _prepara_effetti, _prepara_regia]:
+		CodaSala.fai(self, pezzo)
+
+
+func _prepara_luci() -> void:
 	_imposta_ambiente()
 	add_child(ZonaLuce.nuova(&"sala", AABB(sala_centro - sala_dimensioni * 0.5, sala_dimensioni)))
 	_regola_luci(_sala)
 	_prepara_ritratto()
+
+
+func _prepara_gi() -> void:
 	if crea_gi:
 		_crea_voxel_gi()
 	if crea_sonde:
 		_crea_sonde()
+
+
+func _prepara_effetti() -> void:
 	if crea_effetti:
 		_crea_effetti()
+
+
+func _prepara_regia() -> void:
 	if crea_controluce and not RegiaLuce.attiva:   # (della statua di prima: su di lei c'è ControluceLei)
 		_crea_controluce()
 	if crea_area_bimbi:
@@ -615,7 +630,7 @@ func cuoci_gi() -> void:
 	var spente := LookInterni.spegni_emissioni(_sala)
 	gi.bake(_sala)
 	DirAccess.make_dir_recursive_absolute(dati_gi.get_base_dir())
-	print("GI sala -> ", dati_gi, " ", ResourceSaver.save(gi.data, dati_gi))
+	print("GI sala -> ", dati_gi, " ", ResourceSaver.save(gi.data, dati_gi, ResourceSaver.FLAG_COMPRESS))
 	LookInterni.ripristina_emissioni(spente)
 
 

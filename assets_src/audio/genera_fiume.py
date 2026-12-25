@@ -9,6 +9,8 @@ Kenney già usati. Deterministico. Uscita: godot/audio/fiume/ (poi catalogo.py e
 - carillon_ninna: la sigla lenta che si scarica e si ferma una nota prima della fine; carillon_festa: svelta, si ferma di colpo.
 - lei_ninna_a, _b, _c: lei canta la fine della sigla, l'ultima nota mezzo tono sopra; ogni volta un tono più bassa.
 - lei_mano_vinile: la sua mano bagnata che si appoggia; asciugamano: la spugna tirata su; tre_colpetti.
+- nocche_sbarre_01..05: le nocche di lei che scorrono sotto le sbarre della griglia, tre o quattro per passo, da sott'acqua.
+- tela_quinta_01..03: una tela dipinta che respira sul suo telaio.
 Uso: /home/user/tools/blender-venv/bin/python assets_src/audio/genera_fiume.py [nomi...]"""
 import sys
 import numpy as np
@@ -228,6 +230,40 @@ def tre_colpetti(rng):
     return fade(out, 0, .3)
 
 
+def nocche_sbarre(rng, i):
+    """tre o quattro sbarre toccate in fila: osso bagnato sul ferro, sentito attraverso l'acqua; l'ultima resta a vibrare"""
+    out = np.zeros(n_of(1.1))
+    quante = 3 + i % 2
+    t = 0.0
+    for j in range(quante):
+        f0 = rng.uniform(300, 345) * (1 + 0.045 * j)
+        ferro = resonator_bank(impulso(.8), f0 * np.array([1, 2.76, 5.4, 8.9]), np.array([.16, .10, .05, .02]) * (1.9 if j == quante - 1 else 1), [1, .55, .28, .1])
+        k = n_of(.05)
+        osso = norm(bp(white(k, rng), 500, 2100)) * env_ad(k, .0006, .011)
+        g = (.62 + .38 * j / quante) * rng.uniform(.85, 1.1)
+        mix_into(out, norm(ferro) * .55 * g, n_of(t))
+        mix_into(out, osso * .5 * g, n_of(t))
+        t += rng.uniform(.062, .084) * (1 + .10 * j)
+    for _ in range(3):      # (le bolle che si staccano dalla mano)
+        b = norm(resonator_bank(impulso(.1), [rng.uniform(500, 1100)], [.04], [1]))
+        mix_into(out, b * rng.uniform(.05, .12), n_of(rng.uniform(.05, .6)))
+    x = lp(out, 2600) * .8 + out * .2
+    x = reverb(x, ir_piccola(), wet=.22)[:n_of(1.3)]
+    x = x.mean(axis=1) if x.ndim > 1 else x      # (mono: viene da un punto preciso)
+    return fade(x, 0, .3)
+
+
+def tela_quinta(rng, i):
+    n = n_of(2.4)
+    x = lp(colored(n, rng, -4), 420) * env_points([(0, 0), (.35, 1), (.8, .35), (1.3, .7), (2.4, 0)], n)
+    out = norm(x) * .8
+    for t in (rng.uniform(.3, .5), rng.uniform(1.1, 1.5)):      # (il legno del telaio)
+        mix_into(out, norm(cigolio_metallo(rng, .5, i, 3.0))[:n_of(.5)] * .10, n_of(t))
+        k = n_of(.12)
+        mix_into(out, norm(lp(white(k, rng), 300)) * env_ad(k, .004, .04) * .35, n_of(t))
+    return fade(out, .05, .5)
+
+
 TUTTI = {
     'rele_clac': (rele_clac, -15, 1), 'vinile_unghie': (vinile_unghie, -17, 1), 'vinile_aria': (vinile_aria, -20, 1),
     'onda_gonfia': (onda_gonfia, -17, 1), 'chiusa_schianto': (chiusa_schianto, -10, 1), 'chiusa_colpi': (chiusa_colpi, -13, 1),
@@ -247,6 +283,12 @@ def main():
     for i in range(4):
         if not solo or 'lucina_tic' in solo:
             salva(CART, 'lucina_tic_%02d' % (i + 1), lucina_tic(np.random.default_rng(600 + i), i), loudness=-22, corto=True)
+    for i in range(5):
+        if not solo or 'nocche_sbarre' in solo:
+            salva(CART, 'nocche_sbarre_%02d' % (i + 1), nocche_sbarre(np.random.default_rng(660 + i), i), loudness=-21, corto=True)
+    for i in range(3):
+        if not solo or 'tela_quinta' in solo:
+            salva(CART, 'tela_quinta_%02d' % (i + 1), tela_quinta(np.random.default_rng(680 + i), i), loudness=-28, corto=True)
     for i in range(3):
         if not solo or 'vinile_stride' in solo:
             salva(CART, 'vinile_stride_%02d' % (i + 1), vinile_stride(np.random.default_rng(620 + i), i), loudness=-20, corto=True)

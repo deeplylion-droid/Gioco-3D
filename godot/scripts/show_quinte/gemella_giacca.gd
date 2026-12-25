@@ -4,11 +4,12 @@ extends Node3D
 ## ci sei: ti copia in tutto. Finché resti fermo a guardarti: allora alza una mano, e tu non l'hai alzata. Si gira, va ai
 ## costumi, ci passa attraverso. Le grucce suonano due volte: nello specchio, e dietro di te.
 ## È anche l'aiuto più grande: ti ha fatto vedere dov'è la porta.
+## Se torni, è già lì: ti segue ancora, ma di spalle. Non si gira più.
 ## Il corpo è quello di mani ([CorpoOmbra]) e sta fuori dal nodo specchiato: uno scheletro con la scala negativa non si può.
 
 signal passata
 
-enum Fase { ASSENTE, ATTENDE, COPIA, MANO, SI_GIRA, VA, ANDATA }
+enum Fase { ASSENTE, ATTENDE, COPIA, MANO, SI_GIRA, VA, ANDATA, DI_SPALLE }
 
 const FERMO := 1.6
 const COPIA_MINIMO := 3.0
@@ -88,6 +89,17 @@ func passo(p: Player, occhi_su: bool, delta: float) -> void:
 				_corpo.visible = false
 				_vai(Fase.ANDATA)
 				passata.emit()
+		Fase.DI_SPALLE:
+			_copia(p, suo, delta)
+			_corpo.rotation.y = 0.0
+
+
+## Il giocatore è uscito dal camerino: la prossima volta il riflesso gli dà le spalle.
+func uscito() -> void:
+	if fase == Fase.ANDATA:
+		_corpo.visible = true
+		_alza = 0.0
+		_vai(Fase.DI_SPALLE)
 
 
 ## Quanto è vicina ai costumi (0-1): lo specchio li scosta, di là e di qua.

@@ -37,6 +37,8 @@ var sala: SalaSottomarino
 var fase: StringName = &"dondola"
 var _fi := 0.0
 var _ang := 0.0
+var _schiuma: ShaderMaterial
+var _schiuma_canale: Node3D
 var _t := 0.0
 var _ancora: Node3D
 var _pannello: MeshInstance3D
@@ -159,6 +161,22 @@ func _fai_tenda() -> void:
 	_tenda.set_meta(&"voluto", "il mare che entra dal vetro rotto")
 	_tenda.visible = false
 	add_child(_tenda)
+	# la schiuma dove cade: sul pelo del canale e sulla banchina di fronte
+	_schiuma = ShaderMaterial.new()
+	_schiuma.shader = load(MareFuori.DIR + "schiuma_mare.gdshader")
+	for q in [[-0.9, 3.4, sala.acqua + 0.05, true], [-3.9, 2.5, sala.piano + 0.03, false]]:
+		var mi := MeshInstance3D.new()
+		mi.name = "Schiuma"
+		var pm2 := PlaneMesh.new()
+		pm2.size = Vector2(q[1], 4.6)
+		mi.mesh = pm2
+		mi.material_override = _schiuma
+		mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		mi.set_meta(&"voluto", "la schiuma del mare che entra")
+		_tenda.add_child(mi)
+		mi.global_transform = sala.global_transform * Transform3D(Basis(sala.destra(_mezzo()), Vector3.UP, -sala.direzione(_mezzo())), sala._al(sala.punto(_mezzo()), sala.destra(_mezzo()), Vector2(q[0], q[2])))
+		if q[3]:
+			_schiuma_canale = mi
 	# gli spruzzi: dove cade e dove entra
 	for q in [[1.0, 90, 1.5, 2.6], [0.06, 30, 0.7, 2.0]]:
 		var g := GPUParticles3D.new()
@@ -379,6 +397,8 @@ func _entra(delta: float) -> void:
 	_cresta = minf(_cresta + CRESTA_V * delta, sala.lunghezza() + 6.0)
 	var k := clampf(_t / SALE_IN, 0.0, 1.0)
 	_marea.position.y = SALE * k
+	_schiuma.set_shader_parameter(&"quanto", smoothstep(0.25, 0.8, _t))
+	_schiuma_canale.position.y = sala.acqua + 0.05 + SALE * k
 	var acc := smoothstep(0.05, 1.0, k)
 	var m := _marea.material_override as ShaderMaterial
 	m.set_shader_parameter(&"cresta", _cresta)

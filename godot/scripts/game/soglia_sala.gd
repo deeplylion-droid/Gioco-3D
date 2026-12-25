@@ -54,7 +54,7 @@ func _ready() -> void:
 	a.body_entered.connect(func(corpo: Node3D) -> void:
 		if corpo is Player and not GameState.is_restoring():
 			comincia())
-	_prepara.call_deferred()
+	CodaSala.dopo(self, _prepara)     # (dopo LuciSala, che decide quali neon vivono)
 
 
 ## La pozza: 4 x 3 m, dove dagli occhi di chi entra la cupola si specchia intera.
@@ -70,7 +70,7 @@ func _metti_pozza() -> void:
 	specchio.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	specchio.gi_mode = GeometryInstance3D.GI_MODE_DISABLED
 	add_child(specchio)
-	specchio.global_position = Vector3(0.0, 0.006, 16.95)
+	specchio.global_position = Vector3(0.0, 0.004, 16.95)
 	var c := get_node_or_null(campana)
 	if c:
 		c.call(&"aggiungi_specchio", m)

@@ -646,9 +646,10 @@ const SCHERMO_X := 0.42
 const PULSANTE_LUNGO_X := 2.42
 ## «Le lastre che non dovrebbero esistere» (tools/blender/radiografie.py), da sinistra: [texture, x dal centro del
 ## negatoscopio, colonne, righe, compare dopo la keycard]. Il posto a -0,15 è quello della radiografia dell'agnello.
+# (la mano da bambino nel guanto grande sta accanto al pugno che compare con la keycard: è lo stesso guanto; racconto.md, 10)
 const LASTRE := [
-	["orsetto", -0.87, 1, 1, false], ["orsetto_spina", -0.51, 1, 1, false], ["mano", 0.23, 1, 1, false],
-	["torace", 0.62, 4, 4, false], ["pugno", 1.02, 1, 1, true],
+	["orsetto", -0.87, 1, 1, false], ["orsetto_spina", -0.51, 1, 1, false], ["mano", 0.62, 1, 1, false],
+	["torace", 0.23, 4, 4, false], ["pugno", 1.02, 1, 1, true],
 ]
 
 
@@ -679,6 +680,9 @@ func _schermo_lungo(c: Vector3) -> void:
 	_box(Vector3(0.022, cy - 1.712, 0.022), Vector3(x1, (cy + 1.712) * 0.5, -L + 0.0131), acciaio)
 
 
+var _tinte_vive: Array[Material] = []
+
+
 ## «La riga di marea»: un velo solo per quota nel mondo, sopra i materiali di muri, pavimento e mobili. Restano fuori le
 ## cose accese, quelle ritagliate (adesivi, cartellone) e i peluche, che sono arrivati dopo.
 func _riga_di_marea() -> void:
@@ -700,6 +704,12 @@ func _riga_di_marea() -> void:
 				buono = false
 		if buono:
 			mi.material_overlay = m
+			# Liberando un nodo col velo il motore lo toglie e ripassa i suoi materiali, quando la tinta sua sola è già morta
+			# («Parameter "material" is null», sei volte per le seggioline): le tinte le tiene la stanza, che muore dopo.
+			for k in mi.get_surface_override_material_count():
+				var tinta := mi.get_surface_override_material(k)
+				if tinta:
+					_tinte_vive.append(tinta)
 
 
 ## Il pulsante della botola preso dal GLB della sala (cassetta, fungo e vetro del lampeggiante), girato
@@ -1198,8 +1208,11 @@ func _checkpoint() -> void:
 	interruttore.powered_changed.connect(func(on: bool): if on: _porta_senza_colpo.call_deferred())
 	if interruttore.powered:
 		_apri_porta_nord(false, _gradi_adesso())
-	keycard.interacted.connect(_su_keycard)
-	radiografia.interacted.connect(func(_by): _raggiunto(1))
+	# (ripartendo con la keycard o la radiografia già prese quei nodi si sono già tolti, prima di arrivare qui)
+	if is_instance_valid(keycard):
+		keycard.interacted.connect(_su_keycard)
+	if is_instance_valid(radiografia):
+		radiografia.interacted.connect(func(_by): _raggiunto(1))
 	negatoscopio.radiografia_appoggiata.connect(func(): _raggiunto(2))
 
 

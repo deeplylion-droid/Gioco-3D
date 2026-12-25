@@ -14,6 +14,9 @@ const DEP := {
 	"canyon_c": [Vector3(-28.8, F, 26.4), Vector3(-29.0, F + 1.3, 30.0)],
 	"sala": [Vector3(-30.6, F, 29.3), Vector3(-36.0, F + 1.6, 25.4)],
 	"muro": [Vector3(-35.9, F, 29.0), Vector3(-36.6, F + 1.3, 25.8)],
+	"lui": [Vector3(-34.75, F, 26.6), Vector3(-36.6, F + 1.6, 26.3)],
+	"fronte": [Vector3(-35.1, F, 26.6), Vector3(-36.6, F + 1.62, 26.3)],
+	"fronte_basso": [Vector3(-34.6, F, 28.8), Vector3(-36.6, F + 1.1, 28.6)],
 	"entrata": [Vector3(-29.6, F, 29.1), Vector3(-36.6, F + 1.7, 27.4)],
 	"pinza": [Vector3(-32.4, F, 28.3), Vector3(-32.95, F + 1.2, 29.8)],
 	"argano": [Vector3(-32.6, F, 22.0), Vector3(-33.5, F + 1.2, 20.6)],
@@ -74,6 +77,15 @@ func _run() -> void:
 			await _frames(6)
 			d.tessera._ruba(p)
 			await _frames(30)
+		elif v == "lui":
+			# (lui com'è dopo che ti sei voltato: gli occhi spenti fra gli altri accesi)
+			var w := d.stanza.premi.parete
+			w._spegni()
+			w._da_quanto = -1000.0
+			var io := w.bambino.global_position
+			p.teleport(Vector3(-34.75, F, clampf(io.z + 0.35, 23.6, 29.4)), 0.0, 0.0)
+			p.look_at_point(io + Vector3.UP * 0.55)
+			await _frames(5)
 		else:
 			await _frames(int(opz["attesa"]))
 		await RenderingServer.frame_post_draw

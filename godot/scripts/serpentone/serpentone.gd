@@ -95,7 +95,7 @@ var _voce_t := 0.0
 
 
 static func risorse() -> Array:
-	return [NastriPetto.MESH, DIR + "serpentone_tubi.res", DIR + "rumore.jpg", "res://shaders/serpentone/vetroresina.gdshader",
+	return [DIR + "serpentone_tubi.res", DIR + "rumore.jpg", "res://shaders/serpentone/vetroresina.gdshader",
 			"res://shaders/serpentone/tenda.gdshader", "res://shaders/serpentone/corsa_schermo.gdshader"]
 
 
@@ -103,7 +103,7 @@ static func risorse() -> Array:
 ## non si compila niente.
 static func materiali_campione() -> Array[Material]:
 	var out: Array[Material] = []
-	for n in ["vetroresina", "tenda", "giunto", "scarico", "acrilico", "mare_notte", "muro_pioggia", "fiancata", "alone_fondo", "vetro_lanterna", "pioggia_vuoto", "niente", "schermo_foto"]:
+	for n in ["vetroresina", "tenda", "giunto", "scarico", "acrilico", "mare_notte", "muro_pioggia", "fiancata", "alone_fondo", "vetro_lanterna", "pioggia_vuoto", "schermo_foto"]:
 		var m := ShaderMaterial.new()
 		m.shader = load("res://shaders/serpentone/%s.gdshader" % n)
 		m.set_shader_parameter(&"rumore", load(DIR + "rumore.jpg"))
@@ -519,7 +519,6 @@ func _lei_crea() -> void:
 	sk.move_child(strozza, 0)
 	if lei._occhio:
 		lei._occhio.active = false
-	NastriPetto.su(lei)
 	for m: MeshInstance3D in lei.find_children("*", "MeshInstance3D", true, false):
 		m.extra_cull_margin = 6.0
 		# (l'iride più accesa solo per questa lei: stesso shader, niente pipeline nuove)
@@ -713,6 +712,8 @@ func _su_tratto(d: Dictionary) -> void:
 			_davanti_via = 0.0
 		"cuscino":
 			_cuscino()
+		"braccia":
+			Audio.corsa.modo(&"vuoto")
 		"risucchio":
 			Audio.suona(&"risucchio", null, 0.0)
 		"affondo":
@@ -785,6 +786,9 @@ func _affondo(delta: float) -> void:
 	_respinta = move_toward(_respinta, 0.0, delta / 0.9)
 	if affondo_t < 0.0:
 		return
+	# (l'ultimo mezzo secondo dell'avviso è silenzio vero)
+	if affondo_t < AVVISO - 0.5 and affondo_t + delta >= AVVISO - 0.5:
+		Audio.silenzio(0.5)
 	affondo_t += delta
 	if affondo_t > AVVISO + _finestra:
 		affondo_t = -1.0
@@ -822,10 +826,10 @@ func _fotografa() -> void:
 
 
 ## Fuori dal moncone: cadi di schiena, e lei dietro.
-func _cadi() -> void:
+func _cadi(d: Dictionary) -> void:
 	if not spalle or lei == null or ombrello == null:
 		return
-	var l: PackedVector3Array = ora["dopo"]
+	var l: PackedVector3Array = d["dopo"]
 	var v: Dictionary = sala.get("dati")["vasche"][2]
 	var r: Array = v["rett"]
 	ombrello.avvia(l[-1], (l[-1] - l[-2]).normalized(), sala.global_position.y + float(v["acqua"]),
@@ -835,7 +839,8 @@ func _cadi() -> void:
 func _su_finito() -> void:
 	uscito.emit(String(ora["tubo"]))
 	if ora["dati"].has("moncone"):
-		_cadi.call_deferred()
+		# (il tubo gli si passa adesso: nel gioco _physics_process smonta tutto prima che la chiamata arrivi, e lei non scendeva)
+		_cadi.call_deferred(ora)
 	_smonta.call_deferred()
 
 

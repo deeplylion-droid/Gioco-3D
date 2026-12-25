@@ -19,6 +19,9 @@ var _muto_t := 0.0
 var _note_vive := false
 var _seconda_volta := false
 var _in_galleria := false
+## Vero: nuota accanto a te dietro i vetri della galleria (com'era). Falso: dopo lo show ci sono minuti di quiete, senza di lei
+## (coordinatore, 25 dicembre).
+const LEI_IN_GALLERIA := false
 ## Da quanto il giocatore è fermo sulla stessa tappa senza che cambi niente (per gli aiuti).
 var bloccato := 0.0
 var _progresso := ""
@@ -262,19 +265,20 @@ func _spettacolo() -> void:
 	if not await _dopo(0.8, id): return
 	if not await _va("applauso", 6.0, id): return
 	_su("aspetta_applauso", gente, 1.0, SULLE_PUNTE)
-	if not await _dopo(3.2, id): return
+	if not await _dopo(2.4, id): return
 	SuoniVasca.suona("applauso_due", z.to_global(Vector3(8.0, 1.0, 19.0)))
 	if not await _dopo(1.6, id): return
 	SuoniVasca.suona("applauso_cinque", z.to_global(Vector3(3.0, 1.0, 20.0)))
-	if not await _dopo(3.2, id): return
+	if not await _dopo(2.2, id): return
 	_su("ascolta", Vector3(-13, 0, 10), 1.0)
-	if not await _dopo(1.6, id): return
+	if not await _dopo(0.9, id): return
 	_vasca_vuota = false
 	_chiudi_scena(id)
 
 
 ## Solo nelle scene: una cassa suona da sola (vuoto: silenzio), senza che la rete la conti.
 func _suona(quale: String) -> void:
+	zona.veri.musica(quale != "")
 	for k in zona.casse:
 		zona.casse[k].suona(k == quale)
 		zona.casse[k].resta = 1.0 if k == quale else 0.0
@@ -586,7 +590,12 @@ func _su_ultima(intero: bool) -> void:
 	z.lei.clip("mento", 0.9)
 	z.luci.riflesso_a = 0.55
 	z.luci.corrente_a(0.12, 1.2)
-	if not await _dopo(4.0, id): return
+	if not await _dopo(0.9, id): return
+	# (qui l'occhio è tutto su di te: più avanti nel gesto la testa scende e i capelli lo coprono)
+	z.lei.ap.speed_scale = 0.10
+	var regge := await _dopo(3.1, id)
+	z.lei.ap.speed_scale = 1.0
+	if not regge: return
 	z.luci.corrente_a(0.35, 0.8)
 	z.chiudi_gioco()
 	# la riverenza più profonda, al pubblico
@@ -604,8 +613,15 @@ func _su_ultima(intero: bool) -> void:
 	z.lei.guarda = z.rete.giocatore - z.lei.dove
 	z.lei.sguardo = 1.0
 	z.lei.clip("applaude", 0.5)
-	_in_galleria = true
 	z.luci.mare = 1.0
+	if LEI_IN_GALLERIA:
+		_in_galleria = true
+		return
+	# sotto non c'è: appena scendi, si immerge e non si sente più. Da qui comincia la quiete
+	while z.rete.giocatore.y > -1.0:
+		await get_tree().physics_frame
+		if not is_inside_tree() or id != _id: return
+	z.lei.modo = LeiShow.Modo.VIA
 
 
 ## Un lampo dalla platea vuota: la foto dal palco (racconto), con lei che s'inchina e te di spalle. Una volta sola in tutta

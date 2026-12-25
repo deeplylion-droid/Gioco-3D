@@ -83,7 +83,7 @@ var _sale_flash: Array = []
 func _ready() -> void:
 	_tecnici = (get_parent() if percorso_tecnici.is_empty() else get_node(percorso_tecnici)) as Node3D
 	# tecnici.gd prepara materiali e luci segnaposto nel suo _ready: si lavora dopo.
-	_prepara.call_deferred()
+	CodaSala.dopo(self, _prepara)
 
 
 func _prepara() -> void:
@@ -438,7 +438,8 @@ func _rifai_neon(n: Node3D) -> void:
 			luce = c
 	if modello:
 		for c in n.get_children():
-			if c != modello and c != luce:
+			# (il ronzio, se Audio l'ha già attaccato, resta)
+			if c != modello and c != luce and not c is AudioLoop:
 				n.remove_child(c)
 				c.queue_free()
 	var luci: Array[Light3D] = []
@@ -690,7 +691,7 @@ func cuoci_gi() -> void:
 		var v := gi as VoxelGI
 		v.bake(v.get_meta(&"stanza"))
 		var percorso := cartella_gi.path_join(String(v.name).trim_prefix("GI_") + ".res")
-		print("GI ", v.name, " -> ", percorso, " ", ResourceSaver.save(v.data, percorso))
+		print("GI ", v.name, " -> ", percorso, " ", ResourceSaver.save(v.data, percorso, ResourceSaver.FLAG_COMPRESS))
 	LookInterni.ripristina_emissioni(spente)
 
 

@@ -21,7 +21,7 @@ const TURCHESE: PackedVector3Array = [Vector3(-20.05, 8.92, 10.8), Vector3(-18.2
 const R_ROSSO := 0.86
 const R_TURCHESE := 0.62
 ## x, z, giro (gradi). Fuori dalla strada della spiaggia (z -12,75) e da quella del portone.
-const PALME := [[-8.0, -17.2, 20.0], [9.8, -16.6, 140.0], [13.6, 10.0, 250.0], [-7.5, 16.5, 75.0]]
+const PALME := [[-7.0, -17.2, 20.0], [9.8, -16.6, 140.0], [13.6, 10.0, 250.0], [-7.3, 16.85, 75.0]]
 const PALMA_SCALA := 1.2
 ## La quinta, caduta: dal bordo est, con la chioma dentro la piscina.
 const CADUTA := Vector3(10.35, 0.42, -10.6)
@@ -127,7 +127,8 @@ func _palma(nome: String, mesh: Mesh, m: Material, dove: Transform3D, dritta: bo
 	var corpo := StaticBody3D.new()
 	corpo.collision_layer = Layers.WORLD
 	corpo.collision_mask = 0
-	for c in [[0.56, 0.6, 0.3], [0.13, 3.2, 1.9]]:   # vaso e tronco
+	# vaso e tronco; caduta, anche la chioma: sta all'altezza di chi cammina e senza corpo ci si passava in mezzo alle foglie
+	for c in [[0.56, 0.6, 0.3], [0.13, 3.2, 1.9]] + ([] if dritta else [[1.0, 1.5, 3.5]]):
 		var f := CollisionShape3D.new()
 		var s := CylinderShape3D.new()
 		s.radius = c[0]

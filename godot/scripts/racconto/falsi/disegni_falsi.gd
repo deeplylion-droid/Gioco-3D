@@ -14,6 +14,8 @@ signal cambiato(quale: int)
 
 ## Quanti litri devono cadere in un incrocio perché lei arrivi.
 const LITRI_CHE_CHIAMANO := 2.5
+## Quanto sono grandi rispetto a un A3 (carta da pacchi, 48 cm): devono leggersi camminando. I pannelli del labirinto sono larghi 63 cm.
+const GRANDE := 1.62
 
 ## costo_verita = 0: bagnare non la chiama.
 @export var costo_verita := 1.0
@@ -28,11 +30,11 @@ var incroci := {}
 func incrocio(n: int, vero: Transform3D, falso: Transform3D, boccaporto: Node3D = null) -> void:
 	var d := {"boccaporto": boccaporto, "litri": 0.0, "giri": 0}
 	if n == 3:
-		d.falso = _foglio(&"j3_falso", falso, true, &"j3_vero", 1.0, -2.0)
+		d.falso = _foglio(&"j3_falso", falso, true, &"j3_vero", GRANDE, -2.0)
 		d.vero = d.falso
 	else:
-		d.vero = _foglio(StringName("j%d_vero" % n), vero, false, &"", 1.0, 3.0)
-		d.falso = _foglio(StringName("j%d_falso" % n), falso, n != 4, &"", 1.35 if n == 1 else 1.0, -1.5)
+		d.vero = _foglio(StringName("j%d_vero" % n), vero, false, &"", 1.42 if n == 1 else GRANDE, 3.0)
+		d.falso = _foglio(StringName("j%d_falso" % n), falso, n != 4, &"", GRANDE, -1.5)
 	incroci[n] = d
 	for f: FoglioBagnabile in ([d.falso] if n == 3 else [d.vero, d.falso]):
 		f.gocciola.connect(func(litri: float, _p: Vector3): _gocciola(n, litri))

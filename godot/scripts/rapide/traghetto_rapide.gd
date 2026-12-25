@@ -77,7 +77,7 @@ func _physics_process(delta: float) -> void:
 			_scena(1.0)
 			if _t >= 5.0:
 				_vai(Fase.OFFRE)
-				Audio.suona(&"gonfiabile_colpito", gommone, -3.0, 0.6)
+				Audio.suona(&"gommone_roccia", gommone)
 		Fase.OFFRE:
 			_scena(1.0)
 			if a_bordo and _t > 0.4 and GameState.player.is_on_floor():
@@ -95,7 +95,7 @@ func _physics_process(delta: float) -> void:
 			if _t >= 8.5:
 				_vai(Fase.FINITO)
 				zona.chiudi_scena()
-				Audio.suona(&"gonfiabile_colpito", gommone, -3.0, 0.6)
+				Audio.suona(&"gommone_roccia", gommone, -4.0)
 				gommone.mano_sotto = 0.0
 				gommone.dito = Vector3.ZERO
 				arrivato.emit()

@@ -133,7 +133,9 @@ func _scarico(k: int) -> void:
 	mi.mesh = st.commit()
 	mi.material_override = mat
 	add_child(mi)
-	_staffe(l, metri)
+	var punti: Array = d.get("staffe", [])
+	for h: Array in punti[k] if k < punti.size() else []:
+		_staffa(l, int(h[0]), Vector3(h[1], h[2], h[3]))
 
 
 func _giro(st: SurfaceTool, c: Vector3, su: Vector3, lat: Vector3, m: float, vetro: bool) -> int:
@@ -157,10 +159,19 @@ func _vetro_a(m: float, lungo: float, l: PackedVector3Array, i: int) -> bool:
 	return (l[i] - a).normalized().dot((c - l[i]).normalized()) > 0.9995
 
 
-## Le staffe: ogni due metri e mezzo circa un braccio di ferro fino alla cosa solida più vicina.
-func _staffe(l: PackedVector3Array, metri: PackedFloat32Array) -> void:
-	if not is_inside_tree():
-		return
+## Una staffa al punto [param i] dello scarico, fino a [param q] sulla struttura (spazio della torre).
+func _staffa(l: PackedVector3Array, i: int, q: Vector3) -> void:
+	var t := (l[mini(i + 1, l.size() - 1)] - l[maxi(i - 1, 0)]).normalized()
+	var d := (q - l[i]).normalized()
+	_aste.append(_asta(l[i] + d * _r * 0.9, q + d * 0.012))
+	_anelli.append(Transform3D(Basis(Quaternion(Vector3.UP, t)), l[i]))
+
+
+## Dove vanno le staffe dello scarico [param l]: [punto, x, y, z] della struttura più vicina, una ogni 2,5 m. La chiama solo
+## tests/torre/cuoci_staffe.gd, a torre finita: mentre la torre si costruisce a pezzi (dal portone) le collisioni non ci sono ancora
+## tutte e i raggi trovavano altri muri, o nessuno. Nel gioco si leggono da torre_scarichi.json.
+func trova_staffe(l: PackedVector3Array, metri: PackedFloat32Array) -> Array:
+	var out: Array = []
 	var sp := get_world_3d().direct_space_state
 	var m := 1.3
 	for i in l.size():
@@ -181,12 +192,11 @@ func _staffe(l: PackedVector3Array, metri: PackedFloat32Array) -> void:
 				fine = h.position
 		if fine != Vector3.INF:
 			var q := torre.global_transform.affine_inverse() * fine
-			var d := (q - l[i]).normalized()
-			_aste.append(_asta(l[i] + d * _r * 0.9, q + d * 0.012))
-			_anelli.append(Transform3D(Basis(Quaternion(Vector3.UP, t)), l[i]))
+			out.append([i, snappedf(q.x, 0.0001), snappedf(q.y, 0.0001), snappedf(q.z, 0.0001)])
 			m = metri[i] + 2.5
 		else:
 			m = metri[i] + 0.35
+	return out
 
 
 static func _asta(a: Vector3, c: Vector3) -> Transform3D:
@@ -356,7 +366,7 @@ func _muovi(delta: float, voluta: int, caduto: int) -> void:
 		_colpo = 0.0
 		_battito = 1.0
 		if stato != Stato.POZZO:
-			Audio.suona(&"cuore_battito", punto(vasca, s), 2.0, 0.62)
+			Audio.suona(&"lei_sale_scarico", punto(vasca, s))
 	_battito *= exp(-4.5 * delta)
 	_mostra(delta)
 

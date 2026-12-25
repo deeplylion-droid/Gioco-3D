@@ -223,6 +223,10 @@ func passo(delta: float, p: Player) -> void:
 		in_braccio.visible = su
 		if su:
 			in_braccio.global_transform = AcquaDiLei._lei.global_transform * Transform3D(Basis.IDENTITY, Vector3(0.0, 0.72, 1.62))
+	# (lei è di tutte le acque: se un'altra zona se la porta via mentre è fuori col faro, il giro ricomincia da sotto)
+	if stato == Stato.FUORI and not (is_instance_valid(AcquaDiLei._lei) and is_instance_valid(faro)):
+		stato = Stato.SOTTO
+		_t = 0.0
 	_t += delta
 	_totale += delta
 	match stato:
@@ -459,7 +463,7 @@ func _su_trovato() -> void:
 		acqua.tornata_sotto.connect(func() -> void:
 			_prima = false
 			var q := uscite[0]
-			for u in uscite:
+			for u in (uscite if is_instance_valid(p) else ([] as Array[Node3D])):
 				if AcquaDiLei._in_pianta(u.global_position, p.global_position) < AcquaDiLei._in_pianta(q.global_position, p.global_position):
 					q = u
 			_uscita = q
@@ -484,7 +488,7 @@ func _manata() -> void:
 		if a.has_method(&"splash"):
 			a.call(&"splash", bordo, 1.0)
 			break
-	var g := _riparo_di(p)
+	var g := _riparo_di(p) if is_instance_valid(p) else null
 	if g:
 		_spingi(g, d, p)
 
@@ -577,7 +581,7 @@ func _butta_giu_la_fila() -> void:
 		var mis: Vector3 = g.get_meta(&"misure")
 		var p := GameState.player
 		# (mai addosso a te)
-		if p and (g.global_position + via * mis.y).distance_to(p.global_position) < mis.y + 0.4:
+		if is_instance_valid(p) and (g.global_position + via * mis.y).distance_to(p.global_position) < mis.y + 0.4:
 			continue
 		var base := g.global_basis
 		var tw := g.create_tween()

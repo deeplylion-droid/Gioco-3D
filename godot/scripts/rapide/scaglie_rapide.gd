@@ -102,5 +102,5 @@ func _passo(_s: StringName, _b: bool, forza: float) -> void:
 		if absf(q.x - p.x) < 0.3 and absf(q.z - p.z) < 0.3 and absf(q.y - p.y) < 0.5:
 			if q != _ultimo:
 				_ultimo = q
-				Audio.suona(&"film_scricchiola", z.global_position + q, -10.0 + 4.0 * forza, randf_range(0.8, 1.25))
+				Audio.suona(&"scaglia_tela", z.global_position + q, -4.0 + 4.0 * forza, randf_range(0.85, 1.15))
 			return
