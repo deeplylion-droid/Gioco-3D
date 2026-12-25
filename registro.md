@@ -1211,3 +1211,12 @@ Alla ripartenza, nell'ordine:
 - Correzione: `Game.carica_in_thread` mette in fila (al più thread del pool meno due), `Game.stato_thread` per lo stato. Dal progetto a cache vuota: 2 giri su 2 passano il punto. Regola in docs/tecnico/thread/LEGGIMI.md (quinta).
 - **Candidata C (2b73985a, lavoro/candidata-081c)**: CI 51807209806, Vulkan 51807209792 (export cotto come la Release). È quella che esce se verde; la B (946fe322, CI 51802560836) resta riserva. Verdetto atteso ~16:40, Release ~17:20 UTC.
 - Unione: `unisci_main.py 2b73985a7859d619aceb805d064e029e4fa61e0d scratchpad/msg_main_081.txt`.
+
+## 25 dicembre 2026, 16:04 UTC
+- **Candidata B (946fe322)**: tutti i gruppi verdi tranne il gruppo 1, che ha finito la memoria («Pipeline del riscaldamento» prende più di 30 GB: 13,5 di recinto + 16 di swap non bastano; codice -15 da systemd). Era questo a perdere i runner.
+- **Candidata C (2b73985a)**: build fermata da me, la sua Vulkan 51807209792 continua (debug torre verde).
+- **Candidata D (24df1d39, lavoro/candidata-081d, CI 51807953577)** = C + 32 GB di swap e recinto da 14,5 GB, ambiente ripassato a mano (il sudo dei runner non ha più -E). Stesso gioco della C (albero `godot/` identico). È quella che esce: `unisci_main.py 24df1d398a438dd817c717be2735e1656da25500 scratchpad/msg_main_081.txt` quando il suo «verdetto» e la Vulkan della C sono verdi. Attesi ~16:50 e ~17:00 UTC.
+- **Collaudo della C**: dal progetto a cartella vuota «Continua» e partita nuova passano il caricamento (prima si fermavano sempre). Esito ESCE con build e Vulkan verdi. Riflessi, acqua e luci dopo «Continua» mai visti a occhio: la memoria di llvmpipe non basta.
+- Pacchetto con shader cotti senza la fila: sala_pompe, torre e inizio passano il caricamento (3 su 3).
+- Strada intera con la fila: 248 ok e una morte (medusa, a secco d'acqua poco prima della stazione); tratto 5 rifatto da solo 44/44. Lo sto ripetendo.
+- Foglio per l'utente: scratchpad/foglio_081_finale.jpg.
