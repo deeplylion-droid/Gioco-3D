@@ -1,0 +1,100 @@
+class_name ZoneCapitolo
+extends Node3D
+## La nave nelle zone che si costruiscono mentre si gioca: tempesta, aria, pioggia e muri che piangono di ognuna, e quello che
+## pende dove la squadra della zona non l'ha già appeso. Sta nella sala (innesti/sala/20_atmosfera.tscn): coordinate del mondo.
+## Una zona che ha già la sua ZonaNave dentro (camerini, teatro) è più piccola, e vince lei.
+## Indietro: godot -- --senza-innesti=20_atmosfera
+
+## [nome, volume nel mondo, tempesta, aria, pioggia, muri che piangono, fredda]
+const ZONE := [
+	[&"rapide", AABB(Vector3(9.4, -12.5, 41.0), Vector3(46.0, 17.0, 46.0)), 0.45, 0.6, 0.0, 0.35, false],
+	[&"vasca_show", AABB(Vector3(-64.4, -7.0, -27.0), Vector3(28.8, 19.0, 48.6)), 0.4, 0.6, 0.0, 0.0, false],
+	[&"torre", AABB(Vector3(20.0, -21.0, -26.5), Vector3(20.5, 36.0, 23.0)), 0.8, 0.5, 0.6, 0.5, true],
+	[&"condotte", AABB(Vector3(36.0, -33.5, -43.0), Vector3(48.0, 22.0, 52.0)), 0.85, 0.5, 0.0, 0.8, true],
+]
+## La stazione, nello spazio del tunnel (il tunnel intero si misura quando c'è).
+const STAZIONE := AABB(Vector3(-8.4, -30.5, 53.5), Vector3(8.6, 6.5, 14.0))
+const GIRO := 1.0
+
+var _t := 0.0
+var _fatti := {}
+
+
+func _ready() -> void:
+	for z: Array in ZONE:
+		var b: AABB = z[1]
+		var n := ZonaNave.crea(z[0], b.get_center(), b.size, z[2], z[3], z[4], z[5])
+		n.fredda = z[6]
+		add_child(n)
+
+
+## Una volta al secondo guarda se è nata una zona, e la veste una volta sola.
+func _process(delta: float) -> void:
+	_t -= delta
+	if _t > 0.0:
+		return
+	_t = GIRO
+	var sala := get_parent()
+	if sala == null:
+		return
+	var rapide := sala.get_node_or_null(^"Rapide")
+	if rapide and AttesaZone.e_pronta(&"rapide"):
+		_una_volta(&"rapide", rapide.get(&"rapide") as Node3D, _vesti_rapide)
+	if AttesaZone.e_pronta(&"tunnel"):
+		_una_volta(&"tunnel", sala.get(&"sala_sottomarino") as Node3D, _vesti_tunnel)
+
+
+## [param cosa] sulla zona [param n], una volta per ogni volta che nasce.
+func _una_volta(nome: StringName, n: Node3D, cosa: Callable) -> void:
+	if n == null or not is_instance_valid(n) or not n.is_inside_tree() or _fatti.get(nome, 0) == n.get_instance_id():
+		return
+	_fatti[nome] = n.get_instance_id()
+	cosa.call(n)
+
+
+## Le lucine in fila oscillano attorno alla linea dei loro due attacchi; le liane pendono dal loro.
+func _vesti_rapide(n: Node3D) -> void:
+	var guscio := n.get_node_or_null(^"Guscio")
+	if guscio == null:
+		return
+	for c in guscio.get_children():
+		if c is MeshInstance3D and String(c.name).begins_with("Lucine_corda"):
+			_corda(c)
+		elif c is Node3D and String(c.name).begins_with("liane"):
+			Nave.appendi(c, (c as Node3D).global_position, 2.5, 7.0)
+
+
+## Una corda tesa fra due punti: gira attorno alla loro linea.
+func _corda(m: MeshInstance3D) -> void:
+	var v: PackedVector3Array = m.mesh.surface_get_arrays(0)[Mesh.ARRAY_VERTEX]
+	var b := m.get_aabb().size
+	var lungo := 0 if b.x > b.z else 2
+	var a := v[0]
+	var z := v[0]
+	for p in v:
+		if p[lungo] < a[lungo]:
+			a = p
+		if p[lungo] > z[lungo]:
+			z = p
+	a = m.global_transform * a
+	z = m.global_transform * z
+	var ap := Nave.appendi(m, a, maxf(b.y, 0.5), 9.0)
+	ap.asse = (z - a).normalized()
+
+
+func _vesti_tunnel(n: Node3D) -> void:
+	var tutto := AABB()
+	for m: MeshInstance3D in n.find_children("*", "MeshInstance3D", true, false):
+		if m.mesh:
+			var b := n.global_transform.affine_inverse() * m.global_transform * m.get_aabb()
+			if b.size.length() < 400.0:   # (il mare e il buio lontano non contano)
+				tutto = b if tutto.size == Vector3.ZERO else tutto.merge(b)
+	if tutto.size == Vector3.ZERO:
+		return
+	n.add_child(ZonaNave.crea(&"tunnel", tutto.get_center(), tutto.size, 0.6, 0.4, 0.0, 0.2))
+	if n.get_node_or_null(^"Stazione"):
+		n.add_child(ZonaNave.crea(&"stazione", STAZIONE.get_center(), STAZIONE.size, 0.6, 0.4, 0.0, 0.3))
+		var luce := n.find_child("LanternaStazione", true, false)
+		luce = luce.find_child("Luce", true, false) if luce else null
+		if luce is Light3D:
+			Fascio.metti(luce, 1.9, 0.8, 0.08)

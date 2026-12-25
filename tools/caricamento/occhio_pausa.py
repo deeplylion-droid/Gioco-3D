@@ -1,4 +1,4 @@
-"""Mette insieme i quattro riquadri di scenes/ui/pausa/registra_occhio.gd (su, mezzo, giù, chiuso) in un atlante 2x2 da
+"""Mette insieme i quattro riquadri di tests/registra_occhio.gd (su, mezzo, giù, chiuso) in un atlante 2x2 da
 1024: godot/assets/ui/pausa/occhio.webp.  Uso: python tools/caricamento/occhio_pausa.py <cartella dei riquadri>"""
 import os
 import sys

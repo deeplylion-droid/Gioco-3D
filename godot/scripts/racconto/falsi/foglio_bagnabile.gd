@@ -14,6 +14,7 @@ const SHADER := preload("res://scripts/racconto/falsi/foglio_bagnato.gdshader")
 const A3 := Vector2(0.297, 0.42)
 ## Mezzo secondo di getto pieno.
 const LITRI := 1.6
+const PROVA := 2.4
 
 ## j1_vero, j1_falso... (assets_src/scarabocchi/racconto.py, FOGLI).
 @export var disegno := &"j1_vero"
@@ -21,6 +22,8 @@ const LITRI := 1.6
 @export var falso := false
 ## Il foglio che c'è sotto (j3): questo si scolla. Vuoto: niente.
 @export var sotto := &""
+## Un foglio fra i due (j3): lo stesso falso venuto male, coi colori fuori dai bordi. Si vede per [constant PROVA] secondi, poi cade da solo.
+@export var in_mezzo := &""
 ## Quanto è grande rispetto a un A3 (quello di J1 è più grande, in luce).
 @export var grande := 1.0
 @export var storto := 0.0
@@ -29,6 +32,7 @@ const LITRI := 1.6
 var fatto := false
 var via := false
 var _mat: ShaderMaterial
+var _mezzo: ShaderMaterial
 var _sopra: MeshInstance3D
 var _hb: WaterHitbox
 var _asciuga := 0.0
@@ -40,7 +44,10 @@ func _ready() -> void:
 	var m := A3 * grande
 	if sotto != &"":
 		_foglio(sotto, m, 0.0008, 1)
-	_sopra = _foglio(disegno, m, 0.0022 if sotto != &"" else 0.0008, 16)
+	if in_mezzo != &"":
+		_mezzo = _foglio(in_mezzo, m, 0.0016, 16).material_override
+		_mezzo.set_shader_parameter(&"caduta", altezza - m.y * 0.45 - 0.02)
+	_sopra = _foglio(disegno, m, 0.0026 if sotto != &"" else 0.0008, 16)
 	_mat = _sopra.material_override
 	_nastri(m)
 	_hb = WaterHitbox.new()
@@ -92,7 +99,7 @@ func _nastri(m: Vector2) -> void:
 			b.size = DisegnoBambino.NASTRO
 			n.mesh = b
 			n.material_override = mn
-			n.position = Vector3(sx * (m.x * 0.5 - 0.004), sy * (m.y * 0.5 - 0.004), 0.0028 if sotto != &"" else 0.0014)
+			n.position = Vector3(sx * (m.x * 0.5 - 0.004), sy * (m.y * 0.5 - 0.004), 0.0034 if sotto != &"" else 0.0014)
 			n.rotation.z = deg_to_rad(38.0 + 9.0 * i) * sx * sy
 			n.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 			add_child(n)
@@ -116,6 +123,8 @@ func _svela(subito: bool) -> void:
 	var cosa := &"stacco" if sotto != &"" else &"cola"
 	if subito:
 		_mat.set_shader_parameter(cosa, 1.0)
+		if _mezzo:
+			_mezzo.set_shader_parameter(&"stacco", 1.0)
 		if sotto != &"":
 			_nastri_via()
 	else:
@@ -123,6 +132,10 @@ func _svela(subito: bool) -> void:
 		t.tween_method(func(v: float): _mat.set_shader_parameter(cosa, v), 0.0, 1.0, 1.5 if sotto != &"" else 3.2).set_trans(Tween.TRANS_SINE if sotto != &"" else Tween.TRANS_QUAD).set_ease(Tween.EASE_IN if sotto != &"" else Tween.EASE_OUT)
 		if sotto != &"":
 			_nastri_via()
+		if _mezzo:
+			_mezzo.set_shader_parameter(&"bagnato", 1.0)
+			t.tween_interval(PROVA)
+			t.tween_method(func(v: float): _mezzo.set_shader_parameter(&"stacco", v), 0.0, 1.0, 1.7).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN)
 		svelato.emit()
 
 
@@ -132,10 +145,12 @@ func _nastri_via() -> void:
 		(get_node(n) as Node3D).visible = false
 
 
-## Il foglio non c'è più: restano i quattro nastri (solo mentre nessuno guarda, lo decide DisegniFalsi).
+## Il foglio non c'è più, e nemmeno i nastri: chi torna crede di essere in un posto nuovo (solo mentre nessuno guarda, lo decide DisegniFalsi).
 func togli() -> void:
 	via = true
 	_sopra.visible = false
+	for i in 4:
+		(get_node("Nastro%d" % i) as Node3D).visible = false
 	_hb.collision_layer = 0
 
 

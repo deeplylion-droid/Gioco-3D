@@ -50,6 +50,8 @@ var attiva := true:
 			_rimetti_tutto()
 			_scheda_ora = null
 			_verso = null
+			_grado = &""
+			LutViva.grado(&"")
 		if Grafica.nebbia_viola:
 			Grafica.nebbia_viola.colore_di_ieri(not v)
 			Grafica.nebbia_viola.imposta_forza(1.0)
@@ -71,6 +73,7 @@ var _fissa: SchedaLuce
 var _ora := SchedaLuce.new()     # quella che si vede
 var _da := SchedaLuce.new()
 var _con_lei := SchedaLuce.new()
+var _grado: StringName = &""
 var _scheda_ora: SchedaLuce      # _ora, o null se non si governa niente
 var _verso: SchedaLuce
 var _via := false                # si sta tornando ai valori dell'ambiente, poi si lascia
@@ -453,6 +456,11 @@ func _scegli(pos: Vector3, env: Environment, salto: bool) -> void:
 func _parti(verso: SchedaLuce, durata: float) -> void:
 	ContiScheda.copia(_da, _ora)
 	_verso = verso
+	# la gradazione della post-camera segue la scheda, coi suoi stessi secondi (vuota: sceglie da sé, come prima)
+	if verso.grado != _grado:
+		_grado = verso.grado
+		if LutViva.attiva and (_grado == &"" or LutViva.attiva._gradi.has(_grado)):
+			LutViva.grado(_grado, maxf(durata, 0.01))
 	_durata = durata
 	_k = 0.0
 

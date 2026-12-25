@@ -11,6 +11,7 @@ signal sbagliata
 signal ultima_nota(spettacolo_intero: bool)
 
 const NOTE := ["sol", "si", "do", "re", "mi"]
+const MIDI: Array[int] = [67, 71, 72, 74, 76]
 const X: Array[float] = [4.0, 2.0, 0.0, -2.0, -4.0]
 const LUNGHE: Array[float] = [1.30, 1.18, 1.75, 1.05, 0.95]
 const Z := -14.3
@@ -86,11 +87,17 @@ func _ready() -> void:
 	cm.cap_bottom = false
 	cono.mesh = cm
 	var carta := StandardMaterial3D.new()
-	carta.albedo_color = Color(0.88, 0.35, 0.3)
+	carta.albedo_color = Color(0.62, 0.36, 0.31)   # (sbiadita dalla polvere)
 	carta.roughness = 0.95
 	carta.cull_mode = BaseMaterial3D.CULL_DISABLED
 	cono.material_override = carta
 	cappello.add_child(cono)
+	# la balena, appoggiata al cono dalla parte di chi suona
+	var segno := Contrassegni.segno(&"balena", 0.05)
+	var inclina := atan2(0.17, 0.34)
+	segno.basis = Basis(Vector3.UP, PI) * Basis(Vector3.RIGHT, -inclina)
+	segno.position = Vector3(0, -0.055, -0.1125) + Vector3(0, sin(inclina), -cos(inclina)) * 0.004
+	cappello.add_child(segno)
 	cappello.position = Vector3(X[DO], CIMA + 0.40 + 0.17, Z)      # (in cima alla trave, sopra il do)
 	add_child(cappello)
 	# il cavo del do: sale alla trave, corre indietro sotto il soffitto e scende al fermo della botola
@@ -130,7 +137,9 @@ func _colpo(litri: float, _p: Vector3, _d: Vector3, i: int) -> void:
 func suona(i: int) -> void:
 	if finita:
 		return
-	SuoniVasca.suona("campana_" + NOTE[i], _tubi[i].global_position)
+	# (il do alla fine del numero lo suona il copione «show_do», con il silenzio e lei che risponde)
+	if not (i == DO and attive and coppia >= COPPIE.size()):
+		Audio.suona(&"nota_campana", _tubi[i], 0.0, Audio.Spartito.tono(MIDI[i], 72))
 	_dondola[i] = 0.25
 	suonata.emit(i)
 	if i == DO:

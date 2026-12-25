@@ -541,6 +541,42 @@ def menu_gocce():
     salva('interfaccia', 'ui_goccia_esci', fade(lp(mono(reverb(x, ir_piccola(), wet=.35)), 1600, 1), .0005, .2), loudness=-28, corto=True, picco=-5, qualita=6, nota='titolo: fermarsi su Esci')
 
 
+def affondo():
+    """Il nero in cui entra la sala (AffondoNero, squadra menu): il gioco è fermo, quindi un file solo già montato. L'acqua si chiude
+    sopra la testa, le bolle salgono, il cuore rallenta. Deve sentirsi anche da un portatile: il cuore ha una seconda voce sopra i 150 Hz."""
+    from comune import AUDIO
+    from lib_audio import read_audio
+    un = lambda x: x / (np.abs(x).max() + 1e-9)
+    leggi = lambda f: mono(read_audio(f'{AUDIO}/giocatore/{f}.ogg', 1)).astype(float)
+    r = np.random.default_rng(1700)
+    n = n_of(20.0)
+    t = t_axis(n)
+    y = np.zeros(n)
+    # il tuffo: subito e chiaro, poi gli acuti se ne vanno in mezzo secondo
+    tuffo = np.pad(un(trim_silence(f32(leggi('tuffo')), -40, 0)), (0, n_of(1.0)))
+    k = np.clip(np.arange(len(tuffo)) / n_of(.5), 0, 1)
+    mix_into(y, tuffo * (1 - k) + un(lp(f32(tuffo), 420, 2)) * k * .8, 0, .95)
+    mix_into(y, colpo(r, [52, 97, 160], [.5, .35, .2], rumore=.2), n_of(.05), .6)
+    # le bolle: fitte appena sotto, poi sempre più rade e più alte sopra la testa
+    a = .3
+    while a < 11:
+        mix_into(y, bollicina(r, r.uniform(230, 520) * (1 + a / 14), r.uniform(.018, .05), rise=.7), n_of(a), .30 * np.exp(-a / 5) * r.uniform(.4, 1))
+        a += r.exponential(.045 + a * .045)
+    # la massa d'acqua addosso
+    massa = tv_biquad(brown(n, r), 'lowpass', 150 + 130 * np.exp(-t / 2.5), .8)
+    y += un(massa) * .20 * np.clip(t / 1.2, 0, 1) * (.85 + .15 * np.sin(2 * np.pi * t / 10.7))
+    # il cuore, che rallenta e si allontana
+    a, passo, i = 1.25, .95, 0
+    while a < 18.5:
+        b = un(leggi(f'cuore_battito_{i % 5 + 1:02d}'))
+        sopra = un(bp(np.tanh(b * 5), 170, 520, 1))
+        mix_into(y, b * .55 + sopra * .28, n_of(a), max(.5, 1 - i * .04))
+        a += passo
+        passo = min(passo * 1.04, 1.6)
+        i += 1
+    salva('interfaccia', 'affondo_nero', fade(f32(y), .001, 2.5), loudness=-22, picco=-3, qualita=5, nota='il nero in cui entra la sala: l\'acqua che si chiude, le bolle, il cuore che rallenta (20 s, già montato)')
+
+
 def conta_giusta():
     """Nel deposito, dopo lo show: l'ultima nota della conta è quella che le hai insegnato tu, intera."""
     r = np.random.default_rng(778)
@@ -562,7 +598,7 @@ if __name__ == '__main__':
                 y = fade(trim_silence(f32(y), -58, .03), .001, .03)
             n = nome if quanti == 1 else f'{nome}_{k + 1:02d}'
             salva(cartella, n, y, loudness=l, corto=bool(corto), picco=-1.5, qualita=5)
-    for f in (ninna_che_arriva, show_tre_voci, conta_di_lei, conta_giusta, rapide, stazione, ricordo, ombra_rubata, menu_gocce, ninna, visita):
+    for f in (ninna_che_arriva, show_tre_voci, conta_di_lei, conta_giusta, rapide, stazione, ricordo, ombra_rubata, menu_gocce, affondo, ninna, visita):
         if (not solo or f.__name__ in solo) and f is not visita:
             f()
     p = QUI + '/altezze.json'

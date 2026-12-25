@@ -120,7 +120,9 @@ func _run() -> void:
 	print("4. La fermata")
 	fl.fermate.append({"id": &"prova", "tratto": &"Giusto2", "s": 12.0, "durata": 2.0})
 	var ev := []
-	fl.fermata.connect(func(id: StringName, inizio: bool) -> void: ev.append([id, inizio, fl.s]))
+	fl.fermata.connect(func(id: StringName, inizio: bool) -> void:
+		if id == &"prova":      # (dalla 0.7.0 anche i teatrini hanno la loro sosta)
+			ev.append([id, inizio, fl.s]))
 	fl.tratto = fl.get_node(^"Giusto2")
 	fl.s = 2.0
 	var alto := [INF, -INF, 0.0]

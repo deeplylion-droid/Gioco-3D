@@ -90,6 +90,8 @@ func _stanza(alta: float) -> void:
 func _giro(a: PackedStringArray, out: String) -> void:
 	_camera(Vector3(-1.7, 1.55, 2.9), Vector3(0.6, 0.4, -1.6)).make_current()
 	var modo := a[3] if a.size() > 3 else ""
+	if modo == "oro":
+		_acqua.luce_ricordo = Color(0.35, 0.26, 0.13)
 	if modo in ["canale", "bassa"]:
 		_acqua.visible = false
 		var mi := MeshInstance3D.new()
