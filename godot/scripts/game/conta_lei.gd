@@ -76,7 +76,7 @@ func smetti() -> void:
 		return
 	if faro and is_instance_valid(faro):
 		faro.spegni(0.2)
-	if AcquaDiLei._lei and AcquaDiLei._lei.vivo:
+	if is_instance_valid(AcquaDiLei._lei) and AcquaDiLei._lei.vivo:
 		AcquaDiLei._lei.vivo.lascia(&"luce")
 	acqua.immergi()
 	_vai(Fase.FINITA)
@@ -88,6 +88,11 @@ func conta_adesso() -> bool:
 	return fase == Fase.CONTA
 
 
+## Lei è di tutte le acque: se un'altra zona se la porta via (e la libera), si ricomincia da quando affiora.
+func _c_e() -> bool:
+	return is_instance_valid(AcquaDiLei._lei) and (is_instance_valid(faro) or fase in [Fase.SOTTO, Fase.ADDOSSO])
+
+
 func _vai(f: Fase) -> void:
 	fase = f
 	_t = 0.0
@@ -96,6 +101,9 @@ func _vai(f: Fase) -> void:
 func _physics_process(delta: float) -> void:
 	var p := GameState.player
 	if fase in [Fase.FERMA, Fase.FINITA] or p == null or not is_instance_valid(p) or GameState.is_dying:
+		return
+	if fase != Fase.AFFIORA and not _c_e():
+		_vai(Fase.AFFIORA)
 		return
 	_t += delta
 	match fase:
@@ -301,7 +309,7 @@ func _porta_via(r: Node3D, p: Player) -> void:
 	var lei := AcquaDiLei._lei
 	var segni := lei.gesto(&"manata", &"affacciata")
 	get_tree().create_timer(float(segni.get("colpo", 0.46)), false).timeout.connect(func() -> void:
-		if not is_instance_valid(r) or not is_inside_tree():
+		if not is_instance_valid(r) or not is_instance_valid(p) or not is_inside_tree():
 			return
 		Audio.suona(&"lei_manata", o)
 		riparo_tolto.emit(r)
