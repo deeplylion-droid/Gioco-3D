@@ -30,6 +30,8 @@ LIMITI_ESTRATTE = {
     os.path.join("assets", "ambiente", "sala"): {"_nrm.": 1024, "_orm.": 1024},
     # (la torre come la sala: scelta A dell'utente del 4 novembre, "peso", circa -290 MB col resto qui sotto)
     os.path.join("assets", "ambiente", "torre"): {"_nrm.": 1024, "_orm.": 1024},
+    # (l'inseguimento come sala e torre: si' del coordinatore, 25 dicembre)
+    os.path.join("assets", "ambiente", "inseguimento"): {"_nrm.": 1024, "_orm.": 1024},
 }
 
 # Gli oggetti piccoli (props di Meshy, "meshy_*" e "hq_*") delle cartelle di texture dei .gltf: a 1024, come scelto
