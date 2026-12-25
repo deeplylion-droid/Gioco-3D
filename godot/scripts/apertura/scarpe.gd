@@ -17,6 +17,8 @@ const PASSO_Z := 0.50
 ## Quanto sono alti i sei paia (m), dal più grande al più piccolo; poi il tuo.
 const ALTI := [0.200, 0.186, 0.174, 0.160, 0.148, 0.134]
 const TUO := 0.285
+## Un colore per bambino (gomma, tenuta un poco viva nel buio degli spogliatoi). L'arancione sei tu.
+const COLORI := [Color(0.88, 0.68, 0.16), Color(0.92, 0.48, 0.60), Color(0.80, 0.16, 0.12), Color(0.26, 0.58, 0.28), Color(0.50, 0.30, 0.72), Color(0.18, 0.40, 0.82), Color(1.0, 0.42, 0.06)]
 const SEDUTO := 2.4
 const LONTANO := 9.0
 
@@ -49,6 +51,7 @@ func _ready() -> void:
 			# le punte al muro (verso +x), appena aperte, mai due uguali; il sinistro è il destro allo specchio
 			s.transform = Transform3D(Basis(Vector3.UP, PI * 0.5 + (0.07 if lato == 0 else -0.09) + 0.02 * sin(i * 3.1))
 					* Basis.from_scale(Vector3(k if lato == 0 else -k, k, k)), Vector3(0.0, 0.0, (-0.27 if lato == 0 else 0.27) * alto))
+		_colora(paio, COLORI[i], 0.30 if i == 6 else 0.16)
 		if i == 6:
 			_tue = paio
 	var cs := CollisionShape3D.new()
@@ -58,6 +61,20 @@ func _ready() -> void:
 	cs.position = _tue.position + Vector3(-0.02, 0.2, 0.0)
 	add_child(cs)
 	_scrivi_passi()
+
+
+static func _colora(paio: Node3D, colore: Color, luce: float) -> void:
+	var m: StandardMaterial3D
+	for mi: MeshInstance3D in paio.find_children("*", "MeshInstance3D", true, false):
+		if m == null:
+			m = mi.get_active_material(0).duplicate() as StandardMaterial3D
+			m.albedo_color = colore
+			m.emission_enabled = true
+			m.emission = colore
+			m.emission_texture = m.albedo_texture
+			m.emission_operator = BaseMaterial3D.EMISSION_OP_MULTIPLY
+			m.emission_energy_multiplier = luce
+		mi.material_override = m
 
 
 ## L'altezza del modello (m), per portarlo alla misura voluta.

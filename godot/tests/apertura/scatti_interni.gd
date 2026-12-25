@@ -12,6 +12,7 @@ const VISTE := {
 	"cavo": [Vector3(9.5, 1.6, -1.2), Vector3(6.2, 0.0, -2.5)],
 }
 const RAGGIO := 9.0
+var viste := VISTE.duplicate(true)
 
 
 func _ready() -> void:
@@ -42,12 +43,42 @@ func _run() -> void:
 		if not p.is_ancestor_of(v):
 			tutti[v] = v.visible
 	print("pronto a %d s" % (Time.get_ticks_msec() / 1000))
-	for nome in (a[2].split(",") if a.size() > 2 else PackedStringArray(VISTE.keys())):
-		var c: Array = VISTE[nome]
+	await _scatta(p, tutti, level, a[2].split(",") if a.size() > 2 else PackedStringArray(VISTE.keys()), a[1])
+	# banco: BANCO=<file> tiene aperta la scena. Una riga «viste cartella [script]»: lo script (func tocca(level, viste)) cambia
+	# la scena senza riaprirla. «fine» chiude.
+	var banco := OS.get_environment("BANCO")
+	while banco != "":
+		await get_tree().process_frame
+		if not FileAccess.file_exists(banco):
+			OS.delay_msec(100)
+			continue
+		var r := FileAccess.get_file_as_string(banco).strip_edges().split(" ", false)
+		DirAccess.remove_absolute(banco)
+		if r.size() < 2:
+			break
+		DirAccess.make_dir_recursive_absolute(r[1])
+		if r.size() > 2:
+			var g := GDScript.new()
+			g.source_code = FileAccess.get_file_as_string(r[2])
+			if g.reload() == OK:
+				await g.new().tocca(level, viste)
+				for v: VisualInstance3D in level.find_children("*", "VisualInstance3D", true, false):
+					if not p.is_ancestor_of(v) and not tutti.has(v):
+						tutti[v] = v.visible
+		await _scatta(p, tutti, level, r[0].split(","), r[1])
+		print("pronto il banco")
+	print("memoria massima del processo")
+	if banco != "":     # (all'uscita con llvmpipe a volte resta appeso, col render.lock in mano)
+		OS.kill(OS.get_process_id())
+
+
+func _scatta(p: Player, tutti: Dictionary, _level: Node, quali: PackedStringArray, dove_salva: String) -> void:
+	for nome in quali:
+		var c: Array = viste[nome]
 		for v: VisualInstance3D in tutti:
 			if is_instance_valid(v):
-				var dove := v.global_position if v is Light3D else v.global_transform * v.get_aabb().get_center()
-				v.visible = tutti[v] and not v is ReflectionProbe and dove.distance_to(c[0]) < RAGGIO
+				var qui := v.global_position if v is Light3D else v.global_transform * v.get_aabb().get_center()
+				v.visible = tutti[v] and not v is ReflectionProbe and qui.distance_to(c[0]) < RAGGIO
 		p.global_position = c[0] - Vector3.UP * p.stand_eye_height
 		p.reset_physics_interpolation()
 		var d: Vector3 = c[1] - c[0]
@@ -55,7 +86,5 @@ func _run() -> void:
 		for i in 14:
 			await get_tree().process_frame
 		await RenderingServer.frame_post_draw
-		get_viewport().get_texture().get_image().save_jpg(a[1].path_join(nome + ".jpg"), 0.93)
+		get_viewport().get_texture().get_image().save_jpg(dove_salva.path_join(nome + ".jpg"), 0.93)
 		print("salvato ", nome, " a %d s" % (Time.get_ticks_msec() / 1000))
-	print("memoria massima del processo")
-	get_tree().quit()

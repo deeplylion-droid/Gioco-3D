@@ -14,7 +14,7 @@ const VISTE := {
 	"ovest": [Vector3(3.2, 1.6, 8.6), Vector3(-7.0, 3.2, -0.5)],
 	"sotto": [Vector3(4.5, 1.6, 6.5), Vector3(-2.0, 12.0, -7.0)],
 	"viso": [Vector3(-0.5, 1.6, 14.6), Vector3(0.1, 1.9, 11.2)],
-	"bordo": [Vector3(-10.5, 1.6, 3.6), Vector3(-7.6, 0.1, -0.2)],
+	"bordo": [Vector3(-5.6, 1.6, 7.4), Vector3(-5.6, 0.0, 5.0)],
 }
 var _parti
 
@@ -65,6 +65,8 @@ func _run() -> void:
 			print("BANCO pronto")
 		await get_tree().create_timer(0.3).timeout
 	print("memoria massima del processo %d MB" % (OS.get_static_memory_peak_usage() / 1048576))
+	if banco != "":     # (all'uscita con llvmpipe a volte resta appeso, col render.lock in mano)
+		OS.kill(OS.get_process_id())
 	get_tree().quit()
 
 
@@ -88,6 +90,7 @@ func _giro(tempi: PackedStringArray, viste: PackedStringArray, cartella: String)
 	tr.bambola = radice.get_node(^"Vasca/Medusa")
 	tr.prepara(radice.get_node(^"Sala"), radice.get_viewport().find_world_3d().environment)
 	tr.set_process(false)
+	var orme: Node3D = Traversata.impronte(radice) if "bordo" in viste else null
 	for v in viste:
 		var c: Array = VISTE[v]
 		p.global_position = c[0] - Vector3.UP * p.stand_eye_height
@@ -110,3 +113,5 @@ func _giro(tempi: PackedStringArray, viste: PackedStringArray, cartella: String)
 			print("salvato ", file, " media %.1f a %d ms" % [img.get_pixel(0, 0).get_luminance() * 255.0, Time.get_ticks_msec()])
 	tr.finisci()
 	tr.free()
+	if orme:
+		orme.free()

@@ -289,7 +289,8 @@ static func impronte(padre: Node3D) -> Node3D:
 	padre.add_child(n)
 	n.global_transform = Transform3D(Basis.IDENTITY, Vector3(0.0, 0.004, 0.0))
 	for x: float in SEI:
-		Contrassegni.orme(n, Vector3(x, 0.0, SEI_Z + 0.01), Vector3(x, 0.0, SEI_Z - 0.01), true, false)
+		for destro: bool in [false, true]:
+			OrmeBagnate.una(n, Vector3(x + (0.06 if destro else -0.06), 0.0, SEI_Z), Vector3.FORWARD, destro)
 	return n
 
 
