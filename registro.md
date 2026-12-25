@@ -1186,3 +1186,9 @@ Alla ripartenza, nell'ordine:
 - Collaudo: risveglio a posto (alto tutto, basso fino a 18 s), muretto dello show a posto. In corso finale, scarpe, vasca, getto.
 - In locale su F: check_scripts 0, primo minuto, conti 0 falliti, interni 0 nuovi, show 99/99, posizionamento parte 1 pulito.
 - 0.8.1: filamento di lei che sorpassa chi corre (tunnel, approvato, in consegna).
+
+## 25 dicembre 2026, 11:55 UTC
+- **0.8.0 in pubblicazione**: H (57c0d2ec) tutta verde alle 11:51; unita in main dd807d70 alle 11:52; la CI di main (51780735762) ha riconosciuto la candidata («già provata: si»). Release attesa per le 12:27.
+- Dopo la Release: correggere il corpo con `note/v0.8.0_pubblicate.md` (toglie la promessa dell'acqua nel finale, la mette fra i difetti) e portare lo stesso file in main con [skip ci].
+- Pagina «La 0.8.0, stanza per stanza»: https://claude.ai/artifact/77UBMHLHrJLKmTZrM6Ux2U (slug 317e0b3c-672c-4f58-86ff-5c53cc536b59, raccolta `risposte`).
+- **0.8.1 (lavoro/ottantuno 9596318f)**: filamento, ancora che batte sempre a s 510 (24 giri su 24), denti del getto. Manca meccaniche (blocco di Continua). Collaudo al lavoro sull'ancora (13:30 UTC).
