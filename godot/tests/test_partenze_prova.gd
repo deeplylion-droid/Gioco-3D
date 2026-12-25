@@ -163,6 +163,9 @@ func _partenza(id: String) -> void:
 		# (non le vasche d'acqua, che si muovono da sole, e il portone della torre, che si chiude alle spalle di chi entra)
 		if n is WaterTank or n is PortoneTorre:
 			continue
+		# (né quello che va avanti da solo appena si riparte: le porte che respirano col mare e la foto che si sviluppa)
+		if key in ["Interni/PorteMare", "50_racconto_foto"]:
+			continue
 		if objects.has(key) and n.has_method(&"save_state") and not _uguali(n.call(&"save_state"), objects[key]):
 			diversi.append("%s: %s invece di %s" % [key, n.call(&"save_state"), objects[key]])
 	_check(diversi.is_empty(), "%s: gli oggetti persist come nell'istantanea (diversi: %s)" % [id, diversi])
