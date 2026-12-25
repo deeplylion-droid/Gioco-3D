@@ -49,6 +49,10 @@ La scivolata fisica nelle condotte (22 ottobre), «lei nei tubi non entra» (19 
 ## File comuni toccati nella 0.8.0
 `shaders/mare/occhio_mare.gdshader`: il disegno dell'occhio è passato, identico, in `occhio_mare.gdshaderinc`; `occhio_sul_mare.gdshader` lo usa per chi lo vede dal cielo.
 
+## Ritocchi del collaudo (25 dicembre)
+Tolta la balena sgonfia dal fondo (`SalaTorre.TOLTI`: nel GLB c'è ancora); lampade d'emergenza col vetro e la gabbia; 656 collari fra travi e colonne
+(`giunti_tralicci.gd`); la nascita di lei dietro l'oblò divisa in passi.
+
 ## Non fatto
 Dell'intervento 9 mancano i tre scivoli lunghi al posto dei nove pezzi corti (la torre provata non si rigenera).
 
