@@ -14,6 +14,11 @@ signal preso(abbraccio: bool)
 signal ripartito(s: float)
 
 ## Le scene della 0.8.0 (decisione del direttore, 24 dicembre), un interruttore per una. Falso: quella scena torna com'era nella 0.7.0.
+## La lampada davanti al viso di lei. Falso (DECISIONI 38): la luce le viene da dentro, dallo stato del corpo (CorpoLei).
+const LAMPADA_VISO := false
+const FARO := 2.6
+const LUCE_DENTRO := 1.6
+const IRIDE := 1.4
 const ANELLO := true     ## l'anello di vetro sul mare
 const BRACCIA := true    ## lei a braccia aperte in fondo allo scivolo
 const SALUTO := true     ## lei alla grata: bussa e chiede «ancora?»
@@ -535,6 +540,16 @@ func _lei_crea() -> void:
 		lei._occhio.active = false
 	for m: MeshInstance3D in lei.find_children("*", "MeshInstance3D", true, false):
 		m.extra_cull_margin = 6.0
+		# (l'iride più accesa solo per questa lei: stesso shader, niente pipeline nuove)
+		for q in m.get_surface_override_material_count():
+			var mt := m.get_active_material(q) as ShaderMaterial
+			if mt and mt.shader and mt.shader.resource_path.ends_with("medusa_occhio.gdshader"):
+				mt = mt.duplicate()
+				mt.set_shader_parameter(&"luce_iride", IRIDE)
+				if m.material_override:
+					m.material_override = mt
+				else:
+					m.set_surface_override_material(q, mt)
 		# (le mani stanno anche sullo strato di tutti: sono le sole che fanno ombra nella sua luce)
 		Strati.metti(m, STRATO_LEI | 1 if String(m.name).contains("Mani") else STRATO_LEI)
 
@@ -1012,7 +1027,7 @@ func aggiorna_vista(delta: float) -> void:
 	lei.visible = c_e
 	luce.visible = c_e
 	alone.visible = c_e
-	viso.visible = c_e
+	viso.visible = c_e and LAMPADA_VISO
 	if not c_e:
 		return
 	strozza.verso = -1.0 if davanti else 1.0
@@ -1035,7 +1050,21 @@ func aggiorna_vista(delta: float) -> void:
 		viso.global_position = binario.punto(ls - 0.95, 1) - t.y * 0.45
 
 
+## La luce di dentro: lo stato del suo corpo (CorpoLei.STATI). Nel tubo ha fame, quando affonda è furiosa, alla fine è tenera.
+func sente(nome: StringName, secondi := 0.6) -> void:
+	var c := CorpoLei.di(lei)
+	if c:
+		c.segue_umore = false
+		if c.nome_stato == nome and c._sopra.has(&"faro"):
+			return
+		c.stato(nome, secondi)
+		# (qui è sempre in controluce: l'anello dell'occhio e i canali devono bucare il buio da soli)
+		c.mette(&"faro", FARO, secondi)
+		c.mette(&"luce", LUCE_DENTRO, secondi)
+
+
 func _posa_lei(delta: float, ls: float, gap: float, forza: float) -> void:
+	sente(&"furiosa" if affondo_t > AVVISO else &"affamata", 0.35)
 	strozza.modo = StrozzaTubo.Modo.TUBO
 	strozza.binario = binario
 	strozza.pezzo = 1
@@ -1073,7 +1102,8 @@ func _lei_in_fondo(delta: float, s: float) -> void:
 	lei.visible = true
 	luce.visible = false
 	alone.visible = false
-	viso.visible = true
+	viso.visible = LAMPADA_VISO
+	sente(&"tenera", 0.1)
 	strozza.modo = StrozzaTubo.Modo.APERTE
 	strozza.tempo += delta
 	strozza.posto = fondo.posto_lei()

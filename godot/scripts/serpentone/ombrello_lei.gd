@@ -84,7 +84,8 @@ func aggiorna(delta: float) -> void:
 	var k := t - ESCE
 	if not serp.lei.visible:
 		serp.lei.visible = true
-		serp.viso.visible = true
+		serp.viso.visible = Serpentone.LAMPADA_VISO
+		serp.sente(&"tenera", 0.4)
 		serp.alone.visible = true
 		serp.luce.visible = false
 		serp.lei.add_to_group(&"lei_in_scena")

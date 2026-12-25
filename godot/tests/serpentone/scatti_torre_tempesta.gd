@@ -58,6 +58,7 @@ func _vai() -> void:
 		var l := float(c[1])
 		cam.look_at_from_position(v[0], v[1], Vector3.UP)
 		temp.ferma(l, 2.2, 0.5)
+		temp._process(0.0)
 		if torre.tempesta_torre:
 			torre.tempesta_torre.set_process(false)
 			torre.tempesta_torre.forza = 0.8
