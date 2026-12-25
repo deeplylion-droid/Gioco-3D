@@ -189,7 +189,8 @@ func _metti(centro_vetro: Vector3, normale: Vector3, p: String) -> String:
 	n.y = 0.0
 	n = n.normalized() if n.length() > 1e-3 else Vector3.BACK
 	# (sei millimetri più indietro: le ciocche nuove, più spesse, bucavano il vetro di cinque)
-	global_position = centro_vetro + n * (OBLO.x + 0.006) - Vector3.UP * OBLO.y
+	# (con l'occhio schiacciato, dodici: lì le ciocche le ha tutte davanti)
+	global_position = centro_vetro + n * (OBLO.x + (0.012 if p == "occhio" else 0.006)) - Vector3.UP * OBLO.y
 	# il modello guarda verso +Z: verso il vetro, cioè verso il corridoio
 	global_basis = Basis.looking_at(-n, Vector3.UP, true)
 	return p
@@ -243,6 +244,11 @@ func stacca() -> void:
 	var d := _durata("oblo_" + posa + "_stacca")
 	if _tw:
 		_tw.kill()
+	# (nella posa «occhio» la testa tira indietro e le ciocche nuove, che restano indietro, uscivano di 13 cm dal vetro:
+	# arretra tutta di 16 cm appena parte)
+	if posa == "occhio":
+		create_tween().tween_property(self, ^"global_position", global_position - global_basis.z * 0.16, 0.22) \
+				.set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 	_tw = create_tween()
 	_tw.tween_property(_luce, "light_energy", 0.0, d).set_ease(Tween.EASE_IN)
 	_tw.tween_callback(func():

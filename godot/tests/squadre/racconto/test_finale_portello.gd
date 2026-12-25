@@ -61,7 +61,7 @@ func _run() -> void:
 	while not fine[0] and t < 190.0:
 		await get_tree().process_frame
 		t += get_process_delta_time()
-		var f: FinaleCulla = sott._culla
+		var f: FinaleCulla = sott.partitura.culla if sott.partitura and sott.partitura.in_corso else sott._culla
 		if f and is_instance_valid(f):
 			f.da_solo = 3.0
 			if f.fase != &"" and (fasi.is_empty() or fasi[-1] != f.fase):

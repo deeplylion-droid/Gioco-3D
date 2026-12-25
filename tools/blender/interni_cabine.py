@@ -174,7 +174,7 @@ def letto(C, cx, cy, lx, ly):
     C.scatola('pelle_legno', (x0, y0 + 0.02, 0.10), (x1, y1 - 0.02, 0.26), 0.01, lg)
     for x in (x0 + 0.05, x1 - 0.10):
         for y in (y0 + 0.07, y1 - 0.07):
-            C.scatola('pelle_legno', (x - 0.03, y - 0.03, 0.0), (x + 0.03, y + 0.03, 0.12), 0.006, lg)
+            C.scatola('pelle_legno', (x - 0.03, y - 0.03, -0.012), (x + 0.03, y + 0.03, 0.1005), 0.006, lg)
     # testata: pannello con la conchiglia
     C.scatola('pelle_legno', (x1 - 0.035, y0 - 0.04, 0.0), (x1 + 0.02, y1 + 0.04, 1.02), 0.012, lg)
     C.scatola('pelle_legno', (x1 - 0.050, y0 + 0.08, 0.52), (x1 - 0.030, y1 - 0.08, 0.93), 0.012, lg)
@@ -229,7 +229,7 @@ def letto(C, cx, cy, lx, ly):
         x = x0 + LC - 0.17 + 0.18 * s
         p = coperta((x - (x0 - marg)) / (LC + marg), t)
         fuori = max(0, abs(p.y - cy) - (ly / 2 - 0.02)) * 0.5 + (0.010 if abs(p.y - cy) > ly / 2 else 0)
-        return p + Vector((0, math.copysign(fuori, p.y - cy), 0.012 + 0.010 * math.sin(math.pi * s)))
+        return p + Vector((0, math.copysign(fuori, p.y - cy), 0.001 + 0.020 * math.sin(math.pi * s)))
     C.griglia('stoffa_spugna', risvolto, 8, ny, lambda s, t: (s * 0.23, t * 2.0), salta=lambda s, t: abs(t - 0.5) > 0.44)
     # due cuscini
     for yc in (ya, yb):
@@ -254,7 +254,8 @@ def cabina(M):
     K.parete_carta(C, E, y0, y1, CH, [], nessuno, _muffa(2.8, 21, 0.3), _gonfio([(7.6, 1.6, .3, .3, .03)], 4), 120)
     K.parete_carta(C, S, x0, x1, CH, [], nessuno, _muffa(1, 22, 0.3), g0, 130)
     K.parete_carta(C, N, x0, x1, CH, [], _macchie([(1.1, 2.15, .3, .16)], 11), _muffa(1, 23, 0.5), _gonfio([(1.3, 1.5, .3, .3, .03)], 5), 140)
-    st = K.muro_dietro(E, y0, y1, CH, [], 0.12, mat=M['nero']) + K.muro_dietro(S, x0, x1, CH, [], 0.12, mat=M['nero']) + K.muro_dietro(N, x0, x1, CH, [], 0.12, mat=M['nero'])
+    # (a est il pieno è già il muro degli spogliatoi, x 2,8-3,0: un secondo ci finiva dentro)
+    st = K.muro_dietro(S, x0, x1, CH, [], 0.12, mat=M['nero']) + K.muro_dietro(N, x0, x1, CH, [], 0.12, mat=M['nero'])
     pavimento(C, x0, y0, x1, y1, 'pelle_moquette')
     soffitto(C, x0, y0, x1, y1, CH, [(2.0, 7.4, 0.5, 0.08)])
     bx0, bx1, ya, yb = letto(C, 1.80, 9.00, 1.95, 1.50)
@@ -264,9 +265,11 @@ def cabina(M):
     C.scatola('pelle_legno', (cxm - 0.19, cym - 0.18, 0.05), (cxm + 0.20, cym + 0.19, 0.50), 0.008, lg)
     C.scatola('pelle_legno', (cxm - 0.215, cym - 0.20, 0.50), (cxm + 0.225, cym + 0.212, 0.525), 0.006, lg)
     C.scatola('pelle_legno', (cxm - 0.20, cym - 0.13, 0.30), (cxm - 0.19, cym + 0.14, 0.46), 0.004, lg)
-    C.tornito('pelle_ottone', (cxm - 0.205, cym, 0.38), (-1, 0, 0), [(0.012, 0.0), (0.008, 0.010), (0.014, 0.020), (0.0, 0.026)], 16)
+    C.tornito('pelle_ottone', (cxm - 0.198, cym, 0.38), (-1, 0, 0), [(0.012, 0.0), (0.008, 0.010), (0.014, 0.020), (0.0, 0.026)], 16)
     C.tornito('pelle_ottone', (cxm + 0.06, cym + 0.04, 0.525), (0, 0, 1), [(0.075, 0.0), (0.075, 0.010), (0.060, 0.020), (0.018, 0.032), (0.012, 0.09), (0.022, 0.12), (0.012, 0.15), (0.009, 0.235)], 32, (0, 0.2, 0.1, 0))
     C.tornito('paralume', (cxm + 0.06, cym + 0.04, 0.525), (0, 0, 1), [(0.135, 0.20), (0.132, 0.205), (0.085, 0.385), (0.082, 0.385)], 40)
+    for a in range(3):      # i raggi che tengono il paralume
+        C.cilindro('pelle_ottone', (cxm + 0.06, cym + 0.04, 0.738), (cxm + 0.06 + math.cos(a * 2.094) * 0.133, cym + 0.04 + math.sin(a * 2.094) * 0.133, 0.738), 0.0018, 6)
     C.tornito('ceramica', (cxm - 0.13, cym - 0.10, 0.525), (0.15, 0.1, 1), [(0.0, 0.0), (0.0035, 0.0), (0.0042, 0.003), (0.0036, 0.007), (0.0, 0.0072)], 12)
     C.tornito('pelle_ottone', (cxm - 0.095, cym - 0.135, 0.525), (0, 0, 1), [(0.0, 0.0), (0.0125, 0.0), (0.0125, 0.002), (0.0, 0.002)], 24, (0, 1, 0.9, 0))
     # armadio a muro, sud

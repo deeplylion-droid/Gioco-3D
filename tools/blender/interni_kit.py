@@ -100,7 +100,8 @@ class Mucchio:
 
     # --- forme nel mondo
     def scatola(self, mat, lo, hi, smusso=0.0, col=CAVITA, trasf=None):
-        lo = Vector([min(a, b) for a, b in zip(lo, hi)]); hi = Vector([max(a, b) for a, b in zip(lo, hi)])
+        # (insieme: calcolati uno dopo l'altro, coi capi invertiti lo spessore veniva zero sui muri nord ed est)
+        lo, hi = Vector([min(a, b) for a, b in zip(lo, hi)]), Vector([max(a, b) for a, b in zip(lo, hi)])
         bm = bmesh.new(); bmesh.ops.create_cube(bm, size=1.0)
         d = hi - lo; c = (lo + hi) / 2
         for v in bm.verts:
@@ -451,6 +452,8 @@ def naspo(K, par, u, z0, z1, prof):
         R += 0.0235
     K.tornito('pelle_rosso', par.p(u, d0 + 0.006, zc), n, [(0.0, 0.078), (0.045, 0.078), (0.045, 0.03), (0.225, 0.028), (0.225, 0.022), (0.03, 0.02), (0.03, 0.0)], 36, col)
     K.cilindro('pelle_ottone', par.p(u + 0.17, d0 + 0.09, z0 + 0.10), par.p(u - 0.10, d0 + 0.09, z0 + 0.07), 0.012, 14, r2=0.022)
+    for du in (0.11, -0.04):      # le due mollette che reggono la lancia
+        K.parete_scatola('pelle_ferro', par, u + du - 0.006, u + du + 0.006, d0, d0 + 0.10, z0 + 0.074, z0 + 0.090, 0, col)
     K.cilindro('pelle_ottone', par.p(u + w - 0.03, d1, zc - 0.02), par.p(u + w - 0.03, d1 + 0.012, zc - 0.02), 0.014, 14)
 
 
@@ -511,7 +514,7 @@ def boiserie(K, par, u0, u1, seme, passo=0.625, alto=0.95, mancanti=(), storti=(
         a, b = u0 + w * i + 0.042, u0 + w * (i + 1) - 0.042
         za, zb = 0.235, 0.795
         # cuscino: bordo sottile, smusso largo, piano centrale
-        an = [(0.0, 0.006), (0.012, 0.004), (0.055, 0.019), (0.060, 0.021)]
+        an = [(-0.006, 0.006), (0.012, 0.004), (0.055, 0.019), (0.060, 0.021)]
         gonf = r.uniform(0.0, 0.010)
         storto = i in storti
         def q(u, d, z):
@@ -717,7 +720,7 @@ def porta_stagna(nome, cardine, par, u_card, verso, w, z0, z1, rag=0.16):
     K.tornito('pelle_ferro_piatto', par.p(uc, 0.03, zc), n, [(0.085, 0.0), (0.085, 0.040), (0.070, 0.048), (0.0, 0.052)], 32, col)
     # oblò piccolo in alto: si guarda di là
     zo = z1 - 0.30 + 0.02
-    K.tornito('pelle_ottone', par.p(uc, 0.030, zo), n, [(0.135, 0.0), (0.135, 0.020), (0.125, 0.028), (0.100, 0.028), (0.094, 0.012)], 40, (0, 0.2, 0.1, 0))
+    K.tornito('pelle_ottone', par.p(uc, 0.030, zo), n, [(0.135, 0.0), (0.135, 0.020), (0.125, 0.028), (0.100, 0.028), (0.094, 0.012), (0.094, 0.002)], 40, (0, 0.2, 0.1, 0))
     vs = [par.p(uc, 0.040, zo)] + [par.p(uc + math.cos(a) * 0.098, 0.040, zo + math.sin(a) * 0.098) for a in [2 * math.pi * k / 36 for k in range(36)]]
     fs = [[0, 1 + k, 1 + (k + 1) % 36] for k in range(36)]
     K.pezzo('pelle_vetro', vs, [f[::-1] for f in fs] if par.specchia() else fs)
@@ -757,10 +760,10 @@ def telaio_stagno(K, par, ua, ub, z0, z1, rag=0.16):
     K.pezzo('pelle_ferro_piatto', vs, fs2, None, col)
     # gli angoli fra il vano tondo e il foro squadrato della paratia
     for (cu, cz, su, sz) in ((ub, z1, -1, -1), (ua, z1, 1, -1), (ua, z0, 1, 1), (ub, z0, -1, 1)):
-        pts = [par.p(cu, 0.004, cz)]
+        pts = [par.p(cu, 0.0012, cz)]
         for k in range(9):
             a = math.radians(90 * k / 8)
-            pts.append(par.p(cu + su * rag * (1 - math.cos(a)), 0.004, cz + sz * rag * (1 - math.sin(a))))
+            pts.append(par.p(cu + su * rag * (1 - math.cos(a)), 0.0012, cz + sz * rag * (1 - math.sin(a))))
         f = [[0, k, k + 1] for k in range(1, 9)]
         K.pezzo('pelle_ferro_piatto', pts, f, None, col, liscio=False); K.pezzo('pelle_ferro_piatto', pts, [q[::-1] for q in f], None, col, liscio=False)
 
@@ -800,7 +803,7 @@ def parete_carta(C, par, u0, u1, h, aperture, strappo, muffa, gonfio, seme, zc=N
     C.griglia('pelle_ferro', lambda s, t: par.p(u0 + (u1 - u0) * s, 0.002, zc + (h - zc) * t), max(2, int(u1 - u0)), 1, lambda s, t: (u0 + (u1 - u0) * s, zc + (h - zc) * t), (0.4, 0.5, 0.4, 0), gira=par.specchia())
 
 
-def muro_dietro(par, u0, u1, h, aperture, spess=0.16, d=-0.004, mat=None):
+def muro_dietro(par, u0, u1, h, aperture, spess=0.16, d=-0.0005, mat=None):
     """Il pieno dietro una parete del kit (chiude la luce) e la sua collisione, col vano delle porte."""
     ap = sorted(aperture)
     pezzi, u = [], u0
@@ -972,7 +975,7 @@ def asciugamano_piegato(K, c, w, p, h, ang=0.0, seme=0, mat='stoffa_spugna'):
 
 
 def pila(K, c, w, p, n, h=0.074, seme=0, storta=0.0):
-    r = random.Random(seme); z = 0.0
+    r = random.Random(seme); z = -0.004      # il primo si schiaccia sul ripiano
     for i in range(n):
         hh = h * r.uniform(0.94, 1.06)
         asciugamano_piegato(K, Vector(c) + Vector((r.uniform(-1, 1) * storta, r.uniform(-1, 1) * storta * 0.5, z)), w, p, hh, r.uniform(-1, 1) * storta * 2, seme * 31 + i)
