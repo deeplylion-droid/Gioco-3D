@@ -357,12 +357,13 @@ func _platea() -> void:
 	# sotto il faro non ci si infila
 	p.forma_box(Vector3(0.7, 2.0, 0.55), Vector3(FARO.x, PLATEA + 1.0, Z1 - 0.22), &"barriera")
 	p.chiudi(self, "Platea")
-	# le seggioline dei bambini: tre file da undici; in mezzo alla seconda fila manca, lì c'è la sedia da grandi
+	# le seggioline dei bambini: tre file da undici; in mezzo non ce ne sono, è il passaggio: alla seconda fila c'è la sedia
+	# da grandi, e ci si alza andando dritti
 	var caso := RandomNumberGenerator.new()
 	caso.seed = 5
 	for r in 3:
 		for i in 11:
-			if r == 1 and i == 5:
+			if i == 5:
 				continue
 			var c := Vector3((i - 5) * 0.74, PLATEA, 10.55 + r * 1.05)
 			var giro := caso.randf_range(-0.09, 0.09)

@@ -10,7 +10,7 @@ Fogli: `docs/visione/scatti/apertura/080_tappa_a.jpg`, `080_tappa_b.jpg`, `080_s
 3. **Le orme piccole** (`orme_bagnate.gd`) e il contorno a pastello si leggono al primo sguardo.
 4. **Le scarpe** (`scarpe.gd`): sotto i sei teli della panca (`SeiSullaPanca`, interni) sei paia di stivaletti, un colore per bambino, e in
    fondo il tuo, arancione. Fin lì cammini scalzo. E: ti siedi, te le infili; muoversi fa alzare subito. Chi non le vede se le ritrova ai piedi.
-5. **Lo spot** ha i semi: il bagnino che preme sul petto, i sei cappellini e la sedia vuota, i quattro fotogrammi in cui si voltano. Dopo che
+5. **Lo spot** ha i semi: il bagnino che preme sul petto di un manichino da soccorso, i sei cappellini e la sedia vuota, i quattro fotogrammi in cui si voltano. Dopo che
    lei ti ha preso una volta, la settima sedia è occupata (`seconda_volta.gd`, `user://apertura.cfg`).
 6. **La traversata**: colonne una diversa dall'altra, luci che muoiono quando passa l'acqua e tornano in fila, la bambola che guarda in su prima
    dell'onda, i sei sul bordo in controluce e poi solo le loro impronte col posto vuoto in mezzo, le medusine nella pozza.
@@ -19,8 +19,10 @@ Fogli: `docs/visione/scatti/apertura/080_tappa_a.jpg`, `080_tappa_b.jpg`, `080_s
 ## Tempi (misurati da `test_primo_minuto`)
 Dalla foto nera ai comandi 23,3 s (tetto 35). Il tratto più lungo in cui niente si muove o suona: 1,1 s (tetto 4).
 
-## Peso
-I due spot pesano 13,6 MB in tutto (erano 57): 960×540 senza rumore, perché grana, righe e tracking li mette già `shaders/spot/vhs.gdshader`.
+## Lo spot
+Le inquadrature nuove sono girate dentro il set vero dello spot approvato (la sala della v0.6.1), con la sua luce e le sue ombre:
+`tools/spot/set_061/gira.sh`, montaggio `tools/spot/semi_spot.py`. 1280×720, denoise leggero, Theora q5,2, circa 17 MB a file; la grana la mette `vhs.gdshader`.
+Il primo tentativo, con le figure montate sopra, è in `assets_src/spot/scartati/figure_montate/`.
 
 ## Come si torna indietro
 `TelevisoreTrascinato.acceso = false` · `ScarpeInFila.scalzo = false` · `PrologoFoto.acceso = false` · `RipresaRisveglio.accesa = false` ·
@@ -28,7 +30,7 @@ I due spot pesano 13,6 MB in tutto (erano 57): 960×540 senza rumore, perché gr
 
 ## File di altri toccati
 - `addons/audio/audio.gd`: `scalzo`, e il passo che cambia suono.
-- `scripts/spot/lettore_spot.gd`: quale dei due video; `scripts/spot/festa_spot.gd`; `assets/spot/spot.ogv` rimontato (`tools/spot/semi_spot.py`).
+- `scripts/spot/lettore_spot.gd`: quale dei due video; `assets/spot/spot.ogv` rimontato (`tools/spot/semi_spot.py`).
 - `scripts/interni/risveglio_squalo.gd`: contorno e orme.
 - `scripts/ui/disegni_comandi.gd`: il disegno di «Infilati le scarpe» (`assets_src/apertura/disegna_scarpe.py`).
 
@@ -44,7 +46,6 @@ Lo squalo non tocca mai il televisore: il posto è scelto sullo spazio che la su
 - Gli scatti della traversata nel preset alto sono di prima dell'unione con ottanta; quelli del basso di dopo.
 - I sei cuscini e il videoregistratore nella tana, del documento, non ci sono.
 - Foglio B, ultima riga: coi sei presenti le impronte si vedono già solo perché le mette il banco; nel gioco compaiono a traversata finita.
-- Lo spot non è rigirato: le figure sono montate sopra il video approvato.
 
 ---
 

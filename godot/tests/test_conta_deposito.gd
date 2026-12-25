@@ -105,6 +105,8 @@ func _run() -> void:
 	# (coi tasti e con le mani vere: si guarda la ruota e si tiene giù E)
 	_p.look_at_point(g.centro())
 	await _fisica(4)
+	await _fisica(20)
+	check(g._anello != null and g._anello.visible and not g.gira(), "guardi la ruota: l'anello si riempie un poco, come un invito a tenere")
 	Input.action_press(&"interact")
 	for i in 90:
 		await get_tree().physics_frame
@@ -112,6 +114,7 @@ func _run() -> void:
 			break
 	check(g.gira(), "guardi la ruota e tieni il tasto: le mani la prendono")
 	await _fisica(60 * 2)
+	check(g._anello.visible and absf(g._anello.value - (1.0 - m.manca())) < 0.02, "mentre giri l'anello dice quanto è scesa")
 	check(absf(m.manca() - 9.0 / 11.0) < 0.03, "due secondi di manovella: la cabina scende di due undicesimi (%.2f)" % m.manca())
 	for i in 60 * 12:
 		await get_tree().physics_frame
@@ -124,7 +127,7 @@ func _run() -> void:
 	check(c.conta.volte == 1, "chi continua a tirare non fa più ridere")
 	Input.action_release(&"interact")
 	await _fisica(3)
-	check(not g.gira(), "molli: le mani lasciano")
+	check(not g.gira() and not g._anello.visible, "molli: le mani lasciano, e l'anello sparisce")
 	m.load_state(m.save_state())
 	check(is_equal_approx(m.manca(), qui) and m.chiamabile(), "salvata e ricaricata, la cabina è dov'era")
 	_p.teleport(Vector3(-29.0, F + 0.05, 21.6))
