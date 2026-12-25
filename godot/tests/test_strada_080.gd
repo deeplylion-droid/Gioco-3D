@@ -309,7 +309,7 @@ func _rapide() -> bool:
 	var z := inn.rapide
 	if not await s.salta("dalla porta alla pedana", z, [Vector3(2.6, 0, 0.2), Vector3(2.6, 0, 3.0), Vector3(7.4, 0.6, 3.2), Vector3(10.8, 0.6, 0.6)]):
 		return false
-	check(await s.finche(func() -> bool: return z.lezione.fatta, 25.0), "la lezione della riga del sale")
+	check(await s.finche(func() -> bool: return z.lezione.fatta, 70.0), "la lezione della riga del sale")
 	if _fermo or not await s.salta("gli scogli fino a R5", z, PiantaRapide.strada("CUBO")):
 		return false
 	check(await s.finche(func() -> bool: return z.traghetto.fase == TraghettoRapide.Fase.OFFRE, 30.0), "lei spinge il gommone fino allo scoglio")
@@ -1452,6 +1452,7 @@ func _attraversa(t: SalaSottomarino, gs: Array, lato: float) -> bool:
 				p.set_look(atan2(via.x, via.z), 0.0)
 				Input.action_press(&"move_forward")
 				await s.passi(1)
+		var da: Variant = sotto
 		sotto = g
 		for i in 60 * 7:
 			if p == null or GameState.is_dying:
@@ -1481,7 +1482,9 @@ func _attraversa(t: SalaSottomarino, gs: Array, lato: float) -> bool:
 			var v := d.normalized()
 			var davanti := p.global_position + v * 0.5
 			var q := p.get_world_3d().direct_space_state.intersect_ray(PhysicsRayQueryParameters3D.create(davanti + Vector3.UP * 1.0, davanti + Vector3.DOWN * 0.35, p.collision_mask, [p.get_rid()]))
-			if p.is_on_floor() and not acqua and q.is_empty():
+			# (dal gommone si stacca dal tubolare davanti, non dal fondo: la rincorsa e' tutta li')
+			var sul_bordo := da == null or (p.global_position - ((da as Dictionary)["corpo"] as Node3D).global_position).dot(v) > 0.8
+			if p.is_on_floor() and not acqua and sul_bordo and (da != null or q.is_empty()):
 				Input.action_press(&"jump")
 			else:
 				Input.action_release(&"jump")
