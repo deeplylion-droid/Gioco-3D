@@ -46,7 +46,9 @@ func _process(delta: float) -> void:
 	var sala := get_parent()
 	if sala == null:
 		return
-	var rapide := sala.get_node_or_null(^"Rapide")
+	var rapide := sala.get_node_or_null(^"60_rapide_innesto")   # (il nome lo dà Innesti: quello del file)
+	if rapide == null:
+		rapide = sala.get_node_or_null(^"Rapide")
 	if rapide and AttesaZone.e_pronta(&"rapide"):
 		_una_volta(&"rapide", rapide.get(&"rapide") as Node3D, _vesti_rapide)
 	var torre: Variant = sala.get(&"sala_torre")
@@ -57,6 +59,11 @@ func _process(delta: float) -> void:
 	var dep: Variant = ris.get(&"deposito") if ris else null
 	if dep is Node and is_instance_valid(dep):
 		_una_volta(&"deposito", (dep as Node).get(&"stanza") as Node3D, _vesti_deposito)
+	var show: Variant = ris.get(&"vasca_show") if ris else null
+	if show is Node and is_instance_valid(show) and AttesaZone.e_pronta(&"vasca_show"):
+		var vasca: Variant = (show as Node).get(&"vasca")
+		if vasca is Node and is_instance_valid(vasca):
+			_una_volta(&"vasca_show", (vasca as Node).get(&"arredo") as Node3D, _vesti_show)
 	if AttesaZone.e_pronta(&"tunnel"):
 		_una_volta(&"tunnel", sala.get(&"sala_sottomarino") as Node3D, _vesti_tunnel)
 
@@ -79,6 +86,20 @@ func _vesti_rapide(n: Node3D) -> void:
 			_corda(c)
 		elif c is Node3D and String(c.name).begins_with("liane"):
 			Nave.appendi(c, (c as Node3D).global_position, 2.5, 7.0)
+
+
+## I teli del palco pendono dalle loro aste e vanno solo avanti e indietro: di lato c'è il muro. Le campane no, sono un enigma.
+func _vesti_show(n: Node3D) -> void:
+	for m: MeshInstance3D in n.find_children("*", "MeshInstance3D", false, false):
+		var lungo := 0.0
+		if String(m.name).begins_with("Quinta"):
+			lungo = 6.85
+		elif m.name == &"Mantovana":
+			lungo = 1.3
+		if lungo > 0.0:
+			var su := m.global_transform.basis.y.normalized()
+			var ap := Nave.appendi(m, m.global_position + su * lungo * 0.5, lungo, 2.0 if lungo > 2.0 else 4.0)
+			ap.asse = m.global_transform.basis.x.normalized()
 
 
 ## Le due lampade di smalto pendono con la nave, come tutto il resto (la storta aveva un seno suo), e quella storta ha il suo cono.

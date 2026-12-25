@@ -14,7 +14,7 @@ func _run() -> void:
 	Game.pause_on_focus_loss = false
 	GameState.save_to_disk = false
 	Grafica.salva_su_disco = false
-	Grafica.applica_preset("alto")
+	Grafica.applica_preset("basso" if OS.get_environment("BASSO") == "1" else "alto")
 	Grafica.imposta("antialiasing", 2)
 	GameState.imposta_luci(GameState.Luci.BLACKOUT)
 	var r := Node3D.new()
@@ -46,6 +46,9 @@ func _run() -> void:
 	for muro: String in ["TorreStruttura/torre_A", "InseguimentoStruttura/ins_A_struttura"]:
 		if z.get_node_or_null(muro):
 			vesti._vesti_torre(z.get_node(muro))
+	if z.get(&"arredo") is ArredoShow:
+		vesti._vesti_show(z.get(&"arredo"))
+		print("teli appesi: %d" % Nave._appesi.size())
 	var oro := z is DepositoPremi
 	if oro:
 		vesti._vesti_deposito(z)
