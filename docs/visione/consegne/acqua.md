@@ -67,3 +67,7 @@ della miccia (tunnel). Poi l'uscita bagnata, la fossa e le pozze da riguardare, 
 - **Preset basso guardato:** ricordo (`080_ricordo_basso.jpg`), piscina, getto normale al buio e getto con l'acqua di lei.
 - **Il boccaporto del deposito in basso** non è più una lastra nera: le acque senza cubemap usano la SSR leggera (12 passi) anche nel preset basso. Vale
   anche per camera stagna, sottomarino e acquari, che non ho riguardato. `080_boccaporto_basso.jpg`: sopra prima, sotto adesso.
+- **La riva della piscina a onde:** la gobba scura davanti al disco blu non era la griglia. Il disco di mosaico era fra i materiali trasparenti (alfa con
+  antialiasing, dall'importazione) e l'acqua, che rifrange quello che è già disegnato, non lo vedeva: nero col bordo tagliato. Ora è una superficie
+  bagnabile come le mattonelle (`ritaglio` in `wet_surface`, `RITAGLIATI` in `WetSurfaceConverter`): si vede sotto il pelo, sfuma, prende la fascia
+  bagnata. Le grate con l'alfa hanno lo stesso difetto se finiscono sott'acqua: non toccate. `080_riva_prima_dopo.jpg`.

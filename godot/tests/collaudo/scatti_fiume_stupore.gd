@@ -29,7 +29,7 @@ const A_PIEDI := {
 	"alto_cosi": [Vector3(-19.4, 1.6, -19.3), Vector3(-16.9, 0.95, -17.6), 13.0],
 }
 
-## Il labirinto (LABIRINTO=1): nome -> [cella, scarto, verso, lei sotto?]
+## Il labirinto: nome -> [cella, scarto, verso, lei sotto?]
 const LABIRINTO := {
 	"lab_j1": ["C2", Vector3(0, 0, 1.0), Vector3.FORWARD, true],
 	"lab_mezzogiorno": ["D4", Vector3(0, 0, 0.6), Vector3.FORWARD, false],
@@ -98,7 +98,6 @@ func _run() -> void:
 	we.environment = load("res://addons/grafica/sala/ambiente_sala.tres") as Environment
 	we.camera_attributes = load("res://addons/grafica/sala/attributi_camera_sala.tres")
 	radice.add_child(we)
-	LabirintoCieli.attivo = OS.has_environment("LABIRINTO")
 	var t0 := Time.get_ticks_msec()
 	_fiume = (load("res://scenes/risalita/fiume.tscn") as PackedScene).instantiate()
 	radice.add_child(_fiume)
@@ -132,6 +131,20 @@ func _run() -> void:
 	for nome: String in mie:
 		if nome in solo:
 			await (mie[nome] as Callable).call(nome)
+	for nome: String in ["fin_giu", "fin_avanti", "fin_onda"]:      # (lei sotto i piedi nel corridoio finale)
+		if nome in solo:
+			var fin: LeiSottoIPiedi = _fiume.labirinto.finale
+			if fin.lei == null:
+				fin._crea()
+			_fiume.labirinto.set_process(false)
+			fin.set_process(false)
+			var c := LabirintoCieli.centro("A5")
+			_fiume.labirinto._t = LabirintoCieli.PERIODO * (0.25 if nome == "fin_onda" else 0.6)
+			fin._su = 1.0
+			fin._x = c.x
+			fin._z = c.z + LeiSottoIPiedi.AVANTI
+			fin.metti(0.0)
+			await _in_piedi(nome, c + Vector3.UP * 1.6, c + (Vector3(0, 0.0, 1.05) if nome != "fin_avanti" else Vector3(0, 0.7, 3.0)), NAN)
 	for nome: String in LABIRINTO:
 		if nome in solo:
 			var d: Array = LABIRINTO[nome]
