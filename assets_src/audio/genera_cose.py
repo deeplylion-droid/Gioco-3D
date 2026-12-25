@@ -286,7 +286,7 @@ def ninna_che_arriva():
         tubi, stanza, ore = [q / (np.sqrt((q ** 2).mean()) + 1e-9) for q in R.tre_piani(r, x, tempi[:4])]
         muro = lp(lp(tubi, 260, 2), 420, 2)
         pesi = [(1, 0, 0), (.35, .5, 0), (0, .8, .25), (0, .3, 1)][k]
-        z = (muro * pesi[0] + stanza * pesi[1] + ore * pesi[2]) * db((-22, -15, -8, -2)[k])
+        z = (muro * pesi[0] + stanza * pesi[1] + ore * pesi[2]) * db((-13, -9, -8, -2)[k])
         mix_into(y, pan(f32(z), (-.5, -.1, .35, .8)[k]), n_of(.4 + k * 6.69))
     salva('regia', 'ninna_nanna_lontana', fade(f32(y), .3, 1.5), loudness=-27, picco=-6, qualita=6, nota='la ninna nanna che arriva: dietro un muro, nella stanza, accanto all\'orecchio')
 

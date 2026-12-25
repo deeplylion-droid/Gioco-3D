@@ -9066,8 +9066,8 @@
   "loop": false,
   "fonte": "sintesi",
   "nota": "la ninna nanna che arriva: dietro un muro, nella stanza, accanto all'orecchio",
-  "lufs": -26.7,
-  "lufs_max": -18.3
+  "lufs": -26.8,
+  "lufs_max": -17.3
  },
  "regia/pallone_rotola": {
   "file": "res://audio/regia/pallone_rotola.ogg",
