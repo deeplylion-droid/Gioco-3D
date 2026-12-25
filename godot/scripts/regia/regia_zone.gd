@@ -18,7 +18,9 @@ func _ready() -> void:
 
 
 func _costruisci() -> void:
-	# (riprova ogni due secondi per mezzo minuto: le zone arrivano a pezzi)
+	# (riprova ogni due secondi per mezzo minuto: le zone arrivano a pezzi; se intanto la zona è uscita dalla scena si smette)
+	if not is_inside_tree():
+		return
 	call(StringName("_" + String(zona)))
 	_prove += 1
 	if _prove < 15:

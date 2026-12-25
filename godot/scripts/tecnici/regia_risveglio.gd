@@ -320,6 +320,8 @@ func _taglio() -> void:
 	if _cuore:
 		_cuore.festa(false)
 		_cuore.spegni()
+	if fosfene.pronto:
+		_tubicino(false)
 	_acqua.light_energy = 0.0
 	_acqua.visible = false
 	_registra_acqua(false)
@@ -336,8 +338,21 @@ func _monitor(buio: bool) -> void:
 		m.call(&"buio", buio)
 
 
+## Il tubicino dell'acqua sulla lancia ha una luce sua: nel nero stava davanti alle sagome. Si spegne finché dura il fosfene.
+func _tubicino(acceso: bool) -> void:
+	var p := GameState.player
+	if p == null or not is_instance_valid(p):
+		return
+	for g in p.find_children("*", "Node3D", true, false):
+		if g is ReservoirGauge:
+			(g as Node3D).visible = acceso
+
+
 func _mostra_fosfene() -> void:
 	_suona(&"orecchio_fischio")
+	if fosfene.pronto:
+		_tubicino(false)
+		fosfene.finito.connect(_tubicino.bind(true), CONNECT_ONE_SHOT)
 	fosfene.mostra(bool(Grafica.valori.get("riduci_lampi", false)))
 
 

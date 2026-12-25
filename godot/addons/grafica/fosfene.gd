@@ -48,7 +48,7 @@ func prendi(posti: Array[Transform3D], nascondi: Array[CanvasItem] = []) -> void
 	var cam := get_viewport().get_camera_3d()
 	if cam == null or posti.size() < 6:
 		return
-	var viste := _prepara_viste(cam, posti)
+	var viste := _prepara_viste(cam, _allarga(cam.global_position, posti))
 	var visti: Array[CanvasItem] = []
 	for c in nascondi:
 		if is_instance_valid(c) and c.visible:
@@ -74,6 +74,32 @@ func prendi(posti: Array[Transform3D], nascondi: Array[CanvasItem] = []) -> void
 	_mat.set_shader_parameter("voltato", viste[2].get_texture())
 	_nodi.append_array(viste)
 	pronto = true
+
+
+## Quanto è largo ognuno, per metà (m), col suo cappello.
+const MEZZO := 0.27
+
+
+## In fila di sbieco gli ultimi si coprivano e a destra restava una macchia sola: visti da [param occhio] ognuno si sposta di
+## lato, girando attorno a chi guarda, finché accanto a quello più vicino c'è posto per tutti e due.
+static func _allarga(occhio: Vector3, posti: Array[Transform3D]) -> Array[Transform3D]:
+	var out := posti.duplicate()
+	var ordine := range(posti.size())
+	var dista := func(i: int) -> float: return Vector2(posti[i].origin.x - occhio.x, posti[i].origin.z - occhio.z).length()
+	ordine.sort_custom(func(a: int, b: int) -> bool: return dista.call(a) < dista.call(b))
+	var angolo := func(q: Vector3) -> float: return atan2(q.x - occhio.x, q.z - occhio.z)
+	var verso := signf(wrapf(angolo.call(posti[ordine[-1]].origin) - angolo.call(posti[ordine[0]].origin), -PI, PI))
+	if is_zero_approx(verso):
+		verso = 1.0
+	for k in range(1, ordine.size()):
+		var i: int = ordine[k]
+		var j: int = ordine[k - 1]
+		var prima := wrapf(angolo.call(posti[i].origin) - angolo.call((out[j] as Transform3D).origin), -PI, PI) * verso
+		var serve := MEZZO / maxf(dista.call(i), 0.6) + MEZZO / maxf(dista.call(j), 0.6)
+		var a: float = angolo.call((out[j] as Transform3D).origin) + verso * maxf(prima, serve)
+		var d: float = dista.call(i)
+		out[i] = Transform3D(posti[i].basis, Vector3(occhio.x + sin(a) * d, posti[i].origin.y, occhio.z + cos(a) * d))
+	return out
 
 
 ## Tre viste piccole, ognuna col suo mondo vuoto e la stessa camera: 0 i primi tre bambini, 1 gli altri tre,
