@@ -9,8 +9,10 @@ ripartenze in corsa. **Nella 0.8.0, in più:** gli scarichi della torre e le sei
   paperella scivola giù e dopo due secondi e mezzo fa *ciac*; scendendo, tre vetri cedono e gli passano accanto girando.
 - **Gli scarichi.** Dalle cinque vasche sotto i salti un tubo di ferro coi manicotti di vetro va al pozzo. Un battito rosa sale dal pozzo e si ferma sotto il
   salto che stai per fare: si vede prima di saltare. Chi cade in quella vasca ha 4 s per risalire dalla scaletta.
-- **La conta.** Lei si stacca dall'oblò, silenzio, dieci colpi sullo scafo: a ogni colpo si spegne un piano, dall'alto. Chi resta al decimo ha 3,5 s
-  di rosa nella vasca, poi viene preso.
+- **La conta.** Comincia imboccando lo scivolo dopo l'ultima pedana alta (-12): dieci colpi sullo scafo, a ogni colpo si spegne un piano, dall'alto. La bocca
+  del serpente resta accesa e cresce. Il ritmo guarda quanta strada manca: 0,72-1,35 s fra un colpo e l'altro. Dopo il decimo, 3,5 s di rosa nella vasca e
+  poi viene preso. In una vasca di raccolta la conta si ferma; gli scarichi, mentre conta, sono spenti. Misure (`test_conta_corsa`, secondi e colpi sentiti
+  fino alla bocca): senza sbagliare 6,9 s e 6; camminando 8,4 e 7; esitando 10,9 e 8; ripartendo da -15 4,1 e 5; fermo al fondo, preso dopo 13,3 s.
 - **Il Serpentone.** 841 m di tubi, 84 s, 57 km/h. Lei vera nel tubo, distesa lungo la curva; il rosa arriva prima di lei; l'ombra accanto; l'anello di vetro
   sul mare e l'occhio (una volta per partita, solo per chi guarda da quella parte); il cuscino che ti gira, tre affondi; la caduta di nove metri e lei
   che scende con la campana aperta; la spirale; il buio; in fondo lei a braccia aperte.
