@@ -621,11 +621,23 @@ func _finisci_negatoscopio(c: Vector3, lungo: bool) -> void:
 		_faretto_soffitto("FarettoMedico", Vector3(0.62, H, -0.72), Vector3(0.15, 0.72, -2.0), Vector3(0.62, H, -L),
 				Color(1.0, 0.90, 0.82), 1.5, 11.0)
 		_luce_medico = get_node(^"FarettoMedico/Luce") as SpotLight3D
+	_riempi = OmniLight3D.new()
+	_riempi.name = "Riempimento"
+	_riempi.light_color = Color(0.80, 0.90, 1.0)
+	_riempi.light_specular = 0.0
+	_riempi.light_volumetric_fog_energy = 0.0
+	_riempi.omni_range = 5.5
+	_riempi.omni_attenuation = 0.7
+	_riempi.position = Vector3(-0.7, 2.1, -1.5)
+	_riempi.visible = false
+	add_child(_riempi)
 	_pulsante_parco(Vector3(PULSANTE_LUNGO_X if lungo else 1.35, 1.25, -L))
 
 
 var _luce_negatoscopio: Light3D
 var _luce_medico: SpotLight3D
+## Il chiarore dello schermo che torna dalla stanza, solo dove non lo fa il rimbalzo vero.
+var _riempi: OmniLight3D
 var _mat_lumino: StandardMaterial3D
 
 ## Lo schermo delle lastre: largo SCHERMO m, col centro a SCHERMO_X (comincia dopo l'anta aperta della porta nord).
@@ -1415,6 +1427,9 @@ func _process(delta: float) -> void:
 	var su := negatoscopio.salute(_t_acceso)
 	_luce_negatoscopio.light_energy *= su
 	_luce_negatoscopio.visible = _luce_negatoscopio.light_energy > 0.01
+	# (senza rimbalzo della luce, preset basso, i pazienti e il muro ovest restavano quasi neri)
+	_riempi.visible = SalaAttesa.attiva and _luce_negatoscopio.visible and int(Grafica.valore("gi")) == 0
+	_riempi.light_energy = 0.55 * su * corrente
 	if _luce_medico:
 		_luce_medico.light_energy = 1.5 * su if negatoscopio.e_acceso() else 0.0
 		_luce_medico.visible = _luce_medico.light_energy > 0.01
@@ -1445,7 +1460,7 @@ func _applica_corrente() -> void:
 		return
 	if _luci_stanza.is_empty():
 		for l: Light3D in find_children("*", "Light3D", true, false):
-			if l != _luce_negatoscopio and l != _luce_lampeggiante and l != _lama and l != _luce_medico \
+			if l != _luce_negatoscopio and l != _riempi and l != _luce_lampeggiante and l != _lama and l != _luce_medico \
 					and not (pozzetto and pozzetto.is_ancestor_of(l)):
 				_luci_stanza.append(l)
 				_energie_stanza.append(l.light_energy)

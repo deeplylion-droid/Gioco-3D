@@ -248,7 +248,8 @@ func _vesti(b: BraccioMano, lato: int) -> void:
 		mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		# la posa la mettiamo noi: il riquadro a riposo non vale, si tiene largo
 		mi.custom_aabb = AABB(Vector3(-1.2, -1.2, -1.2), Vector3(2.4, 2.4, 2.4))
-		mi.gi_mode = GeometryInstance3D.GI_MODE_DYNAMIC
+		# (il rimbalzo lo ricevono e basta: da dinamiche il motore ridisegnava sei volte ogni pezzo, a ogni fotogramma, in ogni stanza)
+		mi.gi_mode = GeometryInstance3D.GI_MODE_STATIC
 		Strati.metti(mi, 2)
 
 

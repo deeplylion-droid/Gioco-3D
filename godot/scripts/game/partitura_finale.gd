@@ -841,7 +841,7 @@ func _fai_specchio() -> Dictionary:
 	tu.visible = false
 	add_child(tu)
 	for g in tu.find_children("*", "GeometryInstance3D", true, false):
-		(g as GeometryInstance3D).layers = SalaTorre.STRATO_PREPARA      # (la camera del giocatore non lo prende)
+		Strati.metti(g as GeometryInstance3D, SalaTorre.STRATO_PREPARA)      # (la camera del giocatore non lo prende)
 		(g as GeometryInstance3D).cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	return {"vista": v, "cam": cam, "vetro": mi, "mat": m, "filo": f, "tu": tu}
 

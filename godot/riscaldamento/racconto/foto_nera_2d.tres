@@ -1,0 +1,8 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://scripts/racconto/foto_nera_2d.gdshader" id="1_nmaal"]
+
+[resource]
+resource_name = "campione"
+shader = ExtResource("1_nmaal")
+shader_parameter/sviluppo = null
