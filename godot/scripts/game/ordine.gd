@@ -202,9 +202,9 @@ func _cordone() -> void:
 	m.rim_enabled = true
 	m.rim = 0.6
 	m.rim_tint = 0.8
-	var x := CATASTA_LARGA + 0.54
+	var x := CATASTA_LARGA + 0.53
 	var z0 := CATASTA.z - 1.01
-	var z1 := CATASTA.z + 0.99   # (dietro gli schienali, contro la porta)
+	var z1 := CATASTA.z + 1.01   # (dietro gli schienali, contro la porta)
 	var st := SurfaceTool.new()
 	st.begin(Mesh.PRIMITIVE_TRIANGLES)
 	for y in [0.76, 0.83]:
@@ -213,7 +213,7 @@ func _cordone() -> void:
 			var a := TAU * k / 72.0
 			# un rettangolo smussato, tirato sugli spigoli e molle davanti
 			var v := Vector2(cos(a), sin(a))
-			var e := 1.0 / pow(pow(absf(v.x), 14.0) + pow(absf(v.y), 14.0), 1.0 / 14.0)
+			var e := 1.0 / pow(pow(absf(v.x), 11.0) + pow(absf(v.y), 11.0), 1.0 / 11.0)
 			giro.append(Vector3(CATASTA.x + v.x * e * x, y - 0.03 * maxf(-v.y, 0.0) * (1.0 - v.x * v.x), lerpf(z0, z1, v.y * e * 0.5 + 0.5)))
 		_corda(st, giro, 0.021)
 	var nodo := Vector3(CATASTA.x, 0.76, z0 - 0.02)
