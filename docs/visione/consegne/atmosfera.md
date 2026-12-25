@@ -56,3 +56,12 @@ Nave.sfasa(a, &"ferma", 4.0)                                     # «è lei»: a
 
 Gli scatti sono in `docs/visione/scatti/atmosfera/080/`, della sala montata a pezzi, senza VoxelGI né sonde (`LEGGERA=1`): il rimbalzo della
 luce nel gioco è diverso. Ombra, onda e mano sono messe in posa a un istante: il movimento non è stato guardato.
+
+
+### I conti (25 dicembre, `test_conti`, preset alto)
+- `test_conti` misura le zone caricate da sole, senza `ZoneCapitolo`: il velo sui muri va aggiunto a mano, uno shader per zona. Torre 27+1
+  su 28 (al limite), condotte 23+1 su 27.
+- Sala: 48 shader. Cinque sono della nave (oblò, cono, pioggia, cerchi, schizzi); quelli della grande onda e dell'ombra ci sono solo mentre si
+  vedono. Chi porta gli altri lo dice `tests/nave/sonda_shader_sala.gd`: cinque vengono dalla torta, uno dalla flotta, uno dalle rapide.
+- Il costo vero sulla scheda video non è misurato: qui c'è solo il renderer software.
+- Fogli: `foglio_C.jpg` (prima e dopo, preset alto) e `foglio_D_basso.jpg`. Lo scatto delle condotte è di prima dell'ultimo ritocco ai rivoli.
