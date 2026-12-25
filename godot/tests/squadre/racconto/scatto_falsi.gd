@@ -54,19 +54,13 @@ func _run() -> void:
 	await _scatta(cam, fuori + "/f_3a.jpg", c.call(3), 1.0)
 	await get_tree().create_timer(0.28).timeout
 	await _scatta(cam, fuori + "/f_3b.jpg", c.call(3), 1.0)
-	await get_tree().create_timer(3.4).timeout
+	await get_tree().create_timer(1.1).timeout
+	await _scatta(cam, fuori + "/f_3c.jpg", c.call(3), 1.0)      # la prova venuta male
+	await get_tree().create_timer(3.6).timeout
+	await _scatta(cam, fuori + "/f_3d.jpg", c.call(3), 1.0)      # il vero
 	await _scatta(cam, fuori + "/f_1b.jpg", c.call(1), 1.5)
 	d.incroci[4].falso.aggiungi_lei(2)
 	await _scatta(cam, fuori + "/f_4.jpg", c.call(4), 1.5)
-	var q := QuadroAppello.nuovo()
-	q.position = Vector3(c.call(1), 1.5, 0.0)
-	add_child(q)
-	for f: Node3D in [d.incroci[1].falso, d.incroci[1].vero]:
-		f.visible = false
-	await _scatta(cam, fuori + "/q_0.jpg", c.call(1), 1.9)
-	q.accendi(6.0)
-	await get_tree().create_timer(2.0).timeout
-	await _scatta(cam, fuori + "/q_1.jpg", c.call(1), 1.9)
 	print("scatti fatti")
 	get_tree().quit()
 
