@@ -35,6 +35,8 @@ func _run() -> void:
 	cam.make_current()
 	var prima := a[5].split(",")
 	cam.look_at_from_position(Vector3(float(prima[1]), float(prima[2]), float(prima[3])), Vector3(float(prima[4]), float(prima[5]), float(prima[6])))
+	if z is SalaSottomarino:
+		z.costruisci()
 	# (mentre si costruisce non si disegna: col renderer software trecento fotogrammi sono dieci minuti)
 	get_viewport().disable_3d = true
 	for i in int(a[2]):
@@ -52,6 +54,8 @@ func _run() -> void:
 		luci.sipario.visible = false      # (il sipario d'acqua li copre)
 		luci.riaccendi()
 		print("teli appesi: %d" % Nave._appesi.size())
+	if z is SalaSottomarino:
+		vesti._vesti_tunnel(z)
 	var oro := z is DepositoPremi
 	if oro:
 		vesti._vesti_deposito(z)
