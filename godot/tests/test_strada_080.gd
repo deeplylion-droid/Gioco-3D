@@ -34,6 +34,24 @@ func _ready() -> void:
 	_run.call_deferred()
 
 
+## Chi gioca tocca sempre qualcosa. La prova preme le azioni, che non mandano eventi: senza questo, dopo 65 secondi il gioco
+## crede che il mouse sia posato e il giocatore si addormenta (ColpoSonno), e resta seduto finche' non arriva un tasto.
+var _tocca := 0.0
+
+
+func _process(delta: float) -> void:
+	_tocca += delta
+	if _tocca < 5.0:
+		return
+	_tocca = 0.0
+	for giu in [true, false]:
+		var e := InputEventKey.new()
+		e.keycode = KEY_F20
+		e.physical_keycode = KEY_F20
+		e.pressed = giu
+		Input.parse_input_event(e)
+
+
 func check(c: bool, cosa: String) -> void:
 	if c:
 		_ok += 1
@@ -703,13 +721,17 @@ func _salto(v: VascaShow, w: Vector3, stacca: Callable) -> bool:
 	Input.action_release(&"move_forward")
 	Input.action_release(&"jump")
 	if not r and p:
-		print("  (salto verso %s: sei a %s, in acqua %s)" % [w, _qui(v).snapped(Vector3.ONE * 0.1), p.nuoto.attivo()])
+		print("  (salto verso %s: sei a %s, in acqua %s, comandi %s, scena %s, scaletta %s, velocita' %s%s)" % [w, _qui(v).snapped(Vector3.ONE * 0.1), p.nuoto.attivo(), p.input_enabled,
+				v.regia.scena, p.is_on_ladder(), p.velocity.snapped(Vector3.ONE * 0.1), s.contro_chi()])
 	return r
 
 
 ## Il getto su un punto della vasca alzando la mira a tentativi, come chi gioca. Se la tanica si vuota si torna a bere.
 func _spara_alto(v: VascaShow, q: Vector3, f: Callable, max_s := 9.0) -> bool:
 	var fatto := false
+	# (prima si guarda, poi si preme: se no il primo getto va dove si guardava prima, e alle campane suonava il do)
+	p.look_at_point(v.to_global(q))
+	await s.passi(12)
 	Input.action_press(&"spray")
 	for i in int(max_s * 60):
 		if p == null:
@@ -1216,7 +1238,7 @@ func _tunnel() -> bool:
 			print("  (a %.0f m lei e' davanti, a %.1f m: getto in faccia, %.1f l)" % [sp, t.lei_s - sp, _acqua()])
 			if _acqua() < 4.0:
 				var qua := t.punto(sp)
-				var bordo := qua + t.destra(sp) * signf(float(pr[1])) * (t.canale - 0.9)
+				var bordo := qua + t.destra(sp) * signf(float(pr[1])) * (t.canale - 0.6)
 				await s.aspira(Vector3(bordo.x, t.acqua, bordo.z), 12.0, 1.2)
 			Input.action_press(&"spray")
 			while p != null and not GameState.is_dying and t.mosse.passo in [&"sale", &"aspetta", &"scatto"] and _acqua() > 0.1:
@@ -1236,7 +1258,7 @@ func _tunnel() -> bool:
 			s.molla()
 			if _acqua() < 4.0:      # (a secco: una sorsata dal canale, poi il getto)
 				var qua := t.punto(sp)
-				var bordo := qua + t.destra(sp) * signf(float(pr[1])) * (t.canale - 0.9)
+				var bordo := qua + t.destra(sp) * signf(float(pr[1])) * (t.canale - 0.6)
 				await s.aspira(Vector3(bordo.x, t.acqua, bordo.z), 8.0, 1.0)
 				tempo += 0.8
 				print("  (a %.0f m: a secco con lei a %.1f m, bevuto fino a %.1f l)" % [sp, t._s_bersaglio - t.lei_s, _acqua()])
@@ -1252,7 +1274,7 @@ func _tunnel() -> bool:
 			continue
 		if _acqua() < 5.0 and t.lei_stato == SalaSottomarino.Lei.RESPINTA:
 			var centro := t.punto(sp)
-			centro += t.destra(sp) * signf(float(pr[1])) * (t.canale - 0.9)
+			centro += t.destra(sp) * signf(float(pr[1])) * (t.canale - 0.6)
 			await s.aspira(Vector3(centro.x, t.acqua, centro.z), 16.0, 1.6)
 			tempo += 1.0
 		# l'attraversamento prima di un ostacolo dalla nostra parte
@@ -1385,7 +1407,7 @@ func _ricaccia(t: SalaSottomarino, sp: float, fianco: float) -> void:
 	s.molla()
 	if _acqua() < 4.0:
 		var qua := t.punto(sp)
-		var bordo := qua + t.destra(sp) * signf(fianco) * (t.canale - 0.9)
+		var bordo := qua + t.destra(sp) * signf(fianco) * (t.canale - 0.6)
 		await s.aspira(Vector3(bordo.x, t.acqua, bordo.z), 8.0, 1.0)
 	Input.action_press(&"spray")
 	for i in 150:
@@ -1438,6 +1460,11 @@ func _attraversa(t: SalaSottomarino, gs: Array, lato: float) -> bool:
 				break      # (in acqua: si va a guado all'altra banchina)
 			p.set_look(atan2(-d.x, -d.z), 0.0)
 			Input.action_press(&"move_forward")
+			# (i salti lunghi si fanno di corsa)
+			if d.length() > 4.0:
+				Input.action_press(&"sprint")
+			elif p.is_on_floor():
+				Input.action_release(&"sprint")
 			var v := d.normalized()
 			var davanti := p.global_position + v * 0.5
 			var q := p.get_world_3d().direct_space_state.intersect_ray(PhysicsRayQueryParameters3D.create(davanti + Vector3.UP * 1.0, davanti + Vector3.DOWN * 0.35, p.collision_mask, [p.get_rid()]))
