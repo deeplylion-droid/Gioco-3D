@@ -23,6 +23,14 @@ const PASSO_PER_MANO := 0.66
 @export var chi := Chi.ROSSO
 
 
+## I file che si carica da solo entrando nell'albero: chi lo mette in scena mentre si gioca li chiede prima al thread.
+static func file_suoi() -> Array:
+	var out: Array = [CORPO, APERTO, CUBO]
+	for n in NOMI:
+		out.append(DIR + "testa_%s.glb" % n)
+	return out
+
+
 func _enter_tree() -> void:
 	if get_node_or_null(^"Calmo"):
 		return
