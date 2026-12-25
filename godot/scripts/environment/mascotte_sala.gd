@@ -47,20 +47,28 @@ var _lampadina_spenta: StandardMaterial3D
 
 func _ready() -> void:
 	for s in STATUE:
-		_metti_statua(s)
+		CodaSala.fai(self, _metti_statua.bind(s))
 	for j in JILLY:
-		var ob := (load(j.modello) as PackedScene).instantiate() as Node3D
-		ob.name = j.nome
-		add_child(ob)
-		ob.transform = Transform3D(Basis.looking_at(-j.normale, Vector3.UP), j.pos)
-		Posa.fissa_al_muro(ob, j.normale, -float(j.get("affondo", 0.0)))
-		_accendi_lampade(ob)
+		CodaSala.fai(self, _metti_jilly.bind(j))
+	CodaSala.fai(self, _tifo)
+
+
+func _tifo() -> void:
 	GameState.luci_cambiate.connect(func(_f): _aggiorna_lampade())
 	# (visione «bambini e squalo», 7: al buio il pollice in giù, e si voltano verso di lei)
 	var tifo := StatueTifo.new()
 	tifo.name = "Tifo"
 	add_child(tifo)
 	_aggiorna_lampade()
+
+
+func _metti_jilly(j: Dictionary) -> void:
+	var ob := (load(j.modello) as PackedScene).instantiate() as Node3D
+	ob.name = j.nome
+	add_child(ob)
+	ob.transform = Transform3D(Basis.looking_at(-j.normale, Vector3.UP), j.pos)
+	Posa.fissa_al_muro(ob, j.normale, -float(j.get("affondo", 0.0)))
+	_accendi_lampade(ob)
 
 
 func _metti_statua(s: Dictionary) -> void:
@@ -80,7 +88,7 @@ func _metti_statua(s: Dictionary) -> void:
 		if m == null:
 			continue
 		var cs := CollisionShape3D.new()
-		cs.shape = FormeTenute.trimesh(m)   # (tenuta fra una ripartenza e l'altra)
+		cs.shape = FormeTenute.leggera(String(mi.name), m)   # (semplificata, e tenuta fra una ripartenza e l'altra)
 		corpo.add_child(cs)
 		cs.global_transform = (mi as MeshInstance3D).global_transform
 	# Sotto le braccia alzate non si passa: un cilindro largo quanto la parte che sporge di più fino a 2 m

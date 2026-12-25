@@ -56,7 +56,7 @@ var _cam_attr_prima: CameraAttributes
 func _ready() -> void:
 	_ambienti = get_parent().get_node_or_null(percorso_ambienti) as Node3D
 	# Le luci le crea interni.gd nel suo _ready, che arriva dopo quello dei figli.
-	_prepara.call_deferred()
+	CodaSala.dopo(self, _prepara)
 
 
 func _prepara() -> void:
@@ -234,12 +234,11 @@ func _sotto_il_soffitto(neon: Node3D, luce: Light3D, _fondo: float, meshes: Arra
 	var soffitto := INF
 	var da := Vector3(p.x, p.y - 0.3, p.z)
 	for mi in grandi:
-		var f := mi.mesh.get_faces()
-		var xf := mi.global_transform
-		for i in range(0, f.size(), 3):
-			var hit: Variant = Geometry3D.ray_intersects_triangle(da, Vector3.UP, xf * f[i], xf * f[i + 1], xf * f[i + 2])
-			if hit != null and (hit as Vector3).y < soffitto:
-				soffitto = (hit as Vector3).y
+		# (la TriangleMesh che tiene Posa, già pronta: scorrere a mano tutti i triangoli costava 50 ms a lampada)
+		var inv := mi.global_transform.affine_inverse()
+		var hit := Posa._triangoli_di(mi.mesh).intersect_ray(inv * da, inv.basis * Vector3.UP)
+		if not hit.is_empty():
+			soffitto = minf(soffitto, (mi.global_transform * (hit["position"] as Vector3)).y)
 	if soffitto == INF or soffitto >= cima:
 		return   # la plafoniera è già sotto il soffitto
 	var giu := cima - soffitto + 0.005

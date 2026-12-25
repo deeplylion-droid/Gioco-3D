@@ -129,19 +129,9 @@ func _costruisci() -> void:
 	_vetro.sorting_offset = VETRO_SOPRA_IL_VOLUME
 	_vetro_mat = ShaderMaterial.new()
 	_vetro_mat.shader = VETRO_SHADER
-	var nt := NoiseTexture2D.new()
-	nt.seamless = true
-	nt.noise = FastNoiseLite.new()
-	nt.noise.frequency = 0.06
-	nt.noise.fractal_octaves = 4
-	nt.noise.seed = hash(str(get_path())) % 1000
-	var st := NoiseTexture2D.new()
-	st.seamless = true
-	st.width = 256
-	st.height = 256
-	st.noise = FastNoiseLite.new()
-	st.noise.frequency = 0.05
-	st.noise.fractal_octaves = 3
+	# (pronte da AnticipoSala: NoiseTexture2D le calcolava adesso, a schermo fermo)
+	var nt := RumoreTenuto.dai(512, 0.06, 4, seme(str(get_path())))
+	var st := RumoreTenuto.dai(256, 0.05, 3)
 	_vetro_mat.set_shader_parameter("noise_tex", nt)
 	_vetro_mat.set_shader_parameter("streak_tex", st)
 	_vetro_mat.set_shader_parameter("grime", sporco)
@@ -150,6 +140,11 @@ func _costruisci() -> void:
 	_vetro_mat.set_shader_parameter("waterline_local", s.y * mf - s.y * 0.5)
 	_vetro.material_override = _vetro_mat
 	add_child(_vetro, false, Node.INTERNAL_MODE_FRONT)
+
+
+## Il rumore di ogni vetro è suo: dal posto che ha nell'albero.
+static func seme(via: String) -> int:
+	return hash(via) % 1000
 
 
 ## Il vetro asciutto e opaco di polvere degli acquari vuoti (0 pulito, 1 polveroso).

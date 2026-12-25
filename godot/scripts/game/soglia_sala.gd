@@ -54,7 +54,7 @@ func _ready() -> void:
 	a.body_entered.connect(func(corpo: Node3D) -> void:
 		if corpo is Player and not GameState.is_restoring():
 			comincia())
-	_prepara.call_deferred()
+	CodaSala.dopo(self, _prepara)     # (dopo LuciSala, che decide quali neon vivono)
 
 
 ## La pozza: 4 x 3 m, dove dagli occhi di chi entra la cupola si specchia intera.
