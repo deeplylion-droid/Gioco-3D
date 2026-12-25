@@ -123,6 +123,7 @@ func azzera() -> void:
 	_visti.clear()
 	_progressi.clear()
 	_cartoline.clear()
+	_meraviglie.clear()
 	tempo = 0.0
 	cerotti_regalati = 0
 	tensione = 0.0
@@ -177,6 +178,35 @@ func chiedi_colpo(id: StringName) -> bool:
 	_metti(Stato.COLPO)
 	_ascolta_fra(DOPO_UN_COLPO.x)
 	return true
+
+
+## Una meraviglia chiede di partire (la grande onda, l'ombra sulla cupola, il ricordo dell'acqua): una volta per partita, mai con lei
+## vicina, mai a meno di tre minuti da un'altra. Sì: è già segnata e salvata. Se dice no si può richiedere più tardi. L'ordine è in
+## docs/visione/scaletta_080.md. Spento il Regista risponde no: nei test non parte niente da solo.
+const FRA_MERAVIGLIE := 180.0
+var _meraviglie := {}
+
+
+func chiedi_meraviglia(id: StringName) -> bool:
+	if not attivo or _visti.has(id) or not _si_gioca() or GameState.is_dying or legge() or lei_comanda() \
+			or stato in [Stato.COPIONE, Stato.COLPO, Stato.FINTA, Stato.SILENZIO] or not _colpi_vicini.is_empty():
+		return false
+	for m in _meraviglie:
+		if tempo - float(_meraviglie[m]) < FRA_MERAVIGLIE:
+			return false
+	_meraviglie[id] = tempo
+	fatto(id, 3)
+	return true
+
+
+## Chi mostra una meraviglia scritta, che parte comunque (la traversata), la segna: le altre stanno lontane.
+func meraviglia(id: StringName) -> void:
+	_meraviglie[id] = tempo
+
+
+## Secondi dall'ultimo evento, colpo o meraviglia.
+func da_un_evento() -> float:
+	return tempo - _ultimo
 
 
 ## Dopo un colpo la nave si abbassa e resta il tuo respiro. Non è il silenzio vero: quello vuol dire che lei esce adesso.
@@ -588,7 +618,7 @@ func _notification(cosa: int) -> void:
 # --- Salvataggio ----------------------------------------------------------------------------
 
 func save_state() -> Dictionary:
-	return {"seme": seme_partita, "tempo": tempo, "cerotti": cerotti_regalati, "mente": mente.save_state(), "visti": _in_testo(_visti), "progressi": _in_testo(_progressi),
+	return {"seme": seme_partita, "tempo": tempo, "cerotti": cerotti_regalati, "mente": mente.save_state(), "visti": _in_testo(_visti), "meraviglie": _in_testo(_meraviglie), "progressi": _in_testo(_progressi),
 			"cartoline": _in_testo(_cartoline)}
 
 
@@ -599,13 +629,14 @@ func load_state(data: Dictionary) -> void:
 		_visti.clear()
 		_progressi.clear()
 		_cartoline.clear()
+		_meraviglie.clear()
 		tempo = float(data.get("tempo", 0.0))
 		seme_partita = int(data.get("seme", seme_partita))
 		_nuova_mente()
 		mente.load_state(data.get("mente", {}))
 		_ultimo = tempo
 	cerotti_regalati = maxi(int(data.get("cerotti", 0)), cerotti_regalati if stessa else 0)
-	for coppia in [[_visti, "visti"], [_progressi, "progressi"], [_cartoline, "cartoline"]]:
+	for coppia in [[_visti, "visti"], [_progressi, "progressi"], [_cartoline, "cartoline"], [_meraviglie, "meraviglie"]]:
 		var d: Dictionary = data.get(coppia[1], {})
 		for k in d:
 			if not coppia[0].has(StringName(k)):
