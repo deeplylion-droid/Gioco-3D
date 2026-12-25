@@ -43,8 +43,11 @@ d.entrato_sbagliato(1)      # dal varco sulla strada sbagliata, vicino alla buca
 d.tornato(1)                # ogni volta che si rientra nella cella: il foglio cambia, ma solo se non lo si sta guardando
 ```
 Marker sulla faccia del muro, +Z in fuori, centro del foglio a 1,1-1,25 m. Le frecce sono disegnate per chi guarda il foglio: J1 vero avanti, falso a
-destra · J2 vero a destra, falso a sinistra · J3 falso a destra, vero avanti · J4 vero avanti (notte), falso a destra (alba). Se la pianta cambia si
+destra · J2 vero a destra, falso a sinistra · J3 falso a sinistra, vero avanti · J4 vero a destra (notte), falso a sinistra (alba), con la grata del cubo in faccia. Se la pianta cambia si
 rigenerano: tabella `FOGLI` in `assets_src/scarabocchi/racconto.py falsi`. Il bambino del J4: `DiceNo` come figlio del cubo, con `foglio` = il falso.
+La pianta e gli errori stanno in `StradaFalsi` (coordinate della zona): `muri()` dà ogni lato delle celle (varco, muro, quinta, grata), `buche()` le buche
+nella griglia, `posto(n, vero)` i fogli; `prepara(acqua, boccaporti)` mette i fogli e poi segue chi gioca da sola, senza Area3D. `quinta(n)`: aprite il rientro, nessuno
+lo guarda. Prova: `test_strada_falsi.gd`.
 Quale è falso non lo dice nessuno, nemmeno il mirino. Prova: `test_disegni_falsi.gd`.
 
 ## L'appello
