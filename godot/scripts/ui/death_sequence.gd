@@ -161,7 +161,8 @@ func _comincia_presa(quale: StringName) -> void:
 	if p:
 		_camera_da = p.camera.global_transform
 	_crea_anello()
-	_presa.comincia(_lei as MedusaAffacciata, _camera_da, quale)
+	var specchio := AcquaDiLei.chi_la_usa()
+	_presa.comincia(_lei as MedusaAffacciata, _camera_da, quale, specchio.pelo_a(specchio._punto) if specchio and specchio._punto else NAN)
 
 
 func _process(delta: float) -> void:

@@ -1,20 +1,29 @@
 class_name LeiTiRifa
 extends Node
 ## L'oblò del personale: lei è di spalle, un braccio teso, una lancia che non c'è, e rifà i tuoi primi secondi con lo
-## zaino (RegistroGesti, ImitaGesti). Quando finisce rimette la mano sul petto, si gira, viene al vetro e aspetta.
+## zaino (RegistroGesti, ImitaGesti). Quando finisce rimette la mano sul petto e si gira. E adesso ti copia dal vivo, mezzo
+## secondo dopo di te. Poi, mentre stai fermo, una volta sola, lo fa **prima** di te. La pupilla diventa un punto; abbassa
+## il braccio, viene al vetro e aspetta.
 ## Se distogli lo sguardo prima, è sparita. Una volta sola. Si attacca da sola all'oblò col nome giusto
 ## ([constant OBLO]); per un altro oblò: oblo.add_child(LeiTiRifa.new()). Se eri sempre fermo, l'oblò fa come prima.
-## Spenta fino alla 0.8.0 (direttore, 24 dicembre): si accende con LeiTiRifa.acceso = true.
+## Accesa dalla 0.8.0. Indietro: LeiTiRifa.acceso = false.
 
 const OBLO := &"ObloPersonale"
-static var acceso := false
+static var acceso := true
 
-enum Fase { ASPETTA, DI_SPALLE, RIFA, SI_GIRA, AL_VETRO, FINITA }
+enum Fase { ASPETTA, DI_SPALLE, RIFA, SI_GIRA, AL_VETRO, FINITA, COPIA, PRIMA, VIENE }
 var fase := Fase.ASPETTA
 ## Quanto è di sbieco, di spalle (gradi): il braccio teso si stacca dal corpo.
 const SBIECO := 52.0
 ## Il collo al centro del vetro, tanto indietro (m).
 const DIETRO := 0.8
+## Di fronte, mentre ti copia: più indietro, il braccio teso non deve toccare il vetro (m).
+const INDIETRO := 1.55
+## Mentre ti copia la sua luce indietreggia con lei (m): se resta al vetro il viso e il braccio si perdono nel nero.
+const LUCE_INDIETRO := 0.85
+const MEZZO_SECONDO := 0.5
+## Quanto ti copia prima di farlo lei: almeno questi secondi e due gesti tuoi, o comunque dopo i secondi massimi.
+const COPIA := Vector2(4.5, 11.0)
 ## Spostata verso il bordo (m): nel vetro ci deve stare anche il braccio.
 const DI_LATO := -0.13
 
@@ -24,6 +33,8 @@ var _clip := {}
 var _t := 0.0
 var _luce0 := Vector3.ZERO
 var _da := Transform3D.IDENTITY
+var _fronte := Transform3D.IDENTITY
+var _fermo := 0.0
 
 
 static func aggancia_a(n: Node) -> void:
@@ -69,6 +80,9 @@ func _comparsa() -> void:
 	var lato := Vector3.UP.cross(_o.normale())
 	var dove := _o.centro_vetro() - _o.normale() * DIETRO + Vector3.UP * 0.02 - lato * DI_LATO
 	l.lei.global_transform = Transform3D(base, dove - base * rel)
+	# (dove starà di fronte, a braccio teso)
+	var fronte := l.global_basis
+	_fronte = l.global_transform.affine_inverse() * Transform3D(fronte, _o.centro_vetro() - _o.normale() * INDIETRO + Vector3.DOWN * 0.10 - fronte * rel)
 	l.lei.segui_con_la_testa(0.0, 0.01)
 	# La sua luce fra il vetro e lei, in alto: disegna la schiena, i capelli e il braccio teso.
 	_luce0 = l._luce.position
@@ -80,6 +94,7 @@ func _comparsa() -> void:
 func _vai(f: Fase) -> void:
 	fase = f
 	_t = 0.0
+	_fermo = 0.0
 	if f == Fase.SI_GIRA and _o.lei and _o.lei.lei:
 		_da = _o.lei.lei.transform
 
@@ -104,16 +119,54 @@ func _process(delta: float) -> void:
 				return
 			var k := clampf(_t / 1.7, 0.0, 1.0)
 			var e := k * k * (3.0 - 2.0 * k)
-			if _t - delta < 0.5 and _t >= 0.5:
+			var b := _da.basis.get_rotation_quaternion().slerp(_fronte.basis.get_rotation_quaternion(), clampf(e * 1.2, 0.0, 1.0))
+			l.lei.transform = Transform3D(Basis(b), _da.origin.lerp(_fronte.origin, e))
+			l._luce.light_energy = move_toward(l._luce.light_energy, 2.7, delta)
+			var luce_qui := _o.centro_vetro() - _o.normale() * LUCE_INDIETRO + Vector3.UP * 0.22
+			l._luce.global_position = l._luce.global_position.lerp(luce_qui, 1.0 - exp(-3.0 * delta))
+			if l.lei.vivo and _t <= delta * 1.5:
+				l.lei.vivo.mette(&"luce", 1.0, 1.2)
+			if k >= 1.0:
+				_im.specchio(MEZZO_SECONDO)
+				_vai(Fase.COPIA)
+		Fase.COPIA:
+			var g := GameState.player
+			var fermo := g and is_instance_valid(g) and _sta_fermo()
+			_fermo = _fermo + delta if fermo else 0.0
+			if (_t > COPIA.x and _im.rifatti >= 2 or _t > COPIA.y) and _fermo > 0.8:
+				_im.prima_di_te()
+				_vai(Fase.PRIMA)
+		Fase.PRIMA:
+			# (l'ha fatto prima lei: se ne accorge anche lei)
+			if _t - delta < 1.15 and _t >= 1.15:
+				if l.lei.vivo:
+					l.lei.vivo.pupilla_a(0.5, 0.12)
+			if _t > 2.3:
+				_im.smetti()
+				_vai(Fase.VIENE)
+		Fase.VIENE:
+			if _im.peso > 0.01:
+				_t = 0.0
+				return
+			if _t <= delta * 1.5:
 				l._anima("oblo_schiacciata", 1.1)
-			# in arco: prima si volta, poi viene al vetro
-			var b := _da.basis.get_rotation_quaternion().slerp(Quaternion.IDENTITY, clampf(e * 1.35, 0.0, 1.0))
-			l.lei.transform = Transform3D(Basis(b), _da.origin.lerp(Vector3.ZERO, smoothstep(0.35, 1.0, k)))
-			l._luce.light_energy = move_toward(l._luce.light_energy, 4.0, delta)
+				if l.lei.vivo:
+					l.lei.vivo.lascia(&"pupilla")
+					l.lei.vivo.lascia(&"luce")
+			var k := clampf(_t / 1.6, 0.0, 1.0)
+			var e := k * k * (3.0 - 2.0 * k)
+			l.lei.transform = _fronte.interpolate_with(Transform3D.IDENTITY, e)
 			l._luce.position = l._luce.position.lerp(_luce0, 1.0 - exp(-3.0 * delta))
 			if k >= 1.0:
 				l.lei.transform = Transform3D.IDENTITY
 				_vai(Fase.AL_VETRO)
+
+
+## Non ti muovi e non spari: adesso tocca a lei.
+func _sta_fermo() -> bool:
+	var a := RegistroGesti.quando(0.0)
+	var b := RegistroGesti.quando(0.3)
+	return not a.is_empty() and float(a.getto) < 0.2 and float(a.passo) < 0.4 and absf(wrapf(float(a.yaw) - float(b.yaw), -PI, PI)) < 0.06
 
 
 func _staccata() -> void:
@@ -122,6 +175,8 @@ func _staccata() -> void:
 	var l := _o.lei
 	if is_instance_valid(_im):
 		_im.smetti()
+	if l and l.lei and l.lei.vivo:
+		l.lei.vivo.lascia(&"luce")
 	if l and l.lei and fase != Fase.AL_VETRO:
 		var tw := create_tween()
 		tw.tween_property(l.lei, ^"transform", Transform3D.IDENTITY, 0.3)

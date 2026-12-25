@@ -3,7 +3,10 @@
 - due script hanno lo stesso class_name (il gioco non compila più: è successo con Corpo il 24 dicembre);
 - project.godot ha due volte la stessa voce (un autoload, una globale degli shader): Godot tiene l'ultima senza dirlo;
 - due file di res://lingue/ traducono la stessa frase in modo diverso;
-- un innesto sta in una zona che non esiste, o il suo nome non è <ordine>_<squadra>_<cosa>.tscn: nessuno lo monterebbe.
+- un innesto sta in una zona che non esiste, o il suo nome non è <ordine>_<squadra>_<cosa>.tscn: nessuno lo monterebbe;
+- una funzione anonima è collegata a un singleton del motore (Input, RenderingServer...): se non usa self appartiene allo
+  script e non a un nodo, resta collegata oltre la chiusura degli script, e uscendo il motore si interrompe (codice 134,
+  «corrupted size vs. prev_size»: Tasti, 25 dicembre). Ci va un metodo del nodo, che si stacca da solo.
 Uso: python3 tools/ci/fondamenta.py godot"""
 import collections
 import csv
@@ -15,12 +18,20 @@ import sys
 P = sys.argv[1]
 male = []
 
+SINGLETON = "Input|InputMap|RenderingServer|AudioServer|DisplayServer|PhysicsServer[23]D|NavigationServer[23]D|TranslationServer|" \
+    "ProjectSettings|ThemeDB|XRServer|CameraServer|Engine|OS|Time"
+ANONIMA = re.compile(rf"^[^#\n]*\b({SINGLETON})\.(?:\w+\.connect\(\s*|connect\([^,\n]+,\s*)func\b", re.M)
+
 classi = collections.defaultdict(list)
 for r, sotto, file in os.walk(P):
     sotto[:] = [d for d in sotto if d != ".godot"]
     for f in file:
         if f.endswith(".gd"):
-            m = re.search(r"^class_name\s+(\w+)", open(os.path.join(r, f), encoding="utf-8").read(), re.M)
+            testo = open(os.path.join(r, f), encoding="utf-8").read()
+            for a in ANONIMA.finditer(testo):
+                male.append(f"{os.path.relpath(os.path.join(r, f), P)}:{testo.count(chr(10), 0, a.start()) + 1}: funzione anonima collegata a "
+                            f"{a[1]}: ci va un metodo del nodo (se no il gioco può interrompersi uscendo, codice 134)")
+            m = re.search(r"^class_name\s+(\w+)", testo, re.M)
             if m:
                 classi[m[1]].append(os.path.relpath(os.path.join(r, f), P))
 male += [f"class_name {c} in {len(f)} script: {', '.join(f)}" for c, f in classi.items() if len(f) > 1]

@@ -33,6 +33,50 @@ per ogni uscita, poi `Lei.guida[zona] = true`. Senza un riparo raggiungibile a p
 - `foglio_acqua_pozze_prima_taratura.jpg`: il bagliore bruciava sul bianco. Dopo è stato abbassato (16 -> 9) e reso più rosa,
   ma non riguardato.
 
+## 0.8.0, prima tappa (25 dicembre)
+
+- **L'acqua parla:** `Lei` chiama `LinguaAcqua` a ogni cambio di segno; la calma si dice sempre, anche con l'avviso annullato
+  (`test_lei_api`).
+- **La morte col viso** (`morte_lei.gd`), coi gesti veri di jilly-corpo. La prima che uccide resta la fauce. Poi: ti ha visto
+  la luce → *la pupilla*; le hai dato le spalle → *l'abbraccio*; ti hanno tradito i rumori → *il polso*: ti prende per lo
+  stivale, due colpetti, alza il viso, ti porta giù. Nessuna lampada davanti a lei: si accende la campana. L'orizzonte non rolla.
+- **«Ce l'hai»** (`ce_l_hai.gd`): il primissimo tocco non uccide. Vale solo dove esce intera, non nelle pozze.
+- **La conta** (`conta_lei.gd`, `test_conta`): pronta per il deposito, senza la stanza. Impara: guarda per primo dove ti eri
+  nascosto; se ci sei ancora fa cucù; la terza volta il riparo te lo porta via.
+- **Ti imita all'oblò** (`lei_ti_rifa.gd`): accesa. Rifà i tuoi primi secondi di spalle, si volta, ti copia dal vivo con mezzo
+  secondo di ritardo, e una volta sola lo fa prima di te.
+- **La partita intera** (`tests/partita_intera.gd`, `assets/lei/incontri.json`, `tools/mente/grafico_tensione.py`,
+  `docs/visione/scatti/jilly-mente/tensione.svg`): attenzione, solo rapide, fiume, pozze e acquari simulano la mente; altrove la
+  linea ricopia la curva del regista. I secondi degli incontri sono stime mie: ogni squadra corregga la sua riga.
+
+| Simulazione, 40 partite per tipo | attento | normale | rumoroso |
+|---|---|---|---|
+| secondi in cui la si vede, tutta la partita | 778 | 709 | 705 |
+| prima dell'atto IV (tetto del canone: 240 s «intera») | 448 | 380 | 375 |
+| volte in cui compare | 29 | 23 | 26 |
+| attesa mediana fra due comparse (s) | 127 | 162 | 142 |
+| respiri di almeno 45 s | 8 | 8 | 7 |
+
+Che cosa dice: prima dell'atto IV la si vede troppo, e un quarto viene dallo show da solo (100 s stimati). La prima comparsa vera
+arriva dopo circa 27 minuti (la bambola della sala non è contata). Fra il minuto 67 e l'82 ci sono quattro scene grosse di fila.
+
+## 0.8.0, seconda tappa (25 dicembre)
+
+| Che cosa | Dove | Come si torna indietro |
+|---|---|---|
+| I due modi di guardarti: fino all'ultima nota dello show il viso ti arriva 0,6 s dopo, da lì è già dove sei | `Lei.sguardo`, `Lei.ti_riconosce()` | `CURIOSA = 0` |
+| La bambola dell'atto I: girata verso dov'eri, ferma finché la guardi | `Lei.sguardo` con l'umore BAMBOLA | togliere la riga in `sguardo` |
+| Le rapide ascoltano: sull'asciutto viene solo se ti sente, sul bagnato la regola resta del posto | `Lei.mappa()`, `rapide_gioco.gd` | `Lei.guida[&"rapide"] = false` |
+| Le quattro mosse del tunnel scelte da come scappi (solo la scelta: le mosse le monta il tunnel) | `occhio_fuga.gd`, `Lei.mossa_tunnel()` | `Lei.fuga.mossa_fissa = &"carica"` |
+| La presa al polso scende con te, il viso resta sempre in quadro | `morte_lei.gd` | `MorteLei.prese_nuove = false` |
+| All'oblò la sua luce indietreggia con lei: la copia dal vivo adesso si legge | `lei_ti_rifa.gd` | `LeiTiRifa.acceso = false` |
+
+Scatti: `docs/visione/scatti/jilly-mente/presa_polso.jpg`, `copia_dal_vivo.jpg` (renderer software, preset basso il primo, palco di prova: valgono per
+pose e tempi, non per le luci della nave). La luce della copia dopo lo scatto è scesa da 3,6 a 2,7: non riguardata.
+
+**Non provato:** le rapide con la mente viste a schermo; i due sguardi visti a occhio; la bambola nella sala intera; «Ce l'hai» e le prese in una
+partita vera; costi e preset alto. La conta aspetta la stanza del deposito.
+
 ## Che cosa manca per la 0.8.0
 
 1. **Non fatto:** il controllo di posizionamento completo della sala. Interrotto: nello stato `ti_cerca` ha dato zero oggetti

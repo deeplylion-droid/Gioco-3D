@@ -59,6 +59,8 @@ func _vai(loc: Vector3, massimo := 900) -> bool:
 
 func _run() -> void:
 	Engine.set_meta(&"precarica_torre_spento", true)
+	# (con le rapide la rampa F2 è murata e si passa da lì: questa è la strada di riserva, che deve restare percorribile)
+	Innesti.accendi("60_rapide_innesto", false)
 	Game.pause_on_focus_loss = false
 	GameState.save_to_disk = false
 	get_tree().change_scene_to_file(LEVEL)
