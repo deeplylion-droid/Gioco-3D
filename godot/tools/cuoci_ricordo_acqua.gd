@@ -8,9 +8,11 @@ const SPOT := "res://scenes/spot/sala_spot.tscn"
 ## Il centro della piscina, poco sopra il pelo di allora: era piena fino al bordo (quota 0).
 const DA := Vector3(0.0, 0.45, 0.35)
 ## Sette posti sul bordo a sud (z 5): uno resta vuoto.
-const POSTI := [-3.9, -2.6, -1.3, 0.0, 1.3, 2.6, 3.9]
+const POSTI := [-4.3, -3.05, -1.8, -0.55, 1.15, 2.85, 4.1]
 ## Nel ricordo sono più grandi del vero: dalla spiaggia stanno a 13 metri e devono leggersi.
-const GRANDI := 1.5
+const GRANDI := 1.8
+## Lo strato dei bambini mentre si cuoce: li prende solo il controluce, così sono sagome scure col bordo acceso.
+const SAGOME := 1 << 8
 const CHI := [2, 5, 0, 1, -1, 3, 4]
 
 
@@ -34,6 +36,15 @@ func _run() -> void:
 	var acqua := sala.find_child("AcquaOnde", true, false) as Node3D
 	if acqua:
 		acqua.visible = false
+	# Jilly guarda la festa da dietro: in controluce come loro, altrimenti è lei la prima cosa che si vede
+	var ombra := StandardMaterial3D.new()
+	ombra.albedo_color = Color(0.10, 0.05, 0.04)
+	ombra.roughness = 0.55
+	ombra.rim_enabled = true
+	ombra.rim = 0.6
+	for g in sala.get_node(^"Jilly").find_children("*", "GeometryInstance3D", true, false):
+		g.material_override = ombra
+		g.layers = SAGOME
 	seed(7)
 	var i := 0
 	for x: float in POSTI:
@@ -41,13 +52,15 @@ func _run() -> void:
 			var b := AttoreFinale.crea(CHI[i])
 			sala.add_child(b)
 			b.global_transform = Transform3D(Basis(Vector3.UP, PI + randf_range(-0.12, 0.12)).scaled(Vector3.ONE * GRANDI), Vector3(x, 0.02, 5.22))
+			for g in b.find_children("*", "GeometryInstance3D", true, false):
+				g.layers = SAGOME      # strati: solo per la cottura
 			for p in b.pose:
 				p.giu = 1.0
 				p.mira = DA
 				p.guarda = 0.9
 		i += 1
 	var vp := SubViewport.new()
-	vp.size = Vector2i(lato, lato)
+	vp.size = Vector2i(96, 96)      # piccola finché la sala si assesta
 	vp.use_hdr_2d = true
 	vp.msaa_3d = Viewport.MSAA_DISABLED
 	vp.render_target_update_mode = SubViewport.UPDATE_ALWAYS
@@ -69,27 +82,40 @@ func _run() -> void:
 	# il ricordo ha una luce sua, d'oro: la sala dello spot conta sull'esposizione della sua camera, qui non c'è
 	env.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
 	env.ambient_light_color = Color(1.0, 0.70, 0.40)
-	env.ambient_light_energy = 0.22
+	env.ambient_light_energy = 0.05
 	env.sdfgi_enabled = false
-	for l: Array in [[Vector3(-9, 4.5, 16.5), 9.0, 14.0], [Vector3(9, 4.5, 16.5), 9.0, 14.0], [Vector3(-17, 4, 2), 8.0, 14.0],
-			[Vector3(17, 4, 2), 8.0, 14.0], [Vector3(0, 9, 0), 5.0, 26.0], [Vector3(0, 2.4, 2.6), 5.0, 9.0]]:
+	for l: Array in [[Vector3(-9, 4.5, 16.5), 24.0, 14.0], [Vector3(9, 4.5, 16.5), 24.0, 14.0], [Vector3(-17, 4, 2), 16.0, 14.0],
+			[Vector3(17, 4, 2), 16.0, 14.0], [Vector3(0, 9, 0), 14.0, 26.0], [Vector3(-3.5, 2.2, 12.5), 18.0, 12.0], [Vector3(4.0, 2.2, 12.5), 18.0, 12.0],
+			[Vector3(0, 5.5, 13.5), 16.0, 14.0]]:
 		var o := OmniLight3D.new()
-		o.light_color = Color(1.0, 0.72, 0.38)
+		o.light_color = Color(1.0, 0.66, 0.28)
 		o.light_energy = l[1]
 		o.omni_range = l[2]
 		o.omni_attenuation = 0.8
 		o.shadow_enabled = false
 		sala.add_child(o)
 		o.global_position = l[0]
+	for l: Light3D in sala.find_children("*", "Light3D", true, false):
+		l.light_cull_mask &= ~SAGOME
+	for x: float in [-3.6, -0.6, 3.4]:
+		var o := OmniLight3D.new()
+		o.light_color = Color(1.0, 0.80, 0.48)
+		o.light_energy = 9.0
+		o.omni_range = 6.0
+		o.shadow_enabled = false
+		o.light_cull_mask = SAGOME
+		sala.add_child(o)
+		o.global_position = Vector3(x, 2.3, 7.2)
 	cam.environment = env
 	cam.global_position = DA
 	for k in 12:
 		await get_tree().process_frame
+	vp.size = Vector2i(lato, lato)
 	var striscia := Image.create_empty(lato * 6, lato, false, Image.FORMAT_RGB8)
 	var f := 0
 	for faccia in WaterEnvCapture.FACES:
 		cam.global_transform = Transform3D(Basis.looking_at(faccia[0], -(faccia[1] as Vector3)), DA)
-		for k in 3:
+		for k in 2:
 			await RenderingServer.frame_post_draw
 		var img := vp.get_texture().get_image()
 		img.flip_x()

@@ -92,7 +92,13 @@ Il blackout è al minuto 20, non al 12: per questo la bambola lavora a luci acce
 Giocatore normale 200 s, rumoroso 180 s, attento 260 s (20 oltre il tetto; il taglio delle scene da sola qui non pesa, il banco ne conosce due).
 I numeri di oggi sono in `docs/visione/scatti/jilly-mente/tensione.svg` e si rifanno con `tests/partita_intera.gd`.
 
-**Non provato:** la bambola e il tocco alle spalle mai visti a schermo; la conta vista nella stanza vera solo in tre scatti fermi, prima di
+**La bambola nella sala vera** (preset basso e alto, `bambola_sala_vera.jpg`): voltata funziona. Il tocco si legge poco, si vedono soprattutto i
+capelli: aspetta il finale nuovo di `abbraccia` (jilly-corpo), dove si sporge e ti guarda. Prima di voltarsi chiede al Regista.
+
+**Seconda fuga** (`Lei.seconda_fuga()`): da montare nel tunnel. **`LeiAlVetro`** è da parte: «Bussa col tuo ritmo» l'ha montato il regista
+(`colpo_bussa.gd`), non vanno insieme.
+
+**Non provato:** la conta vista nella stanza vera solo in tre scatti fermi, prima di
 accendere di più le mani (`conta_deposito.jpg`); dal covo al canyon ci sono 13 m, quindi si passa durante la prima conta finché i tecnici non
 montano la leva del montacarichi.
 

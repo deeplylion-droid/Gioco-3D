@@ -307,7 +307,7 @@ func prova_fra_poco(id: StringName) -> void:
 
 
 var _da_provare: StringName = &""
-## I colpi non ancora provati dal vivo (CAM 3, sei paia di piedi, l'occhio nella lente): nella partita normale non ci sono.
+## I colpi non ancora provati dal vivo (l'occhio nella lente): nella partita normale non ci sono.
 ## Li accende solo il banco degli spaventi (F9) e il loro test; va deciso prima di aprire il livello.
 var colpi_in_prova := false
 var _banco: Node = null

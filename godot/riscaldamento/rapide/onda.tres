@@ -1,0 +1,20 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://assets/rapide/shader/onda.gdshader" id="1_twt85"]
+
+[resource]
+resource_name = "campione"
+render_priority = 0
+shader = ExtResource("1_twt85")
+shader_parameter/rap_origine = null
+shader_parameter/rap_sole = null
+shader_parameter/rap_ora = null
+shader_parameter/rap_notte = null
+shader_parameter/rap_lampo = null
+shader_parameter/rap_pende = null
+shader_parameter/rap_sagoma = null
+shader_parameter/fronte = null
+shader_parameter/alto = null
+shader_parameter/rosa = null
+shader_parameter/corsa = null
+shader_parameter/lampada = null

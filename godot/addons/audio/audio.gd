@@ -97,6 +97,8 @@ const PER_CARTELLA := {
 }
 ## Taratura dei singoli suoni (sovrascrive quella della cartella). Stessi campi.
 const TARATURA := {
+	# alle spalle, a un passo: il tono non cambia mai, si sente una volta sola in tutto il gioco
+	&"ricordo_risata": [BUS_EFFETTI, 0.0, 2.0, 20.0, 0.0],
 	# «Ti rimette a posto»: a un palmo dall'orecchio, a occhi chiusi. Sul bus dell'interfaccia: la morte abbassa il mondo
 	&"ninna_nanna": [BUS_INTERFACCIA, -14.0, 0.0, 0.0, 0.0],
 	&"ninna_nanna_lontana": [BUS_INTERFACCIA, 0.0, 0.0, 0.0, 0.0],
@@ -213,6 +215,8 @@ const TARATURA := {
 }
 ## Loop sulle sorgenti: [volume dB, unit_size, max_distance].
 const LOOP_3D := {
+	# la festa che la piscina ricorda: dal pelo dell'acqua, si sente in tutta la stanza
+	&"ricordo_festa_loop": [0.0, 6.0, 45.0],
 	&"neon_ronzio_loop": [-5.0, 0.9, 8.0],
 	&"emergenza_ronzio_loop": [-6.0, 0.7, 7.0],
 	&"emergenza_rotante_loop": [-8.0, 1.2, 12.0],
@@ -1432,6 +1436,8 @@ func _esamina_senza_classe(n: Node) -> bool:
 
 
 func _collega_controllo(n: Control) -> bool:
+	if n.has_meta(&"suono_suo"):       # (le voci del titolo suonano d'acqua, MenuScena.goccia)
+		return true
 	if n is OptionButton:
 		(n as OptionButton).item_selected.connect(func(_i): suona(&"ui_scatto"))
 		(n as OptionButton).pressed.connect(func(): suona(&"ui_clic"))
@@ -1653,7 +1659,10 @@ func _collega_portello(n: Node) -> void:
 
 
 func _collega_bambini(n: Node) -> void:
-	n.connect(&"seen", func(): suona(&"stinger_bambini"))
+	# (visto da lontano, in silenzio: un'attesa e non un colpo. Lo dice chi lo mette, col meta «senza_colpo»; scaletta 0.8.0)
+	n.connect(&"seen", func():
+		if not n.has_meta(&"senza_colpo") and not n.get_parent().has_meta(&"senza_colpo"):
+			suona(&"stinger_bambini"))
 
 
 func _collega_zaino_raccolto(n: Node) -> void:

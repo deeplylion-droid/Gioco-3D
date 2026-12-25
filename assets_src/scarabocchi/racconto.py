@@ -726,8 +726,23 @@ FOGLI = {
     'j1_vero': ('su', 'giorno', 'sorriso', False), 'j1_falso': ('destra', 'giorno', 'sorriso', True),
     'j2_vero': ('destra', 'giorno', 'sorriso', False), 'j2_falso': ('sinistra', 'giorno', 'zoccolo', True),
     'j3_vero': ('su', 'tramonto', 'sorriso', False), 'j3_falso': ('sinistra', 'tramonto', 'rovescio', True),
+    'j3_prova': ('sinistra', 'tramonto', 'rovescio', True),      # (sotto il falso: la prova venuta male, FoglioStorto)
     'j4_vero': ('destra', 'notte', 'sorriso', False), 'j4_falso': ('sinistra', 'alba', 'sorriso', False),
 }
+
+
+class FoglioStorto(Foglio):
+    """La mano di chi copia e non sa disegnare: le linee vanno per conto loro, i colori escono dai bordi."""
+
+    def _px(self, pts):
+        return super()._px([(u + 0.035 * math.sin(9 * v + 2.0) + 0.018 * math.sin(31 * v + 17 * u), v + 0.030 * math.sin(8 * u + 1.0) + 0.016 * math.sin(27 * u + 11 * v)) for u, v in pts])
+
+    def forma(self, pts, dentro, bordo, lw=1.0, ang=None):
+        if dentro is not None:
+            c = np.mean(np.array(pts), axis=0)
+            fuori = [tuple(c + (np.array(q) - c) * (1.55 + 0.35 * math.sin(5 * i)) + np.array([0.045, 0.03])) for i, q in enumerate(pts)]
+            self.p.riempi(self._px(fuori), dentro, larg_mm=self.lw * 1.3, passo_mm=self.lw * 1.25, ang=ang)
+        self.riga(pts, bordo, lw * 1.25)
 
 
 def foglio_strada(f, freccia, cielo, firma, bava):
@@ -799,9 +814,9 @@ def fai_falsi():
         carta *= (1 - 0.13 * np.exp(-(d / 1.6) ** 2) + 0.05 * np.exp(-((d - 4) / 2.5) ** 2))[..., None]
     salva(Image.fromarray((np.clip(carta, 0, 1) * 255).astype(np.uint8)), 'falsi_carta.png')
 
-    def inchiostro(disegna, seme, bava):
+    def inchiostro(disegna, seme, bava, storto=False):
         p = Pastello(W * 2, H * 2, seme, mm=1.0)
-        disegna(Foglio(p, W, H, H * 0.96, False, 19.0))
+        disegna((FoglioStorto if storto else Foglio)(p, W, H, H * 0.96, False, 19.0))
         im = p.finisci()
         if bava:
             # niente grana: la bava riempie, e fa un orlo più scuro dove si è fermata
@@ -813,9 +828,11 @@ def fai_falsi():
             col = col * (1 - 0.28 * orlo[..., None]) * 0.94 + np.array([0.06, 0.0, 0.03])
             im = Image.fromarray((np.clip(np.dstack([col, pieno * 0.88]), 0, 1) * 255).astype(np.uint8), 'RGBA')
         return sbava(im.resize((W, H), Image.LANCZOS))
-    for i, (nome, (fr, ci, fi, bava)) in enumerate(FOGLI.items()):
+    semi = [n for n in FOGLI if n != 'j3_prova'] + ['j3_prova']      # (i fogli di prima tengono il loro seme)
+    for nome, (fr, ci, fi, bava) in FOGLI.items():
+        i = semi.index(nome)
         # (j4: stessa mano per tutti e due, stesso seme: cambiano solo la strada e il cielo)
-        salva(inchiostro(lambda f: foglio_strada(f, fr, ci, fi, bava), 7000 + (6 if nome.startswith('j4') else i), bava), 'falsi_%s.png' % nome)
+        salva(inchiostro(lambda f: foglio_strada(f, fr, ci, fi, bava), 7000 + (6 if nome.startswith('j4') else i), bava, nome == 'j3_prova'), 'falsi_%s.png' % nome)
 
     def lei(quanto):
         def fn(f):

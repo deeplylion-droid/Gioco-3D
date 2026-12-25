@@ -156,8 +156,8 @@ func _momento(che: String) -> void:
 		_p.set_process(false)
 		presa = MorteLei.new()
 		add_child(presa)
-		presa.tocco = d[1] == "tocco"
-		presa.comincia(AcquaDiLei._lei, _p.camera.global_transform, &"polso" if presa.tocco else StringName(d[1]), P)
+		presa.tocco = d[1] in ["tocco", "spalle"]
+		presa.comincia(AcquaDiLei._lei, _p.camera.global_transform, {"tocco": &"polso", "spalle": &"abbraccio"}.get(d[1], StringName(d[1])), P)
 	var t := 0.0
 	for s in d[2].split("/"):
 		while t < float(s):

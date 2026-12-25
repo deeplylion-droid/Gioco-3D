@@ -9,6 +9,7 @@ static func mischia(s: SchedaLuce, a: SchedaLuce, b: SchedaLuce, k: float) -> vo
 	s.alto = a.alto.lerp(b.alto, k)
 	s.basso = a.basso.lerp(b.basso, k)
 	s.energia = lerpf(a.energia, b.energia, k)
+	s.senza_nebbia = lerpf(a.senza_nebbia, b.senza_nebbia, k)
 	s.esposizione = exp(lerpf(log(maxf(a.esposizione, 0.01)), log(maxf(b.esposizione, 0.01)), k))
 	s.contrasto = lerpf(a.contrasto, b.contrasto, k)
 	s.nebbia = lerpf(a.nebbia, b.nebbia, k)
