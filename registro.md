@@ -1134,3 +1134,11 @@ Alla ripartenza, nell'ordine:
 - Mandati: apertura (spot a 1280×720 e figure integrate, se no torna l'approvato), show-vasca (scaletta, quattro bambini nei sedili, soglia), tecnici (texture 226 → 212 MB, parete, test_deposito), luce (accendere LuminoNotte e Vetrate; una sola cosa chiama nella sala al buio), jilly-mente (LeiTiRifa con Continua, accendere fa_regali), rapide (polsi).
 - Anteprima da mandare con la 0.7.0: scratchpad/foglio_080_ante.jpg (sei scatti del motore già fatti).
 - Credito: 35% alle 05:20 (circa 4% l'ora).
+
+## 25 dicembre, 06:25 UTC
+- **0.7.0**: la tredicesima (1a3c2830) ha il verdetto «esce» del collaudo ma la CI rossa per un caso di posizionamento: una paletta da spiaggia dentro il vaso della palma 0, che avevo spostato io. **Quattordicesima = 0554ae17** (lavoro/candidata-070q, CI 51735605170): solo la paletta e il vestito della bambola in infermeria. Macchie bianche al preset basso: sonde di riflesso lette prima di essere pronte (fino al fotogramma 28), coperte dal caricamento; nella 0.8.0 `frame_di_assestamento` 30.
+- **0.8.0** (lavoro/ottanta 512cde24, CI 51739110082 lanciata alle 06:24): uniti tecnici b30eed57, infermeria f6e09306, show-vasca d773ced8, atmosfera 95a83601, sala 178586b6, show-quinte 2fb22050, meccaniche 56cc8097. Mie: partenze F9 (vasca_show dentro la sala, deposito nuova, sala_buio 169, stazione), `_pausa` delle zone a pezzi, `ParetePeluche.resiste`, risorse della lanterna nel thread, test vari.
+- Signal 11 e codice 134 senza schermo: probabile renderer finto non protetto fra i thread («already initialized RID», mai nei log Vulkan).
+- Collaudo 0.8.0 superato: labirinto, infermeria, sala, tunnel, teatro, camerini. Restano rapide, deposito, torre (post-camera); show e cordone (interfaccia).
+- In arrivo: apertura, luce, jilly-mente 06:45; show-quinte (sedia) 07:00; torre (punto d'acqua a -12) 07:15; tunnel 06:30; show-vasca (tribuna) 06:30; meccaniche (tratti 1-2 e elenco); materiali 07:30.
+- Credito: 37% alle 05:49.
