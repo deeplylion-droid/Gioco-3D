@@ -544,7 +544,7 @@ func _aspetta_ripresa(attesa := true) -> void:
 		await get_tree().process_frame
 		var s := get_tree().current_scene
 		if s and s.scene_file_path != "res://scenes/ui/caricamento.tscn" and s.scene_file_path != TITOLO \
-				and GameState.player and is_instance_valid(GameState.player) and not GameState.is_restoring():
+				and GameState.player and is_instance_valid(GameState.player) and not GameState.is_restoring() and not CodaSala.attiva:
 			break
 	if attesa:
 		for i in 30:

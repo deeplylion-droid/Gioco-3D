@@ -27,7 +27,7 @@ static func dopo(chi: Object, cosa: Callable) -> void:
 
 ## La sala [param l] entra in scena un ramo per fotogramma, poi si fanno i pezzi in fila. La radice entra vuota: i suoi pezzi e quelli
 ## che aspettano la zona finita vengono dopo quelli dei rami, come quando entrava intera (prima i figli, poi lei).
-static func entra(albero: SceneTree, l: Node, ms := 6.0) -> void:
+static func entra(albero: SceneTree, l: Node, ms := 3.0) -> void:
 	attiva = true
 	# [padre, ramo]: i figli della sala, e per i rami che sono solo un raccoglitore (Sala, Gioco) i figli loro
 	var rami: Array = []
