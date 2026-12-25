@@ -9,8 +9,8 @@ extends Node3D
 const LUCI := [["AcquarioGiallo", Vector3(16.9, 4.35, -23.7), Vector3(14.9, 0.0, -17.2), 30.0], ["AcquarioBlu", Vector3(5.7, 4.35, -23.7), Vector3(5.2, 0.0, -17.0), 30.0]]
 const TINTE := {"giallo": Color(1.0, 0.62, 0.06), "blu": Color(0.06, 0.26, 1.0)}
 
-## Rimandate alla 0.8.0 (direttore creativo, 24 dicembre): si accendono qui, con AcquarioVetro.vivo.
-static var gioco := false
+## Accese dalla 0.8.0, con AcquarioVetro.vivo (viste nel motore il 25 dicembre). Indietro: false tutte e due.
+static var gioco := true
 @export var attive := true
 @export var enigma: NodePath = ^"../EnigmaAcquari"
 @export var energia := 14.0
