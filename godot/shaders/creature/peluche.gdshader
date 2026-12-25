@@ -4,6 +4,8 @@ shader_type spatial;
 // COLOR.r: quanto il vertice segue la testa. Gli occhi sono d'ottone catarifrangente: rimandano la luce solo verso chi la porta.
 render_mode diffuse_burley, specular_schlick_ggx;
 uniform sampler2D colore : source_color, filter_linear_mipmap_anisotropic, repeat_enable;
+// (i riccioli stanno nelle normali del modello vero: con pochi triangoli la lana deve sembrare la sua)
+uniform sampler2D normali : hint_normal, filter_linear_mipmap_anisotropic, repeat_enable;
 uniform vec3 collo = vec3(0.0, 0.4, 0.0);
 uniform vec3 occhio_a = vec3(0.1, 0.5, 0.2);
 uniform vec3 occhio_b = vec3(-0.1, 0.5, 0.2);
@@ -23,6 +25,8 @@ void vertex() {
 	float k = COLOR.r;
 	VERTEX = mix(VERTEX, collo + g * (VERTEX - collo), k);
 	NORMAL = normalize(mix(NORMAL, g * NORMAL, k));
+	TANGENT = normalize(mix(TANGENT, g * TANGENT, k));
+	BINORMAL = normalize(mix(BINORMAL, g * BINORMAL, k));
 }
 
 void fragment() {
@@ -30,6 +34,8 @@ void fragment() {
 	float d = min(length(v_r - occhio_a), length(v_r - occhio_b));
 	float o = smoothstep(raggio, raggio * 0.8, d);
 	ALBEDO = mix(c * mix(vec3(1.0, 0.94, 0.86), vec3(0.80, 0.84, 0.90), v_occhi.y), vec3(0.30, 0.19, 0.06), o);
+	NORMAL_MAP = texture(normali, UV).rgb;
+	NORMAL_MAP_DEPTH = 1.0;
 	ROUGHNESS = mix(0.95, 0.22, o);
 	METALLIC = 0.8 * o;
 	SPECULAR = 0.3;

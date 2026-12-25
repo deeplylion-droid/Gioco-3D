@@ -105,6 +105,9 @@ func _costruisci() -> void:
 ## Dove siamo, per il Regista (tensione) e per la nave (tempesta e aria).
 func _zone() -> void:
 	var o := ORIGINE
+	# la luce la scrive RegiaLuce: camerini chiari e caldi, teatro buio
+	add_child(ZonaLuce.nuova(&"camerini", AABB(Vector3(-54.6, -0.5, 39.0) - o, Vector3(37.5, 4.2, 10.4))))
+	add_child(ZonaLuce.nuova(&"teatro", AABB(Vector3(-62.0, -3.4, 21.8) - o, Vector3(17.0, 11.2, 23.8)), 1))
 	# Nome, centro, misure, tempesta, aria, riposo. La tensione è quella di curva.json; la tana è l'angolo di riposo dei camerini.
 	for z: Array in [[&"camerini", Vector3(-28.8, 1.6, 43.0), Vector3(24.0, 4.0, 8.6), 0.25, 0.35, false],
 			[&"camerini", Vector3(-47.8, 1.4, 47.6), Vector3(13.8, 3.2, 3.6), 0.2, 0.3, true],
@@ -245,7 +248,8 @@ func _aria() -> void:
 	s.box_projection = true
 	s.ambient_mode = ReflectionProbe.AMBIENT_COLOR
 	s.ambient_color = Color(0.30, 0.28, 0.45)
-	s.ambient_color_energy = 0.035
+	# (squadra luce: senza nebbia volumetrica manca il chiarore del faro nell'aria e attorno al telo non si vedeva dove si cammina)
+	s.ambient_color_energy = 0.035 if int(Grafica.valore("nebbia")) > 0 else 0.22
 	s.intensity = 0.5
 	s.size = Vector3(TeatroOmbre.X * 2.0 + 0.5, TeatroOmbre.ALTA - TeatroOmbre.FONDO + 0.4, TeatroOmbre.Z1 - TeatroOmbre.Z0 + 0.5)
 	s.position = Vector3(0, (TeatroOmbre.ALTA + TeatroOmbre.FONDO) * 0.5, (TeatroOmbre.Z1 + TeatroOmbre.Z0) * 0.5)

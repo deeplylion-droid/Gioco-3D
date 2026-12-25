@@ -5,7 +5,7 @@ ancora giocato la 0.8.0 dall'inizio alla fine. Lo stato «c'è» vuol dire unito
 Gli eventi piccoli del Regista (uno ogni 60-170 s, a caso) stanno in mezzo a queste righe e non sono contati qui.
 
 ## In breve
-Aggiornata il 25 dicembre, 02:00 UTC. «Guardato»: visto da me in uno scatto del motore (il ricordo dell'acqua in quello di acqua). «C'è»: acceso, non ancora guardato da me.
+Aggiornata il 25 dicembre, 02:45 UTC. «Guardato»: visto da me in uno scatto del motore (il ricordo dell'acqua in quello di acqua). «C'è»: acceso, non ancora guardato da me.
 - 99 momenti: 31 spaventi, 28 attese, 18 meraviglie, 15 sollievi, 7 tenerezze. **9 guardati, 74 accesi e da guardare, 10 scritti ma spenti o non provati, 6 mancano.**
 - **Dove il ritmo si ferma, coi soli momenti accesi:**
 
@@ -13,7 +13,7 @@ Aggiornata il 25 dicembre, 02:00 UTC. «Guardato»: visto da me in uno scatto de
 |---|---|---|---|
 | 36:48 - 44:42 | 8 min | I disegni falsi. Alle 07:00 UTC, se non sono percorribili e illuminati, il fiume va dritto in infermeria e il vuoto sparisce | fiume, racconto |
 | 72:12 - 79:36 | 7 min e mezzo | Il deposito dei premi. La quiete prima della tessera (73:00 - 75:24) è voluta: lì nessuno spavento | tecnici, bambini-squalo |
-| 103:00 - 106:00 | 3 min | La seconda fuga, con le lampade che muoiono dietro | tunnel |
+| 103:00 - 106:00 | 3 min | **È quello che manca di più.** La seconda fuga: senza canto, le lampade che muoiono dietro, il tamburo che tace | tunnel, ci lavora adesso |
 | 97:00 - 99:30 | 2 min e mezzo | È la prima fuga: ora cambia ritmo da sola. Il vuoto è solo sulla carta | fatto |
 
 - **Troppo fitto:** più niente. Il bambino in fondo al corridoio del fiume è diventato un'attesa, senza colpo sonoro.
@@ -26,6 +26,13 @@ Il grafico della tensione è `docs/visione/scatti/jilly-mente/tensione.svg` su `
 - Fra lo show e il deposito 4-5 minuti senza di lei: dalle 72:12 alla fine del deposito (78:00) qui non c'è mai. Nel deposito la caccia è all'agnellino.
 - Fra il deposito e la torre almeno 3 minuti. **Qui la scaletta non ci sta:** in mezzo ci sono la sala al buio e la fossa, dove lei è la regola. Leggo il vincolo così:
   3 minuti senza lei prima della torre, cioè dalla fossa (81:00) alla conta (89:36). Se vuol dire altro, va deciso.
+
+## Gli eventi piccoli: quanti sono davvero
+Il test della mente dice 17 eventi a partita (14-20), ma nel catalogo ce ne sono 19 mai costruiti: non danno errori, semplicemente non succedono. Contando solo quelli veri
+sono **circa 11 a partita (8-14)**, più i sei delle quinte, che esistono ma non sono nel catalogo. Deciso dal coordinatore: per la 0.8.0 resta così. Dopo i riscontri
+dell'autore: spegnere nel catalogo quelli non costruiti, aggiungere le quinte, rifare il limite del test sui numeri veri.
+Mai costruiti: disegni 3, deposito 3, infermeria 2 (sedia, negatoscopio), camerini 2, sala al buio 2, torre 2, e uno ciascuno in sala, raccordo, vasca dello show, condotte e
+stazione.
 
 ## Le meraviglie
 Regola del coordinatore: mai due nella stessa stanza a meno di 3 minuti. La fa rispettare il codice: chi vuole una meraviglia chiede `Regista.chiedi_meraviglia(&"nome")`.
@@ -160,4 +167,5 @@ Non ha un minuto: succede a chi lascia il gioco fermo per più di un minuto in u
 
 ## Deciso dal coordinatore (25 dicembre)
 I disegni falsi entrano se alle 07:00 UTC sono percorribili e illuminati. La grande onda è al portone. La piscina torna piena, senza spiegazione. `Serpentone.OTTO` è acceso.
-Il bambino del corridoio è un'attesa. La quiete prima della tessera la difende il Regista.
+`OrdineSala` si accende con `piena = false`: l'acqua della piscina è quella del ricordo. Il bambino del corridoio è un'attesa.
+Rimandati a dopo i riscontri dell'autore: il colpo 5, la mossa «sotto» del tunnel, ripartire sul posto dopo una morte. La quiete prima della tessera la difende il Regista.

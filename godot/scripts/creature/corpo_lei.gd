@@ -60,6 +60,8 @@ var _sopra := {}               # nome -> [da, a, t, durata]
 var _pupilla := 1.0
 var _hippus := 0.0
 var _scritti := {}
+var _radici: MeshInstance3D
+var _corpo: MeshInstance3D
 var _sk: Skeleton3D
 var _osso_testa := -1
 var _testa_prima := Vector3.ZERO
@@ -149,6 +151,7 @@ func _process(delta: float) -> void:
 	_metti(&"vene", maxf(_ora[&"vene"], volto.vene))
 	if capelli_molli:
 		_capelli(delta)
+	_radici_con_la_campana()
 	if _scritti.get(&"trascina") != trascina:
 		_scritti[&"trascina"] = trascina
 		for m in _mesh:
@@ -156,6 +159,21 @@ func _process(delta: float) -> void:
 	for k in _ora:
 		if k != &"pupilla" and k != &"vene":
 			_metti(k, float(_ora[k]) * (LuceDiLei.fiato if k == &"cuore" else 1.0))
+
+
+## Le radici dei tentacoli hanno le forme della campana: la seguono quando si stringe o si schiaccia (le clip e il movimento
+## secondario muovono solo lei).
+func _radici_con_la_campana() -> void:
+	if _radici == null:
+		_radici = get_parent().find_child("Medusa_Radici", true, false) as MeshInstance3D
+		_corpo = get_parent().find_child("Medusa", true, false) as MeshInstance3D
+		if _radici == null or _corpo == null:
+			return
+	for f: StringName in [&"campana_contrai", &"campana_schiaccia"]:
+		var i := _radici.find_blend_shape_by_name(f)
+		var k := _corpo.find_blend_shape_by_name(f)
+		if i >= 0 and k >= 0 and not is_equal_approx(_radici.get_blend_shape_value(i), _corpo.get_blend_shape_value(k)):
+			_radici.set_blend_shape_value(i, _corpo.get_blend_shape_value(k))
 
 
 ## I capelli: la testa parte e loro restano; si ferma e loro arrivano, passano e tornano (mezzo secondo).

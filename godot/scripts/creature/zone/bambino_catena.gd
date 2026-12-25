@@ -54,10 +54,13 @@ static func _maglia() -> Mesh:
 func _stendi(da: float, a: float) -> void:
 	var n := int((a - da) / (PASSO * 0.5))
 	_maglie.multimesh.instance_count = n
+	var tutte := []
 	for i in n:
 		var b := Basis(Vector3.UP, PI * 0.5 * (i % 2)) * Basis(Vector3.RIGHT, PI * 0.5)
 		b = Basis.from_scale(Vector3(1.0, 1.45, 1.0)) * b
-		_maglie.multimesh.set_instance_transform(i, Transform3D(b, Vector3(0, da + i * PASSO * 0.5, 0)))
+		tutte.append(Transform3D(b, Vector3(0, da + i * PASSO * 0.5, 0)))
+		_maglie.multimesh.set_instance_transform(i, tutte[i])
+	_maglie.set_meta(&"trasformazioni", tutte)      # (per il controllo di posizionamento)
 
 
 func _process(_delta: float) -> void:

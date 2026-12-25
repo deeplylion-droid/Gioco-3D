@@ -11,6 +11,7 @@ extends Node
 ## Uso: godot --headless --path godot --fixed-fps 60 --script res://tests/run.gd -- res://tests/test_presa_vera.gd
 
 const LEVEL := "res://scenes/sala_principale.tscn"
+const PASSI := preload("res://tests/strada_passi.gd")
 
 var level: Node
 var p: Player
@@ -107,14 +108,8 @@ func _run() -> void:
 	print("Gli interni: corridoio, spogliatoi, lo stanzino del bagnino con lo zaino")
 	await _vai("dal corridoio del risveglio agli spogliatoi", [Vector3(4.3, 0, 39.6), Vector3(-2.9, 0, 39.6), Vector3(-2.9, 0, 37.0)])
 	await _vai("dagli spogliatoi dentro lo stanzino", [Vector3(-1.5, 0, 34.0), Vector3(-1.0, 0, 32.45), Vector3(2.5, 0, 32.45), Vector3(3.6, 0, 32.47)])
-	var zaino: Node3D = level.find_children("*", "PackPickup", true, false).front() as Node3D if not level.find_children("*", "PackPickup", true, false).is_empty() else null
-	if zaino:
-		p.look_at_point(zaino.global_position + Vector3(0, 0.35, 0))
-		await _frames(3)
-		print("  (zaino in %s, il raggio trova %s)" % [zaino.global_position, p.interactor.current])
-		await _premi(&"interact")
-		await _frames(5)
-	check(p.water_pack.equipped and p.has_item(&"zaino_pompa"), "nello stanzino si prende lo zaino-pompa dalla rastrelliera (in %s, il raggio trova %s)" % [p.global_position.snapped(Vector3.ONE * 0.01), p.interactor.current])
+	var strada := PASSI.new(self, check)
+	await strada.prendi_zaino(level)
 	await _vai("dallo stanzino al lavapiedi, fino al tornello", [Vector3(2.5, 0, 32.45), Vector3(-1.0, 0, 32.45),
 		Vector3(-0.45, 0, 31.2), Vector3(-0.45, 0, 28.5), Vector3(0, 0, 26.6)])
 	print("  (scorciatoia: il tornello sbloccato col getto, lo prova test_interni)")
@@ -250,12 +245,7 @@ func _run() -> void:
 		tec.to_global(Vector3(26.5, 9.05, 15.0)), tec.to_global(Vector3(21.0, 9.05, 15.9))])
 	print("  (scorciatoia: la keycard della cassaforte, la provano test_infermeria_gioco e test_risalita)")
 	p.add_item(&"keycard", 1, "Keycard")
-	var lettore := tec.find_child("LettoreTessera", true, false) as LettoreTessera
-	p.look_at_point(lettore.global_position)
-	await _frames(6)
-	await _premi(&"interact")
-	await _frames(5)
-	check(lettore.aperto, "la keycard nel lettore col tasto E: verde")
+	await strada.deposito(level)
 	# (la prima volta la serranda si inceppa: il colpo «Sei paia di piedi» del Regista, circa 9 s; chi gioca aspetta)
 	var serranda := tec.get_node(^"Logica/SerrandaMagazzino") as PoweredDoor
 	for i in 60 * 30:

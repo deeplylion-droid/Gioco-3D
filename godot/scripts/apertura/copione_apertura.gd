@@ -5,8 +5,8 @@ extends Node
 ## Una battuta che nessuno ha preso passa in silenzio: così il copione gira intero anche coi pezzi che mancano.
 ##
 ## I tempi di un atto sono in secondi dal suo inizio. L'atto RISVEGLIO parte dal clic su «Nuova partita» e attraversa il
-## cambio di scena (chi lo fa ripartire nella sala passa il tempo già passato ad [method avvia]); gli altri partono dal
-## posto (la soglia, la fine del silenzio).
+## cambio di scena (chi lo fa ripartire nella sala passa il tempo già passato ad [method avvia]); la TRAVERSATA parte
+## quando finisce la soglia della sala (SogliaSala, che ha i suoi tempi).
 ##   var c := CopioneApertura.new(); add_child(c)
 ##   c.su(&"occhi", _apri_gli_occhi)
 ##   c.avvia(CopioneApertura.RISVEGLIO, 52.0)
@@ -15,7 +15,6 @@ signal battuta(id: StringName, t: float)
 signal atto_finito(atto: StringName)
 
 const RISVEGLIO := &"risveglio"
-const SOGLIA := &"soglia"
 const TRAVERSATA := &"traversata"
 const DOPO := &"dopo"
 
@@ -43,18 +42,9 @@ const ATTI := {
 		[85.0, &"in_piedi", "il primo passo ti rimette in piedi: tutti i comandi"],
 		[125.0, &"si_respira_finito", "finiti i quaranta secondi in cui non succede niente"],
 	],
-	SOGLIA: [
-		[0.0, &"serranda_cade", "la serranda cade alle tue spalle"],
-		[0.25, &"eco", "l'eco torna dal muro in fondo"],
-		[2.0, &"lampo_nord", "il lampo da nord: la cupola capovolta nella pozza; lei guarda in su"],
-		[3.2, &"tuono", "il tuono fa suonare il vetro"],
-		[4.5, &"neon", "i quattro neon in fondo provano ad accendersi"],
-		[7.0, &"lampione", "il lampione le accende il viso"],
-		[13.0, &"silenzio", "sei secondi senza un suono"],
-		[19.0, &"traversata", "adesso (o appena la cupola è in vista)"],
-	],
 	TRAVERSATA: [
 		[0.0, &"onda_avvisa", "le colonne di pioggia si assottigliano; le lampade pendono e non tornano"],
+		[0.15, &"lei_guarda_su", "la bambola alza la testa verso la cupola"],
 		[1.2, &"cielo_sale", "a ovest il cielo sale: non è cielo"],
 		[3.0, &"vuoto", "il pavimento manca sotto i piedi"],
 		[3.5, &"colpo", "il fronte attraversa ventisei metri di vetro; le rosse muoiono in fila; otto colonne di mare"],

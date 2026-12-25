@@ -203,13 +203,13 @@ func _partenza_da_riga() -> void:
 			_prova("PROVA: RESTATO %d s e %d fotogrammi di gioco dopo l'arrivo, esco; picco video in tutto %d MB, dall'arrivo %d MB" % [
 					int(adesso - float(stato[0])), int(giocati[1]), int(picco[0]), int(picco[1])])
 			albero.quit()
-		_prova("PROVA t=%d scena=%s caricamenti=%s pos=%s fotogrammi=%d dall_arrivo=%d picco_video=%d MB video=%d MB texture=%d MB buffer=%d MB oggetti=%d fps=%d" % [
+		_prova("PROVA t=%d scena=%s caricamenti=%s pos=%s fotogrammi=%d dall_arrivo=%d picco_video=%d MB video=%d MB texture=%d MB buffer=%d MB oggetti=%d fps=%d pipeline=%s" % [
 				int(adesso), String(sc.name) if sc else "-", Game.caricamenti_in_corso(), g.global_position if g else "-",
 				int(giocati[0]), int(giocati[1]), int(picco[0]),
 				int(Performance.get_monitor(Performance.RENDER_VIDEO_MEM_USED)) >> 20,
 				int(Performance.get_monitor(Performance.RENDER_TEXTURE_MEM_USED)) >> 20,
 				int(Performance.get_monitor(Performance.RENDER_BUFFER_MEM_USED)) >> 20,
-				int(Performance.get_monitor(Performance.OBJECT_COUNT)), int(Engine.get_frames_per_second())]))
+				int(Performance.get_monitor(Performance.OBJECT_COUNT)), int(Engine.get_frames_per_second()), _pipeline()]))
 	albero.root.add_child(conta)
 	conta.start()
 	if esci > 0.0:
@@ -223,6 +223,13 @@ func _partenza_da_riga() -> void:
 		_avvia_nuova_partita()
 	elif partenza != "":
 		_prova("PROVA: parto da %s -> %s" % [partenza, MenuProva.parti(albero, partenza)])
+
+
+## Le pipeline compilate finora: schermo/mesh/superfici/disegni/sottofondo.
+static func _pipeline() -> String:
+	return "%d/%d/%d/%d/%d" % [Performance.get_monitor(Performance.PIPELINE_COMPILATIONS_CANVAS),
+			Performance.get_monitor(Performance.PIPELINE_COMPILATIONS_MESH), Performance.get_monitor(Performance.PIPELINE_COMPILATIONS_SURFACE),
+			Performance.get_monitor(Performance.PIPELINE_COMPILATIONS_DRAW), Performance.get_monitor(Performance.PIPELINE_COMPILATIONS_SPECIALIZATION)]
 
 
 static func _prova_memoria(morti: int) -> void:

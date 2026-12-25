@@ -3,6 +3,7 @@ extends Node
 ## è tornata piena galleggia sul pelo e lo segue; l'arancione viene davanti a chi gioca e aspetta.
 ## Uso: godot --headless --path godot --fixed-fps 60 --script res://tests/run.gd -- res://tests/squadre/racconto/test_flotta_a_galla.gd
 
+const Attesa := preload("res://tests/squadre/racconto/attesa.gd")
 var _male := 0
 
 
@@ -36,18 +37,11 @@ func _run() -> void:
 	GameState.save_to_disk = false
 	Regista.attivo = false      # (la piscina la riempie la prova)
 	MenuProva.parti(get_tree(), "sala_pompe")
-	for i in 4000:
-		await get_tree().process_frame
-		var q := GameState.player
-		if q and is_instance_valid(q) and q.is_inside_tree() and q.input_enabled and i > 60:
-			break
-	# (la sala si finisce di montare un po' dopo il giocatore)
-	for i in 3000:
-		if get_tree().current_scene and get_tree().current_scene.get_node_or_null(^"30_racconto_flotta") and get_tree().current_scene.get_node_or_null(^"Piscina/AcquaPozza"):
-			break
-		await get_tree().process_frame
-	await _passi(60)
-	var liv := get_tree().current_scene
+	var liv: Node = await Attesa.livello(self, ["30_racconto_flotta", "Piscina/SvuotaPiscina", "Piscina/AcquaPozza"])
+	if liv == null:
+		print("test_flotta_a_galla: 1 NO")
+		get_tree().quit(1)
+		return
 	var fl := liv.get_node_or_null(^"30_racconto_flotta")
 	var piscina := liv.get_node_or_null(^"Piscina/SvuotaPiscina") as PiscinaOnde
 	var acqua := liv.get_node_or_null(^"Piscina/AcquaPozza") as WaterBody

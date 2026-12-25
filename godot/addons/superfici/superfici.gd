@@ -18,6 +18,7 @@ const MAZZO := preload("res://addons/superfici/superficie_mattonelle.gdshader")
 const VASCA := "res://addons/superfici/superficie_vasca.gdshader"
 
 ## L'ordine e' quello di assets_src/superfici/genera_biblioteca.py.
+const OGGETTO := "res://addons/superfici/superficie_oggetto.gdshader"
 const STRATI: Array[String] = ["vernice", "ruggine", "antiruggine", "cemento", "intonaco", "malta", "zinco", "ottone",
 		"vetroresina", "plastica", "gomma", "moquette", "legno", "roccia", "carta", "cartone", "tela",
 		"mattonelle_12", "mattonelle_25", "mosaico"]
@@ -64,7 +65,7 @@ const RICETTE := {
 	"soffitto_lamiera": {"strato": "vernice", "tinta": Color(0.40, 0.39, 0.36), "lucido": 0.12},
 	"porta_lamiera": {"strato": "vernice", "tinta": Color(0.32, 0.31, 0.29), "lucido": -0.04, "usura": 0.010, "proiezione": 1},
 	"battiscopa": {"strato": "vernice", "tinta": Color(0.12, 0.15, 0.15), "lucido": -0.06, "usura": 0.004},
-	"piastrelle_pavimento": {"strato": "mattonelle_25", "tinta": Color(0.40, 0.40, 0.38), "fuga": Color(0.20, 0.19, 0.17), "rotte": 0.05, "mancanti": 0.006},
+	"piastrelle_pavimento": {"strato": "mattonelle_25", "tinta": Color(0.40, 0.40, 0.38), "fuga": Color(0.20, 0.19, 0.17), "rotte": 0.05, "mancanti": 0.006, "rimesse": 0.14, "tinta_rimesse": Color(0.29, 0.30, 0.28)},
 	"piastrelle_doccia": {"strato": "mattonelle_12", "tinta": Color(0.46, 0.50, 0.49), "fuga": Color(0.27, 0.27, 0.24)},
 	"piastrelle_verdi": {"strato": "mattonelle_12", "tinta": Color(0.13, 0.26, 0.18), "fuga": Color(0.21, 0.21, 0.18)},
 	"vernice_rossa": {"strato": "vernice", "tinta": Color(0.50, 0.15, 0.14), "lucido": -0.06, "usura": 0.004},
@@ -73,10 +74,19 @@ const RICETTE := {
 	"gomma_nera": {"strato": "plastica", "tinta": Color(0.12, 0.12, 0.12), "lucido": 0.15},
 	"legno_panca": {"strato": "legno", "tinta": Color(0.24, 0.17, 0.12), "lucido": 0.1},
 	# tecnici
-	"lamiere_rivettate": {"strato": "vernice", "tinta": Color(0.36, 0.34, 0.33), "lucido": 0.08, "pannelli": true},
-	"cemento_bagnato": {"strato": "cemento", "tinta": Color(0.33, 0.31, 0.29), "lucido": -0.10},
-	"piastrelle_muro": {"strato": "mattonelle_12", "tinta": Color(0.36, 0.35, 0.29), "fuga": Color(0.20, 0.19, 0.16), "rotte": 0.07},
-	"pavimento_bagnato": {"strato": "cemento", "tinta": Color(0.40, 0.40, 0.39), "lucido": -0.12},
+	"lamiere_rivettate": {"strato": "vernice", "tinta": Color(0.34, 0.33, 0.32), "lucido": 0.04, "pannelli": true, "ferro_sparso": 0.75},
+	"cemento_bagnato": {"strato": "cemento", "tinta": Color(0.29, 0.28, 0.27), "lucido": -0.42, "ferro_sparso": 0.62, "strato_ferro": 1, "tinta_ferro": Color(0.42, 0.22, 0.12)},
+	"piastrelle_muro": {"strato": "mattonelle_12", "tinta": Color(0.40, 0.40, 0.32), "fuga": Color(0.15, 0.15, 0.13), "rotte": 0.08,
+			"mancanti": 0.006, "rimesse": 0.34, "tinta_rimesse": Color(0.17, 0.18, 0.15), "inclina": 0.032},
+	"pavimento_bagnato": {"strato": "mattonelle_12", "tinta": Color(0.27, 0.29, 0.28), "fuga": Color(0.13, 0.13, 0.12), "lucido": 0.02, "rotte": 0.09,
+			"mancanti": 0.012, "rimesse": 0.26, "tinta_rimesse": Color(0.17, 0.18, 0.17), "inclina": 0.040},
+	# la vasca dello show (nomi di StrutturaShow): acqua dell'addon, pareti in metri del mondo
+	"show_piastrelle": {"strato": "mattonelle_12", "tinta": Color(0.30, 0.43, 0.46), "vasca": true, "fuga": Color(0.30, 0.32, 0.30), "rotte": 0.06, "mancanti": 0.008, "rimesse": 0.12, "tinta_rimesse": Color(0.17, 0.24, 0.25), "inclina": 0.024},
+	"show_pavimento": {"strato": "mattonelle_25", "tinta": Color(0.34, 0.36, 0.385), "vasca": true, "fuga": Color(0.14, 0.15, 0.15), "umidita": 0.85, "pozzanghere": 0.45, "scala_pozze": 0.09, "rotte": 0.05, "mancanti": 0.004, "rimesse": 0.10, "tinta_rimesse": Color(0.26, 0.27, 0.27), "inclina": 0.020},
+	"show_cemento": {"strato": "cemento", "tinta": Color(0.21, 0.22, 0.245), "vasca": true, "umidita": 0.75, "pozzanghere": 0.35, "scala_pozze": 0.12, "lucido": -0.20, "usura": 0.0},
+	"show_scuro": {"strato": "cemento", "tinta": Color(0.13, 0.145, 0.175), "vasca": true, "umidita": 0.70, "lucido": -0.26, "pannelli": true, "passo_pannelli": 2.4, "quota_giunto": 2.6, "bombatura": 0.004, "ferro_sparso": 0.55, "tinta_sotto": Color(0.12, 0.125, 0.13), "usura": 0.0},
+	"show_metallo": {"strato": "vernice", "tinta": Color(0.20, 0.225, 0.24), "vasca": true, "umidita": 0.40, "usura": 0.0, "lucido": 0.05, "ferro_sparso": 0.35},
+	"show_assi": {"strato": "legno", "tinta": Color(0.26, 0.19, 0.14), "vasca": true, "umidita": 0.50, "pozzanghere": 0.25, "scala_pozze": 0.09, "usura": 0.0},
 	# la sala (nomi dei materiali dei GLB). Le UV di quei modelli sono in ripetizioni: uv_metri
 	"M_amb_pavimento": {"strato": "mattonelle_25", "tinta": Color(0.43, 0.45, 0.44), "vasca": true, "proiezione": 2, "uv_metri": 1.5, "usa_vertici": true, "usura": 0.0, "fuga": Color(0.27, 0.28, 0.27), "umidita": 0.65, "pozzanghere": 0.6, "scala_pozze": 0.18, "rotte": 0.04, "mancanti": 0.004},
 	"M_amb_parete": {"strato": "mattonelle_12", "tinta": Color(0.8, 0.81, 0.78), "vasca": true, "proiezione": 2, "uv_metri": 1.5, "usa_vertici": true, "usura": 0.0, "fuga": Color(0.4, 0.4, 0.37)},
@@ -113,6 +123,7 @@ static var _bib_a: Texture2DArray
 static var _bib_b: Texture2DArray
 static var _maschere := {}
 static var _cache := {}          # "nome|zona" -> ShaderMaterial
+static var _oggetti: Array[WeakRef] = []
 static var _zone := {"sala_spot": {&"umidita": 0.0, &"pozzanghere": 0.0, &"rotte": 0.0, &"mancanti": 0.0, &"usa_vertici": false}}           # zona -> {parametro: valore}
 
 
@@ -226,7 +237,9 @@ static func _nostro(m: Material) -> bool:
 	return m is ShaderMaterial and m.has_meta(&"zona")
 
 
-static func _nudo_di(m: ShaderMaterial, nudi: Dictionary) -> StandardMaterial3D:
+static func _nudo_di(m: ShaderMaterial, nudi: Dictionary) -> BaseMaterial3D:
+	if m.has_meta(&"originale"):
+		return m.get_meta(&"originale")
 	if not nudi.has(m):
 		nudi[m] = nudo(m.resource_name)
 		nudi[m].albedo_color = m.get_shader_parameter(&"tinta")
@@ -248,12 +261,77 @@ static func applica(radice: Node, zona := "", quote := [], salta: Array[String] 
 			var m := mi.mesh.surface_get_material(i)
 			if m == null or not RICETTE.has(m.resource_name) and not BASE.has(m.resource_name) or m.resource_name in salta:
 				continue
-			mi.set_surface_override_material(i, materiale(m.resource_name, zona))
+			# lampade, neon e grate non sono mai state "bagnabili": con lo shader delle vasche perderebbero l'ombra e cambierebbe la luce
+			var asciutta: bool = ricetta(m.resource_name).get("vasca", false) and ASCIUTTE.any(func(p: String) -> bool: return String(mi.name).to_lower().contains(p))
+			mi.set_surface_override_material(i, materiale(m.resource_name, zona, {"vasca": false} if asciutta else {}))
 			toccata = true
 			n += 1
 		if toccata and not quote.is_empty():
 			piani(mi, quote)
 	return n
+
+
+## Gli oggetti prendono la riga del mare, le colature e la polvere della loro stanza: ai materiali importati il cui nome comincia con
+## uno di `prefissi` si mette superficie_oggetto con le stesse texture. Fuori: vetri, trasparenze, cose che fanno luce, i personaggi, i
+## disegni (SALTA) e i nomi in `salta`. Restituisce quante superfici ha cambiato.
+static func converti(radice: Node, zona := "", salta: Array[String] = [], prefissi: Array[String] = ["hq_", "meshy_", "M_prop_"]) -> int:
+	var n := 0
+	var fatti := {}
+	if not NUOVE:
+		return n
+	for x in radice.find_children("*", "MeshInstance3D", true, false):
+		var mi := x as MeshInstance3D
+		if mi.mesh == null or mi.material_override:
+			continue
+		for i in mi.mesh.get_surface_count():
+			var m := mi.get_active_material(i) as BaseMaterial3D
+			if m == null or m.transparency != BaseMaterial3D.TRANSPARENCY_DISABLED or m.emission_enabled or m.cull_mode != BaseMaterial3D.CULL_BACK:
+				continue
+			var nome := m.resource_name
+			if nome in salta or not prefissi.any(func(p: String) -> bool: return nome.begins_with(p)) \
+					or SALTA.any(func(p: String) -> bool: return nome.contains(p)):
+				continue
+			if not fatti.has(m):
+				fatti[m] = _oggetto(m, zona)
+			mi.set_surface_override_material(i, fatti[m])
+			n += 1
+	return n
+
+
+## Le mesh che il convertitore dell'acqua ha sempre lasciato fuori (sala_principale.tscn, PavimentiBagnati e SuperficiBagnate).
+const ASCIUTTE: Array[String] = ["vetro", "glass", "griglia", "grata", "neon", "luce", "insegna", "lampad", "cartellone", "colature"]
+
+## Pezzi di nome che restano come sono: i personaggi e le carte disegnate.
+const SALTA: Array[String] = ["mascotte", "bambin", "jilly", "medusa", "squalo", "agnellin", "cubo", "polaroid", "poster", "cartell", "disegn"]
+
+
+static func _oggetto(b: BaseMaterial3D, zona: String) -> ShaderMaterial:
+	_biblioteca()
+	var m := ShaderMaterial.new()
+	m.resource_name = b.resource_name
+	m.shader = load(OGGETTO)
+	m.set_shader_parameter(&"bib_a", _bib_a)
+	m.set_shader_parameter(&"bib_b", _bib_b)
+	for k in _maschere:
+		m.set_shader_parameter(k, _maschere[k])
+	m.set_shader_parameter(&"col_tex", b.albedo_texture)
+	m.set_shader_parameter(&"colore", b.albedo_color)
+	m.set_shader_parameter(&"usa_vertici", b.vertex_color_use_as_albedo)
+	if b.normal_enabled and b.normal_texture:
+		m.set_shader_parameter(&"nrm_tex", b.normal_texture)
+		m.set_shader_parameter(&"rilievo", b.normal_scale)
+	m.set_shader_parameter(&"orm_tex", b.roughness_texture if b.roughness_texture else b.metallic_texture)
+	m.set_shader_parameter(&"con_occlusione", b.ao_enabled and b.ao_texture != null)
+	m.set_shader_parameter(&"ruvido", b.roughness)
+	m.set_shader_parameter(&"ferroso", b.metallic)
+	m.set_shader_parameter(&"poroso", 0.4)
+	for z in _madri(zona):
+		for k in _zone.get(z, {}):
+			m.set_shader_parameter(k, _zone[z][k])
+	m.set_meta(&"zona", zona)
+	m.set_meta(&"originale", b)          # per la cottura della luce
+	_oggetti.append(weakref(m))          # non in _cache: le texture degli oggetti se ne vanno con la loro zona
+	return m
 
 
 ## Le quote dei pavimenti (m, mondo) sotto questa mesh, da una a quattro: l'altezza del muro si misura dal piano piu' alto
@@ -276,20 +354,21 @@ static func presenza(zona: String, valore: float) -> void:
 	zona_imposta(zona, {&"presenza": clampf(valore, 0.0, 1.0)})
 
 
-## La memoria cotta di una zona (addons/superfici/memorie/<zona>.tres). `dove` = posizione nel mondo della radice della zona
-## (le zone non sono girate).
-static func memoria_di(zona: String, dove := Vector3.ZERO) -> bool:
+## La memoria cotta di una zona (addons/superfici/memorie/<zona>.tres). `dove` = la trasformazione nel mondo della
+## radice della zona (anche girata, come i tecnici).
+static func memoria_di(zona: String, dove := Transform3D.IDENTITY) -> bool:
 	var f := "res://addons/superfici/memorie/%s.tres" % zona.replace("/", "_")
 	if not NUOVE or not ResourceLoader.exists(f):
 		return false
 	var m: MemoriaZona = load(f)
-	memoria(zona, volume_di(m), AABB(m.minimo + dove, m.misura))
+	memoria(zona, volume_di(m), AABB(m.minimo, m.misura), dove)
 	return true
 
 
-## La memoria di una zona: volume 3D e la scatola che copre nel mondo.
-static func memoria(zona: String, volume: Texture3D, scatola_mondo: AABB) -> void:
-	zona_imposta(zona, {&"memoria": volume, &"mem_min": scatola_mondo.position, &"mem_misura": scatola_mondo.size})
+## La memoria di una zona: volume 3D e la scatola che copre, nello spazio di `dove`.
+static func memoria(zona: String, volume: Texture3D, copre: AABB, dove := Transform3D.IDENTITY) -> void:
+	var xf := Transform3D(Basis.from_scale(Vector3.ONE / copre.size), -copre.position / copre.size) * dove.affine_inverse()
+	zona_imposta(zona, {&"memoria": volume, &"mem_da_mondo": xf})
 
 
 ## "interni/corridoio" -> ["interni", "interni/corridoio"]: una stanza prende quello della sua zona, poi il suo.
@@ -306,8 +385,8 @@ static func zona_imposta(zona: String, parametri: Dictionary) -> void:
 	if not _zone.has(zona):
 		_zone[zona] = {}
 	(_zone[zona] as Dictionary).merge(parametri, true)
-	for c in _cache:
-		var m: ShaderMaterial = _cache[c]
+	_oggetti = _oggetti.filter(func(w: WeakRef) -> bool: return w.get_ref() != null)
+	for m: ShaderMaterial in _cache.values() + _oggetti.map(func(w: WeakRef) -> ShaderMaterial: return w.get_ref()):
 		if zona in _madri(m.get_meta(&"zona")):
 			for k in parametri:
 				m.set_shader_parameter(k, parametri[k])
@@ -449,6 +528,12 @@ static func bordi(a: Array) -> Array:
 			for j in 4:
 				ta[i * 4 + j] = da[I[i] * 4 + j]
 		out[Mesh.ARRAY_TANGENT] = ta
+	# (gli indici ci sono sempre, anche se sono in fila: chi taglia i muri li legge)
+	var fila := PackedInt32Array()
+	fila.resize(I.size())
+	for i in I.size():
+		fila[i] = i
+	out[Mesh.ARRAY_INDEX] = fila
 	return out
 
 
