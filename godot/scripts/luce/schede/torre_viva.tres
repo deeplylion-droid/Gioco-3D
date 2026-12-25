@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="SchedaLuce" format=3]
+
+[ext_resource type="Script" path="res://scripts/luce/scheda_luce.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+classe = 1
+alto = Color(0.07, 0.11, 0.17, 1)
+basso = Color(0.02, 0.04, 0.03, 1)
+energia = 0.25
+esposizione = 1
+contrasto = 1.2
+nebbia = 0.003
+fuoco = 40
+fuoco_sfuma = 25

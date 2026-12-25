@@ -7,7 +7,7 @@ extends Node
 ## zona: interni, sala, acquari (la sala con l'enigma), tecnici, risalita, torre, inseguimento, sottomarino; oppure scena=<percorso .tscn>.
 ## viste: tutte (quelle della zona nelle cartoline), nomi separati da virgole, o x,y,z,yaw,pitch separate da punto e virgola
 ##   (yaw 0 guarda verso -z, gradi).
-## stati: viva, morta (dopo il risveglio), lampo (la tempesta ferma al colmo), lei (la sua luce nel punto "lei" della vista),
+## stati: viva (nella sala la luna al colmo del respiro), calma (fra un respiro e l'altro), morta (dopo il risveglio), lampo (la tempesta ferma al colmo), lei (la sua luce nel punto "lei" della vista),
 ##   riempimento (tutte le luci spente: deve bocciare). preset: basso, medio, alto (di serie), ultra; più d'uno con la virgola.
 ## modo: nuova (di serie), ieri (RegiaLuce spenta), o tutte e due. fermi=N: fotogrammi di attesa per vista
 ## (14, non disegnati); disegni=N: quelli disegnati (6).
@@ -20,7 +20,7 @@ const CARTOLINE := "res://../docs/luce/cartoline.json"
 const PARTI := {
 	"interni": ["Interni"],
 	"tecnici": ["Tecnici"],
-	"sala": ["Sala", "LuciSala", "Vasca", "Vasche", "Piscina"],
+	"sala": ["Sala", "LuciSala", "Vasca", "Vasche", "Piscina", "Gioco/Campana"],
 	"acquari": ["Sala", "LuciSala", "Vasche", "Gioco/EnigmaAcquari"],
 }
 
@@ -180,6 +180,14 @@ func _stato(st: String, v: Dictionary) -> void:
 	GameState.imposta_luci(GameState.Luci.BLACKOUT if st in ["morta", "lei"] or v.get("buio", false) else GameState.Luci.PRIMA_DEL_RISVEGLIO)
 	for t in get_tree().root.find_children("*", "Tempesta", true, false):
 		(t as Tempesta).ferma(1.0 if st == "lampo" else 0.0, TempestaNave.LUNA_NORD - 0.25, 0.8)
+	for c in get_tree().get_nodes_in_group(&"campana"):
+		var calma := GameState.luci != GameState.Luci.BLACKOUT
+		c.set_process(not calma)
+		if calma:
+			c.call(&"_luna_nostra")
+			if c.get(&"_tempesta"):
+				(c.get(&"_tempesta") as Tempesta).energia_luna = 0.0
+			c.call(&"_metti_luna", 5.5 if st == "calma" else 1.3)
 	# il lampione su di lei, che nel gioco si accende uscendo dagli spogliatoi
 	for f in radice.find_children("*", "FlickerLight", true, false):
 		f.process_mode = Node.PROCESS_MODE_DISABLED

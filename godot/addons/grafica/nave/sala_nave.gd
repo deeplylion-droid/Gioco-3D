@@ -313,7 +313,8 @@ func _process(delta: float) -> void:
 			_fossa.in_vista_t = 0.0
 		else:
 			_fossa = null
-	var lampeggia: bool = Nave.lampo_adesso > 0.003
+	# (con la regia della luce anche la luna entra solo dalla cupola: passando dal soffitto schiariva i muri ovest e sud)
+	var lampeggia: bool = Nave.lampo_adesso > 0.003 or RegiaLuce.attiva
 	if lampeggia != _chiusi:
 		_chiusi = lampeggia
 		for p in _fogli:

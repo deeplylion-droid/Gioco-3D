@@ -18,6 +18,16 @@ SCHEDE = {
     "tecnici_festa": (C, (.34, .38, .38), (.14, .12, .10), 1.0, 1.35, 1.05, .004, 30, 15),
     "tecnici_morta": (B, (.06, .10, .13), (.055, .015, .025), .8, 1.4, 1.05, .007, 18, 12),
     "tecnici_nera": (N, (.01, .015, .02), (.01, .005, .008), .5, 1.0, 1.05, .006, 18, 12),
+    # Zone della 0.8.0: punto di partenza, da tarare sugli scatti. Un colore (il riempimento, scarso), un buio, un punto solo.
+    "rapide_viva": (L, (.20, .12, .10), (.05, .03, .06), .25, 1.0, 1.18, .003, 30, 20),        # tramonto finto: arancio dei fondali
+    "rapide_notte_viva": (B, (.06, .09, .17), (.03, .015, .03), .22, 1.0, 1.18, .004, 25, 18),
+    "rapide_gola_viva": (B, (.03, .06, .08), (.06, .015, .04), .2, 1.05, 1.18, .006, 18, 12),
+    "camerini_viva": (C, (.17, .12, .08), (.05, .03, .02), .3, 1.0, 1.1, .002, 14, 10),         # riparo: le lampadine dello specchio
+    "teatro_viva": (B, (.05, .05, .09), (.05, .02, .02), .2, 1.0, 1.2, .005, 30, 20),
+    "vasca_viva": (B, (.03, .07, .09), (.05, .015, .035), .2, 1.0, 1.22, .005, 40, 25),         # un faro solo, su di lei
+    "deposito_viva": (B, (.06, .06, .10), (.05, .025, .03), .2, 1.0, 1.2, .005, 16, 12),
+    "stazione_viva": (B, (.03, .06, .07), (.05, .035, .015), .2, 1.05, 1.18, .005, 22, 14),     # la lanterna gialla per terra
+    "torre_viva": (L, (.07, .11, .17), (.02, .04, .03), .25, 1.0, 1.2, .003, 40, 25),
 }
 
 
