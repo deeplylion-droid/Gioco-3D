@@ -36,7 +36,7 @@ corridoio d'uscita). Spento: porta degli artisti chiusa, C3 aperta, com'era.
   il tetto di 0,9). Preset basso 0,17-0,35. Nessuna misura su una scheda vera.
 - **File:** circa 10 MB fra `assets/show` e sorgenti usati nel gioco.
 - **Costruzione:** il fotogramma più lungo è stato 80 ms il 25 dicembre; coi bambini veri uno senza cache è arrivato a 115.
-- **Buio leggibile (classe B):** bene cartolina 1, argano, palco, istante, galleria. Fuori: il buio iniziale (voluto), la fila in piedi (troppo azzurra), la riverenza (strada 3,3 su 4).
+- **Buio leggibile (classe B, prima dei valori nuovi di luce):** bene cartolina 1, argano, palco, istante, galleria. Fuori: il buio iniziale (voluto), la fila in piedi (troppo azzurra), la riverenza (strada 3,3 su 4).
 - **Suoni:** misurati come onda, picco massimo 0,88, nessuno tagliato in coda tranne `gomma_stride`, che finisce di netto sullo scoppio. **Nessuno li ha ascoltati.**
 
 ### Non provato o non fatto
@@ -45,8 +45,13 @@ corridoio d'uscita). Spento: porta degli artisti chiusa, C3 aperta, com'era.
 - Mancano il giubbotto da bambino nel gommone 1, l'ombra del giocatore sul soffitto, `MorbidezzaLei` accesa sul palco, l'invito dello sguardo di post-camera, le clip nuove
   di jilly-corpo (`gesti/riverenza` e le altre: qui si usano ancora le mie).
 
+### Rossi che non sono di questa zona
+- `test_strada`: lo zaino nello stanzino e l'imbarco del fiume. La tessera e la serranda erano rosse perché il deposito adesso la ruba: in `test_tappa7`, `test_strada`
+  e `test_presa_vera` il deposito è spento, `test_tappa7` è tornata verde, le altre due non sono state rilanciate.
+- `test_mai_uno_scatto`: `foto_nera_2d` e `filo_di_fumo`. `test_lingua`: «Infilati le scarpe».
+
 ### Scatti
-`docs/visione/scatti/show-vasca/`: `foglio_alto.jpg` (nove momenti), `foglio_basso.jpg` (tre al preset basso), `cartolina1.jpg`, `presa.jpg`; i vecchi in `vecchi/`.
+`docs/visione/scatti/show-vasca/`: `foglio_alto.jpg` (nove momenti; bordo, palco, riverenza e galleria sono di prima dei valori nuovi di luce), `foglio_basso.jpg` (tre al preset basso), `cartolina1.jpg`, `presa.jpg`; i vecchi in `vecchi/`.
 Strumenti: `tests/show/scatti_show.gd`, `film_show.gd`, `conti_vasca.gd`.
 
 ## I pezzi
