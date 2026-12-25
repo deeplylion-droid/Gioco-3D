@@ -24,7 +24,7 @@ SCHEDE = {
     "rapide_notte_viva": (B, (.06, .09, .17), (.03, .015, .03), .22, 1.0, 1.18, .004, 25, 18, {"grado": "rapide_notte"}),
     "rapide_gola_viva": (B, (.03, .06, .08), (.06, .015, .04), .2, 1.05, 1.18, .006, 18, 12, {"grado": "rapide_notte"}),
     "camerini_viva": (C, (.17, .12, .08), (.05, .03, .02), .3, 1.0, 1.1, .002, 14, 10, {"grado": "camerini"}),         # riparo: le lampadine dello specchio
-    "teatro_viva": (B, (.05, .05, .09), (.05, .02, .02), .2, 1.0, 1.2, .005, 30, 20, {"grado": "show"}),
+    "teatro_viva": (B, (.05, .05, .09), (.05, .02, .02), .06, 1.0, 1.2, .005, 30, 20, {"grado": "show"}),
     "vasca_viva": (B, (.03, .07, .09), (.05, .015, .035), .2, 1.0, 1.22, .005, 40, 25, {"grado": "show"}),         # un faro solo, su di lei
     "deposito_viva": (B, (.06, .06, .10), (.05, .025, .03), .2, 1.0, 1.2, .005, 16, 12, {"grado": "deposito"}),
     "stazione_viva": (B, (.03, .06, .07), (.05, .035, .015), .2, 1.05, 1.18, .005, 22, 14, {"grado": "stazione"}),     # la lanterna gialla per terra
