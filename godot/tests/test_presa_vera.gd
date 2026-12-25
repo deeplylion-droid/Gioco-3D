@@ -50,6 +50,7 @@ class ContaErrori extends Logger:
 
 
 func _ready() -> void:
+	RisalitaGioco.show_attivo = false   # (la strada di C3 com'era: quella con lo show la fa squadre/show-vasca/test_show_montato.gd)
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	OS.add_logger(_errori)
 	_run.call_deferred()

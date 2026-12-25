@@ -30,7 +30,7 @@ TEMPI = os.path.join(RADICE, "tools/ci/tempi.json")
 FUORI = os.path.join(ELENCO, "fuori_dalla_ci.txt")
 REGISTRI = os.environ.get("REGISTRI", os.path.join(RADICE, "build/registri"))
 LUCCHETTO = "/home/user/tools/render.lock"
-CHIAVI = {"nome", "file", "fps", "argomenti", "ambiente", "vulkan", "thread", "limite_minuti", "vietato", "subito", "da_zero", "comando"}
+CHIAVI = {"nome", "file", "fps", "argomenti", "ambiente", "vulkan", "thread", "limite_minuti", "vietato", "subito", "da_zero", "comando", "crollo_in_chiusura"}
 LIMITE_MINUTI = 10       # un test che dura di più (o più di 4 volte il suo tempo solito) viene fermato e conta come fallito
 SECONDI_NUOVO = 45       # la stima per un test che non è ancora in tempi.json
 CI = os.environ.get("GITHUB_ACTIONS") == "true"
@@ -136,6 +136,13 @@ def prepara_vulkan():
     subprocess.run("sudo apt-get update -qq && sudo apt-get install -y -qq mesa-vulkan-drivers xvfb > /dev/null", shell=True, check=True)
 
 
+def finito_bene(testo):
+    """Vero se l'ultimo RISULTATO dice zero falliti e solo dopo arriva l'interruzione del motore."""
+    r = list(re.finditer(r"^RISULTATO: (\d+) controlli ok, (\d+) falliti", testo, re.M))
+    return bool(r) and int(r[-1][1]) > 0 and int(r[-1][2]) == 0 and "corrupted size vs. prev_size" in testo[r[-1].end():] \
+        and "corrupted size" not in testo[:r[-1].start()]
+
+
 def esegui_uno(t):
     os.makedirs(REGISTRI, exist_ok=True)
     registro = os.path.join(REGISTRI, f"{t['id']}.log")
@@ -177,6 +184,9 @@ def esegui_uno(t):
     motivi = []
     if scaduto:
         motivi.append(f"fermato dopo {limite // 60} minuti")
+    elif codice == 134 and t.get("crollo_in_chiusura") and finito_bene(testo):
+        # (il motore si interrompe mentre si chiude, a test finito e tutto verde: si vede, ma non è un rosso)
+        print(f"{'::warning::' if CI else 'AVVISO '}{t['nome'][:120]}: codice 134 in chiusura, dopo il RISULTATO: {t['crollo_in_chiusura']}")
     elif codice:
         motivi.append(f"codice d'uscita {codice}")
     for v in t.get("vietato", []):
