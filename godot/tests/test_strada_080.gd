@@ -1439,7 +1439,20 @@ func _attraversa(t: SalaSottomarino, gs: Array, lato: float) -> bool:
 	var fine := float(gs[-1]["s"])
 	mete.append(null)
 	Input.action_release(&"sprint")
+	var sotto: Variant = null      # il gommone dove si e'
 	for g in mete:
+		if sotto != null and p and p.is_on_floor():
+			# (un passo indietro per la rincorsa, come farebbe chiunque)
+			var qui := ((sotto as Dictionary)["corpo"] as Node3D).global_position
+			var la: Vector3 = ((g as Dictionary)["corpo"] as Node3D).global_position if g != null else t.punto(fine + 0.8) - t.destra(fine + 0.8) * lato * (t.canale + 1.2)
+			var via := ((la - qui) * Vector3(1, 0, 1)).normalized()
+			for i in 24:
+				if p == null or (p.global_position - qui).dot(via) < -0.5:
+					break
+				p.set_look(atan2(via.x, via.z), 0.0)
+				Input.action_press(&"move_forward")
+				await s.passi(1)
+		sotto = g
 		for i in 60 * 7:
 			if p == null or GameState.is_dying:
 				s.molla()
