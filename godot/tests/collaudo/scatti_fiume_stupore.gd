@@ -29,6 +29,16 @@ const A_PIEDI := {
 	"alto_cosi": [Vector3(-19.4, 1.6, -19.3), Vector3(-16.9, 0.95, -17.6), 13.0],
 }
 
+## Il labirinto (LABIRINTO=1): nome -> [cella, scarto, verso, lei sotto?]
+const LABIRINTO := {
+	"lab_j1": ["C2", Vector3(0, 0, 1.0), Vector3.FORWARD, true],
+	"lab_mezzogiorno": ["D4", Vector3(0, 0, 0.6), Vector3.FORWARD, false],
+	"lab_tramonto": ["D6", Vector3(0, 0, 0.9), Vector3.FORWARD, true],
+	"lab_j4": ["C8", Vector3(1.0, 0, 0), Vector3.LEFT, false],
+	"lab_notte": ["A9", Vector3(0, 0, -0.6), Vector3.BACK, true],
+	"lab_giu": ["A6", Vector3.ZERO, Vector3(0, -0.6, 1.0), true],
+}
+
 var _cartella := ""
 var _fiume: Node3D
 var _fl: FiumeLento
@@ -88,6 +98,7 @@ func _run() -> void:
 	we.environment = load("res://addons/grafica/sala/ambiente_sala.tres") as Environment
 	we.camera_attributes = load("res://addons/grafica/sala/attributi_camera_sala.tres")
 	radice.add_child(we)
+	LabirintoCieli.attivo = OS.has_environment("LABIRINTO")
 	var t0 := Time.get_ticks_msec()
 	_fiume = (load("res://scenes/risalita/fiume.tscn") as PackedScene).instantiate()
 	radice.add_child(_fiume)
@@ -121,6 +132,23 @@ func _run() -> void:
 	for nome: String in mie:
 		if nome in solo:
 			await (mie[nome] as Callable).call(nome)
+	for nome: String in LABIRINTO:
+		if nome in solo:
+			var d: Array = LABIRINTO[nome]
+			var c := LabirintoCieli.centro(d[0]) + (d[1] as Vector3)
+			var luce: OmniLight3D = null
+			if d[3]:      # (lei sotto la griglia, un metro avanti: la sua luce, ferma)
+				luce = OmniLight3D.new()
+				luce.light_color = AcquaDiLei.ROSA
+				luce.light_energy = AcquaDiLei.LUCE_SOTTO
+				luce.omni_range = AcquaDiLei.LUCE_SOTTO_PORTATA
+				luce.shadow_enabled = true
+				_fiume.add_child(luce)
+				luce.position = c + (d[2] as Vector3) * 1.3 + Vector3.DOWN * 0.6
+				AcquaDiLei.fai_brillare(luce, true, _fiume.to_global(Vector3(0, LabirintoCieli.PELO, 0)).y)
+			await _in_piedi(nome, c + Vector3.UP * 1.6, c + Vector3.UP * 1.35 + (d[2] as Vector3) * 3.0, NAN)
+			if luce:
+				luce.queue_free()
 	if "giro" in solo:
 		# (GIRO_PASSO: ogni quanti metri)
 		var passo := OS.get_environment("GIRO_PASSO").to_float() if OS.has_environment("GIRO_PASSO") else 12.0

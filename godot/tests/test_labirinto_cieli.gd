@@ -104,6 +104,12 @@ func _run() -> void:
 		p.teleport(casa.to_global(LabirintoCieli.centro(a[0]) + Vector3.UP * 0.05), 0.0, 0.0)
 		await _passi(20)
 		var alto := casa.to_local(p.global_position).y
+		var chiuso := await _vai(_strada(a + [a[0]]), 3.0)
+		check(chiuso != "", "l'anello %d la prima volta è chiuso dal fondale" % (i + 1))
+		lab.apri_fondale(i + 1)
+		await _passi(160)
+		p.teleport(casa.to_global(LabirintoCieli.centro(a[0]) + Vector3.UP * 0.05), 0.0, 0.0)
+		await _passi(20)
 		esito = await _vai(_strada(a + [a[0]]))
 		check(esito == "" and absf(alto - LabirintoCieli.PALCO) < 0.05, "l'anello sbagliato %d (%s) riporta all'incrocio %s" % [i + 1, " ".join(a), esito])
 	var spazio := lab.get_world_3d().direct_space_state
