@@ -1432,6 +1432,8 @@ func _esamina_senza_classe(n: Node) -> bool:
 
 
 func _collega_controllo(n: Control) -> bool:
+	if n.has_meta(&"suono_suo"):       # (le voci del titolo suonano d'acqua, MenuScena.goccia)
+		return true
 	if n is OptionButton:
 		(n as OptionButton).item_selected.connect(func(_i): suona(&"ui_scatto"))
 		(n as OptionButton).pressed.connect(func(): suona(&"ui_clic"))

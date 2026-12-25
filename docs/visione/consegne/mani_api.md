@@ -49,7 +49,7 @@ Dorme (0,04) e batte da solo quando lei si avvicina (`AcquaDiLei.distanza_lei`).
 
 ## Gesti sugli oggetti (0.8.0)
 
-`o.gesto = &"carta|maniglia|fischietto|specchio|fiocco|paperella|volantino"` e `o.mano_su = nodo` (la cosa vera, se non è
+`o.gesto = &"carta|maniglia|fischietto|specchio|fiocco|telo|paperella|volantino"` e `o.mano_su = nodo` (la cosa vera, se non è
 figlia dell'Interactable): la mano la segue finché si muove. `interact()` parte al contatto, come sempre.
 
 Volantino: `nodo.set_meta(&"asse", Vector3.RIGHT)` (asse di rotazione nel nodo, di serie Z) e `set_meta(&"raggio", 0.17)`.
@@ -57,3 +57,8 @@ A mano: `Corpo.di(p).scala.su_volantino(nodo, raggio, asse, da_solo)`; con `da_s
 ferma, se no con `lascia_volantino()`. Funziona anche con i comandi spenti.
 
 Paura: `Corpo.di(p).spavento(forza, secondi)`. Posa &"abbandonata" e `Corpo.di(p).guarda_dorso(0.5)` per la destra.
+
+`telo`: la mano prende il bordo del telo (`mano_su`), lo alza di una spanna, si ferma, poi lo tira via. `interact()` arriva
+alla presa; da lì il gesto dura 0,85 s (sale fino a 0,30, fermo fino a 0,53, via fino a 0,85): il telo lo anima chi ha la scena.
+
+Il corpo che tradisce: `Corpo.di(p).tradisce.avvisa()`, `.scrolla()`, `.a_vuoto()`, `.smetti()`; di solito partono da soli.

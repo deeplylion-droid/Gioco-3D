@@ -79,8 +79,7 @@ var attiva := true:
 		_calcola()
 		_scrivi()
 var pioggia_dentro := true
-## (spenta nella 0.7.0: la lama e la cupola sommersa non sono ancora state guardate negli scatti)
-var onde_grandi := false
+var onde_grandi := true
 var fiato := true
 ## I fulmini automatici: li accende la squadra luce quando Tempesta disegna questi e non decide più da sé.
 var fulmini_da_soli := false
@@ -106,6 +105,7 @@ var zona: ZonaNave = null
 var aria := ARIA
 var pioggia := 1.0
 var bagnato := 0.0
+var _bagnato_ora := 0.0        # i muri si bagnano e si asciugano piano, mai di colpo sotto gli occhi
 ## I granelli e il fiato attorno a chi guarda.
 var aria_vicina: AriaVicina
 ## Il lampo adesso (0-1 e oltre, «riduci lampi» già dentro) e da dove viene (unitario, verso il fulmine).
@@ -300,6 +300,7 @@ func _calcola() -> void:
 
 func _process(delta: float) -> void:
 	_giro_t -= delta
+	_bagnato_ora = bagnato if _fermo else move_toward(_bagnato_ora, bagnato, delta * 0.06)
 	if _giro_t <= 0.0:
 		_giro_t = 0.25
 		_guarda_intorno()
@@ -403,6 +404,8 @@ func _scegli_zona(subito: bool) -> void:
 	aria = zona.aria
 	pioggia = zona.pioggia
 	bagnato = zona.bagnato
+	if subito:
+		_bagnato_ora = bagnato
 	if zona.forza >= 0.0:
 		imposta_forza(zona.forza, 0.0 if subito else zona.secondi)
 
@@ -584,15 +587,22 @@ func _muovi_fulmine(delta: float) -> void:
 
 # --- La grande onda --------------------------------------------------------------------------
 
-## Parte la grande onda (9 s: tre di annuncio, poi il vuoto e il colpo). [param lato] -1 o 1, 0 dove pende già.
-## Falso se non si può: lei è vicina, un divieto ([method vieta_onda]), o meno di sei minuti dall'ultima.
-func grande_onda(lato := 0) -> bool:
+## Se adesso si può ([method grande_onda]).
+func puo_grande_onda() -> bool:
 	if not onde_grandi or not attiva or _quiete_s > 0.0 or _fermo or not is_nan(_onda_t) or not _divieti.is_empty() \
 			or tempo - _onda_ultima < ONDA_INTERVALLO:
 		return false
 	for n in get_tree().get_nodes_in_group(&"lei_nell_acqua"):
 		if int(n.get(&"fase")) not in [0, 8]:   # AcquaDiLei.Fase.LONTANA e CALMA
 			return false
+	return true
+
+
+## Parte la grande onda (9 s: tre di annuncio, poi il vuoto e il colpo). [param lato] -1 o 1, 0 dove pende già.
+## Falso se non si può: lei è vicina, un divieto ([method vieta_onda]), o meno di sei minuti dall'ultima.
+func grande_onda(lato := 0) -> bool:
+	if not puo_grande_onda():
+		return false
 	_onda_lato = lato if lato != 0 else (1 if u >= 0.0 else -1)
 	_onda_t = -3.0
 	_onda_i = 0
@@ -664,7 +674,7 @@ func _scrivi() -> void:
 	RenderingServer.global_shader_parameter_set("nave_lampo", lampo_adesso)
 	RenderingServer.global_shader_parameter_set("nave_lampo_dir", lampo_verso)
 	RenderingServer.global_shader_parameter_set("nave_acqua",
-			Vector4(pioggia * lerpf(0.55, 1.0, forza) * (1.0 - _quiete) if pioggia_dentro else 0.0, bagnato, forza, 1.0 - ritmo))
+			Vector4(pioggia * lerpf(0.55, 1.0, forza) * (1.0 - _quiete) if pioggia_dentro else 0.0, _bagnato_ora, forza, 1.0 - ritmo))
 	RenderingServer.global_shader_parameter_set("nave_richiamo", Vector4(richiamo.x, richiamo.y, richiamo.z, richiamo_quanto))
 	var o := Vector4.ZERO
 	if not is_nan(_onda_t):

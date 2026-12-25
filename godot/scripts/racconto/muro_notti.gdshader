@@ -45,15 +45,15 @@ void fragment() {
 	}
 	// da lontano la griglia non sfarfalla: diventa un grigio
 	float px = max(fwidth(c.x), fwidth(c.y));
-	inciso = mix(inciso, 0.16 * step(float(prime), float(notti)), smoothstep(0.22, 0.6, px));
+	inciso = mix(inciso, 0.30 * step(float(prime), float(notti)), smoothstep(0.22, 0.6, px));
 	float eta = float(prime) / float(max(notti, 1));
 	float grana = 0.65 + 0.5 * morbido(metri * 420.0);
 	// le più vecchie hanno preso la ruggine, le ultime sono metallo chiaro
-	vec3 vecchia = mix(vec3(0.16, 0.075, 0.035), vec3(0.42, 0.42, 0.40), smoothstep(0.35, 0.98, eta + 0.25 * (h - 0.5)));
+	vec3 vecchia = mix(vec3(0.34, 0.20, 0.11), vec3(0.74, 0.74, 0.70), smoothstep(0.35, 0.98, eta + 0.25 * (h - 0.5)));
 	ALBEDO = mix(vecchia * grana, vec3(0.80, 0.27, 0.035) * grana, fresco);
-	METALLIC = 0.55 * (1.0 - fresco) * eta;
+	METALLIC = 0.12 * (1.0 - fresco) * eta;
 	ROUGHNESS = mix(0.62, 0.42, eta);
-	ALPHA = clamp(max(inciso * 0.90, fresco * grana), 0.0, 1.0);
+	ALPHA = clamp(max(inciso * 0.96, fresco * grana), 0.0, 1.0);
 	vec2 g = vec2(dFdx(inciso), dFdy(inciso));
 	NORMAL = normalize(NORMAL - vec3(g.x, -g.y, 0.0) * 0.9 * (1.0 - smoothstep(0.1, 0.3, px)));
 }

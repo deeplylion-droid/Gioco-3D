@@ -103,6 +103,9 @@ static func scatola_inquadrata(cam: Camera3D, scatola: AABB, margine := MARGINE)
 	var angoli: Array[Vector3] = []
 	for i in 8:
 		angoli.append(inv * scatola.get_endpoint(i))
+	# (tutta alle spalle: una scatola larga e vicina passerebbe i quattro lati anche da dietro)
+	if angoli.all(func(a: Vector3): return a.z >= 0.0):
+		return false
 	for n: Vector3 in lati:
 		if angoli.all(func(a: Vector3): return n.dot(a) < 0.0):
 			return false

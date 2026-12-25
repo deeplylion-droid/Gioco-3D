@@ -114,6 +114,15 @@ def main():
         salva('effetti', f'gomma_cade_{k + 1:02d}', limiter(tonfo(g(2432 + k), True), -3), loudness=-22.0, nota=NOTA + 'un gonfiabile grande che cade')
     salva('effetti', 'gomma_tocca', limiter(tonfo(g(2435), False), -4), loudness=-28.0, nota=NOTA + 'una paperella che saltella')
 
+    # la conta: dieci note della sigla, una per volta, contate piano (l'ultima mezzo tono sopra, e quella giusta)
+    from genera_musica import FINE_A2
+    mel = [m for _b, m, _d in FINE_A2][-10:]
+    for k, (m, n) in enumerate(zip(mel, 'abcdefghil')):
+        ultima = n == 'l'
+        for nome, alza in (('l', 100.0), ('l_giusta', 0.0)) if ultima else ((n, float(g(2450 + k).normal(0, 9))),):
+            d = 1.3 if ultima else 0.62
+            salva('lei', f'lei_conta_{nome}', limiter(canta(g(2450 + k), [(0.03, d, hz(m - 16, alza), 'uao'[k % 3])], d + 0.25, coda=0.3), -4),
+                  loudness=-24.0, nota=NOTA + 'la conta, nota ' + nome)
     # un'unghia sul vetro dell'oblò
     n = n_of(0.35)
     a = np.arange(n) / SR

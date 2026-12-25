@@ -7,7 +7,7 @@ extends Node
 static var attiva := true
 
 ## Quanto dura il tremito dopo che ti ha preso (s).
-const DOPO_PRESA := 26.0
+const DOPO_PRESA := 20.0
 ## Dopo quanti secondi di canto vicino la sinistra va all'orecchio (una volta sola nella partita), e quanto ci resta.
 const ORECCHIO_DOPO := 7.0
 const ORECCHIO_TIENE := 2.6

@@ -1,0 +1,184 @@
+[
+ {
+  "zona": "tecnici",
+  "nodo": "Tecnici/Ambienti/Raccordo/Vene/Collari_16",
+  "squadra": "tecnici",
+  "problema": "compenetra",
+  "pos": [
+   0.47,
+   -2.35,
+   53.74
+  ],
+  "stato": "voluto",
+  "motivo": "il collare d'ottone stringe il tubo: il tubo ci passa in mezzo apposta"
+ },
+ {
+  "zona": "tecnici",
+  "nodo": "Tecnici/Ambienti/Raccordo/Vene/Collari_17",
+  "squadra": "tecnici",
+  "problema": "compenetra",
+  "pos": [
+   0.92,
+   -2.46,
+   53.77
+  ],
+  "stato": "voluto",
+  "motivo": "il collare d'ottone stringe il tubo: il tubo ci passa in mezzo apposta"
+ },
+ {
+  "zona": "tecnici",
+  "nodo": "Tecnici/Ambienti/Raccordo/Vene/Collari_18",
+  "squadra": "tecnici",
+  "problema": "compenetra",
+  "pos": [
+   2.47,
+   -2.35,
+   53.74
+  ],
+  "stato": "voluto",
+  "motivo": "il collare d'ottone stringe il tubo: il tubo ci passa in mezzo apposta"
+ },
+ {
+  "zona": "tecnici",
+  "nodo": "Tecnici/Ambienti/Raccordo/Vene/Collari_19",
+  "squadra": "tecnici",
+  "problema": "compenetra",
+  "pos": [
+   2.92,
+   -2.49,
+   53.77
+  ],
+  "stato": "voluto",
+  "motivo": "il collare d'ottone stringe il tubo: il tubo ci passa in mezzo apposta"
+ },
+ {
+  "zona": "tecnici",
+  "nodo": "Tecnici/Ambienti/Raccordo/Vene/Collari_20",
+  "squadra": "tecnici",
+  "problema": "compenetra",
+  "pos": [
+   4.17,
+   -2.54,
+   53.74
+  ],
+  "stato": "voluto",
+  "motivo": "il collare d'ottone stringe il tubo: il tubo ci passa in mezzo apposta"
+ },
+ {
+  "zona": "tecnici",
+  "nodo": "Tecnici/Ambienti/Raccordo/Vene/Collari_21",
+  "squadra": "tecnici",
+  "problema": "compenetra",
+  "pos": [
+   4.62,
+   -2.38,
+   53.75
+  ],
+  "stato": "voluto",
+  "motivo": "il collare d'ottone stringe il tubo: il tubo ci passa in mezzo apposta"
+ },
+ {
+  "zona": "tecnici",
+  "nodo": "Tecnici/Ambienti/Raccordo/Vene/Collari_22",
+  "squadra": "tecnici",
+  "problema": "compenetra",
+  "pos": [
+   7.32,
+   -2.55,
+   53.74
+  ],
+  "stato": "voluto",
+  "motivo": "il collare d'ottone stringe il tubo: il tubo ci passa in mezzo apposta"
+ },
+ {
+  "zona": "tecnici",
+  "nodo": "Tecnici/Ambienti/Raccordo/Vene/Collari_23",
+  "squadra": "tecnici",
+  "problema": "compenetra",
+  "pos": [
+   7.77,
+   -2.55,
+   53.74
+  ],
+  "stato": "voluto",
+  "motivo": "il collare d'ottone stringe il tubo: il tubo ci passa in mezzo apposta"
+ },
+ {
+  "zona": "tecnici",
+  "nodo": "Tecnici/Ambienti/Raccordo/Vene/Collari_24",
+  "squadra": "tecnici",
+  "problema": "compenetra",
+  "pos": [
+   6.57,
+   -2.37,
+   50.97
+  ],
+  "stato": "voluto",
+  "motivo": "il collare d'ottone stringe il tubo: il tubo ci passa in mezzo apposta"
+ },
+ {
+  "zona": "tecnici",
+  "nodo": "Tecnici/Ambienti/Raccordo/Vene/Collari_25",
+  "squadra": "tecnici",
+  "problema": "compenetra",
+  "pos": [
+   6.57,
+   -2.08,
+   50.62
+  ],
+  "stato": "voluto",
+  "motivo": "il collare d'ottone stringe il tubo: il tubo ci passa in mezzo apposta"
+ },
+ {
+  "zona": "tecnici",
+  "nodo": "Tecnici/Ambienti/Raccordo/Vene/Collari_26",
+  "squadra": "tecnici",
+  "problema": "compenetra",
+  "pos": [
+   6.6,
+   -1.54,
+   49.73
+  ],
+  "stato": "voluto",
+  "motivo": "il collare d'ottone stringe il tubo: il tubo ci passa in mezzo apposta"
+ },
+ {
+  "zona": "tecnici",
+  "nodo": "Tecnici/Ambienti/Raccordo/Vene/Collari_27",
+  "squadra": "tecnici",
+  "problema": "compenetra",
+  "pos": [
+   6.73,
+   -1.24,
+   49.39
+  ],
+  "stato": "voluto",
+  "motivo": "il collare d'ottone stringe il tubo: il tubo ci passa in mezzo apposta"
+ },
+ {
+  "zona": "tecnici",
+  "nodo": "Tecnici/Ambienti/Raccordo/Vene/Collari_28",
+  "squadra": "tecnici",
+  "problema": "compenetra",
+  "pos": [
+   6.61,
+   -0.4,
+   48.12
+  ],
+  "stato": "voluto",
+  "motivo": "il collare d'ottone stringe il tubo: il tubo ci passa in mezzo apposta"
+ },
+ {
+  "zona": "tecnici",
+  "nodo": "Tecnici/Ambienti/Raccordo/Vene/Collari_29",
+  "squadra": "tecnici",
+  "problema": "compenetra",
+  "pos": [
+   6.7,
+   -0.13,
+   47.77
+  ],
+  "stato": "voluto",
+  "motivo": "il collare d'ottone stringe il tubo: il tubo ci passa in mezzo apposta"
+ }
+]

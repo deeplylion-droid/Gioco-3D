@@ -32,6 +32,9 @@ func _partita(vicinanza: float) -> Dictionary:
 
 
 func _run() -> void:
+	# (mai il ricordo vero di chi gioca su questa macchina)
+	FotoNera.ricordo = "user://foto_nera_prova.cfg"
+	DirAccess.remove_absolute(FotoNera.ricordo)
 	var vicino := _partita(0.9)
 	var nascosto := _partita(0.2)
 	print("chi le sta vicino: ", vicino)
@@ -50,6 +53,22 @@ func _run() -> void:
 	for t: StringName in [&"allora", &"senza", &"soglie"]:
 		_ok(FotoNera.materiale().get_shader_parameter(t) != null, "texture %s" % t)
 	o.free()
+	# la seconda partita: solo dopo il finale, solo da una partita nuova, e chi continua quella vecchia tiene la sua
+	FotoNera.ricomincia()
+	_ok(not FotoNera.seconda(), "la prima volta è la prima foto")
+	var prima := FotoNera.monta(self)
+	var salvata := prima.save_state()
+	FotoNera.finita()
+	_ok(not FotoNera.seconda(), "non cambia sotto gli occhi alla fine")
+	var uguale: Texture2D = FotoNera.materiale().get_shader_parameter(&"allora")
+	FotoNera.ricomincia()
+	_ok(FotoNera.seconda() and FotoNera.finiti() == 1, "ricominciando è un'altra")
+	_ok(FotoNera.materiale().get_shader_parameter(&"allora") != uguale, "e l'immagine cambia")
+	_ok(bool(prima.save_state().seconda), "si salva quale è")
+	prima.load_state(salvata)
+	_ok(not FotoNera.seconda(), "chi continua la vecchia partita tiene la sua")
+	prima.free()
+	DirAccess.remove_absolute(FotoNera.ricordo)
 	FotoNera.ricomincia()
 	print("test_foto_nera: ", "OK" if _male == 0 else "%d ERRORI" % _male)
 	get_tree().quit(1 if _male else 0)

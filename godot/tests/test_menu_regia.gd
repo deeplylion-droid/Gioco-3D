@@ -120,15 +120,14 @@ func _visite() -> void:
 	for n in [1, 2, 3]:
 		check(MenuRegia.scegli_visita({"aperture": n}, caso) == &"normale", "avvio %d: la normale" % n)
 	check(MenuRegia.scegli_visita({"aperture": 10}, caso) == &"festa", "decima apertura: la festa")
-	check(MenuRegia.scegli_visita({"aperture": 10, "morti_nuove": 2, "ora": 3}, caso) == &"cerotto", "i cerotti vincono su festa e notte")
-	check(MenuRegia.scegli_visita({"aperture": 20, "capitolo_finito": true, "ora": 3}, caso) == &"alba", "finito il capitolo: l'alba")
-	check(MenuRegia.scegli_visita({"aperture": 20, "ora": 3}, caso) == &"dorme", "alle tre di notte dorme")
-	check(MenuRegia.scegli_visita({"aperture": 20, "ora": 5}, caso) != &"dorme", "alle cinque è sveglia")
+	check(MenuRegia.scegli_visita({"aperture": 10, "a_meta": true}, caso) == &"ritorno", "una partita a metà vince sulla festa")
+	check(MenuRegia.scegli_visita({"aperture": 20, "capitolo_finito": true, "a_meta": true}, caso) == &"alba", "finito il capitolo: l'alba")
+	check(MenuRegia.notte(0) and MenuRegia.notte(4) and not MenuRegia.notte(5) and not MenuRegia.notte(23), "la notte vera va dalle 0 alle 5")
 	check(MenuRegia.scegli_visita({"chiuso_male": true, "capitolo_finito": true}, caso) == &"avvio_sicuro", "dopo un crash niente scene")
 	check(MenuRegia.feste(12, 24) and MenuRegia.feste(1, 6) and not MenuRegia.feste(1, 7) and not MenuRegia.feste(12, 23), "le lucine dal 24 al 6")
 	MenuRegia.pronte.assign(pronte)
 	for i in 200:
-		if not MenuRegia.estrai(caso) in pronte:
+		if MenuRegia.estrai(caso) != &"normale":
 			check(false, "una visita non pronta non esce mai")
 			break
 
