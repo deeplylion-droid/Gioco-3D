@@ -430,7 +430,7 @@ func _accendi(r: Array, accesa: bool) -> void:
 		_spente.erase(l)
 	else:
 		_spente[l] = true
-	l.light_cull_mask = r[1] if accesa else 0
+	Strati.maschera_luce(l, int(r[1]) if accesa else 0)
 	l.light_volumetric_fog_energy = r[2] if accesa else 0.0
 
 

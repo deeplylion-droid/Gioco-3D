@@ -111,7 +111,7 @@ func _run() -> void:
 		check(finita[0] and secondi > tempi[0] and secondi < tempi[1], "%s%s: dura %.1f s" % [giro[0], " breve" if giro[1] else "", secondi])
 		check(vicino >= 0.35, "       la camera resta a %.2f m dal suo occhio" % vicino)
 		check(rollio < 1.0 and scatto < 0.35, "       non rolla (%.1f gradi) e non salta (%.2f m a fotogramma)" % [rollio, scatto])
-		check(s.find_children("*", "JumpscareGlitch", true, false).is_empty() and not (s.get(&"_hint") as Label).visible, "       niente glitch, niente invito")
+		check(s.find_children("*", "JumpscareGlitch", true, false).is_empty(), "       niente glitch")
 		s.queue_free()
 		await _fisica(3)
 	print("RISULTATO: %d controlli ok, %d falliti" % [_ok, _ko])

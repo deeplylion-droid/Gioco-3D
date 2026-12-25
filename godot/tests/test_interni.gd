@@ -52,7 +52,8 @@ func _run() -> void:
 	check(passage.is_empty(), "il passaggio verso gli spogliatoi è libero")
 	check(level.find_children("*_neon", "", true, false).size() >= 3, "i neon che sfarfallano sono nodi Neon")
 	var rosse := level.find_children("luce_emergenza_*", "", true, false).filter(func(n): return n is LuceEmergenza)
-	check(rosse.size() >= 10, "le luci rosse sono LuceEmergenza (%d)" % rosse.size())
+	# (kit degli interni, 24 dicembre: il rosso sta solo sopra le tre porte stagne e accanto alla saracinesca)
+	check(rosse.size() == 4, "le luci rosse sono LuceEmergenza (%d)" % rosse.size())
 
 	print("Si cammina")
 	await _scena_squalo(start)

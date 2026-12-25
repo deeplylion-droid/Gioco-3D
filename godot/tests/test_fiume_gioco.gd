@@ -150,10 +150,11 @@ func _run() -> void:
 	var preso3 := await _spara_al_bersaglio(p3)
 	check(preso3 and not p3.a_destra, "girandosi lo si colpisce: la paratia 3 si gira")
 	fiume.uscito.connect(func(): ev.fuori = true, CONNECT_ONE_SHOT)
-	await _fino_a(func(): return ev.fuori, 30.0)
+	# (dal 24 dicembre dopo il bivio 3 c'è la Galleria della nanna: 53 m, e 13,5 s fermi con lei)
+	await _fino_a(func(): return ev.fuori, 110.0)
 	var giro := _ora() - t0
 	check(ev.fuori and not fiume.a_bordo(), "approdo: si scende dalla ciambella")
-	check(giro > 50.0 and giro < 110.0, "il giro giusto dura %.0f s" % giro)
+	check(giro > 70.0 and giro < 130.0, "il giro giusto dura %.0f s" % giro)
 	await _secondi(0.5)
 	var porta := level.get_node(^"Fiume/Marker/PortaPersonale") as Node3D
 	check(p.is_on_floor() and absf(p.global_position.y) < 0.1, "si sta in piedi sulla banchina dell'approdo (%s)" % str(p.global_position))
@@ -219,7 +220,7 @@ func _spara_al_bersaglio(par: ParatiaFiume, secondi := 6.0) -> bool:
 	var sparando := false
 	for i in n:
 		var d := p.camera.global_position.distance_to(bersaglio)
-		p.look_at_point(bersaglio + Vector3.UP * 0.0067 * d * d)
+		p.look_at_point(bersaglio)   # (il getto arriva dove si guarda)
 		if par.attiva and _si_vede(bersaglio) and d < 18.0 and not sparando:
 			Input.action_press(&"spray")
 			sparando = true

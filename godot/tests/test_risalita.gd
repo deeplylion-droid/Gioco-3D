@@ -50,7 +50,8 @@ func _run() -> void:
 	(fiume.get_node(^"Paratia3") as ParatiaFiume).a_destra = false
 	var ev := {"fuori": false}
 	fiume.uscito.connect(func(): ev.fuori = true, CONNECT_ONE_SHOT)
-	for i in 60 * 90:
+	# (dal 24 dicembre il giro dura 125 s, con le soste e la Galleria: test_tempo_fiume)
+	for i in 60 * 170:
 		await get_tree().physics_frame
 		if ev.fuori:
 			break
@@ -83,6 +84,7 @@ func _run() -> void:
 	var indietro: Array[Vector3] = [inf.to_global(Vector3(-0.5, 0, -0.5))]
 	await _cammina(indietro, 5.0)
 	inf.get_node(^"Interruttore").set(&"powered", true)
+	inf.call(&"_su_keycard", null)   # (la porta è in due tempi: la keycard la spalanca, test_infermeria_gioco)
 	for i in 200:
 		await get_tree().physics_frame
 	check(await _cammina(fuori, 20.0), "col pulsantone colpito la porta nord è aperta e se ne esce (%s)" % str(p.global_position))

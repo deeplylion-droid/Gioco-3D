@@ -859,6 +859,49 @@ Parole dell'utente (24 dicembre, 19:26 UTC): «Ti ho risposto nel tuo questionar
 
 | Scelta di prima | Cosa cambia | Come si torna indietro |
 |---|---|---|
-| Qualità scelta da sola al primo avvio (4 novembre, A) | si misura su tre punti pesanti del gioco e può scendere di un gradino anche dopo, quando non si nota | `Termostato.attivo = false`, e una voce nelle opzioni |
+| Qualità scelta da sola al primo avvio (4 novembre, A) | (progetto, non ancora fatto: nella 0.7.0 resta com'era) si misura su tre punti pesanti del gioco e può scendere di un gradino anche dopo, quando non si nota | `Termostato.attivo = false`, e una voce nelle opzioni |
 | Ordini dei checkpoint 1, 2, 3… | diventano 10, 20, 30… per far posto alle zone nuove; i salvataggi vecchi si convertono da soli | `SAVE_VERSION` 1 si legge ancora |
 | Calibrazione della luminosità tolta dal primo avvio (7 novembre) | resta tolta; il «rito» del menu nuovo si trova solo nelle Opzioni | niente da rimettere |
+| Niente torcia (23 ottobre) | la tanica viva: l'acqua di lei fa luce, senza fascio, non è gratis e ti tradisce; F / LB la copre | `LanternaViva.acqua_viva = false` |
+| Carica di 0,35 s prima del getto (16 e 18 ottobre) | la pressione si accumula a riposo, l'acqua esce subito | `WaterPack.carica_vecchia = true` |
+| Mezzo secondo di getto la respinge; a portata ti prende (15 novembre) | contano i litri, che acqua è, e se ti sente o ti vede | `AcquaDiLei.senso_acceso = false` |
+| «Serbatoio vuoto / pieno» a parole (17 dicembre) | la lancia tossisce, l'ago fa tic | `Hud.messaggi_zaino = true` |
+| Oblò del corridoio del personale: lei sbircia | in più si può appoggiare il palmo al vetro; «lei ti rifà» è pronta ma spenta fino alla 0.8.0 | `PalmoOblo.attivo = false`; `LeiTiRifa.acceso` è già falso (si accende con `LeiTiRifa.acceso = true`) |
+| Luce della 0.6.1 in tutto il gioco | un banco solo, `RegiaLuce`, scrive esposizione, contrasto, luce ambiente, nebbia volumetrica e fuoco | `RegiaLuce.attiva = false` |
+| Tubi al neon e lampade rosse della sala di ottobre: 29 e 20 accesi | vivono 4 tubi su 29 e, dopo il blackout, 5 rosse su 20, sulle uscite; gli altri restano appesi e spenti (deciso dal coordinatore) | `LuciSalaRegia.NEON_VIVI`, `ROSSE_VIVE` |
+| Luce di lei sott'acqua (15 novembre): 2,6, portata 4,5, senza ombre | 5, portata 7, con le ombre: le sbarre dei grigliati girano intorno al giocatore; non ancora guardata in scena | `AcquaDiLei.GABBIA`, `LUCE_SOTTO`, `LUCE_SOTTO_PORTATA` |
+| Lampo del risveglio al 40% | pieno: torna la corrente e ogni lampada è accesa del tutto | `VarianteLuci._fattore_di` |
+| Nessun lumino da notte | pronti, spenti nella 0.7.0 | già così: `LuminoNotte.attivi = false` |
+| «Notte fredda» (15 ottobre) e colore viola sullo schermo (29 ottobre) | un grado di colore per zona; il viola è un peso della LUT | Opzioni, «Color grading», voce «Notte fredda» |
+| Sfocatura lontana sempre (15 ottobre) | solo nelle scene | Opzioni, «Profondità di campo», voce «Sempre» |
+| Risveglio a 25 cm e 25° | 6 cm e 78°, con l'acqua; lampi, annusata, goccia e niente tremore uguali | `RipresaRisveglio.accesa = false` |
+| Glitch forte, dieci raffiche e tremito (17 ottobre) | tre raffiche nel morso, colpi con un verso; urlo e fauce uguali | `DeathSequence.presa_061 = true` |
+| Invito a saltare sempre in vista nella morte | compare se si preme | `DeathSequence.presa_061 = true` |
+| Prima presa di 5 s, caduta di 2,6 s, lucina rossa con «Caricamento…» | 2,7 s e 1,7 s, nessuna parola; il livello si ricarica a occhi chiusi, mentre lei canta, poi ci si risveglia da terra | `GameState.morte_varia = false`; per l'aspetto `Palpebre.shader_del_regista` |
+| Piscina: «resta torbida com'è» | ancora torbida (il fondo non si vede oltre la riva), ma verde e senza le chiazze di sporco grigie | `godot/proposte/acqua/stile_2_torbida_prima.tres` |
+| Verdi delle vasche della sala | più chiari, verde trasparente, anche in sala pompe | `godot/proposte/acqua/stile_3_scura_prima.tres` |
+| Vetri neri degli oblò della sala | trentaquattro oblò sul mare, sette ciechi verso la torre | si toglie l'override del materiale |
+| Acqua ferma | il pelo resta orizzontale mentre la nave pende; livelli di gioco, guado e nuoto uguali | `bordo_libero = 0` |
+| Cielo della sala sotto l'orizzonte: una tenda di strisce | ora è il mare | la consegna dell'atmosfera non indica un interruttore |
+| Superfici di interni e sala | muri, mattonelle e vasche con la biblioteca di superfici nuova | `Superfici.NUOVE = false`, più `import_script/path` com'era nei `.import` (vuoto per i tre glTF degli interni, `ambiente_post_import.gd` per i GLB della sala) e si reimporta |
+| Suoni abbassati di 20 dB (18 ottobre) | diventano missaggio: volume generale di serie al 70% (−9 dB, deciso dal coordinatore), fondo molto più basso, colpi più alti; i volumi salvati prima ripartono da qui | `--audio-vecchio` |
+| Sigla del titolo | non arriva più all'ultimo do | `SETTIMA = True` in `genera_musica.py`; il file è in `assets_src/audio/scartati/settima/` |
+| Canto del 15 novembre | resta quando lei è lontana; quando arriva c'è la firma | `Audio.acqua.firma = false` |
+| Tamburo del tunnel (28 ottobre) | sono le sue mani sulle pareti | `Audio.Statua.ritmo_mani = false` |
+| Ninna nanna del fiume, stonata di un quarto di tono | stonata di mezzo tono pieno | la consegna dell'audio non indica un interruttore |
+| Morso dello squalo nel fiume: si riparte dall'imbarco, con le paratie com'erano (15 novembre) | si riparte dall'ultima scena passata (Colazione, Bagnetto, Festa), e ogni giro è peggiore | `SCENE = false` |
+| Squalo del fiume: pinna e scia, la testa quando attacca (15 novembre) | arriva in quattro modi; la chiusa può calare in faccia | `FiumeArrivi.attivi = false`, `artigli_prima_del_morso = 0` |
+| Posto della Polaroid 16 | mezzo metro più in là, accanto alla porta del personale | la consegna del fiume non indica un interruttore |
+| Scivolata fisica nelle condotte (22 ottobre) | si corre su un binario: 841 m di tubi in 84 s | `SalaInseguimento.serpentone` falso |
+| «Lei nei tubi non entra» (19 ottobre) | nel tubo c'è anche lei | `Serpentone.lei_nei_tubi` falso |
+| Salita di lei nella vasca 3 (6 novembre) | scende dall'alto, con la campana aperta, dopo la caduta | `SalaInseguimento.serpentone` falso |
+| Tre colpi alla grata (22 ottobre) | nella 0.7.0 restano; il saluto alla grata è pronto ma spento fino alla 0.8.0 | `SalaInseguimento.finale_abbraccio` falso (già così con `Serpentone.OTTO` falso) |
+| Soffitto chiuso della torre (7 novembre) e le sue luci (18 ottobre) | nella 0.7.0 restano; la lanterna di vetro e la conta sono pronte ma spente fino alla 0.8.0 | `SalaTorre.lanterna`, `SalaTorre.conta` falsi (già così con `Serpentone.OTTO` falso) |
+| Titolo della 0.6.1 | il menu «Il vetro», e il vetro che si rompe prima dello spot | `messa_in_scena = false` e `passaggio = false` in `scenes/ui/menu_principale.tscn` |
+| Caricamento con Jilly anche per «Continua» | «Continua» sviluppa la foto del luogo dove si era smesso; la partita nuova resta con Jilly | `Caricamento.schermata_061 = true` |
+| Menu delle opzioni della 0.6.1 | cinque schede (Immagine, Controlli, Comodità, Gioco, Audio), quelle tecniche dentro «Avanzate» | `addons/grafica/scartati/menu_opzioni_061.gd` |
+| Riepilogo del capitolo e visore delle Polaroid | rifatti, col retro delle Polaroid | `scripts/ui/scartati/` |
+| Finale del 15 novembre | nuovo dal portello in poi | `SalaSottomarino.finale_050 = true` e `finale_culla = false`, tutti e due |
+| Camera del foglio a 55° nel finale del 15 novembre | 34°, e ci si inginocchia; nella 0.7.0 non si vede, perché il finale è quello nuovo | `RipreseFinale.accese = false` |
+
+Le righe qui sopra vengono dalle note di consegna in `docs/visione/consegne/`, raccolte il 24 dicembre per la 0.7.0. Le voci segnate come spente si accendono con la 0.8.0, dopo una prova dal vivo.

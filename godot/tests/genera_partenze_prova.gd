@@ -14,11 +14,15 @@ const CARTELLA := "res://assets/prova/"
 ## partenza ha fatto le parti fino alla sua.
 const FATTI := {
 	"interni": {
+		"SogliaApertura": {"fatta": true},
 		"Interni": {"armadietto": true, "docce": true, "tornello": true},
+		"Interni/DocceNote": {"fatto": true},
+		"Interni/CorridoioVivo": {"fatte": 1},
 		"Interni/Meccanismi/PulsanteTornello": {"powered": true},
 		"Interni/Meccanismi/Saracinesca": {"latched": true, "open": 1.0},
 	},
 	"piscina": {
+		"Gioco/SogliaSala": {"fatta": true},
 		"Piscina/Pozza": {"fill": 0.0, "mix": {}},
 		"Piscina/PulsantePortello": {"powered": true},
 		"Piscina/SvuotaPiscina": {"attivo": true},
@@ -78,6 +82,8 @@ const POLAROID := {
 	"sala_buio": ["p14"],
 	"torre": ["Polaroid10", "p12"],
 }
+## Gli oggetti che entrano nel livello solo quando ci si avvicina.
+const ARRIVANO_DOPO := ["Tecnici/AgnellinoScala"]
 const PARTI := ["interni", "piscina", "tecnici", "pompe", "risalita", "pozze", "magazzino", "sala_buio", "torre"]
 
 ## Le partenze: le parti fatte prima (quante di [constant PARTI]), il checkpoint (percorso dalla scena del livello), se
@@ -155,7 +161,7 @@ func _partenza(id: String, p: Dictionary) -> void:
 			GameState.collect(&"polaroid", StringName(e))
 	for e in p.get("polaroid", []):
 		GameState.collect(&"polaroid", StringName(e))
-	var applicati := 0
+	var applicati := {}
 	for n in get_tree().get_nodes_in_group(&"persist"):
 		var key := GameState.persist_key(n)
 		if key in raccolti:
@@ -166,8 +172,10 @@ func _partenza(id: String, p: Dictionary) -> void:
 			var d: Dictionary = n.call(&"save_state") if n.has_method(&"save_state") else {}
 			d.merge(stati[key], true)
 			n.call(&"load_state", d)
-			applicati += 1
-	_check(applicati == stati.size(), "%s: %d oggetti persist fatti su %d" % [id, applicati, stati.size()])
+			applicati[key] = true
+	# (l'agnellino della scala arriva dopo, col raccordo a richiesta: il suo stato si scrive nell'istantanea)
+	var dopo: Array = stati.keys().filter(func(k): return not applicati.has(k))
+	_check(dopo.all(func(k): return k in ARRIVANO_DOPO), "%s: %d oggetti persist fatti su %d (dopo: %s)" % [id, applicati.size(), stati.size(), dopo])
 	var pl := GameState.player
 	pl.inventory[&"zaino_pompa"] = 1
 	if pl.water_pack:
@@ -193,6 +201,13 @@ func _partenza(id: String, p: Dictionary) -> void:
 	_check(String(GameState.snapshot.get("checkpoint", "")) == key, "%s: istantanea al checkpoint (%s)" % [id, GameState.snapshot.get("checkpoint", "")])
 	var s := GameState.snapshot.duplicate(true)
 	s["partenza_prova"] = id
+	for k in dopo:
+		s["objects"][k] = stati[k]
+	# (il Regista, la mente di lei e gli aiuti ricominciano da capo a ogni partenza: col seme scritto qui sarebbe sempre la
+	# stessa partita)
+	for k: String in (s["objects"] as Dictionary).keys():
+		if k.begins_with("/root/"):
+			(s["objects"] as Dictionary).erase(k)
 	var file := FileAccess.open(CARTELLA + id + ".json", FileAccess.WRITE)
 	file.store_string(JSON.stringify(s, " ", false))
 	file.close()

@@ -474,7 +474,8 @@ func _arredi() -> void:
 	_metti("timbri", Vector3(0.82, piano, -3.0), -10.0)
 	_metti("bicchiere", Vector3(0.88, piano, -2.7), 0.0)
 	_metti("cerotti", Vector3(0.66, piano, -3.02), 15.0)
-	_metti("cestino", Vector3(1.15, 0, -2.9), 0.0)
+	# (contro il muro accanto alla scrivania, con la sua collisione)
+	_forma_di(_metti("cestino", Vector3(1.15, 0, -L + 0.125), 0.0))
 	_metti("lettino", Vector3(L - 0.45, 0, 1.95), 0.0)
 	_forma(Vector3(0.8, 0.65, 1.9), Vector3(L - 0.45, 0.325, 1.95))
 	_metti("tenda_binario", Vector3(2.3, H, 1.55), 90.0)
@@ -617,10 +618,12 @@ func _schermo_lungo(c: Vector3) -> void:
 	for d in LASTRE + [["", -0.15]]:
 		for k in [-0.09, 0.09]:
 			_box(Vector3(0.028, 0.045, 0.012), Vector3(c.x + float(d[1]) - SCHERMO_X + k, h * 0.5 - 0.004, 0.120), acciaio, n)
-	# il tubo zincato della corrente, dalla cornice al pulsante
+	# il tubo zincato della corrente, dalla cornice al bordo di sopra della cassetta gialla del pulsante (a 1,72 m), a sinistra
+	# della gabbia del lampeggiante
 	var x0 := SCHERMO_X + SCHERMO * 0.5 + 0.05
-	_box(Vector3(PULSANTE_LUNGO_X - x0 + 0.011, 0.022, 0.022), Vector3((x0 + PULSANTE_LUNGO_X + 0.011) * 0.5, cy, -L + 0.013), acciaio)
-	_box(Vector3(0.022, cy - 1.25, 0.022), Vector3(PULSANTE_LUNGO_X, (cy + 1.25) * 0.5, -L + 0.0131), acciaio)
+	var x1 := PULSANTE_LUNGO_X - 0.22
+	_box(Vector3(x1 - x0 + 0.011, 0.022, 0.022), Vector3((x0 + x1 + 0.011) * 0.5, cy, -L + 0.013), acciaio)
+	_box(Vector3(0.022, cy - 1.712, 0.022), Vector3(x1, (cy + 1.712) * 0.5, -L + 0.0131), acciaio)
 
 
 ## «La riga di marea»: un velo solo per quota nel mondo, sopra i materiali di muri, pavimento e mobili. Restano fuori le
@@ -1073,7 +1076,7 @@ func _bambini() -> void:
 		var w := h * float(t.get_width()) / float(t.get_height())
 		_quad(Vector2(w, h), posti[i][0], Vector3(0, posti[i][1], 0), m)
 	_metti("orsetto", Vector3(2.75, 0.686, 1.95 - 0.08), 180.0)
-	_metti("trenino", Vector3(-0.9, 0, 1.3), 35.0)
+	_metti("trenino", Vector3(-0.9, 0, 1.55 if SalaAttesa.attiva else 1.3), 35.0)
 	_metti("cavallo_dondolo", Vector3(-2.45, 0, 0.95), 60.0)
 	_forma(Vector3(0.4, 0.8, 1.0), Vector3(-2.45, 0.4, 0.95), 60.0)
 	var luna := MeshInstance3D.new()
@@ -1146,12 +1149,13 @@ func _checkpoint() -> void:
 	negatoscopio.radiografia_appoggiata.connect(func(): _raggiunto(2))
 
 
-func _su_keycard(_by: Node) -> void:
+## (senza nessuno che la prende, dalle prove, la porta è subito aperta)
+func _su_keycard(by: Node) -> void:
 	negatoscopio.mostra_ultima()
 	if sala_attesa:
 		sala_attesa.armato = true
 	if interruttore.powered:
-		_apri_porta_nord(true)
+		_apri_porta_nord(by != null)
 
 
 func _porta_senza_colpo() -> void:
@@ -1161,7 +1165,8 @@ func _porta_senza_colpo() -> void:
 
 ## Vero se la keycard non è più nella cassaforte (presa adesso o in un salvataggio).
 func keycard_presa() -> bool:
-	return not is_instance_valid(keycard) or keycard.is_queued_for_deletion() or not keycard.is_inside_tree()
+	var g := GameState.player
+	return (g and is_instance_valid(g) and g.has_item(&"keycard")) or not is_instance_valid(keycard) or keycard.is_queued_for_deletion() or not keycard.is_inside_tree()
 
 
 ## Fin dove si apre la porta nord adesso.

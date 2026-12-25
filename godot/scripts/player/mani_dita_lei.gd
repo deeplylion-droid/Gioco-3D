@@ -41,7 +41,7 @@ func _prepara(sk: Skeleton3D) -> void:
 
 func _process_modification() -> void:
 	var sk := get_skeleton()
-	if sk == null or (peso <= 0.001 and gradi.is_empty()):
+	if sk == null or peso <= 0.001:
 		return
 	if not _pronto:
 		_prepara(sk)
@@ -69,16 +69,26 @@ func _process_modification() -> void:
 				g.basis = Basis(Quaternion(a, c)) * g.basis
 				sk.set_bone_global_pose(o, g)
 		sk.set_bone_global_pose(i_m, Transform3D(Basis(q).scaled(ora.basis.get_scale()), meta))
+	if peso <= 0.001:
+		return
+	# le dita: ogni falange si mette nel piano del vetro (la prima scende un filo, così il polpastrello lo tocca),
+	# oppure se ne stacca di [member gradi]
+	var n_l := (sk.global_transform.affine_inverse().basis * normale).normalized()
 	for k in 5:
 		var d: float = disteso[k] * peso
+		if d <= 0.001:
+			continue
+		var g := deg_to_rad(float(gradi.get(DITA[k], 0.0)))
 		for i in [1, 2, 3]:
 			var o := sk.find_bone("%s_%d.R" % [DITA[k], i])
 			if o < 0:
 				continue
-			var q := sk.get_bone_pose_rotation(o)
-			if d > 0.001:
-				q = q.slerp(sk.get_bone_rest(o).basis.get_rotation_quaternion(), d)
-			var g: float = gradi.get(DITA[k], 0.0)
-			if absf(g) > 0.05 and i < 3:
-				q = q * Quaternion(Vector3.RIGHT, deg_to_rad(g * (1.0 if i == 1 else 0.4)))
-			sk.set_bone_pose_rotation(o, q)
+			var t := sk.get_bone_global_pose(o)
+			var dopo := sk.find_bone("%s_%d.R" % [DITA[k], i + 1]) if i < 3 else -1
+			var dir := (sk.get_bone_global_pose(dopo).origin - t.origin).normalized() if dopo >= 0 else t.basis.y.normalized()
+			var piano := (dir - n_l * dir.dot(n_l)).normalized()
+			var scende := (0.29 if i == 1 else 0.0) - sin(g) * (1.0 if i == 1 else 0.6)
+			var meta := (piano + n_l * scende).normalized()
+			var q := Quaternion.IDENTITY.slerp(Quaternion(dir, meta), d) if dir.dot(meta) > -0.99 else Quaternion.IDENTITY
+			t.basis = Basis(q) * t.basis
+			sk.set_bone_global_pose(o, t)

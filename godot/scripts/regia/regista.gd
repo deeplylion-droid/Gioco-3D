@@ -248,11 +248,15 @@ func prova(id: StringName) -> bool:
 
 ## Dal banco degli spaventi (F9 nel titolo): si parte da una partenza, e appena in piedi si prova [param id].
 func prova_fra_poco(id: StringName) -> void:
+	colpi_in_prova = true
 	_da_provare = id
 	diario = true
 
 
 var _da_provare: StringName = &""
+## I colpi non ancora provati dal vivo (CAM 3, sei paia di piedi, l'occhio nella lente): nella partita normale non ci sono.
+## Li accende solo il banco degli spaventi (F9) e il loro test; va deciso prima di aprire il livello.
+var colpi_in_prova := false
 var _banco: Node = null
 ## Scrive [constant DIARIO] ogni mezzo secondo: tempo, zona, stato, tensione voluta e vera, paura, noia, smarrimento, evento.
 var diario := false

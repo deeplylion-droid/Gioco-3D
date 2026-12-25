@@ -19,6 +19,7 @@ var distese := 1.0
 
 var _ossa := {}
 var _dita: Array[int] = []
+var _assi: Array[Vector3] = []
 var _pronto := false
 ## Nel riposo: il verso delle dita e il dorso, nel sistema dell'osso della mano.
 var _dita_r := Vector3.UP
@@ -38,6 +39,12 @@ func _prepara(sk: Skeleton3D) -> void:
 	var largo: Vector3 = (q.call("indice_1") as Vector3) - (q.call("mignolo_1") as Vector3)
 	# il dorso: la mano destra con le dita avanti ha l'indice a sinistra (dal dorso)
 	_dorso_r = largo.cross(_dita_r).normalized() * (1.0 if lato == "R" else -1.0)
+	# le nocche si piegano intorno all'asse che attraversa la mano, dalla parte del palmo
+	var asse := largo.normalized()
+	if asse.cross(_dita_r).dot(_dorso_r) > 0.0:
+		asse = -asse
+	for o in _dita:
+		_assi.append((sk.get_bone_global_rest(o).basis.inverse() * (m.basis * asse)).normalized() if o >= 0 else Vector3.RIGHT)
 
 
 func _process_modification() -> void:
@@ -84,6 +91,14 @@ func _process_modification() -> void:
 	var bm := (voluta * riposo.inverse()).orthonormalized()
 	var scala := gm.basis.get_scale()
 	bm = Basis(gm.basis.get_rotation_quaternion().slerp(bm.get_rotation_quaternion(), forza)).scaled_local(scala)
+	# il polso non si strizza: la torsione in più la prendono avambraccio e braccio, un po' per uno
+	var naturale := (ga.basis * (sk.get_bone_global_pose(ia).basis.inverse() * gm.basis)).get_rotation_quaternion()
+	var delta_q := (bm.get_rotation_quaternion() * naturale.inverse()).normalized()
+	var asse_a := (pm - pg).normalized()
+	var giro := 2.0 * atan2(Vector3(delta_q.x, delta_q.y, delta_q.z).dot(asse_a), delta_q.w)
+	giro = wrapf(giro, -PI, PI)
+	ga.basis = Basis(asse_a, giro * 0.65) * ga.basis
+	gb.basis = Basis((pg - gb.origin).normalized(), giro * 0.3) * gb.basis
 	sk.set_bone_global_pose(ib, gb)
 	sk.set_bone_global_pose(ia, ga)
 	sk.set_bone_global_pose(im, Transform3D(bm, pm))
@@ -91,5 +106,5 @@ func _process_modification() -> void:
 		var o := _dita[i]
 		if o >= 0:
 			var r := sk.get_bone_rest(o).basis.get_rotation_quaternion()
-			var chiuso := r * Quaternion(Vector3.RIGHT, chiuse * [0.9, 1.1, 0.8][i % 3])
+			var chiuso := r * Quaternion(_assi[i], chiuse * [0.9, 1.1, 0.8][i % 3])
 			sk.set_bone_pose_rotation(o, sk.get_bone_pose_rotation(o).slerp(chiuso, distese * forza))

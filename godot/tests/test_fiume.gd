@@ -186,7 +186,7 @@ func _spara_al_bersaglio(par: ParatiaFiume, secondi := 6.0) -> bool:
 	var sparando := false
 	for i in n:
 		var d := p.camera.global_position.distance_to(bersaglio)
-		p.look_at_point(bersaglio + Vector3.UP * 0.0067 * d * d)
+		p.look_at_point(bersaglio)   # (il getto arriva dove si guarda)
 		if par.attiva and _si_vede(bersaglio) and d < 18.0 and not sparando:
 			Input.action_press(&"spray")
 			sparando = true
