@@ -765,7 +765,8 @@ func _crea_goccia() -> void:
 	_fiato.material = mf
 	_goccia_strato.add_child(_fiato)
 	_goccia_strato.add_child(_goccia)
-	CodaSala.dopo(self, _nascondi_goccia_dopo)
+	# (subito, anche nella sala che entra a pezzi: i suoi fotogrammi li passa a schermo nero, prima che la scena parta)
+	_nascondi_goccia_dopo.call_deferred()
 
 
 func _nascondi_goccia_dopo() -> void:
