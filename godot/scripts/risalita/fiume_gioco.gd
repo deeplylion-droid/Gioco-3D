@@ -2622,17 +2622,10 @@ var dati_pile := {}
 var pile_salvate: Resource
 
 
-## La fila dell'imbarco a piedi, dall'ingresso alla cabina (coordinate del fiume), girando a destra del bagnino in coda (BagninoInFila, a
-## 11,7 m, dove una transenna è caduta): per i giocatori finti dei test.
+## La fila dell'imbarco a piedi (coordinate del fiume), per i giocatori finti dei test: dritti fino alla cabina. Il bagnino in coda
+## (BagninoInFila) sta di lato apposta.
 static func fila_a_piedi() -> Array[Vector3]:
-	var da := Vector3(INGRESSO_X, 0, Z0 + 1.0)
-	var dir := (FINE_FILA - da).normalized()
-	var destra := dir.cross(Vector3.UP).normalized()
-	var out: Array[Vector3] = []
-	for q: Vector2 in [Vector2(10.0, 0.2), Vector2(10.9, 0.9), Vector2(12.4, 0.9), Vector2(13.4, 0.1)]:
-		out.append(da + dir * q.x + destra * q.y)
-	out.append(FINE_FILA)
-	return out
+	return [FINE_FILA]
 
 
 ## Le pile a sud dell'approdo stanno dove adesso c'è la Galleria: nel file restano, qui si saltano.
