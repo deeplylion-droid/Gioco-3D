@@ -43,6 +43,9 @@ func _run() -> void:
 	var vesti := ZoneCapitolo.new()
 	if z.get_node_or_null(^"Guscio"):
 		vesti._vesti_rapide(z)
+	for muro: String in ["TorreStruttura/torre_A", "InseguimentoStruttura/ins_A_struttura"]:
+		if z.get_node_or_null(muro):
+			vesti._vesti_torre(z.get_node(muro))
 	var oro := z is DepositoPremi
 	if oro:
 		vesti._vesti_deposito(z)

@@ -101,11 +101,11 @@ static func campioni() -> Array[Node3D]:
 	var out: Array[Node3D] = []
 	var q := QuadMesh.new()
 	var piano := PlaneMesh.new()
-	for f in ["pioggia_buco", "velo_pioggia", "cerchi_pioggia", "spruzzi_pioggia", "aria_vicina", "fiato", "perle", "oblo_mare", "lama_onda", "cosa_fuori", "fascio"]:
+	for f in ["pioggia_buco", "velo_pioggia", "cerchi_pioggia", "spruzzi_pioggia", "aria_vicina", "fiato", "perle", "oblo_mare", "lama_onda", "cosa_fuori", "velo_muro", "fascio"]:
 		var m := ShaderMaterial.new()
 		m.shader = load("res://addons/grafica/nave/%s.gdshader" % f)
 		var g: GeometryInstance3D
-		if f in ["oblo_mare", "fascio", "lama_onda", "cosa_fuori"]:
+		if f in ["oblo_mare", "fascio", "lama_onda", "cosa_fuori", "velo_muro"]:
 			g = MeshInstance3D.new()
 			(g as MeshInstance3D).mesh = Fascio.cono(1.0, 0.4) if f == "fascio" else (piano if f == "lama_onda" else q)
 		else:
@@ -185,7 +185,7 @@ static func striscia(o: MeshInstance3D, k: float) -> void:
 	var n := minf(floorf(p), 2.0)
 	var f := p - n
 	var passo := (n + smoothstep(0.30, 0.95, f)) / 3.0
-	o.rotation.z = lerpf(1.2, -1.2, passo)
+	o.rotation.z = lerpf(1.2, -1.0, passo)
 	o.rotation.y = 0.55 * sin(passo * 4.0) + 0.10 * sin(k * 9.0)
 	o.rotation.x = 0.16 * sin(passo * TAU)
 	var m := o.material_override as ShaderMaterial

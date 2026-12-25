@@ -18,7 +18,7 @@ void vertex() {
 			+ 0.10 * (0.25 + 0.75 * viva) * vec3(sin(t * 0.31 + s.x * 40.0), sin(t * 0.23 + s.y * 40.0), sin(t * 0.27 + s.z * 40.0));
 	vec3 rel = mod(q - cam, scatola) - scatola * 0.5;
 	float d = length(rel);
-	float misura = 0.0028 * (0.6 + 0.9 * s.w);
+	float misura = 0.0042 * (0.6 + 0.9 * s.w);
 	float w = max(misura, 1.3 * d / (abs(PROJECTION_MATRIX[1][1]) * VIEWPORT_SIZE.y));
 	vec3 centro = (VIEW_MATRIX * vec4(cam + rel, 1.0)).xyz;
 	VERTEX = centro + vec3(VERTEX.xy * w * 2.0, 0.0);
@@ -31,7 +31,7 @@ void vertex() {
 }
 void fragment() {
 	float r = length(UV * 2.0 - 1.0);
-	ALBEDO = tinta;
-	BACKLIGHT = vec3(0.7);
+	ALBEDO = tinta * 2.2;   // (piccoli e pochi: senza questo la luce vera non basta a vederli)
+	BACKLIGHT = vec3(0.9);
 	ALPHA = smoothstep(1.0, 0.2, r) * v_a * 0.9;
 }

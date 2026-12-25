@@ -31,4 +31,14 @@ func _run() -> void:
 		if re.search(String(m.name)) and not (m is Light3D) and not (m is CollisionObject3D) and m.is_visible_in_tree():
 			var b := (m.global_transform * (m as MeshInstance3D).get_aabb()) if m is MeshInstance3D else AABB(m.global_position, Vector3.ZERO)
 			print("NOME ", n.get_path_to(m), " ", b.position.snappedf(0.1), " ", b.size.snappedf(0.1))
+	# le mesh grandi: muri e gusci
+	var grandi: Array = []
+	for m: MeshInstance3D in n.find_children("*", "MeshInstance3D", true, false):
+		if m.mesh:
+			var b := m.global_transform * m.get_aabb()
+			var mat := m.get_active_material(0)
+			grandi.append([b.size.length(), "MURO %s %s %s mat %s" % [n.get_path_to(m), b.position.snappedf(0.1), b.size.snappedf(0.1), (mat.resource_name + " " + mat.get_class()) if mat else "-"]])
+	grandi.sort_custom(func(x, y): return x[0] > y[0])
+	for g in grandi.slice(0, 26):
+		print(g[1])
 	get_tree().quit()

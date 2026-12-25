@@ -11,7 +11,7 @@ const ZONE := [
 	[&"vasca_show", AABB(Vector3(-64.4, -7.0, -27.0), Vector3(28.8, 19.0, 48.6)), 0.4, 0.6, 0.0, 0.0, false],
 	[&"deposito", AABB(Vector3(-43.6, -9.6, 20.2), Vector3(25.4, 9.6, 10.4)), 0.4, 0.85, 0.0, 0.0, false],
 	[&"torre", AABB(Vector3(20.0, -21.0, -26.5), Vector3(20.5, 36.0, 23.0)), 0.8, 0.5, 0.6, 0.5, true],
-	[&"condotte", AABB(Vector3(36.0, -33.5, -43.0), Vector3(48.0, 22.0, 52.0)), 0.85, 0.5, 0.0, 0.8, true],
+	[&"condotte", AABB(Vector3(36.0, -33.5, -43.0), Vector3(48.0, 22.0, 52.0)), 0.85, 0.5, 0.0, 0.6, true],
 ]
 ## La stazione, nello spazio del tunnel (il tunnel intero si misura quando c'è).
 const STAZIONE := AABB(Vector3(-8.4, -30.5, 53.5), Vector3(8.6, 6.5, 14.0))
@@ -22,6 +22,7 @@ const ORO := Color(1.0, 0.74, 0.36)
 var _t := 0.0
 var _fatti := {}
 var _deposito: ZonaNave
+static var _velo: ShaderMaterial
 
 
 func _ready() -> void:
@@ -48,6 +49,10 @@ func _process(delta: float) -> void:
 	var rapide := sala.get_node_or_null(^"Rapide")
 	if rapide and AttesaZone.e_pronta(&"rapide"):
 		_una_volta(&"rapide", rapide.get(&"rapide") as Node3D, _vesti_rapide)
+	var torre: Variant = sala.get(&"sala_torre")
+	if torre is Node3D and is_instance_valid(torre):
+		_una_volta(&"torre", (torre as Node3D).get_node_or_null(^"TorreStruttura/torre_A") as Node3D, _vesti_torre)
+		_una_volta(&"condotte", (torre as Node3D).get_node_or_null(^"SalaInseguimento/InseguimentoStruttura/ins_A_struttura") as Node3D, _piangi)
 	var ris := sala.get_node_or_null(^"Risalita")
 	var dep: Variant = ris.get(&"deposito") if ris else null
 	if dep is Node and is_instance_valid(dep):
@@ -95,6 +100,21 @@ func _vesti_deposito(n: Node3D) -> void:
 func _spegni_l_oro() -> void:
 	if is_instance_valid(_deposito):
 		_deposito.cambia_aria(1.0, Color(0.62, 0.68, 0.75), false)
+
+
+## I muri della torre e delle condotte hanno i materiali del modello, che del velo non sanno niente: gli si stende sopra.
+func _vesti_torre(muri: Node3D) -> void:
+	_piangi(muri)
+	_piangi(muri.get_node_or_null(^"torre_A_toppe") as Node3D)
+
+
+static func _piangi(m: Node3D) -> void:
+	if not m is MeshInstance3D or (m as MeshInstance3D).material_overlay:
+		return
+	if _velo == null:
+		_velo = ShaderMaterial.new()
+		_velo.shader = preload("res://addons/grafica/nave/velo_muro.gdshader")
+	(m as MeshInstance3D).material_overlay = _velo
 
 
 ## Una corda tesa fra due punti: gira attorno alla loro linea.
