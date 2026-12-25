@@ -147,6 +147,12 @@ func _run() -> void:
 	z.prendi_viva(0.8)
 	check(is_equal_approx(z.tank_amount, 20.0) and absf(WaterMix.litri(z.water_mix, 20.0, WaterMix.VIVA) - 0.8) < 0.01, "una medusina accende anche una tanica piena")
 
+	z.set_tank_amount(0.0)
+	z.set_tank_amount(5.0)
+	for i in 10:
+		z.accendi_acqua(0.8)
+	check(is_equal_approx(z.tank_amount, 5.0) and absf(WaterMix.litri(z.water_mix, 5.0, WaterMix.VIVA) - 5.0) < 0.01, "le medusine colorano l'acqua che c'è, non ne aggiungono")
+
 	print("— restituirla al mondo")
 	await _viva(20.0)
 	p.look_at_point(Vector3(0, 0, -6))

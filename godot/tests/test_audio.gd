@@ -522,7 +522,11 @@ func _run() -> void:
 			break
 	await _frames(60)
 	check(int((audio.get(&"collegati") as Dictionary).get("Player", 0)) > giocatori, "dopo la ripartenza si ricollega")
-	check(audio.get(&"missaggio").livello(&"Effetti") > -3.0, "dopo la ripartenza il mondo torna al suo volume")
+	# (il mare può trattenere il fiato proprio lì, FiatoDelMare: quel silenzio non è la morte)
+	if audio.get(&"missaggio").in_silenzio():
+		audio.get(&"missaggio").rompi(true)
+		await _frames(10)
+	check(audio.get(&"missaggio").livello(&"Effetti") > -3.0, "dopo la ripartenza il mondo torna al suo volume (%.1f dB; quadri %s)" % [audio.get(&"missaggio").livello(&"Effetti"), audio.get(&"missaggio").get(&"_quadri")])
 
 	print("Errori")
 	var errori_audio := 0

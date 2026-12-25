@@ -1,6 +1,6 @@
 {
 "sala": {
-"impronta": "cfcbf8386e1f0e14555b52ef8092693449d669df167f3b883cc5b062636bcdb3",
+"impronta": "237065ef2b242d4800e08d268db62dff0a57b721fae04d66d6fe91062ec0bb82",
 "casi": [
 {
 "modello": "assets/ambiente/sala/sala_architettura.glb",
@@ -6286,7 +6286,7 @@
 ]
 },
 "torre": {
-"impronta": "fd01a9586a2ded6a2c0ec4da46960b4eb7489d69e0fc5afd93f4784107fead15",
+"impronta": "b3943cd6836498634f775a3924a5eb9469b991bd7a7f1eea8c95ec081f8b932b",
 "casi": [
 {
 "modello": "assets/ambiente/torre/torre_prop.glb",
@@ -8840,7 +8840,7 @@
 ]
 },
 "inseguimento": {
-"impronta": "51fa516c8caf5df0405dbe03bac24ef1a0a60412d00d84bed8901978236706b3",
+"impronta": "285caf86bbce6de7956087020f8125e0515d8fa637e0412910fa33023608e56a",
 "casi": [
 {
 "modello": "assets/ambiente/inseguimento/inseguimento_mobili.glb",
@@ -9717,7 +9717,7 @@
 ]
 },
 "tecnici": {
-"impronta": "8ac60cf6e1575100c4dbd02d58e1d2c09e99e64ef6f54184e3a6ea08bc5aae1e",
+"impronta": "fe15668b41bdf8e181664f459158052e78363491cb4cad2923498f1dd0e75a2c",
 "casi": [
 {
 "modello": "assets/ambienti_tecnici/arredo_risalita/arredo_risalita.gltf",
@@ -9882,23 +9882,23 @@
 ]
 },
 "assets/ambiente/angoli_sala/angolo_palloni.gltf": {
-"impronta": "26a6df01309fdf15b7e817f49e4f25897ee216d2de45d60a45e586212362d7b2",
+"impronta": "0ba9267a23a3639e82089dc538f03d1eb7ec65583c7e04dcf65543b2d264405d",
 "casi": []
 },
 "assets/ambiente/angoli_sala/angolo_scatoloni.gltf": {
-"impronta": "af812817b93c1b38aaf3e3f6fd827abff95b35d6687d94802111e03d9e3a7815",
+"impronta": "bc1155de122fdd54ee8b04f7f9a07c714271fc6263b75af813c59127fe40b55c",
 "casi": []
 },
 "assets/ambiente/dettagli/gltf/cartelli.gltf": {
-"impronta": "32cb93d317e1f91f16947c021645a56b698a3d4cc87fc8e65ea3f5fc9dbd9c32",
+"impronta": "b7f898a408b346ae0bd9e8eb47ba6a9f019ecf720f0c662693701a7b81328765",
 "casi": []
 },
 "assets/ambiente/dettagli/gltf/catene_corde.gltf": {
-"impronta": "6a3eac25db84b27f9f4c2533c540f1c698617030f0bea01efbb57eb73216baf1",
+"impronta": "ed22041ab2ac442e95183d33d3805192331218b4180446185f08f72e442fb8a7",
 "casi": []
 },
 "assets/ambiente/dettagli/gltf/cavi.gltf": {
-"impronta": "e3c217d8ad5f8f6af4217983bd8dbdca158eb2e8f959c7b0d571a2b0f479b61f",
+"impronta": "541d3a24c97aebc64d3c69016a3c6d2f79cc35e77467ec7d7f9d384ff16b401a",
 "casi": [
 {
 "modello": "assets/ambiente/dettagli/gltf/cavi.gltf",
@@ -9943,28 +9943,116 @@
 ]
 },
 "assets/ambiente/dettagli/gltf/detriti.gltf": {
-"impronta": "29324842582011f0a357d5ef25c259784c34e0ae66b3c2974714bd1fee273bfb",
+"impronta": "c4cb56f891f39adcdb45146ffbcfe33d8ad90980d5055d0998d6c6a73f46d557",
 "casi": []
 },
 "assets/ambiente/dettagli/gltf/elettrico.gltf": {
-"impronta": "6b94656470c76e57da2824aed51388fa31e8b0c36bdcc977f444ab0947a361aa",
+"impronta": "7bd06e6472c30af78554c9c1728f2d4cbb6d856ce6abf0192209e22a70bc292e",
 "casi": []
 },
 "assets/ambiente/dettagli/gltf/lampade.gltf": {
-"impronta": "8fb9948122473378e40b91fee3c1f82e93e87ec80522714316301c0e7e5c80b6",
+"impronta": "5eb7333347dfca2054243e98a66902412805664b21e92744b60d2261abf2952d",
 "casi": []
 },
 "assets/ambiente/dettagli/gltf/organico.gltf": {
-"impronta": "d885e86c178151d2dd8892171b7e39529d30f8193dabbf257957b316dc304be8",
+"impronta": "ddc43f856387ed8d6802edff5d083df7b1486002a96a08d090795439e5a122f4",
 "casi": []
 },
 "assets/ambiente/dettagli/gltf/tubi.gltf": {
-"impronta": "e3909fe08a17b1e3c19e0854b9585a4cccfbf7716814feef1279167674ae2635",
+"impronta": "b47a9503a96e2b3762a07b1f55a7e8a33faffab0143083ee272beaece053ca9e",
+"casi": []
+},
+"assets/ambiente/sala/oggetti_leggeri.glb": {
+"impronta": "1a809cce59a97936618819feb7418af71623f27e46d79a737a8d14d2a04dae07",
+"casi": []
+},
+"assets/ambiente/sala/palma_sala.glb": {
+"impronta": "aa59259f99d9581ea6b5044af39bfb5377075078b4a112fd9ab39f27d9003e98",
 "casi": []
 },
 "assets/ambienti_interni/corridoio.gltf": {
-"impronta": "fe02740530b54fa1a4abba7d17a3f94f515fc542c4f692d211f0d5bfc7137840",
+"impronta": "464666e83ea6cb253dca5dd211fcaead3633e60738c1b3442c8924c68a3b6634",
 "casi": [
+{
+"modello": "assets/ambienti_interni/corridoio.gltf",
+"pezzo": [
+"cancelletto/cancelletto"
+],
+"punto": [
+6.8,
+1.089,
+-2.695
+],
+"misure_m": [
+1.572,
+2.15,
+0.099
+],
+"dimensione_m": 2.665,
+"distacco_mm": 8.2,
+"vicino": "assets/ambienti_interni/corridoio.gltf|cancelletto/cancelletto",
+"triangoli": 7514
+},
+{
+"modello": "assets/ambienti_interni/corridoio.gltf",
+"pezzo": [
+"cancelletto/cancelletto"
+],
+"punto": [
+7.542,
+0.955,
+-2.638
+],
+"misure_m": [
+0.05,
+0.06,
+0.0
+],
+"dimensione_m": 0.078,
+"distacco_mm": 6.0,
+"vicino": "assets/ambienti_interni/corridoio.gltf|cancelletto/cancelletto",
+"triangoli": 2
+},
+{
+"modello": "assets/ambienti_interni/corridoio.gltf",
+"pezzo": [
+"cancelletto/cancelletto"
+],
+"punto": [
+7.542,
+1.01,
+-2.649
+],
+"misure_m": [
+0.044,
+0.061,
+0.01
+],
+"dimensione_m": 0.076,
+"distacco_mm": 6.0,
+"vicino": "assets/ambienti_interni/corridoio.gltf|cancelletto/cancelletto",
+"triangoli": 268
+},
+{
+"modello": "assets/ambienti_interni/corridoio.gltf",
+"pezzo": [
+"corridoio_statico/corridoio_statico"
+],
+"punto": [
+14.6,
+1.15,
+-0.031
+],
+"misure_m": [
+1.3,
+1.7,
+0.03
+],
+"dimensione_m": 2.14,
+"distacco_mm": 2.3,
+"vicino": "assets/ambienti_interni/corridoio.gltf|scafo_ferro/scafo_ferro",
+"triangoli": 50
+},
 {
 "modello": "assets/ambienti_interni/corridoio.gltf",
 "pezzo": [
@@ -9984,12 +10072,712 @@
 "distacco_mm": 2.0,
 "vicino": "assets/ambienti_interni/corridoio.gltf|porta_sala_pompe/porta_sala_pompe",
 "triangoli": 212
+},
+{
+"modello": "assets/ambienti_interni/corridoio.gltf",
+"pezzo": [
+"porta_stagna_ovest/porta_stagna_ovest"
+],
+"punto": [
+0.08,
+1.765,
+-1.3
+],
+"misure_m": [
+0.0,
+0.196,
+0.196
+],
+"dimensione_m": 0.277,
+"distacco_mm": 2.0,
+"vicino": "assets/ambienti_interni/corridoio.gltf|porta_stagna_ovest/porta_stagna_ovest",
+"triangoli": 36
+},
+{
+"modello": "assets/ambienti_interni/corridoio.gltf",
+"pezzo": [
+"scafo_carta/scafo_carta"
+],
+"punto": [
+0.329,
+0.515,
+-2.585
+],
+"misure_m": [
+0.573,
+0.56,
+0.022
+],
+"dimensione_m": 0.802,
+"distacco_mm": 4.0,
+"vicino": "assets/ambienti_interni/corridoio.gltf|scafo_ferro/scafo_ferro",
+"triangoli": 28
+},
+{
+"modello": "assets/ambienti_interni/corridoio.gltf",
+"pezzo": [
+"scafo_carta/scafo_carta"
+],
+"punto": [
+0.986,
+0.515,
+-2.586
+],
+"misure_m": [
+0.573,
+0.56,
+0.02
+],
+"dimensione_m": 0.802,
+"distacco_mm": 4.0,
+"vicino": "assets/ambienti_interni/corridoio.gltf|scafo_ferro/scafo_ferro",
+"triangoli": 28
+},
+{
+"modello": "assets/ambienti_interni/corridoio.gltf",
+"pezzo": [
+"scafo_carta/scafo_carta"
+],
+"punto": [
+2.3,
+0.515,
+-2.584
+],
+"misure_m": [
+0.573,
+0.56,
+0.024
+],
+"dimensione_m": 0.802,
+"distacco_mm": 4.0,
+"vicino": "assets/ambienti_interni/corridoio.gltf|scafo_ferro/scafo_ferro",
+"triangoli": 28
+},
+{
+"modello": "assets/ambienti_interni/corridoio.gltf",
+"pezzo": [
+"scafo_carta/scafo_carta"
+],
+"punto": [
+2.957,
+0.515,
+-2.586
+],
+"misure_m": [
+0.573,
+0.56,
+0.019
+],
+"dimensione_m": 0.802,
+"distacco_mm": 4.0,
+"vicino": "assets/ambienti_interni/corridoio.gltf|scafo_ferro/scafo_ferro",
+"triangoli": 28
+},
+{
+"modello": "assets/ambienti_interni/corridoio.gltf",
+"pezzo": [
+"scafo_carta/scafo_carta"
+],
+"punto": [
+3.615,
+0.515,
+-2.586
+],
+"misure_m": [
+0.573,
+0.56,
+0.02
+],
+"dimensione_m": 0.802,
+"distacco_mm": 4.0,
+"vicino": "assets/ambienti_interni/corridoio.gltf|scafo_ferro/scafo_ferro",
+"triangoli": 28
+},
+{
+"modello": "assets/ambienti_interni/corridoio.gltf",
+"pezzo": [
+"scafo_carta/scafo_carta"
+],
+"punto": [
+4.272,
+0.515,
+-2.586
+],
+"misure_m": [
+0.573,
+0.56,
+0.021
+],
+"dimensione_m": 0.802,
+"distacco_mm": 4.0,
+"vicino": "assets/ambienti_interni/corridoio.gltf|scafo_ferro/scafo_ferro",
+"triangoli": 28
+},
+{
+"modello": "assets/ambienti_interni/corridoio.gltf",
+"pezzo": [
+"scafo_carta/scafo_carta"
+],
+"punto": [
+4.929,
+0.515,
+-2.584
+],
+"misure_m": [
+0.573,
+0.56,
+0.023
+],
+"dimensione_m": 0.802,
+"distacco_mm": 4.0,
+"vicino": "assets/ambienti_interni/corridoio.gltf|scafo_ferro/scafo_ferro",
+"triangoli": 28
+},
+{
+"modello": "assets/ambienti_interni/corridoio.gltf",
+"pezzo": [
+"scafo_carta/scafo_carta"
+],
+"punto": [
+7.996,
+0.515,
+-2.587
+],
+"misure_m": [
+0.538,
+0.56,
+0.017
+],
+"dimensione_m": 0.777,
+"distacco_mm": 4.0,
+"vicino": "assets/ambienti_interni/corridoio.gltf|scafo_ferro/scafo_ferro",
+"triangoli": 28
+},
+{
+"modello": "assets/ambienti_interni/corridoio.gltf",
+"pezzo": [
+"scafo_carta/scafo_carta"
+],
+"punto": [
+8.619,
+0.515,
+-2.587
+],
+"misure_m": [
+0.538,
+0.56,
+0.018
+],
+"dimensione_m": 0.777,
+"distacco_mm": 4.0,
+"vicino": "assets/ambienti_interni/corridoio.gltf|scafo_ferro/scafo_ferro",
+"triangoli": 28
+},
+{
+"modello": "assets/ambienti_interni/corridoio.gltf",
+"pezzo": [
+"scafo_carta/scafo_carta"
+],
+"punto": [
+9.241,
+0.515,
+-2.586
+],
+"misure_m": [
+0.538,
+0.56,
+0.021
+],
+"dimensione_m": 0.777,
+"distacco_mm": 4.0,
+"vicino": "assets/ambienti_interni/corridoio.gltf|scafo_ferro/scafo_ferro",
+"triangoli": 28
+},
+{
+"modello": "assets/ambienti_interni/corridoio.gltf",
+"pezzo": [
+"scafo_carta/scafo_carta"
+],
+"punto": [
+9.863,
+0.515,
+-2.584
+],
+"misure_m": [
+0.538,
+0.56,
+0.024
+],
+"dimensione_m": 0.777,
+"distacco_mm": 4.0,
+"vicino": "assets/ambienti_interni/corridoio.gltf|scafo_ferro/scafo_ferro",
+"triangoli": 28
+},
+{
+"modello": "assets/ambienti_interni/corridoio.gltf",
+"pezzo": [
+"scafo_carta/scafo_carta"
+],
+"punto": [
+11.108,
+0.515,
+-2.587
+],
+"misure_m": [
+0.538,
+0.56,
+0.018
+],
+"dimensione_m": 0.777,
+"distacco_mm": 4.0,
+"vicino": "assets/ambienti_interni/corridoio.gltf|scafo_ferro/scafo_ferro",
+"triangoli": 28
+},
+{
+"modello": "assets/ambienti_interni/corridoio.gltf",
+"pezzo": [
+"scafo_carta/scafo_carta"
+],
+"punto": [
+11.731,
+0.515,
+-2.587
+],
+"misure_m": [
+0.538,
+0.56,
+0.018
+],
+"dimensione_m": 0.777,
+"distacco_mm": 4.0,
+"vicino": "assets/ambienti_interni/corridoio.gltf|scafo_ferro/scafo_ferro",
+"triangoli": 28
+},
+{
+"modello": "assets/ambienti_interni/corridoio.gltf",
+"pezzo": [
+"scafo_carta/scafo_carta"
+],
+"punto": [
+12.353,
+0.515,
+-2.586
+],
+"misure_m": [
+0.538,
+0.56,
+0.019
+],
+"dimensione_m": 0.777,
+"distacco_mm": 4.0,
+"vicino": "assets/ambienti_interni/corridoio.gltf|scafo_ferro/scafo_ferro",
+"triangoli": 28
+},
+{
+"modello": "assets/ambienti_interni/corridoio.gltf",
+"pezzo": [
+"scafo_carta/scafo_carta"
+],
+"punto": [
+12.975,
+0.515,
+-2.584
+],
+"misure_m": [
+0.538,
+0.56,
+0.025
+],
+"dimensione_m": 0.777,
+"distacco_mm": 4.0,
+"vicino": "assets/ambienti_interni/corridoio.gltf|scafo_ferro/scafo_ferro",
+"triangoli": 28
+},
+{
+"modello": "assets/ambienti_interni/corridoio.gltf",
+"pezzo": [
+"scafo_carta/scafo_carta"
+],
+"punto": [
+13.598,
+0.515,
+-2.587
+],
+"misure_m": [
+0.538,
+0.56,
+0.018
+],
+"dimensione_m": 0.777,
+"distacco_mm": 4.0,
+"vicino": "assets/ambienti_interni/corridoio.gltf|scafo_ferro/scafo_ferro",
+"triangoli": 28
+},
+{
+"modello": "assets/ambienti_interni/corridoio.gltf",
+"pezzo": [
+"scafo_carta/scafo_carta"
+],
+"punto": [
+14.22,
+0.515,
+-2.584
+],
+"misure_m": [
+0.538,
+0.56,
+0.024
+],
+"dimensione_m": 0.777,
+"distacco_mm": 4.0,
+"vicino": "assets/ambienti_interni/corridoio.gltf|scafo_ferro/scafo_ferro",
+"triangoli": 28
+},
+{
+"modello": "assets/ambienti_interni/corridoio.gltf",
+"pezzo": [
+"scafo_carta/scafo_carta"
+],
+"punto": [
+14.842,
+0.515,
+-2.584
+],
+"misure_m": [
+0.538,
+0.56,
+0.024
+],
+"dimensione_m": 0.777,
+"distacco_mm": 4.0,
+"vicino": "assets/ambienti_interni/corridoio.gltf|scafo_ferro/scafo_ferro",
+"triangoli": 28
+},
+{
+"modello": "assets/ambienti_interni/corridoio.gltf",
+"pezzo": [
+"scafo_carta/scafo_carta"
+],
+"punto": [
+15.465,
+0.515,
+-2.587
+],
+"misure_m": [
+0.538,
+0.56,
+0.018
+],
+"dimensione_m": 0.777,
+"distacco_mm": 4.0,
+"vicino": "assets/ambienti_interni/corridoio.gltf|scafo_ferro/scafo_ferro",
+"triangoli": 28
+},
+{
+"modello": "assets/ambienti_interni/corridoio.gltf",
+"pezzo": [
+"scafo_carta/scafo_carta"
+],
+"punto": [
+16.71,
+0.515,
+-2.585
+],
+"misure_m": [
+0.538,
+0.56,
+0.021
+],
+"dimensione_m": 0.777,
+"distacco_mm": 4.0,
+"vicino": "assets/ambienti_interni/corridoio.gltf|scafo_ferro/scafo_ferro",
+"triangoli": 28
+},
+{
+"modello": "assets/ambienti_interni/corridoio.gltf",
+"pezzo": [
+"scafo_carta/scafo_carta"
+],
+"punto": [
+17.332,
+0.515,
+-2.585
+],
+"misure_m": [
+0.538,
+0.56,
+0.021
+],
+"dimensione_m": 0.777,
+"distacco_mm": 4.0,
+"vicino": "assets/ambienti_interni/corridoio.gltf|scafo_ferro/scafo_ferro",
+"triangoli": 28
+},
+{
+"modello": "assets/ambienti_interni/corridoio.gltf",
+"pezzo": [
+"scafo_carta/scafo_carta"
+],
+"punto": [
+17.954,
+0.515,
+-2.583
+],
+"misure_m": [
+0.538,
+0.56,
+0.027
+],
+"dimensione_m": 0.777,
+"distacco_mm": 4.0,
+"vicino": "assets/ambienti_interni/corridoio.gltf|scafo_ferro/scafo_ferro",
+"triangoli": 28
+},
+{
+"modello": "assets/ambienti_interni/corridoio.gltf",
+"pezzo": [
+"scafo_carta/scafo_carta"
+],
+"punto": [
+18.577,
+0.515,
+-2.587
+],
+"misure_m": [
+0.538,
+0.56,
+0.018
+],
+"dimensione_m": 0.777,
+"distacco_mm": 4.0,
+"vicino": "assets/ambienti_interni/corridoio.gltf|scafo_ferro/scafo_ferro",
+"triangoli": 28
+},
+{
+"modello": "assets/ambienti_interni/corridoio.gltf",
+"pezzo": [
+"scafo_carta/scafo_carta"
+],
+"punto": [
+19.199,
+0.515,
+-2.587
+],
+"misure_m": [
+0.538,
+0.56,
+0.017
+],
+"dimensione_m": 0.777,
+"distacco_mm": 4.0,
+"vicino": "assets/ambienti_interni/corridoio.gltf|scafo_ferro/scafo_ferro",
+"triangoli": 28
+},
+{
+"modello": "assets/ambienti_interni/corridoio.gltf",
+"pezzo": [
+"scafo_carta/scafo_carta"
+],
+"punto": [
+19.822,
+0.515,
+-2.583
+],
+"misure_m": [
+0.538,
+0.56,
+0.026
+],
+"dimensione_m": 0.777,
+"distacco_mm": 4.0,
+"vicino": "assets/ambienti_interni/corridoio.gltf|scafo_ferro/scafo_ferro",
+"triangoli": 28
+},
+{
+"modello": "assets/ambienti_interni/corridoio.gltf",
+"pezzo": [
+"scafo_carta/scafo_carta"
+],
+"punto": [
+20.444,
+0.515,
+-2.585
+],
+"misure_m": [
+0.538,
+0.56,
+0.021
+],
+"dimensione_m": 0.777,
+"distacco_mm": 4.0,
+"vicino": "assets/ambienti_interni/corridoio.gltf|scafo_ferro/scafo_ferro",
+"triangoli": 28
+},
+{
+"modello": "assets/ambienti_interni/corridoio.gltf",
+"pezzo": [
+"scafo_carta/scafo_carta"
+],
+"punto": [
+21.066,
+0.515,
+-2.587
+],
+"misure_m": [
+0.538,
+0.56,
+0.019
+],
+"dimensione_m": 0.777,
+"distacco_mm": 4.0,
+"vicino": "assets/ambienti_interni/corridoio.gltf|scafo_ferro/scafo_ferro",
+"triangoli": 28
+},
+{
+"modello": "assets/ambienti_interni/corridoio.gltf",
+"pezzo": [
+"scafo_carta/scafo_carta"
+],
+"punto": [
+21.689,
+0.515,
+-2.586
+],
+"misure_m": [
+0.538,
+0.56,
+0.02
+],
+"dimensione_m": 0.777,
+"distacco_mm": 4.0,
+"vicino": "assets/ambienti_interni/corridoio.gltf|scafo_ferro/scafo_ferro",
+"triangoli": 28
+},
+{
+"modello": "assets/ambienti_interni/corridoio.gltf",
+"pezzo": [
+"scafo_ferro/scafo_ferro"
+],
+"punto": [
+0.004,
+0.23,
+-1.72
+],
+"misure_m": [
+0.0,
+0.16,
+0.16
+],
+"dimensione_m": 0.226,
+"distacco_mm": 4.0,
+"vicino": "assets/ambienti_interni/corridoio.gltf|scafo_ferro/scafo_ferro",
+"triangoli": 16
+},
+{
+"modello": "assets/ambienti_interni/corridoio.gltf",
+"pezzo": [
+"scafo_ferro/scafo_ferro"
+],
+"punto": [
+0.004,
+0.23,
+-0.88
+],
+"misure_m": [
+0.0,
+0.16,
+0.16
+],
+"dimensione_m": 0.226,
+"distacco_mm": 4.0,
+"vicino": "assets/ambienti_interni/corridoio.gltf|scafo_ferro/scafo_ferro",
+"triangoli": 16
+},
+{
+"modello": "assets/ambienti_interni/corridoio.gltf",
+"pezzo": [
+"scafo_ferro/scafo_ferro"
+],
+"punto": [
+0.004,
+1.97,
+-1.72
+],
+"misure_m": [
+0.0,
+0.16,
+0.16
+],
+"dimensione_m": 0.226,
+"distacco_mm": 4.0,
+"vicino": "assets/ambienti_interni/corridoio.gltf|scafo_ferro/scafo_ferro",
+"triangoli": 16
+},
+{
+"modello": "assets/ambienti_interni/corridoio.gltf",
+"pezzo": [
+"scafo_ferro/scafo_ferro"
+],
+"punto": [
+0.004,
+1.97,
+-0.88
+],
+"misure_m": [
+0.0,
+0.16,
+0.16
+],
+"dimensione_m": 0.226,
+"distacco_mm": 4.0,
+"vicino": "assets/ambienti_interni/corridoio.gltf|scafo_ferro/scafo_ferro",
+"triangoli": 16
+},
+{
+"modello": "assets/ambienti_interni/corridoio.gltf",
+"pezzo": [
+"scafo_ferro/scafo_ferro"
+],
+"punto": [
+6.884,
+0.98,
+0.11
+],
+"misure_m": [
+0.274,
+0.064,
+0.043
+],
+"dimensione_m": 0.284,
+"distacco_mm": 33.8,
+"vicino": "assets/ambienti_interni/corridoio.gltf|scafo_ferro/scafo_ferro",
+"triangoli": 52
 }
 ]
 },
 "assets/ambienti_interni/spogliatoi.gltf": {
-"impronta": "59da0a4e78d68bd304dff96a4538ed99292ed2e0ded26be98a2fc77bac26f41d",
+"impronta": "eba02293f6eb5fd402aaa296593fc9ce673adfbdcac5dc74da96c57a83ebd479",
 "casi": [
+{
+"modello": "assets/ambienti_interni/spogliatoi.gltf",
+"pezzo": [
+"docce_asta/docce_asta"
+],
+"punto": [
+8.192,
+1.98,
+-13.62
+],
+"misure_m": [
+0.016,
+0.067,
+0.067
+],
+"dimensione_m": 0.096,
+"distacco_mm": 5.5,
+"vicino": "assets/ambienti_interni/spogliatoi.gltf|docce_asta/docce_asta",
+"triangoli": 80
+},
 {
 "modello": "assets/ambienti_interni/spogliatoi.gltf",
 "pezzo": [
@@ -10009,6 +10797,106 @@
 "distacco_mm": 3.0,
 "vicino": "assets/ambienti_interni/spogliatoi.gltf|spogliatoi_statico/spogliatoi_statico",
 "triangoli": 2
+},
+{
+"modello": "assets/ambienti_interni/spogliatoi.gltf",
+"pezzo": [
+"lavabo_spogliatoi/lavabo_spogliatoi"
+],
+"punto": [
+8.19,
+1.049,
+-3.051
+],
+"misure_m": [
+0.059,
+0.017,
+0.059
+],
+"dimensione_m": 0.086,
+"distacco_mm": 4.2,
+"vicino": "assets/ambienti_interni/spogliatoi.gltf|lavabo_spogliatoi/lavabo_spogliatoi",
+"triangoli": 112
+},
+{
+"modello": "assets/ambienti_interni/spogliatoi.gltf",
+"pezzo": [
+"lavabo_spogliatoi/lavabo_spogliatoi"
+],
+"punto": [
+8.67,
+1.049,
+-3.051
+],
+"misure_m": [
+0.059,
+0.017,
+0.059
+],
+"dimensione_m": 0.086,
+"distacco_mm": 4.2,
+"vicino": "assets/ambienti_interni/spogliatoi.gltf|lavabo_spogliatoi/lavabo_spogliatoi",
+"triangoli": 112
+},
+{
+"modello": "assets/ambienti_interni/spogliatoi.gltf",
+"pezzo": [
+"lavabo_spogliatoi/lavabo_spogliatoi"
+],
+"punto": [
+9.15,
+1.049,
+-3.051
+],
+"misure_m": [
+0.059,
+0.017,
+0.059
+],
+"dimensione_m": 0.086,
+"distacco_mm": 4.2,
+"vicino": "assets/ambienti_interni/spogliatoi.gltf|lavabo_spogliatoi/lavabo_spogliatoi",
+"triangoli": 112
+},
+{
+"modello": "assets/ambienti_interni/spogliatoi.gltf",
+"pezzo": [
+"lavabo_spogliatoi/lavabo_spogliatoi"
+],
+"punto": [
+9.63,
+1.049,
+-3.051
+],
+"misure_m": [
+0.059,
+0.017,
+0.059
+],
+"dimensione_m": 0.086,
+"distacco_mm": 4.2,
+"vicino": "assets/ambienti_interni/spogliatoi.gltf|lavabo_spogliatoi/lavabo_spogliatoi",
+"triangoli": 112
+},
+{
+"modello": "assets/ambienti_interni/spogliatoi.gltf",
+"pezzo": [
+"lavabo_spogliatoi/lavabo_spogliatoi"
+],
+"punto": [
+10.11,
+1.049,
+-3.051
+],
+"misure_m": [
+0.059,
+0.017,
+0.059
+],
+"dimensione_m": 0.086,
+"distacco_mm": 4.2,
+"vicino": "assets/ambienti_interni/spogliatoi.gltf|lavabo_spogliatoi/lavabo_spogliatoi",
+"triangoli": 112
 },
 {
 "modello": "assets/ambienti_interni/spogliatoi.gltf",
@@ -10176,26 +11064,6 @@
 "schegge_vetro/schegge_vetro"
 ],
 "punto": [
-11.952,
-0.003,
--15.266
-],
-"misure_m": [
-0.059,
-0.0,
-0.073
-],
-"dimensione_m": 0.094,
-"distacco_mm": 3.0,
-"vicino": "assets/ambienti_interni/spogliatoi.gltf|spogliatoi_statico/spogliatoi_statico",
-"triangoli": 2
-},
-{
-"modello": "assets/ambienti_interni/spogliatoi.gltf",
-"pezzo": [
-"schegge_vetro/schegge_vetro"
-],
-"punto": [
 12.0,
 0.003,
 -16.1
@@ -10216,9 +11084,9 @@
 "spogliatoi_statico/spogliatoi_statico"
 ],
 "punto": [
-8.6,
+8.2,
 1.65,
--3.012
+-10.99
 ],
 "misure_m": [
 0.45,
@@ -10226,15 +11094,35 @@
 0.0
 ],
 "dimensione_m": 0.75,
-"distacco_mm": 12.0,
-"vicino": "assets/ambienti_interni/spogliatoi.gltf|spogliatoi_statico/spogliatoi_statico",
+"distacco_mm": 4.0,
+"vicino": "assets/ambienti_interni/spogliatoi.gltf|spogliatoi_pelle/spogliatoi_pelle",
 "triangoli": 2
 }
 ]
 },
 "assets/ambienti_interni/stanzino.gltf": {
-"impronta": "af9c70309d59bd4c0f224fb49c4f28cdf67d2f4120181fe519f01f54dd20e7db",
+"impronta": "12151274d3ca1a0a58b8cf1b241100029037563178aaa723f0bd9aff1ff9c269",
 "casi": [
+{
+"modello": "assets/ambienti_interni/stanzino.gltf",
+"pezzo": [
+"lanterna/lanterna"
+],
+"punto": [
+12.1,
+0.898,
+-6.5
+],
+"misure_m": [
+0.138,
+0.185,
+0.138
+],
+"dimensione_m": 0.269,
+"distacco_mm": 12.2,
+"vicino": "assets/ambienti_interni/stanzino.gltf|lanterna_base/lanterna_base",
+"triangoli": 30608
+},
 {
 "modello": "assets/ambienti_interni/stanzino.gltf",
 "pezzo": [
@@ -10274,11 +11162,191 @@
 "distacco_mm": 3.0,
 "vicino": "assets/ambienti_interni/stanzino.gltf|stanzino_statico/stanzino_statico",
 "triangoli": 2
+},
+{
+"modello": "assets/ambienti_interni/stanzino.gltf",
+"pezzo": [
+"tana/tana"
+],
+"punto": [
+12.3,
+0.407,
+-6.873
+],
+"misure_m": [
+1.0,
+0.735,
+0.057
+],
+"dimensione_m": 1.242,
+"distacco_mm": 5.4,
+"vicino": "assets/ambienti_interni/stanzino.gltf|tana/tana",
+"triangoli": 4956
+},
+{
+"modello": "assets/ambienti_interni/stanzino.gltf",
+"pezzo": [
+"tana/tana"
+],
+"punto": [
+11.987,
+0.725,
+-6.894
+],
+"misure_m": [
+0.014,
+0.014,
+0.015
+],
+"dimensione_m": 0.025,
+"distacco_mm": 18.0,
+"vicino": "assets/ambienti_interni/stanzino.gltf|tana/tana",
+"triangoli": 112
+},
+{
+"modello": "assets/ambienti_interni/stanzino.gltf",
+"pezzo": [
+"tana/tana"
+],
+"punto": [
+12.3,
+0.065,
+-6.52
+],
+"misure_m": [
+0.48,
+0.112,
+0.34
+],
+"dimensione_m": 0.599,
+"distacco_mm": 9.1,
+"vicino": "assets/ambienti_interni/stanzino.gltf|stanzino_statico/stanzino_statico",
+"triangoli": 920
+},
+{
+"modello": "assets/ambienti_interni/stanzino.gltf",
+"pezzo": [
+"tana/tana"
+],
+"punto": [
+12.109,
+0.725,
+-6.894
+],
+"misure_m": [
+0.014,
+0.014,
+0.015
+],
+"dimensione_m": 0.025,
+"distacco_mm": 5.4,
+"vicino": "assets/ambienti_interni/stanzino.gltf|tana/tana",
+"triangoli": 112
+},
+{
+"modello": "assets/ambienti_interni/stanzino.gltf",
+"pezzo": [
+"tana/tana"
+],
+"punto": [
+12.231,
+0.725,
+-6.894
+],
+"misure_m": [
+0.014,
+0.014,
+0.015
+],
+"dimensione_m": 0.025,
+"distacco_mm": 13.0,
+"vicino": "assets/ambienti_interni/stanzino.gltf|tana/tana",
+"triangoli": 112
+},
+{
+"modello": "assets/ambienti_interni/stanzino.gltf",
+"pezzo": [
+"tana/tana"
+],
+"punto": [
+12.346,
+0.725,
+-6.894
+],
+"misure_m": [
+0.014,
+0.014,
+0.015
+],
+"dimensione_m": 0.025,
+"distacco_mm": 9.4,
+"vicino": "assets/ambienti_interni/stanzino.gltf|tana/tana",
+"triangoli": 112
+},
+{
+"modello": "assets/ambienti_interni/stanzino.gltf",
+"pezzo": [
+"tana/tana"
+],
+"punto": [
+12.474,
+0.725,
+-6.894
+],
+"misure_m": [
+0.014,
+0.014,
+0.015
+],
+"dimensione_m": 0.025,
+"distacco_mm": 15.0,
+"vicino": "assets/ambienti_interni/stanzino.gltf|tana/tana",
+"triangoli": 112
+},
+{
+"modello": "assets/ambienti_interni/stanzino.gltf",
+"pezzo": [
+"tana/tana"
+],
+"punto": [
+12.602,
+0.725,
+-6.894
+],
+"misure_m": [
+0.014,
+0.014,
+0.015
+],
+"dimensione_m": 0.025,
+"distacco_mm": 7.7,
+"vicino": "assets/ambienti_interni/stanzino.gltf|tana/tana",
+"triangoli": 112
+},
+{
+"modello": "assets/ambienti_interni/stanzino.gltf",
+"pezzo": [
+"tana/tana"
+],
+"punto": [
+12.729,
+0.725,
+-6.894
+],
+"misure_m": [
+0.014,
+0.014,
+0.015
+],
+"dimensione_m": 0.025,
+"distacco_mm": 17.8,
+"vicino": "assets/ambienti_interni/stanzino.gltf|tana/tana",
+"triangoli": 112
 }
 ]
 },
 "assets/ambienti_tecnici/corridoio_fiume/corridoio_fiume.gltf": {
-"impronta": "2250eddc8b5e6dacb6750828e3cb99a89ca3562c99d21ce1a8b5ba0cf9b825b3",
+"impronta": "85f6f85d7966ace26131b55333be0dd175a90c0130824a9652cba0ce285c6ee1",
 "casi": [
 {
 "modello": "assets/ambienti_tecnici/corridoio_fiume/corridoio_fiume.gltf",
@@ -10323,7 +11391,7 @@
 ]
 },
 "assets/ambienti_tecnici/stanza_pozze/stanza_pozze.gltf": {
-"impronta": "5b4f1bb97bc79563519b02218ce98db61cc807c5ec92e44892c71b3ed6fbd523",
+"impronta": "b0e59053a4d943d4f5220340c75ac36a0051cd269604a8ae50edb8347ec9d7d4",
 "casi": [
 {
 "modello": "assets/ambienti_tecnici/stanza_pozze/stanza_pozze.gltf",
@@ -10508,60 +11576,2779 @@
 }
 ]
 },
+"assets/bambini_oggetti/lanterna_campeggio.glb": {
+"impronta": "7a0456927a7f34ca4bed2d9b12f4f929ee2702826c170ba0f26339f624cc783b",
+"casi": []
+},
 "assets/enigma_acquari/cilindro_base.glb": {
-"impronta": "a801b10c5853796d1f9e5081bf42c66ce41d9307cad2d7febd789762f36b4c3f",
+"impronta": "3282ce75501d2883f2b7d840254556e0fa1aaaf535dd554b8b65e026a9618b7f",
 "casi": []
 },
 "assets/enigma_acquari/cilindro_base_bassa.glb": {
-"impronta": "dd405ce754fcbb78c6cf895732f5a0ea2601eadfd0a8141a021abb82ea7c72a8",
+"impronta": "3cc3c131f4bb9d41e80830253b9bc7f1ff7f1c016047e1a9374392723e8d6d4a",
 "casi": []
 },
 "assets/enigma_acquari/lampada_gabbia.glb": {
-"impronta": "4187bff073d14db5a079ebd7990742caf47d3cb742652c1d0350683970eb19c4",
+"impronta": "34405e95aee246eea2a570e6cb38c09a2b09984bfed96e0d3597398f915edd23",
+"casi": []
+},
+"assets/fiume_stupore/asciugamano.glb": {
+"impronta": "efb7448341152d58287f5e0f006110ec56b1fb1d094689ac696fe809081cbb7f",
+"casi": []
+},
+"assets/fiume_stupore/gambe.glb": {
+"impronta": "df9ad4eac34a7d848c66eb2adb9918bf2035c9c643c9605a2a69d1f336c2f42f",
+"casi": []
+},
+"assets/fiume_stupore/roccia_leggera.glb": {
+"impronta": "d681c1bf55ac698302274133cea9854fac079a26b88b8be437ec5dd23ee51e4a",
+"casi": []
+},
+"assets/infermeria/sala_attesa/pel_coniglio.glb": {
+"impronta": "0abc4c4a22a13c73cd24b26542e41d8581977ad9fd3ec16e169e2e55f97ba996",
+"casi": []
+},
+"assets/infermeria/sala_attesa/pel_elefante.glb": {
+"impronta": "a4767975d50c70b00119e1e702de1b0c73f1160e1bc5fdce85cbb7519873a097",
+"casi": []
+},
+"assets/infermeria/sala_attesa/pel_foca.glb": {
+"impronta": "f79ec96e22d1062d332aae7b5b7eb51293edd83e80c461df5ebeb18791948585",
+"casi": [
+{
+"modello": "assets/infermeria/sala_attesa/pel_foca.glb",
+"pezzo": [
+"Cerotti/Cerotti"
+],
+"punto": [
+-0.05,
+0.324,
+-0.015
+],
+"misure_m": [
+0.058,
+0.036,
+0.05
+],
+"dimensione_m": 0.085,
+"distacco_mm": 42.4,
+"vicino": "Cerotti/Cerotti",
+"triangoli": 80
+}
+]
+},
+"assets/infermeria/sala_attesa/pel_papera.glb": {
+"impronta": "aed33c3629f536868b52a065af70ad535b43f91f8003b4fc398888152f2bdc0b",
+"casi": []
+},
+"assets/infermeria/sala_attesa/pel_polpo.glb": {
+"impronta": "20e9800ce074ef1ddf30bdf06646745586c953752d7c193f43d250ce9319f6df",
+"casi": [
+{
+"modello": "assets/infermeria/sala_attesa/pel_polpo.glb",
+"pezzo": [
+"Cerotti/Cerotti"
+],
+"punto": [
+0.05,
+0.239,
+0.095
+],
+"misure_m": [
+0.099,
+0.063,
+0.045
+],
+"dimensione_m": 0.125,
+"distacco_mm": 22.8,
+"vicino": "Cerotti/Cerotti",
+"triangoli": 80
+}
+]
+},
+"assets/interni/cabine.gltf": {
+"impronta": "6485da8892af068fd749b3ef1ad619cfc87791aa89accb3f6afb0f46ddb1e697",
+"casi": [
+{
+"modello": "assets/interni/cabine.gltf",
+"pezzo": [
+"biancheria_asciugamani/biancheria_asciugamani"
+],
+"punto": [
+0.229,
+0.781,
+-12.7
+],
+"misure_m": [
+0.358,
+0.362,
+0.363
+],
+"dimensione_m": 0.626,
+"distacco_mm": 12.1,
+"vicino": "biancheria_asciugamani/biancheria_asciugamani",
+"triangoli": 2970
+},
+{
+"modello": "assets/interni/cabine.gltf",
+"pezzo": [
+"biancheria_asciugamani/biancheria_asciugamani"
+],
+"punto": [
+0.23,
+1.627,
+-12.699
+],
+"misure_m": [
+0.359,
+0.293,
+0.363
+],
+"dimensione_m": 0.588,
+"distacco_mm": 14.2,
+"vicino": "biancheria_asciugamani/biancheria_asciugamani",
+"triangoli": 2376
+},
+{
+"modello": "assets/interni/cabine.gltf",
+"pezzo": [
+"biancheria_asciugamani/biancheria_asciugamani"
+],
+"punto": [
+0.23,
+2.007,
+-12.699
+],
+"misure_m": [
+0.356,
+0.215,
+0.362
+],
+"dimensione_m": 0.551,
+"distacco_mm": 14.7,
+"vicino": "biancheria_asciugamani/biancheria_asciugamani",
+"triangoli": 1782
+},
+{
+"modello": "assets/interni/cabine.gltf",
+"pezzo": [
+"biancheria_asciugamani/biancheria_asciugamani"
+],
+"punto": [
+0.6,
+0.781,
+-12.7
+],
+"misure_m": [
+0.359,
+0.361,
+0.362
+],
+"dimensione_m": 0.625,
+"distacco_mm": 12.1,
+"vicino": "biancheria_asciugamani/biancheria_asciugamani",
+"triangoli": 2968
+},
+{
+"modello": "assets/interni/cabine.gltf",
+"pezzo": [
+"biancheria_asciugamani/biancheria_asciugamani"
+],
+"punto": [
+0.6,
+1.631,
+-12.7
+],
+"misure_m": [
+0.359,
+0.303,
+0.364
+],
+"dimensione_m": 0.594,
+"distacco_mm": 13.9,
+"vicino": "biancheria_asciugamani/biancheria_asciugamani",
+"triangoli": 2376
+},
+{
+"modello": "assets/interni/cabine.gltf",
+"pezzo": [
+"biancheria_asciugamani/biancheria_asciugamani"
+],
+"punto": [
+0.6,
+2.011,
+-12.701
+],
+"misure_m": [
+0.358,
+0.223,
+0.363
+],
+"dimensione_m": 0.556,
+"distacco_mm": 13.9,
+"vicino": "biancheria_asciugamani/biancheria_asciugamani",
+"triangoli": 1782
+},
+{
+"modello": "assets/interni/cabine.gltf",
+"pezzo": [
+"biancheria_asciugamani/biancheria_asciugamani"
+],
+"punto": [
+0.6,
+1.22,
+-12.701
+],
+"misure_m": [
+0.357,
+0.361,
+0.363
+],
+"dimensione_m": 0.624,
+"distacco_mm": 13.2,
+"vicino": "biancheria_asciugamani/biancheria_asciugamani",
+"triangoli": 2942
+},
+{
+"modello": "assets/interni/cabine.gltf",
+"pezzo": [
+"biancheria_asciugamani/biancheria_asciugamani"
+],
+"punto": [
+0.97,
+1.227,
+-12.7
+],
+"misure_m": [
+0.358,
+0.374,
+0.362
+],
+"dimensione_m": 0.632,
+"distacco_mm": 14.2,
+"vicino": "biancheria_asciugamani/biancheria_asciugamani",
+"triangoli": 2970
+},
+{
+"modello": "assets/interni/cabine.gltf",
+"pezzo": [
+"biancheria_asciugamani/biancheria_asciugamani"
+],
+"punto": [
+0.97,
+1.622,
+-12.7
+],
+"misure_m": [
+0.358,
+0.283,
+0.363
+],
+"dimensione_m": 0.583,
+"distacco_mm": 13.9,
+"vicino": "biancheria_asciugamani/biancheria_asciugamani",
+"triangoli": 2374
+},
+{
+"modello": "assets/interni/cabine.gltf",
+"pezzo": [
+"biancheria_asciugamani/biancheria_asciugamani"
+],
+"punto": [
+0.97,
+0.787,
+-12.7
+],
+"misure_m": [
+0.357,
+0.373,
+0.363
+],
+"dimensione_m": 0.631,
+"distacco_mm": 15.5,
+"vicino": "biancheria_asciugamani/biancheria_asciugamani",
+"triangoli": 2970
+},
+{
+"modello": "assets/interni/cabine.gltf",
+"pezzo": [
+"biancheria_asciugamani/biancheria_asciugamani"
+],
+"punto": [
+0.971,
+2.009,
+-12.699
+],
+"misure_m": [
+0.356,
+0.219,
+0.362
+],
+"dimensione_m": 0.553,
+"distacco_mm": 13.9,
+"vicino": "biancheria_asciugamani/biancheria_asciugamani",
+"triangoli": 1782
+},
+{
+"modello": "assets/interni/cabine.gltf",
+"pezzo": [
+"biancheria_asciugamani/biancheria_asciugamani"
+],
+"punto": [
+1.371,
+1.834,
+-12.749
+],
+"misure_m": [
+0.318,
+0.228,
+0.272
+],
+"dimensione_m": 0.476,
+"distacco_mm": 10.5,
+"vicino": "biancheria_asciugamani/biancheria_asciugamani",
+"triangoli": 1782
+},
+{
+"modello": "assets/interni/cabine.gltf",
+"pezzo": [
+"biancheria_asciugamani/biancheria_asciugamani"
+],
+"punto": [
+1.335,
+0.912,
+-12.6
+],
+"misure_m": [
+0.19,
+0.144,
+0.261
+],
+"dimensione_m": 0.353,
+"distacco_mm": 91.3,
+"vicino": "biancheria_asciugamani/biancheria_asciugamani",
+"triangoli": 1188
+},
+{
+"modello": "assets/interni/cabine.gltf",
+"pezzo": [
+"biancheria_asciugamani/biancheria_asciugamani"
+],
+"punto": [
+1.42,
+0.442,
+-12.67
+],
+"misure_m": [
+0.3,
+0.363,
+0.301
+],
+"dimensione_m": 0.559,
+"distacco_mm": 121.2,
+"vicino": "biancheria_asciugamani/biancheria_asciugamani",
+"triangoli": 2968
+},
+{
+"modello": "assets/interni/cabine.gltf",
+"pezzo": [
+"biancheria_asciugamani/biancheria_asciugamani"
+],
+"punto": [
+1.7,
+1.83,
+-12.75
+],
+"misure_m": [
+0.319,
+0.221,
+0.274
+],
+"dimensione_m": 0.475,
+"distacco_mm": 10.5,
+"vicino": "biancheria_asciugamani/biancheria_asciugamani",
+"triangoli": 1782
+},
+{
+"modello": "assets/interni/cabine.gltf",
+"pezzo": [
+"biancheria_asciugamani/biancheria_asciugamani"
+],
+"punto": [
+1.98,
+0.374,
+-12.67
+],
+"misure_m": [
+0.3,
+0.229,
+0.301
+],
+"dimensione_m": 0.482,
+"distacco_mm": 118.1,
+"vicino": "biancheria_asciugamani/biancheria_asciugamani",
+"triangoli": 1782
+},
+{
+"modello": "assets/interni/cabine.gltf",
+"pezzo": [
+"biancheria_asciugamani/biancheria_asciugamani"
+],
+"punto": [
+2.03,
+1.834,
+-12.75
+],
+"misure_m": [
+0.32,
+0.228,
+0.273
+],
+"dimensione_m": 0.479,
+"distacco_mm": 10.7,
+"vicino": "biancheria_asciugamani/biancheria_asciugamani",
+"triangoli": 1782
+},
+{
+"modello": "assets/interni/cabine.gltf",
+"pezzo": [
+"biancheria_asciugamani/biancheria_asciugamani"
+],
+"punto": [
+2.371,
+2.012,
+-12.75
+],
+"misure_m": [
+0.247,
+0.224,
+0.272
+],
+"dimensione_m": 0.431,
+"distacco_mm": 7.9,
+"vicino": "biancheria_asciugamani/biancheria_asciugamani",
+"triangoli": 1782
+},
+{
+"modello": "assets/interni/cabine.gltf",
+"pezzo": [
+"biancheria_asciugamani/biancheria_asciugamani"
+],
+"punto": [
+2.372,
+1.224,
+-12.75
+],
+"misure_m": [
+0.249,
+0.367,
+0.272
+],
+"dimensione_m": 0.52,
+"distacco_mm": 7.5,
+"vicino": "biancheria_asciugamani/biancheria_asciugamani",
+"triangoli": 2970
+},
+{
+"modello": "assets/interni/cabine.gltf",
+"pezzo": [
+"biancheria_asciugamani/biancheria_asciugamani"
+],
+"punto": [
+2.373,
+0.781,
+-12.75
+],
+"misure_m": [
+0.249,
+0.361,
+0.273
+],
+"dimensione_m": 0.517,
+"distacco_mm": 7.7,
+"vicino": "biancheria_asciugamani/biancheria_asciugamani",
+"triangoli": 2970
+},
+{
+"modello": "assets/interni/cabine.gltf",
+"pezzo": [
+"biancheria_asciugamani/biancheria_asciugamani"
+],
+"punto": [
+2.374,
+1.627,
+-12.75
+],
+"misure_m": [
+0.247,
+0.294,
+0.273
+],
+"dimensione_m": 0.471,
+"distacco_mm": 6.5,
+"vicino": "biancheria_asciugamani/biancheria_asciugamani",
+"triangoli": 2374
+},
+{
+"modello": "assets/interni/cabine.gltf",
+"pezzo": [
+"biancheria_asciugamani/biancheria_asciugamani"
+],
+"punto": [
+2.626,
+2.013,
+-12.75
+],
+"misure_m": [
+0.246,
+0.225,
+0.273
+],
+"dimensione_m": 0.431,
+"distacco_mm": 7.9,
+"vicino": "biancheria_asciugamani/biancheria_asciugamani",
+"triangoli": 1782
+},
+{
+"modello": "assets/interni/cabine.gltf",
+"pezzo": [
+"biancheria_asciugamani/biancheria_asciugamani"
+],
+"punto": [
+2.626,
+1.224,
+-12.75
+],
+"misure_m": [
+0.246,
+0.368,
+0.273
+],
+"dimensione_m": 0.52,
+"distacco_mm": 7.5,
+"vicino": "biancheria_asciugamani/biancheria_asciugamani",
+"triangoli": 2970
+},
+{
+"modello": "assets/interni/cabine.gltf",
+"pezzo": [
+"biancheria_asciugamani/biancheria_asciugamani"
+],
+"punto": [
+2.627,
+1.624,
+-12.749
+],
+"misure_m": [
+0.247,
+0.288,
+0.273
+],
+"dimensione_m": 0.468,
+"distacco_mm": 6.5,
+"vicino": "biancheria_asciugamani/biancheria_asciugamani",
+"triangoli": 2374
+},
+{
+"modello": "assets/interni/cabine.gltf",
+"pezzo": [
+"biancheria_asciugamani/biancheria_asciugamani"
+],
+"punto": [
+2.628,
+0.787,
+-12.75
+],
+"misure_m": [
+0.247,
+0.374,
+0.273
+],
+"dimensione_m": 0.525,
+"distacco_mm": 7.7,
+"vicino": "biancheria_asciugamani/biancheria_asciugamani",
+"triangoli": 2966
+},
+{
+"modello": "assets/interni/cabine.gltf",
+"pezzo": [
+"cabina_grandi/cabina_grandi"
+],
+"punto": [
+1.05,
+0.515,
+-10.187
+],
+"misure_m": [
+0.616,
+0.56,
+0.018
+],
+"dimensione_m": 0.833,
+"distacco_mm": 18.0,
+"vicino": "cabina_grandi/cabina_grandi",
+"triangoli": 28
+},
+{
+"modello": "assets/interni/cabine.gltf",
+"pezzo": [
+"cabina_grandi/cabina_grandi"
+],
+"punto": [
+1.755,
+0.433,
+-9.0
+],
+"misure_m": [
+1.917,
+0.694,
+1.582
+],
+"dimensione_m": 2.581,
+"distacco_mm": 7.9,
+"vicino": "cabina_grandi/cabina_grandi",
+"triangoli": 19088
+},
+{
+"modello": "assets/interni/cabine.gltf",
+"pezzo": [
+"cabina_grandi/cabina_grandi"
+],
+"punto": [
+1.75,
+0.515,
+-10.186
+],
+"misure_m": [
+0.616,
+0.56,
+0.02
+],
+"dimensione_m": 0.833,
+"distacco_mm": 18.0,
+"vicino": "cabina_grandi/cabina_grandi",
+"triangoli": 28
+},
+{
+"modello": "assets/interni/cabine.gltf",
+"pezzo": [
+"cabina_grandi/cabina_grandi"
+],
+"punto": [
+1.545,
+0.6,
+-9.0
+],
+"misure_m": [
+0.18,
+0.404,
+1.657
+],
+"dimensione_m": 1.715,
+"distacco_mm": 7.9,
+"vicino": "cabina_grandi/cabina_grandi",
+"triangoli": 1184
+},
+{
+"modello": "assets/interni/cabine.gltf",
+"pezzo": [
+"cabina_grandi/cabina_grandi"
+],
+"punto": [
+2.352,
+0.38,
+-9.985
+],
+"misure_m": [
+0.026,
+0.028,
+0.028
+],
+"dimensione_m": 0.047,
+"distacco_mm": 5.0,
+"vicino": "cabina_grandi/cabina_grandi",
+"triangoli": 80
+},
+{
+"modello": "assets/interni/cabine.gltf",
+"pezzo": [
+"cabina_grandi/cabina_grandi"
+],
+"punto": [
+2.63,
+0.817,
+-10.025
+],
+"misure_m": [
+0.27,
+0.185,
+0.27
+],
+"dimensione_m": 0.424,
+"distacco_mm": 13.6,
+"vicino": "cabina_grandi/cabina_grandi",
+"triangoli": 240
+},
+{
+"modello": "assets/interni/cabine.gltf",
+"pezzo": [
+"cabina_grandi/cabina_grandi"
+],
+"punto": [
+2.785,
+0.515,
+-6.9
+],
+"misure_m": [
+0.022,
+0.56,
+0.516
+],
+"dimensione_m": 0.762,
+"distacco_mm": 17.5,
+"vicino": "cabina_grandi/cabina_grandi",
+"triangoli": 28
+},
+{
+"modello": "assets/interni/cabine.gltf",
+"pezzo": [
+"cabina_grandi/cabina_grandi"
+],
+"punto": [
+2.787,
+0.515,
+-7.5
+],
+"misure_m": [
+0.019,
+0.56,
+0.516
+],
+"dimensione_m": 0.762,
+"distacco_mm": 18.0,
+"vicino": "cabina_grandi/cabina_grandi",
+"triangoli": 28
+},
+{
+"modello": "assets/interni/cabine.gltf",
+"pezzo": [
+"cabine_buio/cabine_buio"
+],
+"punto": [
+-2.89,
+1.05,
+-9.6
+],
+"misure_m": [
+0.0,
+2.1,
+1.04
+],
+"dimensione_m": 2.343,
+"distacco_mm": 40.0,
+"vicino": "cabine_buio/cabine_buio",
+"triangoli": 2
+},
+{
+"modello": "assets/interni/cabine.gltf",
+"pezzo": [
+"cabine_buio/cabine_buio"
+],
+"punto": [
+-2.89,
+1.05,
+-7.4
+],
+"misure_m": [
+0.0,
+2.1,
+1.04
+],
+"dimensione_m": 2.343,
+"distacco_mm": 40.0,
+"vicino": "cabine_buio/cabine_buio",
+"triangoli": 2
+},
+{
+"modello": "assets/interni/cabine.gltf",
+"pezzo": [
+"cabine_buio/cabine_buio"
+],
+"punto": [
+-2.89,
+1.05,
+-5.2
+],
+"misure_m": [
+0.0,
+2.1,
+1.04
+],
+"dimensione_m": 2.343,
+"distacco_mm": 40.0,
+"vicino": "cabine_buio/cabine_buio",
+"triangoli": 2
+},
+{
+"modello": "assets/interni/cabine.gltf",
+"pezzo": [
+"cabine_buio/cabine_buio"
+],
+"punto": [
+-2.89,
+1.05,
+-3.0
+],
+"misure_m": [
+0.0,
+2.1,
+1.04
+],
+"dimensione_m": 2.343,
+"distacco_mm": 40.0,
+"vicino": "cabine_buio/cabine_buio",
+"triangoli": 2
+},
+{
+"modello": "assets/interni/cabine.gltf",
+"pezzo": [
+"cabine_buio/cabine_buio"
+],
+"punto": [
+-2.426,
+0.187,
+-5.321
+],
+"misure_m": [
+0.371,
+0.375,
+0.252
+],
+"dimensione_m": 0.584,
+"distacco_mm": 241.1,
+"vicino": "cabine_buio/cabine_buio",
+"triangoli": 2968
+},
+{
+"modello": "assets/interni/cabine.gltf",
+"pezzo": [
+"cabine_buio/cabine_buio"
+],
+"punto": [
+-2.422,
+0.111,
+-3.121
+],
+"misure_m": [
+0.367,
+0.222,
+0.254
+],
+"dimensione_m": 0.499,
+"distacco_mm": 245.2,
+"vicino": "cabine_buio/cabine_buio",
+"triangoli": 1782
+},
+{
+"modello": "assets/interni/cabine.gltf",
+"pezzo": [
+"cabine_buio/cabine_buio"
+],
+"punto": [
+-2.417,
+0.111,
+-9.721
+],
+"misure_m": [
+0.374,
+0.223,
+0.249
+],
+"dimensione_m": 0.502,
+"distacco_mm": 256.9,
+"vicino": "cabine_buio/cabine_buio",
+"triangoli": 1782
+},
+{
+"modello": "assets/interni/cabine.gltf",
+"pezzo": [
+"cabine_buio/cabine_buio"
+],
+"punto": [
+-2.417,
+0.146,
+-7.52
+],
+"misure_m": [
+0.37,
+0.293,
+0.251
+],
+"dimensione_m": 0.534,
+"distacco_mm": 248.7,
+"vicino": "cabine_buio/cabine_buio",
+"triangoli": 2376
+},
+{
+"modello": "assets/interni/cabine.gltf",
+"pezzo": [
+"cabine_buio/cabine_buio"
+],
+"punto": [
+0.473,
+1.05,
+-3.54
+],
+"misure_m": [
+0.954,
+2.1,
+0.0
+],
+"dimensione_m": 2.307,
+"distacco_mm": 40.0,
+"vicino": "cabine_buio/cabine_buio",
+"triangoli": 2
+},
+{
+"modello": "assets/interni/cabine.gltf",
+"pezzo": [
+"cabine_corridoio/cabine_corridoio"
+],
+"punto": [
+-1.325,
+0.515,
+-12.884
+],
+"misure_m": [
+0.666,
+0.56,
+0.025
+],
+"dimensione_m": 0.87,
+"distacco_mm": 17.5,
+"vicino": "cabine_corridoio/cabine_corridoio",
+"triangoli": 28
+},
+{
+"modello": "assets/interni/cabine.gltf",
+"pezzo": [
+"cabine_corridoio/cabine_corridoio"
+],
+"punto": [
+-0.575,
+0.515,
+-12.885
+],
+"misure_m": [
+0.666,
+0.56,
+0.022
+],
+"dimensione_m": 0.87,
+"distacco_mm": 17.5,
+"vicino": "cabine_corridoio/cabine_corridoio",
+"triangoli": 28
+},
+{
+"modello": "assets/interni/cabine.gltf",
+"pezzo": [
+"cabine_corridoio/cabine_corridoio"
+],
+"punto": [
+-0.217,
+0.515,
+-6.65
+],
+"misure_m": [
+0.027,
+0.56,
+0.516
+],
+"dimensione_m": 0.762,
+"distacco_mm": 18.0,
+"vicino": "cabine_corridoio/cabine_corridoio",
+"triangoli": 28
+},
+{
+"modello": "assets/interni/cabine.gltf",
+"pezzo": [
+"cabine_corridoio/cabine_corridoio"
+],
+"punto": [
+-0.217,
+0.515,
+-8.756
+],
+"misure_m": [
+0.026,
+0.56,
+0.52
+],
+"dimensione_m": 0.765,
+"distacco_mm": 18.0,
+"vicino": "cabine_corridoio/cabine_corridoio",
+"triangoli": 28
+},
+{
+"modello": "assets/interni/cabine.gltf",
+"pezzo": [
+"cabine_corridoio/cabine_corridoio"
+],
+"punto": [
+-0.216,
+0.515,
+-12.713
+],
+"misure_m": [
+0.024,
+0.56,
+0.291
+],
+"dimensione_m": 0.632,
+"distacco_mm": 17.5,
+"vicino": "cabine_corridoio/cabine_corridoio",
+"triangoli": 28
+},
+{
+"modello": "assets/interni/cabine.gltf",
+"pezzo": [
+"cabine_corridoio/cabine_corridoio"
+],
+"punto": [
+-0.216,
+0.515,
+-11.173
+],
+"misure_m": [
+0.023,
+0.56,
+0.52
+],
+"dimensione_m": 0.765,
+"distacco_mm": 18.0,
+"vicino": "cabine_corridoio/cabine_corridoio",
+"triangoli": 28
+},
+{
+"modello": "assets/interni/cabine.gltf",
+"pezzo": [
+"cabine_corridoio/cabine_corridoio"
+],
+"punto": [
+-0.215,
+0.515,
+-3.354
+],
+"misure_m": [
+0.023,
+0.56,
+0.508
+],
+"dimensione_m": 0.756,
+"distacco_mm": 18.0,
+"vicino": "cabine_corridoio/cabine_corridoio",
+"triangoli": 28
+},
+{
+"modello": "assets/interni/cabine.gltf",
+"pezzo": [
+"cabine_corridoio/cabine_corridoio"
+],
+"punto": [
+-0.215,
+0.515,
+-2.171
+],
+"misure_m": [
+0.022,
+0.56,
+0.508
+],
+"dimensione_m": 0.756,
+"distacco_mm": 18.0,
+"vicino": "cabine_corridoio/cabine_corridoio",
+"triangoli": 28
+},
+{
+"modello": "assets/interni/cabine.gltf",
+"pezzo": [
+"cabine_corridoio/cabine_corridoio"
+],
+"punto": [
+-0.215,
+0.515,
+-6.05
+],
+"misure_m": [
+0.022,
+0.56,
+0.516
+],
+"dimensione_m": 0.762,
+"distacco_mm": 18.0,
+"vicino": "cabine_corridoio/cabine_corridoio",
+"triangoli": 28
+},
+{
+"modello": "assets/interni/cabine.gltf",
+"pezzo": [
+"cabine_corridoio/cabine_corridoio"
+],
+"punto": [
+-0.215,
+0.515,
+-8.152
+],
+"misure_m": [
+0.022,
+0.56,
+0.52
+],
+"dimensione_m": 0.765,
+"distacco_mm": 18.0,
+"vicino": "cabine_corridoio/cabine_corridoio",
+"triangoli": 28
+},
+{
+"modello": "assets/interni/cabine.gltf",
+"pezzo": [
+"cabine_corridoio/cabine_corridoio"
+],
+"punto": [
+-0.215,
+0.515,
+-5.45
+],
+"misure_m": [
+0.022,
+0.56,
+0.516
+],
+"dimensione_m": 0.762,
+"distacco_mm": 18.0,
+"vicino": "cabine_corridoio/cabine_corridoio",
+"triangoli": 28
+},
+{
+"modello": "assets/interni/cabine.gltf",
+"pezzo": [
+"cabine_corridoio/cabine_corridoio"
+],
+"punto": [
+-0.215,
+0.515,
+-2.763
+],
+"misure_m": [
+0.022,
+0.56,
+0.508
+],
+"dimensione_m": 0.756,
+"distacco_mm": 18.0,
+"vicino": "cabine_corridoio/cabine_corridoio",
+"triangoli": 28
+},
+{
+"modello": "assets/interni/cabine.gltf",
+"pezzo": [
+"cabine_corridoio/cabine_corridoio"
+],
+"punto": [
+-0.214,
+0.515,
+-9.965
+],
+"misure_m": [
+0.021,
+0.56,
+0.52
+],
+"dimensione_m": 0.765,
+"distacco_mm": 18.0,
+"vicino": "cabine_corridoio/cabine_corridoio",
+"triangoli": 28
+},
+{
+"modello": "assets/interni/cabine.gltf",
+"pezzo": [
+"cabine_corridoio/cabine_corridoio"
+],
+"punto": [
+-0.213,
+0.515,
+-4.85
+],
+"misure_m": [
+0.018,
+0.56,
+0.516
+],
+"dimensione_m": 0.762,
+"distacco_mm": 18.0,
+"vicino": "cabine_corridoio/cabine_corridoio",
+"triangoli": 28
+},
+{
+"modello": "assets/interni/cabine.gltf",
+"pezzo": [
+"cabine_corridoio/cabine_corridoio"
+],
+"punto": [
+-0.213,
+0.515,
+-9.36
+],
+"misure_m": [
+0.018,
+0.56,
+0.52
+],
+"dimensione_m": 0.765,
+"distacco_mm": 18.0,
+"vicino": "cabine_corridoio/cabine_corridoio",
+"triangoli": 28
+},
+{
+"modello": "assets/interni/cabine.gltf",
+"pezzo": [
+"cabine_corridoio/cabine_corridoio"
+],
+"punto": [
+-0.213,
+0.515,
+-10.569
+],
+"misure_m": [
+0.017,
+0.56,
+0.52
+],
+"dimensione_m": 0.765,
+"distacco_mm": 18.0,
+"vicino": "cabine_corridoio/cabine_corridoio",
+"triangoli": 28
+},
+{
+"modello": "assets/interni/cabine.gltf",
+"pezzo": [
+"cabine_corridoio/cabine_corridoio"
+],
+"punto": [
+-0.101,
+-0.002,
+-7.4
+],
+"misure_m": [
+0.194,
+0.016,
+0.75
+],
+"dimensione_m": 0.775,
+"distacco_mm": 2.0,
+"vicino": "cabine_corridoio/cabine_corridoio",
+"triangoli": 44
+},
+{
+"modello": "assets/interni/cabine.gltf",
+"pezzo": [
+"cabine_corridoio/cabine_corridoio"
+],
+"punto": [
+-0.101,
+-0.002,
+-4.1
+],
+"misure_m": [
+0.194,
+0.016,
+0.75
+],
+"dimensione_m": 0.775,
+"distacco_mm": 2.0,
+"vicino": "cabine_corridoio/cabine_corridoio",
+"triangoli": 44
+},
+{
+"modello": "assets/interni/cabine.gltf",
+"pezzo": [
+"porta_cabina_E041/porta_cabina_E041"
+],
+"punto": [
+-0.136,
+1.427,
+-4.1
+],
+"misure_m": [
+0.009,
+0.704,
+0.412
+],
+"dimensione_m": 0.816,
+"distacco_mm": 6.5,
+"vicino": "porta_cabina_E041/porta_cabina_E041",
+"triangoli": 240
+},
+{
+"modello": "assets/interni/cabine.gltf",
+"pezzo": [
+"porta_cabina_E041/porta_cabina_E041"
+],
+"punto": [
+-0.135,
+0.55,
+-4.1
+],
+"misure_m": [
+0.0,
+0.62,
+0.522
+],
+"dimensione_m": 0.81,
+"distacco_mm": 10.0,
+"vicino": "porta_cabina_E041/porta_cabina_E041",
+"triangoli": 8
+},
+{
+"modello": "assets/interni/cabine.gltf",
+"pezzo": [
+"porta_cabina_E041/porta_cabina_E041"
+],
+"punto": [
+-0.135,
+1.427,
+-4.1
+],
+"misure_m": [
+0.0,
+0.814,
+0.522
+],
+"dimensione_m": 0.967,
+"distacco_mm": 10.0,
+"vicino": "porta_cabina_E041/porta_cabina_E041",
+"triangoli": 8
+},
+{
+"modello": "assets/interni/cabine.gltf",
+"pezzo": [
+"porta_cabina_E041/porta_cabina_E041"
+],
+"punto": [
+-0.132,
+0.55,
+-4.1
+],
+"misure_m": [
+0.0,
+0.51,
+0.412
+],
+"dimensione_m": 0.656,
+"distacco_mm": 7.0,
+"vicino": "porta_cabina_E041/porta_cabina_E041",
+"triangoli": 2
+},
+{
+"modello": "assets/interni/cabine.gltf",
+"pezzo": [
+"porta_cabina_E041/porta_cabina_E041"
+],
+"punto": [
+-0.127,
+0.11,
+-4.1
+],
+"misure_m": [
+0.0,
+0.16,
+0.662
+],
+"dimensione_m": 0.681,
+"distacco_mm": 2.0,
+"vicino": "porta_cabina_E041/porta_cabina_E041",
+"triangoli": 2
+},
+{
+"modello": "assets/interni/cabine.gltf",
+"pezzo": [
+"porta_cabina_E041/porta_cabina_E041"
+],
+"punto": [
+-0.082,
+0.55,
+-4.1
+],
+"misure_m": [
+0.01,
+0.62,
+0.522
+],
+"dimensione_m": 0.811,
+"distacco_mm": 33.0,
+"vicino": "porta_cabina_E041/porta_cabina_E041",
+"triangoli": 176
+},
+{
+"modello": "assets/interni/cabine.gltf",
+"pezzo": [
+"porta_cabina_E041/porta_cabina_E041"
+],
+"punto": [
+-0.083,
+0.55,
+-4.1
+],
+"misure_m": [
+0.007,
+0.51,
+0.412
+],
+"dimensione_m": 0.656,
+"distacco_mm": 33.0,
+"vicino": "porta_cabina_E041/porta_cabina_E041",
+"triangoli": 44
+},
+{
+"modello": "assets/interni/cabine.gltf",
+"pezzo": [
+"porta_cabina_E041/porta_cabina_E041"
+],
+"punto": [
+-0.058,
+1.015,
+-3.838
+],
+"misure_m": [
+0.058,
+0.17,
+0.124
+],
+"dimensione_m": 0.218,
+"distacco_mm": 27.1,
+"vicino": "porta_cabina_E041/porta_cabina_E041",
+"triangoli": 264
+},
+{
+"modello": "assets/interni/cabine.gltf",
+"pezzo": [
+"porta_cabina_E041/porta_cabina_E041"
+],
+"punto": [
+-0.082,
+1.427,
+-4.1
+],
+"misure_m": [
+0.01,
+0.814,
+0.522
+],
+"dimensione_m": 0.967,
+"distacco_mm": 27.1,
+"vicino": "porta_cabina_E041/porta_cabina_E041",
+"triangoli": 176
+},
+{
+"modello": "assets/interni/cabine.gltf",
+"pezzo": [
+"porta_cabina_E041/porta_cabina_E041"
+],
+"punto": [
+-0.083,
+1.427,
+-4.1
+],
+"misure_m": [
+0.007,
+0.704,
+0.412
+],
+"dimensione_m": 0.816,
+"distacco_mm": 33.0,
+"vicino": "porta_cabina_E041/porta_cabina_E041",
+"triangoli": 44
+},
+{
+"modello": "assets/interni/cabine.gltf",
+"pezzo": [
+"porta_cabina_W030/porta_cabina_W030"
+],
+"punto": [
+-1.823,
+0.55,
+-3.0
+],
+"misure_m": [
+0.0,
+0.62,
+0.522
+],
+"dimensione_m": 0.81,
+"distacco_mm": 10.0,
+"vicino": "porta_cabina_W030/porta_cabina_W030",
+"triangoli": 8
+},
+{
+"modello": "assets/interni/cabine.gltf",
+"pezzo": [
+"porta_cabina_W030/porta_cabina_W030"
+],
+"punto": [
+-1.823,
+1.427,
+-3.0
+],
+"misure_m": [
+0.0,
+0.814,
+0.522
+],
+"dimensione_m": 0.967,
+"distacco_mm": 10.0,
+"vicino": "porta_cabina_W030/porta_cabina_W030",
+"triangoli": 8
+},
+{
+"modello": "assets/interni/cabine.gltf",
+"pezzo": [
+"porta_cabina_W030/porta_cabina_W030"
+],
+"punto": [
+-1.82,
+0.55,
+-3.0
+],
+"misure_m": [
+0.0,
+0.51,
+0.412
+],
+"dimensione_m": 0.656,
+"distacco_mm": 7.0,
+"vicino": "porta_cabina_W030/porta_cabina_W030",
+"triangoli": 2
+},
+{
+"modello": "assets/interni/cabine.gltf",
+"pezzo": [
+"porta_cabina_W030/porta_cabina_W030"
+],
+"punto": [
+-1.82,
+1.427,
+-3.0
+],
+"misure_m": [
+0.0,
+0.704,
+0.412
+],
+"dimensione_m": 0.816,
+"distacco_mm": 7.0,
+"vicino": "porta_cabina_W030/porta_cabina_W030",
+"triangoli": 2
+},
+{
+"modello": "assets/interni/cabine.gltf",
+"pezzo": [
+"porta_cabina_W052/porta_cabina_W052"
+],
+"punto": [
+-1.823,
+0.55,
+-5.2
+],
+"misure_m": [
+0.0,
+0.62,
+0.522
+],
+"dimensione_m": 0.81,
+"distacco_mm": 10.0,
+"vicino": "porta_cabina_W052/porta_cabina_W052",
+"triangoli": 8
+},
+{
+"modello": "assets/interni/cabine.gltf",
+"pezzo": [
+"porta_cabina_W052/porta_cabina_W052"
+],
+"punto": [
+-1.823,
+1.427,
+-5.2
+],
+"misure_m": [
+0.0,
+0.814,
+0.522
+],
+"dimensione_m": 0.967,
+"distacco_mm": 10.0,
+"vicino": "porta_cabina_W052/porta_cabina_W052",
+"triangoli": 8
+},
+{
+"modello": "assets/interni/cabine.gltf",
+"pezzo": [
+"porta_cabina_W052/porta_cabina_W052"
+],
+"punto": [
+-1.82,
+0.55,
+-5.2
+],
+"misure_m": [
+0.0,
+0.51,
+0.412
+],
+"dimensione_m": 0.656,
+"distacco_mm": 7.0,
+"vicino": "porta_cabina_W052/porta_cabina_W052",
+"triangoli": 2
+},
+{
+"modello": "assets/interni/cabine.gltf",
+"pezzo": [
+"porta_cabina_W052/porta_cabina_W052"
+],
+"punto": [
+-1.82,
+1.427,
+-5.2
+],
+"misure_m": [
+0.0,
+0.704,
+0.412
+],
+"dimensione_m": 0.816,
+"distacco_mm": 7.0,
+"vicino": "porta_cabina_W052/porta_cabina_W052",
+"triangoli": 2
+},
+{
+"modello": "assets/interni/cabine.gltf",
+"pezzo": [
+"porta_cabina_W074/porta_cabina_W074"
+],
+"punto": [
+-1.823,
+0.55,
+-7.4
+],
+"misure_m": [
+0.0,
+0.62,
+0.522
+],
+"dimensione_m": 0.81,
+"distacco_mm": 10.0,
+"vicino": "porta_cabina_W074/porta_cabina_W074",
+"triangoli": 8
+},
+{
+"modello": "assets/interni/cabine.gltf",
+"pezzo": [
+"porta_cabina_W074/porta_cabina_W074"
+],
+"punto": [
+-1.823,
+1.427,
+-7.4
+],
+"misure_m": [
+0.0,
+0.814,
+0.522
+],
+"dimensione_m": 0.967,
+"distacco_mm": 10.0,
+"vicino": "porta_cabina_W074/porta_cabina_W074",
+"triangoli": 8
+},
+{
+"modello": "assets/interni/cabine.gltf",
+"pezzo": [
+"porta_cabina_W074/porta_cabina_W074"
+],
+"punto": [
+-1.82,
+0.55,
+-7.4
+],
+"misure_m": [
+0.0,
+0.51,
+0.412
+],
+"dimensione_m": 0.656,
+"distacco_mm": 7.0,
+"vicino": "porta_cabina_W074/porta_cabina_W074",
+"triangoli": 2
+},
+{
+"modello": "assets/interni/cabine.gltf",
+"pezzo": [
+"porta_cabina_W074/porta_cabina_W074"
+],
+"punto": [
+-1.82,
+1.427,
+-7.4
+],
+"misure_m": [
+0.0,
+0.704,
+0.412
+],
+"dimensione_m": 0.816,
+"distacco_mm": 7.0,
+"vicino": "porta_cabina_W074/porta_cabina_W074",
+"triangoli": 2
+},
+{
+"modello": "assets/interni/cabine.gltf",
+"pezzo": [
+"porta_cabina_W096/porta_cabina_W096"
+],
+"punto": [
+-1.823,
+0.55,
+-9.6
+],
+"misure_m": [
+0.0,
+0.62,
+0.522
+],
+"dimensione_m": 0.81,
+"distacco_mm": 10.0,
+"vicino": "porta_cabina_W096/porta_cabina_W096",
+"triangoli": 8
+},
+{
+"modello": "assets/interni/cabine.gltf",
+"pezzo": [
+"porta_cabina_W096/porta_cabina_W096"
+],
+"punto": [
+-1.823,
+1.427,
+-9.6
+],
+"misure_m": [
+0.0,
+0.814,
+0.522
+],
+"dimensione_m": 0.967,
+"distacco_mm": 10.0,
+"vicino": "porta_cabina_W096/porta_cabina_W096",
+"triangoli": 8
+},
+{
+"modello": "assets/interni/cabine.gltf",
+"pezzo": [
+"porta_cabina_W096/porta_cabina_W096"
+],
+"punto": [
+-1.82,
+0.55,
+-9.6
+],
+"misure_m": [
+0.0,
+0.51,
+0.412
+],
+"dimensione_m": 0.656,
+"distacco_mm": 7.0,
+"vicino": "porta_cabina_W096/porta_cabina_W096",
+"triangoli": 2
+},
+{
+"modello": "assets/interni/cabine.gltf",
+"pezzo": [
+"porta_cabina_W096/porta_cabina_W096"
+],
+"punto": [
+-1.82,
+1.427,
+-9.6
+],
+"misure_m": [
+0.0,
+0.704,
+0.412
+],
+"dimensione_m": 0.816,
+"distacco_mm": 7.0,
+"vicino": "porta_cabina_W096/porta_cabina_W096",
+"triangoli": 2
+},
+{
+"modello": "assets/interni/cabine.gltf",
+"pezzo": [
+"porta_storta/porta_storta"
+],
+"punto": [
+-0.136,
+1.427,
+-7.4
+],
+"misure_m": [
+0.009,
+0.704,
+0.412
+],
+"dimensione_m": 0.816,
+"distacco_mm": 6.5,
+"vicino": "porta_storta/porta_storta",
+"triangoli": 340
+},
+{
+"modello": "assets/interni/cabine.gltf",
+"pezzo": [
+"porta_storta/porta_storta"
+],
+"punto": [
+-0.135,
+0.55,
+-7.4
+],
+"misure_m": [
+0.0,
+0.62,
+0.522
+],
+"dimensione_m": 0.81,
+"distacco_mm": 10.0,
+"vicino": "porta_storta/porta_storta",
+"triangoli": 8
+},
+{
+"modello": "assets/interni/cabine.gltf",
+"pezzo": [
+"porta_storta/porta_storta"
+],
+"punto": [
+-0.135,
+1.427,
+-7.4
+],
+"misure_m": [
+0.0,
+0.814,
+0.522
+],
+"dimensione_m": 0.967,
+"distacco_mm": 10.0,
+"vicino": "porta_storta/porta_storta",
+"triangoli": 8
+},
+{
+"modello": "assets/interni/cabine.gltf",
+"pezzo": [
+"porta_storta/porta_storta"
+],
+"punto": [
+-0.132,
+0.55,
+-7.4
+],
+"misure_m": [
+0.0,
+0.51,
+0.412
+],
+"dimensione_m": 0.656,
+"distacco_mm": 7.0,
+"vicino": "porta_storta/porta_storta",
+"triangoli": 2
+},
+{
+"modello": "assets/interni/cabine.gltf",
+"pezzo": [
+"porta_storta/porta_storta"
+],
+"punto": [
+-0.127,
+0.11,
+-7.4
+],
+"misure_m": [
+0.0,
+0.16,
+0.662
+],
+"dimensione_m": 0.681,
+"distacco_mm": 2.0,
+"vicino": "porta_storta/porta_storta",
+"triangoli": 2
+},
+{
+"modello": "assets/interni/cabine.gltf",
+"pezzo": [
+"porta_storta/porta_storta"
+],
+"punto": [
+-0.082,
+0.55,
+-7.4
+],
+"misure_m": [
+0.01,
+0.62,
+0.522
+],
+"dimensione_m": 0.811,
+"distacco_mm": 33.0,
+"vicino": "porta_storta/porta_storta",
+"triangoli": 176
+},
+{
+"modello": "assets/interni/cabine.gltf",
+"pezzo": [
+"porta_storta/porta_storta"
+],
+"punto": [
+-0.083,
+0.55,
+-7.4
+],
+"misure_m": [
+0.007,
+0.51,
+0.412
+],
+"dimensione_m": 0.656,
+"distacco_mm": 33.0,
+"vicino": "porta_storta/porta_storta",
+"triangoli": 44
+},
+{
+"modello": "assets/interni/cabine.gltf",
+"pezzo": [
+"porta_storta/porta_storta"
+],
+"punto": [
+-0.058,
+1.015,
+-7.138
+],
+"misure_m": [
+0.058,
+0.17,
+0.124
+],
+"dimensione_m": 0.218,
+"distacco_mm": 27.1,
+"vicino": "porta_storta/porta_storta",
+"triangoli": 264
+},
+{
+"modello": "assets/interni/cabine.gltf",
+"pezzo": [
+"porta_storta/porta_storta"
+],
+"punto": [
+-0.082,
+1.427,
+-7.4
+],
+"misure_m": [
+0.01,
+0.814,
+0.522
+],
+"dimensione_m": 0.967,
+"distacco_mm": 27.1,
+"vicino": "porta_storta/porta_storta",
+"triangoli": 176
+},
+{
+"modello": "assets/interni/cabine.gltf",
+"pezzo": [
+"porta_storta/porta_storta"
+],
+"punto": [
+-0.083,
+1.427,
+-7.4
+],
+"misure_m": [
+0.007,
+0.704,
+0.412
+],
+"dimensione_m": 0.816,
+"distacco_mm": 33.0,
+"vicino": "porta_storta/porta_storta",
+"triangoli": 44
+}
+]
+},
+"assets/lumino/lumino.glb": {
+"impronta": "cfa1fdbde0ba8ba9c3d93018d977991a606846820824fd4fa6dc2ceb1cc02450",
+"casi": [
+{
+"modello": "assets/lumino/lumino.glb",
+"pezzo": [
+"Viso/Viso"
+],
+"punto": [
+0.0,
+0.054,
+0.051
+],
+"misure_m": [
+0.031,
+0.012,
+0.007
+],
+"dimensione_m": 0.034,
+"distacco_mm": 13.3,
+"vicino": "Viso/Viso",
+"triangoli": 200
+}
+]
+},
+"assets/models/corpo/corpo_foto.glb": {
+"impronta": "769e8a0bf01bfe2a6f8f940a09d4a9f70645bf9ba48be25ef6793d8408d60c23",
+"casi": []
+},
+"assets/models/corpo/corpo_giocatore.glb": {
+"impronta": "90c35f45f91e6d61e6e0652cce0d80b6965671fb28e27c4ed090e8d6d37216de",
+"casi": []
+},
+"assets/models/corpo/guanto_strappato.glb": {
+"impronta": "48620347f0f6410f5e39e78503a744dcd99799893dd100fd27d313a69b0d9e75",
+"casi": []
+},
+"assets/models/corpo/mano_destra.glb": {
+"impronta": "68badc2a3f9982e3d21c3487af81bd3d4e38cf2a5c928edf778a68b64959114f",
+"casi": []
+},
+"assets/models/corpo/mano_sinistra.glb": {
+"impronta": "b570d95912c1f8db43f303b1e68035213eb17c716ab5f51dd8287b8ebb2399d9",
+"casi": []
+},
+"assets/models/dorme/asciugamano.glb": {
+"impronta": "711a9c0ecdd58ac01625d34427f1c920032d0427bd2db0ff7c78f66e9845b9e8",
+"casi": []
+},
+"assets/models/dorme/coperta.glb": {
+"impronta": "f80ab2e1bfd87d5f4d645dec2eb8598c7900d266e901364e4a2f81c772cb53b8",
+"casi": []
+},
+"assets/models/dorme/dorme.glb": {
+"impronta": "896a798c03c6223cd1517f3d564bd7460ff3bae57006fd878a5975379905f8cf",
 "casi": []
 },
 "assets/models/mascotte/jilly/insegna.glb": {
-"impronta": "1a7f50568361248c79e207d860ff212bfef784f5e0a90190c1c11bbca300f51a",
+"impronta": "ca005ef2e20961cece90675911df6203754b6f9e63991818fa7b4991c5dad49f",
 "casi": []
 },
 "assets/models/mascotte/jilly/manifesto.glb": {
-"impronta": "bcb5643d858f78003de5d2d2aaa6918db8733341127c5351a40093f809006629",
+"impronta": "4bae686dfa8afe7805555ef2569ab388b4543ebe40f59cbf0292fd3bb0ae1ee9",
 "casi": []
 },
 "assets/models/mascotte/jilly/manifesto_rovinato.glb": {
-"impronta": "074916b0ee069f5ab0ca7827ec6146dafb663e8f0140393911a6f950d5569e5e",
+"impronta": "40c51c1e5a2f7ed01972726dce3d7242d487c1f944921153612c30f24a5b1a75",
 "casi": []
 },
 "assets/models/mascotte/jilly/targa.glb": {
-"impronta": "05c0d554035cf94df39dc97d2cf51f6eda7c5ef12d73d9a6249c47ba4a6fb485",
+"impronta": "751b10fadf2ef9dde74f004127f7d04abbc2d8db89fdf52548d7547818147f01",
 "casi": []
 },
 "assets/models/mascotte/jilly_nuova/insegna.glb": {
-"impronta": "e5934adeb9bf49c5aa899ccb313f50b44973d11171f8c1e3e6a0fd6cd5e9e9ff",
+"impronta": "07b91e5731e3641b383367ccefb31fad002b5a2f3dc1fbafda1425ee7d493291",
 "casi": []
 },
 "assets/models/mascotte/jilly_nuova/targa.glb": {
-"impronta": "c831b0ebe2d0f8c5b4acb4f23e4d8127e7ac20f70782d591ea09c82c808d7d33",
+"impronta": "bccf7e6b5d24bdc0ad87562302f325554e67c89b48977f4066a47f546fbaf3ae",
 "casi": []
 },
 "assets/models/polaroid/polaroid.glb": {
-"impronta": "b73965700bfdafac479d8fa6ac3f12e21391347520d659fd851303743e4b1b89",
+"impronta": "f66c1a3a7645842a924950f7fb5b81a8ad5ee5d9b74ae92d293fc8c2e70c6082",
 "casi": []
 },
 "assets/models/zaino/guanto/guanto_destro.glb": {
-"impronta": "916f98e9e12ee526f550d1fe0a2051e1443fc6d1d1c097f2e0175915881707d4",
+"impronta": "7798cb47b87447c29cac5ebcc761c0086876a53c0afe8a140a12b561d847f532",
 "casi": []
 },
 "assets/models/zaino/mano_impugnatura/mano_impugnatura.gltf": {
-"impronta": "8f1ceb73c7bd2032d747a5a52099c6a51daf64fdb895f52a1e5d253f043019ad",
+"impronta": "ea16586929021abd66ed87dda578d30edbee95ea03446c7f063253f9b5703603",
 "casi": []
 },
 "assets/models/zaino/mano_tubo/mano_tubo.gltf": {
-"impronta": "869c4a5e026ee4472683b5a23842a4b44f94a60c296b807b527cd576a4f691ed",
+"impronta": "f81d321106686a8a64485519ce2f0e9fb5024a763a91a0caecd70a55d473cb82",
+"casi": []
+},
+"assets/racconto/finale/scialuppa_culla.glb": {
+"impronta": "ee348e28695114400eeb766c54380677287cc4915ce4f55afa60d1b7b36fa7fd",
+"casi": [
+{
+"modello": "assets/racconto/finale/scialuppa_culla.glb",
+"pezzo": [
+"Ferro_ferro/Ferro_ferro"
+],
+"punto": [
+-0.783,
+0.829,
+-0.413
+],
+"misure_m": [
+0.044,
+0.042,
+0.01
+],
+"dimensione_m": 0.061,
+"distacco_mm": 403.0,
+"vicino": "Ferro_ferro/Ferro_ferro",
+"triangoli": 100
+},
+{
+"modello": "assets/racconto/finale/scialuppa_culla.glb",
+"pezzo": [
+"Ferro_ferro/Ferro_ferro"
+],
+"punto": [
+-0.783,
+0.829,
+0.413
+],
+"misure_m": [
+0.044,
+0.042,
+0.01
+],
+"dimensione_m": 0.061,
+"distacco_mm": 403.0,
+"vicino": "Ferro_ferro/Ferro_ferro",
+"triangoli": 100
+},
+{
+"modello": "assets/racconto/finale/scialuppa_culla.glb",
+"pezzo": [
+"Ferro_ferro/Ferro_ferro"
+],
+"punto": [
+-0.705,
+0.858,
+-0.825
+],
+"misure_m": [
+0.044,
+0.042,
+0.01
+],
+"dimensione_m": 0.061,
+"distacco_mm": 257.9,
+"vicino": "Ferro_ferro/Ferro_ferro",
+"triangoli": 100
+},
+{
+"modello": "assets/racconto/finale/scialuppa_culla.glb",
+"pezzo": [
+"Ferro_ferro/Ferro_ferro"
+],
+"punto": [
+-0.705,
+0.858,
+0.825
+],
+"misure_m": [
+0.044,
+0.042,
+0.01
+],
+"dimensione_m": 0.061,
+"distacco_mm": 257.9,
+"vicino": "Ferro_ferro/Ferro_ferro",
+"triangoli": 100
+},
+{
+"modello": "assets/racconto/finale/scialuppa_culla.glb",
+"pezzo": [
+"Ferro_ferro/Ferro_ferro"
+],
+"punto": [
+-0.591,
+0.897,
+-1.085
+],
+"misure_m": [
+0.076,
+0.074,
+0.014
+],
+"dimensione_m": 0.107,
+"distacco_mm": 148.2,
+"vicino": "Ferro_ferro/Ferro_ferro",
+"triangoli": 168
+},
+{
+"modello": "assets/racconto/finale/scialuppa_culla.glb",
+"pezzo": [
+"Ferro_ferro/Ferro_ferro"
+],
+"punto": [
+-0.591,
+0.897,
+1.085
+],
+"misure_m": [
+0.076,
+0.074,
+0.014
+],
+"dimensione_m": 0.107,
+"distacco_mm": 148.2,
+"vicino": "Ferro_ferro/Ferro_ferro",
+"triangoli": 168
+},
+{
+"modello": "assets/racconto/finale/scialuppa_culla.glb",
+"pezzo": [
+"Ferro_ferro/Ferro_ferro"
+],
+"punto": [
+-0.497,
+0.922,
+-1.238
+],
+"misure_m": [
+0.044,
+0.042,
+0.01
+],
+"dimensione_m": 0.061,
+"distacco_mm": 148.2,
+"vicino": "Ferro_ferro/Ferro_ferro",
+"triangoli": 100
+},
+{
+"modello": "assets/racconto/finale/scialuppa_culla.glb",
+"pezzo": [
+"Ferro_ferro/Ferro_ferro"
+],
+"punto": [
+-0.497,
+0.922,
+1.238
+],
+"misure_m": [
+0.044,
+0.042,
+0.01
+],
+"dimensione_m": 0.061,
+"distacco_mm": 148.2,
+"vicino": "Ferro_ferro/Ferro_ferro",
+"triangoli": 100
+},
+{
+"modello": "assets/racconto/finale/scialuppa_culla.glb",
+"pezzo": [
+"Ferro_ferro/Ferro_ferro"
+],
+"punto": [
+0.497,
+0.922,
+-1.238
+],
+"misure_m": [
+0.044,
+0.042,
+0.01
+],
+"dimensione_m": 0.061,
+"distacco_mm": 148.2,
+"vicino": "Ferro_ferro/Ferro_ferro",
+"triangoli": 100
+},
+{
+"modello": "assets/racconto/finale/scialuppa_culla.glb",
+"pezzo": [
+"Ferro_ferro/Ferro_ferro"
+],
+"punto": [
+0.497,
+0.922,
+1.238
+],
+"misure_m": [
+0.044,
+0.042,
+0.01
+],
+"dimensione_m": 0.061,
+"distacco_mm": 148.2,
+"vicino": "Ferro_ferro/Ferro_ferro",
+"triangoli": 100
+},
+{
+"modello": "assets/racconto/finale/scialuppa_culla.glb",
+"pezzo": [
+"Ferro_ferro/Ferro_ferro"
+],
+"punto": [
+0.591,
+0.897,
+-1.085
+],
+"misure_m": [
+0.076,
+0.074,
+0.014
+],
+"dimensione_m": 0.107,
+"distacco_mm": 148.2,
+"vicino": "Ferro_ferro/Ferro_ferro",
+"triangoli": 168
+},
+{
+"modello": "assets/racconto/finale/scialuppa_culla.glb",
+"pezzo": [
+"Ferro_ferro/Ferro_ferro"
+],
+"punto": [
+0.591,
+0.897,
+1.085
+],
+"misure_m": [
+0.076,
+0.074,
+0.014
+],
+"dimensione_m": 0.107,
+"distacco_mm": 148.2,
+"vicino": "Ferro_ferro/Ferro_ferro",
+"triangoli": 168
+},
+{
+"modello": "assets/racconto/finale/scialuppa_culla.glb",
+"pezzo": [
+"Ferro_ferro/Ferro_ferro"
+],
+"punto": [
+0.705,
+0.858,
+-0.825
+],
+"misure_m": [
+0.044,
+0.042,
+0.01
+],
+"dimensione_m": 0.061,
+"distacco_mm": 257.9,
+"vicino": "Ferro_ferro/Ferro_ferro",
+"triangoli": 100
+},
+{
+"modello": "assets/racconto/finale/scialuppa_culla.glb",
+"pezzo": [
+"Ferro_ferro/Ferro_ferro"
+],
+"punto": [
+0.705,
+0.858,
+0.825
+],
+"misure_m": [
+0.044,
+0.042,
+0.01
+],
+"dimensione_m": 0.061,
+"distacco_mm": 257.9,
+"vicino": "Ferro_ferro/Ferro_ferro",
+"triangoli": 100
+},
+{
+"modello": "assets/racconto/finale/scialuppa_culla.glb",
+"pezzo": [
+"Ferro_ferro/Ferro_ferro"
+],
+"punto": [
+0.783,
+0.829,
+-0.413
+],
+"misure_m": [
+0.044,
+0.042,
+0.01
+],
+"dimensione_m": 0.061,
+"distacco_mm": 403.0,
+"vicino": "Ferro_ferro/Ferro_ferro",
+"triangoli": 100
+},
+{
+"modello": "assets/racconto/finale/scialuppa_culla.glb",
+"pezzo": [
+"Ferro_ferro/Ferro_ferro"
+],
+"punto": [
+0.783,
+0.829,
+0.413
+],
+"misure_m": [
+0.044,
+0.042,
+0.01
+],
+"dimensione_m": 0.061,
+"distacco_mm": 403.0,
+"vicino": "Ferro_ferro/Ferro_ferro",
+"triangoli": 100
+}
+]
+},
+"assets/regia/cerotti_guanto.glb": {
+"impronta": "910e2f056ddbd839e98fa042d0245c0d1a0aff59fb1ee058140d0b67a5b6c3e2",
+"casi": []
+},
+"assets/regia/cerotti_mano.glb": {
+"impronta": "b9c983df3b0f91163b51140c12e80b675a6e3bdab1dd0c3eedaf463f85abfcb7",
 "casi": []
 },
 "assets/storia_disegni/pastello.glb": {
-"impronta": "0dbc706390d935bfdb3f8459436ea30b94dc3e3fc7808d498d110cfef0c359d0",
+"impronta": "620c9b397c28785726666826d3751cf195309108bfacb9fbc113098fc60dfda4",
+"casi": []
+},
+"assets/tecnici/cuore/cuore_pompe.glb": {
+"impronta": "097dd2fbd2e38b0f198c53f768083b4341aaf4f6122eb5dc84a90c0cb98d71ee",
+"casi": [
+{
+"modello": "assets/tecnici/cuore/cuore_pompe.glb",
+"pezzo": [
+"CAVEDIO_ferri/CAVEDIO_ferri"
+],
+"punto": [
+-1.5,
+8.22,
+3.1
+],
+"misure_m": [
+0.68,
+0.36,
+0.68
+],
+"dimensione_m": 1.027,
+"distacco_mm": null,
+"vicino": "",
+"triangoli": 268
+},
+{
+"modello": "assets/tecnici/cuore/cuore_pompe.glb",
+"pezzo": [
+"CAVEDIO_ferri/CAVEDIO_ferri"
+],
+"punto": [
+-0.362,
+5.9,
+2.24
+],
+"misure_m": [
+0.143,
+0.026,
+0.426
+],
+"dimensione_m": 0.45,
+"distacco_mm": 274.0,
+"vicino": "CAVEDIO_ferri/CAVEDIO_ferri",
+"triangoli": 84
+},
+{
+"modello": "assets/tecnici/cuore/cuore_pompe.glb",
+"pezzo": [
+"CAVEDIO_ferri/CAVEDIO_ferri"
+],
+"punto": [
+-0.362,
+6.2,
+2.24
+],
+"misure_m": [
+0.143,
+0.026,
+0.426
+],
+"dimensione_m": 0.45,
+"distacco_mm": 274.0,
+"vicino": "CAVEDIO_ferri/CAVEDIO_ferri",
+"triangoli": 84
+},
+{
+"modello": "assets/tecnici/cuore/cuore_pompe.glb",
+"pezzo": [
+"CAVEDIO_ferri/CAVEDIO_ferri"
+],
+"punto": [
+-0.362,
+6.5,
+2.24
+],
+"misure_m": [
+0.143,
+0.026,
+0.426
+],
+"dimensione_m": 0.45,
+"distacco_mm": 274.0,
+"vicino": "CAVEDIO_ferri/CAVEDIO_ferri",
+"triangoli": 84
+},
+{
+"modello": "assets/tecnici/cuore/cuore_pompe.glb",
+"pezzo": [
+"CAVEDIO_ferri/CAVEDIO_ferri"
+],
+"punto": [
+-0.362,
+6.8,
+2.24
+],
+"misure_m": [
+0.143,
+0.026,
+0.426
+],
+"dimensione_m": 0.45,
+"distacco_mm": 274.0,
+"vicino": "CAVEDIO_ferri/CAVEDIO_ferri",
+"triangoli": 84
+},
+{
+"modello": "assets/tecnici/cuore/cuore_pompe.glb",
+"pezzo": [
+"CAVEDIO_ferri/CAVEDIO_ferri"
+],
+"punto": [
+-0.362,
+7.1,
+2.24
+],
+"misure_m": [
+0.143,
+0.026,
+0.426
+],
+"dimensione_m": 0.45,
+"distacco_mm": 274.0,
+"vicino": "CAVEDIO_ferri/CAVEDIO_ferri",
+"triangoli": 84
+},
+{
+"modello": "assets/tecnici/cuore/cuore_pompe.glb",
+"pezzo": [
+"CAVEDIO_ferri/CAVEDIO_ferri"
+],
+"punto": [
+-0.362,
+7.4,
+2.24
+],
+"misure_m": [
+0.143,
+0.026,
+0.426
+],
+"dimensione_m": 0.45,
+"distacco_mm": 274.0,
+"vicino": "CAVEDIO_ferri/CAVEDIO_ferri",
+"triangoli": 84
+},
+{
+"modello": "assets/tecnici/cuore/cuore_pompe.glb",
+"pezzo": [
+"CAVEDIO_ferri/CAVEDIO_ferri"
+],
+"punto": [
+-0.362,
+7.7,
+2.24
+],
+"misure_m": [
+0.143,
+0.026,
+0.426
+],
+"dimensione_m": 0.45,
+"distacco_mm": 274.0,
+"vicino": "CAVEDIO_ferri/CAVEDIO_ferri",
+"triangoli": 84
+},
+{
+"modello": "assets/tecnici/cuore/cuore_pompe.glb",
+"pezzo": [
+"CAVEDIO_ferri/CAVEDIO_ferri"
+],
+"punto": [
+-0.362,
+8.0,
+2.24
+],
+"misure_m": [
+0.143,
+0.026,
+0.426
+],
+"dimensione_m": 0.45,
+"distacco_mm": 274.0,
+"vicino": "CAVEDIO_ferri/CAVEDIO_ferri",
+"triangoli": 84
+}
+]
+},
+"assets/tecnici/cuore/mano_ombra.glb": {
+"impronta": "cbde49459ba9f83b143121a3f90cfeddd1e6dfaccdb99bea1a73c111847f10c3",
+"casi": []
+},
+"assets/tecnici/cuore/passi_griglia.glb": {
+"impronta": "359b9b2b7d2cb2d0b3ce36c170b103b4f7fb46859d59747940ac7ca9b2662958",
+"casi": []
+},
+"assets/tecnici/cuore/sagoma_giocatore.glb": {
+"impronta": "11e67834f59d9a2c24d13814d4f0f9d6a5bf38125d8f8afe3fe403350f7475b5",
+"casi": []
+},
+"assets/tecnici/cuore/sagome_bambini.glb": {
+"impronta": "90cc70339678cb04ba217e441a67f73822f650ec451c2658ffc7218db4c07ee8",
+"casi": [
+{
+"modello": "assets/tecnici/cuore/sagome_bambini.glb",
+"pezzo": [
+"SAGOMA_verde/SAGOMA_verde"
+],
+"punto": [
+0.0,
+0.552,
+-0.229
+],
+"misure_m": [
+0.078,
+0.102,
+0.125
+],
+"dimensione_m": 0.179,
+"distacco_mm": 11.7,
+"vicino": "SAGOMA_verde/SAGOMA_verde",
+"triangoli": 20
+},
+{
+"modello": "assets/tecnici/cuore/sagome_bambini.glb",
+"pezzo": [
+"SAGOMA_verde/SAGOMA_verde"
+],
+"punto": [
+0.0,
+0.672,
+-0.214
+],
+"misure_m": [
+0.078,
+0.102,
+0.125
+],
+"dimensione_m": 0.179,
+"distacco_mm": 35.7,
+"vicino": "SAGOMA_verde/SAGOMA_verde",
+"triangoli": 20
+},
+{
+"modello": "assets/tecnici/cuore/sagome_bambini.glb",
+"pezzo": [
+"SAGOMA_verde/SAGOMA_verde"
+],
+"punto": [
+0.0,
+0.792,
+-0.199
+],
+"misure_m": [
+0.078,
+0.102,
+0.125
+],
+"dimensione_m": 0.179,
+"distacco_mm": 35.7,
+"vicino": "SAGOMA_verde/SAGOMA_verde",
+"triangoli": 20
+},
+{
+"modello": "assets/tecnici/cuore/sagome_bambini.glb",
+"pezzo": [
+"SAGOMA_viola/SAGOMA_viola"
+],
+"punto": [
+0.118,
+1.04,
+0.46
+],
+"misure_m": [
+0.044,
+0.421,
+0.039
+],
+"dimensione_m": 0.426,
+"distacco_mm": 5.8,
+"vicino": "SAGOMA_viola/SAGOMA_viola",
+"triangoli": 20
+},
+{
+"modello": "assets/tecnici/cuore/sagome_bambini.glb",
+"pezzo": [
+"SAGOMA_viola/SAGOMA_viola"
+],
+"punto": [
+0.41,
+1.065,
+0.347
+],
+"misure_m": [
+0.043,
+0.372,
+0.039
+],
+"dimensione_m": 0.376,
+"distacco_mm": 13.8,
+"vicino": "SAGOMA_viola/SAGOMA_viola",
+"triangoli": 20
+},
+{
+"modello": "assets/tecnici/cuore/sagome_bambini.glb",
+"pezzo": [
+"SAGOMA_viola/SAGOMA_viola"
+],
+"punto": [
+0.513,
+1.09,
+0.075
+],
+"misure_m": [
+0.023,
+0.321,
+0.039
+],
+"dimensione_m": 0.324,
+"distacco_mm": 6.5,
+"vicino": "SAGOMA_viola/SAGOMA_viola",
+"triangoli": 20
+}
+]
+},
+"assets/tecnici/cuore/stivaletto.glb": {
+"impronta": "125e25d4a7a1b3fbaf6f0b67e57e10c4486429d742d9796a7da3925e199aa04c",
 "casi": []
 }
 }

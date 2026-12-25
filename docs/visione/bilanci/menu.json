@@ -1,0 +1,6 @@
+{
+	"tetti": {
+		"texture_mb": 110
+	},
+	"perche": "Coordinatore, 24 dicembre (0.7.0): 105 MB contro i 51 della 0.6.1. Il menu nuovo è una stanza vera: usa la libreria comune delle superfici (69 MB, la stessa che serve subito dopo alla camera stagna e agli interni) e il volto di lei da vicino."
+}

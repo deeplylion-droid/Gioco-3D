@@ -32,43 +32,4 @@ enum Classe { C, L, B, N }
 @export_range(0.0, 4.0, 0.01) var accento := 1.0
 @export_range(0.0, 4.0, 0.01) var pratica := 1.0
 
-
-## Mette qui la via di mezzo fra [param a] e [param b] ([param k] 0..1). L'esposizione si sfuma in diaframmi.
-func mischia(a: SchedaLuce, b: SchedaLuce, k: float) -> void:
-	classe = b.classe if k > 0.5 else a.classe
-	grado = b.grado if k > 0.5 else a.grado
-	alto = a.alto.lerp(b.alto, k)
-	basso = a.basso.lerp(b.basso, k)
-	energia = lerpf(a.energia, b.energia, k)
-	esposizione = exp(lerpf(log(maxf(a.esposizione, 0.01)), log(maxf(b.esposizione, 0.01)), k))
-	contrasto = lerpf(a.contrasto, b.contrasto, k)
-	nebbia = lerpf(a.nebbia, b.nebbia, k)
-	fuoco = lerpf(a.fuoco, b.fuoco, k)
-	fuoco_sfuma = lerpf(a.fuoco_sfuma, b.fuoco_sfuma, k)
-	chiave = lerpf(a.chiave, b.chiave, k)
-	contro = lerpf(a.contro, b.contro, k)
-	accento = lerpf(a.accento, b.accento, k)
-	pratica = lerpf(a.pratica, b.pratica, k)
-
-
-func copia(da: SchedaLuce) -> void:
-	mischia(da, da, 1.0)
-
-
-## Il guadagno di un ruolo (&"chiave", &"contro", &"accento", &"pratica").
-func guadagno(ruolo: StringName) -> float:
-	match ruolo:
-		&"chiave":
-			return chiave
-		&"contro":
-			return contro
-		&"accento":
-			return accento
-		&"pratica":
-			return pratica
-	return 1.0
-
-
-## Quanto è chiara, per sapere se si va verso il buio (la sfumata è più lenta).
-func peso() -> float:
-	return esposizione * energia * (alto.get_luminance() + basso.get_luminance())
+# (niente funzioni qui: lo script lo carica anche il thread, dentro i .tres delle schede; i conti sono in ContiScheda)

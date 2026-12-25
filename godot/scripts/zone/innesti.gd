@@ -69,6 +69,18 @@ static func monta(padre: Node, zona: StringName) -> Array[Node]:
 	return fatti
 
 
+## [method monta] alla fine del fotogramma, a zona pronta: è quella da chiamare nel _ready. Passa l'id e non il nodo: una zona
+## liberata prima della chiamata darebbe un errore nella coda dei messaggi («Cannot convert argument 1 from Object to Object»).
+static func monta_dopo(padre: Node, zona: StringName) -> void:
+	_monta_id.call_deferred(padre.get_instance_id(), zona)
+
+
+static func _monta_id(id: int, zona: StringName) -> void:
+	var padre := instance_from_id(id) as Node
+	if padre and not padre.is_queued_for_deletion():
+		monta(padre, zona)
+
+
 ## Gli innesti di [param zona] come passi della costruzione a pezzi: una chiamata per innesto.
 static func passi(padre: Node, zona: StringName) -> Array:
 	var out: Array = []

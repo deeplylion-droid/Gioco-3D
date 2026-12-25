@@ -16,7 +16,7 @@ extends Node3D
 const VOLUME_SHADER := preload("res://assets/enigma_acquari/acqua_acquario.gdshader")
 ## L'acqua viva (sala, 24 dicembre): stessi colori e stesse dosi, con la luce dentro. Indietro: AcquarioVetro.vivo = false.
 const VIVO_SHADER := preload("res://assets/shaders/sala/acquario_vivo.gdshader")
-static var vivo := true
+static var vivo := false
 const VETRO_SHADER := preload("res://assets/enigma_acquari/vetro_acquario.gdshader")
 const STILI := {
 	"giallo": preload("res://assets/enigma_acquari/acqua_giallo.tres"),

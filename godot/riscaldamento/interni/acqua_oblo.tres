@@ -1,0 +1,13 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://shaders/acqua_oblo.gdshader" id="1_mspyf"]
+
+[resource]
+resource_name = "campione"
+render_priority = 0
+shader = ExtResource("1_mspyf")
+shader_parameter/livello = null
+shader_parameter/luci = null
+shader_parameter/rosa = null
+shader_parameter/di_lei = null
+shader_parameter/acqua = null

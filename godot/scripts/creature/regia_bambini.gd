@@ -15,7 +15,7 @@ const PAUSA := 180.0
 const TUBI_MASSIMO := 3
 
 static var attiva := true
-static var _ultima := -INF
+static var _ultima := -1.0e12
 static var _tubi := 0
 
 var bambino: Bambino
