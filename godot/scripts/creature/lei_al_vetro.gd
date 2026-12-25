@@ -1,5 +1,7 @@
 class_name LeiAlVetro
 extends RefCounted
+## DA PARTE, non montato: nella stazione «Bussa col tuo ritmo» è di scripts/regia/colpo_bussa.gd. Non montarli insieme, se no
+## bussano in due. Qui resta il carattere (contenta, impaziente, annoiata), se serve quando arriva a disegnare.
 ## «Bussa col tuo ritmo» (stazione, colpo 10): come risponde lei. Solo il carattere, niente nodi: chi monta la scena le dice
 ## quando suoni e fa quello che lei ordina.
 ##   var l := LeiAlVetro.new()
