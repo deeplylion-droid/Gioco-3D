@@ -32,9 +32,21 @@ const PERIODO := 10.5
 const SALE := 0.60
 ## (da quando il vetro si rompe al portello corri otto o nove secondi: sulle banchine arriva dopo cinque)
 const SALE_IN := 8.0
+## Quanto corre la cresta (m/s): chi scappa a 5,8 è già dieci metri avanti quando il vetro si rompe, e lei lo sorpassa attorno a
+## s 522 (a 6,5 non lo raggiungeva mai: davanti a lui il tunnel restava asciutto).
 const CRESTA_V := 10.5
 ## Quanto si accende l'acqua dov'è lei (come negli scarichi della torre, ACQUA_ACCESA).
 const ROSA := 0.62
+## Chi corre guardando avanti la macchia non la vede: fra questi metri, con l'acqua quasi sulla banchina, un filamento solo gli passa
+## accanto sotto il pelo del canale, lo supera di FILO_AVANTI metri, resta un attimo e si ritira. Una volta a partita, senza suono.
+const FILO_DA := 527.0
+const FILO_FINO := 541.0
+## (guardando dritto l'acqua si vede da due o tre metri in poi: a 4 se ne vedeva solo la punta, una macchia)
+const FILO_AVANTI := 5.6
+## Quanto ci mette ad arrivare, quanto resta, quanto a ritirarsi (s).
+const FILO_TEMPI := Vector3(0.8, 0.6, 0.8)
+## Di lato (m): dalla parte sinistra del canale, dove corre chi va alla scala. A destra passa il braccio della presa.
+const FILO_LATO := -2.5
 ## Dove cade il getto: il centro (di lato), quanto è larga la macchia di schiuma di lato e quanto lungo la strada (mezze misure).
 const CADE := Vector3(-3.7, 2.9, 3.0)
 
@@ -57,6 +69,9 @@ var _passi: WaterVolume
 var _rosa := 0.0
 var _rosa_s := 0.0
 var _rosa_u := 0.0
+var _filo_t := -1.0               # (meno di zero: non c'è)
+var _filo_k := 0.0
+var _filo_u := FILO_LATO
 var _cresta := 0.0
 var _z := 0.0
 var _colpo_ang := 0.0
@@ -347,6 +362,8 @@ func azzera(s: float) -> void:
 	_passi.collision_layer = 0
 	_rosa = 0.0
 	_rosa_s = 0.0
+	_filo_t = -1.0
+	_filo_k = 0.0
 	_mostra_pannello(true)
 	if s > VETRO.y and mare_entra:
 		# (si riparte oltre il vetro: è già successo, l'acqua è già alta)
@@ -459,6 +476,7 @@ func _entra(delta: float) -> void:
 	m.set_shader_parameter(&"quanto", smoothstep(0.0, 1.2, _t))
 	m.set_shader_parameter(&"sopra", sala.acqua + su - sala.piano)
 	_lei_sotto(delta, m)
+	_filamento(delta, m)
 	_passi_bagnati()
 	# la cresta che ti raggiunge ti spinge avanti, poco
 	var p := GameState.player
@@ -497,6 +515,38 @@ func _lei_sotto(delta: float, m: ShaderMaterial) -> void:
 	_luce.visible = forza > 0.01
 	_luce.light_energy = 0.9 * forza
 	_luce.position = sala._al(sala.punto(_rosa_s), sala.destra(_rosa_s), Vector2(_rosa_u, sala.acqua + _salita() + 0.35))
+
+
+## Il filamento: vedi [constant FILO_DA]. Se lei colpisce o ti volti, si ritira subito.
+func _filamento(delta: float, m: ShaderMaterial) -> void:
+	const STATO := preload("res://scripts/game/stato_tunnel.gd")
+	if _filo_t < 0.0:
+		if STATO.filo_visto or not _filo_puo() or sala._s_bersaglio < FILO_DA or sala._s_bersaglio > FILO_FINO \
+				or alta(sala._s_bersaglio) < -0.12 or sala._v_bersaglio < 3.0:
+			return
+		STATO.filo_visto = true
+		_filo_t = 0.0
+		var u := float(sala.proietta_vicino(sala.to_local(GameState.player.global_position), sala._s_bersaglio)[1])
+		_filo_u = FILO_LATO if u < 0.0 else -0.4
+	_filo_t += delta
+	if _filo_t < FILO_TEMPI.x + FILO_TEMPI.y and not _filo_puo():
+		_filo_t = FILO_TEMPI.x + FILO_TEMPI.y
+	if _filo_t < FILO_TEMPI.x:
+		_filo_k = maxf(_filo_k, sin(_filo_t / FILO_TEMPI.x * PI * 0.5))
+	elif _filo_t > FILO_TEMPI.x + FILO_TEMPI.y:
+		_filo_k = move_toward(_filo_k, 0.0, delta / FILO_TEMPI.z)
+	var punta := minf(lerpf(_rosa_s, sala._s_bersaglio + FILO_AVANTI, _filo_k), sala.lunghezza() - 0.5)
+	m.set_shader_parameter(&"filo", Vector4(_filo_u, _rosa_s - 0.5, punta, _rosa * smoothstep(0.0, 0.15, _filo_k)))
+	if _filo_k <= 0.0:
+		_filo_t = -1.0
+
+
+## Vero se il filamento può passare: lei insegue e basta (non colpisce), e tu guardi verso il portello.
+func _filo_puo() -> bool:
+	var p := GameState.player
+	if sala.lei_stato != SalaSottomarino.Lei.INSEGUE or sala.finito or p == null or not is_instance_valid(p) or p.camera == null:
+		return false
+	return (-p.camera.global_basis.z).dot(sala.global_basis * sala.direzione(sala._s_bersaglio)) > 0.6
 
 
 ## Il volume dei passi sta sotto chi cammina, col pelo di quest'acqua, finché è sopra le banchine.
