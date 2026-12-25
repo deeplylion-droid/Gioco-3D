@@ -56,6 +56,46 @@ func _run() -> void:
 		await get_tree().process_frame
 	check(c._vento.volume == 0.0, "nessuno lo chiama: muore")
 
+	print("Il nastro degli uccelli")
+	var nastro = Audio.NastroUccelli.new()
+	casse[0].add_child(nastro)
+	await get_tree().process_frame
+	nastro.ora(1.0)
+	for i in 120:
+		await get_tree().process_frame
+	check(absf(nastro._p.pitch_scale - 0.62) < 0.01, "al tramonto gira a 0,62")
+	nastro.cade()
+	for i in 60:
+		await get_tree().process_frame
+	check(not nastro.gira(), "il sole cade: si pianta")
+	nastro.tamburi()
+	for i in 120:
+		await get_tree().process_frame
+	check(nastro.gira() and absf(nastro._p.pitch_scale - 1.0) < 0.01, "nel nero riparte, coi tamburi")
+	nastro.queue_free()
+
+	print("La conta")
+	var conta = Audio.ContaLei.new()
+	add_child(conta)
+	var note := []
+	var chiusa := [0]
+	conta.nota.connect(func(k): note.append(k))
+	conta.finita.connect(func(): chiusa[0] += 1)
+	for giro: Array in [[10, 12.0], [6, 5.0]]:
+		note.clear()
+		conta.comincia(casse[1], giro[0], giro[1])
+		var f := 0
+		while conta.conta() and f < 2000:
+			f += 1
+			await get_tree().process_frame
+		check(note.size() == giro[0] and absf(f / 60.0 - giro[1]) < 0.1, "%d note in %.1f s" % [note.size(), f / 60.0])
+		check(Audio.ultimo_suono == &"lei_conta_ultima", "l'ultima è quella giusta")
+	conta.comincia(casse[1])
+	conta.ferma()
+	for i in 60:
+		await get_tree().process_frame
+	check(chiusa[0] == 2, "fermata a metà non finisce")
+
 	print("Didascalie")
 	var senza := []
 	for nome: StringName in Audio.Catalogo.SUONI:

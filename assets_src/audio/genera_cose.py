@@ -330,6 +330,90 @@ def visita():
     salva('lei', 'lei_visita', e, loudness=-17, picco=-1.5, qualita=6, nota='ti rimette a posto: la presa, l\'acqua, il cerotto')
 
 
+def rapide():
+    """Le rapide dei gonfiabili (docs/visione/reparti/rapide.md, 7, 8 e 10): il nastro degli uccelli, il sole, il cratere, l'onda."""
+    # il nastro: pappagalli fatti come voci (corde vocali e due gole), perché a 0,62 di velocità diventino uomini che si lamentano
+    r = np.random.default_rng(1210)
+    L, X = 12.0, .8
+    y = np.zeros(n_of(L + X))
+    for t, d, f0, su, g in ((.7, .55, 520, .8, .8), (1.45, .4, 600, 1.2, .6), (3.6, .9, 470, .62, 1), (5.9, .35, 640, 1.3, .5), (6.35, .35, 610, 1.25, .55),
+                            (6.8, .7, 560, .7, .8), (9.1, 1.0, 430, .7, .9), (10.6, .45, 540, 1.15, .5)):
+        n = n_of(d)
+        u = np.linspace(0, 1, n)
+        f = f0 * su ** u * (1 + .05 * np.sin(np.pi * u)) * (1 + .03 * smooth_noise(n, 28, r))
+        ph = 2 * np.pi * np.cumsum(f) / SR
+        gola = sum(np.sin(k * ph) / k for k in range(1, 12)) * (1 + .35 * np.sin(ph * .5)) + white(n, r) * .25
+        v = sum(tv_biquad(f32(gola), 'bandpass', c * (1 + .25 * np.sin(np.pi * u)), q) * a for c, q, a in ((980, 4, 1), (1900, 6, .7), (3600, 6, .3)))
+        mix_into(y, f32(v * np.sin(np.pi * u ** .7) ** .8), n_of(t), g * .5)
+    for t in (2.3, 2.55, 2.8, 4.9, 5.05, 8.0, 8.22, 8.44, 8.66, 11.2):      # (gli uccellini: due fischi e un trillo)
+        n = n_of(.13)
+        u = np.linspace(0, 1, n)
+        mix_into(y, f32(np.sin(2 * np.pi * np.cumsum(2700 + 900 * np.sin(np.pi * u) + r.normal(0, 60)) / SR) * np.sin(np.pi * u) ** 2), n_of(t), .09)
+    y = y + bp(pink(len(y), r), 700, 6000, 1) * .02
+    y = bp(np.tanh(y * 1.6), 260, 4200, 2)                               # la cassetta, l'altoparlante
+    salva('fiume', 'nastro_uccelli_loop', make_loop(varispeed(np.concatenate([y, y[:n_of(.3)]]), 1 + .006 * np.sin(2 * np.pi * 9 / L * t_axis(len(y))))[:len(y)], L, X),
+          loudness=-26, picco=-4, qualita=5, nota='rapide: la cassetta degli uccelli, che rallenta col sole')
+    for k in range(3):       # uno scatto del sole: un dente di catena, e il ferro che lo tiene
+        r = np.random.default_rng(1220 + k)
+        salva('fiume', f'sole_scatto_{k + 1:02d}', fade(M(1.1, [(colpo(r, FERRO, [.09, .06, .04, .03, .02], rumore=.4), 0), (colpo(r, [96, 171, 402], [.4, .3, .15]) * .9, .012),
+              (colpo(r, FERRO, .03) * .3, .16 + r.uniform(0, .03))]), 0, .1), loudness=-20, corto=True, picco=-2, qualita=5, nota='rapide: il sole scende di uno scatto')
+    # il sole cade: mezzo secondo di catena che corre, poi il telaio di ferro e le quaranta lampadine. A 1,4 s è finito: tocca al nero
+    r = np.random.default_rng(1230)
+    corsa, t = [], 0.0
+    while t < .5:
+        corsa.append((colpo(r, [f * r.uniform(.95, 1.05) for f in FERRO], .035, rumore=.5) * (.35 + t), t))
+        t += .055 - .075 * t
+    pezzi = corsa + [(colpo(r, [61, 118, 233, 512], [.5, .4, .2, .1], rumore=.3) * 2.2, .5), (colpo(r, FERRO, [.35, .3, .2, .12, .08], rumore=.5) * 1.1, .505),
+                     (colpo(r, [88, 260, 690], [.3, .2, .1]) * .9, .74)]
+    pezzi += [(colpo(r, [f * r.uniform(.8, 1.3) for f in VETRO], [.05, .03, .02, .02], scatto=.0006) * r.uniform(.06, .3), .52 + r.exponential(.16)) for _ in range(40)]
+    x = M(1.6, pezzi)[:n_of(1.4)]
+    salva('fiume', 'sole_cade', fade(x, 0, .25), loudness=-15, picco=-1.5, qualita=6, nota='rapide: la catena corre, il sole cade nella bocca (1,4 s)')
+    # il cratere: la seta che si gonfia, il soffio del fuoco finto, la roccia di cartapesta che trema
+    r = np.random.default_rng(1240)
+    n = n_of(5.0)
+    e = env_points([(0, 0), (.25, 1), (1.4, .6), (3.2, .22), (5.0, 0)], n)
+    soffio = tv_biquad(brown(n, r), 'lowpass', 180 + 700 * e, .8) * e
+    seta = bp(pink(n, r), 500, 2600, 1) * e * (.4 + .6 * np.clip(smooth_noise(n, 11, r), 0, 1)) * .22
+    trema = M(5.0, [(colpo(r, LEGNO, [.05, .04, .03, .02]) * r.uniform(.05, .25) * (1 - t / 4.5), t) for t in np.sort(r.uniform(.1, 4, 26))])
+    salva('fiume', 'cratere_apre', fade(f32(soffio / np.abs(soffio).max() + seta / np.abs(seta).max() * .3 + trema * .5), .005, .5), loudness=-19, picco=-2, qualita=5, nota='rapide: il cratere si accende')
+    # l'onda nella gola: 4,2 s che crescono (il giocatore ne ha 1,4 di strada), il fronte che arriva, l'acqua che riempie. Dentro, due note di lei
+    r = np.random.default_rng(1250)
+    n = n_of(9.0)
+    e = env_points([(0, .02), (1.5, .10), (3.2, .38), (4.2, 1), (4.7, .75), (6.5, .3), (9, 0)], n)
+    rombo = tv_biquad(brown(n, r), 'lowpass', 90 + 1500 * e ** 1.5, .7) * e
+    cresta = bp(pink(n, r), 900, 7000, 1) * env_points([(0, 0), (2.6, .03), (4.2, 1), (5.4, .4), (9, 0)], n)
+    lei = R.in_testa(r, [(0, 1.5, R.hz(43), 'u'), (1.5, 2.6, R.hz(47), 'u')], .8)
+    x = np.zeros(n)
+    mix_into(x, rombo / np.abs(rombo).max(), 0)
+    mix_into(x, cresta / np.abs(cresta).max(), 0, .35)
+    mix_into(x, lei / np.abs(lei).max(), n_of(.3), .16)
+    for t in np.sort(r.uniform(3.9, 8, 60)):
+        mix_into(x, bollicina(r, r.uniform(260, 1400), r.uniform(.01, .04)), n_of(t), .05)
+    salva('fiume', 'onda_gola', fade(f32(x), .05, .8), loudness=-16, picco=-1.5, qualita=6, nota='rapide: l\'onda che riempie la gola; il fronte arriva a 4,2 s')
+    # i tamburi che si accendono da soli nel nero: la stessa cassetta, otto battute
+    r = np.random.default_rng(1260)
+    B = 60 / 89.7
+    y = np.zeros(n_of(16 * B + .5))
+    for b in range(16):
+        for q, f, g in ((0, 82, 1), (.5, 124, .35), (.75, 124, .5)) if b % 2 == 0 else ((0, 98, .7), (.5, 82, .55)):
+            mix_into(y, colpo(r, [f, f * 1.59, f * 2.3], [.22, .12, .07], rumore=.2), n_of((b + q) * B), g * r.uniform(.85, 1))
+    y[:n_of(.5)] += y[n_of(16 * B):n_of(16 * B) + n_of(.5)]
+    salva('fiume', 'tamburi_nastro_loop', bp(np.tanh(y[:n_of(16 * B)] * 1.4), 120, 3200, 1), loudness=-24, picco=-3, qualita=5, nota='rapide: i tamburi della cassetta, nel nero')
+    for k in range(4):       # le scaglie di cielo sotto gli stivali: tela dipinta, secca
+        r = np.random.default_rng(1270 + k)
+        salva('fiume', f'scaglia_tela_{k + 1:02d}', fade(M(.4, [(crepitio(r, .16, 90, 25, [1100, 2300, 3700], .004, False), 0), (fruscio(r, .22, 500, 3800, 1, 80) * .5, .02)]), 0, .03),
+              loudness=-28, corto=True, picco=-4, qualita=5, nota='rapide: un pezzo di cielo che scrocchia')
+    r = np.random.default_rng(1280)
+    salva('bambini', 'bimbo_fiato_corto', varispeed(M(1.3, [(R.fiato(r, True, .34, .5), 0), (R.fiato(r, False, .4, .6) * .7, .42), (R.fiato(r, True, .3, .5) * .8, .9)]), 1.35),
+          loudness=-30, picco=-6, qualita=5, nota='rapide: il fiato corto di un bambino, al secondo lampo')
+
+
+def conta_giusta():
+    """Nel deposito, dopo lo show: l'ultima nota della conta è quella che le hai insegnato tu, intera."""
+    r = np.random.default_rng(778)
+    salva('lei', 'lei_conta_ultima', R.in_testa(r, [(0, 1.5, R.hz(60), 'u')], .5), loudness=-23, corto=True, qualita=6, nota='deposito: la decima nota, giusta: «arrivo»')
+
+
 # fatti anche da un'altra squadra: nel gioco c'è il suo (i miei in scartati/doppioni)
 DOPPIONI = set('''finale_giu finale_lanterna finale_piedini finale_tela gomma_cade gomma_striscia gomma_tocca gorgoglio_tubo lei_manata lei_nocca lei_nota_cala lei_sospiro lei_tre_note lei_visita manina pastello_rotola tre_colpi'''.split())
 
@@ -345,7 +429,7 @@ if __name__ == '__main__':
                 y = fade(trim_silence(f32(y), -58, .03), .001, .03)
             n = nome if quanti == 1 else f'{nome}_{k + 1:02d}'
             salva(cartella, n, y, loudness=l, corto=bool(corto), picco=-1.5, qualita=5)
-    for f in (ninna_che_arriva, show_tre_voci, conta_di_lei, ninna, visita):
+    for f in (ninna_che_arriva, show_tre_voci, conta_di_lei, conta_giusta, rapide, ninna, visita):
         if (not solo or f.__name__ in solo) and f is not visita:
             f()
     p = QUI + '/altezze.json'

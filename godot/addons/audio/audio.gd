@@ -40,6 +40,8 @@ const OrchestraNave := preload("res://addons/audio/orchestra_nave.gd")
 const VoceBimbi := preload("res://addons/audio/voce_bimbi.gd")
 const SiglaVoci := preload("res://addons/audio/sigla_voci.gd")
 const CorsaTubo := preload("res://addons/audio/corsa_tubo.gd")
+const NastroUccelli := preload("res://addons/audio/nastro_uccelli.gd")
+const ContaLei := preload("res://addons/audio/conta_lei.gd")
 
 ## I nomi con cui altre squadre chiamano suoni che ci sono già.
 const SINONIMI := {&"zaino_spallaccio": &"cerata", &"zaino_fibbia": &"fibbia", &"toc_vetro": &"vetro_toc",
