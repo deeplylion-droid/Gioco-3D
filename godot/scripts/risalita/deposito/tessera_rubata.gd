@@ -18,9 +18,9 @@ const VICINO := 2.5
 const FUGA := [Vector3(-16.9, 0, 23.0), Vector3(-16.35, 0, 25.0), Vector3(-15.6, 0, 26.9), Vector3(-16.4, 0, 28.6), Vector3(-17.8, 0, 28.8), Vector3(-19.2, 0, 28.8)]
 const CORSA := 4.6
 const AGNELLINO := "res://scenes/creature/bambino_agnello.tscn"
-## La strada dell'alone nel deposito, dallo scivolo al buco.
+## La strada dell'alone nel deposito, dallo scivolo alla parete dei peluche: lì si spegne, perché è uno di loro.
 const VIA := [Vector3(-25.6, 0, 28.8), Vector3(-26.1, 0, 26.0), Vector3(-28.8, 0, 26.0), Vector3(-28.8, 0, 29.1), Vector3(-33.0, 0, 29.2),
-		Vector3(-35.9, 0, 28.6), Vector3(-35.9, 0, 26.0), Vector3(-38.6, 0, 26.0)]
+		Vector3(-35.7, 0, 28.9), Vector3(-36.1, 0, 27.6)]
 const CALDO := Color(1.0, 0.62, 0.28)
 
 var stato := Stato.DA_RUBARE
@@ -60,6 +60,8 @@ func _ready() -> void:
 
 func attacca(l: LettoreTessera) -> void:
 	lettore = l
+	if not l.sbloccato.is_connected(_riconta):
+		l.sbloccato.connect(_riconta)
 	_aggiorna_lettore()
 
 
@@ -85,8 +87,22 @@ func _concilia() -> void:
 			_presa.queue_free()
 			_presa = null
 		else:
-			_presa.enabled = stato == Stato.RUBATA
-			_presa.visible = _presa.enabled
+			_accendi_presa()
+
+
+## Verde: e da sotto il pavimento lei ricomincia a contare. Dieci note. Poi niente.
+func _riconta() -> void:
+	if stato != Stato.RIPRESA:
+		return
+	await get_tree().create_timer(1.6, false).timeout
+	for i in 10:
+		if not is_inside_tree() or GameState.is_dying:
+			return
+		var v := Audio.suona(&"lei_conta", Vector3(-20.5, -2.5, 23.0), -3.0) as AudioStreamPlayer3D
+		if v:
+			v.stream = load("res://audio/lei/lei_conta_%02d.ogg" % (i + 1)) as AudioStream
+			v.play()
+		await get_tree().create_timer(1.2, false).timeout
 
 
 func _aggiorna_lettore() -> void:
@@ -115,8 +131,6 @@ func _metti_tessera() -> void:
 	_presa.name = "TesseraRitrovata"
 	_presa.item_id = TESSERA
 	_presa.item_name = "Keycard"
-	_presa.enabled = stato == Stato.RUBATA
-	_presa.visible = stato == Stato.RUBATA
 	var f := CollisionShape3D.new()
 	var b := BoxShape3D.new()
 	b.size = Vector3(0.24, 0.16, 0.2)
@@ -133,12 +147,20 @@ func _metti_tessera() -> void:
 	m.roughness = 0.3
 	q.material_override = m
 	_presa.add_child(q)
-	stanza.add_child(_presa)
-	_presa.position = stanza.posto_tessera()
-	_presa.rotation_degrees.y = 74.0
+	stanza.covo.porta(_presa)
 	# (lo stato lo tiene questo nodo: il Pickup non deve ricordarsi di essere stato tolto)
 	_presa.remove_from_group(&"persist")
 	_presa.interacted.connect(func(_chi: Node) -> void: _ripresa())
+	if not stanza.covo.scesa.is_connected(_accendi_presa):
+		stanza.covo.scesa.connect(_accendi_presa)
+	_accendi_presa()
+
+
+## Si vede se è stata rubata; si prende quando la cassetta è arrivata in fondo alla rulliera.
+func _accendi_presa() -> void:
+	if is_instance_valid(_presa) and stanza:
+		_presa.visible = stato == Stato.RUBATA
+		_presa.enabled = stato == Stato.RUBATA and stanza.covo.e_scesa()
 
 
 func _ripresa() -> void:
@@ -149,6 +171,9 @@ func _ripresa() -> void:
 	if scivolo:
 		scivolo.aperto = false
 	_aggiorna_lettore()
+	# (morendo nella conta si riparte dal covo con la tessera in tasca)
+	if stanza:
+		GameState.reach_checkpoint(stanza.checkpoint_tessera)
 	ripresa.emit()
 
 
@@ -163,6 +188,10 @@ func _process(delta: float) -> void:
 		_aspetta(p)
 	elif stato == Stato.RUBATA and stanza and p.global_position.y < -2.0:
 		_guida(p, delta)
+	elif stato == Stato.RIPRESA and stanza and p.global_position.y < -2.0 and not stanza.conta.attiva:
+		stanza.lume("a", Vector3.ZERO, 1.0, CALDO, 0.0)
+		stanza.covo.spegni()
+		stanza.conta.avvia()
 
 
 func _aspetta(p: Player) -> void:
@@ -183,9 +212,7 @@ func _ruba(p: Player) -> void:
 		p.remove_item(TESSERA)
 	_aggiorna_lettore()
 	scivolo.aperto = true
-	if is_instance_valid(_presa):
-		_presa.enabled = true
-		_presa.visible = true
+	_accendi_presa()
 	_fuga = 0.0
 	_alone.visible = true
 	_alone.light_energy = 1.8

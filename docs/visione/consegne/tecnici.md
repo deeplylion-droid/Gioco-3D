@@ -96,3 +96,15 @@ La passerella nord, il canyon nord, il montacarichi che sale in otto secondi fin
 rosa: il rosa è solo di lei, e si impara prima quale seguire. Dal magazzino spariscono due scaffali e tre mucchi, che stavano davanti alle due bocche.
 
 **Indietro:** `RisalitaGioco.deposito_attivo = false`.
+
+## Il deposito dei premi, tappa 2
+**La parete.** 240 agnellini di pezza su tre scaffali: ogni volta che non li guardi girano la testa verso di te, mai dentro l'inquadratura. Quando
+passa il rosa si accendono 478 occhi d'ottone: a uno solo no, e quello guarda da un'altra parte. Ci si avvicina, lo si guarda: per un secondo niente,
+poi si scalda, salta giù e la tenda di peluche davanti al buco cade con lui. Il suo posto resta vuoto e tiepido. Aiuti: dopo 40 s batte le zampe,
+svelto quando sei vicino; dopo 90 s il pelo pulsa. **Il covo.** Ventuno tessere con una faccia a pastello, il ventiduesimo gancio vuoto, otto prove
+di te sempre di spalle, il foglio con le due regole della conta. Un getto sulla paletta e la tua tessera scende dalla rulliera. **La conta.** Lei
+sale fino alle spalle a occhio chiuso e conta (10, 8, 6 note); poi il suo sguardo, una luce vera con ombra, gira per 8 s: dietro un riparo non ti
+trova. La prima volta che ti scopre fa finta di niente, la seconda ti prende. Il getto la manda giù. Presa la tessera scatta un checkpoint (167).
+
+`parete_peluche`, `covo_deposito`, `conta_lei`; `shaders/risalita/peluche.gdshader`; `tools/blender/tecnici_peluche.py`,
+`assets_src/tecnici/deposito/genera_covo.py`. Pesa 2,6 MB importati. Il gesto delle mani sull'occhio non c'è ancora: per ora è la palpebra chiusa.

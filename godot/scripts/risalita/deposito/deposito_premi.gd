@@ -34,8 +34,8 @@ const BORDO := 0.55
 ## Dove si cammina: [nome, x0, z0, x1, z1].
 const STRADA := [
 	["L1", -26.9, 27.5, -24.2, 30.0], ["A", -26.9, 25.2, -25.3, 27.5], ["B", -29.5, 25.2, -25.3, 26.8],
-	["C", -29.5, 26.8, -28.1, 30.0], ["D", -31.0, 28.3, -28.1, 30.0], ["S", -36.6, 28.1, -31.0, 30.0],
-	["O", -36.6, 23.1, -35.2, 30.0], ["buco", -37.0, 25.2, -36.6, 26.8], ["covo", -43.0, 20.8, -37.0, 30.0],
+	["C", -29.5, 26.8, -28.1, 30.0], ["D", -31.0, 28.3, -28.1, 30.0], ["S", -36.3, 28.1, -31.0, 29.9],
+	["O", -36.35, 23.1, -35.2, 29.9], ["buco", -37.0, 25.2, -36.6, 26.8], ["covo", -43.0, 20.8, -37.0, 30.0],
 	["porta_n", -37.0, 20.9, -36.6, 22.1], ["N", -36.6, 20.8, -30.7, 22.7], ["E", -30.7, 20.8, -27.0, 22.3],
 	["F", -28.4, 22.3, -27.0, 23.9], ["G", -27.0, 22.5, -23.8, 23.9], ["H", -23.8, 20.8, -20.4, 23.9],
 ]
@@ -48,7 +48,7 @@ const PILE := [
 ## I ripari del nascondino, già in pianta: [x, z, giro in gradi, quanti scatoloni alti]. Lungo il boccaporto, coi vuoti da
 ## passare mentre lei conta. Un riparo è 1,2 x 0,5 e copre chi sta accovacciato o in piedi.
 const RIPARI := [
-	[-34.2, 28.45, 0.0, 4], [-31.7, 28.45, 0.0, 4], [-35.5, 27.2, 90.0, 4], [-35.5, 24.2, 90.0, 4],
+	[-34.2, 28.45, 0.0, 4], [-31.7, 28.45, 0.0, 4],
 	[-34.6, 22.35, 0.0, 4], [-32.0, 22.35, 0.0, 4],
 ]
 const CARTONE := "res://assets/fiume_lento/texture/scatolone_pile.jpg"
@@ -70,6 +70,10 @@ var _corpo: StaticBody3D
 var _legno: StandardMaterial3D
 var _t := 0.0
 var _quanti := 0
+var parete: ParetePeluche
+var covo: CovoDeposito
+var checkpoint_tessera: Checkpoint
+var conta: ContaLei
 
 
 func _ready() -> void:
@@ -112,6 +116,19 @@ func _costruisci() -> void:
 	await _pausa()
 	_acque()
 	_luci()
+	await _pausa()
+	parete = ParetePeluche.new()
+	parete.name = "Parete"
+	add_child(parete)
+	await _pausa()
+	covo = CovoDeposito.new()
+	covo.name = "Covo"
+	add_child(covo)
+	await _pausa()
+	conta = ContaLei.new()
+	conta.name = "Conta"
+	add_child(conta)
+	conta.finita.connect(parete.guardano.bind(Vector3.ZERO))
 	await _pausa()
 	_checkpoint()
 	costruita = true
@@ -401,8 +418,6 @@ func _ripari() -> void:
 		st.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, a)
 		st.surface_set_material(k, u.surface_get_material(k))
 	_multi("Ripari", st, posti)
-	# la cassa del covo, con la tessera sopra
-	_da_a(Vector3(-42.0, PIANO, 23.6), Vector3(-41.2, PIANO + 0.79, 24.4), "legno_panca")
 
 
 func _acque() -> void:
@@ -518,6 +533,8 @@ const GIRO := [Vector3(-32.9, 0, 25.3), Vector3(-30.1, 0, 26.6), Vector3(-27.5, 
 
 
 func _lei_passa() -> void:
+	if conta and conta.attiva:
+		return    # (la luce la comanda ContaLei)
 	var u := fmod(_t, 12.0)
 	passa = smoothstep(0.0, 1.4, u) * (1.0 - smoothstep(4.0, 5.6, u))
 	var k := fmod(_t / 24.0, 1.0) * (GIRO.size() - 1)
@@ -534,19 +551,15 @@ func lume(quale: String, dove: Vector3, raggio: float, colore: Color, forza: flo
 	film.set_shader_parameter("lume_%s" % quale, Vector3(colore.r, colore.g, colore.b) * forza)
 
 
-## Dov'è la tessera: su una cassa in fondo al covo (la rulliera arriva con la tappa 2).
-func posto_tessera() -> Vector3:
-	return Vector3(-41.6, PIANO + 0.80, 24.0)
-
-
-## I tre checkpoint: in fondo allo scivolo, entrando nella sala, nel covo (gli ordini fra lo show, 159, e la serranda, 169).
+## I checkpoint: in fondo allo scivolo, entrando nella sala, nel covo, con la tessera ripresa (gli ordini fra lo show, 159, e la serranda, 169).
 func _checkpoint() -> void:
 	var n := Node3D.new()
 	n.name = "Checkpoint"
 	add_child(n)
 	for d in [["CheckpointCanyon", 162, Vector3(-26.1, PIANO, 28.8), Vector3(1.4, 2.2, 2.2), 0.0],
 			["CheckpointPremi", 164, Vector3(-31.2, PIANO, 29.1), Vector3(1.0, 2.2, 1.6), 90.0],
-			["CheckpointCovo", 166, Vector3(-38.0, PIANO, 26.0), Vector3(1.0, 2.2, 2.0), 90.0]]:
+			["CheckpointCovo", 166, Vector3(-38.0, PIANO, 26.0), Vector3(1.0, 2.2, 2.0), 90.0],
+			["CheckpointTessera", 167, Vector3(-38.4, PIANO, 22.4), Vector3(0.1, 0.1, 0.1), 0.0]]:
 		var c := Checkpoint.new()
 		c.name = d[0]
 		c.order = d[1]
@@ -558,4 +571,8 @@ func _checkpoint() -> void:
 		m.rotation_degrees.y = d[4]
 		c.add_child(m)
 		c.spawn_point = m
+		if d[1] == 167:
+			# (non è un posto: lo fa scattare TesseraRubata quando la riprendi)
+			c.monitoring = false
+			checkpoint_tessera = c
 		n.add_child(c)

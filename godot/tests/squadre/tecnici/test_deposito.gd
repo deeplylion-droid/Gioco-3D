@@ -67,6 +67,24 @@ func _vai(t: Vector3, massimo := 700) -> bool:
 	return arrivato
 
 
+func _guarda(q: Vector3) -> void:
+	var v := q - p.global_position - Vector3.UP * p.stand_eye_height
+	p.set_look(atan2(-v.x, -v.z), atan2(v.y, Vector2(v.x, v.z).length()))
+
+
+func _verso_atteso(w: ParetePeluche, i: int) -> float:
+	var v := p.global_position - (w._dati[i]["dove"] as Vector3)
+	return wrapf(atan2(v.x, v.z) - float(w._dati[i]["verso"]), -PI, PI)
+
+
+func _aspetta(c: ContaLei, s: ContaLei.Stato) -> void:
+	for i in 60 * 30:
+		if c.stato == s:
+			return
+		await get_tree().physics_frame
+	print("    non arriva lo stato ", s, ", è ", c.stato)
+
+
 func _tessere() -> int:
 	return int(p.inventory.get(&"keycard", 0))
 
@@ -140,23 +158,78 @@ func _run() -> void:
 	await _riparti()
 	check(d.tessera.stato == TesseraRubata.Stato.RUBATA and _tessere() == 0 and absf(p.global_position.y - F) < 0.1, "ripartendo da qui: rubata, nessuna in tasca, in piedi")
 	check(get_tree().current_scene.get_node(^"Risalita").get(&"fiume") == null, "le stanze del fiume non ci sono, mentre si è giù")
-	await _strada([Vector3(-26.1, 0, 26.0), Vector3(-28.8, 0, 26.0), Vector3(-28.8, 0, 29.1), Vector3(-33.0, 0, 29.4), Vector3(-36.1, 0, 29.2), Vector3(-36.2, 0, 26.0), Vector3(-38.6, 0, 26.0)], "canyon, sala, buco, covo")
+	await _strada([Vector3(-26.1, 0, 26.0), Vector3(-28.8, 0, 26.0), Vector3(-28.8, 0, 29.1), Vector3(-33.0, 0, 29.3), Vector3(-35.7, 0, 29.1)], "canyon e sala fino alla parete")
+	check(int(GameState.snapshot.get("order", 0)) == 164, "checkpoint dei premi")
+
+	print("La parete")
+	var w := d.stanza.parete
+	check(w._dati.size() == 240, "240 peluche (%d)" % w._dati.size())
+	await _vai(Vector3(-35.7, 0, 27.2))
+	_guarda(Vector3(-32.0, F + 1.5, 25.0))
+	await _passi(30)
+	var prima: Array = w._dati.map(func(q: Dictionary) -> float: return q["giro"])
+	var girati := prima.filter(func(g: float) -> bool: return absf(g) > 0.05).size()
+	check(girati > 100, "girato di spalle, le teste si voltano verso di te (%d)" % girati)
+	var iv := w._indice_vero()
+	check(signf(prima[iv]) != signf(_verso_atteso(w, iv)) , "tranne una")
+	_guarda(Vector3(-36.6, F + 1.5, 27.6))
+	await _passi(6)
+	prima = w._dati.map(func(q: Dictionary) -> float: return q["giro"])
+	await _passi(60)
+	var cam := get_viewport().get_camera_3d()
+	var mosse := 0
+	for i in w._dati.size():
+		if cam.is_position_in_frustum(w._dati[i]["dove"]) and absf(float(w._dati[i]["giro"]) - float(prima[i])) > 0.001:
+			mosse += 1
+	check(mosse == 0, "nessuna testa si muove dentro l'inquadratura")
+	await _vai(Vector3(-36.0, 0, 26.0), 60)
+	await _vai(Vector3(-38.0, 0, 26.0), 60)
+	check(p.global_position.x > -36.6, "il buco è chiuso dalla tenda di peluche")
+	var qv := w.dove_vero()
+	await _vai(Vector3(-35.55, 0, clampf(qv.z, 23.6, 29.4)))
+	for i in 200:
+		_guarda(qv)
+		await get_tree().physics_frame
+	if not w.risolta:
+		var cam2 := get_viewport().get_camera_3d()
+		print("    vero ", w.vero, " a ", qv, ", occhi ", cam2.global_position, ", angolo %.1f" % rad_to_deg((qv - cam2.global_position).angle_to(-cam2.global_basis.z)), ", guardato ", w._guardato, " scatta ", w._scatta)
+	check(w.risolta, "davanti a quello vero, guardandolo: salta giù")
+	await _strada([Vector3(-35.7, 0, 26.0), Vector3(-38.6, 0, 26.0)], "la tenda è caduta, si entra nel covo")
 	check(int(GameState.snapshot.get("order", 0)) == 166, "checkpoint del covo")
-	await _strada([Vector3(-40.9, 0, 24.9)], "fino alla cassa")
-	var presa := d.stanza.get_node_or_null(^"TesseraRitrovata") as Pickup
-	check(presa != null and presa.enabled, "la tessera è lì")
-	if presa:
-		presa.interact(p)
+
+	print("Il covo")
+	var presa := d.stanza.covo.cassetta.get_node_or_null(^"TesseraRitrovata") as Pickup
+	check(presa != null and not presa.enabled, "la tessera è nella cassetta, dentro la gabbia")
+	d.stanza.covo.paletta.water_hit.emit(1.0, Vector3.ZERO, Vector3.LEFT)
+	d.stanza.covo.apri()
+	await _passi(220)
+	check(d.stanza.covo.e_scesa() and presa.enabled, "un getto sulla paletta: la cassetta scende")
+	await _strada([Vector3(-39.0, 0, 23.9)], "fino in fondo alla rulliera")
+	presa.interact(p)
 	await _passi(3)
 	check(d.tessera.stato == TesseraRubata.Stato.RIPRESA and _tessere() == 1, "ripresa: una")
+	check(int(GameState.snapshot.get("order", 0)) == 167, "e il checkpoint è scattato")
 	await _riparti()
-	check(d.tessera.stato == TesseraRubata.Stato.RUBATA and _tessere() == 0 and d.stanza.get_node_or_null(^"TesseraRitrovata") != null, "morendo dopo averla presa: torna sulla cassa, una sola")
-	await _strada([Vector3(-40.9, 0, 24.9)], "di nuovo alla cassa")
-	(d.stanza.get_node(^"TesseraRitrovata") as Pickup).interact(p)
-	await _passi(3)
+	check(d.tessera.stato == TesseraRubata.Stato.RIPRESA and _tessere() == 1 and p.global_position.x < -37.0, "morendo dopo: nel covo, con la tessera in tasca")
+	check(d.stanza.parete.risolta and d.stanza.covo.cassetta.get_node_or_null(^"TesseraRitrovata") == null, "la parete resta aperta, la cassetta è vuota")
 
 	print("Su")
-	await _strada([Vector3(-38.4, 0, 21.5), Vector3(-35.6, 0, 21.4), Vector3(-29.0, 0, 21.5), Vector3(-27.7, 0, 22.0), Vector3(-27.6, 0, 23.2), Vector3(-23.0, 0, 23.2), Vector3(-21.4, 0, 21.5), Vector3(-19.45, 0, 21.5)], "passerella nord, canyon nord, montacarichi")
+	await _passi(20)
+	var conta := d.stanza.conta
+	check(conta.attiva, "lei comincia a contare")
+	await _aspetta(conta, ContaLei.Stato.CONTA)
+	await _strada([Vector3(-38.4, 0, 21.5), Vector3(-34.6, 0, 21.4)], "mentre conta: dietro il primo riparo")
+	await _aspetta(conta, ContaLei.Stato.CERCA)
+	check(not conta.lo_vede(p), "dietro il riparo non si è visti")
+	await _aspetta(conta, ContaLei.Stato.CONTA)
+	check(conta.finte == 0, "e infatti non trova nessuno")
+	await _strada([Vector3(-33.3, 0, 21.5)], "allo scoperto")
+	await _aspetta(conta, ContaLei.Stato.CERCA)
+	check(conta.lo_vede(p), "allo scoperto si è visti")
+	await _aspetta(conta, ContaLei.Stato.FINTA)
+	check(conta.finte == 1 and not GameState.is_dying, "la prima volta fa finta di niente")
+	await _aspetta(conta, ContaLei.Stato.CONTA)
+	await _strada([Vector3(-29.0, 0, 21.5), Vector3(-27.7, 0, 22.0), Vector3(-27.6, 0, 23.2), Vector3(-23.0, 0, 23.2), Vector3(-21.4, 0, 21.5), Vector3(-19.45, 0, 21.5)], "passerella nord, canyon nord, montacarichi")
 	t = 0
 	while d.montacarichi.stato != Montacarichi.Stato.FERMO_SU and t < 1200:
 		t += 1

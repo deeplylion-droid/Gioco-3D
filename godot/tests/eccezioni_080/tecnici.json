@@ -1,184 +1,145 @@
 [
  {
-  "zona": "tecnici",
-  "nodo": "Tecnici/Ambienti/Raccordo/Vene/Collari_16",
+  "zona": "risalita",
+  "nodo": "Risalita/Deposito/Zona/Stanza/Covo/Sponda1",
   "squadra": "tecnici",
-  "problema": "compenetra",
+  "problema": "ingombro",
   "pos": [
-   0.47,
-   -2.35,
-   53.74
+   -41.5,
+   -4.6,
+   23.5
   ],
   "stato": "voluto",
-  "motivo": "il collare d'ottone stringe il tubo: il tubo ci passa in mezzo apposta"
+  "motivo": "la rulliera del covo: è un mobile alto un metro e mezzo contro il muro, si vede e ci si gira intorno; ha la collisione"
  },
  {
-  "zona": "tecnici",
-  "nodo": "Tecnici/Ambienti/Raccordo/Vene/Collari_17",
+  "zona": "risalita",
+  "nodo": "Risalita/Deposito/Zona/Stanza/Covo/Rulli_13",
   "squadra": "tecnici",
-  "problema": "compenetra",
+  "problema": "ingombro",
   "pos": [
-   0.92,
-   -2.46,
-   53.77
+   -41.5,
+   -4.6,
+   23.5
   ],
   "stato": "voluto",
-  "motivo": "il collare d'ottone stringe il tubo: il tubo ci passa in mezzo apposta"
+  "motivo": "la rulliera del covo: è un mobile alto un metro e mezzo contro il muro, si vede e ci si gira intorno; ha la collisione"
  },
  {
-  "zona": "tecnici",
-  "nodo": "Tecnici/Ambienti/Raccordo/Vene/Collari_18",
+  "zona": "risalita",
+  "nodo": "Risalita/Deposito/Zona/Stanza/Covo/Rulli_12",
   "squadra": "tecnici",
-  "problema": "compenetra",
+  "problema": "ingombro",
   "pos": [
-   2.47,
-   -2.35,
-   53.74
+   -41.5,
+   -4.6,
+   23.5
   ],
   "stato": "voluto",
-  "motivo": "il collare d'ottone stringe il tubo: il tubo ci passa in mezzo apposta"
+  "motivo": "la rulliera del covo: è un mobile alto un metro e mezzo contro il muro, si vede e ci si gira intorno; ha la collisione"
  },
  {
-  "zona": "tecnici",
-  "nodo": "Tecnici/Ambienti/Raccordo/Vene/Collari_19",
+  "zona": "risalita",
+  "nodo": "Risalita/Deposito/Zona/Stanza/Covo/Rulli_14",
   "squadra": "tecnici",
-  "problema": "compenetra",
+  "problema": "ingombro",
   "pos": [
-   2.92,
-   -2.49,
-   53.77
+   -41.5,
+   -4.6,
+   23.5
   ],
   "stato": "voluto",
-  "motivo": "il collare d'ottone stringe il tubo: il tubo ci passa in mezzo apposta"
+  "motivo": "la rulliera del covo: è un mobile alto un metro e mezzo contro il muro, si vede e ci si gira intorno; ha la collisione"
  },
  {
-  "zona": "tecnici",
-  "nodo": "Tecnici/Ambienti/Raccordo/Vene/Collari_20",
+  "zona": "risalita",
+  "nodo": "Risalita/Deposito/Zona/Stanza/Covo/Rulli_11",
   "squadra": "tecnici",
-  "problema": "compenetra",
+  "problema": "ingombro",
   "pos": [
-   4.17,
-   -2.54,
-   53.74
+   -41.5,
+   -4.6,
+   23.5
   ],
   "stato": "voluto",
-  "motivo": "il collare d'ottone stringe il tubo: il tubo ci passa in mezzo apposta"
+  "motivo": "la rulliera del covo: è un mobile alto un metro e mezzo contro il muro, si vede e ci si gira intorno; ha la collisione"
  },
  {
-  "zona": "tecnici",
-  "nodo": "Tecnici/Ambienti/Raccordo/Vene/Collari_21",
+  "zona": "risalita",
+  "nodo": "Risalita/Deposito/Zona/Stanza/Covo/Sponda-1",
   "squadra": "tecnici",
-  "problema": "compenetra",
+  "problema": "ingombro",
   "pos": [
-   4.62,
-   -2.38,
-   53.75
+   -41.5,
+   -4.6,
+   23.0
   ],
   "stato": "voluto",
-  "motivo": "il collare d'ottone stringe il tubo: il tubo ci passa in mezzo apposta"
+  "motivo": "la rulliera del covo: è un mobile alto un metro e mezzo contro il muro, si vede e ci si gira intorno; ha la collisione"
  },
  {
-  "zona": "tecnici",
-  "nodo": "Tecnici/Ambienti/Raccordo/Vene/Collari_22",
+  "zona": "risalita",
+  "nodo": "Risalita/Deposito/Zona/Stanza/Covo/Rulli_21",
   "squadra": "tecnici",
-  "problema": "compenetra",
+  "problema": "ingombro",
   "pos": [
-   7.32,
-   -2.55,
-   53.74
+   -40.75,
+   -4.6,
+   23.0
   ],
   "stato": "voluto",
-  "motivo": "il collare d'ottone stringe il tubo: il tubo ci passa in mezzo apposta"
+  "motivo": "la rulliera del covo: è un mobile alto un metro e mezzo contro il muro, si vede e ci si gira intorno; ha la collisione"
  },
  {
-  "zona": "tecnici",
-  "nodo": "Tecnici/Ambienti/Raccordo/Vene/Collari_23",
+  "zona": "risalita",
+  "nodo": "Risalita/Deposito/Zona/Stanza/Covo/Rulli_22",
   "squadra": "tecnici",
-  "problema": "compenetra",
+  "problema": "ingombro",
   "pos": [
-   7.77,
-   -2.55,
-   53.74
+   -40.75,
+   -4.6,
+   23.0
   ],
   "stato": "voluto",
-  "motivo": "il collare d'ottone stringe il tubo: il tubo ci passa in mezzo apposta"
+  "motivo": "la rulliera del covo: è un mobile alto un metro e mezzo contro il muro, si vede e ci si gira intorno; ha la collisione"
  },
  {
-  "zona": "tecnici",
-  "nodo": "Tecnici/Ambienti/Raccordo/Vene/Collari_24",
+  "zona": "risalita",
+  "nodo": "Risalita/Deposito/Zona/Stanza/Covo/Rulli_20",
   "squadra": "tecnici",
-  "problema": "compenetra",
+  "problema": "ingombro",
   "pos": [
-   6.57,
-   -2.37,
-   50.97
+   -40.75,
+   -4.6,
+   23.0
   ],
   "stato": "voluto",
-  "motivo": "il collare d'ottone stringe il tubo: il tubo ci passa in mezzo apposta"
+  "motivo": "la rulliera del covo: è un mobile alto un metro e mezzo contro il muro, si vede e ci si gira intorno; ha la collisione"
  },
  {
-  "zona": "tecnici",
-  "nodo": "Tecnici/Ambienti/Raccordo/Vene/Collari_25",
+  "zona": "risalita",
+  "nodo": "Risalita/Deposito/Zona/Stanza/Covo/Coperta/coperta_001",
   "squadra": "tecnici",
-  "problema": "compenetra",
+  "problema": "ingombro",
   "pos": [
-   6.57,
-   -2.08,
-   50.62
+   -42.0,
+   -4.6,
+   29.0
   ],
   "stato": "voluto",
-  "motivo": "il collare d'ottone stringe il tubo: il tubo ci passa in mezzo apposta"
+  "motivo": "il nido di coperte dell'agnellino nell'angolo: stoffa morbida alta 36 cm, fuori dalla strada"
  },
  {
-  "zona": "tecnici",
-  "nodo": "Tecnici/Ambienti/Raccordo/Vene/Collari_26",
+  "zona": "risalita",
+  "nodo": "Risalita/Deposito/Zona/Stanza/Covo/Coperta2/coperta_001",
   "squadra": "tecnici",
-  "problema": "compenetra",
+  "problema": "ingombro",
   "pos": [
-   6.6,
-   -1.54,
-   49.73
+   -42.5,
+   -4.6,
+   29.5
   ],
   "stato": "voluto",
-  "motivo": "il collare d'ottone stringe il tubo: il tubo ci passa in mezzo apposta"
- },
- {
-  "zona": "tecnici",
-  "nodo": "Tecnici/Ambienti/Raccordo/Vene/Collari_27",
-  "squadra": "tecnici",
-  "problema": "compenetra",
-  "pos": [
-   6.73,
-   -1.24,
-   49.39
-  ],
-  "stato": "voluto",
-  "motivo": "il collare d'ottone stringe il tubo: il tubo ci passa in mezzo apposta"
- },
- {
-  "zona": "tecnici",
-  "nodo": "Tecnici/Ambienti/Raccordo/Vene/Collari_28",
-  "squadra": "tecnici",
-  "problema": "compenetra",
-  "pos": [
-   6.61,
-   -0.4,
-   48.12
-  ],
-  "stato": "voluto",
-  "motivo": "il collare d'ottone stringe il tubo: il tubo ci passa in mezzo apposta"
- },
- {
-  "zona": "tecnici",
-  "nodo": "Tecnici/Ambienti/Raccordo/Vene/Collari_29",
-  "squadra": "tecnici",
-  "problema": "compenetra",
-  "pos": [
-   6.7,
-   -0.13,
-   47.77
-  ],
-  "stato": "voluto",
-  "motivo": "il collare d'ottone stringe il tubo: il tubo ci passa in mezzo apposta"
+  "motivo": "il nido di coperte dell'agnellino nell'angolo: stoffa morbida alta 36 cm, fuori dalla strada"
  }
 ]

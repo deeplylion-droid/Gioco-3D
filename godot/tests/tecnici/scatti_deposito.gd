@@ -14,6 +14,12 @@ const DEP := {
 	"sala": [Vector3(-30.6, F, 29.3), Vector3(-36.0, F + 1.6, 25.4)],
 	"muro": [Vector3(-35.9, F, 29.0), Vector3(-36.6, F + 1.3, 25.8)],
 	"covo": [Vector3(-37.6, F, 26.4), Vector3(-42.4, F + 1.0, 23.6)],
+	"tessere": [Vector3(-41.7, F, 26.4), Vector3(-43.2, F + 1.58, 26.0)],
+	"prove": [Vector3(-40.0, F, 27.9), Vector3(-41.3, F, 27.2)],
+	"conta": [Vector3(-33.3, F, 21.3), Vector3(-32.9, F + 0.7, 25.35)],
+	"cerca": [Vector3(-34.7, F, 21.4), Vector3(-32.0, F + 1.0, 23.0)],
+	"cerca_vista": [Vector3(-33.3, F, 21.3), Vector3(-32.9, F + 0.7, 25.35)],
+	"foglio": [Vector3(-38.2, F, 22.7), Vector3(-36.9, F + 1.42, 22.75)],
 	"nord": [Vector3(-36.1, F, 21.4), Vector3(-30.0, F + 1.2, 22.4)],
 	"canyon_n": [Vector3(-30.0, F, 21.5), Vector3(-27.0, F + 1.4, 22.4)],
 	"lift_giu": [Vector3(-23.6, F, 23.2), Vector3(-20.0, F + 1.2, 21.4)],
@@ -46,7 +52,20 @@ func _run() -> void:
 		var o: Vector3 = q[0] + Vector3.UP * p.stand_eye_height
 		var g: Vector3 = (q[1] as Vector3) - o
 		p.set_look(atan2(-g.x, -g.z), atan2(g.y, Vector2(g.x, g.z).length()))
-		await _frames(int(opz["attesa"]))
+		if v in ["conta", "cerca", "cerca_vista"]:
+			var c := d.stanza.conta
+			c.avvia()
+			c.finte = -9     # (qui non prende)
+			for i in 60:
+				await get_tree().physics_frame
+			if v != "conta":
+				c._vai(ContaLei.Stato.APRE)
+			for i in 900:
+				if (v == "conta" and c.stato == ContaLei.Stato.CONTA and c._note >= 2 and c._colpo > 0.6) or (v != "conta" and c.stato in [ContaLei.Stato.CERCA, ContaLei.Stato.FINTA] and c._t > 0.7):
+					break
+				await get_tree().physics_frame
+		else:
+			await _frames(int(opz["attesa"]))
 		await RenderingServer.frame_post_draw
 		get_viewport().get_texture().get_image().save_jpg(cartella + "/" + v + ".jpg", 0.93)
 		print("scatti ", v)
