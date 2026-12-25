@@ -74,6 +74,8 @@ func _continua(id: String, notti: int) -> void:
 		return
 	(v[0] as Button).pressed.emit()
 	await _aspetta("Continua da %s, %d notti" % [id, notti])
+	if GameState.player and GameState.player.water_pack:
+		print("  tanica: %.1f litri su %.0f " % [GameState.player.water_pack.tank_amount, GameState.player.water_pack.tank_capacity])
 	var viste := int(Interfaccia.memoria.get("notti", 0))
 	_esito(viste == notti, "%s: le notti di assenza contate al risveglio sono %d (attese %d)" % [id, viste, notti])
 
