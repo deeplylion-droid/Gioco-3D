@@ -232,6 +232,10 @@ func _ruba(p: Player) -> void:
 	for q: Vector3 in FUGA.slice(1):
 		strada.append(q)
 	_corpo.corri(strada)
+	# (la sinistra sale con le dita chiuse su niente: squadra mani)
+	var mani := Corpo.di(GameState.player) if is_instance_valid(GameState.player) else null
+	if mani:
+		mani.tradisce.mano_vuota()
 	rubata.emit()
 
 
