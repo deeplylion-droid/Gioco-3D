@@ -64,7 +64,9 @@ nel PATH. Regole decise dal coordinatore il 22 dicembre:
 - rilancia solo se su stderr ci sono tutte e due le righe della firma:
   - `Engine version: Godot Engine v4.7.2.stable.official (ed1daf0bf...`
   - `[2] 3e9207b (main+3a9207b) - godot() [0x3e9207b]` (la ricerca) oppure
-    `[2] 3e91384 (main+3a91384) - godot() [0x3e91384]` (il rilascio).
+    `[2] 3e91384 (main+3a91384) - godot() [0x3e91384]` (il rilascio) oppure un indirizzo fra `3e18780` e `3e18a3f`
+    (`RendererDummy::Utilities::free`, dal 25 dicembre: liberando un nodo cerca il suo RID in ogni magazzino con
+    `RID_Owner::owns`, che è la stessa ricerca senza lucchetto; vista in CI a `3e1888d`, CI 51807953577, gruppo 11).
     Al posto di `godot()` Godot scrive il percorso con cui è stato lanciato: dall'involucro
     `/home/runner/godot-bin/godot()`. La firma non guarda il percorso. Nel primo push lo guardava, e in CI non
     avrebbe mai riconosciuto il crash; l'ha trovato la prova con la sonda vera passata dall'involucro.
@@ -86,7 +88,11 @@ Regole aggiunte all'involucro (coordinatore), sempre solo con `--headless` e sol
 - se la prova aveva già un risultato verde, vale quello, con un `::warning::`. Lo dice `tests/run.gd`: quando comincia a chiudersi, con la riga
   RISULTATO verde e nessun controllo caduto, scrive su stderr `PROVA FINITA: verde`;
 - se la libreria C si accorge del mucchio rotto a metà prova, un rilancio solo, con un `::warning::`;
-- un `signal 11` a un altro indirizzo, a prova non finita, resta rosso: può essere una chiamata su un oggetto liberato
+- se prima del `signal 11` Godot ha scritto che la tabella dei RID è rotta (`Initializing already initialized RID` o `Attempting to
+  initialize the wrong RID`, da `rid_owner.h`), un rilancio solo, dovunque sia crollato: quegli errori li dà solo questa corsa. Visto nella
+  CI 51857592445, gruppo 5 (`test_quinte_ripartenza`): gli errori mentre il principale costruiva il deposito dei premi, e il crollo dopo, a
+  `3e17b8a`, in un thread del caricamento;
+- un `signal 11` a un altro indirizzo, a prova non finita e senza quegli errori, resta rosso: può essere una chiamata su un oggetto liberato
   (`chiamate_su_oggetti_liberati.md`), che nel gioco vero crolla davvero.
 
 ## Quando si cambia Godot
