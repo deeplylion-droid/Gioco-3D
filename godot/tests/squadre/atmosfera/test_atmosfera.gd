@@ -25,6 +25,7 @@ func _run() -> void:
 	await _viso()
 	await _fascio()
 	await _corda()
+	await _velo_e_teli()
 	print("RISULTATO: %d controlli ok, %d falliti" % [_ok, _no])
 	get_tree().quit(1 if _no > 0 else 0)
 
@@ -137,6 +138,49 @@ func _corda() -> void:
 	check(absf(m.global_position.z) < 0.02 and m.global_basis.get_euler().length() > 0.05, "gira attorno ai suoi attacchi, senza scorrere")
 	Nave.riparti()
 	m.free()
+
+
+## Il velo sui muri si stende solo dove è bagnato, mai col preset basso; i teli del palco hanno la cerniera in alto.
+func _velo_e_teli() -> void:
+	print("Il velo sui muri e i teli del palco")
+	var z := ZoneCapitolo.new()
+	var m := MeshInstance3D.new()
+	m.mesh = BoxMesh.new()
+	mondo.add_child(m)
+	z._piangi(m)
+	Grafica.imposta("particelle", 2)
+	Nave.bagnato = 0.5
+	z._velo_dove_serve()
+	check(m.material_overlay != null, "zona bagnata: il muro piange")
+	Grafica.imposta("particelle", 0)
+	z._velo_dove_serve()
+	check(m.material_overlay == null, "preset basso: niente velo")
+	Grafica.imposta("particelle", 2)
+	Nave.bagnato = 0.0
+	z._velo_dove_serve()
+	check(m.material_overlay == null, "zona asciutta: niente velo")
+	m.free()
+	var arredo := Node3D.new()
+	mondo.add_child(arredo)
+	var q := MeshInstance3D.new()
+	q.name = "Quinta"
+	q.position = Vector3(8, 4, -14)
+	arredo.add_child(q)
+	z._vesti_show(arredo)
+	z.free()
+	Nave.imposta_forza(0.9, 0.0)
+	Nave.ferma_a(1.0)
+	await _passi(2)
+	var su := q.global_transform * Vector3(0, 3.425, 0)
+	var giu := q.global_transform * Vector3(0, -3.425, 0)
+	check(su.distance_to(Vector3(8, 7.425, -14)) < 0.01, "la quinta sta attaccata alla sua asta")
+	check(absf(giu.z + 14.0) < 0.01 and absf(giu.x - 8.0) > 0.03 and absf(giu.x - 8.0) < 0.13, "e in basso va di lato, tre-tredici centimetri (%.3f)" % absf(giu.x - 8.0))
+	var orlo := INF
+	for lato: float in [-1.15, 1.15]:
+		orlo = minf(orlo, (q.global_transform * Vector3(lato, -3.425, 0)).y)
+	check(orlo > 0.575 - 0.02, "l'orlo non entra nel palco (%.3f sotto)" % (0.575 - orlo))
+	Nave.riparti()
+	arredo.free()
 
 
 func _passi(n: int) -> void:

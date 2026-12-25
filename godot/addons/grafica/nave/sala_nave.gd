@@ -366,13 +366,13 @@ func _colonne() -> void:
 		var b: Array = BUCHI[i]
 		var alta: float = b[0].y - b[2]
 		for k in STRISCE:
-			var n := i * STRISCE + k
+			var n := k * BUCHI.size() + i   # (a giri di buco: meno strisce vuol dire meno per ogni buco, non un buco in meno)
 			_pioggia.multimesh.set_instance_transform(n, Transform3D(Basis.from_scale(Vector3(b[1], alta, PROFONDO)), b[0]))
 			_pioggia.multimesh.set_instance_custom_data(n, Color(caso.randf(), caso.randf(), caso.randf(), caso.randf()))
 		for k in SCHIZZI:
-			_spruzzi.multimesh.set_instance_transform(i * SCHIZZI + k, Transform3D(Basis.from_scale(Vector3(b[1], alta, PROFONDO)),
+			_spruzzi.multimesh.set_instance_transform(k * BUCHI.size() + i, Transform3D(Basis.from_scale(Vector3(b[1], alta, PROFONDO)),
 					Vector3(b[0].x, b[2], b[0].z)))
-			_spruzzi.multimesh.set_instance_custom_data(i * SCHIZZI + k, Color(caso.randf(), caso.randf(), caso.randf(), caso.randf()))
+			_spruzzi.multimesh.set_instance_custom_data(k * BUCHI.size() + i, Color(caso.randf(), caso.randf(), caso.randf(), caso.randf()))
 		_velo.multimesh.set_instance_transform(i, Transform3D(Basis.from_scale(Vector3(b[1], alta, PROFONDO)), b[0]))
 		_cerchi.multimesh.set_instance_transform(i, Transform3D(Basis.from_scale(Vector3(b[1] + 0.8, alta, 2.4)),
 				Vector3(b[0].x, b[2] + 0.02, b[0].z)))
@@ -431,6 +431,9 @@ func _process(delta: float) -> void:
 	_pioggia.visible = piove
 	_cerchi.visible = piove
 	_spruzzi.visible = piove
+	var basso := int(Grafica.valore("particelle")) == 0
+	_pioggia.multimesh.visible_instance_count = BUCHI.size() * (STRISCE * 3 / 5) if basso else -1
+	_spruzzi.multimesh.visible_instance_count = BUCHI.size() * (SCHIZZI / 2) if basso else -1
 	var chiara: float = clampf(Nave.lampo_adesso * 1.5, 0.0, 1.0)
 	_velo.visible = piove and (chiara > 0.0 or Nave.in_onda() or Nave.richiamo_quanto > 0.0)   # (se no è nero: niente da disegnare)
 	for f in _nebbie:
