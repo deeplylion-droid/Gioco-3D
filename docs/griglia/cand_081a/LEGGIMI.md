@@ -14,3 +14,5 @@ Esito: nessun difetto del gioco che blocca. La CI 51792920105 ha il gruppo 5 ros
 Gli scatti dell'àncora e del filamento sono schiariti per leggerli, quelli in corsa sono fatti col giocatore mosso a mano.
 
 Falso rosso: `test_ripartenza_identica` mette in ordine alfabetico i pezzi senza nome. Il gommone che galleggia sposta due pezzi di 5 cm, l'ordine cambia e il test confronta fra loro due pezzi diversi.
+
+Non visto a occhio: la ripartenza. Due tentativi di scatto nel tunnel (15 e 19 minuti, llvmpipe) non sono arrivati al primo fotogramma aperto.
