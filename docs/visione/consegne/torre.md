@@ -64,6 +64,15 @@ Prova: `tests/squadre/torre/test_mastello.gd` (da -9 con 20 litri si arriva a -1
 - Collari a 16 lati con lo smusso verso la trave (`giunti_tralicci.gd`): la torre passa da 675 a 685 mila triangoli.
 - Dalla porta, all'altezza degli occhi, si vedono tre portali verdi in fila: non cambiato (viste `porta_occhi`, `porta_sx`, `porta_dx`).
 
+## Ritocchi 0.8.1 (25 dicembre)
+- **Il disco nero sul muro est** era l'ombra di una lampadina: la luce di ogni grappolo appeso sta a 35 cm dalle sue tre lampadine, e una di loro sul muro
+  diventava un disco di quasi 4 m. Le lampadine accese non fanno più ombra (`SalaTorre._catena`). Travi, tubi e vasche la fanno come prima.
+- **Il rosa sotto il salto:** si accende l'acqua, non una lampada. `water_murky.gdshader` ha `lei_punto` (dove, quanto): una macchia morbida coi filamenti, storta
+  dalle onde. La guida `ScarichiTorre._mostra` (`LUCE_VASCA`, `ACQUA_ACCESA`); senza lei è zero. Nessuno shader in più.
+- **Il riepilogo con tre foto** (`RiepilogoCapitolo`, racconto.md «interfaccia»): ieri (la foto nera sviluppata), stanotte (`FotoSpeciali` «scivoli», il flash),
+  una nera. Angolini di carta; senza flash il posto resta vuoto. Prima la foto della torre non arrivava mai: nessuno riempiva `ritratto_di_lei`.
+- Scatti: `consegna_081_prima_dopo.jpg` (alto e basso), `consegna_081_riepilogo.jpg`. Prova: `tests/squadre/torre/test_riepilogo_foto.gd`.
+
 ## Non fatto
 Dell'intervento 9 mancano i tre scivoli lunghi al posto dei nove pezzi corti (la torre provata non si rigenera).
 
