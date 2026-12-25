@@ -63,6 +63,8 @@ static var _riga_fatta := false
 ## Quello che il titolo ricorda, e la visita di questo avvio (MenuRegia).
 static var _memoria: MenuMemoria
 static var visita := &"normale"
+## Per le prove, dove l'ora e il salvataggio non devono contare: normale, ritorno, alba, notte (vuota: quella vera).
+static var visita_forzata := &""
 ## Il file di --registro-prova (vuoto: nessuno).
 static var _registro_prova := ""
 
@@ -343,6 +345,10 @@ func _avvia_nuova_partita() -> void:
 	for v in _voci:
 		v.disabled = true
 	GameState.reset_progress()
+	if _memoria and _memoria.capitolo_finito:
+		# si ricomincia da capo: anche il titolo
+		_memoria.capitolo_finito = false
+		_memoria.scrivi()
 	_audio(&"ferma_musica", [0.9])
 	if _scena and passaggio:
 		# il vetro si rompe e si affonda: il nero in fondo è già quello dello spot
@@ -367,6 +373,11 @@ func continua() -> void:
 	for v in _voci:
 		v.disabled = true
 	_audio(&"ferma_musica", [0.9])
+	if _scena and _scena.visite:
+		# lei si gira, e quando ti ha visto viene il nero
+		var giro := _scena.visite.girati()
+		if giro > 0.0:
+			await get_tree().create_timer(giro + 0.25).timeout
 	await Dissolvenza.di(get_tree()).scurisci(0.6)
 	if not GameState.continue_from_disk():
 		# (il salvataggio si è guastato nel frattempo: si resta nel titolo)
@@ -478,14 +489,26 @@ func _metti_in_scena() -> void:
 		var giorni := _memoria.apri(Time.get_unix_time_from_system())
 		var caso := RandomNumberGenerator.new()
 		caso.randomize()
-		visita = MenuRegia.scegli_visita({"aperture": _memoria.aperture, "chiuso_male": AvvioSicuro.da_chiedere(), "giorni_via": giorni,
-				"ora": Time.get_datetime_dict_from_system()["hour"], "ultima": _memoria.ultima_visita}, caso)
+		visita = MenuRegia.scegli_visita({"aperture": _memoria.aperture, "chiuso_male": AvvioSicuro.da_chiedere(),
+				"giorni_via": giorni, "ultima": _memoria.ultima_visita}, caso)
 		_memoria.uscito_da_esci = false
 		_memoria.segna_visita(visita)
 		_memoria.scrivi()
+	# quello che è successo da poco vince, e si guarda ogni volta che si torna al titolo
+	var ora_visita := MenuRegia.visita_di_stato({"chiuso_male": AvvioSicuro.da_chiedere(), "capitolo_finito": _memoria.capitolo_finito,
+			"a_meta": GameState.has_save()})
+	var di_notte := MenuRegia.notte(Time.get_datetime_dict_from_system()["hour"])
+	if ora_visita == &"":
+		ora_visita = visita
+	for a: String in OS.get_cmdline_user_args():
+		if a.begins_with("--visita="):
+			visita_forzata = StringName(a.get_slice("=", 1))
+	if visita_forzata != &"":
+		ora_visita = visita_forzata
+		di_notte = visita_forzata == &"notte"
 	_scena.ombra = 1.0 if _memoria.faccina else 0.0
-	_scena.qualcuno_arriva = not GameState.has_save() and not _memoria.capitolo_finito and visita != &"avvio_sicuro"
-	_scena.regia.marea = visita != &"avvio_sicuro"
+	_scena.qualcuno_arriva = not GameState.has_save() and not _memoria.capitolo_finito and ora_visita != &"avvio_sicuro"
+	_scena.regia.marea = ora_visita != &"avvio_sicuro"
 	_scena.regia.evento.connect(func(nome: StringName):
 		if nome == &"disegna" and not _memoria.faccina:
 			_memoria.faccina = true
@@ -493,6 +516,7 @@ func _metti_in_scena() -> void:
 		elif nome == &"al_vetro":
 			_memoria.volte_al_vetro += 1
 			_memoria.scrivi())
+	_scena.visita(ora_visita, di_notte and ora_visita != &"alba", [get_node(^"LuceEmergenzaSinistra"), get_node(^"LuceEmergenzaDestra")])
 	for v in _voci:
 		v.focus_entered.connect(func(): _scena.voce_scelta(v.get_global_rect().get_center()))
 
