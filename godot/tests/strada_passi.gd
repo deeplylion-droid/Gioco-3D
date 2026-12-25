@@ -193,6 +193,7 @@ func deposito(sala: Node) -> void:
 		await passi(4)
 		Input.action_press(&"interact")
 		check.call(await finche(func() -> bool: return d.argano.gira(), 2.0), "col tasto giù le mani prendono la ruota")
+		await passi(4)     # (la cabina parte al fotogramma dopo: a chiederlo subito sembra ferma)
 		await finche(func() -> bool: return conta.fase != ContaLei.Fase.CONTA or d.montacarichi.stato != Montacarichi.Stato.SCENDE, 12.0)
 		Input.action_release(&"interact")
 		if giro == 0:

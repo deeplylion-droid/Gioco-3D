@@ -128,7 +128,8 @@ Scatti: `docs/visione/scatti/tecnici/tappa3.jpg` (gli stivaletti al preset basso
 ## Dopo la tappa 3: la serranda, l'argano, la parete
 - **Nessuno resta chiuso davanti alla serranda** (`tests/squadre/tecnici/test_serranda_mai_chiusa.gd`): salvataggi 0.6.1 e 0.7.0, partenze con F9,
   deposito che non arriva (dopo 25 s il lettore prende la tessera e basta). Oltre la porta dell'infermeria, se la tessera manca, si rimette.
-- **L'argano e la presa di lei** nel deposito sono quelli di jilly-mente (si tiene premuto; portata 4,4 m). La mia versione è ritirata.
+- **L'argano e la presa di lei** nel deposito sono quelli di jilly-mente (si tiene premuto; portata 4,4 m). La mia versione è
+  ritirata, resta una riga: uscita, prende a tempo e non a orecchio. Senza, allo scoperto non prendeva mai (`test_serranda_mai_chiusa`, «La presa vera»).
 - **La parete** è quella di bambini-squalo (regole nuove e caselle a misura). La strada in cui lui se ne va da solo, dalla parete al covo, è provata a piedi
   in `test_deposito`.
 - **Raccordo**: la lampada rossa accanto alla porta delle rapide è 45 cm più alta, la porta le passava dentro.

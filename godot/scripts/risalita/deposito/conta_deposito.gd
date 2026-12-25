@@ -45,6 +45,9 @@ func _ready() -> void:
 	acqua.zona_raggio = 9.0
 	acqua.chiave_zona = &"deposito"
 	acqua.pausa_dopo = 0.6
+	# (tecnici: quando viene a prenderti ti ha già visto con la luce dell'occhio. A orecchio, sulla passerella asciutta, i passi
+	# non bastano mai: usciva e se ne andava, sempre)
+	acqua.usa_senso = false
 	var u := Marker3D.new()
 	u.name = "Boccaporto"
 	acqua.add_child(u)
