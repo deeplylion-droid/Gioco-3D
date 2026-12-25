@@ -1114,6 +1114,9 @@ var _tunnel_rimandato := 0
 
 ## Il thread ha finito: il tunnel entra nel livello (fermo, senza lei in giro) e si costruisce a pezzi.
 func _aggiorna_sottomarino() -> void:
+	# (uscendo dal gioco i caricamenti si fermano: qui i materiali campione si leggevano lo stesso, sul thread principale)
+	if Game.uscendo:
+		return
 	var stato := Game.stato_thread(sala_sottomarino_scena)
 	if stato == ResourceLoader.THREAD_LOAD_IN_PROGRESS:
 		return

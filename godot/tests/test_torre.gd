@@ -29,10 +29,13 @@ var _errori := RaccoltaErrori.new()
 
 
 ## Gli errori degli script e del motore (un Logger li raccoglie tutti, dall'inizio del test): anche quelli del
-## renderer, come «Initializing already initialized RID» e «m is null» di MeshStorage, visti dal collaudo in un giro su
-## tre con stendardi.glb ancora in caricamento per la torre tolta a metà. Non gli avvisi.
+## renderer. Non gli avvisi, e non il renderer finto di --headless: «Initializing already initialized RID» e «m is null» di
+## MeshStorage (un giro su tre, con stendardi.glb ancora in caricamento per la torre tolta a metà) nascono lì. Nel codice di Godot
+## 4.7.2 i suoi elenchi di mesh non sono protetti fra i thread (servers/rendering/dummy/storage, RID_Owner senza «true»): due mesh
+## create insieme si rubano il posto. Quelli del renderer vero sono protetti.
 class RaccoltaErrori extends Logger:
 	var errori: Array = []
+	var finti := 0
 	var _mutex := Mutex.new()
 
 	func _log_error(_function: String, file: String, line: int, _code: String, rationale: String,
@@ -40,7 +43,11 @@ class RaccoltaErrori extends Logger:
 		if error_type == Logger.ERROR_TYPE_WARNING:
 			return
 		_mutex.lock()
-		errori.append("%s:%d %s" % [file, line, rationale])
+		if file.contains("rendering/dummy"):
+			finti += 1
+		# (chi poi usa quella mesh rimasta vuota: instance_set_base)
+		elif not (finti > 0 and file.ends_with("renderer_scene_cull.cpp")):
+			errori.append("%s:%d %s" % [file, line, rationale])
 		_mutex.unlock()
 
 	func _log_message(_message: String, _error: bool) -> void:

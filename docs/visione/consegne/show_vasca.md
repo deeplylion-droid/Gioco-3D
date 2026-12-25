@@ -57,8 +57,14 @@ corridoio d'uscita). Spento: porta degli artisti chiusa, C3 aperta, com'era.
 - Un filo di luce calda sull'orlo dei dodici gradini del corridoio, senza luci in più.
 - I cartoni da dietro: montante, traversa, nastro, metà dei tipi con un angolo piegato, altezze più varie, inclinazioni più forti solo nei più piccoli (gli altri toccherebbero il sedile). Uno è caduto in fondo alla quinta fila.
 - Parete est: il filo di lampadine fra le lesene, due salvagenti, un telo arrotolato. La parete ovest ha già la nicchia.
-- Prove: `test_show_vasca` 70 su 70, `test_show_montato` 24 su 24, posizionamento di `livello_show` senza casi nuovi. Il controllo di `sala_principale` dopo queste modifiche non è ancora finito.
+- Prove: `test_show_vasca` 70 su 70, `test_show_montato` 24 su 24, posizionamento di `livello_show` senza casi nuovi.
 - Scatti: `dopo_collaudo.jpg`.
+
+### Ritocchi prima del congelo (25 dicembre, 07:20 UTC)
+- Riverenza: il faro su di lei è sceso da 7,0 a 4,8; l'iride rosa si legge. Il suo cerchio sull'acqua scende con lui (è la stessa luce). Scatto: `riverenza_tribuna.jpg`.
+- Riflesso: quando lei è sott'acqua, o col solo mento sull'isola, lo specchio vedeva da sotto le parti sommerse, enormi e capovolte. Ora non ci entrano. Scatto: `isola_specchio.jpg`.
+- Appoggi in alto: le distanze del collaudo erano fra vertici. Misurati sulle superfici, staffe e ganci entrano nel sostegno di 2-5 cm; quelle del sipario passavano sotto la trave: ora un'orecchia verticale ci entra di 4. Prova: `tests/show/appoggi_alti.gd`.
+- `test_show_vasca` 70 su 70, `test_show_montato` 24 su 24, posizionamento della vasca senza casi nuovi. Il controllo di `sala_principale` non è arrivato in fondo (fermato dopo 20 minuti).
 
 ### Scatti
 `docs/visione/scatti/show-vasca/`: `foglio_alto.jpg` (nove momenti; bordo, palco, riverenza e galleria sono di prima dei valori nuovi di luce), `foglio_basso.jpg` (tre al preset basso), `cartolina1.jpg`, `presa.jpg`; i vecchi in `vecchi/`.
