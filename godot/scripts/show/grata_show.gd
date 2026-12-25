@@ -40,12 +40,12 @@ func _ready() -> void:
 	Graybox.box_shape(corpo, Vector3(0.12, ALTA, LARGA), Vector3(0, ALTA * 0.5, 0))
 	for i in SBARRE:
 		var z := -LARGA * 0.5 + 0.08 + i * (LARGA - 0.16) / (SBARRE - 1)
-		_sbarre.append(PezziShow.cylinder(corpo, 0.028, ALTA, Vector3(0, ALTA * 0.5, z), _mat, "Sbarra%d" % i))
+		_sbarre.append(PezziVasca.cylinder(corpo, 0.028, ALTA, Vector3(0, ALTA * 0.5, z), _mat, "Sbarra%d" % i))
 	for y in [0.06, 1.45, 2.85, ALTA - 0.06]:
-		PezziShow.box(corpo, Vector3(0.09, 0.09, LARGA), Vector3(0, y, 0), _mat, "Traversa")
+		PezziVasca.box(corpo, Vector3(0.09, 0.09, LARGA), Vector3(0, y, 0), _mat, "Traversa")
 	# le guide nel muro, fisse
 	for s: float in [-1.0, 1.0]:
-		PezziShow.box(self, Vector3(0.2, ALTA + 1.3, 0.10), Vector3(0, (ALTA + 1.3) * 0.5, s * (LARGA * 0.5 + 0.05)), _mat, "Guida")
+		PezziVasca.box(self, Vector3(0.2, ALTA + 1.3, 0.10), Vector3(0, (ALTA + 1.3) * 0.5, s * (LARGA * 0.5 + 0.05)), _mat, "Guida")
 	_fai_disco()
 
 
@@ -60,7 +60,7 @@ func _fai_disco() -> void:
 	pm.roughness = 0.5
 	# il palo sulla banchina, dietro il disco (che guarda l'isola: verso +X)
 	var piede := -posizione_disco.y - position.y
-	PezziShow.cylinder(_disco, 0.045, 0.45 - piede, Vector3(-0.066, (0.45 + piede) * 0.5, 0), pm, "Palo")
+	PezziVasca.cylinder(_disco, 0.045, 0.45 - piede, Vector3(-0.066, (0.45 + piede) * 0.5, 0), pm, "Palo")
 	var d := MeshInstance3D.new()
 	var dm := CylinderMesh.new()
 	dm.top_radius = 0.42

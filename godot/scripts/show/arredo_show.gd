@@ -138,10 +138,10 @@ func _fondale() -> void:
 	telo.name = "Fondale"
 	telo.position = Vector3(0, StrutturaShow.PALCO + 0.04 + 3.45, -21.1)
 	add_child(telo)
-	var t := PezziShow.cylinder(self, 0.04, 14.62, Vector3(0, StrutturaShow.PALCO + 0.04 + 6.9, -21.1), _ferro, "AstaFondale")
+	var t := PezziVasca.cylinder(self, 0.04, 14.62, Vector3(0, StrutturaShow.PALCO + 0.04 + 6.9, -21.1), _ferro, "AstaFondale")
 	t.rotation_degrees.z = 90
 	for x: float in [-7.3, 0.0, 7.3]:
-		PezziShow.cylinder(self, 0.012, StrutturaShow.ALTO - 7.24, Vector3(x, (StrutturaShow.ALTO + 7.24) * 0.5, -21.1), _ferro, "TiranteFondale")
+		PezziVasca.cylinder(self, 0.012, StrutturaShow.ALTO - 7.24, Vector3(x, (StrutturaShow.ALTO + 7.24) * 0.5, -21.1), _ferro, "TiranteFondale")
 
 
 func _quinte() -> void:
@@ -162,11 +162,11 @@ func _quinte() -> void:
 			q.name = "Quinta"
 			q.position = Vector3(lato * (7.85 + k * 1.0), StrutturaShow.PALCO + 0.02 + 3.425, -14.6 - k * 2.6)
 			add_child(q, true)
-			var t := PezziShow.cylinder(self, 0.035, 2.6, q.position + Vector3(0, 3.42, 0), _ferro, "AstaQuinta")
+			var t := PezziVasca.cylinder(self, 0.035, 2.6, q.position + Vector3(0, 3.42, 0), _ferro, "AstaQuinta")
 			t.rotation_degrees.z = 90
 			for k2: float in [-1.29, 1.29]:
 				var su := q.position + Vector3(k2, 3.42, 0)
-				PezziShow.tra(self, su, Vector3(su.x, StrutturaShow.ALTO, su.z), 0.012, _ferro, "TiranteQuinta")
+				PezziVasca.tra(self, su, Vector3(su.x, StrutturaShow.ALTO, su.z), 0.012, _ferro, "TiranteQuinta")
 	# la mantovana in alto
 	var m := _telo(18.0, 1.3, 0.13, 40.0, v)
 	m.name = "Mantovana"
@@ -235,13 +235,13 @@ func _castello() -> void:
 	var piano := c.y - 1.1
 	for x: float in [c.x - 1.05, c.x + 1.55]:
 		for z: float in [c.z - 0.34, 25.70]:
-			PezziShow.tra(self, Vector3(x, piano + 0.02, z), Vector3(x, StrutturaShow.ALTO, z), 0.03, _ferro, "TondoCastello")
-	PezziShow.box(self, Vector3(2.72, 0.06, 3.15), Vector3(c.x + 0.25, piano, 24.25), _ferro, "PianoCastello")
+			PezziVasca.tra(self, Vector3(x, piano + 0.02, z), Vector3(x, StrutturaShow.ALTO, z), 0.03, _ferro, "TondoCastello")
+	PezziVasca.box(self, Vector3(2.72, 0.06, 3.15), Vector3(c.x + 0.25, piano, 24.25), _ferro, "PianoCastello")
 	# (il corrimano sta sotto la lente: un tubo davanti al faro le taglia la testa a metà)
 	for z: float in [c.z - 0.34, 25.70]:
-		PezziShow.tra(self, Vector3(c.x - 1.05, piano + 0.45, z), Vector3(c.x + 1.55, piano + 0.45, z), 0.022, _ferro, "Corrimano")
+		PezziVasca.tra(self, Vector3(c.x - 1.05, piano + 0.45, z), Vector3(c.x + 1.55, piano + 0.45, z), 0.022, _ferro, "Corrimano")
 	# il piede del faro, sotto il corpo
-	PezziShow.tra(self, Vector3(c.x, piano + 0.02, c.z), Vector3(c.x, c.y - 0.2505, c.z), 0.03, _ferro, "PiedeFaro")
+	PezziVasca.tra(self, Vector3(c.x, piano + 0.02, c.z), Vector3(c.x, c.y - 0.2505, c.z), 0.03, _ferro, "PiedeFaro")
 	# il bambino col cubo: solo un'ombra dietro la lente
 	var nero := StandardMaterial3D.new()
 	nero.albedo_color = Color(0.004, 0.004, 0.006)
@@ -250,7 +250,7 @@ func _castello() -> void:
 	s.name = "OmbraInCabina"
 	s.position = Vector3(c.x + 0.1, piano + 0.03, c.z + 1.25)
 	add_child(s)
-	PezziShow.cylinder(s, 0.16, 0.72, Vector3(0, 0.36, 0), nero, "Corpo")
+	PezziVasca.cylinder(s, 0.16, 0.72, Vector3(0, 0.36, 0), nero, "Corpo")
 	var t := MeshInstance3D.new()
 	var sm := SphereMesh.new()
 	sm.radius = 0.15
@@ -269,9 +269,9 @@ func _ringhiere() -> void:
 		var b: Vector3 = r[1]
 		var n := int(a.distance_to(b) / 1.3) + 1
 		for i in n + 1:
-			PezziShow.cylinder(self, 0.022, 1.05, a.lerp(b, float(i) / n) + Vector3.UP * 0.525, _ferro, "Montante")
+			PezziVasca.cylinder(self, 0.022, 1.05, a.lerp(b, float(i) / n) + Vector3.UP * 0.525, _ferro, "Montante")
 		for y: float in [0.5, 1.05]:
-			var t := PezziShow.cylinder(self, 0.022, a.distance_to(b), (a + b) * 0.5 + Vector3.UP * y, _ferro, "Corrimano")
+			var t := PezziVasca.cylinder(self, 0.022, a.distance_to(b), (a + b) * 0.5 + Vector3.UP * y, _ferro, "Corrimano")
 			t.rotation_degrees.z = 90
 
 
@@ -293,13 +293,13 @@ func _scalette() -> void:
 			var x := Vector3(s, 0, 0)
 			var giu := base + fuori * 0.10 + x + Vector3.UP * -1.7
 			var su := base + fuori * 0.10 + x + Vector3.UP * (cima + 0.62)
-			PezziShow.tra(self, giu, su, 0.02, inox, "Montante_scaletta")
-			PezziShow.tra(self, su, dentro + x + Vector3.UP * (cima + 0.62), 0.02, inox, "Curva_scaletta")
-			PezziShow.tra(self, dentro + x + Vector3.UP * (cima + 0.62), dentro + x + Vector3.UP * (cima - 0.005), 0.02, inox, "Piede_scaletta")
-			PezziShow.tra(self, giu, giu - fuori * 0.105, 0.016, inox, "Fissaggio_scaletta")
+			PezziVasca.tra(self, giu, su, 0.02, inox, "Montante_scaletta")
+			PezziVasca.tra(self, su, dentro + x + Vector3.UP * (cima + 0.62), 0.02, inox, "Curva_scaletta")
+			PezziVasca.tra(self, dentro + x + Vector3.UP * (cima + 0.62), dentro + x + Vector3.UP * (cima - 0.005), 0.02, inox, "Piede_scaletta")
+			PezziVasca.tra(self, giu, giu - fuori * 0.105, 0.016, inox, "Fissaggio_scaletta")
 		for k in 5:
 			var y := cima - 0.18 - 0.32 * k
-			PezziShow.tra(self, base + fuori * 0.10 + Vector3(-0.24, y, 0), base + fuori * 0.10 + Vector3(0.24, y, 0), 0.016, inox, "Piolo")
+			PezziVasca.tra(self, base + fuori * 0.10 + Vector3(-0.24, y, 0), base + fuori * 0.10 + Vector3(0.24, y, 0), 0.016, inox, "Piolo")
 
 
 func _vetri() -> void:
@@ -316,13 +316,13 @@ func _vetri() -> void:
 	for f in StrutturaShow.FINESTRE:
 		var alto := StrutturaShow.FIN_Y1 - StrutturaShow.FIN_Y0
 		var q := Vector3(StrutturaShow.GX0 - 0.12, (StrutturaShow.FIN_Y1 + StrutturaShow.FIN_Y0) * 0.5, f)
-		var g := PezziShow.box(c, Vector3(0.06, alto, StrutturaShow.FIN_L), q, v, "Vetro")
+		var g := PezziVasca.box(c, Vector3(0.06, alto, StrutturaShow.FIN_L), q, v, "Vetro")
 		g.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		g.layers = WaterBody.POOL_INTERIOR_LAYER
 		Graybox.box_shape(c, Vector3(0.10, alto, StrutturaShow.FIN_L), q)
 		for s: float in [-1.0, 1.0]:
-			var a := PezziShow.box(c, Vector3(0.10, 0.09, StrutturaShow.FIN_L), Vector3(StrutturaShow.GX0 - 0.03, q.y + s * (alto * 0.5 - 0.045), f), _ferro, "Cornice")
-			var b := PezziShow.box(c, Vector3(0.10, alto, 0.09), Vector3(StrutturaShow.GX0 - 0.03, q.y, f + s * (StrutturaShow.FIN_L * 0.5 - 0.045)), _ferro, "Cornice")
+			var a := PezziVasca.box(c, Vector3(0.10, 0.09, StrutturaShow.FIN_L), Vector3(StrutturaShow.GX0 - 0.03, q.y + s * (alto * 0.5 - 0.045), f), _ferro, "Cornice")
+			var b := PezziVasca.box(c, Vector3(0.10, alto, 0.09), Vector3(StrutturaShow.GX0 - 0.03, q.y, f + s * (StrutturaShow.FIN_L * 0.5 - 0.045)), _ferro, "Cornice")
 			a.layers = WaterBody.POOL_INTERIOR_LAYER
 			b.layers = WaterBody.POOL_INTERIOR_LAYER
 

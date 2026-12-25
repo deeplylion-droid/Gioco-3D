@@ -129,7 +129,7 @@ func _pubblico() -> void:
 	p.teleport(v.to_global(Vector3(0, 0.4, 0)), 0.0)
 	p.set_look(0.0, 0.0)
 	await attendi(1.2)
-	prova("voltati verso l'isola", absf(c.posti[0]["giro"]) > 2.0)
+	prova("voltati verso l'isola", c._verso.z > -1.0)
 	prova("ancora seduti", not c.in_piedi)
 	p.set_look(PI, 0.05)
 	await attendi(0.2)

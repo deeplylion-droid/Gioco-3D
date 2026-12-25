@@ -28,19 +28,19 @@ func _ready() -> void:
 	corpo.collision_mask = 0
 	add_child(corpo)
 	Graybox.box_shape(corpo, Vector3(0.36, 0.9, 0.36), Vector3(0, 0.45, 0))
-	PezziShow.cylinder(self, 0.17, 0.05, Vector3(0, 0.025, 0), scuro, "Base")
-	PezziShow.cylinder(self, 0.075, 0.85, Vector3(0, 0.45, 0), scuro, "Colonna")
-	PezziShow.cylinder(self, 0.14, 0.18, Vector3(0, 0.62, 0), ferro, "Tamburo")
+	PezziVasca.cylinder(self, 0.17, 0.05, Vector3(0, 0.025, 0), scuro, "Base")
+	PezziVasca.cylinder(self, 0.075, 0.85, Vector3(0, 0.45, 0), scuro, "Colonna")
+	PezziVasca.cylinder(self, 0.14, 0.18, Vector3(0, 0.62, 0), ferro, "Tamburo")
 	_ruota = Node3D.new()
 	_ruota.name = "Ruota"
 	_ruota.position = Vector3(0, 0.90, 0)
 	add_child(_ruota)
-	PezziShow.cylinder(_ruota, 0.06, 0.08, Vector3.ZERO, ferro, "Mozzo")
+	PezziVasca.cylinder(_ruota, 0.06, 0.08, Vector3.ZERO, ferro, "Mozzo")
 	for i in 4:
 		var a := TAU * i / 4.0
-		var b := PezziShow.cylinder(_ruota, 0.018, 0.30, Vector3(cos(a), 0, sin(a)) * 0.17, ferro, "Razza")
+		var b := PezziVasca.cylinder(_ruota, 0.018, 0.30, Vector3(cos(a), 0, sin(a)) * 0.17, ferro, "Razza")
 		b.basis = Basis(Vector3.UP, -a) * Basis(Vector3.BACK, PI * 0.5)
-		PezziShow.cylinder(_ruota, 0.024, 0.16, Vector3(cos(a), 0, sin(a)) * 0.31 + Vector3.UP * 0.05, scuro, "Pomolo")
+		PezziVasca.cylinder(_ruota, 0.024, 0.16, Vector3(cos(a), 0, sin(a)) * 0.31 + Vector3.UP * 0.05, scuro, "Pomolo")
 	_uso = Interactable.new()
 	_uso.name = "Uso"
 	_uso.prompt = "Gira l'argano"

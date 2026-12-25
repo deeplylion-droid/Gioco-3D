@@ -49,10 +49,10 @@ func _ready() -> void:
 	ferro.metallic = 0.7
 	ferro.roughness = 0.55
 	# la trave delle campane, appesa al boccascena con tre tiranti
-	PezziShow.box(self, Vector3(9.6, 0.10, 0.10), Vector3(0, CIMA + 0.35, Z), ferro, "Trave")
+	PezziVasca.box(self, Vector3(9.6, 0.10, 0.10), Vector3(0, CIMA + 0.35, Z), ferro, "Trave")
 	for x: float in [-4.6, 1.0, 4.6]:
-		PezziShow.tra(self, Vector3(x, CIMA + 0.398, Z), Vector3(x, 8.05, Z), 0.018, ferro, "Tirante")
-		PezziShow.box(self, Vector3(0.10, 0.10, 0.46), Vector3(x, 8.05, Z + 0.19), ferro, "Staffa")
+		PezziVasca.tra(self, Vector3(x, CIMA + 0.398, Z), Vector3(x, 8.05, Z), 0.018, ferro, "Tirante")
+		PezziVasca.box(self, Vector3(0.10, 0.10, 0.46), Vector3(x, 8.05, Z + 0.19), ferro, "Staffa")
 	for i in 5:
 		var perno := Node3D.new()
 		perno.name = "Campana_%s" % NOTE[i]
@@ -60,10 +60,10 @@ func _ready() -> void:
 		add_child(perno)
 		var r := 0.085 if i == DO else 0.055
 		var m := sporco if i == DO else ottone
-		PezziShow.cylinder(perno, 0.012, 0.32, Vector3(0, -0.15, 0), ferro, "Gancio")
-		PezziShow.cylinder(perno, r, LUNGHE[i], Vector3(0, -0.30 - LUNGHE[i] * 0.5, 0), m, "Tubo")
-		PezziShow.cylinder(perno, r * 1.25, 0.07, Vector3(0, -0.32, 0), m, "Testa")
-		PezziShow.cylinder(perno, r * 1.12, 0.04, Vector3(0, -0.28 - LUNGHE[i], 0), m, "Orlo")
+		PezziVasca.cylinder(perno, 0.012, 0.32, Vector3(0, -0.15, 0), ferro, "Gancio")
+		PezziVasca.cylinder(perno, r, LUNGHE[i], Vector3(0, -0.30 - LUNGHE[i] * 0.5, 0), m, "Tubo")
+		PezziVasca.cylinder(perno, r * 1.25, 0.07, Vector3(0, -0.32, 0), m, "Testa")
+		PezziVasca.cylinder(perno, r * 1.12, 0.04, Vector3(0, -0.28 - LUNGHE[i], 0), m, "Orlo")
 		var h := WaterHitbox.new()
 		h.name = "Bersaglio"
 		var cs := CollisionShape3D.new()
@@ -99,14 +99,14 @@ func _ready() -> void:
 	for i in 3:
 		_cavo(punti[i], punti[i + 1], ferro)
 	for q: Vector3 in [punti[1], punti[2]]:
-		var pu := PezziShow.cylinder(self, 0.09, 0.05, q, ferro, "Puleggia")
+		var pu := PezziVasca.cylinder(self, 0.09, 0.05, q, ferro, "Puleggia")
 		pu.rotation_degrees = Vector3(90, 0, 0)
-		PezziShow.box(self, Vector3(0.04, StrutturaShow.ALTO - q.y, 0.04), Vector3(q.x, (StrutturaShow.ALTO + q.y) * 0.5, q.z), ferro, "AstaPuleggia")
-	PezziShow.box(self, Vector3(0.16, 0.16, 0.16), punti[3] - Vector3(0, 0.04, 0), ferro, "FermoBotola")
+		PezziVasca.box(self, Vector3(0.04, StrutturaShow.ALTO - q.y, 0.04), Vector3(q.x, (StrutturaShow.ALTO + q.y) * 0.5, q.z), ferro, "AstaPuleggia")
+	PezziVasca.box(self, Vector3(0.16, 0.16, 0.16), punti[3] - Vector3(0, 0.04, 0), ferro, "FermoBotola")
 
 
 func _cavo(a: Vector3, b: Vector3, m: Material) -> void:
-	var c := PezziShow.cylinder(self, 0.011, a.distance_to(b), (a + b) * 0.5, m, "CavoDo")
+	var c := PezziVasca.cylinder(self, 0.011, a.distance_to(b), (a + b) * 0.5, m, "CavoDo")
 	var su := (b - a).normalized()
 	var lato := su.cross(Vector3.FORWARD if absf(su.z) < 0.9 else Vector3.RIGHT).normalized()
 	c.basis = Basis(lato, su, lato.cross(su))
@@ -130,7 +130,7 @@ func _colpo(litri: float, _p: Vector3, _d: Vector3, i: int) -> void:
 func suona(i: int) -> void:
 	if finita:
 		return
-	SuoniShow.suona("campana_" + NOTE[i], _tubi[i].global_position)
+	SuoniVasca.suona("campana_" + NOTE[i], _tubi[i].global_position)
 	_dondola[i] = 0.25
 	suonata.emit(i)
 	if i == DO:

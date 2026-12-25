@@ -9,7 +9,7 @@ signal tappa_cambiata(t: StringName)
 signal finito
 
 const POSTO_NEL_MONDO := Vector3(-48, 0, -5)
-const ORDINI := {&"tribuna": 161, &"bordo": 162, &"isola": 163, &"palco": 164}
+const ORDINI := {&"tribuna": 156, &"bordo": 157, &"isola": 158, &"palco": 159}
 const PARTENZE := {
 	&"tribuna": [Vector3(0, 2.6, 25.2), 0.0], &"bordo": [Vector3(-1.5, 0.05, 15.4), 0.0],
 	&"isola": [Vector3(0.2, 0.36, 0.3), 0.0], &"palco": [Vector3(0.8, 0.33, -14.2), PI],
@@ -93,6 +93,9 @@ func _ready() -> void:
 	acqua.pausa_respinta = 0.3
 	acqua.pausa_dopo = 0.1
 	acqua.chiave_zona = &"vasca_show"
+	# qui la presa è a tempo fisso (show_vasca.md 2.2): sotto il faro ti vede sempre, e con la tregua di 45 s dopo una presa
+	# si attraverserebbe senza musica
+	acqua.usa_senso = false
 	add_child(acqua)
 	acqua.pelo = to_global(Vector3(0, ReteShow.PELO, 0)).y
 	acqua.respinta.connect(func(): _respinta = true)
@@ -237,7 +240,7 @@ func _gommoni() -> void:
 		ferro.metallic = 0.7
 		ferro.roughness = 0.6
 		var via := Vector3(anelli[i].x if i in [2, 3] else 0.0, 0.0, anelli[i].z).normalized() * (1.0 if i in [2, 3] else -1.0)
-		var pi := PezziShow.box(self, Vector3(0.13, 0.13, 0.03), anelli[i] - via * 0.017, ferro, "PiastraOrmeggio%d" % i)
+		var pi := PezziVasca.box(self, Vector3(0.13, 0.13, 0.03), anelli[i] - via * 0.017, ferro, "PiastraOrmeggio%d" % i)
 		pi.basis = Basis.looking_at(via, Vector3.UP)
 
 
@@ -292,7 +295,7 @@ func _fai_botola() -> void:
 		perno.position = Vector3(x0 + larga * 0.5, 0.29, b[2] if s == 0 else b[3])
 		add_child(perno)
 		var meta: float = (b[3] - b[2]) * 0.5
-		var m := PezziShow.box(perno, Vector3(larga, 0.05, meta - 0.004), Vector3(0, -0.02, (meta - 0.004) * 0.5 * (1.0 if s == 0 else -1.0)),
+		var m := PezziVasca.box(perno, Vector3(larga, 0.05, meta - 0.004), Vector3(0, -0.02, (meta - 0.004) * 0.5 * (1.0 if s == 0 else -1.0)),
 				struttura.materiale("metallo"), "Lamiera")
 		m.name = "Lamiera"
 		_botola.append(perno)

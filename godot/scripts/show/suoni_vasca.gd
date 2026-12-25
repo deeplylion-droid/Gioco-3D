@@ -1,4 +1,4 @@
-class_name SuoniShow
+class_name SuoniVasca
 extends RefCounted
 ## I suoni della vasca dello show (assets_src/show/genera_show.py), fuori dal catalogo comune: un lettore 3D che si libera da
 ## solo, sul bus degli effetti, col riverbero già dentro il file.
@@ -11,7 +11,7 @@ static func suona(nome: String, dove: Vector3, volume_db := 0.0, tono := 1.0) ->
 	var f := CARTELLA + nome + ".ogg"
 	if albero == null or albero.current_scene == null or not ResourceLoader.exists(f):
 		if not ResourceLoader.exists(f):
-			push_warning("SuoniShow: manca " + nome)
+			push_warning("SuoniVasca: manca " + nome)
 		return null
 	var p := AudioStreamPlayer3D.new()
 	p.stream = load(f)

@@ -46,15 +46,15 @@ func _ready() -> void:
 			if q.z < dietro.z:
 				dietro = q
 	var su := -0.42 + 0.47
-	PezziShow.tra(self, Vector3(dietro.x, su - 0.002, 0.04), dietro + Vector3(0, 0, 0.004), 0.018, staffa, "StaffaTromba")
+	PezziVasca.tra(self, Vector3(dietro.x, su - 0.002, 0.04), dietro + Vector3(0, 0, 0.004), 0.018, staffa, "StaffaTromba")
 	# i due tondi che reggono il pannello: dal soffitto, o dal fondo del bacino
 	for x: float in [-0.43, 0.43]:
 		var y := su - 0.002 if appesa_a > position.y else -0.42 - 0.47 + 0.002
 		var fine := appesa_a - position.y + 0.01 * signf(appesa_a)
 		# (l'attacco corto, poi il tondo lungo)
 		var mezzo := y + 0.3 * signf(fine - y)
-		PezziShow.tra(self, Vector3(x, y, 0.035), Vector3(x, mezzo, 0.035), 0.022, staffa, "AttaccoCassa")
-		PezziShow.tra(self, Vector3(x, mezzo, 0.035), Vector3(x, fine, 0.035), 0.022, staffa, "TondoCassa")
+		PezziVasca.tra(self, Vector3(x, y, 0.035), Vector3(x, mezzo, 0.035), 0.022, staffa, "AttaccoCassa")
+		PezziVasca.tra(self, Vector3(x, mezzo, 0.035), Vector3(x, fine, 0.035), 0.022, staffa, "TondoCassa")
 	pulsante = WaterButton.new()
 	pulsante.name = "Pulsante"
 	pulsante.mode = WaterButton.Mode.MOMENTARY
@@ -112,9 +112,9 @@ func _pannello() -> void:
 	corpo.collision_mask = 0
 	corpo.position = pulsante.position
 	add_child(corpo)
-	PezziShow.box(corpo, Vector3(0.94, 0.94, 0.08), Vector3(0, 0, 0.04), giallo, "Cornice")
+	PezziVasca.box(corpo, Vector3(0.94, 0.94, 0.08), Vector3(0, 0, 0.04), giallo, "Cornice")
 	Graybox.box_shape(corpo, Vector3(0.94, 0.94, 0.08), Vector3(0, 0, 0.04))
-	_tappo = PezziShow.cylinder(corpo, 0.29, 0.09, Vector3(0, 0, 0.125), rosso, "Tappo")
+	_tappo = PezziVasca.cylinder(corpo, 0.29, 0.09, Vector3(0, 0, 0.125), rosso, "Tappo")
 	_tappo.rotation_degrees.x = 90
 
 

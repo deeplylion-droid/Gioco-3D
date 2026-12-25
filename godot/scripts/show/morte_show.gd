@@ -42,7 +42,7 @@ func comincia(lei: Node3D) -> void:
 	zona.pubblico.volta(zona.rete.giocatore)
 	zona.luci.faro = 1.0
 	zona.luci.segue = "punto"
-	SuoniShow.suona("gomma_stride", _da.origin, -2.0, 3.5 / maxf(durata, 1.8))
+	SuoniVasca.suona("gomma_stride", _da.origin, -2.0, 3.5 / maxf(durata, 1.8))
 
 
 func _process(delta: float) -> void:

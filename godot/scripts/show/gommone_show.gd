@@ -184,11 +184,11 @@ func _disegna() -> void:
 	_tubo.material_override = gomma
 	_tubo.position = Vector3.UP * T
 	_pezzo(_tubo)
-	var disco := PezziShow.cylinder(corpo, R, 0.06, Vector3.UP * 0.03, nera, "Fondo")
+	var disco := PezziVasca.cylinder(corpo, R, 0.06, Vector3.UP * 0.03, nera, "Fondo")
 	_parti.append(disco)
 	for k in 6:
 		var a := TAU * float(k) / 6.0
-		var s := PezziShow.box(corpo, Vector3(0.84, 0.36, 0.26), Vector3.ZERO, gomma, "Sedile")
+		var s := PezziVasca.box(corpo, Vector3(0.84, 0.36, 0.26), Vector3.ZERO, gomma, "Sedile")
 		s.transform = Transform3D(Basis(Vector3.UP, -a), Vector3(cos(a), 0, sin(a)) * 0.55 + Vector3.UP * 0.22)
 		_parti.append(s)
 	for k in 6:

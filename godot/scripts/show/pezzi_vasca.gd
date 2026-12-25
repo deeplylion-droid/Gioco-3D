@@ -1,4 +1,4 @@
-class_name PezziShow
+class_name PezziVasca
 extends RefCounted
 ## I pezzi semplici della vasca dello show, come Graybox ma con nomi leggibili (Tirante, Tirante2, ...): così il controllo
 ## di posizionamento dice quale pezzo è, non «@MeshInstance3D@441».

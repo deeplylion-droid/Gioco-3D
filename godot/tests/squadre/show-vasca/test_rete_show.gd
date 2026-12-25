@@ -44,7 +44,7 @@ func avanti(r: ReteShow, s: float) -> bool:
 			fuori += 1
 			if fuori < 6:
 				print("       fuori: %s fase %d meta %s" % [r.pos, r.fase, r._meta])
-		if prima.distance_to(r.pos) > 1.2 and r.fase != ReteShow.Fase.CULLA:
+		if prima.distance_to(r.pos) > 24.0 * DT and r.fase != ReteShow.Fase.CULLA:
 			fuori += 1
 			if fuori < 6:
 				print("       salto: %s -> %s fase %d" % [prima, r.pos, r.fase])

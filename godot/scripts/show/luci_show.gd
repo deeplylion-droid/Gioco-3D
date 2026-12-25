@@ -81,14 +81,14 @@ func _seguipersona() -> void:
 	_testa.position = CABINA
 	add_child(_testa)
 	var ferro := _ferro()
-	var c := PezziShow.cylinder(_testa, 0.24, 0.95, Vector3(0, 0, 0.352), ferro, "Corpo")
+	var c := PezziVasca.cylinder(_testa, 0.24, 0.95, Vector3(0, 0, 0.352), ferro, "Corpo")
 	c.rotation_degrees.x = 90
-	var o := PezziShow.cylinder(_testa, 0.29, 0.10, Vector3(0, 0, -0.17), ferro, "Orlo")
+	var o := PezziVasca.cylinder(_testa, 0.29, 0.10, Vector3(0, 0, -0.17), ferro, "Orlo")
 	o.rotation_degrees.x = 90
 	for m in [c, o]:
 		m.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	_lente = Graybox.lamp_material(Color(1.0, 0.95, 0.85), 0.0)
-	var l := PezziShow.cylinder(_testa, 0.21, 0.02, Vector3(0, 0, -0.222), _lente, "Lente")
+	var l := PezziVasca.cylinder(_testa, 0.21, 0.02, Vector3(0, 0, -0.222), _lente, "Lente")
 	l.rotation_degrees.x = 90
 	l.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	cono = _cono(0.22, 3.2, 30.0)
@@ -153,9 +153,9 @@ func _fari() -> void:
 		add_child(s)
 		s.look_at(to_global(f[1]), Vector3.UP)
 		var ferro := _ferro()
-		var m := PezziShow.cylinder(self, 0.16, 0.34, (f[0] as Vector3) + s.basis.z * 0.20, ferro, "FaroColorato")
+		var m := PezziVasca.cylinder(self, 0.16, 0.34, (f[0] as Vector3) + s.basis.z * 0.20, ferro, "FaroColorato")
 		m.basis = s.basis * Basis(Vector3.RIGHT, PI * 0.5)
-		PezziShow.tra(self, (f[0] as Vector3) + s.basis.z * 0.20, Vector3(f[0].x, 8.43, f[0].z), 0.022, ferro, "Staffa")
+		PezziVasca.tra(self, (f[0] as Vector3) + s.basis.z * 0.20, Vector3(f[0].x, 8.43, f[0].z), 0.022, ferro, "Staffa")
 		var c := _cono(0.13, 3.6, 15.0)
 		c.transform = s.transform
 		(c.material_override as ShaderMaterial).set_shader_parameter("colore", f[2])
@@ -177,7 +177,7 @@ func _muri_lavati() -> void:
 		s.light_volumetric_fog_energy = 0.6
 		add_child(s)
 		s.look_at(to_global(w[1]), Vector3.BACK)
-		var c := PezziShow.box(self, Vector3(0.18, 0.14, 0.30), Vector3((w[0] as Vector3).x, 0.07, (w[0] as Vector3).z), _ferro(), "Lavamuro")
+		var c := PezziVasca.box(self, Vector3(0.18, 0.14, 0.30), Vector3((w[0] as Vector3).x, 0.07, (w[0] as Vector3).z), _ferro(), "Lavamuro")
 		c.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		_lavati.append([s, w[3]])
 	for q: Vector3 in [Vector3(0, 9.5, 16.0), Vector3(0, 9.5, 0.0)]:
@@ -250,10 +250,10 @@ func _fai_sipario() -> void:
 	sipario.layers = 1
 	add_child(sipario)
 	# il tubo forato da cui cade
-	var t := PezziShow.cylinder(self, 0.07, 20.9, Vector3(0.05, ReteShow.PELO + 7.5, -12.75), _ferro(), "TuboSipario")
+	var t := PezziVasca.cylinder(self, 0.07, 20.9, Vector3(0.05, ReteShow.PELO + 7.5, -12.75), _ferro(), "TuboSipario")
 	t.rotation_degrees.z = 90
 	for x: float in [-8.0, 0.0, 8.0]:
-		PezziShow.box(self, Vector3(0.05, 0.05, 0.60), Vector3(x, ReteShow.PELO + 7.5, -13.0), _ferro(), "StaffaSipario")
+		PezziVasca.box(self, Vector3(0.05, 0.05, 0.60), Vector3(x, ReteShow.PELO + 7.5, -13.0), _ferro(), "StaffaSipario")
 
 
 ## Le luci calde dove lei non ti tocca: la porta, l'isola, il fondo del palco (giallo: riparo).
@@ -269,10 +269,10 @@ func _ripari() -> void:
 		o.shadow_enabled = false
 		add_child(o)
 		_riparo.append(o)
-		PezziShow.sfera(self, 0.07, r[0], Graybox.lamp_material(Color(1.0, 0.70, 0.35), 3.0), "LampadinaRiparo")
+		PezziVasca.sfera(self, 0.07, r[0], Graybox.lamp_material(Color(1.0, 0.70, 0.35), 3.0), "LampadinaRiparo")
 		var via: Vector3 = ((r[3] as Vector3) - r[0]).normalized()
-		PezziShow.tra(self, r[0] + via * 0.055, r[3], 0.022, _ferro(), "BraccioRiparo")
-		PezziShow.tra(self, (r[3] as Vector3) - via * 0.03, r[3], 0.08, _ferro(), "PiastraRiparo")
+		PezziVasca.tra(self, r[0] + via * 0.055, r[3], 0.022, _ferro(), "BraccioRiparo")
+		PezziVasca.tra(self, (r[3] as Vector3) - via * 0.03, r[3], 0.08, _ferro(), "PiastraRiparo")
 
 
 func _altre() -> void:
@@ -297,8 +297,8 @@ func _altre() -> void:
 	# le lampade stagne della galleria, basse e calde, fra una finestra e l'altra
 	for z: float in [-16.6, -7.3, -2.4, 2.6, 7.6]:
 		var q := Vector3(StrutturaShow.GX1 - 0.049, -1.35, z)
-		PezziShow.box(self, Vector3(0.10, 0.14, 0.26), q, _ferro(), "LampadaGalleria")
-		var v := PezziShow.box(self, Vector3(0.04, 0.08, 0.20), q - Vector3(0.06, 0, 0), Graybox.lamp_material(Color(1.0, 0.62, 0.3), 2.2), "VetroLampada")
+		PezziVasca.box(self, Vector3(0.10, 0.14, 0.26), q, _ferro(), "LampadaGalleria")
+		var v := PezziVasca.box(self, Vector3(0.04, 0.08, 0.20), q - Vector3(0.06, 0, 0), Graybox.lamp_material(Color(1.0, 0.62, 0.3), 2.2), "VetroLampada")
 		v.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		var l := OmniLight3D.new()
 		l.position = q - Vector3(0.35, 0, 0)

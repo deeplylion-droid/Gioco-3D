@@ -70,7 +70,7 @@ Non è montata nel gioco: la strada normale non ci passa. Si apre solo da F9, «
 | `luci_show.gd` | seguipersona, fari, ribalta, sipario d'acqua |
 | `morte_show.gd` | la morte in scena |
 | `galleggio_show.gd` | stare a galla e risalire, senza toccare `player.gd` |
-| `struttura_show.gd`, `arredo_show.gd`, `pubblico_cartone.gd`, `gommone_show.gd`, `cassa_show.gd`, `grata_show.gd`, `argano_show.gd`, `campane_show.gd`, `suoni_show.gd` | il resto |
+| `struttura_show.gd`, `arredo_show.gd`, `pubblico_cartone.gd`, `gommone_show.gd`, `cassa_show.gd`, `grata_show.gd`, `argano_show.gd`, `campane_show.gd`, `suoni_vasca.gd` | il resto |
 
 ## Come sono andate le regole
 La zona segue la versione di `show_vasca.md` arrivata su `lavoro/stupore` il 24 dicembre (due culle, C sull'isola, l'acqua di lei). Prima di leggerla la
