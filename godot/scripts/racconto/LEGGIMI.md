@@ -34,3 +34,18 @@ Prova: `tests/squadre/racconto/test_finale_culla.gd`. Scatti: `tests/squadre/rac
 ## La foto nera
 `FotoNera.monta(livello)` la fa crescere con la luce di lei e la salva; `FotoNera.tappa(&"fiume")` quando si entra in una zona;
 `FotoNera.oggetto()` è la Polaroid da mettere in mano. `PrimaInquadratura` è la prima e l'ultima immagine del gioco.
+
+## I disegni falsi
+```gdscript
+var d := DisegniFalsi.new(); d.acqua = acqua_di_lei          # AcquaDiLei in modo MANO, sotto la griglia
+d.incrocio(1, marker_vero.global_transform, marker_falso.global_transform, boccaporto)   # 1-4; al 3 basta il falso, il vero è sotto
+d.entrato_sbagliato(1)      # dal varco sulla strada sbagliata, vicino alla buca: lei cerca a tentoni
+d.tornato(1)                # ogni volta che si rientra nella cella: il foglio cambia, ma solo se non lo si sta guardando
+```
+Marker sulla faccia del muro, +Z in fuori, centro del foglio a 1,1-1,25 m. Le frecce sono disegnate per chi guarda il foglio: J1 vero avanti, falso a
+destra · J2 vero a destra, falso a sinistra · J3 falso a destra, vero avanti · J4 vero avanti (notte), falso a destra (alba). Se la pianta cambia si
+rigenerano: tabella `FOGLI` in `assets_src/scarabocchi/racconto.py falsi`. Il bambino del J4: `DiceNo` come figlio del cubo, con `foglio` = il falso.
+Quale è falso non lo dice nessuno, nemmeno il mirino. Prova: `test_disegni_falsi.gd`.
+
+## L'appello
+`QuadroAppello.nuovo()`, 1,6 x 0,9 m, origine al centro sul muro; `accendi(3.0)` una volta sola, poi `spento`.
