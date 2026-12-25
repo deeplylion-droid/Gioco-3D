@@ -1251,3 +1251,11 @@ Alla ripartenza, nell'ordine:
 - Se verde: `unisci_main.py a3aaa06f6713f922ba1a1d864b61403a35ccd310 <messaggio>`, push di main, Release dopo circa 37 minuti.
 - **Guida**: https://claude.ai/artifact/6ALFXLJo5GDHikpPshp2zQ (slug 29cb402e-6876-4055-b9d5-2f43ca2c473d), si rigenera con `guida/genera.py`; per pubblicarla i file vanno copiati nello scratchpad.
 - Uscita la 0.8.2 ci si ferma di nuovo e si aspetta che la provi.
+
+## 25 dicembre 2026, 20:40 UTC: la 0.8.2 giusta è la candidata C
+- **082a (a3aaa06f)** fermata: rossa in «veloci» (due attese non ammesse) e, trovato misurando qui, `OcchioVuoto` da 16 px faceva scrivere una ventina di errori a fotogramma al motore. **082b (7feafaa4)** fermata: i materiali rimasti continuavano a prepararsi a sala non letta.
+- **082c = 466a0e7e** (lavoro/candidata-082c, commit c7b83251 sopra main ff7f9513). CI **51844510675**, Vulkan 51844510743, spinta alle 20:36 UTC. Se verde: `unisci_main.py 466a0e7ec9b561491888b256ddf3165e137ce4e1 <messaggio>`.
+- **Misura vera del caricamento** (strumenti in scratchpad/082/vero2.sh, prova `tests/prova_caricamento_vero.gd`; cache degli shader piena, pipeline vuote, 640x360, llvmpipe a 4 core): 0.8.1 dopo 70 s a 0,32 di discesa, fotogramma più lungo 6,2 s; 0.8.2 finita in 67,8 s, il più lungo 1,9 s. Pipeline nate disegnando: 0.
+- **Come funziona il motore (4.7.2, letto nel sorgente)**: una mesh caricata in un thread aspetta le sue pipeline (`mesh_generate_pipelines`, «force the loader to wait»); le pipeline fatte prima del disegno hanno la precedenza alta nel WorkerThreadPool, i caricamenti la bassa (30% dei thread). Quindi ogni pipeline messa in coda durante la lettura la rallenta.
+- Lo spot col renderer vero, dal titolo: si vede (scatto in scratchpad/082/scatti_finali).
+- Prima di spingere una candidata: `controllo_attese.py`, `controllo_attese_albero.py`, `morbidezza_operatori.py`, `strati_luci.py godot`, `fondamenta.py godot`, `test.py controlla` si provano qui in pochi secondi.
