@@ -1,7 +1,7 @@
 extends "res://tests/squadre/tunnel/giro_mare.gd"
 ## Collaudo 0.8.0 (squadra interfaccia, che il tunnel non l'ha costruito): tutta la strada dagli occhi del giocatore, arredi
 ## compresi, un punto ogni PASSO metri: davanti, e giù ai piedi. Poi la stazione, punto per punto, e i suoi oggetti da vicino.
-## Uso: tools/scatto_sicuro.sh res://tests/collaudo/giro_tunnel_080.gd cartella=/tmp/x [luce=1] [parte=strada|stazione] [passo=24]
+## Uso: tools/scatto_sicuro.sh res://tests/collaudo/giro_tunnel_080.gd cartella=/tmp/x [luce=1] [parte=strada|stazione] [passo=24] [indietro=1: anche guardando indietro]
 
 
 var _da := 0.0
@@ -47,6 +47,8 @@ func _run() -> void:
 			var u := -4.9 if i % 2 == 0 else 4.9
 			viste["s%03d_a_avanti" % int(s)] = [s, u, 1.6, s + 13.0, u * 0.25, 1.7, 78.0]
 			viste["s%03d_b_giu" % int(s)] = [s, u, 1.6, s + 3.6, u * 0.55, 0.0, 78.0]
+			if o.has("indietro"):
+				viste["s%03d_c_indietro" % int(s)] = [s, u, 1.6, s - 13.0, u * 0.25, 1.7, 78.0]
 			i += 1
 			s += passo
 		for nome: String in viste:
@@ -97,7 +99,7 @@ func _tieni_attorno(da: float, a: float, raggio: float) -> void:
 	var via := 0
 	var restano := 0
 	for g: GeometryInstance3D in sala.find_children("*", "GeometryInstance3D", true, false):
-		if g.has_meta(&"voluto") or g.custom_aabb.has_volume() or (sala.mare and sala.mare.is_ancestor_of(g)):
+		if String(g.name).begins_with("struttura") or g.has_meta(&"voluto") or g.custom_aabb.has_volume() or (sala.mare and sala.mare.is_ancestor_of(g)):
 			continue                                      # (il mare fuori: la cupola è una sfera da 1 m che lo shader allarga)
 		var b := (g.global_transform * g.get_aabb()).abs()
 		var vicino := false
@@ -115,7 +117,7 @@ func _tieni_attorno(da: float, a: float, raggio: float) -> void:
 
 
 ## I passi della costruzione vera, tolti quelli che dicono da soli di stare lontano dal tratto (ostacoli, gallerie, gommoni, coralli,
-## lampade, pezzi di guscio oltre i 62 m).
+## lampade, pezzi di guscio oltre i 180 m).
 func _costruisci_attorno(_nomi: Array) -> void:
 	sala.set_process(false)
 	sala.set_physics_process(false)
@@ -128,7 +130,7 @@ func _costruisci_attorno(_nomi: Array) -> void:
 		var a := c.get_bound_arguments()
 		match m:
 			"_pezzo":
-				if lontano.call((float(a[0]) + float(a[1])) * 0.5, 66.0): continue
+				if lontano.call((float(a[0]) + float(a[1])) * 0.5, 180.0): continue      # (i gusci tutti: dove mancano si vedrebbe il cielo)
 			"_lampada_gabbia", "_oblo":
 				if lontano.call(float(a[1]), 45.0): continue
 			"_ostacolo", "_galleria":
