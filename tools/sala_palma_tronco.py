@@ -1,6 +1,6 @@
 """Il tronco della palma della sala. La riduzione di sala_palma.py (DECIMATE) se l'era mangiato: restava una lama a un metro da terra
 sopra il vaso (collaudo del 25 dicembre). Qui si tolgono i resti e si rifà: anelli di plastica infilati uno nell'altro, come nelle
-palme finte vere, dal terriccio dentro il vaso fin dentro la chioma. Solo numpy, senza Blender.
+palme finte vere, dal terriccio dentro il vaso fin dentro la chioma. Anche il vaso è rifatto, tondo. Solo numpy, senza Blender.
 Colore dei vertici: r = quanto pende, g = 1 tronco (o terriccio, se b = 1), b = vaso. UV del tronco: x giro, y anelli.
 Uso: python tools/sala_palma_tronco.py [palma_sala.glb]   (dopo tools/blender/sala_palma.py)"""
 import json
@@ -15,7 +15,6 @@ P = sys.argv[1] if len(sys.argv) > 1 else "godot/assets/ambiente/sala/palma_sala
 CT = {5121: np.uint8, 5123: np.uint16, 5125: np.uint32, 5126: np.float32}
 NC = {"SCALAR": 1, "VEC2": 2, "VEC3": 3, "VEC4": 4}
 LATI, ANELLO, SOTTO, CIMA = 16, 0.15, 0.46, 3.12
-TERRA = 0.50
 
 
 def leggi(p):
@@ -79,6 +78,41 @@ def tronco():
     return (np.array(pos, np.float32), np.array(nor, np.float32), np.array(uv, np.float32), np.array(tri, np.uint32))
 
 
+def vaso():
+    """Il vaso di cemento: quaranta lati, il piede smussato e il labbro tondo; dentro, il terriccio appena bombato."""
+    prof = [(0.0, 0.0), (0.385, 0.0), (0.402, 0.014), (0.516, 0.470), (0.522, 0.490), (0.558, 0.496), (0.574, 0.508), (0.580, 0.530),
+            (0.578, 0.556), (0.566, 0.572), (0.545, 0.580), (0.522, 0.578), (0.504, 0.568), (0.494, 0.548), (0.484, 0.480)]
+    terra = [(0.0, 0.520), (0.16, 0.518), (0.33, 0.509), (0.487, 0.494)]
+    n = 40
+    pos, nor, uv, col, tri = [], [], [], [], []
+
+    def giro(sez, e_terra):
+        base = len(pos)
+        for s, (r, y) in enumerate(sez):
+            a, b = sez[max(0, s - 1)], sez[min(len(sez) - 1, s + 1)]
+            lung = math.hypot(b[0] - a[0], b[1] - a[1])
+            nr, ny = (b[1] - a[1]) / lung, -(b[0] - a[0]) / lung
+            if e_terra:
+                nr, ny = -nr, -ny
+            for i in range(n + 1):
+                g = i / n * math.tau
+                pos.append((r * math.cos(g), y, r * math.sin(g)))
+                nor.append((nr * math.cos(g), ny, nr * math.sin(g)))
+                uv.append((i / n * 3.0, y * 1.5 + r))
+                col.append((0, 65535 if e_terra else 0, 65535, 65535))
+        for s in range(len(sez) - 1):
+            for i in range(n):
+                q = base + s * (n + 1) + i
+                c = q + n + 1
+                if e_terra:
+                    tri.extend([(q, q + 1, c), (q + 1, c + 1, c)])
+                else:
+                    tri.extend([(q, c, q + 1), (q + 1, c, c + 1)])
+    giro(prof, False)
+    giro(terra, True)
+    return (np.array(pos, np.float32), np.array(nor, np.float32), np.array(uv, np.float32), np.array(col, np.uint16), np.array(tri, np.uint32))
+
+
 def main():
     j, b = leggi(P)
     prim = j["meshes"][0]["primitives"]
@@ -102,19 +136,8 @@ def main():
             p, n, u, c = np.vstack([p, tp]), np.vstack([n, tn]), np.vstack([u, tu]), np.vstack([c, tc])
             print("chioma e tronco:", len(i), "triangoli, di cui tronco", len(ti))
         else:
-            # (triangoli staccati: il terriccio è un disco a parte, e la cucitura delle UV, da +1,5 a -1,5, non fa più le righe)
-            q = i.reshape(-1)
-            p, n, u, c = p[q], n[q].copy(), u[q].copy(), c[q].copy()
-            i = np.arange(len(q), dtype=np.uint32).reshape(-1, 3)
-            piatto = ((np.abs(p[:, 1] - TERRA) < 0.004) & (np.hypot(p[:, 0], p[:, 2]) < 0.48)).reshape(-1, 3).all(1)
-            terra = np.repeat(piatto, 3)
-            c[:, 1] = np.where(terra, 65535, 0)
-            n[terra] = (0.0, 1.0, 0.0)
-            tu = u.reshape(-1, 3, 2)
-            for k3 in range(len(tu)):
-                if tu[k3, :, 0].max() - tu[k3, :, 0].min() > 1.5:
-                    tu[k3, tu[k3, :, 0] < 0.0, 0] += 3.0
-            print("vaso:", len(i), "triangoli, terriccio", int(piatto.sum()), "triangoli")
+            p, n, u, c, i = vaso()
+            print("vaso:", len(i), "triangoli")
         fuori.append((p.astype(np.float32), n.astype(np.float32), u.astype(np.float32), c, i))
     buf, viste, acc = b"", [], []
 
