@@ -1,7 +1,8 @@
 extends Node
 ## Test dei pezzi dei bambini e dello squalo per le zone della 0.8.0 (scripts/creature/zone/):
 ## 1. nessuno è nel gruppo «bambini» (lei non viene fermata) e ogni animazione esiste; 2. la catena passa nel pugno; 3. la platea si ferma con la musica e
-## si volta solo se non la guardi; 4. nella parete nessuna testa si muove dentro l'inquadratura, e lui si trova guardandolo da vicino; 5. il ladro arriva in
+## si volta solo se non la guardi; 4. nella parete nessuna testa si muove dentro l'inquadratura; lui
+## prima è uguale agli altri, poi ha gli occhi spenti, col getto li chiude, si trova guardandolo in faccia, e se te ne vai se ne va; 5. il ladro arriva in
 ## fondo alla strada con la tessera e non sparisce mai in vista; 6. l'appello: sette e una, per tre secondi; 7. il bagnino di spalle non si volta, non attacca,
 ## lascia il passaggio, e se ne va solo se non lo si vede.
 ## Uso: godot --headless --path godot --fixed-fps 60 --script res://tests/run.gd -- res://tests/test_presenze_zone.gd
@@ -96,6 +97,7 @@ func _run() -> void:
 	print("4. La parete")
 	var pa := ParetePeluche.new()
 	pa.lui = Vector2i(9, 1)
+	pa.buco = Rect2i(8, 0, 3, 3)
 	scena.add_child(pa)
 	var in_vista := {"n": 0}
 	_occhi(Vector3(4.9, 1.6, 5.5), Vector3(4.9, 1.5, 0))
@@ -117,15 +119,28 @@ func _run() -> void:
 	for q: Array in pa.peluche:
 		var v := pa.to_local(cam.global_position) - (q[0] as Vector3 + Vector3(0, 0.5, 0))
 		storti += 1 if absf(wrapf(atan2(v.x, v.z) - q[5] - q[1], -PI, PI)) > 0.08 else 0
-	check(pa.peluche.size() == pa.colonne * pa.file - 1 and storti == 0, "girato di là, %d guardano te" % (pa.peluche.size() - storti))
-	check(not pa.preso, "da lontano non lo si trova")
-	var fatti := {"trovato": false, "scappato": false}
+	check(pa.peluche.size() == 114 and storti == 0, "girato di là, %d guardano te" % (pa.peluche.size() - storti))
+	check(not pa.spento and not pa.bambino.visible, "da lontano ha gli occhi accesi come gli altri")
+	var testa := pa.to_global(pa.posto(9, 1)) + Vector3.UP * 0.5
+	_occhi(testa + Vector3(0.2, 0.3, 1.2), testa)
+	await _frames(120)
+	check(not pa.spento and not pa.preso, "la prima volta, anche da vicino, è uguale agli altri")
+	var fatti := {"trovato": false, "scappato": false, "aperto": []}
 	pa.trovato.connect(func() -> void: fatti.trovato = true)
 	pa.scappato.connect(func() -> void: fatti.scappato = true)
-	var testa := pa.bambino.global_position + Vector3.UP * 0.5
+	pa.aperto.connect(func(solo: bool) -> void: fatti.aperto.append(solo))
+	_occhi(testa + Vector3(0.2, 0.3, 1.2), testa + Vector3(0, 0, 9))
+	await _frames(30)
+	check(pa.spento and pa.bambino.visible, "ti volti, e i suoi sono spenti")
 	_occhi(testa + Vector3(0.8, 0.3, 1.2), testa + Vector3(1.6, 0, 0))
 	await _frames(80)
-	check(not fatti.trovato, "guardandone un altro no")
+	check(not fatti.trovato, "guardandone un altro non succede niente")
+	(pa.get_node(^"Lui") as WaterHitbox).water_hit.emit(0.1, testa, Vector3.FORWARD)
+	await _frames(20)
+	check(pa._chiude == 1.0 and not pa.preso, "col getto addosso chiude gli occhi, e non scappa")
+	await _frames(180)
+	check(pa._chiude == 0.0, "poi li riapre")
+	check(pa.get_node_or_null(^"PelucheDavantiAlBuco") != null, "il buco è ancora chiuso")
 	_occhi(testa + Vector3(0.2, 0.3, 1.2), testa)
 	await _frames(75)
 	check(fatti.trovato, "guardandolo in faccia per un secondo sì")
@@ -133,8 +148,25 @@ func _run() -> void:
 	check(fatti.scappato and absf(pa.bambino.position.y) < 0.01, "respira, salta giù ed è a terra")
 	await _frames(180)
 	var giu := pa.peluche.filter(func(q: Array) -> bool: return q[3] < 0).size()
-	check(giu >= 5 and pa._cadono.is_empty(), "%d peluche vengono giù e si fermano" % giu)
-	pa.queue_free()
+	check(giu == 9 and pa._cadono.is_empty() and pa.get_node_or_null(^"PelucheDavantiAlBuco") == null and fatti.aperto == [false], "cadono gli otto peluche del buco, e si passa")
+	pa.free()
+
+	print("4b. Se te ne vai")
+	pa = ParetePeluche.new()
+	pa.lui = Vector2i(9, 1)
+	pa.buco = Rect2i(8, 0, 3, 3)
+	scena.add_child(pa)
+	fatti.aperto = []
+	pa.aperto.connect(func(solo: bool) -> void: fatti.aperto.append(solo))
+	_occhi(testa + Vector3(0, 0.3, 12), testa + Vector3(0, 0, 30))
+	await _frames(120)
+	check(not pa.preso, "chi non si è mai avvicinato lo lascia lì")
+	_occhi(testa + Vector3(0, 0.3, 3), testa)
+	await _frames(10)
+	_occhi(testa + Vector3(0, 0.3, 9), testa + Vector3(0, 0, 30))
+	await _frames(90)
+	check(fatti.aperto == [true] and not pa.bambino.visible and pa._cadono.is_empty(), "visto da vicino e lasciato solo, se ne va: il buco è aperto e i peluche sono già a terra")
+	pa.free()
 
 	print("5. Il ladro")
 	var l := LadroTessera.new()
@@ -186,6 +218,10 @@ func _run() -> void:
 	fq.shape = sf
 	fq.transform = Transform3D(Basis.IDENTITY, Vector3(-(SqualoDiSpalle.RAGGIO + SqualoDiSpalle.VARCO * 0.5), 1.0, 0))
 	check(spazio.intersect_shape(fq).is_empty(), "di fianco ci si passa")
+	(b.get_node(^"Pelle") as WaterHitbox).water_hit.emit(0.1, Vector3(0, 1, 0), Vector3.FORWARD)
+	var t2 := b._t
+	await _frames(120)
+	check(b._t - t2 > 3.0 and b.squalo.squalo.global_transform.is_equal_approx(posa0), "bagnato respira più forte (%.1f s di fiato in 2 s), e non si muove" % (b._t - t2))
 	_occhi(Vector3(-1.2, 1.6, 7), Vector3(0, 1.2, 0))
 	await _frames(120)
 	check(is_instance_valid(b) and b.squalo.squalo.global_transform.is_equal_approx(posa0) and b.squalo.stato == SqualoFiume.Stato.ASSENTE, "passato, e voltandosi è ancora lì: non si è mosso")

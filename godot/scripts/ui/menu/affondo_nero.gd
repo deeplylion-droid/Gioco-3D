@@ -4,7 +4,8 @@ extends Node
 ## disegnare niente. Il suono invece va avanti da solo: l'acqua si chiude sopra la testa e un cuore rallenta, da quando la
 ## schermata di caricamento comincia a scurirsi finché la sala si vede. Così è un nero voluto: stai affondando.
 
-const SUONO := "res://audio/interfaccia/affondo.ogg"
+## Quello di audio; finché non arriva, il primo montaggio.
+const SUONI := ["res://audio/interfaccia/affondo_nero.ogg", "res://audio/interfaccia/affondo.ogg"]
 const CARICAMENTO := "res://scenes/ui/caricamento.tscn"
 const SALA := "res://scenes/sala_principale.tscn"
 const SFUMA := 1.4
@@ -30,7 +31,7 @@ static func prepara(albero: SceneTree) -> AffondoNero:
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	_p = AudioStreamPlayer.new()
-	_p.stream = load(SUONO)
+	_p.stream = load(SUONI[0] if ResourceLoader.exists(SUONI[0]) else SUONI[1])
 	_p.bus = &"Effetti" if AudioServer.get_bus_index(&"Effetti") >= 0 else &"Master"
 	add_child(_p)
 

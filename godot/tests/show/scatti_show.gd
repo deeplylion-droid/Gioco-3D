@@ -21,6 +21,12 @@ const SCATTI := {
 	"attesa": [&"bordo", "attesa", Vector3(-0.2, 4.1, 23.6), Vector3(0.6, 0.9, 12.0), 62.0],
 	"in_piedi": [&"isola", "piedi", Vector3(0.0, 1.93, 0.6), Vector3(0.6, 1.0, 20.0), 62.0],
 	"istante": [&"palco", "istante", Vector3(0.0, 1.9, -19.4), Vector3(-0.6, 1.9, -16.5), 62.0],
+	"argano": [&"isola", "argano", Vector3(0.3, 1.93, 0.3), Vector3(5.0, 0.6, -1.0), 62.0],
+	"inchino": [&"palco", "inchino", Vector3(0.0, 1.9, -19.4), Vector3(-0.6, 1.7, -16.5), 62.0],
+	"presa1": [&"palco", "presa 1.3", Vector3(1.5, 1.2, -7.6), Vector3(0, 1, 0), 62.0],
+	"presa2": [&"palco", "presa 2.2", Vector3(1.5, 1.2, -7.6), Vector3(0, 1, 0), 62.0],
+	"presa1b": [&"palco", "presa 1.8", Vector3(1.5, 1.2, -7.6), Vector3(0, 1, 0), 62.0],
+	"presa3": [&"palco", "presa 3.2", Vector3(1.5, 1.2, -7.6), Vector3(0, 1, 0), 62.0],
 	"alto": [&"bordo", "culla", Vector3(-8.5, 10.5, 24.5), Vector3(0.0, 0.0, -4.0), 80.0],
 }
 
@@ -35,6 +41,10 @@ func _run() -> void:
 	var wm := get_node_or_null("/root/WaterManager")
 	if wm:
 		wm.quality = preset
+	Grafica.salva_su_disco = false
+	if preset < 2:
+		Grafica.applica_preset(["basso", "medio"][preset])
+		await get_tree().process_frame
 	get_tree().root.scaling_3d_scale = 1.0
 	var v: VascaShow = null
 	var tappa := &""
@@ -59,6 +69,18 @@ func _run() -> void:
 		cam.fov = s[4]
 		cam.make_current()
 		_prepara(v, s[1])
+		if String(s[1]).begins_with("presa"):
+			v.lei.ap.play("inseguimento/presa")
+			v.lei.ap.seek(float(String(s[1]).get_slice(" ", 1)), true)
+			v.lei.ap.pause()
+			for i in 6:
+				await get_tree().process_frame
+			# (ogni fotogramma, come nel gioco: l'occhio si legge dallo scheletro del fotogramma prima)
+			var da := cam.global_transform
+			for i in 6:
+				cam.global_transform = MorteShow.posa(v, v.lei.corpo, da, float(String(s[1]).get_slice(" ", 1)), MorteShow.PRIMA)
+				await get_tree().process_frame
+			cam.global_transform = MorteShow.posa(v, v.lei.corpo, da, float(String(s[1]).get_slice(" ", 1)), MorteShow.PRIMA)
 		var quanti := int(OS.get_environment("SHOW_FRAME")) if OS.has_environment("SHOW_FRAME") else 26
 		if v.lei.corpo._bersaglio:
 			# (senza il mezzo giro dell'occhio dei primi fotogrammi: misura_occhio.gd)
@@ -136,6 +158,41 @@ func _prepara(v: VascaShow, come: String) -> void:
 			l.modo = LeiShow.Modo.SOTTO
 			l.dove = ReteShow.NODI["casa"]
 			l.subito()
+		"argano":
+			v._apri_sipario(false)
+			v.luci.riparti(&"bordo")
+			v.rete.canotti[2] = ReteShow.Canotto.CULLA
+			v.gommoni[2].intero()
+			v.gommoni[2].metti_subito(Vector3(4.6, ReteShow.PELO, 0.4))
+			v.gommoni[2].stretta = 0.95
+			l.modo = LeiShow.Modo.SU
+			l.dove = ReteShow.NODI["abbraccio"]
+			l.guarda = Vector3(4.6, 0, 0.4) - l.dove
+			l.emersa = 0.95
+			l.clip("abbraccia", 0.0, true)
+			l.ap.seek(1.2, true)
+			l.subito()
+		"inchino":
+			v.rete.pos = ReteShow.NODI["pozzo"]
+			v.regia._alza(4)
+			l.guarda = Vector3.BACK
+			l.sguardo = 0.0
+			l.clip("riverenza", 0.0, true)
+			l.ap.seek(1.3, true)
+			l.ap.pause()
+			l.subito()
+			v.luci.corrente = 0.35
+		"presa":
+			v.lei.set_process(false)
+			l.modo = LeiShow.Modo.SU
+			l.dove = Vector3(2.4, -1.0, -8.6)
+			l.quota = ReteShow.PELO
+			l.guarda = Vector3.BACK
+			l.clip("inseguimento/presa", 0.0)
+			l.subito()
+			v.luci.segue = "punto"
+			v.luci.punto = l.dove + Vector3.UP * 2.4
+			v.pubblico.volta(l.dove)
 		"piedi":
 			v._applica_lei()
 			l.subito()

@@ -72,7 +72,7 @@ func _run() -> void:
 				b._t = 8.8
 				await _fisica(20)
 				var c := b.find_child("CeLHai", true, false) as CeLHai
-				for t: float in [1.0, 2.1, 2.5]:
+				for t: float in [2.6, 3.2]:
 					while is_instance_valid(c) and c._t < t:
 						await get_tree().process_frame
 					await _foto("tocco_%.1f" % t)

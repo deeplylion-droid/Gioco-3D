@@ -59,7 +59,6 @@ del modello (in `abbraccia` la camera guarda dalla stessa parte sua; a sollevare
 ## Che cosa manca, per la 0.8.0
 - Lo strappo lento della bocca, i pesci rossi, l'ammaccatura, il riflesso del giocatore nella cornea.
 - La luce di dentro (una lampada nella campana, al posto di quelle davanti a lei): sta nelle scene di chi la conduce.
-- I capelli che arrivano dopo la testa (`trascina` c'è nello shader, non lo muove ancora nessuno).
 - Il secondo gruppo di gesti: `mette_in_fila`, `regge_a_galla`, `prova_nota`, `nanna`, `si_tocca_i_capelli`, `cancella`, `strappo`, `disegna_vetro`, `congeda`, le pose del nastro e
   del finale.
 - Col braccio molto piegato il gomito fa uno spigolo.
@@ -75,3 +74,25 @@ del modello (in `abbraccia` la camera guarda dalla stessa parte sua; a sollevare
   `res://riscaldamento/jilly_corpo/` (oggi il riscaldamento prende i `medusa_*.tres` da solo).
 - **Menu**: `vetro_posa` in 1,2 s, da `oblo_schiacciata`, contatto a 0,8 e polpastrelli schiacciati e chiari; `vetro_bussa` coi colpi a 0,00, 0,42 e 0,95 dal primo (oggi 0,42, 0,80 e 1,18 della clip).
 - **Apertura**: niente clip per la traversata; una posa della bambola affacciata che guarda in su verso la cupola.
+
+## 0.8.0, prima consegna (25 dicembre)
+- **Il petto è sempre coperto.** `Medusa_Corpetto` è un pezzo del modello: i brandelli della giacca arancione con le cuciture, e sopra i nastri rossi incrociati
+  (`tools/blender/medusa_corpetto.py`, shader `medusa_corpetto.gdshader`). Ha i pesi della pelle sotto, quindi non si apre a braccia alzate, e davanti la pelle che copriva
+  non c'è più. Lo prendono da soli tutti i corpi di lei, anche la statua e lo spot, dove è liscio e rosso scuro. `test_petto_coperto.gd` apre tutte le animazioni di sette librerie.
+- **La posa di minaccia.** `teso()` in `medusa_inseguimento.py` è l'unico posto dove si decide (prima era ricopiata in nove clip). Tre sagome che si alternano: `incombe` (si allunga),
+  `incombe_ragno` (si abbassa sul bordo), `incombe_ferma` (sta ferma con la testa al contrario, a 1,5 s scatta). La clip la sceglie `MedusaAffacciata.clip_da_suonare`; `PosaMinaccia`
+  tiene la testa inclinata mentre ti segue e allunga le braccia del 12%. Scatto: `minaccia.jpg`, con le sagome nere su rosa.
+- **Le gocce** sono lenti tonde di tre misure; le grandi scendono a scatti e lasciano la scia. I quadretti sulle crepe e sulla pelle venivano dalle texture compresse a blocchi
+  (`medusa_trama.png`, `medusa_crepe.png`): ora sono senza compressione, circa 6 MB di memoria video in più.
+- **I capelli** arrivano dopo la testa (`CorpoLei`, una molla; `capelli_molli = false` per spegnerla).
+- **I tentacoli negli angoli**: il risolutore si fermava a tre giri anche con la punta ancora dentro. Ora va avanti, fino a nove, solo quando serve. I tre casi ammessi nei test sono tolti.
+  In scolo_0 e scolo_1 mancavano quattro forme del muro (lo spigolo rotto, l'architrave, la cornice): aggiunte a mano in `inseguimento_forme_lei.json` e nel suo generatore.
+  Nel tuffo il vertice da 1,1 cm sfiorava un gioco appeso al cielo della sala, a 3,5 m: quei giochi ora il test non li guarda. Alla grata il test misura i tre colpi col saluto spento.
+- **Per la morte col viso**: `in_fila` (4,0 s: tac 0,80, si_allontana 1,5, piega 2,45, tac_2 3,30, palpebra 3,55) per i rumori; `abbraccia` ora dura 4,2 s e il viso arriva a 3,0.
+- File di altri toccati, poche righe: `acqua_di_lei.gd` e `sala_inseguimento.gd` (`_anima`), `morbidezza_lei.gd` (i giri).
+- **Ritocchi dopo la prima unione**: le pieghe delle dita sono pieghe di pelle, non più linee squadrate (`dita_da_vicino.jpg`). La campana non luccica più a puntini.
+  Guardato l'ombrello della torre a braccia alzate, coi loro nastri spenti: il corpetto copre (`ombrello_torre.jpg`).
+- **Le radici** (`Medusa_Radici`, un pezzo e un materiale in più: `medusa_radici.py`, `medusa_radici.gdshader`): ognuno dei 25 tentacoli nasce da un colletto che si apre nella
+  gelatina e finisce a dita; al centro il manubrio, un volant di carne scura che pulsa col battito. Seguono la campana quando si stringe o si schiaccia (`CorpoLei`).
+  Campana e fodera un po' più leggere, per restare sotto i 92.000 triangoli in vista. Scatti: `ombrello_radici.jpg`, a metà discesa e all'arrivo.
+  Nota: in vita, dove la pelle entra nella campana, c'è un bordo a zig-zag nella posa al bordo; c'era già nel modello di partenza e non l'ho toccato.

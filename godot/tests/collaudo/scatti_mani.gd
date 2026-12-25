@@ -202,7 +202,7 @@ func _run() -> void:
 						tq += 1.0 / float(Engine.get_meta(&"passo_scatti", 1.0))
 					await _scatto("%s_%03d" % [nome, int(q7)])
 			"corpo":
-				# corpo:<trema|avvisa|scrolla|a_vuoto>:<fotogrammi;fotogrammi>  i momenti in cui il corpo ti tradisce
+				# corpo:<trema|mano_vuota|avvisa|scrolla|a_vuoto>:<fotogrammi;fotogrammi>  i momenti in cui il corpo ti tradisce
 				if v[1] == "trema":
 					c.prese.ti_riporta()
 				else:

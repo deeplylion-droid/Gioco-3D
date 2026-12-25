@@ -75,3 +75,14 @@ Scatti: `E_disegni_falsi.jpg`.
   da solo e scopre il vero. Scatto: `L_j3_tre_strati.jpg`.
 - **Quadro dell'appello:** due classi con lo stesso nome in `ottanta`. Vale quella dei bambini; la nostra è in `scripts/racconto/scartati/`.
 - **Orme:** tolta la fila dietro l'angolo della scala, dove non c'è luce radente.
+- **La flotta sull'acqua vera:** a terra fino al blackout; al buio, a piscina vuota, non si vede; quando `RicordoSala` l'ha riempita e nessuno la guarda, galleggia. Il livello
+  si legge ogni volta da `Piscina/AcquaPozza` (`get_surface_height`), mai un numero fisso. Prova nel livello intero: `test_flotta_a_galla.gd`.
+- **Le lastre, le tacche, la riga alta e le orme nelle rapide** le hanno fatte `infermeria`, `materiali` e `rapide`.
+- **Giro del labirinto senza fermarsi** (`giro_labirinto.gd`, 17,7 s): coi fogli A3 la freccia si leggeva per 0,2-0,5 s. Ora i fogli sono da 48 cm, la freccia è grossa, stanno
+  più in alto: centro a 1,25 m a sinistra e 1,37 m a destra, dove li copriva la lancia, e si leggono per 0,7-1,9 s. Il cubo del J4 è 35 cm a sinistra, fuori dalla lancia.
+- **Treccia rossa** (`innesti/torre/33_racconto_treccia.tscn`): dal ferro della lanterna a (25,15, -5,0) fino a quota 10, spessa 19 cm (a 9 cm non si vedeva). Guardata da più
+  di 12 m sale di 30 cm, poi sparisce quando non la si guarda più. La vede circa il 40% dei posti di ogni piano fino a -9. Prova: `test_treccia.gd`.
+- **Metro delle altezze** per la torre: `Contrassegni.metro()`, 0,62 x 1,50 m, centro a 1,15 m da terra. Le tacche finiscono alle altezze dell'infermeria. Montato sul muro ovest,
+  a sinistra di chi entra (`innesti/torre/34_racconto_metro.tscn`).
+Scatti: `M_labirinto_treccia_metro.jpg`.
+- **Test dal livello vero:** aspettano gli innesti con `tests/squadre/racconto/attesa.gd` e, se manca qualcosa, finiscono in 90 s. Nuovo: `test_targhette.gd`.

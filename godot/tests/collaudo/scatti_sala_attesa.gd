@@ -16,6 +16,8 @@ const VISTE := {
 	"est": [Vector3(0.9, 0, 0.9), Vector3(3.1, 1.0, 1.4)],
 	"ovest": [Vector3(0.6, 0, 1.2), Vector3(-3.2, 1.1, -0.6)],
 	"nord": [Vector3(-1.2, 0, -1.5), Vector3(-2.2, 1.0, -3.2)],
+	"soffitto": [Vector3(0.3, 0, -1.3), Vector3(0.2, 2.6, 1.2)],
+	"grata": [Vector3(0.75, 0, 0.55), Vector3(0.9, -0.1, 1.35)],
 	"bambola": [Vector3(0.45, 0, -1.15), Vector3(0.12, 0.72, -2.1)],
 	"tacche": [Vector3(-1.45, 0, 1.75), Vector3(-1.5, 1.45, 3.2)],
 	"occhio": [Vector3(-0.2, -0.75, -1.05), Vector3(-0.16, 0.56, -0.42)],
@@ -53,6 +55,11 @@ func _run() -> void:
 	var env := WorldEnvironment.new()
 	env.environment = RiscaldamentoShader.ambiente()
 	add_child(env)
+	if "svelto" in a:
+		env.environment.ssil_enabled = false
+		env.environment.ssao_enabled = false
+		env.environment.ssr_enabled = false
+		env.environment.volumetric_fog_enabled = false
 	inf = (load("res://scenes/risalita/infermeria.tscn") as PackedScene).instantiate() as Node3D
 	add_child(inf)
 	await get_tree().process_frame
@@ -82,6 +89,21 @@ func _run() -> void:
 				await _aspetta(150)
 			"lastra":
 				(inf.get_node(^"Negatoscopio") as Negatoscopio).con_radiografia = true
+			"passa":
+				# (sotto la grata: a.[4] secondi della corsa)
+				(inf.get_node(^"Pozzetto") as PozzettoInfermeria).passa()
+				for tt in [0.9, 2.9, 4.9]:
+					while (inf.get_node(^"Pozzetto") as PozzettoInfermeria)._t < tt:
+						await get_tree().process_frame
+					for v in ["soffitto", "grata"]:
+						_guarda(VISTE[v])
+						var pz := inf.get_node(^"Pozzetto") as PozzettoInfermeria
+						pz.process_mode = Node.PROCESS_MODE_DISABLED
+						await _aspetta(4)
+						await RenderingServer.frame_post_draw
+						get_viewport().get_texture().get_image().save_png(cart.path_join("passa_%s_%.1f.png" % [v, tt]))
+						pz.process_mode = Node.PROCESS_MODE_INHERIT
+				continue
 			"buio", "dopo":
 				if sa:
 					if st == "buio":

@@ -34,6 +34,16 @@ func _carica(parti: Array, raggio := 22.0) -> Node3D:
 	var r: Node3D = await ps.carica(get_tree(), parti)
 	g = ps.giocatore
 	g.camera.make_current()
+	if "Tecnici/Ambienti/SalaPompe" in parti:
+		# (le insegne le crea tecnici.gd, che qui non c'è)
+		var cuore := CuorePompe.new()
+		cuore.name = "CuorePompe"
+		r.get_node(^"Tecnici").add_child(cuore)
+		var stanza := r.get_node(^"Tecnici/Ambienti/SalaPompe") as Node3D
+		cuore.costruisci(stanza)
+		cuore.global_transform = stanza.global_transform
+		ps.sempre.append(cuore)
+		await get_tree().process_frame
 	var regia := RegiaAttoUno.new()
 	regia.name = "Regia"
 	ps.sempre.append(regia)
@@ -181,10 +191,12 @@ func _fischietto() -> void:
 
 
 func _pala() -> void:
-	var r: Node3D = await _carica(["Tecnici/Ambienti/CameraOnde", "Tecnici/LuciTecnici", "Tecnici/Atmosfera", "Tecnici/Acqua"], 7.0)
-	var p := (r.find_child("PALA_2", true, false) as Node3D).global_position
-	print("SCATTO pala a ", p)
-	await _evento(r, &"onde_pala", Vector3(p.x - 2.6, p.y - 0.4, p.z + 0.6), p, [20, 40])
+	var r: Node3D = await _carica(["Tecnici/Ambienti/CameraOnde", "Tecnici/LuciTecnici", "Tecnici/Atmosfera", "Tecnici/Acqua"], 9.0)
+	_luci_tecnici(r)
+	var b := Vista.ingombro(r.find_child("PALA_2", true, false) as Node3D)
+	var c := b.get_center()
+	print("SCATTO pala ", b)
+	await _evento(r, &"onde_pala", Vector3(c.x - 3.4, -9.05, c.z + 1.2), c, [20, 40])
 
 
 func _secchio() -> void:
@@ -202,6 +214,7 @@ func _cam3() -> void:
 	if c == null or not c.acceso:
 		print("SCATTO cam3 manca")
 		return
+	print("SCATTO carta ", c.angolo)
 	c._monta()
 	ps.sempre.append(c)
 	var tubo := c.monitor.get_node(c.monitor.luce_path) as Node3D
@@ -263,6 +276,43 @@ func _infermeria() -> void:
 	await _scatta("attesa_0", 10)
 	regia._punto_di(&"infermeria_attesa").partito.emit()
 	await _scatta("attesa_1", 6)
+
+
+func _tenda() -> void:
+	var casa := await _zona("res://scenes/risalita/infermeria.tscn")
+	var c := casa.find_child("CerottoOrsetto", true, false) as Node3D
+	c.visible = true
+	_da(Vector3(0.5, 0.0, 1.7), Vector3(2.3, 1.6, 1.4))
+	await _scatta("tenda_0", 14)
+	casa.find_child("Punto_infermeria_tenda", true, false).partito.emit()
+	await _scatta("tenda_1", 27)
+	RegiaCamera.scena(&"scatto", Transform3D(Basis.looking_at(Vector3(0.1, -0.35, 1.0), Vector3.UP), c.global_position + Vector3(-0.08, 0.22, -0.6)), 34.0)
+	g.water_pack.view_model.visible = false
+	Corpo.di(g).visible = false
+	await _scatta("tenda_2_orsetto", 12)
+
+
+func _ciabatte() -> void:
+	var casa := await _zona("res://scenes/rapide/rapide.tscn") as RapideGioco
+	casa.progresso = 4
+	var regia: RegiaZone = null
+	for n in casa.get_children():
+		if n is RegiaZone:
+			regia = n
+	var pas := regia.get_node(^"PastelloPedana") as Node3D
+	pas.visible = true
+	_da(casa.to_global(RegiaZone.PASTELLO + Vector3(1.1, 0.0, -0.9)), pas.global_position)
+	await _scatta("pastello", 12)
+	if OS.get_environment("SOLO") != "":
+		return
+	var p := regia._punto_di(&"rapide_ciabattine")
+	p.partito.emit()
+	_da(casa.to_global(Vector3(35.6, -0.8, 6.2)), p.global_position)
+	await _scatta("ciabatte_lontano", 12)
+	_da(casa.to_global(RegiaZone.CIABATTE + Vector3(-2.6, 0.0, -1.5)), p.global_position + Vector3(0, -0.1, 0))
+	g.water_pack.view_model.visible = false
+	Corpo.di(g).visible = false
+	await _scatta("ciabatte_vicino", 10)
 
 
 func _lente() -> void:

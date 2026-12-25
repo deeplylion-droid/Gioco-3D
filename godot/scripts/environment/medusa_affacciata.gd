@@ -148,10 +148,15 @@ func _dopo_rebuild() -> void:
 			sk.add_child(_testa)
 			sk.move_child(_testa, _occhio.get_index())
 			_testa.target_node = _testa.get_path_to(_bersaglio)
+			var pm := PosaMinaccia.new()
+			pm.name = "PosaMinaccia"
+			sk.add_child(pm)
+			sk.move_child(pm, _testa.get_index() + 1)
+			pm.prepara(sk, _instance.find_child("AnimationPlayer", true, false) as AnimationPlayer, _testa)
 			pausa = PausaBambola.new()
 			pausa.name = "PausaBambola"
 			sk.add_child(pausa)
-			sk.move_child(pausa, _testa.get_index() + 1)
+			sk.move_child(pausa, pm.get_index() + 1)
 			pausa.prepara(sk, hash(name))
 			pausa.quanto = bambola
 		if volto == null:
@@ -232,6 +237,24 @@ func segui_con_la_testa(quanto := 1.0, secondi := 0.4) -> void:
 		_tw_testa.tween_callback(func(): _testa.active = false)
 
 
+## Le tre sagome della minaccia, una dopo l'altra: si allunga, si abbassa sul bordo come un ragno, sta ferma e poi scatta. Chi la fa
+## incombere chiede qui quale clip suonare al posto di [param nome] (le altre clip restano com'erano).
+const MINACCE: Array[StringName] = [&"inseguimento/incombe", &"inseguimento/incombe_ragno", &"inseguimento/incombe_ferma"]
+static var _minaccia := -1
+
+
+static func clip_da_suonare(ap: AnimationPlayer, nome: StringName) -> StringName:
+	if nome != MINACCE[0]:
+		return nome
+	# (quale, lo decide la sua mente; se non ha un motivo, la prossima in fila. Mai la stessa due volte)
+	var k := Lei.sagoma(ap)
+	if k < 0 or k == _minaccia:
+		k = (_minaccia + 1) % MINACCE.size()
+	_minaccia = k
+	var n := MINACCE[k]
+	return n if ap.has_animation(n) else nome
+
+
 ## Nella vasca la palpebra è bagnata come la pelle (se material_map non sceglie un altro "M_palpebre").
 func _materiale_palpebre() -> Material:
 	if ResourceLoader.exists(MATERIALE_PALPEBRE_BAGNATA):
@@ -253,6 +276,32 @@ func gesto(nome: StringName, dopo: StringName = &"", fusione := 0.25) -> Diction
 	for m in a.get_marker_names():
 		segni[String(m)] = a.get_marker_time(m)
 	return segni
+
+
+const SEGNI_GESTI := "res://assets/lei/gesti.json"
+static var _segni := {}
+
+
+## I dati di un gesto (durata, segni, famiglia, occhi): res://assets/lei/gesti.json.
+static func dati_gesto(nome: StringName) -> Dictionary:
+	if _segni.is_empty() and FileAccess.file_exists(SEGNI_GESTI):
+		_segni = JSON.parse_string(FileAccess.get_file_as_string(SEGNI_GESTI))
+	return _segni.get(String(nome), {})
+
+
+## Per le prese: mette lei dove la clip [param nome] la vuole rispetto alla testa del giocatore ([param camera]). In «prende_viso» ti sta
+## davanti e ti guarda; in «abbraccia» è alle tue spalle, girata come te. Falso se la clip non dice dove sta la testa.
+func metti_presa(camera: Transform3D, nome: StringName) -> bool:
+	var o: Array = dati_gesto(nome).get("occhi", [])
+	if o.size() != 3:
+		return false
+	var avanti := -camera.basis.z
+	avanti.y = 0.0
+	avanti = avanti.normalized() if avanti.length() > 0.01 else Vector3.FORWARD
+	# (lei guarda verso +Z)
+	global_basis = Basis.looking_at(avanti if nome == &"abbraccia" else -avanti, Vector3.UP, true)
+	global_position = camera.origin - global_basis * Vector3(o[0], o[1], o[2])
+	return true
 
 
 ## Dove sta l'occhio adesso (coordinate del mondo, con lo sguardo applicato).

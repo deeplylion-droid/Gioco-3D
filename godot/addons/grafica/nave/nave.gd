@@ -495,7 +495,9 @@ func _guarda_intorno() -> void:
 
 ## Un fulmine a [param km]: subito il lampo, dopo 2,9 s per km il tuono. Radente: basso, da ovest, entra dagli oblò.
 ## [param azimut] in radianti, 0 verso +Z; NAN sceglie da sé (verso la meta, se qualcuno si è perso).
-func fulmine(quanto: float, km: float, radente := false, azimut := NAN) -> void:
+## [param elevazione] (radianti) e [param lungo] (secondi) fermano altezza e durata, con un impulso solo: per le scene scritte.
+## Con [param km] negativo il tuono non arriva.
+func fulmine(quanto: float, km: float, radente := false, azimut := NAN, elevazione := NAN, lungo := 0.0) -> void:
 	if _quiete_s > 0.0:
 		return
 	var riduci: bool = Grafica.valore("riduci_lampi")
@@ -509,14 +511,17 @@ func fulmine(quanto: float, km: float, radente := false, azimut := NAN) -> void:
 	_lampo_t = 0.0
 	_lampo_az = azimut
 	_lampo_el = deg_to_rad(21.0 if radente else _caso.randf_range(48.0, 72.0))
+	if not is_nan(elevazione):
+		_lampo_el = elevazione
 	_impulsi.clear()
 	# (al più tre impulsi, e mai più di tre al secondo)
 	var t := 0.0
-	for k in (1 if riduci else _caso.randi_range(2, 3)):
+	for k in (1 if riduci or lungo > 0.0 else _caso.randi_range(2, 3)):
 		var picco := _caso.randf_range(0.75, 1.0) * quanto * (1.0 if k == 0 else _caso.randf_range(0.6, 1.0))
-		_impulsi.append([t, picco, 0.35 if riduci else _caso.randf_range(0.05, 0.11), _caso.randf_range(-0.12, 0.12) if k else 0.0])
+		_impulsi.append([t, picco, lungo if lungo > 0.0 else (0.35 if riduci else _caso.randf_range(0.05, 0.11)), _caso.randf_range(-0.12, 0.12) if k else 0.0])
 		t += _caso.randf_range(0.34, 0.5) if k else _caso.randf_range(0.12, 0.24)
-	_tuoni.append([km * TUONO_S_PER_KM, clampf(quanto / (0.6 + km * 0.5), 0.1, 1.5), km])
+	if km >= 0.0:
+		_tuoni.append([km * TUONO_S_PER_KM, clampf(quanto / (0.6 + km * 0.5), 0.1, 1.5), km])
 	for s in _da_svelare:
 		var n: Node3D = s[0].get_ref()
 		if n:
@@ -586,6 +591,11 @@ func _muovi_fulmine(delta: float) -> void:
 
 
 # --- La grande onda --------------------------------------------------------------------------
+
+## La grande onda sta passando.
+func in_onda() -> bool:
+	return not is_nan(_onda_t)
+
 
 ## Se adesso si può ([method grande_onda]).
 func puo_grande_onda() -> bool:

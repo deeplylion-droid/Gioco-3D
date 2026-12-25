@@ -276,7 +276,8 @@ def pose_strada(arm, t):
     # all'asciutto, in mezzo alla strada, di spalle: non fa niente. Respira, il peso va piano da una parte all'altra. La testa è bassa e un poco
     # piegata, come chi aspetta qualcosa. Non si volta mai.
     u = in_piedi(arm, t, 7.0, chino=-12.0, giu=-GINOCCHIA, coda=0.06)
-    membra(arm, {'L': ((.30, -.10, -1), (.10, -.24, -1), (.02, -.20, -1)), 'R': ((-.30, -.10, -1), (-.10, -.24, -1), (-.02, -.20, -1))})
+    # (le braccia strette ai fianchi: nella fila di fianco a lui si deve passare)
+    membra(arm, {'L': ((.08, -.16, -1), (-.10, -.42, -1), (-.16, -.30, -1)), 'R': ((-.08, -.16, -1), (.10, -.42, -1), (.16, -.30, -1))})
     ruota(arm, 'collo', (1, 0, 0), 10.0); ruota(arm, 'testa', (1, 0, 0), 8.0); ruota(arm, 'testa', (0, 1, 0), 9.0 + 1.5 * math.sin(u)); bocca(arm, 3.0)
 
 

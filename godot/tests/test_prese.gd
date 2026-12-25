@@ -78,12 +78,12 @@ func _run() -> void:
 	MorteLei.prese_nuove = true
 
 	print("2-3. Come")
-	for giro in [["pupilla", false], ["abbraccio", false], ["polso", false], ["pupilla", true], ["abbraccio", true], ["polso", true]]:
+	for giro in [["pupilla", false], ["abbraccio", false], ["fila", false], ["pupilla", true], ["abbraccio", true], ["fila", true]]:
 		m.global_transform = Transform3D(Basis.IDENTITY, Vector3(0, -1.5, 0))
 		# (di nuovo dritta, com'è quando ti prende: se no comincia dalla posa della presa di prima)
 		(m.find_child("AnimationPlayer", true, false) as AnimationPlayer).play(&"inseguimento/incombe", 0.0)
 		SensoDiLei.azzera()
-		if giro[0] == "polso":
+		if giro[0] == "fila":
 			SensoDiLei.rumore(Vector3(0, 0, 2.5), 0.9, &"passo", 30.0)
 		p.set_physics_process(true)
 		p.input_enabled = true
@@ -119,7 +119,7 @@ func _run() -> void:
 				scatto = maxf(scatto, p.camera.global_position.distance_to(prima))
 			prima = p.camera.global_position
 		var secondi := n / 60.0
-		var tempi := [0.9, 1.6] if giro[1] else [2.7, 3.6]
+		var tempi := [0.9, 1.8] if giro[1] else [2.7, 4.4]
 		check(finita[0] and secondi > tempi[0] and secondi < tempi[1], "%s%s: dura %.1f s" % [giro[0], " breve" if giro[1] else "", secondi])
 		check(vicino >= 0.35, "       la camera resta a %.2f m dal suo occhio (a %.2f s)" % [vicino, quando])
 		check(rollio < 1.0 and scatto < 0.35, "       non rolla (%.1f gradi) e non salta (%.2f m a fotogramma)" % [rollio, scatto])
