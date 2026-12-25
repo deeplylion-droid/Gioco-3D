@@ -25,6 +25,10 @@ func _run() -> void:
 	Regista.attivo = true
 	Game.pause_on_focus_loss = false
 	Grafica.salva_su_disco = false
+	# LEGGERO=1: senza preparare torre ed effetti dietro la schermata di caricamento (col renderer software non ci stava in memoria)
+	if OS.get_environment("LEGGERO") == "1":
+		for m in [&"precarica_torre_spento", &"prepara_effetti_spento", &"oblo_senza_preparazione", &"morbidezza_spenta"]:
+			Engine.set_meta(m, true)
 	if _scatti != "":
 		DirAccess.make_dir_recursive_absolute(_scatti)
 		Grafica.applica_preset(OS.get_environment("PRESET") if OS.get_environment("PRESET") != "" else "basso")
