@@ -49,7 +49,10 @@ void fragment() {
 		float fronte = smoothstep(-0.12, 0.12, nave_onda.x * 1.5 - 0.25 - 0.5 * (0.5 - 0.5 * nave_onda.z * wp.x / 14.0)
 				+ 0.15 * (nave_fbm3(wp.xz * 0.5 + t) - 0.5));
 		float orlo = fronte * (1.0 - fronte) * 4.0;
-		vec3 mare = vec3(0.004, 0.05, 0.045) + vec3(0.05, 0.13, 0.12) * schiuma + vec3(0.12, 0.17, 0.17) * orlo;
+		vec3 mare = vec3(0.002, 0.024, 0.022) * (0.35 + 1.5 * nave_fbm3(wp.xz * 0.11 + t * 0.12))
+				+ vec3(0.03, 0.075, 0.07) * schiuma * (0.4 + 1.2 * nave_fbm3(p * 9.0 + t * 0.6)) + vec3(0.12, 0.17, 0.17) * orlo;
+		// grappoli di bolle che scappano verso l'orlo
+		mare += vec3(0.018, 0.034, 0.034) * smoothstep(0.72, 0.95, nave_rumore(wp.xz * vec2(7.0, 13.0) + vec2(-nave_onda.z * t * 8.0, 0.0))) * smoothstep(0.45, 0.7, nave_fbm3(wp.xz * 0.6 - t));
 		ALBEDO = mix(ALBEDO, vec3(0.0), fronte);
 		ALPHA = mix(ALPHA, 0.96, fronte);
 		EMISSION = mix(EMISSION, mare * (1.0 + 2.5 * lampo), fronte);

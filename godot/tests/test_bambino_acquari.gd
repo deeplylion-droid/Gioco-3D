@@ -41,6 +41,8 @@ func _run() -> void:
 	Game.pause_on_focus_loss = false
 	GameState.save_to_disk = false
 	GameState.reset_progress()
+	# (il furto della tessera e il deposito li prova test_deposito: qui il lettore si usa subito, con la tessera in tasca)
+	RisalitaGioco.deposito_attivo = false
 	get_tree().change_scene_to_file(LEVEL)
 	await _aspetta_livello()
 	check(enigma != null and b != null, "agli acquari c'è il bambino col cubo (BambinoAcquari)")

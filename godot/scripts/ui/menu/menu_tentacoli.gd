@@ -16,6 +16,9 @@ var quale_arriccia := 1
 ## Dove guarda l'occhio (mondo) e quanto (0: la posa).
 var guarda := Vector3.ZERO
 var sguardo := 0.0
+## La testa oltre la posa (radianti): di lato, in giù, inclinata.
+var testa := Vector3.ZERO
+var _testa := -1
 var _t := 0.0
 var _catene: Array[PackedInt32Array] = []
 var _occhio := -1
@@ -27,6 +30,7 @@ func _ready() -> void:
 	if sk == null:
 		return
 	_occhio = sk.find_bone("occhio")
+	_testa = sk.find_bone("testa")
 	for i in range(1, 22):
 		var c := PackedInt32Array()
 		for j in range(0, 12):
@@ -50,6 +54,10 @@ func _process_modification_with_delta(delta: float) -> void:
 	if quanto > 0.0:
 		for i in _catene.size():
 			_ondeggia(sk, _catene[i], i)
+	if _testa >= 0 and testa != Vector3.ZERO:
+		var p := sk.get_bone_global_pose(_testa)
+		var b := Basis(Vector3.UP, testa.x) * Basis(Vector3.RIGHT, testa.y) * Basis(Vector3.BACK, testa.z)
+		sk.set_bone_global_pose(_testa, Transform3D(b * p.basis, p.origin))
 	if _occhio >= 0:
 		_guarda(sk, delta)
 

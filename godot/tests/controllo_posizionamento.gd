@@ -30,8 +30,20 @@ const GALLEGGIANTI := ["Sala/Oggetti/ogg_ciambella_gonfiabile_76", "Sala/Oggetti
 const ZONE := [
 	{"scena": "res://scenes/sala_principale.tscn", "sotto": {"Sala": "sala", "Interni": "interni",
 			"Tecnici": "tecnici", "Piscina": "sala", "Vasche": "sala", "Vasca": "sala", "Gioco": "sala",
-			"Polaroid": "sala", "LuciSala": "sala", "BambiniBalconata": "sala", "Atmosfera": "sala", "CieloSala": "sala"}},
+			"Polaroid": "sala", "LuciSala": "sala", "BambiniBalconata": "sala", "Atmosfera": "sala", "CieloSala": "sala", "60_rapide_innesto": "rapide"}},
 	{"scena": "res://scenes/sala/torre/sala_torre.tscn", "zona": "torre"},
+	{"scena": "res://scenes/rapide/rapide.tscn", "zona": "rapide"},
+	# le rapide nella notte (il sole a terra, l'onda che sale) e dopo il giro (il gommone in cima al nastro, tutto allagato)
+	{"scena": "res://scenes/rapide/rapide.tscn", "zona": "rapide", "stato": "rapide_notte"},
+	{"scena": "res://scenes/rapide/rapide.tscn", "zona": "rapide", "stato": "rapide_dopo"},
+	# e montate nella sala: le due porte (aperte), i fogli, la paratia su F2
+	{"scena": "res://scenes/sala_principale.tscn", "zona": "rapide", "stato": "rapide_sala", "parti": ["60_rapide_innesto"]},
+	# la vasca dello show, per tappe (l'argano girato, il gommone scoppiato, la botola aperta): VascaShow.vai_alla_tappa
+	{"scena": "res://scenes/show/livello_show.tscn", "zona": "show", "stato": "show_bordo", "parti": ["VascaShow"]},
+	{"scena": "res://scenes/show/livello_show.tscn", "zona": "show", "stato": "show_isola", "parti": ["VascaShow"]},
+	{"scena": "res://scenes/show/livello_show.tscn", "zona": "show", "stato": "show_fine", "parti": ["VascaShow"]},
+	# le quinte dello show (nella sala le carica ZonaQuinte, solo dalle pozze in poi): la scena da sola
+	{"scena": "res://scenes/show_quinte/quinte_show.tscn", "zona": "show_quinte"},
 	# Le zone che cambiano dopo l'inizio, come le vede il giocatore (riscontro dell'utente sulla v0.3.8: gli
 	# acquari davanti al portone "tutto compenetrato o fluttuante"). Si prepara lo stato ([method _prepara]) e
 	# si controllano solo le parti elencate; i casi già trovati nello stato iniziale non si ripetono.
@@ -54,6 +66,10 @@ const ZONE := [
 	# come quando ci arriva (enigmi non risolti) e dopo (risolti)
 	{"scena": "res://scenes/sala_principale.tscn", "zona": "risalita", "stato": "risalita_arrivo", "parti": ["Risalita"]},
 	{"scena": "res://scenes/sala_principale.tscn", "zona": "risalita", "stato": "risalita_dopo", "parti": ["Risalita"]},
+	# infermeria (0.8.0): la sedia vuota col biglietto e il quadretto (TurnoInfermeria), e il risveglio sul lettino con le
+	# seggioline intorno, l'orsetto seduto e la tenda scostata (RicoveroInfermeria)
+	{"scena": "res://scenes/sala_principale.tscn", "zona": "risalita", "stato": "infermeria_turno", "parti": ["Risalita/Infermeria"]},
+	{"scena": "res://scenes/sala_principale.tscn", "zona": "risalita", "stato": "infermeria_ricovero", "parti": ["Risalita/Infermeria"]},
 	# gli oblò dei corridoi con lei dietro il vetro (ObloLei): ferma nella sua posa, coi tentacoli contro la vasca
 	{"scena": "res://scenes/sala_principale.tscn", "zona": "risalita", "stato": "risalita_oblo",
 			"parti": ["Risalita/ObloFiume", "Risalita/ObloPersonale", "Risalita/ObloServizio"]},
@@ -89,6 +105,11 @@ const ZONE := [
 			"parti": ["Gommoni"]},
 	{"scena": "res://scenes/sala/sottomarino/sala_sottomarino.tscn", "zona": "sottomarino", "stato": "sottomarino_t2",
 			"parti": ["Gommoni"]},
+	# la stazione (0.8.0): la grata calata e la porta stagna aperta nel muro, poi tutto chiuso alle spalle
+	{"scena": "res://scenes/sala/sottomarino/sala_sottomarino.tscn", "zona": "sottomarino", "stato": "stazione_disegno",
+			"parti": ["Stazione"]},
+	{"scena": "res://scenes/sala/sottomarino/sala_sottomarino.tscn", "zona": "sottomarino", "stato": "stazione_finita",
+			"parti": ["Stazione"]},
 	# il finale (0.5.0): i sei bambini nella stanza dopo la camera stagna, fermi al loro posto e col bambino col cubo
 	# venuto avanti a porgere il foglio. I bambini sono creature (esclusi da _mesh_visibili, come tutti): qui si controlla
 	# la stanza con loro dentro; piedi a terra, posti e distanze li controlla test_finale_tunnel
@@ -116,7 +137,7 @@ const SQUADRE := [
 	["ArredoRisalita", "enigmi"], ["Piscina/EnigmaGiocattoli", "enigmi"],
 ]
 const SQUADRE_ZONA := {"sala": "ambienti-1", "interni": "ambienti-1", "torre": "ambienti-2", "tecnici": "ambienti-2",
-	"risalita": "enigmi", "mascotte": "mascotte", "acquari": "enigmi", "giocattoli": "enigmi"}   # tecnici: tools/blender/ambienti2_*.py
+	"risalita": "enigmi", "mascotte": "mascotte", "acquari": "enigmi", "giocattoli": "enigmi", "show": "show-vasca"}   # tecnici: tools/blender/ambienti2_*.py
 ## Effetti a tempo (schizzi, getti, vapore, particelle): durano pochi secondi e si sovrappongono per natura, non sono
 ## oggetti di scena (riscontro di ambienti-1 sul controllo severo). Si riconoscono dalle parole del nome di un nodo
 ## del percorso o della classe del suo script: una parola che comincia con una di queste (vedi _parole). Non basta
@@ -356,6 +377,34 @@ func _controlla_scena(z: Dictionary) -> void:
 func _prepara(stato: String) -> void:
 	print("  stato: %s" % stato)
 	match stato:
+		"rapide_notte", "rapide_dopo", "rapide_sala":
+			var z := _radice as RapideGioco
+			if stato == "rapide_sala":
+				# (gli innesti si montano qualche fotogramma dopo la scena)
+				while not _radice.has_node(^"60_rapide_innesto"):
+					await get_tree().process_frame
+				var inn := _radice.get_node(^"60_rapide_innesto") as InnestoRapide
+				if inn.rapide == null:
+					inn._metti(false)
+				while inn.rapide == null:
+					await get_tree().process_frame
+				inn.porta_l1.apri()
+				inn.porta_t.apri()
+				for i in 90:
+					await get_tree().physics_frame
+				z = inn.rapide
+				# (la porta di T si apre solo col giro fatto: il gommone è in cima e tappa il nastro)
+				z.giro.gia_fatto()
+			elif z.giro == null or z.tubo == null:
+				await z.pronta
+			if stato == "rapide_notte":
+				z.sole.metti(-3.4, 1.0)
+				z.giro._notte(9.0)
+			elif stato == "rapide_dopo":
+				z.giro.gia_fatto()
+			for i in 10:
+				await get_tree().physics_frame
+			return
 		"interni_dopo":
 			# ambienti-1: docce aperte, armadietto sbattuto (a fine corsa, col metodo del gioco: gira sul cardine vero),
 			# tornello girato (120°), saracinesca aperta
@@ -372,6 +421,16 @@ func _prepara(stato: String) -> void:
 				if saracinesca and saracinesca.has_method(&"load_state"):
 					saracinesca.call(&"load_state", {"latched": true, "open": 1.0})
 			for i in 10:
+				await get_tree().physics_frame
+			return
+		"show_bordo", "show_isola", "show_fine":
+			# show-vasca: la zona com'è a ogni tappa, senza la regia che la muove
+			var show := _radice.get_node(^"VascaShow")
+			show.call(&"vai_alla_tappa", {"show_bordo": &"bordo", "show_isola": &"isola", "show_fine": &"palco"}[stato])
+			show.get(&"regia").call(&"ferma")
+			if stato == "show_fine":
+				show.call(&"apri_botola", true, true)
+			for i in 30:
 				await get_tree().physics_frame
 			return
 		"riordinato":
@@ -432,7 +491,7 @@ func _prepara(stato: String) -> void:
 			for i in 30:
 				await get_tree().physics_frame
 			return
-		"sottomarino_t0", "sottomarino_t1", "sottomarino_t2":
+		"sottomarino_t0", "sottomarino_t1", "sottomarino_t2", "stazione_disegno", "stazione_finita":
 			# il tunnel si costruisce tutto, poi i gommoni si fermano a un istante del dondolio (0, 1,9 e 4,3 s:
 			# su, giù e girati, con le corde che li seguono)
 			var tunnel := _radice as SalaSottomarino
@@ -442,7 +501,9 @@ func _prepara(stato: String) -> void:
 				if not tunnel.costruita:
 					tunnel.costruisci()
 				tunnel.set_physics_process(false)
-				tunnel.ferma_gommoni({"sottomarino_t0": 0.0, "sottomarino_t1": 1.9, "sottomarino_t2": 4.3}[stato])
+				tunnel.ferma_gommoni({"sottomarino_t0": 0.0, "sottomarino_t1": 1.9, "sottomarino_t2": 4.3}.get(stato, 0.0))
+				if stato.begins_with("stazione_") and tunnel.stazione:
+					tunnel.stazione.mostra(StringName(stato.trim_prefix("stazione_")))
 				# dove si cammina (coordinatore, 24 ottobre): tutte le banchine, la scala, il pontile e la camera stagna
 				# dell'approdo; i checkpoint del tunnel nascono solo costruendolo, quindi i punti li dà il tunnel
 				_semi.append_array(tunnel.punti_dove_si_cammina())
@@ -511,6 +572,25 @@ func _prepara(stato: String) -> void:
 			for e in _radice.find_children("*", "EnigmaPozze", true, false):
 				e.call(&"load_state", {"stato": EnigmaPozze.Stato.RISOLTO, "tolti": EnigmaPozze.GIUSTI})
 			for i in 240:
+				await get_tree().physics_frame
+			return
+		"infermeria_turno", "infermeria_ricovero":
+			_mostra_risalita()
+			var sm := _radice.get_node_or_null(^"Risalita/Infermeria")
+			var sala := sm.get(&"sala_attesa") as SalaAttesa if sm else null
+			if sala == null:
+				return
+			sm.get_node(^"Interruttore").set(&"powered", true)
+			if stato == "infermeria_turno":
+				sala.call(&"_vai_via")
+				(sm.get(&"turno") as TurnoInfermeria).get(&"_biglietto").set(&"visible", true)
+			else:
+				var ric := sm.get(&"ricovero") as RicoveroInfermeria
+				sala.siedi_al_suo_posto(sm.get(&"orsetto") as Node3D)
+				sala.in_cerchio(RicoveroInfermeria.CERCHIO)
+				ric.call(&"_taglia_tenda")
+				ric.call(&"_apri_tela", 1.0)
+			for i in 30:
 				await get_tree().physics_frame
 			return
 		"inseguimento_dopo":
@@ -2378,6 +2458,10 @@ func _confronta() -> void:
 	var eccezioni: Array = []
 	if FileAccess.file_exists(ECCEZIONI):
 		eccezioni = JSON.parse_string(FileAccess.get_file_as_string(ECCEZIONI))
+	# (0.8.0: ogni squadra ha i suoi casi voluti in un file suo, così le unioni non si scontrano)
+	for f in DirAccess.get_files_at("res://tests/eccezioni_080"):
+		if f.ends_with(".json"):
+			eccezioni.append_array(JSON.parse_string(FileAccess.get_file_as_string("res://tests/eccezioni_080/" + f)))
 	var note := {}
 	var note_senza_zona := {}
 	for e in eccezioni:

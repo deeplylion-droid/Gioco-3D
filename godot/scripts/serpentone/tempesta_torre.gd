@@ -48,9 +48,7 @@ func passi() -> Array:
 func _togli_soffitto() -> void:
 	name = "TempestaTorre"
 	var niente := ShaderMaterial.new()
-	var sh := Shader.new()
-	sh.code = "shader_type spatial;\nrender_mode unshaded;\nvoid fragment() { discard; }\n"
-	niente.shader = sh
+	niente.shader = load("res://shaders/serpentone/niente.gdshader")
 	var a := torre.find_child("torre_A", true, false) as MeshInstance3D
 	if a == null:
 		push_warning("TempestaTorre: torre_A non c'è")
@@ -312,8 +310,8 @@ func cedi(q: Vector3) -> void:
 	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	add_child(mi)
 	mi.position = Vector3(dove.x, Y0 - 0.2, dove.y)
-	_cadono.append({"nodo": mi, "v": Vector3.ZERO, "giro": Vector3(1.7, 0.6, 2.3), "fino": -19.6, "suono": &"cancello_fine", "tono": 2.3, "db": -2.0})
-	Audio.suona(&"cancello_fine", torre.global_transform * mi.position, 2.0, 2.0)
+	_cadono.append({"nodo": mi, "v": Vector3.ZERO, "giro": Vector3(1.7, 0.6, 2.3), "fino": -19.6, "suono": &"vetro_cede", "tono": 1.0, "db": 2.0})
+	Audio.suona(&"vetro_crepa", torre.global_transform * mi.position, 4.0)
 	if _tempesta:
 		# il lampo lo accende mentre passa
 		var t := sqrt(2.0 * maxf(Y0 - q.y - 2.0, 0.5) / 9.8)

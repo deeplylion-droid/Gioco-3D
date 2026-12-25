@@ -64,7 +64,7 @@ func _run() -> void:
 		_controlla(caduto, "attraversamento a %d m: se cadi in acqua e resti lì ti prende" % int(att[0]), ["preso %s" % caduto])
 	# le gallerie basse: entra accovacciato (2,3 m/s) con lei a 17,9 m, la attraversa senza fermarsi, esce e corre
 	for g in sala.ostacoli:
-		if g["tipo"] != "galleria":
+		if g["tipo"] != "galleria" or StazioneTunnel.usa(g):      # (la stazione: test_stazione.gd)
 			continue
 		var r: Array = await _galleria(g)
 		_controlla(not preso and float(r[0]) >= 7.95 and float(r[1]) > sala.distanza_presa,

@@ -1,0 +1,33 @@
+[[test]]
+nome = "Rapide: la strada, le due vie, la regola dell'asciutto"
+file = "test_rapide_strada.gd"
+
+[[test]]
+nome = "Rapide: riga del sale, traghetto, gola, agnellino"
+file = "test_rapide_scene.gd"
+
+[[test]]
+nome = "Rapide: la notte e il giro (tre partenze, mani, cintura, vista sotto i 58 gradi al secondo)"
+file = "test_rapide_giro.gd"
+
+[[test]]
+nome = "Rapide: le sette ripartenze"
+file = "test_rapide_ripartenze.gd"
+
+[[test]]
+nome = "Rapide montate nella sala: dalla sala pompe al fiume a piedi, porte, caricamento, liberazione"
+file = "test_rapide_innesto.gd"
+argomenti = "strada"
+
+[[test]]
+nome = "Rapide montate nella sala: le sette ripartenze"
+file = "test_rapide_innesto.gd"
+argomenti = "ripartenze"
+
+[[test]]
+nome = "Rapide: dalla gola d'ingresso alla pedana, a sette distanze dalle pareti"
+file = "test_rapide_ingresso.gd"
+
+[[test]]
+nome = "Rapide: i tre lampi, l'orma ripassata, il momento prima, le scaglie, il tubo"
+file = "test_rapide_stupore.gd"

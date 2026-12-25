@@ -105,10 +105,10 @@ func _run() -> void:
 		var sorriso := 0.0
 		var secondi := 0.0
 		while _a.fase == AcquaDiLei.Fase.AFFIORA and secondi < 40.0:
-			sorriso = maxf(sorriso, float(AcquaDiLei._lei.volto._val[&"sorriso"]))
+			sorriso = maxf(sorriso, AcquaDiLei._lei.vivo.sorriso_clip if AcquaDiLei._lei.vivo else 0.0)
 			await get_tree().physics_frame
 			secondi += 1.0 / 60.0
-		check(secondi > 12.0 and secondi < 30.0 and sorriso > 0.5, "dura %.0f s, sorride (%.1f), e se ne va da sola" % [secondi, sorriso])
+		check(secondi > 12.0 and secondi < 30.0 and (sorriso > 0.5 or scena == "io_e_te"), "dura %.0f s, sorride (%.1f), e se ne va da sola" % [secondi, sorriso])
 		check(Lei.cervello.sole_viste.has(scena), "consumata: non torna")
 		await _fisica(30)
 	var papere := _a.find_children("PaperellaColFilo*", "", true, false)

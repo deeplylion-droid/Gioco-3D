@@ -9,21 +9,24 @@ extends Node3D
 ##
 ## Indietro: MareEntra.mare_entra = false (l'àncora sfiora e basta); MareEntra.ancora_c_e = false (niente àncora).
 
-static var ancora_c_e := false
-static var mare_entra := false
+static var ancora_c_e := true
+static var mare_entra := true
 
 signal batte
 signal rotto
 
 const LONTANO := 5.0
 ## Il pannello che si rompe (s da, s a), a destra.
-const VETRO := Vector2(492.0, 498.0)
-const BATTE_DA := 503.0
+## (un riquadro intero fra due costole, a 498 e 501: prima era a 492-498, dove il muro è pieno e il colpo non si vedeva)
+const VETRO := Vector2(498.1, 500.9)
+const BATTE_DA := 506.0
 ## Entro qui (s) l'àncora ha battuto comunque: da SERRA_DA in poi l'oscillazione si affretta quanto serve per arrivarci.
-const SERRA_DA := 510.0
+const SERRA_DA := 512.0
 const BATTE_ENTRO := 540.0
 const PERNO := Vector3(-41.0, 12.0, 0.0)
-const FUNE := 37.5
+const FUNE := 42.6
+## Quanto l'àncora sporge verso il vetro, dal fusto alla punta della marra (m): è la punta che batte.
+const SPORGE := 2.0
 const PERIODO := 10.5
 const SALE := 0.60
 const SALE_IN := 14.0
@@ -119,6 +122,7 @@ func _fai_vetro() -> void:
 	_stella.mesh = st.commit()
 	var m := ShaderMaterial.new()
 	m.shader = load(MareFuori.DIR + "vetro_incrinato.gdshader")
+	m.set_shader_parameter(&"misura", Vector2(VETRO.y - VETRO.x, sala.imposta - y0))
 	_stella.material_override = m
 	_stella.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	_stella.set_meta(&"voluto", "la stella nel vetro dove batte l'ancora")
@@ -134,7 +138,7 @@ func _fai_tenda() -> void:
 		var x := float(i) / nx
 		var y := float(j) / ny
 		# dal vetro rotto a destra, di traverso, e giù sull'altra banchina
-		var s := lerpf(VETRO.x + 0.7, VETRO.y - 0.7, y) + (y - 0.5) * 2.2 * x
+		var s := lerpf(VETRO.x + 0.2, VETRO.y - 0.2, y) + (y - 0.5) * 2.2 * x
 		var u := lerpf(sala.muro, -sala.muro + 0.3, x)
 		var alto := 3.3 - 0.4 * absf(y - 0.5) * 2.0 - 2.9 * x * x
 		return sala._al(sala.punto(s), sala.destra(s), Vector2(u, sala.piano + alto))
@@ -155,6 +159,68 @@ func _fai_tenda() -> void:
 	_tenda.set_meta(&"voluto", "il mare che entra dal vetro rotto")
 	_tenda.visible = false
 	add_child(_tenda)
+	# gli spruzzi: dove cade e dove entra
+	for q in [[1.0, 90, 1.5, 2.6], [0.06, 30, 0.7, 2.0]]:
+		var g := GPUParticles3D.new()
+		g.name = "Spruzzi"
+		g.amount = q[1]
+		g.lifetime = 1.1
+		g.randomness = 0.6
+		g.visibility_aabb = AABB(Vector3.ONE * -6.0, Vector3.ONE * 12.0)
+		var pm := ParticleProcessMaterial.new()
+		pm.emission_shape = ParticleProcessMaterial.EMISSION_SHAPE_BOX
+		pm.emission_box_extents = Vector3(0.5, 0.15, q[2])
+		var via := -sala.destra(_mezzo())
+		pm.direction = via + Vector3.UP * 1.1
+		pm.spread = 38.0
+		pm.initial_velocity_min = 1.0
+		pm.initial_velocity_max = float(q[3]) * 1.6
+		pm.gravity = Vector3(0, -6.0, 0)
+		pm.scale_min = 0.5
+		pm.scale_max = 1.6
+		pm.scale_curve = _curva([[0.0, 0.35], [1.0, 1.0]])
+		pm.alpha_curve = _curva([[0.0, 0.0], [0.12, 1.0], [1.0, 0.0]])
+		g.process_material = pm
+		var qm := QuadMesh.new()
+		qm.size = Vector2.ONE * 0.9
+		qm.material = _mat_spruzzo()
+		g.draw_pass_1 = qm
+		g.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		g.set_meta(&"voluto", "gli spruzzi del mare che entra")
+		_tenda.add_child(g)
+		g.global_position = sala.to_global(p.call(int(float(q[0]) * nx), ny / 2))
+
+
+static func _curva(punti: Array) -> CurveTexture:
+	var c := Curve.new()
+	for q in punti:
+		c.add_point(Vector2(q[0], q[1]))
+	var t := CurveTexture.new()
+	t.curve = c
+	t.width = 32
+	return t
+
+
+static func _mat_spruzzo() -> StandardMaterial3D:
+	var m := StandardMaterial3D.new()
+	m.resource_name = "spruzzo_mare"
+	m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	m.billboard_mode = BaseMaterial3D.BILLBOARD_PARTICLES
+	m.vertex_color_use_as_albedo = true
+	m.albedo_color = Color(0.42, 0.50, 0.52, 0.34)
+	var g := Gradient.new()
+	g.colors = PackedColorArray([Color(1, 1, 1, 1), Color(1, 1, 1, 0.45), Color(1, 1, 1, 0)])
+	g.offsets = PackedFloat32Array([0.0, 0.4, 1.0])
+	var gt := GradientTexture2D.new()
+	gt.gradient = g
+	gt.width = 64
+	gt.height = 64
+	gt.fill = GradientTexture2D.FILL_RADIAL
+	gt.fill_from = Vector2(0.5, 0.5)
+	gt.fill_to = Vector2(1.0, 0.5)
+	m.albedo_texture = gt
+	return m
 
 
 func _fai_marea() -> void:
@@ -247,7 +313,7 @@ func ampiezza() -> float:
 func _dondola(delta: float) -> void:
 	var w := TAU / PERIODO
 	var s := sala._s_bersaglio
-	var tocca := absf(_punto().x + 0.9 - PERNO.x)
+	var tocca := absf(_punto().x + SPORGE - PERNO.x)
 	if mare_entra and ancora_c_e and s > 470.0 and s < BATTE_DA + 30.0 and sala.attivo:
 		# la fase si corregge di nascosto, del 12% al massimo, perché il colpo cada quando sei passato
 		var manca := maxf(BATTE_DA + 1.5 - s, 0.0) / maxf(sala._v_bersaglio, 2.5)
@@ -291,7 +357,7 @@ func _mostra_pannello(si: bool) -> void:
 ## Il buco nel vetro: centro nel mondo e raggio.
 func _buco() -> Vector4:
 	var p := _punto()
-	return Vector4(p.x, p.y, p.z, 2.6)
+	return Vector4(p.x, p.y, p.z, 1.75)
 
 
 func _rompi() -> void:

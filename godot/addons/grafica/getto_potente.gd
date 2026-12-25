@@ -17,6 +17,9 @@ extends Node3D
 
 const NUCLEO := preload("res://addons/grafica/getto_nucleo.gdshader")
 const COLONNA := preload("res://addons/grafica/colonna_aspirata.gdshader")
+## Quanto si accendono da soli, in una stanza quasi nera, gli schizzi dove cade il getto: di seguito e nel colpo d'arrivo.
+const AL_BUIO := 0.14
+const AL_BUIO_COLPO := 0.4
 const VENTAGLIO := preload("res://addons/grafica/ventaglio_getto.gdshader")
 const GOCCIA_CHIARA := preload("res://addons/grafica/goccia_chiara.gdshader")
 
@@ -35,7 +38,7 @@ const STILI := {
 		"velocita": 27.0, "volo": 1.05,
 		"raggio": 0.05, "allarga": 0.95, "sfalda": 0.5, "bianco": 0.04,
 		"spruzzo": 700, "nebbia": 50, "nebbia_dim": 0.75,
-		"ventaglio": 1.5, "schizzi": 1000, "lame": 140, "goccioloni": 160, "rivoli": 120, "impatto_vel": 10.0,
+		"ventaglio": 1.5, "schizzi": 420, "lame": 24, "goccioloni": 220, "rivoli": 160, "impatto_vel": 5.2,
 		"nebbia_resta": 80, "bagnato": 1.8,
 		"rinculo": 0.08, "rinculo_avvio": 1.6, "vibra": 0.012, "scossa": 0.009, "strattoni": 0.028,
 		"carica": 0.35,
@@ -93,6 +96,7 @@ var _spruzzava := false
 var _colpo := 0.0          # il colpo (1 -> 0): la lancia sale di 3 gradi e torna
 var _materia := &""
 var _tinte_impatto: Array = []
+var _chiara_impatto: ShaderMaterial
 var _ventaglio: MeshInstance3D
 var _ventaglio_mat: ShaderMaterial
 var _ventaglio_k := 0.0
@@ -193,9 +197,26 @@ func aggancia(p_pack: Node) -> void:
 	chiara.set_shader_parameter(&"rim_light", 0.8)
 	for p in _spruzzi + [_bocca]:
 		(p.draw_pass_1 as QuadMesh).material = chiara
+	# Le gocce che corrono dentro il getto (e lo schizzo di serie) erano quelle azzurre piene della prima versione: strisce
+	# di vernice. Ora sono la stessa acqua del resto, più leggere.
+	var dentro := chiara.duplicate() as ShaderMaterial
+	dentro.set_shader_parameter(&"opacity", 0.9)
+	for nome: StringName in [&"jet_particles", &"splash_particles"]:
+		var vecchie := pack.get(nome) as GPUParticles3D
+		if vecchie:
+			var q := QuadMesh.new()
+			q.size = Vector2.ONE      # (la grandezza la dà la particella, come alla sfera di prima)
+			q.material = dentro
+			if nome == &"jet_particles":
+				q.material = dentro.duplicate()
+				(q.material as ShaderMaterial).set_shader_parameter(&"moto_z", true)
+				_tinte.append([q.material, Color(0.88, 0.94, 1.0)])
+			vecchie.draw_pass_1 = q
+	_tinte.append([dentro, Color(0.88, 0.94, 1.0)])
 	_tinte.append([chiara, Color(0.88, 0.94, 1.0)])
 	# Quelle dell'impatto, che rimbalzano verso chi spara, spariscono prima di arrivare alla camera.
 	var chiara_impatto := chiara.duplicate() as ShaderMaterial
+	_chiara_impatto = chiara_impatto
 	chiara_impatto.set_shader_parameter(&"vicino_camera", VICINO.sparisce_gocce)
 	for p in [_schizzi, _lame, _goccioloni, _rivoli]:
 		(p.draw_pass_1 as QuadMesh).material = chiara_impatto
@@ -279,15 +300,17 @@ func _crea_particelle() -> void:
 		_aggiungi(nb)
 		_nebbie.append(nb)
 	# Impatto: ventaglio di schizzi, lame d'acqua, goccioloni che tornano indietro, rivoli che colano.
-	_schizzi = WaterParticles.make_droplets(s.schizzi, 0.75, Vector2(0.014, 0.075) * (1.3 if stile == "B" else 1.0))
+	# (gocce corte che rimbalzano e ricadono ad arco: lunghe e veloci sembravano le scintille di un petardo)
+	_schizzi = WaterParticles.make_droplets(s.schizzi, 0.95, Vector2(0.016, 0.034) * (1.3 if stile == "B" else 1.0))
 	var sm: ParticleProcessMaterial = _schizzi.process_material
-	sm.spread = 75.0
+	sm.spread = 62.0
+	sm.gravity = Vector3(0, -12.0, 0)
 	sm.initial_velocity_min = s.impatto_vel * 0.35
 	sm.initial_velocity_max = s.impatto_vel
 	sm.emission_shape = ParticleProcessMaterial.EMISSION_SHAPE_SPHERE
 	sm.emission_sphere_radius = s.ventaglio * 0.12
 	_aggiungi(_schizzi)
-	_lame = WaterParticles.make_droplets(s.lame, 0.35, Vector2(0.016, 0.34) * (1.25 if stile == "B" else 1.0))
+	_lame = WaterParticles.make_droplets(s.lame, 0.3, Vector2(0.016, 0.13) * (1.25 if stile == "B" else 1.0))
 	var lm: ParticleProcessMaterial = _lame.process_material
 	lm.spread = 60.0
 	lm.initial_velocity_min = s.impatto_vel * 0.6
@@ -296,7 +319,7 @@ func _crea_particelle() -> void:
 	lm.emission_sphere_radius = s.ventaglio * 0.1
 	_aggiungi(_lame)
 	# Goccioloni: allungati e pesanti, cadono prima di arrivare alla camera (niente dischi tondi).
-	_goccioloni = WaterParticles.make_droplets(s.goccioloni, 1.1, Vector2(0.02, 0.1) * (1.2 if stile == "B" else 1.0))
+	_goccioloni = WaterParticles.make_droplets(s.goccioloni, 1.1, Vector2(0.022, 0.05) * (1.2 if stile == "B" else 1.0))
 	var gm: ParticleProcessMaterial = _goccioloni.process_material
 	gm.spread = 45.0
 	gm.initial_velocity_min = 1.5
@@ -504,6 +527,8 @@ func _aggiorna_impatto(colpisce: bool, delta: float) -> void:
 	_materia_colpita()
 	_impatto_da_vicino(punto)
 	_aggiorna_ventaglio(true, punto, normale, delta)
+	for m: ShaderMaterial in [_ventaglio_mat, _chiara_impatto]:
+		m.set_shader_parameter(&"minimo", AL_BUIO + AL_BUIO_COLPO * _colpo)
 	var stream = pack.get(&"stream")
 	var arrivo := _punto_getto(stream, 0.95)
 	var dentro := Vector3.ZERO

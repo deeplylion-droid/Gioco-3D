@@ -11,6 +11,8 @@ const NUMERI := 21
 const POSE := {
 	## mano molle, lungo il corpo
 	&"riposo": [6, 4, 0, 12, 14, 14, 5, 22, 12, 20, 2, 28, 14, 25, -4, 32, 16, 28, -10, 32, 16],
+	## abbandonata: di chi dormiva. Più aperta del riposo, le dita molli una diversa dall'altra
+	&"abbandonata": [-2, -4, 0, 8, 8, 6, -3, 14, 7, 11, 0, 22, 10, 13, 2, 26, 12, 9, 5, 20, 9],
 	## aperta, tesa: il palmo su un muro o su un vetro
 	&"aperta": [0, 0, 0, 0, 4, -4, 0, 2, 0, -4, 0, 2, 0, -4, 0, 2, 0, -4, 2, 2, 0],
 	## appoggiata: come aperta, ma le dita cedono

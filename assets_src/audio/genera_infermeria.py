@@ -11,6 +11,7 @@
 - applauso_bagnato: tre battute lente di mani bagnate e molli.
 - lei_tasta: il palmo che cerca sul grigliato (quattro varianti).
 - orecchio_cuore_loop, orecchio_stoffa_loop, orecchio_nenia: quello che si sente col fonendoscopio.
+- turno_campanello: il quadretto della sala d'attesa chiama il prossimo.
 - stanza_si_svuota: l'infermeria allagata che si svuota dalla grata (6 s).
 
 Solo sintesi, più i campioni CC0 di Kenney già usati. Deterministico. Uscita: godot/audio/infermeria/.
@@ -288,6 +289,22 @@ def svuota(rng):
     return fade(reverb(out, ir_piccola(), wet=0.2, dry=1.0, tail=True)[:n_of(8.0)], 0.02, 0.8)
 
 
+def turno(rng):
+    """Il campanello della sala d'attesa: due note piccole, la seconda un quarto di tono calante."""
+    k = n_of(2.4)
+    tt = t_axis(k)
+    x = np.zeros(k)
+    for da, m in ((0.0, SOL), (0.42, MI - 12 - 0.45)):
+        f = hz(m)
+        y = np.zeros(k)
+        for r, g, dec in ((1, 1.0, 0.9), (2.0, 0.35, 0.5), (3.01, 0.16, 0.3), (5.1, 0.07, 0.12)):
+            y += np.sin(2 * np.pi * f * r * tt) * g * np.exp(-tt * 3.2 / dec)
+        y *= 1 - np.exp(-tt / 0.003)
+        mix_into(x, y, n_of(da))
+    x = bp(_norm(x), 420, 3200, 2)          # un altoparlante da poco
+    return fade(reverb(x, ir_piccola(), wet=0.25, dry=0.9, tail=True)[:n_of(2.6)], 0, 0.5)
+
+
 def main():
     q = sys.argv[1:]
     def si(n):
@@ -312,6 +329,8 @@ def main():
         salva(CART, 'orecchio_cuore_loop', orecchio_cuore(R(150)), loudness=-20, corto=True, nota='il cuore dell\'agnellino')
         salva(CART, 'orecchio_stoffa_loop', orecchio_stoffa(R(151)), loudness=-28, nota='ovatta e mare')
         salva(CART, 'orecchio_nenia', orecchio_nenia(R(152)), loudness=-24, nota='la sigla dietro il muro')
+    if si('turno'):
+        salva(CART, 'turno_campanello', turno(R(170)), loudness=-24, corto=True, nota='chiamano il prossimo')
     if si('svuota'):
         salva(CART, 'stanza_si_svuota', svuota(R(160)), loudness=-17, nota='l\'infermeria che si svuota')
 

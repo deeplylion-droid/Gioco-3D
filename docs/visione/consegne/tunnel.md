@@ -6,25 +6,28 @@
 | Il mare fuori: cinque vetrate, scafo, raggi, alghe, neve, cose che affondano, riflessi e ombre dei lampi sul bagnato | `scripts/game/mare_fuori.gd`, `shaders/mare/` | `SalaSottomarino.vetrate = []` |
 | La prima volta che non ti guarda, e la miccia | `scripts/game/scene_tunnel.gd` | `SceneTunnel.entrata_di_vetro = false` |
 | Lei si mette in mezzo (fessura nella galleria a s 425) | `scene_tunnel.gd`, `scripts/game/occhio_mare.gd` | `SceneTunnel.occhio_abisso = false` |
+| **La stazione** (0.8.0), al posto della prima galleria bassa: campana di vetro, grata, 28 barchette (una per anno, `NottiVere.anni()`) e l'arancione nella vasca, quadro dell'appello (`QuadroAppello` di bambini-squalo; il mio con `quadro_mio = true`), disegno sul vetro, porta stagna, paratia nel canale | `scripts/game/stazione_tunnel.gd`, `shaders/mare/alghe_vetro.gdshader`, `assets_src/scarabocchi/stazione.py` | `StazioneTunnel.attiva = false` |
 | La partitura del finale | `scripts/game/partitura_finale.gd`, `shaders/finale/` | `SalaSottomarino.finale_050 = true`; una riga sola: `PartituraFinale.accese[&"ombra"] = false` |
 | Clip `tunnel/nuota`, `in_mezzo`, `in_mezzo_apre`, `commiato`, `saluta_loro` | `tools/blender/medusa_tunnel.py` → `medusa_tunnel.res` | |
-| F9: «L'abisso» e «Il portello»; checkpoint nuovi a s 400 (ordine 625) e s 535 (635) | `menu_prova.gd`, `assets/prova/` | `checkpoint_nuovi = []` |
+| F9: «La stazione», «L'abisso» e «Il portello»; checkpoint nuovi a s 211 (613, dentro la stazione), 224 (616), 400 (625) e 535 (635) | `menu_prova.gd`, `assets/prova/` | `checkpoint_nuovi = []` |
 
 ## Nella 0.7.0 e nella 0.8.0
 - **Accesi:** le vetrate e il mare, l'abisso, il portello coi tre giri, il commiato, lo specchio; poi `FinaleCulla.parti()` (racconto).
-- **Pronti ma spenti (0.8.0):** `SceneTunnel.entrata_di_vetro` (visto negli scatti, test verde), `MareEntra.ancora_c_e` e `MareEntra.mare_entra` (scritti, mai visti né provati).
-- La stanza che avevo fatto io resta dietro `PartituraFinale.stanza_mia` (scartata: la fa racconto). Le mani al volantino sono ancora un segnaposto.
+- **Accesi nella 0.8.0:** la stazione, `SceneTunnel.entrata_di_vetro`, l'àncora e il mare che entra (`MareEntra`, a s 498-501), le lampade che muoiono al passaggio di lei (`SalaSottomarino.lampade_muoiono`), le mani sul volantino e il corpo nello specchio (mani).
+- **Prima erano spenti:** `MareEntra.ancora_c_e` e `MareEntra.mare_entra` (scritti, mai visti né provati).
+- La stanza che avevo fatto io resta dietro `PartituraFinale.stanza_mia` (scartata: la fa racconto).
 - `test_finale_tunnel` e `test_finale_gioco` provano il finale del 15 novembre (`finale_050 = true`); quello nuovo sta in `test_finale_partitura` e `test_finale_culla`.
 
 ## Da fare per la 0.8.0
-- **0.8.0: capire i 4,5 m/s.** Nella curva a 268 m la velocità misurata del giocatore scende da 5,8 a circa 4,5 m/s: dopo una respinta la carica arriva in 32,6 s invece che in 15-20. C'era già prima di questo lavoro (commit 27cd5d48). Sospetto, non verificato: `_v_bersaglio` dipende dai fotogrammi. Per la 0.7.0 `test_tunnel_carica` ammette 35 s; poi torna a 25.
-- Accendere `entrata_di_vetro`; provare e guardare `MareEntra`; la fuga che spegne le lampade; la stazione, con l'appello e i `Contrassegni` di racconto (sette rossi, uno verde).
-- Mani: `Corpo.di(player).scala.su_volantino(nodo, raggio)` al posto del segnaposto; `CorpoOmbra` (`solo_ombra = false`) davanti allo specchio.
+- **I 4,5 m/s, risolti.** In curva la posizione proiettata sulla strada (una spezzata di 2 m) si ferma sugli spigoli e poi salta; il taglio a 12 m/s per fotogramma buttava via i salti, e chi correva a 5,8 m/s ne segnava 4,5. Ora i salti contano interi. `test_tunnel_carica` è tornato a 25 s.
+- Stazione, dal disegno di `tunnel_finale.md` (5) mancano: le tre bocchette da aspirare, il periscopio, il cubo a secco sulla panca, «ripeti il ritmo», il cerchio nell'acqua. Il volantino della grata è automatico (cala da sola).
+- Le mosse di lei (`Lei.mossa_tunnel()` di jilly-mente): sotto, doppia, veglia, e quella che ti supera e ti aspetta davanti. Oggi c'è solo la carica.
 - Acqua: `acqua_canale.tres` nel canale (`segue_uv`, `uv_metri` = (larghezza, 5)), `miccia` in metri al posto della mia striscia, `acqua_onde()` per far coincidere i riflessi.
 - Meccaniche: `LanternaViva.almeno(3.0)` quando si chiude il portello. Post-camera: il tremito ai morsi con `RegiaCamera.colpo`, `bordi_max = 0`.
 - `test_sottomarino_gioco` e `test_effetti_inseguimento`, fuori dalla CI, sono ancora da guardare.
 
 ## Firme per le altre squadre
+- `StazioneTunnel`: segnali `chiusa_dentro`, `appello`, `disegno_finito`, `cancellato`; `fase`; `SILENZIO` (50 s fra la grata e lei). Durante il silenzio l'audio è nel quadro «stazione»: niente suoni.
 - `OcchioMare.nuovo(46.0, 23.0)`, `.metti(centro, verso)`, `.apri(quanto, s)`, `.guarda(punto, s)`, `.stringi(pupilla, s)`, `.chiudi(s)`, `await .lampo(0.5)`, `.nel_mare`.
 - `PartituraFinale.sostituisci(&"riga", Callable)`, segnale `riga(nome, secondi)`, gruppo `partitura_finale`, `luogo(di lato, dal portello, alto)`.
 - `MedusaAffacciata.guarda(punto)` (Vector3.INF: torna a guardare il giocatore), `LeiTunnel.fuori(posa, clip)`, `.sposta_fuori(posa)`, `.clip(nome)`, `.quanta_luce(0..1)`.

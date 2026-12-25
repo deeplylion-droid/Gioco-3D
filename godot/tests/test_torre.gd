@@ -99,6 +99,7 @@ func _run() -> void:
 
 	print("1. La sala da sola")
 	var torre: SalaTorre = (load(TORRE) as PackedScene).instantiate()
+	torre.conta = false     # qui si provano gli scivoli uno per uno, con calma: la conta ha i suoi test (squadre/torre)
 	torre.crea_luci = false
 	get_tree().root.add_child(torre)
 	await _frames(3)

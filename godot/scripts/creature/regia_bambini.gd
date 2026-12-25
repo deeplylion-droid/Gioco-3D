@@ -15,6 +15,8 @@ const PAUSA := 180.0
 const TUBI_MASSIMO := 3
 
 static var attiva := true
+## Il bagnino in coda per il fiume lo si è già passato (BagninoInFila): una volta a partita.
+static var bagnino_passato := false
 static var _ultima := -1.0e12
 static var _tubi := 0
 
@@ -27,6 +29,7 @@ var _finito := false
 static func azzera() -> void:
 	_ultima = -INF
 	_tubi = 0
+	bagnino_passato = false
 
 
 static func _ora() -> float:
