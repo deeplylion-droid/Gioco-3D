@@ -809,6 +809,8 @@ var _affiora_k := 0.0
 var _affiora_dir := 1.0
 var _affiora_tempo := 1.1
 var _spruzzata_giocando := false
+var _affiora_gesto := false
+var _affiora_attesa := 0.0
 
 
 ## Esce solo fino alle spalle in [param punto], girata verso [param guarda], col busto sott'acqua e l'occhio
@@ -823,6 +825,7 @@ func affiora(punto: Node3D, guarda: Vector3, occhio_sul_pelo := 0.72, clip := "a
 	_fine_giro = false
 	_punto = punto
 	annuncio = &""
+	_affiora_attesa = 0.0
 	_spruzzata_giocando = false
 	_lei.reparent(self, false)
 	_viso_mano(false)
@@ -841,6 +844,11 @@ func affiora(punto: Node3D, guarda: Vector3, occhio_sul_pelo := 0.72, clip := "a
 	if guarda.distance_to(_lei.global_position) > 0.1:
 		_lei.look_at(guarda, Vector3.UP, true)
 	_lei.segui_con_la_testa(0.0, 0.01)
+	# (il gesto vero sale da sé: prima una mano, poi l'altra, poi l'occhio; senza, sale il nodo)
+	_affiora_gesto = not _lei.gesto(&"affiora", &"affacciata", 0.0).is_empty()
+	if _affiora_gesto:
+		_affiora_k = 1.0
+		_lei.global_position.y = _affiora_y
 	_lei.visible = true
 	_luce.reparent(self, false)
 	_brilla(true)
@@ -856,6 +864,10 @@ func affiora(punto: Node3D, guarda: Vector3, occhio_sul_pelo := 0.72, clip := "a
 func immergi(secondi := 0.9) -> void:
 	if fase == Fase.AFFIORA and _affiora_dir > 0.0:
 		_affiora_dir = -1.0
+		if _affiora_gesto and not _lei.gesto(&"scivola_sotto", &"affacciata", 0.15).is_empty():
+			# (sotto a 0,95 s: il nodo scende solo dopo, quando non si vede più)
+			_affiora_attesa = 0.95
+			secondi = 0.2
 		_affiora_tempo = maxf(secondi, 0.05)
 		_lei.segui_con_la_testa(0.0, 0.2)
 
@@ -863,6 +875,10 @@ func immergi(secondi := 0.9) -> void:
 func _affiorata(delta: float) -> void:
 	vicinanza = 0.85
 	punto_luce = _lei.global_position + Vector3.UP * 1.2
+	if _affiora_attesa > 0.0:
+		_affiora_attesa -= delta
+		_aggiorna_viso()
+		return
 	_affiora_k = clampf(_affiora_k + _affiora_dir * delta / _affiora_tempo, 0.0, 1.0)
 	var e := _affiora_k * _affiora_k * (3.0 - 2.0 * _affiora_k)
 	_lei.global_position.y = _affiora_y - AFFIORA_DA * (1.0 - e)
@@ -951,6 +967,13 @@ func _esci_mano() -> void:
 
 
 func _prendi() -> void:
+	# (la prima volta che ti tocca non uccide: «Ce l'hai»)
+	if CeLHai.puo(self):
+		var c := CeLHai.comincia(self)
+		if c:
+			_cambia(Fase.PRESA)
+			c.finito.connect(func() -> void: _scendi(false))
+			return
 	_ultima_presa = SensoDiLei.adesso()
 	_cambia(Fase.PRESA)
 	if modo == Modo.MANO:

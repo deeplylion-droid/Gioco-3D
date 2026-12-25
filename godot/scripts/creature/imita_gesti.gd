@@ -39,6 +39,68 @@ func rifai(clip: Dictionary) -> bool:
 
 func smetti() -> void:
 	t = -1.0
+	_dal_vivo = -1.0
+	_prima = -1.0
+
+
+## Dal vivo: fa quello che fai tu, [param dopo] secondi dopo, allo specchio (è di fronte: la tua sinistra è la sua destra).
+## Lo zero è dove guardi adesso.
+var _dal_vivo := -1.0
+var _zero := 0.0
+var _prima := -1.0
+## Quanti gesti tuoi (colpi di pompa, girate brusche) ha già rifatto dal vivo.
+var rifatti := 0
+
+
+func specchio(dopo := 0.5) -> void:
+	_dal_vivo = dopo
+	_prima = -1.0
+	rifatti = 0
+	active = true
+	var r := RegistroGesti.quando(0.0)
+	_zero = float(r.get("yaw", 0.0))
+
+
+## Una volta sola, prima di te: alza la mira e spara la sua lancia che non c'è, mentre tu stai fermo.
+func prima_di_te() -> void:
+	_prima = 0.0
+
+
+func _specchia(delta: float) -> void:
+	peso = move_toward(peso, 1.0, delta / 0.6)
+	var r := RegistroGesti.quando(_dal_vivo)
+	if _prima >= 0.0:
+		_prima += delta
+		# (il gesto che fai sempre: su, due colpi, giù)
+		_y = lerpf(_y, 0.0, 1.0 - exp(-8.0 * delta))
+		_p = lerpf(_p, 0.10 if _prima < 1.2 else 0.0, 1.0 - exp(-9.0 * delta))
+		_a_spruzzo(_prima > 0.35 and _prima < 0.62 or _prima > 0.80 and _prima < 1.02)
+		return
+	if r.is_empty():
+		return
+	var y := -wrapf(float(r.yaw) - _zero, -PI, PI)
+	var prima := _y
+	_y = clampf(y, -1.1, 1.1) * ampiezza
+	_p = clampf(float(r.pitch), -0.9, 0.7) * ampiezza
+	if absf(_y - prima) > 3.0 * delta:
+		_brusca = 0.25
+	elif _brusca > 0.0:
+		_brusca -= delta
+		if _brusca <= 0.0:
+			rifatti += 1
+	_a_spruzzo(float(r.getto) > 0.2)
+
+
+var _brusca := 0.0
+
+
+func _a_spruzzo(s: bool) -> void:
+	if s != _spruzza:
+		_spruzza = s
+		if s:
+			_rinculo = 1.0
+			rifatti += 1
+		spruzzo.emit(s)
 
 
 func durata() -> float:
@@ -53,6 +115,10 @@ func _v(campo: String, quando: float) -> float:
 
 
 func _physics_process(delta: float) -> void:
+	if _dal_vivo >= 0.0:
+		_specchia(delta)
+		_rinculo *= exp(-9.0 * delta)
+		return
 	var lungo := float(_c.n) * float(_c.dt) if not _c.is_empty() else 0.0
 	peso = move_toward(peso, 1.0 if t >= 0.0 and t < lungo + ritardo else 0.0, delta / 0.6)
 	if t < 0.0:
