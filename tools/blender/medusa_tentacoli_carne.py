@@ -120,7 +120,7 @@ def tentacolo(P, U, J, W, G, i, largo_k=0.80, spesso_k=0.64):
         tri = tri[:, ::-1]
         N2 = -N2
     T2 = tangenti(P2, N2, uv, tri)
-    return P2, N2, T2, uv, jj, ww, extra, tri
+    return P2, N2, T2, uv, jj, ww, extra, tri, L
 
 
 def normali(P, T):
@@ -151,6 +151,9 @@ def tangenti(P, N, U, T):
     return np.concatenate([A, np.sign((np.cross(N, A) * -B).sum(1))[:, None]], 1)
 
 
+ANELLI = []        # per tentacolo: (primo vertice, vertici per anello), per le radici (medusa_radici.py)
+
+
 def tentacoli(P, U, J, W, T):
     """Tutti e 25. Ritorna gli attributi nuovi (posizione, normale, tangente, uv, ossa, pesi, extra, triangoli)."""
     C = componenti(P, T)
@@ -158,6 +161,7 @@ def tentacoli(P, U, J, W, T):
     for c in range(C.max() + 1):
         r = tentacolo(P, U, J, W, None, np.where(C == c)[0])
         pezzi.append(r[:7] + (r[7] + base,))
+        ANELLI.append((base, r[8], len(r[0])))
         base += len(r[0])
     return [np.concatenate([p[k] for p in pezzi]) for k in range(8)]
 
