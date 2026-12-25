@@ -28,6 +28,8 @@ const GIRI := [[10, 12.0], [8, 8.0], [6, 5.0]]
 const NOTE := ["a", "b", "c", "d", "e", "f", "g", "h", "i", "l"]
 const ASCOLTO := 1.3
 const CERCA_MAX := 9.0
+## Da qui un rumore la fa voltare anche mentre cerca (un argano, non un passo).
+const RUMORE_FORTE := 0.7
 const _RICORDI := preload("res://scripts/game/stato_lei.gd")
 
 var acqua: AcquaDiLei
@@ -37,6 +39,8 @@ var ripari: Array[Node3D] = []
 var davanti := Vector3.INF
 ## Dopo quante volte di fila nello stesso riparo te lo porta via. L'ultimo riparo non lo toglie mai.
 var porta_via_dopo := 3
+## Note e secondi di ogni giro ([constant GIRI] se la stanza non ne vuole altri).
+var giri := GIRI
 var fase := Fase.FERMA
 var giro := 0
 var volte := 0
@@ -113,7 +117,7 @@ func _physics_process(delta: float) -> void:
 			elif acqua.fase == AcquaDiLei.Fase.AFFIORA and _t >= 2.2:
 				_comincia_a_contare()
 		Fase.CONTA:
-			var g: Array = GIRI[mini(giro, GIRI.size() - 1)]
+			var g: Array = giri[mini(giro, giri.size() - 1)]
 			var ogni: float = g[1] / g[0]
 			if _nota < int(g[0]) and _t >= _nota * ogni:
 				_canta(_nota, int(g[0]))
@@ -248,6 +252,11 @@ func _cerca(delta: float, p: Player) -> void:
 	faro.mira = _mira()
 	if _t < 1.3 or faro.visto:
 		return
+	# (un rumore mentre cerca: si volta subito lì)
+	var s := SensoDiLei.sentito_da(uscita.global_position, Callable(), true)
+	if float(s.valore) >= RUMORE_FORTE and (_meta >= _mete.size() or AcquaDiLei._in_pianta(_mete[_meta][0], s.dove) > 1.0):
+		_mete.insert(_meta, [s.dove, 0.9, null])
+		_sosta = 0.0
 	if _meta >= _mete.size() or _t > CERCA_MAX + (2.5 if _cucu_fatto else 0.0):
 		_giro_finito()
 		return

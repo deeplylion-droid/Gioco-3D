@@ -1,12 +1,13 @@
 extends Node
-## La conta del deposito giocata davvero, coi comandi (jilly-mente): quanto ci si nasconde e quanto ci si mette, dalla tessera al
-## montacarichi. "fretta": di corsa all'argano e poi nel canyon. "calma": gira l'argano, si nasconde quando cerca, va quando conta.
-## Uso: ... run.gd -- res://tests/misura_conta.gd [fretta|calma]
+## La conta del deposito giocata coi comandi (jilly-mente), dalla tessera al canyon nord. Tre giocatori: "calma" aspetta che conti,
+## "fretta" corre e si nasconde solo quando lei smette di contare, "ostinata" gira l'argano e non si nasconde mai.
+## Uso: ... run.gd -- res://tests/misura_conta.gd [calma|fretta|ostinata]
 
 const F := DepositoPremi.PIANO
 var p: Player
 var c: ContaDeposito
 var m: Montacarichi
+var argano: ArganoMontacarichi
 var _t := 0.0
 
 
@@ -36,9 +37,18 @@ func _vai(x: float, z: float) -> void:
 	Input.action_release(&"move_forward")
 
 
+func _gira_finche(si: Callable) -> void:
+	Input.action_press(&"interact")
+	argano.interact(p)
+	while m.stato != Montacarichi.Stato.FERMO_GIU and si.call() and not GameState.is_dying:
+		await _passo()
+	Input.action_release(&"interact")
+	await _passo()
+
+
 func _run() -> void:
 	var a := OS.get_cmdline_user_args()
-	var fretta: bool = a.size() > 1 and a[1] == "fretta"
+	var modo: String = a[1] if a.size() > 1 else "calma"
 	Game.pause_on_focus_loss = false
 	GameState.save_to_disk = false
 	GameState.reset_progress()
@@ -50,41 +60,51 @@ func _run() -> void:
 	r.add_child(s)
 	m = Montacarichi.new()
 	r.add_child(m)
+	argano = ArganoMontacarichi.new()
+	argano.montacarichi = m
+	r.add_child(argano)
+	argano.position = Vector3(-33.35, F + 1.15, DepositoPremi.Z0)
 	p = (load("res://scenes/player/player.tscn") as PackedScene).instantiate() as Player
 	r.add_child(p)
-	p.teleport(Vector3(-38.4, F + 0.05, 25.4))
+	# (davanti alla cassetta, in fondo alla rulliera)
+	p.teleport(Vector3(-39.0, F + 0.05, 23.9))
 	var t := TesseraRubata.new()
 	t.stato = TesseraRubata.Stato.RIPRESA
 	c = ContaDeposito.monta(s, t)
-	var scoperti := [0]
-	c.conta.scoperto.connect(func(_n: int) -> void: scoperti[0] += 1)
+	c.argano = argano
+	var preso := [false]
+	c.acqua.presa.connect(func() -> void: preso[0] = true)
 	var giri := [0]
-	c.conta.cerca.connect(func() -> void: giri[0] += 1)
-	if fretta:
-		Input.action_press(&"sprint")
-	await _vai(-38.0, 21.5)
-	await _vai(-33.35, 21.5)
-	m.chiama()
-	SensoDiLei.rumore(p.global_position, 0.9, &"leva", 20.0)
-	var tirata := _t
-	if fretta:
-		await _vai(-29.0, 21.4)
-		print("nel canyon a %.1f s, lei è in fase %s, ricerche viste %d" % [_t, ContaLei.Fase.keys()[c.conta.fase], giri[0]])
-	else:
-		await _vai(-34.6, 21.65)
-		Input.action_press(&"crouch")
-		var pronto := false
-		while _t < tirata + 60.0 and not GameState.is_dying:
+	c.conta.cerca.connect(func() -> void:
+		giri[0] += 1
+		var q: Vector3 = c.conta._mete[0][0]
+		print("  ricerca %d a %.1f s: guarda per prima cosa a %.1f m dall'argano; tu sei a %.1f; manca %.2f" % [giri[0], _t,
+				AcquaDiLei._in_pianta(q, argano.global_position), AcquaDiLei._in_pianta(p.global_position, argano.global_position), m.manca()]))
+	c.conta.scoperto.connect(func(n: int) -> void: print("  scoperto %d a %.1f s" % [n, _t]))
+	var nascosto := 0
+	if modo == "calma":
+		while c.conta.fase != ContaLei.Fase.CONTA:
 			await _passo()
-			pronto = pronto or m.stato == Montacarichi.Stato.FERMO_GIU
-			if pronto and c.conta.conta_adesso() and c.conta._t < 1.0:
-				break
+	else:
+		Input.action_press(&"sprint")
+	await _vai(-38.4, 21.5)
+	while m.stato != Montacarichi.Stato.FERMO_GIU and _t < 120.0 and not GameState.is_dying and not preso[0]:
+		await _vai(-33.35, 21.3)
+		if modo == "ostinata":
+			await _gira_finche(func() -> bool: return not preso[0])
+			break
+		await _gira_finche(func() -> bool: return c.conta.fase in [ContaLei.Fase.AFFIORA, ContaLei.Fase.CONTA])
+		if m.stato == Montacarichi.Stato.FERMO_GIU:
+			break
+		await _vai(-32.0, 21.5)
+		nascosto += 1
+		Input.action_press(&"crouch")
+		while c.conta.fase != ContaLei.Fase.CONTA and _t < 120.0 and not preso[0]:
+			await _passo()
 		Input.action_release(&"crouch")
-		await _vai(-29.0, 21.4)
-	await _vai(-27.7, 21.4)
-	await _vai(-27.7, 23.2)
-	await _vai(-23.4, 23.2)
-	print("%s: argano a %.1f s, davanti al montacarichi a %.1f s; ricerche %d, scoperto %d, preso %s; montacarichi %s" % [
-			"fretta" if fretta else "calma", tirata, _t, giri[0], scoperti[0], GameState.is_dying, Montacarichi.Stato.keys()[m.stato]])
+	var giu := _t
+	await _vai(-29.0, 21.4)
+	print("%s: cabina %s a %.1f s, nel canyon a %.1f s; nascosto %d volte, ricerche %d, scoperto %d, preso %s" % [modo,
+			"giù" if m.stato == Montacarichi.Stato.FERMO_GIU else "a %.2f" % m.manca(), giu, _t, nascosto, giri[0], c.conta.volte, preso[0]])
 	t.free()
 	get_tree().quit()

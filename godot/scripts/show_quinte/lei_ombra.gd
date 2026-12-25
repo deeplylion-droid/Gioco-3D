@@ -57,7 +57,7 @@ func _ready() -> void:
 	lampada.light_volumetric_fog_energy = 0.0
 	lampada.shadow_enabled = true
 	lampada.shadow_bias = 0.04
-	lampada.light_cull_mask = TeloOmbre.STRATO   # strati: fuori scena (il nodo è appena nato)
+	lampada.light_cull_mask = TeloOmbre.STRATO_TELO   # strati: fuori scena (il nodo è appena nato)
 	lampada.visible = false
 	lampada.set_meta(&"risveglio_ignora", true)
 	lampada.set_meta("grafica_priorita_ombra", 0)   # senza quest'ombra il teatro non esiste: resta anche al minimo
@@ -84,7 +84,7 @@ func _solo_ombra() -> void:
 	for n in lei.find_children("*", "GeometryInstance3D", true, false):
 		(n as GeometryInstance3D).cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY
 		# (le lampade dietro il telo accendono solo il suo strato: per farci ombra deve starci anche lei)
-		Strati.metti(n as GeometryInstance3D, (n as GeometryInstance3D).layers | TeloOmbre.STRATO)
+		Strati.metti(n as GeometryInstance3D, (n as GeometryInstance3D).layers | TeloOmbre.STRATO_TELO)
 	for n in lei.find_children("*", "Light3D", true, false):
 		(n as Light3D).visible = false
 	var l := lei.find_children("*", "Skeleton3D", true, false)
