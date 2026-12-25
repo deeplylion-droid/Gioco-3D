@@ -66,7 +66,7 @@ func _run() -> void:
 	for i in 20:
 		await get_tree().physics_frame
 	guai += _se(not sc.prese, "chi se ne va senza vederle resta scalzo")
-	guai += _se(TelevisoreTrascinato.CAVO[0].distance_to(TelevisoreTrascinato.DOVE + Vector3.UP * 0.12) > 0.25, "il cavo non parte dal televisore")
+	guai += _se(TelevisoreTrascinato.CAVO[0].distance_to(TelevisoreTrascinato.DOVE + Vector3.UP * 0.12) > 0.2, "il cavo non parte dal televisore")
 	guai += _se(TelevisoreTrascinato.CAVO[-1].distance_to(TelevisoreTrascinato.PRESA) > 0.06, "il cavo non arriva alla presa")
 	print("TEST SCARPE: %s" % ("OK" if guai == 0 else "%d guai" % guai))
 	get_tree().quit(1 if guai else 0)

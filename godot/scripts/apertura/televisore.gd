@@ -11,22 +11,24 @@ static var acceso := true
 const TV := preload("res://assets/apertura/televisore.res")
 const VETRO := preload("res://assets/tecnici/schermo_crt_sul_vetro.res")
 const SHADER := preload("res://shaders/apertura/vetro_televisore.gdshader")
-## A destra del corridoio: con la testa a terra è il solo posto che si vede (a sinistra restava sopra il bordo).
-const DOVE := Vector3(16.6, 0.0, -0.42)
-const VERSO := Vector2(-2.2, -0.88)      # (x, z): dov'eri steso
-const SCALA := 0.2628
+## A destra del corridoio: con la testa a terra è il solo posto che si vede (a sinistra restava sopra il bordo). Contro il muro,
+## nei 45 cm che lo squalo in tutta la scena non sfiora mai (misurato sulla sua pelle): per questo è un 17 pollici.
+const DOVE := Vector3(16.92, 0.0, -0.225)
+const VERSO := Vector2(-1.0, -0.04)      # (x, z): dov'eri steso
+const SCALA := 0.2234
 ## Lo schermo rispetto al televisore (dalla sala pompe, tests/apertura/estrai_televisore.gd).
 const SCHERMO := Transform3D(Vector3(-3.576312, 0.0, -1.30167), Vector3(0.0, 3.805832, 0.0), Vector3(1.30167, 0.0, -3.576312), Vector3(8.566987, -2.968549, 24.86706))
 ## Il cavo, sempre a terra: dal retro del televisore al muro sud, a ovest dietro il cartello, sotto il cancelletto, dietro le
 ## panche degli spogliatoi, per la porta dello stanzino, alla presa.
-const CAVO: PackedVector3Array = [Vector3(16.77, 0.12, -0.35), Vector3(16.98, 0.006, -0.36), Vector3(17.13, 0.006, -0.95), Vector3(17.10, 0.006, -1.9),
-	Vector3(16.85, 0.006, -2.42), Vector3(16.2, 0.006, -2.52), Vector3(14.6, 0.006, -2.50), Vector3(13.2, 0.006, -2.54), Vector3(11.9, 0.006, -2.47),
+const CAVO: PackedVector3Array = [Vector3(17.08, 0.10, -0.22), Vector3(17.24, 0.006, -0.27), Vector3(17.33, 0.006, -0.95), Vector3(17.26, 0.006, -1.9),
+	Vector3(16.95, 0.006, -2.42), Vector3(16.2, 0.006, -2.52), Vector3(14.6, 0.006, -2.50), Vector3(13.2, 0.006, -2.54), Vector3(11.9, 0.006, -2.47),
 	Vector3(10.6, 0.006, -2.53), Vector3(9.3, 0.006, -2.49), Vector3(8.0, 0.006, -2.53), Vector3(7.30, 0.006, -2.66), Vector3(7.20, 0.006, -3.10),
 	Vector3(7.55, 0.006, -3.55), Vector3(8.6, 0.006, -3.66), Vector3(9.55, 0.006, -3.72), Vector3(9.88, 0.006, -4.4), Vector3(9.84, 0.006, -5.8),
 	Vector3(9.88, 0.006, -7.2), Vector3(10.05, 0.006, -8.0), Vector3(10.6, 0.006, -8.58), Vector3(11.15, 0.006, -8.62), Vector3(11.40, 0.006, -8.25),
 	Vector3(11.31, 0.006, -7.4), Vector3(11.33, 0.006, -6.6), Vector3(11.36, 0.03, -6.28), Vector3(11.36, 0.20, -6.225)]
 const PRESA := Vector3(11.36, 0.24, -6.2)
-const STAMPO := Vector3(11.66, 0.003, -7.62)
+const STAMPO := Vector3(11.78, 0.003, -7.68)
+const STRATO_VETRO := 1 << 18
 const RAGGIO := 0.0055
 
 var _mat: ShaderMaterial
@@ -52,6 +54,7 @@ func _ready() -> void:
 	_mat = ShaderMaterial.new()
 	_mat.shader = SHADER
 	v.material_override = _mat
+	v.layers = STRATO_VETRO
 	tv.add_child(v)
 	_luce = OmniLight3D.new()
 	_luce.name = "LuceTubo"
@@ -61,17 +64,18 @@ func _ready() -> void:
 	_luce.visible = false
 	_luce.distance_fade_enabled = true
 	_luce.distance_fade_begin = 8.0
+	_luce.light_cull_mask &= ~STRATO_VETRO     # (la sua luce non deve lavare via il punto sul suo vetro)
 	add_child(_luce)
-	_luce.position = DOVE + Vector3(-0.42, 0.26, -0.17)
+	_luce.position = DOVE + Vector3(-0.45, 0.22, -0.08)
 	var corpo := StaticBody3D.new()
 	corpo.name = "CorpoTelevisore"
 	corpo.collision_layer = Layers.WORLD     # (ci si sbatte contro, come un mobile)
 	corpo.collision_mask = 0
 	var cs := CollisionShape3D.new()
 	var b := BoxShape3D.new()
-	b.size = Vector3(0.48, 0.44, 0.42)
+	b.size = Vector3(0.42, 0.38, 0.36)
 	cs.shape = b
-	cs.position = Vector3(0.0, 0.22, 0.0)
+	cs.position = Vector3(0.0, 0.19, 0.0)
 	corpo.add_child(cs)
 	add_child(corpo)
 	corpo.position = DOVE
@@ -88,11 +92,11 @@ func _process(_delta: float) -> void:
 	if not is_instance_valid(_scena) or not _scena.in_corso():
 		return
 	var t := _scena._t
-	var p := 1.0 - smoothstep(0.0, 0.85, t)
+	var p := 1.0 - smoothstep(0.0, 1.45, t)
 	_mat.set_shader_parameter(&"punto", p)
-	_mat.set_shader_parameter(&"bagliore", exp(-maxf(t, 0.0) / 0.9))
-	_luce.visible = t < 2.0
-	_luce.light_energy = 0.55 * exp(-maxf(t, 0.0) / 0.28)
+	_mat.set_shader_parameter(&"bagliore", exp(-maxf(t, 0.0) / 1.2))
+	_luce.visible = t < 3.0
+	_luce.light_energy = 1.1 * exp(-maxf(t, 0.0) / 0.5)
 	if t > 6.0:
 		_luce.visible = false
 		set_process(false)
@@ -136,7 +140,7 @@ func _stampo() -> void:
 	m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 	m.roughness = 1.0
 	var q := PlaneMesh.new()
-	q.size = Vector2(0.90, 0.80)
+	q.size = Vector2(0.78, 0.70)
 	var mi := MeshInstance3D.new()
 	mi.name = "StampoPolvere"
 	mi.mesh = q
