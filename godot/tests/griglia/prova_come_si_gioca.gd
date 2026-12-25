@@ -69,9 +69,9 @@ func _continua(id: String, notti: int) -> void:
 		_esito(false, "%s: nel titolo c'è Continua" % id)
 		return
 	(v[0] as Button).pressed.emit()
-	await _f(5)
-	print("  notti: ", GameState.riprende.get("notti", "-"))
 	await _aspetta("Continua da %s, %d notti" % [id, notti])
+	var viste := int(Interfaccia.memoria.get("notti", 0))
+	_esito(viste == notti, "%s: le notti di assenza contate al risveglio sono %d (attese %d)" % [id, viste, notti])
 
 
 func _morte(causa: StringName) -> void:
@@ -137,7 +137,9 @@ func _aspetta(che: String) -> void:
 			await _f(120)
 			_tasto(false)
 			print("  (spot saltato)")
+			continue
 		if not dentro:
+			# (nel caricamento la scena cambia sotto: sempre quella di questo fotogramma)
 			dentro = s.scene_file_path == GameState.SCENA_SALA and p != null and is_instance_valid(p) and p.is_inside_tree()
 			if dentro:
 				print("  la sala c'è dopo %.0f s veri" % ((Time.get_ticks_msec() - t0) / 1000.0))
@@ -158,7 +160,8 @@ func _aspetta(che: String) -> void:
 			get_viewport().get_texture().get_image().save_jpg("%s/%03d_%s_%03d.jpg" % [_scatti, _n, che.validate_filename().replace(" ", "_").left(24), int(t)], 0.88)
 			_n += 1
 			print("salvato %d" % _n)
-		libero = libero + 1.0 if comandi and c[0] < 0.02 and not get_tree().paused else 0.0
+		# (sotto 0,25: i bordi scuri dell'inseguimento non sono un velo)
+		libero = libero + 1.0 if comandi and c[0] < 0.25 and not get_tree().paused else 0.0
 		if libero >= 4.0:
 			_esito(true, "%s: schermo libero e comandi in mano dopo %.0f s di gioco" % [che, t - 3.0])
 			return

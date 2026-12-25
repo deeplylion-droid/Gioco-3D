@@ -1,0 +1,37 @@
+{
+"q_0087": {
+"zona": "tunnel",
+"carica": "sottomarino",
+"stato": "morta",
+"lato": -1,
+"yaw": 0,
+"s": 8.7
+},
+"q_012": {
+"zona": "tunnel",
+"carica": "sottomarino",
+"stato": "morta",
+"lato": -1,
+"yaw": 0,
+"s": 12,
+"pitch": 5
+},
+"q_018": {
+"zona": "tunnel",
+"carica": "sottomarino",
+"stato": "morta",
+"lato": -1,
+"yaw": 0,
+"s": 18,
+"pitch": 30
+},
+"q_026": {
+"zona": "tunnel",
+"carica": "sottomarino",
+"stato": "morta",
+"lato": -1,
+"yaw": 0,
+"s": 26,
+"pitch": 45
+}
+}
