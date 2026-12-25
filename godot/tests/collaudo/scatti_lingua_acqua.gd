@@ -96,6 +96,9 @@ func _run() -> void:
 			break
 		await get_tree().process_frame
 	print("cubemap a %d ms, luce media sul pelo %s" % [Time.get_ticks_msec(), _acqua.luce_media])
+	if quali[0] == "misura":
+		await _misura()
+		OS.kill(OS.get_process_id())
 	for nome in viste:
 		cam.global_position = VISTE[nome][0]
 		cam.look_at(VISTE[nome][1])
@@ -116,6 +119,48 @@ func _run() -> void:
 	OS.kill(OS.get_process_id())
 
 
+## Quanto pesa ogni pezzo dell'acqua nella vista: spento uno alla volta, tempo di disegno in media. Il renderer è software:
+## contano i rapporti, non i millisecondi.
+func _misura() -> void:
+	await _stato("ce")
+	var m: ShaderMaterial = _acqua.material
+	var pelo: MeshInstance3D = _acqua.get_surface()
+	var bagnati: Array[ShaderMaterial] = []
+	for g in _radice.find_children("*", "MeshInstance3D", true, false):
+		if not g.visible or g.mesh == null:
+			continue
+		for i in g.mesh.get_surface_count():
+			var x: Material = g.get_active_material(i)
+			if x is ShaderMaterial and x.shader and x.shader.resource_path.ends_with("wet_surface.gdshader") and not x in bagnati:
+				bagnati.append(x)
+	print("materiali bagnati in vista ", bagnati.size())
+	var parti := [
+		["tutto", func(_s): pass],
+		["pelo nascosto", func(s): pelo.visible = not s],
+		["senza SSR", func(s): m.set_shader_parameter(&"reflection_mode", 0 if s else 1)],
+		["SSR a 24 passi", func(s): m.set_shader_parameter(&"ssr_steps", 24 if s else 40)],
+		["senza dispersione", func(s): m.set_shader_parameter(&"refraction_dispersion", 0.0 if s else 0.02)],
+		["muri senza vene", func(s): for x in bagnati: x.set_shader_parameter(&"rimbalzo", 0.0 if s else 6.0)],
+		["qualita' media dell'acqua", func(s): RenderingServer.global_shader_parameter_set("water_quality", 1 if s else 2)],
+		["qualita' bassa dell'acqua", func(s): RenderingServer.global_shader_parameter_set("water_quality", 0 if s else 2)],
+		["tutto, di nuovo", func(_s): pass],
+	]
+	var vp := get_viewport().get_viewport_rid()
+	RenderingServer.viewport_set_measure_render_time(vp, true)
+	for p in parti:
+		(p[1] as Callable).call(true)
+		for i in 3:
+			await RenderingServer.frame_post_draw
+		var gpu := 0.0
+		var t0 := Time.get_ticks_usec()
+		for i in 6:
+			await RenderingServer.frame_post_draw
+			gpu += RenderingServer.viewport_get_measured_render_time_gpu(vp)
+		print("MISURA %-28s gpu %7.1f ms  fotogramma %7.1f ms" % [p[0], gpu / 6.0, (Time.get_ticks_usec() - t0) / 6000.0])
+		(p[1] as Callable).call(false)
+	print("salvato misura")
+
+
 func _stato(q: String) -> void:
 	var dopo := not q.begins_with("prima")
 	if _stile_dopo == null:
@@ -124,7 +169,7 @@ func _stato(q: String) -> void:
 	_acqua.bordo_libero = 0.12 if dopo else 0.0
 	LinguaAcqua.attiva = dopo
 	WaterManager.lingua.set_process(false)
-	_luce.visible = not q in ["calma", "prima", "esce"]
+	_luce.visible = not (q in ["calma", "prima", "esce"] or q.begins_with("ricordo"))
 	if dopo and _luce.visible:
 		WaterManager.lingua.registra_luce(_luce)
 	else:
@@ -145,6 +190,18 @@ func _stato(q: String) -> void:
 			if q == "esce":
 				LinguaAcqua.segno(LinguaAcqua.Stato.ESCE, p)
 				_passa(0.25)
+	if q.begins_with("ricordo"):
+		# ricordo30: la cresta al 30% della vasca (dal muro a sud verso la spiaggia)
+		var gia := _acqua.get_node_or_null(^"Ricordo")
+		if gia:
+			gia.free()
+		LinguaAcqua.segno(LinguaAcqua.Stato.CALMA)
+		_passa(9.0)
+		print("ricordo ", RicordoAcqua.passa(_acqua))
+		var ric: RicordoAcqua = _acqua.get_node(^"Ricordo")
+		ric.set_process(false)
+		ric._fronte = lerpf(-ric._mezza, ric._mezza, float(q.substr(7)) / 100.0)
+		ric._scrivi()
 	if q in ["riflesso_arriva", "riflesso"]:
 		# il doppio, con lei vera (nascosta) e i suoi materiali
 		if _specchio == null:

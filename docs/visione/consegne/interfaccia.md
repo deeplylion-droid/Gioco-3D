@@ -90,5 +90,7 @@
   `TastoDisegnato` o `StileMenu.tasto` non deve fare niente.
 - **Disegni nuovi:** fischietto, fiocco, tira_carta, passa_mano, maniglia (tasto giù).
 - **Il caricamento di una partita nuova** (`Discesa`, `shaders/ui/discesa.gdshader`): si affonda lungo la nave, e in fondo c'è il video di Jilly
-  dietro un vetro. La profondità è l'avanzamento vero; almeno 6 s più 1,4 davanti a lei, anche col disco veloce. Indietro:
+  dietro un vetro. La profondità è l'avanzamento vero; la prima volta di ogni sessione almeno 6 s più 1,4
+  davanti a lei; dopo, o premendo un tasto passato il primo secondo, circa 2,5. I pesi (`profondita`): sala 0,3, creare gli shader 0,1, disegnarli
+  0,6. Prova col caricamento vero: `tests/prova_caricamento_vero.gd`. Indietro:
   `Caricamento.senza_discesa = true` (il video a tutto schermo, com'era). «Continua» resta la foto che si sviluppa.

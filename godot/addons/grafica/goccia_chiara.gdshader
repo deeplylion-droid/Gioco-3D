@@ -18,13 +18,15 @@ uniform float rim_light = 0.25;
  *  distanza fino a zero, cosi' non copre lo schermo e non costa pixel. 0: spento (schizzi
  *  d'impatto da vicino, riscontro sulla v0.3.7). */
 uniform float vicino_camera = 0.0;
+/** Il verso del moto è l'asse Z della particella (water_jet_particles) e non Y. */
+uniform bool moto_z = false;
 
 varying vec3 v_axis_x;
 varying vec3 v_axis_y;
 
 void vertex() {
 	vec3 center = MODEL_MATRIX[3].xyz;
-	vec3 yaxis = MODEL_MATRIX[1].xyz;
+	vec3 yaxis = moto_z ? MODEL_MATRIX[2].xyz : MODEL_MATRIX[1].xyz;
 	float ylen = length(yaxis);
 	vec3 y = ylen > 1e-5 ? yaxis / ylen : vec3(0.0, 1.0, 0.0);
 	vec3 to_cam = normalize(CAMERA_POSITION_WORLD - center);

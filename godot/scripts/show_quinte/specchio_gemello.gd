@@ -6,6 +6,8 @@ extends Node3D
 ## Interruttore: [member gemello] falso, vetro nero.
 
 @export var gemello := true
+## Il momento in cui il riflesso fa una cosa che tu non hai fatto ([GemellaGiacca]). Falso: nello specchio non ci sei mai.
+@export var disobbedisce := true
 const LAMPADINE := 22
 
 var acceso := false
@@ -21,6 +23,7 @@ var _dentro := 0.0
 var _fiato := 0.0
 var _bussate := 0
 var _pulsante: MeshInstance3D
+var _giacca: GemellaGiacca
 var _dritte: Array[OmniLight3D] = []
 
 
@@ -55,6 +58,11 @@ func prepara(c: CameriniShow, stanza: Node3D, costumi: CostumiAppesi) -> void:
 	# dritte nel mondo, solo la posizione è specchiata
 	for n in _gemella.find_children("*", "OmniLight3D", true, false):
 		_dritte.append(n as OmniLight3D)
+	if gemello and disobbedisce:
+		_giacca = GemellaGiacca.new()
+		_giacca.name = "Giacca"
+		add_child(_giacca)
+		_giacca.passata.connect(_e_passata)
 	_gemella.visible = false
 	_gemella.process_mode = Node.PROCESS_MODE_DISABLED
 
@@ -66,6 +74,8 @@ func _copia(stanza: Node3D) -> void:
 			k.name = "jilly_campana"
 			k.position = (n as Node3D).position
 			_gemella.add_child(k)
+			# (l'ombra della campana si vede già di qua: di là costerebbe un'altra stanza disegnata sei volte)
+			k._luce.shadow_enabled = false
 		elif n is OcchiRicambio:
 			var k := OcchiRicambio.new()
 			k.non_si_chiude = 1
@@ -217,6 +227,8 @@ func _process(delta: float) -> void:
 	if _gemella.visible != vede:
 		_gemella.visible = vede
 		_gemella.process_mode = Node.PROCESS_MODE_INHERIT if vede else Node.PROCESS_MODE_DISABLED
+	if _giacca:
+		_giacca.visible = vede
 	if not qui:
 		return
 	for o in _dritte:
@@ -253,7 +265,11 @@ func _process(delta: float) -> void:
 	if _dentro > 60.0:
 		aria = 0.28 * maxf(0.0, sin(_t * 1.3))
 	var vicino := l.distance_to(Vector3(CameriniShow.VANO_X, l.y, CameriniShow.DOVE_COSTUMI_Z)) < 1.0
-	var voluto := maxf(maxf(pende if acceso else 0.0, aria), 0.55 if vicino else 0.0)
+	var spinta := 0.0
+	if _giacca and acceso and _t_acceso > 2.6:
+		_giacca.passo(p, _guarda_il_vetro(p, occhi), delta)
+		spinta = 0.9 * _giacca.scosta()
+	var voluto := maxf(spinta, maxf(maxf(pende if acceso else 0.0, aria), 0.55 if vicino else 0.0))
 	var prima := _costumi.scosta
 	_costumi.varco = Vector3(CameriniShow.VANO_X, _costumi.da.y, _costumi.da.z)
 	_costumi.scosta = lerpf(prima, voluto, 1.0 - exp(-delta * 2.6))
@@ -263,3 +279,17 @@ func _process(delta: float) -> void:
 	if _dentro > 120.0 and _bussate < 4 and _dentro > 120.0 + _bussate * 0.42:
 		_bussate += 1
 		SuoniShow.suona(self, "grancassa", to_global(Vector3(CameriniShow.VANO_X, 1.0, 46.0)), -6.0, 2.4)
+
+
+## Il giocatore ha il vetro davanti agli occhi (largo: anche con la coda dell'occhio).
+func _guarda_il_vetro(p: Player, occhi: Vector3) -> bool:
+	var s := CameriniShow.SPECCHIO
+	var c := Vector3(s.position.x + s.size.x * 0.5, s.position.y + s.size.y * 0.5, CameriniShow.SPECCHIO_Z)
+	var verso := global_basis * (c - occhi)
+	return (-p.camera.global_basis.z).dot(verso.normalized()) > 0.45
+
+
+## È passata attraverso i costumi: suona di qua, dietro di te.
+func _e_passata() -> void:
+	SuoniShow.suona(self, "attaccapanni", to_global(_costumi.varco), 3.0, 0.92)
+	Regista.progresso(&"specchio_disobbedisce")

@@ -48,9 +48,7 @@ func passi() -> Array:
 func _togli_soffitto() -> void:
 	name = "TempestaTorre"
 	var niente := ShaderMaterial.new()
-	var sh := Shader.new()
-	sh.code = "shader_type spatial;\nrender_mode unshaded;\nvoid fragment() { discard; }\n"
-	niente.shader = sh
+	niente.shader = load("res://shaders/serpentone/niente.gdshader")
 	var a := torre.find_child("torre_A", true, false) as MeshInstance3D
 	if a == null:
 		push_warning("TempestaTorre: torre_A non c'è")

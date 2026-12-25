@@ -16,6 +16,8 @@ func _run() -> void:
 	zona = (load("res://scenes/show_quinte/quinte_show.tscn") as PackedScene).instantiate()
 	zona.position = QuinteShow.ORIGINE
 	r.add_child(zona)
+	# (l'ombra rubata ha la sua prova: test_show_paure.gd)
+	zona.regola.ruba = false
 	p = (load("res://scenes/player/player.tscn") as PackedScene).instantiate()
 	r.add_child(p)
 	GameState.imposta_luci(GameState.Luci.BLACKOUT)

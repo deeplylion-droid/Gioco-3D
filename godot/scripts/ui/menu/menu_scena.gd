@@ -14,6 +14,7 @@ const FOV := 42.0
 const SOPRA_IL_PELO := 0.02
 ## La camera per livello dell'acqua: [livello, raggio, angolo, quota di mira, spostamento di lei a destra].
 static var passi := [
+	[1.24, 4.30, -0.12, 1.92, -1.05],      # l'alba: l'acqua a filo del piedistallo, il cubo coi piedi a mollo
 	[2.05, 7.35, -0.10, 3.22, -1.80],
 	[2.95, 6.0, -0.06, 4.35, -1.45],
 	[3.70, 5.2, 0.0, 4.75, -1.25],
@@ -78,6 +79,10 @@ var sguardo := 0.0
 var qualcuno_arriva := false
 var lampi := 0
 var tentacoli: MenuTentacoli
+## Le visite (MenuVisite), se ce n'è una; lei di spalle davanti al vetro; quanto si muove la nave (1 tempesta).
+var visite: MenuVisite
+var di_spalle := false
+var calma := 1.0
 ## Quante bussate hanno suonato (per i test).
 var suonati := 0
 
@@ -126,6 +131,29 @@ func prepara(menu: Node3D) -> void:
 	if tempesta:
 		tempesta.lampo.connect(_su_lampo)
 	aggiorna(0.0)
+
+
+## La visita di questa volta (MenuVisite), dopo [method prepara].
+func visita(quale: StringName, di_notte := false, rosse := []) -> void:
+	if quale in [&"normale", &"avvio_sicuro"] and not di_notte:
+		return
+	visite = MenuVisite.new()
+	visite.name = "Visite"
+	visite.scena = self
+	add_child(visite)
+	visite.prepara(quale, rosse)
+	if di_notte:
+		visite.notte(rosse)
+
+
+## L'occhio da vicino: più piano, se no brucia.
+func occhio_da_vicino(si: bool) -> void:
+	_occhio_mat.set_shader_parameter(&"luce_iride", OCCHIO_VICINO * 2.0 if si else OCCHIO_LONTANO)
+
+
+## Il colore del filo di luce sulla linea dell'acqua, dove qualcosa la buca.
+func filo(colore: Vector3) -> void:
+	_post().set_shader_parameter(&"filo_colore", colore)
 
 
 func _spegni_vecchie(menu: Node3D) -> void:
@@ -421,7 +449,7 @@ func aggiorna(delta: float) -> void:
 	if dirige:
 		_dirigi(delta)
 	acqua.level = livello
-	var gradi := rollio()
+	var gradi := rollio() * calma
 	var p := _passo(livello)
 	var a: float = p[1] + sin(_t * 0.11) * 0.012
 	var r: float = p[0]
@@ -510,7 +538,7 @@ func _dirigi(delta: float) -> void:
 	luce_mare.light_energy = ENERGIA_MARE * lerpf(1.0, 0.45, smoothstep(0.0, MenuRegia.SALE_ALTEZZA, sale))
 	var f := regia.fermo
 	palpebra = regia.palpebra
-	if vivo and not _al_vetro:
+	if vivo and not _al_vetro and not di_spalle:
 		_anima_lei(regia.fase in [MenuRegia.Fase.POSSEDUTA, MenuRegia.Fase.GUARDA], 3.0)
 	sguardo = 1.0 if regia.al_vetro() else smoothstep(33.0, 36.5, f) * (1.0 if regia.fase != MenuRegia.Fase.RITIRA else 0.0)
 	if tentacoli:
@@ -533,16 +561,18 @@ func _lei(gradi: float) -> void:
 	if _al_vetro:
 		statua.global_transform = posto_al_vetro(_destra).translated(Vector3.DOWN * _giu)
 		_luce_vetro.global_position = camera.global_position - camera.global_basis.z * 0.55 + Vector3.DOWN * 0.55 + camera.global_basis.x * 0.75
+	elif di_spalle:
+		statua.global_transform = visite.posto()
 	var peso := 0.5 * smoothstep(1.55, 2.0, absf(gradi))
 	var chiusa := maxf(palpebra, 0.0 if _al_vetro else peso)
 	statua.call(&"_imposta_chiusura", chiusa)
 	# (il filo di luce è per l'occhio: sulla palpebra chiusa farebbe una palla grigia)
-	_faretto_occhio.light_energy = FARETTO * pow(1.0 - chiusa, 2.0)
+	_faretto_occhio.light_energy = 0.0 if di_spalle else FARETTO * pow(1.0 - chiusa, 2.0)
 	if tentacoli == null:
 		return
 	tentacoli.quota = livello + sale
 	tentacoli.sguardo = sguardo * (1.0 - chiusa)
-	tentacoli.guarda = camera.project_position(guarda_schermo, 0.35 if _al_vetro else VETRO)
+	tentacoli.guarda = camera.project_position(guarda_schermo, 0.35 if _al_vetro or di_spalle else VETRO)
 
 
 func _su_evento(nome: StringName) -> void:

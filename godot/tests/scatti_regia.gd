@@ -17,6 +17,7 @@ func _run() -> void:
 	Game.pause_on_focus_loss = false
 	GameState.save_to_disk = false
 	Engine.set_meta(&"precarica_torre_spento", true)
+	Regista.colpi_in_prova = true
 	var a := OS.get_cmdline_user_args()
 	cartella = a[1]
 	Grafica.applica_preset(OS.get_environment("PRESET") if OS.get_environment("PRESET") != "" else "alto")
@@ -119,7 +120,7 @@ func _orso() -> void:
 
 
 func _piedi() -> void:
-	var r: Node3D = await _carica(["Sala/Architettura", "Tecnici/Ambienti/Raccordo", "Tecnici/Logica/SerrandaMagazzino", "Tecnici/Logica/LettoreTessera", "Tecnici/LuciTecnici", "LuciSala"], 8.0)
+	var r: Node3D = await _carica(["Sala/Architettura", "Tecnici/Ambienti/Raccordo", "Tecnici/Logica/SerrandaMagazzino", "Tecnici/Logica/LettoreTessera", "Tecnici/LuciTecnici", "Tecnici/Atmosfera", "LuciSala"], 8.0)
 	GameState.imposta_luci(GameState.Luci.BLACKOUT)
 	var c := r.get_node(^"Regia/Colpo8Piedi") as ColpoPiedi
 	c.scena_di_prova(g)
@@ -135,6 +136,116 @@ func _piedi() -> void:
 	c._via()
 	c._apri_a(1.9)
 	await _scatta("piedi_4_nessuno", 8)
+
+
+## Un evento del catalogo prima e dopo, dallo stesso posto: [param dove] e [param guarda] sono i piedi e lo sguardo.
+func _evento(r: Node3D, id: StringName, dove: Vector3, guarda: Vector3, attese: Array) -> void:
+	var regia := r.get_node(^"Regia")
+	var p := regia.find_child("Punto_" + String(id), true, false) as PuntoRegista
+	if p == null:
+		print("SCATTO manca ", id)
+		return
+	_posa(dove, guarda)
+	await _scatta("%s_0" % id, 14)
+	var pa := p.posa_alternativa()
+	if pa:
+		pa.metti(1)
+	else:
+		p.partito.emit()
+	for k in attese.size():
+		await _scatta("%s_%d" % [id, k + 1], attese[k])
+
+
+func _fischietto() -> void:
+	var r: Node3D = await _carica(["Interni"], 5.0)
+	var f := r.find_child("fischietto_2", true, false) as Node3D
+	var d := f.global_position
+	print("SCATTO fischietto a ", d)
+	await _evento(r, &"stanzino_fischietto", Vector3(3.5, 0.02, 32.5).lerp(Vector3(d.x, 0.02, d.z), 0.35), d, [6, 20])
+
+
+func _pala() -> void:
+	var r: Node3D = await _carica(["Tecnici/Ambienti/CameraOnde", "Tecnici/LuciTecnici", "Tecnici/Atmosfera"], 7.0)
+	var p := (r.find_child("PALA_2", true, false) as Node3D).global_position
+	print("SCATTO pala a ", p)
+	await _evento(r, &"onde_pala", Vector3(p.x - 2.6, p.y - 0.4, p.z + 0.6), p, [20, 40])
+
+
+func _secchio() -> void:
+	var r: Node3D = await _carica(["Sala/Architettura", "Sala/Piscina", "Sala/Oggetti", "LuciSala"], 11.0)
+	var s := (r.find_child("sala_secchio_gigante", true, false) as Node3D).global_position
+	print("SCATTO secchio a ", s)
+	await _evento(r, &"sala_secchio", Vector3(s.x + 3.0, 0.0, s.z + 5.0), s, [30, 30])
+
+
+## Il monitor della sala pompe quando parte la seconda pompa, e la telecamera di carta nell'angolo.
+func _cam3() -> void:
+	var r: Node3D = await _carica(["Tecnici/Ambienti/SalaPompe", "Tecnici/Logica/SalaPompe", "Tecnici/LuciTecnici", "Tecnici/Atmosfera"], 7.0)
+	var c := r.get_node_or_null(^"Regia/Colpo3Cam3") as ColpoCam3
+	if c == null or not c.acceso:
+		print("SCATTO cam3 manca")
+		return
+	c._monta()
+	ps.sempre.append(c)
+	var tubo := c.monitor.get_node(c.monitor.luce_path) as Node3D
+	_posa(c.guarda, tubo.global_position)
+	c.in_corso = true
+	c.parte()
+	await _scatta("cam3_1", 24)
+	c._t = ColpoCam3.DURATA - 3.0
+	g.camera.fov = 32.0
+	await _scatta("cam3_2_saluta", 24)
+	c._vista.get_texture().get_image().save_jpg(cartella.path_join("cam3_3_schermo.jpg"), 0.93)
+	c._t = 0.0
+	g.camera.fov = 70.0
+	g.look_at_point(c.angolo)
+	c._carta.visible = true
+	await _scatta("cam3_4_angolo", 10)
+
+
+## Le zone dopo la sala, da sole.
+func _zona(scena: String) -> Node3D:
+	var r := Node3D.new()
+	get_tree().root.add_child(r)
+	get_tree().current_scene = r
+	var casa := (load(scena) as PackedScene).instantiate() as Node3D
+	r.add_child(casa)
+	g = (load("res://scenes/player/player.tscn") as PackedScene).instantiate()
+	r.add_child(g)
+	g.set_physics_process(false)
+	g.camera.make_current()
+	for i in 200:
+		await get_tree().process_frame
+	return casa
+
+
+func _da(dove: Vector3, guarda: Vector3) -> void:
+	g.teleport(dove, 0.0)
+	g.look_at_point(guarda)
+
+
+func _infermeria() -> void:
+	var casa := await _zona("res://scenes/risalita/infermeria.tscn")
+	var z := casa.find_child("*RegiaZone*", false, false)
+	var regia: RegiaZone = null
+	for n in casa.get_children():
+		if n is RegiaZone:
+			regia = n
+	print("SCATTO regia ", regia, " ", z)
+	var f := regia.get_node(^"FoglioCerotti") as FoglioCerotti
+	f.aggiorna(3)
+	_da(Vector3(0.62, 0.0, -2.1), f.global_position)
+	g.water_pack.view_model.visible = false
+	Corpo.di(g).visible = false
+	g.camera.fov = 26.0
+	await _scatta("foglio_3", 20)
+	if OS.get_environment("SOLO") != "":
+		return
+	g.camera.fov = 70.0
+	_da(Vector3(1.2, 0.0, -1.6), Vector3(-1.0, 0.5, 0.0))
+	await _scatta("attesa_0", 10)
+	regia._punto_di(&"infermeria_attesa").partito.emit()
+	await _scatta("attesa_1", 6)
 
 
 func _lente() -> void:
@@ -154,3 +265,28 @@ func _lente() -> void:
 			c._batte = 1.0
 		await _scatta("lente_%d" % (k + 1), 12 if k == 0 else (1 if k == 3 else 6))
 		print("SCATTO occhio visibile %s in_corso %s cresce %.2f ing %s pelo %s da %s cam %s" % [c._occhio.visible, c.in_corso, c._cresce, Vista.ingombro(c._occhio), c._mat.get_shader_parameter(&"pelo"), c._da, g.camera.global_position])
+
+
+func _sonno() -> void:
+	var r: Node3D = await _carica(["Interni"], 11.0)
+	var c := r.get_node(^"Regia/ColpoSonno") as ColpoSonno
+	g.teleport(Vector3(-2.7, 0.02, 31.5), 0.0)
+	await get_tree().physics_frame
+	await get_tree().physics_frame
+	ps.accendi(g.global_position, g.global_position)
+	c.prova()
+	c._t = 4.0
+	c._dorme(g)
+	ps.sempre.append(c)
+	await _scatta("sonno_0_chiusi", 4)
+	c._t = 3.0
+	c._apre(g)
+	c._palpebre.visible = false
+	c.fase = ColpoSonno.Fase.DORME
+	c._t = -100.0
+	await _scatta("sonno_1_apre", 16)
+	if OS.get_environment("CONFRONTO") != "":
+		# (i preset basso e medio non hanno il VoxelGI, e le sonde degli interni spengono la luce d'ambiente: la stessa cosa col cielo)
+		for n in r.find_children("*", "ReflectionProbe", true, false):
+			(n as ReflectionProbe).ambient_mode = ReflectionProbe.AMBIENT_ENVIRONMENT
+		await _scatta("sonno_2_ambiente", 16)

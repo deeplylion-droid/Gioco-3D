@@ -50,7 +50,8 @@ func _ready() -> void:
 	mat.roughness = 0.92
 	mat.metallic_specular = 0.2
 	var retro := StandardMaterial3D.new()
-	retro.albedo_color = Color(0.36, 0.26, 0.17)
+	retro.albedo_texture = load("res://assets/show/cartone_retro.jpg")
+	retro.albedo_color = Color(0.62, 0.60, 0.58)
 	retro.roughness = 0.95
 	var rng := RandomNumberGenerator.new()
 	rng.seed = 7
@@ -102,7 +103,7 @@ func _figura(d: Dictionary, faccia: Material, retro: Material) -> ArrayMesh:
 				giro.reverse()
 			for i: int in giro:
 				st.set_normal(Vector3(0, 0, -1.0 if lato == 0 else 1.0))
-				st.set_uv(Vector2(d["uv"][i][0], d["uv"][i][1]))
+				st.set_uv(Vector2(d["uv"][i][0], d["uv"][i][1]) if lato == 0 else pts[i] * 1.3)
 				st.add_vertex(Vector3(-pts[i].x, pts[i].y, z))
 		if lato == 1:
 			for i in pts.size():
