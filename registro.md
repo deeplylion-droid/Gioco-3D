@@ -1180,3 +1180,9 @@ Alla ripartenza, nell'ordine:
 - **G (5ec4ae23, lavoro/candidata-080g, CI 51770991961, partita 10:32)** = F + il finale del tunnel (dc9b912d: l'acqua che sale, nera, col rosa di lei sotto). F annullata all'importazione: costava un quarto d'ora. Collaudo su cinque punti entro le 11:45 UTC. Riserva sempre la E.
 - Note: scratchpad/note/v0.8.0_g.md. Unione: `unisci_main.py 5ec4ae239f328678559b2f726e05ac933921e767 <msg_main_080.txt>`.
 - Per la 0.8.1: chi corre guardando avanti nel finale non vede la macchia di lei (chiesta un'idea a tunnel); meccaniche col blocco di Continua; rapide al basso col soffitto nero.
+
+## 25 dicembre 2026, 10:53 UTC
+- **H (57c0d2ec, lavoro/candidata-080h, CI 51773159579, partita 10:50)** = G + `MareEntra.CRESTA_V` 10.5 (a 6.5 l'acqua del finale non raggiungeva chi corre: trovato da tunnel provando in corsa). E' quella che esce. G (CI 51770991961) resta a girare come prova anticipata e riserva; dietro c'e' la E.
+- Collaudo: risveglio a posto (alto tutto, basso fino a 18 s), muretto dello show a posto. In corso finale, scarpe, vasca, getto.
+- In locale su F: check_scripts 0, primo minuto, conti 0 falliti, interni 0 nuovi, show 99/99, posizionamento parte 1 pulito.
+- 0.8.1: filamento di lei che sorpassa chi corre (tunnel, approvato, in consegna).
