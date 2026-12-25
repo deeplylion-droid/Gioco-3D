@@ -95,16 +95,40 @@ func _arrivata(byte: PackedByteArray) -> void:
 		return
 	var im := Image.create_from_data(LATO, LATO, false, Image.FORMAT_RGBA8, byte.slice(0, LATO * LATO * 4))
 	var buio := GameState.luci == GameState.Luci.BLACKOUT
-	# (schiarire e scrivere su disco non sul thread del gioco)
-	WorkerThreadPool.add_task(func():
-		var d := prepara(im)
-		d["buio"] = buio
-		im.save_jpg(FOTO, 0.86)
-		var f := FileAccess.open(DATI, FileAccess.WRITE)
-		if f:
-			f.store_string(JSON.stringify(d))
-			f.close()
-		(func(): fatta.emit(im)).call_deferred())
+	# (schiarire e scrivere su disco non sul thread del gioco. Un metodo, e il compito si aspetta sempre: uno mai aspettato
+	# resta al pool fino alla fine del motore, e una funzione anonima che vive più degli script interrompe l'uscita, codice 134)
+	chiudi_compito()
+	_compito = WorkerThreadPool.add_task(_scrivi.bind(im, buio))
+
+
+var _compito := -1
+
+
+## Aspetta che la foto in corso sia sul disco (uscendo).
+func chiudi_compito() -> void:
+	if _compito >= 0:
+		WorkerThreadPool.wait_for_task_completion(_compito)
+		_compito = -1
+
+
+func _exit_tree() -> void:
+	chiudi_compito()
+
+
+## Nel thread.
+func _scrivi(im: Image, buio: bool) -> void:
+	var d := prepara(im)
+	d["buio"] = buio
+	im.save_jpg(FOTO, 0.86)
+	var f := FileAccess.open(DATI, FileAccess.WRITE)
+	if f:
+		f.store_string(JSON.stringify(d))
+		f.close()
+	_fatta.call_deferred(im)
+
+
+func _fatta(im: Image) -> void:
+	fatta.emit(im)
 
 
 ## Schiarisce la foto se è troppo buia e trova il punto più scuro, lontano dai bordi: {"dove": [x, y], "luce": media}.

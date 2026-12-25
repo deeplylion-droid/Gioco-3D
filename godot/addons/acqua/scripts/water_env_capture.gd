@@ -69,9 +69,7 @@ func capture(body: Node3D) -> void:
 	# quanta luce arriva sul pelo dalla stanza (non dal basso): è quella che rimbalza sui muri in vene
 	var media := Color(0, 0, 0)
 	for i in [0, 1, 2, 2, 4, 5]:
-		var piccola: Image = images[i].duplicate()
-		piccola.resize(1, 1, Image.INTERPOLATE_TRILINEAR)
-		media += piccola.get_pixel(0, 0) / 6.0
+		media += luce_media(images[i]) / 6.0
 	body.luce_media = media
 	var cm := Cubemap.new()
 	var err := cm.create_from_images(images)
@@ -84,3 +82,18 @@ func capture(body: Node3D) -> void:
 		body.material.set_shader_parameter("env_cubemap_valid", true)
 		body.material.set_shader_parameter("env_capture_pos", origin)
 	captured.emit(cm)
+
+
+## La luce media di una faccia, a campioni. Niente Image.resize: con una lampada molto forte in vista (mezzi float) dava
+## valori negativi o non validi, e le vene sui muri toglievano luce invece di darla: macchie nere (25 dicembre).
+static func luce_media(img: Image) -> Color:
+	var somma := Vector3.ZERO
+	var n := 16
+	for y in n:
+		for x in n:
+			var c := img.get_pixel((x * 2 + 1) * img.get_width() / (n * 2), (y * 2 + 1) * img.get_height() / (n * 2))
+			var v := Vector3(c.r, c.g, c.b)
+			if v.is_finite():
+				somma += v.clampf(0.0, 4.0)
+	somma /= float(n * n)
+	return Color(somma.x, somma.y, somma.z)

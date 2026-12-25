@@ -35,7 +35,9 @@ void fragment() {
 	float buio = 1.0 - scurisci;
 	ALBEDO = col * buio;
 	ROUGHNESS = clamp(mix(0.58, 0.46, bagnato) + 0.12 * (t.b - 0.5) - 0.10 * goccia, 0.1, 1.0);
-	SPECULAR = 0.28 * buio * mix(0.35, 1.0, fondo);
+	// di taglio niente riflesso: sul bordo delle ciocche faceva un filo bianco seghettato
+	float taglio = smoothstep(0.10, 0.50, dot(normalize(NORMAL), normalize(VIEW)));
+	SPECULAR = 0.28 * buio * mix(0.35, 1.0, fondo) * taglio;
 	AO = mix(0.35, 1.0, fondo);
 	AO_LIGHT_AFFECT = 0.4;
 	ANISOTROPY = 0.5; ANISOTROPY_FLOW = vec2(0.0, 1.0);

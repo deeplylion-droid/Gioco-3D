@@ -14,7 +14,7 @@ vec3 passi_di_luce(vec2 p) {
 			float raggio = 0.05 + eta * 0.42;
 			if (d.w >= 2.0 && eta >= 0.0 && eta <= 1.3 && r <= raggio + 0.12) {
 				float muore = 1.0 - eta / 1.3;
-				float anello = exp(-pow((r - raggio) / 0.035, 2.0));
+				float anello = exp(-(((r - raggio) / 0.035) * ((r - raggio) / 0.035)));
 				float dentro = smoothstep(raggio, 0.0, r) * 0.35;
 				luce += (anello + dentro) * muore * muore * (d.w - 2.0);
 			}

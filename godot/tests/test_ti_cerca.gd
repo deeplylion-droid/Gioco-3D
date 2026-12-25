@@ -83,10 +83,12 @@ func _run() -> void:
 		q.transform = Transform3D(g.global_basis * 0.97, g.global_position + Vector3.UP * 0.03)
 		for u in spazio.intersect_shape(q, 4):
 			dentro += " %s in %s" % [g.name, (u.collider as Node).name]
+		# (con la mesh che si vede, non con la forma semplificata, che può stare un dito più su o più giù)
 		var giu := INF
-		for v in (cs.shape as ConvexPolygonShape3D).points:
-			giu = minf(giu, (g.global_transform * v).y)
-		if absf(giu) > 0.015:
+		var mi := g.get_children().filter(func(n: Node) -> bool: return n is MeshInstance3D)[0] as MeshInstance3D
+		for v in mi.mesh.get_faces():
+			giu = minf(giu, (mi.global_transform * v).y)
+		if absf(giu) > 0.005:
 			sospesi += " %s %.3f" % [g.name, giu]
 	check(dentro == "", "nessuno entra in un'altra cosa%s" % dentro)
 	check(sospesi == "", "tutti appoggiati a terra%s" % sospesi)
