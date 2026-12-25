@@ -11,16 +11,17 @@ extends Control
 ## Senza parole, senza tasti e senza percentuali (build di stupore, interfaccia 5). Chi continua vede svilupparsi la
 ## Polaroid del posto dove ha smesso (FotoSviluppo): lo sviluppo è la barra. Una partita nuova: la discesa lungo la nave, e in
 ## fondo Jilly dietro il vetro (Discesa); la profondità è la barra. [member senza_discesa]: Jilly, e basta. Oltre
-## [constant ATTESA_VISTA] secondi un filo dice l'avanzamento vero, perché non sembri un blocco. [member schermata_061]: comandi,
+## [constant ATTESA_VISTA] secondi un filo dice l'avanzamento vero, perché non sembri un blocco (dalla 0.8.2 dopo 5 secondi: dopo 50
+## l'utente l'aveva già creduto bloccato). [member schermata_061]: comandi,
 ## consigli e percentuale come prima.
 
 static var schermata_061 := false
 static var senza_discesa := false
-const ATTESA_VISTA := 20.0
-## Quanto conta nella discesa la lettura della sala, e la creazione degli shader. Il resto è disegnarli, che prende più tempo di
-## tutto (10-20 s al primo avvio su una scheda vera): coi pesi della barra si restava fermi a metà strada.
-const PESO_SALA := 0.30
-const PESO_SHADER := 0.10
+const ATTESA_VISTA := 5.0
+## Quanto conta nella discesa la lettura della sala, e la preparazione dei suoi pezzi (AnticipoSala). Il resto sono i materiali, che
+## finché si legge la sala vanno avanti insieme, e quando tutto è pronto hanno i secondi contati ([constant RiscaldamentoShader.CODA_S]).
+const PESO_SALA := 0.50
+const PESO_PEZZI := 0.15
 
 const SCENA_SALA := "res://scenes/sala_principale.tscn"
 const SCENA_TITOLO := "res://scenes/ui/menu_principale.tscn"
@@ -90,6 +91,7 @@ func _ready() -> void:
 		Input.mouse_mode = Input.MOUSE_MODE_HIDDEN
 	_costruisci()
 	if scena == SCENA_SALA:
+		OcchioVuoto.apri(get_tree())
 		_riscaldamento = RiscaldamentoShader.new()
 		add_child(_riscaldamento)
 		if AnticipoSala.acceso:
@@ -149,27 +151,31 @@ func _process(delta: float) -> void:
 			_pacchetto = ResourceLoader.load_threaded_get(scena) as PackedScene
 		if _pacchetto:
 			_anticipo.parti(_pacchetto)
-	if _innesti.any(func(r: String) -> bool: return Game.stato_thread(r) == ResourceLoader.THREAD_LOAD_IN_PROGRESS):
+	var innesti := _innesti.any(func(r: String) -> bool: return Game.stato_thread(r) == ResourceLoader.THREAD_LOAD_IN_PROGRESS)
+	if innesti:
 		_vero = minf(_vero, 0.99)
+	if _riscaldamento and st == ResourceLoader.THREAD_LOAD_LOADED and not innesti and (_anticipo == null or _anticipo.finito):
+		# (è rimasto solo lui: finisce in pochi secondi, e quello che manca lo fa dopo)
+		_riscaldamento.basta_poco = true
 	# Al massimo il 60% al secondo: la barra scorre senza salti.
 	avanzamento = move_toward(avanzamento, _vero, delta * 0.6)
 	_barra.value = avanzamento
-	# (nella discesa l'avanzamento è la profondità: il filo solo se l'attesa è fuori misura)
-	_barra.visible = schermata_061 or _trascorso > ATTESA_VISTA * (2.5 if _discesa else 1.0)
+	_barra.visible = schermata_061 or _trascorso > ATTESA_VISTA
 	if _percento:
 		_percento.text = "%d%%" % roundi(avanzamento * 100.0)
 	if _foto:
 		_foto.avanzamento = avanzamento
 	if _discesa:
-		_discesa.avanzamento = 1.0 if avanzamento >= 1.0 else minf(profondita(_vero_sala, _riscaldamento.avanzamento() if _riscaldamento else 1.0), 0.97)
+		_discesa.avanzamento = 1.0 if avanzamento >= 1.0 else minf(profondita(_vero_sala, _anticipo.avanzamento() if _anticipo else 1.0,
+				_riscaldamento.avanzamento() if _riscaldamento else 1.0), 0.97)
 	if st == ResourceLoader.THREAD_LOAD_LOADED and avanzamento >= 1.0 and _trascorso >= tempo_minimo and (_foto == null or _foto.finita()) \
 			and (_discesa == null or _discesa.finita()):
 		_entra()
 
 
-## Quanto si è scesi: [param sala] letta e [param materiali] fatti (metà creati, metà disegnati: RiscaldamentoShader), 0-1.
-static func profondita(sala: float, materiali: float) -> float:
-	return sala * PESO_SALA + minf(materiali * 2.0, 1.0) * PESO_SHADER + maxf(materiali * 2.0 - 1.0, 0.0) * (1.0 - PESO_SALA - PESO_SHADER)
+## Quanto si è scesi: [param sala] letta, [param pezzi] preparati e [param materiali] fatti, 0-1.
+static func profondita(sala: float, pezzi: float, materiali: float) -> float:
+	return sala * PESO_SALA + pezzi * PESO_PEZZI + materiali * (1.0 - PESO_SALA - PESO_PEZZI)
 
 
 ## Riserva: se il caricamento nel thread non parte o fallisce, la sala si carica qui, di seguito

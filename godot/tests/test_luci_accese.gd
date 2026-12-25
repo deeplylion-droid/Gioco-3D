@@ -63,6 +63,7 @@ func _run() -> void:
 	# (tutto insieme non sta nei tempi della CI: vedi RiscaldamentoShader.senza_squadre)
 	RiscaldamentoShader.senza_squadre = true
 	RiscaldamentoShader.senza_lei = true
+	RiscaldamentoShader.col_tetto = false      # (fino in fondo, anche sul renderer lento)
 	var r := RiscaldamentoShader.new()
 	add_child(r)
 	while not r.concluso:

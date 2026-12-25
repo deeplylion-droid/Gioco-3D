@@ -373,6 +373,7 @@ func _avvia_nuova_partita() -> void:
 	process_mode = Node.PROCESS_MODE_DISABLED
 	visible = false
 	AffondoNero.prepara(get_tree())
+	OcchioVuoto.apri(get_tree())
 	LettoreSpot.avvia(get_tree(), SCENA_CARICAMENTO)
 
 

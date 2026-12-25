@@ -27,8 +27,8 @@ func _run() -> void:
 	var lenti := await _giro(60.0)
 	var medi := await _giro(30.0)
 	RiscaldamentoShader.ms_finti_test = -1.0
-	# 1+2+...+7 = 28 materiali in 7 gruppi, gli altri 32 in 4 da 8: 11 gruppi da 4 fotogrammi
-	check(veloci[0] == 44, "a 5 ms: %d fotogrammi per %d materiali (44)" % [veloci[0], QUANTI])
+	# a lotti da 24: 1+2+...+6+3 (7 gruppi), 8+8+8 (3), 8+4 (2): 12 gruppi da 4 fotogrammi
+	check(veloci[0] == 48, "a 5 ms: %d fotogrammi per %d materiali (48)" % [veloci[0], QUANTI])
 	check(veloci[1] == RiscaldamentoShader.GRUPPO_MASSIMO, "a 5 ms: al più %d insieme (8)" % veloci[1])
 	check(lenti[0] == QUANTI * 4 and lenti[1] == 1, "a 60 ms: uno per volta, %d fotogrammi (%d)" % [lenti[0], QUANTI * 4])
 	check(medi[1] == 1, "a 30 ms: il gruppo non cresce")
@@ -62,11 +62,15 @@ func _giro(ms: float) -> Array:
 	sv.child_entered_tree.connect(func(n: Node) -> void:
 		if n is MeshInstance3D:
 			var m := (n as MeshInstance3D).material_override
-			visti[m] = int(visti.get(m, 0)) + 1
-			massimo[0] = maxi(massimo[0], sv.find_children("*", "MeshInstance3D", false, false).filter(
-					func(q: Node) -> bool: return not q.is_queued_for_deletion()).size()))
+			visti[m] = int(visti.get(m, 0)) + 1)
+	# (il lotto intero sta nella scena, ma si vede un gruppo per volta)
+	var guarda := func() -> void:
+		massimo[0] = maxi(massimo[0], sv.find_children("*", "MeshInstance3D", false, false).filter(
+				func(q: Node) -> bool: return not q.is_queued_for_deletion() and (q as MeshInstance3D).visible).size())
+	get_tree().process_frame.connect(guarda)
 	var f0 := Engine.get_process_frames()
 	await r._disegna_materiali(sv, SphereMesh.new())
+	get_tree().process_frame.disconnect(guarda)
 	var f := Engine.get_process_frames() - f0
 	check(visti.size() == QUANTI and visti.values().max() == 1 and r.fatti == QUANTI, "a %.0f ms: %d materiali su %d, una volta sola" % [ms, visti.size(), QUANTI])
 	await get_tree().process_frame
