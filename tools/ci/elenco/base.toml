@@ -580,6 +580,11 @@ vulkan = true
 limite_minuti = 20
 
 [[test]]
+nome = "Il riscaldamento disegna i materiali a gruppi: 5 ms, 60 ms e in mezzo"
+file = "test_riscaldamento_gruppi.gd"
+subito = true
+
+[[test]]
 nome = "I campioni delle squadre compilano, una cartella per volta (Vulkan software)"
 file = "test_campioni_squadre.gd"
 fps = 0
