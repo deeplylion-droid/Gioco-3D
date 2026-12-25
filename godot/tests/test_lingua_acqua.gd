@@ -22,6 +22,7 @@ func _run() -> void:
 	await _specchio_vero()
 	await _doppio()
 	await _ricordo()
+	_luce_media()
 	await _masse()
 	print("RISULTATO: %d controlli ok, %d falliti" % [_ok, _no])
 	get_tree().quit(1 if _no > 0 else 0)
@@ -214,6 +215,16 @@ func _ricordo() -> void:
 	LinguaAcqua.segno(S.CALMA)
 	w.queue_free()
 	await get_tree().process_frame
+
+
+func _luce_media() -> void:
+	print("La luce che rimbalza sui muri")
+	var img := Image.create_empty(128, 128, false, Image.FORMAT_RGBAH)
+	img.fill(Color(0.02, 0.03, 0.04))
+	img.fill_rect(Rect2i(40, 40, 24, 24), Color(60000, INF, NAN))
+	var m := WaterEnvCapture.luce_media(img)
+	check(m.r >= 0.0 and m.g >= 0.0 and m.b >= 0.0 and m.r < 1.0 and is_finite(m.r + m.g + m.b),
+			"mai negativa né infinita, anche con una lampada enorme in vista (%s)" % m)
 
 
 func _masse() -> void:
