@@ -133,10 +133,10 @@ func _labirinto(stato: String) -> void:
 			# (il bambino dietro la grata del quarto incrocio; poi il giro di lei sotto la griglia, da fermi: tempo svelto fra uno scatto e l'altro)
 			var b := lab.incroci[3].get_node(^"Bambino") as Node3D
 			var c8 := fiume.to_global(LabirintoCieli.centro("C8") + Vector3.UP * 0.05)
-			await _guarda("lei_00_bambino", c8, b.global_position + Vector3.UP * 0.6, 8)
-			for cella: String in ["D5", "B9", "A7", "A4"]:
+			await _guarda("lei_00_bambino", c8, b.global_position + Vector3.UP * 0.4, 8)
+			for cella: String in ["D5", "D1", "B3", "D8", "A4"]:
 				var i := LabirintoCieli.STRADA.find(cella)
-				var poi := LabirintoCieli.centro(LabirintoCieli.STRADA[i + 1])
+				var poi := LabirintoCieli.centro(LabirintoCieli.STRADA[i + 1]) if i >= 0 else LabirintoCieli.centro({"D1": "C1", "B3": "C3"}[cella])
 				p.teleport(fiume.to_global(LabirintoCieli.centro(cella) + Vector3.UP * 0.05), 0.0, 0.0)
 				p.look_at_point(fiume.to_global(poi + Vector3.UP * 0.2))
 				# (il giro cominciato dov'ero prima finisce, e lei ricomincia da qui)
