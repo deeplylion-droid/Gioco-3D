@@ -13,10 +13,10 @@ extends Node
 
 signal finito
 
-## Solo per test_effetti_primo_uso: il riscaldamento di base, senza i campioni delle squadre, lei all'oblò e la lancia
-## (su llvmpipe tutti insieme non stanno in memoria). I campioni li compila test_campioni_squadre, lei e la lancia le
-## guarda test_riscaldamento_pipeline.
+## Solo per i test col renderer vero (su llvmpipe tutto insieme non sta in memoria, o nel tempo): senza i campioni delle
+## squadre, che compila test_campioni_squadre; e senza lei all'oblò e la lancia, che guarda test_riscaldamento_pipeline.
 static var senza_squadre := false
+static var senza_lei := false
 
 ## Quanto lavoro per fotogramma (la schermata non deve mai fermarsi più di 100 ms).
 const MS_PER_FOTOGRAMMA := 30.0
@@ -235,7 +235,7 @@ func _disegna() -> void:
 	await _disegna_campioni_schermo(sv)
 	if not is_inside_tree():
 		return
-	if senza_squadre:
+	if senza_lei:
 		await get_tree().process_frame
 		sv.queue_free()
 		return
