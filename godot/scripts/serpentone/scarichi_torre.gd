@@ -27,6 +27,8 @@ const ROSA := Color(1.0, 0.24, 0.55)
 @export var letale := true
 
 var torre: Node3D
+## Lei è occupata altrove (la conta): il battito torna al pozzo e nessuna vasca chiama.
+var fermo := false
 var stato := Stato.POZZO
 ## A quale vasca sta andando (o è).
 var vasca := -1
@@ -292,6 +294,12 @@ func punto(k: int, m: float) -> Vector3:
 func _physics_process(delta: float) -> void:
 	var p := GameState.player
 	if vasche.size() < 5 or p == null or not is_instance_valid(p):
+		return
+	if fermo:
+		for v in vasche:
+			if v["acqua"]:
+				(v["acqua"] as AcquaDiLei).letale = false
+		_muovi(delta, -1, -1)
 		return
 	var q := torre.global_transform.affine_inverse() * p.global_position
 	var dentro_torre := q.x > 20.0 and q.x < 40.2 and q.z > -26.2 and q.z < -3.8 and q.y > -21.0 and q.y < 6.0

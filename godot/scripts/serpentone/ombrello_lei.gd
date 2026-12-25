@@ -59,6 +59,8 @@ func ferma() -> void:
 	if _flash:
 		_flash.visible = false
 	serp.strozza.ombrello = 0.0
+	if serp.alone:
+		serp.alone.light_specular = 0.5
 
 
 ## Il getto in faccia.
@@ -129,7 +131,8 @@ func aggiorna(delta: float) -> void:
 	st.protesa = 1.0
 	st.apertura = 1.0
 	st.ombrello = apre * (1.0 + 0.10 * sin(t * 2.6))
-	st.stringe = smoothstep(0.4, PRENDE, _presa)
+	# esce con le braccia raccolte davanti al petto e le apre con la campana (il petto non si vede mai scoperto: DECISIONI 38)
+	st.stringe = maxf(smoothstep(0.4, PRENDE, _presa), 0.85 * (1.0 - smoothstep(0.35, 1.0, k)))
 	st.tempo += delta
 	var testa := Vector3(_dove.x, _pelo - IN_ACQUA + quota + 3.9, _dove.z) + dondola
 	st.posto = Transform3D(b, testa - b * Vector3(0, 3.9, 0))
@@ -137,7 +140,9 @@ func aggiorna(delta: float) -> void:
 	serp.lei.global_position = testa
 	serp.viso.global_position = st.posto * Vector3(0.0, 3.1, 1.1)
 	serp.viso.light_energy = 0.8
-	serp.alone.global_position = st.posto * Vector3(0.0, 2.1, 0.0)
+	# (il lume sta dentro la campana e non lucida il busto)
+	serp.alone.global_position = st.posto * Vector3(0.0, 1.55, 0.0)
+	serp.alone.light_specular = 0.0
 	serp.alone.light_energy = 4.0
 	serp.hitbox.global_position = st.posto * Vector3(0.0, 3.9, 0.35)
 	if quota <= 0.01 and p and is_instance_valid(p) and not GameState.is_dying:
