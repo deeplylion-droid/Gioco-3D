@@ -255,7 +255,7 @@ func _fai_sipario() -> void:
 	var t := PezziVasca.cylinder(self, 0.07, 20.9, Vector3(0.05, ReteShow.PELO + 7.5, -12.75), _ferro(), "TuboSipario")
 	t.rotation_degrees.z = 90
 	for x: float in [-8.0, 0.0, 8.0]:
-		PezziVasca.box(self, Vector3(0.05, 0.05, 0.60), Vector3(x, ReteShow.PELO + 7.5, -13.0), _ferro(), "StaffaSipario")
+		PezziVasca.box(self, Vector3(0.05, 0.05, 0.64), Vector3(x, ReteShow.PELO + 7.5, -13.02), _ferro(), "StaffaSipario")
 
 
 ## Le luci calde dove lei non ti tocca: la porta, l'isola, il fondo del palco (giallo: riparo).

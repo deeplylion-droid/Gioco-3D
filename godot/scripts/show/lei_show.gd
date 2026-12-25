@@ -45,9 +45,9 @@ var _pos := Vector3.ZERO
 var _resto := {}
 
 
-## Vero se è tutta sotto il pelo: lo specchio dell'acqua non deve vederla (la guarderebbe da sotto, enorme e capovolta).
+## Vero se fuori dall'acqua ha al massimo la testa: lo specchio dell'acqua non deve vederla (la guarderebbe da sotto, enorme e capovolta).
 func sommersa() -> bool:
-	return _oriz > 0.5 or _orlo + 2.3 < ReteShow.PELO
+	return _oriz > 0.5 or _orlo + 1.0 < ReteShow.PELO
 
 
 func _ready() -> void:
@@ -130,7 +130,8 @@ func _metti(delta: float) -> void:
 		# (sulle punte invece si vedono, anche nello specchio)
 		Strati.metti(m, WaterBody.POOL_INTERIOR_LAYER if via or _orlo < ReteShow.PELO + 0.5 else 1)
 	for m in _resto:
-		Strati.metti(m, WaterBody.POOL_INTERIOR_LAYER if via else int(_resto[m]))
+		var giu := via or (String(m.name).to_lower().contains("campana") and _orlo + 0.25 < ReteShow.PELO)
+		Strati.metti(m, WaterBody.POOL_INTERIOR_LAYER if giu else int(_resto[m]))
 	# SU: in piedi, l'orlo della campana alla quota giusta. L'occhio sta 1,95 m sopra l'orlo.
 	var orlo := ReteShow.PELO - 1.95 * (1.0 - _emersa)
 	if not is_nan(quota) and modo == Modo.SU:
