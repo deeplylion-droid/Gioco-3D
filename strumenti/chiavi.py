@@ -2,6 +2,7 @@
 project.godot ed export_presets.cfg: sezione per sezione, chiave per chiave (valori anche su più righe).
 testi.csv: riga per riga, con la prima colonna come chiave. build.yml e simili: le aggiunte di tutti e due, prima le nostre.
 Ogni funzione restituisce (testo unito, elenco dei veri disaccordi)."""
+import csv as _csv, io as _io
 import re, subprocess, tempfile, os
 
 
@@ -89,7 +90,10 @@ def csv(base, noi, loro):
             buf = r if not buf else buf + "\n" + r
             if buf.count('"') % 2: continue
             if buf.strip():
-                k = buf.split(",", 1)[0]; d[k] = buf; o.append(k)
+                # (la chiave intera: ce ne sono con la virgola dentro, «ninna nanna, lontano»; tagliate lì, tre voci diventavano una)
+                k = next(_csv.reader(_io.StringIO(buf, newline="")))[0]
+                if k not in d: o.append(k)
+                d[k] = buf
             buf = ""
         return d, o
     (B, _), (N, on), (L, ol) = mappa(base), mappa(noi), mappa(loro)
@@ -203,6 +207,7 @@ def unisci(percorso, base, noi, loro):
     """None se il file non è di quelli che so unire."""
     n = os.path.basename(percorso)
     if n in ("attese_ammesse.txt", "texture_lossless_volute.txt"): return elenco_righe(base, noi, loro)
+    if n in ("materiali_campione.tres", "risorse_stanze.json"): return noi, []       # (generati: li rifà materiali alla fine, tests/aggiorna_risorse_risalita.gd)
     if n == "registro.json": return registro(base, noi, loro)
     if n in ("project.godot", "export_presets.cfg"): return ini(base, noi, loro)
     if n.endswith(".csv"): return csv(base, noi, loro)
