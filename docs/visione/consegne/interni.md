@@ -14,22 +14,22 @@ persona. Chi si ferma di più la allunga. Nell'elenco **B** è solo bellezza.
 | 39 | La porta storta: due grandi che dormono, e sul comodino una foto | sollievo, poi no |
 | 55 | Te ne vai, e lui adesso guarda la porta | freddo |
 | 60 | La maniglia chiusa: qualcuno la prova dall'altra parte | qualcuno c'è |
-| 62-70 | La biancheria, le pile tutte uguali, la figura arancione a metà **(B)** | «quello sono io» |
-| 71-76 | I rubinetti si chiudono uno alla volta, verso di te | attesa |
-| 77 | Cinque gocce, cinque note; l'ultima stona | sorriso storto |
-| 85-95 | Gli armadietti con le targhette a cera; l'omino sulla balena **(B)** | tenerezza |
-| 93-98 | Lo specchio: sei di schiena sulla panca. Ti volti: vuota | brivido |
-| 105 | L'armadietto sbatte | sobbalzo piccolo |
-| 110-120 | La tana, la lanterna dei pesci **(B)** | calore |
-| 123 | Il regalo si scarta | festa |
-| 128 | Ti volti e i braccioli non ci sono più | «c'erano» |
-| **131** | **I sei sulla panca** | **lo spavento, muto** |
-| 138 | La lampada muore, resta la medusina accesa | buio bello |
-| 148 | Il pulsante dietro il vetro rotto; dentro la sala, «Le orme dentro le tue» (regista) | caccia |
-| 155 | Il guardiano di asciugamano adesso guarda te | freddo |
-| 162-164 | La serranda si inceppa, otto dita la tengono | gratitudine, orrore |
+| 63-73 | La biancheria, le pile tutte uguali, la figura arancione a metà **(B)** | «quello sono io» |
+| 74-79 | I rubinetti si chiudono uno alla volta, verso di te | attesa |
+| 80 | Cinque gocce, cinque note; l'ultima stona | sorriso storto |
+| 88-98 | Gli armadietti con le targhette a cera; l'omino sulla balena **(B)** | tenerezza |
+| 96-101 | Lo specchio: sei di schiena sulla panca. Ti volti: vuota | brivido |
+| 108 | L'armadietto sbatte | sobbalzo piccolo |
+| 113-123 | La tana, la lanterna dei pesci **(B)** | calore |
+| 126 | Il regalo si scarta | festa |
+| 131 | Ti volti e i braccioli non ci sono più | «c'erano» |
+| **134** | **I sei sulla panca** | **lo spavento, muto** |
+| 141 | La lampada muore, resta la medusina accesa | buio bello |
+| 151 | Il pulsante dietro il vetro rotto; dentro la sala, «Le orme dentro le tue» (regista) | caccia |
+| 158 | Il guardiano di asciugamano adesso guarda te | freddo |
+| 165-167 | La serranda si inceppa, otto dita la tengono | gratitudine, orrore |
 
-Il vuoto più lungo fra due eventi è scritto dal cronometro nell'ultima riga.
+Il vuoto più lungo fra due eventi del gioco è di 20 s (dalle note delle docce allo specchio), e lì ci sono le targhette da guardare.
 
 ## Lo spavento unico: i sei sulla panca
 Nello specchio ce n'erano sei, e la panca era vuota. Esci dallo stanzino con la pompa in spalla: dalla panca cade la goccia stonata. Ti volti e ci

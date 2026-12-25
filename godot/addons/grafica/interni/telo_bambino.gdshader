@@ -12,6 +12,17 @@ uniform float cade : hint_range(0.0, 1.0) = 0.0;
 uniform float seme = 0.0;
 uniform float alto = 0.64;
 
+float piega(vec2 q) {
+	float a = 1.0 - abs(sin(q.x * 17.0 + 1.9 * sin(q.y * 13.0 + seme) + seme * 1.3));
+	float b = 1.0 - abs(sin(q.y * 21.0 + 1.6 * sin(q.x * 15.0 - seme) + seme * 0.7));
+	return clamp(0.60 * a * a + 0.45 * b * b, 0.0, 1.0);
+}
+
+float mucchio(vec2 q) {
+	float r = clamp(length(q / vec2(0.225, 0.165)), 0.0, 1.0);
+	return 0.006 + (0.066 * (1.0 - r * r) + 0.048 * piega(q)) * smoothstep(1.05, 0.70, r);
+}
+
 void vertex() {
 	float a = gira * UV2.y;
 	float c = cos(a);
@@ -23,11 +34,17 @@ void vertex() {
 	float h = clamp(VERTEX.y / alto, 0.0, 1.0);
 	float t = clamp(cade * 1.25 - (1.0 - h) * 0.25, 0.0, 1.0);
 	float giu = t * t;
-	float onda = sin(VERTEX.x * 33.0 + seme) * sin(VERTEX.z * 29.0 + seme * 2.3);
-	vec3 fine = vec3(VERTEX.x * (0.80 + 0.35 * (1.0 - h)) + 0.020 * sin(VERTEX.y * 40.0 + seme), 0.012 + 0.055 * h + 0.022 * (onda + 1.0),
-			VERTEX.z * (0.85 + 0.15 * (1.0 - h)) + 0.020 * cos(VERTEX.y * 34.0 + seme));
+	// a terra è un mucchietto: la quota del telo diventa la distanza dal centro (cima dentro, orlo fuori), così gli strati non
+	// si attraversano, e le pieghe sono un'altezza sola
+	float ang = atan(VERTEX.x, VERTEX.z);
+	float fuori = pow(1.0 - h, 0.62) * (1.0 + 0.09 * sin(ang * 3.0 + seme) + 0.05 * sin(ang * 7.0 - seme * 1.7));
+	vec2 q = vec2(sin(ang) * 0.225, cos(ang) * 0.165) * fuori;
+	vec3 fine = vec3(q.x, mucchio(q), q.y);
+	vec2 e = vec2(0.006, 0.0);
+	vec3 n = normalize(vec3(mucchio(q - e.xy) - mucchio(q + e.xy), 0.012, mucchio(q - e.yx) - mucchio(q + e.yx)));
 	VERTEX = mix(VERTEX, fine, giu);
-	NORMAL = normalize(mix(NORMAL, vec3(0.35 * cos(VERTEX.x * 33.0 + seme), 1.0, 0.35 * cos(VERTEX.z * 29.0 + seme * 2.3)), giu * 0.8));
+	NORMAL = normalize(mix(NORMAL, n, giu));
+	COLOR.b = mix(COLOR.b, 0.55 * (1.0 - piega(q)), giu);
 	pz = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz - origine;
 	nz = normalize(MODEL_NORMAL_MATRIX * NORMAL);
 }
