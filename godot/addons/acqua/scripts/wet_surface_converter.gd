@@ -8,8 +8,11 @@ extends Node
 ##
 ## Uso: aggiungi il nodo nella scena, metti in `roots` i nodi da cui partire (per esempio le
 ## istanze dei GLB) e scegli quali mesh convertire con `name_filter` (parti del nome, vuoto = tutte).
-## I materiali trasparenti o con alpha scissor (grigliati, vetri) restano com'erano.
+## I materiali trasparenti o con alpha scissor (grigliati, vetri) restano com'erano, tranne i mosaici ritagliati di
+## [constant RITAGLIATI]: l'importazione li mette fra i trasparenti (alfa con antialiasing) e l'acqua, che rifrange quello che
+## è già disegnato, non li vedeva: il disco della piscina sott'acqua era un telo scuro, con la riva tagliata netta.
 
+const RITAGLIATI: PackedStringArray = ["rosa_venti"]
 const WET_SHADER := preload("res://addons/acqua/shaders/wet_surface.gdshader")
 
 ## Nodi da cui cercare le MeshInstance3D (ricorsivo).
@@ -91,7 +94,7 @@ func _convert_mesh(mi: MeshInstance3D) -> void:
 			continue
 		if _matches(sm.resource_name, exclude_filter):
 			continue
-		if sm.transparency != BaseMaterial3D.TRANSPARENCY_DISABLED:
+		if sm.transparency != BaseMaterial3D.TRANSPARENCY_DISABLED and not _matches(sm.resource_name, RITAGLIATI):
 			continue
 		var wet := _wet_material_for(sm)
 		if wet:
@@ -106,6 +109,7 @@ func _wet_material_for(sm: BaseMaterial3D) -> ShaderMaterial:
 	var m := ShaderMaterial.new()
 	m.shader = WET_SHADER
 	m.set_shader_parameter("use_triplanar", false)
+	m.set_shader_parameter("ritaglio", sm.transparency != BaseMaterial3D.TRANSPARENCY_DISABLED)
 	m.set_shader_parameter("uv_scale", 1.0)
 	m.set_shader_parameter("uv1_scale", Vector2(sm.uv1_scale.x, sm.uv1_scale.y))
 	m.set_shader_parameter("uv1_offset", Vector2(sm.uv1_offset.x, sm.uv1_offset.y))
