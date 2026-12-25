@@ -65,7 +65,7 @@ func _ready() -> void:
 	_luce.position = DOVE + Vector3(-0.42, 0.26, -0.17)
 	var corpo := StaticBody3D.new()
 	corpo.name = "CorpoTelevisore"
-	corpo.collision_layer = Layers.PROPS
+	corpo.collision_layer = Layers.WORLD     # (ci si sbatte contro, come un mobile)
 	corpo.collision_mask = 0
 	var cs := CollisionShape3D.new()
 	var b := BoxShape3D.new()
@@ -131,12 +131,12 @@ func _stampo() -> void:
 			img.set_pixel(x, y, Color(1, 1, 1, fuori * pulito * (0.65 + 0.35 * g)))
 	img.generate_mipmaps()
 	var m := StandardMaterial3D.new()
-	m.albedo_color = Color(0.50, 0.47, 0.42, 0.62)
+	m.albedo_color = Color(0.17, 0.145, 0.115, 0.95)
 	m.albedo_texture = ImageTexture.create_from_image(img)
 	m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 	m.roughness = 1.0
 	var q := PlaneMesh.new()
-	q.size = Vector2(0.80, 0.72)
+	q.size = Vector2(0.90, 0.80)
 	var mi := MeshInstance3D.new()
 	mi.name = "StampoPolvere"
 	mi.mesh = q
