@@ -104,17 +104,19 @@ func a(s: float) -> void:
 	var q := _curva.sample_baked(giro * _curva.get_baked_length())
 	var b := _orme[0].basis
 	var punta := _dove + b.x * q.x - b.z * q.y + Vector3.UP * 0.012
-	var dita_giu := (Vector3.DOWN * 0.86 + _via * 0.50).normalized()
-	var palmo_giu := (Vector3.DOWN * 0.50 - _via * 0.86).normalized()
+	# il palmo posa sulla pietra, le dita distese davanti: è la punta che segue il contorno
+	var pal := punta - _via * LeiRapide.PALMO_PUNTA
+	pal.y = maxf(zona.guscio.a_terra(pal.x, pal.z, _dove.y + 0.8), _dove.y - 0.03) + 0.045
+	punta.y = maxf(punta.y, zona.guscio.a_terra(punta.x, punta.z, _dove.y + 0.8) + 0.02)
+	var dita_giu := (punta - pal).normalized()
+	var palmo_giu := (Vector3.DOWN - dita_giu * Vector3.DOWN.dot(dita_giu)).normalized()
 	var verso_te := Vector3(-1, 0, 0.1)
 	var dita := (Vector3.UP * 0.75 + verso_te * 0.55 + _via * 0.3).normalized().slerp(dita_giu, giu).normalized()
 	var palmo := (verso_te * 0.8 - Vector3.UP * 0.4).normalized().slerp(palmo_giu, giu).normalized()
 	var alta := _dove - _via * 0.25 + Vector3.UP * 0.62
-	var basso := punta - dita_giu * LeiRapide.PALMO_PUNTA
-	var pm := alta.lerp(basso, giu)
-	pm = acqua.lerp(pm, fuori)
-	# (tutte le dita aperte finché cerca; per ripassare le altre si raccolgono appena)
-	lei.mano_tesa(o + pm, dita, palmo, _via, o.y + _pelo, lerpf(0.05, 0.30, giu))
+	var pm := acqua.lerp(alta.lerp(pal, giu), fuori)
+	# (tutte le dita aperte finché cerca; distese anche mentre ripassa)
+	lei.mano_tesa(o + pm, dita, palmo, _via, o.y + _pelo, lerpf(0.05, 0.10, giu))
 	# (bagnata di fresco prende la luce di lei; poi torna sale)
 	_orme[0].modulate = SALE.lerp(Color(3.4, 1.5, 2.0, 1.0), giro * _k(s, 4.4, 5.0) * (1.0 - 0.7 * _k(s, 9.0, 11.0)))
 	for q2 in [[0.1, &"fossa_ribolle_loop", 0.0, 1.0], [2.15, &"riemersione", -8.0, 1.2], [4.4, &"lei_mm", -8.0, 1.0], [9.4, &"lei_scivola_sotto", -8.0, 1.2]]:

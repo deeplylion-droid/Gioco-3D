@@ -12,6 +12,8 @@ const vec2 RAP_C = vec2(22.0, 11.0);
 const float RAP_R = 21.5;
 const float RAP_ALTO = 9.2;
 const float RAP_OMBRA = 1.7;
+const float RAP_PASSERELLA_BASSA = 0.85;   // le stesse quote in sole_finto.gd
+const float RAP_PASSERELLA_ALTA = 4.6;
 
 float h21(vec2 p) { p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
 float vn(vec2 p) {
@@ -29,15 +31,19 @@ float rap_strappo(vec2 q, float largo) {
 	return step(abs(q.x), w) * smoothstep(0.0, 0.03, su - q.y) * smoothstep(0.0, 0.03, q.y - giu);
 }
 float rap_seg(vec2 p, vec2 a, vec2 b, float r) { vec2 pa = p - a, ba = b - a; return length(pa - ba * clamp(dot(pa, ba) / dot(ba, ba), 0.0, 1.0)) - r; }
-// il bambino con la testa a cubo: 1,05 m; tira la catena con tutto il peso, o sta in piedi con la catena rotta in mano
+// il bambino con la testa a cubo: 1,05 m, i piedi a y 0; tira la catena con tutto il peso, o sta fermo con la catena rotta in mano
 float rap_bimbo(vec2 p, float posa) {
 	float d; vec2 t;
 	if (posa < 1.5) {
-		d = rap_seg(p, vec2(0.10, 0.40), vec2(0.34, 0.68), 0.125);                 // busto, buttato indietro
-		d = min(d, rap_seg(p, vec2(0.10, 0.40), vec2(-0.16, 0.24), 0.065)); d = min(d, rap_seg(p, vec2(-0.16, 0.24), vec2(-0.34, 0.03), 0.06));
-		d = min(d, rap_seg(p, vec2(0.12, 0.38), vec2(-0.02, 0.10), 0.065)); d = min(d, rap_seg(p, vec2(-0.02, 0.10), vec2(-0.16, 0.02), 0.055));
-		d = min(d, rap_seg(p, vec2(0.30, 0.72), vec2(-0.02, 0.86), 0.05)); d = min(d, rap_seg(p, vec2(0.34, 0.66), vec2(-0.10, 0.80), 0.05));
-		t = p - vec2(0.46, 0.94); t = mat2(vec2(0.90, 0.43), vec2(-0.43, 0.90)) * t;
+		// in piedi, i due piedi puntati sulla passerella, buttato indietro col peso: tira lui. Le mani davanti al petto, la testa lontana dalla catena
+		d = rap_seg(p, vec2(0.23, 0.38), vec2(0.36, 0.66), 0.125);                 // busto
+		d = min(d, rap_seg(p, vec2(0.20, 0.38), vec2(0.06, 0.23), 0.065)); d = min(d, rap_seg(p, vec2(0.06, 0.23), vec2(-0.10, 0.065), 0.055));
+		d = min(d, rap_seg(p, vec2(-0.10, 0.045), vec2(-0.17, 0.045), 0.045));     // piede avanti
+		d = min(d, rap_seg(p, vec2(0.25, 0.38), vec2(0.20, 0.20), 0.065)); d = min(d, rap_seg(p, vec2(0.20, 0.20), vec2(0.17, 0.065), 0.055));
+		d = min(d, rap_seg(p, vec2(0.17, 0.045), vec2(0.09, 0.045), 0.045));       // piede dietro
+		d = min(d, rap_seg(p, vec2(0.33, 0.68), vec2(0.17, 0.52), 0.048)); d = min(d, rap_seg(p, vec2(0.17, 0.52), vec2(0.0, 0.57), 0.045));
+		d = min(d, rap_seg(p, vec2(0.36, 0.62), vec2(0.20, 0.49), 0.048)); d = min(d, rap_seg(p, vec2(0.20, 0.49), vec2(0.07, 0.55), 0.045));
+		t = p - vec2(0.44, 0.93); t = mat2(vec2(0.95, 0.31), vec2(-0.31, 0.95)) * t;
 	} else {
 		d = rap_seg(p, vec2(0.0, 0.42), vec2(0.0, 0.70), 0.13);
 		d = min(d, rap_seg(p, vec2(-0.07, 0.40), vec2(-0.10, 0.04), 0.06)); d = min(d, rap_seg(p, vec2(0.07, 0.40), vec2(0.10, 0.04), 0.06));
@@ -102,12 +108,19 @@ vec3 cielo_rapide(float a, float y, float fine) {
 	// dietro la tela: il ferro della nave. Si vede dagli strappi e, per un decimo di secondo, dappertutto
 	float corr = step(abs(fract((y + 0.4) / 2.3) - 0.5) * 2.3, 0.06); float ossa = max(step(cost, 0.085), corr);
 	// (l'ombra sulla tela è più grande di chi la fa: il boccaporto è dietro di lui)
-	float catena = step(rap_seg(vec2(xs, y - rap_sole.y), vec2(0.0, rs), vec2(rap_sagoma.x - 0.05 * RAP_OMBRA * rap_sagoma.w, rap_sagoma.y + 0.83 * RAP_OMBRA), 0.055), 0.0) * step(0.5, rap_sagoma.z) * step(rap_sagoma.z, 1.5);
+	float catena = step(rap_seg(vec2(xs, y - rap_sole.y), vec2(0.0, rs), vec2(rap_sagoma.x - 0.02 * RAP_OMBRA * abs(rap_sagoma.w), rap_sagoma.y + 0.57 * RAP_OMBRA), 0.055), 0.0) * step(0.5, rap_sagoma.z) * step(rap_sagoma.z, 1.5);
 	catena = max(catena, step(abs(xs), 0.035) * step(rap_sole.y + rs, y)) * step(0.35, fract(y * 9.0));
 	float bimbo = rap_sagoma.z > 0.75 ? rap_bimbo(vec2((xs - rap_sagoma.x) * rap_sagoma.w, y - rap_sole.y - rap_sagoma.y) / RAP_OMBRA, rap_sagoma.z) : 0.0;
 	// (in piedi: dalla mano pende la catena rotta)
 	bimbo = max(bimbo, step(1.5, rap_sagoma.z) * step(abs(xs - rap_sagoma.x - 0.25 * RAP_OMBRA * rap_sagoma.w), 0.05) * step(rap_sole.y + rap_sagoma.y + 0.06, y) * step(y, rap_sole.y + rap_sagoma.y + 0.42 * RAP_OMBRA) * step(0.3, fract(y * 7.0)));
-	float opaco = clamp(ossa * 0.9 + catena + bimbo, 0.0, 1.0);
+	// (le due passerelle dietro la tela, larghe quanto lei: il piano, il corrimano, i montanti. I piedi del bambino stanno lì)
+	float pass = 0.0;
+	for (int i = 0; i < 2; i++) {
+		float h = y - (i == 0 ? RAP_PASSERELLA_BASSA : RAP_PASSERELLA_ALTA);
+		pass = max(pass, step(-0.16, h) * step(h, 0.035));
+		pass = max(pass, step(abs(h - 1.0), 0.025) * 0.8); pass = max(pass, step(0.0, h) * step(h, 1.0) * step(abs(fract(x / 1.6) - 0.5) * 1.6, 0.02) * 0.8);
+	}
+	float opaco = clamp(ossa * 0.9 + catena + bimbo + pass, 0.0, 1.0);
 	vec3 lam = vec3(0.60, 0.76, 1.0) * rap_lampo * (0.7 + 0.6 * vn(vec2(x * 0.25, y * 0.3)));
 	vec3 dietro = vec3(0.0045, 0.0040, 0.0045) * (0.5 + vn(vec2(x * 1.1, y * 1.6))) * (1.0 - 0.7 * ossa) + lam * 2.0 * (1.0 - opaco);
 	dietro += cs * f * 0.035 * exp(-max(d - rs, 0.0) * 0.5) * (1.0 - ossa * 0.5);
@@ -124,5 +137,5 @@ vec3 cielo_rapide(float a, float y, float fine) {
 	float lembo = clamp(rap_strappo(qs + vec2(0.0, 0.02), 1.07) - st, 0.0, 1.0) + smoothstep(0.64, 0.665, fbm(vec2(x * 1.15 + 7.0, y * 0.42 + 3.0)) + 0.13 * smoothstep(0.45, 0.0, cu2) + 0.05 * smoothstep(0.6, 1.0, v) - 0.05 - 0.4 * disco) * (1.0 - buchi);
 	if (fine > 0.5) col = mix(col, col * 0.45 + vec3(0.05, 0.022, 0.008) * lato * (1.0 - n), clamp(lembo, 0.0, 1.0) * 0.75);
 	col = mix(col, dietro, ap);
-	return max(col * (1.0 - 0.93 * bimbo * step(0.01, rap_lampo)), vec3(0.0));
+	return max(col * (1.0 - 0.93 * max(bimbo, pass * 0.9) * step(0.01, rap_lampo)), vec3(0.0));
 }
