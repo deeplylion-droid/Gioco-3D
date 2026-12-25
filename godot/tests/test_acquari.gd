@@ -71,7 +71,12 @@ func _run() -> void:
 	# la serranda si apre col lettore e la keycard dell'infermeria (strada nuova della risalita)
 	var lettore := level.get_node_or_null(^"Tecnici/Logica/LettoreTessera") as LettoreTessera
 	if lettore:
-		p.add_item(&"keycard", 1, "Keycard")
+		# (qui si comincia dopo il deposito: la tessera è già stata rubata e ripresa. La strada intera: test_deposito)
+		var dep := level.get_node_or_null(^"Risalita/Deposito") as DepositoARichiesta
+		if dep:
+			dep.tessera.gia_ripresa()
+		if not p.has_item(&"keycard"):
+			p.add_item(&"keycard", 1, "Keycard")
 		lettore.interact(p)
 	else:
 		_serranda().call(&"apri")

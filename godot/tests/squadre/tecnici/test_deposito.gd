@@ -202,22 +202,34 @@ func _run() -> void:
 	await _strada([Vector3(-38.4, 0, 21.5), Vector3(-34.6, 0, 21.3), Vector3(-33.35, 0, 21.3)], "mentre conta: fino all'argano")
 	check(d.argano.can_interact(p), "l'argano si può girare")
 	d.argano.interact(p)
-	await _passi(2)
-	check(d.montacarichi.stato == Montacarichi.Stato.SCENDE and not d.argano.can_interact(p), "e il montacarichi scende")
-	await _strada([Vector3(-32.0, 0, 21.55)], "dietro il riparo")
-	Input.action_press(&"crouch")
-	var secondi := 0
+	await _passi(4)
+	check(d.montacarichi.stato == Montacarichi.Stato.SCENDE and d.argano.gira, "e la cabina scende")
 	var cercate := 0
-	var prima_fase := cd.conta.fase
-	while d.montacarichi.stato != Montacarichi.Stato.FERMO_GIU and secondi < 60 * 45:
-		secondi += 1
-		await get_tree().physics_frame
-		if cd.conta.fase != prima_fase:
-			prima_fase = cd.conta.fase
-			cercate += int(prima_fase == ContaLei.Fase.CERCA)
-	Input.action_release(&"crouch")
-	check(secondi > 60 * 25 and secondi < 60 * 34, "ci mette mezzo minuto (%.1f s)" % (secondi / 60.0))
-	check(cercate >= 1 and not GameState.is_dying and cd.conta.volte == 0, "intanto ha cercato %d volte e dietro il riparo non trova nessuno" % cercate)
+	var giri := 0
+	var quota := 1.0
+	var ferma := true
+	for volta in 6:
+		# finché conta si gira; quando smette, dietro il riparo; poi si torna
+		while cd.conta.fase == ContaLei.Fase.CONTA and d.montacarichi.stato == Montacarichi.Stato.SCENDE:
+			giri += 1
+			await get_tree().physics_frame
+		if d.montacarichi.stato != Montacarichi.Stato.SCENDE:
+			break
+		await _vai(Vector3(-32.0, 0, 21.55))
+		Input.action_press(&"crouch")
+		await _passi(3)
+		quota = d.montacarichi._k
+		check(not d.argano.gira, "andando a nascondersi l'argano si ferma (cabina al %d%%)" % int(quota * 100.0))
+		await _aspetta(cd.conta, ContaLei.Fase.CERCA)
+		cercate += 1
+		await _aspetta(cd.conta, ContaLei.Fase.CONTA)
+		ferma = ferma and is_equal_approx(quota, d.montacarichi._k)
+		Input.action_release(&"crouch")
+		await _vai(Vector3(-33.35, 0, 21.3))
+		d.argano.interact(p)
+		await _passi(2)
+	check(d.montacarichi.stato == Montacarichi.Stato.FERMO_GIU and giri > 60 * 9 and giri < 60 * 14, "giù con %.1f s di giri" % (giri / 60.0))
+	check(cercate >= 1 and ferma and cd.conta.volte == 0 and not GameState.is_dying, "non basta una conta: nascosti %d volte, mai trovati, e la cabina aspetta dov'era" % cercate)
 	await _aspetta(cd.conta, ContaLei.Fase.CONTA)
 	await _strada([Vector3(-29.0, 0, 21.5), Vector3(-27.7, 0, 22.0), Vector3(-27.6, 0, 23.2), Vector3(-23.0, 0, 23.2), Vector3(-21.4, 0, 21.5), Vector3(-19.45, 0, 21.5)], "passerella nord, canyon nord, montacarichi")
 	t = 0

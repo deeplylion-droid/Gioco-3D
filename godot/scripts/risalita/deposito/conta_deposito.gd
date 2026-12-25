@@ -19,6 +19,9 @@ var acqua: AcquaDiLei
 var conta: ContaLei
 var ripari: Array[Node3D] = []
 var _finita := false
+var _uscita: Marker3D
+## Dove può riemergere per prenderti, dentro il boccaporto (x0, z0, x1, z1): lontana quel che basta dal bordo.
+const DENTRO := [-33.7, 23.8, -31.7, 26.9]
 
 
 static func monta(s: DepositoPremi, t: TesseraRubata) -> ContaDeposito:
@@ -40,8 +43,12 @@ func _ready() -> void:
 	acqua.zona_raggio = 9.0
 	acqua.chiave_zona = &"deposito"
 	acqua.pausa_dopo = 0.6
+	# (tecnici: ti ha già scoperto col faro; col senso acceso, sul legno asciutto non ti sentiva più e non prendeva mai nessuno.
+	# A tempo, come nella vasca dello show: l'avviso, poi se sei ancora a portata ti prende)
+	acqua.usa_senso = false
 	var u := Marker3D.new()
 	u.name = "Boccaporto"
+	_uscita = u
 	acqua.add_child(u)
 	var lista: Array[Node3D] = [u]
 	acqua.punti_uscita = lista
@@ -65,6 +72,12 @@ func _physics_process(_delta: float) -> void:
 		return
 	var q := p.global_position
 	var giu := q.y < DepositoPremi.SOFFITTO
+	# (tecnici: dal centro la passerella è a 3,9 m, oltre la sua portata: usciva e non ti prendeva mai. Per contare sta in
+	# mezzo; quando viene a prenderti va sott'acqua al bordo più vicino a te)
+	if conta.fase == ContaLei.Fase.SOTTO:
+		_uscita.global_position = Vector3(clampf(q.x, DENTRO[0], DENTRO[2]), DepositoPremi.ACQUA, clampf(q.z, DENTRO[1], DENTRO[3]))
+	elif conta.fase == ContaLei.Fase.AFFIORA and acqua.fase == AcquaDiLei.Fase.LONTANA:
+		_uscita.global_position = Vector3(CENTRO.x, DepositoPremi.ACQUA, CENTRO.y)
 	if conta.fase == ContaLei.Fase.FERMA:
 		if giu and tessera.stato == TesseraRubata.Stato.RIPRESA and q.x < ARRIVO:
 			stanza.lei_passa = false

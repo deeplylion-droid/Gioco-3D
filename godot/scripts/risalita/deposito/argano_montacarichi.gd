@@ -1,11 +1,15 @@
 class_name ArganoMontacarichi
 extends Interactable
-## L'argano sul muro della passerella nord: chiama il montacarichi, che scende in mezzo minuto con le sue lampadine da festa. Fa
-## rumore, e lei lo sente (SensoDiLei): cercherà per prima lì. Si può tirare di nuovo ogni volta che la cabina è su.
+## L'argano sul muro della passerella nord: fa scendere il montacarichi, con le sue lampadine da festa. Un colpo di E e gira
+## finché gli resti accanto (come quello dello show); se vai a nasconderti la cabina si ferma dov'è, e quando torni riprende da
+## lì. Ci vogliono undici secondi di giri: più di quanto lei lasci con una conta sola. Fa rumore, e lei lo sente (SensoDiLei).
 
 var montacarichi: Montacarichi
 var _ruota: Node3D
-var _gira := 0.0
+## Più lontano di così smette di girare (m): dietro i ripari si è già fuori.
+const VICINO := 1.35
+var gira := false
+var _rumore := 0.0
 
 
 func _init() -> void:
@@ -58,7 +62,7 @@ func _ready() -> void:
 
 
 func can_interact(by: Node) -> bool:
-	return enabled and by is Player and montacarichi != null and montacarichi.chiamabile()
+	return enabled and by is Player and montacarichi != null and not gira and montacarichi.chiamabile()
 
 
 func get_prompt(by: Node) -> String:
@@ -66,13 +70,23 @@ func get_prompt(by: Node) -> String:
 
 
 func _on_interact(_by: Node) -> void:
-	_gira = 1.0
-	montacarichi.chiama()
-	Audio.suona(&"cancello_ruota", global_position, 2.0)
-	SensoDiLei.rumore(global_position, 0.9, &"leva", 20.0)
+	gira = true
+	_rumore = 0.0
 
 
-func _process(delta: float) -> void:
-	if _gira > 0.0:
-		_gira = maxf(0.0, _gira - delta / 1.6)
-		_ruota.rotation.z -= delta * 7.0 * _gira
+func _physics_process(delta: float) -> void:
+	if not gira:
+		return
+	var p := GameState.player
+	var qui := p != null and is_instance_valid(p) and not GameState.is_dying \
+			and Vector2(p.global_position.x - global_position.x, p.global_position.z - global_position.z).length() < VICINO
+	if not qui or not montacarichi.tira(delta):
+		gira = false
+		Audio.suona(&"disco_lamiera_colpo", global_position, -8.0, 0.8)
+		return
+	_ruota.rotation.z -= delta * 2.6
+	_rumore -= delta
+	if _rumore <= 0.0:
+		_rumore = 0.5
+		Audio.suona(&"disco_lamiera_colpo", global_position, -9.0, 1.6)
+		SensoDiLei.rumore(global_position, 0.9, &"leva", 20.0)

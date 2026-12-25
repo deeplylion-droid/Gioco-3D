@@ -63,7 +63,9 @@ static func taglia(src: ArrayMesh, buchi: Array, z0: float, z1: float) -> ArrayM
 			m[Mesh.ARRAY_TEX_UV] = u
 			m[Mesh.ARRAY_INDEX] = tiene
 			a = m
-		out.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, a)
+		# (le superfici non tagliate tengono gli spigoli consumati, CUSTOM0; quelle tagliate li perdono)
+		out.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, a, [], {},
+				0 if toccato else src.surface_get_format(s) & (Mesh.ARRAY_FORMAT_CUSTOM_MASK << Mesh.ARRAY_FORMAT_CUSTOM0_SHIFT))
 	return out
 
 

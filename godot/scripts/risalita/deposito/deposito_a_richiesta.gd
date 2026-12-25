@@ -74,7 +74,13 @@ func _tecnici() -> Node3D:
 func _serve() -> bool:
 	var o := int(GameState.snapshot.get("order", -1))
 	# (un salvataggio della 0.7.0 ha 160 alla serranda: lì il lettore è già aperto)
-	return o >= DA and o < A and not (tessera.lettore and tessera.lettore.aperto)
+	if tessera.lettore and tessera.lettore.aperto:
+		return false
+	# (nel magazzino con la tessera in tasca serve comunque, qualunque checkpoint abbia preso: se no il lettore non si apre)
+	var p := GameState.player
+	if p and is_instance_valid(p) and MAGAZZINO.has_point(p.global_position) and p.has_item(TesseraRubata.TESSERA):
+		return true
+	return o >= DA and o < A
 
 
 func _process(_delta: float) -> void:
@@ -146,7 +152,8 @@ func _costruisci(a_pezzi: bool) -> void:
 	AttesaZone.pronta(ZONA)
 
 
-func _vivo(r: Node3D) -> bool:
+## (senza tipo: r può essere già stato liberato)
+func _vivo(r: Variant) -> bool:
 	return is_instance_valid(r) and r.is_inside_tree() and r == _radice
 
 

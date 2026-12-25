@@ -2,7 +2,7 @@ class_name Montacarichi
 extends Node3D
 ## Il montacarichi del deposito: dal canyon nord al muro ovest del magazzino, a due passi dal lettore. Si sale in otto
 ## secondi, piano, con la grata sotto i piedi, e parte da solo quando ci si sta sopra. All'inizio la cabina è in alto: la chiama
-## l'argano sulla passerella (ArganoMontacarichi) e ci mette [constant CHIAMATA] secondi, con le sue lampadine da festa accese.
+## fa scendere l'argano sulla passerella (ArganoMontacarichi), [constant GIRI] secondi di giri, con le lampadine da festa accese.
 
 signal parte
 signal arrivato_su
@@ -14,8 +14,8 @@ const GIU := DepositoPremi.PIANO
 const SU := 0.0
 const FONDO := DepositoPremi.FONDO
 const DURATA := 8.0
-## Quanto ci mette a scendere quando lo si chiama: due conte intere di lei.
-const CHIAMATA := 30.0
+## Quanti secondi di argano servono per farlo scendere.
+const GIRI := 11.0
 const ALTA := 2.25
 
 enum Stato { FERMO_GIU, SALE, FERMO_SU, SCENDE }
@@ -30,6 +30,8 @@ var _aperte := [0.0, 0.0]
 var _motore: Node
 ## Vero se è salito col giocatore: solo allora in alto si apre.
 var _portato := false
+## Più di zero mentre qualcuno gira l'argano.
+var _tirato := 0.0
 var _festa: OmniLight3D
 var _lampadine: StandardMaterial3D
 
@@ -243,14 +245,17 @@ func _physics_process(delta: float) -> void:
 		Stato.FERMO_SU:
 			pass    # (lo chiama l'argano)
 		Stato.SCENDE:
-			if _aperte[1] <= 0.0:
-				_k = maxf(0.0, _k - delta / CHIAMATA)
+			# (scende solo mentre si gira l'argano: tira)
 			if _k <= 0.0:
 				_vai(Stato.FERMO_GIU)
 	var vuole := [1.0 if stato == Stato.FERMO_GIU else 0.0, 1.0 if stato == Stato.FERMO_SU and _portato else 0.0]
 	for i in 2:
 		_aperte[i] = move_toward(_aperte[i], vuole[i], delta / 0.9)
-	var festa := 0.0 if stato == Stato.FERMO_SU else 0.75 + 0.25 * signf(sin(Engine.get_physics_frames() * 0.13))
+	_tirato = maxf(0.0, _tirato - delta)
+	var ferma := stato == Stato.SCENDE and _tirato <= 0.0
+	if is_instance_valid(_motore) and _motore.get(&"stream_paused") != ferma:
+		_motore.set(&"stream_paused", ferma)
+	var festa := 0.0 if stato == Stato.FERMO_SU else 0.35 if ferma else 0.75 + 0.25 * signf(sin(Engine.get_physics_frames() * 0.13))
 	_lampadine.emission_energy_multiplier = 5.0 * festa
 	_festa.light_energy = 1.8 * festa
 	_festa.visible = festa > 0.0
@@ -258,13 +263,20 @@ func _physics_process(delta: float) -> void:
 
 
 func chiamabile() -> bool:
-	return stato == Stato.FERMO_SU
+	return stato == Stato.FERMO_SU or stato == Stato.SCENDE
 
 
-func chiama() -> void:
-	if chiamabile():
+## Un passo di argano. Falso quando è arrivato giù (o non c'è niente da tirare).
+func tira(delta: float) -> bool:
+	if stato == Stato.FERMO_SU:
 		_portato = false
 		_vai(Stato.SCENDE)
+	if stato != Stato.SCENDE:
+		return false
+	_tirato = 0.12
+	if _aperte[1] <= 0.0:
+		_k = maxf(0.0, _k - delta / GIRI)
+	return true
 
 
 func _vai(s: Stato) -> void:

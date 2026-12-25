@@ -859,7 +859,7 @@ func _mesh_visibili() -> Array:
 			continue
 		if esclusi.any(func(e): return (e as Node).is_ancestor_of(mi)):
 			continue
-		if _effetto(mi):
+		if _effetto(mi) or _e_luce(mi):
 			continue
 		var percorso := String(_radice.get_path_to(mi)).to_lower()
 		if _e_acqua(percorso) or String(mi.name).to_lower() in ["superficie", "surface"]:
@@ -908,6 +908,25 @@ func _effetto(mi: Node) -> bool:
 			return true
 		k = k.get_parent()
 	return false
+
+
+## Un fascio di luce non è una cosa: una mesh che non fa ombra e con tutti i materiali che si sommano senza ricevere luce
+## (blend_add e unshaded), qualunque nome abbia. Una lampadina o un'insegna accesa sono opache: quelle si controllano.
+static func _e_luce(mi: MeshInstance3D) -> bool:
+	if mi.cast_shadow != GeometryInstance3D.SHADOW_CASTING_SETTING_OFF or mi.mesh.get_surface_count() == 0:
+		return false
+	for i in mi.mesh.get_surface_count():
+		var m := mi.get_active_material(i)
+		if m is ShaderMaterial and (m as ShaderMaterial).shader:
+			var modo := (m as ShaderMaterial).shader.code.get_slice("render_mode", 1).get_slice(";", 0)
+			if not (modo.contains("blend_add") and modo.contains("unshaded")):
+				return false
+		elif m is BaseMaterial3D:
+			if (m as BaseMaterial3D).blend_mode != BaseMaterial3D.BLEND_MODE_ADD or (m as BaseMaterial3D).shading_mode != BaseMaterial3D.SHADING_MODE_UNSHADED:
+				return false
+		else:
+			return false
+	return true
 
 
 static func _e_effetto(nome: String, classe := "") -> bool:
