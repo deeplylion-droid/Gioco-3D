@@ -312,6 +312,13 @@ func costruisci_a_pezzi(ms_per_fotogramma := 6.0) -> void:
 	_costruendo = false
 	passi_finiti.emit()
 	await _riscalda()
+	# il mare fuori dalle vetrate si accende solo da vicino (MareFuori._process): disegnato qui fuori vista, se no la prima
+	# vetrata lo compilava mentre ci si camminava davanti (test_riscaldamento_pipeline, 25 dicembre)
+	if is_inside_tree() and mare and is_instance_valid(mare) and DisplayServer.get_name() != "headless":
+		mare.set_process(false)
+		await RiscaldamentoShader.disegna_fuori_vista(mare, get_viewport(), 4)
+		if is_instance_valid(mare):
+			mare.set_process(true)
 	# lei del tunnel, a pezzi e nelle sue pose (LeiTunnel.prepara): quando riemerge dietro il giocatore non si ferma
 	if is_inside_tree() and lei_tunnel and is_instance_valid(lei_tunnel):
 		await lei_tunnel.prepara(get_viewport())
@@ -371,11 +378,7 @@ func _riscalda() -> void:
 	vp.name = "Riscaldamento"
 	vp.size = Vector2i(320, 180)
 	vp.world_3d = vista.find_world_3d()
-	vp.msaa_3d = vista.msaa_3d
-	vp.use_taa = vista.use_taa
-	vp.screen_space_aa = vista.screen_space_aa
-	vp.use_debanding = vista.use_debanding
-	vp.positional_shadow_atlas_size = vista.positional_shadow_atlas_size
+	RiscaldamentoShader.copia_viewport(vp, vista)
 	vp.render_target_update_mode = SubViewport.UPDATE_ALWAYS
 	add_child(vp)
 	var cam := Camera3D.new()
