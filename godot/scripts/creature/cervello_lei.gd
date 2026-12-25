@@ -44,7 +44,7 @@ const MARGINE := 0.5
 const SOLA_SILENZIO := 25.0
 const SOLA_DISTANZA := Vector2(7.0, 16.0)
 const SOLA_PAUSA := 480.0
-const SOLA_MASSIMO := 3
+const SOLA_MASSIMO := 2
 const FINTA := 0.25
 const NIENTE: Array[Dictionary] = []
 

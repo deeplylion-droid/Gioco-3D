@@ -11,10 +11,77 @@ const STORTE := 11.0
 ## Posti dove il foglio ci stava e la barchetta no (entrava nell'anello della luce, nella panca, in uno scatolone: controllo di
 ## posizionamento): lì non si mette.
 const NIENTE_QUI := [Vector3(0.67, -2.17, 2.87), Vector3(19.39, 0.04, 14.87), Vector3(-19.12, 0.04, 17.52),
-	Vector3(14.12, 0.04, 19.27), Vector3(5.43, 0.04, 17.25)]
+	Vector3(14.12, 0.04, 19.27), Vector3(5.43, 0.04, 17.25),
+	Vector3(-8.95, 0.0, 18.45)]     # (l'ultima: lì c'è il tavolino della torta)
 
 var barchette: MultiMeshInstance3D
 var arancione: MeshInstance3D
+## L'arancione è arrivata davanti a chi gioca e aspetta.
+signal arrivata
+
+## In quanti secondi viene, e da quanto vicino all'orlo della piscina bisogna stare perché parta (m).
+const VIENE_IN := 40.0
+const ORLO := 1.8
+## Quanto resta staccata dall'orlo (m), a misura della barchetta.
+const TOCCA := 0.15
+
+var _ordine: OrdineSala
+var _passo_s := 0.0
+var _dove := Vector3.INF
+var _aspetta := false
+var _verso := Vector3.BACK
+var _t := 0.0
+
+
+## Al buio, con la piscina piena (OrdineSala le ha messe a galla), una torna: parte quando ci si ferma sull'orlo, ci mette quaranta
+## secondi, tocca il bordo davanti agli stivali e resta lì. Le altre guardano tutte via.
+func _physics_process(delta: float) -> void:
+	if arancione == null or GameState.luci != GameState.Luci.BLACKOUT:
+		_dove = Vector3.INF
+		_aspetta = false
+		return
+	if _ordine == null:
+		_ordine = get_parent().get_node_or_null(^"Gioco/Ordine") as OrdineSala
+		if _ordine == null:
+			set_physics_process(false)
+			return
+	var g := GameState.player
+	if not _ordine.fatto or _ordine.acqua == null or g == null or not is_instance_valid(g):
+		_dove = Vector3.INF
+		_aspetta = false
+		return
+	_t += delta
+	var vasca := OrdineSala.PISCINA
+	var p := g.global_position
+	var riva := Vector3(clampf(p.x, vasca.position.x + TOCCA, vasca.end.x - TOCCA), 0.0, clampf(p.z, OrdineSala.RIVA_MURO + TOCCA + 0.05, vasca.end.y - TOCCA))
+	var lontano := Vector2(p.x - riva.x, p.z - riva.z).length()
+	if _dove == Vector3.INF:
+		if lontano > ORLO or absf(p.y) > 1.0:
+			return
+		_dove = arancione.global_position
+		_verso = -arancione.global_basis.z.normalized()
+		_passo_s = maxf(0.05, Vector2(_dove.x - riva.x, _dove.z - riva.z).length() / VIENE_IN)
+	var via := Vector3(riva.x - _dove.x, 0.0, riva.z - _dove.z)
+	if not _aspetta and lontano < ORLO * 2.0:
+		if via.length() < 0.03:
+			_aspetta = true
+			arrivata.emit()
+		else:
+			# gira al largo delle altre, senza toccarle
+			var vai := via.normalized()
+			for t: Transform3D in barchette.get_meta(&"trasformazioni", []):
+				var d := Vector3(_dove.x - t.origin.x, 0.0, _dove.z - t.origin.z)
+				var l := d.length()
+				if l < 0.55 and l > 0.01:
+					var fianco := vai.cross(Vector3.UP) * signf(vai.cross(Vector3.UP).dot(d) + 0.001)
+					vai += (d / l * 0.6 + fianco) * (0.55 - l) * 3.0
+			_dove += vai.normalized() * minf(_passo_s * delta, via.length())
+			_verso = _verso.slerp(vai.normalized(), 1.0 - exp(-0.6 * delta)).normalized()
+	var b := Basis.looking_at(_verso) * Basis(Vector3.RIGHT, 0.05 * sin(_t * 1.1)) * Basis(Vector3.BACK, 0.06 * sin(_t * 0.9))
+	arancione.global_transform = Transform3D(b.scaled(Vector3.ONE * _scala), Vector3(_dove.x, _dove.y + 0.006 * sin(_t * 1.4), _dove.z))
+
+
+var _scala := 1.0
 
 
 func _ready() -> void:
@@ -52,6 +119,7 @@ func _ready() -> void:
 			arancione.mesh = mesh
 			arancione.material_override = _carta(Color(0.80, 0.27, 0.04))
 			arancione.transform = t
+			_scala = t.basis.get_scale().x
 			add_child(arancione)
 		elif not NIENTE_QUI.any(func(q: Vector3) -> bool: return q.distance_to(t.origin) < 0.25):
 			tr.append(t)

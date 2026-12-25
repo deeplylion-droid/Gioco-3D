@@ -52,11 +52,13 @@ enum Reazione { NESSUNA, INCLINA_TESTA, SI_GIRA, CUCU }
 const ANIMAZIONI: Array[StringName] = [&"fermo", &"inclina_testa", &"cammina", &"corsa", &"si_gira"]
 const CICLICHE: Array[StringName] = [&"fermo", &"inclina_testa", &"cammina", &"corsa", &"fermo_vivo", &"inclina_testa_viva",
 		&"disegna", &"porge_tiene", &"guarda_su", &"tiene_foglio", &"porge_tiene_giu",
-		&"coperto", &"per_mano", &"batte_le_zampe", &"indica", &"zoccolo_teso", &"accucciato", &"mano_sul_vetro"]
+		&"coperto", &"per_mano", &"batte_le_zampe", &"indica", &"zoccolo_teso", &"accucciato", &"mano_sul_vetro",
+		&"tira_catena", &"catena_rotta", &"manovella", &"seduto_dondola", &"seduto", &"seduto_respira", &"corre_stretto"]
 ## I gesti della visione «bambini e squalo» (bambini_giochi.py) che finiscono in un altro: alla fine di ognuno, che cosa viene
 ## dopo. Quelli che non ci sono qui tornano al fermo.
-const GESTI_POI := {&"si_copre": &"coperto", &"tende_lo_zoccolo": &"zoccolo_teso", &"si_accuccia": &"accucciato"}
-const GESTI: Array[StringName] = [&"saluta", &"si_copre", &"si_scopre", &"soffia", &"tende_lo_zoccolo", &"si_tocca_la_faccia", &"si_accuccia"]
+const GESTI_POI := {&"si_copre": &"coperto", &"tende_lo_zoccolo": &"zoccolo_teso", &"si_accuccia": &"accucciato", &"ruba": &"corre_stretto"}
+const GESTI: Array[StringName] = [&"saluta", &"si_copre", &"si_scopre", &"soffia", &"tende_lo_zoccolo", &"si_tocca_la_faccia", &"si_accuccia",
+		&"ruba", &"salta_giu"]
 ## Le animazioni della build 0.5.0 (bambini_animazioni.py --storia; solo il bambino col cubo): in ginocchio che disegna, alza
 ## la testa (1 s), si tira su (0,6 s, finisce nella posa da cui parte "parte"); porge il foglio (1,2 s) e lo tiene.
 const STORIA: Array[StringName] = [&"disegna", &"alza_testa", &"si_alza", &"porge", &"porge_tiene", &"guarda_su",

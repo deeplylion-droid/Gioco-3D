@@ -66,6 +66,8 @@ var lampada: Node3D
 var rosa: OmniLight3D
 ## Quanto brilla il rosa di lei che passa (0..1), e dov'è: gira sotto i bancali, cinque secondi ogni dodici.
 var passa := 0.0
+## Falso mentre conta lei (ContaDeposito): è fuori, sotto i bancali non passa più niente.
+var lei_passa := true
 var _corpo: StaticBody3D
 var _legno: StandardMaterial3D
 var _t := 0.0
@@ -521,6 +523,12 @@ const GIRO := [Vector3(-32.9, 0, 25.3), Vector3(-30.1, 0, 26.6), Vector3(-27.5, 
 func _lei_passa() -> void:
 	var u := fmod(_t, 12.0)
 	passa = smoothstep(0.0, 1.4, u) * (1.0 - smoothstep(4.0, 5.6, u))
+	if not lei_passa:
+		passa = 0.0
+		lume("b", Vector3(-32.9, PIANO + 0.2, 25.3), 2.6, ROSA, 0.0)
+		if rosa:
+			rosa.light_energy = move_toward(rosa.light_energy, 0.0, 0.05)
+		return
 	var k := fmod(_t / 24.0, 1.0) * (GIRO.size() - 1)
 	var i := mini(int(k), GIRO.size() - 2)
 	var dove: Vector3 = (GIRO[i] as Vector3).lerp(GIRO[i + 1], smoothstep(0.0, 1.0, k - i)) + Vector3.UP * (PIANO + 0.2)

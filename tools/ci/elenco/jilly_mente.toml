@@ -19,3 +19,11 @@ file = "test_mente_rapide.gd"
 nome = "Lei: le mosse del tunnel scelte da come scappi"
 file = "test_occhio_fuga.gd"
 fps = 0
+
+[[test]]
+nome = "Lei: la conta montata nel deposito dei premi"
+file = "test_conta_deposito.gd"
+
+[[test]]
+nome = "Lei: la bambola alle spalle, nell'atto I"
+file = "test_bambola_alle_spalle.gd"

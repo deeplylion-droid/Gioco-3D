@@ -513,6 +513,7 @@ func _physics_process(delta: float) -> void:
 			vicinanza = 1.0
 			_aggiorna_viso()
 			_girala_verso(p)
+			_piegala(risposte.verso() if con_senso() else 0.0, delta)
 			if _t >= _durata:
 				_cambia(Fase.SU)
 				if modo == Modo.MANO:
@@ -524,6 +525,7 @@ func _physics_process(delta: float) -> void:
 			vicinanza = 1.0
 			_aggiorna_viso()
 			_girala_verso(p)
+			_piegala(risposte.verso() if con_senso() else 0.0, delta)
 			var vicino := p != null and is_instance_valid(p) \
 					and _in_pianta(p.global_position, _punto.global_position) <= (portata_mano if modo == Modo.MANO else portata)
 			if con_senso() and modo == Modo.INTERA:
@@ -535,6 +537,7 @@ func _physics_process(delta: float) -> void:
 		Fase.BEVE:
 			vicinanza = 1.0
 			_aggiorna_viso()
+			_piegala(1.0, delta)
 			if _t >= TreRisposte.BEVE:
 				_calma = TreRisposte.CALMA_SUA
 				# Adesso ti vuole bene: se sei rimasto lì, ti prende.
@@ -547,6 +550,7 @@ func _physics_process(delta: float) -> void:
 			_aggiorna_viso()
 		Fase.SCENDE:
 			vicinanza = clampf(1.0 - _t / maxf(_durata, 0.01), 0.0, 1.0)
+			_piegala(0.0, delta)
 			if _t >= _durata:
 				_lei.visible = false
 				_luce.visible = false
@@ -919,6 +923,9 @@ func _esci() -> void:
 	_sente_t = 0.0
 	_calma = -1.0
 	risposte.azzera()
+	_piega = 0.0
+	_piega_messa = 0.0
+	_viso_fa = 0
 	_viso.dichiara(0.0)
 	_lei.segui_con_la_testa(0.0, 0.01)
 	if modo == Modo.MANO:
@@ -1407,6 +1414,37 @@ func _girala_verso(p: Node3D) -> void:
 	guarda.y = _lei.global_position.y
 	if guarda.distance_to(_lei.global_position) > 0.1:
 		_lei.look_at(guarda, Vector3.UP, true)
+		_piega_messa = 0.0
+
+
+## Il gesto che dice che acqua è (niente scritte): dalla chiara si ritrae a occhio strizzato, verso la sua si sporge con la
+## pupilla larga. [param verso] da -1 a 1 (TreRisposte.verso). Sempre un verso solo, mai avanti e indietro.
+const PIEGA_VIA := 16.0
+const PIEGA_VERSO := 12.0
+var _piega := 0.0
+var _piega_messa := 0.0
+var _viso_fa := 0
+
+
+func _piegala(verso: float, delta: float) -> void:
+	if modo == Modo.MANO or _lei == null:
+		return
+	# (il ritrarsi è uno scatto, lo sporgersi è lento: ha sete)
+	var gradi := verso * (PIEGA_VERSO if verso > 0.0 else PIEGA_VIA)
+	_piega = lerpf(_piega, gradi, 1.0 - exp(-delta * (14.0 if verso < 0.0 else 5.0)))
+	_lei.rotate_object_local(Vector3.RIGHT, deg_to_rad(_piega - _piega_messa))
+	_piega_messa = _piega
+	var fa := int(signf(verso))
+	if fa == _viso_fa:
+		return
+	_viso_fa = fa
+	if _lei.volto == null or fase == Fase.BEVE:
+		return
+	_lei.volto.palpebra(0.6 if fa < 0 else 0.0, 0.12 if fa < 0 else 0.35)
+	_lei.volto.pupilla([0.55, 1.0, 1.8][fa + 1], 0.12 if fa < 0 else 0.6)
+	_lei.volto.sorriso(0.7 if fa > 0 else 0.0, 0.7)
+	if fase == Fase.SU:
+		_lei.segui_con_la_testa(0.25 if fa < 0 else 1.0, 0.2)
 
 
 ## Il tempo dell'animazione in cui la radice è [param sotto] m sotto la quota della fine (salita) o dell'inizio

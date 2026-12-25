@@ -2,10 +2,10 @@ class_name DisegniFalsi
 extends Node3D
 ## I quattro incroci dei disegni falsi: la regola è una, «l'acqua dice la verità», e nessuno la spiega.
 ##   J1 la bugia: il falso è grande e in luce, il vero mezzo coperto. J2 la firma: uno zoccolo al posto del sorriso.
-##   J3 quello sotto: un foglio solo, il sorriso alla rovescia; sotto c'è il vero. J4 il no: due fogli di cera, uguali; il bambino col
+##   J3 quello sotto: un foglio solo, il sorriso alla rovescia; sotto c'è una prova venuta male, e sotto ancora il vero. J4 il no: due fogli di cera, uguali; il bambino col
 ##   cubo guarda quello dell'alba e scuote la testa.
 ## Chi segue un falso non muore e non si perde: passa sul bordo di un boccaporto, lei cerca a tentoni, e torna allo stesso incrocio, dove il
-## foglio falso è cambiato (J1: non c'è più, restano i nastri; gli altri: qualcuno ci ha disegnato lei, ogni giro più vicina).
+## foglio falso è cambiato (J1: non c'è più, e sembra un posto nuovo; gli altri: qualcuno ci ha disegnato lei, ogni giro più vicina).
 ## Bagnare un foglio costa: lei va dove gocciola.
 ##
 ## La scena (labirinto) dà i posti e chiama: [method incrocio] per ognuno, [method entrato_sbagliato] e [method tornato] dai suoi varchi.
@@ -44,6 +44,7 @@ func _foglio(quale: StringName, dove: Transform3D, falso: bool, sotto: StringNam
 	f.disegno = quale
 	f.falso = falso and sotto == &""
 	f.sotto = sotto
+	f.in_mezzo = &"j3_prova" if sotto != &"" else &""
 	f.grande = grande
 	f.storto = storto
 	add_child(f)
