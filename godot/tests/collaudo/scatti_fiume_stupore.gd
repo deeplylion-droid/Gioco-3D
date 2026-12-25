@@ -39,6 +39,8 @@ const LABIRINTO := {
 	"lab_riflesso2": ["B4", Vector3(0.9, 0, 0), Vector3(-1, -0.42, 0), false],
 	"lab_riflesso4": ["C7", Vector3(0, 0, -0.9), Vector3(0, -0.42, 1), false],
 	"lab_retro": ["C1", Vector3(-1.5, -1.05, 6.0), Vector3(-0.35, 0.12, -1), false],
+	"lab_d8": ["D8", Vector3(0, 0, 0.8), Vector3(-0.5, -0.2, -1), false],
+	"lab_d1": ["D2", Vector3(0, 0, -0.6), Vector3(0.1, -0.35, 1), false],
 	"lab_giu": ["A6", Vector3.ZERO, Vector3(0, -0.6, 1.0), true],
 }
 
@@ -134,7 +136,7 @@ func _run() -> void:
 	for nome: String in mie:
 		if nome in solo:
 			await (mie[nome] as Callable).call(nome)
-	for nome: String in ["fin_giu", "fin_avanti", "fin_onda"]:      # (lei sotto i piedi nel corridoio finale)
+	for nome: String in ["fin_giu", "fin_avanti", "fin_onda", "fin_dritto"]:      # (lei sotto i piedi nel corridoio finale)
 		if nome in solo:
 			var fin: LeiSottoIPiedi = _fiume.labirinto.finale
 			if fin.lei == null:
@@ -142,12 +144,12 @@ func _run() -> void:
 			_fiume.labirinto.set_process(false)
 			fin.set_process(false)
 			var c := LabirintoCieli.centro("A5")
-			_fiume.labirinto._t = LabirintoCieli.PERIODO * (0.25 if nome == "fin_onda" else 0.6)
+			_fiume.labirinto._t = LabirintoCieli.PERIODO * (0.25 if nome in ["fin_onda", "fin_dritto"] else 0.6)
 			fin._su = 1.0
 			fin._x = c.x
-			fin._z = c.z + LeiSottoIPiedi.AVANTI
+			fin._z = c.z + fin.avanti()
 			fin.metti(0.0)
-			await _in_piedi(nome, c + Vector3.UP * 1.6, c + (Vector3(0, 0.0, 1.05) if nome != "fin_avanti" else Vector3(0, 0.7, 3.0)), NAN)
+			await _in_piedi(nome, c + Vector3.UP * 1.6, c + (Vector3(0, 1.6, 3.0) if nome == "fin_dritto" else Vector3(0, 0.7, 3.0) if nome == "fin_avanti" else Vector3(0, 0.0, 1.8)), NAN)
 	if "lab_vera" in solo:      # (la luce di lei come in partita: niente acceso a mano, si aspetta che passi)
 		var lab: LabirintoCieli = _fiume.labirinto
 		var c := LabirintoCieli.centro("D5")

@@ -9,7 +9,7 @@ global uniform float nave_lampo;    // il lampo adesso (0..1 e oltre)
 global uniform vec3 nave_lampo_dir; // verso il fulmine (unitario)
 global uniform vec4 nave_acqua;     // x pioggia 0..1, y muri bagnati 0..1, z vento 0..1, w il mare trattiene il fiato 0..1
 global uniform vec4 nave_richiamo;  // xyz dove tira lei, w quanto (0..1)
-global uniform vec4 nave_onda;      // la grande onda: x quanto copre la nave 0..1, y secondi dal vuoto, z lato, w 1 se c'è
+global uniform vec4 nave_onda;      // la grande onda: x quanta acqua versano i buchi 0..1, y dov'è sopra la cupola 0..1 (-1: non c'è), z lato, w 1 se c'è
 
 float nave_hash(vec2 p) {
 	vec3 p3 = fract(vec3(p.xyx) * 0.1031);

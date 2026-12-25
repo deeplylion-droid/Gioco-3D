@@ -58,7 +58,7 @@ const NOMI := ["alba", "mezzogiorno", "tramonto", "notte"]
 const DIR := "res://assets/fiume_stupore/cieli/"
 ## Le luci delle quattro ore: dove (cella e scarto), colore, forza. Appese al soffitto del capannone, senza ombre: quelle le fa lei.
 const LUCI := [[Vector3(-34.5, 3.6, -9.4), Color(1.0, 0.72, 0.62), 1.5], [Vector3(-34.5, 3.6, -16.4), Color(0.86, 0.95, 1.0), 1.4],
-		[Vector3(-32.5, 3.4, -19.5), Color(1.0, 0.55, 0.26), 1.9], [Vector3(-36.6, 3.6, -27.0), Color(0.42, 0.52, 1.0), 2.4]]
+		[Vector3(-32.5, 3.4, -19.5), Color(1.0, 0.55, 0.26), 1.9], [Vector3(-34.6, 3.6, -26.4), Color(0.42, 0.52, 1.0), 3.0]]
 ## La nave pende: l'acqua si inclina di tanto (gradi) in tanto (s); in fondo sale quasi alla griglia.
 const PENDE := 1.3
 const PERIODO := 9.0
@@ -511,7 +511,7 @@ func _luci() -> void:
 		l.position = d[0] + Vector3.UP * PALCO
 		l.light_color = d[1]
 		l.light_energy = d[2]
-		l.omni_range = 7.5 if i < 4 else 4.0
+		l.omni_range = 9.0 if i == 3 else 7.5      # (la notte copre due file, da A9 a D8)
 		l.omni_attenuation = 1.2
 		l.distance_fade_enabled = true
 		l.distance_fade_begin = 22.0

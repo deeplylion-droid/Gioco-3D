@@ -96,3 +96,6 @@ del modello (in `abbraccia` la camera guarda dalla stessa parte sua; a sollevare
   gelatina e finisce a dita; al centro il manubrio, un volant di carne scura che pulsa col battito. Seguono la campana quando si stringe o si schiaccia (`CorpoLei`).
   Campana e fodera un po' più leggere, per restare sotto i 92.000 triangoli in vista. Scatti: `ombrello_radici.jpg`, a metà discesa e all'arrivo.
   Nota: in vita, dove la pelle entra nella campana, c'è un bordo a zig-zag nella posa al bordo; c'era già nel modello di partenza e non l'ho toccato.
+- **L'occhio di schegge** (collaudo delle rapide): non era lo shader. A ogni prima comparsa di lei il bulbo partiva girato di 180 gradi, con la testa vuota in vista, e tornava in 0,35 s:
+  `LookAtModifier3D` la prima volta sfuma da una rotazione vuota. Ora la sfumata si accende dopo i primi due giri (`medusa_affacciata.gd`), e `test_primo_sguardo.gd` lo controlla a 60 fps:
+  appena creata, nascosta e poi mostrata, dopo un salto dall'altra parte. Scatto: `occhio_prima_dopo.jpg`.

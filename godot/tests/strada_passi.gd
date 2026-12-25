@@ -264,10 +264,10 @@ func strada(meta: Vector3, quanti := 14000, vicino := 0.5, LATO := 0.35, largo :
 				if costo.has(v) and costo[v] <= c + 0.001:
 					continue
 				var b := Vector3(zero.x + v.x * LATO, a.y, zero.z + v.y * LATO)
-				var g := spazio.intersect_ray(PhysicsRayQueryParameters3D.create(b + Vector3.UP * 0.5, b + Vector3.DOWN * 0.5, p.collision_mask, [p.get_rid()]))
+				var g := _suolo(spazio, b, 0.5)
 				if g.is_empty() or g.normal.y < 0.7:
 					continue
-				b = g.position
+				b.y = g.position.y
 				if not _libero(spazio, q, b) or not _libero(spazio, q, (a + b) * 0.5):
 					continue
 				qui[v] = b
@@ -299,8 +299,8 @@ func _passa(a: Vector3, b: Vector3, spazio: PhysicsDirectSpaceState3D, q: Physic
 	var n := int(a.distance_to(b) / 0.2) + 1
 	for i in range(1, n):
 		var c := a.lerp(b, float(i) / n)
-		var g := spazio.intersect_ray(PhysicsRayQueryParameters3D.create(c + Vector3.UP * 0.5, c + Vector3.DOWN * 0.4, p.collision_mask, [p.get_rid()]))
-		if g.is_empty() or absf(g.position.y - c.y) > 0.25 or not _libero(spazio, q, g.position):
+		var g := _suolo(spazio, c, 0.4)
+		if g.is_empty() or absf(g.position.y - c.y) > 0.25 or not _libero(spazio, q, Vector3(c.x, g.position.y, c.z)):
 			return false
 	return true
 
@@ -399,3 +399,12 @@ func salta(nome: String, casa: Node3D, punti: Array, secondi := 9.0) -> bool:
 func molla() -> void:
 	for a in [&"move_forward", &"sprint", &"jump", &"spray", &"suck", &"crouch"]:
 		Input.action_release(a)
+
+
+## Il pavimento sotto [param b], anche se lì c'è una fessura (fra due pianerottoli, fra le barre di una grata).
+func _suolo(spazio: PhysicsDirectSpaceState3D, b: Vector3, giu: float) -> Dictionary:
+	for o: Vector3 in [Vector3.ZERO, Vector3(0, 0, 0.16), Vector3(0, 0, -0.16), Vector3(0.16, 0, 0), Vector3(-0.16, 0, 0)]:
+		var g := spazio.intersect_ray(PhysicsRayQueryParameters3D.create(b + o + Vector3.UP * 0.5, b + o + Vector3.DOWN * giu, p.collision_mask, [p.get_rid()]))
+		if not g.is_empty():
+			return g
+	return {}
