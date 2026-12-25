@@ -5,7 +5,7 @@ extends Node3D
 ## una volta sola, quelli vicini a te girano la testa verso dove sei nascosto ([method tradisci]).
 
 const PELUCHE := "res://assets/tecnici/deposito/peluche.glb"
-const PELO := "res://assets/models/bambini/agnello_calmo_agnello_calmo_colore.jpg"
+const PELO := "res://assets/models/bambini/bambino_agnello_calmo_agnello_calmo_colore.jpg"      # (la stessa immagine del modello del bambino: quella di agnello_calmo.glb non si esporta)
 const SHADER := preload("res://shaders/risalita/peluche.gdshader")
 const RIGA := 0.52
 const RIPIANO := 0.03

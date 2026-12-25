@@ -34,7 +34,7 @@ func _physics_process(delta: float) -> void:
 	var dopo := create_tween()
 	if fatti == 2:
 		dopo.tween_interval(0.5)
-		dopo.tween_callback(func() -> void: Audio.suona(&"fiato_boccata", zona.sole.luce, -2.0, 1.45))
+		dopo.tween_callback(func() -> void: Audio.suona(&"bimbo_fiato_corto", zona.sole.luce))
 	dopo.tween_interval(1.3)
 	dopo.tween_callback(func() -> void: Audio.suona(&"tuono_lontano", zona.sole.luce, 2.0, 0.9))
 

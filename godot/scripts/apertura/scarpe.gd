@@ -9,8 +9,8 @@ extends Interactable
 static var scalzo := true
 
 const STIVALETTO := preload("res://assets/tecnici/cuore/stivaletto.glb")
-## Davanti alle panche est degli spogliatoi, mezze sotto (spazio degli interni): la fila va lungo z.
-const PANCA_X := 9.06
+## Davanti alle panche est degli spogliatoi, le punte al filo dei piedi della panca (spazio degli interni): la fila va lungo z.
+const PANCA_X := 9.02
 const PRIMA_Z := -4.45
 ## Un paio sotto ogni telo di SeiSullaPanca (stesso passo).
 const PASSO_Z := 0.50

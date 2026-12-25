@@ -494,6 +494,9 @@ func _process(_d: float) -> void:
 	if qui != _acceso:
 		_acceso = qui
 		visible = qui
+		# (a mare spento il vetro si riempie da solo dello stesso mare: nei rettilinei si vede da ben più di VICINO metri, e dietro
+		# c'era il cielo con le nuvole; collaudo, 25 dicembre)
+		materiale("vetro").set_shader_parameter(&"mare_pieno", 0.0 if qui else 1.0)
 	if not qui:
 		return
 	_muovi_cose(_d)

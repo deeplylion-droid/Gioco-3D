@@ -89,15 +89,7 @@ func _run() -> void:
 	level.add_child(cam)
 	cam.make_current()
 	for z in azioni:
-		# Nodo:metodo[:argomento] (il nodo cercato per nome sotto la scena)
-		var kv := z.split(":", true, 2)
-		var chi := level.find_child(kv[0], true, false)
-		if chi:
-			# un argomento solo, o un elenco [..] con tutti
-			var arg: Variant = str_to_var(kv[2]) if kv.size() > 2 else []
-			chi.callv(StringName(kv[1]), arg if arg is Array else [arg])
-		else:
-			push_error("scatti: non trovo %s" % kv[0])
+		_azione(z)
 	# SOLO=Corridoio: le altre stanze non si disegnano (il ciclo corto delle prove); GI=0: senza VoxelGI
 	var solo := OS.get_environment("SOLO")
 	if solo != "":
@@ -112,9 +104,17 @@ func _run() -> void:
 		if n is LuceConchiglia:
 			(n as LuceConchiglia).ferma = 0.9
 		elif n.get_script() and String((n.get_script() as Script).get_global_name()) == "Neon" and int(n.get(&"modalita")) != 4:
-			n.set(&"modalita", 0)
+			# (il morente è quasi sempre spento: gli scatti fermi lo tengono spento; NEON=1 lo accende)
+			n.set(&"modalita", 4 if int(n.get(&"modalita")) == 3 and OS.get_environment("NEON") != "1" else 0)
 			n.set(&"_raffica", 0.0)
 	for v in viste:
+		if v.begins_with("!"):
+			# !chiave:valore cambia un'impostazione grafica fra uno scatto e l'altro
+			Grafica.imposta(v.get_slice(":", 0).trim_prefix("!"), str_to_var(v.get_slice(":", 1)))
+			continue
+		if v.begins_with("@"):
+			_azione(v.trim_prefix("@"))      # un'azione fra uno scatto e l'altro: le sequenze in movimento
+			continue
 		var nome := v
 		var n: Array = []
 		if v.contains("="):
@@ -125,6 +125,17 @@ func _run() -> void:
 			n = VISTE[v]
 		await _scatto(nome, Vector3(n[0], n[2], -n[1]), Vector3(n[3], n[5], -n[4]), attesa)
 	Game.esci(0)
+
+
+## Nodo:metodo[:argomento] (il nodo cercato per nome sotto la scena; un argomento solo, o un elenco [..] con tutti)
+func _azione(z: String) -> void:
+	var kv := z.split(":", true, 2)
+	var chi := level.find_child(kv[0], true, false)
+	if chi == null:
+		push_error("scatti: non trovo %s" % kv[0])
+		return
+	var arg: Variant = str_to_var(kv[2]) if kv.size() > 2 else []
+	chi.callv(StringName(kv[1]), arg if arg is Array else [arg])
 
 
 func _scatto(nome: String, occhio: Vector3, mira: Vector3, attesa: int) -> void:

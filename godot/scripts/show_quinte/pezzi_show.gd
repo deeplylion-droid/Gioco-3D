@@ -169,7 +169,7 @@ static func assi_nere() -> StandardMaterial3D:
 
 const LAMIERA := Color(0.040, 0.047, 0.036)
 const CEMENTO := Color(0.124, 0.109, 0.098)
-const FERRO := Color(0.095, 0.089, 0.082)
+const FERRO := Color(0.055, 0.052, 0.049)      # (piu' scuro della media di prima: col rilievo nuovo prende piu' luce)
 
 ## Lamiera, cemento e ferro vengono dalla pelle della nave (addons/superfici): niente texture proprie nel pacchetto. Le tinte sono
 ## il colore medio che si vedeva prima. Senza pelle resta la tinta unita.

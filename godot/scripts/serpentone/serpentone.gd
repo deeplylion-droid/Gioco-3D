@@ -519,7 +519,6 @@ func _lei_crea() -> void:
 	sk.move_child(strozza, 0)
 	if lei._occhio:
 		lei._occhio.active = false
-	NastriPetto.su(lei)
 	for m: MeshInstance3D in lei.find_children("*", "MeshInstance3D", true, false):
 		m.extra_cull_margin = 6.0
 		# (l'iride più accesa solo per questa lei: stesso shader, niente pipeline nuove)

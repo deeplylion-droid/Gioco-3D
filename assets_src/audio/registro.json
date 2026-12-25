@@ -3869,6 +3869,56 @@
   "lufs": -26.0,
   "lufs_max": -19.1
  },
+ "fiume/nocche_sbarre_01": {
+  "file": "res://audio/fiume/nocche_sbarre_01.ogg",
+  "canali": 1,
+  "durata": 1.3,
+  "loop": false,
+  "fonte": "sintesi",
+  "nota": "",
+  "lufs": -28.5,
+  "lufs_max": -21.0
+ },
+ "fiume/nocche_sbarre_02": {
+  "file": "res://audio/fiume/nocche_sbarre_02.ogg",
+  "canali": 1,
+  "durata": 1.3,
+  "loop": false,
+  "fonte": "sintesi",
+  "nota": "",
+  "lufs": -26.3,
+  "lufs_max": -21.0
+ },
+ "fiume/nocche_sbarre_03": {
+  "file": "res://audio/fiume/nocche_sbarre_03.ogg",
+  "canali": 1,
+  "durata": 1.3,
+  "loop": false,
+  "fonte": "sintesi",
+  "nota": "",
+  "lufs": -29.8,
+  "lufs_max": -21.0
+ },
+ "fiume/nocche_sbarre_04": {
+  "file": "res://audio/fiume/nocche_sbarre_04.ogg",
+  "canali": 1,
+  "durata": 1.3,
+  "loop": false,
+  "fonte": "sintesi",
+  "nota": "",
+  "lufs": -27.1,
+  "lufs_max": -21.0
+ },
+ "fiume/nocche_sbarre_05": {
+  "file": "res://audio/fiume/nocche_sbarre_05.ogg",
+  "canali": 1,
+  "durata": 1.3,
+  "loop": false,
+  "fonte": "sintesi",
+  "nota": "",
+  "lufs": -27.2,
+  "lufs_max": -21.0
+ },
  "fiume/onda_gola": {
   "file": "res://audio/fiume/onda_gola.ogg",
   "canali": 1,
@@ -3988,6 +4038,36 @@
   "nota": "rapide: i tamburi della cassetta, nel nero",
   "lufs": -25.2,
   "lufs_max": -19.0
+ },
+ "fiume/tela_quinta_01": {
+  "file": "res://audio/fiume/tela_quinta_01.ogg",
+  "canali": 1,
+  "durata": 2.4,
+  "loop": false,
+  "fonte": "sintesi",
+  "nota": "",
+  "lufs": -32.8,
+  "lufs_max": -28.0
+ },
+ "fiume/tela_quinta_02": {
+  "file": "res://audio/fiume/tela_quinta_02.ogg",
+  "canali": 1,
+  "durata": 2.4,
+  "loop": false,
+  "fonte": "sintesi",
+  "nota": "",
+  "lufs": -32.9,
+  "lufs_max": -28.0
+ },
+ "fiume/tela_quinta_03": {
+  "file": "res://audio/fiume/tela_quinta_03.ogg",
+  "canali": 1,
+  "durata": 2.4,
+  "loop": false,
+  "fonte": "sintesi",
+  "nota": "",
+  "lufs": -32.4,
+  "lufs_max": -28.0
  },
  "fiume/tre_colpetti": {
   "file": "res://audio/fiume/tre_colpetti.ogg",
