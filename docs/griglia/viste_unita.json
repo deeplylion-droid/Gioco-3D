@@ -95,5 +95,29 @@
 "yaw": 0,
 "pitch": -10,
 "lei_fossa": true
+},
+"u2b_lei_dalle_corde": {
+"zona": "sala",
+"carica": "unita",
+"stato": "viva",
+"pos": [
+0,
+1.6,
+15.6
+],
+"yaw": 0,
+"pitch": -3
+},
+"u3b_piscina_da_lato": {
+"zona": "sala",
+"carica": "unita",
+"stato": "viva",
+"pos": [
+-8.3,
+1.6,
+0
+],
+"yaw": -90,
+"pitch": -15
 }
 }
