@@ -35,8 +35,6 @@ func _vai() -> void:
 	add_child(we)
 	GameState.luci = GameState.Luci.BLACKOUT
 	var torre: SalaTorre = load("res://scenes/sala/torre/sala_torre.tscn").instantiate()
-	if torre.inseguimento_scena == null:
-		torre.inseguimento_scena = load("res://scenes/sala/torre/sala_inseguimento.tscn")
 	add_child(torre)
 	for i in 30:
 		await get_tree().process_frame
