@@ -72,7 +72,7 @@ const R_TUBO := 0.78
 ## prima, con la scivolata fisica, e lei che nei tubi non entra.
 @export var serpentone := true
 ## In fondo: lei colpisce la grata una volta, abbraccia l'aria, bussa e chiede «ancora?» (SalutoGrata). Falso: i tre colpi.
-@export var finale_abbraccio := Serpentone.OTTO
+@export var finale_abbraccio := Serpentone.SALUTO
 var serp: Serpentone
 var saluto: SalutoGrata
 ## Il baracchino con la foto ricordo, vicino alla scaletta del bacino.
@@ -183,7 +183,7 @@ func _passi() -> Array:
 	# (Engine meta "serpentone_spento": i tubi di prima, per i test di prima)
 	if serpentone and not Engine.has_meta(&"serpentone_spento"):
 		out.append(_serpentone_crea)
-		if Serpentone.OTTO:
+		if Serpentone.FOTO:
 			out.append(_baracchino)
 	# le cose delle altre squadre (innesti/LEGGIMI.md)
 	out.append_array(Innesti.passi(self, &"condotte"))

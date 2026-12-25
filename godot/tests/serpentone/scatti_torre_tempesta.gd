@@ -54,7 +54,7 @@ func _vai() -> void:
 	temp.cielo = env.sky.sky_material
 	for x in a.slice(2):
 		var c := x.split(":")
-		var v: Array = VISTE[c[0]]
+		var v: Array = _da_solo(torre, int(c[2]), float(c[3])) if c[0] == "auto" else VISTE[c[0]]
 		var l := float(c[1])
 		cam.look_at_from_position(v[0], v[1], Vector3.UP)
 		temp.ferma(l, 2.2, 0.5)
@@ -82,3 +82,21 @@ func _vai() -> void:
 		get_viewport().get_texture().get_image().save_png("%s/%s_%s.png" % [a[1], x.replace(":", "_"), ""])
 		print("scatto %d ms %s" % [Time.get_ticks_msec(), x])
 	get_tree().quit()
+
+
+## Una camera libera intorno al punto [param s] dello scarico [param i]: la direzione con più aria, a 3 m al massimo.
+func _da_solo(torre: SalaTorre, i: int, s: float) -> Array:
+	var q: Vector3 = torre.scarichi_torre.punto(i, s)
+	var spazio := torre.get_world_3d().direct_space_state
+	var meglio := [q + Vector3(0, 0, 0.6), q]
+	var tanto := 0.0
+	for k in 32:
+		var d := Vector3.RIGHT.rotated(Vector3.UP, TAU * k / 16.0)
+		d.y = 0.15 if k < 16 else 0.6
+		d = d.normalized()
+		var h := spazio.intersect_ray(PhysicsRayQueryParameters3D.create(q + d * 0.35, q + d * 3.4))
+		var l: float = 3.0 if h.is_empty() else q.distance_to(h.position) - 0.4
+		if l > tanto:
+			tanto = l
+			meglio = [q + d * l, q]
+	return meglio

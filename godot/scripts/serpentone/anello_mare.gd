@@ -14,6 +14,8 @@ const LAMPO_1 := 3.0
 const LAMPO_2 := 6.6
 const OCCHIO_DURA := 0.55
 const RAGGIO_OCCHIO := 30.0
+## L'occhio di tutto il gioco (OcchioMare, DECISIONI 30). Falso: quello disegnato nell'acqua di mare_notte.gdshader.
+const OCCHIO_COMUNE := true
 
 ## Già visto in questa partita (static: resta alle ripartenze).
 static var visto := false
@@ -26,6 +28,7 @@ var _mare: MeshInstance3D
 var _m_mare: ShaderMaterial
 var _m_vetro: ShaderMaterial
 var _m_pioggia: ShaderMaterial
+var _occhio: OcchioMare
 var _luce: DirectionalLight3D
 var _cielo: ShaderMaterial
 var _t := -1.0
@@ -78,6 +81,10 @@ func costruisci() -> void:
 	_mare.extra_cull_margin = 10.0
 	add_child(_mare)
 	_mare.global_position = Vector3(esce.x, alto - ALTEZZA, esce.z) + dir * 60.0
+	if OCCHIO_COMUNE:
+		_occhio = OcchioMare.nuovo(46.0, 23.0)
+		_occhio._mat.shader = load("res://shaders/mare/occhio_sul_mare.gdshader")
+		add_child(_occhio)
 	_fiancata(esce, dir, alto)
 	# il muro di pioggia intorno
 	var cil := CylinderMesh.new()
@@ -214,6 +221,14 @@ func _metti_occhio(_s: float) -> void:
 	var fuori := _mare.global_position - da
 	fuori = Vector3(fuori.x, 0, fuori.z).normalized()
 	v = v.slerp(fuori, 0.35).normalized()
+	if _occhio:
+		# sul pelo del mare lungo lo sguardo, poi tirato verso di te quanto basta perché le onde non lo taglino
+		var sul_mare := Vector3(da.x, _mare.global_position.y, da.z) + v * 105.0
+		var c := da.lerp(sul_mare, 0.63)
+		_occhio.metti(c, da - c)
+		_occhio.guarda(da, 0.0)
+		_occhio.pupilla = 0.40
+		return
 	punta_occhio(da + v * 116.0, da)
 
 
@@ -224,7 +239,11 @@ func punta_occhio(c: Vector3, verso: Vector3) -> void:
 
 func mostra(l: float, apre: float) -> void:
 	_m_mare.set_shader_parameter(&"lampo", l)
-	_m_mare.set_shader_parameter(&"apre", apre)
+	if _occhio:
+		_occhio.aperto = apre * 0.9
+		_occhio.pupilla = lerpf(0.40, 0.20, smoothstep(0.75, 1.0, apre))
+	else:
+		_m_mare.set_shader_parameter(&"apre", apre)
 	_m_vetro.set_shader_parameter(&"lampo", l)
 	_m_pioggia.set_shader_parameter(&"lampo", l)
 	_luce.visible = l > 0.01

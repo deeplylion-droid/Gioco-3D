@@ -13,9 +13,13 @@ signal evento(nome: String, tratto: Dictionary)
 signal preso(abbraccio: bool)
 signal ripartito(s: float)
 
-## Le scene che aspettano la 0.8.0 (decisione del direttore, 24 dicembre): anello sul mare, braccia aperte, conta, tempesta nella
-## torre, saluto alla grata, foto ricordo. Vero: tornano tutte.
-const OTTO := false
+## Le scene della 0.8.0 (decisione del direttore, 24 dicembre), un interruttore per una. Falso: quella scena torna com'era nella 0.7.0.
+const ANELLO := true     ## l'anello di vetro sul mare
+const BRACCIA := true    ## lei a braccia aperte in fondo allo scivolo
+const SALUTO := true     ## lei alla grata: bussa e chiede «ancora?»
+const CONTA := true      ## conta fino a dieci e la torre si spegne un piano per volta
+const TEMPESTA := true   ## la lanterna di vetro e la pioggia nella torre
+const FOTO := true       ## il flash nel tubo e il baracchino della foto ricordo
 const DIR := "res://assets/ambiente/serpentone/"
 const LONTANO := Vector3(1200.0, 420.0, 0.0)
 const FRA_TUBI := Vector3(420.0, 0.0, 0.0)
@@ -94,7 +98,7 @@ static func risorse() -> Array:
 ## non si compila niente.
 static func materiali_campione() -> Array[Material]:
 	var out: Array[Material] = []
-	for n in ["vetroresina", "tenda", "giunto"] + (["acrilico", "mare_notte", "muro_pioggia", "fiancata", "alone_fondo", "vetro_lanterna", "pioggia_vuoto"] if OTTO else []):
+	for n in ["vetroresina", "tenda", "giunto", "scarico", "acrilico", "mare_notte", "muro_pioggia", "fiancata", "alone_fondo", "vetro_lanterna", "pioggia_vuoto"]:
 		var m := ShaderMaterial.new()
 		m.shader = load("res://shaders/serpentone/%s.gdshader" % n)
 		m.set_shader_parameter(&"rumore", load(DIR + "rumore.jpg"))
@@ -119,13 +123,13 @@ func passi() -> Array:
 	var out: Array = [_leggi]
 	for i in 4:
 		out.append(func(): _tubo(i))
-	if OTTO: out.append(func():
+	if BRACCIA: out.append(func():
 		fondo = FondoScivolo.new()
 		fondo.serp = self
 		fondo.tubo = tubi["ins_A_tubo_3"]
 		(fondo.tubo["radice"] as Node3D).add_child(fondo)
 		fondo.costruisci())
-	if OTTO: out.append(func():
+	if ANELLO: out.append(func():
 		anello = AnelloMare.new()
 		anello.serp = self
 		anello.tubo = tubi["ins_A_tubo_1"]
@@ -721,7 +725,7 @@ func _su_tratto(d: Dictionary) -> void:
 				_finestra = 2.6 if _affondi == 0 else 1.8
 				_affondi += 1
 				_in_faccia = 0.0
-		"flash" when OTTO:
+		"flash" when FOTO:
 			corsa.flash()
 			_fotografa()
 			Audio.suona(&"torcia_accesa", null, 4.0, 1.7)

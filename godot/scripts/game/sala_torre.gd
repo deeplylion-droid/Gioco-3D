@@ -98,10 +98,10 @@ static func b(v: Array) -> Vector3:
 ## Vero: dopo SB1 il capitolo continua nel tunnel del viaggio sottomarino (SalaInseguimento.dopo_sb1_continua).
 @export var inseguimento_continua := false
 ## Lei conta fino a dieci e la torre si spegne un piano per colpo (ContaTorre, 24 dicembre). Falso: le luci restano accese.
-@export var conta := Serpentone.OTTO
+@export var conta := Serpentone.CONTA
 var conta_nodo: ContaTorre
 ## La lanterna di vetro al posto del soffitto, la pioggia nel vuoto e i vetri che cedono (TempestaTorre, 24 dicembre).
-@export var lanterna := Serpentone.OTTO
+@export var lanterna := Serpentone.TEMPESTA
 var tempesta_torre: TempestaTorre
 ## Gli scarichi dalle vasche di raccolta al pozzo, col battito rosa che sale sotto il tuo prossimo salto (ScarichiTorre, 0.8.0).
 @export var scarichi := true

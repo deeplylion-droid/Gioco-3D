@@ -24,9 +24,12 @@ void fragment() {
 	float a = texture(rumore, u * 0.021 + TIME * 0.012).r, b2 = texture(rumore, u * 0.057 - TIME * 0.02).r;
 	vec3 nm = normalize(vec3((a - 0.5) * 0.8, 1.0, (b2 - 0.5) * 0.8));
 	NORMAL = normalize((VIEW_MATRIX * vec4(normalize(nm + vec3(0.0, 0.6, 0.0)), 0.0)).xyz * 0.6 + NORMAL * 0.4);
-	float fine = texture(rumore, u * 0.17 + vec2(TIME * 0.03, 0.0)).r * 0.55 + texture(rumore, u * 0.41 - vec2(0.0, TIME * 0.05)).r * 0.45;
-	float sch = smoothstep(2.6, 7.0, cresta + (a - 0.5) * 7.0) * smoothstep(0.40, 0.60, b2);
-	sch = clamp(sch * smoothstep(0.30, 0.58, fine) * 1.2 + smoothstep(0.54, 0.62, b2) * smoothstep(0.50, 0.60, fine) * 0.22, 0.0, 1.0);
+	// la schiuma: strisce tirate dal vento, spezzate, piu' fitte sulle creste
+	vec2 vn = vec2(u.x * 0.8 + u.y * 0.6, u.y * 0.8 - u.x * 0.6);
+	float fili = texture(rumore, vn * vec2(0.018, 0.13) + vec2(TIME * 0.02, a * 0.10)).r;
+	float fine = fili * 0.65 + texture(rumore, vn * vec2(0.05, 0.31) - vec2(TIME * 0.03, 0.0)).r * 0.35;
+	float sch = smoothstep(1.5, 8.0, cresta + (a - 0.5) * 6.0);
+	sch = clamp(sch * smoothstep(0.42, 0.72, fine) + smoothstep(0.58, 0.74, fine) * smoothstep(0.45, 0.65, b2) * 0.18, 0.0, 1.0);
 	ALBEDO = mix(vec3(0.004, 0.012, 0.018), vec3(0.55, 0.62, 0.66), sch);
 	ROUGHNESS = mix(0.16, 0.95, sch); SPECULAR = 0.3;
 	// l'occhio: sotto il pelo, mosso dalle onde. Tondo come il suo, con la palpebra sola che si alza (come nelle bambole)
