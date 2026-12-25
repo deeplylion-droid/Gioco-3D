@@ -61,7 +61,7 @@ func _sedili() -> void:
 	var mesh := st.commit()
 	var gambe := SurfaceTool.new()
 	gambe.begin(Mesh.PRIMITIVE_TRIANGLES)
-	for b: Array in [[Vector3(0.05, 0.42, 0.05), Vector3(0, -0.23, 0.02)], [Vector3(0.18, 0.02, 0.18), Vector3(0, -0.43, 0.02)], [Vector3(0.40, 0.03, 0.05), Vector3(0, -0.025, 0.02)]]:
+	for b: Array in [[Vector3(0.05, 0.37, 0.05), Vector3(0, -0.255, 0.02)], [Vector3(0.18, 0.02, 0.18), Vector3(0, -0.43, 0.02)], [Vector3(0.40, 0.03, 0.05), Vector3(0, -0.055, 0.02)]]:
 		var bm := BoxMesh.new()
 		bm.size = b[0]
 		gambe.append_from(bm, 0, Transform3D(Basis(), b[1]))
@@ -285,8 +285,8 @@ func _scalette() -> void:
 			var su := base + fuori * 0.10 + x + Vector3.UP * (cima + 0.62)
 			PezziVasca.tra(self, giu, su, 0.02, inox, "Montante_scaletta")
 			PezziVasca.sfera(self, 0.032, su, inox, "Pomo_scaletta")
-			PezziVasca.tra(self, base + fuori * 0.10 + x + Vector3.UP * (cima - 0.10), base + x + Vector3.UP * (cima - 0.10) - fuori * 0.005, 0.016, inox, "Fissaggio_scaletta")
-			PezziVasca.tra(self, giu, giu - fuori * 0.105, 0.016, inox, "Fissaggio_scaletta")
+			PezziVasca.tra(self, base + fuori * 0.10 + x + Vector3.UP * (cima - 0.10), base + x + Vector3.UP * (cima - 0.10) - fuori * 0.03, 0.016, inox, "Fissaggio_scaletta")
+			PezziVasca.tra(self, giu, giu - fuori * 0.13, 0.016, inox, "Fissaggio_scaletta")
 		for k in 5:
 			var y := cima - 0.18 - 0.32 * k
 			PezziVasca.tra(self, base + fuori * 0.10 + Vector3(-0.24, y, 0), base + fuori * 0.10 + Vector3(0.24, y, 0), 0.016, inox, "Piolo")

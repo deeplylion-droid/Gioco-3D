@@ -25,7 +25,7 @@ const LUCI := [
 	["scrivania_alone", "o", Vector3(42.35, 1.25, 2.95), Vector3.ZERO, CALDO, 4.5, 0.0, false, 0.4, {"nave": 0.8}],
 	["terra_1", "o", Vector3(31.5, 0.55, -7.45), Vector3.ZERO, GRIGIO_AZZURRO, 7.5, 0.0, true, 1.6, {"nave": 4.2, "festa": 1.5}],
 	["terra_2", "o", Vector3(36.0, 0.55, -7.45), Vector3.ZERO, GRIGIO_AZZURRO, 7.5, 0.0, true, 1.6, {"nave": 4.2, "festa": 1.5}],
-	["terra_3", "o", Vector3(40.5, 0.55, -7.45), Vector3.ZERO, GRIGIO_AZZURRO, 7.5, 0.0, true, 1.6, {"nave": 4.2, "festa": 1.5}],
+	["terra_3", "o", Vector3(40.5, 0.55, -7.45), Vector3.ZERO, GRIGIO_AZZURRO, 7.5, 0.0, false, 1.6, {"nave": 4.2, "festa": 1.5}],
 	["pala_1", "s", Vector3(5.1, 3.45, -4.8), Vector3(6.3, 0.5, -0.6), FREDDO, 9.0, 40.0, true, 4.0, {"nave": 9.0}],
 	["pala_2", "s", Vector3(9.1, 3.45, -4.8), Vector3(10.3, 0.5, -0.6), FREDDO, 9.0, 40.0, true, 4.0, {"nave": 9.0}],
 	["pala_3", "s", Vector3(13.1, 3.45, -4.8), Vector3(14.3, 0.5, -0.6), FREDDO, 9.0, 40.0, true, 4.0, {"nave": 9.0}],
@@ -37,6 +37,8 @@ const LUCI := [
 	["festa_1", "o", Vector3(32.0, 4.5, -1.2), Vector3.ZERO, FESTA, 9.0, 0.0, false, 0.5, {"festa": 0.8}],
 	["festa_2", "o", Vector3(37.0, 4.5, -1.2), Vector3.ZERO, FESTA, 9.0, 0.0, false, 0.5, {"festa": 0.8}],
 	["festa_3", "o", Vector3(42.0, 4.5, -0.6), Vector3.ZERO, FESTA, 9.0, 0.0, false, 0.5, {"festa": 0.8}],
+	# il controluce degli stivaletti: basso, dietro la testa della fila, verso il posto da grande. Le ombre arrivano ai tuoi piedi
+	["stivali", "s", Vector3(38.45, 0.60, -3.02), Vector3(42.25, 0.0, -0.5), Color(0.98, 0.86, 0.70), 6.5, 21.0, true, 0.3, {"nave": 5.0, "muore": 5.0}],
 	["bassa_1", "o", Vector3(40.0, 0.34, -7.7), Vector3.ZERO, ROSSO, 5.5, 0.0, true, 1.5, {"muore": 2.6}],
 	["bassa_2", "o", Vector3(31.0, 0.34, -7.7), Vector3.ZERO, ROSSO, 5.5, 0.0, true, 1.5, {"muore": 2.6}],
 	["bassa_3", "o", Vector3(33.6, 0.34, 3.45), Vector3.ZERO, ROSSO, 5.5, 0.0, false, 1.5, {"muore": 2.2}],

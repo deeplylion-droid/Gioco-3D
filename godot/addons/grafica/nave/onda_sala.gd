@@ -99,11 +99,11 @@ func _process(delta: float) -> void:
 	if _t < 0.0:
 		return
 	_t += delta * Nave.ritmo
-	# 0,3 s per scavalcare, 1,5 a correre, 0,5 ferma, 3 a tornare indietro; poi resta lucido un minuto
+	# 0,3 s per scavalcare, 1,2 a correre, 0,8 ferma, 3 a tornare indietro; poi resta lucido un minuto
 	var fronte := 0.0
 	if _t < 2.3:
-		var k := clampf((_t - 0.3) / 1.5, 0.0, 1.0)
-		fronte = CORSA * (1.0 - pow(1.0 - k, 2.2))
+		var k := clampf((_t - 0.3) / 1.2, 0.0, 1.0)
+		fronte = CORSA * (1.0 - pow(1.0 - k, 1.9))
 	else:
 		fronte = CORSA * (1.0 - smoothstep(2.3, 5.6, _t))
 	arrivata = maxf(arrivata, fronte)

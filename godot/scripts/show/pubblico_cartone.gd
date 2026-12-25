@@ -11,6 +11,9 @@ const VUOTO := Vector2i(0, 7)
 const QUANTI := 73
 ## I posti dei quattro veri (fila, colonna): sparsi, mai in prima fila.
 const VERI: Array[Vector2i] = [Vector2i(1, 9), Vector2i(2, 4), Vector2i(3, 11), Vector2i(4, 2)]
+## Quanto stanno in su, in avanti e girati (gradi) sul loro sedile: ognuno ha una testa di un'altra forma, e non deve entrare nello
+## schienale.
+const SEDUTI: Array[Vector3] = [Vector3(0.06, 0.18, 0.0), Vector3(0.06, 0.18, 0.0), Vector3(0.06, 0.18, 0.0), Vector3(0.04, 0.13, 0.0)]
 var posti_veri: Array[Vector3] = []
 
 @export var si_girano := true

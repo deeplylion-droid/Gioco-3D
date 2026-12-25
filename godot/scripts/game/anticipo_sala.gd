@@ -86,10 +86,12 @@ func _process(_delta: float) -> void:
 	finito = _lavoro < 0 and _pezzi.is_empty()
 
 
+## Chi esce a metà caricamento non aspetta il calcolo in corso, che finisce da solo: fra i calcoli c'è chi crea texture, e per quelle serve
+## il thread principale. Aspettarlo da qui poteva bloccare il gioco.
 func _exit_tree() -> void:
-	if _lavoro >= 0:
+	if _lavoro >= 0 and WorkerThreadPool.is_task_completed(_lavoro):
 		WorkerThreadPool.wait_for_task_completion(_lavoro)
-		_lavoro = -1
+	_lavoro = -1
 
 
 ## Un calcolo in un thread; [param dopo] mette da parte il risultato, nel fotogramma in cui è pronto.
