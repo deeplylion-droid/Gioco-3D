@@ -36,6 +36,9 @@ const LABIRINTO := {
 	"lab_tramonto": ["D6", Vector3(0, 0, 0.9), Vector3.FORWARD, true],
 	"lab_j4": ["C8", Vector3(1.0, 0, 0), Vector3.LEFT, false],
 	"lab_notte": ["A9", Vector3(0, 0, -0.6), Vector3.BACK, true],
+	"lab_riflesso2": ["B4", Vector3(0.9, 0, 0), Vector3(-1, -0.42, 0), false],
+	"lab_riflesso4": ["C7", Vector3(0, 0, -0.9), Vector3(0, -0.42, 1), false],
+	"lab_retro": ["C1", Vector3(-1.5, -1.05, 6.0), Vector3(-0.35, 0.12, -1), false],
 	"lab_giu": ["A6", Vector3.ZERO, Vector3(0, -0.6, 1.0), true],
 }
 
