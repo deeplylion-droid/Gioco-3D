@@ -24,10 +24,13 @@ var _failed := 0
 
 
 func _ready() -> void:
+	RisalitaGioco.show_attivo = false   # (la strada di C3 com'era: quella con lo show la fa squadre/show-vasca/test_show_montato.gd)
 	_run.call_deferred()
 
 
 func _run() -> void:
+	# (la strada di prima della 0.8.0: qui le rapide, che vengono prima del fiume, non servono)
+	Engine.set_meta(&"senza_rapide", true)
 	get_tree().change_scene_to_file(LEVEL)
 	for i in 300:
 		await get_tree().process_frame

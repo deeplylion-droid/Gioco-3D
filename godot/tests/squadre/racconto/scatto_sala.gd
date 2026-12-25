@@ -43,35 +43,38 @@ func _run() -> void:
 	muro.position = Vector3(0, 100, 0)
 	add_child(muro)
 	var taglio := SpotLight3D.new()
-	taglio.position = Vector3(8.2, 101.7, 1.5)
-	taglio.rotation_degrees = Vector3(-6, 78, 0)
+	taglio.position = Vector3(-8.7, 101.55, 1.05)
+	taglio.rotation = Vector3(-0.055, -PI / 2.0 + 0.115, 0.0)
 	taglio.spot_range = 17
-	taglio.spot_angle = 40
-	taglio.light_energy = 16
+	taglio.spot_angle = 26
+	taglio.light_energy = 10
+	taglio.spot_attenuation = 0.35
 	taglio.light_color = Color(1.0, 0.86, 0.66)
 	add_child(taglio)
-	var tavolo := MeshInstance3D.new()
-	var c := CylinderMesh.new()
-	c.top_radius = 0.6
-	c.bottom_radius = 0.6
-	c.height = 0.04
-	tavolo.mesh = c
-	tavolo.position = Vector3(0, 50.53, 0)
-	tavolo.material_override = Superfici.materiale("plastica", "racconto", {"tinta": Color(0.55, 0.42, 0.10), "proiezione": 1})
+	var tavolo := (load("res://innesti/sala/31_racconto_torta.tscn") as PackedScene).instantiate() as Node3D
 	add_child(tavolo)
-	var torta := TortaDiSale.nuova()
-	torta.position = Vector3(0, 50.55, 0)
-	add_child(torta)
+	tavolo.global_position = Vector3(0, 50, 0)
+	var sotto := MeshInstance3D.new()
+	sotto.mesh = Superfici.scatola(Vector3(8, 0.2, 8))
+	sotto.position = Vector3(0, 49.9, 0)
+	sotto.material_override = Superfici.materiale("piastrelle_pavimento", "racconto")
+	add_child(sotto)
+	var torta: TortaDiSale = tavolo.get(&"torta")
 	var cam := Camera3D.new()
 	cam.fov = 62
 	add_child(cam)
 	cam.make_current()
-	for v: Array in [["d_flotta", o + Vector3(1.2, 1.6, 1.9), o + Vector3(-1.4, 0, -1.6), 0], ["d_muro_lontano", Vector3(-1.0, 101.6, 5.0), Vector3(1.5, 100.8, 0), 0],
-			["d_muro_vicino", Vector3(6.9, 100.95, 0.6), Vector3(7.0, 100.72, 0), 0], ["d_torta", Vector3(0.35, 51.35, 1.1), Vector3(0.06, 50.62, 0), 1]]:
+	for v: Array in [["d_flotta", o + Vector3(1.2, 1.6, 1.9), o + Vector3(-1.4, 0, -1.6), 0], ["d_muro_lontano", Vector3(5.5, 101.6, 2.9), Vector3(-2.5, 100.7, 0), 0],
+			["d_muro_vicino", Vector3(-3.0, 101.05, 0.75), Vector3(-3.6, 100.72, 0), 0], ["d_torta", Vector3(0.9, 51.6, 1.5), Vector3(0.0, 50.42, 0), 1], ["d_torta_vicino", Vector3(0.45, 51.05, 0.45), Vector3(0.12, 50.52, 0.0), 2]]:
 		cam.look_at_from_position(v[1], v[2])
+		if OS.get_cmdline_user_args().has("torta") and v[3] == 0:
+			continue
 		lampo.visible = v[3] == 0
 		if v[3] == 1:
 			torta.accendi(true, true)
+		if v[3] == 2:
+			torta.spegni_una()
+			await get_tree().create_timer(0.7).timeout
 		for i in 3:
 			await get_tree().process_frame
 		RenderingServer.render_loop_enabled = true

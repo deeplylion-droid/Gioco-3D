@@ -105,6 +105,8 @@ func _run() -> void:
 	stanza.add_child(muro)
 	var gi := VoxelGI.new()
 	gi.data = VoxelGIData.new()
+	# (con la regia della luce scende solo il rimbalzo cotto con le lampade accese, quello degli interni: LuciBianche.applica)
+	gi.data.take_over_path("res://tests/interni/gi_di_prova.res")
 	gi.data.energy = 1.5
 	radice.add_child(gi)
 	# una luce che sfarfalla da sola

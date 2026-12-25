@@ -32,6 +32,12 @@ signal mix_changed(mix: Dictionary)
 	set(value):
 		build_walls = value
 		_rebuild()
+## Dove non si tocca si nuota (vedi Nuoto).
+@export var nuotabile := false:
+	set(value):
+		nuotabile = value
+		if _volume:
+			_volume.nuotabile = value
 ## Materiale dell'acqua (vuoto = segnaposto). Qui va lo shader del laboratorio labs/acqua.
 @export var water_material: Material:
 	set(value):
@@ -235,6 +241,26 @@ func take_water(liters: float) -> float:
 	return got
 
 
+# --- I tubi (Travaso) ----------------------------------------------------------------------------
+
+func volume() -> WaterVolume:
+	return _volume
+
+
+## Litri che se ne vanno da un tubo (anche se lo zaino qui non può aspirare). Ritorna quelli dati davvero.
+func versa(liters: float) -> float:
+	var got := minf(liters, get_liters())
+	if got > 0.0:
+		fill = maxf(0.0, fill - got / maxf(capacity_liters, 0.001))
+	return got
+
+
+## Litri che arrivano da un tubo (anche se il getto qui non entra).
+func ricevi_da_tubo(liters: float, m: Dictionary) -> void:
+	set_mix(WaterMix.mescola(mix, get_liters(), m, liters))
+	fill = minf(max_fill, fill + liters / maxf(capacity_liters, 0.001))
+
+
 # --- Checkpoint -------------------------------------------------------------------------------
 
 func save_state() -> Dictionary:
@@ -354,6 +380,7 @@ func _build_water(s: Vector3) -> void:
 	_volume = WaterVolume.new()
 	_volume.name = "Volume"
 	_volume.suckable = false
+	_volume.nuotabile = nuotabile
 	_vis.add_child(_volume)
 	_volume_shape = CollisionShape3D.new()
 	_volume_shape.shape = BoxShape3D.new()

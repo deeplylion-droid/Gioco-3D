@@ -890,7 +890,8 @@ func tutta_sotto() -> bool:
 
 ## Vero se sopra il punto [param q] c'è il pavimento o il bordo (la collisione del mondo): da sopra non si vede.
 func sotto_il_pavimento(q: Vector3) -> bool:
-	if not is_inside_tree():
+	# (sopra il piano della sala non è mai «sotto»: un corpo appeso in alto, a 4,4 m sopra la fossa, contava come pavimento)
+	if not is_inside_tree() or q.y > -0.02:
 		return false
 	var giu := PhysicsRayQueryParameters3D.create(Vector3(q.x, q.y + 3.0, q.z), q, Layers.WORLD)
 	if coperchio:

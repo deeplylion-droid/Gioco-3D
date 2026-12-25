@@ -34,6 +34,8 @@ func check(cond: bool, msg: String) -> void:
 
 
 func _run() -> void:
+	# (la strada di prima della 0.8.0: qui le rapide, che vengono prima del fiume, non servono)
+	Engine.set_meta(&"senza_rapide", true)
 	Game.pause_on_focus_loss = false
 	Engine.set_meta(&"precarica_torre_spento", true)
 	GameState.reset_progress()

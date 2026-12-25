@@ -483,33 +483,14 @@ func _binario_di(d: Dictionary) -> BinarioTubo:
 
 # --- il corpo d'ombra e lei ---------------------------------------------------------------------------------
 
-## Il corpo del giocatore che si vede solo come ombra (sdraiato, zaino, lancia). Provvisorio: quello vero è corpo.tscn
-## della squadra mani.
+## Il corpo del giocatore che si vede solo come ombra: sdraiato, i piedi avanti, zaino e lancia (squadra mani).
 func _corpo_ombra() -> void:
-	corpo = Node3D.new()
-	corpo.name = "CorpoOmbra"
-	add_child(corpo)
-	var caps := func(r: float, h: float, da: Vector3, a: Vector3) -> void:
-		var m := CapsuleMesh.new()
-		m.radius = r
-		m.height = maxf(h, da.distance_to(a) + r * 2.0)
-		m.radial_segments = 12
-		m.rings = 3
-		var mi := MeshInstance3D.new()
-		mi.mesh = m
-		mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY
-		corpo.add_child(mi)
-		mi.transform = Transform3D(Basis(Quaternion(Vector3.UP, (a - da).normalized())), (da + a) * 0.5)
-	caps.call(0.16, 0.0, Vector3(0, 0.20, 0.10), Vector3(0, 0.42, 0.24))         # busto
-	caps.call(0.11, 0.0, Vector3(0, 0.62, 0.30), Vector3(0, 0.68, 0.31))         # testa
-	caps.call(0.15, 0.0, Vector3(-0.08, 0.30, 0.42), Vector3(0.08, 0.30, 0.42))  # zaino
-	caps.call(0.05, 0.0, Vector3(0.20, 0.46, 0.22), Vector3(0.34, 0.40, -0.05))  # braccio destro
-	caps.call(0.045, 0.0, Vector3(0.34, 0.40, -0.05), Vector3(0.24, 0.50, -0.32))
-	caps.call(0.022, 0.0, Vector3(0.22, 0.44, -0.10), Vector3(0.20, 0.62, -0.85)) # lancia
-	caps.call(0.05, 0.0, Vector3(-0.20, 0.46, 0.22), Vector3(-0.42, 0.52, 0.02)) # braccio sinistro, sulla parete
-	caps.call(0.04, 0.0, Vector3(-0.42, 0.52, 0.02), Vector3(-0.52, 0.72, -0.16))
-	caps.call(0.075, 0.0, Vector3(0.10, 0.12, 0.0), Vector3(0.12, 0.16, -0.80))
-	caps.call(0.075, 0.0, Vector3(-0.10, 0.12, 0.0), Vector3(-0.12, 0.16, -0.80))
+	var o := CorpoOmbra.new()
+	o.name = "CorpoOmbra"
+	o.con_lancia = true
+	corpo = o
+	add_child(o)
+	o.posa(&"sdraiato", 0.0, 1.0)
 	corpo.visible = false
 
 

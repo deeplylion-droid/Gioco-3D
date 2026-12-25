@@ -45,7 +45,7 @@ void fragment() {
 	vec3 n = normalize(vec3(-g.x, 1.0, -g.y));
 	vec3 r = reflect(-v, n);
 	r.y = abs(r.y);
-	float fr = 0.025 + 0.975 * pow(1.0 - max(dot(n, v), 0.0), 5.0);
+	float fr = 0.025 + 0.975 * pow(1.0 - clamp(dot(n, v), 0.0, 1.0), 5.0);
 	float c = costole(r, d, de, UV.x, UV.y, 0.05);
 	vec3 col = mare_dentro(wp, r, 60.0, passi, FRAGCOORD.xy) * fr * bagnato * c * (acqua ? 1.0 : 0.8);
 	// lei, li' fuori, si specchia

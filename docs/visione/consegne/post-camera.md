@@ -83,3 +83,40 @@ File di altre squadre: `scripts/ui/death_sequence.gd` (unito al «Ti rimette a p
 - `tools/finitura/scheda_immagine.py --boccia [--buio] scatti...`: boccia uno scatto fuori soglia.
 - `tests/squadre/post-camera/test_regia_camera.gd` vieta agli altri file di scrivere sulla camera del giocatore; l'elenco di chi deve ancora
   passare sta in testa al test e può solo accorciarsi.
+
+
+# 0.8.0
+
+## I gradi nuovi (tarati sulla formula, da rivedere nelle zone vere)
+`rapide_tramonto`, `rapide_notte`, `camerini`, `show`, `deposito`, `stazione`, `torre_scarichi`. Li sceglie la scheda di RegiaLuce.
+
+## L'invito a guardare
+`InvitoSguardo.crea(&"id", AABB, bersaglio)` (`scripts/player/invito_sguardo.gd`): gira piano (16°/s al massimo) solo chi non sta
+muovendo lo sguardo, smette per sempre appena tocca il mouse o la levetta, non parte oltre i 75°, una volta per partita.
+
+## I fotogrammi
+- **Il filo bianco sui capelli di lei** era il riflesso radente sull'ultimo pixel della sagoma: nessun antialiasing lo toglie.
+  Si spegne lì, nei due shader (`medusa_capelli`, `medusa_pelle`, `bordo_morbido`; 0 rimette com'era). Pixel del filo nella
+  stessa scena in controluce: preset alto 571 → 393, basso 2504 → 390.
+- **Grana e aloni al preset basso:** la nitidezza si applicava due volte, FSR e Lente. Con l'FSR la Lente non la mette più, e
+  l'FSR è più morbido (basso 0,9, medio 0,7; prima 0,3 e 0,25). Chi ha salvato i vecchi valori li tiene finché non riapplica il preset.
+- **Le scie girandosi in fretta:** nei preset non ne ho trovate (300°/s contro fermo, preset alto: differenza media 0,2 livelli su
+  255; uguale senza la storia della nebbia, senza SSIL e senza SSR). Restano con TAA e FSR 2, che sono scelte a mano.
+  `misura_scie.gd` è una scena di prova: se in una zona si vedono, serve sapere quale.
+
+## Quanto costa a 1080p
+Misurato qui solo il rapporto col passaggio finale della 0.6.1 (renderer software, due giri, ±25%). I millisecondi sono una **stima**
+per la scheda dell'autore (4 GB), contando 0,10 ms per quel passaggio: vanno confermati lì.
+
+| Passaggio | Rapporto | Stima ms | Quando | Basso | Medio | Alto |
+|---|---|---|---|---|---|---|
+| Lente asciutta | 1,8-2,1 | 0,20 | sempre | sì, senza nitidezza | sì, senza nitidezza | sì |
+| Lente bagnata, un effetto | 2,4-3,4 | 0,30 | risveglio, prese, lei vicina | sì, tranne lati e retina | sì | sì |
+| Retina | 5,4 | 0,50 | 2,5 s, tre volte in tutto | no | sì | sì |
+| Gocce, 12 o 24 | 0,3-0,5 | 0,04 | da bagnati | 12 | 24 | 24 |
+| LUT mentre sfuma | 0,2 | 0,02 | 2,5 s a ogni zona | sì | sì | sì |
+| Alone di lei | non misurato | 0,05 | lei in vista | sì | sì | sì |
+| Scia nei tubi | non misurato | 0,35 | tubi, morso | no | 4 letture | 8 |
+
+Somma nel gioco normale 0,20-0,35 ms; nel momento peggiore (lei vicina, bagnati) circa 0,45: dentro gli 0,9 di DECISIONI.
+La strumentazione è `tests/squadre/post-camera/misura_costo.gd`.

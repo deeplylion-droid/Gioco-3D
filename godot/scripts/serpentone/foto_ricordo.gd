@@ -57,6 +57,7 @@ func scatta() -> Image:
 	texture = ImageTexture.create_from_image(carta)
 	ultima = texture
 	_salva(carta)
+	FotoSpeciali.tieni(&"scivoli", carta)     # (nell'album: interfaccia)
 	scattata.emit(carta)
 	return carta
 

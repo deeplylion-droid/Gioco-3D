@@ -53,6 +53,11 @@ func monta(spente := true, parti := PARTI) -> void:
 			look.crea_sonde = not leggera
 			look.crea_gi = not leggera
 	tutta.free()
+	# (il vetro della cupola lo mette la logica della sala, che qui non c'è)
+	var vetro := radice.find_child("sala_cupola_vetro", true, false) as MeshInstance3D
+	if vetro and look and look.vetro_cupola:
+		for i in vetro.mesh.get_surface_count():
+			vetro.set_surface_override_material(i, look.vetro_cupola)
 	cam = Camera3D.new()
 	cam.fov = 62.0
 	cam.near = 0.05

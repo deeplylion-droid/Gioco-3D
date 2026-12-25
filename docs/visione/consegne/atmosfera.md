@@ -38,14 +38,17 @@ Nave.sfasa(a, &"ferma", 4.0)                                     # «è lei»: a
 - Memoria degli scatti: circa 7 GB invece dei 14 della sala intera, perché `tests/nave/parti_sala.gd` toglie le parti lontane prima che
   entrino in scena.
 
-## Scritto ma spento (0.8.0): mai guardato in uno scatto
-- **La grande onda** (`Nave.onde_grandi = false`): il moto è provato in `test_nave`, la lama d'acqua (`OndaSala`) e la cupola sommersa no.
-- **Il viso col dito** sull'oblò (`vetri_appannati.gd`, `col_dito = false`). La condensa che si pulisce col getto è accesa, non guardata.
-- **I muri che piangono**: `nave_velo()` è già in `wet_surface`, ma vale solo con `ZonaNave.bagnato` sopra zero, e nessuna zona lo usa.
-- Il lampo e il soffitto: `SalaNave._fogli` chiude soffitto e pareti alte alla luce del lampo (prima la attraversava); si torna indietro svuotando la lista.
-- **Le pulci di mare** (`PulciDiMare`) e **i coni di luce** (`Fascio`): nessuna zona li mette ancora.
-- **L'ombra sulla cupola**: nessuno la chiama ancora.
+## Acceso nella 0.8.0
+| Cosa | Quando | Si spegne con |
+|---|---|---|
+| L'ombra sulla cupola: 2,6 s, un corpo e nove nastri strisciano fuori dal vetro, un lampo a metà; la bambola la segue con l'occhio | una volta, prima del blackout, nella piscina, fermo da 2 s a guardare in alto (`Regista.chiedi_meraviglia(&"ombra_cupola")`) | `Nave.attiva = false` |
+| La grande onda, l'unica del capitolo: 3 s di pendenza, il vuoto, il colpo, la cupola sott'acqua, i buchi che versano, la lama sul pavimento con una mano dentro | dal portone della sala aperto (`&"grande_onda"`), riprova ogni 5 s finché si è in sala | `Nave.onde_grandi = false` |
+| Il viso col dito sull'oblò | una volta, da vicino, guardandolo per 1,8 s | `vetri_appannati.gd`, `col_dito` |
+| I muri che piangono | torre 0,5, condotte 0,8, rapide 0,35, stazione 0,3; si bagnano e si asciugano piano | `ZonaNave.bagnato` |
+| Le pulci di mare | due posti nella sala; col preset basso la metà | `PulciDiMare.accese`, opzione «pulci» |
+| Il cono di luce del lampione, uno solo in sala; uno sulla lanterna della stazione | sempre che la lampada sia accesa | `Fascio`, forza 0,08 |
+| La pioggia porta la luce che ha dietro: mai una riga accesa contro il nero | sempre | |
+| Zone: rapide, vasca dello show, torre, condotte, tunnel, stazione (`innesti/sala/20_atmosfera.tscn`) | da sole | `--senza-innesti=20_atmosfera` |
 
-## Non misurato
-Il costo sulla scheda del giocatore, la memoria della sala intera, le metriche del buio leggibile. Gli scatti sono della sala montata a
-pezzi; tranne `ingresso_prima` e `buco_prima` sono senza VoxelGI né sonde (`LEGGERA=1`), quindi col rimbalzo della luce diverso dal gioco.
+Gli scatti sono in `docs/visione/scatti/atmosfera/080/`, della sala montata a pezzi, senza VoxelGI né sonde (`LEGGERA=1`): il rimbalzo della
+luce nel gioco è diverso. Ombra, onda e mano sono messe in posa a un istante: il movimento non è stato guardato.

@@ -50,5 +50,32 @@ static func vesti(scena: Node) -> void:
 					nudi[nome] = Superfici.nudo(nome)
 				nuova.surface_set_material(s, nudi[nome])
 			nuova.surface_set_name(s, am.surface_get_name(s))
-		nuova.shadow_mesh = am.shadow_mesh   # le ombre restano sulla mesh piccola
+		# la mesh d'ombra va rifatta dagli stessi vertici: col preset basso la profondita' si disegna con lei, e quella
+		# dell'importazione (compressa) non combacia piu': pavimenti e soffitti sparivano
+		nuova.shadow_mesh = mesh_d_ombra(nuova)
 		mi.mesh = nuova
+
+
+## La mesh leggera per ombre e profondita': stessi triangoli nello stesso ordine, coi vertici uguali uniti. Le posizioni devono
+## essere identiche al bit, se no la superficie vera non passa il confronto di profondita' e non si vede.
+static func mesh_d_ombra(mesh: ArrayMesh) -> ArrayMesh:
+	var out := ArrayMesh.new()
+	for s in mesh.get_surface_count():
+		var a := mesh.surface_get_arrays(s)
+		var v: PackedVector3Array = a[Mesh.ARRAY_VERTEX]
+		var idx = a[Mesh.ARRAY_INDEX]
+		var visti := {}
+		var punti := PackedVector3Array()
+		var giro := PackedInt32Array()
+		for i in (idx.size() if idx else v.size()):
+			var p := v[idx[i] if idx else i]
+			if not visti.has(p):
+				visti[p] = punti.size()
+				punti.append(p)
+			giro.append(visti[p])
+		var b := []
+		b.resize(Mesh.ARRAY_MAX)
+		b[Mesh.ARRAY_VERTEX] = punti
+		b[Mesh.ARRAY_INDEX] = giro
+		out.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, b)
+	return out

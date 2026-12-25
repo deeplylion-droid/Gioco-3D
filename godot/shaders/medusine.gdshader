@@ -86,7 +86,7 @@ void fragment() {
 	if (part < 0.5) {
 		float s = UV.x;
 		float th = UV2.x * TAU;
-		float ndv = abs(dot(normalize(NORMAL), normalize(VIEW)));
+		float ndv = min(abs(dot(normalize(NORMAL), normalize(VIEW))), 1.0);
 		float rim = pow(1.0 - ndv, 2.0);
 		// orlo luminoso, quattro gonadi a ferro di cavallo, canali radiali, puntini sull'orlo
 		float orlo = smoothstep(0.8, 0.97, s);
@@ -100,15 +100,15 @@ void fragment() {
 	} else {
 		float t = UV.y;
 		float across = fract(UV.x) / 0.98;
-		float edge = 1.0 - abs(across * 2.0 - 1.0);
+		float edge = max(1.0 - abs(across * 2.0 - 1.0), 0.0);
 		if (part < 1.5) {
 			// tentacoli sottili con perline di luce che scendono
 			float beads = pow(max(sin(t * 38.0 - TIME * 3.0 + UV2.y * 40.0 + v_seed * 20.0), 0.0), 12.0);
-			a = (pow(1.0 - t, 1.3) * 0.45 + beads * (1.0 - t) * 0.9) * pow(edge, 1.5);
+			a = (pow(max(1.0 - t, 0.0), 1.3) * 0.45 + beads * (1.0 - t) * 0.9) * pow(edge, 1.5);
 		} else {
 			// braccia orali increspate
 			float frill = 0.55 + 0.45 * sin(t * 30.0 + UV2.y * 9.0);
-			a = pow(edge, 0.8) * frill * pow(1.0 - t, 0.8) * 0.4;
+			a = pow(edge, 0.8) * frill * pow(max(1.0 - t, 0.0), 0.8) * 0.4;
 			col = mix(col, vec3(1.0), 0.2);
 		}
 	}

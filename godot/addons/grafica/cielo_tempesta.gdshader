@@ -67,7 +67,7 @@ void sky() {
 			vec2 m = d.xz / (giu + 0.02) * 0.9;
 			float creste = noise(m * vec2(1.0, 0.7) + TIME * vec2(0.5, 0.18)) * 0.6 + noise(m * vec2(2.7, 1.9) - TIME * vec2(0.3, 0.5)) * 0.4;
 			float lontano = exp(-giu * 9.0);
-			float luce = pow(1.0 - giu, 6.0) * 0.45;
+			float luce = pow(max(1.0 - giu, 0.0), 6.0) * 0.45;
 			vec3 mare = colore_orizzonte * (0.05 + luce * (0.35 + 0.65 * creste));
 			mare += colore_orizzonte * smoothstep(0.68, 0.85, creste) * (1.0 - lontano) * 0.35;
 			mare += colore_lampo * lampo * (0.03 + 0.4 * luce + 0.25 * smoothstep(0.6, 0.85, creste) * (1.0 - lontano));
