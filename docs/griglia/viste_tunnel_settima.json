@@ -1,0 +1,67 @@
+{
+"t_001": {
+"zona": "tunnel",
+"carica": "sottomarino",
+"stato": "morta",
+"lato": -1,
+"yaw": 0,
+"s": 1
+},
+"t_008": {
+"zona": "tunnel",
+"carica": "sottomarino",
+"stato": "morta",
+"lato": -1,
+"yaw": 0,
+"s": 8
+},
+"t_0084_spento": {
+"zona": "tunnel",
+"carica": "sottomarino",
+"stato": "morta",
+"lato": -1,
+"yaw": 0,
+"s": 8.35
+},
+"t_0087_acceso": {
+"zona": "tunnel",
+"carica": "sottomarino",
+"stato": "morta",
+"lato": -1,
+"yaw": 0,
+"s": 8.7
+},
+"t_014": {
+"zona": "tunnel",
+"carica": "sottomarino",
+"stato": "morta",
+"lato": -1,
+"yaw": 0,
+"s": 14
+},
+"t_350": {
+"zona": "tunnel",
+"carica": "sottomarino",
+"stato": "morta",
+"lato": -1,
+"yaw": 0,
+"s": 350
+},
+"t_372": {
+"zona": "tunnel",
+"carica": "sottomarino",
+"stato": "morta",
+"lato": 1,
+"yaw": 0,
+"s": 372
+},
+"o_oblo_vicino": {
+"zona": "tunnel",
+"carica": "sottomarino",
+"stato": "morta",
+"lato": 1,
+"yaw": -45,
+"s": 375.5,
+"pitch": 14
+}
+}
