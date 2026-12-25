@@ -8,7 +8,7 @@ extends RefCounted
 static var attiva := false
 ## Anche per «Continua» e per la rinascita dopo la presa (0.8.1): lo stato salvato si rimette in fondo alla fila, a sala finita, con
 ## l'albero ancora in pausa. Falso: la sala entra tutta in un fotogramma, come nella 0.8.0.
-static var anche_ripartenze := not OS.has_environment("SENZA_CODA")
+static var anche_ripartenze := true
 ## Quanto lavoro (ms) in un fotogramma ripartendo: fotogrammi più pieni che nella partita nuova, perché il nero non si allunghi.
 const MS_RIPARTENZA := 70.0
 static var _fila: Array = []     # [chi, cosa]

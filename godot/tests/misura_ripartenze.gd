@@ -13,6 +13,8 @@ var _acceso := false
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
+	if OS.has_environment("SENZA_CODA"):
+		CodaSala.anche_ripartenze = false
 	_run.call_deferred()
 
 
