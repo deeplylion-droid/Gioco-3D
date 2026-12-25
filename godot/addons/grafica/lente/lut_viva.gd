@@ -26,7 +26,7 @@ const LEI_MAX := 0.85
 ## Il grado per nome di zona (ZonaRegista.id). Una zona col nome uguale a un grado non serve scriverla.
 const DI_ZONA := {
 	&"spogliatoi": &"interni", &"cabine": &"interni", &"risveglio": &"interni", &"corridoio": &"interni",
-	&"sala": &"sala_accesa", &"piscina": &"sala_accesa", &"sala_pompe": &"tecnici", &"rapide": &"rapide_tramonto",
+	&"sala": &"sala_accesa", &"piscina": &"sala_accesa", &"sala_pompe": &"tecnici", &"rapide": &"tramonto",
 	&"nanna": &"fiume", &"scala": &"fiume", &"quinte": &"camerini", &"teatro": &"camerini", &"vasca": &"show",
 	&"premi": &"deposito", &"scarichi": &"torre_scarichi", &"acquari": &"sala_buio", &"condotte": &"tunnel",
 	&"portello": &"finale", &"bambini": &"finale",
@@ -220,7 +220,7 @@ func _indovina() -> StringName:
 
 ## Il grado del posto dove porta il checkpoint [param percorso] (il suo percorso nel livello), o vuoto.
 static func di_checkpoint(percorso: String) -> StringName:
-	for x: Array in [["Rapide", &"rapide_tramonto"], ["Camerini", &"camerini"], ["Quinte", &"camerini"], ["Show", &"show"],
+	for x: Array in [["Rapide", &"tramonto"], ["Camerini", &"camerini"], ["Quinte", &"camerini"], ["Show", &"show"],
 			["Deposito", &"deposito"], ["Stazione", &"stazione"], ["Pozze", &"pozze"], ["Infermeria", &"infermeria"], ["Fiume", &"fiume"], ["Sottomarin", &"tunnel"],
 			["Torre", &"torre"], ["Condott", &"torre"], ["Inseguimento", &"torre"], ["Tecnici", &"tecnici"], ["Interni", &"interni"]]:
 		if percorso.contains(x[0]):
