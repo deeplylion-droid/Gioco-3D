@@ -24,6 +24,11 @@ var visita := &"normale"
 ## 1 di spalle, 0 girata.
 var spalle := 1.0
 var vicino := 0.0
+## Di spalle e ferma, ogni tanto le pare di sentire qualcosa: quando, e di quanto si è girata l'ultima volta (gradi).
+var ascolta_a := 0.0
+var girate: Array[float] = []
+var _tw_testa: Tween
+var _caso := RandomNumberGenerator.new()
 var cubo: Node3D
 ## Le luci rosse della notte, nell'ordine in cui le spegne; quante ne ha già spente.
 var rosse: Array[LuceEmergenza] = []
@@ -46,6 +51,8 @@ func prepara(quale: StringName, vecchie: Array) -> void:
 # --- Il ritorno --------------------------------------------------------------------------------------
 
 func _ritorno() -> void:
+	_caso.randomize()
+	ascolta_a = _caso.randf_range(20.0, 40.0)
 	scena.regia.marea = false
 	scena.di_spalle = true
 	if scena.vivo:
@@ -89,10 +96,42 @@ func girati() -> float:
 	var tw := create_tween().set_parallel()
 	tw.tween_property(self, ^"spalle", 0.0, GIRO).set_trans(Tween.TRANS_QUART).set_ease(Tween.EASE_IN_OUT)
 	tw.tween_property(self, ^"vicino", 1.0, GIRO * 1.1).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN)
+	_testa_a(Vector3.ZERO, GIRO * 0.5)
 	if scena.vivo:
 		scena.vivo.pupilla_a(1.9, GIRO)
 	scena.occhio_da_vicino(true)
 	return GIRO
+
+
+## Hai scelto Nuova partita: non si gira. Abbassa la testa.
+func abbassa() -> void:
+	if visita == &"ritorno" and spalle >= 1.0:
+		spalle = 1.0
+		ascolta_a = INF
+		_testa_a(Vector3(0.0, 0.42, 0.05), 0.9)
+
+
+## Pochi gradi, mai come l'ultima volta; resta un momento, e torna ferma.
+func _ascolta() -> void:
+	var g := 0.0
+	var prima := girate[-1] if not girate.is_empty() else 0.0
+	while g == 0.0 or absf(g - prima) < 3.0:
+		g = _caso.randf_range(5.0, 13.0) * (1.0 if _caso.randf() < 0.5 else -1.0)
+	girate.append(g)
+	ascolta_a = _t + _caso.randf_range(20.0, 40.0)
+	var a := Vector3(deg_to_rad(g), deg_to_rad(_caso.randf_range(-2.0, 1.5)), deg_to_rad(_caso.randf_range(-3.0, 3.0)))
+	_testa_a(a, _caso.randf_range(0.7, 1.5))
+	_tw_testa.tween_interval(_caso.randf_range(1.0, 2.8))
+	_tw_testa.tween_property(scena.tentacoli, ^"testa", Vector3.ZERO, _caso.randf_range(1.8, 3.0)).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+
+
+func _testa_a(a: Vector3, secondi: float) -> void:
+	if scena.tentacoli == null:
+		return
+	if _tw_testa:
+		_tw_testa.kill()
+	_tw_testa = create_tween()
+	_tw_testa.tween_property(scena.tentacoli, ^"testa", a, secondi).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
 
 
 # --- L'alba ------------------------------------------------------------------------------------------
@@ -174,6 +213,8 @@ func notte(vecchie: Array) -> void:
 
 func _process(delta: float) -> void:
 	_t += delta
+	if visita == &"ritorno" and spalle >= 1.0 and _t >= ascolta_a:
+		_ascolta()
 	if scena.di_spalle and _bordo:
 		var p := posto()
 		var avanti := -p.basis.z.rotated(Vector3.UP, -PI * spalle)

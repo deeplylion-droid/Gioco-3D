@@ -67,6 +67,9 @@ uniform sampler2D foam_tex : filter_linear_mipmap, repeat_enable;
 uniform vec3 foam_color : source_color = vec3(0.82, 0.85, 0.84);
 /** Larghezza della schiuma dove l'acqua tocca pareti e oggetti (m). */
 uniform float foam_shore_width = 0.22;
+/** Quant'è alta l'acqua nel punto più fondo (m, la scrive WaterBody): dove è bassa anche la riva è stretta,
+ * altrimenti il fondo piatto di una vaschetta è tutto riva e la schiuma la copre di bianco. */
+uniform float alta = 100.0;
 uniform float foam_shore_amount : hint_range(0.0, 2.0) = 0.6;
 /** Schiuma generata da schizzi e getti (dalla simulazione). */
 uniform float foam_ripple_amount : hint_range(0.0, 4.0) = 1.0;
@@ -112,6 +115,8 @@ uniform vec3 ricordo_max = vec3(7.0, 11.5, 5.2);
 uniform vec3 ricordo_da = vec3(0.0, 0.45, 0.35);
 /** La quota del pelo di allora: la piscina era piena, e nel riflesso i muri della vasca non c'erano. */
 uniform float ricordo_pelo = 0.0;
+/** Il palloncino arancione legato al posto vuoto: dove sta (m) e quanto è grande. Raggio 0 = non c'è. */
+uniform vec4 ricordo_palloncino = vec4(1.15, 2.1, 5.2, 0.42);
 uniform float planar_distortion : hint_range(0.0, 0.5) = 0.08;
 /** Riflessi allungati in verticale (frazione dell'altezza dello schermo): le scie delle luci
  *  sull'acqua increspata. 0 = riflesso netto. */
@@ -251,7 +256,37 @@ vec3 ricordo_specchia(vec3 wp, vec3 dir, float rough) {
 	vec3 t = max((ricordo_max - wp) * inv, (ricordo_min - wp) * inv);
 	vec3 d = normalize(wp + dir * max(min(min(t.x, t.y), t.z), 0.0) - ricordo_da);
 	vec3 c = min(textureLod(ricordo_tex, d, rough * 6.0).rgb, vec3(0.97));
-	return c / (1.0 - c);
+	c = c / (1.0 - c);
+	// il palloncino, l'unica cosa che si muove nel ricordo: dondola sul filo
+	vec4 pb = ricordo_palloncino;
+	if (pb.w > 0.0) {
+		float dondola = sin(water_time * 1.3) * 0.22 + sin(water_time * 2.9) * 0.05;
+		vec3 centro = pb.xyz + vec3(dondola, -0.12 * dondola * dondola, 0.0);
+		// un poco più alto che largo
+		vec3 k = vec3(1.0, 0.84, 1.0);
+		vec3 o = (wp - centro) * k;
+		vec3 v = normalize(dir * k);
+		float b = dot(o, v);
+		float q = dot(o, o) - pb.w * pb.w;
+		float disc = b * b - q;
+		if (disc > 0.0 && b < 0.0) {
+			vec3 n = normalize(o + v * (-b - sqrt(disc)));
+			// la festa è dietro e lo attraversa: acceso nel mezzo, scuro sull'orlo, con un lucido in alto
+			float mezzo = abs(dot(n, v));
+			float lucido = smoothstep(0.90, 0.97, dot(n, normalize(vec3(-0.45, 0.55, -0.7))));
+			vec3 gomma = mix(vec3(0.55, 0.05, 0.0), vec3(1.7, 0.30, 0.0), mezzo * mezzo) + vec3(1.0, 0.7, 0.4) * lucido;
+			c = mix(c, gomma, smoothstep(0.0, 0.05, disc / (pb.w * pb.w)));
+		}
+		// il filo, dal palloncino al bordo
+		float t = (pb.z - wp.z) / (abs(dir.z) < 1e-4 ? 1e-4 : dir.z);
+		vec3 pf = wp + dir * t;
+		float su = clamp((pf.y - 0.1) / max(centro.y - pb.w - 0.1, 0.1), 0.0, 1.0);
+		float dx = abs(pf.x - mix(pb.x, centro.x, su * su));
+		if (t > 0.0 && pf.y > 0.1 && pf.y < centro.y - pb.w) {
+			c *= smoothstep(0.012, 0.035, dx);
+		}
+	}
+	return c;
 }
 
 vec3 env_lookup(vec3 wp, vec3 dir_world, float rough) {
@@ -516,7 +551,10 @@ void fragment() {
 		vec3 allora = vec3(0.0);
 		if (rammenta > 0.0) {
 			// (nell'emissione come il doppio di lei: un riflesso vero, visto dall'alto, sarebbe il 3% e non si leggerebbe)
-			allora = ricordo_specchia(wp, rdir_w, ruvida) * ricordo * mix(0.75, 1.3, fres);
+			// lo specchio di allora è un poco meno mosso di quello di adesso: si riconosce, ma resta acqua
+			vec3 rdir_a = reflect(vdir, normalize(mix(n_world, vec3(0.0, 1.0, 0.0), 0.45)));
+			rdir_a.y = abs(rdir_a.y);
+			allora = ricordo_specchia(wp, rdir_a, ruvida) * ricordo * mix(0.75, 1.3, fres);
 			refl *= 1.0 - rammenta;
 		}
 		if (doppio > 0.0) {
@@ -539,7 +577,7 @@ void fragment() {
 
 		// --- schiuma e sporco ---
 		float noise_lo = texture(water_noise_tex, wp.xz * 0.11 + vec2(tt * 0.02)).r;
-		float shore = 1.0 - smoothstep(0.0, foam_shore_width * (0.5 + noise_lo), path0);
+		float shore = 1.0 - smoothstep(0.0, max(min(foam_shore_width, alta * 0.5), 0.001) * (0.5 + noise_lo), path0);
 		// a chiazze lungo la riva, non un anello uniforme
 		float patchy = smoothstep(0.35, 0.7, texture(water_noise_tex, wp.xz * 0.19 + vec2(0.71, 0.23) - vec2(tt * 0.03, 0.0)).r);
 		float foam = smoothstep(0.3, 0.8, shore * (0.25 + 0.75 * patchy) * (0.3 + fpat * 1.1)) * foam_shore_amount;

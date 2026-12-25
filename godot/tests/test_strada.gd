@@ -111,10 +111,29 @@ func _run() -> void:
 	var t_porta := Time.get_ticks_msec()
 	while not maniglione.is_open and Time.get_ticks_msec() - t_porta < 90000:
 		await _frames(10)
-	check(maniglione.is_open, "col maniglione la porta del ponte si apre (attesa delle stanze %.1f s)" % ((Time.get_ticks_msec() - t_porta) / 1000.0))
+	check(maniglione.is_open, "col maniglione la porta del ponte si apre (attesa %.1f s)" % ((Time.get_ticks_msec() - t_porta) / 1000.0))
 	await _vai("dalla porta del ponte su per le due rampe del raccordo", [tec.to_global(Vector3(47.4, 0, 1.4)),
 		tec.to_global(Vector3(51.6, 0, 1.4)), tec.to_global(Vector3(51.6, 0, 0.6)), tec.to_global(Vector3(51.6, 3.625, -6.2)),
-		tec.to_global(Vector3(50.0, 3.625, -7.8)), tec.to_global(Vector3(44.6, 7.25, -7.8))])
+		tec.to_global(Vector3(51.6, 3.625, -7.8))])
+	# (0.8.0: la rampa F2 è murata, si passa dalle rapide)
+	var inn := level.get_node(^"60_rapide_innesto") as InnestoRapide
+	inn.porta_l1.interact(p)
+	await _frames(120)
+	check(inn.porta_l1.is_open and inn.rapide != null, "la porta tiepida di L1 si apre sulle rapide")
+	var r := PiantaRapide.ORIGINE
+	await _vai("nella gola d'ingresso fino alla pedana", [r + Vector3(2.4, 0, 0), r + Vector3(2.6, 0, 3.0), r + Vector3(9.0, 0.6, 2.6)])
+	print("  (scorciatoia: gli scogli, la gola e il giro, li provano test_rapide_strada, _scene e _giro)")
+	inn.rapide.progresso = 8
+	inn.rapide.giro.gia_fatto()
+	p.teleport(r + Vector3(3.5, 3.75, -7.4))
+	var t_fiume := Time.get_ticks_msec()
+	while not AttesaZone.e_pronta(&"risalita") and Time.get_ticks_msec() - t_fiume < 90000:
+		await _frames(10)
+	await _vai("sulla terrazza fino all'uscita", [r + Vector3(1.0, 3.62, -7.08)])
+	inn.porta_t.interact(p)
+	await _frames(120)
+	check(inn.porta_t.is_open, "la porta di T si apre")
+	await _vai("fuori sul pianerottolo T", [tec.to_global(Vector3(44.55, 7.25, -7.8))])
 	await _vai("il corridoio C2 fino alla porta di servizio", [tec.to_global(Vector3(44.55, 7.25, -4.0)),
 		tec.to_global(Vector3(44.55, 9.05, 2.0)), tec.to_global(Vector3(44.55, 7.25, -5.1)), _mr("PortaC2")])
 

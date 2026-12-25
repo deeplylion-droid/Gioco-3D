@@ -13,9 +13,9 @@ const DOPO := KEY_F10
 const PARTENZA := {"risveglio": "sala_pompe", "spogliatoi": "sala_pompe", "stanzino": "sala_pompe", "lavapiedi": "sala_pompe",
 	"sala": "sala_pompe", "piscina": "sala_pompe", "onde": "sala_pompe", "sala_pompe": "sala_pompe", "scala_servizio": "pozze",
 	"sala_buio": "sala_buio", "acquari": "sala_buio",
-	"fiume": "fiume", "infermeria": "pozze", "pozze": "pozze", "torre": "torre", "tunnel_fine": "tunnel"}
+	"fiume": "fiume", "infermeria": "pozze", "pozze": "pozze", "torre": "torre", "tunnel_fine": "tunnel", "stazione": "stazione"}
 const NOMI := {"orme": "Le orme dentro le tue", "si_e_girata": "Si è girata", "cam3": "CAM 3", "passo_in_piu": "Un passo in più",
-	"sei_piedi": "Sei paia di piedi", "occhio_lente": "L'occhio nella lente"}
+	"sei_piedi": "Sei paia di piedi", "occhio_lente": "L'occhio nella lente", "bussa": "Bussa col tuo ritmo"}
 
 signal scelto(id: String, partenza: String)
 signal chiuso

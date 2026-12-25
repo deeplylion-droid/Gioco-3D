@@ -163,6 +163,8 @@ I file originali usati sono copiati in `assets_src/audio/sorgenti/kenney/` con l
 | `bambini/punti_saltano_01.ogg` | 0.5 s | sintesi (originale) |  |
 | `bambini/punti_saltano_02.ogg` | 0.5 s | sintesi (originale) |  |
 | `bambini/punti_saltano_03.ogg` | 0.5 s | sintesi (originale) |  |
+| `bambini/ricordo_festa_loop.ogg` | 10.0 s | sintesi (originale) | piscina, «l'acqua ricorda»: la festa da sotto il pelo (10 s) |
+| `bambini/ricordo_risata.ogg` | 1.7 s | sintesi (originale) | piscina, «l'acqua ricorda»: una risata alle spalle, fuori dall'acqua |
 | `bambini/risatina_01.ogg` | 2.3 s | sintesi (originale) | la risatina dell'agnellino dietro le zampe |
 | `bambini/risatina_02.ogg` | 2.2 s | sintesi (originale) | la risatina dell'agnellino dietro le zampe |
 | `bambini/risatina_03.ogg` | 2.3 s | sintesi (originale) | la risatina dell'agnellino dietro le zampe |
@@ -229,6 +231,8 @@ I file originali usati sono copiati in `assets_src/audio/sorgenti/kenney/` con l
 | `effetti/gonfiabile_colpito.ogg` | 0.3 s | sintesi (originale) |  |
 | `effetti/gonfiabile_libero.ogg` | 2.2 s | sintesi (originale) |  |
 | `effetti/gonfiabile_riempie.ogg` | 3.2 s | sintesi (originale) |  |
+| `effetti/grata_scossa_01.ogg` | 0.8 s | sintesi (originale) | stazione: lei scuote la grata |
+| `effetti/grata_scossa_02.ogg` | 0.8 s | sintesi (originale) | stazione: lei scuote la grata |
 | `effetti/grucce_01.ogg` | 0.7 s | sintesi (originale) |  |
 | `effetti/grucce_02.ogg` | 0.8 s | sintesi (originale) |  |
 | `effetti/grucce_03.ogg` | 0.6 s | sintesi (originale) |  |
@@ -257,6 +261,7 @@ I file originali usati sono copiati in `assets_src/audio/sorgenti/kenney/` con l
 | `effetti/lampadine_banco_01.ogg` | 0.1 s | sintesi (originale) |  |
 | `effetti/lampadine_banco_02.ogg` | 0.1 s | sintesi (originale) |  |
 | `effetti/lampadine_banco_03.ogg` | 0.1 s | sintesi (originale) |  |
+| `effetti/lanterna_muore.ogg` | 1.3 s | sintesi (originale) | stazione: la lanterna si spegne |
 | `effetti/lucchetto_scatto.ogg` | 0.3 s | sintesi + Kenney RPG Audio (CC0) |  |
 | `effetti/lumino_clic_01.ogg` | 0.1 s | sintesi (originale) |  |
 | `effetti/lumino_clic_02.ogg` | 0.1 s | sintesi (originale) |  |
@@ -285,6 +290,7 @@ I file originali usati sono copiati in `assets_src/audio/sorgenti/kenney/` con l
 | `effetti/neon_scintilla_03.ogg` | 0.5 s | sintesi (originale) |  |
 | `effetti/nodo_cede_01.ogg` | 0.5 s | sintesi (originale) |  |
 | `effetti/nodo_cede_02.ogg` | 0.5 s | sintesi (originale) |  |
+| `effetti/ombra_ricade.ogg` | 1.3 s | sintesi (originale) | teatro d'ombre: l'ombra che ti ricade addosso, senza peso (il tocco a 0,5 s) |
 | `effetti/paperella_01.ogg` | 0.6 s | sintesi (originale) |  |
 | `effetti/paperella_02.ogg` | 0.6 s | sintesi (originale) |  |
 | `effetti/peluche_piovono.ogg` | 3.0 s | sintesi (originale) |  |
@@ -356,7 +362,6 @@ I file originali usati sono copiati in `assets_src/audio/sorgenti/kenney/` con l
 | `finale/appendi_pompa.ogg` | 0.5 s | sintesi (originale) |  |
 | `finale/batte_materasso_01.ogg` | 0.4 s | sintesi (originale) |  |
 | `finale/batte_materasso_02.ogg` | 0.4 s | sintesi (originale) |  |
-| `finale/candelina.ogg` | 0.8 s | sintesi (originale) | una candelina della torta di sale che si spegne da sola |
 | `finale/finale_acqua.ogg` | 7.4 s | sintesi (originale) |  |
 | `finale/finale_colpo_nave.ogg` | 2.9 s | sintesi (originale) |  |
 | `finale/finale_commiato.ogg` | 5.0 s | sintesi (originale) |  |
@@ -686,6 +691,7 @@ I file originali usati sono copiati in `assets_src/audio/sorgenti/kenney/` con l
 | `infermeria/pozza_sol.ogg` | 4.2 s | sintesi (originale) | nota di vetro delle pozze |
 | `infermeria/pozza_tonfo.ogg` | 1.8 s | sintesi (originale) | la pozza che non suona |
 | `infermeria/stanza_si_svuota.ogg` | 8.0 s | sintesi (originale) | l'infermeria che si svuota |
+| `interfaccia/affondo_nero.ogg` | 20.0 s | sintesi (originale) | il nero in cui entra la sala: l'acqua che si chiude, le bolle, il cuore che rallenta (20 s, già montato) |
 | `interfaccia/canto_chiuso.ogg` | 11.7 s | sintesi (originale) |  |
 | `interfaccia/cera_01.ogg` | 0.5 s | sintesi (originale) | pastello a cera |
 | `interfaccia/cera_02.ogg` | 0.4 s | sintesi (originale) | pastello a cera |
@@ -716,6 +722,8 @@ I file originali usati sono copiati in `assets_src/audio/sorgenti/kenney/` con l
 | `interfaccia/ui_fuoco_03.ogg` | 0.2 s | sintesi (originale) | relè e smalto |
 | `interfaccia/ui_fuoco_04.ogg` | 0.2 s | sintesi (originale) | relè e smalto |
 | `interfaccia/ui_fuoco_05.ogg` | 0.2 s | sintesi (originale) | relè e smalto |
+| `interfaccia/ui_goccia_esci.ogg` | 2.2 s | sintesi (originale) | titolo: fermarsi su Esci |
+| `interfaccia/ui_goccia_premi.ogg` | 1.8 s | sintesi (originale) | titolo: premere una voce |
 | `interfaccia/ui_pausa.ogg` | 0.4 s | Kenney Interface Sounds (CC0) | switch_002 |
 | `interfaccia/ui_scatto.ogg` | 0.1 s | Kenney Interface Sounds (CC0) | toggle_002 |
 | `interni/carillon_lanterna_loop.ogg` | 11.3 s | sintesi (originale) |  |
@@ -847,10 +855,12 @@ I file originali usati sono copiati in `assets_src/audio/sorgenti/kenney/` con l
 | `lei/lei_ninna_vicina_02.ogg` | 13.1 s | sintesi (originale) | la ninna nanna, a bocca chiusa |
 | `lei/lei_ninna_vicina_03.ogg` | 13.1 s | sintesi (originale) | la ninna nanna, a bocca chiusa |
 | `lei/lei_nota_cala.ogg` | 6.2 s | sintesi (originale) | la mente di lei (24 dicembre), sintesi del progetto: una nota che cala, delusa |
+| `lei/lei_ombra_strappa.ogg` | 1.3 s | sintesi (originale) | teatro d'ombre: la mano si chiude e porta via l'ombra (1,3 s) |
 | `lei/lei_palpebra_01.ogg` | 0.0 s | sintesi (originale) |  |
 | `lei/lei_palpebra_02.ogg` | 0.0 s | sintesi (originale) |  |
 | `lei/lei_pelle_strappa_01.ogg` | 1.3 s | sintesi (originale) |  |
 | `lei/lei_pelle_strappa_02.ogg` | 1.3 s | sintesi (originale) |  |
+| `lei/lei_pollice_vetro.ogg` | 1.1 s | sintesi (originale) | stazione: il pollice che ti cancella dal vetro (1,1 s) |
 | `lei/lei_portello_sei.ogg` | 4.2 s | sintesi (originale) |  |
 | `lei/lei_risata_due_01.ogg` | 1.0 s | sintesi (originale) |  |
 | `lei/lei_risata_due_02.ogg` | 1.0 s | sintesi (originale) |  |
@@ -868,6 +878,7 @@ I file originali usati sono copiati in `assets_src/audio/sorgenti/kenney/` con l
 | `lei/lei_tasta_metallo_01.ogg` | 1.1 s | sintesi (originale) |  |
 | `lei/lei_tasta_metallo_02.ogg` | 1.1 s | sintesi (originale) |  |
 | `lei/lei_tasta_metallo_03.ogg` | 1.2 s | sintesi (originale) |  |
+| `lei/lei_tela_tende.ogg` | 2.5 s | sintesi (originale) | teatro d'ombre: il telo bagnato che si tende (2,2 s) |
 | `lei/lei_tentacolo_01.ogg` | 0.8 s | sintesi (originale) |  |
 | `lei/lei_tentacolo_02.ogg` | 0.8 s | sintesi (originale) |  |
 | `lei/lei_tentacolo_03.ogg` | 0.8 s | sintesi (originale) |  |
@@ -1048,3 +1059,6 @@ I file originali usati sono copiati in `assets_src/audio/sorgenti/kenney/` con l
 Totale: 991 file, 17.9 MB (OGG Vorbis, 44,1 kHz; mono i suoni posizionati, stereo i fondi, la musica e i tuoni).
 Totale: 1011 file, 18.9 MB (OGG Vorbis, 44,1 kHz; mono i suoni posizionati, stereo i fondi, la musica e i tuoni).
 Totale: 990 file, 17.8 MB (OGG Vorbis, 44,1 kHz; mono i suoni posizionati, stereo i fondi, la musica e i tuoni).
+Totale: 1022 file, 19.1 MB (OGG Vorbis, 44,1 kHz; mono i suoni posizionati, stereo i fondi, la musica e i tuoni).
+Totale: 1017 file, 19.0 MB (OGG Vorbis, 44,1 kHz; mono i suoni posizionati, stereo i fondi, la musica e i tuoni).
+Totale: 1044 file, 19.5 MB (OGG Vorbis, 44,1 kHz; mono i suoni posizionati, stereo i fondi, la musica e i tuoni).

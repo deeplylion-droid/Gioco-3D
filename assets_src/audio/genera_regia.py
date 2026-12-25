@@ -292,7 +292,7 @@ def main():
             ('nastro_adesivo', nastro_adesivo, -26, 'due file più in là nel magazzino')]):
         salva(CART, nome, x(np.random.default_rng(7160 + i)), loudness=l, corto=True, qualita=4, fonte='sintesi', nota=nota)
     for i in range(3):
-        salva(CART, 'bussata_corta_%02d' % (i + 1), bussata(np.random.default_rng(7170 + i), False), loudness=-20, corto=True, qualita=4, fonte='sintesi', nota='lei bussa sul vetro')
+        salva(CART, 'bussata_corta_%02d' % (i + 1), bussata(np.random.default_rng(7170 + i), False), loudness=-20, corto=True, picco=-2, qualita=4, fonte='sintesi', nota='lei bussa sul vetro')
         salva(CART, 'bussata_lunga_%02d' % (i + 1), bussata(np.random.default_rng(7180 + i), True), loudness=-20, corto=True, qualita=4, fonte='sintesi', nota='lei bussa sul vetro e la mano scivola')
     salva(CART, 'anta_chiude', anta(np.random.default_rng(7151)), loudness=-22, corto=True, qualita=4, fonte='sintesi', nota='una grata o un\'anta che si chiude')
     salva(CART, 'pallone_rotola', pallone(np.random.default_rng(7152)), loudness=-25, corto=True, qualita=4, fonte='sintesi', nota='il pallone col rollio')

@@ -56,7 +56,7 @@ Campana campana(vec3 wp) {
 	// ogni costolone ha la sua fretta: la luce scende a dita, non a cerchio
 	float fretta = (cm_h(vec2(quale, 3.7)) - 0.5) * 0.16;
 	float dentro = 1.0 - smoothstep(-0.10, 0.02, c.r - apre * 1.18 - fretta * apre);
-	c.onda = exp(-pow((c.r - fronte - fretta) * 4.5, 2.0));
+	c.onda = exp(-(((c.r - fronte - fretta) * 4.5) * ((c.r - fronte - fretta) * 4.5)));
 	// l'acqua nella canalina: grumi di luce che scendono, il ferro sporco in mezzo
 	float acqua = 0.35 + 0.65 * smoothstep(0.25, 0.8, cm_n(vec2(c.r * 22.0 - scorre * (1.3 + fretta * 4.0), quale * 7.3)));
 	float sporco = 0.55 + 0.45 * cm_n(q * 1.9);
@@ -79,7 +79,7 @@ Campana campana(vec3 wp) {
 	float fibre = pow(cm_giro(azp, 170.0, c.dentro * 2.4 + mosso), 1.5);
 	float grosse = cm_giro(azp, 46.0, c.dentro * 1.6 + mosso);
 	float cripte = smoothstep(0.24, 0.55, cm_giro(azp, 30.0, c.dentro * 5.0));
-	float collare = exp(-pow((c.dentro - 0.24) * 9.0, 2.0));   // l'anello frastagliato attorno alla pupilla
+	float collare = exp(-(((c.dentro - 0.24) * 9.0) * ((c.dentro - 0.24) * 9.0)));   // l'anello frastagliato attorno alla pupilla
 	// il bordo scuro dell'iride; quando resta solo la mezzaluna si accende anche lui
 	float ultima = smoothstep(0.1, 0.75, palpebra);
 	float orlo = mix(1.0 - 0.85 * smoothstep(0.80, 0.97, c.dentro), 1.9, ultima);
