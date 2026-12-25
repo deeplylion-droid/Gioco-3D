@@ -1086,3 +1086,15 @@ Alla ripartenza, nell'ordine:
   strato 1<<9 doppio (TeloOmbre/serpentone), 7 campioni del riscaldamento, 134 in chiusura (tecnica fa la bisezione), partenze F9 da rifare a zone finite, eccezioni_080 da unire.
 - Strumenti nuovi: aggiorna_copia.sh, aggiorna_congelo.sh; aggiungi.py ora tiene il bit eseguibile.
 - Per l'autore resta aperta una domanda sola: se vuole che gli racconti il segreto della storia o se lo scopre giocando.
+
+### 25 dic 02:30 UTC — 0.7.0 quinta candidata in CI, sesta in preparazione; 0.8.0 con dieci unioni in più
+- **Quinta = d3be09fc su lavoro/candidata-070e** (sopra lavoro/stupore db8888fc). CI 51708415248, Vulkan 51708415372 (02:20). Dentro: neon degli spogliatoi morente, LampadaTornelli 1,6, esposizione interni 0,9, muffa senza griglia, oblò del finale a 1,93, macchie delle vasche, preset basso (materiali 9aa26653), 31 conti degli shader protetti, prova su Vulkan più leggera, test_silenzio, soglia del banco audio.
+- Collaudo sulla quinta: strada 37/37, titolo → comandi ok, gira il finale; verdetto pieno verso le 04:00.
+- Quarta, rossi: 1 (pipeline del riscaldamento), 4 (silenzio), 6 (uscita, 134), 11 (load lungo), 12 (banco audio). 4, 11 e 12 corretti; 6: **uscita di netto** (Game.uscita_netta, tecnica 4b987cab, già in lavoro/stupore c8fb14ab): nel gioco esportato il processo si chiude con OS.kill dopo aver salvato. Caccia al 134 fino alle 02:55, poi avviso in test_uscita solo senza schermo e a RISULTATO verde.
+- 1: cinque KO di compilazioni a metà gioco; il test prepara solo la base, senza i campioni delle squadre. Aggiunto RiscaldamentoShader.solo_squadre; la prova gira qui con una spia (tests/_dbg_pipeline.gd nel congelo).
+- `GALLIVM_PERF=nopt` rende il renderer software 2,4 volte più veloce a compilare; da valutare per la CI.
+- **0.8.0, lavoro/ottanta 0cd05610**: unite menu 04cf4f85 e 47a7e5a4, rapide 625d0298, jilly-mente 3ca14659, regista 50fee962, audio ca6be481 e fbcc4723, stupore db8888fc, acqua 91267d21, infermeria e28b34c6, luce 86652f7f.
+- **La strada della 0.8.0 è interrotta** (rastrelliera dello zaino, rampe del raccordo, capannone del fiume, varco ZonaVasca, serranda): meccaniche è il guardiano, interni guarda lo zaino, tecnici la tessera.
+- Decisioni: OrdineSala acceso con piena = false, l'acqua la fa RicordoSala dopo la fossa; undicesimo gesto (sedersi sulla sedia dell'agnello); seconda fuga del tunnel senza canto, l'avviso sono le lampade che muoiono e il tamburo che tace; il bambino dei lampi nelle rapide in piedi, mai appeso.
+- Ferme, col lavoro finito: menu, jilly-mente, audio, mani, interfaccia, post-camera.
+- Credito: 17% alle 02:10, 19% alle 02:23 (circa 9,5% l'ora). Chi consegna si ferma.
