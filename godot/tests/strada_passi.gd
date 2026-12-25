@@ -214,11 +214,10 @@ func aspira(dove: Vector3, litri := 18.0, secondi := 12.0) -> bool:
 
 ## La strada a piedi fino a [param meta], girando intorno agli ingombri: una griglia di 35 cm sul pavimento vero, col corpo del
 ## giocatore; sale e scende gradini e rampe. [] se non c'è. Il pavimento si cerca da sopra, a non più di 45 cm di dislivello.
-func strada(meta: Vector3, quanti := 14000, vicino := 0.5) -> Array:
-	const LATO := 0.35
+func strada(meta: Vector3, quanti := 14000, vicino := 0.5, LATO := 0.35, largo := 0.02) -> Array:
 	var spazio := p.get_world_3d().direct_space_state
 	var corpo := CylinderShape3D.new()      # (da sopra i gradini che si salgono da soli fino alla testa)
-	corpo.radius = Player.BODY_RADIUS + 0.02
+	corpo.radius = Player.BODY_RADIUS + largo
 	corpo.height = 1.34
 	var q := PhysicsShapeQueryParameters3D.new()
 	q.shape = corpo
@@ -324,6 +323,8 @@ static func _togli_minimo(h: Array) -> Array:
 func trova(nome: String, meta: Vector3, secondi := 15.0) -> bool:
 	for giro in 3:
 		var v := strada(meta)
+		if v.is_empty():
+			v = strada(meta, 40000, 0.5, 0.15, 0.003)      # (i varchi stretti: griglia fitta e il corpo giusto giusto)
 		if v.is_empty():
 			v = strada(meta, 14000, 1.3)      # (proprio lì c'è qualcosa: il posto libero più vicino)
 		if v.is_empty():
