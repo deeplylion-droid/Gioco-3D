@@ -49,6 +49,9 @@ func _run() -> void:
 	for m in [&"precarica_torre_spento", &"prepara_effetti_spento", &"oblo_senza_preparazione", &"morbidezza_spenta"]:
 		Engine.set_meta(m, true)
 	Grafica.applica_preset(OS.get_environment("PRESET") if OS.get_environment("PRESET") != "" else "alto")
+	# BUIO=1.5: la manopola «Buio» (divide l'esposizione), per provare una zona più scura senza toccare le schede
+	if OS.get_environment("BUIO") != "":
+		RegiaLuce.buio = float(OS.get_environment("BUIO"))
 	await _carica(parte)
 	printerr("CRONO: caricata la parte %s, preset %s, %.0f s dall'avvio" % [parte, Grafica.preset_attuale() if Grafica.has_method(&"preset_attuale") else "?", Time.get_ticks_msec() / 1000.0])
 	cam = Camera3D.new()
