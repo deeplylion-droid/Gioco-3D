@@ -10,6 +10,8 @@ extends Node
 ##   - I bordi: tutto quello che è solido, in piano e fra 35 cm sotto e [member arriva_a] m sopra il pelo. Un corpo nel
 ##     gruppo &"non_ci_si_aggrappa" no (il bordo della vasca dello show con l'argano girato).
 ##   - Anche ciò che galleggia o si muove: chi sale segue la cosa.
+##   - Le scalette: WaterVolume.scalette = [Marker3D dove si arriva in piedi, ...]. Chi ci nuota contro da meno di
+##     [constant SCALETTA] m sale lì, anche se tutto il resto è in &"non_ci_si_aggrappa". Un marker nascosto è una scaletta spenta.
 ##   - Le scale a pioli funzionano come a terra.
 ## Si sale andando contro il bordo, o col salto. L'acqua pesa: si parte e ci si ferma piano, e con la tanica piena di più.
 
@@ -42,6 +44,7 @@ var stato := Stato.NO
 ## Quanta acqua serve sopra i piedi per non toccare più (m).
 const NON_SI_TOCCA := 1.28
 const SI_TOCCA := 1.12
+const SCALETTA := 1.5
 
 var volume: WaterVolume
 var pelo := 0.0
@@ -156,6 +159,13 @@ func _nuota(delta: float) -> void:
 
 ## Cerca un bordo a cui arrivare con le mani, verso [param verso].
 func _aggrappati(verso: Vector3) -> bool:
+	for m: Node3D in volume.scalette:
+		if not is_instance_valid(m) or not m.is_visible_in_tree():
+			continue
+		var la := (m.global_position - _p.global_position) * Vector3(1, 0, 1)
+		if la.length() < SCALETTA and (la.length() < 0.1 or verso.dot(la.normalized()) > 0.4):
+			_prendi(m, m.global_position, m.global_position, -la.normalized())
+			return true
 	var spazio := _p.get_world_3d().direct_space_state
 	var maschera := Layers.WORLD | Layers.PROPS
 	var qui := Vector3(_p.global_position.x, pelo, _p.global_position.z)
@@ -180,17 +190,22 @@ func _aggrappati(verso: Vector3) -> bool:
 		arrivo.y = sotto.position.y + 0.03
 		if not _ci_sta(spazio, arrivo):
 			continue
-		stato = Stato.APPESO
-		_t = 0.0
-		_da = _p.global_position
-		_su_cosa = sotto.collider as Node3D
-		_a_locale = _su_cosa.global_transform.affine_inverse() * arrivo
-		_p.velocity = Vector3.ZERO
-		Audio.suona(&"zaino_sciabordio", null, 2.0, 1.15)
-		Vibrazione.vibra(0.3, 0.2, 0.06, "bordo")
-		aggrappato.emit(Vector3(r.position.x, g.position.y, r.position.z), fianco)
+		_prendi(sotto.collider as Node3D, arrivo, Vector3(r.position.x, g.position.y, r.position.z), fianco)
 		return true
 	return false
+
+
+## Le mani su [param cosa]: si salirà in [param arrivo].
+func _prendi(cosa: Node3D, arrivo: Vector3, mani: Vector3, fianco: Vector3) -> void:
+	stato = Stato.APPESO
+	_t = 0.0
+	_da = _p.global_position
+	_su_cosa = cosa
+	_a_locale = cosa.global_transform.affine_inverse() * arrivo
+	_p.velocity = Vector3.ZERO
+	Audio.suona(&"zaino_sciabordio", null, 2.0, 1.15)
+	Vibrazione.vibra(0.3, 0.2, 0.06, "bordo")
+	aggrappato.emit(mani, fianco)
 
 
 static func _vietato(c: Object) -> bool:

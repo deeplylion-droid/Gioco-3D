@@ -23,6 +23,8 @@ extends Area3D
 @export var corrente := Vector3.ZERO
 ## Le bocche che tirano: Node3D -> [m/s a ridosso, fin dove si sente (m)].
 var risucchi := {}
+## Dove si risale sempre (vedi Nuoto): marker messi dove si arriva in piedi.
+var scalette: Array[Node3D] = []
 
 
 func metti_risucchio(bocca: Node3D, forza: float, raggio: float) -> void:
