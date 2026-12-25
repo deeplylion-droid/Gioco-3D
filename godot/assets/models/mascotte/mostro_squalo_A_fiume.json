@@ -22,6 +22,15 @@
     1.376
    ]
   },
+  "strada_spalle": {
+   "durata": 7.0,
+   "ciclo": true,
+   "bocca": [
+    0.115,
+    -0.877,
+    1.647
+   ]
+  },
   "fiume_braccia_aperte": {
    "durata": 4.0,
    "ciclo": true,

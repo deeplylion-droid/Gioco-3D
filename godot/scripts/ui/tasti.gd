@@ -34,12 +34,26 @@ const _NOMI_ASSI := {
 	JOY_AXIS_RIGHT_X: "Levetta destra", JOY_AXIS_RIGHT_Y: "Levetta destra",
 	JOY_AXIS_TRIGGER_LEFT: "LT", JOY_AXIS_TRIGGER_RIGHT: "RT",
 }
+## Chi ha fatto il joypad: gli stessi bottoni hanno altri nomi (Godot li numera per posto, non per nome).
+enum Marca { XBOX, PLAYSTATION, NINTENDO }
+const _NOMI_MARCA := {
+	Marca.PLAYSTATION: {JOY_BUTTON_A: "Croce", JOY_BUTTON_B: "Cerchio", JOY_BUTTON_X: "Quadrato", JOY_BUTTON_Y: "Triangolo",
+		JOY_BUTTON_LEFT_SHOULDER: "L1", JOY_BUTTON_RIGHT_SHOULDER: "R1", JOY_BUTTON_BACK: "Create", JOY_BUTTON_START: "Options"},
+	Marca.NINTENDO: {JOY_BUTTON_A: "B", JOY_BUTTON_B: "A", JOY_BUTTON_X: "Y", JOY_BUTTON_Y: "X",
+		JOY_BUTTON_LEFT_SHOULDER: "L", JOY_BUTTON_RIGHT_SHOULDER: "R", JOY_BUTTON_BACK: "−", JOY_BUTTON_START: "+"},
+}
+const _GRILLETTI_MARCA := {
+	Marca.PLAYSTATION: {JOY_AXIS_TRIGGER_LEFT: "L2", JOY_AXIS_TRIGGER_RIGHT: "R2"},
+	Marca.NINTENDO: {JOY_AXIS_TRIGGER_LEFT: "ZL", JOY_AXIS_TRIGGER_RIGHT: "ZR"},
+}
 ## Una levetta conta come ingresso del joypad oltre questo valore (sotto è rumore o zona morta).
 const SOGLIA_LEVETTA := 0.5
 ## Il mouse conta come ingresso della tastiera e del mouse se si sposta di più di tanti pixel in un evento.
 const SOGLIA_MOUSE := 3.0
 
 static var _joypad := false
+static var _marca := Marca.XBOX
+static var _di_chi := -1          # il joypad di cui si è guardata la marca
 static var _ascoltatore: _Ascoltatore = null
 
 
@@ -47,6 +61,40 @@ static var _ascoltatore: _Ascoltatore = null
 static func usa_joypad() -> bool:
 	_assicura()
 	return _joypad
+
+
+## La marca del joypad che si sta usando (Xbox finché non se ne usa un altro).
+static func marca() -> Marca:
+	return _marca as Marca
+
+
+## La marca dal nome che il sistema dà al joypad. Uno sconosciuto parla Xbox, come quasi tutti.
+static func marca_da(nome: String) -> Marca:
+	var n := nome.to_lower()
+	for x in ["ps3", "ps4", "ps5", "playstation", "dualshock", "dualsense", "sony"]:
+		if n.contains(x):
+			return Marca.PLAYSTATION
+	# (il nome intero del pad della PS4 su Windows e Linux)
+	if n == "wireless controller":
+		return Marca.PLAYSTATION
+	for x in ["nintendo", "switch", "joy-con", "joycon"]:
+		if n.contains(x):
+			return Marca.NINTENDO
+	return Marca.XBOX
+
+
+static func _guarda_marca(e: InputEvent) -> bool:
+	if e.device == _di_chi or e.device < 0:
+		return false
+	_di_chi = e.device
+	return _cambia_marca(marca_da(Input.get_joy_name(e.device)))
+
+
+static func _cambia_marca(m: Marca) -> bool:
+	if m == _marca:
+		return false
+	_marca = m
+	return true
 
 
 ## Il nome corto del tasto di [param azione] per il dispositivo in uso, tradotto; più tasti per la stessa azione
@@ -88,9 +136,11 @@ static func nome_evento_italiano(e: InputEvent) -> String:
 	if e is InputEventMouseButton:
 		return String(_NOMI_MOUSE.get((e as InputEventMouseButton).button_index, "Mouse"))
 	if e is InputEventJoypadButton:
-		return String(_NOMI_JOYPAD.get((e as InputEventJoypadButton).button_index, "Joypad"))
+		var bottone := (e as InputEventJoypadButton).button_index
+		return String((_NOMI_MARCA.get(_marca, {}) as Dictionary).get(bottone, _NOMI_JOYPAD.get(bottone, "Joypad")))
 	if e is InputEventJoypadMotion:
-		return String(_NOMI_ASSI.get((e as InputEventJoypadMotion).axis, ""))
+		var asse := (e as InputEventJoypadMotion).axis
+		return String((_GRILLETTI_MARCA.get(_marca, {}) as Dictionary).get(asse, _NOMI_ASSI.get(asse, "")))
 	return ""
 
 
@@ -148,7 +198,8 @@ static func nota(e: InputEvent) -> void:
 	elif e is InputEventMouseMotion:
 		if (e as InputEventMouseMotion).screen_relative.length() > SOGLIA_MOUSE:
 			joypad = false
-	if joypad != _joypad:
+	var altra := joypad and _del_joypad(e) and _guarda_marca(e)
+	if joypad != _joypad or altra:
 		_joypad = joypad
 		if is_instance_valid(_ascoltatore):
 			_ascoltatore.dispositivo_cambiato.emit()
@@ -176,6 +227,13 @@ class _Ascoltatore:
 
 	func _ready() -> void:
 		process_mode = Node.PROCESS_MODE_ALWAYS
+		# (staccato e riattaccato un altro: si guarda di nuovo chi è)
+		Input.joy_connection_changed.connect(_joypad_cambiato)
 
 	func _input(e: InputEvent) -> void:
 		Tasti.nota(e)
+
+	## (un metodo del nodo, mai una funzione anonima senza self: quella resterebbe attaccata a Input oltre la chiusura degli
+	## script, e il motore si interrompe uscendo, codice 134)
+	func _joypad_cambiato(_d: int, _si: bool) -> void:
+		Tasti._di_chi = -1

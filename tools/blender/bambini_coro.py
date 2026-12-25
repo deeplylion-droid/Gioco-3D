@@ -12,7 +12,7 @@ from mathutils import Vector, Matrix, Quaternion
 QUI = os.path.dirname(os.path.abspath(__file__)); R = os.path.abspath(os.path.join(QUI, '..', '..'))
 OUT = os.path.join(R, 'godot/assets/models/bambini/coro'); os.makedirs(OUT, exist_ok=True)
 CUBO = os.path.join(R, 'godot/assets/models/bambini/bambino_cubo_calmo.glb')
-TIENI = ('fermo', 'fermo_vivo', 'inclina_testa', 'inclina_testa_viva', 'per_mano', 'si_gira', 'cammina', 'corsa', 'parte')
+TIENI = ('fermo', 'fermo_vivo', 'inclina_testa', 'inclina_testa_viva', 'per_mano', 'si_gira', 'cammina', 'corsa', 'parte', 'seduto_dondola', 'manovella')
 OSSO = Vector((.003, .0, .868))        # la base della testa nel modello del cubo (mondo di Blender), si rilegge dal GLB
 
 

@@ -48,6 +48,7 @@ func prepara(interni: Node3D, ambienti: Node3D) -> void:
 		_getti.append(interni.get_node_or_null(NodePath("getto_doccia_%02d" % (k + 1))))
 	for t in ambienti.find_children("tenda_doccia_*", "Node3D", true, false):
 		_tende.append(t as Node3D)
+		(t as Node3D).position.y += 0.0017     # gli anelli poggiano sull'asta, non dentro (entravano di 1,2 mm)
 	_papera = ambienti.find_child("paperella_spogliatoi", true, false) as Node3D
 	if _papera:
 		_papera_p = interni.to_local(_papera.global_position)
@@ -81,6 +82,8 @@ func _prendi_papera() -> void:
 	a.name = "PrendiPaperella"
 	a.prompt = "Prendi la paperella"
 	a.one_shot = true
+	a.gesto = &"paperella"
+	a.mano_su = _papera
 	var cs := CollisionShape3D.new()
 	var b := BoxShape3D.new()
 	b.size = Vector3(0.26, 0.24, 0.26)
@@ -213,7 +216,9 @@ func _muovi_tende(delta: float) -> void:
 	_tende_ang = lerpf(_tende_ang, deg_to_rad(RollioInterni.angolo()) * 1.7, 1.0 - exp(-delta * 1.6))
 	var t := Time.get_ticks_msec() / 1000.0
 	for i in _tende.size():
-		_tende[i].rotation = Vector3(0.012 * sin(t * 0.7 + i * 1.3), 0.0, _tende_ang + 0.010 * sin(t * 0.9 + i * 0.8))
+		# si inclinano e basta: gli anelli restano infilati sull'asta (girando rigida, la tenda li alzava di 3 cm da un capo)
+		var x := tan(_tende_ang + 0.010 * sin(t * 0.9 + i * 0.8))
+		_tende[i].basis = Basis(Vector3.RIGHT, Vector3(-x, 1.0, 0.012 * sin(t * 0.7 + i * 1.3)), Vector3.BACK)
 
 
 func save_state() -> Dictionary:

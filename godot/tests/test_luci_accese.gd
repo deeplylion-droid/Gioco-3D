@@ -60,6 +60,9 @@ func _run() -> void:
 	cam.make_current()
 	cam.global_position = Vector3(0, 500, 0)
 	print("0. Il riscaldamento della schermata di caricamento")
+	# (tutto insieme non sta nei tempi della CI: vedi RiscaldamentoShader.senza_squadre)
+	RiscaldamentoShader.senza_squadre = true
+	RiscaldamentoShader.senza_lei = true
 	var r := RiscaldamentoShader.new()
 	add_child(r)
 	while not r.concluso:
