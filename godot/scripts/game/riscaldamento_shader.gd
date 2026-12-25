@@ -13,6 +13,10 @@ extends Node
 
 signal finito
 
+## Solo per test_effetti_primo_uso: il riscaldamento di base, senza i campioni delle squadre (su llvmpipe tutti insieme
+## non stanno nella memoria della CI). I campioni li compila test_campioni_squadre.
+static var senza_squadre := false
+
 ## Quanto lavoro per fotogramma (la schermata non deve mai fermarsi più di 100 ms).
 const MS_PER_FOTOGRAMMA := 30.0
 ## I campioni delle squadre: materiali (.tres) e scene piccole (.tscn), una cartella per squadra (LEGGIMI.md lì dentro).
@@ -72,6 +76,8 @@ static func _modo(m: Material) -> Shader.Mode:
 ## I file lasciati dalle squadre in [constant CAMPIONI] con l'estensione [param estensione], in ordine.
 static func campioni(estensione: String) -> PackedStringArray:
 	var out := PackedStringArray()
+	if senza_squadre:
+		return out
 	for squadra in ResourceLoader.list_directory(CAMPIONI):
 		if squadra.ends_with("/"):
 			for f in ResourceLoader.list_directory(CAMPIONI + squadra):

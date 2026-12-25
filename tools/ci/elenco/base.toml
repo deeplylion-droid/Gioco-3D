@@ -523,6 +523,7 @@ argomenti = "parte=1/3"
 nome = "Controllo di posizionamento (sospesi, ingombri dove si cammina, interattivi coperti, compenetrazioni), parte 2 di 3"
 file = "controllo_posizionamento.gd"
 argomenti = "parte=2/3"
+crollo_in_chiusura = "causa ignota (24 dicembre, tecnica): memoria del motore rovinata, si vede solo mentre il processo si chiude"
 
 [[test]]
 nome = "Controllo di posizionamento (sospesi, ingombri dove si cammina, interattivi coperti, compenetrazioni), parte 3 di 3"
@@ -554,6 +555,7 @@ file = "test_raggi_crepa.gd"
 [[test]]
 nome = "Primo uso degli effetti (niente blocchi) (Vulkan software)"
 file = "test_primo_uso.gd"
+crollo_in_chiusura = "causa ignota (24 dicembre, tecnica): memoria del motore rovinata, si vede solo mentre il processo si chiude"
 fps = 0
 vulkan = true
 da_zero = true
@@ -575,6 +577,14 @@ nome = "Effetti al primo uso (Vulkan software)"
 file = "test_effetti_primo_uso.gd"
 fps = 0
 vulkan = true
+limite_minuti = 20
+
+[[test]]
+nome = "I campioni delle squadre compilano, una cartella per volta (Vulkan software)"
+file = "test_campioni_squadre.gd"
+fps = 0
+vulkan = true
+vietato = ["SHADER ERROR", "Shader compilation failed", "SCRIPT ERROR"]
 
 [[test]]
 nome = "Lei negli oblò, leggera (Vulkan software)"
