@@ -48,6 +48,8 @@ uniform vec3 tinta_sotto : source_color = vec3(0.36, 0.31, 0.27);
 uniform int strato_ferro = 1;
 uniform vec3 tinta_ferro : source_color = vec3(0.30, 0.17, 0.10);
 uniform float forza_ferro = 1.0;
+/** ruggine a chiazze larghe anche dove la memoria non dice niente (lamiere e pavimenti delle macchine) */
+uniform float ferro_sparso : hint_range(0.0, 1.0) = 0.0;
 uniform float forza_acqua = 1.0;
 uniform float forza_mani = 1.0;
 uniform float forza_polvere = 1.0;
@@ -206,7 +208,7 @@ void sup_strato(inout Sup s, vec2 sposta) {
 	if (sup_qualita > 0 && vicino > 0.0) {
 		s.n += (textureGrad(bib_b, vec3(u * 4.7 + 0.31, st), dx * 4.7, dy * 4.7).rg * 2.0 - 1.0) * 0.55 * vicino * forza_rilievo;
 	}
-	s.rgh = clamp(b.b + lucido + (s.macro - 0.5) * 0.08, 0.05, 1.0);
+	s.rgh = clamp(b.b + lucido + (s.macro - 0.5) * 0.20 + (s.n1 - 0.5) * 0.14, 0.05, 1.0);
 	s.cav = b.a;
 	s.h = a.a;
 	s.met = metallo;
@@ -255,7 +257,7 @@ void sup_pannelli(inout Sup s, float passo, float giunto, float bombe) {
 
 // Il mazzo di mattonelle: ogni cella pesca una carta (per_lato x per_lato, piu' lo specchio), la sua inclinazione, le crepe,
 // quelle che mancano. L'acqua riempie prima le fughe, poi le basse, poi fa la pozza. origine in metri.
-void sup_mazzo(inout Sup s, float carte, vec3 seconda, vec3 fuga_col, float mezza, float pende, float crepate, float vuote, vec2 griglia) {
+void sup_mazzo(inout Sup s, float carte, vec3 seconda, vec3 fuga_col, float mezza, float pende, float crepate, float vuote, float rimesse, vec3 rimessa_col, vec2 griglia) {
 	float lato = metri / carte;                 // metri di una mattonella
 	vec2 q = vec2(s.uv.x, s.vert > 0.5 && proiezione == 0 ? -s.alt : s.uv.y) + griglia;
 	vec2 g = q / lato;
@@ -275,8 +277,13 @@ void sup_mazzo(inout Sup s, float carte, vec3 seconda, vec3 fuga_col, float mezz
 	float bordo = min(min(d.x, 1.0 - d.x), min(d.y, 1.0 - d.y));
 	float aa = max(s.px / lato, 0.002);
 	float fg = 1.0 - smoothstep(mezza - aa * 0.5, mezza + aa, bordo);
-	fg *= clamp(mezza * 2.0 / aa, 0.0, 1.0);
+	fg *= sqrt(clamp(mezza * 2.0 / aa, 0.0, 1.0));   // (la radice: da lontano la griglia si legge ancora)
 	vec3 smalto = mod(cella.x + cella.y, 2.0) < 0.5 ? tinta : seconda;
+	// annerite e rimesse negli anni: ognuna quanto vuole lei, a gruppi, mai due toni soli (se no e' un cruciverba)
+	float eta = sup_hash(cella * 1.3 + 151.0);
+	eta = clamp(eta * 0.75 + (s.n1 - 0.5) * 0.9 + (s.macro - 0.5) * 0.5, 0.0, 1.0);
+	smalto = mix(smalto, rimessa_col, smoothstep(1.0 - rimesse * 1.6, 1.15 - rimesse * 0.4, eta) * step(0.001, rimesse));
+	smalto *= 1.0 - rimesse * 1.3 * h4 * (1.0 - smoothstep(0.02, 0.34, bordo + (s.n2 - 0.5) * 0.16));     // lo sporco si ferma ai bordi
 	s.alb = mix(smalto * mix(0.985, 1.015, h2), fuga_col * 1.22, fg) * a.rgb * 4.673 * mix(0.93, 1.05, s.macro);
 	s.n = (b.rg * 2.0 - 1.0) * sp * forza_rilievo;
 	// ognuna risponde alla luce per conto suo
@@ -318,6 +325,18 @@ void sup_mare(inout Sup s) {
 	// (da lontano lo spigolo consumato sta sotto un pixel: si spegne invece di sfarfallare)
 	float w = usura * (1.5 * max(s.mem.b, s.mem.g) + 1.3 * smoothstep(0.48, 0.66, s.n1)) + 1e-5;
 	dove = max(dove, 0.95 * (1.0 - smoothstep(0.0, w, s.dv + (s.n2 - 0.5) * w * 1.3)) * (1.0 - smoothstep(w * 0.35, w * 1.2, s.px)));
+	if (ferro_sparso > 0.0) {
+		// sui muri la ruggine e' scesa con l'acqua: veli larghi e lunghi, senza bordo. Per terra la vernice l'hanno
+		// consumata i passi: isole grandi, col bordo, e sotto il ferro
+		float vela = texture(rumore, vec2(s.uv.x * 0.42 + 0.03 * s.n1, s.alt * 0.075 + 0.31)).r;
+		float fine_v = texture(rumore, vec2(s.uv.x * 1.9, s.alt * 0.16 + 0.7)).r;
+		float muro = smoothstep(0.32, 0.60, vela * 0.62 + fine_v * 0.20 + s.n1 * 0.18) * s.vert;
+		float isole = texture(rumore, s.uv * 0.27 + 0.61).r * 0.60 + s.n1 * 0.28 + s.n2 * 0.12;
+		float terra = smoothstep(0.38, 0.52, isole) * (1.0 - s.vert);
+		s.alb = mix(s.alb, s.alb * vec3(0.92, 0.58, 0.40), ferro_sparso * max(muro, terra * 0.7));
+		s.rgh = mix(s.rgh, 0.80, ferro_sparso * muro * 0.6);
+		dove = max(dove, ferro_sparso * max(muro * 0.42, terra * 1.25));
+	}
 	if (dove > 0.02) {
 		float q = s.n1 * 0.55 + s.n2 * 0.30 + s.h * 0.25;
 		float so = 1.0 - dove;
@@ -369,7 +388,7 @@ void sup_pozza(inout Sup s) {
 	float livello = s.mem.r * forza_acqua * 1.25 + (s.macro - 0.5) * 0.35 * smoothstep(0.02, 0.2, s.mem.r);
 	float acqua = smoothstep(s.h * 0.62, s.h * 0.62 + 0.06, livello) * su;
 	float umido = smoothstep(-0.08, 0.35, livello - s.h * 0.22) * smoothstep(0.01, 0.10, s.mem.r) * su;
-	s.bagnato = max(s.bagnato, max(umido * 0.5, acqua));
+	s.bagnato = max(s.bagnato, max(umido * 0.62, acqua));
 	s.cav = mix(s.cav, 1.0, acqua);
 }
 

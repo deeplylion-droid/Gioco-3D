@@ -113,5 +113,26 @@
     2.7
    ]
   ]
+ },
+ "maschera_pozze": {
+  "file": "godot/assets/ambienti_tecnici/texture/pozze_tecnici.png",
+  "rettangolo": [
+   -4.5,
+   0.86,
+   13,
+   47
+  ],
+  "alla_zona": [
+   [
+    0,
+    1,
+    -1.36
+   ],
+   [
+    -1,
+    0,
+    0
+   ]
+  ]
  }
 }

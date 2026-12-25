@@ -40,6 +40,18 @@ def campiona(T, passo):
     return p, n[i], i
 
 
+# pozze dipinte da una squadra: un'immagine vista dall'alto (chiaro = acqua), il suo rettangolo nel mondo e come si torna alla zona
+PM = np.zeros((0, 3))
+if 'maschera_pozze' in J:
+    mp = J['maschera_pozze']
+    im = np.asarray(Image.open(f"{RAD}/{mp['file']}").convert('L'), float) / 255
+    ri, co = np.nonzero(im > .5)
+    x, z, l, h = mp['rettangolo']
+    wx, wz = x + (co + .5) / im.shape[1] * l, z + (ri + .5) / im.shape[0] * h
+    (a0, a1, a2), (b0, b1, b2) = mp['alla_zona']
+    PM = np.c_[a0 * wx + a1 * wz + a2, np.full(len(wx), mp.get('quota', 0.0)), b0 * wx + b1 * wz + b2]
+    PESO_PM = (l / im.shape[1]) * (h / im.shape[0]) / .025 ** 2
+
 V = np.broadcast_to(np.array(J['passo'], float), 3).copy()      # un numero, o [x, y, z]
 pt, nm, _ = campiona(T, 0.03)
 MIN = np.floor((T.min((0, 1)) - 0.25) / V) * V
@@ -110,11 +122,20 @@ ferro = 1 - np.exp(-gaussian_filter(vol[..., 1], .55) * 1.35)
 
 # ---------------------------------------------------------------- le pozze disegnate dagli ambienti
 vol[..., 0] = 0
-if len(P):
-    pp, _, _ = campiona(P, .025)
-    versa(pp + [0, .03, 0], np.full(len(pp), .12), 0)
-    versa(pp + [0, -.04, 0], np.full(len(pp), .12), 0)
-    pozze = np.clip(gaussian_filter(vol[..., 0], .5) * 1.1, 0, 1)
+if len(P) or len(PM):
+    pp = campiona(P, .025)[0] if len(P) else np.zeros((0, 3))
+    if len(PM):
+        n = max(1, int(np.ceil(PESO_PM)))
+        jit = R.uniform(-.5, .5, (len(PM) * n, 3)) * [.03 * n ** .5, 0, .03 * n ** .5]
+        pp = np.r_[pp, np.repeat(PM, n, 0) + jit]
+        dentro = ((pp > MIN - .1) & (pp < MIN + DIM * V + .1)).all(1)
+        pp = pp[dentro]
+    versa(pp + [0, .03, 0], np.full(len(pp), .12 * .01 / (V[0] * V[2])), 0)
+    versa(pp + [0, -.04, 0], np.full(len(pp), .12 * .01 / (V[0] * V[2])), 0)
+    # l'acqua piena, e un orlo umido largo un palmo che sfuma
+    piena = np.clip(gaussian_filter(vol[..., 0], .5) * 1.1, 0, 1)
+    orlo = np.clip(gaussian_filter(np.minimum(vol[..., 0], 1), [.22 / V[0], .5, .22 / V[2]]) * 1.5, 0, 1)
+    pozze = np.maximum(piena, .30 * orlo)
     acqua = np.maximum(acqua, pozze)
     # il muro accanto a una pozza beve: l'umido risale un palmo
     Kp = cKDTree(pp)
