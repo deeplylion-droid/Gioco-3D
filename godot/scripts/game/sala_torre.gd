@@ -204,6 +204,8 @@ static func risorse() -> Array:
 	out.append_array([MedusaAffacciata.ANIMAZIONI_INSEGUIMENTO, MedusaAffacciata.GESTI])
 	for f in ["Color", "NormalGL", "Metalness-MetalPlates013_Roughness"]:
 		out.append("res://assets/ambienti_tecnici/texture/MetalPlates013_%s.jpg" % f)
+	# (l'acqua nei tubi del Serpentone: 9 ms di disco nel suo passo)
+	out.append("res://addons/acqua/materials/acqua_bassa_veloce.tres")
 	out.append_array(Innesti.risorse(&"torre"))
 	return out
 
