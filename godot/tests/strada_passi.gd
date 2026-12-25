@@ -186,26 +186,26 @@ func deposito(sala: Node) -> void:
 	await passi(200)
 	var conta := (d.stanza.get_node(^"ContaDeposito") as ContaDeposito).conta
 	await finche(func() -> bool: return conta.fase == ContaLei.Fase.CONTA, 30.0)
-	# (l'argano gira con un E finché gli si resta accanto, undici secondi in tutto: mentre lei conta si tira, quando smette ci si
-	# nasconde dietro il riparo, e la cabina aspetta dov'è)
-	var su := d.montacarichi
 	await vai("mentre lei conta, fino all'argano", [Vector3(-38.4, 0, 21.5), Vector3(-34.6, 0, 21.3), Vector3(-33.35, 0, 21.3)])
-	for volta in 6:
-		await usa(d.argano, func() -> bool: return d.argano.gira)
+	# (si tiene premuto finché conta; quando tace, dietro il riparo; poi si torna a girare)
+	for giro in 6:
+		guarda(d.argano.centro())
 		await passi(4)
-		if volta == 0:
-			check.call(su.stato == Montacarichi.Stato.SCENDE, "l'argano fa scendere il montacarichi")
-		await finche(func() -> bool: return su.stato != Montacarichi.Stato.SCENDE or conta.fase != ContaLei.Fase.CONTA, 30.0)
-		if su.stato != Montacarichi.Stato.SCENDE or p == null:
+		Input.action_press(&"interact")
+		check.call(await finche(func() -> bool: return d.argano.gira(), 2.0), "col tasto giù le mani prendono la ruota")
+		await finche(func() -> bool: return conta.fase != ContaLei.Fase.CONTA or d.montacarichi.stato != Montacarichi.Stato.SCENDE, 12.0)
+		Input.action_release(&"interact")
+		if giro == 0:
+			check.call(d.montacarichi.manca() < 0.9, "l'argano fa scendere il montacarichi (manca %.2f)" % d.montacarichi.manca())
+		if d.montacarichi.stato == Montacarichi.Stato.FERMO_GIU:
 			break
-		await cammina(Vector3(-32.0, 0, 21.55))
+		await vai("dietro il riparo", [Vector3(-32.0, 0, 21.55)])
 		Input.action_press(&"crouch")
-		await finche(func() -> bool: return conta.fase == ContaLei.Fase.CERCA, 30.0)
-		await finche(func() -> bool: return conta.fase == ContaLei.Fase.CONTA, 60.0)
+		await finche(func() -> bool: return conta.fase == ContaLei.Fase.CONTA, 30.0)
 		Input.action_release(&"crouch")
-		await cammina(Vector3(-33.35, 0, 21.3))
-	check.call(su.stato == Montacarichi.Stato.FERMO_GIU and not GameState.is_dying, "il montacarichi è giù e dietro il riparo lei non ti trova")
-	await finche(func() -> bool: return conta.fase == ContaLei.Fase.CONTA, 60.0)
+		await vai("di nuovo all'argano", [Vector3(-33.35, 0, 21.3)])
+	check.call(d.montacarichi.stato == Montacarichi.Stato.FERMO_GIU and not GameState.is_dying, "il montacarichi è giù e dietro il riparo lei non ti trova")
+	await finche(func() -> bool: return conta.fase == ContaLei.Fase.CONTA, 30.0)
 	await vai("fino al montacarichi", [Vector3(-29.0, 0, 21.5), Vector3(-27.7, 0, 22.0), Vector3(-27.6, 0, 23.2), Vector3(-23.0, 0, 23.2),
 		Vector3(-21.4, 0, 21.5), Vector3(-19.45, 0, 21.5)])
 	await finche(func() -> bool: return d.montacarichi.stato == Montacarichi.Stato.FERMO_SU, 25.0)
@@ -265,10 +265,10 @@ func strada(meta: Vector3, quanti := 14000, vicino := 0.5, LATO := 0.35, largo :
 				if costo.has(v) and costo[v] <= c + 0.001:
 					continue
 				var b := Vector3(zero.x + v.x * LATO, a.y, zero.z + v.y * LATO)
-				var g := spazio.intersect_ray(PhysicsRayQueryParameters3D.create(b + Vector3.UP * 0.5, b + Vector3.DOWN * 0.5, p.collision_mask, [p.get_rid()]))
+				var g := _suolo(spazio, b, 0.5)
 				if g.is_empty() or g.normal.y < 0.7:
 					continue
-				b = g.position
+				b.y = g.position.y
 				if not _libero(spazio, q, b) or not _libero(spazio, q, (a + b) * 0.5):
 					continue
 				qui[v] = b
@@ -300,8 +300,8 @@ func _passa(a: Vector3, b: Vector3, spazio: PhysicsDirectSpaceState3D, q: Physic
 	var n := int(a.distance_to(b) / 0.2) + 1
 	for i in range(1, n):
 		var c := a.lerp(b, float(i) / n)
-		var g := spazio.intersect_ray(PhysicsRayQueryParameters3D.create(c + Vector3.UP * 0.5, c + Vector3.DOWN * 0.4, p.collision_mask, [p.get_rid()]))
-		if g.is_empty() or absf(g.position.y - c.y) > 0.25 or not _libero(spazio, q, g.position):
+		var g := _suolo(spazio, c, 0.4)
+		if g.is_empty() or absf(g.position.y - c.y) > 0.25 or not _libero(spazio, q, Vector3(c.x, g.position.y, c.z)):
 			return false
 	return true
 
@@ -400,3 +400,12 @@ func salta(nome: String, casa: Node3D, punti: Array, secondi := 9.0) -> bool:
 func molla() -> void:
 	for a in [&"move_forward", &"sprint", &"jump", &"spray", &"suck", &"crouch"]:
 		Input.action_release(a)
+
+
+## Il pavimento sotto [param b], anche se lì c'è una fessura (fra due pianerottoli, fra le barre di una grata).
+func _suolo(spazio: PhysicsDirectSpaceState3D, b: Vector3, giu: float) -> Dictionary:
+	for o: Vector3 in [Vector3.ZERO, Vector3(0, 0, 0.16), Vector3(0, 0, -0.16), Vector3(0.16, 0, 0), Vector3(-0.16, 0, 0)]:
+		var g := spazio.intersect_ray(PhysicsRayQueryParameters3D.create(b + o + Vector3.UP * 0.5, b + o + Vector3.DOWN * giu, p.collision_mask, [p.get_rid()]))
+		if not g.is_empty():
+			return g
+	return {}

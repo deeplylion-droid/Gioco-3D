@@ -49,14 +49,22 @@ static var _shader := {}
 func _ready() -> void:
 	if not attive:
 		return
-	get_tree().create_timer(attesa).timeout.connect(_prepara)
+	# (dalla schermata di caricamento: a schermo nero, un pezzo per volta; se no fra un po', tutto insieme)
+	if CodaSala.attiva:
+		CodaSala.dopo(self, _prepara)
+	else:
+		get_tree().create_timer(attesa).timeout.connect(_prepara)
 
 
 func _prepara() -> void:
 	var sala := owner if owner else get_parent()
 	if sala == null or not is_inside_tree():
 		return
-	ferma(sala)
+	for pezzo: Callable in [ferma.bind(sala), _guarda_i_vivi.bind(sala), _luna.bind(sala), _lampade.bind(sala)]:
+		CodaSala.fai(self, pezzo)
+
+
+func _guarda_i_vivi(sala: Node) -> void:
 	for via: NodePath in VIVI:
 		var testo := String(via)
 		var n := sala.get_node_or_null(NodePath(testo.get_slice(":", 0)))
@@ -68,7 +76,9 @@ func _prepara() -> void:
 		else:
 			var mm := n.find_children("*", "GeometryInstance3D", true, false).filter(func(x): return x.cast_shadow == SHADOW_ON)
 			_vivi.append([n, VIVI[via], mm, true])
-	_luna(sala)
+
+
+func _lampade(sala: Node) -> void:
 	# le lampade importate senza raggio arrivano a 4 chilometri: in vista sempre, e accoppiate con tutto il gioco
 	for x in sala.find_children("*", "Light3D", true, false):
 		var l := x as Light3D
@@ -116,7 +126,7 @@ static func ferma(radice: Node) -> int:
 			g.cast_shadow = SHADOW_OFF
 			n += 1
 		elif g is MeshInstance3D and (g as MeshInstance3D).mesh and (g as MeshInstance3D).skin == null and _si_anima(g as MeshInstance3D):
-			_copia_ferma(g as MeshInstance3D)
+			CodaSala.fai(g, _copia_ferma.bind(g as MeshInstance3D))
 			n += 1
 	return n
 
@@ -124,7 +134,7 @@ static func ferma(radice: Node) -> int:
 static func _copia_ferma(m: MeshInstance3D) -> void:
 	var c := MeshInstance3D.new()
 	c.name = "OmbraFerma"
-	c.mesh = m.mesh
+	c.mesh = _unita(m.mesh)
 	c.layers = m.layers   # strati: fuori scena
 	c.lod_bias = m.lod_bias
 	c.gi_mode = GeometryInstance3D.GI_MODE_DISABLED
@@ -132,11 +142,35 @@ static func _copia_ferma(m: MeshInstance3D) -> void:
 	var piatto := StandardMaterial3D.new()
 	piatto.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 	piatto.cull_mode = BaseMaterial3D.CULL_DISABLED
-	for i in m.mesh.get_surface_count():
-		var suo := m.get_active_material(i)
-		c.set_surface_override_material(i, suo if suo is BaseMaterial3D else piatto)
+	c.material_override = piatto
 	m.cast_shadow = SHADOW_OFF
 	m.add_child(c)
+
+
+## Tutte le superfici in una, solo coi punti: un disegno invece di sei o nove.
+static func _unita(m: Mesh) -> Mesh:
+	var punti := PackedVector3Array()
+	var indici := PackedInt32Array()
+	for s in m.get_surface_count():
+		var a := m.surface_get_arrays(s)
+		var v: PackedVector3Array = a[Mesh.ARRAY_VERTEX]
+		var ii: PackedInt32Array = a[Mesh.ARRAY_INDEX] if a[Mesh.ARRAY_INDEX] != null else PackedInt32Array(range(v.size()))
+		var base := punti.size()
+		punti.append_array(v)
+		if base == 0:
+			indici.append_array(ii)
+			continue
+		var da := indici.size()
+		indici.resize(da + ii.size())
+		for k in ii.size():
+			indici[da + k] = base + ii[k]
+	var arr := []
+	arr.resize(Mesh.ARRAY_MAX)
+	arr[Mesh.ARRAY_VERTEX] = punti
+	arr[Mesh.ARRAY_INDEX] = indici
+	var u := ArrayMesh.new()
+	u.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arr)
+	return u
 
 
 static func _si_anima(m: MeshInstance3D) -> bool:

@@ -88,6 +88,45 @@ func _run() -> void:
 	c._nel_boccaporto(c.ripari[-1])
 	await _fisica(100)
 	check(c.ripari.size() == DepositoPremi.RIPARI.size() - 1 and not await _coperto(c, Vector3(-32.0, F + 0.05, 21.67)), "il riparo portato via non copre più")
+	print("L'argano")
+	var m := Montacarichi.new()
+	r.add_child(m)
+	var g := ArganoMontacarichi.new()
+	g.montacarichi = m
+	r.add_child(g)
+	g.position = Vector3(-33.35, F + 1.15, DepositoPremi.Z0)
+	c.argano = g
+	_p.teleport(Vector3(-33.35, F + 0.05, 21.4))
+	for i in 60 * 40:
+		await get_tree().physics_frame
+		if c.conta.fase == ContaLei.Fase.CONTA and c.conta._t < 0.1:
+			break
+	c.conta.volte = 0
+	# (coi tasti e con le mani vere: si guarda la ruota e si tiene giù E)
+	_p.look_at_point(g.centro())
+	await _fisica(4)
+	Input.action_press(&"interact")
+	for i in 90:
+		await get_tree().physics_frame
+		if g.gira():
+			break
+	check(g.gira(), "guardi la ruota e tieni il tasto: le mani la prendono")
+	await _fisica(60 * 2)
+	check(absf(m.manca() - 9.0 / 11.0) < 0.03, "due secondi di manovella: la cabina scende di due undicesimi (%.2f)" % m.manca())
+	for i in 60 * 12:
+		await get_tree().physics_frame
+		if c.conta.fase == ContaLei.Fase.ASCOLTA:
+			break
+	var qui := m.manca()
+	await _fisica(20)
+	check(g.bloccato and is_equal_approx(m.manca(), qui) and c.conta.volte == 0, "smette di contare: la catena la tiene lei, e un attimo per mollare c'è")
+	await _fisica(40)
+	check(c.conta.volte == 1, "chi continua a tirare non fa più ridere")
+	Input.action_release(&"interact")
+	await _fisica(3)
+	check(not g.gira(), "molli: le mani lasciano")
+	m.load_state(m.save_state())
+	check(is_equal_approx(m.manca(), qui) and m.chiamabile(), "salvata e ricaricata, la cabina è dov'era")
 	_p.teleport(Vector3(-29.0, F + 0.05, 21.6))
 	await _fisica(5)
 	check(c.conta.fase == ContaLei.Fase.FINITA, "nel canyon nord smette")

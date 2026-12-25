@@ -57,6 +57,7 @@ func _run() -> void:
 	var palma := cielo.palma_caduta.global_transform
 	check(palma.basis.y.normalized().dot(Vector3.UP) < 0.3, "una palma è caduta")
 
+	o.piena = true      # (spenta nel gioco: l'acqua che torna è quella vera di RicordoSala; il piano resta provato qui)
 	GameState.imposta_luci(GameState.Luci.BLACKOUT)
 	await _fisica(10)
 	check(o.fatto and cartacce.all(func(g: Node3D) -> bool: return not g.visible), "dopo: per terra nemmeno un foglio")

@@ -66,24 +66,34 @@ const SENZA_COLLISIONE := ["QUADRO_elettrico", "QUADRO_strumenti", "SALA_arredo"
 func _ready() -> void:
 	# le cose delle altre squadre, a zona pronta (innesti/LEGGIMI.md)
 	Innesti.monta_dopo(self, &"tecnici")
+	# (un pezzo per fotogramma quando si entra dalla schermata di caricamento, se no tutti adesso: CodaSala)
+	for pezzo: Callable in [_soffitto_e_materiali, _cuore, _passi, _collisioni_mancanti, _chiudi_fessura_onde, _fogli, _prepara_acqua, _prepara_luci.bind(ambienti),
+			_decal, _forme, _raccordo_a_richiesta]:
+		CodaSala.fai(self, pezzo)
+
+
+func _soffitto_e_materiali() -> void:
 	if cuore_della_nave:
 		CuorePompe.buca_soffitto(ambienti.get_node(^"SalaPompe") as Node3D)
 	_applica_materiali(ambienti)
+
+
+func _cuore() -> void:
 	if cuore_della_nave:
 		cuore = CuorePompe.new()
 		cuore.name = "CuorePompe"
 		add_child(cuore)
 		cuore.costruisci(ambienti.get_node(^"SalaPompe") as Node3D)
+
+
+func _passi() -> void:
+	if cuore_della_nave:
 		passi = PassiSullaGriglia.new()
 		passi.name = "PassiSullaGriglia"
 		add_child(passi)
-	_collisioni_mancanti()
-	_chiudi_fessura_onde()
-	_fogli()
-	_prepara_acqua()
-	_prepara_luci(ambienti)
-	_decal()
-	_forme()
+
+
+func _raccordo_a_richiesta() -> void:
 	raccordo_richiesta = RaccordoARichiesta.new()
 	raccordo_richiesta.name = "RaccordoARichiesta"
 	raccordo_richiesta.a_richiesta = raccordo_a_richiesta and not giocatore_proprio
@@ -99,7 +109,13 @@ func _collisioni_mancanti() -> void:
 		if mi == null or mi.mesh == null:
 			push_warning("Tecnici: %s non c'è, niente collisione da aggiungere" % nome)
 			continue
-		mi.create_trimesh_collision()   # un StaticBody3D figlio, sullo strato 1 (Layers.WORLD)
+		# un StaticBody3D figlio, sullo strato 1 (Layers.WORLD); la forma la prepara AnticipoSala durante la schermata
+		var corpo := StaticBody3D.new()
+		corpo.name = nome + "_col"
+		var forma := CollisionShape3D.new()
+		forma.shape = FormeTenute.leggera(nome, mi.mesh)
+		corpo.add_child(forma)
+		mi.add_child(corpo)
 
 
 ## La giunzione fra la camera delle onde e la sala pompe: i due modelli lasciavano nel pavimento una fessura di 31 cm

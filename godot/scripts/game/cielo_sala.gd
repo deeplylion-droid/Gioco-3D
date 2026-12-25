@@ -21,7 +21,7 @@ const TURCHESE: PackedVector3Array = [Vector3(-20.05, 8.92, 10.8), Vector3(-18.2
 const R_ROSSO := 0.86
 const R_TURCHESE := 0.62
 ## x, z, giro (gradi). Fuori dalla strada della spiaggia (z -12,75) e da quella del portone.
-const PALME := [[-8.0, -17.2, 20.0], [9.8, -16.6, 140.0], [13.6, 10.0, 250.0], [-7.5, 16.5, 75.0]]
+const PALME := [[-7.0, -17.2, 20.0], [9.8, -16.6, 140.0], [13.6, 10.0, 250.0], [-7.3, 16.85, 75.0]]
 const PALMA_SCALA := 1.2
 ## La quinta, caduta: dal bordo est, con la chioma dentro la piscina.
 const CADUTA := Vector3(10.35, 0.42, -10.6)

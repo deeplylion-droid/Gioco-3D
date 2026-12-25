@@ -82,7 +82,13 @@ func costruisci(sala: Node3D) -> void:
 		if String(mi.name) in ["CAVEDIO_faro", "CAVEDIO_ferri"]:
 			mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		if String(mi.name).begins_with("INSEGNA"):
-			mi.create_trimesh_collision()
+			# (la forma pronta da AnticipoSala)
+			var corpo := StaticBody3D.new()
+			corpo.name = String(mi.name) + "_col"
+			var forma := CollisionShape3D.new()
+			forma.shape = FormeTenute.trimesh(mi.mesh)
+			corpo.add_child(forma)
+			mi.add_child(corpo)
 	g.free()
 	for nome in NOMI:
 		_lampadine(nome, bulbo, posti[nome])

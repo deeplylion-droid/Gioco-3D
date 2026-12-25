@@ -1,7 +1,7 @@
 extends Node
 ## I quattro passaggi della sala (RitorniSala): niente cambia nel quadro o a meno di 60° dallo sguardo; dopo la prima acqua
 ## versata le due paperelle giganti guardano chi gioca e c'è una barchetta dove era fermo; a miscuglio riuscito la paperella
-## dei fogli è sulla soglia del portone. Le paperelle giganti galleggiano, e tornando a prima del blackout tutto torna com'era.
+## dei fogli è sulla soglia del portone. Le paperelle grandi stanno in piedi sulla spiaggia, e tornando a prima del blackout tutto torna com'era.
 ## Uso: godot --headless --path godot --fixed-fps 60 --script res://tests/run.gd -- res://tests/squadre/sala/test_ritorni.gd
 
 const LEVEL := "res://scenes/sala_principale.tscn"
@@ -67,8 +67,13 @@ func _run() -> void:
 	await _fisica(10)
 	check(o.papere.size() == 2 and o.fermacarte != null, "due paperelle giganti e una sui fogli")
 	for x in o.papere:
-		var b := x.global_transform * (x as MeshInstance3D).get_aabb()
-		check(b.position.y < OrdineSala.PELO and b.end.y > OrdineSala.PELO + 0.15 and _muso(x).y < 0.01, "%s galleggia dritta (%.2f..%.2f)" % [x.name, b.position.y, b.end.y])
+		var suoi: Array[RID] = []
+		for c: CollisionObject3D in x.find_children("*", "CollisionObject3D", true, false):
+			suoi.append(c.get_rid())
+		var giu := p.get_world_3d().direct_space_state.intersect_ray(PhysicsRayQueryParameters3D.create(x.global_position + Vector3.UP, x.global_position + Vector3.DOWN, Layers.WORLD, suoi))
+		var punto: Vector3 = x.global_transform * Vector3(0.0, (x as MeshInstance3D).get_aabb().position.y, 0.0)
+		check(not giu.is_empty() and punto.distance_to(giu["position"]) < 0.01 and x.global_basis.y.normalized().dot(giu["normal"]) > 0.99,
+				"%s sta in piedi sullo scivolo della spiaggia (%s, %s)" % [x.name, punto, giu])
 	await _fisica(30)
 	check(not r.papere_girate and r.barchetta == null and not r.fermacarte_via, "senza acqua versata non cambia niente")
 

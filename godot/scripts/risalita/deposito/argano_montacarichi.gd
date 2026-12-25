@@ -1,15 +1,28 @@
 class_name ArganoMontacarichi
 extends Interactable
-## L'argano sul muro della passerella nord: fa scendere il montacarichi, con le sue lampadine da festa. Un colpo di E e gira
-## finché gli resti accanto (come quello dello show); se vai a nasconderti la cabina si ferma dov'è, e quando torni riprende da
-## lì. Ci vogliono undici secondi di giri: più di quanto lei lasci con una conta sola. Fa rumore, e lei lo sente (SensoDiLei).
+## L'argano sul muro della passerella nord: fa scendere il montacarichi. Si gira tenendo il tasto: undici manovelle, un secondo
+## l'una (Montacarichi.CHIAMATA). La cabina scende solo mentre giri; se molli resta dov'è. Fa rumore finché gira, e lei lo sente
+## (SensoDiLei): quando smette di contare guarda per prima lì.
+
+## Più in là di così le mani mollano (m, in pianta dai piedi).
+const LONTANO := 1.5
+const RUMORE := 0.9
 
 var montacarichi: Montacarichi
 var _ruota: Node3D
-## Più lontano di così smette di girare (m): dietro i ripari si è già fuori.
-const VICINO := 1.35
-var gira := false
-var _rumore := 0.0
+## Lei ha smesso di contare e tiene la catena (ContaDeposito): la ruota non gira finché non ricomincia.
+var bloccato := false:
+	set(v):
+		if v and not bloccato and _ruota:
+			_ferma_a = _ruota.rotation.z
+			if _tiene:
+				Audio.suona(&"cancello_fine", global_position, -4.0, 1.4)
+		bloccato = v
+var _ferma_a := 0.0
+var _trema := 0.0
+var _tiene := false
+var _chi: Player
+var _manovelle := 0.0
 
 
 func _init() -> void:
@@ -62,31 +75,43 @@ func _ready() -> void:
 
 
 func can_interact(by: Node) -> bool:
-	return enabled and by is Player and montacarichi != null and not gira and montacarichi.chiamabile()
+	return enabled and by is Player and montacarichi != null and montacarichi.chiamabile()
 
 
 func get_prompt(by: Node) -> String:
-	return prompt if can_interact(by) else ""
+	return prompt if can_interact(by) and not _tiene else ""
 
 
-func _on_interact(_by: Node) -> void:
-	gira = true
-	_rumore = 0.0
+func _on_interact(by: Node) -> void:
+	_chi = by as Player
+	_tiene = true
+
+
+## Da quando le mani sono sulla ruota finché il tasto resta giù.
+func gira() -> bool:
+	return _tiene
 
 
 func _physics_process(delta: float) -> void:
-	if not gira:
+	if not _tiene:
 		return
-	var p := GameState.player
-	var qui := p != null and is_instance_valid(p) and not GameState.is_dying \
-			and Vector2(p.global_position.x - global_position.x, p.global_position.z - global_position.z).length() < VICINO
-	if not qui or not montacarichi.tira(delta):
-		gira = false
-		Audio.suona(&"disco_lamiera_colpo", global_position, -8.0, 0.8)
+	var tasto := Input.is_action_pressed(&"interact")
+	if not tasto or not is_instance_valid(_chi) or not _chi.input_enabled or GameState.is_dying or not montacarichi.chiamabile() \
+			or _chi.global_position.distance_to(global_position + Vector3.DOWN * 1.15) > LONTANO:
+		_tiene = false
+		montacarichi.molla()
 		return
-	_ruota.rotation.z -= delta * 2.6
-	_rumore -= delta
-	if _rumore <= 0.0:
-		_rumore = 0.5
-		Audio.suona(&"disco_lamiera_colpo", global_position, -9.0, 1.6)
-		SensoDiLei.rumore(global_position, 0.9, &"leva", 20.0)
+	SensoDiLei.tieni(&"leva", global_position, RUMORE)
+	if bloccato:
+		# (lei tiene la catena dall'altra parte: la ruota trema sotto le mani, la cabina non si muove)
+		_trema += delta
+		_ruota.rotation.z = _ferma_a + 0.035 * sin(_trema * 41.0)
+		return
+	# a scatti: ogni manovella parte dura, prende, e rallenta (mai ferma del tutto: le mani mollerebbero)
+	var prima := _manovelle
+	_manovelle += delta
+	var spinta := 1.0 - 0.75 * cos(TAU * _manovelle)
+	montacarichi.cala(delta * spinta)
+	_ruota.rotation.z -= delta * spinta * TAU * 0.55
+	if int(prima) != int(_manovelle) or prima == 0.0:
+		Audio.suona(&"catena_tirata", global_position, -2.0, randf_range(0.68, 0.76))

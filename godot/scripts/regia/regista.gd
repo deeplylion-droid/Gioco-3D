@@ -547,10 +547,11 @@ func _nave() -> void:
 func _su_nodo(n: Node) -> void:
 	if n.scene_file_path in REGIE and n.get_parent() == get_tree().root:
 		# (pronta prima che GameState renda lo stato agli oggetti: anche le pose alternative lo riprendono)
-		n.ready.connect(func():
+		# (dalla schermata di caricamento la sala entra un ramo per volta: la regia cerca gli oggetti, e viene dopo tutti, CodaSala)
+		n.ready.connect(func(): CodaSala.fai(n, func():
 			var regia := (load(REGIE[n.scene_file_path]) as GDScript).new() as Node
 			regia.name = "Regia"
-			n.add_child(regia), CONNECT_ONE_SHOT)
+			n.add_child(regia)), CONNECT_ONE_SHOT)
 	if n.scene_file_path in ZONE:
 		n.ready.connect(func():
 			var z := RegiaZone.new()
