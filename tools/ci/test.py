@@ -139,9 +139,13 @@ def prepara_vulkan():
 
 # Il renderer software compila le pipeline nella RAM: vicino al limite della macchina il runner non risponde più a GitHub («lost
 # communication», senza registro: tre lavori il 25 dicembre). Come nella prova su Vulkan (prova_vulkan.yml): i test col renderer vero girano
-# in un recinto di memoria e a priorità bassa: oltre 14,5 GB vanno nello swap (32 GB, build.yml), e al runner ne resta per rispondere.
+# in un recinto di memoria e a priorità bassa: oltre 13,5 GB vanno nello swap (32 GB, build.yml), e al runner ne resta per rispondere.
 # («Pipeline del riscaldamento» ne prende più di 30 in tutto: con 16 di swap era un rosso o un runner perso)
-RECINTO = ["-p", "MemoryMax=14500M", "-p", "MemorySwapMax=40960M"]
+# (con 14,5 GB un runner è caduto lo stesso, con 13,5 hanno sempre retto)
+RECINTO = ["-p", "MemoryMax=13500M", "-p", "MemorySwapMax=40960M"]
+# Un solo magazzino di malloc per tutti i thread che compilano: a parità di lavoro la prova delle pipeline sta in un 30% di memoria in meno
+# (misurato il 25 dicembre: 7,9 GB contro 11,3 allo stesso punto; con jemalloc andava peggio)
+LEGGERO = {"MALLOC_ARENA_MAX": "1"}
 # (sudo butta via l'ambiente, e il suo -E sulle macchine di GitHub non c'è più: quello che serve si ripassa a mano)
 AMBIENTE_RECINTO = ["HOME", "USER", "LOGNAME", "PATH", "LANG", "LC_ALL", "SHELL", "TERM", "CI", "GITHUB_ACTIONS", "GODOT_VERSION", "GODOT_BIN_DIR"]
 
@@ -203,11 +207,12 @@ def esegui_uno(t):
         with open(pool, "w") as f:
             f.write(f"[threading]\n\nworker_pool/max_threads={t['thread']}\n")
     limite = int(t["limite_minuti"] * 60 if "limite_minuti" in t else max(LIMITE_MINUTI * 60, t["secondi"] * 4))
-    ambiente = {**os.environ, **{k: str(v) for k, v in t.get("ambiente", {}).items()}}
+    suo = {**(LEGGERO if usa_vulkan(t) else {}), **{k: str(v) for k, v in t.get("ambiente", {}).items()}}
+    ambiente = {**os.environ, **suo}
     inizio = time.monotonic()
     scaduto = False
     unita = "prova-" + re.sub(r"[^a-zA-Z0-9]+", "-", t["id"]).strip("-")[:80]
-    davanti = recinto(unita, {k: str(v) for k, v in t.get("ambiente", {}).items()}) if CI and usa_vulkan(t) else []
+    davanti = recinto(unita, suo) if CI and usa_vulkan(t) else []
     unita = unita if davanti else ""
     fine, picchi = threading.Event(), {"libera": 1 << 30, "swap": 0}
     if davanti:
