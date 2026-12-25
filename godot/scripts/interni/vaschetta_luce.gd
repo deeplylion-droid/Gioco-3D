@@ -123,7 +123,11 @@ func _accendi_medusina() -> void:
 	_rete.spot_angle = 58.0
 	_rete.spot_attenuation = 0.6
 	_rete.light_projector = _caustiche()
-	_rete.shadow_enabled = false
+	# (chi sta davanti la ferma: senza ombra gli passava attraverso e finiva sul soffitto dietro di lui. L'ombra la tiene a tutti i
+	# preset, come la lanterna: è l'unica luce della stanza, e senza ombra al basso perdeva anche il disegno)
+	_rete.shadow_enabled = true
+	_rete.shadow_bias = 0.03
+	_rete.set_meta(&"grafica_priorita_ombra", 0)
 	add_child(_rete)
 	_rete.rotation = Vector3(PI / 2.0, 0, 0)
 
@@ -164,6 +168,7 @@ func _nuota(delta: float, q: Vector3) -> void:
 		var resp := 0.88 + 0.12 * sin(_t * 2.4)
 		_luce.light_energy = lerpf(_luce.light_energy, FORZA * forza * resp, minf(1.0, delta * 5.0))
 		_rete.light_energy = lerpf(_rete.light_energy, RETE * forza * resp * Grafica.forza_senza_sagoma(_rete, 0.2), minf(1.0, delta * 5.0))
+		_rete.visible = _rete.light_energy > 0.01     # (aspirata: niente ombra da ridisegnare)
 	# chi non capisce non resta al buio: dopo 40 s fra la vaschetta e il tornello la lampada torna, al 30%
 	if q.x > 8.5 and q.x < 10.9 and q.z < -11.3 and q.z > -16.6:
 		_al_buio += delta
