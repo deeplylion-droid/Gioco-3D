@@ -26,6 +26,9 @@ class RaccoltaErrori extends Logger:
 			_editor_notify: bool, error_type: int, _script_backtraces: Array[ScriptBacktrace]) -> void:
 		if error_type == Logger.ERROR_TYPE_WARNING:
 			return
+		# (il renderer finto di --headless si lamenta dei materiali con parametri per istanza; quello vero no)
+		if function == "material_get_instance_shader_parameters":
+			return
 		_mutex.lock()
 		errori.append("%s: %s" % [function, rationale])
 		_mutex.unlock()

@@ -1,0 +1,28 @@
+[remap]
+
+importer="cubemap_texture"
+type="CompressedCubemap"
+uid="uid://dn346gt1vrj4r"
+path.bptc="res://.godot/imported/ricordo_piscina.png-f0c1188fc9cd2d915cedecfb42c70a2e.bptc.ccube"
+metadata={
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
+}
+
+[deps]
+
+source_file="res://addons/acqua/textures/ricordo_piscina.png"
+dest_files=["res://.godot/imported/ricordo_piscina.png-f0c1188fc9cd2d915cedecfb42c70a2e.bptc.ccube"]
+
+[params]
+
+compress/mode=2
+compress/high_quality=true
+compress/lossy_quality=0.9
+compress/uastc_level=0
+compress/rdo_quality_loss=0.0
+compress/hdr_compression=1
+compress/channel_pack=0
+mipmaps/generate=true
+mipmaps/limit=-1
+slices/arrangement=3

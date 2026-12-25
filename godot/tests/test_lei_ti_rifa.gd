@@ -72,14 +72,44 @@ func _run() -> void:
 	check(s.fase == LeiTiRifa.Fase.RIFA, "la guardi: comincia")
 	var peggio := -1.0
 	var t := 0
-	while s.fase != LeiTiRifa.Fase.AL_VETRO and t < 900:
+	while s.fase == LeiTiRifa.Fase.RIFA and t < 900:
 		await get_tree().process_frame
 		t += 1
 		if s._im.peso > 0.02:
 			peggio = maxf(peggio, verso_te.call())
-	check(s.fase == LeiTiRifa.Fase.AL_VETRO and t < 720, "finisce, si gira e viene al vetro (%.1f s)" % (t / 60.0))
-	check(peggio < -0.5, "finché il braccio è teso resta di spalle: si volta solo con la mano sul petto (%.2f)" % peggio)
-	check(verso_te.call() > 0.99 and o.lei.lei.transform.is_equal_approx(Transform3D.IDENTITY), "poi ti guarda")
+	check(peggio < -0.5, "finché rifà i tuoi secondi resta di spalle (%.2f)" % peggio)
+	while s.fase != LeiTiRifa.Fase.COPIA and t < 1200:
+		await get_tree().process_frame
+		t += 1
+	check(s.fase == LeiTiRifa.Fase.COPIA and verso_te.call() > 0.95, "poi si volta e ti sta di fronte")
+	await _f(40)
+	# dal vivo: giro lo sguardo e lei lo fa mezzo secondo dopo, allo specchio
+	var base := p.yaw
+	for i in 12:
+		p.set_look(base + 0.4 * (i + 1) / 12.0, 0.0)
+		await _f(1)
+	await _f(8)
+	var subito := absf(s._im._y)
+	await _f(24)
+	var dopo := s._im._y
+	check(subito < 0.08 and absf(dopo) > 0.25, "ti copia mezzo secondo dopo (%.2f, poi %.2f)" % [subito, dopo])
+	var lontano: float = (o.lei.lei.global_transform * Vector3.ZERO - o.centro_vetro()).dot(-o.normale())
+	p.look_at_point(Vector3(30, 1.5, 0))
+	var spari := [0]
+	s._im.spruzzo.connect(func(si: bool) -> void: spari[0] += int(si))
+	t = 0
+	while s.fase == LeiTiRifa.Fase.COPIA and t < 900:
+		await get_tree().process_frame
+		t += 1
+	var prima: int = spari[0]
+	while s.fase == LeiTiRifa.Fase.PRIMA and t < 1200:
+		await get_tree().process_frame
+		t += 1
+	check(prima == 0 and spari[0] == 2, "stai fermo, e lo fa prima lei, una volta sola (%d colpi; a %.2f m dal vetro)" % [spari[0], lontano])
+	while s.fase != LeiTiRifa.Fase.AL_VETRO and t < 1600:
+		await get_tree().process_frame
+		t += 1
+	check(s.fase == LeiTiRifa.Fase.AL_VETRO and verso_te.call() > 0.99 and o.lei.lei.transform.is_equal_approx(Transform3D.IDENTITY), "poi viene al vetro e ti guarda")
 	p.set_look(PI, 0.0)
 	await _f(260)
 	check(s.fase == LeiTiRifa.Fase.FINITA and (o.lei == null or o.lei.posa == ""), "ti volti: non c'è più")

@@ -38,6 +38,10 @@ const Spartito := preload("res://addons/audio/spartito.gd")
 const DueRitmi := preload("res://addons/audio/due_ritmi.gd")
 const OrchestraNave := preload("res://addons/audio/orchestra_nave.gd")
 const VoceBimbi := preload("res://addons/audio/voce_bimbi.gd")
+const SiglaVoci := preload("res://addons/audio/sigla_voci.gd")
+const CorsaTubo := preload("res://addons/audio/corsa_tubo.gd")
+const NastroUccelli := preload("res://addons/audio/nastro_uccelli.gd")
+const ContaLei := preload("res://addons/audio/conta_lei.gd")
 
 ## I nomi con cui altre squadre chiamano suoni che ci sono già.
 const SINONIMI := {&"zaino_spallaccio": &"cerata", &"zaino_fibbia": &"fibbia", &"toc_vetro": &"vetro_toc",
@@ -86,13 +90,18 @@ const PER_CARTELLA := {
 	"bambini": [BUS_EFFETTI, -4.0, 2.5, 30.0, 0.6],
 	"enigmi": [BUS_EFFETTI, 0.0, 4.0, 45.0, 0.0],
 	"finale": [BUS_EFFETTI, 0.0, 6.0, 60.0, 0.3],
+	"show": [BUS_MUSICA, 0.0, 8.0, 70.0, 0.0],
+	"tunnel": [BUS_EFFETTI, 0.0, 5.0, 40.0, 0.5],
 	# il Regista: i suoni nello spazio; quelli «dentro la testa» stanno sotto, coi loro nomi
 	"regia": [BUS_EFFETTI, 0.0, 3.0, 40.0, 0.0],
 }
 ## Taratura dei singoli suoni (sovrascrive quella della cartella). Stessi campi.
 const TARATURA := {
+	# alle spalle, a un passo: il tono non cambia mai, si sente una volta sola in tutto il gioco
+	&"ricordo_risata": [BUS_EFFETTI, 0.0, 2.0, 20.0, 0.0],
 	# «Ti rimette a posto»: a un palmo dall'orecchio, a occhi chiusi. Sul bus dell'interfaccia: la morte abbassa il mondo
 	&"ninna_nanna": [BUS_INTERFACCIA, -14.0, 0.0, 0.0, 0.0],
+	&"ninna_nanna_lontana": [BUS_INTERFACCIA, 0.0, 0.0, 0.0, 0.0],
 	&"ninna_nanna_giusta": [BUS_INTERFACCIA, -14.0, 0.0, 0.0, 0.0],
 	&"cerotto_strappo": [BUS_INTERFACCIA, -13.0, 0.0, 0.0, 0.3],
 	&"caduta_vuoto": [BUS_INTERFACCIA, -14.0, 0.0, 0.0, 0.0],
@@ -206,6 +215,8 @@ const TARATURA := {
 }
 ## Loop sulle sorgenti: [volume dB, unit_size, max_distance].
 const LOOP_3D := {
+	# la festa che la piscina ricorda: dal pelo dell'acqua, si sente in tutta la stanza
+	&"ricordo_festa_loop": [0.0, 6.0, 45.0],
 	&"neon_ronzio_loop": [-5.0, 0.9, 8.0],
 	&"emergenza_ronzio_loop": [-6.0, 0.7, 7.0],
 	&"emergenza_rotante_loop": [-8.0, 1.2, 12.0],
@@ -343,6 +354,8 @@ var corpo: CorpoSuono
 var copioni: Copione
 var orchestra: OrchestraNave
 var bimbi: VoceBimbi
+## Gli scarichi della torre: Audio.corsa.va(metri_al_secondo) a ogni fotogramma (corsa_tubo.gd).
+var corsa: CorsaTubo
 var ascolto: StringName = &"cuffie"
 var colpi_attenuati := false
 var _loop: Array[AudioLoop] = []     # tutti i loop creati (per ferma_tutto)
@@ -366,9 +379,10 @@ func _ready() -> void:
 		copioni = Copione.new()
 		orchestra = OrchestraNave.new()
 		bimbi = VoceBimbi.new()
+		corsa = CorsaTubo.new()
 		for n: Array in [[missaggio, "Missaggio"], [stanze, "Stanze"], [respiro, "Respiro"], [nascosta, "Nascosta"],
 				[acqua, "Acqua"], [corpo, "Corpo"], [copioni, "Copione"],
-				[orchestra, "Orchestra"], [bimbi, "Bimbi"]]:
+				[orchestra, "Orchestra"], [bimbi, "Bimbi"], [corsa, "Corsa"]]:
 			(n[0] as Node).name = n[1]
 			add_child(n[0])
 			n[0].call(&"prepara", self)
@@ -1060,7 +1074,7 @@ func _crea_fondi() -> void:
 		l.name = "Fondo_" + String(nome)
 		l.volume_db_base = FONDI[nome]
 		l.dall_inizio = nascosta != null and nome == Nascosta.PIOGGIA
-		l.rapidita_volume = 1.4 if nome == &"nave_loop" else 0.8
+		l.rapidita_volume = 1.4 if nome == &"nave_loop" else 2.5
 		add_child(l)
 		_fondi[nome] = l
 		_tieni(l)
@@ -1115,6 +1129,7 @@ func _process(delta: float) -> void:
 		corpo.aggiorna(delta)
 		orchestra.aggiorna(delta)
 		bimbi.aggiorna(delta)
+		corsa.aggiorna(delta)
 	_aggiorna_eventi(delta)
 	_ui_cursore_t = maxf(0.0, _ui_cursore_t - delta)
 	if _salvataggio_pendente > 0.0:
@@ -1154,8 +1169,8 @@ func _aggiorna_fondi() -> void:
 		arriva *= db_to_linear(float(stanze.stanza.get("pioggia", 0.0)))
 		if not c_e_giocatore and stanze.nome != &"menu":
 			arriva = 0.0
-		v[&"pioggia_cupola_loop"] = arriva if arriva > 0.002 else 0.0
-		v[&"vento_loop"] = arriva * 0.8 if arriva > 0.002 else 0.0
+		v[&"pioggia_cupola_loop"] = arriva * db_to_linear(raffica(0.0)) if arriva > 0.002 else 0.0
+		v[&"vento_loop"] = arriva * 0.8 * db_to_linear(raffica(2.5)) if arriva > 0.002 else 0.0
 		v[&"nave_loop"] = db_to_linear(float(stanze.stanza.get("nave", 0.0))) if c_e_giocatore else 0.0
 	if sott_acqua:
 		v[&"sottacqua_loop"] = 1.0
@@ -1164,6 +1179,20 @@ func _aggiorna_fondi() -> void:
 	for k in v:
 		if _fondi.has(k):
 			(_fondi[k] as AudioLoop).volume = v[k]
+
+
+## La tempesta respira con la nave: raffiche a ogni rollio (10,7 s) dentro onde più lunghe (53 s), con bonacce in cui si
+## sente quanto è grande la sala. In dB, da -15 a 0; [param prima] secondi di anticipo (il vento arriva prima dell'acqua).
+## Il canto nascosto sta nello stesso lettore della pioggia: sale e scende con lei, e resta coperto.
+func raffica(prima: float) -> float:
+	var nave := get_node_or_null(^"/root/Nave")
+	if nave == null or not bool(nave.get(&"attiva")):
+		return 0.0
+	var t: float = float(nave.get(&"tempo")) + prima
+	var lunga := 0.5 + 0.5 * sin(TAU * t / 53.0 - 0.9)
+	var corta := 0.5 + 0.5 * sin(TAU * t / 10.7 - 0.6)
+	var q := clampf(lunga * 0.62 + corta * 0.38, 0.0, 1.0)
+	return lerpf(-15.0, 0.0, smoothstep(0.12, 0.88, q)) - lerpf(3.0, 0.0, clampf(float(nave.get(&"forza")) / 0.4, 0.0, 1.0))
 
 
 func _aggiorna_bus(delta: float) -> void:
@@ -1407,6 +1436,8 @@ func _esamina_senza_classe(n: Node) -> bool:
 
 
 func _collega_controllo(n: Control) -> bool:
+	if n.has_meta(&"suono_suo"):       # (le voci del titolo suonano d'acqua, MenuScena.goccia)
+		return true
 	if n is OptionButton:
 		(n as OptionButton).item_selected.connect(func(_i): suona(&"ui_scatto"))
 		(n as OptionButton).pressed.connect(func(): suona(&"ui_clic"))
@@ -1628,7 +1659,10 @@ func _collega_portello(n: Node) -> void:
 
 
 func _collega_bambini(n: Node) -> void:
-	n.connect(&"seen", func(): suona(&"stinger_bambini"))
+	# (visto da lontano, in silenzio: un'attesa e non un colpo. Lo dice chi lo mette, col meta «senza_colpo»; scaletta 0.8.0)
+	n.connect(&"seen", func():
+		if not n.has_meta(&"senza_colpo") and not n.get_parent().has_meta(&"senza_colpo"):
+			suona(&"stinger_bambini"))
 
 
 func _collega_zaino_raccolto(n: Node) -> void:

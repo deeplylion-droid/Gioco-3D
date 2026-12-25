@@ -5,7 +5,7 @@ extends Node3D
 ## nasconde il giocattolo, ti guarda e fa il sorriso che stava provando; poi l'avviso normale. Se resti zitto fino in
 ## fondo se ne va da sola.
 ## La chiama la mente (ordine &"sola", mente_lei.gd). A mano, per gli scatti e F9: ScenaSola.crea(acqua, marker, &"io_e_te").
-## Le clip vere sono di jilly-corpo; finché mancano la posa è «affacciata», con testa, palpebra e pupilla.
+## I gesti sono di jilly-corpo (assets/lei/gesti.json): qui gli oggetti, i tempi e che cosa succede se la scopri.
 
 signal finita(vista_tutta: bool)
 
@@ -47,7 +47,7 @@ func _comincia() -> bool:
 	var g := GameState.player
 	_trova_il_bordo(g)
 	var guarda := _bordo
-	if not acqua.affiora(marker, guarda, 0.72, _clip(), 2.2):
+	if not acqua.affiora(marker, guarda):
 		return false
 	acqua.canta_affiorata = true
 	var lei := AcquaDiLei._lei
@@ -61,10 +61,6 @@ func _comincia() -> bool:
 		_:
 			_il_sorriso()
 	return true
-
-
-func _clip() -> String:
-	return "inseguimento/" + {&"il_sorriso": "prova_sorriso", &"io_e_te": "io_e_te", &"la_nota": "prova_nota", &"la_nanna": "nanna"}.get(id, "affiora")
 
 
 ## Il bordo dell'acqua più comodo: lei gli sta davanti e il giocatore la vede di profilo.
@@ -101,54 +97,94 @@ func _guarda(q: Vector3) -> void:
 	AcquaDiLei._lei.set_meta(&"guarda_qui", q)
 
 
-## Si guarda nell'acqua e prova il sorriso dello spot: lo lascia andare, lo rifà, troppo; la terza volta viene da solo.
+## Prima affiora, poi comincia il gesto (AFFIORATA s dopo).
+const AFFIORATA := 2.0
+
+
+func _gesto(nome: StringName, passi: Dictionary) -> void:
+	var lei := AcquaDiLei._lei
+	_passi = [[AFFIORATA, func() -> void:
+		lei.bambola = 0.0
+		lei.gesto(nome, &"affacciata", 0.5)]]
+	var segni := _segni_di(nome)
+	for k: String in passi:
+		_passi.append([AFFIORATA + float(segni.get(k, 0.0)), passi[k]])
+	_passi.sort_custom(func(x: Array, y: Array) -> bool: return x[0] < y[0])
+	_durata = AFFIORATA + float(_gesti().get(String(nome), {}).get("durata", 14.0)) + 0.4
+
+
+static var _tutti := {}
+
+
+static func _gesti() -> Dictionary:
+	if _tutti.is_empty():
+		_tutti = JSON.parse_string(FileAccess.get_file_as_string("res://assets/lei/gesti.json"))
+	return _tutti
+
+
+static func _segni_di(nome: StringName) -> Dictionary:
+	return _gesti().get(String(nome), {}).get("segni", {})
+
+
+## Si guarda nell'acqua e prova il sorriso dello spot: lo lascia andare, lo rifà, troppo; la terza volta viene da solo, e
+## prova anche il saluto. Il viso lo muove la clip.
 func _il_sorriso() -> void:
-	var v := AcquaDiLei._lei.volto
-	v.salti = Vector2(1.0, 2.0)
-	_passi = [
-		[3.2, func() -> void: v.sorriso(0.55, 0.9)],
-		[5.0, func() -> void: v.sorriso(0.0, 0.25)],
-		[6.4, func() -> void: v.sorriso(1.0, 0.4); v.pupilla(0.8, 0.4)],
-		[7.6, func() -> void: v.sorriso(0.0, 0.6); v.pupilla(1.2, 0.6)],
-		[9.0, func() -> void: v.palpebra_lenta()],
-		[11.4, func() -> void: v.sorriso(0.8, 1.6); AcquaDiLei._lei.pausa.inclinata = 1.0; AcquaDiLei._lei.pausa.adesso()],
-	]
+	_gesto(&"prova_sorriso", {})
 
 
 ## Una paperella con un filo arancione al collo, il colore del tuo giubbotto, e una bambolina di sé stessa che l'abbraccia.
+## La paperella è nella sua mano destra, la bambolina nella sinistra: le segue finché non le lascia.
 func _io_e_te() -> void:
 	_papera = _fai_papera()
 	acqua.add_child(_papera)
-	_papera.global_position = _bordo - _fuori * 0.05 + _fuori.cross(Vector3.UP) * 0.38
-	_papera.global_basis = Basis.looking_at(_fuori.cross(Vector3.UP), Vector3.UP, true)
+	_papera.visible = false
 	_bambola = _fai_bambola()
 	add_child(_bambola)
-	var acq := Vector3(_bordo.x, acqua.pelo_a(marker), _bordo.z) - _fuori * 0.42
-	_bambola.global_position = acq + Vector3.DOWN * 0.5
-	_bambola.global_basis = Basis.looking_at(_fuori, Vector3.UP, true)
-	_guarda(_papera.global_position + Vector3.UP * 0.15)
-	var lato := -_fuori.cross(Vector3.UP)
-	var a := _papera.global_position
-	_passi = [
-		[3.0, func() -> void: _salta(a + lato * 0.13)],
-		[3.7, func() -> void: _salta(a + lato * 0.26)],
-		[4.4, func() -> void: _salta(a + lato * 0.38)],
-		[6.0, func() -> void: _muovi(_bambola, acq + Vector3.UP * 0.02, 1.6)],
-		[8.2, func() -> void: _muovi(_bambola, acq + _fuori * 0.24 + Vector3.UP * 0.06, 1.0); AcquaDiLei._lei.pausa.inclinata = 1.0],
-		[9.2, func() -> void: AcquaDiLei._lei.volto.palpebra_lenta()],
-		[11.6, func() -> void: _insieme(a + lato * 0.38, acq)],
-		[14.6, func() -> void: _torna(a, acq)],
-		[16.4, func() -> void: _guarda(_papera.global_position + Vector3.UP * 0.1); AcquaDiLei._lei.volto.sorriso(0.6, 1.0)],
-	]
+	_bambola.visible = false
+	_gesto(&"io_e_te", {
+		"paperella_su": func() -> void: _in_mano[_papera] = "mano.R"; _papera.visible = true,
+		"bambolina_su": func() -> void: _in_mano[_bambola] = "mano.L"; _bambola.visible = true,
+		"asciuga": func() -> void: _in_mano.erase(_bambola); _bambola.visible = false,
+		"paperella_lascia": func() -> void: _in_mano.erase(_papera); _posa_la_papera(),
+	})
+	# (salgono con la mano, già da sott'acqua)
+	_passi.append([AFFIORATA + 0.7, func() -> void: _in_mano[_papera] = "mano.R"; _papera.visible = true])
+	_passi.append([AFFIORATA + 6.4, func() -> void: _in_mano[_bambola] = "mano.L"; _bambola.visible = true])
+	_passi.append([AFFIORATA + 13.6, func() -> void: _in_mano.erase(_bambola); _bambola.visible = false])
+	_passi.sort_custom(func(x: Array, y: Array) -> bool: return x[0] < y[0])
 
 
-func _salta(meta: Vector3) -> void:
-	var da := _papera.global_position
-	var tw := _tween(_papera)
-	tw.tween_method(func(k: float) -> void:
-		_papera.global_position = da.lerp(meta, k) + Vector3.UP * 0.055 * sin(PI * k), 0.0, 1.0, 0.34)
-	tw.tween_callback(func() -> void: Audio.suona(&"gomma_tocca", meta, -14.0))
-	_guarda(meta + Vector3.UP * 0.12)
+var _in_mano := {}
+
+
+func _segui_le_mani() -> void:
+	if _in_mano.is_empty():
+		return
+	var lei := AcquaDiLei._lei
+	var sk := acqua._scheletro()
+	for n: Node3D in _in_mano:
+		if not is_instance_valid(n):
+			continue
+		var i := sk.find_bone(_in_mano[n])
+		var m := lei.global_transform * (lei.global_transform.affine_inverse() * sk.global_transform * sk.get_bone_global_pose(i))
+		var dita := (m.basis.orthonormalized() * Vector3.UP).normalized()
+		# (dentro il palmo, dritta: tocca il bordo coi piedi quando la mano la appoggia)
+		var q := m.origin + dita * 0.09
+		q.y = maxf(q.y - 0.09, _bordo.y if (q - _bordo).dot(_fuori) > -0.05 else acqua.pelo_a(marker) - 0.7)
+		n.global_position = q
+		n.global_basis = Basis.looking_at(lei.global_basis.z.cross(Vector3.UP) * (1.0 if n == _papera else -1.0), Vector3.UP, true)
+
+
+func _posa_la_papera() -> void:
+	var q := _papera.global_position
+	var r := PhysicsRayQueryParameters3D.create(q + Vector3.UP * 0.5, q + Vector3.DOWN * 0.6, Layers.WORLD)
+	var u := get_world_3d().direct_space_state.intersect_ray(r)
+	if u.is_empty() or absf((u.position as Vector3).y - _bordo.y) > 0.1:
+		q = _bordo + _fuori * 0.12 + _fuori.cross(Vector3.UP) * 0.3
+	else:
+		q = u.position
+	_muovi(_papera, q, 0.12)
+	Audio.suona(&"gomma_tocca", q, -10.0)
 
 
 ## Un movimento per volta per ogni oggetto: quello nuovo ferma quello di prima.
@@ -161,26 +197,6 @@ func _tween(n: Node3D) -> Tween:
 
 func _muovi(n: Node3D, meta: Vector3, secondi: float) -> void:
 	_tween(n).tween_property(n, ^"global_position", meta, secondi).set_trans(Tween.TRANS_SINE)
-
-
-## Vanno sotto insieme.
-func _insieme(a: Vector3, acq: Vector3) -> void:
-	var giu := acq + Vector3.DOWN * 0.55
-	var tw := _tween(_papera)
-	tw.tween_property(_papera, ^"global_position", (a + acq) * 0.5 + Vector3.UP * 0.05, 0.6).set_trans(Tween.TRANS_SINE)
-	tw.tween_property(_papera, ^"global_position", giu + _fuori * 0.16, 1.1).set_trans(Tween.TRANS_SINE)
-	var tb := _tween(_bambola)
-	tb.tween_interval(0.5)
-	tb.tween_property(_bambola, ^"global_position", giu, 1.2).set_trans(Tween.TRANS_SINE)
-	_guarda(acq + Vector3.DOWN * 0.2)
-
-
-## La rimette sul bordo, bagnata.
-func _torna(a: Vector3, acq: Vector3) -> void:
-	var tw := _tween(_papera)
-	tw.tween_property(_papera, ^"global_position", acq + Vector3.UP * 0.12, 0.8).set_trans(Tween.TRANS_SINE)
-	tw.tween_property(_papera, ^"global_position", a, 0.5).set_trans(Tween.TRANS_SINE)
-	tw.tween_callback(func() -> void: Audio.suona(&"gomma_tocca", a, -12.0))
 
 
 func _fai_papera() -> Node3D:
@@ -232,6 +248,7 @@ func _physics_process(delta: float) -> void:
 	if acqua.fase != AcquaDiLei.Fase.AFFIORA:
 		_chiudi()
 		return
+	_segui_le_mani()
 	if colta:
 		return
 	while _passo < _passi.size() and _t >= float(_passi[_passo][0]):
@@ -262,7 +279,18 @@ func ti_ha_visto() -> void:
 	lei.volto.pupilla(0.55, 0.16)
 	lei.volto.fermo = true
 	lei.pausa.immobile = 0.9
-	for n in [_papera, _bambola]:
+	lei.bambola = 1.0
+	# (il giocattolo sparisce dietro la schiena in un gesto solo)
+	var nascosto := not lei.gesto(&"nasconde_dietro", &"affacciata", 0.05).is_empty() and _papera != null
+	if nascosto:
+		get_tree().create_timer(0.23, false).timeout.connect(func() -> void:
+			_in_mano.clear()
+			for n in [_papera, _bambola]:
+				if n and is_instance_valid(n):
+					n.visible = false)
+	else:
+		_in_mano.clear()
+	for n in ([] if nascosto else [_papera, _bambola]):
 		if n and is_instance_valid(n):
 			_muovi(n, Vector3(marker.global_position.x, acqua.pelo_a(marker) - 0.6, marker.global_position.z), 0.22)
 	var tw := create_tween()

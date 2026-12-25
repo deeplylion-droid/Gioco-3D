@@ -15,7 +15,7 @@ vec2 gocce(vec2 p, float t) {
 		vec2 c = (cella + 0.5 + 0.3 * vec2(nave_hash(cella + 3.1) - 0.5, nave_hash(cella + 9.7) - 0.5) - fi * 0.37) / 0.8;
 		vec2 d = p - c;
 		float r = length(d);
-		float onda = sin((r - vita * 0.75) * 46.0) * exp(-pow((r - vita * 0.75) * 11.0, 2.0)) * (1.0 - vita) * step(0.55, h);
+		float onda = sin((r - vita * 0.75) * 46.0) * exp(-(((r - vita * 0.75) * 11.0) * ((r - vita * 0.75) * 11.0))) * (1.0 - vita) * step(0.55, h);
 		g += d / max(r, 0.01) * onda;
 	}
 	return g;
