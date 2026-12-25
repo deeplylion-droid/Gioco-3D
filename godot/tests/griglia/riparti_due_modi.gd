@@ -1,7 +1,7 @@
 extends "res://tests/griglia/appena_aperto.gd"
 ## Lo stesso «Continua» con la sala a pezzi o intera (INTERA=1), visto dagli stessi occhi: uno scatto appena aperto e uno 3 s dopo.
 ## Fino all'apertura il 3D non si disegna (sotto il nero non si vede, e llvmpipe non ci arriverebbe).
-## Uso: SCATTI=<cartella> PRESET=basso [INTERA=1] ... -- res://tests/griglia/riparti_due_modi.gd sala_pompe
+## Uso: SCATTI=<cartella> PRESET=basso [INTERA=1] [NUOVA=1] ... -- res://tests/griglia/riparti_due_modi.gd sala_pompe
 
 var _specchi := []
 var _t0 := 0
@@ -40,7 +40,12 @@ func _run() -> void:
 	await _f(60)
 	var b := get_tree().current_scene.call(&"voci")[0] as Button
 	_dico("titolo pronto, premo " + b.name)
-	b.pressed.emit()
+	if OS.get_environment("NUOVA") == "1":
+		_dico("anzi: partita nuova dalla schermata di caricamento")
+		GameState.reset_progress()
+		get_tree().change_scene_to_file("res://scenes/ui/caricamento.tscn")
+	else:
+		b.pressed.emit()
 	var vista := false
 	for t in 60 * 120:
 		await get_tree().process_frame

@@ -1,0 +1,16 @@
+# uso: stallo.sh <nome> <radice> <script args...>  (ambiente: INTERA, NUOVA): gira e si ferma da solo se la CPU non cresce per 60 s
+S=/tmp/claude-0/s/168287010622/scratchpad; N=$1; R=$2; shift 2
+export RISOLUZIONE=640x360 ATTESA_FERMO=900 SCATTI=$S/k/due_$N PRESET=basso LIMITE_MB=29000 LOG=$S/k/st_$N.log
+[ -n "$DATI" ] || { DATI=$S/k/dati_$N; rm -rf "$DATI"; }
+export XDG_DATA_HOME=$DATI
+echo "== $N $(date -u +%T)"
+bash $R/tools/scatto_sicuro.sh "$@" > $S/k/st_$N.out 2>&1 & B=$!
+sleep 15; ferm=0; prec=0
+while kill -0 $B 2>/dev/null; do
+ P=$(pgrep -x godot|head -1); [ -z "$P" ] && { sleep 3; continue; }
+ set -- $(awk '{print $14+$15}' /proc/$P/stat); [ $(( $1 - prec )) -lt 40 ] && ferm=$((ferm+1)) || ferm=0; prec=$1
+ if [ $ferm -ge 6 ]; then echo "FERMO: CPU a zero da 60 s, a $(ps -o etime= -p $P) dall'avvio"
+  timeout 100 gdb -p $P -batch -ex "set pagination off" -ex "thread apply all bt 40" > $S/k/gdb_$N.txt 2>&1; kill -9 $P; break; fi
+ sleep 10
+done; wait $B; for p in $(pgrep -x Xvfb); do kill $p; done
+grep -E "^\[ *[0-9]+ s\]|FINITO" $LOG | cut -c1-110 | tail -5; echo "== FINE $N $(date -u +%T)"

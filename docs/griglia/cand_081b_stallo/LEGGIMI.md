@@ -15,3 +15,15 @@ Il WorkerThread 2 è passato oltre nella stessa funzione (0x3ed98e9 gli altri, 0
 da qui l'ipotesi che il mutex lo tenga lui e che aspetti un lavoro che nessun worker è libero di fare.
 
 ## Prove
+| Prova (dal progetto, preset basso) | Cache degli shader | Esito |
+|---|---|---|
+| 081b, «Continua», sala a pezzi | parziale | si ferma caricando la sala |
+| 081b, «Continua», sala intera (modo vecchio) | parziale | si ferma caricando la sala |
+| 081b, partita nuova dalla schermata di caricamento | vuota | si ferma caricando la sala |
+| 0.8.0 (57c0d2ec), «Continua» | vuota | si ferma caricando; prova debole, la copia aveva errori d'importazione |
+| 081b, «Continua», sala a pezzi | piena (218 MB) | passa quel punto |
+
+I due tentativi nel tunnel della 081a non erano andati avanti nemmeno in 15 e 19 minuti: probabile stessa causa, senza tracce.
+
+Ipotesi: lo stallo viene dalla compilazione degli shader da zero nel pool durante il caricamento. Non è confermata.
+Gli export hanno `shader_baker` acceso. La prova giusta per chi gioca è `primo_avvio` della Prova su Vulkan (export, cartella dati vuota).
