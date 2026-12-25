@@ -801,7 +801,7 @@ func _fai_specchio() -> Dictionary:
 	var cam := Camera3D.new()
 	v.add_child(cam)
 	cam.current = true
-	cam.fov = 47.0
+	cam.fov = 58.0                       # (ci state tutti: tu davanti, col cappuccio intero, e loro ai lati)
 	cam.near = 0.3
 	cam.cull_mask &= ~2                  # (senza la lancia in mano)
 	var mi := MeshInstance3D.new()
@@ -819,7 +819,7 @@ func _fai_specchio() -> Dictionary:
 	var dentro := (luogo(0, 1) - luogo(0, 0)).normalized()
 	# (sul vetro dell'oblò, dalla parte della stanza, dentro la cornice)
 	mi.global_transform = Transform3D(Basis(Vector3.UP.cross(dentro), Vector3.UP, dentro), sala._oblo_chiuso() + dentro * 0.004)
-	cam.look_at_from_position(sala._oblo_chiuso() + dentro * 0.05, luogo(0.0, 5.2, 0.86))
+	cam.look_at_from_position(sala._oblo_chiuso() + dentro * 0.05, luogo(0.0, 5.2, 1.12))
 	# un filo di luce dietro di loro, che nella stanza non si vede: nello specchio sono sagome
 	var f := SpotLight3D.new()
 	f.light_color = Color(0.45, 0.62, 0.75)

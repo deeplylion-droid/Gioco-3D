@@ -10,7 +10,7 @@ const L_BRACCIO := 0.28
 const L_AVAMBRACCIO := 0.255
 const PORTATA := 0.522
 ## Di quanto il busto si può sporgere (m) senza che la spalla entri nella vista.
-const SPORGE_SEMPRE := 0.14
+const SPORGE_SEMPRE := 0.06
 const DITA: Array[StringName] = [&"pollice", &"indice", &"medio", &"anulare", &"mignolo"]
 ## Le dita non si muovono insieme: ognuna parte un po' dopo e con la sua molla.
 const RITARDO := [0.030, 0.0, 0.012, 0.026, 0.040]
@@ -127,9 +127,9 @@ func passo(dt: float) -> void:
 	_risolvi()
 
 
-## La bocca della manica (10 cm attorno alla spalla) entrerebbe nella vista, col campo più largo delle opzioni.
+## La bocca della manica (8 cm attorno alla spalla) entrerebbe nella vista, col campo più largo delle opzioni.
 func _si_vede(q: Vector3) -> bool:
-	return q.z < -0.02 and absf(q.y) < 0.80 * -q.z + 0.10 and absf(q.x) < 1.40 * -q.z + 0.10
+	return q.z < -0.02 and absf(q.y) < 0.78 * -q.z + 0.08 and absf(q.x) < 1.38 * -q.z + 0.08
 
 
 func _risolvi() -> void:
