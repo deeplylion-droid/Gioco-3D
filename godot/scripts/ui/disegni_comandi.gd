@@ -18,6 +18,8 @@ const GRUPPI := {
 	"Appoggia la radiografia": "appoggiare",
 	"Sdraiati": "sdraiati",
 	"Gira": "volantino",
+	"Gira l'argano": "volantino",
+	"Siediti": "siediti",
 	"Posa la mano": "appoggiare",
 	"Prendi la paperella": "prendere",
 	"Gira il volantino": "volantino",
