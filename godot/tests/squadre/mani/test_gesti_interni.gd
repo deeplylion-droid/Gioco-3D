@@ -103,7 +103,7 @@ func _run() -> void:
 
 
 func _semplici() -> void:
-	for nome: StringName in [&"carta", &"maniglia", &"specchio", &"fiocco"]:
+	for nome: StringName in [&"carta", &"maniglia", &"specchio", &"fiocco", &"telo"]:
 		var m := _cosa(Vector3(0.12, 0.3, 0.03), Vector3(0, 1.45, -1.0))
 		var volte := [0]
 		var o := await _uso(nome, m, volte)

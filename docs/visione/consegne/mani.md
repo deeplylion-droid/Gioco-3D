@@ -73,3 +73,12 @@ Mancano: le valvole della torre (non trovate), il telo del teatro d'ombre (il co
 
 Visto nella sala pompe con la regia vera del buio (`tests/squadre/mani/scatti_buio.gd`, sala alleggerita): la lancia cede quando va via la luce, la stretta dura finché risale il rosa.
 La leva della sala pompe resta al getto (deciso col coordinatore).
+
+| Terza tappa | Dove | Per tornare indietro |
+|---|---|---|
+| Il corpo tradisce: la sinistra trema dopo la presa (2,4 s in vista, 20 in tutto), il segno si accende prima che lei si veda, la lancia scossa a vuoto, le dita scrollate fuori dall'acqua. Sparando si saltano | `mani_tradisce.gd` | `CorpoTradisce.attivi = false` |
+| La morte col viso: la tua sinistra contro il suo occhio, la destra di lei ti chiude il polso e la porta giù | `mani_prese.gd`, `mani_presa_di_lei.gd` | `PreseMani.viso = false` |
+| Il portello del finale: vernice vecchia e ruggine | `sala_sottomarino.gd` (`_pelle_portello`) | `Superfici.NUOVE = false` |
+
+Campo visivo: provate la lancia, il polso, i gesti e il muro a 62, 90 e 100 gradi verticali (100 è il massimo delle opzioni).
+La torre non ha valvole da girare e il deposito non c'è ancora in `lavoro/ottanta`: i gesti (`volantino`, `tessera`, `telo`) sono pronti.

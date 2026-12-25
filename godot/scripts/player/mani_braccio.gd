@@ -129,9 +129,9 @@ func passo(dt: float) -> void:
 	_risolvi()
 
 
-## La bocca della manica (8 cm attorno alla spalla) entrerebbe nella vista.
+## La bocca della manica (13 cm attorno alla spalla) entrerebbe nella vista.
 func _si_vede(q: Vector3) -> bool:
-	return q.z < -0.02 and absf(q.y) < campo.y * -q.z + 0.08 and absf(q.x) < campo.x * -q.z + 0.08
+	return q.z < -0.02 and absf(q.y) < campo.y * -q.z + 0.13 and absf(q.x) < campo.x * -q.z + 0.13
 
 
 func _risolvi() -> void:
