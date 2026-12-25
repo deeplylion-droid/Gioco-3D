@@ -40,7 +40,7 @@ func _run() -> void:
 		await get_tree().physics_frame
 	# (nel test nessuno tocca niente per minuti: il colpo del sonno partirebbe da solo in mezzo agli altri)
 	(regia.get_node(^"ColpoSonno") as ColpoSonno).acceso = false
-	for q in ["eventi", "orme", "girata", "passo", "piedi", "lente", "sonno", "ricordo"]:
+	for q in ["eventi", "orme", "girata", "passo", "cam3", "piedi", "lente", "sonno", "ricordo"]:
 		if solo.is_empty() or q in solo:
 			await call(StringName("_" + q))
 	print("RISULTATO: %d controlli ok, %d falliti" % [_ok, _no])
@@ -169,6 +169,19 @@ func _passo() -> void:
 	await _passi(200)
 	check(int(conta.call()) == n + 1 and not c.in_corso, "poi uno da sopra")
 	g.set_physics_process(true)
+
+
+func _cam3() -> void:
+	print("Colpo 3: CAM 3")
+	var c := regia.get_node(^"Colpo3Cam3") as ColpoCam3
+	check(c.acceso, "c'è")
+	print("  angolo ", c.angolo, " guarda ", c.guarda)
+	var insegne := sala.get_node(^"Tecnici/CuorePompe").find_children("INSEGNA*", "MeshInstance3D", true, false)
+	var libero := insegne.size() == 3
+	for n in insegne:
+		var b := Vista.ingombro(n as Node3D)
+		libero = libero and not b.grow(0.2).has_point(c.angolo) and b.intersects_segment(c.angolo, c.guarda + Vector3.UP * 0.9) == null
+	check(libero, "la telecamera di carta è lontana dalle insegne, e fra lei e te non c'è niente")
 
 
 func _piedi() -> void:

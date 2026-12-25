@@ -9,6 +9,7 @@ ripartenze in corsa. **Nella 0.8.0, in più:** gli scarichi della torre e le sei
   paperella scivola giù e dopo due secondi e mezzo fa *ciac*; scendendo, tre vetri cedono e gli passano accanto girando.
 - **Gli scarichi.** Dalle cinque vasche sotto i salti un tubo di ferro coi manicotti di vetro va al pozzo. Un battito rosa sale dal pozzo e si ferma sotto il
   salto che stai per fare: si vede prima di saltare. Chi cade in quella vasca ha 4 s per risalire dalla scaletta.
+  Chi salta e non cade, per due volte: una mano esce dalla vasca appena passata, bussa sul bordo e torna giù. Non prende, e bussa solo quando la vasca si vede.
 - **La conta.** Comincia imboccando lo scivolo dopo l'ultima pedana alta (-12): dieci colpi sullo scafo, a ogni colpo si spegne un piano, dall'alto. La bocca
   del serpente resta accesa e cresce. Il decimo colpo cade quando si arriva alla bocca: chi è in anticipo sente accelerare, a chi è in ritardo i numeri si
   allungano (0,38-2,2 s). Dopo il decimo, 3,5 s di rosa nella vasca e poi viene preso. In una vasca di raccolta la conta si ferma; gli scarichi, mentre
@@ -49,10 +50,10 @@ La scivolata fisica nelle condotte (22 ottobre), «lei nei tubi non entra» (19 
 `shaders/mare/occhio_mare.gdshader`: il disegno dell'occhio è passato, identico, in `occhio_mare.gdshaderinc`; `occhio_sul_mare.gdshader` lo usa per chi lo vede dal cielo.
 
 ## Non fatto
-Dell'intervento 9 mancano i tre scivoli lunghi al posto dei nove pezzi corti (la torre provata non si rigenera) e la mano che bussa sul bordo se non cadi.
+Dell'intervento 9 mancano i tre scivoli lunghi al posto dei nove pezzi corti (la torre provata non si rigenera).
 
 ## Per le altre squadre
 - **mani:** il corpo per ombra e foto è `corpo_foto.glb`, dal vostro stesso corpo CC0. Nei tubi l'ombra è ancora fatta di capsule (`Serpentone._corpo_ombra`).
-- **audio:** per ora suoni che c'erano già. Servono: giunti a due velocità, tenda di gomma, risucchio, vetro che cede, pioggia sul vetro, flash col condensatore, stampa.
+- **audio:** montati tenda, flash, stampa, risucchio, vetri, pioggia sul vetro nell'anello e le dieci note della conta. Vento e giunti li fa `CorsaTubo` di audio. Nessuno li ha ancora ascoltati nel gioco.
 - **regista:** `Serpentone.preso(abbraccio)` e `ripartito(s)` per cerotti e aiuti.
 - **luce, atmosfera, apertura:** `mare_notte`, `muro_pioggia`, `fiancata`, `vetro_lanterna` in `shaders/serpentone/` possono diventare comuni.
