@@ -39,6 +39,8 @@ const STRATI := 3
 ## scivolo) e quanto sono alti: fra il terzo e il quarto manca un posto.
 const SEI := [-7.4, -6.8, -6.2, -5.0, -4.4, -3.8]
 const SEI_Z := 5.38
+## Le loro impronte: un passo indietro, sulle piastrelle (sulla griglia di scolo non si leggono).
+const ORME_Z := 5.78
 const ALTI := [1.0, 0.94, 1.06, 0.92, 1.03, 0.97]
 const VERSO_ONDA := Vector2(0.93, 0.36)
 ## Il colpo spegne tutte le luci dentro la sala, ognuna quando l'acqua le passa sopra. Il lampione muore anche lui, poi riprova
@@ -290,7 +292,7 @@ static func impronte(padre: Node3D) -> Node3D:
 	n.global_transform = Transform3D(Basis.IDENTITY, Vector3(0.0, 0.004, 0.0))
 	for x: float in SEI:
 		for destro: bool in [false, true]:
-			OrmeBagnate.una(n, Vector3(x + (0.06 if destro else -0.06), 0.0, SEI_Z), Vector3.FORWARD, destro)
+			OrmeBagnate.una(n, Vector3(x + (0.06 if destro else -0.06), 0.0, ORME_Z), Vector3.FORWARD, destro)
 	return n
 
 
