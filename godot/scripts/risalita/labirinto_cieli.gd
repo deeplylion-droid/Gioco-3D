@@ -68,6 +68,10 @@ var _t := 0.0
 ## Lei sotto la griglia. Racconto la chiama sui boccaporti; quando non serve gira sotto i piedi del giocatore.
 var lei: AcquaDiLei
 var _prossimo_giro := 0.0
+var falsi: DisegniFalsi
+## L'incrocio dove sta il giocatore (0: nessuno).
+var _cella_di := 0
+var _t_cella := 0.0
 ## I fondali che chiudono il rientro dei quattro anelli finché non si è tornati all'incrocio (racconto, segnale quinta(n)).
 var fondali: Array[AnimatableBody3D] = []
 const FONDALI := [["D1", "C1"], ["B3", "C3"], ["C5", "D5"], ["C7", "D7"]]
@@ -103,6 +107,7 @@ func costruisci(pausa := Callable()) -> void:
 	_fondali()
 	_luci()
 	_lei()
+	_fogli()
 
 
 func _materiale(nome: String, colore: Color, ruvido := 0.85, metallo := 0.0) -> StandardMaterial3D:
@@ -425,7 +430,7 @@ func _luci() -> void:
 		lamp.name = "LampadaCielo%d" % i
 		lamp.position = l.position + Vector3.UP * 0.3
 		add_child(lamp)
-		_scatole("Filo%d" % i, [_scatola(Vector3(0.02, 6.3 - lamp.position.y, 0.02), Vector3(lamp.position.x, (6.3 + lamp.position.y) * 0.5, lamp.position.z))] as Array[Transform3D], _materiale("ferro", Color.WHITE))
+		_scatole("Filo%d" % i, [_scatola(Vector3(0.012, SOFFITTO + 0.013 - lamp.position.y, 0.012), Vector3(lamp.position.x, (SOFFITTO + 0.003 + lamp.position.y) * 0.5, lamp.position.z))] as Array[Transform3D], _materiale("ferro", Color.WHITE))
 
 
 func _lei() -> void:
@@ -444,6 +449,43 @@ func _lei() -> void:
 	lei.acque.append(_acqua)
 
 
+## I fogli veri e falsi (squadra racconto, DisegniFalsi) sui loro posti, e chi li segue: dal varco sbagliato lei cerca a tentoni;
+## tornati all'incrocio il foglio falso cambia appena nessuno lo guarda, e in quel momento sale il fondale del rientro.
+func _fogli() -> void:
+	falsi = DisegniFalsi.new()
+	falsi.name = "DisegniFalsi"
+	falsi.acqua = lei
+	add_child(falsi)
+	for i in 4:
+		var n := incroci[i]
+		var falso := n.get_node("Foglio" if i == 2 else "FoglioFalso") as Node3D
+		var vero := n.get_node("Foglio" if i == 2 else "FoglioVero") as Node3D
+		falsi.incrocio(i + 1, vero.global_transform, falso.global_transform, n.get_node(^"Boccaporto") as Node3D)
+		(n.get_node(^"VarcoSbagliato") as Area3D).body_entered.connect(_nel_varco.bind(i + 1))
+		(n.get_node(^"Cella") as Area3D).body_entered.connect(_nella_cella.bind(i + 1, true))
+		(n.get_node(^"Cella") as Area3D).body_exited.connect(_nella_cella.bind(i + 1, false))
+	falsi.cambiato.connect(apri_fondale)
+	var b := (load("res://scenes/creature/bambino_cubo.tscn") as PackedScene).instantiate() as Node3D
+	b.name = "BambinoDellaGrata"
+	add_child(b)
+	b.global_transform = (incroci[3].get_node(^"Bambino") as Node3D).global_transform
+	var no := DiceNo.new()
+	no.name = "DiceNo"
+	no.foglio = incroci[3].get_node(^"FoglioFalso") as Node3D
+	b.add_child(no)
+
+
+func _nel_varco(chi: Node3D, n: int) -> void:
+	if chi is Player:
+		falsi.entrato_sbagliato(n)
+		_cella_di = 0      # (sul confine si tocca ancora la cella: «tornato» vale solo rientrandoci)
+
+
+func _nella_cella(chi: Node3D, n: int, dentro: bool) -> void:
+	if chi is Player:
+		_cella_di = n if dentro else (0 if _cella_di == n else _cella_di)
+
+
 ## Il giocatore è sul palco?
 func sul_palco(p: Player) -> bool:
 	var q := to_local(p.global_position)
@@ -458,6 +500,10 @@ func _process(delta: float) -> void:
 	var p := GameState.player
 	if lei == null or p == null or not is_instance_valid(p):
 		return
+	_t_cella -= delta
+	if _cella_di > 0 and _t_cella <= 0.0:
+		_t_cella = 0.25
+		falsi.tornato(_cella_di)
 	# gira sotto di te: un'ellisse larga attorno a dove sei, sempre sotto la griglia; ogni giro è un po' più stretto
 	_prossimo_giro -= delta
 	if _prossimo_giro > 0.0 or not sul_palco(p) or lei.fase != AcquaDiLei.Fase.LONTANA or lei.in_giro():

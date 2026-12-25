@@ -3304,7 +3304,7 @@ func _approdo() -> void:
 	_lampada_calda(Vector3(X0, 3.0, PORTA_Z - 1.6), 90.0, 3.0)
 	if not NANNA:      # (il rosso entrava dal portale e spegneva il blu della Galleria: in fondo si vede solo la calda)
 		_lampada_rossa(Vector3(X0, 2.9, PORTA_Z + 1.4), Vector3(1, -0.6, 0))
-	for z in ([-14.0] if NANNA else [-14.0, 14.0]):
+	for z in ([] if LabirintoCieli.attivo else [-14.0] if NANNA else [-14.0, 14.0]):      # (il palco la porterebbe ad altezza testa)
 		_lampada_calda(Vector3(xm - 0.15, 3.0, z), -90.0, 2.5 if z < 0.0 else 0.0)
 
 

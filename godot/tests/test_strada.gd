@@ -149,6 +149,13 @@ func _run() -> void:
 	inf.get_node(^"Interruttore").set(&"powered", true)
 	inf.call(&"_su_keycard", null)   # (la porta è in due tempi: la keycard la spalanca, test_infermeria_gioco)
 	await _frames(200)   # (l'anta si apre verso dentro in 2,6 s: si passa quando è contro il muro)
+	var fiume_casa := ris.get_node(^"Fiume") as Node3D
+	if fiume_casa.get(&"labirinto"):      # (acceso: la porta sta oltre il labirinto dei cieli; gli errori li prova test_labirinto_cieli)
+		var celle := [Vector3(-34.5, 0, -2.2)]
+		for c: String in LabirintoCieli.STRADA:
+			celle.append(LabirintoCieli.centro(c))
+		celle.append_array([Vector3(-40.1, 0, -5.9), Vector3(-40.0, 0, -3.0), Vector3(-39.9, 0, 0.0)])
+		await _vai("il labirinto dei cieli, dalla scala dell'approdo a quella della porta", celle.map(func(q: Vector3) -> Vector3: return fiume_casa.to_global(q)))
 	await _vai("dall'approdo, porta di servizio, zona del personale, infermeria, porta nord", [
 		porta.global_position + porta.global_basis.z * 0.8, porta.global_position - porta.global_basis.z * 1.5,
 		inf.to_global(Vector3(1.6, 0, 3.6)), inf.to_global(Vector3(1.8, 0, 1.6)), inf.to_global(Vector3(0.0, 0, 0.0)),

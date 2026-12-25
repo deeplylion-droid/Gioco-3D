@@ -99,13 +99,33 @@ func _run() -> void:
 	var esito := await _vai(su)
 	check(esito == "", "la strada giusta, dall'approdo alla porta in %.0f s %s" % [(Engine.get_physics_frames() - f0) / 60.0, esito])
 	check(absf(casa.to_local(p.global_position).y) < 0.05, "giù dalla scala, al piano della porta")
+	# il primo incrocio come lo sbaglia chi si fida: dal varco lei arriva, si torna, il falso cambia e il fondale sale
+	GameState.imposta_luci(GameState.Luci.BLACKOUT)
+	p.teleport(casa.to_global(LabirintoCieli.centro("C2") + Vector3.UP * 0.05), 0.0, 0.0)
+	await _passi(20)
+	var chiamata := [false]
+	lab.lei.arriva.connect(func(_q: Vector3) -> void: chiamata[0] = true)
+	check(await _vai(_strada(["C2", "D2", "D1", "C1"]), 3.0) != "", "il primo anello è chiuso dal fondale finché non si torna")
+	p.teleport(casa.to_global(LabirintoCieli.centro("C2") + Vector3.UP * 0.05), 0.0, 0.0)
+	await _passi(20)
+	chiamata[0] = chiamata[0] or lab.lei.fase != AcquaDiLei.Fase.LONTANA
+	await _vai([LabirintoCieli.centro("D2")])
+	await _passi(30)
+	check(chiamata[0], "dal varco sbagliato lei arriva sotto la buca")
+	await _vai([LabirintoCieli.centro("C2")])
+	p.look_at_point(casa.to_global(LabirintoCieli.centro("C1") + Vector3.UP * 1.6))
+	await _passi(40)
+	check(lab.fondali[0].has_meta(&"su"), "tornati e girati dall'altra parte, il foglio cambia e il fondale sale")
+	await _passi(160)
+	lab.lei.abilitata = false
 	for i in 4:
 		var a: Array = LabirintoCieli.ANELLI[i]
 		p.teleport(casa.to_global(LabirintoCieli.centro(a[0]) + Vector3.UP * 0.05), 0.0, 0.0)
 		await _passi(20)
 		var alto := casa.to_local(p.global_position).y
-		var chiuso := await _vai(_strada(a + [a[0]]), 3.0)
-		check(chiuso != "", "l'anello %d la prima volta è chiuso dal fondale" % (i + 1))
+		if i > 0:
+			var chiuso := await _vai(_strada(a + [a[0]]), 3.0)
+			check(chiuso != "", "l'anello %d la prima volta è chiuso dal fondale" % (i + 1))
 		lab.apri_fondale(i + 1)
 		await _passi(160)
 		p.teleport(casa.to_global(LabirintoCieli.centro(a[0]) + Vector3.UP * 0.05), 0.0, 0.0)

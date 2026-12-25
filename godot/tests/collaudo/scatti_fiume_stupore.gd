@@ -206,7 +206,7 @@ func _nomi_extra() -> Dictionary:
 		"bagnetto": _scena.bind("Bagnetto", 3.0, 0), "bagnetto_telo": _scena.bind("Bagnetto", 5.4, 0),
 		"nanna_entra": _galleria.bind(9.0, 6.0, 0.0), "nanna_letti": _galleria.bind(16.0, -52.0, -4.0), "nanna_ritorno": _galleria.bind(41.0, -58.0, -5.0),
 		"nanna_specchio": _nanna.bind(1.2), "nanna_arriva": _nanna.bind(4.3), "nanna_mano": _nanna.bind(6.8), "nanna_colpetti": _nanna.bind(9.0),
-		"nanna_telo": _nanna.bind(10.9), "nanna_presa": _nanna.bind(-1.0), "nanna_mento": _nanna.bind(11.6, Vector2(-6.0, -12.0))}
+		"nanna_telo": _nanna.bind(10.9), "nanna_presa": _nanna.bind(-1.0), "nanna_lembo": _nanna.bind(11.9), "nanna_mento": _nanna.bind(11.6, Vector2(-6.0, -12.0))}
 
 
 ## Un teatrino [param quando] s dopo che si è acceso, al giro [param giro], dalla fermata, guardandolo.
