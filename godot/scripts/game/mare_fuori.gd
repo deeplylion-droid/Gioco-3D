@@ -185,8 +185,21 @@ func _tiranti() -> void:
 			for l: float in [-1.0, 1.0]:
 				var a := Vector3(p.x, sala.chiave - 0.45, p.z) + r * l * 2.6
 				var b := Vector3(su + l * 1.2, y, p.z + d.z * 1.0)
+				# (la staffa parte fuori: dal dorso della volta dove è piena, appena sopra il vetro nelle vetrate. Prima entrava
+				# dal soffitto, e da dentro si vedevano due scaglie azzurre)
+				if SalaSottomarino.di_vetro(s):
+					# (poggia sulla costola che c'è lì, ogni 3 m, con un piedino che finisce nella sua anima)
+					_tubo(st, a + Vector3.UP * 0.10, a + Vector3.UP * 0.5, 0.06, 6)
+					a += Vector3.UP * 0.42
+				else:
+					a += Vector3.UP * (sala.spessore + 0.10)
 				_tubo(st, a, b, 0.13, 8)
-				_tubo(st, a - (b - a).normalized() * 0.25, a + (b - a).normalized() * 0.45, 0.24, 8)
+				_tubo(st, a, a + (b - a).normalized() * 0.45, 0.24, 8)
+				# (chiusa sotto: dal vetro si guarda proprio lì)
+				var v := (b - a).normalized()
+				var x := v.cross(Vector3.UP if absf(v.y) < 0.9 else Vector3.RIGHT).normalized() * 0.24
+				for k in 8:
+					sala._tri(st, [a, a + x.rotated(v, TAU * k / 8.0), a + x.rotated(v, TAU * (k + 1) / 8.0)], -v)
 			_tubo(st, Vector3(p.x, sala.chiave + 0.4, p.z) - r * 2.7, Vector3(p.x, sala.chiave + 0.4, p.z) + r * 2.7, 0.11, 6)
 		s += 12.0
 	_da_st(st, "Tiranti", "ferro", self)
