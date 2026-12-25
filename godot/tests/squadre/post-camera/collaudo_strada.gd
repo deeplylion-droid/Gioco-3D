@@ -2,7 +2,7 @@ extends Node
 ## Collaudo di una zona nuova: la strada vista dagli occhi del giocatore vero, con la zona che gira come nel gioco. Non accende
 ## niente a mano: mette il giocatore su ogni punto, lascia passare un po' di tempo e scatta avanti e indietro.
 ## Uso (render.lock): ... --script res://tests/run.gd -- res://tests/squadre/post-camera/collaudo_strada.gd <cartella> <zona> <stato> [preset] [filtro]
-## Zone: rapide (giorno, notte, dopo), labirinto (strada, anelli, fogli).
+## Zone: rapide (giorno, notte, dopo), labirinto (strada, anelli, fogli, lei).
 
 var cartella := ""
 var p: Player
@@ -127,6 +127,26 @@ func _labirinto(stato: String) -> void:
 		"anelli":
 			for i in 4:
 				await _celle("anello%d" % (i + 1), LabirintoCieli.ANELLI[i], fiume)
+		"lei":
+			# (il bambino dietro la grata del quarto incrocio; poi il giro di lei sotto la griglia, da fermi: tempo svelto fra uno scatto e l'altro)
+			var b := lab.incroci[3].get_node(^"Bambino") as Node3D
+			var c8 := fiume.to_global(LabirintoCieli.centro("C8") + Vector3.UP * 0.05)
+			await _guarda("lei_00_bambino", c8, b.global_position + Vector3.UP * 0.6, 8)
+			for cella: String in ["D5", "A8", "A6", "A4"]:
+				var i := LabirintoCieli.STRADA.find(cella)
+				var poi := LabirintoCieli.centro(LabirintoCieli.STRADA[i + 1])
+				p.teleport(fiume.to_global(LabirintoCieli.centro(cella) + Vector3.UP * 0.05), 0.0, 0.0)
+				p.look_at_point(fiume.to_global(poi + Vector3.UP * 0.2))
+				# (il giro cominciato dov'ero prima finisce, e lei ricomincia da qui)
+				Engine.time_scale = 9.0
+				await _f(150 if cella == "D5" else 16)
+				for k in 5 if cella == "D5" else 2:
+					Engine.time_scale = 9.0
+					await _f(9)
+					Engine.time_scale = 1.0
+					await _f(2)
+					await _salva("lei_%s_%d" % [cella, k])
+					print("lei fase %s in_giro %s a %s" % [lab.lei.fase, lab.lei.in_giro(), lab.lei.punto_luce.snappedf(0.1)])
 		"fogli":
 			for n in lab.incroci:
 				for m: Marker3D in n.find_children("*", "Marker3D", true, false):
