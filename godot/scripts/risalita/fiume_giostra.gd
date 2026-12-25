@@ -8,10 +8,10 @@ const F := preload("res://scripts/risalita/fiume_gioco.gd")
 
 ## La velocità della corrente lungo i tratti (metro, m/s): parte piano, è il primo minuto di meraviglia.
 const PROFILO := {
-	&"Imbarco": [Vector2(0.0, 1.3), Vector2(10.0, 1.7), Vector2(24.0, 2.0)],
-	&"Giusto1": [Vector2(0.0, 2.0)],
-	&"Giusto2": [Vector2(0.0, 2.0), Vector2(22.0, 2.2)],
-	&"Uscita": [Vector2(0.0, 1.8)],
+	&"Imbarco": [Vector2(0.0, 1.3), Vector2(10.0, 2.0), Vector2(18.0, 2.4)],
+	&"Giusto1": [Vector2(0.0, 2.4)],
+	&"Giusto2": [Vector2(0.0, 2.4)],
+	&"Uscita": [Vector2(0.0, 2.4), Vector2(9.0, 2.2), Vector2(16.0, 1.6), Vector2(23.0, 1.2), Vector2(27.0, 1.8), Vector2(34.0, 2.4)],
 }
 ## Il filo: quanto stanno distanti i pali e quanto fuori dal bordo dell'acqua.
 const CAMPATA := 5.2
@@ -105,6 +105,8 @@ func _ingombri() -> Array:
 	for i in 3:
 		var q: Vector3 = casa.to_local((casa.fiume.get_node("Paratia%d" % (i + 1)) as ParatiaFiume).posizione_bersaglio)
 		out.append([Vector2(q.x, q.z), 0.8])
+	if F.NANNA:      # (il muro della Galleria comincia qui: il palo accanto ci finiva dentro)
+		out.append([Vector2(F.MURO_APPRODO, 1.7), 0.55])
 	return out
 
 
@@ -115,6 +117,9 @@ func _posto_palo(t: TrattoFiume, s: float, ingombri: Array) -> Array:
 		var p := casa.to_local(t.punto(ss)) - d.cross(Vector3.UP).normalized() * (F.W * 0.5 + PALO_FUORI)
 		p.y = 0.0
 		if not casa._sulla_banchina(p, 0.12):
+			continue
+		# (niente pali davanti ai teatrini: lì il filo passa alto da una quinta all'altra)
+		if casa.scene.values().any(func(sc: ScenaGiostra) -> bool: return sc._sul_palco(p)):
 			continue
 		if ingombri.any(func(i: Array) -> bool: return (i[0] as Vector2).distance_to(Vector2(p.x, p.z)) < i[1]):
 			continue
@@ -143,12 +148,12 @@ func _tendi_i_fili() -> void:
 			if not nome.begins_with("Sba"):
 				d = Vector3(cos(deg_to_rad(gradi)), 0, sin(deg_to_rad(gradi))) if nome != "Uscita" else c.normalized()
 			var e := d.cross(Vector3.UP).normalized()
-			ancore.append([c + d * (F.CONCA - 0.41) - e * (F.W * 0.5 + 0.4) + Vector3.UP * 3.5, F.CONCA])
+			ancore.append([c + d * (F.CONCA - 0.41) - e * (F.W * 0.5 + 0.4) + Vector3.UP * 3.5, F.CONCA, 0.3])
 			da = F.CONCA + 3.4
 		if nome.begins_with("Sba"):
 			a = F.R - F.VASCA - F.SCIVOLO_L - 0.6
 		elif nome == "Uscita":
-			a = lungo - 1.2
+			a = lungo - 1.2 if not F.NANNA else 5.2      # nella Galleria niente filo: lì ci sono le stelle
 		var n := maxi(1, roundi((a - da) / CAMPATA))
 		for i in n + 1:
 			var q := _posto_palo(t, lerpf(da, a, float(i) / n), ing)
@@ -323,6 +328,9 @@ func _process(delta: float) -> void:
 	var fl: FiumeLento = casa.fiume
 	if fl.a_bordo():
 		_a_bordo = true
+		_tieni_la_lancia(delta, fl)
+		if casa.galleria:
+			_galleria(fl)
 		_t_settori -= delta
 		if _t_settori <= 0.0:
 			_t_settori = 0.15
@@ -336,6 +344,12 @@ func _process(delta: float) -> void:
 		_accendi_tutto()
 	if _a_bordo:
 		_a_bordo = false
+		casa.acqua.calma_in = 2.0
+		casa.acqua.calma_voluta = 0.0
+		_lancia_messa = -1
+		var c := Corpo.di(GameState.player) if is_instance_valid(GameState.player) else null
+		if c:
+			c.lancia(Corpo.Lancia.AUTO)
 		_verde_a(1.0, 1.0)
 	if lucina_di != &"" or filo.in_corsa or fl.arrivato or GameState.player == null or not is_instance_valid(GameState.player):
 		return
@@ -348,6 +362,49 @@ func _process(delta: float) -> void:
 		var f: FiloLampadine.Filo = filo.fili[&"Fila"]
 		var s := (q - _fila_da).dot(_fila_dir)
 		filo.corri([[&"Fila", clampf(s + 1.0, f.s[0], f.s[-1] - 3.0), f.s[-1]]], LUCINA_V, 1.0)
+
+
+## Seduti la lancia sta bassa, in una mano sola (se no copre gli stivali e l'acqua), e torna in mira appena spruzzi, mentre
+## lui attacca e davanti ai dischi.
+var _in_mira := 0.0
+var _lancia_messa := -1
+
+
+func _tieni_la_lancia(delta: float, fl: FiumeLento) -> void:
+	if casa.ninna and casa.ninna.in_corso():
+		_lancia_messa = -1
+		return
+	var pack := fl.giocatore.water_pack
+	_in_mira = maxf(0.0, _in_mira - delta)
+	if pack and pack.is_spraying or arrivi.in_corso in [FiumeArrivi.Arrivo.MANO, FiumeArrivi.Arrivo.DIETRO]:
+		_in_mira = 1.6
+	var vuole := Corpo.Lancia.AUTO if _in_mira > 0.0 else Corpo.Lancia.UNA_MANO
+	if vuole != _lancia_messa:
+		_lancia_messa = vuole
+		var c := Corpo.di(fl.giocatore)
+		if c:
+			c.lancia(vuole)
+
+
+## Entrando nella Galleria: clac, la luce nera, le stelle a onda, e il carillon che si scarica. Uscendo resta accesa.
+const CALMA_GALLERIA := 0.82
+var _carillon := false
+
+
+func _galleria(fl: FiumeLento) -> void:
+	var dentro := StringName(fl.tratto.name) == &"Uscita" and fl.s > 8.2
+	if dentro and not _carillon:
+		_carillon = true
+		casa.galleria.si_accende()
+		# (qui dentro il pelo è già quasi fermo: il cielo si specchia per tutta la strada)
+		casa.acqua.calma_in = 5.0
+		casa.acqua.calma_voluta = CALMA_GALLERIA
+		Audio.suona(&"carillon_ninna", casa.to_global(Vector3(GalleriaNanna.ISOLA, 0.6, 14.0)), 2.0)
+	elif not dentro and _carillon and StringName(fl.tratto.name) != &"Uscita":
+		_carillon = false
+		casa.galleria.spegni()
+		casa.acqua.calma_in = 2.0
+		casa.acqua.calma_voluta = 0.0
 
 
 # --- i settori ----------------------------------------------------------------------------------------------

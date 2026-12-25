@@ -31,6 +31,8 @@ const OMBRA_INDIETRO := -0.016
 
 ## Le ombre vere e la settima ombra (falso: ognuno la sua, e niente di lei).
 @export var ombre_vere := true
+## La sagoma di lei sul soffitto. Spenta di serie: nel finale scritto da tunnel_finale.md l'ombra dalle tue spalle la fa la squadra tunnel.
+@export var ombra_di_lei := false
 @export var luce_energia := 7.0
 @export var luce_portata := 7.5
 
@@ -87,7 +89,7 @@ func _ready() -> void:
 	# (il ritaglio di lei sta a 18 cm dalla luce: col margine di serie l'ombra si bucava)
 	lanterna.luce.shadow_bias = 0.014
 	lanterna.luce.shadow_normal_bias = 0.5
-	if ombre_vere:
+	if ombra_di_lei:
 		_crea_lei()
 
 

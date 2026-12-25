@@ -88,6 +88,8 @@ void fragment() {
 	float f1 = texture(rumore, vec2(UV.x * 5.0, (vs - corsa_acqua) * 0.075)).r;
 	float f2 = texture(rumore, vec2(UV.x * 11.0 + 0.4, (vs - corsa_acqua * 1.22) * 0.13)).r;
 	float letto = smoothstep(mix(0.92, 0.55, acqua), mix(1.0, 0.86, acqua), fondo) * step(0.02, acqua);
+	// il bagnato ai lati e' a chiazze, con dei buchi: non una raggiera
+	letto *= max(smoothstep(0.80, 0.90, fondo), smoothstep(0.50, 0.62, texture(rumore, vec2(UV.x * 3.0 + 0.7, (vs - corsa_acqua * 0.35) * 0.21)).r));
 	float schiuma = letto * smoothstep(0.62, 0.86, f1 * 0.6 + f2 * 0.55);
 	float riv = texture(rumore, vec2(UV.x * 23.0, (vs + TIME * 1.3) * 0.02)).r;
 	float gocce = acqua * smoothstep(0.66, 0.80, riv) * (1.0 - letto);

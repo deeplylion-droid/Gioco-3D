@@ -18,6 +18,8 @@ const VOCI := [
 
 var _cursori := {}       # chiave -> HSlider
 var _etichette := {}     # chiave -> Label con la percentuale
+var _ascolto: OptionButton
+var _colpi: CheckButton
 
 
 func _ready() -> void:
@@ -54,6 +56,8 @@ func _ready() -> void:
 			var a := _audio()
 			if cambiato and a:
 				a.call(&"prova_volume", chiave))
+	if audio and audio.get(&"missaggio"):
+		_aggiungi_ascolto(audio)
 	var nota := Label.new()
 	nota.text = "I volumi si salvano da soli."
 	nota.add_theme_font_size_override("font_size", 18)
@@ -72,6 +76,30 @@ func _ready() -> void:
 	if audio and audio.has_signal(&"volume_cambiato"):
 		audio.connect(&"volume_cambiato", _su_volume_cambiato)
 	aggiorna()
+
+
+## Cuffie, casse o notte (quanta distanza c'è fra il piano e il forte), e i colpi attenuati.
+func _aggiungi_ascolto(audio: Node) -> void:
+	var riga := HBoxContainer.new()
+	var nome := Label.new()
+	nome.text = "Come ascolti"
+	nome.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	riga.add_child(nome)
+	var o := OptionButton.new()
+	o.name = "Ascolto"
+	for v in ["Cuffie", "Casse", "Notte"]:
+		o.add_item(v)
+	riga.add_child(o)
+	add_child(riga)
+	var c := CheckButton.new()
+	c.name = "ColpiAttenuati"
+	c.text = "Colpi attenuati"
+	add_child(c)
+	_ascolto = o
+	_colpi = c
+	var ascolti: Array = audio.get(&"ASCOLTI")
+	o.item_selected.connect(func(i: int) -> void: _audio().call(&"imposta_ascolto", ascolti[i]))
+	c.toggled.connect(func(v: bool) -> void: _audio().call(&"imposta_ascolto", _audio().get(&"ascolto"), v))
 
 
 ## Chiuso il menu, il pannello si stacca dall'autoload Audio (che resta): niente chiamate a un pannello che non c'è più.
@@ -96,6 +124,9 @@ func aggiorna() -> void:
 		s.value = roundf(v * 100.0)
 		s.set_block_signals(false)
 		(_etichette[chiave] as Label).text = "%d%%" % roundi(s.value)
+	if a and _ascolto:
+		_ascolto.select((a.get(&"ASCOLTI") as Array).find(a.get(&"ascolto")))
+		_colpi.set_pressed_no_signal(bool(a.get(&"colpi_attenuati")))
 
 
 func _audio() -> Node:

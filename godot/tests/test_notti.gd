@@ -125,6 +125,19 @@ func _run() -> void:
 			media += im.get_pixel(x, y).get_luminance() / 9216.0
 	check(media * 255.0 > 12.0, "e la foto non è mai nera (%.0f su 255)" % (media * 255.0))
 	GameState.reset_progress()
+	print("Il pastello dopo dieci minuti di pausa")
+	check(PastelloCheRotola.rotola(g) == null or g.is_on_floor(), "solo coi piedi per terra")
+	_scatola(scena, Vector3(0, -0.1, 0), Vector3(12, 0.2, 12))
+	g.global_position = Vector3(0, 0.02, 0)
+	await _fisica(30)
+	var pa := PastelloCheRotola.rotola(g)
+	check(pa != null, "rotola")
+	if pa:
+		var da := pa.global_position.distance_to(g.global_position)
+		for i in 200:
+			await get_tree().process_frame
+		var a := pa.global_position.distance_to(g.global_position)
+		check(da > 1.3 and a < 0.6 and absf(pa.global_position.y - PastelloCheRotola.RAGGIO) < 0.002, "da %.1f m fino ai piedi (%.2f m), appoggiato per terra" % [da, a])
 	print("RISULTATO: %d controlli ok, %d falliti" % [_ok, _ko])
 	get_tree().quit(1 if _ko > 0 else 0)
 

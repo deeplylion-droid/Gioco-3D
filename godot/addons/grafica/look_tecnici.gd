@@ -13,10 +13,16 @@ extends Node3D
 ## Va messo come figlio della radice di tecnici.tscn (scenes/tecnici/luci_tecnici.tscn).
 
 signal stato_cambiato(stato: Stato)
+## Le luci della build di stupore hanno cambiato fase (nave, festa, nero, lei, muore).
+signal fase_cambiata(fase: StringName)
 
 enum Stato { PRIMA_DEL_RISVEGLIO, FLASH, BLACKOUT }
 
+const NELLA_NAVE := Transform3D(Basis(Vector3(0, 0, 1), Vector3(0, 1, 0), Vector3(-1, 0, 0)), Vector3(0, -9.05, 1.36))
 const NEON_SCRIPT := preload("res://addons/grafica/neon.gd")
+
+## Vero: le luci della 0.6.1 (neon fiochi, flash bianco, rosse alte), per tornare indietro.
+static var piano_061 := false
 
 ## La radice di tecnici.tscn (con Ambienti/ dentro). Vuoto: il genitore.
 @export var percorso_tecnici := NodePath()
@@ -46,6 +52,11 @@ const NEON_SCRIPT := preload("res://addons/grafica/neon.gd")
 @export var ambiente_blackout := 0.0
 
 var stato := Stato.PRIMA_DEL_RISVEGLIO
+## La fase delle luci nuove (vedi LuciBuio), e chi le fa.
+var fase := &"nave"
+var buio: LuciBuio
+## Vero mentre la regia del risveglio comanda le luci: i cambi di GameState.luci non le toccano.
+var copione := false
 var ambiente: Environment
 
 var _tecnici: Node3D
@@ -64,6 +75,7 @@ var _flash_resta := 0.0
 var _dopo_flash := Stato.BLACKOUT
 var _zona := AABB()
 var _dentro := false
+var _lumini_messi := 0
 var _cam_env_prima: Environment
 var _sale_flash: Array = []
 
@@ -81,15 +93,24 @@ func _prepara() -> void:
 		return
 	_zona = _aabb(ambienti).grow(0.5)
 	_crea_ambiente()
+	var z := ZonaLuce.nuova(&"tecnici", _zona)
+	add_child(z)
+	z.global_transform = Transform3D.IDENTITY
 	_prepara_neon(ambienti)
 	_prepara_emergenza(ambienti)
 	_prepara_quadri(ambienti)
 	_prepara_monitor(ambienti)
 	_prepara_emissioni(ambienti)
+	if not piano_061:
+		buio = LuciBuio.new()
+		buio.name = "Buio"
+		_tecnici.add_child(buio)
+		buio.costruisci(ambienti.get_node(^"SalaPompe") as Node3D)
 	if crea_gi:
 		for stanza in ambienti.get_children():
 			if stanza is Node3D and _aabb(stanza).size != Vector3.ZERO:
 				_crea_gi(stanza)
+	_metti_lumini.call_deferred()
 	# Le altre luci della scena dei tecnici fuori da Ambienti (LuceLeva): non a batteria.
 	for c in _tecnici.get_children():
 		if c is Light3D:
@@ -106,6 +127,39 @@ func _prepara() -> void:
 		imposta_stato(stato_iniziale)
 
 
+## Una parte arrivata dopo (il raccordo: RaccordoARichiesta), già passata da tecnici.gd: prende neon, rosse, emissioni e
+## GI come il resto, nello stato di adesso. Prima di [method _prepara] non fa niente (ci pensa lei).
+func aggiungi(parte: Node3D) -> void:
+	if ambiente == null:
+		return
+	_zona = _aabb(_tecnici.get_node(^"Ambienti") as Node3D).grow(0.5)
+	_prepara_neon(parte)
+	_prepara_emergenza(parte)
+	_prepara_emissioni(parte)
+	if crea_gi:
+		_crea_gi(parte)
+	for l in parte.find_children("*", "Light3D", true, false):
+		l.set_meta(&"risveglio_ignora", true)
+	if stato != Stato.FLASH:
+		imposta_stato(stato)
+
+
+## I lumini da notte dei tecnici: ai piedi della scala che sale dalla sala pompe e nel magazzino dei gonfiabili. (dopo un fotogramma di fisica: si fissano al muro con un raggio)
+func _metti_lumini() -> void:
+	if not LuminoNotte.attivi:
+		return
+	await get_tree().physics_frame
+	await get_tree().physics_frame
+	if not is_inside_tree():
+		return
+	# (i punti sono quelli della nave intera; NELLA_NAVE è dove stanno i tecnici in sala_principale.tscn)
+	var tr := _tecnici.global_transform * NELLA_NAVE.affine_inverse()
+	# (0 e 2: l'1, nel corridoio del personale, è della Risalita)
+	for q in [[Vector3(-0.95, -8.58, 53.55), Vector3.FORWARD], [Vector3(-15.35, 0.47, 27.2), Vector3.RIGHT]]:
+		LuminoNotte.metti(self, tr * (q[0] as Vector3), tr.basis * (q[1] as Vector3), _lumini_messi * 2)
+		_lumini_messi += 1
+
+
 func _game_state() -> Node:
 	var gs := get_node_or_null(^"/root/GameState")
 	return gs if gs and &"luci" in gs else null
@@ -113,6 +167,14 @@ func _game_state() -> Node:
 
 ## Mette le luci in uno stato. Il FLASH resta acceso finché non arriva un altro stato.
 func imposta_stato(nuovo: Stato) -> void:
+	if buio:
+		stato = nuovo
+		if not copione:
+			imposta_fase([&"nave", &"festa", &"muore"][nuovo])
+		if nuovo == Stato.FLASH:
+			_flash_della_sala()
+		stato_cambiato.emit(stato)
+		return
 	if nuovo == Stato.FLASH:
 		_accendi_tutto()
 		return
@@ -148,6 +210,87 @@ func imposta_stato(nuovo: Stato) -> void:
 	ambiente.ambient_light_energy = ambiente_servizio if prima else ambiente_blackout
 	ambiente.volumetric_fog_density = 0.02 if prima else 0.03
 	stato_cambiato.emit(stato)
+
+
+## Le luci nuove, fase per fase: nave (ferma, prima della leva), festa, nero, lei, muore.
+## [param secondi]: in quanto ci si arriva.
+func imposta_fase(nuova: StringName, secondi := 0.0) -> void:
+	if buio == null:
+		return
+	fase = nuova
+	buio.fase(nuova, secondi)
+	var cuore := _tecnici.get(&"cuore") as CuorePompe
+	if cuore:
+		cuore.faro(nuova in [&"nave", &"festa"])
+		if nuova in [&"nero", &"lei", &"muore"]:
+			cuore.spegni()
+	var festa := nuova == &"festa"
+	var muore := nuova == &"muore"
+	for i in _neon.size():
+		var n := _neon[i]
+		if festa:
+			_energia_neon(n, LuciBuio.finale(LuciBuio.FESTA, 0.5), LuciBuio.FESTA, 1.0)
+			n.call(&"accendi", 0)
+			n.call(&"_applica", 1.0)
+		else:
+			n.call(&"spegni", false)
+		_vetro_neon(n, festa)
+	# le rosse a muro del modello: nella sala pompe solo il vetro e un alone (la luce la fanno quelle basse), altrove
+	# com'erano
+	for i in _emergenza.size():
+		var l := _emergenza[i]
+		l.visible = muore
+		l.light_energy = _energie_emergenza[i] * (0.3 if _in_sala(l) else 1.0)
+	for m in _vetri_emergenza:
+		m.emission_energy_multiplier = m.get_meta(&"piena", 14.0) if muore else 0.0
+	for q in _quadri:
+		q.visible = festa or nuova == &"nave"
+		q.light_energy = energia_quadri * (2.0 if festa else 0.5)
+	if _portello:
+		_portello.visible = nuova == &"nave"
+		_portello.light_energy = LuciBuio.finale(_portello.light_color, 3.6)
+	for l in _altre:
+		l.visible = festa or nuova == &"nave"
+	for e in _emissioni_servizio:
+		(e[0] as BaseMaterial3D).emission_energy_multiplier = e[1] * (1.0 if festa else (0.25 if nuova == &"nave" else 0.0))
+	_monitor(muore)
+	ambiente.ambient_light_energy = {&"nave": 0.07, &"festa": 0.05, &"muore": 0.03}.get(nuova, 0.0)
+	ambiente.volumetric_fog_density = {&"nave": 0.022, &"festa": 0.012, &"muore": 0.028}.get(nuova, 0.018)
+	_ricattura()
+	fase_cambiata.emit(nuova)
+
+
+func _in_sala(l: Node3D) -> bool:
+	return (_tecnici.get_node(^"Ambienti/SalaPompe") as Node3D).is_ancestor_of(l)
+
+
+## Le sonde dei riflessi sono UPDATE_ONCE: spostate di un millimetro si rifanno con le luci nuove.
+var _passo_sonde := 0.001
+
+
+func _ricattura() -> void:
+	_passo_sonde = -_passo_sonde
+	for s in _tecnici.find_children("*", "ReflectionProbe", true, false):
+		(s as ReflectionProbe).position.y += _passo_sonde
+	# (il GI cancella il riflesso che l'acqua si calcola da sola: qui passa dall'emissione, se no il cuore non si specchia)
+	for corpo in _tecnici.get_node(^"Acqua").find_children("*", "Node3D", true, false):
+		if corpo is WaterBody and corpo.get(&"material"):
+			(corpo.get(&"material") as ShaderMaterial).set_shader_parameter("riflesso_in_emissione", 1.0)
+	# e l'acqua della vasca, che si riflette addosso la stanza com'era (WaterEnvCapture): si rifà dopo che le luci si
+	# sono assestate
+	if _riflesso_t <= 0.0:
+		_riflesso_t = 0.7
+
+
+var _riflesso_t := 0.0
+
+
+
+func _rifai_riflesso() -> void:
+	for corpo in _tecnici.get_node(^"Acqua").find_children("*", "Node3D", true, false):
+		var c = corpo.get(&"_env_capture")
+		if c != null and is_instance_valid(c) and (corpo as Node3D).is_visible_in_tree():
+			c.call(&"capture", corpo)
 
 
 ## Un attimo in cui si accende tutto, poi [param poi]. Con GameState passa da lì (così
@@ -186,13 +329,17 @@ func _accendi_tutto() -> void:
 		(e[0] as BaseMaterial3D).emission_energy_multiplier = e[1]
 	_monitor(false)
 	ambiente.ambient_light_energy = ambiente_flash
+	_flash_della_sala()
+	stato_cambiato.emit(stato)
+
+
+func _flash_della_sala() -> void:
 	# La sala grande: se il ripiego LuciRisveglio è spento, il flash lo fa la LookSala.
 	var ripiego := get_tree().current_scene.find_child("LuciRisveglio", true, false) if get_tree().current_scene else null
 	if ripiego == null or not bool(ripiego.get(&"attivo")):
 		for s in get_tree().get_nodes_in_group(&"look_sala"):
 			if s.has_method(&"flash"):
 				s.call(&"flash", maxf(_flash_resta, durata_flash))
-	stato_cambiato.emit(stato)
 
 
 func _process(delta: float) -> void:
@@ -206,12 +353,17 @@ func _process(delta: float) -> void:
 				imposta_stato(_dopo_flash)
 	if _luce_monitor and _luce_monitor.visible:
 		_luce_monitor.light_energy = energia_monitor * randf_range(0.6, 1.0)
+	if _riflesso_t > 0.0:
+		_riflesso_t -= delta
+		if _riflesso_t <= 0.0 and _dentro:
+			_rifai_riflesso()
 	_aggiorna_zona()
 
 
 # --- Preparazione -----------------------------------------------------------------------------
 
 func _prepara_neon(ambienti: Node3D) -> void:
+	var da := _neon.size()
 	# I tubi che tecnici.gd ha già fatto diventare Neon...
 	for n in ambienti.find_children("*", "Node3D", true, false):
 		if n.get_script() == NEON_SCRIPT or (n.get_script() and String(n.get_script().get_global_name()) == "Neon"):
@@ -237,13 +389,14 @@ func _prepara_neon(ambienti: Node3D) -> void:
 		neon.add_child(luce)
 		genitore.add_child(neon)
 		_neon.append(neon)
-	for n in _neon:
+	for n in _neon.slice(da):
 		_rifai_neon(n)
 		for l in n.find_children("*", "Light3D", true, false):
 			var luce := l as Light3D
 			luce.shadow_enabled = true
 			luce.shadow_blur = 1.5
 			luce.light_volumetric_fog_energy = 0.4
+			RegiaLuce.ruolo(luce, &"chiave")   # la luce piena, il tubo al 40% (VarianteLuci)
 			luce.light_specular = 0.4
 			if luce is OmniLight3D:
 				(luce as OmniLight3D).omni_range = 8.0
@@ -395,6 +548,7 @@ func _prepara_quadri(ambienti: Node3D) -> void:
 		s.light_size = 0.05
 		s.light_specular = 0.6
 		s.light_volumetric_fog_energy = 0.3
+		RegiaLuce.ruolo(s, &"accento")
 		_quadri.append(s)
 
 

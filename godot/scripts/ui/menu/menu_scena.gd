@@ -78,6 +78,8 @@ var sguardo := 0.0
 var qualcuno_arriva := false
 var lampi := 0
 var tentacoli: MenuTentacoli
+## Quante bussate hanno suonato (per i test).
+var suonati := 0
 
 var acqua: WaterBody
 var sotto: UnderwaterEffect
@@ -88,7 +90,7 @@ var _logo_mat: ShaderMaterial
 var _fasci: Array[ShaderMaterial] = []
 var _pulviscolo: ShaderMaterial
 var _t := 0.0
-var vivo: CorpoVivo
+var vivo: CorpoLei
 var _accesa := false
 var _faretto_occhio: SpotLight3D
 var _posto := Transform3D.IDENTITY
@@ -300,9 +302,10 @@ func _vene_di_lei() -> void:
 		return
 	_posto = statua.global_transform
 	statua.idle_channel_light = MenuRegia.CAMPANA_SPENTA
-	# lo stesso corpo di tutto il gioco (CorpoVivo): sul piedistallo è una bambola, con l'acqua addosso è viva
+	# lo stesso corpo di tutto il gioco (CorpoLei): sul piedistallo è una bambola, con l'acqua addosso è viva
 	vivo = statua.vivo
 	if vivo:
+		vivo.segue_umore = false      # (qui la regia è del titolo, non della sua mente)
 		vivo.stato(&"bambola", 0.01)
 		vivo.mette(&"luce", 0.0, 0.01)
 	var ten := _materiale_tentacoli()
@@ -660,6 +663,18 @@ func suona(nome: StringName, db: float) -> void:
 	var audio := get_node_or_null(^"/root/Audio")
 	if audio and CATALOGO.SUONI.has(nome):
 		audio.call(&"suona", nome, null, db)
+		return
+	# lo stesso file del finale (FinaleCulla._suona), finché non è nel catalogo
+	var mio := "res://audio/finale/%s.ogg" % nome
+	if audio and ResourceLoader.exists(mio):
+		var p := AudioStreamPlayer.new()
+		p.stream = load(mio)
+		p.volume_db = db + (-4.0)
+		p.bus = &"Effetti" if AudioServer.get_bus_index(&"Effetti") >= 0 else &"Master"
+		p.finished.connect(p.queue_free)
+		add_child(p)
+		p.play()
+		suonati += 1
 
 
 func _su_lampo(_forza: float) -> void:

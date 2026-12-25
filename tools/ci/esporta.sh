@@ -12,6 +12,8 @@ if ! command -v xvfb-run > /dev/null || ! ls /usr/share/vulkan/icd.d/lvp_icd*.js
   sudo apt-get install -y -qq mesa-vulkan-drivers xvfb > /dev/null
 fi
 esporta() {
+  # (le scene già convertite da un'esportazione di prima non passano più dalla cottura: 16 shader invece di 158)
+  rm -rf godot/.godot/exported
   xvfb-run -a -s "-screen 0 320x180x24" godot --path godot --rendering-driver vulkan --export-release "$@" 2>&1 | tee build/esporta.log
   local cotti; cotti=$(grep -c "vulkan.cache" build/esporta.log || true)
   echo "shader cotti nel pacchetto: $cotti"
@@ -34,9 +36,9 @@ case "$1" in
     esporta "Windows Portatile" ../build/windows_unico/JillyJubilee.exe
     test "$(stat -c %s build/windows_unico/JillyJubilee.exe)" -gt 100000000
     python3 tools/verifica_pck.py build/windows_unico/JillyJubilee.exe 0
-    # GitHub non accetta file di Release sopra i 2 GiB: l'exe unico si pubblica solo sotto 2,1 GB,
+    # GitHub non accetta file di Release sopra i 2 GiB (2147 MB): l'exe unico si pubblica solo sotto 2140 MB,
     # altrimenti resta solo lo zip (docs/tecnico/peso_build.md: cosa si può alleggerire).
-    LIMITE_EXE=2100000000
+    LIMITE_EXE=2140000000
     PESO_EXE=$(stat -c %s build/windows_unico/JillyJubilee.exe)
     if [ "$PESO_EXE" -lt "$LIMITE_EXE" ]; then
       mv build/windows_unico/JillyJubilee.exe "build/release/JillyJubilee-windows-v$V.exe"

@@ -164,7 +164,8 @@ func _run() -> void:
 	check(viste.all(func(u): return String(u.fill_pigment) != WaterMix.ROSA), "solo sotto pozze piene")
 	check(giro["di_fila"], "da una pozza a una accanto, senza salti")
 	check(giro["vicinanza"] > 0.05, "e il canto sale da sotto (vicinanza fino a %.2f)" % giro["vicinanza"])
-	check(giro["energia_centro_min"] >= 0.5 and giro["salti"] == 0,
+	# (la sua luce adesso batte e cambia forza con lei, AcquaDiLei.luce_sotto: accesa, non più fissa)
+	check(giro["energia_centro_min"] >= 0.25 and giro["salti"] == 0,
 		"la luce non salta, ed è accesa al centro di ogni pozza dove passa (energia minima lì %.2f, salti %d)" % [giro["energia_centro_min"], giro["salti"]])
 	# (sotto i bordini il motore la abbassa in 0,25 s: com'è, per decisione del coordinatore la luce che gira resta
 	# così; qui solo la misura)
@@ -221,7 +222,7 @@ func _run() -> void:
 	check(t == _piu_vicina(), "punta la pozza piena del bordo più vicina al giocatore (%s)" % t.name)
 	check(_dist_uscita() <= lei.portata_effettiva(), "il giocatore è a portata (%.1f m)" % _dist_uscita())
 	var pr := await _aspetta(F.PRESA, acqua.avviso + 5.0)
-	check(not pr.is_empty() and lei.prese == 1 and GameState.is_dying and GameState.last_death_cause == &"medusa",
+	check(not pr.is_empty() and lei.prese == 1 and GameState.is_dying and GameState.last_death_cause == &"medusa_sotto",
 		"resta lì: esce e lo prende, si muore (%s)" % GameState.last_death_cause)
 	await _frames(int((lei.opaco_tempo + 0.1) * 60))
 	check(not lei.liquido_trasparente_alla_presa and _estinzione(t) >= 0.95 * lei.opaco_estinzione,
@@ -463,6 +464,8 @@ func _fine() -> void:
 
 ## Una stanza nuova (lei com'era all'inizio della partita se [param dimostrativa], se no la prima volta è già passata).
 func _nuova_stanza(dimostrativa := true) -> void:
+	# (la stanza si rifà senza passare dalla ripartenza, che nel gioco ridà la camera al giocatore dopo una morte)
+	RegiaCamera.azzera()
 	var vecchia := get_node_or_null(^"StanzaPozzeProva")
 	if vecchia:
 		vecchia.name = "Vecchia"
@@ -635,7 +638,8 @@ func _segui_luce(f: F, secondi: float) -> Dictionary:
 			out["salti"] += 1
 		prima = q
 		out["vicinanza"] = maxf(out["vicinanza"], acqua.vicinanza)
-		var en: float = AcquaDiLei._luce.light_energy / AcquaDiLei.LUCE_SOTTO
+		# (rispetto a quanto è accesa in questo specchio: dal 24 dicembre nelle pozze è la metà, brilla il liquido)
+		var en: float = AcquaDiLei._luce.light_energy / acqua.luce_sotto()
 		if Engine.get_physics_frames() - t0 > 90:
 			out["energia_min"] = minf(out["energia_min"], en)
 		# sotto un bordino (la striscia di 10 cm fra due pozze): quanto è accesa lì

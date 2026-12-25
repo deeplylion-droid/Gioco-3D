@@ -1,0 +1,4 @@
+{
+	"tetti": {"texture_mb": 110},
+	"perche": "Coordinatore, 24 dicembre (0.7.0): 103,2 MB contro i 34 della 0.6.1. 69 sono la libreria comune delle superfici (addons/superfici: due serie di texture da 26,6 e tre immagini da 5,3), che il tunnel usa per il guscio e le costole delle vetrate e che servono anche alla camera stagna e al finale. Le altre pesano al massimo 2,7 MB l'una."
+}

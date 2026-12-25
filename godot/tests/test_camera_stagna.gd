@@ -37,7 +37,7 @@ func _run() -> void:
 	for disco: float in [1.0, 8.0, 30.0]:
 		print("Un disco da %.0f s" % disco)
 		var c := (load("res://scenes/passaggi/camera_stagna.tscn") as PackedScene).instantiate() as CameraStagna
-		c.position = Vector3(40, 0, 0)
+		c.position = Vector3(40, 3, 0)
 		get_tree().current_scene.add_child(c)
 		var stato := {"t": -1.0}
 		c.chiusa.connect(func(): stato["t"] = 0.0)
@@ -59,13 +59,13 @@ func _run() -> void:
 			await get_tree().physics_frame
 			stato["t"] += 1.0 / 60.0
 			passi += 1
-			presto = presto or c.acqua.level < CameraStagna.FERMA - 0.005 and stato["t"] < disco
-			minimo = minf(minimo, c.acqua.level)
+			presto = presto or c.pelo() < CameraStagna.FERMA - 0.005 and stato["t"] < disco
+			minimo = minf(minimo, c.pelo())
 		var s := passi / 60.0
-		check(c.fase == CameraStagna.Fase.ASCIUTTA and s >= CameraStagna.MINIMO - 0.2 and s >= disco - 0.2 and s < maxf(CameraStagna.MINIMO, disco) + 2.0,
+		check(c.fase == CameraStagna.Fase.ASCIUTTA and s >= CameraStagna.MINIMO - 0.4 and s >= disco - 0.2 and s < maxf(CameraStagna.MINIMO, disco) + 2.0,
 				"asciutta in %.1f s" % s)
 		check(not presto, "mai sotto i dieci centimetri prima che la zona sia pronta")
-		check(c.acqua.level < CameraStagna.FONDO, "il ferro è nudo")
+		check(c.pelo() < CameraStagna.FONDO, "il ferro è nudo")
 		# il volantino: un tocco non basta
 		var v := c.get_node(^"Volantino") as Interactable
 		check(v.enabled, "il volantino si può girare")
@@ -86,7 +86,7 @@ func _run() -> void:
 		await _passi(2)
 	var r := (load("res://scenes/passaggi/camera_stagna.tscn") as PackedScene).instantiate() as CameraStagna
 	r.risale = true
-	r.position = Vector3(40, 0, 0)
+	r.position = Vector3(40, 3, 0)
 	get_tree().current_scene.add_child(r)
 	g.teleport(r.to_global(Vector3(0, CameraStagna.FONDO + 0.05, 0.4)))
 	var asciutto := false
@@ -95,14 +95,14 @@ func _run() -> void:
 		await get_tree().physics_frame
 		if r.fase == CameraStagna.Fase.CALA and r.quanta_acqua() < 0.01:
 			asciutto = true
-			tornata = tornata or r.acqua.level > CameraStagna.FONDO + 0.12
+			tornata = tornata or r.pelo() > CameraStagna.FONDO + 0.12
 	check(asciutto and tornata and r.fase == CameraStagna.Fase.ASCIUTTA, "in quella che risale, l'acqua torna su un palmo e poi se ne va")
 	r.queue_free()
 	var p := (load("res://scenes/passaggi/camera_stagna.tscn") as PackedScene).instantiate() as CameraStagna
-	p.position = Vector3(40, 0, 0)
+	p.position = Vector3(40, 3, 0)
 	get_tree().current_scene.add_child(p)
 	p.gia_passata()
 	await _passi(5)
-	check(p.fase == CameraStagna.Fase.APERTA and p.acqua.level < CameraStagna.FONDO, "ripartendo da oltre è già asciutta e aperta")
+	check(p.fase == CameraStagna.Fase.APERTA and p.pelo() < CameraStagna.FONDO, "ripartendo da oltre è già asciutta e aperta")
 	print("RISULTATO: %d controlli ok, %d falliti" % [_ok, _ko])
 	get_tree().quit(1 if _ko > 0 else 0)

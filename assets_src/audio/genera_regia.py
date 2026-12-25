@@ -138,6 +138,61 @@ def bagnato(rng):
     return fade(trim_silence(out), 0, 0.05)
 
 
+def radio_tre_note(rng):
+    """La radio dello stanzino: un clic, il fruscio che cerca, tre note della sigla dentro un altoparlante da due soldi, clic."""
+    dur = 3.6
+    n = n_of(dur)
+    tt = t_axis(n)
+    fruscio = bp(white(n, rng), 500, 4200, 2) * (0.25 + 0.75 * np.clip(smooth_noise(n, 3.0, rng), 0, 1))
+    mus = np.zeros(n)
+    for t0, m, d in ((1.05, E5, 0.62), (1.70, G5, 0.62), (2.36, C6 + 0.55, 0.85)):
+        k = n_of(d)
+        t = t_axis(k)
+        f = hz(m) * (1 + 0.006 * np.sin(2 * np.pi * 5.1 * t))
+        x = np.sin(2 * np.pi * np.cumsum(f) / 48000)
+        x = np.sign(x) * np.abs(x) ** 0.6 * env_points([(0, 0), (0.02, 1), (d * 0.7, 0.7), (d, 0)], k)
+        mix_into(mus, x * 0.5, n_of(t0))
+    x = fruscio * env_points([(0, 0.0), (0.06, 1.0), (0.9, 0.7), (1.1, 0.28), (3.2, 0.3), (3.35, 0), (dur, 0)], n) * 0.45 + mus
+    x = bp(np.tanh(x * 2.2), 420, 3100, 2)
+    for t0, g in ((0.0, 0.8), (3.34, 1.0)):
+        k = n_of(0.03)
+        mix_into(x, bp(white(k, rng), 900, 6000, 2) * env_ad(k, 0.0005, 0.010) * g, n_of(t0))
+    return fade(x, 0, 0.05)
+
+
+def anta(rng):
+    """Un'anta di lamiera che si chiude piano e scatta."""
+    out = np.zeros(n_of(1.5))
+    k = n_of(0.75)
+    t = t_axis(k)
+    f = 310 + 90 * np.sin(2 * np.pi * 0.7 * t) + 40 * smooth_noise(k, 9, rng)
+    cig = np.sin(2 * np.pi * np.cumsum(f) / 48000) * np.clip(smooth_noise(k, 26, rng), 0, 1) * env_points([(0, 0), (0.2, 0.6), (0.75, 0)], k)
+    mix_into(out, bp(cig, 250, 2400, 2) * 0.22, 0)
+    e = np.zeros(n_of(0.7))
+    j = n_of(0.012)
+    e[:j] = white(j, rng) * env_ad(j, 0.0004, 0.006)
+    x = resonator_bank(e, np.array([188, 322, 515, 890, 1480, 2300]), np.array([.28, .22, .16, .1, .07, .04]), np.array([1, .8, .6, .5, .35, .2]))
+    mix_into(out, _norm(x) * 0.8, n_of(0.74))
+    return fade(out, 0, 0.1)
+
+
+def pallone(rng):
+    """Un pallone gonfiabile che rotola sulle piastrelle bagnate: la plastica che si appiccica e si stacca, l'aria dentro."""
+    dur = 4.4
+    n = n_of(dur)
+    out = np.zeros(n)
+    t = 0.0
+    while t < 3.9:
+        v = 1 - t / 4.3
+        k = n_of(0.05)
+        c = bp(white(k, rng), 500, 2600, 2) * env_ad(k, 0.002, 0.018) * rng.uniform(0.15, 0.4)
+        c += np.sin(2 * np.pi * rng.uniform(120, 165) * t_axis(k)) * env_ad(k, 0.004, 0.035) * rng.uniform(0.2, 0.5)
+        mix_into(out, c * (0.35 + 0.65 * v), n_of(t))
+        t += rng.uniform(0.05, 0.10) / max(v, 0.12)
+    aria = bp(white(n, rng), 130, 420, 2) * env_points([(0, 0), (0.4, 0.5), (3.9, 0.0), (dur, 0)], n)
+    return fade(lp(out + aria * 0.4, 3000), 0, 0.2)
+
+
 def scrivi_stereo(nome, sd, **kw):
     x = np.stack(sd, axis=1)
     salva(CART, nome, x, **kw)
@@ -152,6 +207,9 @@ def main():
                   fonte='sintesi', nota='dopo lo show: l\'ultima nota giusta')
     salva(CART, 'cerotto_strappo', strappo_cerotto(np.random.default_rng(7110)), loudness=-24, corto=True, qualita=5, fonte='sintesi', nota='il cerotto sul guanto')
     salva(CART, 'caduta_vuoto', caduta(np.random.default_rng(7120)), loudness=-20, qualita=5, fonte='sintesi', nota='chi cade nella torre')
+    salva(CART, 'radio_tre_note', radio_tre_note(np.random.default_rng(7150)), loudness=-24, corto=True, qualita=4, fonte='sintesi', nota='la radio dello stanzino si accende da sola')
+    salva(CART, 'anta_chiude', anta(np.random.default_rng(7151)), loudness=-22, corto=True, qualita=4, fonte='sintesi', nota='una grata o un\'anta che si chiude')
+    salva(CART, 'pallone_rotola', pallone(np.random.default_rng(7152)), loudness=-25, corto=True, qualita=4, fonte='sintesi', nota='il pallone col rollio')
     for i in range(3):
         salva(CART, 'passo_eco_grata_%02d' % (i + 1), passo_grata(np.random.default_rng(7130 + i)), loudness=-24, corto=True, qualita=4, fonte='sintesi', nota='il passo in più sul grigliato')
         salva(CART, 'bagnato_a_terra_%02d' % (i + 1), bagnato(np.random.default_rng(7140 + i)), loudness=-27, corto=True, qualita=4, fonte='sintesi', nota='un piede bagnato che si posa')

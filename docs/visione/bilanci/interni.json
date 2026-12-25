@@ -1,0 +1,8 @@
+{
+	"tetti": {
+		"disegni": 372,
+		"ombre": 20,
+		"shader": 28
+	},
+	"perche": "Gli interni della 0.7.0 hanno tre stanze in più (corridoio delle cabine, cabina dei grandi, biancheria) e i muri del kit «ferro, carta». Ombre: tre fasci degli oblò, la lampada da cantiere dietro il cancelletto, le conchiglie, il comodino, la lanterna; sono sparse su 70 metri di strada divisi da muri, non si vedono mai tutte insieme. Shader: uno per materia (ferro, carta, legno, stoffa, moquette, mare degli oblò, velo d'acqua, torsione, vetrocemento, specchio, telo). La griglia del rimbalzo delle cabine è stata tolta: rimbalzo_mb resta quello della 0.6.1. Costo su una scheda vera non ancora misurato."
+}

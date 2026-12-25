@@ -33,7 +33,7 @@ const DORSO := Vector2(0.55, 0.80)
 const BRACCIO := Vector3(0.95, 0.15, 0.20)
 const ASSE_BRACCIO := Vector3(0.0, -0.63, 0.78)
 ## Le impronte sono decal: non devono stamparsi sul guanto.
-const STRATO_MANO := 1 << 16
+const STRATO_MANO := 1 << 8   # (il 16 è dello squalo)
 
 static var _corrente: TiRimetteAPosto
 

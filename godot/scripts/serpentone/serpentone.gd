@@ -23,7 +23,7 @@ const FRA_TUBI := Vector3(420.0, 0.0, 0.0)
 const VISTA := 62.0
 const ROSA := Color(1.0, 0.24, 0.55)
 ## Lo strato delle mesh di lei che non fanno ombra nella sua luce (solo le mani la fanno).
-const STRATO_LEI := 1 << 13
+const STRATO_LEI := 1 << 9
 
 ## Falso: lei nei tubi non entra (come prima del 24 dicembre).
 @export var lei_nei_tubi := true
@@ -216,6 +216,10 @@ func _acqua_fondo(d: Dictionary, l: PackedVector3Array) -> void:
 	var m: ShaderMaterial = (load("res://addons/acqua/materials/acqua_bassa_veloce.tres") as ShaderMaterial).duplicate()
 	m.set_shader_parameter(&"velocita", 10.0)
 	m.set_shader_parameter(&"fili", 1.0)
+	# (tirata nel verso della corsa e con meno rilievo: se no fa gli anelli del legno)
+	m.set_shader_parameter(&"stiro", 8.0)
+	m.set_shader_parameter(&"onde_forza", 0.6)
+	m.set_shader_parameter(&"refraction_strength", 0.12)
 	d["acqua"] = m
 	const ALTA := 0.055
 	var largo := sqrt(BinarioTubo.RAGGIO * BinarioTubo.RAGGIO - (BinarioTubo.RAGGIO - ALTA) * (BinarioTubo.RAGGIO - ALTA)) + 0.012
@@ -271,11 +275,14 @@ func _giunti(d: Dictionary, l: PackedVector3Array) -> void:
 		var k := floorf(x / 13.0)
 		var dk := x - (k + 0.5) * 13.0
 		var forza := 1.0
+		var altra := Color(1.0, 0.06, 0.03)
 		for tr: Dictionary in d["dati"]["tratti"]:
 			if x < float(tr["s1"]):
 				forza = float(tr.get("fuori", 1.0))
+				if tr.has("lampada_b"):
+					altra = Color(tr["lampada_b"][0], tr["lampada_b"][1], tr["lampada_b"][2])
 				break
-		var lampada := Color(1.0, 0.45, 0.16) if int(k) % 3 < 2 else Color(1.0, 0.06, 0.03)
+		var lampada := Color(1.0, 0.45, 0.16) if int(k) % 3 < 2 else altra
 		mm.set_instance_color(i, lampada * (exp(-dk * dk / 7.0) * 1.5 * forza) + Color(0.02, 0.028, 0.036) * forza)
 	var mi := MultiMeshInstance3D.new()
 	mi.name = "Giunti"
@@ -380,6 +387,8 @@ func materiale(tr: Dictionary, colori: Array) -> ShaderMaterial:
 	m.set_shader_parameter(&"fuori", float(tr.get("fuori", 1.0)))
 	m.set_shader_parameter(&"acqua", float(tr.get("acqua", 1.0)))
 	m.set_shader_parameter(&"uguali", _uguali)
+	if tr.has("lampada_b"):
+		m.set_shader_parameter(&"fuori_b", Color(tr["lampada_b"][0], tr["lampada_b"][1], tr["lampada_b"][2]))
 	m.set_shader_parameter(&"grana_nrm", load("res://assets/ambiente/inseguimento/inseguimento_struttura_vetroresina_nrm.jpg"))
 	return m
 
@@ -543,6 +552,8 @@ func _lei_luci() -> void:
 	luce.shadow_normal_bias = 0.8
 	luce.shadow_caster_mask = 0xFFFFF & ~STRATO_LEI & ~2
 	luce.light_specular = 0.35
+	# (nasce a una spanna dalla sua fronte: le bruciava il ciuffo di rosso. Illumina il tubo e te, non lei)
+	luce.light_cull_mask = 0xFFFFF & ~STRATO_LEI  # strati: fuori scena
 	luce.light_volumetric_fog_energy = 0.7
 	luce.set_meta(&"risveglio_ignora", true)
 	luce.visible = false
@@ -564,6 +575,7 @@ func _lei_luci() -> void:
 	viso.light_color = Color(1.0, 0.62, 0.78)
 	viso.light_energy = 0.0
 	viso.omni_range = 2.6
+	viso.light_specular = 0.25
 	viso.light_cull_mask = STRATO_LEI  # strati: fuori scena
 	viso.light_volumetric_fog_energy = 0.0
 	viso.set_meta(&"risveglio_ignora", true)

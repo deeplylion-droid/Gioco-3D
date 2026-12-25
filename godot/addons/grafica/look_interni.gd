@@ -26,11 +26,14 @@ extends Node3D
 @export_group("Luci")
 @export var energia_emergenza := 2.8
 @export var portata_emergenza := 4.2
+## Con la regia della luce il rosso resta attorno alla lampada, e il freddo del neon si prende il resto del muro.
+@export var portata_emergenza_regia := 3.4
 @export var colore_emergenza := Color(1.0, 0.05, 0.03)
 @export var energia_neon := 6.0   # circa la luce di prima (luce del neon + luce ad area doppia)
 ## Eccezioni per singolo neon (nome del nodo -> energia). Lo stanzino ha il soffitto basso
 ## e chiaro, vicino al tubo: con l'energia piena era il 18% più chiaro della versione approvata.
-@export var energia_neon_per_nome := {&"neon_stanzino_neon": 4.8}
+## Nel corridoio dello scafo il neon è uno solo fra colori che devono restare colori: più basso (kit, 24 dicembre).
+@export var energia_neon_per_nome := {&"neon_stanzino_neon": 4.8, &"neon_corridoio_2_neon": 4.2}
 @export var portata_neon := 7.5
 @export var colore_neon := Color(0.76, 0.98, 0.9)
 @export var energia_zaino := 2.6
@@ -38,6 +41,8 @@ extends Node3D
 var _ambienti: Node3D
 var _zona := AABB()
 var _dentro := false
+var _dalla_porta: SpotLight3D
+var _rosse: Array[OmniLight3D] = []
 var _cam_env_prima: Environment
 var _cam_attr_prima: CameraAttributes
 
@@ -53,15 +58,45 @@ func _prepara() -> void:
 		push_warning("LookInterni: non trovo %s" % percorso_ambienti)
 		return
 	_regola_luci()
+	RegiaLuce.attiva_cambiata.connect(_portata_rosse)
+	_portata_rosse(RegiaLuce.attiva)
 	_libera_luci_dalle_plafoniere()
+	_luce_dalla_porta()
 	_pozze_nello_shader()
 	for stanza in _ambienti.get_children():
 		if stanza is Node3D:
 			var box := _aabb(stanza)
 			_zona = box if _zona.size == Vector3.ZERO else _zona.merge(box)
-			if crea_gi:
+			# le cabine non hanno la loro griglia (31 MB): le luci sono poche, calde e vicine, e gli scatti senza vanno bene
+			if crea_gi and String(stanza.name) != "Cabine":
 				_crea_gi(stanza, box)
 	_zona = _zona.grow(0.3)
+	var z := ZonaLuce.nuova(&"interni", _zona)
+	add_child(z)
+	z.global_transform = Transform3D.IDENTITY
+
+
+## Il freddo della sala pompe passa dal vetro della porta a metà corridoio e cade sul pavimento, proprio dove si cammina:
+## senza, il primo tratto della strada era nero.
+func _luce_dalla_porta() -> void:
+	var porta := _ambienti.find_child("porta_sala_pompe", true, false) as MeshInstance3D
+	if porta == null:
+		return
+	var box := porta.global_transform * porta.get_aabb()
+	var da := Vector3(box.get_center().x, box.position.y + 1.72, box.position.z - 0.12)
+	_dalla_porta = RegiaLuce.chiave(self, Vector3.ZERO, Vector3.FORWARD, ColoriLuce.NEON, 5.0,
+			{"cono": 38.0, "portata": 5.0, "attenuazione": 0.7, "sagoma": &"sbarre", "nebbia": 0.5})
+	_dalla_porta.name = "LuceDallaPorta"
+	_dalla_porta.look_at_from_position(da, Vector3(da.x + 0.45, box.position.y, da.z - 1.15))
+	_dalla_porta.visible = RegiaLuce.attiva
+
+
+func _portata_rosse(regia: bool) -> void:
+	for o in _rosse:
+		if is_instance_valid(o):
+			o.omni_range = portata_emergenza_regia if regia else portata_emergenza
+	if _dalla_porta:
+		_dalla_porta.visible = regia
 
 
 func _regola_luci() -> void:
@@ -72,16 +107,20 @@ func _regola_luci() -> void:
 		if cls == "LuceEmergenza":
 			# Pozze di rosso raccolte attorno alla lampada: il resto della parete resta buio.
 			n.set(&"colore", colore_emergenza)
-			n.set(&"energia", energia_emergenza)
-			n.set(&"portata", portata_emergenza)
+			var en: float = n.get_meta(&"kit_energia", energia_emergenza)
+			var po: float = n.get_meta(&"kit_portata", portata_emergenza)
+			n.set(&"energia", en)
+			n.set(&"portata", po)
 			n.set(&"energia_nebbia", 0.7)
 			for l in n.find_children("*", "OmniLight3D", true, false):
 				var o := l as OmniLight3D
 				o.light_color = colore_emergenza
-				o.light_energy = energia_emergenza
-				o.omni_range = portata_emergenza
+				o.light_energy = en
+				o.omni_range = po
 				o.omni_attenuation = 1.8
 				o.light_specular = 0.5
+				RegiaLuce.ruolo(o, &"contro")
+				_rosse.append(o)
 		elif cls == "Neon":
 			# I neon fanno la luce "di lavoro": freddi, morbidi, con ombre.
 			for l in n.find_children("*", "Light3D", true, false):
@@ -89,6 +128,9 @@ func _regola_luci() -> void:
 				luce.light_color = colore_neon
 				luce.light_energy = energia_neon_per_nome.get(n.name, energia_neon)
 				luce.light_volumetric_fog_energy = 0.25
+				# la luce del neon è la chiave della stanza, piena come nel corridoio approvato il 15 ottobre; il tubo che
+				# si vede resta al 40% (il suo materiale, VarianteLuci)
+				RegiaLuce.ruolo(luce, &"chiave")
 				luce.shadow_enabled = true
 				luce.shadow_blur = 1.5
 				if luce is OmniLight3D:
@@ -125,6 +167,8 @@ func _libera_luci_dalle_plafoniere() -> void:
 			if mi.mesh == null:
 				continue
 			var b := mi.global_transform * mi.get_aabb()
+			if luce.has_meta(&"kit_ombre"):
+				continue      # la lanterna dei pesci: è la latta bucata a fare le ombre
 			if b.size.length() < 4.0 and b.grow(0.12).has_point(p):
 				mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 				fondo = minf(fondo, b.position.y)

@@ -29,7 +29,7 @@ func _run() -> void:
 	Game.pause_on_focus_loss = false
 	GameState.save_to_disk = false
 	Grafica.salva_su_disco = false
-	Grafica.applica_preset("alto")
+	Grafica.applica_preset(OS.get_environment("PRESET") if OS.has_environment("PRESET") else "alto")
 	Preferenze.imposta(&"aiuti", 0)
 	get_tree().change_scene_to_file("res://tests/scene/infermeria_gioco_prova.tscn")
 	for i in 900:

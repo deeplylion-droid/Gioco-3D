@@ -40,7 +40,7 @@ const OBLO := Vector2(0.95, 4.62)
 ## Il raggio del vetro per cui sono fatte le pose (medusa_inseguimento.py, OBLO_R).
 const OBLO_R := 0.55
 const POSE: Array[String] = ["schiacciata", "sbircia", "sbircia_altro", "capovolta", "occhio"]
-const ROSA := Color(1.0, 0.35, 0.6)
+const ROSA := ColoriLuce.LEI
 
 ## Da che bordo sbircia nella posa "sbircia": +1 a destra per chi guarda dal corridoio, -1 a sinistra (ObloLei).
 var lato_sbircia := 1
@@ -61,6 +61,14 @@ const MATERIALI := {
 	"M_tentacoli": preload("res://assets/models/medusa/medusa_tentacoli_bagnata.tres"),
 }
 const PALPEBRE := preload("res://assets/models/medusa/medusa_palpebre_bagnata.tres")
+## Il resto del suo corpo vivo (MedusaStatue.PARTI_VIVE), tenuto in memoria: MedusaStatue lo carica con load(), e senza
+## chi lo tiene erano 170 ms di disco e shader nel fotogramma in cui lei nasce, a ogni costruzione della torre.
+const PARTI_VIVE: Array[Material] = [
+	preload("res://assets/models/medusa/medusa_occhio_cornea.tres"),
+	preload("res://assets/models/medusa/medusa_fauce.tres"),
+	preload("res://assets/models/medusa/medusa_denti.tres"),
+	preload("res://assets/models/medusa/medusa_strappo.tres"),
+]
 
 
 ## Tutti i materiali di lei negli oblò, per chi li compila prima (RiscaldamentoShader): quelli bagnati, la campana,
@@ -74,6 +82,7 @@ static func materiali_campione(crea := false) -> Array[Material]:
 		out.append(m as Material)
 	out.append(CAMPANA)
 	out.append(PALPEBRE)
+	out.append_array(PARTI_VIVE)
 	var stato := MODELLO.get_state()
 	for i in stato.get_node_count():
 		for j in stato.get_node_property_count(i):
@@ -179,7 +188,9 @@ func _metti(centro_vetro: Vector3, normale: Vector3, p: String) -> String:
 	var n := -normale        # verso l'acqua, verso di lei
 	n.y = 0.0
 	n = n.normalized() if n.length() > 1e-3 else Vector3.BACK
-	global_position = centro_vetro + n * OBLO.x - Vector3.UP * OBLO.y
+	# (sei millimetri più indietro: le ciocche nuove, più spesse, bucavano il vetro di cinque)
+	# (con l'occhio schiacciato, dodici: lì le ciocche le ha tutte davanti)
+	global_position = centro_vetro + n * (OBLO.x + (0.012 if p == "occhio" else 0.006)) - Vector3.UP * OBLO.y
 	# il modello guarda verso +Z: verso il vetro, cioè verso il corridoio
 	global_basis = Basis.looking_at(-n, Vector3.UP, true)
 	return p
@@ -233,6 +244,11 @@ func stacca() -> void:
 	var d := _durata("oblo_" + posa + "_stacca")
 	if _tw:
 		_tw.kill()
+	# (nella posa «occhio» la testa tira indietro e le ciocche nuove, che restano indietro, uscivano di 13 cm dal vetro:
+	# arretra tutta di 16 cm appena parte)
+	if posa == "occhio":
+		create_tween().tween_property(self, ^"global_position", global_position - global_basis.z * 0.16, 0.22) \
+				.set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 	_tw = create_tween()
 	_tw.tween_property(_luce, "light_energy", 0.0, d).set_ease(Tween.EASE_IN)
 	_tw.tween_callback(func():

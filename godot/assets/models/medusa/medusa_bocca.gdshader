@@ -4,7 +4,7 @@ render_mode diffuse_burley, specular_schlick_ggx, cull_disabled;
 #include "medusa_vivo.gdshaderinc"
 uniform int parte = 0;                    // 0 gola, 1 denti, 2 labbro strappato
 uniform vec3 pelle : source_color = vec3(0.70, 0.76, 0.96);
-uniform float luce_gola = 1.1;
+uniform float luce_gola = 2.6;
 varying vec3 r;
 varying vec4 dati;
 void vertex() { r = CUSTOM0.xyz; dati = vec4(0.0, CUSTOM1.x, 0.0, 0.0); }
@@ -27,7 +27,7 @@ void fragment() {
 		float alto = clamp(dati.y, 0.0, 1.0);
 		float t = texture(trama, r * 9.0).b;
 		vec3 avorio = mix(vec3(0.50, 0.40, 0.24), vec3(0.66, 0.60, 0.48), smoothstep(0.1, 0.5, alto + 0.3 * (t - 0.5)));
-		ALBEDO = mix(vec3(0.13, 0.015, 0.04), avorio * 0.62, smoothstep(0.03, 0.24, alto)) * mix(0.45, 1.0, t) * buio;
+		ALBEDO = mix(vec3(0.13, 0.015, 0.04), avorio * 0.24, smoothstep(0.03, 0.24, alto)) * mix(0.45, 1.0, t) * buio;
 		NORMAL = rilievo(nn, VERTEX, 0.0003 * t);
 		ROUGHNESS = mix(0.34, 0.16, alto);
 		CLEARCOAT = 0.8; CLEARCOAT_ROUGHNESS = 0.08;

@@ -166,6 +166,7 @@ func _costruisci() -> void:
 	_tanica.visible = false
 	add_child(_tanica)
 	foto = FotoNera.oggetto()
+	FotoNera.in_mano(foto)
 	foto.visible = false
 	add_child(foto)
 	var cl := CanvasLayer.new()
@@ -462,6 +463,7 @@ func parti(da := &"girata") -> void:
 	_vm = _pl.get_node_or_null(^"Head/Camera3D/ViewModel") as Node3D
 	FotoNera.tappa(&"finale")
 	_senza_hud()
+	sagome_per_lo_specchio(false)     # (dopo lo specchio tornano nel semicerchio, al buio, fino al clic)
 	_prepara_fino_a(da)
 	var i0 := maxi(FASI.find(da), 0)
 	for i in range(i0, FASI.size()):
@@ -770,6 +772,7 @@ func _fase_foto() -> void:
 	foto.reparent(self, false)
 	if corpo:
 		corpo.mano(Corpo.SINISTRA).lascia(0.4)
+	FotoNera.in_mano(foto, false)      # (il materiale è lo stesso dell'album)
 	_lancia_via(false)
 
 

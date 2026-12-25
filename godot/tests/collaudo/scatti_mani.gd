@@ -206,6 +206,24 @@ func _run() -> void:
 				p.teleport(Vector3(0.0, 0.0, 2.0), 0.0, 0.0)
 				l.queue_free()
 				await _frames(20)
+			"tanica":
+				p.water_pack.set_tank_amount(0.0)
+				p.water_pack._add_water(16.0, {WaterMix.VIVA: 1.0})
+				await _frames(20)
+				await _scatto(nome + "_accesa")
+				Input.action_press("copri")
+				await _frames(40)
+				await _scatto(nome + "_coperta")
+				Input.action_release("copri")
+				await _frames(30)
+			"vecchio":
+				Corpo.attivo = false
+				p.water_pack.lance_rig.call(&"mostra_mani", true)
+				await _frames(20)
+				await _scatto(nome)
+				Corpo.attivo = true
+				p.water_pack.lance_rig.call(&"mostra_mani", false)
+				await _frames(10)
 			"presa":
 				c.prese.comincia(StringName(v[1]))
 				await _frames(34)

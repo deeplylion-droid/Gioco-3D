@@ -56,7 +56,11 @@ func _find_target() -> Interactable:
 	# Mani più tolleranti: lungo lo stesso sguardo, fin dove arriva, una sfera di 12 cm (le Polaroid al buio si prendono
 	# al primo colpo). Solo le cose da usare, e mai oltre un muro.
 	var fino := from.distance_to(hit.position) + 0.05 if not hit.is_empty() else reach
-	return _con_la_sfera(from, -aim.basis.z, fino)
+	target = _con_la_sfera(from, -aim.basis.z, fino)
+	if target:
+		_punto = target.global_position
+		_normale = aim.basis.z
+	return target
 
 
 func _va_bene(t: Interactable) -> bool:

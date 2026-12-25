@@ -34,7 +34,23 @@ const PIASTRELLE_BASE := {
 }
 const TINTE_TURBINE := {"TURBINA_1": Color(1.35, 1.05, 0.25), "TURBINA_2": Color(1.4, 0.35, 0.3), "TURBINA_3": Color(0.35, 0.6, 1.5)}
 
+## Il raccordo (corridoio, scale, magazzino) col suo arredo si carica a richiesta (RaccordoARichiesta), non con la sala.
+## Falso: c'è dall'inizio, com'era fino alla 0.6.1.
+@export var raccordo_a_richiesta := true
+
+## Le insegne attorno alle pompe, il cavedio e la fila degli stivaletti (CuorePompe).
+@export var cuore_della_nave := true
+## I manicotti di vetro sui tubi del raccordo, col rosa che accompagna il giocatore (Vene).
+@export var vene_nel_raccordo := true
+
 @onready var ambienti: Node3D = $Ambienti
+
+var cuore: CuorePompe
+## Qualcosa di pesante sulla griglia del cavedio (PassiSullaGriglia): il momento lo sceglie il regista, o da solo.
+var passi: PassiSullaGriglia
+
+## Chi carica e tiene il raccordo.
+var raccordo_richiesta: RaccordoARichiesta
 
 static var _cache := {}
 
@@ -49,15 +65,29 @@ const SENZA_COLLISIONE := ["QUADRO_elettrico", "QUADRO_strumenti", "SALA_arredo"
 
 func _ready() -> void:
 	# le cose delle altre squadre, a zona pronta (innesti/LEGGIMI.md)
-	Innesti.monta.call_deferred(self, &"tecnici")
+	Innesti.monta_dopo(self, &"tecnici")
+	if cuore_della_nave:
+		CuorePompe.buca_soffitto(ambienti.get_node(^"SalaPompe") as Node3D)
 	_applica_materiali(ambienti)
+	if cuore_della_nave:
+		cuore = CuorePompe.new()
+		cuore.name = "CuorePompe"
+		add_child(cuore)
+		cuore.costruisci(ambienti.get_node(^"SalaPompe") as Node3D)
+		passi = PassiSullaGriglia.new()
+		passi.name = "PassiSullaGriglia"
+		add_child(passi)
 	_collisioni_mancanti()
 	_chiudi_fessura_onde()
 	_fogli()
 	_prepara_acqua()
-	_prepara_luci()
+	_prepara_luci(ambienti)
 	_decal()
 	_forme()
+	raccordo_richiesta = RaccordoARichiesta.new()
+	raccordo_richiesta.name = "RaccordoARichiesta"
+	raccordo_richiesta.a_richiesta = raccordo_a_richiesta and not giocatore_proprio
+	add_child(raccordo_richiesta)
 	if giocatore_proprio:
 		_crea_ambiente()
 		_crea_giocatore()
@@ -116,12 +146,27 @@ func _chiudi_fessura_onde() -> void:
 
 # --- Materiali --------------------------------------------------------------------------------
 
+## Le quote dei pavimenti (locali): da lì parete.gdshader misura zoccolo, colature e ruggine dei tubi. Il raccordo è una
+## mesh sola su quattro piani: R1, il pianerottolo L1, T col tratto basso di C2, C2 e C3 col magazzino.
+const PIANO := Vector4(0.0, 0.0, 0.0, 0.0)
+const PIANI_RACCORDO := Vector4(0.0, 3.625, 7.25, 9.05)
+## La maschera delle pozze di camera delle onde e sala pompe (assets_src/tecnici/genera_pozze.py) e il suo rettangolo nel
+## mondo (x, z, larghezza x, larghezza z).
+const POZZE := "res://assets/ambienti_tecnici/texture/pozze_tecnici.png"
+## Il colore del pavimento senza le finte pozze dipinte (assets_src/tecnici/pulisci_pavimento.py).
+const PAVIMENTO := "res://assets/ambienti_tecnici/texture/pavimento_pulito_Color.jpg"
+const RETTANGOLO_POZZE := Vector4(-4.5, 0.86, 13.0, 47.0)
+
+
 func _applica_materiali(radice: Node) -> void:
 	var rumore: Texture2D = load(SHT + "rumore.png")
+	var quota := global_position.y * Vector4.ONE
 	for mi in radice.find_children("*", "MeshInstance3D", true, false):
 		var m3 := mi as MeshInstance3D
 		if m3.mesh == null:
 			continue
+		var alti := String(m3.name).begins_with("RACCORDO") or String(radice.name) == "SerrandaMagazzino"
+		m3.set_instance_shader_parameter(&"piani", (PIANI_RACCORDO if alti else PIANO) + quota)
 		for i in m3.mesh.get_surface_count():
 			var m := m3.mesh.surface_get_material(i) as BaseMaterial3D
 			if m == null:
@@ -162,6 +207,12 @@ func _applica_materiali(radice: Node) -> void:
 				sm.set_shader_parameter("piastrelle_per_lato", d["per_lato"])
 				sm.set_shader_parameter("bagnato", d["bagnato"])
 				sm.set_shader_parameter("profondita_fughe", 0.0)
+				if nome == "pavimento_bagnato":
+					sm.set_shader_parameter("albedo_tex", load(PAVIMENTO))
+					sm.set_shader_parameter("chiazze_rumore", 0.0)
+					sm.set_shader_parameter("sporco", 0.12)
+					sm.set_shader_parameter("maschera_pozze", load(POZZE))
+					sm.set_shader_parameter("rettangolo_pozze", RETTANGOLO_POZZE)
 				nuovo = sm
 			elif nome == "lamiera_forata":
 				# La canaletta della camera delle onde (riscontro della v0.3.1, punto 5): è una scatola
@@ -221,9 +272,10 @@ func _applica_materiali(radice: Node) -> void:
 
 ## [nodo del kit, posizione nella sala pompe (coordinate del glTF), rotazione in gradi, scala]: due
 ## fogli e un appunto sul piano della scrivania, accanto al monitor; tre carte per terra.
+## (24 dicembre: i due fogli hanno fatto posto alla lampada della scrivania, LuciBuio: uno davanti, uno caduto per terra)
 const FOGLI := [
-	["det_foglio_1", Vector3(4.98, 0.781, 5.43), 12.0, 0.8],
-	["det_foglio_3", Vector3(5.12, 0.783, 5.36), -28.0, 0.7],
+	["det_foglio_1", Vector3(5.0, 0.781, 5.22), 82.0, 0.8],
+	["det_foglio_3", Vector3(3.55, 0.004, 4.85), -28.0, 0.7],
 	["det_carta_accartocciata_2", Vector3(4.82, 0.78, 5.62), 0.0, 1.0],
 	["det_foglio_2", Vector3(-1.5, 0.004, 0.4), 30.0, 1.0],
 	["det_foglio_4", Vector3(1.1, 0.004, -0.4), -10.0, 1.0],
@@ -272,8 +324,24 @@ func _prepara_acqua() -> void:
 
 # --- Luci segnaposto (le finali le fa la sessione grafica) ------------------------------------
 
-func _prepara_luci() -> void:
-	for tubo in ambienti.find_children("*_tubo_sfarfalla", "MeshInstance3D", true, false):
+## Il raccordo arriva dopo (RaccordoARichiesta): gli stessi materiali, luci e decal del resto.
+func prepara_raccordo(racc: Node3D) -> void:
+	# il tubo piccolo di C2 passava dentro il vetro di questa lampada: sta 35 cm più in basso, sullo stesso muro
+	for nome in ["lampada_t7_c2c", "lampada_t7_c2c_vetro", "LUCE_rossa_t7_c2c"]:
+		var l := racc.get_node_or_null(nome) as Node3D
+		if l:
+			l.position.y -= 0.35
+	_applica_materiali(racc)
+	_prepara_luci(racc)
+	_decal_raccordo(racc)
+
+
+## Quante rosse sono già passate (l'alternanza di ombre e sfarfallii continua nel raccordo).
+var _rosse := 0
+
+
+func _prepara_luci(radice: Node) -> void:
+	for tubo in radice.find_children("*_tubo_sfarfalla", "MeshInstance3D", true, false):
 		var neon: Node3D = NEON_SCRIPT.new()
 		neon.name = String(tubo.name).replace("_tubo_sfarfalla", "_neon")
 		neon.set(&"modalita", 1)
@@ -294,21 +362,20 @@ func _prepara_luci() -> void:
 		luce.position = Vector3(0, -0.2, 0)
 		neon.add_child(luce)
 		genitore.add_child(neon)
-	var i := 0
-	for l in ambienti.find_children("LUCE_rossa_*", "Light3D", true, false):
+	for l in radice.find_children("LUCE_rossa_*", "Light3D", true, false):
 		var le: Node3D = LUCE_EMERGENZA_SCRIPT.new()
 		le.name = String(l.name).replace("LUCE_rossa_", "emergenza_")
-		le.set(&"modalita", 1 if i % 3 == 2 else 0)
+		le.set(&"modalita", 1 if _rosse % 3 == 2 else 0)
 		le.set(&"energia", 2.0)
 		le.set(&"portata", 8.0)
 		le.set(&"energia_nebbia", 0.4)
-		le.set(&"ombre", i % 2 == 0)
+		le.set(&"ombre", _rosse % 2 == 0)
 		l.get_parent().add_child(le)
 		le.global_position = l.global_position
 		l.visible = false
 		_nascondi_lampada_addon.call_deferred(le)
-		i += 1
-	for l in ambienti.find_children("LUCE_*", "Light3D", true, false):
+		_rosse += 1
+	for l in radice.find_children("LUCE_*", "Light3D", true, false):
 		if l.visible and not String(l.name).begins_with("LUCE_rossa_"):
 			l.light_energy = minf(l.light_energy, 2.0)
 			if l is OmniLight3D:
@@ -342,13 +409,14 @@ func _decal() -> void:
 	# sala pompe: colature sotto il collettore (muro nord, z = -6 nel glTF) e sopra la vasca
 	for x in [-7.0, -3.5, 0.5, 4.0, 7.5]:
 		MaterialiInterni.decal(sala, "ruggine", Vector3(x, 3.6, -5.98), Vector3(0, 0, 1), 0.8, 1.8, 0.8)
-	for p in [Vector3(-2.0, 5.48, 2.0), Vector3(4.0, 5.48, -2.0), Vector3(-6.0, 5.48, 3.5)]:
+	for p in [Vector3(-4.4, 5.48, 0.6), Vector3(4.0, 5.48, -2.0), Vector3(-6.0, 5.48, 3.5)]:
 		MaterialiInterni.decal(sala, "macchia", p, Vector3.DOWN, 2.2, 2.2, 0.7, rng.randf_range(0, TAU))
-	for p in [Vector3(-4.6, 0.0, -1.2), Vector3(2.2, 0.0, 1.0), Vector3(6.4, 0.0, 3.4)]:
-		MaterialiInterni.decal(sala, "macchia", p, Vector3.UP, 1.6, 1.6, 0.6, rng.randf_range(0, TAU))
+	# (a terra niente macchie: sul pavimento pulito sembravano ombre senza padrone; ci sono le pozze vere)
 	MaterialiInterni.decal(sala, "crepa", Vector3(-8.98, 0.7, 4.0), Vector3(1, 0, 0), 1.0, 1.0, 0.9, 1.0)
-	# raccordo: colature sul muro sud del corridoio, macchie a terra e sul pianerottolo in cima
-	var racc: Node3D = $Ambienti/Raccordo
+
+
+## Il raccordo: colature sul muro sud del corridoio, macchie a terra e sul pianerottolo in cima.
+func _decal_raccordo(racc: Node3D) -> void:
 	for x in [47.4, 49.9]:
 		MaterialiInterni.decal(racc, "ruggine", Vector3(x, 1.9, 2.38), Vector3(0, 0, -1), 0.6, 1.4, 0.8)
 	MaterialiInterni.decal(racc, "macchia", Vector3(48.2, 0.0, 1.4), Vector3.UP, 1.4, 1.4, 0.6, 0.7)
@@ -364,7 +432,8 @@ func _decal() -> void:
 ## sinistra del centro (x -6,05; la turbina va da -6,25 a -4,75): al centro il tubo di gomma che sale sul basamento a
 ## x -5,3, 16 cm davanti, ne copriva un bordo a chi arriva dalla stanza (ritocco del coordinatore del 17 dicembre;
 ## misurata dalla strada, dall'ingresso del tunnel fino alla pompa rossa, si vede tutta da ogni punto).
-const FORME_TURBINE := [[-6.05, "giallo"], [-1.0, "rosso"], [3.5, "blu"]]
+## (24 dicembre: anche quella blu a sinistra, x 2,9: al centro la copre il fondo dell'insegna a goccia)
+const FORME_TURBINE := [[-6.05, "giallo"], [-1.0, "rosso"], [2.9, "blu"]]
 const FORMA_TURBINA_MISURA := 0.28
 ## Nello schema delle pompe sul muro est (uv della texture schema_pompe_Color.jpg, assets_src: ambienti2_texture_derivate.py):
 ## sotto ogni pompa disegnata, nella fascia libera fra i puntini dell'ordine e la cornice. Da sinistra blu, giallo, rosso.
