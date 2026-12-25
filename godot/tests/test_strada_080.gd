@@ -6,7 +6,8 @@ extends Node
 ## caricamento). Quello che non si gioca è scritto nel log con «scorciatoia:» e contato in fondo.
 ## Se ci si ferma, dice dove, contro che cosa, e si va avanti dal tratto dopo solo se il suo salvataggio c'è.
 ## Uso: godot --headless --path godot --fixed-fps 60 --script res://tests/run.gd -- res://tests/test_strada_080.gd [tratto=1..5]
-##   con tratto=N si fa solo quello, dal salvataggio lasciato dall'ultimo giro (user://strada_080/dopo_N-1.json).
+##   con tratto=N si fa solo quello, dal salvataggio lasciato dall'ultimo giro (user://strada_080/dopo_N-1.json; se non c'e',
+##   dalla copia in tests/strada_080/, che si rifa' copiando li' i dopo_N.json quando cambia la strada).
 
 const LEVEL := "res://scenes/sala_principale.tscn"
 const PASSI := preload("res://tests/strada_passi.gd")
@@ -111,6 +112,9 @@ func _comincia(n: int) -> bool:
 		get_tree().change_scene_to_file(LEVEL)
 	else:
 		var f := CARTELLA + ("dopo_%d.json" % (n - 1) if OS.get_environment("PEZZO") == "" else "ultimo_%d.json" % n)
+		if not FileAccess.file_exists(f):
+			# (in CI ogni tratto gira da solo: i salvataggi dell'ultimo giro intero sono in tests/strada_080/)
+			f = ProjectSettings.globalize_path("res://tests/strada_080/dopo_%d.json" % (n - 1))
 		if not FileAccess.file_exists(f):
 			check(false, "manca il salvataggio del tratto %d (%s)" % [n - 1, f])
 			return false
