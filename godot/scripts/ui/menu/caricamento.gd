@@ -33,8 +33,10 @@ const VELO_SINISTRA := 0.82
 @export_file("*.tscn") var scena := SCENA_SALA
 ## Secondi minimi a schermo, per fare in tempo a leggere il consiglio.
 @export var tempo_minimo := 2.5
-## Frame da aspettare a schermo nero dopo l'ingresso della sala (shader, ombre, GI).
-@export var frame_di_assestamento := 8
+## Frame da aspettare a schermo nero dopo l'ingresso della sala (shader, ombre, GI e sonde di riflesso: le tre della sala si
+## disegnano una faccia per fotogramma, e sul renderer software fino al ventottesimo si leggevano non ancora pronte, a macchie
+## bianche; docs/griglia/cand_070/sonde_primi_fotogrammi.jpg sul ramo lavoro/griglia).
+@export var frame_di_assestamento := 30
 
 ## Consigli: tra graffe le azioni della InputMap, sostituite con i tasti veri.
 const CONSIGLI := [

@@ -209,6 +209,8 @@ static func risorse() -> Array:
 		out.append("res://assets/ambienti_tecnici/texture/MetalPlates013_%s.jpg" % f)
 	# (l'acqua nei tubi del Serpentone: 9 ms di disco nel suo passo)
 	out.append("res://addons/acqua/materials/acqua_bassa_veloce.tres")
+	# (la lanterna, i vetri e la pioggia di TempestaTorre: la texture del ferro da sola faceva un passo da 99 ms in CI)
+	out.append_array(TempestaTorre.RISORSE)
 	out.append_array(Innesti.risorse(&"torre"))
 	return out
 

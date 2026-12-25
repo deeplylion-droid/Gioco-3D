@@ -232,10 +232,11 @@ static func _mobile(k: String) -> bool:
 
 
 ## I nodi che non fanno parte della costruzione: li aggiungono dopo, coi loro tempi, l'audio (le voci di lei, quando la sente
-## vicina: AudioMedusa e VoceLei) e il regista (le sue zone, RegiaZone, quando la torre è quella in cui si gioca). In una delle due
+## vicina: AudioMedusa e VoceLei), il regista (le sue zone, RegiaZone, quando la torre è quella in cui si gioca) e la luce (le copie
+## che fanno solo ombra, OmbraFerma: OmbreFerme le mette dopo, quando la zona è ferma). In una delle due
 ## strade al momento del confronto non sono ancora nati.
 static func _nasce_tardi(k: String) -> bool:
-	return k.contains("/AudioMedusa") or k.contains("/VoceLei") or k.begins_with("RegiaZone/")
+	return k.contains("/AudioMedusa") or k.contains("/VoceLei") or k.contains("/OmbraFerma") or k.begins_with("RegiaZone/")
 
 
 func _fine() -> void:

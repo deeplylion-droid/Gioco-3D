@@ -1,5 +1,5 @@
 extends Node
-## CI: {"nome": "Torre: la conta è giusta e stretta (0.8.0)", "fps": 0}
+## CI: {"nome": "Torre: la conta è giusta e stretta (0.8.0)"}
 ## La conta col giocatore che corre davvero, nella torre vera, dall'ultima pedana alta alla bocca del serpente: chi corre
 ## sente almeno sette colpi e non viene preso; chi cammina, e chi riparte dal checkpoint a -15, arriva; chi si ferma no.
 ## La strada davanti resta accesa. Stampa i tempi (servono a [constant ContaTorre.MANCA]).
@@ -84,13 +84,22 @@ func _corri(k: int, corre: bool, esita: float) -> Dictionary:
 	var da := -1.0
 	var getto := false
 	var fermo := 0.0
+	var contro := 0
+	var rimesso := false
 	while t < 40.0 and not finita[0] and not c._chiusa:
 		var m: Vector3 = strada[i][0]
 		var q := p.global_position
 		var d := Vector2(m.x - q.x, m.z - q.z)
 		if d.length() < (0.25 if i == strada.size() - 2 else 0.7) and not getto and i < strada.size() - 1:
 			i += 1
-			fermo = esita if p.is_on_floor() and not p.is_sliding and i > 1 else 0.0
+			fermo = esita if p.is_on_floor() and not p.is_sliding and i > 1 and not rimesso else 0.0
+			continue
+		# (un salto storto lascia di lato alla bocca, contro il bordo: chi gioca lo vede e si rimette in mezzo, questa prova spingeva e basta)
+		contro = contro + 1 if i == strada.size() - 1 and fermo <= 0.0 and absf(m.z - q.z) > 0.4 and Vector2(p.velocity.x, p.velocity.z).length() < 0.6 else 0
+		if contro > 20:
+			contro = 0
+			rimesso = true
+			i -= 1
 			continue
 		if fermo > 0.0:
 			fermo -= 1.0 / 60.0
