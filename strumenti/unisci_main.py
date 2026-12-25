@@ -1,17 +1,20 @@
 #!/usr/bin/env python3
 """Unione di una candidata in main, senza toccare il working tree e senza push.
 
-Uso: unisci_main.py <sha della candidata> <file col messaggio>
+Uso: unisci_main.py <sha della candidata> <file col messaggio> [--ci=<file locale di .github/workflows/build.yml>]
 
 - scarica main; se la candidata discende dalla punta di main, il commit di unione ha l'albero della candidata
   (differenza 0 dalla candidata provata); se main si è mosso (solo documenti), usa merge-tree e rifiuta i conflitti;
 - rifiuta un messaggio con «DA COMPLETARE» o senza le righe di attribuzione;
 - controlla versione e note della Release nell'albero finale;
+- con --ci mette quel build.yml nell'albero (solo sotto .github: il gioco resta quello della candidata, e la CI lo riconosce);
 - stampa lo SHA sull'ultima riga. Il push si fa a mano: git push origin <sha>:refs/heads/main
 """
+import os
 import re
 import subprocess
 import sys
+import tempfile
 
 REPO = "/home/user/Gioco-3D"
 
@@ -49,9 +52,19 @@ def main():
         if fuori:
             raise SystemExit("main si è mosso fuori da docs/: %s" % fuori)
         modo = "merge-tree (main si è mosso solo in docs/: %s)" % ", ".join(mossi)
+    ci = [a[5:] for a in sys.argv[3:] if a.startswith("--ci=")]
+    if ci:
+        with tempfile.TemporaryDirectory() as d:
+            env = dict(os.environ, GIT_INDEX_FILE=os.path.join(d, "indice"))
+
+            def g(*args):
+                return subprocess.run(["git", "-C", REPO, *args], env=env, check=True, capture_output=True, text=True).stdout.strip()
+            g("read-tree", albero)
+            g("update-index", "--add", "--cacheinfo", "100644,%s,.github/workflows/build.yml" % g("hash-object", "-w", "--", os.path.abspath(ci[0])))
+            albero = g("write-tree")
     sha = git("commit-tree", albero, "-p", main_sha, "-p", cand, "-F", "-", stdin=msg).strip()
     diff = [f for f in git("diff", "--name-only", cand, sha).split("\n") if f]
-    fuori = [f for f in diff if not f.startswith("docs/")]
+    fuori = [f for f in diff if not f.startswith("docs/") and not (ci and f == ".github/workflows/build.yml")]
     if fuori:
         raise SystemExit("l'unione differisce dalla candidata fuori da docs/: %s" % fuori)
     progetto = git("show", "%s:godot/project.godot" % sha)

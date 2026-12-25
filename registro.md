@@ -1142,3 +1142,12 @@ Alla ripartenza, nell'ordine:
 - Collaudo 0.8.0 superato: labirinto, infermeria, sala, tunnel, teatro, camerini. Restano rapide, deposito, torre (post-camera); show e cordone (interfaccia).
 - In arrivo: apertura, luce, jilly-mente 06:45; show-quinte (sedia) 07:00; torre (punto d'acqua a -12) 07:15; tunnel 06:30; show-vasca (tribuna) 06:30; meccaniche (tratti 1-2 e elenco); materiali 07:30.
 - Credito: 37% alle 05:49.
+
+## 25 dicembre 2026, 07:05 UTC
+- **0.7.0**: quattordicesima candidata (0554ae17) tutta verde alle 06:56 (12 gruppi, veloci, verdetto). Unita in main 08779074 alle 06:57; la CI di main (51743516953) ha riconosciuto la candidata (lavoro «provata»: si') e salta i test. Release attesa per le 07:20-07:25.
+- **CI**: il lavoro «provata» ora si accontenta del «verdetto» verde della candidata (non aspetta la sua esportazione). E' anche in ottanta (c9d4689a).
+- **Peso 0.8.0**: exe unico 2017 MB (run 51740961520), sotto i 2140. Niente da alleggerire.
+- **Ottanta** ora a 9ea4b1e4: torre (mastello a -12, bocca del tubo chiusa), sala (velo del titolo), meccaniche (strada intera 261/261 in CI, 5 lavori), test_tappa7 rimesso sulla rampa F2 (le rapide li' sono spente).
+- **Rossi della CI 51739110082 (512cde24)**, tutti spiegati: sedia da grandi senza collisione (corretta da show-quinte dopo quel commit), test_strada_080 fuori elenco (corretto), test_tappa7 fermo sulla porta delle rapide (corretto), sonda dei load con 2 ko in test_partenze (in prova in locale: il test normale fa 229/229).
+- **Crash rari senza schermo**: letto nel codice di Godot 4.7.2, i proprietari dei RID del renderer finto non sono protetti fra i thread, quelli veri si'. Nota nel GDD.
+- Aspetto: show-vasca (faro sul viso, distacchi in alto, 07:30), sala (cordone, 07:25), materiali (07:30), interfaccia (tribuna, cartoni). Congelo 08:00.
