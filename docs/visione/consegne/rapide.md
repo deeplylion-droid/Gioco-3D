@@ -50,7 +50,7 @@ uno scivolo. Stessa durata, stesse mani, stesse battute.
 ## File d'altri toccati
 
 - tecnici: `tools/blender/ambienti2_raccordo.py` (i vani delle due porte, il corrimano di F2 più corto) e `tappa7_arredo.py` (tolti i quattro
-  oggetti davanti alle porte), coi loro gltf.
+  oggetti davanti alle porte e la cassa sotto il foglio); la lampada rossa rc3 un metro più in là, era sopra la porta di T, coi loro gltf.
 - risalita-fiume: `scripts/risalita/risalita_gioco.gd`, tre righe in `_serve`: finché non si è al bivio delle rapide il fiume non si carica.
 - racconto: `assets_src/storia_disegni/genera_disegni.py` e `prepara_fogli.py` (i fogli R1 e R2).
 - post-camera: `addons/grafica/lente/gradi.json` (due gradi). interfaccia: `menu_prova.gd`, `lingue/testi.csv`.
@@ -73,6 +73,9 @@ uno scivolo. Stessa durata, stesse mani, stesse battute.
 
 - La gola di notte: un riverbero rosso del cratere, senza ombra (`jilly_gola`), perché mentre arriva l'onda si deve vedere dove si va (mediana 16-21
   negli scatti, era 4). Il resto della laguna di notte resta quasi nero, col vulcano come punto solo.
+
+- Passate le rapide le due porte si richiudono a chiave; finché la zona non è caricata, dietro c'è un fondo nero e solido (prima, dalla porta di T
+  rimasta aperta, si vedeva fuori dalla nave).
 
 ## Non fatto o non verificato
 

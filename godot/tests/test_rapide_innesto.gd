@@ -135,6 +135,7 @@ func _strada() -> void:
 	p.teleport(Vector3(-4.9, -5.3, 60.0))
 	await passi(30)
 	check(inn.rapide == null, "lontano, la zona si libera")
+	check(not inn.porta_t.is_open and inn.porta_t.bloccata and inn._fondi.all(func(f: Node3D) -> bool: return f.visible), "e le porte si richiudono: di la' non c'e' il vuoto")
 
 
 ## Da L1 a T senza un teletrasporto, con lei che fa quello che fa.

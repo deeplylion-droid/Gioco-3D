@@ -34,6 +34,7 @@ var _chiesti: PackedStringArray = []
 var _da_chiedere: PackedStringArray = []
 var _tenuti: Array[Resource] = []
 var _costruendo := false
+var _fondi: Array[MeshInstance3D] = []
 var _riga: Array[Node3D] = []
 
 
@@ -88,11 +89,16 @@ func _porte() -> void:
 				ponte.zona = ZONA).call_deferred()
 	porta_l1 = _porta("PortaRapide", L1, 1.0, ZONA)
 	porta_t = _porta("PortaUscita", T, -1.0, &"risalita")
+	_fondo_nero(L1)
+	_fondo_nero(T)
+	_fondi_neri(true)
+	if _ordine() >= ORDINE_A:
+		_chiudi_porte.call_deferred()
 	porta_l1.aperta.connect(func() -> void:
 		_riga_d_oro(false))
 	_riga_d_oro(true)
 	# il foglio accanto alla porta: si salta di sasso in sasso, il pavimento è rosso; poi in barca, e la medusa che spinge
-	_foglio("FoglioEntrata", "res://assets/storia_disegni/disegno_r1.jpg", Vector3(9.1, -5.425 + 1.28, 53.745), -90.0, 1.28)
+	_foglio("FoglioEntrata", "res://assets/storia_disegni/disegno_r1.jpg", Vector3(9.1, -5.425 + 1.15, 53.745), -90.0, 1.15)
 	# la rampa F2 è murata: la paratia della nave, calata
 	var p := (load(GIUNGLA % "paratia") as PackedScene).instantiate() as Node3D
 	p.name = "ParatiaF2"
@@ -140,6 +146,11 @@ func _porta(nome: String, soglia: Vector3, verso: float, zona: StringName) -> Po
 	for y in [-0.62, 0.0, 0.62]:
 		for lato in [-1.0, 1.0]:
 			_scatola(anta, Vector3(0.010, 0.07, PORTA.x - 0.50), Vector3(lato * 0.0338, y, 0.08), telaio, "Costa")
+	# la battuta: tre listelli dalla parte da cui la porta non si apre, e una soglia bassa dietro l'anta. Senza, dalle fessure si vedeva
+	# fuori dalla nave finché la zona non è caricata
+	for q in [[Vector3(0.03, PORTA.y - 0.06, 0.07), Vector3(-0.045 * verso, (PORTA.y - 0.06) * 0.5, -PORTA.x * 0.5 + 0.09)], [Vector3(0.03, PORTA.y - 0.06, 0.07), Vector3(-0.045 * verso, (PORTA.y - 0.06) * 0.5, PORTA.x * 0.5 - 0.09)],
+			[Vector3(0.03, 0.10, PORTA.x - 0.12), Vector3(-0.045 * verso, PORTA.y - 0.11, 0)], [Vector3(0.05, 0.024, PORTA.x - 0.12), Vector3(0.09, 0.012, 0)]]:
+		_scatola(n, q[0], q[1], telaio, "Battuta")
 	var barra := _scatola(anta, Vector3(0.05, 0.05, 0.72), Vector3(-0.085 * verso, -0.06, 0), telaio, "Barra")
 	for z in [-0.30, 0.30]:
 		_scatola(anta, Vector3(0.06, 0.05, 0.05), Vector3(-0.0600 * verso, -0.06, z), telaio, "Attacco")
@@ -274,12 +285,51 @@ func _metti(a_pezzi: bool) -> void:
 		await get_tree().process_frame
 	GameState.ripristina(z)
 	rapide = z
+	_fondi_neri(false)
 	_costruendo = false
 	_tenuti.clear()
 	AttesaZone.pronta(ZONA)
 
 
+## Dietro le due porte, finché la zona non c'è, un fondo nero e solido: aperte o socchiuse non danno mai sul vuoto.
+func _fondi_neri(si: bool) -> void:
+	for f in _fondi:
+		f.visible = si
+		(f.get_node(^"Corpo") as StaticBody3D).collision_layer = Layers.WORLD if si else 0
+
+
+func _fondo_nero(soglia: Vector3) -> void:
+	var m := StandardMaterial3D.new()
+	m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	m.albedo_color = Color.BLACK
+	var f := _scatola(self, Vector3(0.04, PORTA.y + 0.10, PORTA.x + 0.10), soglia + Vector3(0.20, PORTA.y * 0.5, 0), m, "FondoNero")
+	f.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	var b := StaticBody3D.new()
+	b.name = "Corpo"
+	b.collision_mask = 0
+	var c := CollisionShape3D.new()
+	var s := BoxShape3D.new()
+	s.size = Vector3(0.04, PORTA.y + 0.10, PORTA.x + 0.10)
+	c.shape = s
+	b.add_child(c)
+	f.add_child(b)
+	_fondi.append(f)
+
+
+## Passate le rapide, le porte si richiudono e restano chiuse: di là non c'è più niente.
+func _chiudi_porte() -> void:
+	for p: PortaManiglione in [porta_l1, porta_t]:
+		p.is_open = false
+		p.in_attesa = false
+		p.bloccata = true
+		p._metti(0.0)
+		for i in p._corpi.size():
+			p._corpi[i].collision_layer = p._livelli[i]
+
+
 func _togli() -> void:
+	_chiudi_porte()
+	_fondi_neri(true)
 	GameState.parcheggia(rapide)
 	rapide.queue_free()
 	rapide = null
