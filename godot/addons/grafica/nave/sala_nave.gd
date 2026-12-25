@@ -412,9 +412,9 @@ func _process(delta: float) -> void:
 	var piove := Nave.pioggia_dentro and Nave.pioggia > 0.0
 	_pioggia.visible = piove
 	_cerchi.visible = piove
-	_velo.visible = piove
 	_spruzzi.visible = piove
 	var chiara: float = clampf(Nave.lampo_adesso * 1.5, 0.0, 1.0)
+	_velo.visible = piove and (chiara > 0.0 or Nave.in_onda() or Nave.richiamo_quanto > 0.0)   # (se no è nero: niente da disegnare)
 	for f in _nebbie:
 		f.visible = piove and chiara > 0.02   # in calma niente nebbia: sembrava una tenda
 		if f.visible:

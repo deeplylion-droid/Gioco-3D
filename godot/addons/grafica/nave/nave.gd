@@ -587,6 +587,11 @@ func _muovi_fulmine(delta: float) -> void:
 
 # --- La grande onda --------------------------------------------------------------------------
 
+## La grande onda sta passando.
+func in_onda() -> bool:
+	return not is_nan(_onda_t)
+
+
 ## Se adesso si può ([method grande_onda]).
 func puo_grande_onda() -> bool:
 	if not onde_grandi or not attiva or _quiete_s > 0.0 or _fermo or not is_nan(_onda_t) or not _divieti.is_empty() \
