@@ -31,7 +31,8 @@ void vertex() {
 	vec3 w = (MODEL_MATRIX * vec4(v, 1.0)).xyz;
 	vec3 o = MODEL_MATRIX[3].xyz;
 	// un nastro si avvita
-	float av = sin(fase + giu * 5.0) * 0.9 * giu;
+	// (quelli larghi pendono quasi piatti: avvitandosi si attraverserebbero l'uno con l'altro)
+	float av = sin(fase + giu * 5.0) * 0.9 * giu * mix(1.0, 0.10, step(0.15, INSTANCE_CUSTOM.w));
 	vec3 lato = w - vec3(o.x, w.y, o.z);
 	lato.xz = mat2(vec2(cos(av), sin(av)), vec2(-sin(av), cos(av))) * lato.xz;
 	w.xz = o.xz + lato.xz;

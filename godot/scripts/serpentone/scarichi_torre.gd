@@ -36,6 +36,11 @@ var vasca := -1
 var s := 0.0
 ## Per ogni vasca: {linea (dal pozzo alla vasca), lungo, acqua: AcquaDiLei, uscita, rett, fondo, pedana, materiale, luce}
 var vasche: Array[Dictionary] = []
+## La mano che bussa sul bordo della vasca che hai appena saltato: per quali vasche l'ha già fatto, e quante volte in tutto.
+const BUSSA_VOLTE := 2
+const ASPETTA_VISTA := 5.0
+const INCLINATA := -0.42
+var bussate: Array[int] = []
 var _t := 0.0
 var _battito := 0.0
 var _colpo := 0.0
@@ -252,6 +257,7 @@ func _acqua(k: int) -> void:
 	u.name = "Uscita"
 	a.add_child(u)
 	a.punti_uscita = [u] as Array[Node3D]
+	a.arriva.connect(func(_p: Vector3): _solo_mano())
 	add_child(a)
 	u.global_position = b.call([(r[0] + r[2]) / 2.0, (r[1] + r[3]) / 2.0, d["acqua"]])
 	v["acqua"] = a
@@ -333,7 +339,11 @@ func _muovi(delta: float, voluta: int, caduto: int) -> void:
 			elif meta != vasca:
 				_va(Stato.SCENDE, vasca)      # sei già passato oltre (o sei caduto altrove): torna indietro
 		Stato.STA:
-			if caduto != vasca and (_t > resta or meta != vasca):
+			if caduto < 0 and meta != vasca and meta >= 0:
+				_bussa(vasca)
+			# (passato oltre, aspetta un poco che la vasca ti torni in vista: la mano non bussa mai dove non la vedi)
+			var spera := meta >= 0 and meta != vasca and bussate.size() < BUSSA_VOLTE and not vasca in bussate and _t < resta + ASPETTA_VISTA
+			if caduto != vasca and not spera and (_t > resta or meta != vasca):
 				_va(Stato.SCENDE, vasca)
 		Stato.SCENDE:
 			s -= velocita * 1.3 * delta
@@ -346,9 +356,83 @@ func _muovi(delta: float, voluta: int, caduto: int) -> void:
 		_colpo = 0.0
 		_battito = 1.0
 		if stato != Stato.POZZO:
-			Audio.suona(&"cuore_battito", punto(vasca, s), 2.0, 0.62)
+			Audio.suona(&"lei_sale_scarico", punto(vasca, s))
 	_battito *= exp(-4.5 * delta)
 	_mostra(delta)
+
+
+## Il corpo di lei è uno per tutto il gioco: qui le si aggiunge (una volta) chi lo raccoglie quando esce da queste vasche.
+func _solo_mano() -> void:
+	var lei := AcquaDiLei._lei
+	if lei == null or not is_instance_valid(lei):
+		return
+	var sk := lei.find_child("Skeleton3D", true, false) as Skeleton3D
+	if sk == null:
+		return
+	var m := sk.get_node_or_null(^"SoloMano") as SoloMano
+	if m == null:
+		m = SoloMano.new()
+		m.name = "SoloMano"
+		sk.add_child(m)
+	m.acque = vasche.map(func(v): return v["acqua"])
+
+
+## Sei passato e lei era lì sotto: esce una mano sola, batte sul bordo e torna giù. Non prende: è un «peccato».
+func _bussa(k: int) -> void:
+	var a: AcquaDiLei = vasche[k]["acqua"]
+	var p := GameState.player
+	if bussate.size() >= BUSSA_VOLTE or k in bussate or a.fase != AcquaDiLei.Fase.LONTANA or p == null:
+		return
+	# (chi sta cadendo nella vasca passa per le stesse quote: vale solo in piedi, fuori)
+	if not p.is_on_floor() or p.is_in_water() or in_vasca(p.global_position, k):
+		return
+	var dove := _bordo(k, p.global_position + Vector3.UP * 1.6)
+	if dove == Transform3D.IDENTITY:
+		return
+	if not vasche[k].has("bordo"):
+		var m := Marker3D.new()
+		m.name = "Bordo%d" % k
+		add_child(m)
+		vasche[k]["bordo"] = m
+	var b: Marker3D = vasche[k]["bordo"]
+	# (il braccio esce da dentro: inclinato, il gomito resta sotto il pelo)
+	b.global_transform = dove * Transform3D(Basis(Vector3.RIGHT, INCLINATA), Vector3.ZERO)
+	a.avviso = 0.9
+	a.spegnimento = 0.2
+	a.silenzio = 0.2
+	if not a.chiama(b):
+		return
+	bussate.append(k)
+	a.uscita.connect(func():
+		await get_tree().create_timer(AcquaDiLei.MANO_SBATTE + 0.25, false).timeout
+		if is_instance_valid(a) and a.is_inside_tree():
+			Audio.suona(&"bussata_corta", b.global_position, 2.0), CONNECT_ONE_SHOT)
+	a.tornata_sotto.connect(func():
+		a.avviso = avviso
+		a.spegnimento = 1.0
+		a.silenzio = silenzio, CONNECT_ONE_SHOT)
+
+
+## Il punto del bordo della vasca [param k] che si vede meglio da [param occhi]: il lato libero più vicino. +Z verso fuori.
+## Identità: da lì non se ne vede nessuno.
+func _bordo(k: int, occhi: Vector3) -> Transform3D:
+	var r: Rect2 = vasche[k]["rett"]
+	var c := r.get_center()
+	var y: float = (vasche[k]["acqua"] as AcquaDiLei).pelo + 0.12
+	var spazio := torre.get_world_3d().direct_space_state
+	var meglio := Transform3D.IDENTITY
+	var tanto := INF
+	for l: Vector2 in [Vector2.RIGHT, Vector2.LEFT, Vector2.DOWN, Vector2.UP]:
+		var q := c + l * (r.size * 0.5 - Vector2.ONE * 0.06)
+		var punto := Vector3(q.x, y, q.y)
+		var d := occhi.distance_to(punto)
+		if not spazio.intersect_ray(PhysicsRayQueryParameters3D.create(occhi, punto + Vector3.UP * 0.25, Layers.WORLD)).is_empty():
+			continue
+		if d < tanto:
+			tanto = d
+			var z := Vector3(l.x, 0.0, l.y)
+			meglio = Transform3D(Basis(Vector3.UP.cross(z), Vector3.UP, z), punto)
+	return meglio
 
 
 func _va(a: Stato, k: int) -> void:

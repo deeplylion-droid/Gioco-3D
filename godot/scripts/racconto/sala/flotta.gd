@@ -334,7 +334,9 @@ func _ready() -> void:
 	barchette.material_override = _carta(Color(0.74, 0.73, 0.68))
 	barchette.set_meta(&"trasformazioni", tr)
 	barchette.visibility_range_end = 32.0
-	barchette.gi_mode = GeometryInstance3D.GI_MODE_DYNAMIC
+	# (mai dinamica: larga quanto la sala, faceva ridisegnare al motore tutto il volume del rimbalzo da sei lati a ogni fotogramma,
+	# il 96% del fotogramma nel Vulkan software. Così il rimbalzo lo riceve e basta)
+	barchette.gi_mode = GeometryInstance3D.GI_MODE_STATIC
 	add_child(barchette)
 	_terra = tr
 	_terra_arancione = arancione.transform

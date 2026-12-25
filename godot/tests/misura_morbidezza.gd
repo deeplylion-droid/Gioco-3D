@@ -277,6 +277,8 @@ func risultati(nome: String, da := 0) -> Dictionary:
 					var me := 0.0
 					for g in range(maxi(f - 5, 1), f + 1):
 						me = maxf(me, (entrata[g][k] as PackedVector3Array)[i].distance_to((entrata[g - 1][k] as PackedVector3Array)[i]))
+					if OS.has_environment("DIAGNOSI") and mu - me > 0.3:
+						print("      asse salta: fotogramma ", f, " ", [k, i], " osso di ", mu, " m, la posa di ", me, "  ", pu[i], " posa ", (entrata[f][k] as PackedVector3Array)[i], " prima ", (uscita[f - 1][k] as PackedVector3Array)[i])
 					salto = maxf(salto, (mu - me) / maxf(float(dt[f]), 1.0 / 60.0))
 	var c := costi.slice(da).filter(func(x): return x > 0)
 	c.sort()
@@ -360,12 +362,14 @@ func pelle(nome: String, da := 0, ogni := 2, tolleranza := 0.01, esclusi: Array[
 				continue
 			dentro += 1
 			massimo = maxf(massimo, d)
-			peggiori.append([d, f, _p_catena[v * 2], _p_catena[v * 2 + 1], pos, _nome_di(hit["collider"])])
+			peggiori.append([d, f, _p_catena[v * 2], _p_catena[v * 2 + 1], pos, _nome_di(hit["collider"]), [hit["position"], hit["normal"]]])
 	peggiori.sort_custom(func(x, y): return x[0] > y[0])
 	print("  %s, pelle vera: %d vertici dentro il mondo di più di %.0f cm (al più %.1f cm), %d del primo osso (radice) o nel foro dove passa lei a parte; %d vertici per fotogramma" % [
 		nome, dentro, tolleranza * 100.0, massimo * 100.0, dentro_radice, nv])
 	for e in peggiori.slice(0, 3):
 		print("    pelle dentro di %.1f cm: f%d tentacolo %d osso %d %s in %s" % [e[0] * 100.0, e[1], e[2], e[3], e[4], e[5]])
+		if OS.has_environment("DIAGNOSI"):
+			_diagnosi(e)
 	return {"pelle_dentro": dentro, "pelle_massimo": massimo, "pelle_radice": dentro_radice}
 
 
@@ -440,3 +444,25 @@ static func _nome_di(c: Object) -> String:
 	if n.get_parent() is MeshInstance3D:
 		return "%s (mesh)" % n.get_parent().name
 	return "%s/%s" % [n.get_parent().name if n.get_parent() else "", n.name]
+
+
+## Con DIAGNOSI=1: quel punto di pelle sta dentro una forma che MorbidezzaLei conosce? E l'asse lì vicino quanto ne è fuori?
+func _diagnosi(e: Array) -> void:
+	var m := sk.find_children("*", "", true, false).filter(func(x: Node) -> bool: return x is MorbidezzaLei)[0] as MorbidezzaLei
+	var vicine := []
+	for fo in m._forme:
+		var dp := -INF
+		var quale: Plane
+		for pl: Plane in fo[0]:
+			if pl.distance_to(e[4]) > dp:
+				dp = pl.distance_to(e[4])
+				quale = pl
+		vicine.append([dp, quale.normal, fo[1]])
+	vicine.sort_custom(func(x: Array, y: Array) -> bool: return x[0] < y[0])
+	print("      forme %d, muro qui: %s" % [vicine.size(), e[6] if e.size() > 6 else "-"])
+	for v in vicine.slice(0, 4):
+		print("      forma a %.3f m, normale %s, scatola %s" % v)
+	var c: PackedInt32Array = m._catene[e[2]]
+	var ps: Array = _pose[e[1]]
+	for o in c:
+		print("      asse ", (ps[_indice(o)] as Transform3D).origin if _p_indice.has(o) else "-")

@@ -11,6 +11,7 @@ var _gira := 0.0
 func _init() -> void:
 	super()
 	prompt = "Gira l'argano"
+	gesto = &"volantino"
 
 
 func _ready() -> void:
@@ -28,6 +29,8 @@ func _ready() -> void:
 	_ruota.name = "Ruota"
 	_ruota.position = Vector3(0, 0, 0.13)
 	add_child(_ruota)
+	_ruota.set_meta(&"raggio", 0.15)
+	mano_su = _ruota
 	var t := TorusMesh.new()
 	t.inner_radius = 0.135
 	t.outer_radius = 0.165

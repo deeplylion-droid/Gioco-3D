@@ -115,6 +115,8 @@ func _va(nodo: String, vel: float, id: int) -> bool:
 		zona.lei.dove = r.pos
 		zona.lei.guarda = Vector3(r.verso.x, 0, r.verso.z)
 		await get_tree().physics_frame
+		if not is_inside_tree():
+			return false
 		if id != _id:
 			return false
 	zona.lei.dove = r.pos
@@ -330,6 +332,8 @@ func argano() -> void:
 	var t := 0.0
 	while t < 3.4:
 		await get_tree().physics_frame
+		if not is_inside_tree():
+			return
 		if id != _id: return
 		t += get_physics_process_delta_time()
 		g.stretta = smoothstep(0.0, 1.0, t / 3.4) + 0.03 * sin(t * 40.0) * (t / 3.4)
@@ -403,6 +407,8 @@ func _strada_o_attacco(nodo: String, vel: float, id: int) -> bool:
 		zona.lei.dove = r.pos
 		zona.lei.guarda = Vector3(r.verso.x, 0, r.verso.z)
 		await get_tree().physics_frame
+		if not is_inside_tree():
+			return false
 		if id != _id:
 			return false
 		if _esposto():
@@ -415,6 +421,8 @@ func _aspetta_o_attacco(s: float, id: int) -> bool:
 	var t := 0.0
 	while t < s:
 		await get_tree().physics_frame
+		if not is_inside_tree():
+			return false
 		if id != _id:
 			return false
 		t += get_physics_process_delta_time()
@@ -462,6 +470,8 @@ func _ultima_nota() -> void:
 	# se è chiusa nel bacino deve prima piegare la grata; poi arriva al pozzo per la sua strada
 	while z.rete.fase in [ReteShow.Fase.CHIUSA, ReteShow.Fase.INTERDETTA, ReteShow.Fase.ATTACCO]:
 		await get_tree().physics_frame
+		if not is_inside_tree():
+			return
 		if id != _id: return
 	z.in_scena = true
 	z.rete.comincia_scena()
@@ -469,6 +479,8 @@ func _ultima_nota() -> void:
 	# aspetta che il giocatore sia in fondo al palco, dove batte il faro
 	while z.rete.giocatore.z > -17.8:
 		await get_tree().physics_frame
+		if not is_inside_tree():
+			return
 		if id != _id: return
 	if not await _dopo(0.8, id): return
 	z.campane.attive = true
@@ -683,6 +695,8 @@ func _sveglia() -> void:
 		return
 	while z.acqua.fase != AcquaDiLei.Fase.LONTANA:
 		await get_tree().physics_frame
+		if not is_inside_tree():
+			return
 		if id != _id: return
 	z.rete.pos = ReteShow.NODI["pozzo"]
 	_ultima_nota()
@@ -706,6 +720,8 @@ func _nuota(id: int) -> void:
 	z.lei.modo = LeiShow.Modo.SOTTO
 	while id == _id:
 		await get_tree().physics_frame
+		if not is_inside_tree():
+			return
 		if id != _id: return
 		var dt := get_physics_process_delta_time()
 		var meta := Vector3(5.0, -1.8, clampf(r.giocatore.z + 0.5, -10.5, 6.0))

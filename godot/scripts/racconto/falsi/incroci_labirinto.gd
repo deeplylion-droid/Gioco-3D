@@ -62,6 +62,7 @@ func _bambino(posto: Node3D) -> void:
 	# (lui sta in un filo di luce turchese: il gesto si deve leggere)
 	var l := OmniLight3D.new()
 	l.name = "LuceDelNo"
+	l.set_meta(&"risveglio_ignora", true)
 	l.light_color = Color(0.35, 0.95, 0.90)
 	l.light_energy = 0.9
 	l.omni_range = 2.6

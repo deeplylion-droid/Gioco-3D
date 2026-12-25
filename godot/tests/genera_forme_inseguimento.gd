@@ -35,11 +35,17 @@ const FORO := 0.75      # il raggio del foro nel pavimento dove lei sale (m)
 ##   al piano;
 ## - scolo_2: la trave sotto il piano a -31,35 (x 73,8-74,0) scende fino a -31,70, 5 cm più della lastra di 30 cm presa
 ##   dall'alto (raggi del 6 novembre, proposte/mascotte/sonda_scolo2_sotto.gd): la pelle di un tentacolo ci entrava di
-##   1-1,2 cm (ricontrollo di ambienti-1, test_morbidezza_inseguimento).
+##   1-1,2 cm (ricontrollo di ambienti-1, test_morbidezza_inseguimento);
+## - scolo_0: lo spigolo rotto del muro fra x 59,92 e 60,13 (mesh storta: i raggi non la prendono; la punta di un tentacolo ci entrava di 4,7 cm), e il
+##   muro sopra l'architrave, a z -13,40 (3,1 cm), e il
+##   sotto dell'architrave, a -26,35 e non -26,30 (2,2 cm);
+## - scolo_1: la cornice inclinata sotto il muro a z -20,97 (1,1 cm). Tutti e due jilly-corpo, 25 dicembre.
 const A_MANO := {
 	"scolo_2": [[73.8, -31.70, -16.10, 74.0, -31.35, -11.90]],
 	"grata": [[51.489, -33.0, -7.461, 51.561, -12.0, -7.389]],
-	"scolo_1": [[55.94, -34.0, -22.56, 56.66, -33.93, -21.84], [56.14, -34.0, -22.36, 56.46, -33.03, -22.04],
+	"scolo_0": [[59.92, -27.75, -13.244, 60.13, -27.2, -12.944], [59.9, -25.85, -13.4, 60.75, -25.36, -13.1],
+			[57.174, -26.35, -13.251, 60.774, -26.05, -12.486]],
+	"scolo_1": [[54.525, -32.65, -20.9, 60.625, -32.45, -20.6], [55.94, -34.0, -22.56, 56.66, -33.93, -21.84], [56.14, -34.0, -22.36, 56.46, -33.03, -22.04],
 			[56.40, -33.06, -22.12, 56.50, -32.81, -22.0],
 			[55.94, -34.0, -25.36, 56.66, -33.93, -24.64], [56.14, -34.0, -25.16, 56.46, -33.03, -24.84],
 			[56.40, -33.06, -25.2, 56.50, -32.81, -25.08]],

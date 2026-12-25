@@ -11,6 +11,7 @@ extends Node
 ## Uso: godot --headless --path godot --fixed-fps 60 --script res://tests/run.gd -- res://tests/test_presa_vera.gd
 
 const LEVEL := "res://scenes/sala_principale.tscn"
+const PASSI := preload("res://tests/strada_passi.gd")
 
 var level: Node
 var p: Player
@@ -107,14 +108,8 @@ func _run() -> void:
 	print("Gli interni: corridoio, spogliatoi, lo stanzino del bagnino con lo zaino")
 	await _vai("dal corridoio del risveglio agli spogliatoi", [Vector3(4.3, 0, 39.6), Vector3(-2.9, 0, 39.6), Vector3(-2.9, 0, 37.0)])
 	await _vai("dagli spogliatoi dentro lo stanzino", [Vector3(-1.5, 0, 34.0), Vector3(-1.0, 0, 32.45), Vector3(2.5, 0, 32.45), Vector3(3.6, 0, 32.47)])
-	var zaino: Node3D = level.find_children("*", "PackPickup", true, false).front() as Node3D if not level.find_children("*", "PackPickup", true, false).is_empty() else null
-	if zaino:
-		p.look_at_point(zaino.global_position + Vector3(0, 0.35, 0))
-		await _frames(3)
-		print("  (zaino in %s, il raggio trova %s)" % [zaino.global_position, p.interactor.current])
-		await _premi(&"interact")
-		await _frames(5)
-	check(p.water_pack.equipped and p.has_item(&"zaino_pompa"), "nello stanzino si prende lo zaino-pompa dalla rastrelliera (in %s, il raggio trova %s)" % [p.global_position.snapped(Vector3.ONE * 0.01), p.interactor.current])
+	var strada := PASSI.new(self, check)
+	await strada.prendi_zaino(level)
 	await _vai("dallo stanzino al lavapiedi, fino al tornello", [Vector3(2.5, 0, 32.45), Vector3(-1.0, 0, 32.45),
 		Vector3(-0.45, 0, 31.2), Vector3(-0.45, 0, 28.5), Vector3(0, 0, 26.6)])
 	print("  (scorciatoia: il tornello sbloccato col getto, lo prova test_interni)")
@@ -164,10 +159,33 @@ func _run() -> void:
 	await _frames(3)
 	maniglione.interact(p)
 	await _frames(120)
-	check(maniglione.is_open, "col maniglione la porta del ponte si apre")
+	# (se le stanze della Risalita non sono ancora pronte la porta aspetta e si apre da sola: AttesaZone)
+	var t_porta := Time.get_ticks_msec()
+	while not maniglione.is_open and Time.get_ticks_msec() - t_porta < 90000:
+		await _frames(10)
+	check(maniglione.is_open, "col maniglione la porta del ponte si apre (attesa %.1f s)" % ((Time.get_ticks_msec() - t_porta) / 1000.0))
 	await _vai("dalla porta del ponte su per le due rampe del raccordo", [tec.to_global(Vector3(47.4, 0, 1.4)),
 		tec.to_global(Vector3(51.6, 0, 1.4)), tec.to_global(Vector3(51.6, 0, 0.6)), tec.to_global(Vector3(51.6, 3.625, -6.2)),
-		tec.to_global(Vector3(50.0, 3.625, -7.8)), tec.to_global(Vector3(44.6, 7.25, -7.8))])
+		tec.to_global(Vector3(51.6, 3.625, -7.8))])
+	# (0.8.0: la rampa F2 è murata, si passa dalle rapide)
+	var inn := level.get_node(^"60_rapide_innesto") as InnestoRapide
+	inn.porta_l1.interact(p)
+	await _frames(120)
+	check(inn.porta_l1.is_open and inn.rapide != null, "la porta tiepida di L1 si apre sulle rapide")
+	var r := PiantaRapide.ORIGINE
+	await _vai("nella gola d'ingresso fino alla pedana", [r + Vector3(2.4, 0, 0), r + Vector3(2.6, 0, 3.0), r + Vector3(9.0, 0.6, 2.6)])
+	print("  (scorciatoia: gli scogli, la gola e il giro, li provano test_rapide_strada, _scene e _giro)")
+	inn.rapide.progresso = 8
+	inn.rapide.giro.gia_fatto()
+	p.teleport(r + Vector3(3.5, 3.75, -7.4))
+	var t_fiume := Time.get_ticks_msec()
+	while not AttesaZone.e_pronta(&"risalita") and Time.get_ticks_msec() - t_fiume < 90000:
+		await _frames(10)
+	await _vai("sulla terrazza fino all'uscita", [r + Vector3(1.0, 3.62, -7.08)])
+	inn.porta_t.interact(p)
+	await _frames(120)
+	check(inn.porta_t.is_open, "la porta di T si apre")
+	await _vai("fuori sul pianerottolo T", [tec.to_global(Vector3(44.55, 7.25, -7.8))])
 	await _vai("il corridoio C2 fino alla porta di servizio", [tec.to_global(Vector3(44.55, 7.25, -4.0)),
 		tec.to_global(Vector3(44.55, 9.05, 2.0)), tec.to_global(Vector3(44.55, 7.25, -5.1)), _mr("PortaC2")])
 
@@ -179,8 +197,10 @@ func _run() -> void:
 		ris.call(&"carica_subito")
 		await _frames(30)
 	var fiume := ris.get_node(^"Fiume/FiumeLento") as FiumeLento
-	await _vai("nel capannone fino all'imbarco", [(ris.get_node(^"Fiume/Marker/Ingresso") as Node3D).global_position,
-		(ris.get_node(^"Fiume/Marker/FineFila") as Node3D).global_position, (ris.get_node(^"Fiume/Marker/Imbarco") as Node3D).global_position])
+	var casa_fiume := ris.get_node(^"Fiume") as Node3D
+	var nel_mondo := func(q: Vector3) -> Vector3: return casa_fiume.to_global(q)
+	await _vai("nel capannone fino all'imbarco", [(ris.get_node(^"Fiume/Marker/Ingresso") as Node3D).global_position]
+			+ preload("res://scripts/risalita/fiume_gioco.gd").fila_a_piedi().map(nel_mondo) + [(ris.get_node(^"Fiume/Marker/Imbarco") as Node3D).global_position])
 	print("  (scorciatoia: le paratie girate per il giro giusto, lo prova test_risalita)")
 	(fiume.get_node(^"Paratia1") as ParatiaFiume).a_destra = false
 	(fiume.get_node(^"Paratia3") as ParatiaFiume).a_destra = false
@@ -203,6 +223,8 @@ func _run() -> void:
 	inf.get_node(^"Interruttore").set(&"powered", true)
 	inf.call(&"_su_keycard", null)   # (la porta è in due tempi: la keycard la spalanca, test_infermeria_gioco)
 	await _frames(200)   # (l'anta si apre verso dentro in 2,6 s: si passa quando è contro il muro)
+	if LabirintoCieli.attivo:
+		await _vai("il labirinto dei cieli", LabirintoCieli.a_piedi().map(nel_mondo))
 	await _vai("dall'approdo, porta di servizio, zona del personale, infermeria, porta nord", [
 		porta.global_position + porta.global_basis.z * 0.8, porta.global_position - porta.global_basis.z * 1.5,
 		inf.to_global(Vector3(1.6, 0, 3.6)), inf.to_global(Vector3(1.8, 0, 1.6)), inf.to_global(Vector3(0.0, 0, 0.0)),
@@ -223,12 +245,14 @@ func _run() -> void:
 		tec.to_global(Vector3(26.5, 9.05, 15.0)), tec.to_global(Vector3(21.0, 9.05, 15.9))])
 	print("  (scorciatoia: la keycard della cassaforte, la provano test_infermeria_gioco e test_risalita)")
 	p.add_item(&"keycard", 1, "Keycard")
-	var lettore := tec.find_child("LettoreTessera", true, false) as LettoreTessera
-	p.look_at_point(lettore.global_position)
-	await _frames(6)
-	await _premi(&"interact")
-	await _frames(5)
-	check(lettore.aperto, "la keycard nel lettore col tasto E: verde")
+	await strada.deposito(level)
+	# (la prima volta la serranda si inceppa: il colpo «Sei paia di piedi» del Regista, circa 9 s; chi gioca aspetta)
+	var serranda := tec.get_node(^"Logica/SerrandaMagazzino") as PoweredDoor
+	for i in 60 * 30:
+		if serranda.is_open:
+			break
+		await get_tree().physics_frame
+	check(serranda.is_open, "la serranda si apre del tutto dopo la tessera")
 	await _vai("sotto la serranda, nella sala", [tec.to_global(Vector3(19.3, 9.05, 15.0)), tec.to_global(Vector3(17.9, 9.05, 15.0))], 1200)
 
 	await _presa()
