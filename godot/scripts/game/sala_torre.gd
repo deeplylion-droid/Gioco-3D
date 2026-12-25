@@ -204,7 +204,7 @@ static func risorse() -> Array:
 		out.append(PolaroidPhoto.TEX_DIR + "P%02d_rugosita.jpg" % n)
 	for f in ["normale.png", "retro.jpg", "retro_rugosita.jpg"]:
 		out.append(PolaroidPhoto.TEX_DIR + f)
-	out.append_array(BAMBINI)
+	out.append_array(BAMBINI + BambinoCoro.file_suoi())
 	# (le animazioni di lei, 11 MB: nascendo dietro l'oblò le leggeva dal disco in un fotogramma solo, 397 ms in CI)
 	out.append_array([MedusaAffacciata.ANIMAZIONI_INSEGUIMENTO, MedusaAffacciata.GESTI])
 	for f in ["Color", "NormalGL", "Metalness-MetalPlates013_Roughness"]:

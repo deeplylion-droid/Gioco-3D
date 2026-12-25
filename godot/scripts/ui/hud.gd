@@ -35,6 +35,8 @@ const VOLTE_INVITO := 2
 const SEMPRE := ["girare_testa", "girare_corpo", "girare_coda", "manca_tessera"]
 const PUNTO_RESTA := 0.6
 const SALVATO := 1.6
+## (tenuta in memoria: a ogni salvataggio si rileggeva dal disco sul thread principale, 5 ms)
+const FIRMA_SALVATO := preload("res://assets/ui/icone/salvato.png")
 var aiuti: Aiuti
 var _segno: DisegnoPastello
 var _segno_t := 0.0
