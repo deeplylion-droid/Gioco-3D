@@ -55,7 +55,7 @@ void fragment() {
 	// Una goccia in corsa: la testa tonda e piena davanti (y in alto e' il verso del moto), la coda che si sfila.
 	float lungo = clamp(p.y * -1.0, -1.0, 1.0);
 	float coda = 0.5 - 0.5 * lungo;                       // 0 in testa, 1 in fondo alla coda
-	float largo = mix(0.95, 0.18, pow(coda, 0.7)) * sqrt(max(1.0 - lungo * lungo, 0.0));
+	float largo = mix(0.95, 0.18, pow(max(coda, 0.0), 0.7)) * sqrt(max(1.0 - lungo * lungo, 0.0));
 	float x = largo > 0.001 ? p.x / largo : 2.0;
 	float inside = 1.0 - smoothstep(0.6, 1.0, abs(x));
 	float z = sqrt(max(1.0 - min(x * x, 1.0), 0.0));

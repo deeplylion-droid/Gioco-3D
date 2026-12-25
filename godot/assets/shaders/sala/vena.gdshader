@@ -48,7 +48,7 @@ void fragment() {
 
 	// lei dentro
 	float x = (s - lei_a) / 1.35;                  // davanti a lei positivo (scende)
-	float luce = exp(-pow((x - 0.55) / 1.05, 2.0)) + 0.55 * exp(-abs(x) / 2.2) + 0.25 * exp(-max(-x, 0.0) / 5.0) * step(x, 0.0);
+	float luce = exp(-(((x - 0.55) / 1.05) * ((x - 0.55) / 1.05))) + 0.55 * exp(-abs(x) / 2.2) + 0.25 * exp(-max(-x, 0.0) / 5.0) * step(x, 0.0);
 	// la sagoma sta sull'asse, a metà fra le pareti: si guarda di quanto il punto è fuori dall'asse, visto da qui
 	vec3 V = normalize(-VERTEX);
 	vec3 su_schermo = normalize(cross(V, asse));

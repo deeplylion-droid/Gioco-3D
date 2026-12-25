@@ -74,6 +74,9 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	if sala == null or not sala.costruita or sala.lei_tunnel == null or sala.lei_tunnel.lei == null:
 		return
+	if sala.finito and fase != &"" and fase != &"occhio":
+		azzera()                   # (il portello si chiude: niente scene fuori dal vetro sotto il finale)
+		return
 	if fase == &"":
 		_guarda_se(delta)
 	else:

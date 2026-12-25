@@ -14,6 +14,11 @@ const VISTE := {
 	"s2": [Vector3(25.6, -7.4, -9.6), Vector3(28.6, -13.0, -11.0)],
 	"s3": [Vector3(25.4, -10.4, -19.5), Vector3(28.0, -16.5, -17.0)],
 	"pozzo": [Vector3(36.0, -16.6, -11.5), Vector3(30.6, -19.6, -15.2)],
+	"c15": [Vector3(35.0, -13.4, -19.4), Vector3(38.2, -16.5, -16.2)],
+	"cvolo": [Vector3(38.2, -15.2, -15.6), Vector3(38.6, -18.8, -17.6)],
+	"cfondo": [Vector3(37.3, -18.3, -12.4), Vector3(39.4, -18.4, -17.4)],
+	"cgradini": [Vector3(36.6, -17.9, -14.6), Vector3(37.9, -18.3, -17.4)],
+	"csu": [Vector3(36.6, -18.0, -12.8), Vector3(31.0, 6.0, -16.0)],
 	"vetro": [Vector3(26.9, -4.4, -9.5), Vector3(31.0, -3.6, -14.2)],
 }
 
@@ -68,7 +73,25 @@ func _vai() -> void:
 				var n: Node3D = torre.tempesta_torre._cadono[0]["nodo"]
 				n.position.y = -3.6
 				n.rotation = Vector3(1.0, 0.4, 0.5)
-		if torre.scarichi_torre and c.size() > 2:
+		if c.size() > 2 and c[2].begins_with("n"):
+			# la conta fino al colpo n: "c15:0:n8"
+			var ct := torre.conta_nodo
+			if ct == null:
+				ct = ContaTorre.new()
+				ct.torre = torre
+				torre.add_child(ct)
+				torre.conta_nodo = ct
+				ct.set_physics_process(false)
+				ct.comincia()
+				for d in ct._luci:
+					if d["piano"] == 10:
+						print("scatto vicino alla bocca: ", d.values()[0], " ", (d.values()[0] as Node3D).global_position)
+			while ct.n < int(c[2].substr(1)):
+				ct.n += 1
+				ct._batti()
+			for i in 14:
+				await get_tree().process_frame
+		elif torre.scarichi_torre and c.size() > 2:
 			var sc := torre.scarichi_torre
 			sc.set_physics_process(false)
 			sc.vasca = int(c[2])
