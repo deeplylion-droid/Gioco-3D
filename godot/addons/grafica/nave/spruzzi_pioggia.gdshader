@@ -35,6 +35,6 @@ void fragment() {
 	}
 	ALBEDO = vec3(0.7, 0.78, 0.86) * mix(3.0, 1.0, clamp(nave_lampo * 3.0, 0.0, 1.0));
 	BACKLIGHT = vec3(0.8);
-	EMISSION = vec3(0.72, 0.8, 0.9) * (0.035 + 1.1 * nave_lampo);
+	EMISSION = vec3(0.72, 0.8, 0.9) * (0.012 + 1.1 * nave_lampo);
 	ALPHA = clamp(a, 0.0, 1.0) * (1.0 - v_k) * v_a * 0.8;
 }
