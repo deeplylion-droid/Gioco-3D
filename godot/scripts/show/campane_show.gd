@@ -11,6 +11,7 @@ signal sbagliata
 signal ultima_nota(spettacolo_intero: bool)
 
 const NOTE := ["sol", "si", "do", "re", "mi"]
+const MIDI: Array[int] = [67, 71, 72, 74, 76]
 const X: Array[float] = [4.0, 2.0, 0.0, -2.0, -4.0]
 const LUNGHE: Array[float] = [1.30, 1.18, 1.75, 1.05, 0.95]
 const Z := -14.3
@@ -136,7 +137,9 @@ func _colpo(litri: float, _p: Vector3, _d: Vector3, i: int) -> void:
 func suona(i: int) -> void:
 	if finita:
 		return
-	SuoniVasca.suona("campana_" + NOTE[i], _tubi[i].global_position)
+	# (il do alla fine del numero lo suona il copione «show_do», con il silenzio e lei che risponde)
+	if not (i == DO and attive and coppia >= COPPIE.size()):
+		Audio.suona(&"nota_campana", _tubi[i], 0.0, Audio.Spartito.tono(MIDI[i], 72))
 	_dondola[i] = 0.25
 	suonata.emit(i)
 	if i == DO:

@@ -67,6 +67,8 @@ func _da_guardare(p: Player) -> bool:
 
 
 func ferma() -> void:
+	Audio.quadro(&"vuoto", 0.5, false)
+	Audio.quadro(&"ascolto", 0.5, false)
 	_id += 1
 	scena = ""
 	_note_vive = false
@@ -148,13 +150,9 @@ func _chiudi_scena(id: int) -> void:
 
 # --- Il posto vuoto -----------------------------------------------------------------------------------------------------
 
-## Buio, e un posto libero in mezzo ai cartoni. Comincia quando ti siedi (o ci resti accanto due secondi, o dopo un po' che
-## stai lì: chi non ha capito non resta fermo). Chi scende dritto al bordo lo spettacolo non lo vede.
-const ACCANTO := 2.0
-const ASPETTA := 45.0
+## Buio, e un posto libero in mezzo ai cartoni, con un filo di luce suo. Lo spettacolo comincia solo quando ti siedi. Chi
+## scende dritto al bordo non lo vede.
 var seduto := false
-## Vero finché sei rimasto seduto dall'inizio: chi guarda tutto il numero trova la foto.
-var _mai_alzato := false
 
 
 func _attesa() -> void:
@@ -167,20 +165,12 @@ func _attesa() -> void:
 	z.luci.faro = 0.0
 	z.luci.corrente = 0.0
 	z.posto_libero(true)
-	var accanto := 0.0
-	var t := 0.0
-	while not seduto and accanto < ACCANTO and t < ASPETTA:
+	while not seduto:
 		await get_tree().physics_frame
 		if not is_inside_tree() or id != _id:
 			return
-		if get_tree().paused:
-			continue
-		var dt := get_physics_process_delta_time()
-		t += dt
-		var g: Vector3 = z.rete.giocatore
-		var v: Vector3 = z.pubblico.vuoto
-		accanto = accanto + dt if Vector2(g.x - v.x, g.z - v.z).length() < 1.1 else 0.0
 	z.posto_libero(false)
+	Audio.quadro(&"vuoto", 1.0)
 	_spettacolo()
 
 
@@ -189,7 +179,6 @@ func siediti() -> void:
 	if p == null or not is_instance_valid(p) or scena not in ["attesa", "spettacolo"]:
 		return
 	seduto = true
-	_mai_alzato = true
 	p.accovacciato_forzato = true
 	var v: Vector3 = zona.pubblico.vuoto
 	p.global_position = zona.to_global(Vector3(v.x, StrutturaShow.FILA_H + 0.02, v.z - 0.58))
@@ -204,8 +193,6 @@ func _seduta() -> void:
 	if p == null or not is_instance_valid(p) or GameState.is_dying or scena not in ["attesa", "spettacolo"] \
 			or Input.is_action_pressed(&"move_forward") or Input.is_action_pressed(&"move_back") \
 			or Input.is_action_pressed(&"move_left") or Input.is_action_pressed(&"move_right"):
-		if scena in ["attesa", "spettacolo"]:
-			_mai_alzato = false
 		seduto = false
 		if p and is_instance_valid(p):
 			p.accovacciato_forzato = false
@@ -231,6 +218,7 @@ func _spettacolo() -> void:
 	SuoniVasca.suona("rele", z.to_global(LuciShow.CABINA))
 	z.luci.accendi_faro(2.2)
 	if not await _dopo(1.2, id): return
+	Audio.quadro(&"vuoto", 2.0, false)
 	_suona("C")
 	z.luci.corrente_a(1.0, 3.0)
 	if not await _va("s", 4.5, id): return
@@ -280,8 +268,6 @@ func _spettacolo() -> void:
 	_su("ascolta", Vector3(-13, 0, 10), 1.0)
 	if not await _dopo(1.6, id): return
 	_vasca_vuota = false
-	if _mai_alzato and seduto:
-		zona.lascia_la_foto()
 	_chiudi_scena(id)
 
 
@@ -445,6 +431,7 @@ func spina() -> void:
 	_id += 1
 	var id := _id
 	SuoniVasca.suona("rele", z.to_global(LuciShow.CABINA), 3.0, 0.8)
+	Audio.silenzio(1.6)
 	z.luci.faro = 0.0
 	z.luci.corrente_a(0.0, 0.08)
 	if not await _dopo(1.6, id): return
@@ -529,6 +516,7 @@ func _canta_coppia(id: int) -> void:
 
 ## Arriva alla fine e sbaglia: mezzo tono sopra, il dito a mezz'aria dove non c'è niente. Riprova. Guarda te.
 func _non_sa(id: int) -> void:
+	Audio.quadro(&"ascolto", 1.5)
 	while id == _id and _note_vive:
 		for i in 2:
 			zona.lei.clip("dirige", 0.25, true)
@@ -565,7 +553,7 @@ func _su_ultima(intero: bool) -> void:
 	var z = zona
 	scena = "applauso" if intero else "urlo"
 	Regista.fatto(&"ultima_nota", 3)
-	Audio.copione(&"show_do", {"campana": z.campane._tubi[CampaneShow.DO], "lei": z.lei.corpo})
+	Audio.quadro(&"ascolto", 0.3, false)
 	z.raggiunta(&"palco")
 	if not intero:
 		# chi va dritto al do: la botola si apre lo stesso, lei resta col numero a metà
@@ -573,11 +561,13 @@ func _su_ultima(intero: bool) -> void:
 		Audio.suona(&"lei_urlo", z.lei.occhio())
 		z.lei.clip("inseguimento/incombe")
 		z.chiudi_gioco()
+		if not await _dopo(1.2, id): return
+		_foto()
 		return
+	# (campana, silenzio, e a 2 s lei la canta giusta: addons/audio/copioni.json)
+	Audio.copione(&"show_do", {"campana": z.campane._tubi[CampaneShow.DO], "lei": z.lei.corpo})
 	z.lei.clip("ascolta", 0.3)
-	if not await _dopo(1.6, id): return
-	SuoniVasca.suona("canto_do", z.lei.occhio(), 2.0)
-	if not await _dopo(2.2, id): return
+	if not await _dopo(4.0, id): return
 	# un istante: posa il mento sulle mani e ti guarda, grande, e non c'è altro
 	z.lei.sguardo = 1.0
 	z.lei.guarda = VascaShow.POSTO_NOTE - z.lei.dove
@@ -592,7 +582,9 @@ func _su_ultima(intero: bool) -> void:
 	z.lei.sguardo = 0.0
 	z.lei.clip("riverenza", 0.5, true)
 	z.luci.segue = "lei"
-	if not await _dopo(3.2, id): return
+	if not await _dopo(1.5, id): return
+	_foto()
+	if not await _dopo(1.7, id): return
 	for k in 5:
 		SuoniVasca.suona("rele", z.to_global(Vector3(0, 8.0, 15.0 - k * 6.0)), -2.0)
 		z.luci.corrente = 0.35 * (1.0 - (k + 1) / 5.0)
@@ -602,6 +594,32 @@ func _su_ultima(intero: bool) -> void:
 	z.lei.clip("applaude", 0.5)
 	_in_galleria = true
 	z.luci.mare = 1.0
+
+
+## Un lampo dalla platea vuota: la foto dal palco (racconto), con lei che s'inchina e te di spalle. Una volta sola in tutta
+## la partita; se il numero non è arrivato fin qui la dà [method VascaShow.esci].
+var foto_fatte := 0
+
+
+func _foto() -> void:
+	if foto_fatte > 0 or FotoSpeciali.ha(&"palco") or not is_inside_tree():
+		return
+	foto_fatte += 1
+	var z = zona
+	var dove: Vector3 = z.to_global(Vector3(1.15, 2.1, 15.6))
+	Audio.suona(&"flash_condensatore", dove, 0.0)
+	var l := OmniLight3D.new()
+	l.position = z.to_local(dove)
+	l.light_color = Color(1.0, 0.96, 0.9)
+	l.omni_range = 40.0
+	l.omni_attenuation = 0.6
+	l.light_energy = 6.0 * (0.4 if bool(Grafica.valore("riduci_lampi")) else 1.0)
+	z.add_child(l)
+	var tw := l.create_tween()
+	tw.tween_interval(0.10)
+	tw.tween_property(l, "light_energy", 0.0, 0.35)
+	tw.tween_callback(l.queue_free)
+	await FotoSpeciali.dal_palco(GameState.player, z.punto_foto(), 34.0)
 
 
 func fase(_f: ReteShow.Fase) -> void:

@@ -281,6 +281,18 @@ func _note() -> void:
 	await cammina(Vector3(10.9, 0, -18.4), 0.3)
 	prova("la scala porta in galleria (%s)" % qui(), qui().y < -3.0)
 	prova("si percorre la galleria", await cammina(Vector3(10.8, 0, 8.0), 0.4, true, 20.0))
+	prova("la foto dal palco si scatta una volta (%d)" % v.regia.foto_fatte, v.regia.foto_fatte == 1)
+	await v.esci()
+	prova("e all'uscita non si ripete", v.regia.foto_fatte == 1)
+	# il numero saltato: dritti al do
+	await _nuova(&"palco")
+	p.teleport(v.to_global(VascaShow.POSTO_NOTE), 0.0)
+	await finche(func(): return v.regia.altezza_note == 1, 10.0)
+	v.campane.suona(CampaneShow.DO)
+	await finche(func(): return v.botola_aperta, 3.0)
+	await attendi(0.2)
+	await v.esci()
+	prova("chi salta il numero ha la foto lo stesso, una volta", v.regia.foto_fatte == 1)
 
 
 ## Segue una scena: la luce di lei non salta mai e sta sempre in acqua. Ritorna i secondi che dura (o max_s).
@@ -311,6 +323,8 @@ func _spettacolo() -> void:
 	p = GameState.player
 	await attendi(0.4)
 	prova("prima c'è il buio, e il posto è libero", v.regia.scena == "attesa" and v._siediti.enabled)
+	await attendi(4.0)
+	prova("finché non ti siedi non comincia niente", v.regia.scena == "attesa")
 	v._siediti.interacted.emit(p)
 	await attendi(0.3)
 	prova("ti siedi e lo spettacolo comincia", v.regia.scena == "spettacolo" and v.regia.seduto)
@@ -320,7 +334,6 @@ func _spettacolo() -> void:
 	prova("la lancia pende mentre guarda", c != null and c._forza_lancia == Corpo.Lancia.APPESA)
 	var t := await _segui(100.0, func(): return v.regia.scena == "")
 	prova("dura fra 45 e 80 s (%.0f)" % t, t > 45.0 and t < 80.0)
-	prova("chi l'ha visto tutto seduto trova la foto", v.get_node_or_null(^"Polaroid17") != null and v.save_state()["foto"])
 	await attendi(4.0)
 	prova("poi lei torna a cullare", v.rete.fase in [ReteShow.Fase.CULLA, ReteShow.Fase.TORNA])
 	prova("si scende al bordo dal corridoio", await cammina(Vector3(0.0, 0, 15.0), 0.4, false, 12.0) and absf(qui().y) < 0.1)

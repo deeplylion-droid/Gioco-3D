@@ -315,7 +315,7 @@ func _barriere() -> void:
 	Graybox.box_shape(c, Vector3(0.2, 5.0, 22.0), Vector3(-9.3, 2.5, -2.0))
 	Graybox.box_shape(c, Vector3(0.2, 5.0, 26.0), Vector3(9.3, 2.5, -0.2))
 	# il grigliato sopra il canale: ci si cammina (il disegno lo fa ArredoShow)
-	Graybox.box_shape(struttura.corpo, Vector3(10.8, 0.06, 3.5), Vector3(-10.0, -0.03, 14.85))
+	Graybox.box_shape(struttura.corpo_di("grata"), Vector3(10.8, 0.06, 3.5), Vector3(-10.0, -0.03, 14.85))
 
 
 func _fai_botola() -> void:
@@ -412,6 +412,9 @@ func _giocatore_qui() -> bool:
 
 ## Uscito dalla galleria nel corridoio: lei resta indietro e la zona ha finito.
 func esci() -> void:
+	# (numero saltato, o interrotto da una presa: la foto arriva lo stesso, una volta sola)
+	if Regista.visto(&"ultima_nota") and regia.foto_fatte == 0 and not FotoSpeciali.ha(&"palco"):
+		await regia._foto()
 	regia.ferma()
 	acqua.lascia()
 	acqua.abilitata = false
@@ -434,19 +437,17 @@ func raggiunta(t: StringName) -> void:
 
 
 func save_state() -> Dictionary:
-	return {"tappa": tappa, "foto": _foto_lasciata}
+	return {"tappa": tappa}
 
 
 func load_state(d: Dictionary) -> void:
-	if bool(d.get("foto", false)):
-		lascia_la_foto()
 	vai_alla_tappa(StringName(d.get("tappa", tappa_iniziale)))
 
 
 # --- Il posto vuoto e la foto -------------------------------------------------------------------------------------------
 
 var _siediti: Interactable
-var _foto_lasciata := false
+var _luce_posto: SpotLight3D
 
 
 func _fai_posto() -> void:
@@ -461,19 +462,27 @@ func _fai_posto() -> void:
 	_siediti.position = pubblico.vuoto + Vector3(0, 0.25, 0)
 	add_child(_siediti)
 	_siediti.interacted.connect(func(_chi: Node): regia.siediti())
+	# il filo di luce sul posto: dal castello del seguipersona, prima che il faro si accenda
+	_luce_posto = SpotLight3D.new()
+	_luce_posto.name = "LucePosto"
+	_luce_posto.light_color = Color(1.0, 0.80, 0.55)
+	_luce_posto.spot_range = 9.0
+	_luce_posto.spot_angle = 5.5
+	_luce_posto.light_energy = 5.0
+	_luce_posto.shadow_enabled = false
+	add_child(_luce_posto)
+	_luce_posto.look_at_from_position(to_global(LuciShow.CABINA + Vector3(-0.3, -0.5, -0.3)), to_global(pubblico.vuoto + Vector3(0, 0.15, 0)), Vector3.UP)
 	posto_libero(false)
 
 
 func posto_libero(si: bool) -> void:
 	_siediti.enabled = si
+	_luce_posto.visible = si
 
 
-## Per chi ha guardato tutto il numero seduto: ai piedi del sedile accanto, una foto.
-func lascia_la_foto() -> void:
-	if _foto_lasciata or PolaroidPhoto.trovata(PolaroidPhoto.DAL_PALCO):
-		return
-	_foto_lasciata = true
-	PolaroidPhoto.metti(self, PolaroidPhoto.DAL_PALCO, pubblico.vuoto + Vector3(0.36, 0.05 - 0.44, -0.40), 187.0)
+## Da dove guarda la foto: in piedi sul bordo, il palco in mezzo.
+func punto_foto() -> Transform3D:
+	return global_transform * Transform3D(Basis(), Vector3(0.6, 1.9, 3.4)).looking_at(Vector3(0.2, 1.9, -17.0), Vector3.UP)
 
 
 # --- Ogni passo -------------------------------------------------------------------------------------------------------
