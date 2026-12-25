@@ -342,6 +342,8 @@ func punti_dove_si_cammina() -> Array[Vector3]:
 	out.append(_al(p - d * 0.5, r, Vector2(-muro + 0.5, sg)))
 	out.append(_al(p + d * 1.5, r, Vector2(0.0, sg)))
 	out.append(_al(p + d * (CAMERA_TRATTO + 1.0), r, Vector2(0.0, sg)))
+	if stazione:
+		out.append_array(StazioneTunnel.strada())
 	return out
 
 
@@ -457,7 +459,9 @@ func _passi() -> Array:
 	# gli arredi di pesci, tartaruga, abisso e approdo (ambienti-1)
 	out.append_array(SottomarinoArrediA1.passi(self))
 	for o in ostacoli:
-		if o["tipo"] == "galleria":
+		if StazioneTunnel.usa(o):
+			out.append(_stazione.bind(o))
+		elif o["tipo"] == "galleria":
 			out.append(_galleria.bind(o))
 		else:
 			out.append(_ostacolo.bind(o))
@@ -656,7 +660,7 @@ func _aperture() -> Array:
 			var s0: float = o["s"]
 			var s1: float = s0 + float(o["lungo"])
 			out.append([s0 - GALLERIA_BOCCA, s0, float(o["lato"]), GALLERIA_ALTA])
-			out.append([s1, s1 + GALLERIA_BOCCA, float(o["lato"]), GALLERIA_ALTA])
+			out.append([s1, s1 + GALLERIA_BOCCA, float(o["lato"]), StazioneTunnel.ESCE_ALTA if StazioneTunnel.usa(o) else GALLERIA_ALTA])
 	return out
 
 
@@ -2403,6 +2407,8 @@ enum Lei { VIA, SALE, INSEGUE, RESPINTA, PRESA, CARICA, SCATTO }
 ## I checkpoint aggiunti dalla build di stupore, fra quelli di prima (i salvataggi vecchi restano buoni): [s, ordine]. 400: prima
 ## dell'occhio dell'abisso; 535: davanti alla scala del portello.
 @export var checkpoint_nuovi: Array = [[400.0, 625], [535.0, 635]]
+## Quelli della stazione (0.8.0): dentro, appena calata la grata, e all'uscita.
+@export var checkpoint_stazione: Array = [[StazioneTunnel.CP_DENTRO, 613], [StazioneTunnel.CP_FUORI, 616]]
 ## Appena parte (riemersa dalla presa, a pochi metri dalla porta), se il giocatore è più vicino di
 ## [member distanza_min] lei resta lì a mordere per questi secondi: il tempo di voltarsi e correre.
 @export var vantaggio := 2.5
@@ -2510,6 +2516,8 @@ func _checkpoint() -> void:
 	for i in checkpoint_s.size():
 		tutti.append([checkpoint_s[i], ordine_base + i * Checkpoint.PASSO])
 	tutti.append_array(checkpoint_nuovi)
+	if stazione:
+		tutti.append_array(checkpoint_stazione)
 	tutti.sort_custom(func(a, b): return a[1] < b[1])
 	for q in tutti:
 		var s: float = q[0]
@@ -2529,6 +2537,11 @@ func _checkpoint() -> void:
 		a.add_child(rip)
 		rip.global_transform = Transform3D(Basis.looking_at(direzione(s), Vector3.UP),
 				_al(p, destra(s), Vector2(-(canale + banchina * 0.5), piano)))
+		if stazione and s == StazioneTunnel.CP_DENTRO:
+			# (nella campana, girato verso la lanterna e il mare)
+			box.size = Vector3(1.6, 2.4, 9.0)
+			a.global_transform = Transform3D(Basis.IDENTITY, Vector3(StazioneTunnel.MX - 2.0, piano + 1.2, StazioneTunnel.CZ))
+			rip.global_transform = Transform3D(Basis.looking_at(Vector3(-0.75, 0, -0.66), Vector3.UP), Vector3(-2.1, piano, 63.9))
 		a.spawn_point = rip
 		checkpoint.append(a)
 
@@ -2742,6 +2755,10 @@ func in_tubo(piedi: Vector3) -> bool:
 	for o in ostacoli:
 		if o["tipo"] != "galleria":
 			continue
+		if StazioneTunnel.usa(o):
+			if stazione and stazione.nel_collo(piedi):
+				return true
+			continue
 		var s0: float = float(o["s"]) - GALLERIA_BOCCA
 		var s1: float = float(o["s"]) + float(o["lungo"]) + GALLERIA_BOCCA
 		var pr := proietta_vicino(piedi, (s0 + s1) * 0.5, (s1 - s0) * 0.5 + 2.0)
@@ -2852,6 +2869,7 @@ func riparti_da(s: float) -> void:
 		entra.azzera(s)
 	_curva_passata = s > PRIMA_CURVA
 	_s_bersaglio = s
+	var ferma := stazione != null and stazione.riparti_da(s)
 	# (il serbatoio pieno quando il giocatore è rimesso al checkpoint: la ripartenza rimette anche lo zaino com'era)
 	GameState.player_respawned.connect(func():
 		var p := GameState.player
@@ -2863,8 +2881,11 @@ func riparti_da(s: float) -> void:
 		if scene and scene.aspetta_il_vetro():
 			return                 # (non l'ha ancora vista fuori dal vetro: la prima volta è lì, anche da F9 o da Continua)
 		get_tree().create_timer(2.0, false).timeout.connect(riemergi)
+	elif ferma:
+		lei_stato = Lei.VIA
+		lei_tunnel.via()
 	else:
-		insegui_da(s - distanza_max)
+		insegui_da(maxf(s - distanza_max, StazioneTunnel.RIENTRA_S) if stazione and s > StazioneTunnel.CP_DENTRO else s - distanza_max)
 
 
 ## Lei riemerge? Il giocatore è nel tunnel e guarda la presa (o è già andato avanti).
@@ -2878,6 +2899,8 @@ func _guarda_la_presa() -> void:
 		return
 	if scene and (scene.occupata() or scene.aspetta_il_vetro()):
 		return                     # (la prima volta lei è fuori dal vetro: riemerge dopo la miccia)
+	if stazione and stazione.trattiene():
+		return
 	if _s_bersaglio > RIEMERGE_COMUNQUE:
 		riemergi()
 		return
@@ -3032,6 +3055,11 @@ func _bambino_galleria() -> void:
 			PackedVector3Array([al.call(s1 - 0.7, dentro), al.call(s1 - 0.5, muro - 0.4), al.call(s1 + 1.0, muro - 1.1),
 			al.call(s1 + 16.0, muro - 1.2)])
 	b.sparisce_dopo = b.via.size() - 2       # (fuori dalla bocca d'uscita, dietro la sua testa)
+	if StazioneTunnel.usa(g):
+		# (nella stazione: per il collo basso, poi di lato dietro il muro del quadro, dove dalla bocca non si vede più)
+		b.via = PackedVector3Array([al.call(s0 + 0.5, muro - 0.4), Vector3(-0.6, piano, 65.6), Vector3(-1.8, piano, 65.0),
+				Vector3(-1.8, piano, 62.6), Vector3(-2.2, piano, 61.9)])
+		b.sparisce_dopo = b.via.size() - 2
 	b.da_dove = al.call(s0 - 18.0, muro - 1.2) + Vector3.UP * 1.6
 	b.distanza_fuga = 12.0
 	b.compare_lontano = 26.0     # (si corre guardando avanti: compare lontano, nel buio, a più di 26 m)
@@ -3173,6 +3201,27 @@ func _galleria_bocca(nodo: Node3D, sb: float, lato: float, y1: float) -> void:
 	_fascia_bocca(nodo, sb, lato, y1)
 	# (la lampada sopra la bocca, col fondo sopra i 2 m: sulla banchina si passa lì davanti)
 	_lampada(nodo, sb, lato, piano + 2.45, 3.0)
+
+
+## La stazione al posto della prima galleria ([StazioneTunnel]): la banchina crollata davanti, la bocca bassa con la sua fascia
+## e la sua lampada, la lampada sopra quella d'uscita.
+var stazione: StazioneTunnel
+
+
+func _stazione(o: Dictionary) -> void:
+	stazione = StazioneTunnel.new()
+	stazione.name = "Stazione"
+	stazione.sala = self
+	add_child(stazione)
+	var lato: float = o["lato"]
+	_crollo_lastre(stazione, float(o["s"]), float(o["lungo"]), lato, true)
+	var fuori: Array = [_galleria_bocca.bind(stazione, float(o["s"]) - GALLERIA_BOCCA * 0.5, lato, piano + GALLERIA_ALTA),
+			_lampada.bind(stazione, float(o["s"]) + float(o["lungo"]) + GALLERIA_BOCCA * 0.5, lato, piano + 2.6, 3.0)]
+	aggiungi_passi(stazione.passi() + fuori + [func() -> void:
+		# (un nome fisso anche alle strisce nere della fascia, la mesh dopo le gialle, per il controllo di posizionamento)
+		var gialla := stazione.get_node_or_null(^"Fascia")
+		if gialla:
+			stazione.get_child(gialla.get_index() + 1).name = "FasciaNera"])
 
 
 ## Dentro la galleria: due plafoniere a filo del soffitto.

@@ -25,6 +25,7 @@ const PARTENZE := [
 	{"id": "torre", "nome": "Torre degli scivoli", "nota": "oltre il portone"},
 	{"id": "inseguimento", "nome": "Inseguimento", "nota": "le condotte, dal fondo della torre"},
 	{"id": "tunnel", "nome": "Tunnel sottomarino", "nota": "dopo SB1, all'ingresso del tunnel"},
+	{"id": "stazione", "nome": "La stazione", "nota": "il tunnel, quaranta metri prima della campana di vetro"},
 	{"id": "abisso", "nome": "L'abisso", "nota": "il tunnel di vetro, prima della galleria bassa"},
 	{"id": "portello", "nome": "Il portello", "nota": "l'ultimo tratto del tunnel, poi il finale"},
 	{"id": "finale", "nome": "Finale, passo per passo", "nota": "dopo il portello; i tasti 1-9 saltano alle fasi", "scena": "res://scenes/racconto/finale_passo.tscn"},
