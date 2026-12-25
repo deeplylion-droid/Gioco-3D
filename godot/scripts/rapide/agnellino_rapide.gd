@@ -6,6 +6,9 @@ extends Node3D
 
 const STRADA := [Vector2(38.6, 5.4), Vector2(37.2, 8.4), Vector2(36.4, 12.6), Vector2(36.9, 15.2), Vector2(37.8, 18.2), Vector2(39.3, 20.2)]
 const CORSA := 3.4
+## Davanti al disco visto dal bivio, a sette metri dal sole e otto da te, sulla spiaggia piana: più vicino al sole l'ombra era una macchia
+## larga quattro volte lui. Col sole a 1,8 l'ombra si ferma a metà; a 0,95 ti arriva agli stivali.
+const CONTROSOLE := Vector2(37.6, 4.7)
 
 enum Fase { NASCOSTO, SOLE, CORRE, ASPETTA, ANDATO }
 
@@ -36,8 +39,7 @@ func prepara(z: RapideGioco) -> void:
 
 
 func metti_nel_sole() -> void:
-	var a: Array = PiantaRapide.dati()["agnellino"]
-	bambino.position = Vector3(a[0], zona.guscio.a_terra(a[0], a[1], 2.0), a[1])
+	bambino.position = Vector3(CONTROSOLE.x, zona.guscio.a_terra(CONTROSOLE.x, CONTROSOLE.y, 2.0), CONTROSOLE.y)
 	_guarda(PiantaRapide.scoglio("F0"))
 	_suona_anim(&"fermo")
 
@@ -70,9 +72,9 @@ func _process(delta: float) -> void:
 				_t = 0.0
 				return
 			_suona_anim(&"inclina_testa" if _t > 1.2 else &"fermo")
-			# il sole scende di mezzo metro: l'ombra ti sale addosso
+			# il sole scende di quasi un metro: l'ombra ti sale addosso
 			if _t > 3.6:
-				zona.sole.scendi_a(1.3)
+				zona.sole.scendi_a(0.95)
 			if _t > 5.2 or p.distance_to(bambino.position) < 6.0:
 				fase = Fase.CORRE
 				_i = 0
