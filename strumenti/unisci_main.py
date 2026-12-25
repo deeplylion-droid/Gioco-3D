@@ -35,7 +35,7 @@ def main():
         raise SystemExit("mancano le righe di attribuzione in fondo al messaggio")
     if re.search(r"claude-[a-z]+-\d", msg):
         raise SystemExit("nel messaggio c'è un identificativo di modello")
-    git("fetch", "-q", "--shallow-since=2026-11-01", "origin", "+refs/heads/main:refs/remotes/origin/main")
+    git("fetch", "-q", "--shallow-since=2026-10-15", "origin", "+refs/heads/main:refs/remotes/origin/main")
     main_sha = git("rev-parse", "origin/main").strip()
     base = git("merge-base", main_sha, cand).strip()
     if base == main_sha:

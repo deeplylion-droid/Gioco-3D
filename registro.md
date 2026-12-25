@@ -1166,3 +1166,12 @@ Alla ripartenza, nell'ordine:
 - Se «verdetto» è verde: `unisci_main.py 43673da0... msg_main_080.txt`, push su main, Release, pagina «La 0.8.0, stanza per stanza».
 - Manca solo il preset basso del collaudo (chiesto alle 09:07).
 - Credito: 48% alle 09:03.
+
+## 25 dicembre 2026, 10:25 UTC
+- **C (43673da0)**: tutta verde (verdetto 10:05). Non pubblicata: meccaniche ha trovato la Polaroid 4 a 65 cm dal suo posto in ogni partita nuova (la sala entra a pezzi, `_snap` partiva troppo presto). Corretta (`CodaSala.dopo`), con controllo in test_ingresso.
+- **D (c56d78d1)**: annullata. Il cordone rifatto da luce passava dentro due sdrai (stato «riordinato»).
+- **E (f689363b, lavoro/candidata-080e, CI 51767101785)**: Polaroid, torre (disco nero, acqua rosa, riepilogo con tre foto), neon 02 con l'ombra. Collaudo: «esce». E' la RISERVA.
+- **F (221510b8, lavoro/candidata-080f, CI 51769447260, partita 10:19)**: E + risveglio col televisore (apertura 9ad152f1), parete destra e barriere dello show (cdca91765), getto dell'ancora e rete della vaschetta (tunnel 9d1d65df). E' quella che esce. Collaudo chiesto per le 11:30 UTC. Se e' rossa e non si corregge subito, esce la E.
+- Note della Release: scratchpad/note/v0.8.0_f.md (tolti difetti gia' chiusi: boccaporto al basso e segni PlayStation erano gia' a posto).
+- **lavoro/ottantuno** = base della 0.8.1. In arrivo: meccaniche (blocco di Continua, 1621 -> 164 ms), tunnel (l'acqua che sale nel finale, mai vista per i triangoli girati; 13:30 UTC).
+- Credito: 52% alle 10:05.

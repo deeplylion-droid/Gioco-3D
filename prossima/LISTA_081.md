@@ -7,6 +7,6 @@
 6. Continua e rinascita entrano in un blocco (~0,8 + 0,5 s).
 7. Sala: parete ovest piu' chiara del dovuto (mai spiegata). Cordone: un anellino chiaro alla giuntura dell'angolo ovest.
 8. Riepilogo: tre foto (ieri, stanotte dalla torre, una nera), oggi due.
-9. Basso: l'acqua del boccaporto e' una lastra nera.
+9. (chiuso: il boccaporto del deposito al basso era gia' a posto nella 0.8.0, squadra acqua) Rapide al basso: soffitto nero invece che marrone.
 10. Televisore al risveglio: piccolo e sfocato, molti non lo vedranno spegnersi (l'audio?).
 11. materiali_campione della Risalita: rifatto da aggiorna_risorse_risalita ha un materiale in piu' (spia verde metallica con normali): da valutare.
