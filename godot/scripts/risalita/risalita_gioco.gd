@@ -1317,7 +1317,10 @@ func _richiedi_tutto() -> void:
 		if String(percorso).begins_with("res://") and ResourceLoader.exists(percorso):
 			_richiesti.append(percorso)
 	for zona: StringName in [&"fiume", &"infermeria", &"pozze"]:
-		_richiesti.append_array(Innesti.elenco(zona))
+		for percorso in Innesti.elenco(zona):
+			# (quattro sono già nell'elenco delle risorse: chiesti due volte, la seconda risultavano non caricati)
+			if percorso not in _richiesti:
+				_richiesti.append(percorso)
 	_tenuti.clear()
 	_in_caricamento = true
 	for percorso in _richiesti:
