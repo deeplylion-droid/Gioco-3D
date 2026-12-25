@@ -21,8 +21,11 @@ void vertex() {
 	float fase = p.x * 0.9 + p.z * 0.9;
 	float r = sin(TIME * 0.85 + fase) * 0.6 + sin(TIME * 0.31 + fase * 0.4) * 0.4;
 	float s = COLOR.b * (dondolo * (sin(TIME * 1.3 + fase * 3.0) * 0.4) + 0.02 * spinta.x);
-	VERTEX += NORMAL * COLOR.a * (mix(respiro * r, 0.0, COLOR.b));
-	VERTEX.x += s * COLOR.a;
+	// dove la carta si è scollata: chiazze larghe. Solo in fuori: il ferro è a 8 mm, e tirata indietro la carta ci finiva
+	// dietro (il quarto canale del colore, che lo diceva punto per punto, l'esportazione di Blender non lo scrive)
+	float molle = smoothstep(0.50, 0.72, textureLod(rumore, vec2(p.x - p.z, p.y) * 0.21 + 0.4, 2.0).r);
+	VERTEX += NORMAL * molle * respiro * (0.5 + 0.5 * r) * (1.0 - step(0.5, COLOR.b));
+	VERTEX.x += s * 0.4;
 	pz = p;
 	nz = normalize(MODEL_NORMAL_MATRIX * NORMAL);
 }
