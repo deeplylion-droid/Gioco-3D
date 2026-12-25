@@ -68,6 +68,9 @@ func _giro(da: Vector3, tutto: bool, ridotto := false) -> void:
 	var salto := 0.0
 	var giu := 0.0
 	var quando := 0.0
+	var storto := 0.0
+	var storto_a := 0.0
+	var storti := 0
 	var dov_era := Vector3.INF
 	while t < 60.0 and (z.giro.fase != GiroRapide.Fase.NASTRO or z.giro.t < GiroRapide.SU + 0.2):
 		await get_tree().physics_frame
@@ -84,6 +87,14 @@ func _giro(da: Vector3, tutto: bool, ridotto := false) -> void:
 			dov_era = g
 			if not tutto and z.giro.t > 1.0:
 				break
+			if z.lei.modello.visible and z.giro.t > 1.3 and z.giro.t < GiroRapide.SPINTA + 3.0:
+				var m := z.lei.modello
+				var oc := rad_to_deg(m.get_eye_direction().angle_to(m.global_basis.z))
+				if oc > storto:
+					storto = oc
+					storto_a = z.giro.t
+				if oc > 32.0:
+					storti += 1
 			if z.giro.t > 4.7 and z.giro.t < GiroRapide.TOCCA:
 				gira = maxf(gira, absf(wrapf(p.yaw - prima, -PI, PI)) * 60.0)
 			if z.giro.t > 4.0 and z.giro.t < GiroRapide.SPINTA + 1.0:
@@ -101,18 +112,22 @@ func _giro(da: Vector3, tutto: bool, ridotto := false) -> void:
 				var pl := z.lei.braccia.dove[&"L"] as Vector3
 				var pr := z.lei.braccia.dove[&"R"] as Vector3
 				if absf(q - 3.05) < 0.02:
-					presa_l = pl.distance_to(z.giro.gommone.global_transform * z.giro.fibbia(q))
-					presa_r = pr.distance_to(z.giro.gommone.global_transform * z.giro.fibbia2(q))
+					# (sulla fibbia ci vanno le punte: il palmo sta a una mano di distanza)
+					var gb := z.giro.gommone.global_basis
+					var giu_v := Vector3.DOWN * 0.36
+					presa_l = (pl + (-gb.z * 0.86 - gb.x * 0.36 + giu_v).normalized() * LeiRapide.PALMO_PUNTA).distance_to(z.giro.gommone.global_transform * z.giro.fibbia(q))
+					presa_r = (pr + (-gb.z * 0.86 + gb.x * 0.36 + giu_v).normalized() * LeiRapide.PALMO_PUNTA).distance_to(z.giro.gommone.global_transform * z.giro.fibbia2(q))
 			if z.giro.t <= 4.0:
 				prima = p.yaw
 	check(seduto > 0.0 and seduto < 11.0, "seduto dopo %.1f s dalla caduta del sole" % seduto)
 	check(not GameState.is_dying, "nessuno muore")
 	if tutto:
 		check(rad_to_deg(gira) < (24.0 if ridotto else 58.0) and rad_to_deg(gira) > (4.0 if ridotto else 30.0), "nel gorgo la vista gira al piu' a %.0f gradi al secondo, e gira" % rad_to_deg(gira))
+		check(storti == 0 and storto > 1.0, "il suo occhio non esce mai dal viso (al piu' %.0f gradi, a %.1f s)" % [storto, storto_a])
 		check(salto < 0.20 and (giu < 2.2 or not ridotto), "il gommone non fa scatti (al piu' %.2f m a fotogramma, scende a %.1f m/s, a %.1f s; scivolo %.1f m)" % [salto, giu, quando, z.giro._scivolo])
 		check(mani > 0.35, "le sue mani restano a %.2f m dagli occhi" % mani)
 		check(occhio < -1.9, "il petto resta al pelo (quota %.2f, il pelo a -2,6)" % occhio)
-		check(presa_l < 0.16 and presa_r < 0.16, "al clic le mani sono sulle fibbie (%.2f e %.2f m)" % [presa_l, presa_r])
+		check(presa_l < 0.08 and presa_r < 0.08, "al clic le punte delle dita sono sulle fibbie (%.2f e %.2f m)" % [presa_l, presa_r])
 		check(z.giro._slacci.enabled, "in cima si puo' slacciare")
 		z.giro.slaccia()
 		check(z.giro.seduto, "un clic non basta")

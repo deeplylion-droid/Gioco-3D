@@ -690,19 +690,22 @@ func _lei(x: float, centro: Vector3) -> void:
 	# la sinistra di lei (la tua destra... è di fronte): la cintura del tuo posto; la destra: quella accanto
 	var pl := bordo_l.lerp(gt * Vector3(0.62, 0.78, 0.64), _k(q, 0.7, 1.1)).lerp(fib, _k(q, 1.1, 1.3))
 	pl = pl.lerp(gt * Vector3(0.34, 0.90, 0.95), _k(q, 3.55, 3.85)).lerp(bordo_l, _k(q, 4.5, 4.9))
-	# quando le due fibbie si toccano le mani stanno ai due lati, coi polsi in fuori e le dita che si vengono incontro: mai una nell'altra
+	# quando le due fibbie si toccano: gli avambracci scendono dal bordo in linea con le mani, che convergono appena; sulla fibbia ci
+	# arrivano le punte delle dita, i palmi restano più in là, uno per parte
 	var ins := _k(q, 2.3, 2.85) * (1.0 - _k(q, 3.55, 3.85))
-	pl += gt.basis.x * 0.145 * ins
-	var dl := (verso_te + Vector3.DOWN * 0.25 - gt.basis.x * 0.3).lerp(verso_te * 0.35 - gt.basis.x * 0.95, ins)
-	br.porta(&"L", pl, dl, (Vector3.DOWN * 0.8 - gt.basis.x * 0.6).lerp(Vector3.DOWN * 0.8 + verso_te * 0.5, ins), 0.12 + 0.5 * _k(q, 1.0, 1.25) * (1.0 - _k(q, 3.5, 3.7)))
+	pl = pl.lerp(gt * (fibbia(q) + Vector3(0.105, 0.055, 0.135)), ins)
+	var dl := (verso_te + Vector3.DOWN * 0.25 - gt.basis.x * 0.3).lerp(verso_te * 0.86 - gt.basis.x * 0.36 + Vector3.DOWN * 0.36, ins)
+	br.porta(&"L", pl, dl, (Vector3.DOWN * 0.8 - gt.basis.x * 0.6).lerp(Vector3.DOWN * 0.9 - gt.basis.x * 0.35, ins), 0.12 + (0.5 - 0.30 * ins) * _k(q, 1.0, 1.25) * (1.0 - _k(q, 3.5, 3.7)))
 	var pr := bordo_r.lerp(gt * Vector3(-0.64, 0.78, 0.62), _k(q, 1.95, 2.3)).lerp(fib2, _k(q, 2.3, 2.5))
 	# due colpetti sul ginocchio
 	var colpi := sin(clampf((q - 3.95) / 0.7, 0.0, 1.0) * TAU * 1.0)
-	pr = pr.lerp(gt * Vector3(-0.13, 0.78 + 0.09 * maxf(colpi, 0.0), 0.62), _k(q, 3.6, 3.95)).lerp(gt * Vector3(0.0, 0.92, 1.20), _k(q, 4.65, 5.0))
+	pr = pr.lerp(gt * Vector3(-0.24, 0.80 + 0.09 * maxf(colpi, 0.0), 0.90), _k(q, 3.6, 3.95)).lerp(gt * Vector3(0.0, 0.92, 1.20), _k(q, 4.65, 5.0))
 	pr += fuori * -0.30 * _k(q, SPINTA - TOCCA, SPINTA - TOCCA + 0.4)
-	pr -= gt.basis.x * 0.145 * ins
-	var dr := (verso_te + Vector3.DOWN * 0.3 + gt.basis.x * 0.2).lerp(verso_te * 0.35 + gt.basis.x * 0.95, ins)
-	br.porta(&"R", pr, dr, (Vector3.DOWN + gt.basis.x * 0.5 * _k(q, 2.0, 2.4) * (1.0 - _k(q, 3.5, 3.8))).lerp(Vector3.DOWN * 0.8 + verso_te * 0.5, ins), 0.12 + 0.5 * _k(q, 2.1, 2.35) * (1.0 - _k(q, 3.45, 3.65)))
+	pr = pr.lerp(gt * (fibbia2(q) + Vector3(-0.105, 0.055, 0.135)), ins)
+	var dr := (verso_te + Vector3.DOWN * 0.3 + gt.basis.x * 0.2).lerp(verso_te * 0.86 + gt.basis.x * 0.36 + Vector3.DOWN * 0.36, ins)
+	# (i colpetti: di sbieco e un po' più in là, che si vedano le dita)
+	dr = dr.lerp(verso_te * 0.62 + gt.basis.x * 0.62 + Vector3.DOWN * 0.22, _k(q, 3.6, 3.95) * (1.0 - _k(q, 4.65, 5.0)))
+	br.porta(&"R", pr, dr, (Vector3.DOWN + gt.basis.x * 0.5 * _k(q, 2.0, 2.4) * (1.0 - _k(q, 3.5, 3.8))).lerp(Vector3.DOWN * 0.9 + gt.basis.x * 0.35, ins), 0.12 + (0.5 - 0.30 * ins) * _k(q, 2.1, 2.35) * (1.0 - _k(q, 3.45, 3.65)))
 	if q < 0.5 or q > 4.7:
 		br.chiuse[&"R"] = [0.0, 0.55, 0.7, 0.75]
 

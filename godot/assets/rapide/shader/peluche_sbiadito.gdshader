@@ -15,5 +15,7 @@ void fragment() {
 	float filo = pow(1.0 - clamp(dot(NORMAL, VIEW), 0.0, 1.0), 4.5);
 	// (solo se il sole gli sta dietro, visto da qui)
 	float contro = smoothstep(0.1, 0.9, dot(-VIEW, normalize((VIEW_MATRIX * vec4(verso_sole, 0.0)).xyz)));
-	EMISSION = sole * filo * contro;
+	// (il sole gli sta sopra, dietro: il filo e' in cima e sulle spalle, non un contorno disegnato tutto attorno)
+	float alto = smoothstep(-0.1, 0.75, (INV_VIEW_MATRIX * vec4(NORMAL, 0.0)).y);
+	EMISSION = sole * filo * contro * alto;
 }

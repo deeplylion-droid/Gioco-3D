@@ -82,7 +82,8 @@ uno scivolo. Stessa durata, stesse mani, stesse battute.
 | Trovato | Adesso |
 |---|---|
 | gommone rosso sospeso sopra i fenicotteri | arenato: cerca il posto più piano fuori dalla strada e ci si posa; il test ne misura l'appoggio in 24 punti |
-| le due mani di lei una dentro l'altra alla fibbia | ai due lati, coi polsi in fuori e le dita che si vengono incontro |
+| le due mani di lei una dentro l'altra alla fibbia | avambracci in linea con le mani, che convergono appena; sulla fibbia ci arrivano le punte. I due colpetti più lontani dagli occhi |
+| «schegge bianche» nell'occhio | era il globo girato troppo, col retro in vista: solo negli scatti senza giocatore. Nel giro vero non supera i 17 gradi (test) |
 | triangolo di cielo sopra la terrazza | il soffitto copre anche la galleria del nastro |
 | terrazza e imbarco illeggibili | una lampadina calda sopra l'uscita, una torcia all'imbarco |
 | scheggia nera a 30 s, mano destra sospesa a 12 s | era la fibbia, un foglietto piatto a un palmo dagli occhi: è piena e finisce in grembo; la mano è scesa di 3 cm sul bordo |
