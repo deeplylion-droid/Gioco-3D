@@ -44,6 +44,7 @@ func prepara(ambienti: Node3D) -> void:
 # --- Targhette ---------------------------------------------------------------------------------
 
 func _targhette() -> void:
+	var ferme: Array[MeshInstance3D] = []
 	var sbiadita: int = Contrassegni.TARGHETTE_SBIADITE[0]
 	# l'anta che sbatte ha un nome suo
 	for n in _r.find_children("armadietti_*", "MeshInstance3D", true, false) + _r.find_children("armadietto_sbatte_anta", "MeshInstance3D", true, false):
@@ -62,6 +63,26 @@ func _targhette() -> void:
 		targhette += 1
 		if cella == Contrassegni.TARGHETTA_BALENA:
 			_omino(tag)
+		elif not nome.ends_with("_anta"):
+			ferme.append(tag)
+	_unisci(ferme)
+
+
+## Quelle sugli sportelli chiusi non si muovono: una mesh sola, un disegno solo.
+func _unisci(ferme: Array[MeshInstance3D]) -> void:
+	if ferme.is_empty():
+		return
+	var st := SurfaceTool.new()
+	for t in ferme:
+		st.append_from(t.mesh, 0, global_transform.affine_inverse() * t.global_transform)
+	var m := MeshInstance3D.new()
+	m.name = "TarghetteChiuse"
+	m.mesh = st.commit()
+	m.material_override = ferme[0].get_active_material(0)
+	m.cast_shadow = ferme[0].cast_shadow
+	add_child(m)
+	for t in ferme:
+		t.free()
 
 
 ## Sul fronte dello sportello (+Z del modello), alla faccia vera della lamiera: raggi sui triangoli della mesh.
