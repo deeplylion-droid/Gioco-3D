@@ -662,6 +662,8 @@ func _bambino_corridoio_fiume(xc: float, x_fondo: float, z0: float, z1: float, p
 		oblo: ObloLei, rossa_in_fondo: Node3D) -> void:
 	var b := BambinoSfuggita.new()
 	b.name = "BambinoCorridoioFiume"
+	# (nessun colpo sonoro quando lo vedi: è un'attesa, il fiume comincia da zero. Scaletta 0.8.0, decisione del coordinatore)
+	b.set_meta(&"senza_colpo", true)
 	b.scena = BAMBINO_CUBO
 	b.position = Vector3(xc + 1.1, Y, fine - 0.6)
 	b.rotation.y = PI                          # guarda verso sud, verso la scala
