@@ -39,6 +39,7 @@ func _ready() -> void:
 	_per_terra()
 	_foglio()
 	_ghirlanda()
+	_scatole()
 
 
 func _tessere() -> void:
@@ -412,6 +413,72 @@ func _foglio() -> void:
 	mi.rotation_degrees.y = -90.0
 	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	add_child(mi)
+
+
+## Otto scatole da regalo su uno scaffale basso, una per bambino, col suo contrassegno (racconto). Cinque aperte e vuote; due mai
+## aperte, col nastro intatto; l'ultima non c'è: resta il suo quadrato pulito nella polvere, e la balena sul bordo.
+func _scatole() -> void:
+	const LATO := 0.17
+	const PASSO := 0.27
+	var x0 := -41.6
+	var y := F + 0.52
+	var z := DepositoPremi.Z1 - 0.16
+	var legno := Superfici.materiale("legno_panca", DepositoPremi.ZONA)
+	var corpo := StaticBody3D.new()
+	corpo.name = "ScaffaleScatole"
+	add_child(corpo)
+	var largo := PASSO * 8.0
+	_box("RipianoScatole", Vector3(largo, 0.03, 0.32), Vector3(x0 + largo * 0.5, y - 0.015, z), legno, corpo)
+	for q in [0.02, largo * 0.5, largo - 0.02]:
+		_box("FiancoScatole", Vector3(0.03, 0.49, 0.30), Vector3(x0 + q, F + 0.245, z), legno, corpo)
+	var polvere := StandardMaterial3D.new()
+	polvere.resource_name = "polvere_scaffale"
+	polvere.albedo_color = Color(0.42, 0.38, 0.32)
+	polvere.roughness = 1.0
+	var carta := [Color(0.62, 0.20, 0.16), Color(0.16, 0.36, 0.46), Color(0.58, 0.46, 0.16), Color(0.28, 0.42, 0.24)]
+	var ids: Array[StringName] = [&"margherita", &"berretto", &"squalo", &"aquilone", &"ape", &"treccia", &"fiocco", &"balena"]
+	for i in 8:
+		var c := Vector3(x0 + PASSO * (i + 0.5), y, z)
+		var segno := Contrassegni.segno(ids[i], 0.06)
+		if i == 7:
+			# il velo di polvere tutt'attorno al posto vuoto
+			for d in [[Vector3(PASSO - 0.02, 0.002, 0.05), Vector3(0, 0.001, -0.125)], [Vector3(PASSO - 0.02, 0.002, 0.05), Vector3(0, 0.001, 0.125)], [Vector3(0.04, 0.002, 0.2), Vector3(-0.105, 0.001, 0)], [Vector3(0.04, 0.002, 0.2), Vector3(0.105, 0.001, 0)]]:
+				_box("Polvere", d[0], c + d[1], polvere)
+			add_child(segno)
+			segno.scale = Vector3.ONE * 0.45
+			segno.position = Vector3(c.x, y - 0.015, z - 0.1612)
+			segno.rotation_degrees.y = 180.0
+			continue
+		var m := StandardMaterial3D.new()
+		m.resource_name = "carta_regalo_%d" % (i % 4)
+		m.albedo_color = (carta[i % 4] as Color).lerp(Color(0.42, 0.38, 0.32), 0.35 if i >= 5 else 0.15)
+		m.roughness = 0.8
+		var s := Node3D.new()
+		s.name = "Scatola_%s" % ids[i]
+		s.position = c
+		s.rotation.y = deg_to_rad([4, -6, 3, 8, -3, 0, 0][i])
+		add_child(s)
+		if i < 5:
+			# aperta: fondo, quattro lati, il coperchio appoggiato di sbieco dietro
+			_box("Fondo", Vector3(LATO, 0.006, LATO), Vector3(0, 0.003, 0), m, null, s)
+			for k in 4:
+				var g := Basis(Vector3.UP, PI * 0.5 * k)
+				var w := _box("Lato%d" % k, Vector3(LATO if k % 2 == 0 else LATO - 0.012, 0.13, 0.006), g * Vector3(0, 0.068, LATO * 0.5 - 0.003), m, null, s)
+				w.rotation.y = PI * 0.5 * k
+			_box("Coperchio", Vector3(LATO + 0.008, 0.02, LATO + 0.008), Vector3(0.012, 0.140, 0.035), m, null, s, Vector3(0, 0.35, 0))
+		else:
+			var nastro := StandardMaterial3D.new()
+			nastro.resource_name = "nastro_regalo"
+			nastro.albedo_color = Color(0.62, 0.56, 0.44)
+			nastro.roughness = 0.6
+			_box("Chiusa", Vector3(LATO, 0.15, LATO), Vector3(0, 0.075, 0), m, null, s)
+			for k in 2:
+				_box("Nastro%d" % k, Vector3(0.022, 0.154, LATO + 0.004) if k == 0 else Vector3(LATO + 0.004, 0.154, 0.022), Vector3(0, 0.077, 0), nastro, null, s)
+			_box("Fiocco", Vector3(0.07, 0.018, 0.035), Vector3(0, 0.163, 0), nastro, null, s, Vector3(0, 0.6, 0))
+			_box("PolvereSopra", Vector3(LATO - 0.03, 0.0015, 0.05), Vector3(0, 0.1507, 0.045), polvere, null, s)
+		s.add_child(segno)
+		segno.position = Vector3(0.045 if i >= 5 else 0.0, 0.07, -LATO * 0.5 - 0.0015)
+		segno.rotation_degrees.y = 180.0
 
 
 func save_state() -> Dictionary:

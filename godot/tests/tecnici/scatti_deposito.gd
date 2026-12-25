@@ -23,6 +23,7 @@ const DEP := {
 	"conta": [Vector3(-33.3, F, 21.3), Vector3(-32.9, F + 0.7, 25.35)],
 	"cerca": [Vector3(-34.7, F, 21.4), Vector3(-32.0, F + 1.0, 23.0)],
 	"cerca_vista": [Vector3(-33.3, F, 21.3), Vector3(-32.9, F + 0.7, 25.35)],
+	"scatole": [Vector3(-40.5, F, 28.9), Vector3(-40.5, F + 0.5, 30.1)],
 	"foglio": [Vector3(-38.2, F, 22.7), Vector3(-36.9, F + 1.42, 22.75)],
 	"nord": [Vector3(-36.1, F, 21.4), Vector3(-30.0, F + 1.2, 22.4)],
 	"canyon_n": [Vector3(-30.0, F, 21.5), Vector3(-27.0, F + 1.4, 22.4)],

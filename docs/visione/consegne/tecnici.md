@@ -115,3 +115,12 @@ Tessere grandi il doppio del vero, per leggere le facce. La mia prima versione d
 
 **File.** `scripts/risalita/deposito/`: `sala_premi`, `scaffali_peluche`, `covo_deposito`, `argano_montacarichi`. `shaders/risalita/peluche.gdshader`,
 `tools/blender/tecnici_peluche.py`, `assets_src/tecnici/deposito/genera_covo.py`. 2,6 MB importati. Tetti in `docs/visione/bilanci/deposito.json`.
+
+## Tappa 3: la sala pompe e le otto scatole
+Scatti: `docs/visione/scatti/tecnici/tappa3.jpg` (gli stivaletti al preset basso; il fosfene da solo, senza la stanza: con `tests/tecnici/prova_fosfene.gd`).
+- **Stivaletti:** un controluce basso dietro la testa della fila, verso il posto da grande. Spento nella fase di lei, perché lì cambiano posto e non si
+  devono muovere alla luce.
+- **Fosfene:** visti di sbieco gli ultimi tre si coprivano. Ora ognuno si sposta di lato finché c'è posto e ha il suo contorno. Gli ultimi
+  non stanno più esattamente nei loro stivaletti. Il tubicino celeste della lancia è spento finché dura.
+- **Le otto scatole** (racconto), nel covo: cinque aperte e vuote, due mai aperte, l'ottava non c'è.
+- Tetto delle luci della sala pompe da 32 a 33, da confermare; `terra_3` non fa più ombra.
