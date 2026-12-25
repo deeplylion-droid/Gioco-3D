@@ -223,9 +223,9 @@ func _run() -> void:
 	_fine()
 
 
-## I nodi che si muovono da soli (lei e le sue parti, l'acqua che scorre, i gommoni, il giocatore): solo il nome.
+## I nodi che si muovono da soli (lei e le sue parti, l'acqua che scorre, i gommoni, il giocatore, la treccia rossa che dondola): solo il nome.
 static func _mobile(k: String) -> bool:
-	for parola in ["Lei", "lei", "Medusa", "Acqua", "acqua", "Scivol", "Gocc", "gocc", "Tentacol", "Morbid", "Oblo", "Catena"]:
+	for parola in ["Lei", "lei", "Medusa", "Acqua", "acqua", "Scivol", "Gocc", "gocc", "Tentacol", "Morbid", "Oblo", "Catena", "Treccia"]:
 		if k.contains(parola):
 			return true
 	return false
