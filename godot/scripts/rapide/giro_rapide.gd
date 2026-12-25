@@ -27,6 +27,9 @@ const SPINTA := 20.5
 const SALTO := 25.1
 const GALLEGGIA := 28.1
 const SU := 47.1
+## Quando le mani di lei entrano nel gommone: quanto salgono i gomiti, e di quanto si alza lei (m), perché gli avambracci passino sopra la gomma.
+const GOMITO_SU := 0.25
+const RIALZO := 0.38
 ## Quanto si può guardare di lato, seduti (rad).
 const SGUARDO := 1.22
 
@@ -664,7 +667,7 @@ func _lei(x: float, centro: Vector3) -> void:
 		zona.lei.anima(&"fluttua")
 		zona.lei.modello.segui_con_la_testa(1.0, 0.8)
 	# il petto sta sempre a filo dell'acqua, un palmo sopra: da lì in giù non si vede
-	zona.lei.petto_in(o + centro + via * dist + Vector3.UP * (0.12 - 0.14 * (1.0 - vicino) - 1.6 * (1.0 - _k(x, 1.2, 3.0))), Basis.looking_at(-via, Vector3.UP))
+	zona.lei.petto_in(o + centro + via * dist + Vector3.UP * (0.12 + RIALZO * vicino - 0.14 * (1.0 - vicino) - 1.6 * (1.0 - _k(x, 1.2, 3.0))), Basis.looking_at(-via, Vector3.UP))
 	zona.luce_di_scena(centro + via * dist, 1.0, 0.0)
 	zona.lei.luce.light_color = ColoriLuce.LEI
 	# la luce viene da dentro di lei (DECISIONI, legge del corpo): sta nella campana, e da lì scende sulla faccia, sulle spalle e sull'acqua
@@ -673,38 +676,48 @@ func _lei(x: float, centro: Vector3) -> void:
 	zona.lei.luce.visible = true
 	zona.lei.luce.light_specular = 0.15
 	var br: BracciaDiLei = zona.lei.braccia
+	br.polso_max = 42.0
 	var q := x - TOCCA
 	var gt := gommone.global_transform
 	var fuori := gt.basis * Vector3(0, 0, 1)
-	var bordo_r := gt * Vector3(-0.30, 0.872, 1.16)
-	var bordo_l := gt * Vector3(0.34, 0.872, 1.16)
+	var bordo_l := gt * Vector3(-0.30, 0.872, 1.16)
+	var bordo_r := gt * Vector3(0.34, 0.872, 1.16)
 	# (a riposo le braccia seguono l'animazione)
 	var su := _k(q, -0.7, 0.05) * (1.0 - _k(q, SPINTA - TOCCA + 0.5, SPINTA - TOCCA + 1.3))
-	br.peso[&"R"] = su
-	br.peso[&"L"] = _k(q, 0.5, 1.1) * (1.0 - _k(q, SPINTA - TOCCA - 0.2, SPINTA - TOCCA + 0.6))
-	br.gomito[&"R"] = Vector3.DOWN * 0.7 - gt.basis.x * 0.7
-	br.gomito[&"L"] = Vector3.DOWN * 0.7 + gt.basis.x * 0.7
+	br.peso[&"L"] = su
+	br.peso[&"R"] = _k(q, 0.5, 1.1) * (1.0 - _k(q, SPINTA - TOCCA - 0.2, SPINTA - TOCCA + 0.6))
+	# (gomiti larghi e bassi finché le mani stanno sul bordo; per arrivare dentro il gommone si alzano, se no l'avambraccio passa nella gomma)
+	var su_l := _k(q, 1.85, 2.25) * (1.0 - _k(q, SPINTA - TOCCA + 0.5, SPINTA - TOCCA + 1.1))
+	var su_r := _k(q, 0.6, 1.05) * (1.0 - _k(q, 4.5, 5.0))
+	br.gomito[&"L"] = (Vector3.DOWN * 0.7 - gt.basis.x * 0.7).lerp(Vector3.UP * GOMITO_SU - gt.basis.x * 0.8, su_l)
+	br.gomito[&"R"] = (Vector3.DOWN * 0.7 + gt.basis.x * 0.7).lerp(Vector3.UP * GOMITO_SU + gt.basis.x * 0.8, su_r)
 	var fib := gt * fibbia(q)
 	var fib2 := gt * fibbia2(q)
 	var verso_te := -fuori
-	# la sinistra di lei (la tua destra... è di fronte): la cintura del tuo posto; la destra: quella accanto
-	var pl := bordo_l.lerp(gt * Vector3(0.62, 0.78, 0.64), _k(q, 0.7, 1.1)).lerp(fib, _k(q, 1.1, 1.3))
-	pl = pl.lerp(gt * Vector3(0.34, 0.90, 0.95), _k(q, 3.55, 3.85)).lerp(bordo_l, _k(q, 4.5, 4.9))
-	# quando le due fibbie si toccano le mani stanno ai due lati, coi polsi in fuori e le dita che si vengono incontro: mai una nell'altra
+	# (lei è di fronte: la sua destra sta dalla parte di +x, che è la tua sinistra, e le braccia non si incrociano) la destra di lei:
+	# la cintura del tuo posto; la sinistra: quella accanto
+	var pr := bordo_r.lerp(gt * Vector3(0.60, 0.87, 0.66), _k(q, 0.7, 1.1)).lerp(fib, _k(q, 1.1, 1.3))
+	pr = pr.lerp(gt * Vector3(0.34, 0.90, 0.95), _k(q, 3.55, 3.85)).lerp(bordo_r, _k(q, 4.5, 4.9))
+	pr += Vector3.UP * 0.08 * _k(q, 0.9, 1.15) * (1.0 - _k(q, 1.5, 1.9))      # (scavalca la gomma)
+	# quando le due fibbie si toccano: gli avambracci scendono dal bordo in linea con le mani, che convergono appena; sulla fibbia ci
+	# arrivano le punte delle dita, i palmi restano più in là, uno per parte
 	var ins := _k(q, 2.3, 2.85) * (1.0 - _k(q, 3.55, 3.85))
-	pl += gt.basis.x * 0.145 * ins
-	var dl := (verso_te + Vector3.DOWN * 0.25 - gt.basis.x * 0.3).lerp(verso_te * 0.35 - gt.basis.x * 0.95, ins)
-	br.porta(&"L", pl, dl, (Vector3.DOWN * 0.8 - gt.basis.x * 0.6).lerp(Vector3.DOWN * 0.8 + verso_te * 0.5, ins), 0.12 + 0.5 * _k(q, 1.0, 1.25) * (1.0 - _k(q, 3.5, 3.7)))
-	var pr := bordo_r.lerp(gt * Vector3(-0.64, 0.78, 0.62), _k(q, 1.95, 2.3)).lerp(fib2, _k(q, 2.3, 2.5))
+	pr = pr.lerp(gt * (fibbia(q) + Vector3(0.105, 0.055, 0.135)), ins)
+	var dr := (verso_te + Vector3.DOWN * 0.25 - gt.basis.x * 0.3).lerp(verso_te * 0.86 - gt.basis.x * 0.36 + Vector3.DOWN * 0.36, ins)
+	br.porta(&"R", pr, dr, (Vector3.DOWN * 0.8 - gt.basis.x * 0.6).lerp(Vector3.DOWN * 0.9 - gt.basis.x * 0.35, ins), 0.12 + (0.5 - 0.30 * ins) * _k(q, 1.0, 1.25) * (1.0 - _k(q, 3.5, 3.7)))
+	var pl := bordo_l.lerp(gt * Vector3(-0.62, 0.87, 0.64), _k(q, 1.95, 2.3)).lerp(fib2, _k(q, 2.3, 2.5))
+	pl += Vector3.UP * 0.08 * _k(q, 2.05, 2.3) * (1.0 - _k(q, 2.55, 2.85))
 	# due colpetti sul ginocchio
 	var colpi := sin(clampf((q - 3.95) / 0.7, 0.0, 1.0) * TAU * 1.0)
-	pr = pr.lerp(gt * Vector3(-0.13, 0.78 + 0.09 * maxf(colpi, 0.0), 0.62), _k(q, 3.6, 3.95)).lerp(gt * Vector3(0.0, 0.92, 1.20), _k(q, 4.65, 5.0))
-	pr += fuori * -0.30 * _k(q, SPINTA - TOCCA, SPINTA - TOCCA + 0.4)
-	pr -= gt.basis.x * 0.145 * ins
-	var dr := (verso_te + Vector3.DOWN * 0.3 + gt.basis.x * 0.2).lerp(verso_te * 0.35 + gt.basis.x * 0.95, ins)
-	br.porta(&"R", pr, dr, (Vector3.DOWN + gt.basis.x * 0.5 * _k(q, 2.0, 2.4) * (1.0 - _k(q, 3.5, 3.8))).lerp(Vector3.DOWN * 0.8 + verso_te * 0.5, ins), 0.12 + 0.5 * _k(q, 2.1, 2.35) * (1.0 - _k(q, 3.45, 3.65)))
+	pl = pl.lerp(gt * Vector3(-0.28, 0.95 + 0.07 * maxf(colpi, 0.0), 0.90), _k(q, 3.6, 3.95)).lerp(gt * Vector3(0.0, 0.92, 1.20), _k(q, 4.65, 5.0))
+	pl += fuori * -0.30 * _k(q, SPINTA - TOCCA, SPINTA - TOCCA + 0.4)
+	pl = pl.lerp(gt * (fibbia2(q) + Vector3(-0.105, 0.055, 0.135)), ins)
+	var dl := (verso_te + Vector3.DOWN * 0.3 + gt.basis.x * 0.2).lerp(verso_te * 0.86 + gt.basis.x * 0.36 + Vector3.DOWN * 0.36, ins)
+	# (i colpetti: di sbieco e un po' più in là, che si vedano le dita)
+	dl = dl.lerp(verso_te * 0.62 + gt.basis.x * 0.62 + Vector3.DOWN * 0.22, _k(q, 3.6, 3.95) * (1.0 - _k(q, 4.65, 5.0)))
+	br.porta(&"L", pl, dl, (Vector3.DOWN + gt.basis.x * 0.5 * _k(q, 2.0, 2.4) * (1.0 - _k(q, 3.5, 3.8))).lerp(Vector3.DOWN * 0.9 + gt.basis.x * 0.35, ins), maxf(0.12 + (0.5 - 0.30 * ins) * _k(q, 2.1, 2.35) * (1.0 - _k(q, 3.45, 3.65)), 0.42 * (1.0 - _k(q, 1.9, 2.2))))
 	if q < 0.5 or q > 4.7:
-		br.chiuse[&"R"] = [0.0, 0.55, 0.7, 0.75]
+		br.chiuse[&"L"] = [0.0, 0.55, 0.7, 0.75]
 
 
 ## Dove sta la fibbia della tua cintura (gommone), a [param q] secondi dal tocco: tirata, non arriva; la guarda; poi si incontrano.

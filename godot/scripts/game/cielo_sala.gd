@@ -21,7 +21,7 @@ const TURCHESE: PackedVector3Array = [Vector3(-20.05, 8.92, 10.8), Vector3(-18.2
 const R_ROSSO := 0.86
 const R_TURCHESE := 0.62
 ## x, z, giro (gradi). Fuori dalla strada della spiaggia (z -12,75) e da quella del portone.
-const PALME := [[-8.0, -17.2, 20.0], [9.8, -16.6, 140.0], [13.6, 10.0, 250.0], [-7.5, 16.5, 75.0]]
+const PALME := [[-7.0, -17.2, 20.0], [9.8, -16.6, 140.0], [13.6, 10.0, 250.0], [-7.3, 16.85, 75.0]]
 const PALMA_SCALA := 1.2
 ## La quinta, caduta: dal bordo est, con la chioma dentro la piscina.
 const CADUTA := Vector3(10.35, 0.42, -10.6)
@@ -62,8 +62,8 @@ func _vene() -> void:
 	add_child(v)
 	m_rosso = _pelle(v.find_child("sala_vena_rossa", true, false), Color(0.62, 0.045, 0.035), R_ROSSO)
 	m_turchese = _pelle(v.find_child("sala_vena_turchese", true, false), Color(0.02, 0.36, 0.37), R_TURCHESE)
-	_collisione(curva_rossa, R_ROSSO)
-	_collisione(curva_turchese, R_TURCHESE)
+	_collisione(curva_rossa, R_ROSSO, &"rosso")
+	_collisione(curva_turchese, R_TURCHESE, &"turchese")
 
 
 func _pelle(n: Node, tinta: Color, raggio: float) -> ShaderMaterial:
@@ -77,8 +77,10 @@ func _pelle(n: Node, tinta: Color, raggio: float) -> ShaderMaterial:
 
 
 ## Capsule da due metri lungo il tubo: il getto ci batte contro.
-func _collisione(c: Curve3D, raggio: float) -> void:
+func _collisione(c: Curve3D, raggio: float, tubo: StringName) -> void:
 	var corpo := StaticBody3D.new()
+	corpo.set_meta(Materie.META, &"scivolo")   # il getto ci suona da plastica cava, non da piastrella
+	corpo.set_meta(&"tubo", tubo)   # chi ci spara può sentirsi rispondere (ArrivaDalloScivolo)
 	corpo.collision_layer = Layers.WORLD
 	corpo.collision_mask = 0
 	var tratti := int(c.get_baked_length() / 2.0)

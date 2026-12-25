@@ -49,6 +49,7 @@ func _run() -> void:
 	GameState.luci = GameState.Luci.BLACKOUT
 	var torre := (load("res://scenes/sala/torre/sala_torre.tscn") as PackedScene).instantiate() as SalaTorre
 	torre.crea_luci = false
+	torre.conta = false     # (la conta finisce con lei che prende chi è rimasto giù: qui si sta fermi in ogni acqua, con calma)
 	add_child(torre)
 	for i in 20:
 		await get_tree().physics_frame

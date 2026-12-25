@@ -95,7 +95,7 @@ func _lampada() -> void:
 	# (un metro davanti al muro: a filo la luce strisciava e la quinta restava nera)
 	l.position = Vector3(0.25, 0.1, 0.95)
 	# (sta dietro il telo: non deve trasparire dalla stoffa)
-	l.light_cull_mask = 0xFFFFF & ~TeloOmbre.STRATO   # strati: fuori scena (il nodo è appena nato)
+	l.light_cull_mask = 0xFFFFF & ~TeloOmbre.STRATO_TELO   # strati: fuori scena (il nodo è appena nato)
 	l.set_meta(&"risveglio_ignora", true)
 	n.add_child(l)
 

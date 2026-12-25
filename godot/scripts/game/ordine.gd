@@ -3,8 +3,7 @@ extends Node3D
 ## Ha riordinato (docs/visione/reparti/sala.md, interventi 6 e 8). Prima del blackout la sala è una festa finita male, con metà
 ## delle cartacce di un tempo; la flotta di carta la mette racconto. Al blackout, quando sei di sotto, qualcuno mette in ordine: per terra nemmeno un foglio (una pila sola,
 ## pareggiata, con sopra una paperella perché non volino), la palma caduta in piedi, gli sdrai accatastati contro la porta
-## da cui eri entrato e legati col cordone di velluto, con un fiocco. La piscina che avevi vuotato è piena fino all'orlo,
-## e la flotta ci galleggia. Niente si muove mai con te davanti: succede tutto nel buio del blackout, dalla sala pompe.
+## da cui eri entrato e legati col cordone di velluto, con un fiocco. Niente si muove mai con te davanti: succede tutto nel buio del blackout, dalla sala pompe.
 ## Indietro: [member attivo] e [member piena] falsi.
 
 const PIENA := preload("res://assets/shaders/sala/piscina_piena.gdshader")
@@ -25,7 +24,7 @@ const PALMA_DRITTA := Vector3(9.3, 0.0, -10.4)
 const PISCINA := Rect2(-7.0, -13.2, 14.0, 18.2)
 const PELO := -0.14
 const PAPERE := ["ogg_paperella_gigante_0", "ogg_paperella_gigante_1"]
-## Dove galleggiano, vicino alla riva: ci si passa accanto a due metri, andando e tornando dagli acquari.
+## Dove stanno, vicino alla riva: ci si passa accanto a due metri, andando e tornando dagli acquari.
 const PAPERE_POSTI := [Vector2(-2.4, -10.7), Vector2(3.6, -10.5)]
 const PESCA := 0.14              # quanta paperella sta sott'acqua
 const RIVA := -12.65             # dove l'acqua finisce sulla spiaggia (z)
@@ -34,7 +33,9 @@ const RIVA_MURO := -11.85        # fin dove si entra coi piedi: la strada della 
 ## Acceso con la 0.8.0 (direttore creativo, 25 dicembre). Indietro: falso.
 static var gioco := true
 @export var attivo := true
-@export var piena := true
+## Il piano d'acqua a filo dell'orlo. Spento (coordinatore, 25 dicembre): l'acqua che torna è quella vera, dopo la fossa, di
+## RicordoSala; la flotta la vara racconto.
+@export var piena := false
 @export var sala: NodePath = ^"../../Sala"
 @export var cielo: NodePath = ^"../../CieloSala"
 @export var campana: NodePath = ^"../Campana"
@@ -46,9 +47,10 @@ var _arancione: Node3D
 var _a_terra: Array[Transform3D] = []
 var _in_acqua: Array[Transform3D] = []
 var acqua: MeshInstance3D
-## Le due paperelle giganti (a galla quando la piscina è piena) e la paperella sulla pila: le usa RitorniSala.
+## Le due paperelle grandi, in piedi vicino alla riva, e la paperella sulla pila: le usa RitorniSala.
 var papere: Array[Node3D] = []
 var fermacarte: MeshInstance3D
+var _su := {}               # paperella -> la normale di quello che ha sotto
 var _prima := {}            # nodo -> Transform3D
 var _spenti: Array[Node3D] = []
 var _nuovi: Node3D
@@ -171,6 +173,7 @@ func riordina() -> void:
 		_sposta(c.palma_caduta, Transform3D(Basis(Vector3.UP, 0.4).scaled(Vector3.ONE * CieloSala.PALMA_SCALA), PALMA_DRITTA))
 	if piena:
 		_riempi()
+	_papere()
 
 
 func _sposta(n: Node3D, dove: Transform3D) -> void:
@@ -324,7 +327,6 @@ func _riempi() -> void:
 	if c:
 		c.call(&"aggiungi_specchio", m)
 	_riva()
-	_papere()
 	_vara_la_flotta.call_deferred()
 	# la Polaroid che non avevi preso l'ha ripescata lei: sull'orlo, asciutta
 	var p := get_node_or_null(polaroid) as Node3D
@@ -332,25 +334,38 @@ func _riempi() -> void:
 		_sposta(p, Transform3D(Basis.IDENTITY, Vector3(1.2, 0.02, -13.75)))
 
 
-## Le due paperelle giganti stavano coricate sul fondo asciutto: con l'acqua galleggiano, dritte, girate verso la cupola.
+## Le due paperelle grandi stavano coricate sul fondo asciutto. Adesso sono in piedi sullo scivolo della spiaggia, a due metri dalla
+## strada, girate verso la cupola (con l'acqua a filo dell'orlo, [member piena], galleggiano nello stesso posto).
 func _papere() -> void:
 	papere.clear()
+	_su.clear()
 	var s := get_node_or_null(sala)
 	for n in PAPERE:
 		var p := s.find_child(n, true, false) as MeshInstance3D if s else null
 		if p == null or p.mesh == null:
 			continue
-		papere.append(p)
+		var v: Vector2 = PAPERE_POSTI[papere.size()]
 		var k := p.global_basis.get_scale().x
-		var y := PELO - p.mesh.get_aabb().position.y * k - p.mesh.get_aabb().size.y * k * PESCA
-		_sposta(p, Transform3D(Basis.from_scale(Vector3.ONE * k), Vector3(PAPERE_POSTI[papere.size() - 1].x, y, PAPERE_POSTI[papere.size() - 1].y)))
+		var sotto := p.mesh.get_aabb().position.y * k
+		var dove := Vector3(v.x, PELO - sotto - p.mesh.get_aabb().size.y * k * PESCA, v.y)
+		var su := Vector3.UP
+		if not piena:
+			var h := get_world_3d().direct_space_state.intersect_ray(PhysicsRayQueryParameters3D.create(Vector3(v.x, 0.6, v.y), Vector3(v.x, -2.6, v.y), Layers.WORLD))
+			if h.is_empty():
+				continue
+			su = h["normal"]
+			dove = (h["position"] as Vector3) - su * sotto
+		papere.append(p)
+		_su[p] = su
+		_sposta(p, Transform3D(Basis.from_scale(Vector3.ONE * k), dove))
 		gira_papera(p, Vector3(0.0, 0.0, -3.0))
 
 
-## Gira [param p] (dritta, col muso a +Z) verso [param dove].
+## Gira [param p] (dritta su quello che ha sotto, col muso a +Z) verso [param dove].
 func gira_papera(p: Node3D, dove: Vector3) -> void:
-	var v := dove - p.global_position
-	_sposta(p, Transform3D(Basis(Vector3.UP, atan2(v.x, v.z)).scaled(Vector3.ONE * p.global_basis.get_scale().x), p.global_position))
+	var su: Vector3 = _su.get(p, Vector3.UP)
+	var avanti := (dove - p.global_position).slide(su).normalized()
+	_sposta(p, Transform3D(Basis(su.cross(avanti), su, avanti).scaled(Vector3.ONE * p.global_basis.get_scale().x), p.global_position))
 
 
 ## L'acqua è sua: non ci si entra. Un muro invisibile basso lungo l'orlo, sul livello delle barriere come il cordone della vasca

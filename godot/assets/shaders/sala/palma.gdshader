@@ -7,8 +7,10 @@ uniform sampler2D tinta : source_color, filter_linear_mipmap_anisotropic, repeat
 uniform sampler2D orm : filter_linear_mipmap_anisotropic, repeat_enable;
 uniform sampler2D rilievo : hint_normal, filter_linear_mipmap_anisotropic, repeat_enable;
 varying vec3 modello_p;
+varying vec3 modello_n;
 void vertex() {
 	modello_p = VERTEX;
+	modello_n = NORMAL;
 	vec3 w = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
 	vec3 radice = MODEL_MATRIX[3].xyz;
 	float k = COLOR.r;
@@ -23,7 +25,13 @@ void fragment() {
 	bool parte = COLOR.g > 0.5;
 	vec3 t = texture(tinta, UV).rgb;
 	vec3 o = texture(orm, UV).rgb;
-	float sporco = nave_fbm3(UV * vec2(9.0, 5.0));
+	float sporco = 0.0;
+	if (vaso) {
+		// (dallo spazio del vaso, nei tre piani: attorno al giro non c'è cucitura)
+		vec3 q = abs(modello_n);
+		q /= q.x + q.y + q.z;
+		sporco = nave_fbm3(modello_p.zy * 6.5) * q.x + nave_fbm3(modello_p.xz * 6.5 + 3.1) * q.y + nave_fbm3(modello_p.xy * 6.5 + 7.7) * q.z;
+	}
 	// plastica sbiadita, polvere bagnata; il vaso è cemento dipinto, scrostato
 	ALBEDO = vaso ? mix(vec3(0.10, 0.17, 0.18), vec3(0.20, 0.19, 0.17), smoothstep(0.45, 0.6, sporco)) * (0.6 + 0.5 * sporco) : t * vec3(0.62, 0.66, 0.60);
 	ROUGHNESS = vaso ? 0.7 : clamp(o.g * 0.8, 0.25, 1.0);

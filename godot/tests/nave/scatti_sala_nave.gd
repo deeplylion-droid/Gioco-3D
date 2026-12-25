@@ -9,6 +9,9 @@ const VISTE := {
 	"oblo": [Vector3(-18.2, 1.6, 9.9), Vector3(-20.07, 1.5, 9.0)],
 	"fila": [Vector3(-16.8, 1.6, 11.6), Vector3(-20.0, 1.5, 6.4)],
 	"vasca": [Vector3(-8.0, 1.6, 9.5), Vector3(-15.0, 0.2, 0.0)],
+	"riva": [Vector3(-12.2, 1.62, -6.4), Vector3(-7.6, 0.0, -8.6)],
+	"riva2": [Vector3(-11.8, 1.62, -3.4), Vector3(-6.6, 0.0, -6.4)],
+	"onda": [Vector3(6.8, 1.62, 9.0), Vector3(-1.5, 3.6, -5.0)],
 	"buco": [Vector3(1.2, 1.6, 7.6), Vector3(-3.0, 4.6, -8.0)],
 	"conca": [Vector3(4.6, 1.75, 5.4), Vector3(-1.0, -1.2, -5.0)],
 	"pavimento": [Vector3(3.0, 1.6, 17.5), Vector3(-6.0, 0.0, 3.0)],
@@ -133,9 +136,12 @@ func _scatto(out: String, c: PackedStringArray) -> void:
 			Nave._onda_t = float(o_.trim_prefix("onda"))
 			Nave._onda_lato = 1
 			viva.onda.lancia(Vector3(cam.global_position.x, 0.0, cam.global_position.z))
-			viva.onda._t = Nave._onda_t - 0.5
-			viva.onda.arrivata = OndaSala.CORSA
+			viva.onda._t = maxf(Nave._onda_t - 0.5, 0.0)
+			viva.onda.arrivata = OndaSala.CORSA if viva.onda._t > 2.3 else 0.0
 			viva.onda._lama.visible = true
+			Nave.ferma(Nave.tempo + Nave._onda_t)     # (l'orologio va avanti con l'onda: gli scatti a 0,1 s sono un filmato)
+			viva.onda._process(0.0)
+			viva.onda.set_process(false)
 	for i in _attese:
 		await get_tree().process_frame
 	await RenderingServer.frame_post_draw

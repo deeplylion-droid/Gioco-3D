@@ -457,6 +457,8 @@
 	"res://assets/models/medusa/medusa_palpebre_bagnata.tres",
 	"res://assets/models/medusa/medusa_pelle.gdshader",
 	"res://assets/models/medusa/medusa_pelle_bagnata.tres",
+	"res://assets/models/medusa/medusa_radici.gdshader",
+	"res://assets/models/medusa/medusa_radici_bagnata.tres",
 	"res://assets/models/medusa/medusa_strappo.tres",
 	"res://assets/models/medusa/medusa_tentacoli.gdshader",
 	"res://assets/models/medusa/medusa_tentacoli_bagnata.tres",

@@ -1,41 +1,28 @@
 [
  {
   "zona": "sala",
-  "nodo": "Sala/Oggetti/ogg_paperella_gigante_0",
+  "nodo": "CieloSala/palma_caduta",
   "squadra": "sala",
-  "problema": "compenetra",
+  "problema": "ingombro",
   "pos": [
-   -2.4,
-   -0.08,
-   -10.7
+   5.25,
+   -0.33,
+   -11.0
   ],
   "stato": "voluto",
-  "motivo": "galleggia nella piscina piena, a due metri dalla riva: piscina_bordi è l'anello dei bordi, che è aperto, e il conto dei vertici «dentro» lì non vale (0.8.0, secondo passaggio)"
+  "motivo": "la chioma della palma caduta: fronde molli di plastica posate sullo scivolo della spiaggia. La strada (z -12,75) e il resto dello scivolo, largo 12 m, sono liberi; vaso e tronco hanno la collisione"
  },
  {
   "zona": "sala",
-  "nodo": "Sala/Oggetti/ogg_paperella_gigante_1",
+  "nodo": "CieloSala/palma_caduta",
   "squadra": "sala",
   "problema": "compenetra",
   "pos": [
-   3.6,
-   -0.08,
-   -10.5
+   5.96,
+   -0.69,
+   -10.46
   ],
   "stato": "voluto",
-  "motivo": "galleggia nella piscina piena, a due metri dalla riva: piscina_bordi è l'anello dei bordi, che è aperto, e il conto dei vertici «dentro» lì non vale (0.8.0, secondo passaggio)"
- },
- {
-  "zona": "sala",
-  "nodo": "Gioco/Ordine/Riordinato/PiscinaPiena",
-  "squadra": "sala",
-  "problema": "compenetra",
-  "pos": [
-   -0.99,
-   -0.14,
-   -4.92
-  ],
-  "stato": "voluto",
-  "motivo": "è il pelo dell'acqua: le barchette di carta ci galleggiano, con la chiglia sotto e i fianchi sopra"
+  "motivo": "le punte delle fronde toccano il fondo della piscina su cui la chioma è caduta (4 cm)"
  }
 ]

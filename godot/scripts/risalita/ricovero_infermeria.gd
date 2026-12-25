@@ -20,6 +20,8 @@ const CORTA := 2.4
 const CAMPO := 64.0
 ## Il campo quando guardi l'orsetto, e quanto si allungano i teli chiusi.
 const CAMPO_ORSO := 40.0
+## Di quanto l'agnello dietro la tenda è girato di profilo (radianti).
+const GIRATO := 0.45
 const LUNGA_TELA := 1.27
 ## Quanto resta largo ogni telo quando la tenda è scostata (resta così finché la zona non si ricarica).
 const RACCOLTA := 0.40
@@ -52,6 +54,8 @@ var _luce: OmniLight3D
 var _controluce: SpotLight3D
 var _agnello: Node3D
 var _ap: AnimationPlayer
+var _sagoma: Node3D
+var _testa: Node3D
 ## I due teli della tenda: {nodo, posa, fuori (x dell'orlo fermo), dentro (x dell'orlo che scorre)}.
 var _teli: Array[Dictionary] = []
 var _varco := 0.0
@@ -148,7 +152,7 @@ func _inquadra(k: float) -> void:
 	if volta == 1:
 		var a := smoothstep(0.75, 1.55, k)
 		var b := smoothstep(3.95, 4.75, k)
-		guarda = Vector3(2.62, 2.25, 2.25).lerp(Vector3(2.0, 1.20, 1.93), a).lerp(Vector3(-1.04, 0.52, 0.90), b)
+		guarda = Vector3(2.62, 2.25, 2.25).lerp(Vector3(2.0, 1.10, 1.84), a).lerp(Vector3(-1.04, 0.52, 0.90), b)
 		rollio = lerpf(0.16, 0.0, smoothstep(0.6, 2.0, k))
 		# (si tira su a sedere: davanti alla flebo e allo schienale)
 		occhi += Vector3(-0.26, 0.24, 0.80) * smoothstep(3.5, 4.8, k)
@@ -198,13 +202,19 @@ func _ombra() -> void:
 			get_tree().create_timer(i * 0.13, false).timeout.connect(func():
 				if is_inside_tree():
 					Audio.suona(&"passo_bambino_muta", dove, 2.0 - i * 0.7))
+	if _sagoma:
+		# (ti guarda, respira; poi piega la testa da una parte)
+		_testa.rotation.z = 0.40 * smoothstep(1.45, 2.0, t) + 0.02 * sin(t * 3.0)
 	if _corre:
 		# (verso la porta delle pozze: sulla tela l'ombra scappa di lato e cresce)
 		var k := t - 2.75
-		_agnello.position = Vector3(1.72 - 0.75 * k, 0.0, 1.92 - 2.6 * k)
-		_agnello.rotation.y = lerp_angle(PI * 0.5, PI * 1.06, smoothstep(0.0, 0.22, k))
+		_agnello.position = Vector3(1.72 - 0.75 * k, 0.0, 1.98 - 2.6 * k)
+		_agnello.rotation.y = lerp_angle(PI * 0.5 + GIRATO, PI * 1.06, smoothstep(0.0, 0.22, k))
+		_sagoma.position = _agnello.position + Vector3.UP * 0.05 * absf(sin(k * 13.0))
+		_sagoma.rotation.z = -0.16 * smoothstep(0.0, 0.2, k)
 		if k > 1.2:
 			_agnello.visible = false
+			_sagoma.visible = false
 			_controluce.light_energy = maxf(0.0, 5.5 * (1.0 - (k - 1.2) / 0.5))
 
 
@@ -420,8 +430,13 @@ func _metti_ombra() -> void:
 	_agnello = AGNELLO.instantiate() as Node3D
 	_agnello.name = "AgnelloDietro"
 	infermeria.add_child(_agnello)
-	_agnello.position = Vector3(1.72, 0.0, 1.92)
-	_agnello.rotation.y = PI * 0.5
+	_agnello.position = Vector3(1.72, 0.0, 1.98)
+	# (di tre quarti: sulla tela si staccano il muso, le corna e le orecchie)
+	_agnello.rotation.y = PI * 0.5 + GIRATO
+	# (la sua ombra vera è una palla di lana: la fa la sagoma, come nel teatro d'ombre)
+	for m: MeshInstance3D in _agnello.find_children("*", "MeshInstance3D", true, false):
+		m.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	_metti_sagoma()
 	_ap = _agnello.find_child("AnimationPlayer", true, false) as AnimationPlayer
 	if _ap:
 		_ap.play("fermo_vivo")
@@ -439,8 +454,68 @@ func _metti_ombra() -> void:
 	_controluce.set_meta(&"risveglio_ignora", true)
 	_controluce.set_meta(&"grafica_priorita_ombra", 0)
 	infermeria.add_child(_controluce)
-	_controluce.position = Vector3(-0.55, 0.66, 1.90)
-	_controluce.look_at_from_position(_controluce.global_position, infermeria.to_global(Vector3(2.3, 1.5, 1.85)))
+	# (all'altezza della testa: più in basso il corpo si allargava, e l'ombra era una gobba)
+	_controluce.position = Vector3(-0.75, 1.02, 2.30)
+	_controluce.look_at_from_position(_controluce.global_position, infermeria.to_global(Vector3(2.3, 1.15, 1.92)))
+
+
+## La sagoma che fa l'ombra: due pezzi piatti voltati verso il lume, il corpo e la testa (che si piega). Non si vede.
+func _metti_sagoma() -> void:
+	_sagoma = Node3D.new()
+	_sagoma.name = "SagomaAgnello"
+	infermeria.add_child(_sagoma)
+	_sagoma.position = _agnello.position
+	_sagoma.rotation.y = PI * 0.5
+	_sagoma.scale = Vector3.ONE * 1.12
+	var corpo := SurfaceTool.new()
+	corpo.begin(Mesh.PRIMITIVE_TRIANGLES)
+	_ellisse(corpo, Vector2(0, 0.47), Vector2(0.155, 0.23))
+	for q: float in [-1.0, 1.0]:
+		_ellisse(corpo, Vector2(q * 0.075, 0.16), Vector2(0.050, 0.17))
+		_ellisse(corpo, Vector2(q * 0.185, 0.47), Vector2(0.045, 0.15), q * 0.35)
+	_ellisse(corpo, Vector2(0, 0.70), Vector2(0.06, 0.08))
+	_pezzo(corpo, _sagoma)
+	_testa = Node3D.new()
+	_testa.position.y = 0.74
+	_sagoma.add_child(_testa)
+	var testa := SurfaceTool.new()
+	testa.begin(Mesh.PRIMITIVE_TRIANGLES)
+	_ellisse(testa, Vector2(0, 0.17), Vector2(0.125, 0.17))                 # il muso
+	for i in 7:
+		var a := lerpf(0.35, PI - 0.35, i / 6.0)
+		_ellisse(testa, Vector2(cos(a) * 0.105, 0.245 + sin(a) * 0.10), Vector2(0.055, 0.055))      # i ricci
+	for q: float in [-1.0, 1.0]:
+		_ellisse(testa, Vector2(q * 0.225, 0.125), Vector2(0.115, 0.038), q * -0.42)               # le orecchie, giù
+		# le corna: due anelli, col buco
+		var c := Vector2(q * 0.185, 0.275)
+		for i in 20:
+			var a0 := PI * 0.5 + q * (PI * 0.62 - i * TAU * 0.80 / 20.0)
+			var a1 := a0 - q * TAU * 0.80 / 20.0
+			var g0 := lerpf(0.030, 0.012, i / 20.0)
+			var g1 := lerpf(0.030, 0.012, (i + 1) / 20.0)
+			var v := [c + Vector2.from_angle(a0) * (0.064 - g0), c + Vector2.from_angle(a0) * (0.064 + g0),
+					c + Vector2.from_angle(a1) * (0.064 + g1), c + Vector2.from_angle(a1) * (0.064 - g1)]
+			for k in [0, 1, 2, 0, 2, 3]:
+				testa.add_vertex(Vector3(v[k].x, v[k].y, 0.0))
+	_pezzo(testa, _testa)
+
+
+func _ellisse(st: SurfaceTool, c: Vector2, r: Vector2, gira := 0.0) -> void:
+	for i in 24:
+		var a := (Vector2.from_angle(TAU * i / 24.0) * r).rotated(gira)
+		var b := (Vector2.from_angle(TAU * (i + 1) / 24.0) * r).rotated(gira)
+		for q in [Vector2.ZERO, a, b]:
+			st.add_vertex(Vector3(c.x + q.x, c.y + q.y, 0.0))
+
+
+func _pezzo(st: SurfaceTool, padre: Node3D) -> void:
+	var m := MeshInstance3D.new()
+	m.mesh = st.commit()
+	var mat := StandardMaterial3D.new()
+	mat.cull_mode = BaseMaterial3D.CULL_DISABLED
+	m.material_override = mat
+	m.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY
+	padre.add_child(m)
 
 
 ## La coperta: sotto ci sei tu, dal mento ai piedi.
@@ -487,11 +562,12 @@ func _metti_coperta() -> void:
 
 
 func _finisci_scena() -> void:
-	for n in [_coperta, _agnello, _controluce]:
+	for n in [_coperta, _agnello, _sagoma, _controluce]:
 		if n and is_instance_valid(n):
 			n.queue_free()
 	_coperta = null
 	_agnello = null
+	_sagoma = null
 	_controluce = null
 	var lz := infermeria.get(&"lenzuolo") as Node3D
 	if lz:

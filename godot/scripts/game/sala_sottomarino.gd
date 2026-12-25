@@ -3023,10 +3023,15 @@ func riparti_da(s: float) -> void:
 	var ferma := stazione != null and stazione.riparti_da(s)
 	_rimetti_lampade(s - distanza_max if s > 20.0 else -TESTA - 1.0)
 	# (il serbatoio pieno quando il giocatore è rimesso al checkpoint: la ripartenza rimette anche lo zaino com'era)
-	GameState.player_respawned.connect(func():
+	# (nel gioco è già successo: la sala mette il tunnel un fotogramma dopo, e la tanica restava quella del salvataggio)
+	var riempi := func():
 		var p := GameState.player
 		if p and is_instance_valid(p) and p.water_pack:
-			p.water_pack.tank_amount = p.water_pack.tank_capacity, CONNECT_ONE_SHOT)
+			p.water_pack.set_tank_amount(p.water_pack.tank_capacity)
+	if GameState.is_restoring():
+		GameState.player_respawned.connect(riempi, CONNECT_ONE_SHOT)
+	else:
+		riempi.call()
 	if s < 20.0:
 		lei_stato = Lei.VIA
 		lei_tunnel.via()

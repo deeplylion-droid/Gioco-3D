@@ -33,8 +33,10 @@ const VELO_SINISTRA := 0.82
 @export_file("*.tscn") var scena := SCENA_SALA
 ## Secondi minimi a schermo, per fare in tempo a leggere il consiglio.
 @export var tempo_minimo := 2.5
-## Frame da aspettare a schermo nero dopo l'ingresso della sala (shader, ombre, GI).
-@export var frame_di_assestamento := 8
+## Frame da aspettare a schermo nero dopo l'ingresso della sala (shader, ombre, GI e sonde di riflesso: le tre della sala si
+## disegnano una faccia per fotogramma, e sul renderer software fino al ventottesimo si leggevano non ancora pronte, a macchie
+## bianche; docs/griglia/cand_070/sonde_primi_fotogrammi.jpg sul ramo lavoro/griglia).
+@export var frame_di_assestamento := 30
 
 ## Consigli: tra graffe le azioni della InputMap, sostituite con i tasti veri.
 const CONSIGLI := [
@@ -68,6 +70,8 @@ var _foto: FotoSviluppo
 var _discesa: Discesa
 ## Gli shader delle zone che si caricano a gioco avviato, creati e disegnati intanto (RiscaldamentoShader).
 var _riscaldamento: RiscaldamentoShader
+## I file e i calcoli che la sala farebbe entrando in scena, fatti intanto (AnticipoSala).
+var _anticipo: AnticipoSala
 ## L'avanzamento del caricamento della sala (0..1), da solo.
 var _vero_sala := 0.0
 ## Gli innesti della sala (innesti/LEGGIMI.md), caricati nel thread con lei.
@@ -88,6 +92,10 @@ func _ready() -> void:
 	if scena == SCENA_SALA:
 		_riscaldamento = RiscaldamentoShader.new()
 		add_child(_riscaldamento)
+		if AnticipoSala.acceso:
+			_anticipo = AnticipoSala.new()
+			_anticipo.name = "AnticipoSala"
+			get_tree().root.add_child.call_deferred(_anticipo)
 		for zona in Innesti.ZONE_SALA:
 			_innesti.append_array(Innesti.risorse(zona))
 	var err := Game.carica_in_thread(scena, "PackedScene")
@@ -135,6 +143,12 @@ func _process(delta: float) -> void:
 		_vero = _vero_sala * 0.75 + _riscaldamento.avanzamento() * 0.25
 		if not _riscaldamento.concluso:
 			_vero = minf(_vero, 0.99)
+	if _anticipo and not _anticipo.finito:
+		_vero = minf(_vero, 0.99)
+		if st == ResourceLoader.THREAD_LOAD_LOADED and _pacchetto == null:
+			_pacchetto = ResourceLoader.load_threaded_get(scena) as PackedScene
+		if _pacchetto:
+			_anticipo.parti(_pacchetto)
 	if _innesti.any(func(r: String) -> bool: return Game.stato_thread(r) == ResourceLoader.THREAD_LOAD_IN_PROGRESS):
 		_vero = minf(_vero, 0.99)
 	# Al massimo il 60% al secondo: la barra scorre senza salti.
@@ -187,7 +201,20 @@ func _entra() -> void:
 	Game.pause_on_focus_loss = _pausa_fuoco
 	Game.capture_mouse()
 	var prova := scena == SCENA_SALA and QualitaAutomatica.da_fare()
-	albero.change_scene_to_packed(pacchetto)
+	# (una partita nuova: i pezzi grossi della sala uno per fotogramma, a schermo ancora nero e tutto fermo. Chi continua no: lo stato
+	# salvato si rimette appena il giocatore entra, e vuole la sala già finita)
+	var a_pezzi := scena == SCENA_SALA and AnticipoSala.acceso and not GameState.is_restoring()
+	if a_pezzi:
+		var ferma := albero.paused
+		albero.paused = true
+		# (come fa change_scene: questa schermata esce adesso, e si libera quando ha finito)
+		albero.current_scene = null
+		get_parent().remove_child(self)
+		await CodaSala.entra(albero, pacchetto.instantiate())
+		albero.paused = ferma
+		queue_free()
+	else:
+		albero.change_scene_to_packed(pacchetto)
 	if prova:
 		# (il primo avvio: la prova della qualità dietro lo schermo ancora nero, che poi si schiarisce da sé)
 		QualitaAutomatica.avvia(albero, frame_di_assestamento).sveglia = si_sveglia
