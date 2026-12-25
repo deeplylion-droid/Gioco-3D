@@ -708,7 +708,7 @@ collision_layer = 0
 collision_mask = 2
 monitorable = false
 script = ExtResource("51_6p6f5")
-order = 160
+order = 169
 spawn_point = NodePath("Ripartenza")
 solo_al_buio = true
 
