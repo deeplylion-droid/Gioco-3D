@@ -298,6 +298,8 @@ func _pozze() -> void:
 	p.partito.connect(func():
 		# dal centro in fuori, un anello alla volta: qualcosa ha toccato quella di mezzo
 		for r in 3:
+			if not is_inside_tree():
+				return
 			for i in 5:
 				for j in 5:
 					if maxi(absi(i - 2), absi(j - 2)) != r:
@@ -307,8 +309,6 @@ func _pozze() -> void:
 					if a:
 						a.call(&"add_impulse", v.global_position + Vector3.UP * 0.7, 0.22, 0.05)
 			await get_tree().create_timer(0.42, false).timeout)
-			if not is_inside_tree():
-				return
 
 
 # --- Torre --------------------------------------------------------------------------------------
@@ -380,13 +380,11 @@ func _tunnel() -> void:
 		var lato := 1.0 if Regista.caso(&"tunnel_bussa").randf() < 0.5 else -1.0
 		for k in 3:
 			var g := _g()
-			if g == null or Regista.lei_comanda():
+			if not is_inside_tree() or g == null or Regista.lei_comanda():
 				return
 			var destra := Vector3(cos(g.yaw), 0.0, -sin(g.yaw))
 			Audio.suona(&"bussata_corta", g.global_position + destra * lato * 3.6 + Vector3.UP * 1.4, 2.0 - k * 2.0)
 			await get_tree().create_timer(0.55, false).timeout)
-			if not is_inside_tree():
-				return
 
 
 ## Colpo 10, nella stazione: il tunnel si costruisce a pezzi, si aspetta che ci sia.
