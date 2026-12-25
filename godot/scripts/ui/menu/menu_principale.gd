@@ -365,6 +365,7 @@ func _avvia_nuova_partita() -> void:
 	# tasto, alla fine il lettore passa da solo al caricamento. Il titolo sotto si ferma e non si disegna più.
 	process_mode = Node.PROCESS_MODE_DISABLED
 	visible = false
+	AffondoNero.prepara(get_tree())
 	LettoreSpot.avvia(get_tree(), SCENA_CARICAMENTO)
 
 

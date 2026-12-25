@@ -819,14 +819,14 @@ func _pulisci(p: Vector2) -> void:
 ## Una voce scelta o premuta suona d'acqua: ognuna la sua goccia, «Esci» sta sotto e suona sorda. Mai un clic, e mai il do che
 ## chiude la sigla.
 const GOCCE := {&"Continua": [&"goccia_sol", 1.0], &"NuovaPartita": [&"goccia_mi", 1.0], &"Opzioni": [&"goccia_la", 1.0],
-		&"Comandi": [&"goccia_si", 1.0], &"Esci": [&"goccia_sciabordio", 0.62]}
+		&"Comandi": [&"goccia_si", 1.0], &"Esci": [&"ui_goccia_esci", 1.0]}
 
 func goccia(voce: StringName, premuta := false) -> void:
 	var g: Array = GOCCE.get(voce, [&"goccia_mi", 1.0])
 	if premuta:
-		suona(&"goccia_sciabordio", -8.0, 1.0 if voce != &"Esci" else 0.55)
+		suona(&"ui_goccia_premi", 0.0, 1.0 if voce != &"Esci" else 0.7)
 	else:
-		suona(g[0], -13.0 if voce != &"Esci" else -11.0, g[1])
+		suona(g[0], -13.0 if voce != &"Esci" else -2.0, g[1])
 
 
 # --- Il mare oltre la cupola -------------------------------------------------------------------------
