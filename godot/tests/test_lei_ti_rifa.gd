@@ -114,5 +114,24 @@ func _run() -> void:
 	await _f(260)
 	check(s.fase == LeiTiRifa.Fase.FINITA and (o.lei == null or o.lei.posa == ""), "ti volti: non c'è più")
 	check(bool(s.save_state().finita), "e non si ripete")
+
+	# «Continua» e la ripartenza dopo una morte: l'oblò è già nella scena quando nasce il giocatore, e lo stato torna
+	var stato := s.save_state()
+	p.free()
+	var tutto := Node3D.new()
+	var o2 := ObloLei.new()
+	o2.name = LeiTiRifa.OBLO
+	o2.posa = "sbircia"
+	tutto.add_child(o2)
+	tutto.add_child(load("res://scenes/player/player.tscn").instantiate())
+	add_child(tutto)
+	var s2 := o2.get_node_or_null(^"LeiTiRifa") as LeiTiRifa
+	check(s2 != null and s2.is_in_group(&"persist"), "con «Continua» e dopo una morte c'è, da subito")
+	s2.load_state(stato)
+	check(s2.fase == LeiTiRifa.Fase.FINITA, "se l'avevi già vista, non si ripete")
+	var o3 := ObloLei.new()
+	o3.name = "ObloFiume"
+	tutto.add_child(o3)
+	check(o3.get_node_or_null(^"LeiTiRifa") == null, "gli altri oblò restano com'erano")
 	print("%d ok, %d KO" % [_ok, _ko])
 	get_tree().quit(1 if _ko else 0)

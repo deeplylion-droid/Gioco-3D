@@ -57,7 +57,7 @@ func _ready() -> void:
 	mat.metallic_specular = 0.2
 	var retro := StandardMaterial3D.new()
 	retro.albedo_texture = load("res://assets/show/cartone_retro.jpg")
-	retro.albedo_color = Color(0.62, 0.60, 0.58)
+	retro.albedo_color = Color(0.86, 0.90, 0.92)
 	retro.roughness = 0.95
 	var rng := RandomNumberGenerator.new()
 	rng.seed = 7
@@ -71,13 +71,16 @@ func _ready() -> void:
 		s["tipo"] = (int(s["fila"]) * 5 + int(s["col"]) * 3 + rng.randi_range(0, 2)) % 8
 		s["storto"] = rng.randf_range(-0.09, 0.09)
 		s["pende"] = rng.randf_range(-0.05, 0.05)
-		s["scala"] = rng.randf_range(0.88, 1.04)
+		s["scala"] = rng.randf_range(0.80, 1.04)
+		if s["scala"] < 0.92:  # (i più piccoli nel sedile ballano: stanno più storti)
+			s["storto"] *= 1.6
+			s["pende"] *= 2.4
 		s["giro"] = 0.0
 		posti.append(s)
 	for t in 8:
 		var mm := MultiMesh.new()
 		mm.transform_format = MultiMesh.TRANSFORM_3D
-		mm.mesh = _figura(dati[t], mat, retro)
+		mm.mesh = _montante(_figura(dati[t], mat, retro, t), t)
 		var n := 0
 		for s in posti:
 			if s["tipo"] == t:
@@ -94,10 +97,35 @@ func _ready() -> void:
 
 
 ## La sagoma ritagliata, spessa 6 mm: la faccia guarda −Z (il palco), il retro è cartone nudo.
-func _figura(d: Dictionary, faccia: Material, retro: Material) -> ArrayMesh:
+func _figura(d: Dictionary, faccia: Material, retro: Material, t := 0) -> ArrayMesh:
 	var pts := PackedVector2Array()
 	for q in d["contorno"]:
 		pts.append(Vector2(q[0], q[1]))
+	var uv := PackedVector2Array()
+	for q in d["uv"]:
+		uv.append(Vector2(q[0], q[1]))
+	# una su due ha un angolo piegato all'indietro: si vede la stampa
+	var lembo := PackedVector2Array()
+	var dir := Vector2(1.0 if t % 4 < 2 else -1.0, 0.35 + 0.1 * (t % 3)).normalized()
+	var orlo := 0.0
+	if t % 2 == 1:
+		orlo = -INF
+		for q in pts:
+			orlo = maxf(orlo, q.dot(dir))
+		orlo -= 0.075
+		var su := dir.orthogonal() * 3.0
+		var oltre := PackedVector2Array([dir * orlo - su, dir * orlo + su, dir * (orlo + 3.0) + su, dir * (orlo + 3.0) - su])
+		var resto := Geometry2D.clip_polygons(pts, oltre)
+		var via := Geometry2D.intersect_polygons(pts, oltre)
+		if resto.size() == 1 and via.size() >= 1:
+			var a := _affine(pts, uv)
+			lembo = via[0]
+			pts = resto[0]
+			uv.clear()
+			for q in pts:
+				uv.append(a * q)
+			d = d.duplicate()
+			d["affine"] = a
 	var tri := Geometry2D.triangulate_polygon(pts)
 	var am := ArrayMesh.new()
 	for lato in 2:
@@ -112,7 +140,7 @@ func _figura(d: Dictionary, faccia: Material, retro: Material) -> ArrayMesh:
 				giro.reverse()
 			for i: int in giro:
 				st.set_normal(Vector3(0, 0, -1.0 if lato == 0 else 1.0))
-				st.set_uv(Vector2(d["uv"][i][0], d["uv"][i][1]) if lato == 0 else pts[i] * 1.3)
+				st.set_uv(uv[i] if lato == 0 else pts[i] * 1.3)
 				st.add_vertex(Vector3(-pts[i].x, pts[i].y, z))
 		if lato == 1:
 			for i in pts.size():
@@ -125,15 +153,84 @@ func _figura(d: Dictionary, faccia: Material, retro: Material) -> ArrayMesh:
 					st.add_vertex(Vector3(-(v[0] as Vector2).x, (v[0] as Vector2).y, v[1]))
 		st.set_material(faccia if lato == 0 else retro)
 		st.commit(am)
+	if lembo.size() >= 3:
+		var st := SurfaceTool.new()
+		st.begin(Mesh.PRIMITIVE_TRIANGLES)
+		var idx := Geometry2D.triangulate_polygon(lembo)
+		for k in range(0, idx.size(), 3):
+			var v := []
+			for j in 3:
+				var q := lembo[idx[k + j]]
+				var fuori := q.dot(dir) - orlo
+				var g := q - dir * fuori * 1.94
+				v.append([Vector3(-g.x, g.y, 0.0035 + fuori * 0.24), d["affine"] * q])
+			if ((v[2][0] - v[0][0]) as Vector3).cross(v[1][0] - v[0][0]).z < 0.0:
+				v.reverse()
+			for w: Array in v:
+				st.set_normal(Vector3(0, 0, 1))
+				st.set_uv(w[1])
+				st.add_vertex(w[0])
+		st.set_material(faccia)
+		st.commit(am)
 	return am
 
 
+## Da punto della sagoma a punto della stampa: i tre vertici più larghi bastano.
+func _affine(p: PackedVector2Array, u: PackedVector2Array) -> Transform2D:
+	var b := 0
+	var c := 0
+	for i in p.size():
+		if p[i].distance_to(p[0]) > p[b].distance_to(p[0]):
+			b = i
+	for i in p.size():
+		if absf((p[i] - p[0]).cross(p[b] - p[0])) > absf((p[c] - p[0]).cross(p[b] - p[0])):
+			c = i
+	var da := Transform2D(p[b] - p[0], p[c] - p[0], p[0])
+	return Transform2D(u[b] - u[0], u[c] - u[0], u[0]) * da.affine_inverse()
+
+
 func _posa(s: Dictionary) -> Transform3D:
+	if Vector2i(s["fila"], s["col"]) == CADUTO:
+		return Transform3D((Basis(Vector3.UP, 0.35) * Basis(Vector3.FORWARD, Vector3.LEFT, Vector3.UP)).scaled(Vector3.ONE * 0.95),
+				Vector3(s["pos"].x - 0.42, StrutturaShow.FILA_H * (CADUTO.x + 1) + 0.004, s["pos"].z - 0.08))
 	var p: Vector3 = s["pos"] + Vector3(0, 0.0, 0.10)
 	if in_piedi and s["fila"] == 0 and si_alza(s):
 		p = Vector3(s["pos"].x, 0.0, 13.75)
 	var b := Basis(Vector3.UP, float(s["giro"]) + float(s["storto"])) * Basis(Vector3.RIGHT, float(s["pende"]) * 0.6)
 	return Transform3D(b.scaled(Vector3.ONE * float(s["scala"])), p)
+
+
+## Dietro ogni sagoma: il montante di legno, una traversa, due pezzi di nastro da pacchi, ognuna a modo suo.
+func _montante(am: ArrayMesh, t: int) -> ArrayMesh:
+	var legno := StandardMaterial3D.new()
+	legno.albedo_color = Color(0.50, 0.37, 0.23)
+	legno.roughness = 0.85
+	var nastro := StandardMaterial3D.new()
+	nastro.albedo_color = Color(0.70, 0.58, 0.36)
+	nastro.roughness = 0.35
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 40 + t
+	var x := rng.randf_range(-0.05, 0.05)
+	var st := SurfaceTool.new()
+	for q: Array in [[Vector3(0.034, 0.44, 0.018), Vector3(x, 0.53, 0.012), rng.randf_range(-0.05, 0.05)],
+			[Vector3(0.24, 0.03, 0.014), Vector3(x, rng.randf_range(0.56, 0.61), 0.028), rng.randf_range(-0.12, 0.12)]]:
+		var bm := BoxMesh.new()
+		bm.size = q[0]
+		st.append_from(bm, 0, Transform3D(Basis(Vector3.BACK, q[2]), q[1]))
+	st.set_material(legno)
+	st.commit(am)
+	st = SurfaceTool.new()
+	for k in (3 if t == 6 else 2):
+		var bm := BoxMesh.new()
+		bm.size = Vector3(rng.randf_range(0.13, 0.2), 0.048, 0.002)
+		st.append_from(bm, 0, Transform3D(Basis(Vector3.BACK, rng.randf_range(-0.5, 0.5)), Vector3(x, 0.49 + k * (0.19 if t != 6 else 0.13), 0.0222)))
+	st.set_material(nastro)
+	st.commit(am)
+	return am
+
+
+## Uno è caduto: bocconi per terra di fianco al suo sedile, in fondo alla fila.
+const CADUTO := Vector2i(4, 0)
 
 
 func si_alza(s: Dictionary) -> bool:

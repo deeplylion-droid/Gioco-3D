@@ -43,6 +43,8 @@ var _luci: Array[Dictionary] = []
 var _rosa: OmniLight3D
 var _chiusa := false
 var _da := Vector3.INF
+## Caduto in una vasca di raccolta: sta tornando allo scivolo.
+var _risale := false
 var _guida: OmniLight3D
 var _bocca := Vector3.ZERO
 var _voce: Node
@@ -110,6 +112,11 @@ func _physics_process(delta: float) -> void:
 		return
 	# in una vasca di raccolta il tempo si ferma: si riparte quando si è risaliti (mai punire due volte la stessa caduta)
 	if n < COLPI and p.is_in_water() and q.y > FONDO - 1.0:
+		_risale = true
+	# (e fuori dall'acqua c'è ancora la scaletta e la strada fino all'imbocco: lei aspetta finché non si scivola di nuovo.
+	# Prima ripartiva subito, e chi cadeva una volta arrivava alla bocca al decimo colpo: test_strada_080)
+	if _risale:
+		_risale = not p.is_sliding and q.y > FONDO
 		return
 	_t -= delta
 	if n >= COLPI:

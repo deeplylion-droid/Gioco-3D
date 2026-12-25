@@ -261,7 +261,7 @@ func _fai_sipario() -> void:
 ## Le luci calde dove lei non ti tocca: la porta, l'isola, il fondo del palco (giallo: riparo).
 func _ripari() -> void:
 	# [dove, portata, energia, da dove pende o sporge]
-	for r in [[Vector3(0, 5.3, 25.6), 12.0, 1.5, Vector3(0, 5.3, 26.0)], [Vector3(-10.0, 3.6, 18.0), 8.0, 1.2, Vector3(-10.4, 3.6, 18.0)],
+	for r in [[Vector3(0, 5.3, 25.6), 14.0, 2.6, Vector3(0, 5.3, 26.0)], [Vector3(-10.0, 3.6, 18.0), 8.0, 1.2, Vector3(-10.4, 3.6, 18.0)],
 			[Vector3(8.0, 2.6, -20.2), 6.5, 1.4, Vector3(8.0, 0.30, -20.2)]]:
 		var o := OmniLight3D.new()
 		o.position = r[0]

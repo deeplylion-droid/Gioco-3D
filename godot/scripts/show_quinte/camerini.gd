@@ -215,6 +215,8 @@ func _stella(p: PezziShow, c: Vector3, r: float, verso: float) -> void:
 		for t: Vector3 in tri:
 			st.set_normal(n)
 			st.add_vertex(t)
+	# (con gli indici, come il resto dell'ottone: senza, nella mesh unita le stelle sparivano)
+	st.index()
 	p.mesh(st.commit(), Transform3D(Basis.IDENTITY, c), PezziShow.ottone())
 
 
@@ -320,7 +322,7 @@ func _ricambi(p: PezziShow) -> void:
 	for z: float in [41.1, 42.1]:
 		p.box(Vector3(0.70, 0.87, 0.06), Vector3(x + 0.42, 0.435, z), PezziShow.assi_nere(), &"legno")
 	# la rastrelliera: quattro ganci; il quarto è vuoto, e nella polvere c'è la forma di un sorriso
-	p.box(Vector3(0.03, 0.46, 2.0), Vector3(x + 0.015, 1.98, 41.6), PezziShow.materiale("polvere_legno", PezziShow.TI + "legno_panca", Color(0.56, 0.49, 0.40), 1.0, 0.95), &"")
+	p.box(Vector3(0.03, 0.46, 3.3), Vector3(x + 0.015, 1.98, 41.25), PezziShow.materiale("polvere_legno", PezziShow.TI + "legno_panca", Color(0.56, 0.49, 0.40), 1.0, 0.95), &"")
 	var i := 0
 	for tipo: String in ["o", "bacio", "linguaccia", ""]:
 		var z := 42.35 - i * 0.5
@@ -332,9 +334,9 @@ func _ricambi(p: PezziShow) -> void:
 			stanza.add_child(b)
 		i += 1
 	# le mani di ricambio, di vinile, in ordine di misura, dritte su una mensola
-	p.box(Vector3(0.26, 0.03, 1.36), Vector3(x + 0.13, 1.02, 43.62), PezziShow.assi(), &"legno")
-	p.forma_box(Vector3(0.30, 1.4, 1.40), Vector3(x + 0.15, 0.7, 43.62), &"legno")
-	for z: float in [43.05, 44.19]:
+	p.box(Vector3(0.26, 0.03, 1.36), Vector3(x + 0.13, 1.02, 43.42), PezziShow.assi(), &"legno")
+	p.forma_box(Vector3(0.30, 1.4, 1.40), Vector3(x + 0.15, 0.7, 43.42), &"legno")
+	for z: float in [42.85, 43.99]:
 		p.box(Vector3(0.20, 0.16, 0.02), Vector3(x + 0.10, 0.925, z), PezziShow.assi_nere(), &"")
 	var vinile := PezziShow.colore("vinile_mani", Color(0.40, 0.42, 0.72), 0.25)
 	vinile.clearcoat_enabled = true
@@ -352,8 +354,20 @@ func _ricambi(p: PezziShow) -> void:
 		mm.mesh = mesh_mano
 		mm.material_override = vinile
 		var b := Basis(Vector3.UP, PI * 0.5 + 0.12 * sin(k * 2.0)) * dritta * Basis.from_scale(Vector3.ONE * sc)
-		mm.transform = Transform3D(b, Vector3(x + 0.14, 1.035 + h * 0.5, 43.14 + [0.0, 0.29, 0.54, 0.75, 0.91][k]) - b * c0)
+		mm.transform = Transform3D(b, Vector3(x + 0.14, 1.035 + h * 0.5, 42.94 + [0.0, 0.29, 0.54, 0.75, 0.91][k]) - b * c0)
 		stanza.add_child(mm)
+	# nella polvere, le forme di due mani che non ci sono più: una grande e una da bambino
+	for q: Array in [[40.32, 0.30], [39.88, 0.13]]:
+		p.tubo(Vector3(x + 0.03, 2.17, q[0]), Vector3(x + 0.075, 2.17, q[0]), 0.006, PezziShow.ottone(), 6)
+		var sc2: float = float(q[1]) / bb.get_longest_axis_size()
+		var fo := MeshInstance3D.new()
+		fo.name = "ManoNellaPolvere"
+		fo.mesh = mesh_mano
+		fo.material_override = PezziShow.colore("senza_polvere", Color(0.13, 0.085, 0.055), 0.6)
+		fo.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		var bf := Basis(Vector3.UP, PI * 0.5) * Basis.from_scale(Vector3(1, 1, 0.02)) * dritta * Basis.from_scale(Vector3.ONE * sc2)
+		fo.transform = Transform3D(bf, Vector3(x + 0.0325, 2.12 - float(q[1]) * 0.5, q[0]) - bf * c0)
+		stanza.add_child(fo)
 	var ombra := BocchePlastica.fai("sorriso")
 	ombra.name = "SorrisoNellaPolvere"
 	for m in ombra.find_children("*", "MeshInstance3D", true, false):
@@ -466,12 +480,20 @@ func _tana() -> void:
 	for i in 5:
 		var z := lerpf(z0, z1, i / 4.0)
 		p.tubo(Vector3(xr, 0, z), Vector3(xr, 2.88, z), 0.022, PezziShow.ferro(), 8)
-	for i in 46:
-		var z := lerpf(z0, z1, i / 45.0)
-		p.tubo(Vector3(xr, 0.05, z), Vector3(xr, 2.85, minf(z + 0.0, z1)), 0.0025, PezziShow.ferro(), 4)
-	for i in 34:
-		var y := 0.08 + i * 0.083
-		p.tubo(Vector3(xr, y, z0), Vector3(xr, y, z1), 0.0025, PezziShow.ferro(), 4)
+	var rete := MeshInstance3D.new()
+	rete.name = "Rete"
+	var rq := QuadMesh.new()
+	rq.size = Vector2(z1 - z0, 2.80)
+	rete.mesh = rq
+	var rm := ShaderMaterial.new()
+	rm.shader = preload("res://scripts/show_quinte/rete_fili.gdshader")
+	rm.set_shader_parameter(&"misura", rq.size)
+	rm.set_shader_parameter(&"passo", Vector2((z1 - z0) / 45.0, 0.083))
+	rete.material_override = rm
+	rete.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	rete.rotation.y = PI * 0.5
+	rete.position = Vector3(xr, 1.45, (z0 + z1) * 0.5)
+	add_child(rete)
 	p.forma_box(Vector3(0.06, 2.9, z1 - z0), Vector3(xr, 1.45, (z0 + z1) * 0.5), &"metallo")
 	# i lettini: sei, di giubbotti di salvataggio. Il settimo posto non c'è più: due corde tagliate dal soffitto, e sotto un
 	# rettangolo di pavimento pulito

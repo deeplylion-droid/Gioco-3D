@@ -23,6 +23,13 @@ var _trema := 0.0
 var _tiene := false
 var _chi: Player
 var _manovelle := 0.0
+## L'anello del mirino, più largo, che si riempie: quanto è scesa la cabina. Prima che il giocatore abbia capito che si tiene
+## premuto, mentre guarda la ruota un pezzetto si riempie e si svuota, piano.
+var _anello: TextureProgressBar
+var _capito := false
+var _tenuto := 0.0
+var _invito := 0.0
+const ANELLO := 72.0
 
 
 func _init() -> void:
@@ -85,6 +92,7 @@ func get_prompt(by: Node) -> String:
 func _on_interact(by: Node) -> void:
 	_chi = by as Player
 	_tiene = true
+	_tenuto = 0.0
 
 
 ## Da quando le mani sono sulla ruota finché il tasto resta giù.
@@ -93,6 +101,7 @@ func gira() -> bool:
 
 
 func _physics_process(delta: float) -> void:
+	_aggiorna_anello(delta)
 	if not _tiene:
 		return
 	var tasto := Input.is_action_pressed(&"interact")
@@ -102,6 +111,9 @@ func _physics_process(delta: float) -> void:
 		montacarichi.molla()
 		return
 	SensoDiLei.tieni(&"leva", global_position, RUMORE)
+	_tenuto += delta
+	if _tenuto > 1.5:
+		_capito = true
 	if bloccato:
 		# (lei tiene la catena dall'altra parte: la ruota trema sotto le mani, la cabina non si muove)
 		_trema += delta
@@ -115,3 +127,40 @@ func _physics_process(delta: float) -> void:
 	_ruota.rotation.z -= delta * spinta * TAU * 0.55
 	if int(prima) != int(_manovelle) or prima == 0.0:
 		Audio.suona(&"catena_tirata", global_position, -2.0, randf_range(0.68, 0.76))
+
+
+func _aggiorna_anello(delta: float) -> void:
+	var g := GameState.player
+	var guarda := is_instance_valid(g) and g.input_enabled and g.interactor != null and g.interactor.current == self and can_interact(g)
+	var aiuto := guarda and not _capito and int(Preferenze.valore(&"aiuti")) > 0
+	if not _tiene and not aiuto and (_anello == null or not _anello.visible):
+		return
+	if _anello == null:
+		_fai_anello()
+	_invito = fposmod(_invito + delta / 1.6, 1.0) if aiuto and not _tiene else 0.0
+	var fatto := 1.0 - montacarichi.manca()
+	_anello.value = minf(fatto + 0.35 * sin(PI * _invito), 1.0)
+	# (bloccata da lei: l'anello sbiadisce, non si riempie)
+	_anello.modulate.a = 0.35 if bloccato else 1.0
+	_anello.visible = _tiene or aiuto
+
+
+func _fai_anello() -> void:
+	var strato := CanvasLayer.new()
+	strato.name = "AnelloArgano"
+	add_child(strato)
+	_anello = TextureProgressBar.new()
+	var t := DisegniComandi.texture("mirino_anello")
+	_anello.texture_under = t
+	_anello.texture_progress = t
+	_anello.tint_under = Color(1, 1, 1, 0.18)
+	_anello.fill_mode = TextureProgressBar.FILL_CLOCKWISE
+	_anello.nine_patch_stretch = true
+	_anello.max_value = 1.0
+	_anello.step = 0.0
+	_anello.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	strato.add_child(_anello)
+	_anello.set_anchors_preset(Control.PRESET_CENTER)
+	_anello.size = Vector2.ONE * ANELLO
+	_anello.position = -Vector2.ONE * ANELLO * 0.5 + _anello.get_viewport_rect().size * 0.5
+	_anello.visible = false

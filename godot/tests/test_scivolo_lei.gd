@@ -101,6 +101,32 @@ func _run() -> void:
 	check(campana._cominciato, "la cupola ha fatto il primo respiro")
 	check(buio._scivolo_fatto and not sc.in_corso(), "una volta sola")
 
+	print("1b. Il tubo risponde")
+	fatti.clear()
+	var tubo: Node = null
+	for n in sc.cielo.get_children():
+		if n.get_meta(&"tubo", &"") == &"rosso":
+			tubo = n
+	var punto := sc.cielo.curva_rossa.sample_baked(24.0)
+	for i in 400:
+		if a.fase == AcquaDiLei.Fase.LONTANA:
+			break
+		await get_tree().physics_frame
+	p.water_pack.jet_hit.emit(level, punto, Vector3.UP)
+	await _fisica(3)
+	check(fatti.is_empty(), "sparando ad altro non risponde nessuno")
+	for i in 30:
+		p.water_pack.jet_hit.emit(tubo, punto, Vector3.UP)   # (il getto colpisce a ogni passo)
+		await get_tree().physics_frame
+	await _fisica(170)
+	var che := fatti.map(func(f): return f[0])
+	check(che == [&"sparo", &"bussa", &"bussa"], "sparo al tubo: un colpo, e due risposte da dentro (%s)" % str(che))
+	if che.size() == 3:
+		check(absf((fatti[1][1] - fatti[0][1]) / 60.0 - 2.0) < 0.15, "la risposta arriva dopo due secondi (%.2f)" % ((fatti[1][1] - fatti[0][1]) / 60.0))
+	p.water_pack.jet_hit.emit(tubo, punto, Vector3.UP)
+	await _fisica(5)
+	check(fatti.size() == 3, "subito dopo non risponde più")
+
 	print("2. Sopra di te")
 	fatti.clear()
 	a.lascia()

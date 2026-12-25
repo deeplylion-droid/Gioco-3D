@@ -4,6 +4,9 @@ extends Node
 ## Viste: portone, su, giu, meta, fondo, vetro.
 
 const VISTE := {
+	"porta_occhi": [Vector3(21.2, 1.6, -15.0), Vector3(31.0, 0.6, -15.0)],
+	"porta_sx": [Vector3(22.6, 1.6, -15.0), Vector3(27.0, -0.6, -20.5)],
+	"porta_dx": [Vector3(22.6, 1.6, -15.0), Vector3(27.0, -0.6, -9.5)],
 	"portone": [Vector3(21.6, 1.6, -15.0), Vector3(31.0, -4.0, -15.0)],
 	"su": [Vector3(24.5, -1.2, -20.5), Vector3(31.5, 13.0, -14.0)],
 	"giu": [Vector3(26.9, 1.6, -21.0), Vector3(31.0, -18.0, -15.2)],
@@ -18,6 +21,10 @@ const VISTE := {
 	"cvolo": [Vector3(38.2, -15.2, -15.6), Vector3(38.6, -18.8, -17.6)],
 	"cfondo": [Vector3(37.3, -18.3, -12.4), Vector3(39.4, -18.4, -17.4)],
 	"cgradini": [Vector3(36.6, -17.9, -14.6), Vector3(37.9, -18.3, -17.4)],
+	"mast_scivolo": [Vector3(23.6, -8.9, -14.4), Vector3(27.2, -11.6, -18.6)],
+	"mast_arrivo": [Vector3(23.3, -10.4, -19.0), Vector3(27.5, -11.3, -18.5)],
+	"mast_vicino": [Vector3(26.3, -10.4, -18.9), Vector3(27.7, -11.5, -18.45)],
+	"mast_imbocco": [Vector3(27.2, -10.4, -20.6), Vector3(27.65, -11.4, -18.5)],
 	"balena": [Vector3(38.0, -18.4, -14.5), Vector3(28.4, -19.8, -23.4)],
 	"balena_bocca": [Vector3(38.0, -18.4, -14.5), Vector3(38.6, -18.6, -18.0)],
 	"giunto": [Vector3(25.8, -10.4, -19.4), Vector3(27.0, -10.5, -19.2)],

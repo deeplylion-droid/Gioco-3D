@@ -32,6 +32,10 @@ const ROSSE_SCENDE := 0.10
 const ROSSE_TORNANO := 1.8
 ## La risata arriva dopo il tonfo, quando l'acqua si è quasi fermata.
 const RIDE_DOPO := 0.55
+## «Se spari a un tubo, bum. Due secondi, e da dentro rispondono: bum, bum.» Due volte per caricamento e mai di fila: poi è un gioco vecchio.
+const RISPONDE_DOPO := 2.0
+const RISPOSTE := 2
+const FRA_DUE_RISPOSTE := 25.0
 
 ## Nei test e negli scatti (--script) è spento, come il Regista e la nave: chi lo vuole lo accende.
 ## (Non nel valore della static var: gira quando la classe si carica, anche nel thread.)
@@ -54,6 +58,11 @@ var _extra_prima: Array[AABB] = []
 var _luce: OmniLight3D
 var _schizzo: SchizzoTuffo
 var _riso := false
+var risposte := 0
+var _attesa := -1.0
+var _riposo := 0.0
+var _colpi := 0
+var _dove := Vector3.ZERO
 var _rosse: Array = []   # [luce, energia]
 var _vetri: Array = []   # [materiale, emissione]
 var _quanto_rosse := 1.0
@@ -92,6 +101,7 @@ func comincia(a: AcquaDiLei, pelo: float) -> bool:
 	_t = 0.0
 	fase = Fase.NERO
 	_riso = false
+	ascolta_il_getto()
 	_rosse_a(ROSSE_NERO, 0.12)
 	succede.emit(&"nero", global_position)
 	return true
@@ -288,11 +298,14 @@ func _trova_le_rosse() -> void:
 
 
 func _process(delta: float) -> void:
+	_rispondi(delta)
+	if _rosse.is_empty() and _vetri.is_empty():
+		set_process(_attesa >= 0.0 or _riposo > 0.0)
+		return
 	_quanto_rosse = move_toward(_quanto_rosse, _verso_rosse, _passo_rosse * delta)
 	_scrivi_rosse()
 	# (finché non sono tornate si riscrive a ogni fotogramma, per ultimi: una delle uscite pulsa da sé)
 	if _quanto_rosse >= 1.0 and _verso_rosse >= 1.0:
-		set_process(false)
 		_rosse.clear()
 		_vetri.clear()
 
@@ -314,6 +327,47 @@ func _exit_tree() -> void:
 	_vetri.clear()
 
 
+# --- Il tubo risponde --------------------------------------------------------------------------
+
+## Da quando è arrivata: prima, nei tubi non c'è ancora stato nessuno.
+func ascolta_il_getto() -> void:
+	var p := GameState.player as Player
+	if p and p.water_pack and not p.water_pack.jet_hit.is_connected(_getto):
+		p.water_pack.jet_hit.connect(_getto)
+
+
+func _getto(cosa: Object, punto: Vector3, _normale: Vector3) -> void:
+	if not gioco or in_corso() or risposte >= RISPOSTE or _attesa >= 0.0 or _riposo > 0.0 or cielo == null:
+		return
+	if not (cosa is Node and (cosa as Node).has_meta(&"tubo")):
+		return
+	# non mentre lei è fuori dall'acqua, a un passo da te: allora non è nel tubo che ascolti
+	if acqua and is_instance_valid(acqua) and acqua.fase != AcquaDiLei.Fase.LONTANA:
+		return
+	var c: Curve3D = cielo.curva_rossa if (cosa as Node).get_meta(&"tubo") == &"rosso" else cielo.curva_turchese
+	# risponde più in su di dove hai colpito, da dentro
+	_dove = c.sample_baked(maxf(c.get_closest_offset(punto) - 6.0, 1.0))
+	risposte += 1
+	_attesa = 0.0
+	_colpi = 0
+	succede.emit(&"sparo", punto)
+	set_process(true)
+
+
+func _rispondi(delta: float) -> void:
+	_riposo = maxf(_riposo - delta, 0.0)
+	if _attesa < 0.0:
+		return
+	_attesa += delta
+	# due colpi, il secondo un po' dopo: come chi ripete quello che ha sentito
+	if _attesa >= RISPONDE_DOPO + 0.42 * _colpi:
+		_colpi += 1
+		succede.emit(&"bussa", _dove)
+		if _colpi >= 2:
+			_attesa = -1.0
+			_riposo = FRA_DUE_RISPOSTE
+
+
 # --- I suoni ---------------------------------------------------------------------------------
 
 ## I suoni sono quelli già fatti dall'audio per i tubi e per lei: niente di nuovo.
@@ -333,3 +387,7 @@ func _suona(cosa: StringName, dove: Vector3) -> void:
 			Audio.suona(&"tuffo", dove, 0.0, 0.7)
 		&"ride":
 			Audio.suona(&"lei_risata_due", dove, 9.0, 0.85)
+		&"sparo":
+			Audio.suona(&"giunto_tubo", dove, 6.0, 0.62)
+		&"bussa":
+			Audio.suona(&"giunto_tubo", dove, 7.0, 0.7)

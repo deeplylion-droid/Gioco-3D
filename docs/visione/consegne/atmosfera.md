@@ -55,7 +55,7 @@ Nave.sfasa(a, &"ferma", 4.0)                                     # «è lei»: a
 | Zone: rapide, vasca dello show, torre, condotte, tunnel, stazione (`innesti/sala/20_atmosfera_zone.tscn`) | da sole | `--senza-innesti=20_atmosfera_zone` |
 
 Gli scatti sono in `docs/visione/scatti/atmosfera/080/`, della sala montata a pezzi, senza VoxelGI né sonde (`LEGGERA=1`): il rimbalzo della
-luce nel gioco è diverso. Ombra, onda e mano sono messe in posa a un istante: il movimento non è stato guardato.
+luce nel gioco è diverso. Ombra e mano sono messe in posa a un istante. La lama è guardata in otto fotogrammi a 0,1 s (`lama_otto_fotogrammi.jpg`), non dal vivo.
 
 
 ### I conti (25 dicembre, `test_conti`, preset alto)
@@ -65,3 +65,5 @@ luce nel gioco è diverso. Ombra, onda e mano sono messe in posa a un istante: i
   vedono. Chi porta gli altri lo dice `tests/nave/sonda_shader_sala.gd`: cinque vengono dalla torta, uno dalla flotta, uno dalle rapide.
 - Il costo vero sulla scheda video non è misurato: qui c'è solo il renderer software.
 - Fogli: `foglio_C.jpg` (prima e dopo, preset alto) e `foglio_D_basso.jpg`. Lo scatto delle condotte è di prima dell'ultimo ritocco ai rivoli.
+- La lama d'acqua (`lama_onda.gdshader`): un orlo di schiuma continuo che arriva in 1,2 s, dietro un velo che specchia le lampade (legge lo
+  schermo sei volte per pixel: conta solo mentre c'è), pochi fili, e al ritorno la riga e il bagnato.

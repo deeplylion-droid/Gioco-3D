@@ -105,6 +105,8 @@ var conta_nodo: ContaTorre
 var tempesta_torre: TempestaTorre
 ## Gli scarichi dalle vasche di raccolta al pozzo, col battito rosa che sale sotto il tuo prossimo salto (ScarichiTorre, 0.8.0).
 @export var scarichi := true
+## Il secchio sotto il filo d'acqua sulla pedana a -12, dove ci si riempie prima dell'ultimo salto (MastelloTorre).
+@export var mastello := true
 var scarichi_torre: ScarichiTorre
 ## Le condotte sono nella sala (anche costruite a pezzi, dopo).
 signal inseguimento_aggiunto(nodo: Node3D)
@@ -209,6 +211,8 @@ static func risorse() -> Array:
 		out.append("res://assets/ambienti_tecnici/texture/MetalPlates013_%s.jpg" % f)
 	# (l'acqua nei tubi del Serpentone: 9 ms di disco nel suo passo)
 	out.append("res://addons/acqua/materials/acqua_bassa_veloce.tres")
+	# (la lanterna, i vetri e la pioggia di TempestaTorre: la texture del ferro da sola faceva un passo da 99 ms in CI)
+	out.append_array(TempestaTorre.RISORSE)
 	out.append_array(Innesti.risorse(&"torre"))
 	return out
 
@@ -354,6 +358,8 @@ func _passi() -> Array:
 	# le cose delle altre squadre (innesti/LEGGIMI.md)
 	out.append_array(Innesti.passi(self, &"torre"))
 	out.append(_luce_lei)
+	if mastello:
+		out.append(func(): MastelloTorre.crea(self))
 	if scarichi:
 		scarichi_torre = ScarichiTorre.new()
 		scarichi_torre.torre = self

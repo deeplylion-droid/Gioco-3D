@@ -5,6 +5,8 @@
 #   verdetto  tutti i test dell'elenco eseguiti e verdi: l'elenco dei rossi è nel riepilogo della pagina del run
 #   esporta   Windows, Linux e l'exe unico di Windows, solo col verdetto verde
 #   release   solo su main: crea la Release "v<config/version>" se non esiste già (non cancella mai nulla)
+# Dal 25 dicembre c'è anche "provata": se il commit unisce una candidata già verde e il suo contenuto è lo stesso (tutto tranne
+# .github), i test non si rifanno: hanno già girato su quegli stessi file. Una Release esce mezz'ora prima.
 # I TEST NON SI AGGIUNGONO QUI: ogni squadra ha il suo elenco in tools/ci/elenco/ (LEGGIMI.md).
 name: Build del gioco
 
@@ -28,6 +30,31 @@ env:
   GRUPPI: "12"
 
 jobs:
+  provata:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      gia: ${{ steps.guarda.outputs.gia }}
+    steps:
+      # (niente checkout: gli alberi li dice l'API. Se qualcosa non torna la risposta è no, e i test si fanno)
+      - name: Il contenuto è quello di una candidata già verde?
+        id: guarda
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          albero() { gh api "repos/$GITHUB_REPOSITORY/git/trees/$1" --jq '[.tree[] | select(.path != ".github") | .path + " " + .sha] | sort | join("\n")'; }
+          GIA=no
+          P=$(gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA" --jq '.parents[1].sha // ""' || true)
+          if [ -n "$P" ]; then
+            QUI=$(albero "$GITHUB_SHA" || echo qui)
+            LEI=$(albero "$P" || echo lei)
+            VERDI=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/build.yml/runs?head_sha=$P&status=success&per_page=1" --jq .total_count || echo 0)
+            echo "candidata $P: run verdi $VERDI, contenuto $([ "$QUI" = "$LEI" ] && echo uguale || echo diverso)"
+            if [ "$QUI" = "$LEI" ] && [ "${VERDI:-0}" -gt 0 ]; then GIA=si; fi
+          fi
+          echo "gia=$GIA" >> "$GITHUB_OUTPUT"
+          echo "già provata: $GIA" | tee -a "$GITHUB_STEP_SUMMARY"
+
   importa:
     runs-on: ubuntu-latest
     timeout-minutes: 60
@@ -122,7 +149,8 @@ jobs:
   # I controlli che non sono test (texture, thread, attese, luci, isole, suoni, script): in un lavoro a parte, così uno che
   # finisce la memoria non porta con sé tutto il giro (24 dicembre). Li conta il verdetto.
   veloci:
-    needs: importa
+    needs: [importa, provata]
+    if: needs.provata.outputs.gia != 'si'
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
@@ -175,7 +203,8 @@ jobs:
           retention-days: 7
 
   test:
-    needs: importa
+    needs: [importa, provata]
+    if: needs.provata.outputs.gia != 'si'
     runs-on: ubuntu-latest
     timeout-minutes: 90
     strategy:
@@ -226,12 +255,17 @@ jobs:
           retention-days: 7
 
   verdetto:
-    needs: [importa, veloci, test]
+    needs: [importa, provata, veloci, test]
     if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
+      - name: Già provata da una candidata verde, coi file identici
+        if: needs.provata.outputs.gia == 'si'
+        run: echo "I test hanno già girato su questi stessi file (vedi il lavoro provata)." | tee -a "$GITHUB_STEP_SUMMARY"
+
       - uses: actions/checkout@v4
+        if: needs.provata.outputs.gia != 'si'
         with:
           filter: blob:none
           sparse-checkout: |
@@ -239,15 +273,20 @@ jobs:
             godot/tests
 
       - uses: actions/download-artifact@v4
+        if: needs.provata.outputs.gia != 'si'
         with:
           pattern: esiti-*
           path: esiti
 
       - name: Tutti i test eseguiti e verdi
+        if: needs.provata.outputs.gia != 'si'
         run: python3 tools/ci/test.py riepilogo esiti
 
+  # (le condizioni sono scritte per intero: un lavoro saltato più su, come i test di una candidata già provata, farebbe saltare
+  # anche questi)
   esporta:
     needs: [importa, verdetto]
+    if: ${{ !cancelled() && needs.importa.result == 'success' && needs.verdetto.result == 'success' }}
     runs-on: ubuntu-latest
     timeout-minutes: 60
     strategy:
@@ -320,7 +359,7 @@ jobs:
 
   release:
     needs: [importa, esporta]
-    if: github.ref == 'refs/heads/main'
+    if: ${{ !cancelled() && github.ref == 'refs/heads/main' && needs.importa.result == 'success' && needs.esporta.result == 'success' }}
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
