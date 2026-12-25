@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>La 0.8.0, stanza per stanza</title>
+<meta name="claude:search" content="Questionario sulla versione 0.8.0 di un gioco horror in prima persona: ogni stanza nuova con uno scatto del gioco, i pulsanti per dire se va bene o cosa cambiare, una nota, e in fondo tre domande sul ritmo e sulla paura. Pagina scura, a schede grandi, con foto a tutta larghezza.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#071720;--card:#0e2733;--ink:#eef5f4;--dim:#9fbdc0;--pink:#ff6bb0;--sole:#ff9147;--line:#1d4450}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.w{max-width:1120px;margin:0 auto;padding:0 16px}
+.testa{position:relative;min-height:min(74vh,620px);display:flex;align-items:flex-end;background:#04211f url(img/traversata.jpg) center 35%/cover no-repeat}
+.testa::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,23,32,0) 30%,rgba(7,23,32,.82) 74%,var(--bg) 100%)}
+.testa .w{position:relative;z-index:1;width:100%;padding-bottom:18px}
+@media(max-width:700px){.testa{min-height:0;padding-top:min(74vw,46vh);background-size:auto min(92vw,58vh);background-position:51% 0}.testa::after{background:linear-gradient(180deg,rgba(7,23,32,0) 45%,var(--bg) 88%)}}
+h1{font:800 clamp(36px,8vw,58px)/1.02 "Baloo 2",system-ui,sans-serif;margin:0 0 8px;color:#fff;max-width:14ch}
+.lead{max-width:60ch;margin:0;color:#dcebe9}
+h2{font:800 clamp(28px,5.5vw,40px)/1.08 "Baloo 2",system-ui,sans-serif;margin:44px 0 6px;color:#fff}
+.sotto{color:var(--dim);margin:0 0 18px;max-width:62ch}
+.g{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr))}
+.c{background:var(--card);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.c img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;background:#000}
+.in{padding:14px 16px 16px;display:flex;flex-direction:column;flex:1}
+h3{font:800 23px/1.12 "Baloo 2",system-ui,sans-serif;margin:0 0 4px;color:#fff}
+.in p{margin:0 0 12px}
+.o{display:flex;flex-wrap:wrap;gap:8px;margin:auto 0 10px}
+button{font:600 15px/1.2 Inter,sans-serif;min-height:46px;padding:9px 15px;border-radius:23px;border:1px solid #35707c;background:#12333f;color:var(--ink);cursor:pointer}
+button[aria-pressed=true]{background:var(--pink);border-color:var(--pink);color:#23030f}
+button:focus-visible,textarea:focus-visible{outline:3px solid var(--sole);outline-offset:2px}
+textarea{width:100%;min-height:56px;font:16px/1.4 Inter,sans-serif;color:var(--ink);background:#071b25;border:1px solid var(--line);border-radius:12px;padding:10px;resize:vertical}
+.stato{font-size:14px;color:var(--sole);min-height:1.4em}
+.lunga textarea{min-height:92px}
+footer{color:var(--dim);font-size:14px;padding:36px 0 44px}
+</style>
+</head>
+<body>
+<header class="testa"><div class="w">
+<h1>La 0.8.0, stanza per stanza</h1>
+<p class="lead">Dentro c'è tutto quello che avevi scelto, e qualche decisione che ho preso io. Per ogni voce tocca un pulsante e, se vuoi, scrivi una nota: si salva da sola.</p>
+</div></header>
+<main class="w" id="m"></main>
+<footer class="w">Tutte le immagini sono scatti del gioco, presi dal motore.</footer>
+<script>
+{
+const S=[
+{t:"Le stanze nuove",s:"Sono le proposte che avevi approvato nella pagina «Allungare il capitolo 1».",v:[
+ {id:"rapide",img:"rapide",alt:"Un tramonto finto fra rocce rosse, un peluche in controluce e dei fenicotteri",t:"Le rapide",p:"Dopo la sala pompe. Un tramonto di plastica, il pavimento è lava, e il bagnato ti salva. Poi il sole cade.",o:["Mi piace","Da cambiare"]},
+ {id:"labirinto",img:"labirinto",alt:"Corridoio fra due pareti dipinte color tramonto, con un disegno appeso e la notte in fondo",t:"Il retro della giostra",p:"I disegni falsi, dopo il fiume. Cieli dipinti, acqua sotto la griglia e le frecce dei bambini: non tutte dicono la verità.",o:["Mi piace","Da cambiare"]},
+ {id:"teatro",img:"teatro",alt:"Jilly in controluce davanti a un telo arancione, con una piccola ombra sul palmo",t:"Camerini e teatro d'ombre",p:"La tua ombra fa da esca. Se la sua è sul telo, sei al sicuro. Se non c'è, guarda dove sta lei.",o:["Mi piace","Da cambiare"]},
+ {id:"vasca",img:"vasca",alt:"Il palco sull'acqua illuminato di rosa, visto dalla platea piena di sagome",t:"Lo spettacolo",p:"Ti siedi fra i cartoni e lei fa il suo numero. Poi le casse le comandi tu, col getto.",o:["Mi piace","Da cambiare"]},
+ {id:"deposito",img:"deposito",alt:"Uno scaffale di agnellini di peluche: uno solo ha gli occhi scuri",t:"Il deposito dei premi",p:"Uno solo è vero. Ha la tessera, e stavolta insegui tu.",o:["Mi piace","Da cambiare"]},
+ {id:"stazione",img:"stazione",alt:"Un quadro di legno con una scialuppa dipinta e otto spie",t:"La stazione nel tunnel",p:"Una campana di vetro sul fondo del mare e un minuto di silenzio. Lei è lì fuori.",o:["Mi piace","Da cambiare"]}
+]},
+{t:"I momenti nuovi",s:"Quelli su cui ho puntato di più.",v:[
+ {id:"risveglio",img:"televisore",alt:"Visto da terra: un televisore spento e la sagoma dello squalo in fondo al corridoio",t:"Il risveglio",p:"Accanto a te si spegne un televisore, e dietro arriva lui. Fino agli spogliatoi cammini scalzo.",o:["Mi piace","Da cambiare"]},
+ {id:"traversata",img:"traversata",alt:"La cupola della sala sott'acqua, verde, e Jilly nella vasca",t:"L'ingresso in sala",p:"Il mare copre la cupola e lei suona il vetro. Una volta per partita.",o:["Mi piace","Troppo lungo","Da cambiare"]},
+ {id:"ricordo",img:"ricordo",alt:"La piscina piena d'acqua d'oro dentro la sala rossa e buia",t:"L'acqua ricorda",p:"Dopo la fossa la piscina è di nuovo piena. Nessuno spiega perché.",o:["Mi piace","Non si capisce","Da cambiare"]},
+ {id:"ombrello",img:"torre",alt:"Jilly che scende dall'alto con la campana aperta come un ombrello",t:"Lei con l'ombrello",p:"Nell'ultima vasca degli scivoli scende dall'alto. Il getto la rimanda su.",o:["Mi piace","Da cambiare"]},
+ {id:"presa",img:"viso",alt:"Il viso di Jilly vicinissimo, con una mano di chi gioca davanti all'occhio",t:"Quando ti prende",p:"L'ultima cosa che vedi è il suo viso.",o:["Fa paura","Non abbastanza","Troppo"]}
+]},
+{t:"Scelte mie",s:"Le ho prese da solo: ognuna si può girare.",v:[
+ {id:"senza_canto",img:"tunnel",alt:"Il tunnel sottomarino buio, con l'acqua che entra da una falla",t:"La seconda fuga è senza canto",p:"Ti avvisano le lampade che muoiono alle tue spalle e le mani che smettono di battere.",o:["Va bene","Rimetti il canto"]},
+ {id:"quanto_lei",t:"Quanto si vede lei",p:"Nello spettacolo al massimo cento secondi; il resto è ombra. Poi quattro o cinque minuti senza di lei, fino alla tessera.",o:["Va bene","Di più","Di meno"]},
+ {id:"serbatoio",t:"Il serbatoio non parla",p:"«Vuoto» e «pieno» non si scrivono più: lo dice l'ago sulla lancia.",o:["Va bene","Rimetti le scritte"]},
+ {id:"spot",t:"Lo spot",p:"Dentro ci sono cose nuove da ricordare più avanti. Durata, voce e musica sono quelle di prima.",o:["Va bene","Torna quello di prima"]},
+ {id:"qualita",t:"La qualità automatica",p:"Se il computer fatica, abbassa la risoluzione un gradino alla volta invece di togliere luci ed effetti.",o:["Va bene","Decido io dalle opzioni"]},
+ {id:"segreto",t:"Il segreto della storia",p:"Chi è lei, chi sono i bambini, chi sei tu. È sparso nelle stanze.",o:["Lo scopro giocando","Raccontamelo"]}
+]},
+{t:"Com'è andata giocando",s:"Poche righe qui valgono più di tutto il resto.",lunga:1,v:[
+ {id:"tempo",t:"Quanto ci hai messo?",p:"Anche a occhio, e fin dove sei arrivato.",o:[]},
+ {id:"noia",t:"Dove si ferma il ritmo?",p:"Le stanze in cui ti sei annoiato, o non sapevi dove andare.",o:[]},
+ {id:"paura",t:"Dove hai avuto paura davvero?",p:"E dove doveva farne e non ne ha fatta.",o:[]},
+ {id:"altro",t:"Altro",p:"Errori, scatti, cose fuori posto, idee.",o:[]}
+]}
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+document.getElementById('m').innerHTML=S.map(z=>`<section class="${z.lunga?'lunga':''}"><h2>${esc(z.t)}</h2><p class="sotto">${esc(z.s)}</p><div class="g">${z.v.map(v=>`<article class="c">${v.img?`<img src="img/${v.img}.jpg" alt="${esc(v.alt)}" width="960" height="540" loading="lazy">`:''}<div class="in"><h3>${esc(v.t)}</h3><p>${esc(v.p)}</p>${v.o.length?`<div class="o" role="group" aria-label="${esc(v.t)}">${v.o.map(x=>`<button type="button" data-id="${v.id}" data-v="${esc(x)}" aria-pressed="false">${esc(x)}</button>`).join('')}</div>`:''}<textarea id="nota_${v.id}" data-id="${v.id}" aria-label="Nota: ${esc(v.t)}" placeholder="${v.o.length?'Nota (facoltativa)':'Scrivi qui'}"></textarea><div class="stato" id="st_${v.id}" role="status"></div></div></article>`).join('')}</div></section>`).join('');
+const stato={},coda={},volo={},tm={};let db=null;
+const dico=(id,t)=>{document.getElementById('st_'+id).textContent=t};
+const mostra=id=>{const s=stato[id]||{};document.querySelectorAll(`button[data-id="${id}"]`).forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===s.scelta)));const t=document.getElementById('nota_'+id);if(t&&document.activeElement!==t)t.value=s.nota||''};
+const scrivi=async id=>{if(!db){dico(id,'Non salvato: apri la pagina da claude.ai');return}
+ if(volo[id]){coda[id]=1;return}volo[id]=1;
+ try{await db.doc('risposte/'+id).set({id,scelta:stato[id].scelta||'',nota:stato[id].nota||'',quando:new Date().toISOString()});dico(id,'Salvato')}catch(e){dico(id,'Non salvato: riprova')}
+ volo[id]=0;if(coda[id]){coda[id]=0;scrivi(id)}};
+document.addEventListener('click',e=>{const b=e.target.closest('button[data-id]');if(!b)return;const id=b.dataset.id;const s=stato[id]||{};stato[id]={...s,scelta:s.scelta===b.dataset.v?'':b.dataset.v};mostra(id);dico(id,'…');scrivi(id)});
+document.addEventListener('input',e=>{const t=e.target;if(t.tagName!=='TEXTAREA')return;const id=t.dataset.id;stato[id]={...(stato[id]||{}),nota:t.value};dico(id,'…');clearTimeout(tm[id]);tm[id]=setTimeout(()=>scrivi(id),900)});
+(async()=>{try{db=await window.claude?.use?.('db')}catch(e){db=null}
+ if(!db)return;
+ try{const snap=await db.collection('risposte').get();snap.docs.forEach(d=>{const v=d.data(),k=v.id||d.id;if(!document.getElementById('st_'+k))return;stato[k]={scelta:v.scelta||'',nota:v.nota||''};mostra(k)})}catch(e){}
+})();
+}
+</script>
+</body>
+</html>
