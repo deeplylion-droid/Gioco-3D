@@ -9,6 +9,11 @@ const VISTE := {
 	"giu": [Vector3(26.9, 1.6, -21.0), Vector3(31.0, -18.0, -15.2)],
 	"meta": [Vector3(34.2, -7.4, -21.8), Vector3(29.5, 2.0, -12.0)],
 	"fondo": [Vector3(35.2, -18.2, -17.5), Vector3(29.5, 4.0, -13.5)],
+	"s0": [Vector3(36.8, -1.4, -19.5), Vector3(32.0, -8.5, -25.0)],
+	"s1": [Vector3(37.0, -4.4, -9.0), Vector3(35.0, -10.5, -12.0)],
+	"s2": [Vector3(25.6, -7.4, -9.6), Vector3(28.6, -13.0, -11.0)],
+	"s3": [Vector3(25.4, -10.4, -19.5), Vector3(28.0, -16.5, -17.0)],
+	"pozzo": [Vector3(36.0, -16.6, -11.5), Vector3(30.6, -19.6, -15.2)],
 	"vetro": [Vector3(26.9, -4.4, -9.5), Vector3(31.0, -3.6, -14.2)],
 }
 
@@ -31,7 +36,7 @@ func _vai() -> void:
 	var torre: SalaTorre = load("res://scenes/sala/torre/sala_torre.tscn").instantiate()
 	torre.inseguimento_scena = null
 	torre.oblo_lei = false
-	torre.lanterna = not OS.has_environment("PRIMA")
+	torre.lanterna = OS.has_environment("LANTERNA")
 	add_child(torre)
 	var temp := Tempesta.new()
 	temp.name = "Tempesta"
@@ -52,11 +57,7 @@ func _vai() -> void:
 		var v: Array = VISTE[c[0]]
 		var l := float(c[1])
 		cam.look_at_from_position(v[0], v[1], Vector3.UP)
-		temp._elevazione = deg_to_rad(66)
-		temp._imposta_direzione(2.2)
-		temp.luce.light_energy = temp.energia_lampo * l
-		temp.luce.visible = l > 0.0
-		temp._imposta_parametri(l, l)
+		temp.ferma(l, 2.2, 0.5)
 		if torre.tempesta_torre:
 			torre.tempesta_torre.set_process(false)
 			torre.tempesta_torre.forza = 0.8
@@ -66,9 +67,18 @@ func _vai() -> void:
 				var n: Node3D = torre.tempesta_torre._cadono[0]["nodo"]
 				n.position.y = -3.6
 				n.rotation = Vector3(1.0, 0.4, 0.5)
+		if torre.scarichi_torre and c.size() > 2:
+			var sc := torre.scarichi_torre
+			sc.set_physics_process(false)
+			sc.vasca = int(c[2])
+			sc.s = float(c[3])
+			sc.stato = ScarichiTorre.Stato.STA if c.size() > 4 else ScarichiTorre.Stato.SALE
+			sc._battito = 0.8
+			for z in 12:
+				sc._mostra(0.1)
 		for i in 3:
 			await get_tree().process_frame
 		await RenderingServer.frame_post_draw
-		get_viewport().get_texture().get_image().save_png("%s/%s_%s.png" % [a[1], c[0], c[1]])
+		get_viewport().get_texture().get_image().save_png("%s/%s_%s.png" % [a[1], x.replace(":", "_"), ""])
 		print("scatto %d ms %s" % [Time.get_ticks_msec(), x])
 	get_tree().quit()

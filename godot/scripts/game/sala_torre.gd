@@ -103,6 +103,9 @@ var conta_nodo: ContaTorre
 ## La lanterna di vetro al posto del soffitto, la pioggia nel vuoto e i vetri che cedono (TempestaTorre, 24 dicembre).
 @export var lanterna := Serpentone.OTTO
 var tempesta_torre: TempestaTorre
+## Gli scarichi dalle vasche di raccolta al pozzo, col battito rosa che sale sotto il tuo prossimo salto (ScarichiTorre, 0.8.0).
+@export var scarichi := true
+var scarichi_torre: ScarichiTorre
 ## Le condotte sono nella sala (anche costruite a pezzi, dopo).
 signal inseguimento_aggiunto(nodo: Node3D)
 var inseguimento: Node3D
@@ -346,6 +349,11 @@ func _passi() -> Array:
 	# le cose delle altre squadre (innesti/LEGGIMI.md)
 	out.append_array(Innesti.passi(self, &"torre"))
 	out.append(_luce_lei)
+	if scarichi:
+		scarichi_torre = ScarichiTorre.new()
+		scarichi_torre.torre = self
+		out.append(func(): add_child(scarichi_torre))
+		out.append_array(scarichi_torre.passi())
 	if lanterna:
 		tempesta_torre = TempestaTorre.new()
 		tempesta_torre.torre = self
