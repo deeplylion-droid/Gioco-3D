@@ -195,7 +195,9 @@ func _pronta() -> void:
 	if not subito and GameState.is_restoring():
 		var pos: Array = (GameState.snapshot.get("player", {}) as Dictionary).get("position", [])
 		subito = pos.size() == 3 and _vicino(Vector3(pos[0], pos[1], pos[2])) and not _nel_deposito(Vector3(pos[0], pos[1], pos[2]))
-	if subito:
+	if subito and CodaSala.attiva:
+		CodaSala.in_testa_lunga(self, _stanze_in_coda)
+	elif subito:
 		_metti_stanze(load(SCENA_FIUME) as PackedScene, load(SCENA_INFERMERIA) as PackedScene, false)
 
 
@@ -759,6 +761,8 @@ func _oblo(nome: String, centro: Vector3, normale: Vector3, posa: String, zona: 
 
 
 func _prepara_materiali_oblo(o: ObloLei) -> void:
+	if is_inside_tree():
+		await CodaSala.stato_tornato(get_tree())
 	for i in 600:
 		if not is_instance_valid(o) or not o.is_inside_tree():
 			return
@@ -928,20 +932,44 @@ func _metti_stanze(scena_fiume: PackedScene, scena_infermeria: PackedScene, dopo
 	# davanti ai corridoi, come quando si costruivano per prime in _ready
 	add_child(f)
 	move_child(f, 1)
-	_metti_infermeria(scena_infermeria, f, dopo)
+	_metti_infermeria(scena_infermeria, f, dopo)      # (senza in_coda non aspetta niente: finisce qui)
 
 
-func _metti_infermeria(scena_infermeria: PackedScene, f: Node3D, dopo: bool) -> void:
+## Lo stesso di [method _metti_stanze], ripartendo a schermo nero: ogni stanza si costruisce a pezzi, e la sala che entra (CodaSala)
+## l'aspetta prima di andare avanti. Tutte insieme erano 2 s fermi.
+func _stanze_in_coda() -> void:
+	var f := (load(SCENA_FIUME) as PackedScene).instantiate() as Node3D
+	f.name = "Fiume"
+	f.transform = Transform3D(Basis(Vector3.UP, -PI * 0.5), CENTRO_FIUME)
+	f.set(&"costruzione_a_pezzi", true)
+	add_child(f)
+	move_child(f, 1)
+	await _costruisci_in_coda(f)
+	await _metti_infermeria(load(SCENA_INFERMERIA) as PackedScene, f, false, true)
+
+
+func _costruisci_in_coda(n: Node3D) -> void:
+	n.set(&"_pezzo_us", int(CodaSala.MS_RIPARTENZA * 1000.0))
+	await n.call(&"costruisci_a_pezzi")
+
+
+func _metti_infermeria(scena_infermeria: PackedScene, f: Node3D, dopo: bool, in_coda := false) -> void:
 	infermeria = scena_infermeria.instantiate() as Node3D
+	infermeria.set(&"costruzione_a_pezzi", in_coda)
 	infermeria.name = "Infermeria"
 	infermeria.position = CENTRO_INFERMERIA
 	add_child(infermeria)
 	move_child(infermeria, f.get_index() + 1)
+	if in_coda:
+		await _costruisci_in_coda(infermeria)
 	pozze = (_scena_tenuta(SCENA_POZZE)).instantiate() as Node3D
 	pozze.name = "StanzaPozze"
 	pozze.position = CENTRO_POZZE
+	pozze.set(&"costruzione_a_pezzi", in_coda)
 	add_child(pozze)
 	move_child(pozze, infermeria.get_index() + 1)
+	if in_coda:
+		await _costruisci_in_coda(pozze)
 	fiume = f
 	_tenuti.clear()
 	AttesaZone.pronta(&"risalita")
@@ -965,6 +993,8 @@ func _metti_infermeria(scena_infermeria: PackedScene, f: Node3D, dopo: bool) -> 
 ## [param n] senza tipo (come RiscaldamentoShader._rimetti): con un parametro tipizzato una chiamata con la stanza già
 ## liberata fallisce prima del controllo ("previously freed"; collaudo della 0.6.0, 18 dicembre).
 func _riscalda_lei_delle_pozze(n: Variant) -> void:
+	if is_inside_tree():
+		await CodaSala.stato_tornato(get_tree())
 	if Engine.is_editor_hint() or not is_instance_valid(n) or not (n as Node3D).is_inside_tree():
 		return
 	riscaldo_pozze = true
@@ -1023,6 +1053,8 @@ static func riscalda_stanza_pozze(n: Node3D, vp: Viewport, fotogrammi := 4) -> v
 ## compila niente anche ripartendo vicino (build 0.5.0).
 ## ([param n] senza tipo, come per lei delle pozze: è chiamata con call_deferred)
 func _riscalda_squalo_del_fiume(n: Variant) -> void:
+	if is_inside_tree():
+		await CodaSala.stato_tornato(get_tree())
 	if Engine.is_editor_hint() or not is_instance_valid(n) or not (n as Node3D).is_inside_tree():
 		return
 	var sq := _squalo_del_fiume(n as Node)
@@ -1285,12 +1317,15 @@ func _richiedi_tutto() -> void:
 		if String(percorso).begins_with("res://") and ResourceLoader.exists(percorso):
 			_richiesti.append(percorso)
 	for zona: StringName in [&"fiume", &"infermeria", &"pozze"]:
-		_richiesti.append_array(Innesti.elenco(zona))
+		for percorso in Innesti.elenco(zona):
+			# (quattro sono già nell'elenco delle risorse: chiesti due volte, la seconda risultavano non caricati)
+			if percorso not in _richiesti:
+				_richiesti.append(percorso)
 	_tenuti.clear()
 	_in_caricamento = true
 	for percorso in _richiesti:
 		# (già chiesto da questa sala prima di una ripartenza: non si richiede)
-		var stato := ResourceLoader.load_threaded_get_status(percorso)
+		var stato := Game.stato_thread(percorso)
 		if stato != ResourceLoader.THREAD_LOAD_IN_PROGRESS and stato != ResourceLoader.THREAD_LOAD_LOADED:
 			Game.carica_in_thread(percorso)
 

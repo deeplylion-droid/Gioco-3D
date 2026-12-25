@@ -978,3 +978,19 @@ Le ha prese il coordinatore, per la delega del 24 dicembre, mentre le squadre co
 - Riducendo i triangoli di un modello, i pezzi lisci e sottili (tronchi, pali, tubi) si tengono fuori dalla riduzione: sono i primi a sparire.
 - Le prove senza schermo (`--headless`) usano un renderer finto che non è protetto fra i thread: ogni tanto una mesh nasce vuota o il processo cade con signal 11 o codice 134. Si legge nel codice di Godot 4.7.2: gli elenchi di mesh, materiali, shader e texture del renderer finto non hanno la protezione (`servers/rendering/dummy/storage/*.h`, `RID_Owner` senza `true`), quelli del renderer vero sì (`renderer_rd/storage_rd/*.h`), e nei log con Vulkan gli stessi errori («already initialized RID») non compaiono mai. Che ogni crash venga da lì è una deduzione: uno senza schermo si rilancia, uno con Vulkan si studia.
 - Chi costruisce una zona a pezzi controlla di essere ancora nella scena prima e dopo ogni fotogramma di pausa: cambiando partenza la costruzione andava avanti fuori dall'albero.
+
+## La 0.8.1: il finale e le ripartenze (25 dicembre)
+
+Sempre scelte del coordinatore, per la delega del 24 dicembre. L'autore non le ha ancora viste.
+
+| Voce | Scelta | Come si torna indietro |
+|---|---|---|
+| Quando batte l'ancora | sempre con chi scappa fra s 507 e s 513, da qualunque punto del dondolo parta. È un pendolo vero, e la corrente lo spinge un poco per volta perché arrivi al vetro insieme a lui; se ci si ferma a guardarlo si calma. Prima, correndo, due volte su tre batteva tardi e il tunnel restava asciutto | `MareEntra`, `BATTE_DA` |
+| La cresta | 10,5 m/s, fino a 16 per raggiungere chi è già avanti: l'acqua arriva ai piedi prima della scala, 24 corse su 24 dalle due banchine | `MareEntra.CRESTA_V` |
+| Lei che ti supera | un filamento rosa solo, sotto il pelo del canale, una volta a partita, senza suono. Non parte se lei sta colpendo o se si guarda indietro | `MareEntra`, `FILO_*` |
+| «Continua» e rinascita | la sala entra a pezzi anche ripartendo, a schermo nero e in pausa, e lo stato salvato torna in fondo alla fila. Il fermo più lungo passa da 1,5-4 s a 0,2-0,3 s; il nero dura circa lo stesso | `CodaSala.anche_ripartenze = false` |
+
+**Regole tecniche nuove.**
+- Con la sala che entra a pezzi, chi rimandava di un fotogramma per trovare la sala finita usa `CodaSala.dopo`, non `call_deferred`. Chi disegna una cosa una volta sola (riscaldamenti, cubemap, sonde dei riflessi) aspetta `CodaSala.stato_tornato`; chi vuole passare i suoi fotogrammi a schermo nero resta su `call_deferred`.
+- Un momento pensato per chi corre si prova correndo coi comandi veri, da più punti di partenza: gli scatti fermi del finale erano perfetti, e chi correva non vedeva l'acqua.
+- I caricamenti nel thread si chiedono solo con `Game.carica_in_thread` e si guardano solo con `Game.stato_thread`: ne partono al più «thread del pool meno due» per volta. Se occupano tutto il pool mentre uno shader è ancora da compilare, il gioco si ferma per sempre (visto con 4 thread, dal progetto con la cache vuota; il pacchetto esportato ha gli shader già cotti). Perché: `docs/tecnico/thread/LEGGIMI.md`, quinta regola.

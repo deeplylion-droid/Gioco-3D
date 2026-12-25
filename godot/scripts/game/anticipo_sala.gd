@@ -60,7 +60,7 @@ func _process(_delta: float) -> void:
 		return
 	var t0 := Time.get_ticks_usec()
 	for f in _chiesti.duplicate():
-		var s := ResourceLoader.load_threaded_get_status(f)
+		var s := Game.stato_thread(f)
 		if s == ResourceLoader.THREAD_LOAD_IN_PROGRESS:
 			continue
 		_chiesti.erase(f)

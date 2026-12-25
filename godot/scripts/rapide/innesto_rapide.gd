@@ -93,7 +93,7 @@ func _porte() -> void:
 	_fondo_nero(T)
 	_fondi_neri(true)
 	if _ordine() >= ORDINE_A:
-		_chiudi_porte.call_deferred()
+		CodaSala.dopo(self, _chiudi_porte)
 	porta_l1.aperta.connect(func() -> void:
 		_riga_d_oro(false))
 	_riga_d_oro(true)
@@ -250,7 +250,7 @@ func _process(_d: float) -> void:
 	if not _da_chiedere.is_empty():
 		var f := _da_chiedere[-1]
 		_da_chiedere.resize(_da_chiedere.size() - 1)
-		var st := ResourceLoader.load_threaded_get_status(f)
+		var st := Game.stato_thread(f)
 		if st != ResourceLoader.THREAD_LOAD_IN_PROGRESS and st != ResourceLoader.THREAD_LOAD_LOADED:
 			Game.carica_in_thread(f)
 		return
@@ -258,7 +258,7 @@ func _process(_d: float) -> void:
 		if Game.stato_thread(f) == ResourceLoader.THREAD_LOAD_IN_PROGRESS:
 			return
 	for f in _chiesti:
-		var r := ResourceLoader.load_threaded_get(f) if ResourceLoader.load_threaded_get_status(f) == ResourceLoader.THREAD_LOAD_LOADED else load(f)
+		var r := ResourceLoader.load_threaded_get(f) if Game.stato_thread(f) == ResourceLoader.THREAD_LOAD_LOADED else load(f)
 		_tenuti.append(r)
 	_costruendo = true
 	await get_tree().process_frame

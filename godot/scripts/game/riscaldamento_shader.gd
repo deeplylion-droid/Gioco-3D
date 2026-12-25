@@ -719,7 +719,7 @@ func _disegna_lancia(sv: SubViewport) -> void:
 		return
 	if Game.carica_in_thread(LANCIA, "PackedScene") != OK:
 		return
-	while ResourceLoader.load_threaded_get_status(LANCIA) == ResourceLoader.THREAD_LOAD_IN_PROGRESS:
+	while Game.stato_thread(LANCIA) == ResourceLoader.THREAD_LOAD_IN_PROGRESS:
 		await get_tree().process_frame
 		if not is_inside_tree():
 			return

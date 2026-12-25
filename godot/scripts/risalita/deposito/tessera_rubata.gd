@@ -60,7 +60,7 @@ func _ready() -> void:
 	for i in range(1, VIA.size()):
 		tot += VIA[i].distance_to(VIA[i - 1])
 		_lunga.append(tot)
-	_concilia.call_deferred()
+	CodaSala.dopo(self, _concilia)
 
 
 func attacca(l: LettoreTessera) -> void:
@@ -341,4 +341,4 @@ func save_state() -> Dictionary:
 
 func load_state(s: Dictionary) -> void:
 	stato = clampi(int(s.get("stato", 0)), 0, Stato.RIPRESA) as Stato
-	_concilia.call_deferred()
+	CodaSala.dopo(self, _concilia)

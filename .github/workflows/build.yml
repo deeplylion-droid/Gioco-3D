@@ -241,10 +241,11 @@ jobs:
       - name: Godot, i template e l'involucro
         run: bash tools/ci/prepara_godot.sh
 
-      # (il renderer software compila le pipeline nella RAM: senza, il 24 dicembre un lavoro è stato spento a metà)
-      - name: Swap da 16 GB
+      # (il renderer software compila le pipeline nella RAM: senza, il 24 dicembre un lavoro è stato spento a metà; con 16 GB il 25
+      # «Pipeline del riscaldamento» li finiva. Sul disco ce ne sono più di 80 liberi)
+      - name: Swap da 32 GB
         run: |
-          sudo fallocate -l 16G /swapfile_test && sudo chmod 600 /swapfile_test
+          sudo fallocate -l 32G /swapfile_test && sudo chmod 600 /swapfile_test
           sudo mkswap /swapfile_test > /dev/null && sudo swapon /swapfile_test
           free -m | tail -2
 

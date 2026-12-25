@@ -170,7 +170,7 @@ func _ready() -> void:
 		lanterna.rotation.y = lanterna_giro
 		bambino.ombra_vera = true
 		_gia_li()
-	_riscalda.call_deferred()
+	CodaSala.dopo(self, _riscalda)
 
 
 func _con_lanterna() -> bool:
@@ -495,6 +495,9 @@ func load_state(s: Dictionary) -> void:
 ## dei suoi nodi visibili cambiano, mai la cull mask delle luci.
 func _riscalda() -> void:
 	if DisplayServer.get_name() == "headless" or bambino == null or not is_inside_tree():
+		return
+	await CodaSala.stato_tornato(get_tree())
+	if not is_inside_tree():
 		return
 	for i in 600:
 		if get_viewport() and get_viewport().get_camera_3d():

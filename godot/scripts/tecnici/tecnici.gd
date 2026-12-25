@@ -394,7 +394,7 @@ func _prepara_luci(radice: Node) -> void:
 		l.get_parent().add_child(le)
 		le.global_position = l.global_position
 		l.visible = false
-		_nascondi_lampada_addon.call_deferred(le)
+		CodaSala.dopo(self, _nascondi_lampada_addon.bind(le))
 		_rosse += 1
 	for l in radice.find_children("LUCE_*", "Light3D", true, false):
 		if l.visible and not String(l.name).begins_with("LUCE_rossa_"):

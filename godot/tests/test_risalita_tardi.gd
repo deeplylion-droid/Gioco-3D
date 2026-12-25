@@ -215,11 +215,12 @@ func _mat(m: Material) -> String:
 
 
 func _aspetta_livello() -> void:
+	# (e a sala finita: a pezzi il giocatore c'è prima, a schermo nero, e lo stato salvato torna in fondo alla fila)
 	# (a tempo: la ripartenza aspetta i caricamenti nel thread, anche qualche secondo)
 	var t_attesa := Time.get_ticks_msec()
 	while Time.get_ticks_msec() - t_attesa < 90000:
 		await get_tree().process_frame
-		if GameState.player and is_instance_valid(GameState.player) and not GameState.is_dying and get_tree().current_scene:
+		if GameState.player and is_instance_valid(GameState.player) and not GameState.is_dying and get_tree().current_scene and not CodaSala.attiva:
 			break
 	await _secondi(0.2)
 	level = get_tree().current_scene

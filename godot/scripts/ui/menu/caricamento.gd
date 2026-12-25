@@ -125,7 +125,7 @@ func _process(delta: float) -> void:
 	if fase != Fase.CARICAMENTO or Game.uscendo:
 		return
 	var p := []
-	var st := ResourceLoader.load_threaded_get_status(scena, p)
+	var st := Game.stato_thread(scena, p)
 	if not p.is_empty():
 		_vero_sala = maxf(_vero_sala, float(p[0]))
 	match st:
@@ -201,16 +201,16 @@ func _entra() -> void:
 	Game.pause_on_focus_loss = _pausa_fuoco
 	Game.capture_mouse()
 	var prova := scena == SCENA_SALA and QualitaAutomatica.da_fare()
-	# (una partita nuova: i pezzi grossi della sala uno per fotogramma, a schermo ancora nero e tutto fermo. Chi continua no: lo stato
-	# salvato si rimette appena il giocatore entra, e vuole la sala già finita)
-	var a_pezzi := scena == SCENA_SALA and AnticipoSala.acceso and not GameState.is_restoring()
+	# (i pezzi grossi della sala uno per fotogramma, a schermo ancora nero e tutto fermo; per chi continua lo stato salvato si rimette in
+	# fondo alla fila, a sala finita)
+	var a_pezzi := scena == SCENA_SALA and AnticipoSala.acceso and (CodaSala.anche_ripartenze or not GameState.is_restoring())
 	if a_pezzi:
 		var ferma := albero.paused
 		albero.paused = true
 		# (come fa change_scene: questa schermata esce adesso, e si libera quando ha finito)
 		albero.current_scene = null
 		get_parent().remove_child(self)
-		await CodaSala.entra(albero, pacchetto.instantiate())
+		await CodaSala.entra(albero, pacchetto.instantiate(), CodaSala.MS_RIPARTENZA if GameState.is_restoring() else 3.0)
 		albero.paused = ferma
 		queue_free()
 	else:

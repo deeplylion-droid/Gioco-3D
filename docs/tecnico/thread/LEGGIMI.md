@@ -114,3 +114,18 @@ Lo prova `tests/test_tunnel_posto_pipeline.gd`, in CI col pool a 4 thread e a 2 
 - controlla che non ci sia mai più di un compito del tunnel aperto.
 
 Con `PRIMA=1` (compiti a bassa priorità) il test si deve ancora bloccare. La soluzione definitiva, cioè involucri e facce salvati su file e nessun lavoro a gioco avviato, è nella lista della revisione.
+
+## Quinta regola: i caricamenti nel thread non occupano mai tutto il pool
+
+**Si chiede al thread solo con `Game.carica_in_thread`, e lo stato si guarda solo con `Game.stato_thread`.** Mai `ResourceLoader.load_threaded_request` e `load_threaded_get_status` direttamente, se il file può contenere mesh o materiali.
+
+Quando un caricamento nel thread legge una mesh, Godot 4.7.2 prepara subito le pipeline dei suoi materiali e per ogni shader chiede `ShaderRD::version_is_valid`. Se lo shader è ancora da compilare, il primo che lo chiede tiene fermo il suo mutex e aspetta la compilazione, che è un lavoro del pool. Gli altri caricamenti che vogliono lo stesso shader aspettano il mutex. Se i thread del pool sono tutti caricamenti in questa situazione, nessuno resta a compilare: il gioco si ferma per sempre, senza errori, e appena il principale tocca quello shader si ferma anche lui.
+
+I caricamenti sono compiti a bassa priorità, e di serie con 4 thread ne girerebbe uno solo; ma ogni volta che uno aspetta un file che sta già leggendo un altro, il pool ne fa partire un altro ancora. Con centinaia di file chiesti insieme arrivano a occuparlo tutto.
+
+L'ha trovato il collaudo il 25 dicembre 2026 («Continua» sulla 0.8.1; tracce in `docs/griglia/cand_081b_stallo/` sul ramo `lavoro/griglia`). Le prove dello stesso giorno, con 4 thread, llvmpipe e la cache degli shader vuota:
+- dal progetto si ferma quasi sempre, nella 0.8.1 come nella 0.8.0;
+- dal pacchetto esportato no, perché gli shader sono già cotti (`shader_baker` nei preset, 497 file) e la compilazione non parte. Senza cottura (un'esportazione fatta con `--headless`, un driver diverso da quello del progetto) il rischio torna;
+- senza schermo non succede mai: lì gli shader non si compilano.
+
+Quindi `Game.carica_in_thread` dà al thread al più `Game.insieme` file per volta (i thread del pool meno due, almeno uno) e tiene in fila gli altri nell'ordine in cui sono stati chiesti. Finché un file è in fila, `Game.stato_thread` dice «in corso» e il `ResourceLoader` non ne sa niente. Immagini, suoni e dati della GI non passano dalla fila: non hanno shader. Lo prova `tests/test_caricamenti_insieme.gd`.

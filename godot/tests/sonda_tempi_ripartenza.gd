@@ -93,7 +93,7 @@ func _aspetta_giocabile(massimo: float) -> void:
 		await get_tree().process_frame
 		var sc := get_tree().current_scene
 		var p := GameState.player
-		if sc == null or p == null or not is_instance_valid(p) or GameState.is_dying or not p.input_enabled:
+		if sc == null or p == null or not is_instance_valid(p) or GameState.is_dying or not p.input_enabled or GameState.is_restoring() or CodaSala.attiva:
 			continue
 		if Game.caricamenti_in_corso():
 			continue

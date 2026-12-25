@@ -68,7 +68,7 @@ func _ready() -> void:
 		return
 	_dimezza()
 	GameState.luci_cambiate.connect(_su_luci)
-	_su_luci.call_deferred(GameState.luci)
+	CodaSala.dopo(self, _su_luci.bind(GameState.luci))
 
 
 func _su_luci(f: GameState.Luci) -> void:

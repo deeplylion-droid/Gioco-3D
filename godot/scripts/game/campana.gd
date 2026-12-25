@@ -109,7 +109,7 @@ func _ready() -> void:
 	add_to_group(&"persist")
 	add_to_group(&"campana")
 	# (prima LookSala, in differita, regola le luci; poi qui)
-	_prepara.call_deferred()
+	CodaSala.dopo(self, _prepara)
 	var s := get_node_or_null(lei_sbuca)
 	if s:
 		s.connect(&"andata_via", esala)

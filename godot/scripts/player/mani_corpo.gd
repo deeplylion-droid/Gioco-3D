@@ -182,13 +182,13 @@ func _aggancia() -> void:
 	_guanto_vecchio(false)
 	if player.has_signal(&"landed"):
 		player.landed.connect(_atterra)
-	_cerca_risveglio.call_deferred()
+	CodaSala.dopo(self, _cerca_risveglio)
 	if ombra_corpo and attivo and ResourceLoader.exists(CorpoOmbra.MODELLO):
 		ombra = CorpoOmbra.new()
 		ombra.name = "CorpoOmbra"
 		ombra.segue = player
 		ombra.top_level = true
-		player.add_child.call_deferred(ombra)
+		CodaSala.dopo(self, player.add_child.bind(ombra))
 
 
 ## Se il livello comincia con lo squalo, le mani recitano con lui.

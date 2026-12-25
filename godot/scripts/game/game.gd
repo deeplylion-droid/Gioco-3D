@@ -86,12 +86,67 @@ var ritardo_thread_test := 0.0
 var _richiesto_ms := {}
 
 
-## ResourceLoader.load_threaded_request, ricordando il percorso, per esci(). Mentre si esce non comincia niente
+## Quante scene e mesh si danno insieme al caricamento nel thread: i thread del pool meno due. Un caricamento che trova uno shader ancora
+## da compilare tiene fermo quello shader finché il pool non l'ha compilato; se tutti i thread del pool sono caricamenti che vogliono lo
+## stesso shader, nessuno resta a compilarlo e il gioco si ferma per sempre, principale compreso (docs/tecnico/thread/LEGGIMI.md, quinta
+## regola; visto il 25 dicembre con 4 thread e la cache degli shader vuota). Le altre aspettano in fila.
+var insieme := maxi(1, _thread_del_pool() - 2)
+## Le richieste in attesa, [percorso, tipo], nell'ordine in cui sono arrivate, e quante volte è stato chiesto ogni percorso.
+var _in_fila: Array = []
+var _volte := {}
+## I percorsi della fila già dati al thread e non ancora finiti: quando (ms).
+var _dati := {}
+## Un file che resta in caricamento più di così non tiene più il suo posto: gli altri vanno avanti.
+const POSTO_MS := 20000
+
+
+static func _thread_del_pool() -> int:
+	var n := int(ProjectSettings.get_setting("threading/worker_pool/max_threads", -1))
+	return n if n > 0 else OS.get_processor_count()
+
+
+## Vero per i file che possono contenere mesh e materiali: solo quelli possono aspettare uno shader.
+static func _con_shader(percorso: String, tipo: String) -> bool:
+	return tipo != "VoxelGIData" and percorso.get_extension().to_lower() in ["tscn", "scn", "glb", "gltf", "res", "tres", "obj", "mesh", "material"]
+
+
+func _quanti_dati() -> int:
+	for p: String in _dati.keys():
+		if ResourceLoader.load_threaded_get_status(p) != ResourceLoader.THREAD_LOAD_IN_PROGRESS or Time.get_ticks_msec() - int(_dati[p]) > POSTO_MS:
+			_dati.erase(p)
+	return _dati.size()
+
+
+## Dà al thread le richieste in fila, finché ce ne stanno.
+func _manda_avanti() -> void:
+	while not _in_fila.is_empty() and _quanti_dati() < insieme:
+		var e: Array = _in_fila.pop_front()
+		for i in int(_volte[e[0]]):
+			ResourceLoader.load_threaded_request(e[0], e[1])
+		_volte.erase(e[0])
+		_dati[e[0]] = Time.get_ticks_msec()
+
+
+func _chiedi_al_thread(percorso: String, tipo: String) -> Error:
+	if _volte.has(percorso):
+		_volte[percorso] += 1
+		return OK
+	if not _con_shader(percorso, tipo) or ResourceLoader.has_cached(percorso) \
+			or ResourceLoader.load_threaded_get_status(percorso) != ResourceLoader.THREAD_LOAD_INVALID_RESOURCE:
+		return ResourceLoader.load_threaded_request(percorso, tipo)
+	_volte[percorso] = 1
+	_in_fila.append([percorso, tipo])
+	_manda_avanti()
+	return OK
+
+
+## ResourceLoader.load_threaded_request, ricordando il percorso, per esci(), e non più di [member insieme] scene per volta: finché è in fila,
+## [method stato_thread] dice «in corso» (ResourceLoader no: lo stato si chiede sempre di qui). Mentre si esce non comincia niente
 ## (ERR_UNAVAILABLE): un caricamento partito durante l'attesa di esci() resterebbe a metà all'uscita.
 func carica_in_thread(percorso: String, tipo := "") -> Error:
 	if uscendo:
 		return ERR_UNAVAILABLE
-	var err := ResourceLoader.load_threaded_request(percorso, tipo)
+	var err := _chiedi_al_thread(percorso, tipo)
 	if err == OK and not _caricamenti.has(percorso):
 		_caricamenti.append(percorso)
 	if err == OK and not _richiesto_ms.has(percorso):
@@ -103,9 +158,11 @@ func carica_in_thread(percorso: String, tipo := "") -> Error:
 
 ## Lo stato di un caricamento chiesto con [method carica_in_thread], come ResourceLoader.load_threaded_get_status.
 ## Con [member ritardo_thread_test] (solo i test: un PC lento) risulta in corso finché non è passato quel ritardo
-## dalla richiesta.
-func stato_thread(percorso: String) -> ResourceLoader.ThreadLoadStatus:
-	var st := ResourceLoader.load_threaded_get_status(percorso)
+## dalla richiesta. In [param progresso], se c'è, quanto è avanti (0-1).
+func stato_thread(percorso: String, progresso := []) -> ResourceLoader.ThreadLoadStatus:
+	if _volte.has(percorso):
+		return ResourceLoader.THREAD_LOAD_IN_PROGRESS
+	var st := ResourceLoader.load_threaded_get_status(percorso, progresso)
 	if ritardo_thread_test > 0.0 and st == ResourceLoader.THREAD_LOAD_LOADED \
 			and Time.get_ticks_msec() - int(_richiesto_ms.get(percorso, 0)) < ritardo_thread_test * 1000.0:
 		return ResourceLoader.THREAD_LOAD_IN_PROGRESS
@@ -143,6 +200,8 @@ func ms_nel_fotogramma() -> float:
 
 
 func _process(_delta: float) -> void:
+	if not _in_fila.is_empty():
+		_manda_avanti()
 	# l'ultimo caricamento nel thread è appena finito: da qui aspetta_caricamenti() conta 1 s e 30 fotogrammi
 	if _caricamenti_vivi and not caricamenti_in_corso():
 		_caricamenti_vivi = false
@@ -152,6 +211,8 @@ func _process(_delta: float) -> void:
 
 ## Vero se uno dei caricamenti chiesti con carica_in_thread() è ancora in corso nel thread.
 func caricamenti_in_corso() -> bool:
+	if not _in_fila.is_empty():
+		return true
 	for percorso in _caricamenti:
 		if ResourceLoader.load_threaded_get_status(percorso) == ResourceLoader.THREAD_LOAD_IN_PROGRESS:
 			return true
@@ -212,6 +273,14 @@ func aspetta_caricamenti(sala: Node = null, massimo := ATTESA_MASSIMA, disegnati
 ## scena nuova si costruiva mentre la vecchia c'era ancora: memoria video della sala ridotta da 1789 a 2427 MB, in due tempi
 ## al più 1887 (docs/report/crash_spavento). Chi la chiama tiene lo schermo nero.
 func cambia_scena_in_due_tempi(pacchetto: PackedScene) -> void:
+	# i file che la sala legge entrando li ha già in memoria quella che se ne va: si tengono fino a quella nuova, che se no li rilegge
+	# tutti dal disco (non costano memoria: li usano tutte e due, e non ci sono mai insieme)
+	var a_pezzi := CodaSala.anche_ripartenze and pacchetto.resource_path == GameState.SCENA_SALA
+	var tenuti: Array[Resource] = []
+	if a_pezzi:
+		for f in AnticipoElenco.FILE:
+			if ResourceLoader.has_cached(f):
+				tenuti.append(load(f))
 	var vuota := Node.new()
 	vuota.name = SCENA_VUOTA
 	var pacchetto_vuoto := PackedScene.new()
@@ -226,6 +295,17 @@ func cambia_scena_in_due_tempi(pacchetto: PackedScene) -> void:
 		else:
 			await RenderingServer.frame_post_draw
 	if uscendo:
+		return
+	if a_pezzi and get_tree().current_scene:
+		# (a pezzi, come entrando dalla schermata di caricamento: tutta insieme erano 1-2 s fermi)
+		var albero := get_tree()
+		var ferma := albero.paused
+		albero.paused = true
+		albero.current_scene.queue_free()
+		albero.current_scene = null
+		await CodaSala.entra(albero, pacchetto.instantiate(), CodaSala.MS_RIPARTENZA)
+		albero.paused = ferma
+		tenuti.clear()
 		return
 	get_tree().change_scene_to_packed(pacchetto)
 
@@ -270,6 +350,9 @@ func esci(codice := 0) -> void:
 		_chiudi(codice)
 		return
 	uscendo = true
+	# (quelli in fila non cominciano più)
+	_in_fila.clear()
+	_volte.clear()
 	AvvioSicuro.all_uscita()
 	await Interfaccia.congedo()
 	GameState.salva_contatori()

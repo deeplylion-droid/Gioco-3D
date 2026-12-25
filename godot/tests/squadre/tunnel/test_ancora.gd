@@ -81,6 +81,58 @@ func _run() -> void:
 	check(vicino >= 5.0, "mai a meno di 5 m da te (la più vicina %.1f)" % vicino)
 	check(tardi < sala.lunghezza() - 6.0, "sempre prima della scala del portello (la più tarda a s %.0f)" % tardi)
 	check(troppo > 0.8, "prima di 506 si ferma almeno a un metro dal vetro (%.2f)" % troppo)
+	# quando batte: chi corre da s 472 (la 0.8.0 lo prendeva fra 508 e 541), da ogni punto del dondolo, e chi va piano o si ferma
+	for caso_q: Array in [["di corsa", 5.8, -1.0], ["al passo", 3.4, -1.0], ["a pezzi: corre, si ferma 5 s a s 490", 5.8, 490.0], ["fermo 5 s a s 504, poi corre", 5.8, 504.0]]:
+		var da := INF
+		var fino := 0.0
+		var svelta := 0.0
+		var larga := 0.0
+		for giro in 24:
+			e.azzera(400.0)
+			e._fi = TAU * giro / 24.0
+			quanti[0] = 0
+			var s := 472.0
+			var fermo := 0.0
+			var px := INF
+			while quanti[0] == 0 and s < 545.0:
+				var v := float(caso_q[1])
+				if float(caso_q[2]) > 0.0 and s >= float(caso_q[2]) and fermo < 5.0:
+					fermo += 1.0 / 60.0
+					v = 0.0
+				s += v / 60.0
+				sala._s_bersaglio = s
+				sala._v_bersaglio = lerpf(sala._v_bersaglio, v, 0.05)
+				e._process(1.0 / 60.0)
+				var ax := sin(e._ang) * MareEntra.FUNE
+				if px < 1e6 and s < MareEntra.VETRO.y + 2.0:
+					svelta = maxf(svelta, absf(ax - px) * 60.0)
+				px = ax
+				larga = maxf(larga, ax)
+			da = minf(da, s)
+			fino = maxf(fino, s)
+		check(da >= 506.0 and fino <= 512.0, "%s: batte con lui fra s %.1f e %.1f" % [caso_q[0], da, fino])
+		check(svelta < 5.0, "%s: finché la vedi non passa i %.1f m/s, un pendolo pesante" % [caso_q[0], svelta])
+		check(larga > 1.5 and larga < MareEntra.LARGA + 0.1, "%s: dall'altra parte arriva a %.1f m, il terzo ramo è a 5,2" % [caso_q[0], larga])
+	# fermo a guardarla da s 499: agli estremi non si pianta, e fra un fotogramma e l'altro non strappa
+	e.azzera(400.0)
+	sala._s_bersaglio = 499.0
+	sala._v_bersaglio = 0.0
+	var ferma := 0.0
+	var piu := 0.0
+	var strappo := 0.0
+	var vx := 0.0
+	var x0 := sin(e._ang) * MareEntra.FUNE
+	for k in 60 * 40:
+		e._process(1.0 / 60.0)
+		var x := sin(e._ang) * MareEntra.FUNE
+		var v := (x - x0) * 60.0
+		if k > 2:
+			strappo = maxf(strappo, absf(v - vx))
+		ferma = ferma + 1.0 / 60.0 if k > 2 and absf(v) < 0.10 * e._am * TAU / MareEntra.PERIODO else 0.0
+		piu = maxf(piu, ferma)
+		vx = v
+		x0 = x
+	check(piu < 1.6 and strappo < 0.12, "da fermo: agli estremi quasi immobile per %.1f s al più, strappo %.2f m/s" % [piu, strappo])
 	MareEntra.mare_entra = false
 	e.azzera(400.0)
 	quanti[0] = 0
@@ -136,5 +188,44 @@ func _run() -> void:
 			e._process(1.0 / 60.0)
 			await get_tree().physics_frame
 		check((pl.get_surface_under_feet()[0] == Player.SURFACE_WATER) == bool(q[2]), "a s %.0f i passi sono %s" % [q[0], "nell'acqua" if q[2] else "asciutti, sulla scala"])
+	# chi corre: la cresta lo sorpassa prima dell'approdo, l'acqua gli arriva ai piedi, e un filamento solo lo supera
+	const STATO := preload("res://scripts/game/stato_tunnel.gd")
+	STATO.filo_visto = false
+	var corri := func(voltato: bool, colpisce: bool) -> Dictionary:
+		e.azzera(400.0)
+		e._rompi()
+		var r := {"passa": -1.0, "piedi": -1.0, "da": -1.0, "quanti": 0, "punta": 0.0}
+		m.set_shader_parameter(&"filo", Vector4.ZERO)
+		var c := 509.0
+		var prima := false
+		while c < 547.0:
+			c += 5.8 / 60.0
+			pl.global_position = sala.to_global(sala._al(sala.punto(c), sala.destra(c), Vector2(-4.7, sala.piano)))
+			pl.camera.look_at(pl.camera.global_position + sala.global_basis * sala.direzione(c) * (-5.0 if voltato else 5.0))
+			sala._s_bersaglio = c
+			sala._v_bersaglio = 5.8
+			sala.lei_s = c - 10.0
+			sala.lei_stato = SalaSottomarino.Lei.CARICA if colpisce else SalaSottomarino.Lei.INSEGUE
+			e._process(1.0 / 60.0)
+			if r["passa"] < 0.0 and e._cresta > c:
+				r["passa"] = c
+			if r["piedi"] < 0.0 and e.alta(c) > 0.0:
+				r["piedi"] = c
+			var w: Vector4 = m.get_shader_parameter(&"filo")
+			if w.w > 0.01:
+				r["punta"] = maxf(r["punta"], w.z - c)
+				if not prima:
+					r["quanti"] += 1
+					r["da"] = c
+			prima = w.w > 0.01
+		return r
+	var r1: Dictionary = corri.call(true, false)
+	var r2: Dictionary = corri.call(false, true)
+	check(r1["quanti"] == 0 and r2["quanti"] == 0 and not STATO.filo_visto, "se sei voltato o lei colpisce, il filamento non parte")
+	var r3: Dictionary = corri.call(false, false)
+	check(r3["passa"] > 0.0 and r3["passa"] < 530.0 and r3["piedi"] > 0.0 and r3["piedi"] < 543.0, "chi corre: la cresta lo sorpassa a s %.0f, l'acqua gli è ai piedi a s %.0f" % [r3["passa"], r3["piedi"]])
+	check(r3["quanti"] == 1 and r3["punta"] > 3.0 and r3["punta"] < 7.5 and r3["da"] < 535.0, "un filamento lo supera di %.1f m, da s %.0f" % [r3["punta"], r3["da"]])
+	var r4: Dictionary = corri.call(false, false)
+	check(r4["quanti"] == 0, "una volta sola a partita")
 	print("RISULTATO: %d controlli ok, %d falliti" % [_ok, _no])
 	get_tree().quit(1 if _no > 0 else 0)

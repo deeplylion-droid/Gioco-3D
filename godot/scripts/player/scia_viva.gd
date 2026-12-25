@@ -83,7 +83,7 @@ func _ready() -> void:
 	_mm.custom_aabb = AABB(Vector3(-500, -100, -500), Vector3(1000, 200, 1000))
 	add_child(_mm)
 	get_tree().node_added.connect(_nuovo)
-	_cerca_bave.call_deferred()
+	CodaSala.dopo(self, _cerca_bave)
 
 
 func _cerca_bave() -> void:

@@ -22,11 +22,13 @@ func _ready() -> void:
 	GameState.luci_cambiate.connect(_applica)
 	# Si riparte (o si carica la scena) con le luci già cambiate: si applicano subito, dopo che
 	# le luci del livello sono state preparate (LuciSala lo fa in differita).
-	_applica_dopo.call_deferred()
+	CodaSala.dopo(self, _applica_dopo)
 
 
 func _applica_dopo() -> void:
-	await get_tree().process_frame
+	await CodaSala.finita(get_tree())
+	if not is_inside_tree():
+		return
 	if GameState.luci != GameState.Luci.PRIMA_DEL_RISVEGLIO:
 		_applica(GameState.luci)
 

@@ -66,7 +66,7 @@ func _ready() -> void:
 	if lettore and lettore.has_signal(&"sbloccato"):
 		lettore.connect(&"sbloccato", apri)
 	# Dopo che la sala e gli ambienti tecnici hanno sistemato i materiali.
-	_prepara_modello.call_deferred()
+	CodaSala.dopo(self, _prepara_modello)
 
 
 ## Si alza (e resta su). Con il lettore, solo dopo che ha letto la keycard.

@@ -35,7 +35,7 @@ func _ready() -> void:
 		var pos: Array = (GameState.snapshot.get("player", {}) as Dictionary).get("position", [])
 		if pos.size() == 3 and dentro(Vector3(pos[0], pos[1], pos[2])):
 			_costruisci(false)
-	_aggancia.call_deferred()
+	CodaSala.dopo(self, _aggancia)
 
 
 static func dentro(p: Vector3) -> bool:

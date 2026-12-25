@@ -21,7 +21,7 @@ var _pronto := false
 func _ready() -> void:
 	add_to_group(&"colpo")
 	GameState.player_died.connect(func(_c): _ferma())
-	prepara.call_deferred()
+	CodaSala.dopo(self, prepara)
 
 
 ## Da fare una volta, lontano dal momento.
