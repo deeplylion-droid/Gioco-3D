@@ -71,7 +71,7 @@ func _run() -> void:
 			break
 		await call("_tratto_%d" % n)
 		_salva(n)
-		if not _fermo:
+		if not _fermo and not _finita:
 			await _muori_e_riparti()
 	print("\nCheckpoint: %s" % ", ".join(_checkpoint))
 	print("Scorciatoie: %d. Morti: %d. Tempo di gioco: %s" % [_scorciatoie, _morti, _tempo()])
@@ -1133,5 +1133,25 @@ func _finale() -> void:
 			check(await s.usa(uso, func() -> bool: return c == null or not is_instance_valid(c) or c._usato, 4), "ci si sdraia nella barca con E")
 	check(bool(level.get(&"demo_finished")), "il finale arriva in fondo in %.0f s %s" % [t0, fasi])
 	check(sdraiato, "il giocatore si sdraia lui")
-	await s.passi(300)
-	print("  (dopo la fine: scena %s, figli %s)" % [get_tree().current_scene.name if get_tree().current_scene else "-", get_tree().root.get_children().map(func(n: Node) -> String: return String(n.name))])
+	check(await s.finche(func() -> bool: return level.get(&"riepilogo") != null, 20.0), "dopo la scritta c'e' il riepilogo")
+	for i in 8:
+		await s.passi(90)
+		if get_tree().current_scene == null or get_tree().current_scene != level:
+			break
+		var e := InputEventKey.new()
+		e.keycode = KEY_ENTER
+		e.physical_keycode = KEY_ENTER
+		e.pressed = true
+		Input.parse_input_event(e)
+		await s.passi(2)
+		e = e.duplicate()
+		e.pressed = false
+		Input.parse_input_event(e)
+	await s.passi(120)
+	var dove := get_tree().current_scene
+	check(dove != null and dove.scene_file_path.contains("menu_principale"), "e con un tasto si torna al titolo (%s)" % (dove.scene_file_path if dove else "-"))
+	check(_neri().is_empty(), "il titolo si vede %s" % [_neri()])
+	_finita = true
+
+
+var _finita := false
