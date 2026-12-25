@@ -954,6 +954,8 @@ Le ha prese il coordinatore, per la delega del 24 dicembre, mentre le squadre co
 | La bambola di Jilly in infermeria (0.7.0) | il vestito le arriva alle spalle: anche nella sua bambola il petto è coperto | `tools/bambola_souvenir_corpetto.py` |
 | Il secchio della torre | sulla pedana a -12, sotto un filo d'acqua che cola dalla pedana più alta: ci si riempie la tanica prima dell'ultimo salto, e non finisce. Con una tanica sola i due salti col getto non ci stavano. La conta parte dopo, sullo scivolo | `SalaTorre.mastello = false` |
 | Davanti alla serranda del magazzino | nessuno resta chiuso: senza tessera viene rimessa, e se il deposito non arriva entro 25 secondi il lettore apre lo stesso | `TesseraRubata.PAZIENZA` |
+| Tornare indietro dopo la serranda | superata la serranda il deposito dei premi non c'è più: davanti ai suoi due vani, la bocca dello scivolo e il montacarichi, sono calate due serrandine uguali a quella grande. Prima si vedeva il vuoto e ci si cadeva dentro (collaudo) | `DepositoARichiesta._chiudi_i_vani` |
+| I contatti voluti del controllo di posizionamento | 42, riletti uno per uno: targhette incollate, cinture cucite, il passaggio basso della stazione, tentacoli appoggiati e simili. Ognuno ha il suo perché scritto accanto | `godot/tests/eccezioni_080/*.json` |
 | La qualità automatica | abbassa la risoluzione a gradini invece di togliere luci; non scende sotto «alto» se a due terzi di risoluzione si tengono 40 fotogrammi. Un disegno lo dice, tenendo premuto si torna indietro | opzioni |
 | Gli eventi del Regista mai costruiti | diciannove, restano nel catalogo senza effetto fino ai riscontri dell'autore | catalogo del Regista |
 

@@ -21,6 +21,7 @@ var argano: ArganoMontacarichi
 var _radice: Node3D
 var _costruendo := false
 var _aperto_il_muro := false
+var _chiusure: Node3D
 
 
 func _ready() -> void:
@@ -92,6 +93,7 @@ func _process(_delta: float) -> void:
 	if tessera.lettore == null:
 		_aggancia()
 	var pos := p.global_position
+	_chiudi_i_vani(_radice == null or _costruendo)
 	if _radice == null:
 		if _serve() or dentro(pos):
 			_costruisci(true)
@@ -209,6 +211,87 @@ func _apri_il_muro() -> void:
 		_togli_oggetto(racc, racc.get_node_or_null(nome) as MeshInstance3D, 0.0)
 	for nome in SPOSTA:
 		_togli_oggetto(racc, racc.get_node_or_null(nome) as MeshInstance3D, SPOSTA[nome])
+
+
+## Quando di là non c'è niente (dopo la serranda la zona si toglie, e con Continua da lì non nasce) davanti ai due vani è calata una
+## serrandina, uguale alla serranda grande. Senza, chi tornava indietro vedeva il vuoto e ci cadeva dentro (collaudo, 25 dicembre).
+func _chiudi_i_vani(si: bool) -> void:
+	if not is_instance_valid(_chiusure):
+		if not si or not _aperto_il_muro:
+			return
+		_chiusure = _serrandine()
+		return
+	if _chiusure.visible == si:
+		return
+	_chiusure.visible = si
+	for f: CollisionShape3D in _chiusure.find_children("*", "CollisionShape3D", true, false):
+		f.set_deferred(&"disabled", not si)
+
+
+## Le serrandine: le lamelle e la barra di quella grande (SerrandaMagazzino), larghe quanto il vano, con le guide e il cassonetto.
+## Stanno contro la faccia del muro (z 18 di Tecnici) e coprono i bordi del taglio. Null finché quella grande non ha il suo modello.
+func _serrandine() -> Node3D:
+	const MURO := 18.0
+	const BORDO := 0.06
+	var t := _tecnici()
+	var racc := t.get_node_or_null(^"Ambienti/Raccordo") as Node3D if t else null
+	var grande := t.get_node_or_null(^"Logica/SerrandaMagazzino") if t else null
+	var lam := grande.get(&"_lamelle") as MultiMeshInstance3D if grande else null
+	var barra := grande.get(&"_barra") as MeshInstance3D if grande else null
+	if racc == null or lam == null or barra == null:
+		return null
+	var passo := float(grande.get(&"passo"))
+	var una := lam.multimesh.mesh.get_aabb()
+	var sotto := barra.mesh.get_aabb()
+	var out := Node3D.new()
+	out.name = "VaniChiusi"
+	racc.add_child(out)
+	var corpo := StaticBody3D.new()
+	corpo.name = "Corpo"
+	corpo.set_meta(&"superficie", &"metallo")
+	out.add_child(corpo)
+	for v: Array in VANI:
+		var mezzo := (float(v[0]) + float(v[2])) * 0.5
+		var larga := float(v[2]) - float(v[0]) + BORDO * 2.0
+		var alta := float(v[3]) - float(v[1]) + BORDO
+		var k := larga / una.size.x
+		# (il davanti della grande è +z, verso il magazzino: qui il magazzino è verso -z)
+		var gira := Basis(Vector3.UP, PI) * Basis.from_scale(Vector3(k, 1.0, 1.0))
+		var piede := Vector3(mezzo + una.get_center().x * k, float(v[1]) - una.position.y, MURO - 0.008 + una.position.z)
+		var tr: Array[Transform3D] = []
+		for i in ceili(alta / passo):
+			tr.append(Transform3D(gira, piede + Vector3(0.0, i * passo, 0.0)))
+		var mm := MultiMesh.new()
+		mm.transform_format = MultiMesh.TRANSFORM_3D
+		mm.mesh = lam.multimesh.mesh
+		mm.instance_count = tr.size()
+		for i in tr.size():
+			mm.set_instance_transform(i, tr[i])
+		var pila := MultiMeshInstance3D.new()
+		pila.name = "Lamelle"
+		pila.multimesh = mm
+		pila.set_meta(&"trasformazioni", tr)
+		pila.material_override = lam.material_override
+		out.add_child(pila, true)
+		var b := MeshInstance3D.new()
+		b.name = "Barra"
+		b.mesh = barra.mesh
+		b.material_override = barra.material_override
+		b.transform = Transform3D(gira, Vector3(mezzo + sotto.get_center().x * k, float(v[1]) - sotto.position.y, MURO - 0.008 + sotto.position.z))
+		out.add_child(b, true)
+		for q: Array in [[Vector3(0.06, alta, 0.07), Vector3(mezzo - larga * 0.5 - 0.02, float(v[1]) + alta * 0.5, MURO - 0.035)],
+				[Vector3(0.06, alta, 0.07), Vector3(mezzo + larga * 0.5 + 0.02, float(v[1]) + alta * 0.5, MURO - 0.035)],
+				[Vector3(larga + 0.16, 0.22, 0.20), Vector3(mezzo, float(v[1]) + alta + 0.11, MURO - 0.10)]]:
+			var pezzo := MeshInstance3D.new()
+			var scatola := BoxMesh.new()
+			scatola.size = q[0]
+			pezzo.name = "Guida" if (q[0] as Vector3).x < 0.1 else "Cassonetto"
+			pezzo.mesh = scatola
+			pezzo.material_override = lam.material_override
+			pezzo.position = q[1]
+			out.add_child(pezzo, true)
+		_pezzo(corpo, v[0], v[2], v[1], v[3])
+	return out
 
 
 func _pezzo(corpo: StaticBody3D, a: float, b: float, y0: float, y1: float) -> void:

@@ -74,6 +74,21 @@ nel PATH. Regole decise dal coordinatore il 22 dicembre:
 
 La prova è `tools/ci/prove/involucro/prova_involucro.sh`, con un godot finto, e gira nella CI a ogni Build.
 
+## Altri due volti dello stesso bug (25 dicembre)
+
+La lista libera rotta rovina il mucchio della memoria, e il crollo arriva anche altrove. Visti nelle CI della 0.8.0:
+
+- `double free or corruption (!prev)`, uscita 134, mentre Godot **si chiude**, a prova già verde (posizionamento, parte 3; prima anche la parte 2);
+- `malloc(): unaligned tcache chunk detected`, uscita 134, durante il caricamento da «Continua» (`test_strada_080`, una volta su tre).
+
+Regole aggiunte all'involucro (coordinatore), sempre solo con `--headless` e solo con questa versione di Godot:
+
+- se la prova aveva già un risultato verde, vale quello, con un `::warning::`. Lo dice `tests/run.gd`: quando comincia a chiudersi, con la riga
+  RISULTATO verde e nessun controllo caduto, scrive su stderr `PROVA FINITA: verde`;
+- se la libreria C si accorge del mucchio rotto a metà prova, un rilancio solo, con un `::warning::`;
+- un `signal 11` a un altro indirizzo, a prova non finita, resta rosso: può essere una chiamata su un oggetto liberato
+  (`chiamate_su_oggetti_liberati.md`), che nel gioco vero crolla davvero.
+
 ## Quando si cambia Godot
 
 Con un'altra versione l'involucro non rilancia più niente: la firma della versione non c'è. Un crollo così torna
