@@ -1158,3 +1158,11 @@ Alla ripartenza, nell'ordine:
 - CI 51745005584 su 7d756174 (lanciata alle 07:09) ancora in corso: rosso solo il gruppo 3 (test_torre, errori del renderer finto: corretto).
 - Collaudo 0.8.0: interfaccia ha chiuso tunnel, sala, show; post-camera ha rapide, labirinto, camerini, deposito, torre parziale. Mandati ora: collaudo (inizio, giunture, fossa, preset basso, 09:15), post-camera (torre con inseguimento, conta, scarichi, basso, 09:00).
 - Se la candidata e' verde: `unisci_main.py 734f53e6... msg_main_080.txt` (il build.yml nuovo e' gia' dentro), push su main, Release, pagina «La 0.8.0, stanza per stanza».
+
+## 25 dicembre 2026, 09:10 UTC
+- **0.8.0, candidate.** A (734f53e6) fermata da me; B (18d406a9, CI 51752365465): rossi i gruppi 7 (134 mentre Godot si chiude, a prova verde), 10 (riscaldamento su llvmpipe oltre i 10 minuti del test), 11 (partenze lette mentre le stanze si costruivano). Tutti nelle prove. In più dal collaudo un difetto vero: dai due vani del deposito, tornando indietro dopo la serranda, si vedeva il vuoto.
+- **C = 43673da0** (lavoro/candidata-080c, CI 51760154242, partita 09:06), sopra ottanta 40ac389d: serrandine (`DepositoARichiesta._serrandine`), prove corrette, involucro della CI (crollo in chiusura dopo una prova verde = avviso), tempi veri dei test (i gruppi vengono pari: attesa ~60 minuti invece di ~80).
+- In locale: deposito 57/57, serranda 15/15, vani 10/10, strada tratto 3 86/86 senza morti, partenze 229/229 anche con la sonda.
+- Se «verdetto» è verde: `unisci_main.py 43673da0... msg_main_080.txt`, push su main, Release, pagina «La 0.8.0, stanza per stanza».
+- Manca solo il preset basso del collaudo (chiesto alle 09:07).
+- Credito: 48% alle 09:03.
