@@ -22,14 +22,15 @@ const BUIO := 0.7
 ## Il piano di una seggiolina (m, misurato sul modello) e quello della sedia del medico.
 const SEDUTA := 0.322
 const SEDUTA_MEDICO := 0.532
-## [nome, posto (x, z), giro in gradi, dove guarda l'occhio]
+## [nome, posto (x, z), giro in gradi, dove guarda l'occhio]. Stanno a ovest della strada (porta sud, centro della stanza,
+## porta nord): fra le sedie e la linea di mezzo restano almeno 45 cm (test_sala_attesa lo misura).
 const POSTI := [
-	["pel_coniglio", Vector2(-1.42, -0.38), 4.0, Vector2(0.1, 0.1)],
-	["pel_papera", Vector2(-0.80, -0.35), -3.0, Vector2(0.0, 0.2)],
-	["pel_polpo", Vector2(-0.16, -0.40), -6.0, Vector2(-0.1, 0.15)],
-	["pel_elefante", Vector2(-1.12, 0.30), 5.0, Vector2(0.15, 0.1)],
-	["agnello", Vector2(-0.49, 0.33), 0.0, Vector2.ZERO],
-	["pel_foca", Vector2(0.14, 0.28), -7.0, Vector2(-0.15, 0.1)],
+	["pel_coniglio", Vector2(-2.09, 0.18), 4.0, Vector2(0.1, 0.1)],
+	["pel_papera", Vector2(-1.47, 0.22), -3.0, Vector2(0.0, 0.2)],
+	["pel_polpo", Vector2(-0.87, 0.20), -6.0, Vector2(-0.1, 0.15)],
+	["pel_elefante", Vector2(-1.66, 0.88), 5.0, Vector2(0.15, 0.1)],
+	["agnello", Vector2(-1.04, 0.90), 0.0, Vector2.ZERO],
+	["pel_foca", Vector2(-0.43, 0.88), -7.0, Vector2(-0.15, 0.1)],
 ]
 ## I colori delle seggioline.
 const TINTE := [Color(0.95, 0.66, 0.70), Color(0.62, 0.86, 0.80), Color(0.66, 0.78, 0.95), Color(0.97, 0.88, 0.60),
@@ -127,7 +128,7 @@ static func _tingi(n: Node3D, c: Color) -> void:
 # --- L'agnellino -------------------------------------------------------------------------------------------------
 
 ## Il modello calmo vero, senza la logica di Bambino (qui non scappa e non si gira: sta seduto e basta), piegato sulla
-## seggiolina: anche e ginocchia a 90 gradi, le mani sulle gambe, la testa un filo bassa.
+## seggiolina: le gambe corte stese in avanti, come un pupazzo, le mani sulle gambe, la testa un filo bassa.
 func _metti_agnello(perno: Node3D) -> void:
 	agnello = AGNELLO.instantiate() as Node3D
 	agnello.name = "Agnellino"
@@ -140,18 +141,19 @@ func _metti_agnello(perno: Node3D) -> void:
 	_sk.reset_bone_poses()
 	for lato in ["Left", "Right"]:
 		var s := 1.0 if lato == "Left" else -1.0
-		_piega(lato + "UpLeg", Vector3.RIGHT, -82.0)
+		_piega(lato + "UpLeg", Vector3.RIGHT, -66.0)
 		_piega(lato + "UpLeg", Vector3.UP, s * 9.0)
-		_piega(lato + "Leg", Vector3.RIGHT, 80.0)
+		_piega(lato + "Leg", Vector3.RIGHT, 12.0)
 		_piega(lato + "Arm", Vector3.FORWARD, s * 52.0)
 		_piega(lato + "Arm", Vector3.RIGHT, -30.0)
 		_piega(lato + "ForeArm", Vector3.RIGHT, -46.0)
 		_piega(lato + "ForeArm", Vector3.UP, -s * 22.0)
 	_piega("Spine02", Vector3.RIGHT, 5.0)
 	_piega("Head", Vector3.RIGHT, 6.0)
-	# il sedere sulla seduta: l'anca a 6 cm dal piano
+	# il sedere sulla seduta, la schiena davanti allo schienale (misurati sulla mesh in posa: la pancia scende 31 cm sotto
+	# l'anca, la schiena sta 14 cm dietro)
 	var anca := (agnello.global_transform.affine_inverse() * _sk.global_transform * _sk.get_bone_global_pose(_sk.find_bone("Hips"))).origin
-	agnello.position = Vector3(0.0, SEDUTA + 0.085 - anca.y, 0.01 - anca.z)
+	agnello.position = Vector3(0.0, SEDUTA + 0.315 - anca.y, 0.10 - anca.z)
 	for mi: MeshInstance3D in agnello.find_children("*", "MeshInstance3D", true, false):
 		for k in mi.mesh.get_surface_count():
 			var o := mi.get_active_material(k) as StandardMaterial3D
@@ -388,7 +390,7 @@ func _vai_via() -> void:
 
 ## Le zampette, di corsa, dalla sua sedia alla porta delle pozze.
 func _zampette() -> void:
-	var strada := PackedVector3Array([Vector3(-0.5, 0, 0.7), Vector3(-1.7, 0, 0.6), Vector3(-1.95, 0, -0.8), Vector3(-2.2, 0, -2.6), Vector3(-2.2, 0, -4.4)])
+	var strada := PackedVector3Array([Vector3(-1.0, 0, 1.2), Vector3(-0.1, 0, 0.7), Vector3(-1.2, 0, -1.2), Vector3(-2.2, 0, -2.6), Vector3(-2.2, 0, -4.4)])
 	var passi := 15
 	for i in passi:
 		var u := float(i) / (passi - 1) * (strada.size() - 1)

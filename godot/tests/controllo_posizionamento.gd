@@ -30,7 +30,7 @@ const GALLEGGIANTI := ["Sala/Oggetti/ogg_ciambella_gonfiabile_76", "Sala/Oggetti
 const ZONE := [
 	{"scena": "res://scenes/sala_principale.tscn", "sotto": {"Sala": "sala", "Interni": "interni",
 			"Tecnici": "tecnici", "Piscina": "sala", "Vasche": "sala", "Vasca": "sala", "Gioco": "sala",
-			"Polaroid": "sala", "LuciSala": "sala", "BambiniBalconata": "sala", "Atmosfera": "sala"}},
+			"Polaroid": "sala", "LuciSala": "sala", "BambiniBalconata": "sala", "Atmosfera": "sala", "CieloSala": "sala"}},
 	{"scena": "res://scenes/sala/torre/sala_torre.tscn", "zona": "torre"},
 	# la vasca dello show, per tappe (l'argano girato, il gommone scoppiato, la botola aperta): VascaShow.vai_alla_tappa
 	{"scena": "res://scenes/show/livello_show.tscn", "zona": "show", "stato": "show_bordo", "parti": ["VascaShow"]},
@@ -42,6 +42,10 @@ const ZONE := [
 	# gli stati indicati dalle squadre (22 ottobre): quello che cambia più avanti nel gioco
 	{"scena": "res://scenes/sala_principale.tscn", "zona": "interni", "stato": "interni_dopo", "parti": ["Interni"]},
 	{"scena": "res://scenes/sala_principale.tscn", "zona": "sala", "stato": "lei_fossa", "parti": ["Gioco/LeiSbuca"]},
+	# (spento fino alla 0.8.0: OrdineSala.gioco; quando si accende si toglie il commento)
+	# sala (24 dicembre): dopo il blackout qualcuno ha riordinato (OrdineSala): sdrai accatastati, pila, palma dritta, piscina piena
+	#{"scena": "res://scenes/sala_principale.tscn", "zona": "sala", "stato": "riordinato",
+	#		"parti": ["Gioco/Ordine", "CieloSala", "Sala/Oggetti"]},
 	# mascotte (0.4.0): nella sala al buio, quando lei sta per uscire da uno dei quattro punti della vasca grande, i
 	# giocattoli che galleggiano si scostano (LeiSalaAlBuio.prepara_uscita): uno stato per punto
 	{"scena": "res://scenes/sala_principale.tscn", "zona": "sala", "stato": "galleggianti_0", "parti": GALLEGGIANTI},
@@ -247,7 +251,8 @@ func _run() -> void:
 			continue
 		var z: Dictionary = ZONE[i]
 		var nome_scena := String(z["scena"]).get_file().get_basename()
-		if not solo.is_empty() and not solo.has(nome_scena) and not solo.has(z.get("zona", "")) and not solo.has(z.get("stato", "")):
+		if not solo.is_empty() and not solo.has(nome_scena) and not solo.has(z.get("zona", "")) and not solo.has(z.get("stato", "")) \
+				and not (solo.has("inizio_sala") and nome_scena == "sala_principale" and not z.has("stato")):
 			continue
 		await _controlla_scena(z)
 	_confronta()
@@ -381,6 +386,13 @@ func _prepara(stato: String) -> void:
 			if stato == "show_fine":
 				show.call(&"apri_botola", true, true)
 			for i in 30:
+				await get_tree().physics_frame
+			return
+		"riordinato":
+			var ordine := _radice.get_node_or_null(^"Gioco/Ordine") as OrdineSala
+			if ordine:
+				ordine.riordina()
+			for i in 10:
 				await get_tree().physics_frame
 			return
 		"galleggianti_0", "galleggianti_1", "galleggianti_2", "galleggianti_3":

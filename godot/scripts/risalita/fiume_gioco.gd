@@ -84,6 +84,8 @@ const LUCI_GIOSTRA := true
 const ACQUA_NUOVA := true
 ## I teatrini dei sette posti lungo l'anello (ScenaGiostra). Falso: al loro posto torna la roccia.
 const SCENE := true
+## I pannelli di roccia da 5 mila triangoli (con le normali di quelli da 40 mila) al posto di quelli interi: ce ne sono 282.
+const ROCCIA_LEGGERA := false
 ## I fari sommersi con LUCI_GIOSTRA: colore, energia, portata.
 const FARO_COLORE := Color(0.84, 0.93, 0.82)
 const FARO_ENERGIA := 1.0
@@ -1022,6 +1024,8 @@ func _tetto() -> void:
 
 func _glb(nome: String) -> Node3D:
 	var p := DIR + nome + ".glb"
+	if ROCCIA_LEGGERA and nome == "roccia_parete":
+		p = "res://assets/fiume_stupore/roccia_leggera.glb"
 	if not ResourceLoader.exists(p):
 		push_warning("manca " + p)
 		return Node3D.new()
@@ -1084,6 +1088,10 @@ func _luce(pos: Vector3, colore: Color, energia: float, raggio: float, ombre := 
 	o.shadow_enabled = ombre
 	o.light_volumetric_fog_energy = 1.5
 	o.set_meta(&"risveglio_ignora", true)
+	if LUCI_GIOSTRA:
+		o.distance_fade_enabled = true
+		o.distance_fade_begin = 26.0
+		o.distance_fade_length = 6.0
 	# (senza ombre passerebbero il muro del capannone fino al cartello delle pozze nel corridoio del personale, a 2-3 m:
 	# la lampada rossa e quella calda della porta del personale facevano il viola del cartello quasi rosa)
 	Strati.maschera_luce(o, 0xFFFFF & ~CartelloPozze.STRATO)
@@ -3296,6 +3304,8 @@ func _approdo() -> void:
 func _approdo_galleria() -> void:
 	var sc := _metti("scaletta_banchina", Vector3(APPRODO.x + 1.1, FONDO + 0.05, 2.5), 180.0)
 	sc.name = "Scaletta"
+	# (i corrimano stanno sull'orlo: non ci si passa attraverso)
+	_muro_box(Vector3(0.8, 0.75, 0.5), Vector3(APPRODO.x + 1.1, 0.375, 2.37), null)
 	_a_terra(_metti("ciambella", Vector3(X0 + 1.0, 0, PORTA_Z - 2.5), 15.0))
 	_metti("salvagente", Vector3(-35.9, 0, PORTA_Z - 2.7), 0.0)
 	_ostacolo(Vector3(-35.9, 0, PORTA_Z - 2.7), 0.5, 1.4)

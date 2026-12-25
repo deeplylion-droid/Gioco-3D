@@ -1,0 +1,80 @@
+# Consegna della squadra tecnici, prima parte (build 0.7.0)
+
+Ramo `lavoro/tecnici`. Interventi 12, 1, 4, 2, 3 col fosfene, 6 e 5 di `docs/visione/reparti/tecnici_tessera.md`.
+Il deposito dei premi (8-11) è la seconda parte, per la build delle zone nuove.
+
+## Cosa cambia per chi gioca
+- **Prima della leva.** Un fascio freddo cade da un cavedio con la griglia su una vasca nera; tre luci a terra dietro le pompe, una
+  lampada calda sulla scrivania, una luce dietro ogni pala nella camera delle onde.
+- **Il cuore della nave.** Attorno alle turbine tre insegne a lampadine: la goccia, il sole, il cuore. Si accendono con le pompe e battono
+  a 120 al minuto, come la sigla. Il cuore si specchia capovolto. Davanti, sei paia di stivaletti sulle orme dipinte e un posto da grande, vuoto.
+- **Passi sopra la testa**, una volta, poco dopo la prima pompa.
+- **Il risveglio**, 28 secondi: la festa, il taglio una nota prima della fine, il fosfene coi sei bambini, tre colpi di rosso raso terra (gli
+  stivaletti si girano, si avvicinano), il silenzio, il rosa dal fondo, lei che sbaglia l'ultima nota, la mano che si chiude sulla luce.
+  Una paperella sul bordo, gli stivaletti accanto alla porta. La porta si apre sempre a 0,9 s.
+- **Chi scappa** vede sul muro del corridoio la propria ombra e una mano più grande di lui che la prende.
+- **Dopo:** chi resta a guardare la neve del monitor vede una mano premersi da dentro; nel corridoio il rosa sale nei tubi accanto a lui.
+- **La luce di lei accende l'acqua intera**, in tutte le zone dove passa.
+
+## Numeri
+| | Prima | Dopo |
+|---|---|---|
+| Memoria video all'avvio (stima di `memoria_video.gd`, zona sala) | 1096 MB | 1020 MB |
+| Triangoli del raccordo e dell'arredo all'avvio | 2,48 milioni | 0 |
+| Fotogramma più lungo mentre il raccordo si costruisce (senza scheda video) | - | 44 ms |
+| Pixel sotto 10/255, mediana di 40 viste | 87% (0.6.1, strumento di allora) | 37% |
+| 95° percentile, mediana | 16 | 74 |
+| Viste oltre l'80% di nero | 18 oltre il 90% | 5, tutte contro un muro |
+
+Le 40 viste non sono le stesse della 0.6.1: quell'elenco non era nel progetto, quindi ho rifatto dieci punti per quattro direzioni
+(`scatti.gd ... giro`). Il prima e dopo in senso stretto sono gli scatti del foglio, con la stessa inquadratura.
+Il risparmio di memoria è 76 MB, non i 110 stimati. Le lampade a muro da 15 mila triangoli non le ho rifatte: sono già istanze di una
+mesh sola e hanno i livelli di dettaglio. Nessuna misura su una scheda video vera: i costi in millisecondi restano da provare.
+
+## Scelte cambiate rispetto al documento
+- La fila degli stivaletti è in diagonale verso il cuore, non dritta: dal posto da grande i sei si coprivano.
+- Il sole è un sole che sorge: i raggi sotto toccavano il pavimento. La forma blu sul basamento è 60 cm a sinistra (la copriva la goccia).
+- Dopo il risveglio le pompe tacciono: il cuore si è fermato.
+- Il cavedio ha due cunicoli laterali, da cui entra ed esce chi cammina sulla griglia.
+- Le chiazze a leopardo erano dipinte nella texture del pavimento, non nello shader: c'è una texture pulita, la vecchia resta.
+- La mano nel monitor non era nel documento: l'ho aggiunta su richiesta del direttore, interpretandola.
+
+## Come si torna indietro
+`LookTecnici.piano_061 = true` (luci), `Tecnici.cuore_della_nave = false`, `Tecnici.vene_nel_raccordo = false`,
+`Tecnici.raccordo_a_richiesta = false`, `RisveglioSalaPompe.regia_nuova = false`, `PassiSullaGriglia.da_solo = false`,
+`riflesso_in_emissione = 0`.
+
+## File di altri, toccati il meno possibile
+- `shaders/interni/parete.gdshader`, `piastrelle.gdshader` (materiali): `piani` e `chiazze_rumore`, di serie com'era. Commit 143eab0a.
+- `addons/acqua/shaders/water_surface.gdshader` (acqua): `riflesso_in_emissione`, di serie 0. Dentro un VoxelGI Godot cancella il
+  riflesso che l'acqua si calcola da sola.
+- La luce di lei che accende l'acqua: vale la versione già arrivata in `lavoro/stupore` (`_brilla`), la mia non serve più.
+- `scripts/game/sala_principale.gd`: `lavori_in_corso()` aspetta anche il raccordo. `tools/build_sala_principale.gd`: via una riga.
+- `addons/audio/catalogo.gd`, `audio/LICENZE.md`, `assets_src/audio/registro.json`: 14 suoni nuovi (`genera_risveglio.py`).
+- `tools/ci/elenco/tecnici.toml` e `tests/squadre/tecnici/`: quattro test nuovi. `tools/ci/attese_ammesse.txt`: una riga. `tests/test_tappe56.gd`: prova la strada di riserva.
+
+## Per le altre squadre
+- **Regista:** `RegiaRisveglio.passato(nome, t)` a ogni riga della tabella; `Tecnici.passi.avvia()` per scegliere il momento dei passi
+  (e `da_solo = false`); `CuorePompe.battito(pompe, bpm)`; `MonitorCrt.mostra_ripresa(texture)` per CAM 3.
+- **Audio:** se `Audio` avrà `silenzio(db, secondi)`, la regia la chiama già alla leva.
+- **Mani:** `sagoma_giocatore.glb` è provvisoria, solo per l'ombra nel corridoio: si cambia in `RegiaRisveglio._scena_della_porta`.
+- **Meccaniche:** `Vene.si_accende` e `se_ne_va` per la tanica che batte. L'acqua che si aspira dalla vasca non è ancora rosa.
+- **Bambini:** le quattro sagome (rosso, verde, viola, blu) sono fatte da me per il fosfene; coi modelli veri si cambiano in `Fosfene`.
+
+## Il deposito dei premi (8-11): i primi tre passi
+Non iniziato: nel gioco non c'è ancora niente. Il piano è in `docs/visione/reparti/tecnici_tessera.md`, «LA ZONA NUOVA».
+Fermo per decisione del coordinatore, si riprende dal 30 dicembre.
+
+1. **Confermare lo spazio.** La sonda (`tests/collaudo/sonda_spazi.gd`) sul box x −43,2..−18,6, y −5,2..−0,3, z 20,6..30,2 ha dato zero mesh
+   e un file di forme senza ostacoli letti. **Non è ancora una conferma:** non ho verificato che la sonda avesse caricato la Risalita. Prima va provata su
+   un box dove si sa che c'è qualcosa (il magazzino), poi ripetuta sul nostro, col teatro dello show montato. Da guardare: il confine a
+   z 30,2 con la stanza delle pozze, che comincia verso z 30,5, e la striscia a quota 0 (x −20,3..−18,3) per scivolo e montacarichi.
+2. **La stanza vuota ma percorribile.** `scenes/risalita/deposito.tscn` con muri, bancali, acqua e boccaporto semplici, caricata a richiesta come
+   il raccordo (`raccordo_a_richiesta.gd`, `AttesaZone`), scivolo in discesa e montacarichi in salita, tre checkpoint di ordine 15 nella
+   scala di prima (da riportare a quella nuova, ordini per 10), interruttore `RisalitaGioco.deposito_attivo` spento di serie. Prova: si scende, si gira e si risale,
+   anche dopo salva e ricarica, e `tests/sonda_risalita_memoria.gd` resta in pari.
+3. **Il furto della tessera (8).** `scripts/risalita/tessera_rubata.gd` con lo stato salvato (mai due tessere, mai nessuna), il lettore spento
+   finché non è stata rubata, poi le pile col film che si accende da dentro. Prova: la prima parte di `tests/test_tessera_agnellino.gd`.
+
+Solo dopo: i peluche (9), il covo (10), la conta (11), che è un **nascondino coi ripari** (`DECISIONI.md`): il testo del reparto, col «fermo» quando
+apre l'occhio, su questo punto è superato e i ripari vanno disegnati nella pianta già al passo 2.

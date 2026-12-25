@@ -1,0 +1,14 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://addons/grafica/fosfene.gdshader" id="1_chm1t"]
+
+[resource]
+resource_name = "campione"
+shader = ExtResource("1_chm1t")
+shader_parameter/positivo = null
+shader_parameter/negativo = null
+shader_parameter/loro = null
+shader_parameter/si_volta = null
+shader_parameter/vivi_a = null
+shader_parameter/vivi_b = null
+shader_parameter/sfoca = null

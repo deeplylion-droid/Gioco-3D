@@ -325,6 +325,7 @@ func gira_argano() -> bool:
 	cassa = ""
 	musica_t = 0.0
 	casse_vive["A"] = false
+	_strada.clear()   # (quella vecchia partiva da dove stava prima: da qui passerebbe attraverso l'isola)
 	_cambia(Fase.SCENA)
 	return true
 

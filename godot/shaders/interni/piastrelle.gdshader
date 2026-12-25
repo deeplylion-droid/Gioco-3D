@@ -16,6 +16,9 @@ uniform float variazione_piastrelle : hint_range(0.0, 0.5) = 0.12;
 uniform float profondita_fughe : hint_range(0.0, 0.05) = 0.012;
 uniform float bagnato : hint_range(0.0, 1.0) = 0.45;
 uniform float sporco : hint_range(0.0, 1.0) = 0.4;
+// quanto contano le chiazze bagnate fatte col rumore: 1 come sempre; 0 solo le pozze della maschera, col resto umido
+// in modo uniforme (negli ambienti tecnici il rumore faceva macchie a leopardo)
+uniform float chiazze_rumore : hint_range(0.0, 1.0) = 1.0;
 // Pozze d'acqua: maschera vista dall'alto in spazio mondo (1 = acqua), disegnata a runtime
 // da LookInterni con le forme delle pozze; rettangolo = (x min, z min, larghezza x, larghezza z).
 uniform sampler2D maschera_pozze : hint_default_black, filter_linear, repeat_disable;
@@ -67,8 +70,9 @@ void fragment() {
 	alb = mix(alb, alb * vec3(0.5, 0.47, 0.4), s);
 	// chiazze bagnate (solo sulle superfici orizzontali): più scure e a specchio
 	float orizz = smoothstep(0.7, 0.95, norm_mondo.y);
-	float w = smoothstep(0.52, 0.6, rum3(p * 0.22 + 4.0) + (bagnato - 0.5) * 0.4) * orizz;
+	float w = smoothstep(0.52, 0.6, rum3(p * 0.22 + 4.0) + (bagnato - 0.5) * 0.4) * orizz * chiazze_rumore;
 	float umido = smoothstep(0.42, 0.6, rum3(p * 0.22 + 4.0) + (bagnato - 0.5) * 0.4) * orizz;
+	umido = mix(bagnato * 0.6 * orizz, umido, chiazze_rumore);
 	// pozze: l'acqua riempie le fughe (normali piatte), scurisce un poco e riflette (SSR)
 	if (pozza > 0.0) {
 		w = max(w, pozza);

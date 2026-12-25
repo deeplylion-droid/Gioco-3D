@@ -8,10 +8,10 @@ const F := preload("res://scripts/risalita/fiume_gioco.gd")
 
 ## La velocità della corrente lungo i tratti (metro, m/s): parte piano, è il primo minuto di meraviglia.
 const PROFILO := {
-	&"Imbarco": [Vector2(0.0, 1.3), Vector2(10.0, 1.7), Vector2(24.0, 2.0)],
-	&"Giusto1": [Vector2(0.0, 2.0)],
-	&"Giusto2": [Vector2(0.0, 2.0), Vector2(22.0, 2.2)],
-	&"Uscita": [Vector2(0.0, 1.8), Vector2(9.0, 1.5), Vector2(16.0, 1.1), Vector2(23.0, 0.8), Vector2(27.0, 1.0), Vector2(40.0, 1.6)],
+	&"Imbarco": [Vector2(0.0, 1.3), Vector2(10.0, 2.0), Vector2(18.0, 2.4)],
+	&"Giusto1": [Vector2(0.0, 2.4)],
+	&"Giusto2": [Vector2(0.0, 2.4)],
+	&"Uscita": [Vector2(0.0, 2.4), Vector2(9.0, 2.2), Vector2(16.0, 1.6), Vector2(23.0, 1.2), Vector2(27.0, 1.8), Vector2(34.0, 2.4)],
 }
 ## Il filo: quanto stanno distanti i pali e quanto fuori dal bordo dell'acqua.
 const CAMPATA := 5.2
@@ -105,6 +105,8 @@ func _ingombri() -> Array:
 	for i in 3:
 		var q: Vector3 = casa.to_local((casa.fiume.get_node("Paratia%d" % (i + 1)) as ParatiaFiume).posizione_bersaglio)
 		out.append([Vector2(q.x, q.z), 0.8])
+	if F.NANNA:      # (il muro della Galleria comincia qui: il palo accanto ci finiva dentro)
+		out.append([Vector2(F.MURO_APPRODO, 1.7), 0.55])
 	return out
 
 
@@ -146,7 +148,7 @@ func _tendi_i_fili() -> void:
 			if not nome.begins_with("Sba"):
 				d = Vector3(cos(deg_to_rad(gradi)), 0, sin(deg_to_rad(gradi))) if nome != "Uscita" else c.normalized()
 			var e := d.cross(Vector3.UP).normalized()
-			ancore.append([c + d * (F.CONCA - 0.41) - e * (F.W * 0.5 + 0.4) + Vector3.UP * 3.5, F.CONCA])
+			ancore.append([c + d * (F.CONCA - 0.41) - e * (F.W * 0.5 + 0.4) + Vector3.UP * 3.5, F.CONCA, 0.3])
 			da = F.CONCA + 3.4
 		if nome.begins_with("Sba"):
 			a = F.R - F.VASCA - F.SCIVOLO_L - 0.6

@@ -120,21 +120,24 @@ static func _base(su: Vector3, rot: float) -> Basis:
 ## I decal del pezzo campione: corridoio, zona del tornello e stanzino (posizioni scelte a mano).
 static func metti_decal(radice: Node3D) -> void:
 	# il primo pastello bianco: accanto al vetro del gabbiotto, dove per forza si spara al pulsante del tornello
-	PastelloBianco.metti(radice, &"bianco_otto", Vector3(10.6, 0.57, -13.95), Vector3(-1, 0, 0))
+	# (sul muro vero, che sta a 10,806: a 10,6 il disegno, bagnato, compariva sospeso a 20 cm dal muro)
+	PastelloBianco.metti(radice, &"bianco_otto", Vector3(10.803, 0.66, -13.95), Vector3(-1, 0, 0))
 	if Superfici.NUOVE:
 		return   # ruggine, colature e macchie stanno nella memoria della zona, con la loro causa
 	ruggine_contate = 0
 	var rng := RandomNumberGenerator.new()
 	rng.seed = 41
-	# colature di ruggine sotto i tubi del corridoio (parete nord, z = -2,6)
-	for x in [2.1, 5.3, 9.7, 12.4, 16.2, 19.9]:
-		decal(radice, "ruggine", Vector3(x + rng.randf_range(-0.4, 0.4), 1.75, -2.58), Vector3(0, 0, 1), 0.6, 1.3, 0.8)
-	# e sulla parete sud (z = 0), lontano dal cartellone
-	for x in [3.4, 8.1, 11.2, 19.4]:
-		decal(radice, "ruggine", Vector3(x, 1.8, -0.02), Vector3(0, 0, -1), 0.5, 1.1, 0.7)
-	# crepe e macchie basse
-	for x in [4.6, 10.6, 18.2]:
-		decal(radice, "crepa", Vector3(x, 0.45, -2.58), Vector3(0, 0, 1), 0.9, 0.9, 0.9, rng.randf_range(0, TAU))
+	# (nel corridoio dello scafo i muri sono del kit, KitInterni: ruggine, muffa e crepe stanno nei suoi shader)
+	if not KitInterni.c_e(radice):
+		# colature di ruggine sotto i tubi del corridoio (parete nord, z = -2,6)
+		for x in [2.1, 5.3, 9.7, 12.4, 16.2, 19.9]:
+			decal(radice, "ruggine", Vector3(x + rng.randf_range(-0.4, 0.4), 1.75, -2.58), Vector3(0, 0, 1), 0.6, 1.3, 0.8)
+		# e sulla parete sud (z = 0), lontano dal cartellone
+		for x in [3.4, 8.1, 11.2, 19.4]:
+			decal(radice, "ruggine", Vector3(x, 1.8, -0.02), Vector3(0, 0, -1), 0.5, 1.1, 0.7)
+		# crepe e macchie basse
+		for x in [4.6, 10.6, 18.2]:
+			decal(radice, "crepa", Vector3(x, 0.45, -2.58), Vector3(0, 0, 1), 0.9, 0.9, 0.9, rng.randf_range(0, TAU))
 	for p in [Vector3(6.0, 0.0, -1.5), Vector3(15.3, 0.0, -1.0), Vector3(20.1, 0.0, -2.1)]:
 		decal(radice, "macchia", p, Vector3.UP, 1.4, 1.4, 0.6, rng.randf_range(0, TAU))
 	# macchie d'acqua sul soffitto del corridoio

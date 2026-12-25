@@ -81,3 +81,14 @@ res://assets/ui/cartelli/usa.png | cartello d'aiuto nell'HUD, interfaccia a sche
 res://assets/ui/icone/* | icone e disegni dei comandi, interfaccia a schermo
 res://assets/ui/lune/* | le lune del salvataggio, interfaccia a schermo
 res://assets/ui/pausa/occhio.webp | l'occhio della pausa, interfaccia a schermo
+
+# Build di stupore (24 dicembre)
+res://assets/ui/traguardi.webp | adesivi dei traguardi, interfaccia a schermo
+res://assets/ui/polaroid/nastri.png | nastri dell'album delle Polaroid, interfaccia a schermo
+res://assets/ui/polaroid/retri.jpg | retri scritti delle Polaroid, da leggere a schermo
+res://assets/ui/foto/carta.png | carta della foto che si sviluppa, interfaccia a schermo
+res://assets/menu/vetro/crepa.png | crepa del vetro del titolo, disegno a tutto schermo
+res://assets/menu/vetro/faccina.png | faccina sul vetro appannato del titolo, disegno a tutto schermo
+res://assets/apertura/reti_di_luce_fili.jpg | fili di luce proiettati, sfumatura: compressa fa le bande
+res://assets/apertura/reti_di_luce.jpg | disegno di luce proiettato, sfumatura: compressa fa le bande
+res://addons/grafica/lente/sporco_lente.png | sporco della lente, sfumature a tutto schermo
