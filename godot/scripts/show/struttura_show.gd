@@ -70,6 +70,12 @@ func materiale(nome: String) -> Material:
 
 
 func _materiali() -> void:
+	# la pelle della nave (addons/superfici): stesse mattonelle, stesso sale e stessa acqua dell'addon
+	if Superfici.NUOVE:
+		for n: String in ["piastrelle", "pavimento", "cemento", "scuro", "metallo", "assi"]:
+			_mat[n] = Superfici.materiale("show_" + n, "show")
+		Superfici.marea("show", [global_position.y + 1.12, global_position.y + 0.86], 0.6)     # il sale di una piena vecchia
+		return
 	var sup := "res://addons/acqua/textures/superfici/"
 	var sala := "res://assets/ambiente/sala/sala_architettura_"
 	_mat["piastrelle"] = _bagnato(sup + "piastrelle_vasca_albedo.jpg", sup + "piastrelle_vasca_normal.jpg", sup + "piastrelle_vasca_orh.jpg",

@@ -82,10 +82,10 @@ const RICETTE := {
 			"mancanti": 0.012, "rimesse": 0.26, "tinta_rimesse": Color(0.17, 0.18, 0.17), "inclina": 0.040},
 	# la vasca dello show (nomi di StrutturaShow): acqua dell'addon, pareti in metri del mondo
 	"show_piastrelle": {"strato": "mattonelle_12", "tinta": Color(0.30, 0.43, 0.46), "vasca": true, "fuga": Color(0.30, 0.32, 0.30), "rotte": 0.06, "mancanti": 0.008, "rimesse": 0.12, "tinta_rimesse": Color(0.17, 0.24, 0.25), "inclina": 0.024},
-	"show_pavimento": {"strato": "mattonelle_25", "tinta": Color(0.38, 0.40, 0.41), "vasca": true, "fuga": Color(0.20, 0.21, 0.20), "umidita": 0.60, "pozzanghere": 0.45, "scala_pozze": 0.09, "rotte": 0.05, "mancanti": 0.004, "rimesse": 0.10, "tinta_rimesse": Color(0.26, 0.27, 0.27), "inclina": 0.020},
-	"show_cemento": {"strato": "cemento", "tinta": Color(0.30, 0.31, 0.33), "vasca": true, "umidita": 0.15, "usura": 0.0},
-	"show_scuro": {"strato": "cemento", "tinta": Color(0.13, 0.145, 0.175), "vasca": true, "umidita": 0.10, "usura": 0.0},
-	"show_metallo": {"strato": "vernice", "tinta": Color(0.27, 0.30, 0.32), "vasca": true, "umidita": 0.10, "usura": 0.0, "lucido": 0.05, "ferro_sparso": 0.35},
+	"show_pavimento": {"strato": "mattonelle_25", "tinta": Color(0.34, 0.36, 0.385), "vasca": true, "fuga": Color(0.14, 0.15, 0.15), "umidita": 0.85, "pozzanghere": 0.45, "scala_pozze": 0.09, "rotte": 0.05, "mancanti": 0.004, "rimesse": 0.10, "tinta_rimesse": Color(0.26, 0.27, 0.27), "inclina": 0.020},
+	"show_cemento": {"strato": "cemento", "tinta": Color(0.21, 0.22, 0.245), "vasca": true, "umidita": 0.75, "pozzanghere": 0.35, "scala_pozze": 0.12, "lucido": -0.20, "usura": 0.0},
+	"show_scuro": {"strato": "cemento", "tinta": Color(0.13, 0.145, 0.175), "vasca": true, "umidita": 0.70, "lucido": -0.26, "pannelli": true, "passo_pannelli": 2.4, "quota_giunto": 2.6, "bombatura": 0.004, "ferro_sparso": 0.55, "tinta_sotto": Color(0.12, 0.125, 0.13), "usura": 0.0},
+	"show_metallo": {"strato": "vernice", "tinta": Color(0.20, 0.225, 0.24), "vasca": true, "umidita": 0.40, "usura": 0.0, "lucido": 0.05, "ferro_sparso": 0.35},
 	"show_assi": {"strato": "legno", "tinta": Color(0.26, 0.19, 0.14), "vasca": true, "umidita": 0.50, "pozzanghere": 0.25, "scala_pozze": 0.09, "usura": 0.0},
 	# la sala (nomi dei materiali dei GLB). Le UV di quei modelli sono in ripetizioni: uv_metri
 	"M_amb_pavimento": {"strato": "mattonelle_25", "tinta": Color(0.43, 0.45, 0.44), "vasca": true, "proiezione": 2, "uv_metri": 1.5, "usa_vertici": true, "usura": 0.0, "fuga": Color(0.27, 0.28, 0.27), "umidita": 0.65, "pozzanghere": 0.6, "scala_pozze": 0.18, "rotte": 0.04, "mancanti": 0.004},

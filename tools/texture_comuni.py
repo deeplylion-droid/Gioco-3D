@@ -14,6 +14,7 @@ import collections, fnmatch, hashlib, json, os, re, sys
 
 RAD = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'godot')
 ELENCO = os.path.join(RAD, 'addons', 'esportazione', 'texture_comuni.json')
+PELLE = os.path.join(RAD, 'addons', 'superfici', 'post_import_superfici.gd')
 # sotto questo peso (MB importati, per copia) non vale la pena
 MINIMO = 0.08
 
@@ -70,10 +71,13 @@ def ordine(rel):
 
 
 def rinfresca():
-    """Godot non sa che l'elenco conta per i modelli: si tolgono le impronte dei modelli che hanno copie, e li rifa'."""
-    segno, ora = os.path.join(RAD, '.godot', 'texture_comuni.md5'), md5(ELENCO)
+    """Godot non sa che l'elenco conta per i modelli: si tolgono le impronte dei modelli che hanno copie, e li rifa'.
+    Lo stesso per i modelli con la pelle (Superfici) quando cambia lo script che li importa."""
+    segno, ora = os.path.join(RAD, '.godot', 'texture_comuni.md5'), md5(ELENCO) + md5(PELLE)
     if not os.path.isdir(os.path.join(RAD, '.godot', 'imported')) or (os.path.exists(segno) and open(segno).read() == ora):
         return 0
+    prima = open(segno).read() if os.path.exists(segno) else ''
+    solo_pelle = prima[:32] == ora[:32]          # (l'elenco delle texture e' lo stesso: gli altri modelli sono a posto)
     copie = {k[6:] for k in json.load(open(ELENCO, encoding='utf-8'))}
     n = 0
     for d, sotto, file in os.walk(RAD):
@@ -88,7 +92,10 @@ def rinfresca():
                           for i in json.load(open(p, encoding='utf-8')).get('images', []))
             else:
                 continue
-            if sue and os.path.exists(p + '.import'):
+            if not os.path.exists(p + '.import'):
+                continue
+            pelle = 'superfici.gd"' in open(p + '.import', encoding='utf-8').read()
+            if pelle or (sue and not solo_pelle):
                 m = re.search(r'^path="res://(.*?)\.scn"', open(p + '.import', encoding='utf-8').read(), re.M)
                 if m and os.path.exists(os.path.join(RAD, m[1] + '.md5')):
                     os.remove(os.path.join(RAD, m[1] + '.md5'))

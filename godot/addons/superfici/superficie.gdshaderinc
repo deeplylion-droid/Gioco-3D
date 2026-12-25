@@ -332,7 +332,7 @@ void sup_mare(inout Sup s) {
 		float fine_v = texture(rumore, vec2(s.uv.x * 1.9, s.alt * 0.16 + 0.7)).r;
 		float muro = smoothstep(0.32, 0.60, vela * 0.62 + fine_v * 0.20 + s.n1 * 0.18) * s.vert;
 		float isole = texture(rumore, s.uv * 0.27 + 0.61).r * 0.60 + s.n1 * 0.28 + s.n2 * 0.12;
-		float terra = smoothstep(0.38, 0.52, isole) * (1.0 - s.vert);
+		float terra = smoothstep(0.38, 0.52, isole) * smoothstep(0.5, 0.8, s.ng.y);
 		s.alb = mix(s.alb, s.alb * vec3(0.92, 0.58, 0.40), ferro_sparso * max(muro, terra * 0.7));
 		s.rgh = mix(s.rgh, 0.80, ferro_sparso * muro * 0.6);
 		dove = max(dove, ferro_sparso * max(muro * 0.42, terra * 1.25));

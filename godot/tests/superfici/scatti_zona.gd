@@ -22,6 +22,9 @@ func _run() -> void:
 	Game.pause_on_focus_loss = false
 	Grafica.salva_su_disco = false
 	Grafica.applica_preset(o["preset"])
+	if o.has("imposta"):        # chiave=valore delle impostazioni grafiche sopra il preset, per esempio imposta=ombre:2,gi:1
+		for c in String(o["imposta"]).split(","):
+			Grafica.imposta(c.get_slice(":", 0), int(c.get_slice(":", 1)))
 	Superfici.NUOVE = o["nuove"] == "1"
 	var t0 := Time.get_ticks_msec()
 	get_tree().change_scene_to_file(o["scena"])
