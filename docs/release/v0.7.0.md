@@ -18,7 +18,7 @@
 ### Zona per zona
 
 1. **Risveglio**: un nastro ti lascia il polso, il bagnino preme tre volte e soffia, con le branchie accese.
-2. **Interni**: il corridoio dello scafo è nuovo e il fondo si torce col mare. Dalla porta stagna si gira anche per le cabine, con le porte che si aprono e si chiudono da sole. Docce che suonano, uno specchio appannato, una tana con la lanterna.
+2. **Interni**: il corridoio dello scafo è nuovo e il fondo si torce col mare. Dalla porta stagna si gira anche per le cabine, con le porte che si aprono e si chiudono da sole. Docce che suonano, uno specchio appannato, una tana con la lanterna. Negli spogliatoi il neon è quasi sempre spento, e ogni tanto ci prova.
 3. **Sala**: due scivoli e cinque palme in alto, il mare dietro gli oblò, la pioggia dai buchi della cupola. La luna va e viene come un respiro. Gli acquari colorati illuminano il pavimento, i fogli per terra sono barchette.
 4. **Sala dopo il blackout**: poche luci rosse basse, e tutto diventa sagoma. Lei arriva dallo scivolo rosso, poi ti cerca con la luce dell'occhio: l'ombra dei giocattoli ti nasconde. Quando si apre il portone, guarda in alto.
 5. **Sala pompe e raccordo**: un fascio freddo dall'alto sulla vasca nera, tre insegne a lampadine che battono come un cuore, sei paia di stivaletti e un posto vuoto. Dopo la leva il rosa sale nei tubi accanto a te.
@@ -53,6 +53,7 @@ Le avevi approvate diverse. Ognuna si può riportare com'era.
 - **Respingerla**: contano i litri e il tipo di acqua, non il tempo.
 - **Serbatoio**: «vuoto» e «pieno» non si scrivono più, lo dice l'ago.
 - **Lampade della sala**: vivono 4 tubi al neon su 29 e, dopo il blackout, 5 rosse su 20. Le altre restano appese, spente.
+- **Spogliatoi e lava-piedi**: più scuri. La lampada dei tornelli c'è ancora, ma più bassa.
 - **Colori e sfocatura lontana**: un tono per zona invece di «Notte fredda» e del viola, sfocatura solo nelle scene. Si rimettono dalle opzioni.
 - **Sala**: superfici nuove, oblò non più neri, vasche più chiare, piscina torbida ma verde.
 - **Risveglio**: occhio a 6 centimetri da terra invece di 25, lampo pieno.
@@ -67,6 +68,7 @@ Le avevi approvate diverse. Ognuna si può riportare com'era.
 
 - **Non provato**: niente è stato visto su una scheda video vera, e la fluidità non è misurata. Nessuno ha ascoltato i suoni con le orecchie. La qualità «Basso» è poco provata.
 - **Difetti aperti**: in sala la parete ovest è più chiara del dovuto. Nella sala pompe gli stivaletti si vedono poco. In una curva del tunnel, dopo che la respingi, lei torna più tardi del dovuto. Le impronte nel corridoio si leggono poco. Le mani sul volantino del portello sono provvisorie. Coi joypad PlayStation i segni restano quelli Xbox.
+- **Posizione degli oggetti**: il controllo automatico non ha casi aperti; 142 contatti (collari sui tubi, anelli delle tende e simili) li ho segnati io come voluti.
 - **Caricamento**: la prima volta dura di più. Prepara più del doppio dei materiali, così il gioco non scatta dopo.
 - **Volume**: parte dal 70%, anche se lo avevi già regolato. I salvataggi della 0.6.1 si convertono da soli.
 - **Menu di prova**: nel titolo premi **F9** e scegli da dove partire. Voci nuove: «L'abisso», «Il portello», «Finale, passo per passo», «Notti via» e «Spaventi» (mai aperta finora).

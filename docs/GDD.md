@@ -872,6 +872,11 @@ Parole dell'utente (24 dicembre, 19:26 UTC): «Ti ho risposto nel tuo questionar
 | Luce di lei sott'acqua (15 novembre): 2,6, portata 4,5, senza ombre | 5, portata 7, con le ombre: le sbarre dei grigliati girano intorno al giocatore; non ancora guardata in scena | `AcquaDiLei.GABBIA`, `LUCE_SOTTO`, `LUCE_SOTTO_PORTATA` |
 | Lampo del risveglio al 40% | pieno: torna la corrente e ogni lampada è accesa del tutto | `VarianteLuci._fattore_di` |
 | Nessun lumino da notte | pronti, spenti nella 0.7.0 | già così: `LuminoNotte.attivi = false` |
+| Neon degli spogliatoi, acceso e tremolante (interni di ottobre) | morente: spento quasi sempre, ogni tanto ci prova (deciso dal coordinatore il 25 dicembre, guardando gli scatti del collaudo: la stanza era troppo chiara per fare paura) | in `interni.gd`, `modalita` 1 anche per i neon `neon_spogliatoi` |
+| Lampada dei tornelli | c'è ancora, energia da 6 a 1,6: prima lavava il lava-piedi di bianco | `LookInterni`, `energia_neon_per_nome` |
+| Esposizione degli interni 1,12 | 0,9 | `scripts/luce/schede/interni_viva.tres` |
+| Muffa sulla carta da parati a griglia ripetuta | la stessa muffa, mescolata a zone: non si vede più il disegno che si ripete | nessun interruttore: è una correzione |
+| Oblò in fondo alla stanza del finale | 9 cm più in basso: la cornice entrava nel soffitto | nessun interruttore: è una correzione |
 | «Notte fredda» (15 ottobre) e colore viola sullo schermo (29 ottobre) | un grado di colore per zona; il viola è un peso della LUT | Opzioni, «Color grading», voce «Notte fredda» |
 | Sfocatura lontana sempre (15 ottobre) | solo nelle scene | Opzioni, «Profondità di campo», voce «Sempre» |
 | Risveglio a 25 cm e 25° | 6 cm e 78°, con l'acqua; lampi, annusata, goccia e niente tremore uguali | `RipresaRisveglio.accesa = false` |
@@ -905,3 +910,5 @@ Parole dell'utente (24 dicembre, 19:26 UTC): «Ti ho risposto nel tuo questionar
 | Camera del foglio a 55° nel finale del 15 novembre | 34°, e ci si inginocchia; nella 0.7.0 non si vede, perché il finale è quello nuovo | `RipreseFinale.accese = false` |
 
 Le righe qui sopra vengono dalle note di consegna in `docs/visione/consegne/`, raccolte il 24 dicembre per la 0.7.0. Le voci segnate come spente si accendono con la 0.8.0, dopo una prova dal vivo.
+
+**Contatti segnati come voluti.** Il controllo di posizionamento della 0.7.0 non ha casi aperti; 142 contatti (collari sui tubi, anelli delle tende, legature e simili) sono in `godot/tests/posizionamento_eccezioni.json` come voluti. Li ha approvati il coordinatore per delega del 24 dicembre, col perché di ognuno nel file; la squadra di collaudo ha riletto i 78 aggiunti per questa build e non ne ha contestato nessuno.

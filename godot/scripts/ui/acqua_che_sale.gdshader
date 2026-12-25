@@ -11,6 +11,6 @@ void fragment() {
 	vec2 piega = vec2(sin(UV.y * 26.0 + TIME * 2.4), cos(UV.x * 19.0 + TIME * 1.9)) * 0.007 * sotto;
 	vec3 v = textureLod(schermo, SCREEN_UV + piega, 2.5 * sotto).rgb;
 	vec3 acqua = mix(v * vec3(0.72, 0.42, 0.60), vec3(0.030, 0.006, 0.020), 0.35 + 0.6 * fondo);
-	float filo = exp(-pow((UV.y - pelo) / 0.006, 2.0)) * 0.55;
+	float filo = exp(-(((UV.y - pelo) / 0.006) * ((UV.y - pelo) / 0.006))) * 0.55;
 	COLOR = vec4(mix(v, acqua, sotto) + vec3(1.0, 0.62, 0.8) * filo * step(0.001, livello), max(sotto, filo) * step(0.001, livello));
 }

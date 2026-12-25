@@ -21,7 +21,7 @@ void fragment() {
 		float fi = float(i);
 		float c = fract(fi * 0.381 + seme + 0.03 * sin(TIME * 0.13 + fi * 2.1));
 		float l = 0.018 + 0.040 * fract(fi * 0.73 + seme * 3.0);
-		raggi += exp(-pow((u - c) / l, 2.0)) * (0.45 + 0.55 * sin(TIME * (0.21 + 0.07 * fi) + fi * 1.9 + seme * 9.0));
+		raggi += exp(-(((u - c) / l) * ((u - c) / l))) * (0.45 + 0.55 * sin(TIME * (0.21 + 0.07 * fi) + fi * 1.9 + seme * 9.0));
 	}
 	raggi = max(raggi, 0.0) * (0.75 + 0.5 * textureLod(rumore, vec2(u * 0.6, UV.y * 0.15 - TIME * 0.01), 2.0).r);
 	float bordi = smoothstep(0.0, 0.3, UV.x) * smoothstep(1.0, 0.7, UV.x);
