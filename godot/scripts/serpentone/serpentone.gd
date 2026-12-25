@@ -690,7 +690,8 @@ func _su_sipario(quale: int) -> void:
 	corsa.bagnato = 1.0
 	for i in [quale * 2, quale * 2 + 1]:
 		(ora["tende"][i] as MeshInstance3D).set_meta(&"passata", binario.tempo)
-	Audio.suona(&"tuffo", null, -8.0, 1.5)
+	Audio.suona(&"tenda_gomma", null, 2.0)
+	Audio.suona(&"tuffo", null, -12.0, 1.5)
 
 
 func _su_tratto(d: Dictionary) -> void:
@@ -712,6 +713,8 @@ func _su_tratto(d: Dictionary) -> void:
 			_davanti_via = 0.0
 		"cuscino":
 			_cuscino()
+		"risucchio":
+			Audio.suona(&"risucchio", null, 0.0)
 		"affondo":
 			if spalle:
 				# (chi riparte da qui è già girato all'indietro: il cuscino non c'è stato)
@@ -725,7 +728,7 @@ func _su_tratto(d: Dictionary) -> void:
 		"flash" when FOTO:
 			corsa.flash()
 			_fotografa()
-			Audio.suona(&"torcia_accesa", null, 4.0, 1.7)
+			Audio.suona(&"flash_condensatore", null, 2.0)
 	evento.emit(ultimo_evento, d)
 
 
