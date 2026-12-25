@@ -154,6 +154,26 @@ func _run() -> void:
 		await _passi(20)
 		esito = await _vai(_strada(a + [a[0]]))
 		check(esito == "" and absf(alto - LabirintoCieli.PALCO) < 0.05, "l'anello sbagliato %d (%s) riporta all'incrocio %s" % [i + 1, " ".join(a), esito])
+	# il bambino dietro la grata sta in piedi sulla griglia, non sull'acqua: sotto ogni sua scarpa c'è una barra vera
+	var barre: Array = (lab.get_node(^"Griglia") as MultiMeshInstance3D).get_meta(&"trasformazioni")
+	var bimbo := casa.find_child("BambinoDelNo", true, false) as Node3D
+	check(bimbo != null, "il bambino del quarto incrocio c'è")
+	if bimbo:
+		var q := lab.to_local(bimbo.global_position)
+		var sotto_i_piedi := barre.filter(func(b: Transform3D) -> bool: return AABB(b.origin - b.basis.get_scale() * 0.5, b.basis.get_scale()).grow(0.05).has_point(Vector3(q.x, b.origin.y, q.z))).size()
+		check(sotto_i_piedi > 0 and absf(q.y - LabirintoCieli.PALCO) < 0.02, "e ha la griglia sotto i piedi (%d barre, a %.3f m)" % [sotto_i_piedi, q.y])
+	# la luce di lei che gira sotto la griglia si accende davvero, senza che la chiami nessuno
+	lab.lei.abilitata = true
+	p.teleport(casa.to_global(LabirintoCieli.centro("D5") + Vector3.UP * 0.05), 0.0, 0.0)
+	var rosa := 0.0
+	for i in 60 * 14:
+		await get_tree().physics_frame
+		var l := lab.lei.get(&"_luce") as OmniLight3D
+		if l and l.is_visible_in_tree() and l.global_position.distance_to(p.global_position) < 5.0:
+			rosa = maxf(rosa, l.light_energy)
+	check(rosa > 2.0, "la luce di lei gira sotto i piedi (energia fino a %.1f)" % rosa)
+	lab.lei.lascia()
+	lab.lei.abilitata = false
 	var spazio := lab.get_world_3d().direct_space_state
 	# da J1 non si vedono i fogli di J2, da nessun punto della sua cella
 	var visti := 0
