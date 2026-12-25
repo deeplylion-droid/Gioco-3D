@@ -64,7 +64,7 @@ func _trova_il_muro() -> bool:
 	var da := guarda + Vector3.UP * 2.05
 	# (le tre insegne delle pompe non hanno collisione: il foglio non ci deve finire dentro, né loro davanti alla ripresa)
 	var insegne: Array[AABB] = []
-	var cuore := monitor.get_tree().current_scene.get_node_or_null(^"Tecnici/CuorePompe")
+	var cuore := monitor.get_node_or_null(^"../../../CuorePompe")     # (Tecnici/Logica/SalaPompe/Monitor)
 	if cuore:
 		for n in cuore.find_children("INSEGNA*", "MeshInstance3D", true, false):
 			insegne.append(Vista.ingombro(n as Node3D))

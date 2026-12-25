@@ -104,7 +104,7 @@ func _rapide() -> void:
 	var dir := Vector3.BACK       # verso l'acqua
 	var lato := dir.cross(Vector3.UP)
 	for k in 12:
-		var dove := casa.to_global(CIABATTE + lato * (0.30 * (k / 2) + 0.11 * (k % 2)))
+		var dove := casa.to_global(CIABATTE + lato * (0.32 * (k / 2) + 0.125 * (k % 2)))
 		var u := spazio.intersect_ray(PhysicsRayQueryParameters3D.create(dove + Vector3.UP * 1.2, dove + Vector3.DOWN * 2.0, Layers.WORLD))
 		if u.is_empty() or (u.normal as Vector3).y < 0.9:
 			continue
@@ -117,7 +117,7 @@ func _rapide() -> void:
 		n.global_basis = Basis.looking_at((dir - su * dir.dot(su)).normalized(), su).rotated(su, PI + sin(k * 2.7) * 0.08) * Basis.from_scale(n.scale)
 		n.global_position = Vector3.ZERO
 		b = Vista.ingombro(n)
-		n.global_position = (u.position as Vector3) - Vector3(b.get_center().x, b.position.y, b.get_center().z)
+		n.global_position = (u.position as Vector3) - Vector3(b.get_center().x, b.position.y + 0.006, b.get_center().z)     # (6 mm nella sabbia)
 		paia.append(n)
 	if paia.size() < 8:
 		for n in paia:
@@ -131,7 +131,7 @@ func _rapide() -> void:
 
 
 ## In coordinate R: la riva piana a nord della pozza dei fenicotteri, oltre il bivio. La prima ciabatta; le altre verso -X.
-const CIABATTE := Vector3(39.4, -0.86, 9.15)
+const CIABATTE := Vector3(39.4, -0.86, 8.75)
 
 
 # --- Fiume ------------------------------------------------------------------------------------
