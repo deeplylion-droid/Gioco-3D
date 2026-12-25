@@ -265,6 +265,23 @@ func _infermeria() -> void:
 	await _scatta("attesa_1", 6)
 
 
+func _ciabatte() -> void:
+	var casa := await _zona("res://scenes/rapide/rapide.tscn") as RapideGioco
+	casa.progresso = 4
+	var regia: RegiaZone = null
+	for n in casa.get_children():
+		if n is RegiaZone:
+			regia = n
+	var p := regia._punto_di(&"rapide_ciabattine")
+	p.partito.emit()
+	_da(casa.to_global(Vector3(35.6, -0.8, 6.2)), p.global_position)
+	await _scatta("ciabatte_lontano", 12)
+	_da(casa.to_global(RegiaZone.CIABATTE + Vector3(-2.6, 0.0, -1.5)), p.global_position + Vector3(0, -0.1, 0))
+	g.water_pack.view_model.visible = false
+	Corpo.di(g).visible = false
+	await _scatta("ciabatte_vicino", 10)
+
+
 func _lente() -> void:
 	var r: Node3D = await _carica(["Sala/Architettura", "Gioco/EnigmaAcquari/AcquarioGiallo"], 8.0)
 	GameState.imposta_luci(GameState.Luci.BLACKOUT)
