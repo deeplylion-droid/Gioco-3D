@@ -52,7 +52,7 @@ In `godot/scripts/creature/zone/`. Nessuno è nel gruppo «bambini»: lei può v
 | Stazione | l'appello | `QuadroAppello`: `corrente()`; 1,6 x 0,9 m, il dorso sul muro. L'interruttore lo fa la zona |
 | Fiume | il bagnino di spalle | già montato: `innesti/fiume/40_bambini_squalo_in_fila.tscn`. Altrove: `SqualoDiSpalle`, 0,90 m veri da una parte, contando le braccia |
 
-**Il bagnino in fila.** È in coda per il fiume, di spalle. Si è fatto largo: la transenna caduta alla sua destra è scostata e le due in piedi, prima e dopo, sono aperte a cerniera (lo fa l'innesto, solo se lui c'è). Accanto a lui restano 90 cm veri, dalla pelle al ferro. Respira e le branchie si accendono; sotto i 2,6 m trattiene il fiato. Non si volta, non si sposta. Se gli spari l'acqua gli scorre addosso e respira più forte, basta. Passato, se ti giri ti sorride; persa la vista, non c'è più. Una volta a partita. Per toglierlo: `BagninoInFila.attivo = false`.
+**Il bagnino in fila.** È in coda per il fiume, di spalle, sul lato destro della corsia (posizione della squadra della strada, 0001c7e4: in mezzo ci si incastrava): si passa dritti, a sinistra. Si è fatto largo: la transenna caduta alla sua destra è scostata e le due in piedi, prima e dopo, sono aperte a cerniera (lo fa l'innesto, solo se lui c'è). Accanto a lui restano 90 cm veri, dalla pelle al ferro. Respira e le branchie si accendono; sotto i 2,6 m trattiene il fiato. Non si volta, non si sposta. Se gli spari l'acqua gli scorre addosso e respira più forte, basta. Passato, se ti giri ti sorride; persa la vista, non c'è più. Una volta a partita. Per toglierlo: `BagninoInFila.attivo = false`.
 
 **La sedia vuota.** Al suo posto, quando non c'è più, resta la sua sedia alta che dondola ancora: dal molo ci si volta e la si vede in fondo alla fila (20 m: è piccola, va cercata; da metà fila è forte). Sotto gli 8 m si ferma. Altri posti lontani in vista dal molo non ce ne sono (`tests/collaudo/sonda_sedia_fiume.gd`). Per toglierla: `BagninoInFila.con_la_sedia = false`. Scatto: `sedia_vuota.jpg`.
 
@@ -62,8 +62,8 @@ In `godot/scripts/creature/zone/`. Nessuno è nel gruppo «bambini»: lei può v
 - **Attenzione:** profondi 42 cm, davanti al muro mangerebbero la corsia fra i peluche e i ripari a x -35,5. Meglio scaffali incassati verso il covo.
 - Costo: 7.000 triangoli l'uno sotto i 2,2 m, 900 sopra; 2 chiamate.
 
-**Prove:** `test_presenze_zone` 40, `test_bagnino_in_fila` 9, `test_regia_bambini` 12, in `tools/ci/elenco/bambini_squalo.toml`.
+**Prove:** `test_presenze_zone` 40, `test_bagnino_in_fila` 9, `test_risalita` 18 (il controller vero gli passa accanto), `test_regia_bambini` 12, in `tools/ci/elenco/bambini_squalo.toml`.
 
 **Non provato:** nessun pezzo dentro la sua zona vera, tranne il bagnino (anche col preset basso); costo su scheda vera; suoni mai ascoltati.
 
-**Posizionamento** (giro iniziale e `risalita_arrivo`, su `lavoro/ottanta` del 25 dicembre): l'unico caso mio è il corpo del bagnino come «ingombro», perché sta apposta in mezzo alla strada. L'ho messo fra i «voluti» citando la richiesta del direttore creativo; **dopo averlo aggiunto non ho rilanciato il controllo**. Restano rossi casi nuovi di altre squadre (zone dello show e delle quinte, i disegni del racconto nel fiume, sala, tecnici). Gli altri stati non li ho lanciati.
+**Posizionamento** (giro iniziale e `risalita_arrivo`, su `lavoro/ottanta` del 25 dicembre): l'unico caso mio è il corpo del bagnino come «ingombro», perché sta apposta in mezzo alla strada. L'ho messo fra i «voluti» citando la richiesta del direttore creativo; rilanciato nella posizione definitiva, non dà più casi miei. Resta rosso per 40 casi nuovi di altre squadre (risalita 29, sala 10, tecnici 1). Gli altri stati non li ho lanciati.
