@@ -141,9 +141,7 @@ func _costruisci_attorno(_nomi: Array) -> void:
 				if lontano.call(float(a[1][0]), 30.0): continue
 			"_relitto":
 				if lontano.call(127.0, 45.0): continue
-			"_testa":
-				if _da > 60.0: continue
-			"_fine", "_approdo", "_partitura_crea", "_bambino_finale":
+			"_approdo", "_partitura_crea", "_bambino_finale":
 				if _a < 440.0: continue
 			"_tartaruga", "_reti", "_buco_volta", "_pesci":
 				if _da > 385.0 or _a < 160.0: continue
