@@ -3,8 +3,8 @@
 Il documento di partenza è `reparti/show_quinte.md`; qui c'è quello che è stato costruito davvero e che cosa è cambiato.
 
 ## A che punto è (25 dicembre 2026): tappe 1 e 2 consegnate sul ramo, per la 0.8.0
-Base: `lavoro/ottanta` (931ccb50). Prove verdi: costruzione e strada a piedi, fossa (30), paure (19), zona nella sala, ripartenza, 200 traversate,
-«Mai uno scatto», partenze F9, texture, strati, attese. Posizionamento: 0 casi, nessuna eccezione.
+Base: `lavoro/ottanta` (9ddfb51e, con la vasca). Prove verdi: costruzione e strada a piedi, fossa (30), paure (19), zona nella sala, ripartenza, 200 traversate,
+«Mai uno scatto», partenze F9, texture, strati, attese. Strati e posizionamento (0 casi, nessuna eccezione) rifatti dopo l'unione.
 
 **Le due paure nuove** (prova: `test_show_paure.gd`)
 - **L'ombra rubata** (`ruba_ombra.gd`, segno B, una volta per partita, 13 s, non ti prende). Silenzio; una mano da un metro e mezzo gonfia il telo;
@@ -13,19 +13,20 @@ Base: `lavoro/ottanta` (931ccb50). Prove verdi: costruzione e strada a piedi, fo
 - **Il riflesso che disobbedisce** (`gemella_giacca.gd`). Prima nello specchio non ci sei; ti volti e ci sei; resti fermo e il riflesso alza una mano, si gira e
   passa dai costumi: le grucce suonano dietro di te, ed è lì la porta. Si toglie con `SpecchioGemello.disobbedisce = false`.
 
-**Il resto:** cartamodello con gli spilli sul tavolo della tana (il foglio dei ritagli è passato al muro); F9 «Camerini» e «Passerella»; corpo-ombra vero di mani
-(`CorpoOmbra`; `corpo.tscn` non esiste); texture in VRAM; orme rosa sulla scala; legno più chiaro dove si cammina.
+**Il resto:** sul tavolo della tana il cartamodello con gli spilli, ritagliato dalla sagoma arancione del corridoio del risveglio (il foglio dei ritagli è passato al muro); F9 «Camerini» e «Passerella»; corpo-ombra vero di mani
+(`CorpoOmbra`; `corpo.tscn` non esiste); texture in VRAM; orme rosa sulla scala; il lumino (nono) nella tana; due inviti a guardare dietro il telo; il pavimento pulito e le due corde a 2,7 m, come la barca del finale; legno più chiaro dove si cammina.
 
-**Costo:** specchio 0,97 milioni di triangoli col preset alto (era 1,6-1,8); foresta dei costumi 1,27; telo 0,5. La zona aggiunge circa 27 MB di file importati
+**Costo:** specchio 0,97 milioni di triangoli col preset alto (era 1,6-1,8); foresta dei costumi 1,27; telo 1,1; lei fuori dalla fossa 1,7 (è il momento più caro). La zona aggiunge circa 27 MB di file importati
 (12 MB di sorgenti nel progetto). **Luce della strada:** costumi 15, foresta 11, tana 8,6, macchina 7,9 (soglia 6), scala 4,9 (soglia 4). Restano fuori solo per la
 tinta dominante (giallo o rosso oltre il 65%): sono le lampadine.
 
 **Non provato o che manca**
 - Le due paure nella sala vera e col suono: provate solo nella zona da sola, senza audio. Mai provate su una scheda vera.
-- Scatti nuovi mai fatti col preset alto (finiscono la memoria del renderer software): sono col medio e col basso. L'inquadratura dei ricambi non è mai venuta.
+- **Quanto si vede lei** (`misura_in_vista.gd`, chi gioca senza perdere tempo, sipario escluso): 43 s come ombra sul telo, 4 s col corpo vero. L'ombra è la regola del
+  gioco: se si taglia, il giocatore non sa più quando è al sicuro.
+- Per gli scatti, il renderer software non regge più la zona intera: `SENZA_TEATRO=1` o `SENZA_CAMERINI=1` (`scatti_show_quinte.gd`).
 - I nastri dei costumi (`MultiMesh`) sono fuori dal controllo di posizionamento: lo shader li deforma. Vanno guardati nel collaudo.
-- La giunzione con la vasca: la guida show-vasca (`BuioVasca`, corridoio, grata di C3, `show_attivo`).
-- Il lumino.
+- `ZonaLuce` per camerini e teatro: aspetta le schede della squadra luce. Il corpo-ombra passa ai nuovi comandi di mani quando arrivano sul ramo comune.
 
 ## Dove
 Origine nel mondo (-53,5; 0; 30). Volume controllato con `tests/collaudo/sonda_spazi.gd`: x -62,3…-17,1, z 21,5…49,5, zero urti con la Risalita, le
@@ -69,7 +70,4 @@ Checkpoint 151 porta, 152 tana, 153 segno A, 154 segno C, 155 palco. Lo spettaco
 ## File comuni toccati
 `scripts/risalita/risalita_gioco.gd` (squadra fiume: il vano della porta e il caricatore) · `tests/controllo_posizionamento.gd` (una riga in `ZONE`) ·
 `tools/ci/attese_ammesse.txt` (una riga per `zona_quinte.gd`).
-Strato 3D 10 (`TeloOmbre.STRATO`): il telo, perché la luce sul viso di lei non lo accenda.
-
-## Da fare all'unione
-- C3 è ancora aperta. La grata va messa quando c'è la vasca dello show, se no il gioco si blocca.
+Strato 3D 7 (`TeloOmbre.STRATO`, `1 << 6`): il telo, perché la luce sul viso di lei non lo accenda.

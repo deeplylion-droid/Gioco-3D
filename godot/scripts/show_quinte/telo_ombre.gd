@@ -13,7 +13,7 @@ signal colpito(punto: Vector3, litri: float)
 const LARGO := 16.8
 const ALTO := 6.2
 ## Lo strato del telo: le luci di lei che stanno a un palmo dalla stoffa non lo accendono.
-const STRATO := 1 << 9
+const STRATO := 1 << 6
 const PX := Vector2i(692, 256)
 const SHADER := preload("res://scripts/show_quinte/telo_ombre.gdshader")
 
