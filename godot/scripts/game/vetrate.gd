@@ -62,11 +62,8 @@ func _process(_delta: float) -> void:
 		s.visible = accesa
 		if accesa:
 			# trema appena, come l'acqua
-			# (la sagoma si proietta con la matrice dell'ombra: al preset basso, senza ombra, il fascio spariva. Lì va liscio e più piano)
-			var onda := onde() if s.shadow_enabled else null
-			if s.light_projector != onda:
-				s.light_projector = onda
-			s.light_energy = energia * (1.0 if onda else 0.45) * pow(pieno, 1.3) * (1.0 + 0.05 * sin(Nave.tempo * 2.1) + 0.03 * sin(Nave.tempo * 5.3))
+			# (al preset basso Grafica le toglie le onde, che senza ombra spegnevano il fascio: lì va liscio e più piano)
+			s.light_energy = energia * Grafica.forza_senza_sagoma(s, 0.45) * pow(pieno, 1.3) * (1.0 + 0.05 * sin(Nave.tempo * 2.1) + 0.03 * sin(Nave.tempo * 5.3))
 
 
 ## La sagoma: caustiche dentro un tondo morbido (128 px, fatta una volta sola).

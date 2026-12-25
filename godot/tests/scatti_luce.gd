@@ -24,6 +24,7 @@ const PARTI := {
 	# (la sala al buio come la vede chi gioca: con l'aria, i coni, gli acquari, le vetrate, il portone e la scia)
 	# (senza la piscina e la vasca di lei: tutto insieme non sta in memoria)
 	"buio": ["Sala", "LuciSala", "Vasche", "Atmosfera", "Gioco/Campana", "Gioco/EnigmaAcquari", "Gioco/Vetrate", "Gioco/PortoneTorre"],
+	"ordine": ["Sala", "LuciSala", "Gioco/Campana", "Gioco/Ordine"],
 	"acquari": ["Sala", "LuciSala", "Vasche", "Gioco/EnigmaAcquari"],
 }
 
@@ -258,13 +259,13 @@ func _fermi() -> void:
 func _carica(zona: String, scena: String, collaudo: String) -> void:
 	if PARTI.has(zona):
 		ps = PARTI_SALA.new()
-		ps.raggio = 16.0 if zona == "buio" else 22.0
+		ps.raggio = 16.0 if zona in ["buio", "ordine"] else 22.0
 		# (tecnici e interni si caricano con le mesh accese: LookTecnici misura la sua zona su quelle visibili, e con le mesh
 		# spente restava senza il suo ambiente e senza rimbalzo)
-		radice = await ps.carica(get_tree(), PARTI[zona], ps.SALA, zona in ["sala", "acquari", "buio"])
+		radice = await ps.carica(get_tree(), PARTI[zona], ps.SALA, zona in ["sala", "acquari", "buio", "ordine"])
 		giocatore = ps.giocatore
 		UnificaMateriali.unifica(radice)
-		if zona in ["sala", "acquari", "buio"]:
+		if zona in ["sala", "acquari", "buio", "ordine"]:
 			_nebbia_della_sala()
 		if zona == "buio":
 			# l'aria della sala (innesto dell'atmosfera) e la scia rosa di RitornoAlBuio, coi punti della scena

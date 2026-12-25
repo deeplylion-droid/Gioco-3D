@@ -574,7 +574,10 @@ func continue_from_disk() -> bool:
 	if String(data["scene"]) == SCENA_SALA:
 		get_tree().change_scene_to_file(SCENA_CARICAMENTO)
 	else:
+		riprende = {}
 		get_tree().change_scene_to_file(String(data["scene"]))
+		# (caricato qui e non nominato: questo è un autoload, e il velo si porta dietro mezzo gioco)
+		load("res://scripts/ui/menu/dissolvenza.gd").apri_dopo_il_cambio(get_tree())
 	return true
 
 

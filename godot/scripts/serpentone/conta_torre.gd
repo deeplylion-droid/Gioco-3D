@@ -116,7 +116,7 @@ func _physics_process(delta: float) -> void:
 	# (e fuori dall'acqua c'è ancora la scaletta e la strada fino all'imbocco: lei aspetta finché non si scivola di nuovo.
 	# Prima ripartiva subito, e chi cadeva una volta arrivava alla bocca al decimo colpo: test_strada_080)
 	if _risale:
-		_risale = not p.is_sliding
+		_risale = not p.is_sliding and q.y > FONDO
 		return
 	_t -= delta
 	if n >= COLPI:

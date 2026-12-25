@@ -52,6 +52,14 @@ corridoio d'uscita). Spento: porta degli artisti chiusa, C3 aperta, com'era.
 - Rosse per il deposito: `test_strada` (8) e `test_presa_vera` (gli stessi 8): l'argano non fa scendere il montacarichi. Lì lo show è spento.
 - `test_mai_uno_scatto`: 3 rossi di altre zone (`superficie_oggetto`, `bambino_agnello`, `piastrelle`), prima dell'ultima unione.
 
+### Dopo il primo sguardo del collaudo (25 dicembre, 06:40 UTC)
+- La porta in cima alla tribuna ha il lume più forte e un sipario rosso. È aperto finché si sta in tribuna e si chiude, solido, appena si scende sul bordo: di là le quinte vengono scaricate e prima, risalendo, si poteva cadere nel vuoto.
+- Un filo di luce calda sull'orlo dei dodici gradini del corridoio, senza luci in più.
+- I cartoni da dietro: montante, traversa, nastro, metà dei tipi con un angolo piegato, altezze più varie, inclinazioni più forti solo nei più piccoli (gli altri toccherebbero il sedile). Uno è caduto in fondo alla quinta fila.
+- Parete est: il filo di lampadine fra le lesene, due salvagenti, un telo arrotolato. La parete ovest ha già la nicchia.
+- Prove: `test_show_vasca` 70 su 70, `test_show_montato` 24 su 24, posizionamento di `livello_show` senza casi nuovi. Il controllo di `sala_principale` dopo queste modifiche non è ancora finito.
+- Scatti: `dopo_collaudo.jpg`.
+
 ### Scatti
 `docs/visione/scatti/show-vasca/`: `foglio_alto.jpg` (nove momenti; bordo, palco, riverenza e galleria sono di prima dei valori nuovi di luce), `foglio_basso.jpg` (tre al preset basso), `cartolina1.jpg`, `presa.jpg`; i vecchi in `vecchi/`.
 Strumenti: `tests/show/scatti_show.gd`, `film_show.gd`, `conti_vasca.gd`.

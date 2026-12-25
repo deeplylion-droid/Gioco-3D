@@ -691,7 +691,7 @@ func vai_a(x: float) -> void:
 		_teli[i].visible = sotto > 0.0
 		_teli[i].light_energy = 1.5 * sotto * (0.8 + 0.2 * sin(x * 1.7 + i * 2.0))
 		_teli[i].light_color = Color(0.30, 0.85, 0.80).lerp(Color(1.0, 0.35, 0.62), rosa)
-	_luce.light_energy = 420.0 * sotto * chiaro * lerpf(1.0, 0.22, rosa)
+	_luce.light_energy = 420.0 * sotto * chiaro * lerpf(1.0, 0.22, rosa) * Grafica.forza_senza_sagoma(_luce, 0.2)
 	# da nord e dall'alto, come la luna di «sala» (3.1): le ombre delle costole arrivano fino alla soglia, in controluce
 	var da_dove := Vector3(-0.06, 1.0, -1.0).normalized() * 34.0 + Vector3(1.3 * sin(x * 0.55), 0.0, 1.0 * cos(x * 0.43))
 	_luce.global_position = CENTRO + Vector3(0.0, 1.5, 0.0) + da_dove

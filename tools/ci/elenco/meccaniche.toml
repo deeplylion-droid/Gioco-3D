@@ -29,3 +29,33 @@ file = "test_lei_ti_rifa.gd"
 [[test]]
 nome = "test_nuoto: a galla, aggrapparsi, risalire, la corrente; i tubi fra le vasche (litri veri)"
 file = "test_nuoto.gd"
+
+[[test]]
+nome = "test_strada_080, tratto 1: dal risveglio alla sala pompe, col giocatore vero e tutto acceso"
+file = "test_strada_080.gd"
+argomenti = "tratto=1"
+limite_minuti = 25
+
+[[test]]
+nome = "test_strada_080, tratto 2: le rapide, il fiume, il labirinto, l'infermeria, le pozze, col giocatore vero e tutto acceso"
+file = "test_strada_080.gd"
+argomenti = "tratto=2"
+limite_minuti = 25
+
+[[test]]
+nome = "test_strada_080, tratto 3: i camerini, lo show, il deposito, la serranda, col giocatore vero e tutto acceso"
+file = "test_strada_080.gd"
+argomenti = "tratto=3"
+limite_minuti = 25
+
+[[test]]
+nome = "test_strada_080, tratto 4: la sala morta, gli acquari, la torre, col giocatore vero e tutto acceso"
+file = "test_strada_080.gd"
+argomenti = "tratto=4"
+limite_minuti = 25
+
+[[test]]
+nome = "test_strada_080, tratto 5: le condotte, il tunnel, il finale, il titolo, col giocatore vero e tutto acceso"
+file = "test_strada_080.gd"
+argomenti = "tratto=5"
+limite_minuti = 25
