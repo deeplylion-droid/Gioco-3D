@@ -17,7 +17,7 @@ const VISTE := {   # occhio, mira, quota del sole, campo
 	"giro_2": [Vector3.ZERO, Vector3.ZERO, 0.0, 2.4], "giro_7": [Vector3.ZERO, Vector3.ZERO, 0.0, 8.0], "giro_12": [Vector3.ZERO, Vector3.ZERO, 0.0, 16.9], "giro_14": [Vector3.ZERO, Vector3.ZERO, 0.0, 18.2], "giro_15": [Vector3.ZERO, Vector3.ZERO, 0.0, 19.35],
 	"giro_19": [Vector3.ZERO, Vector3.ZERO, 0.0, 22.5], "giro_30": [Vector3.ZERO, Vector3.ZERO, 0.0, 34.0], "balcone": [Vector3(4.6, 5.2, -3.2), Vector3(22.0, 0.0, 6.0), 0.0, 60.0],
 	"orma_3": [Vector3(14.73, 1.65, 0.1), Vector3(17.0, -0.4, -0.75), 4.2, 3.1], "orma_6": [Vector3(14.73, 1.65, 0.1), Vector3(17.0, -0.4, -0.75), 4.2, 6.2], "orma_v": [Vector3(16.2, 0.7, 0.3), Vector3(17.0, -0.5, -0.85), 4.2, 6.8], "orma_s": [Vector3(16.6, 1.0, 0.0), Vector3(17.0, -0.55, -0.8), 4.2, -1.0],
-	"agn_2": [Vector3(31.0, 1.1, -0.3), Vector3(40.8, -0.6, 7.0), 1.3, 0.0], "agn_a": [Vector3(31.4, 4.2, -0.6), Vector3(36.0, -1.0, 4.0), 1.3, 0.0],
+	"agn_2": [Vector3(31.0, 1.1, -0.3), Vector3(38.5, -0.7, 5.4), 0.95, 0.0], "agn_a": [Vector3(31.4, 4.2, -0.6), Vector3(35.6, -0.8, 3.2), 0.95, 0.0],
 	"lam_1": [Vector3(19.3, 1.5, -1.7), Vector3(43.0, 2.0, 9.0), 3.2, 0.6], "lam_2": [Vector3(32.1, 2.6, 9.4), Vector3(43.0, 0.5, 9.0), 1.3, 1.0], "lam_3": [Vector3(21.6, -1.1, 27.0), Vector3(43.0, 1.5, 9.0), 0.0, 2.0],
 	"bello": [Vector3(25.3, -0.8, 26.7), Vector3(38.0, 1.8, 10.0), 0.1, 2.9], "bello_b": [Vector3(31.4, 1.1, -0.2), Vector3(41.0, 1.6, 7.4), 0.1, 2.9],
 	"foglio_u": [Vector3(1.6, 5.1, -6.2), Vector3(0.05, 4.7, -6.0), 1.3, 0.0], "sca": [Vector3(34.5, 1.5, 9.0), Vector3(38.0, -0.9, 11.5), 1.8, 0.0], "tubo": [Vector3(34.6, 0.1, 19.6), Vector3(31.5, 0.3, 24.5), 0.6, 0.0], "lap": [Vector3(24.0, -0.8, 25.6), Vector3(21.0, 3.4, 12.0), 0.1, 7.6],

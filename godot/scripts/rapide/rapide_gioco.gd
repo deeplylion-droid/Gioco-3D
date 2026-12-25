@@ -12,7 +12,7 @@ signal tappa(nome: StringName)
 ## Dove si va avanti: [nome, centro (R), raggio, quota del sole]. In ordine; una tappa vale anche per quelle prima.
 const TAPPE := [
 	[&"ingresso", Vector3(0.6, 0, 0), 1.6, 5.0], [&"pedana", Vector3(9.6, 0.6, 1.2), 2.6, 4.2], [&"passata_a", Vector3(19.3, -0.1, -1.7), 1.2, 3.2],
-	[&"r5", Vector3(21.6, -0.2, -3.6), 1.3, 3.2], [&"bivio", Vector3(31.5, -0.5, -0.1), 1.9, 1.8], [&"meta", Vector3(35.0, 0.0, 9.0), 4.6, 1.3],
+	[&"r5", Vector3(21.6, -0.2, -3.6), 1.3, 3.2], [&"bivio", Vector3(31.5, -0.5, -0.1), 1.9, 1.8], [&"meta", Vector3(35.0, 0.0, 9.0), 4.6, 0.95],
 	[&"gola", Vector3(35.8, -0.9, 17.4), 1.7, 0.6], [&"gomito", Vector3(31.0, -1.8, 24.2), 1.7, 0.1], [&"fondo", Vector3(21.6, -2.7, 27.0), 1.8, 0.1]]
 ## Le ripartenze: [ordine, dove si riparte (R), verso dove si guarda, quanto è grande l'area]. Ordini 81-87 (col ×10 del regista).
 const RIPARTENZE := [
@@ -46,6 +46,7 @@ var orma: LezioneOrma
 var lampi: LampiRapide
 var scaglie: ScaglieRapide
 var tubo: TuboRapide
+var nastro: NastroRapide
 var _t_pedana := 0.0
 var _grado: StringName = &""
 var _in_acqua := 0.0
@@ -98,7 +99,8 @@ func _ready() -> void:
 	lampi = LampiRapide.new()
 	scaglie = ScaglieRapide.new()
 	tubo = TuboRapide.new()
-	for q in [[traghetto, "Traghetto"], [fenicotteri, "Fenicotteri"], [agnellino, "Agnellino"], [gola, "Gola"], [giro, "Giro"], [lampi, "Lampi"], [scaglie, "Scaglie"], [tubo, "Tubo"]]:
+	nastro = NastroRapide.new()
+	for q in [[traghetto, "Traghetto"], [fenicotteri, "Fenicotteri"], [agnellino, "Agnellino"], [gola, "Gola"], [giro, "Giro"], [lampi, "Lampi"], [scaglie, "Scaglie"], [tubo, "Tubo"], [nastro, "NastroUccelli"]]:
 		(q[0] as Node).name = q[1]
 		add_child(q[0])
 		await q[0].call(&"prepara", self)

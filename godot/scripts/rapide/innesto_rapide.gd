@@ -37,7 +37,7 @@ var _riga: Array[Node3D] = []
 
 
 static func risorse() -> PackedStringArray:
-	var out := PackedStringArray([SCENA, "res://assets/rapide/roccia_rapide.glb", "res://assets/rapide/fenicottero.glb", "res://assets/rapide/alture.png", "res://assets/rapide/collisioni_rapide.scn", "res://scenes/creature/bambino_agnello.tscn",
+	var out := PackedStringArray([SCENA, "res://assets/rapide/roccia_rapide.glb", "res://assets/rapide/fenicottero.glb", "res://assets/rapide/alture.png", "res://assets/rapide/collisioni_rapide.scn", "res://assets/rapide/uccelli_nastro_loop.ogg", "res://assets/storia_disegni/disegno_r2.jpg", "res://scenes/creature/bambino_agnello.tscn",
 			"res://assets/fiume_lento/mat_cemento.tres"])
 	for m in MODELLI:
 		out.append(GIUNGLA % m)
@@ -135,10 +135,11 @@ func _porta(nome: String, soglia: Vector3, verso: float, zona: StringName) -> Po
 		_scatola(n, q[0], q[1], telaio, "Telaio")
 	var anta := _scatola(n, Vector3(0.055, PORTA.y - 0.09, PORTA.x - 0.13), Vector3(0, (PORTA.y - 0.09) * 0.5 + 0.025, 0), ferro, "Anta")
 	for y in [-0.62, 0.0, 0.62]:
-		_scatola(anta, Vector3(0.075, 0.07, PORTA.x - 0.16), Vector3(0, y, 0), telaio, "Costa")
+		for lato in [-1.0, 1.0]:
+			_scatola(anta, Vector3(0.010, 0.07, PORTA.x - 0.50), Vector3(lato * 0.0338, y, 0.08), telaio, "Costa")
 	var barra := _scatola(anta, Vector3(0.05, 0.05, 0.72), Vector3(-0.085 * verso, -0.06, 0), telaio, "Barra")
 	for z in [-0.30, 0.30]:
-		_scatola(anta, Vector3(0.06, 0.05, 0.05), Vector3(-0.055 * verso, -0.06, z), telaio, "Attacco")
+		_scatola(anta, Vector3(0.06, 0.05, 0.05), Vector3(-0.0600 * verso, -0.06, z), telaio, "Attacco")
 	barra.name = "Maniglione"
 	var cardine := Marker3D.new()
 	cardine.name = "Cardine"

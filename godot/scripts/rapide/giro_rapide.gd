@@ -103,6 +103,7 @@ func prepara(z: RapideGioco) -> void:
 	_m_cintura.cull_mode = BaseMaterial3D.CULL_DISABLED
 	for i in 3:
 		var c := MeshInstance3D.new()
+		c.name = "Cintura%d" % i
 		c.mesh = ImmediateMesh.new()
 		c.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		gommone.add_child(c)
@@ -235,7 +236,7 @@ func _nastro_lungo(punti: PackedVector3Array, largo: float, su: float, da_m := 0
 	mi.material_override = m_onda
 	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	mi.extra_cull_margin = 3.0
-	mi.name = "Acqua_onda"
+	mi.name = "Acqua_onda%d" % _acque.size()
 	add_child(mi)
 	_acque.append(mi)
 	return mi
@@ -724,6 +725,22 @@ func slaccia() -> void:
 	p.teleport(zona.to_global(Vector3(4.2, 3.75, -9.2)), p.yaw, 0.0)
 	slacciato.emit()
 	zona.dopo_il_giro()
+	_chiudi_il_nastro()
+
+
+## In cima il gommone resta sul nastro e lo tappa: di lì non si torna giù.
+func _chiudi_il_nastro() -> void:
+	var b := StaticBody3D.new()
+	b.name = "TappoNastro"
+	b.collision_layer = Layers.WORLD
+	b.set_meta(&"superficie", &"gomma")
+	var f := CollisionShape3D.new()
+	var c := BoxShape3D.new()
+	c.size = Vector3(0.6, 2.4, 3.2)
+	f.shape = c
+	b.add_child(f)
+	add_child(b)
+	b.position = Vector3(gommone.position.x + 0.9, gommone.position.y + 1.0, -10.05)
 
 
 ## Ripartenze: prima della notte non c'è niente da ricordare; dopo, il giro è fatto e si è sulla terrazza.
@@ -734,4 +751,5 @@ func gia_fatto() -> void:
 	_notte(40.0)
 	metti(SU)
 	zona.lei.mostra(false)
+	_chiudi_il_nastro()
 	gommone.mano_sotto = 0.0

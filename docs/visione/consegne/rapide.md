@@ -21,38 +21,30 @@ la stessa per la roccia, gli shader, il gioco e i test.
 - `sole_finto.gd`; `lezione_sale.gd`; `traghetto_rapide.gd`; `agnellino_rapide.gd`; `fenicotteri_rapide.gd`; `gola_rapide.gd`; `giro_rapide.gd`.
 - `lei_rapide.gd` e `braccia_di_lei.gd`: le mani di lei su un punto preciso sopra qualunque animazione (due ossa risolte a mano, dita e palmo).
   Riutilizzabile: `braccia.porta(&"R", punto, dita, palmo)` e `braccia.peso[&"R"]`.
-- `innesto_rapide.gd`: un nodo da mettere nell'origine della sala; carica nel thread dal blackout, `AttesaZone` &"rapide", libera dopo il giro.
+- `innesto_rapide.gd` (montato da `innesti/sala/60_rapide_innesto.tscn`): la porta tiepida in L1 con la riga d'oro, l'uscita in T, la paratia che
+  mura F2, i due fogli; carica nel thread dal checkpoint 70, costruisce un pezzo a fotogramma, libera la zona oltre C2. Per tornare alla 0.7.0:
+  `attive = false` sul nodo. Nei test che riguardano solo il fiume: `Engine.set_meta(&"senza_rapide", true)`.
+- `lampi_rapide.gd` (i due lampi di giorno; il terzo è nel nero, `giro_rapide.gd`), `lezione_orma.gd`, `scaglie_rapide.gd`, `tubo_rapide.gd`,
+  `nastro_rapide.gd`.
+- Le forme d'urto della roccia sono pronte in `assets/rapide/collisioni_rapide.scn` (le rifà `tools/rapide_roccia.sh`).
 - Shader in `assets/rapide/shader/`: il cielo è una funzione sola, letta dalla tela e dal riflesso.
 - Strumenti: `tools/rapide_roccia.sh` (rifà la roccia in 45 s), `tools/scatti_rapide.sh`, `tools/film_rapide.sh`, `tools/rapide_prova.sh`.
 
-## File comuni toccati
+## Il momento prima e lo scatto della luce
 
-`tests/controllo_posizionamento.gd` (una riga in `ZONE`), `tools/ci/elenco/rapide.toml` (nuovo). Nient'altro.
-`addons/grafica/lente/gradi.json` (due gradi nuovi, «tramonto» e «rapide_notte»: file della post-camera).
+Chiusa la quarta pozza passano 3,4 secondi in cui tutto è troppo bello: il sole cresce della metà, le lucine si accendono una fila alla volta,
+l'acqua si ferma e le fiammelle tornano intere, gli uccelli cantano giusti. Un tremito da lampadina. Poi la catena corre: le lucine muoiono in
+quattro scatti, il sole è giù in mezzo secondo, tre secondi di nero e silenzio, con un lampo solo: il bambino è in piedi. «Riduci i lampi»: niente
+tremito, e i lampi diventano un chiarore lento a meno di metà forza.
 
-## Stato alla pausa (24 dicembre)
+## File d'altri toccati
 
-- Test senza schermo: strada 25, scene 17, giro 17, ripartenze 17, tutti verdi. Dopo quel giro sono cambiate solo la misura e la quota delle griglie
-  della gola, un capo delle lucine e il riempimento del tramonto: i quattro test non sono stati rilanciati su questi ritocchi.
-- **Posizionamento: nessun caso aperto** nella zona `rapide`, nello stato iniziale (2 controlli ok, 0 falliti). Gli stati notte, allagata e dopo il giro
-  **non sono stati controllati**.
-- Scatti in `docs/visione/scatti/rapide/`: `cartolina_1.jpg` (tramonto, prima del grado «tramonto»), `foglio_giro_e_giorno.jpg` (il giro ripreso
-  col giocatore seduto, più quattro viste a posa fissa). Sono precedenti agli ultimi ritocchi di luce.
-- La zona **non è ancora nella sala**: `innesto_rapide.gd` è scritto e si compila, ma non è mai stato provato.
-- Costo letto sul renderer software a 1280x720: 67-227 chiamate, 0,6-2,0 milioni di triangoli a vista (il documento ne prevedeva 0,9). Mai misurato su
-  una scheda vera.
+- tecnici: `tools/blender/ambienti2_raccordo.py` (i vani delle due porte, il corrimano di F2 più corto) e `tappa7_arredo.py` (tolti i quattro
+  oggetti davanti alle porte), coi loro gltf.
+- risalita-fiume: `scripts/risalita/risalita_gioco.gd`, tre righe in `_serve`: finché non si è al bivio delle rapide il fiume non si carica.
+- racconto: `assets_src/storia_disegni/genera_disegni.py` e `prepara_fogli.py` (i fogli R1 e R2).
+- post-camera: `addons/grafica/lente/gradi.json` (due gradi). interfaccia: `menu_prova.gd`, `lingue/testi.csv`.
+- test: `controllo_posizionamento.gd` (tre stati nuovi), `test_conti.gd`, `genera_partenze_prova.gd`, `test_strada.gd` (passa dalle rapide),
+  `test_tappa7`, `test_tappe56`, `test_risalita_tardi`, `test_risalita_ripartenza_thread`, `percorri_risalita` (`senza_rapide`).
 
-## Non fatto o non verificato
-
-- L'ombra aperta dell'agnellino sui piedi del giocatore: il codice c'è, negli scatti non si è mai vista.
-- Il rosa (tinta 300-350) nelle viste di giorno: 0,01% nella cartolina 1; 1,9% al bivio e 0,9% sulla cengia nelle prime prove, mai rimisurato. Manca il test.
-- I tre lampi col bambino alla catena (lo shader è pronto, nessuno li chiama), il nastro degli uccelli, le scaglie di tela, i lapilli, i due fogli a pastello,
-  il tubo che gorgoglia, la seconda preda «Ce l'hai», «riduci movimento».
-- La gola era quasi nera: il riempimento è salito da 1,1 a 1,6, senza uno scatto dopo.
-- I suoni sono quelli del catalogo, riusati; mai ascoltati.
-
-## I primi tre passi per riprendere
-
-1. Riprendere `lavoro/stupore`, rilanciare i quattro test, rifare gli scatti (`tools/scatti_rapide.sh`) e misurarli con `misura_luce.py`, gola e tinta rosa per prime.
-2. Aggiungere al controllo di posizionamento gli stati notte, allagata e dopo il giro; poi il collaudo dagli occhi del giocatore.
-3. Coi tecnici: porta in L1, porta in T, paratia su F2, `InnestoRapide` nella sala; provare caricamento, `AttesaZone` e liberazione.
+@@STATO@@

@@ -371,6 +371,9 @@ func _prepara(stato: String) -> void:
 		"rapide_notte", "rapide_dopo", "rapide_sala":
 			var z := _radice as RapideGioco
 			if stato == "rapide_sala":
+				# (gli innesti si montano qualche fotogramma dopo la scena)
+				while not _radice.has_node(^"60_rapide_innesto"):
+					await get_tree().process_frame
 				var inn := _radice.get_node(^"60_rapide_innesto") as InnestoRapide
 				if inn.rapide == null:
 					inn._metti(false)
@@ -381,6 +384,8 @@ func _prepara(stato: String) -> void:
 				for i in 90:
 					await get_tree().physics_frame
 				z = inn.rapide
+				# (la porta di T si apre solo col giro fatto: il gommone è in cima e tappa il nastro)
+				z.giro.gia_fatto()
 			elif z.giro == null or z.tubo == null:
 				await z.pronta
 			if stato == "rapide_notte":
@@ -2423,6 +2428,10 @@ func _confronta() -> void:
 	var eccezioni: Array = []
 	if FileAccess.file_exists(ECCEZIONI):
 		eccezioni = JSON.parse_string(FileAccess.get_file_as_string(ECCEZIONI))
+	# (0.8.0: ogni squadra ha i suoi casi voluti in un file suo, così le unioni non si scontrano)
+	for f in DirAccess.get_files_at("res://tests/eccezioni_080"):
+		if f.ends_with(".json"):
+			eccezioni.append_array(JSON.parse_string(FileAccess.get_file_as_string("res://tests/eccezioni_080/" + f)))
 	var note := {}
 	var note_senza_zona := {}
 	for e in eccezioni:

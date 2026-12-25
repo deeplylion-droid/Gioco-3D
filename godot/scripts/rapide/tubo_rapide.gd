@@ -24,6 +24,7 @@ func prepara(z: RapideGioco) -> void:
 	var sp := get_world_3d().direct_space_state
 	var normali := PackedVector3Array()
 	var lungo := c.get_baked_length()
+	# (un punto ogni 25 cm sulla parete, poi si tengono i giunti che servono: dove la roccia fa la pancia il tubo la segue)
 	var m := 0.8
 	while m < lungo - 0.4:
 		var p := c.sample_baked(m)
@@ -38,22 +39,34 @@ func prepara(z: RapideGioco) -> void:
 		if not h.is_empty():
 			linea.append(h["position"] - o + (h["normal"] as Vector3) * (RAGGIO + 0.03))
 			normali.append(h["normal"])
-		m += 1.05
+		m += 0.25
 	if linea.size() < 3:
 		return
+	var giunti := PackedVector3Array([linea[0]])
+	var nn := PackedVector3Array([normali[0]])
+	var i0 := 0
+	while i0 < linea.size() - 1:
+		var j := mini(i0 + 4, linea.size() - 1)
+		while j > i0 + 1 and not _libero(linea, normali, i0, j):
+			j -= 1
+		giunti.append(linea[j])
+		nn.append(normali[j])
+		i0 = j
+	linea = giunti
+	normali = nn
 	var bambu := StandardMaterial3D.new()
 	bambu.albedo_color = Color(0.33, 0.22, 0.085)
 	bambu.roughness = 0.55
 	var pezzi := []
 	for i in linea.size():
-		# la staffa, dentro la roccia
-		pezzi.append(_canna(linea[i], linea[i] - normali[i] * 0.22, 0.02))
+		# la staffa, dentro la roccia: una ogni due giunti
+		if i % 2 == 0:
+			pezzi.append(_canna(linea[i], linea[i] - normali[i] * 0.22, 0.02))
 		if i > 0:
 			pezzi.append(_canna(linea[i - 1], linea[i], RAGGIO))
-			for k in 3:
-				var q := linea[i - 1].lerp(linea[i], (k + 0.5) / 3.0)
-				var v := (linea[i] - linea[i - 1]).normalized() * 0.012
-				pezzi.append(_canna(q - v, q + v, RAGGIO + 0.009))
+			var q := linea[i - 1].lerp(linea[i], 0.5)
+			var v := (linea[i] - linea[i - 1]).normalized() * 0.012
+			pezzi.append(_canna(q - v, q + v, RAGGIO + 0.009))
 	# i due capi entrano nella parete
 	pezzi.append(_canna(linea[0], linea[0] - normali[0] * 0.5, RAGGIO))
 	pezzi.append(_canna(linea[-1], linea[-1] - normali[-1] * 0.5, RAGGIO))
@@ -81,6 +94,15 @@ func prepara(z: RapideGioco) -> void:
 	_mesh = z.guscio.unisci(pezzi, bambu, "Tubo_bambu", true, self)
 
 
+## Vero se la canna dritta da un punto all'altro non entra nella parete nei punti di mezzo.
+static func _libero(p: PackedVector3Array, n: PackedVector3Array, i: int, j: int) -> bool:
+	for k in range(i + 1, j):
+		var q := Geometry3D.get_closest_point_to_segment(p[k], p[i], p[j])
+		if (q - p[k]).dot(n[k]) < -0.025:
+			return false
+	return true
+
+
 static func _canna(a: Vector3, b: Vector3, r: float) -> Array:
 	var c := CylinderMesh.new()
 	c.top_radius = r
@@ -101,7 +123,7 @@ func corre(k: StringName, secondi := 1.6) -> void:
 	var b: int = discese[k]
 	_dov_e = b
 	if a == b:
-		a = clampi(b - 3 if b >= 3 else b + 3, 0, linea.size() - 1)
+		a = clampi(b - 6 if b >= 6 else b + 6, 0, linea.size() - 1)
 	var s := Audio.suona(&"gorgoglio_tubo", zona.to_global(linea[a]), 0.0) as Node3D
 	_trema = secondi
 	if s == null:

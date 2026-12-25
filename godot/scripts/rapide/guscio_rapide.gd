@@ -383,8 +383,9 @@ func _soffitto() -> void:
 	var trave := nero.duplicate() as StandardMaterial3D
 	trave.albedo_color = Color(0.010, 0.0075, 0.006)
 	var q := BoxMesh.new()
-	q.size = Vector3(32.8, 4.6, 0.2)
-	_mesh(q, nero, Vector3(16.9, 7.05, -8.02), false).name = "Muro_fondo_nord"
+	# (comincia dopo la terrazza: davanti all'uscita si passa, e di lì si rivede tutto)
+	q.size = Vector3(26.3, 4.6, 0.2)
+	_mesh(q, nero, Vector3(20.15, 7.05, -8.02), false).name = "Muro_fondo_nord"
 	var travi := []
 	for k in 9:
 		var t := BoxMesh.new()
