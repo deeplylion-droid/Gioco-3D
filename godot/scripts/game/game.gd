@@ -55,6 +55,7 @@ func _ready() -> void:
 	# (il segno della sessione aperta: rimasto dalla volta prima vuol dire una chiusura di colpo, e il titolo propone
 	# l'avvio sicuro; si cancella all'uscita normale)
 	AvvioSicuro.all_avvio()
+	AvvioSicuro.torna_a_vulkan(get_tree())
 	# Il joypad che si stacca mentre lo si usa mette in pausa.
 	Input.joy_connection_changed.connect(_joypad_cambiato)
 	# La X della finestra passa da esci() (NOTIFICATION_WM_CLOSE_REQUEST in _notification).
