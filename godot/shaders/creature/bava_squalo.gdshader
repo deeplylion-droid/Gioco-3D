@@ -15,7 +15,7 @@ void fragment() {
 	SPECULAR = 1.0;
 	METALLIC = 0.0;
 	// il riflesso: una riga chiara lungo il filo, un poco fuori dal centro
-	float riga = exp(-pow((x - 0.3) / 0.16, 2.0));
+	float riga = exp(-(((x - 0.3) / 0.16) * ((x - 0.3) / 0.16)));
 	EMISSION = vec3(1.0, 0.97, 0.92) * riga * riflesso;
 	ALPHA = clamp(0.1 + 0.3 * bordo + 0.45 * riga, 0.0, 0.8) * COLOR.a;
 }

@@ -11,6 +11,7 @@ uniform vec4 rap_sagoma = vec4(0.0, 0.0, 0.0, 0.0);     // x,y del bambino rispe
 const vec2 RAP_C = vec2(22.0, 11.0);
 const float RAP_R = 21.5;
 const float RAP_ALTO = 9.2;
+const float RAP_OMBRA = 1.7;
 
 float h21(vec2 p) { p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
 float vn(vec2 p) {
@@ -100,9 +101,12 @@ vec3 cielo_rapide(float a, float y, float fine) {
 	}
 	// dietro la tela: il ferro della nave. Si vede dagli strappi e, per un decimo di secondo, dappertutto
 	float corr = step(abs(fract((y + 0.4) / 2.3) - 0.5) * 2.3, 0.06); float ossa = max(step(cost, 0.085), corr);
-	float catena = step(rap_seg(vec2(xs, y - rap_sole.y), vec2(0.0, rs), vec2(rap_sagoma.x - 0.05 * rap_sagoma.w, rap_sagoma.y + 0.83), 0.035), 0.0) * step(0.5, rap_sagoma.z) * step(rap_sagoma.z, 1.5);
+	// (l'ombra sulla tela è più grande di chi la fa: il boccaporto è dietro di lui)
+	float catena = step(rap_seg(vec2(xs, y - rap_sole.y), vec2(0.0, rs), vec2(rap_sagoma.x - 0.05 * RAP_OMBRA * rap_sagoma.w, rap_sagoma.y + 0.83 * RAP_OMBRA), 0.055), 0.0) * step(0.5, rap_sagoma.z) * step(rap_sagoma.z, 1.5);
 	catena = max(catena, step(abs(xs), 0.035) * step(rap_sole.y + rs, y)) * step(0.35, fract(y * 9.0));
-	float bimbo = rap_sagoma.z > 0.5 ? rap_bimbo(vec2((xs - rap_sagoma.x) * rap_sagoma.w, y - rap_sole.y - rap_sagoma.y), rap_sagoma.z) : 0.0;
+	float bimbo = rap_sagoma.z > 0.75 ? rap_bimbo(vec2((xs - rap_sagoma.x) * rap_sagoma.w, y - rap_sole.y - rap_sagoma.y) / RAP_OMBRA, rap_sagoma.z) : 0.0;
+	// (in piedi: dalla mano pende la catena rotta)
+	bimbo = max(bimbo, step(1.5, rap_sagoma.z) * step(abs(xs - rap_sagoma.x - 0.25 * RAP_OMBRA * rap_sagoma.w), 0.05) * step(rap_sole.y + rap_sagoma.y + 0.06, y) * step(y, rap_sole.y + rap_sagoma.y + 0.42 * RAP_OMBRA) * step(0.3, fract(y * 7.0)));
 	float opaco = clamp(ossa * 0.9 + catena + bimbo, 0.0, 1.0);
 	vec3 lam = vec3(0.60, 0.76, 1.0) * rap_lampo * (0.7 + 0.6 * vn(vec2(x * 0.25, y * 0.3)));
 	vec3 dietro = vec3(0.0045, 0.0040, 0.0045) * (0.5 + vn(vec2(x * 1.1, y * 1.6))) * (1.0 - 0.7 * ossa) + lam * 2.0 * (1.0 - opaco);
@@ -119,5 +123,6 @@ vec3 cielo_rapide(float a, float y, float fine) {
 	float ap = max(buchi, st);
 	float lembo = clamp(rap_strappo(qs + vec2(0.0, 0.02), 1.07) - st, 0.0, 1.0) + smoothstep(0.64, 0.665, fbm(vec2(x * 1.15 + 7.0, y * 0.42 + 3.0)) + 0.13 * smoothstep(0.45, 0.0, cu2) + 0.05 * smoothstep(0.6, 1.0, v) - 0.05 - 0.4 * disco) * (1.0 - buchi);
 	if (fine > 0.5) col = mix(col, col * 0.45 + vec3(0.05, 0.022, 0.008) * lato * (1.0 - n), clamp(lembo, 0.0, 1.0) * 0.75);
-	return max(mix(col, dietro, ap), vec3(0.0));
+	col = mix(col, dietro, ap);
+	return max(col * (1.0 - 0.93 * bimbo * step(0.01, rap_lampo)), vec3(0.0));
 }

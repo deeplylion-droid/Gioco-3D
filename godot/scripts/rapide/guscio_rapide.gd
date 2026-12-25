@@ -74,6 +74,17 @@ func _roccia() -> void:
 		(m as MeshInstance3D).material_override = m_roccia
 
 
+## Il foglio accanto all'uscita: due omini attaccati alla stessa catena, uno ha la testa quadrata, l'altro è arancione.
+func _foglio() -> void:
+	var f := DisegnoBambino.new()
+	f.name = "FoglioUscita"
+	f.disegno = load("res://assets/storia_disegni/disegno_r2.jpg")
+	f.altezza = 1.15
+	f.position = Vector3(0.05, 3.62 + 1.15, -6.0)
+	f.rotation_degrees.y = 90.0
+	add_child(f)
+
+
 func _corpo() -> void:
 	# la collisione è la roccia che si vede (gli oggetti ci poggiano davvero). Le forme sono già pronte in un file, fatto da
 	# tests/rapide_collisioni.gd insieme alla roccia: farle qui costava fino a 100 ms l'una.
@@ -270,6 +281,20 @@ func _torce() -> void:
 			f.set_instance_shader_parameter(&"fase", fmod(q[0] * 0.37 + g * 0.21, 1.0))
 			fiamme.append(f)
 		torce.append(Vector3(q[0], y + h + 0.40, q[1]))
+		# le tre della gola fanno anche luce: lì il sole non arriva, e la strada si deve leggere
+		if q[1] > 14.0:
+			var o := OmniLight3D.new()
+			o.name = "LuceTorcia"
+			o.light_color = Color(1.0, 0.50, 0.16)
+			o.light_energy = LUCE_TORCIA
+			o.omni_range = 9.0
+			o.omni_attenuation = 0.9
+			o.position = torce[-1] + Vector3.UP * 0.15
+			o.distance_fade_enabled = true
+			o.distance_fade_begin = 26.0
+			o.set_meta(&"risveglio_ignora", true)
+			add_child(o)
+			_luci_torce.append(o)
 		v.append(Vector4(q[0], y + h + 0.40, q[1], 1.0))
 	v.append(Vector4.ZERO)
 	_v_torce = v
@@ -358,8 +383,9 @@ func _soffitto() -> void:
 	var trave := nero.duplicate() as StandardMaterial3D
 	trave.albedo_color = Color(0.010, 0.0075, 0.006)
 	var q := BoxMesh.new()
-	q.size = Vector3(32.8, 4.6, 0.2)
-	_mesh(q, nero, Vector3(16.9, 7.05, -8.02), false).name = "Muro_fondo_nord"
+	# (comincia dopo la terrazza: davanti all'uscita si passa, e di lì si rivede tutto)
+	q.size = Vector3(26.3, 4.6, 0.2)
+	_mesh(q, nero, Vector3(20.15, 7.05, -8.02), false).name = "Muro_fondo_nord"
 	var travi := []
 	for k in 9:
 		var t := BoxMesh.new()
@@ -440,13 +466,25 @@ func lucine() -> void:
 
 ## Quanto sono accese le lucine (0-1).
 func accendi_lucine(k: float) -> void:
-	for m in _m_lucine:
-		m.emission_energy_multiplier = 5.0 * k
-	for o in _lucine:
-		o.light_energy = 3.2 * k
-		o.visible = k > 0.01
+	for i in _m_lucine.size():
+		lucina(i, k)
 
 
+## Una fila sola, 0-3 (un colore di lampadine e la sua luce; le due dell'acqua vanno con le ultime due file).
+func lucina(i: int, k: float) -> void:
+	_m_lucine[i].emission_energy_multiplier = 5.0 * k
+	for j in _lucine.size():
+		if j == i or j - 2 == i and j >= 4:
+			_lucine[j].light_energy = 3.2 * k
+			_lucine[j].visible = k > 0.01
+
+
+func posto_lucine(i: int) -> Node3D:
+	return _lucine[i]
+
+
+const LUCE_TORCIA := 3.0
+var _luci_torce: Array[OmniLight3D] = []
 var _v_torce := PackedVector4Array()
 
 
@@ -456,3 +494,6 @@ func fuoco(k: float) -> void:
 	for i in v.size():
 		v[i].w *= k
 	m_acqua.set_shader_parameter(&"torce", v)
+	for o in _luci_torce:
+		o.light_energy = LUCE_TORCIA * k
+		o.visible = k > 0.01

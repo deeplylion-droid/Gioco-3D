@@ -31,4 +31,5 @@ func _ready() -> void:
 			p.misura = PastelloBianco.misura_di(m[0]) * float(m[3])
 			p.quadro = m[4]
 			add_child(p)
-			p.global_transform = Transform3D(Basis.looking_at(-(m[2] as Vector3), Vector3.UP), m[1])
+			# (il suo foglio sta a 6 mm dal nodo: 2,5 mm dentro, così è appoggiato al muro)
+			p.global_transform = Transform3D(Basis.looking_at(-(m[2] as Vector3), Vector3.UP), (m[1] as Vector3) - (m[2] as Vector3) * 0.0025)

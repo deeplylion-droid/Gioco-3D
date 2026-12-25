@@ -57,7 +57,8 @@ func _process(delta: float) -> void:
 	match stato:
 		Stato.FERMA:
 			_t = _t + delta if d < VICINO and not vista else 0.0
-			if _t >= SI_VOLTA:
+			# (mai addosso a un altro colpo o a una scena: il Regista dice di no, e si riprova al prossimo passo)
+			if _t >= SI_VOLTA and Regista.chiedi(&"bambola_alle_spalle"):
 				_gira_verso(q)
 		Stato.VOLTATA, Stato.VISTA:
 			if d > VICINO + 4.0 and not vista:
@@ -127,6 +128,7 @@ func _tocca() -> void:
 	if c == null:
 		_fine()
 		return
+	_RICORDI.sfidata()
 	c.finito.connect(_fine)
 	toccato.emit()
 

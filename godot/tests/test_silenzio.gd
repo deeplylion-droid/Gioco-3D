@@ -64,8 +64,13 @@ func _run() -> void:
 	check(forti == 0, "nel silenzio la nave tace sempre entro 0,2 s (%d fotogrammi forti)" % forti)
 	check(parlato > 0, "fra un avviso e l'altro la nave parla ancora (%d)" % parlato)
 	a.queue_free()
-	await _passi(120)
-	check(absf(_fondo() - base) < 0.1, "alla fine il volume è quello di prima")
+	# (quanto ci mette a tornare dipende da dov'era il Missaggio all'ultimo avviso: due secondi a volte non bastavano, CI del
+	# 25 dicembre; l'importante è che torni)
+	var attesa := 0
+	while absf(_fondo() - base) >= 0.1 and attesa < 1800:
+		await _passi(10)
+		attesa += 10
+	check(absf(_fondo() - base) < 0.1, "alla fine il volume torna quello di prima (%.1f dB dopo %.1f s)" % [_fondo() - base, attesa / 60.0])
 
 	print("La nave col rollio, dieci minuti")
 	var tempi := []

@@ -477,22 +477,23 @@ func _tana() -> void:
 	# rettangolo di pavimento pulito
 	for i in 6:
 		_lettino(p, Vector3(-41.55 - (i % 3) * 1.30 - (i / 3) * 0.12, 0, z1 - 0.34 - (i / 3) * 0.62), 1.12, 0.52, i)
-	p.box(Vector3(1.96, 0.004, 0.74), Vector3(-46.35, 0.002, z1 - 0.62), PezziShow.materiale("assi_pulite", PezziShow.TI + "legno_panca", Color(1.0, 0.78, 0.56), 1.6, 0.4), &"")
+	# (le misure sono quelle della barca del finale: lì tornano le corde, a 2,7 m l'una dall'altra)
+	p.box(Vector3(2.80, 0.004, 1.10), Vector3(-46.32, 0.002, z1 - 0.58), PezziShow.materiale("assi_pulite", PezziShow.TI + "legno_panca", Color(1.0, 0.78, 0.56), 1.6, 0.4), &"")
 	var corda := PezziShow.colore("cima", Color(0.52, 0.42, 0.27), 0.95)
-	for s: Array in [[-0.86, 0.80], [0.86, 0.62]]:
-		var q := Vector3(-46.35 + float(s[0]), 2.88, z1 - 0.62)
-		p.tubo(q, q - Vector3(0, float(s[1]) - 0.08, 0), 0.016, corda, 8)
+	for s: Array in [[-1.35, 0.80], [1.35, 0.62]]:
+		var q := Vector3(-46.32 + float(s[0]), 2.88, z1 - 0.58)
+		p.tubo(q, q - Vector3(0, float(s[1]) - 0.08, 0), 0.013, corda, 8)
 		# il taglio: i trefoli aperti
 		for k in 5:
 			var a := TAU * k / 5.0
 			p.tubo(q - Vector3(0, float(s[1]) - 0.09, 0), q + Vector3(cos(a) * 0.028, -float(s[1]) - 0.015 * (k % 2), sin(a) * 0.028), 0.0045, corda, 5)
 		p.tubo(q, q - Vector3(0, 0.05, 0), 0.03, PezziShow.ferro(), 10)
 	# il tavolo della sartoria, lungo quanto te
-	var tav := Vector3(-45.36, 0.52, 47.27)
-	p.box(Vector3(1.96, 0.04, 0.80), tav, PezziShow.assi(), &"legno")
-	for k: Vector2 in [Vector2(-0.90, -0.34), Vector2(0.90, -0.34), Vector2(-0.90, 0.34), Vector2(0.90, 0.34)]:
+	var tav := Vector3(-45.36, 0.52, 47.38)
+	p.box(Vector3(2.02, 0.04, 1.00), tav, PezziShow.assi(), &"legno")
+	for k: Vector2 in [Vector2(-0.93, -0.44), Vector2(0.93, -0.44), Vector2(-0.93, 0.44), Vector2(0.93, 0.44)]:
 		p.box(Vector3(0.06, 0.5, 0.06), Vector3(tav.x + k.x, 0.25, tav.z + k.y), PezziShow.assi_nere(), &"")
-	p.box(Vector3(1.74, 0.05, 0.03), Vector3(tav.x, 0.30, tav.z + 0.34), PezziShow.assi_nere(), &"")
+	p.box(Vector3(1.80, 0.05, 0.03), Vector3(tav.x, 0.30, tav.z + 0.44), PezziShow.assi_nere(), &"")
 	_cartamodello(p, tav + Vector3(0, 0.0215, 0))
 	# il foglio dei ritagli, inchiodato al muro sopra i lettini
 	for k: Vector2 in [Vector2(-0.40, -0.20), Vector2(0.40, -0.20), Vector2(-0.40, 0.20), Vector2(0.40, 0.20)]:
@@ -522,15 +523,15 @@ func _tana() -> void:
 
 
 ## Gli spilli del cartamodello (m, dal centro del foglio; li stampa assets_src/show_quinte/cartamodello.py).
-const SPILLI: Array[Vector2] = [Vector2(0.109, -0.430), Vector2(-0.059, -0.393), Vector2(-0.228, -0.353), Vector2(-0.397, -0.299), Vector2(-0.555, -0.202), Vector2(-0.700, -0.145), Vector2(-0.865, -0.078), Vector2(-0.852, 0.091), Vector2(-0.687, 0.143), Vector2(-0.547, 0.213), Vector2(-0.386, 0.301), Vector2(-0.217, 0.354), Vector2(-0.048, 0.395), Vector2(0.121, 0.429), Vector2(0.019, 0.286), Vector2(-0.150, 0.221), Vector2(0.020, 0.226), Vector2(0.186, 0.212), Vector2(0.354, 0.204), Vector2(0.523, 0.230), Vector2(0.692, 0.243), Vector2(0.857, 0.293), Vector2(0.803, 0.113), Vector2(0.635, 0.082), Vector2(0.471, 0.080), Vector2(0.302, 0.035), Vector2(0.388, -0.058), Vector2(0.557, -0.085), Vector2(0.716, -0.106), Vector2(0.885, -0.102), Vector2(0.781, -0.239), Vector2(0.612, -0.247), Vector2(0.443, -0.215), Vector2(0.275, -0.210), Vector2(0.108, -0.223), Vector2(-0.069, -0.250), Vector2(0.208, -0.408)]
+const SPILLI: Array[Vector2] = [Vector2(0.002, -0.488), Vector2(-0.172, -0.395), Vector2(-0.359, -0.346), Vector2(-0.518, -0.207), Vector2(-0.664, -0.084), Vector2(-0.848, -0.064), Vector2(-0.854, 0.113), Vector2(-0.670, 0.137), Vector2(-0.652, 0.283), Vector2(-0.834, 0.277), Vector2(-0.973, 0.318), Vector2(-0.848, 0.377), Vector2(-0.660, 0.441), Vector2(-0.514, 0.322), Vector2(-0.379, 0.188), Vector2(-0.189, 0.166), Vector2(-0.002, 0.211), Vector2(0.188, 0.221), Vector2(0.377, 0.232), Vector2(0.566, 0.219), Vector2(0.756, 0.203), Vector2(0.875, 0.295), Vector2(0.840, 0.105), Vector2(0.654, 0.084), Vector2(0.465, 0.076), Vector2(0.275, 0.049), Vector2(0.160, -0.041), Vector2(0.338, -0.162), Vector2(0.516, -0.049), Vector2(0.684, -0.051), Vector2(0.684, -0.178), Vector2(0.514, -0.223), Vector2(0.348, -0.346), Vector2(0.164, -0.268), Vector2(-0.018, -0.184), Vector2(-0.197, -0.121), Vector2(-0.334, -0.174), Vector2(-0.168, -0.289), Vector2(0.021, -0.326), Vector2(0.027, -0.465)]
 
 
-## Il cartamodello della tua sagoma, a grandezza naturale: qualcuno ha già preso le misure. Con gli spilli.
+## Il cartamodello della tua sagoma: quella arancione, con l'occhio, del corridoio dove ti sei svegliato. Con gli spilli.
 func _cartamodello(p: PezziShow, c: Vector3) -> void:
 	var carta := MeshInstance3D.new()
 	carta.name = "Cartamodello"
 	var pm := PlaneMesh.new()
-	pm.size = Vector2(1.90, 0.861)
+	pm.size = Vector2(2.0, 1.0)
 	carta.mesh = pm
 	var m := StandardMaterial3D.new()
 	m.albedo_texture = preload("res://assets/show_quinte/texture/cartamodello.png")

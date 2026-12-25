@@ -39,3 +39,8 @@ Lo spegnimento dei tubi e delle rosse in sala è approvato dal direttore (24 dic
 - **Rosse basse**: da 26 a 28, ma quella dietro la vasca guarda la piscina; verso l'ingresso passava attraverso le pareti della vasca. Respiro rosa dalla soglia: mediana 5,2.
 - **Tagli**: via 2 fari e il controluce della statua che non c'è più, 1 calda a ovest, metà delle luci del festone (le lampadine restano accese), 5 ombre contro i muri. Differenza media sull'immagine 0,7 su 100 dall'ingresso e 1,3 nell'area bimbi. Millisecondi veri non misurati: qui non c'è scheda video.
 - `RegiaLuce` comanda la gradazione (`SchedaLuce.grado` -> `LutViva.grado`).
+
+## 0.8.0, deposito dei premi
+- **La luce la dà il covo**: una lama calda larga come il buco (`LamaDalBuco`), dentro un cerchio solo sulla cassa della tessera (`LuceCassa`), un raso sulle doghe a nord (`RasoNord`). Le tre si spengono oltre 14 m. Quando passa lei, il suo rosa è il secondo colore.
+- `SchedaLuce.senza_nebbia`: quante volte tanto riempimento dove la nebbia volumetrica è spenta (preset basso). Oggi solo nel deposito (4). Foglio: `docs/visione/scatti/luce/080_deposito_alto.jpg`.
+- Aperto: al basso l'acqua del boccaporto è una lastra nera (non è la luce: va vista con la squadra acqua).

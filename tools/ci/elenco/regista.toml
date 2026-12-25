@@ -26,3 +26,7 @@ file = "test_aiuti_strada.gd"
 [[test]]
 nome = "Il Regista: la caccia che cambia ritmo"
 file = "test_battito_caccia.gd"
+
+[[test]]
+nome = "Il Regista: bussa col tuo ritmo"
+file = "test_bussa.gd"

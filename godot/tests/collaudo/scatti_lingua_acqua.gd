@@ -175,6 +175,10 @@ func _stato(q: String) -> void:
 	else:
 		WaterManager.lingua.lascia_luce(_luce)
 	var p := _luce.global_position
+	# (il ricordo di uno scatto prima non deve restare in quello dopo)
+	var gia := _acqua.get_node_or_null(^"Ricordo")
+	if gia:
+		gia.free()
 	LinguaAcqua.segno(LinguaAcqua.Stato.CALMA)
 	_passa(9.0)
 	match q:
@@ -192,9 +196,6 @@ func _stato(q: String) -> void:
 				_passa(0.25)
 	if q.begins_with("ricordo"):
 		# ricordo30: la cresta al 30% della vasca (dal muro a sud verso la spiaggia)
-		var gia := _acqua.get_node_or_null(^"Ricordo")
-		if gia:
-			gia.free()
 		LinguaAcqua.segno(LinguaAcqua.Stato.CALMA)
 		_passa(9.0)
 		print("ricordo ", RicordoAcqua.passa(_acqua))

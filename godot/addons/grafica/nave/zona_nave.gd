@@ -20,6 +20,9 @@ extends Area3D
 @export_range(0.0, 1.0, 0.05) var pioggia := 1.0
 ## I muri che piangono.
 @export_range(0.0, 1.0, 0.05) var bagnato := 0.0
+## Il colore dei granelli, e se l'aria sta ferma (un posto chiuso e caldo: scendono appena, non scorrono).
+@export var tinta := Color(0.85, 0.82, 0.75)
+@export var aria_ferma := false
 
 
 static func crea(nome: StringName, centro: Vector3, misure: Vector3, quanta_forza := 0.35, quanta_aria := 0.5,
@@ -62,6 +65,15 @@ func cambia_forza(v: float, tempo := 20.0) -> void:
 	forza = v
 	if Nave.zona == self:
 		Nave.imposta_forza(v, tempo)
+
+
+## La stanza cambia pioggia e aria (le luci del deposito che si spengono): subito, se il giocatore è qui, piano per gli occhi.
+func cambia_aria(quanta_pioggia: float, colore: Color, ferma: bool) -> void:
+	pioggia = quanta_pioggia
+	tinta = colore
+	aria_ferma = ferma
+	if Nave.zona == self:
+		Nave.pioggia = quanta_pioggia
 
 
 ## Il giocatore adesso, con la geometria, senza aspettare la fisica.
