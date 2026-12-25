@@ -1,0 +1,158 @@
+[
+ {
+  "zona": "sottomarino",
+  "nodo": "Galleria_205/struttura_guscio",
+  "squadra": "ambienti-2",
+  "problema": "ingombro",
+  "pos": [
+   1.75,
+   -30.0,
+   55.25
+  ],
+  "stato": "voluto",
+  "motivo": "il guscio di ferro dello stesso tratto del caso già voluto Galleria_205/struttura_mosaico (nelle vetrate il muro è diviso per materiale): la galleria di servizio bassa (1,25 m), passaggio basso voluto dall'utente (24 ottobre, scelta 4C): ci si passa accovacciati; i casi sono il soffitto basso, la fascia gialla e nera e le plafoniere sopra le bocche e dentro"
+ },
+ {
+  "zona": "sottomarino",
+  "nodo": "Galleria_425/struttura_guscio",
+  "squadra": "ambienti-2",
+  "problema": "ingombro",
+  "pos": [
+   -37.0,
+   -30.0,
+   128.5
+  ],
+  "stato": "voluto",
+  "motivo": "il guscio di ferro dello stesso tratto del caso già voluto Galleria_425/struttura_mosaico (nelle vetrate il muro è diviso per materiale): la galleria di servizio bassa (1,25 m), passaggio basso voluto dall'utente (24 ottobre, scelta 4C): ci si passa accovacciati; i casi sono il soffitto basso, la fascia gialla e nera e le plafoniere sopra le bocche e dentro"
+ },
+ {
+  "zona": "sottomarino",
+  "nodo": "Tunnel_192/struttura_guscio",
+  "squadra": "ambienti-2",
+  "problema": "ingombro",
+  "pos": [
+   -1.0,
+   -30.0,
+   64.75
+  ],
+  "stato": "voluto",
+  "motivo": "il guscio di ferro dello stesso tratto del caso già voluto Tunnel_192/struttura_mosaico (nelle vetrate il muro è diviso per materiale): la galleria di servizio bassa (1,25 m), passaggio basso voluto dall'utente (24 ottobre, scelta 4C): ci si passa accovacciati; i casi sono il soffitto basso, la fascia gialla e nera e le plafoniere sopra le bocche e dentro"
+ },
+ {
+  "zona": "sottomarino",
+  "nodo": "Tunnel_216/struttura_guscio",
+  "squadra": "ambienti-2",
+  "problema": "ingombro",
+  "pos": [
+   1.25,
+   -30.0,
+   55.5
+  ],
+  "stato": "voluto",
+  "motivo": "il guscio di ferro dello stesso tratto del caso già voluto Tunnel_216/struttura_mosaico (nelle vetrate il muro è diviso per materiale): la galleria di servizio bassa (1,25 m), passaggio basso voluto dall'utente (24 ottobre, scelta 4C): ci si passa accovacciati; i casi sono il soffitto basso, la fascia gialla e nera e le plafoniere sopra le bocche e dentro"
+ },
+ {
+  "zona": "sottomarino",
+  "nodo": "Tunnel_408/struttura_guscio",
+  "squadra": "ambienti-2",
+  "problema": "ingombro",
+  "pos": [
+   -22.75,
+   -30.0,
+   118.5
+  ],
+  "stato": "voluto",
+  "motivo": "il guscio di ferro dello stesso tratto del caso già voluto Tunnel_408/struttura_mosaico (nelle vetrate il muro è diviso per materiale): la galleria di servizio bassa (1,25 m), passaggio basso voluto dall'utente (24 ottobre, scelta 4C): ci si passa accovacciati; i casi sono il soffitto basso, la fascia gialla e nera e le plafoniere sopra le bocche e dentro"
+ },
+ {
+  "zona": "sottomarino",
+  "nodo": "Tunnel_408/struttura_vetro",
+  "squadra": "ambienti-2",
+  "problema": "ingombro",
+  "pos": [
+   -22.75,
+   -30.0,
+   117.5
+  ],
+  "stato": "voluto",
+  "motivo": "il vetro dello stesso tratto del caso già voluto Tunnel_408/struttura_mosaico (nelle vetrate il muro è diviso per materiale): la galleria di servizio bassa (1,25 m), passaggio basso voluto dall'utente (24 ottobre, scelta 4C): ci si passa accovacciati; i casi sono il soffitto basso, la fascia gialla e nera e le plafoniere sopra le bocche e dentro"
+ },
+ {
+  "zona": "sottomarino",
+  "nodo": "Tunnel_408/struttura_graniglia",
+  "squadra": "ambienti-2",
+  "problema": "ingombro",
+  "pos": [
+   -22.75,
+   -30.0,
+   118.5
+  ],
+  "stato": "voluto",
+  "motivo": "la graniglia della banchina dello stesso tratto del caso già voluto Tunnel_408/struttura_mosaico (nelle vetrate il muro è diviso per materiale): la galleria di servizio bassa (1,25 m), passaggio basso voluto dall'utente (24 ottobre, scelta 4C): ci si passa accovacciati; i casi sono il soffitto basso, la fascia gialla e nera e le plafoniere sopra le bocche e dentro"
+ },
+ {
+  "zona": "sottomarino",
+  "nodo": "Tunnel_432/struttura_guscio",
+  "squadra": "ambienti-2",
+  "problema": "ingombro",
+  "pos": [
+   -37.25,
+   -30.0,
+   129.25
+  ],
+  "stato": "voluto",
+  "motivo": "il guscio di ferro dello stesso tratto del caso già voluto Tunnel_432/struttura_mosaico (nelle vetrate il muro è diviso per materiale): la galleria di servizio bassa (1,25 m), passaggio basso voluto dall'utente (24 ottobre, scelta 4C): ci si passa accovacciati; i casi sono il soffitto basso, la fascia gialla e nera e le plafoniere sopra le bocche e dentro"
+ },
+ {
+  "zona": "sottomarino",
+  "nodo": "Tunnel_432/struttura_vetro",
+  "squadra": "ambienti-2",
+  "problema": "ingombro",
+  "pos": [
+   -37.0,
+   -30.0,
+   128.5
+  ],
+  "stato": "voluto",
+  "motivo": "il vetro dello stesso tratto del caso già voluto Tunnel_432/struttura_mosaico (nelle vetrate il muro è diviso per materiale): la galleria di servizio bassa (1,25 m), passaggio basso voluto dall'utente (24 ottobre, scelta 4C): ci si passa accovacciati; i casi sono il soffitto basso, la fascia gialla e nera e le plafoniere sopra le bocche e dentro"
+ },
+ {
+  "zona": "sottomarino",
+  "nodo": "Tunnel_432/struttura_graniglia",
+  "squadra": "ambienti-2",
+  "problema": "ingombro",
+  "pos": [
+   -37.0,
+   -30.0,
+   128.5
+  ],
+  "stato": "voluto",
+  "motivo": "la graniglia della banchina dello stesso tratto del caso già voluto Tunnel_432/struttura_mosaico (nelle vetrate il muro è diviso per materiale): la galleria di servizio bassa (1,25 m), passaggio basso voluto dall'utente (24 ottobre, scelta 4C): ci si passa accovacciati; i casi sono il soffitto basso, la fascia gialla e nera e le plafoniere sopra le bocche e dentro"
+ },
+ {
+  "zona": "sottomarino",
+  "nodo": "MareFuori/Riflesso_393",
+  "squadra": "ambienti-2",
+  "problema": "ingombro",
+  "pos": [
+   -38.75,
+   -30.79,
+   117.5
+  ],
+  "stato": "voluto",
+  "motivo": "è il riflesso del mare per terra: un velo di sola luce a 5-6 mm sull'acqua del canale e sulle banchine della vetrata, non un oggetto. È alto 0,81 m solo perché la stessa mesh copre i due piani, acqua e banchine. Si vede da vicino come luce sul pavimento, e ci si passa attraverso di proposito"
+ },
+ {
+  "zona": "sottomarino",
+  "nodo": "Tunnel_432/struttura_costole",
+  "squadra": "ambienti-2",
+  "problema": "ingombro",
+  "pos": [
+   -37.5,
+   -30.0,
+   128.75
+  ],
+  "stato": "voluto",
+  "motivo": "la costola della vetrata sopra la bocca della galleria di servizio bassa (1,25 m), passaggio basso voluto dall'utente (24 ottobre, scelta 4C): lì parte dall'architrave, a 1,27 m dal pavimento, e non attraversa la bocca; dal vetro sporge 8 cm"
+ }
+]

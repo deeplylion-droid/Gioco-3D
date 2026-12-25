@@ -25,6 +25,8 @@ const LOGO_RETTANGOLO := Rect2(91, 30, 431, 225)
 
 ## La messa in scena «Il vetro» (MenuScena, docs/visione/reparti/menu.md). Spenta: il titolo di prima, identico.
 @export var messa_in_scena := true
+## Il vetro che si rompe su «Nuova partita» (PassaggioMenu). Spento: la dissolvenza di prima.
+@export var passaggio := true
 
 @export_group("Camera")
 ## Secondi della salita dal piedistallo al viso; poi la camera resta sul viso e respira appena.
@@ -67,7 +69,7 @@ static var _registro_prova := ""
 
 func _ready() -> void:
 	# le cose delle altre squadre, a zona pronta (innesti/LEGGIMI.md)
-	Innesti.monta.call_deferred(self, &"menu")
+	Innesti.monta_dopo(self, &"menu")
 	# Nel titolo niente pausa (né con Esc né quando la finestra perde il fuoco) e mouse libero.
 	_pausa_fuoco = Game.pause_on_focus_loss
 	Game.pause_on_focus_loss = false
@@ -342,7 +344,14 @@ func _avvia_nuova_partita() -> void:
 		v.disabled = true
 	GameState.reset_progress()
 	_audio(&"ferma_musica", [0.9])
-	await Dissolvenza.di(get_tree()).scurisci(0.9)
+	if _scena and passaggio:
+		# il vetro si rompe e si affonda: il nero in fondo è già quello dello spot
+		var rotto := PassaggioMenu.rompi(get_tree(), _scena)
+		await rotto.finito
+		Dissolvenza.di(get_tree()).nero()
+		rotto.queue_free()
+	else:
+		await Dissolvenza.di(get_tree()).scurisci(0.9)
 	# lo spot VHS della crociera (GDD, "Lo spot della crociera Jubilee"), poi il risveglio: si salta tenendo premuto un
 	# tasto, alla fine il lettore passa da solo al caricamento. Il titolo sotto si ferma e non si disegna più.
 	process_mode = Node.PROCESS_MODE_DISABLED
@@ -465,6 +474,7 @@ func _metti_in_scena() -> void:
 	# la memoria: un'apertura per avvio del gioco, non per ogni ritorno al titolo
 	if _memoria == null:
 		_memoria = MenuMemoria.leggi()
+		MenuMemoria.viva = _memoria
 		var giorni := _memoria.apri(Time.get_unix_time_from_system())
 		var caso := RandomNumberGenerator.new()
 		caso.randomize()
@@ -573,7 +583,7 @@ func _costruisci_interfaccia() -> void:
 	fondo.add_child(testata)
 	_testata = testata
 	var linea := ColorRect.new()
-	linea.color = StileMenu.ROSSO
+	linea.color = TreMani.accento()
 	linea.custom_minimum_size = Vector2(72, 3)
 	linea.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	testata.add_child(linea)

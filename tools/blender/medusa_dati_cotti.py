@@ -1,14 +1,18 @@
 """Cuoce nel GLB di lei i dati per vertice degli shader vivi (medusa_vivo.gdshaderinc), senza toccare altro.
 
   CUSTOM0 (TEXCOORD_2, TEXCOORD_3) = posizione di riposo x, y, z e «sottile» (0 spesso, 1 lascia passare la luce)
-  CUSTOM1 (TEXCOORD_4)             = «lungo» (0 radice, 1 punta; sulla pelle: 1 sul busto, dove resta liscia) e occlusione
+  CUSTOM1 (TEXCOORD_4, TEXCOORD_5) = «lungo» (0 radice, 1 punta; sulla pelle: 1 sul busto, dove resta liscia) e occlusione;
+                                     sui tentacoli anche quante ventose dalla radice e quanto si gira intorno
 
 La posizione di riposo tiene ferme le trame 3D (crepe, vene, gocce) mentre lei si muove. I numeri sono arrotondati, così il
-pacchetto li comprime. Si lancia dopo medusa_06_export e medusa_tentacoli_nuovi:
+pacchetto li comprime. Prima gira le ciocche (erano a rovescio), rifà i tentacoli con lo spessore (medusa_tentacoli_carne), sfoltisce e toglie le
+immagini grandi, che stanno già come file accanto al modello (snellisci). Il GLB approvato in assets_src non cambia. Dopo, rifare
+tests/genera_sezioni_tentacoli.gd. Si lancia così:
   flock -o /home/user/tools/render.lock /home/user/tools/blender-venv/bin/python tools/blender/medusa_dati_cotti.py \
       ingresso.glb uscita.glb
 """
 import json
+import os
 import struct
 import sys
 
@@ -17,8 +21,12 @@ import numpy as np
 from mathutils import Vector
 from mathutils.bvhtree import BVHTree
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import medusa_tentacoli_carne as carne  # noqa: E402
+
 CT = {5121: np.uint8, 5123: np.uint16, 5125: np.uint32, 5126: np.float32}
 NC = {'SCALAR': 1, 'VEC2': 2, 'VEC3': 3, 'VEC4': 4}
+SFOLTISCI = {'M_mani': 0.42, 'M_campana': 0.30, 'M_ciocche': 0.60, 'M_occhio_cornea': 0.5}
 PELLE = ('M_pelle', 'M_mani', 'M_orbita', 'M_palpebre')
 CHI = PELLE + ('M_capelli', 'M_ciocche', 'M_campana', 'M_tentacoli', 'M_denti', 'M_strappo', 'M_campana_interno')
 
@@ -102,6 +110,121 @@ def raddrizza_ciocche(j, b):
                 print('ciocche raddrizzate')
 
 
+def rimpiazza(j, b, pr, attr, T, bersagli=None):
+    """Le stesse superfici con vertici e triangoli nuovi: attr = nome -> (dati, tipo, componente)."""
+    pr['attributes'] = {k: aggiungi(j, b, d, t, c) for k, (d, t, c) in attr.items()}
+    pr['indices'] = aggiungi(j, b, T.reshape(-1, 1), 'SCALAR', 5125, 34963)
+    for a in (pr['attributes']['POSITION'],):
+        d = attr['POSITION'][0]
+        j['accessors'][a]['min'], j['accessors'][a]['max'] = d.min(0).tolist(), d.max(0).tolist()
+    if bersagli:
+        pr['targets'] = []
+        for t in bersagli:
+            pr['targets'].append({k: aggiungi(j, b, d, 'VEC3') for k, d in t.items()})
+            a = j['accessors'][pr['targets'][-1]['POSITION']]
+            a['min'], a['max'] = t['POSITION'].min(0).tolist(), t['POSITION'].max(0).tolist()
+
+
+def alleggerisci(j, b, extra):
+    for n in list(j['nodes']):
+        if 'mesh' not in n:
+            continue
+        for pr in j['meshes'][n['mesh']]['primitives']:
+            mat = j['materials'][pr['material']]['name']
+            a = pr['attributes']
+            L = {k: leggi(j, b, v) for k, v in a.items()}
+            tipo = {k: (j['accessors'][v]['type'], j['accessors'][v]['componentType']) for k, v in a.items()}
+            T = leggi(j, b, pr['indices']).reshape(-1, 3).astype(int)
+            P = L['POSITION'].astype(float)
+            if n['name'] == 'Medusa_Tentacoli':
+                r = carne.tentacoli(P, L['TEXCOORD_0'].astype(float), L['JOINTS_0'], L['WEIGHTS_0'], T)
+                nuovi = dict(zip(('POSITION', 'NORMAL', 'TANGENT', 'TEXCOORD_0', 'JOINTS_0', 'WEIGHTS_0'), r))
+                rimpiazza(j, b, pr, {k: (d,) + tipo[k] for k, d in nuovi.items()}, r[7])
+                extra['Medusa_Tentacoli'] = r[6]
+            elif mat in SFOLTISCI and a:
+                P2, k, T2 = carne.sfoltisci(P, L['NORMAL'].astype(float), T, SFOLTISCI[mat])
+                nuovi = {q: d[k] for q, d in L.items()}
+                nuovi['POSITION'] = P2
+                nuovi['NORMAL'] = carne.normali(P2, T2)
+                if (nuovi['NORMAL'] * L['NORMAL'][k]).sum() < 0:
+                    nuovi['NORMAL'], T2 = -nuovi['NORMAL'], T2[:, ::-1]
+                ber = [{q: leggi(j, b, v)[k] for q, v in t.items()} for t in pr.get('targets', [])]
+                rimpiazza(j, b, pr, {q: (d,) + tipo[q] for q, d in nuovi.items()}, T2, ber)
+
+
+def togli_nodo(j, nome):
+    """Il nodo resta (le animazioni ne parlano), la mesh no."""
+    for n in j['nodes']:
+        if n['name'] == nome:
+            n.pop('mesh', None)
+            n.pop('skin', None)
+
+
+def compatta(j, b):
+    """Butta accessori, viste e immagini che non servono più (le immagini sopra i 50 kB stanno come file)."""
+    grandi = {i for i, im in enumerate(j['images']) if j['bufferViews'][im['bufferView']]['byteLength'] > 50000}
+    nim = {v: k for k, v in enumerate(i for i in range(len(j['images'])) if i not in grandi)}
+    ntex, tex = {}, []
+    for i, t in enumerate(j['textures']):
+        if t['source'] in nim:
+            ntex[i] = len(tex)
+            tex.append({**t, 'source': nim[t['source']]})
+
+    def pulisci(o):
+        if isinstance(o, dict):
+            for k in [k for k, v in o.items() if k.endswith('Texture') and isinstance(v, dict)]:
+                if o[k]['index'] in ntex:
+                    o[k]['index'] = ntex[o[k]['index']]
+                else:
+                    del o[k]
+        for v in (o.values() if isinstance(o, dict) else o if isinstance(o, list) else ()):
+            pulisci(v)
+    pulisci(j['materials'])
+    j['images'], j['textures'] = [im for i, im in enumerate(j['images']) if i not in grandi], tex
+    usate = {n['mesh'] for n in j['nodes'] if 'mesh' in n}
+    mm = {v: k for k, v in enumerate(sorted(usate))}
+    j['meshes'] = [j['meshes'][i] for i in sorted(usate)]
+    for n in j['nodes']:
+        if 'mesh' in n:
+            n['mesh'] = mm[n['mesh']]
+    slot = []                                        # (dizionario, chiave) che nominano un accessorio
+    for m in j['meshes']:
+        for pr in m['primitives']:
+            slot += [(pr['attributes'], k) for k in pr['attributes']] + [(pr, 'indices')]
+            slot += [(t, k) for t in pr.get('targets', []) for k in t]
+    slot += [(s, 'inverseBindMatrices') for s in j['skins']]
+    nomi_mesh = {i for i, n in enumerate(j['nodes']) if 'mesh' in n}
+    for an in j['animations']:
+        an['channels'] = [c for c in an['channels'] if c['target']['path'] != 'weights' or c['target']['node'] in nomi_mesh]
+        vivi = sorted({c['sampler'] for c in an['channels']})
+        an['samplers'] = [an['samplers'][i] for i in vivi]
+        for c in an['channels']:
+            c['sampler'] = vivi.index(c['sampler'])
+        slot += [(s, k) for s in an['samplers'] for k in ('input', 'output')]
+    acc = sorted({d[k] for d, k in slot})
+    ma = {v: k for k, v in enumerate(acc)}
+    for d, k in slot:
+        d[k] = ma[d[k]]
+    j['accessors'] = [j['accessors'][i] for i in acc]
+    sv = [(a, 'bufferView') for a in j['accessors'] if 'bufferView' in a]
+    sv += [(a['sparse'][q], 'bufferView') for a in j['accessors'] if 'sparse' in a for q in ('indices', 'values')]
+    sv += [(im, 'bufferView') for im in j['images']]
+    viste, mv, nuovo = [], {}, bytearray()
+    for i in sorted({d[k] for d, k in sv}):
+        v = dict(j['bufferViews'][i])
+        while len(nuovo) % 4:
+            nuovo.append(0)
+        o = v.get('byteOffset', 0)
+        v['byteOffset'] = len(nuovo)
+        nuovo += b[o:o + v['byteLength']]
+        mv[i] = len(viste)
+        viste.append(v)
+    for d, k in sv:
+        d[k] = mv[d[k]]
+    j['bufferViews'] = viste
+    return nuovo
+
+
 def direzioni(n):
     i = np.arange(n) + 0.5
     z = 1 - i / n                     # mezza sfera, pesata col coseno
@@ -120,6 +243,9 @@ def base(n):
 def main(src, dst):
     j, b = apri(src)
     raddrizza_ciocche(j, b)
+    extra = {}
+    togli_nodo(j, 'Medusa_Interno')
+    alleggerisci(j, b, extra)
     pezzi = []
     for n in j['nodes']:
         if 'mesh' not in n:
@@ -175,7 +301,12 @@ def main(src, dst):
         a['TEXCOORD_2'] = aggiungi(j, b, q(P[:, :2], 1 / 2048), 'VEC2')
         a['TEXCOORD_3'] = aggiungi(j, b, np.stack([q(P[:, 2], 1 / 2048), q(sottile, 1 / 128)], 1), 'VEC2')
         a['TEXCOORD_4'] = aggiungi(j, b, q(np.stack([lungo, occ], 1), 1 / 128), 'VEC2')
+        if nome in extra:
+            x = extra[nome]
+            a['TEXCOORD_3'] = aggiungi(j, b, np.stack([q(P[:, 2], 1 / 2048), q(x[:, 2], 1 / 2048)], 1), 'VEC2')
+            a['TEXCOORD_5'] = aggiungi(j, b, np.stack([q(x[:, 0], 1 / 256), q(x[:, 1], 1 / 256)], 1), 'VEC2')
         print(f'{nome:18s}{mat:20s}{len(P):7d} vertici {len(T):7d} triangoli  sottile {sottile.mean():.2f}  lungo {lungo.min():.2f}-{lungo.max():.2f}  occlusione {occ.min():.2f}-{occ.mean():.2f}', flush=True)
+    b = compatta(j, b)
     scrivi(dst, j, b)
     print('TRIANGOLI', sum(len(p[5]) for p in pezzi), 'MB', round(len(b) / 1e6, 2))
 

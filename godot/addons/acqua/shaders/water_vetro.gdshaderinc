@@ -10,6 +10,8 @@ uniform float distanza_vetro = 0.0;
 uniform vec2 pendenza = vec2(0.0);
 /** Mezza altezza del menisco sul vetro (m). */
 uniform float menisco = 0.0;
+/** Quanto ingrandisce l'acqua dietro il vetro (1 = niente: il titolo la fa sull'immagine finita, campana compresa). */
+uniform float rifrazione_vetro = 1.333;
 /** Il filo di luce dove qualcosa buca il pelo, entro questa distanza dalla camera (m). */
 uniform vec3 filo_colore = vec3(0.0);
 uniform float filo_entro = 9.0;

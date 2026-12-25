@@ -86,7 +86,7 @@ func vetro(t: float, porta: Vector3) -> void:
 	_una(luce + 0.45, t, func(): Lente.pelo_via(0.0))
 	_una(luce + 0.2, t, func(): GocceOcchi.bagna(18, 1.3))
 	_una(_morso(), t, func():
-		RegiaCamera.colpo(Vector3.BACK, 1.2, 3.0)
+		RegiaCamera.colpo(Vector3.BACK, 1.2, 2.0)      # (3 cm col bagnino superavano i 5 cm per fotogramma)
 		GocceOcchi.bagna(4))
 	# Lei chiama. Le gocce si fermano. Poi vanno, tutte, verso la porta in fondo: la prima lezione, muta.
 	_una(richiamo, t, func(): Percezione.trattieni(1.0))

@@ -5,6 +5,10 @@ extends RefCounted
 
 const PERCORSO := "user://menu.cfg"
 
+## Quella che il titolo tiene aperta in questo avvio: chi scrive da un'altra parte passa di qui, se no il titolo riscriverebbe
+## il file con la sua.
+static var viva: MenuMemoria
+
 var percorso := PERCORSO
 var aperture := 0
 var ultima_data := 0.0
@@ -34,6 +38,14 @@ static func leggi(da := PERCORSO) -> MenuMemoria:
 	m.volte_al_vetro = int(c.get_value("menu", "volte_al_vetro", 0))
 	m.faccina = bool(c.get_value("menu", "faccina", false))
 	return m
+
+
+## Il capitolo è finito (dal riepilogo): al prossimo titolo il menu lo sa.
+static func segna_capitolo_finito() -> void:
+	var m := viva if viva else leggi()
+	if not m.capitolo_finito:
+		m.capitolo_finito = true
+		m.scrivi()
 
 
 func scrivi() -> bool:

@@ -338,7 +338,7 @@ func _run() -> void:
 	level.add_child(vecchia)
 	level.set(&"sala_torre", vecchia)
 	await _frames(5)
-	for i in 900:
+	for i in 2100:   # (il primo tubo del Serpentone dura 23 s)
 		if portone.is_aperto():
 			break
 		await _frames(1)
@@ -423,7 +423,7 @@ func _run() -> void:
 			p.look_at_point(SalaTorre.b([45.0, 17.4, -18.9]))
 			Input.action_press(&"move_forward")
 			var arrivato := false
-			for i in 900:
+			for i in 2100:   # (il primo tubo del Serpentone dura 23 s)
 				await _frames(1)
 				if p.is_sliding:
 					Input.action_release(&"move_forward")
@@ -545,7 +545,7 @@ func _luci_accese(sala: Node) -> Array:
 
 func _aspetta_livello() -> void:
 	var vecchio := GameState.player
-	for i in 900:
+	for i in 2100:   # (il primo tubo del Serpentone dura 23 s)
 		await get_tree().process_frame
 		if GameState.player and is_instance_valid(GameState.player) and GameState.player != vecchio and not GameState.is_dying:
 			break

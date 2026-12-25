@@ -15,9 +15,9 @@ dest_files=["res://.godot/imported/cammina_b.png-219254f3ae7079d60e8e7283b0cfe45
 
 [params]
 
-compress/mode=0
+compress/mode=1
 compress/high_quality=false
-compress/lossy_quality=0.7
+compress/lossy_quality=0.75
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0
 compress/hdr_compression=1

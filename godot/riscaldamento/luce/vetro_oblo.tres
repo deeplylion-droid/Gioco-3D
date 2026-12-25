@@ -1,0 +1,12 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://scripts/luce/vetro_oblo.gdshader" id="1_u7q0c"]
+
+[resource]
+resource_name = "campione"
+render_priority = 0
+shader = ExtResource("1_u7q0c")
+shader_parameter/respiro = null
+shader_parameter/sotto = null
+shader_parameter/cielo = null
+shader_parameter/mare = null

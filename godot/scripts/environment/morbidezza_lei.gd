@@ -55,12 +55,12 @@ extends SkeletonModifier3D
 ## [angolo dall'asse X, mezza larghezza, mezzo spessore] nel piano X-Z dell'osso, in unità dello scheletro.
 const SEZIONI := "res://assets/models/medusa/medusa_sezioni_tentacoli.json"
 ## Quanto la pelle resta staccata dal mondo, oltre la sua sezione (m).
-const MARGINE := 0.01
+const MARGINE := 0.016
 ## L'osso (dalla radice, 0 il primo) con la sezione tonda (vedi _sezioni_qui).
 const OSSO_TONDO := 1
 ## In più sopra le facce verso l'alto (pavimento, cima del bordo): le strisce di bava (BavaRosa) stanno 1,2 cm sopra il
 ## pavimento, e i tentacoli ci passano sopra, non sotto (collaudo, 23 ottobre).
-const SOPRA := 0.015
+const SOPRA := 0.026
 ## Di quanto si allargano le forme e la zona del tentacolo per cercare i contatti: più della sezione più larga (m).
 const VICINO := 0.2
 ## La campana: pulsazione (forma campana_contrai, ampiezza e battiti al secondo) e deformazione col movimento.

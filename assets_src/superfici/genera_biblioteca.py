@@ -114,7 +114,7 @@ def vernice(i, n):
         g = np.maximum(g, np.exp(-(dx / w) ** 2) * ls(0, 40, dy) * (1 - ls(l - 8, l + 4, dy)) * (.25 + .75 * ls(l * .5, l, dy)))
     h += g * 4.0e-4
     v = 1 + .022 * rum(5, 1, 6) + .018 * rum(6, 20, 120, .8) - .035 * ls(1.4, 2.6, rum(7, 40, 200, .4))
-    salva(i, n, v, h, 1.0, .42 + .045 * rum(8, 2, 30) + .03 * rum(2, 3, 60, .8, 1, 14) - .05 * g, 1.9, alt=.5 + .16 * rum(9, 6, 90, .9))
+    salva(i, n, v, h, 1.0, .42 + .045 * rum(8, 2, 30) + .03 * rum(2, 3, 60, .8, 1, 14) - .05 * g, 3.0, alt=.5 + .16 * rum(9, 6, 90, .9))
 
 
 def ruggine(i, n):
@@ -135,7 +135,7 @@ def antiruggine(i, n):
 def cemento(i, n):
     f, bolle = rum(32, 40, 400, .7), ls(2.1, 2.9, rum(33, 60, 220, .3))
     h = rum(31, 1, 9, 1.1) * 9e-4 + f * 1e-4 - bolle * 2.2e-3
-    salva(i, n, 1 + .035 * rum(34, 2, 20) + .015 * f - .16 * bolle, h, 2.0, .82 + .03 * f, 2.8)
+    salva(i, n, 1 + .013 * rum(34, 2, 20) + .010 * f - .05 * bolle, h, 2.0, .82 + .03 * f, 2.8, cav=1 - .28 * bolle)
 
 
 def intonaco(i, n):
@@ -189,7 +189,7 @@ def vetroresina(i, n):
     crepe = np.exp(-((d2 - d1) / 1.6) ** 2) * ls(.5, 1.4, rum(84, 2, 7))
     grana = rum(85, 60, 400, .5)
     salva(i, n, 1 + .02 * rum(86, 1, 9) - .30 * crepe, rum(87, 2, 16, 1.2) * 4e-4 - crepe * 1e-4 + grana * 6e-6, 1.0,
-          .33 + .05 * rum(88, 2, 30) + .3 * crepe, 1.7)
+          .33 + .05 * rum(88, 2, 30) + .3 * crepe, 1.9)
 
 
 def plastica(i, n):
@@ -285,7 +285,7 @@ def mazzo(i, n, lati, cm, fuga_mm, seme, bombe_mm, onda_mm, bolli=False, grana=0
         h += faccia * .45e-3 * (1 - ls(.7, 1.15, np.hypot(a / (4.4 * mm), b / (1.5 * mm)))) * ls(3 * mm, 5 * mm, d)
     fine = rum(seme + 4, 150, 480, .3)
     h += (1 - faccia) * (rum(seme + 5, 60, 400, .6) * 9e-5) + faccia * fine * grana * 1e-5
-    tono = np.clip(r.normal(0, .025, lati * lati), -.04, .04)[ci]
+    tono = np.clip(r.normal(0, .015, lati * lati), -.024, .024)[ci]
     cavillo = np.zeros((N, N))
     if not bolli:                                       # il cavillo dello smalto, su una mattonella su quattro
         z = np.abs(rum(seme + 6, lati * 2, lati * 11, .9))

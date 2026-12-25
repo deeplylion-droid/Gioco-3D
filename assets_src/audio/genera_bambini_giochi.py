@@ -64,9 +64,15 @@ def vetroresina(k):
     y = mono(reverb(x, ir_nave(), wet=.18))[:n_of(2.4)]; return f32(fade(y, .003, .9))
 
 
+def tubo():
+    n = n_of(1.8); x = np.zeros(n); mix_into(x, resonator_bank(impulso(.05), [196, 412, 655, 1130], [.42, .30, .18, .07], [1, .7, .45, .2]), 0)
+    return f32(fade(mono(reverb(lp(x, 1500, 2), ir_nave(), wet=.35))[:n_of(2.2)], .001, .8))      # (nocche piccole, attraverso il tubo)
+
+
 for k in range(6): salva('bambini', f'risatina_{k + 1:02d}', risatina(k), loudness=-25, corto=True, qualita=5, nota="la risatina dell'agnellino dietro le zampe")
 salva('bambini', 'cera_cola', cera(), loudness=-23, corto=True, qualita=5, nota='la faccia di cera del cubo che cola')
 salva('bambini', 'clic_lanterna', clic(), loudness=-20, corto=True, qualita=5, nota='la lanterna del cubo')
 salva('bambini', 'manina', manina(), loudness=-24, corto=True, qualita=5, nota='la manina di lana bagnata che prende la tua, nel finale')
 for k in range(3): salva('bambini', f'acqua_testa_{k + 1:02d}', testa(k), loudness=-27, corto=True, qualita=5, nota="l'acqua dentro la testa del cubo")
 for k in range(3): salva('effetti', f'vetroresina_{k + 1:02d}', vetroresina(k), loudness=-22, corto=True, qualita=5, nota='una statua che si volta alle tue spalle')
+salva('effetti', 'tubo_colpo', tubo(), loudness=-23, corto=True, qualita=5, nota='qualcuno batte sul tubo, dall altra parte')

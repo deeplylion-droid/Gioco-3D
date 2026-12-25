@@ -41,7 +41,7 @@ const CARTELLONI_ROVINATI := {
 }
 const ROSSO := Color(1.0, 0.035, 0.02)
 const CALDO := Color(1.0, 0.66, 0.36)
-const ROSA := Color(1.0, 0.32, 0.62)
+const ROSA := ColoriLuce.LEI
 ## La quota del fondo della sala (Blender, torre_proposte.FONDO).
 const FONDO_Z := -20.0
 ## I quattro del coro (visione «bambini e squalo», 5): gli stessi del girotondo del finale, per mano.
@@ -97,6 +97,12 @@ static func b(v: Array) -> Vector3:
 @export var inseguimento_scena: PackedScene
 ## Vero: dopo SB1 il capitolo continua nel tunnel del viaggio sottomarino (SalaInseguimento.dopo_sb1_continua).
 @export var inseguimento_continua := false
+## Lei conta fino a dieci e la torre si spegne un piano per colpo (ContaTorre, 24 dicembre). Falso: le luci restano accese.
+@export var conta := Serpentone.OTTO
+var conta_nodo: ContaTorre
+## La lanterna di vetro al posto del soffitto, la pioggia nel vuoto e i vetri che cedono (TempestaTorre, 24 dicembre).
+@export var lanterna := Serpentone.OTTO
+var tempesta_torre: TempestaTorre
 ## Le condotte sono nella sala (anche costruite a pezzi, dopo).
 signal inseguimento_aggiunto(nodo: Node3D)
 var inseguimento: Node3D
@@ -194,6 +200,8 @@ static func risorse() -> Array:
 	for f in ["normale.png", "retro.jpg", "retro_rugosita.jpg"]:
 		out.append(PolaroidPhoto.TEX_DIR + f)
 	out.append_array(BAMBINI)
+	# (le animazioni di lei, 11 MB: nascendo dietro l'oblò le leggeva dal disco in un fotogramma solo, 397 ms in CI)
+	out.append_array([MedusaAffacciata.ANIMAZIONI_INSEGUIMENTO, MedusaAffacciata.GESTI])
 	for f in ["Color", "NormalGL", "Metalness-MetalPlates013_Roughness"]:
 		out.append("res://assets/ambienti_tecnici/texture/MetalPlates013_%s.jpg" % f)
 	out.append_array(Innesti.risorse(&"torre"))
@@ -338,6 +346,12 @@ func _passi() -> Array:
 	# le cose delle altre squadre (innesti/LEGGIMI.md)
 	out.append_array(Innesti.passi(self, &"torre"))
 	out.append(_luce_lei)
+	if lanterna:
+		tempesta_torre = TempestaTorre.new()
+		tempesta_torre.torre = self
+		out.append(func(): add_child(tempesta_torre))
+		out.append_array(tempesta_torre.passi())
+	out.append(_conta_crea)
 	out.append(_aggiungi_inseguimento)
 	out.append(_fuori_dal_blackout)
 	return out
@@ -349,6 +363,20 @@ func _cartelloni_rovinati() -> void:
 	var prop := get_node_or_null(^"TorreProp")
 	if prop:
 		PosterRovinati.metti(prop, CARTELLONI_ROVINATI)
+
+
+## La conta: comincia quando lei si stacca dall'oblò, finisce imboccando il tubo (_oblo_via) o quando arriva lei.
+func _conta_crea() -> void:
+	if not conta or inseguimento_scena == null:
+		return
+	conta_nodo = ContaTorre.new()
+	conta_nodo.name = "Conta"
+	conta_nodo.torre = self
+	add_child(conta_nodo)
+	if oblo:
+		oblo.staccata.connect(conta_nodo.comincia)
+	conta_nodo.finita.connect(func():
+		GameState.kill_player(&"medusa"))
 
 
 func _aggiungi_inseguimento() -> void:
@@ -948,6 +976,8 @@ func _oblo_lei() -> void:
 	bocca.global_position = b([38.8, 17.4, FONDO_Z + 1.6])
 	bocca.body_entered.connect(func(corpo):
 		if corpo is Player:
+			if conta_nodo:
+				conta_nodo.chiudi()
 			_oblo_via())
 	inseguimento_aggiunto.connect(func(ins: Node3D):
 		if ins.has_signal(&"lei_compare"):
@@ -1537,6 +1567,9 @@ func _faro(radice: Node3D, p: Vector3, mira: Vector3, attacco = null) -> void:
 	corpo.add_child(lente)
 	lente.rotation_degrees = Vector3(90, 0, 0)
 	lente.position = Vector3(0, 0, -0.145)
+	if not has_meta(&"fari"):
+		set_meta(&"fari", [])
+	(get_meta(&"fari") as Array).append([lente])
 	# staffa a U attorno al corpo e braccio fino alla colonna; i due perni reggono il corpo nella staffa (senza, il
 	# corpo stava sospeso a 4 cm dai bracci)
 	for sg in [-1.0, 1.0]:
@@ -1549,6 +1582,7 @@ func _faro(radice: Node3D, p: Vector3, mira: Vector3, attacco = null) -> void:
 		var da := corpo.to_global(Vector3(0, -0.26, 0))
 		_asta(radice, da, _fino_al_sostegno(da, attacco), 0.04, metallo)
 	var l := SpotLight3D.new()
+	(get_meta(&"fari") as Array)[-1].append(l)
 	l.light_color = Color(1.0, 0.88, 0.72)
 	l.light_energy = 16.0
 	l.spot_range = 30.0
@@ -1610,6 +1644,8 @@ static func materiali_campione(crea := true) -> Array[Material]:
 	out.append(PosterRovinati.campione_torre())
 	# (gli stendardi dei bambini nella sala delle condotte: stoffa a ritaglio, dai due lati)
 	out.append(StendardiInseguimento.campione())
+	# (il Serpentone, l'anello sul mare, la lanterna e la pioggia della torre)
+	out.append_array(Serpentone.materiali_campione())
 	if crea:
 		for m in out:
 			m.get_rid()   # lo shader si crea adesso, non al primo uso

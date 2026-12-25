@@ -14,6 +14,8 @@ static var NUOVE := true
 const CARTELLA := "res://addons/superfici/strati/"
 const MURO := preload("res://addons/superfici/superficie.gdshader")
 const MAZZO := preload("res://addons/superfici/superficie_mattonelle.gdshader")
+## Con l'acqua dell'addon (caustiche, riva, pozzanghere): solo dove ci sono vasche, chiave "vasca": true.
+const VASCA := "res://addons/superfici/superficie_vasca.gdshader"
 
 ## L'ordine e' quello di assets_src/superfici/genera_biblioteca.py.
 const STRATI: Array[String] = ["vernice", "ruggine", "antiruggine", "cemento", "intonaco", "malta", "zinco", "ottone",
@@ -65,11 +67,41 @@ const RICETTE := {
 	"piastrelle_pavimento": {"strato": "mattonelle_25", "tinta": Color(0.40, 0.40, 0.38), "fuga": Color(0.20, 0.19, 0.17), "rotte": 0.05, "mancanti": 0.006},
 	"piastrelle_doccia": {"strato": "mattonelle_12", "tinta": Color(0.46, 0.50, 0.49), "fuga": Color(0.27, 0.27, 0.24)},
 	"piastrelle_verdi": {"strato": "mattonelle_12", "tinta": Color(0.13, 0.26, 0.18), "fuga": Color(0.21, 0.21, 0.18)},
+	"vernice_rossa": {"strato": "vernice", "tinta": Color(0.50, 0.15, 0.14), "lucido": -0.06, "usura": 0.004},
+	"vernice_gialla": {"strato": "vernice", "tinta": Color(0.46, 0.38, 0.14), "lucido": -0.04, "usura": 0.004},
+	"metallo_grezzo": {"strato": "zinco", "tinta": Color(0.42, 0.42, 0.41), "metallo": 0.55, "lucido": 0.10},
+	"gomma_nera": {"strato": "plastica", "tinta": Color(0.12, 0.12, 0.12), "lucido": 0.15},
+	"legno_panca": {"strato": "legno", "tinta": Color(0.24, 0.17, 0.12), "lucido": 0.1},
 	# tecnici
 	"lamiere_rivettate": {"strato": "vernice", "tinta": Color(0.36, 0.34, 0.33), "lucido": 0.08, "pannelli": true},
 	"cemento_bagnato": {"strato": "cemento", "tinta": Color(0.33, 0.31, 0.29), "lucido": -0.10},
 	"piastrelle_muro": {"strato": "mattonelle_12", "tinta": Color(0.36, 0.35, 0.29), "fuga": Color(0.20, 0.19, 0.16), "rotte": 0.07},
 	"pavimento_bagnato": {"strato": "cemento", "tinta": Color(0.40, 0.40, 0.39), "lucido": -0.12},
+	# la sala (nomi dei materiali dei GLB). Le UV di quei modelli sono in ripetizioni: uv_metri
+	"M_amb_pavimento": {"strato": "mattonelle_25", "tinta": Color(0.43, 0.45, 0.44), "vasca": true, "proiezione": 2, "uv_metri": 1.5, "usa_vertici": true, "usura": 0.0, "fuga": Color(0.27, 0.28, 0.27), "umidita": 0.65, "pozzanghere": 0.6, "scala_pozze": 0.18, "rotte": 0.04, "mancanti": 0.004},
+	"M_amb_parete": {"strato": "mattonelle_12", "tinta": Color(0.8, 0.81, 0.78), "vasca": true, "proiezione": 2, "uv_metri": 1.5, "usa_vertici": true, "usura": 0.0, "fuga": Color(0.4, 0.4, 0.37)},
+	"M_amb_zoccolo": {"strato": "mattonelle_12", "tinta": Color(0.16, 0.42, 0.43), "vasca": true, "proiezione": 2, "uv_metri": 1.5, "usa_vertici": true, "usura": 0.0, "fuga": Color(0.4, 0.4, 0.37)},
+	"M_amb_fascia": {"strato": "mattonelle_12", "tinta": Color(0.55, 0.2, 0.17), "vasca": true, "proiezione": 2, "uv_metri": 1.5, "usa_vertici": true, "usura": 0.0, "fuga": Color(0.4, 0.4, 0.37)},
+	"M_amb_bordo": {"strato": "mattonelle_12", "tinta": Color(0.78, 0.78, 0.73), "vasca": true, "proiezione": 2, "uv_metri": 1.5, "usa_vertici": true, "usura": 0.0, "fuga": Color(0.4, 0.4, 0.37)},
+	"M_amb_vasca": {"strato": "mattonelle_12", "tinta": Color(0.2, 0.62, 0.65), "vasca": true, "proiezione": 2, "uv_metri": 1.5, "usa_vertici": true, "usura": 0.0, "fuga": Color(0.5, 0.52, 0.5), "rotte": 0.07, "mancanti": 0.01},
+	"M_amb_vasca_bimbi": {"strato": "mattonelle_12", "tinta": Color(0.3, 0.72, 0.75), "vasca": true, "proiezione": 2, "uv_metri": 1.5, "usa_vertici": true, "usura": 0.0, "fuga": Color(0.5, 0.52, 0.5), "rotte": 0.06, "mancanti": 0.01},
+	"M_amb_vasca_alta": {"strato": "mattonelle_12", "tinta": Color(0.82, 0.77, 0.66), "vasca": true, "proiezione": 2, "uv_metri": 1.5, "usa_vertici": true, "usura": 0.0, "fuga": Color(0.4, 0.4, 0.37), "scacchi": true, "tinta_due": Color(0.1, 0.14, 0.33)},
+	"M_amb_vasca_alta_bordo": {"strato": "mattonelle_12", "tinta": Color(0.82, 0.77, 0.66), "vasca": true, "proiezione": 2, "uv_metri": 1.5, "usa_vertici": true, "usura": 0.0, "fuga": Color(0.4, 0.4, 0.37), "scacchi": true, "tinta_due": Color(0.1, 0.14, 0.33)},
+	"M_amb_scacchi": {"strato": "mattonelle_12", "tinta": Color(0.85, 0.86, 0.83), "vasca": true, "proiezione": 2, "uv_metri": 1.5, "usa_vertici": true, "usura": 0.0, "fuga": Color(0.4, 0.4, 0.37), "scacchi": true, "tinta_due": Color(0.09, 0.27, 0.6)},
+	"M_amb_intonaco": {"strato": "intonaco", "tinta": Color(0.64, 0.69, 0.64), "vasca": true, "proiezione": 2, "uv_metri": 2.0, "usa_vertici": true, "usura": 0.0},
+	"M_amb_intonaco_alto": {"strato": "intonaco", "tinta": Color(0.49, 0.54, 0.51), "vasca": true, "proiezione": 2, "uv_metri": 2.0, "usa_vertici": true, "usura": 0.0},
+	"M_amb_cemento": {"strato": "cemento", "tinta": Color(0.35, 0.36, 0.34), "vasca": true, "proiezione": 2, "uv_metri": 2.0, "usa_vertici": true, "usura": 0.0},
+	"M_amb_malta": {"strato": "malta", "tinta": Color(0.63, 0.62, 0.6), "vasca": true, "proiezione": 2, "uv_metri": 0.48, "usa_vertici": true, "usura": 0.0},
+	"M_amb_metallo": {"strato": "vernice", "tinta": Color(0.36, 0.42, 0.41), "vasca": true, "proiezione": 2, "uv_metri": 1.0, "usa_vertici": true, "usura": 0.0},
+	"M_amb_torre": {"strato": "vernice", "tinta": Color(0.52, 0.21, 0.15), "vasca": true, "proiezione": 2, "uv_metri": 1.0, "usa_vertici": true, "usura": 0.0},
+	"M_amb_ferro_cupola": {"strato": "vernice", "tinta": Color(0.26, 0.27, 0.26), "proiezione": 2, "uv_metri": 1.0, "usa_vertici": true, "usura": 0.0, "lucido": 0.08},
+	"M_amb_plastica": {"strato": "vetroresina", "tinta": Color(0.92, 0.91, 0.9), "vasca": true, "proiezione": 2, "uv_metri": 1.0, "usa_vertici": true, "usura": 0.0},
+	"M_amb_inox": {"strato": "zinco", "tinta": Color(0.8, 0.81, 0.8), "vasca": true, "proiezione": 2, "uv_metri": 1.0, "usa_vertici": true, "usura": 0.0, "metallo": 0.9, "lucido": -0.08},
+	"M_amb_cornice_oblo": {"strato": "ottone", "tinta": Color(0.8, 0.66, 0.4), "vasca": true, "proiezione": 2, "uv_metri": 1.0, "usa_vertici": true, "usura": 0.0},
+	"M_amb_gioco_rosso": {"strato": "plastica", "tinta": Color(0.7, 0.16, 0.13), "vasca": true, "proiezione": 2, "uv_metri": 1.0, "usa_vertici": true, "usura": 0.0},
+	"M_amb_gioco_giallo": {"strato": "plastica", "tinta": Color(0.85, 0.66, 0.14), "vasca": true, "proiezione": 2, "uv_metri": 1.0, "usa_vertici": true, "usura": 0.0},
+	"M_amb_gioco_blu": {"strato": "plastica", "tinta": Color(0.13, 0.33, 0.66), "vasca": true, "proiezione": 2, "uv_metri": 1.0, "usa_vertici": true, "usura": 0.0},
+	"M_amb_gioco_arancio": {"strato": "plastica", "tinta": Color(0.86, 0.42, 0.12), "vasca": true, "proiezione": 2, "uv_metri": 1.0, "usa_vertici": true, "usura": 0.0},
 	# pronte per le zone nuove
 	"vernice_navale": {"strato": "vernice", "tinta": Color(0.62, 0.64, 0.62), "pannelli": true},
 	"infermeria_muro": {"strato": "mattonelle_12", "tinta": Color(0.60, 0.66, 0.62), "fuga": Color(0.36, 0.36, 0.32)},
@@ -81,7 +113,7 @@ static var _bib_a: Texture2DArray
 static var _bib_b: Texture2DArray
 static var _maschere := {}
 static var _cache := {}          # "nome|zona" -> ShaderMaterial
-static var _zone := {}           # zona -> {parametro: valore}
+static var _zone := {"sala_spot": {&"umidita": 0.0, &"pozzanghere": 0.0, &"rotte": 0.0, &"mancanti": 0.0, &"usa_vertici": false}}           # zona -> {parametro: valore}
 
 
 ## Il materiale di una ricetta (o di uno strato) in una zona. Lo stesso nome nella stessa zona e' lo stesso oggetto:
@@ -101,6 +133,9 @@ static func materiale(nome: String, zona := "", extra := {}) -> ShaderMaterial:
 	var m := ShaderMaterial.new()
 	m.resource_name = nome
 	m.shader = MAZZO if ric.has("per_lato") else MURO
+	if ric.get("vasca", false):
+		m.shader = load(VASCA)
+		m.set_shader_parameter(&"mazzo", ric.has("per_lato"))
 	_biblioteca()
 	m.set_shader_parameter(&"bib_a", _bib_a)
 	m.set_shader_parameter(&"bib_b", _bib_b)
@@ -114,10 +149,11 @@ static func materiale(nome: String, zona := "", extra := {}) -> ShaderMaterial:
 		m.set_shader_parameter(&"strato_ferro", STRATI.find("malta"))
 		m.set_shader_parameter(&"tinta_ferro", Color(0.27, 0.25, 0.22))
 	for k in ric:
-		if not k in ["strato", "sotto", "passo"]:
+		if not k in ["strato", "sotto", "passo", "vasca"]:
 			m.set_shader_parameter(k, ric[k])
-	for k in _zone.get(zona, {}):
-		m.set_shader_parameter(k, _zone[zona][k])
+	for z in _madri(zona):
+		for k in _zone.get(z, {}):
+			m.set_shader_parameter(k, _zone[z][k])
 	m.set_meta(&"zona", zona)
 	m.set_meta(&"superficie", ric["passo"])
 	_cache[chiave] = m
@@ -144,6 +180,57 @@ static func passo(nome: String) -> StringName:
 ## Il colore medio vero della superficie: per la cottura della luce, le particelle, le schegge.
 static func colore_medio(nome: String) -> Color:
 	return ricetta(nome).get("tinta", Color(0.5, 0.5, 0.5))
+
+
+## Un materiale semplice col colore medio e la ruvidita' della ricetta, senza texture: quello che resta nei modelli importati e
+## quello che si cuoce nella luce.
+static func nudo(nome: String) -> StandardMaterial3D:
+	var r := ricetta(nome)
+	var m := StandardMaterial3D.new()
+	m.resource_name = nome
+	m.albedo_color = r["tinta"]
+	m.metallic = r.get("metallo", 0.0)
+	m.roughness = 0.6
+	return m
+
+
+## VoxelGI legge solo i BaseMaterial3D: uno ShaderMaterial entra BIANCO. Prima di cuocere: var c = Superfici.per_cottura(radice);
+## dopo: Superfici.fine_cottura(c).
+static func per_cottura(radice: Node) -> Array:
+	var tolti := []
+	var nudi := {}
+	for x in radice.find_children("*", "MeshInstance3D", true, false):
+		var mi := x as MeshInstance3D
+		if mi.mesh == null:
+			continue
+		if _nostro(mi.material_override):
+			tolti.append([mi, -1, mi.material_override])
+			mi.material_override = _nudo_di(mi.material_override, nudi)
+		for i in mi.mesh.get_surface_count():
+			var m := mi.get_surface_override_material(i)
+			if _nostro(m):
+				tolti.append([mi, i, m])
+				mi.set_surface_override_material(i, _nudo_di(m, nudi))
+	return tolti
+
+
+static func fine_cottura(tolti: Array) -> void:
+	for t in tolti:
+		if t[1] < 0:
+			t[0].material_override = t[2]
+		else:
+			t[0].set_surface_override_material(t[1], t[2])
+
+
+static func _nostro(m: Material) -> bool:
+	return m is ShaderMaterial and m.has_meta(&"zona")
+
+
+static func _nudo_di(m: ShaderMaterial, nudi: Dictionary) -> StandardMaterial3D:
+	if not nudi.has(m):
+		nudi[m] = nudo(m.resource_name)
+		nudi[m].albedo_color = m.get_shader_parameter(&"tinta")
+	return nudi[m]
 
 
 ## Mette le superfici nuove su tutte le mesh sotto `radice` il cui materiale importato ha una ricetta. `salta`: nomi da lasciare.
@@ -175,12 +262,13 @@ static func piani(mi: GeometryInstance3D, quote: Array) -> void:
 	mi.set_instance_shader_parameter(&"piani", _quattro(quote))
 
 
-## La riga del mare in una zona: da una a quattro quote nel mondo (m), la prima e' quella viva. [] la toglie.
-static func marea(zona: String, quote: Array, forza := 1.0) -> void:
+## La riga del mare in una zona: da una a quattro quote nel mondo (m), la prima e' quella viva. [] la toglie. Se la nave si e'
+## allagata storta: `pende` = metri di salita per metro lungo x e z, misurati da `da`.
+static func marea(zona: String, quote: Array, forza := 1.0, pende := Vector2.ZERO, da := Vector3.ZERO) -> void:
 	var v := Vector4(-1000, -1000, -1000, -1000)
 	for i in mini(quote.size(), 4):
-		v[i] = quote[i]
-	zona_imposta(zona, {&"marea": v, &"marea_forza": forza})
+		v[i] = quote[i] - pende.dot(Vector2(da.x, da.z))
+	zona_imposta(zona, {&"marea": v, &"marea_forza": forza, &"marea_pende": pende})
 
 
 ## Quanto e' arrivata lei in una zona, 0..1. Falla salire solo quando il giocatore non guarda.
@@ -188,9 +276,29 @@ static func presenza(zona: String, valore: float) -> void:
 	zona_imposta(zona, {&"presenza": clampf(valore, 0.0, 1.0)})
 
 
+## La memoria cotta di una zona (addons/superfici/memorie/<zona>.tres). `dove` = posizione nel mondo della radice della zona
+## (le zone non sono girate).
+static func memoria_di(zona: String, dove := Vector3.ZERO) -> bool:
+	var f := "res://addons/superfici/memorie/%s.tres" % zona.replace("/", "_")
+	if not NUOVE or not ResourceLoader.exists(f):
+		return false
+	var m: MemoriaZona = load(f)
+	memoria(zona, volume_di(m), AABB(m.minimo + dove, m.misura))
+	return true
+
+
 ## La memoria di una zona: volume 3D e la scatola che copre nel mondo.
 static func memoria(zona: String, volume: Texture3D, scatola_mondo: AABB) -> void:
 	zona_imposta(zona, {&"memoria": volume, &"mem_min": scatola_mondo.position, &"mem_misura": scatola_mondo.size})
+
+
+## "interni/corridoio" -> ["interni", "interni/corridoio"]: una stanza prende quello della sua zona, poi il suo.
+static func _madri(zona: String) -> PackedStringArray:
+	var v := PackedStringArray()
+	var pezzi := zona.split("/")
+	for i in pezzi.size():
+		v.append("/".join(pezzi.slice(0, i + 1)))
+	return v
 
 
 ## Un parametro qualunque a tutti i materiali di una zona, anche a quelli che nasceranno dopo.
@@ -200,7 +308,7 @@ static func zona_imposta(zona: String, parametri: Dictionary) -> void:
 	(_zone[zona] as Dictionary).merge(parametri, true)
 	for c in _cache:
 		var m: ShaderMaterial = _cache[c]
-		if m.get_meta(&"zona") == zona:
+		if zona in _madri(m.get_meta(&"zona")):
 			for k in parametri:
 				m.set_shader_parameter(k, parametri[k])
 
@@ -222,6 +330,12 @@ static func _quattro(q: Array) -> Vector4:
 ## Carica la biblioteca (56 MB in memoria video, una volta sola): chiamala durante un caricamento per non farlo al primo muro.
 static func precarica() -> void:
 	_biblioteca()
+
+
+## Una maschera della biblioteca: rumore, colature, fili.
+static func maschera(nome: StringName) -> Texture2D:
+	_biblioteca()
+	return _maschere[nome]
 
 
 static func _biblioteca() -> void:
@@ -250,21 +364,22 @@ static func scatola(misure: Vector3) -> ArrayMesh:
 	b.size = misure
 	var m := ArrayMesh.new()
 	m.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, b.get_mesh_arrays())
-	return con_bordi(m)
+	return conbordi(m)
 
 
 ## La mesh coi triangoli separati e, in CUSTOM0, la distanza di ogni punto dai tre lati del triangolo (m): positiva se il lato
 ## e' uno spigolo vivo, negativa se e' un angolo rientrante, 9 se e' in piano; w = 1. Solo per l'architettura: 16 byte a vertice.
-static func con_bordi(mesh: Mesh) -> ArrayMesh:
+static func conbordi(mesh: Mesh) -> ArrayMesh:
 	var out := ArrayMesh.new()
 	for s in mesh.get_surface_count():
-		out.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, _bordi(mesh.surface_get_arrays(s)), [], {},
+		out.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, bordi(mesh.surface_get_arrays(s)), [], {},
 				Mesh.ARRAY_CUSTOM_RGBA_FLOAT << Mesh.ARRAY_FORMAT_CUSTOM0_SHIFT)
 		out.surface_set_material(s, mesh.surface_get_material(s))
 	return out
 
 
-static func _bordi(a: Array) -> Array:
+## Gli array di una superficie coi triangoli separati e CUSTOM0 (vedi con_bordi).
+static func bordi(a: Array) -> Array:
 	var V: PackedVector3Array = a[Mesh.ARRAY_VERTEX]
 	var N: PackedVector3Array = a[Mesh.ARRAY_NORMAL]
 	var I := PackedInt32Array()
@@ -341,3 +456,18 @@ static func _lato(a: Vector3, b: Vector3) -> Array:
 	var p := Vector3i((a * 2000.0).round())
 	var q := Vector3i((b * 2000.0).round())
 	return [p, q] if p < q else [q, p]
+
+
+static var _volumi := {}           # MemoriaZona -> ImageTexture3D
+
+
+## Il volume di una memoria di zona: le fette dell'immagine, una sopra l'altra (si fa una volta, sul thread principale).
+static func volume_di(m: MemoriaZona) -> ImageTexture3D:
+	if not _volumi.has(m):
+		var im: Array[Image] = []
+		for z in m.dimensioni.z:
+			im.append(m.fette.get_region(Rect2i(0, z * m.dimensioni.y, m.dimensioni.x, m.dimensioni.y)))
+		var v := ImageTexture3D.new()
+		v.create(Image.FORMAT_RGBA8, m.dimensioni.x, m.dimensioni.y, m.dimensioni.z, false, im)
+		_volumi[m] = v
+	return _volumi[m]

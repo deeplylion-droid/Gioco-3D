@@ -433,7 +433,7 @@ func _risucchiata(m: Medusina, delta: float, zaino: WaterPack) -> void:
 		m.soglia = _rng.randf_range(0.15, 0.85) * maxf(zaino.tank_amount, 1.0)
 		m.scala = 1.0
 		aspirata.emit(b)
-		zaino.prendi_viva(0.8)   # la sua luce resta nella tanica (LanternaViva)
+		zaino.accendi_acqua(0.8)   # la sua luce resta nella tanica (LanternaViva)
 
 
 func _nello_zaino(m: Medusina, zaino: WaterPack) -> void:

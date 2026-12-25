@@ -228,6 +228,9 @@ def pesa(mesh, arm, bocca):
     # pelle più vicina alla mano che alla testa, attorno al polso, segue solo le ossa del braccio, e oltre il polso solo
     # la mano
     _mano_tutta(P, W, nomi, 'R')
+    # (dal 24 dicembre anche la sinistra: preme sul petto e nel fiume si alza sul bordo e sulla chiusa; con un terzo degli artigli
+    # legato alla spina e al petto si stiravano)
+    _mano_tutta(P, W, nomi, 'L')
     for o in bpy.context.selected_objects:
         o.select_set(False)
     gruppi = {}

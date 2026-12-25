@@ -145,6 +145,12 @@ func _memoria() -> void:
 	check(m.scrivi(), "si scrive")
 	var n := MenuMemoria.leggi(f)
 	check(n.aperture == 1 and n.ultima_visita == &"pinna" and n.morti_viste == 7 and n.capitolo_finito and n.viste == ["pinna"], "si rilegge uguale")
+	MenuMemoria.viva = MenuMemoria.leggi("user://prova_menu_viva.cfg")
+	MenuMemoria.viva.percorso = "user://prova_menu_viva.cfg"
+	MenuMemoria.segna_capitolo_finito()
+	check(MenuMemoria.viva.capitolo_finito and MenuMemoria.leggi("user://prova_menu_viva.cfg").capitolo_finito, "la fine del capitolo si scrive, anche col titolo già aperto")
+	MenuMemoria.viva = null
+	DirAccess.remove_absolute(ProjectSettings.globalize_path("user://prova_menu_viva.cfg"))
 	check(is_equal_approx(n.apri(1000000.0 + 86400.0 * 8), 8.0), "otto giorni dopo lo sa")
 	var g := FileAccess.open(f, FileAccess.WRITE)
 	g.store_string("[menu\n???=\u0001")

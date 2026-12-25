@@ -10,8 +10,9 @@ func _initialize() -> void:
 	var args := OS.get_cmdline_user_args()
 	var path := args[0] if args.size() > 0 else "res://tests/test_mechanics.gd"
 	var script: GDScript = load(path)
-	if script == null:
-		printerr("Script di test non trovato: ", path)
+	# (uno script che non compila si carica lo stesso: senza questo il test restava fermo fino al limite di tempo)
+	if script == null or not script.can_instantiate():
+		printerr("Script di test non trovato o che non compila: ", path)
 		quit(2)
 		return
 	var node: Node = script.new()

@@ -17,3 +17,27 @@ file = "test_schermo_vuoto.gd"
 [[test]]
 nome = "test_tubicino: Il pelo che s'inclina verso di lei (build di stupore, interfaccia 3): con la sua acqua nella tanica il liquido"
 file = "test_tubicino.gd"
+
+[[test]]
+nome = "test_notti: Una luna per ogni notte (le dodici date, il muro giusto, la rosa solo vicino all'acqua, restano per la partita)"
+file = "test_notti.gd"
+
+[[test]]
+nome = "test_rimappa: I tasti da cambiare (si scambiano, si salvano, si riaprono), tieni o scatta, i cursori delle comodità"
+file = "test_rimappa.gd"
+
+[[test]]
+nome = "test_didascalie: Ogni suono di pericolo ha la sua, in due lingue, dalla parte giusta"
+file = "test_didascalie.gd"
+
+[[test]]
+nome = "test_camera_stagna: Il passaggio in cui l'acqua che cala è la barra di caricamento, con un disco da 1, 8 e 30 s"
+file = "test_camera_stagna.gd"
+
+[[test]]
+nome = "test_pagine: Riparti da qui, l'album di tutte le partite, il salvataggio di riserva"
+file = "test_pagine.gd"
+
+[[test]]
+nome = "test_traguardi: Quattordici, una volta sola, mai in caccia; la diretta lascia libero il suo angolo"
+file = "test_traguardi.gd"

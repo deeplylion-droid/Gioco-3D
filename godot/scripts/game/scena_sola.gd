@@ -1,7 +1,7 @@
 class_name ScenaSola
 extends Node3D
 ## Quando crede di essere sola (jilly-mente, sezione 4). Chi sta zitto abbastanza a lungo la vede smettere di recitare:
-## affiora cantando, di tre quarti da dietro, immersa fino alle spalle, e fa una cosa sua. Se fai rumore si ferma tutto,
+## affiora cantando, di profilo, immersa fino alle spalle, e fa una cosa sua. Se fai rumore si ferma tutto,
 ## nasconde il giocattolo, ti guarda e fa il sorriso che stava provando; poi l'avviso normale. Se resti zitto fino in
 ## fondo se ne va da sola.
 ## La chiama la mente (ordine &"sola", mente_lei.gd). A mano, per gli scatti e F9: ScenaSola.crea(acqua, marker, &"io_e_te").
@@ -25,6 +25,8 @@ var _fuori := Vector3.BACK
 var _passo := 0
 var _passi: Array = []        # [secondo, Callable]
 var _durata := 14.0
+var _tw := {}
+var _tutta := false
 
 
 ## Falso (null) se adesso non può affiorare lì.
@@ -52,7 +54,7 @@ func _comincia() -> bool:
 	lei.bambola = 1.0
 	lei.pausa.inclinata = 0.0
 	lei.segui_con_la_testa(0.9, 1.0)
-	_guarda(_bordo + Vector3.DOWN * 0.25 - _fuori * 0.7)
+	_guarda(_bordo - _fuori * 0.1)
 	match id:
 		&"io_e_te":
 			_io_e_te()
@@ -65,7 +67,7 @@ func _clip() -> String:
 	return "inseguimento/" + {&"il_sorriso": "prova_sorriso", &"io_e_te": "io_e_te", &"la_nota": "prova_nota", &"la_nanna": "nanna"}.get(id, "affiora")
 
 
-## Il bordo dell'acqua più comodo: lei gli sta davanti e il giocatore la vede di tre quarti da dietro.
+## Il bordo dell'acqua più comodo: lei gli sta davanti e il giocatore la vede di profilo.
 func _trova_il_bordo(g: Node3D) -> void:
 	var c := marker.global_position
 	var p := acqua.pelo_a(marker)
@@ -80,11 +82,11 @@ func _trova_il_bordo(g: Node3D) -> void:
 				continue
 			if (u.position as Vector3).y > p + 0.6 or (u.position as Vector3).y < p - 0.05:
 				break
-			# (voti: a due metri e poco più, e girata di circa 130 gradi rispetto a te)
+			# (voti: a due metri e poco più, e di profilo: si vede l'occhio che si stringe, il petto lo copre l'acqua)
 			var voto := -absf(m * 0.2 - 2.3) * 2.0
 			if g:
 				var a_te := ((g.global_position - c) * Vector3(1, 0, 1)).normalized()
-				voto -= absf(rad_to_deg(d.angle_to(a_te)) - 125.0) / 40.0
+				voto -= absf(rad_to_deg(d.angle_to(a_te)) - 78.0) / 40.0
 			if voto > meglio:
 				meglio = voto
 				_bordo = u.position
@@ -142,24 +144,32 @@ func _io_e_te() -> void:
 
 func _salta(meta: Vector3) -> void:
 	var da := _papera.global_position
-	var tw := _papera.create_tween()
+	var tw := _tween(_papera)
 	tw.tween_method(func(k: float) -> void:
 		_papera.global_position = da.lerp(meta, k) + Vector3.UP * 0.055 * sin(PI * k), 0.0, 1.0, 0.34)
 	tw.tween_callback(func() -> void: Audio.suona(&"gomma_tocca", meta, -14.0))
 	_guarda(meta + Vector3.UP * 0.12)
 
 
+## Un movimento per volta per ogni oggetto: quello nuovo ferma quello di prima.
+func _tween(n: Node3D) -> Tween:
+	if _tw.has(n) and _tw[n]:
+		(_tw[n] as Tween).kill()
+	_tw[n] = n.create_tween()
+	return _tw[n]
+
+
 func _muovi(n: Node3D, meta: Vector3, secondi: float) -> void:
-	n.create_tween().tween_property(n, ^"global_position", meta, secondi).set_trans(Tween.TRANS_SINE)
+	_tween(n).tween_property(n, ^"global_position", meta, secondi).set_trans(Tween.TRANS_SINE)
 
 
 ## Vanno sotto insieme.
 func _insieme(a: Vector3, acq: Vector3) -> void:
 	var giu := acq + Vector3.DOWN * 0.55
-	var tw := _papera.create_tween()
+	var tw := _tween(_papera)
 	tw.tween_property(_papera, ^"global_position", (a + acq) * 0.5 + Vector3.UP * 0.05, 0.6).set_trans(Tween.TRANS_SINE)
 	tw.tween_property(_papera, ^"global_position", giu + _fuori * 0.16, 1.1).set_trans(Tween.TRANS_SINE)
-	var tb := _bambola.create_tween()
+	var tb := _tween(_bambola)
 	tb.tween_interval(0.5)
 	tb.tween_property(_bambola, ^"global_position", giu, 1.2).set_trans(Tween.TRANS_SINE)
 	_guarda(acq + Vector3.DOWN * 0.2)
@@ -167,7 +177,7 @@ func _insieme(a: Vector3, acq: Vector3) -> void:
 
 ## La rimette sul bordo, bagnata.
 func _torna(a: Vector3, acq: Vector3) -> void:
-	var tw := _papera.create_tween()
+	var tw := _tween(_papera)
 	tw.tween_property(_papera, ^"global_position", acq + Vector3.UP * 0.12, 0.8).set_trans(Tween.TRANS_SINE)
 	tw.tween_property(_papera, ^"global_position", a, 0.5).set_trans(Tween.TRANS_SINE)
 	tw.tween_callback(func() -> void: Audio.suona(&"gomma_tocca", a, -12.0))
@@ -236,6 +246,7 @@ func finisci() -> void:
 	if colta:
 		return
 	colta = true
+	_tutta = true
 	finita.emit(true)
 	acqua.immergi(1.8)
 
@@ -276,6 +287,6 @@ func _chiudi() -> void:
 			lei.volto.sorriso(0.0, 0.01)
 			lei.volto.salti = Vector2(2.0, 4.0)
 	# (la paperella resta sul bordo se la scena è finita bene: è figlia dello specchio, non mia)
-	if _papera and is_instance_valid(_papera) and _papera.global_position.y < acqua.pelo_a(marker):
+	if _papera and is_instance_valid(_papera) and not _tutta:
 		_papera.queue_free()
 	queue_free()

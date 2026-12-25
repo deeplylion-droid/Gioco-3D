@@ -24,8 +24,8 @@ const MAT := "res://assets/models/corpo/"
 const IMPUGNATURA := Vector3(0.0028, -0.235, 0.49)
 ## Le posizioni della lancia: dove sta l'impugnatura rispetto alla camera e di quanto è girata (gradi: giù, a sinistra, sul fianco).
 const POSTI := {
-	Lancia.RIPOSO: [Vector3(0.205, -0.205, -0.45), Vector3(-26.0, 24.0, 20.0)],
-	Lancia.CORSA: [Vector3(0.150, -0.235, -0.40), Vector3(24.0, 52.0, 26.0)],
+	Lancia.RIPOSO: [Vector3(0.236, -0.244, -0.46), Vector3(-27.0, 22.0, 17.0)],
+	Lancia.CORSA: [Vector3(0.215, -0.305, -0.45), Vector3(-16.0, 56.0, 10.0)],
 	Lancia.UNA_MANO: [Vector3(0.300, -0.300, -0.42), Vector3(-34.0, 10.0, 26.0)],
 	Lancia.APPESA: [Vector3(0.420, -0.620, -0.05), Vector3(-70.0, 0.0, 30.0)],
 }
@@ -38,11 +38,19 @@ const SEGNO_RIPOSO := 0.04
 static var attivo := true
 @export var lancia_a_riposo := true
 @export var segno := true
+## L'ombra del corpo intero: una lampada alle spalle e il corridoio davanti lo occupi tu.
+@export var ombra_corpo := true
 @export var tempo_riposo := 1.2
 @export var tempo_ozio := 12.0
 
 var player: Player
 var pack: WaterPack
+var gesti: GestiMani
+var strada: ManiStrada
+var prese: PreseMani
+var scala: ManiScala
+var ombra: CorpoOmbra
+var camera_corpo: CameraCorpo
 var braccia: Array[BraccioMano] = []
 var guide: Array[GuidaMano] = []
 var materiali: Array[ShaderMaterial] = []
@@ -85,12 +93,27 @@ static func di(p: Node) -> Corpo:
 
 
 func _ready() -> void:
-	process_priority = 50
+	process_priority = RegiaCamera.PRIORITA + 10      # (dopo la camera: le mani si posano nel suo spazio)
 	_casa = get_parent() as Node3D
 	var n: Node = self
 	while n and not (n is Player):
 		n = n.get_parent()
 	player = n as Player
+	gesti = GestiMani.new(self)
+	gesti.name = "Gesti"
+	add_child(gesti)
+	camera_corpo = CameraCorpo.new(self)
+	camera_corpo.name = "CameraCorpo"
+	add_child(camera_corpo)
+	strada = ManiStrada.new(self)
+	strada.name = "Strada"
+	add_child(strada)
+	scala = ManiScala.new(self)
+	scala.name = "Scala"
+	add_child(scala)
+	prese = PreseMani.new(self)
+	prese.name = "Prese"
+	add_child(prese)
 	for k in Lancia.values():
 		_peso[k] = 1.0 if k == Lancia.MIRA else 0.0
 	_fai_materiali()
@@ -125,10 +148,21 @@ func _ready() -> void:
 	_luce_mano.omni_range = 0.6
 	_luce_mano.omni_attenuation = 0.7
 	add_child(_luce_mano)
+	# (il segnale può arrivare nello stesso _ready del giocatore: ci si collega subito)
+	GameState.player_respawned.connect(func() -> void:
+		# (se il regista ti sveglia lui, TiRimetteAPosto con la destra, la sinistra aspetta)
+		if GameState.last_death_cause == &"medusa":
+			_dopo_la_presa.call_deferred())
 	if player and player.is_node_ready():
 		_aggancia()
 	elif player:
 		player.ready.connect(_aggancia)
+
+
+func _dopo_la_presa() -> void:
+	await get_tree().process_frame
+	if is_inside_tree() and player and player.input_enabled:
+		prese.ti_riporta()
 
 
 func _aggancia() -> void:
@@ -137,6 +171,21 @@ func _aggancia() -> void:
 	_guanto_vecchio(false)
 	if player.has_signal(&"landed"):
 		player.landed.connect(_atterra)
+	_cerca_risveglio.call_deferred()
+	if ombra_corpo and attivo and ResourceLoader.exists(CorpoOmbra.MODELLO):
+		ombra = CorpoOmbra.new()
+		ombra.name = "CorpoOmbra"
+		ombra.segue = player
+		ombra.top_level = true
+		player.add_child.call_deferred(ombra)
+
+
+## Se il livello comincia con lo squalo, le mani recitano con lui.
+func _cerca_risveglio() -> void:
+	if not is_inside_tree():
+		return
+	for n in get_tree().root.find_children("RisveglioSqualo", "RisveglioSqualo", true, false):
+		add_child(ManiRisveglio.new(self, n as RisveglioSqualo))
 
 
 ## Il guanto fuso sull'impugnatura (0.6.1) si vede solo con Corpo.attivo = false.
@@ -294,21 +343,35 @@ func _process(dt: float) -> void:
 	if not attivo:
 		visible = false
 		return
-	visible = true
+	# (nei filmati con un'altra camera le braccia non restano appese nell'aria)
+	visible = _camera != null or player == null or player.camera.current
 	dt = minf(dt, 0.1)
 	_misura_moto(dt)
 	_fiato = fmod(_fiato + dt * lerpf(0.25, 0.55, paura), 1.0)
 	_scegli_lancia(dt)
 	_muovi_lancia(dt)
 	_ozia(dt)
+	_copri_tanica()
 	for g in guide:
 		g.passo(dt)
 	for b in braccia:
 		b.tremito = paura * 0.8
+		b.grilletto = maxf(grilletto, pack.flow if pack and pack.is_spraying else 0.0) if b == braccia[DESTRA] and guide[DESTRA].libera() else 0.0
 		b.passo(dt)
 	_segno(dt)
 	for m in materiali:
 		m.set_shader_parameter(&"bagnato", bagnato)
+
+
+## Un suono del catalogo, se c'è già (quelli delle mani li aggiunge la squadra audio: elenco in consegne/mani.md).
+func suona(nome: StringName, dove: Variant = null, volume := 0.0, tono := 1.0) -> void:
+	var a := get_node_or_null(^"/root/Audio")
+	if a and _suoni().has(nome):
+		a.call(&"suona", nome, dove, volume, tono)
+
+
+static func _suoni() -> Dictionary:
+	return (load("res://addons/audio/catalogo.gd") as Script).get_script_constant_map().get("SUONI", {})
 
 
 func fiato() -> float:
@@ -344,14 +407,10 @@ func _misura_moto(dt: float) -> void:
 
 ## Il rollio della nave (radianti), se c'è chi lo tiene (NaveViva della squadra atmosfera).
 func _rollio_nave() -> Vector2:
-	var n := get_node_or_null(^"/root/NaveViva")
-	if n and n.has_method(&"rollio"):
-		var r: Variant = n.call(&"rollio")
-		if r is Vector2:
-			return r
-		if r is float:
-			return Vector2(r, 0.0)
-	return Vector2.ZERO
+	if player == null:
+		return Vector2.ZERO
+	var g := Basis(Vector3.UP, player.yaw).inverse() * Nave.giu
+	return Vector2(g.x, g.z)
 
 
 func _atterra(_s: StringName, _w: bool, velocita: float) -> void:
@@ -433,6 +492,40 @@ func _muovi_lancia(dt: float) -> void:
 	vm.transform = Transform3D(bs, g - bs * IMPUGNATURA)
 
 
+## La mano nuda sul vetro della tanica (gesto 14, LanternaViva.coperta di meccaniche): il rosa passa nella carne e si vedono
+## le ossa. Quando copre lei, la manica copre anche il segno: sei spento.
+var _copre := false
+
+
+func _copri_tanica() -> void:
+	var l := LanternaViva.attuale
+	var k := l.coperta if l and is_instance_valid(l) else 0.0
+	var g := guide[SINISTRA]
+	if k > 0.02 and not _copre and pack and pack.lance_rig and (g.libera() or strada._attaccata):
+		var t := pack.lance_rig.get_node_or_null(^"Indicatore") as Node3D
+		if t:
+			_copre = true
+			strada._attaccata = false
+			var chi := t.get_instance_id()
+			g.vai(func() -> Transform3D:
+				var tubo := instance_from_id(chi) as Node3D
+				if tubo == null or not tubo.is_inside_tree():
+					return global_transform * braccia[SINISTRA].polso
+				var asse := tubo.global_basis.y.normalized()
+				var via := global_basis.z.normalized()        # verso chi guarda
+				var lato := asse.cross(via).normalized()
+				# il palmo sul vetro dalla parte degli occhi, le dita che girano attorno
+				var b := base_mano((lato * 0.86 + asse * 0.42 - via * 0.12).normalized(), (via + lato * 0.05).normalized())
+				return Transform3D(b, tubo.global_position - b * Vector3(0.0, -0.042, -0.078)), &"barra", LanternaViva.MANO_TEMPO)
+			g.occupa_davanti = false
+	elif _copre and k <= 0.02:
+		_copre = false
+		g.lascia(0.25)
+	materiali[0].set_shader_parameter(&"carne", clampf(l._mostrata * 0.5, 0.0, 1.0) * k + 1.25 * k * clampf(l.litri / 8.0, 0.0, 1.0) * (0.35 + 0.65 * l.batte) * l._accesa if l and _copre else 0.0)
+	if _copre:
+		materiali[0].set_shader_parameter(&"carne_colore", Color(1.0, 0.13, 0.20))
+
+
 ## Quando si prende lo zaino la lancia sale dal basso anche nelle posizioni nuove.
 func _equip_giu() -> Vector3:
 	var t: float = pack.get(&"_equip_t") if pack else 1.0
@@ -467,6 +560,17 @@ func _ozia(dt: float) -> void:
 	if _ozio_fase > 5.6:
 		_ozio_fase = -1.0
 		_ozio = -20.0
+
+
+## Le strette a vuoto del grilletto (*tk tk*): 0-1, si somma all'indice della posa «lancia».
+var grilletto := 0.0
+
+
+func stringi_grilletto() -> void:
+	var tw := create_tween()
+	tw.tween_property(self, ^"grilletto", 1.0, 0.07)
+	tw.tween_property(self, ^"grilletto", 0.0, 0.13)
+	suona(&"grilletto_vuoto", null, -6.0)
 
 
 func guarda_polso() -> void:
