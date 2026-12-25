@@ -144,6 +144,15 @@ func _dentro(ris: Node) -> void:
 	await _secondi(1.5)
 
 
+## Vero per chi si muove da solo: un bambino vivo (e quello che ha in mano), o un nodo col meta «si_muove».
+func _si_muove(n: Node) -> bool:
+	while n != null:
+		if n is Bambino or n.has_meta(&"si_muove"):
+			return true
+		n = n.get_parent()
+	return false
+
+
 ## Quello che si vede delle stanze: luci, geometrie e materiali, nodo per nodo.
 func _impronta(ris: Node) -> Dictionary:
 	var out := {}
@@ -162,6 +171,9 @@ func _impronta(ris: Node) -> Dictionary:
 				out[kf] = int(out.get(kf, 0)) + 1
 				continue
 			var k := _percorso(ris, n)
+			if _si_muove(n):      # (respira, dondola: dove sta dipende dal momento; conta che ci sia)
+				out[k] = "si muove"
+				continue
 			var v := "vis=%s pos=%s rot=%s scala=%s" % [(n as Node3D).is_visible_in_tree(), t.origin.snapped(Vector3.ONE * 0.001),
 				t.basis.get_euler().snapped(Vector3.ONE * 0.001), t.basis.get_scale().snapped(Vector3.ONE * 0.001)]
 			if n is Light3D:

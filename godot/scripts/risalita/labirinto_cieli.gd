@@ -2,7 +2,7 @@ class_name LabirintoCieli
 extends Node3D
 ## Il labirinto dei cieli dipinti (docs/visione/reparti/risalita_fiume.md, 10): fra l'approdo e la porta del personale, nell'ala nord
 ## del capannone. Un palco di griglia a [constant PALCO] m, l'acqua sotto, quinte alte 2,7 m. Coordinate del nodo Fiume. Lo costruisce
-## fiume_gioco.gd quando [member attivo] è vero (spento finché non è finito: vedi docs/visione/consegne/fiume.md).
+## fiume_gioco.gd quando [member attivo] è vero. Falso: la porta torna accanto all'approdo, com'era fino alla 0.7.0.
 ##
 ##      A    B    C    D       nord in alto (-Z); cella 2,58 x 2,57 m
 ##  9  [v]<-[<]<-[<]   .       si entra da C1, si esce in fondo ad A
@@ -18,8 +18,8 @@ extends Node3D
 ## Gli incroci sono i nodi Incrocio1..4: FoglioVero e FoglioFalso (al 3 solo Foglio), Cella, VarcoSbagliato, Boccaporto; al 4 anche
 ## Bambino, dietro la grata. I fogli, il bambino e la logica li monta racconto: scripts/racconto/falsi/incroci_labirinto.gd.
 
-## LABIRINTO=1 nell'ambiente lo accende per le prove e per il controllo di posizionamento.
-static var attivo := OS.has_environment("LABIRINTO")
+## LABIRINTO=0 nell'ambiente lo spegne, per confrontare.
+static var attivo := OS.get_environment("LABIRINTO") != "0"
 
 const X0 := -40.95
 const Z0 := -5.5
@@ -76,6 +76,15 @@ const FONDALI := [["D1", "C1"], ["B3", "C3"], ["C5", "D5"], ["C7", "D7"]]
 static func centro(cella: String) -> Vector3:
 	var c := "ABCD".find(cella[0])
 	return Vector3(X0 + LX * (c + 0.5), PALCO, Z0 - LZ * (int(cella[1]) - 0.5))
+
+
+## Dall'approdo alla porta del personale per la strada giusta (coordinate del fiume): per i giocatori finti dei test.
+static func a_piedi() -> Array[Vector3]:
+	var out: Array[Vector3] = [Vector3(-34.5, 0, -2.2)]
+	for c: String in STRADA:
+		out.append(centro(c))
+	out.append_array([Vector3(-40.1, 0, -5.9), Vector3(-40.0, 0, -3.0), Vector3(-39.9, 0, 0.0)])
+	return out
 
 
 static func _bordo(a: String, b: String) -> String:
@@ -201,6 +210,7 @@ func _palco() -> void:
 		st.add_vertex(Vector3(q.x * hx, 0, q.y * hz))
 	_acqua = MeshInstance3D.new()
 	_acqua.name = "AcquaSotto"
+	_acqua.set_meta(&"si_muove", true)
 	_acqua.mesh = st.commit()
 	_acqua.position = Vector3(X0 + hx, PELO, Z0 - hz)
 	add_child(_acqua)
@@ -419,6 +429,7 @@ func _luci() -> void:
 		l.distance_fade_enabled = true
 		l.distance_fade_begin = 22.0
 		l.distance_fade_length = 5.0
+		l.set_meta(&"risveglio_ignora", true)      # (si tara com'è, comunque si carichi la stanza)
 		add_child(l)
 		var lamp := (load("res://assets/fiume_lento/lampada_capannone.glb") as PackedScene).instantiate() as Node3D
 		lamp.name = "LampadaCielo%d" % i

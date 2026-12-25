@@ -47,7 +47,8 @@ const VARCHI := [
 	["risalita: il corridoio fino alla porta del capannone", "inizio",
 		[Vector3(-4.9, -5.4, 49.2), Vector3(-4.9, -5.4, 66.0), Vector3(-7.6, -5.4, 66.0)]],
 	["risalita: dall'approdo all'infermeria (porta di servizio, porta sud)", "inizio",
-		[Vector3(-35.0, -5.4, 54.0), Vector3(-35.0, -5.4, 46.6)]],   # (1 m dentro l'infermeria, prima del carrello)
+		[Vector3(-35.0, -5.4, 52.1), Vector3(-35.0, -5.4, 46.6)]],   # (di qua dalla grata: la strada dall'approdo è il labirinto dei cieli, test_labirinto_cieli)
+		# (arriva 1 m dentro l'infermeria, prima del carrello)
 	["risalita: l'infermeria, dalla porta sud per il centro della stanza alla porta nord", "inizio",
 		[Vector3(-35.0, -5.4, 47.6), Vector3(-34.8, -5.4, 46.4), Vector3(-36.6, -5.4, 44.8), Vector3(-38.8, -5.4, 42.4)]],
 	["risalita: dalla porta nord dell'infermeria nella stanza delle pozze (si apre col pulsantone)", "aperte",

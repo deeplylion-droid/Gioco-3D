@@ -2622,6 +2622,19 @@ var dati_pile := {}
 var pile_salvate: Resource
 
 
+## La fila dell'imbarco a piedi, dall'ingresso alla cabina (coordinate del fiume), girando a destra del bagnino in coda (BagninoInFila, a
+## 11,7 m, dove una transenna è caduta): per i giocatori finti dei test.
+static func fila_a_piedi() -> Array[Vector3]:
+	var da := Vector3(INGRESSO_X, 0, Z0 + 1.0)
+	var dir := (FINE_FILA - da).normalized()
+	var destra := dir.cross(Vector3.UP).normalized()
+	var out: Array[Vector3] = []
+	for q: Vector2 in [Vector2(10.0, 0.2), Vector2(10.9, 0.9), Vector2(12.4, 0.9), Vector2(13.4, 0.1)]:
+		out.append(da + dir * q.x + destra * q.y)
+	out.append(FINE_FILA)
+	return out
+
+
 ## Le pile a sud dell'approdo stanno dove adesso c'è la Galleria: nel file restano, qui si saltano.
 static func _senza_galleria(d: Dictionary) -> Dictionary:
 	var out := d.duplicate()
@@ -3139,7 +3152,10 @@ func _imbarco() -> void:
 			if _randf() < 0.12:
 				# una transenna caduta
 				var t := _metti("transenna", tp + lato * sgn * 0.5, rot + _randf_range(-20.0, 20.0))
-				t.rotation_degrees.x = 88.0
+				# (sempre verso fuori: cadendo tutte dallo stesso verso, quelle di un lato finivano 70 cm dentro il passaggio e
+				# qualche sorteggio chiudeva la fila; collaudo, 24 dicembre)
+				var cade := signf((Basis(Vector3.UP, deg_to_rad(t.rotation_degrees.y)) * Vector3.BACK).dot(lato * sgn))
+				t.rotation_degrees.x = 88.0 * cade
 				_a_terra(t)   # (prima a 27 cm a occhio: restava 5 mm sopra il pavimento)
 				# a terra anche lei ferma i piedi (prima ci si passava attraverso)
 				var fc := CollisionShape3D.new()
