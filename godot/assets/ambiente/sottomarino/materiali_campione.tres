@@ -224,6 +224,7 @@ shader_parameter/quanto = null
 shader_parameter/sopra = null
 shader_parameter/canale = 3.7
 shader_parameter/lei_dove = null
+shader_parameter/filo = null
 shader_parameter/lei_colore = null
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_5crk8"]

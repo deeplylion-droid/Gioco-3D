@@ -13,6 +13,8 @@ uniform float sopra = 0.0;
 uniform float canale = 3.7;
 /** lei: di lato (m), la strada (m), quanto si vede */
 uniform vec3 lei_dove = vec3(0.0, -1000.0, 0.0);
+/** il filamento che ti supera: di lato (m), da dove e fin dove (m di strada), quanto si vede */
+uniform vec4 filo = vec4(0.0);
 uniform vec3 lei_colore : source_color = vec3(1.0, 0.24, 0.55);
 varying vec2 dove;
 vec2 pendenza(vec2 p, float t) {
@@ -67,6 +69,15 @@ void fragment() {
 		float code = fili * fili * smoothstep(0.3, 1.0, l) * (1.0 - smoothstep(0.5, lunghi, l)) * 0.22;
 		float alone = exp(-l * l * 0.36) * 0.16;
 		luce = lei_colore * (campana + code + alone) * lei_dove.z;
+	}
+	if (filo.w > 0.001) {
+		// un nastro sotto il pelo: serpeggia, si assottiglia verso la punta, coi bordi storti dalle onde
+		float k = clamp((dove.y - filo.y) / max(filo.z - filo.y, 0.01), 0.0, 1.0);
+		float centro = filo.x + (sin(dove.y * 1.15 - t * 3.2) * 0.30 + sin(dove.y * 2.3 - t * 4.1) * 0.10) * (1.0 - 0.4 * k);
+		float largo = mix(0.24, 0.09, k * k);
+		float lat = (dove.x + s.x * 0.9 - centro) / largo;
+		float lungo = smoothstep(filo.y, filo.y + 1.5, dove.y) * (1.0 - smoothstep(filo.z - 0.5, filo.z + 0.1, dove.y + s.y));
+		luce += lei_colore * (exp(-lat * lat) * 0.42 + exp(-lat * lat * 0.10) * 0.10) * lungo * filo.w;
 	}
 	luce += lei_colore * orlo * 0.05;
 	EMISSION = luce * (1.0 - fres) * (1.0 - 0.5 * schiuma);

@@ -13,6 +13,8 @@ static var fuori_vista := false
 static var occhio_visto := false
 ## La volta che ti supera sott'acqua e ti aspetta davanti (MosseTunnel): una a partita.
 static var davanti_visto := false
+## Il filamento che ti supera sotto il pelo, verso il portello (MareEntra): una volta a partita.
+static var filo_visto := false
 
 
 ## Una partita nuova (GameState.reset_progress).
@@ -21,3 +23,4 @@ static func azzera() -> void:
 	fuori_vista = false
 	occhio_visto = false
 	davanti_visto = false
+	filo_visto = false

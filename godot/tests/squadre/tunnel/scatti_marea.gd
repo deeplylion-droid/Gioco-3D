@@ -2,6 +2,7 @@ extends "res://tests/squadre/tunnel/giro_mare.gd"
 ## L'acqua che sale dopo l'àncora, dagli occhi di chi corre verso il portello: il tunnel da s 485 in poi, coi suoi lumi,
 ## l'approdo e il portello (tutto intero llvmpipe non lo tiene).
 ##   tools/scatto_sicuro.sh res://tests/squadre/tunnel/scatti_marea.gd cartella=/tmp/marea [preset=basso] [viste=nome,nome]
+## corsa=1: il filamento che ti supera, un fotogramma ogni 0,15 s con la camera che corre a 5,8 m/s e guarda dritto.
 
 ## [s, di lato, alto, s guardata, di lato, alto, campo, secondi dal vetro rotto, quanto dietro è lei]
 const POSTI := {
@@ -51,7 +52,9 @@ func _run() -> void:
 	for i in 100:
 		await get_tree().process_frame
 	sala.lei_tunnel.insegui()
-	var viste := String(o.get("viste", "tutte")).split(",")
+	if o.has("corsa"):
+		await _corsa(cartella)
+	var viste := String(o.get("viste", "nessuna" if o.has("corsa") else "tutte")).split(",")
 	for nome: String in POSTI:
 		if not ("tutte" in viste or nome in viste):
 			continue
@@ -76,3 +79,38 @@ func _run() -> void:
 		print("salvato ", nome, " acqua sopra la banchina ", snappedf(e.alta(v[0]), 0.01), " rosa a s ", snappedf(e._rosa_s, 0.1))
 	print("SCATTI: finito")
 	OS.kill(OS.get_process_id())
+
+
+func _corsa(cartella: String) -> void:
+	const PASSO := 1.0 / 60.0
+	var e := sala.entra
+	preload("res://scripts/game/stato_tunnel.gd").filo_visto = false
+	sala.lei_stato = SalaSottomarino.Lei.INSEGUE
+	sala._v_bersaglio = 5.8
+	e.azzera(400.0)
+	e._rompi()
+	var s := 509.0          # (dove sei quando il vetro si rompe, se corri)
+	var t := 0.0
+	var n := 0
+	var occhi: Camera3D = giocatore.get(&"camera")
+	cam.fov = float(Grafica.valore("fov"))
+	while n < 16 and s < 548.0:
+		s += 5.8 * PASSO
+		var p := sala._al(sala.punto(s), sala.destra(s), Vector2(-4.7, sala.piano + 1.62))
+		cam.look_at_from_position(p, p + sala.direzione(s) * 5.0)
+		giocatore.global_position = p - Vector3(0, 1.6, 0)
+		occhi.global_transform = cam.global_transform
+		sala._s_bersaglio = s
+		sala.lei_s = s - 10.0
+		e._process(PASSO)
+		if e._filo_t < 0.0:
+			continue
+		t += PASSO
+		if t >= 0.15 * (n + 1) - 0.001:
+			n += 1
+			sala._metti_lei(0.05)
+			for i in 3:
+				await get_tree().process_frame
+			await RenderingServer.frame_post_draw
+			get_viewport().get_texture().get_image().save_jpg(cartella.path_join("corsa_%02d.jpg" % n), 0.93)
+			print("salvato corsa ", n, " s ", snappedf(s, 0.1), " filo ", snappedf(e._filo_k, 0.01))
