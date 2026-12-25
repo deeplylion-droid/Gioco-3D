@@ -57,6 +57,16 @@ func _run() -> void:
 
 	print("1. La discesa")
 	check(sc.fase == ArrivaDalloScivolo.Fase.NERO, "entrando: nero")
+	var rosse := []
+	for l: Light3D in level.find_children("luce_emergenza_*", "OmniLight3D", true, false) + level.find_children("RossaBassa*", "Light3D", true, false):
+		if l.visible and (level.get_node(^"Sala").is_ancestor_of(l) or l.get_parent() is LuciSalaRegia):
+			rosse.append(l)
+	var somma := func() -> float: return rosse.reduce(func(t: float, l: Light3D) -> float: return t + l.light_energy, 0.0)
+	await _fisica(20)
+	check(rosse.size() == 13 and somma.call() < 0.01, "nel nero le rosse sono spente (%d, energia %.2f)" % [rosse.size(), somma.call()])
+	var suonati := []
+	var ascolta := func(n: StringName, _d: Variant) -> void: suonati.append(n)
+	Audio.suono_partito.connect(ascolta)
 	var inizio := Engine.get_physics_frames()
 	var fuori := 0
 	var doppie := 0
@@ -80,6 +90,11 @@ func _run() -> void:
 	check(absf((tonfo - toc) / 60.0 - 5.6) < 1.2, "la discesa dura circa cinque secondi (%.1f)" % ((tonfo - toc) / 60.0))
 	check(visto_rosso > 60 and fuori == 0 and doppie == 0, "la luce è sempre dentro il tubo (%d fotogrammi, %d fuori, %d)" % [visto_rosso, fuori, doppie])
 	check(cupola == 0.0, "e intanto la cupola tace (%.2f)" % cupola)
+	check(suonati.has(&"giunto_tubo") and suonati.has(&"plastica_flette") and suonati.has(&"tuffo") and suonati.has(&"lei_risata_due"), "si sente: toc, plastica, tonfo, risata")
+	check(nomi.find(&"tonfo") < nomi.find(&"ride") and fatti[nomi.find(&"ride")][1] - tonfo > 20, "ride dopo il tonfo, non insieme")
+	Audio.suono_partito.disconnect(ascolta)
+	await _fisica(90)
+	check(somma.call() > 250.0, "caduta lei, le rosse sono tornate (energia %.1f)" % somma.call())
 	await _fisica(30)
 	check(buio.stato == LeiSalaAlBuio.Stato.GIRO and a.in_giro(), "caduta nella vasca, il giro comincia")
 	check(a.acque_extra.is_empty(), "e i tubi non sono più acqua")
@@ -102,10 +117,21 @@ func _run() -> void:
 	print("3. A metà")
 	sc.ferma()
 	a.lascia()
-	await _fisica(5)
-	if a.fase == AcquaDiLei.Fase.LONTANA and sc.comincia(a, a.pelo):
-		await _fisica(200)
+	buio.set_physics_process(false)
+	for i in 600:
+		await get_tree().physics_frame
+		if a.fase == AcquaDiLei.Fase.LONTANA and a.puo_venire():
+			break
+	var ripartita: bool = sc.comincia(a, a.pelo)
+	check(ripartita, "la discesa si può rifare per interromperla (fase %d, puo_venire %s)" % [a.fase, a.puo_venire()])
+	if ripartita:
+		for i in 200:
+			sc.passo(1.0 / 60.0)
+			await get_tree().physics_frame
+		check(sc.fase == ArrivaDalloScivolo.Fase.ROSSO, "si interrompe mentre è nel tubo")
 		sc.ferma()
 		check(not sc._luce.visible and a.acque_extra.size() < 3, "uscendo a metà si spegne tutto")
+		await _fisica(40)
+		check(somma.call() > 250.0 and sc._rosse.is_empty(), "e le rosse tornano com'erano (energia %.1f)" % somma.call())
 	print("RISULTATO: %d controlli ok, %d falliti" % [_ok, _ko])
 	get_tree().quit(1 if _ko else 0)
