@@ -74,6 +74,7 @@ func _seguipersona() -> void:
 	spot.light_size = 0.05
 	spot.shadow_enabled = true
 	spot.shadow_bias = 0.04
+	spot.set_meta(&"grafica_priorita_ombra", 0)   # (è la luce della scena: ombra e iride anche al preset basso)
 	spot.light_projector = _iride()
 	spot.light_volumetric_fog_energy = 0.22
 	add_child(spot)
@@ -249,8 +250,6 @@ func _fai_sipario() -> void:
 	_mat_sipario.set_shader_parameter("misura", q.size)
 	sipario.material_override = _mat_sipario
 	sipario.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	Strati.metti(sipario, WaterBody.WATER_LAYER >> 1 | 1)
-	Strati.metti(sipario, 1)
 	add_child(sipario)
 	# il tubo forato da cui cade
 	var t := PezziVasca.cylinder(self, 0.07, 20.9, Vector3(0.05, ReteShow.PELO + 7.5, -12.75), _ferro(), "TuboSipario")
@@ -364,6 +363,15 @@ func _chi_sta_sotto() -> void:
 		n.visible = sotto
 	for c in _lavati:
 		c[0].visible = not sotto
+	# dalla galleria non si vedono la platea, il palco e lo specchio di sopra
+	if zona and zona.pronta:
+		zona.pubblico.visible = not sotto
+		zona.campane.visible = not sotto
+		for k in zona.casse:
+			zona.casse[k].visible = not sotto and (k != "A" or zona.rete.casse_vive["A"])
+		var specchio: Node = zona.acque["Vasca"].get(&"_planar")
+		if specchio:
+			specchio.viewport.render_target_update_mode = SubViewport.UPDATE_DISABLED if sotto else SubViewport.UPDATE_ALWAYS
 	if zona and zona.arredo and zona.arredo.nido:
 		for n in zona.arredo.nido:
 			n.visible = sotto
@@ -457,7 +465,7 @@ func _scrivi() -> void:
 		o.visible = corrente > 0.01
 	var fila: bool = zona != null and zona.pubblico != null and zona.pubblico.in_piedi
 	_fila.visible = fila and corrente > 0.01
-	_fila.light_energy = 9.0 * corrente if fila else 0.0
+	_fila.light_energy = 14.0 * corrente if fila else 0.0
 	riflesso.light_energy = move_toward(riflesso.light_energy, 1.5 * riflesso_a, 0.03)
 	riflesso.visible = riflesso.light_energy > 0.01
 	for o in _mare:

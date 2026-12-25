@@ -1,11 +1,11 @@
 [gd_resource type="ShaderMaterial" format=3]
 
-[ext_resource type="Shader" path="res://assets/show/sipario_acqua.gdshader" id="1_np6wf"]
+[ext_resource type="Shader" path="res://assets/show/sipario_acqua.gdshader" id="1_flfvo"]
 
 [resource]
 resource_name = "campione"
 render_priority = 0
-shader = ExtResource("1_np6wf")
+shader = ExtResource("1_flfvo")
 shader_parameter/apertura = null
 shader_parameter/tinta = null
 shader_parameter/luce_dietro = null

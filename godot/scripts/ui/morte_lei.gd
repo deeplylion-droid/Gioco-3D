@@ -134,6 +134,9 @@ func _una_volta(id: StringName) -> bool:
 ## La camera al secondo [param t] della presa.
 func passo(t: float) -> Transform3D:
 	var posa := _da
+	# (chiamare una funzione di uno script su un oggetto liberato chiude il gioco: la sua zona può sparire a metà presa)
+	if not is_instance_valid(lei):
+		return posa
 	# (dalla seconda morte si comincia a metà: anche la sua clip)
 	if _una_volta(&"clip") and t > 0.3:
 		var ap := lei.find_child("AnimationPlayer", true, false) as AnimationPlayer

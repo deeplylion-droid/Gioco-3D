@@ -533,6 +533,8 @@ def percorso_pieno(nome, tav_terra, tav_muro, tav_piccoli, obs, rnd, tubi=None):
     # (dalla 0.8 nel muro nord di L1 c'è la porta delle Rapide, x 51,0..52,2: davanti non resta niente. Si tolgono dopo
     # averli posati, così il caso va avanti uguale e il resto della strada non cambia)
     _togli(f'{nome}_l1n', obs)
+    # (e via la cassa nell'angolo: lì sopra c'è il foglio del bambino, che si deve vedere fino a terra)
+    _togli(f'{nome}_l1e_7', obs)
     appendi_muro(f'{nome}_l1_m', (X_S1, 4.7), (X_S1, Y_T1), (-1, 0), Z_L1 + 1.55, tav_muro, obs, rnd)
     # rampa F2: roba piccola sui gradini contro il muro nord, appesa ai due muri
     riempi_muro(f'{nome}_f2', (X_S0 - 0.3, Y_T1), (X_F2 + 0.3, Y_T1), (0, -1), 0, tav_piccoli, obs, 0.35, rnd, passo=(0.3, 0.8), zfun=z_f2)

@@ -46,6 +46,7 @@ func _run() -> void:
 	Grafica.salva_su_disco = false
 	Grafica.applica_preset("alto")
 	Grafica.valori["qualita_provata"] = false
+	Grafica.profilo_nuovo = true
 	Grafica.valori["scelta_automatica"] = ""
 	QualitaAutomatica.forza_nei_test = true
 	# (misura finta: "alto" fluido, "ultra" no: la prova sceglie "alto")

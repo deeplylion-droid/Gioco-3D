@@ -27,11 +27,16 @@ func _run() -> void:
 	GameState.save_to_disk = false
 	for da: Vector3 in [Vector3(17.4, -2.4, 25.2), Vector3(31.0, -1.7, 24.2), Vector3(22.4, -2.5, 27.6)]:
 		await _giro(da, da.x < 18.0)
+	print("Con «meno movimento»")
+	Grafica.salva_su_disco = false
+	Preferenze.valore(&"meno_movimento")
+	Preferenze._valori[&"meno_movimento"] = true
+	await _giro(Vector3(17.4, -2.4, 25.2), true, true)
 	print("TEST rapide giro: %d ok, %d KO" % [_ok, _ko])
 	get_tree().quit(1 if _ko else 0)
 
 
-func _giro(da: Vector3, tutto: bool) -> void:
+func _giro(da: Vector3, tutto: bool, ridotto := false) -> void:
 	print("da ", da)
 	var r := Node3D.new()
 	get_tree().root.add_child(r)
@@ -60,12 +65,23 @@ func _giro(da: Vector3, tutto: bool) -> void:
 	var occhio := -INF
 	var presa_l := INF
 	var presa_r := INF
+	var salto := 0.0
+	var giu := 0.0
+	var quando := 0.0
+	var dov_era := Vector3.INF
 	while t < 60.0 and (z.giro.fase != GiroRapide.Fase.NASTRO or z.giro.t < GiroRapide.SU + 0.2):
 		await get_tree().physics_frame
 		t += 1.0 / 60.0
 		if seduto < 0.0 and z.giro.seduto:
 			seduto = t
 		if z.giro.fase == GiroRapide.Fase.GIRO:
+			var g := z.giro.gommone.position
+			if dov_era != Vector3.INF and z.giro.t > 0.2:
+				salto = maxf(salto, g.distance_to(dov_era))
+				if (dov_era.y - g.y) * 60.0 > giu:
+					giu = (dov_era.y - g.y) * 60.0
+					quando = z.giro.t
+			dov_era = g
 			if not tutto and z.giro.t > 1.0:
 				break
 			if z.giro.t > 4.7 and z.giro.t < GiroRapide.TOCCA:
@@ -92,7 +108,8 @@ func _giro(da: Vector3, tutto: bool) -> void:
 	check(seduto > 0.0 and seduto < 11.0, "seduto dopo %.1f s dalla caduta del sole" % seduto)
 	check(not GameState.is_dying, "nessuno muore")
 	if tutto:
-		check(rad_to_deg(gira) < 58.0 and rad_to_deg(gira) > 30.0, "nel gorgo la vista gira al piu' a %.0f gradi al secondo, e gira" % rad_to_deg(gira))
+		check(rad_to_deg(gira) < (24.0 if ridotto else 58.0) and rad_to_deg(gira) > (4.0 if ridotto else 30.0), "nel gorgo la vista gira al piu' a %.0f gradi al secondo, e gira" % rad_to_deg(gira))
+		check(salto < 0.20 and (giu < 2.2 or not ridotto), "il gommone non fa scatti (al piu' %.2f m a fotogramma, scende a %.1f m/s, a %.1f s; scivolo %.1f m)" % [salto, giu, quando, z.giro._scivolo])
 		check(mani > 0.35, "le sue mani restano a %.2f m dagli occhi" % mani)
 		check(occhio < -1.9, "il petto resta al pelo (quota %.2f, il pelo a -2,6)" % occhio)
 		check(presa_l < 0.16 and presa_r < 0.16, "al clic le mani sono sulle fibbie (%.2f e %.2f m)" % [presa_l, presa_r])

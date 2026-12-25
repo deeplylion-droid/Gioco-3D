@@ -1,0 +1,13 @@
+[gd_resource type="ShaderMaterial" load_steps=6 format=3]
+
+[ext_resource type="Shader" path="medusa_radici.gdshader" id="1"]
+[ext_resource type="Texture3D" path="medusa_trama.png" id="2"]
+[ext_resource type="Texture2D" path="tentacoli_base.jpg" id="3"]
+[ext_resource type="Texture2D" path="tentacoli_emissione.jpg" id="4"]
+
+[resource]
+resource_name = "M_radici_bagnata"
+shader = ExtResource("1")
+shader_parameter/trama = ExtResource("2")
+shader_parameter/tex_colore = ExtResource("3")
+shader_parameter/tex_luce = ExtResource("4")

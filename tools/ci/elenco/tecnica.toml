@@ -7,3 +7,15 @@ comando = "python3 tools/ci/fondamenta.py godot"
 nome = "Nessun godot/tests/test_*.gd è rimasto fuori dagli elenchi"
 subito = true
 comando = "python3 tools/ci/test.py controlla"
+
+[[test]]
+nome = "La risoluzione che si adatta da sola: scende, risale, non balla, non conta i caricamenti (tempi finti)"
+file = "test_risoluzione_dinamica.gd"
+
+[[test]]
+nome = "La risoluzione dinamica cambia senza compilare pipeline e senza scatti (Vulkan software)"
+file = "test_risoluzione_pipeline.gd"
+fps = 0
+vulkan = true
+# (con la cache del driver sul disco il secondo giro non ha più scatti e il test non vedrebbe niente)
+ambiente = { MESA_SHADER_CACHE_DISABLE = "true" }

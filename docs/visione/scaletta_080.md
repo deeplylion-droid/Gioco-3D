@@ -27,6 +27,13 @@ Il grafico della tensione è `docs/visione/scatti/jilly-mente/tensione.svg` su `
 - Fra il deposito e la torre almeno 3 minuti. **Qui la scaletta non ci sta:** in mezzo ci sono la sala al buio e la fossa, dove lei è la regola. Leggo il vincolo così:
   3 minuti senza lei prima della torre, cioè dalla fossa (81:00) alla conta (89:36). Se vuol dire altro, va deciso.
 
+## Gli eventi piccoli: quanti sono davvero
+Il test della mente dice 17 eventi a partita (14-20), ma nel catalogo ce ne sono 19 mai costruiti: non danno errori, semplicemente non succedono. Contando solo quelli veri
+sono **circa 11 a partita (8-14)**, più i sei delle quinte, che esistono ma non sono nel catalogo. Deciso dal coordinatore: per la 0.8.0 resta così. Dopo i riscontri
+dell'autore: spegnere nel catalogo quelli non costruiti, aggiungere le quinte, rifare il limite del test sui numeri veri.
+Mai costruiti: disegni 3, deposito 3, infermeria 2 (sedia, negatoscopio), camerini 2, sala al buio 2, torre 2, e uno ciascuno in sala, raccordo, vasca dello show, condotte e
+stazione.
+
 ## Le meraviglie
 Regola del coordinatore: mai due nella stessa stanza a meno di 3 minuti. La fa rispettare il codice: chi vuole una meraviglia chiede `Regista.chiedi_meraviglia(&"nome")`.
 - Prima del blackout, in sala: l'entrata (7:00) e la traversata (9:00) distano 2 minuti. È l'unica eccezione, perché l'entrata è la stanza stessa. L'ombra sulla cupola viene dopo, verso

@@ -53,19 +53,7 @@ func _process(delta: float) -> void:
 		attiva = false
 		return
 	t += delta
-	var k := smoothstep(0.0, durata * 0.36, t)
-	var viso: Vector3 = _lei.call(&"get_eye_position")
-	var platea := zona.to_global(Vector3(0.0, 1.6, 19.5))
-	var avanti := (platea - viso).normalized()
-	var lato := avanti.cross(Vector3.UP).normalized()
-	zona.luci.punto = zona.to_local(viso)
-	# accanto alla sua guancia, un palmo davanti: la platea al centro, l'occhio che entra di lato
-	var stringe := smoothstep(durata * 0.55, durata, t)
-	var arrivo := viso + lato * lerpf(0.95, 0.72, stringe) - avanti * lerpf(0.55, 0.38, stringe) + Vector3.UP * 0.02
-	var pos := _da.origin.lerp(arrivo, k) + Vector3.UP * 0.7 * sin(PI * k)
-	var mira := Basis.looking_at((platea - arrivo).normalized(), Vector3.UP)
-	var b := Basis(_da.basis.get_rotation_quaternion().slerp(mira.get_rotation_quaternion(), smoothstep(durata * 0.12, durata * 0.42, t)))
-	RegiaCamera.scena(&"bis", Transform3D(b, pos))
+	RegiaCamera.scena(&"bis", posa(zona, _lei, _da, t, durata))
 	# DeathSequence aspetta (il suo orologio resta fermo all'inizio) finché la scena non è finita; poi riprende da dove
 	# si chiudono gli occhi: nero, palpebre, lei che canta e ripartenza sono i suoi
 	var ds: Node = GameState._death_sequence
@@ -75,3 +63,28 @@ func _process(delta: float) -> void:
 		elif not _finita:
 			_finita = true
 			ds.set(&"elapsed", 1.0 if ds.get(&"breve") else 1.1)
+
+
+## Dove sta la camera a [param t] secondi della presa (e volta [param lei]): senza stato, così la si guarda anche negli scatti.
+static func posa(zona: Node3D, lei: Node3D, da: Transform3D, t: float, durata: float) -> Transform3D:
+	var k := smoothstep(0.0, durata * 0.36, t)
+	var platea := zona.to_global(Vector3(0.0, 1.6, 19.5))
+	var occhio: Vector3 = lei.call(&"get_eye_position")
+	var avanti := (platea - occhio).normalized()
+	var lato := avanti.cross(Vector3.UP).normalized()
+	zona.luci.punto = zona.to_local(occhio)
+	# presentato l'ospite, si volta: tu guardi la platea, lei guarda te
+	var volta := smoothstep(durata * 0.30, durata * 0.62, t)
+	var piano := Vector3(avanti.x, 0, avanti.z).normalized()
+	lei.look_at(lei.global_position + piano.slerp((lato * 0.55 - piano * 0.80).normalized(), volta), Vector3.UP, true)
+	occhio = lei.call(&"get_eye_position")
+	# la camera si misura dal suo occhio (nella presa è tutta inclinata): prima dietro la spalla, poi l'occhio entra da
+	# sinistra e si avvicina, con la platea sempre al centro
+	var stringe := smoothstep(durata * 0.55, durata, t)
+	var via := lerpf(lerpf(1.55, 0.95, volta), 0.62, stringe)
+	var ang := deg_to_rad(lerpf(34.0, 31.0, stringe))
+	var arrivo := occhio + (lato * sin(ang) - avanti * cos(ang)) * via + Vector3.UP * 0.02
+	var pos := da.origin.lerp(arrivo, k) + Vector3.UP * 0.7 * sin(PI * k)
+	var mira := Basis.looking_at((platea - arrivo).normalized(), Vector3.UP)
+	var b := Basis(da.basis.get_rotation_quaternion().slerp(mira.get_rotation_quaternion(), smoothstep(durata * 0.12, durata * 0.42, t)))
+	return Transform3D(b, pos)
