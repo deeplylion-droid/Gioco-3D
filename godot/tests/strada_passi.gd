@@ -341,3 +341,43 @@ func trova(nome: String, meta: Vector3, secondi := 15.0) -> bool:
 			break
 	check.call(false, "%s: fermo in %s andando a %s%s" % [nome, p.global_position.snapped(Vector3.ONE * 0.01) if p else "(morto)", meta.snapped(Vector3.ONE * 0.01), contro_chi()])
 	return false
+
+
+## Cammina per i punti saltando dove manca il terreno o c'è un gradino (scogli, gommoni). [param casa] dà le coordinate dei punti.
+func salta(nome: String, casa: Node3D, punti: Array, secondi := 9.0) -> bool:
+	for k in punti.size():
+		var meta := casa.to_global(punti[k])
+		var t := 0.0
+		while true:
+			if p == null or GameState.is_dying:
+				molla()
+				check.call(false, "%s: morto andando verso il punto %d" % [nome, k])
+				return false
+			var d := (meta - p.global_position) * Vector3(1, 0, 1)
+			if d.length() < 0.45 and absf(p.global_position.y - meta.y) < 0.55 and p.is_on_floor():
+				break
+			d = d.normalized()
+			p.look_at_point(p.get_eye_position() + d * 5.0)
+			Input.action_press(&"move_forward")
+			var davanti := p.global_position + d * 0.55
+			var g := p.get_world_3d().direct_space_state.intersect_ray(PhysicsRayQueryParameters3D.create(davanti + Vector3.UP * 1.3, davanti + Vector3.DOWN * 3.0, p.collision_mask, [p.get_rid()]))
+			var y: float = g.position.y - p.global_position.y if not g.is_empty() else -3.0
+			if p.is_on_floor() and (y < -0.45 or y > 0.25):
+				Input.action_press(&"jump")
+			else:
+				Input.action_release(&"jump")
+			await passi(1)
+			t += 1.0 / 60.0
+			if t > secondi:
+				molla()
+				check.call(false, "%s: fermo in %s andando verso il punto %d %s%s" % [nome, casa.to_local(p.global_position).snapped(Vector3.ONE * 0.1), k,
+						(punti[k] as Vector3).snapped(Vector3.ONE * 0.1), contro_chi()])
+				return false
+	molla()
+	check.call(true, nome)
+	return true
+
+
+func molla() -> void:
+	for a in [&"move_forward", &"sprint", &"jump", &"spray", &"suck", &"crouch"]:
+		Input.action_release(a)

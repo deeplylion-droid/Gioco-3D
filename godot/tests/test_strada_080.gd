@@ -89,7 +89,7 @@ func _comincia(n: int) -> bool:
 		GameState.reset_progress()
 		get_tree().change_scene_to_file(LEVEL)
 	else:
-		var f := CARTELLA + "dopo_%d.json" % (n - 1)
+		var f := CARTELLA + ("dopo_%d.json" % (n - 1) if OS.get_environment("PEZZO") == "" else "ultimo_%d.json" % n)
 		if not FileAccess.file_exists(f):
 			check(false, "manca il salvataggio del tratto %d (%s)" % [n - 1, f])
 			return false
@@ -118,6 +118,7 @@ func _aspetta_sala() -> bool:
 
 func _salva(n: int) -> void:
 	var d := GameState.salvataggio()
+	DirAccess.copy_absolute(GameState.SAVE_PATH, CARTELLA + "ultimo_%d.json" % n)
 	check(not d.is_empty(), "sul disco c'è il salvataggio (%s, ordine %s)" % [d.get("checkpoint", "?"), d.get("order", "?")])
 	if not d.is_empty() and not _fermo:
 		DirAccess.copy_absolute(GameState.SAVE_PATH, CARTELLA + "dopo_%d.json" % n)
@@ -251,8 +252,240 @@ func _nella_sala_pompe(nome: String, meta: Vector3) -> bool:
 	return await s.trova(nome, tec.to_global(meta))
 
 
+# --- 2. Rapide, fiume, labirinto, infermeria, pozze ----------------------------------------------------------------
+
 func _tratto_2() -> void:
-	check(false, "da scrivere")
+	if _salta_a("rapide") and not (await _alle_rapide() and await _rapide()):
+		return
+	if await _al_fiume() and await _fiume() and await _labirinto() and await _infermeria() and await _pozze():
+		await _alla_porta_degli_artisti()
+
+
+func _mt(nome: String) -> Vector3:
+	return tec.to_global((tec.get_node("Marker/" + nome) as Node3D).position)
+
+
+func _alle_rapide() -> bool:
+	print("Dalla sala pompe al raccordo")
+	var porta := tec.get_node(^"Logica/SalaPompe/Maniglione") as PortaManiglione
+	if not await s.trova("alla porta del ponte", _mt("marker_porta_ponte")):
+		return false
+	await s.usa(porta, func() -> bool: return porta.is_open, 2, 200)
+	check(await s.finche(func() -> bool: return porta.is_open, 60.0), "col maniglione la porta si apre")
+	if _fermo or not await s.vai("su per le due rampe del raccordo", [tec.to_global(Vector3(47.4, 0, 1.4)), tec.to_global(Vector3(51.6, 0, 1.4)),
+			tec.to_global(Vector3(51.6, 0, 0.6)), tec.to_global(Vector3(51.6, 3.625, -6.2)), tec.to_global(Vector3(51.6, 3.625, -7.8))]):
+		return false
+	var inn := level.get_node(^"60_rapide_innesto") as InnestoRapide
+	await s.usa(inn.porta_l1, func() -> bool: return inn.porta_l1.is_open, 2, 200)
+	check(await s.finche(func() -> bool: return inn.porta_l1.is_open and inn.rapide != null, 30.0), "la porta tiepida si apre sulle rapide")
+	return not _fermo
+
+
+func _rapide() -> bool:
+	print("Le rapide")
+	var inn := level.get_node(^"60_rapide_innesto") as InnestoRapide
+	var z := inn.rapide
+	if not await s.salta("dalla porta alla pedana", z, [Vector3(2.6, 0, 0.2), Vector3(2.6, 0, 3.0), Vector3(7.4, 0.6, 3.2), Vector3(10.8, 0.6, 0.6)]):
+		return false
+	check(await s.finche(func() -> bool: return z.lezione.fatta, 25.0), "la lezione della riga del sale")
+	if _fermo or not await s.salta("gli scogli fino a R5", z, PiantaRapide.strada("CUBO")):
+		return false
+	check(await s.finche(func() -> bool: return z.traghetto.fase == TraghettoRapide.Fase.OFFRE, 30.0), "lei spinge il gommone fino allo scoglio")
+	if _fermo or not await s.salta("sul gommone", z, [z.to_local(z.traghetto.gommone.global_position + Vector3.UP * 0.5)]):
+		return false
+	check(await s.finche(func() -> bool: return z.traghetto.fase == TraghettoRapide.Fase.FINITO, 20.0), "e porta di là")
+	if _fermo or not await s.salta("dal gommone al bivio, la cengia", z, [PiantaRapide.scoglio("F0")] + Array(PiantaRapide.strada("ALTA"))):
+		return false
+	if not await s.salta("la gola fino in fondo", z, [Vector3(33.9, -1.35, 19.6), Vector3(31.9, -1.6, 22.4), Vector3(28.2, -2.1, 24.3), Vector3(25.0, -2.4, 25.4)]):
+		return false
+	print("  (gola: le pozze chiuse sono %d)" % z.gola.chiuse())
+	await s.cammina(z.to_global(Vector3(19.5, -2.4, 25.2)), 6.0)
+	check(await s.finche(func() -> bool: return z.giro.seduto, 40.0), "cade il sole e ci si ritrova seduti sul gommone giallo")
+	check(await s.finche(func() -> bool: return z.giro._slacci.enabled, 90.0), "il gorgo e il nastro portano in cima")
+	await s.usa(z.giro._slacci, func() -> bool: return not z.giro.seduto, 4, 40)
+	check(not z.giro.seduto, "si slaccia la cintura con E")
+	await s.passi(30)
+	if _fermo or not await s.vai("sulla terrazza fino alla porta", [z.to_global(Vector3(4.0, 3.6, -7.2)), z.to_global(Vector3(1.0, 3.6, -7.08))]):
+		return false
+	await s.usa(inn.porta_t, func() -> bool: return inn.porta_t.is_open, 2, 200)
+	check(await s.finche(func() -> bool: return inn.porta_t.is_open, 90.0), "la porta della terrazza si apre sul raccordo")
+	return not _fermo
+
+
+## Per chi prova a mano: con PEZZO=fiume nell'ambiente il tratto comincia dal suo pezzo (e dal salvataggio di allora).
+func _salta_a(_pezzo: String) -> bool:
+	return OS.get_environment("PEZZO") == ""
+
+
+func _mr(nome: String) -> Vector3:
+	return (ris.get_node("Marker/" + nome) as Node3D).global_position
+
+
+func _al_fiume() -> bool:
+	print("Il corridoio C2 e la scala del fiume")
+	if OS.get_environment("PEZZO") != "":
+		var inn := level.get_node(^"60_rapide_innesto") as InnestoRapide
+		await s.trova("sulla terrazza", inn.rapide.to_global(Vector3(1.0, 3.6, -7.08)))
+		await s.usa(inn.porta_t, func() -> bool: return inn.porta_t.is_open, 2, 200)
+		await s.finche(func() -> bool: return inn.porta_t.is_open, 90.0)
+	if not await s.vai("dalla terrazza alla porta di servizio", [tec.to_global(Vector3(44.55, 7.25, -7.8)), tec.to_global(Vector3(44.55, 7.25, -5.1)), _mr("PortaC2")]):
+		return false
+	if not await s.vai("giù per la scala fino al capannone", [_mr("CimaScalaFiume"), _mr("FondoScalaFiume"), _mr("PortaFiume")]):
+		return false
+	check(ris.get(&"fiume") != null, "il fiume è caricato")
+	return not _fermo
+
+
+func _fiume() -> bool:
+	print("Il fiume lento, con lo squalo")
+	var casa := ris.get_node(^"Fiume") as Node3D
+	var f := casa.get_node(^"FiumeLento") as FiumeLento
+	if not await s.vai("nel capannone, accanto al bagnino in coda, fino all'imbarco", [(casa.get_node(^"Marker/Ingresso") as Node3D).global_position,
+			(casa.get_node(^"Marker/FineFila") as Node3D).global_position, (casa.get_node(^"Marker/Imbarco") as Node3D).global_position], 25.0):
+		return false
+	await s.usa(f.get_node(^"Ciambella/Sali") as Node3D, func() -> bool: return f.a_bordo())
+	check(f.a_bordo(), "si sale sulla ciambella con E")
+	if _fermo:
+		return false
+	var fuori := [false, 0]
+	f.uscito.connect(func() -> void: fuori[0] = true, CONNECT_ONE_SHOT)
+	f.morso_dallo_squalo.connect(func() -> void: fuori[1] += 1)
+	var p1 := f.get_node(^"Paratia1") as ParatiaFiume
+	var p3 := f.get_node(^"Paratia3") as ParatiaFiume
+	var sq := f.squalo as SqualoFiume
+	var arrivi: FiumeArrivi = casa.get(&"giostra").arrivi
+	var tratti := []
+	for i in 60 * 420:
+		await get_tree().physics_frame
+		if fuori[0] or p == null:
+			break
+		if tratti.is_empty() or tratti.back() != String(f.tratto.name):
+			tratti.append(String(f.tratto.name))
+		var mira := Vector3.INF
+		if sq.stato == SqualoFiume.Stato.ATTACCO:
+			mira = (sq.get(&"_muso") as Node3D).global_position
+		elif arrivi.in_corso == FiumeArrivi.Arrivo.MANO:
+			mira = (arrivi.get_node(^"ManoSulBordo") as Node3D).global_position
+		elif p1.attiva and p1.a_destra and _si_vede(p1.posizione_bersaglio, 18.0):
+			mira = p1.posizione_bersaglio
+		elif p3.attiva and p3.a_destra and _si_vede(p3.posizione_bersaglio, 18.0):
+			mira = p3.posizione_bersaglio
+		if mira != Vector3.INF:
+			Input.action_release(&"suck")
+			p.look_at_point(mira)
+			Input.action_press(&"spray")
+			continue
+		Input.action_release(&"spray")
+		# (niente da colpire: si beve dal fiume. Nella Galleria della nanna non si muove lo sguardo)
+		if String(f.tratto.name) != "Uscita" and _acqua() < 16.0 and f.a_bordo():
+			var avanti := f.tratto.direzione(f.s)
+			p.look_at_point(p.global_position + avanti.cross(Vector3.UP) * 1.6 + Vector3.DOWN * 0.6)
+			Input.action_press(&"suck")
+		else:
+			Input.action_release(&"suck")
+	s.molla()
+	await s.passi(30)
+	check(fuori[0] and p.is_on_floor() and absf(p.global_position.y + 5.4) < 0.15, "in ciambella fino all'approdo (tratti %s, morsi %d, acqua %.0f l)" % [tratti, fuori[1], _acqua()])
+	return not _fermo
+
+
+func _si_vede(q: Vector3, entro := 30.0) -> bool:
+	if p.get_eye_position().distance_to(q) > entro:
+		return false
+	var r := p.get_world_3d().direct_space_state.intersect_ray(PhysicsRayQueryParameters3D.create(p.get_eye_position(), q, Layers.WORLD, [p.get_rid()]))
+	return r.is_empty() or r.position.distance_to(q) < 0.6
+
+
+func _labirinto() -> bool:
+	var casa := ris.get_node(^"Fiume") as Node3D
+	if casa.get(&"labirinto") == null:
+		check(false, "il labirinto dei cieli non c'è")
+		return false
+	return await s.vai("il labirinto dei cieli", LabirintoCieli.a_piedi().map(func(q: Vector3) -> Vector3: return casa.to_global(q)))
+
+
+func _infermeria() -> bool:
+	print("L'infermeria")
+	var inf := ris.get_node(^"Infermeria") as Node3D
+	var porta := ris.get_node(^"Fiume/Marker/PortaPersonale") as Node3D
+	if not await s.vai("per la porta del personale, dentro l'infermeria", [porta.global_position + porta.global_basis.z * 0.8,
+			porta.global_position - porta.global_basis.z * 1.5, inf.to_global(Vector3(1.6, 0, 3.6)), inf.to_global(Vector3(1.8, 0, 1.6)), inf.to_global(Vector3(1.4, 0, 0.4))]):
+		return false
+	var inter := inf.get_node(^"Interruttore") as WaterButton
+	check(await s.spruzza(inter, func() -> bool: return inter.powered, 6.0), "il getto sull'interruttore: torna la luce (restano %.1f l)" % _acqua())
+	if _fermo or not await s.trova("allo schedario", inf.to_global(Vector3(-1.9, 0.0, -0.9))):
+		return false
+	var giusto: CassettoSchedario
+	for c in inf.find_children("Cassetto*", "CassettoSchedario", false, false):
+		if (c as CassettoSchedario).adesivo:
+			giusto = c
+	check(await s.usa(giusto, func() -> bool: return giusto.aperto), "il cassetto con l'adesivo rosa")
+	await s.passi(60)
+	var radio := giusto.find_child("Radiografia", true, false) as Pickup
+	check(await s.usa(radio, func() -> bool: return p.has_item(&"radiografia")), "la radiografia")
+	var neg := inf.get_node(^"Negatoscopio") as Negatoscopio
+	if _fermo or not await s.trova("al negatoscopio", inf.to_global(Vector3(0.3, 0.0, -1.6))):
+		return false
+	check(await s.usa(neg, func() -> bool: return neg.con_radiografia), "la radiografia appoggiata: si contano i puntini")
+	var codice := neg.gruppi_visibili()
+	var cassa := inf.get_node(^"Cassaforte") as CassaforteRotelle
+	if _fermo or not await s.trova("alla cassaforte", inf.to_global(Vector3(2.3, 0.0, -1.05))):
+		return false
+	for i in 3:
+		await s.usa(cassa.rotella(i), func() -> bool: return cassa.aperta_ora or cassa.cifre[i] == codice[i], 14, 12)
+	check(cassa.aperta_ora, "le rotelle su %s aprono la cassaforte" % codice)
+	await s.passi(140)
+	var card := inf.get_node(^"Keycard") as Pickup
+	check(await s.usa(card, func() -> bool: return p.has_item(&"keycard")), "la tessera")
+	check(await s.finche(func() -> bool: return bool(inf.get(&"porta_nord_aperta")), 12.0), "la porta nord si spalanca")
+	await s.passi(170)
+	return not _fermo
+
+
+func _pozze() -> bool:
+	print("La stanza delle pozze")
+	var inf := ris.get_node(^"Infermeria") as Node3D
+	var st := ris.get_node(^"StanzaPozze") as Node3D
+	var e := st.get_node(^"EnigmaPozze") as EnigmaPozze
+	if not await s.trova("alla porta nord", inf.to_global(Vector3(-2.2, 0, -2.4))):
+		return false
+	if not await s.vai("nella stanza delle pozze", [inf.to_global(Vector3(-2.2, 0, -3.8)), st.to_global(Vector3(0, 0, 3.4))]):
+		return false
+	for c: String in EnigmaPozze.GIUSTI:
+		var t: WaterTank = null
+		for q: WaterTank in e.pozze_del_colore(c):
+			if t == null or q.position.z > t.position.z:
+				t = q
+		var davanti := e.to_global(Vector3(e.to_local(t.global_position).x, 0.0, e.passo * 2.5 + 0.6))
+		if not await s.trova("davanti a una pozza %s" % c, davanti):
+			return false
+		Input.action_press(&"suck")
+		for i in 60 * 4:
+			if c in e.svuotando or c in e.tolti:
+				break
+			p.look_at_point(Vector3(t.global_position.x, t.get_surface_global_y(), t.global_position.z))
+			await get_tree().physics_frame
+		await s.passi(12)
+		Input.action_release(&"suck")
+		check(await s.finche(func() -> bool: return c in e.tolti, 10.0), "le pozze %s si svuotano" % c)
+		if _fermo:
+			return false
+	check(await s.finche(func() -> bool: return e.stato == EnigmaPozze.Stato.RISOLTO, 5.0), "i tre colori giusti: la porta stagna si apre")
+	if _fermo or not await s.trova("intorno alle pozze fino alla porta stagna", st.to_global(Vector3(-1.7, 0, -3.4))):
+		return false
+	await s.passi(90)
+	return await s.vai("su per la scala di servizio fino a C3", [st.to_global(Vector3(-1.7, 0, -5.4)),
+			Vector3(_mr("CimaScala").x, 0, st.to_global(Vector3(0, 0, -5.4)).z), _mr("CimaScala"), _mr("PortaC3")])
+
+
+func _alla_porta_degli_artisti() -> void:
+	print("La porta degli artisti")
+	if not await s.trova("davanti alla porta", ZonaQuinte.PORTA + Vector3(0.0, 0.0, -1.1)):
+		return
+	check(await s.finche(func() -> bool: return AttesaZone.e_pronta(&"show_quinte"), 90.0), "le quinte si caricano")
+	await s.passi(90)
+	await s.vai("nei camerini", [Vector3(-18.9, 0, 41.6)])
+	check(int(GameState.snapshot.get("order", 0)) == int(QuinteShow.ORDINI["porta"]), "e il gioco salva dietro la porta")
 
 
 func _tratto_3() -> void:
