@@ -712,14 +712,16 @@ func _quadro() -> void:
 
 ## Il quadro di racconto sul muro, il suo condotto fino al soffitto e la manopola su una piastra lì sotto.
 func _quadro_di_racconto() -> void:
-	_appello = QuadroAppello.nuovo()
+	_appello = QuadroAppello.new()
+	_appello.name = "QuadroAppello"
+	_appello.secondi = LUCI - 0.1
 	add_child(_appello)
 	_appello.position = QUADRO
 	_appello.rotation.y = -PI * 0.5            # (+Z guarda dentro la stazione)
 	var niente := PackedVector3Array()
 	var ferro := Superfici.materiale("zinco", "tunnel", {"tinta": Color(0.30, 0.30, 0.29), "proiezione": 1})
 	var st := _st()
-	var da := QuadroAppello.MISURA.y * 0.5 + 0.30
+	var da := QuadroAppello.ALTO * 0.5
 	var a := alta_a(QUADRO.z + 0.55) - (QUADRO.y - Y) + 0.01
 	sala._scatola(st, niente, Vector3(0.55, (da + a) * 0.5, 0.025), Vector3.RIGHT, Vector3.BACK, Vector3(0.06, a - da, 0.05))
 	# (e un tubo dal quadro alla piastra della manopola)
@@ -963,7 +965,7 @@ func accendi() -> void:
 	_manopola.rotation.z = -0.7
 	Audio.suona(&"rele_clac", QUADRO, -4.0)
 	if _appello:
-		_appello.accendi(LUCI)
+		_appello.corrente()
 	_vai(&"luci")
 	appello.emit()
 
@@ -1023,8 +1025,6 @@ func riparti_da(s: float) -> bool:
 	_rosse.emission_energy_multiplier = 0.0
 	_verde.emission_energy_multiplier = 0.0
 	_interruttore.enabled = true
-	if _appello and s < CP_DENTRO + 1.0:
-		_appello.load_state({})
 	_da_dentro = 0.0
 	_porta_ora = 0.0
 	_porta_meta = 0.0
