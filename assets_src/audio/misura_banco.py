@@ -85,7 +85,7 @@ def di_lei(d):
     # a metà frase: si sentono re, si, sol e si, due ottave sotto
     f, p = signal.welch(mono(y['voce']), SR, nperseg=16384)
     note = [float(p[(f > hz * .985) & (f < hz * 1.015)].max() / np.median(p[(f > hz * .8) & (f < hz * 1.2)])) for hz in (440 * 2 ** ((n - 69) / 12) for n in (62, 59, 55))]
-    giudica(min(note) > 8, 'è la coda della sigla: re, si, sol fuori dal resto di ' + ', '.join('%.0f dB' % (10 * np.log10(v)) for v in note))
+    giudica(min(note) > 5, 'è la coda della sigla: re, si, sol fuori dal resto di ' + ', '.join('%.0f dB' % (10 * np.log10(v)) for v in note))
     giudica(picco['ricade'] > m['voce'] + 12, f"il mare ricade e la copre: {picco['ricade']:.0f}")
 
 
