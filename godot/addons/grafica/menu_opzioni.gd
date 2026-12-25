@@ -16,6 +16,7 @@ const SPIEGA := {
 	"limite_fps": ["Un tetto tiene la scheda più fresca e silenziosa.", 0],
 	"fov": ["Quanto vedi ai lati. Se ti gira la testa, allargalo.", 1],
 	"luminosita": ["Il simbolo nella calibrazione deve appena vedersi: il buio è parte del gioco.", 0],
+	"risoluzione_dinamica": ["Se la scheda non ce la fa, il gioco abbassa da solo la risoluzione e poi la rialza.", 0],
 	"scala_rendering": ["Disegna meno punti e poi ingrandisce: è quello che alleggerisce di più.", 3],
 	"upscaler": ["Come si ingrandisce l'immagine quando la scala è sotto il 100%.", 1],
 	"nitidezza_fsr": ["Quanto si ripassano i contorni dopo l'ingrandimento.", 0],
@@ -208,6 +209,7 @@ func _scheda_immagine(t: VBoxContainer) -> void:
 	_scelta(t, "Sincronia verticale (VSync)", "vsync", ["No", "Sì", "Adattiva", "Mailbox"])
 	_scelta(t, "Limite FPS", "limite_fps", ["Nessuno", "30", "60", "120", "144", "165", "240"],
 		[0, 30, 60, 120, 144, 165, 240])
+	_spunta(t, "Risoluzione dinamica", "risoluzione_dinamica")
 	_cursore(t, "Scala di rendering", "scala_rendering", 0.5, 1.0, 0.01, "%d%%", 100.0)
 	_scelta(t, "Upscaler", "upscaler", ["Bilineare", "AMD FSR 1.0", "AMD FSR 2.2"])
 	_cursore(t, "Nitidezza FSR", "nitidezza_fsr", 0.0, 2.0, 0.05, "%d%%", 50.0, true)
@@ -353,7 +355,10 @@ func _adesivi(t: VBoxContainer) -> void:
 func _chiedi_tasto(azione: StringName, joypad: bool, b: Button) -> void:
 	_aspetta = [azione, joypad, b]
 	b.text = Lingua.t("premi…")
-	spiega("Premi un tasto del joypad. Start per lasciare com'è." if joypad else "Premi un tasto o un bottone del mouse. Esc per lasciare com'è.")
+	if joypad:
+		_scrivi(Lingua.t("Premi un tasto del joypad. %s per lasciare com'è.") % Tasti.nome_evento(Rimappa.evento(&"pause", true)))
+	else:
+		spiega("Premi un tasto o un bottone del mouse. Esc per lasciare com'è.")
 
 
 func _prendi_tasto(e: InputEvent) -> void:

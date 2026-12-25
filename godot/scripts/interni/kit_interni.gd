@@ -30,6 +30,8 @@ const PELLI := {
 	"specchio_appannato": ["specchio_appannato", {"forza": 1.35}],
 	"pelle_moquette": ["pelle_moquette", {}],
 	"stoffa_spugna": ["pelle_stoffa", {}],
+	# gli asciugamani per terra sotto il neon: la stessa spugna, sporca (bianca bruciava)
+	"stoffa_terra": ["pelle_stoffa", {"colore": Color(0.36, 0.345, 0.31), "riga": Color(0.13, 0.26, 0.38)}],
 	"stoffa_coperta": ["pelle_stoffa", {"colore": Color(0.14, 0.27, 0.30), "riccio": 0.5, "disegno": true}],
 	"pelle_legno": ["pelle_legno", {}],
 	"oblo_mare": ["oblo_mare", {"luce": 0.42}],
@@ -134,12 +136,12 @@ static func _semplice(nome: String) -> Material:
 				m.emission = Color(1.0, 0.56, 0.20)
 				m.emission_energy_multiplier = 2.6
 		"tenda_doccia":
-			m.albedo_color = Color(0.66, 0.70, 0.66, 0.90)
+			m.albedo_color = Color(0.43, 0.49, 0.45, 0.93)      # plastica ingrigita: chiara faceva strisce bianche dure
 			m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA_DEPTH_PRE_PASS
-			m.roughness = 0.34
+			m.roughness = 0.58
 			m.cull_mode = BaseMaterial3D.CULL_DISABLED
 			m.backlight_enabled = true
-			m.backlight = Color(0.42, 0.50, 0.48)
+			m.backlight = Color(0.28, 0.34, 0.31)
 		"plastica_rossa", "plastica_gialla", "plastica_arancio", "tazza_turchese", "tazza_rossa", "tazza_verde", "tazza_viola", "tazza_blu":
 			m.albedo_color = {"plastica_rossa": Color(0.55, 0.045, 0.035), "plastica_gialla": Color(0.72, 0.46, 0.05), "plastica_arancio": Color(0.75, 0.24, 0.03),
 				"tazza_turchese": Color(0.08, 0.50, 0.47), "tazza_rossa": Color(0.52, 0.05, 0.04), "tazza_verde": Color(0.13, 0.38, 0.12),
@@ -354,6 +356,15 @@ static func meccanismi(interni: Node3D, ambienti: Node3D) -> void:
 	tocca.name = "Tocca"
 	interni.add_child(tocca)
 	tocca.prepara(interni, ambienti)
+	var semi := SemiRacconto.new()
+	semi.name = "SemiRacconto"
+	interni.add_child(semi)
+	semi.prepara(ambienti)
+	if ambienti.find_child("specchio_spogliatoi", true, false):
+		var sei := SeiSullaPanca.new()
+		sei.name = "SeiSullaPanca"
+		interni.add_child(sei)
+		sei.monta(ambienti, materiale("stoffa_spugna") as ShaderMaterial)
 	_facce(ambienti)
 
 

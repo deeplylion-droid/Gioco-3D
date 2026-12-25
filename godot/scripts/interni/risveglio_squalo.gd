@@ -107,7 +107,7 @@ var _goccia_strato: CanvasLayer
 var _goccia: ColorRect
 var _fiato: ColorRect
 var _ripresa: RipresaRisveglio
-var _prologo: PrologoFoto
+var _prologo: Node3D       # PrologoFoto, poi SpegnimentoTele: prima che parta il tempo della scena
 var _contorno: Node3D
 var _palpebra: ShaderMaterial
 var _pelle_mat: ShaderMaterial
@@ -444,10 +444,18 @@ func _process(delta: float) -> void:
 		_attesa += delta
 		# prima la foto nera, a schermo chiaro; poi il corridoio
 		if (schermo_pronto(get_tree()) or _attesa >= ATTESA_MASSIMA) and (_prologo == null or _prologo.avanza(delta)):
-			_in_attesa = false
+			var foto := _prologo is PrologoFoto
 			if _prologo:
 				_prologo.fine()
 				_prologo = null
+			if foto and SpegnimentoTele.tele(_p):
+				# gli occhi si aprono sul televisore che si spegne; poi lo squalo
+				_prologo = SpegnimentoTele.new()
+				_prologo.name = "SpegnimentoTele"
+				add_child(_prologo)
+				_prologo.prepara(_p)
+				return
+			_in_attesa = false
 		else:
 			# fermo all'inizio della scena: al buio, sdraiato, lui in fondo al corridoio; niente tempo, niente suoni
 			_luci_del_buio()
@@ -1004,8 +1012,19 @@ func _crea_contorno() -> void:
 	piedi = Vector3(piedi.x, 0.0, piedi.z).normalized()
 	var terra := posto.global_position
 	_contorno.global_transform = Transform3D(Basis(piedi, Vector3.UP, piedi.cross(Vector3.UP)), terra + piedi * 0.75 + Vector3.UP * 0.003)
-	_contorno.add_child(Contrassegni.contorno())
-	Contrassegni.orme(_contorno, Vector3(-1.55, 0.0, 0.42), Vector3(-5.3, 0.0, 0.42), true, false)
+	var segno := Contrassegni.contorno()
+	_contorno.add_child(segno)
+	# il corridoio è quasi buio proprio quando ci si alza: il pastello tiene un filo di luce sua
+	var cera := segno.get_active_material(0) as BaseMaterial3D
+	if cera:
+		cera = cera.duplicate() as BaseMaterial3D
+		cera.emission_enabled = true
+		cera.emission = Color(1.0, 0.42, 0.10)
+		cera.emission_texture = cera.albedo_texture
+		cera.emission_operator = BaseMaterial3D.EMISSION_OP_MULTIPLY
+		cera.emission_energy_multiplier = 0.55
+		segno.material_override = cera
+	OrmeBagnate.fila(_contorno, Vector3(-1.45, -0.002, 0.36), Vector3(-5.3, -0.002, 0.36))
 
 
 func _rimetti_tetti(tutti: bool) -> void:

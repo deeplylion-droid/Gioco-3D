@@ -912,3 +912,69 @@ Parole dell'utente (24 dicembre, 19:26 UTC): «Ti ho risposto nel tuo questionar
 Le righe qui sopra vengono dalle note di consegna in `docs/visione/consegne/`, raccolte il 24 dicembre per la 0.7.0. Le voci segnate come spente si accendono con la 0.8.0, dopo una prova dal vivo.
 
 **Contatti segnati come voluti.** Il controllo di posizionamento della 0.7.0 non ha casi aperti; 142 contatti (collari sui tubi, anelli delle tende, legature e simili) sono in `godot/tests/posizionamento_eccezioni.json` come voluti. Li ha approvati il coordinatore per delega del 24 dicembre, col perché di ognuno nel file; la squadra di collaudo ha riletto i 78 aggiunti per questa build e non ne ha contestato nessuno.
+
+
+## La 0.8.0: le scelte prese nella notte del 25 dicembre
+
+Le ha prese il coordinatore, per la delega del 24 dicembre, mentre le squadre costruivano. L'ordine e i minuti di tutto il capitolo sono in `docs/visione/scaletta_080.md`, che è il documento che comanda sul ritmo. Nessuna di queste scelte è stata ancora vista dall'autore.
+
+| Voce | Scelta | Come si torna indietro |
+|---|---|---|
+| Quanto si vede lei nello show | al massimo 100 secondi col corpo vero in vista; la sua ombra sul telo non conta, perché l'ombra è la regola: se c'è, sei al sicuro | i tempi sono in `ReteShow` |
+| Fra lo show e la tessera | 4-5 minuti senza di lei: nel deposito la caccia è all'agnellino, e insegui tu | scaletta |
+| L'agnellino | un alone caldo, mai rosa: il rosa è solo di lei | materiale dell'agnellino nelle zone |
+| L'acqua ricorda | la prima volta dalla spiaggia della sala, dopo la fossa; la piscina si riempie da sola e nessuno lo spiega | `RicordoSala.acceso = false` |
+| La sala riordinata al buio | qualcuno ha rimesso a posto: sdrai accatastati, palma in piedi. La piscina non è piena in quel momento | `OrdineSala.gioco = false`; `piena` è già falso |
+| La grande onda | quando si apre il portone, non subito dopo la fossa | interruttore di atmosfera |
+| La torre e gli scivoli | si accendono insieme la lanterna col temporale, la conta, l'anello di vetro, la foto ricordo, la grata e gli scarichi | `Serpentone.OTTO = false` |
+| La conta | dieci colpi, dieci piani di buio, l'ultimo alla bocca del tubo | `SalaTorre.conta = false` |
+| La seconda fuga del tunnel | lei non canta più. L'avviso sono due segnali insieme: le lampade che si spengono dietro di te e il tamburo delle mani che tace. Restano 2,5 secondi e 8 metri | `Lei.seconda_fuga()` |
+| In curva nel tunnel | lei guadagna terreno come nei rettilinei (prima un errore la frenava) | nessuno: è una correzione |
+| La stazione | il silenzio più lungo del gioco, 60 secondi. Se provi lo zaino, dal vetro risponde lo stesso ritmo | `RegiaZone`, «Bussa» |
+| La bambola alle spalle | se le dai le spalle per 20 secondi, quando ti volti è sul bordo della vasca, a due metri. Una volta sola | interruttore di `BambolaAlleSpalle` |
+| Infermeria: ci si siede | un undicesimo gesto oltre ai dieci di `DECISIONI.md`: la sedia dell'agnello, quando il quadretto chiama te | `TurnoInfermeria.attivo = false` |
+| I lampi delle rapide | il bambino che tira la catena sta in piedi, con le mani davanti al petto. Mai a mezz'aria, mai la catena vicino alla testa: un bambino appeso nel gioco non ci sta | nessuno: è una regola |
+| Il petto di lei | sempre coperto, in ogni posa, luce e scena: nastri fatti dei suoi tentacoli e la giacca | nessuno: è una regola |
+| Quattro passaggi della sala | a ogni ritorno qualcosa è cambiato: la sala riordinata; le due paperelle giganti girate verso di te; la barchetta dove eri fermo; la paperella sulla soglia del portone. Cambia solo quello che non stai guardando | squadra sala |
+| Il menu che ti ricorda | torna diverso a chi ha già giocato, all'alba e dopo il finale | `messa_in_scena = false` |
+| La grande onda, più corta | la cupola resta verde un secondo solo, l'onda passa e se ne va: la traversata dell'inizio aveva già quell'immagine per quindici secondi. Restano il vuoto, il colpo e la lama d'acqua sul pavimento | atmosfera, `nave_onda` |
+| La sala al buio | una sola lampada rossa chiama, quella della strada; le altre più basse o spente. Il collaudo: tutto dello stesso rosso, non si capiva dove andare | luci della sala |
+| La sala riordinata e il ricordo | convivono: si riordina solo a terra (fogli, vetri, sdrai, palma), la piscina la riempie il ricordo | `OrdineSala.piena` falso |
+| Il montacarichi del deposito | la manovella si tiene premuta, undici secondi in tutto; la cabina scende solo mentre giri e il rumore la attira | squadra tecnici |
+| L'apertura | il televisore dello spot, trascinato accanto a te, si spegne quando apri gli occhi; il cavo arancione porta alla tana. Fino agli spogliatoi cammini scalzo, poi trovi le tue scarpe | `TelevisoreTrascinato.acceso`, `ScarpeInFila.scalzo` |
+| Nel tunnel ti supera | una volta a partita si tuffa e ti aspetta più avanti, dove la strada è libera e la si vede. Dopo una morte torna al suo tempo; il primo ingresso tiene la scena del vetro | `MosseTunnel.attive = false` |
+| Sotto la campana | si vedono la radice dei tentacoli e il manubrio, come in una medusa vera | modello di jilly-corpo |
+| La luce di lei sotto la griglia del labirinto | è la sua luce vera, metà di quella dei primi scatti: la rete sui cieli dipinti è più tenue | `labirinto_cieli.gd` |
+| La saracinesca degli spogliatoi (0.7.0) | si apre con una tanica sola e ricade piano. Prima arrivava al 70% e crollava mentre si tornava a riempire: c'era anche nella 0.6.1 | `interni.tscn`, `open_speed`, `close_speed` |
+| Le palme della sala (0.7.0) | tronco ad anelli di plastica, piantato nella terra del vaso | `tools/sala_palma_tronco.py` |
+| La balena sgonfia sul fondo della torre (0.7.0) | tolta: al buio sembrava un corpo steso a terra | `SalaTorre.TOLTI` |
+| Lei nello scivolo rosso | appena entri nella sala al buio le lampade rosse si spengono davvero per due secondi; poi nel tubo scende solo la sua luce, con dentro la sua ombra. Tuffo, una risata, e le rosse tornano | `ArrivaDalloScivolo.nero`, `.suoni` |
+| La lama d'acqua della grande onda | un fronte di schiuma che avanza per un secondo e un velo che specchia le lampade; quando si ritira resta per un attimo una mano di schiuma | `lama_onda.gdshader` |
+| L'agnellino che non resiste | chi lo fissa da vicino per tre secondi, senza mai voltarsi, vede i suoi occhi spegnersi e lui che salta giù. Prima chi non si voltava restava fermo lì | `ParetePeluche.resiste` |
+| La bambola di Jilly in infermeria (0.7.0) | il vestito le arriva alle spalle: anche nella sua bambola il petto è coperto | `tools/bambola_souvenir_corpetto.py` |
+| Il secchio della torre | sulla pedana a -12, sotto un filo d'acqua che cola dalla pedana più alta: ci si riempie la tanica prima dell'ultimo salto, e non finisce. Con una tanica sola i due salti col getto non ci stavano. La conta parte dopo, sullo scivolo | `SalaTorre.mastello = false` |
+| Davanti alla serranda del magazzino | nessuno resta chiuso: senza tessera viene rimessa, e se il deposito non arriva entro 25 secondi il lettore apre lo stesso | `TesseraRubata.PAZIENZA` |
+| Tornare indietro dopo la serranda | superata la serranda il deposito dei premi non c'è più: davanti ai suoi due vani, la bocca dello scivolo e il montacarichi, sono calate due serrandine uguali a quella grande. Prima si vedeva il vuoto e ci si cadeva dentro (collaudo) | `DepositoARichiesta._chiudi_i_vani` |
+| Il riepilogo alla fine del capitolo | tre foto con gli angolini: ieri (la foto nera, finita di svilupparsi), stanotte (quella del flash nella torre) e una ancora nera, che nessuno spiega. Chi ha saltato il flash trova il posto vuoto | `RiepilogoCapitolo._foto`; quello di prima in `scripts/ui/scartati/` |
+| Lei sotto il salto della torre | si accende l'acqua attorno a lei, una macchia morbida che si muove con le onde, non una lampada | `ScarichiTorre.ACQUA_ACCESA`, `.LUCE_VASCA` |
+| La parete ovest della sala | il neon 02 fa ombra come gli altri: senza, la sua luce passava attraverso il tubo e lavava tutto il muro | `LuciSala.SENZA_OMBRA` |
+| La prima cosa che vedi | dopo la foto nera apri gli occhi con la guancia a terra, a mezzo metro dal televisore: l'ultima immagine dello spot, il suo occhio, si schiaccia in una riga e poi in un punto, sul vetro e sul pavimento bagnato insieme. Un battito di ciglia e parte lo squalo. Un secondo e mezzo in più in tutto | `SpegnimentoTele.acceso = false` |
+| Le tue scarpe in fila | un filo di luce calda solo su di loro, con l'ombra a terra; le altre sei restano nel buio | `Scarpe.LUCE` |
+| Il lato destro della vasca dello show | è il retropalco mai smontato: quinte dipinte accatastate, scaletta, corde coi contrappesi, una lampada di guardia blu. Resta scuro. Sul muretto non si cammina: lo spettacolo non si salta | `parete_destra.gd` |
+| Il getto dell'ancora | si sfa in schiuma dove cade davvero, a cavallo del bordo della banchina | `mare_entra.gd` |
+| L'acqua del finale | dopo l'ancora il mare sale: nera e increspata, prima sui gradini, poi sulle banchine, poi sopra le caviglie. Non frena chi corre. Il rosa è solo lei, là sotto, che ti viene dietro sempre più vicina fino al portello; chiuso quello, il buio. Prima c'era ma non si vedeva: i triangoli erano girati al contrario | `MareEntra.SALE`, `.ROSA` |
+| I contatti voluti del controllo di posizionamento | 42, riletti uno per uno: targhette incollate, cinture cucite, il passaggio basso della stazione, tentacoli appoggiati e simili. Ognuno ha il suo perché scritto accanto | `godot/tests/eccezioni_080/*.json` |
+| La qualità automatica | abbassa la risoluzione a gradini invece di togliere luci; non scende sotto «alto» se a due terzi di risoluzione si tengono 40 fotogrammi. Un disegno lo dice, tenendo premuto si torna indietro | opzioni |
+| Gli eventi del Regista mai costruiti | diciannove, restano nel catalogo senza effetto fino ai riscontri dell'autore | catalogo del Regista |
+
+**Regole tecniche nuove.**
+- Niente `GI_MODE_DYNAMIC` su cose grandi o sparse: le barchette della sala facevano ridisegnare al motore tutta la luce di rimbalzo a ogni fotogramma (10,2 secondi su 10,7 nel renderer software).
+- Niente ombre dalle particelle, e niente ombre che cambiano a ogni fotogramma attaccate alla testa di chi gioca.
+- Negli shader, niente `pow` di un valore che può essere negativo e niente coseni senza limite: su una scheda vera danno macchie nere. Lo controlla `shader_rischi.py` del coordinatore.
+- Nel gioco esportato l'uscita chiude il processo di netto dopo aver salvato (`Game.uscita_netta`).
+- Mai chiamare una funzione di script su un oggetto liberato: in Godot 4.7.2 il processo cade, anche nel gioco esportato (`docs/tecnico/chiamate_su_oggetti_liberati.md`).
+- Le prove che devono girare «come gioca chi gioca» accendono `Game.come_nel_gioco`: con `--script` il Regista, «Ti cerca», i gesti delle mani e il risveglio sono spenti, e i difetti che nascono lì non si vedono. Così sono stati trovati lo schermo nero di «Continua» e la saracinesca.
+- Jolt tiene al massimo 32.768 corpi (`max_bodies`; di serie 10.240): oltre, i corpi in più non nascono e le collisioni spariscono senza fermare il gioco.
+- Riducendo i triangoli di un modello, i pezzi lisci e sottili (tronchi, pali, tubi) si tengono fuori dalla riduzione: sono i primi a sparire.
+- Le prove senza schermo (`--headless`) usano un renderer finto che non è protetto fra i thread: ogni tanto una mesh nasce vuota o il processo cade con signal 11 o codice 134. Si legge nel codice di Godot 4.7.2: gli elenchi di mesh, materiali, shader e texture del renderer finto non hanno la protezione (`servers/rendering/dummy/storage/*.h`, `RID_Owner` senza `true`), quelli del renderer vero sì (`renderer_rd/storage_rd/*.h`), e nei log con Vulkan gli stessi errori («already initialized RID») non compaiono mai. Che ogni crash venga da lì è una deduzione: uno senza schermo si rilancia, uno con Vulkan si studia.
+- Chi costruisce una zona a pezzi controlla di essere ancora nella scena prima e dopo ogni fotogramma di pausa: cambiando partenza la costruzione andava avanti fuori dall'albero.

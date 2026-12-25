@@ -45,6 +45,8 @@ func _check(cond: bool, msg: String) -> void:
 
 
 func _run() -> void:
+	# (il furto della tessera e il deposito li provano test_deposito e la strada: qui il lettore si usa subito)
+	RisalitaGioco.deposito_attivo = false
 	Game.pause_on_focus_loss = false
 	GameState.save_to_disk = true
 	var solo := PackedStringArray()
@@ -428,6 +430,7 @@ func _premi_joypad(tasto: JoyButton) -> void:
 
 
 func _continua_da(id: String, chiusura: bool) -> void:
+	RisalitaGioco.deposito_attivo = id == "deposito"     # (chi riparte da lì ha bisogno del suo pavimento)
 	var d := MenuProva.istantanea(id)
 	_check(not d.is_empty(), "%s: l'istantanea si legge" % id)
 	if d.is_empty():
@@ -453,7 +456,7 @@ func _continua_da(id: String, chiusura: bool) -> void:
 		return
 	var pos: Array = d["player"]["position"]
 	var spawn := Vector3(pos[0], pos[1], pos[2])
-	_check(pl.global_position.distance_to(spawn) < 1.5, "%s: il giocatore al checkpoint (a %.2f m)" % [id, pl.global_position.distance_to(spawn)])
+	_check(pl.global_position.distance_to(spawn) < 1.5, "%s: il giocatore al checkpoint (a %.2f m, in %s)" % [id, pl.global_position.distance_to(spawn), pl.global_position.snapped(Vector3.ONE * 0.01)])
 	_check(String(GameState.snapshot.get("checkpoint", "")) == d["checkpoint"], "%s: checkpoint %s" % [id, GameState.snapshot.get("checkpoint", "")])
 	_check(int(GameState.luci) == int(d["luci"]), "%s: luci %d" % [id, GameState.luci])
 	_check(pl.has_item(&"zaino_pompa") and pl.water_pack and pl.water_pack.tank_amount > 0.0, "%s: zaino con l'acqua" % id)
@@ -557,7 +560,7 @@ func _aspetta_ripresa(attesa := true) -> void:
 		await get_tree().process_frame
 		var s := get_tree().current_scene
 		if s and s.scene_file_path != "res://scenes/ui/caricamento.tscn" and s.scene_file_path != TITOLO \
-				and GameState.player and is_instance_valid(GameState.player) and not GameState.is_restoring():
+				and GameState.player and is_instance_valid(GameState.player) and not GameState.is_restoring() and not CodaSala.attiva:
 			break
 	if attesa:
 		for i in 30:

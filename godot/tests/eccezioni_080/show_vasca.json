@@ -1,0 +1,28 @@
+[
+ {
+  "zona": "show",
+  "nodo": "VascaShow/Lei/LeiDelloShow/Modello/Medusa_Scheletro/Skeleton3D/Medusa_Tentacoli",
+  "squadra": "mascotte",
+  "problema": "compenetra",
+  "pos": [
+   -48.31,
+   -0.77,
+   -8.14
+  ],
+  "stato": "voluto",
+  "motivo": "i tentacoli di lei si toccano fra loro sott'acqua, dove partono dallo stesso corpo"
+ },
+ {
+  "zona": "show",
+  "nodo": "VascaShow/Gommone3/Corda",
+  "squadra": "show-vasca",
+  "problema": "compenetra",
+  "pos": [
+   -47.52,
+   -0.24,
+   -8.12
+  ],
+  "stato": "voluto",
+  "motivo": "la corda del gommone pende nell'acqua e sfiora i tentacoli di lei, che si muovono"
+ }
+]

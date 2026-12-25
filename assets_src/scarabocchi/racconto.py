@@ -504,6 +504,13 @@ def fai_orme():
             for dati, suff in ((col, ''), (orm, '_orm')):
                 im = Image.fromarray(dati[:, ::-1].copy() if giraX else dati, 'RGBA')
                 salva(im, 'orma_%s_%s%s.png' % (nome, lato, suff))
+            # il pelo dell'acqua: gonfio, coll'orlo tondo. È quello che prende la luce al buio
+            q = np.clip(acqua, 0, 1)[:, ::-1] if giraX else np.clip(acqua, 0, 1)
+            alto = np.clip(cv2.GaussianBlur(q, (0, 0), 3.0) * 1.5, 0, 1) + 0.30 * cv2.GaussianBlur(q, (0, 0), 1.2)
+            dy, dx = np.gradient(alto * 9.0)
+            nn = np.dstack([-dx, dy, np.ones_like(dx)])
+            nn /= np.linalg.norm(nn, axis=-1, keepdims=True)
+            salva(Image.fromarray(((nn * 0.5 + 0.5) * 255).astype(np.uint8), 'RGB'), 'orma_%s_%s_nrm.png' % (nome, lato))
 
 
 # ------------------------------------------------------------------ le targhette
@@ -711,6 +718,200 @@ def fai_soffitto():
 
 
 FA['soffitto'] = fai_soffitto
+
+# ------------------------------------------------------------------ i disegni falsi
+CIELI = {'alba': ('rosa', 'giallo'), 'giorno': ('azzurro', 'giallo'), 'tramonto': ('arancio', 'rosso'), 'notte': ('blu', 'giallo')}
+# nome: (freccia, cielo, firma, bava). La strada giusta segue il giorno: alba, giorno, tramonto, notte. Un falso sbaglia una cosa sola.
+FOGLI = {
+    'j1_vero': ('su', 'giorno', 'sorriso', False), 'j1_falso': ('destra', 'giorno', 'sorriso', True),
+    'j2_vero': ('destra', 'giorno', 'sorriso', False), 'j2_falso': ('sinistra', 'giorno', 'zoccolo', True),
+    'j3_vero': ('su', 'tramonto', 'sorriso', False), 'j3_falso': ('sinistra', 'tramonto', 'rovescio', True),
+    'j3_prova': ('sinistra', 'tramonto', 'rovescio', True),      # (sotto il falso: la prova venuta male, FoglioStorto)
+    'j4_vero': ('destra', 'notte', 'sorriso', False), 'j4_falso': ('sinistra', 'alba', 'sorriso', False),
+}
+
+
+class FoglioStorto(Foglio):
+    """La mano di chi copia e non sa disegnare: le linee vanno per conto loro, i colori escono dai bordi."""
+
+    def _px(self, pts):
+        return super()._px([(u + 0.035 * math.sin(9 * v + 2.0) + 0.018 * math.sin(31 * v + 17 * u), v + 0.030 * math.sin(8 * u + 1.0) + 0.016 * math.sin(27 * u + 11 * v)) for u, v in pts])
+
+    def forma(self, pts, dentro, bordo, lw=1.0, ang=None):
+        if dentro is not None:
+            c = np.mean(np.array(pts), axis=0)
+            fuori = [tuple(c + (np.array(q) - c) * (1.55 + 0.35 * math.sin(5 * i)) + np.array([0.045, 0.03])) for i, q in enumerate(pts)]
+            self.p.riempi(self._px(fuori), dentro, larg_mm=self.lw * 1.3, passo_mm=self.lw * 1.25, ang=ang)
+        self.riga(pts, bordo, lw * 1.25)
+
+
+def foglio_strada(f, freccia, cielo, firma, bava):
+    """Un A3 in piedi, u da -0.707 a 0.707, v da -1 a 1: l'omino in basso, la strada, in alto la barca sotto il suo cielo."""
+    c1, c2 = CIELI[cielo]
+    # il cielo: tre strisce storte e il suo astro
+    for i in range(4):
+        v = -0.90 + 0.055 * i
+        f.riga(curva([(-0.60, v + 0.02), (-0.2, v - 0.015), (0.2, v + 0.02), (0.60, v - 0.01)]), c1 if i % 2 else c2 if cielo in ('alba', 'tramonto') else c1, 0.9)
+    x = {'alba': -0.42, 'giorno': 0.0, 'tramonto': 0.42, 'notte': 0.36}[cielo]
+    if cielo == 'notte':
+        f.forma(curva([(x - 0.02, -0.80), (x + 0.09, -0.72), (x + 0.07, -0.58), (x - 0.06, -0.54), (x + 0.02, -0.66)], True), 'giallo', 'giallo', 0.7)
+        for u, v in ((-0.45, -0.62), (-0.15, -0.70), (0.10, -0.60)):
+            for a in (0.0, 1.05, 2.1):
+                f.riga([(u - 0.035 * math.cos(a), v - 0.035 * math.sin(a)), (u + 0.035 * math.cos(a), v + 0.035 * math.sin(a))], 'giallo', 0.5)
+    else:
+        basso = cielo != 'giorno'
+        y = -0.56 if basso else -0.68
+        f.forma(tondo(x, y, 0.085), c2, 'arancio' if c2 == 'giallo' else c2, 0.8)
+        for i in range(9):
+            a = 2 * math.pi * i / 9 if not basso else math.pi + math.pi * i / 8
+            f.riga([(x + 0.12 * math.cos(a), y + 0.12 * math.sin(a)), (x + 0.18 * math.cos(a), y + 0.18 * math.sin(a))], c2, 0.7)
+    # dove porta: la barca, con le onde
+    bx, by = {'su': (0.0, -0.29), 'destra': (0.40, -0.20), 'sinistra': (-0.40, -0.20)}[freccia]
+    barca(f, bx, by - 0.06, 0.34, 'arancio', 'arancio')
+    f.riga([(bx, by - 0.06), (bx, by - 0.24)], 'arancio', 0.8)
+    f.riga([(bx, by - 0.24), (bx + 0.09, by - 0.20), (bx, by - 0.16)], 'arancio', 0.8)
+    for k in range(3):
+        f.riga([(bx - 0.27 + 0.54 * t, by + 0.05 + 0.045 * k + 0.018 * math.sin(14 * t + k)) for t in np.linspace(0, 1, 22)], 'blu', 0.8)
+    # la strada: tratti blu dall'omino alla barca, e la punta
+    # (grossa: si deve leggere camminando, tests/squadre/racconto/giro_labirinto.gd)
+    p0 = {'su': (0.0, 0.36), 'destra': (-0.30, 0.34), 'sinistra': (0.30, 0.34)}[freccia]
+    p2 = {'su': (0.0, 0.00), 'destra': (0.46, 0.14), 'sinistra': (-0.46, 0.14)}[freccia]
+    via = curva([p0, ((p0[0] + p2[0]) / 2, 0.18 if freccia == 'su' else 0.13), p2], n=10)
+    f.riga(via, 'blu', 3.8, volte=3)
+    d = np.array(via[-1]) - np.array(via[-4])
+    a = math.atan2(d[1], d[0])
+    for s in (-1, 1):
+        f.riga([p2, (p2[0] - 0.23 * math.cos(a + s * 0.68), p2[1] - 0.23 * math.sin(a + s * 0.68))], 'blu', 3.4, volte=3)
+    # tu, di spalle
+    g = Foglio(f.p, f.cx, f.cy + 0.66 * f.r, f.r * 0.27, False, f.lw)
+    omino_arancione(g)
+    # la firma in basso a destra
+    h = Foglio(f.p, f.cx + 0.565 * f.r, f.cy + 0.85 * f.r, f.r * 0.085, False, f.lw * 0.42)
+    if firma == 'zoccolo':
+        for s in (-1, 1):
+            h.forma(curva([(s * 0.10, -0.75), (s * 0.62, -0.35), (s * 0.70, 0.45), (s * 0.30, 0.80), (s * 0.08, 0.30)], True), TURCHESE, TURCHESE)
+    else:
+        h.riga(curva([(-0.70, -0.66), (0.66, -0.70), (0.72, 0.64), (-0.68, 0.70), (-0.70, -0.66)], n=6), TURCHESE, volte=3)
+        for s in (-1, 1):
+            h.punto(s * 0.28, -0.20, 0.14, TURCHESE)
+        su = -1 if firma == 'rovescio' else 1
+        h.riga(curva([(-0.40, 0.28 - 0.08 * su), (0.0, 0.28 + 0.14 * su), (0.42, 0.28 - 0.09 * su)]), TURCHESE)
+
+
+def fai_falsi():
+    """L'inchiostro di ogni foglio senza la carta (la carta è una per tutti): così il falso può colare. La bava ha il tratto più
+    pieno e liscio della cera; chi guarda da vicino lo vede."""
+    W, H = 512, 724
+    y, x = np.mgrid[0:H, 0:W].astype(np.float32)
+    rng = np.random.default_rng(44)
+    carta = np.ones((H, W, 3), np.float32) * np.array([0.905, 0.868, 0.765], np.float32)
+    carta *= (0.93 + 0.12 * rumore((H, W), 4, 150) + 0.035 * (rng.random((H, W)) - 0.5) + 0.05 * (rumore((H, W), 9, 12) - 0.5))[..., None]
+    q = rumore((H, W), 12, 190)
+    carta *= (1 - 0.10 * np.clip(1 - np.abs(q - 0.6) * 26, 0, 1))[..., None]
+    bordo = np.minimum(np.minimum(x, W - x), np.minimum(y, H - y))
+    carta *= (0.86 + 0.14 * np.clip(bordo / 40, 0, 1))[..., None]
+    # due pieghe: era in una tasca
+    for d in (np.abs(y - H * 0.5), np.abs(x - W * 0.49)):
+        carta *= (1 - 0.13 * np.exp(-(d / 1.6) ** 2) + 0.05 * np.exp(-((d - 4) / 2.5) ** 2))[..., None]
+    salva(Image.fromarray((np.clip(carta, 0, 1) * 255).astype(np.uint8)), 'falsi_carta.png')
+
+    def inchiostro(disegna, seme, bava, storto=False):
+        p = Pastello(W * 2, H * 2, seme, mm=1.0)
+        disegna((FoglioStorto if storto else Foglio)(p, W, H, H * 0.96, False, 19.0))
+        im = p.finisci()
+        if bava:
+            # niente grana: la bava riempie, e fa un orlo più scuro dove si è fermata
+            a = np.asarray(im, np.float32) / 255
+            al = cv2.GaussianBlur(a[..., 3], (0, 0), 2.4)
+            pieno = np.clip((al - 0.30) * 4.5, 0, 1)
+            col = cv2.GaussianBlur(a[..., :3] * a[..., 3:], (0, 0), 2.4) / np.maximum(al, 0.02)[..., None]
+            orlo = np.clip(1 - np.abs(al - 0.50) * 4, 0, 1) * pieno
+            col = col * (1 - 0.28 * orlo[..., None]) * 0.94 + np.array([0.06, 0.0, 0.03])
+            im = Image.fromarray((np.clip(np.dstack([col, pieno * 0.88]), 0, 1) * 255).astype(np.uint8), 'RGBA')
+        return sbava(im.resize((W, H), Image.LANCZOS))
+    semi = [n for n in FOGLI if n != 'j3_prova'] + ['j3_prova']      # (i fogli di prima tengono il loro seme)
+    for nome, (fr, ci, fi, bava) in FOGLI.items():
+        i = semi.index(nome)
+        # (j4: stessa mano per tutti e due, stesso seme: cambiano solo la strada e il cielo)
+        salva(inchiostro(lambda f: foglio_strada(f, fr, ci, fi, bava), 7000 + (6 if nome.startswith('j4') else i), bava, nome == 'j3_prova'), 'falsi_%s.png' % nome)
+
+    def lei(quanto):
+        def fn(f):
+            x, y, r = {1: (0.30, 0.38, 0.09), 2: (0.24, 0.52, 0.17), 3: (0.10, 0.50, 0.34)}[quanto]
+            f.forma(curva([(x - r, y), (x - r * 0.85, y - r * 0.8), (x, y - r * 1.15), (x + r * 0.85, y - r * 0.8), (x + r, y)]) + [(x - r, y)], 'rosa', 'rosa', 0.8)
+            f.forma(tondo(x, y - r * 0.45, r * 0.30), 'bianco', 'viola', 0.6)
+            f.punto(x, y - r * 0.45, r * 0.13, 'nero')
+            for k in range(6):
+                u = x - r * 0.8 + r * 0.32 * k
+                f.riga(curva([(u, y), (u + 0.02, y + r * 0.6), (u - 0.02, y + r * 1.0), (u + 0.015, y + r * 1.5)]), 'rosa', 0.7)
+        return fn
+    for q in (1, 2, 3):
+        salva(inchiostro(lei(q), 7100 + q, True), 'falsi_lei_%d.png' % q)
+
+
+FA['falsi'] = fai_falsi
+
+
+# ------------------------------------------------------------------ il metro delle altezze della torre
+METRO = (0.62, 1.50)          # m; il bordo di sotto sta a 0,40 m da terra
+
+
+def fai_metro():
+    """Un cartone inchiodato all'ingresso: sei file di tacche crescono per tre anni e poi si fermano, sempre alla stessa altezza, ripassate
+    tante volte. In fondo a destra la balena: una tacca sola. Niente numeri."""
+    PX = 1000                                     # punti per metro
+    W, H = int(METRO[0] * PX), int(METRO[1] * PX)
+    y, x = np.mgrid[0:H, 0:W].astype(np.float32)
+    rng = np.random.default_rng(1997)
+    # cartone ondulato: costole verticali, macchie d'umido dal basso, bordi mangiati
+    c = np.ones((H, W, 3), np.float32) * np.array([0.47, 0.345, 0.215], np.float32)
+    c *= (0.90 + 0.05 * np.sin(x * 2 * math.pi / 7.0) + 0.16 * (rumore((H, W), 3, 160) - 0.5) + 0.07 * (rumore((H, W), 5, 9) - 0.5) + 0.04 * (rng.random((H, W)) - 0.5))[..., None]
+    um = np.clip((y / H - 0.72) * 3 + (rumore((H, W), 8, 120) - 0.5) * 1.3, 0, 1)
+    c *= (1 - 0.42 * um)[..., None]
+    c *= (1 - 0.30 * np.exp(-((um - 0.35) / 0.05) ** 2))[..., None]
+    for yy in (0.335, 0.67):                      # era piegato in tre
+        d = np.abs(y - H * yy + 3 * (rumore((H, W), 21, 60) - 0.5))
+        c *= (1 - 0.30 * np.exp(-(d / 2.5) ** 2) + 0.08 * np.exp(-((d - 7) / 4) ** 2))[..., None]
+    b = np.minimum(np.minimum(x, W - 1 - x), np.minimum(y, H - 1 - y))
+    al = np.clip((b - 2 - 13 * np.clip(rumore((H, W), 33, 34) - 0.42, 0, 1) - 40 * np.clip(rumore((H, W), 34, 90) - 0.70, 0, 1)) / 1.5, 0, 1)
+    carta = np.dstack([np.clip(c, 0, 1), al])
+    p = Pastello(W, H, 77, mm=1.0)
+    alto = lambda m: (0.40 + METRO[1] - m) * PX   # noqa: E731   (altezza da terra -> riga)
+    disegni = {'margherita': margherita, 'berretto': berretto, 'squalo': squalo, 'aquilone': aquilone, 'ape': ape, 'balena': balena}
+    # (le stesse altezze delle tacche dell'infermeria: assets_src/infermeria/disegni_infermeria.py, tacche())
+    file = [('margherita', 'rosa', (0.93, 1.02, 1.08, 1.13)), ('berretto', 'rosso', (1.00, 1.09, 1.15, 1.19)), ('squalo', 'verde', (1.02, 1.11, 1.18, 1.22)),
+            ('aquilone', 'viola', (0.96, 1.05, 1.11, 1.16)), ('ape', 'giallo', (1.01, 1.10, 1.16, 1.20)), ('cubo', TURCHESE, (0.90, 0.98, 1.03, 1.07)),
+            ('balena', 'arancio', (1.02,))]
+    for i, (chi, col, anni) in enumerate(file):
+        cx = (0.075 + i * 0.0783) * PX
+        g = Foglio(p, cx, alto(0.52), 0.030 * PX, False, 4.2)
+        if chi == 'cubo':
+            g.riga(curva([(-0.75, -0.70), (0.72, -0.74), (0.76, 0.70), (-0.72, 0.74), (-0.75, -0.70)], n=6), col, volte=2)
+            for s in (-1, 1):
+                g.punto(s * 0.30, -0.20, 0.16, col)
+            g.riga(curva([(-0.42, 0.20), (0.0, 0.44), (0.44, 0.18)]), col)
+        else:
+            disegni[chi](g)
+        def tacca(m, forte):
+            s = rng.uniform(-3, 3)
+            p.tratto([(cx - 27 + s, alto(m) + rng.uniform(-2, 2)), (cx + s, alto(m) + rng.uniform(-2, 2)), (cx + 27 + s, alto(m) + rng.uniform(-2, 2))], col, 9.0 * forte, volte=3, trem=0.8)
+        # tre anni: qualche tacca per anno, sempre più su
+        for a, m in enumerate(anni):
+            tacca(m, 1.0)
+            if a + 1 < len(anni):
+                tacca(m + (anni[a + 1] - m) * 0.52, 0.8)
+        # e poi sempre lì
+        if chi != 'balena':
+            for k in range(26):
+                tacca(anni[-1] + rng.normal(0, 0.0035), rng.uniform(0.7, 1.15))
+    im = Image.alpha_composite(Image.fromarray((carta * 255).astype(np.uint8), 'RGBA'), p.finisci().convert('RGBA'))
+    a = np.asarray(im).copy()
+    a[..., 3] = (al * 255).astype(np.uint8)
+    salva(sbava(Image.fromarray(a, 'RGBA').resize((848, 2048), Image.LANCZOS)), 'metro_torre.png')
+
+
+FA['metro'] = fai_metro
+
 
 if __name__ == '__main__':
     for nome in (sys.argv[1:] or FA):

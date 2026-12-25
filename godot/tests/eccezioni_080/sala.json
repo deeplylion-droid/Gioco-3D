@@ -1,0 +1,28 @@
+[
+ {
+  "zona": "sala",
+  "nodo": "CieloSala/palma_caduta",
+  "squadra": "sala",
+  "problema": "ingombro",
+  "pos": [
+   5.25,
+   -0.33,
+   -11.0
+  ],
+  "stato": "voluto",
+  "motivo": "la chioma della palma caduta: fronde molli di plastica posate sullo scivolo della spiaggia. La strada (z -12,75) e il resto dello scivolo, largo 12 m, sono liberi; vaso e tronco hanno la collisione"
+ },
+ {
+  "zona": "sala",
+  "nodo": "CieloSala/palma_caduta",
+  "squadra": "sala",
+  "problema": "compenetra",
+  "pos": [
+   5.96,
+   -0.69,
+   -10.46
+  ],
+  "stato": "voluto",
+  "motivo": "le punte delle fronde toccano il fondo della piscina su cui la chioma è caduta (4 cm)"
+ }
+]

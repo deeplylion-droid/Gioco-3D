@@ -41,15 +41,18 @@ void fragment() {
 	METALLIC = 0.0;
 	SPECULAR = 0.5;
 	EMISSION = colore_lampo * lampo * (0.02 + r * 0.3);
-	// La grande onda copre la cupola: per qualche secondo sopra la testa c'è il mare, verde, con la schiuma che scivola via.
-	if (nave_onda.x > 0.0) {
-		vec2 p = wp.xz * 0.22 + vec2(-nave_onda.z * nave_onda.y * 1.4, t * 0.2);
+	// La grande onda passa sopra la cupola: una fascia di mare verde che la attraversa in un secondo, e se ne va.
+	if (nave_onda.w > 0.5 && nave_onda.y > 0.0 && nave_onda.y < 1.0) {
+		vec2 p = wp.xz * 0.22 + vec2(nave_onda.z * nave_onda.y * 3.0, t * 0.2);
 		float schiuma = smoothstep(0.45, 0.85, nave_fbm3(p * vec2(1.0, 2.2)) + 0.25 * nave_fbm3(p * 5.0) - 0.12);
-		// il fronte sale dalla parte dell'onda e la attraversa
-		float fronte = smoothstep(-0.12, 0.12, nave_onda.x * 1.5 - 0.25 - 0.5 * (0.5 - 0.5 * nave_onda.z * wp.x / 14.0)
-				+ 0.15 * (nave_fbm3(wp.xz * 0.5 + t) - 0.5));
+		// entra dalla parte dell'onda ed esce dall'altra: davanti un orlo netto di schiuma, dietro si sfilaccia
+		float dista = -nave_onda.z * wp.x / 14.0 - mix(-1.8, 1.8, nave_onda.y) + 0.3 * (nave_fbm3(wp.xz * 0.5 + t) - 0.5);
+		float fronte = smoothstep(0.75, 0.62, dista) * smoothstep(-0.8, -0.35, dista + 0.3 * (schiuma - 0.5));
 		float orlo = fronte * (1.0 - fronte) * 4.0;
-		vec3 mare = vec3(0.004, 0.05, 0.045) + vec3(0.05, 0.13, 0.12) * schiuma + vec3(0.12, 0.17, 0.17) * orlo;
+		vec3 mare = vec3(0.002, 0.024, 0.022) * (0.35 + 1.5 * nave_fbm3(wp.xz * 0.11 + t * 0.12))
+				+ vec3(0.03, 0.075, 0.07) * schiuma * (0.4 + 1.2 * nave_fbm3(p * 9.0 + t * 0.6)) + vec3(0.12, 0.17, 0.17) * orlo;
+		// grappoli di bolle che scappano verso l'orlo
+		mare += vec3(0.018, 0.034, 0.034) * smoothstep(0.72, 0.95, nave_rumore(wp.xz * vec2(7.0, 13.0) + vec2(-nave_onda.z * t * 8.0, 0.0))) * smoothstep(0.45, 0.7, nave_fbm3(wp.xz * 0.6 - t));
 		ALBEDO = mix(ALBEDO, vec3(0.0), fronte);
 		ALPHA = mix(ALPHA, 0.96, fronte);
 		EMISSION = mix(EMISSION, mare * (1.0 + 2.5 * lampo), fronte);

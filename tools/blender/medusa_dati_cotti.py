@@ -1,6 +1,7 @@
 """Cuoce nel GLB di lei i dati per vertice degli shader vivi (medusa_vivo.gdshaderinc), senza toccare altro.
 
   CUSTOM0 (TEXCOORD_2, TEXCOORD_3) = posizione di riposo x, y, z e «sottile» (0 spesso, 1 lascia passare la luce)
+  (il corpetto che copre sempre il petto lo aggiunge medusa_corpetto.py)
   CUSTOM1 (TEXCOORD_4, TEXCOORD_5) = «lungo» (0 radice, 1 punta; sulla pelle: 1 sul busto, dove resta liscia) e occlusione;
                                      sui tentacoli anche quante ventose dalla radice e quanto si gira intorno
 
@@ -22,13 +23,15 @@ from mathutils import Vector
 from mathutils.bvhtree import BVHTree
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import medusa_corpetto as corpetto  # noqa: E402
+import medusa_radici as radici  # noqa: E402
 import medusa_tentacoli_carne as carne  # noqa: E402
 
 CT = {5121: np.uint8, 5123: np.uint16, 5125: np.uint32, 5126: np.float32}
 NC = {'SCALAR': 1, 'VEC2': 2, 'VEC3': 3, 'VEC4': 4}
-SFOLTISCI = {'M_mani': 0.42, 'M_campana': 0.30, 'M_ciocche': 0.60, 'M_occhio_cornea': 0.5}
+SFOLTISCI = {'M_mani': 0.42, 'M_campana': 0.25, 'M_campana_interno': 0.55, 'M_ciocche': 0.60, 'M_occhio_cornea': 0.5}
 PELLE = ('M_pelle', 'M_mani', 'M_orbita', 'M_palpebre')
-CHI = PELLE + ('M_capelli', 'M_ciocche', 'M_campana', 'M_tentacoli', 'M_denti', 'M_strappo', 'M_campana_interno')
+CHI = PELLE + ('M_capelli', 'M_ciocche', 'M_campana', 'M_tentacoli', 'M_denti', 'M_strappo', 'M_campana_interno', 'M_corpetto', 'M_radici')
 
 
 def apri(p):
@@ -152,6 +155,65 @@ def alleggerisci(j, b, extra):
                 rimpiazza(j, b, pr, {q: (d,) + tipo[q] for q, d in nuovi.items()}, T2, ber)
 
 
+def vesti(j, b):
+    """Il corpetto: un nodo in più accanto alle mani, con lo stesso scheletro. La pelle che copre se ne va."""
+    ossa = [j['nodes'][k]['name'] for k in j['skins'][0]['joints']]
+    pr = next(p for m in j['meshes'] for p in m['primitives'] if j['materials'][p['material']]['name'] == 'M_pelle')
+    a = pr['attributes']
+    T = leggi(j, b, pr['indices']).reshape(-1, 3).astype(int)
+    c, coperta = corpetto.crea(leggi(j, b, a['POSITION']).astype(float), T, leggi(j, b, a['JOINTS_0']).astype(int),
+                               leggi(j, b, a['WEIGHTS_0']).astype(float), ossa)
+    pr['indices'] = aggiungi(j, b, T[~coperta].reshape(-1, 1), 'SCALAR', 5125, 34963)
+    j['materials'].append({'name': 'M_corpetto', 'doubleSided': True, 'pbrMetallicRoughness': {
+        'baseColorFactor': [0.42, 0.045, 0.07, 1.0], 'metallicFactor': 0.0, 'roughnessFactor': 0.55}})
+    nuovo = {'material': len(j['materials']) - 1}
+    n = len(c['P'])
+    rimpiazza(j, b, nuovo, {'POSITION': (c['P'], 'VEC3', 5126), 'NORMAL': (c['N'], 'VEC3', 5126),
+                            'TEXCOORD_0': (c['UV'], 'VEC2', 5126), 'JOINTS_0': (c['J'], 'VEC4', 5123),
+                            'WEIGHTS_0': (c['W'], 'VEC4', 5126)}, c['T'])
+    j['meshes'].append({'name': 'Medusa_Corpetto', 'primitives': [nuovo]})
+    mani = next(i for i, x in enumerate(j['nodes']) if x['name'] == 'Medusa_Mani')
+    j['nodes'].append({'name': 'Medusa_Corpetto', 'mesh': len(j['meshes']) - 1, 'skin': j['nodes'][mani]['skin']})
+    for x in j['nodes'] + j['scenes']:
+        for k in ('children', 'nodes'):
+            if mani in x.get(k, []):
+                x[k].append(len(j['nodes']) - 1)
+    print('corpetto: %d vertici, %d triangoli; pelle tolta sotto: %d' % (n, len(c['T']), coperta.sum()))
+    return c['orlo']
+
+
+def pianta_radici(j, b, extra):
+    """Le radici dei tentacoli e il manubrio, sotto la campana: un nodo in più accanto alle mani."""
+    prim = {}
+    for n in j['nodes']:
+        for pr in j['meshes'][n['mesh']]['primitives'] if 'mesh' in n else []:
+            prim[(n['name'], j['materials'][pr['material']]['name'])] = pr, j['meshes'][n['mesh']]
+    te = prim[('Medusa_Tentacoli', 'M_tentacoli')][0]['attributes']
+    ca, mesh = prim[('Medusa', 'M_campana')]
+    nomi = mesh['extras']['targetNames']
+    ossa = [j['nodes'][k]['name'] for k in j['skins'][0]['joints']]
+    forme = ('campana_contrai', 'campana_schiaccia')
+    c = radici.crea([leggi(j, b, te[k]).astype(float) for k in ('POSITION', 'TEXCOORD_0', 'JOINTS_0', 'WEIGHTS_0')], carne.ANELLI,
+                    leggi(j, b, ca['attributes']['POSITION']).astype(float), leggi(j, b, ca['indices']).reshape(-1, 3).astype(int),
+                    [leggi(j, b, ca['targets'][nomi.index(f)]['POSITION']).astype(float) for f in forme], ossa)
+    j['materials'].append({'name': 'M_radici', 'doubleSided': True, 'pbrMetallicRoughness': {
+        'baseColorFactor': [0.50, 0.08, 0.20, 1.0], 'metallicFactor': 0.0, 'roughnessFactor': 0.35}})
+    nuovo = {'material': len(j['materials']) - 1}
+    rimpiazza(j, b, nuovo, {'POSITION': (c['P'], 'VEC3', 5126), 'NORMAL': (c['N'], 'VEC3', 5126), 'TEXCOORD_0': (c['UV'], 'VEC2', 5126),
+                            'JOINTS_0': (c['J'], 'VEC4', 5123), 'WEIGHTS_0': (c['W'], 'VEC4', 5126)}, c['T'],
+              [{'POSITION': f} for f in c['forme']])
+    j['meshes'].append({'name': 'Medusa_Radici', 'primitives': [nuovo], 'weights': [0.0, 0.0], 'extras': {'targetNames': list(forme)}})
+    mani = next(i for i, x in enumerate(j['nodes']) if x['name'] == 'Medusa_Mani')
+    j['nodes'].append({'name': 'Medusa_Radici', 'mesh': len(j['meshes']) - 1, 'skin': j['nodes'][mani]['skin']})
+    for x in j['nodes'] + j['scenes']:
+        for k in ('children', 'nodes'):
+            if mani in x.get(k, []):
+                x[k].append(len(j['nodes']) - 1)
+    extra['Medusa_Radici'] = c['extra']
+    print('radici: %d vertici, %d triangoli' % (len(c['P']), len(c['T'])))
+    return c['fonde']
+
+
 def togli_nodo(j, nome):
     """Il nodo resta (le animazioni ne parlano), la mesh no."""
     for n in j['nodes']:
@@ -240,12 +302,51 @@ def base(n):
     return t, np.cross(n, t)
 
 
+def dati_mani(j, P, N, ossa, J, W):
+    """Per le mani di carne: vicinanza alle nocche (0..1), al polpastrello (0..1), e il dorso (0 palmo, 1 dorso).
+    Poi (UV) dove sta lungo il dito, in metri dalla giuntura piu' vicina col segno, e di traverso: lineari, cosi' le pieghe vengono lisce."""
+    nodi = {n['name']: i for i, n in enumerate(j['nodes'])}
+    padre = {c: i for i, n in enumerate(j['nodes']) for c in n.get('children', [])}
+
+    def mondo(i):
+        from mathutils import Matrix, Quaternion
+        n = j['nodes'][i]
+        r = n.get('rotation', (0, 0, 0, 1))
+        m = Matrix.LocRotScale(Vector(n.get('translation', (0, 0, 0))), Quaternion((r[3], r[0], r[1], r[2])), Vector(n.get('scale', (1, 1, 1))))
+        return mondo(padre[i]) @ m if i in padre else m
+    M = {n: np.array(mondo(nodi[n])) for n in nodi if n.startswith(('pollice', 'indice', 'medio', 'anulare', 'mignolo', 'mano'))}
+    nocca, punta, dorso = np.zeros(len(P)), np.zeros(len(P)), np.zeros(len(P))
+    lungo = np.full((len(P), 2), 1.0)
+    for i in range(len(P)):
+        nome = ossa[J[i][W[i].argmax()]]
+        if nome not in M:
+            continue
+        m = M[nome]
+        z = m[:3, 2] / np.linalg.norm(m[:3, 2])
+        y = m[:3, 1] / np.linalg.norm(m[:3, 1])
+        dorso[i] = np.clip(N[i] @ z * 0.5 + 0.5, 0, 1)
+        if nome.startswith('mano'):
+            continue
+        nome0, suf = nome[:-3], nome[-2:]
+        f = int(nome[-3])
+        q = [abs((P[i] - M[f'{nome0}{k}{suf}'][:3, 3]) @ y) for k in (f, min(f + 1, 3)) if k > 0]
+        nocca[i] = np.exp(-(min(q) / 0.011) ** 2) if f > 1 or q[0] > 0.02 else 0.0
+        segno = [(P[i] - M[f'{nome0}{k}{suf}'][:3, 3]) @ y for k in (f, min(f + 1, 3))]
+        x = m[:3, 0] / np.linalg.norm(m[:3, 0])
+        lungo[i] = min(segno, key=abs), (P[i] - m[:3, 3]) @ x
+        if f == 3:
+            punta[i] = np.clip(((P[i] - m[:3, 3]) @ y) / 0.055, 0, 1)
+    return nocca, punta, dorso, lungo
+
+
 def main(src, dst):
     j, b = apri(src)
     raddrizza_ciocche(j, b)
     extra = {}
     togli_nodo(j, 'Medusa_Interno')
     alleggerisci(j, b, extra)
+    orlo_corpetto = vesti(j, b)
+    fonde_radici = pianta_radici(j, b, extra)
     pezzi = []
     for n in j['nodes']:
         if 'mesh' not in n:
@@ -280,7 +381,7 @@ def main(src, dst):
                 if mat in ('M_pelle', 'M_mani'):
                     h = suoi[mat].ray_cast(Vector(p - n * 0.003), Vector(-n), 0.6)
                     sottile[i] = np.exp(-(h[3] if h[0] else 0.6) / 0.06)
-                if mat in ('M_pelle', 'M_capelli', 'M_ciocche', 'M_orbita', 'M_mani', 'M_tentacoli'):
+                if mat in ('M_pelle', 'M_capelli', 'M_ciocche', 'M_orbita', 'M_mani', 'M_tentacoli', 'M_corpetto', 'M_radici'):
                     t1, t2 = base(n)
                     o = Vector(p + n * 0.004)
                     libero = 0.0
@@ -295,12 +396,23 @@ def main(src, dst):
                 lungo = np.clip((3.36 - P[:, 1]) / 0.06, 0, 1)
             elif mat in ('M_tentacoli', 'M_ciocche'):
                 lungo = 1 - uv[:, 1]
+            elif mat == 'M_corpetto':
+                lungo = orlo_corpetto                          # 0 all'orlo strappato
+            elif mat == 'M_radici':
+                lungo = fonde_radici                            # 1 dove è già campana, 0 dove è carne
             elif mat == 'M_denti':
                 lungo = alti(P + leggi(j, b, pr['targets'][0]['POSITION']), P, T)
         q = lambda x, passo: np.round(np.asarray(x) / passo) * passo
         a['TEXCOORD_2'] = aggiungi(j, b, q(P[:, :2], 1 / 2048), 'VEC2')
         a['TEXCOORD_3'] = aggiungi(j, b, np.stack([q(P[:, 2], 1 / 2048), q(sottile, 1 / 128)], 1), 'VEC2')
         a['TEXCOORD_4'] = aggiungi(j, b, q(np.stack([lungo, occ], 1), 1 / 128), 'VEC2')
+        if mat == 'M_mani':
+            ossa = [j['nodes'][k]['name'] for k in j['skins'][0]['joints']]
+            no, pu, do, lu = dati_mani(j, P, N, ossa, leggi(j, b, a['JOINTS_0']), leggi(j, b, a['WEIGHTS_0']))
+            a['TEXCOORD_4'] = aggiungi(j, b, q(np.stack([no, occ], 1), 1 / 128), 'VEC2')
+            a['TEXCOORD_5'] = aggiungi(j, b, q(np.stack([pu, do], 1), 1 / 128), 'VEC2')
+            a['TEXCOORD_0'] = aggiungi(j, b, q(lu, 1 / 8192), 'VEC2')
+            print('mani: nocche %.2f punte %.2f dorso %.2f' % (no.mean(), pu.mean(), do.mean()))
         if nome in extra:
             x = extra[nome]
             a['TEXCOORD_3'] = aggiungi(j, b, np.stack([q(P[:, 2], 1 / 2048), q(x[:, 2], 1 / 2048)], 1), 'VEC2')

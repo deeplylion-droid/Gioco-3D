@@ -254,10 +254,13 @@ func _sala() -> void:
 			t.tween_interval(3.4)
 			t.tween_callback(func(): filo.set(&"always_on", false))
 			t.tween_property(secchio, ^"rotation:x", 0.0, 2.2).set_trans(Tween.TRANS_SINE))
-	# 14. un'onda copre la cupola: quattro secondi di luce verde, sott'acqua (la fa Nave)
+	# 14. un'onda batte sullo scafo: la sala pende di lato, tutto quello che è appeso la segue. La grande onda sulla cupola è una sola per
+	# partita, quella del portone (atmosfera): prima del blackout il mare sulla cupola l'ha già mostrato la traversata
 	var onda := _punto(&"sala_onda_cupola", Vector3(0.0, 2.0, 2.0), 0.0, 26.0)
-	onda.condizione = func(): return _luce_normale() and Nave.attiva and Nave.onde_grandi
-	onda.partito.connect(func(): Nave.grande_onda())
+	onda.condizione = func(): return _luce_normale() and Nave.attiva
+	onda.partito.connect(func():
+		Nave.spinta(3.2, 2.4)
+		Audio.suona(&"nave_scricchiolio", Vector3(0.0, 9.0, -6.0), 1.0, 0.72))
 	# 15. la vasca d'arrivo respira: due cerchi larghi, e basta
 	var acqua := sala.get_node_or_null(^"Vasche/AcquaVascaArrivo") as Node3D
 	var corpo := _acqua_di(acqua)
@@ -396,6 +399,12 @@ func _tecnici() -> void:
 # --- I colpi ------------------------------------------------------------------------------------
 
 func _colpi() -> void:
+	var sonno := ColpoSonno.new()
+	sonno.name = "ColpoSonno"
+	add_child(sonno)
+	var ricordo := RicordoSala.new()
+	ricordo.sala = sala
+	add_child(ricordo)
 	if interni:
 		var orme := ColpoOrme.new()
 		orme.name = "Colpo1Orme"
@@ -409,7 +418,7 @@ func _colpi() -> void:
 	add_child(girata)
 	var mon := sala.find_child("Monitor", true, false) as MonitorCrt
 	var ris := sala.get_node_or_null(^"Tecnici/Logica/SalaPompe/Risveglio")
-	if Regista.colpi_in_prova and mon and ris:
+	if mon and ris:
 		var cam3 := ColpoCam3.new()
 		cam3.name = "Colpo3Cam3"
 		cam3.id = &"cam3"
@@ -418,14 +427,14 @@ func _colpi() -> void:
 		cam3.guarda = Vector3(-1.35, -9.05, 42.93)
 		add_child(cam3)
 	var giallo := sala.get_node_or_null(^"Gioco/EnigmaAcquari/AcquarioGiallo") as Node3D
-	if Regista.colpi_in_prova and giallo:
+	if giallo:
 		var lente := ColpoLente.new()
 		lente.name = "Colpo9Lente"
 		lente.id = &"occhio_lente"
 		lente.acquario = giallo
 		add_child(lente)
 	var serranda := sala.get_node_or_null(^"Tecnici/Logica/SerrandaMagazzino") as PoweredDoor
-	if Regista.colpi_in_prova and serranda:
+	if serranda:
 		var piedi := ColpoPiedi.new()
 		piedi.name = "Colpo8Piedi"
 		piedi.id = &"sei_piedi"

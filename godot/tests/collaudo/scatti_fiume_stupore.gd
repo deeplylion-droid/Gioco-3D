@@ -6,6 +6,8 @@ extends Node
 ##   xvfb-run -a -s "-screen 0 960x540x24" godot --path godot --rendering-driver vulkan --resolution 960x540 \
 ##     --script res://tests/run.gd -- res://tests/collaudo/scatti_fiume_stupore.gd <cartella> [nomi separati da virgole]
 ## PRESET=alto|medio|basso. VECCHIO=1: gli occhi in piedi (per il «prima»).
+## VICINO=22 INTORNO=x,z: tiene solo le mesh entro 22 m da quel punto del fiume (coordinate locali): col capannone intero le
+## pipeline di llvmpipe finiscono la memoria della macchina (15 GB). La Galleria: INTORNO=-36,14.
 ## I nomi: vedi SCATTI; «giro»: le inquadrature ogni 12 m di tutti i tratti (avanti, sinistra, destra).
 
 const F := preload("res://scripts/risalita/fiume_gioco.gd")
@@ -27,6 +29,21 @@ const A_PIEDI := {
 	"alto_cosi": [Vector3(-19.4, 1.6, -19.3), Vector3(-16.9, 0.95, -17.6), 13.0],
 }
 
+## Il labirinto: nome -> [cella, scarto, verso, lei sotto?]
+const LABIRINTO := {
+	"lab_j1": ["C2", Vector3(0, 0, 1.0), Vector3.FORWARD, true],
+	"lab_mezzogiorno": ["D4", Vector3(0, 0, 0.6), Vector3.FORWARD, false],
+	"lab_tramonto": ["D6", Vector3(0, 0, 0.9), Vector3.FORWARD, true],
+	"lab_j4": ["C8", Vector3(1.0, 0, 0), Vector3.LEFT, false],
+	"lab_notte": ["A9", Vector3(0, 0, -0.6), Vector3.BACK, true],
+	"lab_riflesso2": ["B4", Vector3(0.9, 0, 0), Vector3(-1, -0.42, 0), false],
+	"lab_riflesso4": ["C7", Vector3(0, 0, -0.9), Vector3(0, -0.42, 1), false],
+	"lab_retro": ["C1", Vector3(-1.5, -1.05, 6.0), Vector3(-0.35, 0.12, -1), false],
+	"lab_d8": ["D8", Vector3(0, 0, 0.8), Vector3(-0.5, -0.2, -1), false],
+	"lab_d1": ["D2", Vector3(0, 0, -0.6), Vector3(0.1, -0.35, 1), false],
+	"lab_giu": ["A6", Vector3.ZERO, Vector3(0, -0.6, 1.0), true],
+}
+
 var _cartella := ""
 var _fiume: Node3D
 var _fl: FiumeLento
@@ -41,6 +58,30 @@ func _ready() -> void:
 func _frames(n: int) -> void:
 	for i in n:
 		await get_tree().process_frame
+
+
+## Toglie le mesh lontane prima che il motore le disegni (e ne compili gli shader).
+func _sfoltisci(raggio: float) -> void:
+	var q := OS.get_environment("INTORNO").split_floats(",")
+	var centro := Vector3(q[0], 1.0, q[1])
+	var tolte := 0
+	var restano := 0
+	for g: GeometryInstance3D in _fiume.find_children("*", "GeometryInstance3D", true, false):
+		if _fiume.get_node(^"FiumeLento/Ciambella").is_ancestor_of(g):      # (viaggia col giocatore)
+			restano += 1
+			continue
+		var b := _fiume.global_transform.affine_inverse() * g.global_transform * g.get_aabb()
+		if b.size != Vector3.ZERO and centro.distance_to(centro.clamp(b.position, b.end)) < raggio:
+			restano += 1
+			continue
+		tolte += 1
+		if g is MeshInstance3D:
+			(g as MeshInstance3D).mesh = ArrayMesh.new()
+		else:
+			g.visible = false
+			if g is MultiMeshInstance3D:
+				(g as MultiMeshInstance3D).multimesh = null
+	print("sfoltito: restano %d, tolte %d" % [restano, tolte])
 
 
 func _run() -> void:
@@ -66,6 +107,8 @@ func _run() -> void:
 	_fiume = (load("res://scenes/risalita/fiume.tscn") as PackedScene).instantiate()
 	radice.add_child(_fiume)
 	print("costruito in %d ms" % (Time.get_ticks_msec() - t0))
+	if OS.has_environment("VICINO"):
+		_sfoltisci(float(OS.get_environment("VICINO")))
 	_fl = _fiume.get_node(^"FiumeLento")
 	_fl.squalo_attivo = false
 	_p = (load("res://scenes/player/player.tscn") as PackedScene).instantiate()
@@ -93,6 +136,59 @@ func _run() -> void:
 	for nome: String in mie:
 		if nome in solo:
 			await (mie[nome] as Callable).call(nome)
+	for nome: String in ["fin_giu", "fin_avanti", "fin_onda", "fin_dritto"]:      # (lei sotto i piedi nel corridoio finale)
+		if nome in solo:
+			var fin: LeiSottoIPiedi = _fiume.labirinto.finale
+			if fin.lei == null:
+				fin._crea()
+			_fiume.labirinto.set_process(false)
+			fin.set_process(false)
+			var c := LabirintoCieli.centro("A5")
+			_fiume.labirinto._t = LabirintoCieli.PERIODO * (0.25 if nome in ["fin_onda", "fin_dritto"] else 0.6)
+			fin._su = 1.0
+			fin._x = c.x
+			fin._z = c.z + fin.avanti()
+			fin.metti(0.0)
+			await _in_piedi(nome, c + Vector3.UP * 1.6, c + (Vector3(0, 1.6, 3.0) if nome == "fin_dritto" else Vector3(0, 0.7, 3.0) if nome == "fin_avanti" else Vector3(0, 0.0, 1.8)), NAN)
+	if "lab_vera" in solo:      # (la luce di lei come in partita: niente acceso a mano, si aspetta che passi)
+		var lab: LabirintoCieli = _fiume.labirinto
+		var c := LabirintoCieli.centro("D5")
+		_p.set_physics_process(false)
+		_p.global_position = c
+		_p.reset_physics_interpolation()
+		_p.look_at_point(c + Vector3(0, 0.9, -3.0))
+		for i in 900:
+			await get_tree().process_frame
+			var l: OmniLight3D = lab.lei.get(&"_luce") if lab.lei else null
+			if l and l.visible and l.light_energy > 2.0 and l.global_position.distance_to(c + Vector3(0, -0.6, -1.2)) < 1.4:
+				print("lab_vera: energia %.2f dopo %d fotogrammi" % [l.light_energy, i])
+				break
+		lab.set_process(false)
+		if lab.lei:
+			lab.lei.set_physics_process(false)
+			lab.lei.set_process(false)
+		await _scatta("lab_vera", 3)
+		lab.set_process(true)
+	if "lab_piedi" in solo:      # (i piedi del bambino di J4 sulla griglia)
+		var cb := LabirintoCieli.centro("B8")
+		await _in_piedi("lab_piedi", LabirintoCieli.centro("C8") + Vector3(-0.95, 1.6, 0.35), cb + Vector3(0.45, 0.35, 0.35), NAN)
+	for nome: String in LABIRINTO:
+		if nome in solo:
+			var d: Array = LABIRINTO[nome]
+			var c := LabirintoCieli.centro(d[0]) + (d[1] as Vector3)
+			var luce: OmniLight3D = null
+			if d[3]:      # (lei sotto la griglia, un metro avanti: la sua luce, ferma)
+				luce = OmniLight3D.new()
+				luce.light_color = AcquaDiLei.ROSA
+				luce.light_energy = AcquaDiLei.LUCE_SOTTO
+				luce.omni_range = AcquaDiLei.LUCE_SOTTO_PORTATA
+				luce.shadow_enabled = true
+				_fiume.add_child(luce)
+				luce.position = c + (d[2] as Vector3) * 1.3 + Vector3.DOWN * 0.6
+				AcquaDiLei.fai_brillare(luce, true, _fiume.to_global(Vector3(0, LabirintoCieli.PELO, 0)).y)
+			await _in_piedi(nome, c + Vector3.UP * 1.6, c + Vector3.UP * 1.35 + (d[2] as Vector3) * 3.0, NAN)
+			if luce:
+				luce.queue_free()
 	if "giro" in solo:
 		# (GIRO_PASSO: ogni quanti metri)
 		var passo := OS.get_environment("GIRO_PASSO").to_float() if OS.has_environment("GIRO_PASSO") else 12.0
@@ -150,7 +246,7 @@ func _nomi_extra() -> Dictionary:
 		"bagnetto": _scena.bind("Bagnetto", 3.0, 0), "bagnetto_telo": _scena.bind("Bagnetto", 5.4, 0),
 		"nanna_entra": _galleria.bind(9.0, 6.0, 0.0), "nanna_letti": _galleria.bind(16.0, -52.0, -4.0), "nanna_ritorno": _galleria.bind(41.0, -58.0, -5.0),
 		"nanna_specchio": _nanna.bind(1.2), "nanna_arriva": _nanna.bind(4.3), "nanna_mano": _nanna.bind(6.8), "nanna_colpetti": _nanna.bind(9.0),
-		"nanna_telo": _nanna.bind(10.9), "nanna_presa": _nanna.bind(-1.0)}
+		"nanna_telo": _nanna.bind(10.9), "nanna_presa": _nanna.bind(-1.0), "nanna_lembo": _nanna.bind(11.9), "nanna_mento": _nanna.bind(11.6, Vector2(-6.0, -12.0))}
 
 
 ## Un teatrino [param quando] s dopo che si è acceso, al giro [param giro], dalla fermata, guardandolo.

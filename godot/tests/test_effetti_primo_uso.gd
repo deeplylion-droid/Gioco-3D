@@ -95,9 +95,13 @@ func _run() -> void:
 		var r := RiscaldamentoShader.new()
 		add_child(r)
 		var t := Time.get_ticks_msec()
-		while not r.concluso and Time.get_ticks_msec() - t < 600000:
+		# (il limite sta larghissimo: tagliato a metà, il riscaldamento va avanti sotto le misure e i primi effetti sembrano lenti)
+		while not r.concluso and Time.get_ticks_msec() - t < 1500000:
 			await get_tree().process_frame
-		print("  (riscaldamento fatto in %.0f s)" % ((Time.get_ticks_msec() - t) / 1000.0))
+		print("  (riscaldamento %s in %.0f s)" % ["fatto" if r.concluso else "NON FINITO", (Time.get_ticks_msec() - t) / 1000.0])
+		if not r.concluso:
+			_failed += 1
+			printerr("  FAIL  il riscaldamento non finisce entro il limite: le misure qui sotto non dicono niente")
 		await _frames(10)
 
 	# il gorgo dello scarico (vasche che si svuotano)

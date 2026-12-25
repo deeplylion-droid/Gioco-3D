@@ -8,8 +8,12 @@ extends Node
 ##    riflessi dell'acqua, e ha il suo nome nel progetto.
 ## Uso: godot --headless --path godot --script res://tests/run.gd -- res://tests/test_strati.gd
 
-## Strati condivisi apposta: l'acqua, quello che il lampo della tempesta esclude (l'acqua) e il geyser (è acqua).
-const VOLUTI := [["WATER_LAYER", "STRATO_NO_LAMPO", "LIVELLO_ACQUA"]]
+## Strati condivisi apposta: l'acqua, quello che il lampo della tempesta esclude (l'acqua) e il geyser (è acqua). E il telo del teatro
+## d'ombre con le ombre del lampo della sala: stanze lontane, le loro luci non arrivano mai una all'altra (gli strati sono finiti). E il
+## vetro del televisore della sala con le ombre della luna: la luce del tubo salta solo il suo vetro, perché tutto il resto della sala
+## sta anche sullo strato 1.
+const VOLUTI := [["WATER_LAYER", "STRATO_NO_LAMPO", "LIVELLO_ACQUA"], ["STRATO_LAMPO", "STRATO_TELO"],
+		["STRATO_LUNA", "STRATO_VETRO"]]
 const CARTELLE := ["res://scripts", "res://addons"]
 const FISICA := ["res://scripts/game/layers.gd"]
 

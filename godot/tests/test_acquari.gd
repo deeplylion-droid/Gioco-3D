@@ -39,6 +39,8 @@ func _run() -> void:
 	if OS.has_environment("RITARDO_THREAD_TEST"):
 		Game.ritardo_thread_test = float(OS.get_environment("RITARDO_THREAD_TEST"))
 		print("(thread rallentato apposta: %.1f s)" % Game.ritardo_thread_test)
+	# (il furto della tessera e il deposito li prova test_deposito: qui il lettore si usa subito, con la tessera in tasca)
+	RisalitaGioco.deposito_attivo = false
 	get_tree().change_scene_to_file(LEVEL)
 	await _aspetta_livello()
 	check(enigma != null, "c'è l'enigma degli acquari nella sala")
@@ -71,7 +73,12 @@ func _run() -> void:
 	# la serranda si apre col lettore e la keycard dell'infermeria (strada nuova della risalita)
 	var lettore := level.get_node_or_null(^"Tecnici/Logica/LettoreTessera") as LettoreTessera
 	if lettore:
-		p.add_item(&"keycard", 1, "Keycard")
+		# (qui si comincia dopo il deposito: la tessera è già stata rubata e ripresa. La strada intera: test_deposito)
+		var dep := level.get_node_or_null(^"Risalita/Deposito") as DepositoARichiesta
+		if dep:
+			dep.tessera.gia_ripresa()
+		if not p.has_item(&"keycard"):
+			p.add_item(&"keycard", 1, "Keycard")
 		lettore.interact(p)
 	else:
 		_serranda().call(&"apri")

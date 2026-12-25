@@ -3,44 +3,60 @@ extends Node3D
 ## L'àncora, e il mare che entra (squadra tunnel; docs/visione/reparti/tunnel_finale.md, 4). I vetri fermano lei; non fermano la
 ## nave. Dall'abisso si vede un'àncora alta come una stanza che dondola fra i due rami, ogni volta un po' più in là; quando
 ## sei nell'ultima vetrata, e hai almeno [constant LONTANO] metri di vantaggio, batte: una stella nel vetro, mezzo secondo, poi il
-## mare entra di traverso e chiude il tunnel. L'acqua ti supera le caviglie (non rallenta) e si accende: rosa, poi più
-## chiara. La scala del portello resta asciutta. Una volta per partita di tunnel; dopo una ripartenza oltre il vetro rotto, è
+## mare entra di traverso e chiude il tunnel. L'acqua è nera e sale piano: prima i gradini del canale, poi le banchine, poi ti
+## supera le caviglie (non rallenta, ma i passi si sentono). Il rosa è lei là sotto, che ti viene dietro sempre più vicina fino al
+## portello; chiuso quello, il buio. La scala del portello resta asciutta. Una volta per partita di tunnel; dopo una ripartenza oltre il vetro rotto, è
 ## già rotto.
 ##
 ## Indietro: MareEntra.mare_entra = false (l'àncora sfiora e basta); MareEntra.ancora_c_e = false (niente àncora).
 
-static var ancora_c_e := false
-static var mare_entra := false
+static var ancora_c_e := true
+static var mare_entra := true
 
 signal batte
 signal rotto
 
 const LONTANO := 5.0
 ## Il pannello che si rompe (s da, s a), a destra.
-const VETRO := Vector2(492.0, 498.0)
-const BATTE_DA := 503.0
+## (un riquadro intero fra due costole, a 498 e 501: prima era a 492-498, dove il muro è pieno e il colpo non si vedeva)
+const VETRO := Vector2(498.1, 500.9)
+const BATTE_DA := 506.0
 ## Entro qui (s) l'àncora ha battuto comunque: da SERRA_DA in poi l'oscillazione si affretta quanto serve per arrivarci.
-const SERRA_DA := 510.0
+const SERRA_DA := 512.0
 const BATTE_ENTRO := 540.0
 const PERNO := Vector3(-41.0, 12.0, 0.0)
-const FUNE := 37.5
+const FUNE := 42.6
+## Quanto l'àncora sporge verso il vetro, dal fusto alla punta della marra (m): è la punta che batte.
+const SPORGE := 2.0
 const PERIODO := 10.5
 const SALE := 0.60
-const SALE_IN := 14.0
-const CRESTA_V := 6.5
+## (da quando il vetro si rompe al portello corri otto o nove secondi: sulle banchine arriva dopo cinque)
+const SALE_IN := 8.0
+const CRESTA_V := 10.5
+## Quanto si accende l'acqua dov'è lei (come negli scarichi della torre, ACQUA_ACCESA).
+const ROSA := 0.62
+## Dove cade il getto: il centro (di lato), quanto è larga la macchia di schiuma di lato e quanto lungo la strada (mezze misure).
+const CADE := Vector3(-3.7, 2.9, 3.0)
 
 var sala: SalaSottomarino
 ## &"dondola", &"colpo", &"stella", &"entra", &"fatto".
 var fase: StringName = &"dondola"
 var _fi := 0.0
 var _ang := 0.0
+var _schiuma: ShaderMaterial
+var _schiuma_canale: Node3D
+var _schiuma_banchina: Node3D
 var _t := 0.0
 var _ancora: Node3D
 var _pannello: MeshInstance3D
 var _stella: MeshInstance3D
 var _tenda: MeshInstance3D
 var _marea: MeshInstance3D
-var _luci: Array[OmniLight3D] = []
+var _luce: OmniLight3D
+var _passi: WaterVolume
+var _rosa := 0.0
+var _rosa_s := 0.0
+var _rosa_u := 0.0
 var _cresta := 0.0
 var _z := 0.0
 var _colpo_ang := 0.0
@@ -119,6 +135,7 @@ func _fai_vetro() -> void:
 	_stella.mesh = st.commit()
 	var m := ShaderMaterial.new()
 	m.shader = load(MareFuori.DIR + "vetro_incrinato.gdshader")
+	m.set_shader_parameter(&"misura", Vector2(VETRO.y - VETRO.x, sala.imposta - y0))
 	_stella.material_override = m
 	_stella.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	_stella.set_meta(&"voluto", "la stella nel vetro dove batte l'ancora")
@@ -128,13 +145,13 @@ func _fai_vetro() -> void:
 
 func _fai_tenda() -> void:
 	var st := MareFuori._nuova()
-	var nx := 14
-	var ny := 8
+	var nx := 36
+	var ny := 24        # (fitta: con otto file le pieghe, di lato, erano denti dritti)
 	var p := func(i: int, j: int) -> Vector3:
 		var x := float(i) / nx
 		var y := float(j) / ny
 		# dal vetro rotto a destra, di traverso, e giù sull'altra banchina
-		var s := lerpf(VETRO.x + 0.7, VETRO.y - 0.7, y) + (y - 0.5) * 2.2 * x
+		var s := lerpf(VETRO.x + 0.2, VETRO.y - 0.2, y) + (y - 0.5) * 2.2 * x
 		var u := lerpf(sala.muro, -sala.muro + 0.3, x)
 		var alto := 3.3 - 0.4 * absf(y - 0.5) * 2.0 - 2.9 * x * x
 		return sala._al(sala.punto(s), sala.destra(s), Vector2(u, sala.piano + alto))
@@ -142,7 +159,7 @@ func _fai_tenda() -> void:
 		for i in nx:
 			for j in ny:
 				for q in [[i, j], [i + 1, j], [i + 1, j + 1], [i, j], [i + 1, j + 1], [i, j + 1]]:
-					st.set_uv(Vector2(float(q[0]) / nx, clampf(float(q[1]) / ny + 0.03 * strato * (1.0 if q[1] > 0 and q[1] < ny else 0.0), 0.0, 1.0)))
+					st.set_uv(Vector2(float(q[0]) / nx, clampf(float(q[1]) / ny + 0.03 * strato * (1.0 if q[1] > 0 and q[1] < ny else 0.0), 0.0, 1.0) + 2.0 * strato))
 					st.set_normal(Vector3.UP)
 					st.add_vertex((p.call(q[0], q[1]) as Vector3) - Vector3.UP * (0.85 * strato * (0.35 + 0.65 * float(q[0]) / nx)))
 	_tenda = MeshInstance3D.new()
@@ -150,11 +167,117 @@ func _fai_tenda() -> void:
 	_tenda.mesh = st.commit()
 	var m := ShaderMaterial.new()
 	m.shader = load(MareFuori.DIR + "tenda_mare.gdshader")
+	m.render_priority = 3
 	_tenda.material_override = m
 	_tenda.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	_tenda.set_meta(&"voluto", "il mare che entra dal vetro rotto")
 	_tenda.visible = false
 	add_child(_tenda)
+	m.set_shader_parameter(&"piano", sala.to_global(Vector3(0, sala.piano, 0)).y)
+	m.set_shader_parameter(&"pelo", m.get_shader_parameter(&"piano"))
+	# la schiuma dove cade: una macchia sola a cavallo del bordo, un pezzo sul pelo del canale e uno sulla banchina
+	_schiuma = ShaderMaterial.new()
+	_schiuma.render_priority = 2
+	_schiuma.shader = load(MareFuori.DIR + "schiuma_mare.gdshader")
+	for q in [[-sala.canale, -sala.canale + CADE.y, sala.acqua + 0.05, true], [-sala.muro + 0.02, -sala.canale, sala.piano + 0.03, false]]:
+		var mi := MeshInstance3D.new()
+		mi.name = "Schiuma"
+		var sm := MareFuori._nuova()
+		for x in [[q[0], -1], [q[1], -1], [q[1], 1], [q[0], -1], [q[1], 1], [q[0], 1]]:
+			sm.set_uv(Vector2((float(x[0]) - CADE.x) / CADE.y, x[1]))
+			sm.set_normal(Vector3.UP)
+			sm.add_vertex(sala._al(sala.punto(_mezzo()) + sala.direzione(_mezzo()) * CADE.z * float(x[1]), sala.destra(_mezzo()), Vector2(x[0], q[2])))
+		mi.mesh = sm.commit()
+		mi.material_override = _schiuma
+		mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		mi.set_meta(&"voluto", "la schiuma del mare che entra")
+		_tenda.add_child(mi)
+		if q[3]:
+			_schiuma_canale = mi
+		else:
+			_schiuma_banchina = mi
+	# gli spruzzi: il velo dove cade, le gocce che saltano via, il fiato dove entra
+	var cade := sala._al(sala.punto(_mezzo()), sala.destra(_mezzo()), Vector2(CADE.x, sala.piano + 0.12))
+	for q in [[cade, 60, Vector3(1.6, 0.12, 2.0), 0.8, 2.4, 1.15, -4.0, 0.9],
+			[cade, 380, Vector3(1.5, 0.05, 1.9), 1.6, 5.2, 0.045, -9.8, 0.9],
+			[p.call(int(0.06 * nx), ny / 2), 30, Vector3(0.5, 0.15, 0.7), 1.0, 3.2, 0.7, -6.0, 1.1]]:
+		var g := GPUParticles3D.new()
+		g.name = "Spruzzi"
+		g.amount = q[1]
+		g.lifetime = q[7]
+		g.randomness = 0.6
+		g.visibility_aabb = AABB(Vector3.ONE * -6.0, Vector3.ONE * 12.0)
+		var pm := ParticleProcessMaterial.new()
+		pm.emission_shape = ParticleProcessMaterial.EMISSION_SHAPE_BOX
+		pm.emission_box_extents = q[2]
+		var via := -sala.destra(_mezzo())
+		pm.direction = via * 0.6 + Vector3.UP * 1.2
+		pm.spread = 42.0
+		pm.initial_velocity_min = q[3]
+		pm.initial_velocity_max = q[4]
+		pm.gravity = Vector3(0, q[6], 0)
+		pm.angle_min = -180.0
+		pm.angle_max = 180.0
+		pm.scale_min = 0.5
+		pm.scale_max = 1.5
+		pm.scale_curve = _curva([[0.0, 0.35], [1.0, 1.0]])
+		pm.alpha_curve = _curva([[0.0, 0.0], [0.12, 1.0], [1.0, 0.0]])
+		g.process_material = pm
+		var qm := QuadMesh.new()
+		qm.size = Vector2.ONE * float(q[5])
+		qm.material = _mat_spruzzo(float(q[5]) < 0.1)
+		g.draw_pass_1 = qm
+		g.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		g.set_meta(&"voluto", "gli spruzzi del mare che entra")
+		_tenda.add_child(g)
+		g.global_position = sala.to_global(q[0])
+
+
+static func _curva(punti: Array) -> CurveTexture:
+	var c := Curve.new()
+	for q in punti:
+		c.add_point(Vector2(q[0], q[1]))
+	var t := CurveTexture.new()
+	t.curve = c
+	t.width = 32
+	return t
+
+
+static var _tex_sbuffo: ImageTexture
+
+
+## Uno sbuffo d'acqua: un velo appena mosso, senza grana (a macchie sembrava lichene). Le gocce sono particelle a parte.
+static func _sbuffo() -> ImageTexture:
+	if _tex_sbuffo == null:
+		var n := FastNoiseLite.new()
+		n.seed = 11
+		n.frequency = 0.045
+		n.fractal_octaves = 2
+		var im := Image.create_empty(64, 64, true, Image.FORMAT_RGBA8)
+		for y in 64:
+			for x in 64:
+				var r := Vector2(x - 31.5, y - 31.5).length() / 32.0
+				var a := clampf(0.62 + 0.75 * n.get_noise_2d(x, y), 0.0, 1.0) * pow(smoothstep(1.0, 0.0, r), 1.4)
+				im.set_pixel(x, y, Color(1, 1, 1, a))
+		im.generate_mipmaps()
+		_tex_sbuffo = ImageTexture.create_from_image(im)
+	return _tex_sbuffo
+
+
+static func _mat_spruzzo(goccia := false) -> StandardMaterial3D:
+	var m := StandardMaterial3D.new()
+	m.resource_name = "spruzzo_mare"
+	m.render_priority = 4
+	m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	m.billboard_mode = BaseMaterial3D.BILLBOARD_PARTICLES
+	m.vertex_color_use_as_albedo = true
+	m.albedo_color = Color(0.42, 0.50, 0.52, 0.85 if goccia else 0.30)
+	# (dove tocca muro e banchina sfuma: niente dischi tagliati)
+	m.proximity_fade_enabled = true
+	m.proximity_fade_distance = 0.35
+	m.albedo_texture = _sbuffo()
+	return m
 
 
 func _fai_marea() -> void:
@@ -166,7 +289,8 @@ func _fai_marea() -> void:
 		for k in 8:
 			var u0 := lerpf(-sala.muro, sala.muro, float(k) / 8.0)
 			var u1 := lerpf(-sala.muro, sala.muro, float(k + 1) / 8.0)
-			for x in [[s, u0], [t, u1], [t, u0], [s, u0], [s, u1], [t, u1]]:
+			# (in senso orario visti da sopra: nella 0.8.0 erano al contrario, e quest'acqua non si vedeva)
+			for x in [[s, u0], [t, u0], [t, u1], [s, u0], [t, u1], [s, u1]]:
 				st.set_uv(Vector2(x[1], x[0]))
 				st.set_normal(Vector3.UP)
 				st.add_vertex(sala._al(sala.punto(x[0]), sala.destra(x[0]), Vector2(x[1], sala.acqua)))
@@ -176,26 +300,36 @@ func _fai_marea() -> void:
 	_marea.mesh = st.commit()
 	var m := ShaderMaterial.new()
 	m.shader = load(MareFuori.DIR + "marea_tunnel.gdshader")
-	m.set_shader_parameter(&"rotto", _mezzo())
+	m.set_shader_parameter(&"canale", sala.canale)
+	m.render_priority = 1          # (sopra il pelo del canale; la schiuma del getto le sta sopra)
 	_marea.material_override = m
 	_marea.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	_marea.set_meta(&"voluto", "l'acqua che sale nell'ultimo tratto")
 	_marea.extra_cull_margin = 2.0
 	_marea.visible = false
 	add_child(_marea)
-	# la luce che sale dall'acqua: tre, senza ombre, lungo l'ultimo tratto
-	for q: float in [512.0, 527.0, 541.0]:
-		var l := OmniLight3D.new()
-		l.light_color = Color(1.0, 0.42, 0.58)
-		l.omni_range = 13.0
-		l.omni_attenuation = 0.9
-		l.shadow_enabled = false
-		l.light_energy = 0.0
-		l.visible = false
-		l.set_meta(&"risveglio_ignora", true)
-		add_child(l)
-		l.position = sala._al(sala.punto(q), sala.destra(q), Vector2(0.0, sala.piano + 0.7))
-		_luci.append(l)
+	# la sua luce che esce dall'acqua: una sola, debole, sui muri attorno a lei
+	_luce = OmniLight3D.new()
+	_luce.light_color = ColoriLuce.LEI_CACCIA
+	_luce.omni_range = 5.0
+	_luce.omni_attenuation = 1.2
+	_luce.light_specular = 0.0
+	_luce.shadow_enabled = false
+	_luce.light_energy = 0.0
+	_luce.visible = false
+	_luce.set_meta(&"risveglio_ignora", true)
+	add_child(_luce)
+	# i passi nell'acqua: un volume che segue chi cammina sulla banchina, col pelo di quest'acqua (non frena, non si aspira)
+	_passi = WaterVolume.new()
+	_passi.name = "AcquaDeiPassi"
+	_passi.suckable = false
+	var cs := CollisionShape3D.new()
+	var b := BoxShape3D.new()
+	b.size = Vector3(2.0, 0.6, 2.0)
+	cs.shape = b
+	_passi.add_child(cs)
+	add_child(_passi)
+	_passi.collision_layer = 0
 
 
 ## Vero mentre l'àncora si deve vedere.
@@ -209,8 +343,10 @@ func azzera(s: float) -> void:
 	for n in [_stella, _tenda, _marea]:
 		if n:
 			n.visible = false
-	for l in _luci:
-		l.visible = false
+	_luce.visible = false
+	_passi.collision_layer = 0
+	_rosa = 0.0
+	_rosa_s = 0.0
 	_mostra_pannello(true)
 	if s > VETRO.y and mare_entra:
 		# (si riparte oltre il vetro: è già successo, l'acqua è già alta)
@@ -247,7 +383,7 @@ func ampiezza() -> float:
 func _dondola(delta: float) -> void:
 	var w := TAU / PERIODO
 	var s := sala._s_bersaglio
-	var tocca := absf(_punto().x + 0.9 - PERNO.x)
+	var tocca := absf(_punto().x + SPORGE - PERNO.x)
 	if mare_entra and ancora_c_e and s > 470.0 and s < BATTE_DA + 30.0 and sala.attivo:
 		# la fase si corregge di nascosto, del 12% al massimo, perché il colpo cada quando sei passato
 		var manca := maxf(BATTE_DA + 1.5 - s, 0.0) / maxf(sala._v_bersaglio, 2.5)
@@ -291,7 +427,7 @@ func _mostra_pannello(si: bool) -> void:
 ## Il buco nel vetro: centro nel mondo e raggio.
 func _buco() -> Vector4:
 	var p := _punto()
-	return Vector4(p.x, p.y, p.z, 2.6)
+	return Vector4(p.x, p.y, p.z, 1.75)
 
 
 func _rompi() -> void:
@@ -302,8 +438,6 @@ func _rompi() -> void:
 	_mostra_pannello(false)
 	_tenda.visible = true
 	_marea.visible = true
-	for l in _luci:
-		l.visible = true
 	Audio.suona(&"tonfo_acqua_lontano", _punto(), 8.0, 0.8)
 	_suono = Audio.suona(&"fossa_ribolle_loop", _punto(), 6.0, 1.2)
 	rotto.emit()
@@ -311,15 +445,21 @@ func _rompi() -> void:
 
 func _entra(delta: float) -> void:
 	_cresta = minf(_cresta + CRESTA_V * delta, sala.lunghezza() + 6.0)
-	var k := clampf(_t / SALE_IN, 0.0, 1.0)
-	_marea.position.y = SALE * k
-	var acc := smoothstep(0.05, 1.0, k)
+	var su := _salita()
+	_marea.position.y = su
+	_schiuma.set_shader_parameter(&"quanto", smoothstep(0.25, 0.8, _t))
+	_schiuma_canale.position.y = su
+	# (quando l'acqua passa la banchina, la macchia è tutta sul pelo; il getto muore dove c'è acqua o pavimento)
+	_schiuma_banchina.position.y = maxf(sala.acqua + 0.02 + su - sala.piano, 0.0)
+	var tenda := _tenda.material_override as ShaderMaterial
+	tenda.set_shader_parameter(&"pelo", sala.to_global(Vector3(0, maxf(sala.piano, sala.acqua + su), 0)).y)
+	tenda.set_shader_parameter(&"quanto", clampf(_t / 0.45, 0.0, 1.0))
 	var m := _marea.material_override as ShaderMaterial
 	m.set_shader_parameter(&"cresta", _cresta)
-	m.set_shader_parameter(&"accesa", acc)
-	(_tenda.material_override as ShaderMaterial).set_shader_parameter(&"quanto", clampf(_t / 0.45, 0.0, 1.0))
-	for i in _luci.size():
-		_luci[i].light_energy = 3.4 * acc * smoothstep(0.0, 6.0, _cresta - [512.0, 527.0, 541.0][i])
+	m.set_shader_parameter(&"quanto", smoothstep(0.0, 1.2, _t))
+	m.set_shader_parameter(&"sopra", sala.acqua + su - sala.piano)
+	_lei_sotto(delta, m)
+	_passi_bagnati()
 	# la cresta che ti raggiunge ti spinge avanti, poco
 	var p := GameState.player
 	if p and is_instance_valid(p) and sala.attivo and not sala.finito and absf(_cresta - sala._s_bersaglio) < 1.2 and p.global_position.y < sala.piano + 0.8:
@@ -329,6 +469,46 @@ func _entra(delta: float) -> void:
 		_suono = null
 
 
+## Quanto è salita da quando il vetro si è rotto (m): in fretta sui gradini, poi piano.
+func _salita() -> float:
+	return SALE * (1.0 - pow(1.0 - clampf(_t / SALE_IN, 0.0, 1.0), 1.3)) if fase == &"entra" else 0.0
+
+
+## Lei là sotto: la macchia rosa parte da dov'è lei e si allunga verso di te, ogni metro di più. Un getto la ricaccia con lei;
+## chiuso il portello si spegne.
+func _lei_sotto(delta: float, m: ShaderMaterial) -> void:
+	var c_e := sala.lei_stato != SalaSottomarino.Lei.VIA and not sala.finito
+	_rosa = move_toward(_rosa, ROSA if c_e else 0.0, delta * (0.5 if c_e else 0.9))
+	if c_e:
+		var io := sala._s_bersaglio
+		var p := GameState.player
+		var u := float(sala.proietta_vicino(sala.to_local(p.global_position), io)[1]) if p and is_instance_valid(p) else 0.0
+		var k := smoothstep(_mezzo() + 8.0, sala.lunghezza() - 5.0, io)
+		var s := clampf(lerpf(sala.lei_s, io, lerpf(0.30, 0.88, k)), 470.0, sala.lunghezza() - 1.0)
+		var di_lato := clampf(u, -sala.canale + 0.9, sala.canale - 0.9) * lerpf(0.3, 1.0, k)
+		if _rosa_s <= 0.0:
+			_rosa_s = s
+			_rosa_u = di_lato
+		_rosa_s = lerpf(_rosa_s, s, 1.0 - exp(-3.0 * delta))
+		_rosa_u = lerpf(_rosa_u, di_lato, 1.0 - exp(-1.5 * delta))
+	# (respira piano: non lampeggia)
+	var forza := _rosa * (0.88 + 0.12 * sin(_t * 1.9))
+	m.set_shader_parameter(&"lei_dove", Vector3(_rosa_u, _rosa_s, forza))
+	_luce.visible = forza > 0.01
+	_luce.light_energy = 0.9 * forza
+	_luce.position = sala._al(sala.punto(_rosa_s), sala.destra(_rosa_s), Vector2(_rosa_u, sala.acqua + _salita() + 0.35))
+
+
+## Il volume dei passi sta sotto chi cammina, col pelo di quest'acqua, finché è sopra le banchine.
+func _passi_bagnati() -> void:
+	var p := GameState.player
+	var qui := p != null and is_instance_valid(p) and alta(sala._s_bersaglio) > 0.05 and not sala.finito
+	_passi.collision_layer = Layers.WATER_VOLUMES if qui else 0
+	if qui:
+		var q := sala.to_local(p.global_position)
+		_passi.position = Vector3(q.x, sala.acqua + _salita() - 0.3, q.z)
+
+
 ## Quanto è alta l'acqua sopra le banchine a [param s] (m; 0 o meno: asciutto).
 func alta(s: float) -> float:
-	return sala.acqua + SALE * clampf(_t / SALE_IN, 0.0, 1.0) - sala.piano if fase == &"entra" and s < _cresta else sala.acqua - sala.piano
+	return sala.acqua + (_salita() if s < _cresta else 0.0) - sala.piano

@@ -22,9 +22,10 @@ class RaccoltaErrori extends Logger:
 	var errori: Array = []
 	var _mutex := Mutex.new()
 
-	func _log_error(function: String, _file: String, _line: int, _code: String, rationale: String,
+	func _log_error(function: String, file: String, _line: int, _code: String, rationale: String,
 			_editor_notify: bool, error_type: int, _script_backtraces: Array[ScriptBacktrace]) -> void:
-		if error_type == Logger.ERROR_TYPE_WARNING:
+		# (il renderer finto di --headless non è protetto fra i thread: vedi test_torre.gd)
+		if error_type == Logger.ERROR_TYPE_WARNING or file.contains("rendering/dummy"):
 			return
 		# (il renderer finto di --headless si lamenta dei materiali con parametri per istanza; quello vero no)
 		if function == "material_get_instance_shader_parameters":

@@ -9,7 +9,7 @@ global uniform float nave_lampo;    // il lampo adesso (0..1 e oltre)
 global uniform vec3 nave_lampo_dir; // verso il fulmine (unitario)
 global uniform vec4 nave_acqua;     // x pioggia 0..1, y muri bagnati 0..1, z vento 0..1, w il mare trattiene il fiato 0..1
 global uniform vec4 nave_richiamo;  // xyz dove tira lei, w quanto (0..1)
-global uniform vec4 nave_onda;      // la grande onda: x quanto copre la nave 0..1, y secondi dal vuoto, z lato, w 1 se c'è
+global uniform vec4 nave_onda;      // la grande onda: x quanta acqua versano i buchi 0..1, y dov'è sopra la cupola 0..1 (-1: non c'è), z lato, w 1 se c'è
 
 float nave_hash(vec2 p) {
 	vec3 p3 = fract(vec3(p.xyx) * 0.1031);
@@ -50,13 +50,14 @@ vec2 nave_velo(vec3 wp, vec3 n, float quanto, float px) {
 	if (quanto * parete < 0.01) {
 		return vec2(0.0);
 	}
-	vec3 lato = normalize(vec3(n.z, 0.0, -n.x) + vec3(1e-4, 0.0, 0.0));
+	// l'asse del mondo più vicino, non la tangente: su una colonna la tangente gira e schiaccia i rivoli in righe fitte
+	vec3 lato = abs(n.x) > abs(n.z) * 1.07 ? vec3(0.0, 0.0, 1.0) : vec3(1.0, 0.0, 0.0);
 	float u = dot(wp, lato) + wp.y * dot(nave_giu.xyz, lato) / max(-nave_giu.y, 0.2);
 	float acqua = 0.0;
 	float teste = 0.0;
 	for (int k = 0; k < 2; k++) {
 		float fitte = 3.1 + 4.6 * float(k);
-		float x = u * fitte + 0.35 * sin(wp.y * 2.3 + u * 1.7) + 0.12 * sin(wp.y * 7.1 + float(k) * 2.0) + float(k) * 11.3;
+		float x = u * fitte + 0.9 * (nave_rumore(vec2(u * 0.9, wp.y * 0.55 + float(k) * 7.0)) - 0.5) + 0.22 * (nave_rumore(vec2(u * 2.7 + 5.0, wp.y * 2.1)) - 0.5) + float(k) * 11.3;
 		float c = floor(x);
 		float h = nave_hash(vec2(c, 5.0 + float(k)));
 		float dx = abs(fract(x) - 0.5) / fitte;                     // metri dal centro del rivolo

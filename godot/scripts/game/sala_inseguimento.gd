@@ -72,7 +72,7 @@ const R_TUBO := 0.78
 ## prima, con la scivolata fisica, e lei che nei tubi non entra.
 @export var serpentone := true
 ## In fondo: lei colpisce la grata una volta, abbraccia l'aria, bussa e chiede «ancora?» (SalutoGrata). Falso: i tre colpi.
-@export var finale_abbraccio := Serpentone.OTTO
+@export var finale_abbraccio := Serpentone.SALUTO
 var serp: Serpentone
 var saluto: SalutoGrata
 ## Il baracchino con la foto ricordo, vicino alla scaletta del bacino.
@@ -183,7 +183,7 @@ func _passi() -> Array:
 	# (Engine meta "serpentone_spento": i tubi di prima, per i test di prima)
 	if serpentone and not Engine.has_meta(&"serpentone_spento"):
 		out.append(_serpentone_crea)
-		if Serpentone.OTTO:
+		if Serpentone.FOTO:
 			out.append(_baracchino)
 	# le cose delle altre squadre (innesti/LEGGIMI.md)
 	out.append_array(Innesti.passi(self, &"condotte"))
@@ -365,16 +365,18 @@ func _serpentone_crea() -> void:
 			(passo as Callable).call()
 
 
+const PAVIMENTO_BARACCHINO := -33.53587
+const SCHERMO_VETRO := "res://assets/tecnici/schermo_crt_sul_vetro.res"
+
+
 ## Dietro il bordo del bacino, a sinistra della scaletta: sotto la piattaforma della porta, all'asciutto.
 func _baracchino() -> void:
 	baracchino = BaracchinoFoto.new()
 	baracchino.costruisci()
 	add_child(baracchino)
-	var qui := Vector3(42.36, -32.0, -5.15)
-	if is_inside_tree():
-		var h := get_world_3d().direct_space_state.intersect_ray(PhysicsRayQueryParameters3D.create(global_transform * qui, global_transform * (qui + Vector3.DOWN * 3.0), Layers.WORLD))
-		if not h.is_empty():
-			qui.y = (h.position as Vector3).y - global_position.y
+	# (il pavimento è misurato, non cercato con un raggio: arrivando dal portone la sala si costruisce a pezzi e le collisioni non ci
+	# sono ancora, e il baracchino restava a mezz'aria)
+	var qui := Vector3(42.36, PAVIMENTO_BARACCHINO, -5.15)
 	baracchino.transform = Transform3D(Basis(Vector3.UP, PI * 0.5 - 0.10), qui)
 	# il televisore della sala pompe, storto sul ripiano
 	var radice := Node3D.new()
@@ -382,11 +384,9 @@ func _baracchino() -> void:
 	add_child(radice)
 	var su := baracchino.position + Vector3.UP * (BaracchinoFoto.ALTO + 0.0355)
 	_arredo(radice, {"f": "pompe", "n": "MONITOR_CRT", "p": [su.x, -su.z, su.y], "ry": 239.0, "a": "base", "nrm": null, "s": 0.92})
-	# (il vetro del televisore, nelle coordinate della sala pompe: SCHERMO_CRT)
+	# (lo schermo segue la bombatura del vetro: è quello della sala pompe, nelle stesse coordinate del televisore)
 	var gruppo := radice.get_child(0) as Node3D
-	var fuori := Vector3(-0.342, 0.0, -0.940)
-	var vetro := gruppo.global_transform * Transform3D(Basis(Vector3.UP.cross(fuori), Vector3.UP, fuori), Vector3(4.273, 1.048, 5.158) + fuori * 0.003)
-	baracchino.schermo(baracchino.global_transform.affine_inverse() * vetro, Vector2(0.285, 0.222))
+	baracchino.schermo(baracchino.global_transform.affine_inverse() * gruppo.global_transform, load(SCHERMO_VETRO))
 
 
 # --- tubi -------------------------------------------------------------------------------------------
@@ -857,7 +857,8 @@ func _anima(nome: String, fondi := 0.0) -> float:
 	var ap := lei.find_child("AnimationPlayer", true, false) as AnimationPlayer
 	if ap == null or not ap.has_animation(n):
 		return 1.0
-	ap.play(n, fondi)
+	n = MedusaAffacciata.clip_da_suonare(ap, n)      # (incombe ha tre sagome che si alternano)
+	ap.play(n, 0.25 if n != lei.animazione and fondi < 0.25 else fondi)
 	return ap.get_animation(n).length
 
 
@@ -1772,6 +1773,7 @@ const RISORSE_ACQUE := ["res://assets/materials/inseguimento/acqua_inseguimento.
 static func risorse() -> Array:
 	var out: Array = RISORSE_LEI.duplicate()
 	out.append_array(Serpentone.risorse())
+	out.append(SCHERMO_VETRO)
 	out.append_array(RISORSE_ACQUE)
 	out.append_array(StendardiInseguimento.risorse())
 	out.append_array(SagomeClub.risorse())

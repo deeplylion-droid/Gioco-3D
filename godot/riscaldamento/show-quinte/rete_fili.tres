@@ -1,0 +1,12 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://scripts/show_quinte/rete_fili.gdshader" id="1_kkchg"]
+
+[resource]
+resource_name = "campione"
+render_priority = 0
+shader = ExtResource("1_kkchg")
+shader_parameter/misura = null
+shader_parameter/passo = null
+shader_parameter/filo = null
+shader_parameter/colore = null

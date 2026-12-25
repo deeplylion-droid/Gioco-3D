@@ -98,11 +98,16 @@ static func b(v: Array) -> Vector3:
 ## Vero: dopo SB1 il capitolo continua nel tunnel del viaggio sottomarino (SalaInseguimento.dopo_sb1_continua).
 @export var inseguimento_continua := false
 ## Lei conta fino a dieci e la torre si spegne un piano per colpo (ContaTorre, 24 dicembre). Falso: le luci restano accese.
-@export var conta := Serpentone.OTTO
+@export var conta := Serpentone.CONTA
 var conta_nodo: ContaTorre
 ## La lanterna di vetro al posto del soffitto, la pioggia nel vuoto e i vetri che cedono (TempestaTorre, 24 dicembre).
-@export var lanterna := Serpentone.OTTO
+@export var lanterna := Serpentone.TEMPESTA
 var tempesta_torre: TempestaTorre
+## Gli scarichi dalle vasche di raccolta al pozzo, col battito rosa che sale sotto il tuo prossimo salto (ScarichiTorre, 0.8.0).
+@export var scarichi := true
+## Il secchio sotto il filo d'acqua sulla pedana a -12, dove ci si riempie prima dell'ultimo salto (MastelloTorre).
+@export var mastello := true
+var scarichi_torre: ScarichiTorre
 ## Le condotte sono nella sala (anche costruite a pezzi, dopo).
 signal inseguimento_aggiunto(nodo: Node3D)
 var inseguimento: Node3D
@@ -199,13 +204,15 @@ static func risorse() -> Array:
 		out.append(PolaroidPhoto.TEX_DIR + "P%02d_rugosita.jpg" % n)
 	for f in ["normale.png", "retro.jpg", "retro_rugosita.jpg"]:
 		out.append(PolaroidPhoto.TEX_DIR + f)
-	out.append_array(BAMBINI)
+	out.append_array(BAMBINI + BambinoCoro.file_suoi())
 	# (le animazioni di lei, 11 MB: nascendo dietro l'oblò le leggeva dal disco in un fotogramma solo, 397 ms in CI)
 	out.append_array([MedusaAffacciata.ANIMAZIONI_INSEGUIMENTO, MedusaAffacciata.GESTI])
 	for f in ["Color", "NormalGL", "Metalness-MetalPlates013_Roughness"]:
 		out.append("res://assets/ambienti_tecnici/texture/MetalPlates013_%s.jpg" % f)
 	# (l'acqua nei tubi del Serpentone: 9 ms di disco nel suo passo)
 	out.append("res://addons/acqua/materials/acqua_bassa_veloce.tres")
+	# (la lanterna, i vetri e la pioggia di TempestaTorre: la texture del ferro da sola faceva un passo da 99 ms in CI)
+	out.append_array(TempestaTorre.RISORSE)
 	out.append_array(Innesti.risorse(&"torre"))
 	return out
 
@@ -333,14 +340,17 @@ func _passi() -> Array:
 		out.append(func(): _modello(i))
 	out.append(_cartelloni_rovinati)
 	out.append(_toppe_torre_A)
+	out.append(func(): GiuntiTralicci.crea(self))
 	out.append(_prepara_dati)
 	out.append_array(_passi_scivoli())
 	out.append_array([_prepara_imbocchi, _checkpoint, _raccolta, _polaroid])
 	out.append_array(_passi_balconata())
 	out.append(_vasca_fondo)
 	out.append(_oblo_lei)
-	# lei dietro l'oblò nasce in tre passi suoi, nascosta e ferma (prepara_materiali la disegna con la torre): quando
+	# lei dietro l'oblò nasce in cinque passi suoi, nascosta e ferma (prepara_materiali la disegna con la torre): quando
 	# compare non si istanzia e non si compila niente (riscontro della v0.3.14)
+	for fase in 2:
+		out.append(func(): if oblo: oblo.prima_di_lei(fase))
 	for fase in 3:
 		out.append(func(): if oblo: oblo.prepara_lei(fase))
 	if crea_luci:
@@ -348,6 +358,13 @@ func _passi() -> Array:
 	# le cose delle altre squadre (innesti/LEGGIMI.md)
 	out.append_array(Innesti.passi(self, &"torre"))
 	out.append(_luce_lei)
+	if mastello:
+		out.append(func(): MastelloTorre.crea(self))
+	if scarichi:
+		scarichi_torre = ScarichiTorre.new()
+		scarichi_torre.torre = self
+		out.append(func(): add_child(scarichi_torre))
+		out.append_array(scarichi_torre.passi())
 	if lanterna:
 		tempesta_torre = TempestaTorre.new()
 		tempesta_torre.torre = self
@@ -397,8 +414,8 @@ func _aggiungi_inseguimento() -> void:
 				discesa_finita.emit())
 
 
-## Pezzi dei modelli che non si mettono più. La balena sgonfia sul fondo al buio sembrava un corpo piccolo steso a terra (regola di
-## contenuto, 25 dicembre). Nel GLB c'è ancora: per riaverla si toglie da qui.
+## Pezzi dei modelli che non si mettono più. La balena sgonfia sul fondo: coi tubi degli scarichi davanti restava una forma chiara stesa
+## a terra che al buio sembrava un corpo piccolo (regola di contenuto, 25 dicembre). Nel GLB c'è ancora: per riaverla si toglie da qui.
 const TOLTI: Array[StringName] = [&"prop_balena_gonfiabile_sgonfia_1"]
 
 
@@ -1423,12 +1440,87 @@ static func _emissivo(colore: Color, energia: float) -> StandardMaterial3D:
 	return m
 
 
+## Il davanti di una lampada d'emergenza: il vetro rosso bombato e la gabbia di tondino, tutto davanti alla cassetta (che resta il
+## pezzo appoggiato al muro).
+func _vetro_e_gabbia(corpo: Node3D, v: Vector3) -> void:
+	var base := Basis(Vector3.UP.cross(v), Vector3.UP, v)
+	var vetro := MeshInstance3D.new()
+	vetro.name = "Vetro"
+	var sf := SphereMesh.new()
+	sf.radius = 0.5
+	sf.height = 0.5
+	sf.is_hemisphere = true
+	sf.radial_segments = 20
+	sf.rings = 6
+	vetro.mesh = sf
+	# (la semisfera guarda in su: girata col colmo verso la stanza)
+	vetro.transform = Transform3D(base * Basis(Vector3.RIGHT, PI * 0.5) * Basis.from_scale(Vector3(0.23, 0.16, 0.23)), v * 0.0805)
+	var m := _emissivo(ROSSO.darkened(0.25), 1.15)
+	m.roughness = 0.2
+	vetro.material_override = m
+	vetro.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	corpo.add_child(vetro)
+	var gabbia := MeshInstance3D.new()
+	gabbia.name = "Gabbia"
+	gabbia.mesh = _mesh_gabbia_emergenza()
+	gabbia.transform = Transform3D(base, v * 0.08)
+	gabbia.material_override = _materiale_gabbia_emergenza()
+	gabbia.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	corpo.add_child(gabbia)
+
+
+static var _gabbia_emergenza: ArrayMesh
+static var _mat_gabbia_emergenza: StandardMaterial3D
+
+
+static func _materiale_gabbia_emergenza() -> StandardMaterial3D:
+	if _mat_gabbia_emergenza == null:
+		_mat_gabbia_emergenza = _metallo_scuro()
+		_mat_gabbia_emergenza.albedo_color = Color(0.09, 0.085, 0.08)
+	return _mat_gabbia_emergenza
+
+
+## Tre archi in piedi, due di traverso e l'anello che li tiene: tondino da 9 mm, 10 cm davanti alla cassetta.
+static func _mesh_gabbia_emergenza() -> ArrayMesh:
+	if _gabbia_emergenza:
+		return _gabbia_emergenza
+	var st := SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var c := CylinderMesh.new()
+	c.top_radius = 0.0045
+	c.bottom_radius = 0.0045
+	c.height = 1.0
+	c.radial_segments = 6
+	c.rings = 0
+	var linee: Array[PackedVector3Array] = []
+	for dritto in [true, false]:
+		for k: float in ([-0.055, 0.0, 0.055] if dritto else [-0.05, 0.05]):
+			var arco := PackedVector3Array()
+			for i in 9:
+				var a := PI * i / 8.0
+				var lungo := cos(a) * 0.132
+				arco.append(Vector3(k, lungo, sin(a) * 0.105) if dritto else Vector3(lungo, k, sin(a) * 0.105))
+			linee.append(arco)
+	var anello := PackedVector3Array()
+	for i in 17:
+		anello.append(Vector3(cos(TAU * i / 16.0) * 0.134, sin(TAU * i / 16.0) * 0.134, 0.004))
+	linee.append(anello)
+	for l in linee:
+		for i in l.size() - 1:
+			var d := l[i + 1] - l[i]
+			st.append_from(c, 0, Transform3D(Basis(Quaternion(Vector3.UP, d.normalized())) * Basis.from_scale(Vector3(1.0, d.length() + 0.004, 1.0)), (l[i] + l[i + 1]) * 0.5))
+	_gabbia_emergenza = st.commit()
+	return _gabbia_emergenza
+
+
 func _emergenza(radice: Node3D, p: Vector3, verso: Vector3) -> void:
 	var corpo := MeshInstance3D.new()
 	var bx := BoxMesh.new()
 	bx.size = Vector3(0.16, 0.3, 0.3) if absf(verso.x) > 0.5 else Vector3(0.3, 0.3, 0.16)
 	corpo.mesh = bx
-	corpo.material_override = _emissivo(ROSSO, 6.0)
+	# (collaudo del 25 dicembre: era un cubo che splendeva bianco, senza vetro né gabbia: sembrava un segnaposto)
+	corpo.material_override = _metallo_scuro()
+	_vetro_e_gabbia(corpo, verso.normalized())
 	radice.add_child(corpo)
 	corpo.global_position = p
 	var te := Time.get_ticks_usec()
@@ -1772,6 +1864,9 @@ func _catena(radice: Node3D, fondo: Vector3) -> void:
 			sf.height = 0.16
 			bulbo.mesh = sf
 			bulbo.material_override = _emissivo(CALDO, 9.0)
+			# (accesa, non fa ombra alla luce del suo grappolo: a 35 cm faceva sul muro est un disco nero di quasi 4 metri, che
+			# sembrava un buco; collaudo della 0.8.0)
+			bulbo.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 			radice.add_child(bulbo)
 			bulbo.global_position = Vector3(fondo.x + 1.2 + cos(a) * 0.35, y - 0.1 * k, fondo.z + sin(a) * 0.35)
 			# il braccetto dal cavo alla lampadina (senza, le lampadine galleggiavano intorno al cavo)

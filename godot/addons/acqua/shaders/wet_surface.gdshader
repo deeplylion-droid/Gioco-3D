@@ -35,6 +35,8 @@ uniform vec2 uv1_offset = vec2(0.0);
 uniform bool use_vertex_color = false;
 /** La terza texture e' una ORM (occlusione, rugosita', metallo) invece di occlusione, rugosita', altezza. */
 uniform bool orm_mode = false;
+/** Dove il colore e' trasparente non si disegna (il disco di mosaico della piscina). */
+uniform bool ritaglio = false;
 
 group_uniforms bagnato;
 /** Umidita' generale della superficie (0 asciutto, 1 bagnato fradicio). */
@@ -50,7 +52,7 @@ uniform float wet_darkening : hint_range(0.0, 1.0) = 0.5;
 uniform float drop_ring_strength : hint_range(0.0, 3.0) = 1.0;
 /** Bordo bagnato subito sopra il pelo dell'acqua delle vasche: altezza (m) e quanto scurisce. */
 uniform float shoreline_height : hint_range(0.0, 0.3) = 0.05;
-uniform float shoreline_darkening : hint_range(0.0, 1.0) = 0.6;
+uniform float shoreline_darkening : hint_range(0.0, 1.0) = 0.3;
 
 group_uniforms acqua;
 uniform bool receive_caustics = true;
@@ -188,7 +190,7 @@ void fragment() {
 
 	// passata del riflesso planare: niente sotto il pelo dell'acqua (alla fine, dopo le derivate)
 	ALPHA_SCISSOR_THRESHOLD = 0.5;
-	ALPHA = water_reflection_clip(wp, CAMERA_VISIBLE_LAYERS, CAMERA_POSITION_WORLD) ? 0.0 : 1.0;
+	ALPHA = water_reflection_clip(wp, CAMERA_VISIBLE_LAYERS, CAMERA_POSITION_WORLD) ? 0.0 : (ritaglio ? alb.a : 1.0);
 }
 
 void light() {

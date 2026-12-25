@@ -9,11 +9,24 @@ uniform float massimo = 0.0;      // fin dove è arrivata (m): da lì in qua è 
 uniform float bagnato = 0.0;      // quanto è ancora lucido
 uniform float mano = 0.0;
 uniform vec2 mano_dove = vec2(0.0, 2.0);
+uniform sampler2D schermo : hint_screen_texture, repeat_disable, filter_linear_mipmap;
 varying vec2 v_p;
 varying float v_f;
 
+// Il contorno: una lingua che ai lati torna al bordo della piscina, a lobi larghi, con lobi più piccoli e l'orlo mosso.
 float bordo(float x, float lungo) {
-	return lungo * (0.86 + 0.14 * sin(x * 0.9 + 1.0)) + 0.5 * (nave_fbm3(vec2(x * 0.8, lungo * 0.25)) - 0.5) * smoothstep(0.0, 1.0, lungo);
+	float a = min(abs(x) / (misure.x * 0.5), 1.0);
+	float lingua = 1.0 - a * a * a * a;
+	float lobi = 0.86 + 0.14 * sin(x * 0.9 + 1.0);
+	float mosso = 0.75 * (nave_fbm3(vec2(x * 0.75, lungo * 0.22)) - 0.5) + 0.30 * (nave_fbm3(vec2(x * 2.3 + 9.0, lungo * 0.5)) - 0.5)
+			+ 0.09 * (nave_fbm3(vec2(x * 9.0, lungo * 1.3)) - 0.5);
+	return lungo * lobi * lingua + mosso * smoothstep(0.0, 1.0, lungo) * lingua;
+}
+// bolle: 1 sul filo fra una e l'altra, 0 in mezzo (due reti di rumore sovrapposte: niente griglie)
+float bolle(vec2 p) {
+	float a = abs(nave_fbm3(p) - 0.5);
+	float b = abs(nave_fbm3(p * 1.9 + 7.3) - 0.5);
+	return max(smoothstep(0.075, 0.015, a), 0.8 * smoothstep(0.06, 0.012, b));
 }
 float capsula(vec2 p, vec2 a, vec2 b, float r) {
 	vec2 pa = p - a;
@@ -41,20 +54,62 @@ void vertex() {
 }
 void fragment() {
 	float t = nave_moto.w;
-	float dietro = bordo(v_p.x, fronte) - v_p.y;
-	float lato = smoothstep(0.5, 0.36, abs(v_p.x) / misure.x);
-	float acqua = smoothstep(0.0, 0.05, dietro) * lato * step(0.02, fronte);
-	float umido = smoothstep(0.0, 0.1, bordo(v_p.x, massimo) - v_p.y) * lato * bagnato;
-	vec2 corre = vec2(v_p.x, v_p.y - fronte * 0.8);
-	float grana = nave_fbm3(corre * vec2(5.0, 7.0) + t * 0.3);
-	float schiuma = smoothstep(0.55, 0.9, grana + 0.75 * exp(-max(dietro, 0.0) * 5.0) + 0.12 * exp(-max(dietro, 0.0) * 0.6)) * acqua;
-	float e = 0.03;
-	float n0 = nave_fbm3(corre * 6.0 + t);
-	vec2 pend = vec2(nave_fbm3((corre + vec2(e, 0.0)) * 6.0 + t) - n0, nave_fbm3((corre + vec2(0.0, e)) * 6.0 + t) - n0) / e * 0.05 * acqua;
+	float f = bordo(v_p.x, fronte);
+	// (la distanza vera dal contorno: sui fianchi della lingua, che scendono ripidi, in verticale l'orlo si assottigliava)
+	float pende = (bordo(v_p.x + 0.12, fronte) - f) / 0.12;
+	float dietro = (f - v_p.y) / sqrt(1.0 + pende * pende);
+	float px = fwidth(v_p.x) + fwidth(v_p.y);
+	float c_e = step(0.02, fronte);
+	float acqua = smoothstep(0.0, 0.02 + px, dietro) * c_e;
+	float fm = bordo(v_p.x, massimo);
+	float pende_m = (bordo(v_p.x + 0.12, massimo) - fm) / 0.12;
+	float arrivo = (fm - v_p.y) / sqrt(1.0 + pende_m * pende_m);
+	float umido = smoothstep(0.0, 0.10, arrivo) * bagnato;
+	// il disegno viaggia con l'acqua, stirato nel verso della corsa
+	vec2 corre = vec2(v_p.x, v_p.y - fronte * 0.85);
+	float torna = smoothstep(massimo - 0.02, massimo - 0.5, fronte) * step(1.0, massimo);
+	// 1. l'orlo: continuo, spesso da una mano a due, pieno davanti e mangiato dalle bolle solo dietro
+	float spesso = (0.13 + 0.24 * nave_fbm3(vec2(v_p.x * 1.6 + 3.0, fronte * 0.35))) * mix(1.0, 0.42, torna);
+	float dentro = dietro / spesso;
+	float rete = bolle(corre * vec2(13.0, 10.0));
+	float orlo = smoothstep(1.25, 0.55, dentro + 0.55 * (1.0 - rete) * smoothstep(0.3, 1.0, dentro)) * acqua;
+	// 2. dietro: pochi fili di schiuma che si allungano e si perdono in mezzo metro
+	float fili = bolle(corre * vec2(6.5, 2.6) + 4.0) * smoothstep(0.50, 0.68, nave_fbm3(corre * vec2(2.4, 1.1) + 11.0));
+	fili *= exp(-max(dietro - spesso, 0.0) * 1.7) * acqua * 0.6;
+	// 3. dove si è fermata resta una riga sottile, che si asciuga per prima
+	float r1 = nave_fbm3(v_p * 3.1 + 2.0);
+	float riga = smoothstep(0.02 + 0.10 * r1, 0.0, abs(arrivo - 0.05 - 0.14 * (nave_fbm3(v_p * 5.0) - 0.5))) * smoothstep(0.36, 0.62, r1)
+			* (0.4 + 0.6 * bolle(v_p * 15.0)) * torna * bagnato * bagnato * 0.4;
+	float schiuma = max(max(orlo, fili), riga);
+	// l'acqua: onde larghe che allungano le lampade; l'orlo è un gradino che guarda avanti, la schiuma è ruvida
+	float e = 0.04;
+	vec2 q = corre * vec2(2.2, 3.4);
+	float n0 = nave_fbm3(q + t * 0.5);
+	vec2 pend = vec2(nave_fbm3(q + vec2(e, 0.0) + t * 0.5) - n0, nave_fbm3(q + vec2(0.0, e) + t * 0.5) - n0) / e * mix(0.012, 0.17, acqua);
+	float g0 = nave_fbm3(corre * 24.0);
+	pend += vec2(nave_fbm3(corre * 24.0 + vec2(0.3, 0.0)) - g0, nave_fbm3(corre * 24.0 + vec2(0.0, 0.3)) - g0) * 1.6 * schiuma;
+	pend.y -= mix(0.7, 0.2, schiuma) * smoothstep(1.0, 0.1, dentro) * acqua * (1.0 - torna);   // (di più voltava la schiuma via dalla luce)
 	NORMAL = normalize((VIEW_MATRIX * MODEL_MATRIX * vec4(normalize(vec3(-pend.x, 1.0, -pend.y)), 0.0)).xyz);
-	float m = smoothstep(0.012, -0.004, forma_mano(v_p - mano_dove + pend * 0.05)) * mano * acqua;
-	ALBEDO = mix(mix(vec3(0.01, 0.022, 0.024), vec3(0.62, 0.68, 0.7), schiuma), vec3(0.5, 0.5, 0.47), m * 0.8);
-	ROUGHNESS = mix(0.04, 0.6, schiuma);
-	SPECULAR = 0.6;
-	ALPHA = max(max(acqua * 0.55, umido * 0.34), max(schiuma * 0.9, m * 0.75));
+	float m = smoothstep(0.012, -0.004, forma_mano(v_p - mano_dove + pend * 0.16)) * mano * acqua;
+	vec3 bianco = vec3(0.60, 0.66, 0.68) * (0.55 + 0.6 * g0);
+	ALBEDO = mix(mix(vec3(0.008, 0.018, 0.020), bianco, schiuma), vec3(0.30, 0.33, 0.32), m * 0.8);
+	// le lampade specchiate: i riflessi dello schermo sui trasparenti non ci sono, quindi si guarda dove cade il raggio a 18 m
+	vec3 su = normalize((VIEW_MATRIX * vec4(pend.x * -0.22, 1.0, pend.y * -0.22, 0.0)).xyz);
+	vec3 r = reflect(-VIEW, su);
+	vec4 c = PROJECTION_MATRIX * vec4(VERTEX + r * 18.0, 1.0);
+	vec2 dove = c.xy / max(c.w, 0.01) * 0.5 + 0.5;
+	float fresnel = mix(0.10, 1.0, pow(1.0 - clamp(dot(VIEW, su), 0.0, 1.0), 3.0));
+	vec3 specchio = vec3(0.0);
+	for (int k = 0; k < 6; k++) {   // le increspature allungano ogni lampada in una striscia verso chi guarda
+		vec2 d = dove + vec2(0.0, 0.055 * float(k));
+		vec2 b2 = smoothstep(vec2(0.0), vec2(0.08), d) * smoothstep(vec2(1.0), vec2(0.92), d);
+		specchio += min(textureLod(schermo, d, 2.5).rgb, vec3(3.0)) * b2.x * b2.y * exp(-0.35 * float(k));
+	}
+	specchio *= step(0.0, c.w) * fresnel * (1.0 - schiuma) * max(acqua, umido * 0.7);
+	EMISSION = bianco * schiuma * 0.03 + specchio * 1.1;   // (nell'ombra l'orlo si spezzava: un filo di chiaro, sotto la soglia del bagliore)
+	// il velo è sottile: guardando in giù si vede il pavimento, di taglio specchia le lampade in strisce lunghe
+	ROUGHNESS = mix(mix(0.30, 0.36, acqua), 0.7, schiuma);
+	SPECULAR = mix(0.5, 0.4, schiuma);
+	float taglio = pow(1.0 - clamp(dot(normalize(VIEW), normalize((VIEW_MATRIX * vec4(0.0, 1.0, 0.0, 0.0)).xyz)), 0.0, 1.0), 2.0);
+	ALPHA = max(max(acqua * mix(0.40, 0.80, taglio), umido * mix(0.16, 0.34, taglio)), max(schiuma * 0.95, m * 0.6));
 }

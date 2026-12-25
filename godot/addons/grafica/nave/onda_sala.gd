@@ -1,13 +1,17 @@
 class_name OndaSala
 extends Node3D
 ## Quello che fa la grande onda nella sala: la piscina scavalca il bordo dalla parte del giocatore, una lama d'acqua gli
-## corre addosso, gli bagna i piedi e si ritira; gli sdrai strisciano di un palmo e tornano. Non fa mai male.
+## corre addosso, gli bagna i piedi e si ritira; mentre il mare passa sopra la cupola il suo verde scivola sul pavimento; gli sdrai strisciano di un palmo e tornano. Non fa mai male.
 
 ## La piscina in pianta (la sala, m).
 const PISCINA := Rect2(-7.0, -13.0, 14.0, 18.0)
 const CORSA := 6.0
 const MISURE := Vector2(8.0, 6.5)
 const STRISCIA := 0.15
+## La luce del mare che passa: da un lato all'altro della sala (m), appena sotto la cupola.
+const VERDE_CORSA := 15.0
+const VERDE_ALTA := Vector2(11.0, -2.0)   # (y, z)
+const VERDE_FORZA := 26.0
 
 var sala: Node3D
 ## Quanto è arrivata la lama l'ultima volta (m), per i test.
@@ -16,6 +20,7 @@ var arrivata := 0.0
 var _lama: MeshInstance3D
 var _mat: ShaderMaterial
 var _t := -1.0
+var _verde: SpotLight3D
 
 
 func _ready() -> void:
@@ -36,6 +41,19 @@ func _ready() -> void:
 	_lama.gi_mode = GeometryInstance3D.GI_MODE_DISABLED
 	_lama.visible = false
 	add_child(_lama)
+	_verde = SpotLight3D.new()
+	_verde.name = "VerdeCheScivola"
+	_verde.light_color = Color(0.16, 0.95, 0.72)
+	_verde.spot_range = 28.0
+	_verde.spot_angle = 56.0
+	_verde.spot_angle_attenuation = 1.2
+	_verde.spot_attenuation = 0.6
+	_verde.light_bake_mode = Light3D.BAKE_DISABLED
+	_verde.light_volumetric_fog_energy = 0.4
+	_verde.light_specular = 0.6
+	_verde.rotation.x = -PI * 0.5
+	_verde.visible = false
+	add_child(_verde)
 
 
 func _su_onda(fase: StringName, _tra: float) -> void:
@@ -67,15 +85,25 @@ func lancia(verso: Vector3) -> bool:
 	return true
 
 
+## Il verde corre sul pavimento insieme all'onda sul vetro: così si sente che è passata sopra di noi.
+func _scivola() -> void:
+	var k := Nave.onda_sopra()
+	_verde.visible = k >= 0.0 and Nave.zona != null and Nave.zona.id == &"sala"
+	if _verde.visible:
+		_verde.position = Vector3(Nave.onda_lato() * lerpf(VERDE_CORSA, -VERDE_CORSA, k), VERDE_ALTA.x, VERDE_ALTA.y)
+		_verde.light_energy = VERDE_FORZA * smoothstep(0.0, 0.18, k) * (1.0 - smoothstep(0.82, 1.0, k))
+
+
 func _process(delta: float) -> void:
+	_scivola()
 	if _t < 0.0:
 		return
 	_t += delta * Nave.ritmo
-	# 0,3 s per scavalcare, 1,5 a correre, 0,5 ferma, 3 a tornare indietro; poi resta lucido un minuto
+	# 0,3 s per scavalcare, 1,2 a correre, 0,8 ferma, 3 a tornare indietro; poi resta lucido un minuto
 	var fronte := 0.0
 	if _t < 2.3:
-		var k := clampf((_t - 0.3) / 1.5, 0.0, 1.0)
-		fronte = CORSA * (1.0 - pow(1.0 - k, 2.2))
+		var k := clampf((_t - 0.3) / 1.2, 0.0, 1.0)
+		fronte = CORSA * (1.0 - pow(1.0 - k, 1.9))
 	else:
 		fronte = CORSA * (1.0 - smoothstep(2.3, 5.6, _t))
 	arrivata = maxf(arrivata, fronte)

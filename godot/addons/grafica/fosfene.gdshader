@@ -38,6 +38,11 @@ void fragment() {
 	vec3 c = clamp(morbida(sagome_b, uv, sfoca), 0.0, 1.0);
 	a.r = mix(a.r, clamp(morbida(voltato, uv, sfoca).r, 0.0, 1.0), si_volta);
 	float bimbi = max(max(max(a.r * vivi_a.r, a.g * vivi_a.g), a.b * vivi_a.b), max(max(c.r * vivi_b.r, c.g * vivi_b.g), c.b * vivi_b.b));
+	// il contorno di ognuno: dove due si sovrappongono si vede lo stesso chi è chi
+	vec3 ea = 4.0 * a * (1.0 - a) * vivi_a;
+	vec3 ec = 4.0 * c * (1.0 - c) * vivi_b;
+	float orlo = max(max(max(ea.r, ea.g), ea.b), max(max(ec.r, ec.g), ec.b));
+	bimbi *= 1.0 - 0.6 * smoothstep(0.45, 0.95, orlo);
 	// diritto: la stanza verdognola, loro neri dentro
 	vec3 fuori = vec3(0.78, 1.0, 0.36) * b * (1.0 - bimbi) * positivo;
 	// rovesciato: il viola dove era scuro, il buio dove c'era luce

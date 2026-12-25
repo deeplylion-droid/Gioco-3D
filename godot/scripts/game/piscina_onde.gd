@@ -286,7 +286,7 @@ func _physics_process(delta: float) -> void:
 			_t_lampo = -1.0
 			_aggiorna_pulsante()
 			pulsante_attivato.emit()
-	elif attivo and vasca and vasca.fill > 0.0:
+	elif attivo and vasca and vasca.fill > 0.0 and not piena_di_nuovo:
 		# A piscina vuota quel poco che arriva scola via (vedi _scarico).
 		vasca.fill = 0.0
 	if attivo and pulsante and not pulsante.enabled and aperta():
@@ -444,6 +444,18 @@ func catches_point(p: Vector3) -> bool:
 func receive_water(liters: float, point: Vector3, direction: Vector3) -> void:
 	if vasca:
 		vasca.receive_water(liters, point, direction)
+
+
+## Dopo la fossa, nella sala morta, l'acqua è tornata e nessuno sa come (RicordoSala, squadra regista): la strada passa ormai da un'altra
+## parte, il pulsante resta com'è. Chi aspira la può togliere ancora, e non succede niente.
+var piena_di_nuovo := false
+
+
+func riempi() -> void:
+	piena_di_nuovo = true
+	if vasca:
+		vasca.fill = vasca.max_fill
+	_fill_prima = -1.0
 
 
 # --- Checkpoint -------------------------------------------------------------------------------

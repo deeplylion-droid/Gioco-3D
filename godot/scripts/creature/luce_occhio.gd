@@ -37,6 +37,8 @@ var visto := false
 var t_visto := 0.0
 ## Quanto la palpebra copre la luce (0 aperto, 1 chiuso): la muove il volto.
 var palpebra := 0.0
+## Quanta luce passa (0-1): fra le dita, mentre si copre l'occhio con le mani.
+var velo := 1.0
 var acceso := false
 ## Falso: ti illumina ma non ti riconosce (la prima passata, le scene guidate).
 var riconosce := true
@@ -126,7 +128,7 @@ func _physics_process(delta: float) -> void:
 	_k = move_toward(_k, 1.0 if visto else 0.0, delta / STRINGE)
 	var e := _k * _k * (3.0 - 2.0 * _k)
 	spot_angle = lerpf(LARGO, STRETTO, e)
-	light_energy = energia * _quanto * (1.0 - palpebra) * lerpf(1.0, 1.5, e)
+	light_energy = energia * _quanto * velo * (1.0 - palpebra) * lerpf(1.0, 1.5, e) * Grafica.forza_senza_sagoma(self, 0.6)
 	# (la luce nasce appena davanti all'iride: il viso di lei non la copre)
 	global_transform = Transform3D(Basis.looking_at(_dir, Vector3.UP if absf(_dir.y) < 0.98 else Vector3.RIGHT), o + _dir * 0.16)
 	if not acceso or g == null or not is_instance_valid(g):

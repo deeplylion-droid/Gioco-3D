@@ -130,6 +130,9 @@ func _run() -> void:
 		p = (load("res://scenes/player/player.tscn") as PackedScene).instantiate() as Player
 		level.add_child(p)
 		await _frames(10)
+	# (la prova resta qui più dei dieci colpi della conta, e alla fine della conta lei ti prende)
+	if torre.conta_nodo:
+		torre.conta_nodo.set_physics_process(false)
 	var ins := torre.inseguimento as SalaInseguimento
 	if ins:
 		# (senza lei: nelle vasche di scolo ti prende)
@@ -283,6 +286,8 @@ func _sali(s: Ladder, modo: String) -> Dictionary:
 	for f in 60 * 12:
 		await get_tree().physics_frame
 		t += 1.0 / 60.0
+		if not is_instance_valid(p):       # (chiamare uno script su un oggetto liberato fa cadere il motore)
+			return {"fuori": false, "tempo": t, "prese": prese, "alto": alto, "fine": "il giocatore è stato liberato: qualcuno ha ricaricato la scena"}
 		if p.is_on_ladder() and not era:
 			prese += 1
 		era = p.is_on_ladder()
@@ -317,21 +322,25 @@ func _spiaggia() -> Dictionary:
 	var fuori := false
 	var fermo := 0.0
 	var gira := 0.0
+	var giri := 0
 	for f in 60 * 20:
 		await get_tree().physics_frame
 		t += 1.0 / 60.0
 		if p.is_on_floor() and p.global_position.y > -0.05:
 			fuori = true
 			break
-		# fermo contro un giocattolo dell'enigma (sul fondo, o a galla davanti): gli si gira attorno, a destra
+		# fermo contro un giocattolo dell'enigma (sul fondo, o a galla davanti) o contro la palma caduta, a est: gli si gira attorno, un po'
+		# a destra e poi, se non basta, sempre di più a sinistra e a destra
 		fermo = fermo + 1.0 / 60.0 if Vector2(p.velocity.x, p.velocity.z).length() < 0.3 else 0.0
 		if fermo > 0.4 and gira <= 0.0:
-			gira = 0.7
+			giri += 1
+			gira = 0.7 * giri
 		if gira > 0.0:
 			gira -= 1.0 / 60.0
-			Input.action_press(&"move_right")
+			var lato := &"move_right" if giri % 2 == 1 else &"move_left"
+			Input.action_press(lato)
 			if gira <= 0.0:
-				Input.action_release(&"move_right")
+				Input.action_release(lato)
 		if OS.has_environment("DIAG") and f % 30 == 0:
 			var urti := []
 			for k in p.get_slide_collision_count():

@@ -1,0 +1,13 @@
+# Test della squadra bambini-squalo (tools/ci/elenco/LEGGIMI.md)
+
+[[test]]
+nome = "Quello che fanno i bambini quando non li guardi"
+file = "test_regia_bambini.gd"
+
+[[test]]
+nome = "I bambini e il bagnino nelle zone nuove"
+file = "test_presenze_zone.gd"
+
+[[test]]
+nome = "Il bagnino in coda per il fiume"
+file = "test_bagnino_in_fila.gd"

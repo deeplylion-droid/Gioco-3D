@@ -67,12 +67,21 @@ static var due_tempi := true
 ## «La riga di marea»: la stanza si è riempita d'acqua fino a [constant MAREA] m.
 static var marea := true
 const MAREA := 1.12
+## Il centro della grata nel pavimento (PozzettoInfermeria).
+const GRATA := Vector3(0.9, 0.0, 1.35)
 const GRADI_CATENELLA := 14.0
 ## La luce della stanza (0-1): la abbassa SalaAttesa quando manca la corrente.
 var corrente := 1.0
 var sala_attesa: SalaAttesa
+var pozzetto: PozzettoInfermeria
 var sedia_medico: Node3D
 var fonendoscopio: Node3D
+var orsetto: Node3D
+var tenda: Node3D
+var lenzuolo: Node3D
+var orecchio: OrecchioInfermeria
+var ricovero: RicoveroInfermeria
+var turno: TurnoInfermeria
 
 var _collisioni: StaticBody3D
 ## Il cardine dell'anta della porta nord.
@@ -108,6 +117,9 @@ func _pausa() -> void:
 		if not is_inside_tree():
 			await tree_entered
 		await get_tree().process_frame
+		# (anche dopo: la partenza può cambiare proprio in quel fotogramma, e il pezzo che segue chiede i posti nel mondo)
+		if not is_inside_tree():
+			await tree_entered
 
 
 func _costruisci() -> void:
@@ -138,6 +150,25 @@ func _costruisci() -> void:
 		sala_attesa.name = "SalaAttesa"
 		add_child(sala_attesa)
 		sala_attesa.costruisci(self)
+		pozzetto = PozzettoInfermeria.new()
+		pozzetto.name = "Pozzetto"
+		pozzetto.position = GRATA
+		add_child(pozzetto)
+		pozzetto.costruisci(self, _mat("intonaco", Color(0.30, 0.33, 0.33), 1.0), negatoscopio, cassaforte)
+		if OrecchioInfermeria.ascolto:
+			orecchio = OrecchioInfermeria.new()
+			orecchio.name = "Orecchio"
+			add_child(orecchio)
+			orecchio.costruisci(self, sala_attesa)
+		ricovero = RicoveroInfermeria.new()
+		ricovero.name = "Ricovero"
+		add_child(ricovero)
+		ricovero.infermeria = self
+		if TurnoInfermeria.attivo:
+			turno = TurnoInfermeria.new()
+			turno.name = "Turno"
+			add_child(turno)
+			turno.costruisci(self, sala_attesa)
 		await _pausa()
 	_metti_listelli()
 	if marea:
@@ -329,7 +360,19 @@ func _luce(pos: Vector3, colore: Color, energia: float, raggio: float, ombre := 
 # --- la stanza -------------------------------------------------------------------------------------
 
 func _stanza() -> void:
-	_box(Vector3(2 * L + 0.2, 0.1, 2 * L + 0.2), Vector3(0, -0.05, 0), mat_pavimento, self, true)
+	if SalaAttesa.attiva:
+		# (col buco della grata, PozzettoInfermeria: si vede solo; si cammina su tutto)
+		var a := L + 0.1
+		var h := PozzettoInfermeria.LATO * 0.5 + 0.03
+		var x0 := GRATA.x - h
+		var x1 := GRATA.x + h
+		var z0 := GRATA.z - h
+		var z1 := GRATA.z + h
+		for r in [[-a, a, -a, z0], [-a, a, z1, a], [-a, x0, z0, z1], [x1, a, z0, z1]]:
+			_box(Vector3(r[1] - r[0], 0.1, r[3] - r[2]), Vector3((r[0] + r[1]) * 0.5, -0.05, (r[2] + r[3]) * 0.5), mat_pavimento).name = "Pavimento"
+		_forma(Vector3(2 * L + 0.2, 0.1, 2 * L + 0.2), Vector3(0, -0.05, 0))
+	else:
+		_box(Vector3(2 * L + 0.2, 0.1, 2 * L + 0.2), Vector3(0, -0.05, 0), mat_pavimento, self, true)
 	_box(Vector3(2 * L + 0.2, 0.1, 2 * L + 0.2), Vector3(0, H + 0.05, 0), mat_soffitto, self, true)
 	var listello := _colore(Color(0.55, 0.75, 0.9), 0.0, 0.4)
 	# nord e sud, con il vano della porta; ovest pieno; est col vano della cassaforte
@@ -478,11 +521,12 @@ func _arredi() -> void:
 	_forma_di(_metti("cestino", Vector3(1.15, 0, -L + 0.125), 0.0))
 	_metti("lettino", Vector3(L - 0.45, 0, 1.95), 0.0)
 	_forma(Vector3(0.8, 0.65, 1.9), Vector3(L - 0.45, 0.325, 1.95))
-	_metti("tenda_binario", Vector3(2.3, H, 1.55), 90.0)
+	tenda = _metti("tenda_binario", Vector3(2.3, H, 1.55), 90.0)
 	# il materasso è piano a 0,686 (da z -0,3 a 0,7 del lettino, dietro sale lo schienale): il lenzuolo ci appoggia
 	# verso i piedi e l'orsetto davanti allo schienale (prima stavano 5 cm dentro il materasso)
 	var lz := _metti("lenzuolo", Vector3(2.75, 0.686, 1.95 + 0.405), 0.0)
 	lz.scale = Vector3(0.8, 0.35, 0.6)
+	lenzuolo = lz
 	_metti("asciugamani", Vector3(2.7, 0.64, 2.75), 5.0)
 	_metti("asta_flebo", Vector3(2.2, 0, 1.05), 0.0)
 	_metti("sedia_rotelle", Vector3(0.35, 0, 2.55), 160.0)
@@ -580,11 +624,23 @@ func _finisci_negatoscopio(c: Vector3, lungo: bool) -> void:
 		_faretto_soffitto("FarettoMedico", Vector3(0.62, H, -0.72), Vector3(0.15, 0.72, -2.0), Vector3(0.62, H, -L),
 				Color(1.0, 0.90, 0.82), 1.5, 11.0)
 		_luce_medico = get_node(^"FarettoMedico/Luce") as SpotLight3D
+	_riempi = OmniLight3D.new()
+	_riempi.name = "Riempimento"
+	_riempi.light_color = Color(0.80, 0.90, 1.0)
+	_riempi.light_specular = 0.0
+	_riempi.light_volumetric_fog_energy = 0.0
+	_riempi.omni_range = 5.5
+	_riempi.omni_attenuation = 0.7
+	_riempi.position = Vector3(-0.7, 2.1, -1.5)
+	_riempi.visible = false
+	add_child(_riempi)
 	_pulsante_parco(Vector3(PULSANTE_LUNGO_X if lungo else 1.35, 1.25, -L))
 
 
 var _luce_negatoscopio: Light3D
 var _luce_medico: SpotLight3D
+## Il chiarore dello schermo che torna dalla stanza, solo dove non lo fa il rimbalzo vero.
+var _riempi: OmniLight3D
 var _mat_lumino: StandardMaterial3D
 
 ## Lo schermo delle lastre: largo SCHERMO m, col centro a SCHERMO_X (comincia dopo l'anta aperta della porta nord).
@@ -593,9 +649,10 @@ const SCHERMO_X := 0.42
 const PULSANTE_LUNGO_X := 2.42
 ## «Le lastre che non dovrebbero esistere» (tools/blender/radiografie.py), da sinistra: [texture, x dal centro del
 ## negatoscopio, colonne, righe, compare dopo la keycard]. Il posto a -0,15 è quello della radiografia dell'agnello.
+# (la mano da bambino nel guanto grande sta accanto al pugno che compare con la keycard: è lo stesso guanto; racconto.md, 10)
 const LASTRE := [
-	["orsetto", -0.87, 1, 1, false], ["orsetto_spina", -0.51, 1, 1, false], ["mano", 0.23, 1, 1, false],
-	["torace", 0.62, 4, 4, false], ["pugno", 1.02, 1, 1, true],
+	["orsetto", -0.87, 1, 1, false], ["orsetto_spina", -0.51, 1, 1, false], ["mano", 0.62, 1, 1, false],
+	["torace", 0.23, 4, 4, false], ["pugno", 1.02, 1, 1, true],
 ]
 
 
@@ -626,6 +683,9 @@ func _schermo_lungo(c: Vector3) -> void:
 	_box(Vector3(0.022, cy - 1.712, 0.022), Vector3(x1, (cy + 1.712) * 0.5, -L + 0.0131), acciaio)
 
 
+var _tinte_vive: Array[Material] = []
+
+
 ## «La riga di marea»: un velo solo per quota nel mondo, sopra i materiali di muri, pavimento e mobili. Restano fuori le
 ## cose accese, quelle ritagliate (adesivi, cartellone) e i peluche, che sono arrivati dopo.
 func _riga_di_marea() -> void:
@@ -647,6 +707,12 @@ func _riga_di_marea() -> void:
 				buono = false
 		if buono:
 			mi.material_overlay = m
+			# Liberando un nodo col velo il motore lo toglie e ripassa i suoi materiali, quando la tinta sua sola è già morta
+			# («Parameter "material" is null», sei volte per le seggioline): le tinte le tiene la stanza, che muore dopo.
+			for k in mi.get_surface_override_material_count():
+				var tinta := mi.get_surface_override_material(k)
+				if tinta:
+					_tinte_vive.append(tinta)
 
 
 ## Il pulsante della botola preso dal GLB della sala (cassetta, fungo e vetro del lampeggiante), girato
@@ -1029,6 +1095,58 @@ func _luci() -> void:
 ## corridoio del personale prima dell'infermeria, lontano dalla sua porta, col suo faretto: CartelloPozze, RisalitaGioco.)
 
 
+## Il contorno di una mezzaluna: il cerchio [param r1] meno il cerchio [param r2] spostato di lato.
+static func _mezzaluna(r1: float, r2: float) -> PackedVector2Array:
+	var giro := PackedVector2Array()
+	var c2 := Vector2(0.034, 0.012)
+	var d := c2.length()
+	# (le due punte: dove i cerchi si incontrano)
+	var a := (d * d + r1 * r1 - r2 * r2) / (2.0 * d)
+	var mezzo := acos(clampf(a / r1, -1.0, 1.0))
+	var mezzo2 := acos(clampf((a - d) / r2, -1.0, 1.0))
+	for i in 33:
+		giro.append(Vector2.from_angle(c2.angle() + lerpf(mezzo, TAU - mezzo, i / 32.0)) * r1)
+	for i in range(1, 24):
+		giro.append(c2 + Vector2.from_angle(c2.angle() + lerpf(TAU - mezzo2, mezzo2, i / 24.0)) * r2)
+	return giro
+
+
+## Un lumino da notte per bambini: la basetta da presa, bianca ingiallita, e davanti la calotta a mezzaluna, l'unica accesa.
+## Origine sul muro, +Z verso la stanza.
+func _lumino_luna() -> Node3D:
+	var n := Node3D.new()
+	n.name = "LuminoLuna"
+	var plastica := _colore(Color(0.66, 0.62, 0.52), 0.0, 0.45)
+	_box(Vector3(0.062, 0.092, 0.007), Vector3(0, -0.012, 0.0035), plastica, n)
+	_box(Vector3(0.046, 0.060, 0.022), Vector3(0, -0.012, 0.018), plastica, n)
+	# la mezzaluna: un cerchio meno un cerchio, spessa 2 cm, con lo spigolo davanti smussato
+	var fuori := _mezzaluna(0.066, 0.052)
+	var smusso := _mezzaluna(0.061, 0.0555)
+	var st := SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	st.set_smooth_group(-1)
+	var facce := Geometry2D.triangulate_polygon(smusso)
+	for i in range(0, facce.size(), 3):
+		for k in [0, 2, 1]:
+			var q := smusso[facce[i + k]]
+			st.add_vertex(Vector3(q.x, q.y, 0.049))
+	for anello in [[fuori, 0.029, fuori, 0.044], [fuori, 0.044, smusso, 0.049]]:
+		var p0: PackedVector2Array = anello[0]
+		var p1: PackedVector2Array = anello[2]
+		for i in p0.size():
+			var j := (i + 1) % p0.size()
+			var q := [Vector3(p0[i].x, p0[i].y, anello[1]), Vector3(p0[j].x, p0[j].y, anello[1]), Vector3(p1[j].x, p1[j].y, anello[3]), Vector3(p1[i].x, p1[i].y, anello[3])]
+			for k in [0, 2, 1, 0, 3, 2]:
+				st.add_vertex(q[k])
+	st.generate_normals()
+	var m := MeshInstance3D.new()
+	m.name = "Calotta"
+	m.mesh = st.commit()
+	m.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	n.add_child(m)
+	return n
+
+
 func _bambini() -> void:
 	if SalaAttesa.attiva:
 		# (al suo posto c'è il pulsante: la giraffa va sul muro sud, accanto alla bilancia, con le tacche degli otto bambini)
@@ -1076,31 +1194,28 @@ func _bambini() -> void:
 		var h: float = posti[i][2]
 		var w := h * float(t.get_width()) / float(t.get_height())
 		_quad(Vector2(w, h), posti[i][0], Vector3(0, posti[i][1], 0), m)
-	_metti("orsetto", Vector3(2.75, 0.686, 1.95 - 0.08), 180.0)
+	orsetto = _metti("orsetto", Vector3(2.75, 0.686, 1.95 - 0.08), 180.0)
 	_metti("trenino", Vector3(-0.9, 0, 1.55 if SalaAttesa.attiva else 1.3), 35.0)
 	_metti("cavallo_dondolo", Vector3(-2.45, 0, 0.95), 60.0)
 	_forma(Vector3(0.4, 0.8, 1.0), Vector3(-2.45, 0.4, 0.95), 60.0)
-	var luna := MeshInstance3D.new()
-	var sm := SphereMesh.new()
-	sm.radius = 0.06
-	sm.height = 0.12
-	luna.mesh = sm
+	var luna := _lumino_luna()
 	var ml := StandardMaterial3D.new()
 	ml.albedo_color = Color(1.0, 0.9, 0.7)
 	ml.emission_enabled = true
 	ml.emission = Color(1.0, 0.8, 0.6)
 	ml.emission_energy_multiplier = 3.0
-	luna.material_override = ml
+	ml.cull_mode = BaseMaterial3D.CULL_DISABLED
+	(luna.get_node(^"Calotta") as MeshInstance3D).material_override = ml
 	_mat_lumino = ml
 	add_child(luna)
 	if SalaAttesa.attiva:
 		# (il lumino è accanto alle tacche degli otto bambini, sopra la riga di marea: per questo è ancora acceso)
-		luna.position = Vector3(-1.14, 1.34, L - 0.02)
-		luna.scale = Vector3(1.0, 1.0, 0.5)
+		luna.position = Vector3(-1.14, 1.34, L)
+		luna.rotation_degrees.y = 180.0
 		_luce(Vector3(-1.22, 1.40, L - 0.34), Color(1.0, 0.75, 0.62), 0.75, 3.2, false).name = "LuceLumino"
 	else:
-		luna.position = Vector3(L - 0.02, 0.45, 0.95)
-		luna.scale = Vector3(0.5, 1.0, 1.0)
+		luna.position = Vector3(L, 0.45, 0.95)
+		luna.rotation_degrees.y = -90.0
 		_luce(Vector3(L - 0.3, 0.6, 0.95), Color(1.0, 0.75, 0.7), 0.6, 4.5, false)
 
 
@@ -1145,8 +1260,11 @@ func _checkpoint() -> void:
 	interruttore.powered_changed.connect(func(on: bool): if on: _porta_senza_colpo.call_deferred())
 	if interruttore.powered:
 		_apri_porta_nord(false, _gradi_adesso())
-	keycard.interacted.connect(_su_keycard)
-	radiografia.interacted.connect(func(_by): _raggiunto(1))
+	# (ripartendo con la keycard o la radiografia già prese quei nodi si sono già tolti, prima di arrivare qui)
+	if is_instance_valid(keycard):
+		keycard.interacted.connect(_su_keycard)
+	if is_instance_valid(radiografia):
+		radiografia.interacted.connect(func(_by): _raggiunto(1))
 	negatoscopio.radiografia_appoggiata.connect(func(): _raggiunto(2))
 
 
@@ -1347,6 +1465,10 @@ func _marker() -> void:
 
 func _process(delta: float) -> void:
 	_t += delta
+	# (la keycard già presa in un salvataggio può sparire dopo che il pulsante si è riacceso)
+	if due_tempi and _arrivo_nord == GRADI_CATENELLA and _apertura_nord < 0.0 and keycard_presa():
+		negatoscopio.mostra_ultima()
+		_apri_porta_nord(false)
 	# il lampeggiante: lampi gialli finché non lo colpisci, poi verde fisso
 	var on := interruttore.powered
 	var k := 1.0 if on else (1.0 if fmod(_t, 1.6) < 0.25 else 0.0)
@@ -1370,6 +1492,9 @@ func _process(delta: float) -> void:
 	var su := negatoscopio.salute(_t_acceso)
 	_luce_negatoscopio.light_energy *= su
 	_luce_negatoscopio.visible = _luce_negatoscopio.light_energy > 0.01
+	# (senza rimbalzo della luce, preset basso, i pazienti e il muro ovest restavano quasi neri)
+	_riempi.visible = SalaAttesa.attiva and _luce_negatoscopio.visible and int(Grafica.valore("gi")) == 0
+	_riempi.light_energy = 0.55 * su * corrente
 	if _luce_medico:
 		_luce_medico.light_energy = 1.5 * su if negatoscopio.e_acceso() else 0.0
 		_luce_medico.visible = _luce_medico.light_energy > 0.01
@@ -1400,7 +1525,8 @@ func _applica_corrente() -> void:
 		return
 	if _luci_stanza.is_empty():
 		for l: Light3D in find_children("*", "Light3D", true, false):
-			if l != _luce_negatoscopio and l != _luce_lampeggiante and l != _lama and l != _luce_medico:
+			if l != _luce_negatoscopio and l != _riempi and l != _luce_lampeggiante and l != _lama and l != _luce_medico \
+					and not (pozzetto and pozzetto.is_ancestor_of(l)):
 				_luci_stanza.append(l)
 				_energie_stanza.append(l.light_energy)
 	for i in _luci_stanza.size():

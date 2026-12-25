@@ -1,0 +1,119 @@
+[
+ {
+  "zona": "sottomarino",
+  "nodo": "Stazione/GrataStazione/Sbarre",
+  "squadra": "tunnel",
+  "problema": "ingombro",
+  "pos": [
+   -0.75,
+   -30.0,
+   65.5
+  ],
+  "stato": "voluto",
+  "motivo": "il collo basso d'entrata della stazione (1,25 m), il passaggio basso voluto dall'utente (24 ottobre, scelta 4C) al posto della prima galleria: ci si passa carponi, sotto l'architrave; la grata è su, nello spessore del muro sopra il collo, e cala quando sei passato"
+ },
+ {
+  "zona": "sottomarino",
+  "nodo": "Stazione/Fascia",
+  "squadra": "tunnel",
+  "problema": "ingombro",
+  "pos": [
+   -0.75,
+   -30.0,
+   65.5
+  ],
+  "stato": "voluto",
+  "motivo": "il collo basso d'entrata della stazione (1,25 m), il passaggio basso voluto dall'utente (24 ottobre, scelta 4C) al posto della prima galleria: ci si passa carponi, sotto l'architrave; la fascia gialla sopra la bocca"
+ },
+ {
+  "zona": "sottomarino",
+  "nodo": "Stazione/FasciaNera",
+  "squadra": "tunnel",
+  "problema": "ingombro",
+  "pos": [
+   -0.75,
+   -30.0,
+   65.5
+  ],
+  "stato": "voluto",
+  "motivo": "il collo basso d'entrata della stazione (1,25 m), il passaggio basso voluto dall'utente (24 ottobre, scelta 4C) al posto della prima galleria: ci si passa carponi, sotto l'architrave; la fascia nera sopra la bocca"
+ },
+ {
+  "zona": "sottomarino",
+  "nodo": "Stazione/struttura_costole",
+  "squadra": "tunnel",
+  "problema": "ingombro",
+  "pos": [
+   -1.0,
+   -30.0,
+   65.5
+  ],
+  "stato": "voluto",
+  "motivo": "il collo basso d'entrata della stazione (1,25 m), il passaggio basso voluto dall'utente (24 ottobre, scelta 4C) al posto della prima galleria: ci si passa carponi, sotto l'architrave; la cornice di ferro del collo"
+ },
+ {
+  "zona": "sottomarino",
+  "nodo": "Stazione/struttura_guscio_parete",
+  "squadra": "tunnel",
+  "problema": "ingombro",
+  "pos": [
+   -0.75,
+   -30.0,
+   65.5
+  ],
+  "stato": "voluto",
+  "motivo": "il collo basso d'entrata della stazione (1,25 m), il passaggio basso voluto dall'utente (24 ottobre, scelta 4C) al posto della prima galleria: ci si passa carponi, sotto l'architrave; la faccia esterna della parete sopra il collo"
+ },
+ {
+  "zona": "sottomarino",
+  "nodo": "Stazione/struttura_parete",
+  "squadra": "tunnel",
+  "problema": "ingombro",
+  "pos": [
+   -1.0,
+   -30.0,
+   65.5
+  ],
+  "stato": "voluto",
+  "motivo": "il collo basso d'entrata della stazione (1,25 m), il passaggio basso voluto dall'utente (24 ottobre, scelta 4C) al posto della prima galleria: ci si passa carponi, sotto l'architrave; la parete sopra il collo"
+ },
+ {
+  "zona": "sottomarino",
+  "nodo": "Stazione/struttura_colli",
+  "squadra": "tunnel",
+  "problema": "ingombro",
+  "pos": [
+   -0.75,
+   -30.0,
+   65.5
+  ],
+  "stato": "voluto",
+  "motivo": "il collo basso d'entrata della stazione (1,25 m), il passaggio basso voluto dall'utente (24 ottobre, scelta 4C) al posto della prima galleria: ci si passa carponi, sotto l'architrave; il soffitto e i fianchi del collo"
+ },
+ {
+  "zona": "sottomarino",
+  "nodo": "Stazione/struttura_guscio_colli",
+  "squadra": "tunnel",
+  "problema": "ingombro",
+  "pos": [
+   -0.75,
+   -30.0,
+   65.5
+  ],
+  "stato": "voluto",
+  "motivo": "il collo basso d'entrata della stazione (1,25 m), il passaggio basso voluto dall'utente (24 ottobre, scelta 4C) al posto della prima galleria: ci si passa carponi, sotto l'architrave; il guscio esterno del collo"
+ },
+ {
+  "zona": "sottomarino",
+  "nodo": "Stazione/PlafonieraCollo",
+  "squadra": "tunnel",
+  "problema": "ingombro",
+  "pos": [
+   -0.5,
+   -30.0,
+   65.5
+  ],
+  "stato": "voluto",
+  "motivo": "il collo basso d'entrata della stazione (1,25 m), il passaggio basso voluto dall'utente (24 ottobre, scelta 4C): la plafoniera è a filo del suo soffitto, sporge 4 cm, e lo accende da dietro (coordinatore, 25 dicembre)"
+ }
+]

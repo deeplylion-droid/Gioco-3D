@@ -1,0 +1,12 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://scripts/show_quinte/parato.gdshader" id="1_382il"]
+
+[resource]
+resource_name = "campione"
+render_priority = 0
+shader = ExtResource("1_382il")
+shader_parameter/riga_a = null
+shader_parameter/riga_b = null
+shader_parameter/specchio_z = null
+shader_parameter/base_y = null

@@ -7,7 +7,7 @@ extends Node3D
 
 static var acceso := true
 
-const DURATA := 4.1
+const DURATA := 3.85
 const ROSA := Color(1.0, 0.76, 0.84)
 ## Il polso nello spazio della camera: la mano sale da sotto a sinistra, la foto poggia sulle dita, che la tengono da dietro.
 static var POLSO := Vector3(-0.127, -0.160, -0.352)
@@ -68,7 +68,7 @@ func avanza(delta: float) -> bool:
 	RegiaCamera.scena(&"prologo_foto", quadro.camera(), PrimaInquadratura.CAMPO)
 	_una(&"apre", 0.25, func():
 		Lente.palpebre(0.0, 1.1)
-		quadro.lumino(ROSA, 1.3, 1.5))
+		quadro.lumino(ROSA, 0.75, 1.5))
 	_una(&"chiude", 3.3, func():
 		Lente.palpebre(1.0, 0.45)
 		quadro.lumino(ROSA, 0.0, 0.6))

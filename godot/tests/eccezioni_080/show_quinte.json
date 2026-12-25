@@ -1,0 +1,15 @@
+[
+ {
+  "zona": "risalita",
+  "nodo": "Risalita/ZonaQuinte/PortaDegliArtisti/Stella_ottone",
+  "squadra": "show-quinte",
+  "problema": "compenetra",
+  "pos": [
+   -18.6,
+   1.4,
+   39.51
+  ],
+  "stato": "voluto",
+  "motivo": "la stella d'ottone è inchiodata sull'anta e gira con lei (stesso perno, _porta): non resta mai in aria quando la porta si apre"
+ }
+]

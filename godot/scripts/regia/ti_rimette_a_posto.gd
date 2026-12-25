@@ -191,6 +191,11 @@ func _lascia_tracce(da_lei: bool) -> void:
 
 
 func _impronta(dove: Vector3, dir: Vector3, sinistro: bool, luce: float, forza: float) -> void:
+	posa_impronta(self, dove, dir, sinistro, luce, forza)
+
+
+## Un'impronta piccola e bagnata sotto [param padre], anche per gli altri colpi. [param luce] 0-1: la bava sotto i piedi.
+static func posa_impronta(padre: Node3D, dove: Vector3, dir: Vector3, sinistro: bool, luce := 0.0, forza := 0.9) -> Decal:
 	var d := Decal.new()
 	var i := 0 if sinistro else 1
 	d.texture_albedo = load(IMPRONTE[i])
@@ -207,8 +212,9 @@ func _impronta(dove: Vector3, dir: Vector3, sinistro: bool, luce: float, forza: 
 	d.distance_fade_enabled = true
 	d.distance_fade_begin = 16.0
 	d.distance_fade_length = 4.0
-	add_child(d)
+	padre.add_child(d)
 	d.global_transform = Transform3D(Basis.looking_at(dir, Vector3.UP).rotated(Vector3.UP, randf_range(-0.12, 0.12)), dove)
+	return d
 
 
 # --- Da terra --------------------------------------------------------------------------------
@@ -228,11 +234,13 @@ func alzati(lento: bool, occhi_chiusi := 0.0) -> float:
 		pack.view_model.visible = false
 	var cam := p.camera
 	var alto := p.get_eye_position().y - p.global_position.y
-	cam.position = Vector3(0.0, OCCHIO - alto, 0.0)
-	cam.rotation = Vector3(0.0, 0.0, PIEGA)
 	var campo := cam.fov
-	cam.fov = campo * CAMPO
 	p.set_look(yaw_da, deg_to_rad(SGUARDO))
+	# (la camera la muove solo RegiaCamera: qui le si dice a ogni fotogramma dove sta la testa, da terra in su)
+	var posa := func(giu: float, piega: float, zoom: float) -> void:
+		var testa := Transform3D(p.get_aim_basis(), p.get_eye_position())
+		RegiaCamera.scena(&"risveglio_da_terra", testa * Transform3D(Basis(Vector3.BACK, piega), testa.basis.inverse() * Vector3(0.0, giu, 0.0)), campo * zoom)
+	posa.call(OCCHIO - alto, PIEGA, CAMPO)
 	# (la mano vera della squadra mani; senza il corpo, il guanto della 0.6.1 posato in terra)
 	var corpo := Corpo.di(p) if Corpo.attivo else null
 	if corpo:
@@ -243,7 +251,7 @@ func alzati(lento: bool, occhi_chiusi := 0.0) -> float:
 	if acqua != Vector3.INF:
 		_luce_che_se_ne_va(occhi_chiusi + (0.75 if lento else 0.35))
 	_tw = create_tween()
-	_tw.tween_interval(fermo)
+	_tw.tween_method(func(_k: float): if is_instance_valid(p) and not GameState.is_dying: posa.call(OCCHIO - alto, PIEGA, CAMPO), 0.0, 1.0, fermo)
 	_tw.tween_callback(func():
 		_scappano()
 		if is_instance_valid(corpo):
@@ -252,10 +260,8 @@ func alzati(lento: bool, occhi_chiusi := 0.0) -> float:
 		if not is_instance_valid(p) or GameState.is_dying:
 			return
 		# prima la testa si stacca da terra, poi ci si gira verso la strada
-		cam.position.y = (OCCHIO - alto) * (1.0 - smoothstep(0.0, 0.92, k))
-		cam.rotation.z = PIEGA * (1.0 - smoothstep(0.0, 0.7, k))
-		cam.fov = campo * lerpf(CAMPO, 1.0, smoothstep(0.0, 0.8, k))
-		p.set_look(lerp_angle(yaw_da, yaw_a, smoothstep(0.25, 1.0, k)), deg_to_rad(lerpf(SGUARDO, 0.0, k)) - 0.22 * sin(PI * smoothstep(0.1, 0.9, k))),
+		p.set_look(lerp_angle(yaw_da, yaw_a, smoothstep(0.25, 1.0, k)), deg_to_rad(lerpf(SGUARDO, 0.0, k)) - 0.22 * sin(PI * smoothstep(0.1, 0.9, k)))
+		posa.call((OCCHIO - alto) * (1.0 - smoothstep(0.0, 0.92, k)), PIEGA * (1.0 - smoothstep(0.0, 0.7, k)), lerpf(CAMPO, 1.0, smoothstep(0.0, 0.8, k))),
 		0.0, 1.0, su).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 	_tw.tween_callback(func():
 		finito = true
@@ -263,11 +269,9 @@ func alzati(lento: bool, occhi_chiusi := 0.0) -> float:
 			_mano.queue_free()
 		if is_instance_valid(corpo):
 			corpo.lancia(Corpo.Lancia.AUTO)
+		RegiaCamera.lascia(&"risveglio_da_terra", 0.15)
 		if not is_instance_valid(p) or GameState.is_dying:
 			return
-		cam.fov = campo
-		cam.position = Vector3.ZERO
-		cam.rotation = Vector3.ZERO
 		p.input_enabled = true
 		if con_lancia:
 			pack.set_equipped(true, true))

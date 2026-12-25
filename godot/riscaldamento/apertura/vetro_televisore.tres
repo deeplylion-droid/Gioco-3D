@@ -1,0 +1,12 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://shaders/apertura/vetro_televisore.gdshader" id="1_ve2eh"]
+
+[resource]
+resource_name = "campione"
+render_priority = 0
+shader = ExtResource("1_ve2eh")
+shader_parameter/largo = null
+shader_parameter/alto = null
+shader_parameter/forza = null
+shader_parameter/bagliore = null

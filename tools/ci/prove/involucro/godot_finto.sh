@@ -1,7 +1,8 @@
 #!/bin/bash
 # Un godot finto per provare tools/ci/godot_involucro.sh senza Godot (MODO=crash|crash_free|crash_sempre|altro_crash|
-# versione_diversa|errore|stderr_lungo|ok). Conta i giri nel file "conta" accanto a sé; il crollo stampa le righe vere del crash
+# versione_diversa|errore|memoria|memoria_sempre|chiusura|chiusura_11|verde_poi_1|stderr_lungo|ok). Conta i giri nel file "conta" accanto a sé; il crollo stampa le righe vere del crash
 # del renderer finto (con la riga del backtrace attaccata ad altro testo, come quando più thread scrivono insieme).
+if [ "${1:-}" = --version ]; then echo "${VERSIONE:-4.7.2.stable.official.ed1daf0bf}"; exit 0; fi
 n=$(cat "$(dirname "$0")/conta" 2>/dev/null || echo 0); n=$((n+1)); echo $n > "$(dirname "$0")/conta"
 echo "Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org"
 echo "uscita normale giro $n"
@@ -17,6 +18,12 @@ case "${MODO:-ok}" in
 			exit 134
 		fi
 		exit 0;;
+	memoria|memoria_sempre)   # il mucchio rotto a metà prova
+		if [ "$MODO" = memoria_sempre ] || [ $n -eq 1 ]; then echo "malloc(): unaligned tcache chunk detected" >&2; exit 134; fi
+		exit 0;;
+	chiusura) { echo "PROVA FINITA: verde"; echo "double free or corruption (!prev)"; } >&2; exit 134;;
+	chiusura_11) { echo "PROVA FINITA: verde"; echo "handle_crash: Program crashed with signal 11"; } >&2; exit 139;;
+	verde_poi_1) echo "PROVA FINITA: verde" >&2; exit 1;;
 	errore) echo "ERROR: un test fallito" >&2; exit 1;;
 	stderr_lungo)   # 3000 righe d'errore lunghe e numerate, alternate a righe su stdout
 		riga=$(printf 'x%.0s' $(seq 1 3000))

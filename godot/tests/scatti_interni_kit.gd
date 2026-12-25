@@ -38,6 +38,12 @@ const VISTE := {
 	"velo": [7.2, 1.3, 1.62, 0.0, 1.3, 0.6],
 	"mano": [1.1, 11.85, 1.62, 1.95, 12.6, 1.0],
 	"striscia": [12.6, 1.2, 1.62, 12.0, 2.6, 1.5],
+	"sei": [10.5, 8.6, 1.62, 9.3, 5.6, 0.8],
+	"sei_vicino": [10.1, 7.2, 1.45, 9.35, 5.7, 0.8],
+	"comodino": [2.0, 9.35, 1.25, 2.60, 10.0, 0.62],
+	"targhette": [9.0, 6.2, 1.55, 10.5, 5.6, 1.4],
+	"omino": [10.0, 9.5, 1.5, 10.5, 9.5, 1.4],
+	"braccioli": [12.6, 8.5, 1.62, 15.0, 8.8, 1.8],
 	"unghiate": [15.2, 0.9, 1.62, 16.8, 2.6, 1.45],
 	"porta_vicina": [1.7, 1.1, 1.62, 0.0, 1.35, 1.15],
 	"oblo_vicino": [10.9, 0.85, 1.6, 10.6, -0.25, 1.5],
@@ -46,6 +52,7 @@ const VISTE := {
 var out := ""
 var level: Node
 var p: Player
+var cam: Camera3D        # la camera dello strumento: quella del giocatore la muovono testa e corpo, anche da fermi
 
 
 func _ready() -> void:
@@ -72,16 +79,17 @@ func _run() -> void:
 	var hud := p.get_node_or_null(^"HUD")
 	if hud:
 		hud.visible = false
+	cam = Camera3D.new()
+	cam.fov = p.camera.fov
+	cam.near = p.camera.near
+	cam.far = p.camera.far
+	cam.cull_mask = p.camera.cull_mask
+	cam.attributes = p.camera.attributes
+	cam.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
+	level.add_child(cam)
+	cam.make_current()
 	for z in azioni:
-		# Nodo:metodo[:argomento] (il nodo cercato per nome sotto la scena)
-		var kv := z.split(":", true, 2)
-		var chi := level.find_child(kv[0], true, false)
-		if chi:
-			# un argomento solo, o un elenco [..] con tutti
-			var arg: Variant = str_to_var(kv[2]) if kv.size() > 2 else []
-			chi.callv(StringName(kv[1]), arg if arg is Array else [arg])
-		else:
-			push_error("scatti: non trovo %s" % kv[0])
+		_azione(z)
 	# SOLO=Corridoio: le altre stanze non si disegnano (il ciclo corto delle prove); GI=0: senza VoxelGI
 	var solo := OS.get_environment("SOLO")
 	if solo != "":
@@ -96,9 +104,17 @@ func _run() -> void:
 		if n is LuceConchiglia:
 			(n as LuceConchiglia).ferma = 0.9
 		elif n.get_script() and String((n.get_script() as Script).get_global_name()) == "Neon" and int(n.get(&"modalita")) != 4:
-			n.set(&"modalita", 0)
+			# (il morente è quasi sempre spento: gli scatti fermi lo tengono spento; NEON=1 lo accende)
+			n.set(&"modalita", 4 if int(n.get(&"modalita")) == 3 and OS.get_environment("NEON") != "1" else 0)
 			n.set(&"_raffica", 0.0)
 	for v in viste:
+		if v.begins_with("!"):
+			# !chiave:valore cambia un'impostazione grafica fra uno scatto e l'altro
+			Grafica.imposta(v.get_slice(":", 0).trim_prefix("!"), str_to_var(v.get_slice(":", 1)))
+			continue
+		if v.begins_with("@"):
+			_azione(v.trim_prefix("@"))      # un'azione fra uno scatto e l'altro: le sequenze in movimento
+			continue
 		var nome := v
 		var n: Array = []
 		if v.contains("="):
@@ -111,14 +127,26 @@ func _run() -> void:
 	Game.esci(0)
 
 
+## Nodo:metodo[:argomento] (il nodo cercato per nome sotto la scena; un argomento solo, o un elenco [..] con tutti)
+func _azione(z: String) -> void:
+	var kv := z.split(":", true, 2)
+	var chi := level.find_child(kv[0], true, false)
+	if chi == null:
+		push_error("scatti: non trovo %s" % kv[0])
+		return
+	var arg: Variant = str_to_var(kv[2]) if kv.size() > 2 else []
+	chi.callv(StringName(kv[1]), arg if arg is Array else [arg])
+
+
 func _scatto(nome: String, occhio: Vector3, mira: Vector3, attesa: int) -> void:
 	p.process_mode = Node.PROCESS_MODE_INHERIT
-	p.teleport(Vector3(occhio.x, 0.0, occhio.z), 0.0, 0.0)
+	var d := (mira - occhio).normalized()
+	p.teleport(Vector3(occhio.x, 0.0, occhio.z), atan2(-d.x, -d.z), asin(d.y))
 	for i in 2:
 		await get_tree().process_frame
 	p.process_mode = Node.PROCESS_MODE_DISABLED
-	p.camera.global_position = occhio
-	p.camera.look_at(mira)
+	cam.global_position = occhio
+	cam.look_at(mira)
 	for i in attesa:
 		await get_tree().process_frame
 	await RenderingServer.frame_post_draw

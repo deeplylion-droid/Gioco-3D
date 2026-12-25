@@ -580,7 +580,7 @@ nome = "Effetti al primo uso (Vulkan software)"
 file = "test_effetti_primo_uso.gd"
 fps = 0
 vulkan = true
-limite_minuti = 20
+limite_minuti = 40
 
 [[test]]
 nome = "Il riscaldamento disegna i materiali a gruppi: 5 ms, 60 ms e in mezzo"
@@ -826,7 +826,7 @@ godot --headless --path godot --fixed-fps 60 --script res://tests/run.gd -- res:
 b=$?
 set -e
 rm -r godot/scripts godot/addons; mv "$copia"/scripts "$copia"/addons godot/
-grep -E "RISULTATO" /tmp/sonda_attesa.log /tmp/sonda_partenze.log || true
+grep -E "RISULTATO|^  KO|^  NO|SCRIPT ERROR|Out of memory" /tmp/sonda_attesa.log /tmp/sonda_partenze.log || true
 test $a -eq 0 && test $b -eq 0
 python3 tools/sonda/sonda_load_controllo.py /tmp/sonda_attesa.log /tmp/sonda_partenze.log
 '''

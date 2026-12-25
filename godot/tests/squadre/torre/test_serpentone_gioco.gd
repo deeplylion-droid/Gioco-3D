@@ -43,8 +43,10 @@ func _vai() -> void:
 		await _tubo(tubo, i)
 		i += 1
 	print("eventi: ", eventi)
+	var nastri := sala.serp.lei.find_child("Medusa_Corpetto", true, false) as MeshInstance3D if sala.serp.lei else null
+	ok(nastri != null and nastri.skin != null and nastri.visible and nastri.get_node_or_null(nastri.skeleton) is Skeleton3D, "il petto di lei è sempre coperto dal corpetto")
 	await _spalle()
-	if Serpentone.OTTO:
+	if Serpentone.BRACCIA:
 		await _fondo()
 	# la presa: si riparte da soli, senza ricaricare la sala
 	p.teleport(sala.serp.tubi["ins_A_tubo_0"]["prima"][3])

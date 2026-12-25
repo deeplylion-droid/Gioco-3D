@@ -34,6 +34,9 @@ func _ready() -> void:
 
 
 func _find_storm() -> void:
+	# (chiamata in differita: la scena può essere già cambiata)
+	if not is_inside_tree():
+		return
 	var found := get_tree().root.find_children("*", "Tempesta", true, false)
 	if found.size() > 0:
 		storm = found[0] as Tempesta
