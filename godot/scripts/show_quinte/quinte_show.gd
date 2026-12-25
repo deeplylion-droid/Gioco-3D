@@ -228,6 +228,9 @@ func _physics_process(delta: float) -> void:
 
 ## L'aria del teatro: buio vero. Una sonda interna toglie il cielo della sala dalla luce d'ambiente.
 func _aria() -> void:
+	# (le schede sono in scripts/luce/schede: camerini_viva, teatro_viva)
+	add_child(ZonaLuce.nuova(&"camerini", AABB(Vector3(-54.6, -0.5, 39.0) - ORIGINE, Vector3(37.5, 4.2, 10.4)), 1))
+	add_child(ZonaLuce.nuova(&"teatro", AABB(Vector3(-62.0, -3.4, 21.8) - ORIGINE, Vector3(17.0, 11.2, 23.8)), 2))
 	var s := ReflectionProbe.new()
 	s.name = "AriaTeatro"
 	s.interior = true

@@ -503,6 +503,8 @@ func _luci() -> void:
 	# nel canyon nord una sola, quasi spenta, dietro la svolta
 	_lampada("LampadaNord", Vector3(-26.2, SOFFITTO - 0.32, 23.2), 3.4, false)
 	_omni("LuceBuco", Vector3(-36.2, PIANO + 1.5, 26.6), CALDO, 1.8, 8.0)
+	# (un filo, perché le pareti del covo si leggano anche dove la nebbia volumetrica è spenta)
+	_omni("LuceCovo", Vector3(-40.8, PIANO + 2.2, 24.4), CALDO, 0.7, 8.0)
 	# Squadra luce: la stanza la racconta la luce calda che esce dal covo. La lama è larga come il buco, taglia i bancali e
 	# allunga i ripari; dentro il covo resta un cerchio solo, sulla cassa della tessera. Quando il rosa non passa si va lì.
 	# Il raso a nord fa vedere le doghe dove si cammina, da dietro la svolta.
