@@ -188,6 +188,7 @@ func _costruisci() -> void:
 	veri.musica(false)
 	Presenze.crea(self, &"cubo", &"manovella", Transform3D(Basis(Vector3.UP, PI), arredo.posto_cubo))
 	await _pausa()
+	_sipario_porta = arredo.sipario_porta()
 	_fai_posto()
 	_zona_luce()
 	regia = RegiaShow.new()
@@ -471,9 +472,15 @@ func esci() -> void:
 	uscito.emit()
 
 
+var _sipario_porta: StaticBody3D
+
+
 func _segna(t: StringName) -> void:
 	if tappa != t:
 		tappa = t
+		var tirato := t != &"tribuna"
+		_sipario_porta.visible = tirato
+		_sipario_porta.collision_layer = Layers.WORLD if tirato else 0
 		tappa_cambiata.emit(t)
 
 
