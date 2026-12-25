@@ -502,7 +502,7 @@ func _on_quality_changed(q: int) -> void:
 	# riflessi
 	var mode := 1
 	if q == 0:
-		mode = 0
+		mode = 0 if capture_env_cubemap else 1   # (senza cubemap non avrebbe niente da riflettere: una lastra nera)
 	elif q == 2 and planar_reflection_on_high:
 		mode = 2
 	material.set_shader_parameter("ssr_steps", [12, 20, 28][q])
