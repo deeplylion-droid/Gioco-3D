@@ -574,7 +574,12 @@ func _su_ultima(intero: bool) -> void:
 	z.lei.clip("mento", 0.9)
 	z.luci.riflesso_a = 0.55
 	z.luci.corrente_a(0.12, 1.2)
-	if not await _dopo(4.0, id): return
+	if not await _dopo(0.9, id): return
+	# (qui l'occhio è tutto su di te: più avanti nel gesto la testa scende e i capelli lo coprono)
+	z.lei.ap.speed_scale = 0.10
+	var regge := await _dopo(3.1, id)
+	z.lei.ap.speed_scale = 1.0
+	if not regge: return
 	z.luci.corrente_a(0.35, 0.8)
 	z.chiudi_gioco()
 	# la riverenza più profonda, al pubblico

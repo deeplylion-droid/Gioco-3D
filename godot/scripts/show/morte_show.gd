@@ -54,14 +54,21 @@ func _process(delta: float) -> void:
 		return
 	t += delta
 	var k := smoothstep(0.0, durata * 0.36, t)
-	var viso: Vector3 = _lei.call(&"get_eye_position")
+	var occhio: Vector3 = _lei.call(&"get_eye_position")
+	# (il centro della testa: l'occhio si sposta quando si volta)
+	var viso := Vector3(_lei.global_position.x, occhio.y, _lei.global_position.z)
 	var platea := zona.to_global(Vector3(0.0, 1.6, 19.5))
 	var avanti := (platea - viso).normalized()
 	var lato := avanti.cross(Vector3.UP).normalized()
 	zona.luci.punto = zona.to_local(viso)
+	# presentato l'ospite, si volta: tu guardi la platea, lei guarda te
+	var volta := smoothstep(durata * 0.30, durata * 0.62, t)
+	var piano := Vector3(avanti.x, 0, avanti.z).normalized()
+	var verso := piano.slerp((lato * 0.80 - piano * 0.60).normalized(), volta)
+	_lei.look_at(_lei.global_position + verso, Vector3.UP, true)
 	# accanto alla sua guancia, un palmo davanti: la platea al centro, l'occhio che entra di lato
 	var stringe := smoothstep(durata * 0.55, durata, t)
-	var arrivo := viso + lato * lerpf(0.95, 0.72, stringe) - avanti * lerpf(0.55, 0.38, stringe) + Vector3.UP * 0.02
+	var arrivo := viso + lato * lerpf(0.72, 0.50, stringe) - avanti * lerpf(0.95, 0.62, stringe) + Vector3.UP * 0.02
 	var pos := _da.origin.lerp(arrivo, k) + Vector3.UP * 0.7 * sin(PI * k)
 	var mira := Basis.looking_at((platea - arrivo).normalized(), Vector3.UP)
 	var b := Basis(_da.basis.get_rotation_quaternion().slerp(mira.get_rotation_quaternion(), smoothstep(durata * 0.12, durata * 0.42, t)))

@@ -195,9 +195,11 @@ func _zona_luce() -> void:
 	s.classe = SchedaLuce.Classe.B
 	s.alto = Color(0.15, 0.21, 0.36)
 	s.basso = Color(0.06, 0.04, 0.09)
-	s.energia = 0.9
-	s.esposizione = 1.35
-	s.nebbia = 0.010
+	s.energia = 0.5
+	s.esposizione = 1.2
+	s.contrasto = 1.15
+	s.nebbia = 0.006
+	s.grado = &"show"
 	s.fuoco = 30.0
 	s.fuoco_sfuma = 20.0
 	var z := ZonaLuce.nuova(&"show_vasca", AABB(Vector3(-16.5, -7.0, -22.0), Vector3(29.0, 19.0, 49.0)), 1)
