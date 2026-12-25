@@ -1,8 +1,8 @@
 class_name Montacarichi
 extends Node3D
 ## Il montacarichi del deposito: dal canyon nord al muro ovest del magazzino, a due passi dal lettore. Si sale in otto
-## secondi, piano, con la grata sotto i piedi. Parte da solo quando ci si sta sopra; se il giocatore è giù e lui è su, scende
-## a riprenderlo: non si resta mai chiusi.
+## secondi, piano, con la grata sotto i piedi, e parte da solo quando ci si sta sopra. All'inizio la cabina è in alto: la chiama
+## l'argano sulla passerella (ArganoMontacarichi) e ci mette [constant CHIAMATA] secondi, con le sue lampadine da festa accese.
 
 signal parte
 signal arrivato_su
@@ -14,18 +14,24 @@ const GIU := DepositoPremi.PIANO
 const SU := 0.0
 const FONDO := DepositoPremi.FONDO
 const DURATA := 8.0
+## Quanto ci mette a scendere quando lo si chiama: due conte intere di lei.
+const CHIAMATA := 30.0
 const ALTA := 2.25
 
 enum Stato { FERMO_GIU, SALE, FERMO_SU, SCENDE }
 
-var stato := Stato.FERMO_GIU
+var stato := Stato.FERMO_SU
 var _cabina: AnimatableBody3D
 var _dentro: Area3D
 var _t := 0.0
-var _k := 0.0            # 0 giù, 1 su
+var _k := 1.0            # 0 giù, 1 su
 var _porte: Array[AnimatableBody3D] = []
-var _aperte := [1.0, 0.0]
+var _aperte := [0.0, 0.0]
 var _motore: Node
+## Vero se è salito col giocatore: solo allora in alto si apre.
+var _portato := false
+var _festa: OmniLight3D
+var _lampadine: StandardMaterial3D
 
 
 func _ready() -> void:
@@ -145,7 +151,52 @@ func _ready() -> void:
 		fg.position.y = float(PORTA[2]) * 0.5
 		a.add_child(fg)
 		_porte.append(a)
+	_luci_da_festa(w, d2)
 	_metti()
+
+
+## Le lampadine attorno al cielo della cabina e lungo i montanti: si accendono quando si muove.
+func _luci_da_festa(w: float, d2: float) -> void:
+	_lampadine = StandardMaterial3D.new()
+	_lampadine.resource_name = "lampadine_montacarichi"
+	_lampadine.albedo_color = Color(0.20, 0.14, 0.08)
+	_lampadine.emission_enabled = true
+	_lampadine.emission = Color(1.0, 0.62, 0.26)
+	_lampadine.emission_energy_multiplier = 0.0
+	var s := SphereMesh.new()
+	s.radius = 0.02
+	s.height = 0.04
+	s.radial_segments = 8
+	s.rings = 4
+	var posti: Array[Transform3D] = []
+	for sx in [-1.0, 1.0]:
+		for i in 9:
+			posti.append(Transform3D(Basis.IDENTITY, Vector3(sx * (w - 0.03), 0.2 + 0.23 * i, 0) + Vector3(sx * 0.026, 0, -(d2 - 0.03))))
+			posti.append(Transform3D(Basis.IDENTITY, Vector3(sx * (w - 0.03), 0.2 + 0.23 * i, 0) + Vector3(sx * 0.026, 0, d2 - 0.03)))
+	for i in 8:
+		for sz in [-1.0, 1.0]:
+			posti.append(Transform3D(Basis.IDENTITY, Vector3(lerpf(-w + 0.12, w - 0.12, i / 7.0), 2.045, sz * (d2 - 0.03))))
+	var mm := MultiMesh.new()
+	mm.transform_format = MultiMesh.TRANSFORM_3D
+	mm.mesh = s
+	mm.instance_count = posti.size()
+	for i in posti.size():
+		mm.set_instance_transform(i, posti[i])
+	var mi := MultiMeshInstance3D.new()
+	mi.name = "LampadineFesta"
+	mi.multimesh = mm
+	mi.material_override = _lampadine
+	mi.set_meta(&"trasformazioni", posti)
+	_cabina.add_child(mi)
+	_festa = OmniLight3D.new()
+	_festa.name = "Festa"
+	_festa.light_color = Color(1.0, 0.62, 0.30)
+	_festa.omni_range = 5.0
+	_festa.light_energy = 0.0
+	_festa.visible = false
+	_festa.position = Vector3(0, 1.7, 0)
+	_festa.set_meta(&"risveglio_ignora", true)
+	_cabina.add_child(_festa)
 
 
 func _box(corpo: Node3D, lo: Vector3, hi: Vector3, m: Material, urto := true) -> void:
@@ -186,22 +237,34 @@ func _physics_process(delta: float) -> void:
 			if _aperte[0] <= 0.0:
 				_k = minf(1.0, _k + delta / DURATA)
 			if _k >= 1.0:
+				_portato = true
 				_vai(Stato.FERMO_SU)
 				arrivato_su.emit()
 		Stato.FERMO_SU:
-			# (il giocatore è di nuovo giù, senza di lui: torna a prenderlo)
-			_t = _t + delta if p.global_position.y < SU - 2.0 else 0.0
-			if _t > 1.0:
-				_vai(Stato.SCENDE)
+			pass    # (lo chiama l'argano)
 		Stato.SCENDE:
 			if _aperte[1] <= 0.0:
-				_k = maxf(0.0, _k - delta / DURATA)
+				_k = maxf(0.0, _k - delta / CHIAMATA)
 			if _k <= 0.0:
 				_vai(Stato.FERMO_GIU)
-	var vuole := [1.0 if stato == Stato.FERMO_GIU else 0.0, 1.0 if stato == Stato.FERMO_SU else 0.0]
+	var vuole := [1.0 if stato == Stato.FERMO_GIU else 0.0, 1.0 if stato == Stato.FERMO_SU and _portato else 0.0]
 	for i in 2:
 		_aperte[i] = move_toward(_aperte[i], vuole[i], delta / 0.9)
+	var festa := 0.0 if stato == Stato.FERMO_SU else 0.75 + 0.25 * signf(sin(Engine.get_physics_frames() * 0.13))
+	_lampadine.emission_energy_multiplier = 5.0 * festa
+	_festa.light_energy = 1.8 * festa
+	_festa.visible = festa > 0.0
 	_metti()
+
+
+func chiamabile() -> bool:
+	return stato == Stato.FERMO_SU
+
+
+func chiama() -> void:
+	if chiamabile():
+		_portato = false
+		_vai(Stato.SCENDE)
 
 
 func _vai(s: Stato) -> void:
@@ -221,12 +284,13 @@ func _vai(s: Stato) -> void:
 
 
 func save_state() -> Dictionary:
-	return {"su": stato == Stato.FERMO_SU}
+	return {"su": stato == Stato.FERMO_SU and _portato}
 
 
 func load_state(s: Dictionary) -> void:
-	var su := bool(s.get("su", false))
-	stato = Stato.FERMO_SU if su else Stato.FERMO_GIU
-	_k = 1.0 if su else 0.0
-	_aperte = [0.0, 1.0] if su else [1.0, 0.0]
+	# (in ogni caso si riparte con la cabina in alto; aperta solo se ci si è già saliti)
+	_portato = bool(s.get("su", false))
+	stato = Stato.FERMO_SU
+	_k = 1.0
+	_aperte = [0.0, 1.0 if _portato else 0.0]
 	_metti()

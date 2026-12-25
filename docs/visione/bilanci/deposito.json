@@ -1,0 +1,14 @@
+{
+	"tetti": {
+		"triangoli": 900000,
+		"disegni": 300,
+		"particelle": 0,
+		"luci": 16,
+		"ombre": 5,
+		"luci_nel_rimbalzo": 0,
+		"texture_mb": 110,
+		"rimbalzo_mb": 0,
+		"shader": 15
+	},
+	"perche": "Zona nuova della 0.8.0 (nella 0.6.1 non c'era). I tetti di triangoli e luci sono quelli del progetto (tecnici_tessera.md); le texture sono quasi tutte di cose che il gioco ha già (scatoloni, tessera, agnellino)."
+}
