@@ -37,9 +37,9 @@ void fragment() {
 	ROUGHNESS = 0.07 + 0.22 * polvere + 0.35 * mano;
 	SPECULAR = 0.7;
 	// la riga si accorcia e diventa un punto
-	float largo = mix(0.004, 0.46, smoothstep(0.55, 1.0, punto));
-	float alto = mix(0.004, 0.010, punto);
-	float riga = exp(-max(abs(c.x) - largo, 0.0) * max(abs(c.x) - largo, 0.0) / 0.000036) * exp(-c.y * c.y / (alto * alto)) * smoothstep(0.0, 0.12, punto);
+	float largo = mix(0.020, 0.46, smoothstep(0.55, 1.0, punto));
+	float alto = mix(0.026, 0.030, punto);
+	float riga = exp(-max(abs(c.x) - largo, 0.0) * max(abs(c.x) - largo, 0.0) / 0.0004) * exp(-c.y * c.y / (alto * alto)) * smoothstep(0.0, 0.12, punto);
 	float alone = exp(-length(c * vec2(0.8, 1.6)) * 9.0) * punto;
-	EMISSION = vec3(0.86, 0.96, 1.0) * (riga * 7.0 + alone * 0.6) + vec3(0.10, 0.17, 0.16) * bagliore * bordo * (0.8 + 0.2 * vn(UV * 90.0));
+	EMISSION = vec3(0.86, 0.96, 1.0) * (riga * 26.0 + alone * 1.0) + vec3(0.10, 0.17, 0.16) * bagliore * bordo * (0.8 + 0.2 * vn(UV * 90.0));
 }
