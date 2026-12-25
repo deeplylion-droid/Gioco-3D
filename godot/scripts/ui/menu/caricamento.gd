@@ -194,10 +194,10 @@ func _entra() -> void:
 		return
 	if si_sveglia:
 		# (gli stessi fotogrammi di assestamento, a occhi chiusi; poi Interfaccia li apre)
+		# (i fotogrammi li aspetta Interfaccia, che è statica: un await qui muore con questa schermata, tolta dal cambio di scena, e
+		# lo schermo restava nero per sempre a ogni «Continua»; tests/test_strada_080.gd lo controlla)
 		velo.chiudi_occhi()
-		for i in maxi(frame_di_assestamento, 2):
-			await albero.process_frame
-		Interfaccia.svegliati(albero)
+		Interfaccia.svegliati(albero, maxi(frame_di_assestamento, 2))
 		return
 	velo.schiarisci(1.6, frame_di_assestamento)
 

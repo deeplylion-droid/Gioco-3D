@@ -167,6 +167,12 @@ func _ripresa_interni(nome: String, chiave: String, posto: Vector3, d: Dictionar
 			and p.global_position.distance_to(posto) < 0.5, "interni, %s: riparte dal checkpoint (a %.2f m)" % [nome, p.global_position.distance_to(posto) if p else -1.0])
 	if p == null or interni == null:
 		return
+	# (chi continua si sveglia: gli occhi si aprono in un secondo e i comandi tornano allora)
+	for i in 900:
+		if Dissolvenza.schermo_libero(get_tree()) and p.input_enabled:
+			break
+		await get_tree().process_frame
+	_check(Dissolvenza.schermo_libero(get_tree()), "interni, %s: lo schermo si riapre" % nome)
 	_check(int(GameState.luci) == int(d["luci"]), "interni, %s: luci %d (salvate %d)" % [nome, GameState.luci, int(d["luci"])])
 	var zaino := (d["player"]["inventory"] as Dictionary).has("zaino_pompa")
 	var acqua := float(d["player"]["water"])
@@ -435,6 +441,13 @@ func _continua_da(id: String, chiusura: bool) -> void:
 	_check(_nomi(t)[0] == "Continua", "%s: nel titolo c'è Continua" % id)
 	(t.call(&"voci")[0] as Button).pressed.emit()
 	await _aspetta_ripresa()
+	# lo schermo si riapre (25 dicembre: restava nero per sempre, perché l'attesa prima di aprire gli occhi moriva con la schermata di
+	# caricamento; il gioco sotto andava avanti e nessuna prova lo vedeva)
+	for i in 900:
+		if Dissolvenza.schermo_libero(get_tree()):
+			break
+		await get_tree().process_frame
+	_check(Dissolvenza.schermo_libero(get_tree()), "%s: lo schermo si riapre" % id)
 	var pl := GameState.player
 	var level := get_tree().current_scene
 	_check(level != null and level.scene_file_path == d["scene"] and pl != null, "%s: la sala è aperta, col giocatore" % id)

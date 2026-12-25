@@ -37,7 +37,7 @@ COLORI = {'pelle_ferro': (0.5, 0.52, 0.45), 'pelle_ferro_piatto': (0.5, 0.52, 0.
           'pelle_cornice': (0.6, 0.57, 0.48), 'pelle_ottone': (0.6, 0.42, 0.18), 'pelle_cavo': (0.03, 0.03, 0.03),
           'pelle_coibente': (0.5, 0.48, 0.42), 'pelle_lana': (0.5, 0.36, 0.12), 'pelle_rosso': (0.4, 0.03, 0.02),
           'pelle_tela': (0.55, 0.5, 0.4), 'oblo_mare': (0.02, 0.1, 0.15), 'pelle_vetro': (0.6, 0.65, 0.62),
-          'stoffa_spugna': (0.85, 0.84, 0.8), 'stoffa_coperta': (0.12, 0.2, 0.22), 'pelle_moquette': (0.2, 0.05, 0.05), 'pelle_soffitto': (0.6, 0.58, 0.5),
+          'stoffa_spugna': (0.85, 0.84, 0.8), 'stoffa_terra': (0.5, 0.48, 0.44), 'stoffa_coperta': (0.12, 0.2, 0.22), 'pelle_moquette': (0.2, 0.05, 0.05), 'pelle_soffitto': (0.6, 0.58, 0.5),
           'pelle_carta_cabine': (0.7, 0.55, 0.4), 'pelle_nero': (0.004, 0.004, 0.005), 'pelle_verde': (0.1, 0.3, 0.28), 'pelle_verde_chiaro': (0.5, 0.62, 0.55), 'pelle_crema': (0.65, 0.58, 0.42), 'pelle_ocra': (0.4, 0.24, 0.1),
           'specchio_appannato': (0.6, 0.6, 0.55), 'tenda_doccia': (0.7, 0.72, 0.68), 'plastica_rossa': (0.6, 0.05, 0.04), 'plastica_gialla': (0.75, 0.5, 0.06),
           'plastica_arancio': (0.8, 0.28, 0.04), 'tazza_turchese': (0.1, 0.6, 0.58), 'tazza_rossa': (0.6, 0.06, 0.05), 'tazza_verde': (0.15, 0.45, 0.15),
@@ -972,6 +972,52 @@ def asciugamano_piegato(K, c, w, p, h, ang=0.0, seme=0, mat='stoffa_spugna'):
         K.c[base + i] = k
     for i, gira in ((0, False), (len(xs) - 1, True)):
         K.pezzo(mat, [vs[i * m + j] for j in range(m)], [list(range(m))[::(-1 if gira else 1)]], [(q_[0], q_[1]) for q_ in q], (0, 0, 0, 0))
+
+
+def asciugamano_morbido(K, c, w, p, h, ang=0.0, seme=0, mat='stoffa_spugna', giu=0.0):
+    """Come asciugamano_piegato, ma sfatto: per quelli che si guardano da vicino e in luce. Le tre pieghe davanti restano; il dorso
+    è tondo, i capi si chiudono a cuscino, il sopra fa conca e gli angoli cedono. giu = quanto cedono gli angoli (m)."""
+    r = random.Random(seme); n = 3; q = []
+    hh = h / n
+    for i in range(n):                                   # le tre labbra davanti, ognuna sporge a modo suo
+        fuori = r.uniform(-0.010, 0.008)
+        for k in range(8):
+            a = -math.pi / 2 + math.pi * k / 7
+            q.append((-p / 2 - math.cos(a) * hh * 0.62 + fuori, hh * (i + 0.5) + math.sin(a) * hh * 0.5, 1.0 if k in (0, 7) else 0.2 if k in (1, 6) else 0.0))
+    for k in range(1, 8):
+        q.append((-p / 2 + p * k / 8, h, 0.0))
+    for k in range(9):                                   # il dorso, una piega sola
+        a = math.pi / 2 - math.pi * k / 8
+        q.append((p / 2 - h * 0.35 + math.cos(a) * h * 0.42, h / 2 + math.sin(a) * h * 0.5, 0.0))
+    for k in range(7, 0, -1):
+        q.append((-p / 2 + p * k / 8, 0.0, 0.0))
+    m = len(q); M = Matrix.Translation(c) @ Matrix.Rotation(ang, 4, 'Z')
+    righe = 30; vs, uv, co = [], [], []
+    s = [0.0]
+    for i in range(1, m):
+        s.append(s[-1] + math.dist(q[i][:2], q[i - 1][:2]))
+    for i in range(righe + 1):
+        t = -1 + 2 * i / righe
+        t = math.copysign(abs(t) ** 0.8, t)
+        capo = max(0.0, (abs(t) - 0.86) / 0.14)
+        k = math.sqrt(max(0.0, 1 - capo * capo)) * 0.62 + 0.38 * (1 - capo ** 6)
+        for y, z, solco in q:
+            u = z / h
+            zz = h / 2 + (z - h / 2) * k
+            conca = -0.010 * u * math.exp(-((t / 0.55) ** 2 + (y / (p * 0.35)) ** 2)) + 0.006 * u * abs(t)
+            cede = -giu * u * (abs(t) ** 3) * (0.6 + 0.4 * (1 if (t > 0) == (seme % 2 == 0) else 0))
+            x = t * w / 2 + 0.010 * rum(y * 9, z * 14, seme + 0.3)
+            on = 0.009 * rum(t * 2.6 + seme, y * 7, u * 2) * (0.35 + 0.65 * u) + 0.0035 * rum(t * 9, y * 22 + seme, u * 5)
+            vs.append(M @ Vector((x, y * (1 - 0.06 * capo) + 0.012 * rum(t * 2.1, u * 3, seme + 5.5), max(0.001, zz + conca + cede + on))))
+            uv.append((t * w / 2 + seme * 0.37, s[len(co) % m]))
+            co.append((1.0 if 0.56 < abs(t) < 0.665 else 0.0, 0.10 + 0.25 * max(0, 0.5 - u), solco, 0))
+    fs = [[i * m + j, i * m + (j + 1) % m, (i + 1) * m + (j + 1) % m, (i + 1) * m + j] for i in range(righe) for j in range(m)]
+    base = len(K.v)
+    K.pezzo(mat, vs, [f[::-1] for f in fs], uv, (0, 0, 0, 0))
+    for i, k in enumerate(co):
+        K.c[base + i] = k
+    for i, gira in ((0, False), (righe, True)):
+        K.pezzo(mat, [vs[i * m + j] for j in range(m)], [list(range(m))[::(-1 if gira else 1)]], [(a, b) for a, b, _ in q], (0, 0.1, 0.35, 0))
 
 
 def pila(K, c, w, p, n, h=0.074, seme=0, storta=0.0):

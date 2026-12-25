@@ -75,10 +75,10 @@ func _bambino(posto: Node3D) -> void:
 	l.name = "LuceDelNo"
 	l.set_meta(&"risveglio_ignora", true)
 	l.light_color = Color(0.35, 0.95, 0.90)
-	l.light_energy = 0.9
-	l.omni_range = 2.6
+	l.light_energy = 1.7
+	l.omni_range = 3.2
 	add_child(l)
-	l.global_position = cubo.to_global(Vector3(0.35, 1.75, 0.55))
+	l.global_position = cubo.to_global(Vector3(0.45, 1.05, 0.75))      # (bassa: si devono vedere anche le scarpe sulla griglia; fiume, 25 dicembre)
 	no = DiceNo.new()
 	no.name = "DiceNo"
 	no.foglio = strada.falsi.incroci[4].falso

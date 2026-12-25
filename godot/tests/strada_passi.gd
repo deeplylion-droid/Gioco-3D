@@ -131,9 +131,14 @@ func prendi_zaino(sala: Node) -> void:
 	var preso := func() -> bool: return p.water_pack.equipped and p.has_item(&"zaino_pompa")
 	var regalo := (z[0] as Node).get_node_or_null(^"../../Regalo") as Interactable
 	if regalo and regalo.enabled:
-		await usa(regalo, func() -> bool: return not is_instance_valid(regalo) or not regalo.enabled, 1, 10)
+		await usa(regalo, func() -> bool: return not is_instance_valid(regalo) or not regalo.enabled, 2, 150)
 		await finche(func() -> bool: return is_instance_valid(z[0]) and (z[0] as Interactable).enabled, 4.0)
-	await usa(z[0] as Node3D, preso, 2)
+	await passi(30)
+	await usa(z[0] as Node3D, preso, 3, 150)
+	if not preso.call():
+		var o := z[0] as Interactable
+		print("  (diagnosi: regalo %s, zaino acceso %s, gesto in corso %s, centro %s, occhi %s, mano su %s)" % [regalo.enabled if regalo else "-", o.enabled,
+				Corpo.di(p).gesti.in_corso, o.centro(), p.get_eye_position(), p.interactor._find_target()])
 	check.call(preso.call(), "nello stanzino si scioglie il fiocco e si prende lo zaino-pompa (in %s, la mano su %s)" % [
 			p.global_position.snapped(Vector3.ONE * 0.01), p.interactor.current])
 
@@ -233,7 +238,8 @@ func strada(meta: Vector3, quanti := 14000, vicino := 0.5, LATO := 0.35, largo :
 		var k: Vector2i = testa[1]
 		var a: Vector3 = qui[k]
 		if Vector2(a.x - meta.x, a.z - meta.z).length() < vicino and absf(a.y - meta.y) < 1.2:
-			var out := [meta] if vicino <= 0.5 else []
+			q.collision_mask = p.collision_mask
+			var out := [meta] if vicino <= 0.5 and _passa(a, meta, spazio, q) and _libero(spazio, q, meta) else []
 			while da.has(k):
 				out.push_front(qui[k])
 				k = da[k]
@@ -275,7 +281,7 @@ func _dritta(v: Array, spazio: PhysicsDirectSpaceState3D, q: PhysicsShapeQueryPa
 			j -= 1
 		out.append(v[j])
 		i = j
-	return out if not out.is_empty() else v
+	return out if not out.is_empty() else v if not v.is_empty() else [p.global_position]
 
 
 func _passa(a: Vector3, b: Vector3, spazio: PhysicsDirectSpaceState3D, q: PhysicsShapeQueryParameters3D) -> bool:
