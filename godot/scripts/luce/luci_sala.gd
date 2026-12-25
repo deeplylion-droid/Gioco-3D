@@ -11,8 +11,13 @@ extends Node3D
 const NEON_VIVI := [2, 13, 22, 27]
 const ROSSE_VIVE := [38, 39, 48, 45, 36]
 ## Le rosse basse del blackout: dove (a 30 cm da terra) e verso dove guardano; dietro la cosa che diventa sagoma.
+## Le luci che in sala costavano senza vedersi: i fari e il controluce della statua che non c'è più, una calda sul muro ovest.
+const INUTILI := [&"luce_faro_0", &"luce_faro_1", &"luce_calda_2"]
+## Le ombre che non si notano: queste luci stanno contro un muro e davanti non hanno niente.
+const SENZA_OMBRA := [&"luce_neon_02", &"luce_neon_22", &"luce_emergenza_36", &"luce_emergenza_45", &"luce_area_bimbi"]
 const BASSE := [
-	[Vector3(-1.9, 0.3, 8.2), Vector3(0.6, 0.9, 13.0)],       # dietro la vasca di lei, verso chi entra
+	# (guarda via da chi entra: verso di lui passava attraverso le pareti della vasca)
+	[Vector3(-1.9, 0.3, 8.0), Vector3(0.5, 0.5, 1.5)],        # dietro la vasca di lei, sul bordo della piscina
 	[Vector3(9.9, 0.3, -0.6), Vector3(9.2, 1.2, 6.0)],        # dietro lo squalo bagnino
 	[Vector3(-18.4, 0.3, 3.0), Vector3(-10.0, 0.6, 5.5)],     # muro ovest, sotto l'insegna
 	[Vector3(-16.6, 0.3, -21.6), Vector3(-13.6, 1.5, -13.0)], # sotto la struttura dei bimbi
@@ -27,6 +32,7 @@ var _tempesta: Tempesta
 var _spente: Array = []       # [luce, energia di prima, portata di prima]
 var _nuove: Array[Light3D] = []
 var _basse: Array[Light3D] = []
+var _ombre_tolte: Array[Light3D] = []
 var _vive: Array = []         # [rossa d'uscita, energia di prima, portata di prima]
 var _lampade: MeshInstance3D  # le plafoniere della sala sono una mesh sola: quelle morte hanno il vetro spento
 var _mesh_di_prima: Mesh
@@ -48,7 +54,7 @@ func _costruisci() -> void:
 	k.name = "ControluceLei"
 	_nuove.append(k)
 	for b in BASSE:
-		var l := RegiaLuce.chiave(self, b[0], b[1], ColoriLuce.NAVE, 26.0, {"ruolo": &"contro", "cono": 52.0, "portata": 18.0,
+		var l := RegiaLuce.chiave(self, b[0], b[1], ColoriLuce.NAVE, 28.0, {"ruolo": &"contro", "cono": 52.0, "portata": 18.0,
 				"attenuazione": 0.7, "nebbia": 0.6, "ombra": _basse.size() < 5, "priorita": 2})
 		l.name = "RossaBassa%d" % _basse.size()
 		l.set_meta(&"risveglio_ignora", true)
@@ -70,6 +76,11 @@ func _applica() -> void:
 	if si and _spente.is_empty():
 		_spegni_le_vecchie()
 	elif not si:
+		for l in _ombre_tolte:
+			if is_instance_valid(l):
+				l.set_meta(&"grafica_ombra_originale", true)
+				l.shadow_enabled = true
+		_ombre_tolte.clear()
 		for v in _vive:
 			if is_instance_valid(v[0]):
 				v[0].light_energy = v[1]
@@ -91,7 +102,11 @@ func _spegni_le_vecchie() -> void:
 		var l := n as Light3D
 		var nome := String(l.name)
 		var numero := nome.get_slice("_", 2).to_int()
-		var muore := false
+		var muore: bool = l.name in INUTILI
+		if l.name in SENZA_OMBRA and l.shadow_enabled:
+			_ombre_tolte.append(l)
+			l.set_meta(&"grafica_ombra_originale", false)
+			l.shadow_enabled = false
 		if nome.begins_with("luce_neon"):
 			muore = numero not in NEON_VIVI
 			RegiaLuce.ruolo(l, &"contro")

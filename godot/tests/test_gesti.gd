@@ -188,6 +188,7 @@ func _muro() -> void:
 	var appoggi := 0
 	var peggio := 1.0
 	var attaccata := false
+	var staccata := 0.0
 	for i in 260:
 		await get_tree().process_frame
 		var s: ManiStrada = c.strada
@@ -195,11 +196,16 @@ func _muro() -> void:
 			appoggi += 1
 		attaccata = s._attaccata
 		if attaccata and c.mano(Corpo.SINISTRA).quanto >= 1.0:
+			var vicina := 1.0
 			for k in 5:
-				peggio = minf(peggio, (c.global_transform * c.braccia[Corpo.SINISTRA].punta(k)).x - 9.5)
+				var qui := (c.global_transform * c.braccia[Corpo.SINISTRA].punta(k)).x - 9.5
+				peggio = minf(peggio, qui)
+				vicina = minf(vicina, qui)
+			staccata = maxf(staccata, vicina)
 	Input.action_release(&"move_forward")
 	Input.action_release(&"crouch")
 	_check(appoggi >= 1 and appoggi <= 4, "la mano si appoggia al muro, e non saltella (%d volte in 4,3 s)" % appoggi)
+	_check(staccata < 0.03, "e lo tocca davvero (%.1f mm)" % (staccata * 1000.0))
 	_check(peggio > -0.006, "e le dita non ci entrano (%.1f mm)" % (peggio * 1000.0))
 
 

@@ -30,7 +30,7 @@ const GALLEGGIANTI := ["Sala/Oggetti/ogg_ciambella_gonfiabile_76", "Sala/Oggetti
 const ZONE := [
 	{"scena": "res://scenes/sala_principale.tscn", "sotto": {"Sala": "sala", "Interni": "interni",
 			"Tecnici": "tecnici", "Piscina": "sala", "Vasche": "sala", "Vasca": "sala", "Gioco": "sala",
-			"Polaroid": "sala", "LuciSala": "sala", "BambiniBalconata": "sala", "Atmosfera": "sala", "CieloSala": "sala"}},
+			"Polaroid": "sala", "LuciSala": "sala", "BambiniBalconata": "sala", "Atmosfera": "sala", "CieloSala": "sala", "60_rapide_innesto": "rapide"}},
 	{"scena": "res://scenes/sala/torre/sala_torre.tscn", "zona": "torre"},
 	{"scena": "res://scenes/rapide/rapide.tscn", "zona": "rapide"},
 	# le rapide nella notte (il sole a terra, l'onda che sale) e dopo il giro (il gommone in cima al nastro, tutto allagato)
@@ -101,6 +101,11 @@ const ZONE := [
 			"parti": ["Gommoni"]},
 	{"scena": "res://scenes/sala/sottomarino/sala_sottomarino.tscn", "zona": "sottomarino", "stato": "sottomarino_t2",
 			"parti": ["Gommoni"]},
+	# la stazione (0.8.0): la grata calata e la porta stagna aperta nel muro, poi tutto chiuso alle spalle
+	{"scena": "res://scenes/sala/sottomarino/sala_sottomarino.tscn", "zona": "sottomarino", "stato": "stazione_disegno",
+			"parti": ["Stazione"]},
+	{"scena": "res://scenes/sala/sottomarino/sala_sottomarino.tscn", "zona": "sottomarino", "stato": "stazione_finita",
+			"parti": ["Stazione"]},
 	# il finale (0.5.0): i sei bambini nella stanza dopo la camera stagna, fermi al loro posto e col bambino col cubo
 	# venuto avanti a porgere il foglio. I bambini sono creature (esclusi da _mesh_visibili, come tutti): qui si controlla
 	# la stanza con loro dentro; piedi a terra, posti e distanze li controlla test_finale_tunnel
@@ -252,7 +257,7 @@ func _run() -> void:
 			_confronta()
 			print("")
 			print("RISULTATO: %d controlli ok, %d falliti" % [_passed, _failed])
-			get_tree().quit(1 if _failed > 0 else 0)
+			Game.esci(1 if _failed > 0 else 0)
 			return
 	for i in ZONE.size():
 		if i % _parti != parte:
@@ -266,7 +271,7 @@ func _run() -> void:
 	_confronta()
 	print("")
 	print("RISULTATO: %d controlli ok, %d falliti" % [_passed, _failed])
-	get_tree().quit(1 if _failed > 0 else 0)
+	Game.esci(1 if _failed > 0 else 0)
 
 
 # --- una scena ------------------------------------------------------------------------------------------
@@ -482,7 +487,7 @@ func _prepara(stato: String) -> void:
 			for i in 30:
 				await get_tree().physics_frame
 			return
-		"sottomarino_t0", "sottomarino_t1", "sottomarino_t2":
+		"sottomarino_t0", "sottomarino_t1", "sottomarino_t2", "stazione_disegno", "stazione_finita":
 			# il tunnel si costruisce tutto, poi i gommoni si fermano a un istante del dondolio (0, 1,9 e 4,3 s:
 			# su, giù e girati, con le corde che li seguono)
 			var tunnel := _radice as SalaSottomarino
@@ -492,7 +497,9 @@ func _prepara(stato: String) -> void:
 				if not tunnel.costruita:
 					tunnel.costruisci()
 				tunnel.set_physics_process(false)
-				tunnel.ferma_gommoni({"sottomarino_t0": 0.0, "sottomarino_t1": 1.9, "sottomarino_t2": 4.3}[stato])
+				tunnel.ferma_gommoni({"sottomarino_t0": 0.0, "sottomarino_t1": 1.9, "sottomarino_t2": 4.3}.get(stato, 0.0))
+				if stato.begins_with("stazione_") and tunnel.stazione:
+					tunnel.stazione.mostra(StringName(stato.trim_prefix("stazione_")))
 				# dove si cammina (coordinatore, 24 ottobre): tutte le banchine, la scala, il pontile e la camera stagna
 				# dell'approdo; i checkpoint del tunnel nascono solo costruendolo, quindi i punti li dà il tunnel
 				_semi.append_array(tunnel.punti_dove_si_cammina())

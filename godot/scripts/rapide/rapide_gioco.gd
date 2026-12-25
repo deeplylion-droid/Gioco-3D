@@ -50,6 +50,7 @@ var nastro: NastroRapide
 var _t_pedana := 0.0
 var _grado: StringName = &""
 var _in_acqua := 0.0
+var _disturba := false
 var _attesa := 4.0
 
 
@@ -106,6 +107,7 @@ func _ready() -> void:
 		await q[0].call(&"prepara", self)
 		await respiro()
 	_ripartenze()
+	Lei.mappa(&"rapide", specchi, asciutti(), CervelloLei.Tipo.MANO)
 	pronta.emit()
 
 
@@ -312,11 +314,13 @@ func _physics_process(delta: float) -> void:
 		return
 	var p := piedi()
 	if p == Vector3.INF or not AABB(Vector3(-1, -7, -11), Vector3(48, 17, 46)).has_point(p):
+		_disturbo(false)
 		return
 	_avanza(p)
 	if giro.fase == GiroRapide.Fase.NIENTE and (gola.chiuse() == 4 or (progresso >= TAPPE.size() - 1 and Vector2(p.x - 17.4, p.z - 25.2).length() < 3.4)):
 		giro.comincia()
 	if giro.fase != GiroRapide.Fase.NIENTE:
+		_disturbo(giro.fase != GiroRapide.Fase.FATTO)
 		return
 	# la regola prima del rischio: chi si affaccia dalla pedana, dopo un respiro, la vede da lei
 	if not lezione.fatta and p.x > 10.2 and p.x < 13.4:
@@ -327,7 +331,25 @@ func _physics_process(delta: float) -> void:
 		_attesa = maxf(_attesa, 5.0)
 	else:
 		_mente(p, delta)
+	_disturbo(lezione.t >= 0.0 or _in_scena)
 	_scrivi_lei()
+
+
+## I punti della strada dove la sua mano non arriva (mondo): i ripari per la sua mente.
+func asciutti() -> Array[Vector3]:
+	var out: Array[Vector3] = []
+	for nome: String in ["CUBO", "ALTA", "BASSA", "GOLA"]:
+		for q: Vector3 in PiantaRapide.strada(nome):
+			if not PiantaRapide.bagnato(q, PiantaRapide.pozze()):
+				out.append(to_global(q))
+	return out
+
+
+## Finché una scena delle rapide usa lei, la sua mente non la manda da nessuna parte.
+func _disturbo(si: bool) -> void:
+	if si != _disturba:
+		_disturba = si
+		Lei.occupato(&"rapide", si)
 
 
 func _avanza(p: Vector3) -> void:
@@ -351,8 +373,10 @@ func _mente(p: Vector3, delta: float) -> void:
 		(specchi[k] as AcquaDiLei).letale = scuro
 	if GameState.is_dying:
 		return
-	_attesa -= delta * (2.5 if dentro else 1.0 if scuro else 0.25)
-	if SensoDiLei.udito() >= SensoDiLei.VIENE and scuro:
+	# (sull'asciutto viene solo se ti ha sentito, e lo decide la sua mente; sulla roccia bagnata la regola è del posto)
+	var pensa: bool = Lei.guida.get(&"rapide", false) == true
+	_attesa -= delta * (2.5 if dentro else 1.0 if scuro else 0.0 if pensa else 0.25)
+	if SensoDiLei.udito() >= SensoDiLei.VIENE and scuro and not pensa:
 		_attesa -= delta * 3.0
 	if _attesa <= 0.0:
 		var a := specchio_vicino(p)
@@ -482,6 +506,7 @@ func _process(_delta: float) -> void:
 
 func _exit_tree() -> void:
 	Regista.copione(&"rapide_notte", false)
+	_disturbo(false)
 	RegiaLuce.imposta_stato(&"rapide", &"")
 	if _grado != &"":
 		LutViva.grado(&"")

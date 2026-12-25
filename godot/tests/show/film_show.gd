@@ -52,7 +52,8 @@ func _run() -> void:
 		await get_tree().physics_frame
 	match scena:
 		"spettacolo":
-			p.teleport(v.to_global(Vector3(0.0, 1.8, 21.9)), 0.0)
+			v.regia.siediti()
+			await get_tree().physics_frame
 		"argano":
 			v.rete.riparti(&"bordo")
 			v._apri_sipario(false)

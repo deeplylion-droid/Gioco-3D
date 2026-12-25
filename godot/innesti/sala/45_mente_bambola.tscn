@@ -1,0 +1,6 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/game/bambola_alle_spalle.gd" id="1"]
+
+[node name="BambolaAlleSpalle" type="Node"]
+script = ExtResource("1")

@@ -31,8 +31,8 @@ func _ready() -> void:
 
 
 func _run() -> void:
-	# (la strada di prima della 0.8.0: qui le rapide, che vengono prima del fiume, non servono)
-	Engine.set_meta(&"senza_rapide", true)
+	# (con le rapide la rampa F2 è murata e si passa da lì: questa è la strada di riserva, che deve restare percorribile)
+	Innesti.accendi("60_rapide_innesto", false)
 	get_tree().change_scene_to_file(LEVEL)
 	for i in 300:
 		await get_tree().process_frame

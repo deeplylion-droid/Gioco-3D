@@ -27,6 +27,8 @@ static var ritratto_di_loro: Texture2D
 var polaroid := 0
 var tempo := 0.0
 var morti := 0
+## I cerotti in fila: uno per presa, più quello che non sai chi te l'ha messo (ColpoSonno).
+var cerotti := 0
 var notti := 0
 ## Le righe di parole, in ordine (per i test).
 var righe: Array[Label] = []
@@ -46,6 +48,7 @@ static func mostra(genitore: Node) -> RiepilogoCapitolo:
 	r.polaroid = PolaroidPhoto.quante_trovate()
 	r.tempo = GameState.tempo_gioco
 	r.morti = GameState.morti_totali
+	r.cerotti = maxi(r.morti, Cerotti.quanti())
 	r.notti = NottiVere.quante()
 	genitore.add_child(r)
 	return r
@@ -72,7 +75,7 @@ func _ready() -> void:
 	_riga(tr("Siete stati insieme %s") % GameState.tempo_leggibile(tempo), y, TEMPI[0], 34)
 	y += 62.0
 	_riga(volte(morti), y, TEMPI[1], 26)
-	if morti > 0:
+	if cerotti > 0:
 		y += 46.0
 		_cerotti(y)
 		y += 14.0
@@ -139,7 +142,7 @@ func _riga(testo: String, y: float, quando: float, misura: int) -> void:
 
 ## Un cerotto per volta, in fila; oltre dodici si accavallano, come in una scatola.
 func _cerotti(y: float) -> void:
-	var n := mini(morti, 40)
+	var n := mini(cerotti, 40)
 	var passo := minf(46.0, 540.0 / n)
 	for i in n:
 		var d := DisegnoPastello.nuovo("cerotto", 48)
