@@ -123,6 +123,10 @@ func _vara_la_flotta() -> void:
 		_in_acqua.append(Transform3D((tr[i] as Transform3D).basis, posto))
 	_flotta.custom_aabb = AABB(Vector3(-20, -1, -24), Vector3(40, 3, 44))
 	_flotta.set_meta(&"trasformazioni", _in_acqua.duplicate())
+	# (in acqua dondola sempre: la sua ombra sull'acqua scura non si vede, e farebbe rifare quelle di ogni lampada lì vicino)
+	if not _flotta.has_meta(&"ombra_a_terra"):
+		_flotta.set_meta(&"ombra_a_terra", _flotta.cast_shadow)
+	_flotta.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	_muovi_flotta()
 	if _arancione:
 		_sposta(_arancione, Transform3D(_arancione.global_basis, Vector3(1.1, PELO - 0.015, -10.9)))
@@ -329,6 +333,7 @@ func disfa() -> void:
 		for i in _a_terra.size():
 			_flotta.multimesh.set_instance_transform(i, _a_terra[i])
 		_flotta.set_meta(&"trasformazioni", _a_terra.duplicate())
+		_flotta.cast_shadow = _flotta.get_meta(&"ombra_a_terra", _flotta.cast_shadow)
 	_a_terra.clear()
 	_in_acqua.clear()
 	_flotta = null

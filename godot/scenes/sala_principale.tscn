@@ -97,6 +97,8 @@
 [ext_resource type="Texture2D" path="res://assets/storia_disegni/disegno_d3.jpg" id="storia_d3"]
 
 [ext_resource type="Script" path="res://scripts/game/campana.gd" id="sala_campana"]
+[ext_resource type="Script" path="res://scripts/game/ombre_ferme.gd" id="ombre_ferme"]
+[ext_resource type="Script" path="res://scripts/game/muri_che_coprono.gd" id="muri_che_coprono"]
 [ext_resource type="Script" path="res://scripts/game/soglia_sala.gd" id="sala_soglia"]
 [ext_resource type="Script" path="res://scripts/game/cielo_sala.gd" id="sala_cielo"]
 [ext_resource type="Script" path="res://scripts/game/ordine.gd" id="sala_ordine"]
@@ -1042,6 +1044,12 @@ monitorable = false
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Gioco/SalitaTorre" unique_id=1779202831]
 shape = SubResource("BoxShape3D_ymajg")
+
+[node name="MuriCheCoprono" type="OccluderInstance3D" parent="Gioco"]
+script = ExtResource("muri_che_coprono")
+
+[node name="OmbreFerme" type="Node3D" parent="Gioco"]
+script = ExtResource("ombre_ferme")
 
 [node name="Campana" type="Node3D" parent="Gioco"]
 script = ExtResource("sala_campana")

@@ -22,3 +22,14 @@ sala, senza sonde: respira e guarda con lei. Il materiale va registrato con `Cam
 **Il banco delle cartoline.** `tools/cartoline_sala.sh accendi [opzioni]`, poi `ordina "scatto 1_soglia:lampo"`, poi `spegni`. La sala vera, senza la
 logica di gioco. Opzioni e stati in testa a `godot/tests/cartoline_sala.gd`; punti in `cartoline_sala.json`.
 Spegnere sempre con `spegni`: se si uccide Godot, l'Xvfb orfano tiene il lucchetto del render.
+
+## 0.8.0: la sala si attraversa quattro volte
+
+Una cosa sola per volta, piccola, mai annunciata: la vede chi torna. Si cambia sempre fuori vista, alle spalle o a porta chiusa.
+
+| Passaggio | Quando | Che cosa è cambiato | Il pensiero che lascia |
+|---|---|---|---|
+| 1. L'andata | dalla serranda alla piscina | niente: è il «prima». Quattro cose si fanno vedere bene sulla strada: la statua di lei girata verso la vasca, la fila di sdrai, la palma caduta, la paperella gigante sul bordo | |
+| 2. Il ritorno al buio | dal magazzino, dopo il risveglio | ha riordinato: sdrai in catasta col cordone, fogli in pila, palma in piedi, piscina piena | «Qualcuno ha messo a posto» |
+| 3. Tra gli acquari | la prima volta che si torna indietro da un acquario | la paperella gigante, che guardava la vasca, guarda te; e dove eri fermo a versare c'è una barchetta di carta | «Mi stava dietro» |
+| 4. Verso il portone | a miscuglio riuscito, col portone che si apre | dalla pila dei fogli manca la paperella: è sulla soglia del portone, asciutta, girata verso la torre | «Sa dove vado» |
