@@ -12,7 +12,7 @@ void fragment() {
 	NORMAL_MAP = texture(normale_tex, UV).rgb;
 	ROUGHNESS = 0.95;
 	SPECULAR = 0.15;
-	float filo = smoothstep(0.45, 0.85, 1.0 - clamp(dot(NORMAL, VIEW), 0.0, 1.0));
+	float filo = pow(1.0 - clamp(dot(NORMAL, VIEW), 0.0, 1.0), 4.5);
 	// (solo se il sole gli sta dietro, visto da qui)
 	float contro = smoothstep(0.1, 0.9, dot(-VIEW, normalize((VIEW_MATRIX * vec4(verso_sole, 0.0)).xyz)));
 	EMISSION = sole * filo * contro;
