@@ -128,6 +128,8 @@ var _salvataggio_pendente := false
 var prova_automatica := false
 ## Quello che RisoluzioneDinamica abbassa sopra le scelte del giocatore, finché serve: non si salva e nelle opzioni non si vede.
 var riduzione := {}
+## Non c'era ancora nessuna impostazione salvata: il giocatore è nuovo, e la prova della qualità non gli cambia niente che conosca.
+var profilo_nuovo := false
 var risoluzione_dinamica: RisoluzioneDinamica
 ## La nebbia viola delle zone (NebbiaViola): una per tutto il gioco.
 var nebbia_viola: NebbiaViola
@@ -265,6 +267,7 @@ func aggiorna_environment() -> void:
 func carica() -> void:
 	var cfg := ConfigFile.new()
 	if cfg.load(PERCORSO) != OK:
+		profilo_nuovo = true
 		# (la prima volta: schermo intero senza bordi. Non nelle prove, che hanno la loro finestra)
 		if not OS.get_cmdline_args().has("--script"):
 			valori["modalita_finestra"] = 1
@@ -284,7 +287,8 @@ func carica() -> void:
 	if int(cfg.get_value(SEZIONE, "versione", 1)) < 4:
 		valori["profondita_campo"] = 1 if bool(cfg.get_value(SEZIONE, "profondita_campo", true)) else 0
 	# (la 0.8.0 è più pesante: chi non ha mai scelto la qualità a mano rifà la prova, una volta sola. Chi ha una scelta
-	# automatica è sicuro; chi è sull'alto senza traccia di una scelta ha quello di serie da sempre, o l'ha scelto uguale)
+	# automatica è sicuro; chi è sull'alto senza traccia di una scelta ha quello di serie da sempre, o l'ha scelto uguale: la prova
+	# non glielo toglie se basta la risoluzione, e se lo toglie lo dice)
 	if int(cfg.get_value(SEZIONE, "versione", 1)) < 5 and not OS.get_cmdline_args().has("--script") \
 			and (String(valori["scelta_automatica"]) != "" or String(valori["preset"]) == "alto"):
 		valori["qualita_provata"] = false

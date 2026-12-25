@@ -145,7 +145,10 @@ const SQUADRE_ZONA := {"sala": "ambienti-1", "interni": "ambienti-1", "torre": "
 ## del percorso o della classe del suo script: una parola che comincia con una di queste (vedi _parole). Non basta
 ## "contiene": "oggetti" contiene "getti", e tutto Sala/Oggetti restava fuori come uno schizzo (collaudo, 23 ottobre).
 const EFFETTI := ["schizz", "vapore", "getto", "getti", "spruzz", "nebbia", "particell", "gocce", "bolle",
-	"drip"]   # drip: le gocce che cadono dalle dita della medusa (WaterDripEmitter), si vedono solo mentre cadono
+	"drip",   # drip: le gocce che cadono dalle dita della medusa (WaterDripEmitter), si vedono solo mentre cadono
+	"fascio"]   # fascio: il cono di luce di una lampada (LampadaStorta/Luce/Fascio, luce_lampione/Fascio) passa dentro a tutto
+## Le barchette di carta sul pelo dell'acqua: chi guada ci passa in mezzo, non sono un ingombro.
+const SUL_PELO := ["30_racconto_flotta/"]
 ## Solo nella classe dello script, non nei nomi (nei nomi può essere l'insegna o il logo del parco).
 const EFFETTI_CLASSE := ["splash"]
 const NOMI_TUBI := ["tubo", "tubi", "tubaz", "cavo", "cavi", "condott", "pipe", "cable", "filo", "catena", "catene", "chain",
@@ -1586,6 +1589,8 @@ func _ingombri(z: Dictionary, mesh: Array) -> void:
 		for h in r:
 			var mi: MeshInstance3D = _corpi.get((h.collider as CollisionObject3D).get_rid())
 			if mi == null or _acqua.has(mi) or _aperta_dal_giocatore(mi):
+				continue
+			if SUL_PELO.any(func(s): return _nodo(mi).contains(s)):
 				continue
 			if not visti.has(mi):
 				visti[mi] = [piedi, 0, 9.0, 0.0, false, y, y]

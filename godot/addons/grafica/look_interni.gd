@@ -333,7 +333,7 @@ func cuoci_gi() -> void:
 		v.bake(v.get_meta("stanza"))   # la geometria sta nella stanza, non tra i figli di LookInterni
 		var file := cartella_gi.path_join(String(v.name).trim_prefix("GI_") + ".res")
 		print("GI ", v.name, " celle ", v.data.get_octree_cells().size(), " dati ", v.data.get_data_cells().size(),
-			" -> ", file, " ", ResourceSaver.save(v.data, file))
+			" -> ", file, " ", ResourceSaver.save(v.data, file, ResourceSaver.FLAG_COMPRESS))
 	LookInterni.ripristina_emissioni(spente)
 
 

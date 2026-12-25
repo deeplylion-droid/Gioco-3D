@@ -28,5 +28,10 @@ func _ready() -> void:
 	var ms := (Time.get_ticks_usec() - u) / 1000.0
 	print("  ok    " if ms < 60.0 else "  FALLITO ", "lei nasce in %.1f ms (al più 60; %d risorse tenute)" % [ms, tieni.size()])
 	ko += 0 if ms < 60.0 else 1
+	# ogni parte viva del corpo (MedusaStatue.PARTI_VIVE, caricata con load() quando lei nasce) è tenuta in memoria da LeiOblo
+	var tenute: Array = LeiOblo.PARTI_VIVE.map(func(m): return m.resource_path) + LeiOblo.MATERIALI.values().map(func(m): return m.resource_path)
+	var fuori: Array = MedusaStatue.PARTI_VIVE.values().filter(func(p): return not p in tenute)
+	print("  ok    " if fuori.is_empty() else "  FALLITO ", "le parti vive di lei sono tutte in LeiOblo.PARTI_VIVE (mancano: %s)" % [fuori])
+	ko += 0 if fuori.is_empty() else 1
 	print("RISULTATO: ", "tutto a posto" if ko == 0 else "%d falliti" % ko)
 	get_tree().quit(1 if ko > 0 else 0)

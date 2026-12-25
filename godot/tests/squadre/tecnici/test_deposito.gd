@@ -159,7 +159,7 @@ func _run() -> void:
 	print("La sala dei premi")
 	var sala := d.stanza.premi
 	var w := sala.parete
-	check(w.peluche.size() == 64 and sala.piccoli._dati.size() > 100, "64 grandi e lui, %d piccoli sugli scaffali" % sala.piccoli._dati.size())
+	check(w.peluche.size() == w.colonne * w.file and sala.piccoli._dati.size() > 100, "la parete piena, %d piccoli sugli scaffali" % sala.piccoli._dati.size())
 	check(not sala.spenta and sala._omni[0].light_energy > 1.0, "la luce è calda")
 	await _vai(Vector3(-35.4, 0, 26.0))
 	await _vai(Vector3(-38.0, 0, 26.0), 60)

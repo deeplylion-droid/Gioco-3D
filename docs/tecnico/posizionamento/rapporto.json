@@ -1,179 +1,84 @@
 [
 	{
-		"dettaglio": "non tocca niente entro 5 mm (è a meno di 5 cm da qualcosa, ma non appoggia; sotto, il primo appoggio è a più di 5 m)",
-		"nodo": "Risalita/ZonaVasca/BuioVasca/Buio",
+		"dettaglio": "passa dentro Guscio/Lucine_corda2/Lucine_3 per 11 cm (nel pieno, per esempio, in (29.9, 4.0, 5.65))",
+		"nodo": "Guscio/Palo",
 		"pos": [
-			-48.0,
-			3.75,
-			21.2
-		],
-		"problema": "staccato",
-		"squadra": "enigmi",
-		"zona": "risalita"
-	},
-	{
-		"dettaglio": "tocca solo altri oggetti che non toccano un muro, il pavimento o un sostegno fisso: sotto, il primo appoggio fuori dal gruppo è a 1.0 cm. Con lui, staccati insieme, 2 oggetti che si reggono solo fra loro: Anta_assi, Stella_ottone.",
-		"nodo": "Risalita/ZonaQuinte/PortaDegliArtisti/Anta_porta_artisti",
-		"pos": [
-			-18.6,
-			1.04,
-			39.55
-		],
-		"problema": "staccato",
-		"squadra": "enigmi",
-		"zona": "risalita"
-	},
-	{
-		"dettaglio": "tocca solo altri oggetti che non toccano un muro, il pavimento o un sostegno fisso: sotto, il primo appoggio fuori dal gruppo è a più di 5 m. Con lui, staccati insieme, 3 oggetti che si reggono solo fra loro: Fianco2, Fianco1, Architrave.",
-		"nodo": "Risalita/ZonaVasca/Gola/Soglia",
-		"pos": [
-			-48.0,
-			2.5,
-			21.45
-		],
-		"problema": "staccato",
-		"squadra": "enigmi",
-		"zona": "risalita"
-	},
-	{
-		"dettaglio": "passa dentro Risalita/@MeshInstance3D@447 per 390 cm (nel pieno, per esempio, in (-21.08, 1.01, 39.45)) [modello: risalita.tscn]",
-		"firma": "risalita.tscn|BoxMesh 13.15x0.05x0.00",
-		"nodo": "Risalita/NastroCimaScala/@MeshInstance3D@705",
-		"pos": [
-			-24.36,
-			1.01,
-			39.45
-		],
-		"problema": "compenetra",
-		"squadra": "enigmi",
-		"zona": "risalita"
-	},
-	{
-		"dettaglio": "il 100% dei suoi vertici è dentro Risalita/ZonaVasca/Uscita/Cassone",
-		"nodo": "Risalita/ZonaVasca/Uscita/Saracinesca/Doga",
-		"pos": [
-			-35.95,
-			2.37,
-			12.04
-		],
-		"problema": "compenetra",
-		"squadra": "enigmi",
-		"zona": "risalita"
-	},
-	{
-		"dettaglio": "il 100% dei suoi vertici è dentro Risalita/ZonaVasca/Uscita/Cassone",
-		"nodo": "Risalita/ZonaVasca/Uscita/Saracinesca/Doga2",
-		"pos": [
-			-35.95,
-			2.49,
-			12.04
-		],
-		"problema": "compenetra",
-		"squadra": "enigmi",
-		"zona": "risalita"
-	},
-	{
-		"dettaglio": "il 100% dei suoi vertici è dentro Risalita/ZonaVasca/Uscita/Cassone",
-		"nodo": "Risalita/ZonaVasca/Uscita/Saracinesca/Barra",
-		"pos": [
-			-35.95,
-			2.33,
-			12.04
-		],
-		"problema": "compenetra",
-		"squadra": "enigmi",
-		"zona": "risalita"
-	},
-	{
-		"dettaglio": "passa dentro 60_rapide_innesto/PortaUscita/Anta per 76 cm (nel pieno, per esempio, in (9.25, -1.31, 45.88))",
-		"nodo": "60_rapide_innesto/PortaUscita/Anta/Costa",
-		"pos": [
-			9.25,
-			-1.34,
-			45.88
+			29.9,
+			3.61,
+			5.6
 		],
 		"problema": "compenetra",
 		"squadra": "da assegnare",
-		"zona": "60_rapide_innesto"
+		"zona": "rapide"
 	},
 	{
-		"dettaglio": "passa dentro 60_rapide_innesto/PortaUscita/Anta per 76 cm (nel pieno, per esempio, in (9.25, -0.69, 45.88)) [modello: 60_rapide_innesto.tscn]",
-		"firma": "60_rapide_innesto.tscn|ArrayMesh 0.08x0.07x1.04",
-		"nodo": "60_rapide_innesto/PortaUscita/Anta/@MeshInstance3D@3164",
+		"dettaglio": "passa dentro Guscio/Lucine_corda3/Lucine_0 per 11 cm (nel pieno, per esempio, in (29.9, 4.0, 5.55))",
+		"nodo": "Guscio/Palo",
 		"pos": [
-			9.25,
-			-0.72,
-			45.88
+			29.9,
+			3.3,
+			5.6
 		],
 		"problema": "compenetra",
 		"squadra": "da assegnare",
-		"zona": "60_rapide_innesto"
+		"zona": "rapide"
 	},
 	{
-		"dettaglio": "passa dentro 60_rapide_innesto/PortaUscita/Anta per 76 cm (nel pieno, per esempio, in (9.25, -0.07, 45.88)) [modello: 60_rapide_innesto.tscn]",
-		"firma": "60_rapide_innesto.tscn|ArrayMesh 0.08x0.07x1.04",
-		"nodo": "60_rapide_innesto/PortaUscita/Anta/@MeshInstance3D@3165",
+		"dettaglio": "passa dentro 60_rapide_innesto/Rapide/Guscio/Lucine_corda2/Lucine_3 per 11 cm (nel pieno, per esempio, in (39.3, -1.42, 58.61)) (stato: rapide_sala)",
+		"nodo": "60_rapide_innesto/Rapide/Guscio/Palo",
 		"pos": [
-			9.25,
-			-0.1,
-			45.88
+			39.3,
+			-1.82,
+			58.56
 		],
 		"problema": "compenetra",
 		"squadra": "da assegnare",
-		"zona": "60_rapide_innesto"
+		"zona": "rapide"
 	},
 	{
-		"dettaglio": "passa dentro 60_rapide_innesto/PortaUscita/@MeshInstance3D@3163 per 23 cm (nel pieno, per esempio, in (9.07, 0.4, 45.96))",
-		"nodo": "Tecnici/Ambienti/Raccordo/lampada_rc3",
+		"dettaglio": "il 50% dei suoi vertici è dentro Giro/GommoneGiallo/@Node3D@2141/@MeshInstance3D@2147 (stato: rapide_dopo)",
+		"motivo": "i due capi della cintura sono cuciti nel tubolare del sedile: entrano 3-4 cm nella gomma, il resto (che si vede) passa sopra",
+		"nodo": "Giro/GommoneGiallo/Cintura0",
 		"pos": [
-			9.08,
-			0.39,
-			45.96
-		],
-		"problema": "compenetra",
-		"squadra": "enigmi",
-		"zona": "tecnici"
-	},
-	{
-		"dettaglio": "passa dentro 60_rapide_innesto/PortaRapide/Anta per 76 cm (nel pieno, per esempio, in (9.25, -4.93, 52.96))",
-		"nodo": "60_rapide_innesto/PortaRapide/Anta/Costa",
-		"pos": [
-			9.25,
-			-4.97,
-			52.96
+			5.51,
+			3.97,
+			-9.41
 		],
 		"problema": "compenetra",
 		"squadra": "da assegnare",
-		"zona": "60_rapide_innesto"
+		"stato": "voluto",
+		"zona": "rapide"
 	},
 	{
-		"dettaglio": "passa dentro 60_rapide_innesto/PortaRapide/Anta per 76 cm (nel pieno, per esempio, in (9.25, -4.31, 52.96)) [modello: 60_rapide_innesto.tscn]",
-		"firma": "60_rapide_innesto.tscn|ArrayMesh 0.08x0.07x1.04",
-		"nodo": "60_rapide_innesto/PortaRapide/Anta/@MeshInstance3D@3157",
+		"dettaglio": "il 50% dei suoi vertici è dentro Giro/GommoneGiallo/@Node3D@2141/@MeshInstance3D@2147 (stato: rapide_dopo)",
+		"motivo": "i due capi della cintura sono cuciti nel tubolare del sedile: entrano 3-4 cm nella gomma, il resto (che si vede) passa sopra",
+		"nodo": "Giro/GommoneGiallo/Cintura2",
 		"pos": [
-			9.25,
-			-4.35,
-			52.96
+			5.45,
+			4.05,
+			-9.75
 		],
 		"problema": "compenetra",
 		"squadra": "da assegnare",
-		"zona": "60_rapide_innesto"
+		"stato": "voluto",
+		"zona": "rapide"
 	},
 	{
-		"dettaglio": "passa dentro 60_rapide_innesto/PortaRapide/Anta per 76 cm (nel pieno, per esempio, in (9.25, -3.69, 52.96)) [modello: 60_rapide_innesto.tscn]",
-		"firma": "60_rapide_innesto.tscn|ArrayMesh 0.08x0.07x1.04",
-		"nodo": "60_rapide_innesto/PortaRapide/Anta/@MeshInstance3D@3158",
+		"dettaglio": "il 25% dei suoi vertici è dentro Giro/GommoneGiallo/@Node3D@2141/@MeshInstance3D@2149 (stato: rapide_dopo)",
+		"motivo": "i due capi della cintura sono cuciti nel tubolare del sedile: entrano 3-4 cm nella gomma, il resto (che si vede) passa sopra",
+		"nodo": "Giro/GommoneGiallo/Cintura1",
 		"pos": [
-			9.25,
-			-3.73,
-			52.96
+			5.55,
+			3.97,
+			-10.73
 		],
 		"problema": "compenetra",
 		"squadra": "da assegnare",
-		"zona": "60_rapide_innesto"
+		"stato": "voluto",
+		"zona": "rapide"
 	},
 	{
-		"dettaglio": "nello spazio di chi cammina, all'altezza della testa: a meno di 10 cm dall'asse del giocatore (20 cm sopra 1,2 m), fra 0.35 e 2.00 m sopra il pavimento (2 celle da 25 cm) (pavimento a y -0.00), senza collisione (si attraversa)",
+		"dettaglio": "nello spazio di chi cammina, all'altezza della testa: a meno di 10 cm dall'asse del giocatore (20 cm sopra 1,2 m), fra 0.35 e 2.00 m sopra il pavimento (2 celle da 25 cm) (pavimento a y -0.00), senza collisione (si attraversa) (stato: rapide_sala)",
 		"motivo": "come la tenda 1",
 		"nodo": "Interni/Ambienti/Spogliatoi/tenda_doccia_4",
 		"pos": [
@@ -187,7 +92,7 @@
 		"zona": "interni"
 	},
 	{
-		"dettaglio": "nello spazio di chi cammina, all'altezza della testa: a meno di 10 cm dall'asse del giocatore (20 cm sopra 1,2 m), fra 0.35 e 2.00 m sopra il pavimento (2 celle da 25 cm) (pavimento a y -0.00), senza collisione (si attraversa)",
+		"dettaglio": "nello spazio di chi cammina, all'altezza della testa: a meno di 10 cm dall'asse del giocatore (20 cm sopra 1,2 m), fra 0.35 e 2.00 m sopra il pavimento (2 celle da 25 cm) (pavimento a y -0.00), senza collisione (si attraversa) (stato: rapide_sala)",
 		"motivo": "come la tenda 1",
 		"nodo": "Interni/Ambienti/Spogliatoi/tenda_doccia_3",
 		"pos": [
@@ -201,7 +106,7 @@
 		"zona": "interni"
 	},
 	{
-		"dettaglio": "nello spazio di chi cammina, all'altezza della testa: a meno di 10 cm dall'asse del giocatore (20 cm sopra 1,2 m), fra 0.35 e 2.00 m sopra il pavimento (1 celle da 25 cm) (pavimento a y -0.00), senza collisione (si attraversa)",
+		"dettaglio": "nello spazio di chi cammina, all'altezza della testa: a meno di 10 cm dall'asse del giocatore (20 cm sopra 1,2 m), fra 0.35 e 2.00 m sopra il pavimento (1 celle da 25 cm) (pavimento a y -0.00), senza collisione (si attraversa) (stato: rapide_sala)",
 		"motivo": "come la tenda 1",
 		"nodo": "Interni/Ambienti/Spogliatoi/tenda_doccia_2",
 		"pos": [
@@ -215,7 +120,7 @@
 		"zona": "interni"
 	},
 	{
-		"dettaglio": "nello spazio di chi cammina, all'altezza della testa: a meno di 10 cm dall'asse del giocatore (20 cm sopra 1,2 m), fra 0.35 e 2.00 m sopra il pavimento (4 celle da 25 cm) (pavimento a y -0.00), senza collisione (si attraversa)",
+		"dettaglio": "nello spazio di chi cammina, all'altezza della testa: a meno di 10 cm dall'asse del giocatore (20 cm sopra 1,2 m), fra 0.35 e 2.00 m sopra il pavimento (4 celle da 25 cm) (pavimento a y -0.00), senza collisione (si attraversa) (stato: rapide_sala)",
 		"motivo": "tenda di plastica raccolta davanti alla sua doccia, senza collisione, fuori dalla strada (la corsia è a y 11,2-13,5); segue il rollio ma non si scosta quando la si tocca",
 		"nodo": "Interni/Ambienti/Spogliatoi/tenda_doccia_1",
 		"pos": [
@@ -229,7 +134,7 @@
 		"zona": "interni"
 	},
 	{
-		"dettaglio": "nello spazio di chi cammina, all'altezza della testa: a meno di 10 cm dall'asse del giocatore (20 cm sopra 1,2 m), fra 0.35 e 2.00 m sopra il pavimento (4 celle da 25 cm) (pavimento a y -0.00), senza collisione (si attraversa)",
+		"dettaglio": "nello spazio di chi cammina, all'altezza della testa: a meno di 10 cm dall'asse del giocatore (20 cm sopra 1,2 m), fra 0.35 e 2.00 m sopra il pavimento (4 celle da 25 cm) (pavimento a y -0.00), senza collisione (si attraversa) (stato: rapide_sala)",
 		"motivo": "come la tenda 1",
 		"nodo": "Interni/Ambienti/Spogliatoi/tenda_doccia_5",
 		"pos": [
@@ -243,7 +148,7 @@
 		"zona": "interni"
 	},
 	{
-		"dettaglio": "nello spazio di chi cammina, all'altezza della testa: a meno di 10 cm dall'asse del giocatore (20 cm sopra 1,2 m), fra 0.35 e 2.00 m sopra il pavimento (4 celle da 25 cm) (pavimento a y -0.00), senza collisione (si attraversa)",
+		"dettaglio": "nello spazio di chi cammina, all'altezza della testa: a meno di 10 cm dall'asse del giocatore (20 cm sopra 1,2 m), fra 0.35 e 2.00 m sopra il pavimento (4 celle da 25 cm) (pavimento a y -0.00), senza collisione (si attraversa) (stato: rapide_sala)",
 		"motivo": "si passa dal tornello: il rotore gira quando lo spingi, come una porta",
 		"nodo": "Interni/Ambienti/Spogliatoi/tornello_rotore",
 		"pos": [
@@ -257,7 +162,7 @@
 		"zona": "interni"
 	},
 	{
-		"dettaglio": "nello spazio di chi cammina, all'altezza della testa: a meno di 10 cm dall'asse del giocatore (20 cm sopra 1,2 m), fra 0.35 e 2.00 m sopra il pavimento (12 celle da 25 cm) (pavimento a y -0.00), senza collisione (si attraversa)",
+		"dettaglio": "nello spazio di chi cammina, all'altezza della testa: a meno di 10 cm dall'asse del giocatore (20 cm sopra 1,2 m), fra 0.35 e 2.00 m sopra il pavimento (12 celle da 25 cm) (pavimento a y -0.00), senza collisione (si attraversa) (stato: rapide_sala)",
 		"motivo": "si passa dal tornello: il rotore gira quando lo spingi, come una porta",
 		"nodo": "Interni/Ambienti/Spogliatoi/tornello_telaio",
 		"pos": [
@@ -271,7 +176,7 @@
 		"zona": "interni"
 	},
 	{
-		"dettaglio": "nello spazio di chi cammina, all'altezza della testa: a meno di 10 cm dall'asse del giocatore (20 cm sopra 1,2 m), fra 0.35 e 2.00 m sopra il pavimento (85 celle da 25 cm) (pavimento a y -0.00), con la collisione (ci si sbatte contro)",
+		"dettaglio": "nello spazio di chi cammina, all'altezza della testa: a meno di 10 cm dall'asse del giocatore (20 cm sopra 1,2 m), fra 0.35 e 2.00 m sopra il pavimento (85 celle da 25 cm) (pavimento a y -0.00), con la collisione (ci si sbatte contro) (stato: rapide_sala)",
 		"motivo": "struttura per bambini: i tettucci e le sbarre stanno all'altezza della testa di un adulto, ci si urta come contro un muro e si passa accovacciati (scelta dell'utente, 22 ottobre)",
 		"nodo": "Sala/AreaBimbi/sala_struttura_gioco",
 		"pos": [
@@ -285,63 +190,7 @@
 		"zona": "sala"
 	},
 	{
-		"dettaglio": "nello spazio di chi cammina, all'altezza della testa: a meno di 10 cm dall'asse del giocatore (20 cm sopra 1,2 m), fra 1.54 e 1.62 m sopra il pavimento (1 celle da 25 cm) (pavimento a y -0.00), senza collisione (si attraversa)",
-		"motivo": "a uno stipite (regola del coordinatore del 23 ottobre): la lampadina sta sul montante della cornice di lampadine del portone (a terra, con la sua collisione, x 19,58-19,63), sporge 14 cm dal montante (fronte a x 19,44); passaggio libero 6,8 m all'altezza della testa (il varco del portone fra i due montanti); non pende nel passaggio (enigmi)",
-		"nodo": "Gioco/EnigmaAcquari/LampadePortone/Spente/Lampadine_4",
-		"pos": [
-			19.25,
-			0.0,
-			-18.5
-		],
-		"problema": "ingombro",
-		"squadra": "enigmi",
-		"stato": "voluto",
-		"zona": "sala"
-	},
-	{
-		"dettaglio": "nello spazio di chi cammina, all'altezza della testa: a meno di 10 cm dall'asse del giocatore (20 cm sopra 1,2 m), fra 1.88 e 1.96 m sopra il pavimento (1 celle da 25 cm) (pavimento a y -0.00), senza collisione (si attraversa)",
-		"motivo": "a uno stipite (regola del coordinatore del 23 ottobre): la lampadina sta sul montante della cornice di lampadine del portone (a terra, con la sua collisione, x 19,58-19,63), sporge 14 cm dal montante (fronte a x 19,44); passaggio libero 6,8 m all'altezza della testa (il varco del portone fra i due montanti); non pende nel passaggio (enigmi)",
-		"nodo": "Gioco/EnigmaAcquari/LampadePortone/Spente/Lampadine_6",
-		"pos": [
-			19.25,
-			0.0,
-			-18.5
-		],
-		"problema": "ingombro",
-		"squadra": "enigmi",
-		"stato": "voluto",
-		"zona": "sala"
-	},
-	{
-		"dettaglio": "nello spazio di chi cammina, all'altezza del busto: a meno di 10 cm dall'asse del giocatore (20 cm sopra 1,2 m), fra 1.20 e 1.28 m sopra il pavimento (1 celle da 25 cm) (pavimento a y -0.00), senza collisione (si attraversa)",
-		"motivo": "a uno stipite (regola del coordinatore del 23 ottobre): la lampadina sta sul montante della cornice di lampadine del portone (a terra, con la sua collisione, x 19,58-19,63), sporge 14 cm dal montante (fronte a x 19,44); passaggio libero 6,8 m all'altezza della testa (il varco del portone fra i due montanti); non pende nel passaggio (enigmi)",
-		"nodo": "Gioco/EnigmaAcquari/LampadePortone/Spente/Lampadine_2",
-		"pos": [
-			19.25,
-			0.0,
-			-18.5
-		],
-		"problema": "ingombro",
-		"squadra": "enigmi",
-		"stato": "voluto",
-		"zona": "sala"
-	},
-	{
-		"dettaglio": "nello spazio di chi cammina, all'altezza della testa: a meno di 10 cm dall'asse del giocatore (20 cm sopra 1,2 m), fra 1.88 e 1.96 m sopra il pavimento (1 celle da 25 cm) (pavimento a y 0.00), senza collisione (si attraversa)",
-		"motivo": "a uno stipite (regola del coordinatore del 23 ottobre): la lampadina sta sul montante della cornice di lampadine del portone (a terra, con la sua collisione, x 19,58-19,63), sporge 14 cm dal montante (fronte a x 19,44); passaggio libero 6,8 m all'altezza della testa (il varco del portone fra i due montanti); non pende nel passaggio (enigmi)",
-		"nodo": "Gioco/EnigmaAcquari/LampadePortone/Spente/Lampadine_7",
-		"pos": [
-			19.25,
-			0.0,
-			-11.5
-		],
-		"problema": "ingombro",
-		"squadra": "enigmi",
-		"stato": "voluto",
-		"zona": "sala"
-	},
-	{
-		"dettaglio": "nello spazio di chi cammina, all'altezza della testa: a meno di 10 cm dall'asse del giocatore (20 cm sopra 1,2 m), fra 1.54 e 1.62 m sopra il pavimento (1 celle da 25 cm) (pavimento a y 0.00), senza collisione (si attraversa)",
+		"dettaglio": "nello spazio di chi cammina, all'altezza della testa: a meno di 10 cm dall'asse del giocatore (20 cm sopra 1,2 m), fra 1.54 e 1.62 m sopra il pavimento (1 celle da 25 cm) (pavimento a y 0.00), senza collisione (si attraversa) (stato: rapide_sala)",
 		"motivo": "a uno stipite (regola del coordinatore del 23 ottobre): la lampadina sta sul montante della cornice di lampadine del portone (a terra, con la sua collisione, x 19,58-19,63), sporge 14 cm dal montante (fronte a x 19,44); passaggio libero 6,8 m all'altezza della testa (il varco del portone fra i due montanti); non pende nel passaggio (enigmi)",
 		"nodo": "Gioco/EnigmaAcquari/LampadePortone/Spente/Lampadine_5",
 		"pos": [
@@ -355,7 +204,21 @@
 		"zona": "sala"
 	},
 	{
-		"dettaglio": "nello spazio di chi cammina, all'altezza del busto: a meno di 10 cm dall'asse del giocatore (20 cm sopra 1,2 m), fra 1.20 e 1.28 m sopra il pavimento (1 celle da 25 cm) (pavimento a y 0.00), senza collisione (si attraversa)",
+		"dettaglio": "nello spazio di chi cammina, all'altezza della testa: a meno di 10 cm dall'asse del giocatore (20 cm sopra 1,2 m), fra 1.88 e 1.96 m sopra il pavimento (1 celle da 25 cm) (pavimento a y 0.00), senza collisione (si attraversa) (stato: rapide_sala)",
+		"motivo": "a uno stipite (regola del coordinatore del 23 ottobre): la lampadina sta sul montante della cornice di lampadine del portone (a terra, con la sua collisione, x 19,58-19,63), sporge 14 cm dal montante (fronte a x 19,44); passaggio libero 6,8 m all'altezza della testa (il varco del portone fra i due montanti); non pende nel passaggio (enigmi)",
+		"nodo": "Gioco/EnigmaAcquari/LampadePortone/Spente/Lampadine_7",
+		"pos": [
+			19.25,
+			0.0,
+			-11.5
+		],
+		"problema": "ingombro",
+		"squadra": "enigmi",
+		"stato": "voluto",
+		"zona": "sala"
+	},
+	{
+		"dettaglio": "nello spazio di chi cammina, all'altezza del busto: a meno di 10 cm dall'asse del giocatore (20 cm sopra 1,2 m), fra 1.20 e 1.28 m sopra il pavimento (1 celle da 25 cm) (pavimento a y 0.00), senza collisione (si attraversa) (stato: rapide_sala)",
 		"motivo": "a uno stipite (regola del coordinatore del 23 ottobre): la lampadina sta sul montante della cornice di lampadine del portone (a terra, con la sua collisione, x 19,58-19,63), sporge 14 cm dal montante (fronte a x 19,44); passaggio libero 6,8 m all'altezza della testa (il varco del portone fra i due montanti); non pende nel passaggio (enigmi)",
 		"nodo": "Gioco/EnigmaAcquari/LampadePortone/Spente/Lampadine_3",
 		"pos": [
@@ -369,7 +232,49 @@
 		"zona": "sala"
 	},
 	{
-		"dettaglio": "nello spazio di chi cammina, all'altezza della testa: a meno di 10 cm dall'asse del giocatore (20 cm sopra 1,2 m), fra 1.15 e 1.83 m sopra il pavimento (2 celle da 25 cm) (pavimento a y -5.40), senza collisione (si attraversa)",
+		"dettaglio": "nello spazio di chi cammina, all'altezza della testa: a meno di 10 cm dall'asse del giocatore (20 cm sopra 1,2 m), fra 1.88 e 1.96 m sopra il pavimento (1 celle da 25 cm) (pavimento a y -0.00), senza collisione (si attraversa) (stato: rapide_sala)",
+		"motivo": "a uno stipite (regola del coordinatore del 23 ottobre): la lampadina sta sul montante della cornice di lampadine del portone (a terra, con la sua collisione, x 19,58-19,63), sporge 14 cm dal montante (fronte a x 19,44); passaggio libero 6,8 m all'altezza della testa (il varco del portone fra i due montanti); non pende nel passaggio (enigmi)",
+		"nodo": "Gioco/EnigmaAcquari/LampadePortone/Spente/Lampadine_6",
+		"pos": [
+			19.25,
+			0.0,
+			-18.5
+		],
+		"problema": "ingombro",
+		"squadra": "enigmi",
+		"stato": "voluto",
+		"zona": "sala"
+	},
+	{
+		"dettaglio": "nello spazio di chi cammina, all'altezza della testa: a meno di 10 cm dall'asse del giocatore (20 cm sopra 1,2 m), fra 1.54 e 1.62 m sopra il pavimento (1 celle da 25 cm) (pavimento a y -0.00), senza collisione (si attraversa) (stato: rapide_sala)",
+		"motivo": "a uno stipite (regola del coordinatore del 23 ottobre): la lampadina sta sul montante della cornice di lampadine del portone (a terra, con la sua collisione, x 19,58-19,63), sporge 14 cm dal montante (fronte a x 19,44); passaggio libero 6,8 m all'altezza della testa (il varco del portone fra i due montanti); non pende nel passaggio (enigmi)",
+		"nodo": "Gioco/EnigmaAcquari/LampadePortone/Spente/Lampadine_4",
+		"pos": [
+			19.25,
+			0.0,
+			-18.5
+		],
+		"problema": "ingombro",
+		"squadra": "enigmi",
+		"stato": "voluto",
+		"zona": "sala"
+	},
+	{
+		"dettaglio": "nello spazio di chi cammina, all'altezza del busto: a meno di 10 cm dall'asse del giocatore (20 cm sopra 1,2 m), fra 1.20 e 1.28 m sopra il pavimento (1 celle da 25 cm) (pavimento a y -0.00), senza collisione (si attraversa) (stato: rapide_sala)",
+		"motivo": "a uno stipite (regola del coordinatore del 23 ottobre): la lampadina sta sul montante della cornice di lampadine del portone (a terra, con la sua collisione, x 19,58-19,63), sporge 14 cm dal montante (fronte a x 19,44); passaggio libero 6,8 m all'altezza della testa (il varco del portone fra i due montanti); non pende nel passaggio (enigmi)",
+		"nodo": "Gioco/EnigmaAcquari/LampadePortone/Spente/Lampadine_2",
+		"pos": [
+			19.25,
+			0.0,
+			-18.5
+		],
+		"problema": "ingombro",
+		"squadra": "enigmi",
+		"stato": "voluto",
+		"zona": "sala"
+	},
+	{
+		"dettaglio": "nello spazio di chi cammina, all'altezza della testa: a meno di 10 cm dall'asse del giocatore (20 cm sopra 1,2 m), fra 1.15 e 1.83 m sopra il pavimento (2 celle da 25 cm) (pavimento a y -5.40), senza collisione (si attraversa) (stato: rapide_sala)",
 		"motivo": "a muro (regola del coordinatore del 23 ottobre): il quadro elettrico del corridoio del fiume è avvitato al muro ovest, sporge 22 cm, fra 1,15 e 1,83 m; non pende nel passaggio; passaggio libero 1,78 m all'altezza della testa (corridoio largo 2 m, di fronte solo l'oblò a filo e le lampade sopra i 2,1 m) (ambienti-1, arredo A+C del 30 ottobre)",
 		"nodo": "Risalita/ArredoCorridoioFiume/quadro_elettrico",
 		"pos": [
@@ -383,7 +288,21 @@
 		"zona": "risalita"
 	},
 	{
-		"dettaglio": "nello spazio di chi cammina, all'altezza del busto: a meno di 10 cm dall'asse del giocatore (20 cm sopra 1,2 m), fra 0.35 e 1.10 m sopra il pavimento (6 celle da 25 cm) (pavimenti fra y -9.05 e -8.89), senza collisione (si attraversa)",
+		"dettaglio": "nello spazio di chi cammina, all'altezza della testa: a meno di 10 cm dall'asse del giocatore (20 cm sopra 1,2 m), fra 0.35 e 2.00 m sopra il pavimento (1 celle da 25 cm) (pavimento a y -1.96), senza collisione (si attraversa) (stato: rapide_sala)",
+		"motivo": "una cella di 25 cm sull'orlo sud della terrazza, dove la roccia risale: ha la sua collisione, ci si ferma contro; l'uscita e' dalla parte opposta, a 8 m",
+		"nodo": "60_rapide_innesto/Rapide/Guscio/Roccia/roccia_00",
+		"pos": [
+			11.0,
+			-1.96,
+			54.25
+		],
+		"problema": "ingombro",
+		"squadra": "da assegnare",
+		"stato": "voluto",
+		"zona": "rapide"
+	},
+	{
+		"dettaglio": "nello spazio di chi cammina, all'altezza del busto: a meno di 10 cm dall'asse del giocatore (20 cm sopra 1,2 m), fra 0.35 e 1.10 m sopra il pavimento (6 celle da 25 cm) (pavimenti fra y -9.05 e -8.89), senza collisione (si attraversa) (stato: rapide_sala)",
 		"motivo": "i montanti in cima alla scaletta della vasca di raccolta (escono 25 cm dal bordo, fino a 0,9 m): si esce dalla vasca passandoci in mezzo; la ringhiera vera ha le sue scatole di collisione",
 		"nodo": "Tecnici/Ambienti/SalaPompe/SALA_ringhiera",
 		"pos": [
@@ -397,7 +316,7 @@
 		"zona": "tecnici"
 	},
 	{
-		"dettaglio": "nello spazio di chi cammina, all'altezza della testa: a meno di 10 cm dall'asse del giocatore (20 cm sopra 1,2 m), fra 0.90 e 2.00 m sopra il pavimento (2 celle da 25 cm) (pavimento a y -9.05), con la collisione (ci si sbatte contro)",
+		"dettaglio": "nello spazio di chi cammina, all'altezza della testa: a meno di 10 cm dall'asse del giocatore (20 cm sopra 1,2 m), fra 0.90 e 2.00 m sopra il pavimento (2 celle da 25 cm) (pavimento a y -9.05), con la collisione (ci si sbatte contro) (stato: rapide_sala)",
 		"motivo": "quadro elettrico appeso al muro sud della sala pompe, da 0,9 a 2,65 m: sporge 24 cm dal muro (era 56; profondità 0,24 m nel generatore), fissato al muro, non pende nel passaggio; davanti, alla testa, la sala libera per oltre 3 m. Regola del coordinatore per le cose a muro, 23 ottobre (ambienti-2)",
 		"nodo": "Tecnici/Ambienti/SalaPompe/QUADRO_elettrico",
 		"pos": [
@@ -411,21 +330,7 @@
 		"zona": "tecnici"
 	},
 	{
-		"dettaglio": "nello spazio di chi cammina, all'altezza della testa: a meno di 10 cm dall'asse del giocatore (20 cm sopra 1,2 m), fra 1.67 e 1.77 m sopra il pavimento (3 celle da 25 cm) (pavimento a y -9.05), con la collisione (ci si sbatte contro)",
-		"motivo": "è l'insegna a forma di cuore in piedi davanti alla turbina 2: ci si gira intorno; la lamiera ferma il giocatore, le lampadine sono avvitate sulla lamiera e sporgono pochi centimetri",
-		"nodo": "Tecnici/CuorePompe/Lampadine_cuore_20",
-		"pos": [
-			2.75,
-			-9.05,
-			36.5
-		],
-		"problema": "ingombro",
-		"squadra": "ambienti-2",
-		"stato": "voluto",
-		"zona": "tecnici"
-	},
-	{
-		"dettaglio": "nello spazio di chi cammina, all'altezza della testa: a meno di 10 cm dall'asse del giocatore (20 cm sopra 1,2 m), fra 1.89 e 2.00 m sopra il pavimento (3 celle da 25 cm) (pavimento a y -9.05), con la collisione (ci si sbatte contro)",
+		"dettaglio": "nello spazio di chi cammina, all'altezza della testa: a meno di 10 cm dall'asse del giocatore (20 cm sopra 1,2 m), fra 1.89 e 2.00 m sopra il pavimento (3 celle da 25 cm) (pavimento a y -9.05), con la collisione (ci si sbatte contro) (stato: rapide_sala)",
 		"motivo": "è l'insegna a forma di cuore in piedi davanti alla turbina 2: ci si gira intorno; la lamiera ferma il giocatore, le lampadine sono avvitate sulla lamiera e sporgono pochi centimetri",
 		"nodo": "Tecnici/CuorePompe/Lampadine_cuore_21",
 		"pos": [
@@ -439,7 +344,21 @@
 		"zona": "tecnici"
 	},
 	{
-		"dettaglio": "nello spazio di chi cammina, all'altezza della testa: a meno di 10 cm dall'asse del giocatore (20 cm sopra 1,2 m), fra 1.46 e 1.57 m sopra il pavimento (1 celle da 25 cm) (pavimento a y -9.05), senza collisione (si attraversa)",
+		"dettaglio": "nello spazio di chi cammina, all'altezza della testa: a meno di 10 cm dall'asse del giocatore (20 cm sopra 1,2 m), fra 1.67 e 1.77 m sopra il pavimento (3 celle da 25 cm) (pavimento a y -9.05), con la collisione (ci si sbatte contro) (stato: rapide_sala)",
+		"motivo": "è l'insegna a forma di cuore in piedi davanti alla turbina 2: ci si gira intorno; la lamiera ferma il giocatore, le lampadine sono avvitate sulla lamiera e sporgono pochi centimetri",
+		"nodo": "Tecnici/CuorePompe/Lampadine_cuore_20",
+		"pos": [
+			2.75,
+			-9.05,
+			36.5
+		],
+		"problema": "ingombro",
+		"squadra": "ambienti-2",
+		"stato": "voluto",
+		"zona": "tecnici"
+	},
+	{
+		"dettaglio": "nello spazio di chi cammina, all'altezza della testa: a meno di 10 cm dall'asse del giocatore (20 cm sopra 1,2 m), fra 1.46 e 1.57 m sopra il pavimento (1 celle da 25 cm) (pavimento a y -9.05), senza collisione (si attraversa) (stato: rapide_sala)",
 		"motivo": "è l'insegna a forma di cuore in piedi davanti alla turbina 2: ci si gira intorno; la lamiera ferma il giocatore, le lampadine sono avvitate sulla lamiera e sporgono pochi centimetri",
 		"nodo": "Tecnici/CuorePompe/Lampadine_cuore_19",
 		"pos": [
@@ -453,7 +372,7 @@
 		"zona": "tecnici"
 	},
 	{
-		"dettaglio": "nello spazio di chi cammina, all'altezza della testa: a meno di 10 cm dall'asse del giocatore (20 cm sopra 1,2 m), fra 1.47 e 1.56 m sopra il pavimento (1 celle da 25 cm) (pavimento a y -9.05), senza collisione (si attraversa)",
+		"dettaglio": "nello spazio di chi cammina, all'altezza della testa: a meno di 10 cm dall'asse del giocatore (20 cm sopra 1,2 m), fra 1.47 e 1.56 m sopra il pavimento (1 celle da 25 cm) (pavimento a y -9.05), senza collisione (si attraversa) (stato: rapide_sala)",
 		"motivo": "è l'insegna a forma di cuore in piedi davanti alla turbina 2: ci si gira intorno; la lamiera ferma il giocatore, le lampadine sono avvitate sulla lamiera e sporgono pochi centimetri",
 		"nodo": "Tecnici/CuorePompe/Lampadine_cuore_11",
 		"pos": [
@@ -467,7 +386,7 @@
 		"zona": "tecnici"
 	},
 	{
-		"dettaglio": "nello spazio di chi cammina, all'altezza della testa: a meno di 10 cm dall'asse del giocatore (20 cm sopra 1,2 m), fra 1.89 e 2.00 m sopra il pavimento (3 celle da 25 cm) (pavimento a y -9.05), con la collisione (ci si sbatte contro)",
+		"dettaglio": "nello spazio di chi cammina, all'altezza della testa: a meno di 10 cm dall'asse del giocatore (20 cm sopra 1,2 m), fra 1.89 e 2.00 m sopra il pavimento (3 celle da 25 cm) (pavimento a y -9.05), con la collisione (ci si sbatte contro) (stato: rapide_sala)",
 		"motivo": "è l'insegna a forma di cuore in piedi davanti alla turbina 2: ci si gira intorno; la lamiera ferma il giocatore, le lampadine sono avvitate sulla lamiera e sporgono pochi centimetri",
 		"nodo": "Tecnici/CuorePompe/Lampadine_cuore_9",
 		"pos": [
@@ -481,7 +400,7 @@
 		"zona": "tecnici"
 	},
 	{
-		"dettaglio": "nello spazio di chi cammina, all'altezza della testa: a meno di 10 cm dall'asse del giocatore (20 cm sopra 1,2 m), fra 1.67 e 1.77 m sopra il pavimento (1 celle da 25 cm) (pavimento a y -9.05), senza collisione (si attraversa)",
+		"dettaglio": "nello spazio di chi cammina, all'altezza della testa: a meno di 10 cm dall'asse del giocatore (20 cm sopra 1,2 m), fra 1.67 e 1.77 m sopra il pavimento (1 celle da 25 cm) (pavimento a y -9.05), senza collisione (si attraversa) (stato: rapide_sala)",
 		"motivo": "è l'insegna a forma di cuore in piedi davanti alla turbina 2: ci si gira intorno; la lamiera ferma il giocatore, le lampadine sono avvitate sulla lamiera e sporgono pochi centimetri",
 		"nodo": "Tecnici/CuorePompe/Lampadine_cuore_10",
 		"pos": [
@@ -495,7 +414,7 @@
 		"zona": "tecnici"
 	},
 	{
-		"dettaglio": "nello spazio di chi cammina, all'altezza della testa: a meno di 10 cm dall'asse del giocatore (20 cm sopra 1,2 m), fra 1.20 e 1.52 m sopra il pavimento (3 celle da 25 cm) (pavimento a y -9.05), senza collisione (si attraversa)",
+		"dettaglio": "nello spazio di chi cammina, all'altezza della testa: a meno di 10 cm dall'asse del giocatore (20 cm sopra 1,2 m), fra 1.20 e 1.52 m sopra il pavimento (3 celle da 25 cm) (pavimento a y -9.05), senza collisione (si attraversa) (stato: rapide_sala)",
 		"motivo": "fissato al muro est della sala pompe accanto alla porta, a 1,2-1,52 m da terra: sporge 24,2 cm dal muro, staffa compresa (al più 25); non pende nel passaggio (staffa a muro); davanti, alla testa, 17,6 m liberi fino al muro ovest (almeno 80 cm). Regola del coordinatore per le cose a muro, 23 ottobre (ambienti-2)",
 		"nodo": "Tecnici/Ambienti/SalaPompe/ATTUATORE_stagno",
 		"pos": [
@@ -509,7 +428,7 @@
 		"zona": "tecnici"
 	},
 	{
-		"dettaglio": "nello spazio di chi cammina, all'altezza della testa: a meno di 10 cm dall'asse del giocatore (20 cm sopra 1,2 m), fra 0.35 e 2.00 m sopra il pavimento (10 celle da 25 cm) (pavimento a y -9.05), con la collisione (ci si sbatte contro)",
+		"dettaglio": "nello spazio di chi cammina, all'altezza della testa: a meno di 10 cm dall'asse del giocatore (20 cm sopra 1,2 m), fra 0.35 e 2.00 m sopra il pavimento (10 celle da 25 cm) (pavimento a y -9.05), con la collisione (ci si sbatte contro) (stato: rapide_sala)",
 		"motivo": "è l'insegna a forma di cuore in piedi davanti alla turbina 2: ci si gira intorno; la lamiera ferma il giocatore",
 		"nodo": "Tecnici/CuorePompe/INSEGNA_cuore",
 		"pos": [
@@ -523,7 +442,7 @@
 		"zona": "tecnici"
 	},
 	{
-		"dettaglio": "nello spazio di chi cammina, all'altezza della testa: a meno di 10 cm dall'asse del giocatore (20 cm sopra 1,2 m), fra 1.30 e 2.00 m sopra il pavimento (5 celle da 25 cm) (pavimento a y -9.05), con la collisione (ci si sbatte contro)",
+		"dettaglio": "nello spazio di chi cammina, all'altezza della testa: a meno di 10 cm dall'asse del giocatore (20 cm sopra 1,2 m), fra 1.30 e 2.00 m sopra il pavimento (5 celle da 25 cm) (pavimento a y -9.05), con la collisione (ci si sbatte contro) (stato: rapide_sala)",
 		"motivo": "pannello degli strumenti appeso al muro sud della sala pompe, da 1,3 a 2,25 m: sporge 24 cm dal muro (era 36; profondità 0,24 m nel generatore), fissato al muro, non pende nel passaggio; davanti, alla testa, la sala libera per oltre 3 m. Regola del coordinatore per le cose a muro, 23 ottobre (ambienti-2)",
 		"nodo": "Tecnici/Ambienti/SalaPompe/QUADRO_strumenti",
 		"pos": [
@@ -537,689 +456,45 @@
 		"zona": "tecnici"
 	},
 	{
-		"dettaglio": "passa dentro Interni/Ambienti/Spogliatoi/spogliatoi_statico per 139 cm (nel pieno, per esempio, in (1.51, 0.81, 31.92))",
-		"motivo": "è la pelle dei muri dello stanzino: lamiere e fasce chiodate a 6 mm dalla faccia interna; la parete ovest si appoggia al muro degli spogliatoi (x 11,0-11,2) e sta tutta dalla parte dello stanzino",
-		"nodo": "Interni/Ambienti/Stanzino/stanzino_pelle",
+		"dettaglio": "il 33% dei suoi vertici è dentro 60_rapide_innesto/Rapide/Giro/GommoneGiallo/@Node3D@6294/@MeshInstance3D@6298 (stato: rapide_sala)",
+		"motivo": "i due capi della cintura sono cuciti nel tubolare del sedile: entrano 3-4 cm nella gomma, il resto (che si vede) passa sopra",
+		"nodo": "60_rapide_innesto/Rapide/Giro/GommoneGiallo/Cintura0",
 		"pos": [
-			2.6,
-			1.3,
-			32.5
+			15.05,
+			-1.45,
+			43.55
 		],
 		"problema": "compenetra",
-		"squadra": "ambienti-1",
+		"squadra": "da assegnare",
 		"stato": "voluto",
-		"zona": "interni"
+		"zona": "rapide"
 	},
 	{
-		"dettaglio": "passa dentro Interni/Ambienti/Spogliatoi/docce_asta per 38 cm (nel pieno, per esempio, in (-5.19, 2.15, 27.28))",
-		"motivo": "gli anelli della tenda sono infilati nell'asta delle docce: l'asta ci passa in mezzo apposta",
-		"nodo": "Interni/Ambienti/Spogliatoi/tenda_doccia_2",
+		"dettaglio": "il 50% dei suoi vertici è dentro 60_rapide_innesto/Rapide/Giro/GommoneGiallo/@Node3D@6294/@MeshInstance3D@6300 (stato: rapide_sala)",
+		"motivo": "i due capi della cintura sono cuciti nel tubolare del sedile: entrano 3-4 cm nella gomma, il resto (che si vede) passa sopra",
+		"nodo": "60_rapide_innesto/Rapide/Giro/GommoneGiallo/Cintura2",
 		"pos": [
-			-5.22,
-			2.13,
-			27.28
+			14.85,
+			-1.38,
+			43.21
 		],
 		"problema": "compenetra",
-		"squadra": "ambienti-1",
+		"squadra": "da assegnare",
 		"stato": "voluto",
-		"zona": "interni"
+		"zona": "rapide"
 	},
 	{
-		"dettaglio": "passa dentro Interni/Ambienti/Spogliatoi/docce_asta per 25 cm (nel pieno, per esempio, in (-4.18, 2.15, 27.29))",
-		"motivo": "gli anelli della tenda sono infilati nell'asta delle docce: l'asta ci passa in mezzo apposta",
-		"nodo": "Interni/Ambienti/Spogliatoi/tenda_doccia_3",
+		"dettaglio": "il 25% dei suoi vertici è dentro 60_rapide_innesto/Rapide/Giro/GommoneGiallo/@Node3D@6294/@MeshInstance3D@6302 (stato: rapide_sala)",
+		"motivo": "i due capi della cintura sono cuciti nel tubolare del sedile: entrano 3-4 cm nella gomma, il resto (che si vede) passa sopra",
+		"nodo": "60_rapide_innesto/Rapide/Giro/GommoneGiallo/Cintura1",
 		"pos": [
-			-4.27,
-			2.13,
-			27.28
+			14.95,
+			-1.45,
+			42.23
 		],
 		"problema": "compenetra",
-		"squadra": "ambienti-1",
+		"squadra": "da assegnare",
 		"stato": "voluto",
-		"zona": "interni"
-	},
-	{
-		"dettaglio": "passa dentro Interni/Ambienti/Spogliatoi/docce_asta per 38 cm (nel pieno, per esempio, in (-3.29, 2.15, 27.28))",
-		"motivo": "gli anelli della tenda sono infilati nell'asta delle docce: l'asta ci passa in mezzo apposta",
-		"nodo": "Interni/Ambienti/Spogliatoi/tenda_doccia_4",
-		"pos": [
-			-3.32,
-			2.13,
-			27.28
-		],
-		"problema": "compenetra",
-		"squadra": "ambienti-1",
-		"stato": "voluto",
-		"zona": "interni"
-	},
-	{
-		"dettaglio": "passa dentro Interni/Ambienti/Spogliatoi/docce_asta per 31 cm (nel pieno, per esempio, in (-2.43, 2.15, 27.27))",
-		"motivo": "gli anelli della tenda sono infilati nell'asta delle docce: l'asta ci passa in mezzo apposta",
-		"nodo": "Interni/Ambienti/Spogliatoi/tenda_doccia_5",
-		"pos": [
-			-2.3,
-			2.13,
-			27.28
-		],
-		"problema": "compenetra",
-		"squadra": "ambienti-1",
-		"stato": "voluto",
-		"zona": "interni"
-	},
-	{
-		"dettaglio": "dentro ci passa Tecnici/Ambienti/Raccordo/RACCORDO_dettagli, 4 cm sotto la sua superficie (per esempio in (-16.0, 2.35, 31.3), lo spigolo da (-16.0, 0.01, 31.45) a (-16.0, 2.79, 31.27))",
-		"motivo": "i tubi lungo il muro passano nelle costole d'acciaio del corridoio come nei fori delle ordinate di una nave, con un collare di passaggio su ogni faccia della costola (scelta del coordinatore, 23 ottobre); le staffe sono fuori dalle costole",
-		"nodo": "Tecnici/Ambienti/Raccordo/ArredoRisalita/G_tubi_c3b_0",
-		"pos": [
-			-16.0,
-			2.35,
-			31.3
-		],
-		"problema": "compenetra",
-		"squadra": "enigmi",
-		"stato": "voluto",
-		"zona": "tecnici"
-	},
-	{
-		"dettaglio": "dentro ci passa Tecnici/Ambienti/Raccordo/RACCORDO_dettagli, 3 cm sotto la sua superficie (per esempio in (-16.0, 2.34, 34.3), lo spigolo da (-16.0, 0.01, 34.45) a (-16.0, 2.79, 34.27))",
-		"motivo": "i tubi lungo il muro passano nelle costole d'acciaio del corridoio come nei fori delle ordinate di una nave, con un collare di passaggio su ogni faccia della costola (scelta del coordinatore, 23 ottobre); le staffe sono fuori dalle costole",
-		"nodo": "Tecnici/Ambienti/Raccordo/ArredoRisalita/G_tubi_c3b_1",
-		"pos": [
-			-16.0,
-			2.34,
-			34.3
-		],
-		"problema": "compenetra",
-		"squadra": "enigmi",
-		"stato": "voluto",
-		"zona": "tecnici"
-	},
-	{
-		"dettaglio": "dentro ci passa Tecnici/Ambienti/Raccordo/RACCORDO_dettagli, 3 cm sotto la sua superficie (per esempio in (-15.99, 2.33, 34.46), lo spigolo da (-15.99, 2.79, 34.46) a (-15.99, 0.01, 34.46))",
-		"motivo": "i tubi lungo il muro passano nelle costole d'acciaio del corridoio come nei fori delle ordinate di una nave, con un collare di passaggio su ogni faccia della costola (scelta del coordinatore, 23 ottobre); le staffe sono fuori dalle costole",
-		"nodo": "Tecnici/Ambienti/Raccordo/ArredoRisalita/G_tubi_c3b_2",
-		"pos": [
-			-15.99,
-			2.33,
-			34.46
-		],
-		"problema": "compenetra",
-		"squadra": "enigmi",
-		"stato": "voluto",
-		"zona": "tecnici"
-	},
-	{
-		"dettaglio": "dentro ci passa Tecnici/Ambienti/Raccordo/RACCORDO_dettagli, 2 cm sotto la sua superficie (per esempio in (-2.28, -6.9, 48.86), lo spigolo da (-2.39, -9.04, 48.86) a (-2.25, -6.26, 48.86))",
-		"motivo": "i tubi lungo il muro passano nelle costole d'acciaio del corridoio come nei fori delle ordinate di una nave, con un collare di passaggio su ogni faccia della costola (scelta del coordinatore, 23 ottobre); le staffe sono fuori dalle costole",
-		"nodo": "Tecnici/Ambienti/Raccordo/ArredoRisalita/G_tubi_r1_0",
-		"pos": [
-			-2.28,
-			-6.9,
-			48.86
-		],
-		"problema": "compenetra",
-		"squadra": "enigmi",
-		"stato": "voluto",
-		"zona": "tecnici"
-	},
-	{
-		"dettaglio": "dentro ci passa Tecnici/Ambienti/Raccordo/RACCORDO_dettagli, 2 cm sotto la sua superficie (per esempio in (-0.64, -6.75, 48.14), lo spigolo da (-0.64, -6.75, 47.96) a (-0.64, -6.77, 51.61))",
-		"motivo": "il collare d'ottone stringe il tubo: il tubo ci passa in mezzo apposta",
-		"nodo": "Tecnici/Ambienti/Raccordo/Vene/Collari_0",
-		"pos": [
-			-0.64,
-			-6.75,
-			48.14
-		],
-		"problema": "compenetra",
-		"squadra": "enigmi",
-		"stato": "voluto",
-		"zona": "tecnici"
-	},
-	{
-		"dettaglio": "dentro ci passa Tecnici/Ambienti/Raccordo/RACCORDO_dettagli, 2 cm sotto la sua superficie (per esempio in (-0.64, -6.75, 48.59), lo spigolo da (-0.64, -6.75, 47.96) a (-0.64, -6.77, 51.61))",
-		"motivo": "il collare d'ottone stringe il tubo: il tubo ci passa in mezzo apposta",
-		"nodo": "Tecnici/Ambienti/Raccordo/Vene/Collari_1",
-		"pos": [
-			-0.64,
-			-6.75,
-			48.58
-		],
-		"problema": "compenetra",
-		"squadra": "enigmi",
-		"stato": "voluto",
-		"zona": "tecnici"
-	},
-	{
-		"dettaglio": "dentro ci passa Tecnici/Ambienti/Raccordo/RACCORDO_dettagli, 2 cm sotto la sua superficie (per esempio in (-0.64, -6.76, 49.09), lo spigolo da (-0.64, -6.75, 47.96) a (-0.64, -6.77, 51.61))",
-		"motivo": "il collare d'ottone stringe il tubo: il tubo ci passa in mezzo apposta",
-		"nodo": "Tecnici/Ambienti/Raccordo/Vene/Collari_2",
-		"pos": [
-			-0.64,
-			-6.76,
-			49.09
-		],
-		"problema": "compenetra",
-		"squadra": "enigmi",
-		"stato": "voluto",
-		"zona": "tecnici"
-	},
-	{
-		"dettaglio": "dentro ci passa Tecnici/Ambienti/Raccordo/RACCORDO_dettagli, 2 cm sotto la sua superficie (per esempio in (-0.64, -6.76, 49.54), lo spigolo da (-0.64, -6.75, 47.96) a (-0.64, -6.77, 51.61))",
-		"motivo": "il collare d'ottone stringe il tubo: il tubo ci passa in mezzo apposta",
-		"nodo": "Tecnici/Ambienti/Raccordo/Vene/Collari_3",
-		"pos": [
-			-0.64,
-			-6.76,
-			49.53
-		],
-		"problema": "compenetra",
-		"squadra": "enigmi",
-		"stato": "voluto",
-		"zona": "tecnici"
-	},
-	{
-		"dettaglio": "dentro ci passa Tecnici/Ambienti/Raccordo/RACCORDO_dettagli, 2 cm sotto la sua superficie (per esempio in (-0.64, -6.76, 49.89), lo spigolo da (-0.64, -6.75, 47.96) a (-0.64, -6.77, 51.61))",
-		"motivo": "il collare d'ottone stringe il tubo: il tubo ci passa in mezzo apposta",
-		"nodo": "Tecnici/Ambienti/Raccordo/Vene/Collari_4",
-		"pos": [
-			-0.64,
-			-6.76,
-			49.89
-		],
-		"problema": "compenetra",
-		"squadra": "enigmi",
-		"stato": "voluto",
-		"zona": "tecnici"
-	},
-	{
-		"dettaglio": "dentro ci passa Tecnici/Ambienti/Raccordo/RACCORDO_dettagli, 2 cm sotto la sua superficie (per esempio in (-0.64, -6.76, 50.34), lo spigolo da (-0.64, -6.75, 47.96) a (-0.64, -6.77, 51.61))",
-		"motivo": "il collare d'ottone stringe il tubo: il tubo ci passa in mezzo apposta",
-		"nodo": "Tecnici/Ambienti/Raccordo/Vene/Collari_5",
-		"pos": [
-			-0.64,
-			-6.76,
-			50.33
-		],
-		"problema": "compenetra",
-		"squadra": "enigmi",
-		"stato": "voluto",
-		"zona": "tecnici"
-	},
-	{
-		"dettaglio": "dentro ci passa Tecnici/Ambienti/Raccordo/RACCORDO_dettagli, 2 cm sotto la sua superficie (per esempio in (-0.64, -6.77, 51.09), lo spigolo da (-0.64, -6.75, 47.96) a (-0.64, -6.77, 51.61))",
-		"motivo": "il collare d'ottone stringe il tubo: il tubo ci passa in mezzo apposta",
-		"nodo": "Tecnici/Ambienti/Raccordo/Vene/Collari_6",
-		"pos": [
-			-0.64,
-			-6.77,
-			51.09
-		],
-		"problema": "compenetra",
-		"squadra": "enigmi",
-		"stato": "voluto",
-		"zona": "tecnici"
-	},
-	{
-		"dettaglio": "dentro ci passa Tecnici/Ambienti/Raccordo/RACCORDO_dettagli, 2 cm sotto la sua superficie (per esempio in (-0.64, -6.77, 51.54), lo spigolo da (-0.64, -6.75, 47.96) a (-0.64, -6.77, 51.61))",
-		"motivo": "il collare d'ottone stringe il tubo: il tubo ci passa in mezzo apposta",
-		"nodo": "Tecnici/Ambienti/Raccordo/Vene/Collari_7",
-		"pos": [
-			-0.64,
-			-6.77,
-			51.53
-		],
-		"problema": "compenetra",
-		"squadra": "enigmi",
-		"stato": "voluto",
-		"zona": "tecnici"
-	},
-	{
-		"dettaglio": "dentro ci passa Tecnici/Ambienti/Raccordo/RACCORDO_dettagli, 2 cm sotto la sua superficie (per esempio in (-2.22, -5.82, 53.71), lo spigolo da (-2.22, -6.15, 53.71) a (-2.2, -2.9, 53.74))",
-		"motivo": "il collare d'ottone stringe il tubo: il tubo ci passa in mezzo apposta",
-		"nodo": "Tecnici/Ambienti/Raccordo/Vene/Collari_8",
-		"pos": [
-			-2.22,
-			-5.82,
-			53.71
-		],
-		"problema": "compenetra",
-		"squadra": "enigmi",
-		"stato": "voluto",
-		"zona": "tecnici"
-	},
-	{
-		"dettaglio": "dentro ci passa Tecnici/Ambienti/Raccordo/RACCORDO_dettagli, 2 cm sotto la sua superficie (per esempio in (-2.22, -5.38, 53.72), lo spigolo da (-2.22, -6.15, 53.71) a (-2.2, -2.9, 53.74))",
-		"motivo": "il collare d'ottone stringe il tubo: il tubo ci passa in mezzo apposta",
-		"nodo": "Tecnici/Ambienti/Raccordo/Vene/Collari_9",
-		"pos": [
-			-2.22,
-			-5.37,
-			53.72
-		],
-		"problema": "compenetra",
-		"squadra": "enigmi",
-		"stato": "voluto",
-		"zona": "tecnici"
-	},
-	{
-		"dettaglio": "dentro ci passa Tecnici/Ambienti/Raccordo/RACCORDO_dettagli, 2 cm sotto la sua superficie (per esempio in (-2.21, -4.53, 53.72), lo spigolo da (-2.22, -6.15, 53.71) a (-2.2, -2.9, 53.74))",
-		"motivo": "il collare d'ottone stringe il tubo: il tubo ci passa in mezzo apposta",
-		"nodo": "Tecnici/Ambienti/Raccordo/Vene/Collari_10",
-		"pos": [
-			-2.21,
-			-4.53,
-			53.72
-		],
-		"problema": "compenetra",
-		"squadra": "enigmi",
-		"stato": "voluto",
-		"zona": "tecnici"
-	},
-	{
-		"dettaglio": "dentro ci passa Tecnici/Ambienti/Raccordo/RACCORDO_dettagli, 2 cm sotto la sua superficie (per esempio in (-2.21, -4.08, 53.73), lo spigolo da (-2.22, -6.15, 53.71) a (-2.2, -2.9, 53.74))",
-		"motivo": "il collare d'ottone stringe il tubo: il tubo ci passa in mezzo apposta",
-		"nodo": "Tecnici/Ambienti/Raccordo/Vene/Collari_11",
-		"pos": [
-			-2.21,
-			-4.08,
-			53.73
-		],
-		"problema": "compenetra",
-		"squadra": "enigmi",
-		"stato": "voluto",
-		"zona": "tecnici"
-	},
-	{
-		"dettaglio": "dentro ci passa Tecnici/Ambienti/Raccordo/RACCORDO_dettagli, 2 cm sotto la sua superficie (per esempio in (-2.21, -3.63, 53.73), lo spigolo da (-2.22, -6.15, 53.71) a (-2.2, -2.9, 53.74))",
-		"motivo": "il collare d'ottone stringe il tubo: il tubo ci passa in mezzo apposta",
-		"nodo": "Tecnici/Ambienti/Raccordo/Vene/Collari_12",
-		"pos": [
-			-2.21,
-			-3.62,
-			53.73
-		],
-		"problema": "compenetra",
-		"squadra": "enigmi",
-		"stato": "voluto",
-		"zona": "tecnici"
-	},
-	{
-		"dettaglio": "dentro ci passa Tecnici/Ambienti/Raccordo/RACCORDO_dettagli, 2 cm sotto la sua superficie (per esempio in (-2.2, -3.18, 53.73), lo spigolo da (-2.22, -6.15, 53.71) a (-2.2, -2.9, 53.74))",
-		"motivo": "il collare d'ottone stringe il tubo: il tubo ci passa in mezzo apposta",
-		"nodo": "Tecnici/Ambienti/Raccordo/Vene/Collari_13",
-		"pos": [
-			-2.2,
-			-3.18,
-			53.73
-		],
-		"problema": "compenetra",
-		"squadra": "enigmi",
-		"stato": "voluto",
-		"zona": "tecnici"
-	},
-	{
-		"dettaglio": "dentro ci passa Tecnici/Ambienti/Raccordo/RACCORDO_dettagli, 2 cm sotto la sua superficie (per esempio in (-1.13, -2.52, 53.75), lo spigolo da (-1.65, -2.52, 53.75) a (8.7, -2.55, 53.74))",
-		"motivo": "il collare d'ottone stringe il tubo: il tubo ci passa in mezzo apposta",
-		"nodo": "Tecnici/Ambienti/Raccordo/Vene/Collari_14",
-		"pos": [
-			-1.13,
-			-2.52,
-			53.75
-		],
-		"problema": "compenetra",
-		"squadra": "enigmi",
-		"stato": "voluto",
-		"zona": "tecnici"
-	},
-	{
-		"dettaglio": "dentro ci passa Tecnici/Ambienti/Raccordo/RACCORDO_dettagli, 2 cm sotto la sua superficie (per esempio in (-0.68, -2.52, 53.75), lo spigolo da (-1.65, -2.52, 53.75) a (8.7, -2.55, 53.74))",
-		"motivo": "il collare d'ottone stringe il tubo: il tubo ci passa in mezzo apposta",
-		"nodo": "Tecnici/Ambienti/Raccordo/Vene/Collari_15",
-		"pos": [
-			-0.68,
-			-2.52,
-			53.75
-		],
-		"problema": "compenetra",
-		"squadra": "enigmi",
-		"stato": "voluto",
-		"zona": "tecnici"
-	},
-	{
-		"dettaglio": "dentro ci passa Tecnici/Ambienti/Raccordo/RACCORDO_dettagli, 2 cm sotto la sua superficie (per esempio in (0.47, -2.35, 53.74), lo spigolo da (-1.65, -2.35, 53.74) a (8.7, -2.35, 53.74))",
-		"motivo": "il collare d'ottone stringe il tubo: il tubo ci passa in mezzo apposta",
-		"nodo": "Tecnici/Ambienti/Raccordo/Vene/Collari_16",
-		"pos": [
-			0.47,
-			-2.35,
-			53.74
-		],
-		"problema": "compenetra",
-		"squadra": "enigmi",
-		"stato": "voluto",
-		"zona": "tecnici"
-	},
-	{
-		"dettaglio": "dentro ci passa Tecnici/Ambienti/Raccordo/RACCORDO_dettagli, 2 cm sotto la sua superficie (per esempio in (0.92, -2.46, 53.77), lo spigolo da (-1.65, -2.45, 53.77) a (8.7, -2.49, 53.77))",
-		"motivo": "il collare d'ottone stringe il tubo: il tubo ci passa in mezzo apposta",
-		"nodo": "Tecnici/Ambienti/Raccordo/Vene/Collari_17",
-		"pos": [
-			0.92,
-			-2.46,
-			53.77
-		],
-		"problema": "compenetra",
-		"squadra": "enigmi",
-		"stato": "voluto",
-		"zona": "tecnici"
-	},
-	{
-		"dettaglio": "dentro ci passa Tecnici/Ambienti/Raccordo/RACCORDO_dettagli, 2 cm sotto la sua superficie (per esempio in (2.47, -2.35, 53.74), lo spigolo da (-1.65, -2.35, 53.74) a (8.7, -2.35, 53.74))",
-		"motivo": "il collare d'ottone stringe il tubo: il tubo ci passa in mezzo apposta",
-		"nodo": "Tecnici/Ambienti/Raccordo/Vene/Collari_18",
-		"pos": [
-			2.47,
-			-2.35,
-			53.74
-		],
-		"problema": "compenetra",
-		"squadra": "enigmi",
-		"stato": "voluto",
-		"zona": "tecnici"
-	},
-	{
-		"dettaglio": "dentro ci passa Tecnici/Ambienti/Raccordo/RACCORDO_dettagli, 2 cm sotto la sua superficie (per esempio in (2.92, -2.49, 53.77), lo spigolo da (-1.65, -2.49, 53.77) a (8.7, -2.49, 53.77))",
-		"motivo": "il collare d'ottone stringe il tubo: il tubo ci passa in mezzo apposta",
-		"nodo": "Tecnici/Ambienti/Raccordo/Vene/Collari_19",
-		"pos": [
-			2.92,
-			-2.49,
-			53.77
-		],
-		"problema": "compenetra",
-		"squadra": "enigmi",
-		"stato": "voluto",
-		"zona": "tecnici"
-	},
-	{
-		"dettaglio": "dentro ci passa Tecnici/Ambienti/Raccordo/RACCORDO_dettagli, 2 cm sotto la sua superficie (per esempio in (4.17, -2.54, 53.74), lo spigolo da (-1.65, -2.52, 53.75) a (8.7, -2.55, 53.74))",
-		"motivo": "il collare d'ottone stringe il tubo: il tubo ci passa in mezzo apposta",
-		"nodo": "Tecnici/Ambienti/Raccordo/Vene/Collari_20",
-		"pos": [
-			4.17,
-			-2.54,
-			53.74
-		],
-		"problema": "compenetra",
-		"squadra": "enigmi",
-		"stato": "voluto",
-		"zona": "tecnici"
-	},
-	{
-		"dettaglio": "dentro ci passa Tecnici/Ambienti/Raccordo/RACCORDO_dettagli, 2 cm sotto la sua superficie (per esempio in (4.62, -2.38, 53.75), lo spigolo da (-1.65, -2.38, 53.75) a (8.7, -2.38, 53.75))",
-		"motivo": "il collare d'ottone stringe il tubo: il tubo ci passa in mezzo apposta",
-		"nodo": "Tecnici/Ambienti/Raccordo/Vene/Collari_21",
-		"pos": [
-			4.62,
-			-2.38,
-			53.75
-		],
-		"problema": "compenetra",
-		"squadra": "enigmi",
-		"stato": "voluto",
-		"zona": "tecnici"
-	},
-	{
-		"dettaglio": "dentro ci passa Tecnici/Ambienti/Raccordo/RACCORDO_dettagli, 2 cm sotto la sua superficie (per esempio in (7.32, -2.55, 53.74), lo spigolo da (-1.65, -2.52, 53.75) a (8.7, -2.55, 53.74))",
-		"motivo": "il collare d'ottone stringe il tubo: il tubo ci passa in mezzo apposta",
-		"nodo": "Tecnici/Ambienti/Raccordo/Vene/Collari_22",
-		"pos": [
-			7.32,
-			-2.55,
-			53.74
-		],
-		"problema": "compenetra",
-		"squadra": "enigmi",
-		"stato": "voluto",
-		"zona": "tecnici"
-	},
-	{
-		"dettaglio": "dentro ci passa Tecnici/Ambienti/Raccordo/RACCORDO_dettagli, 2 cm sotto la sua superficie (per esempio in (7.77, -2.55, 53.74), lo spigolo da (-1.65, -2.52, 53.75) a (8.7, -2.55, 53.74))",
-		"motivo": "il collare d'ottone stringe il tubo: il tubo ci passa in mezzo apposta",
-		"nodo": "Tecnici/Ambienti/Raccordo/Vene/Collari_23",
-		"pos": [
-			7.77,
-			-2.55,
-			53.74
-		],
-		"problema": "compenetra",
-		"squadra": "enigmi",
-		"stato": "voluto",
-		"zona": "tecnici"
-	},
-	{
-		"dettaglio": "dentro ci passa Tecnici/Ambienti/Raccordo/RACCORDO_dettagli, 2 cm sotto la sua superficie (per esempio in (6.57, -2.37, 50.97), lo spigolo da (6.57, -2.61, 51.3) a (6.57, 0.05, 47.62))",
-		"motivo": "il collare d'ottone stringe il tubo: il tubo ci passa in mezzo apposta",
-		"nodo": "Tecnici/Ambienti/Raccordo/Vene/Collari_24",
-		"pos": [
-			6.57,
-			-2.37,
-			50.97
-		],
-		"problema": "compenetra",
-		"squadra": "enigmi",
-		"stato": "voluto",
-		"zona": "tecnici"
-	},
-	{
-		"dettaglio": "dentro ci passa Tecnici/Ambienti/Raccordo/RACCORDO_dettagli, 2 cm sotto la sua superficie (per esempio in (6.57, -2.08, 50.62), lo spigolo da (6.57, -2.59, 51.31) a (6.57, 0.07, 47.63))",
-		"motivo": "il collare d'ottone stringe il tubo: il tubo ci passa in mezzo apposta",
-		"nodo": "Tecnici/Ambienti/Raccordo/Vene/Collari_25",
-		"pos": [
-			6.57,
-			-2.08,
-			50.62
-		],
-		"problema": "compenetra",
-		"squadra": "enigmi",
-		"stato": "voluto",
-		"zona": "tecnici"
-	},
-	{
-		"dettaglio": "dentro ci passa Tecnici/Ambienti/Raccordo/RACCORDO_dettagli, 2 cm sotto la sua superficie (per esempio in (6.6, -1.54, 49.73), lo spigolo da (6.61, -2.66, 51.26) a (6.59, 0.01, 47.59))",
-		"motivo": "il collare d'ottone stringe il tubo: il tubo ci passa in mezzo apposta",
-		"nodo": "Tecnici/Ambienti/Raccordo/Vene/Collari_26",
-		"pos": [
-			6.6,
-			-1.54,
-			49.73
-		],
-		"problema": "compenetra",
-		"squadra": "enigmi",
-		"stato": "voluto",
-		"zona": "tecnici"
-	},
-	{
-		"dettaglio": "dentro ci passa Tecnici/Ambienti/Raccordo/RACCORDO_dettagli, 2 cm sotto la sua superficie (per esempio in (6.73, -1.24, 49.39), lo spigolo da (6.73, -2.62, 51.3) a (6.73, 0.04, 47.6))",
-		"motivo": "il collare d'ottone stringe il tubo: il tubo ci passa in mezzo apposta",
-		"nodo": "Tecnici/Ambienti/Raccordo/Vene/Collari_27",
-		"pos": [
-			6.73,
-			-1.24,
-			49.39
-		],
-		"problema": "compenetra",
-		"squadra": "enigmi",
-		"stato": "voluto",
-		"zona": "tecnici"
-	},
-	{
-		"dettaglio": "dentro ci passa Tecnici/Ambienti/Raccordo/RACCORDO_dettagli, 2 cm sotto la sua superficie (per esempio in (6.61, -0.4, 48.12), lo spigolo da (6.61, 0.0, 47.58) a (6.63, -2.66, 51.26))",
-		"motivo": "il collare d'ottone stringe il tubo: il tubo ci passa in mezzo apposta",
-		"nodo": "Tecnici/Ambienti/Raccordo/Vene/Collari_28",
-		"pos": [
-			6.61,
-			-0.4,
-			48.12
-		],
-		"problema": "compenetra",
-		"squadra": "enigmi",
-		"stato": "voluto",
-		"zona": "tecnici"
-	},
-	{
-		"dettaglio": "dentro ci passa Tecnici/Ambienti/Raccordo/RACCORDO_dettagli, 2 cm sotto la sua superficie (per esempio in (6.7, -0.13, 47.77), lo spigolo da (6.7, -2.65, 51.27) a (6.7, 0.01, 47.58))",
-		"motivo": "il collare d'ottone stringe il tubo: il tubo ci passa in mezzo apposta",
-		"nodo": "Tecnici/Ambienti/Raccordo/Vene/Collari_29",
-		"pos": [
-			6.7,
-			-0.13,
-			47.77
-		],
-		"problema": "compenetra",
-		"squadra": "enigmi",
-		"stato": "voluto",
-		"zona": "tecnici"
-	},
-	{
-		"dettaglio": "dentro ci passa Tecnici/Ambienti/Raccordo/RACCORDO_dettagli, 1 cm sotto la sua superficie (per esempio in (-15.9, 0.95, 20.34), lo spigolo da (-15.9, 0.01, 20.32) a (-15.9, 2.49, 20.38))",
-		"motivo": "le lamelle della serranda alzata scorrono dentro le sue guide laterali, come in una serranda vera",
-		"nodo": "Tecnici/Logica/SerrandaMagazzino/Lamelle_13",
-		"pos": [
-			-15.9,
-			0.95,
-			20.34
-		],
-		"problema": "compenetra",
-		"squadra": "ambienti-2",
-		"stato": "voluto",
-		"zona": "tecnici"
-	},
-	{
-		"dettaglio": "dentro ci passa Tecnici/Ambienti/Raccordo/RACCORDO_dettagli, 1 cm sotto la sua superficie (per esempio in (-15.9, 1.01, 20.34), lo spigolo da (-15.9, 0.01, 20.32) a (-15.9, 2.49, 20.38))",
-		"motivo": "le lamelle della serranda alzata scorrono dentro le sue guide laterali, come in una serranda vera",
-		"nodo": "Tecnici/Logica/SerrandaMagazzino/Lamelle_14",
-		"pos": [
-			-15.9,
-			1.01,
-			20.34
-		],
-		"problema": "compenetra",
-		"squadra": "ambienti-2",
-		"stato": "voluto",
-		"zona": "tecnici"
-	},
-	{
-		"dettaglio": "dentro ci passa Tecnici/Ambienti/Raccordo/RACCORDO_dettagli, 2 cm sotto la sua superficie (per esempio in (-15.9, 1.08, 20.35), lo spigolo da (-15.9, 0.01, 20.32) a (-15.9, 2.49, 20.38))",
-		"motivo": "le lamelle della serranda alzata scorrono dentro le sue guide laterali, come in una serranda vera",
-		"nodo": "Tecnici/Logica/SerrandaMagazzino/Lamelle_15",
-		"pos": [
-			-15.9,
-			1.08,
-			20.35
-		],
-		"problema": "compenetra",
-		"squadra": "ambienti-2",
-		"stato": "voluto",
-		"zona": "tecnici"
-	},
-	{
-		"dettaglio": "dentro ci passa Tecnici/Ambienti/Raccordo/RACCORDO_dettagli, 2 cm sotto la sua superficie (per esempio in (-15.9, 1.15, 20.35), lo spigolo da (-15.9, 0.01, 20.32) a (-15.9, 2.49, 20.38))",
-		"motivo": "le lamelle della serranda alzata scorrono dentro le sue guide laterali, come in una serranda vera",
-		"nodo": "Tecnici/Logica/SerrandaMagazzino/Lamelle_16",
-		"pos": [
-			-15.9,
-			1.15,
-			20.35
-		],
-		"problema": "compenetra",
-		"squadra": "ambienti-2",
-		"stato": "voluto",
-		"zona": "tecnici"
-	},
-	{
-		"dettaglio": "dentro ci passa Tecnici/Ambienti/Raccordo/RACCORDO_dettagli, 2 cm sotto la sua superficie (per esempio in (-15.9, 1.22, 20.35), lo spigolo da (-15.9, 0.01, 20.32) a (-15.9, 2.49, 20.38))",
-		"motivo": "le lamelle della serranda alzata scorrono dentro le sue guide laterali, come in una serranda vera",
-		"nodo": "Tecnici/Logica/SerrandaMagazzino/Lamelle_17",
-		"pos": [
-			-15.9,
-			1.22,
-			20.35
-		],
-		"problema": "compenetra",
-		"squadra": "ambienti-2",
-		"stato": "voluto",
-		"zona": "tecnici"
-	},
-	{
-		"dettaglio": "dentro ci passa Tecnici/Ambienti/Raccordo/RACCORDO_dettagli, 2 cm sotto la sua superficie (per esempio in (-15.9, 1.29, 20.35), lo spigolo da (-15.9, 0.01, 20.32) a (-15.9, 2.49, 20.38))",
-		"motivo": "le lamelle della serranda alzata scorrono dentro le sue guide laterali, come in una serranda vera",
-		"nodo": "Tecnici/Logica/SerrandaMagazzino/Lamelle_18",
-		"pos": [
-			-15.9,
-			1.29,
-			20.35
-		],
-		"problema": "compenetra",
-		"squadra": "ambienti-2",
-		"stato": "voluto",
-		"zona": "tecnici"
-	},
-	{
-		"dettaglio": "dentro ci passa Tecnici/Ambienti/Raccordo/RACCORDO_dettagli, 2 cm sotto la sua superficie (per esempio in (-15.9, 1.37, 20.35), lo spigolo da (-15.9, 0.01, 20.32) a (-15.9, 2.49, 20.38))",
-		"motivo": "le lamelle della serranda alzata scorrono dentro le sue guide laterali, come in una serranda vera",
-		"nodo": "Tecnici/Logica/SerrandaMagazzino/Lamelle_19",
-		"pos": [
-			-15.9,
-			1.37,
-			20.35
-		],
-		"problema": "compenetra",
-		"squadra": "ambienti-2",
-		"stato": "voluto",
-		"zona": "tecnici"
-	},
-	{
-		"dettaglio": "dentro ci passa Tecnici/Ambienti/Raccordo/RACCORDO_dettagli, 2 cm sotto la sua superficie (per esempio in (-15.9, 1.43, 20.35), lo spigolo da (-15.9, 0.01, 20.32) a (-15.9, 2.49, 20.38))",
-		"motivo": "le lamelle della serranda alzata scorrono dentro le sue guide laterali, come in una serranda vera",
-		"nodo": "Tecnici/Logica/SerrandaMagazzino/Lamelle_20",
-		"pos": [
-			-15.9,
-			1.43,
-			20.35
-		],
-		"problema": "compenetra",
-		"squadra": "ambienti-2",
-		"stato": "voluto",
-		"zona": "tecnici"
-	},
-	{
-		"dettaglio": "dentro ci passa Tecnici/Ambienti/Raccordo/RACCORDO_dettagli, 1 cm sotto la sua superficie (per esempio in (-15.9, 1.5, 20.36), lo spigolo da (-15.9, 0.01, 20.32) a (-15.9, 2.49, 20.38))",
-		"motivo": "le lamelle della serranda alzata scorrono dentro le sue guide laterali, come in una serranda vera",
-		"nodo": "Tecnici/Logica/SerrandaMagazzino/Lamelle_21",
-		"pos": [
-			-15.9,
-			1.5,
-			20.36
-		],
-		"problema": "compenetra",
-		"squadra": "ambienti-2",
-		"stato": "voluto",
-		"zona": "tecnici"
-	},
-	{
-		"dettaglio": "dentro ci passa Tecnici/Ambienti/Raccordo/RACCORDO_dettagli, 1 cm sotto la sua superficie (per esempio in (-15.9, 1.57, 20.36), lo spigolo da (-15.9, 0.01, 20.32) a (-15.9, 2.49, 20.38))",
-		"motivo": "le lamelle della serranda alzata scorrono dentro le sue guide laterali, come in una serranda vera",
-		"nodo": "Tecnici/Logica/SerrandaMagazzino/Lamelle_22",
-		"pos": [
-			-15.9,
-			1.57,
-			20.36
-		],
-		"problema": "compenetra",
-		"squadra": "ambienti-2",
-		"stato": "voluto",
-		"zona": "tecnici"
+		"zona": "rapide"
 	}
 ]

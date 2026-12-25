@@ -200,6 +200,8 @@ func _rastrelliera() -> void:
 			continue
 		var g := _gancio(ras, "Gancio_" + nome, GANCI_SALVAGENTI[nome])
 		anello.global_position -= Vector3.UP * CALO_SALVAGENTI
+		if nome == "salvagente_rastrelliera_1":
+			anello.global_position += global_basis * Vector3(0, 0, 0.16)      # fa posto al regalo
 		var c := _cordino(anello, g.global_position + Vector3.DOWN * FILO_GANCIO_R)
 		c.name = "cordino_" + nome
 		c.material_override = corda

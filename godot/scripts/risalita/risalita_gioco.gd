@@ -825,7 +825,10 @@ func _strisce_cima_scala(x: float, xe: float, z0: float, z1: float, c0: float, c
 	# corridoio (dall'angolo a 30 cm dalla porta)
 	var cat := _mat_fascia
 	_striscia(nastro, Vector3(0.005, FASCIA_ALTA, c1 - z1), Vector3(x + 0.0025, FASCIA_Y, (z1 + c1) * 0.5), cat)
-	_striscia(nastro, Vector3(PORTA_C3.x - 0.3 - x, FASCIA_ALTA, 0.005), Vector3((x + PORTA_C3.x - 0.3) * 0.5, FASCIA_Y, c1 - 0.0025), cat)
+	# (si interrompe al vano della porta degli artisti: se no le passa davanti)
+	var pa := ZonaQuinte.PORTA.x
+	for t: Vector2 in [Vector2(x, pa - 0.56), Vector2(pa + 0.56, PORTA_C3.x - 0.3)]:
+		_striscia(nastro, Vector3(t.y - t.x, FASCIA_ALTA, 0.005), Vector3((t.x + t.y) * 0.5, FASCIA_Y, c1 - 0.0025), cat)
 
 
 func _striscia(padre: Node3D, size: Vector3, pos: Vector3, m: Material) -> void:
