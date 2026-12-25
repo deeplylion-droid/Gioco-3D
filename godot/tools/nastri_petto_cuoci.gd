@@ -4,7 +4,7 @@ extends Node
 ## punto di pelle più vicino). Li monta NastriPetto (scripts/serpentone/nastri_petto.gd).
 ## Uso: godot --headless --path godot --script res://tests/run.gd -- res://tools/nastri_petto_cuoci.gd
 
-const DOVE := "res://assets/models/medusa/nastri_petto.res"
+const DOVE := "res://assets/models/medusa/scartati/nastri_petto.res"
 ## [tentacolo, mezza larghezza (m), spessore, strada (spazio fermo del modello)]
 const NASTRI := [
 	[5, 0.120, 0.28, [Vector3(-0.050, 2.450, -0.050), Vector3(-0.180, 2.780, -0.220), Vector3(-0.250, 3.080, -0.120), Vector3(-0.245, 3.160, 0.080), Vector3(-0.150, 3.180, 0.250), Vector3(0.000, 3.185, 0.280), Vector3(0.150, 3.180, 0.250), Vector3(0.245, 3.160, 0.080), Vector3(0.250, 3.080, -0.120), Vector3(0.100, 2.850, -0.280), Vector3(0.180, 2.450, -0.500)]],

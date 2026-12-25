@@ -621,11 +621,23 @@ func _finisci_negatoscopio(c: Vector3, lungo: bool) -> void:
 		_faretto_soffitto("FarettoMedico", Vector3(0.62, H, -0.72), Vector3(0.15, 0.72, -2.0), Vector3(0.62, H, -L),
 				Color(1.0, 0.90, 0.82), 1.5, 11.0)
 		_luce_medico = get_node(^"FarettoMedico/Luce") as SpotLight3D
+	_riempi = OmniLight3D.new()
+	_riempi.name = "Riempimento"
+	_riempi.light_color = Color(0.80, 0.90, 1.0)
+	_riempi.light_specular = 0.0
+	_riempi.light_volumetric_fog_energy = 0.0
+	_riempi.omni_range = 5.5
+	_riempi.omni_attenuation = 0.7
+	_riempi.position = Vector3(-0.7, 2.1, -1.5)
+	_riempi.visible = false
+	add_child(_riempi)
 	_pulsante_parco(Vector3(PULSANTE_LUNGO_X if lungo else 1.35, 1.25, -L))
 
 
 var _luce_negatoscopio: Light3D
 var _luce_medico: SpotLight3D
+## Il chiarore dello schermo che torna dalla stanza, solo dove non lo fa il rimbalzo vero.
+var _riempi: OmniLight3D
 var _mat_lumino: StandardMaterial3D
 
 ## Lo schermo delle lastre: largo SCHERMO m, col centro a SCHERMO_X (comincia dopo l'anta aperta della porta nord).
@@ -634,9 +646,10 @@ const SCHERMO_X := 0.42
 const PULSANTE_LUNGO_X := 2.42
 ## «Le lastre che non dovrebbero esistere» (tools/blender/radiografie.py), da sinistra: [texture, x dal centro del
 ## negatoscopio, colonne, righe, compare dopo la keycard]. Il posto a -0,15 è quello della radiografia dell'agnello.
+# (la mano da bambino nel guanto grande sta accanto al pugno che compare con la keycard: è lo stesso guanto; racconto.md, 10)
 const LASTRE := [
-	["orsetto", -0.87, 1, 1, false], ["orsetto_spina", -0.51, 1, 1, false], ["mano", 0.23, 1, 1, false],
-	["torace", 0.62, 4, 4, false], ["pugno", 1.02, 1, 1, true],
+	["orsetto", -0.87, 1, 1, false], ["orsetto_spina", -0.51, 1, 1, false], ["mano", 0.62, 1, 1, false],
+	["torace", 0.23, 4, 4, false], ["pugno", 1.02, 1, 1, true],
 ]
 
 
@@ -667,6 +680,9 @@ func _schermo_lungo(c: Vector3) -> void:
 	_box(Vector3(0.022, cy - 1.712, 0.022), Vector3(x1, (cy + 1.712) * 0.5, -L + 0.0131), acciaio)
 
 
+var _tinte_vive: Array[Material] = []
+
+
 ## «La riga di marea»: un velo solo per quota nel mondo, sopra i materiali di muri, pavimento e mobili. Restano fuori le
 ## cose accese, quelle ritagliate (adesivi, cartellone) e i peluche, che sono arrivati dopo.
 func _riga_di_marea() -> void:
@@ -688,6 +704,12 @@ func _riga_di_marea() -> void:
 				buono = false
 		if buono:
 			mi.material_overlay = m
+			# Liberando un nodo col velo il motore lo toglie e ripassa i suoi materiali, quando la tinta sua sola è già morta
+			# («Parameter "material" is null», sei volte per le seggioline): le tinte le tiene la stanza, che muore dopo.
+			for k in mi.get_surface_override_material_count():
+				var tinta := mi.get_surface_override_material(k)
+				if tinta:
+					_tinte_vive.append(tinta)
 
 
 ## Il pulsante della botola preso dal GLB della sala (cassetta, fungo e vetro del lampeggiante), girato
@@ -1186,7 +1208,7 @@ func _checkpoint() -> void:
 	interruttore.powered_changed.connect(func(on: bool): if on: _porta_senza_colpo.call_deferred())
 	if interruttore.powered:
 		_apri_porta_nord(false, _gradi_adesso())
-	# (ripartendo da dopo, a pezzi: quello che si è già preso si è tolto da solo, un fotogramma fa)
+	# (ripartendo con la keycard o la radiografia già prese quei nodi si sono già tolti, prima di arrivare qui)
 	if is_instance_valid(keycard):
 		keycard.interacted.connect(_su_keycard)
 	if is_instance_valid(radiografia):
@@ -1418,6 +1440,9 @@ func _process(delta: float) -> void:
 	var su := negatoscopio.salute(_t_acceso)
 	_luce_negatoscopio.light_energy *= su
 	_luce_negatoscopio.visible = _luce_negatoscopio.light_energy > 0.01
+	# (senza rimbalzo della luce, preset basso, i pazienti e il muro ovest restavano quasi neri)
+	_riempi.visible = SalaAttesa.attiva and _luce_negatoscopio.visible and int(Grafica.valore("gi")) == 0
+	_riempi.light_energy = 0.55 * su * corrente
 	if _luce_medico:
 		_luce_medico.light_energy = 1.5 * su if negatoscopio.e_acceso() else 0.0
 		_luce_medico.visible = _luce_medico.light_energy > 0.01
@@ -1448,7 +1473,7 @@ func _applica_corrente() -> void:
 		return
 	if _luci_stanza.is_empty():
 		for l: Light3D in find_children("*", "Light3D", true, false):
-			if l != _luce_negatoscopio and l != _luce_lampeggiante and l != _lama and l != _luce_medico \
+			if l != _luce_negatoscopio and l != _riempi and l != _luce_lampeggiante and l != _lama and l != _luce_medico \
 					and not (pozzetto and pozzetto.is_ancestor_of(l)):
 				_luci_stanza.append(l)
 				_energie_stanza.append(l.light_energy)

@@ -72,7 +72,8 @@ const PALPEBRE := "Medusa_Palpebre"
 ## Materiale della palpebra: la pelle senza texture (colore della pelle intorno all'occhio, già con la tinta).
 const MATERIALE_PALPEBRE := "res://assets/models/medusa/medusa_palpebre.tres"
 ## Col corpo vivo (la pelle di medusa_pelle.gdshader): le parti che gli altri override non nominano.
-const PARTI_VIVE := {"M_corpetto": "res://assets/models/medusa/medusa_corpetto_bagnata.tres",
+const PARTI_VIVE := {"M_radici": "res://assets/models/medusa/medusa_radici_bagnata.tres",
+	"M_corpetto": "res://assets/models/medusa/medusa_corpetto_bagnata.tres",
 	"M_capelli": "res://assets/models/medusa/medusa_capelli_bagnata.tres",
 	"M_occhio_cornea": "res://assets/models/medusa/medusa_occhio_cornea.tres",
 	"M_fauce_carne": "res://assets/models/medusa/medusa_fauce.tres", "M_denti": "res://assets/models/medusa/medusa_denti.tres",
@@ -104,6 +105,12 @@ class OcchioDritto extends SkeletonModifier3D:
 		var sk := get_skeleton()
 		if sk and osso >= 0:
 			sk.set_bone_pose_rotation(osso, sk.get_bone_rest(osso).basis.get_rotation_quaternion())
+
+
+## Il modello già istanziato, se chi la crea l'ha tirato fuori prima, in un altro fotogramma (LeiOblo). Si usa una volta sola.
+var istanza_pronta: Node3D
+## Vero: le ossa morbide non nascono col modello, le mette dopo chi la crea, in un fotogramma loro (LeiOblo.prepara_morbidezza).
+var morbidezza_dopo := false
 
 
 func _ready() -> void:
@@ -225,7 +232,8 @@ func _rebuild() -> void:
 	_bell = null
 	if model == null:
 		return
-	_instance = model.instantiate() as Node3D
+	_instance = istanza_pronta if is_instance_valid(istanza_pronta) else model.instantiate() as Node3D
+	istanza_pronta = null
 	if _instance == null:
 		return
 	_instance.name = "Modello"
@@ -272,7 +280,7 @@ func _rebuild() -> void:
 	_prepara_palpebre()
 	# il movimento secondario di tentacoli e campana (MorbidezzaLei): da statua a 0, ferma davvero (la posa resta
 	# identica); chi la fa muovere (la fossa, l'inseguimento) lo alza e lo accende
-	if not Engine.is_editor_hint():
+	if not Engine.is_editor_hint() and not morbidezza_dopo:
 		var mo := MorbidezzaLei.su(_instance)
 		if mo:
 			mo.quanto = morbidezza

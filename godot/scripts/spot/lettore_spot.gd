@@ -65,7 +65,8 @@ func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	_dati = JSON.parse_string(FileAccess.get_file_as_string(INQUADRATURE))
 	if video == null and ResourceLoader.exists(VIDEO):
-		video = load(VIDEO)
+		# (dalla seconda partita, se lei ti ha già preso, la settima sedia non è vuota)
+		video = load(SecondaVolta.spot(VIDEO, not Game.is_automated()))
 	_video.stream = video
 	_vhs.visible = _effetto(_vhs, SHADER_VHS, "")
 	if _effetto(_occhio, SHADER_OCCHIO, SCRIPT_OCCHIO):

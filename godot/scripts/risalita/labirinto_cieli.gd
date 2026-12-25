@@ -18,8 +18,9 @@ extends Node3D
 ## Gli incroci sono i nodi Incrocio1..4: FoglioVero e FoglioFalso (al 3 solo Foglio), Cella, VarcoSbagliato, Boccaporto; al 4 anche
 ## Bambino, dietro la grata. I fogli, il bambino e la logica li monta racconto: scripts/racconto/falsi/incroci_labirinto.gd.
 
-## LABIRINTO=0 nell'ambiente lo spegne, per confrontare.
-static var attivo := OS.get_environment("LABIRINTO") != "0"
+## Per confrontare lo spengono le prove (scatti_fiume_stupore.gd, con LABIRINTO nell'ambiente). Qui niente operatori: il valore
+## di una static var si calcola quando la classe si carica, anche nel thread (crash di Godot 4.7.2).
+static var attivo := true
 
 const X0 := -40.95
 const Z0 := -5.5
@@ -32,6 +33,8 @@ const SPESSO := 0.08
 ## Il passaggio fra due quinte, ai bordi degli incroci (gli altri sono aperti da muro a muro).
 const VARCO := 1.3
 const SOFFITTO := 7.6
+## Quanto è larga la quinta che da J1 nasconde i fogli di J2 (ai lati restano 82 cm).
+const NASCONDE := 0.92
 ## Dove cominciano le scale verso l'approdo e verso la porta (z), e la grata che separa l'approdo dalla porta (x).
 const PIEDE := -3.4
 const GRATA_X := -39.25
@@ -47,12 +50,15 @@ const BOCCAPORTI := {"D1": Vector2(0.62, 0.62), "B3": Vector2(-0.62, 0.62), "C5"
 const CIELI := [0, 0, 0, 1, 1, 2, 2, 3, 3]
 ## La verità la dicono i cieli: sulla giostra dopo l'alba viene mezzogiorno, poi il tramonto, poi la notte. Oltre il varco giusto l'ora va
 ## avanti o resta; nei quattro anelli sbagliati torna indietro.
-const INDIETRO := [3, 0, 1, 0]
+## (al primo no: a J1 non si deve capire, il dubbio viene a J2; coordinatore e racconto, 25 dicembre)
+const INDIETRO := [0, 0, 1, 0]
+## Dove sta il sole dipinto (u, v della tela), per ora.
+const SOLI := [Vector2(0.5, 0.80), Vector2(0.5, 0.20), Vector2(0.5, 0.72), Vector2(0.5, 0.27)]
 const NOMI := ["alba", "mezzogiorno", "tramonto", "notte"]
 const DIR := "res://assets/fiume_stupore/cieli/"
 ## Le luci delle quattro ore: dove (cella e scarto), colore, forza. Appese al soffitto del capannone, senza ombre: quelle le fa lei.
 const LUCI := [[Vector3(-34.5, 3.6, -9.4), Color(1.0, 0.72, 0.62), 1.5], [Vector3(-34.5, 3.6, -16.4), Color(0.86, 0.95, 1.0), 1.4],
-		[Vector3(-33.2, 3.6, -21.6), Color(1.0, 0.55, 0.26), 1.7], [Vector3(-36.6, 3.6, -27.0), Color(0.42, 0.52, 1.0), 2.4]]
+		[Vector3(-32.5, 3.4, -19.5), Color(1.0, 0.55, 0.26), 1.9], [Vector3(-34.6, 3.6, -26.4), Color(0.42, 0.52, 1.0), 3.0]]
 ## La nave pende: l'acqua si inclina di tanto (gradi) in tanto (s); in fondo sale quasi alla griglia.
 const PENDE := 1.3
 const PERIODO := 9.0
@@ -68,6 +74,11 @@ var _t := 0.0
 ## non serve, qui la si fa girare sotto i piedi del giocatore.
 var lei: AcquaDiLei
 var _prossimo_giro := 0.0
+var _tele: Array = []
+var _dietro := -1
+var _t_tela := 6.0
+var _sotto: AudioLoop
+var finale: LeiSottoIPiedi
 ## I fondali che chiudono il rientro dei quattro anelli finché non si è tornati all'incrocio (racconto, segnale quinta(n)).
 var fondali: Array[AnimatableBody3D] = []
 const FONDALI := [["D1", "C1"], ["B3", "C3"], ["C5", "D5"], ["C7", "D7"]]
@@ -83,6 +94,9 @@ static func a_piedi() -> Array[Vector3]:
 	var out: Array[Vector3] = [Vector3(-34.5, 0, -2.2)]
 	for c: String in STRADA:
 		out.append(centro(c))
+		if c == "C3":      # (a destra della quinta che nasconde J2)
+			var m := (centro("C3") + centro("C4")) * 0.5 + Vector3((NASCONDE + LX) * 0.25, 0, 0)
+			out.append_array([m + Vector3(0, 0, 0.45), m - Vector3(0, 0, 0.45)])
 	out.append_array([Vector3(-40.1, 0, -5.9), Vector3(-40.0, 0, -3.0), Vector3(-39.9, 0, 0.0)])
 	return out
 
@@ -111,6 +125,11 @@ func costruisci(pausa := Callable()) -> void:
 	_fai_incroci()
 	_fondali()
 	_luci()
+	_riflessi()
+	finale = LeiSottoIPiedi.new()
+	finale.name = "CorridoioFinale"
+	finale.labirinto = self
+	add_child(finale)
 
 
 func _materiale(nome: String, colore: Color, ruvido := 0.85, metallo := 0.0) -> StandardMaterial3D:
@@ -170,7 +189,9 @@ func _usate() -> Array[String]:
 ## Le barre vere della griglia, cella per cella (il boccaporto resta aperto), il pavimento che ti tiene e l'acqua sotto.
 func _palco() -> void:
 	var barre: Array[Transform3D] = []
-	for cella in _usate():
+	var bordi: Array[Transform3D] = []
+	# (anche B8, dove non si va: lì il bambino col cubo sta in piedi dietro la grata)
+	for cella: String in _usate() + ["B8"]:
 		var c := centro(cella)
 		var buca := Rect2()
 		if BOCCAPORTI.has(cella):
@@ -189,15 +210,29 @@ func _palco() -> void:
 		if buca.has_area():
 			for l: Array in [[Vector3(BOCCA, 0.06, 0.05), Vector3(0, 0, -0.5)], [Vector3(BOCCA, 0.06, 0.05), Vector3(0, 0, 0.5)],
 					[Vector3(0.05, 0.06, BOCCA), Vector3(-0.5, 0, 0)], [Vector3(0.05, 0.06, BOCCA), Vector3(0.5, 0, 0)]]:
-				barre.append(_scatola(l[0], c + Vector3(buca.get_center().x, -0.01, buca.get_center().y) + (l[1] as Vector3) * BOCCA))
+				bordi.append(_scatola(l[0], c + Vector3(buca.get_center().x, 0.02, buca.get_center().y) + (l[1] as Vector3) * BOCCA))
 	_scatole("Griglia", barre, _materiale("ferro", Color(0.16, 0.17, 0.18), 0.45, 0.8))
+	# i cordoli delle buche: vernice gialla da cantiere, consumata. È da lì che esce la mano: l'occhio li deve trovare
+	_scatole("Cordoli", bordi, _materiale("giallo", Color(0.86, 0.62, 0.10), 0.7))
+	(_mat["giallo"] as StandardMaterial3D).emission_enabled = true
+	(_mat["giallo"] as StandardMaterial3D).emission = Color(0.86, 0.55, 0.08)
+	(_mat["giallo"] as StandardMaterial3D).emission_energy_multiplier = 0.06
 	# le travi sotto i bordi delle celle, fino a terra
 	var pali: Array[Transform3D] = []
 	for i in 5:
 		for j in 10:
 			pali.append(_scatola(Vector3(0.1, PALCO - 0.04, 0.1), Vector3(clampf(X0 + LX * i, X0 + 0.05, X0 + LX * 4 - 0.05), (PALCO - 0.04) * 0.5, clampf(Z0 - LZ * j, Z0 - LZ * 9 + 0.05, Z0 - 0.05))))
 	_scatole("Pali", pali, _materiale("ferro", Color.WHITE))
-	_collisione(Vector3(LX * 4.0, 0.1, LZ * 9.0), Transform3D(Basis.IDENTITY, Vector3(X0 + LX * 2.0, PALCO - 0.05, Z0 - LZ * 4.5)))
+	var piano := StaticBody3D.new()
+	piano.name = "Pavimento"
+	piano.set_meta(&"superficie", &"grata")
+	var fp := CollisionShape3D.new()
+	var bp := BoxShape3D.new()
+	bp.size = Vector3(LX * 4.0, 0.1, LZ * 9.0)
+	fp.shape = bp
+	fp.position = Vector3(X0 + LX * 2.0, PALCO - 0.05, Z0 - LZ * 4.5)
+	piano.add_child(fp)
+	add_child(piano)
 	# (lo stesso materiale del fiume: FiumeAcqua lo muove con le altre lastre)
 	var st := SurfaceTool.new()
 	st.begin(Mesh.PRIMITIVE_TRIANGLES)
@@ -238,6 +273,7 @@ static func _tagliati(tutto: Vector2, via: Vector2) -> Array[Vector2]:
 ## restano due pannelli, e lì si appendono i fogli.
 func _quinte() -> void:
 	var xf: Array = [[] as Array[Transform3D], [] as Array[Transform3D], [] as Array[Transform3D], [] as Array[Transform3D]]
+	_tele = xf
 	var fatti := {}
 	for cella in _usate():
 		var c := "ABCD".find(cella[0])
@@ -259,18 +295,23 @@ func _quinte() -> void:
 			if not dentro:
 				mezzo -= lato * (SPESSO * 0.5 + 0.01)
 			var lungo := LZ if d[0] != 0 else LX
+			# (le due facce, ognuna col cielo della sua cella)
+			_dietro = cielo_di(altra) if dentro and altra in _usate() else -1
 			var cielo := cielo_di(cella)
-			# (un bordo fra la strada e un anello guarda la strada)
-			if dentro and altra in STRADA and not cella in STRADA:
-				cielo = cielo_di(altra)
 			if not _aperti.has(chi):
 				if cella == "C8" and altra == "B8":
 					_pannelli(xf[cielo], mezzo, lato, lungo)
 					_sbarre(mezzo, lato, VARCO)
 				else:
 					_pannello(xf[cielo], mezzo, lato, lungo, 0.0)
+			elif chi == "C3C4":
+				pass
 			elif cella in INCROCI or altra in INCROCI:
 				_pannelli(xf[cielo], mezzo, lato, lungo)
+	_dietro = -1
+	# da J1 non si devono vedere i fogli di J2: fra C3 e C4 niente passaggio in mezzo, una quinta sola al centro e si passa ai lati
+	var fra := (centro("C3") + centro("C4")) * 0.5
+	_pannello(xf[CIELI[2]], fra, Vector3.FORWARD, NASCONDE, 0.0)
 	for i in 4:
 		_scatole(["CieloAlba", "CieloMezzogiorno", "CieloTramonto", "CieloNotte"][i], xf[i], _cielo(i))
 
@@ -289,7 +330,13 @@ static func cielo_di(cella: String) -> int:
 func _pannello(xf: Array[Transform3D], mezzo: Vector3, lato: Vector3, lungo: float, sposta: float) -> void:
 	var b := Basis.looking_at(lato, Vector3.UP)
 	var t := Transform3D(b, mezzo + b.x * sposta + Vector3.UP * ALTO * 0.5)
-	xf.append(t * Transform3D(Basis.from_scale(Vector3(lungo, ALTO, SPESSO)), Vector3.ZERO))
+	# (looking_at: il -Z guarda verso [param lato], cioè verso l'altra cella)
+	if _dietro < 0 or _tele.is_empty() or _tele[_dietro] == xf:
+		xf.append(t * Transform3D(Basis.from_scale(Vector3(lungo, ALTO, SPESSO)), Vector3.ZERO))
+	else:
+		for z: float in [0.25, -0.25]:
+			var dove: Array[Transform3D] = xf if z > 0.0 else _tele[_dietro]
+			dove.append(t * Transform3D(Basis.from_scale(Vector3(lungo, ALTO, SPESSO * 0.5)), Vector3(0, 0, SPESSO * z)))
 	_collisione(Vector3(lungo, ALTO, SPESSO), t)
 
 
@@ -342,7 +389,7 @@ func _scale() -> void:
 		var pos := Vector3((q[0] + q[1]) * 0.5, (q[2] as float) * 0.5, Z0 + SPESSO * 0.5)
 		notte.append(_scatola(size, pos))
 		_collisione(size, Transform3D(Basis.IDENTITY, pos))
-	_scatole("Fianchi", notte, _cielo(3))
+	_scatole("Fianchi", notte, _legno_del_retro())
 
 
 ## La grata con la catena: dall'approdo la porta si vede, a due metri, e non ci si arriva.
@@ -416,6 +463,46 @@ func _cielo(i: int) -> ShaderMaterial:
 	return _mat[nome]
 
 
+## Le quinte viste da fuori, dall'approdo: assi, telaio e tela grezza. Da qui si vede che è un teatro.
+func _legno_del_retro() -> ShaderMaterial:
+	var m := _cielo(3).duplicate() as ShaderMaterial
+	m.set_shader_parameter(&"retro", 1.0)
+	return m
+
+
+## IL RIFLESSO DICE LA VERITÀ: nell'acqua sotto i tre anelli sbagliati dopo il primo, dove sulla quinta c'è dipinto il sole, si riflette un
+## occhio. Il riflesso è vero (si muove con chi guarda), calcolato sulla quinta di fronte a chi entra.
+const BUGIARDI := [["B4", Vector3.LEFT], ["C6", Vector3.LEFT], ["C7", Vector3.BACK]]
+
+
+func _riflessi() -> void:
+	for d: Array in BUGIARDI:
+		var c := centro(d[0])
+		var lato: Vector3 = d[1]
+		var muro := c + lato * ((LX if lato.x != 0.0 else LZ) * 0.5 - SPESSO)
+		var m := ShaderMaterial.new()
+		m.shader = load("res://shaders/fiume/riflesso_bugiardo.gdshader")
+		var i := cielo_di(d[0])
+		m.set_shader_parameter(&"cielo", load(DIR + NOMI[i] + ".jpg"))
+		m.set_shader_parameter(&"sole", SOLI[i])
+		m.set_shader_parameter(&"muro", to_global(muro))
+		m.set_shader_parameter(&"verso", (global_basis * -lato).normalized())
+		m.set_shader_parameter(&"lungo", (global_basis * Basis.looking_at(lato, Vector3.UP).x).normalized())
+		var o := to_global(Vector3(X0, PALCO, Z0))
+		m.set_shader_parameter(&"piede", o.y)
+		m.set_shader_parameter(&"inizio", Vector2(o.x, o.z))
+		m.set_shader_parameter(&"alta", ALTO)
+		var n := MeshInstance3D.new()
+		n.name = "Riflesso" + d[0]
+		var p := PlaneMesh.new()
+		p.size = Vector2(LX - 0.1, LZ - 0.1)
+		n.mesh = p
+		n.material_override = m
+		n.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		n.position = c + Vector3(0, PELO - PALCO, 0) - _acqua.position + Vector3.UP * 0.006
+		_acqua.add_child(n)      # (si inclina con l'acqua)
+
+
 func _luci() -> void:
 	for i in LUCI.size():
 		var d: Array = LUCI[i]
@@ -424,7 +511,7 @@ func _luci() -> void:
 		l.position = d[0] + Vector3.UP * PALCO
 		l.light_color = d[1]
 		l.light_energy = d[2]
-		l.omni_range = 7.5 if i < 4 else 4.0
+		l.omni_range = 9.0 if i == 3 else 7.5      # (la notte copre due file, da A9 a D8)
 		l.omni_attenuation = 1.2
 		l.distance_fade_enabled = true
 		l.distance_fade_begin = 22.0
@@ -436,6 +523,23 @@ func _luci() -> void:
 		lamp.position = l.position + Vector3.UP * 0.3
 		add_child(lamp)
 		_scatole("Filo%d" % i, [_scatola(Vector3(0.012, SOFFITTO + 0.013 - lamp.position.y, 0.012), Vector3(lamp.position.x, (SOFFITTO + 0.003 + lamp.position.y) * 0.5, lamp.position.z))] as Array[Transform3D], _materiale("ferro", Color.WHITE))
+
+
+## Lo sciacquio sotto la griglia, e ogni tanto una quinta che respira, vicino ma mai davanti a te.
+func _ascolta(p: Player, delta: float) -> void:
+	var qui := sul_palco(p)
+	if _sotto == null and qui:
+		_sotto = Audio.crea_loop(&"acqua_griglia_loop", _acqua)
+	if _sotto:
+		_sotto.position = _acqua.to_local(Vector3(p.global_position.x, _acqua.global_position.y, p.global_position.z))
+		_sotto.volume = move_toward(_sotto.volume, 1.0 if qui else 0.0, delta * 0.6)
+	if not qui or (finale and finale._in_scena):
+		return
+	_t_tela -= delta
+	if _t_tela <= 0.0:
+		_t_tela = randf_range(6.0, 13.0)
+		var dietro := p.global_basis.z.rotated(Vector3.UP, randf_range(-1.1, 1.1))
+		Audio.suona(&"tela_quinta", p.global_position + dietro * randf_range(2.0, 4.5) + Vector3.UP * 1.8, 0.0, randf_range(0.9, 1.08))
 
 
 ## Il giocatore è sul palco?
@@ -452,15 +556,16 @@ func _process(delta: float) -> void:
 	var p := GameState.player
 	if p == null or not is_instance_valid(p):
 		return
+	_ascolta(p, delta)
 	if lei == null:
 		for a in get_tree().get_nodes_in_group(AcquaDiLei.GRUPPO):
 			if a is AcquaDiLei and (a as AcquaDiLei).chiave_zona == &"labirinto_cieli":
 				lei = a
-				lei.acque.append(_acqua)
+				# (niente lei.acque: vuole vasche vere, WaterTank; vuoto vuol dire «sempre in acqua». Con la mesh la luce restava spenta)
 		return
 	# gira sotto di te: un'ellisse larga attorno a dove sei, sempre sotto la griglia; ogni giro è un po' più stretto
 	_prossimo_giro -= delta
-	if _prossimo_giro > 0.0 or not sul_palco(p) or lei.fase != AcquaDiLei.Fase.LONTANA or lei.in_giro():
+	if _prossimo_giro > 0.0 or not lei.abilitata or not sul_palco(p) or lei.fase != AcquaDiLei.Fase.LONTANA or lei.in_giro():
 		return
 	_prossimo_giro = 9.0
 	var qui := to_local(p.global_position)

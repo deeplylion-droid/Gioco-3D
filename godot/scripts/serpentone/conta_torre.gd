@@ -45,6 +45,7 @@ var _chiusa := false
 var _da := Vector3.INF
 var _guida: OmniLight3D
 var _bocca := Vector3.ZERO
+var _voce: Node
 
 
 ## Lei si è staccata dall'oblò: tocca a te scappare.
@@ -171,7 +172,8 @@ func _batti() -> void:
 	var p := RegiaCamera.giocatore()
 	var z := p.global_position.z if p else _bocca.z
 	var y := lerpf(ALTO, BASSO, float(n - 1) / (COLPI - 1))
-	Audio.suona(&"nave_colpo_lontano", Vector3(torre.global_position.x + 40.0, torre.global_position.y + y, z), 3.0, 0.72)
+	Audio.suona(&"conta_scafo", Vector3(torre.global_position.x + 40.0, torre.global_position.y + y, z), 0.0, lerpf(1.1, 0.8, float(n - 1) / (COLPI - 1)))
+	_canta()
 	for d in _luci:
 		if int(d["piano"]) == n:
 			_spegni(d)
@@ -185,6 +187,19 @@ func _batti() -> void:
 				(d["luce"] as Light3D).light_energy *= 1.07
 	RegiaCamera.colpo(Vector3.DOWN, 0.25 + 0.05 * n, 0.8)
 	colpo.emit(n)
+
+
+## La sua voce, dal pozzo: una nota a bocca chiusa per colpo, la decima è quella che vuol dire «arrivo» (Audio.ContaLei).
+func _canta() -> void:
+	if _voce == null:
+		var dove := Node3D.new()
+		add_child(dove)
+		dove.global_position = torre.global_transform * SalaTorre.b([31.0, 15.0, -18.5])
+		_voce = Audio.ContaLei.new()
+		dove.add_child(_voce)
+		_voce._dove = dove
+		_voce._quante = COLPI
+	_voce._canta(n)
 
 
 ## Spenta in un attimo, come staccata dalla corrente (non visible: gli altri la possono riaccendere con le ripartenze).

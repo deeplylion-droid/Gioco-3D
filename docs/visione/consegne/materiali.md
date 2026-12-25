@@ -49,3 +49,29 @@ l'acqua è data da script). La memoria degli interni è cotta sui modelli della 
 **Lavoro in corso sul branch `lavoro/materiali-080`**, non provato nel gioco e da non unire così: oggetti con riga del mare e polvere (`Superfici.converti`), pelle dei
 tecnici con tre volumi di memoria e riga alta (come innesto), memoria per le zone girate, trecce che crescono quando non guardi (`CrescitaDiLei`).
 Non cominciati: vetri, quello che marcisce, i kit; gli spigoli veri ci sono solo negli interni.
+
+## 0.8.0, tappa 2 (25 dicembre)
+**Che cosa vede chi gioca.** Tecnici: ruggine a veli lunghi sui muri e a isole consumate per terra, mattonelle annerite a gruppi, muri più calmi di prima
+(`scatti/materiali/080_tecnici.jpg`: in alto a sinistra prima, a destra dopo). Vasca dello show: gradinata bagnata, pareti con colature e una riga di sale
+(`080_show.jpg`: a sinistra prima, a destra dopo). Lo show prende le ricette `show_*` in `struttura_show.gd`.
+
+**Regole nuove per chi tocca le mesh con la pelle.**
+- La `shadow_mesh` si rifà dagli stessi vertici (`post_import_superfici.gd`): se non combacia, col preset basso la superficie sparisce. Test: `test_mesh_ombra`.
+- Chi taglia un muro passa il formato di CUSTOM0 a `add_surface_from_arrays` (vedi `UscitaShow.togli` e `TagliaMuro.taglia`), se no la superficie è rifiutata.
+- Se cambia lo script d'importazione, `python3 tools/texture_comuni.py rinfresca` e poi `--import`: Godot da solo non reimporta.
+
+**Peso.** `.pck` Windows con gli shader cotti 2017 MB, prima di rimettere 11 MB di texture che le quinte caricano per nome e che la dieta toglieva per errore:
+circa 2028. `tools/verifica_pck.py` ora esce rosso se ne manca una.
+
+**Non provato.** L'exe vero e una scheda video; l'inseguimento con normali e ORM a 1024; la riga alta del raccordo (lo scatto era al buio) e se lì sotto passa
+un'acqua di lei; i due vani nei muri dei tecnici guardati a occhio (i test passano); i millisecondi; il controllo di posizionamento; `test_mai_uno_scatto`.
+Lo scatto della luce sulla parete ovest della sala resta senza spiegazione.
+
+**Non fatto.** Camerini e quinte (le righe da usare sono state mandate alla squadra), rapide (la roccia ha già il suo bagnato), stazione, primi piani a 30 cm.
+
+## 0.8.0, il peso del pacchetto (25 dicembre)
+`.pck` Windows con gli shader cotti: 2028 → **1934 MB** (misurato prima dell'ultima unione con ottanta, 71 commit).
+- Luce cotta compressa, dati identici: `godot/tools/comprimi_risorse.gd` (vuole il renderer vero) e FLAG_COMPRESS negli script che la cuociono.
+- Sedici arredi di infermeria e fiume che nessuna scena carica: esclusi in `export_presets.cfg`, restano nel repository.
+- Quinte dello show: lamiera, cemento e ferro dalla pelle, approvati dalla squadra (`080_quinte.jpg`; ferro definitivo in basso in `080_ferro_e_inseguimento.jpg`).
+- Inseguimento con normali e ORM a 1024: tubo da fuori e vasche uguali a 2048 (stessa immagine, in alto). Dentro il tubo lo scatto è nero: non giudicato.

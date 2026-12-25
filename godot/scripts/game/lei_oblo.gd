@@ -62,8 +62,11 @@ const MATERIALI := {
 }
 const PALPEBRE := preload("res://assets/models/medusa/medusa_palpebre_bagnata.tres")
 ## Il resto del suo corpo vivo (MedusaStatue.PARTI_VIVE), tenuto in memoria: MedusaStatue lo carica con load(), e senza
-## chi lo tiene erano 170 ms di disco e shader nel fotogramma in cui lei nasce, a ogni costruzione della torre.
+## chi lo tiene erano 170 ms di disco e shader nel fotogramma in cui lei nasce, a ogni costruzione della torre. (Quando MedusaStatue.PARTI_VIVE cresce, anche questa: lo controlla
+## tests/squadre/torre/test_torre_nascita_lei.gd. Il 25 dicembre mancavano corpetto e radici, e la nascita era tornata a 100 ms.)
 const PARTI_VIVE: Array[Material] = [
+	preload("res://assets/models/medusa/medusa_radici_bagnata.tres"),
+	preload("res://assets/models/medusa/medusa_corpetto_bagnata.tres"),
 	preload("res://assets/models/medusa/medusa_occhio_cornea.tres"),
 	preload("res://assets/models/medusa/medusa_fauce.tres"),
 	preload("res://assets/models/medusa/medusa_denti.tres"),
@@ -118,12 +121,29 @@ var _staccando := false
 var _forme: Array = []
 
 
+## Il modello istanziato prima, fuori dall'albero (ObloLei.prepara_lei, un fotogramma per sé): [method _crea] lo usa e basta.
+func tira_fuori_il_modello() -> void:
+	if lei == null and _modello_pronto == null:
+		_modello_pronto = MODELLO.instantiate() as Node3D
+
+
+var _modello_pronto: Node3D
+
+
+func _notification(cosa: int) -> void:
+	if cosa == NOTIFICATION_PREDELETE and is_instance_valid(_modello_pronto) and not _modello_pronto.is_inside_tree() and _modello_pronto.get_parent() == null:
+		_modello_pronto.free()
+
+
 func _crea(con_morbidezza := true) -> void:
 	if lei:
 		return
 	lei = MedusaAffacciata.new()
 	lei.name = "Lei"
 	lei.model = MODELLO
+	lei.istanza_pronta = _modello_pronto
+	_modello_pronto = null
+	lei.morbidezza_dopo = not con_morbidezza
 	lei.bell_material = CAMPANA
 	lei.material_map = MATERIALI.duplicate()
 	lei.animazioni_inseguimento = true

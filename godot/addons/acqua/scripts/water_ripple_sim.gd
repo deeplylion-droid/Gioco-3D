@@ -35,6 +35,12 @@ var _pending: PackedFloat32Array = PackedFloat32Array()
 var _pending_count := 0
 var _accum := 0.0
 var _gpu_ready := false
+## L'acqua che nessuno tocca è ferma: dopo questi secondi dall'ultimo impulso non si calcola più niente (la scia rosa sbiadisce
+## in una quarantina: dopo un impulso rosa si aspetta di più). Il primo impulso la risveglia. Indietro: riposa = false.
+static var riposa := true
+const RIPOSO := 15.0
+const RIPOSO_ROSA := 100.0
+var _sveglia := RIPOSO
 
 
 func setup(world_rect: Rect2, resolution: int) -> void:
@@ -69,6 +75,7 @@ func add_impulse(world_pos: Vector3, radius: float, amplitude: float, foam := 0.
 	var uv := (Vector2(world_pos.x, world_pos.z) - rect.position) / rect.size
 	if uv.x < -0.05 or uv.y < -0.05 or uv.x > 1.05 or uv.y > 1.05:
 		return
+	_sveglia = maxf(_sveglia, RIPOSO_ROSA if rosa > 0.0 else RIPOSO)
 	var cell := cell_size()
 	var r_tex := maxf(radius / cell.x, 1.5)
 	_pending.append_array([uv.x * size.x, uv.y * size.y, r_tex, amplitude, foam, rosa, 0.0, 0.0])
@@ -78,6 +85,9 @@ func add_impulse(world_pos: Vector3, radius: float, amplitude: float, foam := 0.
 ## Avanza la simulazione di `delta` secondi (passi fissi a 60 Hz, al massimo 4 per fotogramma).
 func step(delta: float) -> void:
 	if not _gpu_ready:
+		return
+	_sveglia -= delta
+	if riposa and _sveglia <= 0.0:
 		return
 	_accum = minf(_accum + delta, 4.0 / STEP_RATE)
 	var steps := int(_accum * STEP_RATE)

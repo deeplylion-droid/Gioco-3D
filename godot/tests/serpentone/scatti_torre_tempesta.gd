@@ -18,6 +18,12 @@ const VISTE := {
 	"cvolo": [Vector3(38.2, -15.2, -15.6), Vector3(38.6, -18.8, -17.6)],
 	"cfondo": [Vector3(37.3, -18.3, -12.4), Vector3(39.4, -18.4, -17.4)],
 	"cgradini": [Vector3(36.6, -17.9, -14.6), Vector3(37.9, -18.3, -17.4)],
+	"balena": [Vector3(38.0, -18.4, -14.5), Vector3(28.4, -19.8, -23.4)],
+	"balena_bocca": [Vector3(38.0, -18.4, -14.5), Vector3(38.6, -18.6, -18.0)],
+	"giunto": [Vector3(25.8, -10.4, -19.4), Vector3(27.0, -10.5, -19.2)],
+	"giunto2": [Vector3(25.3, -8.9, -20.6), Vector3(26.6, -9.4, -19.4)],
+	"lampada": [Vector3(21.4, 6.2, -20.0), Vector3(20.24, 5.95, -20.6)],
+	"lampada2": [Vector3(38.0, -15.6, -14.0), Vector3(39.9, -16.0, -15.0)],
 	"csu": [Vector3(36.6, -18.0, -12.8), Vector3(31.0, 6.0, -16.0)],
 	"vetro": [Vector3(26.9, -4.4, -9.5), Vector3(31.0, -3.6, -14.2)],
 }
@@ -54,12 +60,14 @@ func _vai() -> void:
 	cam.current = true
 	await get_tree().physics_frame
 	print("scatto pronti %d ms" % Time.get_ticks_msec())
+	if OS.has_environment("PRESET"):
+		Grafica.applica_preset(OS.get_environment("PRESET"))      # (si salva da solo in settings.cfg: dopo lo scatto va tolto)
 	RenderingServer.render_loop_enabled = true
 	temp.set_process(false)
 	temp.cielo = env.sky.sky_material
 	for x in a.slice(2):
 		var c := x.split(":")
-		var v: Array = _da_solo(torre, int(c[2]), float(c[3])) if c[0] == "auto" else VISTE[c[0]]
+		var v: Array = _da_solo(torre, int(c[2]), float(c[3])) if c[0] == "auto" else VISTE.get(c[0], VISTE["portone"])
 		var l := float(c[1])
 		cam.look_at_from_position(v[0], v[1], Vector3.UP)
 		temp.ferma(l, 2.2, 0.5)
@@ -91,6 +99,52 @@ func _vai() -> void:
 				ct._batti()
 			for i in 14:
 				await get_tree().process_frame
+		elif c[0] == "mano":
+			# la mano che bussa: "mano:lampo:vasca:secondi"; dagli occhi di chi è sulla pedana dopo
+			var k := int(c[2])
+			var sc := torre.scarichi_torre
+			var prova: Node = load("res://tests/squadre/torre/test_scarichi.gd").new()
+			prova.torre = torre
+			prova.sc = sc
+			var occhi: Vector3 = prova._dove_si_vede(k, SalaTorre.b(torre.dati["checkpoint"][k + 1]["pos"])) + Vector3.UP * 1.6
+			prova.free()
+			if GameState.player == null:
+				var gioc: Player = load("res://scenes/player/player.tscn").instantiate()
+				add_child(gioc)
+				gioc.set_physics_process(false)
+				gioc.visible = false
+				for h in gioc.find_children("*", "CanvasLayer", true, false):
+					h.visible = false
+				GameState.luci = GameState.Luci.BLACKOUT
+				await get_tree().physics_frame
+			GameState.player.global_position = occhi - Vector3.UP * 1.6
+			cam.current = true
+			var ac: AcquaDiLei = sc.vasche[k]["acqua"]
+			if ac.fase == AcquaDiLei.Fase.LONTANA:
+				sc.set_physics_process(false)
+				GameState.player.set_physics_process(true)
+				for z in 240:
+					await get_tree().physics_frame
+					if GameState.player.is_on_floor():
+						break
+				sc._bussa(k)
+				print("scatto mano: bussate ", sc.bussate, " puo ", ac.puo_venire(), " a terra ", GameState.player.is_on_floor(), " pos ", GameState.player.global_position, " luci ", GameState.luci, " fase ", ac.fase)
+				if sc.bussate.is_empty():
+					get_tree().quit(1)
+					return
+				RenderingServer.render_loop_enabled = false
+			while ac.fase != AcquaDiLei.Fase.ESCE and ac.fase != AcquaDiLei.Fase.SU:
+				await get_tree().physics_frame
+			while ac._t < float(c[3]) and ac.fase != AcquaDiLei.Fase.SCENDE:
+				await get_tree().physics_frame
+			RenderingServer.render_loop_enabled = true
+			var bo: Marker3D = sc.vasche[k]["bordo"]
+			cam.fov = 16.0 if c.size() > 4 else 62.0
+			cam.look_at_from_position(occhi, bo.global_position, Vector3.UP)
+			if c.size() > 4 and c[4] == "sotto":
+				# da sotto la vasca: non deve spuntare niente
+				cam.fov = 62.0
+				cam.look_at_from_position(bo.global_position + bo.global_basis.z * 2.6 + Vector3(0.0, -2.2, 0.0), bo.global_position + Vector3.DOWN * 0.6, Vector3.UP)
 		elif torre.scarichi_torre and c.size() > 2:
 			var sc := torre.scarichi_torre
 			sc.set_physics_process(false)

@@ -67,7 +67,14 @@ func _run() -> void:
 	check(fasi.is_empty(), "senza il portone non parte")
 	for n in sala.find_children("*", "PortoneTorre", true, false):
 		(n as PortoneTorre).aperto.emit()
-	await _passi(60 * 22)
+	var verde: Array[float] = []
+	for i in 60 * 22:
+		await _passi(1)
+		if viva.onda._verde.visible:
+			verde.append(viva.onda._verde.global_position.x)
+	check(verde.size() > 54 and verde.size() < 78, "il verde scivola per circa un secondo (%d fotogrammi)" % verde.size())
+	check(verde.size() > 2 and absf(verde[0] - verde[-1]) > 26.0 and signf(verde[0]) != signf(verde[-1]), "da un lato all'altro della sala")
+	check(not viva.onda._verde.visible, "e si spegne")
 	check(fasi == [&"annuncio", &"vuoto", &"colpo", &"coda", &"fine"], "dal portone aperto: una sola, tutta (%s)" % [fasi])
 	check(viva.onda.arrivata > 5.0, "la lama arriva (%.1f m)" % viva.onda.arrivata)
 	check(not GameState.is_dying, "e non fa male a nessuno")

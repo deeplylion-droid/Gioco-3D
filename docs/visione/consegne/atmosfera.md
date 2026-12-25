@@ -42,7 +42,7 @@ Nave.sfasa(a, &"ferma", 4.0)                                     # «è lei»: a
 | Cosa | Quando | Si spegne con |
 |---|---|---|
 | L'ombra sulla cupola: 2,6 s, un corpo e nove nastri strisciano fuori dal vetro in tre strattoni, un lampo lungo per ognuno (0,42, 1,24 e 2,05 s); la bambola la segue con l'occhio | una volta, prima del blackout, nella piscina, fermo da 2 s a guardare in alto (`Regista.chiedi_meraviglia(&"ombra_cupola")`) | `Nave.attiva = false` |
-| La grande onda, l'unica del capitolo: 3 s di pendenza, il vuoto, il colpo, la cupola sott'acqua, i buchi che versano, la lama sul pavimento con una mano dentro | dal portone della sala aperto (`&"grande_onda"`), riprova ogni 5 s finché si è in sala | `Nave.onde_grandi = false` |
+| La grande onda, l'unica del capitolo: 3 s di pendenza, il vuoto, il colpo, il mare che passa sopra la cupola in poco più di un secondo (la cupola che resta sott'acqua a lungo è dell'apertura) col suo verde che scivola sul pavimento da un lato all'altro (`OndaSala._verde`), i buchi che versano, la lama sul pavimento con una mano dentro | dal portone della sala aperto (`&"grande_onda"`), riprova ogni 5 s finché si è in sala | `Nave.onde_grandi = false` |
 | Il viso col dito sull'oblò | una volta, da vicino, guardandolo per 1,8 s | `vetri_appannati.gd`, `col_dito` |
 | I muri che piangono | torre 0,5 e condotte 0,6: un velo (`velo_muro.gdshader`) steso sopra i materiali del modello, solo dove è bagnato e mai col preset basso. La roccia delle rapide ha uno shader suo e non piange; la stazione è asciutta | `ZonaNave.bagnato`, `ZoneCapitolo._piangi` |
 | Le pulci di mare | due posti nella sala; col preset basso la metà | `PulciDiMare.accese`, opzione «pulci» |
@@ -52,7 +52,7 @@ Nave.sfasa(a, &"ferma", 4.0)                                     # «è lei»: a
 | Pendono: lucine e liane delle rapide, le quattro quinte e la mantovana del palco (le quinte di lato, un grado). Le campane dello show no, sono un enigma | quando la zona è pronta | `_vesti_rapide`, `_vesti_show` |
 | La stazione: tutto fermo, si muove solo la barchetta; il cono si spegne con la lanterna | sempre | |
 | Preset basso (particelle basse): strisce di pioggia 3/5, schizzi, granelli e pulci la metà, niente velo sui muri | da solo | |
-| Zone: rapide, vasca dello show, torre, condotte, tunnel, stazione (`innesti/sala/20_atmosfera.tscn`) | da sole | `--senza-innesti=20_atmosfera` |
+| Zone: rapide, vasca dello show, torre, condotte, tunnel, stazione (`innesti/sala/20_atmosfera_zone.tscn`) | da sole | `--senza-innesti=20_atmosfera_zone` |
 
 Gli scatti sono in `docs/visione/scatti/atmosfera/080/`, della sala montata a pezzi, senza VoxelGI né sonde (`LEGGERA=1`): il rimbalzo della
 luce nel gioco è diverso. Ombra, onda e mano sono messe in posa a un istante: il movimento non è stato guardato.

@@ -4,7 +4,7 @@ extends Node
 ## - dopo: si caricano nel thread, si costruiscono a pezzi, e la porta della sala pompe le aspetta; il fiume no, finché non si è al bivio;
 ## - il giocatore vero apre la porta di L1, entra a piedi, arriva alla pedana; in fondo esce da T, scende per C2 e la zona si libera;
 ## - da ognuna delle sette ripartenze (81-87) si riparte in piedi, con la zona al suo posto.
-## Uso: godot --headless --path godot --fixed-fps 60 --script res://tests/run.gd -- res://tests/test_rapide_innesto.gd [strada|ripartenze]
+## Uso: godot --headless --path godot --fixed-fps 60 --script res://tests/run.gd -- res://tests/test_rapide_innesto.gd [strada|tutta|ripartenze]
 const SCENA := "res://scenes/sala_principale.tscn"
 
 var _ok := 0
@@ -69,6 +69,8 @@ func _run() -> void:
 	var a := OS.get_cmdline_user_args().slice(1)
 	if a.is_empty() or "strada" in a:
 		await _strada()
+	if a.is_empty() or "tutta" in a:
+		await _tutta()
 	if a.is_empty() or "ripartenze" in a:
 		await _ripartenze()
 	print("TEST rapide innesto: %d ok, %d KO" % [_ok, _ko])
@@ -86,13 +88,18 @@ func _strada() -> void:
 	print("Dopo il risveglio")
 	p.teleport(Vector3(-1.4, -9.0, 46.5))
 	GameState.imposta_luci(GameState.Luci.BLACKOUT)
+	# (il blackout della sala ha i suoi fotogrammi lunghi, e prima viene comunque la scena del risveglio: si aspetta che passi)
+	await passi(120)
 	GameState.snapshot["order"] = 70
 	var t0 := Time.get_ticks_msec()
 	var peggio := 0
 	while not AttesaZone.e_pronta(&"rapide") and Time.get_ticks_msec() - t0 < 60000:
 		var q := Time.get_ticks_msec()
 		await get_tree().process_frame
-		peggio = maxi(peggio, Time.get_ticks_msec() - q)
+		var ms := Time.get_ticks_msec() - q
+		if ms > 25:
+			print("INFO fotogramma da %d ms dopo %d ms (costruisce %s, da chiedere %d)" % [ms, Time.get_ticks_msec() - t0, inn._costruendo, inn._da_chiedere.size()])
+		peggio = maxi(peggio, ms)
 	check(inn.rapide != null, "pronta dopo %.1f s, il fotogramma più lungo %d ms" % [(Time.get_ticks_msec() - t0) / 1000.0, peggio])
 	var risalita := sala.get_node(^"Risalita")
 	check(risalita.get(&"fiume") == null and not bool(risalita.get(&"_in_caricamento")), "il fiume non si carica ancora")
@@ -128,6 +135,27 @@ func _strada() -> void:
 	p.teleport(Vector3(-4.9, -5.3, 60.0))
 	await passi(30)
 	check(inn.rapide == null, "lontano, la zona si libera")
+	check(not inn.porta_t.is_open and inn.porta_t.bloccata and inn._fondi.all(func(f: Node3D) -> bool: return f.visible), "e le porte si richiudono: di la' non c'e' il vuoto")
+
+
+## Da L1 a T senza un teletrasporto, con lei che fa quello che fa.
+func _tutta() -> void:
+	print("Tutta la zona a piedi")
+	GameState.reset_progress()
+	get_tree().change_scene_to_file(SCENA)
+	await _livello()
+	p.teleport(Vector3(7.9, -5.3, 52.96))
+	GameState.imposta_luci(GameState.Luci.BLACKOUT)
+	GameState.snapshot["order"] = 70
+	while not AttesaZone.e_pronta(&"rapide"):
+		await get_tree().process_frame
+	await passi(30)
+	inn.porta_l1.interact(p)
+	await passi(110)
+	var giro := RapideAPiedi.new(inn, p)
+	var e: String = await giro.vai()
+	check(e == "", "da L1 a T " + (e if e != "" else "in %.0f s: %s" % [giro.tempi.values()[-1], giro.tempi]))
+	check(await cammina(Vector3(7.9, -1.8, 45.9)), "fuori, sul pianerottolo T")
 
 
 func _ripartenze() -> void:

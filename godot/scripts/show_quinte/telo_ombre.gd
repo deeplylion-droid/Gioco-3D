@@ -13,7 +13,7 @@ signal colpito(punto: Vector3, litri: float)
 const LARGO := 16.8
 const ALTO := 6.2
 ## Lo strato del telo: le luci di lei che stanno a un palmo dalla stoffa non lo accendono.
-const STRATO := 1 << 6
+const STRATO_TELO := 1 << 6
 const PX := Vector2i(692, 256)
 const SHADER := preload("res://scripts/show_quinte/telo_ombre.gdshader")
 
@@ -48,7 +48,7 @@ func _ready() -> void:
 	mesh.position.y = ALTO * 0.5 + 0.02
 	mesh.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	mesh.extra_cull_margin = 0.6
-	mesh.layers = STRATO   # strati: fuori scena (il nodo è appena nato)
+	mesh.layers = STRATO_TELO   # strati: fuori scena (il nodo è appena nato)
 	materiale = ShaderMaterial.new()
 	materiale.shader = SHADER
 	materiale.set_shader_parameter(&"misura", Vector2(LARGO, ALTO))
@@ -69,7 +69,7 @@ func _ready() -> void:
 	# (niente disco bianco nell'acqua: lo specchio della fossa fa già vedere il telo vero)
 	rimbalzo.light_specular = 0.0
 	rimbalzo.light_energy = 0.0
-	rimbalzo.light_cull_mask = 0xFFFFF & ~STRATO   # strati: fuori scena (il nodo è appena nato)
+	rimbalzo.light_cull_mask = 0xFFFFF & ~STRATO_TELO   # strati: fuori scena (il nodo è appena nato)
 	rimbalzo.visible = false
 	rimbalzo.position = Vector3(0, 2.0, 0.9)
 	rimbalzo.set_meta(&"risveglio_ignora", true)
@@ -118,7 +118,8 @@ func rimanda(chi: StringName, colore: Color, energia: float, x := 0.0) -> void:
 	if tot > 0.003:
 		c /= tot
 		rimbalzo.light_color = Color(c.x, c.y, c.z)
-		rimbalzo.light_energy = tot
+		# (senza nebbia volumetrica l'aria non rimanda niente: il telo deve bastare a far vedere le file)
+		rimbalzo.light_energy = tot * (1.0 if int(Grafica.valore("nebbia")) > 0 else 2.5)
 		rimbalzo.position.x = px / tot
 
 

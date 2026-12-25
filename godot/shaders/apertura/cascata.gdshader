@@ -8,6 +8,8 @@ uniform float tempo = 0.0;
 uniform float seme = 0.0;
 uniform float fuori = 1.0;       // 0 il cuore del getto, 1 il velo che si sfilaccia, 2 gli spruzzi larghi
 uniform vec3 colore_luce : source_color = vec3(0.42, 0.95, 0.86);
+uniform float rada = 0.0;        // 0 piena, 1 sfilacciata: fili staccati che si rompono in gocce
+uniform float storta = 0.3;      // di quanto si piega cadendo (m)
 uniform float lei = 0.0;          // quanta luce di lei c'è dentro
 uniform float battito_giu = -1.0; // dove sta il colpo di luce lungo la colonna (0 in alto, 1 in basso)
 uniform vec3 colore_lei : source_color = vec3(1.0, 0.17, 0.52);
@@ -30,6 +32,7 @@ void vertex() {
 	float n = vn(vec2(UV.x * 7.0, corsa + seme), 7.0) * 0.6 + vn(vec2(UV.x * 15.0, corsa * 2.3 + seme), 15.0) * 0.4;
 	float largo = mix(1.0, 1.0 + 1.5 * pow(giu, 1.5), clamp(fuori, 0.0, 1.0)) + 1.5 * max(fuori - 1.0, 0.0) * giu;
 	VERTEX.xz *= (0.35 + 1.25 * n) * largo;
+	VERTEX.xz += vec2(sin(seme * 5.1), cos(seme * 3.7)) * storta * giu * giu;
 	VERTEX.xz += vec2(sin(giu * 3.4 - tempo * 1.3 + seme), cos(giu * 2.7 - tempo * 1.1 + seme)) * 0.22 * giu;
 }
 void fragment() {
@@ -38,7 +41,9 @@ void fragment() {
 	float corsa = sqrt(giu + 0.02) * 9.0 - tempo * 3.2;
 	float fili = vn(vec2(UV.x * 14.0, corsa * 0.7 + seme), 14.0) * 0.45 + vn(vec2(UV.x * 37.0, corsa * 1.7 + seme * 2.0), 37.0) * 0.35
 			+ vn(vec2(UV.x * 90.0, corsa * 5.0 + seme), 90.0) * 0.20;
-	float soglia = 0.30 + (0.10 + 0.22 * giu) * fuori;
+	float soglia = 0.30 + (0.10 + 0.22 * giu) * fuori + rada * (0.06 + 0.24 * giu);
+	// più è rada, prima si spezza in tratti
+	float tratti = smoothstep(0.25, 0.60, vn(vec2(UV.x * 9.0, sqrt(giu + 0.02) * 16.0 - tempo * 4.1 + seme), 9.0) + 1.0 - rada * smoothstep(0.15, 0.8, giu));
 	float vuoti = smoothstep(soglia, soglia + 0.34, fili);
 	float c = abs(dot(NORMAL, VIEW));
 	float bordo = smoothstep(0.0, 0.75, c);
@@ -50,7 +55,7 @@ void fragment() {
 	BACKLIGHT = vec3(0.10, 0.16, 0.16);
 	float velo = fuori < 0.5 ? 0.25 + 0.75 * vuoti : vuoti * (fuori < 1.5 ? 0.75 : 0.40);
 	// addosso alla camera sfuma: dentro la colonna non si resta davanti a un muro bianco
-	velo *= smoothstep(0.4, 3.0, -VERTEX.z);
+	velo *= smoothstep(0.4, 3.0, -VERTEX.z) * tratti;
 	ALPHA = clamp(velo * forza * bordo * testa, 0.0, 1.0);
 	// la luce che scende dal vetro ci corre dentro, più forte in alto
 	EMISSION = colore_luce * forza * (0.02 + 0.30 * vuoti * vuoti) * (0.12 + 0.88 * exp(-giu * 2.6));

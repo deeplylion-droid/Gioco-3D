@@ -78,20 +78,28 @@ void fragment() {
 	float unghia = 0.0;
 	if (mani && vicino > 0.0) {
 		float nocca = clamp(dita.x, 0.0, 1.0);
-		float da_nocca = 0.011 * sqrt(-log(max(nocca, 0.003)));                                // m dalla giuntura
 		float dorso = smoothstep(0.45, 0.75, dita.z);
 		unghia = smoothstep(0.42, 0.50, dita.y) * smoothstep(0.86, 0.93, dita.z);
-		// le pieghe della pelle sulle nocche, tante e irregolari sul dorso, tre sole sul palmo
-		float piega = pow(0.5 + 0.5 * cos((da_nocca + 0.0060 * (t2.b - 0.5) + 0.004 * (t1.b - 0.5)) * TAU / mix(0.0100, 0.0062, dorso)), 3.0) * smoothstep(0.10, 0.60, nocca);
-		// trent'anni in acqua: i polpastrelli raggrinziti
-		float grinza = smoothstep(0.30, 0.0, texture(trama, r * 15.0).r) * smoothstep(0.10, 0.55, dita.y) * (1.0 - unghia);
+		// le pieghe della pelle sulle giunture (UV: metri dalla giuntura lungo il dito, di traverso): poche, larghe, storte, che
+		// si perdono; una fonda sul palmo, tre o quattro molli sul dorso
+		vec3 o1 = texture(trama, r * 1.7 + 0.21).rgb - 0.5;
+		float s = UV.x + 0.0050 * o1.b + 0.0016 * sin(UV.y * 210.0 + 9.0 * o1.b);
+		float larga = 0.0011;
+		float p0 = exp(-pow(s / (larga * 1.3), 2.0));
+		float p1 = exp(-pow((s - 0.0044) / larga, 2.0)) * smoothstep(-0.25, 0.15, o1.b + 0.25 * sin(UV.y * 130.0));
+		float p2 = exp(-pow((s + 0.0050) / larga, 2.0)) * smoothstep(-0.25, 0.15, 0.25 * sin(UV.y * 170.0 + 2.0) - o1.b);
+		float p3 = exp(-pow((s - 0.0092) / (larga * 1.4), 2.0)) * 0.5;
+		float piega = clamp(p0 + (0.75 * p1 + 0.75 * p2 + p3) * mix(0.35, 1.0, dorso), 0.0, 1.0) * smoothstep(0.42, 0.72, nocca);
+		// trent'anni in acqua: i polpastrelli raggrinziti, a solchi lunghi come il dito
+		float solco = sin(UV.y * 1150.0 + 16.0 * o1.b + 2.2 * sin(UV.x * 160.0));
+		float grinza = smoothstep(0.25, 1.0, solco) * smoothstep(0.25, 0.65, dita.y) * (1.0 - unghia) * (1.0 - dorso);
 		float vena = pow(texture(trama, r * 3.4 + 0.6).g, 2.0) * dorso * (1.0 - nocca) * (1.0 - smoothstep(0.0, 0.2, dita.y));
 		float poro = texture(trama, r * 27.0).b - 0.5;
-		h += -0.0006 * piega - 0.0006 * grinza + 0.0011 * vena + 0.00025 * poro + 0.0009 * unghia;
+		h += -0.0008 * piega - 0.0005 * grinza + 0.0011 * vena + 0.00025 * poro + 0.0009 * unghia;
 		// il sangue sta nelle nocche e nelle punte; le vene sotto pelle, livide
 		col = mix(col, col * vec3(1.22, 0.66, 0.78), 0.65 * max(0.7 * nocca, smoothstep(0.1, 0.8, dita.y)));
 		col = mix(col, col * vec3(0.55, 0.62, 0.95), 0.55 * vena);
-		col *= 1.0 - 0.45 * piega - 0.35 * grinza;
+		col *= 1.0 - 0.30 * piega - 0.22 * grinza;
 		col *= 1.0 + 0.22 * poro;
 		float orlo_unghia = unghia * (1.0 - unghia) * 4.0;
 		col = mix(col, vec3(0.50, 0.40, 0.50), 0.75 * unghia) * (1.0 - 0.6 * orlo_unghia);

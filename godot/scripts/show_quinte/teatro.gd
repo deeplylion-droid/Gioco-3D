@@ -284,6 +284,8 @@ func _palco_e_retro() -> void:
 		p.forma_box(Vector3(0.06, 2.4, 2.6), Vector3(l * (CANALE_X - 0.02), 1.2, CANALE_Z + 1.3), &"barriera")
 	p.box(Vector3(X * 2.0, 0.2, CANALE_Z - Z0), Vector3(0, -0.1, (CANALE_Z + Z0) * 0.5), PezziShow.assi_nere(), &"legno")
 	p.forma_box(Vector3(CANALE_X * 2.0, 2.4, 0.06), Vector3(0, 1.2, CANALE_Z - 0.02), &"barriera")
+	# (dal palco non si cade nel canale: a sipario aperto si gira a sinistra, sulla striscia asciutta)
+	p.forma_box(Vector3(CANALE_X * 2.0, 2.4, 0.06), Vector3(0, 1.2, -2.78), &"barriera")
 	# la scala: 15 gradini da 17,3 cm lungo il muro di fondo, il pianerottolo davanti alla porta
 	var x0 := 0.6
 	for i in 15:
@@ -302,6 +304,11 @@ func _palco_e_retro() -> void:
 	p.tubo(Vector3(xp, USCITA.y + 0.95, Z0 + 1.17), Vector3(xp, USCITA.y + 0.95, Z0 + 1.35), 0.022, PezziShow.ferro())
 	p.forma_box(Vector3(X - xp, 2.4, 0.06), Vector3((X + xp) * 0.5, USCITA.y + 1.2, Z0 + 1.38), &"barriera")
 	p.chiudi(self, "Palco")
+	var quinta := QuintaCheSale.new()
+	quinta.name = "QuintaCheSale"
+	quinta.position = USCITA
+	add_child(quinta)
+	quinta.costruisci(ALTA - USCITA.y)
 	# (il buio oltre la porta della vasca dello show lo mette e lo toglie ZonaVasca)
 
 

@@ -5,6 +5,8 @@ render_mode blend_premul_alpha, depth_draw_never, cull_disabled, fog_disabled, s
 uniform float piede = -29.2;
 /** il vetro rotto: centro nel mondo e raggio (0: intero) */
 uniform vec4 buco = vec4(0.0);
+/** 1: il mare fuori e' spento (chi guarda e' lontano dalle vetrate, MareFuori._process): il vetro si riempie da solo dello stesso mare */
+uniform float mare_pieno = 0.0;     // (non «fondo»: e' una variabile di mare_dentro, e il compilatore prende l'uniform)
 varying vec3 wp;
 varying vec3 wn;
 void vertex() {
@@ -59,6 +61,10 @@ void fragment() {
 		float t = dot(mare_resta(dist), vec3(0.2, 0.4, 0.4));
 		a = 1.0 - (1.0 - a) * t;
 		e = e * t + mare_dentro(CAMERA_POSITION_WORLD, -v / dist, dist, 4, FRAGCOORD.xy);
+	}
+	if (mare_pieno > 0.5) {
+		e += mare_dentro(CAMERA_POSITION_WORLD, -v / dist, 72.0, 10, FRAGCOORD.xy) * (1.0 - a);
+		a = 1.0;
 	}
 	EMISSION = e;
 	ALPHA = a;

@@ -38,7 +38,7 @@ func _vai() -> void:
 	p.input_enabled = false
 	p.water_pack.set_equipped(false, false)
 	sala.serp.ora = sala.serp.tubi["ins_A_tubo_2"]
-	sala.serp._cadi()
+	sala.serp._cadi(sala.serp.ora)
 	sala.serp.ora = {}
 	var o := sala.serp.ombrello
 	o.set_physics_process(false)

@@ -288,12 +288,12 @@ def mucchio(c):
     aperto buttato sopra. Da lontano dice subito «asciugamani», con la riga azzurra."""
     A = K.Mucchio('asciugamano_corridoio')
     cx, cy, _ = c
-    posa = [(0.0, 0.0, 0.0, 0.10), (0.025, 0.012, 0.0, -0.16), (0.01, 0.02, 0.0, 0.30), (-0.03, 0.01, 0.0, -0.05)]
+    posa = [(0.0, 0.0, 0.0, 0.12), (0.030, 0.016, 0.0, -0.20), (0.005, 0.030, 0.0, 0.34), (-0.040, 0.010, 0.0, -0.09)]
     z = 0.0
     for i, (dx, dy, _z, a) in enumerate(posa):
-        K.asciugamano_piegato(A, Vector((cx + dx, cy + dy, z)), 0.40, 0.27, 0.062, a, 40 + i); z += 0.060
+        K.asciugamano_morbido(A, Vector((cx + dx, cy + dy, z)), 0.42, 0.28, 0.066, a, 40 + i, 'stoffa_terra', giu=0.004 + 0.006 * i); z += 0.056
     for i, (dx, dy, a, rx) in enumerate(((0.36, 0.10, 0.9, 0.0), (0.30, 0.20, 0.25, 0.10), (-0.38, 0.06, -0.7, 0.0))):
-        K.asciugamano_piegato(A, Vector((cx + dx, cy + dy, rx * 0.62)), 0.40, 0.27, 0.058, a, 60 + i)
+        K.asciugamano_morbido(A, Vector((cx + dx, cy + dy, rx * 0.56)), 0.42, 0.28, 0.060, a, 60 + i, 'stoffa_terra', giu=0.008)
     # quello aperto: ricade sulla pila e finisce a terra a pieghe
     top = z
     def fn(s, t):
@@ -306,8 +306,13 @@ def mucchio(c):
             y = -0.21 - 0.10 * (giu / top) - max(0, k - top) * 0.75
             zz = max(0.010, top + 0.012 - giu)
         w = 0.022 * math.sin(u * 26 + 2 * t) * min(1, max(0, v - 0.2) * 3) + 0.012 * K.rum(u * 7, v * 6, 3)
-        return Vector((cx + 0.04 + u * (1 + 0.15 * t) + 0.05 * t, cy + y * -1 + w * 0.7, zz + abs(w) * (1 if zz < 0.05 else 0.3)))
-    A.griglia('stoffa_spugna', fn, 34, 46, lambda s, t: (s * 0.62, t * 1.05), (0, 0, 0, 0))
+        # ai lati della pila ricade, e sopra segue le pieghe di sotto
+        alto = max(0.0, min(1.0, (zz - 0.03) / 0.10))
+        oltre = max(0.0, abs(u) - 0.185) * alto
+        uu = math.copysign(abs(u) - oltre * 0.72, u)
+        zz = max(0.010, zz - oltre * 0.95 + alto * (0.016 * K.rum(u * 6, v * 5, 8) - 0.012 * math.exp(-(u / 0.10) ** 2)))
+        return Vector((cx + 0.04 + uu * (1 + 0.15 * t) + 0.05 * t + 0.03 * alto * (v - 0.2), cy + y * -1 + w * 0.7, zz + abs(w) * (1 if zz < 0.05 else 0.5)))
+    A.griglia('stoffa_terra', fn, 34, 46, lambda s, t: (s * 0.62, t * 1.05), (0, 0, 0, 0))
     base = len(A.v) - 35 * 47
     for j in range(47):
         if 41 <= j <= 43:

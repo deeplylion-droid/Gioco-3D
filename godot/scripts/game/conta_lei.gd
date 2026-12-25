@@ -33,6 +33,10 @@ const _RICORDI := preload("res://scripts/game/stato_lei.gd")
 var acqua: AcquaDiLei
 var uscita: Node3D
 var ripari: Array[Node3D] = []
+## Dove guarda quando affiora (INF: verso di te). Il petto non si gira più: solo la luce.
+var davanti := Vector3.INF
+## Dopo quante volte di fila nello stesso riparo te lo porta via. L'ultimo riparo non lo toglie mai.
+var porta_via_dopo := 3
 var fase := Fase.FERMA
 var giro := 0
 var volte := 0
@@ -72,7 +76,7 @@ func smetti() -> void:
 		return
 	if faro and is_instance_valid(faro):
 		faro.spegni(0.2)
-	if AcquaDiLei._lei and AcquaDiLei._lei.vivo:
+	if is_instance_valid(AcquaDiLei._lei) and AcquaDiLei._lei.vivo:
 		AcquaDiLei._lei.vivo.lascia(&"luce")
 	acqua.immergi()
 	_vai(Fase.FINITA)
@@ -84,6 +88,11 @@ func conta_adesso() -> bool:
 	return fase == Fase.CONTA
 
 
+## Lei è di tutte le acque: se un'altra zona se la porta via (e la libera), si ricomincia da quando affiora.
+func _c_e() -> bool:
+	return is_instance_valid(AcquaDiLei._lei) and (is_instance_valid(faro) or fase in [Fase.SOTTO, Fase.ADDOSSO])
+
+
 func _vai(f: Fase) -> void:
 	fase = f
 	_t = 0.0
@@ -93,11 +102,14 @@ func _physics_process(delta: float) -> void:
 	var p := GameState.player
 	if fase in [Fase.FERMA, Fase.FINITA] or p == null or not is_instance_valid(p) or GameState.is_dying:
 		return
+	if fase != Fase.AFFIORA and not _c_e():
+		_vai(Fase.AFFIORA)
+		return
 	_t += delta
 	match fase:
 		Fase.AFFIORA:
 			if acqua.fase == AcquaDiLei.Fase.LONTANA:
-				acqua.affiora(uscita, p.global_position)
+				acqua.affiora(uscita, davanti if davanti.is_finite() else p.global_position)
 			elif acqua.fase == AcquaDiLei.Fase.AFFIORA and _t >= 2.2:
 				_comincia_a_contare()
 		Fase.CONTA:
@@ -254,7 +266,7 @@ func _cerca(delta: float, p: Player) -> void:
 		m[1] = 3.0
 		AcquaDiLei._lei.pausa.inclinata = 1.0
 		AcquaDiLei._lei.pausa.adesso()
-		if int(sospetti.get(r, 0)) >= 3:
+		if int(sospetti.get(r, 0)) >= porta_via_dopo and ripari.size() > 1:
 			_porta_via(r, p)
 		else:
 			Audio.suona(&"lei_cucu", faro.global_position)
@@ -297,7 +309,7 @@ func _porta_via(r: Node3D, p: Player) -> void:
 	var lei := AcquaDiLei._lei
 	var segni := lei.gesto(&"manata", &"affacciata")
 	get_tree().create_timer(float(segni.get("colpo", 0.46)), false).timeout.connect(func() -> void:
-		if not is_instance_valid(r) or not is_inside_tree():
+		if not is_instance_valid(r) or not is_instance_valid(p) or not is_inside_tree():
 			return
 		Audio.suona(&"lei_manata", o)
 		riparo_tolto.emit(r)

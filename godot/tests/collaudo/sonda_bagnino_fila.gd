@@ -1,6 +1,6 @@
 extends Node
 ## Il bagnino in fila contro le transenne vere: per ogni posizione di lato e ogni giro, quanti vertici della pelle finiscono dentro una forma di
-## collisione (oltre 1 cm), nel momento peggiore del respiro, e quanto passaggio resta a destra. Uso: godot --headless ... -- <questo>
+## collisione (x: quanti) o, se nessuno, quanti centimetri restano a destra fra la pelle e le transenne nel punto più stretto. Uso: godot --headless ... -- <questo>
 
 const F := preload("res://scripts/risalita/fiume_gioco.gd")
 
@@ -55,13 +55,24 @@ func _run() -> void:
 	var spazio := casa.get_world_3d().direct_space_state
 	var q := PhysicsPointQueryParameters3D.new()
 	q.collision_mask = 0xffffffff
+	var c := PhysicsShapeQueryParameters3D.new()
+	var cap := CapsuleShape3D.new()
+	cap.height = 1.75
+	c.shape = cap
+	c.collision_mask = 0xffffffff
 	if GameState.player:
 		q.exclude = [GameState.player.get_rid()]
+		c.exclude = q.exclude
+	# (i punti della pelle in pianta, sotto 1,85 m, per la larghezza vera del passaggio)
+	var piante := {}
+	for p in punti:
+		if p.y > 0.1 and p.y < 1.85:
+			piante[Vector2i(roundi(p.x * 50.0), roundi(p.z * 50.0))] = true
 	var base := BagninoInFila.posto()
-	for lungo: float in [-0.6, -0.3, 0.0, 0.3]:
-		for giro: float in [-20.0, -10.0, 0.0, 10.0, 20.0]:
+	for lungo: float in [-0.8, -0.6, -0.4, -0.2, 0.0, 0.2, 0.4]:
+		for giro: float in [-8.0, 0.0, 8.0]:
 			var r := "lungo %5.1f giro %5.0f:" % [BagninoInFila.LUNGO + lungo, giro]
-			for lato: float in [-0.2, -0.1, 0.0, 0.1, 0.2, 0.3]:
+			for lato: float in [-0.25, -0.2, -0.15, -0.1, -0.05, 0.0, 0.05, 0.1]:
 				var destra := -base.basis.x
 				var t := casa.global_transform * Transform3D(base.basis.rotated(Vector3.UP, deg_to_rad(giro)), base.origin + destra * (lato - BagninoInFila.DI_LATO) + base.basis.z * lungo)
 				var n := 0
@@ -71,6 +82,28 @@ func _run() -> void:
 					q.position = t * p
 					if not spazio.intersect_point(q, 1).is_empty():
 						n += 1
-				r += "  %5.1f=%-4d" % [lato, n]
+				if n > 0:
+					r += "  %5.2f=x%-4d" % [lato, n]
+					continue
+				# quanto è largo il passaggio più stretto fra la pelle e le transenne, da 1 m dietro a 1 m davanti
+				var stretto := INF
+				var fatto := true
+				for z10 in range(-10, 11):
+					var z := z10 * 0.1
+					var fianco := -INF
+					for g: Vector2i in piante:
+						if absf(g.y * 0.02 - z) < 0.06:
+							fianco = maxf(fianco, -g.x * 0.02)
+					if fianco == -INF:
+						continue
+					var largo := 0.0
+					cap.radius = 0.02
+					while largo < 2.0:
+						c.transform = Transform3D(Basis.IDENTITY, t * Vector3(-(fianco + 0.04 + largo), 1.0, z))
+						if not spazio.intersect_shape(c, 1).is_empty():
+							break
+						largo += 0.02
+					stretto = minf(stretto, largo)
+				r += "  %5.2f=%4.0fcm" % [lato, stretto * 100.0]
 			print(r)
 	get_tree().quit()

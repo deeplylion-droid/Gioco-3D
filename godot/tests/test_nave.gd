@@ -162,9 +162,11 @@ func _onda() -> void:
 	var massimo := 0.0
 	var minimo := 0.0
 	var salto := 0.0
+	var sopra := 0
 	var prima: float = Nave.gradi
 	for i in 60 * 10:
 		await _passi(1)
+		sopra += 1 if Nave.onda_sopra() >= 0.0 else 0
 		massimo = maxf(massimo, Nave.gradi)
 		minimo = minf(minimo, Nave.gradi)
 		salto = maxf(salto, absf(Nave.gradi - prima))
@@ -172,6 +174,7 @@ func _onda() -> void:
 	Nave.onda.disconnect(f)
 	check(fasi == [&"annuncio", &"vuoto", &"colpo", &"coda", &"fine"], "le fasi, in ordine")
 	check(massimo > 5.0 and minimo < -6.0, "da una parte e poi dall'altra (%.1f, %.1f)" % [massimo, minimo])
+	check(sopra > 54 and sopra < 78, "sopra la cupola passa e se ne va, circa un secondo (%d fotogrammi su 60)" % sopra)
 	check(salto < 0.5, "senza scatti (%.2f gradi in un fotogramma)" % salto)
 	check(absf(Nave.u - Nave.angolo()) < 0.001, "poi torna in fase")
 	check(not Nave.grande_onda(), "non due in sei minuti")
