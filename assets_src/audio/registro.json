@@ -3729,6 +3729,56 @@
   "lufs": -25.7,
   "lufs_max": -18.0
  },
+ "fiume/gommone_roccia_01": {
+  "file": "res://audio/fiume/gommone_roccia_01.ogg",
+  "canali": 1,
+  "durata": 1.2,
+  "loop": false,
+  "fonte": "sintesi",
+  "nota": "rapide: la gomma tesa che tocca lo scoglio",
+  "lufs": -25.6,
+  "lufs_max": -21.0
+ },
+ "fiume/gommone_roccia_02": {
+  "file": "res://audio/fiume/gommone_roccia_02.ogg",
+  "canali": 1,
+  "durata": 1.2,
+  "loop": false,
+  "fonte": "sintesi",
+  "nota": "rapide: la gomma tesa che tocca lo scoglio",
+  "lufs": -25.2,
+  "lufs_max": -21.0
+ },
+ "fiume/gommone_roccia_03": {
+  "file": "res://audio/fiume/gommone_roccia_03.ogg",
+  "canali": 1,
+  "durata": 1.2,
+  "loop": false,
+  "fonte": "sintesi",
+  "nota": "rapide: la gomma tesa che tocca lo scoglio",
+  "lufs": -28.2,
+  "lufs_max": -21.0
+ },
+ "fiume/gorgoglio_bambu_01": {
+  "file": "res://audio/fiume/gorgoglio_bambu_01.ogg",
+  "canali": 1,
+  "durata": 5.0,
+  "loop": false,
+  "fonte": "sintesi",
+  "nota": "rapide: l'acqua che corre in una canna di bambù",
+  "lufs": -24.0,
+  "lufs_max": -19.2
+ },
+ "fiume/gorgoglio_bambu_02": {
+  "file": "res://audio/fiume/gorgoglio_bambu_02.ogg",
+  "canali": 1,
+  "durata": 5.0,
+  "loop": false,
+  "fonte": "sintesi",
+  "nota": "rapide: l'acqua che corre in una canna di bambù",
+  "lufs": -24.0,
+  "lufs_max": -19.1
+ },
  "fiume/lei_mano_vinile": {
   "file": "res://audio/fiume/lei_mano_vinile.ogg",
   "canali": 1,
@@ -6759,6 +6809,16 @@
   "lufs": -31.1,
   "lufs_max": -24.0
  },
+ "interfaccia/affondo_nero": {
+  "file": "res://audio/interfaccia/affondo_nero.ogg",
+  "canali": 1,
+  "durata": 20.0,
+  "loop": false,
+  "fonte": "sintesi",
+  "nota": "il nero in cui entra la sala: l'acqua che si chiude, le bolle, il cuore che rallenta (20 s, già montato)",
+  "lufs": -22.0,
+  "lufs_max": -13.0
+ },
  "interfaccia/canto_chiuso": {
   "file": "res://audio/interfaccia/canto_chiuso.ogg",
   "canali": 1,
@@ -8479,6 +8539,46 @@
   "lufs": -35.5,
   "lufs_max": -29.0
  },
+ "lei/lei_sale_scarico_01": {
+  "file": "res://audio/lei/lei_sale_scarico_01.ogg",
+  "canali": 1,
+  "durata": 0.74,
+  "loop": false,
+  "fonte": "sintesi",
+  "nota": "torre: lei che sale nello scarico, una spinta",
+  "lufs": -25.3,
+  "lufs_max": -21.0
+ },
+ "lei/lei_sale_scarico_02": {
+  "file": "res://audio/lei/lei_sale_scarico_02.ogg",
+  "canali": 1,
+  "durata": 0.74,
+  "loop": false,
+  "fonte": "sintesi",
+  "nota": "torre: lei che sale nello scarico, una spinta",
+  "lufs": -25.1,
+  "lufs_max": -21.0
+ },
+ "lei/lei_sale_scarico_03": {
+  "file": "res://audio/lei/lei_sale_scarico_03.ogg",
+  "canali": 1,
+  "durata": 0.74,
+  "loop": false,
+  "fonte": "sintesi",
+  "nota": "torre: lei che sale nello scarico, una spinta",
+  "lufs": -26.0,
+  "lufs_max": -21.0
+ },
+ "lei/lei_sale_scarico_04": {
+  "file": "res://audio/lei/lei_sale_scarico_04.ogg",
+  "canali": 1,
+  "durata": 0.74,
+  "loop": false,
+  "fonte": "sintesi",
+  "nota": "torre: lei che sale nello scarico, una spinta",
+  "lufs": -25.8,
+  "lufs_max": -21.0
+ },
  "lei/lei_sbuca": {
   "file": "res://audio/lei/lei_sbuca.ogg",
   "canali": 1,
@@ -10188,6 +10288,36 @@
   "nota": "",
   "lufs": -30.0,
   "lufs_max": -24.2
+ },
+ "torre/conta_scafo_01": {
+  "file": "res://audio/torre/conta_scafo_01.ogg",
+  "canali": 1,
+  "durata": 2.6,
+  "loop": false,
+  "fonte": "sintesi",
+  "nota": "la conta della torre: un colpo sullo scafo",
+  "lufs": -25.4,
+  "lufs_max": -16.7
+ },
+ "torre/conta_scafo_02": {
+  "file": "res://audio/torre/conta_scafo_02.ogg",
+  "canali": 1,
+  "durata": 2.6,
+  "loop": false,
+  "fonte": "sintesi",
+  "nota": "la conta della torre: un colpo sullo scafo",
+  "lufs": -25.4,
+  "lufs_max": -16.4
+ },
+ "torre/conta_scafo_03": {
+  "file": "res://audio/torre/conta_scafo_03.ogg",
+  "canali": 1,
+  "durata": 2.6,
+  "loop": false,
+  "fonte": "sintesi",
+  "nota": "la conta della torre: un colpo sullo scafo",
+  "lufs": -25.5,
+  "lufs_max": -16.6
  },
  "torre/flash_condensatore": {
   "file": "res://audio/torre/flash_condensatore.ogg",

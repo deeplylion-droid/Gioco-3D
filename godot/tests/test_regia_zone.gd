@@ -4,8 +4,9 @@ extends Node
 
 const ZONE := {
 	"fiume": ["res://scenes/risalita/fiume.tscn", [&"fiume_teste", &"fiume_festa", &"fiume_scatolone"]],
-	"infermeria": ["res://scenes/risalita/infermeria.tscn", [&"infermeria_attesa", &"infermeria_giostrina", &"infermeria_cavallo"]],
+	"infermeria": ["res://scenes/risalita/infermeria.tscn", [&"infermeria_attesa", &"infermeria_giostrina", &"infermeria_cavallo", &"infermeria_tenda"]],
 	"pozze": ["res://scenes/risalita/stanza_pozze.tscn", [&"pozze_cerchi"]],
+	"rapide": ["res://scenes/rapide/rapide.tscn", [&"rapide_ciabattine"]],
 	"torre": ["res://scenes/sala/torre/sala_torre.tscn", [&"torre_pallone"]],
 }
 var _ok := 0
@@ -35,6 +36,8 @@ func _run() -> void:
 		g.set_physics_process(false)
 		g.camera.make_current()
 		await _passi(420)
+		if casa is RapideGioco:
+			(casa as RapideGioco).progresso = 4
 		Regista.attivo = true
 		Regista.azzera()
 		var ci := {}
@@ -62,6 +65,13 @@ func _run() -> void:
 			var manca := absf(rad_to_deg(wrapf(atan2(v.x, v.z) - n.global_rotation.y, -PI, PI)))
 			check(manca < 95.0, "%s: guardano dalla tua parte (mancano %d gradi)" % [d[0], int(manca)])
 		await _passi(200)
+		if nome == "infermeria":
+			var c := casa.find_child("CerottoOrsetto", true, false) as MeshInstance3D
+			var orso := Vista.ingombro(casa.get_node(^"orsetto_N") as Node3D)
+			check(c != null and orso.grow(0.02).has_point(c.global_position), "il cerotto è sull'orsetto")
+			await _passi(900)
+			check(c.visible, "dopo la tenda ce l'ha")
+			check((casa.get_node(^"tenda_binario_B") as Node3D).rotation.is_equal_approx(Vector3(0, PI * 0.5, 0)), "e la tenda è com'era")
 		Regista.attivo = false
 		radice.queue_free()
 		await _passi(20)

@@ -43,7 +43,7 @@ const REGIE := {"res://scenes/sala_principale.tscn": "res://scripts/regia/regia_
 ## Le zone che entrano dopo, a pezzi: la loro scena -> la funzione di RegiaZone coi loro eventi.
 const ZONE := {"res://scenes/risalita/fiume.tscn": &"fiume", "res://scenes/risalita/infermeria.tscn": &"infermeria",
 	"res://scenes/risalita/stanza_pozze.tscn": &"pozze", "res://scenes/sala/torre/sala_torre.tscn": &"torre",
-	"res://scenes/sala/sottomarino/sala_sottomarino.tscn": &"tunnel"}
+	"res://scenes/sala/sottomarino/sala_sottomarino.tscn": &"tunnel", "res://scenes/rapide/rapide.tscn": &"rapide"}
 const VISTI_PRIMA := "user://regia_visti.json"
 ## Quanto si abbassano pioggia, vento e mare nell'attesa e nel respiro (dB).
 const FONDI := {Stato.ATTESA: -6.0, Stato.COLPO: -6.0, Stato.FINTA: -6.0, Stato.RESPIRO: -3.0}
