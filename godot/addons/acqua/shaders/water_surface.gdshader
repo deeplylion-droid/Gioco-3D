@@ -107,9 +107,11 @@ uniform vec4 ricordo_onda = vec4(1.0, 0.0, -1000.0, -1000.0);
 uniform float ricordo = 0.0;
 uniform float ricordo_cresta = 0.0;
 /** La scatola su cui sta il ricordo (il bordo della vasca, dove siedono) e il punto da cui è stato visto. */
-uniform vec3 ricordo_min = vec3(-7.0, -2.3, -13.0);
+uniform vec3 ricordo_min = vec3(-7.0, -0.1, -13.0);
 uniform vec3 ricordo_max = vec3(7.0, 11.5, 5.2);
-uniform vec3 ricordo_da = vec3(0.0, -0.55, 0.35);
+uniform vec3 ricordo_da = vec3(0.0, 0.45, 0.35);
+/** La quota del pelo di allora: la piscina era piena, e nel riflesso i muri della vasca non c'erano. */
+uniform float ricordo_pelo = 0.0;
 uniform float planar_distortion : hint_range(0.0, 0.5) = 0.08;
 /** Riflessi allungati in verticale (frazione dell'altezza dello schermo): le scie delle luci
  *  sull'acqua increspata. 0 = riflesso netto. */
@@ -244,6 +246,7 @@ vec2 ricordo_onde(vec2 xz) {
 }
 
 vec3 ricordo_specchia(vec3 wp, vec3 dir, float rough) {
+	wp.y = ricordo_pelo;
 	vec3 inv = 1.0 / (dir + vec3(1e-5));
 	vec3 t = max((ricordo_max - wp) * inv, (ricordo_min - wp) * inv);
 	vec3 d = normalize(wp + dir * max(min(min(t.x, t.y), t.z), 0.0) - ricordo_da);
@@ -398,7 +401,7 @@ void fragment() {
 	s *= 1.0 - quiete;
 	// dietro l'onda l'acqua si distende, ma non si ferma: ferma vuol dire lei
 	float rammenta = ricordo_qui(wp.xz);
-	s *= 1.0 - 0.72 * rammenta;
+	s *= 1.0 - 0.9 * rammenta;
 	s += ricordo_onda.xy * ricordo_onde(wp.xz).y;
 	s += nave_giu.xz / max(-nave_giu.y, 0.2) * onde_pende;
 	float e = 0.03;
@@ -508,9 +511,11 @@ void fragment() {
 
 		float lei_specchio = 0.0;
 		vec3 lei_colore = vec3(0.0);
+		vec3 allora = vec3(0.0);
 		if (rammenta > 0.0) {
-			vec3 allora = ricordo_specchia(wp, rdir_w, ruvida) * ricordo;
-			refl = mix(refl, allora, rammenta);
+			// (nell'emissione come il doppio di lei: un riflesso vero, visto dall'alto, sarebbe il 3% e non si leggerebbe)
+			allora = ricordo_specchia(wp, rdir_w, ruvida) * ricordo * mix(0.75, 1.3, fres);
+			refl *= 1.0 - rammenta;
 		}
 		if (doppio > 0.0) {
 			// sotto gli anelli arriva a pezzi; nel fiato si ricompone da sola
@@ -567,6 +572,7 @@ void fragment() {
 			}
 		}
 		// dove c'è lei lo specchio vince sul fondo: anche in un'acqua chiara si legge
+		EMISSION = mix(EMISSION, EMISSION * 0.25 + allora, rammenta);
 		EMISSION = mix(EMISSION, EMISSION * 0.2 + lei_colore, lei_specchio);
 		RADIANCE = vec4(refl * reflection_strength * (1.0 - riflesso_in_emissione), 1.0);
 		EMISSION += refl * reflection_strength * fres * (1.0 - cover) * riflesso_in_emissione;

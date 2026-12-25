@@ -5,10 +5,12 @@ extends Node
 ## Uso: RISOLUZIONE=320x180 tools/scatto_sicuro.sh res://tools/cuoci_ricordo_acqua.gd <file.png> [lato]
 
 const SPOT := "res://scenes/spot/sala_spot.tscn"
-## Il centro della pozza e quanto sopra il suo pelo (-1,5) sta l'occhio.
-const DA := Vector3(0.0, -0.55, 0.35)
+## Il centro della piscina, poco sopra il pelo di allora: era piena fino al bordo (quota 0).
+const DA := Vector3(0.0, 0.45, 0.35)
 ## Sette posti sul bordo a sud (z 5): uno resta vuoto.
-const POSTI := [-2.7, -1.8, -0.9, 0.0, 0.9, 1.8, 2.7]
+const POSTI := [-3.9, -2.6, -1.3, 0.0, 1.3, 2.6, 3.9]
+## Nel ricordo sono più grandi del vero: dalla spiaggia stanno a 13 metri e devono leggersi.
+const GRANDI := 1.5
 const CHI := [2, 5, 0, 1, -1, 3, 4]
 
 
@@ -32,12 +34,13 @@ func _run() -> void:
 	var acqua := sala.find_child("AcquaOnde", true, false) as Node3D
 	if acqua:
 		acqua.visible = false
+	seed(7)
 	var i := 0
 	for x: float in POSTI:
 		if CHI[i] >= 0:
 			var b := AttoreFinale.crea(CHI[i])
 			sala.add_child(b)
-			b.global_transform = Transform3D(Basis(Vector3.UP, PI + randf_range(-0.12, 0.12)), Vector3(x, 0.02, 5.22))
+			b.global_transform = Transform3D(Basis(Vector3.UP, PI + randf_range(-0.12, 0.12)).scaled(Vector3.ONE * GRANDI), Vector3(x, 0.02, 5.22))
 			for p in b.pose:
 				p.giu = 1.0
 				p.mira = DA
@@ -63,6 +66,21 @@ func _run() -> void:
 	env.ssr_enabled = false
 	env.volumetric_fog_enabled = false
 	env.adjustment_enabled = false
+	# il ricordo ha una luce sua, d'oro: la sala dello spot conta sull'esposizione della sua camera, qui non c'è
+	env.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
+	env.ambient_light_color = Color(1.0, 0.70, 0.40)
+	env.ambient_light_energy = 0.22
+	env.sdfgi_enabled = false
+	for l: Array in [[Vector3(-9, 4.5, 16.5), 9.0, 14.0], [Vector3(9, 4.5, 16.5), 9.0, 14.0], [Vector3(-17, 4, 2), 8.0, 14.0],
+			[Vector3(17, 4, 2), 8.0, 14.0], [Vector3(0, 9, 0), 5.0, 26.0], [Vector3(0, 2.4, 2.6), 5.0, 9.0]]:
+		var o := OmniLight3D.new()
+		o.light_color = Color(1.0, 0.72, 0.38)
+		o.light_energy = l[1]
+		o.omni_range = l[2]
+		o.omni_attenuation = 0.8
+		o.shadow_enabled = false
+		sala.add_child(o)
+		o.global_position = l[0]
 	cam.environment = env
 	cam.global_position = DA
 	for k in 12:
@@ -82,6 +100,9 @@ func _run() -> void:
 		print("faccia ", f)
 		f += 1
 	striscia.save_png(a[1])
+	for b in sala.get_children():
+		if b is AttoreFinale:
+			print(b.name, " ", b.global_position, " ossa ", b.pose.size(), " visibile ", b.corpo.is_visible_in_tree())
 	print("salvato ", a[1])
 	print("memoria massima del processo")
 	OS.kill(OS.get_process_id())

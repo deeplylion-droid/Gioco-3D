@@ -21,6 +21,7 @@ func _run() -> void:
 	_stati()
 	await _specchio_vero()
 	await _doppio()
+	await _ricordo()
 	await _masse()
 	print("RISULTATO: %d controlli ok, %d falliti" % [_ok, _no])
 	get_tree().quit(1 if _no > 0 else 0)
@@ -174,6 +175,44 @@ func _doppio() -> void:
 	s.queue_free()
 	w.queue_free()
 	await get_tree().process_frame
+	await get_tree().process_frame
+
+
+func _ricordo() -> void:
+	print("L'acqua ricorda")
+	var w := WaterBody.new()
+	w.size = Vector2(6, 4)
+	w.level = 0.0
+	w.bottom = -1.0
+	w.capture_env_cubemap = false
+	add_child(w)
+	LinguaAcqua.segno(S.CE, Vector3(0, -0.6, 0))
+	check(not RicordoAcqua.passa(w), "con lei nell'acqua niente ricordi")
+	LinguaAcqua.segno(S.CALMA)
+	check(RicordoAcqua.passa(w, Vector2(0, -1)) and not RicordoAcqua.passa(w), "ne passa uno, e uno solo per volta")
+	var r: RicordoAcqua = w.get_node(^"Ricordo")
+	var finito := [false]
+	r.passato.connect(func(): finito[0] = true)
+	var massimo := 0.0
+	var t := 0.0
+	while is_instance_valid(r) and t < 20.0:
+		massimo = maxf(massimo, r.quanta())
+		await get_tree().process_frame
+		t += 1.0 / 60.0
+	check(finito[0] and massimo == 1.0, "la vasca ricorda tutta, poi l'onda se lo riprende (%.1f s)" % t)
+	check(w.luce_ricordo == Color(0, 0, 0) and w.material.get_shader_parameter(&"ricordo") == 0.0, "e non resta niente acceso")
+	RicordoAcqua.passa(w)
+	r = w.get_node(^"Ricordo")
+	for i in 120:
+		await get_tree().process_frame
+	LinguaAcqua.segno(S.ARRIVA, Vector3(0, -0.6, 0))
+	t = 0.0
+	while is_instance_valid(r) and t < 20.0:
+		await get_tree().process_frame
+		t += 1.0 / 60.0
+	check(t < 3.0, "se arriva lei il ricordo se ne va in fretta (%.1f s)" % t)
+	LinguaAcqua.segno(S.CALMA)
+	w.queue_free()
 	await get_tree().process_frame
 
 

@@ -14,12 +14,15 @@ signal passato
 const CUBO := "res://addons/acqua/textures/ricordo_piscina.png"
 ## m/s della cresta; quanti metri di ricordo le vengono dietro; quanto è alta (m).
 const VELOCE := 2.6
-const LUNGO := 9.0
+const LUNGO := 14.0
 const CRESTA := 0.11
-const FORZA := 2.2
+const FORZA := 1.0
 ## La luce di allora sui muri e sui soffitti.
-const ORO := Color(1.0, 0.74, 0.38)
-const ORO_FORZA := 0.35
+const ORO := Color(1.0, 0.52, 0.2)
+const ORO_FORZA := 1.3
+## La luce vera che sale dal pelo: arriva dove le vene non arrivano (energia, portata in m).
+const LUCE := 7.0
+const LUCE_PORTATA := 18.0
 
 static var attivo := true
 
@@ -27,6 +30,7 @@ var _massa: WaterBody
 var _fronte := 0.0
 var _mezza := 0.0
 var _verso := Vector2.DOWN
+var _luce: OmniLight3D
 
 
 static func passa(massa: WaterBody, verso := Vector2(0, -1)) -> bool:
@@ -45,6 +49,14 @@ func _ready() -> void:
 	_mezza = absf(_verso.x) * _massa.size.x * 0.5 + absf(_verso.y) * _massa.size.y * 0.5
 	_fronte = -_mezza - 1.0
 	_massa.material.set_shader_parameter(&"ricordo_tex", load(CUBO))
+	_luce = OmniLight3D.new()
+	_luce.light_color = ORO
+	_luce.omni_range = LUCE_PORTATA
+	_luce.omni_attenuation = 1.1
+	_luce.shadow_enabled = false
+	_luce.light_specular = 0.2
+	_luce.light_energy = 0.0
+	add_child(_luce)
 	_scrivi()
 
 
@@ -72,6 +84,11 @@ func _scrivi() -> void:
 	# la cresta nasce e muore ai bordi, non sbuca dal muro già alta
 	m.set_shader_parameter(&"ricordo_cresta", CRESTA * smoothstep(-_mezza - 1.0, -_mezza + 1.0, _fronte))
 	_massa.luce_ricordo = ORO * (ORO_FORZA * quanta())
+	# in mezzo al pezzo di vasca che ricorda, poco sopra il pelo
+	var meta := (minf(_fronte, _mezza) + maxf(_fronte - LUNGO, -_mezza)) * 0.5
+	var c := _massa.global_position
+	_luce.global_position = Vector3(c.x + _verso.x * meta, _massa.level + 0.9, c.z + _verso.y * meta)
+	_luce.light_energy = LUCE * quanta()
 
 
 func _spegni() -> void:
