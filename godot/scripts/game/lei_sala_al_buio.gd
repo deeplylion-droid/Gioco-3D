@@ -148,7 +148,7 @@ func _physics_process(_delta: float) -> void:
 	if stato != Stato.FINITO:
 		acqua.pelo = vasca_grande.get_surface_global_y()
 	var d_fossa := AcquaDiLei._in_pianta(p.global_position, lei_sbuca.punto_sbuca.global_position) \
-			if lei_sbuca != null and lei_sbuca.punto_sbuca != null else INF
+			if is_instance_valid(lei_sbuca) and lei_sbuca.punto_sbuca != null else INF
 	var vicino_fossa := d_fossa <= distanza_fossa or (d_fossa <= distanza_fossa_lontano and _lontano_dal_bordo(p))
 	_aggiorna_luce_fossa(_delta)
 	var in_sala := zona.has_point(p.global_position)
@@ -157,7 +157,7 @@ func _physics_process(_delta: float) -> void:
 	match stato:
 		Stato.ATTESA:
 			# la fossa c'è già stata (ripartendo da un checkpoint dopo, o con Continua): lei se n'è andata, niente giro
-			if lei_sbuca and (lei_sbuca.fase == LeiSbuca.Fase.FUGA or lei_sbuca.fase == LeiSbuca.Fase.FINITA):
+			if is_instance_valid(lei_sbuca) and (lei_sbuca.fase == LeiSbuca.Fase.FUGA or lei_sbuca.fase == LeiSbuca.Fase.FINITA):
 				stato = Stato.FINITO
 				acqua.lascia()
 				acqua.abilitata = false

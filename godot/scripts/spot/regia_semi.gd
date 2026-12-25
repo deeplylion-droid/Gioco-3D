@@ -64,11 +64,15 @@ func _run() -> void:
 	var regia: Node = (load("res://scripts/spot/regia_spot.gd") as GDScript).new()
 	regia.set(&"_cam", cam)
 	for i in 12:
+		if not is_inside_tree():
+			return
 		await get_tree().process_frame
 	for f in range(0, pezzo[3], ogni):
 		var t: float = (pezzo[2] + (0 if pezzo[4] else f)) / 30.0
 		regia.call(&"_camera", inq["camera"], t, null)
 		festa.a_tempo(f / 30.0, pezzo[1])
+		if not is_inside_tree():
+			return
 		await get_tree().process_frame
 		await get_tree().process_frame
 		await RenderingServer.frame_post_draw

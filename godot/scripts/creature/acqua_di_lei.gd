@@ -459,6 +459,13 @@ func _sotto(q: Node3D) -> Vector3:
 # --- Ogni fotogramma ---------------------------------------------------------------------------------------------
 
 func _physics_process(delta: float) -> void:
+	# (stava sotto uno specchio di un'altra zona, e quella zona è stata tolta: se ne va anche da qui, e si ricrea)
+	if fase != Fase.LONTANA and not is_instance_valid(_lei):
+		_assicura_lei()
+		_cambia(Fase.LONTANA)
+		if _proprietaria == self:
+			_proprietaria = null
+		return
 	_t += delta
 	var p := GameState.player
 	# nessuno specchio tiene lei da lontano: col giocatore fuori dalla zona se ne va (non mentre è fuori dall'acqua)

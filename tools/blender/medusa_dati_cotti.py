@@ -24,13 +24,14 @@ from mathutils.bvhtree import BVHTree
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import medusa_corpetto as corpetto  # noqa: E402
+import medusa_radici as radici  # noqa: E402
 import medusa_tentacoli_carne as carne  # noqa: E402
 
 CT = {5121: np.uint8, 5123: np.uint16, 5125: np.uint32, 5126: np.float32}
 NC = {'SCALAR': 1, 'VEC2': 2, 'VEC3': 3, 'VEC4': 4}
-SFOLTISCI = {'M_mani': 0.42, 'M_campana': 0.30, 'M_ciocche': 0.60, 'M_occhio_cornea': 0.5}
+SFOLTISCI = {'M_mani': 0.42, 'M_campana': 0.25, 'M_campana_interno': 0.55, 'M_ciocche': 0.60, 'M_occhio_cornea': 0.5}
 PELLE = ('M_pelle', 'M_mani', 'M_orbita', 'M_palpebre')
-CHI = PELLE + ('M_capelli', 'M_ciocche', 'M_campana', 'M_tentacoli', 'M_denti', 'M_strappo', 'M_campana_interno', 'M_corpetto')
+CHI = PELLE + ('M_capelli', 'M_ciocche', 'M_campana', 'M_tentacoli', 'M_denti', 'M_strappo', 'M_campana_interno', 'M_corpetto', 'M_radici')
 
 
 def apri(p):
@@ -181,6 +182,38 @@ def vesti(j, b):
     return c['orlo']
 
 
+def pianta_radici(j, b, extra):
+    """Le radici dei tentacoli e il manubrio, sotto la campana: un nodo in più accanto alle mani."""
+    prim = {}
+    for n in j['nodes']:
+        for pr in j['meshes'][n['mesh']]['primitives'] if 'mesh' in n else []:
+            prim[(n['name'], j['materials'][pr['material']]['name'])] = pr, j['meshes'][n['mesh']]
+    te = prim[('Medusa_Tentacoli', 'M_tentacoli')][0]['attributes']
+    ca, mesh = prim[('Medusa', 'M_campana')]
+    nomi = mesh['extras']['targetNames']
+    ossa = [j['nodes'][k]['name'] for k in j['skins'][0]['joints']]
+    forme = ('campana_contrai', 'campana_schiaccia')
+    c = radici.crea([leggi(j, b, te[k]).astype(float) for k in ('POSITION', 'TEXCOORD_0', 'JOINTS_0', 'WEIGHTS_0')], carne.ANELLI,
+                    leggi(j, b, ca['attributes']['POSITION']).astype(float), leggi(j, b, ca['indices']).reshape(-1, 3).astype(int),
+                    [leggi(j, b, ca['targets'][nomi.index(f)]['POSITION']).astype(float) for f in forme], ossa)
+    j['materials'].append({'name': 'M_radici', 'doubleSided': True, 'pbrMetallicRoughness': {
+        'baseColorFactor': [0.50, 0.08, 0.20, 1.0], 'metallicFactor': 0.0, 'roughnessFactor': 0.35}})
+    nuovo = {'material': len(j['materials']) - 1}
+    rimpiazza(j, b, nuovo, {'POSITION': (c['P'], 'VEC3', 5126), 'NORMAL': (c['N'], 'VEC3', 5126), 'TEXCOORD_0': (c['UV'], 'VEC2', 5126),
+                            'JOINTS_0': (c['J'], 'VEC4', 5123), 'WEIGHTS_0': (c['W'], 'VEC4', 5126)}, c['T'],
+              [{'POSITION': f} for f in c['forme']])
+    j['meshes'].append({'name': 'Medusa_Radici', 'primitives': [nuovo], 'weights': [0.0, 0.0], 'extras': {'targetNames': list(forme)}})
+    mani = next(i for i, x in enumerate(j['nodes']) if x['name'] == 'Medusa_Mani')
+    j['nodes'].append({'name': 'Medusa_Radici', 'mesh': len(j['meshes']) - 1, 'skin': j['nodes'][mani]['skin']})
+    for x in j['nodes'] + j['scenes']:
+        for k in ('children', 'nodes'):
+            if mani in x.get(k, []):
+                x[k].append(len(j['nodes']) - 1)
+    extra['Medusa_Radici'] = c['extra']
+    print('radici: %d vertici, %d triangoli' % (len(c['P']), len(c['T'])))
+    return c['fonde']
+
+
 def togli_nodo(j, nome):
     """Il nodo resta (le animazioni ne parlano), la mesh no."""
     for n in j['nodes']:
@@ -313,6 +346,7 @@ def main(src, dst):
     togli_nodo(j, 'Medusa_Interno')
     alleggerisci(j, b, extra)
     orlo_corpetto = vesti(j, b)
+    fonde_radici = pianta_radici(j, b, extra)
     pezzi = []
     for n in j['nodes']:
         if 'mesh' not in n:
@@ -347,7 +381,7 @@ def main(src, dst):
                 if mat in ('M_pelle', 'M_mani'):
                     h = suoi[mat].ray_cast(Vector(p - n * 0.003), Vector(-n), 0.6)
                     sottile[i] = np.exp(-(h[3] if h[0] else 0.6) / 0.06)
-                if mat in ('M_pelle', 'M_capelli', 'M_ciocche', 'M_orbita', 'M_mani', 'M_tentacoli', 'M_corpetto'):
+                if mat in ('M_pelle', 'M_capelli', 'M_ciocche', 'M_orbita', 'M_mani', 'M_tentacoli', 'M_corpetto', 'M_radici'):
                     t1, t2 = base(n)
                     o = Vector(p + n * 0.004)
                     libero = 0.0
@@ -364,6 +398,8 @@ def main(src, dst):
                 lungo = 1 - uv[:, 1]
             elif mat == 'M_corpetto':
                 lungo = orlo_corpetto                          # 0 all'orlo strappato
+            elif mat == 'M_radici':
+                lungo = fonde_radici                            # 1 dove è già campana, 0 dove è carne
             elif mat == 'M_denti':
                 lungo = alti(P + leggi(j, b, pr['targets'][0]['POSITION']), P, T)
         q = lambda x, passo: np.round(np.asarray(x) / passo) * passo
