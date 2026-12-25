@@ -26,7 +26,7 @@ func _ready() -> void:
 	sale.rim_enabled = true
 	sale.rim = 0.35
 	var rosa := StandardMaterial3D.new()
-	rosa.albedo_color = Color(0.56, 0.36, 0.38)
+	rosa.albedo_color = Color(0.68, 0.60, 0.58)
 	rosa.roughness = 0.7
 	# (la luce delle candeline nella pasta e nel sale, che da vicino la fanno passare)
 	for m: StandardMaterial3D in [sale, rosa]:
