@@ -494,7 +494,7 @@ func _metti_il_lembo(p: Player) -> void:
 	# (due dita dentro il bordo basso, qualunque sia il campo visivo)
 	var basso := tan(deg_to_rad(p.camera.fov * 0.5)) * 0.2
 	(_lembo.mesh as QuadMesh).size = Vector2(1.0, 0.2)
-	_lembo.position = Vector3(0.0, -basso - 0.1 + lerpf(-0.02, 0.085, k) + 0.003 * sin(t * 2.1), -0.2)
+	_lembo.position = Vector3(0.0, -basso - 0.1 + lerpf(-0.02, 0.062, k) + 0.003 * sin(t * 2.1), -0.2)
 	(_lembo.material_override as ShaderMaterial).set_shader_parameter(&"forza", minf(k * 1.5, 1.0))
 
 

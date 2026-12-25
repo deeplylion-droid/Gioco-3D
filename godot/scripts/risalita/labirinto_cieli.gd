@@ -16,7 +16,7 @@ extends Node3D
 ##  1  [v]   .   [^]<-[#]
 ##
 ## Gli incroci sono i nodi Incrocio1..4: FoglioVero e FoglioFalso (al 3 solo Foglio), Cella, VarcoSbagliato, Boccaporto; al 4 anche
-## Bambino, dietro la grata. I fogli e la logica sono della squadra racconto (scripts/racconto/falsi/).
+## Bambino, dietro la grata. I fogli, il bambino e la logica li monta racconto: scripts/racconto/falsi/incroci_labirinto.gd.
 
 ## LABIRINTO=1 nell'ambiente lo accende per le prove e per il controllo di posizionamento.
 static var attivo := OS.has_environment("LABIRINTO")
@@ -52,8 +52,7 @@ const NOMI := ["alba", "mezzogiorno", "tramonto", "notte"]
 const DIR := "res://assets/fiume_stupore/cieli/"
 ## Le luci delle quattro ore: dove (cella e scarto), colore, forza. Appese al soffitto del capannone, senza ombre: quelle le fa lei.
 const LUCI := [[Vector3(-34.5, 3.6, -9.4), Color(1.0, 0.72, 0.62), 1.5], [Vector3(-34.5, 3.6, -16.4), Color(0.86, 0.95, 1.0), 1.4],
-		[Vector3(-33.2, 3.6, -21.6), Color(1.0, 0.55, 0.26), 1.7], [Vector3(-36.6, 3.6, -27.0), Color(0.42, 0.52, 1.0), 2.4],
-		[Vector3(-37.2, 3.1, -24.8), Color(0.34, 1.0, 0.88), 1.6]]      # (il filo turchese sul bambino dietro la grata di J4)
+		[Vector3(-33.2, 3.6, -21.6), Color(1.0, 0.55, 0.26), 1.7], [Vector3(-36.6, 3.6, -27.0), Color(0.42, 0.52, 1.0), 2.4]]
 ## La nave pende: l'acqua si inclina di tanto (gradi) in tanto (s); in fondo sale quasi alla griglia.
 const PENDE := 1.3
 const PERIODO := 9.0
@@ -65,13 +64,10 @@ var _aperti := {}
 var _mat := {}
 var _acqua: MeshInstance3D
 var _t := 0.0
-## Lei sotto la griglia. Racconto la chiama sui boccaporti; quando non serve gira sotto i piedi del giocatore.
+## Lei sotto la griglia: l'AcquaDiLei che racconto porta con gli incroci (innesti/fiume/31_racconto_falsi.tscn) e chiama sulle buche; quando
+## non serve, qui la si fa girare sotto i piedi del giocatore.
 var lei: AcquaDiLei
 var _prossimo_giro := 0.0
-var falsi: DisegniFalsi
-## L'incrocio dove sta il giocatore (0: nessuno).
-var _cella_di := 0
-var _t_cella := 0.0
 ## I fondali che chiudono il rientro dei quattro anelli finché non si è tornati all'incrocio (racconto, segnale quinta(n)).
 var fondali: Array[AnimatableBody3D] = []
 const FONDALI := [["D1", "C1"], ["B3", "C3"], ["C5", "D5"], ["C7", "D7"]]
@@ -106,8 +102,6 @@ func costruisci(pausa := Callable()) -> void:
 	_fai_incroci()
 	_fondali()
 	_luci()
-	_lei()
-	_fogli()
 
 
 func _materiale(nome: String, colore: Color, ruvido := 0.85, metallo := 0.0) -> StandardMaterial3D:
@@ -380,9 +374,9 @@ func _fondali() -> void:
 	_scatole("Funi", funi, _materiale("corda", Color(0.45, 0.37, 0.26)))
 
 
-## Il fondale [param n] (1-4) sale e il rientro si apre; con [param subito] è già su (partita ricaricata). Lo chiama racconto quando
-## nessuno guarda.
-func apri_fondale(n: int, subito := false) -> void:
+## Il fondale [param n] (1-4) sale e il rientro si apre; con [param subito] è già su (partita ricaricata). Lo chiama racconto
+## (IncrociLabirinto) quando nessuno guarda.
+func apri_rientro(n: int, subito := false) -> void:
 	var f := fondali[n - 1]
 	if f.has_meta(&"su"):
 		return
@@ -433,59 +427,6 @@ func _luci() -> void:
 		_scatole("Filo%d" % i, [_scatola(Vector3(0.012, SOFFITTO + 0.013 - lamp.position.y, 0.012), Vector3(lamp.position.x, (SOFFITTO + 0.003 + lamp.position.y) * 0.5, lamp.position.z))] as Array[Transform3D], _materiale("ferro", Color.WHITE))
 
 
-func _lei() -> void:
-	lei = AcquaDiLei.new()
-	lei.name = "LeiSottoLaGriglia"
-	lei.modo = AcquaDiLei.Modo.MANO
-	lei.prima_volta_dimostrativa = true
-	lei.chiave_zona = &"labirinto_cieli"
-	lei.pelo = to_global(Vector3(0, PELO, 0)).y
-	lei.profondita = PELO
-	lei.zona_raggio = 16.0
-	lei.automatica = false
-	add_child(lei)
-	for n in incroci:
-		lei.punti_uscita.append(n.get_node(^"Boccaporto") as Node3D)
-	lei.acque.append(_acqua)
-
-
-## I fogli veri e falsi (squadra racconto, DisegniFalsi) sui loro posti, e chi li segue: dal varco sbagliato lei cerca a tentoni;
-## tornati all'incrocio il foglio falso cambia appena nessuno lo guarda, e in quel momento sale il fondale del rientro.
-func _fogli() -> void:
-	falsi = DisegniFalsi.new()
-	falsi.name = "DisegniFalsi"
-	falsi.acqua = lei
-	add_child(falsi)
-	for i in 4:
-		var n := incroci[i]
-		var falso := n.get_node("Foglio" if i == 2 else "FoglioFalso") as Node3D
-		var vero := n.get_node("Foglio" if i == 2 else "FoglioVero") as Node3D
-		falsi.incrocio(i + 1, vero.global_transform, falso.global_transform, n.get_node(^"Boccaporto") as Node3D)
-		(n.get_node(^"VarcoSbagliato") as Area3D).body_entered.connect(_nel_varco.bind(i + 1))
-		(n.get_node(^"Cella") as Area3D).body_entered.connect(_nella_cella.bind(i + 1, true))
-		(n.get_node(^"Cella") as Area3D).body_exited.connect(_nella_cella.bind(i + 1, false))
-	falsi.cambiato.connect(apri_fondale)
-	var b := (load("res://scenes/creature/bambino_cubo.tscn") as PackedScene).instantiate() as Node3D
-	b.name = "BambinoDellaGrata"
-	add_child(b)
-	b.global_transform = (incroci[3].get_node(^"Bambino") as Node3D).global_transform
-	var no := DiceNo.new()
-	no.name = "DiceNo"
-	no.foglio = incroci[3].get_node(^"FoglioFalso") as Node3D
-	b.add_child(no)
-
-
-func _nel_varco(chi: Node3D, n: int) -> void:
-	if chi is Player:
-		falsi.entrato_sbagliato(n)
-		_cella_di = 0      # (sul confine si tocca ancora la cella: «tornato» vale solo rientrandoci)
-
-
-func _nella_cella(chi: Node3D, n: int, dentro: bool) -> void:
-	if chi is Player:
-		_cella_di = n if dentro else (0 if _cella_di == n else _cella_di)
-
-
 ## Il giocatore è sul palco?
 func sul_palco(p: Player) -> bool:
 	var q := to_local(p.global_position)
@@ -498,12 +439,14 @@ func _process(delta: float) -> void:
 	_t += delta
 	_acqua.rotation.x = deg_to_rad(PENDE) * 0.5 * sin(TAU * _t / PERIODO)
 	var p := GameState.player
-	if lei == null or p == null or not is_instance_valid(p):
+	if p == null or not is_instance_valid(p):
 		return
-	_t_cella -= delta
-	if _cella_di > 0 and _t_cella <= 0.0:
-		_t_cella = 0.25
-		falsi.tornato(_cella_di)
+	if lei == null:
+		for a in get_tree().get_nodes_in_group(AcquaDiLei.GRUPPO):
+			if a is AcquaDiLei and (a as AcquaDiLei).chiave_zona == &"labirinto_cieli":
+				lei = a
+				lei.acque.append(_acqua)
+		return
 	# gira sotto di te: un'ellisse larga attorno a dove sei, sempre sotto la griglia; ogni giro è un po' più stretto
 	_prossimo_giro -= delta
 	if _prossimo_giro > 0.0 or not sul_palco(p) or lei.fase != AcquaDiLei.Fase.LONTANA or lei.in_giro():

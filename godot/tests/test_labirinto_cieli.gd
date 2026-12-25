@@ -91,6 +91,9 @@ func _run() -> void:
 	p.teleport(casa.to_global(approdo), 0.0, 0.0)
 	await _passi(20)
 	check(await _vai([porta], 3.0) != "", "dall'approdo alla porta non si passa: c'è la grata")
+	p.teleport(casa.to_global(LabirintoCieli.centro("C1") + Vector3.UP * 0.05), 0.0, 0.0)
+	await _passi(20)
+	check(await _vai([LabirintoCieli.centro("D1") - Vector3(0.62, 0, 0.62)], 3.0) != "", "prima dell'incrocio la strada è una sola: il rientro è chiuso dal fondale")
 	p.teleport(casa.to_global(approdo), 0.0, 0.0)
 	await _passi(20)
 	var su := [Vector3(-34.5, 0, -2.2)] + _strada(LabirintoCieli.STRADA) + [Vector3(-40.1, 0, -5.9), Vector3(-40.1, 0, -3.0), porta]
@@ -104,30 +107,20 @@ func _run() -> void:
 	p.teleport(casa.to_global(LabirintoCieli.centro("C2") + Vector3.UP * 0.05), 0.0, 0.0)
 	await _passi(20)
 	var chiamata := [false]
+	check(lab.lei != null, "gli incroci di racconto ci sono, con lei sotto la griglia")
+	if lab.lei == null:
+		Game.esci(1)
+		return
 	lab.lei.arriva.connect(func(_q: Vector3) -> void: chiamata[0] = true)
-	check(await _vai(_strada(["C2", "D2", "D1", "C1"]), 3.0) != "", "il primo anello è chiuso dal fondale finché non si torna")
-	p.teleport(casa.to_global(LabirintoCieli.centro("C2") + Vector3.UP * 0.05), 0.0, 0.0)
-	await _passi(20)
-	chiamata[0] = chiamata[0] or lab.lei.fase != AcquaDiLei.Fase.LONTANA
-	await _vai([LabirintoCieli.centro("D2")])
-	await _passi(30)
-	check(chiamata[0], "dal varco sbagliato lei arriva sotto la buca")
-	await _vai([LabirintoCieli.centro("C2")])
-	p.look_at_point(casa.to_global(LabirintoCieli.centro("C1") + Vector3.UP * 1.6))
-	await _passi(40)
-	check(lab.fondali[0].has_meta(&"su"), "tornati e girati dall'altra parte, il foglio cambia e il fondale sale")
-	await _passi(160)
+	var esito_1 := await _vai(_strada(["C2", "D2", "D1", "C1"]))
+	check(chiamata[0], "sull'anello sbagliato lei arriva sotto la buca %s" % esito_1)
+	check(lab.fondali.all(func(f: Node3D) -> bool: return f.has_meta(&"su")), "passati gli incroci, i quattro rientri sono aperti")
 	lab.lei.abilitata = false
 	for i in 4:
 		var a: Array = LabirintoCieli.ANELLI[i]
 		p.teleport(casa.to_global(LabirintoCieli.centro(a[0]) + Vector3.UP * 0.05), 0.0, 0.0)
 		await _passi(20)
 		var alto := casa.to_local(p.global_position).y
-		if i > 0:
-			var chiuso := await _vai(_strada(a + [a[0]]), 3.0)
-			check(chiuso != "", "l'anello %d la prima volta è chiuso dal fondale" % (i + 1))
-		lab.apri_fondale(i + 1)
-		await _passi(160)
 		p.teleport(casa.to_global(LabirintoCieli.centro(a[0]) + Vector3.UP * 0.05), 0.0, 0.0)
 		await _passi(20)
 		esito = await _vai(_strada(a + [a[0]]))
@@ -143,5 +136,6 @@ func _run() -> void:
 			var vista := spazio.intersect_ray(PhysicsRayQueryParameters3D.create(occhio, m.global_position + m.global_basis.z * 0.03))
 			check(not dietro.is_empty() and vista.is_empty(), "%s/%s: sulla quinta, e chi arriva lo vede" % [n.name, nome])
 	LabirintoCieli.attivo = false
+	check(not GameState.is_dying, "chi sbaglia non muore")
 	print("\nRISULTATO: %d controlli ok, %d falliti" % [_ok, _ko])
 	Game.esci(1 if _ko > 0 else 0)
