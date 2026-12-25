@@ -16,6 +16,9 @@ const GOMITO := 0.55
 const VETRO_OGNI := 2.6
 const VETRO_LUNGO := 0.95
 const ROSA := Color(1.0, 0.24, 0.55)
+## Lei che aspetta sotto il salto: la luce sui bordi della vasca, e quanto si accende l'acqua (water_murky.gdshader, lei_punto).
+const LUCE_VASCA := 4.0
+const ACQUA_ACCESA := 0.62
 
 @export var velocita := 5.0
 @export var resta := 4.0
@@ -277,6 +280,7 @@ func _acqua(k: int) -> void:
 	o.light_color = ROSA
 	o.light_energy = 0.0
 	o.omni_range = 5.0
+	o.light_specular = 0.0      # (riflessa nel pelo era un puntino: una lampada)
 	o.light_volumetric_fog_energy = 2.0
 	o.visible = false
 	o.set_meta(&"risveglio_ignora", true)
@@ -452,6 +456,7 @@ func _va(a: Stato, k: int) -> void:
 
 
 func _mostra(delta: float) -> void:
+	var piu: OmniLight3D = null
 	for k in 5:
 		var qui := k == vasca and stato != Stato.POZZO
 		var m: ShaderMaterial = vasche[k]["materiale"]
@@ -459,9 +464,19 @@ func _mostra(delta: float) -> void:
 		m.set_shader_parameter(&"lei_forza", 1.0 if qui else 0.0)
 		m.set_shader_parameter(&"battito", _battito)
 		var o: OmniLight3D = vasche[k]["luce"]
-		var vuole := 3.2 * (0.75 + 0.25 * _battito) if qui and stato == Stato.STA else 0.0
+		var vuole := LUCE_VASCA * (0.75 + 0.25 * _battito) if qui and stato == Stato.STA else 0.0
 		o.light_energy = lerpf(o.light_energy, vuole, 1.0 - exp(-3.5 * delta))
 		o.visible = o.light_energy > 0.02
+		if o.light_energy > float(piu.light_energy if piu else 0.0):
+			piu = o
+	# l'acqua si accende dov'è lei (una vasca per volta: la più accesa)
+	var acqua := load(SalaTorre.ACQUA) as ShaderMaterial
+	var c := piu.global_position if piu else Vector3.DOWN * 1000.0
+	acqua.set_shader_parameter(&"lei_punto", Vector4(c.x, c.y, c.z, piu.light_energy / LUCE_VASCA * ACQUA_ACCESA if piu and piu.visible else 0.0))
+
+
+func _exit_tree() -> void:
+	(load(SalaTorre.ACQUA) as ShaderMaterial).set_shader_parameter(&"lei_punto", Vector4(0.0, -1000.0, 0.0, 0.0))
 
 
 ## Vero quando sotto il prossimo salto c'è lei (per gli altri: la sigla, gli aiuti).

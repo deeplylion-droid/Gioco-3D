@@ -69,6 +69,16 @@ func _vai() -> void:
 	print("scatto pronti %d ms" % Time.get_ticks_msec())
 	if OS.has_environment("PRESET"):
 		Grafica.applica_preset(OS.get_environment("PRESET"))      # (si salva da solo in settings.cfg: dopo lo scatto va tolto)
+	if OS.has_environment("SENZA_OMBRA"):
+		# per trovare di chi è un'ombra: le luci (per numero) senza la loro; "elenco" le stampa
+		var n := 0
+		for luce: Light3D in find_children("*", "Light3D", true, false):
+			if not luce.shadow_enabled:
+				continue
+			print("scatto luce %d %s %s pos %s r %s en %s" % [n, luce.name, luce.get_class(), luce.global_position, luce.get("spot_range") if luce is SpotLight3D else luce.get("omni_range"), luce.light_energy])
+			if str(n) in OS.get_environment("SENZA_OMBRA").split(","):
+				luce.shadow_enabled = false
+			n += 1
 	RenderingServer.render_loop_enabled = true
 	temp.set_process(false)
 	temp.cielo = env.sky.sky_material
@@ -154,6 +164,17 @@ func _vai() -> void:
 				cam.look_at_from_position(bo.global_position + bo.global_basis.z * 2.6 + Vector3(0.0, -2.2, 0.0), bo.global_position + Vector3.DOWN * 0.6, Vector3.UP)
 		elif torre.scarichi_torre and c.size() > 2:
 			var sc := torre.scarichi_torre
+			if c[0] == "pedana" or c[0] == "stacco":
+				# "pedana:0:vasca:metri:x": dagli occhi, prima del salto sopra quella vasca, con lei che aspetta (x) o no
+				var kk := int(c[2])
+				var prova: Node = load("res://tests/squadre/torre/test_scarichi.gd").new()
+				prova.torre = torre
+				prova.sc = sc
+				var meta: Vector3 = (sc.vasche[kk]["uscita"] as Node3D).global_position
+				var da: Vector3 = prova._dove_si_vede(kk, SalaTorre.b(torre.dati["checkpoint"][kk]["pos"])) + Vector3.UP * 1.6 if c[0] == "pedana" \
+						else SalaTorre.b(torre.dati["tratti"][kk]["a"]) + Vector3.UP * 1.25
+				prova.free()
+				cam.look_at_from_position(da, meta, Vector3.UP)
 			sc.set_physics_process(false)
 			sc.vasca = int(c[2])
 			sc.s = float(c[3])

@@ -42,6 +42,7 @@ func _ready() -> void:
 		return
 	super()
 	if snap_to_surface:
+		# (nella sala che entra a pezzi, quando c'è tutta: prima la P04 trovava sotto di sé il pavimento e non la struttura dei giochi)
 		CodaSala.dopo(self, _snap)
 	elif not _da_appoggiare and not ferma:
 		# messa ferma (nella scena): solo il fondo a filo, quando la sua zona c'è
