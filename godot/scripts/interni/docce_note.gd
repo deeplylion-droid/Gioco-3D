@@ -213,7 +213,9 @@ func _muovi_tende(delta: float) -> void:
 	_tende_ang = lerpf(_tende_ang, deg_to_rad(RollioInterni.angolo()) * 1.7, 1.0 - exp(-delta * 1.6))
 	var t := Time.get_ticks_msec() / 1000.0
 	for i in _tende.size():
-		_tende[i].rotation = Vector3(0.012 * sin(t * 0.7 + i * 1.3), 0.0, _tende_ang + 0.010 * sin(t * 0.9 + i * 0.8))
+		# si inclinano e basta: gli anelli restano infilati sull'asta (girando rigida, la tenda li alzava di 3 cm da un capo)
+		var x := tan(_tende_ang + 0.010 * sin(t * 0.9 + i * 0.8))
+		_tende[i].basis = Basis(Vector3.RIGHT, Vector3(-x, 1.0, 0.012 * sin(t * 0.7 + i * 1.3)), Vector3.BACK)
 
 
 func save_state() -> Dictionary:
