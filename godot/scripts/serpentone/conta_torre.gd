@@ -15,9 +15,10 @@ const COLPI := 10
 const ALTO := 14.0
 const BASSO := -18.0
 ## Il colpo più fitto e il più rado (s): qualunque cosa faccia il giocatore, la conta sta qui dentro.
-const PASSO := Vector2(0.72, 1.35)
-## Quanto è larga: 1 vorrebbe dire il decimo colpo proprio sulla bocca, per chi non sbaglia un passo.
-const LARGA := 1.9
+const PASSO := Vector2(0.38, 2.2)
+## 1: il decimo colpo cade quando si arriva alla bocca. Chi è in anticipo sente la conta accelerare, a chi è in ritardo i
+## numeri si allungano (richiesta del direttore, 25 dicembre).
+const LARGA := 1.0
 ## La quota da cui comincia (l'ultima pedana alta è a -12: si parte imboccando lo scivolo) e quella sotto cui si è al fondo.
 const PARTE := -12.5
 const FONDO := -17.0

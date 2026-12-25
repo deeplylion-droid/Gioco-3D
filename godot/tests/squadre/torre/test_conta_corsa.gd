@@ -24,7 +24,7 @@ func _ready() -> void:
 	p = load("res://scenes/player/player.tscn").instantiate()
 	add_child(p)
 	await get_tree().physics_frame
-	for giro in [["chi corre senza sbagliare", 4, true, 5, 0.0], ["chi cammina", 4, false, 5, 0.0], ["chi corre ed esita", 4, true, 7, 0.9],
+	for giro in [["chi corre senza sbagliare", 4, true, 7, 0.0], ["chi cammina", 4, false, 8, 0.0], ["chi corre ed esita", 4, true, 9, 0.9],
 			["chi riparte da -15", 5, true, 3, 0.0], ["chi riparte da -15 ed esita", 5, true, 4, 0.9]]:
 		var r := await _corri(giro[1], giro[2], giro[4])
 		print("   ", giro[0], ": ", r)
