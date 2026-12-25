@@ -221,7 +221,12 @@
    "finito": false
   },
   "Risalita/BambinoCorridoioFiume": {
-   "finito": false
+   "finito": false,
+   "cera": [
+    0,
+    0,
+    0
+   ]
   },
   "Interni": {
    "tornello": true,
@@ -368,6 +373,12 @@
   },
   "SalaSottomarino/BambinoGalleria": {
    "finito": false
+  },
+  "Gioco/SogliaSala": {
+   "fatta": true
+  },
+  "SogliaApertura": {
+   "fatta": true
   }
  },
  "removed": [
