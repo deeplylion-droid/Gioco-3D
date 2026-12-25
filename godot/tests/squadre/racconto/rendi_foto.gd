@@ -1,7 +1,7 @@
 extends Node
 ## Rende la foto nera finita dal motore, dagli occhi di chi sta nel girotondo, con la barca, la luna e la stanza vere (racconto.md, 4):
 ## senza.png (la barca vuota, la gente ai lati), allora.png (col più piccolo), e le maschere. Poi assets_src/finale/foto_nera.py le unisce.
-## Uso: ... --resolution 1024x1024 --script res://tests/run.gd -- res://tests/squadre/racconto/rendi_foto.gd <cartella>
+## Uso: ... --resolution 1024x1024 --script res://tests/run.gd -- res://tests/squadre/racconto/rendi_foto.gd <cartella> [seconda: solo quella]
 
 const MEZZO := 0.4112
 
@@ -85,6 +85,12 @@ func _run() -> void:
 	g.visible = false
 	for i in 12:
 		await get_tree().process_frame
+	if "seconda" in OS.get_cmdline_user_args():
+		gente.visible = false
+		await _seconda(f, g, fuori)
+		print("foto fatte")
+		get_tree().quit()
+		return
 	await _scatta(fuori + "/senza.png")
 	p.visible = true
 	g.visible = true
@@ -92,12 +98,78 @@ func _run() -> void:
 	p.visible = false
 	g.visible = false
 	gente.visible = false
-	f.attori[0].visible = false
+	await _seconda(f, g, fuori)
 	await _scatta(fuori + "/vuota.png")
 	f.barca.visible = false
 	await _scatta(fuori + "/stanza.png")
 	print("foto fatte")
 	get_tree().quit()
+
+
+## La foto della seconda partita: la stessa barca, la stessa luna, e ci sei tu. La giacca col cappuccio, il guanto contro il flash, e sopra la
+## testa un'altra mano, grande, aperta. Sotto il cappuccio c'è solo buio.
+func _seconda(f: FinaleCulla, guanto: Node3D, fuori: String) -> void:
+	f.attori[0].visible = false
+	var tu := CorpoOmbra.new()
+	f.barca.dentro.add_child(tu)
+	tu.solo_ombra = false
+	tu.rotation.y = PI
+	tu.position = Vector3(0, -BarcaCulla.SOFFITTO + 0.70 - 0.34, 0.20)
+	tu.posa(&"seduto")
+	tu._ruota("testa", Vector3(-10.0, 0.0, 8.0))
+	# (il corpo è fatto per l'ombra: da vicino gli si toglie il lucido)
+	var cera := CorpoOmbra.materiale()
+	cera.roughness = 0.75
+	cera.albedo_color = Color(0.72, 0.62, 0.55)
+	tu._mi.material_override = cera
+	await get_tree().process_frame
+	# la mano davanti al cappuccio, il gomito in fuori: la stessa posa dell'altra foto
+	var ossa := tu._skel
+	var testa := ossa.to_global(ossa.get_bone_global_pose(ossa.find_bone("testa")).origin)
+	var su := testa + Vector3(0.05, 0.10, 0.34)
+	var spalla := ossa.to_global(ossa.get_bone_global_pose(ossa.find_bone("braccio_S")).origin)
+	_punta(ossa, "braccio_S", "avambraccio_S", spalla.lerp(su, 0.45) + Vector3(0.17, -0.20, 0.02))
+	_punta(ossa, "avambraccio_S", "mano_S", su)
+	var mano := f.barca.dentro.to_local(ossa.to_global(ossa.get_bone_global_pose(ossa.find_bone("mano_S")).origin))
+	print("mano ", mano, " spalla ", f.barca.dentro.to_local(spalla), " testa ", f.barca.dentro.to_local(testa))
+	guanto.visible = true
+	guanto.position = mano + Vector3(0.0, 0.03, 0.05)
+	guanto.scale = Vector3.ONE * 1.15
+	var lei := OmbreBambini.mano_grande()
+	lei.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON
+	# (esce dal buio: più su del polso il flash non ci arriva)
+	var pelle := ShaderMaterial.new()
+	pelle.shader = Shader.new()
+	pelle.shader.code = """shader_type spatial;
+render_mode specular_schlick_ggx;
+varying float su;
+void vertex() { su = VERTEX.y; }
+void fragment() {
+	float l = 1.0 - smoothstep(0.02, 0.44, su);
+	ALBEDO = vec3(0.50, 0.29, 0.33) * l;
+	ROUGHNESS = mix(1.0, 0.38, l);
+	SPECULAR = 0.4 * l;
+	ALPHA = 1.0 - smoothstep(0.30, 0.56, su);
+}"""
+	lei.material_override = pelle
+	lei.scale = Vector3.ONE * 1.7
+	f.barca.dentro.add_child(lei)
+	lei.position = tu.position + Vector3(0.05, 1.62, 0.02)
+	lei.rotation = Vector3(-0.35, 0.0, -0.18)
+	await _scatta(fuori + "/seconda.png")
+	guanto.visible = false
+	tu.queue_free()
+	lei.queue_free()
+
+
+## Gira un osso perché il suo figlio guardi verso [param dove] (mondo).
+func _punta(sk: Skeleton3D, osso: String, figlio: String, dove: Vector3) -> void:
+	var i := sk.find_bone(osso)
+	var g := sk.get_bone_global_pose(i)
+	var ora := (sk.get_bone_global_pose(sk.find_bone(figlio)).origin - g.origin).normalized()
+	var vuole := (sk.to_local(dove) - g.origin).normalized()
+	g.basis = Basis(Quaternion(ora, vuole)) * g.basis
+	sk.set_bone_global_pose(i, g)
 
 
 func _metti(padre: Node3D, chi: StringName, dove: Vector3, verso: Vector3) -> void:

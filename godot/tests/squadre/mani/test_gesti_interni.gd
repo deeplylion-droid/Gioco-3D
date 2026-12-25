@@ -90,10 +90,12 @@ func _run() -> void:
 	stanza.add_child(p)
 	await _passi(6)
 	c = Corpo.di(p)
+	c.tempo_ozio = 9999.0
 	await _semplici()
 	await _nascosti()
 	await _volantino()
 	await _paura()
+	await _orecchio()
 	await _corpo()
 	print("test_gesti_interni: ", _ok, " ok, ", _ko, " ko")
 	get_tree().quit(1 if _ko else 0)
@@ -223,3 +225,32 @@ func _corpo() -> void:
 	await _passi(70)
 	_check(o.mano_sinistra().y > giu.y + 0.4, "corpo: la sinistra si tende (%.2f -> %.2f)" % [giu.y, o.mano_sinistra().y])
 	o.queue_free()
+
+
+func _orecchio() -> void:
+	var storia := preload("res://scripts/game/stato_storia.gd")
+	storia.mano_orecchio = false
+	var t := c.timore
+	var g := c.mano(Corpo.SINISTRA)
+	Lei.set_process(false)
+	for giro in 2:
+		t._ascolta = 0.0
+		for i in 480:
+			t._canta = true
+			t._guarda = 9.0
+			Lei.vicinanza = 0.9
+			await _passi(1)
+			if i == 300:
+				_check(g.libera(), "orecchio: non subito")
+		if giro == 0:
+			_check(not g.libera() and storia.mano_orecchio, "orecchio: dopo sette secondi di canto vicino la mano sale")
+			_check(not c.braccia[Corpo.SINISTRA].corto, "orecchio: il braccio ci arriva")
+		else:
+			_check(g.libera(), "orecchio: una volta sola nella partita")
+		t._canta = false
+		await _passi(200)
+		_check(g.libera(), "orecchio: poi torna giù")
+	_check(bool(t.save_state()["orecchio"]), "orecchio: si salva")
+	t._guarda = 0.0
+	Lei.vicinanza = 0.0
+	Lei.set_process(true)

@@ -44,7 +44,7 @@ func _vai() -> void:
 		i += 1
 	print("eventi: ", eventi)
 	await _spalle()
-	if Serpentone.OTTO:
+	if Serpentone.BRACCIA:
 		await _fondo()
 	# la presa: si riparte da soli, senza ricaricare la sala
 	p.teleport(sala.serp.tubi["ins_A_tubo_0"]["prima"][3])

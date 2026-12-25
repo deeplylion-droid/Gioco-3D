@@ -72,7 +72,7 @@ const R_TUBO := 0.78
 ## prima, con la scivolata fisica, e lei che nei tubi non entra.
 @export var serpentone := true
 ## In fondo: lei colpisce la grata una volta, abbraccia l'aria, bussa e chiede «ancora?» (SalutoGrata). Falso: i tre colpi.
-@export var finale_abbraccio := Serpentone.OTTO
+@export var finale_abbraccio := Serpentone.SALUTO
 var serp: Serpentone
 var saluto: SalutoGrata
 ## Il baracchino con la foto ricordo, vicino alla scaletta del bacino.
@@ -183,7 +183,7 @@ func _passi() -> Array:
 	# (Engine meta "serpentone_spento": i tubi di prima, per i test di prima)
 	if serpentone and not Engine.has_meta(&"serpentone_spento"):
 		out.append(_serpentone_crea)
-		if Serpentone.OTTO:
+		if Serpentone.FOTO:
 			out.append(_baracchino)
 	# le cose delle altre squadre (innesti/LEGGIMI.md)
 	out.append_array(Innesti.passi(self, &"condotte"))
@@ -365,6 +365,9 @@ func _serpentone_crea() -> void:
 			(passo as Callable).call()
 
 
+const SCHERMO_VETRO := "res://assets/tecnici/schermo_crt_sul_vetro.res"
+
+
 ## Dietro il bordo del bacino, a sinistra della scaletta: sotto la piattaforma della porta, all'asciutto.
 func _baracchino() -> void:
 	baracchino = BaracchinoFoto.new()
@@ -382,11 +385,9 @@ func _baracchino() -> void:
 	add_child(radice)
 	var su := baracchino.position + Vector3.UP * (BaracchinoFoto.ALTO + 0.0355)
 	_arredo(radice, {"f": "pompe", "n": "MONITOR_CRT", "p": [su.x, -su.z, su.y], "ry": 239.0, "a": "base", "nrm": null, "s": 0.92})
-	# (il vetro del televisore, nelle coordinate della sala pompe: SCHERMO_CRT)
+	# (lo schermo segue la bombatura del vetro: è quello della sala pompe, nelle stesse coordinate del televisore)
 	var gruppo := radice.get_child(0) as Node3D
-	var fuori := Vector3(-0.342, 0.0, -0.940)
-	var vetro := gruppo.global_transform * Transform3D(Basis(Vector3.UP.cross(fuori), Vector3.UP, fuori), Vector3(4.273, 1.048, 5.158) + fuori * 0.003)
-	baracchino.schermo(baracchino.global_transform.affine_inverse() * vetro, Vector2(0.285, 0.222))
+	baracchino.schermo(baracchino.global_transform.affine_inverse() * gruppo.global_transform, load(SCHERMO_VETRO))
 
 
 # --- tubi -------------------------------------------------------------------------------------------
@@ -1773,6 +1774,7 @@ const RISORSE_ACQUE := ["res://assets/materials/inseguimento/acqua_inseguimento.
 static func risorse() -> Array:
 	var out: Array = RISORSE_LEI.duplicate()
 	out.append_array(Serpentone.risorse())
+	out.append(SCHERMO_VETRO)
 	out.append_array(RISORSE_ACQUE)
 	out.append_array(StendardiInseguimento.risorse())
 	out.append_array(SagomeClub.risorse())
