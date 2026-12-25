@@ -216,11 +216,18 @@ func _cordone() -> void:
 	for y: float in GIRI:
 		# teso: l'asse corre fuori dal contorno del suo raggio, quindi tocca a filo, e sugli spigoli gira tondo
 		var teso := Geometry2D.offset_polygon(PackedVector2Array(GIRI[y]), 0.021, Geometry2D.JOIN_ROUND)[0]
-		var giro := PackedVector3Array()
-		for q in teso:
+		# (comincia e finisce a metà del tratto dritto più lungo: su uno spigolo i due capi non combaciavano, e si vedeva un anellino)
+		var da := 0
+		for k in teso.size():
+			if teso[k].distance_to(teso[(k + 1) % teso.size()]) > teso[da].distance_to(teso[(da + 1) % teso.size()]):
+				da = k
+		var mezzo := (teso[da] + teso[(da + 1) % teso.size()]) * 0.5
+		var giro := PackedVector3Array([CATASTA + Vector3(mezzo.x, y, mezzo.y)])
+		for k in teso.size():
+			var q := teso[(da + 1 + k) % teso.size()]
 			giro.append(CATASTA + Vector3(q.x, y, q.y))
 		giro.append(giro[0])
-		_corda(st, giro, 0.021)
+		DettagliSala._tubo(st, giro, 0.021, false)      # (senza tappi: è un anello chiuso)
 	var nodo := CATASTA + Vector3(0.0, 0.76, -0.927)
 	for l in [-1.0, 1.0]:
 		var asola := PackedVector3Array()
