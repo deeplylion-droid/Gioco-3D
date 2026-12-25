@@ -181,10 +181,12 @@ func _fischietto() -> void:
 
 
 func _pala() -> void:
-	var r: Node3D = await _carica(["Tecnici/Ambienti/CameraOnde", "Tecnici/LuciTecnici", "Tecnici/Atmosfera", "Tecnici/Acqua"], 7.0)
-	var p := (r.find_child("PALA_2", true, false) as Node3D).global_position
-	print("SCATTO pala a ", p)
-	await _evento(r, &"onde_pala", Vector3(p.x - 2.6, p.y - 0.4, p.z + 0.6), p, [20, 40])
+	var r: Node3D = await _carica(["Tecnici/Ambienti/CameraOnde", "Tecnici/LuciTecnici", "Tecnici/Atmosfera", "Tecnici/Acqua"], 9.0)
+	_luci_tecnici(r)
+	var b := Vista.ingombro(r.find_child("PALA_2", true, false) as Node3D)
+	var c := b.get_center()
+	print("SCATTO pala ", b)
+	await _evento(r, &"onde_pala", Vector3(c.x - 3.4, -9.05, c.z + 1.2), c, [20, 40])
 
 
 func _secchio() -> void:

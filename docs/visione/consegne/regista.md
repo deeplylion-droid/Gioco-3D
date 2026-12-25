@@ -51,7 +51,7 @@ Da sapere: coi preset senza VoxelGI il pavimento degli spogliatoi è quasi nero,
 
 Accesi e guardati: colpi 3 (CAM 3), 8 (sei paia di piedi), 9 (l'occhio nella lente). Acceso e provato senza schermo: 10 (bussa col tuo ritmo, `colpo_bussa.gd`).
 Il 4 lo fanno le rapide (il traghetto), il 7 lo show (due ombre).
-Spenti: `stanzino_fischietto` (visto: non si nota), `sala_secchio`, `onde_pala`, `sala_orsacchiotto` (da vedere).
+Spenti: `stanzino_fischietto` (visto: non si nota), `sala_secchio` (mai visto), `onde_pala` (vista: nel buio non si legge).
 
 Mancano: colpo 5; tre modi di giocare; eventi delle zone nuove; mossa «sotto»; ripartire sul posto senza ricaricare il livello.
 

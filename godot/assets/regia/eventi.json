@@ -9,7 +9,7 @@
 	"spogliatoi_grata": {"n": 6, "zona": "spogliatoi", "famiglia": "porta", "forza": 3, "attivo": true},
 	"lavapiedi_neon": {"n": 7, "zona": "lavapiedi", "famiglia": "luce", "forza": 3, "attivo": true},
 	"sala_pallone": {"n": 8, "zona": "sala", "famiglia": "posa", "forza": 2, "attivo": true},
-	"sala_orsacchiotto": {"n": 9, "zona": "sala", "famiglia": "posa", "forza": 2, "attivo": false},
+	"sala_orsacchiotto": {"n": 9, "zona": "sala", "famiglia": "posa", "forza": 2, "attivo": true},
 	"sala_paperella": {"n": 10, "zona": "sala", "famiglia": "posa", "forza": 1, "attivo": true},
 	"sala_sigla": {"n": 11, "zona": "sala", "famiglia": "suono", "forza": 3, "attivo": true},
 	"sala_secchio": {"n": 12, "zona": "sala", "famiglia": "acqua", "forza": 2, "attivo": false},
