@@ -82,10 +82,14 @@ func _run() -> void:
 	var sotto := INF
 	var salto := 0.0
 	var prima := Vector3.INF
+	var alla_foto := 0.0
+	var m := l.medusa as MedusaAffacciata
 	for i in 60 * 5:
 		await get_tree().physics_frame
 		if not is_instance_valid(g):
 			break
+		if g.t > 2.0 and g.t < 2.8:
+			alla_foto = maxf(alla_foto, rad_to_deg(m._dir_occhio.angle_to(g.foto.global_position - m._pos_occhio)))
 		if g.foto.visible:
 			if prima != Vector3.INF:
 				salto = maxf(salto, g.foto.global_position.distance_to(prima))
@@ -96,6 +100,9 @@ func _run() -> void:
 			if i % 6 == 0:
 				print("    %.2f s: distacco %.1f mm, foto avanti %.0f mm, dito a %.0f mm dal centro" % [g.t, g.distacco * 1000.0, l._foto_da.distance_to(g.foto.global_position) * 1000.0,
 						(g._punta - g.foto.global_position).dot((l._foto_a - l._foto_da).normalized()) * 1000.0])
+	check(alla_foto < 42.0, "la spinge guardandola (%.0f gradi)" % alla_foto)
+	var via := rad_to_deg(m._dir_occhio.angle_to(p.camera.global_position - m._pos_occhio))
+	check(via > 35.0, "poi guarda altrove, non te (%.0f gradi)" % via)
 	check(peggio < 0.01, "mentre spinge il dito tocca la foto (al peggio %.1f mm)" % (peggio * 1000.0))
 	check(salto < 0.08, "la foto non salta (%.0f mm a fotogramma)" % (salto * 1000.0))
 	check(sotto > -0.004, "non passa dentro il bordo (%.0f mm)" % (sotto * 1000.0))

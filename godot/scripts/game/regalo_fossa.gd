@@ -58,7 +58,12 @@ func _ready() -> void:
 	braccia.name = "BraccioDelRegalo"
 	_sk.add_child(braccia)
 	_sk.skeleton_updated.connect(_leggi)
-	medusa.gesto(&"offre", &"offre_attesa", 0.3)
+	# (la medusa della fossa non porta le clip dell'inseguimento: i gesti si aggiungono adesso)
+	var ap := medusa.find_child("AnimationPlayer", true, false) as AnimationPlayer
+	if ap and not ap.has_animation_library(&"gesti"):
+		ap.add_animation_library(&"gesti", load(MedusaAffacciata.GESTI) as AnimationLibrary)
+	if medusa.gesto(&"offre", &"offre_attesa", 0.3).is_empty():
+		push_warning("RegaloFossa: manca la clip offre")
 	foto.visible = false
 	if foto is Interactable:
 		(foto as Interactable).enabled = false
@@ -113,6 +118,11 @@ func _physics_process(delta: float) -> void:
 	braccia.chiuse[&"R"] = [0.10, lerpf(0.12, 0.85, solo), lerpf(0.15, 0.95, solo), lerpf(0.2, 1.0, solo)]
 	braccia.gomito[&"R"] = x * Vector3(-0.7, 0.25, -0.3)
 	braccia.peso[&"R"] = smoothstep(PRENDE - 0.15, PRENDE + 0.2, t) * (1.0 - smoothstep(VIA, VIA + 0.7, t))
+	# (la foto è quasi sotto di lei: china un poco anche la testa, che il viso si veda; poi la testa torna del gesto, che si volta altrove)
+	if t > 0.9 and t - delta <= 0.9:
+		medusa.segui_con_la_testa(0.4, 0.5)
+	if t > SPINTO + 0.1 and t - delta <= SPINTO + 0.1:
+		medusa.segui_con_la_testa(0.0, 0.6)
 	_muovi_la_foto()
 	if t > VIA + 0.8:
 		_smonta()
@@ -159,6 +169,8 @@ func lascia() -> void:
 			(foto as Interactable).enabled = true
 	posata = true
 	spinta = true
+	if is_instance_valid(medusa):
+		medusa.segui_con_la_testa(0.0, 0.2)
 	_smonta()
 
 

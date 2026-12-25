@@ -249,6 +249,7 @@ func _vista_e_via(mondo: Node3D) -> void:
 	# col vetro davanti agli occhi non compare
 	await _metti(Vector3(0, 0, 4.0), vetro)
 	GameState.luci = GameState.Luci.BLACKOUT
+	Lei.umore = CervelloLei.Umore.CURIOSA  # (nel gioco lo fa il segnale delle luci, qui la fase è scritta a mano)
 	await _secondi(1.5)
 	_controlla(o.stato == ObloLei.Stato.ATTESA and o.lei == null, "col vetro in vista non compare (mai sotto gli occhi)")
 	# girato dall'altra parte compare

@@ -326,7 +326,7 @@ func _regalo(p: Player, delta: float) -> bool:
 	if m == null:
 		return false
 	var d := _in_pianta(p.global_position, punto_sbuca.global_position)
-	if m.bambola < 1.0:
+	if _regalo_t < 0.0 and m.bambola < 1.0:
 		m.bambola = 1.0
 		m.pausa.inclinata = 1.0
 		m.volto.palpebra(0.35, 0.6)
@@ -415,6 +415,10 @@ func _posa_la_foto(m: MedusaAffacciata) -> void:
 	_foto_a = _sul_bordo_della_fossa(2.04)
 	_foto_a.y = _foto_da.y
 	_dono = RegaloFossa.crea(m, _foto, _foto_da, _foto_a)
+	# (la testa la muove il gesto, e l'occhio segue: con la pausa della bambola o la palpebra a metà resterebbero fermi su di te)
+	m.bambola = 0.0
+	m.segui_con_la_testa(0.0, 0.2)
+	m.volto.palpebra(0.0, 0.25)
 	m.set_meta(&"guarda_qui", _foto_a)
 	m.pausa.adesso()
 
