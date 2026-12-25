@@ -5,7 +5,7 @@ extends "res://tests/collaudo/scatti_fiume_stupore.gd"
 
 func _nomi_extra() -> Dictionary:
 	SqualoFiume.unghie_alla_chiusa = true
-	return {"mano": _mano, "spalle": _davanti.bind(0), "fronte": _davanti.bind(1), "braccia": _davanti.bind(2), "unghie": _unghie, "bagnino": _fila}
+	return {"mano": _mano, "spalle": _davanti.bind(0), "fronte": _davanti.bind(1), "braccia": _davanti.bind(2), "unghie": _unghie, "bagnino": _fila, "sedia": _sedia}
 
 
 func _fila(nome: String) -> void:
@@ -20,6 +20,17 @@ func _fila(nome: String) -> void:
 	await _in_piedi(nome + "_mano", t.origin + ind * 1.0 - dx * 1.7 + Vector3.UP * 1.5, t.origin - dx * 0.4 + Vector3.UP * 0.7, 14.0)
 	_p.visible = true
 	await _in_piedi(nome + "_dopo", t.origin + ind * 5.0 + dx * 0.4 + Vector3.UP * 1.6, t.origin + Vector3.UP * 1.2, 14.0)
+
+
+func _sedia(nome: String) -> void:
+	var bag := _fiume.find_children("*", "BagninoInFila", true, false)[0] as BagninoInFila
+	bag.squalo.free()
+	bag._lascia_la_sedia()
+	bag.sedia._t = 0.45
+	var dove := bag.sedia.global_position
+	var molo := (_fiume.get_node(^"Marker/Imbarco") as Node3D).global_position
+	await _in_piedi(nome + "_dal_molo", molo + Vector3.UP * 1.6, dove + Vector3.UP * 1.2, 4.0)
+	await _in_piedi(nome + "_a_meta", molo.lerp(dove, 0.5) + Vector3.UP * 1.6, dove + Vector3.UP * 1.2, 4.0)
 
 
 func _arrivi() -> FiumeArrivi:

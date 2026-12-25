@@ -18,7 +18,11 @@ const APERTE := 20.0
 
 static var attivo := true
 
+## Dove stava lui, quando non c'è più, resta la sua sedia che dondola (richiesta del direttore creativo): si vede dal molo, voltandosi.
+static var con_la_sedia := true
+
 var squalo: SqualoDiSpalle
+var sedia: SediaBagnino
 
 
 static func posto() -> Transform3D:
@@ -37,6 +41,7 @@ func _ready() -> void:
 	squalo.name = "BagninoDiSpalle"
 	squalo.transform = posto()
 	add_child(squalo)
+	squalo.andato.connect(_lascia_la_sedia)
 	squalo.passato.connect(func() -> void: RegiaBambini.bagnino_passato = true)
 	var fl := get_parent().get_node_or_null(^"FiumeLento")
 	if fl:
@@ -45,6 +50,15 @@ func _ready() -> void:
 			RegiaBambini.bagnino_passato = true
 			if is_instance_valid(squalo):
 				squalo.congeda())
+
+
+## (chiamata mentre non lo si guarda: compare fuori vista)
+func _lascia_la_sedia() -> void:
+	if con_la_sedia:
+		sedia = SediaBagnino.new()
+		sedia.name = "SediaBagnino"
+		sedia.transform = posto()
+		add_child(sedia)
 
 
 ## Si è fatto largo: scosta la transenna caduta alla sua destra e apre a cerniera le due in piedi, prima e dopo, con le loro collisioni. Vero se le ha

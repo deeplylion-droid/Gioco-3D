@@ -1856,5 +1856,18 @@
 		],
 		"stato": "voluto",
 		"motivo": "il collare d'ottone stringe il tubo: il tubo ci passa in mezzo apposta"
+	},
+	{
+		"zona": "risalita",
+		"nodo": "Risalita/Fiume/40_bambini_squalo_in_fila/BagninoDiSpalle/Bagnino/SqualoFiume/MostroSqualo/Skeleton3D/MostroSqualo_corpo",
+		"squadra": "bambini-squalo",
+		"problema": "ingombro",
+		"pos": [
+			-17.0,
+			-5.4,
+			73.75
+		],
+		"stato": "voluto",
+		"motivo": "il bagnino in mezzo alla strada, di spalle: bisogna passargli accanto (richiesta del direttore creativo, 25 dicembre). Ha la sua collisione e di fianco restano 90 cm veri (test_bagnino_in_fila)"
 	}
 ]

@@ -10,7 +10,7 @@ signal passato
 signal andato
 
 ## Mezza larghezza del corpo che non si attraversa, e quanto spazio deve restare da una parte (m).
-const RAGGIO := 0.46
+const RAGGIO := 0.56
 const VARCO := 0.85
 
 @export var trattiene_a := 2.6
@@ -36,13 +36,15 @@ func _ready() -> void:
 	squalo.posa(&"strada_spalle", global_transform)
 	var corpo := StaticBody3D.new()
 	corpo.name = "Corpo"
-	var f := CollisionShape3D.new()
-	var c := CapsuleShape3D.new()
-	c.radius = RAGGIO
-	c.height = 1.9
-	f.shape = c
-	f.position.y = 0.95
-	corpo.add_child(f)
+	# [avanti (m), raggio, altezza]: il busto con le braccia, la testa china in avanti, la coda. Niente di lui si attraversa.
+	for q: Array in [[0.0, 0.56, 1.9], [0.52, 0.50, 1.9], [-0.62, 0.26, 1.5], [-1.15, 0.22, 1.2]]:
+		var f := CollisionShape3D.new()
+		var c := CapsuleShape3D.new()
+		c.radius = q[1]
+		c.height = q[2]
+		f.shape = c
+		f.position = Vector3(0.0, float(q[2]) * 0.5, q[0])
+		corpo.add_child(f)
 	add_child(corpo)
 	var h := WaterHitbox.new()
 	h.name = "Pelle"

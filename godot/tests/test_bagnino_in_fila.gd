@@ -144,5 +144,22 @@ func _run() -> void:
 	for i in 240:
 		await get_tree().process_frame
 	check(not is_instance_valid(bag.squalo), "salito sulla ciambella, non c'è più")
+	check(is_instance_valid(bag.sedia), "al suo posto c'è la sedia vuota")
+	var cam := Camera3D.new()
+	get_tree().root.add_child(cam)
+	cam.global_position = bag.sedia.global_position + Vector3(0, 1.6, 20)
+	cam.make_current()
+	var piu := 0.0
+	var giu := 0.0
+	for i in 240:
+		await get_tree().process_frame
+		piu = maxf(piu, absf(bag.sedia.angolo))
+		for z: float in [-SediaBagnino.GAMBE, SediaBagnino.GAMBE]:
+			giu = minf(giu, (bag.sedia._sedia.transform * Vector3(0, 0, z)).y)
+	check(piu > deg_to_rad(2.0) and giu > -0.001, "da lontano dondola, e le gambe non entrano nel pavimento")
+	cam.global_position = bag.sedia.global_position + Vector3(0, 1.6, 5)
+	for i in 60:
+		await get_tree().process_frame
+	check(absf(bag.sedia.angolo) < 0.0001, "da vicino è ferma")
 	print("\nRISULTATO: %d controlli ok, %d falliti" % [_ok, _ko])
 	get_tree().quit(1 if _ko > 0 else 0)
