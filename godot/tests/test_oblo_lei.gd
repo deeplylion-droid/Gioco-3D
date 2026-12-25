@@ -265,8 +265,9 @@ func _vista_e_via(mondo: Node3D) -> void:
 	var a1 := _angolo_occhio(o)
 	_controlla(a1 < 25.0, "l'occhio guarda il giocatore (%.0f gradi)" % a1)
 	# ti sposti di lato continuando a guardarla: l'occhio ti segue e lei resta
+	# (con mezzo secondo di ritardo: finché non ti riconosce ti segue così, Lei.CURIOSA)
 	await _metti(Vector3(2.2, 0, 3.2), vetro)
-	await _secondi(1.2)
+	await _secondi(1.2 + Lei.CURIOSA)
 	var a2 := _angolo_occhio(o)
 	_controlla(a2 < 25.0 and o.stato == ObloLei.Stato.VISTA, "spostandosi, l'occhio segue (%.0f gradi) e lei resta" % a2)
 	# guardi via: si stacca piano (non sparisce di colpo) e poi non c'è più
