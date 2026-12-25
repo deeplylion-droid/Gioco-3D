@@ -202,6 +202,8 @@ var slide_normal := Vector3.UP
 ## Vero dopo un salto dallo scivolo, fino a quando si tocca terra: la velocità resta quella.
 var slide_launched := false
 
+## Stare a galla, risalire, aggrapparsi (i WaterVolume con nuotabile).
+var nuoto: Nuoto
 ## Dove vanno le gambe: come lo sguardo, tranne mentre si guarda dietro.
 var yaw_corpo := 0.0
 ## Vero mentre si tiene lo sguardo alle spalle (o ci si sta girando).
@@ -294,6 +296,8 @@ func _ready() -> void:
 	SensoDiLei.aggancia(self)
 	# il fiato quando lei è vicina, e i tuoi gesti
 	add_child(Respiro.new(self))
+	nuoto = Nuoto.new(self)
+	add_child(nuoto)
 	add_child(RegistroGesti.new(self))
 	# la vibrazione del joypad: al morso e alla presa, e a impulsi quando lei è vicina
 	add_child(Vibrazione.new())
@@ -379,6 +383,8 @@ func look_at_point(target: Vector3) -> void:
 ## Sposta il giocatore senza interpolazione (respawn, test).
 func teleport(pos: Vector3, new_yaw := yaw, new_pitch := 0.0) -> void:
 	_fine_dietro()
+	if nuoto:
+		nuoto.azzera()
 	global_position = pos
 	velocity = Vector3.ZERO
 	binario = null
@@ -616,13 +622,21 @@ func _physics_process(delta: float) -> void:
 	_update_crouch(delta)
 	if binario:
 		_scivola_sul_binario(delta)
+		SensoDiLei.passo(delta, self)
 		return
 	_update_ladder()
 	_attraversa_scala(delta)
 	var pre_vy := velocity.y
 	var pre_floor := is_on_floor() and ladder == null
 	var pre_transform := global_transform
-	if ladder:
+	var in_acqua := nuoto.passo(delta)
+	if in_acqua and nuoto.stato >= Nuoto.Stato.APPESO:
+		_was_on_floor = true
+		SensoDiLei.passo(delta, self)
+		return
+	if in_acqua:
+		pass
+	elif ladder:
 		_move_on_ladder(delta)
 	elif is_sliding:
 		_move_on_slide(delta)
@@ -631,7 +645,7 @@ func _physics_process(delta: float) -> void:
 	var wish_velocity := velocity
 	move_and_slide()
 	_update_slide(delta, pre_vy)
-	if pre_floor and ladder == null and wish_velocity.y <= 0.01 and not is_sliding:
+	if pre_floor and ladder == null and wish_velocity.y <= 0.01 and not is_sliding and not in_acqua:
 		_step_up_after_move(pre_transform, wish_velocity, delta)
 	_push_rigid_bodies(delta)
 	_follow_step_down(pre_floor, pre_transform.origin)
@@ -1072,6 +1086,8 @@ func _update_crouch(delta: float) -> void:
 		wants = false
 	if accovacciato_forzato:
 		wants = true
+	if nuoto and nuoto.attivo():
+		wants = false
 	if wants and not is_crouching:
 		_set_crouching(true)
 	elif not wants and is_crouching and can_stand_up():

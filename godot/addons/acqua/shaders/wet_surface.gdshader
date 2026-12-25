@@ -50,7 +50,7 @@ uniform float wet_darkening : hint_range(0.0, 1.0) = 0.5;
 uniform float drop_ring_strength : hint_range(0.0, 3.0) = 1.0;
 /** Bordo bagnato subito sopra il pelo dell'acqua delle vasche: altezza (m) e quanto scurisce. */
 uniform float shoreline_height : hint_range(0.0, 0.3) = 0.05;
-uniform float shoreline_darkening : hint_range(0.0, 1.0) = 0.6;
+uniform float shoreline_darkening : hint_range(0.0, 1.0) = 0.3;
 
 group_uniforms acqua;
 uniform bool receive_caustics = true;

@@ -18,6 +18,8 @@ func _ready() -> void:
 
 
 func _run() -> void:
+	FotoNera.ricordo = "user://foto_nera_prova.cfg"     # (mai il ricordo vero)
+	DirAccess.remove_absolute(FotoNera.ricordo)
 	Game.pause_on_focus_loss = false
 	GameState.save_to_disk = false
 	get_tree().change_scene_to_file(LEVEL)
@@ -75,6 +77,8 @@ func _run() -> void:
 				guardato = true
 				_stanza(f, p)
 	_ok(fine[0], "si arriva al titolo in %.0f s" % t)
+	_ok(FotoNera.finiti() == 1, "la partita conta come finita, una volta")
+	DirAccess.remove_absolute(FotoNera.ricordo)
 	# («fine» arriva nello stesso fotogramma del titolo: a volte non si fa in tempo a leggerla)
 	_ok(fasi.slice(0, FinaleCulla.FASI.size()) == Array(FinaleCulla.FASI), "tutte le fasi: %s" % [fasi])
 	print("test_finale_portello: ", "OK" if _male == 0 else "%d ERRORI" % _male)

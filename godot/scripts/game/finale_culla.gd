@@ -69,6 +69,8 @@ var _nero: ColorRect
 var _tanica: Node3D
 var _foglio: DisegnoBambino
 var _pl: Player
+## Arrivare in fondo conta come partita finita (FotoNera.finita). Falso nelle prove.
+var conta := true
 var _velocita := []
 var _vm: Node3D
 var _uso: Interactable
@@ -476,6 +478,8 @@ func parti(da := &"girata") -> void:
 			_salta(FASI[i])
 	_metti_fase(&"fine")
 	_senza_hud(false)
+	if conta:
+		FotoNera.finita()     # (chi ricomincia da qui in poi ha un'altra foto in tasca)
 	finito.emit()
 
 

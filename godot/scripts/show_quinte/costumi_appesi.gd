@@ -89,6 +89,7 @@ func _ready() -> void:
 		n.scale = Vector3.ONE * caso.randf_range(0.62, 0.80)
 		add_child(n)
 		for g in n.find_children("*", "MeshInstance3D", true, false):
+			(g as MeshInstance3D).lod_bias = 0.45
 			(g as MeshInstance3D).set_surface_override_material(0, _tinta(i + seme, (g as MeshInstance3D).mesh.surface_get_material(0)))
 		_tutu.append(n)
 		_posti.append(n.position)

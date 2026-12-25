@@ -67,7 +67,7 @@ func _process(_delta: float) -> void:
 			if g.global_position.y < POZZO or not medusa_vista():
 				pulisci()
 		return
-	if fatto() or piscina.vasca == null:
+	if fatto() or piscina.vasca == null or GameState.luci != GameState.Luci.PRIMA_DEL_RISVEGLIO:
 		return
 	if not _vuota and piscina.vasca.fill < 0.12:
 		annuncia()

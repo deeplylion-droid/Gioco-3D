@@ -504,6 +504,13 @@ def fai_orme():
             for dati, suff in ((col, ''), (orm, '_orm')):
                 im = Image.fromarray(dati[:, ::-1].copy() if giraX else dati, 'RGBA')
                 salva(im, 'orma_%s_%s%s.png' % (nome, lato, suff))
+            # il pelo dell'acqua: gonfio, coll'orlo tondo. È quello che prende la luce al buio
+            q = np.clip(acqua, 0, 1)[:, ::-1] if giraX else np.clip(acqua, 0, 1)
+            alto = np.clip(cv2.GaussianBlur(q, (0, 0), 3.0) * 1.5, 0, 1) + 0.30 * cv2.GaussianBlur(q, (0, 0), 1.2)
+            dy, dx = np.gradient(alto * 9.0)
+            nn = np.dstack([-dx, dy, np.ones_like(dx)])
+            nn /= np.linalg.norm(nn, axis=-1, keepdims=True)
+            salva(Image.fromarray(((nn * 0.5 + 0.5) * 255).astype(np.uint8), 'RGB'), 'orma_%s_%s_nrm.png' % (nome, lato))
 
 
 # ------------------------------------------------------------------ le targhette
@@ -718,8 +725,8 @@ CIELI = {'alba': ('rosa', 'giallo'), 'giorno': ('azzurro', 'giallo'), 'tramonto'
 FOGLI = {
     'j1_vero': ('su', 'giorno', 'sorriso', False), 'j1_falso': ('destra', 'giorno', 'sorriso', True),
     'j2_vero': ('destra', 'giorno', 'sorriso', False), 'j2_falso': ('sinistra', 'giorno', 'zoccolo', True),
-    'j3_vero': ('su', 'tramonto', 'sorriso', False), 'j3_falso': ('destra', 'tramonto', 'rovescio', True),
-    'j4_vero': ('su', 'notte', 'sorriso', False), 'j4_falso': ('destra', 'alba', 'sorriso', False),
+    'j3_vero': ('su', 'tramonto', 'sorriso', False), 'j3_falso': ('sinistra', 'tramonto', 'rovescio', True),
+    'j4_vero': ('destra', 'notte', 'sorriso', False), 'j4_falso': ('sinistra', 'alba', 'sorriso', False),
 }
 
 

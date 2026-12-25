@@ -354,6 +354,15 @@ static func meccanismi(interni: Node3D, ambienti: Node3D) -> void:
 	tocca.name = "Tocca"
 	interni.add_child(tocca)
 	tocca.prepara(interni, ambienti)
+	var semi := SemiRacconto.new()
+	semi.name = "SemiRacconto"
+	interni.add_child(semi)
+	semi.prepara(ambienti)
+	if ambienti.find_child("specchio_spogliatoi", true, false):
+		var sei := SeiSullaPanca.new()
+		sei.name = "SeiSullaPanca"
+		interni.add_child(sei)
+		sei.monta(ambienti, materiale("stoffa_spugna") as ShaderMaterial)
 	_facce(ambienti)
 
 
