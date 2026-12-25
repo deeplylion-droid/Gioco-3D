@@ -2797,6 +2797,7 @@ func _process(delta: float) -> void:
 			if absf(fatti) < 3.0:
 				_v_bersaglio = clampf(lerpf(_v_bersaglio, fatti / delta, minf(1.0, delta * 3.0)), 0.0, 12.0)
 	var gap := _s_bersaglio - lei_s
+	var lei_prima := lei_s
 	if mosse:
 		if lei_stato == Lei.MOSSA:
 			mosse.avanti(delta)
@@ -2875,6 +2876,19 @@ func _process(delta: float) -> void:
 					lei_stato = Lei.INSEGUE
 					_lei_t = vantaggio
 					lei_tunnel.insegui()
+	if stazione and lei_s > StazioneTunnel.DAVANTI_PARATIA - 6.0 and lei_s < StazioneTunnel.RIENTRA_S and lei_s > lei_prima:
+		# (frena arrivandoci: ferma di colpo i tentacoli frustavano)
+		lei_s = minf(lei_s, lei_prima + maxf(StazioneTunnel.DAVANTI_PARATIA - lei_prima, 0.0) * 1.4 * delta)
+	if stazione and lei_s > StazioneTunnel.DAVANTI_PARATIA - 1.0 and lei_s < StazioneTunnel.RIENTRA_S:
+		# (la paratia è calata fino in fondo: di lì non passa. Aspetta, e rientra dall'acqua di là quando sei avanti)
+		lei_s = minf(lei_s, StazioneTunnel.DAVANTI_PARATIA)
+		if lei_stato in [Lei.CARICA, Lei.SCATTO]:
+			lei_stato = Lei.INSEGUE
+			lei_tunnel.insegui()
+		if lei_stato == Lei.INSEGUE and _s_bersaglio >= StazioneTunnel.RIPARTE_S:
+			lei_tunnel.via()
+			insegui_da(StazioneTunnel.RIENTRA_S)
+			return
 	if lampade_muoiono and not finito:
 		_spegni_lampade()
 	_metti_lei(delta)
@@ -3015,6 +3029,9 @@ func riparti_da(s: float) -> void:
 	if s < 20.0:
 		lei_stato = Lei.VIA
 		lei_tunnel.via()
+		if GameState.morti_al_checkpoint > 0:
+			# (dopo una morte niente scena: la si ritrova subito, al timer di sempre)
+			preload("res://scripts/game/stato_tunnel.gd").fuori_vista = true
 		if scene and scene.aspetta_il_vetro():
 			return                 # (non l'ha ancora vista fuori dal vetro: la prima volta è lì, anche da F9 o da Continua)
 		get_tree().create_timer(2.0, false).timeout.connect(riemergi)

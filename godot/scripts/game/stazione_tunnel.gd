@@ -26,7 +26,9 @@ const CP_DENTRO := 211.0
 const CP_FUORI := 224.0
 const PARATIA_S := 209.5
 ## Lei rientra nel canale di là dalla paratia, quando sei almeno a questa s.
-const RIENTRA_S := 211.0
+const RIENTRA_S := 212.5
+## Fin dove arriva lei davanti alla paratia (i tentacoli sono larghi).
+const DAVANTI_PARATIA := 205.5
 const RIPARTE_S := 224.0
 
 const Y := -30.0
@@ -199,7 +201,7 @@ func _guscio() -> void:
 		sala._tri(pav, [centro, bordo(a, 0.0), bordo(b, 0.0)], Vector3.UP)
 		facce.append_array(PackedVector3Array([centro, bordo(a, 0.0), bordo(b, 0.0)]))
 		var q := [bordo(a, 0.0), bordo(b, 0.0), bordo(b, PARAPETTO), bordo(a, PARAPETTO)]
-		sala._quad(mos, q, fa)
+		_liscio(mos, q, [-normale(a), -normale(b), -normale(b), -normale(a)])
 		sala._facce_quad(facce, [bordo(a, 0.0), bordo(b, 0.0), bordo(b, IMPOSTA), bordo(a, IMPOSTA)])
 		# il davanzale: largo 24 cm, spesso 5
 		var d0 := [bordo(a, PARAPETTO, -0.24), bordo(b, PARAPETTO, -0.24), bordo(b, PARAPETTO, 0.16), bordo(a, PARAPETTO, 0.16)]
