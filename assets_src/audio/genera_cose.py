@@ -408,6 +408,34 @@ def rapide():
           loudness=-30, picco=-6, qualita=5, nota='rapide: il fiato corto di un bambino, al secondo lampo')
 
 
+def stazione():
+    """La stazione del sottomarino: la grata scossa, il pollice che ti cancella dal vetro, la lanterna che muore 1,3 s dopo."""
+    r = np.random.default_rng(1300)
+    # una passata sola, bagnata: spinge, stride appena dove il dito si asciuga, si ferma. La pelle è larga: grave
+    n = n_of(1.1)
+    u = np.linspace(0, 1, n)
+    spinta = np.sin(np.pi * u ** .8) ** .7
+    pelle = attrito(r, 1.1, 300, 210, 9, 5, corpo=[190, 430, 820])
+    acqua = tv_biquad(pink(n, r), 'bandpass', 900 + 1500 * spinta, 1.1) * spinta
+    stride = attrito(r, 1.1, 640, 520, 20, 9, corpo=[620, 1240, 2300]) * np.clip(np.sin(np.pi * np.clip((u - .55) / .35, 0, 1)), 0, 1)
+    q = lambda x: x[:n] / (np.abs(x[:n]).max() + 1e-9)
+    salva('lei', 'lei_pollice_vetro', fade(f32((q(pelle) * .8 + q(stride) * .35) * spinta + q(acqua) * .4), .02, .06), loudness=-24, picco=-4, qualita=6,
+          nota='stazione: il pollice che ti cancella dal vetro (1,1 s)')
+    # il gas che manca: la fiamma sbatte tre volte, un soffio, il vetro che si raffredda
+    r = np.random.default_rng(1310)
+    n = n_of(1.0)
+    fiamma = lp(brown(n, r), 420, 2) * env_points([(0, .5), (.1, 1), (.17, .3), (.27, .9), (.36, .2), (.44, .7), (.6, 0), (1, 0)], n)
+    salva('effetti', 'lanterna_muore', fade(M(1.3, [(f32(fiamma / np.abs(fiamma).max() * .8), 0), (lp(R.fiato(r, False, .5, 0), 1500) * .5, .42),
+          (colpo(r, VETRO, .05) * .12, .78), (colpo(r, VETRO, .04) * .07, 1.02)]), .005, .08), loudness=-27, picco=-5, qualita=5, nota='stazione: la lanterna si spegne')
+    for k in range(2):       # la grata scossa da due mani: mezzo secondo di ferro nei cardini
+        r = np.random.default_rng(1320 + k)
+        t, pezzi = 0.0, []
+        for i in range(5):
+            pezzi += [(colpo(r, [142, 318, 705, 1490], [.09, .07, .04, .02], rumore=.35) * (1 if i % 2 else .7), t), (colpo(r, FERRO, .025) * .35, t + .018)]
+            t += r.uniform(.085, .115)
+        salva('effetti', f'grata_scossa_{k + 1:02d}', fade(M(.75, pezzi), .001, .12), loudness=-17, corto=True, picco=-1.5, qualita=5, nota='stazione: lei scuote la grata')
+
+
 def conta_giusta():
     """Nel deposito, dopo lo show: l'ultima nota della conta è quella che le hai insegnato tu, intera."""
     r = np.random.default_rng(778)
@@ -429,7 +457,7 @@ if __name__ == '__main__':
                 y = fade(trim_silence(f32(y), -58, .03), .001, .03)
             n = nome if quanti == 1 else f'{nome}_{k + 1:02d}'
             salva(cartella, n, y, loudness=l, corto=bool(corto), picco=-1.5, qualita=5)
-    for f in (ninna_che_arriva, show_tre_voci, conta_di_lei, conta_giusta, rapide, ninna, visita):
+    for f in (ninna_che_arriva, show_tre_voci, conta_di_lei, conta_giusta, rapide, stazione, ninna, visita):
         if (not solo or f.__name__ in solo) and f is not visita:
             f()
     p = QUI + '/altezze.json'

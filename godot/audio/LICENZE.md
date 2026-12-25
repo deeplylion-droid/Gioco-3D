@@ -229,6 +229,8 @@ I file originali usati sono copiati in `assets_src/audio/sorgenti/kenney/` con l
 | `effetti/gonfiabile_colpito.ogg` | 0.3 s | sintesi (originale) |  |
 | `effetti/gonfiabile_libero.ogg` | 2.2 s | sintesi (originale) |  |
 | `effetti/gonfiabile_riempie.ogg` | 3.2 s | sintesi (originale) |  |
+| `effetti/grata_scossa_01.ogg` | 0.8 s | sintesi (originale) | stazione: lei scuote la grata |
+| `effetti/grata_scossa_02.ogg` | 0.8 s | sintesi (originale) | stazione: lei scuote la grata |
 | `effetti/grucce_01.ogg` | 0.7 s | sintesi (originale) |  |
 | `effetti/grucce_02.ogg` | 0.8 s | sintesi (originale) |  |
 | `effetti/grucce_03.ogg` | 0.6 s | sintesi (originale) |  |
@@ -257,6 +259,7 @@ I file originali usati sono copiati in `assets_src/audio/sorgenti/kenney/` con l
 | `effetti/lampadine_banco_01.ogg` | 0.1 s | sintesi (originale) |  |
 | `effetti/lampadine_banco_02.ogg` | 0.1 s | sintesi (originale) |  |
 | `effetti/lampadine_banco_03.ogg` | 0.1 s | sintesi (originale) |  |
+| `effetti/lanterna_muore.ogg` | 1.3 s | sintesi (originale) | stazione: la lanterna si spegne |
 | `effetti/lucchetto_scatto.ogg` | 0.3 s | sintesi + Kenney RPG Audio (CC0) |  |
 | `effetti/lumino_clic_01.ogg` | 0.1 s | sintesi (originale) |  |
 | `effetti/lumino_clic_02.ogg` | 0.1 s | sintesi (originale) |  |
@@ -839,6 +842,7 @@ I file originali usati sono copiati in `assets_src/audio/sorgenti/kenney/` con l
 | `lei/lei_palpebra_02.ogg` | 0.0 s | sintesi (originale) |  |
 | `lei/lei_pelle_strappa_01.ogg` | 1.3 s | sintesi (originale) |  |
 | `lei/lei_pelle_strappa_02.ogg` | 1.3 s | sintesi (originale) |  |
+| `lei/lei_pollice_vetro.ogg` | 1.1 s | sintesi (originale) | stazione: il pollice che ti cancella dal vetro (1,1 s) |
 | `lei/lei_portello_sei.ogg` | 4.2 s | sintesi (originale) |  |
 | `lei/lei_risata_due_01.ogg` | 1.0 s | sintesi (originale) |  |
 | `lei/lei_risata_due_02.ogg` | 1.0 s | sintesi (originale) |  |
@@ -1023,4 +1027,4 @@ I file originali usati sono copiati in `assets_src/audio/sorgenti/kenney/` con l
 | `tunnel/nastri_vetro_03.ogg` | 1.7 s | sintesi (originale) |  |
 | `tunnel/nastri_vetro_04.ogg` | 1.7 s | sintesi (originale) |  |
 
-Totale: 1011 file, 18.9 MB (OGG Vorbis, 44,1 kHz; mono i suoni posizionati, stereo i fondi, la musica e i tuoni).
+Totale: 1015 file, 18.9 MB (OGG Vorbis, 44,1 kHz; mono i suoni posizionati, stereo i fondi, la musica e i tuoni).
