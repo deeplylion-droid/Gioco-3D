@@ -1275,3 +1275,6 @@ Alla ripartenza, nell'ordine:
 - F fermata a mano (stesso difetto del gruppo 4).
 - **G = 33b3ea87** (commit 291f74f5, ramo lavoro/candidata-082g), spinta alle 23:16, CI **51862938186**; la Vulkan sua fermata, vale quella di E (stesso codice di gioco).
 - Dopo il verdetto verde: unione.txt con G, unisci_main.py, push su main, Release v0.8.2 (~37 min).
+- Pacchetto esportato su Vulkan software, primo avvio con la cache vuota (monitor canvas/mesh/surface/draw/specialization): 0.8.1 (51816751148, 51820220345) in sala a 1411 e 2171 s con 430 e 402 pipeline nate **disegnando**; 0.8.2 E (51857592400) a 516 s con **0**. La memoria del runner finisce dopo l'arrivo in tutte e due (oom 6 e 8, swap 61 e 24 GB): è llvmpipe, non un peggioramento.
+- 23:22 UTC: G fermata. E gruppo 7 rosso (`test_menu_pausa_zone --partenza=inizio`: «Esc chiude le opzioni» appena arrivati): difetto vero della soglia, la schermata di caricamento in dissolvenza si teneva ancora Esc. Corretto in `SogliaCaricamento.via()`; due controlli nuovi in `test_soglia_caricamento` (senza la correzione cadono), `test_menu_pausa_zone` 26/26 in locale.
+- **H = 2387f20b** (commit 2bb0cde0, ramo lavoro/candidata-082h), CI **51863551684**; Vulkan sua fermata (vale E). Gli altri gruppi di E verdi finora: 6, 9, 10, 12; mancano 1, 2, 4 (atteso rosso, corretto), 11.
