@@ -102,8 +102,15 @@ func _run() -> void:
 		if c.conta.fase == ContaLei.Fase.CONTA and c.conta._t < 0.1:
 			break
 	c.conta.volte = 0
+	# (coi tasti e con le mani vere: si guarda la ruota e si tiene giù E)
+	_p.look_at_point(g.centro())
+	await _fisica(4)
 	Input.action_press(&"interact")
-	g.interact(_p)
+	for i in 90:
+		await get_tree().physics_frame
+		if g.gira():
+			break
+	check(g.gira(), "guardi la ruota e tieni il tasto: le mani la prendono")
 	await _fisica(60 * 2)
 	check(absf(m.manca() - 9.0 / 11.0) < 0.03, "due secondi di manovella: la cabina scende di due undicesimi (%.2f)" % m.manca())
 	for i in 60 * 12:
