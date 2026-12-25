@@ -78,7 +78,7 @@ func _trova_il_muro() -> bool:
 			if insegne.any(func(b: AABB): return b.grow(0.3).has_point(qui) or b.intersects_segment(qui, guarda + Vector3.UP * 0.9) != null):
 				continue
 			_normale = u.normal
-			angolo = qui + _normale * 0.012
+			angolo = qui + _normale * 0.003
 			return true
 	return false
 
