@@ -210,6 +210,13 @@ COSE = {
     'finale_lana': ('finale', 1, -28, 1, lambda r: COSE['lana_strizzata'][4](r)),
     'finale_toc': ('finale', 1, -22, 1, lambda r: COSE['vetro_toc'][4](r)),
     'finale_settima': ('finale', 1, -27, 0, lambda r: R.in_testa(np.random.default_rng(5300), [(0, 2.8, R.hz(60), 'u')], 1.0)),
+    # torre e scarichi, tunnel
+    'giunto_veloce': ('torre', 4, -22, 1, lambda r: M(.16, [(colpo(r, [236, 510, 980], [.05, .035, .02]), 0), (bp(white(n_of(.03), r), 900, 5200, 1) * env_ad(n_of(.03), .002, .02) * .4, 0)])),
+    'tubo_vento_loop': ('torre', 1, -20, 0, lambda r: make_loop(f32(sum(tv_biquad(pink(n_of(6.8), r), 'bandpass', f * (1 + .06 * smooth_noise(n_of(6.8), .7, r)), q) * a for f, q, a in ((230, 2, 1), (610, 4, .6), (1500, 3, .35)))), 6.0, .8)),
+    'pioggia_vetro_loop': ('torre', 1, -26, 0, lambda r: make_loop(f32(bp(white(n_of(8.6), r), 900, 6500, 1) * .05 + M(8.6, [(colpo(r, np.array(VETRO) * r.uniform(.6, 1.2), .02, scatto=.0008, dur=.05) * r.uniform(.05, .6) ** 1.5, t) for t in r.uniform(0, 8.5, 900)])), 8.0, .6)),
+    'vetro_cede': ('torre', 2, -14, 1, lambda r: M(2.6, [(crepitio(r, 1.1, 8, 70, [2900, 5200, 7600], .005) * .5, 0), (colpo(r, VETRO, [.5, .35, .2, .1], scatto=.0007, rumore=.7) * 1.2, 1.1), (M(1.2, [(colpo(r, np.array(VETRO) * r.uniform(.8, 1.6), .1, scatto=.0007) * r.uniform(.1, .5), t) for t in r.beta(1.2, 3, 26) * 1.1]), 1.15)])),
+    'nastri_vetro': ('tunnel', 4, -26, 1, lambda r: M(2.0, [(lp(fruscio(r, 1.7, 180, 1400, 2, 9), 1300), 0), (attrito(r, 1.3, 240, 380, 10, 4, corpo=[410, 980]) * .4, .2), (R.tentacolo(r) * .25, .05)])),
+    'mare_ovattato_loop': ('tunnel', 1, -28, 0, lambda r: make_loop(f32(lp(pink(n_of(11.8), r), 300, 2) * (.6 + .4 * np.sin(2 * np.pi * t_axis(n_of(11.8)) / 10.7)) + bolle(r, 11.6, 16, 90, 240)[:n_of(11.8)] * .15), 10.7, 1.0)),
     # la settima: la stessa voce che al risveglio canticchiava nella tua testa
     'finale_nota': ('finale', 1, -27, 0, lambda r: R.in_testa(np.random.default_rng(5300), [(0, 2.8, R.hz(60), 'u')], 1.0)),
     # bambini, bagnino, agnellino
@@ -266,6 +273,12 @@ COSE = {
 NOTE = {'gomma_vetro': 84, 'carillon_nota': 84, 'anello_pompa': 60, 'cavo_canta': 67}
 
 
+def show_tre_voci():
+    from genera_musica import sigla_tre_voci
+    for nome, x, l in zip(('carillon', 'organetto', 'banda'), sigla_tre_voci(), (-20, -21, -20)):
+        salva('show', f'sigla_voce_{nome}', x, loudness=l, picco=-2, qualita=6, nota='la sigla dello show, una voce per cassa, senza l\'ultimo do')
+
+
 def conta_di_lei():
     """Le dieci note contate: una «mm» per numero, lenta, cortese; l'ultima resta su."""
     r = np.random.default_rng(777)
@@ -314,7 +327,7 @@ if __name__ == '__main__':
                 y = fade(trim_silence(f32(y), -58, .03), .001, .03)
             n = nome if quanti == 1 else f'{nome}_{k + 1:02d}'
             salva(cartella, n, y, loudness=l, corto=bool(corto), picco=-1.5, qualita=5)
-    for f in (conta_di_lei, ninna, visita):
+    for f in (show_tre_voci, conta_di_lei, ninna, visita):
         if (not solo or f.__name__ in solo) and f is not visita:
             f()
     p = QUI + '/altezze.json'
