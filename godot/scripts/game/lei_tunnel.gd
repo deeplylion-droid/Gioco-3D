@@ -436,7 +436,7 @@ func via() -> void:
 
 
 func _process(delta: float) -> void:
-	if stato == Stato.VIA:
+	if stato == Stato.VIA or not is_instance_valid(lei):
 		return
 	_t += delta
 	var occhio := lei.get_eye_position()

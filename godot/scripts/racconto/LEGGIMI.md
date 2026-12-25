@@ -10,6 +10,7 @@ Contrassegni.targhetta(cella)                    # 0-5 fresche (la 5 è il sorri
 Contrassegni.omino()                             # l'omino arancione, da mettere sopra la 6: 14 mm a sinistra e 2 mm più in fuori, resta scoperta la coda
 Contrassegni.contorno()                          # il contorno del risveglio, steso a terra, 2 x 1 m, +X dalla testa ai piedi
 Contrassegni.orme(padre, da, a, piccole, uniti)  # la fila di orme bagnate, 26 cm o 19 cm; uniti: finisce a piedi pari
+Contrassegni.metro()                             # il metro delle altezze, 0,62 x 1,50 m: centro a 1,15 m da terra
 Contrassegni.texture_disegno(&"bianco_otto")     # per cera.gdshader; misura_disegno() dà i metri
 NottiVere.quante() · .candeline() · .scritto()   # 10726 · 34 · «10.726»
 ```
