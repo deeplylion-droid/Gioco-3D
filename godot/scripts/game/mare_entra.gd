@@ -23,12 +23,16 @@ const VETRO := Vector2(498.1, 500.9)
 const BATTE_DA := 506.0
 ## Dov'è chi scappa quando batte (s): il vetro cede mezzo secondo dopo, e l'acqua fa in tempo a prenderlo prima della scala.
 const COLPO := 508.5
-const PERNO := Vector3(-41.0, 12.0, 0.0)
+## Quanto può spingere la corrente dove la vedi (m/s²), e dopo quanto batte se ti fermi oltre il vetro (s).
+const SPINTA := 2.4
+const CONTO := 3.5
+## (a metà fra i due rami: così dondola uguale dalle due parti, senza che nessuno la tagli)
+const PERNO := Vector3(-42.1, 12.0, 0.0)
 const FUNE := 42.6
 ## Quanto l'àncora sporge verso il vetro, dal fusto alla punta della marra (m): è la punta che batte.
 const SPORGE := 2.0
-## Quanto si allontana al massimo dall'altra parte (m): a 4,1 la marra tocca il guscio del terzo ramo.
-const LARGA := 3.5
+## Fin dove può andare dall'altra parte (m): a 5,2 la marra tocca il guscio del terzo ramo.
+const LARGA := 4.6
 const PERIODO := 10.5
 const SALE := 0.60
 ## (da quando il vetro si rompe al portello corri otto o nove secondi: sulle banchine arriva dopo quattro)
@@ -38,26 +42,38 @@ const SALE_IN := 7.0
 const CRESTA_V := 10.5
 ## Quanto si accende l'acqua dov'è lei (come negli scarichi della torre, ACQUA_ACCESA).
 const ROSA := 0.62
-## Chi corre guardando avanti la macchia non la vede: fra questi metri, con l'acqua quasi sulla banchina, un filamento solo gli passa
+## Chi corre guardando avanti la macchia non la vede: fra questi metri, con l'acqua quasi sulla banchina e già davanti a lui, un filamento solo gli passa
 ## accanto sotto il pelo del canale, lo supera di FILO_AVANTI metri, resta un attimo e si ritira. Una volta a partita, senza suono.
 const FILO_DA := 527.0
 const FILO_FINO := 541.0
 ## (guardando dritto l'acqua si vede da due o tre metri in poi: a 4 se ne vedeva solo la punta, una macchia)
-const FILO_AVANTI := 5.6
+## (e più avanti della lancia, che ne copriva la metà)
+const FILO_AVANTI := 7.0
 ## Quanto ci mette ad arrivare, quanto resta, quanto a ritirarsi (s).
 const FILO_TEMPI := Vector3(0.8, 0.6, 0.8)
-## Di lato (m): dalla parte sinistra del canale, dove corre chi va alla scala. A destra passa il braccio della presa.
-const FILO_LATO := -2.5
+## Di lato (m), dalla parte di chi corre: a sinistra rasente la banchina, a destra un po' più in dentro (lì passa il braccio della
+## presa; ma se lei colpisce il filamento non c'è).
+const FILO_LATO := Vector2(-3.1, 2.7)
 ## Dove cade il getto: il centro (di lato), quanto è larga la macchia di schiuma di lato e quanto lungo la strada (mezze misure).
 const CADE := Vector3(-3.7, 2.9, 3.0)
 
 var sala: SalaSottomarino
 ## &"dondola", &"colpo", &"stella", &"entra", &"fatto".
 var fase: StringName = &"dondola"
-var _fi := 0.0                    # (il dondolo: a che punto è, quant'è ampio in metri, chi lo spinge)
+## Il dondolo: scostamento (m, negativo verso di te), velocità (m/s), la spinta della corrente adesso (m/s²).
+var _x := 0.0
+var _vx := 0.0
+var _spinta := 0.0
 var _am := 2.0
-var _corrente := Vector2.ZERO
-var _fin_dove := 0.0
+var _conto := 0.0
+## A che punto del dondolo è (radianti), con l'ampiezza [member _am]: per metterla dove si vuole.
+var _fi: float:
+	set(f):
+		_x = sin(f) * _am
+		_vx = cos(f) * _am * TAU / PERIODO
+		_spinta = 0.0
+	get:
+		return atan2(_x, _vx * PERIODO / TAU)
 var _ang := 0.0
 var _schiuma: ShaderMaterial
 var _schiuma_canale: Node3D
@@ -76,8 +92,9 @@ var _rosa_s := 0.0
 var _rosa_u := 0.0
 var _filo_t := -1.0               # (meno di zero: non c'è)
 var _filo_k := 0.0
-var _filo_u := FILO_LATO
+var _filo_u := FILO_LATO.x
 var _cresta := 0.0
+var _cresta_v := CRESTA_V
 var _z := 0.0
 var _colpo_ang := 0.0
 var _suono: Node
@@ -367,8 +384,9 @@ func _vicino() -> bool:
 func azzera(s: float) -> void:
 	fase = &"dondola"
 	_t = 0.0
-	_corrente = Vector2.ZERO
+	_conto = CONTO
 	_am = ampiezza()
+	_fi = 0.0
 	if s < COLPO:        # (ripartendo, l'àncora è già al passo di chi corre)
 		_fi = fposmod(PI * 1.5 - TAU / PERIODO * (COLPO - s) / 5.8, TAU)
 	for n in [_stella, _tenda, _marea]:
@@ -410,12 +428,12 @@ func _process(delta: float) -> void:
 
 ## Quanto oscilla (m, da una parte): cresce mentre vai avanti.
 func ampiezza() -> float:
-	return lerpf(2.0, 7.0, smoothstep(393.0, 500.0, sala._s_bersaglio))
+	return lerpf(1.6, 3.5, smoothstep(393.0, 500.0, sala._s_bersaglio))
 
 
-## Un pendolo pesante: il periodo non cambia mai. Perché batta quando chi scappa arriva a [constant COLPO], la corrente lo spinge
-## un poco per volta (la spinta si somma al dondolo: ne cambia l'ampiezza e il momento, non il passo). Dove non lo puoi vedere, alle
-## tue spalle mentre guardi avanti, spinge forte: così il colpo cade giusto anche dopo una sosta.
+## Un pendolo pesante, con la sua posizione e la sua velocità: il periodo non cambia mai. Perché batta quando chi scappa arriva a
+## [constant COLPO], la corrente lo spinge piano, con la forza più piccola che basta ([method _corrente]). Dove non lo puoi vedere,
+## alle tue spalle mentre guardi avanti, può spingere forte: così il colpo cade giusto anche dopo una sosta.
 func _dondola(delta: float) -> void:
 	var w := TAU / PERIODO
 	var s := sala._s_bersaglio
@@ -423,38 +441,61 @@ func _dondola(delta: float) -> void:
 	var tocca := absf(_punto().x + SPORGE - PERNO.x)
 	var puo := mare_entra and ancora_c_e and sala.attivo
 	var qui := puo and s >= BATTE_DA and s - VETRO.y >= LONTANO
-	var z := Vector2.from_angle(_fi + w * delta) * _am
-	var vuole := Vector2.ZERO
-	if puo and (v > 1.5 or qui):
-		# (il fusto tocca un attimo prima del fondo dell'oscillazione)
-		var ampio := lerpf(ampiezza(), tocca * 1.05, smoothstep(478.0, 505.0, s))
-		var manca := 0.0 if qui and v < 1.5 else maxf(COLPO - s, 0.0) / v
-		var fi := PI * 1.5 - (acos(1.0 / 1.05) + w * manca if manca > 0.0 else 0.0)
-		var nascosta := s > VETRO.y + 2.0 and _guarda_avanti(s)
-		var errore := Vector2.from_angle(fi) * ampio - z
-		vuole = (errore * (4.0 if nascosta else lerpf(0.6, 0.12, smoothstep(7.0, 16.0, manca)))).limit_length(24.0 if nascosta else 3.2)
-		_corrente = _corrente.lerp(vuole, 1.0 - exp(-delta * (12.0 if nascosta else 2.0)))
+	# quanto manca al colpo (s); chi si ferma dopo il vetro, o l'ha già passato, lo sente arrivare lo stesso
+	var manca := INF
+	if qui and (v < 1.5 or s >= COLPO):
+		_conto = maxf(_conto - delta, 0.0)
+		manca = _conto
 	else:
-		# (chi si ferma: dondola e basta, della sua ampiezza)
-		_corrente = _corrente.lerp(z.normalized() * (ampiezza() - _am) * 0.3, 1.0 - exp(-delta * 2.0))
-	z += _corrente * delta
-	_am = z.length()
-	_fi = fposmod(z.angle(), TAU)
-	# (finché non può toccare si ferma, morbida, a un metro dal vetro)
-	_fin_dove = move_toward(_fin_dove, tocca * 1.3, 6.0 * delta) if qui or (puo and v > 1.5 and s > BATTE_DA - 2.0) else tocca - 1.0
-	var x := z.y                       # negativo: verso il quarto ramo, dove sei tu
-	var piano_da := _fin_dove - 1.5
-	if x < -piano_da:
-		x = -piano_da - 1.5 * (1.0 - exp((x + piano_da) / 1.5))
-	if not qui:
-		x = maxf(x, -tocca + 0.05)
-	# (dall'altra parte c'è il terzo ramo: la marra ci entrava, adesso rallenta e torna a mezzo metro)
-	if x > LARGA - 1.4:
-		x = LARGA - 1.4 * exp((LARGA - 1.4 - x) / 1.4)
+		_conto = CONTO
+		if puo and v > 1.5:
+			manca = (COLPO - s) / v
+	var nascosta := s > VETRO.y + 2.0 and _guarda_avanti(s)
+	if nascosta:
+		_conto = minf(_conto, 0.5)
+	var ampio := sqrt(_x * _x + _vx * _vx / (w * w))
+	var spinta := 0.0
+	if manca < 25.0:
+		# (negli ultimi istanti tiene la spinta che ha)
+		spinta = _corrente(-tocca * 1.03, -1.1, manca, w) if manca > 0.35 else _spinta
+	if manca > 12.0:
+		# (il mare la fa dondolare sempre di più, mentre vai avanti; se ti fermi lì vicino si calma, e riparte con te)
+		var calma := puo and v < 1.5 and s > 470.0 and s < BATTE_DA
+		spinta += _vx * (0.7 if calma else 0.15) * ((1.5 if calma else ampiezza()) - ampio) / maxf(ampio, 0.5)
+	var forza := 25.0 if nascosta else SPINTA
+	_spinta = move_toward(_spinta, clampf(spinta, -forza, forza), delta * (200.0 if nascosta else 5.0))
+	# (l'acqua fa da cuscino contro i due rami: di solito non serve, l'ampiezza sta più stretta; serve se ti fermi sul più bello)
+	var cuscino := 0.0
+	var ultima := manca < 4.5 and v > 1.5
+	var dentro := -(tocca - (0.2 if ultima else 0.9)) - _x
+	if not qui and dentro > 0.0:
+		cuscino = 6.0 * dentro - 2.0 * minf(_vx, 0.0) * minf(dentro * 2.0, 1.0)
+	elif _x > LARGA - 0.5:
+		cuscino = -6.0 * (_x - LARGA + 0.5) - 2.0 * maxf(_vx, 0.0) * minf((_x - LARGA + 0.5) * 2.0, 1.0)
+	var x1 := _x * cos(w * delta) + _vx / w * sin(w * delta)
+	_vx = _vx * cos(w * delta) - _x * w * sin(w * delta) + (_spinta + cuscino) * delta
+	_x = x1
+	var x := _x if qui else maxf(_x, -tocca + 0.05)            # negativo: verso il quarto ramo, dove sei tu
 	_ang = asin(clampf(x / FUNE, -0.5, 0.5))
 	if qui and x <= -tocca:
 		_colpo_ang = _ang
 		_batti()
+
+
+## La spinta di adesso (m/s²), la più piccola nel tempo che resta, che porta il pendolo a [param dove] con la velocità
+## [param svelta] fra [param t] secondi.
+func _corrente(dove: float, svelta: float, t: float, w: float) -> float:
+	var c := cos(w * t)
+	var s := sin(w * t)
+	var dx := (dove - (_x * c + _vx / w * s)) * w
+	var dv := svelta - (_vx * c - _x * w * s)
+	var ss := t * 0.5 - s * c / (2.0 * w)
+	var cc := t * 0.5 + s * c / (2.0 * w)
+	var sc := s * s / (2.0 * w)
+	var det := ss * cc - sc * sc
+	if det < 1e-6:
+		return _spinta
+	return (dx * cc - dv * sc) / det * s + (dv * ss - dx * sc) / det * c
 
 
 ## Vero se guardi verso il portello (o se non c'è nessuno a guardare).
@@ -491,6 +532,8 @@ func _rompi() -> void:
 	fase = &"entra"
 	_t = 0.0
 	_cresta = _mezzo() - 1.0
+	# (chi è già più avanti, perché l'ha guardata arrivare, lo raggiunge lo stesso in due secondi e mezzo)
+	_cresta_v = clampf(5.8 + (sala._s_bersaglio - _cresta) / 2.5, CRESTA_V, 16.0)
 	_stella.visible = false
 	_mostra_pannello(false)
 	_tenda.visible = true
@@ -501,7 +544,7 @@ func _rompi() -> void:
 
 
 func _entra(delta: float) -> void:
-	_cresta = minf(_cresta + CRESTA_V * delta, sala.lunghezza() + 6.0)
+	_cresta = minf(_cresta + _cresta_v * delta, sala.lunghezza() + 6.0)
 	var su := _salita()
 	_marea.position.y = su
 	_schiuma.set_shader_parameter(&"quanto", smoothstep(0.25, 0.8, _t))
@@ -573,12 +616,12 @@ func _filamento(delta: float, m: ShaderMaterial) -> void:
 	const STATO := preload("res://scripts/game/stato_tunnel.gd")
 	if _filo_t < 0.0:
 		if STATO.filo_visto or not _filo_puo() or sala._s_bersaglio < FILO_DA or sala._s_bersaglio > FILO_FINO \
-				or alta(sala._s_bersaglio) < -0.12 or sala._v_bersaglio < 3.0:
+				or alta(sala._s_bersaglio) < -0.12 or _cresta < sala._s_bersaglio + 4.0 or sala._v_bersaglio < 3.0:
 			return
 		STATO.filo_visto = true
 		_filo_t = 0.0
 		var u := float(sala.proietta_vicino(sala.to_local(GameState.player.global_position), sala._s_bersaglio)[1])
-		_filo_u = FILO_LATO if u < 0.0 else -0.4
+		_filo_u = FILO_LATO.x if u < 0.0 else FILO_LATO.y
 	_filo_t += delta
 	if _filo_t < FILO_TEMPI.x + FILO_TEMPI.y and not _filo_puo():
 		_filo_t = FILO_TEMPI.x + FILO_TEMPI.y

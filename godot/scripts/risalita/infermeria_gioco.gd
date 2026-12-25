@@ -95,6 +95,9 @@ var _t := 0.0
 ## caricata a gioco avviato: tutta insieme l'infermeria fermava il gioco 275 ms).
 var costruzione_a_pezzi := false
 var costruita := false
+## Quanto si costruisce di fila in un fotogramma (µs): 0, un passo solo. Ripartendo, a schermo nero, di più (RisalitaGioco).
+var _pezzo_us := 0
+var _t_pezzo := 0
 
 
 func _ready() -> void:
@@ -106,12 +109,13 @@ func _ready() -> void:
 ## vero, poi si aspetta questa.
 func costruisci_a_pezzi() -> void:
 	if not costruita:
+		_t_pezzo = Time.get_ticks_usec()
 		await _costruisci()
 
 
 ## Nella costruzione a pezzi, il passo dopo al fotogramma dopo. Altrimenti niente (tutto nello stesso fotogramma).
 func _pausa() -> void:
-	if costruzione_a_pezzi:
+	if costruzione_a_pezzi and Time.get_ticks_usec() - _t_pezzo >= _pezzo_us:
 		# (tolta dalla scena a metà, per esempio cambiando partenza F9: aspetta di rientrarci; se intanto viene liberata,
 		# la costruzione finisce lì, senza errori)
 		if not is_inside_tree():
@@ -120,6 +124,7 @@ func _pausa() -> void:
 		# (anche dopo: la partenza può cambiare proprio in quel fotogramma, e il pezzo che segue chiede i posti nel mondo)
 		if not is_inside_tree():
 			await tree_entered
+		_t_pezzo = Time.get_ticks_usec()
 
 
 func _costruisci() -> void:

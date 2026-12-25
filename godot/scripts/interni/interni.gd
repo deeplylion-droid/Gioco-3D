@@ -440,7 +440,7 @@ func _prepara_luci() -> void:
 		le.global_position = l.global_position
 		# La luce importata resta ma spenta (l'addon grafica la tiene già in elenco).
 		l.visible = false
-		_nascondi_lampada_addon.call_deferred(le)
+		CodaSala.dopo(self, _nascondi_lampada_addon.bind(le))
 		i += 1
 
 

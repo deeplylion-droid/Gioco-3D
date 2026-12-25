@@ -17,6 +17,10 @@ const CARTELLA := "res://assets/ui/icone/"
 const AL_SECONDO := 6.0
 const SHADER := preload("res://shaders/ui/pastello.gdshader")
 
+## Quanti disegni restano in memoria dopo l'uso (4 MB l'uno), dal più recente.
+const TENUTI := 6
+static var _tenuti := {}
+
 ## «Meno movimento»: i disegni non bollono e compaiono interi.
 static var fermi := false
 
@@ -38,6 +42,42 @@ static func nuovo(quale: String, lato := 96.0, ombra := 0.0) -> DisegnoPastello:
 	d.size = d.custom_minimum_size
 	d._mat.set_shader_parameter(&"buio", ombra)
 	return d
+
+
+## Vero se il disegno si può mettere adesso senza leggere niente dal disco. Se no lo chiede al thread e torna falso: chi lo mostra
+## riprova al fotogramma dopo (i quattro PNG letti lì per lì fermavano il gioco una ventina di ms, la prima volta). Un file che il
+## thread non sa leggere non blocca l'invito: lo legge poi il disegno, come prima.
+static func pronto(quale: String) -> bool:
+	if not esiste(quale):
+		return true
+	if _tenuti.has(quale):
+		var t: Array = _tenuti[quale]
+		_tenuti.erase(quale)      # (l'ultimo usato in fondo)
+		_tenuti[quale] = t
+		return true
+	var file: Array[String] = [CARTELLA + quale + ".png"]
+	for f: String in ["_b.png", "_c.png", "_tempo.png"]:
+		if ResourceLoader.exists(CARTELLA + "vivi/" + quale + f):
+			file.append(CARTELLA + "vivi/" + quale + f)
+	var tutti := true
+	for f in file:
+		if ResourceLoader.has_cached(f):
+			continue
+		var s := Game.stato_thread(f)
+		if s == ResourceLoader.THREAD_LOAD_INVALID_RESOURCE:
+			if Game.carica_in_thread(f) == OK:
+				tutti = false
+		elif s == ResourceLoader.THREAD_LOAD_IN_PROGRESS:
+			tutti = false
+	if not tutti:
+		return false
+	var immagini := []
+	for f in file:
+		immagini.append(ResourceLoader.load_threaded_get(f) if Game.stato_thread(f) == ResourceLoader.THREAD_LOAD_LOADED else load(f))
+	_tenuti[quale] = immagini
+	while _tenuti.size() > TENUTI:
+		_tenuti.erase(_tenuti.keys()[0])
+	return true
 
 
 static func esiste(quale: String) -> bool:

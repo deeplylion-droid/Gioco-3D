@@ -226,7 +226,7 @@ func _ready() -> void:
 	add_to_group(GRUPPO)
 	_prossima = randf_range(intervallo.x, intervallo.y)
 	# lei pronta prima che serva (il modello è quello delle condotte e degli oblò, già nel riscaldamento)
-	_assicura_lei.call_deferred()
+	CodaSala.dopo(self, _assicura_lei)
 
 
 func _exit_tree() -> void:

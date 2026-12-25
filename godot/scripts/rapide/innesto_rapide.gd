@@ -93,7 +93,7 @@ func _porte() -> void:
 	_fondo_nero(T)
 	_fondi_neri(true)
 	if _ordine() >= ORDINE_A:
-		_chiudi_porte.call_deferred()
+		CodaSala.dopo(self, _chiudi_porte)
 	porta_l1.aperta.connect(func() -> void:
 		_riga_d_oro(false))
 	_riga_d_oro(true)

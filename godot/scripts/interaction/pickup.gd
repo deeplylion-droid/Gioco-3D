@@ -20,7 +20,7 @@ func _init() -> void:
 
 func _ready() -> void:
 	add_to_group(&"persist")
-	_remove_if_already_taken.call_deferred()
+	CodaSala.dopo(self, _remove_if_already_taken)
 
 
 func _remove_if_already_taken() -> void:

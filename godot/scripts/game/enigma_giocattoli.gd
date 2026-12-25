@@ -207,7 +207,7 @@ var _pronto := false
 func _ready() -> void:
 	add_to_group(&"persist")
 	_costruisci()
-	_appoggia.call_deferred()
+	CodaSala.dopo(self, _appoggia)
 
 
 ## I cerchi e i giocattoli (i figli coi nomi fissi; quelli che mancano si fanno qui).
@@ -735,6 +735,9 @@ func _appoggia() -> void:
 			_acceso[i] = 1.0
 	_pronto = true
 	if not Engine.is_editor_hint() and get_viewport():
+		await CodaSala.stato_tornato(get_tree())
+		if not is_inside_tree():
+			return
 		await RiscaldamentoShader.disegna_fuori_vista(self, get_viewport(), 4, func(): _accendi_tutti(1.0))
 		_aggiorna_bordi(1.0)
 

@@ -158,12 +158,12 @@ func _collega() -> void:
 		puddle.emptied.connect(func(): GameState.reach_checkpoint(checkpoint_pozza))
 	if fine_demo_trigger:
 		fine_demo_trigger.body_entered.connect(_on_fine_demo)
-	_faccia_bagnabile.call_deferred()
+	CodaSala.dopo(self, _faccia_bagnabile)
 
 
 func _parti() -> void:
 	if show_controls_hint:
-		_show_hint.call_deferred()
+		CodaSala.dopo(self, _show_hint)
 	var p := GameState.player
 	if p and p.water_pack:
 		p.water_pack.set_tank_amount(start_water)
@@ -507,7 +507,7 @@ func _setup_torre() -> void:
 	if enigma and enigma.has_signal(&"comparso") and precarica_torre and not Engine.has_meta(&"precarica_torre_spento"):
 		enigma.connect(&"comparso", _precarica_torre)
 		if bool(enigma.get(&"comparsi")):
-			_precarica_torre.call_deferred()
+			CodaSala.dopo(self, _precarica_torre)
 	if not (GameState.is_restoring() and String(GameState.snapshot.get("checkpoint", "")).begins_with("SalaSottomarino")):
 		# (fuori dal tunnel le forme tenute per le sue ripartenze non servono più: FormeTunnel.prepara)
 		FormeTunnel.lascia_tenute()
@@ -516,13 +516,13 @@ func _setup_torre() -> void:
 		# preparata nascosta quando gli acquari risultano comparsi: vedi _precarica_torre)
 		_torre_liberata = true
 		_libera_ambienti_subito()
-		_ripristina_sottomarino.call_deferred()
+		# (dopo che lo stato salvato è tornato: il giocatore si registra prima)
+		CodaSala.dopo(self, _ripristina_sottomarino)
 		return
 	if GameState.is_restoring() and String(GameState.snapshot.get("checkpoint", "")).begins_with("SalaTorre"):
 		# si riparte da un checkpoint della torre: la si carica subito, si è già dentro; interni e tecnici prima via
 		_libera_ambienti_subito()
-		_aggiungi_torre(load(sala_torre_scena) as PackedScene)
-		_entra_in_torre(false)
+		CodaSala.in_testa(self, [func() -> void: _aggiungi_torre(load(sala_torre_scena) as PackedScene), _entra_in_torre.bind(false)])
 	else:
 		# ripartendo da un checkpoint col portone già aperto (load_state non riapre) la torre va caricata
 		GameState.player_respawned.connect(func():
@@ -738,7 +738,7 @@ func _aggiungi_torre(scena: PackedScene) -> void:
 	sala_torre = scena.instantiate()
 	sala_torre.set(&"inseguimento_continua", sala_sottomarino_scena != "")
 	add_child(sala_torre)
-	_completa_torre()
+	CodaSala.in_testa(self, [_completa_torre])      # (a pezzi: dopo i passi della torre)
 
 
 ## Sulla soglia del portone, senza il guscio, fra il bordo del pavimento della sala (x 20,01) e il grigliato della
@@ -1013,6 +1013,8 @@ func _entra_in_torre(chiudi: bool) -> void:
 ## qualche secondo (il sospetto per il crash della 0.3.17 su Windows, sempre in una ripartenza dopo la torre).
 ## Lo stato dei loro oggetti resta quello dell'istantanea (GameState li tiene parcheggiati), come di fila.
 func _libera_ambienti_subito() -> void:
+	if tecnici == null and get_node_or_null(^"Interni") == null:
+		return      # (già fatto: prima_di_entrare)
 	var via: Array = [tecnici, get_node_or_null(^"Interni")]
 	tecnici = null
 	risveglio = null
@@ -1023,6 +1025,16 @@ func _libera_ambienti_subito() -> void:
 		if n and is_instance_valid(n):
 			(n as Node).get_parent().remove_child(n)
 			(n as Node).free()
+
+
+## Ripartendo oltre il portone, interni e tecnici non entrano nemmeno (CodaSala.entra lo chiama con la sala ancora fuori scena):
+## costruirli per buttarli via subito erano un terzo del nero.
+func prima_di_entrare() -> void:
+	if not GameState.is_restoring():
+		return
+	var cp := String(GameState.snapshot.get("checkpoint", ""))
+	if cp.begins_with("SalaTorre") or cp.begins_with("SalaSottomarino"):
+		_libera_ambienti_subito()
 
 
 ## Interni e tecnici via, qualche frame dopo (chi ha chiamate in sospeso sulle loro luci le finisce prima).
@@ -1152,7 +1164,8 @@ func _metti_sottomarino(scena: PackedScene, a_pezzi: bool) -> void:
 	if a_pezzi:
 		await sala_sottomarino.call(&"costruisci_a_pezzi")
 	else:
-		sala_sottomarino.call(&"costruisci")
+		sala_sottomarino.call(&"costruisci")      # (dice da sé quando è pronto)
+		return
 	# costruito, riscaldato e con le forme dei tentacoli: la scaletta dopo SB1 si può aprire
 	if is_instance_valid(sala_sottomarino) and sala_sottomarino.is_inside_tree():
 		AttesaZone.pronta(&"tunnel")
@@ -1221,7 +1234,11 @@ func _ripristina_sottomarino() -> void:
 	_metti_sottomarino(load(sala_sottomarino_scena) as PackedScene, false)
 	# le forme dei tentacoli di lei adesso, a schermo nero (prima riemergi le calcolava 2 s dopo l'arrivo, in un
 	# fotogramma da 1,2-1,5 s a schermo chiaro); dalla seconda ripartenza sono quelle tenute (FormeTunnel.prepara)
-	FormeTunnel.prepara(sala_sottomarino as SalaSottomarino)
+	# (la prima volta è un fotogramma di 1,2 s, a schermo nero: a pezzi ne costava 2,5)
+	CodaSala.in_testa(self, [func() -> void: FormeTunnel.prepara(sala_sottomarino as SalaSottomarino), _riparti_nel_tunnel])
+
+
+func _riparti_nel_tunnel() -> void:
 	sala_sottomarino.call(&"chiudi_porta_bacino")
 	var cp := String(GameState.snapshot.get("checkpoint", ""))
 	var s := float(cp.get_slice("Checkpoint_", 1)) if cp.contains("Checkpoint_") else 6.0

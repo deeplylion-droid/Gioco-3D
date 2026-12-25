@@ -142,7 +142,11 @@ func _on_level_ready() -> void:
 		is_dying = false
 		player_respawned.emit()
 		if is_instance_valid(_death_sequence) and _death_sequence.has_method(&"fade_in"):
-			_death_sequence.call(&"fade_in")
+			# (se la sala è entrata a pezzi si schiarisce dopo l'ultimo, il tunnel compreso)
+			if CodaSala.attiva:
+				CodaSala.dopo(_death_sequence, _death_sequence.fade_in)
+			else:
+				_death_sequence.call(&"fade_in")
 	elif snapshot.get("scene", "") != scene:
 		# Livello nuovo: il primo checkpoint è il punto di partenza.
 		_removed.clear()

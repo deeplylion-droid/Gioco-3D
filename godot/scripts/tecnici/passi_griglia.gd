@@ -32,7 +32,7 @@ var _attesa := -1.0
 
 func _ready() -> void:
 	add_to_group(&"persist")
-	_collega.call_deferred()
+	CodaSala.dopo(self, _collega)
 
 
 func _collega() -> void:

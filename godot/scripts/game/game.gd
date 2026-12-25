@@ -212,6 +212,14 @@ func aspetta_caricamenti(sala: Node = null, massimo := ATTESA_MASSIMA, disegnati
 ## scena nuova si costruiva mentre la vecchia c'era ancora: memoria video della sala ridotta da 1789 a 2427 MB, in due tempi
 ## al più 1887 (docs/report/crash_spavento). Chi la chiama tiene lo schermo nero.
 func cambia_scena_in_due_tempi(pacchetto: PackedScene) -> void:
+	# i file che la sala legge entrando li ha già in memoria quella che se ne va: si tengono fino a quella nuova, che se no li rilegge
+	# tutti dal disco (non costano memoria: li usano tutte e due, e non ci sono mai insieme)
+	var a_pezzi := CodaSala.anche_ripartenze and pacchetto.resource_path == GameState.SCENA_SALA
+	var tenuti: Array[Resource] = []
+	if a_pezzi:
+		for f in AnticipoElenco.FILE:
+			if ResourceLoader.has_cached(f):
+				tenuti.append(load(f))
 	var vuota := Node.new()
 	vuota.name = SCENA_VUOTA
 	var pacchetto_vuoto := PackedScene.new()
@@ -226,6 +234,17 @@ func cambia_scena_in_due_tempi(pacchetto: PackedScene) -> void:
 		else:
 			await RenderingServer.frame_post_draw
 	if uscendo:
+		return
+	if a_pezzi and get_tree().current_scene:
+		# (a pezzi, come entrando dalla schermata di caricamento: tutta insieme erano 1-2 s fermi)
+		var albero := get_tree()
+		var ferma := albero.paused
+		albero.paused = true
+		albero.current_scene.queue_free()
+		albero.current_scene = null
+		await CodaSala.entra(albero, pacchetto.instantiate(), CodaSala.MS_RIPARTENZA)
+		albero.paused = ferma
+		tenuti.clear()
 		return
 	get_tree().change_scene_to_packed(pacchetto)
 
