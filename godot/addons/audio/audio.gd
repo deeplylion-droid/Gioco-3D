@@ -287,6 +287,8 @@ var collegati := {}
 var conteggio := {}
 var ultimo_suono := &""
 var sott_acqua := false
+## Il giocatore è scalzo (ScarpeInFila): passi di pelle, su ogni pavimento asciutto.
+var scalzo := false
 
 var _stream_cache := {}
 var _pool_3d: Array[AudioStreamPlayer3D] = []
@@ -1575,6 +1577,8 @@ func _collega_giocatore(n: Node) -> void:
 
 
 func _nome_passo(superficie: StringName, bagnato: bool) -> StringName:
+	if scalzo and superficie not in [&"acqua", &"scala", &"scivolo"]:
+		return &"passo_scalzo"
 	match superficie:
 		&"acqua":
 			return &"passo_acqua"

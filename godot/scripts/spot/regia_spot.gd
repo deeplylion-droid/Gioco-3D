@@ -12,6 +12,8 @@ extends Node
 ## quel pezzo il montaggio lo taglia.
 
 const INQUADRATURE := "res://scenes/spot/spot_inquadrature.json"
+## I pezzi girati a parte e montati dentro lo spot (i semi, 3.5): stesso formato delle inquadrature.
+const SEMI := "res://scenes/spot/spot_semi.json"
 const SCRIPT_OCCHIO := "res://scripts/spot/occhio_ipnotico.gd"
 
 ## Secondi fermi prima di partire (tagliati al montaggio).
@@ -25,6 +27,7 @@ var _inizio := 0.0         ## inizio del segmento nello spot
 var _fine := 0.0
 var _azioni_fatte := {}
 var _dati: Dictionary
+var _aggiunta: Node3D
 var _occhio: Node        ## l'OcchioIpnotico di enigmi con solo_occhio (muove l'occhio vero di Jilly), se il segmento lo vuole
 
 
@@ -35,7 +38,8 @@ func _ready() -> void:
 	var nome: String = String(args[0]) if args.size() > 0 else String(dati["segmenti"][0]["nome"])
 	if args.size() > 1:
 		preparazione = float(args[1])
-	for s in dati["segmenti"]:
+	var tutti: Array = dati["segmenti"] + (JSON.parse_string(FileAccess.get_file_as_string(SEMI)) as Dictionary)["segmenti"]
+	for s in tutti:
 		if s["nome"] == nome:
 			_segmento = s
 	assert(not _segmento.is_empty(), "segmento dello spot sconosciuto: " + nome)
@@ -58,6 +62,10 @@ func _ready() -> void:
 		_occhio.set_script(load(SCRIPT_OCCHIO))
 		_occhio.set(&"solo_occhio", true)
 		_scena.add_child(_occhio)
+	if _segmento.has("aggiunta"):
+		_aggiunta = Node3D.new()
+		_aggiunta.set_script(load(String(_segmento["aggiunta"])))
+		_scena.add_child(_aggiunta)
 	_t = -preparazione
 	_muovi(0.0)
 
@@ -87,6 +95,8 @@ func _muovi(t: float) -> void:
 			_cam.fov = float(inq.get("fov", 75.0))
 			if _t >= 0.0 and _scena.has_method(&"segui_camera"):
 				_scena.call(&"segui_camera", s)
+		if _aggiunta:
+			_aggiunta.call(&"a_tempo", tl, int(inq["n"]))
 		if _scena.has_method(&"a_tempo"):
 			_scena.call(&"a_tempo", tl, int(inq["n"]))
 		if _t >= 0.0:

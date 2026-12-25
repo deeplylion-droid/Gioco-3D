@@ -8,27 +8,50 @@ extends Node3D
 ## mare. Un numero solo, lei_c, la porta da ovest a est; la sua luce cammina con lei e fa girare le ombre delle costole.
 ## Mentre passa lo dice a LuceDiLei: il segno al polso e il cuore la sentono come ogni altra volta.
 
+## Il mare se n'è andato (le luci stanno ancora tornando); [signal spenta]: tutto com'era.
 signal finita
+signal spenta
 
 const DURATA := 21.0
+## Fino a qui tornano le luci, una alla volta.
+const CODA := 30.0
 const CENTRO := Vector3(0.0, 12.5, -5.0)
 ## Le lastre rotte della cupola (gli stessi buchi della pioggia di atmosfera, 3.5) e quanto sono larghe (m).
 const BUCHI := [Vector3(6.89, 15.65, -10.66), Vector3(1.04, 14.53, -15.60), Vector3(-3.24, 17.26, -8.95),
 	Vector3(-3.95, 17.26, -8.24), Vector3(-12.20, 13.22, -3.80), Vector3(-6.76, 14.53, 3.24), Vector3(1.04, 14.53, 5.60),
 	Vector3(1.96, 17.73, -2.61)]
-## Due colonne grosse e storte, le altre sottili: mai otto uguali.
-const GROSSE := [0.55, 1.75, 0.6, 0.5, 1.9, 0.75, 1.25, 0.8]
 const LASTRE := [1.75, 2.09, 1.0, 1.0, 2.41, 2.09, 2.09, 0.61]
+## Le colonne, una diversa dall'altra: [da dove, quota dove si rompe, larga (m), rada 0-1, storta (m), buco, singhiozza].
+## La grossa a ovest batte sullo scivolo rosso e da lì cade in due veli; quella dietro la bambola è la sua (COLONNA_SUA).
+const COLONNE := [
+	[Vector3(-6.76, 14.53, 3.24), 6.4, 0.62, 0.0, 0.25, 5, false],
+	[Vector3(6.89, 15.65, -10.66), -0.8, 0.70, 0.1, 1.15, 0, false],
+	[Vector3(1.04, 14.53, 5.60), 0.0, 0.34, 0.15, 0.15, 6, false],
+	[Vector3(-12.20, 13.22, -3.80), 0.0, 0.40, 0.75, -0.7, 4, false],
+	[Vector3(1.04, 14.53, -15.60), 0.0, 0.42, 0.65, 0.9, 1, false],
+	[Vector3(-3.60, 17.26, -8.60), -0.8, 0.30, 0.85, -0.5, 2, false],
+	[Vector3(1.96, 17.73, -2.61), -1.6, 0.20, 0.35, 0.6, 7, true],
+	[Vector3(-7.55, 6.1, 3.55), 0.0, 0.26, 0.7, -0.35, 5, false],
+	[Vector3(-5.85, 6.3, 2.75), -1.6, 0.22, 0.8, 0.30, 5, false],
+]
+const STRATI := 3
+## Dove stanno i sei (x sul bordo sud della piscina, a sinistra della vasca per chi entra; dietro di loro cade l'acqua dallo
+## scivolo) e quanto sono alti: fra il terzo e il quarto manca un posto.
+const SEI := [-7.4, -6.8, -6.2, -5.0, -4.4, -3.8]
+const SEI_Z := 5.38
+const ALTI := [1.0, 0.94, 1.06, 0.92, 1.03, 0.97]
 const VERSO_ONDA := Vector2(0.93, 0.36)
-## Il colpo spegne tutte le luci dentro la sala, tranne il lampione che le tiene acceso il viso.
-const RESTANO := ["luce_lampione", "luce_cartellone"]
+## Il colpo spegne tutte le luci dentro la sala, ognuna quando l'acqua le passa sopra. Il lampione muore anche lui, poi riprova
+## due volte e resta l'unica cosa calda in fondo al mare.
+const LAMPIONE := "luce_lampione"
+const RIPROVA := [[5.9, 6.0], [6.35, 6.5], [6.9, 99.0]]
 const SALA := AABB(Vector3(-20.6, -4.0, -24.6), Vector3(41.2, 24.0, 45.4))
 
 ## 2 tutto, 1 solo il mare, 0 niente (il ritorno alla 0.6.1).
 static var traversata := 2
 
 const LEI_VERSO := Vector2(0.96, -0.28)
-const COLONNA_SUA := 6
+const COLONNA_SUA := 2
 const SUONO := "res://audio/apertura/traversata.ogg"
 
 var t := -1.0
@@ -55,6 +78,11 @@ var _spruzzi: Array[FogVolume] = []
 var _luci: Array = []          # [Light3D, maschera, nebbia, quando muore]
 var _spente := {}
 var _lampade_giu := false
+var _in_coda := false
+var _teli: Array[SpotLight3D] = []
+var _sei: Array[Node3D] = []
+var _guarda_su := false
+var _pioggia_prima := 1.0
 var _basso := false
 var _scheda_messa := 0
 var _tetto: MeshInstance3D
@@ -102,25 +130,22 @@ func prepara(sala: Node3D, env: Environment) -> void:
 	_crea_tetto()
 	_crea_ritratto(sala)
 	_crea_lei()
+	_crea_teli(sala)
+	_crea_sei()
 	var d := VERSO_ONDA.normalized()
 	# (la luna e i lampi di RegiaLuce stanno nel suo autoload: sott'acqua non c'è luna)
 	for n in sala.get_parent().find_children("*", "Light3D", true, false) + RegiaLuce.find_children("*", "DirectionalLight3D", true, false):
 		var l := n as Light3D
 		if is_ancestor_of(l):
 			continue
-		var della_nave := l is DirectionalLight3D or (SALA.has_point(l.global_position) and not _resta(String(l.name))
+		var della_nave := l is DirectionalLight3D or (SALA.has_point(l.global_position)
 				and not (GameState.player and GameState.player.is_ancestor_of(l)))
 		if della_nave:
 			# muoiono in fila, man mano che il fronte ci passa sopra
 			var s := Vector2(l.global_position.x, l.global_position.z + 5.0).dot(d) if not l is DirectionalLight3D else 0.0
-			_luci.append([l, 0, 0.0, 3.5 + 2.0 * clampf((s + 20.0) / 40.0, 0.0, 1.0)])
-
-
-static func _resta(nome: String) -> bool:
-	for r: String in RESTANO:
-		if nome.begins_with(r):
-			return true
-	return false
+			# e tornano una alla volta, dalla porta verso il secchio gigante dei bimbi
+			var lontana := l.global_position.distance_to(Vector3(0.0, 0.0, 19.0)) if not l is DirectionalLight3D else 0.0
+			_luci.append([l, 0, 0.0, 3.5 + 2.0 * clampf((s + 20.0) / 40.0, 0.0, 1.0), 20.6 + 9.0 * clampf((lontana - 6.0) / 32.0, 0.0, 1.0)])
 
 
 func _crea_luce() -> void:
@@ -195,7 +220,7 @@ func _crea_ritratto(sala: Node3D) -> void:
 		return
 	_ritratto = SpotLight3D.new()
 	_ritratto.name = "RitrattoSottAcqua"
-	_ritratto.light_color = lamp.light_color.lerp(Color(1.0, 0.86, 0.88), 0.75)      # i capelli restano rosa
+	_ritratto.light_color = lamp.light_color.lerp(Color(1.0, 0.74, 0.80), 0.7)      # i capelli restano rosa
 	_ritratto.spot_angle = 30.0
 	_ritratto.spot_range = 8.0
 	_ritratto.spot_attenuation = 0.8
@@ -203,6 +228,69 @@ func _crea_ritratto(sala: Node3D) -> void:
 	_ritratto.visible = false
 	add_child(_ritratto)
 	_ritratto.global_transform = lamp.global_transform
+
+
+## I due teli ai lati della cupola restano disegni anche sott'acqua: un filo di luce del mare, dai loro faretti.
+func _crea_teli(sala: Node3D) -> void:
+	for n in ["luce_cartellone_0", "luce_cartellone_1"]:
+		var f := sala.find_child(n, true, false) as SpotLight3D
+		if f == null:
+			continue
+		var l := SpotLight3D.new()
+		l.name = "Telo%d" % _teli.size()
+		l.spot_range = 6.0
+		l.spot_angle = 34.0
+		l.spot_angle_attenuation = 0.7
+		l.light_volumetric_fog_energy = 0.0
+		l.visible = false
+		add_child(l)
+		l.global_transform = f.global_transform
+		_teli.append(l)
+
+
+## I sei sul bordo della piscina, col naso in su: solo sagome, contro la luce del mare. In mezzo, un posto. Quando
+## l'acqua se ne va non ci sono più: restano le impronte.
+func _crea_sei() -> void:
+	if traversata < 2:
+		return
+	var nero := StandardMaterial3D.new()
+	nero.albedo_color = Color(0.012, 0.014, 0.018)
+	nero.roughness = 0.42
+	nero.rim_enabled = true
+	nero.rim = 1.0
+	nero.rim_tint = 0.0
+	for i in SEI.size():
+		var agnello := i == 1
+		var scena := load("res://assets/models/bambini/bambino_%s_calmo.glb" % ("agnello" if agnello else "cubo")) as PackedScene
+		if scena == null:
+			return
+		var b := scena.instantiate() as Node3D
+		b.name = "Sagoma%d" % i
+		b.visible = false
+		add_child(b)
+		b.global_position = Vector3(SEI[i], 0.0, SEI_Z)
+		b.rotation.y = PI + 0.16 * sin(i * 2.4)
+		b.scale = Vector3.ONE * float(ALTI[i])
+		for mi: MeshInstance3D in b.find_children("*", "MeshInstance3D", true, false):
+			mi.material_override = nero
+		var ap := b.find_child("AnimationPlayer", true, false) as AnimationPlayer
+		var clip := &"guarda_su" if ap and ap.has_animation(&"guarda_su") else &"fermo"
+		if ap and ap.has_animation(clip):
+			ap.play(clip)
+			ap.seek(ap.get_animation(clip).length * (0.35 + 0.09 * i), true)
+			ap.pause()
+		_sei.append(b)
+
+
+## Sei paia di piedi bagnati dov'erano, e in mezzo lo spazio per un altro. Restano nella sala.
+static func impronte(padre: Node3D) -> Node3D:
+	var n := Node3D.new()
+	n.name = "ImprontePiscina"
+	padre.add_child(n)
+	n.global_transform = Transform3D(Basis.IDENTITY, Vector3(0.0, 0.004, 0.0))
+	for x: float in SEI:
+		Contrassegni.orme(n, Vector3(x, 0.0, SEI_Z + 0.01), Vector3(x, 0.0, SEI_Z - 0.01), true, false)
+	return n
 
 
 func _crea_lei() -> void:
@@ -288,29 +376,29 @@ func _crea_sonda() -> void:
 
 func _crea_colonne() -> void:
 	var forma: Shader = load("res://shaders/apertura/cascata.gdshader")
-	for i in BUCHI.size():
-		var b: Vector3 = BUCHI[i]
-		var y := 0.0
-		if absf(b.x) < 7.0 and b.z > -13.0 and b.z < 5.0:
-			y = -1.6 if b.z > -6.0 else -0.8
-		for fuori in [0.0, 1.0, 2.0]:
+	for i in COLONNE.size():
+		var c: Array = COLONNE[i]
+		var b: Vector3 = c[0]
+		var y: float = c[1]
+		for fuori in STRATI:
 			var mi := MeshInstance3D.new()
-			mi.name = "Colonna%d%s" % [i, ["", "Velo", "Spruzzi"][int(fuori)]]
+			mi.name = "Colonna%d%s" % [i, ["", "Velo", "Spruzzi"][fuori]]
 			var cm := CylinderMesh.new()
 			cm.cap_top = false
 			cm.cap_bottom = false
-			var r: float = (0.14 + 0.13 * float(LASTRE[i])) * [0.5, 1.0, 1.35][int(fuori)] * float(GROSSE[i])
-			cm.top_radius = r * 1.25
-			cm.bottom_radius = r
+			var largo: float = float(c[2]) * [0.5, 1.0, 1.35][fuori]
+			cm.top_radius = largo * 1.25
+			cm.bottom_radius = largo
 			cm.height = b.y - y + 0.3
-			cm.radial_segments = 24
-			cm.rings = 40
+			cm.radial_segments = 16 if _basso else 24
+			cm.rings = 20 if _basso else 40
 			mi.mesh = cm
 			var m := ShaderMaterial.new()
 			m.shader = forma
 			m.set_shader_parameter(&"seme", b.x * 3.1 + b.z + fuori * 7.0)
-			m.set_shader_parameter(&"fuori", fuori)
-			m.set_shader_parameter(&"storta", 0.35 + 0.9 * maxf(float(GROSSE[i]) - 0.8, 0.0))
+			m.set_shader_parameter(&"fuori", float(fuori))
+			m.set_shader_parameter(&"rada", float(c[3]))
+			m.set_shader_parameter(&"storta", float(c[4]))
 			mi.material_override = m
 			mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 			mi.visible = false
@@ -322,7 +410,7 @@ func _crea_colonne() -> void:
 		var fv := FogVolume.new()
 		fv.name = "Spruzzo%d" % i
 		fv.shape = RenderingServer.FOG_VOLUME_SHAPE_ELLIPSOID
-		fv.size = Vector3(4.6, 3.4, 4.6) * (0.6 + 0.3 * float(LASTRE[i]))
+		fv.size = Vector3(2.0 + 6.0 * float(c[2]), 1.0 + 1.4 * float(c[2]), 1.8 + 4.5 * float(c[2]))
 		var fm := FogMaterial.new()
 		fm.density = 0.0
 		fm.albedo = Color(0.75, 0.9, 0.9)
@@ -330,7 +418,7 @@ func _crea_colonne() -> void:
 		fv.material = fm
 		fv.visible = false
 		add_child(fv)
-		fv.global_position = Vector3(b.x, y + 0.5, b.z)
+		fv.global_position = Vector3(b.x + float(c[4]) * 0.8, y + 0.4, b.z)
 		_spruzzi.append(fv)
 
 
@@ -374,6 +462,7 @@ func _comincia() -> void:
 		r[1] = (r[0] as Light3D).light_cull_mask
 		r[2] = (r[0] as Light3D).light_volumetric_fog_energy
 	_voltata = false
+	_pioggia_prima = Nave.pioggia
 	if traversata >= 2:
 		_crea_nastro()
 	for k in ["ambient_light_color", "ambient_light_energy", "volumetric_fog_density", "volumetric_fog_albedo"]:
@@ -384,22 +473,41 @@ func _process(delta: float) -> void:
 	if not in_corso or t < 0.0:
 		return
 	t += delta
-	if t >= DURATA:
-		finisci()
-	else:
+	if t < DURATA:
 		vai_a(t)
+	elif t < CODA:
+		# il mare se n'è andato: torna tutto, tranne le luci, che si riaccendono una alla volta
+		if not _in_coda:
+			_in_coda = true
+			_togli_il_mare()
+			finita.emit()
+		for r in _luci:
+			_accendi(r, t > float(r[4]))
+	else:
+		finisci()
 
 
-## Tutto com'era.
+## Tutto com'era, luci comprese, adesso.
 func finisci() -> void:
 	if not in_corso:
 		return
-	in_corso = false
-	t = -1.0
-	if _vetro:
-		_vetro.set_surface_override_material(0, _vetro_prima)
+	var prima := not _in_coda
+	if prima:
+		_togli_il_mare()
 	for r in _luci:
 		_accendi(r, true)
+	in_corso = false
+	_in_coda = false
+	t = -1.0
+	if prima:
+		finita.emit()
+	spenta.emit()
+
+
+func _togli_il_mare() -> void:
+	Nave.pioggia = _pioggia_prima
+	if _vetro:
+		_vetro.set_surface_override_material(0, _vetro_prima)
 	vicinanza = 0.0
 	_luce_lei.visible = false
 	for n: Node3D in [_nastro, _luce_nastro]:
@@ -409,6 +517,13 @@ func finisci() -> void:
 	_luce_nastro = null
 	if _suono and not _suono.finished.is_connected(_suono.queue_free):
 		_suono.finished.connect(_suono.queue_free)
+	for q in _teli:
+		q.visible = false
+	for b in _sei:
+		b.visible = false
+	if _guarda_su and not _voltata and is_instance_valid(bambola):
+		bambola.call(&"guarda", Vector3.INF)
+	_guarda_su = false
 	_guscio.visible = false
 	_luce.visible = false
 	_tetto.visible = false
@@ -428,7 +543,6 @@ func finisci() -> void:
 	elif not (RegiaLuce.attiva and RegiaLuce.scheda() != null):
 		for k in _env_prima:
 			_env.set(k, _env_prima[k])
-	finita.emit()
 
 
 func _exit_tree() -> void:
@@ -471,7 +585,7 @@ func _lei(x: float) -> void:
 		LuceDiLei.segnala(self, forza, punto_luce)
 	# la luce cade nella colonna, il nastro sale dalla vasca, la volta, si gira verso di te, si affloscia
 	var dentro := smoothstep(16.1, 16.4, x) * (1.0 - smoothstep(19.2, 20.0, x)) if traversata >= 2 else 0.0
-	for j in range(COLONNA_SUA * 3, COLONNA_SUA * 3 + 3):
+	for j in range(COLONNA_SUA * STRATI, (COLONNA_SUA + 1) * STRATI):
 		_colonne[j].set_shader_parameter(&"lei", dentro)
 		_colonne[j].set_shader_parameter(&"battito_giu", clampf((x - 16.1) / 0.9, 0.0, 1.0) * 0.95)
 	if _nastro:
@@ -483,6 +597,8 @@ func _lei(x: float) -> void:
 		_luce_nastro.light_energy = 2.2 * smoothstep(17.0, 17.9, x) * (1.0 - smoothstep(19.1, 19.8, x))
 	if x >= 18.1 and not _voltata and bambola and bambola.has_method(&"segui_con_la_testa"):
 		_voltata = true
+		if bambola.has_method(&"guarda"):
+			bambola.call(&"guarda", Vector3.INF)
 		bambola.call(&"segui_con_la_testa", 1.0, 0.35)
 
 
@@ -519,9 +635,25 @@ func _lampade_spente(spente: bool) -> void:
 					m.emission_energy_multiplier = 6.0
 
 
+static func _riprova(x: float) -> bool:
+	for q: Array in RIPROVA:
+		if x >= q[0] and x < q[1]:
+			return true
+	return false
+
+
 ## La scena al tempo [param x], tutta, da sola: nessuno stato fra un istante e l'altro.
 func vai_a(x: float) -> void:
 	_comincia()
+	# la pioggia dai buchi si assottiglia fino all'ultima goccia, e torna col primo fiato della nave
+	Nave.pioggia = _pioggia_prima * (1.0 - smoothstep(0.0, 1.7, x) * (1.0 - smoothstep(20.2, 21.0, x)))
+	# lei lo sente un secondo prima: alza la testa verso la cupola, e chi gioca guarda dove guarda lei
+	if x >= 0.15 and x < 18.0 and not _guarda_su and bambola and bambola.has_method(&"guarda"):
+		_guarda_su = true
+		bambola.call(&"guarda", bambola.global_position + Vector3(-0.6, 9.0, 5.0))
+		bambola.call(&"segui_con_la_testa", 1.0, 0.8)
+	for i in _sei.size():
+		_sei[i].visible = x > 5.4 and x < 19.15
 	# il muro d'acqua: da lontano a 1,2 s, sul vetro a 3,5, dall'altra parte a 5,5
 	var fronte := -200.0
 	if x >= 1.2:
@@ -548,8 +680,12 @@ func vai_a(x: float) -> void:
 	_luce.visible = sotto > 0.0
 	_tetto.visible = _luce.visible
 	if _ritratto:
-		_ritratto.visible = sotto > 0.0
-		_ritratto.light_energy = 11.0 * sotto
+		_ritratto.visible = sotto > 0.0 and _riprova(x)
+		_ritratto.light_energy = 12.0 * sotto
+	for i in _teli.size():
+		_teli[i].visible = sotto > 0.0
+		_teli[i].light_energy = 1.5 * sotto * (0.8 + 0.2 * sin(x * 1.7 + i * 2.0))
+		_teli[i].light_color = Color(0.30, 0.85, 0.80).lerp(Color(1.0, 0.35, 0.62), rosa)
 	_luce.light_energy = 420.0 * sotto * chiaro * lerpf(1.0, 0.22, rosa)
 	# da nord e dall'alto, come la luna di «sala» (3.1): le ombre delle costole arrivano fino alla soglia, in controluce
 	var da_dove := Vector3(-0.06, 1.0, -1.0).normalized() * 34.0 + Vector3(1.3 * sin(x * 0.55), 0.0, 1.0 * cos(x * 0.43))
@@ -562,23 +698,32 @@ func vai_a(x: float) -> void:
 		_reti[i].modulate = Color(0.34, 0.92, 0.95).lerp(Color(1.0, 0.42, 0.72), rosa * 0.85)
 		_reti[i].global_transform = Transform3D(Basis(Vector3.UP, gira).scaled(Vector3.ONE), Vector3(
 				0.7 * sin(x * 0.5 + i * 2.0), 2.2, 2.0 + 0.7 * cos(x * 0.41 + i)))
-	for i in BUCHI.size():
-		# ogni buco comincia quando ci passa sopra il fronte
-		var s := Vector2(BUCHI[i].x, BUCHI[i].z + 5.0).dot(VERSO_ONDA.normalized())
-		var da := 3.5 + 2.0 * (s + 14.0) / 33.0
+	for i in COLONNE.size():
+		# ogni colonna comincia quando sul suo buco passa il fronte
+		var c: Array = COLONNE[i]
+		var b: Vector3 = BUCHI[c[5]]
+		var da := 3.5 + 2.0 * (Vector2(b.x, b.z + 5.0).dot(VERSO_ONDA.normalized()) + 14.0) / 33.0 + (0.9 if i >= 7 else 0.0)
 		var cade := clampf(pow(maxf(x - da, 0.0) / 1.35, 1.6), 0.0, 1.2)
-		var stacco := clampf(pow(maxf(x - 19.3 - 0.06 * i, 0.0) / 1.3, 1.6), 0.0, 1.2)
-		for j in range(i * 3, i * 3 + 3):
-			_mesh_colonne[j].visible = cade > 0.0 and stacco < 1.15
-			_colonne[j].set_shader_parameter(&"tempo", x)
-			_colonne[j].set_shader_parameter(&"forza", 1.0)
-			_colonne[j].set_shader_parameter(&"cade", cade)
-			_colonne[j].set_shader_parameter(&"stacco", stacco - 0.06)
+		var stacco := clampf(pow(maxf(x - 19.3 - 0.07 * i, 0.0) / 1.3, 1.6), 0.0, 1.2)
+		if bool(c[6]) and x > 7.8 and x < 19.0:
+			# questa singhiozza: si stacca dall'alto, manca per un secondo, e torna
+			var g := fmod(x - 7.8, 5.2)
+			stacco = clampf(pow(g / 1.1, 1.6), 0.0, 1.2) if g < 2.1 else 0.0
+			cade = clampf(pow((g - 2.1) / 1.2, 1.6), 0.0, 1.2) if g >= 2.1 else cade
+		for k in range(i * STRATI, (i + 1) * STRATI):
+			_mesh_colonne[k].visible = cade > 0.0 and stacco < 1.15 and not (_basso and k % STRATI == 2)
+			_colonne[k].set_shader_parameter(&"tempo", x)
+			_colonne[k].set_shader_parameter(&"forza", 1.0)
+			_colonne[k].set_shader_parameter(&"cade", cade)
+			_colonne[k].set_shader_parameter(&"stacco", stacco - 0.06)
 		var schizza := smoothstep(0.9, 1.1, cade) * (1.0 - smoothstep(0.7, 1.15, stacco))
-		_spruzzi[i].visible = schizza > 0.0
-		(_spruzzi[i].material as FogMaterial).density = 0.9 * schizza
+		_spruzzi[i].visible = schizza > 0.0 and not _basso
+		(_spruzzi[i].material as FogMaterial).density = 0.55 * schizza
 	for r in _luci:
-		_accendi(r, x < float(r[3]) or x > 20.6)
+		var su := x < float(r[3]) or x > float(r[4])
+		if String((r[0] as Light3D).name) == LAMPIONE:
+			su = su or _riprova(x)
+		_accendi(r, su)
 	_lampade_spente(x > 5.0 and x < 20.6)
 	if RegiaLuce.attiva and RegiaLuce.scheda() != null:
 		_banco_luci(x)       # nel gioco: l'ambiente lo scrive solo RegiaLuce
@@ -603,8 +748,8 @@ func _banco_luci(x: float) -> void:
 	var s := SchedaLuce.new()
 	s.alto = Color(0.015, 0.085, 0.135) if quale == 1 else Color(0.030, 0.022, 0.060)
 	s.basso = s.alto
-	s.energia = 1.0
+	s.energia = 1.0 if quale == 1 else 0.5
 	s.esposizione = 1.0
 	s.contrasto = 1.15
-	s.nebbia = 0.0065
+	s.nebbia = 0.0065 if quale == 1 else 0.004
 	RegiaLuce.fissa(s, 1.6)
