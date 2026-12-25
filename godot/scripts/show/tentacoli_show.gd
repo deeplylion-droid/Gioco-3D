@@ -25,7 +25,7 @@ func _process(delta: float) -> void:
 		return
 	var im := _mi.mesh as ImmediateMesh
 	im.clear_surfaces()
-	var su: bool = zona.lei.modo == LeiShow.Modo.SU and not zona.lei.corpo == null
+	var su: bool = (zona.lei.modo == LeiShow.Modo.SU or zona.rete.fase == ReteShow.Fase.CULLA) and not zona.lei.corpo == null
 	var tubi: Array[PackedVector3Array] = []
 	for i in range(1, 5):
 		var tiene: bool = su and zona.rete.canotti[i] == ReteShow.Canotto.CULLA and zona.rete.scivola[i] > 0.6 \

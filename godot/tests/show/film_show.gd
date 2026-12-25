@@ -29,6 +29,11 @@ func _disegna(su: bool) -> void:
 	if pl:
 		pl.viewport.render_target_update_mode = SubViewport.UPDATE_ALWAYS if su else SubViewport.UPDATE_DISABLED
 	for w in v.acque.values():
+		if su:
+			# (gli schizzi messi in coda mentre l'acqua era ferma arriverebbero tutti insieme: un monte di schiuma)
+			if w.ripple_sim:
+				w.ripple_sim._pending.clear()
+				w.ripple_sim._pending_count = 0
 		(w as Node).set_process(su)
 
 
@@ -65,6 +70,9 @@ func _run() -> void:
 			v.argano.fatto = true
 			v.argano.girato.emit()
 		"morte":
+			v.rete.canotti[4] = ReteShow.Canotto.ORMEGGIO
+			v.gommoni[4].metti_subito(ReteShow.ORMEGGI[4])
+			await get_tree().physics_frame
 			p.teleport(v.to_global(ReteShow.ORMEGGI[4] + Vector3(0, 0.6, 0)), PI)
 			v.con_spina = false
 			for i in 4:
