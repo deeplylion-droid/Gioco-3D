@@ -24,3 +24,26 @@ ambiente = { MESA_SHADER_CACHE_DISABLE = "true" }
 nome = "Caricamenti nel thread: mai più di Game.insieme scene per volta (il pool resta libero di compilare gli shader)"
 file = "test_caricamenti_insieme.gd"
 fps = 0
+
+[[test]]
+nome = "Dal titolo allo spot e al caricamento si vede: nessun velo nero resta davanti (dalla 0.7.0 alla 0.8.1 lo spot si sentiva e basta)"
+file = "test_spot_si_vede.gd"
+fps = 0
+
+[[test]]
+nome = "Il riscaldamento prepara nei thread e non ferma la schermata; il motore prepara per l'antialiasing che si usa davvero (Vulkan software)"
+file = "test_riscaldamento_nei_thread.gd"
+argomenti = "materiali=16"
+fps = 0
+vulkan = true
+
+[[test]]
+nome = "La camera nascosta che fa preparare le pipeline fra il caricamento e la sala: nessun errore del motore, con ogni preset (Vulkan software)"
+file = "test_occhio_vuoto.gd"
+fps = 0
+vulkan = true
+
+[[test]]
+nome = "Dal caricamento alla sala mai uno schermo nero e fermo: la schermata resta davanti, la sala entra col 3D spento"
+file = "test_soglia_caricamento.gd"
+fps = 0

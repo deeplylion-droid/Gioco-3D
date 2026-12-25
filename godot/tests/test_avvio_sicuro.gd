@@ -62,6 +62,30 @@ func _run() -> void:
 		check(not Game.uscendo, "fuori da Windows niente riavvio")
 	check(get_tree().current_scene.get_node_or_null(^"DomandaAvvioSicuro") == null, "la domanda si chiude")
 
+	# 3a) su Windows (finto): prima solo la qualità, l'altro driver solo se si chiude di colpo anche così
+	AvvioSicuro.driver_finto = "vulkan"
+	DirAccess.remove_absolute(AvvioSicuro.OVERRIDE)
+	check(not AvvioSicuro.nota().contains("DirectX"), "la prima volta la domanda non parla dell'altro driver")
+	check(not AvvioSicuro.rispondi(true, get_tree()) and _driver_scritto() == "", "la prima volta: qualità bassa, stesso driver, niente riavvio")
+	check(AvvioSicuro.nota().contains("DirectX 12"), "se si chiude di colpo ancora, la domanda propone DirectX 12")
+	AvvioSicuro.all_avvio()
+	AvvioSicuro.all_uscita()
+	check(not AvvioSicuro.nota().contains("DirectX"), "dopo una partita chiusa bene si ricomincia dalla sola qualità")
+	# chi era rimasto con DirectX 12 dall'avvio sicuro della 0.8.1
+	var cfg := ConfigFile.new()
+	cfg.set_value("rendering", "rendering_device/driver.windows", "d3d12")
+	cfg.save(AvvioSicuro.OVERRIDE)
+	Grafica.applica_preset("basso")
+	AvvioSicuro.driver_finto = "d3d12"
+	check(AvvioSicuro.torna_a_vulkan(get_tree()) and _driver_scritto() == "vulkan", "chi era con DirectX 12 torna a Vulkan da solo")
+	check(String(Grafica.valore("preset")) == "alto" and not bool(Grafica.valore("qualita_provata")), "e la qualità la rimisura la prova automatica")
+	cfg.load(AvvioSicuro.OVERRIDE)
+	cfg.set_value("rendering", "rendering_device/driver.windows", "d3d12")
+	cfg.save(AvvioSicuro.OVERRIDE)
+	check(not AvvioSicuro.torna_a_vulkan(get_tree()) and _driver_scritto() == "d3d12", "una volta sola: se ci torna, ci resta")
+	AvvioSicuro.driver_finto = ""
+	DirAccess.remove_absolute(AvvioSicuro.OVERRIDE)
+
 	# 3b) chiusura di colpo con la luminosità mai confermata (calibrato falso): niente calibrazione al primo avvio
 	# (richiesta dell'utente del 7 novembre), la domanda compare subito col focus su Avvio sicuro
 	Grafica.applica_preset("alto")
@@ -91,6 +115,11 @@ func _run() -> void:
 	AvvioSicuro.forza = false
 	print("RISULTATO: %d controlli ok, %d falliti" % [_passed, _failed])
 	get_tree().quit(1 if _failed > 0 else 0)
+
+
+func _driver_scritto() -> String:
+	var cfg := ConfigFile.new()
+	return String(cfg.get_value("rendering", "rendering_device/driver.windows", "")) if cfg.load(AvvioSicuro.OVERRIDE) == OK else ""
 
 
 func _titolo() -> void:

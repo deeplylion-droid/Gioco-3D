@@ -2,8 +2,8 @@ extends Node
 ## Test: morire e ripartire più volte di fila nella torre e nell'inseguimento non lascia oggetti in più (richiesta del
 ## coordinatore del 10 novembre: +1 oggetto a ogni ripartenza, già su main: il perno della porta tagliafuoco del
 ## risveglio, rimasto orfano). Partenze F9 Torre e F9 Inseguimento; per ognuna [constant MORTI] morti di fila. Le prime
-## due ripartenze scaldano le cache (la torre, alla seconda, +44 oggetti e +40 risorse) e la seconda fa da base: fino
-## all'ultima gli oggetti, i nodi, gli orfani e le risorse non devono crescere. A ogni morte stampa le misure e cosa cambia (array e
+## due ripartenze scaldano le cache (la torre, alla seconda, +44 oggetti e +40 risorse) e la seconda e la terza fanno da base: nelle
+## ultime due gli oggetti, i nodi, gli orfani e le risorse non devono essere cresciuti. A ogni morte stampa le misure e cosa cambia (array e
 ## dizionari degli autoload e delle cache statiche, connessioni dei segnali degli autoload).
 ## Uso: godot --headless --path godot --script res://tests/run.gd -- res://tests/test_oggetti_morti.gd
 
@@ -153,9 +153,11 @@ func _run() -> void:
 					diff += " cambiati: " + ", ".join(cambiate)
 			print("   ", _conti_orfani())
 			print("%s, MORTE %d: %d oggetti, %d nodi, %d orfani, %d risorse%s" % [id, i + 1, m["oggetti"], m["nodi"], m["orfani"], m["risorse"], diff])
-		var base: Dictionary = misure[1]
-		var ultimo: Dictionary = misure[MORTI - 1]
+		# (quello che si perde cresce a ogni morte: le ultime due stanno tutte e due sopra la seconda e la terza. Quello che c'è o non c'è nel
+		# momento della misura va su e giù e torna: i sei materiali di LuciBianche, cinque nodi dell'inseguimento; CI della 0.8.2)
 		for k in ["oggetti", "nodi", "orfani", "risorse"]:
-			check(int(ultimo[k]) - int(base[k]) <= 0, "%s: %s dalla seconda alla %d ripartenza %+d (0 in più)" % [id, k, MORTI, int(ultimo[k]) - int(base[k])])
+			var base := maxi(int(misure[1][k]), int(misure[2][k]))
+			var ultimo := mini(int(misure[MORTI - 2][k]), int(misure[MORTI - 1][k]))
+			check(ultimo <= base, "%s: %s dalla seconda alla %d ripartenza %+d (0 in più)" % [id, k, MORTI, ultimo - base])
 	print("RISULTATO: %d controlli ok, %d falliti" % [_ok, _ko])
 	Game.esci(1 if _ko > 0 else 0)
