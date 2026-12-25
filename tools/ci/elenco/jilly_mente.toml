@@ -7,3 +7,6 @@ nome = "Lei: duecento partite contro la sua mente"
 file = "test_mente_lei.gd"
 fps = 0
 
+[[test]]
+nome = "Lei: la conta (nascondino coi ripari)"
+file = "test_conta.gd"

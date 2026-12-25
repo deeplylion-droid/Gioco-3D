@@ -136,15 +136,16 @@ func gioca() -> bool:
 	return umore in [CervelloLei.Umore.CURIOSA, CervelloLei.Umore.COMPAGNA] and not _RICORDI.offesa(_orologio)
 
 
-## Come ti prende, secondo quello che ti ha tradito (MorteLei): le spalle voltate, la luce (la sua o la tua tanica), i
-## rumori. Finché «In fila» non c'è, i rumori valgono come la luce.
-func presa_per(_causa: StringName) -> StringName:
+## Come ti prende, secondo quello che ti ha tradito (MorteLei): le spalle voltate, i rumori, la luce.
+func presa_per(causa: StringName) -> StringName:
 	var g := GameState.player
 	if g and is_instance_valid(g) and c_e:
 		var d := (punto_luce - g.camera.global_position) * Vector3(1, 0, 1)
 		var avanti := g.get_aim_direction() * Vector3(1, 0, 1)
 		if d.length() > 0.2 and avanti.length() > 0.1 and rad_to_deg(avanti.angle_to(d)) > 95.0:
 			return &"abbraccio"
+	if not vede() and causa != &"" and causa != &"luce":
+		return &"polso"
 	return &"pupilla"
 
 
@@ -254,6 +255,9 @@ func _physics_process(delta: float) -> void:
 	var g := GameState.player
 	if g == null or not is_instance_valid(g) or not g.is_inside_tree():
 		vicinanza = move_toward(vicinanza, 0.0, delta)
+		if _detto != &"calma":
+			_detto = &"calma"
+			LinguaAcqua.segno(LinguaAcqua.Stato.CALMA)
 		return
 	if _scia.is_empty() or _orologio - float(_scia[-1][0]) >= 0.1:
 		_scia.append([_orologio, g.camera.global_position])
@@ -429,6 +433,31 @@ func _segni_dell_acqua() -> void:
 		if not is_instance_valid(a):
 			_segni.erase(a)
 	_segno_adesso = piu
+	_parla_all_acqua()
+
+
+const _LINGUA := {&"calma": LinguaAcqua.Stato.CALMA, &"ce": LinguaAcqua.Stato.CE, &"arriva": LinguaAcqua.Stato.ARRIVA,
+		&"specchio": LinguaAcqua.Stato.SPECCHIO, &"fuori": LinguaAcqua.Stato.ESCE}
+var _detto: StringName = &"calma"
+
+
+## L'unica che parla all'acqua. Mai acqua ferma senza di lei: la calma si dice sempre, anche se l'avviso si annulla, la zona
+## sparisce o il giocatore non c'è più.
+func _parla_all_acqua() -> void:
+	var a := AcquaDiLei.chi_la_usa()
+	var s := _segno_adesso if a else &"calma"
+	if s != _detto:
+		_detto = s
+		if s == &"calma":
+			LinguaAcqua.segno(LinguaAcqua.Stato.CALMA)
+		else:
+			LinguaAcqua.segno(_LINGUA[s], _sul_pelo(a), a.pelo_a(a._punto) if a._punto and is_instance_valid(a._punto) else NAN)
+	elif s != &"calma" and s != &"fuori":
+		LinguaAcqua.sposta(_sul_pelo(a))
+
+
+func _sul_pelo(a: AcquaDiLei) -> Vector3:
+	return a._punto.global_position if _segno_adesso == &"fuori" and a._punto and is_instance_valid(a._punto) else a.punto_luce
 
 
 func _dov_e(g: Player, delta: float) -> void:

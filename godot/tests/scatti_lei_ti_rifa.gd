@@ -75,11 +75,19 @@ func _run() -> void:
 	var s := o.get_node(^"LeiTiRifa") as LeiTiRifa
 	p.teleport(Vector3(0.15, 0, 1.45), 0.0)
 	p.look_at_point(Vector3(0, 1.5, 0))
-	for t: float in [0.4, 1.6, 2.6, 3.4, 5.2, 8.3, 9.4, 10.6]:
+	RenderingServer.render_loop_enabled = false
+	for t: float in [5.2, 10.2, 11.5, 13.0, 15.0, 15.8]:
 		while _tempo(o) < t:
+			# (di fronte: giri lo sguardo, e lei lo rifà)
+			if s.fase == LeiTiRifa.Fase.COPIA and s._t < 3.5:
+				p.set_look(0.45 * sin(s._t * 1.8), 0.06)
 			await _f(1)
 			_passati += 1
+		RenderingServer.render_loop_enabled = true
+		for i in 4:
+			await get_tree().process_frame
 		await RenderingServer.frame_post_draw
+		RenderingServer.render_loop_enabled = false
 		var img := get_viewport().get_texture().get_image()
 		img.save_jpg(_cart.path_join("t%04.1f.jpg" % t), 0.92)
 		print("salvato %.1f fase %d stato %d peso %.2f" % [t, s.fase, o.stato, s._im.peso if is_instance_valid(s._im) else -1.0])
@@ -90,4 +98,4 @@ var _passati := 0
 
 
 func _tempo(_o: ObloLei) -> float:
-	return _passati / 12.0
+	return _passati / 60.0

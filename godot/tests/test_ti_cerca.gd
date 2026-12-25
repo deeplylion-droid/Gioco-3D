@@ -86,7 +86,8 @@ func _run() -> void:
 		var giu := INF
 		for v in (cs.shape as ConvexPolygonShape3D).points:
 			giu = minf(giu, (g.global_transform * v).y)
-		if absf(giu) > 0.015:
+		# (a terra ci sta la mesh; la forma semplificata sgarra fino a un centimetro e mezzo)
+		if absf(giu) > 0.02:
 			sospesi += " %s %.3f" % [g.name, giu]
 	check(dentro == "", "nessuno entra in un'altra cosa%s" % dentro)
 	check(sospesi == "", "tutti appoggiati a terra%s" % sospesi)

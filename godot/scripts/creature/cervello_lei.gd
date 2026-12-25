@@ -335,7 +335,7 @@ func _fuori(dt: float, l: Lettura, arriva: float) -> Array[Dictionary]:
 				return o
 			posto = bersaglio
 			letale = true
-			_parti(b, 3.2)
+			_parti(b, 4.2)
 			o.append({"verbo": &"vai", "strada": strada, "durata": durata, "finta": false})
 			return o
 		if not l.la_vede:

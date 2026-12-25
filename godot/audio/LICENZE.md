@@ -318,6 +318,7 @@ I file originali usati sono copiati in `assets_src/audio/sorgenti/kenney/` con l
 | `effetti/tenda_asta_02.ogg` | 0.8 s | sintesi (originale) |  |
 | `effetti/tenda_asta_03.ogg` | 0.8 s | sintesi (originale) |  |
 | `effetti/tubo_catodico_loop.ogg` | 2.0 s | sintesi (originale) |  |
+| `effetti/tubo_colpo.ogg` | 2.2 s | sintesi (originale) | qualcuno batte sul tubo, dall altra parte |
 | `effetti/turbina_bloccata.ogg` | 0.6 s | sintesi (originale) |  |
 | `effetti/turbina_loop.ogg` | 2.0 s | sintesi (originale) |  |
 | `effetti/vasca_svuotata.ogg` | 2.8 s | sintesi (originale) |  |
@@ -703,6 +704,18 @@ I file originali usati sono copiati in `assets_src/audio/sorgenti/kenney/` con l
 | `interfaccia/ui_fuoco_05.ogg` | 0.2 s | sintesi (originale) | relè e smalto |
 | `interfaccia/ui_pausa.ogg` | 0.4 s | Kenney Interface Sounds (CC0) | switch_002 |
 | `interfaccia/ui_scatto.ogg` | 0.1 s | Kenney Interface Sounds (CC0) | toggle_002 |
+| `interni/carillon_lanterna_loop.ogg` | 11.3 s | sintesi (originale) |  |
+| `interni/carta_strappo.ogg` | 1.1 s | sintesi (originale) |  |
+| `interni/fischietto_risposta.ogg` | 7.4 s | sintesi (originale) |  |
+| `interni/goccia_do.ogg` | 3.3 s | sintesi (originale) |  |
+| `interni/goccia_la.ogg` | 3.3 s | sintesi (originale) |  |
+| `interni/goccia_mi.ogg` | 3.3 s | sintesi (originale) |  |
+| `interni/goccia_si.ogg` | 3.3 s | sintesi (originale) |  |
+| `interni/goccia_sol.ogg` | 3.3 s | sintesi (originale) |  |
+| `interni/goccia_stonata.ogg` | 3.3 s | sintesi (originale) |  |
+| `interni/stoffa_flop.ogg` | 2.2 s | sintesi (originale) |  |
+| `interni/stoffa_scivola.ogg` | 1.3 s | sintesi (originale) |  |
+| `interni/tenda_scorre.ogg` | 0.9 s | sintesi (originale) |  |
 | `lei/fossa_ribolle_loop.ogg` | 5.0 s | sintesi (originale) | gorgoglio profondo e bolle grosse: la fossa che riempie le vasche basse |
 | `lei/gorgoglio_tubo_01.ogg` | 9.0 s | sintesi (originale) | la mente di lei (24 dicembre), sintesi del progetto: il gorgoglio che corre nel tubo |
 | `lei/gorgoglio_tubo_02.ogg` | 9.0 s | sintesi (originale) | la mente di lei (24 dicembre), sintesi del progetto: il gorgoglio che corre nel tubo |
@@ -739,6 +752,17 @@ I file originali usati sono copiati in `assets_src/audio/sorgenti/kenney/` con l
 | `lei/lei_conta_08.ogg` | 0.8 s | sintesi (originale) | nascondino: le dieci note con cui conta |
 | `lei/lei_conta_09.ogg` | 0.8 s | sintesi (originale) | nascondino: le dieci note con cui conta |
 | `lei/lei_conta_10.ogg` | 1.8 s | sintesi (originale) | nascondino: le dieci note con cui conta |
+| `lei/lei_conta_a.ogg` | 5.1 s | sintesi (originale) | la mente di lei (24 dicembre), sintesi del progetto: la conta, nota a |
+| `lei/lei_conta_b.ogg` | 5.1 s | sintesi (originale) | la mente di lei (24 dicembre), sintesi del progetto: la conta, nota b |
+| `lei/lei_conta_c.ogg` | 5.1 s | sintesi (originale) | la mente di lei (24 dicembre), sintesi del progetto: la conta, nota c |
+| `lei/lei_conta_d.ogg` | 5.1 s | sintesi (originale) | la mente di lei (24 dicembre), sintesi del progetto: la conta, nota d |
+| `lei/lei_conta_e.ogg` | 5.1 s | sintesi (originale) | la mente di lei (24 dicembre), sintesi del progetto: la conta, nota e |
+| `lei/lei_conta_f.ogg` | 5.1 s | sintesi (originale) | la mente di lei (24 dicembre), sintesi del progetto: la conta, nota f |
+| `lei/lei_conta_g.ogg` | 5.1 s | sintesi (originale) | la mente di lei (24 dicembre), sintesi del progetto: la conta, nota g |
+| `lei/lei_conta_h.ogg` | 5.1 s | sintesi (originale) | la mente di lei (24 dicembre), sintesi del progetto: la conta, nota h |
+| `lei/lei_conta_i.ogg` | 5.1 s | sintesi (originale) | la mente di lei (24 dicembre), sintesi del progetto: la conta, nota i |
+| `lei/lei_conta_l.ogg` | 5.8 s | sintesi (originale) | la mente di lei (24 dicembre), sintesi del progetto: la conta, nota l |
+| `lei/lei_conta_l_giusta.ogg` | 5.8 s | sintesi (originale) | la mente di lei (24 dicembre), sintesi del progetto: la conta, nota l_giusta |
 | `lei/lei_contenta.ogg` | 1.5 s | sintesi (originale) |  |
 | `lei/lei_cucu.ogg` | 5.6 s | sintesi (originale) | la mente di lei (24 dicembre), sintesi del progetto: due note, cucù |
 | `lei/lei_delusa.ogg` | 1.7 s | sintesi (originale) |  |
@@ -980,4 +1004,4 @@ I file originali usati sono copiati in `assets_src/audio/sorgenti/kenney/` con l
 | `torre/tenda_gomma_02.ogg` | 0.5 s | sintesi (originale) |  |
 | `torre/tenda_gomma_03.ogg` | 0.5 s | sintesi (originale) |  |
 
-Totale: 967 file, 17.4 MB (OGG Vorbis, 44,1 kHz; mono i suoni posizionati, stereo i fondi, la musica e i tuoni).
+Totale: 991 file, 17.9 MB (OGG Vorbis, 44,1 kHz; mono i suoni posizionati, stereo i fondi, la musica e i tuoni).

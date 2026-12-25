@@ -70,6 +70,10 @@ func _run() -> void:
 	var visti: Array = []
 	Lei.segno_cambiato.connect(func(_s: Node3D, s: StringName, _q: Vector3) -> void: visti.append(s))
 
+	# (l'acqua parla come lei: mai un'uscita senza specchio, mai acqua ferma senza di lei)
+	var parole: Array = []
+	WaterManager.lingua.stato_cambiato.connect(func(x: int, _q: Vector3) -> void: parole.append(x))
+
 	print("1. La guida spenta")
 	check(Lei.umore == CervelloLei.Umore.CURIOSA, "al blackout la bambola si sveglia: curiosa")
 	Lei.specchio(&"p0", &"prova", a, lista[0], {&"p1": 6.0}, [Vector3(0, 0, -5), Vector3(6, 0, -5)])
@@ -85,6 +89,15 @@ func _run() -> void:
 		await get_tree().physics_frame
 	await _fisica(30)
 	check(visti == [&"arriva", &"specchio", &"fuori", &"calma"], "l'acqua lo racconta: %s" % [visti])
+	var L := LinguaAcqua.Stato
+	check(parole == [L.ARRIVA, L.SPECCHIO, L.ESCE, L.CALMA], "e l'acqua lo dice: %s" % [parole])
+	parole.clear()
+	a.chiama()
+	await _fisica(100)
+	a.lascia()
+	await _fisica(5)
+	check(parole == [L.ARRIVA, L.CALMA], "avviso annullato: torna calma (%s)" % [parole])
+	visti.clear()
 	check(massimo > 0.95, "vicinanza fino a %.2f" % massimo)
 
 	print("2. La guida accesa")
