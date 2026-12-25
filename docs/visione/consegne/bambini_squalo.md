@@ -36,3 +36,25 @@ Arrivate mentre lavoravo, ma lette solo dopo la consegna.
 - **Direttore creativo**: l'ombra vera con la testa a cubo che si piega sul soffitto e cinque o sei tentacoli staccati; il bracciolo arancione dell'agnellino. Non fatti.
 - **Collaudo**: nel girotondo le ombre si fondono e hanno i bordi seghettati; verde e viola col viso nero; i sei corpi con altezze e inclinazioni troppo uguali; due riquadri del bagnino quasi neri; nella balconata pose e distanze troppo uguali; il foglio blu che fa da aureola al cubo. Aperti.
 - **CI**: `test_regia_bambini` non è ancora in un elenco di `tools/ci/elenco/`, quindi la CI non lo lancia.
+
+# 0.8.0: i pezzi per le zone nuove
+
+In `godot/scripts/creature/zone/`. Nessuno è nel gruppo «bambini»: lei può venire. Piedi nell'origine, faccia verso +Z. Scatti: `pezzi_zone_nuove.jpg`, `bagnino_in_fila_foglio.jpg`.
+
+| Zona | Pezzo | Come si usa |
+|---|---|---|
+| Rapide | il cubo alla catena | `BambinoCatena` (modello vero; `alto` = la carrucola, `rotta()`), oppure la sagoma piatta `assets/models/bambini/zone/sagome_catena.png` al posto di `rap_bimbo`: canale R tira, G in piedi; misure in `sagome_catena.json` |
+| Rapide | l'agnellino con la sua ombra | `Presenze.agnellino_con_ombra(genitore, posto)`, poi `gesto(&"saluta")`. In `agnellino_rapide.gd` l'ombra non può muoversi: `set_process(false)` ferma anche le animazioni, che qui vanno avanti a mano |
+| Rapide | la seconda preda: due orecchie sull'orlo | un agnellino con `Presenze.crea(..., &"agnellino", &"inclina_testa")` dietro il bordo. **Provato solo in stanza finta** |
+| Vasca dello show | i quattro veri in platea | `PubblicoVero`: `metti([4 Transform3D sui sedili])`, `musica(true/false)`. Sono rosso, verde, viola e blu del coro |
+| Vasca dello show | il cubo in cabina | `Presenze.crea(self, &"cubo", &"manovella", posto)` al posto del cilindro |
+| Deposito | il ladro | `LadroTessera`: `ruba(strada)`, `corri(strada)`, `via()`; segnali `presa`, `arrivato` |
+| Deposito | la parete | `ParetePeluche`: `colonne`, `file`, `casella`; segnali `trovato`, `scappato`. Di serie 19 x 6 = 114, grandi come lui: coi 240 del documento sarebbero più piccoli e lui si riconoscerebbe subito |
+| Stazione | l'appello | `QuadroAppello`: `corrente()`; 1,6 x 0,9 m, il dorso sul muro. L'interruttore lo fa la zona |
+| Fiume | il bagnino di spalle | già montato: `innesti/fiume/40_bambini_squalo_in_fila.tscn`. Altrove: `SqualoDiSpalle`, vuole 0,85 m liberi da una parte |
+
+**Il bagnino in fila.** È in coda per il fiume, di spalle, dove una transenna è caduta. Respira e le branchie si accendono; sotto i 2,6 m trattiene il fiato. Non si volta. Passato, se ti giri ti sorride; persa la vista, non c'è più. Una volta a partita. Per toglierlo: `BagninoInFila.attivo = false`.
+
+**Prove:** `test_presenze_zone` 32, `test_bagnino_in_fila` 6, `test_regia_bambini` 12, in `tools/ci/elenco/bambini_squalo.toml`.
+
+**Non provato:** nessun pezzo dentro la sua zona vera, tranne il bagnino; preset basso; costo su scheda vera; suoni mai ascoltati; il controllo di posizionamento non è stato rilanciato.
