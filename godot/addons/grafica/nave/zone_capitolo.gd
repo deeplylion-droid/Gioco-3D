@@ -1,9 +1,9 @@
 class_name ZoneCapitolo
 extends Node3D
 ## La nave nelle zone che si costruiscono mentre si gioca: tempesta, aria, pioggia e muri che piangono di ognuna, e quello che
-## pende dove la squadra della zona non l'ha già appeso. Sta nella sala (innesti/sala/20_atmosfera.tscn): coordinate del mondo.
+## pende dove la squadra della zona non l'ha già appeso. Sta nella sala (innesti/sala/20_atmosfera_zone.tscn): coordinate del mondo.
 ## Una zona che ha già la sua ZonaNave dentro (camerini, teatro) è più piccola, e vince lei.
-## Indietro: godot -- --senza-innesti=20_atmosfera
+## Indietro: godot -- --senza-innesti=20_atmosfera_zone
 
 ## [nome, volume nel mondo, tempesta, aria, pioggia, muri che piangono, fredda]
 const ZONE := [
