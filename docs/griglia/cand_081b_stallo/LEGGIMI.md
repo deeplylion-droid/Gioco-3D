@@ -27,3 +27,14 @@ I due tentativi nel tunnel della 081a non erano andati avanti nemmeno in 15 e 19
 
 Ipotesi: lo stallo viene dalla compilazione degli shader da zero nel pool durante il caricamento. Non è confermata.
 Gli export hanno `shader_baker` acceso. La prova giusta per chi gioca è `primo_avvio` della Prova su Vulkan (export, cartella dati vuota).
+
+## Dopo la correzione (081c, 2b73985a), dal progetto, cartella dati vuota
+
+| Prova (`passa_caricamento.gd`) | Esito |
+|---|---|
+| «Continua» col tasto Invio, sala_pompe | caricamento passato, 234 s |
+| Partita nuova dalla schermata di caricamento | caricamento passato, 144 s |
+
+Una corsa per caso. La causa l'ha trovata il coordinatore: `docs/tecnico/thread/LEGGIMI.md`, quinta regola.
+La prova della 0.8.0 qui sopra era in una copia coi modelli non importati: non vale.
+Scatti a confronto fra ripartenza vecchia e nuova: non fatti, la memoria finisce (13 GB più 16 di swap) prima dell'apertura.
