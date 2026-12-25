@@ -89,6 +89,8 @@ func _run() -> void:
 	cam.make_current()
 
 	print("1. Il riscaldamento dietro la schermata di caricamento")
+	# (i campioni delle squadre li compila test_campioni_squadre, una cartella per volta)
+	RiscaldamentoShader.senza_squadre = true
 	var r := RiscaldamentoShader.new()
 	add_child(r)
 	# (la barra della schermata segue il riscaldamento, come per la sala)

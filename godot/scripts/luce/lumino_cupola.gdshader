@@ -15,8 +15,8 @@ void vertex() {
 
 void fragment() {
 	float pelo = livello + loc.x * tan(pende) + 0.0008 * sin(TIME * 1.7 + loc.x * 90.0);
-	float sotto = smoothstep(0.0012, -0.0012, loc.y - pelo);
-	float riga = smoothstep(0.0022, 0.0, abs(loc.y - pelo));
+	float sotto = 1.0 - smoothstep(-0.0012, 0.0012, loc.y - pelo);
+	float riga = 1.0 - smoothstep(0.0, 0.0022, abs(loc.y - pelo));
 	float bordo = pow(1.0 - clamp(dot(NORMAL, VIEW), 0.0, 1.0), 2.0);
 	ALBEDO = mix(plastica, plastica * mix(vec3(1.0), colore, 0.35) * 0.8, sotto);
 	ROUGHNESS = 0.28;

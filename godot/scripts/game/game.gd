@@ -56,10 +56,7 @@ func _ready() -> void:
 	# l'avvio sicuro; si cancella all'uscita normale)
 	AvvioSicuro.all_avvio()
 	# Il joypad che si stacca mentre lo si usa mette in pausa.
-	Input.joy_connection_changed.connect(func(_d: int, collegato: bool):
-		if not collegato and Tasti.usa_joypad() and is_instance_valid(GameState.player) and not get_tree().paused:
-			_avviso_pausa = "Joypad scollegato"
-			set_paused(true))
+	Input.joy_connection_changed.connect(_joypad_cambiato)
 	# La X della finestra passa da esci() (NOTIFICATION_WM_CLOSE_REQUEST in _notification).
 	get_tree().auto_accept_quit = false
 	_build_overlay()
@@ -120,6 +117,12 @@ func stato_thread(percorso: String) -> ResourceLoader.ThreadLoadStatus:
 ## degli acquari: 15-27 ms di fisica dei corpi nuovi prima del suo primo passo; sonda del tunnel del 9 novembre).
 var _inizio_fotogramma := 0
 var _in_fisica := false
+
+
+func _joypad_cambiato(_d: int, collegato: bool) -> void:
+	if not collegato and Tasti.usa_joypad() and is_instance_valid(GameState.player) and not get_tree().paused:
+		_avviso_pausa = "Joypad scollegato"
+		set_paused(true)
 
 
 func _su_fisica() -> void:

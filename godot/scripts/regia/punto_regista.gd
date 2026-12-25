@@ -37,6 +37,8 @@ enum Sguardo { INDIFFERENTE, FUORI_VISTA, IN_VISTA }
 @export var suono: StringName
 @export var suono_db := 0.0
 @export var posa: NodePath
+## Se è più di zero il punto non sta fermo: è alle spalle del giocatore, a tanti metri.
+@export var dietro := 0.0
 ## Da dove lo guarda il giocatore: ci porta [method Regista.prova]. Vuoto: 4 m davanti al punto (il suo -Z).
 @export var da_dove: NodePath
 
@@ -58,6 +60,14 @@ func _ready() -> void:
 	add_to_group(&"punto_regista")
 
 
+func _enter_tree() -> void:
+	Regista._punti.append(self)
+
+
+func _exit_tree() -> void:
+	Regista._punti.erase(self)
+
+
 func posa_alternativa() -> PosaAlternativa:
 	return get_node_or_null(posa) as PosaAlternativa if not posa.is_empty() else null
 
@@ -67,6 +77,8 @@ func pronto(delta := 0.1) -> bool:
 	var g := GameState.player
 	if not is_visible_in_tree() or g == null or not is_instance_valid(g):
 		return false
+	if dietro > 0.0:
+		global_position = g.global_position + Vector3(sin(g.yaw), 0.0, cos(g.yaw)) * dietro
 	var d := global_position.distance_to(g.get_eye_position())
 	if d < vicino or d > lontano:
 		_sguardo_t = 0.0

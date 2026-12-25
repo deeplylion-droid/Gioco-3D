@@ -55,7 +55,7 @@ func _run() -> void:
 			"il getto in faccia la rimanda indietro di circa 6 m e la ferma 2 s", ["indietro %.1f" % indietro])
 	# 5) nella galleria di servizio non ti prende
 	preso = false
-	var g: Dictionary = sala.ostacoli.filter(func(o): return o["tipo"] == "galleria")[0]
+	var g: Dictionary = sala.ostacoli.filter(func(o): return o["tipo"] == "galleria" and not StazioneTunnel.usa(o))[0]
 	var sg: float = float(g["s"]) + 4.0
 	var p := sala.punto(sg) + sala.destra(sg) * float(g["lato"]) * (sala.muro + sala.spessore + 0.7)
 	b.global_position = Vector3(p.x, sala.piano, p.z)
