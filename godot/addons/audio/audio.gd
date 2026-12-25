@@ -1655,7 +1655,10 @@ func _collega_portello(n: Node) -> void:
 
 
 func _collega_bambini(n: Node) -> void:
-	n.connect(&"seen", func(): suona(&"stinger_bambini"))
+	# (visto da lontano, in silenzio: un'attesa e non un colpo. Lo dice chi lo mette, col meta «senza_colpo»; scaletta 0.8.0)
+	n.connect(&"seen", func():
+		if not n.has_meta(&"senza_colpo") and not n.get_parent().has_meta(&"senza_colpo"):
+			suona(&"stinger_bambini"))
 
 
 func _collega_zaino_raccolto(n: Node) -> void:

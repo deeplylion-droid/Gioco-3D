@@ -233,6 +233,7 @@ func _tunnel() -> void:
 	orologio.autostart = true
 	orologio.timeout.connect(_abisso)
 	add_child(orologio)
+	_bussa()
 	var p := _punto(&"tunnel_bussa", Vector3.ZERO, 0.0, 9999.0)
 	# (nell'abisso, s 393-440, e dal portello in poi il Regista tace)
 	p.condizione = func(): return casa.get(&"_s_bersaglio") == null or float(casa.get(&"_s_bersaglio")) < 385.0
@@ -245,6 +246,19 @@ func _tunnel() -> void:
 			var destra := Vector3(cos(g.yaw), 0.0, -sin(g.yaw))
 			Audio.suona(&"bussata_corta", g.global_position + destra * lato * 3.6 + Vector3.UP * 1.4, 2.0 - k * 2.0)
 			await get_tree().create_timer(0.55, false).timeout)
+
+
+## Colpo 10, nella stazione: il tunnel si costruisce a pezzi, si aspetta che ci sia.
+func _bussa() -> void:
+	for i in 60:
+		var st = casa.get(&"stazione")
+		if st is StazioneTunnel:
+			var c := ColpoBussa.new()
+			c.name = "Colpo10Bussa"
+			c.stazione = st
+			add_child(c)
+			return
+		await get_tree().create_timer(1.0, false).timeout
 
 
 ## Nell'abisso (s 393-440) la nave tace e resta il respiro.
