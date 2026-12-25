@@ -41,13 +41,23 @@ scene), nanna 13,5. **La nanna ha un tetto di 15 s** qualunque cosa si faccia; s
 corrente non si ferma più. Se la scena si inceppa, `FiumeLento` riparte da solo a 20 s. Le velocità: `PROFILO` in `fiume_giostra.gd`.
 
 ## Che cosa manca
-- **Non fatti**: il labirinto dei cieli dipinti (10) e «l'acqua dice la verità» (11).
+- **«L'acqua dice la verità» (11)**: i fogli e la logica li ha fatti racconto; vanno montati sugli incroci del labirinto.
 - **Non misurati**: millisecondi su una scheda vera e preset basso a schermo.
-- **Non guardati a schermo coi tempi nuovi**: la ninna nanna dalla mano in poi (llvmpipe è finito fuori memoria); è provata solo dai test.
-- **La roccia leggera** (`ROCCIA_LEGGERA`, 5 mila triangoli per pezzo) è pronta ma spenta: nessuno l'ha ancora guardata in uno scatto.
+- Se guardi le stelle per tutta la ninna nanna, l'asciugamano lo senti e basta: arriva al mento, sotto l'inquadratura.
 - `docs/visione/scatti/fiume/rosso_che_passa.jpg` mostra una versione vecchia del rosso.
 
-## I primi tre passi per la 0.8.0
+## 0.8.0, che cosa è cambiato
+- **Ninna nanna guardata a schermo** coi tempi nuovi (`nanna_tempi_nuovi.jpg`, `nanna_asciugamano.jpg`).
+- **Triangoli in vista**: il punto peggiore era a 8,3 milioni senza livelli di dettaglio. Ora, coi livelli, è a 1,51 e la mediana a 0,67
+  (`tests/collaudo/triangoli_in_vista_fiume.gd`). La roccia leggera è accesa (`ROCCIA_LEGGERA`, confronto in `roccia_prima_dopo.jpg`); roccia e
+  arredi spariscono oltre i 34 m, dove le luci sono già spente (`LONTANO`); dalla Galleria l'anello si accende solo davanti ai portali.
+- **Chi non fa niente**: sbaglia sempre il bivio 1 e al primo giro non incontrava lo squalo. Ora gli passa sotto anche lì, e dal secondo
+  giro anche all'imbarco (`test_fermo_sul_fiume`: mai più di 35 s vuoti).
+- **Il labirinto (10), pianta grigia**: `labirinto_cieli.gd`, spento (`LabirintoCieli.attivo`). Si cammina tutto (`test_labirinto_cieli`).
+  Il palco è a 1,05 m e l'acqua gli sta sotto, così il pavimento del capannone non si buca. Mancano: cieli dipinti, acqua vera e lei sotto la
+  griglia, quinte che scorrono, corridoio finale, bambino dietro la grata, suoni, posizionamento a labirinto acceso.
+
+## I tre passi, com'erano stati decisi
 1. **Collaudo a schermo della Galleria e delle scene**, in tutti gli stati e nei due preset: ninna nanna coi tempi nuovi, terzo giro, roccia
    leggera sì o no, millisecondi. Poi accendere con bambini-squalo la mano sul bordo e le unghie sulla chiusa, quando si vedono appoggiate.
 2. **Il labirinto dei cieli dipinti (10)**: ala nord del capannone (x da -41 a -31, z da -28,6 a -6,6), 4 x 9 celle, scena e generatore casuale

@@ -20,11 +20,11 @@
 [ext_resource type="Shader" path="res://shaders/pozze/pozze_velo.gdshader" id="18_4iw53"]
 [ext_resource type="Shader" path="res://shaders/pozze/sotto_griglia.gdshader" id="19_oj6er"]
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_xj0r0"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_pjkmy"]
 resource_name = "campione"
 render_priority = 0
 shader = ExtResource("1_pjkmy")
-shader_parameter/metri = 5.519994801735167
+shader_parameter/metri = 5.50718452986067
 shader_parameter/scorre = 1.0
 shader_parameter/lastra = false
 shader_parameter/largo = null
@@ -52,7 +52,7 @@ shader_parameter/fari = Array[Vector4]([Vector4(-33.792698, -6.05, 63.40962, 1),
 shader_parameter/faro_colore = null
 shader_parameter/faro_alone = null
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_i72bj"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8862s"]
 resource_name = "campione"
 albedo_color = Color(0.89, 0.66, 0.06, 1)
 roughness_texture_channel = 1
@@ -62,7 +62,7 @@ uv1_scale = Vector3(0.5, 0.5, 0.5)
 uv1_triplanar = true
 uv1_world_triplanar = true
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_lcsk5"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_dif4q"]
 resource_name = "campione"
 render_priority = 0
 shader = ExtResource("2_ptp36")
@@ -70,7 +70,7 @@ shader_parameter/rosso = null
 shader_parameter/bianco = null
 shader_parameter/raggio = null
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_f2cm4"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_qu7mi"]
 resource_name = "campione"
 cull_mode = 2
 albedo_color = Color(0.82, 1, 0.84, 1)
@@ -84,7 +84,7 @@ emission_operator = 1
 normal_enabled = true
 metadata/_gltf_primary_texture_coord = 0
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_qwwmu"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_45ti4"]
 resource_name = "campione"
 cull_mode = 2
 roughness = 0.95
@@ -95,7 +95,7 @@ emission_operator = 1
 normal_enabled = true
 metadata/_gltf_primary_texture_coord = 0
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_6pw8a"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_2lqrt"]
 resource_name = "campione"
 render_priority = 0
 shader = ExtResource("3_1tw0x")
@@ -103,7 +103,7 @@ shader_parameter/carne = null
 shader_parameter/gola = null
 shader_parameter/lucido = null
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_278dx"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_leafb"]
 resource_name = "campione"
 render_priority = 0
 shader = ExtResource("4_1coif")
@@ -111,13 +111,13 @@ shader_parameter/base_gengiva = null
 shader_parameter/avorio = null
 shader_parameter/punta = null
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_sag3h"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_k8rg4"]
 resource_name = "campione"
 render_priority = 0
 shader = ExtResource("5_8862s")
 shader_parameter/chiusa = 0.0
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_d3u2i"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_efa2h"]
 resource_name = "campione"
 render_priority = 1
 shader = ExtResource("6_dif4q")
@@ -129,14 +129,14 @@ shader_parameter/baffi = null
 shader_parameter/testa = null
 shader_parameter/lunghezza = 5.0
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_a3ta8"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ev1y8"]
 resource_name = "campione"
 render_priority = 0
 shader = ExtResource("7_qu7mi")
 shader_parameter/colore = null
 shader_parameter/energia = null
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_ehtkj"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_vx875"]
 resource_name = "campione"
 render_priority = 0
 shader = ExtResource("8_45ti4")
@@ -150,7 +150,7 @@ shader_parameter/muro = null
 shader_parameter/alto = null
 shader_parameter/al_fiume = null
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_i0li4"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_felry"]
 resource_name = "campione"
 cull_mode = 2
 roughness = 0.5
@@ -159,7 +159,7 @@ emission = Color(0.55, 0.45, 1, 1)
 emission_energy_multiplier = 0.0
 emission_operator = 1
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_umf3o"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_e7u4a"]
 resource_name = "campione"
 render_priority = 0
 shader = ExtResource("9_2lqrt")
@@ -170,7 +170,7 @@ shader_parameter/energia = 0.75
 shader_parameter/lampada = null
 shader_parameter/forza = null
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_et2ud"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_4iw53"]
 resource_name = "campione"
 render_priority = 0
 shader = ExtResource("10_leafb")
@@ -179,12 +179,12 @@ shader_parameter/forza = null
 shader_parameter/verso = null
 shader_parameter/ondeggia = null
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_0y5ma"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_oj6er"]
 resource_name = "campione"
 render_priority = 0
 shader = ExtResource("11_k8rg4")
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_foycc"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_xj0r0"]
 resource_name = "campione"
 render_priority = 0
 shader = ExtResource("12_efa2h")
@@ -193,7 +193,7 @@ shader_parameter/brace = null
 shader_parameter/energia = null
 shader_parameter/vetro = null
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_d1jye"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_i72bj"]
 resource_name = "campione"
 albedo_color = Color(0.8, 0.8, 0.8, 1)
 normal_enabled = true
@@ -202,7 +202,7 @@ uv1_triplanar = true
 uv1_world_triplanar = true
 texture_filter = 5
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_dergy"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_lcsk5"]
 resource_name = "campione"
 render_priority = 0
 shader = ExtResource("13_ev1y8")
@@ -211,7 +211,7 @@ shader_parameter/quota = 1.12
 shader_parameter/forza = null
 shader_parameter/bagnato = null
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_p23y0"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_f2cm4"]
 resource_name = "campione"
 albedo_color = Color(0.25500003, 0.27, 0.285, 0.3)
 emission_enabled = true
@@ -219,7 +219,7 @@ emission = Color(0.9, 0.95, 1, 1)
 emission_energy_multiplier = 0.0
 emission_operator = 1
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_ba56g"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_qwwmu"]
 resource_name = "campione"
 render_priority = 0
 shader = ExtResource("14_vx875")
@@ -231,13 +231,13 @@ shader_parameter/tinta = null
 shader_parameter/energia = null
 shader_parameter/bagnata = 0.0
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ddwtx"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_6pw8a"]
 resource_name = "campione"
 blend_mode = 1
 shading_mode = 0
 albedo_color = Color(1.6, 1.6, 1.6, 1)
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_e42ln"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_278dx"]
 resource_name = "campione"
 render_priority = 0
 shader = ExtResource("3_ptp36")
@@ -245,7 +245,7 @@ shader_parameter/colore = Color(1, 0.16, 0.68, 1)
 shader_parameter/emissione = 1.5
 shader_parameter/opacita = 0.75
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_0584v"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_sag3h"]
 resource_name = "campione"
 render_priority = 0
 shader = ExtResource("16_felry")
@@ -257,12 +257,12 @@ shader_parameter/luce = null
 shader_parameter/pupilla = 0.32
 shader_parameter/fissa = Vector2(0.1, 0.1)
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_x6noc"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_d3u2i"]
 resource_name = "campione"
 render_priority = 0
 shader = ExtResource("17_e7u4a")
-shader_parameter/pozze = PackedVector4Array(1.067288, 0.2561491, 0.0042691524, 0, 0.9152449, 0.16378067, 0.40463457, 0, 0.3551998, 0.054266635, 1.0359993, 0, 0, 0.5703745, 0.4436246, 0, 0.46518928, 0.42797413, 0.3349363, 0, 0.37671405, 0.05755353, 1.0987492, 0, 0, 0.5406212, 0.42048314, 0, 0.47593787, 0.43786284, 0.34267527, 0, 1.0698228, 0.25675747, 0.0042792913, 0, 0.897893, 0.1606756, 0.3969632, 0, 0.50553423, 0.4650915, 0.36398467, 0, 1.0385257, 0.24924617, 0.004154103, 0, 0.8855085, 0.15845941, 0.39148796, 0, 0.3821729, 0.058387525, 1.1146709, 0, 0, 0.5276079, 0.41036168, 0, 0.92363995, 0.16528295, 0.4083461, 0, 0.38299316, 0.05851284, 1.1170633, 0, 0, 0.5041186, 0.39209223, 0, 0.5170627, 0.47569773, 0.3722852, 0, 1.0161192, 0.24386862, 0.004064477, 0, 0, 0.5087351, 0.39568284, 0, 0.534634, 0.49186328, 0.38493648, 0, 0.9557425, 0.2293782, 0.0038229702, 0, 0.94620234, 0.16932042, 0.41832104, 0, 0.3780551, 0.057758417, 1.1026607, 0)
-shader_parameter/media = Vector3(2.817896, 1.4578688, 2.2741098)
+shader_parameter/pozze = PackedVector4Array(1.0639968, 0.25535923, 0.0042559872, 0, 0.9233683, 0.16523433, 0.40822598, 0, 0.35184473, 0.053754054, 1.0262136, 0, 0, 0.573179, 0.44580588, 0, 0.46601942, 0.42873788, 0.335534, 0, 0.37396288, 0.057133213, 1.090725, 0, 0, 0.5458107, 0.42451942, 0, 0.4726724, 0.43485862, 0.34032413, 0, 1.0698442, 0.25676262, 0.0042793774, 0, 0.9040673, 0.16178046, 0.3996929, 0, 0.50073105, 0.4606726, 0.36052638, 0, 1.046194, 0.25108653, 0.004184776, 0, 0.88389105, 0.15816998, 0.39077288, 0, 0.38031626, 0.05810387, 1.1092557, 0, 0, 0.5326345, 0.41427124, 0, 0.9154978, 0.16382591, 0.40474638, 0, 0.3841925, 0.058696076, 1.1205614, 0, 0, 0.5060936, 0.39362833, 0, 0.5127, 0.47168404, 0.36914402, 0, 1.0253301, 0.2460792, 0.0041013206, 0, 0, 0.5061115, 0.39364228, 0, 0.5336112, 0.4909223, 0.38420007, 0, 0.96361774, 0.23126826, 0.0038544713, 0, 0.937112, 0.16769373, 0.41430214, 0, 0.3803003, 0.058101434, 1.1092092, 0)
+shader_parameter/media = Vector3(2.817854, 1.4587507, 2.2711957)
 shader_parameter/mondo_a_griglia = null
 shader_parameter/apertura = null
 shader_parameter/forza = 1.0
@@ -274,18 +274,18 @@ shader_parameter/ruvido_verde = false
 shader_parameter/resa = null
 shader_parameter/lucido = 1.0
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_78gfr"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_a3ta8"]
 resource_name = "campione"
 render_priority = 0
 shader = ExtResource("18_4iw53")
-shader_parameter/pozze = PackedVector4Array(1.067288, 0.2561491, 0.0042691524, 0, 0.9152449, 0.16378067, 0.40463457, 0, 0.3551998, 0.054266635, 1.0359993, 0, 0, 0.5703745, 0.4436246, 0, 0.46518928, 0.42797413, 0.3349363, 0, 0.37671405, 0.05755353, 1.0987492, 0, 0, 0.5406212, 0.42048314, 0, 0.47593787, 0.43786284, 0.34267527, 0, 1.0698228, 0.25675747, 0.0042792913, 0, 0.897893, 0.1606756, 0.3969632, 0, 0.50553423, 0.4650915, 0.36398467, 0, 1.0385257, 0.24924617, 0.004154103, 0, 0.8855085, 0.15845941, 0.39148796, 0, 0.3821729, 0.058387525, 1.1146709, 0, 0, 0.5276079, 0.41036168, 0, 0.92363995, 0.16528295, 0.4083461, 0, 0.38299316, 0.05851284, 1.1170633, 0, 0, 0.5041186, 0.39209223, 0, 0.5170627, 0.47569773, 0.3722852, 0, 1.0161192, 0.24386862, 0.004064477, 0, 0, 0.5087351, 0.39568284, 0, 0.534634, 0.49186328, 0.38493648, 0, 0.9557425, 0.2293782, 0.0038229702, 0, 0.94620234, 0.16932042, 0.41832104, 0, 0.3780551, 0.057758417, 1.1026607, 0)
-shader_parameter/media = Vector3(2.817896, 1.4578688, 2.2741098)
+shader_parameter/pozze = PackedVector4Array(1.0639968, 0.25535923, 0.0042559872, 0, 0.9233683, 0.16523433, 0.40822598, 0, 0.35184473, 0.053754054, 1.0262136, 0, 0, 0.573179, 0.44580588, 0, 0.46601942, 0.42873788, 0.335534, 0, 0.37396288, 0.057133213, 1.090725, 0, 0, 0.5458107, 0.42451942, 0, 0.4726724, 0.43485862, 0.34032413, 0, 1.0698442, 0.25676262, 0.0042793774, 0, 0.9040673, 0.16178046, 0.3996929, 0, 0.50073105, 0.4606726, 0.36052638, 0, 1.046194, 0.25108653, 0.004184776, 0, 0.88389105, 0.15816998, 0.39077288, 0, 0.38031626, 0.05810387, 1.1092557, 0, 0, 0.5326345, 0.41427124, 0, 0.9154978, 0.16382591, 0.40474638, 0, 0.3841925, 0.058696076, 1.1205614, 0, 0, 0.5060936, 0.39362833, 0, 0.5127, 0.47168404, 0.36914402, 0, 1.0253301, 0.2460792, 0.0041013206, 0, 0, 0.5061115, 0.39364228, 0, 0.5336112, 0.4909223, 0.38420007, 0, 0.96361774, 0.23126826, 0.0038544713, 0, 0.937112, 0.16769373, 0.41430214, 0, 0.3803003, 0.058101434, 1.1092092, 0)
+shader_parameter/media = Vector3(2.817854, 1.4587507, 2.2711957)
 shader_parameter/mondo_a_griglia = null
 shader_parameter/apertura = null
 shader_parameter/forza = 1.0
 shader_parameter/resa = null
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_wh5y1"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ehtkj"]
 resource_name = "campione"
 render_priority = 0
 shader = ExtResource("19_oj6er")
@@ -294,4 +294,4 @@ shader_parameter/energia = null
 shader_parameter/torbido = null
 
 [resource]
-metadata/materiali = Array[Material]([SubResource("ShaderMaterial_xj0r0"), SubResource("StandardMaterial3D_i72bj"), SubResource("ShaderMaterial_lcsk5"), SubResource("StandardMaterial3D_f2cm4"), SubResource("StandardMaterial3D_qwwmu"), SubResource("ShaderMaterial_6pw8a"), SubResource("ShaderMaterial_278dx"), SubResource("ShaderMaterial_sag3h"), SubResource("ShaderMaterial_d3u2i"), SubResource("ShaderMaterial_a3ta8"), SubResource("ShaderMaterial_ehtkj"), SubResource("StandardMaterial3D_i0li4"), SubResource("ShaderMaterial_umf3o"), SubResource("ShaderMaterial_et2ud"), SubResource("ShaderMaterial_0y5ma"), SubResource("ShaderMaterial_foycc"), SubResource("StandardMaterial3D_d1jye"), SubResource("ShaderMaterial_dergy"), SubResource("StandardMaterial3D_p23y0"), SubResource("ShaderMaterial_ba56g"), SubResource("StandardMaterial3D_ddwtx"), SubResource("ShaderMaterial_e42ln"), SubResource("ShaderMaterial_0584v"), SubResource("ShaderMaterial_x6noc"), SubResource("ShaderMaterial_78gfr"), SubResource("ShaderMaterial_wh5y1")])
+metadata/materiali = Array[Material]([SubResource("ShaderMaterial_pjkmy"), SubResource("StandardMaterial3D_8862s"), SubResource("ShaderMaterial_dif4q"), SubResource("StandardMaterial3D_qu7mi"), SubResource("StandardMaterial3D_45ti4"), SubResource("ShaderMaterial_2lqrt"), SubResource("ShaderMaterial_leafb"), SubResource("ShaderMaterial_k8rg4"), SubResource("ShaderMaterial_efa2h"), SubResource("ShaderMaterial_ev1y8"), SubResource("ShaderMaterial_vx875"), SubResource("StandardMaterial3D_felry"), SubResource("ShaderMaterial_e7u4a"), SubResource("ShaderMaterial_4iw53"), SubResource("ShaderMaterial_oj6er"), SubResource("ShaderMaterial_xj0r0"), SubResource("StandardMaterial3D_i72bj"), SubResource("ShaderMaterial_lcsk5"), SubResource("StandardMaterial3D_f2cm4"), SubResource("ShaderMaterial_qwwmu"), SubResource("StandardMaterial3D_6pw8a"), SubResource("ShaderMaterial_278dx"), SubResource("ShaderMaterial_sag3h"), SubResource("ShaderMaterial_d3u2i"), SubResource("ShaderMaterial_a3ta8"), SubResource("ShaderMaterial_ehtkj")])
