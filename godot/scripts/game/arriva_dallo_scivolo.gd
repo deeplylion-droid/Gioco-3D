@@ -25,10 +25,20 @@ const RISATA := 1.6
 const GIUNTO := 3.2
 const ENERGIA := 7.0
 const PORTATA := 13.0
+## «Buio. Due secondi.» Quanto resta delle rosse d'emergenza nel nero, mentre scende e in quanti secondi tornano: con le rosse
+## accese il tubo era già tutto rosso, e lei dentro non si vedeva.
+const ROSSE_NERO := 0.0
+const ROSSE_SCENDE := 0.10
+const ROSSE_TORNANO := 1.8
+## La risata arriva dopo il tonfo, quando l'acqua si è quasi fermata.
+const RIDE_DOPO := 0.55
 
 ## Nei test e negli scatti (--script) è spento, come il Regista e la nave: chi lo vuole lo accende.
 ## (Non nel valore della static var: gira quando la classe si carica, anche nel thread.)
 static var gioco := true
+## Il nero e i suoni della scena (indietro: false, e tutto torna acceso e muto com'era).
+static var nero := true
+static var suoni := true
 ## Nei test vale solo se il test l'ha acceso da sé (gioco_nei_test).
 static var gioco_nei_test := false
 
@@ -43,6 +53,12 @@ var _poi := Callable()
 var _extra_prima: Array[AABB] = []
 var _luce: OmniLight3D
 var _schizzo: SchizzoTuffo
+var _riso := false
+var _rosse: Array = []   # [luce, energia]
+var _vetri: Array = []   # [materiale, emissione]
+var _quanto_rosse := 1.0
+var _verso_rosse := 1.0
+var _passo_rosse := 1.0
 
 
 func _ready() -> void:
@@ -59,6 +75,9 @@ func _ready() -> void:
 	_luce.set_meta(&"risveglio_ignora", true)
 	_luce.visible = false
 	add_child(_luce)
+	succede.connect(_suona)
+	set_process(false)
+	process_priority = 50
 
 
 func in_corso() -> bool:
@@ -72,6 +91,9 @@ func comincia(a: AcquaDiLei, pelo: float) -> bool:
 	_pelo = pelo
 	_t = 0.0
 	fase = Fase.NERO
+	_riso = false
+	_rosse_a(ROSSE_NERO, 0.12)
+	succede.emit(&"nero", global_position)
 	return true
 
 
@@ -126,6 +148,7 @@ func passo(delta: float) -> bool:
 				if _parti(cielo.curva_rossa, VELOCITA):
 					fase = Fase.ROSSO
 					cielo.acqua_negli_scivoli(1.0)
+					_rosse_a(ROSSE_SCENDE, 1.2)
 					succede.emit(&"toc", cielo.curva_rossa.sample_baked(0.6))
 				else:
 					ferma()
@@ -141,6 +164,10 @@ func passo(delta: float) -> bool:
 		Fase.RIDE:
 			_luce.light_energy = move_toward(_luce.light_energy, 0.0, ENERGIA * delta / 0.7)
 			_luce.visible = _luce.light_energy > 0.02
+			if not _riso and _t >= RIDE_DOPO:
+				_riso = true
+				succede.emit(&"ride", Vector3(_luce.global_position.x, _pelo, _luce.global_position.z))
+				_rosse_a(1.0, ROSSE_TORNANO)
 			if _t >= RISATA:
 				ferma()
 				arrivata.emit()
@@ -202,7 +229,6 @@ func _tonfo() -> void:
 	_schizzo.schizza(dove, 1.6)
 	WaterManager.add_drop_ring(dove, 1.6)
 	succede.emit(&"tonfo", dove)
-	succede.emit(&"ride", dove)
 
 
 ## Tutto spento, com'era.
@@ -217,3 +243,93 @@ func ferma() -> void:
 	_poi = Callable()
 	_luce.visible = false
 	_luce.light_energy = 0.0
+	if _verso_rosse < 1.0:
+		_rosse_a(1.0, 0.4)
+
+
+# --- Il nero ---------------------------------------------------------------------------------
+
+## Le rosse d'emergenza della sala (e i loro vetri) verso [param quanto] (0-1) in [param secondi].
+func _rosse_a(quanto: float, secondi: float) -> void:
+	if not nero:
+		return
+	if _rosse.is_empty() and _vetri.is_empty():
+		if quanto >= 1.0:
+			return
+		_trova_le_rosse()
+	_verso_rosse = quanto
+	_passo_rosse = absf(quanto - _quanto_rosse) / maxf(secondi, 0.01)
+	set_process(true)
+
+
+func _livello() -> Node:
+	var n: Node = cielo
+	while n.get_parent() and n.get_parent() != get_tree().root:
+		n = n.get_parent()
+	return n
+
+
+func _trova_le_rosse() -> void:
+	var sala := cielo.get_parent() if cielo else null
+	if sala == null:
+		return
+	# le lampade sulle uscite e le otto basse del blackout (LuciSalaRegia), che sono quelle che tingono la stanza
+	for nome: String in ["luce_emergenza_*", "RossaBassa*"]:
+		for l: Node in _livello().find_children(nome, "Light3D", true, false):
+			if (l as Light3D).visible and (sala.is_ancestor_of(l) or l.get_parent() is LuciSalaRegia):
+				_rosse.append([l, (l as Light3D).light_energy])
+	var lampade := sala.find_child("sala_lampade", true, false) as MeshInstance3D
+	if lampade == null or lampade.mesh == null:
+		return
+	for i in lampade.mesh.get_surface_count():
+		var m := lampade.get_active_material(i) as BaseMaterial3D
+		if m and m.emission_enabled and LookSala._emissione_rossa(m):
+			_vetri.append([m, m.emission_energy_multiplier])
+
+
+func _process(delta: float) -> void:
+	_quanto_rosse = move_toward(_quanto_rosse, _verso_rosse, _passo_rosse * delta)
+	_scrivi_rosse()
+	# (finché non sono tornate si riscrive a ogni fotogramma, per ultimi: una delle uscite pulsa da sé)
+	if _quanto_rosse >= 1.0 and _verso_rosse >= 1.0:
+		set_process(false)
+		_rosse.clear()
+		_vetri.clear()
+
+
+func _scrivi_rosse() -> void:
+	for v: Array in _rosse:
+		if is_instance_valid(v[0]):
+			(v[0] as Light3D).light_energy = float(v[1]) * _quanto_rosse
+	for v: Array in _vetri:
+		(v[0] as BaseMaterial3D).emission_energy_multiplier = float(v[1]) * _quanto_rosse
+
+
+## I materiali sono risorse condivise: uscendo dal livello nel nero devono tornare com'erano.
+func _exit_tree() -> void:
+	_quanto_rosse = 1.0
+	_verso_rosse = 1.0
+	_scrivi_rosse()
+	_rosse.clear()
+	_vetri.clear()
+
+
+# --- I suoni ---------------------------------------------------------------------------------
+
+## I suoni sono quelli già fatti dall'audio per i tubi e per lei: niente di nuovo.
+func _suona(cosa: StringName, dove: Vector3) -> void:
+	if not suoni:
+		return
+	match cosa:
+		&"nero":
+			Audio.suona(&"rele", null, -4.0, 0.7)
+		&"toc":
+			Audio.suona(&"giunto_tubo", dove, 6.0, 0.8)
+			Audio.suona(&"gorgoglio_tubo", _luce, 2.0)
+		&"plastica":
+			Audio.suona(&"giunto_tubo", dove, 0.0)
+			Audio.suona(&"plastica_flette", dove, 5.0)
+		&"tonfo":
+			Audio.suona(&"tuffo", dove, 0.0, 0.7)
+		&"ride":
+			Audio.suona(&"lei_risata_due", dove, 9.0, 0.85)
