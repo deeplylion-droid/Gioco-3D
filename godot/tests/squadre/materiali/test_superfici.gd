@@ -105,7 +105,8 @@ func _oggetti() -> void:
 	_v(Superfici.converti(r, "ogg") == 2, "converti: la panca e la radio si', la mascotte e il vetro no")
 	var o := (r.get_child(0) as MeshInstance3D).get_active_material(0) as ShaderMaterial
 	Superfici.marea("ogg", [0.7])
-	_v(o.get_shader_parameter("marea").x == 0.7, "la riga del mare arriva anche agli oggetti")
+	print("    marea sull'oggetto: ", o.get_shader_parameter("marea"))
+	_v(is_equal_approx(o.get_shader_parameter("marea").x, 0.7), "la riga del mare arriva anche agli oggetti")
 	var tolti := Superfici.per_cottura(r)
 	_v((r.get_child(0) as MeshInstance3D).get_active_material(0) is StandardMaterial3D, "alla cottura l'oggetto torna col suo materiale")
 	Superfici.fine_cottura(tolti)
