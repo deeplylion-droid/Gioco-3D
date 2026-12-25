@@ -60,9 +60,14 @@ func _ready() -> void:
 	_scrivi()
 
 
+## Vero se è finito prima perché arriva lei: la risata allora non si sente.
+var interrotto := false
+
+
 func _process(delta: float) -> void:
 	# lei arriva: il ricordo si spegne subito, l'acqua è sua
 	var via := LinguaAcqua.stato_adesso() != LinguaAcqua.Stato.CALMA
+	interrotto = interrotto or via
 	_fronte += VELOCE * delta * (4.0 if via else 1.0)
 	if _fronte - LUNGO > _mezza + 1.5 or _massa.is_empty():
 		_spegni()
