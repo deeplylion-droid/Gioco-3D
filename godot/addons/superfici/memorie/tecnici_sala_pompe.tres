@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="MemoriaZona" format=3]
+
+[ext_resource type="Script" path="res://addons/superfici/memoria_zona.gd" id="1"]
+[ext_resource type="Image" path="res://addons/superfici/memorie/tecnici_sala_pompe.png" id="2"]
+
+[resource]
+script = ExtResource("1")
+fette = ExtResource("2")
+dimensioni = Vector3i(125, 62, 83)
+minimo = Vector3(28.050, -0.400, -8.400)
+misura = Vector3(18.750, 6.200, 12.450)

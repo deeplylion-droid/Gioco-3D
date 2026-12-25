@@ -1,0 +1,85 @@
+{
+ "scene": [
+  {
+   "file": "res://assets/ambienti_tecnici/sala_pompe.gltf",
+   "dove": [
+    37.3,
+    0,
+    -2.2
+   ]
+  }
+ ],
+ "architettura": [
+  "SALA_struttura",
+  "SALA_parete_est",
+  "SALA_travi",
+  "SALA_vasca"
+ ],
+ "pozze": [],
+ "sorgenti": {
+  "lampada_*": {
+   "forza": 0.25,
+   "ferro": 1.0,
+   "largo": 0.05,
+   "asciutte": 0.4
+  },
+  "*alvola*": {
+   "forza": 0.9,
+   "ferro": 1.0,
+   "largo": 0.09
+  },
+  "emit_goccia*": {
+   "forza": 1.0,
+   "ferro": 0.4,
+   "largo": 0.12
+  }
+ },
+ "altre_sorgenti": [],
+ "passo": [
+  0.15,
+  0.1,
+  0.15
+ ],
+ "mani_quota": 0.85,
+ "mani": [
+  [
+   [
+    28.3,
+    1.5
+   ],
+   [
+    28.3,
+    3.75
+   ],
+   [
+    46.2,
+    3.75
+   ],
+   [
+    46.2,
+    2.0
+   ]
+  ]
+ ],
+ "lei_da": [
+  [
+   36.5,
+   -0.2,
+   1.0
+  ]
+ ],
+ "volumi": {
+  "": [
+   [
+    28.0,
+    -0.4,
+    -8.4
+   ],
+   [
+    46.8,
+    5.8,
+    4.0
+   ]
+  ]
+ }
+}

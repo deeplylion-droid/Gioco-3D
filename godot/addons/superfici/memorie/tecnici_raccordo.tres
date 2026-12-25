@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="MemoriaZona" format=3]
+
+[ext_resource type="Script" path="res://addons/superfici/memoria_zona.gd" id="1"]
+[ext_resource type="Image" path="res://addons/superfici/memorie/tecnici_raccordo.png" id="2"]
+
+[resource]
+script = ExtResource("1")
+fette = ExtResource("2")
+dimensioni = Vector3i(141, 136, 114)
+minimo = Vector3(18.000, -0.600, -9.750)
+misura = Vector3(35.250, 13.600, 28.500)
