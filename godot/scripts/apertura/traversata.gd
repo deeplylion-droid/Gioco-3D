@@ -16,10 +16,12 @@ const CENTRO := Vector3(0.0, 12.5, -5.0)
 const BUCHI := [Vector3(6.89, 15.65, -10.66), Vector3(1.04, 14.53, -15.60), Vector3(-3.24, 17.26, -8.95),
 	Vector3(-3.95, 17.26, -8.24), Vector3(-12.20, 13.22, -3.80), Vector3(-6.76, 14.53, 3.24), Vector3(1.04, 14.53, 5.60),
 	Vector3(1.96, 17.73, -2.61)]
+## Due colonne grosse e storte, le altre sottili: mai otto uguali.
+const GROSSE := [0.55, 1.75, 0.6, 0.5, 1.9, 0.75, 1.25, 0.8]
 const LASTRE := [1.75, 2.09, 1.0, 1.0, 2.41, 2.09, 2.09, 0.61]
 const VERSO_ONDA := Vector2(0.93, 0.36)
 ## Il colpo spegne tutte le luci dentro la sala, tranne il lampione che le tiene acceso il viso.
-const RESTANO := ["luce_lampione"]
+const RESTANO := ["luce_lampione", "luce_cartellone"]
 const SALA := AABB(Vector3(-20.6, -4.0, -24.6), Vector3(41.2, 24.0, 45.4))
 
 ## 2 tutto, 1 solo il mare, 0 niente (il ritorno alla 0.6.1).
@@ -53,6 +55,7 @@ var _spruzzi: Array[FogVolume] = []
 var _luci: Array = []          # [Light3D, maschera, nebbia, quando muore]
 var _spente := {}
 var _lampade_giu := false
+var _basso := false
 var _scheda_messa := 0
 var _tetto: MeshInstance3D
 var _ritratto: SpotLight3D
@@ -71,6 +74,9 @@ func prepara(sala: Node3D, env: Environment) -> void:
 	_mat = ShaderMaterial.new()
 	_mat.shader = forma
 	_mat.set_shader_parameter(&"verso_onda", VERSO_ONDA)
+	# preset basso: rumore a due ottave, niente raggi né bolle, una rete di luce sola, niente sonda, ombre solo di lei
+	_basso = String(Grafica.valori.get("preset", "alto")) == "basso"
+	_mat.set_shader_parameter(&"semplice", _basso)
 	_mat_guscio = _mat.duplicate() as ShaderMaterial
 	_mat_guscio.set_shader_parameter(&"guscio", true)
 	_guscio = MeshInstance3D.new()
@@ -102,12 +108,19 @@ func prepara(sala: Node3D, env: Environment) -> void:
 		var l := n as Light3D
 		if is_ancestor_of(l):
 			continue
-		var della_nave := l is DirectionalLight3D or (SALA.has_point(l.global_position) and String(l.name) not in RESTANO
+		var della_nave := l is DirectionalLight3D or (SALA.has_point(l.global_position) and not _resta(String(l.name))
 				and not (GameState.player and GameState.player.is_ancestor_of(l)))
 		if della_nave:
 			# muoiono in fila, man mano che il fronte ci passa sopra
 			var s := Vector2(l.global_position.x, l.global_position.z + 5.0).dot(d) if not l is DirectionalLight3D else 0.0
 			_luci.append([l, 0, 0.0, 3.5 + 2.0 * clampf((s + 20.0) / 40.0, 0.0, 1.0)])
+
+
+static func _resta(nome: String) -> bool:
+	for r: String in RESTANO:
+		if nome.begins_with(r):
+			return true
+	return false
 
 
 func _crea_luce() -> void:
@@ -119,11 +132,11 @@ func _crea_luce() -> void:
 	_luce.spot_attenuation = 0.35
 	_luce.spot_angle_attenuation = 0.5
 	_luce.light_projector = load("res://assets/apertura/reti_di_luce.jpg")
-	_luce.shadow_enabled = true
+	_luce.shadow_enabled = not _basso
 	_luce.shadow_blur = 0.6
 	_luce.light_size = 0.0
 	_luce.light_volumetric_fog_energy = 0.16
-	_luce.light_specular = 0.4
+	_luce.light_specular = 0.0
 	_luce.light_energy = 0.0
 	_luce.visible = false
 	_luce.set_meta(&"grafica_priorita_ombra", 0)
@@ -133,7 +146,7 @@ func _crea_luce() -> void:
 ## Le reti di luce sulle piastrelle, sulle cose, sulle mani: due proiezioni che scivolano una sull'altra, così la rete
 ## respira e non è mai una figurina ferma. Il pavimento bagnato è quasi nero: la luce sola non basta a farle leggere.
 func _crea_reti() -> void:
-	for i in 2:
+	for i in (1 if _basso else 2):
 		var d := Decal.new()
 		d.name = "Reti%d" % i
 		d.size = Vector3(46.0, 15.0, 46.0) * (1.0 if i == 0 else 0.86)
@@ -182,7 +195,7 @@ func _crea_ritratto(sala: Node3D) -> void:
 		return
 	_ritratto = SpotLight3D.new()
 	_ritratto.name = "RitrattoSottAcqua"
-	_ritratto.light_color = lamp.light_color
+	_ritratto.light_color = lamp.light_color.lerp(Color(1.0, 0.86, 0.88), 0.75)      # i capelli restano rosa
 	_ritratto.spot_angle = 30.0
 	_ritratto.spot_range = 8.0
 	_ritratto.spot_attenuation = 0.8
@@ -197,9 +210,9 @@ func _crea_lei() -> void:
 	_luce_lei.name = "LuceDiLeiSopra"
 	_luce_lei.light_color = Color(1.0, 0.20, 0.55)
 	_luce_lei.spot_range = 70.0
-	_luce_lei.spot_angle = 50.0
+	_luce_lei.spot_angle = 40.0
 	_luce_lei.spot_attenuation = 0.35
-	_luce_lei.spot_angle_attenuation = 0.5
+	_luce_lei.spot_angle_attenuation = 1.6
 	_luce_lei.shadow_enabled = true
 	_luce_lei.light_size = 0.0
 	_luce_lei.light_volumetric_fog_energy = 0.30
@@ -260,7 +273,7 @@ func _crea_nastro() -> void:
 func _crea_sonda() -> void:
 	_sonda = ReflectionProbe.new()
 	_sonda.name = "SondaDelMare"
-	_sonda.size = Vector3(40.0, 14.5, 44.0)     # fin sotto la cupola: le costole restano ferro nero
+	_sonda.size = Vector3(40.0, 11.5, 44.0)     # fin sotto la cupola: le costole restano ferro nero
 	_sonda.box_projection = true
 	_sonda.interior = true
 	_sonda.ambient_mode = ReflectionProbe.AMBIENT_DISABLED
@@ -269,8 +282,8 @@ func _crea_sonda() -> void:
 	_sonda.update_mode = ReflectionProbe.UPDATE_ONCE
 	_sonda.visible = false
 	add_child(_sonda)
-	_sonda.global_position = Vector3(0.0, 4.0, -2.0)
-	_sonda.origin_offset = Vector3(0.0, -2.1, 8.0)
+	_sonda.global_position = Vector3(0.0, 3.4, -2.0)
+	_sonda.origin_offset = Vector3(0.0, -1.5, 8.0)
 
 
 func _crea_colonne() -> void:
@@ -286,7 +299,7 @@ func _crea_colonne() -> void:
 			var cm := CylinderMesh.new()
 			cm.cap_top = false
 			cm.cap_bottom = false
-			var r: float = (0.14 + 0.13 * float(LASTRE[i])) * [0.5, 1.0, 1.35][int(fuori)]
+			var r: float = (0.14 + 0.13 * float(LASTRE[i])) * [0.5, 1.0, 1.35][int(fuori)] * float(GROSSE[i])
 			cm.top_radius = r * 1.25
 			cm.bottom_radius = r
 			cm.height = b.y - y + 0.3
@@ -297,6 +310,7 @@ func _crea_colonne() -> void:
 			m.shader = forma
 			m.set_shader_parameter(&"seme", b.x * 3.1 + b.z + fuori * 7.0)
 			m.set_shader_parameter(&"fuori", fuori)
+			m.set_shader_parameter(&"storta", 0.35 + 0.9 * maxf(float(GROSSE[i]) - 0.8, 0.0))
 			mi.material_override = m
 			mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 			mi.visible = false
@@ -529,7 +543,7 @@ func vai_a(x: float) -> void:
 	_guscio.visible = x >= 1.2
 	_lei(x)
 	var rosa := vicinanza
-	_specchia(x > 5.3 and x < 19.6)
+	_specchia(x > 5.3 and x < 19.6 and not _basso)
 	# la luce del mare dondola: le reti e le ombre delle costole camminano sul pavimento
 	_luce.visible = sotto > 0.0
 	_tetto.visible = _luce.visible
