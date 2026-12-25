@@ -1,0 +1,595 @@
+extends Node
+## LA STRADA DELLA 0.7.0, dall'inizio alla torre, col giocatore vero e con le cose del gioco accese (Game.come_nel_gioco). Tre
+## tratti; in fondo a ognuno il giocatore muore davvero, si aspetta la scena di morte e la ripartenza, e si controlla che si veda e che
+## i comandi rispondano; il tratto dopo comincia con «Continua» dal salvataggio su disco.
+## Uso: godot --headless --path godot --fixed-fps 60 --script res://tests/run.gd -- res://tests/test_strada_070.gd [tratto=1..3]
+
+const LEVEL := "res://scenes/sala_principale.tscn"
+const PASSI := preload("res://tests/strada_passi.gd")
+const CARTELLA := "user://strada_070/"
+const INTERNI := Vector3(-9.7, 0.0, 40.9)
+const TRATTI := ["dall'inizio alla sala pompe", "il raccordo, il fiume, l'infermeria, le pozze, la serranda", "la sala al buio, gli acquari, la torre"]
+
+var s: PASSI
+var level: Node
+var tec: Node3D
+var ris: Node3D
+var _ok := 0
+var _ko := 0
+var _scorciatoie := 0
+var _morti := 0
+var _checkpoint: Array[String] = []
+var _fermo := false
+var p: Player:
+	get:
+		return s.p
+
+
+func _ready() -> void:
+	_run.call_deferred()
+
+
+func check(c: bool, cosa: String) -> void:
+	if c:
+		_ok += 1
+		print("  ok    ", cosa)
+	else:
+		_ko += 1
+		_fermo = true
+		printerr("  FALLITO ", cosa)
+
+
+func scorciatoia(cosa: String) -> void:
+	_scorciatoie += 1
+	print("  (scorciatoia: %s)" % cosa)
+
+
+func _run() -> void:
+	Game.pause_on_focus_loss = false
+	# (come per chi gioca: molte cose nei test si spengono da sole, e la strada con loro spente non è la strada)
+	Game.come_nel_gioco = true
+	Regista.attivo = true
+	s = PASSI.new(self, check)
+	GameState.checkpoint_reached.connect(func(id: Variant) -> void:
+		_checkpoint.append(String(id.get_file()))
+		print("  · checkpoint %s, a %s" % [id, _tempo()]))
+	GameState.player_died.connect(func(causa: Variant) -> void:
+		_morti += 1
+		printerr("  FALLITO morto (%s) in %s" % [causa, p.global_position.snapped(Vector3.ONE * 0.1) if p else "?"])
+		_ko += 1)
+	DirAccess.make_dir_recursive_absolute(CARTELLA)
+	var solo := 0
+	for a: String in OS.get_cmdline_user_args():
+		if a.begins_with("tratto="):
+			solo = int(a.trim_prefix("tratto="))
+	for n in range(1, 4):
+		if solo > 0 and n != solo:
+			continue
+		print("\n== TRATTO %d: %s" % [n, TRATTI[n - 1]])
+		_fermo = false
+		if not await _comincia(n):
+			break
+		await call("_tratto_%d" % n)
+		_salva(n)
+		if not _fermo:
+			await _muori_e_riparti()
+	print("\nCheckpoint: %s" % ", ".join(_checkpoint))
+	print("Scorciatoie: %d. Morti: %d. Tempo di gioco: %s" % [_scorciatoie, _morti, _tempo()])
+	print("RISULTATO: %d controlli ok, %d falliti" % [_ok, _ko])
+	Game.esci(1 if _ko else 0)
+
+
+func _tempo() -> String:
+	return "%d:%02d" % [int(GameState.tempo_gioco) / 60, int(GameState.tempo_gioco) % 60]
+
+
+## Il tratto 1 è una nuova partita; gli altri sono «Continua» dal file del tratto prima.
+func _comincia(n: int) -> bool:
+	if n == 1:
+		# (come dal titolo: la nuova partita passa dalla schermata di caricamento)
+		GameState.reset_progress()
+		get_tree().change_scene_to_file(GameState.SCENA_CARICAMENTO)
+	else:
+		var f := CARTELLA + ("dopo_%d.json" % (n - 1) if OS.get_environment("PEZZO") == "" else "ultimo_%d.json" % n)
+		if not FileAccess.file_exists(f):
+			check(false, "manca il salvataggio del tratto %d (%s)" % [n - 1, f])
+			return false
+		DirAccess.copy_absolute(f, GameState.SAVE_PATH)
+		if not GameState.continue_from_disk():
+			check(false, "dal salvataggio del tratto %d non si riparte" % (n - 1))
+			return false
+	return await _aspetta_sala()
+
+
+func _aspetta_sala() -> bool:
+	var t0 := Time.get_ticks_msec()
+	await get_tree().process_frame
+	while Time.get_ticks_msec() - t0 < 180000:
+		await get_tree().process_frame
+		var c := get_tree().current_scene
+		if c and c.scene_file_path == LEVEL and p and p.is_inside_tree() and not GameState.is_restoring() and p.input_enabled:
+			break
+	level = get_tree().current_scene
+	tec = level.get_node_or_null(^"Tecnici") as Node3D if level else null
+	ris = level.get_node_or_null(^"Risalita") as Node3D if level else null
+	check(p != null and tec != null and p.input_enabled, "si gioca, in %s (%.0f s di attesa)" % [
+			p.global_position.snapped(Vector3.ONE * 0.01) if p else "?", (Time.get_ticks_msec() - t0) / 1000.0])
+	await _risponde()
+	return not _fermo
+
+
+func _salva(n: int) -> void:
+	var d := GameState.salvataggio()
+	DirAccess.copy_absolute(GameState.SAVE_PATH, CARTELLA + "ultimo_%d.json" % n)
+	check(not d.is_empty(), "sul disco c'è il salvataggio (%s, ordine %s)" % [d.get("checkpoint", "?"), d.get("order", "?")])
+	if not d.is_empty() and not _fermo:
+		DirAccess.copy_absolute(GameState.SAVE_PATH, CARTELLA + "dopo_%d.json" % n)
+
+
+## Si muore davvero: la scena di morte intera, la ripartenza, e poi si vede e i comandi rispondono.
+func _muori_e_riparti() -> void:
+	print("Una morte e la ripartenza")
+	var prima := p
+	var da := _morti
+	GameState.kill_player(&"generico")
+	check(await s.finche(func() -> bool: return GameState.is_dying, 2.0), "si muore")
+	var t0 := Time.get_ticks_msec()
+	while Time.get_ticks_msec() - t0 < 120000:
+		await get_tree().process_frame
+		if p and p != prima and not GameState.is_dying and not GameState.is_restoring() and p.input_enabled:
+			break
+	_morti = da
+	_ko -= 1      # (questa morte e' voluta)
+	level = get_tree().current_scene
+	tec = level.get_node_or_null(^"Tecnici") as Node3D if level else null
+	ris = level.get_node_or_null(^"Risalita") as Node3D if level else null
+	check(p != null and p != prima and p.input_enabled, "si riparte coi comandi, in %.0f s veri" % ((Time.get_ticks_msec() - t0) / 1000.0))
+	await _risponde()
+
+
+## Dopo una ripartenza o un «Continua»: si vede, si cammina, il getto parte, il gioco non e' in pausa.
+func _risponde() -> void:
+	if p == null:
+		return
+	check(await s.finche(func() -> bool: return Dissolvenza.schermo_libero(get_tree()), 20.0), "si vede (velo tolto)")
+	var t0 := Time.get_ticks_msec()
+	var veli := _neri()
+	while not veli.is_empty() and Time.get_ticks_msec() - t0 < 15000:
+		await get_tree().process_frame
+		veli = _neri()
+	check(veli.is_empty(), "niente rettangoli neri sullo schermo dopo %.1f s %s" % [(Time.get_ticks_msec() - t0) / 1000.0, veli])
+	check(not get_tree().paused, "non e' in pausa")
+	var qui := p.global_position
+	var mosso := 0.0
+	for giro in [0.0, PI * 0.5, PI, -PI * 0.5]:
+		p.set_look(giro, 0.0)
+		Input.action_press(&"move_forward")
+		await s.passi(18)
+		Input.action_release(&"move_forward")
+		mosso = maxf(mosso, p.global_position.distance_to(qui))
+		await s.passi(6)
+	check(mosso > 0.3, "si cammina (%.2f m)" % mosso)
+	if p.water_pack.equipped and _acqua() > 1.0:
+		var l := _acqua()
+		Input.action_press(&"spray")
+		await s.passi(20)
+		Input.action_release(&"spray")
+		check(_acqua() < l - 0.2, "il getto parte (%.1f -> %.1f l)" % [l, _acqua()])
+
+
+## I rettangoli neri a tutto schermo che si vedono adesso.
+func _neri() -> Array:
+	return get_tree().root.find_children("*", "ColorRect", true, false).filter(func(c: ColorRect) -> bool:
+		if not c.is_visible_in_tree() or c.color.v >= 0.1 or c.material != null or c.get_viewport() is SubViewport:
+			return false
+		var a := c.color.a * c.modulate.a * c.self_modulate.a
+		var su := c.get_parent()
+		while su is CanvasItem:
+			a *= (su as CanvasItem).modulate.a
+			su = su.get_parent()
+		return a > 0.5 and c.size.x > get_viewport().get_visible_rect().size.x * 0.8).map(func(c: Node) -> String: return String(c.get_path()))
+
+
+func _acqua() -> float:
+	return p.water_pack.tank_amount
+
+
+# --- 1. Dal risveglio alla sala pompe -----------------------------------------------------------------------------
+
+func _tratto_1() -> void:
+	var interni := level.get_node(^"Interni") as Node3D
+	var qui := func(q: Vector3) -> Vector3: return q + INTERNI
+	print("Gli interni")
+	if not await s.vai("dal corridoio del risveglio agli spogliatoi", [Vector3(4.3, 0, 39.6), Vector3(-2.9, 0, 39.6), Vector3(-2.9, 0, 37.0)]):
+		return
+	if not await s.vai("dentro lo stanzino", [Vector3(-1.5, 0, 34.0), Vector3(-1.0, 0, 32.45), Vector3(2.5, 0, 32.45), Vector3(3.6, 0, 32.47)]):
+		return
+	await s.prendi_zaino(level)
+	if _fermo or not await s.vai("al lavapiedi", [Vector3(2.5, 0, 32.45), Vector3(-1.0, 0, 32.45), Vector3(-0.45, 0, 31.2), Vector3(0, 0, 29.3)]):
+		return
+	var lavapiedi: Vector3 = qui.call(Vector3(9.7, -0.1, -13.2))
+	check(await s.aspira(lavapiedi, 19.9), "la tanica si riempie dal lavapiedi (%.1f l)" % _acqua())
+	if not await s.vai("davanti al tornello", [Vector3(0, 0, 26.6), Vector3(0.5, 0, 24.95)]):
+		return
+	var pulsante := interni.get_node(^"Meccanismi/PulsanteTornello") as WaterButton
+	check(await s.spruzza(pulsante, func() -> bool: return pulsante.powered, 5.0), "il getto dal vetro rotto preme il pulsante del tornello")
+	if not await s.vai("oltre il tornello", [Vector3(0, 0, 25.0), Vector3(0.6, 0, 23.3)]):
+		return
+	var turbina := interni.get_node(^"Meccanismi/TurbinaSaracinesca") as Turbine
+	var porta := interni.get_node(^"Meccanismi/Saracinesca") as Saracinesca
+	for giro in 5:
+		await s.spruzza(turbina, func() -> bool: return porta.is_open or _acqua() < 0.05, 12.0)
+		await s.finche(func() -> bool: return porta.is_open, 3.0)
+		if porta.is_open:
+			break
+		print("  (saracinesca a %.2f: si torna a prendere acqua)" % float(porta.get(&"open_amount")))
+		if not await s.vai("al lavapiedi e ritorno, %d" % (giro + 1), [Vector3(0, 0, 25.0), Vector3(0, 0, 26.6), Vector3(0, 0, 29.3)]):
+			return
+		await s.aspira(lavapiedi, 19.9)
+		if not await s.vai("di nuovo alla turbina", [Vector3(0, 0, 26.6), Vector3(0, 0, 25.0), Vector3(0.6, 0, 23.3)]):
+			return
+	check(porta.is_open, "la turbina alza la saracinesca")
+	if _fermo or not await s.chinato("accovacciati sotto la saracinesca che si è inceppata", [Vector3(0, 0, 21.5), Vector3(0, 0, 20.3), Vector3(0, 0, 18.5)]):
+		return
+	if not await s.vai("nella sala, fino alla statua", [Vector3(0, 0, 14.4)]):
+		return
+
+	print("La sala: la piscina a onde")
+	if not await s.trova("al bordo della piscina", Vector3(7.35, 0, 2.0)):
+		return
+	var pozza := level.get_node(^"Piscina/Pozza") as WaterTank
+	var svuota := level.get_node(^"Piscina/SvuotaPiscina") as PiscinaOnde
+	var pieni := 0
+	while pozza.fill > 0.001 and pieni < 9:
+		s.guarda(Vector3(13.0, 0.5, 2.0))
+		await s.passi(20)
+		Input.action_press(&"spray")
+		await s.finche(func() -> bool: return _acqua() < 0.05, 14.0)
+		Input.action_release(&"spray")
+		s.guarda(Vector3(6.5, -1.5, 2.0))
+		await s.passi(20)
+		Input.action_press(&"suck")
+		await s.finche(func() -> bool: return _acqua() > 19.95 or pozza.fill <= 0.001 or bool(svuota.get(&"scola")), 10.0)
+		Input.action_release(&"suck")
+		pieni += 1
+		if bool(svuota.get(&"scola")):
+			await s.finche(func() -> bool: return pozza.fill <= 0.001, 6.0)
+	check(pozza.fill <= 0.001, "la piscina si svuota aspirando dal bordo e buttando fuori (%d pieni, restano %.1f l nella tanica)" % [pieni, _acqua()])
+	if _fermo or not await s.vai("giù nella piscina vuota", [Vector3(5.6, 0, 2.0)]):
+		return
+	scorciatoia("i tre giocattoli sui loro cerchi: test_enigma_giocattoli")
+	(level.get_node(^"Piscina/EnigmaGiocattoli") as EnigmaGiocattoli).metti_al_posto()
+	var bottone := level.get_node(^"Piscina/PulsantePortello") as WaterButton
+	var portello := level.get_node(^"Piscina/Portello")
+	check(await s.finche(func() -> bool: return bottone.enabled, 8.0), "coi piatti scesi il pulsante della botola si accende")
+	await s.passi(200)
+	if not await s.trova("davanti al pulsante", Vector3(1.6, -2.2, 0.9)):
+		return
+	check(await s.spruzza(bottone, func() -> bool: return bottone.powered or bool(portello.get(&"is_open")), 6.0), "il getto preme il pulsante")
+	check(await s.finche(func() -> bool: return bool(portello.get(&"is_open")), 8.0), "e il portello si apre")
+	await s.passi(60)
+	if _fermo or not await s.trova("intorno al buco, dal lato della scala", Vector3(0.0, -2.2, 3.4)):
+		return
+	p.set_look(0.0, deg_to_rad(-60.0))
+	Input.action_press(&"move_forward")
+	check(await s.finche(func() -> bool: return not p.is_on_ladder() and p.is_on_floor() and p.global_position.y < -8.5, 18.0),
+		"giù per la scala del pozzo (y %.2f)" % p.global_position.y)
+	Input.action_release(&"move_forward")
+	if _fermo or not await s.vai("la camera delle onde e il tunnel fino alla sala pompe", [tec.to_global(Vector3(4.0, 0, 0.3)), tec.to_global(Vector3(16.0, 0, 0.3)),
+			tec.to_global(Vector3(23.0, 0, 0.0)), tec.to_global(Vector3(27.0, 0, 0.0)), tec.to_global(Vector3(31.0, 0, 0.0))]):
+		return
+
+	print("La sala pompe")
+	var r: RisveglioSalaPompe = level.get(&"risveglio")
+	for i in 3:
+		var t := r.turbine[i] as Turbine
+		if not await _acqua_dalle_pompe(i):
+			return
+		var c := tec.to_local(t.global_position)
+		if not await _nella_sala_pompe("alla turbina %d" % (i + 1), Vector3(c.x, 0.0, c.z + 2.4)):
+			return
+		await s.spruzza(t, func() -> bool: return r.avviate > i, 8.0)
+		check(await s.finche(func() -> bool: return r.avviate > i, 3.0), "la turbina %d avvia la sua pompa" % (i + 1))
+		if _fermo:
+			return
+	if not await _acqua_dalle_pompe(3) or not await _nella_sala_pompe("davanti alla leva dietro la grata", Vector3(43.6, 0.0, -4.4)):
+		return
+	var leva := r.leva
+	var punto_leva := tec.to_global((tec.get_node(^"Marker/marker_leva") as Node3D).position + Vector3(0, 0.45, 0))
+	var finto := Node3D.new()
+	level.add_child(finto)
+	finto.global_position = punto_leva
+	check(await s.spruzza(finto, func() -> bool: return leva.abbassata, 6.0), "il getto tira giù la leva grande")
+	finto.queue_free()
+	check(await s.finche(func() -> bool: return not r.porta.bloccata and GameState.luci == GameState.Luci.BLACKOUT and p != null and p.input_enabled, 40.0), "il risveglio: il lampo, il buio, la porta si sblocca")
+	check(await s.finche(func() -> bool: return String(GameState.snapshot.get("checkpoint", "")).ends_with("CheckpointRisveglio"), 40.0), "e il gioco salva")
+
+
+## A riempire la tanica alla vasca di raccolta, da qualunque lato della sala.
+func _acqua_dalle_pompe(k: int) -> bool:
+	if not await _nella_sala_pompe("alla vasca di raccolta, %d" % (k + 1), Vector3(36.5, 0.0, 3.1)):
+		return false
+	check(await s.aspira(tec.to_global(Vector3(36.5, -0.15, 1.2))), "la tanica si riempie (%.1f l)" % _acqua())
+	return not _fermo
+
+
+## Nella sala pompe (coordinate dei tecnici), girando intorno alla vasca in mezzo.
+func _nella_sala_pompe(nome: String, meta: Vector3) -> bool:
+	return await s.trova(nome, tec.to_global(meta))
+
+
+# --- 2. Il raccordo, il fiume, l'infermeria, le pozze, la serranda ---------------------------------------------------
+
+func _tratto_2() -> void:
+	if await _al_fiume() and await _fiume() and await _infermeria() and await _pozze():
+		await _serranda()
+
+
+func _mr(nome: String) -> Vector3:
+	return (ris.get_node("Marker/" + nome) as Node3D).global_position
+
+
+func _al_fiume() -> bool:
+	print("Dalla sala pompe, il raccordo, la scala del fiume")
+	var porta := tec.get_node(^"Logica/SalaPompe/Maniglione") as PortaManiglione
+	if not await s.trova("alla porta del ponte", tec.to_global((tec.get_node(^"Marker/marker_porta_ponte") as Node3D).position)):
+		return false
+	await s.usa(porta, func() -> bool: return porta.is_open, 2, 200)
+	check(await s.finche(func() -> bool: return porta.is_open, 90.0), "col maniglione la porta si apre")
+	if _fermo or not await s.vai("su per le due rampe del raccordo", [tec.to_global(Vector3(47.4, 0, 1.4)), tec.to_global(Vector3(51.6, 0, 1.4)),
+			tec.to_global(Vector3(51.6, 0, 0.6)), tec.to_global(Vector3(51.6, 3.625, -6.2)), tec.to_global(Vector3(50.0, 3.625, -7.8)), tec.to_global(Vector3(44.6, 7.25, -7.8))]):
+		return false
+	if not await s.vai("il corridoio C2 e giù per la scala fino al capannone", [tec.to_global(Vector3(44.55, 7.25, -5.1)), _mr("PortaC2"), _mr("CimaScalaFiume"), _mr("FondoScalaFiume"), _mr("PortaFiume")]):
+		return false
+	check(ris.get(&"fiume") != null, "il fiume è caricato")
+	return not _fermo
+
+
+func _serranda() -> void:
+	print("C3, il magazzino, la serranda")
+	if not await s.vai("da C3 al magazzino", [tec.to_global(Vector3(37.09, 9.05, 15.0)), tec.to_global(Vector3(30.0, 9.05, 15.0)), tec.to_global(Vector3(26.5, 9.05, 15.0)), tec.to_global(Vector3(21.0, 9.05, 15.9))]):
+		return
+	var let := tec.get_node(^"Logica/LettoreTessera") as LettoreTessera
+	await s.usa(let, func() -> bool: return let.aperto, 3, 200)
+	check(let.aperto, "la tessera nel lettore col tasto E: verde")
+	var serranda := tec.get_node(^"Logica/SerrandaMagazzino") as PoweredDoor
+	check(await s.finche(func() -> bool: return serranda.is_open, 40.0), "la serranda si apre")
+	if not _fermo:
+		await s.vai("sotto la serranda, nella sala al buio", [tec.to_global(Vector3(19.3, 9.05, 15.0)), tec.to_global(Vector3(17.9, 9.05, 15.0))], 20.0)
+
+
+func _fiume() -> bool:
+	print("Il fiume lento, con lo squalo")
+	var casa := ris.get_node(^"Fiume") as Node3D
+	var f := casa.get_node(^"FiumeLento") as FiumeLento
+	if not await s.vai("nel capannone, accanto al bagnino in coda, fino all'imbarco", [(casa.get_node(^"Marker/Ingresso") as Node3D).global_position,
+			(casa.get_node(^"Marker/FineFila") as Node3D).global_position, (casa.get_node(^"Marker/Imbarco") as Node3D).global_position], 25.0):
+		return false
+	await s.usa(f.get_node(^"Ciambella/Sali") as Node3D, func() -> bool: return f.a_bordo())
+	check(f.a_bordo(), "si sale sulla ciambella con E")
+	if _fermo:
+		return false
+	var fuori := [false, 0]
+	f.uscito.connect(func() -> void: fuori[0] = true, CONNECT_ONE_SHOT)
+	f.morso_dallo_squalo.connect(func() -> void: fuori[1] += 1)
+	var p1 := f.get_node(^"Paratia1") as ParatiaFiume
+	var p3 := f.get_node(^"Paratia3") as ParatiaFiume
+	var sq := f.squalo as SqualoFiume
+	var arrivi: FiumeArrivi = casa.get(&"giostra").arrivi
+	var tratti := []
+	for i in 60 * 420:
+		await get_tree().physics_frame
+		if fuori[0] or p == null:
+			break
+		if tratti.is_empty() or tratti.back() != String(f.tratto.name):
+			tratti.append(String(f.tratto.name))
+		var mira := Vector3.INF
+		if sq.stato == SqualoFiume.Stato.ATTACCO:
+			mira = (sq.get(&"_muso") as Node3D).global_position
+		elif arrivi.in_corso == FiumeArrivi.Arrivo.MANO:
+			mira = (arrivi.get_node(^"ManoSulBordo") as Node3D).global_position
+		elif p1.attiva and p1.a_destra and _si_vede(p1.posizione_bersaglio, 18.0):
+			mira = p1.posizione_bersaglio
+		elif p3.attiva and p3.a_destra and _si_vede(p3.posizione_bersaglio, 18.0):
+			mira = p3.posizione_bersaglio
+		if mira != Vector3.INF:
+			Input.action_release(&"suck")
+			p.look_at_point(mira)
+			Input.action_press(&"spray")
+			continue
+		Input.action_release(&"spray")
+		# (niente da colpire: si beve dal fiume. Nella Galleria della nanna non si muove lo sguardo)
+		if String(f.tratto.name) != "Uscita" and _acqua() < 16.0 and f.a_bordo():
+			var avanti := f.tratto.direzione(f.s)
+			p.look_at_point(p.global_position + avanti.cross(Vector3.UP) * 1.6 + Vector3.DOWN * 0.6)
+			Input.action_press(&"suck")
+		else:
+			Input.action_release(&"suck")
+	s.molla()
+	await s.passi(30)
+	check(fuori[0] and p.is_on_floor() and absf(p.global_position.y + 5.4) < 0.15, "in ciambella fino all'approdo (tratti %s, morsi %d, acqua %.0f l)" % [tratti, fuori[1], _acqua()])
+	return not _fermo
+
+
+func _si_vede(q: Vector3, entro := 30.0) -> bool:
+	if p.get_eye_position().distance_to(q) > entro:
+		return false
+	var r := p.get_world_3d().direct_space_state.intersect_ray(PhysicsRayQueryParameters3D.create(p.get_eye_position(), q, Layers.WORLD, [p.get_rid()]))
+	return r.is_empty() or r.position.distance_to(q) < 0.6
+
+
+func _infermeria() -> bool:
+	print("L'infermeria")
+	var inf := ris.get_node(^"Infermeria") as Node3D
+	var porta := ris.get_node(^"Fiume/Marker/PortaPersonale") as Node3D
+	if not await s.vai("per la porta del personale, dentro l'infermeria", [porta.global_position + porta.global_basis.z * 0.8,
+			porta.global_position - porta.global_basis.z * 1.5, inf.to_global(Vector3(1.6, 0, 3.6)), inf.to_global(Vector3(1.8, 0, 1.6)), inf.to_global(Vector3(1.4, 0, 0.4))]):
+		return false
+	var inter := inf.get_node(^"Interruttore") as WaterButton
+	check(await s.spruzza(inter, func() -> bool: return inter.powered, 6.0), "il getto sull'interruttore: torna la luce (restano %.1f l)" % _acqua())
+	if _fermo or not await s.trova("allo schedario", inf.to_global(Vector3(-1.9, 0.0, -0.9))):
+		return false
+	var giusto: CassettoSchedario
+	for c in inf.find_children("Cassetto*", "CassettoSchedario", false, false):
+		if (c as CassettoSchedario).adesivo:
+			giusto = c
+	check(await s.usa(giusto, func() -> bool: return giusto.aperto), "il cassetto con l'adesivo rosa")
+	await s.passi(60)
+	var radio := giusto.find_child("Radiografia", true, false) as Pickup
+	check(await s.usa(radio, func() -> bool: return p.has_item(&"radiografia")), "la radiografia")
+	var neg := inf.get_node(^"Negatoscopio") as Negatoscopio
+	if _fermo or not await s.trova("al negatoscopio", inf.to_global(Vector3(0.3, 0.0, -1.6))):
+		return false
+	check(await s.usa(neg, func() -> bool: return neg.con_radiografia), "la radiografia appoggiata: si contano i puntini")
+	var codice := neg.gruppi_visibili()
+	var cassa := inf.get_node(^"Cassaforte") as CassaforteRotelle
+	if _fermo or not await s.trova("alla cassaforte", inf.to_global(Vector3(2.3, 0.0, -1.05))):
+		return false
+	for i in 3:
+		await s.usa(cassa.rotella(i), func() -> bool: return cassa.aperta_ora or cassa.cifre[i] == codice[i], 14, 12)
+	check(cassa.aperta_ora, "le rotelle su %s aprono la cassaforte" % codice)
+	await s.passi(140)
+	var card := inf.get_node(^"Keycard") as Pickup
+	check(await s.usa(card, func() -> bool: return p.has_item(&"keycard")), "la tessera")
+	check(await s.finche(func() -> bool: return bool(inf.get(&"porta_nord_aperta")), 12.0), "la porta nord si spalanca")
+	await s.passi(170)
+	return not _fermo
+
+
+func _pozze() -> bool:
+	print("La stanza delle pozze")
+	var inf := ris.get_node(^"Infermeria") as Node3D
+	var st := ris.get_node(^"StanzaPozze") as Node3D
+	var e := st.get_node(^"EnigmaPozze") as EnigmaPozze
+	if not await s.trova("alla porta nord", inf.to_global(Vector3(-2.2, 0, -2.4))):
+		return false
+	if not await s.vai("nella stanza delle pozze", [inf.to_global(Vector3(-2.2, 0, -3.8)), st.to_global(Vector3(0, 0, 3.4))]):
+		return false
+	for c: String in EnigmaPozze.GIUSTI:
+		var t: WaterTank = null
+		for q: WaterTank in e.pozze_del_colore(c):
+			if t == null or q.position.z > t.position.z:
+				t = q
+		var davanti := e.to_global(Vector3(e.to_local(t.global_position).x, 0.0, e.passo * 2.5 + 0.6))
+		if not await s.trova("davanti a una pozza %s" % c, davanti):
+			return false
+		Input.action_press(&"suck")
+		for i in 60 * 4:
+			if c in e.svuotando or c in e.tolti:
+				break
+			p.look_at_point(Vector3(t.global_position.x, t.get_surface_global_y(), t.global_position.z))
+			await get_tree().physics_frame
+		await s.passi(12)
+		Input.action_release(&"suck")
+		check(await s.finche(func() -> bool: return c in e.tolti, 10.0), "le pozze %s si svuotano" % c)
+		if _fermo:
+			return false
+	check(await s.finche(func() -> bool: return e.stato == EnigmaPozze.Stato.RISOLTO, 5.0), "i tre colori giusti: la porta stagna si apre")
+	if _fermo or not await s.trova("intorno alle pozze fino alla porta stagna", st.to_global(Vector3(-1.7, 0, -3.4))):
+		return false
+	await s.passi(90)
+	return await s.vai("su per la scala di servizio fino a C3", [st.to_global(Vector3(-1.7, 0, -5.4)),
+			Vector3(_mr("CimaScala").x, 0, st.to_global(Vector3(0, 0, -5.4)).z), _mr("CimaScala"), _mr("PortaC3")])
+
+
+# --- 3. La sala al buio, la torre ------------------------------------------------------
+
+func _tratto_3() -> void:
+	if await _sala_morta() and await _acquari():
+		await _torre()
+
+
+func _sala_morta() -> bool:
+	print("La sala morta: la scia, lei affacciata alla fossa")
+	var lei := level.get(&"lei_sbuca") as LeiSbuca
+	var testa := lei.punto_sbuca.global_transform * Vector3(0.0, 1.63, 1.8)
+	# (l'acqua: la vasca d'arrivo, o quella che si trova; qui si va con quella che resta)
+	print("  (nella tanica %.1f l)" % _acqua())
+	if _acqua() < 6.0 and not await _acqua_della_sala():
+		return false
+	var dir := lei.punto_sbuca.global_basis.z * Vector3(1, 0, 1)
+	var davanti := testa + dir.normalized() * 6.0
+	davanti.y = 0.0
+	if not await s.trova("lungo la spiaggia fin davanti alla fossa", davanti, 25.0):
+		return false
+	check(await s.finche(func() -> bool:
+		if p:
+			p.look_at_point(testa)
+		return lei.fase == LeiSbuca.Fase.GUARDA, 90.0), "lei è affacciata alla fossa")
+	if _fermo:
+		var b := level.get_node(^"Gioco/LeiSalaAlBuio") as LeiSalaAlBuio
+		print("  (diagnosi: fossa %s, sala al buio %s, acqua %s, nascondino %s)" % [LeiSbuca.Fase.keys()[lei.fase], LeiSalaAlBuio.Stato.keys()[b.stato],
+				AcquaDiLei.Fase.keys()[b.acqua.fase], TiCerca.Stato.keys()[b.cerca.stato]])
+		print("  (fossa in vista %s, da %.1f m, testa a %.1f m, sei in %s, punto %s, aspetta %s)" % [lei.fossa_in_vista(p), LeiSbuca._in_pianta(p.global_position, lei.punto_sbuca.global_position),
+				LeiSbuca._in_pianta(p.global_position, lei._testa_prevista()), p.global_position.snapped(Vector3.ONE * 0.1), lei.punto_sbuca.global_position.snapped(Vector3.ONE * 0.1), lei.sta_aspettando()])
+		var q := PhysicsRayQueryParameters3D.create(p.get_eye_position(), lei._testa_prevista(), Layers.WORLD | Layers.PROPS, [p.get_rid()])
+		var h := p.get_world_3d().direct_space_state.intersect_ray(q)
+		print("  (abilitata %s, luci %s, muore %s, riparte %s, schermo libero %s; veli %s)" % [lei.abilitata, GameState.luci, GameState.is_dying, GameState.is_restoring(),
+				Dissolvenza.schermo_libero(get_tree()), get_tree().root.find_children("*", "ColorRect", true, false).filter(func(c: ColorRect) -> bool: return c.is_visible_in_tree() and c.color.a * c.modulate.a > 0.4).map(func(c: Node) -> String: return str(c.get_path()))])
+		print("  (davanti c'è %s)" % [h.collider.get_path() if h else "niente"])
+		return false
+	var occhio := Node3D.new()
+	level.add_child(occhio)
+	occhio.global_position = lei.medusa.call(&"get_eye_position")
+	check(await s.spruzza(occhio, func() -> bool: return lei.fase != LeiSbuca.Fase.GUARDA, 5.0), "un getto in faccia e se ne va")
+	occhio.queue_free()
+	check(await s.finche(func() -> bool: return lei.fase == LeiSbuca.Fase.FINITA, 30.0), "sparisce sott'acqua")
+	return not _fermo
+
+
+## A riempire la tanica nella sala morta: la prima vasca con dell'acqua a cui si arriva.
+func _acqua_della_sala() -> bool:
+	var vasche := level.find_children("*", "WaterTank", true, false).filter(func(t: WaterTank) -> bool:
+		return t.is_visible_in_tree() and t.suckable and t.get_liters() > 15.0 and t.global_position.y > -1.5 and t.global_position.y < 1.5 and t.global_position.z < 20.0 and t.fill_pigment == "")
+	vasche.sort_custom(func(a: Node3D, b: Node3D) -> bool: return a.global_position.distance_to(p.global_position) < b.global_position.distance_to(p.global_position))
+	for t: WaterTank in vasche:
+		var c := t.global_position
+		var verso := (p.global_position - c) * Vector3(1, 0, 1)
+		var q := c + verso.normalized() * (maxf(t.inner_size.x, t.inner_size.z) * 0.5 + 0.9)
+		if s.strada(Vector3(q.x, p.global_position.y, q.z), 14000, 1.2).is_empty():
+			continue
+		if not await s.trova("a prendere acqua (%s)" % t.name, Vector3(q.x, p.global_position.y, q.z)):
+			return false
+		if await s.aspira(Vector3(c.x, t.get_surface_global_y(), c.z).lerp(p.global_position, 0.35) * Vector3(1, 0, 1) + Vector3.UP * t.get_surface_global_y(), 18.0, 8.0):
+			return true
+	check(false, "nella sala morta non si trova acqua")
+	return false
+
+
+func _acquari() -> bool:
+	print("Gli acquari e il portone della torre")
+	var e := level.find_children("*", "EnigmaAcquari", true, false)[0] as EnigmaAcquari
+	var giallo := e.get_node(^"AcquarioGiallo") as WaterTank
+	var blu := e.get_node(^"AcquarioBlu") as WaterTank
+	var misto := e.get_node(^"AcquarioMisto") as WaterTank
+	var ped := e.get_node(^"Pedana") as Node3D
+	var sopra := (ped.get_node(^"PianoForma") as Node3D).global_position
+	var portone := level.get(&"portone") as PortoneTorre
+	for t: WaterTank in [giallo, blu, giallo]:
+		var davanti := t.global_position + t.global_basis.z * (t.inner_size.x * 0.625 + 0.65)
+		if not await s.trova("davanti all'acquario %s" % t.name, Vector3(davanti.x, 0, davanti.z), 25.0):
+			return false
+		# (il colore butta via da solo l'acqua chiara che c'era)
+		await s.aspira(t.global_position + Vector3(0.0, t.get_level() * 0.5, 0.0), 19.9, 8.0)
+		check(WaterMix.frazione(p.water_pack.water_mix, t.fill_pigment) > 0.95 and _acqua() > 18.0, "la tanica è piena di %s" % t.fill_pigment)
+		var piede := sopra + ped.global_basis.x * 2.6
+		if _fermo or not await s.trova("ai piedi della pedana", Vector3(piede.x, 0, piede.z), 25.0) or not await s.vai("su per i gradini", [sopra]):
+			return false
+		var bersaglio := misto.global_position + Vector3(0.0, misto.inner_size.y * 0.6, 0.0) - misto.global_basis.z * misto.inner_size.x * 0.15
+		p.look_at_point(bersaglio)
+		Input.action_press(&"spray")
+		await s.finche(func() -> bool: return _acqua() <= 0.001, 12.0)
+		await s.passi(40)
+		Input.action_release(&"spray")
+		if not await s.vai("giù dalla pedana", [Vector3(piede.x, 0, piede.z)]):
+			return false
+	check(await s.finche(func() -> bool: return portone.is_aperto() and level.get(&"sala_torre") != null, 120.0), "due gialli e un blu: verde, e il portone della torre si apre")
+	return not _fermo
+
+
+func _torre() -> bool:
+	print("La torre")
+	if not await s.trova("al portone", Vector3(18.6, 0, -15.0), 25.0) or not await s.vai("dentro la torre", [Vector3(19.8, 0, -15.0), Vector3(22.4, 0, -15.0)]):
+		return false
+	check(bool(level.get(&"_dentro_torre")), "si entra nella sala della torre")
+	return not _fermo
