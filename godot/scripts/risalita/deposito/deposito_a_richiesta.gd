@@ -132,6 +132,7 @@ func _costruisci(a_pezzi: bool) -> void:
 	tessera.scivolo = scivolo
 	tessera.entra(stanza)
 	tessera._concilia()
+	ContaDeposito.monta(stanza, tessera)
 	_costruendo = false
 	AttesaZone.pronta(ZONA)
 
