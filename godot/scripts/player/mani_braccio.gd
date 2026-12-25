@@ -39,6 +39,8 @@ var gomito := Vector3.ZERO
 var spalla_vera := Vector3.ZERO
 ## Vero se il bersaglio è troppo lontano e la mano si è fermata prima.
 var corto := false
+## Le tangenti di mezzo campo visivo, orizzontale e verticale (le aggiorna Corpo: il campo si cambia dalle opzioni).
+var campo := Vector2(1.38, 0.78)
 
 var _vel := PackedFloat32Array()
 var _cambio := PackedFloat32Array()
@@ -127,9 +129,9 @@ func passo(dt: float) -> void:
 	_risolvi()
 
 
-## La bocca della manica (8 cm attorno alla spalla) entrerebbe nella vista, col campo più largo delle opzioni.
+## La bocca della manica (8 cm attorno alla spalla) entrerebbe nella vista.
 func _si_vede(q: Vector3) -> bool:
-	return q.z < -0.02 and absf(q.y) < 0.78 * -q.z + 0.08 and absf(q.x) < 1.38 * -q.z + 0.08
+	return q.z < -0.02 and absf(q.y) < campo.y * -q.z + 0.08 and absf(q.x) < campo.x * -q.z + 0.08
 
 
 func _risolvi() -> void:
