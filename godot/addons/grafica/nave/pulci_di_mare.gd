@@ -53,13 +53,13 @@ func _ready() -> void:
 		_d.append(Vector2.from_angle(_caso.randf() * TAU))
 		_v.append(0.0)
 		_z.append(_caso.randf())
-		_s.append(_caso.randf_range(0.7, 1.25))
+		_s.append(_caso.randf_range(1.2, 2.2))   # (da un centimetro e mezzo a due e mezzo: dall'alto si vedono)
 		_scrivi(i)
 
 
 func _process(delta: float) -> void:
 	var cam := get_viewport().get_camera_3d()
-	visible = accese and cam != null and cam.global_position.distance_to(global_position) < VISTA + zona.length() * 0.5
+	visible = accese and Preferenze.parte(&"pulci") > 0.0 and cam != null and cam.global_position.distance_to(global_position) < VISTA + zona.length() * 0.5
 	if not visible:
 		return
 	_t += delta * Nave.ritmo

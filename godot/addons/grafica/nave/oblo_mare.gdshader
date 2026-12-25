@@ -128,17 +128,17 @@ void fragment() {
 		float dp = 0.0;
 		bool preso = false;
 		for (int i = 0; i < 14; i++) {
-			dp = d;
-			d += passo;
-			passo *= 1.45;
-			float f = sul_mare(v_w + rd * d, t);
-			if (f < 0.0) {
-				float k = prima / max(prima - f, 1e-4);
-				d = mix(dp, d, k);
-				preso = true;
-				break;
+			if (!preso) {
+				dp = d;
+				d += passo;
+				passo *= 1.45;
+				float f = sul_mare(v_w + rd * d, t);
+				if (f < 0.0) {
+					d = mix(dp, d, prima / max(prima - f, 1e-4));
+					preso = true;
+				}
+				prima = f;
 			}
-			prima = f;
 		}
 		vec3 c_cielo = cielo(rd, t);
 		if (preso) {

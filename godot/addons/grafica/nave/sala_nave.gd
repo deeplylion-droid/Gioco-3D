@@ -30,6 +30,7 @@ const CERCHI := preload("res://addons/grafica/nave/cerchi_pioggia.gdshader")
 var sala: Node3D
 var zona: ZonaNave
 var onda: OndaSala
+var fascio: Fascio
 ## La condensa sugli oblò (vetri_appannati.gd): si pulisce col palmo o col getto.
 var vetri: Node3D
 var _pioggia: MultiMeshInstance3D
@@ -233,6 +234,15 @@ func _onda_dopo() -> void:
 		await get_tree().create_timer(2.0, false).timeout
 
 
+## Le pulci di mare dove la luce tocca terra, e un cono di luce solo, quello del lampione sulla vasca di lei.
+func _vive() -> void:
+	for z in [[Vector3(10.2, 0.0, -11.8), Vector2(3.0, 3.0)], [Vector3(-11.4, 0.0, -5.0), Vector2(3.0, 1.6)]]:
+		add_child(PulciDiMare.crea(z[0], z[1]))
+	var lampione := sala.find_child("luce_lampione", true, false) as SpotLight3D if sala else null
+	if lampione:
+		fascio = Fascio.metti(lampione, 5.0, 1.5, 0.22)
+
+
 ## I due teli con la mascotte, appesi coi cavi alla trave a 10,9 m: pendono coi cavi, il faretto e la sua luce.
 func _teli() -> void:
 	if sala == null:
@@ -299,6 +309,8 @@ func _multi(mesh: Mesh, shader: Shader, quante: int, coi_dati: bool) -> MultiMes
 	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	mi.gi_mode = GeometryInstance3D.GI_MODE_DISABLED
 	mi.custom_aabb = AABB(Vector3(-15, -2.5, -18), Vector3(25, 21, 26))
+	if shader == PIOGGIA:
+		Strati.metti(mi, Tempesta.STRATO_NO_LAMPO)   # la luna la accendeva tutta: bacchette azzurre contro il nero
 	add_child(mi)
 	return mi
 
