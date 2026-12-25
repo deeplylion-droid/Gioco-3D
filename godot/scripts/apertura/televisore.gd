@@ -28,7 +28,7 @@ const CAVO: PackedVector3Array = [Vector3(17.08, 0.10, -0.22), Vector3(17.24, 0.
 	Vector3(11.31, 0.006, -7.4), Vector3(11.33, 0.006, -6.6), Vector3(11.36, 0.03, -6.28), Vector3(11.36, 0.20, -6.225)]
 const PRESA := Vector3(11.36, 0.24, -6.2)
 const STAMPO := Vector3(11.78, 0.003, -7.68)
-const STRATO_VETRO := 1 << 18
+const STRATO_VETRO := 1 << 5
 const RAGGIO := 0.0055
 
 var _mat: ShaderMaterial
@@ -54,7 +54,7 @@ func _ready() -> void:
 	_mat = ShaderMaterial.new()
 	_mat.shader = SHADER
 	v.material_override = _mat
-	v.layers = STRATO_VETRO
+	Strati.metti(v, STRATO_VETRO)
 	tv.add_child(v)
 	_luce = OmniLight3D.new()
 	_luce.name = "LuceTubo"
@@ -64,7 +64,7 @@ func _ready() -> void:
 	_luce.visible = false
 	_luce.distance_fade_enabled = true
 	_luce.distance_fade_begin = 8.0
-	_luce.light_cull_mask &= ~STRATO_VETRO     # (la sua luce non deve lavare via il punto sul suo vetro)
+	Strati.maschera_luce(_luce, _luce.light_cull_mask & ~STRATO_VETRO)     # (la sua luce non deve lavare via il punto sul suo vetro)
 	add_child(_luce)
 	_luce.position = DOVE + Vector3(-0.45, 0.22, -0.08)
 	var corpo := StaticBody3D.new()
@@ -81,7 +81,6 @@ func _ready() -> void:
 	corpo.position = DOVE
 	corpo.rotation.y = tv.rotation.y
 	add_child(_cavo())
-	_presa()
 	_stampo()
 	_scena = get_parent().get_node_or_null(^"Gioco/RisveglioSqualo") as RisveglioSqualo
 	set_process(_scena != null)
@@ -100,24 +99,6 @@ func _process(_delta: float) -> void:
 	if t > 6.0:
 		_luce.visible = false
 		set_process(false)
-
-
-func _presa() -> void:
-	var bianca := StandardMaterial3D.new()
-	bianca.albedo_color = Color(0.62, 0.60, 0.54)
-	bianca.roughness = 0.5
-	var nera := StandardMaterial3D.new()
-	nera.albedo_color = Color(0.03, 0.03, 0.03)
-	nera.roughness = 0.6
-	for c in [[Vector3(0.085, 0.085, 0.018), Vector3(0.0, 0.0, -0.009), bianca], [Vector3(0.034, 0.044, 0.034), Vector3(0.0, -0.012, -0.035), nera]]:
-		var b := BoxMesh.new()
-		b.size = c[0]
-		var m := MeshInstance3D.new()
-		m.name = "Presa" if c[2] == bianca else "Spina"
-		m.mesh = b
-		m.material_override = c[2]
-		add_child(m)
-		m.position = PRESA + c[1]
 
 
 ## Dov'era il televisore: polvere tutto intorno e un rettangolo pulito.
@@ -162,6 +143,7 @@ static func _cavo() -> MeshInstance3D:
 	var n := 520
 	var lati := 6
 	var lungo := c.get_baked_length()
+	st.set_color(Color(0.92, 0.30, 0.04))
 	for i in n + 1:
 		var p := c.sample_baked(lungo * i / n, true)
 		var tg := (c.sample_baked(minf(lungo * i / n + 0.03, lungo), true) - c.sample_baked(maxf(lungo * i / n - 0.03, 0.0), true)).normalized()
@@ -178,11 +160,25 @@ static func _cavo() -> MeshInstance3D:
 			var b := i * lati + (k + 1) % lati
 			for q in [a, b, a + lati, b, b + lati, a + lati]:
 				st.add_index(q)
+	# la presa e la spina, nella stessa mesh: [misura, dove, colore]
+	var base := (n + 1) * lati
+	for pezzo: Array in [[Vector3(0.085, 0.085, 0.018), Vector3(0.0, 0.0, -0.009), Color(0.62, 0.60, 0.54)], [Vector3(0.034, 0.044, 0.034), Vector3(0.0, -0.012, -0.035), Color(0.03, 0.03, 0.03)]]:
+		var scatola := BoxMesh.new()
+		scatola.size = pezzo[0]
+		var a := scatola.get_mesh_arrays()
+		st.set_color(pezzo[2])
+		for v in (a[Mesh.ARRAY_VERTEX] as PackedVector3Array).size():
+			st.set_normal(a[Mesh.ARRAY_NORMAL][v])
+			st.add_vertex(PRESA + (pezzo[1] as Vector3) + (a[Mesh.ARRAY_VERTEX][v] as Vector3))
+		for v: int in a[Mesh.ARRAY_INDEX]:
+			st.add_index(base + v)
+		base += (a[Mesh.ARRAY_VERTEX] as PackedVector3Array).size()
 	var mi := MeshInstance3D.new()
 	mi.name = "CavoArancione"
 	mi.mesh = st.commit()
 	var m := StandardMaterial3D.new()
-	m.albedo_color = Color(0.92, 0.30, 0.04)
+	m.vertex_color_use_as_albedo = true
+	m.vertex_color_is_srgb = true
 	m.roughness = 0.45
 	mi.material_override = m
 	return mi

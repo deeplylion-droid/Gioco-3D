@@ -36,24 +36,19 @@ func _ready() -> void:
 	one_shot = true
 	if not scalzo:
 		_metti()
-	var base := STIVALETTO.instantiate() as Node3D
-	var misura := _alto(base)
-	for i in 7:
-		var alto: float = TUO if i == 6 else ALTI[i]
-		var paio := Node3D.new()
-		paio.name = "Paio%d" % i
-		add_child(paio)
-		paio.position = Vector3(PANCA_X, 0.0, PRIMA_Z - i * PASSO_Z - (0.10 if i == 6 else 0.0))
-		for lato in 2:
-			var s := (base if i == 0 and lato == 0 else base.duplicate()) as Node3D
-			var k := alto / misura
-			paio.add_child(s)
-			# le punte al muro (verso +x), appena aperte, mai due uguali; il sinistro è il destro allo specchio
-			s.transform = Transform3D(Basis(Vector3.UP, PI * 0.5 + (0.07 if lato == 0 else -0.09) + 0.02 * sin(i * 3.1))
-					* Basis.from_scale(Vector3(k if lato == 0 else -k, k, k)), Vector3(0.0, 0.0, (-0.27 if lato == 0 else 0.27) * alto))
-		_colora(paio, (COLORI[i] as Color).darkened(0.22), 0.09 if i == 6 else 0.045)
-		if i == 6:
-			_tue = paio
+	# le sei paia dei bambini in una mesh sola, le tue in un'altra: due disegni invece di quattordici
+	var modello := _modello()
+	var sei := []
+	for i in 6:
+		sei.append([Vector3(0.0, 0.0, -i * PASSO_Z), ALTI[i], COLORI[i], i])
+	var fila := _paia(modello, sei, 0.03, Color(0.60, 0.46, 0.38))
+	fila.name = "SeiPaia"
+	add_child(fila)
+	fila.position = Vector3(PANCA_X, 0.0, PRIMA_Z)
+	_tue = _paia(modello, [[Vector3.ZERO, TUO, COLORI[6], 6]], 0.09, COLORI[6])
+	_tue.name = "LeTue"
+	add_child(_tue)
+	_tue.position = Vector3(PANCA_X, 0.0, PRIMA_Z - 6 * PASSO_Z - 0.10)
 	var cs := CollisionShape3D.new()
 	var b := BoxShape3D.new()
 	b.size = Vector3(0.5, 0.45, 0.5)
@@ -63,26 +58,72 @@ func _ready() -> void:
 	_scrivi_passi()
 
 
-static func _colora(paio: Node3D, colore: Color, luce: float) -> void:
-	var m: StandardMaterial3D
-	for mi: MeshInstance3D in paio.find_children("*", "MeshInstance3D", true, false):
-		if m == null:
-			m = mi.get_active_material(0).duplicate() as StandardMaterial3D
-			m.albedo_color = colore
-			m.emission_enabled = true
-			m.emission = colore
-			m.emission_texture = m.albedo_texture
-			m.emission_operator = BaseMaterial3D.EMISSION_OP_MULTIPLY
-			m.emission_energy_multiplier = luce
-		mi.material_override = m
+## Lo stivaletto del modello: la mesh, dove sta nel modello, il suo materiale e quanto è alto (m).
+static func _modello() -> Dictionary:
+	var n := STIVALETTO.instantiate() as Node3D
+	var mi := n.find_children("*", "MeshInstance3D", true, false)[0] as MeshInstance3D
+	var d := {"mesh": mi.mesh, "t": mi.transform, "materiale": mi.get_active_material(0), "alto": maxf((mi.transform * mi.get_aabb()).end.y, 0.01)}
+	n.free()
+	return d
 
 
-## L'altezza del modello (m), per portarlo alla misura voluta.
-static func _alto(n: Node3D) -> float:
-	var su := 0.0
-	for mi: MeshInstance3D in n.find_children("*", "MeshInstance3D", true, false):
-		su = maxf(su, (mi.transform * mi.get_aabb()).end.y)
-	return maxf(su, 0.01)
+## Le paia [[dove, alto, colore, numero], ...] in una mesh sola, il colore nei vertici. Le punte al muro (verso +x), appena aperte,
+## mai due uguali; il sinistro è il destro allo specchio (coi triangoli rigirati, se no prende la luce al contrario).
+static func _paia(modello: Dictionary, quali: Array, luce: float, tinta: Color) -> MeshInstance3D:
+	var a := (modello.mesh as Mesh).surface_get_arrays(0)
+	var vv: PackedVector3Array = a[Mesh.ARRAY_VERTEX]
+	var nn: PackedVector3Array = a[Mesh.ARRAY_NORMAL]
+	var uv: PackedVector2Array = a[Mesh.ARRAY_TEX_UV]
+	var tg: PackedFloat32Array = a[Mesh.ARRAY_TANGENT]
+	var ix: PackedInt32Array = a[Mesh.ARRAY_INDEX]
+	var o_v := PackedVector3Array()
+	var o_n := PackedVector3Array()
+	var o_u := PackedVector2Array()
+	var o_t := PackedFloat32Array()
+	var o_c := PackedColorArray()
+	var o_i := PackedInt32Array()
+	for q: Array in quali:
+		var alto := float(q[1])
+		var k := alto / float(modello.alto)
+		var i := int(q[3])
+		var colore := (q[2] as Color).darkened(0.14)
+		for lato in 2:
+			var segno := 1.0 if lato == 0 else -1.0
+			var gira := Basis(Vector3.UP, PI * 0.5 + (0.07 if lato == 0 else -0.09) + 0.02 * sin(i * 3.1))
+			var t := Transform3D(gira * Basis.from_scale(Vector3(k * segno, k, k)), (q[0] as Vector3) + Vector3(0.0, 0.0, -0.27 * segno * alto)) * (modello.t as Transform3D)
+			var nb := t.basis.inverse().transposed()
+			var da := o_v.size()
+			for v in vv.size():
+				o_v.append(t * vv[v])
+				o_n.append((nb * nn[v]).normalized())
+				o_u.append(uv[v])
+				o_c.append(colore)
+				var tan := (t.basis * Vector3(tg[v * 4], tg[v * 4 + 1], tg[v * 4 + 2])).normalized()
+				o_t.append_array([tan.x, tan.y, tan.z, tg[v * 4 + 3] * segno])
+			for n in range(0, ix.size(), 3):
+				o_i.append_array([da + ix[n], da + ix[n + (1 if lato == 0 else 2)], da + ix[n + (2 if lato == 0 else 1)]])
+	var fuori := []
+	fuori.resize(Mesh.ARRAY_MAX)
+	fuori[Mesh.ARRAY_VERTEX] = o_v
+	fuori[Mesh.ARRAY_NORMAL] = o_n
+	fuori[Mesh.ARRAY_TEX_UV] = o_u
+	fuori[Mesh.ARRAY_TANGENT] = o_t
+	fuori[Mesh.ARRAY_COLOR] = o_c
+	fuori[Mesh.ARRAY_INDEX] = o_i
+	var mesh := ArrayMesh.new()
+	mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, fuori)
+	var m := (modello.materiale as StandardMaterial3D).duplicate() as StandardMaterial3D
+	m.vertex_color_use_as_albedo = true
+	m.vertex_color_is_srgb = true
+	m.emission_enabled = true     # (un filo: gli spogliatoi sono bui)
+	m.emission = tinta
+	m.emission_texture = m.albedo_texture
+	m.emission_operator = BaseMaterial3D.EMISSION_OP_MULTIPLY
+	m.emission_energy_multiplier = luce
+	var mi := MeshInstance3D.new()
+	mi.mesh = mesh
+	mi.material_override = m
+	return mi
 
 
 func _on_interact(by: Node) -> void:

@@ -27,6 +27,7 @@ Dalla foto nera ai comandi 23,3 s (tetto 35). Il tratto più lungo in cui niente
 - `addons/audio/audio.gd`: `scalzo`, e il passo che cambia suono.
 - `scripts/spot/lettore_spot.gd`: quale dei due video; `scripts/spot/festa_spot.gd`; `assets/spot/spot.ogv` rimontato (`tools/spot/semi_spot.py`).
 - `scripts/interni/risveglio_squalo.gd`: contorno e orme.
+- `scripts/ui/disegni_comandi.gd`: il disegno di «Infilati le scarpe» (`assets_src/apertura/disegna_scarpe.py`).
 
 ## Prove
 Zona: `test_interni`, `test_primo_ingresso`, `test_squalo_viola`, `test_mani`. Squadra (`tests/squadre/apertura/`): copione, traversata, soglia,
@@ -34,6 +35,8 @@ primo minuto, seconda volta, scarpe. Posizionamento degli interni senza casi nuo
 Lo squalo non tocca mai il televisore: il posto è scelto sullo spazio che la sua pelle spazza in tutta la scena.
 
 ## Che cosa manca, e che cosa non è verificato
+- Conti degli interni sopra il tetto: 411 disegni (405) e 33 shader (30). Miei sono sei disegni (televisore, vetro, cavo con la presa, stampo, due
+  di scarpe) più i due delle orme: serve un tetto di 412 e 34, da decidere col coordinatore e con interni.
 - Mai misurata su una scheda vera: tutti gli scatti sono di llvmpipe, e quelli della sala vengono dalla sala ridotta.
 - Gli scatti della traversata nel preset alto sono di prima dell'unione con ottanta; quelli del basso di dopo.
 - `spot_b.ogv` aggiunge 19 MB: supera la borsa di menu e apertura, da decidere col coordinatore.
