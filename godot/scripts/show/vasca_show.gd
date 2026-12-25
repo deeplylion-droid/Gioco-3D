@@ -39,7 +39,8 @@ var gommoni: Array = [null]
 var casse := {}
 var grata: GrataShow
 var campane: CampaneShow
-var galleggio: GalleggioShow
+## Le due scalette (Nuoto): quella del bordo si spegne quando gira l'argano.
+var _scaletta_bordo: Marker3D
 var luci: LuciShow
 var regia: RegiaShow
 var arredo: ArredoShow
@@ -140,12 +141,7 @@ func _costruisci() -> void:
 	tent.name = "Tentacoli"
 	tent.zona = self
 	add_child(tent)
-	await _pausa()
-	galleggio = GalleggioShow.new()
-	galleggio.name = "Galleggio"
-	galleggio.zona = self
-	galleggio.gommoni = gommoni
-	add_child(galleggio)
+	_scalette()
 	await _pausa()
 	luci = LuciShow.new()
 	luci.name = "jilly_luci"        # (escluso dal 40% delle luci bianche: luci_bianche.gd)
@@ -260,6 +256,29 @@ static func stile(quale: String) -> WaterStyle:
 		s.wave_strength_a = 0.01
 		s.wave_strength_b = 0.01
 	return s
+
+
+## Si nuota nella vasca (scripts/player/nuoto.gd). Muri, bordo, isola e palco non sono un appiglio, se no l'enigma si salta a
+## nuoto: si sale dai gommoni all'ormeggio e dalle due scalette.
+const NON_CI_SI_SALE := &"non_ci_si_aggrappa"
+
+
+func _scalette() -> void:
+	var volumi: Array[WaterVolume] = []
+	for n in get_children():
+		if n is WaterVolume:
+			n.nuotabile = true
+			volumi.append(n)
+	for n in struttura.get_children():
+		if n is CollisionObject3D:
+			n.add_to_group(NON_CI_SI_SALE)
+	for q: Array in [["ScalettaIsola", Vector3(ReteShow.SCALETTA_ISOLA.x, 0.12, -1.25)], ["ScalettaBordo", Vector3(ReteShow.SCALETTA_BORDO.x, 0.05, 13.75)]]:
+		var m := Marker3D.new()
+		m.name = q[0]
+		m.position = q[1]
+		add_child(m)
+		(get_node(^"VolumeVasca") as WaterVolume).scalette.append(m)
+		_scaletta_bordo = m
 
 
 func _gommoni() -> void:
@@ -386,7 +405,7 @@ func vai_alla_tappa(t: StringName) -> void:
 	argano.imposta(rete.argano_girato)
 	_apri_sipario(rete.sipario_aperto)
 	apri_botola(not attiva, true)
-	galleggio.bordo_aperto = not rete.argano_girato
+	_scaletta_bordo.visible = not rete.argano_girato
 	luci.riparti(t)
 	for k in casse:
 		casse[k].viva = rete.casse_vive[k]
@@ -510,6 +529,12 @@ func _physics_process(delta: float) -> void:
 			continue
 		g.dove = rete.posto_canotto(i)
 		g.ormeggiato = rete.pronto(i)
+		# (da quello che culla lei non si sale)
+		if g.ormeggiato == g.corpo.is_in_group(NON_CI_SI_SALE):
+			if g.ormeggiato:
+				g.corpo.remove_from_group(NON_CI_SI_SALE)
+			else:
+				g.corpo.add_to_group(NON_CI_SI_SALE)
 		g.pende = 0.05 * sin(Time.get_ticks_msec() * 0.0016 + i) if rete.canotti[i] == ReteShow.Canotto.CULLA else 0.0
 		g.pende_verso = Vector3.RIGHT
 	if rete.cassa != "":
@@ -545,7 +570,7 @@ func _posto_giocatore() -> void:
 		return
 	var l := to_local(p.global_position)
 	rete.giocatore = l
-	if galleggio.in_acqua or galleggio.risale:
+	if p.nuoto.attivo():
 		rete.posto = ReteShow.Posto.ACQUA
 		return
 	for i in range(1, 5):
@@ -766,7 +791,7 @@ func _su_argano() -> void:
 	if not rete.gira_argano():
 		argano.imposta(false)
 		return
-	galleggio.bordo_aperto = false
+	_scaletta_bordo.visible = false
 	regia.argano()
 
 

@@ -75,7 +75,7 @@ func salta(w: Vector3, stacca: Callable) -> bool:
 		if saltato and d.length() < 0.9 and p.is_on_floor():
 			r = true
 			break
-		if v.galleggio.in_acqua:
+		if p.nuoto.attivo():
 			break
 	Input.action_release(&"move_forward")
 	Input.action_release(&"jump")
@@ -167,18 +167,18 @@ func _acqua() -> void:
 	v.rete.pos = ReteShow.NODI["B"]
 	v.rete._cambia(ReteShow.Fase.CHIUSA)
 	p.teleport(v.to_global(Vector3(0.0, 0.4, -2.75)), PI)
-	prova("cade in acqua", await finche(func(): return v.galleggio.in_acqua, 2.0))
+	prova("cade in acqua", await finche(func(): return p.nuoto.attivo(), 2.0))
 	await attendi(1.3)
 	prova("torna a galla (occhi a %.2f)" % (qui().y + 1.6), qui().y + 1.6 > ReteShow.PELO)
 	Input.action_press(&"move_forward")
 	p.set_look(PI, 0.0)
-	var su := await finche(func(): return not v.galleggio.in_acqua and not v.galleggio.risale and p.is_on_floor(), 4.0)
+	var su := await finche(func(): return not p.nuoto.attivo() and p.is_on_floor(), 4.0)
 	Input.action_release(&"move_forward")
 	prova("risale dalla scaletta dietro l'isola (%s)" % qui(), su and Vector2(qui().x, qui().z).length() < 2.1)
 	# con lei in vasca: tre secondi
 	await _nuova(&"isola")
 	p.teleport(v.to_global(Vector3(2.9, 0.4, 0.0)), PI)
-	await finche(func(): return v.galleggio.in_acqua, 2.0)
+	await finche(func(): return p.nuoto.attivo(), 2.0)
 	var t := 0.0
 	while t < 6.0 and not GameState.is_dying:
 		await get_tree().physics_frame
@@ -215,14 +215,14 @@ func _acrobata() -> void:
 				Input.action_press(&"jump")
 				in_aria = true
 				stacco = l.z
-			elif in_aria and not v.galleggio.in_acqua and not p.is_on_floor():
+			elif in_aria and not p.nuoto.attivo() and not p.is_on_floor():
 				Input.action_release(&"jump")
 				lungo = stacco - l.z
 				# la spinta, appena comincia a scendere
 				if p.velocity.y < [0.5, -1.0, -2.5][prova_n]:
 					p.set_look(0.0, deg_to_rad(-80.0))
 					Input.action_press(&"spray")
-			elif v.galleggio.in_acqua:
+			elif p.nuoto.attivo():
 				Input.action_release(&"spray")
 				p.set_look(0.0, 0.0)
 			if p.water_pack:
