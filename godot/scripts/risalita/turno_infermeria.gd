@@ -131,6 +131,7 @@ func costruisci(inf: Node3D, s: SalaAttesa) -> void:
 	_luce.spot_angle_attenuation = 1.4
 	_luce.light_volumetric_fog_energy = 0.9
 	_luce.visible = false
+	_luce.set_meta(&"risveglio_ignora", true)     # (si accende da sé, quando il quadretto chiama)
 	add_child(_luce)
 	# (da dietro la sedia: in piedi vedi la seduta col biglietto, da seduto prende in faccia chi hai sulle ginocchia)
 	_luce.position = perno.position + Vector3(0.0, 2.93, 0.75)
