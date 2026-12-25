@@ -15,6 +15,7 @@ const SCATTI := {
 	"bordo": [&"bordo", "culla", Vector3(-1.0, 1.6, 14.6), Vector3(-1.5, 0.3, 0.0), 62.0],
 	"isola": [&"isola", "culla", Vector3(0.2, 1.93, 0.4), Vector3(0.0, 1.2, -14.0), 62.0],
 	"isola_indietro": [&"isola", "culla", Vector3(0.0, 1.93, 0.0), Vector3(0.0, 2.0, 20.0), 62.0],
+	"isola_sotto": [&"isola", "sotto", Vector3(0.2, 1.93, 0.4), Vector3(0.0, 1.2, -14.0), 62.0],
 	"isola_b": [&"isola", "culla", Vector3(0.0, 1.93, 0.0), Vector3(-11.0, 1.6, -6.4), 62.0],
 	"palco": [&"palco", "note", Vector3(0.0, 1.9, -19.4), Vector3(0.0, 2.4, -10.0), 62.0],
 	"galleria": [&"palco", "galleria", Vector3(11.3, -1.6, 3.5), Vector3(8.6, -2.3, -1.5), 62.0],
@@ -146,6 +147,12 @@ func _prepara(v: VascaShow, come: String) -> void:
 			l.clip("riverenza", 0.0, true)
 			l.ap.seek(1.45, true)
 			l.ap.pause()
+			l.subito()
+		"sotto":
+			l.modo = LeiShow.Modo.SOTTO
+			l.dove = Vector3(0.3, 0.0, -4.5)
+			l.guarda = Vector3.BACK
+			l.clip("supina")
 			l.subito()
 		"culla":
 			v._applica_lei()

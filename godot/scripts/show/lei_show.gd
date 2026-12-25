@@ -41,6 +41,15 @@ var _tentacoli: Array[MeshInstance3D] = []
 var _pos := Vector3.ZERO
 
 
+## Il resto del corpo, ogni mesh coi suoi strati.
+var _resto := {}
+
+
+## Vero se è tutta sotto il pelo: lo specchio dell'acqua non deve vederla (la guarderebbe da sotto, enorme e capovolta).
+func sommersa() -> bool:
+	return _oriz > 0.5 or _orlo + 2.3 < ReteShow.PELO
+
+
 func _ready() -> void:
 	corpo = MedusaAffacciata.new()
 	corpo.name = "LeiDelloShow"
@@ -62,6 +71,8 @@ func _ready() -> void:
 	for m in corpo.find_children("*", "MeshInstance3D", true, false):
 		if String(m.name).to_lower().contains("tentacoli"):
 			_tentacoli.append(m)
+		else:
+			_resto[m] = (m as MeshInstance3D).layers
 
 
 func clip(nome: String, fondi := 0.35, da_capo := false) -> float:
@@ -114,9 +125,12 @@ func _metti(delta: float) -> void:
 	if not corpo.visible:
 		return
 	# i tentacoli stanno sotto il pelo: fuori dalla camera del riflesso, se no si specchierebbero all'insù
+	var via := sommersa()
 	for m in _tentacoli:
 		# (sulle punte invece si vedono, anche nello specchio)
-		Strati.metti(m, WaterBody.POOL_INTERIOR_LAYER if _oriz < 0.5 and _orlo < ReteShow.PELO + 0.5 else 1)
+		Strati.metti(m, WaterBody.POOL_INTERIOR_LAYER if via or _orlo < ReteShow.PELO + 0.5 else 1)
+	for m in _resto:
+		Strati.metti(m, WaterBody.POOL_INTERIOR_LAYER if via else int(_resto[m]))
 	# SU: in piedi, l'orlo della campana alla quota giusta. L'occhio sta 1,95 m sopra l'orlo.
 	var orlo := ReteShow.PELO - 1.95 * (1.0 - _emersa)
 	if not is_nan(quota) and modo == Modo.SU:
