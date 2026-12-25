@@ -62,4 +62,5 @@ Fogli con alto e basso affiancati in `docs/visione/scatti/luce/`: `080_stazione.
 - **Vetrate** e acqua viva accese: `Vetrate.gioco`, `AcquarioVetro.vivo`. Le loro due ombre le hanno cedute la rossa dietro la vasca e quella dello squalo.
 - I fari della statua, già spenti, avevano ancora il vetro acceso: spento.
 - Banco: `scatti_luce.sh zona=buio collaudo=ritorno` ha l'aria, gli acquari, il portone e la scia, ma non la piscina né la vasca di lei (non stanno in memoria). Foglio prima/dopo: `080_sala_buio_lumini.jpg`. Test: `tests/squadre/luce/test_fila_lumini.gd`.
+- Al preset basso le vetrate vanno senza sagoma e al 45%: la sagoma si proietta con la matrice dell'ombra e senza ombra il fascio spariva. Vale per ogni luce con `light_projector` che al basso perde l'ombra: da guardare nelle altre zone.
 - Indietro: `LuminoNotte.attivi = false`, `Vetrate.gioco = false`, `AcquarioVetro.vivo = false`.
