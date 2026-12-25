@@ -502,6 +502,10 @@ nome = "Test dell'agnellino nella stanza delle pozze (build 0.5.0, una volta per
 file = "test_pozze_agnellino.gd"
 
 [[test]]
+nome = "La chiusura di netto del gioco esportato: tutto già sul disco, e all'avvio dopo non risulta chiuso male"
+file = "test_uscita_netta.gd"
+
+[[test]]
 nome = "Test dell'uscita dal gioco con un caricamento nel thread in corso"
 file = "test_uscita.gd"
 fps = 0

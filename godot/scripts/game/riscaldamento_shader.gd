@@ -667,7 +667,7 @@ const LANCIA := "res://scenes/player/lance/lancia_c1.tscn"
 func _disegna_lancia(sv: SubViewport) -> void:
 	if not ResourceLoader.exists(LANCIA):
 		return
-	if ResourceLoader.load_threaded_request(LANCIA, "PackedScene") != OK:
+	if Game.carica_in_thread(LANCIA, "PackedScene") != OK:
 		return
 	while ResourceLoader.load_threaded_get_status(LANCIA) == ResourceLoader.THREAD_LOAD_IN_PROGRESS:
 		await get_tree().process_frame
