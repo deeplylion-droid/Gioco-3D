@@ -20,7 +20,6 @@ var _pronto := false
 
 func _ready() -> void:
 	add_to_group(&"colpo")
-	Regista.stato_cambiato.connect(func(_s): pass)
 	GameState.player_died.connect(func(_c): _ferma())
 	prepara.call_deferred()
 

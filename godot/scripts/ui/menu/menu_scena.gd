@@ -78,6 +78,8 @@ var sguardo := 0.0
 var qualcuno_arriva := false
 var lampi := 0
 var tentacoli: MenuTentacoli
+## Quante bussate hanno suonato (per i test).
+var suonati := 0
 
 var acqua: WaterBody
 var sotto: UnderwaterEffect
@@ -661,6 +663,18 @@ func suona(nome: StringName, db: float) -> void:
 	var audio := get_node_or_null(^"/root/Audio")
 	if audio and CATALOGO.SUONI.has(nome):
 		audio.call(&"suona", nome, null, db)
+		return
+	# lo stesso file del finale (FinaleCulla._suona), finché non è nel catalogo
+	var mio := "res://audio/finale/%s.ogg" % nome
+	if audio and ResourceLoader.exists(mio):
+		var p := AudioStreamPlayer.new()
+		p.stream = load(mio)
+		p.volume_db = db + (-4.0)
+		p.bus = &"Effetti" if AudioServer.get_bus_index(&"Effetti") >= 0 else &"Master"
+		p.finished.connect(p.queue_free)
+		add_child(p)
+		p.play()
+		suonati += 1
 
 
 func _su_lampo(_forza: float) -> void:

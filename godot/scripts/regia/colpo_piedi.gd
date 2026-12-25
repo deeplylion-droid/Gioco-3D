@@ -110,6 +110,7 @@ func parte() -> void:
 	if not _preparata:
 		_metti_in_fila()
 	serranda.set_physics_process(false)
+	_lancia(Corpo.Lancia.UNA_MANO)
 	var t := create_tween().set_process_mode(Tween.TWEEN_PROCESS_PHYSICS)
 	t.tween_method(_apri_a, 0.03, INCEPPA, INCEPPA / SALE)
 	t.tween_callback(func(): Audio.suona(&"porta_chiusa", serranda, -8.0, 0.8))
@@ -147,7 +148,16 @@ func _via() -> void:
 	create_tween().tween_property(_luce, ^"light_energy", 0.0, 6.0)
 
 
+## La lancia si abbassa da sola: davanti ai piedi non ci deve stare niente.
+func _lancia(come: int) -> void:
+	var g := giocatore()
+	var corpo := Corpo.di(g) if g else null
+	if corpo:
+		corpo.lancia(come)
+
+
 func _riparte() -> void:
+	_lancia(Corpo.Lancia.AUTO)
 	serranda.set_physics_process(true)
 	fine()
 
@@ -158,6 +168,7 @@ func pulisci() -> void:
 	for b in _fila:
 		b.queue_free()
 	_fila.clear()
+	_lancia(Corpo.Lancia.AUTO)
 	if is_instance_valid(serranda):
 		serranda.set_physics_process(true)
 

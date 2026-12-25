@@ -28,18 +28,18 @@ func _run() -> void:
 	var maschere := {}
 	for l: Light3D in sala.get_node(^"Sala/Luci").find_children("*", "Light3D", true, false):
 		maschere[l] = l.light_cull_mask
-	var env := sala.get_viewport().find_world_3d().environment
-	var nebbia := env.volumetric_fog_density
 	Engine.time_scale = 4.0
 	s.set_physics_process(true)
 	var visto := false
 	var fermi := 0
 	var t := 0.0
+	var scheda := false
 	while t < 62.0:
 		await get_tree().physics_frame
 		t += get_physics_process_delta_time()
 		if s.traversata and s.traversata.in_corso:
 			visto = true
+			scheda = scheda or RegiaLuce._fissa != null
 			if not p.input_enabled:
 				fermi += 1
 		elif visto:
@@ -48,10 +48,11 @@ func _run() -> void:
 	for i in 5:
 		await get_tree().process_frame
 	guai += _se(not visto, "in 62 s l'onda non è arrivata")
+	guai += _se(RegiaLuce.scheda() != null and not scheda, "la traversata non passa dal banco luci")
 	guai += _se(fermi > 0, "comandi tolti per %d passi" % fermi)
 	guai += _se(not s.fatta or not bool(s.save_state().fatta), "non si ricorda di averla fatta")
 	guai += _se(vetro.get_surface_override_material(0) != materiale, "il vetro non è tornato")
-	guai += _se(not is_equal_approx(env.volumetric_fog_density, nebbia), "la nebbia non è tornata")
+	guai += _se(RegiaLuce._fissa != null, "la scheda della traversata è rimasta sul banco luci")
 	for l: Light3D in maschere:
 		guai += _se(is_instance_valid(l) and l.light_cull_mask != maschere[l], "%s non è tornata" % l.name)
 	print("TEST SOGLIA: %s (onda finita a %.0f s)" % ["OK" if guai == 0 else "%d ERRORI" % guai, t])

@@ -283,7 +283,7 @@ static func memoria_di(zona: String, dove := Vector3.ZERO) -> bool:
 	if not NUOVE or not ResourceLoader.exists(f):
 		return false
 	var m: MemoriaZona = load(f)
-	memoria(zona, m.volume(), AABB(m.minimo + dove, m.misura))
+	memoria(zona, volume_di(m), AABB(m.minimo + dove, m.misura))
 	return true
 
 
@@ -456,3 +456,18 @@ static func _lato(a: Vector3, b: Vector3) -> Array:
 	var p := Vector3i((a * 2000.0).round())
 	var q := Vector3i((b * 2000.0).round())
 	return [p, q] if p < q else [q, p]
+
+
+static var _volumi := {}           # MemoriaZona -> ImageTexture3D
+
+
+## Il volume di una memoria di zona: le fette dell'immagine, una sopra l'altra (si fa una volta, sul thread principale).
+static func volume_di(m: MemoriaZona) -> ImageTexture3D:
+	if not _volumi.has(m):
+		var im: Array[Image] = []
+		for z in m.dimensioni.z:
+			im.append(m.fette.get_region(Rect2i(0, z * m.dimensioni.y, m.dimensioni.x, m.dimensioni.y)))
+		var v := ImageTexture3D.new()
+		v.create(Image.FORMAT_RGBA8, m.dimensioni.x, m.dimensioni.y, m.dimensioni.z, false, im)
+		_volumi[m] = v
+	return _volumi[m]

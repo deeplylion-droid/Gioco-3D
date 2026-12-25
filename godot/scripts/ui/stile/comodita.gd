@@ -31,6 +31,8 @@ func applica() -> void:
 		var acceso := Preferenze.parte(coppia[1]) > 0.0
 		if bool(Grafica.valore(coppia[0])) != acceso:
 			Grafica.imposta(coppia[0], acceso)
+	if not is_equal_approx(float(Grafica.valore("movimento_testa")), Preferenze.parte(&"movimento_testa")):
+		Grafica.imposta("movimento_testa", Preferenze.parte(&"movimento_testa"))
 	Grafica.aggiorna_comodita()
 	var g := GameState.player
 	if is_instance_valid(g):

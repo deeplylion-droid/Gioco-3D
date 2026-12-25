@@ -4,6 +4,7 @@ disegna_icone.py. Tu sei sempre l'omino arancione; il turchese indica; il rosa n
 Nessuna parola. Escono in godot/assets/ui/icone/ (512 px) e in icone/vivi/ (le altre due mani e l'ordine dei tratti).
 Uso: /home/user/tools/blender-venv/bin/python assets_src/schermo/disegna_aiuti.py [anteprima.jpg]
 """
+import math
 import os
 import sys
 
@@ -169,6 +170,20 @@ def gira_foto():
     f.salva("gira_foto")
 
 
+def volantino():
+    """Il volantino della porta stagna, e da che parte gira."""
+    f = Foglio(61)
+    f.tratto(arco(.47, .55, .25, 0, 364, 30), GRIGIO, spessore=30)
+    for a in (0, 60, 120):
+        c, s = math.cos(math.radians(a)), math.sin(math.radians(a))
+        f.tratto([(.47 - .23 * c, .55 - .23 * s), (.47 + .23 * c, .55 + .23 * s)], GRIGIO, spessore=18)
+    giro = arco(.47, .55, .39, 215, 320, 18)
+    f.tratto(giro, TURCHESE, spessore=24)
+    punta(f, giro[-4], giro[-1], TURCHESE, .10)
+    mano(f, .72, .66, .55)
+    f.salva("volantino")
+
+
 def orecchio():
     f = Foglio(42)
     f.tratto([(0.40, 0.84), (0.30, 0.66), (0.24, 0.42), (0.32, 0.20), (0.50, 0.13), (0.66, 0.22), (0.70, 0.40), (0.62, 0.55),
@@ -260,7 +275,7 @@ def mouse_destro():
     topo("mouse_destro", 1)
 
 
-TUTTI = [mouse, mouse_sinistro, mouse_destro, guarda, cammina, corri, abbassati, salta, sdraiati, siediti, aspira, spruzza, lampada, gira_foto, orecchio,
+TUTTI = [mouse, mouse_sinistro, mouse_destro, guarda, cammina, corri, abbassati, salta, sdraiati, siediti, aspira, spruzza, lampada, gira_foto, volantino, orecchio,
          salvato, freccia_suono, goccia, corona, cerotto]
 
 

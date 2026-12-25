@@ -72,6 +72,10 @@ func _disegno() -> void:
 			continue
 		if _lb.call(&"_esclusa", l) or VarianteLuci._nome_colorato(l.name):
 			continue
+		# (chiave, contro e accento della regia della luce non sono lampade: il 40% vale per le pratiche, e per i tubi e le
+		# lampadine che si vedono, qui sotto)
+		if l.has_meta(&"ruolo_luce") and l.get_meta(&"ruolo_luce") != &"pratica":
+			continue
 		var b: float = _base_luci.get(l.get_instance_id(), -1.0)
 		if b <= 0.0:
 			continue

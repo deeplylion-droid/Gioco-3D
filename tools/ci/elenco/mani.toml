@@ -17,3 +17,7 @@ file = "test_gesti.gd"
 [[test]]
 nome = "La camera ferma: l'orizzonte non si muove da solo"
 file = "test_camera_ferma.gd"
+
+[[test]]
+nome = "Palmo contro palmo: mai oltre il vetro, e se non vuoi se ne va"
+file = "test_mani_palmo.gd"

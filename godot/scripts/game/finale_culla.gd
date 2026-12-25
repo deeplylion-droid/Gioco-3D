@@ -463,6 +463,7 @@ func parti(da := &"girata") -> void:
 	_vm = _pl.get_node_or_null(^"Head/Camera3D/ViewModel") as Node3D
 	FotoNera.tappa(&"finale")
 	_senza_hud()
+	sagome_per_lo_specchio(false)     # (dopo lo specchio tornano nel semicerchio, al buio, fino al clic)
 	_prepara_fino_a(da)
 	var i0 := maxi(FASI.find(da), 0)
 	for i in range(i0, FASI.size()):

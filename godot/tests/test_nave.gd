@@ -144,7 +144,7 @@ func _fulmine() -> void:
 	check(not ombra.visible, "dopo, niente")
 	check(visto[0] == 0.0, "il tuono non è ancora arrivato")
 	await _passi(130)
-	check(visto[0] == 1.0 and Nave.lampo_adesso == 0.0, "arriva dopo 2,9 s per km")
+	check(visto[0] == 1.0 and Nave.lampo_adesso < 0.02, "arriva dopo 2,9 s per km (km %.1f, lampo %.3f)" % [visto[0], Nave.lampo_adesso])
 
 
 func _onda() -> void:

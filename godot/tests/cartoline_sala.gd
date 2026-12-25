@@ -254,15 +254,9 @@ func _stato(stato: String) -> void:
 	if GameState.luci != fase:
 		GameState.imposta_luci(fase)
 	_blackout(buio)
-	tempesta.set(&"_impulsi", [])
-	tempesta.luce.visible = false
-	tempesta.call(&"_imposta_parametri", 0.0, 0.0)
-	if nome == "lampo":
-		tempesta.lampo_ora(1.0, 1.0, PI + 0.12)
-		tempesta.set(&"_elevazione", deg_to_rad(47.0))
-		tempesta.set(&"_impulsi", [[-0.05, 1.0, 1.0e6, PI + 0.12]])
-		tempesta.set(&"_durata", 1.0e6)
-		tempesta.set(&"_t", 0.0)
+	# la tempesta ferma: nessun lampo, o il lampo della soglia (da nord, a 47 gradi)
+	RegiaLuce.tempesta.posa(1.0 if nome == "lampo" else 0.0, 0.0, PI + 0.10)
+	RegiaLuce.tempesta.direzione = TempestaNave._verso(PI + 0.10, deg_to_rad(47.0))
 	if not campana.attiva:
 		return
 	campana._process(0.0)

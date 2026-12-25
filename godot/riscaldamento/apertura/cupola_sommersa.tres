@@ -1,0 +1,30 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://shaders/apertura/cupola_sommersa.gdshader" id="1_r420p"]
+
+[resource]
+resource_name = "campione"
+render_priority = 0
+shader = ExtResource("1_r420p")
+shader_parameter/centro = null
+shader_parameter/raggio = null
+shader_parameter/guscio = null
+shader_parameter/semplice = null
+shader_parameter/tempo = null
+shader_parameter/colore = null
+shader_parameter/opacita = null
+shader_parameter/lampo = null
+shader_parameter/colore_lampo = null
+shader_parameter/fronte = null
+shader_parameter/cresta = null
+shader_parameter/scola = null
+shader_parameter/torbido = null
+shader_parameter/luce = null
+shader_parameter/verso_onda = null
+shader_parameter/colore_fondo = null
+shader_parameter/colore_luce = null
+shader_parameter/lei_c = null
+shader_parameter/lei_verso = null
+shader_parameter/lei_raggio = null
+shader_parameter/lei_forza = null
+shader_parameter/colore_lei = null

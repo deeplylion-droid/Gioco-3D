@@ -83,6 +83,10 @@ func _run() -> void:
 	var visto := scena.camera.global_transform.affine_inverse() * _occhio()
 	var alto := occhio.y / get_viewport().get_visible_rect().size.y
 	check(visto.x > 0.0 and visto.x < 0.6 and alto > 0.25 and alto < 0.6, "l'occhio sta a destra delle voci e sopra il pelo (%.2f m, %.2f)" % [visto.x, alto])
+	scena.regia.salta_a(104.1)
+	var prima := scena.suonati
+	await _frames(80)
+	check(scena.suonati - prima == 3 or scena.CATALOGO.SUONI.has(&"tre_colpi"), "bussa tre volte, e si sente (%d)" % (scena.suonati - prima))
 	scena.tocco()
 	await _frames(60 * 5)
 	check(scena.statua.visible and scena.statua.global_transform.is_equal_approx(posto) and scena.regia.fase == MenuRegia.Fase.BASSA,

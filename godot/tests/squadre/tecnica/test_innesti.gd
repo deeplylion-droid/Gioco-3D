@@ -1,5 +1,5 @@
 extends Node
-## CI: {"nome": "Innesti: ogni zona monta le cose delle altre squadre, in ordine, e si spengono una per una"}
+## CI: {"vietato": ["Cannot convert argument", "SCRIPT ERROR"], "nome": "Innesti: ogni zona monta le cose delle altre squadre, in ordine, e si spengono una per una"}
 ## Un innesto finto per ogni zona (in user://): si costruisce la zona vera e si guarda che ci sia, uno solo, figlio suo.
 ## Uso: godot --headless --path godot --fixed-fps 60 --script res://tests/run.gd -- res://tests/squadre/tecnica/test_innesti.gd
 
@@ -35,6 +35,22 @@ func _run() -> void:
 	Innesti.accendi("20_prova_dopo", false)
 	check(Innesti.elenco(&"sala").size() == 1, "uno spento non si monta")
 	check(Innesti.monta(self, &"zona_che_non_esiste").is_empty(), "una zona senza innesti non dà errori")
+	# una zona liberata nello stesso fotogramma (o già in coda per esserlo): niente errori e niente montato
+	var via := Node.new()
+	Innesti.monta_dopo(via, &"sala")
+	via.free()
+	var in_coda := Node.new()
+	add_child(in_coda)
+	Innesti.monta_dopo(in_coda, &"sala")
+	in_coda.queue_free()
+	in_coda.tree_exiting.connect(func(): check(in_coda.get_child_count() == 0, "una zona che se ne va non monta niente"))
+	var viva := Node.new()
+	add_child(viva)
+	Innesti.monta_dopo(viva, &"sala")
+	await get_tree().process_frame
+	await get_tree().process_frame
+	check(viva.get_child_count() == 1, "una zona viva monta alla fine del fotogramma")
+	viva.queue_free()
 	# la sala con interni, tecnici e le stanze della Risalita
 	Engine.set_meta(&"risalita_subito", true)
 	Engine.set_meta(&"precarica_torre_spento", true)

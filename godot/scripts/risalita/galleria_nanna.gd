@@ -90,7 +90,8 @@ func _guscio() -> void:
 	var s := MeshInstance3D.new()
 	s.name = "VoltaStelle"
 	var b := BoxMesh.new()
-	b.size = Vector3(X1 - X0 + 0.1, 0.12, Z1 - Z0 + 0.3)
+	# (finisce dentro lo spessore dei due muri della Galleria, senza entrare nel cemento del capannone)
+	b.size = Vector3(X1 - X0 - 0.02, 0.12, Z1 - Z0 + 0.3)
 	s.mesh = b
 	s.material_override = _mat_volta
 	s.position = Vector3(cx, ALTO + 0.06, cz)
@@ -128,16 +129,16 @@ func _letti() -> void:
 				m.emission_energy_multiplier = 0.0
 				mi.set_surface_override_material(k, m)
 				_mat_letti.append(m)
-		var s := _secchiello(i, visi)
+		var s := testa(i, visi, _mat_letti)
 		# il cuscino sta verso la testa del letto (-Z del modello), a 40 cm da terra
-		s.transform = Transform3D(Basis(Vector3.RIGHT, 0.10) * Basis(Vector3.UP, 0.12 * sin(i * 1.7)), Vector3(0.0, 0.395, -0.40))
+		s.transform = Transform3D(Basis(Vector3.RIGHT, 0.10) * Basis(Vector3.UP, 0.12 * sin(i * 1.7)), Vector3(0.0, 0.419 if CHI[i] == &"turchese" else 0.41, -0.40))
 		l.add_child(s)
 		secchielli.append(s)
 
 
 ## La testa di uno dei sei: un secchiello da spiaggia capovolto, il manico sotto il mento; quella del cubo è una scatola.
 ## Il viso con gli occhi chiusi guarda +X (l'andata), quello con gli occhi aperti -X.
-func _secchiello(i: int, visi: Texture2D) -> Node3D:
+static func testa(i: int, visi: Texture2D, materiali: Array[BaseMaterial3D]) -> Node3D:
 	var n := Node3D.new()
 	n.name = "Testa_" + String(CHI[i])
 	var st := SurfaceTool.new()
@@ -192,7 +193,7 @@ func _secchiello(i: int, visi: Texture2D) -> Node3D:
 	m.emission = Color(0.55, 0.45, 1.0)
 	m.emission_energy_multiplier = 0.0
 	mi.material_override = m
-	_mat_letti.append(m)
+	materiali.append(m)
 	n.add_child(mi)
 	if CHI[i] == &"bianco":
 		# le orecchie di spugna dell'agnellino
