@@ -18,7 +18,7 @@ const SCATTI := {
 	"isola_b": [&"isola", "culla", Vector3(0.0, 1.93, 0.0), Vector3(-11.0, 1.6, -6.4), 62.0],
 	"palco": [&"palco", "note", Vector3(0.0, 1.9, -19.4), Vector3(0.0, 2.4, -10.0), 62.0],
 	"galleria": [&"palco", "galleria", Vector3(11.3, -1.6, 3.5), Vector3(8.6, -2.3, -1.5), 62.0],
-	"attesa": [&"bordo", "attesa", Vector3(-0.2, 4.1, 23.6), Vector3(0.6, 0.9, 12.0), 62.0],
+	"attesa": [&"tribuna", "attesa", Vector3(-0.2, 4.1, 23.6), Vector3(0.6, 0.9, 12.0), 62.0],
 	"in_piedi": [&"isola", "piedi", Vector3(0.0, 1.93, 0.6), Vector3(0.6, 1.0, 20.0), 62.0],
 	"istante": [&"palco", "istante", Vector3(0.0, 1.9, -19.4), Vector3(-0.6, 1.9, -16.5), 62.0],
 	"argano": [&"isola", "argano", Vector3(0.3, 1.93, 0.3), Vector3(5.0, 0.6, -1.0), 62.0],
@@ -45,6 +45,11 @@ func _run() -> void:
 	if preset < 2:
 		Grafica.applica_preset(["basso", "medio"][preset])
 		await get_tree().process_frame
+	DirAccess.make_dir_recursive_absolute(a[1])
+	# (SHOW_PRESET=basso: il preset grafico vero, non solo la qualità dell'acqua)
+	if OS.has_environment("SHOW_PRESET"):
+		Grafica.salva_su_disco = false
+		Grafica.applica_preset(OS.get_environment("SHOW_PRESET"))
 	get_tree().root.scaling_3d_scale = 1.0
 	var v: VascaShow = null
 	var tappa := &""
@@ -54,7 +59,7 @@ func _run() -> void:
 		if v == null or tappa != s[0]:
 			if v:
 				v.get_parent().free()
-			v = PROVA.crea(self, false, s[0])
+			v = PROVA.crea(self, false, s[0], s[0] == &"tribuna")
 			print("costruita a %d ms" % Time.get_ticks_msec())
 			if OS.has_environment("SHOW_LEGGERO"):
 				var e: Environment = (v.get_parent().get_child(0) as WorldEnvironment).environment
@@ -165,6 +170,8 @@ func _prepara(v: VascaShow, come: String) -> void:
 			v.gommoni[2].intero()
 			v.gommoni[2].metti_subito(Vector3(4.6, ReteShow.PELO, 0.4))
 			v.gommoni[2].stretta = 0.95
+			v.gommoni[4].metti_subito(ReteShow.ORMEGGI[4])
+			v.gommoni[3].metti_subito(ReteShow.ORMEGGI[3])
 			l.modo = LeiShow.Modo.SU
 			l.dove = ReteShow.NODI["abbraccio"]
 			l.guarda = Vector3(4.6, 0, 0.4) - l.dove

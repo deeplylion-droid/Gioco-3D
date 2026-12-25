@@ -74,6 +74,7 @@ func _seguipersona() -> void:
 	spot.light_size = 0.05
 	spot.shadow_enabled = true
 	spot.shadow_bias = 0.04
+	spot.set_meta(&"grafica_priorita_ombra", 0)   # (è la luce della scena: ombra e iride anche al preset basso)
 	spot.light_projector = _iride()
 	spot.light_volumetric_fog_energy = 0.22
 	add_child(spot)
@@ -464,7 +465,7 @@ func _scrivi() -> void:
 		o.visible = corrente > 0.01
 	var fila: bool = zona != null and zona.pubblico != null and zona.pubblico.in_piedi
 	_fila.visible = fila and corrente > 0.01
-	_fila.light_energy = 9.0 * corrente if fila else 0.0
+	_fila.light_energy = 14.0 * corrente if fila else 0.0
 	riflesso.light_energy = move_toward(riflesso.light_energy, 1.5 * riflesso_a, 0.03)
 	riflesso.visible = riflesso.light_energy > 0.01
 	for o in _mare:

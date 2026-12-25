@@ -24,6 +24,7 @@ var _checkpoint_visti: Array[String] = []
 
 func _ready() -> void:
 	RisalitaGioco.show_attivo = false   # (la strada di C3 com'era: quella con lo show la fa squadre/show-vasca/test_show_montato.gd)
+	RisalitaGioco.deposito_attivo = false   # (e senza il furto della tessera, che è del deposito)
 	_run.call_deferred()
 
 

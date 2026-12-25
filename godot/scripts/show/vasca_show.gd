@@ -497,9 +497,10 @@ func _fai_posto() -> void:
 	_luce_posto = SpotLight3D.new()
 	_luce_posto.name = "LucePosto"
 	_luce_posto.light_color = Color(1.0, 0.80, 0.55)
-	_luce_posto.spot_range = 9.0
+	_luce_posto.spot_range = 18.0
+	_luce_posto.spot_attenuation = 0.5
 	_luce_posto.spot_angle = 5.5
-	_luce_posto.light_energy = 5.0
+	_luce_posto.light_energy = 9.0
 	_luce_posto.shadow_enabled = false
 	add_child(_luce_posto)
 	_luce_posto.look_at_from_position(to_global(LuciShow.CABINA + Vector3(-0.3, -0.5, -0.3)), to_global(pubblico.vuoto + Vector3(0, 0.15, 0)), Vector3.UP)
