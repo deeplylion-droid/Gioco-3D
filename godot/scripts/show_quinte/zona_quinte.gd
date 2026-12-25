@@ -42,7 +42,7 @@ func _subito() -> void:
 	add_child(z)
 	quinte = z
 	AttesaZone.pronta(ZONA)
-	GameState.ripristina.call_deferred(z)
+	CodaSala.dopo(self, GameState.ripristina.bind(z))
 	z.riprendi(_ordine())
 
 
@@ -150,7 +150,7 @@ func _chiedi() -> void:
 	quinte = z
 	_nasce = false
 	_tenute.clear()
-	GameState.ripristina.call_deferred(z)
+	CodaSala.dopo(self, GameState.ripristina.bind(z))
 	z.riprendi(_ordine())
 	AttesaZone.pronta(ZONA)
 

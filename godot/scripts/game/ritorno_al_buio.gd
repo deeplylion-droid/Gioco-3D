@@ -58,7 +58,7 @@ func _ready() -> void:
 	_rng.seed = 7
 	GameState.luci_cambiate.connect(_on_luci)
 	# Dopo che la sala e gli interni hanno preparato i loro nodi (docce, porte).
-	_on_luci.call_deferred(GameState.luci)
+	CodaSala.dopo(self, _on_luci.bind(GameState.luci))
 
 
 func _on_luci(fase: GameState.Luci) -> void:

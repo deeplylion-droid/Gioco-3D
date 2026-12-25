@@ -24,7 +24,7 @@ static var attivi := true
 func _ready() -> void:
 	if not attivi:
 		return
-	_costruisci.call_deferred()
+	CodaSala.dopo(self, _costruisci)
 
 
 func _exit_tree() -> void:

@@ -41,7 +41,7 @@ func _ready() -> void:
 		_luce.light_energy = luce
 		_luce.omni_range = 1.8
 		_luce.position = Vector3(0, 0.7, 0.25)
-		b.add_child.call_deferred(_luce)
+		CodaSala.dopo(self, b.add_child.bind(_luce))
 	_aggiorna()
 
 

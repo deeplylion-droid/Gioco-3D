@@ -44,6 +44,7 @@ var _vivi: Array = []     # [centro nodo, raggio, mesh, accesa]
 var _prossimo := 0.0
 var _pronto := false
 static var _shader := {}
+static var _unite := {}      # percorso della mesh -> la sua copia unita
 
 
 func _ready() -> void:
@@ -134,7 +135,14 @@ static func ferma(radice: Node) -> int:
 static func _copia_ferma(m: MeshInstance3D) -> void:
 	var c := MeshInstance3D.new()
 	c.name = "OmbraFerma"
-	c.mesh = _unita(m.mesh)
+	# (fatta una volta per ogni mesh dei file: ripartendo è la stessa)
+	var via := m.mesh.resource_path
+	if via != "" and _unite.has(via):
+		c.mesh = _unite[via]
+	else:
+		c.mesh = _unita(m.mesh)
+		if via != "":
+			_unite[via] = c.mesh
 	c.layers = m.layers   # strati: fuori scena
 	c.lod_bias = m.lod_bias
 	c.gi_mode = GeometryInstance3D.GI_MODE_DISABLED

@@ -134,9 +134,8 @@ signal pronta
 
 func _ready() -> void:
 	if not costruzione_a_pezzi:
-		for passo in _passi():
-			(passo as Callable).call()
-		costruita = true
+		# (ripartendo da qui, a schermo nero, un passo per volta: CodaSala)
+		CodaSala.in_testa(self, _passi() + [func() -> void: costruita = true])
 
 
 ## La costruzione divisa in passi brevi, uno per fotogramma (al più [param ms_per_fotogramma] ms di fila).

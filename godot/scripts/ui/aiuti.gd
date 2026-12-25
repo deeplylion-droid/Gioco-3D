@@ -202,6 +202,8 @@ func _bersaglio_davanti() -> bool:
 # --- Il disegno --------------------------------------------------------------------------------
 
 func _mostra(g: StringName) -> void:
+	if not DisegnoPastello.pronto(String(g)):
+		return      # (lo si sta leggendo nel thread: si riprova al passo dopo)
 	_via(0.0)
 	mostrato = g
 	_resta = RESTA * (1.6 if Preferenze.valore(&"avvisi_lunghi") else 1.0)

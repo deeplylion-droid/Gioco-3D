@@ -42,10 +42,10 @@ func _ready() -> void:
 		return
 	super()
 	if snap_to_surface:
-		_snap.call_deferred()
+		CodaSala.dopo(self, _snap)
 	elif not _da_appoggiare and not ferma:
 		# messa ferma (nella scena): solo il fondo a filo, quando la sua zona c'è
-		_adagia_dopo.call_deferred()
+		CodaSala.dopo(self, _adagia_dopo)
 
 
 ## Vero per quelle messe da codice già al posto giusto, col fondo a filo calcolato una volta (la P10 e la P12 della

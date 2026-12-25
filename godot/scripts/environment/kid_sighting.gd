@@ -30,7 +30,7 @@ func _ready() -> void:
 	if trigger:
 		trigger.body_entered.connect(_on_trigger)
 	if storm == null:
-		_find_storm.call_deferred()
+		CodaSala.dopo(self, _find_storm)
 
 
 func _find_storm() -> void:

@@ -424,10 +424,17 @@ func _aggiorna_comando() -> void:
 	var nome := DisegniComandi.disegno(_bersaglio, player) if is_instance_valid(_bersaglio) else ""
 	disegno_mostrato = nome
 	var modo := int(Preferenze.valore(&"aiuti"))
-	var invita := nome != "" and DisegniComandi.texture(nome) != null and (modo == 2 or nome in SEMPRE
+	var invita := nome != "" and DisegnoPastello.esiste(nome) and (modo == 2 or nome in SEMPRE
 			or modo == 1 and (Interfaccia.volte(StringName("invito_" + nome)) < VOLTE_INVITO or _comando.visible and _disegnato == nome))
 	if player and not player.input_enabled:
 		invita = invita and modo == 2
+	# (il disegno si legge nel thread: finché non c'è, né lui né l'anello; _process passa di qui a ogni fotogramma)
+	if invita and not DisegnoPastello.pronto(nome):
+		_comando.visible = false
+		_macchia.visible = false
+		_anello.visible = false
+		_disegnato = ""
+		return
 	_comando.visible = invita
 	_macchia.visible = invita and modo == 2
 	# (con la keycard che manca non c'è niente da premere: niente tasto)
@@ -513,7 +520,8 @@ func _aggiorna_salvato(delta: float) -> void:
 	_salvato_t += delta
 	if _salvato_t > 25.0:
 		_salvato_t = -1.0
-	elif not get_tree().paused and player and player.input_enabled and not Regista.lei_comanda() and Regista.stato != Regista.Stato.COPIONE:
+	elif not get_tree().paused and player and player.input_enabled and not Regista.lei_comanda() and Regista.stato != Regista.Stato.COPIONE \
+			and DisegnoPastello.pronto("salvato"):
 		_salvato_t = -1.0
 		var d := DisegnoPastello.nuovo("salvato", 44)
 		d.name = "Salvato"

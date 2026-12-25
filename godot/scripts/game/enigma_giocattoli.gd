@@ -207,7 +207,7 @@ var _pronto := false
 func _ready() -> void:
 	add_to_group(&"persist")
 	_costruisci()
-	_appoggia.call_deferred()
+	CodaSala.dopo(self, _appoggia)
 
 
 ## I cerchi e i giocattoli (i figli coi nomi fissi; quelli che mancano si fanno qui).

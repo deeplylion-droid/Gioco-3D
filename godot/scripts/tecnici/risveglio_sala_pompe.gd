@@ -118,7 +118,7 @@ func _ready() -> void:
 				motore[0].queue_free()
 			motore[0] = null)
 	_prepara_lezione()
-	_cuore.call_deferred()
+	CodaSala.dopo(self, _cuore)
 	for v in vapori:
 		var punto := get_node_or_null(v) as Node3D
 		if punto:

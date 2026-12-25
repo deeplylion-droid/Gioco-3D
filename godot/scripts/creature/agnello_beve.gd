@@ -31,7 +31,7 @@ func _ready() -> void:
 	cs.shape = c
 	cs.position.y = 0.6
 	bersaglio.add_child(cs)
-	_b.add_child.call_deferred(bersaglio)
+	CodaSala.dopo(self, _b.add_child.bind(bersaglio))
 
 
 func _process(delta: float) -> void:

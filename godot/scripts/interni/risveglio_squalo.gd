@@ -134,7 +134,7 @@ func _ready() -> void:
 	atmosfera.name = "Atmosfera"
 	add_child(atmosfera)
 	_crea_goccia()
-	_crea_contorno.call_deferred()
+	CodaSala.dopo(self, _crea_contorno)
 
 
 ## La scena parte solo a schermo chiaro (passaggio finale di ambienti-2 su b18a9003: al primo avvio la prova della
@@ -378,9 +378,9 @@ func _prepara_porta() -> void:
 		return
 	_perno = Node3D.new()
 	_perno.name = "PernoPortaTagliafuoco"
-	porta.get_parent().add_child.call_deferred(_perno)
+	CodaSala.dopo(self, porta.get_parent().add_child.bind(_perno))
 	_perno.position = cardine
-	_aggancia_porta.call_deferred()
+	CodaSala.dopo(self, _aggancia_porta)
 
 
 func _aggancia_porta() -> void:
@@ -757,7 +757,7 @@ func _crea_goccia() -> void:
 	_fiato.material = mf
 	_goccia_strato.add_child(_fiato)
 	_goccia_strato.add_child(_goccia)
-	_nascondi_goccia_dopo.call_deferred()
+	CodaSala.dopo(self, _nascondi_goccia_dopo)
 
 
 func _nascondi_goccia_dopo() -> void:
