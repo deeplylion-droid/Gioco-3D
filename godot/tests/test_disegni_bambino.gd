@@ -150,6 +150,9 @@ func _sala() -> void:
 			break
 	await _fisica(30)
 	var level := get_tree().current_scene
+	# (il muro di StoriaD2 è nel raccordo, che si carica a richiesta dal pozzo in poi: qui si mette subito)
+	(get_tree().current_scene.get_node(^"Tecnici/RaccordoARichiesta") as RaccordoARichiesta).call(&"_metti")
+	await _fisica(5)
 	var disegni := level.find_children("*", "DisegnoBambino", true, false)
 	check(disegni.size() >= 2, "nella sala ci sono i disegni (%d)" % disegni.size())
 	_controlla(level, disegni)

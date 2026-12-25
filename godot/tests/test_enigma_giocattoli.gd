@@ -195,6 +195,10 @@ func _run() -> void:
 
 	print("6. Spinto a lungo contro un gonfiabile, non ci entra, non ci sale sopra e ci scivola attorno")
 	vasca.fill = 0.0
+	# (dalla 0.7.0 l'acqua della lancia arriva davvero: qui lo scarico non è aperto e in dieci secondi di getto la piscina
+	# tornava piena, coi giocattoli a galla sopra i gonfiabili. Si tiene vuota come con lo scarico aperto)
+	var scarico := func(): vasca.fill = 0.0
+	get_tree().physics_frame.connect(scarico)
 	_misura_quota = true
 	var ostacoli: Array = enigma.get(&"_ostacoli")
 	var rids: Array = enigma.get(&"_rid_gonfiabili")
@@ -272,6 +276,7 @@ func _run() -> void:
 	check(su_max < 0.03, "e resta sul fondo, non ci sale sopra (al più %.1f cm sopra il fondo)" % (su_max * 100.0))
 	check(di_lato_min > 0.3, "spinto dritto contro, ci scivola attorno invece di fermarsi (di lato almeno %.2f m)" % di_lato_min)
 
+	get_tree().physics_frame.disconnect(scarico)
 	print("7. Calando l'acqua sopra un gonfiabile, il giocattolo ne scivola giù")
 	# (sala ricaricata: svuotata, la piscina scolerebbe l'acqua rimessa)
 	await _carica()

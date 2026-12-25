@@ -166,7 +166,8 @@ func _run() -> void:
 		_check(pesci.size() >= 8, "pesci (%s): %d" % [SottomarinoArrediA1.scelta_pesci, pesci.size()])
 	if SottomarinoArrediA1.scelta_abisso != "":
 		var grandi := arr.find_children("oblo_grande_*", "Node3D", true, false)
-		_check(grandi.size() == 6, "oblò grandi dell'abisso (%s): %d" % [SottomarinoArrediA1.scelta_abisso, grandi.size()])
+		# (con le vetrate l'abisso è tutto di vetro: gli oblò grandi non servono più)
+		_check(grandi.size() == (6 if SalaSottomarino.vetrate.is_empty() else 0), "oblò grandi dell'abisso (%s): %d" % [SottomarinoArrediA1.scelta_abisso, grandi.size()])
 	_fine()
 
 

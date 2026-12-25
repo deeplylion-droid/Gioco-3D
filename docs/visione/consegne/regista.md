@@ -22,3 +22,23 @@ Documento del reparto: `docs/visione/reparti/regista.md`. Qui le scelte fatte co
 
 ## Prove
 `test_regista_api`, `test_regista_mente`, `test_silenzio`, `test_cerotti`, `test_ordini`, `test_colpi`. Scatti: `scatti_risveglio.gd`, `scatti_risveglio_banco.gd`, `scatti_regia.gd`.
+
+## Stato alla 0.7.0
+Accesi nella partita: ordini e salvataggi, mente e permessi, silenzio vero, nave col rollio, «Ti rimette a posto», colpi 1 (orme), 2 (si è girata), 6 (un passo in più), tredici eventi dell'atto I.
+
+Spenti, da vedere dal vivo prima di accenderli:
+- colpi 3 (CAM 3), 8 (sei paia di piedi) e 9 (l'occhio nella lente): `Regista.colpi_in_prova`, vero solo dal banco F9 «Spaventi». Il 9 è bello negli scatti ma non è provato aspirando davvero; l'8 guida la serranda, che sta sulla strada, e i suoi scatti sono sovraesposti; il 3 non è mai partito col corpo della squadra mani;
+- eventi `stanzino_fischietto`, `sala_orsacchiotto`, `sala_secchio`, `onde_pala`: `attivo: false` in `eventi.json`. Il codice gira nel test, la posa non l'ha vista nessuno.
+
+Da sapere:
+- colpo 1: negli scatti le orme davanti al tornello si leggono poco (pavimento scuro, lancia davanti);
+- l'audio nuovo è controllato solo nei numeri, nessuno l'ha ascoltato;
+- il banco F9 «Spaventi» non è mai stato aperto dal menu: sono provati `Regista.prova()` e la compilazione;
+- il controllo di posizionamento sulle pose alternative non è stato lanciato.
+
+Mancano per la 0.8.0: colpi 4, 5, 7, 10; caccia che cambia battito (3.8); chi esegue gli aiuti a chi si perde (3.9, il segnale `aiuto_chiesto` c'è); tre modi di giocare; eventi delle altre zone; scatola dei cerotti in infermeria.
+
+### I primi tre passi per riprendere
+1. Dal banco F9 provare uno per uno colpi ed eventi spenti, e accendere solo quelli che funzionano; per l'8 rifare gli scatti con le luci vere (`scatti_regia.gd piedi`).
+2. Ascoltare ninna nanna, cerotto e passo sul grigliato; rivedere le orme nel corridoio dopo il tornello (`scatti_regia.gd orme`).
+3. Lanciare `controllo_posizionamento.gd` con le pose alternative, poi 3.8 e 3.9.

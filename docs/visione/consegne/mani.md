@@ -1,0 +1,53 @@
+# Consegna: le mani, il corpo del giocatore
+
+L'API per le altre squadre è in `mani_api.md`. Qui: cosa c'è, dove, come si spegne, cosa manca.
+
+## Cosa c'è
+| Pezzo | File | Indietro |
+|---|---|---|
+| Due braccia vere, IK esatta, dita a molla | `mani_corpo.gd`, `mani_braccio.gd`, `mani_guida.gd`, `mani_pose.gd` | `Corpo.attivo = false` |
+| La lancia pesa: mira, riposo, corsa, una mano, appesa | `mani_corpo.gd` (`POSTI`), `lance_rig.gd` | `lancia_a_riposo = false` |
+| Il segno: dorme, si sveglia con lei | `shaders/corpo/pelle_viva.gdshader` | `segno = false` |
+| Il risveglio visto dalle mani, il nastro che ti lascia | `mani_risveglio.gd`, `mani_nastro.gd` | `ManiRisveglio.attive = false` |
+| Palmo contro palmo (oblò del corridoio del personale) | `mani_palmo.gd`, `mani_dita_lei.gd`, `vetro_impronta.gdshader` | `PalmoOblo.attivo = false` |
+| Gesti: raccogliere, staccare, cassetto, rotelle, tessera, maniglione, lastra, zaino, tocco | `mani_gesti.gd` | `GestiMani.attivi = false` |
+| La Polaroid si guarda in mano, col mondo vivo | `mani_foto.gd` | `FotoInMano.attiva = false` |
+| Mani sui pioli; mani su un volantino (`scala.su_volantino`) | `mani_scala.gd` | `ManiScala.attive = false` |
+| La sinistra sul muro, le impronte, bagnato, la mano sulla faccia | `mani_strada.gd` | `ManiStrada.appoggio`, `.impronte` |
+| La mano sulla tanica viva (carne e ossa in controluce) | `mani_corpo.gd` (`_copri_tanica`) | segue `LanternaViva.coperta` |
+| Quando ti prende | `mani_prese.gd` | `PreseMani.attive = false` |
+| Partenza, arresto, passo di lato, chinarsi | `mani_camera.gd`, uno strato in `RegiaCamera.corpo` | «Movimento della testa» a 0 |
+| Il corpo-ombra | `mani_corpo_ombra.gd`, `corpo_giocatore.glb` | `ombra_corpo = false` |
+
+## Scelte cambiate rispetto al documento
+- La mano nuda viene dal corpo intero CC0 (tre livelli di scultura), non dalla mano singola. Il guanto è la stessa mano, lisciata e gonfiata.
+- La lancia è disegnata in scala 0,68 dall'occhio: a schermo è dov'era, ma sta in una mano. Solo resa.
+- Niente `fov_override`: con un campo largo le braccia si allargano come la lancia di prima.
+- Il muro: sopra 0,7 m/s la mano striscia invece di piantarsi (a passo accovacciato si sarebbe staccata quattro volte al secondo).
+- La camera non la scrivo io: do uno strato a `RegiaCamera`.
+
+## Suoni che servono (squadra audio)
+Il codice li chiama già e tace se non ci sono: `palmo_muro`, `palmo_vetro`, `toc_vetro` (un dito su vetro spesso, dall'altra parte), `mano_piolo`,
+`grilletto_vuoto`, `zaino_spallaccio`, `zaino_fibbia`.
+
+## Costo
+- Disegni: 4 mesh (due mani da 27.000 triangoli, due maniche da 11.000) e il corpo-ombra (6.000, solo nelle luci con ombra). Tre materiali.
+- Texture: circa 35 MB in VRAM (contati dalle misure e dal formato, non sulla scheda). Due lumi senza ombra, spenti col segno che dorme.
+- Tempo sulla scheda del giocatore: **non misurato** (qui c'è solo il renderer software); la stima del documento era 0,25 ms.
+
+## File degli altri toccati
+`regia_camera.gd` (lo strato `corpo`), `interactor.gd` (la mano prima di `interact()`), `interactable.gd` (campo `gesto`), `polaroid_photo.gd`,
+`risalita_gioco.gd` (una riga all'oblò del personale), `riscaldamento_shader.gd` (i materiali delle mani), `tools/ci/elenco/mani.toml`.
+
+## Test
+Nuovi: `test_mani`, `test_gesti`, `test_camera_ferma`, `test_mani_palmo`. `test_album_polaroid` e `test_joypad` hanno voci rosse che ci sono già
+uguali su `lavoro/stupore` senza le mani (provato in un albero a parte).
+
+## Cosa manca
+- La rastrelliera con la C1 al posto della pistola giocattolo, e il tubo morbido: quello di adesso è rigido.
+- `riposo`: la lancia copre un po' più schermo di prima; se dà fastidio si abbassa in `Corpo.POSTI`.
+- Il fiato (sezione 8): servono 28 registrazioni dell'audio; il ritmo c'è già (`Corpo.fiato()`).
+- Il volantino a tre tirate: la funzione c'è, la chiamata va messa in `chiudi_portello` da chi tiene la stazione.
+- Le otto tracce sulle mani, i giri in più del segno, la mano sul negatoscopio, le mani di lei ai lati del viso.
+- L'ultimo fotogramma del capitolo (le mani che ti tengono sono due): aspetto la scena del finale.
+- Bordi, acqua alta, risalite (11): con le zone nuove.

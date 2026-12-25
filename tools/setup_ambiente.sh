@@ -16,7 +16,7 @@ if ! command -v godot >/dev/null || ! godot --version 2>/dev/null | grep -q "^${
 fi
 if [ ! -x /home/user/tools/blender-venv/bin/python ]; then
   python3 -m venv /home/user/tools/blender-venv
-  /home/user/tools/blender-venv/bin/pip install -q bpy pillow opencv-python-headless scipy
+  /home/user/tools/blender-venv/bin/pip install -q bpy pillow opencv-python-headless scipy soundfile
 fi
 godot --version
 /home/user/tools/blender-venv/bin/python -c "import bpy; print('Blender', bpy.app.version_string)"

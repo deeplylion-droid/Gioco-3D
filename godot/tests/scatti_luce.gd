@@ -227,7 +227,9 @@ func _carica(zona: String, scena: String, collaudo: String) -> void:
 	if PARTI.has(zona):
 		ps = PARTI_SALA.new()
 		ps.raggio = 22.0
-		radice = await ps.carica(get_tree(), PARTI[zona])
+		# (tecnici e interni si caricano con le mesh accese: LookTecnici misura la sua zona su quelle visibili, e con le mesh
+		# spente restava senza il suo ambiente e senza rimbalzo)
+		radice = await ps.carica(get_tree(), PARTI[zona], ps.SALA, zona in ["sala", "acquari"])
 		giocatore = ps.giocatore
 		UnificaMateriali.unifica(radice)
 		if zona in ["sala", "acquari"]:

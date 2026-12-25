@@ -6,6 +6,7 @@ palpebra e sorriso (le legge CorpoLei) e i segni coi tempi, che finiscono anche 
 
 Famiglia BORDO: la posa «affacciata». Origine del modello come quella; pelo dell'acqua a 0,88, bordo a 0,93, fra 1,95 e 2,30 m davanti.
 Famiglia PRESA: dritta davanti a te; dove sta la tua testa lo dice «occhi» in gesti.json (spazio di Godot: y in alto, z davanti a lei).
+Famiglia ACQUA: nuota, senza andare avanti. Famiglia VETRO: contro il vetro degli oblò (M.OBLO).
 Il busto è sempre coperto da braccia, acqua o nastri: è una bambola, e tenera; mai in posa.
 
 Uso: flock -o /home/user/tools/render.lock /home/user/tools/blender-venv/bin/python tools/blender/medusa_gesti.py [--solo nome,nome]
@@ -265,6 +266,7 @@ GESTI = {}
 
 # --- la posa di sempre alla vasca, coi nastri incrociati sul petto (MedusaAffacciata la mette al posto di quella del GLB)
 GESTI['affacciata'] = Gesto(4.0, True)
+LIBERI = {}      # nome -> (durata, ciclo, funzione(arm, C, Z, t, dita), extra)
 
 # --- esce fino alle spalle: prima i capelli, poi una mano, poi l'altra; il viso resta basso, e l'occhio è l'ultima cosa che sale
 def _esce(s, a, b):
@@ -540,6 +542,222 @@ GESTI['tocca_segno'] = Gesto(4.2, viso=[(0, (-4.0, 0.0, 0.0)), (1.2, (-4.0, 0.0,
                              segni={'stringe': 0.18, 'colpetto_1': 1.52, 'colpetto_2': 1.75, 'segno': 2.35, 'segno_fine': 3.15, 'lascia': 3.25}, occhi=(-0.05, -2.55, 2.45))
 
 
+# ------------------------------------------------------------------------------------------------ nell'acqua aperta (famiglia ACQUA)
+# Senza spostamento in avanti: lo dà chi la muove; «spinta» in gesti.json dice quanto va veloce in ogni istante (media 1).
+T_NUOTA = 2.2
+
+
+def _battuta(t, T=T_NUOTA):
+    """La campana di una medusa vera: si chiude in fretta (un quarto), si riapre piano, e scivola."""
+    u = (t / T) % 1.0
+    return traccia(u, [(0.0, 0.0), (0.24, 1.0, 'su'), (0.34, 0.92), (0.80, 0.0, 'su'), (1.0, 0.0)])
+
+
+def _spinta(t, T=T_NUOTA):
+    u = (t / T) % 1.0
+    return traccia(u, [(0.0, 0.55), (0.10, 0.60), (0.32, 1.75, 'su'), (1.0, 0.55, 'su')])
+
+
+def _nuota(arm, C, Z, t, dita, inclina=68.0, braccia=1.0, T=T_NUOTA):
+    b = _battuta(t, T)
+    u = (t / T) % 1.0
+    onda = math.sin(2 * math.pi * u)
+    p = M.base(C, campiona(C, 'insegue', 0.0), campiona(C, 'insegue', u), campiona(C, 'insegue', 0.0))
+    applica(arm, p)
+    Z.leggi()
+    ruota(arm, 'radice', (1, 0, 0), inclina)
+    ruota(arm, 'campana', (1, 0, 0), -5.0 + 9.0 * b)                       # il colpo parte dalla campana e risale la schiena
+    ruota(arm, 'colonna_1', (1, 0, 0), 4.0 - 8.0 * b)
+    ruota(arm, 'petto', (1, 0, 0), 2.0 - 5.0 * _battuta(t - 0.10, T))
+    for n, k in (('collo', 0.45), ('testa', 0.55)):
+        ruota(arm, n, (1, 0, 0), -k * (inclina * 0.72 + 5.0 * _battuta(t - 0.18, T)))
+    if braccia:
+        for s_, sg in (('.R', 1.0), ('.L', -1.0)):
+            m = _battuta(t - (0.05 if s_ == '.R' else 0.14), T)
+            sp_ = arm.pose.bones['braccio' + s_].head.copy()
+            asse = (arm.pose.bones['petto'].matrix.to_3x3() @ Vector((0, 1, 0))).normalized()      # dalla vita alla testa
+            lato = Vector((1 if s_ == '.L' else -1, 0, 0))
+            giu = asse.cross(Vector((1, 0, 0))).normalized()
+            if giu.z > 0:
+                giu = -giu
+            # le braccia si aprono piano e si richiudono lungo i fianchi col colpo
+            pol = sp_ + lato * (0.62 - 0.40 * m) + asse * (0.30 - 0.98 * m) + giu * (0.22 + 0.10 * math.sin(math.pi * m))
+            d = (lato * (0.75 - 0.60 * m) + asse * (0.45 - 1.35 * m) + giu * 0.15).normalized()
+            metti_dita(arm, s_, 'morbida', 'tesa', m, dita)
+            M.POSE.posa_braccio(arm, s_, pol, sp_ + lato * 0.7 + asse * 0.1 - giu * 0.3, d, -giu)
+    Z.segui()
+
+
+LIBERI['nuota'] = (T_NUOTA, True, lambda arm, C, Z, t, d: _nuota(arm, C, Z, t, d), {'famiglia': 'acqua', 'contrai': _battuta, 'spinta': _spinta})
+
+
+# sopra di te, bocconi: le mani camminano piano sul vetro (o sul tetto), 1,05 m sotto le spalle; il viso guarda avanti
+SOTTO = 0.92
+T_SOPRA = 4.4
+
+
+def _sopra(arm, C, Z, t, dita, suona=None):
+    _nuota(arm, C, Z, t, dita, 80.0, 0, T_SOPRA)
+    z0 = min(arm.pose.bones['braccio.R'].head.z, arm.pose.bones['braccio.L'].head.z)
+    piano = PIANO_VETRO - arm.matrix_world.translation.z          # nello spazio dello scheletro
+    sposta(arm, (0.0, 0.0, piano + SOTTO - z0))
+    for s_, f in (('.R', 0.0), ('.L', 0.5)):
+        u = (t / T_SOPRA + f) % 1.0
+        sp_ = arm.pose.bones['braccio' + s_].head.copy()
+        lato = 1 if s_ == '.L' else -1
+        # appoggiata mentre il corpo scivola avanti, poi si alza e si riposa più in là
+        k = traccia(u, [(0.0, 0.0), (0.62, 1.0, 'dritto'), (0.80, 0.5, 'su'), (1.0, 0.0, 'su')])
+        alza = traccia(u, [(0.0, 0.0), (0.62, 0.0), (0.81, 1.0), (1.0, 0.0)])
+        w = Vector((sp_.x + lato * 0.16, sp_.y - 0.50 + 0.52 * k, piano + 0.115 + 0.17 * alza))
+        if suona is not None and s_ == '.R':
+            w = suona(arm, t, w, dita)
+            if w is None:
+                continue
+        metti_dita(arm, s_, 'posata', 'morbida', alza, dita)
+        M.POSE.posa_braccio(arm, s_, w, sp_ + Vector((lato * 0.8, 0.1, 0.35)), Vector((lato * 0.10, -1.0, -0.06 - 0.35 * alza)), Vector((0.0, -0.06, 1.0)))
+    Z.segui()
+
+
+PIANO_VETRO = 2.0
+LIBERI['passa_sopra'] = (T_SOPRA, True, lambda arm, C, Z, t, d: _sopra(arm, C, Z, t, d), {'famiglia': 'acqua', 'contrai': lambda t: _battuta(t, T_SOPRA), 'spinta': lambda t: _spinta(t, T_SOPRA)})
+
+BATTUTO = 60.0 / 89.7           # un battito della ninna nanna
+NOTE = [0.8 + i * BATTUTO for i in range(6)]
+
+
+def _suona(arm, t, w, dita):
+    """Sei tocchi del dito sul vetro, ognuno un poco più in là; prima del tocco il dito si alza, e resta lì mezzo battito."""
+    i = max([k for k, n in enumerate(NOTE) if t >= n - 0.24] or [0])
+    n = NOTE[i]
+    x0, x1 = -0.30 + 0.115 * max(i - 1, 0), -0.30 + 0.115 * i
+    k = su((t - (n - 0.24)) / 0.17)
+    alto = traccia(t, [(n - 0.24, 0.02), (n - 0.09, 0.13, 'su'), (n, 0.0, 'cade'), (n + 0.20, 0.0), (n + 0.42, 0.02)]) if t > n - 0.24 else 0.10
+    if t > NOTE[-1] + 0.5:
+        alto = 0.02 + 0.10 * su((t - NOTE[-1] - 0.5) / 0.5)          # la settima nota: il dito si alza, e non scende
+    sp_ = arm.pose.bones['braccio.R'].head.copy()
+    p = Vector((x0 + (x1 - x0) * k, sp_.y - 0.62, PIANO_VETRO - arm.matrix_world.translation.z + 0.012 + alto))
+    d, z = Vector((0.10, -0.62, -0.78)).normalized(), Vector((0.0, -0.78, 0.62))
+    metti_dita(arm, '.R', 'indice', 'indice', 0.0, dita)
+    pol, q = sp_ + Vector((-0.8, 0.1, 0.35)), p - d * 0.34
+    for _ in range(3):
+        M.POSE.posa_braccio(arm, '.R', q, pol, d, z)
+        q += p - arm.pose.bones['indice_3.R'].tail
+    M.POSE.posa_braccio(arm, '.R', q, pol, d, z)
+    return None
+
+
+LIBERI['traversata_suona'] = (6.0, False, lambda arm, C, Z, t, d: _sopra(arm, C, Z, t, d, _suona),
+                              {'famiglia': 'acqua', 'contrai': lambda t: _battuta(t, T_SOPRA), 'segni': {f'nota_{i + 1}': round(n, 3) for i, n in enumerate(NOTE)} | {'settima_no': round(NOTE[-1] + 1.0, 3)}})
+
+
+# fra te e l'occhio grande: di spalle, apre le braccia più che può. Poi tremano.
+def _in_mezzo(arm, C, Z, t, dita, tiene=False):
+    k = 1.0 if tiene else None
+    p = M.base(C, campiona(C, 'insegue', 0.0), campiona(C, 'fluttua', t), campiona(C, 'insegue', 0.0))
+    applica(arm, p)
+    Z.leggi()
+    v = traccia(t, [(0, (0.0, -10.0)), (0.5, (4.0, -14.0)), (1.25, (-9.0, 14.0), 'oltre')]) if not tiene else (-9.0, 14.0)
+    busto(arm, avanti=v[0])
+    testa(arm, su=v[1])
+    for s_, r in (('.R', 0.0), ('.L', 0.12)):
+        kk = 1.0 if tiene else traccia(t, [(0, 0.0), (0.45 + r, 0.0), (1.20 + r, 1.0, 'oltre')])
+        l = 1 if s_ == '.L' else -1
+        trema = 0.006 * math.sin(2 * math.pi * 7.0 * t / 1.0 + l) * (1.0 if tiene else max(0.0, min((t - 1.6) / 0.6, 1.0)))
+        chiuso, aperto = Vector((0.22, -0.40, -0.30)), Vector((1.06, -0.12, 0.30))
+        w = chiuso.lerp(aperto, kk)
+        d = (Vector((-0.3, -0.6, 0.6)).lerp(Vector((0.95, -0.10, 0.32)), kk)).normalized()
+        z = Vector((0.4, 0.5, 0.6)).lerp(Vector((0.0, 1.0, 0.1)), kk)
+        metti_dita(arm, s_, 'raccolta', 'tesa', kk, dita)
+        M.braccio(arm, s_, (w.x, w.y, w.z + trema), (0.6, 0.35, -0.4), tuple(d), tuple(z))
+    Z.segui()
+
+
+LIBERI['in_mezzo'] = (2.4, False, lambda arm, C, Z, t, d: _in_mezzo(arm, C, Z, t, d), {'famiglia': 'acqua', 'segni': {'apre': 0.45, 'aperte': 1.25}})
+LIBERI['in_mezzo_tiene'] = (2.0, True, lambda arm, C, Z, t, d: _in_mezzo(arm, C, Z, t, d, True), {'famiglia': 'acqua'})
+
+
+# ------------------------------------------------------------------------------------------------ contro il vetro (famiglia VETRO)
+# Il vetro è quello degli oblò: M.OBLO (0,95 m davanti all'origine, centro a 4,62 m).
+DD, HH = M.OBLO
+
+
+def _vetro(arm, C, Z, t, dita, occhio, viso=(0.0, 0.0, 0.0), destra=None, sinistra=None, avanti=8.0):
+    """occhio: (x, m dal vetro oltre la fronte, y dal centro). destra, sinistra: (x, y, staccata dal vetro in m, mano, onda)."""
+    M._calma(arm, C, Z, t, avanti=avanti, su=-3.0, raccolta=True)
+    testa(arm, su=viso[0], giro=viso[1], piega=viso[2])
+    M._occhio_in(arm, (occhio[0], -DD + M.VISO_DAVANTI + occhio[1], HH + occhio[2]))
+    for s_, m in (('.R', destra), ('.L', sinistra)):
+        if m is None:
+            sp_ = arm.pose.bones['braccio' + s_].head
+            l = 1 if s_ == '.L' else -1
+            m = (l * 0.52, -0.95, 0.42, 'morbida')
+        a, b, k = m[3] if isinstance(m[3], tuple) and len(m[3]) == 3 and not isinstance(m[3][0], (int, float)) else (m[3], m[3], 0.0)
+        metti_dita(arm, s_, a, b, k, dita)
+        su_ = min(m[2] / 0.25, 1.0)
+        M._palmo(arm, s_, (m[0], -DD + M.PALMO + m[2], HH + m[1]))
+    Z.segui()
+
+
+_LATO_MANO = -0.40           # la destra di lei: a sinistra per chi guarda
+
+
+def _mano_t(t, punti, dita_punti):
+    x, y, z = traccia(t, punti)
+    a, b, k = tratto(t, dita_punti)
+    return x, y, z, (a, b, k)
+
+
+LIBERI['vetro_posa'] = (1.6, False, lambda arm, C, Z, t, d: _vetro(arm, C, Z, t, d, (0.0, 0.42, 0.0), traccia(t, [(0, (-4.0, 0.0, 0.0)), (0.9, (0.0, 0.0, 0.0)), (1.1, (0.0, 0.0, -13.0), 'scatto')]),
+                        _mano_t(t, [(0, (-0.55, -0.70, 0.45)), (0.70, (_LATO_MANO, 0.02, 0.12), 'su'), (0.90, (_LATO_MANO, 0.0, 0.0), 'su')], [(0, 'morbida'), (0.7, 'tesa'), (1.0, 'posata')])),
+                        {'famiglia': 'vetro', 'segni': {'tocca': 0.90}})
+LIBERI['vetro_fermo'] = (4.0, True, lambda arm, C, Z, t, d: _vetro(arm, C, Z, t, d, (0.0, 0.42, 0.0), (0.0, 0.0, -13.0), (_LATO_MANO, 0.0, 0.0, 'posata')), {'famiglia': 'vetro'})
+_BUSSA = (0.42, 0.80, 1.18)
+
+
+def _colpi(t):
+    z = 0.10
+    for b in _BUSSA:
+        if b - 0.20 <= t <= b + 0.16:
+            z = traccia(t, [(b - 0.20, 0.10), (b - 0.08, 0.15), (b, 0.035, 'cade'), (b + 0.05, 0.04), (b + 0.16, 0.10)])
+    return z
+
+
+LIBERI['vetro_bussa'] = (1.9, False, lambda arm, C, Z, t, d: _vetro(arm, C, Z, t, d, (0.0, 0.42, 0.0), traccia(t, [(0, (0.0, 0.0, -13.0)), (1.45, (0.0, 0.0, -13.0)), (1.60, (2.0, -6.0, -16.0), 'scatto')]),
+                         (_LATO_MANO, 0.04, _colpi(t) if t < 1.4 else 0.10 * (1 - su((t - 1.4) / 0.4)), 'pugno' if t < 1.4 else ('pugno', 'posata', (t - 1.4) / 0.4))), {'famiglia': 'vetro', 'segni': {f'colpo_{i + 1}': b for i, b in enumerate(_BUSSA)}})
+LIBERI['vetro_ciao'] = (1.6, False, lambda arm, C, Z, t, d: _vetro(arm, C, Z, t, d, (0.0, 0.42, 0.0), (0.0, 0.0, -13.0),
+                        _mano_t(t, [(0, (_LATO_MANO, 0.0, 0.0)), (0.22, (_LATO_MANO, 0.04, 0.08)), (1.6, (_LATO_MANO, 0.04, 0.08))], [(0, 'posata'), (0.22, 'tesa'), (0.50, 'pugno'), (0.80, 'tesa'), (1.08, 'pugno'), (1.40, 'tesa')])),
+                        {'famiglia': 'vetro', 'segni': {'chiude_1': 0.50, 'chiude_2': 1.08}})
+
+
+# il commiato: morde il vetro, morde più piano, il viso si richiude, la testa pende a sinistra, un palmo accanto al viso; poi solo la guarda
+def _fauce_commiato(t):
+    return traccia(t, [(0, 1.0), (0.35, 1.0), (0.55, 0.35, 'cade'), (0.85, 0.95), (1.5, 0.80), (1.75, 0.30, 'su'), (2.15, 0.55), (3.4, 0.0, 'su')])
+
+
+def _commiato(arm, C, Z, t, d):
+    contro = traccia(t, [(0, 0.0), (0.45, 0.10), (0.55, 0.0, 'cade'), (1.6, 0.05), (1.8, 0.01), (3.4, 0.22), (8.0, 0.24)])
+    v = traccia(t, [(0, (-4.0, 0.0, 0.0)), (0.55, (-9.0, 0.0, 0.0)), (1.0, (-3.0, 0.0, 0.0)), (1.75, (-7.0, 0.0, 0.0)), (3.6, (-8.0, 0.0, 0.0)), (4.3, (0.0, 0.0, 0.0)), (4.5, (0.0, 0.0, -14.0), 'scatto'), (8.0, (0.0, 0.0, -14.0))])
+    b = traccia(t, [(0, 0.30), (0.40, 0.30), (0.70, 0.0)])
+    _vetro(arm, C, Z, t, d, (0.0, contro, -0.02), v,
+           _mano_t(t, [(0, (-0.71, 0.02, 0.004)), (3.6, (-0.71, 0.0, 0.004)), (4.6, (-0.62, -0.30, 0.12)), (5.6, (_LATO_MANO, -0.04, 0.05)), (5.9, (_LATO_MANO, -0.05, 0.0))], [(0, 'tesa'), (3.6, 'tesa'), (4.6, 'morbida'), (5.9, 'posata')]),
+           _mano_t(t, [(0, (0.71, 0.02, 0.004)), (3.2, (0.71, 0.0, 0.004)), (4.4, (0.55, -0.85, 0.35))], [(0, 'tesa'), (3.2, 'tesa'), (4.4, 'morbida')]), 10.0)
+    M.fauce_mascella(arm, C, _fauce_commiato(t))
+    Z.segui()
+
+
+LIBERI['commiato'] = (8.0, False, _commiato, {'famiglia': 'vetro', 'fauce': _fauce_commiato, 'segni': {'morso_1': 0.55, 'morso_2': 1.75, 'richiusa': 3.4, 'testa': 4.4, 'palmo': 5.9}, 'palpebra': [(0, 0.0), (6.4, 0.0), (7.0, 0.85), (7.25, 0.85), (7.9, 0.0)]})
+
+
+def _quattro_dita(t):
+    """Saluta coi bambini: il pollice piegato, le quattro dita scendono una dopo l'altra e risalgono, due volte."""
+    return tuple([24.0] + [traccia(t, [(0, -20.0), (0.55 + 0.07 * i, -27.0), (0.85 + 0.07 * i, 16.0), (1.20 + 0.07 * i, -27.0), (1.55 + 0.07 * i, 16.0), (1.90 + 0.07 * i, -27.0), (2.9, -22.0)]) for i in range(4)])
+
+
+LIBERI['saluta_loro'] = (3.0, False, lambda arm, C, Z, t, d: _vetro(arm, C, Z, t, d, (0.0, 0.24, -0.02), traccia(t, [(0, (0.0, 0.0, -14.0)), (0.25, (-6.0, -9.0, -14.0), 'scatto'), (3.0, (-7.0, -10.0, -15.0))]),
+                         traccia(t, [(0, (_LATO_MANO, -0.05, 0.0)), (0.4, (_LATO_MANO, 0.0, 0.06)), (2.6, (_LATO_MANO, 0.0, 0.06)), (3.0, (_LATO_MANO, -0.03, 0.03))]) + (_quattro_dita(t),)),
+                         {'famiglia': 'vetro', 'segni': {'guarda_loro': 0.25, 'dita': 0.85}, 'sorriso': [(0, 0.0), (0.3, 0.0), (0.9, 0.6), (2.6, 0.6), (3.0, 0.45)]})
+
+
 # ------------------------------------------------------------------------------------------------ uscita
 def curva(punti, durata, ciclo):
     n = int(round(durata * M.FPS))
@@ -582,11 +800,32 @@ def main():
             a['occhi'] = [g.occhi[0], g.occhi[2], -g.occhi[1]]
         out['animazioni'][nome] = a
         print(f'GESTO {nome}: {n + 1} fotogrammi', flush=True)
+    dita = campiona(C, 'insegue', 0.0)
+    for nome, (durata, ciclo, fn, ex) in LIBERI.items():
+        if solo and nome not in solo:
+            continue
+        n = int(round(durata * M.FPS))
+        tempi = [0.0 if ciclo and i == n else i / M.FPS for i in range(n + 1)]
+        chiavi = []
+        for t in tempi:
+            fn(arm, C, Z, t, dita)
+            chiavi.append(reg.chiave())
+        a = {'durata': durata, 'ciclo': ciclo, 'chiavi': chiavi, 'famiglia': ex['famiglia'], 'segni': ex.get('segni', {})}
+        for q in ('fauce', 'contrai', 'spinta'):
+            if q in ex:
+                a[q] = [round(ex[q](t), 4) for t in tempi]
+        for q in ('palpebra', 'sorriso'):
+            if q in ex:
+                a[q] = curva(ex[q], durata, ciclo)
+        out['animazioni'][nome] = a
+        print(f'GESTO {nome}: {n + 1} fotogrammi', flush=True)
     with open(M.USCITA, 'w') as f:
         json.dump(out, f, separators=(',', ':'))
     segni = {'_nota': 'Fatto da tools/blender/medusa_gesti.py: durata, segni (s), dove sta la tua testa (occhi) nello spazio del modello.'}
     for k, a in out['animazioni'].items():
-        segni[k] = {q: a[q] for q in ('durata', 'ciclo', 'famiglia', 'segni', 'occhi') if q in a}
+        segni[k] = {q: a[q] for q in ('durata', 'ciclo', 'famiglia', 'segni', 'occhi', 'spinta') if q in a}
+        if k in ('passa_sopra', 'traversata_suona'):
+            segni[k]['vetro_y'] = PIANO_VETRO
     os.makedirs(os.path.dirname(SEGNI), exist_ok=True)
     json.dump(segni, open(SEGNI, 'w'), indent=1, ensure_ascii=False)
     print('SCRITTO', M.USCITA, os.path.getsize(M.USCITA) // 1024, 'KB')

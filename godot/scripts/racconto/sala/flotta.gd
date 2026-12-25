@@ -8,6 +8,10 @@ static var ACCESA := true
 const PRUA := Vector3(0, 0, -1)
 ## Quanto sbandano, a mano di bambino (gradi).
 const STORTE := 11.0
+## Posti dove il foglio ci stava e la barchetta no (entrava nell'anello della luce, nella panca, in uno scatolone: controllo di
+## posizionamento): lì non si mette.
+const NIENTE_QUI := [Vector3(0.67, -2.17, 2.87), Vector3(19.39, 0.04, 14.87), Vector3(-19.12, 0.04, 17.52),
+	Vector3(14.12, 0.04, 19.27), Vector3(5.43, 0.04, 17.25)]
 
 var barchette: MultiMeshInstance3D
 var arancione: MeshInstance3D
@@ -36,7 +40,6 @@ func _ready() -> void:
 	var mm := MultiMesh.new()
 	mm.transform_format = MultiMesh.TRANSFORM_3D
 	mm.mesh = mesh
-	mm.instance_count = posti.size() - 1
 	var tr: Array[Transform3D] = []
 	for i in posti.size():
 		var verso := PRUA.rotated(Vector3.UP, deg_to_rad(caso.randf_range(-STORTE, STORTE)))
@@ -50,9 +53,11 @@ func _ready() -> void:
 			arancione.material_override = _carta(Color(0.80, 0.27, 0.04))
 			arancione.transform = t
 			add_child(arancione)
-		else:
-			mm.set_instance_transform(tr.size(), t)
+		elif not NIENTE_QUI.any(func(q: Vector3) -> bool: return q.distance_to(t.origin) < 0.25):
 			tr.append(t)
+	mm.instance_count = tr.size()
+	for i in tr.size():
+		mm.set_instance_transform(i, tr[i])
 	barchette = MultiMeshInstance3D.new()
 	barchette.name = "Flotta"
 	barchette.multimesh = mm
@@ -81,8 +86,8 @@ static func barchetta(l: float) -> ArrayMesh:
 	st.begin(Mesh.PRIMITIVE_TRIANGLES)
 	var z := l * 0.5
 	var b := l * 0.17                   # mezza larghezza in alto
-	var h := l * 0.20                   # il bordo a metà
-	var p := l * 0.33                   # le punte
+	var h := l * 0.15                   # il bordo a metà
+	var p := l * 0.27                   # le punte
 	var prua := Vector3(0, p, -z)
 	var poppa := Vector3(0, p, z)
 	var c0 := Vector3(0, 0, -z * 0.52)
@@ -102,9 +107,9 @@ static func barchetta(l: float) -> ArrayMesh:
 				st.set_smooth_group(-1)
 				st.add_vertex(v)
 	# la vela: il triangolo che resta su in mezzo, doppio
-	var cima := Vector3(0, l * 0.40, 0)
+	var cima := Vector3(0, l * 0.54, 0)     # (alta: da lontano si riconosce dalla vela)
 	for s: float in [-1.0, 1.0]:
-		for v: Vector3 in [cima, Vector3(s * 0.004, 0.004, z * 0.40), Vector3(s * 0.004, 0.004, -z * 0.40)]:
+		for v: Vector3 in [cima, Vector3(s * 0.004, 0.004, z * 0.50), Vector3(s * 0.004, 0.004, -z * 0.50)]:
 			st.set_smooth_group(-1)
 			st.add_vertex(v)
 	st.generate_normals()

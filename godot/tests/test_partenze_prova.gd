@@ -72,7 +72,8 @@ func _titolo() -> void:
 	_check(m != null, "F9 apre il menu di prova")
 	if m:
 		var n := m.find_children("*", "Button", true, false).filter(func(b): return not b is CheckBox).size()     # (le caselle sono gli innesti)
-		_check(n == MenuProva.disponibili().size() + 1, "con %d partenze e Indietro (%d bottoni)" % [MenuProva.disponibili().size(), n])
+		# (sotto le partenze: «Notti via», «Spaventi…» e «Indietro»)
+		_check(n == MenuProva.disponibili().size() + 3, "con %d partenze, le notti, gli spaventi e Indietro (%d bottoni)" % [MenuProva.disponibili().size(), n])
 		var esc := InputEventAction.new()
 		esc.action = &"ui_cancel"
 		esc.pressed = true
@@ -162,8 +163,11 @@ func _partenza(id: String) -> void:
 		# (non le vasche d'acqua, che si muovono da sole, e il portone della torre, che si chiude alle spalle di chi entra)
 		if n is WaterTank or n is PortoneTorre:
 			continue
+		# (né quello che va avanti da solo appena si riparte: le porte che respirano col mare e la foto che si sviluppa)
+		if key in ["Interni/PorteMare", "50_racconto_foto"]:
+			continue
 		if objects.has(key) and n.has_method(&"save_state") and not _uguali(n.call(&"save_state"), objects[key]):
-			diversi.append(key)
+			diversi.append("%s: %s invece di %s" % [key, n.call(&"save_state"), objects[key]])
 	_check(diversi.is_empty(), "%s: gli oggetti persist come nell'istantanea (diversi: %s)" % [id, diversi])
 	await _controlli_0400(id, level)
 	if String(d["checkpoint"]).begins_with("SalaTorre"):

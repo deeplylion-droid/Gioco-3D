@@ -127,7 +127,7 @@ func _nebbia_viola() -> void:
 
 func _ready() -> void:
 	# le cose delle altre squadre, a zona pronta (innesti/LEGGIMI.md)
-	Innesti.monta.call_deferred(self, &"sala")
+	Innesti.monta_dopo(self, &"sala")
 	# Prima del primo frame: meno varianti di shader, a parità di aspetto (UnificaMateriali).
 	DietaSala.applica(get_node_or_null(^"Sala"))
 	UnificaMateriali.unifica(self)
@@ -692,7 +692,8 @@ func _torre_attesa_dal_portone() -> void:
 func lavori_in_corso() -> bool:
 	# (e i lavori a pezzi dei blocchi: la torre che si riaccende, interni e tecnici che si liberano, il tunnel che si
 	# costruisce, la Risalita che si costruisce o si riaccende)
-	return (is_instance_valid(_torre_nascosta) and _torre_nascosta.is_inside_tree() and not _torre_preparata) \
+	var racc := get_node_or_null(^"Tecnici/RaccordoARichiesta") as RaccordoARichiesta
+	return (racc != null and racc.lavori_in_corso()) or (is_instance_valid(_torre_nascosta) and _torre_nascosta.is_inside_tree() and not _torre_preparata) \
 			or _accendendo_torre or _liberando \
 			or (is_instance_valid(sala_sottomarino) and bool(sala_sottomarino.get(&"_costruendo"))) \
 			or (get_node_or_null(^"Risalita") != null and get_node(^"Risalita").has_method(&"lavori_in_corso") \
