@@ -7,7 +7,7 @@ extends Node3D
 
 static var acceso := true
 
-const DURATA := 4.1
+const DURATA := 3.85
 const ROSA := Color(1.0, 0.76, 0.84)
 ## Il polso nello spazio della camera: la mano sale da sotto a sinistra, la foto poggia sulle dita, che la tengono da dietro.
 static var POLSO := Vector3(-0.127, -0.160, -0.352)

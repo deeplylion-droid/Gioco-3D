@@ -2,7 +2,7 @@
 // momento, poi vetro nero e bombato, con la polvere e l'impronta di una manina.
 shader_type spatial;
 render_mode cull_disabled;
-uniform float punto = 0.0;       // 1 appena spento: la riga che si chiude in un punto; 0 morto
+#include "res://shaders/apertura/tubo_catodico.gdshaderinc"
 uniform float bagliore = 0.0;    // il fosforo
 float h2(vec2 p) {
 	vec3 p3 = fract(vec3(p.xyx) * 0.1031);
@@ -36,10 +36,5 @@ void fragment() {
 	ALBEDO = vec3(0.010, 0.012, 0.012) + vec3(0.050, 0.052, 0.050) * polvere * 0.6 + vec3(0.16) * mano;
 	ROUGHNESS = 0.07 + 0.22 * polvere + 0.35 * mano;
 	SPECULAR = 0.7;
-	// la riga si accorcia e diventa un punto
-	float largo = mix(0.020, 0.46, smoothstep(0.55, 1.0, punto));
-	float alto = mix(0.026, 0.030, punto);
-	float riga = exp(-max(abs(c.x) - largo, 0.0) * max(abs(c.x) - largo, 0.0) / 0.0004) * exp(-c.y * c.y / (alto * alto)) * smoothstep(0.0, 0.12, punto);
-	float alone = exp(-length(c * vec2(0.8, 1.6)) * 9.0) * punto;
-	EMISSION = vec3(0.86, 0.96, 1.0) * (riga * 26.0 + alone * 1.0) + vec3(0.10, 0.17, 0.16) * bagliore * bordo * (0.8 + 0.2 * vn(UV * 90.0));
+	EMISSION = tubo(UV, 0.0) * 1.35 + vec3(0.17, 0.12, 0.15) * bagliore * bordo * (0.8 + 0.2 * vn(UV * 90.0));
 }

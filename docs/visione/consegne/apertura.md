@@ -1,3 +1,15 @@
+# Consegna: apertura 0.8.1 (25 dicembre 2026)
+
+Foglio: `docs/visione/scatti/apertura/081_televisore_scarpe.jpg` (riga 1 a sinistra e riga 4 a sinistra: com'era prima).
+1. **Il televisore che si spegne** (`scripts/apertura/spegnimento_tele.gd`): dopo la foto nera apri gli occhi con la testa girata verso di lui, a
+   mezzo metro e a fuoco. Il solo vetro è il 22% della larghezza. L'ultima immagine dello spot si schiaccia in riga, poi in punto; il suo riflesso
+   sul bagnato (`riflesso_televisore.gdshader`, vale in tutti i preset) muore con lei. Suono `televisore_spegne`. Poi un battito di ciglia e comincia
+   lo squalo, com'era. Il televisore ora sta accanto al contorno, contro il muro nord, dove lo squalo non passa mai; il cavo attraversa il corridoio.
+   Dalla foto nera ai comandi 24,8 s (erano 23,3). Ritorno: `SpegnimentoTele.acceso = false`.
+2. **Le scarpe**: meno emissione, la macchia di contatto del coordinatore, e un filo di luce calda radente solo sulle tue, con l'ombra anche nel basso.
+
+---
+
 # Consegna: apertura 0.8.0 (25 dicembre 2026)
 
 Fogli: `docs/visione/scatti/apertura/080_tappa_a.jpg`, `080_tappa_b.jpg`, `080_spot.jpg`.

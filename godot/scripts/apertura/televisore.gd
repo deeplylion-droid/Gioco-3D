@@ -1,8 +1,8 @@
 class_name TelevisoreTrascinato
 extends Node3D
 ## Il televisore accanto a dove ti svegli (docs/visione/reparti/apertura.md, 3.2 e 3.10): qualcuno l'ha trascinato fin qui perché
-## non ti svegliassi al buio da solo. È quello su cui hai visto lo spot: quando apri gli occhi si sta spegnendo, sotto il pelo
-## dell'acqua. Il cavo arancione corre lungo il muro, passa sotto il cancelletto dove tu non puoi, e lo ritrovi di là: ti porta
+## non ti svegliassi al buio da solo. È quello su cui hai visto lo spot: apri gli occhi e si sta spegnendo, a mezzo metro da te
+## (SpegnimentoTele). Il cavo arancione attraversa il corridoio, corre lungo il muro, passa sotto il cancelletto dove tu non puoi, e lo ritrovi di là: ti porta
 ## alla tana, a una presa e a un rettangolo pulito nella polvere, largo quanto il televisore. Stava lì.
 ## Innesto degli interni (31_apertura_televisore.tscn). Ritorno: TelevisoreTrascinato.acceso = false.
 
@@ -11,17 +11,18 @@ static var acceso := true
 const TV := preload("res://assets/apertura/televisore.res")
 const VETRO := preload("res://assets/tecnici/schermo_crt_sul_vetro.res")
 const SHADER := preload("res://shaders/apertura/vetro_televisore.gdshader")
-## A destra del corridoio: con la testa a terra è il solo posto che si vede (a sinistra restava sopra il bordo). Contro il muro,
-## nei 45 cm che lo squalo in tutta la scena non sfiora mai (misurato sulla sua pelle): per questo è un 17 pollici.
-const DOVE := Vector3(16.92, 0.0, -0.225)
-const VERSO := Vector2(-1.0, -0.04)      # (x, z): dov'eri steso
-const SCALA := 0.2234
+const RIFLESSO := preload("res://shaders/apertura/riflesso_televisore.gdshader")
+const ULTIMA := preload("res://assets/apertura/spot_ultimo.jpg")
+## Accanto alla testa, contro il muro nord: lì lo squalo in tutta la scena non passa mai (misurato sulla sua pelle).
+const DOVE := Vector3(14.30, 0.0, -0.36)
+const VERSO := Vector2(-0.24, -0.97)      # (x, z): il vetro è girato di 20 gradi nel mobile, e così guarda dov'eri steso
+const SCALA := 0.2628
 ## Lo schermo rispetto al televisore (dalla sala pompe, tests/apertura/estrai_televisore.gd).
 const SCHERMO := Transform3D(Vector3(-3.576312, 0.0, -1.30167), Vector3(0.0, 3.805832, 0.0), Vector3(1.30167, 0.0, -3.576312), Vector3(8.566987, -2.968549, 24.86706))
-## Il cavo, sempre a terra: dal retro del televisore al muro sud, a ovest dietro il cartello, sotto il cancelletto, dietro le
-## panche degli spogliatoi, per la porta dello stanzino, alla presa.
-const CAVO: PackedVector3Array = [Vector3(17.08, 0.10, -0.22), Vector3(17.24, 0.006, -0.27), Vector3(17.33, 0.006, -0.95), Vector3(17.26, 0.006, -1.9),
-	Vector3(16.95, 0.006, -2.42), Vector3(16.2, 0.006, -2.52), Vector3(14.6, 0.006, -2.50), Vector3(13.2, 0.006, -2.54), Vector3(11.9, 0.006, -2.47),
+## Il cavo, sempre a terra: dal retro del televisore al muro sud, a ovest sotto il cancelletto, dietro le panche degli
+## spogliatoi, per la porta dello stanzino, alla presa.
+const CAVO: PackedVector3Array = [Vector3(14.28, 0.12, -0.17), Vector3(14.04, 0.006, -0.16), Vector3(13.72, 0.006, -0.42), Vector3(13.58, 0.006, -1.1),
+	Vector3(13.50, 0.006, -1.9), Vector3(13.22, 0.006, -2.42), Vector3(12.6, 0.006, -2.53), Vector3(11.9, 0.006, -2.47),
 	Vector3(10.6, 0.006, -2.53), Vector3(9.3, 0.006, -2.49), Vector3(8.0, 0.006, -2.53), Vector3(7.30, 0.006, -2.66), Vector3(7.20, 0.006, -3.10),
 	Vector3(7.55, 0.006, -3.55), Vector3(8.6, 0.006, -3.66), Vector3(9.55, 0.006, -3.72), Vector3(9.88, 0.006, -4.4), Vector3(9.84, 0.006, -5.8),
 	Vector3(9.88, 0.006, -7.2), Vector3(10.05, 0.006, -8.0), Vector3(10.6, 0.006, -8.58), Vector3(11.15, 0.006, -8.62), Vector3(11.40, 0.006, -8.25),
@@ -33,17 +34,19 @@ const RAGGIO := 0.0055
 
 var _mat: ShaderMaterial
 var _luce: OmniLight3D
-var _scena: RisveglioSqualo
+var _vetro: MeshInstance3D
+var _foglio: MeshInstance3D
+var _mat_riflesso: ShaderMaterial
 
 
 func _ready() -> void:
 	if not acceso:
-		set_process(false)
 		return
 	var tv := MeshInstance3D.new()
 	tv.name = "Televisore"
 	tv.mesh = TV
 	add_child(tv)
+	add_to_group(&"televisore_trascinato")
 	# lo schermo (+Z) guarda dov'eri steso
 	tv.transform = Transform3D(Basis(Vector3.UP, atan2(VERSO.x, VERSO.y)).scaled(Vector3.ONE * SCALA), DOVE)
 	var v := MeshInstance3D.new()
@@ -53,52 +56,109 @@ func _ready() -> void:
 	v.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	_mat = ShaderMaterial.new()
 	_mat.shader = SHADER
+	_mat.set_shader_parameter(&"immagine", ULTIMA)
 	v.material_override = _mat
 	Strati.metti(v, STRATO_VETRO)
 	tv.add_child(v)
+	_vetro = v
+	_riflesso()
 	_luce = OmniLight3D.new()
 	_luce.name = "LuceTubo"
-	_luce.light_color = Color(0.70, 0.90, 1.0)
-	_luce.omni_range = 2.4
+	_luce.light_color = Color(1.0, 0.80, 0.90)
+	_luce.omni_range = 2.8
+	_luce.light_specular = 0.0     # (sul bagnato c'è già il riflesso vero)
 	_luce.light_energy = 0.0
 	_luce.visible = false
 	_luce.distance_fade_enabled = true
 	_luce.distance_fade_begin = 8.0
 	Strati.maschera_luce(_luce, _luce.light_cull_mask & ~STRATO_VETRO)     # (la sua luce non deve lavare via il punto sul suo vetro)
 	add_child(_luce)
-	_luce.position = DOVE + Vector3(-0.45, 0.22, -0.08)
+	_luce.global_position = schermo_mondo() * Vector3(0.0, 0.0, 0.16)
 	var corpo := StaticBody3D.new()
 	corpo.name = "CorpoTelevisore"
 	corpo.collision_layer = Layers.WORLD     # (ci si sbatte contro, come un mobile)
 	corpo.collision_mask = 0
 	var cs := CollisionShape3D.new()
 	var b := BoxShape3D.new()
-	b.size = Vector3(0.42, 0.38, 0.36)
+	b.size = Vector3(0.49, 0.44, 0.42)
 	cs.shape = b
-	cs.position = Vector3(0.0, 0.19, 0.0)
+	cs.position = Vector3(0.0, 0.22, 0.0)
 	corpo.add_child(cs)
 	add_child(corpo)
 	corpo.position = DOVE
 	corpo.rotation.y = tv.rotation.y
 	add_child(_cavo())
 	_stampo()
-	_scena = get_parent().get_node_or_null(^"Gioco/RisveglioSqualo") as RisveglioSqualo
-	set_process(_scena != null)
+	set_process(false)
+	spegne(INF)
 
 
-## Si spegne nei primi istanti della scena: la riga si chiude in un punto, il punto muore, il fosforo resta un poco.
-func _process(_delta: float) -> void:
-	if not is_instance_valid(_scena) or not _scena.in_corso():
-		return
-	var t := _scena._t
-	var p := 1.0 - smoothstep(0.0, 1.45, t)
-	_mat.set_shader_parameter(&"punto", p)
-	_mat.set_shader_parameter(&"bagliore", exp(-maxf(t, 0.0) / 1.2))
-	_luce.visible = t < 3.0
-	_luce.light_energy = 1.1 * exp(-maxf(t, 0.0) / 0.5)
-	if t > 6.0:
-		_luce.visible = false
-		set_process(false)
+## Il rettangolo dello schermo nel mondo: x a destra e y in su (lunghi mezzo schermo), z in fuori (lungo 1), l'origine al centro.
+func schermo_mondo() -> Transform3D:
+	var b := _vetro.mesh.get_aabb()
+	var g := _vetro.global_transform
+	# (il vetro guarda verso il suo −Z)
+	var fuori := -g.basis.z.normalized()
+	var y := g.basis.y * b.size.y * 0.5
+	var x := y.normalized().cross(fuori) * g.basis.x.length() * b.size.x * 0.5
+	return Transform3D(Basis(x, y, fuori), g * (b.position + b.size * Vector3(0.5, 0.5, 0.0)))
+
+
+## Il televisore che si spegne: [param t] in secondi, i tempi sono di [SpegnimentoTele]. INF: spento da un pezzo.
+func spegne(t: float) -> void:
+	var alto := 1.0 - _svelto(t, SpegnimentoTele.SCHIACCIA)
+	var largo := 1.0 - _svelto(t, SpegnimentoTele.STRINGE)
+	var forza := 1.0 - smoothstep(SpegnimentoTele.MUORE.x, SpegnimentoTele.MUORE.y, t)
+	if t < SpegnimentoTele.SCHIACCIA.x:
+		forza *= 0.94 + 0.06 * sin(t * 88.0)
+	for m: ShaderMaterial in [_mat, _mat_riflesso]:
+		m.set_shader_parameter(&"alto", alto)
+		m.set_shader_parameter(&"largo", largo)
+		m.set_shader_parameter(&"forza", forza)
+	var resto := exp(-maxf(t - SpegnimentoTele.SCHIACCIA.x, 0.0) / 0.8) if t < 60.0 else 0.0
+	_mat.set_shader_parameter(&"bagliore", resto)
+	_foglio.visible = forza > 0.0
+	_luce.visible = forza > 0.0
+	_luce.light_energy = forza * lerpf(0.05, lerpf(0.34, 0.9, alto), largo)
+
+
+## Parte piano e finisce di colpo, come il pennello del tubo.
+static func _svelto(t: float, quando: Vector2) -> float:
+	var x := clampf((t - quando.x) / (quando.y - quando.x), 0.0, 1.0)
+	return x * x * (3.0 - 2.0 * x) if t < INF else 1.0
+
+
+## Il suo riflesso sul bagnato: un foglio a filo del pavimento, davanti allo schermo.
+func _riflesso() -> void:
+	var s := schermo_mondo()
+	_mat_riflesso = ShaderMaterial.new()
+	_mat_riflesso.shader = RIFLESSO
+	_mat_riflesso.set_shader_parameter(&"immagine", ULTIMA)
+	_mat_riflesso.set_shader_parameter(&"centro", s.origin)
+	_mat_riflesso.set_shader_parameter(&"asse_x", s.basis.x)
+	_mat_riflesso.set_shader_parameter(&"asse_y", s.basis.y)
+	var r := FastNoiseLite.new()
+	r.seed = 3
+	r.frequency = 0.03
+	var onde := NoiseTexture2D.new()
+	onde.width = 128
+	onde.height = 128
+	onde.seamless = true
+	onde.noise = r
+	onde.as_normal_map = true
+	onde.bump_strength = 6.0
+	_mat_riflesso.set_shader_parameter(&"onde", onde)
+	var q := PlaneMesh.new()
+	q.size = Vector2(1.5, 1.15)
+	_foglio = MeshInstance3D.new()
+	_foglio.name = "RiflessoTubo"
+	_foglio.mesh = q
+	_foglio.material_override = _mat_riflesso
+	_foglio.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	add_child(_foglio)
+	var fuori := (s.basis.z * Vector3(1, 0, 1)).normalized()
+	_foglio.global_position = Vector3(s.origin.x, global_position.y + 0.004, s.origin.z) + fuori * 0.56
+	_foglio.global_rotation.y = atan2(fuori.x, fuori.z)
 
 
 ## Dov'era il televisore: polvere tutto intorno e un rettangolo pulito.
@@ -121,7 +181,7 @@ func _stampo() -> void:
 	m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 	m.roughness = 1.0
 	var q := PlaneMesh.new()
-	q.size = Vector2(0.78, 0.70)
+	q.size = Vector2(0.84, 0.74)
 	var mi := MeshInstance3D.new()
 	mi.name = "StampoPolvere"
 	mi.mesh = q
