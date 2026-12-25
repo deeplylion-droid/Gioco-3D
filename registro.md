@@ -1205,3 +1205,9 @@ Alla ripartenza, nell'ordine:
 - **Candidata B (946fe322, lavoro/candidata-081b)**: CI 51802560836, Vulkan 51802560899. È la A più: guardia di water_body (b861c506), niente richieste doppie in risalita_gioco, test corretto, recinto di memoria e priorità bassa per i test con Vulkan (tools/ci/test.py: `recinto`), nota nuova.
 - **Il capitolo intero in un processo solo** (test_strada_080 senza tratto=): due giri in locale, 268 controlli, 0 falliti, nessuna morte; uno a tempo vero col Master registrato (scratchpad/strada_audio/analizza.py): nessun campione al massimo, nessun buco, stazione a -50 LUFS come da scaletta, inseguimento a -15. La memoria non cresce ripetendo «Continua» (statica 1928-1976 MB).
 - La «Prova su Vulkan» intera non girava dal 25 notte (annullata su ogni candidata): sulla B gira. D'ora in poi si guarda prima di ogni unione quando cambiano le ripartenze.
+
+## 25 dicembre 2026, 15:31 UTC
+- **Stallo dei caricamenti** (trovato dal collaudo): col renderer vero, 4 thread e cache degli shader vuota, dal PROGETTO il gioco si ferma per sempre caricando (0.8.0 e 0.8.1; riprodotto 3 volte su 3 con `--partenza=sala_pompe`). Causa letta nel sorgente e nel disassemblato: tutti i thread del pool sono caricamenti fermi in `ShaderRD::version_is_valid` sullo stesso shader da compilare. Il pacchetto esportato ha gli shader cotti (497): una prova su una entra in sala.
+- Correzione: `Game.carica_in_thread` mette in fila (al più thread del pool meno due), `Game.stato_thread` per lo stato. Dal progetto a cache vuota: 2 giri su 2 passano il punto. Regola in docs/tecnico/thread/LEGGIMI.md (quinta).
+- **Candidata C (2b73985a, lavoro/candidata-081c)**: CI 51807209806, Vulkan 51807209792 (export cotto come la Release). È quella che esce se verde; la B (946fe322, CI 51802560836) resta riserva. Verdetto atteso ~16:40, Release ~17:20 UTC.
+- Unione: `unisci_main.py 2b73985a7859d619aceb805d064e029e4fa61e0d scratchpad/msg_main_081.txt`.
