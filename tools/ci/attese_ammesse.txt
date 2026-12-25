@@ -17,3 +17,4 @@ godot/scripts/risalita/risalita_gioco.gd | _carica_subito | (correzione del 17/1
 godot/scripts/tecnici/raccordo_a_richiesta.gd | _process | la load_threaded_get solo nel ramo THREAD_LOAD_LOADED di Game.stato_thread, aspettato a fotogrammi
 godot/scripts/show_quinte/zona_quinte.gd | _chiedi | load_threaded_get solo con lo stato THREAD_LOAD_LOADED, dopo che nessuna richiesta è più in corso (se una lo è, si torna e si riprova al fotogramma dopo)
 godot/addons/grafica/dati_gi.gd | carica | load_threaded_get solo con lo stato THREAD_LOAD_LOADED, dopo averlo aspettato a fotogrammi
+godot/scripts/ui/foto/foto_del_luogo.gd | _raccogli_compito | la wait solo dopo is_task_completed; il compito (_scrivi) lavora su un'immagine già in memoria e scrive un file, niente RenderingServer
