@@ -241,7 +241,7 @@ func _costruisci_attorno(nomi: Array) -> void:
 		return false
 	sala._coda = sala._passi()
 	var tieni := [&"_pezzo", &"_pezzo_sezioni", &"_pezzo_fine", &"_mare_fuori", &"_luci", &"_lampada_gabbia", &"_oblo", &"_nebbia_viola",
-			&"_testa", &"_abisso_lampade", &"_abisso_lucine", &"_palombaro", &"_lei_crea", &"_galleria", &"_stazione", &"_galleria_bocca"]
+			&"_testa", &"_abisso_lampade", &"_abisso_lucine", &"_palombaro", &"_lei_crea", &"_galleria", &"_stazione", &"_galleria_bocca", &"_fascia_bocca", &"_lampada"]
 	while not sala._coda.is_empty():
 		var c: Callable = sala._coda.pop_front()
 		var m := c.get_method()

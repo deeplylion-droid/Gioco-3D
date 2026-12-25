@@ -365,6 +365,7 @@ func _serpentone_crea() -> void:
 			(passo as Callable).call()
 
 
+const PAVIMENTO_BARACCHINO := -33.53587
 const SCHERMO_VETRO := "res://assets/tecnici/schermo_crt_sul_vetro.res"
 
 
@@ -373,11 +374,9 @@ func _baracchino() -> void:
 	baracchino = BaracchinoFoto.new()
 	baracchino.costruisci()
 	add_child(baracchino)
-	var qui := Vector3(42.36, -32.0, -5.15)
-	if is_inside_tree():
-		var h := get_world_3d().direct_space_state.intersect_ray(PhysicsRayQueryParameters3D.create(global_transform * qui, global_transform * (qui + Vector3.DOWN * 3.0), Layers.WORLD))
-		if not h.is_empty():
-			qui.y = (h.position as Vector3).y - global_position.y
+	# (il pavimento è misurato, non cercato con un raggio: arrivando dal portone la sala si costruisce a pezzi e le collisioni non ci
+	# sono ancora, e il baracchino restava a mezz'aria)
+	var qui := Vector3(42.36, PAVIMENTO_BARACCHINO, -5.15)
 	baracchino.transform = Transform3D(Basis(Vector3.UP, PI * 0.5 - 0.10), qui)
 	# il televisore della sala pompe, storto sul ripiano
 	var radice := Node3D.new()

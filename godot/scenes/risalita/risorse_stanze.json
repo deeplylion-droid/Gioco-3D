@@ -527,6 +527,7 @@
 	"res://shaders/fiume/lucina.gdshader",
 	"res://shaders/fiume/pallone_occhio.gdshader",
 	"res://shaders/fiume/quinta.gdshader",
+	"res://shaders/fiume/riflesso_bugiardo.gdshader",
 	"res://shaders/fiume/telo_controluce.gdshader",
 	"res://shaders/fiume/volta_stelle.gdshader",
 	"res://shaders/infermeria/lastra.gdshader",

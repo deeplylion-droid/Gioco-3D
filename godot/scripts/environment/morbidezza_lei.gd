@@ -1749,7 +1749,7 @@ func _campana_forme(sk: Skeleton3D, sg: Transform3D, dt: float, w: float) -> voi
 			continue
 		for coppia in [[e[1], contrai], [e[2], piatta]]:
 			var i: int = coppia[0]
-			if i < 0:
+			if i < 0 or i >= mi.get_blend_shape_count():
 				continue
 			var prima := mi.get_blend_shape_value(i)
 			var dopo := clampf(prima + float(coppia[1]) * w, 0.0, 1.0)

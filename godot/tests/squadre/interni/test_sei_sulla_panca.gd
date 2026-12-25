@@ -93,11 +93,16 @@ func _sei() -> void:
 	check(s.fase == SeiSullaPanca.Fase.SEDUTI, "mezzo secondo: ancora fermi")
 	await _frames(45)
 	check(s.fase == SeiSullaPanca.Fase.GIRATI, "si girano")
+	var neon := level.find_child("neon_spogliatoi_1_neon", true, false) as Neon
+	check(neon != null and not neon.is_processing(), "il neon lo guidano loro")
+	await _frames(78)
+	check(neon.livello > 0.9, "il lampo in cui ti fissano (%.2f)" % neon.livello)
 	var a: Array[float] = []
 	for m in s._mat:
 		a.append(absf(float(m.get_shader_parameter(&"gira"))))
-	await _frames(150)
+	await _frames(110)
 	check(a.min() > 0.0, "tutti e sei")
 	check(s.fase == SeiSullaPanca.Fase.GIU, "gli asciugamani sono a terra, vuoti")
+	check(neon.is_processing(), "il neon torna com'era")
 	var d := s.save_state()
 	check(bool(d["fatto"]), "si salva: non succede due volte")

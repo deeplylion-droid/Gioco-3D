@@ -2,8 +2,9 @@ class_name SeiSullaPanca
 extends Colpo
 ## Lo spavento degli interni, ed è muto. Nello specchio appannato ce n'erano sei, di schiena sulla panca, con l'asciugamano in
 ## testa; ti sei voltato e la panca era vuota. Prendi il regalo, esci dallo stanzino con la pompa in spalla, e ci sono. Tutto il
-## resto tace. I sei cappucci si girano verso di te insieme, più di quanto un collo possa: dentro è nero. Un secondo. Poi gli
-## asciugamani si afflosciano vuoti: sotto non c'era nessuno. Restano lì, bagnati.
+## resto tace, e il neon è spento. Prova ad accendersi: un lampo, di schiena. Un altro: i sei cappucci si stanno girando insieme,
+## più di quanto un collo possa. Il terzo: ti guardano, e dentro è nero. Poi gli asciugamani si afflosciano vuoti: sotto non c'era
+## nessuno. Restano lì, bagnati.
 ## Compaiono e spariscono solo quando la panca non si vede; si gira solo il cappuccio, e solo quando li guardi.
 
 signal si_girano
@@ -11,11 +12,19 @@ signal vuoti
 
 enum Fase { VIA, SEDUTI, GIRATI, GIU }
 
-const SEDILE := 0.455
-const FERMO := 0.9          # s di silenzio, guardandoli
+const SEDILE := 0.461        # le doghe sono a 0,460
+const FERMO := 0.9          # s di silenzio e di buio, guardandoli: si vedono solo le sagome
+## Il neon prova ad accendersi: [da, a, livello]. Nel primo lampo sono di schiena, nel secondo si stanno girando, nel terzo ti
+## fissano, e mentre muore i teli cadono.
+const LAMPI := [[0.00, 0.13, 0.75], [0.17, 0.21, 0.35], [0.62, 0.70, 0.55], [0.75, 1.02, 0.95], [1.46, 1.52, 0.60], [1.58, 2.30, 1.0], [2.36, 2.44, 0.5],
+	[2.52, 2.60, 0.7]]
+const GIRANO := 0.66
 const GIRO := 0.42
-const FISSANO := 1.25
+const CADONO := 2.02
 const CROLLO := 0.55
+const FINE := 3.0
+const LEMBI := [0.0, 0.7, 0.0, 1.0, 0.0, 0.55]
+const IN_PIEDI := 2
 
 var fase := Fase.VIA
 var _r: Node3D
@@ -26,6 +35,10 @@ var _guardati := 0.0
 var _ombra: AABB
 var _chiama := 0.0
 var _gocce := 0
+var _neon: Neon
+var _neon_mio := false
+var _girati := false
+var _caduti := false
 var _fermo := -1             # solo per gli scatti
 
 
@@ -47,10 +60,13 @@ func monta(ambienti: Node3D, base: ShaderMaterial) -> void:
 			if v != null:
 				s.set_shader_parameter(u, v)
 		s.set_shader_parameter(&"seme", i * 1.7)
+		s.set_shader_parameter(&"lembo", LEMBI[i])
+		s.set_shader_parameter(&"in_piedi", 1.0 if i == IN_PIEDI else 0.0)
 		m.material_override = s
-		m.custom_aabb = AABB(Vector3(-0.3, 0, -0.3), Vector3(0.6, 0.7, 0.6))
+		m.custom_aabb = AABB(Vector3(-0.35, -0.25, -0.35), Vector3(0.7, 0.95, 0.7))
 		add_child(m)
 		var k := g.randf_range(0.88, 1.06)
+		s.set_shader_parameter(&"bordo", 0.196 / k)
 		# seduti verso ovest, la schiena alla porta dello stanzino: il davanti del telo è +z
 		var b := Basis(Vector3.UP, deg_to_rad(-90.0) + g.randf_range(-0.10, 0.10)).scaled(Vector3(k, k, k))
 		m.global_transform = _r.global_transform * Transform3D(b, Vector3(9.35, SEDILE, -4.45 - i * 0.50))
@@ -62,7 +78,7 @@ func monta(ambienti: Node3D, base: ShaderMaterial) -> void:
 
 ## Il telo: dalla cima del cappuccio all'orlo sul sedile. Davanti, il buco del cappuccio rientra ed è nero.
 static func _telo() -> ArrayMesh:
-	const NA := 72
+	const NA := 112
 	const NT := 46
 	# [quota, raggio x, raggio z, spostamento z]
 	var prof := [[0.640, 0.000, 0.000, -0.010], [0.632, 0.050, 0.055, -0.008], [0.600, 0.092, 0.102, 0.0], [0.545, 0.112, 0.122, 0.004],
@@ -144,6 +160,7 @@ func _physics_process(delta: float) -> void:
 			if g.water_pack and g.water_pack.equipped and q.x > 11.0 and q.x < 16.0 and q.z < -6.0 and q.z > -11.2 and not Vista.vede_scatola(_ombra):
 				_mostra(true)
 				_posa(0.0, 0.0)
+				_prendi_neon()
 				_vai(Fase.SEDUTI)
 		Fase.SEDUTI:
 			if q.x > 10.75:
@@ -161,22 +178,52 @@ func _physics_process(delta: float) -> void:
 					parte()
 			elif q.z < -11.6 or q.x < 6.0:
 				# passato oltre senza guardare: li trova già a terra chi torna
+				_lascia_neon()
 				_posa(0.0, 1.0)
 				_vai(Fase.GIU)
 		Fase.GIRATI:
-			if _t < GIRO:
-				_posa(smoothstep(0.0, 1.0, _t / GIRO), 0.0)
-			elif _t < GIRO + FISSANO:
-				_posa(1.0, 0.0)
-			else:
-				var k := clampf((_t - GIRO - FISSANO) / CROLLO, 0.0, 1.0)
-				if k > 0.0 and in_corso:
-					in_corso = false
-					Audio.suona(&"stoffa_flop", _centro(), 2.0, 0.8)
-				_posa(1.0, k)
-				if k >= 1.0:
-					vuoti.emit()
-					_vai(Fase.GIU)
+			var l := 0.0
+			for z in LAMPI:
+				if _t >= float(z[0]) and _t < float(z[1]):
+					l = float(z[2])
+			if _neon_mio and _neon:
+				if l > 0.0 and _neon.livello <= 0.05:
+					_neon.scintilla.emit()
+					Audio.suona(&"neon_scintilla", _neon.global_position, -8.0)
+				_neon.call(&"_applica", l)
+			if _t >= GIRANO and not _girati:
+				_girati = true
+				Audio.suona(&"stoffa_scivola", _centro(), -2.0, 0.7)
+				si_girano.emit()
+			if _t >= CADONO and not _caduti:
+				_caduti = true
+				Audio.suona(&"stoffa_flop", _centro(), 2.0, 0.8)
+			_posa(smoothstep(0.0, 1.0, clampf((_t - GIRANO) / GIRO, 0.0, 1.0)), clampf((_t - CADONO) / CROLLO, 0.0, 1.0))
+			if _t >= FINE:
+				in_corso = false
+				vuoti.emit()
+				_lascia_neon()
+				_vai(Fase.GIU)
+
+
+## Il neon della stanza lo guidano loro: spento da quando si siedono, i lampi, poi torna com'era.
+func _prendi_neon() -> void:
+	if _neon_mio:
+		return
+	if _neon == null:
+		_neon = get_parent().find_child("neon_spogliatoi_1_neon", true, false) as Neon
+	if _neon == null or _neon.modalita == Neon.Modalita.SPENTO:
+		return
+	_neon_mio = true
+	_neon.set_process(false)
+	_neon.call(&"_applica", 0.0)
+
+
+func _lascia_neon() -> void:
+	if not _neon_mio or not is_instance_valid(_neon):
+		return
+	_neon_mio = false
+	_neon.set_process(true)
 
 
 func _centro() -> Vector3:
@@ -194,12 +241,14 @@ func parte() -> void:
 	in_corso = true
 	_mostra(true)
 	Regista._segna(id, 3)       # il Regista lo sa, ma non lo conta come colpo suo: poco dopo ci sono «Le orme»
-	Audio.suona(&"stoffa_scivola", _centro(), -2.0, 0.7)
+	_prendi_neon()
+	_girati = false
+	_caduti = false
 	_vai(Fase.GIRATI)
-	si_girano.emit()
 
 
 func pulisci() -> void:
+	_lascia_neon()
 	if fase != Fase.VIA:
 		_mostra(true)
 		_posa(0.0, 1.0)
