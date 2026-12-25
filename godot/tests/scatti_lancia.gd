@@ -3,7 +3,8 @@ extends Node
 ## Uso: xvfb-run -a -s "-screen 0 1280x720x24" godot --path godot --rendering-driver vulkan --fixed-fps 60 --resolution 1280x720 \
 ##        --script res://tests/run.gd -- res://tests/scatti_lancia.gd <cartella> <file.json> [preset]
 ## Il file: {"livello": "res://...", "blackout": true, "scatti": [{"nome", "pos": [x,y,z], "guarda": [x,y,z], "litri", "viva",
-##   "azione": "spray"|"suck"|"copri"|"", "tieni": tick con l'azione prima dello scatto, "attesa": fotogrammi prima, "batte": 0-1}]}
+##   "azione": "spray"|"suck"|"copri"|"", "tieni": tick con l'azione prima dello scatto, "attesa": fotogrammi prima, "batte": 0-1,
+##   "imposta": {"ombre": 2}: impostazioni grafiche da qui in poi, "cubo": ombra della tanica a cubo o no}]}
 
 var _cart := ""
 var _d := {}
@@ -46,6 +47,10 @@ func _run() -> void:
 			(look as LookTecnici).imposta_stato(LookTecnici.Stato.BLACKOUT)
 	p.water_pack.set_equipped(true, false)
 	for s: Dictionary in _d.scatti:
+		for v: String in s.get("imposta", {}):
+			Grafica.imposta(v, s.imposta[v])
+		if s.has("cubo") and LanternaViva.attuale:
+			LanternaViva.attuale._omni.omni_shadow_mode = OmniLight3D.SHADOW_CUBE if s.cubo else OmniLight3D.SHADOW_DUAL_PARABOLOID
 		var z := p.water_pack
 		z.set_tank_amount(0.0)
 		p.teleport(_v(s.pos), 0.0, 0.0)
@@ -91,6 +96,10 @@ func _prova() -> void:
 	e.background_color = Color.BLACK
 	e.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
 	e.ambient_light_energy = 0.0
+	if _d.has("diagnosi"):      # tutto acceso su fondo magenta: quello che manca si vede
+		e.background_color = Color.MAGENTA
+		e.ambient_light_color = Color.WHITE
+		e.ambient_light_energy = 0.6
 	e.volumetric_fog_density = 0.03
 	var we := WorldEnvironment.new()
 	we.environment = e
