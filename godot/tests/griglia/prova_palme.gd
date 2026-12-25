@@ -27,6 +27,12 @@ func _run() -> void:
 			if tr.is_empty():
 				print("  (senza trasformazioni leggibili: %s)" % radice.get_path_to(n))
 	print("mesh da guardare: ", altri.size())
+	# LIBERO=palma_3: quanto spazio c'è attorno al vaso, e il posto più vicino con almeno 6 cm liberi (raggio 0,70 dal pavimento all'orlo)
+	var chi := OS.get_environment("LIBERO")
+	if chi != "":
+		_libero(radice.find_child(chi, true, false) as Node3D, altri)
+		get_tree().quit()
+		return
 	# SPOSTA=palma_0,-7.0,-17.2: provare un posto nuovo senza toccare il gioco
 	var sp := OS.get_environment("SPOSTA").split(",", false)
 	for p in radice.find_children("palma_*", "MeshInstance3D", true, false):
@@ -73,3 +79,47 @@ func _metti(altri: Array, mesh: Mesh, t: Transform3D, nome: String) -> void:
 		var tm := mesh.generate_triangle_mesh()
 		if tm:
 			altri.append([tm, t, box, nome])
+
+
+func _libero(palma: Node3D, altri: Array) -> void:
+	var c := palma.global_position
+	var punti := []         # [x, z, nome, y]
+	for a in altri:
+		var box: AABB = a[2]
+		if box.size.y < 0.02 or not box.intersects(AABB(Vector3(c.x - 2.0, 0.02, c.z - 2.0), Vector3(4.0, 0.75, 4.0))):
+			continue
+		var f: PackedVector3Array = (a[0] as TriangleMesh).get_faces()
+		for i in range(0, f.size(), 3):
+			var p0: Vector3 = (a[1] as Transform3D) * f[i]
+			var p1: Vector3 = (a[1] as Transform3D) * f[i + 1]
+			var p2: Vector3 = (a[1] as Transform3D) * f[i + 2]
+			var n := clampi(ceili(maxf(p0.distance_to(p1), maxf(p1.distance_to(p2), p2.distance_to(p0))) / 0.02), 1, 80)
+			if not AABB(p0, Vector3.ZERO).expand(p1).expand(p2).grow(0.01).intersects(AABB(Vector3(c.x - 1.6, 0.02, c.z - 1.6), Vector3(3.2, 0.75, 3.2))):
+				continue
+			for u in n + 1:
+				for w in n + 1 - u:
+					var q := p0 + (p1 - p0) * (float(u) / n) + (p2 - p0) * (float(w) / n)
+					if q.y > 0.03 and q.y < 0.75:
+						punti.append([q.x, q.z, a[3], q.y])
+	var vicini := {}
+	for q in punti:
+		var d := Vector2(q[0] - c.x, q[1] - c.z).length() - 0.70
+		if not vicini.has(q[2]) or d < vicini[q[2]][0]:
+			vicini[q[2]] = [d, Vector3(q[0], q[3], q[1])]
+	print("ATTORNO a %s in %s (raggio 0,70):" % [palma.name, c])
+	for k in vicini:
+		if vicini[k][0] < 0.6:
+			print("   %.3f m  %s  nel punto %s" % [vicini[k][0], k, vicini[k][1]])
+	var meglio := []
+	for ix in range(-12, 13):
+		for iz in range(-12, 13):
+			var s := Vector2(ix, iz) * 0.05
+			var m := INF
+			for q in punti:
+				m = minf(m, Vector2(q[0] - c.x - s.x, q[1] - c.z - s.y).length())
+			if m - 0.70 >= 0.06:
+				meglio.append([s.length(), c.x + s.x, c.z + s.y, m - 0.70])
+	meglio.sort_custom(func(i, j): return i[0] < j[0])
+	for q in meglio.slice(0, 6):
+		print("   POSTO x %.2f z %.2f: spostata di %.2f m, liberi %.3f m" % [q[1], q[2], q[0], q[3]])
+	print("RISULTATO: finito")
