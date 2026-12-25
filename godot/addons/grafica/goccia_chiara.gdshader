@@ -12,6 +12,8 @@ uniform vec3 tint : source_color = vec3(0.75, 0.82, 0.85);
 /** Opacita' complessiva (le gocce piccole e lontane vanno tenute leggere). */
 uniform float opacity : hint_range(0.0, 1.0) = 0.75;
 uniform float bagliore = 0.0;
+/** Luce minima al buio: conta solo dove intorno è quasi nero (l'arma deve dire dove cade), in una stanza illuminata è zero. */
+uniform float minimo = 0.0;
 uniform float refraction = 0.012;
 uniform float rim_light = 0.25;
 /** Distanza dalla camera (m) sotto cui la goccia sparisce: si rimpicciolisce da 2 volte questa
@@ -69,6 +71,7 @@ void fragment() {
 	vec3 intorno = textureLod(screen_tex, SCREEN_UV, 5.5).rgb;
 	EMISSION = (bg * 0.7 + intorno * (0.8 + 2.2 * fres * rim_light + 1.2 * (1.0 - coda))) * tint;
 	EMISSION += tint * bagliore * (0.6 + 0.4 * fres);
+	EMISSION += tint * minimo * (1.0 - smoothstep(0.0, 0.08, dot(intorno, vec3(0.33)))) * (0.4 + 0.6 * fres);
 	ROUGHNESS = 0.06;
 	SPECULAR = 1.0;
 	METALLIC = 0.0;
