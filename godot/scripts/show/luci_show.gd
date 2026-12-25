@@ -185,7 +185,7 @@ func _muri_lavati() -> void:
 		var o := OmniLight3D.new()
 		o.position = q
 		o.light_color = Color(0.46, 0.60, 1.0)
-		o.light_energy = 1.0
+		o.light_energy = 1.8
 		o.omni_range = 20.0
 		o.omni_attenuation = 0.8
 		o.shadow_enabled = false

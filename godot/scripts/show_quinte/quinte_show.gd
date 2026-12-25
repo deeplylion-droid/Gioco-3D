@@ -248,7 +248,8 @@ func _aria() -> void:
 	s.box_projection = true
 	s.ambient_mode = ReflectionProbe.AMBIENT_COLOR
 	s.ambient_color = Color(0.30, 0.28, 0.45)
-	s.ambient_color_energy = 0.035
+	# (squadra luce: senza nebbia volumetrica manca il chiarore del faro nell'aria e attorno al telo non si vedeva dove si cammina)
+	s.ambient_color_energy = 0.035 if int(Grafica.valore("nebbia")) > 0 else 0.22
 	s.intensity = 0.5
 	s.size = Vector3(TeatroOmbre.X * 2.0 + 0.5, TeatroOmbre.ALTA - TeatroOmbre.FONDO + 0.4, TeatroOmbre.Z1 - TeatroOmbre.Z0 + 0.5)
 	s.position = Vector3(0, (TeatroOmbre.ALTA + TeatroOmbre.FONDO) * 0.5, (TeatroOmbre.Z1 + TeatroOmbre.Z0) * 0.5)

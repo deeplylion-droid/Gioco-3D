@@ -44,3 +44,12 @@ Lo spegnimento dei tubi e delle rosse in sala è approvato dal direttore (24 dic
 - **La luce la dà il covo**: una lama calda larga come il buco (`LamaDalBuco`), dentro un cerchio solo sulla cassa della tessera (`LuceCassa`), un raso sulle doghe a nord (`RasoNord`). Le tre si spengono oltre 14 m. Quando passa lei, il suo rosa è il secondo colore.
 - `SchedaLuce.senza_nebbia`: quante volte tanto riempimento dove la nebbia volumetrica è spenta (preset basso). Oggi solo nel deposito (4). Foglio: `docs/visione/scatti/luce/080_deposito_alto.jpg`.
 - Aperto: al basso l'acqua del boccaporto è una lastra nera (non è la luce: va vista con la squadra acqua).
+
+## 0.8.0, stazione, vasca dello show, teatro, camerini
+Fogli con alto e basso affiancati in `docs/visione/scatti/luce/`: `080_stazione.jpg`, `080_vasca.jpg`, `080_teatro.jpg`, `080_camerini.jpg`.
+- **Stazione**: nessuna luce cambiata, solo la scheda. Il punto è la lanterna. Al basso un pezzo del parapetto a mosaico è blu con un taglio netto: segnalato alla squadra tunnel, causa non trovata.
+- **Vasca**: il punto è lei nel faro (da 4,6 a 7), il palco è il colore; i due fasci sull'acqua da 16 e 11 a 5 e 4, il chiarore dal lucernario da 2,8 a 1,8, scheda meno piatta. `senza_nebbia` da 2,4 a 3,2 dopo il foglio: non rimisurato (dall'isola al basso la strada era 3,4).
+- **Teatro**: il punto è il telo. Zona e scheda nuove, strada 4,3 e 4,1. Al basso la sonda `AriaTeatro` copre il riempimento della scheda: lì è a 0,22 e il rimbalzo del telo vale 2,5 volte; passerella 3,1, platea durante la recita ancora nera (0,4).
+- **Camerini**: solo zona e scheda. Il punto è lo specchio, nella tana il cartamodello. Fuori soglia la tinta, calda per scelta.
+- `tests/scatti_show_quinte.gd` salvava il preset sul disco e i test dopo giravano al basso: corretto.
+- Non misurate: rapide di notte (lo scatto prende la sfumata a metà), torre (la zona non ha ancora la riga `ZonaLuce`), interni con l'esposizione a 0,9, stivaletti, le due rosse dell'area bimbi.
