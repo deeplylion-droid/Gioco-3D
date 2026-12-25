@@ -237,7 +237,7 @@ func _camerino() -> void:
 	var p := PezziShow.new()
 	var cx := r.get_center().x
 	var cz := r.get_center().y
-	p.box(Vector3(r.size.x + 0.5, 0.2, r.size.y + 0.3), Vector3(cx + 0.05, -0.1, cz + 0.15), PezziShow.assi(), &"legno")
+	p.box(Vector3(r.size.x + 0.5, 0.2, r.size.y + 0.3), Vector3(cx + 0.05, -0.1, cz + 0.15), PezziShow.assi_calpestate(), &"legno")
 	p.box(Vector3(4.2, 0.012, 2.9), Vector3(cx - 0.2, 0.006, cz + 0.1), PezziShow.moquette(), &"")
 	p.box(Vector3(r.size.x + 0.5, 0.15, r.size.y + 0.3), Vector3(cx + 0.05, ALTO_CAM + 0.075, cz + 0.15), PezziShow.assi_nere(), &"legno")
 	_box_vano(p, false, r.position.y, r.end.y + 0.2, r.position.x - 0.1, 0.2, ALTO_CAM, _parato)
@@ -269,13 +269,15 @@ func _camerino() -> void:
 	occhi.position = Vector3(-39.95, 0.915, 41.6)
 	occhi.rotation.y = PI * 0.5
 	stanza.add_child(occhi)
+	# una lampadina davanti ai costumi: fa luce dove si cammina (appesa alla trave)
+	_lampadina(Vector3(-35.0, 2.55, r.position.y + 4.7), stanza, 2.4, 4.2, 0.837)
 	# i costumi che nascondono il vano
 	var c := CostumiAppesi.new()
 	c.name = "CostumiCamerino"
 	c.da = Vector3(-36.6, 2.12, DOVE_COSTUMI_Z)
 	c.a = Vector3(r.end.x - 0.05, 2.12, DOVE_COSTUMI_Z)
 	c.nastri = 86
-	c.abiti = 9
+	c.abiti = 8
 	c.varco = Vector3(VANO_X, 2.12, DOVE_COSTUMI_Z)
 	c.libero = 0.72
 	c.soffitto = ALTO_CAM
@@ -405,7 +407,7 @@ func _process(delta: float) -> void:
 func _guardaroba() -> void:
 	var r := GUARD
 	var p := PezziShow.new()
-	p.box(Vector3(r.size.x + 0.4, 0.2, r.size.y + 0.2), Vector3(r.get_center().x, -0.1, r.get_center().y + 0.1), PezziShow.assi(), &"legno")
+	p.box(Vector3(r.size.x + 0.4, 0.2, r.size.y + 0.2), Vector3(r.get_center().x, -0.1, r.get_center().y + 0.1), PezziShow.assi_calpestate(), &"legno")
 	p.box(Vector3(r.size.x + 0.4, 0.15, r.size.y + 0.2), Vector3(r.get_center().x, 3.0, r.get_center().y + 0.1), PezziShow.assi_nere(), &"legno")
 	_box_vano(p, true, r.position.x, r.end.x, r.end.y + 0.1, 0.2, 2.95, _parato)
 	_box_vano(p, false, r.position.y, r.end.y + 0.2, r.end.x + 0.1, 0.2, 2.95, _parato)

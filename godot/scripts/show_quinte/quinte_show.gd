@@ -207,8 +207,9 @@ func _physics_process(delta: float) -> void:
 		# (la foresta dei costumi sta dietro un muro finché non si arriva ai costumi del camerino: né disegnata né nelle ombre)
 		var q := p.global_position
 		si = q.z > 43.2 or q.x < -40.5
-		if camerini.costumi[0].visible != si:
-			for c in camerini.costumi:
+		for k in 2:
+			var c := camerini.get_node("Costumi%d" % k) as Node3D
+			if c.visible != si:
 				c.visible = si
 	# seduto, ci si alza camminando
 	if _seduto_ora and (Input.is_action_pressed(&"move_forward") or Input.is_action_pressed(&"move_back")

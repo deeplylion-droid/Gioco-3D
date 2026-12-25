@@ -16,6 +16,8 @@ const TIRA := 4.4
 const VUOTO := 5.7
 ## Se lei non è ancora uscita entro tanto, la scena finisce lo stesso.
 const LIMITE := 16.0
+## Dove si ferma la luce, da te (m): sul telo, proprio dietro la testa di lei quando esce.
+const LUCE_DOVE := Vector2(-5.5, 1.0)
 const GUARDA := 2.0
 ## L'avviso, qui, è più corto: il telo vuoto lo sta già dicendo.
 const AVVISO := 2.5
@@ -81,7 +83,7 @@ func passo(r: OmbraEsca, p: Player, t: float, delta: float) -> bool:
 		r.corpo.solleva = 0.55 * smoothstep(0.0, 0.35, _via)
 	# la luce va dietro alla tua ombra, fino in mezzo al telo, e resta lì sul vuoto
 	if _torna < 0.0:
-		var luce := p.global_position + Vector3(minf(0.0, maxf(r.corpo.via.x, -4.6)), 0, 0)
+		var luce := p.global_position + Vector3(minf(0.0, maxf(r.corpo.via.x, LUCE_DOVE.x)), LUCE_DOVE.y * smoothstep(TIRA, VUOTO + 0.8, t), 0)
 		r.faro.punta(r._mira(luce))
 	if t >= VUOTO:
 		if _una(&"vuoto"):

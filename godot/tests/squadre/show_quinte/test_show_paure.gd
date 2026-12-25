@@ -91,6 +91,7 @@ func _specchio() -> void:
 	s.accendi()
 	await fisica(60 * 7)
 	var gi: GemellaGiacca = s._giacca
+	check(s._costumi.is_visible_in_tree(), "i costumi coprono la porta nascosta")
 	check(gi.fase == GemellaGiacca.Fase.ATTENDE and not gi._corpo.visible, "prima non ci sei (%s)" % GemellaGiacca.Fase.keys()[gi.fase])
 	p.look_at_point(Vector3(-37.0, 1.5, 44.0))
 	await fisica(40)

@@ -31,6 +31,12 @@ func _run() -> void:
 	zona = (load("res://scenes/show_quinte/quinte_show.tscn") as PackedScene).instantiate()
 	zona.position = QuinteShow.ORIGINE
 	r.add_child(zona)
+	if OS.get_environment("SENZA_CAMERINI") != "":
+		# (per stare nella memoria del renderer software: solo il teatro)
+		zona.set_physics_process(false)
+		zona.camerini.set_process(false)
+		for c in zona.camerini.get_children():
+			c.free()
 	p = (load("res://scenes/player/player.tscn") as PackedScene).instantiate()
 	r.add_child(p)
 	zona.stato_recita = 2
@@ -39,6 +45,7 @@ func _run() -> void:
 	for n in nomi:
 		if has_method(StringName("_" + n)):
 			await call(StringName("_" + n))
+	print("SCATTI FINITI")
 	get_tree().quit()
 
 
@@ -320,7 +327,7 @@ func _fossa() -> void:
 	await fisica(120)
 	# (la fine dell'ombra rubata: il telo acceso e vuoto, lei davanti)
 	g.faro.accendi()
-	g.faro.punta(p.global_position + Vector3(-4.6, 1.12, 0), true)
+	g.faro.punta(p.global_position + Vector3(RubaOmbra.LUCE_DOVE.x, 1.12 + RubaOmbra.LUCE_DOVE.y, 0), true)
 	print("chiamata: ", g.acqua.chiama(g._davanti))
 	disegna(false)
 	var t := 0
