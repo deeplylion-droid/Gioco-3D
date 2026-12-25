@@ -255,6 +255,32 @@ func gesto(nome: StringName, dopo: StringName = &"", fusione := 0.25) -> Diction
 	return segni
 
 
+const SEGNI_GESTI := "res://assets/lei/gesti.json"
+static var _segni := {}
+
+
+## I dati di un gesto (durata, segni, famiglia, occhi): res://assets/lei/gesti.json.
+static func dati_gesto(nome: StringName) -> Dictionary:
+	if _segni.is_empty() and FileAccess.file_exists(SEGNI_GESTI):
+		_segni = JSON.parse_string(FileAccess.get_file_as_string(SEGNI_GESTI))
+	return _segni.get(String(nome), {})
+
+
+## Per le prese: mette lei dove la clip [param nome] la vuole rispetto alla testa del giocatore ([param camera]). In «prende_viso» ti sta
+## davanti e ti guarda; in «abbraccia» è alle tue spalle, girata come te. Falso se la clip non dice dove sta la testa.
+func metti_presa(camera: Transform3D, nome: StringName) -> bool:
+	var o: Array = dati_gesto(nome).get("occhi", [])
+	if o.size() != 3:
+		return false
+	var avanti := -camera.basis.z
+	avanti.y = 0.0
+	avanti = avanti.normalized() if avanti.length() > 0.01 else Vector3.FORWARD
+	# (lei guarda verso +Z)
+	global_basis = Basis.looking_at(avanti if nome == &"abbraccia" else -avanti, Vector3.UP, true)
+	global_position = camera.origin - global_basis * Vector3(o[0], o[1], o[2])
+	return true
+
+
 ## Dove sta l'occhio adesso (coordinate del mondo, con lo sguardo applicato).
 ## I tentacoli non si piegano contro questa collisione (per esempio un coperchio invisibile).
 func escludi_dai_tentacoli(rid: RID) -> void:

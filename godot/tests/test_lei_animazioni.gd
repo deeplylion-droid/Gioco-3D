@@ -185,10 +185,8 @@ func _run() -> void:
 	check(sotto < -0.75, "all'inizio di pozza_esce e alla fine di scende e respinta è tutta sotto il fondo (al più a %.2f m: %s)" % [sotto, peggiore])
 
 	print("Le zampe sul petto")
-	# come stanno nella posa approvata insegue, rispetto al petto
-	ap.play(&"insegue")
-	ap.seek(0.0, true)
-	ap.advance(0.0)
+	# come stanno nella posa di partenza di incombe (il giro dell'asciugamano, 0.8.0), rispetto al petto
+	_ossa(&"incombe", 0.0)
 	_rif_zampe = _zampe_nel_petto()
 	var lontano := 0.0
 	var dove_z := ""
@@ -199,7 +197,7 @@ func _run() -> void:
 			if v > lontano:
 				lontano = v
 				dove_z = "%s a %.2f s" % [nome, float(DURATE[nome]) * k / 8.0]
-	check(lontano < 0.10, "le due zampe incrociate restano sul petto come nella posa insegue, in tutte le animazioni (al massimo %.2f m di scarto: %s)" % [lontano, dove_z])
+	check(lontano < 0.10, "le due zampe incrociate restano sul petto come in incombe, in tutte le animazioni (al massimo %.2f m di scarto: %s)" % [lontano, dove_z])
 
 	print("RISULTATO: %d controlli ok, %d falliti" % [_passed, _failed])
 	get_tree().quit(1 if _failed > 0 else 0)

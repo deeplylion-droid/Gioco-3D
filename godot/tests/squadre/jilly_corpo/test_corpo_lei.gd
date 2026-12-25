@@ -7,7 +7,8 @@ const M := "res://assets/models/medusa/"
 const PRIMA_BUILD := ["affiora", "si_copre", "coperta", "scivola_sotto", "cucu", "manata", "offre", "offre_attesa", "ripassa_orma",
 	"ripassa_orma_palmo", "prova_sorriso", "nasconde_dietro", "io_e_te", "prende_viso", "abbraccia", "tocca_segno"]
 const ACQUA_E_VETRO := ["nuota", "passa_sopra", "traversata_suona", "in_mezzo", "in_mezzo_tiene", "vetro_posa", "vetro_fermo", "vetro_bussa",
-	"vetro_ciao", "commiato", "saluta_loro"]
+	"vetro_ciao", "commiato", "saluta_loro",
+	"riverenza", "applaude", "culla", "aspetta_applauso", "dirige"]
 ## Il tetto (chi recita: 80.000) vale per quello che si vede: bocca chiusa e palpebra raccolta sono a parte. Con un margine del 15%.
 const TETTO := 92000
 
@@ -85,6 +86,15 @@ func _run() -> void:
 	_check(absf(float(segni.get("colpo", 0.0)) - 0.46) < 0.01, "la manata dice quando colpisce")
 	await _frames(5)
 	_check(ap.current_animation == &"gesti/manata", "e parte")
+	# le prese: la testa del giocatore cade dove la vuole la clip, e lei è dalla parte giusta
+	var cam := Transform3D(Basis.looking_at(Vector3(0.6, 0.0, -0.8)), Vector3(3.0, 1.7, -2.0))
+	for g: StringName in [&"prende_viso", &"abbraccia"]:
+		_check(lei.metti_presa(cam, g), "la presa %s dice dove sta la testa" % g)
+		var o: Array = MedusaAffacciata.dati_gesto(g).occhi
+		_check((lei.global_transform * Vector3(o[0], o[1], o[2])).distance_to(cam.origin) < 0.01, "%s: la testa è al suo posto" % g)
+		var davanti: bool = (lei.global_position - cam.origin).dot(-cam.basis.z) > 0.0
+		_check(davanti == (g == &"prende_viso"), "%s: lei è %s" % [g, "davanti" if g == &"prende_viso" else "alle spalle"])
+	lei.global_transform = Transform3D.IDENTITY
 	# al bordo i due tentacoli grossi passano davanti al petto in ogni istante di ogni gesto
 	ap.stop()
 	var petto := sk.find_bone("petto")

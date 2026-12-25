@@ -240,6 +240,38 @@ def base(n):
     return t, np.cross(n, t)
 
 
+def dati_mani(j, P, N, ossa, J, W):
+    """Per le mani di carne: vicinanza alle nocche (0..1), al polpastrello (0..1), e il dorso (0 palmo, 1 dorso)."""
+    nodi = {n['name']: i for i, n in enumerate(j['nodes'])}
+    padre = {c: i for i, n in enumerate(j['nodes']) for c in n.get('children', [])}
+
+    def mondo(i):
+        from mathutils import Matrix, Quaternion
+        n = j['nodes'][i]
+        r = n.get('rotation', (0, 0, 0, 1))
+        m = Matrix.LocRotScale(Vector(n.get('translation', (0, 0, 0))), Quaternion((r[3], r[0], r[1], r[2])), Vector(n.get('scale', (1, 1, 1))))
+        return mondo(padre[i]) @ m if i in padre else m
+    M = {n: np.array(mondo(nodi[n])) for n in nodi if n.startswith(('pollice', 'indice', 'medio', 'anulare', 'mignolo', 'mano'))}
+    nocca, punta, dorso = np.zeros(len(P)), np.zeros(len(P)), np.zeros(len(P))
+    for i in range(len(P)):
+        nome = ossa[J[i][W[i].argmax()]]
+        if nome not in M:
+            continue
+        m = M[nome]
+        z = m[:3, 2] / np.linalg.norm(m[:3, 2])
+        y = m[:3, 1] / np.linalg.norm(m[:3, 1])
+        dorso[i] = np.clip(N[i] @ z * 0.5 + 0.5, 0, 1)
+        if nome.startswith('mano'):
+            continue
+        nome0, suf = nome[:-3], nome[-2:]
+        f = int(nome[-3])
+        q = [abs((P[i] - M[f'{nome0}{k}{suf}'][:3, 3]) @ y) for k in (f, min(f + 1, 3)) if k > 0]
+        nocca[i] = np.exp(-(min(q) / 0.011) ** 2) if f > 1 or q[0] > 0.02 else 0.0
+        if f == 3:
+            punta[i] = np.clip(((P[i] - m[:3, 3]) @ y) / 0.055, 0, 1)
+    return nocca, punta, dorso
+
+
 def main(src, dst):
     j, b = apri(src)
     raddrizza_ciocche(j, b)
@@ -301,6 +333,12 @@ def main(src, dst):
         a['TEXCOORD_2'] = aggiungi(j, b, q(P[:, :2], 1 / 2048), 'VEC2')
         a['TEXCOORD_3'] = aggiungi(j, b, np.stack([q(P[:, 2], 1 / 2048), q(sottile, 1 / 128)], 1), 'VEC2')
         a['TEXCOORD_4'] = aggiungi(j, b, q(np.stack([lungo, occ], 1), 1 / 128), 'VEC2')
+        if mat == 'M_mani':
+            ossa = [j['nodes'][k]['name'] for k in j['skins'][0]['joints']]
+            no, pu, do = dati_mani(j, P, N, ossa, leggi(j, b, a['JOINTS_0']), leggi(j, b, a['WEIGHTS_0']))
+            a['TEXCOORD_4'] = aggiungi(j, b, q(np.stack([no, occ], 1), 1 / 128), 'VEC2')
+            a['TEXCOORD_5'] = aggiungi(j, b, q(np.stack([pu, do], 1), 1 / 128), 'VEC2')
+            print('mani: nocche %.2f punte %.2f dorso %.2f' % (no.mean(), pu.mean(), do.mean()))
         if nome in extra:
             x = extra[nome]
             a['TEXCOORD_3'] = aggiungi(j, b, np.stack([q(P[:, 2], 1 / 2048), q(x[:, 2], 1 / 2048)], 1), 'VEC2')

@@ -4,6 +4,7 @@ shader_type spatial;
 render_mode diffuse_burley, specular_schlick_ggx, cull_back;
 #include "medusa_vivo.gdshaderinc"
 uniform bool con_texture = true;
+uniform bool mani = false;                               // le mani non sono di una bambola: nocche, vene, unghie, polpastrelli raggrinziti dall'acqua
 uniform sampler2D tex_colore : source_color, filter_linear_mipmap_anisotropic;
 uniform sampler2D tex_crepe : filter_linear_mipmap_anisotropic, repeat_disable;         // tools/blender/medusa_crepe.py
 uniform sampler2D tex_ditate : filter_linear_mipmap, repeat_enable;
@@ -16,11 +17,13 @@ varying vec3 r;
 varying float sottile;
 varying float busto;
 varying float occ;
+varying vec3 dita;                                       // nocca, polpastrello, dorso
 
 void vertex() {
 	r = CUSTOM0.xyz;
 	sottile = CUSTOM0.w;
-	busto = CUSTOM1.x;
+	busto = mani ? 1.0 : CUSTOM1.x;
+	dita = mani ? vec3(CUSTOM1.x, CUSTOM1.z, CUSTOM1.w) : vec3(0.0);
 	occ = CUSTOM1.y;
 }
 
@@ -68,6 +71,28 @@ void fragment() {
 	float dente = pow(abs(cos(r.x * PI / 0.026 + 0.6 * sin(r.x * 31.0))), 0.7);
 	float spinge = preme * arco;
 	float h = 0.0011 * goccia + 0.0006 * rivolo - 0.0050 * crepa + 0.0012 * labbro - 0.0004 * rete + 0.0006 * cucitura + 0.0100 * spinge * dente;
+	float unghia = 0.0;
+	if (mani && vicino > 0.0) {
+		float nocca = clamp(dita.x, 0.0, 1.0);
+		float da_nocca = 0.011 * sqrt(-log(max(nocca, 0.003)));                                // m dalla giuntura
+		float dorso = smoothstep(0.45, 0.75, dita.z);
+		unghia = smoothstep(0.42, 0.50, dita.y) * smoothstep(0.86, 0.93, dita.z);
+		// le pieghe della pelle sulle nocche, tante e irregolari sul dorso, tre sole sul palmo
+		float piega = pow(0.5 + 0.5 * cos((da_nocca + 0.0012 * (t2.b - 0.5)) * TAU / mix(0.0065, 0.0036, dorso)), 4.0) * smoothstep(0.10, 0.60, nocca);
+		// trent'anni in acqua: i polpastrelli raggrinziti
+		float grinza = smoothstep(0.22, 0.02, texture(trama, r * vec3(15.0, 15.0, 15.0)).r) * smoothstep(0.10, 0.55, dita.y) * (1.0 - unghia);
+		float vena = pow(texture(trama, r * 3.4 + 0.6).g, 2.0) * dorso * (1.0 - nocca) * (1.0 - smoothstep(0.0, 0.2, dita.y));
+		float poro = texture(trama, r * 27.0).b - 0.5;
+		h += -0.0011 * piega - 0.0010 * grinza + 0.0011 * vena + 0.00025 * poro + 0.0009 * unghia;
+		// il sangue sta nelle nocche e nelle punte; le vene sotto pelle, livide
+		col = mix(col, col * vec3(1.22, 0.66, 0.78), 0.65 * max(0.7 * nocca, smoothstep(0.1, 0.8, dita.y)));
+		col = mix(col, col * vec3(0.55, 0.62, 0.95), 0.55 * vena);
+		col *= 1.0 - 0.45 * piega - 0.35 * grinza;
+		col *= 1.0 + 0.22 * poro;
+		float orlo_unghia = unghia * (1.0 - unghia) * 4.0;
+		col = mix(col, vec3(0.50, 0.40, 0.50), 0.75 * unghia) * (1.0 - 0.6 * orlo_unghia);
+		ruvido = mix(ruvido + 0.12, 0.16, unghia);
+	}
 	vec3 ns = rilievo(n, VERTEX, h);
 	NORMAL = ns;
 	// --- la luce di dentro
@@ -107,7 +132,7 @@ void fragment() {
 	AO_LIGHT_AFFECT = 0.25;
 	ROUGHNESS = clamp(mix(ruvido, 0.10, max(goccia > 0.02 ? 0.9 : 0.0, 0.8 * rivolo)), 0.06, 1.0);
 	SPECULAR = 0.5 * buio;
-	CLEARCOAT = 0.55 * bagnato * (1.0 - crepa) * buio;
+	CLEARCOAT = (mani ? mix(0.22, 0.6, unghia) : 0.55) * bagnato * (1.0 - crepa) * buio;
 	CLEARCOAT_ROUGHNESS = 0.12 + 0.30 * mano + 0.25 * t1.b;
 	EMISSION = lume * buio;
 	SSS_STRENGTH = 0.30 + 0.35 * sottile;

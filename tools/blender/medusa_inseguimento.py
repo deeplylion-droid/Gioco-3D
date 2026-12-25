@@ -293,6 +293,39 @@ def mondo(arm, p):
     return arm.matrix_world @ Vector(p)
 
 
+# Il giro delle due zampe intorno al busto, nello spazio dell'osso del petto (x di lato, y in su, z davanti): salgono da davanti, passano
+# sul petto fin sotto le clavicole e girano larghe sotto le braccia, come un asciugamano (0.8.0: prima piegavano secche davanti
+# all'ascella, e accanto al collo sembravano nastri tagliati).
+GIRO_ZAMPE = {
+    'tentacolo_01': ((0.27, -0.80, 0.46), (0.25, -0.50, 0.36), (0.20, -0.22, 0.275), (0.06, -0.03, 0.300), (-0.16, 0.075, 0.300), (-0.31, 0.105, 0.17), (-0.375, 0.11, 0.0),
+                     (-0.30, 0.11, -0.17), (-0.10, 0.10, -0.27), (0.10, 0.04, -0.29), (0.20, -0.20, -0.32), (0.22, -0.8, -0.36), (0.22, -2.5, -0.42)),
+    'tentacolo_06': ((-0.20, -0.80, 0.46), (-0.21, -0.48, 0.34), (-0.19, -0.16, 0.265), (-0.05, 0.05, 0.275), (0.16, 0.175, 0.265), (0.31, 0.205, 0.14), (0.37, 0.21, -0.01),
+                     (0.30, 0.20, -0.17), (0.10, 0.19, -0.24), (-0.10, 0.12, -0.27), (-0.20, -0.15, -0.32), (-0.22, -0.8, -0.36), (-0.22, -2.5, -0.42)),
+}
+
+
+def avvolgi(arm, giri):
+    """Mette le catene di tentacoli lungo i loro giri intorno al petto (radice -> punti): ogni osso resta lungo uguale."""
+    B = arm.pose.bones['petto'].matrix
+    verso = 1.0 if (B.inverted() @ arm.pose.bones['braccio.L'].head).x > 0 else -1.0
+    for radice, punti in giri.items():
+        ossa = _catena(arm, radice)
+        h = arm.pose.bones[ossa[0]].head.copy()
+        P, S = _polilinea([h] + [B @ Vector((x * verso, y, z)) for x, y, z in punti])
+        da = 0
+        for n in ossa:
+            pb, b = arm.pose.bones[n], arm.data.bones[n]
+            q, i, _ = _sulla_polilinea([h] + P[da + 1:], [0.0] + S[da + 1:], 0, b.length)
+            if q is None:
+                q, i = h + Vector((0, 0, -b.length)), 0
+            R = (pb.parent.matrix @ b.parent.matrix_local.inverted() @ b.matrix_local).to_3x3().normalized()
+            m = (R.col[1].normalized().rotation_difference((q - h).normalized()).to_matrix() @ R).to_4x4()
+            m.translation = h
+            pb.matrix = m
+            aggiorna()
+            da, h = da + i, pb.tail.copy()
+
+
 class Zampe:
     """Le zampe sul petto seguono le ossa del busto: si legge la posa di partenza (dove sono appoggiate),
     poi, dopo aver mosso il busto, ogni osso torna nello stesso posto rispetto all'osso del busto piu'
@@ -301,12 +334,19 @@ class Zampe:
     def __init__(self, arm):
         self.arm = arm
         self.catene = []
+        self.rel = {}
         for z in ZAMPE:
             nomi = sorted([b.name for b in arm.data.bones if b.name.startswith(z + '_')])
             self.catene.append(nomi)
 
     def leggi(self):
+        """Il giro si calcola una volta sola, nella posa insegue (prepara): così è identico in tutte le animazioni."""
+        assert self.rel, 'prima Zampe.prepara(C)'
+
+    def prepara(self, C):
         arm = self.arm
+        applica(arm, campiona(C, 'insegue', 0.0))
+        avvolgi(arm, GIRO_ZAMPE)
         busto = {n: arm.pose.bones[n].matrix.copy() for n in BUSTO}
         self.rel = {}
         for nomi in self.catene:
@@ -2113,6 +2153,7 @@ def main():
     C = campioni(arm)
     reg = Registro(arm)
     Z = Zampe(arm)
+    Z.prepara(C)
     solo = None
     if '--solo' in sys.argv:
         solo = sys.argv[sys.argv.index('--solo') + 1].split(',')
