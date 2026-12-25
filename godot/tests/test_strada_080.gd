@@ -721,6 +721,9 @@ func _spara_alto(v: VascaShow, q: Vector3, f: Callable, max_s := 9.0) -> bool:
 		if f.call():
 			fatto = true
 			break
+	if not fatto and p:
+		print("  (getto a vuoto: da %s, tanica %.1f l, spruzza %s, comandi %s, colpisce %s in %s, scena %s, %s)" % [_qui(v).snapped(Vector3.ONE * 0.1), _acqua(), p.water_pack.is_spraying,
+				p.input_enabled, p.water_pack.hit_collider, v.to_local(p.water_pack.hit_point).snapped(Vector3.ONE * 0.1), v.regia.scena, Corpo.Lancia.keys()[Corpo.di(p)._forza_lancia]])
 	Input.action_release(&"spray")
 	await s.passi(18)
 	return fatto
