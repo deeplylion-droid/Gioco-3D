@@ -5,7 +5,7 @@ sono in tabella non si toccano."""
 import os
 QUI = os.path.join(os.path.dirname(__file__), "../../godot/scripts/luce/schede")
 C, L, B, N = 0, 1, 2, 3
-# zona_stato: classe, alto, basso, energia, esposizione, contrasto, nebbia, fuoco, sfuma[, {guadagni per ruolo}]
+# zona_stato: classe, alto, basso, energia, esposizione, contrasto, nebbia, fuoco, sfuma[, {guadagni per ruolo, grado della LUT}]
 SCHEDE = {
     "interni_viva": (L, (.12, .17, .20), (.05, .025, .03), .6, 1.12, 1.08, .006, 14, 10, {"contro": .9, "chiave": 1.35}),
     "interni_festa": (C, (.30, .36, .38), (.12, .10, .10), 1.0, 1.3, 1.05, .006, 20, 14),
@@ -19,15 +19,15 @@ SCHEDE = {
     "tecnici_morta": (B, (.06, .10, .13), (.055, .015, .025), .8, 1.4, 1.05, .007, 18, 12),
     "tecnici_nera": (N, (.01, .015, .02), (.01, .005, .008), .5, 1.0, 1.05, .006, 18, 12),
     # Zone della 0.8.0: punto di partenza, da tarare sugli scatti. Un colore (il riempimento, scarso), un buio, un punto solo.
-    "rapide_viva": (L, (.20, .12, .10), (.05, .03, .06), .25, 1.0, 1.18, .003, 30, 20),        # tramonto finto: arancio dei fondali
-    "rapide_notte_viva": (B, (.06, .09, .17), (.03, .015, .03), .22, 1.0, 1.18, .004, 25, 18),
-    "rapide_gola_viva": (B, (.03, .06, .08), (.06, .015, .04), .2, 1.05, 1.18, .006, 18, 12),
-    "camerini_viva": (C, (.17, .12, .08), (.05, .03, .02), .3, 1.0, 1.1, .002, 14, 10),         # riparo: le lampadine dello specchio
-    "teatro_viva": (B, (.05, .05, .09), (.05, .02, .02), .2, 1.0, 1.2, .005, 30, 20),
-    "vasca_viva": (B, (.03, .07, .09), (.05, .015, .035), .2, 1.0, 1.22, .005, 40, 25),         # un faro solo, su di lei
-    "deposito_viva": (B, (.06, .06, .10), (.05, .025, .03), .2, 1.0, 1.2, .005, 16, 12),
-    "stazione_viva": (B, (.03, .06, .07), (.05, .035, .015), .2, 1.05, 1.18, .005, 22, 14),     # la lanterna gialla per terra
-    "torre_viva": (L, (.07, .11, .17), (.02, .04, .03), .25, 1.0, 1.2, .003, 40, 25),
+    "rapide_viva": (L, (.20, .12, .10), (.05, .03, .06), .25, 1.0, 1.18, .003, 30, 20, {"grado": "rapide_tramonto"}),        # tramonto finto: arancio dei fondali
+    "rapide_notte_viva": (B, (.06, .09, .17), (.03, .015, .03), .22, 1.0, 1.18, .004, 25, 18, {"grado": "rapide_notte"}),
+    "rapide_gola_viva": (B, (.03, .06, .08), (.06, .015, .04), .2, 1.05, 1.18, .006, 18, 12, {"grado": "rapide_notte"}),
+    "camerini_viva": (C, (.17, .12, .08), (.05, .03, .02), .3, 1.0, 1.1, .002, 14, 10, {"grado": "camerini"}),         # riparo: le lampadine dello specchio
+    "teatro_viva": (B, (.05, .05, .09), (.05, .02, .02), .2, 1.0, 1.2, .005, 30, 20, {"grado": "show"}),
+    "vasca_viva": (B, (.03, .07, .09), (.05, .015, .035), .2, 1.0, 1.22, .005, 40, 25, {"grado": "show"}),         # un faro solo, su di lei
+    "deposito_viva": (B, (.06, .06, .10), (.05, .025, .03), .2, 1.0, 1.2, .005, 16, 12, {"grado": "deposito"}),
+    "stazione_viva": (B, (.03, .06, .07), (.05, .035, .015), .2, 1.05, 1.18, .005, 22, 14, {"grado": "stazione"}),     # la lanterna gialla per terra
+    "torre_viva": (L, (.07, .11, .17), (.02, .04, .03), .25, 1.0, 1.2, .003, 40, 25, {"grado": "torre_scarichi"}),
 }
 
 
@@ -39,7 +39,7 @@ def main():
                     '[ext_resource type="Script" path="res://scripts/luce/scheda_luce.gd" id="1"]\n\n[resource]\nscript = ExtResource("1")\n'
                     "classe = %d\nalto = Color(%g, %g, %g, 1)\nbasso = Color(%g, %g, %g, 1)\nenergia = %g\nesposizione = %g\ncontrasto = %g\n"
                     "nebbia = %g\nfuoco = %g\nfuoco_sfuma = %g\n" % (cl, *al, *ba, en, es, co, ne, fu, sf)
-                    + "".join("%s = %g\n" % q for g in gu for q in g.items()))
+                    + "".join("%s = %s\n" % (k, '&"%s"' % v if isinstance(v, str) else "%g" % v) for g in gu for k, v in g.items()))
     print(len(SCHEDE), "schede")
 
 

@@ -13,3 +13,4 @@ contrasto = 1.2
 nebbia = 0.005
 fuoco = 30
 fuoco_sfuma = 20
+grado = &"show"

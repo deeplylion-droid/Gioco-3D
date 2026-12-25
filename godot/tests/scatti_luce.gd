@@ -7,7 +7,7 @@ extends Node
 ## zona: interni, sala, acquari (la sala con l'enigma), tecnici, risalita, torre, inseguimento, sottomarino; oppure scena=<percorso .tscn>.
 ## viste: tutte (quelle della zona nelle cartoline), nomi separati da virgole, o x,y,z,yaw,pitch separate da punto e virgola
 ##   (yaw 0 guarda verso -z, gradi).
-## stati: viva (nella sala la luna al colmo del respiro), calma (fra un respiro e l'altro), morta (dopo il risveglio), lampo (la tempesta ferma al colmo), lei (la sua luce nel punto "lei" della vista),
+## stati: viva (nella sala la luna al colmo del respiro), calma (fra un respiro e l'altro), morta (dopo il risveglio), respiro (la cupola della sala accesa del suo rosa), lampo (la tempesta ferma al colmo), lei (la sua luce nel punto "lei" della vista),
 ##   riempimento (tutte le luci spente: deve bocciare). preset: basso, medio, alto (di serie), ultra; più d'uno con la virgola.
 ## modo: nuova (di serie), ieri (RegiaLuce spenta), o tutte e due. fermi=N: fotogrammi di attesa per vista
 ## (14, non disegnati); disegni=N: quelli disegnati (6).
@@ -177,12 +177,17 @@ func _stato(st: String, v: Dictionary) -> void:
 	if _luce_lei:
 		_luce_lei.visible = false
 	LuceDiLei.vicinanza = 0.0
-	GameState.imposta_luci(GameState.Luci.BLACKOUT if st in ["morta", "lei"] or v.get("buio", false) else GameState.Luci.PRIMA_DEL_RISVEGLIO)
+	GameState.imposta_luci(GameState.Luci.BLACKOUT if st in ["morta", "lei", "respiro"] or v.get("buio", false) else GameState.Luci.PRIMA_DEL_RISVEGLIO)
 	for t in get_tree().root.find_children("*", "Tempesta", true, false):
 		(t as Tempesta).ferma(1.0 if st == "lampo" else 0.0, TempestaNave.LUNA_NORD - 0.25, 0.8)
 	for c in get_tree().get_nodes_in_group(&"campana"):
 		var calma := GameState.luci != GameState.Luci.BLACKOUT
-		c.set_process(not calma)
+		c.set_process(not calma and st != "respiro")
+		if st == "respiro":
+			c.call(&"_luna_nostra")
+			c.call(&"_vesti")
+			c.call(&"_scrivi", 1.0, 0.8, 0.5)
+			c.call(&"_luna_rosa", 0.8)
 		if calma:
 			c.call(&"_luna_nostra")
 			if c.get(&"_tempesta"):
