@@ -5,9 +5,10 @@ extends Node
 
 const M := "res://assets/models/medusa/"
 const PRIMA_BUILD := ["affiora", "si_copre", "coperta", "scivola_sotto", "cucu", "manata", "offre", "offre_attesa", "ripassa_orma",
-	"ripassa_orma_palmo", "prova_sorriso", "nasconde_dietro", "io_e_te", "prende_viso", "abbraccia", "tocca_segno"]
+	"ripassa_orma_palmo", "prova_sorriso", "nasconde_dietro", "io_e_te", "prende_viso", "abbraccia", "in_fila", "tocca_segno"]
 const ACQUA_E_VETRO := ["nuota", "passa_sopra", "traversata_suona", "in_mezzo", "in_mezzo_tiene", "vetro_posa", "vetro_fermo", "vetro_bussa",
-	"vetro_ciao", "commiato", "saluta_loro"]
+	"vetro_ciao", "commiato", "saluta_loro",
+	"riverenza", "applaude", "culla", "aspetta_applauso", "dirige"]
 ## Il tetto (chi recita: 80.000) vale per quello che si vede: bocca chiusa e palpebra raccolta sono a parte. Con un margine del 15%.
 const TETTO := 92000
 
@@ -62,6 +63,18 @@ func _run() -> void:
 	_check(larga > 1.4 and stretta < larga * 0.7, "la pupilla si stringe con la luce (%.2f -> %.2f)" % [larga, stretta])
 	vivo.abbaglio = 0.0
 
+	# i capelli arrivano dopo la testa, e poi si fermano
+	var massimo := 0.0
+	for i in 12:
+		lei.global_position.x += 0.05
+		await get_tree().process_frame
+		massimo = maxf(massimo, vivo.trascina.length())
+	_check(massimo > 0.02 and massimo <= 0.1201 and vivo.trascina.x < 0.0, "i capelli restano indietro quando si sposta (%.3f m)" % massimo)
+	await _frames(150)
+	_check(vivo.trascina.length() < 0.012, "e poi si posano (%.4f m)" % vivo.trascina.length())
+	lei.global_position = Vector3.ZERO
+	await _frames(2)
+
 	# il modello
 	var tri := 0
 	for mi: MeshInstance3D in lei.get_model_instance().find_children("*", "MeshInstance3D", true, false):
@@ -85,13 +98,53 @@ func _run() -> void:
 	_check(absf(float(segni.get("colpo", 0.0)) - 0.46) < 0.01, "la manata dice quando colpisce")
 	await _frames(5)
 	_check(ap.current_animation == &"gesti/manata", "e parte")
+	# le prese: la testa del giocatore cade dove la vuole la clip, e lei è dalla parte giusta
+	var cam := Transform3D(Basis.looking_at(Vector3(0.6, 0.0, -0.8)), Vector3(3.0, 1.7, -2.0))
+	for g: StringName in [&"prende_viso", &"abbraccia"]:
+		_check(lei.metti_presa(cam, g), "la presa %s dice dove sta la testa" % g)
+		var o: Array = MedusaAffacciata.dati_gesto(g).occhi
+		_check((lei.global_transform * Vector3(o[0], o[1], o[2])).distance_to(cam.origin) < 0.01, "%s: la testa è al suo posto" % g)
+		var davanti: bool = (lei.global_position - cam.origin).dot(-cam.basis.z) > 0.0
+		_check(davanti == (g == &"prende_viso"), "%s: lei è %s" % [g, "davanti" if g == &"prende_viso" else "alle spalle"])
+	lei.global_transform = Transform3D.IDENTITY
+	# la minaccia: tre sagome che si alternano; mai le mani alla stessa altezza; la testa inclinata oltre 25° anche mentre ti segue
+	var viste := {}
+	for i in 3:
+		viste[MedusaAffacciata.clip_da_suonare(ap, &"inseguimento/incombe")] = true
+	_check(viste.size() == 3, "tre sagome della minaccia, a turno (%d)" % viste.size())
+	var bersaglio := Vector3(0.0, 3.6, 4.5)
+	lei.segui_con_la_testa(1.0, 0.01)
+	var pm := lei.get_model_instance().find_child("PosaMinaccia", true, false) as PosaMinaccia
+	# (la posa coi modificatori applicati si legge solo mentre lo scheletro la manda alla pelle)
+	var vera := {}
+	sk.skeleton_updated.connect(func() -> void:
+		for n in ["mano.L", "mano.R", "testa", "braccio.L"]:
+			vera[n] = sk.get_bone_global_pose(sk.find_bone(n)))
+	for clip: StringName in viste:
+		ap.play(clip)
+		var pari := 9.0
+		var storta := 90.0
+		var durata := ap.get_animation(clip).length
+		for i in 8:
+			ap.seek(durata * i / 8.0, true)
+			for f in 3:
+				lei._bersaglio.global_position = bersaglio
+				await get_tree().process_frame
+			if clip != &"inseguimento/incombe_ferma" or i in [0, 1, 2, 3, 5]:      # (nello scatto le mani si scambiano e la testa passa per il dritto)
+				pari = minf(pari, absf(vera["mano.L"].origin.y - vera["mano.R"].origin.y))
+				storta = minf(storta, absf(rad_to_deg(pm._inclinata(vera["testa"].basis.orthonormalized()))))
+		_check(pari > 0.08, "%s: le mani non sono mai alla stessa altezza (al meno %.2f m)" % [clip, pari])
+		_check(storta > 25.0, "%s: la testa resta inclinata troppo (al meno %.0f gradi)" % [clip, storta])
+	_check(vera["braccio.L"].basis.get_scale().x > 1.05, "e le braccia si allungano")
+	lei.segui_con_la_testa(0.0, 0.01)
+	await _frames(5)
 	# al bordo i due tentacoli grossi passano davanti al petto in ogni istante di ogni gesto
 	ap.stop()
 	var petto := sk.find_bone("petto")
 	var peggio := 9.0
 	var dove := ""
 	for g: String in PRIMA_BUILD + ["affacciata"]:
-		if g in ["prende_viso", "abbraccia"]:
+		if g in ["prende_viso", "abbraccia", "in_fila"]:
 			continue
 		var a := ap.get_animation(StringName("gesti/" + g))
 		for k in 5:

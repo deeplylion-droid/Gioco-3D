@@ -48,3 +48,67 @@ vec3 sposta(vec3 t, vec3 p, vec3 q) {
 	if (abs(det) < 1e-16) { return vec3(0.0); }
 	return (dFdx(q) * (d * c - e * b) + dFdy(q) * (e * a - d * b)) / det;
 }
+
+// il rilievo quando la pendenza si conosce già (g: di quanto sale l'altezza per metro nello spazio di riposo): nitido a ogni
+// distanza, senza i quadratini delle derivate dello schermo
+vec3 rilievo_da(vec3 n, vec3 p, vec3 q, vec3 g) {
+	vec3 a = normalize(cross(n, abs(n.y) < 0.9 ? vec3(0.0, 1.0, 0.0) : vec3(1.0, 0.0, 0.0)));
+	vec3 b = cross(n, a);
+	return normalize(n - a * dot(g, sposta(a, p, q)) - b * dot(g, sposta(b, p, q)));
+}
+
+vec3 sorte(vec3 c) {
+	c = fract(c * vec3(0.1031, 0.1030, 0.0973));
+	c += dot(c, c.yxz + 33.33);
+	return fract((c.xxy + c.yxx) * c.zyx);
+}
+
+// Una misura di gocce: sfere in celle tagliate dalla pelle, quindi tonde; il bordo è storto quanto [storto]. Si somma a quelle di prima.
+//   pendenza: verso dove sale la goccia; segno: x dentro, y ombra sotto, z la lente (-1 in alto, 1 in basso)
+void una_misura(vec3 r, vec3 cella, float raggio, float quante, vec3 storto, float px, inout vec3 pendenza, inout vec3 segno) {
+	vec3 q = r / cella;
+	vec3 k = floor(q);
+	vec3 s = sorte(k + 17.0);
+	float R = raggio * mix(0.60, 1.0, s.x);
+	vec3 c = (k + 0.5 + (s.yzx - 0.5) * max(1.0 - 2.3 * raggio / cella, 0.0)) * cella;
+	float ce = step(fract(s.x * 7.31 + s.z * 3.7), quante) * (1.0 - smoothstep(0.40, 0.85, px / R));
+	vec3 d = (r - c + storto * R * 0.45) / R;
+	d.y *= d.y > 0.0 ? 0.82 : 1.05;                      // la gravità: più panciuta sotto
+	float l = length(d);
+	float bordo = clamp(px / R, 0.04, 0.5);
+	float dentro = ce * (1.0 - smoothstep(1.0 - bordo, 1.0 + bordo, l));
+	float sotto = ce * (1.0 - smoothstep(0.75, 1.25, length(d + vec3(0.0, 0.38, 0.0)))) * (1.0 - dentro);
+	pendenza = mix(pendenza, -d * (0.55 + 1.6 * l * l * l), dentro);
+	segno = vec3(max(segno.x, dentro), max(segno.y, sotto), mix(segno.z, -d.y, dentro));
+}
+
+// Le gocce sulla pelle bagnata, di tre misure; le grandi ogni tanto scendono a scatti e lasciano la scia.
+void gocce(vec3 r, float quante, vec3 storto, float px, out vec3 pendenza, out vec3 segno, out float scia) {
+	pendenza = vec3(0.0);
+	segno = vec3(0.0);
+	una_misura(r, vec3(0.0098), 0.0029, quante * 0.85, storto, px, pendenza, segno);
+	una_misura(r + 0.31, vec3(0.0215), 0.0062, quante * 0.60, storto, px, pendenza, segno);
+	// quelle che scendono: colonne alte, una goccia per colonna, che sta ferma e poi parte
+	vec3 cella = vec3(0.050, 0.34, 0.050);
+	vec3 k = floor(vec3(r.x, 0.0, r.z) / cella);
+	vec3 s = sorte(k + 71.0);
+	float y = r.y / cella.y + s.y;
+	vec3 s2 = sorte(vec3(k.x, floor(y), k.z) + 5.0);
+	float g = fract(TIME * mix(0.020, 0.045, s2.x) + s2.y);
+	float corsa = clamp(g + 0.035 * sin(g * 44.0), 0.0, 1.0);       // a scatti
+	vec2 c = (k.xz + 0.5 + (s2.xz - 0.5) * 0.5) * cella.xz;
+	float cy = mix(0.94, 0.06, corsa);
+	float R = 0.0075 * mix(0.75, 1.0, s2.z);
+	float ce = step(fract(s2.x * 5.3 + s2.y), quante * 0.60) * (1.0 - smoothstep(0.40, 0.85, px / R));
+	vec3 d = vec3(r.x - c.x + 0.0016 * sin(r.y * 70.0 + s.x * 6.0), (fract(y) - cy) * cella.y, r.z - c.y) / R + storto * 0.35;
+	float su = max(d.y, 0.0) * R;                                     // m sopra la goccia: lì c'è la scia
+	d.y *= d.y > 0.0 ? 0.62 : 1.05;
+	float l = length(d);
+	float bordo = clamp(px / R, 0.04, 0.5);
+	float dentro = ce * (1.0 - smoothstep(1.0 - bordo, 1.0 + bordo, l));
+	pendenza = mix(pendenza, -d * (0.55 + 1.6 * l * l * l), dentro);
+	segno = vec3(max(segno.x, dentro), max(segno.y, ce * (1.0 - smoothstep(0.75, 1.25, length(d + vec3(0.0, 0.38, 0.0)))) * (1.0 - dentro)), mix(segno.z, -d.y, dentro));
+	float largo = length(d.xz);
+	scia = ce * (1.0 - smoothstep(0.30, 0.55, largo)) * step(0.0, su) * exp(-su / 0.07) * (1.0 - segno.x);
+	pendenza = mix(pendenza, vec3(-d.x, 0.0, -d.z) * 0.9, scia);
+}

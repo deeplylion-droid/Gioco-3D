@@ -101,7 +101,7 @@ func stampa() -> void:
 	if uscita or foto == null or foto.texture == null:
 		return
 	uscita = true
-	Audio.suona(&"torcia_accesa", global_position + Vector3.UP, 4.0, 0.7)
+	Audio.suona(&"stampa_foto", global_position + Vector3.UP, 2.0)
 	_luce.light_energy = 1.5
 	if _m_schermo:
 		_m_schermo.set_shader_parameter(&"foto", foto.texture)

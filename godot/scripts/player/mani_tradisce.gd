@@ -89,6 +89,24 @@ func trema() -> void:
 	_dura = 2.4 if not corpo.timore.quieto() else 0.6
 
 
+# --- La tessera che non c'è più ---------------------------------------------------------------------------------------------
+
+## Te l'hanno strappata: la sinistra sale con pollice e indice ancora chiusi su niente, poi le dita si aprono.
+func mano_vuota() -> void:
+	if not _libera():
+		return
+	fa = &"vuota"
+	_t = 0.0
+	_dura = 1.9
+	var g := corpo.mano(Corpo.SINISTRA)
+	g.vai(Transform3D(Corpo.base_mano(Vector3(0.40, 0.45, -0.80), Vector3(-0.55, 0.55, 0.45)), Vector3(-0.175, -0.190, -0.35)), &"pinza", 0.32, true)
+	g.occupa_davanti = false
+	corpo.spavento(0.35, 3.0)
+	get_tree().create_timer(0.85, false).timeout.connect(func() -> void:
+		if is_inside_tree() and fa == &"vuota":
+			g.posa(&"abbandonata"))
+
+
 # --- Il segno prima di lei -------------------------------------------------------------------------------------------------
 
 func _lei_arriva() -> void:

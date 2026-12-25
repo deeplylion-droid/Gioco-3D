@@ -47,6 +47,9 @@ func _run() -> void:
 	_conta(&"tecnici", tecnici)
 	for z in [&"fiume", &"infermeria", &"pozze"]:
 		_conta(z, ris.get(z))
+	# (da lontano il deposito non si disegna: per contarlo si accende)
+	(ris.get_node(^"Deposito/Zona") as Node3D).visible = true
+	_conta(&"deposito", ris.get_node(^"Deposito"))
 	sala.queue_free()
 	await _frames(3)
 	var torre := (load("res://scenes/sala/torre/sala_torre.tscn") as PackedScene).instantiate()

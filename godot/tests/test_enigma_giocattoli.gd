@@ -450,6 +450,9 @@ func _carica() -> void:
 	_risolto = 0
 	enigma.piatto_sceso.connect(func(i: int): _scesi.append(i))
 	enigma.risolto.connect(func(): _risolto += 1)
+	# (lo zaino è dentro il regalo: prima si scarta)
+	for r in level.find_children("*", "RegaloZaino", true, false):
+		(r as RegaloZaino).scarta(true)
 	var picks := level.find_children("*", "PackPickup", true, false)
 	if picks.size() > 0:
 		(picks[0] as PackPickup).interact(p)

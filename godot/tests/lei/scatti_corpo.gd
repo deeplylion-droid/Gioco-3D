@@ -53,6 +53,13 @@ func _scatta(d: Dictionary) -> void:
 	if d.get("guarda", "1") == "1":
 		_lei._occhio.duration = 0.0
 		_lei._bersaglio.global_position = _cam.global_position
+	if d.get("sagoma", "0") == "1":        # nera su fondo rosa: si deve capire che ti vuole
+		var nero := StandardMaterial3D.new()
+		nero.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+		nero.albedo_color = Color.BLACK
+		for g: GeometryInstance3D in _lei.find_children("*", "GeometryInstance3D", true, false):
+			g.material_override = nero
+		(_scena.find_children("*", "WorldEnvironment", true, false)[0] as WorldEnvironment).environment.background_color = Color(0.95, 0.35, 0.60)
 	for i in int(d.get("n", "8")):
 		await get_tree().process_frame
 	await RenderingServer.frame_post_draw
@@ -93,6 +100,8 @@ func _crea_lei(d: Dictionary) -> void:
 	_lei.animazione = StringName(d.get("anim", "affacciata"))
 	_lei.morbidezza = float(d.get("morbidezza", "0"))
 	_scena.add_child(_lei)
+	if d.get("segue", "0") == "1":
+		_lei.segui_con_la_testa(1.0, 0.01)
 	var ap := _lei.get_model_instance().find_child("AnimationPlayer", true, false) as AnimationPlayer
 	ap.seek(float(d.get("t", "0.5")), true)
 	if d.get("ferma", "1") == "1":
