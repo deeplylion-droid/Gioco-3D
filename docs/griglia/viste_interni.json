@@ -1,0 +1,199 @@
+{
+"interni_01": {
+"zona": "interni",
+"carica": "interni",
+"stato": "viva",
+"pos": [
+4.78,
+1.6,
+39.6
+],
+"yaw": 90.0,
+"cartolina": true
+},
+"interni_02": {
+"zona": "interni",
+"carica": "interni",
+"stato": "viva",
+"pos": [
+1.75,
+1.6,
+39.6
+],
+"yaw": 90.0
+},
+"interni_03": {
+"zona": "interni",
+"carica": "interni",
+"stato": "viva",
+"pos": [
+-1.25,
+1.6,
+39.6
+],
+"yaw": 90.0
+},
+"interni_04": {
+"zona": "interni",
+"carica": "interni",
+"stato": "viva",
+"pos": [
+-2.87,
+1.6,
+37.07
+],
+"yaw": -13.0
+},
+"interni_05": {
+"zona": "interni",
+"carica": "interni",
+"stato": "viva",
+"pos": [
+-1.64,
+1.6,
+34.28
+],
+"yaw": -26.0
+},
+"interni_06": {
+"zona": "interni",
+"carica": "interni",
+"stato": "viva",
+"pos": [
+0.71,
+1.6,
+32.4
+],
+"yaw": -91.0
+},
+"interni_07": {
+"zona": "interni",
+"carica": "interni",
+"stato": "viva",
+"pos": [
+-0.44,
+1.6,
+29.59
+],
+"yaw": -0.0
+},
+"interni_08": {
+"zona": "interni",
+"carica": "interni",
+"stato": "viva",
+"pos": [
+-0.04,
+1.61,
+26.57
+],
+"yaw": -6.0
+},
+"interni_a_indietro": {
+"zona": "interni",
+"carica": "interni",
+"stato": "viva",
+"pos": [
+-2,
+1.6,
+39.6
+],
+"yaw": -90,
+"pitch": -5
+},
+"interni_b_scafo_30cm": {
+"zona": "interni",
+"carica": "interni",
+"stato": "viva",
+"pos": [
+1.6,
+1.6,
+40.2
+],
+"yaw": 180,
+"pitch": 0
+},
+"interni_c_carta_30cm": {
+"zona": "interni",
+"carica": "interni",
+"stato": "viva",
+"pos": [
+1.6,
+1.6,
+39.0
+],
+"yaw": 0,
+"pitch": 0
+},
+"interni_d_spogliatoi_ovest": {
+"zona": "interni",
+"carica": "interni",
+"stato": "viva",
+"pos": [
+-2.4,
+1.6,
+35.5
+],
+"yaw": 90,
+"pitch": -5
+},
+"interni_e_spogliatoi_est": {
+"zona": "interni",
+"carica": "interni",
+"stato": "viva",
+"pos": [
+-2.4,
+1.6,
+35.5
+],
+"yaw": -90,
+"pitch": -5
+},
+"interni_f_docce": {
+"zona": "interni",
+"carica": "interni",
+"stato": "viva",
+"pos": [
+-4.5,
+1.6,
+33.5
+],
+"yaw": 60,
+"pitch": -5
+},
+"interni_g_stanzino_dentro": {
+"zona": "interni",
+"carica": "interni",
+"stato": "viva",
+"pos": [
+2.2,
+1.6,
+32.45
+],
+"yaw": -90,
+"pitch": -8
+},
+"interni_h_stanzino_indietro": {
+"zona": "interni",
+"carica": "interni",
+"stato": "viva",
+"pos": [
+3.6,
+1.6,
+32.4
+],
+"yaw": 90,
+"pitch": -5
+},
+"interni_i_lavapiedi_indietro": {
+"zona": "interni",
+"carica": "interni",
+"stato": "viva",
+"pos": [
+-0.2,
+1.6,
+27.2
+],
+"yaw": 180,
+"pitch": -5
+}
+}

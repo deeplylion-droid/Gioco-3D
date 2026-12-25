@@ -1,0 +1,74 @@
+{
+"u2b_lei_dalle_corde": {
+"zona": "sala",
+"carica": "unita",
+"stato": "viva",
+"pos": [
+0,
+1.6,
+15.6
+],
+"yaw": 0,
+"pitch": -3
+},
+"u3b_piscina_da_lato": {
+"zona": "sala",
+"carica": "unita",
+"stato": "viva",
+"pos": [
+-8.3,
+1.6,
+0
+],
+"yaw": -90,
+"pitch": -15
+},
+"r1_morta_ingresso": {
+"zona": "sala",
+"carica": "unita",
+"stato": "morta",
+"pos": [
+0,
+1.6,
+18.6
+],
+"yaw": 0,
+"pitch": -3
+},
+"r2_morta_serranda": {
+"zona": "sala",
+"carica": "unita",
+"stato": "morta",
+"pos": [
+-15,
+1.6,
+20.7
+],
+"yaw": 0,
+"pitch": -5
+},
+"r3_morta_acquari": {
+"zona": "sala",
+"carica": "unita",
+"stato": "morta",
+"pos": [
+5,
+1.6,
+-10.5
+],
+"yaw": -75,
+"pitch": -5
+},
+"r4_morta_bimbi": {
+"zona": "sala",
+"carica": "unita",
+"stato": "morta",
+"pos": [
+-14.3,
+1.6,
+-3.8
+],
+"yaw": -85,
+"pitch": -5
+}
+}
