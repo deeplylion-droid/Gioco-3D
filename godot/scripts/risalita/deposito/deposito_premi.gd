@@ -502,14 +502,21 @@ func _luci() -> void:
 	lampada = _lampada("LampadaStorta", Vector3(-26.2, SOFFITTO - 0.32, 26.1), 5.0, true)
 	# nel canyon nord una sola, quasi spenta, dietro la svolta
 	_lampada("LampadaNord", Vector3(-26.2, SOFFITTO - 0.32, 23.2), 3.4, false)
-	_omni("LuceBuco", Vector3(-38.4, PIANO + 0.9, 26.3), CALDO, 1.6, 5.0)
-	_omni("LuceCovo", Vector3(-40.8, PIANO + 2.2, 24.4), CALDO, 1.8, 7.0)
-	# la luce che racconta la stanza (squadra luce): dal buco del covo esce una lama calda, larga come il buco, che taglia i
-	# bancali e allunga le ombre dei ripari. Quando il rosa non passa, è l'unica cosa che si vede: si va lì.
-	var lama := RegiaLuce.chiave(self, Vector3(-40.6, PIANO + 1.75, 26.15), Vector3(-33.5, PIANO, 25.6), CALDO, 17.0,
-			{"cono": 34.0, "portata": 15.0, "attenuazione": 0.6, "nebbia": 1.4, "morbida": 0.03})
-	lama.name = "LamaDalBuco"
-	lama.set_meta(&"risveglio_ignora", true)
+	_omni("LuceBuco", Vector3(-36.2, PIANO + 1.5, 26.6), CALDO, 1.8, 8.0)
+	# Squadra luce: la stanza la racconta la luce calda che esce dal covo. La lama è larga come il buco, taglia i bancali e
+	# allunga i ripari; dentro il covo resta un cerchio solo, sulla cassa della tessera. Quando il rosa non passa si va lì.
+	# Il raso a nord fa vedere le doghe dove si cammina, da dietro la svolta.
+	for q in [["LamaDalBuco", Vector3(-40.6, PIANO + 1.75, 26.15), Vector3(-33.5, PIANO, 25.6), 17.0, 34.0, 15.0, 0.6],
+			["LuceCassa", Vector3(-40.7, -0.6, 25.2), Vector3(-41.6, PIANO + 0.8, 24.0), 20.0, 26.0, 7.0, 0.8],
+			["RasoNord", Vector3(-27.6, PIANO + 2.9, 21.7), Vector3(-33.6, PIANO, 22.2), 4.5, 27.0, 12.0, 0.6]]:
+		var l := RegiaLuce.chiave(self, q[1], q[2], CALDO, q[3],
+				{"cono": q[4], "portata": q[5], "attenuazione": q[6], "nebbia": 1.3, "morbida": 0.03})
+		l.name = q[0]
+		l.set_meta(&"risveglio_ignora", true)
+		l.distance_fade_enabled = true
+		l.distance_fade_begin = 14.0
+		l.distance_fade_shadow = 12.0
+		l.distance_fade_length = 4.0
 	rosa = _omni("RosaBoccaporto", Vector3(-32.9, ACQUA + 0.25, 25.3), ROSA, 0.0, 9.0, true)
 	rosa.light_volumetric_fog_energy = 1.6
 	_omni("SpiaMontacarichi", Vector3(-20.75, PIANO + 2.45, 21.5), Color(0.55, 1.0, 0.62), 0.30, 3.6)
