@@ -28,6 +28,8 @@ signal attesa_finita
 
 ## La zona dietro la porta (AttesaZone; vuota: nessuna attesa).
 @export var zona := &""
+## Altre zone da aspettare insieme (il raccordo, dietro la porta del ponte).
+@export var altre_zone: Array[StringName] = []
 ## Al più quanto aspetta la zona dietro (s): poi si apre lo stesso.
 const ATTESA_MASSIMA := 90.0
 
@@ -80,13 +82,29 @@ func _on_interact(_by: Node) -> void:
 		_scossa = 0.3
 		scossa_bloccata.emit()
 		return
-	if zona != &"" and not AttesaZone.passaggio_aperto(zona):
-		AttesaZone.attendi(zona)
+	if not _zone_pronte():
+		for z in _zone():
+			if not AttesaZone.passaggio_aperto(z):
+				AttesaZone.attendi(z)
 		in_attesa = true
 		_attesa_t = 0.0
 		attesa_iniziata.emit()
 		return
 	apri()
+
+
+func _zone() -> Array[StringName]:
+	var out := altre_zone.duplicate()
+	if zona != &"":
+		out.append(zona)
+	return out
+
+
+func _zone_pronte() -> bool:
+	for z in _zone():
+		if not AttesaZone.passaggio_aperto(z):
+			return false
+	return true
 
 
 ## Si apre (anche da codice).
@@ -103,7 +121,7 @@ func apri() -> void:
 func _physics_process(delta: float) -> void:
 	if in_attesa:
 		_attesa_t += delta
-		if AttesaZone.passaggio_aperto(zona) or _attesa_t > ATTESA_MASSIMA:
+		if _zone_pronte() or _attesa_t > ATTESA_MASSIMA:
 			in_attesa = false
 			attesa_finita.emit()
 			apri()

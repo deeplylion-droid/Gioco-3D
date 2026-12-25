@@ -34,6 +34,9 @@ func check(cond: bool, what: String, extra: Variant = null) -> void:
 
 
 func _run() -> void:
+	# (i cartelli e i messaggi della 0.6.1 ci sono ancora, con «Aiuti: tutti» e «Mirino: sempre»)
+	Preferenze.imposta(&"aiuti", 2)
+	Preferenze.imposta(&"mirino", 2)
 	print("1. Ogni testo ha il suo disegno")
 	var testi := {}
 	_cerca_testi("res://scripts", testi)

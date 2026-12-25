@@ -1,0 +1,7 @@
+[[test]]
+nome = "Il titolo «Il vetro»: la regia, le visite, la memoria"
+file = "test_menu_regia.gd"
+
+[[test]]
+nome = "Il titolo «Il vetro»: la marea, lei al vetro, le voci sempre pronte, il vetro che si rompe"
+file = "test_menu_scena.gd"

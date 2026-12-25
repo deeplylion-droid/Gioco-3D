@@ -27,6 +27,8 @@ func _run() -> void:
 	Game.pause_on_focus_loss = false
 	Grafica.salva_su_disco = false
 	var car := load("res://scripts/ui/menu/caricamento.gd")
+	# (la schermata coi comandi e i consigli della 0.6.1 c'è ancora, dietro l'interruttore)
+	car.schermata_061 = true
 	var percorso: String = car.VIDEO_JILLY
 	check(ResourceLoader.exists(percorso), "il video di Jilly c'è (%s)" % percorso)
 	var f := FileAccess.open(percorso, FileAccess.READ)

@@ -1,0 +1,6 @@
+config_version=5
+[application]
+config/name="banco"
+config/features=PackedStringArray("4.7")
+[audio]
+driver/mix_rate=44100

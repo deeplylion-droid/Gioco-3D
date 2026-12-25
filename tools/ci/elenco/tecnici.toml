@@ -1,0 +1,12 @@
+[[test]]
+nome = "La stiva leggera (il raccordo a richiesta, la porta che lo aspetta, ogni ripartenza)"
+file = "tecnici/test_stiva_leggera.gd"
+fps = 0
+
+[[test]]
+nome = "La regia del risveglio (sala pompe, secondo per secondo, e il fosfene)"
+file = "tecnici/test_regia_risveglio.gd"
+
+[[test]]
+nome = "Vene, passi sulla griglia e mano nel monitor"
+file = "tecnici/test_vene_passi.gd"

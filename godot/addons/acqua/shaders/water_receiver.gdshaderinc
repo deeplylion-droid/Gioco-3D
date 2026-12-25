@@ -7,7 +7,7 @@
 #ifndef WATER_RECEIVER_INC
 #define WATER_RECEIVER_INC
 
-#include "res://addons/acqua/shaders/water_common.gdshaderinc"
+#include "res://addons/acqua/shaders/acqua_ottica.gdshaderinc"
 
 // ---------------------------------------------------------------------------------------------
 // Triplanare
@@ -91,9 +91,14 @@ float wr_v_ggx(float n_dot_l, float n_dot_v, float a) {
 vec3 water_light_modulation(vec3 light_world, vec3 wpos, float depth_below, vec3 absorption, float turbidity,
 		float caustics_amount, float caustics_scale, float lod) {
 	// luce che sta dentro l'acqua (WaterGlowLight): niente caustiche, solo assorbimento sul tragitto
-	float glow_r = water_glow_light_distance(wpos, normalize(light_world));
+	vec2 immersa = acqua_luce_immersa(wpos, normalize(light_world));
+	float glow_r = immersa.x;
 	if (glow_r > 0.0) {
 		float in_water = depth_below > 0.0 ? glow_r : 0.0;
+		if (depth_below <= 0.0 && immersa.y > 0.5) {
+			return acqua_vene_fuori(wpos, wpos + normalize(light_world) * glow_r, water_lei_stato.z, 1.1,
+					vec3(0.10, 0.95, 0.80), turbidity) * 1.6;
+		}
 		if (depth_below <= 0.0) {
 			// punto all'asciutto illuminato da sotto la superficie: tratto in acqua approssimato
 			in_water = min(glow_r, 0.6);
@@ -114,6 +119,8 @@ vec3 water_light_modulation(vec3 light_world, vec3 wpos, float depth_below, vec3
 	vec3 tr = water_transmittance(absorption, turbidity * 0.35, up_len);
 	// l'acqua torbida sparpaglia la luce: caustiche meno nette
 	float sharp = exp(-turbidity * up_len * 0.6);
+	// il pelo fermo non disegna: sotto di lei le vene del fondo si sciolgono
+	sharp *= 1.0 - acqua_quiete(surf, wpos.y + depth_below);
 	return max(mix(vec3(1.0), caus, caustics_amount * sharp), vec3(0.0)) * tr;
 }
 

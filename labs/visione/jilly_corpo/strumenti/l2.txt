@@ -1,0 +1,6 @@
+modo=vivo scena=presa stato=furiosa t=0.45 d=0.7 uscita=p2_045 gola=0
+modo=vivo scena=presa stato=furiosa t=0.95 d=0.6 uscita=p2_095
+modo=vivo scena=presa stato=furiosa t=1.15 d=0.75 uscita=p2_115
+modo=vivo scena=oblo stato=curiosa galleggia=1 uscita=p2_oblo
+modo=vivo scena=viso stato=curiosa uscita=p2_viso
+modo=vivo scena=fossa stato=curiosa uscita=p2_fossa

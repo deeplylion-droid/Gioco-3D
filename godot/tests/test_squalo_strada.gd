@@ -172,7 +172,7 @@ func _tentativo(respingi: Callable) -> String:
 	squalo.urta.connect(su_urto)
 	var esito := "tempo"
 	var era_attacco := false
-	for i in 60 * 150:
+	for i in 60 * 230:
 		await get_tree().physics_frame
 		if _tratti_fatti.is_empty() or _tratti_fatti.back() != String(fiume.tratto.name):
 			if fiume.a_bordo():
@@ -246,7 +246,7 @@ func _spara_al_bersaglio(par: ParatiaFiume, secondi := 6.0) -> bool:
 		if squalo.stato == S.ATTACCO:
 			break
 		var d := p.camera.global_position.distance_to(bersaglio)
-		p.look_at_point(bersaglio + Vector3.UP * 0.0067 * d * d)
+		p.look_at_point(bersaglio)   # (il getto arriva dove si guarda)
 		if par.attiva and _si_vede(bersaglio) and d < 18.0 and not sparando:
 			Input.action_press(&"spray")
 			sparando = true
@@ -303,6 +303,18 @@ func _aspetta_livello() -> void:
 	level = get_tree().current_scene
 	p = GameState.player
 	fiume = level.get_node_or_null(^"Fiume/FiumeLento") as FiumeLento
+	# (dal 24 dicembre gli arrivi li decide FiumeArrivi, test_squalo_arrivi: qui si prova lo squalo di prima, che resta
+	# sotto come ritorno indietro)
+	var casa := level.get_node_or_null(^"Fiume")
+	if casa and casa.get(&"giostra"):
+		casa.giostra.arrivi.attivi = false
+		fiume.artigli_prima_del_morso = 0
+		casa.ninna.attiva = false
+		# (e il fiume di allora: corrente uguale dappertutto, nessuna sosta, dopo un morso si riparte dall'imbarco)
+		casa.fiume.profilo.clear()
+		casa.fiume.fermate.clear()
+		for sc: Node in casa.scene.values():
+			sc.process_mode = Node.PROCESS_MODE_DISABLED
 	squalo = fiume.squalo as SqualoFiume if fiume else null
 	for i in 400:
 		if p.input_enabled:

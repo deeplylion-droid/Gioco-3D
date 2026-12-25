@@ -1,0 +1,11 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://shaders/mare/marea_tunnel.gdshader" id="1_tbxwj"]
+
+[resource]
+resource_name = "campione"
+render_priority = 0
+shader = ExtResource("1_tbxwj")
+shader_parameter/cresta = null
+shader_parameter/rotto = null
+shader_parameter/accesa = null

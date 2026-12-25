@@ -796,7 +796,7 @@ func _abisso_oblo_passo(st: Dictionary) -> void:
 			st["messi"] = 0
 		var s: float = st["s"]
 		while s < float(amb[1]) - 4.0 and int(st["messi"]) < 3:
-			if not _libero(occupati, s, lato, OBLO_R + 0.6) or sala._lato(s, lato)["crollo"] or _bocca_galleria(s, lato):
+			if SalaSottomarino.di_vetro(s, lato) or not _libero(occupati, s, lato, OBLO_R + 0.6) or sala._lato(s, lato)["crollo"] or _bocca_galleria(s, lato):
 				s += 0.5
 				continue
 			var w = _muro(s, lato, sala.piano + OBLO_Y)

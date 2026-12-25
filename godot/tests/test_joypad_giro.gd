@@ -74,7 +74,7 @@ func _focus() -> Control:
 
 func _pulsante(radice: Node, testo: String) -> Button:
 	for b in radice.find_children("*", "Button", true, false):
-		if (b as Button).text == testo:
+		if (b as Button).text.to_lower() == testo.to_lower():
 			return b
 	return null
 
@@ -216,7 +216,7 @@ func _run() -> void:
 	else:
 		check(false, "nella pausa c'è l'album delle Polaroid")
 	await _premi(JOY_BUTTON_START)
-	await _frames(3)
+	await _frames(30)     # (l'acqua cala in 0,28 s, e il gioco riparte a schermo libero)
 	check(not get_tree().paused and not overlay.visible, "Start riprende il gioco")
 
 	print("Una morte, saltata tenendo A")
@@ -226,8 +226,7 @@ func _run() -> void:
 	for n in get_tree().root.find_children("*", "CanvasLayer", true, false):
 		if n.get_script() and String(n.get_script().resource_path).ends_with("death_sequence.gd"):
 			ds = n
-	var invito := String((ds.get(&"_hint") as Label).text) if ds else ""
-	check(ds != null and invito.contains("A"), "la scena di morte dice di tenere A («%s»)" % invito)
+	check(ds != null and ds.find_children("*", "Label", true, false).is_empty(), "la scena di morte non scrive niente")
 	var t_morte := Time.get_ticks_msec()
 	await _tieni(JOY_BUTTON_A, 3.0, func(): return not GameState.is_dying)
 	var ripartito := false

@@ -62,8 +62,8 @@ func cell_size() -> Vector2:
 	return rect.size / Vector2(size)
 
 
-## Aggiunge un impulso: `amplitude` in metri (positivo = l'acqua sale), raggio in metri.
-func add_impulse(world_pos: Vector3, radius: float, amplitude: float, foam := 0.0) -> void:
+## Aggiunge un impulso: `amplitude` in metri (positivo = l'acqua sale), raggio in metri. `rosa` 0..1: da qui è passata lei.
+func add_impulse(world_pos: Vector3, radius: float, amplitude: float, foam := 0.0, rosa := 0.0) -> void:
 	if _pending_count >= MAX_IMPULSES:
 		return
 	var uv := (Vector2(world_pos.x, world_pos.z) - rect.position) / rect.size
@@ -71,7 +71,7 @@ func add_impulse(world_pos: Vector3, radius: float, amplitude: float, foam := 0.
 		return
 	var cell := cell_size()
 	var r_tex := maxf(radius / cell.x, 1.5)
-	_pending.append_array([uv.x * size.x, uv.y * size.y, r_tex, amplitude, foam, 0.0, 0.0, 0.0])
+	_pending.append_array([uv.x * size.x, uv.y * size.y, r_tex, amplitude, foam, rosa, 0.0, 0.0])
 	_pending_count += 1
 
 

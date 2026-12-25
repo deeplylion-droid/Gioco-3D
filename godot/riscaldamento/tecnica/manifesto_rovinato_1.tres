@@ -1,0 +1,11 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[resource]
+resource_name = "campione"
+transparency = 2
+alpha_scissor_threshold = 0.5
+alpha_antialiasing_mode = 0
+cull_mode = 2
+albedo_color = Color(0.80946815, 0.77970624, 0.7014107, 1)
+roughness = 0.92
+metadata/_gltf_primary_texture_coord = 0

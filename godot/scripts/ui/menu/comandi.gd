@@ -16,6 +16,8 @@ const RIGHE := [
 	["Abbassarsi", [&"crouch"], "tieni premuto", "tieni premuto"],
 	["Saltare", [&"jump"], "", ""],
 	["Usare, raccogliere", [&"interact"], "", ""],
+	["Coprire la lanterna", [&"copri"], "tieni premuto", "tieni premuto"],
+	["Guardare indietro", [&"guarda_dietro"], "tieni premuto", "tieni premuto"],
 	["Zaino: spruzzare", [&"spray"], "tieni premuto", "tieni premuto"],
 	["Zaino: aspirare l'acqua", [&"suck"], "tieni premuto", "tieni premuto"],
 	["Pausa", [&"pause"], "", ""],
@@ -52,7 +54,7 @@ func _ready() -> void:
 	var spazio := Control.new()
 	spazio.custom_minimum_size.y = 6
 	col.add_child(spazio)
-	col.add_child(crea_elenco(19, 9, true))
+	col.add_child(crea_elenco(20, 6, true))
 	var spazio2 := Control.new()
 	spazio2.custom_minimum_size.y = 18
 	col.add_child(spazio2)
@@ -97,7 +99,7 @@ static func crea_elenco(dimensione := 19, separazione := 9, entrambi := false) -
 	if entrambi:
 		g.add_child(Control.new())
 		for c in COLONNE:
-			g.add_child(StileMenu.etichetta(c, StileMenu.oswald(500, 3), dimensione - 3, StileMenu.TESTO_SPENTO))
+			g.add_child(StileMenu.etichetta(c, StileMenu.oswald(500, 3), maxi(dimensione - 3, 18), StileMenu.TESTO_SPENTO))
 	for riga in RIGHE:
 		var descrizione := StileMenu.etichetta(riga[0], StileMenu.barlow(), dimensione, StileMenu.TESTO)
 		descrizione.size_flags_vertical = Control.SIZE_SHRINK_CENTER
@@ -112,14 +114,17 @@ static func _tasti_riga(riga: Array, joypad: bool, dimensione: int) -> HBoxConta
 	tasti.add_theme_constant_override("separation", 6)
 	var nota: String = riga[3] if joypad else riga[2]
 	if (riga[1] as Array).is_empty():
-		tasti.add_child(StileMenu.tasto(nota, dimensione - 2))
+		tasti.add_child(StileMenu.tasto(nota, maxi(dimensione - 2, 18)))
 		return tasti
 	for n in Tasti.nomi_italiani(riga[1], joypad):
-		tasti.add_child(StileMenu.tasto(n, dimensione - 2))
+		tasti.add_child(StileMenu.tasto(n, maxi(dimensione - 2, 18)))
+	for coppia in [[&"sprint", &"corsa"], [&"crouch", &"abbassarsi"], [&"spray", &"getto"], [&"suck", &"aspira"]]:
+		if riga[1] == [coppia[0]] and int(Preferenze.valore(coppia[1])) == 1:
+			nota = "premi una volta"
 	if riga[1] == [&"crouch"] and _abbassarsi_a_scatto():
 		nota = "premi una volta"
 	if nota != "":
-		var l := StileMenu.etichetta(nota, StileMenu.barlow(), dimensione - 3, StileMenu.TESTO_SPENTO)
+		var l := StileMenu.etichetta(nota, StileMenu.barlow(), maxi(dimensione - 3, 18), StileMenu.TESTO_SPENTO)
 		l.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 		tasti.add_child(l)
 	return tasti

@@ -8,7 +8,13 @@ extends RefCounted
 ## (scelta del coordinatore del 15 novembre: «vale finché il giocatore non l'ha respinta una prima volta»).
 static var prima_respinta_fatta := false
 
+## La prima volta di lei fuori dal vetro e l'occhio dell'abisso (SceneTunnel): una volta a partita.
+static var fuori_vista := false
+static var occhio_visto := false
+
 
 ## Una partita nuova (GameState.reset_progress).
 static func azzera() -> void:
 	prima_respinta_fatta = false
+	fuori_vista = false
+	occhio_visto = false

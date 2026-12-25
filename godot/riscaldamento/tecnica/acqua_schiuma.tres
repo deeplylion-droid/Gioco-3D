@@ -1,0 +1,17 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://addons/grafica/acqua_schiuma.gdshader" id="1_fs064"]
+
+[resource]
+resource_name = "campione"
+render_priority = 0
+shader = ExtResource("1_fs064")
+shader_parameter/tempo = null
+shader_parameter/schiuma = null
+shader_parameter/acqua = null
+shader_parameter/centro = null
+shader_parameter/z_acqua = null
+shader_parameter/z_pavimento = null
+shader_parameter/r_fossa = null
+shader_parameter/rilievo = null
+shader_parameter/affonda = null

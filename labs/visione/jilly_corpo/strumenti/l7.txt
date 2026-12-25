@@ -1,0 +1,6 @@
+modo=vivo scena=presa stato=affamata anim=fauce_apre t=0.02 d=0.95 giu=0.14 uscita=p7_t0 gola=0.0 s_denti_sotto=0.35 s_vene=0.25
+modo=vivo scena=presa stato=affamata anim=fauce_apre t=0.02 d=0.85 giu=0.16 uscita=p7_t1 gola=0.0 s_denti_sotto=1 s_vene=0.6 s_crepe=0.85
+modo=vivo scena=presa stato=furiosa anim=fauce_apre t=0.42 d=0.8 giu=0.18 uscita=p7_t2 gola=0.4 s_denti_sotto=0.5 
+modo=vivo scena=presa stato=furiosa anim=fauce_apre t=0.95 d=0.7 giu=0.24 uscita=p7_t3 gola=1.2
+modo=oggi scena=presa anim=fauce_apre t=0.95 d=0.7 giu=0.24 uscita=p7_oggi
+modo=vivo scena=viso campana=1 guanti=6 stato=curiosa uscita=p7_guanti fase=0.25 via=Medusa_Interno

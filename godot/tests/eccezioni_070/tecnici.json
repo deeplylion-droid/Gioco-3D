@@ -1,0 +1,301 @@
+[
+ {
+  "zona": "tecnici",
+  "nodo": "Tecnici/Ambienti/Raccordo/Vene/Collari_0",
+  "squadra": "tecnici",
+  "problema": "compenetra",
+  "pos": [
+   -0.64,
+   -6.75,
+   48.14
+  ],
+  "stato": "voluto",
+  "motivo": "il collare d'ottone stringe il tubo: il tubo ci passa in mezzo apposta"
+ },
+ {
+  "zona": "tecnici",
+  "nodo": "Tecnici/Ambienti/Raccordo/Vene/Collari_1",
+  "squadra": "tecnici",
+  "problema": "compenetra",
+  "pos": [
+   -0.64,
+   -6.75,
+   48.58
+  ],
+  "stato": "voluto",
+  "motivo": "il collare d'ottone stringe il tubo: il tubo ci passa in mezzo apposta"
+ },
+ {
+  "zona": "tecnici",
+  "nodo": "Tecnici/Ambienti/Raccordo/Vene/Collari_2",
+  "squadra": "tecnici",
+  "problema": "compenetra",
+  "pos": [
+   -0.64,
+   -6.76,
+   49.09
+  ],
+  "stato": "voluto",
+  "motivo": "il collare d'ottone stringe il tubo: il tubo ci passa in mezzo apposta"
+ },
+ {
+  "zona": "tecnici",
+  "nodo": "Tecnici/Ambienti/Raccordo/Vene/Collari_3",
+  "squadra": "tecnici",
+  "problema": "compenetra",
+  "pos": [
+   -0.64,
+   -6.76,
+   49.53
+  ],
+  "stato": "voluto",
+  "motivo": "il collare d'ottone stringe il tubo: il tubo ci passa in mezzo apposta"
+ },
+ {
+  "zona": "tecnici",
+  "nodo": "Tecnici/Ambienti/Raccordo/Vene/Collari_4",
+  "squadra": "tecnici",
+  "problema": "compenetra",
+  "pos": [
+   -0.64,
+   -6.76,
+   49.89
+  ],
+  "stato": "voluto",
+  "motivo": "il collare d'ottone stringe il tubo: il tubo ci passa in mezzo apposta"
+ },
+ {
+  "zona": "tecnici",
+  "nodo": "Tecnici/Ambienti/Raccordo/Vene/Collari_5",
+  "squadra": "tecnici",
+  "problema": "compenetra",
+  "pos": [
+   -0.64,
+   -6.76,
+   50.33
+  ],
+  "stato": "voluto",
+  "motivo": "il collare d'ottone stringe il tubo: il tubo ci passa in mezzo apposta"
+ },
+ {
+  "zona": "tecnici",
+  "nodo": "Tecnici/Ambienti/Raccordo/Vene/Collari_6",
+  "squadra": "tecnici",
+  "problema": "compenetra",
+  "pos": [
+   -0.64,
+   -6.77,
+   51.09
+  ],
+  "stato": "voluto",
+  "motivo": "il collare d'ottone stringe il tubo: il tubo ci passa in mezzo apposta"
+ },
+ {
+  "zona": "tecnici",
+  "nodo": "Tecnici/Ambienti/Raccordo/Vene/Collari_7",
+  "squadra": "tecnici",
+  "problema": "compenetra",
+  "pos": [
+   -0.64,
+   -6.77,
+   51.53
+  ],
+  "stato": "voluto",
+  "motivo": "il collare d'ottone stringe il tubo: il tubo ci passa in mezzo apposta"
+ },
+ {
+  "zona": "tecnici",
+  "nodo": "Tecnici/Ambienti/Raccordo/Vene/Collari_8",
+  "squadra": "tecnici",
+  "problema": "compenetra",
+  "pos": [
+   -2.22,
+   -5.82,
+   53.71
+  ],
+  "stato": "voluto",
+  "motivo": "il collare d'ottone stringe il tubo: il tubo ci passa in mezzo apposta"
+ },
+ {
+  "zona": "tecnici",
+  "nodo": "Tecnici/Ambienti/Raccordo/Vene/Collari_9",
+  "squadra": "tecnici",
+  "problema": "compenetra",
+  "pos": [
+   -2.22,
+   -5.37,
+   53.72
+  ],
+  "stato": "voluto",
+  "motivo": "il collare d'ottone stringe il tubo: il tubo ci passa in mezzo apposta"
+ },
+ {
+  "zona": "tecnici",
+  "nodo": "Tecnici/Ambienti/Raccordo/Vene/Collari_10",
+  "squadra": "tecnici",
+  "problema": "compenetra",
+  "pos": [
+   -2.21,
+   -4.53,
+   53.72
+  ],
+  "stato": "voluto",
+  "motivo": "il collare d'ottone stringe il tubo: il tubo ci passa in mezzo apposta"
+ },
+ {
+  "zona": "tecnici",
+  "nodo": "Tecnici/Ambienti/Raccordo/Vene/Collari_11",
+  "squadra": "tecnici",
+  "problema": "compenetra",
+  "pos": [
+   -2.21,
+   -4.08,
+   53.73
+  ],
+  "stato": "voluto",
+  "motivo": "il collare d'ottone stringe il tubo: il tubo ci passa in mezzo apposta"
+ },
+ {
+  "zona": "tecnici",
+  "nodo": "Tecnici/CuorePompe/Lampadine_cuore_20",
+  "squadra": "tecnici",
+  "problema": "ingombro",
+  "pos": [
+   2.75,
+   -9.05,
+   36.5
+  ],
+  "stato": "voluto",
+  "motivo": "è l'insegna a forma di cuore in piedi davanti alla turbina 2: ci si gira intorno; la lamiera ferma il giocatore, le lampadine sono avvitate sulla lamiera e sporgono pochi centimetri"
+ },
+ {
+  "zona": "tecnici",
+  "nodo": "Tecnici/CuorePompe/Lampadine_cuore_21",
+  "squadra": "tecnici",
+  "problema": "ingombro",
+  "pos": [
+   2.75,
+   -9.05,
+   36.5
+  ],
+  "stato": "voluto",
+  "motivo": "è l'insegna a forma di cuore in piedi davanti alla turbina 2: ci si gira intorno; la lamiera ferma il giocatore, le lampadine sono avvitate sulla lamiera e sporgono pochi centimetri"
+ },
+ {
+  "zona": "tecnici",
+  "nodo": "Tecnici/CuorePompe/Lampadine_cuore_19",
+  "squadra": "tecnici",
+  "problema": "ingombro",
+  "pos": [
+   2.75,
+   -9.05,
+   36.75
+  ],
+  "stato": "voluto",
+  "motivo": "è l'insegna a forma di cuore in piedi davanti alla turbina 2: ci si gira intorno; la lamiera ferma il giocatore, le lampadine sono avvitate sulla lamiera e sporgono pochi centimetri"
+ },
+ {
+  "zona": "tecnici",
+  "nodo": "Tecnici/CuorePompe/Lampadine_cuore_11",
+  "squadra": "tecnici",
+  "problema": "ingombro",
+  "pos": [
+   2.75,
+   -9.05,
+   38.5
+  ],
+  "stato": "voluto",
+  "motivo": "è l'insegna a forma di cuore in piedi davanti alla turbina 2: ci si gira intorno; la lamiera ferma il giocatore, le lampadine sono avvitate sulla lamiera e sporgono pochi centimetri"
+ },
+ {
+  "zona": "tecnici",
+  "nodo": "Tecnici/CuorePompe/Lampadine_cuore_9",
+  "squadra": "tecnici",
+  "problema": "ingombro",
+  "pos": [
+   2.75,
+   -9.05,
+   38.75
+  ],
+  "stato": "voluto",
+  "motivo": "è l'insegna a forma di cuore in piedi davanti alla turbina 2: ci si gira intorno; la lamiera ferma il giocatore, le lampadine sono avvitate sulla lamiera e sporgono pochi centimetri"
+ },
+ {
+  "zona": "tecnici",
+  "nodo": "Tecnici/CuorePompe/Lampadine_cuore_10",
+  "squadra": "tecnici",
+  "problema": "ingombro",
+  "pos": [
+   2.75,
+   -9.05,
+   38.75
+  ],
+  "stato": "voluto",
+  "motivo": "è l'insegna a forma di cuore in piedi davanti alla turbina 2: ci si gira intorno; la lamiera ferma il giocatore, le lampadine sono avvitate sulla lamiera e sporgono pochi centimetri"
+ },
+ {
+  "zona": "tecnici",
+  "nodo": "Tecnici/CuorePompe/INSEGNA_cuore",
+  "squadra": "tecnici",
+  "problema": "ingombro",
+  "pos": [
+   3.25,
+   -9.05,
+   36.25
+  ],
+  "stato": "voluto",
+  "motivo": "è l'insegna a forma di cuore in piedi davanti alla turbina 2: ci si gira intorno; la lamiera ferma il giocatore"
+ },
+ {
+  "zona": "tecnici",
+  "nodo": "Tecnici/Ambienti/Raccordo/Vene/Collari_12",
+  "squadra": "tecnici",
+  "problema": "compenetra",
+  "pos": [
+   -2.21,
+   -3.62,
+   53.73
+  ],
+  "stato": "voluto",
+  "motivo": "il collare d'ottone stringe il tubo: il tubo ci passa in mezzo apposta"
+ },
+ {
+  "zona": "tecnici",
+  "nodo": "Tecnici/Ambienti/Raccordo/Vene/Collari_13",
+  "squadra": "tecnici",
+  "problema": "compenetra",
+  "pos": [
+   -2.2,
+   -3.18,
+   53.73
+  ],
+  "stato": "voluto",
+  "motivo": "il collare d'ottone stringe il tubo: il tubo ci passa in mezzo apposta"
+ },
+ {
+  "zona": "tecnici",
+  "nodo": "Tecnici/Ambienti/Raccordo/Vene/Collari_14",
+  "squadra": "tecnici",
+  "problema": "compenetra",
+  "pos": [
+   -1.13,
+   -2.52,
+   53.75
+  ],
+  "stato": "voluto",
+  "motivo": "il collare d'ottone stringe il tubo: il tubo ci passa in mezzo apposta"
+ },
+ {
+  "zona": "tecnici",
+  "nodo": "Tecnici/Ambienti/Raccordo/Vene/Collari_15",
+  "squadra": "tecnici",
+  "problema": "compenetra",
+  "pos": [
+   -0.68,
+   -2.52,
+   53.75
+  ],
+  "stato": "voluto",
+  "motivo": "il collare d'ottone stringe il tubo: il tubo ci passa in mezzo apposta"
+ }
+]

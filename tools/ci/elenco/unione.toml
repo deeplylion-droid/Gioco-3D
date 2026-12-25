@@ -1,0 +1,65 @@
+# I test in godot/tests/ delle consegne del 24 dicembre che nessuna squadra aveva ancora messo in elenco.
+
+[[test]]
+nome = "La campana e la soglia della sala"
+file = "test_campana.gd"
+
+[[test]]
+nome = "Ha riordinato: la sala dopo il blackout"
+file = "test_ordine.gd"
+
+[[test]]
+nome = "Lei arriva dallo scivolo"
+file = "test_scivolo_lei.gd"
+
+[[test]]
+nome = "Il cucù dell'agnellino e l'ombra vera"
+file = "test_cucu.gd"
+
+[[test]]
+nome = "La faccia di cera e le statue"
+file = "test_faccia_cera.gd"
+
+[[test]]
+nome = "Il girotondo del finale"
+file = "test_girotondo.gd"
+
+[[test]]
+nome = "Lei: quando crede di essere sola"
+file = "test_scene_sole.gd"
+
+[[test]]
+nome = "Lei: la presa dice l'errore"
+file = "test_prese.gd"
+
+[[test]]
+nome = "Lei: i primi tre ricordi"
+file = "test_ricordi.gd"
+
+[[test]]
+nome = "Fai finta di dormire, nella Galleria della nanna"
+file = "test_ninna_nanna.gd"
+
+[[test]]
+nome = "I teatrini della giostra del fiume"
+file = "test_scene_giostra.gd"
+
+[[test]]
+nome = "Ti cerca: il suo faro fra i giocattoli"
+file = "test_ti_cerca.gd"
+
+[[test]]
+nome = "La regia dei bambini (doccia, tubi)"
+file = "test_regia_bambini.gd"
+
+[[test]]
+nome = "Le cabine: la strada nuova degli interni a piedi"
+file = "test_cabine.gd"
+
+[[test]]
+nome = "Le docce che suonano"
+file = "test_docce_note.gd"
+
+[[test]]
+nome = "Quanto dura il giro in barca"
+file = "test_tempo_fiume.gd"

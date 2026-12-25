@@ -1,0 +1,254 @@
+{
+ "_nota": "Gli incontri non obbligati (jilly-mente, 2). Una carta giocata non torna; dopo una morte torna cambiata; due di fila non hanno mai lo stesso senso né la stessa uscita (fine). pazienza: quanti errori perdona.",
+ "carte": [
+  {
+   "id": "ti_copia",
+   "zone": [
+    "rapide",
+    "fiume"
+   ],
+   "umore": "curiosa",
+   "tipo": "intera",
+   "senso": "vista",
+   "gesto": "copia",
+   "fine": "scivola",
+   "durata": 7,
+   "letale": false,
+   "pazienza": 1
+  },
+  {
+   "id": "tende_la_mano",
+   "zone": [
+    "rapide"
+   ],
+   "umore": "curiosa",
+   "tipo": "intera",
+   "senso": "tatto",
+   "gesto": "offre_mano",
+   "fine": "si_ritira",
+   "durata": 6,
+   "letale": false,
+   "pazienza": 1
+  },
+  {
+   "id": "ascolta_il_muro",
+   "zone": [
+    "rapide",
+    "fiume"
+   ],
+   "umore": "curiosa",
+   "tipo": "intera",
+   "senso": "udito",
+   "gesto": "orecchio",
+   "fine": "schizza",
+   "durata": 6,
+   "letale": true,
+   "pazienza": 1
+  },
+  {
+   "id": "ce_lhai",
+   "zone": [
+    "rapide"
+   ],
+   "umore": "curiosa",
+   "tipo": "mano",
+   "senso": "tatto",
+   "gesto": "tocca_segno",
+   "fine": "lascia",
+   "durata": 4.2,
+   "letale": false,
+   "pazienza": 1
+  },
+  {
+   "id": "conta_i_passi",
+   "zone": [
+    "rapide",
+    "corridoio"
+   ],
+   "umore": "curiosa",
+   "tipo": "mano",
+   "senso": "udito",
+   "gesto": "tamburella",
+   "fine": "si_ritira",
+   "durata": 5,
+   "letale": true,
+   "pazienza": 1
+  },
+  {
+   "id": "saluta",
+   "zone": [
+    "fiume",
+    "rapide"
+   ],
+   "umore": "curiosa",
+   "tipo": "intera",
+   "senso": "gioco",
+   "gesto": "saluta",
+   "fine": "guarda_indietro",
+   "durata": 6,
+   "letale": false,
+   "pazienza": 1
+  },
+  {
+   "id": "ninna_nanna",
+   "zone": [
+    "fiume"
+   ],
+   "umore": "compagna",
+   "tipo": "intera",
+   "senso": "udito",
+   "gesto": "culla",
+   "fine": "scivola",
+   "durata": 9,
+   "letale": true,
+   "pazienza": 3
+  },
+  {
+   "id": "gommone",
+   "zone": [
+    "fiume",
+    "rapide"
+   ],
+   "umore": "compagna",
+   "tipo": "intera",
+   "senso": "gioco",
+   "gesto": "spinge_gommone",
+   "fine": "schizza",
+   "durata": 7,
+   "letale": false,
+   "pazienza": 1
+  },
+  {
+   "id": "sotto_gli_stivali",
+   "zone": [
+    "fiume",
+    "corridoio"
+   ],
+   "umore": "compagna",
+   "tipo": "intera",
+   "senso": "vista",
+   "gesto": "pancia_in_su",
+   "fine": "guarda_indietro",
+   "durata": 8,
+   "letale": false,
+   "pazienza": 1
+  },
+  {
+   "id": "tasta",
+   "zone": [
+    "pozze"
+   ],
+   "umore": "compagna",
+   "tipo": "mano",
+   "senso": "tatto",
+   "gesto": "tasta",
+   "fine": "si_ritira",
+   "durata": 7,
+   "letale": true,
+   "pazienza": 1
+  },
+  {
+   "id": "bussa",
+   "zone": [
+    "pozze",
+    "infermeria"
+   ],
+   "umore": "compagna",
+   "tipo": "mano",
+   "senso": "udito",
+   "gesto": "bussa",
+   "fine": "lascia",
+   "durata": 5,
+   "letale": true,
+   "pazienza": 1
+  },
+  {
+   "id": "riordina",
+   "zone": [
+    "pozze",
+    "infermeria"
+   ],
+   "umore": "compagna",
+   "tipo": "mano",
+   "senso": "gioco",
+   "gesto": "riordina",
+   "fine": "scivola",
+   "durata": 7,
+   "letale": false,
+   "pazienza": 1
+  },
+  {
+   "id": "due_mani",
+   "zone": [
+    "pozze"
+   ],
+   "umore": "compagna",
+   "tipo": "mano",
+   "senso": "vista",
+   "gesto": "due_mani",
+   "fine": "schizza",
+   "durata": 6,
+   "letale": true,
+   "pazienza": 1
+  },
+  {
+   "id": "cucu",
+   "zone": [
+    "sala",
+    "magazzino"
+   ],
+   "umore": "compagna",
+   "tipo": "intera",
+   "senso": "gioco",
+   "gesto": "cucu",
+   "fine": "scivola",
+   "durata": 7,
+   "letale": false,
+   "pazienza": 1
+  },
+  {
+   "id": "il_faro",
+   "zone": [
+    "sala",
+    "magazzino"
+   ],
+   "umore": "compagna",
+   "tipo": "intera",
+   "senso": "vista",
+   "gesto": "cerca",
+   "fine": "guarda_indietro",
+   "durata": 7,
+   "letale": true,
+   "pazienza": 3
+  },
+  {
+   "id": "manata",
+   "zone": [
+    "sala"
+   ],
+   "umore": "compagna",
+   "tipo": "intera",
+   "senso": "tatto",
+   "gesto": "manata",
+   "fine": "schizza",
+   "durata": 5,
+   "letale": true,
+   "pazienza": 1
+  },
+  {
+   "id": "canta_verso_te",
+   "zone": [
+    "sala",
+    "magazzino"
+   ],
+   "umore": "compagna",
+   "tipo": "intera",
+   "senso": "udito",
+   "gesto": "canta",
+   "fine": "si_ritira",
+   "durata": 7,
+   "letale": false,
+   "pazienza": 1
+  }
+ ]
+}

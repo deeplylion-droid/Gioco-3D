@@ -1,0 +1,27 @@
+[[test]]
+nome = "test_lancia_tatto: la lancia (24 dicembre): ritardo zero, colpo, mira vera, un'acqua sola"
+file = "test_lancia_tatto.gd"
+
+[[test]]
+nome = "test_lanterna: l'acqua viva: fa luce, batte, si spegne prima che lei esca, si copre, muore, bussa"
+file = "test_lanterna.gd"
+
+[[test]]
+nome = "test_api_meccaniche: SensoDiLei, bersagli a classi, RispostaBersaglio, materie"
+file = "test_api_meccaniche.gd"
+
+[[test]]
+nome = "test_guarda_dietro: correre guardando dietro, levetta, mani, mirino"
+file = "test_guarda_dietro.gd"
+
+[[test]]
+nome = "test_lei_sente: respingere, restituire, sparire, mai due prese in 45 s"
+file = "test_lei_sente.gd"
+
+[[test]]
+nome = "test_sensi: le tre risposte, il fiato, il registro dei gesti"
+file = "test_sensi.gd"
+
+[[test]]
+nome = "test_lei_ti_rifa: lei rifà i tuoi gesti all'oblò (spenta fino alla 0.8.0)"
+file = "test_lei_ti_rifa.gd"

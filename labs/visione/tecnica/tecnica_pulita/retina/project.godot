@@ -1,0 +1,5 @@
+config_version=5
+[application]
+config/name="retina"
+run/main_scene="res://retina.tscn"
+config/features=PackedStringArray("4.7", "Forward Plus")

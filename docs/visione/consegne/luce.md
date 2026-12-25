@@ -1,0 +1,35 @@
+# Consegna della squadra luce (in corso)
+
+Come si usa: `docs/luce/LEGGIMI.md`. Il perché: `docs/visione/reparti/luce.md`.
+
+## Decisioni prese
+1. **Un banco solo.** `RegiaLuce` è l'unico a scrivere esposizione, contrasto dell'AgX, luce ambiente, nebbia volumetrica e fuoco. Dove non c'è una `ZonaLuce` non tocca niente.
+2. **Le lampade che si vedono restano al 40%** (scelta dell'autore). La luce che fanno, quando è la chiave della stanza, è piena: nel corridoio e nei tecnici il tubo è quello di prima, il muro no.
+3. **Al massimo 28 luci in ogni rimbalzo.** Il motore ne conta 32 e la sala ne aveva una novantina: il lampo e la luna non rimbalzavano più.
+4. **La luna sta a nord e respira.** Il cerchio della cupola cade sulla vasca di lei, che resta in controluce; le ombre dei costoloni le girano intorno e arrivano ai piedi di chi entra.
+5. **Sala: dei 29 tubi ne vivono 4, delle 20 rosse ne restano 5, sulle uscite.** Gli altri sono appesi, spenti. Dopo il blackout 8 rosse a 30 cm da terra, dietro le cose.
+6. **Il colore della nebbia viola non schiaccia più i neri**; la nebbia sullo schermo resta quella scelta dall'autore: la sua forza segue l'esposizione.
+7. **Un rosa e un cuore soli** (`LuceDiLei`): 55 battiti al minuto quando è lontana, 140 quando è addosso, fermo mentre trattiene il fiato. La sua luce sott'acqua fa ombra: le sbarre dei grigliati girano intorno al giocatore.
+8. **L'azzurro della tempesta può arrivare all'85% della tinta** (per gli altri il limite è 65): negli scatti approvati dall'autore arriva a 82.
+
+## Scelte approvate cambiate, e come si torna indietro
+| Cosa | Prima | Indietro |
+|---|---|---|
+| Tutta la luce nuova | 0.6.1 | `RegiaLuce.attiva = false` |
+| Neon e rosse della sala di ottobre | 29 e 20 accese | `LuciSalaRegia.NEON_VIVI`, `ROSSE_VIVE` |
+| Luce di lei sott'acqua (15 novembre) | 2,6, portata 4,5, senza ombre | `AcquaDiLei.GABBIA`, `LUCE_SOTTO`, `LUCE_SOTTO_PORTATA` |
+| Lampo del risveglio | al 40% | `VarianteLuci._fattore_di` |
+| Lumini da notte | non c'erano | `LuminoNotte.attivi = false` |
+
+Lo spegnimento dei tubi e delle rosse in sala è approvato dal direttore (24 dicembre). I lumini sono spenti nella 0.7.0: `LuminoNotte.attivi`.
+
+## Da dove riprendere (0.8.0)
+1. **La gabbia** (`AcquaDiLei.GABBIA`, luce a 5, portata 7) è nel codice ma nessuno l'ha ancora guardata in scena: sei fotogrammi in pozze, onde e rapide. Il raggio del bagliore nell'acqua è rimasto a 5 m.
+2. **Passi di luce**: `scripts/luce/passi_di_luce.gd` e `.gdshaderinc` sono pronti, non collegati. La squadra acqua dà l'ok a metterli in `wet_surface.gdshader`: l'include; `EMISSION += passi_di_luce(wp.xz) * max(puddle, wet * 0.6)` **dopo** l'assegnazione di `EMISSION` che c'è già; `min(d.w, 1.5)` in `water_drop_rings`.
+3. **Sala**: misurarla fra un respiro e l'altro (gli scatti sono all'80% del respiro) e nella vista `sala_torre`. `Tempesta.luna(direzione, energia, colore)` c'è, la chiamerà `campana.gd`: mai provata in scena. Guardare `WaterManager.register_underwater_light(l, 1.0, 4.0)` nel ramo `luce_subacquea` di `look_sala.gd`.
+4. **Sala pompe**: l'ingresso è al 91-93% di nero. Le luci motivate sono della squadra tecnici, qui si accordano.
+5. **Schede che mancano**: rapide, fiume, infermeria, pozze, show, torre, condotte, tunnel, `finale` (quasi nera e neutra, esposizione ferma; le lanterne con la meta `luce_piena`). Via il riempimento uniforme.
+6. **Rimbalzo**: col VoxelGI acceso il riempimento arriva per un quarto, quindi si tara due volte, con e senza. I volumi si ricuociono una volta sola con `Superfici.per_cottura()`, insieme a materiali e tecnica.
+7. `RegiaLuce` deve ancora chiamare `LutViva.grado(scheda.grado)`.
+8. Lumini (dove vanno: `LuminoNotte.metti`; i due dei tecnici non sono stati visti in uno scatto), impronta della luce, tua ombra nel tunnel, ombre senza corpo.
+9. Mai fatti per questa parte: controllo di posizionamento, preset basso, costo in millisecondi.

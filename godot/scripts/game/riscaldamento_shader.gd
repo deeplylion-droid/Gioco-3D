@@ -13,8 +13,15 @@ extends Node
 
 signal finito
 
+## Solo per i test col renderer vero e per la prova su Vulkan della CI (--riscaldamento-base) (su llvmpipe tutto insieme non sta in memoria, o nel tempo): senza i campioni delle
+## squadre, che compila test_campioni_squadre; e senza lei all'oblò e la lancia, che guarda test_riscaldamento_pipeline.
+static var senza_squadre := false
+static var senza_lei := false
+
 ## Quanto lavoro per fotogramma (la schermata non deve mai fermarsi più di 100 ms).
 const MS_PER_FOTOGRAMMA := 30.0
+## I campioni delle squadre: materiali (.tres) e scene piccole (.tscn), una cartella per squadra (LEGGIMI.md lì dentro).
+const CAMPIONI := "res://riscaldamento/"
 const RISALITA := "res://scenes/risalita/materiali_campione.tres"
 const AMBIENTE := "res://addons/grafica/sala/ambiente_sala.tres"
 
@@ -26,9 +33,15 @@ var totale := 0
 var fatti := 0
 var concluso := false
 var _materiali: Array[Material] = []
+## Il fotogramma più lungo dei passi di un gruppo ([method _passi_ombre]), in ms.
+var _peggiore_ms := 0.0
 
 
 func _ready() -> void:
+	# (la prova su Vulkan della CI: su llvmpipe ogni pipeline resta in RAM, e con tutte il runner non arriva in gioco)
+	if OS.get_cmdline_user_args().has("--riscaldamento-base"):
+		senza_squadre = true
+		senza_lei = true
 	_materiali = materiali()
 	totale = _materiali.size() * 2
 	_run.call_deferred()
@@ -45,10 +58,39 @@ static func materiali() -> Array[Material]:
 		out.append(m as Material)
 	# il serbatoio della lancia (i suoi materiali sono fatti nel codice: tutti insieme con la lancia erano 16 pipeline)
 	out.append_array(ReservoirGauge.materiali_campione())
+	for p in campioni(".tres"):
+		var m := load(p) as Material
+		if m and _modo(m) == Shader.MODE_SPATIAL:
+			out.append(m)
+	# le mani del giocatore (pelle, guanto, manica) e la lancia, che ha la profondità schiacciata come loro
+	for m in Corpo.materiali_campione():
+		out.append(m)
 	# la nebbia viola delle zone (infermeria, sala, tunnel): la nebbia e il colore sullo schermo
 	var nv := _nebbia_viola()
 	if nv:
 		out.append_array(nv.materiali())
+	return out
+
+
+## Che tipo di shader ha un campione: quelli del cielo e dello schermo non si possono mettere su una sfera
+## ([method _disegna_campioni_schermo]).
+static func _modo(m: Material) -> Shader.Mode:
+	if m is ShaderMaterial and (m as ShaderMaterial).shader:
+		return (m as ShaderMaterial).shader.get_mode()
+	return Shader.MODE_SPATIAL
+
+
+## I file lasciati dalle squadre in [constant CAMPIONI] con l'estensione [param estensione], in ordine.
+static func campioni(estensione: String) -> PackedStringArray:
+	var out := PackedStringArray()
+	if senza_squadre:
+		return out
+	for squadra in ResourceLoader.list_directory(CAMPIONI):
+		if squadra.ends_with("/"):
+			for f in ResourceLoader.list_directory(CAMPIONI + squadra):
+				if f.ends_with(estensione):
+					out.append(CAMPIONI + squadra + f)
+	out.sort()
 	return out
 
 
@@ -96,7 +138,10 @@ func _run() -> void:
 		if not is_inside_tree():
 			return
 	# 2. le pipeline: i materiali disegnati fuori vista (solo col renderer vero)
-	if DisplayServer.get_name() != "headless" and RenderingServer.get_rendering_device() != null:
+	# (--senza-riscaldamento: solo per le partenze della Prova su Vulkan; niente disegni prima, e llvmpipe compila quello che
+	# si vede. Quello che si prova lì è arrivare, morire, ripartire e uscire)
+	if DisplayServer.get_name() != "headless" and RenderingServer.get_rendering_device() != null \
+			and not OS.get_cmdline_user_args().has("--senza-riscaldamento"):
 		await _disegna()
 	fatti = totale
 	concluso = true
@@ -154,23 +199,13 @@ func _disegna() -> void:
 	sv.add_child(cam)
 	cam.current = true
 	_luci = [sole, punto, faro]
+	_camera_prova = cam
 	var sfera := SphereMesh.new()
 	sfera.radial_segments = 8
 	sfera.rings = 4
-	# un materiale per volta, e per ognuno un passo per fotogramma: prima senza ombre (il colore e la profondità),
-	# poi l'ombra di ogni tipo di luce da sola (ogni passo sono pipeline sue: tutte insieme erano 3-10 per materiale,
-	# test_riscaldamento_pipeline del 25 ottobre)
-	for i in _materiali.size():
-		var mi := MeshInstance3D.new()
-		mi.mesh = sfera
-		mi.material_override = _materiali[i]
-		mi.scale = Vector3.ONE * 0.6
-		sv.add_child(mi)
-		await _passi_ombre()
-		if not is_inside_tree():
-			return
-		mi.queue_free()
-		fatti += 1
+	await _disegna_materiali(sv, sfera)
+	if not is_inside_tree():
+		return
 	# la nebbia viola a schermo intero, accesa, e il suo colore sullo schermo (il quad e il ColorRect veri: le pipeline
 	# sono quelle del gioco, non della sfera)
 	var nv := _nebbia_viola()
@@ -191,19 +226,91 @@ func _disegna() -> void:
 		return
 	# gli effetti che compaiono solo con un evento a metà partita (ritocco "scatti" dell'utente del 4 novembre, scelta A;
 	# tests/sonda_primo_uso_effetti.gd): il gorgo dello scarico, il vapore e le medusine, coi loro nodi veri
+	if _tempi:
+		print("riscaldamento a %d ms: _disegna_effetti" % Time.get_ticks_msec())
 	await _disegna_effetti(sv)
 	if not is_inside_tree():
 		return
+	# le scene campione delle squadre (res://riscaldamento/<squadra>/*.tscn)
+	if _tempi:
+		print("riscaldamento a %d ms: _disegna_scene_campione" % Time.get_ticks_msec())
+	await _disegna_scene_campione(sv)
+	if not is_inside_tree():
+		return
+	if _tempi:
+		print("riscaldamento a %d ms: _disegna_campioni_schermo" % Time.get_ticks_msec())
+	await _disegna_campioni_schermo(sv)
+	if not is_inside_tree():
+		return
+	if senza_lei:
+		await get_tree().process_frame
+		sv.queue_free()
+		return
 	# lei dietro gli oblò (mascotte, 25 ottobre) con l'oblò vero: le sue mesh con lo scheletro (le ossa cambiano il
 	# formato dei vertici: la sfera non basta) e quelle dell'oblò (piastra, vetro, vasca), un pezzo per volta
+	if _tempi:
+		print("riscaldamento a %d ms: _disegna_oblo" % Time.get_ticks_msec())
 	await _disegna_oblo(sv)
 	if not is_inside_tree():
 		return
+	if _tempi:
+		print("riscaldamento a %d ms: _disegna_lancia" % Time.get_ticks_msec())
 	await _disegna_lancia(sv)
 	if not is_inside_tree():
 		return
 	await get_tree().process_frame
 	sv.queue_free()
+
+
+## Quanti materiali si disegnano insieme: si parte da uno; se il fotogramma peggiore del gruppo sta sotto
+## [constant MS_SVELTO] il prossimo gruppo ne ha uno in più (al più [constant GRUPPO_MASSIMO]), sopra [constant MS_LENTO]
+## si torna a uno. Su una scheda lenta (o con la cache vuota) resta uno per volta, come prima della 0.7.0.
+const GRUPPO_MASSIMO := 8
+const MS_SVELTO := 20.0
+const MS_LENTO := 40.0
+## Solo per i test: quanto durano per finta i fotogrammi del disegno (ms). Sotto zero, il tempo vero.
+static var ms_finti_test := -1.0
+
+
+static func prossimo_gruppo(gruppo: int, ms: float) -> int:
+	if ms > MS_LENTO:
+		return 1
+	return mini(gruppo + 1, GRUPPO_MASSIMO) if ms < MS_SVELTO else gruppo
+
+
+## I materiali campione su una sfera, a gruppi (vedi [method prossimo_gruppo]), e per ogni gruppo un passo per
+## fotogramma: prima senza ombre (il colore e la profondità), poi l'ombra di ogni tipo di luce da sola (ogni passo sono
+## pipeline sue: tutte insieme erano 3-10 per materiale, test_riscaldamento_pipeline del 25 ottobre).
+func _disegna_materiali(sv: SubViewport, sfera: Mesh) -> void:
+	var i := 0
+	var gruppo := 1
+	while i < _materiali.size():
+		var sfere: Array[MeshInstance3D] = []
+		for m in _materiali.slice(i, i + gruppo):
+			var mi := MeshInstance3D.new()
+			mi.mesh = sfera
+			mi.material_override = m
+			mi.scale = Vector3.ONE * 0.6
+			sv.add_child(mi)
+			sfere.append(mi)
+		var t_m := Time.get_ticks_msec()
+		_peggiore_ms = 0.0
+		await _passi_ombre()
+		if not is_inside_tree():
+			return
+		if _tempi:
+			print("riscaldamento %d (%d insieme): %d ms %s" % [i, sfere.size(), Time.get_ticks_msec() - t_m,
+					", ".join(sfere.map(func(q: MeshInstance3D) -> String: return _nome(q.material_override)))])
+		for mi in sfere:
+			mi.queue_free()
+		i += sfere.size()
+		fatti += sfere.size()
+		gruppo = prossimo_gruppo(gruppo, ms_finti_test if ms_finti_test >= 0.0 else _peggiore_ms)
+
+
+static func _nome(m: Material) -> String:
+	var sh: Shader = (m as ShaderMaterial).shader if m is ShaderMaterial else null
+	return sh.resource_path.get_file() if sh else (m.resource_path.get_file() if m.resource_path else m.get_class())
 
 
 ## La goccia di bava sullo schermo (RisveglioSqualo, shader goccia_schermo) accesa, col filo e la scia, sopra il
@@ -258,6 +365,7 @@ static func riscalda_morte(sv: Viewport, fotogrammi := 2, forza := 1.0) -> void:
 
 
 var _luci: Array[Light3D] = []
+var _camera_prova: Camera3D
 ## Gli effetti a metà partita come li fa il gioco, davanti alla camera del riscaldamento: il gorgo dello scarico
 ## (DrainVortex: un piano con vortex.gdshader), il vapore (Vapore: particelle a cartellone e il volume di nebbia) e le
 ## medusine della piscina a onde (Medusine: due MultiMesh con colori e dati, i loro shader). Senza, al primo uso il
@@ -320,6 +428,7 @@ static func effetti_campione() -> Array[Node3D]:
 		mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		mi.gi_mode = GeometryInstance3D.GI_MODE_DISABLED
 		out.append(mi)
+	out.append_array(SalaNave.campioni())   # la nave viva: pioggia, oblò, granelli, fiato, fasci
 	return out
 
 
@@ -361,6 +470,66 @@ func _disegna_effetti(sv: SubViewport) -> void:
 		n.queue_free()
 
 
+## I campioni che non stanno su una mesh: un cielo per volta nell'ambiente di prova, un elemento dello schermo per volta.
+func _disegna_campioni_schermo(sv: SubViewport) -> void:
+	for percorso in campioni(".tres"):
+		var m := load(percorso) as ShaderMaterial
+		if m == null or _modo(m) == Shader.MODE_SPATIAL:
+			continue
+		pezzo = percorso
+		var n: Node
+		if _modo(m) == Shader.MODE_SKY:
+			var env := Environment.new()
+			env.background_mode = Environment.BG_SKY
+			env.ambient_light_source = Environment.AMBIENT_SOURCE_SKY
+			env.sky = Sky.new()
+			env.sky.sky_material = m
+			_camera_prova.environment = env
+		elif _modo(m) == Shader.MODE_CANVAS_ITEM:
+			var r := ColorRect.new()
+			r.size = Vector2(sv.size)
+			r.material = m
+			n = r
+			sv.add_child(r)
+		for i in 3:
+			await get_tree().process_frame
+			if not is_inside_tree():
+				return
+		_camera_prova.environment = null
+		if n:
+			n.queue_free()
+		_tenuti.append(m)
+
+
+func _disegna_scene_campione(sv: SubViewport) -> void:
+	for percorso in campioni(".tscn"):
+		pezzo = percorso
+		var scena := load(percorso) as PackedScene
+		if scena == null:
+			continue
+		var n := scena.instantiate() as Node3D
+		if n == null:
+			continue
+		for l in _luci:
+			l.visible = false
+		sv.add_child(n)
+		for g in n.find_children("*", "GPUParticles3D", true, false):
+			(g as GPUParticles3D).emitting = true
+		await get_tree().process_frame
+		for l in _luci:
+			l.visible = true
+			await get_tree().process_frame
+			if not is_inside_tree():
+				return
+		await _passi_ombre()
+		if not is_inside_tree():
+			return
+		# (i suoi materiali tenuti per la partita, come gli altri)
+		for m: Material in MaterialiUsati.di(n).values():
+			_tenuti.append(m)
+		n.queue_free()
+
+
 ## Il pezzo dell'oblò che si sta disegnando (per i test: dove cadono le pipeline).
 var pezzo := ""
 
@@ -374,7 +543,9 @@ func _passi_ombre() -> void:
 			_luci[k - 1].shadow_enabled = true
 			if k > 1:
 				_luci[k - 2].shadow_enabled = false
+		var t0 := Time.get_ticks_usec()
 		await get_tree().process_frame
+		_peggiore_ms = maxf(_peggiore_ms, (Time.get_ticks_usec() - t0) / 1000.0)
 		if not is_inside_tree():
 			return
 	_luci[-1].shadow_enabled = false
@@ -481,6 +652,15 @@ func _disegna_oblo(sv: SubViewport) -> void:
 			return
 		if is_instance_valid(gi):
 			gi.visible = false
+	# e alla fine tutti insieme: la pelle di lei lascia passare la luce (SSS), e quando entra in vista il motore disegna con altre
+	# pipeline anche l'oblò che le sta attorno
+	pezzo = "oblò: tutto insieme"
+	for gi in pezzi:
+		if is_instance_valid(gi):
+			gi.visible = true
+	await _passi_ombre()
+	if not is_inside_tree():
+		return
 	o.queue_free()
 
 
@@ -496,7 +676,7 @@ const LANCIA := "res://scenes/player/lance/lancia_c1.tscn"
 func _disegna_lancia(sv: SubViewport) -> void:
 	if not ResourceLoader.exists(LANCIA):
 		return
-	if ResourceLoader.load_threaded_request(LANCIA, "PackedScene") != OK:
+	if Game.carica_in_thread(LANCIA, "PackedScene") != OK:
 		return
 	while ResourceLoader.load_threaded_get_status(LANCIA) == ResourceLoader.THREAD_LOAD_IN_PROGRESS:
 		await get_tree().process_frame
@@ -678,6 +858,10 @@ static func _fuori_vista(radice: Node3D) -> Dictionary:
 			primo = false
 	# se la zona esce dalla scena a metà (la morte mentre si disegna: la sala si libera), gli strati tornano subito,
 	# coi nodi ancora nella scena; la coroutine poi trova la zona uscita e si ferma
+	# (chi si disegna due volte di fila, come il bambino che si affaccia, ha ancora il collegamento del giro di prima)
+	for c in radice.tree_exiting.get_connections():
+		if (c["callable"] as Callable).get_method() == &"_rimetti":
+			radice.tree_exiting.disconnect(c["callable"])
 	radice.tree_exiting.connect(_rimetti.bind(radice, stato), CONNECT_ONE_SHOT)
 	return stato
 

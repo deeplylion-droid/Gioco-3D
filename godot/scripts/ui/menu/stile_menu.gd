@@ -39,7 +39,9 @@ static func barlow(forte := false) -> Font:
 static func tema() -> Theme:
 	if _cache.has("tema"):
 		return _cache["tema"]
+	# (parte dal tema di tutto il gioco, TreMani: qui cambiano solo le voci grandi del titolo e la barra)
 	var t := Theme.new()
+	t.merge_with(TreMani.tema())
 	t.default_font = _BARLOW
 	t.default_font_size = 19
 	t.set_color("font_color", "Label", TESTO)
@@ -53,11 +55,11 @@ static func tema() -> Theme:
 	t.set_stylebox("focus", "Button", _stile_scelta())
 	t.set_font("font", "Button", oswald(400, 3))
 	t.set_font_size("font_size", "Button", 30)
-	t.set_color("font_color", "Button", TESTO_VOCE)
+	t.set_color("font_color", "Button", TreMani.CREMA)
 	t.set_color("font_hover_color", "Button", Color.WHITE)
 	t.set_color("font_focus_color", "Button", Color.WHITE)
-	t.set_color("font_pressed_color", "Button", ROSSO.lightened(0.45))
-	t.set_color("font_hover_pressed_color", "Button", ROSSO.lightened(0.45))
+	t.set_color("font_pressed_color", "Button", TreMani.accento().lightened(0.45))
+	t.set_color("font_hover_pressed_color", "Button", TreMani.accento().lightened(0.45))
 	t.set_color("font_disabled_color", "Button", TESTO_SPENTO)
 	# Barra di avanzamento sottile, color acqua.
 	var fondo_barra := StyleBoxFlat.new()
@@ -133,7 +135,8 @@ static func etichetta(testo: String, font: Font, dimensione: int, colore := TEST
 	var l := Label.new()
 	l.text = testo
 	l.add_theme_font_override("font", font)
-	l.add_theme_font_size_override("font_size", dimensione)
+	# (i titoli non crescono: a 150% i testi piccoli diventano grandi, non grandissimi)
+	l.add_theme_font_size_override("font_size", TreMani.misura(dimensione) if dimensione < 30 else dimensione)
 	l.add_theme_color_override("font_color", colore)
 	return l
 
@@ -156,10 +159,12 @@ static func sfumatura(colori: PackedColorArray, posizioni: PackedFloat32Array, l
 static func _stile_scelta() -> StyleBoxTexture:
 	var s := StyleBoxTexture.new()
 	s.texture = sfumatura(
-		PackedColorArray([ROSSO, ROSSO, Color(ROSSO, 0.3), Color(ROSSO, 0.07), Color(ROSSO, 0.0)]),
+		PackedColorArray([Color.WHITE, Color.WHITE, Color(1, 1, 1, 0.26), Color(1, 1, 1, 0.06), Color(1, 1, 1, 0.0)]),
 		PackedFloat32Array([0.0, 0.014, 0.018, 0.5, 1.0]), 512)
 	s.content_margin_left = 30
 	s.content_margin_right = 18
 	s.content_margin_top = 3
 	s.content_margin_bottom = 5
+	# ottone finché la nave è viva, rosso dopo il blackout, come tutto il resto (TreMani)
+	TreMani.segui_accento(s, &"modulate_color")
 	return s

@@ -45,7 +45,9 @@ signal mix_changed(mix: Dictionary)
 @export_range(0.0, 1.0) var fill := 0.0:
 	set(value):
 		var v := clampf(value, 0.0, 1.0)
-		if is_equal_approx(v, fill):
+		# (vuota vuol dire zero: un residuo «quasi uguale» a zero non si toglieva mai, e il portello della piscina, che
+		# aspetta la vasca asciutta, restava chiuso)
+		if v == fill or (is_equal_approx(v, fill) and v > 0.0):
 			return
 		fill = v
 		_update_water()

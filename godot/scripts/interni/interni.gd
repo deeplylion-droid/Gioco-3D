@@ -25,6 +25,15 @@ const LUCE_EMERGENZA_SCRIPT := preload("res://addons/grafica/luce_emergenza.gd")
 ## Secondi delle docce che si aprono da sole.
 @export var durata_docce := 6.0
 
+## Il cancelletto fra lo scafo e gli spogliatoi è aperto: si passa di lì come nella 0.6.1, e le cabine sono una strada in più.
+## Falso: il cancelletto è chiuso e si passa solo dalle cabine (docs/visione/reparti/interni.md, intervento 4).
+@export var strada_vecchia := true
+## Le parti nuove che possono fermare chi gioca, spente finché non sono provate in partita dentro la sala: il regalo da
+## scartare, la lampada della vaschetta che muore, la saracinesca che si inceppa e poi cade.
+@export var regalo_attivo := false
+@export var vaschetta_muore := false
+@export var serranda_cade := false
+
 @onready var ambienti: Node3D = $Ambienti
 @onready var corridoio: Node3D = $Ambienti/Corridoio
 @onready var spogliatoi: Node3D = $Ambienti/Spogliatoi
@@ -48,13 +57,18 @@ var _tornello_in_giro := false
 
 
 func _ready() -> void:
+	# le cose delle altre squadre, a zona pronta (innesti/LEGGIMI.md)
+	Innesti.monta_dopo(self, &"interni")
 	add_to_group(&"persist")
 	MaterialiInterni.applica(ambienti)
+	KitInterni.applica(ambienti, global_position)
 	MaterialiInterni.metti_decal(self)
 	_prepara_ambienti()
 	_rastrelliera()
 	_prepara_luci()
+	KitInterni.accendi(self)
 	_prepara_docce()
+	KitInterni.meccanismi(self, ambienti)
 	pulsante_tornello.pressed.connect(_sblocca_tornello)
 	passaggio_tornello.body_entered.connect(_on_passaggio_tornello)
 	trigger_docce.body_entered.connect(_on_trigger_docce)
@@ -380,7 +394,9 @@ func _prepara_luci() -> void:
 	for tubo in ambienti.find_children("*_tubo_sfarfalla", "MeshInstance3D", true, false):
 		var neon: Node3D = NEON_SCRIPT.new()
 		neon.name = String(tubo.name).replace("_tubo_sfarfalla", "_neon")
-		neon.set(&"modalita", 1)          # SFARFALLA
+		# SFARFALLA; quello degli spogliatoi è MORENTE: quasi sempre spento, ogni tanto ci prova. La stanza si legge con la
+		# lampada dello stanzino, il vapore delle docce e il bianco in fondo; accesa fissa era un verde piatto (25 dicembre)
+		neon.set(&"modalita", 3 if String(neon.name).begins_with("neon_spogliatoi") else 1)
 		neon.set(&"colore", Color(0.78, 1.0, 0.9))
 		# Il Neon va montato completo (tubo del modello + luce) PRIMA di entrare nella scena:
 		# se entra vuoto si costruisce da solo un'altra plafoniera con un'altra luce (neon doppi)
@@ -469,7 +485,7 @@ func apri_docce(aperte: bool) -> void:
 
 
 func _on_trigger_docce(body: Node3D) -> void:
-	if _docce_fatte or not body is Player:
+	if _docce_fatte or not body is Player or has_node(^"DocceNote"):   # (col kit le docce le conduce DocceNote)
 		return
 	_docce_fatte = true
 	apri_docce(true)

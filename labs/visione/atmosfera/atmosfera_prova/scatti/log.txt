@@ -1,0 +1,16 @@
+SCATTO ovest_prima
+SCATTO ovest_dopo
+SCATTO ovest_giu
+SCATTO ovest_lampo
+SCATTO ingresso_lampo
+SCATTO vasca_a
+SCATTO vasca_b
+SCATTO oblo_disegno
+SCATTO pavimento_lampo
+SCATTO pavimento_ombra
+SCATTO buco_buio
+SCATTO buco_lampo
+
+real	13m56.286s
+user	2m30.166s
+sys	0m3.629s

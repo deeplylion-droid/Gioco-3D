@@ -1,0 +1,13 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://shaders/pozze/visita_schermo.gdshader" id="1_47qa8"]
+
+[resource]
+resource_name = "campione"
+shader = ExtResource("1_47qa8")
+shader_parameter/liquido = null
+shader_parameter/sale = null
+shader_parameter/denso = null
+shader_parameter/pollice = null
+shader_parameter/tempo = null
+shader_parameter/pelle = null

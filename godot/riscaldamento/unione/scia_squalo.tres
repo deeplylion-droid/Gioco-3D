@@ -1,0 +1,15 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://shaders/creature/scia_squalo.gdshader" id="1_qiylt"]
+
+[resource]
+resource_name = "campione"
+render_priority = 0
+shader = ExtResource("1_qiylt")
+shader_parameter/forza = null
+shader_parameter/colore = null
+shader_parameter/luce = null
+shader_parameter/collare = null
+shader_parameter/baffi = null
+shader_parameter/testa = null
+shader_parameter/lunghezza = null

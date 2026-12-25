@@ -27,5 +27,7 @@ func _run() -> void:
 	print("memoria ", OS.get_static_memory_usage() / 1048576, " MB")
 	var look := scena.get_node(^"LuciSala")
 	Grafica.imposta("gi", 1)
+	var tolti := Superfici.per_cottura(scena)   # VoxelGI legge gli ShaderMaterial come bianchi
 	look.call(&"cuoci_gi")
+	Superfici.fine_cottura(tolti)
 	get_tree().quit()

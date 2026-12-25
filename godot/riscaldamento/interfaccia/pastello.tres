@@ -1,0 +1,11 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://shaders/ui/pastello.gdshader" id="1_rixpp"]
+
+[resource]
+resource_name = "campione"
+shader = ExtResource("1_rixpp")
+shader_parameter/traccia = null
+shader_parameter/via = null
+shader_parameter/mano = null
+shader_parameter/buio = null

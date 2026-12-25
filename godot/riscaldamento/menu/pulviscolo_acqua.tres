@@ -1,0 +1,13 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://shaders/menu/pulviscolo_acqua.gdshader" id="1_bnnlw"]
+
+[resource]
+resource_name = "campione"
+render_priority = 0
+shader = ExtResource("1_bnnlw")
+shader_parameter/luce = null
+shader_parameter/rosa = null
+shader_parameter/freddo = null
+shader_parameter/pelo = null
+shader_parameter/forza = null

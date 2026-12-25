@@ -29,6 +29,7 @@ func _ready() -> void:
 
 
 func _run() -> void:
+	Audio.Statua.ritmo_mani = false      # (qui il tamburo del 28 ottobre; le mani: tests/audio/test_due_ritmi.gd)
 	Game.pause_on_focus_loss = false
 	var classe_statua = (Audio.get_script() as GDScript).get(&"Statua")
 	check((Catalogo.SUONI.get(CUORE, []) as Array).size() == 5 and (Catalogo.SUONI.get(RITMO, []) as Array).size() == 6,

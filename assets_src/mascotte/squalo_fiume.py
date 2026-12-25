@@ -231,7 +231,74 @@ def pose_morso(arm, t):
                    apri=(APERTA + 6.0 * scatto) * (1.0 - chiudi) - 4.0 * chiudi, periodo=T_ATTACCO, dritto=1.0)
 
 
+# ---------------------------------------------------------------- le pose del bagnino nel fiume (visione «bambini e squalo», 8, e
+# risalita_fiume.md, 5 e 6). L'origine resta sul pelo dell'acqua; guarda verso -Y (nel gioco +Z).
+GINOCCHIA = 0.46      # in piedi: l'acqua gli arriva qui (m sopra i piedi)
+
+
+def membra(arm, bracci):
+    """le braccia nelle direzioni date: {'L': (braccio, avambraccio, mano), ...}"""
+    for s, (a, b, c) in bracci.items():
+        dirigi(arm, f'braccio.{s}', a); dirigi(arm, f'avambraccio.{s}', b); dirigi(arm, f'mano.{s}', c)
+
+
+def in_piedi(arm, t, periodo, chino=0.0, giu=0.0):
+    """in piedi nell'acqua alle ginocchia: respira, il peso va piano da una parte all'altra, la coda ondeggia sotto il pelo"""
+    azzera(arm); u = 2 * math.pi * t / periodo
+    piazza(arm, chino, -GINOCCHIA - giu + 0.008 * math.sin(2 * u), lato=0.02 * math.sin(u))
+    ruota(arm, 'petto', (1, 0, 0), 1.6 * math.sin(2 * u))
+    for i, n in enumerate(('coda1', 'coda2', 'coda3')): dirigi(arm, n, (0.22 * math.sin(u - 0.7 * i), 1.0, -0.75))
+    return u
+
+
+def pose_in_piedi(arm, t):
+    # le braccia lungo i fianchi, la testa piegata di lato: controlla che respiri
+    u = in_piedi(arm, t, 5.0, chino=-14.0)
+    membra(arm, {'L': ((.30, -.10, -1), (.10, -.30, -1), (.02, -.25, -1)), 'R': ((-.30, -.10, -1), (-.10, -.30, -1), (-.02, -.25, -1))})
+    ruota(arm, 'collo', (1, 0, 0), 8.0); ruota(arm, 'testa', (0, 1, 0), 17.0 + 2.0 * math.sin(u)); ruota(arm, 'testa', (1, 0, 0), 8.0); bocca(arm, 3.0 + 3.0 * math.sin(2 * u))
+
+
+def pose_voltato(arm, t):
+    # di spalle (nel gioco lo si gira di 180 gradi): la testa si volta oltre la spalla sinistra e ti cerca con un occhio solo
+    u = in_piedi(arm, t, 5.0, chino=-14.0)
+    membra(arm, {'L': ((.30, -.10, -1), (.10, -.30, -1), (.02, -.25, -1)), 'R': ((-.30, -.10, -1), (-.10, -.30, -1), (-.02, -.25, -1))})
+    ruota(arm, 'spina', (0, 0, 1), 22.0); ruota(arm, 'petto', (0, 0, 1), 24.0); ruota(arm, 'collo', (0, 0, 1), 26.0); ruota(arm, 'testa', (0, 0, 1), 34.0 + 3.0 * math.sin(u)); bocca(arm, 4.0)
+
+
+def pose_braccia_aperte(arm, t):
+    # nella bocca del ramo: largo quanto il passaggio, gli artigli verso di te
+    u = in_piedi(arm, t, 4.0, chino=-8.0); k = 0.05 * math.sin(u)
+    membra(arm, {'L': ((1, -.25, .12 + k), (.75, -.62, .30 + k), (.35, -1, .10)), 'R': ((-1, -.25, .12 - k), (-.75, -.62, .30 - k), (-.35, -1, .10))})
+    ruota(arm, 'collo', (1, 0, 0), 10.0); ruota(arm, 'testa', (1, 0, 0), 6.0); bocca(arm, 26.0 + 4.0 * math.sin(2 * u))
+
+
+# La mano sul bordo della ciambella: dove stanno gli artigli (m: x di lato, avanti, sopra il pelo). Il gioco mette lo squalo così che
+# questo punto cada sul bordo; nel JSON è 'mano_bordo'.
+MANO_BORDO = [None]
+
+
+def pose_mano(arm, t):
+    # sotto, dritto nell'acqua: fuori escono solo l'avambraccio, la mano che tira e, a tratti, un occhio
+    u = 2 * math.pi * t / 4.0; azzera(arm); tira = 0.5 + 0.5 * math.sin(u)
+    piazza(arm, -6.0, -1.72 + 0.10 * tira)
+    corpo_in_acqua(arm, t, battito=0.6, testa_su=18.0, periodo=2.0, dritto=1.0)
+    membra(arm, {'L': ((.35, -.55, .85), (.06, -.72 - .06 * tira, .75), (.0, -1, -.42 - .10 * tira))})
+    ruota(arm, 'testa', (0, 1, 0), 24.0); ruota(arm, 'testa', (0, 0, 1), -10.0)
+
+
+def pose_unghie(arm, t):
+    # dietro la chiusa calata: tutte e due le mani in cima alla lamiera (1,71 m sul pelo), le unghie che cercano
+    u = in_piedi(arm, t, 3.0, chino=-20.0, giu=0.25); k = 0.06 * math.sin(u); q = 0.06 * math.sin(u + 2.0)
+    membra(arm, {'L': ((.28, -.45, .95), (.02, -.35, 1), (.0 + k, -1, -.30 + k)), 'R': ((-.28, -.45, .95), (-.02, -.35, 1), (.0 + q, -1, -.30 + q))})
+    ruota(arm, 'testa', (1, 0, 0), -14.0); bocca(arm, 14.0 + 8.0 * math.sin(2 * u))
+
+
 ANIMAZIONI = {
+    'fiume_in_piedi': (5.0, True, pose_in_piedi),
+    'fiume_voltato': (5.0, True, pose_voltato),
+    'fiume_braccia_aperte': (4.0, True, pose_braccia_aperte),
+    'fiume_mano': (4.0, True, pose_mano),
+    'fiume_unghie': (3.0, True, pose_unghie),
     'fiume_nuota': (T_NUOTA, True, pose_nuota),
     'fiume_emerge': (T_EMERGE, False, pose_emerge),
     'fiume_attacco': (T_ATTACCO, True, pose_attacco),
@@ -240,6 +307,7 @@ ANIMAZIONI = {
 }
 # chi può stare sopra il pelo in ogni animazione
 FUORI_PERMESSO = {
+    'fiume_in_piedi': 'tutto', 'fiume_voltato': 'tutto', 'fiume_braccia_aperte': 'tutto', 'fiume_mano': 'tutto', 'fiume_unghie': 'tutto',
     'fiume_nuota': 'pinna',
     'fiume_emerge': 'testa',
     'fiume_attacco': 'testa',
@@ -345,7 +413,9 @@ def main():
             if controlla:
                 co = pelle.ora()
                 sopra = co[:, 2] > 0.0
-                if FUORI_PERMESSO[nome] == 'pinna':
+                if FUORI_PERMESSO[nome] == 'tutto':
+                    male = np.zeros(len(co), bool)
+                elif FUORI_PERMESSO[nome] == 'pinna':
                     male = sopra & ~pelle.pinna
                 else:
                     male = sopra & ~np.isin(pelle.osso, TESTA + ('spina', 'petto', 'clavicola.L', 'clavicola.R')) & ~pelle.pinna
@@ -361,11 +431,15 @@ def main():
         fn(arm, MORSO_T if nome == 'fiume_morso' else 0.0)
         b = arm.matrix_world @ arm.pose.bones['bocca'].head
         dati['animazioni'][nome] = {'durata': durata, 'ciclo': ciclo, 'bocca': [round(b.x, 3), round(b.y, 3), round(b.z, 3)]}
+        if nome in ('fiume_mano', 'fiume_unghie'):
+            m_ = arm.matrix_world @ arm.pose.bones['mano.L'].tail
+            dati['animazioni'][nome]['mano'] = [round(m_.x, 3), round(m_.y, 3), round(m_.z, 3)]
+            print('MANO', nome, dati['animazioni'][nome]['mano'])
         print('ANIMAZIONE %s: %d fotogrammi' % (nome, n + 1) + ('; fuori dall acqua senza permesso in %d fotogrammi%s' % (fuori_male, (' (' + dove + ')') if dove else '') if controlla else ''), flush=True)
     arm.animation_data.action = bpy.data.actions['fiume_nuota']
     # esporta: lo scheletro e la pelle, solo le animazioni del fiume
     for o in bpy.context.scene.objects:
-        o.select_set(o in (mesh, arm))
+        o.select_set(o in (mesh, arm) or 'costume' in o.name)      # (anche i calzoncini, il salvagente, il cordino, le palpebre)
     bpy.context.view_layer.objects.active = arm
     bpy.ops.export_scene.gltf(filepath=USCITA, export_format='GLB', use_selection=True,
                               export_image_format='NONE', export_yup=True,
@@ -376,5 +450,26 @@ def main():
     print('ESPORTATO', USCITA, os.path.getsize(USCITA) // 1024, 'KB', flush=True)
 
 
+PROV = os.path.join(bpy.app.tempdir, 'pf.png')
+
+
+def provino(uscita):
+    """un foglio con le pose nuove viste da seduto sulla ciambella e di lato, con un piano semitrasparente per il pelo"""
+    from PIL import Image
+    arm, mesh = carica(); azzera(arm); m0 = (arm.matrix_world @ arm.pose.bones['mento_punta'].head).z; bocca(arm, 20.0)
+    if (arm.matrix_world @ arm.pose.bones['mento_punta'].head).z > m0: SEGNO_BOCCA[0] = -1.0
+    sc = bpy.context.scene; sc.render.engine = 'CYCLES'; sc.cycles.samples = 8; sc.cycles.use_denoising = True; sc.render.resolution_x = 380; sc.render.resolution_y = 380
+    sc.world = bpy.data.worlds.new('w'); sc.world.use_nodes = True; sc.world.node_tree.nodes['Background'].inputs[1].default_value = 1.0
+    l = bpy.data.objects.new('l', bpy.data.lights.new('l', 'POINT')); l.data.energy = 220; l.location = (1.5, -2.5, 2.6); sc.collection.objects.link(l)
+    bpy.ops.mesh.primitive_plane_add(size=14); w = bpy.context.object; mt = bpy.data.materials.new('acqua'); mt.use_nodes = True; b = mt.node_tree.nodes['Principled BSDF']; b.inputs['Base Color'].default_value = (.01, .03, .03, 1); b.inputs['Roughness'].default_value = .1; w.data.materials.append(mt)
+    cam = bpy.data.objects.new('c', bpy.data.cameras.new('c')); sc.collection.objects.link(cam); sc.camera = cam; cam.data.lens = 28
+    nomi = ['fiume_in_piedi', 'fiume_voltato', 'fiume_braccia_aperte', 'fiume_mano', 'fiume_unghie']; g = Image.new('RGB', (380 * 5, 760))
+    for i, n in enumerate(nomi):
+        ANIMAZIONI[n][2](arm, .6)
+        for j, (pos, tgt) in enumerate((((.3, -3.0, .85), (0, 0, .75)) if n != 'fiume_voltato' else ((.9, 3.0, .85), (0, 0, .9)), ((3.2, -1.4, 1.1), (0, -.2, .7)))):
+            cam.location = pos; cam.rotation_euler = (Vector(tgt) - Vector(pos)).to_track_quat('-Z', 'Y').to_euler(); sc.render.filepath = PROV; bpy.ops.render.render(write_still=True); g.paste(Image.open(PROV).convert('RGB'), (380 * i, 380 * j))
+    g.save(uscita, quality=90)
+
+
 if __name__ == '__main__':
-    main()
+    provino(sys.argv[sys.argv.index('provino') + 1]) if 'provino' in sys.argv else main()

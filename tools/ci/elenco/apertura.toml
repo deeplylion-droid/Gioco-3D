@@ -1,0 +1,13 @@
+# Squadra apertura: il copione, la traversata, la soglia della sala.
+
+[[test]]
+nome = "Test del copione dell'apertura (tempi in ordine, primo comando e primo passo entro i limiti)"
+file = "apertura/test_copione.gd"
+
+[[test]]
+nome = "Test della traversata (tutto torna com'era, anche interrotta a metà)"
+file = "apertura/test_traversata.gd"
+
+[[test]]
+nome = "Test della soglia: la traversata nella sala vera, coi comandi sempre al giocatore"
+file = "apertura/test_soglia.gd"

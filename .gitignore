@@ -13,3 +13,4 @@ __pycache__/
 # temporanei
 *.tmp
 /tmp/
+godot/tests/banco_sala_tmp.tscn*

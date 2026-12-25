@@ -67,7 +67,7 @@ func _run() -> void:
 	print("2. Dalla sala pompe, nel thread")
 	await _risveglio()
 	check(ris.get(&"fiume") == null, "dopo il risveglio, senza checkpoint della sala pompe, ancora no")
-	GameState.capture_snapshot("prova_sala_pompe", 6, p.global_transform)
+	GameState.capture_snapshot("prova_sala_pompe", 60, p.global_transform)
 	var f := 0
 	while ris.get(&"fiume") == null and f < 60 * 60:
 		await get_tree().process_frame
@@ -96,12 +96,12 @@ func _run() -> void:
 	par.call(&"gira")
 	await _secondi(0.2)
 	var girata: Dictionary = par.call(&"save_state")
-	GameState.capture_snapshot("prova_serranda", 16, p.global_transform)
+	GameState.capture_snapshot("prova_serranda", 160, p.global_transform)
 	p.teleport(Vector3(0, 0, 0), 0.0, 0.0)
 	await _secondi(0.5)
 	check(ris.get(&"fiume") == null and not ris.has_node(^"Fiume"), "lontano, oltre il magazzino, le stanze si scaricano")
 	check(fondo.visible and not AttesaZone.e_pronta(&"risalita"), "e il fondo nero torna nel vano")
-	GameState.capture_snapshot("prova_area_bimbi", 17, p.global_transform)
+	GameState.capture_snapshot("prova_area_bimbi", 170, p.global_transform)
 	var oggetti: Dictionary = GameState.snapshot.get("objects", {})
 	check(oggetti.get(chiave) == girata, "l'istantanea senza le stanze ha lo stato della paratia (%s)" % str(oggetti.get(chiave)))
 	p.teleport((ris.get_node(^"Marker/PortaFiume") as Node3D).global_position, 0.0, 0.0)

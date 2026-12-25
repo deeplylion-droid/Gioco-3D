@@ -1,0 +1,6 @@
+modo=vivo scena=presa stato=furiosa anim=fauce_apre t=0.95 d=0.75 uscita=p4_fauce gola=1.2
+modo=oggi scena=occhio d=0.55 uscita=p4_occhio_oggi
+modo=vivo scena=occhio stato=curiosa d=0.55 uscita=p4_occhio_curiosa riflesso=adulto n=7
+modo=vivo scena=occhio stato=tenera d=0.55 uscita=p4_occhio_bambino riflesso=bambino n=7
+modo=vivo scena=occhio stato=tenera d=0.55 uscita=p4_occhio_dietro riflesso=dietro n=7
+modo=vivo scena=viso stato=affamata uscita=p4_viso

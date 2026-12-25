@@ -1,0 +1,7 @@
+config_version=5
+[application]
+config/name="banco_tecnica"
+run/main_scene="res://banco.tscn"
+config/features=PackedStringArray("4.7", "Forward Plus")
+[rendering]
+occlusion_culling/use_occlusion_culling=true

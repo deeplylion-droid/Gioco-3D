@@ -35,6 +35,7 @@ var abbassata := false
 var _leva: Node3D
 var _riposo := Transform3D.IDENTITY
 var _acqua := 0.0
+var _bersaglio: WaterHitbox
 var _t := 1.0
 var _sbattuta := 0.0
 
@@ -58,6 +59,10 @@ func _ready() -> void:
 	cs.position = centro_bersaglio
 	hit.add_child(cs)
 	hit.water_hit.connect(_on_water_hit)
+	_bersaglio = hit
+	var risposta := RispostaBersaglio.new()   # (meccaniche: nota che sale e corona; la leva si muove già da sé)
+	risposta.suono_scatto = &""
+	hit.add_child(risposta)
 
 
 static func _togli_collisione(n: Node) -> void:
@@ -79,6 +84,7 @@ func _on_water_hit(amount: float, _point: Vector3, _direction: Vector3) -> void:
 		_sbattuta = 0.25
 		return
 	_acqua += amount
+	_bersaglio.dichiara(_acqua / maxf(litri_per_tirarla, 0.001))
 	if _acqua >= litri_per_tirarla:
 		tira()
 

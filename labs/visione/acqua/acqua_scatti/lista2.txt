@@ -1,0 +1,3 @@
+res://prove/prova_acqua.tscn -- --out=/tmp/claude-0/s/039842774802/scratchpad/acqua_scatti/p2 --quali=oggi,calma,presenza,arrivo,fiato
+res://prove/prova_acqua.tscn -- --out=/tmp/claude-0/s/039842774802/scratchpad/acqua_scatti/v2 --quali=oggi,calma,presenza,arrivo,fiato --vicino
+res://prove/prova_riflesso.tscn -- --out=/tmp/claude-0/s/039842774802/scratchpad/acqua_scatti/r1

@@ -33,6 +33,9 @@ uniform sampler2D base_albedo : source_color, filter_linear_mipmap_anisotropic, 
 uniform sampler2D base_normal : hint_normal, filter_linear_mipmap_anisotropic, repeat_enable;
 uniform sampler2D base_rough : hint_roughness_g, filter_linear_mipmap_anisotropic, repeat_enable;
 uniform bool pannelli = true;
+// quote (nel mondo, m) dei pavimenti di questa mesh: l'altezza di zoccolo, colature e tubi si misura dal più alto che
+// sta sotto il punto. Quattro valori, ripetuti se sono meno. Tutti a 0 (di serie): l'altezza è quella del mondo, come prima
+instance uniform vec4 piani = vec4(0.0);
 
 varying vec3 pos_mondo;
 varying vec3 norm_mondo;
@@ -58,7 +61,13 @@ float rum3(vec3 p) {
 void fragment() {
 	vec2 uv = UV + sposta_uv;
 	vec3 p = pos_mondo;
-	float altezza = p.y;
+	// (5 cm di tolleranza: il pavimento stesso sta sul suo piano)
+	vec4 sotto = mix(vec4(-1e4), piani, lessThanEqual(piani, vec4(p.y + 0.05)));
+	float piano = max(max(sotto.x, sotto.y), max(sotto.z, sotto.w));
+	if (piano < -9e3) {
+		piano = min(min(piani.x, piani.y), min(piani.z, piani.w));
+	}
+	float altezza = p.y - piano;
 	// --- dove si scrosta
 	float n_det = rum3(p * 0.9);
 	float n_big = rum3(p * 0.18 + 13.1);
@@ -134,7 +143,7 @@ void fragment() {
 	float giu_f = smoothstep(0.5, 0.9, -norm_mondo.y);
 	float ms = rum3(p * 0.28 + 11.0);
 	float macchia = smoothstep(0.58, 0.66, ms) * giu_f;
-	float anello = exp(-pow((ms - 0.6) / 0.012, 2.0)) * giu_f;
+	float anello = exp(-(((ms - 0.6) / 0.012) * ((ms - 0.6) / 0.012))) * giu_f;
 	alb = mix(alb, alb * vec3(0.6, 0.5, 0.36), macchia * 0.7);
 	alb *= 1.0 - anello * 0.45;
 	// --- sporco e umidità vicino al pavimento

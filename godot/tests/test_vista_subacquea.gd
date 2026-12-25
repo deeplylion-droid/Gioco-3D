@@ -28,6 +28,8 @@ var _eff: UnderwaterEffect
 
 
 func _ready() -> void:
+	# (questo test è dei tubi di prima, con la scivolata fisica; i tubi lunghi: tests/serpentone/)
+	Engine.set_meta(&"serpentone_spento", true)
 	Engine.set_meta(&"precarica_torre_spento", true)
 	Engine.set_meta(&"risalita_subito", true)
 	_run.call_deferred()

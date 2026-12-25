@@ -71,6 +71,9 @@ func _physics_process(delta: float) -> void:
 	angular_speed = maxf(0.0, angular_speed - (angular_speed * friction + static_friction) * delta)
 	_rotor.rotate_object_local(Vector3.BACK, angular_speed * delta)
 	var e := clampf(angular_speed / nominal_angular_speed, 0.0, 1.0)
+	# (la corona del mirino: quanto manca perché dia energia)
+	if not jammed:
+		_hitbox.dichiara(1.0 if powered else e / maxf(power_on_threshold, 0.01))
 	if absf(e - energy) > 0.0005:
 		energy = e
 		energy_changed.emit(energy)

@@ -1,0 +1,55 @@
+{
+ "_": "Scritto da assets_src/audio/genera_nascosta.py. sotto_db: quanto abbassare il canto perché la pioggia lo copra sempre; frasi: gli istanti (s) delle sei note e del posto della settima.",
+ "durata": 40.0,
+ "sotto_db": -24.99,
+ "frasi": [
+  {
+   "note": [
+    1.5,
+    2.169,
+    2.838,
+    3.507,
+    4.176,
+    4.845
+   ],
+   "settima": 6.183,
+   "ci_prova": false
+  },
+  {
+   "note": [
+    8.783,
+    9.452,
+    10.121,
+    10.79,
+    11.459,
+    12.128
+   ],
+   "settima": 13.466,
+   "ci_prova": false
+  },
+  {
+   "note": [
+    16.066,
+    16.735,
+    17.404,
+    18.073,
+    18.742,
+    19.411
+   ],
+   "settima": 20.749,
+   "ci_prova": true
+  },
+  {
+   "note": [
+    25.356,
+    26.025,
+    26.694,
+    27.363,
+    28.032,
+    28.701
+   ],
+   "settima": 30.039,
+   "ci_prova": false
+  }
+ ]
+}

@@ -1,0 +1,14 @@
+[remap]
+
+importer="glsl"
+type="RDShaderFile"
+uid="uid://hwo7vrj6iuw2"
+path="res://.godot/imported/scia_camera.glsl-12d5c3f7120455bfe826356458e7b73c.res"
+
+[deps]
+
+source_file="res://addons/grafica/lente/scia_camera.glsl"
+dest_files=["res://.godot/imported/scia_camera.glsl-12d5c3f7120455bfe826356458e7b73c.res"]
+
+[params]
+

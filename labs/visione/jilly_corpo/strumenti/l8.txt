@@ -1,0 +1,9 @@
+modo=oggi scena=lontano t=0.4 d=14 uscita=p8_lontano_oggi
+modo=vivo scena=lontano t=0.4 d=14 stato=furiosa uscita=p8_lontano
+modo=oggi scena=lontano t=0.4 d=5 uscita=p8_medio_oggi
+modo=vivo scena=lontano t=0.4 d=5 stato=furiosa uscita=p8_medio
+modo=oggi scena=fossa uscita=p8_fossa_oggi cz=3.6
+modo=vivo scena=fossa stato=curiosa uscita=p8_fossa cz=3.6
+modo=vivo scena=viso campana=1 guanti=6 stato=curiosa uscita=p8_guanti fase=0.25 via=Medusa_Interno
+modo=vivo scena=presa stato=affamata anim=fauce_apre t=0.02 d=0.6 giu=0.20 uscita=p8_denti gola=0.0 s_denti_sotto=1 s_vene=0.6 s_crepe=0.85
+modo=vivo scena=presa stato=furiosa anim=fauce_apre t=0.95 d=0.62 giu=0.27 uscita=p8_fauce gola=1.2

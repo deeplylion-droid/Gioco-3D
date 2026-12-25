@@ -9,6 +9,8 @@ signal interacted(by: Node)
 ## Testo a schermo, per esempio "Raccogli" o "Apri".
 @export var prompt := "Usa"
 @export var enabled := true
+## Il gesto con cui la mano lo usa (GestiMani.TIPI); vuoto = quello del suo tipo; "nessuno" = subito, senza mano.
+@export var gesto: StringName = &""
 ## Se vero, dopo il primo uso si disattiva.
 @export var one_shot := false
 

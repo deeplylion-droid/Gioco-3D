@@ -1,5 +1,5 @@
 extends Node
-## Test: il bambino agnello (bambino_agnello.tscn, con AgnelloFluorescente) istanziato e liberato 3 volte non dà errori
+## Test: il bambino agnello (bambino_agnello.tscn, con FirmaLuce, la sua firma rosa) istanziato e liberato 3 volte non dà errori
 ## del renderer. Prima, a ogni liberazione, «Parameter "material" is null» (material_get_instance_shader_parameters):
 ## la superficie rilasciava la copia del materiale prima di liberare la sua istanza del renderer (test_presa_vera,
 ## test_strada e test_tappa7, l'agnellino del corridoio C2; uguale su main). Ora AgnelloFluorescente toglie le copie
@@ -57,7 +57,7 @@ func _run() -> void:
 		for i in 5:
 			await get_tree().process_frame
 		var luminose := 0
-		for f in n.find_children("*", "AgnelloFluorescente", true, false):
+		for f in n.find_children("*", "FirmaLuce", true, false):
 			luminose += (f.get(&"_materiali") as Array).size()
 		check(luminose > 0, "giro %d: il bambino agnello ha le sue copie dei materiali luminosi (%d)" % [k + 1, luminose])
 		n.queue_free()

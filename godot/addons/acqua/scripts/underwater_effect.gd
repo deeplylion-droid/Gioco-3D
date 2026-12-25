@@ -64,7 +64,7 @@ func _process(delta: float) -> void:
 	# il pelo e il fondo per lo shader sono quelli di questa massa d'acqua (vedi underwater_post.gdshader)
 	_mat.set_shader_parameter("has_body", wb != null)
 	if wb:
-		_mat.set_shader_parameter("body_level", float(wb.level))
+		_mat.set_shader_parameter("body_level", float(wb.quota_in(p)))
 		_mat.set_shader_parameter("body_bottom", float(wb.bottom))
 	if under != is_underwater:
 		is_underwater = under
@@ -115,6 +115,8 @@ func _make_bubbles() -> GPUParticles3D:
 	gp.lifetime = 3.0
 	gp.local_coords = false
 	gp.emitting = false
+	# (niente ombra: segue la testa, e ogni lampada vicina a chi gioca ridisegnerebbe la sua a ogni fotogramma)
+	gp.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	gp.visibility_aabb = AABB(Vector3(-4, -4, -4), Vector3(8, 8, 8))
 	var pm := ParticleProcessMaterial.new()
 	pm.emission_shape = ParticleProcessMaterial.EMISSION_SHAPE_BOX

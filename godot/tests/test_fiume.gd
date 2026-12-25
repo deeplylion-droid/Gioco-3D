@@ -68,6 +68,7 @@ func _run() -> void:
 
 	print("2. Le pompe: la corrente porta; il getto accelera e frena")
 	GameState.imposta_luci(GameState.Luci.BLACKOUT)
+	await _secondi(2.5)          # (da seduti si parte da fermi, la corrente prende in un paio di secondi)
 	var x0 := fiume.s
 	await _secondi(2.0)
 	var vel := (fiume.s - x0) / 2.0
@@ -185,7 +186,7 @@ func _spara_al_bersaglio(par: ParatiaFiume, secondi := 6.0) -> bool:
 	var sparando := false
 	for i in n:
 		var d := p.camera.global_position.distance_to(bersaglio)
-		p.look_at_point(bersaglio + Vector3.UP * 0.0067 * d * d)
+		p.look_at_point(bersaglio)   # (il getto arriva dove si guarda)
 		if par.attiva and _si_vede(bersaglio) and d < 18.0 and not sparando:
 			Input.action_press(&"spray")
 			sparando = true

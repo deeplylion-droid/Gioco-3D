@@ -1,0 +1,3 @@
+modo=vivo scena=presa stato=furiosa uscita=s_presa_snella modello=medusa_snella.glb
+modo=vivo scena=presa stato=furiosa uscita=s_presa_viva
+modo=vivo scena=presa stato=furiosa uscita=s_presa_viva2

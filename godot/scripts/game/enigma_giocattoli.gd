@@ -811,6 +811,10 @@ func _collega_zaino() -> void:
 		z.connect(&"jet_hit", _su_getto)
 
 
+## Il tick dell'ultima spinta di ogni giocattolo.
+var _spinto_al: Array[int] = [-1, -1, -1]
+
+
 ## Il getto arriva in [param punto]: se colpisce un giocattolo lo spinge lungo il getto; se colpisce l'acqua o il fondo
 ## vicino a un giocattolo lo spinge anche lui, meno (l'onda), e un muro colpito vicino lo respinge via dal muro.
 func _su_getto(collider: Object, punto: Vector3, normale: Vector3) -> void:
@@ -854,6 +858,11 @@ func _su_getto(collider: Object, punto: Vector3, normale: Vector3) -> void:
 		k *= remap(clampf(lontano, vicino_m, lontano_m), vicino_m, lontano_m, 1.3, 0.6)
 		if not _galleggia(i):
 			k *= spinta_sul_fondo
+		# (una spinta sola per tick: l'acqua adesso arriva a pezzetti, WaterStream, e più pezzetti insieme lanciavano il
+		# pallone sopra i gonfiabili)
+		if _spinto_al[i] == Engine.get_physics_frames():
+			continue
+		_spinto_al[i] = Engine.get_physics_frames()
 		_vel[i] += _a_locale(verso) * k * dt
 		# (un colpo di lato lo fa anche girare un po')
 		var lato := Vector2(punto.x - gp.x, punto.z - gp.z)

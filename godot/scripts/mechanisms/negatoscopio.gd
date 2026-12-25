@@ -27,6 +27,19 @@ signal radiografia_appoggiata
 ## dall'utente il 24 ottobre: spento finché non colpisci l'interruttore, lo fa notare un faretto debole da fuori).
 @export var sfarfalla := true
 
+## Spostamento del centro del pannello luminoso rispetto a questo nodo (m): lo schermo lungo dell'infermeria.
+@export var centro_pannello := Vector2.ZERO
+## Falso: la luce sulla stanza la fa chi monta lo schermo (InfermeriaGioco, una luce ad area).
+@export var luce_propria := true
+## Le altre lastre appese: [texture in assets/infermeria/lastre, x (m), colonne, righe, compare con mostra_ultima].
+var lastre_fisse: Array = []
+## La corrente della stanza (0-1), per quando manca un momento.
+var corrente := 1.0
+const LASTRA_SHADER := preload("res://shaders/infermeria/lastra.gdshader")
+var _mat_fisse: Array[ShaderMaterial] = []
+var _ultima: MeshInstance3D
+var _t_su := 0.0
+
 var con_radiografia := false
 
 var _mat: StandardMaterial3D
@@ -60,7 +73,12 @@ func _ready() -> void:
 		mi.mesh = q
 		mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	mi.material_override = _mat
+	if not lastre_fisse.is_empty():
+		_mat.emission_texture = _tubi()
+		_mat.emission_operator = BaseMaterial3D.EMISSION_OP_MULTIPLY
+	mi.position = Vector3(centro_pannello.x, centro_pannello.y, 0.0)
 	add_child(mi)
+	_appendi_fisse()
 	_luce = OmniLight3D.new()
 	_luce.light_color = Color(0.85, 0.92, 1.0)
 	_luce.omni_range = 3.5
@@ -135,6 +153,65 @@ func _lastra_vera() -> void:
 	_lastra.add_child(_puntini_veri)
 
 
+## Il diffusore non è uniforme: due tubi dietro, le giunture, i bordi più scuri e una macchia gialla.
+static func _tubi() -> Texture2D:
+	var im := Image.create_empty(192, 40, false, Image.FORMAT_RGB8)
+	for y in 40:
+		for x in 192:
+			var u := x / 191.0
+			var v := y / 39.0
+			var t := 0.62 + 0.38 * maxf(exp(-pow((v - 0.30) / 0.15, 2.0)), exp(-pow((v - 0.72) / 0.15, 2.0)))
+			t *= 0.55 + 0.45 * smoothstep(0.0, 0.05, minf(u, 1.0 - u))
+			t *= 1.0 - 0.30 * exp(-pow((u - 0.5) / 0.012, 2.0))
+			var g := 0.16 * exp(-pow((u - 0.78) / 0.09, 2.0) - pow((v - 0.8) / 0.35, 2.0))
+			im.set_pixel(x, y, Color(t * (1.0 - g * 0.4), t * (1.0 - g * 0.8), t * (1.0 - g * 2.4)))
+	return ImageTexture.create_from_image(im)
+
+
+func _appendi_fisse() -> void:
+	for d in lastre_fisse:
+		var m := ShaderMaterial.new()
+		m.shader = LASTRA_SHADER
+		m.set_shader_parameter(&"lastra", load("res://assets/infermeria/lastre/%s.png" % d[0]))
+		m.set_shader_parameter(&"colonne", float(d[2]))
+		m.set_shader_parameter(&"righe", float(d[3]))
+		m.set_shader_parameter(&"bagnata", 1.0 if d[4] else 0.0)
+		var l := MeshInstance3D.new()
+		l.name = "Lastra_" + String(d[0])
+		var q := QuadMesh.new()
+		q.size = Vector2(0.32, 0.42)
+		l.mesh = q
+		l.material_override = m
+		l.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		l.position = Vector3(float(d[1]), 0.0, 0.004)
+		add_child(l)
+		_mat_fisse.append(m)
+		if d[4]:
+			_ultima = l
+			l.visible = false
+
+
+## L'ultimo posto non è più vuoto.
+func mostra_ultima() -> void:
+	if _ultima:
+		_ultima.visible = true
+
+
+## Lo schermo che si accende dopo [param t] secondi di corrente: due colpi, poi fisso (con «riduci lampi» sale e basta).
+static func salute(t: float) -> float:
+	if Grafica.fattore_lampi() < 0.99:
+		return smoothstep(0.0, 0.8, t)
+	if t < 0.10:
+		return 0.55
+	if t < 0.32:
+		return 0.04
+	if t < 0.40:
+		return 0.8
+	if t < 0.62:
+		return 0.12
+	return lerpf(0.75, 1.0, smoothstep(0.62, 1.8, t))
+
+
 func e_acceso() -> bool:
 	return alimentazione == null or alimentazione.powered
 
@@ -186,9 +263,16 @@ func _aggiorna(_delta: float) -> void:
 	_era_acceso = on
 	# Senza corrente sfarfalla: quasi spento, con qualche lampo (o spento del tutto, senza [member sfarfalla]).
 	var k := 1.0 if on else ((0.35 if fmod(_t * 7.3, 5.0) < 0.6 else 0.03) if sfarfalla else 0.0)
+	_t_su = _t_su + _delta if on else 0.0
+	if not lastre_fisse.is_empty():
+		k *= salute(_t_su)
+	k *= corrente
+	for m in _mat_fisse:
+		m.set_shader_parameter(&"acceso", k)
 	_mat.albedo_color = Color(0.85, 0.9, 0.95) * (0.3 + 0.7 * k)
-	_mat.emission_energy_multiplier = 1.8 * k
-	_luce.light_energy = 1.4 * k
+	_mat.emission_energy_multiplier = (1.8 if lastre_fisse.is_empty() else 0.80) * k
+	_luce.light_energy = 1.4 * k if luce_propria else 0.0
+	_luce.visible = _luce.light_energy > 0.0
 	_lastra.visible = con_radiografia
 	for g in _gruppi:
 		g.visible = puntini_visibili()

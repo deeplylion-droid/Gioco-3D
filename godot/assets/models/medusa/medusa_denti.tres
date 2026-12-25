@@ -1,0 +1,10 @@
+[gd_resource type="ShaderMaterial" load_steps=3 format=3]
+
+[ext_resource type="Shader" path="medusa_bocca.gdshader" id="1"]
+[ext_resource type="Texture3D" path="medusa_trama.png" id="2"]
+
+[resource]
+resource_name = "M_denti"
+shader = ExtResource("1")
+shader_parameter/trama = ExtResource("2")
+shader_parameter/parte = 1

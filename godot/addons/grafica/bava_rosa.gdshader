@@ -1,5 +1,7 @@
 shader_type spatial;
 render_mode blend_mix, depth_draw_never, cull_disabled;
+
+global uniform float lei_battito;
 uniform vec4 colore : source_color = vec4(1.0, 0.16, 0.68, 1.0);
 uniform float emissione = 1.5;
 uniform float opacita = 0.75;
@@ -20,7 +22,8 @@ void fragment() {
 	float filamenti = smoothstep(0.55, 0.9, n2(vec2(lungo * 9.0, UV.y * 7.0)));
 	float alpha = forma * (0.55 + 0.45 * dense);
 	// Respiro lento della luce lungo la scia.
-	float respiro = 0.8 + 0.2 * sin(TIME * 1.3 - lungo * 0.8);
+	// batte col cuore di lei (LuceDiLei); un'onda lenta la percorre lo stesso, anche quando lei è lontana
+	float respiro = 0.72 + 0.10 * sin(TIME * 1.3 - lungo * 0.8) + 0.30 * lei_battito;
 	ALBEDO = colore.rgb * 0.25;
 	ROUGHNESS = 0.08;
 	SPECULAR = 0.7;
