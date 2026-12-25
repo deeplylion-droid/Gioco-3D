@@ -48,6 +48,7 @@ func prepara(interni: Node3D, ambienti: Node3D) -> void:
 		_getti.append(interni.get_node_or_null(NodePath("getto_doccia_%02d" % (k + 1))))
 	for t in ambienti.find_children("tenda_doccia_*", "Node3D", true, false):
 		_tende.append(t as Node3D)
+		(t as Node3D).position.y += 0.0017     # gli anelli poggiano sull'asta, non dentro (entravano di 1,2 mm)
 	_papera = ambienti.find_child("paperella_spogliatoi", true, false) as Node3D
 	if _papera:
 		_papera_p = interni.to_local(_papera.global_position)
