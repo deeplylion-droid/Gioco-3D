@@ -20,8 +20,12 @@ func _run() -> void:
 	for a in args.slice(2):
 		if a.begins_with("t="):
 			tempi = Array(a.substr(2).split(",")).map(func(x): return float(x))
+		elif a.begins_with("k="):
+			prologo = [0.1]
 		elif a.begins_with("p="):
 			prologo = Array(a.substr(2).split(",")).map(func(x): return float(x))
+		elif a == "solo":
+			pass
 		elif a == "terra":
 			terra = true
 		else:
@@ -55,12 +59,25 @@ func _run() -> void:
 		await RenderingServer.frame_post_draw
 		get_viewport().get_texture().get_image().save_jpg(args[1].path_join("p%05.2f.jpg" % x), 0.92)
 		print("salvato p %.2f a %d s" % [x, Time.get_ticks_msec() / 1000])
+	# il televisore che si spegne: k=<secondi>
+	for a in args:
+		if a.begins_with("k="):
+			while not (s._prologo is SpegnimentoTele):
+				await get_tree().process_frame
+			for x in Array(a.substr(2).split(",")).map(func(y): return float(y)):
+				while s._prologo and s._prologo.t < x:
+					await get_tree().process_frame
+				await RenderingServer.frame_post_draw
+				get_viewport().get_texture().get_image().save_jpg(args[1].path_join("k%05.2f.jpg" % x), 0.93)
+				print("salvato k %.2f a %d s" % [x, Time.get_ticks_msec() / 1000])
 	if s._prologo:
 		s._prologo.fine()
 		s._prologo = null
 		Lente.palpebre(0.0, 0.0)
 	s._in_attesa = false
 	tempi.sort()
+	if "solo" in args:     # (solo la foto e il televisore)
+		tempi = []
 	for q: float in tempi:
 		# (si salta a poco prima: la camera, lo sguardo e la spinta fuori dalla pelle si sistemano in 12 fotogrammi)
 		var da := maxf(q - 12.0 / 30.0, 0.0)

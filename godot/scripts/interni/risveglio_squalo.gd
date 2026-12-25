@@ -107,7 +107,7 @@ var _goccia_strato: CanvasLayer
 var _goccia: ColorRect
 var _fiato: ColorRect
 var _ripresa: RipresaRisveglio
-var _prologo: PrologoFoto
+var _prologo: Node3D       # PrologoFoto, poi SpegnimentoTele: prima che parta il tempo della scena
 var _contorno: Node3D
 var _palpebra: ShaderMaterial
 var _pelle_mat: ShaderMaterial
@@ -444,10 +444,18 @@ func _process(delta: float) -> void:
 		_attesa += delta
 		# prima la foto nera, a schermo chiaro; poi il corridoio
 		if (schermo_pronto(get_tree()) or _attesa >= ATTESA_MASSIMA) and (_prologo == null or _prologo.avanza(delta)):
-			_in_attesa = false
+			var foto := _prologo is PrologoFoto
 			if _prologo:
 				_prologo.fine()
 				_prologo = null
+			if foto and SpegnimentoTele.tele(_p):
+				# gli occhi si aprono sul televisore che si spegne; poi lo squalo
+				_prologo = SpegnimentoTele.new()
+				_prologo.name = "SpegnimentoTele"
+				add_child(_prologo)
+				_prologo.prepara(_p)
+				return
+			_in_attesa = false
 		else:
 			# fermo all'inizio della scena: al buio, sdraiato, lui in fondo al corridoio; niente tempo, niente suoni
 			_luci_del_buio()

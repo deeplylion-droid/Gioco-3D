@@ -1,0 +1,14 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://shaders/apertura/riflesso_televisore.gdshader" id="1_ftipo"]
+
+[resource]
+resource_name = "campione"
+render_priority = 0
+shader = ExtResource("1_ftipo")
+shader_parameter/largo = null
+shader_parameter/alto = null
+shader_parameter/forza = null
+shader_parameter/centro = null
+shader_parameter/asse_x = null
+shader_parameter/asse_y = null
