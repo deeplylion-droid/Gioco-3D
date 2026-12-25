@@ -399,6 +399,9 @@ func _colpi() -> void:
 	var sonno := ColpoSonno.new()
 	sonno.name = "ColpoSonno"
 	add_child(sonno)
+	var ricordo := RicordoSala.new()
+	ricordo.sala = sala
+	add_child(ricordo)
 	if interni:
 		var orme := ColpoOrme.new()
 		orme.name = "Colpo1Orme"

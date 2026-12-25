@@ -26,6 +26,7 @@ const TIPI := {
 	&"fischietto": [0.30, 0.60, &"tesa", &"pinza", 0.145],
 	&"specchio": [0.32, 0.80, &"tesa", &"aperta", 0.150],
 	&"fiocco": [0.32, 0.30, &"tesa", &"pinza", 0.145],
+	&"telo": [0.40, 0.85, &"tesa", &"foglio", 0.150],
 	&"paperella": [0.48, 1.50, &"tesa", &"pinza", 0.145],
 	&"volantino": [0.34, 0.0, &"tesa", &"barra", 0.095],
 }
@@ -160,7 +161,7 @@ func _fai(o: Interactable, punto: Vector3, n: Vector3) -> void:
 		&"fischietto":
 			dita_dir = (avanti * 0.92 - Vector3.UP * 0.35).normalized()
 			dorso = Vector3.UP
-		&"carta", &"fiocco":
+		&"carta", &"fiocco", &"telo":
 			dita_dir = (avanti * 0.80 + Vector3.UP * 0.45).normalized()
 			dorso = Vector3.UP * 0.5 - avanti * 0.4
 		&"maniglia":
@@ -184,7 +185,7 @@ func _fai(o: Interactable, punto: Vector3, n: Vector3) -> void:
 	# (la sinistra arriva dal suo lato)
 	dita_dir = (dita_dir + p.get_aim_basis().x * 0.18).normalized()
 	var arretra: float = dati[4]
-	var segue: Node3D = su if su else o
+	var segue: Node3D = su if su and tipo != &"telo" else o
 	var ogg_l := segue.global_transform.affine_inverse() * punto
 	var chi := segue.get_instance_id()
 	var ultimo: Array[Vector3] = [punto]
@@ -216,7 +217,7 @@ func _fai(o: Interactable, punto: Vector3, n: Vector3) -> void:
 	var foto := o is PolaroidPhoto and FotoInMano.attiva
 	if tipo in [&"terra", &"prendi", &"stacca"] and not foto:
 		_afferra(o)
-	if tipo in [&"carta", &"maniglia", &"fischietto", &"specchio", &"fiocco", &"paperella"]:
+	if tipo in [&"carta", &"maniglia", &"fischietto", &"specchio", &"fiocco", &"telo", &"paperella"]:
 		await _interni(tipo, o, su, meta, avanti, id, float(dati[1]))
 		return
 	if is_instance_valid(o) and not o.is_queued_for_deletion():
@@ -327,6 +328,10 @@ func _presa_su(tipo: StringName, su: Node3D, punto: Vector3) -> Vector3:
 			var verso := su.global_basis.inverse() * (corpo.player.get_eye_position() - su.global_position)
 			verso = Vector3(verso.x, 0.0, verso.z).normalized()
 			return su.global_transform * (bb.get_center() * Vector3(1, 0, 1) + verso * bb.size.z * 0.40 + Vector3.UP.cross(verso) * -0.10 + Vector3.UP * bb.size.y * 0.58)
+		&"telo":
+			# il bordo di sotto, dalla parte di chi guarda
+			var da := su.global_basis.inverse() * (corpo.player.get_eye_position() - su.global_position)
+			return su.global_transform * Vector3(clampf(da.x, bb.position.x, bb.end.x), bb.position.y + bb.size.y * 0.25, clampf(da.z, bb.position.z, bb.end.z))
 		&"specchio":
 			return punto
 		&"maniglia":
@@ -408,6 +413,25 @@ func _interni(tipo: StringName, o: Interactable, su: Node3D, meta: Callable, ava
 			await _aspetta(0.12)
 			if _ancora(id):
 				_chiudi(0.50)
+			return
+		&"telo":
+			# il lembo fra le dita: si alza piano, si ferma a metà (che cosa c'è sotto?), e poi via tutto. Il telo lo muove
+			# chi ha la scena: [signal contatto] arriva quando la mano lo prende, e da lì ci sono [param dopo] secondi
+			var alza := {"k": 0.0}
+			g.vai(func() -> Transform3D:
+				var t: Transform3D = meta.call()
+				var q := float(alza["k"])
+				var su_ := 0.14 * smoothstep(0.0, 0.35, q) + 0.26 * smoothstep(0.62, 1.0, q)
+				t.origin += Vector3.UP * su_ - avanti * (0.05 * smoothstep(0.0, 0.35, q) + 0.16 * smoothstep(0.62, 1.0, q))
+				return t, &"foglio", 0.0)
+			_fallo(chi)
+			while float(alza["k"]) < 1.0:
+				await get_tree().process_frame
+				if not _ancora(id):
+					return
+				alza["k"] = minf(1.0, float(alza["k"]) + get_process_delta_time() / dopo)
+			g.posa(&"tesa")
+			_chiudi(0.50)
 			return
 		&"fischietto":
 			# si prende, si porta alla bocca (sotto il bordo dello schermo), si suona, si rimette al suo posto

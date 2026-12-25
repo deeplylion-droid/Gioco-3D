@@ -1,6 +1,6 @@
 extends Node
 ## Le docce che suonano, lo specchio, il regalo, la vaschetta, la saracinesca (docs/visione/reparti/interni.md, 6-10), senza schermo.
-## Uso: godot --headless --path godot --fixed-fps 60 --script res://tests/run.gd -- res://tests/test_docce_note.gd
+## Uso: godot --headless --path godot --fixed-fps 60 --script res://tests/run.gd -- res://tests/squadre/interni/test_docce_note.gd
 
 var level: Node3D
 var p: Player

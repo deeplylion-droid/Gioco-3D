@@ -356,6 +356,7 @@ I file originali usati sono copiati in `assets_src/audio/sorgenti/kenney/` con l
 | `finale/appendi_pompa.ogg` | 0.5 s | sintesi (originale) |  |
 | `finale/batte_materasso_01.ogg` | 0.4 s | sintesi (originale) |  |
 | `finale/batte_materasso_02.ogg` | 0.4 s | sintesi (originale) |  |
+| `finale/candelina.ogg` | 0.8 s | sintesi (originale) | una candelina della torta di sale che si spegne da sola |
 | `finale/finale_acqua.ogg` | 7.4 s | sintesi (originale) |  |
 | `finale/finale_colpo_nave.ogg` | 2.9 s | sintesi (originale) |  |
 | `finale/finale_commiato.ogg` | 5.0 s | sintesi (originale) |  |

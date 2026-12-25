@@ -77,6 +77,25 @@ pose e tempi, non per le luci della nave). La luce della copia dopo lo scatto è
 **Non provato:** le rapide con la mente viste a schermo; i due sguardi visti a occhio; la bambola nella sala intera; «Ce l'hai» e le prese in una
 partita vera; costi e preset alto. La conta aspetta la stanza del deposito.
 
+## 0.8.0, terza tappa (25 dicembre)
+
+| Che cosa | Dove | Come si torna indietro |
+|---|---|---|
+| Lei conta nel boccaporto del deposito quando riprendi la tessera; il riparo che ti porta via affonda; nel canyon nord smette | `conta_deposito.gd`, `conta_lei.gd` | `ContaDeposito.acceso = false` |
+| L'atto I, a luci accese: 20 s di spalle vicino alla vasca e la ritrovi sul bordo a circa 2 m; se insisti 9 s ti tocca e ti lascia, una volta sola | `bambola_alle_spalle.gd`, `innesti/sala/45_mente_bambola.tscn` | `BambolaAlleSpalle.acceso = false` |
+| `Vista` non scambia più per «in vista» una cosa larga che sta tutta alle spalle | `scripts/game/vista.gd` | |
+| Le scene da sola sono al massimo due a partita (erano tre) | `SOLA_MASSIMO` | rimettere 3 |
+
+Il blackout è al minuto 20, non al 12: per questo la bambola lavora a luci accese e non esce dalla sua vasca.
+
+**Il ritmo** (banco, 120 partite finte; i secondi degli incontri sono stime): il canone conta solo lei *intera* prima dell'atto IV, meno di 240 s.
+Giocatore normale 200 s, rumoroso 180 s, attento 260 s (20 oltre il tetto; il taglio delle scene da sola qui non pesa, il banco ne conosce due).
+I numeri di oggi sono in `docs/visione/scatti/jilly-mente/tensione.svg` e si rifanno con `tests/partita_intera.gd`.
+
+**Non provato:** la bambola e il tocco alle spalle mai visti a schermo; la conta vista nella stanza vera solo in tre scatti fermi, prima di
+accendere di più le mani (`conta_deposito.jpg`); dal covo al canyon ci sono 13 m, quindi si passa durante la prima conta finché i tecnici non
+montano la leva del montacarichi.
+
 ## Che cosa manca per la 0.8.0
 
 1. **Non fatto:** il controllo di posizionamento completo della sala. Interrotto: nello stato `ti_cerca` ha dato zero oggetti

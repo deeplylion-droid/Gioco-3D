@@ -128,17 +128,17 @@ void fragment() {
 		float dp = 0.0;
 		bool preso = false;
 		for (int i = 0; i < 14; i++) {
-			dp = d;
-			d += passo;
-			passo *= 1.45;
-			float f = sul_mare(v_w + rd * d, t);
-			if (f < 0.0) {
-				float k = prima / max(prima - f, 1e-4);
-				d = mix(dp, d, k);
-				preso = true;
-				break;
+			if (!preso) {
+				dp = d;
+				d += passo;
+				passo *= 1.45;
+				float f = sul_mare(v_w + rd * d, t);
+				if (f < 0.0) {
+					d = mix(dp, d, prima / max(prima - f, 1e-4));
+					preso = true;
+				}
+				prima = f;
 			}
-			prima = f;
 		}
 		vec3 c_cielo = cielo(rd, t);
 		if (preso) {
@@ -180,19 +180,24 @@ void fragment() {
 	float c = condensa * (0.55 + 0.45 * nave_fbm3(pv * 7.0)) * (0.75 + 0.5 * smoothstep(0.3, 1.0, r) - 0.25 * q.y);
 	float colata = smoothstep(0.55, 0.9, nave_rumore(vec2(pv.x * 45.0, pv.y * 1.3 + 4.0)));
 	c *= 1.0 - 0.6 * colata * smoothstep(0.6, -0.2, q.y);
+	float segno = 0.0;
 	bool col_dito = distance(v_w, disegno_dove) < 0.45;
 	if (pulito > 0.0 && distance(v_w, pulito_c) < 0.45) {
 		vec2 pu = vec2(v_w.z - pulito_c.z, pulito_c.y - v_w.y) / 0.8 + 0.5;
 		c *= 1.0 - 0.95 * smoothstep(1.0 - pulito, 1.05 - pulito * 0.7, texture(pulito_tex, pu).r);
 	}
 	if (col_dito) {
-		vec2 qd = vec2(q.x, q.y);
+		// (dal mondo, non dalle UV: ogni oblo' ha le sue, girate a modo loro; un filo tremato, l'ha fatto un dito)
+		vec2 qd = vec2(v_w.z - disegno_dove.z, v_w.y - disegno_dove.y) / 0.3;
+		qd += 0.17 * (vec2(nave_rumore(qd * 2.3 + 3.0), nave_rumore(qd * 2.3 + 9.0)) - 0.5);
+		segno = dito(qd, disegno);
 		c = max(c, 0.8 * smoothstep(0.0, 0.12, disegno));
-		c *= 1.0 - 0.92 * dito(vec2(qd.x, qd.y), disegno);
+		c *= 1.0 - 0.95 * segno;
 	}
 	c = clamp(c, 0.0, 0.95);
 	vec3 media = e_cieco ? buio * 0.5 : mix(orizzonte * 0.5, sotto * 0.5, step(su, 0.0)) + colore_lampo * nave_lampo * 0.35;
 	col = mix(col, media * (0.55 + 0.6 * (col_dito ? smoothstep(0.0, 0.12, disegno) : 0.0)), c);
+	col *= 1.0 - 0.72 * segno;          // dove il dito ha pulito si vede il buio di fuori
 	col *= mix(1.0, 0.3, smoothstep(0.75, 1.0, r));
 	ALBEDO = mix(vec3(0.004), vec3(0.32, 0.36, 0.37), c * 0.55);
 	ROUGHNESS = mix(0.05, 0.65, c);

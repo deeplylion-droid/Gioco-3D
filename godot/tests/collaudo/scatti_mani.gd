@@ -201,6 +201,23 @@ func _run() -> void:
 						await get_tree().process_frame
 						tq += 1.0 / float(Engine.get_meta(&"passo_scatti", 1.0))
 					await _scatto("%s_%03d" % [nome, int(q7)])
+			"corpo":
+				# corpo:<trema|avvisa|scrolla|a_vuoto>:<fotogrammi;fotogrammi>  i momenti in cui il corpo ti tradisce
+				if v[1] == "trema":
+					c.prese.ti_riporta()
+				else:
+					c.tradisce.call(StringName(v[1]))
+				var tc := 0.0
+				for q8 in v[2].split_floats(";"):
+					while tc < q8:
+						await get_tree().process_frame
+						tc += 1.0 / float(Engine.get_meta(&"passo_scatti", 1.0))
+					await _scatto("%s_%03d" % [nome, int(q8)])
+				c.tradisce.smetti(0.1)
+				await _frames(20)
+			"campo":
+				Grafica.imposta("fov", float(v[1]))
+				await _frames(4)
 			"cede":
 				c.timore.si_spegne()
 				await _frames(16)

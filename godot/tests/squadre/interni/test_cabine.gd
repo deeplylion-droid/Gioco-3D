@@ -3,7 +3,7 @@ extends Node
 ## - le porte seguono il mare e nessuna va contro il rollio prima del secondo respiro; la storta si apre anche a chi corre;
 ## - la porta stagna si apre col volantino, il giocatore ci passa a piedi, il mare la richiude;
 ## - gli scambi della stoffa: il mucchio e il cigno, la testa girata, la mano; mai mentre li si vede; si salvano.
-## Uso: godot --headless --path godot --fixed-fps 60 --script res://tests/run.gd -- res://tests/test_cabine.gd
+## Uso: godot --headless --path godot --fixed-fps 60 --script res://tests/run.gd -- res://tests/squadre/interni/test_cabine.gd
 
 var level: Node3D
 var p: Player

@@ -27,6 +27,34 @@ func can_interact(_by: Node) -> bool:
 	return enabled
 
 
+## Il centro della sua forma e la sua mezza misura (m), nel mondo: l'origine del nodo a volte sta altrove (un cassetto ce
+## l'ha in fondo).
+func centro() -> Vector3:
+	_misura()
+	return global_transform * _centro if _mezza >= 0.0 else global_position
+
+
+func mezza_misura() -> float:
+	_misura()
+	return maxf(_mezza, 0.05)
+
+
+var _centro := Vector3.ZERO
+var _mezza := -1.0
+
+
+func _misura() -> void:
+	if _mezza >= 0.0:
+		return
+	for c in get_children(true):
+		var cs := c as CollisionShape3D
+		if cs and cs.shape and not cs.disabled:
+			var a := cs.shape.get_debug_mesh().get_aabb()
+			_centro = cs.transform * a.get_center()
+			_mezza = a.size.length() * 0.5
+			return
+
+
 func get_prompt(_by: Node) -> String:
 	return prompt
 

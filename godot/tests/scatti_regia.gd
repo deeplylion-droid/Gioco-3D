@@ -120,7 +120,7 @@ func _orso() -> void:
 
 
 func _piedi() -> void:
-	var r: Node3D = await _carica(["Sala/Architettura", "Tecnici/Ambienti/Raccordo", "Tecnici/Logica/SerrandaMagazzino", "Tecnici/Logica/LettoreTessera", "Tecnici/LuciTecnici", "LuciSala"], 8.0)
+	var r: Node3D = await _carica(["Sala/Architettura", "Tecnici/Ambienti/Raccordo", "Tecnici/Logica/SerrandaMagazzino", "Tecnici/Logica/LettoreTessera", "Tecnici/LuciTecnici", "Tecnici/Atmosfera", "LuciSala"], 8.0)
 	GameState.imposta_luci(GameState.Luci.BLACKOUT)
 	var c := r.get_node(^"Regia/Colpo8Piedi") as ColpoPiedi
 	c.scena_di_prova(g)
@@ -165,7 +165,7 @@ func _fischietto() -> void:
 
 
 func _pala() -> void:
-	var r: Node3D = await _carica(["Tecnici"], 7.0)
+	var r: Node3D = await _carica(["Tecnici/Ambienti/CameraOnde", "Tecnici/LuciTecnici", "Tecnici/Atmosfera"], 7.0)
 	var p := (r.find_child("PALA_2", true, false) as Node3D).global_position
 	print("SCATTO pala a ", p)
 	await _evento(r, &"onde_pala", Vector3(p.x - 2.6, p.y - 0.4, p.z + 0.6), p, [20, 40])
@@ -180,7 +180,7 @@ func _secchio() -> void:
 
 ## Il monitor della sala pompe quando parte la seconda pompa, e la telecamera di carta nell'angolo.
 func _cam3() -> void:
-	var r: Node3D = await _carica(["Tecnici"], 7.0)
+	var r: Node3D = await _carica(["Tecnici/Ambienti/SalaPompe", "Tecnici/Logica/SalaPompe", "Tecnici/LuciTecnici", "Tecnici/Atmosfera"], 7.0)
 	var c := r.get_node_or_null(^"Regia/Colpo3Cam3") as ColpoCam3
 	if c == null or not c.acceso:
 		print("SCATTO cam3 manca")

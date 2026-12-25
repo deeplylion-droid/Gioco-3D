@@ -72,6 +72,8 @@ func smetti() -> void:
 		return
 	if faro and is_instance_valid(faro):
 		faro.spegni(0.2)
+	if AcquaDiLei._lei and AcquaDiLei._lei.vivo:
+		AcquaDiLei._lei.vivo.lascia(&"luce")
 	acqua.immergi()
 	_vai(Fase.FINITA)
 	finita.emit()
@@ -139,6 +141,9 @@ func _comincia_a_contare() -> void:
 	var lei := AcquaDiLei._lei
 	lei.bambola = 0.0
 	lei.gesto(&"si_copre", &"coperta", 0.2)
+	# (le mani si accendono da dentro: nel buio si deve capire che è lei, e che non guarda)
+	if lei.vivo:
+		lei.vivo.mette(&"luce", 1.0, 0.8)
 	if faro and is_instance_valid(faro):
 		faro.riconosce = false
 		faro.velo = 0.35
@@ -187,6 +192,8 @@ func riparo_di(q: Vector3) -> Node3D:
 func _comincia_a_cercare(p: Player) -> void:
 	var lei := AcquaDiLei._lei
 	lei.gesto(&"cucu", &"affacciata", 0.15)
+	if lei.vivo:
+		lei.vivo.lascia(&"luce")
 	lei.bambola = 1.0
 	_mete.clear()
 	# 1. il rumore; 2. dove ti eri nascosto la volta prima; 3. gli altri, dai più usati, mai più di quattro

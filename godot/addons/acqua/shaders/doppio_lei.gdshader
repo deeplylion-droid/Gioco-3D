@@ -21,9 +21,10 @@ void fragment() {
 	}
 	ALBEDO = texture(colore_tex, UV).rgb * colore;
 	EMISSION = texture(luce_tex, UV).rgb * luce;
-	ROUGHNESS = ruvida;
-	SPECULAR = 0.6;
+	// (poco lucida: i riflessi piccoli su braccia e capelli, a questa risoluzione, erano una fila di puntini bianchi)
+	ROUGHNESS = max(ruvida, 0.55);
+	SPECULAR = 0.25;
 	// il bordo contro il buio: anche in uno specchio scuro si legge la sagoma
-	RIM = 0.7;
+	RIM = 0.35;
 	RIM_TINT = 0.4;
 }

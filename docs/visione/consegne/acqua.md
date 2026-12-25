@@ -53,3 +53,8 @@ della miccia (tunnel). Poi l'uscita bagnata, la fossa e le pozze da riguardare, 
   Costo: una cubemap (BC7) e una luce senza ombra, solo mentre passa. Si ricuoce con `godot/tools/cuoci_ricordo_acqua.gd`.
 - **Quanto pesa l'acqua** (vasca d'arrivo, preset alto, renderer software: contano i rapporti e il rumore è di circa il 10%): il pelo è circa un quinto
   del fotogramma. SSR da 40 a 28 passi. Il resto (dispersione, vene, qualità) sta dentro il rumore: su scheda vera non è misurato.
+- **Il getto è acqua, non vernice:** le strisce azzurre erano le gocce piene della prima versione (`water_droplet.tres`), ora rifrangono. Il nucleo è vetro
+  a fili, bianco solo dove si sfalda, e verso la fine si strozza. L'impatto: da 1.000 schizzi a 420 e da 140 lame a 24, gocce corte che ricadono ad arco. Litri, tempi e portata
+  non sono cambiati. L'acqua di lei tiene la sua luce propria.
+- **Il riflesso di lei** trema sempre un poco e ha perso il contorno a puntini.
+- **Corretto** (917f260b): la luce media delle vene poteva uscire negativa e faceva macchie nere sui muri.

@@ -13,6 +13,11 @@ var scena: PresaInOmbra
 var _e_spenta := false
 
 
+func _init() -> void:
+	# (qui non ti sente e non ti vede: guarda il telo. A tradirti è solo la tua ombra che manca)
+	usa_senso = false
+
+
 func _esci() -> void:
 	super()
 	if _lei and _luce and _luce.get_parent() == _lei:
@@ -63,6 +68,8 @@ func _prendi() -> void:
 	if scena.in_corso():
 		return
 	_cambia(Fase.PRESA)
+	# (il conto delle prese troppo vicine vale per tutto il gioco)
+	_ultima_presa = SensoDiLei.adesso()
 	presa.emit()
 	# lei adesso è alle tue spalle: quello che vedi è solo l'ombra
 	_lei.visible = false

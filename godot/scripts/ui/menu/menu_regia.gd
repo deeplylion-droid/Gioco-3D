@@ -44,9 +44,9 @@ const SCIVOLA := 1.0
 ## Le visite a caso con i loro pesi (somma 100) e quelle di stato, dalla più forte.
 const PESI := {&"normale": 58.0, &"di_spalle": 10.0, &"conta": 9.0, &"pinna": 8.0, &"ciambella": 7.0, &"blackout": 5.0,
 		&"1997": 2.0, &"gia_al_vetro": 1.0}
-const STATI: Array[StringName] = [&"avvio_sicuro", &"cerotto", &"alba", &"festa", &"alghe", &"dorme"]
+const STATI: Array[StringName] = [&"avvio_sicuro", &"alba", &"ritorno", &"festa", &"alghe"]
 ## Le visite che questa versione sa mostrare; le altre diventano la normale. Le aggiunge chi le costruisce.
-static var pronte: Array[StringName] = [&"normale"]
+static var pronte: Array[StringName] = [&"normale", &"alba", &"ritorno"]
 
 var livello := LIVELLO_BASSO
 var sale := 0.0
@@ -191,8 +191,8 @@ func _metti(f: Fase) -> void:
 
 # --- Le visite --------------------------------------------------------------------------------------
 
-## La visita di questo avvio. [param stato]: aperture (int, questa compresa), chiuso_male, morti_nuove, capitolo_finito
-## (bool, da mostrare), giorni_via (float), ora (0-23), ultima (StringName).
+## La visita di questo avvio. [param stato]: aperture (int, questa compresa), chiuso_male, a_meta (c'è una partita
+## cominciata), capitolo_finito, giorni_via (float), ultima (StringName). La notte si somma: [method notte].
 static func scegli_visita(stato: Dictionary, caso: RandomNumberGenerator) -> StringName:
 	var s := visita_di_stato(stato)
 	if s != &"":
@@ -204,14 +204,12 @@ static func scegli_visita(stato: Dictionary, caso: RandomNumberGenerator) -> Str
 
 
 static func visita_di_stato(stato: Dictionary) -> StringName:
-	var ora := int(stato.get("ora", 12))
 	var vere := {
 		&"avvio_sicuro": bool(stato.get("chiuso_male", false)),
-		&"cerotto": int(stato.get("morti_nuove", 0)) > 0,
 		&"alba": bool(stato.get("capitolo_finito", false)),
+		&"ritorno": bool(stato.get("a_meta", false)),
 		&"festa": int(stato.get("aperture", 1)) == 10,
 		&"alghe": float(stato.get("giorni_via", 0.0)) >= 7.0,
-		&"dorme": ora >= 0 and ora < 5,
 	}
 	for v in STATI:
 		if vere[v] and (v in pronte or v == &"avvio_sicuro"):
@@ -228,6 +226,11 @@ static func estrai(caso: RandomNumberGenerator, ultima: StringName = &"") -> Str
 		if x < 0.0:
 			return v if v in pronte and (v == &"normale" or v != ultima) else &"normale"
 	return &"normale"
+
+
+## Di notte vera, dalle 0 alle 5 dell'orologio del computer: spegne lei le lampadine rosse.
+static func notte(ora: int) -> bool:
+	return ora >= 0 and ora < 5
 
 
 ## Vero dal 24 dicembre al 6 gennaio: le lucine intorno a lei (si sommano a tutto).

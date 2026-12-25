@@ -1351,7 +1351,9 @@ func _palo(nodo: Node3D, a: Vector3, b: Vector3, raggio: float, m: Material) -> 
 ## Coordinate della porta: u lungo il muro dall'asse (destra), v dalla soglia in su, z verso il tunnel.
 func _portello(nodo: Node3D, p: Vector3, r: Vector3, d: Vector3, sg: float) -> void:
 	# (l'acciaio grigio-azzurro sbiadito del portello approvato)
-	var acciaio := _mat("acciaio_portello", Color(0.46, 0.53, 0.55), 0.55, 0.35)
+	var acciaio: Material = _pelle_portello("vernice", Color(0.42, 0.485, 0.50), 0.055)
+	if acciaio == null:
+		acciaio = _mat("acciaio_portello", Color(0.46, 0.53, 0.55), 0.55, 0.35)
 	var porta_xf := Transform3D(Basis(r, Vector3.UP, -d), _al(p, r, Vector2(0.0, sg)))
 	# il telaio: una corona larga TELAIO attorno alla porta, da TELAIO_DIETRO dietro il muro (camera) a TELAIO_DAVANTI
 	# davanti (tunnel); il muro ha il buco grande quanto la corona
@@ -1418,6 +1420,8 @@ func _portello(nodo: Node3D, p: Vector3, r: Vector3, d: Vector3, sg: float) -> v
 	var lastra := MeshInstance3D.new()
 	lastra.name = "Lastra"
 	lastra.mesh = b_st.commit()
+	if Superfici.NUOVE:
+		lastra.mesh = Superfici.conbordi(lastra.mesh)      # (la ruggine parte dagli spigoli: bordo e oblò)
 	lastra.material_override = acciaio
 	battente.add_child(lastra)
 	var b_cs := CollisionShape3D.new()
@@ -1429,7 +1433,10 @@ func _portello(nodo: Node3D, p: Vector3, r: Vector3, d: Vector3, sg: float) -> v
 	var giro_rivetti := PackedVector2Array()
 	for q in sagoma_portello(BATTENTE_DI - 0.05, -0.05):
 		giro_rivetti.append(Vector2(q.x - px, q.y))
-	_rivetti(perno, giro_rivetti, -mezzo, -1.0, acciaio)
+	var ferro: Material = _pelle_portello("ruggine", Color(0.36, 0.23, 0.15), 0.0)
+	if ferro == null:
+		ferro = acciaio
+	_rivetti(perno, giro_rivetti, -mezzo, -1.0, ferro)
 	# le due cerniere sull'asse del perno, raggio 4 cm: toccano il bordo del battente e la faccia del telaio dalla parte
 	# della camera
 	for yc: float in [0.35, PORTELLO_ALTO - 0.45]:
@@ -1440,7 +1447,7 @@ func _portello(nodo: Node3D, p: Vector3, r: Vector3, d: Vector3, sg: float) -> v
 		cmh.bottom_radius = 0.04
 		cmh.height = 0.24
 		cern.mesh = cmh
-		cern.material_override = acciaio
+		cern.material_override = ferro
 		cern.position = Vector3(0.0, yc, 0.0)
 		perno.add_child(cern)
 	var vetro := MeshInstance3D.new()
@@ -1483,7 +1490,7 @@ func _portello(nodo: Node3D, p: Vector3, r: Vector3, d: Vector3, sg: float) -> v
 		var raggio := MeshInstance3D.new()
 		var bm := BoxMesh.new()
 		bm.size = Vector3(0.025, 0.46, 0.025)
-		raggio.mesh = bm
+		raggio.mesh = Superfici.scatola(bm.size) if Superfici.NUOVE else bm as Mesh
 		raggio.material_override = _mat_volantino()
 		raggio.rotation_degrees.z = 45.0 * k
 		volantino.add_child(raggio)
@@ -1494,7 +1501,7 @@ func _portello(nodo: Node3D, p: Vector3, r: Vector3, d: Vector3, sg: float) -> v
 	# (il mozzo va dalla ruota al battente, fino a 2 mm dal battente)
 	mm.height = 0.06 - 0.002
 	mozzo.mesh = mm
-	mozzo.material_override = acciaio
+	mozzo.material_override = ferro
 	mozzo.rotation_degrees.x = 90
 	mozzo.position.z = (0.06 - 0.002) * 0.5
 	volantino.add_child(mozzo)
@@ -1659,7 +1666,16 @@ func _mat_vetro_oblo() -> StandardMaterial3D:
 
 
 ## Il volantino illuminato: vernice rossa con un filo di luce (si trova subito al buio).
-func _mat_volantino() -> StandardMaterial3D:
+## L'ultima porta del gioco si guarda da vicino: vernice vecchia, scheggiata fino alla ruggine (biblioteca Superfici). Si
+## muove col battente, quindi la pelle sta sul modello (proiezione 1).
+func _pelle_portello(strato: String, tinta: Color, usura: float) -> Material:
+	return Superfici.materiale(strato, "tunnel", {"tinta": tinta, "proiezione": 1, "usura": usura, "sotto": "ruggine", "lucido": -0.10})
+
+
+func _mat_volantino() -> Material:
+	var pelle := _pelle_portello("vernice", Color(0.62, 0.10, 0.07), 0.014)
+	if pelle:
+		return pelle
 	return _mat("volantino", Color(0.75, 0.1, 0.08), 0.45, 0.3, Color(0.9, 0.15, 0.1), 0.6)
 
 
@@ -1721,7 +1737,7 @@ const TIRATA := 0.6
 ## Le mani vere sulla ruota (squadra mani, 0.8.0): il giocatore ci si avvicina a tanti metri. Falso: gira guardando da lontano.
 static var mani_sul_volantino := true
 var _sguardo_giu := 0.0          # (mentre tira, gli occhi stanno fra l'oblò e le mani)
-const MANI_DA := 0.60
+const MANI_DA := 0.55
 const TIRATE_TETTO := 6.0
 signal tirata(n: int)
 
