@@ -3,6 +3,8 @@ extends Node3D
 ## Lei nelle scene delle rapide (la riga del sale, il traghetto, il fenicottero, il giro): il modello di sempre, con le braccia
 ## che toccano quello che devono toccare. Finché si vede sta nel gruppo LEI_IN_SCENA: nessuno specchio la chiama intanto.
 
+## Dal palmo (il punto che le braccia portano) alla punta delle dita distese (m).
+const PALMO_PUNTA := 0.14
 const SPALLA := Vector3(-0.27, 3.33, -0.02)      # la spalla destra a riposo, dal nodo del modello
 
 var modello: MedusaAffacciata
@@ -88,6 +90,24 @@ func mano(punto: Vector3, dita: Vector3, palmo: Vector3, dal_largo: Vector3, pel
 	braccia.porta(&"L", spalla + Vector3.DOWN * 1.1 - via * 0.35, Vector3.DOWN, via, 0.3)
 	braccia.peso[&"L"] = 1.0
 	braccia.gomito[&"R"] = Vector3.DOWN * 0.5 - via * 0.6 + via.cross(Vector3.UP) * 0.5
+	braccia.porta(&"R", punto, dita, palmo, chiuse)
+	braccia.peso[&"R"] = 1.0
+
+
+## Il braccio che scavalca l'orlo di uno scoglio: la spalla sta più al largo e appena sotto il pelo, il gomito in alto.
+func mano_tesa(punto: Vector3, dita: Vector3, palmo: Vector3, dal_largo: Vector3, pelo: float, chiuse := 0.12) -> void:
+	var via := Vector3(dal_largo.x, 0, dal_largo.z).normalized()
+	var spalla := punto - via * 0.74
+	spalla.y = pelo - 0.52
+	# (se non ci arriva si avvicina di lato, mai in su: fuori dall'acqua c'è solo il braccio)
+	var lato := sqrt(maxf(1.22 * 1.22 - pow(punto.y - spalla.y, 2.0), 0.04))
+	if lato < 0.74:
+		spalla = Vector3(punto.x - via.x * lato, spalla.y, punto.z - via.z * lato)
+	solo_mano(true)
+	corica(spalla, via, 18.0)
+	braccia.porta(&"L", spalla + Vector3.DOWN * 1.1 - via * 0.35, Vector3.DOWN, via, 0.3)
+	braccia.peso[&"L"] = 1.0
+	braccia.gomito[&"R"] = Vector3.UP * 0.9 - via * 0.2
 	braccia.porta(&"R", punto, dita, palmo, chiuse)
 	braccia.peso[&"R"] = 1.0
 

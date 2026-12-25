@@ -12,7 +12,8 @@ const STIVALETTO := preload("res://assets/tecnici/cuore/stivaletto.glb")
 ## Davanti alle panche est degli spogliatoi, mezze sotto (spazio degli interni): la fila va lungo z.
 const PANCA_X := 9.06
 const PRIMA_Z := -4.45
-const PASSO_Z := 0.42
+## Un paio sotto ogni telo di SeiSullaPanca (stesso passo).
+const PASSO_Z := 0.50
 ## Quanto sono alti i sei paia (m), dal più grande al più piccolo; poi il tuo.
 const ALTI := [0.200, 0.186, 0.174, 0.160, 0.148, 0.134]
 const TUO := 0.285

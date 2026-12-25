@@ -121,6 +121,7 @@ func parti() -> void:
 func _dopo() -> void:
 	Regista.copione(&"traversata", false)
 	Regista.fatto(&"traversata", 3)
+	Regista.meraviglia(&"traversata")
 	_tieni(false)
 	if is_instance_valid(_lucine):
 		_lucine.visible = true

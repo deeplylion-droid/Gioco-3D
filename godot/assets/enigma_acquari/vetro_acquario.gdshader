@@ -25,7 +25,7 @@ void fragment() {
 	float blot = smoothstep(0.55, 0.85, texture(noise_tex, uv * 0.8).r);
 	float streak = texture(streak_tex, vec2(uv.x * 2.5, uv.y * 0.15)).r;
 	streak = smoothstep(0.55, 0.9, streak) * smoothstep(-1.0, 0.6, -v_local.y + 0.4);
-	float band = exp(-pow((v_local.y - waterline_local) / 0.035, 2.0)) * 0.8;
+	float band = exp(-(((v_local.y - waterline_local) / 0.035) * ((v_local.y - waterline_local) / 0.035))) * 0.8;
 	float g = clamp((blot * 0.6 + streak * 0.5 + band * (1.0 - polvere)) * grime, 0.0, 0.85);
 	// (più coprente dal 22 ottobre: col vetro vuoto quasi invisibile l'anello, i tiranti e il disegno
 	// sembravano sospesi nel vuoto)

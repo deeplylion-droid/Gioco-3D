@@ -1,0 +1,10 @@
+{
+	"tetti": {
+		"triangoli": 1500000,
+		"disegni": 320,
+		"luci": 14,
+		"texture_mb": 55,
+		"shader": 18
+	},
+	"perche": "Zona nuova (0.8.0), decisi dalla squadra rapide il 25 dicembre sui conti misurati (1,32 M triangoli, 263 disegni, 42,5 MB, 14 shader): 420 mila triangoli sono la roccia, un pezzo solo che fa anche da collisione; il resto palme, fiamme e gonfiabili. Da un punto se ne vedono 0,6-1,4 M di giorno e fino a 3,3 M nel cratere con le ombre. Non sta mai in memoria insieme al fiume per piu' di mezza strada."
+}

@@ -1,0 +1,24 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://assets/rapide/shader/pozza_rapide.gdshader" id="1_76ur3"]
+
+[resource]
+resource_name = "campione"
+render_priority = 0
+shader = ExtResource("1_76ur3")
+shader_parameter/rap_origine = null
+shader_parameter/rap_sole = null
+shader_parameter/rap_ora = null
+shader_parameter/rap_notte = null
+shader_parameter/rap_lampo = null
+shader_parameter/rap_pende = null
+shader_parameter/rap_sagoma = null
+shader_parameter/alture_box = null
+shader_parameter/alture_y = null
+shader_parameter/passi = null
+shader_parameter/lei = null
+shader_parameter/lei_luce = null
+shader_parameter/mosso = null
+shader_parameter/torce = null
+shader_parameter/anelli = null
+shader_parameter/corrente = null

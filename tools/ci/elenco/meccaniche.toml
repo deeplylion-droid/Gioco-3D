@@ -25,3 +25,7 @@ file = "test_sensi.gd"
 [[test]]
 nome = "test_lei_ti_rifa: lei rifà i tuoi gesti all'oblò (spenta fino alla 0.8.0)"
 file = "test_lei_ti_rifa.gd"
+
+[[test]]
+nome = "test_nuoto: a galla, aggrapparsi, risalire, la corrente; i tubi fra le vasche (litri veri)"
+file = "test_nuoto.gd"

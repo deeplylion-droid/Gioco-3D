@@ -188,6 +188,42 @@ func _run() -> void:
 						(d6.get_meta(&"asciuga") as Tween).custom_step(float(v[1]))
 				await _frames(30)
 				await _scatto(nome)
+			"orecchio":
+				# orecchio:<fotogrammi;fotogrammi>
+				preload("res://scripts/game/stato_storia.gd").mano_orecchio = false
+				c.timore._canta = true
+				c.timore._guarda = 99.0
+				c.timore._ascolta = 99.0
+				Lei.vicinanza = 1.0
+				var tq := 0.0
+				for q7 in v[1].split_floats(";"):
+					while tq < q7:
+						await get_tree().process_frame
+						tq += 1.0 / float(Engine.get_meta(&"passo_scatti", 1.0))
+					await _scatto("%s_%03d" % [nome, int(q7)])
+			"corpo":
+				# corpo:<trema|avvisa|scrolla|a_vuoto>:<fotogrammi;fotogrammi>  i momenti in cui il corpo ti tradisce
+				if v[1] == "trema":
+					c.prese.ti_riporta()
+				else:
+					c.tradisce.call(StringName(v[1]))
+				var tc := 0.0
+				for q8 in v[2].split_floats(";"):
+					while tc < q8:
+						await get_tree().process_frame
+						tc += 1.0 / float(Engine.get_meta(&"passo_scatti", 1.0))
+					await _scatto("%s_%03d" % [nome, int(q8)])
+				c.tradisce.smetti(0.1)
+				await _frames(20)
+			"campo":
+				Grafica.imposta("fov", float(v[1]))
+				await _frames(4)
+			"cede":
+				c.timore.si_spegne()
+				await _frames(16)
+				await _scatto(nome + "_cede")
+				await _frames(50)
+				await _scatto(nome + "_stringe")
 			"gesto":
 				# gesto:<nome>:<fotogrammi;fotogrammi>  la cosa vera, a portata di mano davanti a una parete
 				await _gesto(StringName(v[1]), v[2].split_floats(";"), nome)

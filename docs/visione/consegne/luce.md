@@ -33,3 +33,9 @@ Lo spegnimento dei tubi e delle rosse in sala è approvato dal direttore (24 dic
 7. `RegiaLuce` deve ancora chiamare `LutViva.grado(scheda.grado)`.
 8. Lumini (dove vanno: `LuminoNotte.metti`; i due dei tecnici non sono stati visti in uno scatto), impronta della luce, tua ombra nel tunnel, ombre senza corpo.
 9. Mai fatti per questa parte: controllo di posizionamento, preset basso, costo in millisecondi.
+
+## 0.8.0, sala (25 dicembre)
+- **Le distese azzurre a sud e a ovest** erano la luna che passava attraverso il soffitto (un foglio): fuori dal lampo faceva ombra da una faccia sola. Ora soffitto e pareti alte sono chiusi sempre (`sala_nave.gd`, una condizione).
+- **Rosse basse**: da 26 a 28, ma quella dietro la vasca guarda la piscina; verso l'ingresso passava attraverso le pareti della vasca. Respiro rosa dalla soglia: mediana 5,2.
+- **Tagli**: via 2 fari e il controluce della statua che non c'è più, 1 calda a ovest, metà delle luci del festone (le lampadine restano accese), 5 ombre contro i muri. Differenza media sull'immagine 0,7 su 100 dall'ingresso e 1,3 nell'area bimbi. Millisecondi veri non misurati: qui non c'è scheda video.
+- `RegiaLuce` comanda la gradazione (`SchedaLuce.grado` -> `LutViva.grado`).

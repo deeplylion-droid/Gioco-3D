@@ -1,8 +1,9 @@
 """I suoni del finale «Tutti giù per terra», di sintesi. Finché la squadra audio non mette i suoi nel catalogo, il finale usa questi.
-Uso: blender-venv/bin/python assets_src/audio/finale_culla.py   ->  godot/audio/finale/*.ogg (serve ffmpeg)
+Uso: blender-venv/bin/python assets_src/audio/finale_culla.py [nomi]   ->  godot/audio/finale/*.ogg (serve ffmpeg)
 """
 import os
 import subprocess
+import sys
 import tempfile
 
 import numpy as np
@@ -43,6 +44,8 @@ def stanza(x, coda=0.5, g=0.16):
 
 
 def scrivi(nome, x, picco=0.7):
+    if sys.argv[1:] and nome not in sys.argv[1:]:
+        return
     x = x - x.mean()
     x = x / np.abs(x).max() * picco
     n = int(0.004 * SR)
@@ -138,3 +141,10 @@ x = sum(a * np.sin(fase * k + k) for k, a in ((1, 1.0), (2, .20), (3, .07), (4, 
 x = fil(x, 900) + 0.05 * fil(rumore(2.3), [400, 1400], 'band')
 x *= np.clip(t / 0.09, 0, 1) ** 1.5 * np.exp(-np.clip(t - 1.2, 0, 9) / 0.42) * (1 + 0.06 * np.sin(2 * np.pi * 3.3 * t))
 scrivi('finale_nota', x, 0.45)
+
+# una candelina che si spegne da sola: un soffio corto, senza bocca, e lo stoppino che frigge
+t = T(0.75)
+x = fil(rumore(0.75), [260, 1500], 'band') * np.clip(t / 0.02, 0, 1) * np.exp(-t / 0.055)
+fr = fil(rumore(0.75), [3200, 9000], 'band') * (np.abs(fil(rumore(0.75), 60)) * 9) ** 1.5
+x = x + 0.10 * fr * np.clip((t - 0.05) / 0.05, 0, 1) * np.exp(-t / 0.20)
+scrivi('candelina', x, 0.4)

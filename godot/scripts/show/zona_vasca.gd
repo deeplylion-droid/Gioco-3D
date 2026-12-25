@@ -6,7 +6,9 @@ extends Node3D
 
 const SCENA := "res://scenes/show/vasca_show.tscn"
 const RISORSE := ["res://assets/show/medusa_show.res", "res://assets/show/cartone.jpg", "res://assets/show/fondale.jpg",
-	"res://assets/show/assi_col.jpg", "res://assets/show/assi_nrm.jpg", "res://assets/show/assi_orm.jpg", "res://assets/fiume_lento/ciabatta.glb"]
+	"res://assets/show/assi_col.jpg", "res://assets/show/assi_nrm.jpg", "res://assets/show/assi_orm.jpg", "res://assets/fiume_lento/ciabatta.glb",
+	"res://assets/fiume_lento/altoparlante.glb", "res://assets/show/velluto_col.jpg", "res://assets/show/velluto_nrm.jpg",
+	"res://assets/models/medusa/medusa_spot.res", "res://assets/models/medusa/medusa_tentacoli_bagnata.tres"]
 const ZONA := &"vasca_show"
 ## Dal secondo segno del teatro d'ombre in poi.
 const ORDINE_DA := 154
