@@ -1609,5 +1609,70 @@
 		],
 		"stato": "voluto",
 		"motivo": "è l'occhio di lei schiacciato contro il vetro dell'oblò: la cornea si appoggia alla faccia di dietro del vetro, dalla parte dell'acqua"
+	},
+	{
+		"zona": "interni",
+		"nodo": "Interni/Ambienti/Spogliatoi/tenda_doccia_1",
+		"squadra": "ambienti-1",
+		"problema": "compenetra",
+		"pos": [
+			-6.15,
+			2.13,
+			27.28
+		],
+		"stato": "voluto",
+		"motivo": "gli anelli della tenda sono infilati nell'asta delle docce: l'asta ci passa in mezzo apposta"
+	},
+	{
+		"zona": "interni",
+		"nodo": "Interni/Ambienti/Spogliatoi/tenda_doccia_2",
+		"squadra": "ambienti-1",
+		"problema": "compenetra",
+		"pos": [
+			-5.2,
+			2.13,
+			27.28
+		],
+		"stato": "voluto",
+		"motivo": "gli anelli della tenda sono infilati nell'asta delle docce: l'asta ci passa in mezzo apposta"
+	},
+	{
+		"zona": "interni",
+		"nodo": "Interni/Ambienti/Spogliatoi/tenda_doccia_3",
+		"squadra": "ambienti-1",
+		"problema": "compenetra",
+		"pos": [
+			-4.25,
+			2.13,
+			27.28
+		],
+		"stato": "voluto",
+		"motivo": "gli anelli della tenda sono infilati nell'asta delle docce: l'asta ci passa in mezzo apposta"
+	},
+	{
+		"zona": "interni",
+		"nodo": "Interni/Ambienti/Spogliatoi/tenda_doccia_4",
+		"squadra": "ambienti-1",
+		"problema": "compenetra",
+		"pos": [
+			-3.3,
+			2.13,
+			27.28
+		],
+		"stato": "voluto",
+		"motivo": "gli anelli della tenda sono infilati nell'asta delle docce: l'asta ci passa in mezzo apposta"
+	},
+	{
+		"zona": "interni",
+		"nodo": "Interni/Ambienti/Spogliatoi/tenda_doccia_5",
+		"squadra": "ambienti-1",
+		"problema": "compenetra",
+		"pos": [
+			-2.28,
+			2.13,
+			27.28
+		],
+		"stato": "voluto",
+		"motivo": "gli anelli della tenda sono infilati nell'asta delle docce: l'asta ci passa in mezzo apposta"
 	}
 ]
