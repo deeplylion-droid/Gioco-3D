@@ -6,8 +6,10 @@ extends Node3D
 
 ## Il bordo della buca dove sbatte la mano: quello verso chi arriva, sempre a nord.
 const MEZZA_BUCA := 0.55
-## I fogli stanno più in alto dei segnaposto (m): all'altezza degli occhi, sopra la lancia, che se no copre quelli di destra.
-const ALZA := 0.32
+## Di quanto salgono i fogli sui segnaposto (m): a sinistra il centro è a 1,25 m dalla griglia, a misura di bambino; a destra 12 cm di più, o li
+## copre la lancia (giro_labirinto.gd).
+const ALZA := 0.08
+const ALZA_DESTRA := 0.20
 
 var strada: StradaFalsi
 var acqua: AcquaDiLei
@@ -45,7 +47,7 @@ func _ready() -> void:
 		for k: Node3D in [vero, vero if n == 2 else i.get_node(^"FoglioFalso") as Node3D]:
 			var su := Marker3D.new()
 			add_child(su)
-			su.global_transform = k.global_transform.translated(global_basis.y * ALZA)
+			su.global_transform = k.global_transform.translated(global_basis.y * (ALZA_DESTRA if n != 2 and (k == vero) != (n == 0) else ALZA))
 			due.append(su)
 		posti[n + 1] = due
 	add_child(acqua)

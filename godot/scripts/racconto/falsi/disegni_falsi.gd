@@ -33,8 +33,8 @@ func incrocio(n: int, vero: Transform3D, falso: Transform3D, boccaporto: Node3D 
 		d.falso = _foglio(&"j3_falso", falso, true, &"j3_vero", GRANDE, -2.0)
 		d.vero = d.falso
 	else:
-		d.vero = _foglio(StringName("j%d_vero" % n), vero, false, &"", GRANDE, 3.0)
-		d.falso = _foglio(StringName("j%d_falso" % n), falso, n != 4, &"", 1.78 if n == 1 else GRANDE, -1.5)
+		d.vero = _foglio(StringName("j%d_vero" % n), vero, false, &"", 1.42 if n == 1 else GRANDE, 3.0)
+		d.falso = _foglio(StringName("j%d_falso" % n), falso, n != 4, &"", GRANDE, -1.5)
 	incroci[n] = d
 	for f: FoglioBagnabile in ([d.falso] if n == 3 else [d.vero, d.falso]):
 		f.gocciola.connect(func(litri: float, _p: Vector3): _gocciola(n, litri))
