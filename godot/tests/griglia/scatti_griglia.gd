@@ -53,9 +53,10 @@ func _run() -> void:
 	if OS.get_environment("BUIO") != "":
 		RegiaLuce.buio = float(OS.get_environment("BUIO"))
 	# (mentre si carica non si disegna: col renderer software il tunnel restava più di dieci minuti sui primi fotogrammi)
-	RenderingServer.render_loop_enabled = false
+	# (il 3D della finestra spento, non il ciclo del renderer: il tunnel aspetta dei frame_post_draw per preparare il mare)
+	get_tree().root.disable_3d = true
 	await _carica(parte)
-	RenderingServer.render_loop_enabled = true
+	get_tree().root.disable_3d = false
 	printerr("CRONO: caricata la parte %s, preset %s, %.0f s dall'avvio" % [parte, Grafica.preset_attuale() if Grafica.has_method(&"preset_attuale") else "?", Time.get_ticks_msec() / 1000.0])
 	cam = Camera3D.new()
 	cam.near = 0.05
