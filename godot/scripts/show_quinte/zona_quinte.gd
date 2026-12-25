@@ -114,7 +114,7 @@ func _chiedi() -> void:
 	if not _chiesta:
 		_chiesta = true
 		for r: String in [SCENA] + RISORSE:
-			var st := ResourceLoader.load_threaded_get_status(r)
+			var st := Game.stato_thread(r)
 			if st != ResourceLoader.THREAD_LOAD_IN_PROGRESS and st != ResourceLoader.THREAD_LOAD_LOADED:
 				Game.carica_in_thread(r)
 		return

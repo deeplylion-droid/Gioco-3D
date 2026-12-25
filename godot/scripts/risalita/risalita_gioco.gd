@@ -1325,7 +1325,7 @@ func _richiedi_tutto() -> void:
 	_in_caricamento = true
 	for percorso in _richiesti:
 		# (già chiesto da questa sala prima di una ripartenza: non si richiede)
-		var stato := ResourceLoader.load_threaded_get_status(percorso)
+		var stato := Game.stato_thread(percorso)
 		if stato != ResourceLoader.THREAD_LOAD_IN_PROGRESS and stato != ResourceLoader.THREAD_LOAD_LOADED:
 			Game.carica_in_thread(percorso)
 
