@@ -33,6 +33,14 @@ func _ready() -> void:
 		_ruote.append(perno)
 
 
+## Il volantino della faccia che guarda la stanza (+Z): lì vanno le mani.
+func ruota_davanti() -> Node3D:
+	if _ruote.is_empty():
+		return null
+	_ruote[0].set_meta(&"raggio", 0.165)
+	return _ruote[0]
+
+
 ## Il volantino a [param k] (0-1) del suo giro.
 func gira_volantino(k: float) -> void:
 	for r in _ruote:

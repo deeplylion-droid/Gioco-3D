@@ -26,6 +26,8 @@ func prepara(ambienti: Node3D, zaino: Node3D) -> void:
 	if _telo:
 		_telo.visible = false
 	prompt = "Tira il fiocco"
+	gesto = &"fiocco"
+	mano_su = _pacco
 	one_shot = true
 	add_to_group(&"persist")
 	if _pacco == null or _prendi == null or not attivo:
