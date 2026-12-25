@@ -104,7 +104,7 @@ func _rapide() -> void:
 	var dir := Vector3.BACK       # verso l'acqua
 	var lato := dir.cross(Vector3.UP)
 	for k in 12:
-		var dove := casa.to_global(CIABATTE + lato * (0.32 * (k / 2) + 0.125 * (k % 2)))
+		var dove := casa.to_global(CIABATTE + lato * (0.30 * (k / 2) + 0.12 * (k % 2)))
 		var u := spazio.intersect_ray(PhysicsRayQueryParameters3D.create(dove + Vector3.UP * 1.2, dove + Vector3.DOWN * 2.0, Layers.WORLD))
 		if u.is_empty() or (u.normal as Vector3).y < 0.9:
 			continue
@@ -131,7 +131,7 @@ func _rapide() -> void:
 
 
 ## In coordinate R: la riva piana a nord della pozza dei fenicotteri, oltre il bivio. La prima ciabatta; le altre verso -X.
-const CIABATTE := Vector3(39.4, -0.86, 8.75)
+const CIABATTE := Vector3(39.5, -0.86, 8.75)
 
 
 # --- Fiume ------------------------------------------------------------------------------------
@@ -264,7 +264,7 @@ func _cerotto_in_fronte(orso: Node3D) -> MeshInstance3D:
 	var su := ((m.global_basis.inverse().transposed() * (u.normal as Vector3)).normalized() * 0.6 + davanti * 0.4).normalized()
 	if su.dot(davanti) < 0.2:
 		su = davanti
-	c.global_transform = Transform3D(Basis.looking_at(-su, Vector3.UP).rotated(su, 0.35), dove + su * 0.009)
+	c.global_transform = Transform3D(Basis.looking_at(-su, Vector3.UP).rotated(su, 0.35), dove + su * 0.0035)
 	return c
 
 
