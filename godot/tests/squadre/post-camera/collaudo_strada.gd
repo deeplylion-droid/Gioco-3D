@@ -137,7 +137,9 @@ func _labirinto(stato: String) -> void:
 			for cella: String in ["D5", "D1", "B3", "D8", "A4"]:
 				var i := LabirintoCieli.STRADA.find(cella)
 				var poi := LabirintoCieli.centro(LabirintoCieli.STRADA[i + 1]) if i >= 0 else LabirintoCieli.centro({"D1": "C1", "B3": "C3"}[cella])
-				p.teleport(fiume.to_global(LabirintoCieli.centro(cella) + Vector3.UP * 0.05), 0.0, 0.0)
+				# (nelle celle col boccaporto ci si sposta dall'altra parte: dentro il cordolo si cadrebbe fuori dal mondo)
+				var buca: Vector2 = LabirintoCieli.BOCCAPORTI.get(cella, Vector2.ZERO)
+				p.teleport(fiume.to_global(LabirintoCieli.centro(cella) + Vector3(-buca.x, 0.05, -buca.y)), 0.0, 0.0)
 				p.look_at_point(fiume.to_global(poi + Vector3.UP * 0.2))
 				# (il giro cominciato dov'ero prima finisce, e lei ricomincia da qui)
 				Engine.time_scale = 9.0
