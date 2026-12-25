@@ -67,10 +67,9 @@ func _rapide(stato: String) -> void:
 				(z.vasche[k] as WaterTank).fill = 0.0
 	elif stato == "dopo":
 		z.load_state({"progresso": 8, "giro": true, "traghetto": true, "lezione": true, "orma": true, "lampi": 3, "sesto": true, "agnellino": true})
-		z.dopo_il_giro()
 	await _f(6)
-	var strada: Array[Vector3] = [Vector3(1.5, 0, 0), Vector3(5.0, 0.3, 0.6), Vector3(9.0, 0.6, 1.8)]
-	var nomi: Array[String] = ["ingresso", "galleria", "pedana"]
+	var strada: Array[Vector3] = [Vector3(0.6, 0, 0), Vector3(2.6, 0, 0.6), Vector3(3.0, 0.1, 3.2), Vector3(6.2, 0.5, 3.2), Vector3(9.0, 0.6, 1.8)]
+	var nomi: Array[String] = ["ingresso", "gomito_in", "galleria", "bocca", "pedana"]
 	for s in ["CUBO", "ALTA", "BASSA", "GOLA"]:
 		for q in PiantaRapide.dati()[s]:
 			nomi.append(s.left(1) + "_" + String(q["n"]))
@@ -79,7 +78,7 @@ func _rapide(stato: String) -> void:
 		nomi.assign(["cima", "balcone", "porta_u", "terrazza"])
 		strada.assign([Vector3(4.0, 3.62, -8.6), Vector3(4.6, 3.62, -3.2), Vector3(1.6, 3.62, -6.2), Vector3(7.0, 3.62, -8.0)])
 	for i in strada.size():
-		if filtro != "" and not nomi[i].contains(filtro):
+		if filtro != "" and not ("%s_%02d_%s" % [stato, i, nomi[i]]).contains(filtro):
 			continue
 		var qui := strada[i]
 		var poi: Vector3 = strada[mini(i + 1, strada.size() - 1)]
