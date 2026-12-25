@@ -22,5 +22,10 @@
  "quinte_tana": {"zona": "quinte", "pos": [-41.6, 1.6, 46.9], "mira": [-46.5, 0.75, 47.7], "classe": "C", "stati": ["morta"], "scena": "specchio"},
  "quinte_passerella": {"zona": "quinte", "pos": [-48.3, 1.6, 33.0], "mira": [-53.7, 1.3, 27.4], "classe": "B", "stati": ["morta"], "scena": "conta"},
  "quinte_platea": {"zona": "quinte", "pos": [-53.1, 1.24, 42.6], "mira": [-53.5, 1.6, 27.4], "classe": "B", "stati": ["morta"], "scena": "conta"},
- "quinte_recita": {"zona": "quinte", "pos": [-53.1, 1.24, 42.6], "mira": [-53.5, 2.3, 27.4], "classe": "B", "stati": ["morta"], "scena": "recita"}
+ "quinte_recita": {"zona": "quinte", "pos": [-53.1, 1.24, 42.6], "mira": [-53.5, 2.3, 27.4], "classe": "B", "stati": ["morta"], "scena": "recita"},
+ "buio_serranda": {"zona": "buio", "pos": [-15.4, 1.6, 18.4], "mira": [-17.2, 0.9, 0], "classe": "B", "stati": ["morta"], "buio": true},
+ "buio_strada": {"zona": "buio", "pos": [-17.4, 1.6, 5.0], "mira": [-15.5, 0.8, -10], "classe": "B", "stati": ["morta"], "buio": true},
+ "buio_ingresso": {"zona": "buio", "pos": [0, 1.6, 18.0], "mira": [-4, 1.0, 0], "classe": "B", "stati": ["morta"], "buio": true},
+ "buio_spiaggia": {"zona": "buio", "pos": [-6.5, 1.6, -13.4], "mira": [10, 1.0, -19.5], "classe": "B", "stati": ["morta"], "buio": true},
+ "buio_vetrate": {"zona": "buio", "pos": [14.6, 1.6, -13.6], "mira": [15.8, 1.2, -23], "classe": "B", "stati": ["morta"], "buio": true}
 }

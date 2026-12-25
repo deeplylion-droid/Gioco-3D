@@ -249,6 +249,7 @@ func _vista_e_via(mondo: Node3D) -> void:
 	# col vetro davanti agli occhi non compare
 	await _metti(Vector3(0, 0, 4.0), vetro)
 	GameState.luci = GameState.Luci.BLACKOUT
+	Lei.umore = CervelloLei.Umore.CURIOSA     # (dal blackout in poi non è più la bambola della vasca: finché la guardi quella sta ferma)
 	await _secondi(1.5)
 	_controlla(o.stato == ObloLei.Stato.ATTESA and o.lei == null, "col vetro in vista non compare (mai sotto gli occhi)")
 	# girato dall'altra parte compare
