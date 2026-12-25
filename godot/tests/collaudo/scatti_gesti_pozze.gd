@@ -79,8 +79,10 @@ func _run() -> void:
 		await _metti(Vector3(-0.2, 0, -3.35), Vector3(1.1, 0.0, -2.7))
 		e.stato = EnigmaPozze.Stato.RISOLTO
 		print("SCATTO offri ", e.lei.gesti.offri())
+		var qui := e.to_local(e.lei.gesti._marker_porta.global_position)
+		await _metti(qui + Vector3(0.95, 0, -0.75), qui + Vector3(0, 0.12, -0.1))
 		await _fase(F.SU)
-		await _dopo("offre", [0.3, 1.8])
+		await _dopo("offre", [1.8])
 	get_tree().quit()
 
 

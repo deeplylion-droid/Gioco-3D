@@ -188,7 +188,8 @@ func _run() -> void:
 	# (lo squalo del fiume, build 0.5.0, lo prova test_squalo_strada: qui la strada senza)
 	fiume.squalo_attivo = false
 	fiume.sali(p)
-	for i in 60 * 120:
+	# (il giro dura circa 125 s da quando il fiume ha tutte le sue scene)
+	for i in 60 * 300:
 		await get_tree().physics_frame
 		if giro.fuori:
 			break

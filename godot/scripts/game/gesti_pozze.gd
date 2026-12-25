@@ -485,6 +485,6 @@ func _metti_cerotto() -> void:
 	m.albedo_color = Color(0.78, 0.52, 0.38)
 	m.roughness = 0.8
 	c.material_override = m
-	c.transform = Transform3D(Basis(Vector3.UP, 0.5).scaled(Vector3(1.0, 1.0, 0.14)), Vector3(0.0, 0.075, -0.022))
+	c.transform = Transform3D(Basis(Vector3.BACK, 0.5).scaled(Vector3(1.0, 1.0, 0.14)), Vector3(0.0, 0.120, -0.0385))   # (la pelle del palmo è a z -0,0355)
 	ba.add_child(c)
 	_cerotto = ba
