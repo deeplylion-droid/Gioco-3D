@@ -18,8 +18,9 @@ extends Node3D
 ## Gli incroci sono i nodi Incrocio1..4: FoglioVero e FoglioFalso (al 3 solo Foglio), Cella, VarcoSbagliato, Boccaporto; al 4 anche
 ## Bambino, dietro la grata. I fogli, il bambino e la logica li monta racconto: scripts/racconto/falsi/incroci_labirinto.gd.
 
-## LABIRINTO=0 nell'ambiente lo spegne, per confrontare.
-static var attivo := OS.get_environment("LABIRINTO") != "0"
+## Per confrontare lo spengono le prove (scatti_fiume_stupore.gd, con LABIRINTO nell'ambiente). Qui niente operatori: il valore
+## di una static var si calcola quando la classe si carica, anche nel thread (crash di Godot 4.7.2).
+static var attivo := true
 
 const X0 := -40.95
 const Z0 := -5.5
