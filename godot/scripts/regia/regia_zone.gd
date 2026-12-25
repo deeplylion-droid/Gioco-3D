@@ -93,10 +93,14 @@ func _rapide() -> void:
 		_area(&"rapide", AABB(Vector3(-2.0, -5.0, -12.0), Vector3(48.0, 16.0, 44.0)))
 		# (ogni tappa della strada è un passo capito: chi va avanti non è perso)
 		z.tappa.connect(func(nome: StringName): Regista.progresso(StringName("rapide_" + nome)))
-	if not _nuovo(&"rapide_ciabattine") or _prove < 2:
+	if not _nuovo(&"rapide_ciabattine"):
 		return
+	# (la roccia arriva a pezzi: finché non c'è il terreno sotto la prima, si riprova)
 	var paia: Array[Node3D] = []
 	var spazio := get_world_3d().direct_space_state
+	var prima := casa.to_global(CIABATTE)
+	if spazio.intersect_ray(PhysicsRayQueryParameters3D.create(prima + Vector3.UP * 1.2, prima + Vector3.DOWN * 2.0, Layers.WORLD)).is_empty():
+		return
 	var dir := Vector3.BACK       # verso l'acqua
 	var lato := dir.cross(Vector3.UP)
 	for k in 12:
