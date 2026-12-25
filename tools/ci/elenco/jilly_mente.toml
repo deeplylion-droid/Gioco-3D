@@ -32,3 +32,7 @@ file = "test_bambola_alle_spalle.gd"
 nome = "Lei: bussa col tuo ritmo"
 file = "test_lei_al_vetro.gd"
 fps = 0
+
+[[test]]
+nome = "Lei: le tolgono il corpo a metà scena, e il gioco resta in piedi"
+file = "test_lei_sparisce.gd"

@@ -245,7 +245,7 @@ func _fai_bambola() -> Node3D:
 
 func _physics_process(delta: float) -> void:
 	_t += delta
-	if acqua.fase != AcquaDiLei.Fase.AFFIORA:
+	if acqua.fase != AcquaDiLei.Fase.AFFIORA or not is_instance_valid(AcquaDiLei._lei):
 		_chiudi()
 		return
 	_segui_le_mani()
@@ -273,6 +273,8 @@ func finisci() -> void:
 func ti_ha_visto() -> void:
 	if colta:
 		return
+	if not is_instance_valid(AcquaDiLei._lei):
+		return
 	colta = true
 	acqua.canta_affiorata = false
 	var lei := AcquaDiLei._lei
@@ -296,11 +298,15 @@ func ti_ha_visto() -> void:
 	var tw := create_tween()
 	tw.tween_interval(0.5)
 	tw.tween_callback(func() -> void:
+		if not is_instance_valid(lei):
+			return
 		if lei.has_meta(&"guarda_qui"):
 			lei.remove_meta(&"guarda_qui")
 		lei.pausa.adesso())
 	tw.tween_interval(0.7)
-	tw.tween_callback(func() -> void: lei.volto.sorriso(1.0, 1.1))
+	tw.tween_callback(func() -> void:
+		if is_instance_valid(lei):
+			lei.volto.sorriso(1.0, 1.1))
 	tw.tween_interval(1.4)
 	tw.tween_callback(func() -> void: acqua.immergi(0.5))
 	finita.emit(false)
@@ -308,7 +314,7 @@ func ti_ha_visto() -> void:
 
 func _chiudi() -> void:
 	var lei := AcquaDiLei._lei
-	if lei and is_instance_valid(lei):
+	if is_instance_valid(lei):
 		if lei.has_meta(&"guarda_qui"):
 			lei.remove_meta(&"guarda_qui")
 		if lei.volto:

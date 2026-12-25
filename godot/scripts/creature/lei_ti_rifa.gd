@@ -58,7 +58,7 @@ func _comparsa() -> void:
 	if _clip.is_empty():
 		return
 	var l := _o.lei
-	if l == null or l.lei == null:
+	if not is_instance_valid(l) or not is_instance_valid(l.lei):
 		return
 	l.posa = "schiacciata"
 	l._anima("incombe", 0.0)
@@ -103,7 +103,9 @@ func _process(delta: float) -> void:
 	if fase == Fase.ASPETTA or fase == Fase.FINITA:
 		return
 	var l := _o.lei
-	if l == null or l.lei == null:
+	if not is_instance_valid(l) or not is_instance_valid(l.lei):
+		return
+	if not is_instance_valid(_im):
 		return
 	_t += delta
 	match fase:
@@ -175,7 +177,10 @@ func _staccata() -> void:
 	var l := _o.lei
 	if is_instance_valid(_im):
 		_im.smetti()
-	if l and l.lei and l.lei.vivo:
+	if not is_instance_valid(l) or not is_instance_valid(l.lei):
+		fase = Fase.FINITA
+		return
+	if l.lei.vivo:
 		l.lei.vivo.lascia(&"luce")
 	if l and l.lei and fase != Fase.AL_VETRO:
 		var tw := create_tween()
