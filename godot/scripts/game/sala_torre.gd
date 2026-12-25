@@ -408,6 +408,19 @@ func _aggiungi_inseguimento() -> void:
 				discesa_finita.emit())
 
 
+## Pezzi dei modelli che non si mettono più. La balena sgonfia sul fondo al buio sembrava un corpo piccolo steso a terra (regola di
+## contenuto, 25 dicembre). Nel GLB c'è ancora: per riaverla si toglie da qui.
+const TOLTI: Array[StringName] = [&"prop_balena_gonfiabile_sgonfia_1"]
+
+
+func _togli_pezzi(glb: Node) -> void:
+	for nome in TOLTI:
+		var n := glb.find_child(nome, true, false)
+		if n:
+			n.get_parent().remove_child(n)
+			n.free()
+
+
 ## Mette nella sala il GLB [param i] (0 struttura, 1 scivoli, 2 prop): da [member modelli] (caricati
 ## col thread insieme alla scena) o, se la sala è creata da codice, da DIR.
 ## Pezzi dei modelli che non si mettono più. La balena sgonfia sul fondo: coi tubi degli scarichi davanti restava una forma chiara stesa
