@@ -20,6 +20,7 @@ const GRUPPI := {
 	"Gira": "volantino",
 	"Posa la mano": "appoggiare",
 	"Ascolta": "orecchio",
+	"Siediti": "siediti",
 	"Prendi la paperella": "prendere",
 	"Gira il volantino": "volantino",
 	"Tira il fiocco": "prendere",

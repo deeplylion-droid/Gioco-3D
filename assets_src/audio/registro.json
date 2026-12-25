@@ -6559,6 +6559,16 @@
   "lufs": -17.0,
   "lufs_max": -9.9
  },
+ "infermeria/turno_campanello": {
+  "file": "res://audio/infermeria/turno_campanello.ogg",
+  "canali": 2,
+  "durata": 2.6,
+  "loop": false,
+  "fonte": "sintesi",
+  "nota": "chiamano il prossimo",
+  "lufs": -31.1,
+  "lufs_max": -24.0
+ },
  "interfaccia/canto_chiuso": {
   "file": "res://audio/interfaccia/canto_chiuso.ogg",
   "canali": 1,

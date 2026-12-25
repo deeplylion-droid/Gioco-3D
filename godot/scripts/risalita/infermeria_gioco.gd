@@ -81,6 +81,7 @@ var tenda: Node3D
 var lenzuolo: Node3D
 var orecchio: OrecchioInfermeria
 var ricovero: RicoveroInfermeria
+var turno: TurnoInfermeria
 
 var _collisioni: StaticBody3D
 ## Il cardine dell'anta della porta nord.
@@ -160,6 +161,11 @@ func _costruisci() -> void:
 		ricovero.name = "Ricovero"
 		add_child(ricovero)
 		ricovero.infermeria = self
+		if TurnoInfermeria.attivo:
+			turno = TurnoInfermeria.new()
+			turno.name = "Turno"
+			add_child(turno)
+			turno.costruisci(self, sala_attesa)
 		await _pausa()
 	_metti_listelli()
 	if marea:

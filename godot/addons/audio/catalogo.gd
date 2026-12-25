@@ -413,6 +413,7 @@ const SUONI := {
 	&"tuono_vicino": ["res://audio/ambiente/tuono_vicino_01.ogg", "res://audio/ambiente/tuono_vicino_02.ogg", "res://audio/ambiente/tuono_vicino_03.ogg"],
 	&"turbina_bloccata": ["res://audio/effetti/turbina_bloccata.ogg"],
 	&"turbina_loop": ["res://audio/effetti/turbina_loop.ogg"],
+	&"turno_campanello": ["res://audio/infermeria/turno_campanello.ogg"],
 	&"ui_apri": ["res://audio/interfaccia/ui_apri.ogg"],
 	&"ui_chiudi": ["res://audio/interfaccia/ui_chiudi.ogg"],
 	&"ui_clic": ["res://audio/interfaccia/ui_clic.ogg"],

@@ -66,7 +66,7 @@ func costruisci(inf: Node3D, sala: SalaAttesa) -> void:
 		var n := p["nodo"] as Node3D
 		_punto(StringName(String(n.name).to_lower()), n, Vector3(0, 0.15, 0.02), Vector3.BACK, 0.17, 0.085)
 	if sala.agnello:
-		var a := _punto(&"agnello", sala.agnello.get_parent() as Node3D, Vector3(0, 0.50, 0.06), Vector3.BACK, 0.16, 0.10)
+		var a := _punto(&"agnello", sala.agnello.get_parent() as Node3D, Vector3(0, 0.82, 0.10), Vector3.BACK, 0.18, 0.13)
 		a.set_meta(&"sala", sala)
 	var orso := inf.get(&"orsetto") as Node3D
 	if orso:

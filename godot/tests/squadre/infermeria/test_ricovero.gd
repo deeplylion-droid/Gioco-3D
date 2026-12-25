@@ -109,7 +109,10 @@ func _run() -> void:
 	check(r._acqua != null and r._acqua.fill > 0.8, "la stanza è allagata")
 	check(int(Audio.conteggio.get(&"stanza_si_svuota", 0)) == 1, "e si sente che si svuota")
 	check((inf.get(&"_anta_nord") as Node3D).rotation_degrees.y < 1.0, "la porta delle pozze è chiusa")
-	print("      il varco dei teli: %.2f, si incontrano a %.2f" % [r._varco, r.varco_tenda()])
+	var largo := 0.0
+	for q in r._teli:
+		largo += absf(float(q["dentro"]) - float(q["fuori"]))
+	check(r.varco_tenda() > 0.03 and largo < 1.85, "la tenda, che di solito ha un varco di %.0f cm, è chiusa" % ((2.0 - largo) * 100.0))
 	await _secondi(1.6)
 	check(r._ap and r._ap.assigned_animation == "inclina_testa", "l'ombra piega la testa")
 	await _secondi(1.4)

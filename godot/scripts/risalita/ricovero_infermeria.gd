@@ -21,6 +21,8 @@ const CAMPO := 64.0
 ## Il campo quando guardi l'orsetto, e quanto si allungano i teli chiusi.
 const CAMPO_ORSO := 40.0
 const LUNGA_TELA := 1.27
+## Quanto resta largo ogni telo quando la tenda è scostata (resta così finché la zona non si ricarica).
+const RACCOLTA := 0.40
 ## Gli occhi sul cuscino, coordinate della stanza.
 const OCCHI := Vector3(2.78, 1.13, 1.30)
 const ROSA := Color(1.0, 0.36, 0.66)
@@ -144,10 +146,10 @@ func _inquadra(k: float) -> void:
 	if volta == 1:
 		var a := smoothstep(0.75, 1.55, k)
 		var b := smoothstep(3.95, 4.75, k)
-		guarda = Vector3(2.62, 2.25, 2.25).lerp(Vector3(2.0, 1.20, 1.93), a).lerp(Vector3(-0.92, 0.48, 0.92), b)
+		guarda = Vector3(2.62, 2.25, 2.25).lerp(Vector3(2.0, 1.20, 1.93), a).lerp(Vector3(-1.04, 0.52, 0.90), b)
 		rollio = lerpf(0.16, 0.0, smoothstep(0.6, 2.0, k))
 		# (si tira su a sedere: davanti alla flebo e allo schienale)
-		occhi += Vector3(-0.24, 0.20, 0.42) * smoothstep(3.5, 4.8, k)
+		occhi += Vector3(-0.26, 0.24, 0.80) * smoothstep(3.5, 4.8, k)
 		campo = lerpf(CAMPO, CAMPO_ORSO, smoothstep(4.2, 5.3, k))
 	else:
 		occhi += Vector3(-0.16, 0.24, 0.40) * smoothstep(-0.4, 0.9, k)
@@ -197,11 +199,11 @@ func _ombra() -> void:
 	if _corre:
 		# (verso la porta delle pozze: sulla tela l'ombra scappa di lato e cresce)
 		var k := t - 2.75
-		_agnello.position = Vector3(1.28 - 0.5 * k, 0.0, 1.93 - 2.6 * k)
+		_agnello.position = Vector3(1.72 - 0.75 * k, 0.0, 1.92 - 2.6 * k)
 		_agnello.rotation.y = lerp_angle(PI * 0.5, PI * 1.06, smoothstep(0.0, 0.22, k))
 		if k > 1.2:
 			_agnello.visible = false
-			_controluce.light_energy = maxf(0.0, 3.2 * (1.0 - (k - 1.2) / 0.5))
+			_controluce.light_energy = maxf(0.0, 5.5 * (1.0 - (k - 1.2) / 0.5))
 
 
 ## La tua mano, col cerotto, tira la tenda.
@@ -231,12 +233,12 @@ func _presa_tenda() -> Transform3D:
 	return infermeria.global_transform * Transform3D(Corpo.base_mano(Vector3(-0.75, 0.25, 0.35), Vector3(0.3, 0.5, -0.8)), Vector3(2.47, 1.16, z))
 
 
-## I due teli, da accostati e lunghi fin sotto il pelo dell'acqua ([param k] 0) a come stanno sempre (1).
+## I due teli, da accostati e lunghi fin sotto il pelo dell'acqua ([param k] 0) a scostati e corti com'erano (1).
 func _apri_tela(k: float) -> void:
 	for q in _teli:
 		var fuori: float = q["fuori"]
 		var dentro: float = q["dentro"]
-		var largo := lerpf((_varco + 0.03 * signf(dentro - fuori) - fuori) / (dentro - fuori), 1.0, k)
+		var largo := lerpf((_varco + 0.03 * signf(dentro - fuori) - fuori) / (dentro - fuori), RACCOLTA, k)
 		(q["nodo"] as Node3D).transform = Transform3D(Basis.from_scale(Vector3(largo, lerpf(LUNGA_TELA, 1.0, k), 1.0)), Vector3(fuori * (1.0 - largo), 0.0, 0.0)) * (q["posa"] as Transform3D)
 
 
@@ -315,6 +317,9 @@ func _allestisci() -> void:
 		infermeria.set(&"_apertura_nord", -1.0)
 		infermeria.set(&"_arrivo_nord", 0.0)
 		anta.rotation_degrees.y = 0.0
+	var turno := infermeria.get(&"turno") as TurnoInfermeria
+	if turno and volta == 1:
+		turno.mostra_sedia = true
 	_allaga()
 	_metti_coperta()
 	_taglia_tenda()
@@ -383,6 +388,8 @@ func _taglia_tenda() -> void:
 		var x0 := INF
 		var x1 := -INF
 		for i in pezzi[k]:
+			if v[i].y > -0.5:
+				continue          # (la fettuccia in alto passa anche sopra il varco)
 			x0 = minf(x0, v[i].x)
 			x1 = maxf(x1, v[i].x)
 		var tela := MeshInstance3D.new()
@@ -411,7 +418,7 @@ func _metti_ombra() -> void:
 	_agnello = AGNELLO.instantiate() as Node3D
 	_agnello.name = "AgnelloDietro"
 	infermeria.add_child(_agnello)
-	_agnello.position = Vector3(1.28, 0.0, 1.93)
+	_agnello.position = Vector3(1.72, 0.0, 1.92)
 	_agnello.rotation.y = PI * 0.5
 	_ap = _agnello.find_child("AnimationPlayer", true, false) as AnimationPlayer
 	if _ap:
@@ -419,13 +426,13 @@ func _metti_ombra() -> void:
 	_controluce = SpotLight3D.new()
 	_controluce.name = "Controluce"
 	_controluce.light_color = Color(1.0, 0.62, 0.72)
-	_controluce.light_energy = 3.2
+	_controluce.light_energy = 5.5
 	_controluce.spot_range = 5.0
 	_controluce.spot_angle = 48.0
 	_controluce.spot_attenuation = 0.6
 	_controluce.shadow_enabled = true
 	_controluce.shadow_bias = 0.03
-	_controluce.shadow_blur = 1.6
+	_controluce.shadow_blur = 0.5
 	_controluce.light_volumetric_fog_energy = 0.6
 	_controluce.set_meta(&"risveglio_ignora", true)
 	_controluce.set_meta(&"grafica_priorita_ombra", 0)
@@ -492,6 +499,14 @@ func _finisci_scena() -> void:
 
 
 # --- La garza -------------------------------------------------------------------------------------------------------
+
+## La garza da sola, fuori dal risveglio (TurnoInfermeria): si strappa allo stesso modo.
+func benda() -> void:
+	if garza and is_instance_valid(garza):
+		return
+	_metti_garza()
+	set_process(true)
+
 
 ## Un foglio di garza a 6 cm dall'occhio sinistro, attaccato alla camera.
 func _metti_garza() -> void:
