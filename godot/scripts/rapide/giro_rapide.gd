@@ -39,6 +39,7 @@ var seduto := false
 var luce_lava: OmniLight3D
 ## Il rosso che esce dalla bocca del vulcano, sul gommone e sulla gola (senza ombra).
 var luce_bocca: OmniLight3D
+var luce_gola: OmniLight3D
 var m_onda: ShaderMaterial
 var m_gorgo: ShaderMaterial
 var _acque: Array[Node3D] = []
@@ -52,6 +53,10 @@ var _fatti := {}
 var _lapilli: GPUParticles3D
 var _slacci: Interactable
 var _clic := 0
+var _ridotto := false
+var _entra := 0.0
+var _salta := 0.0
+var _scivolo := 1.0          # quanti metri mancano alla fine quando si arriva sull'orlo
 var _lunga_gola := 0.0
 var _tende: Array[Node3D] = []
 
@@ -99,6 +104,16 @@ func prepara(z: RapideGioco) -> void:
 	luce_bocca.visible = false
 	luce_bocca.set_meta(&"risveglio_ignora", true)
 	add_child(luce_bocca)
+	# il cratere acceso si riverbera nella gola: si deve vedere dove si va, mentre arriva l'onda
+	luce_gola = OmniLight3D.new()
+	luce_gola.name = "jilly_gola"
+	luce_gola.light_color = Color(1.0, 0.30, 0.10)
+	luce_gola.omni_range = 15.0
+	luce_gola.omni_attenuation = 0.6
+	luce_gola.position = Vector3(26.0, 3.2, 24.4)
+	luce_gola.visible = false
+	luce_gola.set_meta(&"risveglio_ignora", true)
+	add_child(luce_gola)
 	_fai_lapilli()
 	_m_cintura = StandardMaterial3D.new()
 	_m_cintura.albedo_color = Color(0.80, 0.33, 0.08)
@@ -178,10 +193,21 @@ func _tabella() -> void:
 			entra = i * 0.1
 	# (il cerchio passa più volte vicino agli stessi punti: si contano i metri, non il punto più vicino)
 	var cerchio := deg_to_rad(490.0) * 4.2
-	var esce := entra + cerchio
+	# (con «meno movimento» un giro in meno: dall'entrata si salta allo stesso punto dopo 360 gradi, e in 0,4 giri si è fuori)
+	_ridotto = bool(Preferenze.valore(&"meno_movimento"))
+	_entra = entra
+	while _scivolo < 16.0 and curva.sample_baked(l - _scivolo, true).y < curva.sample_baked(entra, true).y - 0.08:
+		_scivolo += 0.25
+	_salta = deg_to_rad(360.0) * 4.2 if _ridotto else 0.0
+	var esce := entra + cerchio - _salta
+	l -= _salta
 	var orlo := l - 7.6
 	_s = PackedVector2Array([Vector2(0, 0), Vector2(1.0, 1.2), Vector2(4.0, entra), Vector2(TOCCA - 0.9, esce - 2.6), Vector2(TOCCA, esce - 1.9), Vector2(SPINTA, esce - 1.9),
 			Vector2(SPINTA + 0.8, esce + 0.2), Vector2(SALTO - 0.8, orlo), Vector2(SALTO, orlo + 3.0), Vector2(GALLEGGIA, l)])
+	if _ridotto:
+		# (niente strappo sull'orlo: gli ultimi metri a passo costante)
+		_s.remove_at(_s.size() - 2)
+		_s.remove_at(_s.size() - 2)
 
 
 ## I metri al tempo [param x], morbidi (Hermite monotona).
@@ -383,6 +409,7 @@ func _nastro_e_balcone() -> void:
 func comincia() -> void:
 	if fase != Fase.NIENTE:
 		return
+	_tabella()
 	fase = Fase.BELLO
 	t = 0.0
 	Regista.copione(&"rapide_notte", true)
@@ -498,6 +525,8 @@ func _notte(s: float) -> void:
 	luce_lava.position = Vector3(22.0, 4.6, 11.0)
 	luce_bocca.visible = luce_lava.visible
 	luce_bocca.light_energy = 5.0 * k
+	luce_gola.visible = luce_lava.visible
+	luce_gola.light_energy = 2.4 * k
 	_lapilli.emitting = k > 0.3 and fase != Fase.FATTO
 	zona.guscio.m_roccia.set_shader_parameter(&"lava", k)
 	if s > ONDA:
@@ -562,10 +591,18 @@ func metti(x: float) -> void:
 	var centro := Vector3(22.0, -2.6, 11.0)
 	if tt < GALLEGGIA:
 		var m := metri(tt)
+		if m > _entra:
+			m += _salta
 		pos = curva.sample_baked(m, true)
 		avanti = curva.sample_baked(minf(m + 0.5, curva.get_baked_length()), true) - curva.sample_baked(maxf(m - 0.5, 0.0), true)
 		var r := Vector2(pos.x - centro.x, pos.z - centro.z).length()
-		pos.y += 0.05 * sin(tt * 4.1) * smoothstep(0.0, 0.5, tt) - GommoneRapide.PESCA - 0.06 * exp(-r * 0.3)
+		var resta := curva.get_baked_length() - m
+		if _ridotto and resta < _scivolo:
+			# il salto diventa uno scivolo: comincia dall'orlo e scende piano fino in fondo
+			var su := curva.sample_baked(curva.get_baked_length() - _scivolo, true).y
+			var fondo := curva.sample_baked(curva.get_baked_length(), true).y
+			pos.y = lerpf(fondo, su, smoothstep(0.0, 1.0, resta / _scivolo))
+		pos.y += (0.0 if _ridotto else 0.05) * sin(tt * 4.1) * smoothstep(0.0, 0.5, tt) - GommoneRapide.PESCA - 0.06 * exp(-r * 0.3)
 	else:
 		var d: Dictionary = PiantaRapide.dati()["NASTRO"]
 		var a := Vector3(d["da"][0], d["da"][1], d["da"][2])

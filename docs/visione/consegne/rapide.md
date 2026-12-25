@@ -41,6 +41,12 @@ l'acqua si ferma e le fiammelle tornano intere, gli uccelli cantano giusti. Un t
 quattro scatti, il sole è giù in mezzo secondo, tre secondi di nero e silenzio, con un lampo solo: il bambino è in piedi. «Riduci i lampi»: niente
 tremito, e i lampi diventano un chiarore lento a meno di metà forza.
 
+Dietro la tela ci sono due passerelle, larghe quanto lei, che si vedono solo nei lampi: il bambino ci sta in piedi. Al secondo lampo tira lui, buttato
+indietro, le mani davanti al petto; al terzo è fermo con la catena rotta.
+
+«Meno movimento sullo schermo» (Opzioni) vale anche qui: un giro in meno nel gorgo (14 gradi al secondo invece di 56), niente dondolio, il salto diventa
+uno scivolo. Stessa durata, stesse mani, stesse battute.
+
 ## File d'altri toccati
 
 - tecnici: `tools/blender/ambienti2_raccordo.py` (i vani delle due porte, il corrimano di F2 più corto) e `tappa7_arredo.py` (tolti i quattro
@@ -61,8 +67,12 @@ tremito, e i lampi diventano un chiarore lento a meno di metà forza.
   la misura, in `tests/eccezioni_080/rapide.json` (le cinture cucite nei sedili; una cella sull'orlo della terrazza).
 - Conti: 1,32 M triangoli, 263 disegni, 42,5 MB di texture, 14 shader; tetti in `bilanci/rapide.json`. Pacchetto: circa 21 MB in più
   (12 la roccia, 4-5 le sue collisioni, 2,8 i due fogli, 2 i fenicotteri).
-- Rosa (tinta 300-350) nel tramonto: 0,01% nella cartolina e nella gola. L'agnellino è fluorescente rosa, com'è il suo modello: 0,2%.
-- Scatti: `docs/visione/scatti/rapide/foglio_stupore.jpg`.
+- Rosa (tinta 300-350) nel tramonto: 0,01% nella cartolina e nella gola. Il rosa acceso è solo di lei: qui l'agnellino ha un materiale suo, sbiadito e senza luce (`peluche_sbiadito.gdshader`).
+- Scatti: `docs/visione/scatti/rapide/foglio_correzioni.jpg` (secondo lampo, terzo lampo, mano), `ingresso_e_vacanza.jpg`, `foglio_stupore.jpg`
+  (di prima delle correzioni).
+
+- La gola di notte: un riverbero rosso del cratere, senza ombra (`jilly_gola`), perché mentre arriva l'onda si deve vedere dove si va (mediana 16-21
+  negli scatti, era 4). Il resto della laguna di notte resta quasi nero, col vulcano come punto solo.
 
 ## Non fatto o non verificato
 
@@ -70,6 +80,6 @@ tremito, e i lampi diventano un chiarore lento a meno di metà forza.
 - I suoni sono quelli dell'audio (nastro degli uccelli, scatto e caduta del sole, cratere, onda, scaglie, fiato): nessuno li ha ascoltati nella zona.
 - Le lucine e le liane che oscillano con la nave (atmosfera) non le ha viste nessuno.
 - La testa aperta nell'ombra dell'agnellino non si distingue: si vede un'ombra lunga, sua, che arriva verso chi guarda.
-- L'orma: la mano è in posa col comando delle braccia, non con la clip `ripassa_orma`; da due metri e mezzo il dito si legge poco.
-- «Riduci movimento» nel giro e la seconda preda «Ce l'hai» mancano.
+- L'orma: la mano è in posa col comando delle braccia (palmo sulla pietra, dita intere), non con la clip `ripassa_orma`.
+- Lei nel vulcano ha ancora le mani giunte: la posa nuova di jilly-corpo non era arrivata.
 - Manca il collaudo di una squadra che non ha costruito la zona.

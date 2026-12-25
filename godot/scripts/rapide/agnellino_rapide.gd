@@ -18,6 +18,7 @@ var fase := Fase.NASCOSTO
 var _t := 0.0
 var _i := 0
 var _anim: StringName = &""
+var _peluche: ShaderMaterial
 
 
 func prepara(z: RapideGioco) -> void:
@@ -33,8 +34,23 @@ func prepara(z: RapideGioco) -> void:
 		(m as GeometryInstance3D).cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	for m in vero.find_children("*", "GeometryInstance3D", true, false):
 		(m as GeometryInstance3D).cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY
+	_sbiadisci(calmo)
 	metti_nel_sole()
 	bambino.visible = false
+
+
+## Niente rosa acceso e niente luce sua, che sono di lei: un peluche sbiadito. Il modello e la sua firma negli altri posti restano com'erano.
+func _sbiadisci(calmo: Node3D) -> void:
+	for m: MeshInstance3D in calmo.find_children("*", "MeshInstance3D", true, false):
+		for i in m.mesh.get_surface_count():
+			var orig := m.mesh.surface_get_material(i) as BaseMaterial3D
+			if orig == null or orig.albedo_texture == null:
+				continue
+			_peluche = ShaderMaterial.new()
+			_peluche.shader = load("res://assets/rapide/shader/peluche_sbiadito.gdshader")
+			_peluche.set_shader_parameter(&"colore_tex", orig.albedo_texture)
+			_peluche.set_shader_parameter(&"normale_tex", orig.normal_texture)
+			m.set_surface_override_material(i, _peluche)
 
 
 func metti_nel_sole() -> void:
@@ -60,6 +76,7 @@ func _process(delta: float) -> void:
 	if p == Vector3.INF:
 		return
 	_t += delta
+	controluce()
 	match fase:
 		Fase.NASCOSTO:
 			if zona.progresso >= 3 and p.x > 20.0:
@@ -108,3 +125,10 @@ func _process(delta: float) -> void:
 				zona.chiama_a(bambino.position)
 			if Vector2(p.x - bambino.position.x, p.z - bambino.position.z).length() < 6.5 or _t > 25.0:
 				fase = Fase.CORRE
+
+
+## Il filo caldo sul bordo del pelo: quanto sole c'è, e da che parte.
+func controluce() -> void:
+	if _peluche:
+		_peluche.set_shader_parameter(&"sole", Vector3(1.0, 0.36, 0.07) * 1.5 * zona.sole.forza * (1.0 - zona.sole.notte))
+		_peluche.set_shader_parameter(&"verso_sole", (zona.sole.luce.global_position - bambino.global_position).normalized())

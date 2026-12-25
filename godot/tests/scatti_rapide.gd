@@ -72,6 +72,7 @@ func _run() -> void:
 		if v[2] > 0.0 and not n.begins_with("not") and z.giro.luce_lava.visible:
 			g.luce_lava.visible = false
 			g.luce_bocca.visible = false
+			g.luce_gola.visible = false
 			z.guscio.m_roccia.set_shader_parameter(&"lava", 0.0)
 			z.guscio.fuoco(1.0)
 			for f in z.guscio.fiamme:
@@ -105,6 +106,7 @@ func _run() -> void:
 			z.fenicotteri._yaw = z.fenicotteri._verso(v[0])
 		if n.begins_with("agn"):
 			z.agnellino.bambino.visible = true
+			z.agnellino.controluce()
 		if n.begins_with("not") or n == "lap" or n.begins_with("giro") or n == "balcone":
 			z.sole.metti(-3.4, 1.0)
 			z.sole.forza = 0.06
@@ -113,7 +115,8 @@ func _run() -> void:
 				z.sole.quota = -1.2
 			RegiaLuce.imposta_stato(&"rapide", &"morta", 0.0)
 			g._notte(v[3] if n.begins_with("not") or n == "lap" else 30.0)
-		for i in 10:
+			RegiaLuce.imposta_stato(&"rapide", &"morta", 0.0)      # (senza la sfumata: se no la misura è a metà)
+		for i in (45 if n in ["balcone", "not_1"] else 10):
 			if n.begins_with("tra"):
 				z.traghetto._scena(1.0)
 				if n == "tra_5":
