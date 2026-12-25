@@ -26,7 +26,7 @@ SCHEDE = {
     "camerini_viva": (C, (.17, .12, .08), (.05, .03, .02), .3, 1.0, 1.1, .002, 14, 10, {"grado": "camerini"}),         # riparo: le lampadine dello specchio
     "teatro_viva": (B, (.05, .05, .09), (.05, .02, .02), .06, 1.0, 1.2, .005, 30, 20, {"grado": "show"}),
     "vasca_viva": (B, (.03, .07, .09), (.05, .015, .035), .2, 1.0, 1.22, .005, 40, 25, {"grado": "show"}),         # un faro solo, su di lei
-    "deposito_viva": (B, (.06, .06, .10), (.05, .025, .03), .2, 1.0, 1.2, .005, 16, 12, {"grado": "deposito"}),
+    "deposito_viva": (B, (.06, .06, .10), (.05, .025, .03), .2, 1.0, 1.2, .005, 16, 12, {"grado": "deposito", "senza_nebbia": 4.0}),
     "stazione_viva": (B, (.03, .06, .07), (.05, .035, .015), .2, 1.05, 1.18, .005, 22, 14, {"grado": "stazione"}),     # la lanterna gialla per terra
     "torre_viva": (L, (.07, .11, .17), (.02, .04, .03), .25, 1.0, 1.2, .003, 40, 25, {"grado": "torre_scarichi"}),
 }
