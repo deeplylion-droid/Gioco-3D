@@ -117,7 +117,7 @@ func _rapide() -> void:
 		n.global_basis = Basis.looking_at((dir - su * dir.dot(su)).normalized(), su).rotated(su, PI + sin(k * 2.7) * 0.08) * Basis.from_scale(n.scale)
 		n.global_position = Vector3.ZERO
 		b = Vista.ingombro(n)
-		n.global_position = (u.position as Vector3) - Vector3(b.get_center().x, b.position.y + 0.006, b.get_center().z)     # (6 mm nella sabbia)
+		n.global_position = (u.position as Vector3) - Vector3(b.get_center().x, b.position.y + 0.002, b.get_center().z)
 		paia.append(n)
 	if paia.size() < 8:
 		for n in paia:
