@@ -17,6 +17,9 @@ const PARETE_Z := 30.0
 ## Il buco nel muro è dietro queste colonne e sotto questa riga.
 const BUCO_C := [6, 8]
 const BUCO_R := 3
+## Dove finiscono i nove del buco se nessuno li ha visti cadere: dal mezzo del buco (x), dal muro (z), giro, su quale fianco.
+const PER_TERRA := [[-1.25, 0.62, 0.3, 1.0], [1.25, 0.64, -0.5, -1.0], [-1.95, 0.70, 1.9, -1.0], [1.98, 0.62, 0.8, 1.0], [-1.45, 1.32, -0.7, 1.0],
+		[1.42, 1.36, 2.4, -1.0], [-2.62, 0.62, 0.1, 1.0], [2.68, 0.70, -1.2, 1.0], [2.12, 1.36, 0.2, -1.0]]
 const FILE_LUCI := [&"sud", &"mezzo", &"nord"]
 const PINZA := Vector3(-32.95, F, 29.78)
 
@@ -57,10 +60,13 @@ func _metti_parete() -> void:
 	parete.name = "Parete"
 	parete.colonne = COLONNE
 	parete.file = RIGHE
-	parete.position = Vector3(DepositoPremi.MURO_E + 0.27, F + 0.03, PARETE_Z)
+	parete.buco = Rect2i(BUCO_C[0], 0, BUCO_C[1] - BUCO_C[0] + 1, BUCO_R)
+	# (la prima fila siede per terra: così quelli che cadono si fermano sul pavimento, non tre centimetri sopra)
+	parete.position = Vector3(DepositoPremi.MURO_E + 0.27, F, PARETE_Z)
 	parete.rotation_degrees.y = 90.0
 	add_child(parete)
 	parete.scappato.connect(_scappa)
+	parete.aperto.connect(_apri)
 	var legno := Superfici.materiale("legno_panca", DepositoPremi.ZONA)
 	var w: float = parete.casella.x
 	var x0 := DepositoPremi.MURO_E
@@ -74,18 +80,18 @@ func _metti_parete() -> void:
 	add_child(_tappo)
 	var b0: float = PARETE_Z - (BUCO_C[1] + 1) * w
 	var b1: float = PARETE_Z - BUCO_C[0] * w
-	for r in RIGHE + 1:
-		var y := F + parete.quota(r)
-		# (dietro il buco i primi tre ripiani sono due mensole ai lati: in mezzo i peluche stanno uno sull'altro, e cadono)
+	for r in range(1, RIGHE + 1):
+		var y := F + parete.quota(r) - 0.03
+		# (dietro il buco i primi ripiani sono due mensole ai lati: in mezzo i peluche stanno uno sull'altro, e cadono)
 		var tratti := [[PARETE_Z - largo, b0], [b1, PARETE_Z]] if r < BUCO_R else [[PARETE_Z - largo, PARETE_Z]]
 		for t in tratti:
 			_asse("Ripiano", Vector3(x0, y, t[0]), Vector3(x0 + fondo, y + 0.03, t[1]), legno)
-		if r > 0 and r < BUCO_R:
+		if r < BUCO_R:
 			# in mezzo resta solo un filo di ferro che li regge
 			_asse("Filo", Vector3(x0 + 0.30, y + 0.018, b0), Vector3(x0 + 0.312, y + 0.03, b1), Superfici.nudo("metallo_grezzo"))
 	for z in [PARETE_Z - largo, PARETE_Z - 10.0 * w, b0, b1, PARETE_Z - 3.0 * w, PARETE_Z]:
 		var q: float = clampf(z, PARETE_Z - largo + 0.0125, PARETE_Z - 0.0125)
-		_asse("Montante", Vector3(x0, F, q - 0.0125), Vector3(x0 + fondo, F + RIGHE * parete.casella.y + 0.03, q + 0.0125), legno)
+		_asse("Montante", Vector3(x0, F, q - 0.0125), Vector3(x0 + fondo, F + RIGHE * parete.casella.y, q + 0.0125), legno)
 	var alto := TETTO - F
 	for t in [[PARETE_Z - largo, b0, F, F + alto, urti], [b1, PARETE_Z, F, F + alto, urti], [b0, b1, F + BUCO_R * parete.casella.y, F + alto, urti],
 			[b0, b1, F, F + BUCO_R * parete.casella.y, _tappo]]:
@@ -107,9 +113,8 @@ func _asse(nome: String, lo: Vector3, hi: Vector3, m: Material, padre: Node3D = 
 	return mi
 
 
-## È sceso: corre verso il buco, e quelli davanti gli cadono attorno. Il suo posto resta vuoto.
+## È sceso: corre nel buco. Il suo posto resta vuoto.
 func _scappa() -> void:
-	risolta = true
 	var b := parete.bambino
 	var da := b.global_position
 	b.visible = false
@@ -118,34 +123,34 @@ func _scappa() -> void:
 	add_child(ladro)
 	ladro.global_position = Vector3(da.x, F, da.z)
 	ladro.tessera.visible = true
-	var buco := Vector3(da.x, F, 26.0)
-	var strada: Array[Vector3] = [buco, Vector3(-37.6, F, 26.0), Vector3(-39.0, F, 28.6)]
+	var strada: Array[Vector3] = [Vector3(da.x, F, 26.0), Vector3(-37.6, F, 26.0), Vector3(-39.0, F, 28.6)]
 	ladro.corri(strada)
 	ladro.arrivato.connect(ladro.via)
-	get_tree().create_timer(maxf(0.05, da.distance_to(buco) / 4.6 - 0.35), false).timeout.connect(_apri.bind(true))
 
 
-func _apri(cadendo: bool) -> void:
+## I peluche davanti al buco non ci sono più: perché l'hai trovato, o ([param gia]) perché se n'è andato mentre non guardavi, o
+## perché si riparte da dopo. In ogni caso di lì si passa: il covo non resta mai chiuso.
+func _apri(gia: bool) -> void:
+	risolta = true
 	for f: CollisionShape3D in _tappo.find_children("*", "CollisionShape3D", false, false):
 		f.set_deferred(&"disabled", true)
-	var via := []
-	for i in parete.peluche.size():
-		var q: Array = parete.peluche[i]
-		var c := int(q[0].x / parete.casella.x)
-		if q[3] >= 0 and c >= BUCO_C[0] and c <= BUCO_C[1] and q[0].y < BUCO_R * parete.casella.y - 0.1:
-			via.append(q)
-	for q in via:
-		if cadendo:
-			# uno di qua e uno di là: in mezzo si passa
-			var lato := 1.0 if q[0].x > (BUCO_C[0] + BUCO_C[1] + 1) * 0.5 * parete.casella.x else -1.0
-			parete._cadono.append([q, q[0], Vector3(lato * randf_range(1.6, 2.4), randf_range(0.6, 1.4), randf_range(0.7, 1.1)), Vector3(randf_range(-4, 4), randf_range(-2, 2), randf_range(2, 4) * lato), 0.0, randf_range(0.0, 0.18)])
-		else:
-			parete._mm[q[3]].set_instance_transform(q[4], Transform3D(Basis.from_scale(Vector3.ONE * 0.001), Vector3(0, -30, 0)))
-			q[3] = -1
 	for m in find_children("Filo*", "MeshInstance3D", false, false):
 		(m as Node3D).visible = false
-	if cadendo:
-		Audio.suona(&"peluche_piovono", Vector3(-36.3, F + 1.0, 26.0), 2.0)
+	var mezzo := (BUCO_C[0] + BUCO_C[1] + 1) * 0.5 * parete.casella.x
+	if gia:
+		# già per terra, ai due lati del buco: in mezzo si passa
+		var n := 0
+		for q in parete.peluche:
+			if parete._nel_buco(q[7]) and n < PER_TERRA.size():
+				var d: Array = PER_TERRA[n]
+				parete._mm[0].set_instance_transform(q[4], Transform3D(Basis(Vector3.UP, d[2]) * Basis(Vector3.FORWARD, PI * 0.5 * d[3]), Vector3(mezzo + d[0], 0.24, d[1])))
+				n += 1
+	else:
+		# uno di qua e uno di là
+		for c: Array in parete._cadono:
+			var lato := 1.0 if (c[1] as Vector3).x > mezzo else -1.0
+			c[2] = Vector3(lato * randf_range(1.6, 2.4), randf_range(0.6, 1.4), randf_range(0.7, 1.1))
+			c[3] = Vector3(randf_range(-4, 4), randf_range(-2, 2), randf_range(2, 4) * lato)
 	aperta.emit()
 
 
@@ -437,7 +442,5 @@ func save_state() -> Dictionary:
 
 func load_state(s: Dictionary) -> void:
 	if bool(s.get("risolta", false)) and not risolta:
-		risolta = true
-		parete.preso = true
-		parete.bambino.visible = false
-		_apri(false)
+		parete.gia_aperta()
+		_apri(true)

@@ -159,20 +159,39 @@ func _run() -> void:
 	print("La sala dei premi")
 	var sala := d.stanza.premi
 	var w := sala.parete
-	check(w.peluche.size() == 64 and sala.piccoli._dati.size() > 100, "64 grandi e lui, %d piccoli sugli scaffali" % sala.piccoli._dati.size())
+	check(w.peluche.size() == 65 and sala.piccoli._dati.size() > 100, "65 grandi, %d piccoli sugli scaffali" % sala.piccoli._dati.size())
 	check(not sala.spenta and sala._omni[0].light_energy > 1.0, "la luce è calda")
 	await _vai(Vector3(-35.4, 0, 26.0))
 	await _vai(Vector3(-38.0, 0, 26.0), 60)
 	check(p.global_position.x > -36.4, "il buco è chiuso dai peluche")
+	# chi lo vede e poi se ne va senza guardare: lui se ne va da solo, e il covo deve essere aperto lo stesso
 	var qv := w.bambino.global_position + Vector3.UP * 0.5
-	await _vai(Vector3(-35.35, 0, clampf(qv.z, 23.6, 29.3)))
-	for i in 400:
+	await _vai(Vector3(-35.0, 0, 26.0))
+	for i in 40:
 		_guarda(qv)
+		await get_tree().physics_frame
+	check(not sala.risolta, "a guardarlo fisso non succede niente")
+	await _strada([Vector3(-35.45, 0, 26.0), Vector3(-35.45, 0, 29.1), Vector3(-34.4, 0, 29.2), Vector3(-32.95, 0, 28.75), Vector3(-31.4, 0, 29.2), Vector3(-28.8, 0, 29.1), Vector3(-28.4, 0, 29.1)], "si torna indietro senza guardare")
+	for i in 120:
+		_guarda(p.global_position + Vector3(6, 1.5, 0))
+		await get_tree().physics_frame
+	check(sala.risolta and w._corpo == null, "se n'è andato da solo, e il buco c'è già")
+	await _strada([Vector3(-28.8, 0, 29.1), Vector3(-31.4, 0, 29.2), Vector3(-32.95, 0, 28.75), Vector3(-34.4, 0, 29.2), Vector3(-35.45, 0, 29.1), Vector3(-35.45, 0, 26.0), Vector3(-37.4, 0, 26.0)], "e di lì si entra nel covo")
+	await _riparti()
+	if not d.stanza.premi.risolta:
+		await _strada([Vector3(-34.4, 0, 29.2)], "di nuovo davanti alla parete")
+	else:
+		check(false, "ripartendo dai premi la parete è di nuovo intera")
+	sala = d.stanza.premi
+	qv = sala.parete.bambino.global_position + Vector3.UP * 0.5
+	await _vai(Vector3(-35.35, 0, clampf(qv.z, 23.6, 29.3)))
+	for i in 600:
+		_guarda(qv if i < 60 or i > 120 else p.global_position + Vector3(6, 1.6, 0))
 		await get_tree().physics_frame
 		if sala.risolta:
 			break
 	await _passi(200)
-	check(sala.risolta, "davanti a lui, guardandolo: salta giù e scappa")
+	check(sala.risolta, "ci si volta, si riguarda: gli occhi sono spenti, salta giù e scappa")
 	await _strada([Vector3(-35.4, 0, 26.0), Vector3(-38.6, 0, 26.0)], "la tenda è caduta, si entra nel covo")
 	check(int(GameState.snapshot.get("order", 0)) == 166, "checkpoint del covo")
 
