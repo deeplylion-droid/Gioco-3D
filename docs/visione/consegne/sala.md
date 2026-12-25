@@ -20,7 +20,11 @@ Scivolo: `succede(cosa, dove)` con nero, toc, plastica (a ogni giunto), vuoto, t
   (`scatti/sala/lei_nel_nero.jpg`, il primo riquadro è com'era; `lei_nello_scivolo.jpg`);
 - **si sente** (`ArrivaDalloScivolo.suoni`): i suoni c'erano già ma nessuno ascoltava il segnale. Relè nel nero, giunto e gorgoglio che la segue, plastica
   che flette a ogni giunto, niente alla bocca, tuffo, e dopo mezzo secondo le due note. Volumi scelti a tavolino: nessuno li ha ancora ascoltati;
-- manca ancora la risposta allo sparo sul tubo («bum, bum»).
+- **il tubo risponde**: sparandoci contro (rosso o turchese) dopo che lei è arrivata, dopo due secondi da dentro bussano due volte. Due volte al più per
+  caricamento, mai mentre lei è addosso. I tubi ora suonano da plastica cava sotto il getto (`Materie`: `scivolo`), prima da piastrella.
+
+**Vetrate e acquari vivi: accesi dal 25 dicembre** (`Vetrate.gioco`, `AcquarioVetro.vivo`), visti nel motore in verde, torbido, blu e giallo, con la luna e al
+buio (`scatti/sala/vetrate_accese.jpg`: in alto a sinistra il miscuglio com'era, a destra com'è). Il verde si legge meglio, il torbido è scuro come prima.
 
 **La cupola nell'acqua.** `assets/shaders/sala/cupola_riflessa.gdshaderinc` calcola il riflesso della cupola in uno specchio qualsiasi della
 sala, senza sonde: respira e guarda con lei. Il materiale va registrato con `Campana.aggiungi_specchio`.

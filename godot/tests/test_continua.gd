@@ -430,6 +430,7 @@ func _premi_joypad(tasto: JoyButton) -> void:
 
 
 func _continua_da(id: String, chiusura: bool) -> void:
+	RisalitaGioco.deposito_attivo = id == "deposito"     # (chi riparte da lì ha bisogno del suo pavimento)
 	var d := MenuProva.istantanea(id)
 	_check(not d.is_empty(), "%s: l'istantanea si legge" % id)
 	if d.is_empty():
@@ -455,7 +456,7 @@ func _continua_da(id: String, chiusura: bool) -> void:
 		return
 	var pos: Array = d["player"]["position"]
 	var spawn := Vector3(pos[0], pos[1], pos[2])
-	_check(pl.global_position.distance_to(spawn) < 1.5, "%s: il giocatore al checkpoint (a %.2f m)" % [id, pl.global_position.distance_to(spawn)])
+	_check(pl.global_position.distance_to(spawn) < 1.5, "%s: il giocatore al checkpoint (a %.2f m, in %s)" % [id, pl.global_position.distance_to(spawn), pl.global_position.snapped(Vector3.ONE * 0.01)])
 	_check(String(GameState.snapshot.get("checkpoint", "")) == d["checkpoint"], "%s: checkpoint %s" % [id, GameState.snapshot.get("checkpoint", "")])
 	_check(int(GameState.luci) == int(d["luci"]), "%s: luci %d" % [id, GameState.luci])
 	_check(pl.has_item(&"zaino_pompa") and pl.water_pack and pl.water_pack.tank_amount > 0.0, "%s: zaino con l'acqua" % id)

@@ -19,8 +19,8 @@ const PORTATA := 2.4
 const SALE := 0.9          # s per accendersi: un colpo, poi sale piano come una lampadina vecchia
 const GETTO := 0.25        # s di getto che la spengono
 
-## (spenti nella 0.7.0, per scelta del direttore: arrivano con la 0.8.0)
-static var attivi := false
+## (spenti nella 0.7.0, accesi dalla 0.8.0: decisione del direttore)
+static var attivi := true
 
 ## L'ordine lungo la strada (0 la prima): la guida non torna mai indietro.
 @export var ordine := 0
@@ -72,6 +72,8 @@ func _ready() -> void:
 			(mi as MeshInstance3D).material_override = _mat
 		elif mi.name == &"Acqua":
 			(mi as MeshInstance3D).visible = false      # la disegna la cupola, che è opaca
+		else:
+			_a_faccia_sola(mi as MeshInstance3D)
 	if not solo_vetro:
 		_luce = OmniLight3D.new()
 		_luce.omni_range = PORTATA
@@ -98,6 +100,21 @@ func _ready() -> void:
 	_quanto = 1.0 if acceso else 0.0
 	_scrivi()
 	set_process(false)
+
+
+## La plastica del modello è a due facce: con una sola usa uno shader che la sala ha già (il bilancio ne ammette 48).
+static var _plastiche := {}
+
+
+static func _a_faccia_sola(mi: MeshInstance3D) -> void:
+	for s in mi.mesh.get_surface_count():
+		var m := mi.mesh.surface_get_material(s) as BaseMaterial3D
+		if m == null:
+			continue
+		if not _plastiche.has(m):
+			_plastiche[m] = m.duplicate()
+			(_plastiche[m] as BaseMaterial3D).cull_mode = BaseMaterial3D.CULL_BACK
+		mi.set_surface_override_material(s, _plastiche[m])
 
 
 ## *Clic.* [param subito]: già accesa, senza che si veda.

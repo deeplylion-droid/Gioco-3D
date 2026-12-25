@@ -65,7 +65,12 @@ func _targhette() -> void:
 			_omino(tag)
 		elif not nome.ends_with("_anta"):
 			ferme.append(tag)
-	_unisci(ferme)
+	if unisce:
+		_unisci(ferme)
+
+
+## Falso solo in test_targhette, che le misura una per una sul loro sportello.
+static var unisce := true
 
 
 ## Quelle sugli sportelli chiusi non si muovono: una mesh sola, un disegno solo.

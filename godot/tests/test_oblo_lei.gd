@@ -249,7 +249,7 @@ func _vista_e_via(mondo: Node3D) -> void:
 	# col vetro davanti agli occhi non compare
 	await _metti(Vector3(0, 0, 4.0), vetro)
 	GameState.luci = GameState.Luci.BLACKOUT
-	Lei.umore = CervelloLei.Umore.CURIOSA  # (nel gioco lo fa il segnale delle luci, qui la fase è scritta a mano)
+	Lei.umore = CervelloLei.Umore.CURIOSA     # (dal blackout in poi non è più la bambola della vasca: finché la guardi quella sta ferma)
 	await _secondi(1.5)
 	_controlla(o.stato == ObloLei.Stato.ATTESA and o.lei == null, "col vetro in vista non compare (mai sotto gli occhi)")
 	# girato dall'altra parte compare
@@ -266,8 +266,8 @@ func _vista_e_via(mondo: Node3D) -> void:
 	var a1 := _angolo_occhio(o)
 	_controlla(a1 < 25.0, "l'occhio guarda il giocatore (%.0f gradi)" % a1)
 	# ti sposti di lato continuando a guardarla: l'occhio ti segue e lei resta
-	# (con mezzo secondo di ritardo: finché non ti riconosce ti segue così, Lei.CURIOSA)
 	await _metti(Vector3(2.2, 0, 3.2), vetro)
+	# (fino allo show è curiosa: il viso le arriva un poco dopo, Lei.CURIOSA, più la sfumata dell'occhio)
 	await _secondi(1.2 + Lei.CURIOSA)
 	var a2 := _angolo_occhio(o)
 	_controlla(a2 < 25.0 and o.stato == ObloLei.Stato.VISTA, "spostandosi, l'occhio segue (%.0f gradi) e lei resta" % a2)

@@ -45,6 +45,9 @@ const FATTI := {
 		"Gioco/PortaSalaPompeInterni": {"aperta": true, "bloccata": false},
 	},
 	"risalita": {
+		# (0.8.0) le rapide finite: le due porte restano chiuse alle spalle
+		"60_rapide_innesto/PortaRapide/Porta": {"aperta": false, "bloccata": true},
+		"60_rapide_innesto/PortaUscita/Porta": {"aperta": false, "bloccata": true},
 		"Risalita/Fiume/FiumeLento": {"arrivato": true},
 		"Risalita/Infermeria/Negatoscopio": {"con_radiografia": true},
 		"Risalita/Infermeria/Interruttore": {"powered": true},
@@ -59,6 +62,8 @@ const FATTI := {
 	"magazzino": {
 		"Tecnici/Logica/LettoreTessera": {"aperto": true},
 		"Tecnici/Logica/SerrandaMagazzino": {"aperta": true, "latched": true, "open": 1.0},
+		# (0.8.0) la tessera rubata e già ripresa nel deposito dei premi (TesseraRubata.Stato.RIPRESA)
+		"Risalita/Deposito/Tessera": {"stato": 2},
 	},
 	"sala_buio": {
 		"Gioco/LeiSbuca": {"finita": true},
@@ -107,6 +112,24 @@ const PARTENZE := {
 	"tunnel": {"fatte": 9, "checkpoint": "SalaSottomarino/Checkpoint_6", "torre": true, "tunnel": true},
 }
 
+## (0.8.0) Le partenze dentro zone che si costruiscono solo arrivandoci: lo stato di un'altra partenza ("da"), con gli oggetti che
+## cambiano, e il checkpoint, l'ordine e il posto che il gioco salva lì.
+const DERIVATE := {
+	# in cima alla tribuna, appena usciti dal teatro d'ombre (VascaShow, tappa tribuna)
+	"vasca_show": {"da": "passerella", "checkpoint": "show_tribuna", "ordine": 156, "posto": Vector3(-48.0, 2.62, 20.2), "giro": 0.0,
+		"oggetti": {"Risalita/ZonaVasca/VascaShow": {"tappa": "tribuna"}}},
+	# giù dallo scivolo dei pacchi: il bambino ha la tessera, il lettore e la serranda aspettano
+	"deposito": {"da": "sala_buio", "checkpoint": "Risalita/Deposito/Zona/Stanza/Checkpoint/CheckpointCanyon", "ordine": 162,
+		"posto": Vector3(-26.1, -4.58, 28.8), "giro": 0.0,
+		"oggetti": {
+			"Tecnici/Logica/LettoreTessera": {"aperto": false},
+			"Tecnici/Logica/SerrandaMagazzino": {"aperta": false, "latched": false, "open": 0.0},
+			"Risalita/Deposito/Tessera": {"stato": 1},
+		},
+		# (la stanza si costruisce nuova; lui si sposta fra i peluche da solo)
+		"senza": "Risalita/Deposito/Zona/"},
+}
+
 var level: Node
 var _ok := 0
 var _ko := 0
@@ -138,6 +161,10 @@ func _run() -> void:
 			continue
 		print("== ", id)
 		await _partenza(id, PARTENZE[id])
+	for id: String in DERIVATE:
+		if solo.is_empty() or id in solo:
+			print("== ", id)
+			_derivata(id, DERIVATE[id])
 	print("RISULTATO: %d controlli ok, %d falliti" % [_ok, _ko])
 	get_tree().quit(1 if _ko > 0 else 0)
 
@@ -219,6 +246,29 @@ func _partenza(id: String, p: Dictionary) -> void:
 	file.close()
 	print("  scritto %s%s.json (%d oggetti, %d raccolti, Polaroid %d)" % [CARTELLA, id, (s["objects"] as Dictionary).size(),
 		(s["removed"] as Array).size(), GameState.get_collected_count(&"polaroid")])
+
+
+## Un'istantanea fatta da un'altra già scritta (vedi [constant DERIVATE]).
+func _derivata(id: String, p: Dictionary) -> void:
+	var s := MenuProva.istantanea(p["da"])
+	_check(not s.is_empty(), "%s: si parte da %s" % [id, p["da"]])
+	if s.is_empty():
+		return
+	(s["objects"] as Dictionary).merge(p["oggetti"], true)
+	for k: String in (s["objects"] as Dictionary).keys():
+		if p.has("senza") and k.begins_with(p["senza"]):
+			(s["objects"] as Dictionary).erase(k)
+	var g: Dictionary = s["player"]
+	var q: Vector3 = p["posto"]
+	g["position"] = [q.x, q.y, q.z]
+	g["yaw"] = p["giro"]
+	s["checkpoint"] = p["checkpoint"]
+	s["order"] = p["ordine"]
+	s["partenza_prova"] = id
+	var file := FileAccess.open(CARTELLA + id + ".json", FileAccess.WRITE)
+	file.store_string(JSON.stringify(s, " ", false))
+	file.close()
+	print("  scritto %s%s.json (da %s, ordine %d)" % [CARTELLA, id, p["da"], p["ordine"]])
 
 
 func _aspetta_livello() -> void:

@@ -24,6 +24,10 @@ const CEDONO := [-5.4, -11.4, -17.2]
 const STRISCE := 2600
 ## I vetri già rotti (colonna, fila sulla falda): da lì entra l'acqua, sopra il vuoto.
 const ROTTI := [[3, 4], [4, 4], [4, 5], [3, 3], [1, 6], [6, 2]]
+## Il ferro, i vetri, la pioggia e il rumore: SalaTorre.risorse() li chiede al thread prima dei passi.
+const RISORSE := ["res://assets/ambiente/inseguimento/inseguimento_struttura_metallo_grigio_col.jpg",
+	"res://shaders/serpentone/vetro_lanterna.gdshader", "res://shaders/serpentone/pioggia_vuoto.gdshader",
+	"res://assets/ambiente/serpentone/rumore.jpg", "res://shaders/serpentone/scarico.gdshader"]
 
 var torre: Node3D
 var pioggia: MeshInstance3D
@@ -85,7 +89,7 @@ func _p(u: float, w: float) -> Vector3:
 func _ferri() -> void:
 	var ferro := StandardMaterial3D.new()
 	ferro.albedo_color = Color(0.085, 0.08, 0.075)
-	ferro.albedo_texture = load("res://assets/ambiente/inseguimento/inseguimento_struttura_metallo_grigio_col.jpg")
+	ferro.albedo_texture = load(RISORSE[0])
 	ferro.metallic = 0.5
 	ferro.roughness = 0.6
 	ferro.uv1_triplanar = true
@@ -123,8 +127,8 @@ func _ferri() -> void:
 
 func _vetri() -> void:
 	_m_vetro = ShaderMaterial.new()
-	_m_vetro.shader = load("res://shaders/serpentone/vetro_lanterna.gdshader")
-	_m_vetro.set_shader_parameter(&"rumore", load(Serpentone.DIR + "rumore.jpg"))
+	_m_vetro.shader = load(RISORSE[1])
+	_m_vetro.set_shader_parameter(&"rumore", load(RISORSE[3]))
 	var st := SurfaceTool.new()
 	st.begin(Mesh.PRIMITIVE_TRIANGLES)
 	var rng := RandomNumberGenerator.new()
@@ -212,7 +216,7 @@ func _pioggia_crea() -> void:
 	var am := ArrayMesh.new()
 	am.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arr)
 	_m_pioggia = ShaderMaterial.new()
-	_m_pioggia.shader = load("res://shaders/serpentone/pioggia_vuoto.gdshader")
+	_m_pioggia.shader = load(RISORSE[2])
 	_m_pioggia.set_shader_parameter(&"alto", ALTO_PIOGGIA)
 	_m_pioggia.set_shader_parameter(&"basso", BASSO_PIOGGIA)
 	am.custom_aabb = AABB(Vector3(X.x, BASSO_PIOGGIA, Z.x), Vector3(X.y - X.x, ALTO_PIOGGIA - BASSO_PIOGGIA, Z.y - Z.x))
