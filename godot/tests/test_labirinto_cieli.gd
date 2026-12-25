@@ -101,7 +101,7 @@ func _run() -> void:
 	p.teleport(casa.to_global(approdo), 0.0, 0.0)
 	await _passi(20)
 	GameState.imposta_luci(GameState.Luci.BLACKOUT)
-	var sotto := {"sotto": 0, "vicina": INF, "sopra": -INF}
+	var sotto := {"sotto": 0, "vicina": INF, "dritto": 0, "sopra": -INF}
 	var guarda := func() -> void:
 		var f := lab.finale
 		if f.lei and f.lei.visible and f._su > 0.95:
@@ -109,6 +109,9 @@ func _run() -> void:
 			var o: Vector3 = lab.to_local(f._sk.global_transform * f._sk.get_bone_global_pose(f._osso).origin)
 			var q := lab.to_local(p.global_position)
 			sotto.vicina = minf(sotto.vicina, Vector2(o.x - q.x, o.z - q.z).length())
+			# (il viso è nello schermo di chi cammina guardando dritto? misurato negli scatti: fino a 32 gradi in giù)
+			if o.z > q.z and rad_to_deg(atan2(p.get_eye_position().y - lab.to_global(o).y, o.z - q.z)) < 32.0:
+				sotto.dritto += 1
 			sotto.sopra = maxf(sotto.sopra, o.y + LeiSottoIPiedi.SPORGE)
 	get_tree().physics_frame.connect(guarda)
 	var suono := {"passi": 0, "nocche": 0, "presto": 0}
@@ -126,7 +129,8 @@ func _run() -> void:
 	check(esito == "", "la strada giusta, dall'approdo alla porta in %.0f s %s" % [(Engine.get_physics_frames() - f0) / 60.0, esito])
 	get_tree().physics_frame.disconnect(guarda)
 	check(suono.nocche >= 3 and suono.presto == 0 and suono.nocche < suono.passi, "tre secondi di niente, poi le nocche a ogni passo (%s)" % str(suono))
-	check(sotto.sotto > 120 and sotto.vicina < 1.3, "nel corridoio finale lei ti nuota sotto (%d fotogrammi, il viso fino a %.2f m dai piedi)" % [sotto.sotto, sotto.vicina])
+	check(sotto.sotto > 120 and sotto.vicina < 2.0, "nel corridoio finale lei ti nuota sotto (%d fotogrammi, il viso fino a %.2f m dai piedi)" % [sotto.sotto, sotto.vicina])
+	check(sotto.dritto >= 30, "e il viso lo vede anche chi guarda dritto (%d fotogrammi)" % sotto.dritto)
 	check(sotto.sopra < LabirintoCieli.PALCO - 0.04, "e il viso resta sotto le sbarre (%.2f m, griglia a %.2f)" % [sotto.sopra, LabirintoCieli.PALCO])
 	await _passi(200)
 	check(not lab.finale.lei.visible and not GameState.is_dying, "scesi, lei non c'è più, e non ti ha preso")
