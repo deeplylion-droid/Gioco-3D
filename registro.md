@@ -1242,3 +1242,12 @@ Alla ripartenza, nell'ordine:
 - **Vulkan 51816751148**: anche la torre fa tutto il giro (tre morti e tre ripartenze, memoria video 1751 MB dopo la prima e 1766 dopo la terza). Fiume ancora in corso, primo_avvio senza memoria. Quella con meno memoria (51820220345) finisce da sola: si legge quando si riparte.
 - **Candidata E (51820123917)**, stesso gioco: due rossi da capire quando si riparte, tutti e due mai visti nella D. (1) `test_oggetti_morti`, torre: +5 nodi alla quinta ripartenza una volta sola, poi fermi, e spariscono nell'inseguimento (cambia `RegiaLuce._sfoltite`): sembra un pezzo che dipende dal caso, non una perdita. (2) `test_uscita`, «livello 1»: codice 134 chiudendo il gioco durante il caricamento, senza schermo e senza la riga sul mucchio rotto che il test perdona. Il gruppo 1 con la memoria alleggerita è ancora in corso.
 - Da lavoro/ottantuno (c0fb9b22) si riparte per la prossima. Le prove utili sono in strumenti/prove/.
+
+## 25 dicembre 2026, 20:00 UTC: 0.8.2 «Si vede» in prova
+- **Segnalazioni dell'utente sulla 0.8.1** (19:19 e 19:21 UTC): spot nero con l'audio; schermata di caricamento «tutto scattoso e non va avanti». Prima, alle 19:12: una guida per giocare.
+- **Cause**: il velo nero del vetro rotto mai tolto (dalla 0.7.0); il motore preparava le pipeline per MSAA 4x (project.godot) mentre i preset usano SMAA (almeno dalla 0.3.14); 270 materiali disegnati appena creati, senza un tetto di tempo.
+- **Commit f15963f8 → candidata a3aaa06f** (lavoro/candidata-082a), sopra main ff7f9513. CI **51839033294**, Vulkan 51839033242, spinta alle 19:49 UTC.
+- Prove locali tutte verdi: spot 6, avvio sicuro 28, gruppi 12, thread 10, nera e joypad 35, innesti 16, menu 86, continua 260, primo ingresso 7, menu scena 28, partenza da riga 6.
+- Se verde: `unisci_main.py a3aaa06f6713f922ba1a1d864b61403a35ccd310 <messaggio>`, push di main, Release dopo circa 37 minuti.
+- **Guida**: https://claude.ai/artifact/6ALFXLJo5GDHikpPshp2zQ (slug 29cb402e-6876-4055-b9d5-2f43ca2c473d), si rigenera con `guida/genera.py`; per pubblicarla i file vanno copiati nello scratchpad.
+- Uscita la 0.8.2 ci si ferma di nuovo e si aspetta che la provi.
