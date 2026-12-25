@@ -95,7 +95,7 @@ var _voce_t := 0.0
 
 
 static func risorse() -> Array:
-	return [DIR + "serpentone_tubi.res", DIR + "rumore.jpg", "res://shaders/serpentone/vetroresina.gdshader",
+	return [NastriPetto.MESH, DIR + "serpentone_tubi.res", DIR + "rumore.jpg", "res://shaders/serpentone/vetroresina.gdshader",
 			"res://shaders/serpentone/tenda.gdshader", "res://shaders/serpentone/corsa_schermo.gdshader"]
 
 
@@ -538,6 +538,7 @@ func _lei_crea() -> void:
 	sk.move_child(strozza, 0)
 	if lei._occhio:
 		lei._occhio.active = false
+	NastriPetto.su(lei)
 	for m: MeshInstance3D in lei.find_children("*", "MeshInstance3D", true, false):
 		m.extra_cull_margin = 6.0
 		# (l'iride più accesa solo per questa lei: stesso shader, niente pipeline nuove)
