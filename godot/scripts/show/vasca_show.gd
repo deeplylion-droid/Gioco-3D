@@ -7,6 +7,8 @@ extends Node3D
 
 signal tappa_cambiata(t: StringName)
 signal finito
+## Il giocatore è uscito dalla galleria: la zona si può togliere.
+signal uscito
 
 const POSTO_NEL_MONDO := Vector3(-48, 0, -5)
 const ORDINI := {&"tribuna": 156, &"bordo": 157, &"isola": 158, &"palco": 159}
@@ -24,6 +26,10 @@ const POSTO_NOTE := Vector3(0, 0.3, -19.4)
 ## La spina che si stacca sull'ultimo gommone.
 @export var con_spina := true
 @export var tappa_iniziale: StringName = &"tribuna"
+## Un pezzo per fotogramma ([method costruisci_a_pezzi]); se no tutta insieme nel _ready.
+@export var costruzione_a_pezzi := false
+## Montata nella sala: niente comincia finché il giocatore non ci entra (le quinte sono accanto, e lei è una sola).
+@export var aspetta_giocatore := false
 
 var rete := ReteShow.new()
 var struttura: StrutturaShow
@@ -55,15 +61,35 @@ var _guarda := Vector3.BACK
 var _scia_t := 0.0
 
 
+var _da_cominciare: StringName = &""
+
+
 func _ready() -> void:
 	add_to_group(&"persist")
 	add_to_group(&"vasca_show")
+	if not costruzione_a_pezzi:
+		_costruisci()
+
+
+func costruisci_a_pezzi() -> void:
+	if not pronta:
+		await _costruisci()
+
+
+func _pausa() -> void:
+	if costruzione_a_pezzi and is_inside_tree():
+		await get_tree().process_frame
+
+
+func _costruisci() -> void:
 	struttura = StrutturaShow.new()
 	struttura.name = "Struttura"
 	add_child(struttura)
 	struttura.costruisci()
+	await _pausa()
 	_acque()
 	_gommoni()
+	await _pausa()
 	_casse()
 	grata = GrataShow.new()
 	grata.name = "GrataB"
@@ -79,6 +105,7 @@ func _ready() -> void:
 	campane = CampaneShow.new()
 	campane.name = "Campane"
 	add_child(campane)
+	await _pausa()
 	_barriere()
 	_fai_botola()
 	acqua = AcquaDiLei.new()
@@ -100,11 +127,13 @@ func _ready() -> void:
 	acqua.pelo = to_global(Vector3(0, ReteShow.PELO, 0)).y
 	acqua.respinta.connect(func(): _respinta = true)
 	acqua.tornata_sotto.connect(_su_tornata_sotto)
+	await _pausa()
 	morte = MorteShow.new()
 	morte.name = "Morte"
 	morte.zona = self
 	add_child(morte)
 	acqua.presa.connect(func(): morte.comincia(AcquaDiLei._lei))
+	await _pausa()
 	lei = LeiShow.new()
 	lei.name = "Lei"
 	add_child(lei)
@@ -112,6 +141,7 @@ func _ready() -> void:
 	tent.name = "Tentacoli"
 	tent.zona = self
 	add_child(tent)
+	await _pausa()
 	galleggio = GalleggioShow.new()
 	galleggio.name = "Galleggio"
 	galleggio.zona = self
@@ -121,13 +151,16 @@ func _ready() -> void:
 	luci.name = "jilly_luci"        # (escluso dal 40% delle luci bianche: luci_bianche.gd)
 	luci.zona = self
 	add_child(luci)
+	await _pausa()
 	arredo = ArredoShow.new()
 	arredo.name = "Arredo"
 	arredo.zona = self
 	add_child(arredo)
+	await _pausa()
 	pubblico = PubblicoCartone.new()
 	pubblico.name = "Pubblico"
 	add_child(pubblico)
+	await _pausa()
 	_zona_luce()
 	regia = RegiaShow.new()
 	regia.name = "Regia"
@@ -355,7 +388,27 @@ func vai_alla_tappa(t: StringName) -> void:
 	lei.subito()
 	if not attiva:
 		return
-	regia.comincia(t)
+	_da_cominciare = t if aspetta_giocatore and not _giocatore_qui() else &""
+	acqua.abilitata = _da_cominciare == &""
+	if _da_cominciare == &"":
+		regia.comincia(t)
+
+
+## Il giocatore è nella zona (dalla porta in cima alla tribuna alla galleria).
+func _giocatore_qui() -> bool:
+	var p := GameState.player
+	if p == null or not is_instance_valid(p):
+		return false
+	var l := to_local(p.global_position)
+	return l.x > -16.0 and l.x < 12.5 and l.z > -22.0 and l.z < 25.7 and l.y > -7.0 and l.y < 12.0
+
+
+## Uscito dalla galleria nel corridoio: lei resta indietro e la zona ha finito.
+func esci() -> void:
+	regia.ferma()
+	acqua.lascia()
+	acqua.abilitata = false
+	uscito.emit()
 
 
 func _segna(t: StringName) -> void:
@@ -386,6 +439,15 @@ func load_state(d: Dictionary) -> void:
 func _physics_process(delta: float) -> void:
 	if not pronta or not attiva or GameState.is_dying:
 		return
+	if _da_cominciare != &"":
+		if not _giocatore_qui():
+			return
+		var t := _da_cominciare
+		_da_cominciare = &""
+		acqua.abilitata = true
+		if t == &"tribuna" and int(GameState.snapshot.get("order", -1)) < ORDINI[t]:
+			GameState.capture_snapshot("show_tribuna", ORDINI[t], punto_tappa(t))
+		regia.comincia(t)
 	_posto_giocatore()
 	_tanica()
 	rete.passo(delta)

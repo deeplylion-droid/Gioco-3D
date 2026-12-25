@@ -302,13 +302,7 @@ func _palco_e_retro() -> void:
 	p.tubo(Vector3(xp, USCITA.y + 0.95, Z0 + 1.17), Vector3(xp, USCITA.y + 0.95, Z0 + 1.35), 0.022, PezziShow.ferro())
 	p.forma_box(Vector3(X - xp, 2.4, 0.06), Vector3((X + xp) * 0.5, USCITA.y + 1.2, Z0 + 1.38), &"barriera")
 	p.chiudi(self, "Palco")
-	# il buio oltre la porta della vasca dello show: lo toglie chi attacca la parte 2 (nodo «BuioVasca»)
-	var b := PezziShow.new()
-	b.box(Vector3(1.5, 2.4, 0.02), USCITA + Vector3(0, 1.1, -0.28), PezziShow.nero(), &"metallo")
-	var buio := Node3D.new()
-	buio.name = "BuioVasca"
-	add_child(buio)
-	b.chiudi(buio, "Buio", false)
+	# (il buio oltre la porta della vasca dello show lo mette e lo toglie ZonaVasca)
 
 
 ## Un parapetto d'ottone con la rete, da a a b (la rete dell'orchestra).
