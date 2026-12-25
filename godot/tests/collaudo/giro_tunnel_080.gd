@@ -4,6 +4,10 @@ extends "res://tests/squadre/tunnel/giro_mare.gd"
 ## Uso: tools/scatto_sicuro.sh res://tests/collaudo/giro_tunnel_080.gd cartella=/tmp/x [luce=1] [parte=strada|stazione] [passo=24]
 
 
+var _da := 0.0
+var _a := 0.0
+
+
 func _run() -> void:
 	var o := {}
 	for a in OS.get_cmdline_user_args().slice(1):
@@ -16,8 +20,11 @@ func _run() -> void:
 	for m in [&"prepara_effetti_spento", &"oblo_senza_preparazione", &"morbidezza_spenta"]:
 		Engine.set_meta(m, true)
 	Grafica.applica_preset(o.get("preset", "alto"))
+	var strada: bool = o.get("parte", "strada") == "strada"
+	_da = float(o.get("da", "8")) if strada else 190.0
+	_a = float(o.get("a", "556")) if strada else 215.0
 	RenderingServer.render_loop_enabled = false       # mentre costruisce niente disegno: con tutto il tunnel llvmpipe passa i 12,5 GB
-	await _carica([], true)
+	await _carica([], false)
 	sala.set_physics_process(false)
 	sala.ferma_gommoni(0.0)
 	GameState.imposta_luci(GameState.Luci.BLACKOUT)
@@ -29,9 +36,7 @@ func _run() -> void:
 		l.light_energy = 1.3
 		l.omni_attenuation = 0.8
 		cam.add_child(l)
-	var da_s := float(o.get("da", "8")) if o.get("parte", "strada") == "strada" else 190.0
-	var a_s := float(o.get("a", "556")) if o.get("parte", "strada") == "strada" else 215.0
-	_tieni_attorno(da_s, a_s, float(o.get("raggio", "34")))
+	_tieni_attorno(_da, _a, float(o.get("raggio", "34")))
 	RenderingServer.render_loop_enabled = true
 	var viste := {}
 	if o.get("parte", "strada") == "strada":
@@ -92,6 +97,8 @@ func _tieni_attorno(da: float, a: float, raggio: float) -> void:
 	var via := 0
 	var restano := 0
 	for g: GeometryInstance3D in sala.find_children("*", "GeometryInstance3D", true, false):
+		if g.has_meta(&"voluto") or g.custom_aabb.has_volume() or (sala.mare and sala.mare.is_ancestor_of(g)):
+			continue                                      # (il mare fuori: la cupola è una sfera da 1 m che lo shader allarga)
 		var b := (g.global_transform * g.get_aabb()).abs()
 		var vicino := false
 		for p in punti:
@@ -105,3 +112,45 @@ func _tieni_attorno(da: float, a: float, raggio: float) -> void:
 			RenderingServer.instance_set_scenario(g.get_instance(), RID())
 			via += 1
 	print("salvataggio di memoria: via ", via, ", restano ", restano)
+
+
+## I passi della costruzione vera, tolti quelli che dicono da soli di stare lontano dal tratto (ostacoli, gallerie, gommoni, coralli,
+## lampade, pezzi di guscio oltre i 62 m).
+func _costruisci_attorno(_nomi: Array) -> void:
+	sala.set_process(false)
+	sala.set_physics_process(false)
+	var lontano := func(s: float, m: float) -> bool: return s < _da - m or s > _a + m
+	sala._coda = sala._passi()
+	var prima := OS.get_static_memory_usage()
+	while not sala._coda.is_empty():
+		var c: Callable = sala._coda.pop_front()
+		var m := String(c.get_method())
+		var a := c.get_bound_arguments()
+		match m:
+			"_pezzo":
+				if lontano.call((float(a[0]) + float(a[1])) * 0.5, 66.0): continue
+			"_lampada_gabbia", "_oblo":
+				if lontano.call(float(a[1]), 45.0): continue
+			"_ostacolo", "_galleria":
+				if lontano.call(float(a[0]["s"]), 30.0): continue
+			"_gommone":
+				if lontano.call(float(a[0]), 30.0): continue
+			"_corallo":
+				if lontano.call(float(a[1][0]), 30.0): continue
+			"_relitto":
+				if lontano.call(127.0, 45.0): continue
+			"_testa":
+				if _da > 60.0: continue
+			"_fine", "_approdo", "_partitura_crea", "_bambino_finale":
+				if _a < 440.0: continue
+			"_tartaruga", "_reti", "_buco_volta", "_pesci":
+				if _da > 385.0 or _a < 160.0: continue
+			"_stazione":
+				if lontano.call(205.0, 45.0): continue
+		c.call()
+		var ora := OS.get_static_memory_usage()
+		if ora - prima > 60 << 20:
+			print("passo pesante ", m, " ", (ora - prima) >> 20, " MB")
+		prima = ora
+	sala.costruita = true
+	print("costruito, statica ", prima >> 20, " MB")
