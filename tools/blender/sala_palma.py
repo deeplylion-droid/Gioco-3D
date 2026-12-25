@@ -1,9 +1,16 @@
 """La palma di plastica della sala: quella del fiume (28 mila triangoli) alleggerita, nel suo vaso di cemento.
 Le texture restano quelle del fiume, già nel pacchetto (assets/fiume_lento/palma_finta_Image_*.jpg): qui niente immagini.
-Colore dei vertici: r = quanto pende (0 al piede, 1 in cima alle foglie), b = vaso. Uso: python tools/blender/sala_palma.py"""
+Colore dei vertici: r = quanto pende (0 al piede, 1 in cima alle foglie), b = vaso. Uso: python tools/blender/sala_palma.py USCITA.glb"""
 import math
+import sys
 
 import bpy
+
+# Dove scrivere si dice sempre: il modello nel gioco (godot/assets/ambiente/sala/palma_sala.glb) è stato poi rifinito da
+# tools/sala_palma_tronco.py (tronco ad anelli, terra nel vaso), e rilanciare questo da solo lo rovinerebbe.
+if len(sys.argv) < 2:
+    sys.exit('uso: python tools/blender/sala_palma.py USCITA.glb')
+USCITA = sys.argv[1]
 
 bpy.ops.wm.read_factory_settings(use_empty=True)
 bpy.ops.import_scene.gltf(filepath='godot/assets/fiume_lento/palma_finta.glb')
@@ -15,10 +22,29 @@ bpy.ops.object.mode_set(mode='EDIT')
 bpy.ops.mesh.select_all(action='SELECT')
 bpy.ops.mesh.remove_doubles(threshold=0.006)
 bpy.ops.object.mode_set(mode='OBJECT')
+# Si riducono solo le foglie. Il tronco (vicino all'asse, sotto la chioma) si stacca prima e si riunisce dopo: riducendo tutto insieme la
+# riduzione se lo mangiava, e la palma finiva a punta 40 cm sopra il vaso (collaudo del 25 dicembre 2026).
+alta = max(v.co.z for v in ob.data.vertices)
+TRONCO_R, TRONCO_Z = 0.30, alta * 0.62
+for x in list(ob.data.vertices) + list(ob.data.edges):
+    x.select = False
+bpy.context.tool_settings.mesh_select_mode = (False, False, True)
+for p in ob.data.polygons:
+    # (in basso il cilindro è più largo: il piede è svasato)
+    p.select = all(math.hypot(ob.data.vertices[i].co.x, ob.data.vertices[i].co.y) < (TRONCO_R if ob.data.vertices[i].co.z > alta * 0.3 else 1.0) and ob.data.vertices[i].co.z < TRONCO_Z
+                   for i in p.vertices)
+piede = min(v.co.z for v in ob.data.vertices)
+bpy.ops.object.mode_set(mode='EDIT')
+bpy.ops.mesh.separate(type='SELECTED')
+bpy.ops.object.mode_set(mode='OBJECT')
+tronco = next(o for o in bpy.context.selected_objects if o is not ob)
+print('tronco:', len(tronco.data.polygons), 'facce; foglie:', len(ob.data.polygons))
 m = ob.modifiers.new('d', 'DECIMATE')
-m.ratio = 5200 / len(ob.data.polygons)
+m.ratio = min(1.0, max(5200 - len(tronco.data.polygons), 2600) / len(ob.data.polygons))
 m.use_collapse_triangulate = True
 bpy.ops.object.modifier_apply(modifier='d')
+bpy.ops.object.join()
+assert min(v.co.z for v in ob.data.vertices) < piede + 0.02, 'il tronco non arriva più al piede'
 ob.data.materials.clear()
 foglia = bpy.data.materials.new('M_palma')
 vaso_m = bpy.data.materials.new('M_vaso')
@@ -66,5 +92,5 @@ for p in me.polygons:
         col.data[li].color = (min(k, 1.0), 0, float(p.material_index), 1)
 bpy.ops.object.shade_smooth_by_angle(angle=math.radians(40))
 print('palma:', len(me.polygons), 'facce')
-bpy.ops.export_scene.gltf(filepath='godot/assets/ambiente/sala/palma_sala.glb', export_format='GLB', export_vertex_color='ACTIVE',
+bpy.ops.export_scene.gltf(filepath=USCITA, export_format='GLB', export_vertex_color='ACTIVE',
                           export_all_vertex_colors=False, export_image_format='NONE')
