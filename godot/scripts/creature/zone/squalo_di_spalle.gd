@@ -3,13 +3,14 @@ extends Node3D
 ## Il bagnino in mezzo alla strada, di spalle. Non fa niente. Respira, e le branchie gli si accendono di rosa a ogni respiro. Bisogna passargli accanto.
 ## Quando sei a meno di [member trattiene_a] metri il respiro si ferma: ti ha sentito. Non si volta. Quando ti allontani ricomincia. Se poi torni a
 ## guardare, da lontano e dopo averlo perso di vista, non c'è più: resta la pozza. Mai un attacco, mai uno scatto.
+## Non lo si sposta. Se gli spari l'acqua gli scorre addosso e lui respira più forte: basta.
 ## Origine fra i suoi piedi, guarda verso +Z (chi arriva gli arriva da -Z). Vuole almeno [constant VARCO] m liberi per lato.
 
 signal passato
 signal andato
 
 ## Mezza larghezza del corpo che non si attraversa, e quanto spazio deve restare da una parte (m).
-const RAGGIO := 0.36
+const RAGGIO := 0.46
 const VARCO := 0.85
 
 @export var trattiene_a := 2.6
@@ -21,6 +22,8 @@ var _t := 0.0
 var _oltre := false
 var _perso := 0.0
 var _suonato := false
+## Quanto è appena stato bagnato (0-1): il respiro si fa più forte e corto, e cala in 6 s.
+var bagnato := 0.0
 
 
 func _ready() -> void:
@@ -41,6 +44,17 @@ func _ready() -> void:
 	f.position.y = 0.95
 	corpo.add_child(f)
 	add_child(corpo)
+	var h := WaterHitbox.new()
+	h.name = "Pelle"
+	var fh := CollisionShape3D.new()
+	var ch := CapsuleShape3D.new()
+	ch.radius = RAGGIO + 0.10
+	ch.height = 2.1
+	fh.shape = ch
+	fh.position.y = 1.05
+	h.add_child(fh)
+	add_child(h)
+	h.water_hit.connect(func(_l: float, _p: Vector3, _d: Vector3) -> void: bagnato = 1.0)
 
 
 ## Quanto sono accese le branchie adesso (0-1).
@@ -59,16 +73,19 @@ func _process(delta: float) -> void:
 	var d := Vector2(qui.x, qui.z).length()
 	# (si ferma a polmoni pieni: le branchie restano accese)
 	var vicino := d < trattiene_a
-	if not (vicino and fiato() > 0.9):
-		_t += delta
+	bagnato = move_toward(bagnato, 0.0, delta / 6.0)
+	if bagnato > 0.05 or not (vicino and fiato() > 0.9):
+		_t += delta * lerpf(1.0, 2.4, smoothstep(0.0, 0.5, bagnato))
 	var dentro := fposmod(_t / respiro, 1.0)
 	if dentro > 0.55 and not _suonato:
 		_suonato = true
-		_suona(&"squalo_sbuffo", -10.0, 0.8)
+		_suona(&"squalo_sbuffo", lerpf(-10.0, -1.0, bagnato), lerpf(0.8, 0.7, bagnato))
 	elif dentro < 0.5:
 		_suonato = false
 	if squalo._pelle_mat:
 		squalo._pelle_mat.set_shader_parameter(&"firma_accesa", fiato())
+		squalo._pelle_mat.set_shader_parameter(&"bagnato_ruvido", lerpf(0.18, 0.04, bagnato))
+		squalo._pelle_mat.set_shader_parameter(&"bagnato_scuro", lerpf(0.7, 0.5, bagnato))
 	if not _oltre and qui.z > 1.2:
 		_oltre = true
 		passato.emit()

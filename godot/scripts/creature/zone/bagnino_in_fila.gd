@@ -7,8 +7,14 @@ extends Node3D
 const F := preload("res://scripts/risalita/fiume_gioco.gd")
 ## Quanto dentro la fila (m dall'ingresso) e quanto a sinistra dell'asse (m): così non tocca le transenne in
 ## nessun momento del respiro e a destra ci si passa (tests/collaudo/sonda_bagnino_fila.gd, tests/test_bagnino_in_fila.gd).
-const LUNGO := 11.7
-const DI_LATO := 0.05
+const LUNGO := 11.5
+const DI_LATO := -0.03
+
+## La transenna caduta alla sua destra: l'ha scostata lui passando. Sta dritta lungo la fila, col bordo vicino a tanto dall'asse (m): di fianco a lui
+## restano almeno 90 cm veri, dalla pelle al ferro (richiesta del direttore creativo; test_bagnino_in_fila).
+const SCOSTATA := 1.62
+## Le due transenne in piedi prima e dopo, sullo stesso lato: aperte a cerniera di tanto (gradi) attorno al loro capo lontano.
+const APERTE := 20.0
 
 static var attivo := true
 
@@ -25,6 +31,8 @@ static func posto() -> Transform3D:
 func _ready() -> void:
 	if not attivo or RegiaBambini.bagnino_passato:
 		return
+	if not scosta():
+		push_warning("BagninoInFila: le transenne attorno a lui non sono più dove erano")
 	squalo = SqualoDiSpalle.new()
 	squalo.name = "BagninoDiSpalle"
 	squalo.transform = posto()
@@ -37,3 +45,37 @@ func _ready() -> void:
 			RegiaBambini.bagnino_passato = true
 			if is_instance_valid(squalo):
 				squalo.congeda())
+
+
+## Si è fatto largo: scosta la transenna caduta alla sua destra e apre a cerniera le due in piedi, prima e dopo, con le loro collisioni. Vero se le ha
+## trovate tutte e tre; se il fiume cambia e non ci sono, quelle che mancano restano com'erano.
+func scosta() -> bool:
+	var casa := get_parent() as Node3D
+	var asse := posto()
+	asse.origin += asse.basis.x * DI_LATO      # (l'asse della fila)
+	var forme := casa.get_node_or_null(^"Collisioni")
+	var fatti := 0
+	for n: Node in casa.get_children() + (forme.get_children() if forme else []):
+		var t := n as Node3D
+		var forma := (t as CollisionShape3D).shape as BoxShape3D if t is CollisionShape3D else null
+		if t == null or not (String(t.name).begins_with("transenna") or (forma and forma.size.is_equal_approx(Vector3(2.0, 1.2, 0.2)))):
+			continue
+		var l := asse.affine_inverse() * t.position
+		var destra := -l.x
+		if t.transform.basis.y.normalized().y < 0.2:
+			if absf(l.z) > 1.5 or destra < 0.9 or destra > 2.4:
+				continue
+			# (coricata: il suo «su» diventa il «fuori» della fila; la quota da terra resta quella che aveva)
+			var fuori := -asse.basis.x
+			var lungo := asse.basis.z * signf(asse.basis.z.dot(t.transform.basis.x))
+			var y := t.position.y
+			t.transform = Transform3D(Basis(lungo, fuori, lungo.cross(fuori)), asse * Vector3(-(SCOSTATA + (0.6 if forma else 0.0)), 0.0, l.z))
+			t.position.y = y
+		else:
+			if absf(l.z) < 1.0 or absf(l.z) > 2.9 or absf(destra - 0.85) > 0.15:
+				continue
+			var perno := asse * Vector3(l.x, l.y, l.z + signf(l.z))
+			var giro := Basis(Vector3.UP, deg_to_rad(APERTE) * signf(l.z))
+			t.transform = Transform3D(giro * t.transform.basis, perno + giro * (t.position - perno))
+		fatti += 1
+	return fatti == 6

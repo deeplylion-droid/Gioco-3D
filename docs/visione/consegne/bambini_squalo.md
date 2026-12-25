@@ -48,14 +48,20 @@ In `godot/scripts/creature/zone/`. Nessuno è nel gruppo «bambini»: lei può v
 | Vasca dello show | i quattro veri in platea | `PubblicoVero`: `metti([4 Transform3D sui sedili])`, `musica(true/false)`. Sono rosso, verde, viola e blu del coro |
 | Vasca dello show | il cubo in cabina | `Presenze.crea(self, &"cubo", &"manovella", posto)` al posto del cilindro |
 | Deposito | il ladro | `LadroTessera`: `ruba(strada)`, `corri(strada)`, `via()`; segnali `presa`, `arrivato` |
-| Deposito | la parete | `ParetePeluche`: `colonne`, `file`, `casella`; segnali `trovato`, `scappato`. Di serie 19 x 6 = 114, grandi come lui: coi 240 del documento sarebbero più piccoli e lui si riconoscerebbe subito |
+| Deposito | la parete | `ParetePeluche`, vedi sotto. Di serie 19 x 6 = 114, grandi come lui (confermato dal direttore creativo) |
 | Stazione | l'appello | `QuadroAppello`: `corrente()`; 1,6 x 0,9 m, il dorso sul muro. L'interruttore lo fa la zona |
-| Fiume | il bagnino di spalle | già montato: `innesti/fiume/40_bambini_squalo_in_fila.tscn`. Altrove: `SqualoDiSpalle`, vuole 0,85 m liberi da una parte |
+| Fiume | il bagnino di spalle | già montato: `innesti/fiume/40_bambini_squalo_in_fila.tscn`. Altrove: `SqualoDiSpalle`, 0,90 m veri da una parte, contando le braccia |
 
-**Il bagnino in fila.** È in coda per il fiume, di spalle, dove una transenna è caduta. Respira e le branchie si accendono; sotto i 2,6 m trattiene il fiato. Non si volta. Passato, se ti giri ti sorride; persa la vista, non c'è più. Una volta a partita. Per toglierlo: `BagninoInFila.attivo = false`.
+**Il bagnino in fila.** È in coda per il fiume, di spalle. Si è fatto largo: la transenna caduta alla sua destra è scostata e le due in piedi, prima e dopo, sono aperte a cerniera (lo fa l'innesto, solo se lui c'è). Accanto a lui restano 90 cm veri, dalla pelle al ferro. Respira e le branchie si accendono; sotto i 2,6 m trattiene il fiato. Non si volta, non si sposta. Se gli spari l'acqua gli scorre addosso e respira più forte, basta. Passato, se ti giri ti sorride; persa la vista, non c'è più. Una volta a partita. Per toglierlo: `BagninoInFila.attivo = false`.
 
-**Prove:** `test_presenze_zone` 32, `test_bagnino_in_fila` 6, `test_regia_bambini` 12, in `tools/ci/elenco/bambini_squalo.toml`.
+**La parete dei peluche.** All'inizio sono tutti uguali, con gli occhi accesi, anche lui (al suo posto c'è un sosia). Ti avvicini sotto i 4,5 m, ti volti, riguardi: i suoi sono spenti. Guardandolo in faccia per un secondo respira, salta giù e i peluche del buco cadono. Col getto chiude gli occhi e resta lì. Se te ne vai oltre i 7 m senza guardare, dietro di te cade un peluche solo, e il buco è già aperto. Quindi si finisce sempre.
+- `buco` (Rect2i, in caselle): quali cadono; lui sta lì dentro, e finché ci sono un corpo solido chiude il passaggio. Segnale `aperto(da_solo)`. Dopo un caricamento: `gia_aperta()`.
+- Per il muro vero (`DepositoPremi.MURO_E`, z da 23,1 a 30,0, alto 4,25 m): `colonne = 13`, `file = 5`, `buco = Rect2i(6, 0, 3, 3)` copre z 25,3-26,9 contando da z 30 (buco vero: 25,2-26,8). Origine in (MURO_E + 0,2; PIANO; 30,0), girata di 90 gradi perché le facce guardino la sala. Sono 65 peluche, non 114: il muro è più corto di quello del documento.
+- **Attenzione:** profondi 42 cm, davanti al muro mangerebbero la corsia fra i peluche e i ripari a x -35,5. Meglio scaffali incassati verso il covo.
+- Costo: 7.000 triangoli l'uno sotto i 2,2 m, 900 sopra; 2 chiamate.
 
-**Non provato:** nessun pezzo dentro la sua zona vera, tranne il bagnino; preset basso; costo su scheda vera; suoni mai ascoltati.
+**Prove:** `test_presenze_zone` 40, `test_bagnino_in_fila` 6, `test_regia_bambini` 12, in `tools/ci/elenco/bambini_squalo.toml`.
+
+**Non provato:** nessun pezzo dentro la sua zona vera, tranne il bagnino (anche col preset basso); costo su scheda vera; suoni mai ascoltati.
 
 **Posizionamento** (giro iniziale e `risalita_arrivo`, 25 dicembre): nessun caso nuovo sui pezzi miei. Il controllo è però rosso per 17 casi di altri, già in `lavoro/ottanta`: 14 in tecnici (collari delle vene nel raccordo), 2 in interni (tende della doccia), 1 in risalita (`Infermeria/TavolaVista`). Gli altri stati non li ho lanciati.
