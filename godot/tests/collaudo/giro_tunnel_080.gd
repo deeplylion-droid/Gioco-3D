@@ -36,7 +36,7 @@ func _run() -> void:
 		l.light_energy = 1.3
 		l.omni_attenuation = 0.8
 		cam.add_child(l)
-	_tieni_attorno(_da, _a, float(o.get("raggio", "34")))
+	_tieni_attorno(_da, _a, float(o.get("raggio", "400")))
 	RenderingServer.render_loop_enabled = true
 	var viste := {}
 	if o.get("parte", "strada") == "strada":
