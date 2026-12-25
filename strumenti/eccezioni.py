@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Unisce i casi «voluti» delle squadre (godot/tests/eccezioni_070/*.json) e i miei in godot/tests/posizionamento_eccezioni.json.
+"""Unisce i casi «voluti» delle squadre (godot/tests/eccezioni_070/*.json ed eccezioni_080/*.json) e i miei in godot/tests/posizionamento_eccezioni.json.
 
 Uso: eccezioni.py <ref> <file di uscita> [altri.json...]
 Toglie le eccezioni che nessuna parte del controllo ha più trovato se si passa --sparite=<rapporto1.md>,<rapporto2.md>,<rapporto3.md>.
@@ -20,7 +20,8 @@ def chiave(e):
 tutte = show("godot/tests/posizionamento_eccezioni.json")
 note = {chiave(e) for e in tutte}
 prima = len(tutte)
-file = subprocess.run(["git", "-C", R, "ls-tree", "--name-only", ref, "godot/tests/eccezioni_070/"], capture_output=True, text=True).stdout.split()
+file = subprocess.run(["git", "-C", R, "ls-tree", "--name-only", ref, "godot/tests/eccezioni_070/", "godot/tests/eccezioni_080/"],
+    capture_output=True, text=True).stdout.split()
 gruppi = [(f, show(f)) for f in file if f.endswith(".json")] + [(a, json.load(open(a, encoding="utf-8"))) for a in altri]
 for nome, g in gruppi:
     n = 0

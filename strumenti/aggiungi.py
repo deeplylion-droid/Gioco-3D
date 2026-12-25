@@ -30,7 +30,9 @@ with tempfile.TemporaryDirectory() as d:
         if os.path.getsize(locale) > 50 * 1024 * 1024:
             raise SystemExit("sopra i 50 MB: " + locale)
         blob = git("hash-object", "-w", "--", os.path.abspath(locale))
-        git("update-index", "--add", "--cacheinfo", "100644,%s,%s" % (blob, dest), env=env)
+        prima = git("ls-tree", base, "--", dest)   # un file che c'era resta eseguibile se lo era
+        modo = prima.split()[0] if prima else "100644"
+        git("update-index", "--add", "--cacheinfo", "%s,%s,%s" % (modo, blob, dest), env=env)
     albero = git("write-tree", env=env)
 sha = git("commit-tree", albero, "-p", base, "-F", "-", stdin=msg)
 print(git("diff", "--stat", base, sha))

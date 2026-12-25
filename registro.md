@@ -1077,3 +1077,12 @@ Alla ripartenza, nell'ordine:
 - 0.8.0 PARTITA: branch d'unione lavoro/ottanta (= 931ccb50). Al lavoro: rapide, show-vasca (guida lo show), show-quinte, tecnici (deposito dei premi), tunnel (stazione), torre (scarichi), racconto (disegni falsi),
   materiali (DIETA: 668 MB di texture identiche su 2.294), jilly-corpo (3 rossi, poi morte col viso), jilly-mente, regista, audio, mani. Ferme per ora: luce, atmosfera, acqua, sala, interni, fiume, infermeria, menu, apertura, interfaccia, meccaniche, bambini-squalo, post-camera.
 - Piano credito: circa 60% per la 0.8.0, 35% da tenere per i riscontri dell'autore sulla 0.7.0 fino al 30.
+
+### 25 dic 01:20 UTC — 0.7.0, quarta candidata; 0.8.0 in cantiere
+- Candidata 1 (931ccb50): 26 rossi letti uno per uno, quasi tutti test rimasti alla 0.6.1 o file che la CI non portava; nel gioco corretti solo tavola della vista, capelli e tentacoli di lei a terra, gruppi del riscaldamento, F9.
+- Candidate 2 (08569417) e 3 (0f350481) fermate da me: mancavano correzioni (texture dentro i modelli, cause delle macchie). Il giro Vulkan della 3 (51699657218) resta buono: il gioco è lo stesso della 4.
+- **Candidata 4 = a92e2b93 su lavoro/candidata-070d**, sopra lavoro/stupore 22d663c2. CI 51700350510 (01:16 UTC). Se è verde e il collaudo dice «esce»: unisci_main.py, push su main, CI di main crea la Release v0.7.0.
+- 0.8.0 su lavoro/ottanta fedc02df: racconto, materiali (dieta), show (vasca + quinte), audio, post-camera, rapide, interfaccia, tunnel (stazione), mani. Rossi aperti: strada F2 murata dalle rapide, «Slaccia» senza testo,
+  strato 1<<9 doppio (TeloOmbre/serpentone), 7 campioni del riscaldamento, 134 in chiusura (tecnica fa la bisezione), partenze F9 da rifare a zone finite, eccezioni_080 da unire.
+- Strumenti nuovi: aggiorna_copia.sh, aggiorna_congelo.sh; aggiungi.py ora tiene il bit eseguibile.
+- Per l'autore resta aperta una domanda sola: se vuole che gli racconti il segreto della storia o se lo scopre giocando.

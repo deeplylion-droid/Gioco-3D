@@ -10,7 +10,8 @@ CONF = "/tmp/claude-0/s/039842774802/scratchpad/conflitti"
 REPO = "/home/user/Gioco-3D"
 CODA = ("Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>\n"
         "Claude-Session: https://claude.ai/code/session_01Ub9Z8mJaiFbdfRfYi8QhGz\n")
-BASE = "refs/remotes/origin/lavoro/stupore"
+RAMO = os.environ.get("RAMO", "lavoro/stupore")   # (RAMO=lavoro/ottanta per la 0.8.0)
+BASE = "refs/remotes/origin/" + RAMO
 
 def git(*a, stdin=None, check=True):
     r = subprocess.run(["git", "-C", REPO, *a], input=stdin, capture_output=True, text=True, errors="replace")
@@ -20,8 +21,8 @@ def git(*a, stdin=None, check=True):
 
 opz = [a for a in sys.argv[1:] if a.startswith("--")]
 squadra, rif, riga = [a for a in sys.argv[1:] if not a.startswith("--")][:3]
-git("fetch", "-q", "--filter=blob:none", "--shallow-since=2026-11-05", "origin", "+refs/heads/lavoro/stupore:" + BASE,
-    "+refs/heads/lavoro/%s:refs/remotes/origin/lavoro/%s" % (rif, rif) if not all(c in "0123456789abcdef" for c in rif.lower()) else "+refs/heads/lavoro/stupore:" + BASE)
+git("fetch", "-q", "--filter=blob:none", "--shallow-since=2026-11-05", "origin", "+refs/heads/" + RAMO + ":" + BASE,
+    "+refs/heads/lavoro/%s:refs/remotes/origin/lavoro/%s" % (rif, rif) if not all(c in "0123456789abcdef" for c in rif.lower()) else "+refs/heads/" + RAMO + ":" + BASE)
 if all(c in "0123456789abcdef" for c in rif.lower()) and git("rev-parse", "-q", "--verify", rif + "^{commit}", check=False).returncode:
     git("fetch", "-q", "--filter=blob:none", "--shallow-since=2026-11-05", "origin", "+refs/heads/lavoro/*:refs/remotes/origin/lavoro/*", check=False)
 sha = git("rev-parse", ("origin/lavoro/" + rif) if git("rev-parse", "-q", "--verify", rif + "^{commit}", check=False).returncode else rif + "^{commit}").stdout.strip()
@@ -78,4 +79,4 @@ msg = "Unione di %s: %s%s\n\n%s\n" % (squadra, riga, "" if "--ci" in opz else " 
 nuovo = git("commit-tree", albero, "-p", base, "-p", sha, "-F", "-", stdin=msg).stdout.strip()
 print("commit", nuovo)
 if "--spingi" in opz:
-    print(git("push", "origin", nuovo + ":refs/heads/lavoro/stupore").stderr.strip().split("\n")[-1])
+    print(git("push", "origin", nuovo + ":refs/heads/" + RAMO).stderr.strip().split("\n")[-1])
