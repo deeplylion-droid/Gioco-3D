@@ -46,12 +46,12 @@ void fragment() {
 	float buio = 1.0 - scurisci;
 	// cellule urticanti: puntini che si accendono quando ha fame
 	float punti = smoothstep(0.20, 0.05, texture(trama, r * 13.0 + 0.6).a) * step(0.55, t.b) * fame * (0.35 + 0.65 * sin(TIME * 9.0 + t.b * 60.0));
-	col = mix(col, col * vec3(1.35, 1.7, 1.55) + vec3(0.05, 0.012, 0.025), 0.75 * ventre);         // sotto è più chiaro, come nei polpi
-	col = mix(col, vec3(0.62, 0.24, 0.34), 0.55 * orlo);
+	col = mix(col, col * vec3(0.95, 1.15, 1.10) + vec3(0.02, 0.005, 0.010), 0.75 * ventre);         // sotto è più chiaro, come nei polpi
+	col = mix(col, vec3(0.42, 0.13, 0.21), 0.55 * orlo);
 	col *= 1.0 - 0.72 * pozzo;
 	col *= mix(0.45, 1.0, smoothstep(0.0, 0.65, giro.y));
 	vena *= 1.0 - ventre;
-	ALBEDO = col * mix(1.0, 0.72, bagnato * 0.5) * buio;
+	ALBEDO = col * mix(1.0, 0.56, bagnato * 0.8) * buio;
 	ROUGHNESS = clamp(0.26 + 0.18 * (t.b - 0.5) - 0.18 * velo - 0.2 * step(0.02, goccia), 0.07, 1.0);
 	SPECULAR = 0.5 * buio;
 	RIM = 0.35; RIM_TINT = 0.7;
