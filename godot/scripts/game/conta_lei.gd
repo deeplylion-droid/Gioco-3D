@@ -274,6 +274,7 @@ func _su_trovato() -> void:
 	if fase != Fase.CERCA:
 		return
 	volte += 1
+	_RICORDI.sfidata()
 	scoperto.emit(volte)
 	if volte == 1:
 		_vai(Fase.FINTA)

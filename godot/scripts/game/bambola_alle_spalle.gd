@@ -127,6 +127,7 @@ func _tocca() -> void:
 	if c == null:
 		_fine()
 		return
+	_RICORDI.sfidata()
 	c.finito.connect(_fine)
 	toccato.emit()
 

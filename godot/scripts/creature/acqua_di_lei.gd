@@ -1048,6 +1048,7 @@ func _scendi(da_respinta: bool) -> void:
 			Audio.suona(&"atterraggio_acqua", dove, -2.0 if modo == Modo.MANO else 2.0, 1.2 if modo == Modo.MANO else 0.6))
 	_cambia(Fase.SCENDE)
 	if da_respinta:
+		_STATO.sfidata()
 		respinta.emit()
 
 
