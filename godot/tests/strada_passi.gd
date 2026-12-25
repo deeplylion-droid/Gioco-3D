@@ -164,10 +164,11 @@ func deposito(sala: Node) -> void:
 	var parete := d.stanza.premi
 	var lui := parete.parete.bambino.global_position + Vector3.UP * 0.5
 	await cammina(Vector3(-35.35, 0, clampf(lui.z, 23.6, 29.3)))
-	for i in 420:
+	# (visto da vicino, ci si volta un attimo e si riguarda: i suoi occhi sono spenti)
+	for i in 600:
 		if parete.risolta:
 			break
-		guarda(lui)
+		guarda(lui if i < 60 or i > 120 else p.global_position + Vector3(6, 1.6, 0))
 		await passi(1)
 	await passi(200)
 	check.call(parete.risolta, "fra i peluche si trova lui guardandolo: scappa e la tenda cade")
@@ -192,6 +193,7 @@ func deposito(sala: Node) -> void:
 		await passi(4)
 		Input.action_press(&"interact")
 		check.call(await finche(func() -> bool: return d.argano.gira(), 2.0), "col tasto giù le mani prendono la ruota")
+		await passi(4)     # (la cabina parte al fotogramma dopo: a chiederlo subito sembra ferma)
 		await finche(func() -> bool: return conta.fase != ContaLei.Fase.CONTA or d.montacarichi.stato != Montacarichi.Stato.SCENDE, 12.0)
 		Input.action_release(&"interact")
 		if giro == 0:
