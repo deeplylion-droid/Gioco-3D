@@ -9,8 +9,6 @@
 name: Build del gioco
 
 on:
-  push:
-    branches: ["**"]
   workflow_dispatch:
 
 permissions:

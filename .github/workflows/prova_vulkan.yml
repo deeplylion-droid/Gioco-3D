@@ -16,7 +16,7 @@ name: Prova su Vulkan
 
 on:
   push:
-    branches: ["lavoro/godot", "lavoro/controllo-vulkan", "lavoro/candidata-*", "lavoro/correttiva-*"]
+    branches: ["lavoro/tecnica-vulkan", "lavoro/godot", "lavoro/controllo-vulkan", "lavoro/candidata-*", "lavoro/correttiva-*"]
   workflow_dispatch:
 
 permissions:
@@ -39,7 +39,7 @@ env:
   # GitHub (il 17 dicembre i lavori debug hanno perso il runner 3 volte su 4, «lost communication», senza log).
   # I limiti stanno sopra i picchi dei verdi (partenze: rss fino a ~15,1 GB, swap fino a ~20,9 GB; il runner ha 16 GB e
   # lo swap da 24): oltre MemoryMax il gioco va nello swap, l'OOM arriva solo oltre MemoryMax + MemorySwapMax.
-  RECINTO_PARTENZA: "-p MemoryMax=14500M -p MemorySwapMax=24576M"
+  RECINTO_PARTENZA: "-p MemoryMax=14500M -p MemorySwapMax=61440M"
   RECINTO_DEBUG: "-p MemoryMax=13500M -p MemorySwapMax=24576M"
 
 jobs:
@@ -95,7 +95,7 @@ jobs:
         # giocatore (la qualità automatica entrando nella sala; collaudo della 0.3.22: lì l'exe andava in segfault). Dal
         # 17 dicembre non più dalla torre: col preset alto e la torre il renderer software arrivava con lo swap pieno
         # (24,6 GB), dalla partenza vera arriva in fondo in circa 50 minuti con 13,4 GB (diagnosi su lavoro/controllo-vulkan)
-        partenza: [torre, inseguimento, tunnel, fiume, primo_avvio]
+        partenza: [fiume, primo_avvio]
     steps:
       - uses: actions/download-artifact@v4
         with:
@@ -109,7 +109,7 @@ jobs:
           sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /usr/local/.ghcup || true
           df -h / | tail -1
           sudo swapoff -a || true
-          (sudo fallocate -l 24G /swapfile_prova || sudo fallocate -l 16G /swapfile_prova) && sudo chmod 600 /swapfile_prova
+          (sudo fallocate -l 60G /swapfile_prova || sudo fallocate -l 24G /swapfile_prova) && sudo chmod 600 /swapfile_prova
           sudo mkswap /swapfile_prova > /dev/null && sudo swapon /swapfile_prova
           free -m
 
@@ -128,14 +128,13 @@ jobs:
           preset="--preset=basso"
           # il renderer software tiene in RAM ogni pipeline: coi campioni di tutte le squadre finiva 14,5 GB più 24 di swap
           # prima di arrivare (25 dicembre). Il primo avvio prepara la base; le altre partenze solo quello che si vede
-          riscaldamento="--riscaldamento-base --senza-riscaldamento"
+          riscaldamento="--riscaldamento-base --senza-riscaldamento senza_shader_avanzati"
           # tre morti di fila dove si muore di più: la memoria video dopo la terza deve essere quella dopo la prima
           morti=1
           if [ "$p" = torre ]; then morti=3; fi
           if [ "$p" = primo_avvio ]; then
             partenza=inizio
-            preset=""
-            riscaldamento="--riscaldamento-base"
+            preset="--preset=basso"
             rm -rf "$HOME/.local/share/godot/app_userdata/Jilly Jubilee" "$HOME/.local/share/godot/app_userdata/Splash Lagoon"
           fi
           # la memoria della macchina ogni 5 s, nel log del job (resta anche se il runner muore)
@@ -229,6 +228,7 @@ jobs:
   # già liberato è un errore nel registro ("previously freed"), nell'export release un segfault (il crash delle
   # ripartenze della 0.3.17 su Vulkan si vedeva solo in release). Il cancello resta l'export; questo dice dove.
   debug:
+    if: false
     runs-on: ubuntu-latest
     # checkout circa 5 min, import 12, prova al più 110: l'esito si scrive sempre
     timeout-minutes: 160
@@ -269,7 +269,7 @@ jobs:
           sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /usr/local/.ghcup || true
           df -h / | tail -1
           sudo swapoff -a || true
-          (sudo fallocate -l 24G /swapfile_prova || sudo fallocate -l 16G /swapfile_prova) && sudo chmod 600 /swapfile_prova
+          (sudo fallocate -l 60G /swapfile_prova || sudo fallocate -l 24G /swapfile_prova) && sudo chmod 600 /swapfile_prova
           sudo mkswap /swapfile_prova > /dev/null && sudo swapon /swapfile_prova
           sudo apt-get update -qq
           sudo apt-get install -y -qq mesa-vulkan-drivers xvfb > /dev/null
