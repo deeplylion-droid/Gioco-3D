@@ -232,6 +232,12 @@ func _cordone() -> void:
 	st.generate_normals()
 	var mi := MeshInstance3D.new()
 	mi.name = "cordone_col_fiocco"
+	# un filo di luce calda sul fiocco, niente ombre (squadra luce, dal collaudo): nel buio è la cosa che racconta
+	var filo := RegiaLuce.chiave(_nuovi, nodo + Vector3(0.55, 1.35, -1.75), nodo, Color(1.0, 0.66, 0.34), 5.0,
+			{"ruolo": &"accento", "cono": 26.0, "portata": 4.0, "attenuazione": 0.6, "ombra": false})
+	filo.name = "FiloSulFiocco"
+	filo.spot_angle_attenuation = 3.0      # (senza bordo: non è un faro da palco)
+	filo.set_meta(&"risveglio_ignora", true)
 	mi.mesh = st.commit()
 	mi.material_override = m
 	_nuovi.add_child(mi)

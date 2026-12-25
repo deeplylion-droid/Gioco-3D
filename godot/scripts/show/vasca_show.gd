@@ -80,8 +80,14 @@ func costruisci_a_pezzi() -> void:
 
 
 func _pausa() -> void:
-	if costruzione_a_pezzi and is_inside_tree():
+	if costruzione_a_pezzi:
+		# (tolta dalla scena a metà, per esempio cambiando partenza F9: aspetta di rientrarci; se intanto viene liberata, la
+		# costruzione finisce lì, senza errori. Prima andava avanti fuori dalla scena, fino alla regia che cercava l'albero)
+		if not is_inside_tree():
+			await tree_entered
 		await get_tree().process_frame
+		if not is_inside_tree():
+			await tree_entered
 
 
 func _costruisci() -> void:

@@ -96,6 +96,8 @@ func _luce_dalla_porta() -> void:
 	_dalla_porta.name = "LuceDallaPorta"
 	_dalla_porta.look_at_from_position(da, Vector3(da.x + 0.45, box.position.y, da.z - 1.15))
 	_dalla_porta.visible = RegiaLuce.attiva
+	if int(Grafica.valori["ombre"]) <= 0:
+		_dalla_porta.light_energy *= 0.75     # (al basso va senza sbarre: passa più luce)
 
 
 ## Il lavapiedi: una luce sola, dietro il tornello. Il neon al centro è morto (il tubo resta appeso); da oltre le sbarre la

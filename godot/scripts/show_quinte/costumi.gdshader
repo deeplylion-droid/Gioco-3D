@@ -12,6 +12,7 @@ uniform vec3 lungo = vec3(1.0, 0.0, 0.0);      // la direzione della sbarra
 varying float v_giu;
 varying float v_tinta;
 varying vec2 v_uv;
+varying float v_suo;
 vec2 spingi(vec2 p, vec3 da, float r) {
 	vec2 d = p - da.xz;
 	float l = length(d) + 1e-4;
@@ -23,6 +24,7 @@ void vertex() {
 	v_giu = giu;
 	v_tinta = INSTANCE_CUSTOM.z;
 	v_uv = UV;
+	v_suo = INSTANCE_CUSTOM.x;
 	float fase = INSTANCE_CUSTOM.x * 6.283;
 	vec3 v = VERTEX;
 	v.x *= INSTANCE_CUSTOM.w * (1.0 - 0.35 * giu * step(INSTANCE_CUSTOM.w, 0.08));
@@ -52,8 +54,13 @@ void fragment() {
 	a *= 0.75 + 0.35 * sin(v_uv.x * 3.14);
 	a *= mix(1.0, 0.55, smoothstep(0.55, 1.0, v_giu));
 	// la plastica e' piegata da anni: grinze lungo la caduta, trasversali dove stava la gruccia
-	float g1 = sin(v_uv.x * 17.0 + 2.6 * sin(v_giu * 5.0 + v_tinta * 20.0));
-	float g2 = sin(v_uv.x * 41.0 - v_giu * 9.0 + v_tinta * 31.0);
+	// (ogni nastro ha le sue: quante, quanto larghe, quanto storte. Uguali per tutti sembravano una carta stampata)
+	float s1 = fract(v_suo * 7.31);
+	float s2 = fract(v_suo * 23.7);
+	float s3 = fract(v_suo * 61.3);
+	float g1 = sin(v_uv.x * mix(8.0, 24.0, s1) + mix(0.5, 3.4, s2) * sin(v_giu * mix(1.7, 7.5, s3) + s1 * 40.0) + s2 * 6.28);
+	float g2 = sin(v_uv.x * mix(27.0, 55.0, s3) - v_giu * mix(-7.0, 12.0, s1) + s2 * 31.0);
+	g1 *= mix(0.45, 1.0, s2) * (0.65 + 0.35 * sin(v_giu * mix(2.0, 6.0, s2) + s3 * 9.0));
 	NORMAL = normalize(NORMAL + vec3(g1 * 0.42 + g2 * 0.16, 0.10 * sin(v_giu * 60.0 + g1), 0.0));
 	a *= 0.72 + 0.28 * g1 * g1;
 	ALBEDO = a;

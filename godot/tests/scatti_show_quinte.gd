@@ -215,6 +215,7 @@ func _sipario() -> void:
 	g.faro.punta(g._mira(p.global_position), true)
 	g.comincia(3)
 	g.faro.accendi()
+	zona.sipario.chiama(false)
 	zona.sipario.comincia()
 	await fisica(60 * 8)
 	if OS.get_environment("SOLO") == "":
@@ -464,3 +465,13 @@ func _spalle() -> void:
 	mondo(Vector3(-34.6, 0, 43.2), Vector3(-34.9, 1.5, 44.2))
 	await fisica(60)
 	await scatto("nastri_vicino", 3)
+
+
+## Dalla porta della platea, prima dello spettacolo: che cosa chiama.
+func _ingresso() -> void:
+	zona.set_physics_process(false)
+	zona.stato_recita = 0
+	zona.regola.faro.spegni(false)
+	metti(Vector3(6.6, TeatroOmbre.PLATEA, 14.6), Vector3(1.5, 1.6, TeatroOmbre.TELO_Z))
+	await fisica(90)
+	await scatto("ingresso", 6)
