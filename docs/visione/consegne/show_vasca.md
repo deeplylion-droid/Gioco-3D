@@ -45,10 +45,12 @@ corridoio d'uscita). Spento: porta degli artisti chiusa, C3 aperta, com'era.
 - Mancano il giubbotto da bambino nel gommone 1, l'ombra del giocatore sul soffitto, `MorbidezzaLei` accesa sul palco, l'invito dello sguardo di post-camera, le clip nuove
   di jilly-corpo (`gesti/riverenza` e le altre: qui si usano ancora le mie).
 
-### Rossi che non sono di questa zona
-- `test_strada`: lo zaino nello stanzino e l'imbarco del fiume. La tessera e la serranda erano rosse perché il deposito adesso la ruba: in `test_tappa7`, `test_strada`
-  e `test_presa_vera` il deposito è spento, `test_tappa7` è tornata verde, le altre due non sono state rilanciate.
-- `test_mai_uno_scatto`: `foto_nera_2d` e `filo_di_fumo`. `test_lingua`: «Infilati le scarpe».
+### Prove (25 dicembre, 05:53 UTC, dopo l'ultima unione con lavoro/ottanta)
+- Verdi: `test_show_vasca` 69/69, `test_show_montato` 24/24, `test_tappa7` 50/50, `test_lingua` 27/27, `controllo_varchi`. `test_rete_show` 39/39 (05:39).
+- **Posizionamento: 0 casi nuovi** nella vasca (tre stati) e per `ZonaVasca` nella sala; due «voluti». Attenzione: girando su una scena sola il controllo scrive in
+  `build/posizionamento/`, non in `docs/`. I «0 casi» dichiarati nella notte erano letti dal file sbagliato: ce n'erano sette nella vasca e cinque nella sala, corretti.
+- Rosse per il deposito: `test_strada` (8) e `test_presa_vera` (gli stessi 8): l'argano non fa scendere il montacarichi. Lì lo show è spento.
+- `test_mai_uno_scatto`: 3 rossi di altre zone (`superficie_oggetto`, `bambino_agnello`, `piastrelle`), prima dell'ultima unione.
 
 ### Scatti
 `docs/visione/scatti/show-vasca/`: `foglio_alto.jpg` (nove momenti; bordo, palco, riverenza e galleria sono di prima dei valori nuovi di luce), `foglio_basso.jpg` (tre al preset basso), `cartolina1.jpg`, `presa.jpg`; i vecchi in `vecchi/`.
