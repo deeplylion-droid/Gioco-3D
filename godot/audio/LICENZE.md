@@ -1060,3 +1060,4 @@ Totale: 991 file, 17.9 MB (OGG Vorbis, 44,1 kHz; mono i suoni posizionati, stere
 Totale: 1011 file, 18.9 MB (OGG Vorbis, 44,1 kHz; mono i suoni posizionati, stereo i fondi, la musica e i tuoni).
 Totale: 990 file, 17.8 MB (OGG Vorbis, 44,1 kHz; mono i suoni posizionati, stereo i fondi, la musica e i tuoni).
 Totale: 1022 file, 19.1 MB (OGG Vorbis, 44,1 kHz; mono i suoni posizionati, stereo i fondi, la musica e i tuoni).
+Totale: 1017 file, 19.0 MB (OGG Vorbis, 44,1 kHz; mono i suoni posizionati, stereo i fondi, la musica e i tuoni).

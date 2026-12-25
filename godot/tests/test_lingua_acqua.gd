@@ -194,6 +194,7 @@ func _ricordo() -> void:
 	var r: RicordoAcqua = w.get_node(^"Ricordo")
 	var finito := [false]
 	r.passato.connect(func(): finito[0] = true)
+	var risate := int(Audio.conteggio.get(&"ricordo_risata", 0))
 	var massimo := 0.0
 	var t := 0.0
 	while is_instance_valid(r) and t < 20.0:
@@ -202,6 +203,9 @@ func _ricordo() -> void:
 		t += 1.0 / 60.0
 	check(finito[0] and massimo == 1.0, "la vasca ricorda tutta, poi l'onda se lo riprende (%.1f s)" % t)
 	check(w.luce_ricordo == Color(0, 0, 0) and w.material.get_shader_parameter(&"ricordo") == 0.0, "e non resta niente acceso")
+	for i in 40:
+		await get_tree().process_frame
+	check(int(Audio.conteggio.get(&"ricordo_risata", 0)) == risate + 1, "poi uno ride, una volta sola")
 	RicordoAcqua.passa(w)
 	r = w.get_node(^"Ricordo")
 	for i in 120:
@@ -211,6 +215,9 @@ func _ricordo() -> void:
 	while is_instance_valid(r) and t < 20.0:
 		await get_tree().process_frame
 		t += 1.0 / 60.0
+	for i in 40:
+		await get_tree().process_frame
+	check(int(Audio.conteggio.get(&"ricordo_risata", 0)) == risate + 1, "con lei nessuno ride")
 	check(t < 3.0, "se arriva lei il ricordo se ne va in fretta (%.1f s)" % t)
 	LinguaAcqua.segno(S.CALMA)
 	w.queue_free()
