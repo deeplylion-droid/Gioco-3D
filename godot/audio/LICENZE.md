@@ -923,18 +923,28 @@ I file originali usati sono copiati in `assets_src/audio/sorgenti/kenney/` con l
 | `piscina/piscina_vuota.ogg` | 6.5 s | sintesi (originale) | A: ultimo risucchio, sorso grave a 2,2 s, gocce nella piscina vuota |
 | `piscina/pulsante_botola_attiva.ogg` | 1.4 s | sintesi (originale) | richiamo (B, scelto il 16 ottobre): scatto del contattore e jingle che cala |
 | `piscina/pulsante_botola_bibu.ogg` | 0.4 s | sintesi (originale) | un bi-bu a ogni lampo del lampeggiante (ogni 1,6 s) |
+| `regia/altoparlante_respira.ogg` | 5.2 s | sintesi (originale) | l'altoparlante del fiume si apre e respira |
 | `regia/anta_chiude.ogg` | 1.5 s | sintesi (originale) | una grata o un'anta che si chiude |
 | `regia/bagnato_a_terra_01.ogg` | 0.2 s | sintesi (originale) | un piede bagnato che si posa |
 | `regia/bagnato_a_terra_02.ogg` | 0.2 s | sintesi (originale) | un piede bagnato che si posa |
 | `regia/bagnato_a_terra_03.ogg` | 0.2 s | sintesi (originale) | un piede bagnato che si posa |
+| `regia/bussata_corta_01.ogg` | 0.6 s | sintesi (originale) | lei bussa sul vetro |
+| `regia/bussata_corta_02.ogg` | 0.6 s | sintesi (originale) | lei bussa sul vetro |
+| `regia/bussata_corta_03.ogg` | 0.6 s | sintesi (originale) | lei bussa sul vetro |
+| `regia/bussata_lunga_01.ogg` | 1.5 s | sintesi (originale) | lei bussa sul vetro e la mano scivola |
+| `regia/bussata_lunga_02.ogg` | 1.5 s | sintesi (originale) | lei bussa sul vetro e la mano scivola |
+| `regia/bussata_lunga_03.ogg` | 1.5 s | sintesi (originale) | lei bussa sul vetro e la mano scivola |
 | `regia/caduta_vuoto.ogg` | 3.2 s | sintesi (originale) | chi cade nella torre |
+| `regia/carillon_quattro_note.ogg` | 5.2 s | sintesi (originale) | la giostrina dell'infermeria: manca l'ultima nota |
 | `regia/cerotto_strappo.ogg` | 1.4 s | sintesi (originale) | il cerotto sul guanto |
+| `regia/nastro_adesivo.ogg` | 4.6 s | sintesi (originale) | due file più in là nel magazzino |
 | `regia/ninna_nanna_01.ogg` | 5.7 s | sintesi (originale) | nel nero dopo la presa, a un palmo dall'orecchio, l'ultima nota mezzo tono sopra |
 | `regia/ninna_nanna_02.ogg` | 6.5 s | sintesi (originale) | nel nero dopo la presa, a un palmo dall'orecchio, l'ultima nota mezzo tono sopra |
 | `regia/ninna_nanna_03.ogg` | 6.2 s | sintesi (originale) | nel nero dopo la presa, a un palmo dall'orecchio, l'ultima nota mezzo tono sopra |
 | `regia/ninna_nanna_giusta_01.ogg` | 5.7 s | sintesi (originale) | dopo lo show: l'ultima nota giusta |
 | `regia/ninna_nanna_lontana.ogg` | 28.0 s | sintesi (originale) | la ninna nanna che arriva: dietro un muro, nella stanza, accanto all'orecchio |
 | `regia/pallone_rotola.ogg` | 4.4 s | sintesi (originale) | il pallone col rollio |
+| `regia/pappagallo_due_note.ogg` | 1.9 s | sintesi (originale) | il pappagallo di vetroresina |
 | `regia/passo_eco_grata_01.ogg` | 0.9 s | sintesi (originale) | il passo in più sul grigliato |
 | `regia/passo_eco_grata_02.ogg` | 0.9 s | sintesi (originale) | il passo in più sul grigliato |
 | `regia/passo_eco_grata_03.ogg` | 0.9 s | sintesi (originale) | il passo in più sul grigliato |
@@ -1024,3 +1034,4 @@ I file originali usati sono copiati in `assets_src/audio/sorgenti/kenney/` con l
 | `tunnel/nastri_vetro_04.ogg` | 1.7 s | sintesi (originale) |  |
 
 Totale: 1011 file, 18.9 MB (OGG Vorbis, 44,1 kHz; mono i suoni posizionati, stereo i fondi, la musica e i tuoni).
+Totale: 990 file, 17.8 MB (OGG Vorbis, 44,1 kHz; mono i suoni posizionati, stereo i fondi, la musica e i tuoni).

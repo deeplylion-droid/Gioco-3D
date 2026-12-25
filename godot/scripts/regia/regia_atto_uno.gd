@@ -396,6 +396,9 @@ func _tecnici() -> void:
 # --- I colpi ------------------------------------------------------------------------------------
 
 func _colpi() -> void:
+	var sonno := ColpoSonno.new()
+	sonno.name = "ColpoSonno"
+	add_child(sonno)
 	if interni:
 		var orme := ColpoOrme.new()
 		orme.name = "Colpo1Orme"
