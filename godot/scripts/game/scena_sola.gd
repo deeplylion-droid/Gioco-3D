@@ -1,7 +1,7 @@
 class_name ScenaSola
 extends Node3D
 ## Quando crede di essere sola (jilly-mente, sezione 4). Chi sta zitto abbastanza a lungo la vede smettere di recitare:
-## affiora cantando, di tre quarti da dietro, immersa fino alle spalle, e fa una cosa sua. Se fai rumore si ferma tutto,
+## affiora cantando, di profilo, immersa fino alle spalle, e fa una cosa sua. Se fai rumore si ferma tutto,
 ## nasconde il giocattolo, ti guarda e fa il sorriso che stava provando; poi l'avviso normale. Se resti zitto fino in
 ## fondo se ne va da sola.
 ## La chiama la mente (ordine &"sola", mente_lei.gd). A mano, per gli scatti e F9: ScenaSola.crea(acqua, marker, &"io_e_te").
@@ -54,7 +54,7 @@ func _comincia() -> bool:
 	lei.bambola = 1.0
 	lei.pausa.inclinata = 0.0
 	lei.segui_con_la_testa(0.9, 1.0)
-	_guarda(_bordo + Vector3.DOWN * 0.25 - _fuori * 0.7)
+	_guarda(_bordo - _fuori * 0.1)
 	match id:
 		&"io_e_te":
 			_io_e_te()
@@ -67,7 +67,7 @@ func _clip() -> String:
 	return "inseguimento/" + {&"il_sorriso": "prova_sorriso", &"io_e_te": "io_e_te", &"la_nota": "prova_nota", &"la_nanna": "nanna"}.get(id, "affiora")
 
 
-## Il bordo dell'acqua più comodo: lei gli sta davanti e il giocatore la vede di tre quarti da dietro.
+## Il bordo dell'acqua più comodo: lei gli sta davanti e il giocatore la vede di profilo.
 func _trova_il_bordo(g: Node3D) -> void:
 	var c := marker.global_position
 	var p := acqua.pelo_a(marker)
@@ -82,11 +82,11 @@ func _trova_il_bordo(g: Node3D) -> void:
 				continue
 			if (u.position as Vector3).y > p + 0.6 or (u.position as Vector3).y < p - 0.05:
 				break
-			# (voti: a due metri e poco più, e girata di circa 130 gradi rispetto a te)
+			# (voti: a due metri e poco più, e di profilo: si vede l'occhio che si stringe, il petto lo copre l'acqua)
 			var voto := -absf(m * 0.2 - 2.3) * 2.0
 			if g:
 				var a_te := ((g.global_position - c) * Vector3(1, 0, 1)).normalized()
-				voto -= absf(rad_to_deg(d.angle_to(a_te)) - 125.0) / 40.0
+				voto -= absf(rad_to_deg(d.angle_to(a_te)) - 78.0) / 40.0
 			if voto > meglio:
 				meglio = voto
 				_bordo = u.position

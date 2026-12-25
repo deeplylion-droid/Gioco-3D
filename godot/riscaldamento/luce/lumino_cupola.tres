@@ -1,0 +1,13 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://scripts/luce/lumino_cupola.gdshader" id="1_0uh0j"]
+
+[resource]
+resource_name = "campione"
+render_priority = 0
+shader = ExtResource("1_0uh0j")
+shader_parameter/acceso = null
+shader_parameter/colore = null
+shader_parameter/plastica = null
+shader_parameter/livello = null
+shader_parameter/pende = null

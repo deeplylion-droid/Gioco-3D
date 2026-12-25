@@ -43,8 +43,10 @@ func _carica(parti: Array, raggio := 22.0) -> Node3D:
 func _scatta(nome: String, attesa := 12) -> void:
 	for i in attesa:
 		await get_tree().process_frame
-	await RenderingServer.frame_post_draw
-	g.get_viewport().get_texture().get_image().save_jpg(cartella.path_join(nome + ".jpg"), 0.93)
+	if DisplayServer.get_name() != "headless":
+		await RenderingServer.frame_post_draw
+	if DisplayServer.get_name() != "headless":
+		g.get_viewport().get_texture().get_image().save_jpg(cartella.path_join(nome + ".jpg"), 0.93)
 	print("SCATTO ", nome)
 
 
@@ -117,12 +119,13 @@ func _orso() -> void:
 
 
 func _piedi() -> void:
-	var r: Node3D = await _carica(["Sala/Architettura", "Tecnici/Ambienti/Raccordo", "Tecnici/Logica/SerrandaMagazzino", "Tecnici/Logica/LettoreTessera"], 9.0)
+	var r: Node3D = await _carica(["Sala/Architettura", "Tecnici/Ambienti/Raccordo", "Tecnici/Logica/SerrandaMagazzino", "Tecnici/Logica/LettoreTessera", "Tecnici/LuciTecnici", "LuciSala"], 8.0)
 	GameState.imposta_luci(GameState.Luci.BLACKOUT)
 	var c := r.get_node(^"Regia/Colpo8Piedi") as ColpoPiedi
 	c.scena_di_prova(g)
 	g.set_physics_process(false)
 	c.serranda.set_physics_process(false)
+	c._lancia(Corpo.Lancia.UNA_MANO)
 	ps.accendi(g.global_position, c.serranda.global_position)
 	for k in 3:
 		c._apri_a([0.22, 0.60, 0.60][k])
@@ -132,3 +135,22 @@ func _piedi() -> void:
 	c._via()
 	c._apri_a(1.9)
 	await _scatta("piedi_4_nessuno", 8)
+
+
+func _lente() -> void:
+	var r: Node3D = await _carica(["Sala/Architettura", "Gioco/EnigmaAcquari/AcquarioGiallo"], 8.0)
+	GameState.imposta_luci(GameState.Luci.BLACKOUT)
+	var c := r.get_node(^"Regia/Colpo9Lente") as ColpoLente
+	c.scena_di_prova(g)
+	g.set_physics_process(false)
+	if g.water_pack.view_model and OS.get_environment("SENZA") != "":
+		g.water_pack.view_model.visible = false
+		Corpo.di(g).visible = false
+	ps.accendi(g.global_position, c.acquario.global_position)
+	c.prova()
+	for k in 4:
+		c._cresce = [0.12, 0.45, 1.0, 1.0][k]
+		if k == 3:
+			c._batte = 1.0
+		await _scatta("lente_%d" % (k + 1), 12 if k == 0 else (1 if k == 3 else 6))
+		print("SCATTO occhio visibile %s in_corso %s cresce %.2f ing %s pelo %s da %s cam %s" % [c._occhio.visible, c.in_corso, c._cresce, Vista.ingombro(c._occhio), c._mat.get_shader_parameter(&"pelo"), c._da, g.camera.global_position])

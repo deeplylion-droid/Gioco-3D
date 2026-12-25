@@ -79,7 +79,12 @@ func _run() -> void:
 	buio.vasca_grande = _radice.get_node(^"Vasche/VascaArrivo")
 	buio.set_physics_process(false)
 	_radice.add_child(buio)
-	buio.cerca.metti_la_fila(_radice)
+	# (PRIMA=1: la stessa inquadratura com'era, senza fila né faro, la luce che gira nella vasca)
+	var com_era := OS.has_environment("PRIMA")
+	if com_era:
+		AcquaDiLei.acqua_brilla = false
+	else:
+		buio.cerca.metti_la_fila(_radice)
 	var ac := buio.acqua
 	var c := buio.cerca
 	print("fila %d giocattoli, a galla %s" % [c.fila.size(), c.galla])
@@ -109,6 +114,14 @@ func _run() -> void:
 		for i in 240:
 			c._totale += 1.0 / 60.0
 			c._sposta_galla(1.0 / 60.0)
+		if com_era:
+			ac.gira(PackedVector3Array([ac._sotto(q), ac._sotto(buio._punti[0])]), 0.3)
+			p.look_at_point(v[2])
+			_accendi(p.camera.global_position, v[2])
+			await _fisica(70)
+			await _foto(nome + "_prima")
+			ac.lascia()
+			continue
 		if not ac.affiora(q, meta, 0.72, "affacciata", 0.1):
 			print("non affiora: ", ac.fase, " ", ac.lei_altrove(), " ", ac.bambino_in_vista())
 		await _fisica(20)
@@ -120,17 +133,21 @@ func _run() -> void:
 		_accendi(p.camera.global_position, v[2])
 		await _fisica(70)
 		p.look_at_point(v[2])
-		RenderingServer.render_loop_enabled = true
-		for i in 9:
-			await get_tree().process_frame
-		await RenderingServer.frame_post_draw
-		get_viewport().get_texture().get_image().save_png(_out.path_join(nome + ".png"))
-		RenderingServer.render_loop_enabled = false
+		await _foto(nome)
 		print("SCATTO %s occhio %s cam %s visto %s tocca %s cono %.0f memoria %d MB" % [nome, AcquaDiLei._lei.get_eye_position().snapped(Vector3.ONE * 0.01), p.camera.global_position.snapped(Vector3.ONE * 0.01), c.faro.visto, c.faro.tocca(p), c.faro.spot_angle, OS.get_static_memory_peak_usage() / 1048576])
 		Input.action_release(&"crouch")
 		c.faro.spegni(0.01)
 		await _fisica(5)
 	get_tree().quit()
+
+
+func _foto(nome: String) -> void:
+	RenderingServer.render_loop_enabled = true
+	for i in 7:
+		await get_tree().process_frame
+	await RenderingServer.frame_post_draw
+	get_viewport().get_texture().get_image().save_png(_out.path_join(nome + ".png"))
+	RenderingServer.render_loop_enabled = false
 
 
 ## Le scene da sola e le prese, a secondi scelti: sola:il_sorriso:3.5/7/12  morte:pupilla:0.4/1.2/2.2

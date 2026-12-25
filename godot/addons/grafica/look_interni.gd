@@ -32,7 +32,8 @@ extends Node3D
 @export var energia_neon := 6.0   # circa la luce di prima (luce del neon + luce ad area doppia)
 ## Eccezioni per singolo neon (nome del nodo -> energia). Lo stanzino ha il soffitto basso
 ## e chiaro, vicino al tubo: con l'energia piena era il 18% più chiaro della versione approvata.
-@export var energia_neon_per_nome := {&"neon_stanzino_neon": 4.8}
+## Nel corridoio dello scafo il neon è uno solo fra colori che devono restare colori: più basso (kit, 24 dicembre).
+@export var energia_neon_per_nome := {&"neon_stanzino_neon": 4.8, &"neon_corridoio_2_neon": 4.2}
 @export var portata_neon := 7.5
 @export var colore_neon := Color(0.76, 0.98, 0.9)
 @export var energia_zaino := 2.6
@@ -66,7 +67,8 @@ func _prepara() -> void:
 		if stanza is Node3D:
 			var box := _aabb(stanza)
 			_zona = box if _zona.size == Vector3.ZERO else _zona.merge(box)
-			if crea_gi:
+			# le cabine non hanno la loro griglia (31 MB): le luci sono poche, calde e vicine, e gli scatti senza vanno bene
+			if crea_gi and String(stanza.name) != "Cabine":
 				_crea_gi(stanza, box)
 	_zona = _zona.grow(0.3)
 	var z := ZonaLuce.nuova(&"interni", _zona)
@@ -105,14 +107,16 @@ func _regola_luci() -> void:
 		if cls == "LuceEmergenza":
 			# Pozze di rosso raccolte attorno alla lampada: il resto della parete resta buio.
 			n.set(&"colore", colore_emergenza)
-			n.set(&"energia", energia_emergenza)
-			n.set(&"portata", portata_emergenza)
+			var en: float = n.get_meta(&"kit_energia", energia_emergenza)
+			var po: float = n.get_meta(&"kit_portata", portata_emergenza)
+			n.set(&"energia", en)
+			n.set(&"portata", po)
 			n.set(&"energia_nebbia", 0.7)
 			for l in n.find_children("*", "OmniLight3D", true, false):
 				var o := l as OmniLight3D
 				o.light_color = colore_emergenza
-				o.light_energy = energia_emergenza
-				o.omni_range = portata_emergenza
+				o.light_energy = en
+				o.omni_range = po
 				o.omni_attenuation = 1.8
 				o.light_specular = 0.5
 				RegiaLuce.ruolo(o, &"contro")
@@ -163,6 +167,8 @@ func _libera_luci_dalle_plafoniere() -> void:
 			if mi.mesh == null:
 				continue
 			var b := mi.global_transform * mi.get_aabb()
+			if luce.has_meta(&"kit_ombre"):
+				continue      # la lanterna dei pesci: è la latta bucata a fare le ombre
 			if b.size.length() < 4.0 and b.grow(0.12).has_point(p):
 				mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 				fondo = minf(fondo, b.position.y)

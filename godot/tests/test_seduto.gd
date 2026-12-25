@@ -54,6 +54,7 @@ func _run() -> void:
 	casa = get_tree().current_scene.get_node(^"Fiume")
 	fl = casa.get_node(^"FiumeLento")
 	fl.squalo_attivo = false
+	casa.ninna.attiva = false      # (sdraiati con lei: test_ninna_nanna)
 	GameState.imposta_luci(GameState.Luci.BLACKOUT)
 	for i in 3:
 		(fl.get_node("Paratia%d" % (i + 1)) as ParatiaFiume).a_destra = false

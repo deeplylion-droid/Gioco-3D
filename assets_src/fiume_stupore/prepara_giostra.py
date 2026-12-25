@@ -16,6 +16,10 @@ SPEC = {
     'letto_ciambella': (1.25, 'y', 8000, 1024),
     'lampada_wood': (0.9, 'x', 5000, 512),
     'barattolo_luce': (0.26, 'x', 2500, 512),
+    'jilly_ombrelli': (2.1, 'z', 12000, 1024),
+    'piscinetta': (1.5, 'x', 5000, 1024),
+    'tavola_colazione': (2.6, 'x', 9000, 1024),
+    'sole_cartone': (1.5, 'x', 2000, 1024),
 }
 
 

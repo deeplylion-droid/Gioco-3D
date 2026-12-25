@@ -61,7 +61,7 @@ static func avvia(albero: SceneTree, poi := "") -> LettoreSpot:
 
 func _ready() -> void:
 	# le cose delle altre squadre, a zona pronta (innesti/LEGGIMI.md)
-	Innesti.monta.call_deferred(self, &"spot")
+	Innesti.monta_dopo(self, &"spot")
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	_dati = JSON.parse_string(FileAccess.get_file_as_string(INQUADRATURE))
 	if video == null and ResourceLoader.exists(VIDEO):
