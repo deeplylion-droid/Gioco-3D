@@ -86,11 +86,9 @@ func _costruisci() -> void:
 	struttura.name = "Struttura"
 	add_child(struttura)
 	struttura.costruisci()
-	await _pausa()
-	_acque()
-	_gommoni()
-	await _pausa()
-	_casse()
+	await _acque()
+	await _gommoni()
+	await _casse()
 	grata = GrataShow.new()
 	grata.name = "GrataB"
 	grata.position = Vector3(-9.25, -3.0, -6.0)
@@ -102,6 +100,7 @@ func _costruisci() -> void:
 	argano.position = Vector3(-0.62, 0.33, -0.55)
 	add_child(argano)
 	argano.girato.connect(_su_argano)
+	await _pausa()
 	campane = CampaneShow.new()
 	campane.name = "Campane"
 	add_child(campane)
@@ -147,6 +146,7 @@ func _costruisci() -> void:
 	galleggio.zona = self
 	galleggio.gommoni = gommoni
 	add_child(galleggio)
+	await _pausa()
 	luci = LuciShow.new()
 	luci.name = "jilly_luci"        # (escluso dal 40% delle luci bianche: luci_bianche.gd)
 	luci.zona = self
@@ -155,7 +155,10 @@ func _costruisci() -> void:
 	arredo = ArredoShow.new()
 	arredo.name = "Arredo"
 	arredo.zona = self
+	arredo.a_pezzi = costruzione_a_pezzi
 	add_child(arredo)
+	if costruzione_a_pezzi:
+		await arredo.costruisci()
 	await _pausa()
 	pubblico = PubblicoCartone.new()
 	pubblico.name = "Pubblico"
@@ -225,6 +228,7 @@ func _acque() -> void:
 		w.bottom = y + float(a[3])
 		w.level = y + ReteShow.PELO
 		acque[a[0]] = w
+		await _pausa()
 		var v := WaterVolume.new()
 		v.name = "Volume" + a[0]
 		add_child(v)
@@ -268,6 +272,7 @@ func _gommoni() -> void:
 		g.dove = ReteShow.ORMEGGI[i]
 		add_child(g)
 		gommoni.append(g)
+		await _pausa()
 		# la piastra e l'anello nel muro
 		var ferro := StandardMaterial3D.new()
 		ferro.albedo_color = Color(0.3, 0.28, 0.26)
@@ -293,6 +298,7 @@ func _casse() -> void:
 		k.basis = Basis.looking_at(-verso.normalized(), Vector3.UP)
 		k.premuta.connect(func(n: String): rete.suona(n))
 		casse[c[0]] = k
+		await _pausa()
 
 
 func _barriere() -> void:

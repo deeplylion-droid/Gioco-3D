@@ -38,6 +38,25 @@ static func sfera(parent: Node, r: float, pos: Vector3, material: Material, nome
 	return _metti(parent, mesh, pos, material, nome)
 
 
+## La stessa mesh con al massimo [param tetto] triangoli per superficie (il LOD più fine che ci sta), per chi ne mette tante
+## copie: un MultiMesh sceglie un dettaglio solo per tutte.
+static func leggera(src: Mesh, tetto: int) -> ArrayMesh:
+	var im := ImporterMesh.new()
+	for s in src.get_surface_count():
+		im.add_surface(Mesh.PRIMITIVE_TRIANGLES, src.surface_get_arrays(s), [], {}, src.surface_get_material(s))
+	im.generate_lods(60.0, 25.0, [])
+	var out := ArrayMesh.new()
+	for s in im.get_surface_count():
+		var arr := im.get_surface_arrays(s)
+		for k in im.get_surface_lod_count(s):
+			if (arr[Mesh.ARRAY_INDEX] as PackedInt32Array).size() / 3 <= tetto:
+				break
+			arr[Mesh.ARRAY_INDEX] = im.get_surface_lod_indices(s, k)
+		out.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arr)
+		out.surface_set_material(s, src.surface_get_material(s))
+	return out
+
+
 static func _metti(parent: Node, mesh: Mesh, pos: Vector3, material: Material, nome: String) -> MeshInstance3D:
 	var mi := MeshInstance3D.new()
 	mi.mesh = mesh

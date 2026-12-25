@@ -28,8 +28,8 @@ func _run() -> void:
 		v.add_child(b)
 		# in piedi nelle prime due file, davanti ai sedili, girati verso il palco
 		var fila := i % 2
-		b.position = Vector3(-3.4 + i * 0.95 + rng.randf_range(-0.12, 0.12), StrutturaShow.FILA_H * (fila + 1), StrutturaShow.TRIBUNA_Z + fila * StrutturaShow.FILA_P + 0.35)
-		b.rotation.y = PI + rng.randf_range(-0.15, 0.15)
+		b.position = Vector3(-1.75 + i * 0.5 + rng.randf_range(-0.12, 0.12), StrutturaShow.FILA_H * (fila + 1), StrutturaShow.TRIBUNA_Z + fila * StrutturaShow.FILA_P + 0.35)
+		b.rotation.y = (PI if CHI[i] == "bambino_agnello" else 0.0) + rng.randf_range(-0.15, 0.15)
 		b.set_process(false)
 		b.set_physics_process(false)
 		for ap in b.find_children("*", "AnimationPlayer", true, false):
@@ -41,17 +41,17 @@ func _run() -> void:
 	var l := SpotLight3D.new()
 	l.position = Vector3(0.5, 2.4, 6.0)
 	l.spot_range = 24.0
-	l.spot_angle = 40.0
+	l.spot_angle = 30.0
 	l.light_color = Color(1.0, 0.93, 0.82)
-	l.light_energy = 14.0
+	l.light_energy = 16.0
 	l.shadow_enabled = true
 	v.add_child(l)
 	l.look_at(v.to_global(Vector3(0, 1.2, 18.0)), Vector3.UP)
 	var cam := Camera3D.new()
-	cam.fov = 30.0
+	cam.fov = 62.0
 	v.add_child(cam)
-	cam.position = Vector3(0.3, 1.9, 4.8)
-	cam.look_at(v.to_global(Vector3(0.0, 1.55, 18.0)), Vector3.UP)
+	cam.position = Vector3(0.25, 1.75, 13.0)
+	cam.look_at(v.to_global(Vector3(-0.1, 1.45, 18.0)), Vector3.UP)
 	cam.current = true
 	for i in 12:
 		await get_tree().process_frame
