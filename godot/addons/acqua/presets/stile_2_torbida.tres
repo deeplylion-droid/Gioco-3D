@@ -14,6 +14,7 @@ wave_strength_b = 0.05
 wave_speed = 0.02
 refraction_strength = 0.12
 reflection_strength = 2.6
+riflesso_alto = 0.7
 reflection_stretch = 0.012
 foam_color = Color(0.62, 0.64, 0.56, 1)
 foam_shore_amount = 0.5
