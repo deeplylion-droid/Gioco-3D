@@ -112,9 +112,7 @@ func _prova() -> void:
 	print("Qualità automatica: %s (%s)" % [scelto, str(esiti)])
 	if sveglia:
 		Dissolvenza.di(get_tree()).chiudi_occhi()
-		for i in maxi(_frame_assestamento, 2):
-			await get_tree().process_frame
-		Interfaccia.svegliati(get_tree())
+		Interfaccia.svegliati(get_tree(), maxi(_frame_assestamento, 2))
 	elif giocatore_fermato and is_instance_valid(GameState.player) and not GameState.player.input_enabled:
 		GameState.player.input_enabled = true
 	if not sveglia and Dissolvenza.presente(get_tree()):
