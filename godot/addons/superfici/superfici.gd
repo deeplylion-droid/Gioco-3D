@@ -75,7 +75,7 @@ const RICETTE := {
 	"legno_panca": {"strato": "legno", "tinta": Color(0.24, 0.17, 0.12), "lucido": 0.1},
 	# tecnici
 	"lamiere_rivettate": {"strato": "vernice", "tinta": Color(0.34, 0.33, 0.32), "lucido": 0.04, "pannelli": true, "ferro_sparso": 0.75},
-	"cemento_bagnato": {"strato": "cemento", "tinta": Color(0.29, 0.28, 0.27), "lucido": -0.42, "ferro_sparso": 0.72, "strato_ferro": 1, "tinta_ferro": Color(0.42, 0.22, 0.12)},
+	"cemento_bagnato": {"strato": "cemento", "tinta": Color(0.29, 0.28, 0.27), "lucido": -0.42, "ferro_sparso": 0.62, "strato_ferro": 1, "tinta_ferro": Color(0.42, 0.22, 0.12)},
 	"piastrelle_muro": {"strato": "mattonelle_12", "tinta": Color(0.40, 0.40, 0.32), "fuga": Color(0.15, 0.15, 0.13), "rotte": 0.08,
 			"mancanti": 0.006, "rimesse": 0.34, "tinta_rimesse": Color(0.17, 0.18, 0.15), "inclina": 0.032},
 	"pavimento_bagnato": {"strato": "mattonelle_12", "tinta": Color(0.27, 0.29, 0.28), "fuga": Color(0.13, 0.13, 0.12), "lucido": 0.02, "rotte": 0.09,
@@ -528,6 +528,12 @@ static func bordi(a: Array) -> Array:
 			for j in 4:
 				ta[i * 4 + j] = da[I[i] * 4 + j]
 		out[Mesh.ARRAY_TANGENT] = ta
+	# (gli indici ci sono sempre, anche se sono in fila: chi taglia i muri li legge)
+	var fila := PackedInt32Array()
+	fila.resize(I.size())
+	for i in I.size():
+		fila[i] = i
+	out[Mesh.ARRAY_INDEX] = fila
 	return out
 
 

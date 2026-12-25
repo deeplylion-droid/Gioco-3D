@@ -110,11 +110,24 @@ func _oggetti() -> void:
 	_v((r.get_child(0) as MeshInstance3D).get_active_material(0) is StandardMaterial3D, "alla cottura l'oggetto torna col suo materiale")
 	Superfici.fine_cottura(tolti)
 	_v((r.get_child(0) as MeshInstance3D).get_active_material(0) == o, "e dopo la cottura si riveste")
-	var w := weakref(o)
+	var w: WeakRef = weakref(o)
 	o = null
 	tolti.clear()
 	r.free()
 	_v(w.get_ref() == null, "gli oggetti di una zona chiusa non restano in memoria")
+	# chi apre un vano in un muro con la pelle: il muro resta, col buco e con gli spigoli
+	var muro := Superfici.scatola(Vector3(4, 3, 0.2))
+	var bucato := UscitaShow.togli(muro, AABB(Vector3(-0.5, -1.0, -0.5), Vector3(1, 2, 1)))
+	var spazio := func(m2: ArrayMesh) -> float:
+		var b: Array = m2.surface_get_arrays(0)
+		var tot := 0.0
+		for i in range(0, (b[Mesh.ARRAY_INDEX] as PackedInt32Array).size(), 3):
+			var p: PackedVector3Array = b[Mesh.ARRAY_VERTEX]
+			var q: PackedInt32Array = b[Mesh.ARRAY_INDEX]
+			tot += (p[q[i + 1]] - p[q[i]]).cross(p[q[i + 2]] - p[q[i]]).length() * 0.5
+		return tot
+	_v(bucato.get_surface_count() == 1 and absf(spazio.call(muro) - spazio.call(bucato) - 4.0) < 0.01, "un vano di 1 x 2 m toglie 4 m2 (due facce)")
+	_v(bucato.get_surface_count() == 1 and bucato.surface_get_arrays(0)[Mesh.ARRAY_CUSTOM0] != null, "il muro col vano tiene gli spigoli")
 
 
 func _cresce() -> void:
