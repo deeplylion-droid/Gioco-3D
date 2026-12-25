@@ -196,7 +196,13 @@ func _disegna() -> void:
 		mi.material_override = _materiali[i]
 		mi.scale = Vector3.ONE * 0.6
 		sv.add_child(mi)
+		var t_m := Time.get_ticks_msec()
 		await _passi_ombre()
+		if _tempi:
+			var m := _materiali[i]
+			var sh: Shader = (m as ShaderMaterial).shader if m is ShaderMaterial else null
+			print("riscaldamento %d: %d ms %s %s" % [i, Time.get_ticks_msec() - t_m, m.resource_path if m.resource_path else m.resource_name,
+					sh.resource_path if sh else ""])
 		if not is_inside_tree():
 			return
 		mi.queue_free()
@@ -221,21 +227,31 @@ func _disegna() -> void:
 		return
 	# gli effetti che compaiono solo con un evento a metà partita (ritocco "scatti" dell'utente del 4 novembre, scelta A;
 	# tests/sonda_primo_uso_effetti.gd): il gorgo dello scarico, il vapore e le medusine, coi loro nodi veri
+	if _tempi:
+		print("riscaldamento a %d ms: _disegna_effetti" % Time.get_ticks_msec())
 	await _disegna_effetti(sv)
 	if not is_inside_tree():
 		return
 	# le scene campione delle squadre (res://riscaldamento/<squadra>/*.tscn)
+	if _tempi:
+		print("riscaldamento a %d ms: _disegna_scene_campione" % Time.get_ticks_msec())
 	await _disegna_scene_campione(sv)
 	if not is_inside_tree():
 		return
+	if _tempi:
+		print("riscaldamento a %d ms: _disegna_campioni_schermo" % Time.get_ticks_msec())
 	await _disegna_campioni_schermo(sv)
 	if not is_inside_tree():
 		return
 	# lei dietro gli oblò (mascotte, 25 ottobre) con l'oblò vero: le sue mesh con lo scheletro (le ossa cambiano il
 	# formato dei vertici: la sfera non basta) e quelle dell'oblò (piastra, vetro, vasca), un pezzo per volta
+	if _tempi:
+		print("riscaldamento a %d ms: _disegna_oblo" % Time.get_ticks_msec())
 	await _disegna_oblo(sv)
 	if not is_inside_tree():
 		return
+	if _tempi:
+		print("riscaldamento a %d ms: _disegna_lancia" % Time.get_ticks_msec())
 	await _disegna_lancia(sv)
 	if not is_inside_tree():
 		return
