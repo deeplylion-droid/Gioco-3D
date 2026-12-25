@@ -34,6 +34,9 @@ uniform float tentacoli = 0.0;              // ampiezza (m)
 uniform float allunga = 0.0;                // nell'ombra: di quanto escono di più (1: il doppio)
 uniform float bozzi = 0.0;                  // ampiezza (m)
 
+// seduto su un ripiano (quota nel mondo): la coda ci resta schiacciata sotto invece di reggerlo (ParetePeluche). -1000: niente
+uniform float siede_su = -1000.0;
+
 group_uniforms faccia_di_cera;
 // La faccia del cubo (FacciaCera): -1 quella cotta nella texture; 0..7 una delle otto a pastello, sopra la piastrella pulita.
 uniform int faccia = -1;
@@ -78,6 +81,11 @@ void vertex() {
 		VERTEX = (inverse(MODEL_MATRIX) * vec4(w + mosso, 1.0)).xyz;
 	}
 	corpo = transpose(mat3(normalize(MODEL_MATRIX[0].xyz), normalize(MODEL_MATRIX[1].xyz), normalize(MODEL_MATRIX[2].xyz))) * (w - base);
+	if (siede_su > -999.0) {
+		vec3 q = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
+		q.y = max(q.y, siede_su);
+		VERTEX = (inverse(MODEL_MATRIX) * vec4(q, 1.0)).xyz;
+	}
 }
 
 void fragment() {
