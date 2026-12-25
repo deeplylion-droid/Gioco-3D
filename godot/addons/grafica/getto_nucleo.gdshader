@@ -32,6 +32,10 @@ void fragment() {
 	float l = UV.y;   // scorre con l'acqua (nascita del pezzetto)
 	float vis = COLOR.a;
 	float rotto = clamp(1.0 - vis, 0.0, 1.0);
+	// una corda che si strozza: appena uscita è piena, poi trema, poi si fa a perle (un filo d'acqua si spezza così)
+	float onda = 0.5 + 0.5 * sin(l * 15.0 + 2.2 * noise(vec2(l * 1.3, 5.0)));
+	float strozza = 1.0 - smoothstep(0.3, 0.95, rotto) * 0.55 * onda;
+	x /= strozza;
 	// Fili: tante vene sottili e lunghe che corrono col getto e si intrecciano piano, a due grane.
 	float storto = (noise(vec2(l * 0.8, 3.0)) - 0.5) * 0.7 + (noise(vec2(l * 2.7, 11.0)) - 0.5) * 0.3 * turbolenza;
 	float f1 = noise(vec2(x * 5.0 + storto * 3.0, l * 0.55));
@@ -41,7 +45,7 @@ void fragment() {
 	float turb = (vene - 0.5) * 2.0 * turbolenza;
 	float xr = clamp(x + storto * 0.12, -1.0, 1.0);
 	vec3 side = normalize(TANGENT);
-	vec3 n = normalize(side * (xr + turb * 0.75) + VIEW * sqrt(max(1.0 - xr * xr, 0.03)));
+	vec3 n = normalize(side * (xr + turb * 0.38) + VIEW * sqrt(max(1.0 - xr * xr, 0.03)));
 	NORMAL = n;
 	float fres = pow(1.0 - clamp(dot(n, VIEW), 0.0, 1.0), 3.0);
 	// Il bordo non e' una riga: i fili di fuori si staccano, sempre di piu' lontano dalla lancia.
@@ -49,18 +53,24 @@ void fragment() {
 	float bordo = 1.0 - smoothstep(0.62, 0.95, abs(x) + frangia);
 	// Il cuore e' pieno e bianco d'aria; ai lati si vede attraverso.
 	float cuore = exp(-x * x * 5.0);
-	float schiuma = clamp(smoothstep(0.56, 0.78, vene + rotto * 0.45 + bianco_base + cuore * 0.1), 0.0, 1.0);
+	float schiuma = clamp(smoothstep(0.62, 1.0, vene * 0.85 + rotto * 0.5 + bianco_base), 0.0, 1.0);
 	vec2 off = n.xy * rifrazione * (1.0 - abs(xr));
 	vec3 dietro = textureLod(schermo, SCREEN_UV + off, 1.5 * schiuma).rgb;
-	ALBEDO = mix(colore.rgb * 0.12, colore.rgb * 0.35 + vec3(0.5), schiuma);
+	// (l'acqua limpida non ha un colore suo sotto la luce: solo la schiuma è bianca. Con l'azzurro sembrava vernice)
+	ALBEDO = mix(colore.rgb * (bagliore > 0.5 ? 0.12 : 0.0), colore.rgb * 0.2 + vec3(0.5), schiuma);
 	vec3 intorno = textureLod(schermo, SCREEN_UV, 5.5).rgb;
-	EMISSION = (dietro * mix(1.0, 0.3, schiuma) + intorno * (1.6 * schiuma + 1.2 * fres + 0.4 * cuore)) * colore.rgb;
-	EMISSION += colore.rgb * bagliore * (0.3 + 0.7 * fres + 0.9 * schiuma + 0.5 * cuore);
+	// (il vetro lascia passare il colore di quello che c'è dietro; la tinta dell'acqua è un velo)
+	vec3 velo = mix(vec3(1.0), colore.rgb, bagliore > 0.5 ? 1.0 : 0.35);
+	float cresta = smoothstep(0.60, 0.80, f3 * 0.55 + f2 * 0.45);
+	EMISSION = (dietro * mix(1.05, 0.35, schiuma) + intorno * (2.2 * schiuma + 3.2 * fres + 3.0 * cresta + 0.5)) * velo;
+	EMISSION += colore.rgb * (bagliore > 0.5 ? bagliore * (0.3 + 0.7 * fres + 0.9 * schiuma + 0.5 * cuore)
+			// la chiara è vetro: la luce propria sta sui bordi e nella schiuma, dentro si vede attraverso
+			: bagliore * (0.12 + 1.6 * fres + 2.2 * cresta + 1.4 * schiuma));
 	ROUGHNESS = mix(0.03, 0.35, schiuma);
 	SPECULAR = 1.0;
 	METALLIC = 0.0;
 	BACKLIGHT = colore.rgb * 0.4 * schiuma;
 	// Lontano si apre in fili separati, non sbiadisce tutto insieme.
-	float erosione = smoothstep(rotto * 0.75 - 0.12, rotto * 0.75 + 0.16, vene + cuore * 0.15);
-	ALPHA = clamp(mix(0.45, 1.0, max(fres, schiuma)) * opacita * bordo * erosione * min(vis * 3.0, 1.0), 0.0, 1.0);
+	float erosione = smoothstep(rotto * 0.72 - 0.14, rotto * 0.72 + 0.2, vene + cuore * 0.15 + (0.5 - onda) * 0.5 * rotto);
+	ALPHA = clamp(mix(0.55, 1.0, max(max(fres, schiuma), cresta)) * opacita * bordo * erosione * min(vis * 3.0, 1.0), 0.0, 1.0);
 }
