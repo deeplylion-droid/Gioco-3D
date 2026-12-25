@@ -11,6 +11,7 @@ var giocatore: Player
 var raggio := 22.0
 var _prima := {}
 var _accese := {}
+var _messa := {}   # come l'ha lasciata accendi()
 var _albero: SceneTree
 ## Nodi (e i loro figli) da non spegnere mai.
 var sempre: Array[Node] = []
@@ -20,8 +21,10 @@ func carica(albero: SceneTree, parti: Array, scena := SALA, spegni := true) -> N
 	_albero = albero
 	radice = Node3D.new()
 	radice.name = "SalaAPezzi"
-	if spegni:
-		albero.node_added.connect(_aggiunto)
+	# Finché si carica non si disegna niente, ma ogni mesh tiene il suo `visible`: così quello che il gioco nasconde nel suo
+	# _ready (i segnaposto, come acqua_lavapiedi) resta nascosto. (Prima si spegneva ogni mesh appena entrava, e accendi()
+	# riaccendeva anche i segnaposto: 25 dicembre, il «rettangolo bianco» dei lavapiedi.)
+	radice.visible = not spegni
 	var tutta := (load(scena) as PackedScene).instantiate()
 	var look: LookSala = null
 	for percorso in parti:
@@ -71,13 +74,6 @@ static func _globale(n: Node3D, tutta: Node) -> Transform3D:
 	return tr
 
 
-func _aggiunto(n: Node) -> void:
-	if n is GeometryInstance3D and radice and radice.is_ancestor_of(n) and not _accese.has(n) and _spegnibile(n):
-		if not _prima.has(n):
-			_prima[n] = (n as GeometryInstance3D).visible
-		(n as GeometryInstance3D).visible = false
-
-
 func _spegnibile(n: Node) -> bool:
 	if giocatore and is_instance_valid(giocatore) and giocatore.is_ancestor_of(n):
 		return false
@@ -98,15 +94,18 @@ func accendi(da: Vector3, a: Vector3) -> int:
 				g.visible = _prima[g]
 				_prima.erase(g)
 			continue
-		if not _prima.has(g):
+		# la prima volta com'è; dopo, se il gioco l'ha accesa o spenta nel frattempo, vale quello che ha deciso il gioco
+		if not _prima.has(g) or g.visible != _messa.get(g, g.visible):
 			_prima[g] = g.visible
 		var box := g.global_transform * g.get_aabb()
 		var vicino := box.grow(raggio).has_point(da) or box.grow(raggio).has_point(a)
 		var vuole: bool = _prima[g] and vicino
 		g.visible = vuole
+		_messa[g] = vuole
 		if vuole:
 			_accese[g] = true
 			n_accese += 1
 		else:
 			_accese.erase(g)
+	radice.visible = true
 	return n_accese
