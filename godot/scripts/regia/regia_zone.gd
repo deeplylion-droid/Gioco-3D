@@ -174,7 +174,7 @@ func _fiume() -> void:
 	_girate(&"fiume_teste", teste, 3.5, 16.0)
 	_girate(&"fiume_festa", festa, 3.5, 16.0, 180.0)
 	# (altoparlante e pappagallo: nel fiume di oggi non ci sono, i loro due suoni aspettano un oggetto; spenti in eventi.json)
-	if _nuovo(&"fiume_scatolone") and _prove > 1:
+	if _nuovo(&"fiume_scatolone"):
 		var p := _punto(&"fiume_scatolone", Vector3.ZERO, 0.0, 80.0)
 		p.dietro = 7.0
 		p.suono = &"tonfo_acqua_lontano"

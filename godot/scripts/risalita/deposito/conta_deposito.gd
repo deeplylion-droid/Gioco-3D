@@ -64,7 +64,7 @@ func _ready() -> void:
 
 func _physics_process(_delta: float) -> void:
 	var p := GameState.player
-	if _finita or p == null or not is_instance_valid(p) or GameState.is_dying or tessera == null:
+	if _finita or p == null or not is_instance_valid(p) or GameState.is_dying or not is_instance_valid(tessera):
 		return
 	var q := p.global_position
 	var giu := q.y < DepositoPremi.SOFFITTO
