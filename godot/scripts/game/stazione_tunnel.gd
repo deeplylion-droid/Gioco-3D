@@ -26,7 +26,9 @@ const CP_DENTRO := 211.0
 const CP_FUORI := 224.0
 const PARATIA_S := 209.5
 ## Lei rientra nel canale di là dalla paratia, quando sei almeno a questa s.
-const RIENTRA_S := 211.0
+const RIENTRA_S := 212.5
+## Fin dove arriva lei davanti alla paratia (i tentacoli sono larghi).
+const DAVANTI_PARATIA := 205.5
 const RIPARTE_S := 224.0
 
 const Y := -30.0
@@ -81,6 +83,8 @@ var _manopola: Node3D
 var _alghe: ShaderMaterial
 var _tratto := 0
 var _alone: MeshInstance3D
+var _luce_collo: OmniLight3D
+var _plafoniera: MeshInstance3D
 var _appello: QuadroAppello
 ## La porta stagna: dov'è e dove va (0 chiusa, 1 aperta).
 var _porta_ora := 0.0
@@ -197,7 +201,7 @@ func _guscio() -> void:
 		sala._tri(pav, [centro, bordo(a, 0.0), bordo(b, 0.0)], Vector3.UP)
 		facce.append_array(PackedVector3Array([centro, bordo(a, 0.0), bordo(b, 0.0)]))
 		var q := [bordo(a, 0.0), bordo(b, 0.0), bordo(b, PARAPETTO), bordo(a, PARAPETTO)]
-		sala._quad(mos, q, fa)
+		_liscio(mos, q, [-normale(a), -normale(b), -normale(b), -normale(a)])
 		sala._facce_quad(facce, [bordo(a, 0.0), bordo(b, 0.0), bordo(b, IMPOSTA), bordo(a, IMPOSTA)])
 		# il davanzale: largo 24 cm, spesso 5
 		var d0 := [bordo(a, PARAPETTO, -0.24), bordo(b, PARAPETTO, -0.24), bordo(b, PARAPETTO, 0.16), bordo(a, PARAPETTO, 0.16)]
@@ -295,6 +299,29 @@ func _colli() -> void:
 	_mesh(pav, "struttura_colli_pavimento", sala.mat_graniglia)
 	_del_mare(gus, "struttura_guscio_colli", "guscio")
 	sala._corpo(self, facce)
+	# una plafoniera a filo del soffitto in fondo al collo: da fuori la bocca bassa è accesa da dietro. Muore con la grata.
+	_plafoniera = MeshInstance3D.new()
+	_plafoniera.name = "PlafonieraCollo"
+	var pm := BoxMesh.new()
+	pm.size = Vector3(0.22, 0.04, 0.7)
+	_plafoniera.mesh = pm
+	_plafoniera.material_override = sala._mat_plafoniera()
+	add_child(_plafoniera)
+	_plafoniera.position = Vector3(-0.42, Y + ENTRA_ALTA - 0.02, 65.63)
+	_luce_collo = OmniLight3D.new()
+	_luce_collo.name = "LuceCollo"
+	_luce_collo.light_color = Color(1.0, 0.80, 0.55)
+	_luce_collo.light_energy = 2.2
+	_luce_collo.omni_range = 5.0
+	_luce_collo.shadow_enabled = false
+	_luce_collo.light_volumetric_fog_energy = 0.25
+	add_child(_luce_collo)
+	_luce_collo.position = Vector3(-0.42, Y + ENTRA_ALTA - 0.22, 65.63)
+
+
+func _collo_acceso(si: bool) -> void:
+	_luce_collo.visible = si
+	_plafoniera.material_override = sala._mat_plafoniera() if si else sala._mat("globo_morto", Color(0.10, 0.10, 0.09), 0.35)
 
 
 ## Dieci costole dal davanzale alla cima, l'anello all'imposta, la cornice delle due aperture e i tiranti fino alla chiglia.
@@ -509,8 +536,16 @@ func _arredi() -> void:
 
 ## La quota del vetro della cupola sopra [param q].
 static func _soffitto(q: Vector3) -> float:
-	var k := pow((MX - q.x) / FONDA, 2.0) + pow((q.z - CZ) / LUNGA, 2.0)
-	return Y + IMPOSTA + (CIMA - IMPOSTA) * sqrt(maxf(1.0 - k, 0.0))
+	# (sui vetri veri, che sono piani fra una costola e l'altra, non sulla cupola ideale)
+	for i in 40:
+		for k in 8:
+			var p := [cupola(PI * i / 40.0, PI * k / 16.0), cupola(PI * (i + 1) / 40.0, PI * k / 16.0),
+					cupola(PI * (i + 1) / 40.0, PI * (k + 1) / 16.0), cupola(PI * i / 40.0, PI * (k + 1) / 16.0)]
+			for t: Array in [[0, 1, 2], [0, 2, 3]]:
+				var h: Variant = Geometry3D.ray_intersects_triangle(q, Vector3.UP, p[t[0]], p[t[1]], p[t[2]])
+				if h != null:
+					return (h as Vector3).y
+	return Y + CIMA
 
 
 func _fai_lanterna(dove: Vector3) -> void:
@@ -716,6 +751,10 @@ func _quadro_di_racconto() -> void:
 	_appello.name = "QuadroAppello"
 	_appello.secondi = LUCI - 0.1
 	add_child(_appello)
+	# (lo smalto rifletteva la lanterna come un disco bianco sul quinto disegno)
+	var smalto := _appello.get_node_or_null(^"Smalto") as MeshInstance3D
+	if smalto and smalto.material_override is StandardMaterial3D:
+		(smalto.material_override as StandardMaterial3D).metallic_specular = 0.12
 	_appello.position = QUADRO
 	_appello.rotation.y = -PI * 0.5            # (+Z guarda dentro la stazione)
 	var niente := PackedVector3Array()
@@ -937,6 +976,7 @@ func _chiudi() -> void:
 	_vai(&"grata")
 	_da_dentro = 0.0
 	Audio.suona(&"cancello_fine", Vector3(MX, Y + 0.6, 65.6), 2.0, 0.9)
+	_collo_acceso(false)
 	Audio.quadro(&"stazione", 1.2)
 	Lei.occupato(&"stazione", true)
 	if sala.mare:
@@ -1010,6 +1050,8 @@ func _riparti_forse(p: Player) -> void:
 	_porta_meta = 0.0
 	if sala.mare:
 		sala.mare.cose_affondano = true
+	if sala.mosse:
+		sala.mosse.seconda_fuga(true)
 	sala.insegui_da(maxf(sala._s_bersaglio - sala.distanza_max, RIENTRA_S))
 	sala.lei_riemersa.emit()
 
@@ -1031,10 +1073,12 @@ func riparti_da(s: float) -> bool:
 	_metti_porta(0.0)
 	if s < CP_DENTRO - 1.0:
 		_metti_grata(0.0)
+		_collo_acceso(true)
 		_luce(1.0)
 		_vai(&"fuori")
 		return false
 	_metti_grata(1.0)
+	_collo_acceso(false)
 	if s < CP_DENTRO + 1.0:
 		_luce(1.0)
 		_vai(&"silenzio")

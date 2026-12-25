@@ -1016,7 +1016,7 @@ func _crea_contorno() -> void:
 		cera.emission_operator = BaseMaterial3D.EMISSION_OP_MULTIPLY
 		cera.emission_energy_multiplier = 0.55
 		segno.material_override = cera
-	OrmeBagnate.fila(_contorno, Vector3(-1.45, 0.0, 0.36), Vector3(-5.3, 0.0, 0.36))
+	OrmeBagnate.fila(_contorno, Vector3(-1.45, -0.002, 0.36), Vector3(-5.3, -0.002, 0.36))
 
 
 func _rimetti_tetti(tutti: bool) -> void:

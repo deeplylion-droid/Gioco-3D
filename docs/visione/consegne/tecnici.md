@@ -100,7 +100,7 @@ rosa: il rosa è solo di lei, e si impara prima quale seguire. Dal magazzino spa
 ## Il deposito dei premi, tappa 2
 Sei scatti: `docs/visione/scatti/tecnici/deposito.jpg`.
 
-**La sala dei premi.** Un paradiso: in faccia a chi entra 40 agnellini grandi, lui fra loro (`ParetePeluche`, di bambini-squalo), scaffali di peluche piccoli
+**La sala dei premi.** Un paradiso: in faccia a chi entra 44 agnellini grandi, lui fra loro (`ParetePeluche`, di bambini-squalo), scaffali di peluche piccoli
 in otto colori fino al soffitto, la macchinetta con la pinza che pesca da sola, i palloni nella rete, tre file di lampadine calde. Lei è solo il rosa che
 sale dal boccaporto. Trovato lui, i peluche davanti al buco cadono ai lati e l'agnellino corre nel covo. **Il covo.** Ventuno tessere con una faccia a
 pastello, il ventiduesimo gancio vuoto, otto prove di te sempre di spalle, il foglio con le due regole della conta. Un getto sulla paletta e la tua
@@ -126,13 +126,12 @@ Scatti: `docs/visione/scatti/tecnici/tappa3.jpg` (gli stivaletti al preset basso
 - Tetto delle luci della sala pompe da 32 a 33, da confermare; `terra_3` non fa più ombra.
 
 ## Dopo la tappa 3: la serranda, l'argano, la parete
-Scatti: `docs/visione/scatti/tecnici/parete_peluche.jpg` (sopra intera, sotto aperta).
 - **Nessuno resta chiuso davanti alla serranda** (`tests/squadre/tecnici/test_serranda_mai_chiusa.gd`): salvataggi 0.6.1 e 0.7.0, partenze con F9,
   deposito che non arriva (dopo 25 s il lettore prende la tessera e basta). Oltre la porta dell'infermeria, se la tessera manca, si rimette.
 - **L'argano si gira**: un E, e gira finché gli si resta accanto. Undici secondi in tutto, un rumore ogni mezzo secondo. Andando a nascondersi la cabina
   aspetta dov'è. Di solito non basta una conta.
 - **Lei prende davvero**: riemerge dal lato del boccaporto più vicino al giocatore. Prima restava al centro e non ci arrivava mai. Si riparte dal covo con la tessera.
-- **La parete** ha le regole nuove di bambini-squalo: occhi spenti dopo che ci si volta; se ci si allontana, lui se ne va da solo e il buco è già aperto.
-  In tutti e due i casi il covo si apre (`SalaPremi._apri`). Caselle da 64 x 106 cm: in quelle di prima (52 x 80) teste e orecchie entravano nei ripiani.
+- **La parete** è quella di bambini-squalo (regole nuove e caselle a misura). La strada in cui lui se ne va da solo, dalla parete al covo, è provata a piedi
+  in `test_deposito`.
 - **Raccordo**: la lampada rossa accanto alla porta delle rapide è 45 cm più alta, la porta le passava dentro.
 - **Posizionamento**: i fasci di luce (senza ombra, additivi, non illuminati) non contano come oggetti.

@@ -4,6 +4,7 @@ shader_type spatial;
 render_mode blend_mix, cull_disabled, depth_draw_never, shadows_disabled, specular_disabled;
 #include "res://addons/grafica/nave/nave_comune.gdshaderinc"
 uniform float quanto = 0.0;
+uniform sampler2D profondita : hint_depth_texture, repeat_disable, filter_nearest;
 uniform vec3 rosa = vec3(1.0, 0.45, 0.62);
 void vertex() {
 	float t = TIME;
@@ -27,6 +28,10 @@ void fragment() {
 	ALBEDO = c;
 	EMISSION = c * mix(vec3(0.16, 0.26, 0.27), rosa * 0.34, UV.x * UV.x) * (0.35 + 1.05 * schiuma) * volume;
 	ROUGHNESS = 0.45;
+	// dove tocca l'acqua o la banchina si sfa in schiuma: niente taglio dritto
+	vec4 dietro = INV_PROJECTION_MATRIX * vec4(SCREEN_UV * 2.0 - 1.0, texture(profondita, SCREEN_UV).r, 1.0);
+	float vicino = (VERTEX.z - dietro.z / dietro.w);
+	float tocca = smoothstep(0.0, 0.55, vicino + (gocce - 0.5) * 0.30);
 	float pieno = smoothstep(0.15, 0.38, f + 0.30 * bordo - 0.10 * UV.x);
-	ALPHA = clamp(pieno * smoothstep(0.02, 0.5, bordo) * testa * smoothstep(1.02, 0.72, UV.x + gocce * 0.16), 0.0, 0.96);
+	ALPHA = clamp(pieno * smoothstep(0.02, 0.5, bordo) * testa * smoothstep(1.02, 0.72, UV.x + gocce * 0.16) * tocca, 0.0, 0.96);
 }

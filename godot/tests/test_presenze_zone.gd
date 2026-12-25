@@ -119,7 +119,7 @@ func _run() -> void:
 	for q: Array in pa.peluche:
 		var v := pa.to_local(cam.global_position) - (q[0] as Vector3 + Vector3(0, 0.5, 0))
 		storti += 1 if absf(wrapf(atan2(v.x, v.z) - q[5] - q[1], -PI, PI)) > 0.08 else 0
-	check(pa.peluche.size() == 114 and storti == 0, "girato di là, %d guardano te" % (pa.peluche.size() - storti))
+	check(pa.peluche.size() == pa.colonne * pa.file and storti == 0, "girato di là, %d guardano te" % (pa.peluche.size() - storti))
 	check(not pa.spento and not pa.bambino.visible, "da lontano ha gli occhi accesi come gli altri")
 	var testa := pa.to_global(pa.posto(9, 1)) + Vector3.UP * 0.5
 	_occhi(testa + Vector3(0.2, 0.3, 1.2), testa)

@@ -9,6 +9,9 @@ signal morta
 @export var muore := true
 
 const AIUTO := 40.0
+const FORZA := 1.5
+const RETE := 16.0
+const ALTA := 0.60          # m, il lume sopra di lei
 const TURCHESE := Color(0.22, 0.95, 0.88)
 
 var spenta := false
@@ -56,6 +59,7 @@ func spegni(subito := false) -> void:
 		if not subito:
 			Audio.suona(&"neon_scintilla", _lampada.global_position, -4.0)
 			Audio.suona(&"nave_tic", _lampada.global_position, 0.0)
+	_tubi_morti(true)
 	if _latte:
 		_latte_piena = _latte.light_energy
 	_accendi_medusina()
@@ -72,6 +76,19 @@ func spegni(subito := false) -> void:
 	morta.emit()
 
 
+## Il tubo morto è vetro grigio: bianco com'è prendeva la rete della medusina e si specchiava nell'acqua come una macchia.
+func _tubi_morti(si: bool) -> void:
+	if _lampada == null:
+		return
+	var grigio: StandardMaterial3D = null
+	if si:
+		grigio = StandardMaterial3D.new()
+		grigio.albedo_color = Color(0.07, 0.08, 0.08)
+		grigio.roughness = 0.35
+	for m in _lampada.find_children("*tubi*", "MeshInstance3D", true, false):
+		(m as MeshInstance3D).material_override = grigio
+
+
 func _accendi_medusina() -> void:
 	if _vasca == null or _medusine:
 		return
@@ -80,9 +97,9 @@ func _accendi_medusina() -> void:
 	_medusine.vasca = _vasca
 	_medusine.numero = 1
 	_medusine.colori = PackedColorArray([TURCHESE])
-	_medusine.diametro = 0.085
-	_medusine.luminosita = 4.0
-	_medusine.luminosita_alone = 1.8
+	_medusine.diametro = 0.17
+	_medusine.luminosita = 7.0
+	_medusine.luminosita_alone = 0.8
 	_medusine.alone = 0.5
 	_medusine.attenuazione = 0.1
 	_medusine.spinta = 0.05
@@ -91,7 +108,8 @@ func _accendi_medusina() -> void:
 	_luce = OmniLight3D.new()
 	_luce.name = "LuceMedusina"
 	_luce.light_color = TURCHESE
-	_luce.light_energy = 2.2
+	_luce.light_energy = FORZA
+	_luce.light_specular = 0.0        # (il suo riflesso nell'acqua era una macchia bianca, e lei spariva)
 	_luce.omni_range = 5.5
 	_luce.omni_attenuation = 1.1
 	_luce.shadow_enabled = true
@@ -100,7 +118,7 @@ func _accendi_medusina() -> void:
 	_rete = SpotLight3D.new()
 	_rete.name = "ReteMedusina"
 	_rete.light_color = TURCHESE
-	_rete.light_energy = 6.0
+	_rete.light_energy = RETE
 	_rete.spot_range = 4.5
 	_rete.spot_angle = 58.0
 	_rete.spot_attenuation = 0.6
@@ -124,9 +142,9 @@ static func _caustiche() -> Texture2D:
 	for y in 256:
 		for x in 256:
 			var d := clampf(n.get_noise_2d(x, y) * 0.5 + 0.5, 0.0, 1.0)
-			var v := pow(1.0 - clampf(d * 1.55, 0.0, 1.0), 2.4)
+			var v := pow(1.0 - clampf(d * 1.75, 0.0, 1.0), 3.0) * 1.6
 			var r := Vector2(x - 128, y - 128).length() / 128.0
-			v = (0.10 + v * 1.0) * smoothstep(1.0, 0.55, r)
+			v = minf(1.0, 0.03 + v) * smoothstep(1.0, 0.55, r)
 			im.set_pixel(x, y, Color(v, v, v))
 	return ImageTexture.create_from_image(im)
 
@@ -139,13 +157,13 @@ func _nuota(delta: float, q: Vector3) -> void:
 		var ps := _medusine.posizioni()
 		if not ps.is_empty():
 			var m := ps[0]
-			_luce.global_position = _luce.global_position.lerp(m + Vector3(0, 0.22, 0), 0.12) if _luce.light_energy > 0.01 else m + Vector3(0, 0.22, 0)
-			_rete.global_position = Vector3(m.x, m.y + 0.02, m.z)
+			_luce.global_position = _luce.global_position.lerp(m + Vector3(0, ALTA, 0), 0.12) if _luce.light_energy > 0.01 else m + Vector3(0, ALTA, 0)
+			_rete.global_position = Vector3(m.x, m.y + 0.32, m.z)     # sopra il pelo: da sotto bruciava di bianco la schiuma
 			_rete.rotation = Vector3(PI / 2.0 + 0.05 * sin(_t * 0.9), 0.05 * sin(_t * 0.7), _t * 0.05)
 	if _luce:
 		var resp := 0.88 + 0.12 * sin(_t * 2.4)
-		_luce.light_energy = lerpf(_luce.light_energy, 2.2 * forza * resp, minf(1.0, delta * 5.0))
-		_rete.light_energy = lerpf(_rete.light_energy, 6.0 * forza * resp, minf(1.0, delta * 5.0))
+		_luce.light_energy = lerpf(_luce.light_energy, FORZA * forza * resp, minf(1.0, delta * 5.0))
+		_rete.light_energy = lerpf(_rete.light_energy, RETE * forza * resp, minf(1.0, delta * 5.0))
 	# chi non capisce non resta al buio: dopo 40 s fra la vaschetta e il tornello la lampada torna, al 30%
 	if q.x > 8.5 and q.x < 10.9 and q.z < -11.3 and q.z > -16.6:
 		_al_buio += delta
@@ -155,6 +173,7 @@ func _nuota(delta: float, q: Vector3) -> void:
 		for e in _lampada.get(&"_energie"):
 			en.append(float(e) * 0.3)
 		_lampada.set(&"_energie", en)
+		_tubi_morti(false)
 		_lampada.call(&"accendi", 0)
 
 

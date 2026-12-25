@@ -110,7 +110,9 @@ static func congedo() -> void:
 
 ## Chi continua si sveglia: gli occhi si aprono con un battito. Se è stato via, prima di aprirli ci sono le lune sul muro;
 ## fra le ciglia una macchia turchese scappa, sette passi scalzi, e un pastello rotola sul ferro.
-static func svegliati(albero: SceneTree) -> void:
+static func svegliati(albero: SceneTree, prima := 0) -> void:
+	for i in prima:
+		await albero.process_frame
 	var notti := int(GameState.riprende.get("notti", 0))
 	var di_riserva := bool(GameState.riprende.get("di_riserva", false))
 	GameState.riprende = {}

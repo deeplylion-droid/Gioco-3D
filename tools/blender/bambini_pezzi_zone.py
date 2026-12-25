@@ -1,5 +1,5 @@
 """Pezzi per le zone della 0.8.0, dai modelli già animati (bambini_zone.py):
-  peluche: godot/assets/models/bambini/zone/peluche_vicino.glb (7.000 triangoli) e peluche_lontano.glb (900), l'agnellino seduto, senza
+  peluche: godot/assets/models/bambini/zone/peluche_vicino.glb (14.000 triangoli) e peluche_lontano.glb (3.000), l'agnellino seduto, senza
            scheletro. COLOR.r = quanto il vertice segue la testa (0-1), COLOR.g = 1 sugli occhi (i due bottoni). Il gioco gira la testa nello shader
            (shaders/creature/peluche.gdshader) attorno a COLLO, scritto in peluche.json. Nessuna texture: usa quella di bambino_agnello_calmo.
   sagome:  godot/assets/models/bambini/zone/sagome_catena.png (512 x 512): il cubo vero visto dal lato mentre tira la catena (rosso) e in
@@ -12,6 +12,9 @@ from mathutils import Vector
 from mathutils.kdtree import KDTree
 QUI = os.path.dirname(os.path.abspath(__file__)); R = os.path.abspath(os.path.join(QUI, '..', '..')); B = R + '/godot/assets/models/bambini'
 OUT = B + '/zone'; os.makedirs(OUT, exist_ok=True)
+
+
+CODA = .135      # quanto è alta la coda sotto il sedere, nella posa 'seduto' (m)
 
 
 def apri(f, nome, clip, frame=0):
@@ -38,6 +41,9 @@ def peluche():
     # gli occhi: davanti, sulla testa, dove la texture è marrone scura e lucida fra le corna e il muso
     co = np.array([v.co for v in m.vertices]); testa = co[peso > .8]; z0, z1 = testa[:, 2].min(), testa[:, 2].max(); davanti = testa[:, 1].min()
     kd = KDTree(len(co)); [kd.insert(c, i) for i, c in enumerate(co)]; kd.balance()
+    # ci si siede sopra la coda: il corpo scende di CODA e la coda resta schiacciata sul ripiano, come in un peluche vero
+    for v in m.vertices: v.co.z = max(v.co.z - CODA, 0.0)
+    collo.z -= CODA; co = np.array([v.co for v in m.vertices]); testa = co[peso > .8]; z0, z1 = testa[:, 2].min(), testa[:, 2].max(); kd = KDTree(len(co)); [kd.insert(c, i) for i, c in enumerate(co)]; kd.balance()
     base = bpy.data.objects.new('peluche', m); bpy.context.scene.collection.objects.link(base); m.name = 'peluche'
     print('peluche: collo', [round(c, 3) for c in collo], 'testa z', round(z0, 3), round(z1, 3), 'davanti', round(davanti, 3), 'min z', round(co[:, 2].min(), 3))
     # i due bottoni, trovati una volta: il centro si misura sul colore
@@ -51,7 +57,7 @@ def peluche():
     for _ in range(5): C = Q[np.linalg.norm(Q - C, axis=1) < .06].mean(axis=0)
     r = float(np.percentile(np.linalg.norm(Q[np.linalg.norm(Q - C, axis=1) < .065][:, [0, 2]] - C[[0, 2]], axis=1), 85)); print('occhi', len(sc), 'di', len(c), C.round(3), 'raggio', round(r, 3))
     occhi = [((collo.x + s * C[0], C[1], C[2]), r) for s in (1, -1)]
-    for nome, tri in (('vicino', 7000), ('lontano', 900)):
+    for nome, tri in (('vicino', 14000), ('lontano', 3000)):
         o = base.copy(); o.data = m.copy(); o.name = o.data.name = 'peluche_' + nome; bpy.context.scene.collection.objects.link(o)
         # (il GLB ha i vertici doppi lungo le cuciture delle UV: senza risaldarli la mesh si strappa. Le UV stanno sugli spigoli e restano)
         bm = bmesh.new(); bm.from_mesh(o.data); bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=.0006); bm.to_mesh(o.data); bm.free()
@@ -69,7 +75,7 @@ def peluche():
         bpy.ops.export_scene.gltf(filepath=f'{OUT}/peluche_{nome}.glb', export_format='GLB', use_selection=True, export_yup=True, export_vertex_color='ACTIVE', export_materials='NONE', export_animations=False)
         print(nome, len(o.data.polygons), 'triangoli', os.path.getsize(f'{OUT}/peluche_{nome}.glb'), 'byte')
     g3 = lambda c: [round(float(c[0]), 4), round(float(c[2]), 4), round(float(-c[1]), 4)]
-    json.dump({'collo': g3(collo), 'occhi': [g3(P) for P, r in occhi], 'raggio_occhi': round(sum(r for P, r in occhi) / 2, 4), 'alto': round(float(co[:, 2].max()), 4), 'largo': round(float(np.ptp(co[:, 0])), 4), 'fondo': round(float(np.ptp(co[:, 1])), 4)}, open(OUT + '/peluche.json', 'w'), indent=1)
+    json.dump({'coda': CODA, 'collo': g3(collo), 'occhi': [g3(P) for P, r in occhi], 'raggio_occhi': round(sum(r for P, r in occhi) / 2, 4), 'alto': round(float(co[:, 2].max()), 4), 'largo': round(float(np.ptp(co[:, 0])), 4), 'fondo': round(float(np.ptp(co[:, 1])), 4)}, open(OUT + '/peluche.json', 'w'), indent=1)
 
 
 def sagome():

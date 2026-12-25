@@ -10,6 +10,8 @@ const QUOTE := {&"inizio": 5.0, &"pedana": 4.2, &"passata_a": 3.2, &"bivio": 1.8
 const DISCO := 3.9
 const PERNO := 12.0
 ## Che cosa si vede controluce nel lampo: la catena tesa, il bambino che la tira, il bambino in piedi con la catena rotta.
+const PASSERELLA_BASSA := 0.85    # dove poggia i piedi: le stesse quote della passerella in cielo_rapide.gdshaderinc
+const PASSERELLA_ALTA := 4.6
 const POSA_CATENA := 0.6
 const POSA_TIRA := 1.0
 const POSA_IN_PIEDI := 2.0
@@ -29,7 +31,7 @@ var _in_caduta := false
 var _lampo := 0.0
 var _tw_lampo: Tween
 var _luce_lampo: OmniLight3D
-var _sagoma := Vector4(3.1, -3.0, 0.0, -1.0)
+var _sagoma := Vector4(5.6, 0.0, 0.0, 1.0)      # w: +1, il busto va via dal sole (tira lui)
 
 
 func _ready() -> void:
@@ -124,8 +126,8 @@ func lampo(quanto: float, posa := 0.0) -> void:
 	_sagoma.z = posa if quanto > 0.0 else 0.0
 	# (in piedi non sta appeso al sole, che ormai è a terra: sta sulla passerella, alla quota di prima)
 	# (sempre sopra le rocce; in piedi più a sud e in alto, dove si vede anche dalla gola)
-	_sagoma.x = 5.6 if posa < 1.5 else 8.0
-	_sagoma.y = (1.0 if posa < 1.5 else 4.2) - quota
+	_sagoma.x = 5.6 if posa < 1.5 else 11.0
+	_sagoma.y = (PASSERELLA_BASSA if posa < 1.5 else PASSERELLA_ALTA) - quota
 	_luce_lampo.light_energy = 5.0 * quanto
 	_luce_lampo.visible = quanto > 0.01
 	_applica()
