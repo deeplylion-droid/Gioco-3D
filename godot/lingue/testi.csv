@@ -127,6 +127,8 @@
 "Grana della pellicola","Grana della pellicola","Film grain"
 "Vignettatura","Vignettatura","Vignette"
 "Nebbia viola","Nebbia viola","Purple fog"
+"Risoluzione dinamica","Risoluzione dinamica","Dynamic resolution"
+"Se la scheda non ce la fa, il gioco abbassa da solo la risoluzione e poi la rialza.","Se la scheda non ce la fa, il gioco abbassa da solo la risoluzione e poi la rialza.","If the graphics card can't keep up, the game lowers the resolution by itself, then raises it again."
 "Aberrazione cromatica","Aberrazione cromatica","Chromatic aberration"
 "Profondità di campo","Profondità di campo","Depth of field"
 "Mai","Mai","Never"
