@@ -362,7 +362,6 @@ I file originali usati sono copiati in `assets_src/audio/sorgenti/kenney/` con l
 | `finale/appendi_pompa.ogg` | 0.5 s | sintesi (originale) |  |
 | `finale/batte_materasso_01.ogg` | 0.4 s | sintesi (originale) |  |
 | `finale/batte_materasso_02.ogg` | 0.4 s | sintesi (originale) |  |
-| `finale/candelina.ogg` | 0.8 s | sintesi (originale) | una candelina della torta di sale che si spegne da sola |
 | `finale/finale_acqua.ogg` | 7.4 s | sintesi (originale) |  |
 | `finale/finale_colpo_nave.ogg` | 2.9 s | sintesi (originale) |  |
 | `finale/finale_commiato.ogg` | 5.0 s | sintesi (originale) |  |
@@ -692,6 +691,7 @@ I file originali usati sono copiati in `assets_src/audio/sorgenti/kenney/` con l
 | `infermeria/pozza_sol.ogg` | 4.2 s | sintesi (originale) | nota di vetro delle pozze |
 | `infermeria/pozza_tonfo.ogg` | 1.8 s | sintesi (originale) | la pozza che non suona |
 | `infermeria/stanza_si_svuota.ogg` | 8.0 s | sintesi (originale) | l'infermeria che si svuota |
+| `interfaccia/affondo_nero.ogg` | 20.0 s | sintesi (originale) | il nero in cui entra la sala: l'acqua che si chiude, le bolle, il cuore che rallenta (20 s, già montato) |
 | `interfaccia/canto_chiuso.ogg` | 11.7 s | sintesi (originale) |  |
 | `interfaccia/cera_01.ogg` | 0.5 s | sintesi (originale) | pastello a cera |
 | `interfaccia/cera_02.ogg` | 0.4 s | sintesi (originale) | pastello a cera |
@@ -1061,3 +1061,4 @@ Totale: 1011 file, 18.9 MB (OGG Vorbis, 44,1 kHz; mono i suoni posizionati, ster
 Totale: 990 file, 17.8 MB (OGG Vorbis, 44,1 kHz; mono i suoni posizionati, stereo i fondi, la musica e i tuoni).
 Totale: 1022 file, 19.1 MB (OGG Vorbis, 44,1 kHz; mono i suoni posizionati, stereo i fondi, la musica e i tuoni).
 Totale: 1017 file, 19.0 MB (OGG Vorbis, 44,1 kHz; mono i suoni posizionati, stereo i fondi, la musica e i tuoni).
+Totale: 1044 file, 19.5 MB (OGG Vorbis, 44,1 kHz; mono i suoni posizionati, stereo i fondi, la musica e i tuoni).

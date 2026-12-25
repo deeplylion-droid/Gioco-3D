@@ -6759,6 +6759,16 @@
   "lufs": -31.1,
   "lufs_max": -24.0
  },
+ "interfaccia/affondo_nero": {
+  "file": "res://audio/interfaccia/affondo_nero.ogg",
+  "canali": 1,
+  "durata": 20.0,
+  "loop": false,
+  "fonte": "sintesi",
+  "nota": "il nero in cui entra la sala: l'acqua che si chiude, le bolle, il cuore che rallenta (20 s, già montato)",
+  "lufs": -22.0,
+  "lufs_max": -13.0
+ },
  "interfaccia/canto_chiuso": {
   "file": "res://audio/interfaccia/canto_chiuso.ogg",
   "canali": 1,
