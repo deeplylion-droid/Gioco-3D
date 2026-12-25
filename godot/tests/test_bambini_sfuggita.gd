@@ -369,6 +369,8 @@ func _insegui_su(b: BambinoSfuggita, sala: SalaSottomarino, strada: Array, al: C
 	var fine := -1.0
 	var in_vista := []
 	var dove_sparito := -INF
+	var sparito_a := Vector3.INF
+	var in_stazione := StazioneTunnel.usa(g)
 	var fuori := false
 	var dt := 1.0 / 60.0
 	var r := sala.destra(s0) * lato
@@ -471,6 +473,7 @@ func _insegui_su(b: BambinoSfuggita, sala: SalaSottomarino, strada: Array, al: C
 			in_vista = _ossa_in_vista(b, cam)
 			b.bambino.visible = false
 			dove_sparito = _ascissa(sala, dov, s0 - 5.0, s1 + 30.0)
+			sparito_a = dov
 			fuori = (dov - sala.punto(dove_sparito)).dot(sala.destra(dove_sparito) * lato) < sala.muro
 			print("    sparito a %.2f s, a s=%.1f (bocca d'uscita fino a %.1f), il giocatore a %.1f m" % [t, dove_sparito, s1, qui.distance_to(dov)])
 	check(visto, "correndogli dietro lo si vede e scappa")
@@ -480,8 +483,13 @@ func _insegui_su(b: BambinoSfuggita, sala: SalaSottomarino, strada: Array, al: C
 	if fine < 0.0:
 		print("    (non è sparito in %.0f s: lo si guardava sempre)" % t)
 	check(in_vista.is_empty(), "quando sparisce, dalla camera di chi gli corre dietro nessun osso si vede%s" % ((" (%s)" % ", ".join(in_vista)) if not in_vista.is_empty() else ""))
-	check(fine < 0.0 or (dove_sparito > s1 - SalaSottomarino.GALLERIA_BOCCA and fuori),
-			"sparisce solo uscito dalla galleria dalla bocca in fondo, sul lato del tunnel (s=%.1f, la bocca da %.1f)" % [dove_sparito, s1 - SalaSottomarino.GALLERIA_BOCCA])
+	if in_stazione:
+		# (nella stazione la strada finisce di lato, dietro il muro del quadro: dalla bocca non si vede più)
+		var angolo := b.to_global(b.via[b.sparisce_dopo]) if not b.via.is_empty() else Vector3.INF
+		check(fine < 0.0 or sparito_a.distance_to(angolo) < 2.5, "sparisce solo dietro il muro del quadro, nella stazione (a %.1f m dall'angolo)" % sparito_a.distance_to(angolo))
+	else:
+		check(fine < 0.0 or (dove_sparito > s1 - SalaSottomarino.GALLERIA_BOCCA and fuori),
+				"sparisce solo uscito dalla galleria dalla bocca in fondo, sul lato del tunnel (s=%.1f, la bocca da %.1f)" % [dove_sparito, s1 - SalaSottomarino.GALLERIA_BOCCA])
 
 
 ## A che punto della strada del tunnel è [param p] (il centro più vicino, a passi di 5 cm).
