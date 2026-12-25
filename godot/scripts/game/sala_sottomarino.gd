@@ -2758,7 +2758,12 @@ func _process(delta: float) -> void:
 		var prima := _s_bersaglio
 		_s_bersaglio = _s_vicino(b.global_position, _s_bersaglio)
 		if delta > 0.0:
-			_v_bersaglio = lerpf(_v_bersaglio, clampf((_s_bersaglio - prima) / delta, 0.0, 12.0), minf(1.0, delta * 3.0))
+			# (sulle curve la strada è una spezzata: chi corre di lato sta fermo sugli spigoli e poi salta avanti in un
+			# fotogramma. I salti vanno contati interi, se no a 268 m chi correva a 5,8 m/s ne segnava 4,5 e lei restava
+			# indietro. Oltre 3 m è un trasporto, non una corsa.)
+			var fatti := _s_bersaglio - prima
+			if absf(fatti) < 3.0:
+				_v_bersaglio = clampf(lerpf(_v_bersaglio, fatti / delta, minf(1.0, delta * 3.0)), 0.0, 12.0)
 	var gap := _s_bersaglio - lei_s
 	match lei_stato:
 		Lei.SALE:
