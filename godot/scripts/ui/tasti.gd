@@ -228,7 +228,12 @@ class _Ascoltatore:
 	func _ready() -> void:
 		process_mode = Node.PROCESS_MODE_ALWAYS
 		# (staccato e riattaccato un altro: si guarda di nuovo chi è)
-		Input.joy_connection_changed.connect(func(_d: int, _si: bool): Tasti._di_chi = -1)
+		Input.joy_connection_changed.connect(_joypad_cambiato)
 
 	func _input(e: InputEvent) -> void:
 		Tasti.nota(e)
+
+	## (un metodo del nodo, mai una funzione anonima senza self: quella resterebbe attaccata a Input oltre la chiusura degli
+	## script, e il motore si interrompe uscendo, codice 134)
+	func _joypad_cambiato(_d: int, _si: bool) -> void:
+		Tasti._di_chi = -1
