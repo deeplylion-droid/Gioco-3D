@@ -65,6 +65,7 @@ static func parti(albero: SceneTree, id: String) -> bool:
 	for p: Dictionary in PARTENZE:
 		if p["id"] == id and p.has("scena"):
 			albero.change_scene_to_file(p["scena"])
+			Dissolvenza.apri_dopo_il_cambio(albero)
 			return true
 	var d := istantanea(id)
 	if d.is_empty():
@@ -75,6 +76,8 @@ static func parti(albero: SceneTree, id: String) -> bool:
 	# (la schermata di caricamento apre sempre la sala: una zona che è ancora un livello a sé, la vasca dello show, si apre da sola)
 	var scena := String(d.get("scene", ""))
 	albero.change_scene_to_file(SCENA_CARICAMENTO if scena == GameState.SCENA_SALA else scena)
+	if scena != GameState.SCENA_SALA:
+		Dissolvenza.apri_dopo_il_cambio(albero)
 	return true
 
 
