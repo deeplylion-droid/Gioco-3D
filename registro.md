@@ -1122,3 +1122,15 @@ Alla ripartenza, nell'ordine:
 - **0.8.0, lavoro/ottanta 707a8bc9.** Entrati: tunnel 97a9fe18, meccaniche 1d64e716, stupore 99b4f14a ed ec8cba3e, fiume ff279e28, torre 718017e0, apertura b7e8de30 (sostituisce e545851e). In arrivo: sala ef175280f (nero d'ingresso da 3,5 s a 0,1; aspetta i loro test), atmosfera (onda del portone accorciata a 1 s).
 - Nuovo strumento `strumenti/doppioni.py <ref>`: definizioni doppie dopo unioni pulite della stessa correzione (successo con sala_torre.gd).
 - Decisioni: atmosfera «accorcia» la cupola verde; sala: si riaccende solo il riordino a terra, il ricordo dell'acqua resta; una sola lampada rossa deve chiamare nella sala al buio.
+
+## 25 dicembre, 05:25 UTC
+- **0.7.0, tredicesima candidata 1a3c2830** (lavoro/candidata-070p, CI 51730855844, partita 05:19). **Collaudo: ESCE** appena la CI è verde. meccaniche: strada pulita dal risveglio al titolo, 196/196, con morti vere e Continua. Undicesima fermata per la palma dentro la vasca dei bimbi; dodicesima per uno script di scatti che chiamava ancora `_cadi()` senza argomento.
+- Corretti dopo la decima: palma_0 (x -7.0) e palma_3 (x -7.3, z 16.85), vaso tondo; occhio di lei girato di 180° per 0,35 s a ogni prima comparsa (LookAtModifier3D parte da una rotazione vuota: durata accesa dopo due giri); lei che nella vasca 3 delle condotte non scendeva mai (errore di script) e la presa che si caricava da lontano; tanica piena ripartendo nel tunnel.
+- Difetti da dire: 134 alla chiusura aggirato; barra del caricamento che può fermarsi; Continua, lune e impronte mai viste a schermo; niente visto su una scheda vera.
+- **Memoria video (Vulkan software, preset basso, lavoro/tecnica-vulkan 51718976687):** risveglio 1,75 GB (picco 2,09), fiume 2,22 GB (picco 2,53); dopo una morte non cresce. Le due partenze, primo avvio e fiume, arrivano in fondo.
+- **0.8.0, lavoro/ottanta 5e6ae41c**, CI 51731031827 (su 22b805c8, partita 05:20). Entrati: bambini-squalo ebae46c7, rapide da34c1c7, apertura 6c580795, jilly-corpo 37cd8338, fiume ede93a83, atmosfera dfa34a33, sala 5280f356 (nero d'ingresso 103 ms), meccaniche 1d1a3c3d, jilly-mente 8ebb1bfe (argano a tenere premuto).
+- **Scoperta:** Jolt ha un tetto di 10.240 corpi; con le zone nuove il controllo di posizionamento lo superava e 974 casi erano quasi tutti falsi. `max_bodies=32768` in project.godot.
+- Collaudo 0.8.0: superati labirinto, infermeria (alto). In attesa: rapide (polsi di lei a 14 s), deposito, torre, tunnel (cielo dal vetro già corretto, da riguardare), camerini, teatro, vasca.
+- Mandati: apertura (spot a 1280×720 e figure integrate, se no torna l'approvato), show-vasca (scaletta, quattro bambini nei sedili, soglia), tecnici (texture 226 → 212 MB, parete, test_deposito), luce (accendere LuminoNotte e Vetrate; una sola cosa chiama nella sala al buio), jilly-mente (LeiTiRifa con Continua, accendere fa_regali), rapide (polsi).
+- Anteprima da mandare con la 0.7.0: scratchpad/foglio_080_ante.jpg (sei scatti del motore già fatti).
+- Credito: 35% alle 05:20 (circa 4% l'ora).
