@@ -206,6 +206,7 @@ func _run() -> void:
 	for k in nb:
 		if not na.has(k):
 			mancano.append(k)
+	mancano = mancano.filter(func(k: String) -> bool: return not _nasce_tardi(k))
 	for k in spostati.slice(0, 15):
 		print("    spostato: %s %s -> %s" % [k, (na[k] as Transform3D).origin, (nb[k] as Transform3D).origin])
 	for k in mancano.slice(0, 15):
@@ -228,6 +229,13 @@ static func _mobile(k: String) -> bool:
 		if k.contains(parola):
 			return true
 	return false
+
+
+## I nodi che non fanno parte della costruzione: li aggiungono dopo, coi loro tempi, l'audio (le voci di lei, quando la sente
+## vicina: AudioMedusa e VoceLei) e il regista (le sue zone, RegiaZone, quando la torre è quella in cui si gioca). In una delle due
+## strade al momento del confronto non sono ancora nati.
+static func _nasce_tardi(k: String) -> bool:
+	return k.contains("/AudioMedusa") or k.contains("/VoceLei") or k.begins_with("RegiaZone/")
 
 
 func _fine() -> void:

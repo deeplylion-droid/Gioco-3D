@@ -680,6 +680,9 @@ func _schermo_lungo(c: Vector3) -> void:
 	_box(Vector3(0.022, cy - 1.712, 0.022), Vector3(x1, (cy + 1.712) * 0.5, -L + 0.0131), acciaio)
 
 
+var _tinte_vive: Array[Material] = []
+
+
 ## «La riga di marea»: un velo solo per quota nel mondo, sopra i materiali di muri, pavimento e mobili. Restano fuori le
 ## cose accese, quelle ritagliate (adesivi, cartellone) e i peluche, che sono arrivati dopo.
 func _riga_di_marea() -> void:
@@ -701,6 +704,12 @@ func _riga_di_marea() -> void:
 				buono = false
 		if buono:
 			mi.material_overlay = m
+			# Liberando un nodo col velo il motore lo toglie e ripassa i suoi materiali, quando la tinta sua sola è già morta
+			# («Parameter "material" is null», sei volte per le seggioline): le tinte le tiene la stanza, che muore dopo.
+			for k in mi.get_surface_override_material_count():
+				var tinta := mi.get_surface_override_material(k)
+				if tinta:
+					_tinte_vive.append(tinta)
 
 
 ## Il pulsante della botola preso dal GLB della sala (cassetta, fungo e vetro del lampeggiante), girato
