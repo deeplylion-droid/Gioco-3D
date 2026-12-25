@@ -16,6 +16,12 @@ const SDRAI := ["ogg_lettino_plastica_21", "ogg_lettino_plastica_23", "ogg_letti
 		"ogg_lettino_plastica_25", "ogg_lettino_plastica_73", "ogg_lettino_plastica_74"]
 const CATASTA := Vector3(-0.36, 0.0, 18.85)   # di lato: l'anta della porta stagna, aperta, sporge fino a x 0,87
 const CATASTA_LARGA := 0.53      # mezza distanza fra le due cataste (m)
+## Il contorno vero dei sei lettini impilati (dal centro della catasta, x e z) alle due altezze del cordone: misurato sulle mesh. Prima il
+## cordone era un rettangolo a occhio e stava staccato di 3,5 cm (collaudo del 25 dicembre). Se cambia la pila, si rimisura.
+const GIRI := {
+	0.76: [Vector2(-0.986, 0.535), Vector2(-0.929, -0.847), Vector2(-0.924, -0.862), Vector2(-0.914, -0.879), Vector2(-0.901, -0.888), Vector2(-0.886, -0.894), Vector2(-0.217, -0.909), Vector2(0.211, -0.909), Vector2(0.881, -0.895), Vector2(0.907, -0.884), Vector2(0.917, -0.872), Vector2(0.926, -0.856), Vector2(0.986, 0.538), Vector2(0.981, 0.760), Vector2(0.968, 0.863), Vector2(0.964, 0.874), Vector2(0.954, 0.881), Vector2(0.924, 0.889), Vector2(0.785, 0.893), Vector2(-0.758, 0.893), Vector2(-0.930, 0.888), Vector2(-0.941, 0.886), Vector2(-0.960, 0.877), Vector2(-0.966, 0.869), Vector2(-0.981, 0.759)],
+	0.83: [Vector2(-0.986, 0.621), Vector2(-0.986, 0.528), Vector2(-0.929, -0.852), Vector2(-0.919, -0.872), Vector2(-0.911, -0.882), Vector2(-0.886, -0.895), Vector2(-0.232, -0.909), Vector2(0.212, -0.909), Vector2(0.881, -0.895), Vector2(0.898, -0.890), Vector2(0.910, -0.883), Vector2(0.923, -0.866), Vector2(0.928, -0.850), Vector2(0.986, 0.526), Vector2(0.986, 0.617), Vector2(0.980, 0.775), Vector2(0.965, 0.878), Vector2(0.952, 0.899), Vector2(0.938, 0.911), Vector2(0.914, 0.926), Vector2(0.850, 0.937), Vector2(0.624, 0.945), Vector2(-0.616, 0.945), Vector2(-0.846, 0.938), Vector2(-0.908, 0.928), Vector2(-0.938, 0.911), Vector2(-0.954, 0.895), Vector2(-0.968, 0.869), Vector2(-0.981, 0.774)],
+}
 const CATASTA_PASSO := 0.34      # ognuno coi piedi sul lettino di sotto (alto 34 cm)
 ## Sull'ultimo sdraio di destra, in cima: si vede da dove rientri.
 const PILA := Vector3(-0.89, 1.02, 18.42)
@@ -205,21 +211,17 @@ func _cordone() -> void:
 	m.rim_enabled = true
 	m.rim = 0.6
 	m.rim_tint = 0.8
-	var x := CATASTA_LARGA + 0.53
-	var z0 := CATASTA.z - 1.01
-	var z1 := CATASTA.z + 1.01   # (dietro gli schienali, contro la porta)
 	var st := SurfaceTool.new()
 	st.begin(Mesh.PRIMITIVE_TRIANGLES)
-	for y in [0.76, 0.83]:
+	for y: float in GIRI:
+		# teso: l'asse corre fuori dal contorno del suo raggio, quindi tocca a filo, e sugli spigoli gira tondo
+		var teso := Geometry2D.offset_polygon(PackedVector2Array(GIRI[y]), 0.021, Geometry2D.JOIN_ROUND)[0]
 		var giro := PackedVector3Array()
-		for k in 73:
-			var a := TAU * k / 72.0
-			# un rettangolo smussato, tirato sugli spigoli e molle davanti
-			var v := Vector2(cos(a), sin(a))
-			var e := 1.0 / pow(pow(absf(v.x), 11.0) + pow(absf(v.y), 11.0), 1.0 / 11.0)
-			giro.append(Vector3(CATASTA.x + v.x * e * x, y - 0.03 * maxf(-v.y, 0.0) * (1.0 - v.x * v.x), lerpf(z0, z1, v.y * e * 0.5 + 0.5)))
+		for q in teso:
+			giro.append(CATASTA + Vector3(q.x, y, q.y))
+		giro.append(giro[0])
 		_corda(st, giro, 0.021)
-	var nodo := Vector3(CATASTA.x, 0.76, z0 - 0.02)
+	var nodo := CATASTA + Vector3(0.0, 0.76, -0.927)
 	for l in [-1.0, 1.0]:
 		var asola := PackedVector3Array()
 		for k in 17:
