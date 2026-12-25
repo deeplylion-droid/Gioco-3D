@@ -17,6 +17,9 @@ extends Node3D
 
 const NUCLEO := preload("res://addons/grafica/getto_nucleo.gdshader")
 const COLONNA := preload("res://addons/grafica/colonna_aspirata.gdshader")
+## Quanto si accendono da soli, in una stanza quasi nera, gli schizzi dove cade il getto: di seguito e nel colpo d'arrivo.
+const AL_BUIO := 0.14
+const AL_BUIO_COLPO := 0.4
 const VENTAGLIO := preload("res://addons/grafica/ventaglio_getto.gdshader")
 const GOCCIA_CHIARA := preload("res://addons/grafica/goccia_chiara.gdshader")
 
@@ -93,6 +96,7 @@ var _spruzzava := false
 var _colpo := 0.0          # il colpo (1 -> 0): la lancia sale di 3 gradi e torna
 var _materia := &""
 var _tinte_impatto: Array = []
+var _chiara_impatto: ShaderMaterial
 var _ventaglio: MeshInstance3D
 var _ventaglio_mat: ShaderMaterial
 var _ventaglio_k := 0.0
@@ -212,6 +216,7 @@ func aggancia(p_pack: Node) -> void:
 	_tinte.append([chiara, Color(0.88, 0.94, 1.0)])
 	# Quelle dell'impatto, che rimbalzano verso chi spara, spariscono prima di arrivare alla camera.
 	var chiara_impatto := chiara.duplicate() as ShaderMaterial
+	_chiara_impatto = chiara_impatto
 	chiara_impatto.set_shader_parameter(&"vicino_camera", VICINO.sparisce_gocce)
 	for p in [_schizzi, _lame, _goccioloni, _rivoli]:
 		(p.draw_pass_1 as QuadMesh).material = chiara_impatto
@@ -522,6 +527,8 @@ func _aggiorna_impatto(colpisce: bool, delta: float) -> void:
 	_materia_colpita()
 	_impatto_da_vicino(punto)
 	_aggiorna_ventaglio(true, punto, normale, delta)
+	for m: ShaderMaterial in [_ventaglio_mat, _chiara_impatto]:
+		m.set_shader_parameter(&"minimo", AL_BUIO + AL_BUIO_COLPO * _colpo)
 	var stream = pack.get(&"stream")
 	var arrivo := _punto_getto(stream, 0.95)
 	var dentro := Vector3.ZERO
