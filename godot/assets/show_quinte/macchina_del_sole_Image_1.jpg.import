@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://8hjc8cbjrxxg"
-path="res://.godot/imported/macchina_del_sole_Image_1.jpg-b1687056422c3882e2da7e1f381c9575.ctex"
+path.s3tc="res://.godot/imported/macchina_del_sole_Image_1.jpg-b1687056422c3882e2da7e1f381c9575.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "730ad530a8543fb96857a357640f9727"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/show_quinte/macchina_del_sole_Image_1.jpg"
-dest_files=["res://.godot/imported/macchina_del_sole_Image_1.jpg-b1687056422c3882e2da7e1f381c9575.ctex"]
+dest_files=["res://.godot/imported/macchina_del_sole_Image_1.jpg-b1687056422c3882e2da7e1f381c9575.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0
