@@ -1151,3 +1151,10 @@ Alla ripartenza, nell'ordine:
 - **Rossi della CI 51739110082 (512cde24)**, tutti spiegati: sedia da grandi senza collisione (corretta da show-quinte dopo quel commit), test_strada_080 fuori elenco (corretto), test_tappa7 fermo sulla porta delle rapide (corretto), sonda dei load con 2 ko in test_partenze (in prova in locale: il test normale fa 229/229).
 - **Crash rari senza schermo**: letto nel codice di Godot 4.7.2, i proprietari dei RID del renderer finto non sono protetti fra i thread, quelli veri si'. Nota nel GDD.
 - Aspetto: show-vasca (faro sul viso, distacchi in alto, 07:30), sala (cordone, 07:25), materiali (07:30), interfaccia (tribuna, cartoni). Congelo 08:00.
+
+## 25 dicembre 2026, 07:38 UTC
+- **0.7.0 PUBBLICATA** alle 07:32:17 (main 08779074, Release v0.7.0: exe 2118912920 byte, zip windows e linux). Messaggio all'utente coi link alle 07:33, coi due fogli.
+- **0.8.0, prima candidata = 734f53e6** (lavoro/candidata-080a, CI 51748582411), sopra ottanta d97e65bb. Dentro: main (0.7.0), show-vasca b6150777 (faro sul viso, specchio, staffe), sala 760ee587 (cordone), torre 5d779151 (mastello, bocca chiusa), meccaniche 78ef9461 (strada in CI), GDD, letture dal disco tolte dal gioco (4392dcba), prove che ignorano il renderer finto (9aed8377).
+- CI 51745005584 su 7d756174 (lanciata alle 07:09) ancora in corso: rosso solo il gruppo 3 (test_torre, errori del renderer finto: corretto).
+- Collaudo 0.8.0: interfaccia ha chiuso tunnel, sala, show; post-camera ha rapide, labirinto, camerini, deposito, torre parziale. Mandati ora: collaudo (inizio, giunture, fossa, preset basso, 09:15), post-camera (torre con inseguimento, conta, scarichi, basso, 09:00).
+- Se la candidata e' verde: `unisci_main.py 734f53e6... msg_main_080.txt` (il build.yml nuovo e' gia' dentro), push su main, Release, pagina «La 0.8.0, stanza per stanza».
