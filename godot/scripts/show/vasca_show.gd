@@ -45,6 +45,8 @@ var luci: LuciShow
 var regia: RegiaShow
 var arredo: ArredoShow
 var pubblico: PubblicoCartone
+## I quattro del coro, seduti in mezzo ai cartoni: dondolano a tempo con la sigla.
+var veri: PubblicoVero
 var morte: MorteShow
 var acque := {}
 var argano: ArganoShow
@@ -159,6 +161,13 @@ func _costruisci() -> void:
 	pubblico = PubblicoCartone.new()
 	pubblico.name = "Pubblico"
 	add_child(pubblico)
+	await _pausa()
+	veri = PubblicoVero.new()
+	veri.name = "QuattroVeri"
+	add_child(veri)
+	veri.metti(pubblico.posti_veri.map(func(q: Vector3): return Transform3D(Basis(Vector3.UP, PI), q)))
+	veri.musica(false)
+	Presenze.crea(self, &"cubo", &"manovella", Transform3D(Basis(Vector3.UP, PI), arredo.posto_cubo))
 	await _pausa()
 	_fai_posto()
 	_zona_luce()
@@ -541,6 +550,7 @@ func _physics_process(delta: float) -> void:
 		casse[rete.cassa].resta = clampf(rete.musica_t / ReteShow.DURATA_SIGLA, 0.0, 1.0)
 	_tieni_la_luce()
 	_applica_lei()
+	_conta_vista(delta)
 	_scia(delta)
 
 
@@ -619,6 +629,23 @@ func luce_di_lei() -> Vector3:
 	return acqua.punto_luce if AcquaDiLei.chi_la_usa() == acqua else to_global(rete.pos)
 
 
+const SI_AFFACCIA := 4.5
+const SI_AFFACCIA_OGNI := 26.0
+## Quanti secondi la si è vista davvero, per tappa (in campo e fuori dall'acqua): il conto lo tiene la mente di lei.
+var in_vista := {}
+
+
+func _conta_vista(delta: float) -> void:
+	var cam := get_viewport().get_camera_3d()
+	var chi: Node3D = lei.corpo if lei.modo == LeiShow.Modo.SU else (AcquaDiLei._lei if lei.modo == LeiShow.Modo.VIA else null)
+	if cam == null or chi == null or not is_instance_valid(chi) or not chi.is_visible_in_tree():
+		return
+	if lei.modo == LeiShow.Modo.VIA and AcquaDiLei.chi_la_usa() != acqua:
+		return
+	if cam.is_position_in_frustum(chi.global_position + Vector3.UP * 3.6):
+		in_vista[tappa] = float(in_vista.get(tappa, 0.0)) + delta
+
+
 func _applica_lei() -> void:
 	if in_scena:
 		return
@@ -634,6 +661,12 @@ func _applica_lei() -> void:
 		return
 	match rete.fase:
 		ReteShow.Fase.CULLA:
+			# sta su quando ci arriva, e ogni tanto; se no resta la luce sotto i gommoni (in vista meno di 100 s in tutto lo show)
+			if fmod(rete._t, SI_AFFACCIA_OGNI) > SI_AFFACCIA:
+				lei.modo = LeiShow.Modo.SOTTO
+				lei.guarda = Vector3.BACK
+				lei.clip("supina")
+				return
 			lei.modo = LeiShow.Modo.SU
 			lei.guarda = p - rete.pos if Vector2(p.x, p.z).length() < 3.0 else Vector3.BACK
 			if tappa == &"isola":
@@ -726,6 +759,7 @@ func _su_fase(f: ReteShow.Fase) -> void:
 
 
 func _su_musica(c: String) -> void:
+	veri.musica(c != "")
 	for k in casse:
 		casse[k].suona(k == c)
 		if k != c:

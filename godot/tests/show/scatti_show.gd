@@ -21,6 +21,8 @@ const SCATTI := {
 	"attesa": [&"bordo", "attesa", Vector3(-0.2, 4.1, 23.6), Vector3(0.6, 0.9, 12.0), 62.0],
 	"in_piedi": [&"isola", "piedi", Vector3(0.0, 1.93, 0.6), Vector3(0.6, 1.0, 20.0), 62.0],
 	"istante": [&"palco", "istante", Vector3(0.0, 1.9, -19.4), Vector3(-0.6, 1.9, -16.5), 62.0],
+	"argano": [&"isola", "argano", Vector3(0.3, 1.93, 0.3), Vector3(5.0, 0.6, -1.0), 62.0],
+	"inchino": [&"palco", "inchino", Vector3(0.0, 1.9, -19.4), Vector3(-0.6, 1.7, -16.5), 62.0],
 	"presa1": [&"palco", "presa 1.3", Vector3(1.5, 1.2, -7.6), Vector3(0, 1, 0), 62.0],
 	"presa2": [&"palco", "presa 2.2", Vector3(1.5, 1.2, -7.6), Vector3(0, 1, 0), 62.0],
 	"presa1b": [&"palco", "presa 1.8", Vector3(1.5, 1.2, -7.6), Vector3(0, 1, 0), 62.0],
@@ -156,6 +158,30 @@ func _prepara(v: VascaShow, come: String) -> void:
 			l.modo = LeiShow.Modo.SOTTO
 			l.dove = ReteShow.NODI["casa"]
 			l.subito()
+		"argano":
+			v._apri_sipario(false)
+			v.luci.riparti(&"bordo")
+			v.rete.canotti[2] = ReteShow.Canotto.CULLA
+			v.gommoni[2].intero()
+			v.gommoni[2].metti_subito(Vector3(4.6, ReteShow.PELO, 0.4))
+			v.gommoni[2].stretta = 0.95
+			l.modo = LeiShow.Modo.SU
+			l.dove = ReteShow.NODI["abbraccio"]
+			l.guarda = Vector3(4.6, 0, 0.4) - l.dove
+			l.emersa = 0.95
+			l.clip("abbraccia", 0.0, true)
+			l.ap.seek(1.2, true)
+			l.subito()
+		"inchino":
+			v.rete.pos = ReteShow.NODI["pozzo"]
+			v.regia._alza(4)
+			l.guarda = Vector3.BACK
+			l.sguardo = 0.0
+			l.clip("riverenza", 0.0, true)
+			l.ap.seek(1.3, true)
+			l.ap.pause()
+			l.subito()
+			v.luci.corrente = 0.35
 		"presa":
 			v.lei.set_process(false)
 			l.modo = LeiShow.Modo.SU

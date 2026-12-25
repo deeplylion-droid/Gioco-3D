@@ -248,8 +248,6 @@ func _fai_sipario() -> void:
 	_mat_sipario.set_shader_parameter("misura", q.size)
 	sipario.material_override = _mat_sipario
 	sipario.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	sipario.layers = WaterBody.WATER_LAYER >> 1 | 1
-	sipario.layers = 1
 	add_child(sipario)
 	# il tubo forato da cui cade
 	var t := PezziVasca.cylinder(self, 0.07, 20.9, Vector3(0.05, ReteShow.PELO + 7.5, -12.75), _ferro(), "TuboSipario")
@@ -363,6 +361,15 @@ func _chi_sta_sotto() -> void:
 		n.visible = sotto
 	for c in _lavati:
 		c[0].visible = not sotto
+	# dalla galleria non si vedono la platea, il palco e lo specchio di sopra
+	if zona and zona.pronta:
+		zona.pubblico.visible = not sotto
+		zona.campane.visible = not sotto
+		for k in zona.casse:
+			zona.casse[k].visible = not sotto and (k != "A" or zona.rete.casse_vive["A"])
+		var specchio: Node = zona.acque["Vasca"].get(&"_planar")
+		if specchio:
+			specchio.viewport.render_target_update_mode = SubViewport.UPDATE_DISABLED if sotto else SubViewport.UPDATE_ALWAYS
 	if zona and zona.arredo and zona.arredo.nido:
 		for n in zona.arredo.nido:
 			n.visible = sotto

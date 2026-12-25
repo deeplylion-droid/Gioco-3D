@@ -60,7 +60,7 @@ func costruisci() -> void:
 		mi.material_override = _mat[pezzi[1]]
 		# (quello che sta sotto il pelo non entra nella camera del riflesso, se no copre lo specchio)
 		if pezzi[0] in ["vasca", "bacini", "galleria"]:
-			mi.layers = WaterBody.POOL_INTERIOR_LAYER
+			mi.layers = WaterBody.POOL_INTERIOR_LAYER   # strati: fuori scena
 		add_child(mi)
 	_st.clear()
 

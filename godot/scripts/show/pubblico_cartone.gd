@@ -1,6 +1,6 @@
 class_name PubblicoCartone
 extends Node3D
-## Settantasette bambini di cartone col cappellino, seduti in sei file, e un posto vuoto in prima fila. Guardano il palco;
+## Settantatré bambini di cartone col cappellino, seduti in sei file, e un posto vuoto in prima fila. Guardano il palco;
 ## quando non li vedi da almeno mezzo secondo si voltano verso di te. Otto figure (assets_src/show/genera_cartone.py) in
 ## otto MultiMesh. Non stanno nel gruppo «bambini»: sono cartone, lei viene lo stesso.
 
@@ -8,7 +8,10 @@ const PASSO := 0.70
 const PER_LATO := 7
 ## Il posto vuoto: prima fila, a destra del corridoio, il primo.
 const VUOTO := Vector2i(0, 7)
-const QUANTI := 77
+const QUANTI := 73
+## I posti dei quattro veri (fila, colonna): sparsi, mai in prima fila.
+const VERI: Array[Vector2i] = [Vector2i(1, 9), Vector2i(2, 4), Vector2i(3, 11), Vector2i(4, 2)]
+var posti_veri: Array[Vector3] = []
 
 @export var si_girano := true
 
@@ -58,6 +61,9 @@ func _ready() -> void:
 	for s: Dictionary in sedili():
 		if Vector2i(s["fila"], s["col"]) == VUOTO:
 			vuoto = s["pos"]
+			continue
+		if Vector2i(s["fila"], s["col"]) in VERI:
+			posti_veri.append(s["pos"])
 			continue
 		s["tipo"] = (int(s["fila"]) * 5 + int(s["col"]) * 3 + rng.randi_range(0, 2)) % 8
 		s["storto"] = rng.randf_range(-0.09, 0.09)

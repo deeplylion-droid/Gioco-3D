@@ -111,6 +111,16 @@ func _nuova(t: StringName) -> void:
 	await attendi(0.6)
 
 
+var _vista := 0.0
+
+
+func _somma(d: Dictionary) -> float:
+	var t := 0.0
+	for k in d:
+		t += float(d[k])
+	return t
+
+
 func _run() -> void:
 	Engine.time_scale = 1.0
 	var solo := OS.get_cmdline_user_args().slice(1)
@@ -118,6 +128,8 @@ func _run() -> void:
 		if solo.is_empty() or t in solo:
 			print("== ", t)
 			await call("_" + t)
+	if solo.is_empty():
+		prova("lei in vista %.0f s fra spettacolo, argano, attraversata e ultima nota (al massimo 100)" % _vista, _vista < 100.0)
 	print("RISULTATO: %d ok, %d falliti" % [ok, no])
 	get_tree().quit(1 if no else 0)
 
@@ -253,6 +265,8 @@ func _soluzione() -> void:
 	prova("salto 6: gommone 4, palco", await salta(Vector3(3.2, 0, -14.0), func(q): return q.z < -10.6))
 	await attendi(0.3)
 	prova("è sul palco, checkpoint", v.tappa == &"palco" and via[0] == 0)
+	print("       lei in vista: %s" % v.in_vista)
+	_vista += _somma(v.in_vista)
 
 
 func _note() -> void:
@@ -284,6 +298,8 @@ func _note() -> void:
 	prova("la foto dal palco si scatta una volta (%d)" % v.regia.foto_fatte, v.regia.foto_fatte == 1)
 	await v.esci()
 	prova("e all'uscita non si ripete", v.regia.foto_fatte == 1)
+	print("       lei in vista: %s" % v.in_vista)
+	_vista += _somma(v.in_vista)
 	# il numero saltato: dritti al do
 	await _nuova(&"palco")
 	p.teleport(v.to_global(VascaShow.POSTO_NOTE), 0.0)
@@ -305,6 +321,9 @@ func _segui(max_s: float, finita: Callable) -> float:
 		await get_tree().physics_frame
 		t += 1.0 / 60.0
 		var q := v.to_local(v.luce_di_lei())
+		# (il giocatore la segue con gli occhi: il conto di quanto la si vede è quello peggiore)
+		var o := v.lei._pos + Vector3.UP * 1.5 - (qui() + Vector3.UP * 1.6)
+		p.set_look(atan2(-o.x, -o.z), atan2(o.y, Vector2(o.x, o.z).length()))
 		if q.distance_to(prima) > 0.35:
 			salti += 1
 			if salti < 4:
@@ -333,6 +352,8 @@ func _spettacolo() -> void:
 	var c := Corpo.di(p)
 	prova("la lancia pende mentre guarda", c != null and c._forza_lancia == Corpo.Lancia.APPESA)
 	var t := await _segui(100.0, func(): return v.regia.scena == "")
+	print("       lei in vista: %s" % v.in_vista)
+	_vista += _somma(v.in_vista)
 	prova("dura fra 45 e 80 s (%.0f)" % t, t > 45.0 and t < 80.0)
 	await attendi(4.0)
 	prova("poi lei torna a cullare", v.rete.fase in [ReteShow.Fase.CULLA, ReteShow.Fase.TORNA])
@@ -360,6 +381,8 @@ func _argano() -> void:
 	prova("il sipario è aperto", v._barriera_sipario.disabled)
 	await attendi(8.0)
 	prova("sull'isola non ti tocca", not GameState.is_dying)
+	print("       lei in vista: %s" % v.in_vista)
+	_vista += _somma(v.in_vista)
 
 
 func _attacco() -> void:
