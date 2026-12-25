@@ -7,9 +7,13 @@ extends Node3D
 
 static var acceso := true
 
-## Il centro del boccaporto e fin dove arriva la sua mano (m): tutta la passerella davanti ai ripari, il canyon no.
+## Il centro del boccaporto e fin dove arriva la sua mano (m): tutta la passerella, argano compreso (4,1 m); il canyon no.
 const CENTRO := Vector2(-32.7, 25.35)
-const PORTATA := 3.6
+const PORTATA := 4.4
+## Conta più in fretta che altrove: la prima conta non deve bastare per tutte le manovelle dell'argano.
+const GIRI := [[10, 8.0], [8, 7.0], [6, 5.0]]
+## Quanto si può restare attaccati all'argano dopo l'ultima nota (s): poi sa che sei lì, e non fa più finta di niente.
+const MOLLA_ENTRO := 0.7
 ## Sei al sicuro: oltre questo x, sulla passerella nord.
 const ARRIVO := -29.9
 
@@ -17,6 +21,7 @@ var stanza: DepositoPremi
 var tessera: TesseraRubata
 var acqua: AcquaDiLei
 var conta: ContaLei
+var argano: ArganoMontacarichi
 var ripari: Array[Node3D] = []
 var _finita := false
 
@@ -40,6 +45,9 @@ func _ready() -> void:
 	acqua.zona_raggio = 9.0
 	acqua.chiave_zona = &"deposito"
 	acqua.pausa_dopo = 0.6
+	# (tecnici: quando viene a prenderti ti ha già visto con la luce dell'occhio. A orecchio, sulla passerella asciutta, i passi
+	# non bastano mai: usciva e se ne andava, sempre)
+	acqua.usa_senso = false
 	var u := Marker3D.new()
 	u.name = "Boccaporto"
 	acqua.add_child(u)
@@ -56,9 +64,9 @@ func _ready() -> void:
 		n.set_meta(&"misure", Vector3(1.2, 0.15 + 0.4 * r[i][3], 1.2))
 		ripari.append(n)
 	conta = ContaLei.crea(acqua, u, ripari)
-	# (guarda la passerella coi ripari: rivolta al covo la testa passerebbe sul bordo. E i ripari sono due: impara prima)
+	# (guarda la passerella coi ripari: rivolta al covo la testa passerebbe sul bordo)
 	conta.davanti = Vector3(CENTRO.x, DepositoPremi.PIANO, 21.6)
-	conta.porta_via_dopo = 2
+	conta.giri = GIRI
 	conta.riparo_tolto.connect(_nel_boccaporto)
 
 
@@ -68,13 +76,25 @@ func _physics_process(_delta: float) -> void:
 		return
 	var q := p.global_position
 	var giu := q.y < DepositoPremi.SOFFITTO
+	_tiene_la_catena()
 	if conta.fase == ContaLei.Fase.FERMA:
 		if giu and tessera.stato == TesseraRubata.Stato.RIPRESA and q.x < ARRIVO:
 			stanza.lei_passa = false
 			conta.comincia()
 	elif not giu or q.x > ARRIVO and q.z < 24.0:
 		_finita = true
+		if is_instance_valid(argano):
+			argano.bloccato = false
 		conta.smetti()
+
+
+## Si gira solo mentre conta. Appena tace la catena la tiene lei; chi continua a tirare non sta giocando: se poi lo vede, viene.
+func _tiene_la_catena() -> void:
+	if not is_instance_valid(argano):
+		return
+	argano.bloccato = conta.fase in [ContaLei.Fase.ASCOLTA, ContaLei.Fase.CERCA, ContaLei.Fase.FINTA, ContaLei.Fase.SOTTO, ContaLei.Fase.ADDOSSO]
+	if argano.gira() and (conta.fase == ContaLei.Fase.CERCA or conta.fase == ContaLei.Fase.ASCOLTA and conta._t > MOLLA_ENTRO):
+		conta.volte = maxi(conta.volte, 1)
 
 
 ## Una bracciata, e lo scatolone sparisce nell'acqua nera: si muovono insieme la figura e il suo urto.

@@ -123,7 +123,7 @@ func _run() -> void:
 				z.sole.forza = 0.35
 			g._notte(v[3] if n.begins_with("not") or n == "lap" else 30.0)
 			RegiaLuce.imposta_stato(&"rapide", &"morta", 0.0)      # (senza la sfumata: se no la misura è a metà)
-		for i in (45 if n in ["balcone", "not_1"] else 10):
+		for i in (45 if n in ["balcone", "not_1"] or n.begins_with("giro_1") else 10):
 			if n.begins_with("tra"):
 				z.traghetto._scena(1.0)
 				if n == "tra_5":
@@ -142,6 +142,9 @@ func _run() -> void:
 				if v[3] > 27.9:
 					m = g.gommone.global_transform * Vector3(1.2, 0.7, 1.5)
 				cam.look_at_from_position(e, m)
+				# (qui non c'è un giocatore: l'occhio restava girato verso il bersaglio di partenza, col retro del globo in vista)
+				z.lei.modello._guarda_qui = e
+				z.lei.modello._bersaglio.global_position = e
 			if n.begins_with("lez"):
 				z.lezione.a(v[3])
 			if n.begins_with("orma") and v[3] >= 0.0:

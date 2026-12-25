@@ -19,6 +19,13 @@ var spalla := Vector3.ZERO
 var petto := Vector3.ZERO
 ## Dove sono arrivati davvero i palmi (mondo), dopo aver mosso le braccia.
 var dove := {&"R": Vector3.ZERO, &"L": Vector3.ZERO}
+## Quanto può piegarsi il polso (gradi fra l'avambraccio e la mano), e quanto è piegato adesso.
+var polso_max := 180.0
+var piegato := {&"R": 0.0, &"L": 0.0}
+## E le punte delle dita distese (mondo).
+var punte := {&"R": Vector3.ZERO, &"L": Vector3.ZERO}
+## Gomito e polso (mondo).
+var avambracci := {}
 var _meta := {}
 var _ossa := {}
 
@@ -69,20 +76,32 @@ func _braccio(sk: Skeleton3D, lato: StringName, o: Dictionary, k: float) -> void
 	var gm := sk.get_bone_global_pose(o["mano"])
 	var a := ga.origin.distance_to(gb.origin)
 	var b := gb.origin.distance_to(gm.origin)
-	# il palmo sta sul punto: il polso è dietro di mezza mano, e 3 cm fuori dalla superficie
-	var polso: Vector3 = inv * (_meta[lato][0] as Vector3) - dita * float(o["lungo"]) * 0.7 - palmo * 0.035
-	polso = gm.origin.lerp(polso, k)
 	var s := ga.origin
-	var v := polso - s
-	var l := clampf(v.length(), 0.15, a + b - 0.004)
-	v = v.normalized()
-	var polo: Vector3 = (inv.basis * (gomito[lato] as Vector3)).normalized()
-	polo = (polo - v * polo.dot(v)).normalized()
-	var ca := clampf((a * a + l * l - b * b) / (2.0 * a * l), -1.0, 1.0)
-	var e := s + v * a * ca + polo * a * sqrt(1.0 - ca * ca)
-	e = gb.origin.lerp(e, k)
-	e = s + (e - s).normalized() * a
-	polso = e + (s + v * l - e).normalized() * b
+	var polo0: Vector3 = (inv.basis * (gomito[lato] as Vector3)).normalized()
+	var polso := Vector3.ZERO
+	var e := Vector3.ZERO
+	# (il palmo resta sul punto e la mano gira verso l'avambraccio finché il polso sta dentro [member polso_max]: cambiando la mano cambia
+	# il polso, e col polso il gomito, quindi si ripete)
+	for giro in 6:
+		# il palmo sta sul punto: il polso è dietro di mezza mano, e 3 cm fuori dalla superficie
+		polso = inv * (_meta[lato][0] as Vector3) - dita * float(o["lungo"]) * 0.7 - palmo * 0.035
+		polso = gm.origin.lerp(polso, k)
+		var v := polso - s
+		var l := clampf(v.length(), 0.15, a + b - 0.004)
+		v = v.normalized()
+		var polo := (polo0 - v * polo0.dot(v)).normalized()
+		var ca := clampf((a * a + l * l - b * b) / (2.0 * a * l), -1.0, 1.0)
+		e = s + v * a * ca + polo * a * sqrt(1.0 - ca * ca)
+		e = gb.origin.lerp(e, k)
+		e = s + (e - s).normalized() * a
+		polso = e + (s + v * l - e).normalized() * b
+		var f := (polso - e).normalized()
+		var ang := f.angle_to(dita)
+		piegato[lato] = rad_to_deg(ang)
+		if ang <= deg_to_rad(polso_max) or giro == 5:
+			break
+		dita = f.slerp(dita, deg_to_rad(polso_max - 1.0) / ang).normalized()
+		palmo = (palmo - dita * palmo.dot(dita)).normalized()
 	ga.basis = _gira(ga.basis, e - s)
 	sk.set_bone_global_pose(o["braccio"], ga)
 	gb = Transform3D(_gira(gb.basis, polso - e), e)
@@ -93,6 +112,8 @@ func _braccio(sk: Skeleton3D, lato: StringName, o: Dictionary, k: float) -> void
 	gm = Transform3D(bm, polso)
 	sk.set_bone_global_pose(o["mano"], gm)
 	dove[lato] = sk.global_transform * (polso + dita * float(o["lungo"]) * 0.7 + palmo * 0.035)
+	avambracci[lato] = [sk.global_transform * e, sk.global_transform * polso]
+	punte[lato] = (dove[lato] as Vector3) + (sk.global_basis * dita).normalized() * LeiRapide.PALMO_PUNTA
 	var asse := dita.cross(palmo).normalized()
 	for i in 4:
 		var prima: Transform3D = gm

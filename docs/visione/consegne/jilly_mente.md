@@ -117,14 +117,50 @@ fretta arriva al montacarichi in 3,7 s senza nascondersi mai: aspetta nel canyon
 
 **La mano contro il viso** (squadra mani) va d'accordo con `pupilla`: `presa_con_la_mano.jpg`. Le prese nuove: `prese_nuove.jpg`.
 
+## 0.8.0, quinta tappa (25 dicembre): l'argano
+
+L'argano si gira tenendo il tasto, 11 s in tutto (`Montacarichi.CHIAMATA`), a manovelle da un secondo. La cabina scende solo mentre si gira, se si
+molla resta dov'è, e ci resta anche morendo. File dei tecnici, cambiati d'accordo col coordinatore: `argano_montacarichi.gd`, `montacarichi.gd`.
+
+- **La prima conta del deposito dura 8 s, non 12** (dieci note lo stesso; `ContaDeposito.GIRI`): con 12 bastava per tutte le manovelle.
+- **Quando lei tace tiene la catena:** la ruota trema e non gira. Chi tira ancora dopo 0,7 s perde il «fa finta di niente» (`MOLLA_ENTRO`).
+- **Il rumore la attira:** la prima cosa che guarda è l'argano, e un rumore forte la fa voltare anche mentre cerca.
+- **La sua mano arriva all'argano** (`PORTATA` 4,4 m; era 3,6 e l'argano sta a 4,1).
+- **Il riparo lo porta via alla terza volta, non più alla seconda.** Il rosso in CI («dietro il riparo non trova nessuno») era il gioco, non la prova:
+  alla seconda ricerca toglieva il riparo a chi stava rispettando la regola.
+
+| Misura (`tests/misura_conta.gd`), dalla tessera al canyon | Tempo | Nascosto | Esito |
+|---|---|---|---|
+| Di fretta, si nasconde quando lei tace | 21 s | 1 volta | passa |
+| Con calma | 25 s | 1 volta | passa |
+| Ostinato, gira sempre | | mai | visto a 13,8 s, poi preso |
+
+**Non provato:** mai guardato a schermo (la ruota, le mani che la tengono, la catena che trema). Il gioco non dice a parole che il tasto va tenuto.
+
+## 0.8.0, sesta tappa (25 dicembre): il regalo alla fossa
+
+- **Il regalo è acceso** (`LeiSbuca.fa_regali = true`, scena in `scripts/game/regalo_fossa.gd`). La Polaroid 9 sparisce da terra
+  mentre non la guardi. Lei la posa sul bordo della vasca, la spinge verso di te con un dito, poi guarda da un'altra parte. La
+  foto resta sul bordo e si raccoglie come le altre. Se le spari durante il dono la mano molla, la foto resta lì, e lei se ne va
+  offesa senza prenderti. Scatti: `scatti/jilly-mente/regalo_fossa.jpg` (sala vera a pezzi, preset basso).
+- La foto si muove solo col dito: distanza massima misurata fra polpastrello e foto 0,4 mm; i quattro angoli restano sul bordo.
+- **L'oblò si aggancia sempre a «Lei ti rifà»**, anche con «Continua» e dopo una morte: lo fa `ObloLei` da solo.
+- **L'anello accanto a «Gira l'argano»**: dice di tenere premuto, poi si riempie con la discesa della cabina
+  (`scatti/jilly-mente/argano_anello.jpg`).
+- `test_oblo_lei` era rosso: scriveva la fase del blackout senza il segnale, e lei restava «bambola», cioè ferma mentre la guardi.
+  Nel gioco la fase cambia sempre col segnale; corretto il test.
+- Prove: `test_regalo` (nuovo), `test_lei_ti_rifa`, `test_conta_deposito`, `test_oblo_lei`, `test_tappa8`, `test_ti_cerca`.
+- **Non provato:** il regalo in una partita vera dall'inizio alla fine e col preset alto; le mani del giocatore sulla ruota
+  dell'argano (nei test i gesti sono spenti).
+
 ## Che cosa manca per la 0.8.0
 
 1. **Non fatto:** il controllo di posizionamento completo della sala. Interrotto: nello stato `ti_cerca` ha dato zero oggetti
    sospesi, il resto dei controlli non è arrivato in fondo.
 2. **Non fatto:** prima e dopo dalla stessa inquadratura, la cartolina a 1920x1080, uno scatto col preset basso nella sala, le
    metriche del buio, il costo (draw call, luci, memoria), una partita vera col faro in movimento.
-3. **Il regalo alla fossa non ha una prova sua** e non è mai stato guardato (`LeiSbuca._regalo`): cucù, la Polaroid 9 sul bordo,
-   il tuffo. Se dà noia: `LeiSbuca.fa_regali = false`.
+3. Il regalo alla fossa è provato e guardato a pezzi (sesta tappa): manca una partita vera. Se dà noia:
+   `LeiSbuca.fa_regali = false`.
 4. Le scene da sola oggi si vedono solo nella sala dopo la fossa: nessun'altra zona ha ancora la guida accesa.
 5. «Ce l'hai», «In fila», «Fare il morto», «La fauce» del tunnel, e nella pupilla il riflesso del giocatore con la lancia.
 6. Le clip di jilly-corpo, in ordine: affiora, si_copre, manata, offre; prova_sorriso, io_e_te, nasconde_dietro; prende_viso,

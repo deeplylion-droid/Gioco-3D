@@ -164,15 +164,34 @@ func _run() -> void:
 	await _vai(Vector3(-35.4, 0, 26.0))
 	await _vai(Vector3(-38.0, 0, 26.0), 60)
 	check(p.global_position.x > -36.4, "il buco è chiuso dai peluche")
+	# chi lo vede e poi se ne va senza guardare: lui se ne va da solo, e il covo deve essere aperto lo stesso
 	var qv := w.bambino.global_position + Vector3.UP * 0.5
-	await _vai(Vector3(-35.35, 0, clampf(qv.z, 23.6, 29.3)))
-	for i in 400:
+	await _vai(Vector3(-35.0, 0, 26.0))
+	for i in 40:
 		_guarda(qv)
+		await get_tree().physics_frame
+	check(not sala.risolta, "a guardarlo fisso non succede niente")
+	await _strada([Vector3(-35.45, 0, 26.0), Vector3(-35.45, 0, 29.1), Vector3(-34.4, 0, 29.2), Vector3(-32.95, 0, 28.75), Vector3(-31.4, 0, 29.2), Vector3(-28.8, 0, 29.1), Vector3(-28.4, 0, 29.1)], "si torna indietro senza guardare")
+	for i in 120:
+		_guarda(p.global_position + Vector3(6, 1.5, 0))
+		await get_tree().physics_frame
+	check(sala.risolta and w._corpo == null, "se n'è andato da solo, e il buco c'è già")
+	await _strada([Vector3(-28.8, 0, 29.1), Vector3(-31.4, 0, 29.2), Vector3(-32.95, 0, 28.75), Vector3(-34.4, 0, 29.2), Vector3(-35.45, 0, 29.1), Vector3(-35.45, 0, 26.0), Vector3(-37.4, 0, 26.0)], "e di lì si entra nel covo")
+	await _riparti()
+	if not d.stanza.premi.risolta:
+		await _strada([Vector3(-34.4, 0, 29.2)], "di nuovo davanti alla parete")
+	else:
+		check(false, "ripartendo dai premi la parete è di nuovo intera")
+	sala = d.stanza.premi
+	qv = sala.parete.bambino.global_position + Vector3.UP * 0.5
+	await _vai(Vector3(-35.35, 0, clampf(qv.z, 23.6, 29.3)))
+	for i in 600:
+		_guarda(qv if i < 60 or i > 120 else p.global_position + Vector3(6, 1.6, 0))
 		await get_tree().physics_frame
 		if sala.risolta:
 			break
 	await _passi(200)
-	check(sala.risolta, "davanti a lui, guardandolo: salta giù e scappa")
+	check(sala.risolta, "ci si volta, si riguarda: gli occhi sono spenti, salta giù e scappa")
 	await _strada([Vector3(-35.4, 0, 26.0), Vector3(-38.6, 0, 26.0)], "la tenda è caduta, si entra nel covo")
 	check(int(GameState.snapshot.get("order", 0)) == 166, "checkpoint del covo")
 
@@ -201,23 +220,45 @@ func _run() -> void:
 	check(d.montacarichi.stato == Montacarichi.Stato.FERMO_SU, "il montacarichi è in alto")
 	await _strada([Vector3(-38.4, 0, 21.5), Vector3(-34.6, 0, 21.3), Vector3(-33.35, 0, 21.3)], "mentre conta: fino all'argano")
 	check(d.argano.can_interact(p), "l'argano si può girare")
+	Input.action_press(&"interact")
 	d.argano.interact(p)
-	await _passi(2)
-	check(d.montacarichi.stato == Montacarichi.Stato.SCENDE and not d.argano.can_interact(p), "e il montacarichi scende")
-	await _strada([Vector3(-32.0, 0, 21.55)], "dietro il riparo")
-	Input.action_press(&"crouch")
-	var secondi := 0
-	var cercate := 0
-	var prima_fase := cd.conta.fase
-	while d.montacarichi.stato != Montacarichi.Stato.FERMO_GIU and secondi < 60 * 45:
-		secondi += 1
-		await get_tree().physics_frame
-		if cd.conta.fase != prima_fase:
-			prima_fase = cd.conta.fase
-			cercate += int(prima_fase == ContaLei.Fase.CERCA)
-	Input.action_release(&"crouch")
-	check(secondi > 60 * 25 and secondi < 60 * 34, "ci mette mezzo minuto (%.1f s)" % (secondi / 60.0))
-	check(cercate >= 1 and not GameState.is_dying and cd.conta.volte == 0, "intanto ha cercato %d volte e dietro il riparo non trova nessuno" % cercate)
+	await _passi(120)
+	Input.action_release(&"interact")
+	await _passi(3)
+	var qui: float = d.montacarichi.manca()
+	check(d.montacarichi.stato == Montacarichi.Stato.SCENDE and qui < 0.86 and qui > 0.76, "due secondi di argano: la cabina è scesa un po' (manca %.2f)" % qui)
+	await _passi(60)
+	check(is_equal_approx(d.montacarichi.manca(), qui), "se si molla resta dov'è")
+	await _riparti()
+	check(absf(d.montacarichi.manca() - qui) < 0.01 and d.argano.can_interact(p), "morendo la cabina resta dov'era arrivata")
+	cd = d.stanza.get_node(^"ContaDeposito") as ContaDeposito
+	# chi rispetta la regola: gira mentre conta, sta dietro il riparo mentre cerca
+	var conto := {"cercate": 0, "fase": cd.conta.fase}
+	var inizio := Engine.get_physics_frames()
+	var fino_a := func() -> void:
+		if cd.conta.fase != int(conto["fase"]):
+			conto["fase"] = cd.conta.fase
+			conto["cercate"] += int(cd.conta.fase == ContaLei.Fase.CERCA)
+	for giro in 6:
+		while cd.conta.fase != ContaLei.Fase.CONTA:
+			fino_a.call()
+			await get_tree().physics_frame
+		await _strada([Vector3(-38.4, 0, 21.5), Vector3(-34.6, 0, 21.3), Vector3(-33.35, 0, 21.3)] if giro == 0 else [Vector3(-33.35, 0, 21.3)], "all'argano, giro %d" % (giro + 1))
+		Input.action_press(&"interact")
+		d.argano.interact(p)
+		while cd.conta.fase == ContaLei.Fase.CONTA and d.montacarichi.stato == Montacarichi.Stato.SCENDE:
+			await get_tree().physics_frame
+		Input.action_release(&"interact")
+		if d.montacarichi.stato == Montacarichi.Stato.FERMO_GIU:
+			break
+		await _strada([Vector3(-32.0, 0, 21.55)], "dietro il riparo")
+		Input.action_press(&"crouch")
+		while cd.conta.fase != ContaLei.Fase.CONTA:
+			fino_a.call()
+			await get_tree().physics_frame
+		Input.action_release(&"crouch")
+	check(d.montacarichi.stato == Montacarichi.Stato.FERMO_GIU, "la cabina è giù (%.0f s dalla ripartenza)" % ((Engine.get_physics_frames() - inizio) / 60.0))
+	check(int(conto["cercate"]) >= 1 and not GameState.is_dying and cd.conta.volte == 0, "ci si è nascosti %d volte e dietro il riparo non trova nessuno" % conto["cercate"])
 	await _aspetta(cd.conta, ContaLei.Fase.CONTA)
 	await _strada([Vector3(-29.0, 0, 21.5), Vector3(-27.7, 0, 22.0), Vector3(-27.6, 0, 23.2), Vector3(-23.0, 0, 23.2), Vector3(-21.4, 0, 21.5), Vector3(-19.45, 0, 21.5)], "passerella nord, canyon nord, montacarichi")
 	t = 0

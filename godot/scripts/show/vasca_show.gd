@@ -80,8 +80,14 @@ func costruisci_a_pezzi() -> void:
 
 
 func _pausa() -> void:
-	if costruzione_a_pezzi and is_inside_tree():
+	if costruzione_a_pezzi:
+		# (tolta dalla scena a metà, per esempio cambiando partenza F9: aspetta di rientrarci; se intanto viene liberata, la
+		# costruzione finisce lì, senza errori. Prima andava avanti fuori dalla scena, fino alla regia che cercava l'albero)
+		if not is_inside_tree():
+			await tree_entered
 		await get_tree().process_frame
+		if not is_inside_tree():
+			await tree_entered
 
 
 func _costruisci() -> void:
@@ -165,10 +171,24 @@ func _costruisci() -> void:
 	veri = PubblicoVero.new()
 	veri.name = "QuattroVeri"
 	add_child(veri)
-	veri.metti(pubblico.posti_veri.map(func(q: Vector3): return Transform3D(Basis(Vector3.UP, PI), q)))
+	var seduti := []
+	for i in pubblico.posti_veri.size():
+		# (i posti escono in ordine di fila, come SEDUTI)
+		var q := PubblicoCartone.SEDUTI[i]
+		seduti.append(Transform3D(Basis(Vector3.UP, PI + deg_to_rad(q.z)), pubblico.posti_veri[i] + Vector3(0, q.x, -q.y)))
+	veri.metti(seduti)
+	# (sono seduti lì davvero: non ci si passa attraverso, né loro né i ginocchi)
+	var corpo := StaticBody3D.new()
+	corpo.name = "CorpiVeri"
+	corpo.collision_layer = Layers.WORLD
+	corpo.collision_mask = 0
+	add_child(corpo)
+	for q in pubblico.posti_veri:
+		Graybox.box_shape(corpo, Vector3(0.56, 1.5, 1.05), q + Vector3(0, 0.30, -0.42))
 	veri.musica(false)
 	Presenze.crea(self, &"cubo", &"manovella", Transform3D(Basis(Vector3.UP, PI), arredo.posto_cubo))
 	await _pausa()
+	_sipario_porta = arredo.sipario_porta()
 	_fai_posto()
 	_zona_luce()
 	regia = RegiaShow.new()
@@ -452,9 +472,15 @@ func esci() -> void:
 	uscito.emit()
 
 
+var _sipario_porta: StaticBody3D
+
+
 func _segna(t: StringName) -> void:
 	if tappa != t:
 		tappa = t
+		var tirato := t != &"tribuna"
+		_sipario_porta.visible = tirato
+		_sipario_porta.collision_layer = Layers.WORLD if tirato else 0
 		tappa_cambiata.emit(t)
 
 

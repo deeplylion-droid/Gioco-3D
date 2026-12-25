@@ -25,7 +25,7 @@ func costruisci() -> void:
 	_ferro.albedo_color = Color(0.13, 0.13, 0.15)
 	_ferro.metallic = 0.65
 	_ferro.roughness = 0.5
-	for f: Callable in [_sedili, _fondale, _quinte, _grigliato, _castello, _ringhiere, _scalette, _vetri, _nido]:
+	for f: Callable in [_sedili, _fondale, _quinte, _grigliato, _castello, _ringhiere, _scalette, _vetri, _nido, _segnapasso, _pareti]:
 		f.call()
 		if a_pezzi and is_inside_tree():
 			await get_tree().process_frame
@@ -61,7 +61,7 @@ func _sedili() -> void:
 	var mesh := st.commit()
 	var gambe := SurfaceTool.new()
 	gambe.begin(Mesh.PRIMITIVE_TRIANGLES)
-	for b: Array in [[Vector3(0.05, 0.42, 0.05), Vector3(0, -0.23, 0.02)], [Vector3(0.18, 0.02, 0.18), Vector3(0, -0.43, 0.02)], [Vector3(0.40, 0.03, 0.05), Vector3(0, -0.025, 0.02)]]:
+	for b: Array in [[Vector3(0.05, 0.37, 0.05), Vector3(0, -0.255, 0.02)], [Vector3(0.18, 0.02, 0.18), Vector3(0, -0.43, 0.02)], [Vector3(0.40, 0.03, 0.05), Vector3(0, -0.055, 0.02)]]:
 		var bm := BoxMesh.new()
 		bm.size = b[0]
 		gambe.append_from(bm, 0, Transform3D(Basis(), b[1]))
@@ -180,6 +180,107 @@ func _quinte() -> void:
 	add_child(m)
 
 
+## Un filo di luce sull'orlo di ogni gradino del corridoio: dall'isola la tribuna si legge.
+func _segnapasso() -> void:
+	var bm := BoxMesh.new()
+	bm.size = Vector3(1.30, 0.012, 0.025)
+	bm.material = Graybox.lamp_material(Color(1.0, 0.60, 0.26), 1.1)
+	var mm := MultiMesh.new()
+	mm.transform_format = MultiMesh.TRANSFORM_3D
+	mm.mesh = bm
+	mm.instance_count = StrutturaShow.FILE * 2
+	var lista := []
+	for i in StrutturaShow.FILE * 2:
+		lista.append(Transform3D(Basis(), Vector3(0, StrutturaShow.FILA_H * 0.5 * (i + 1) + 0.005, StrutturaShow.TRIBUNA_Z + i * StrutturaShow.FILA_P * 0.5 + 0.0135)))
+		mm.set_instance_transform(i, lista[i])
+	var mi := MultiMeshInstance3D.new()
+	mi.name = "Segnapasso"
+	mi.multimesh = mm
+	mi.set_meta(&"trasformazioni", lista)
+	add_child(mi)
+
+
+## Le pareti lunghe non sono nude: il filo di lampadine della festa da una lesena all'altra, due salvagenti al muro, un telo
+## arrotolato per terra.
+func _pareti() -> void:
+	var x := StrutturaShow.EST - 0.22
+	var lesene := [-5.8, -1.0, 3.8, 8.6, 13.4, 18.2, 23.0]
+	var posti := []
+	for i in lesene.size() - 1:
+		var a := Vector3(x - 0.05, 4.3, lesene[i])
+		var c := Vector3(x - 0.05, 4.3, lesene[i + 1])
+		var prima := a
+		for k in range(1, 9):
+			var u := k / 8.0
+			var q := a.lerp(c, u) + Vector3.DOWN * 0.42 * 4.0 * u * (1.0 - u)
+			PezziVasca.tra(self, prima, q, 0.006, _ferro, "CavoFesta")
+			if k < 8:
+				posti.append(Transform3D(Basis(), q + Vector3.DOWN * 0.036))
+			prima = q
+	for z: float in lesene:
+		PezziVasca.box(self, Vector3(0.06, 0.05, 0.05), Vector3(x - 0.028, 4.3, z), _ferro, "GancioFesta")
+	var sm := SphereMesh.new()
+	sm.radius = 0.034
+	sm.height = 0.085
+	sm.radial_segments = 8
+	sm.rings = 4
+	for viva: bool in [true, false]:
+		# (una su quattro è bruciata)
+		var suoi := posti.filter(func(t: Transform3D): return (posti.find(t) % 4 != 2) == viva)
+		var mm := MultiMesh.new()
+		mm.transform_format = MultiMesh.TRANSFORM_3D
+		mm.mesh = sm
+		mm.instance_count = suoi.size()
+		for i in suoi.size():
+			mm.set_instance_transform(i, suoi[i])
+		var mi := MultiMeshInstance3D.new()
+		mi.name = "LampadineFesta" if viva else "LampadineBruciate"
+		mi.multimesh = mm
+		mi.material_override = Graybox.lamp_material(Color(1.0, 0.66, 0.32), 1.6) if viva else _ferro
+		mi.set_meta(&"trasformazioni", suoi)
+		mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		add_child(mi)
+	for z: float in [6.2, 15.9]:
+		var s := (load("res://assets/fiume_lento/salvagente.glb") as PackedScene).instantiate() as Node3D
+		s.name = "Salvagente"
+		s.basis = Basis(Vector3.UP, -PI * 0.5)
+		s.position = Vector3(StrutturaShow.EST - 0.0892, 0.95, z)
+		add_child(s, true)
+	var tela := StandardMaterial3D.new()
+	tela.albedo_color = Color(0.20, 0.36, 0.40)
+	tela.roughness = 0.9
+	var r := PezziVasca.cylinder(self, 0.15, 2.6, Vector3(StrutturaShow.EST - 0.152, 0.15, 15.5), tela, "TeloArrotolato")
+	r.rotation_degrees.x = 90
+	for z: float in [14.7, 16.3]:
+		var l := PezziVasca.cylinder(self, 0.156, 0.04, Vector3(StrutturaShow.EST - 0.158, 0.156, z), _ferro, "Cinghia")
+		l.rotation_degrees.x = 90
+
+
+## Il sipario della porta in cima alla tribuna: aperto finché si sta lì, tirato appena si scende (di là il teatro non c'è più).
+func sipario_porta() -> StaticBody3D:
+	var c := StaticBody3D.new()
+	c.name = "SiparioPorta"
+	c.collision_layer = Layers.WORLD
+	c.collision_mask = 0
+	c.position = Vector3(0, 3.75, StrutturaShow.SUD + 0.10)
+	add_child(c)
+	var v := StandardMaterial3D.new()
+	v.albedo_texture = load("res://assets/show/velluto_col.jpg")
+	v.normal_enabled = true
+	v.normal_texture = load("res://assets/show/velluto_nrm.jpg")
+	v.albedo_color = Color(0.85, 0.16, 0.14)
+	v.roughness = 0.85
+	v.cull_mode = BaseMaterial3D.CULL_DISABLED
+	var t := _telo(1.20, 2.28, 0.07, 6.0, v)
+	t.name = "Telo"
+	t.rotation.y = PI
+	c.add_child(t)
+	var a := PezziVasca.cylinder(c, 0.018, 1.20, Vector3(0, 1.12, 0), _ferro, "Asta")
+	a.rotation_degrees.z = 90
+	Graybox.box_shape(c, Vector3(1.2, 2.3, 0.08), Vector3.ZERO)
+	return c
+
+
 ## Un telo largo e alto così, con [param pieghe] pieghe profonde [param fondo] m, centrato nell'origine, che guarda +Z.
 func _telo(largo: float, alto: float, fondo: float, pieghe: float, mat: Material) -> MeshInstance3D:
 	var st := SurfaceTool.new()
@@ -285,8 +386,8 @@ func _scalette() -> void:
 			var su := base + fuori * 0.10 + x + Vector3.UP * (cima + 0.62)
 			PezziVasca.tra(self, giu, su, 0.02, inox, "Montante_scaletta")
 			PezziVasca.sfera(self, 0.032, su, inox, "Pomo_scaletta")
-			PezziVasca.tra(self, base + fuori * 0.10 + x + Vector3.UP * (cima - 0.10), base + x + Vector3.UP * (cima - 0.10) - fuori * 0.005, 0.016, inox, "Fissaggio_scaletta")
-			PezziVasca.tra(self, giu, giu - fuori * 0.105, 0.016, inox, "Fissaggio_scaletta")
+			PezziVasca.tra(self, base + fuori * 0.10 + x + Vector3.UP * (cima - 0.10), base + x + Vector3.UP * (cima - 0.10) - fuori * 0.03, 0.016, inox, "Fissaggio_scaletta")
+			PezziVasca.tra(self, giu, giu - fuori * 0.13, 0.016, inox, "Fissaggio_scaletta")
 		for k in 5:
 			var y := cima - 0.18 - 0.32 * k
 			PezziVasca.tra(self, base + fuori * 0.10 + Vector3(-0.24, y, 0), base + fuori * 0.10 + Vector3(0.24, y, 0), 0.016, inox, "Piolo")

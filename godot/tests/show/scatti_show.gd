@@ -27,6 +27,10 @@ const SCATTI := {
 	"presa2": [&"palco", "presa 2.2", Vector3(1.5, 1.2, -7.6), Vector3(0, 1, 0), 62.0],
 	"presa1b": [&"palco", "presa 1.8", Vector3(1.5, 1.2, -7.6), Vector3(0, 1, 0), 62.0],
 	"presa3": [&"palco", "presa 3.2", Vector3(1.5, 1.2, -7.6), Vector3(0, 1, 0), 62.0],
+	"retro": [&"tribuna", "attesa", Vector3(0.0, 3.6, 24.0), Vector3(-3.6, 2.2, 22.0), 60.0],
+	"caduto": [&"tribuna", "attesa", Vector3(-3.7, 4.2, 24.6), Vector3(-5.2, 2.2, 23.0), 60.0],
+	"parete": [&"bordo", "attesa", Vector3(6.0, 1.6, 12.6), Vector3(10.4, 1.7, 15.6), 65.0],
+	"seduto": [&"tribuna", "attesa", Vector3(1.0, 1.75, 18.75), Vector3(2.55, 1.45, 19.4), 55.0],
 	"alto": [&"bordo", "culla", Vector3(-8.5, 10.5, 24.5), Vector3(0.0, 0.0, -4.0), 80.0],
 }
 
