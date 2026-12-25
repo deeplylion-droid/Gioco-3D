@@ -246,6 +246,18 @@ func mossa_tunnel() -> StringName:
 	return fuga.scegli()
 
 
+## Quanto l'hai sfidata nel capitolo: 0 mai, 1 otto volte o più.
+func sfida() -> float:
+	return clampf(_RICORDI.sfide / 8.0, 0.0, 1.0)
+
+
+## La seconda fuga (tunnel, dopo la stazione): non canta più, e chi l'ha sfidata spesso la trova più vicina. Le chiavi sono le
+## variabili di SalaSottomarino. Gli 8 m e la finestra per spruzzarla non cambiano mai: più vicina, non più ingiusta.
+func seconda_fuga() -> Dictionary:
+	var k := sfida()
+	return {"canta": false, "distanza_max": lerpf(18.0, 12.0, k), "avvicinamento": lerpf(15.0, 9.0, k)}
+
+
 ## Uno specchio d'acqua che la mente può usare. [param marker] è uno dei punti_uscita di [param acqua].
 func specchio(id: StringName, z: StringName, acqua: AcquaDiLei, marker: Node3D, vicini := {}, ripari: Array = [],
 		tipo := CervelloLei.Tipo.INTERA) -> void:
@@ -447,6 +459,7 @@ func _esegui(o: Dictionary) -> void:
 						if tutta:
 							_RICORDI.risposto(StringName(o.scena.id)))
 		&"colta":
+			_RICORDI.sfidata()
 			if _scena and is_instance_valid(_scena):
 				_scena.ti_ha_visto()
 		&"vattene":
