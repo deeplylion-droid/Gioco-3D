@@ -32,6 +32,10 @@ la stessa per la roccia, gli shader, il gioco e i test.
 
 ## Il momento prima e lo scatto della luce
 
+La vacanza: per i primi quaranta secondi, finché si resta all'ingresso e sulla pedana, lei non c'è. Gola d'ingresso col riverbero d'oro e una fila di
+orme piccole di sale, uccelli, lucine accese piano, il sole. Poi arriva la mano sullo scoglio e le lucine si spengono. Chi scende subito sugli scogli la
+vede subito (la regola va mostrata prima del rischio): per lui la vacanza è più corta.
+
 Chiusa la quarta pozza passano 3,4 secondi in cui tutto è troppo bello: il sole cresce della metà, le lucine si accendono una fila alla volta,
 l'acqua si ferma e le fiammelle tornano intere, gli uccelli cantano giusti. Un tremito da lampadina. Poi la catena corre: le lucine muoiono in
 quattro scatti, il sole è giù in mezzo secondo, tre secondi di nero e silenzio, con un lampo solo: il bambino è in piedi. «Riduci i lampi»: niente
@@ -49,22 +53,22 @@ tremito, e i lampi diventano un chiarore lento a meno di metà forza.
 
 ## Stato (25 dicembre)
 
-- **Montata nella sala.** Provato senza schermo col giocatore vero: a piedi dalla sala pompe a L1, dentro fino alla pedana, e dalla terrazza per T e
-  C2 fino al fiume (`test_strada`, i tratti delle rapide; in mezzo un teletrasporto, la strada interna la provano gli altri test); le sette ripartenze montate;
-  caricamento, attesa e liberazione. Il fotogramma più lungo mentre si costruisce: 77-118 ms senza schermo (era 769).
+- **Montata nella sala.** Provato senza schermo col giocatore vero: tutta la zona a piedi, da L1 a T, senza teletrasporti (`test_rapide_innesto.gd tutta`,
+  114 s di fila; anche dentro `test_strada`); le sette ripartenze montate; caricamento, attesa e liberazione. Mentre si costruisce i fotogrammi stanno
+  sui 30 ms o sotto (il peggiore visto: 38); mentre arrivano i file grossi ne restano tre da 50-70 ms.
 - Test della zona: strada, scene, giro, ripartenze, ingresso, innesto, stupore.
-- Posizionamento in quattro stati (inizio, notte, dopo il giro, montata nella sala): nessun oggetto sospeso, niente di coperto. Casi voluti, con
+- Posizionamento in quattro stati (inizio, notte, dopo il giro, montata nella sala): 0 casi aperti. All'ultimo giro due capi delle lucine erano nel vuoto (le palme sotto sono più basse): adesso ci sono due pali. Casi voluti, con
   la misura, in `tests/eccezioni_080/rapide.json` (le cinture cucite nei sedili; una cella sull'orlo della terrazza).
 - Conti: 1,32 M triangoli, 263 disegni, 42,5 MB di texture, 14 shader; tetti in `bilanci/rapide.json`. Pacchetto: circa 21 MB in più
-  (12 la roccia, 4 le sue collisioni, 2,8 i due fogli, 2 i fenicotteri).
+  (12 la roccia, 4-5 le sue collisioni, 2,8 i due fogli, 2 i fenicotteri).
 - Rosa (tinta 300-350) nel tramonto: 0,01% nella cartolina e nella gola. L'agnellino è fluorescente rosa, com'è il suo modello: 0,2%.
 - Scatti: `docs/visione/scatti/rapide/foglio_stupore.jpg`.
 
 ## Non fatto o non verificato
 
-- Mai girata su una scheda vera, né vista in movimento: solo scatti fermi col renderer software e test senza schermo. Tutta la zona a piedi, montata nella sala
-  e senza teletrasporti, non l'ha fatta nessuno.
-- Suoni mai ascoltati, nemmeno il nastro degli uccelli (fatto da `assets_src/rapide/uccelli.py`, guardato solo nello spettro).
+- Mai girata su una scheda vera, né vista in movimento: solo scatti fermi col renderer software e test senza schermo.
+- I suoni sono quelli dell'audio (nastro degli uccelli, scatto e caduta del sole, cratere, onda, scaglie, fiato): nessuno li ha ascoltati nella zona.
+- Le lucine e le liane che oscillano con la nave (atmosfera) non le ha viste nessuno.
 - La testa aperta nell'ombra dell'agnellino non si distingue: si vede un'ombra lunga, sua, che arriva verso chi guarda.
 - L'orma: la mano è in posa col comando delle braccia, non con la clip `ripassa_orma`; da due metri e mezzo il dito si legge poco.
 - «Riduci movimento» nel giro e la seconda preda «Ce l'hai» mancano.
