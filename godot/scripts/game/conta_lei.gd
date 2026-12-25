@@ -33,6 +33,10 @@ const _RICORDI := preload("res://scripts/game/stato_lei.gd")
 var acqua: AcquaDiLei
 var uscita: Node3D
 var ripari: Array[Node3D] = []
+## Dove guarda quando affiora (INF: verso di te). Il petto non si gira più: solo la luce.
+var davanti := Vector3.INF
+## Dopo quante volte di fila nello stesso riparo te lo porta via. L'ultimo riparo non lo toglie mai.
+var porta_via_dopo := 3
 var fase := Fase.FERMA
 var giro := 0
 var volte := 0
@@ -97,7 +101,7 @@ func _physics_process(delta: float) -> void:
 	match fase:
 		Fase.AFFIORA:
 			if acqua.fase == AcquaDiLei.Fase.LONTANA:
-				acqua.affiora(uscita, p.global_position)
+				acqua.affiora(uscita, davanti if davanti.is_finite() else p.global_position)
 			elif acqua.fase == AcquaDiLei.Fase.AFFIORA and _t >= 2.2:
 				_comincia_a_contare()
 		Fase.CONTA:
@@ -254,7 +258,7 @@ func _cerca(delta: float, p: Player) -> void:
 		m[1] = 3.0
 		AcquaDiLei._lei.pausa.inclinata = 1.0
 		AcquaDiLei._lei.pausa.adesso()
-		if int(sospetti.get(r, 0)) >= 3:
+		if int(sospetti.get(r, 0)) >= porta_via_dopo and ripari.size() > 1:
 			_porta_via(r, p)
 		else:
 			Audio.suona(&"lei_cucu", faro.global_position)
