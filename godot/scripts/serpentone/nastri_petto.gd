@@ -4,10 +4,15 @@ extends MeshInstance3D
 ## legati alle ossa del busto, con la pelle e il battito dei suoi tentacoli.
 ##   NastriPetto.su(lei)      # una volta sola, dopo che lei ha il modello; funziona con qualunque MedusaStatue
 
-const MESH := "res://assets/models/medusa/nastri_petto.res"
+const MESH := "res://assets/models/medusa/scartati/nastri_petto.res"
+## Spenti dalla 0.8.0: il petto lo copre il corpetto del modello (Medusa_Corpetto, squadra jilly-corpo), in ogni posa. Per
+## riaverli: vero, e la mesh torna fuori da scartati/ (quella cartella non si esporta).
+const ACCESI := false
 
 
 static func su(lei: Node3D) -> NastriPetto:
+	if not ACCESI:
+		return null
 	var gia := lei.find_child("NastriPetto", true, false) as NastriPetto
 	if gia:
 		return gia

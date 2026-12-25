@@ -30,9 +30,9 @@ func _fisica(n: int) -> void:
 func _coperto(c: ContaDeposito, q: Vector3) -> bool:
 	_p.teleport(q)
 	await _fisica(20)
-	# (affiorata verso il covo, l'occhio sta un metro e mezzo più a ovest del centro: si prova da lì e dal centro)
-	for lato: float in [0.0, -1.6]:
-		var o := Vector3(ContaDeposito.CENTRO.x + lato, DepositoPremi.ACQUA + 1.5, ContaDeposito.CENTRO.y)
+	# (affiorata verso la passerella, l'occhio sta un metro e mezzo più a nord del centro: si prova da lì e dal centro)
+	for avanti: float in [0.0, 1.6]:
+		var o := Vector3(ContaDeposito.CENTRO.x, DepositoPremi.ACQUA + 1.5, ContaDeposito.CENTRO.y - avanti)
 		var liberi := 0
 		for alto: float in [0.3, 0.7, 1.0]:
 			var r := PhysicsRayQueryParameters3D.create(o, _p.global_position + Vector3.UP * alto, Layers.WORLD | Layers.PROPS, [_p.get_rid()])
@@ -64,7 +64,7 @@ func _run() -> void:
 	check(c.conta.fase == ContaLei.Fase.FERMA, "la tessera è ancora sulla cassa: lei non conta")
 
 	print("I ripari")
-	for i in 6:
+	for i in DepositoPremi.RIPARI.size():
 		var x: Array = DepositoPremi.RIPARI[i]
 		var via := Vector3(x[0] - ContaDeposito.CENTRO.x, 0, x[1] - ContaDeposito.CENTRO.y)
 		# (dietro: in pianta sta lungo il lato del boccaporto)
@@ -83,11 +83,11 @@ func _run() -> void:
 	await _fisica(60 * 16)
 	check(n[0] == 10, "ripresa la tessera affiora e conta: dieci note (%d)" % n[0])
 	var occhio := AcquaDiLei._lei.get_eye_position()
-	check(Vector2(occhio.x + 32.9, occhio.z - 25.35).length() < 2.0 and occhio.y < DepositoPremi.SOFFITTO - 0.3 and occhio.y > DepositoPremi.ACQUA,
+	check(Vector2(occhio.x - ContaDeposito.CENTRO.x, occhio.z - 25.35).length() < 2.0 and occhio.y < DepositoPremi.SOFFITTO - 0.3 and occhio.y > DepositoPremi.ACQUA,
 			"sta nel boccaporto, sotto il soffitto (occhio %s)" % occhio.snapped(Vector3.ONE * 0.1))
-	c._nel_boccaporto(c.ripari[5])
+	c._nel_boccaporto(c.ripari[-1])
 	await _fisica(100)
-	check(c.ripari.size() == 5 and not await _coperto(c, Vector3(-32.0, F + 0.05, 21.67)), "il riparo portato via non copre più")
+	check(c.ripari.size() == DepositoPremi.RIPARI.size() - 1 and not await _coperto(c, Vector3(-32.0, F + 0.05, 21.67)), "il riparo portato via non copre più")
 	_p.teleport(Vector3(-29.0, F + 0.05, 21.6))
 	await _fisica(5)
 	check(c.conta.fase == ContaLei.Fase.FINITA, "nel canyon nord smette")

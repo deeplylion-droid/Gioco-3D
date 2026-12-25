@@ -9,12 +9,13 @@ ripartenze in corsa. **Nella 0.8.0, in più:** gli scarichi della torre e le sei
   paperella scivola giù e dopo due secondi e mezzo fa *ciac*; scendendo, tre vetri cedono e gli passano accanto girando.
 - **Gli scarichi.** Dalle cinque vasche sotto i salti un tubo di ferro coi manicotti di vetro va al pozzo. Un battito rosa sale dal pozzo e si ferma sotto il
   salto che stai per fare: si vede prima di saltare. Chi cade in quella vasca ha 4 s per risalire dalla scaletta.
+  Chi salta e non cade, per due volte: una mano esce dalla vasca appena passata, bussa sul bordo e torna giù. Non prende, e bussa solo quando la vasca si vede.
 - **La conta.** Comincia imboccando lo scivolo dopo l'ultima pedana alta (-12): dieci colpi sullo scafo, a ogni colpo si spegne un piano, dall'alto. La bocca
   del serpente resta accesa e cresce. Il decimo colpo cade quando si arriva alla bocca: chi è in anticipo sente accelerare, a chi è in ritardo i numeri si
   allungano (0,38-2,2 s). Dopo il decimo, 3,5 s di rosa nella vasca e poi viene preso. In una vasca di raccolta la conta si ferma; gli scarichi, mentre
   conta, sono spenti. Misure (`test_conta_corsa`, secondi e colpi sentiti fino alla bocca): senza sbagliare 6,9 s e 8; camminando 8,4 e 9; esitando 10,9 e
   10; ripartendo da -15 4,1 e 8; fermo al fondo, preso dopo 10,5 s.
-- **Il suo petto è sempre coperto** da quattro nastri suoi (`NastriPetto.su(lei)`, cotti da `tools/nastri_petto_cuoci.gd`), in tutte le scene di queste zone.
+- **Il suo petto è sempre coperto** dal corpetto del modello (`Medusa_Corpetto`, jilly-corpo). I nastri fatti prima qui (`NastriPetto`) sono spenti e la mesh sta in `scartati/`.
 - **Il Serpentone.** 841 m di tubi, 84 s, 57 km/h. Lei vera nel tubo, distesa lungo la curva; il rosa arriva prima di lei; l'ombra accanto; l'anello di vetro
   sul mare e l'occhio (una volta per partita, solo per chi guarda da quella parte); il cuscino che ti gira, tre affondi; la caduta di nove metri e lei
   che scende con la campana aperta; la spirale; il buio; in fondo lei a braccia aperte.
@@ -49,10 +50,10 @@ La scivolata fisica nelle condotte (22 ottobre), «lei nei tubi non entra» (19 
 `shaders/mare/occhio_mare.gdshader`: il disegno dell'occhio è passato, identico, in `occhio_mare.gdshaderinc`; `occhio_sul_mare.gdshader` lo usa per chi lo vede dal cielo.
 
 ## Non fatto
-Dell'intervento 9 mancano i tre scivoli lunghi al posto dei nove pezzi corti (la torre provata non si rigenera) e la mano che bussa sul bordo se non cadi.
+Dell'intervento 9 mancano i tre scivoli lunghi al posto dei nove pezzi corti (la torre provata non si rigenera).
 
 ## Per le altre squadre
 - **mani:** il corpo per ombra e foto è `corpo_foto.glb`, dal vostro stesso corpo CC0. Nei tubi l'ombra è ancora fatta di capsule (`Serpentone._corpo_ombra`).
-- **audio:** per ora suoni che c'erano già. Servono: giunti a due velocità, tenda di gomma, risucchio, vetro che cede, pioggia sul vetro, flash col condensatore, stampa.
+- **audio:** montati tenda, flash, stampa, risucchio, vetri, `conta_scafo` con le dieci note di lei, `lei_sale_scarico`, il mezzo secondo di silenzio prima dell'affondo, `Audio.corsa.modo` nell'anello ("vetro") e alle braccia ("vuoto"). Vento e giunti li fa `CorsaTubo`. Nessuno li ha ancora ascoltati nel gioco.
 - **regista:** `Serpentone.preso(abbraccio)` e `ripartito(s)` per cerotti e aiuti.
 - **luce, atmosfera, apertura:** `mare_notte`, `muro_pioggia`, `fiancata`, `vetro_lanterna` in `shaders/serpentone/` possono diventare comuni.

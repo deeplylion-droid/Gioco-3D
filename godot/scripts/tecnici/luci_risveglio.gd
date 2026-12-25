@@ -32,7 +32,7 @@ func _applica_dopo() -> void:
 
 
 func _applica(fase: GameState.Luci) -> void:
-	if not attivo or not is_inside_tree():
+	if not attivo or not is_inside_tree() or get_tree().current_scene == null:
 		return
 	match fase:
 		GameState.Luci.PRIMA_DEL_RISVEGLIO:
@@ -45,9 +45,10 @@ func _applica(fase: GameState.Luci) -> void:
 		GameState.Luci.BLACKOUT:
 			for l in _luci():
 				_ricorda(l)
+				# (l'energia sempre com'era: chi si riaccende dopo da sé, come LuceTurno in infermeria, restava col lampo, tre volte tanto)
+				l.light_energy = float(_originali[l][0])
 				if _di_emergenza(l):
 					l.visible = bool(_originali[l][1])
-					l.light_energy = float(_originali[l][0])
 				else:
 					l.visible = false
 			for n in get_tree().current_scene.find_children("*", "Neon", true, false):

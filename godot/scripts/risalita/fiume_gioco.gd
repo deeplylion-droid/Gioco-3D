@@ -2622,6 +2622,12 @@ var dati_pile := {}
 var pile_salvate: Resource
 
 
+## La fila dell'imbarco a piedi, dall'ingresso alla cabina (coordinate del fiume), per i giocatori finti dei test: dritti in fondo. Il
+## bagnino in coda (BagninoInFila) sta di lato, a destra, e si passa senza girargli intorno.
+static func fila_a_piedi() -> Array[Vector3]:
+	return [FINE_FILA]
+
+
 ## Le pile a sud dell'approdo stanno dove adesso c'è la Galleria: nel file restano, qui si saltano.
 static func _senza_galleria(d: Dictionary) -> Dictionary:
 	var out := d.duplicate()
@@ -3139,7 +3145,10 @@ func _imbarco() -> void:
 			if _randf() < 0.12:
 				# una transenna caduta
 				var t := _metti("transenna", tp + lato * sgn * 0.5, rot + _randf_range(-20.0, 20.0))
-				t.rotation_degrees.x = 88.0
+				# (sempre verso fuori: cadendo tutte dallo stesso verso, quelle di un lato finivano 70 cm dentro il passaggio e
+				# qualche sorteggio chiudeva la fila; collaudo, 24 dicembre)
+				var cade := signf((Basis(Vector3.UP, deg_to_rad(t.rotation_degrees.y)) * Vector3.BACK).dot(lato * sgn))
+				t.rotation_degrees.x = 88.0 * cade
 				_a_terra(t)   # (prima a 27 cm a occhio: restava 5 mm sopra il pavimento)
 				# a terra anche lei ferma i piedi (prima ci si passava attraverso)
 				var fc := CollisionShape3D.new()
@@ -3304,7 +3313,7 @@ func _approdo() -> void:
 	_lampada_calda(Vector3(X0, 3.0, PORTA_Z - 1.6), 90.0, 3.0)
 	if not NANNA:      # (il rosso entrava dal portale e spegneva il blu della Galleria: in fondo si vede solo la calda)
 		_lampada_rossa(Vector3(X0, 2.9, PORTA_Z + 1.4), Vector3(1, -0.6, 0))
-	for z in ([-14.0] if NANNA else [-14.0, 14.0]):
+	for z in ([] if LabirintoCieli.attivo else [-14.0] if NANNA else [-14.0, 14.0]):      # (il palco la porterebbe ad altezza testa)
 		_lampada_calda(Vector3(xm - 0.15, 3.0, z), -90.0, 2.5 if z < 0.0 else 0.0)
 
 

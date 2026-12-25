@@ -45,6 +45,11 @@ func _run() -> void:
 	if preset < 2:
 		Grafica.applica_preset(["basso", "medio"][preset])
 		await get_tree().process_frame
+	DirAccess.make_dir_recursive_absolute(a[1])
+	# (SHOW_PRESET=basso: il preset grafico vero, non solo la qualità dell'acqua)
+	if OS.has_environment("SHOW_PRESET"):
+		Grafica.salva_su_disco = false
+		Grafica.applica_preset(OS.get_environment("SHOW_PRESET"))
 	get_tree().root.scaling_3d_scale = 1.0
 	var v: VascaShow = null
 	var tappa := &""

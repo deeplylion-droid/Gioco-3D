@@ -200,10 +200,11 @@ func _zona_luce() -> void:
 	s.classe = SchedaLuce.Classe.B
 	s.alto = Color(0.15, 0.21, 0.36)
 	s.basso = Color(0.06, 0.04, 0.09)
-	s.energia = 0.5
-	s.esposizione = 1.2
+	s.energia = 0.8
+	s.esposizione = 1.3
 	s.contrasto = 1.15
-	s.nebbia = 0.006
+	s.senza_nebbia = 3.2
+	s.nebbia = 0.010
 	s.grado = &"show"
 	s.fuoco = 30.0
 	s.fuoco_sfuma = 20.0

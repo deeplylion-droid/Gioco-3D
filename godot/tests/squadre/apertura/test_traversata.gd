@@ -31,7 +31,7 @@ func _run() -> void:
 	var env := Environment.new()
 	env.ambient_light_color = Color(0.1, 0.2, 0.3)
 	env.volumetric_fog_density = 0.015
-	for giro in 2:
+	for giro in 3:
 		var tr := Traversata.new()
 		livello.add_child(tr)
 		tr.prepara(sala, env)
@@ -41,14 +41,28 @@ func _run() -> void:
 		var t := 0.0
 		while t < fino:
 			tr.vai_a(t)
+			if t < 3.4:
+				guai += _se(luci.any(func(l: Light3D): return l.light_cull_mask == 0), "una luce si spegne prima che arrivi l'acqua (%.1f)" % t)
+			if t > 5.6 and t < 5.85:
+				guai += _se(luci[2].light_cull_mask != 0, "il lampione non si spegne quando gli passa l'acqua")
 			if t > 7.0 and t < 8.0:
 				guai += _se(luci[0].light_cull_mask != 0, "la rossa resta accesa sott'acqua")
-				guai += _se(luci[2].light_cull_mask == 0, "il lampione si è spento")
+				guai += _se(luci[2].light_cull_mask == 0, "il lampione non si è riacceso")
 			if t > 15.65 and t < 16.05:
 				guai += _se(tr.vicinanza <= 0.5, "nel mezzo secondo di niente la sua luce è già andata via")
 			t += 0.05
 		if giro == 0:
 			tr.finisci()
+		elif giro == 2:
+			# (il terzo va avanti da solo fino in fondo: il mare finisce, poi le luci tornano una alla volta)
+			var finita := [0, 0]
+			tr.finita.connect(func(): finita[0] += 1)
+			tr.spenta.connect(func(): finita[1] += 1)
+			tr.t = 20.9
+			tr._process(0.2)
+			guai += _se(finita != [1, 0] or not tr.in_corso, "dopo il mare le luci devono ancora tornare %s" % [finita])
+			tr._process(10.0)
+			guai += _se(finita != [1, 1] or tr.in_corso, "alla fine tutto spento %s" % [finita])
 		tr.free()      # al secondo giro se ne va a metà
 		guai += _se(vetro.get_surface_override_material(0) != prima, "il vetro non è tornato (giro %d)" % giro)
 		for l in luci:

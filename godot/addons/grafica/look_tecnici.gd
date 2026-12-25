@@ -690,7 +690,7 @@ func cuoci_gi() -> void:
 		var v := gi as VoxelGI
 		v.bake(v.get_meta(&"stanza"))
 		var percorso := cartella_gi.path_join(String(v.name).trim_prefix("GI_") + ".res")
-		print("GI ", v.name, " -> ", percorso, " ", ResourceSaver.save(v.data, percorso))
+		print("GI ", v.name, " -> ", percorso, " ", ResourceSaver.save(v.data, percorso, ResourceSaver.FLAG_COMPRESS))
 	LookInterni.ripristina_emissioni(spente)
 
 

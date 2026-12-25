@@ -140,10 +140,11 @@ func _iride() -> ImageTexture:
 
 func _fari() -> void:
 	# [posizione sul traliccio, mira, colore, energia, angolo]
+	# (squadra luce: i due sul palco sono il fondale; i due sull'acqua restano un filo, perché il punto è lei nel faro)
 	for f in [[Vector3(-7.5, 8.1, -9.0), Vector3(-5.0, 1.5, -20.8), Color(1.0, 0.12, 0.55), 24.0, 28.0],
 			[Vector3(7.5, 8.1, -9.0), Vector3(5.0, 1.5, -20.8), Color(1.0, 0.50, 0.12), 24.0, 28.0],
-			[Vector3(-8.0, 8.1, 7.0), Vector3(-3.0, -0.4, -3.0), Color(0.34, 0.26, 1.0), 16.0, 24.0],
-			[Vector3(8.0, 8.1, 7.0), Vector3(4.0, -0.4, -5.0), Color(1.0, 0.16, 0.42), 11.0, 24.0]]:
+			[Vector3(-8.0, 8.1, 7.0), Vector3(-3.0, -0.4, -3.0), Color(0.34, 0.26, 1.0), 5.0, 24.0],
+			[Vector3(8.0, 8.1, 7.0), Vector3(4.0, -0.4, -5.0), Color(1.0, 0.16, 0.42), 4.0, 24.0]]:
 		var s := SpotLight3D.new()
 		s.position = f[0]
 		s.light_color = f[2]
@@ -185,7 +186,7 @@ func _muri_lavati() -> void:
 		var o := OmniLight3D.new()
 		o.position = q
 		o.light_color = Color(0.46, 0.60, 1.0)
-		o.light_energy = 2.8
+		o.light_energy = 1.8
 		o.omni_range = 20.0
 		o.omni_attenuation = 0.8
 		o.shadow_enabled = false
@@ -445,7 +446,7 @@ func _scrivi() -> void:
 	var tinta := Color(0.55, 0.35, 1.0).lerp(Color(1.0, 0.93, 0.80), caldo)
 	var on := faro
 	spot.light_color = tinta
-	spot.light_energy = 4.6 * on * lerpf(0.35, 1.0, caldo)
+	spot.light_energy = 7.0 * on * lerpf(0.35, 1.0, caldo)
 	spot.visible = on > 0.01
 	cono.visible = on > 0.01
 	cono.transform = Transform3D(spot.basis * Basis.from_scale(Vector3(raggio / 3.2, raggio / 3.2, d / 30.0)), da)
@@ -456,7 +457,7 @@ func _scrivi() -> void:
 	for c in _colorati:
 		c[0].light_energy = c[1] * corrente
 		c[0].visible = corrente > 0.01
-		(c[2] as ShaderMaterial).set_shader_parameter("forza", 0.045 * corrente)
+		(c[2] as ShaderMaterial).set_shader_parameter("forza", 0.045 * corrente * clampf(float(c[1]) / 24.0, 0.0, 1.0))
 	for c in _lavati:
 		c[0].light_energy = 6.0 * c[1] * lerpf(0.25, 1.0, corrente)
 	for o in _ribalta:

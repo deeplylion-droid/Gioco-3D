@@ -40,7 +40,19 @@ def campiona(T, passo):
     return p, n[i], i
 
 
-V = J['passo']
+# pozze dipinte da una squadra: un'immagine vista dall'alto (chiaro = acqua), il suo rettangolo nel mondo e come si torna alla zona
+PM = np.zeros((0, 3))
+if 'maschera_pozze' in J:
+    mp = J['maschera_pozze']
+    im = np.asarray(Image.open(f"{RAD}/{mp['file']}").convert('L'), float) / 255
+    ri, co = np.nonzero(im > .5)
+    x, z, l, h = mp['rettangolo']
+    wx, wz = x + (co + .5) / im.shape[1] * l, z + (ri + .5) / im.shape[0] * h
+    (a0, a1, a2), (b0, b1, b2) = mp['alla_zona']
+    PM = np.c_[a0 * wx + a1 * wz + a2, np.full(len(wx), mp.get('quota', 0.0)), b0 * wx + b1 * wz + b2]
+    PESO_PM = (l / im.shape[1]) * (h / im.shape[0]) / .025 ** 2
+
+V = np.broadcast_to(np.array(J['passo'], float), 3).copy()      # un numero, o [x, y, z]
 pt, nm, _ = campiona(T, 0.03)
 MIN = np.floor((T.min((0, 1)) - 0.25) / V) * V
 DIM = np.ceil((T.max((0, 1)) + 0.25 - MIN) / V).astype(int)
@@ -110,11 +122,20 @@ ferro = 1 - np.exp(-gaussian_filter(vol[..., 1], .55) * 1.35)
 
 # ---------------------------------------------------------------- le pozze disegnate dagli ambienti
 vol[..., 0] = 0
-if len(P):
-    pp, _, _ = campiona(P, .025)
-    versa(pp + [0, .03, 0], np.full(len(pp), .12), 0)
-    versa(pp + [0, -.04, 0], np.full(len(pp), .12), 0)
-    pozze = np.clip(gaussian_filter(vol[..., 0], .5) * 1.1, 0, 1)
+if len(P) or len(PM):
+    pp = campiona(P, .025)[0] if len(P) else np.zeros((0, 3))
+    if len(PM):
+        n = max(1, int(np.ceil(PESO_PM)))
+        jit = R.uniform(-.5, .5, (len(PM) * n, 3)) * [.03 * n ** .5, 0, .03 * n ** .5]
+        pp = np.r_[pp, np.repeat(PM, n, 0) + jit]
+        dentro = ((pp > MIN - .1) & (pp < MIN + DIM * V + .1)).all(1)
+        pp = pp[dentro]
+    versa(pp + [0, .03, 0], np.full(len(pp), .12 * .01 / (V[0] * V[2])), 0)
+    versa(pp + [0, -.04, 0], np.full(len(pp), .12 * .01 / (V[0] * V[2])), 0)
+    # l'acqua piena, e un orlo umido largo un palmo che sfuma
+    piena = np.clip(gaussian_filter(vol[..., 0], .5) * 1.1, 0, 1)
+    orlo = np.clip(gaussian_filter(np.minimum(vol[..., 0], 1), [.22 / V[0], .5, .22 / V[2]]) * 1.5, 0, 1)
+    pozze = np.maximum(piena, .30 * orlo)
     acqua = np.maximum(acqua, pozze)
     # il muro accanto a una pozza beve: l'umido risale un palmo
     Kp = cKDTree(pp)
@@ -133,24 +154,24 @@ if len(P):
 # ---------------------------------------------------------------- le mani dei bambini
 vol[..., 2] = 0
 QM = J.get('mani_quota', .85)
-cont = np.zeros(vol.shape[:3])
-vicini = pm[(pm[:, 1] > QM - .45) & (pm[:, 1] < QM + .55)]
-nv = nmm[(pm[:, 1] > QM - .45) & (pm[:, 1] < QM + .55)]
+vicini, nv = pm, nmm
 forza = np.zeros(len(vicini))
 stip = np.array(J.get('stipiti', [])).reshape(-1, 2)
-for linea in J.get('mani', []):
-    L = np.array(linea, float)
-    for a, c in zip(L[:-1], L[1:]):
+# ogni linea: punti [x, z] a mani_quota dal pavimento 0, oppure [x, z, y] con la quota della mano scritta punto per punto
+for linea in J.get('mani', []) + J.get('mani_alte', []):
+    L = np.array([(q + [QM])[:3] for q in linea], float)
+    alta = 2.0 if linea in J.get('mani_alte', []) else 1.0        # quella alta e' larga il doppio
+    for a3, c3 in zip(L[:-1], L[1:]):
+        a, c = a3[:2], c3[:2]
         ab = c - a
         t = np.clip(((vicini[:, [0, 2]] - a) @ ab) / (ab @ ab + 1e-9), 0, 1)
         d = np.linalg.norm(vicini[:, [0, 2]] - (a + t[:, None] * ab), axis=1)
-        largo = np.full(len(vicini), .085)
+        largo = np.full(len(vicini), .085 * alta)
         if len(stip):
             ds = np.min([np.hypot(*(vicini[:, [0, 2]] - s).T) for s in stip], axis=0)
             largo += .09 * np.exp(-(ds / .35) ** 2)        # sugli stipiti la mano si ferma e si allarga
-        quota = QM + .03 * np.sin(vicini[:, 0] * .9 + vicini[:, 2] * 1.1)
+        quota = a3[2] + (c3[2] - a3[2]) * t + .03 * np.sin(vicini[:, 0] * .9 + vicini[:, 2] * 1.1)
         forza = np.maximum(forza, np.exp(-((vicini[:, 1] - quota) / largo) ** 2) * (d < .22))
-conta = np.zeros(vol.shape[:3])
 versa(vicini + nv * .03, forza, 2)
 m1 = vol[..., 2].copy(); vol[..., 2] = 0
 versa(vicini + nv * .03, np.ones(len(vicini)), 2)
@@ -172,7 +193,7 @@ for a in range(-1, 2):
             q = np.where(ok, ident[tuple(np.clip(j, 0, DIM - 1).T)], -1)
             k = q >= 0
             I.append(np.where(k)[0]); K.append(q[k])
-            W.append(V * np.sqrt(a * a + bb * bb + c * c) * costo[tuple(cel[k].T)])
+            W.append(np.linalg.norm(np.array([a, bb, c]) * V) * costo[tuple(cel[k].T)])
 G = coo_matrix((np.concatenate(W), (np.concatenate(I), np.concatenate(K))), shape=(len(cel),) * 2).tocsr()
 Kc = cKDTree(MIN + (cel + .5) * V)
 da = np.unique(Kc.query(np.array(J['lei_da'], float))[1])
@@ -214,7 +235,7 @@ script = ExtResource("1")
 fette = ExtResource("2")
 dimensioni = Vector3i({d[0]}, {d[1]}, {d[2]})
 minimo = Vector3({m[0]:.3f}, {m[1]:.3f}, {m[2]:.3f})
-misura = Vector3({d[0] * V:.3f}, {d[1] * V:.3f}, {d[2] * V:.3f})
+misura = Vector3({d[0] * V[0]:.3f}, {d[1] * V[1]:.3f}, {d[2] * V[2]:.3f})
 ''')
     imp = f'{RAD}/godot/addons/superfici/memorie/{n}.png.import'
     if not os.path.exists(imp):
