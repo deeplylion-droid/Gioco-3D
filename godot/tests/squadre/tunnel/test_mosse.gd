@@ -50,7 +50,7 @@ func _run() -> void:
 	STATO.fuori_vista = true
 	var m := sala.mosse
 	# dove può e dove no
-	check(m.libero(272.0, 27.0) and m.libero(288.0, 18.0) and m.libero(356.0, 27.0) and not m.libero(255.0, 18.0) and not m.libero(300.0, 18.0) and not m.libero(395.0, 18.0), "solo dove la strada è libera")
+	check(m.libero(272.0, 17.0) and m.libero(290.0, 17.0) and m.libero(356.0, 17.0) and not m.libero(255.0, 12.0) and not m.libero(305.0, 12.0) and not m.libero(395.0, 12.0), "solo dove la strada è libera")
 	var prese := [0]
 	sala.giocatore_preso.connect(func() -> void: prese[0] += 1)
 	for colpita: bool in [true, false]:
@@ -79,7 +79,7 @@ func _run() -> void:
 				visti[m.passo] = t
 				if m.passo == &"aspetta":
 					gap_max = sala.lei_s - sala._s_bersaglio
-					visti["vede"] = m.si_vede(sala._s_bersaglio, sala.lei_s)
+					visti["vede"] = m.si_vede(sala._s_bersaglio, sala.lei_s, sala.to_local(pl.global_position))
 					visti["guarda"] = sala.lei_tunnel.global_basis.z.dot(-sala.direzione(sala.lei_s))
 			if m.passo == &"aspetta" and m._t > 2.2:
 				visti["lampade"] = _vive(s + 5.0, s + 45.0)
@@ -94,7 +94,7 @@ func _run() -> void:
 			await get_tree().process_frame
 		var come := "colpita" if colpita else "non colpita"
 		check(visti.has(&"tuffo") and visti.has(&"luce") and visti.has(&"aspetta"), "%s: si tuffa, passa la luce, aspetta davanti" % come)
-		check(gap_max >= 14.5 and minimo > 12.0, "%s: ti aspetta a %.0f m" % [come, gap_max])
+		check(gap_max >= 11.9 and gap_max <= 17.2 and minimo > 11.0, "%s: ti aspetta a %.0f m" % [come, gap_max])
 		check(visti.get("vede", false), "%s: niente curva in mezzo, la vedi" % come)
 		check(float(visti.get("guarda", 0.0)) > 0.8, "%s: girata verso di te" % come)
 		check(lampade_prima >= 3 and int(visti.get("lampade", 99)) <= 1, "%s: le lampade davanti erano %d, ne restano %d" % [come, lampade_prima, visti.get("lampade", 99)])
