@@ -97,6 +97,7 @@ func parti() -> void:
 func _dopo() -> void:
 	Regista.copione(&"traversata", false)
 	Regista.fatto(&"traversata", 3)
+	Regista.meraviglia(&"traversata")
 	copione.avvia(CopioneApertura.DOPO)
 	traversata.queue_free.call_deferred()
 	traversata = null

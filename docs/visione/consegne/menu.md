@@ -35,3 +35,23 @@ Mezzo sopra e mezzo sotto il pelo dell'acqua. Scatti in `docs/visione/scatti/men
 - La barra della voce scelta segue `TreMani` (ottone, rosso dopo il blackout), anche nella pausa.
 - La campana è più bassa: l'occhio è il punto più luminoso sopra il pelo. Col preset basso una luce fredda tiene la cupola.
 - Le texture del vetro stanno in `assets/menu/vetro/`: `assets/menu/*.png` è escluso dal `.gitignore`.
+
+# 0.8.0
+
+## Tappa A, le visite (`menu_visite.gd`)
+- **Ritorno** (c'è un salvataggio e il capitolo non è finito): piedistallo vuoto, lei è davanti al vetro, di spalle. Scegliendo Continua si gira in
+  0,8 s, poi il nero.
+- **Alba** (`capitolo_finito`, scritto dal riepilogo): acqua calma e bassa, il cubo sul piedistallo coi piedi a mollo, niente lampi né luci
+  d'emergenza, la luce rosa lontana sotto. Una partita nuova la toglie.
+- **Notte** (0-5 del computer): sette lampadine rosse, lei le spegne una per volta da 9 s in poi. Si somma alle altre tranne l'alba.
+- Per provarle: `-- --visita=ritorno` (o `alba`, `notte`, `normale`).
+- Di spalle e ferma, ogni 20-40 s gira la testa di pochi gradi, mai due volte uguale. Con Nuova partita non si gira: abbassa la testa.
+
+## Tappe B, C, D, E
+- **Suoni:** ogni voce ha la sua goccia (`MenuScena.GOCCE`), «Esci» sorda. Un controllo con la meta `suono_suo` non suona né il clic né `ui_fuoco`.
+- **Apertura** (`da_sotto.gdshader`): sott'acqua, lo sguardo in su, lei intera nel cerchio della superficie; il cerchio si allarga e si è fuori a 2,25 s.
+  Non c'è nel ritorno e nell'alba.
+- **Catena:** `precarica_sala.gd` carica spot, sala e innesti dal colpo sul vetro. Indietro: `PrecaricaSala.accesa = false`. Gli innesti servono
+  tutti: senza, la sala entrava prima di loro e lo schermo restava fermo 10,9 s invece di 3,0.
+- **Resta fermo** il fotogramma in cui la sala entra in scena (3,0 s qui, senza scheda video): non è del menu.
+- **Formati** (scatti `e_*.jpg`): 21:9, 16:10, 4:3; sugli schermi alti «Esci» scende col pelo.

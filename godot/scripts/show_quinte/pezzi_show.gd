@@ -160,6 +160,10 @@ static func colore(nome: String, c: Color, ruvido := 0.8, metallo := 0.0, luce :
 static func assi() -> StandardMaterial3D:
 	return materiale("assi", TI + "legno_panca", Color(0.72, 0.52, 0.38), 1.6, 0.5)
 
+## Le assi dove passano tutti: consumate, più chiare (la strada si deve leggere anche con poca luce).
+static func assi_calpestate() -> StandardMaterial3D:
+	return materiale("assi_calpestate", TI + "legno_panca", Color(2.3, 1.75, 1.3), 1.6, 0.6)
+
 static func assi_nere() -> StandardMaterial3D:
 	return materiale("assi_nere", TI + "legno_panca", Color(0.30, 0.22, 0.19), 1.6, 0.65)
 

@@ -17,6 +17,10 @@ extends Control
 static var schermata_061 := false
 static var senza_discesa := false
 const ATTESA_VISTA := 20.0
+## Quanto conta nella discesa la lettura della sala, e la creazione degli shader. Il resto è disegnarli, che prende più tempo di
+## tutto (10-20 s al primo avvio su una scheda vera): coi pesi della barra si restava fermi a metà strada.
+const PESO_SALA := 0.30
+const PESO_SHADER := 0.10
 
 const SCENA_SALA := "res://scenes/sala_principale.tscn"
 const SCENA_TITOLO := "res://scenes/ui/menu_principale.tscn"
@@ -136,16 +140,22 @@ func _process(delta: float) -> void:
 	# Al massimo il 60% al secondo: la barra scorre senza salti.
 	avanzamento = move_toward(avanzamento, _vero, delta * 0.6)
 	_barra.value = avanzamento
-	_barra.visible = schermata_061 or _trascorso > ATTESA_VISTA
+	# (nella discesa l'avanzamento è la profondità: il filo solo se l'attesa è fuori misura)
+	_barra.visible = schermata_061 or _trascorso > ATTESA_VISTA * (2.5 if _discesa else 1.0)
 	if _percento:
 		_percento.text = "%d%%" % roundi(avanzamento * 100.0)
 	if _foto:
 		_foto.avanzamento = avanzamento
 	if _discesa:
-		_discesa.avanzamento = avanzamento
+		_discesa.avanzamento = 1.0 if avanzamento >= 1.0 else minf(profondita(_vero_sala, _riscaldamento.avanzamento() if _riscaldamento else 1.0), 0.97)
 	if st == ResourceLoader.THREAD_LOAD_LOADED and avanzamento >= 1.0 and _trascorso >= tempo_minimo and (_foto == null or _foto.finita()) \
 			and (_discesa == null or _discesa.finita()):
 		_entra()
+
+
+## Quanto si è scesi: [param sala] letta e [param materiali] fatti (metà creati, metà disegnati: RiscaldamentoShader), 0-1.
+static func profondita(sala: float, materiali: float) -> float:
+	return sala * PESO_SALA + minf(materiali * 2.0, 1.0) * PESO_SHADER + maxf(materiali * 2.0 - 1.0, 0.0) * (1.0 - PESO_SALA - PESO_SHADER)
 
 
 ## Riserva: se il caricamento nel thread non parte o fallisce, la sala si carica qui, di seguito
