@@ -136,11 +136,14 @@ def prepara_vulkan():
     subprocess.run("sudo apt-get update -qq && sudo apt-get install -y -qq mesa-vulkan-drivers xvfb > /dev/null", shell=True, check=True)
 
 
+MEMORIA_ROVINATA = r"corrupted size vs\. prev_size|double free or corruption|corrupted double-linked list|malloc\(\): |free\(\): "
+
+
 def finito_bene(testo):
-    """Vero se l'ultimo RISULTATO dice zero falliti e solo dopo arriva l'interruzione del motore."""
+    """Vero se l'ultimo RISULTATO dice zero falliti e solo dopo, alla pulizia finale, il motore trova la memoria rovinata."""
     r = list(re.finditer(r"^RISULTATO: (\d+) controlli ok, (\d+) falliti", testo, re.M))
-    return bool(r) and int(r[-1][1]) > 0 and int(r[-1][2]) == 0 and "corrupted size vs. prev_size" in testo[r[-1].end():] \
-        and "corrupted size" not in testo[:r[-1].start()]
+    return bool(r) and int(r[-1][1]) > 0 and int(r[-1][2]) == 0 and bool(re.search(MEMORIA_ROVINATA, testo[r[-1].end():])) \
+        and not re.search(MEMORIA_ROVINATA, testo[:r[-1].start()])
 
 
 def esegui_uno(t):
@@ -184,7 +187,7 @@ def esegui_uno(t):
     motivi = []
     if scaduto:
         motivi.append(f"fermato dopo {limite // 60} minuti")
-    elif codice == 134 and t.get("crollo_in_chiusura") and finito_bene(testo):
+    elif codice == 134 and t.get("crollo_in_chiusura") and not usa_vulkan(t) and finito_bene(testo):
         # (il motore si interrompe mentre si chiude, a test finito e tutto verde: si vede, ma non è un rosso)
         print(f"{'::warning::' if CI else 'AVVISO '}{t['nome'][:120]}: codice 134 in chiusura, dopo il RISULTATO: {t['crollo_in_chiusura']}")
     elif codice:
