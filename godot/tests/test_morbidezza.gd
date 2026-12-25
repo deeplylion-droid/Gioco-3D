@@ -244,6 +244,10 @@ func _esclusi() -> Array[RID]:
 			var corpo: Node = c if c is CollisionObject3D else c.get_parent()
 			if corpo is CollisionObject3D and not out.has((corpo as CollisionObject3D).get_rid()):
 				out.append((corpo as CollisionObject3D).get_rid())
+	# (i giochi appesi al cielo della sala, a 3,5 m: dondolano, la morbidezza non li conosce, e nel tuffo una punta ne sfiora uno per un fotogramma)
+	for c in get_tree().current_scene.find_children("CieloSala", "", true, false) if get_tree().current_scene else []:
+		for b in c.find_children("*", "CollisionObject3D", true, false):
+			out.append((b as CollisionObject3D).get_rid())
 	return out
 
 
@@ -332,8 +336,7 @@ func _tuffo(nome: String, quanto: float) -> Dictionary:
 	mis_t.ferma()
 	var pt: Dictionary = mis_t.pelle("%s, tuffo" % nome, 0, 2, 0.01, _esclusi())
 	if quanto > 0.0:
-		# (a 30 fps, col corpo nuovo, un vertice solo entra di 1,1 cm nel bordo mentre lei va giù: si ammette quello e niente di più)
-		_check(pt["pelle_dentro"] == 0 or (pt["pelle_dentro"] == 1 and pt["pelle_massimo"] < 0.012), "%s: tuffo, la pelle vera dei tentacoli fuori dal mondo (%d vertici dentro, al più %.1f cm)" % [nome, pt["pelle_dentro"], pt["pelle_massimo"] * 100.0])
+		_check(pt["pelle_dentro"] == 0, "%s: tuffo, la pelle vera dei tentacoli fuori dal mondo (%d vertici dentro, al più %.1f cm)" % [nome, pt["pelle_dentro"], pt["pelle_massimo"] * 100.0])
 	var nf := mini(_entrata.size(), _uscita.size())
 	var max_diff := 0.0
 	var primo_diff := 0.0

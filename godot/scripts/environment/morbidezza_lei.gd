@@ -997,7 +997,9 @@ func _fai_lavoro(lv: Array) -> void:
 		# (solo le forme che toccano davvero il tentacolo adesso: lontano dai muri niente giri)
 		var tocca := _vicine(pred, forme, scatole)
 		if not tocca.is_empty():
-			for giro in 3:
+			for giro in GIRI_ANGOLO:
+				if giro >= 3 and not _ancora_dentro(pred, n, tocca):
+					break
 				parti_usec["conta_giri"] = int(parti_usec["conta_giri"]) + 1
 				var prima_giro := pred.duplicate()
 				for i in range(1, n + 1):
@@ -1019,7 +1021,7 @@ func _fai_lavoro(lv: Array) -> void:
 				for i in range(1, n + 1):
 					mosso = maxf(mosso, prima_giro[i].distance_squared_to(pred[i]))
 				# (il terzo giro solo se il secondo ha mosso ancora più di 5 mm: lo strappo del tuffo sul bordo)
-				if mosso < (1e-6 if giro == 0 else 2.5e-5):
+				if giro < 3 and mosso < (1e-6 if giro == 0 else 2.5e-5) and (giro == 0 or not _ancora_dentro(pred, n, tocca)):
 					break
 		parti_usec["giri"] = int(parti_usec["giri"]) + Time.get_ticks_usec() - ug
 		for i in range(1, n + 1):
@@ -1208,6 +1210,21 @@ func _bersagli(tg: PackedVector3Array, n: int, forme: Array) -> PackedVector3Arr
 			sp = out[i - 1].min(out[i])
 			sf = out[i - 1].max(out[i])
 	return out
+
+
+## I giri sono tre; nell'angolo fra un muro e il pavimento, dove una forma spinge la punta dentro l'altra, si va avanti fin qui.
+const GIRI_ANGOLO := 9
+
+
+## Vero se un tratto passa ancora dentro una forma (con due centimetri di pelle).
+func _ancora_dentro(pt: PackedVector3Array, n: int, forme: Array) -> bool:
+	for i in range(2, n + 1):
+		var sp := pt[i - 1].min(pt[i])
+		var sf := pt[i - 1].max(pt[i])
+		for fo in forme:
+			if (sf - (fo[9] as Vector3)).min((fo[10] as Vector3) - sp).sign() == Vector3.ONE and _tratto_dentro(pt[i - 1], pt[i], fo[0], 0.02):
+				return true
+	return false
 
 
 ## Vero se il tratto da [param a] a [param b] passa dentro la forma convessa (piani [param piani]) allargata di [param r].
