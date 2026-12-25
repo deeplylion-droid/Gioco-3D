@@ -1220,3 +1220,9 @@ Alla ripartenza, nell'ordine:
 - Pacchetto con shader cotti senza la fila: sala_pompe, torre e inizio passano il caricamento (3 su 3).
 - Strada intera con la fila: 248 ok e una morte (medusa, a secco d'acqua poco prima della stazione); tratto 5 rifatto da solo 44/44. Lo sto ripetendo.
 - Foglio per l'utente: scratchpad/foglio_081_finale.jpg.
+
+## 25 dicembre 2026, 16:36 UTC
+- **Candidata D (24df1d39), CI 51807953577**: tutti i gruppi verdi tranne l'11, rosso per un crollo del renderer finto in un punto nuovo (`[2] 3e1888d`, `RendererDummy::Utilities::free`; stesso bug, solo headless), e l'1 ancora in corso. Appena il run finisce: `rerun-failed-jobs`, che rifà solo i rossi.
+- **Vulkan della C (51807209792)**, export cotto: fiume, tunnel, torre, inseguimento e i tre debug verdi; manca primo_avvio.
+- **Morti della strada, tratto 5**: non c'entra la fila (succede anche senza: seme a caso, mossa DOPPIA 45 volte su 100). La prova mirava l'acqua a filo del bordo e da più di un metro lo sguardo finiva sul cordolo: restava a secco. Chi gioca non ha il problema: dalla banchina si beve ovunque, 60 punti su 60 per lato. Corretto il giocatore automatico (`_nel_canale`).
+- Da mettere dopo la 0.8.1 (scratchpad/dopo/): test_strada_080.gd, tools/ci/godot_involucro.sh, docs/tecnico/crash_renderer_finto.md.
