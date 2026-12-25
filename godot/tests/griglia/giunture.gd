@@ -31,14 +31,17 @@ func _run() -> void:
 	RenderingServer.render_loop_enabled = false
 	var via := "res://tests/strada_080/%s.json" % a[2]
 	var d: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(via)) if FileAccess.file_exists(via) else MenuProva.istantanea(a[2])
-	GameState.prepara_ripresa(d)
-	get_tree().change_scene_to_file("res://scenes/sala_principale.tscn")
-	for i in 60 * 120:
-		await get_tree().process_frame
-		level = get_tree().current_scene
-		p = GameState.player
-		if level and level.scene_file_path.ends_with("sala_principale.tscn") and p and p.is_inside_tree() and not GameState.is_restoring() and i > 60:
-			break
+	if OS.get_environment("PARTI") != "":
+		await _a_parti(OS.get_environment("PARTI").split(","), d)
+	else:
+		GameState.prepara_ripresa(d)
+		get_tree().change_scene_to_file("res://scenes/sala_principale.tscn")
+		for i in 60 * 120:
+			await get_tree().process_frame
+			level = get_tree().current_scene
+			p = GameState.player
+			if level and level.scene_file_path.ends_with("sala_principale.tscn") and p and p.is_inside_tree() and not GameState.is_restoring() and i > 60:
+				break
 	print("pronto in %s, %d s" % [p.global_position, Time.get_ticks_msec() / 1000])
 	for c in p.find_children("*", "CanvasLayer", true, false):
 		(c as CanvasLayer).visible = false
@@ -47,6 +50,30 @@ func _run() -> void:
 		await _vista(a[1], nome, viste[nome])
 	print("GIUNTURE: finito")
 	OS.kill(OS.get_process_id())
+
+
+## PARTI=Tecnici,Risalita: solo quei rami della sala (la sala intera col renderer software non sta in 15 GB nemmeno con la scorta),
+## con gli stessi nomi, l'innesto delle rapide se c'è Tecnici, e lo stato degli oggetti del salvataggio.
+func _a_parti(parti: PackedStringArray, d: Dictionary) -> void:
+	var ps: RefCounted = (load("res://tests/griglia/parti_sala.gd") as GDScript).new()
+	level = await ps.carica(get_tree(), Array(parti))
+	(level as Node3D).visible = true
+	p = ps.giocatore
+	GameState.snapshot = d
+	GameState.imposta_luci(int(d.get("luci", 2)) as GameState.Luci)
+	if "Tecnici" in parti:
+		var inn := (load("res://innesti/sala/60_rapide_innesto.tscn") as PackedScene).instantiate()
+		inn.name = "60_rapide_innesto"
+		level.add_child(inn)
+	for i in 60:
+		await get_tree().physics_frame
+	for giro in 2:
+		for n in get_tree().get_nodes_in_group(&"persist"):
+			var k := GameState.persist_key(n)
+			if d["objects"].has(k) and n.has_method(&"load_state") and level.is_ancestor_of(n):
+				n.call(&"load_state", d["objects"][k])
+		for i in 60:
+			await get_tree().physics_frame
 
 
 func _dove(rif: String, q: Array) -> Vector3:
