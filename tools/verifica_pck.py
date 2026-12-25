@@ -11,6 +11,7 @@ Esce con 1 se un rimando non trova i suoi dati.
 import collections
 import re
 import struct
+import os
 import sys
 
 
@@ -46,6 +47,36 @@ def leggi(percorso):
     return f, file
 
 
+def caricate_per_nome(file):
+    """Le texture che gli script caricano scrivendo CARTELLA + "nome": devono stare tutte nel pacchetto. Mancavano alle quinte
+    dello show (metallo_grezzo, lamiera_petrolio): nell'editor c'erano, nel gioco esportato no, e nessuno lo diceva."""
+    rad = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "godot")
+    testi = {}
+    for d, sotto, nomi in os.walk(os.path.join(rad, "scripts")):
+        for n in nomi:
+            if n.endswith(".gd"):
+                testi[os.path.join(d, n)] = open(os.path.join(d, n), encoding="utf-8").read()
+    costanti, per_classe = {}, {}
+    for p, t in testi.items():
+        costanti[p] = dict(re.findall(r'^const (\w+)(?:: String)? :?= "res://([^"]+/)"', t, re.M))
+        c = re.search(r"^class_name (\w+)", t, re.M)
+        if c:
+            per_classe[c[1]] = costanti[p]
+    mancano = set()
+    for p, t in testi.items():
+        t = re.sub(r"^\s*#.*$", "", t, flags=re.M)
+        for classe, cost, nome in re.findall(r'(?:(\w+)\.)?\b([A-Z_]+) \+ "([\w\-./]+)"', t):
+            dove = (per_classe.get(classe, {}) if classe else costanti[p]).get(cost)
+            if dove is None:
+                continue
+            attese = [nome] if re.search(r"\.(jpg|png|webp)$", nome) else [nome + s for s in ("_col.jpg", "_nrm.jpg", f"_met-{os.path.basename(nome)}_rgh.jpg", "_rgh.jpg")]
+            for a in attese:
+                q = dove + a
+                if os.path.exists(os.path.join(rad, q)) and q + ".import" not in file:
+                    mancano.add(f"{q}  ({os.path.basename(p)})")
+    return sorted(mancano)
+
+
 def main():
     f, file = leggi(sys.argv[1])
     quante = int(sys.argv[2]) if len(sys.argv) > 2 else 15
@@ -73,7 +104,11 @@ def main():
     for nome, rotto in rotti:
         print(f"ROTTO: {nome} rimanda a {rotto}, che non c'è")
     print(f"rimandi dei file .import: {'tutti ok' if not rotti else str(len(rotti)) + ' rotti'}")
-    return 1 if rotti else 0
+    mancano = caricate_per_nome(file)
+    for m in mancano:
+        print(f"MANCA: {m}")
+    print(f"texture caricate per nome dagli script: {'ci sono tutte' if not mancano else str(len(mancano)) + ' mancano'}")
+    return 1 if rotti or mancano else 0
 
 
 if __name__ == "__main__":
