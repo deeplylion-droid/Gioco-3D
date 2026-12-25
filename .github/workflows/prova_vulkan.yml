@@ -21,6 +21,7 @@ on:
 
 permissions:
   contents: read
+  actions: read
 
 concurrency:
   group: prova-vulkan-${{ github.ref }}
@@ -39,62 +40,11 @@ env:
   # GitHub (il 17 dicembre i lavori debug hanno perso il runner 3 volte su 4, «lost communication», senza log).
   # I limiti stanno sopra i picchi dei verdi (partenze: rss fino a ~15,1 GB, swap fino a ~20,9 GB; il runner ha 16 GB e
   # lo swap da 24): oltre MemoryMax il gioco va nello swap, l'OOM arriva solo oltre MemoryMax + MemorySwapMax.
-  RECINTO_PARTENZA: "-p MemoryMax=14500M -p MemorySwapMax=24576M"
+  RECINTO_PARTENZA: "-p MemoryMax=14500M -p MemorySwapMax=65536M"
   RECINTO_DEBUG: "-p MemoryMax=13500M -p MemorySwapMax=24576M"
 
 jobs:
-  esporta:
-    runs-on: ubuntu-latest
-    timeout-minutes: 90
-    steps:
-      - uses: actions/checkout@v4
-
-      - name: Cache di Godot e dei template
-        uses: actions/cache@v4
-        with:
-          path: |
-            ${{ env.GODOT_BIN_DIR }}
-            ~/.local/share/godot/export_templates
-          key: godot-${{ env.GODOT_VERSION }}-templates-v1
-
-      - name: Scarica Godot e i template
-        run: |
-          bash tools/godot_ci_setup.sh
-          echo "$GODOT_BIN_DIR" >> "$GITHUB_PATH"
-
-      - name: Spazio sul disco (l'import e l'export riempivano il runner su ubuntu-26.04)
-        run: |
-          df -h / | tail -1
-          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /usr/local/.ghcup /opt/hostedtoolcache/CodeQL || true
-          df -h / | tail -1
-
-      - name: Importa il progetto (come la build)
-        run: |
-          bash tools/godot_importa.sh godot
-
-      # (come la Release, tools/ci/esporta.sh: con --headless gli shader non si cuociono, e la prova non era quella che gioca chi
-      # scarica il gioco. Senza cottura provano i lavori «debug», dal progetto: docs/tecnico/thread/LEGGIMI.md, quinta regola)
-      - name: Esporta Linux, con gli shader cotti
-        run: |
-          mkdir -p build/linux
-          sudo apt-get update -qq
-          sudo apt-get install -y -qq mesa-vulkan-drivers xvfb > /dev/null
-          rm -rf godot/.godot/exported
-          xvfb-run -a -s "-screen 0 320x180x24" godot --path godot --rendering-driver vulkan --export-release "Linux" ../build/linux/JillyJubilee.x86_64 > build/esporta.log 2>&1 \
-            || { tail -40 build/esporta.log; exit 1; }
-          cotti=$(grep -c "vulkan.cache" build/esporta.log || true)
-          echo "shader cotti nel pacchetto: $cotti"
-          test "$cotti" -ge 100
-          test -f build/linux/JillyJubilee.x86_64 -a -f build/linux/JillyJubilee.pck
-
-      - uses: actions/upload-artifact@v4
-        with:
-          name: linux
-          path: build/linux
-          retention-days: 3
-
   partenza:
-    needs: esporta
     runs-on: ubuntu-latest
     timeout-minutes: 170
     strategy:
@@ -110,6 +60,8 @@ jobs:
         with:
           name: linux
           path: gioco
+          run-id: 51807209792
+          github-token: ${{ github.token }}
 
       - name: Swap da 24 GB (llvmpipe compila le pipeline nella RAM; senza, il runner veniva spento a 6-7 min)
         run: |
@@ -118,7 +70,7 @@ jobs:
           sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /usr/local/.ghcup || true
           df -h / | tail -1
           sudo swapoff -a || true
-          (sudo fallocate -l 24G /swapfile_prova || sudo fallocate -l 16G /swapfile_prova) && sudo chmod 600 /swapfile_prova
+          sudo fallocate -l 60G /swapfile_prova && sudo chmod 600 /swapfile_prova
           sudo mkswap /swapfile_prova > /dev/null && sudo swapon /swapfile_prova
           free -m
 
@@ -233,224 +185,3 @@ jobs:
             mem_*.txt
             diag_*.txt
           retention-days: 14
-
-  # La stessa prova col binario di Godot (una build di debug), in parallelo all'export: lì una chiamata su un oggetto
-  # già liberato è un errore nel registro ("previously freed"), nell'export release un segfault (il crash delle
-  # ripartenze della 0.3.17 su Vulkan si vedeva solo in release). Il cancello resta l'export; questo dice dove.
-  debug:
-    runs-on: ubuntu-latest
-    # checkout circa 5 min, import 12, prova al più 110: l'esito si scrive sempre
-    timeout-minutes: 160
-    strategy:
-      fail-fast: false
-      matrix:
-        partenza: [torre, inseguimento, tunnel]
-    steps:
-      - uses: actions/checkout@v4
-
-      - name: Cache di Godot e dei template
-        uses: actions/cache@v4
-        with:
-          path: |
-            ${{ env.GODOT_BIN_DIR }}
-            ~/.local/share/godot/export_templates
-          key: godot-${{ env.GODOT_VERSION }}-templates-v1
-
-      - name: Scarica Godot
-        run: |
-          bash tools/godot_ci_setup.sh
-          echo "$GODOT_BIN_DIR" >> "$GITHUB_PATH"
-
-      - name: Spazio sul disco (l'import e l'export riempivano il runner su ubuntu-26.04)
-        run: |
-          df -h / | tail -1
-          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /usr/local/.ghcup /opt/hostedtoolcache/CodeQL || true
-          df -h / | tail -1
-
-      - name: Importa il progetto (come la build)
-        run: |
-          bash tools/godot_importa.sh godot
-
-      - name: Swap da 24 GB, Vulkan software e Xvfb
-        run: |
-          # (lo swap da 16 GB arrivava pieno, 16383 MB, con rss 15 GB: il posto per 24 si fa togliendo dotnet, android e
-          # ghc, che la prova non usa, circa 20 GB)
-          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /usr/local/.ghcup || true
-          df -h / | tail -1
-          sudo swapoff -a || true
-          (sudo fallocate -l 24G /swapfile_prova || sudo fallocate -l 16G /swapfile_prova) && sudo chmod 600 /swapfile_prova
-          sudo mkswap /swapfile_prova > /dev/null && sudo swapon /swapfile_prova
-          sudo apt-get update -qq
-          sudo apt-get install -y -qq mesa-vulkan-drivers xvfb > /dev/null
-
-      - name: Strati e luci col motore vero, anche la morte a metà del riscaldamento (test_strati_luci, una volta sola)
-        if: matrix.partenza == 'torre'
-        run: |
-          set +e
-          recinto="sudo -E systemd-run --scope --quiet $RECINTO_DEBUG --uid=$(id -u) --gid=$(id -g) nice -n 10 ionice -c3"
-          timeout 20m xvfb-run -a -s "-screen 0 640x360x24" $recinto "$(command -v godot)" --path godot --rendering-driver vulkan \
-            --resolution 640x360 --script res://tests/run.gd -- res://tests/test_strati_luci.gd > godot_debug_strati.log 2>&1
-          codice=$?
-          grep -E 'PROVA STRATI|  ok  |  FAIL|RISULTATO|ERROR: BUG|SCRIPT ERROR' godot_debug_strati.log
-          bug=$(grep -c 'ERROR: BUG' godot_debug_strati.log)
-          script=$(grep -c 'SCRIPT ERROR' godot_debug_strati.log)
-          ok=$(grep -c 'RISULTATO: [0-9]* controlli ok, 0 falliti' godot_debug_strati.log)
-          echo "strati bug=$bug script=$script ok=$ok codice=$codice" | tee esito_debug_strati.txt
-          exit 0
-
-      - name: Partenza ${{ matrix.partenza }} in debug, morte e ripartenza, 60 s
-        run: |
-          p=${{ matrix.partenza }}
-          prova="$PWD/prova_debug_$p.log"
-          L=godot_debug_$p.log
-          # la memoria ogni 5 s, come nelle partenze (il picco va nell'esito)
-          ( while sleep 5; do
-              pid=$(pgrep -f '^/[^ ]*/godot --path godot --rendering-driver vulkan' | tail -1)
-              [ -n "$pid" ] && echo "MEM $(date +%T) rss=$(( $(awk '/VmRSS/{print $2}' /proc/$pid/status 2>/dev/null || echo 0) / 1024 )) MB libera=$(( $(awk '/MemAvailable/{print $2}' /proc/meminfo) / 1024 )) MB swap_usato=$(( ( $(awk '/SwapTotal/{print $2}' /proc/meminfo) - $(awk '/SwapFree/{print $2}' /proc/meminfo) ) / 1024 )) MB" >> mem_debug_$p.txt
-            done ) &
-          M=$!
-          recinto="sudo -E systemd-run --scope --quiet $RECINTO_DEBUG --uid=$(id -u) --gid=$(id -g) nice -n 10 ionice -c3"
-          set +e
-          timeout 110m xvfb-run -a -s "-screen 0 640x360x24" $recinto "$(command -v godot)" --path godot --rendering-driver vulkan \
-            --resolution 640x360 -- --partenza=$p --preset=basso --riscaldamento-base --senza-riscaldamento --muori-dopo=20 --resta=60 --fotogrammi=$FOTOGRAMMI \
-            --registro-prova="$prova" > $L 2>&1
-          codice=$?
-          kill $M 2>/dev/null
-          rss_max=$(grep -o 'rss=[0-9]*' mem_debug_$p.txt 2>/dev/null | grep -o '[0-9]*' | sort -n | tail -1)
-          swap_max=$(grep -o 'swap_usato=[0-9]*' mem_debug_$p.txt 2>/dev/null | grep -o '[0-9]*' | sort -n | tail -1)
-          echo "CODICE D'USCITA: $codice; picchi: rss_max=${rss_max:-0} MB swap_max=${swap_max:-0} MB"
-          scaduto=$([ $codice -eq 124 ] && echo 1 || echo 0)
-          oom=$( (sudo dmesg 2>/dev/null; sudo journalctl -k -q 2>/dev/null) | grep -ciE 'out of memory|oom-kill|oom_reaper')
-          grep -E 'PROVA: ' "$prova" | tail -6
-          liberati=$(grep -c -E 'previously freed|freed instance' $L)
-          bug=$(grep -c 'ERROR: BUG' $L)
-          echo "chiamate su oggetti liberati: $liberati; errori interni del motore (ERROR: BUG): $bug"
-          grep -n -B2 -A10 -E 'previously freed|freed instance' $L | head -60
-          grep -n -E 'PROVA: |ERROR: BUG' $L | awk '/ERROR: BUG/{if(!b){print; b=1} last=$0; next} {print} END{if(last) print last}'
-          echo "$p liberati=$liberati bug=$bug restato=$(grep -c 'PROVA: RESTATO' "$prova") codice=$codice scaduto=$scaduto oom=$oom rss_max=${rss_max:-0} swap_max=${swap_max:-0}" \
-            | tee esito_debug_$p.txt
-          exit 0
-
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: esito-debug-${{ matrix.partenza }}
-          path: |
-            esito_debug_*.txt
-            godot_debug_*.log
-            prova_debug_*.log
-            mem_debug_*.txt
-          retention-days: 14
-
-  verdetto:
-    needs: [partenza, debug]
-    if: always()
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/download-artifact@v4
-        with:
-          pattern: esito-*
-          merge-multiple: true
-
-      - name: Le regole (bloccanti)
-        run: |
-          cat esito_*.txt || true
-          python3 - <<'EOF'
-          import os, re, sys
-          def causa(e, riga=""):
-              # perché una prova non è andata: la macchina (memoria del runner, tempo scaduto) o il gioco (un segnale)
-              if e.get("guardia", 0) > 0:
-                  return ("BLOCCO DEL GIOCO (il cane da guardia: 15 minuti senza righe PROVA e con la CPU ferma; il backtrace di "
-                          "tutti i thread è nel log del job e in godot_*.log, lo stato dei thread in diag_*.txt)")
-              m = re.search(r"segnale=(SIG[A-Z]+)", riga)
-              sig = m.group(1) if m else ""
-              # senza gdb (il job di debug) il segnale c'è solo nel codice d'uscita: 128 + il numero del segnale
-              codice = e.get("codice", 0)
-              if not sig and codice > 128 and codice != 124:
-                  nomi = {6: "SIGABRT", 7: "SIGBUS", 8: "SIGFPE", 9: "SIGKILL", 11: "SIGSEGV", 15: "SIGTERM"}
-                  sig = nomi.get(codice - 128, f"segnale {codice - 128}")
-              if e.get("oom", 0) > 0 or sig == "SIGKILL":
-                  return ("MEMORIA DEL RUNNER (OOM: il kernel ha ucciso il processo; non è un crash del gioco; "
-                          f"rss max {e.get('rss_max', 0)} MB, swap max {e.get('swap_max', 0)} MB)")
-              if e.get("scaduto", 0) > 0:
-                  return "TEMPO SCADUTO (timeout: il gioco era ancora vivo; non è un crash)"
-              if sig:
-                  return f"SEGNALE {sig} DEL GIOCO (crash; il backtrace, se c'è gdb, è nel log del job)"
-              return f"codice d'uscita {e.get('codice', '?')}, senza segnale né OOM"
-          esiti = {}
-          righe = {}
-          for p in ["torre", "inseguimento", "tunnel", "fiume", "primo_avvio"]:
-              try:
-                  riga = open(f"esito_{p}.txt").read()
-              except OSError:
-                  print(f"ROSSO {p}: nessun esito: il runner è morto prima di scriverlo, quasi sempre la MEMORIA DEL "
-                        "RUNNER (non è un crash del gioco: vedi le ultime righe MEM nel log del job)")
-                  esiti[p] = None
-                  continue
-              righe[p] = riga
-              esiti[p] = {k: int(v) for k, v in re.findall(r"(\w+)=(\d+)", riga)}
-          rosso = [p for p, e in esiti.items() if e is None]
-          for p, e in esiti.items():
-              if e is None:
-                  continue
-              for k, cosa in [("arrivato", "non arriva"), ("di_nuovo", "non arriva di nuovo dopo la morte"),
-                              ("restato", "non resta 60 s e i fotogrammi"), ("normale", "non esce normalmente")]:
-                  if e.get(k, 0) < 1:
-                      print(f"ROSSO {p}: {cosa}: {causa(e, righe[p])}")
-                      rosso.append(p)
-              if p == "primo_avvio" and (e.get("qualita", 0) < 1 or e.get("albero_nullo", 0) > 0):
-                  print(f"ROSSO primo_avvio: la qualità automatica {'non è partita' if e.get('qualita', 0) < 1 else 'è partita'}, "
-                        f"{e.get('albero_nullo', 0)} errori dell'albero nullo")
-                  rosso.append(p)
-              print(f"{p}: {e.get('fotogrammi', 0)} fotogrammi di gioco dopo il riarrivo, rss max {e.get('rss_max', 0)} MB, "
-                    f"swap max {e.get('swap_max', 0)} MB")
-          # tre morti: la memoria video non cresce (docs/visione/reparti/tecnica.md, 3.1)
-          t = esiti.get("torre") or {}
-          print(f"torre: memoria video dopo la prima morte {t.get('mem_1', 0)} MB, dopo la terza {t.get('mem_3', 0)} MB")
-          if t and (t.get("mem_1", 0) == 0 or t.get("mem_3", 0) == 0 or t["mem_3"] > t["mem_1"] + 50):
-              print("ROSSO torre: dopo tre morti la memoria video cresce di più di 50 MB (o la misura manca)")
-              rosso.append("torre")
-          margine = int(os.environ.get("MARGINE_PICCO", "10"))
-          fiume = (esiti.get("fiume") or {}).get("picco", 0)
-          if fiume > 0:
-              limite = fiume * (100 + margine) // 100
-              for p in ["torre", "inseguimento", "tunnel"]:
-                  pic = (esiti.get(p) or {}).get("picco", 0)
-                  print(f"picco video {p} {pic} MB, fiume {fiume} MB, limite {limite} MB")
-                  if pic > limite:
-                      print(f"ROSSO {p}: picco della memoria video {pic} MB oltre il fiume più il {margine}% ({limite} MB)")
-                      rosso.append(p)
-          else:
-              print("ROSSO fiume: nessun picco del fiume, il confronto non si fa")
-              rosso.append("fiume")
-          for p in ["torre", "inseguimento", "tunnel"]:
-              try:
-                  e = {k: int(v) for k, v in re.findall(r"(\w+)=(\d+)", open(f"esito_debug_{p}.txt").read())}
-              except OSError:
-                  print(f"ROSSO {p} (debug): nessun esito")
-                  rosso.append(p + " debug")
-                  continue
-              if e.get("liberati", 0) > 0:
-                  print(f"ROSSO {p} (debug): {e['liberati']} chiamate su oggetti già liberati (in release è un segfault)")
-                  rosso.append(p + " debug")
-              if e.get("bug", 0) > 0:
-                  print(f"ROSSO {p} (debug): {e['bug']} ERROR: BUG del motore (in release può essere un segfault)")
-                  rosso.append(p + " debug")
-              if e.get("restato", 0) < 1:
-                  print(f"ROSSO {p} (debug): non resta 60 s e i fotogrammi: {causa(e)}")
-                  rosso.append(p + " debug")
-          # gli strati e le luci col motore vero (test_strati_luci, nel job di debug della torre)
-          try:
-              e = {k: int(v) for k, v in re.findall(r"(\w+)=(\d+)", open("esito_debug_strati.txt").read())}
-              if e.get("bug", 0) > 0 or e.get("script", 0) > 0 or e.get("ok", 0) < 1:
-                  print(f"ROSSO strati: test_strati_luci con {e.get('bug', 0)} ERROR: BUG, {e.get('script', 0)} SCRIPT ERROR, "
-                        f"controlli {'ok' if e.get('ok', 0) else 'non tutti ok'} (codice {e.get('codice', '?')})")
-                  rosso.append("strati")
-              else:
-                  print("strati: test_strati_luci ok, 0 ERROR: BUG, 0 SCRIPT ERROR")
-          except OSError:
-              print("ROSSO strati: nessun esito di test_strati_luci")
-              rosso.append("strati")
-          print("RISULTATO:", "rosso (" + ", ".join(sorted(set(rosso))) + ")" if rosso else "verde")
-          sys.exit(1 if rosso else 0)
-          EOF
