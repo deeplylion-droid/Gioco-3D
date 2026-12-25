@@ -1,0 +1,7 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/racconto/segni_sui_muri.gd" id="1"]
+
+[node name="SegniSuiMuri" type="Node3D"]
+script = ExtResource("1")
+zona = &"fiume"
