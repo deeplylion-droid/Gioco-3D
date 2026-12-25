@@ -1115,3 +1115,10 @@ Alla ripartenza, nell'ordine:
 - Miei difetti trovati e corretti: striscia catarifrangente davanti alla porta degli artisti; infermeria che non finiva di costruirsi ripartendo; texture degli scaffali di peluche fuori dal pacchetto; `chiavi.py` tagliava le chiavi del CSV alla prima virgola (perse sette didascalie, rimesse).
 - `game.is_automated`: nei test il gioco spegne Regista, Ti cerca, bambola, mani, risveglio. meccaniche ha aggiunto `Game.come_nel_gioco` e rifà la strada così.
 - Alle 07:30 punta finale a materiali per l'elenco della risalita e la pesata. test_strada_080 da mettere in elenco (meccaniche).
+
+## 25 dicembre, 04:48 UTC
+- **0.7.0.** Strada provata con tutto acceso (Game.come_nel_gioco): mio giro 36/37 (l'unico no è la mia camminata in linea retta contro la fila di giocattoli di «Ti cerca»), meccaniche 52/52 e 48/48 con morti e Continua, collaudo «esce» sulla decima. Difetti trovati così e corretti: **Continua lasciava lo schermo nero per sempre** (b305b92e), **saracinesca degli interni** con una tanica saliva al 70% e ricadeva (0.12/0.45 → 0.2/0.06, 38efb84e; c'era anche nella 0.6.1), **palme della sala senza tronco** (DECIMATE; rifatto ad anelli, tools/sala_palma_tronco.py, 9320bf7e), **balena sgonfia** via dal fondo della torre (ec8cba3e).
+- Candidate: sesta eb972051 verde ma col Continua nero (NON usarla); settima, ottava, nona, decima fermate. **Undicesima 356421ee** (lavoro/candidata-070m, CI 51726769981, partita 04:46). Aspetto CI, collaudo (palme in sala) e meccaniche (tratto 3).
+- **0.8.0, lavoro/ottanta 707a8bc9.** Entrati: tunnel 97a9fe18, meccaniche 1d64e716, stupore 99b4f14a ed ec8cba3e, fiume ff279e28, torre 718017e0, apertura b7e8de30 (sostituisce e545851e). In arrivo: sala ef175280f (nero d'ingresso da 3,5 s a 0,1; aspetta i loro test), atmosfera (onda del portone accorciata a 1 s).
+- Nuovo strumento `strumenti/doppioni.py <ref>`: definizioni doppie dopo unioni pulite della stessa correzione (successo con sala_torre.gd).
+- Decisioni: atmosfera «accorcia» la cupola verde; sala: si riaccende solo il riordino a terra, il ricordo dell'acqua resta; una sola lampada rossa deve chiamare nella sala al buio.
