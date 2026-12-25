@@ -107,8 +107,8 @@ Misure senza schermo, in ms (`tests/misura_ripartenze.gd`; `SENZA_CODA=1` è com
 | | morte | 1508 | 1403 | 1331 | 210 | 90 | 43 |
 | Deposito | Continua | 4129 | 4104 | 1472 | 302 | 66 | 10 |
 | | morte | 1639 | 1583 | 1532 | 250 | 90 | 75 |
-| Fiume | Continua | 6591 | 6820 | 3798 | 306 | 78 | 12 |
-| | morte | 3919 | 4230 | 3790 | 328 | 95 | 86 |
+| Fiume (due giri, media) | Continua | 6806 | 7062 | circa 4000 | fino a 349 | 78 | 12 |
+| | morte | 4041 | 3750 | circa 4000 | fino a 349 | 95 | fino a 83 |
 | Tunnel | Continua | 6771 | 6798 | 4103 | 1277 | 71 | 18 |
 | | morte | 3030 | 3008 | 2919 | 200 | 110 | 66 |
 
@@ -126,5 +126,8 @@ apposta.) «Continua» conta anche la dissolvenza e i trenta fotogrammi di asses
   e dopo una morte. Le voci lasciate fuori sono scritte lì col motivo.
 - **Disegni vivi:** `DisegnoPastello.pronto(nome)` li chiede al thread; l'invito compare quando ci sono, mai vuoto.
 - **Resta:** la prima volta nel tunnel con «Continua», 1,3 s fermi al buio (le forme per i tentacoli: a pezzi il nero cresceva di oltre un
-  secondo). Nel fiume il nero è più lungo di circa il 3-8 %.
+  secondo). Nel fiume con «Continua» il nero è più lungo di circa il 4 %; dopo una morte è più corto del 7 %, perché infermeria e pozze
+  aspettano il fotogramma solo quando il pezzo è durato abbastanza.
+- **Il getto torna alla lancia:** `PreparaEffetti` rimetteva le goccioline nel posto del mondo che avevano prima che il giocatore andasse
+  al checkpoint: ripartendo potevano restare a decine di metri dalla lancia. Ora tiene il posto rispetto al genitore.
 - **Indietro:** `CodaSala.anche_ripartenze = false`.

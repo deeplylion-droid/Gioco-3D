@@ -24,7 +24,8 @@ var pack: Node
 var getto: Node
 
 var _f := 0
-# [nodo, visible, global_transform, emitting (o null), da spostare davanti alla camera]
+# [nodo, visible, transform, emitting (o null), da spostare davanti alla camera]. Il posto è quello rispetto al genitore: ripartendo a
+# pezzi il giocatore va al checkpoint mentre qui si prepara, e col posto nel mondo le goccioline del getto restavano a 70 m dalla lancia
 var _stati: Array = []
 var _getti: Array = []
 var _modi := {}
@@ -63,7 +64,7 @@ func _raccogli() -> void:
 		if s is Node3D and (s as Node3D).has_method(&"physics_step"):
 			_getti.append(s)
 			visti[s] = true
-			_stati.append([s, (s as Node3D).visible, (s as Node3D).global_transform, null, false])
+			_stati.append([s, (s as Node3D).visible, (s as Node3D).transform, null, false])
 			# Il livello parte in pausa: il nastro si costruisce nel suo _process, che deve girare.
 			_modi[s] = (s as Node).process_mode
 			(s as Node).process_mode = Node.PROCESS_MODE_ALWAYS
@@ -80,7 +81,7 @@ func _raccogli() -> void:
 				continue
 			visti[n] = true
 			var g := n as GeometryInstance3D
-			_stati.append([g, g.visible, g.global_transform, (g as GPUParticles3D).emitting if g is GPUParticles3D else null, true])
+			_stati.append([g, g.visible, g.transform, (g as GPUParticles3D).emitting if g is GPUParticles3D else null, true])
 
 	if getto and getto.has_method(&"_costruisci_colonna"):
 		getto.call(&"_costruisci_colonna", Vector3.ZERO, Vector3.UP)
@@ -147,7 +148,7 @@ func _rimetti() -> void:
 			var p := g as GPUParticles3D
 			p.restart()
 			p.emitting = bool(st[3])
-		g.global_transform = st[2]
+		g.transform = st[2]
 		g.visible = st[1]
 	for s in _getti:
 		(s as Node3D).call(&"clear")

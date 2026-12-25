@@ -101,7 +101,9 @@ func _fotografa() -> Dictionary:
 	var sala := get_tree().current_scene
 	for n: Node in sala.find_children("*", "", true, false):
 		var k := _nome(n, sala)
-		var v := "%s vis=%s proc=%d" % [n.get_class(), n.get(&"visible"), n.process_mode]
+		# (le luci di un Neon si accendono e si spengono a caso mentre sfarfalla: di loro contano il posto e l'ombra)
+		var vis: Variant = "sfarfalla" if n is Light3D and n.get_parent() is Neon else n.get(&"visible")
+		var v := "%s vis=%s proc=%d" % [n.get_class(), vis, n.process_mode]
 		if n is Node3D:
 			v += " %s" % (n as Node3D).global_position.snapped(Vector3.ONE * 0.05)
 		if n is Light3D:
