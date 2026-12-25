@@ -99,6 +99,10 @@ const NOMI := [&"dorme", &"gira", &"viene", &"finita"]
 ## è nuova e tutto torna com'era.
 @export var liquido_trasparente_alla_presa := false
 
+## «La visita» (24 dicembre): la presa ti porta sotto il pavimento, davanti al suo viso (MorteVisita, col set SottoLePozze).
+## Falso: la morte del 15 novembre (il viso mai visto, il glitch con l'urlo).
+static var scena_visita := true
+
 ## Il motore di lei.
 var acqua: AcquaDiLei
 ## Il punto d'uscita dove sta venendo (o null).
@@ -181,6 +185,12 @@ func _metti_motore() -> void:
 	acqua.fase_cambiata.connect(_su_fase_motore)
 	acqua.uscita.connect(func(): uscite += 1)
 	acqua.presa.connect(func(): prese += 1)
+	if scena_visita and modo == AcquaDiLei.Modo.MANO:
+		acqua.causa_mano = &"medusa_sotto"
+		var sotto := SottoLePozze.new()
+		sotto.name = "SottoLePozze"
+		acqua.add_child(sotto)
+		sotto.global_position = _enigma.global_position + Vector3.DOWN * SottoLePozze.GIU
 	acqua.respinta.connect(func(): respinte += 1)
 	acqua.percorso_finito.connect(_su_percorso_finito)
 

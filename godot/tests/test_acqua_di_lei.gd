@@ -76,6 +76,7 @@ func _metti_giocatore(pos: Vector3) -> void:
 func _run() -> void:
 	Game.pause_on_focus_loss = false
 	GameState.save_to_disk = false
+	AcquaDiLei.senso_acceso = false   # la 0.6.1 (lei che sente: test_lei_sente.gd)
 	GameState.imposta_luci(GameState.Luci.PRIMA_DEL_RISVEGLIO)
 	_radice = Node3D.new()
 	_radice.name = "ProvaAcquaDiLei"

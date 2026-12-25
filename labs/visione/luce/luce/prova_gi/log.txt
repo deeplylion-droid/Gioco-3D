@@ -1,0 +1,9 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+Vulkan 1.4.335 - Forward+ - Using Device #0: Unknown - llvmpipe (LLVM 20.1.2, 256 bits)
+ERROR: Can't create shader cache folder, no shader caching will happen: user://
+   at: RendererCompositorRD (servers/rendering/renderer_rd/renderer_compositor_rd.cpp:345)
+
+GI: direzionale da sola -> rimbalzo 20.112
+GI: direzionale prima, poi 40 omni a energia zero -> rimbalzo 0.031
+GI: 40 omni a energia zero, poi la direzionale -> rimbalzo 0.031
+GI: 40 omni a zero ma con BAKE_DISABLED -> rimbalzo 20.112

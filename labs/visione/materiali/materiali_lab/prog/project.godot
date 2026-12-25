@@ -1,0 +1,26 @@
+config_version=5
+[application]
+config/name="lab materiali"
+run/main_scene="res://lab.tscn"
+config/features=PackedStringArray("4.7", "Forward Plus")
+[display]
+window/size/viewport_width=960
+window/size/viewport_height=540
+[rendering]
+textures/default_filters/anisotropic_filtering_level=2
+anti_aliasing/quality/screen_space_aa=2
+environment/defaults/default_clear_color=Color(0, 0, 0, 1)
+lights_and_shadows/positional_shadow/soft_shadow_filter_quality=2
+[shader_globals]
+lei_presenza={
+"type": "float",
+"value": 0.0
+}
+lei_battito={
+"type": "float",
+"value": 0.0
+}
+nave_rollio={
+"type": "float",
+"value": 0.0
+}

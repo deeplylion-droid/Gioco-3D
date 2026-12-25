@@ -17,7 +17,7 @@ extends Node
 ## Le mesh si misurano con la loro forma vera: ogni mesh visibile ha per il controllo una collisione temporanea
 ## (trimesh) su uno strato suo, anche quelle che nel gioco non ne hanno. I pavimenti e i muri sono quelli del
 ## gioco (strato WORLD).
-## Scrive docs/tecnico/posizionamento/rapporto.md (e rapporto.json) e confronta con le eccezioni in
+## Scrive docs/tecnico/posizionamento/rapporto.md (e rapporto.json; con argomenti in build/posizionamento/) e confronta con le eccezioni in
 ## tests/posizionamento_eccezioni.json (casi voluti, con il motivo, o già assegnati a una squadra):
 ## RISULTATO con 0 falliti se non ci sono casi nuovi.
 ## Le zone che cambiano più avanti nel gioco (gli acquari comparsi e risolti) si controllano anche in quello stato.
@@ -30,7 +30,7 @@ const GALLEGGIANTI := ["Sala/Oggetti/ogg_ciambella_gonfiabile_76", "Sala/Oggetti
 const ZONE := [
 	{"scena": "res://scenes/sala_principale.tscn", "sotto": {"Sala": "sala", "Interni": "interni",
 			"Tecnici": "tecnici", "Piscina": "sala", "Vasche": "sala", "Vasca": "sala", "Gioco": "sala",
-			"Polaroid": "sala", "LuciSala": "sala", "BambiniBalconata": "sala", "Atmosfera": "sala"}},
+			"Polaroid": "sala", "LuciSala": "sala", "BambiniBalconata": "sala", "Atmosfera": "sala", "CieloSala": "sala"}},
 	{"scena": "res://scenes/sala/torre/sala_torre.tscn", "zona": "torre"},
 	# Le zone che cambiano dopo l'inizio, come le vede il giocatore (riscontro dell'utente sulla v0.3.8: gli
 	# acquari davanti al portone "tutto compenetrato o fluttuante"). Si prepara lo stato ([method _prepara]) e
@@ -38,12 +38,18 @@ const ZONE := [
 	# gli stati indicati dalle squadre (22 ottobre): quello che cambia più avanti nel gioco
 	{"scena": "res://scenes/sala_principale.tscn", "zona": "interni", "stato": "interni_dopo", "parti": ["Interni"]},
 	{"scena": "res://scenes/sala_principale.tscn", "zona": "sala", "stato": "lei_fossa", "parti": ["Gioco/LeiSbuca"]},
+	# (spento fino alla 0.8.0: OrdineSala.gioco; quando si accende si toglie il commento)
+	# sala (24 dicembre): dopo il blackout qualcuno ha riordinato (OrdineSala): sdrai accatastati, pila, palma dritta, piscina piena
+	#{"scena": "res://scenes/sala_principale.tscn", "zona": "sala", "stato": "riordinato",
+	#		"parti": ["Gioco/Ordine", "CieloSala", "Sala/Oggetti"]},
 	# mascotte (0.4.0): nella sala al buio, quando lei sta per uscire da uno dei quattro punti della vasca grande, i
 	# giocattoli che galleggiano si scostano (LeiSalaAlBuio.prepara_uscita): uno stato per punto
 	{"scena": "res://scenes/sala_principale.tscn", "zona": "sala", "stato": "galleggianti_0", "parti": GALLEGGIANTI},
 	{"scena": "res://scenes/sala_principale.tscn", "zona": "sala", "stato": "galleggianti_1", "parti": GALLEGGIANTI},
 	{"scena": "res://scenes/sala_principale.tscn", "zona": "sala", "stato": "galleggianti_2", "parti": GALLEGGIANTI},
 	{"scena": "res://scenes/sala_principale.tscn", "zona": "sala", "stato": "galleggianti_3", "parti": GALLEGGIANTI},
+	# jilly-mente (24 dicembre): i sette giocattoli grandi in fila di «Ti cerca», dalla serranda alla fossa
+	{"scena": "res://scenes/sala_principale.tscn", "zona": "sala", "stato": "ti_cerca", "parti": ["Gioco/LeiSalaAlBuio/TiCerca"]},
 	# le stanze della Risalita si disegnano solo col giocatore vicino (risalita_gioco.gd): nei due stati si mostrano,
 	# come quando ci arriva (enigmi non risolti) e dopo (risolti)
 	{"scena": "res://scenes/sala_principale.tscn", "zona": "risalita", "stato": "risalita_arrivo", "parti": ["Risalita"]},
@@ -199,6 +205,7 @@ var _punto_dentro := Vector3.ZERO   # dove _spigoli_dentro ha trovato il tratto 
 var _staccati_veri := {}   # oggetto -> le mesh che la forma convessa toccava ma la mesh vera no
 var _sferetta: PhysicsShapeQueryParameters3D
 var _box_nascoste: Array[AABB] = []   # le mesh nascoste in questo giro (vedi _gruppi_staccati)
+var _parti := 1   # in quanti lavori è diviso il controllo (argomento parte=K/N)
 var _multimesh_senza: Array[String] = []   # MultiMesh senza le trasformazioni: non controllati (vedi _espandi_multimesh)           # MeshInstance3D -> le mesh che tocca (vedi _segna_tocchi)
 var _nascoste_base := {}   # scena -> {percorso del nodo nascosto: mesh}
 var _visti := {}           # scena -> {percorso di una mesh controllata: true}
@@ -214,7 +221,18 @@ func _run() -> void:
 	# le stanze della Risalita sempre caricate (nascoste col giocatore lontano), come prima del 23 ottobre: nel giro
 	# iniziale il corridoio della zona del personale poggia su di loro, e lì si guarda nel giro che le mostra
 	Engine.set_meta(&"risalita_subito", true)
-	var solo := OS.get_cmdline_user_args().slice(1)
+	var solo := Array(OS.get_cmdline_user_args().slice(1))
+	# parte=K/N: solo i giri K, K+N, K+2N... di ZONE. La CI li fa in lavori paralleli: tutte le parti insieme sono tutti i giri
+	var parte := 0
+	for arg in solo.duplicate():
+		if String(arg).begins_with("parte="):
+			parte = int(String(arg).trim_prefix("parte=").get_slice("/", 0)) - 1
+			_parti = int(String(arg).get_slice("/", 1))
+			solo.erase(arg)
+			if _parti < 1 or parte < 0 or parte >= _parti:
+				check(false, "argomento %s: serve parte=K/N con K fra 1 e N" % arg)
+				get_tree().quit(1)
+				return
 	# una scena da sola (res://...tscn) come argomento: la si controlla come una zona sua (per le prove)
 	for arg in solo:
 		if String(arg).begins_with("res://"):
@@ -222,17 +240,21 @@ func _run() -> void:
 			_confronta()
 			print("")
 			print("RISULTATO: %d controlli ok, %d falliti" % [_passed, _failed])
-			get_tree().quit(1 if _failed > 0 else 0)
+			Game.esci(1 if _failed > 0 else 0)
 			return
-	for z in ZONE:
+	for i in ZONE.size():
+		if i % _parti != parte:
+			continue
+		var z: Dictionary = ZONE[i]
 		var nome_scena := String(z["scena"]).get_file().get_basename()
-		if not solo.is_empty() and not solo.has(nome_scena) and not solo.has(z.get("zona", "")) and not solo.has(z.get("stato", "")):
+		if not solo.is_empty() and not solo.has(nome_scena) and not solo.has(z.get("zona", "")) and not solo.has(z.get("stato", "")) \
+				and not (solo.has("inizio_sala") and nome_scena == "sala_principale" and not z.has("stato")):
 			continue
 		await _controlla_scena(z)
 	_confronta()
 	print("")
 	print("RISULTATO: %d controlli ok, %d falliti" % [_passed, _failed])
-	get_tree().quit(1 if _failed > 0 else 0)
+	Game.esci(1 if _failed > 0 else 0)
 
 
 # --- una scena ------------------------------------------------------------------------------------------
@@ -352,6 +374,13 @@ func _prepara(stato: String) -> void:
 			for i in 10:
 				await get_tree().physics_frame
 			return
+		"riordinato":
+			var ordine := _radice.get_node_or_null(^"Gioco/Ordine") as OrdineSala
+			if ordine:
+				ordine.riordina()
+			for i in 10:
+				await get_tree().physics_frame
+			return
 		"galleggianti_0", "galleggianti_1", "galleggianti_2", "galleggianti_3":
 			# mascotte: lei sta per uscire dal punto N della vasca grande, i giocattoli si sono scostati
 			var buio := _radice.find_child("LeiSalaAlBuio", true, false)
@@ -360,6 +389,13 @@ func _prepara(stato: String) -> void:
 				var n := int(stato.substr(stato.length() - 1))
 				if n < punti.size():
 					buio.call(&"prepara_uscita", punti[n], 0.0)
+			for i in 5:
+				await get_tree().physics_frame
+			return
+		"ti_cerca":
+			var buio := _radice.find_child("LeiSalaAlBuio", true, false) as LeiSalaAlBuio
+			if buio and buio.cerca:
+				buio.cerca.metti_la_fila(_radice)
 			for i in 5:
 				await get_tree().physics_frame
 			return
@@ -2343,8 +2379,10 @@ func _confronta() -> void:
 	if FileAccess.file_exists(ECCEZIONI):
 		eccezioni = JSON.parse_string(FileAccess.get_file_as_string(ECCEZIONI))
 	var note := {}
+	var note_senza_zona := {}
 	for e in eccezioni:
 		note[chiave_caso(e)] = e   # con la firma, se l'eccezione ce l'ha
+		note_senza_zona[_chiave_senza_zona(e)] = e
 	var nuovi := []
 	var noti := []
 	var trovate := {}
@@ -2354,6 +2392,10 @@ func _confronta() -> void:
 		trovate[k] = true
 		trovate[k_vecchia] = true
 		var e = note.get(k, note.get(k_vecchia))
+		if e == null and _parti > 1:
+			# (a parti, il giro che trova il caso con la sua zona può stare in un altro lavoro: tutti insieme non si ripeterebbe,
+			# vedi _trova)
+			e = note_senza_zona.get(_chiave_senza_zona(t))
 		if e != null:
 			t["stato"] = e.get("stato", "")
 			t["motivo"] = e.get("motivo", "")
@@ -2374,7 +2416,10 @@ func _confronta() -> void:
 
 
 func _scrivi_rapporto(nuovi: Array, noti: Array, spariti: Array) -> void:
-	var cartella := ProjectSettings.globalize_path("res://").path_join("../docs/tecnico/posizionamento").simplify_path()
+	# (un giro di una parte o di una zona sola non tocca il rapporto intero: il suo va in build/)
+	var intero := OS.get_cmdline_user_args().size() <= 1
+	var cartella := ProjectSettings.globalize_path("res://").path_join("../docs/tecnico/posizionamento" if intero \
+			else "../build/posizionamento").simplify_path()
 	DirAccess.make_dir_recursive_absolute(cartella)
 	var testo := "# Controllo di posizionamento\n\n"
 	testo += "Scritto da `godot/tests/controllo_posizionamento.gd` il %s. Problemi: **sospeso** (niente a meno di 5 cm: né sotto, né una parete, un soffitto o un altro oggetto a cui sia attaccato), **ingombro** (qualcosa di visibile, con o senza collisione, a meno di 10 cm dall'asse del giocatore, fra %.2f e %.2f m sopra il pavimento), **compenetrato** e **coperto** (Polaroid, pulsanti, porte, cancelli, oggetti da raccogliere), **compenetra** (due oggetti di scena l'uno dentro l'altro), **estremita_libera** (un tubo o un cavo con un capo che non tocca niente). Come si usa: `LEGGIMI.md` qui accanto.\n\n" % [

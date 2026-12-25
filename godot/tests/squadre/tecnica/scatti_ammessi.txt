@@ -1,0 +1,4 @@
+# Risorse che possono comparire a gioco avviato senza stare nel riscaldamento: percorso | perché non ferma il gioco
+res://addons/grafica/lente/lente_bagnata.gdshader | la Lente la disegna a vuoto da sé appena si vede lo schermo (lente.gd)
+res://assets/materials/water_placeholder.tres | solo i segnaposto delle scene di prova (graybox.gd)
+res://scripts/game/enigma_giocattoli_cerchio.gdshader | il segnaposto dei cerchi: nel gioco ci sono i materiali veri

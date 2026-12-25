@@ -1,0 +1,12 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://shaders/mare/neve_mare.gdshader" id="1_dmpmt"]
+
+[resource]
+resource_name = "campione"
+render_priority = 0
+shader = ExtResource("1_dmpmt")
+shader_parameter/riquadro = null
+shader_parameter/asse_p = null
+shader_parameter/asse_d = null
+shader_parameter/asse_k = null

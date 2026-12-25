@@ -1,0 +1,6 @@
+modo=oggi scena=presa anim=fauce_apre t=0.95 d=0.62 giu=0.20 uscita=m_oggi_vicino n=12
+modo=vivo scena=presa stato=furiosa anim=fauce_apre t=0.95 d=0.62 giu=0.20 uscita=m_vivo_vicino gola=1.2 n=12
+modo=oggi scena=lontano t=0.4 d=5 uscita=m_oggi_medio n=12
+modo=vivo scena=lontano t=0.4 d=5 stato=furiosa uscita=m_vivo_medio n=12
+modo=oggi scena=lontano t=0.4 d=14 uscita=m_oggi_lontano n=12
+modo=vivo scena=lontano t=0.4 d=14 stato=furiosa uscita=m_vivo_lontano n=12

@@ -1,0 +1,10 @@
+modo=vivo scena=viso campana=1 pesci=7 stato=curiosa uscita=k_pesci fase=0.25 via=Medusa_Interno
+modo=vivo scena=viso campana=1 pesci=1 stato=curiosa uscita=k_pesce1 fase=0.25 via=Medusa_Interno
+modo=vivo scena=mano stato=curiosa galleggia=1 uscita=k_mano n=7
+modo=oggi scena=mano uscita=k_mano_oggi n=7
+modo=vivo scena=occhio stato=curiosa d=0.40 uscita=k_occhio40 riflesso=adulto n=9
+modo=vivo scena=viso stato=curiosa uscita=k_viva_a fase=0.60 tempo=3.0
+modo=vivo scena=viso stato=curiosa uscita=k_viva_b fase=1.08 tempo=3.5
+modo=vivo scena=viso stato=statua uscita=k_bambola_a fase=0.60 tempo=3.0
+modo=vivo scena=viso stato=statua uscita=k_bambola_b fase=1.08 tempo=3.5
+modo=oggi scena=viso uscita=k_oggi

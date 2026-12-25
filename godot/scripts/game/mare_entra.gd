@@ -1,0 +1,334 @@
+class_name MareEntra
+extends Node3D
+## L'àncora, e il mare che entra (squadra tunnel; docs/visione/reparti/tunnel_finale.md, 4). I vetri fermano lei; non fermano la
+## nave. Dall'abisso si vede un'àncora alta come una stanza che dondola fra i due rami, ogni volta un po' più in là; quando
+## sei nell'ultima vetrata, e hai almeno [constant LONTANO] metri di vantaggio, batte: una stella nel vetro, mezzo secondo, poi il
+## mare entra di traverso e chiude il tunnel. L'acqua ti supera le caviglie (non rallenta) e si accende: rosa, poi più
+## chiara. La scala del portello resta asciutta. Una volta per partita di tunnel; dopo una ripartenza oltre il vetro rotto, è
+## già rotto.
+##
+## Indietro: MareEntra.mare_entra = false (l'àncora sfiora e basta); MareEntra.ancora_c_e = false (niente àncora).
+
+static var ancora_c_e := false
+static var mare_entra := false
+
+signal batte
+signal rotto
+
+const LONTANO := 5.0
+## Il pannello che si rompe (s da, s a), a destra.
+const VETRO := Vector2(492.0, 498.0)
+const BATTE_DA := 503.0
+## Entro qui (s) l'àncora ha battuto comunque: da SERRA_DA in poi l'oscillazione si affretta quanto serve per arrivarci.
+const SERRA_DA := 510.0
+const BATTE_ENTRO := 540.0
+const PERNO := Vector3(-41.0, 12.0, 0.0)
+const FUNE := 37.5
+const PERIODO := 10.5
+const SALE := 0.60
+const SALE_IN := 14.0
+const CRESTA_V := 6.5
+
+var sala: SalaSottomarino
+## &"dondola", &"colpo", &"stella", &"entra", &"fatto".
+var fase: StringName = &"dondola"
+var _fi := 0.0
+var _ang := 0.0
+var _t := 0.0
+var _ancora: Node3D
+var _pannello: MeshInstance3D
+var _stella: MeshInstance3D
+var _tenda: MeshInstance3D
+var _marea: MeshInstance3D
+var _luci: Array[OmniLight3D] = []
+var _cresta := 0.0
+var _z := 0.0
+var _colpo_ang := 0.0
+var _suono: Node
+
+
+func passi() -> Array:
+	return [_fai_ancora, _fai_vetro, _fai_tenda, _fai_marea]
+
+
+func _mezzo() -> float:
+	return (VETRO.x + VETRO.y) * 0.5
+
+
+## Il punto del vetro dove batte.
+func _punto() -> Vector3:
+	return sala._al(sala.punto(_mezzo()), sala.destra(_mezzo()), Vector2(sala.muro, sala.piano + 2.6))
+
+
+func _fai_ancora() -> void:
+	_z = _punto().z
+	var perno := Node3D.new()
+	perno.name = "Ancora"
+	add_child(perno)
+	perno.position = Vector3(PERNO.x, PERNO.y, _z)
+	_ancora = perno
+	var st := MareFuori._nuova()
+	# la catena: maglie vere solo dove si vedono, sopra una fune scura che si perde nel mare
+	var d := FUNE - 3.2
+	var i := 0
+	while d > FUNE - 22.0:
+		var a := Vector3(0, -d, 0)
+		var tr := Vector3(0, 0, 1) if i % 2 == 0 else Vector3(1, 0, 0)
+		var m := sala.mare
+		for w: float in [-0.17, 0.17]:
+			m._tubo(st, a + tr * w + Vector3.DOWN * 0.10, a + tr * w + Vector3.UP * 0.62, 0.075, 6)
+		m._tubo(st, a - tr * 0.17 + Vector3.DOWN * 0.10, a + tr * 0.17 + Vector3.DOWN * 0.10, 0.075, 6)
+		m._tubo(st, a - tr * 0.17 + Vector3.UP * 0.62, a + tr * 0.17 + Vector3.UP * 0.62, 0.075, 6)
+		d -= 0.60
+		i += 1
+	sala.mare._tubo(st, Vector3(0, -d, 0), Vector3.ZERO, 0.13, 6)
+	# l'àncora: fusto, ceppo, marre con le patte
+	var o := Vector3(0, -FUNE + 3.2, 0)
+	var fondo := Vector3(0, -FUNE, 0)
+	sala.mare._tubo(st, o, fondo, 0.24, 10)
+	sala.mare._tubo(st, o + Vector3(0, -0.4, -1.6), o + Vector3(0, -0.4, 1.6), 0.17, 8)
+	for l: float in [-1.0, 1.0]:
+		var prev := fondo
+		for k in range(1, 8):
+			var a := float(k) / 7.0 * 1.18
+			var q := fondo + Vector3(l * sin(a) * 2.2, (1.0 - cos(a)) * 2.2, 0)
+			sala.mare._tubo(st, prev, q, 0.26 - 0.018 * k, 8)
+			prev = q
+		var p1 := prev + Vector3(l * 0.18, 0.95, 0)
+		for v: float in [-1.0, 1.0]:
+			sala._quad(st, [prev + Vector3(0, -0.25, 0.55), prev + Vector3(0, -0.25, -0.55), p1 + Vector3(0, 0, -0.08), p1 + Vector3(0, 0, 0.08)], Vector3(l, 0.2, 0) * v)
+	var mi := MareFuori._da_st(st, "Ferro", "ancora", perno)
+	(mi.material_override as ShaderMaterial).set_shader_parameter(&"colore", Color(0.40, 0.25, 0.16))
+	_ancora.visible = ancora_c_e
+
+
+func _fai_vetro() -> void:
+	# il pannello intero lo fa già il tunnel (_pezzo): qui la stella, un filo dentro
+	var st := MareFuori._nuova()
+	var n := 6
+	var y0 := sala.piano + SalaSottomarino.PARAPETTO
+	for k in n:
+		var a := lerpf(VETRO.x, VETRO.y, float(k) / n)
+		var b := lerpf(VETRO.x, VETRO.y, float(k + 1) / n)
+		for x in [[a, 0], [b, 0], [b, 1], [a, 0], [b, 1], [a, 1]]:
+			st.set_uv(Vector2((float(x[0]) - VETRO.x) / (VETRO.y - VETRO.x), 1.0 - float(x[1])))
+			st.set_normal(-sala.destra(x[0]))
+			st.add_vertex(sala._al(sala.punto(x[0]), sala.destra(x[0]), Vector2(sala.muro - 0.012, sala.imposta if x[1] == 1 else y0)))
+	_stella = MeshInstance3D.new()
+	_stella.name = "Stella"
+	_stella.mesh = st.commit()
+	var m := ShaderMaterial.new()
+	m.shader = load(MareFuori.DIR + "vetro_incrinato.gdshader")
+	_stella.material_override = m
+	_stella.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	_stella.set_meta(&"voluto", "la stella nel vetro dove batte l'ancora")
+	_stella.visible = false
+	add_child(_stella)
+
+
+func _fai_tenda() -> void:
+	var st := MareFuori._nuova()
+	var nx := 14
+	var ny := 8
+	var p := func(i: int, j: int) -> Vector3:
+		var x := float(i) / nx
+		var y := float(j) / ny
+		# dal vetro rotto a destra, di traverso, e giù sull'altra banchina
+		var s := lerpf(VETRO.x + 0.7, VETRO.y - 0.7, y) + (y - 0.5) * 2.2 * x
+		var u := lerpf(sala.muro, -sala.muro + 0.3, x)
+		var alto := 3.3 - 0.4 * absf(y - 0.5) * 2.0 - 2.9 * x * x
+		return sala._al(sala.punto(s), sala.destra(s), Vector2(u, sala.piano + alto))
+	for strato in 3:
+		for i in nx:
+			for j in ny:
+				for q in [[i, j], [i + 1, j], [i + 1, j + 1], [i, j], [i + 1, j + 1], [i, j + 1]]:
+					st.set_uv(Vector2(float(q[0]) / nx, clampf(float(q[1]) / ny + 0.03 * strato * (1.0 if q[1] > 0 and q[1] < ny else 0.0), 0.0, 1.0)))
+					st.set_normal(Vector3.UP)
+					st.add_vertex((p.call(q[0], q[1]) as Vector3) - Vector3.UP * (0.85 * strato * (0.35 + 0.65 * float(q[0]) / nx)))
+	_tenda = MeshInstance3D.new()
+	_tenda.name = "Tenda"
+	_tenda.mesh = st.commit()
+	var m := ShaderMaterial.new()
+	m.shader = load(MareFuori.DIR + "tenda_mare.gdshader")
+	_tenda.material_override = m
+	_tenda.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	_tenda.set_meta(&"voluto", "il mare che entra dal vetro rotto")
+	_tenda.visible = false
+	add_child(_tenda)
+
+
+func _fai_marea() -> void:
+	var st := MareFuori._nuova()
+	var s := 470.0
+	var fine := sala.lunghezza()
+	while s < fine - 0.01:
+		var t := minf(s + 0.5, fine)
+		for k in 8:
+			var u0 := lerpf(-sala.muro, sala.muro, float(k) / 8.0)
+			var u1 := lerpf(-sala.muro, sala.muro, float(k + 1) / 8.0)
+			for x in [[s, u0], [t, u1], [t, u0], [s, u0], [s, u1], [t, u1]]:
+				st.set_uv(Vector2(x[1], x[0]))
+				st.set_normal(Vector3.UP)
+				st.add_vertex(sala._al(sala.punto(x[0]), sala.destra(x[0]), Vector2(x[1], sala.acqua)))
+		s = t
+	_marea = MeshInstance3D.new()
+	_marea.name = "Marea"
+	_marea.mesh = st.commit()
+	var m := ShaderMaterial.new()
+	m.shader = load(MareFuori.DIR + "marea_tunnel.gdshader")
+	m.set_shader_parameter(&"rotto", _mezzo())
+	_marea.material_override = m
+	_marea.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	_marea.set_meta(&"voluto", "l'acqua che sale nell'ultimo tratto")
+	_marea.extra_cull_margin = 2.0
+	_marea.visible = false
+	add_child(_marea)
+	# la luce che sale dall'acqua: tre, senza ombre, lungo l'ultimo tratto
+	for q: float in [512.0, 527.0, 541.0]:
+		var l := OmniLight3D.new()
+		l.light_color = Color(1.0, 0.42, 0.58)
+		l.omni_range = 13.0
+		l.omni_attenuation = 0.9
+		l.shadow_enabled = false
+		l.light_energy = 0.0
+		l.visible = false
+		l.set_meta(&"risveglio_ignora", true)
+		add_child(l)
+		l.position = sala._al(sala.punto(q), sala.destra(q), Vector2(0.0, sala.piano + 0.7))
+		_luci.append(l)
+
+
+## Vero mentre l'àncora si deve vedere.
+func _vicino() -> bool:
+	return sala._s_bersaglio > 385.0
+
+
+func azzera(s: float) -> void:
+	fase = &"dondola"
+	_t = 0.0
+	for n in [_stella, _tenda, _marea]:
+		if n:
+			n.visible = false
+	for l in _luci:
+		l.visible = false
+	_mostra_pannello(true)
+	if s > VETRO.y and mare_entra:
+		# (si riparte oltre il vetro: è già successo, l'acqua è già alta)
+		_rompi()
+		_t = SALE_IN
+		_cresta = sala.lunghezza()
+
+
+func _process(delta: float) -> void:
+	if sala == null or not sala.costruita or _marea == null:
+		return
+	if not _vicino():
+		if _ancora.visible:
+			_ancora.visible = false
+		return
+	_ancora.visible = ancora_c_e
+	_t += delta
+	match fase:
+		&"dondola": _dondola(delta)
+		&"stella":
+			(_stella.material_override as ShaderMaterial).set_shader_parameter(&"apre", clampf(_t / 0.07, 0.0, 1.0))
+			_ang = lerpf(_colpo_ang, _colpo_ang * 0.93, clampf(_t / 0.5, 0.0, 1.0))
+			if _t >= 0.5:
+				_rompi()
+		&"entra": _entra(delta)
+	_ancora.rotation.z = _ang
+
+
+## Quanto oscilla (m, da una parte): cresce mentre vai avanti.
+func ampiezza() -> float:
+	return lerpf(2.0, 7.0, smoothstep(393.0, 500.0, sala._s_bersaglio))
+
+
+func _dondola(delta: float) -> void:
+	var w := TAU / PERIODO
+	var s := sala._s_bersaglio
+	var tocca := absf(_punto().x + 0.9 - PERNO.x)
+	if mare_entra and ancora_c_e and s > 470.0 and s < BATTE_DA + 30.0 and sala.attivo:
+		# la fase si corregge di nascosto, del 12% al massimo, perché il colpo cada quando sei passato
+		var manca := maxf(BATTE_DA + 1.5 - s, 0.0) / maxf(sala._v_bersaglio, 2.5)
+		var al_colpo := fposmod(PI * 1.5 - _fi, TAU) / w
+		var giri := roundf((manca - al_colpo) / PERIODO)
+		var errore := manca - (al_colpo + maxf(giri, 0.0) * PERIODO)
+		w *= 1.0 - clampf(errore * 0.12, -0.12, 0.12)
+	if mare_entra and ancora_c_e and s > SERRA_DA and sala.attivo:
+		# (limite duro sulla posizione: soste e ritorni possono rovinare la correzione qui sopra, ma il colpo cade prima del portello)
+		var resta := maxf((BATTE_ENTRO - s) / maxf(sala._v_bersaglio, 2.5), 0.1)
+		w = maxf(w, fposmod(PI * 1.5 - _fi, TAU) / resta)
+	_fi = fposmod(_fi + w * delta, TAU)
+	var x := sin(_fi) * ampiezza()          # negativo: verso il quarto ramo, dove sei tu
+	if s >= BATTE_DA and mare_entra and sala.attivo and s - VETRO.y >= LONTANO:
+		# (adesso può toccare: l'ultima oscillazione arriva fino al vetro)
+		x *= lerpf(1.0, tocca / maxf(ampiezza(), 0.1) * 1.03, smoothstep(0.35, 1.0, -sin(_fi)))
+	else:
+		x = maxf(x, -tocca + 1.0)             # si ferma a un metro
+	_ang = asin(clampf(x / FUNE, -0.5, 0.5))
+	if s >= BATTE_DA and s - VETRO.y >= LONTANO and mare_entra and sala.attivo and x <= -tocca:
+		_colpo_ang = _ang
+		_batti()
+
+
+func _batti() -> void:
+	fase = &"stella"
+	_t = 0.0
+	_stella.visible = true
+	Audio.suona(&"cancello_fine", _punto(), 4.0, 0.42)
+	Audio.suona(&"nave_colpo_lontano", _punto(), 4.0, 0.7)
+	Nave.spinta(1.6, 1.4)
+	RegiaCamera.colpo(Vector3(-1, 0, 0), 1.6, 2.0)
+	batte.emit()
+
+
+func _mostra_pannello(si: bool) -> void:
+	# il vetro del pannello sta nelle mesh dei pezzi: si toglie col ritaglio dello shader
+	MareFuori.materiale("vetro").set_shader_parameter(&"buco", Vector4(0, 0, 0, 0) if si else _buco())
+
+
+## Il buco nel vetro: centro nel mondo e raggio.
+func _buco() -> Vector4:
+	var p := _punto()
+	return Vector4(p.x, p.y, p.z, 2.6)
+
+
+func _rompi() -> void:
+	fase = &"entra"
+	_t = 0.0
+	_cresta = _mezzo() - 1.0
+	_stella.visible = false
+	_mostra_pannello(false)
+	_tenda.visible = true
+	_marea.visible = true
+	for l in _luci:
+		l.visible = true
+	Audio.suona(&"tonfo_acqua_lontano", _punto(), 8.0, 0.8)
+	_suono = Audio.suona(&"fossa_ribolle_loop", _punto(), 6.0, 1.2)
+	rotto.emit()
+
+
+func _entra(delta: float) -> void:
+	_cresta = minf(_cresta + CRESTA_V * delta, sala.lunghezza() + 6.0)
+	var k := clampf(_t / SALE_IN, 0.0, 1.0)
+	_marea.position.y = SALE * k
+	var acc := smoothstep(0.05, 1.0, k)
+	var m := _marea.material_override as ShaderMaterial
+	m.set_shader_parameter(&"cresta", _cresta)
+	m.set_shader_parameter(&"accesa", acc)
+	(_tenda.material_override as ShaderMaterial).set_shader_parameter(&"quanto", clampf(_t / 0.45, 0.0, 1.0))
+	for i in _luci.size():
+		_luci[i].light_energy = 3.4 * acc * smoothstep(0.0, 6.0, _cresta - [512.0, 527.0, 541.0][i])
+	# la cresta che ti raggiunge ti spinge avanti, poco
+	var p := GameState.player
+	if p and is_instance_valid(p) and sala.attivo and not sala.finito and absf(_cresta - sala._s_bersaglio) < 1.2 and p.global_position.y < sala.piano + 0.8:
+		p.velocity += sala.direzione(sala._s_bersaglio) * 0.4 * delta * 6.0
+	if sala.finito and _suono and is_instance_valid(_suono):
+		Audio.dissolvi(_suono, 2.0)
+		_suono = null
+
+
+## Quanto è alta l'acqua sopra le banchine a [param s] (m; 0 o meno: asciutto).
+func alta(s: float) -> float:
+	return sala.acqua + SALE * clampf(_t / SALE_IN, 0.0, 1.0) - sala.piano if fase == &"entra" and s < _cresta else sala.acqua - sala.piano

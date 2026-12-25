@@ -49,7 +49,7 @@ static func costruisci(radice: Node, centro := Vector3.ZERO) -> EnigmaPozze:
 	lamp.add_child(luce)
 	var cp := Checkpoint.new()
 	cp.name = "CheckpointRisolto"
-	cp.order = 15
+	cp.order = 150
 	cp.monitoring = false
 	cp.position = Vector3(0, 0, -mezza - PASSERELLA * 0.5)
 	cp.rotation_degrees.y = 0.0

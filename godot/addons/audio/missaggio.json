@@ -1,0 +1,30 @@
+{
+ "base": {"Fondo": 0, "Nave": -18, "Effetti": -6, "Lei": 0, "Bimbi": -4, "Corpo": -8, "Zaino": -9, "Musica": -4, "Testa": 0, "Interfaccia": -11},
+ "db_nome": {"tuono_vicino": -8, "tuono_lontano": -8, "vetri_tremano": -2},
+ "quadri": {
+  "vuoto":       {"Fondo": -34, "Nave": -20},
+  "ascolto":     {"Fondo": -6, "Nave": -12},
+  "sorda":       {"Fondo": -8, "Nave": -8, "riverbero": -18},
+  "festa":       {"Fondo": -12, "Nave": -18},
+  "sottacqua":   {"Fondo": -10, "Nave": -4, "Effetti": -3, "taglio": 600},
+  "pausa":       {"Fondo": -5, "Nave": -5, "taglio": 900},
+  "morte":       {"Fondo": -14, "Nave": -14, "Effetti": -14, "Lei": -3, "Bimbi": -14, "Corpo": -14, "Zaino": -14},
+  "fonendoscopio": {"Fondo": -18, "Nave": -18, "Effetti": -18, "Corpo": -18, "Zaino": -18, "Bimbi": -18, "Lei": -18, "Musica": -18, "taglio": 350},
+  "anello":      {"Fondo": -4, "riverbero": -24, "taglio": 700},
+  "stazione":    {"Fondo": -40, "Nave": -40, "Musica": -40, "Bimbi": -12, "riverbero": -20},
+  "fischio":     {"Fondo": -10, "Nave": -10, "Effetti": -8, "Corpo": -6, "taglio": 1400},
+  "risveglio":   {"taglio": 500},
+  "menu_sotto":  {"Fondo": -8, "taglio": 600},
+  "conversa":    {"Fondo": -12, "Nave": -6},
+  "casse":       {"Fondo": 3, "Nave": 7, "Lei": 2, "Corpo": 3},
+  "notte":       {"Fondo": 1, "Nave": 9, "Lei": 4, "Corpo": 4, "Bimbi": 4}
+ },
+ "dove": {
+  "ambiente": "Nave", "lei": "Lei", "bambini": "Bimbi", "giocatore": "Corpo", "jilly": "Lei", "corpo": "Corpo", "nave": "Nave", "acqua": "Lei"
+ },
+ "dove_nome": {
+  "pioggia": "Fondo", "vento": "Fondo", "sottacqua": "Fondo", "tuono": "Fondo", "goccia": "Effetti", "mare_ricade": "Fondo", "mare_colpo": "Nave", "rele": "Effetti", "bimb": "Bimbi", "zaino": "Zaino",
+  "cuore_battito": "Testa", "lei_": "Lei", "ninna_nanna": "Interfaccia", "cerotto_strappo": "Interfaccia", "caduta_vuoto": "Interfaccia", "lancia": "Zaino", "getto": "Zaino", "impatto": "Effetti", "morso": "Testa", "lei_urlo": "Testa", "testa": "Testa", "finale_nota": "Testa", "finale_settima": "Testa",
+  "inseguimento_colpo": "Lei", "jilly_richiamo": "Lei", "fischio_orecchie": "Testa"
+ }
+}

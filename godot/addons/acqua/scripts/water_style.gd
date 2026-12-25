@@ -26,6 +26,8 @@ extends Resource
 ## dell'altezza dello schermo. 0 = riflesso netto.
 @export_range(0.0, 0.2, 0.001) var reflection_stretch := 0.0
 
+## Onde vive, le stesse che disegnano le caustiche (0 = solo la grana fine, l'acqua di prima).
+@export_range(0.0, 3.0, 0.01) var onde_forza := 0.5
 @export_group("Schiuma e sporco")
 @export_color_no_alpha var foam_color := Color(0.82, 0.85, 0.84)
 @export_range(0.0, 2.0, 0.01) var foam_shore_amount := 0.6

@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="MemoriaZona" format=3]
+
+[ext_resource type="Script" path="res://addons/superfici/memoria_zona.gd" id="1"]
+[ext_resource type="Image" path="res://addons/superfici/memorie/interni_corridoio.png" id="2"]
+
+[resource]
+script = ExtResource("1")
+fette = ExtResource("2")
+dimensioni = Vector3i(258, 33, 33)
+minimo = Vector3(-0.400, -0.300, -2.900)
+misura = Vector3(25.800, 3.300, 3.300)

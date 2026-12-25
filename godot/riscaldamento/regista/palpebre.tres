@@ -1,0 +1,13 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://assets/regia/palpebre.gdshader" id="1_4wb2v"]
+
+[resource]
+resource_name = "campione"
+shader = ExtResource("1_4wb2v")
+shader_parameter/apertura = null
+shader_parameter/luce = null
+shader_parameter/dove = null
+shader_parameter/colore = null
+shader_parameter/tempo = null
+shader_parameter/sfoca = null

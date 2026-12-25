@@ -63,7 +63,12 @@ func _ready() -> void:
 		_disco_provvisorio()
 	else:
 		_disco_vero()
+	_bersaglio.set_meta(&"superficie", &"metallo")
 	_bersaglio.water_hit.connect(_on_colpo)
+	var r := RispostaBersaglio.new()
+	r.corpo = get_node_or_null(^"Disco") as Node3D
+	r.suono_scatto = &""
+	_bersaglio.add_child(r)
 	_metti()
 
 
@@ -190,6 +195,8 @@ func _on_colpo(litri: float, _punto: Vector3, _dir: Vector3) -> void:
 func _physics_process(delta: float) -> void:
 	_pausa_t = maxf(_pausa_t - delta, 0.0)
 	_presa = maxf(_presa - delta * 0.5, 0.0)
+	_bersaglio.attivo = attiva
+	_bersaglio.dichiara(1.0 if _pausa_t > pausa * 0.5 else _presa / maxf(litri_per_girare, 0.001))
 	if not mostra_segnaposto:
 		return
 	# Il bersaglio acceso (giallo) solo quando risponde.

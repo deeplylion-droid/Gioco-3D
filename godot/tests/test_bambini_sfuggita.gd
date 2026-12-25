@@ -532,4 +532,6 @@ func _metti(dove: Vector3, punto: Vector3, via: bool) -> void:
 ## Lo sguardo e la camera insieme (il giocatore è fermo: la camera non la gira lui).
 func _guarda(punto: Vector3) -> void:
 	_p.look_at_point(punto)
-	_p.camera.global_transform = _p.get_aim_transform()
+	# (la testa, non la camera: RegiaCamera scrive la camera a ogni fotogramma rispetto alla testa, che qui è ferma)
+	_p.head.global_transform = _p.get_aim_transform()
+	_p.camera.transform = Transform3D.IDENTITY

@@ -1,0 +1,15 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://shaders/mare/occhio_mare.gdshader" id="1_ywr2p"]
+
+[resource]
+resource_name = "campione"
+render_priority = 0
+shader = ExtResource("1_ywr2p")
+shader_parameter/apre = null
+shader_parameter/pupilla = null
+shader_parameter/sguardo = null
+shader_parameter/velo = null
+shader_parameter/densita = null
+shader_parameter/luce = null
+shader_parameter/forma = null

@@ -1,0 +1,13 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://shaders/mare/mare_solido.gdshader" id="1_ggpor"]
+
+[resource]
+resource_name = "campione"
+render_priority = 0
+shader = ExtResource("1_ggpor")
+shader_parameter/colore = null
+shader_parameter/tipo = null
+shader_parameter/passi = null
+shader_parameter/lampade = null
+shader_parameter/davanti = null

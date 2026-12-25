@@ -1,0 +1,14 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://addons/superfici/cera.gdshader" id="1_15qc5"]
+
+[resource]
+resource_name = "campione"
+render_priority = 0
+shader = ExtResource("1_15qc5")
+shader_parameter/ora = null
+shader_parameter/dura = null
+shader_parameter/quadro = null
+shader_parameter/misura = null
+shader_parameter/sua = null
+shader_parameter/cancellato = null

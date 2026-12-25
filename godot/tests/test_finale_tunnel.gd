@@ -40,6 +40,10 @@ func _fine() -> void:
 
 
 func _run() -> void:
+	# (qui si prova il finale del 15 novembre, che resta come ritorno; quello nuovo è in tests/squadre/tunnel/test_finale_partitura.gd
+	# e tests/squadre/racconto/test_finale_culla.gd)
+	SalaSottomarino.finale_050 = true
+	SalaSottomarino.volantino_a_mano = false
 	Game.pause_on_focus_loss = false
 	GameState.save_to_disk = false
 	print("1-3. Il finale")
@@ -73,6 +77,7 @@ func _prova(bambini: bool, tutto: bool) -> void:
 	var sott: SalaSottomarino = await _carica()
 	var p := GameState.player
 	sott.finale_bambini = bambini
+	sott.finale_culla = false     # (qui si prova il finale della 0.6.1; quello nuovo ha test_finale_culla)
 	sott.lei_stato = SalaSottomarino.Lei.VIA
 	var L := sott.lunghezza()
 	var d := sott.direzione(L)

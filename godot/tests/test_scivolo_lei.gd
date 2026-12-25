@@ -1,0 +1,111 @@
+extends Node
+## Lei arriva dallo scivolo (ArrivaDalloScivolo, docs/visione/reparti/sala.md, 5), nella sala vera al buio:
+## - entrando dalla serranda: due secondi di nero, poi la luce scende nel rosso, cade nella vasca, e il giro comincia;
+## - la luce non è mai fuori dai tubi o dall'acqua (tranne la caduta di mezzo secondo), e di luce sua ce n'è una sola;
+## - la cupola tace finché lei è nel tubo e fa il primo respiro quando è caduta;
+## - una volta sola; alla fossa passa nel turchese e poi arriva l'avviso;
+## - uscendo dalla sala a metà si spegne tutto.
+## Uso: godot --headless --path godot --fixed-fps 60 --script res://tests/run.gd -- res://tests/test_scivolo_lei.gd
+
+const LEVEL := "res://scenes/sala_principale.tscn"
+
+var _ok := 0
+var _ko := 0
+
+
+func _ready() -> void:
+	_run.call_deferred()
+
+
+func check(c: bool, msg: String) -> void:
+	_ok += 1 if c else 0
+	_ko += 0 if c else 1
+	print("  ok  " if c else "  FALLITO  ", msg)
+
+
+func _fisica(n: int) -> void:
+	for i in n:
+		await get_tree().physics_frame
+
+
+func _run() -> void:
+	Game.pause_on_focus_loss = false
+	GameState.save_to_disk = false
+	GameState.reset_progress()
+	Engine.set_meta(&"precarica_torre_spento", true)
+	ArrivaDalloScivolo.gioco = true
+	ArrivaDalloScivolo.gioco_nei_test = true
+	get_tree().change_scene_to_file(LEVEL)
+	for i in 600:
+		await get_tree().process_frame
+		var s := get_tree().current_scene
+		if s and s.scene_file_path == LEVEL and GameState.player and is_instance_valid(GameState.player):
+			break
+	await _fisica(30)
+	var level := get_tree().current_scene
+	var buio := level.find_child("LeiSalaAlBuio", true, false) as LeiSalaAlBuio
+	var campana := level.find_child("Campana", true, false) as Campana
+	var p := GameState.player as Player
+	var sc := buio.scivolo
+	var a := buio.acqua
+	var serranda := Vector3(-18.0, 0.05, 17.6)
+	GameState.imposta_luci(GameState.Luci.BLACKOUT)
+	p.teleport(serranda)
+	var fatti := []
+	sc.succede.connect(func(c: StringName, _d: Vector3) -> void: fatti.append([c, Engine.get_physics_frames()]))
+	await _fisica(20)
+
+	print("1. La discesa")
+	check(sc.fase == ArrivaDalloScivolo.Fase.NERO, "entrando: nero")
+	var inizio := Engine.get_physics_frames()
+	var fuori := 0
+	var doppie := 0
+	var cupola := 0.0
+	var visto_rosso := 0
+	while sc.in_corso() and Engine.get_physics_frames() - inizio < 60 * 14:
+		await get_tree().physics_frame
+		if sc.fase == ArrivaDalloScivolo.Fase.ROSSO:
+			visto_rosso += 1
+			cupola = maxf(cupola, campana.accesa)
+			var c := sc.cielo.curva_rossa
+			var q := sc._luce.global_position + Vector3.UP * 1.05
+			if sc._luce.visible and c.get_closest_point(q).distance_to(q) > 0.3:
+				fuori += 1
+			if a._luce.visible and a._luce.light_energy > 0.05 and not a.in_acqua(a._luce.global_position):
+				doppie += 1
+	var nomi := fatti.map(func(f): return f[0])
+	check(nomi.has(&"toc") and nomi.has(&"vuoto") and nomi.has(&"tonfo") and nomi.has(&"ride"), "toc, vuoto, tonfo, ride: %s" % str(nomi))
+	var toc: int = fatti[nomi.find(&"toc")][1] if nomi.has(&"toc") else 0
+	var tonfo: int = fatti[nomi.find(&"tonfo")][1] if nomi.has(&"tonfo") else 0
+	check(absf((tonfo - toc) / 60.0 - 5.6) < 1.2, "la discesa dura circa cinque secondi (%.1f)" % ((tonfo - toc) / 60.0))
+	check(visto_rosso > 60 and fuori == 0 and doppie == 0, "la luce è sempre dentro il tubo (%d fotogrammi, %d fuori, %d)" % [visto_rosso, fuori, doppie])
+	check(cupola == 0.0, "e intanto la cupola tace (%.2f)" % cupola)
+	await _fisica(30)
+	check(buio.stato == LeiSalaAlBuio.Stato.GIRO and a.in_giro(), "caduta nella vasca, il giro comincia")
+	check(a.acque_extra.is_empty(), "e i tubi non sono più acqua")
+	check(campana._cominciato, "la cupola ha fatto il primo respiro")
+	check(buio._scivolo_fatto and not sc.in_corso(), "una volta sola")
+
+	print("2. Sopra di te")
+	fatti.clear()
+	a.lascia()
+	buio._finisci(true)
+	check(sc.fase == ArrivaDalloScivolo.Fase.TURCHESE, "finito il nascondino, passa nel turchese")
+	p.teleport(Vector3(-17.0, 0.05, 3.0))
+	inizio = Engine.get_physics_frames()
+	while sc.in_corso() and Engine.get_physics_frames() - inizio < 60 * 8:
+		await get_tree().physics_frame
+	check(absf((Engine.get_physics_frames() - inizio) / 60.0 - 4.0) < 0.6, "quattro secondi (%.1f)" % ((Engine.get_physics_frames() - inizio) / 60.0))
+	await _fisica(3)
+	check(a.fase == AcquaDiLei.Fase.ARRIVA or buio.avviso_fossa_da >= 0, "poi l'avviso della fossa, intero")
+
+	print("3. A metà")
+	sc.ferma()
+	a.lascia()
+	await _fisica(5)
+	if a.fase == AcquaDiLei.Fase.LONTANA and sc.comincia(a, a.pelo):
+		await _fisica(200)
+		sc.ferma()
+		check(not sc._luce.visible and a.acque_extra.size() < 3, "uscendo a metà si spegne tutto")
+	print("RISULTATO: %d controlli ok, %d falliti" % [_ok, _ko])
+	get_tree().quit(1 if _ko else 0)

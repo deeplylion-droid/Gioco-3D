@@ -5,16 +5,18 @@ extends PoweredDoor
 ## aperta, deve essere chiusa fino a che non risali"). Allora si alza fino a dove l'hanno modellata
 ## gli ambienti tecnici, con la barra a strisce a 1,95 m. Il motore e il colpo a fine corsa li suona
 ## l'addon audio, come per ogni PoweredDoor che sale: per questo lo script non ha un class_name.
-## Il modello della serranda è nel glTF del raccordo, fuso con gli altri dettagli (RACCORDO_dettagli):
-## le sue lamelle e la barra si tolgono da lì e diventano una pila di lamelle che scende fino a terra.
+## Il modello della serranda viene dal glTF del raccordo, fuso con gli altri dettagli (RACCORDO_dettagli): le sue
+## lamelle e la barra stanno in un file loro e diventano una pila di lamelle che scende fino a terra.
 ## Si vedono solo quelle sotto l'architrave: le altre stanno dentro il muro.
 ## L'origine è in basso al centro del vano, sul piano della serranda; +Z locale va verso il magazzino.
 
-## La mesh del raccordo con la serranda dentro (RACCORDO_dettagli).
-@export var modello: NodePath
-## Il riquadro della serranda nelle coordinate della mesh del modello: lamelle e barra, senza le guide
+## Lamelle, barra e bordi del vano (tools/genera_serranda_magazzino.gd).
+const PEZZI := "res://scenes/tecnici/serranda_magazzino.scn"
+## Il riquadro della serranda nelle coordinate della mesh del raccordo: lamelle e barra, senza le guide
 ## ai lati né l'architrave.
-@export var riquadro := AABB(Vector3(18.9, 10.99, 13.9), Vector3(0.2, 0.51, 2.2))
+const RIQUADRO := AABB(Vector3(18.9, 10.99, 13.9), Vector3(0.2, 0.51, 2.2))
+## Non serve più (la serranda ha il suo file): resta perché la sala lo scrive.
+@export var modello: NodePath
 ## Passo delle lamelle (m) e quante sono in tutto (chiusa arrivano fin dentro il muro).
 @export var passo := 0.07
 @export var lamelle := 38
@@ -33,6 +35,8 @@ var _lamelle: MultiMeshInstance3D
 var _barra: MeshInstance3D
 var _altezza_lamella := 0.066
 var _pronta := false
+var _cornice: Node3D
+var _con_cornice := true
 
 
 func _ready() -> void:
@@ -96,50 +100,30 @@ func load_state(data: Dictionary) -> void:
 			(n as Node3D).reset_physics_interpolation()
 
 
-## Toglie lamelle e barra dalla mesh del raccordo e ne fa la serranda che si muove.
+## La serranda che si muove, dal suo file ([constant PEZZI], lo rifà tools/genera_serranda_magazzino.gd): il raccordo,
+## da cui viene, si carica solo dopo le pompe (RaccordoARichiesta).
 func _prepara_modello() -> void:
-	var mi := get_node_or_null(modello) as MeshInstance3D
-	var src := mi.mesh as ArrayMesh if mi else null
-	if src == null:
-		push_warning("SerrandaMagazzino: modello della serranda non trovato (%s)" % modello)
+	if not is_inside_tree():
 		return
-	# Dalle coordinate della mesh a quelle della serranda.
-	var verso := global_transform.affine_inverse() * mi.global_transform
-	var nuova := ArrayMesh.new()
-	var lamella: Array = []
-	var barra: Array = []
-	var materiale_lamelle: Material = null
-	var materiale_barra: Material = null
-	for s in src.get_surface_count():
-		var arr := src.surface_get_arrays(s)
-		var mat := mi.get_active_material(s)
-		var nome := src.surface_get_material(s).resource_name if src.surface_get_material(s) else ""
-		if nome == "ferro_arrugginito" or nome == "strisce_pericolo":
-			var verts: PackedVector3Array = arr[Mesh.ARRAY_VERTEX]
-			var idx: PackedInt32Array = arr[Mesh.ARRAY_INDEX]
-			var resta := PackedInt32Array()
-			var presi := PackedInt32Array()
-			for t in range(0, idx.size(), 3):
-				if riquadro.has_point(verts[idx[t]]) and riquadro.has_point(verts[idx[t + 1]]) and riquadro.has_point(verts[idx[t + 2]]):
-					presi.append_array([idx[t], idx[t + 1], idx[t + 2]])
-				else:
-					resta.append_array([idx[t], idx[t + 1], idx[t + 2]])
-			if not presi.is_empty():
-				arr[Mesh.ARRAY_INDEX] = resta
-				var pezzo := _sotto_mesh(src.surface_get_arrays(s), presi, verso)
-				if nome == "strisce_pericolo":
-					barra = pezzo
-					materiale_barra = mat
-				else:
-					lamella = pezzo
-					materiale_lamelle = mat
-		nuova.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arr)
-		nuova.surface_set_material(s, src.surface_get_material(s))
-		nuova.surface_set_name(s, src.surface_get_name(s))
-	if lamella.is_empty():
-		push_warning("SerrandaMagazzino: nella mesh %s non ci sono le lamelle" % mi.name)
-		return
-	mi.mesh = nuova
+	var pezzi := (load(PEZZI) as PackedScene).instantiate() as Node3D
+	# gli stessi materiali del resto degli ambienti tecnici
+	var tec: Node = get_parent()
+	while tec and not tec.has_method(&"_applica_materiali"):
+		tec = tec.get_parent()
+	if tec:
+		tec.call(&"_applica_materiali", pezzi)
+	var ml := pezzi.get_node(^"Lamelle") as MeshInstance3D
+	var lamella := (ml.mesh as ArrayMesh).surface_get_arrays(0)
+	var materiale_lamelle := ml.get_active_material(0)
+	var mb := pezzi.get_node(^"Barra") as MeshInstance3D
+	var barra := (mb.mesh as ArrayMesh).surface_get_arrays(0)
+	var materiale_barra := mb.get_active_material(0)
+	_cornice = pezzi.get_node(^"Cornice") as Node3D
+	pezzi.remove_child(_cornice)
+	_cornice.owner = null
+	pezzi.free()
+	if _con_cornice:
+		add_child(_cornice)
 	# Della pila di lamelle serve solo la più bassa: le altre sono copie, una ogni [member passo].
 	var v: PackedVector3Array = lamella[Mesh.ARRAY_VERTEX]
 	var basso := INF
@@ -169,17 +153,68 @@ func _prepara_modello() -> void:
 	_lamelle.gi_mode = GeometryInstance3D.GI_MODE_DYNAMIC
 	_lamelle.set_meta(&"base", basso)
 	add_child(_lamelle)
-	if not barra.is_empty():
-		var mesh_barra := ArrayMesh.new()
-		mesh_barra.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, barra)
-		_barra = MeshInstance3D.new()
-		_barra.name = "Barra"
-		_barra.mesh = mesh_barra
-		_barra.material_override = materiale_barra
-		_barra.gi_mode = GeometryInstance3D.GI_MODE_DYNAMIC
-		add_child(_barra)
+	var mesh_barra := ArrayMesh.new()
+	mesh_barra.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, barra)
+	_barra = MeshInstance3D.new()
+	_barra.name = "Barra"
+	_barra.mesh = mesh_barra
+	_barra.material_override = materiale_barra
+	_barra.gi_mode = GeometryInstance3D.GI_MODE_DYNAMIC
+	add_child(_barra)
 	_pronta = true
 	_aggiorna_modello()
+
+
+## I bordi del vano (stipiti, architrave, soglia) visti dalla sala, con la loro collisione: ci sono finché non c'è il
+## raccordo, che ha gli stessi pezzi. (Tolti, non nascosti: vedi il pannello del graybox in _ready.)
+func cornice(si: bool) -> void:
+	_con_cornice = si
+	if _cornice == null:
+		return
+	if si and _cornice.get_parent() == null:
+		add_child(_cornice)
+	elif not si and _cornice.get_parent() == self:
+		remove_child(_cornice)
+
+
+func _notification(cosa: int) -> void:
+	if cosa == NOTIFICATION_PREDELETE and is_instance_valid(_cornice) and _cornice.get_parent() == null:
+		_cornice.free()
+
+
+## Toglie lamelle e barra dalla mesh del raccordo (RACCORDO_dettagli): le disegna questa serranda.
+static func togli_dal_raccordo(mi: MeshInstance3D) -> void:
+	if mi == null or not mi.mesh is ArrayMesh:
+		push_warning("SerrandaMagazzino: RACCORDO_dettagli non c'è nel raccordo")
+		return
+	# (i materiali messi sulle superfici restano: le superfici sono le stesse, nello stesso ordine)
+	mi.mesh = ritaglia(mi.mesh as ArrayMesh, RIQUADRO)[0]
+
+
+## [la mesh senza i triangoli di ferro e di strisce dentro il riquadro, {nome del materiale: triangoli presi}].
+static func ritaglia(src: ArrayMesh, riq: AABB) -> Array:
+	var nuova := ArrayMesh.new()
+	var presi_di := {}
+	for s in src.get_surface_count():
+		var arr := src.surface_get_arrays(s)
+		var nome := src.surface_get_material(s).resource_name if src.surface_get_material(s) else ""
+		if nome == "ferro_arrugginito" or nome == "strisce_pericolo":
+			var verts: PackedVector3Array = arr[Mesh.ARRAY_VERTEX]
+			var idx: PackedInt32Array = arr[Mesh.ARRAY_INDEX]
+			var resta := PackedInt32Array()
+			var presi := PackedInt32Array()
+			for t in range(0, idx.size(), 3):
+				if riq.has_point(verts[idx[t]]) and riq.has_point(verts[idx[t + 1]]) and riq.has_point(verts[idx[t + 2]]):
+					presi.append_array([idx[t], idx[t + 1], idx[t + 2]])
+				else:
+					resta.append_array([idx[t], idx[t + 1], idx[t + 2]])
+			if not presi.is_empty():
+				arr[Mesh.ARRAY_INDEX] = resta
+				presi_di[nome] = [s, presi]
+		nuova.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arr)
+		nuova.surface_set_material(s, src.surface_get_material(s))
+		nuova.surface_set_name(s, src.surface_get_name(s))
+	return [nuova, presi_di]
 
 
 ## Le lamelle e la barra dove le porta l'apertura: aperta stanno come le ha modellate il raccordo;

@@ -50,7 +50,7 @@ AMBIENTI = [
     "assets/ambienti_tecnici/sala_pompe.gltf", "assets/ambienti_tecnici/stanza_pozze/stanza_pozze.gltf",
     "assets/ambienti_tecnici/corridoio_fiume/corridoio_fiume.gltf",
     "assets/ambienti_tecnici/arredo_risalita/arredo_risalita.gltf",
-    "assets/ambienti_interni/corridoio.gltf", "assets/ambienti_interni/spogliatoi.gltf",
+    "assets/interni/cabine.gltf", "assets/ambienti_interni/corridoio.gltf", "assets/ambienti_interni/spogliatoi.gltf",
     "assets/ambienti_interni/stanzino.gltf",
 ]
 ESCLUSI = re.compile(r"(/proposte|/scartati/|/\.godot/|/models/medusa/|/models/bambini/|/models/mascotte/(?!jilly)"
@@ -361,14 +361,19 @@ def staccati(isole, modello):
             continue
         ins = set(g)
         dist, vicino = math.inf, ""
-        for i in g:
-            vic = np.flatnonzero(np.all((lo - 0.5 <= hi[i]) & (lo[i] - 0.5 <= hi), axis=1))
-            for k in vic:
-                if k in ins:
-                    continue
-                dd = distanza(isole[i], isole[k], 0.5)
-                if dd < dist:
-                    dist, vicino = dd, isole[k].nome
+        # (prima da vicino, poi più largo: cercare subito entro mezzo metro in una stanza piena di triangoli piccoli erano
+        # miliardi di coppie, e il 24 dicembre gli interni nuovi finivano la memoria della macchina)
+        for largo in (0.01, 0.05, 0.15, 0.5):
+            for i in g:
+                vic = np.flatnonzero(np.all((lo - largo <= hi[i]) & (lo[i] - largo <= hi), axis=1))
+                for k in vic:
+                    if k in ins:
+                        continue
+                    dd = distanza(isole[i], isole[k], min(largo, dist))
+                    if dd < dist:
+                        dist, vicino = dd, isole[k].nome
+            if dist <= largo:
+                break
         nome0 = isole[g[0]].nome
         casi.append({"modello": nome0.split("|")[0] if "|" in nome0 else modello,
                      "pezzo": sorted({isole[i].nome.split("|")[-1] for i in g})[:4],
@@ -536,10 +541,13 @@ def main():
     print("unità: %d, dalla tabella delle impronte %d, da controllare %d" % (len(un), len(un) - len(da_fare), len(da_fare)), flush=True)
     if da_fare:
         import multiprocessing as mp
+        from concurrent.futures import ProcessPoolExecutor, as_completed
         # (le più grandi prima: la sala da sola dura quanto le altre insieme)
         da_fare.sort(key=lambda u: -sum(os.path.getsize(os.path.join(GODOT, f)) for f, _ in u[1]))
-        with mp.get_context("fork").Pool(args.processi or os.cpu_count()) as pool:
-            for nome, c in pool.imap_unordered(_controlla_unita, da_fare):
+        # (non mp.Pool: se il sistema uccide un processo per la memoria, quello resta in attesa per sempre; questo dà errore)
+        with ProcessPoolExecutor(args.processi or os.cpu_count(), mp_context=mp.get_context("fork")) as pool:
+            for f in as_completed([pool.submit(_controlla_unita, u) for u in da_fare]):
+                nome, c = f.result()
                 print("%s: %d pezzi staccati" % (nome, len(c)), flush=True)
                 risultati[nome] = c
     tutti = []

@@ -1,0 +1,9 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://shaders/creature/fiato_schermo.gdshader" id="1_0x7oj"]
+
+[resource]
+resource_name = "campione"
+shader = ExtResource("1_0x7oj")
+shader_parameter/forza = null
+shader_parameter/aspetto = null

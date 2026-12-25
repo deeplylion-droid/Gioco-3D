@@ -3,8 +3,8 @@ extends Node
 ## Gestore globale dell'acqua (autoload "WaterManager").
 ##
 ## - aggiorna il tempo comune degli shader (`water_time`), cosi' script e shader restano sincronizzati;
-## - tiene la tabella delle masse d'acqua (`water_bodies_tex`): ogni WaterBody occupa 4 texel
-##   (rettangolo xz, livello, livello bagnato, colori del volume). Tutti i materiali che includono
+## - tiene la tabella delle masse d'acqua (`water_bodies_tex`): ogni WaterBody occupa 5 texel
+##   (rettangolo xz, livello, livello bagnato, colori del volume, pendenza). Tutti i materiali che includono
 ##   `water_common.gdshaderinc` la usano per caustiche, linea bagnata e sott'acqua;
 ## - tiene gli impatti delle gocce sui pavimenti (`water_drops_tex`) per i cerchi nelle pozzanghere;
 ## - gestisce il livello di qualita' (basso/medio/alto) e lo comunica agli altri nodi.
@@ -14,7 +14,7 @@ signal quality_changed(quality: int)
 enum Quality { LOW, MEDIUM, HIGH }
 
 const MAX_BODIES := 12
-const TEXELS_PER_BODY := 4
+const TEXELS_PER_BODY := 5
 const MAX_DROPS := 24
 const MAX_GLOWS := 4
 const TIME_ROLLOVER := 3600.0
@@ -27,6 +27,9 @@ var quality: int = Quality.HIGH:
 		quality = clampi(value, Quality.LOW, Quality.HIGH)
 		RenderingServer.global_shader_parameter_set("water_quality", quality)
 		quality_changed.emit(quality)
+
+## La lingua dell'acqua: quello che il pelo dice di lei (LinguaAcqua).
+var lingua: LinguaAcqua
 
 ## Tempo comune dell'acqua, in secondi (ricomincia da zero ogni ora).
 var time := 0.0
@@ -65,6 +68,13 @@ const GLOBALS := [
 	["water_quality", RenderingServer.GLOBAL_VAR_TYPE_INT, 2],
 	["water_glow_tex", RenderingServer.GLOBAL_VAR_TYPE_SAMPLER2D, null],
 	["water_glow_count", RenderingServer.GLOBAL_VAR_TYPE_INT, 0],
+	["water_onde_tex", RenderingServer.GLOBAL_VAR_TYPE_SAMPLER3D, "res://addons/acqua/textures/onde_3d.png"],
+	["water_lei_velo", RenderingServer.GLOBAL_VAR_TYPE_FLOAT, 0.0],
+	["water_rimbalzo_tex", RenderingServer.GLOBAL_VAR_TYPE_SAMPLER2D, null],
+	["water_mappa_tex", RenderingServer.GLOBAL_VAR_TYPE_SAMPLER2D, null],
+	["water_mappa_box", RenderingServer.GLOBAL_VAR_TYPE_VEC4, Vector4.ZERO],
+	["water_lei", RenderingServer.GLOBAL_VAR_TYPE_VEC4, Vector4(0, 0, 1.7, 0)],
+	["water_lei_stato", RenderingServer.GLOBAL_VAR_TYPE_VEC4, Vector4(0, 0, -1000, 0)],
 ]
 
 
@@ -96,6 +106,12 @@ func _enter_tree() -> void:
 	_drop_tex = ImageTexture.create_from_image(_drop_img)
 	_glow_img = Image.create_empty(MAX_GLOWS * 2, 1, false, Image.FORMAT_RGBAF)
 	_glow_tex = ImageTexture.create_from_image(_glow_img)
+	_rimb_img = Image.create_empty(MAX_BODIES, 1, false, Image.FORMAT_RGBAF)
+	_rimb_tex = ImageTexture.create_from_image(_rimb_img)
+	_mappa_img = Image.create_empty(MAPPA_LATO, MAPPA_LATO, false, Image.FORMAT_R8)
+	_mappa_tex = ImageTexture.create_from_image(_mappa_img)
+	RenderingServer.global_shader_parameter_set("water_rimbalzo_tex", _rimb_tex)
+	RenderingServer.global_shader_parameter_set("water_mappa_tex", _mappa_tex)
 	RenderingServer.global_shader_parameter_set("water_glow_tex", _glow_tex)
 	RenderingServer.global_shader_parameter_set("water_glow_count", 0)
 	RenderingServer.global_shader_parameter_set("water_bodies_tex", _body_tex)
@@ -105,12 +121,30 @@ func _enter_tree() -> void:
 	RenderingServer.global_shader_parameter_set("water_quality", quality)
 
 
+func _ready() -> void:
+	if Engine.is_editor_hint():
+		return
+	lingua = LinguaAcqua.new()
+	lingua.name = "Lingua"
+	add_child(lingua)
+	var gs := get_node_or_null("/root/GameState")
+	if gs and gs.has_signal("luci_cambiate"):
+		gs.connect("luci_cambiate", func(_f = null): rifai_riflessi(1.0))
+
+
 func _process(delta: float) -> void:
 	if time_running:
-		time = fmod(time + delta, TIME_ROLLOVER)
+		# il mare che trattiene il fiato (Nave.trattieni) ferma anche l'acqua di dentro
+		var nave := get_node_or_null("/root/Nave")
+		time = fmod(time + delta * (float(nave.ritmo) if nave else 1.0), TIME_ROLLOVER)
+	_giro_masse -= delta
+	if _giro_masse <= 0.0 and _bodies.size() > MAX_BODIES:
+		_giro_masse = 0.25
+		_scegli_masse()
 	RenderingServer.global_shader_parameter_set("water_time", time)
 	if _bodies_dirty:
 		_update_body_table()
+	_aggiorna_mappa()
 	if _drops_dirty:
 		_drop_tex.update(_drop_img)
 		_drops_dirty = false
@@ -123,12 +157,12 @@ func _process(delta: float) -> void:
 func register_body(body: Node) -> void:
 	if body not in _bodies:
 		_bodies.append(body)
-		_bodies_dirty = true
+		_scegli_masse()
 
 
 func unregister_body(body: Node) -> void:
 	_bodies.erase(body)
-	_bodies_dirty = true
+	_scegli_masse()
 
 
 func mark_bodies_dirty() -> void:
@@ -155,21 +189,99 @@ func is_underwater(world_pos: Vector3) -> bool:
 	return b != null and world_pos.y < b.get_surface_height(world_pos) and world_pos.y > b.bottom - 0.05
 
 
+var _scelte: Array[Node] = []
+var _giro_masse := 0.0
+
+
+## Le masse che gli shader vedono: tutte se ci stanno, se no le [constant MAX_BODIES] più vicine a chi guarda (quelle
+## nascoste per ultime). Restano nell'ordine in cui si sono registrate: dove due si sovrappongono vince sempre la stessa.
+func _scegli_masse() -> void:
+	_scelte.clear()
+	for b in _bodies:
+		if is_instance_valid(b):
+			_scelte.append(b)
+	_bodies_dirty = true
+	if _scelte.size() <= MAX_BODIES:
+		return
+	var cam: Camera3D = get_viewport().get_camera_3d() if get_viewport() else null
+	if cam == null:
+		_scelte.resize(MAX_BODIES)
+		return
+	var p := cam.global_position
+	var lontane := {}
+	for b in _scelte:
+		lontane[b] = distanza_massa(b, p) + (0.0 if b.is_visible_in_tree() else 1000.0)
+	var ordine := _scelte.duplicate()
+	ordine.sort_custom(func(x, y): return lontane[x] < lontane[y])
+	ordine.resize(MAX_BODIES)
+	_scelte = _scelte.filter(func(b): return b in ordine)
+
+
+## Quanti metri ci sono da [param p] alla massa d'acqua [param b] (0 sopra il suo pelo).
+static func distanza_massa(b: Node, p: Vector3) -> float:
+	var r: Rect2 = b.get_rect()
+	return p.distance_to(Vector3(clampf(p.x, r.position.x, r.end.x), clampf(p.y, b.bottom, b.level),
+			clampf(p.z, r.position.y, r.end.y)))
+
+
 func _update_body_table() -> void:
 	_bodies_dirty = false
 	var count := 0
-	for b in _bodies:
-		if count >= MAX_BODIES:
-			push_warning("WaterManager: troppe masse d'acqua, massimo %d" % MAX_BODIES)
-			break
+	for b in _scelte:
 		if not is_instance_valid(b):
 			continue
 		var rows: Array = b.get_shader_rows()
 		for j in TEXELS_PER_BODY:
 			_body_img.set_pixel(count * TEXELS_PER_BODY + j, 0, rows[j])
+		var luce: Color = b.luce_media * (b.rimbalzo if not b.is_empty() else 0.0)
+		_rimb_img.set_pixel(count, 0, Color(luce.r, luce.g, luce.b, b.rimbalzo_portata))
 		count += 1
 	_body_tex.update(_body_img)
+	_rimb_tex.update(_rimb_img)
 	RenderingServer.global_shader_parameter_set("water_body_count", count)
+
+
+# --- la mappa: quale acqua è la più vicina a ogni muro ---------------------------------------
+
+const MAPPA_LATO := 128
+const MAPPA_METRI := 64.0
+## Fin dove un muro sente un'acqua (m): oltre, la mappa dice "nessuna".
+const MAPPA_ORLO := 7.0
+
+var _rimb_img: Image
+var _rimb_tex: ImageTexture
+var _mappa_img: Image
+var _mappa_tex: ImageTexture
+var _mappa_centro := Vector3.INF
+var _mappa_scelte: Array[Node] = []
+
+
+## Ridisegna la mappa quando chi guarda si è spostato di 4 m o le masse scelte sono cambiate. Un pixel ogni mezzo metro:
+## 0 nessuna acqua, se no il suo numero nella tabella più uno.
+func _aggiorna_mappa() -> void:
+	var cam: Camera3D = get_viewport().get_camera_3d() if get_viewport() else null
+	if cam == null:
+		return
+	var p := cam.global_position
+	if p.distance_to(_mappa_centro) < 4.0 and _mappa_scelte == _scelte:
+		return
+	_mappa_centro = p
+	_mappa_scelte = _scelte.duplicate()
+	var passo := MAPPA_METRI / MAPPA_LATO
+	var o := Vector2(snappedf(p.x - MAPPA_METRI * 0.5, passo), snappedf(p.z - MAPPA_METRI * 0.5, passo))
+	_mappa_img.fill(Color(0, 0, 0))
+	# le acque dello stesso piano per ultime: dove due orli si toccano vince quella al piano di chi guarda
+	var ordine := range(_scelte.size())
+	ordine.sort_custom(func(x, y): return absf(_scelte[x].level - p.y) > absf(_scelte[y].level - p.y))
+	for giro in [MAPPA_ORLO, MAPPA_ORLO * 0.5, MAPPA_ORLO * 0.2, 0.0]:
+		for i in ordine:
+			if not is_instance_valid(_scelte[i]):
+				continue
+			var r: Rect2 = _scelte[i].get_rect().grow(giro)
+			_mappa_img.fill_rect(Rect2i(Vector2i(((r.position - o) / passo).floor()), Vector2i((r.size / passo).ceil())),
+					Color((i + 1) / 255.0, 0, 0))
+	_mappa_tex.update(_mappa_img)
+	RenderingServer.global_shader_parameter_set("water_mappa_box", Vector4(o.x, o.y, MAPPA_METRI, 1.0))
 
 
 # --- gocce sui pavimenti ---------------------------------------------------------------------
@@ -205,15 +317,55 @@ func _glow_rows_for_light(l: Light3D) -> Array:
 	var p := l.global_position
 	var c := l.light_color * l.light_energy * float(l.get_meta("water_glow_strength", 2.0))
 	var r: float = l.get("omni_range") if "omni_range" in l else 5.0
+	# la portata negativa dice agli shader che è la luce di lei
+	if l.has_meta("water_glow_lei"):
+		r = -r
 	return [Color(p.x, p.y, p.z, float(l.get_meta("water_glow_radius", 5.0))), Color(c.r, c.g, c.b, r)]
+
+
+## Le luci immerse sono al massimo [constant MAX_GLOWS]: prima quella di lei, poi le accese più vicine.
+func _ordina_luci() -> void:
+	var cam: Camera3D = get_viewport().get_camera_3d() if get_viewport() else null
+	_glows = _glows.filter(func(g): return is_instance_valid(g))
+	if cam == null:
+		return
+	var p := cam.global_position
+	var d := {}
+	for g in _glows:
+		d[g] = -1.0 if g.has_meta("water_glow_lei") else g.global_position.distance_to(p)
+	_glows.sort_custom(func(x, y): return d[x] < d[y])
+
+
+## Le luci sono cambiate: fra [param attesa] secondi le vasche vicine rifanno la loro cubemap, una alla volta, così
+## l'acqua non riflette lampade spente.
+func rifai_riflessi(attesa := 0.0) -> void:
+	_giro_riflessi += 1
+	var mio := _giro_riflessi
+	if attesa > 0.0:
+		await get_tree().create_timer(attesa, false).timeout
+	var cam: Camera3D = get_viewport().get_camera_3d() if get_viewport() else null
+	if cam == null or DisplayServer.get_name() == "headless":
+		return
+	for b in _scelte.duplicate():
+		if mio != _giro_riflessi:
+			return
+		if is_instance_valid(b) and b.has_method("rifai_riflessi") and b.is_visible_in_tree() \
+				and is_instance_valid(cam) and distanza_massa(b, cam.global_position) < 30.0:
+			await b.rifai_riflessi()
+
+
+var _giro_riflessi := 0
 
 
 func _update_glow_table() -> void:
 	var count := 0
+	if _glows.size() > MAX_GLOWS and Engine.get_process_frames() % 15 == 0:
+		_ordina_luci()
 	for g in _glows:
 		if count >= MAX_GLOWS:
 			break
-		if not is_instance_valid(g) or not g.is_visible_in_tree():
+		# (al cambio di scena una luce può essere già fuori dall'albero: la sua posizione non esiste più)
+		if not is_instance_valid(g) or not g.is_inside_tree() or not g.is_visible_in_tree():
 			continue
 		var rows: Array = g.get_glow_rows() if g.has_method("get_glow_rows") else _glow_rows_for_light(g)
 		_glow_img.set_pixel(count * 2, 0, rows[0])

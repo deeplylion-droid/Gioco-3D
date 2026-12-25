@@ -1,0 +1,6 @@
+modo=vivo scena=presa stato=furiosa anim=fauce_apre t=0.95 d=0.75 uscita=p5_fauce gola=1.2
+modo=vivo scena=occhio stato=tenera d=0.55 uscita=p5_occhio_bambino riflesso=bambino n=9
+modo=vivo scena=occhio stato=tenera d=0.55 uscita=p5_occhio_dietro riflesso=dietro n=9
+modo=vivo scena=occhio stato=curiosa d=1.6 uscita=p5_occhio_adulto riflesso=adulto n=9
+modo=vivo scena=viso campana=1 guanti=5 stato=curiosa uscita=p5_campana fase=0.25
+modo=oggi scena=viso campana=1 uscita=p5_campana_oggi

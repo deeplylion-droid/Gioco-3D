@@ -15,16 +15,25 @@ def nome_suono(base: str) -> str:
 
 def main():
     # anteprima/ ha un .gdignore: non fa parte del gioco
-    files = sorted(f for f in glob.glob(os.path.join(AUDIO, '*', '*.ogg'))
+    files = sorted(f for e in ('ogg', 'wav') for f in glob.glob(os.path.join(AUDIO, '*', '*.' + e))
                    if os.path.basename(os.path.dirname(f)) != 'anteprima')
     suoni: dict = {}
     for f in files:
         rel = os.path.relpath(f, os.path.join(RADICE, 'godot')).replace(os.sep, '/')
         base = os.path.splitext(os.path.basename(f))[0]
         suoni.setdefault(nome_suono(base), []).append('res://' + rel)
+    # i WAV (i cicli che in ogg si sentono girare): QOA, in ciclo da capo a fondo
+    for f in files:
+        if f.endswith('.wav') and (not os.path.exists(f + '.import')
+                                     or 'edit/loop_mode=0' in open(f + '.import', encoding='utf-8').read()):
+            with open(f + '.import', 'w', encoding='utf-8') as fh:
+                fh.write('[remap]\n\nimporter="wav"\ntype="AudioStreamWAV"\n\n[params]\n\nforce/8_bit=false\nforce/mono=false\n'
+                         'force/max_rate=false\nforce/max_rate_hz=44100\nedit/trim=false\nedit/normalize=false\n'
+                         f'edit/loop_mode={2 if f.endswith("_loop.wav") else 1}\nedit/loop_begin=0\nedit/loop_end=-1\n'
+                         'compress/mode=2\n')
     righe = [
         '# Generato da assets_src/audio/catalogo.py: non modificare a mano.',
-        '# Nome del suono -> varianti (file OGG in res://audio/). I nomi che finiscono con',
+        '# Nome del suono -> varianti (file in res://audio/). I nomi che finiscono con',
         '# "_loop" sono fondi o suoni continui e si ripetono senza scatti.',
         'extends RefCounted',
         '',
@@ -51,6 +60,8 @@ def main():
         if not os.path.exists(imp):
             continue
         txt = open(imp, encoding='utf-8').read()
+        if f.endswith('.wav'):
+            continue
         voglio = 'true' if os.path.basename(f).endswith('_loop.ogg') else 'false'
         nuovo = re.sub(r'^loop=(true|false)$', f'loop={voglio}', txt, flags=re.M)
         if nuovo != txt:

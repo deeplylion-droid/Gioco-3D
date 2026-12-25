@@ -1,0 +1,18 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://shaders/apertura/cascata.gdshader" id="1_oeta7"]
+
+[resource]
+resource_name = "campione"
+render_priority = 0
+shader = ExtResource("1_oeta7")
+shader_parameter/forza = null
+shader_parameter/cade = null
+shader_parameter/stacco = null
+shader_parameter/tempo = null
+shader_parameter/seme = null
+shader_parameter/fuori = null
+shader_parameter/colore_luce = null
+shader_parameter/lei = null
+shader_parameter/battito_giu = null
+shader_parameter/colore_lei = null

@@ -1,0 +1,9 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://scripts/luce/ambiente_direzionale.gdshader" id="1_ircj7"]
+
+[resource]
+resource_name = "campione"
+shader = ExtResource("1_ircj7")
+shader_parameter/regia_alto = null
+shader_parameter/regia_basso = null

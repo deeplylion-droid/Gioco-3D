@@ -1,0 +1,29 @@
+# Consegna: bambini e squalo
+
+Scatti: `docs/visione/scatti/bambini-squalo/`.
+
+## Che cosa c'è
+- **Firme nel buio e ombra vera**: ogni bambino ha la sua luce; in ombre e lampi si vede com'è davvero. I quattro della balconata della torre ora ti guardano.
+- **Il bagnino** (risveglio e fiume): costume, branchie accese dal fiato, palpebra nei morsi, spinte, soffio che appanna. Tempi in `mostro_squalo_A_rig.json`.
+- **Cucù**, **faccia di cera** del cubo, **statue che fanno il tifo per lei**.
+- **Il girotondo** coi quattro bambini nuovi (`Girotondo`): lo monta la squadra tunnel.
+- **Arrivi nel fiume**: `SqualoFiume.posa / arriva / lascia`, coi nomi che usa `FiumeArrivi`. Accese le tre figure prima del bivio 3 (di spalle, di fronte, a braccia aperte).
+- **Quando non li guardi** (`RegiaBambini`): il cubo sotto la doccia, i colpi nei tubi. Pezzi pronti ma **non ancora chiamati da nessuna zona**: li monta la squadra regista (`spogliatoi_doccia`).
+
+## Interruttori per tornare indietro
+`FirmaLuce.attive`, `RegiaBambini.attiva`, `Girotondo.ombra_di_lei` (spento), `SqualoFiume.schiuma_illuminata`, `baffi_di_schiuma`, `branchie`, `FiumeArrivi.attivi`, `SqualoFiume.pose_a_contatto` (**spento**, vedi sotto). Le versioni 0.6.1 stanno in `assets_src/mascotte/scartati/` e `assets_src/bambini/scartati/`.
+
+## File comuni o di altre squadre toccati
+`sala_torre.gd`, `risalita_gioco.gd`, `fiume_arrivi.gd` (`dietro_la_chiusa`), `acqua_di_lei.gd`, `sala_sottomarino.gd`, `agnellino_scala.gd`, `mascotte_sala.gd`, `stato_storia.gd`, `catalogo.gd` e `registro.json` (generati; `tubo_colpo` aggiunto a mano nell'unione), `test_interni.gd`, `test_agnello_liberato.gd`.
+
+## Difetti aperti, per la 0.8.0
+1. **La mano sul bordo della ciambella** resta sospesa sopra il vinile, con la testa troppo fuori: spenta. L'arrivo c'è lo stesso (peso, unghie nel suono), ma lui non si vede. Va abbassata finché gli artigli toccano.
+2. **Le unghie in cima alla chiusa** non si leggono negli scatti (troppo buio): spente.
+3. **`test_squalo_strada` è rosso.** Prova i tre attacchi della 0.6.1, che ora decide `FiumeArrivi`; ma anche con `FiumeArrivi.attivi = false` restano 9 controlli falliti su 28 (non morde, e il giro finisce per tempo). La causa **non è trovata**: può essere del fiume nuovo o dello squalo. Prima prova da fare: rimettere `squalo_fiume.gd` e `fiume_arrivi.gd` di 640797fc e rilanciarlo.
+4. Le tre figure davanti sono piccole e in parte coperte dalla lancia; quella a braccia aperte quasi non si vede.
+
+## Non verificato
+Preset basso, costo sulla scheda vera, metriche del buio per le scene mie, controllo di posizionamento, ascolto dei suoni (mai sentiti da nessuno), girotondo fuori dalla stanza di prova, `test_torre_ingresso` (vuole un renderer vero), l'agnellino che beve (senza test).
+
+## Non fatto
+Punti 10, 11 e «il bambino ti disegna»; impronte e pozzetta; riflessi veri nelle vasche; fischio visibile nella sala al buio; pollice della statua animato.

@@ -7,6 +7,18 @@ stinger di morte e dei bambini, filtro sott'acqua, volumi e pannello delle opzio
 I suoni sono in `res://audio/` (OGG Vorbis, mono quelli posizionati, stereo fondi e musica):
 fonti e licenze in `res://audio/LICENZE.md`, script che li generano in `assets_src/audio/`.
 
+## La build di stupore (24 dicembre): chi dirige
+
+`missaggio.gd` (bus, quadri, silenzio; livelli in `missaggio.json`), `stanze.gd` (la voce delle stanze, i muri, i varchi; righe in
+`stanze.json`), `respiro_nave.gd` (gemiti solo al fine corsa di `Nave`), `voce_acqua.gd` (la firma di lei, le gocce, la bolla sorda),
+`corpo.gd` (passi, fiato, bagnato), `nascosta.gd` (canta dal primo secondo), `copione.gd` (i momenti chiave, `copioni.json`), `spartito.gd`
+(le altezze: la settima nota). Come si usano: in testa a ogni file, e in `docs/visione/richieste_audio.md`. Tornare al suono della 0.6.1:
+`--audio-vecchio` sulla riga di comando, o l'interruttore scritto in testa a ogni file. Le parti qui sotto su bus, fondi e
+riverbero descrivono la 0.6.1.
+
+Il controllo: `assets_src/audio/controllo.py` (i file, dopo la compressione), `godot/tests/audio/banco_suono.gd` e `banco_lei.gd` (il Master
+registrato, giudicato da `assets_src/audio/misura_banco.py`), `test_respiro_nave.gd`, `test_copioni.gd`. Tutti in CI.
+
 ## Integrazione: una riga
 
 In `project.godot`, sezione `[autoload]`, dopo `GameState`:

@@ -4,6 +4,7 @@
 [ext_resource type="PackedScene" path="res://assets/models/zaino/proposte_lance/lancia_c1_antincendio/lancia_c1_antincendio.gltf" id="2_m"]
 [ext_resource type="PackedScene" path="res://assets/models/zaino/guanto/guanto_destro.glb" id="3_rh"]
 [ext_resource type="Script" path="res://scripts/player/reservoir_gauge.gd" id="5_g"]
+[ext_resource type="Script" path="res://scripts/player/lanterna_viva.gd" id="6_l"]
 
 [node name="LanciaC1" type="Node3D"]
 editor_description = "La lancia dello zaino (scelta il 16 ottobre: C1, la lancia industriale rosso-arancio, a una mano). Mano destra: il guanto da cartone sull'impugnatura (scelta A dell'utente, 7 novembre: la lancia resta dov'è, la mano sinistra non c'è). Muzzle = centro dell'ugello: da qui esce il getto (pack.muzzle). Indicatore = tubicino verticale col livello del serbatoio, sul fianco sinistro della lancia (quello che si vede), sopra la mano, con la fascia chiara del quasi vuoto e una staffa che lo tiene alla lancia (build 0.6.0)."
@@ -27,3 +28,6 @@ radius = 0.0285
 horizontal = false
 tacca_quasi_vuoto = 0.25
 attacco = Vector3(0.044, -0.075, 0)
+
+[node name="LanternaViva" type="Node3D" parent="Indicatore"]
+script = ExtResource("6_l")

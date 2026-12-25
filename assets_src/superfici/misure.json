@@ -1,0 +1,122 @@
+{
+ "vernice": {
+  "strato": 0,
+  "pendenza": 3.0,
+  "contrasto": 0.005,
+  "ruvidita": 0.42
+ },
+ "ruggine": {
+  "strato": 1,
+  "pendenza": 9.0,
+  "contrasto": 0.078,
+  "ruvidita": 0.82
+ },
+ "antiruggine": {
+  "strato": 2,
+  "pendenza": 2.6,
+  "contrasto": 0.015,
+  "ruvidita": 0.68
+ },
+ "cemento": {
+  "strato": 3,
+  "pendenza": 2.8,
+  "contrasto": 0.004,
+  "ruvidita": 0.82
+ },
+ "intonaco": {
+  "strato": 4,
+  "pendenza": 2.7,
+  "contrasto": 0.005,
+  "ruvidita": 0.86
+ },
+ "malta": {
+  "strato": 5,
+  "pendenza": 7.5,
+  "contrasto": 0.027,
+  "ruvidita": 0.92
+ },
+ "zinco": {
+  "strato": 6,
+  "pendenza": 1.3,
+  "contrasto": 0.017,
+  "ruvidita": 0.4
+ },
+ "ottone": {
+  "strato": 7,
+  "pendenza": 1.5,
+  "contrasto": 0.038,
+  "ruvidita": 0.36
+ },
+ "vetroresina": {
+  "strato": 8,
+  "pendenza": 1.9,
+  "contrasto": 0.004,
+  "ruvidita": 0.33
+ },
+ "plastica": {
+  "strato": 9,
+  "pendenza": 2.4,
+  "contrasto": 0.004,
+  "ruvidita": 0.46
+ },
+ "gomma": {
+  "strato": 10,
+  "pendenza": 4.97,
+  "contrasto": 0.021,
+  "ruvidita": 0.59
+ },
+ "moquette": {
+  "strato": 11,
+  "pendenza": 11.0,
+  "contrasto": 0.012,
+  "ruvidita": 0.94
+ },
+ "legno": {
+  "strato": 12,
+  "pendenza": 2.2,
+  "contrasto": 0.041,
+  "ruvidita": 0.42
+ },
+ "roccia": {
+  "strato": 13,
+  "pendenza": 14.0,
+  "contrasto": 0.03,
+  "ruvidita": 0.86
+ },
+ "carta": {
+  "strato": 14,
+  "pendenza": 2.3,
+  "contrasto": 0.004,
+  "ruvidita": 0.66
+ },
+ "cartone": {
+  "strato": 15,
+  "pendenza": 2.8,
+  "contrasto": 0.008,
+  "ruvidita": 0.88
+ },
+ "tela": {
+  "strato": 16,
+  "pendenza": 6.0,
+  "contrasto": 0.015,
+  "ruvidita": 0.9
+ },
+ "mattonelle_12": {
+  "strato": 17,
+  "pendenza": 3.19,
+  "contrasto": 0.014,
+  "ruvidita": 0.19
+ },
+ "mattonelle_25": {
+  "strato": 18,
+  "pendenza": 4.79,
+  "contrasto": 0.012,
+  "ruvidita": 0.47
+ },
+ "mosaico": {
+  "strato": 19,
+  "pendenza": 10.61,
+  "contrasto": 0.022,
+  "ruvidita": 0.3
+ }
+}

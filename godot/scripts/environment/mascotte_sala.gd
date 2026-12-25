@@ -56,6 +56,10 @@ func _ready() -> void:
 		Posa.fissa_al_muro(ob, j.normale, -float(j.get("affondo", 0.0)))
 		_accendi_lampade(ob)
 	GameState.luci_cambiate.connect(func(_f): _aggiorna_lampade())
+	# (visione «bambini e squalo», 7: al buio il pollice in giù, e si voltano verso di lei)
+	var tifo := StatueTifo.new()
+	tifo.name = "Tifo"
+	add_child(tifo)
 	_aggiorna_lampade()
 
 

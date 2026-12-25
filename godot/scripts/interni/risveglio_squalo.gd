@@ -15,6 +15,14 @@ extends Node3D
 ## due svelti, una pausa a bocca spalancata e ferma, e uno scatto fin quasi alla faccia con la bocca chiusa 0,3 s e un
 ## colpo più secco e basso.
 ##
+## IL BAGNINO (visione «bambini e squalo», intervento 3, 24 dicembre; mai detto nel gioco): lo squalo è la mascotte del
+## salvataggio, ancora in servizio. Nel buio a ogni fiato gli si accendono le branchie, sempre più vicine; quando la luce resta
+## accesa ha già una mano sul tuo petto e preme tre volte ("spinte" nel JSON), poi ti annusa, apre la bocca e ti soffia
+## dentro ("soffio": la vista si appanna, [constant SHADER_FIATO]); nei morsi una palpebra bianca gli copre gli occhi, e nella
+## pausa la mano sul petto trema. Addosso ha la vernice azzurra che si sfoglia, i calzoncini, il salvagente, il cordino vuoto.
+## Com'era prima: il GLB, il JSON e mostro_anim.py in assets_src/mascotte/scartati/apertura_0_6_1/ (senza "spinte" nel JSON
+## la scena torna quella).
+##
 ## La camera è guidata e si muove come la testa di chi è terrorizzato: si rialza da terra, si ritrae
 ## dalla bocca quando la testa scatta in avanti, segue lo squalo che si gira e scappa. Dalla 0.3.22 non trema più
 ## (né il tremore della paura, né le scosse dei passi e della porta: riscontro dell'utente sulla 0.3.21, "togliamo il
@@ -31,6 +39,11 @@ const SHADER_BOCCA := preload("res://shaders/creature/bocca_squalo.gdshader")
 const SHADER_DENTI := preload("res://shaders/creature/denti_squalo.gdshader")
 ## La goccia di bava sullo schermo (dalla 0.3.23).
 const SHADER_GOCCIA := preload("res://shaders/creature/goccia_schermo.gdshader")
+## Il fiato che appanna la vista, la palpebra e la firma (le branchie) del bagnino.
+const SHADER_FIATO := preload("res://shaders/creature/fiato_schermo.gdshader")
+const SHADER_PALPEBRA := preload("res://shaders/creature/palpebra.gdshader")
+const FIRMA := preload("res://assets/models/mascotte/firma_squalo.png")
+const ROSA := Color(1.0, 0.18, 0.66)
 ## Dove stanno le luci del corridoio che si spengono nel buio (spazio di questo nodo: x di lato, z verso il giocatore;
 ## la porta è verso -z): dalla porta a 6 m dietro il giocatore, dove la lampada 02 illumina ancora.
 const CORRIDOIO := AABB(Vector3(-1.8, -0.5, -7.2), Vector3(3.6, 4.0, 13.4))
@@ -92,6 +105,13 @@ var _luce := 1.0             # quanto è accesa la luce del corridoio adesso (0 
 var _luce_lampo: OmniLight3D  # nei lampi: la lampada più vicina che illumina lui (solo lui)
 var _goccia_strato: CanvasLayer
 var _goccia: ColorRect
+var _fiato: ColorRect
+var _ripresa: RipresaRisveglio
+var _prologo: PrologoFoto
+var _contorno: Node3D
+var _palpebra: ShaderMaterial
+var _pelle_mat: ShaderMaterial
+var _spruzzo: GPUParticles3D
 
 
 func _ready() -> void:
@@ -114,6 +134,7 @@ func _ready() -> void:
 	atmosfera.name = "Atmosfera"
 	add_child(atmosfera)
 	_crea_goccia()
+	_crea_contorno.call_deferred()
 
 
 ## La scena parte solo a schermo chiaro (passaggio finale di ambienti-2 su b18a9003: al primo avvio la prova della
@@ -124,6 +145,7 @@ func _ready() -> void:
 const ATTESA_MASSIMA := 30.0
 ## Solo per i test: la scena parte anche nelle prove automatiche (Interni.fai_risveglio).
 static var forza_nei_test := false
+static var prologo_nei_test := false
 var _in_attesa := false
 var _attesa := 0.0
 
@@ -131,6 +153,11 @@ var _attesa := 0.0
 ## Lo schermo è chiaro: niente velo della dissolvenza e niente prova della qualità.
 static func schermo_pronto(albero: SceneTree) -> bool:
 	return Dissolvenza.schermo_libero(albero) and not QualitaAutomatica.in_corso(albero)
+
+
+## Vero mentre si vede la foto nera ([PrologoFoto]): il tempo della scena non è ancora partito.
+func in_prologo() -> bool:
+	return _prologo != null
 
 
 ## Vero mentre la scena aspetta lo schermo chiaro (è avviata ma il suo tempo non è ancora partito).
@@ -152,6 +179,15 @@ func avvia(p: Player) -> void:
 	_attesa = 0.0
 	_in_attesa = not schermo_pronto(get_tree())
 	_sguardo = _punto_bocca()
+	_ripresa = RipresaRisveglio.new(tempi)
+	if PrologoFoto.acceso and (prologo_nei_test or not Game.is_automated()):
+		_prologo = PrologoFoto.new()
+		_prologo.name = "PrologoFoto"
+		add_child(_prologo)
+		_prologo.prepara(p)
+		_in_attesa = true
+	if _contorno:
+		_contorno.visible = false
 	set_process(true)
 	_process(0.0)
 
@@ -180,6 +216,15 @@ func _crea_squalo() -> void:
 	mat.shader = SHADER_BOCCA
 	var mat_denti := ShaderMaterial.new()
 	mat_denti.shader = SHADER_DENTI
+	_palpebra = ShaderMaterial.new()
+	_palpebra.shader = SHADER_PALPEBRA
+	# la pelle bagnata con la firma: le branchie accese dal fiato (le muove _branchie)
+	var firma := FirmaLuce.new()
+	firma.colore = ROSA
+	firma.energia = 2.4
+	firma.quota_vicino = 1.0
+	firma.bagnato = 0.9
+	firma.bagnato_scuro = 0.8
 	for mi in squalo.find_children("*", "MeshInstance3D", true, false):
 		var m := (mi as MeshInstance3D).mesh
 		for i in m.get_surface_count():
@@ -188,6 +233,13 @@ func _crea_squalo() -> void:
 				(mi as MeshInstance3D).set_surface_override_material(i, mat)
 			elif sm and sm.resource_name.begins_with("denti"):
 				(mi as MeshInstance3D).set_surface_override_material(i, mat_denti)
+			elif sm and sm.resource_name.begins_with("palpebra"):
+				(mi as MeshInstance3D).set_surface_override_material(i, _palpebra)
+			elif sm is BaseMaterial3D and sm.resource_name.begins_with("mostro_squalo") and FirmaLuce.attive:
+				_pelle_mat = firma.materiale(sm as BaseMaterial3D, FIRMA)
+				_pelle_mat.set_shader_parameter(&"firma_accesa", 0.0)
+				(mi as MeshInstance3D).set_surface_override_material(i, _pelle_mat)
+	firma.free()
 	# la bava: fili tra le labbra e gocce dal mento (si spegne quando si gira)
 	if _scheletro:
 		_bava = BAVA.new()
@@ -236,7 +288,8 @@ func _prepara_pelle() -> void:
 	_pelle_bind.clear()
 	_spinta = Vector3.ZERO
 	for n in squalo.find_children("*", "MeshInstance3D", true, false):
-		if (n as MeshInstance3D).skin:
+		# (il costume è una mesh a parte: la distanza si misura dalla pelle)
+		if (n as MeshInstance3D).skin and not "costume" in String(n.name):
 			_pelle_mi = n as MeshInstance3D
 	if _pelle_mi == null or _scheletro == null:
 		return
@@ -389,13 +442,18 @@ func _process(delta: float) -> void:
 	var porta_t: float = tempi.get("porta", 10.15)
 	if _in_attesa:
 		_attesa += delta
-		if schermo_pronto(get_tree()) or _attesa >= ATTESA_MASSIMA:
+		# prima la foto nera, a schermo chiaro; poi il corridoio
+		if (schermo_pronto(get_tree()) or _attesa >= ATTESA_MASSIMA) and (_prologo == null or _prologo.avanza(delta)):
 			_in_attesa = false
+			if _prologo:
+				_prologo.fine()
+				_prologo = null
 		else:
 			# fermo all'inizio della scena: al buio, sdraiato, lui in fondo al corridoio; niente tempo, niente suoni
 			_luci_del_buio()
 			_muovi_goccia()
-			_camera(M, R, G, E, porta_t, 0.0)
+			if _prologo == null:
+				_camera(M, R, G, E, porta_t, 0.0)
 			return
 	_t += delta
 	if _anim and _anim.is_playing():
@@ -403,6 +461,7 @@ func _process(delta: float) -> void:
 	_suoni_e_porta(R, E, porta_t)
 	_luci_del_buio()
 	_muovi_goccia()
+	_bagnino()
 	if _bava:
 		_bava.set(&"attivo", _t < G)
 	_rimetti_tetti(false)
@@ -411,6 +470,91 @@ func _process(delta: float) -> void:
 	_camera(M, R, G, E, porta_t, delta)
 	if _t >= _fine:
 		_termina()
+
+
+## Il peso di ogni spinta sul petto adesso (0..1): la stessa curva di mostro_anim.spinta.
+func spinta_adesso() -> float:
+	var out := 0.0
+	for c: float in tempi.get("spinte", []):
+		out = maxf(out, _liscio(0.0, 1.0, c - 0.14, c) - _liscio(0.0, 1.0, c + 0.05, c + 0.29))
+	return out
+
+
+## Le branchie a tempo col fiato, la palpebra nei morsi, l'acqua che ti esce a ogni spinta, il soffio che appanna.
+func _bagnino() -> void:
+	if _pelle_mat:
+		var k := 0.0
+		for f: Array in tempi.get("fiati", []):
+			var x := (_t - float(f[0])) / float(f[1])
+			if x > 0.0 and x < 1.0:
+				k = maxf(k, pow(sin(PI * pow(x, 1.4)), 1.5))
+		# alla luce restano appena accese, e seguono lo sforzo delle spinte
+		if _t > float(tempi.get("luce", 0.0)):
+			k = 0.10 + 0.25 * spinta_adesso()
+		_pelle_mat.set_shader_parameter(&"firma_accesa", k)
+	if _palpebra:
+		var c := 0.0
+		for m: Array in tempi.get("morsi", []):
+			var a := float(m[0])
+			c = maxf(c, _liscio(0.0, 1.0, a - 0.16, a - 0.02) - _liscio(0.0, 1.0, a + float(m[1]) + 0.10, a + float(m[1]) + 0.36))
+		# e una volta sola, piano, dopo averti annusato
+		var b := float(tempi.get("goccia", INF)) - 0.55
+		c = maxf(c, _liscio(0.0, 1.0, b, b + 0.14) - _liscio(0.0, 1.0, b + 0.2, b + 0.42))
+		_palpebra.set_shader_parameter(&"chiusa", c)
+	var spinte: Array = tempi.get("spinte", [])
+	for i in spinte.size():
+		if _t > float(spinte[i]) - 0.05 and not _suoni.has("spinta%d" % i):
+			_suona("spinta%d" % i, &"squalo_spinta", _p.camera, 1.0 - 0.04 * i)
+			_acqua_dalla_bocca()
+	var so: Array = tempi.get("soffio", [])
+	if so.size() == 2:
+		if _t > float(so[0]):
+			_suona("soffio", &"squalo_soffio", _nodo_bocca())
+		if _fiato:
+			var f := _liscio(0.0, 1.0, float(so[0]) + 0.05, float(so[0]) + 0.40) * (1.0 - _liscio(0.0, 1.0, float(so[1]) - 0.1, float(so[1]) + 0.55))
+			_fiato.visible = f > 0.0 or not _goccia_disegnata
+			var vp := get_viewport().get_visible_rect().size
+			(_fiato.material as ShaderMaterial).set_shader_parameter(&"aspetto", vp.x / maxf(vp.y, 1.0))
+			(_fiato.material as ShaderMaterial).set_shader_parameter(&"forza", f)
+
+
+## Uno spruzzo corto d'acqua, da sotto lo sguardo verso l'alto: quella che ti fa uscire.
+func _acqua_dalla_bocca() -> void:
+	if _spruzzo == null:
+		_spruzzo = GPUParticles3D.new()
+		_spruzzo.name = "AcquaDallaBocca"
+		_spruzzo.amount = 34
+		_spruzzo.lifetime = 0.65
+		_spruzzo.one_shot = true
+		_spruzzo.explosiveness = 0.86
+		_spruzzo.emitting = false
+		_spruzzo.top_level = true
+		_spruzzo.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		var pm := ParticleProcessMaterial.new()
+		pm.direction = Vector3(0, 0.75, -0.6)
+		pm.spread = 24.0
+		pm.initial_velocity_min = 0.7
+		pm.initial_velocity_max = 1.9
+		pm.gravity = Vector3(0, -7.0, 0)
+		pm.scale_min = 0.4
+		pm.scale_max = 1.3
+		_spruzzo.process_material = pm
+		var goccia := SphereMesh.new()
+		goccia.radius = 0.0045
+		goccia.height = 0.013
+		goccia.radial_segments = 8
+		goccia.rings = 4
+		var mat := StandardMaterial3D.new()
+		mat.albedo_color = Color(0.75, 0.82, 0.85, 0.55)
+		mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+		mat.roughness = 0.04
+		mat.metallic_specular = 0.9
+		goccia.material = mat
+		_spruzzo.draw_pass_1 = goccia
+		add_child(_spruzzo)
+	var cam := _p.camera
+	_spruzzo.global_transform = Transform3D(Basis(Vector3.UP, _yaw0), cam.global_position + _dir_yaw(_yaw0) * 0.16 - Vector3.UP * 0.13)
+	_spruzzo.restart()
 
 
 func _suona(chiave: String, nome: StringName, dove: Variant, tono := 1.0, volume := 0.0) -> void:
@@ -434,7 +578,7 @@ func _suona(chiave: String, nome: StringName, dove: Variant, tono := 1.0, volume
 ## Dal 23 ottobre la minaccia e il ringhio sono quelli nuovi (B, "coccodrillo") e restano bassi, senza guadagno in
 ## più: l'utente, "ma tienila bassa".
 const PIU_FORTE := {&"squalo_annusa": 3.0, &"squalo_minaccia": 0.0, &"jilly_richiamo": 3.0, &"squalo_sbuffo": 6.0, &"squalo_passo": 5.0,
-	&"squalo_denti": 5.0, &"squalo_ringhio": 0.0}
+	&"squalo_denti": 5.0, &"squalo_soffio": 2.0, &"squalo_ringhio": 0.0}
 
 
 func _suoni_e_porta(R: float, E: float, porta_t: float) -> void:
@@ -555,6 +699,8 @@ func _luci_del_buio() -> void:
 			for k in lampi.size():
 				if _t >= float(lampi[k][0]) and _t < float(lampi[k][0]) + float(lampi[k][1]):
 					e = float(LAMPO_SU_DI_LUI[mini(k, LAMPO_SU_DI_LUI.size() - 1)])
+					# (il primo lampo è più bianco: in tutto rosso l'azzurro dell'occhio dipinto diventava nero)
+					_luce_lampo.light_color = Color(1.0, 0.80, 0.70) if k == 0 else Color(1.0, 0.32, 0.22)
 		_luce_lampo.light_energy = e
 		if e > 0.0 and _p:
 			# dalla parte della camera, in alto (come la lampada sopra il giocatore): lo illumina davanti, la testa e il
@@ -600,6 +746,16 @@ func _crea_goccia() -> void:
 	mat.shader = SHADER_GOCCIA
 	mat.set_shader_parameter(&"forza", 0.0)
 	_goccia.material = mat
+	# il fiato sotto la goccia (un ColorRect a schermo intero, spento quando non serve)
+	_fiato = ColorRect.new()
+	_fiato.name = "Fiato"
+	_fiato.set_anchors_preset(Control.PRESET_FULL_RECT)
+	_fiato.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var mf := ShaderMaterial.new()
+	mf.shader = SHADER_FIATO
+	mf.set_shader_parameter(&"forza", 0.0)
+	_fiato.material = mf
+	_goccia_strato.add_child(_fiato)
 	_goccia_strato.add_child(_goccia)
 	_nascondi_goccia_dopo.call_deferred()
 
@@ -612,6 +768,8 @@ func _nascondi_goccia_dopo() -> void:
 	_goccia_disegnata = true
 	if _goccia:
 		_muovi_goccia()
+	if _fiato and not _attivo:
+		_fiato.visible = false
 
 
 ## Vero quando la goccia trasparente dell'inizio si è disegnata per [constant FOTOGRAMMI_GOCCIA] fotogrammi: prima
@@ -707,7 +865,6 @@ func _nodo_bocca() -> Node3D:
 ## La camera: occhi a terra che si rialzano, sguardo che va dal soffitto alla bocca, poi segue lo
 ## squalo; rinculo dalla bocca, tremore, sobbalzi. Alla fine si alza in piedi.
 func _camera(M: float, R: float, G: float, E: float, porta_t: float, delta: float) -> void:
-	var cam := _p.camera
 	if _bocca_nodo:
 		_bocca_nodo.global_position = _punto_bocca()
 	var bocca := _punto_bocca()
@@ -718,8 +875,18 @@ func _camera(M: float, R: float, G: float, E: float, porta_t: float, delta: floa
 	# piano in ginocchio (gli occhi seguono il muso che sale verso la faccia)
 	var luce: float = tempi.get("luce", 0.0)
 	var apre: float = tempi.get("apre", M - 0.4)
-	var h := _liscio(0.25, 0.72, luce + 0.1, luce + 0.6)
-	h = lerpf(h, occhi_a_terra, _liscio(0.0, 1.0, luce + 1.4, apre - 0.1))
+	# (24 dicembre, il bagnino) finché preme sul petto resti giù, con la testa un poco alzata; ti tiri su quando smette
+	var su: float = tempi.get("annusa_da", luce)
+	var preme := spinta_adesso()
+	var h := _liscio(0.25, 0.72, su + 0.1, su + 0.6)
+	if su > luce:
+		h += 0.06 * (_liscio(0.0, 1.0, luce - 0.1, luce + 0.35) - _liscio(0.0, 1.0, su + 0.1, su + 0.6))
+	if RipresaRisveglio.accesa:
+		# (post-camera) l'occhio a sei centimetri da terra; lui ti gira sulla schiena; quando smette ti tiri su a strappi
+		h = maxf(lerpf(RipresaRisveglio.OCCHI, 0.24, _liscio(0.0, 1.0, luce - 0.1, luce + 0.35)), _ripresa.altezza(_t - (su - luce)))
+	h = lerpf(h, occhi_a_terra, _liscio(0.0, 1.0, su + 1.4, apre - 0.1))
+	# ogni spinta è un colpo solo, con un verso: ti schiaccia di 3 cm e ti fa alzare lo sguardo
+	h -= 0.03 * preme
 	h = lerpf(h, _p.stand_eye_height, _liscio(0.0, 1.0, alzati, alzati + 1.4))
 	# dove guarda: nel buio lui che arriva (il corpo e la testa), dalla luce la bocca, poi lo squalo che si gira e
 	# scappa, poi davanti a sé
@@ -730,6 +897,10 @@ func _camera(M: float, R: float, G: float, E: float, porta_t: float, delta: floa
 	var davanti := occhio_base + _dir_yaw(_yaw0) * 0.9
 	davanti.y = bocca.y
 	var muso := davanti.lerp(bocca, lerpf(0.15, 1.0, _liscio(0.0, 1.0, apre - 0.6, apre)))
+	if su > luce:
+		# mentre preme guardi fra la sua faccia e la mano che hai sul petto
+		var sotto := _bone_mondo("testa").lerp(_bone_mondo("mano.L"), 0.55)
+		muso = sotto.lerp(muso, _liscio(0.0, 1.0, su - 0.1, su + 0.6))
 	var obiettivo := lui.lerp(muso, _liscio(0.0, 1.0, luce - 0.3, luce + 0.4))
 	var corpo := _bone_mondo("spina").lerp(_bone_mondo("testa"), 0.5)
 	var segui := _liscio(0.0, 1.0, R + 0.15, R + 0.9) - _liscio(0.0, 1.0, porta_t + 0.6, porta_t + 2.2)
@@ -755,25 +926,45 @@ func _camera(M: float, R: float, G: float, E: float, porta_t: float, delta: floa
 	# (dalla 0.3.22 niente tremore, né scosse ai passi, al richiamo o alla porta)
 	var d := _sguardo - occhio
 	var yaw := atan2(-d.x, -d.z)
-	var pitch := atan2(d.y, Vector2(d.x, d.z).length())
+	var pitch := atan2(d.y, Vector2(d.x, d.z).length()) + deg_to_rad(2.2) * preme
 	_p.set_look(yaw, pitch)
 	# la testa sdraiata è girata su un fianco e si raddrizza mentre si tira su
-	cam.rotation.z = deg_to_rad(_liscio(25.0, 0.0, luce + 0.1, luce + 0.9))
-	cam.position = Vector3(0.0, h - _p.stand_eye_height - indietro * 0.3, indietro)
+	var rollio := (_liscio(25.0, 0.0, luce + 0.1, luce + 0.9) if su <= luce else lerpf(_liscio(25.0, 9.0, luce - 0.1, luce + 0.5), 0.0, _liscio(0.0, 1.0, su, su + 0.8)))
+	if RipresaRisveglio.accesa:
+		rollio = lerpf(RipresaRisveglio.FIANCO, 9.0, _liscio(0.0, 1.0, luce - 0.05, luce + 0.42))
+		if _t > su:
+			# (dritta prima che la bocca si apra)
+			rollio = minf(9.0, _ripresa.rollio(_t - (su - luce))) * (1.0 - _liscio(0.0, 1.0, su + 0.9, apre - 0.1))
 	# mai dentro lo squalo: fuori dalla sua pelle (la spinta sale subito e cala piano, senza scatti)
 	# la testa del giocatore subito con lo sguardo di adesso (lo rifà lui dopo, uguale): così la posizione
 	# della camera nel mondo è già quella che si vedrà
 	_p.call(&"_update_head", Engine.get_physics_interpolation_fraction())
 	# un filo più indietro, in orizzontale via dallo squalo; mentre ci si alza torna a 0 (alla fine la camera è
 	# quella del giocatore, senza scatti)
-	var base := cam.global_position - _dir_yaw(_yaw0) * arretra(_t, alzati)
+	var testa: Transform3D = _p.head.global_transform
+	var base := testa * Vector3(0.0, h - _p.stand_eye_height - indietro * 0.3, indietro)
+	if RipresaRisveglio.accesa:
+		# (l'altezza è quella vera, in verticale: lungo la testa inclinata, girando lo sguardo la camera oscillava)
+		base = testa.origin + Vector3.UP * (h - _p.stand_eye_height - indietro * 0.3) + testa.basis.z * indietro
+		base.y = maxf(base.y, _p.global_position.y + RipresaRisveglio.OCCHI)
+	base -= _dir_yaw(_yaw0) * arretra(_t, alzati)
 	# la spinta va verso quella che tiene la camera a DISTANZA_PELLE + PELLE_MORBIDA, a non più di VEL_SPINTA m/s; se
 	# non basta per la distanza minima, quanto manca subito (i test vogliono che non succeda: niente salti)
 	var margine := lerpf(PELLE_MORBIDA, PELLE_MORBIDA_MINACCIA, _liscio(0.0, 1.0, apre - 0.3, apre))
 	var morbida := _fuori_dalla_pelle(base, DISTANZA_PELLE + MARGINE_PELLE + margine)
 	_spinta = _spinta.move_toward(morbida, VEL_SPINTA * delta) if delta > 0.0 else morbida
 	_spinta += _fuori_dalla_pelle(base + _spinta)
-	cam.global_position = base + _spinta
+	# la camera la scrive RegiaCamera (scena «risveglio»); le curve del campo, del fuoco e l'acqua sul vetro: RipresaRisveglio
+	var campo := float(Grafica.valore("fov"))
+	if RipresaRisveglio.accesa:
+		campo = _ripresa.campo(_t, campo)
+		_ripresa.vetro(_t, to_global(Vector3(0.0, 1.3, -8.5)))
+		var fuoco := _ripresa.fuoco(_t)
+		if fuoco > 0.0:
+			RegiaCamera.fuoco(fuoco, 1.0, 0.35)
+		else:
+			RegiaCamera.fuoco_via(0.35)
+	RegiaCamera.scena(&"risveglio", Transform3D(testa.basis * Basis(Vector3.BACK, deg_to_rad(rollio)), base + _spinta), campo)
 
 
 ## Il perno della porta entra nell'albero con una chiamata differita (_prepara_porta): se gli interni si liberano prima
@@ -788,6 +979,33 @@ func _exit_tree() -> void:
 	# (la scena interrotta, il livello che se ne va: le lampade e i vetri del corridoio tornano com'erano)
 	if _attivo:
 		_rimetti_luci()
+		_lascia_camera()
+
+
+func _lascia_camera() -> void:
+	if _prologo:
+		_prologo.fine()
+		_prologo = null
+	RegiaCamera.lascia(&"risveglio", 0.0)
+	if _ripresa:
+		_ripresa.fine()
+
+
+## Dov'eri steso resta sul ferro un contorno a pastello arancione, e da lì partono delle orme bagnate più piccole delle
+## tue, nella direzione in cui andrai (racconto, 2.4). Si vedono quando ti alzi, e restano.
+func _crea_contorno() -> void:
+	var posto := get_node_or_null(^"../Risveglio") as Node3D
+	if posto == null:
+		return
+	_contorno = Node3D.new()
+	_contorno.name = "DovEriSteso"
+	add_child(_contorno)
+	var piedi := -posto.global_basis.z
+	piedi = Vector3(piedi.x, 0.0, piedi.z).normalized()
+	var terra := posto.global_position
+	_contorno.global_transform = Transform3D(Basis(piedi, Vector3.UP, piedi.cross(Vector3.UP)), terra + piedi * 0.75 + Vector3.UP * 0.003)
+	_contorno.add_child(Contrassegni.contorno())
+	Contrassegni.orme(_contorno, Vector3(-1.55, 0.0, 0.42), Vector3(-5.3, 0.0, 0.42), true, false)
 
 
 func _rimetti_tetti(tutti: bool) -> void:
@@ -804,16 +1022,23 @@ func _termina() -> void:
 	_rimetti_luci()
 	if _goccia:
 		_goccia.visible = false
+	if _fiato:
+		_fiato.visible = false
+	if _spruzzo:
+		_spruzzo.queue_free()
+		_spruzzo = null
 	_attivo = false
 	set_process(false)
-	var cam := _p.camera
-	cam.position = Vector3.ZERO
-	cam.rotation = Vector3.ZERO
+	_lascia_camera()
+	if _contorno:
+		_contorno.visible = true
 	_p.set_look(_p.yaw, 0.0)
 	_p.input_enabled = true
 	if squalo:
 		squalo.queue_free()
 		squalo = null
+		_luce_corsa = null
+		_luce_lampo = null
 	if _perno:
 		_perno.rotation.y = 0.0
 	finito.emit()

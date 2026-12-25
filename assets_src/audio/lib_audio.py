@@ -9,12 +9,18 @@ varispeed (rallentamento "a nastro" con wow e flutter), loop senza scatti, loudn
 from __future__ import annotations
 
 import os
+import shutil
 import subprocess
 import tempfile
 
 import numpy as np
 from scipy import signal
 from scipy.io import wavfile
+
+try:
+    import soundfile
+except ImportError:
+    soundfile = None
 
 SR = 44100
 
@@ -542,6 +548,11 @@ def loop_click_check(x: np.ndarray) -> float:
 
 def read_audio(path: str, channels: int = 1) -> np.ndarray:
     """Legge qualsiasi file audio con ffmpeg, a 44,1 kHz, float32."""
+    # gli ogg con soundfile (libvorbis, la libreria del gioco): il decodificatore di ffmpeg nasconde picchi e code
+    if soundfile is not None and path.endswith('.ogg') or shutil.which('ffmpeg') is None:
+        y, sr = soundfile.read(path, dtype='float32', always_2d=True)
+        y = y if sr == SR else signal.resample_poly(y, SR, sr, axis=0)
+        return f32(np.repeat(y, 2, axis=1) if channels == 2 and y.shape[1] == 1 else y[:, :2] if channels == 2 else y.mean(axis=1))
     cmd = ['ffmpeg', '-v', 'error', '-i', path, '-f', 'f32le', '-ac', str(channels), '-ar', str(SR), '-']
     raw = subprocess.run(cmd, check=True, capture_output=True).stdout
     a = np.frombuffer(raw, dtype=np.float32).copy()

@@ -112,6 +112,11 @@ func _ready() -> void:
 	var bersaglio := get_node_or_null(^"Valvola/Bersaglio") as WaterHitbox
 	if bersaglio:
 		bersaglio.water_hit.connect(_on_valvola)
+		_bersaglio_valvola = bersaglio
+		var risposta := RispostaBersaglio.new()
+		risposta.corpo = get_node_or_null(^"Valvola/Modello") as Node3D
+		risposta.suono_scatto = &""
+		bersaglio.add_child(risposta)
 	var modello := get_node_or_null(^"Valvola/Modello") as Node3D
 	if modello:
 		_gocce = WaterDripEmitter.new()
@@ -331,12 +336,17 @@ func parte_di_giallo() -> float:
 	return _parti_giallo
 
 
+var _bersaglio_valvola: WaterHitbox
+
+
 func _on_valvola(litri: float, _punto: Vector3, _dir: Vector3) -> void:
 	if not attivi or not (stato == Stato.APERTO or stato == Stato.TORBIDO) or _misto.fill <= 0.001:
 		return
 	_valvola_presa += litri
+	_bersaglio_valvola.dichiara(minf(_valvola_presa / maxf(litri_valvola, 0.001), 1.0))
 	if _valvola_presa >= litri_valvola:
 		_valvola_presa = 0.0
+		get_tree().create_timer(1.0, false).timeout.connect(_bersaglio_valvola.dichiara.bind(0.0))
 		svuota()
 
 

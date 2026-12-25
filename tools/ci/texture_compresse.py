@@ -90,8 +90,10 @@ def controlla(progetto: str, elenco: str = ELENCO) -> int:
             if modo == "2" and mip == "true":
                 continue
             res = "res://" + rel
-            if res in eccezioni:
-                usate.add(res)
+            # (una riga che finisce con /* vale per tutta la cartella)
+            riga = next((k for k in eccezioni if k and (k == res or k.endswith('/*') and res.startswith(k[:-1]))), None)
+            if riga:
+                usate.add(riga)
                 continue
             cosa = []
             if modo != "2":

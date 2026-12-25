@@ -595,6 +595,8 @@ func _process(delta: float) -> void:
 	var d := cam.global_position.distance_to(_davanti())
 	var ang := _angolo(cam)
 	var libera := _vista_libera(cam)
+	if _broncio and _col_broncio(delta, d, ang, libera, dentro):
+		return
 	match stato:
 		Stato.ATTESA:
 			if attivo and dentro and GameState.luci == GameState.Luci.BLACKOUT and (ang > angolo_fuori or not libera):
@@ -623,6 +625,70 @@ func _process(delta: float) -> void:
 					_stacca()
 			else:
 				_t_via = 0.0
+
+
+# --- Il volto e il broncio (jilly-mente, 3 e 6) ----------------------------------------------------------------------------
+
+const _RICORDI := preload("res://scripts/game/stato_lei.gd")
+## L'hai spruzzata tre volte mentre voleva giocare: ti dà le spalle, i capelli contro il vetro.
+var _broncio := false
+var _broncio_t := 0.0
+var _colpetti := false
+## Più vicino di così si stacca, se sta facendo qualcosa (se no [member vicino]).
+const VICINO_BRONCIO := 0.9
+
+
+func _metti_la_faccia() -> void:
+	var m := lei.lei if lei else null
+	if m == null:
+		return
+	m.bambola = 1.0
+	if m.pausa:
+		# (premuta contro il vetro la testa non si piega: ci entrerebbe)
+		m.pausa.inclinata = 0.4 if posa == "sbircia" and Lei.gioca() else 0.0
+	_broncio = _RICORDI.broncio() and posa == "schiacciata"
+	_broncio_t = 0.0
+	_colpetti = false
+	m.rotation.y = PI if _broncio else 0.0
+	m.position.z = LeiOblo.OBLO.x - 0.62 if _broncio else 0.0
+	if lei.morbidezza:
+		lei.morbidezza.azzera()
+
+
+## Se resti quattro secondi si volta: palpebra lenta, pace fatta. Se te ne vai, due colpetti sul vetro.
+func _col_broncio(delta: float, d: float, ang: float, libera: bool, dentro: bool) -> bool:
+	if stato != Stato.PRONTA:
+		return false
+	var m := lei.lei
+	if d < VICINO_BRONCIO:
+		_broncio = false
+		return false
+	if libera and ang < angolo_vista and d < 5.0:
+		_broncio_t += delta
+		# (ogni tanto la testa si gira appena, per controllare se la guardi)
+		if m.pausa and fmod(_broncio_t, 1.7) < delta:
+			m.pausa.inclinata = -m.pausa.inclinata if m.pausa.inclinata != 0.0 else 0.8
+			m.pausa.adesso()
+		if _broncio_t >= 4.0:
+			_broncio = false
+			_RICORDI.risposto(&"broncio")
+			m.pausa.inclinata = 0.0
+			var tw := m.create_tween().set_parallel()
+			tw.tween_property(m, ^"rotation:y", 0.0, 1.5).set_trans(Tween.TRANS_SINE)
+			tw.tween_property(m, ^"position:z", 0.0, 1.5).set_trans(Tween.TRANS_SINE)
+			tw.chain().tween_callback(m.volto.palpebra_lenta)
+			stato = Stato.VISTA
+			vista.emit()
+	elif _broncio_t > 0.8 and ang > angolo_via and not _colpetti:
+		_colpetti = true
+		for k in 2:
+			get_tree().create_timer(0.7 + 0.28 * k, false).timeout.connect(func() -> void:
+				if is_inside_tree():
+					Audio.suona(&"vetro_colpetto", centro_vetro(), -8.0))
+	elif not dentro and (ang > angolo_fuori or not libera):
+		_togli_lei()
+		stato = Stato.ATTESA
+	return true
 
 
 func _dentro(pos: Vector3) -> bool:
@@ -842,6 +908,7 @@ func _mostra() -> void:
 	_t_vista = 0.0
 	_t_via = 0.0
 	stato = Stato.PRONTA
+	_metti_la_faccia()
 	comparsa.emit()
 	if not _riscaldata:
 		_riscalda()

@@ -54,6 +54,10 @@ ap.add_argument('--foglio-altezza', type=float, default=0.0,
                 help="con --storia: a che altezza da terra sta il foglio su cui disegna (m)")
 ap.add_argument('--controlla', action='store_true', help="con --storia: misura le pose nuove sulla pelle vera, senza esportare")
 ap.add_argument('--render', default='', help="con --storia: cartella dove fare qualche render di prova (Cycles), senza esportare")
+ap.add_argument('--giochi', action='store_true',
+                help="con --vivo: le azioni della visione «bambini e squalo» (bambini_giochi.py): il cucù dell'agnellino, il girotondo per "
+                     "mano, il cubo che si tocca la faccia, si accuccia, la mano sul vetro")
+ap.add_argument('--provino', default='', help="con --giochi: un foglio (jpg) con le pose nuove, senza esportare")
 ap.add_argument('--primo-passo', type=float, default=6.4,
                 help="con --vivo: il fotogramma della corsa dove finisce \"parte\" (6,4 il bambino col cubo, 7,6 l'agnellino; "
                      "nel gioco Bambino.corsa_primo_passo = questo / 24)")
@@ -123,6 +127,56 @@ for v in corpo.data.vertices:
     rifatti += 1
 log(f'testa rigida sopra z={z_testa:.3f}: {rifatti} vertici sistemati')
 
+if A.giochi and 'cubo' in A.nome:
+    # I guanti del cubo: il rigging automatico ne aveva legato un terzo alla coscia vicina, e alzando la mano il guanto si
+    # strappava. Sulla superficie, dalla punta del guanto fino al polso senza passare dalla gamba: quei vertici vanno con la
+    # mano (e l'avambraccio come prima); la gamba perde ogni peso delle braccia.
+    import collections
+    _co = [corpo.matrix_world @ v.co for v in corpo.data.vertices]; _nomi = {g.index: g.name for g in corpo.vertex_groups}
+    # (i vertici doppi sulle cuciture delle UV valgono uno solo)
+    _chi = {}; _uno = [_chi.setdefault((round(c.x, 4), round(c.y, 4), round(c.z, 4)), i) for i, c in enumerate(_co)]
+    _vic = collections.defaultdict(set)
+    for e in corpo.data.edges:
+        a, b = _uno[e.vertices[0]], _uno[e.vertices[1]]; _vic[a].add(b); _vic[b].add(a)
+    # le alghe ai fianchi (giallo-verdi nella texture, la muta è grigia): vanno con la gamba, mai con la mano che le sfiora
+    import numpy as _np
+    _im = next(t.image for m in corpo.data.materials for t in m.node_tree.nodes if t.type == 'TEX_IMAGE' and any(l.to_socket.name == 'Base Color' for l in t.outputs[0].links))
+    _px = _np.empty(len(_im.pixels), _np.float32); _im.pixels.foreach_get(_px); _px = _px.reshape(_im.size[1], _im.size[0], -1)
+    _alga = set()
+    for l in corpo.data.loops:
+        u = corpo.data.uv_layers.active.data[l.index].uv; c = _px[int(u[1] % 1 * (_im.size[1] - 1)), int(u[0] % 1 * (_im.size[0] - 1))]
+        if c[1] > .10 and c[1] > c[2] * 1.55: _alga.add(_uno[l.vertex_index])
+    _na = 0
+    for i in range(len(_co)):
+        if _uno[i] in _alga and .30 < _co[i].z < .74:
+            w = {_nomi[g.group]: g.weight for g in corpo.data.vertices[i].groups}; mani = [k for k in w if 'Hand' in k or 'ForeArm' in k]
+            if mani:
+                for k in w: corpo.vertex_groups[k].remove([i])
+                corpo.vertex_groups[('Left' if _co[i].x > .02 else 'Right') + 'UpLeg' if _co[i].z < .60 else 'Hips'].add([i], 1.0, 'REPLACE'); _na += 1
+    log(f'alghe staccate dalle mani: {_na}')
+    for lato in ('Left', 'Right'):
+        polso = arm.matrix_world @ arm.data.bones[lato + 'Hand'].head_local; gom = arm.matrix_world @ arm.data.bones[lato + 'ForeArm'].head_local
+        giu = (polso - gom).normalized()
+        # la fascia del guanto: dal polso in giù 16 cm, lontana dall'asse della mano al più 8,5 cm
+        def _in(i):
+            d = _co[i] - polso; h = d.dot(giu); return -.115 < h < .17 and (d - giu * h).length < (.085 if h > -.012 else .06)
+        def _w(i): return {_nomi[g.group]: g.weight for g in corpo.data.vertices[i].groups}
+        semi = [i for i in set(_uno) if i not in _alga and _in(i) and _w(i).get(lato + 'Hand', 0) > .85]
+        preso, coda = set(semi), list(semi)
+        while coda:
+            i = coda.pop()
+            for j in _vic[i]:
+                if j not in preso and j not in _alga and _in(j) and _w(j).get(lato + 'Hand', 0) + _w(j).get(lato + 'ForeArm', 0) > .02:
+                    preso.add(j); coda.append(j)
+        n = 0
+        for i in range(len(_co)):
+            w = _w(i); gamba = [k for k in w if 'Leg' in k or k == 'Hips']
+            if _uno[i] in preso and gamba:
+                braccio_ = {k: x for k, x in w.items() if k in (lato + 'Hand', lato + 'ForeArm')}; tot = sum(braccio_.values())
+                for k in w: corpo.vertex_groups[k].remove([i])
+                for k, x in (braccio_.items() if tot > .02 else [(lato + 'Hand', 1.0)]): corpo.vertex_groups[k].add([i], x / max(tot, .02), 'REPLACE')
+                n += 1
+        log(f'guanto {lato}: {len(preso)} vertici, {n} staccati dalla gamba')
 if A.storia:
     # l'osso 'foglio' (senza pesi): dove sta il centro del foglio che porge (bambini_storia.py)
     bpy.context.view_layer.objects.active = arm
@@ -199,6 +253,8 @@ def chiave(frame, con_posizione=()):
         pb.keyframe_insert('rotation_quaternion', frame=frame)
         if pb.name in con_posizione:
             pb.keyframe_insert('location', frame=frame)
+        if A.giochi and pb.name in ('LeftForeArm', 'RightForeArm', 'LeftHand', 'RightHand'):
+            pb.keyframe_insert('location', frame=frame)       # (le zampe corte dell'agnellino si allungano un poco)
 
 
 def nuova_azione(nome):
@@ -492,6 +548,11 @@ if A.storia:
         sys.exit(1 if controlla() else 0)
     if A.render:
         render(A.render)
+        sys.exit(0)
+if A.giochi:
+    exec(open(os.path.join(QUI, 'bambini_giochi.py')).read())
+    if A.provino:
+        provino(A.provino)
         sys.exit(0)
 for o in (cam_src, cor_src):
     bpy.data.objects.remove(o, do_unlink=True)

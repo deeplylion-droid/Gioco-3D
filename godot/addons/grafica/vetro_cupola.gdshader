@@ -2,6 +2,7 @@
 // "lampo" lo muove il nodo Tempesta: il vetro bagnato si accende un poco col lampo.
 shader_type spatial;
 render_mode blend_mix, cull_disabled, depth_draw_never;
+#include "res://addons/grafica/nave/nave_comune.gdshaderinc"
 
 uniform vec3 colore : source_color = vec3(0.05, 0.065, 0.08);
 uniform float opacita = 0.14;
@@ -25,7 +26,9 @@ float rivoli(vec2 uv, float t) {
 void fragment() {
 	vec3 wp = (INV_VIEW_MATRIX * vec4(VERTEX, 1.0)).xyz;
 	vec2 uv = vec2(atan(wp.x, wp.z) * 40.0, wp.y * 6.0);
-	float r = (rivoli(uv, TIME) + rivoli(uv * 1.7 + 3.1, TIME * 1.3) * 0.6) * pioggia;
+	// l'orologio della nave: i rivoli si fermano quando il mare trattiene il fiato
+	float t = nave_moto.w;
+	float r = (rivoli(uv, t) + rivoli(uv * 1.7 + 3.1, t * 1.3) * 0.6) * pioggia;
 	// Prova della v0.3.2 ("nella cupola aperta si vedono dei puntini bianchi che appaiono e spariscono"):
 	// da terra le gocce sono più piccole di un pixel e i loro riflessi (vetro quasi a specchio, normale
 	// piegata dalla goccia) accendevano e spegnevano pixel isolati. Dove una goccia è più piccola di
@@ -38,4 +41,17 @@ void fragment() {
 	METALLIC = 0.0;
 	SPECULAR = 0.5;
 	EMISSION = colore_lampo * lampo * (0.02 + r * 0.3);
+	// La grande onda copre la cupola: per qualche secondo sopra la testa c'è il mare, verde, con la schiuma che scivola via.
+	if (nave_onda.x > 0.0) {
+		vec2 p = wp.xz * 0.22 + vec2(-nave_onda.z * nave_onda.y * 1.4, t * 0.2);
+		float schiuma = smoothstep(0.45, 0.85, nave_fbm3(p * vec2(1.0, 2.2)) + 0.25 * nave_fbm3(p * 5.0) - 0.12);
+		// il fronte sale dalla parte dell'onda e la attraversa
+		float fronte = smoothstep(-0.12, 0.12, nave_onda.x * 1.5 - 0.25 - 0.5 * (0.5 - 0.5 * nave_onda.z * wp.x / 14.0)
+				+ 0.15 * (nave_fbm3(wp.xz * 0.5 + t) - 0.5));
+		float orlo = fronte * (1.0 - fronte) * 4.0;
+		vec3 mare = vec3(0.004, 0.05, 0.045) + vec3(0.05, 0.13, 0.12) * schiuma + vec3(0.12, 0.17, 0.17) * orlo;
+		ALBEDO = mix(ALBEDO, vec3(0.0), fronte);
+		ALPHA = mix(ALPHA, 0.96, fronte);
+		EMISSION = mix(EMISSION, mare * (1.0 + 2.5 * lampo), fronte);
+	}
 }

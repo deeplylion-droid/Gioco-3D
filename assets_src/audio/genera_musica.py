@@ -23,6 +23,10 @@ from lib_audio import (SR, biquad, bitcrush, bp, brown, env_ad, env_points, eq, 
 CART = 'musica'
 BPM = 120.0
 BEAT = 60.0 / BPM
+# La settima nota: l'ultimo do della cadenza (mi re re si sol si DO) non suona mai prima dello show, e con lui tacciono
+# l'accordo, il basso e il "ta-da" che lo dicevano (docs/visione/reparti/audio.md, intervento 2; controllo.py lo cerca).
+# True rifà la sigla della 0.6.1. Le note taciute consumano lo stesso il caso: il resto resta identico al campione.
+SETTIMA = False
 PRIMO_BATTITO = 0.05      # secondi di silenzio prima del primo battito nella versione rovinata
 
 # --- spartito (battiti da 0; 4 battiti per battuta) ------------------------------------------
@@ -165,16 +169,19 @@ def spartito(rovinata=False, rng=None):
         # seconda volta solo per metà: il meccanismo si scarica a metà frase
         sezioni.append((FRASE_A_1_6[:12], ['C', 'C', 'Am', 'G']))
     off = intro
+    zitti = []                # i battiti in cui tocca al do
     for note, accs in sezioni:
         for b, m, d in note:
             mel.append((off + b, m, d))
+        if note[-len(FINE_A2):] == FINE_A2 and not SETTIMA:
+            zitti.append(off + 30)
         acc += accs
         off += 32 if len(accs) == 16 else 8
-    return mel, acc, off
+    return mel, acc, off, zitti
 
 
 def rendi(rng, rovinata=False):
-    mel, acc, fine_b = spartito(rovinata, rng)
+    mel, acc, fine_b, zitti = spartito(rovinata, rng)
     coda_b = 4.0 if not rovinata else 6.0
     tot = (fine_b + coda_b) * BEAT + 4.0
     n = n_of(tot)
@@ -185,7 +192,7 @@ def rendi(rng, rovinata=False):
     fx = np.zeros((n, 2))
 
     def at(b):
-        return n_of(b * BEAT)
+        return n + 1 if zitti and b >= zitti[0] else n_of(b * BEAT)     # (oltre la fine: taciuto)
 
     # carillon (melodia), con un'eco all'ottava sopra nella seconda strofa pulita
     for b, m, d in mel:

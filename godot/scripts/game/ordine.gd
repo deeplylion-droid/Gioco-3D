@@ -1,0 +1,349 @@
+class_name OrdineSala
+extends Node3D
+## Ha riordinato (docs/visione/reparti/sala.md, interventi 6 e 8). Prima del blackout la sala è una festa finita male, con metà
+## delle cartacce di un tempo; la flotta di carta la mette racconto. Al blackout, quando sei di sotto, qualcuno mette in ordine: per terra nemmeno un foglio (una pila sola,
+## pareggiata, con sopra una paperella perché non volino), la palma caduta in piedi, gli sdrai accatastati contro la porta
+## da cui eri entrato e legati col cordone di velluto, con un fiocco. La piscina che avevi vuotato è piena fino all'orlo,
+## e la flotta ci galleggia. Niente si muove mai con te davanti: succede tutto nel buio del blackout, dalla sala pompe.
+## Indietro: [member attivo] e [member piena] falsi.
+
+const PIENA := preload("res://assets/shaders/sala/piscina_piena.gdshader")
+## Quello che è per terra: metà via da subito, tutto via dopo.
+const CARTACCE := ["det_foglio_", "det_carta_accartocciata_", "det_piastrella_rotta_"]
+## E dopo, anche questi.
+const VETRI := ["det_vetri_rotti_", "det_mucchio_piastrelle_", "det_pannello_controsoffitto"]
+## Gli sdrai del mucchio (quello di mezzo a est, il 22, resta al suo posto) e dove vanno: due cataste contro la porta.
+const SDRAI := ["ogg_lettino_plastica_21", "ogg_lettino_plastica_23", "ogg_lettino_plastica_24",
+		"ogg_lettino_plastica_25", "ogg_lettino_plastica_73", "ogg_lettino_plastica_74"]
+const CATASTA := Vector3(0.0, 0.0, 18.85)
+const CATASTA_LARGA := 0.53      # mezza distanza fra le due cataste (m)
+const CATASTA_PASSO := 0.34      # ognuno coi piedi sul lettino di sotto (alto 34 cm)
+## Sull'ultimo sdraio di destra, in cima: si vede da dove rientri.
+const PILA := Vector3(-0.53, 1.02, 18.42)
+const PALMA_DRITTA := Vector3(9.3, 0.0, -10.4)
+## La piscina in pianta (x da -7 a 7, z da -13,2 a 5) e la quota dell'acqua: a filo dell'orlo.
+const PISCINA := Rect2(-7.0, -13.2, 14.0, 18.2)
+const PELO := -0.14
+const RIVA := -12.65             # dove l'acqua finisce sulla spiaggia (z)
+const RIVA_MURO := -11.85        # fin dove si entra coi piedi: la strada della spiaggia (z -12,75) resta libera
+
+## Rimandato alla 0.8.0 (direttore creativo, 24 dicembre): si accende qui.
+static var gioco := false
+@export var attivo := true
+@export var piena := true
+@export var sala: NodePath = ^"../../Sala"
+@export var cielo: NodePath = ^"../../CieloSala"
+@export var campana: NodePath = ^"../Campana"
+@export var polaroid: NodePath = ^"../../Polaroid/Polaroid05"
+
+var fatto := false
+var _flotta: MultiMeshInstance3D
+var _arancione: Node3D
+var _a_terra: Array[Transform3D] = []
+var _in_acqua: Array[Transform3D] = []
+var acqua: MeshInstance3D
+var _prima := {}            # nodo -> Transform3D
+var _spenti: Array[Node3D] = []
+var _nuovi: Node3D
+var _t := 0.0
+
+
+func _ready() -> void:
+	if not attivo or not gioco:
+		return
+	_dimezza()
+	GameState.luci_cambiate.connect(_su_luci)
+	_su_luci.call_deferred(GameState.luci)
+
+
+func _su_luci(f: GameState.Luci) -> void:
+	if f == GameState.Luci.BLACKOUT and not fatto:
+		riordina()
+	elif f == GameState.Luci.PRIMA_DEL_RISVEGLIO and fatto:
+		disfa()
+
+
+func _dettagli(inizi: Array) -> Array[GeometryInstance3D]:
+	var out: Array[GeometryInstance3D] = []
+	var d := get_node_or_null(String(sala) + "/Dettagli")
+	if d:
+		for n in d.get_children():
+			if n is GeometryInstance3D and inizi.any(func(i: String) -> bool: return String(n.name).begins_with(i)):
+				out.append(n)
+	return out
+
+
+## Metà delle cartacce via già dal primo atto: ne resta una sì e una no.
+func _dimezza() -> void:
+	for g in _dettagli(CARTACCE):
+		var mm := g as MultiMeshInstance3D
+		if mm == null or not mm.has_meta(&"trasformazioni"):
+			continue
+		var tutte: Array = mm.get_meta(&"trasformazioni")
+		var restano: Array[Transform3D] = []
+		for i in range(0, tutte.size(), 2):
+			restano.append(tutte[i])
+		var nuovo := MultiMesh.new()
+		nuovo.transform_format = MultiMesh.TRANSFORM_3D
+		nuovo.mesh = mm.multimesh.mesh
+		nuovo.instance_count = restano.size()
+		for i in restano.size():
+			nuovo.set_instance_transform(i, restano[i])
+		mm.multimesh = nuovo
+		mm.set_meta(&"trasformazioni", restano)
+
+
+# --- La flotta ---------------------------------------------------------------------------------
+
+## La flotta di barchette di carta è di racconto (innesti/sala/30_racconto_flotta.tscn): qui, a piscina piena, la si mette in
+## acqua, sparsa, tutte ancora con la prua dalla stessa parte e l'arancione dall'altra.
+func _vara_la_flotta() -> void:
+	var livello := get_node_or_null(^"../..")
+	if livello == null:
+		return
+	_flotta = livello.find_child("Flotta", true, false) as MultiMeshInstance3D
+	_arancione = livello.find_child("BarchettaArancione", true, false) as Node3D
+	_a_terra.clear()
+	_in_acqua.clear()
+	if _flotta == null:
+		return
+	var caso := RandomNumberGenerator.new()
+	caso.seed = 11
+	var tr: Array = _flotta.get_meta(&"trasformazioni", [])
+	for i in tr.size():
+		_a_terra.append(tr[i])
+		var posto := Vector3.INF
+		for prova in 40:
+			var q := Vector3(caso.randf_range(-6.2, 6.2), PELO - 0.015, caso.randf_range(-10.6, 4.2))
+			if _in_acqua.all(func(t: Transform3D) -> bool: return t.origin.distance_to(q) > 0.95):
+				posto = q
+				break
+		if posto == Vector3.INF:
+			posto = Vector3(caso.randf_range(-6.2, 6.2), PELO - 0.015, caso.randf_range(-10.6, 4.2))
+		_in_acqua.append(Transform3D((tr[i] as Transform3D).basis, posto))
+	_flotta.custom_aabb = AABB(Vector3(-20, -1, -24), Vector3(40, 3, 44))
+	_flotta.set_meta(&"trasformazioni", _in_acqua.duplicate())
+	_muovi_flotta()
+	if _arancione:
+		_sposta(_arancione, Transform3D(_arancione.global_basis, Vector3(1.1, PELO - 0.015, -10.9)))
+
+
+func _muovi_flotta() -> void:
+	if _flotta == null or not is_instance_valid(_flotta):
+		return
+	for i in _in_acqua.size():
+		var t: Transform3D = _in_acqua[i]
+		var b := Basis(Vector3.RIGHT, 0.05 * sin(_t * 1.1 + i)) * Basis(Vector3.BACK, 0.06 * sin(_t * 0.9 + i * 1.7)) * t.basis
+		_flotta.multimesh.set_instance_transform(i, Transform3D(b, t.origin + Vector3(0.0, 0.006 * sin(_t * 1.4 + i * 1.3), 0.0)))
+
+
+# --- L'ordine ----------------------------------------------------------------------------------
+
+## Tutto in ordine, in una volta. Si può disfare ([method disfa]: si riparte da prima del blackout).
+func riordina() -> void:
+	var s := get_node_or_null(sala)
+	if fatto or s == null:
+		return
+	fatto = true
+	_nuovi = Node3D.new()
+	_nuovi.name = "Riordinato"
+	add_child(_nuovi)
+	for g in _dettagli(CARTACCE + VETRI):
+		if g.visible:
+			g.visible = false
+			_spenti.append(g)
+	_accatasta(s)
+	_pila(s)
+	var c := get_node_or_null(cielo) as CieloSala
+	if c and c.palma_caduta:
+		_sposta(c.palma_caduta, Transform3D(Basis(Vector3.UP, 0.4).scaled(Vector3.ONE * CieloSala.PALMA_SCALA), PALMA_DRITTA))
+	if piena:
+		_riempi()
+
+
+func _sposta(n: Node3D, dove: Transform3D) -> void:
+	if not _prima.has(n):
+		_prima[n] = n.global_transform
+	n.global_transform = dove
+
+
+func _accatasta(s: Node) -> void:
+	var alti := [0, 0]
+	for i in SDRAI.size():
+		var n := s.find_child(SDRAI[i], true, false) as Node3D
+		if n == null:
+			continue
+		var q := i % 2
+		var piano: int = alti[q]
+		alti[q] += 1
+		# lo schienale contro la porta, i piedi verso la sala; ognuno infilato in quello sotto, mai perfetti
+		var giro := Basis(Vector3.UP, PI + deg_to_rad([0.0, 1.6, -1.2][piano] * (1 if q else -1)))
+		_sposta(n, Transform3D(giro, CATASTA + Vector3(CATASTA_LARGA * (1 if q else -1), CATASTA_PASSO * piano, 0.0)))
+	_cordone()
+
+
+## Il cordone di velluto: due giri attorno alle cataste, e davanti un fiocco.
+func _cordone() -> void:
+	var m := StandardMaterial3D.new()
+	m.albedo_color = Color(0.32, 0.012, 0.03)
+	m.roughness = 0.85
+	m.rim_enabled = true
+	m.rim = 0.6
+	m.rim_tint = 0.8
+	var x := CATASTA_LARGA + 0.50
+	var z0 := CATASTA.z - 0.99
+	var z1 := CATASTA.z + 0.70
+	var st := SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	for y in [0.76, 0.83]:
+		var giro := PackedVector3Array()
+		for k in 49:
+			var a := TAU * k / 48.0
+			# un rettangolo smussato, tirato sugli spigoli e molle davanti
+			var v := Vector2(cos(a), sin(a))
+			var e := 1.0 / pow(pow(absf(v.x), 6.0) + pow(absf(v.y), 6.0), 1.0 / 6.0)
+			giro.append(Vector3(v.x * e * x, y - 0.03 * maxf(-v.y, 0.0) * (1.0 - v.x * v.x), lerpf(z0, z1, v.y * e * 0.5 + 0.5)))
+		_corda(st, giro, 0.021)
+	var nodo := Vector3(0.0, 0.76, z0 - 0.02)
+	for l in [-1.0, 1.0]:
+		var asola := PackedVector3Array()
+		for k in 17:
+			var a := PI * k / 16.0
+			asola.append(nodo + Vector3(l * 0.30 * sin(a), 0.13 * sin(a * 2.0) - 0.04 * sin(a), -0.035 - 0.03 * sin(a)))
+		_corda(st, asola, 0.020)
+		_corda(st, PackedVector3Array([nodo + Vector3(0, 0, -0.04), nodo + Vector3(l * 0.05, -0.10, -0.06), nodo + Vector3(l * 0.10, -0.24, -0.05),
+				nodo + Vector3(l * 0.14, -0.40, -0.045)]), 0.018)
+	_corda(st, PackedVector3Array([nodo + Vector3(-0.03, 0.0, -0.045), nodo + Vector3(0.03, 0.0, -0.045)]), 0.042)
+	st.generate_normals()
+	var mi := MeshInstance3D.new()
+	mi.name = "cordone_col_fiocco"
+	mi.mesh = st.commit()
+	mi.material_override = m
+	_nuovi.add_child(mi)
+
+
+static func _corda(st: SurfaceTool, asse: PackedVector3Array, r: float) -> void:
+	DettagliSala._tubo(st, asse, r, false, true)
+
+
+## La pila dei fogli, pareggiata, con sopra una paperella.
+func _pila(s: Node) -> void:
+	var dett := _dettagli(["det_foglio_1", "det_paperella"])
+	var foglio: Mesh
+	var papera: Mesh
+	for g in dett:
+		var me: Mesh = (g as MultiMeshInstance3D).multimesh.mesh if g is MultiMeshInstance3D else (g as MeshInstance3D).mesh
+		if String(g.name).begins_with("det_foglio"):
+			foglio = me
+		else:
+			papera = me
+	if foglio == null:
+		return
+	# il blocco: un parallelepipedo di carta, e sopra due fogli veri
+	var alto := 0.11
+	var blocco := MeshInstance3D.new()
+	blocco.name = "pila_di_fogli"
+	var bm := BoxMesh.new()
+	bm.size = Vector3(0.30, alto, 0.42)
+	blocco.mesh = bm
+	var m := StandardMaterial3D.new()
+	m.albedo_color = Color(0.62, 0.61, 0.56)
+	m.roughness = 0.95
+	blocco.material_override = m
+	_nuovi.add_child(blocco)
+	blocco.global_position = PILA + Vector3(0.0, alto * 0.5, 0.0)
+	var f := MeshInstance3D.new()
+	f.name = "primo_foglio"
+	f.mesh = foglio
+	_nuovi.add_child(f)
+	f.global_transform = Transform3D(Basis.from_scale(Vector3(0.82, 0.15, 1.2)), PILA + Vector3(0.0, alto, 0.0))
+	if papera:
+		var p := MeshInstance3D.new()
+		p.name = "paperella_fermacarte"
+		p.mesh = papera
+		_nuovi.add_child(p)
+		var k := 1.5
+		p.global_transform = Transform3D(Basis(Vector3.UP, PI * 0.75).scaled(Vector3.ONE * k), PILA + Vector3(0.0, alto + 0.0045 - papera.get_aabb().position.y * k, 0.0))
+
+
+# --- La piscina piena --------------------------------------------------------------------------
+
+func _riempi() -> void:
+	acqua = MeshInstance3D.new()
+	acqua.name = "PiscinaPiena"
+	var pm := PlaneMesh.new()
+	pm.size = Vector2(PISCINA.size.x - 0.02, PISCINA.end.y - RIVA + 0.45)
+	pm.subdivide_width = 6
+	pm.subdivide_depth = 8
+	acqua.mesh = pm
+	var m := ShaderMaterial.new()
+	m.shader = PIENA
+	acqua.material_override = m
+	acqua.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	acqua.gi_mode = GeometryInstance3D.GI_MODE_DISABLED
+	_nuovi.add_child(acqua)
+	acqua.global_position = Vector3(PISCINA.get_center().x, PELO, (PISCINA.end.y + RIVA - 0.45) * 0.5)
+	var c := get_node_or_null(campana)
+	if c:
+		c.call(&"aggiungi_specchio", m)
+	_riva()
+	_vara_la_flotta.call_deferred()
+	# la Polaroid che non avevi preso l'ha ripescata lei: sull'orlo, asciutta
+	var p := get_node_or_null(polaroid) as Node3D
+	if p and is_instance_valid(p) and p.is_inside_tree() and p.global_position.y < -0.3:
+		_sposta(p, Transform3D(Basis.IDENTITY, Vector3(1.2, 0.02, -13.75)))
+
+
+## L'acqua è sua: non ci si entra. Un muro invisibile basso lungo l'orlo, sul livello delle barriere come il cordone della vasca
+## (il getto passa, il giocatore no).
+func _riva() -> void:
+	var corpo := StaticBody3D.new()
+	corpo.name = "Riva"
+	corpo.collision_layer = Layers.BARRIERS
+	corpo.collision_mask = 0
+	var x0 := PISCINA.position.x
+	var x1 := PISCINA.end.x
+	var z1 := PISCINA.end.y
+	for b in [[Vector3((x0 + x1) * 0.5, 0.5, z1), Vector3(x1 - x0, 1.6, 0.1)], [Vector3((x0 + x1) * 0.5, 0.5, RIVA_MURO), Vector3(x1 - x0, 1.6, 0.1)],
+			[Vector3(x0, 0.5, (z1 + RIVA_MURO) * 0.5), Vector3(0.1, 1.6, z1 - RIVA_MURO)], [Vector3(x1, 0.5, (z1 + RIVA_MURO) * 0.5), Vector3(0.1, 1.6, z1 - RIVA_MURO)]]:
+		var f := CollisionShape3D.new()
+		var s := BoxShape3D.new()
+		s.size = b[1]
+		f.shape = s
+		corpo.add_child(f)
+		f.position = b[0]
+	_nuovi.add_child(corpo)
+
+
+func disfa() -> void:
+	fatto = false
+	for n in _prima:
+		if is_instance_valid(n):
+			(n as Node3D).global_transform = _prima[n]
+	_prima.clear()
+	for g in _spenti:
+		if is_instance_valid(g):
+			g.visible = true
+	_spenti.clear()
+	if _flotta and is_instance_valid(_flotta) and not _a_terra.is_empty():
+		for i in _a_terra.size():
+			_flotta.multimesh.set_instance_transform(i, _a_terra[i])
+		_flotta.set_meta(&"trasformazioni", _a_terra.duplicate())
+	_a_terra.clear()
+	_in_acqua.clear()
+	_flotta = null
+	if acqua:
+		var c := get_node_or_null(campana)
+		if c:
+			c.call(&"togli_specchio", acqua.material_override)
+		acqua = null
+	if _nuovi:
+		_nuovi.queue_free()
+		_nuovi = null
+
+
+## Le barchette in acqua dondolano col mare.
+func _process(delta: float) -> void:
+	if fatto and acqua != null and not _in_acqua.is_empty():
+		_t += delta * Nave.ritmo
+		_muovi_flotta()

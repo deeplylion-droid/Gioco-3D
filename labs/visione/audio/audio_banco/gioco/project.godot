@@ -1,0 +1,7 @@
+config_version=5
+[application]
+config/name="banco_gioco"
+config/features=PackedStringArray("4.7")
+[autoload]
+GameState="*res://game_state.gd"
+Audio="*res://addons/audio/audio.gd"

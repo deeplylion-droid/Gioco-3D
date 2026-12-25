@@ -1,0 +1,27 @@
+{
+ "scene": [
+  {"file": "res://assets/ambienti_interni/corridoio.gltf", "dove": [0, 0, 0]},
+  {"file": "res://assets/ambienti_interni/spogliatoi.gltf", "dove": [0, 0, 0]},
+  {"file": "res://assets/ambienti_interni/stanzino.gltf", "dove": [0, 0, 0]}
+ ],
+ "architettura": ["*_statico*"],
+ "pozze": ["acqua_pozz*"],
+ "sorgenti": {
+  "valvola_*": {"forza": 1.0, "ferro": 1.0, "largo": 0.09},
+  "emit_goccia_*": {"forza": 1.0, "ferro": 0.35, "largo": 0.12},
+  "sprinkler_*": {"forza": 0.35, "ferro": 0.6, "largo": 0.06, "asciutte": 0.5},
+  "doccia_*_rubinetto": {"forza": 0.5, "ferro": 0.5, "largo": 0.05},
+  "luce_emergenza_*": {"forza": 0.22, "ferro": 1.0, "largo": 0.045, "asciutte": 0.4}
+ },
+ "altre_sorgenti": [],
+ "passo": 0.10,
+ "volumi": {"corridoio": [[-0.4, -0.3, -2.9], [25.4, 3.0, 0.4]], "spogliatoi": [[2.6, -0.3, -20.9], [15.4, 3.4, -2.7]]},
+ "mani_quota": 0.85,
+ "mani": [
+  [[21.7, -2.6], [7.5, -2.6], [7.5, -2.95], [10.85, -2.95], [10.85, -7.9]],
+  [[11.0, -8.8], [11.0, -10.4], [14.9, -10.4], [14.9, -9.2]],
+  [[10.85, -8.8], [10.85, -11.2], [10.55, -11.2], [10.55, -20.6]]
+ ],
+ "stipiti": [[7.5, -2.6], [10.95, -7.9], [10.95, -8.8], [10.55, -15.4], [10.55, -16.4]],
+ "lei_da": [[5.6, 0.0, -13.6]]
+}

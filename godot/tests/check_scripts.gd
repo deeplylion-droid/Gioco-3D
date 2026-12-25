@@ -23,6 +23,15 @@ func _scan(dir_path: String) -> void:
 		var path := dir_path.path_join(f)
 		if path == get_script().resource_path:
 			continue
+		if f.ends_with(".gdshader"):
+			# (il motore dice «SHADER ERROR» nel registro: rosso per la CI, «vietato» in tools/ci/elenco/base.toml)
+			var sh := ResourceLoader.load(path) as Shader
+			if sh == null:
+				printerr("CHECK: non si carica: ", path)
+				_errors += 1
+			else:
+				RenderingServer.get_shader_parameter_list(sh.get_rid())
+			continue
 		if f.ends_with(".gd") or f.ends_with(".tscn") or f.ends_with(".tres"):
 			var res := ResourceLoader.load(path)
 			if res == null:

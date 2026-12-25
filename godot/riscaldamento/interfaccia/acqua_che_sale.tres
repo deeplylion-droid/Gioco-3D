@@ -1,0 +1,8 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://scripts/ui/acqua_che_sale.gdshader" id="1_unnc1"]
+
+[resource]
+resource_name = "campione"
+shader = ExtResource("1_unnc1")
+shader_parameter/livello = null

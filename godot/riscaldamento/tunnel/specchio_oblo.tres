@@ -1,0 +1,9 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://shaders/finale/specchio_oblo.gdshader" id="1_3nynh"]
+
+[resource]
+resource_name = "campione"
+render_priority = 0
+shader = ExtResource("1_3nynh")
+shader_parameter/quanto = null

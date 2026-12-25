@@ -28,9 +28,10 @@ const INFERMERIA_X := -1.1
 const SALA := "res://scripts/game/enigma_pozze.gd"
 ## L'arredo (tools/blender/stanza_pozze.py): collettore delle pompe, manometri, quadro, estintore, taniche, retino, secchio.
 const ARREDO := "res://assets/ambienti_tecnici/stanza_pozze/stanza_pozze.gltf"
-## L'ordine del checkpoint d'ingresso: lo stesso dell'ultimo dell'infermeria (14); quello a enigma risolto ha il 15, come
-## il magazzino (la serranda è il 16).
-const ORDINE := 14
+## L'ordine del checkpoint d'ingresso (dopo l'ultimo dell'infermeria, 140) e di quello a enigma risolto (prima del
+## magazzino, 150).
+const ORDINE := 145
+const ORDINE_RISOLTO := 148
 
 ## Costruzione un passo per fotogramma (vedi [method costruisci_a_pezzi]).
 var costruzione_a_pezzi := false
@@ -111,7 +112,24 @@ func _costruisci() -> void:
 	_checkpoint()
 	_enigma()
 	_forme()
+	if VetrataPozze.attiva:
+		await _pausa()
+		_vetrata()
+	# le cose delle altre squadre (innesti/LEGGIMI.md)
+	for passo: Callable in Innesti.passi(self, &"pozze"):
+		await _pausa()
+		passo.call()
 	costruita = true
+
+
+## «La vetrata»: la stanza prende la luce dalle pozze (VetrataPozze). Le plafoniere diventano Neon che muoiono coi colori.
+func _vetrata() -> void:
+	var pl: Array[Node3D] = []
+	# (l'ordine di chi resta: l'ultimo è quello a nord-ovest, verso la porta stagna)
+	for i in [1, 4, 2, 3]:
+		pl.append(get_node("Plafoniera%d" % i) as Node3D)
+	VetrataPozze.metti(self, get_node(^"EnigmaPozze") as EnigmaPozze, [mat_piastrelle, mat_piastrelle_pozza, mat_intonaco,
+			mat_soffitto, mat_grata, mat_cemento], pl, get_node_or_null(^"ArredoPozze") as Node3D)
 
 
 func _mat(base: String, tinta: Color, scala: float) -> StandardMaterial3D:
@@ -267,12 +285,19 @@ func _luci() -> void:
 	var i := 0
 	for x in [-2.0, 2.0]:
 		for z in [-1.8, 1.8]:
-			var pl := Node3D.new()
+			var pl: Node3D = Neon.new() if VetrataPozze.attiva else Node3D.new()
 			pl.name = "Plafoniera%d" % (i + 1)
 			pl.position = Vector3(x, ALTA, z)
-			add_child(pl)
 			_box(Vector3(0.22, 0.08, 1.3), Vector3(0, -0.04, 0), mat_acciaio, false, pl)
-			_box(Vector3(0.12, 0.03, 1.2), Vector3(0, -0.095, 0), mat_tubo, false, pl)
+			var tubo := _box(Vector3(0.12, 0.03, 1.2), Vector3(0, -0.095, 0), mat_tubo, false, pl)
+			if VetrataPozze.attiva:
+				# (Neon accende e spegne il materiale della mesh; la luce la fa VetrataPozze, due per quattro plafoniere)
+				tubo.material_override = null
+				tubo.mesh.surface_set_material(0, mat_tubo)
+				add_child(pl)
+				i += 1
+				continue
+			add_child(pl)
 			var o := OmniLight3D.new()
 			o.name = "Luce"
 			o.light_color = Color(0.97, 0.98, 1.0)
@@ -379,7 +404,7 @@ func _checkpoint() -> void:
 	n.add_child(ingresso)
 	var risolto := Checkpoint.new()
 	risolto.name = "CheckpointRisolto"
-	risolto.order = ORDINE + 1
+	risolto.order = ORDINE_RISOLTO
 	risolto.monitoring = false
 	risolto.position = Vector3(PORTA_X, 0, -MEZZA + 0.7)
 	var spawn2 := Marker3D.new()

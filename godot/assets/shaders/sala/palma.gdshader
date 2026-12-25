@@ -1,0 +1,31 @@
+// La palma di plastica: pende con la nave, tutta insieme, e trema appena quando il mare spinge.
+shader_type spatial;
+render_mode diffuse_burley, specular_schlick_ggx, cull_disabled;
+#include "res://addons/grafica/nave/nave_comune.gdshaderinc"
+uniform sampler2D tinta : source_color, filter_linear_mipmap_anisotropic, repeat_enable;
+uniform sampler2D orm : filter_linear_mipmap_anisotropic, repeat_enable;
+uniform sampler2D rilievo : hint_normal, filter_linear_mipmap_anisotropic, repeat_enable;
+void vertex() {
+	vec3 w = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
+	vec3 radice = MODEL_MATRIX[3].xyz;
+	float k = COLOR.r;
+	float fase = dot(radice.xz, vec2(0.37, 0.61));
+	vec2 g = nave_giu.xz * k * 2.6;
+	w.xz += g + 0.018 * k * k * sin(vec2(nave_moto.w * 2.3 + fase + w.y * 2.0, nave_moto.w * 1.9 + fase * 1.7 + w.x));
+	w.y -= dot(g, g) * 0.5;
+	VERTEX = (inverse(MODEL_MATRIX) * vec4(w, 1.0)).xyz;
+}
+void fragment() {
+	bool vaso = COLOR.b > 0.5;
+	vec3 t = texture(tinta, UV).rgb;
+	vec3 o = texture(orm, UV).rgb;
+	float sporco = nave_fbm3(UV * vec2(9.0, 5.0));
+	// plastica sbiadita, polvere bagnata; il vaso è cemento dipinto, scrostato
+	ALBEDO = vaso ? mix(vec3(0.10, 0.17, 0.18), vec3(0.20, 0.19, 0.17), smoothstep(0.45, 0.6, sporco)) * (0.6 + 0.5 * sporco) : t * vec3(0.62, 0.66, 0.60);
+	ROUGHNESS = vaso ? 0.7 : clamp(o.g * 0.8, 0.25, 1.0);
+	METALLIC = 0.0;
+	if (!vaso) {
+		NORMAL_MAP = texture(rilievo, UV).rgb;
+		BACKLIGHT = t * 0.35;
+	}
+}

@@ -20,6 +20,9 @@ const VIOLA := "viola"
 const TURCHESE := "turchese"
 const BIANCO_LATTE := "bianco_latte"
 
+## Acqua viva: la sua, quella che fa luce (LanternaViva). La chiave è "lei" e non "rosa", che è un colore delle pozze.
+const VIVA := "lei"
+
 ## I colori, approvati dall'utente il 18 ottobre e poi resi più saturi (sua richiesta: "i colori dei
 ## liquidi falli più saturi e meno trasparenti"). Il torbido resta scuro com'era. Poi quelli delle pozze.
 const COLORI := {
@@ -32,6 +35,7 @@ const COLORI := {
 	VIOLA: Color(0.5, 0.12, 0.85),
 	TURCHESE: Color(0.0, 0.78, 0.72),
 	BIANCO_LATTE: Color(0.94, 0.92, 0.84),
+	VIVA: Color(1.0, 0.2, 0.5),
 }
 ## Le tinte tra blu (0) e giallo (1), in base alla parte di giallo sul totale di giallo e blu: con
 ## 2 di giallo e 1 di blu viene il verde.
@@ -66,6 +70,22 @@ static func pura(pigmento: String) -> Dictionary:
 
 static func frazione(m: Dictionary, pigmento: String) -> float:
 	return float(m.get(pigmento, 0.0))
+
+
+## I litri di [param pigmento] in [param litri_totali] litri di questo miscuglio.
+static func litri(m: Dictionary, litri_totali: float, pigmento: String) -> float:
+	return frazione(m, pigmento) * maxf(litri_totali, 0.0)
+
+
+## Lo stesso miscuglio con [param litri_persi] litri di [param pigmento] tornati acqua chiara.
+static func schiarisci(m: Dictionary, litri_totali: float, pigmento: String, litri_persi: float) -> Dictionary:
+	var r := m.duplicate()
+	if litri_totali <= 0.000001 or not r.has(pigmento):
+		return r
+	r[pigmento] = float(r[pigmento]) - litri_persi / litri_totali
+	if float(r[pigmento]) < 0.0001:
+		r.erase(pigmento)
+	return r
 
 
 ## Quanta parte non è acqua chiara (0 = chiara, 1 = tutta colorata).

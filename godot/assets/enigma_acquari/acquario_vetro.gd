@@ -14,6 +14,9 @@ extends Node3D
 ## schiarisce verso l'acqua limpida.
 
 const VOLUME_SHADER := preload("res://assets/enigma_acquari/acqua_acquario.gdshader")
+## L'acqua viva (sala, 24 dicembre): stessi colori e stesse dosi, con la luce dentro. Indietro: AcquarioVetro.vivo = false.
+const VIVO_SHADER := preload("res://assets/shaders/sala/acquario_vivo.gdshader")
+static var vivo := false
 const VETRO_SHADER := preload("res://assets/enigma_acquari/vetro_acquario.gdshader")
 const STILI := {
 	"giallo": preload("res://assets/enigma_acquari/acqua_giallo.tres"),
@@ -106,7 +109,7 @@ func _costruisci() -> void:
 	_volume.position.y = s.y * 0.5
 	_volume.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	_vol_mat = ShaderMaterial.new()
-	_vol_mat.shader = VOLUME_SHADER
+	_vol_mat.shader = VIVO_SHADER if vivo else VOLUME_SHADER
 	_vol_mat.set_shader_parameter("box_size", s)
 	_vol_mat.set_shader_parameter("cylinder", true)
 	_volume.material_override = _vol_mat
