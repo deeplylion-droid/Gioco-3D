@@ -43,4 +43,5 @@ fi
 # pacchetto, e coprirebbero le versioni nuove. Si rimettono quelli di qui, poi la conversione rifà le stesse modifiche.
 git ls-files -m -z godot | xargs -0 -r git checkout -q --
 python3 tools/godot_vram_textures.py godot
+python3 tools/texture_comuni.py rinfresca || true   # l'elenco delle texture condivise vale all'importazione dei modelli
 exec bash tools/godot_importa.sh godot

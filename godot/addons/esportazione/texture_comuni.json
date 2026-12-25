@@ -1,0 +1,1050 @@
+{
+"res://assets/ambiente/dettagli/gltf/texture/acciaio_inox_nrm.jpg": [
+"res://assets/ambiente/sala/sala_architettura_acciaio_inox_nrm.jpg",
+"e19cf51e64e9eb9e872c3e7aaa257e24"
+],
+"res://assets/ambiente/dettagli/gltf/texture/acciaio_inox_orm.jpg": [
+"res://assets/ambiente/sala/sala_architettura_acciaio_inox_orm.jpg",
+"7ec1880094b41f9c96700a6bb8e25ed6"
+],
+"res://assets/ambiente/dettagli/gltf/texture/metallo_verniciato_nrm.jpg": [
+"res://assets/ambiente/sala/sala_architettura_metallo_verniciato_nrm.jpg",
+"0004dd270e4a88f7d96db79bcca9ec8b"
+],
+"res://assets/ambiente/dettagli/gltf/texture/metallo_verniciato_orm.jpg": [
+"res://assets/ambiente/sala/sala_architettura_metallo_verniciato_orm.jpg",
+"925e252e3fa243d7c67f5c0d809f12ca"
+],
+"res://assets/ambiente/dettagli/gltf/texture/piastrelle_bianche_nrm.jpg": [
+"res://assets/ambiente/sala/sala_architettura_piastrelle_bianche_nrm.jpg",
+"fabcbafc60cbd0c8644f0e63005d3874"
+],
+"res://assets/ambiente/dettagli/gltf/texture/piastrelle_bianche_orm.jpg": [
+"res://assets/ambiente/sala/sala_architettura_piastrelle_bianche_orm.jpg",
+"d5c0f0619c3ff1919e903ced9807c3f8"
+],
+"res://assets/ambiente/dettagli/gltf/texture/plastica_bianca_nrm.jpg": [
+"res://assets/ambiente/sala/sala_architettura_plastica_bianca_nrm.jpg",
+"7a0b22cac526449a8c90ed79a58ae139"
+],
+"res://assets/ambiente/dettagli/gltf/texture/plastica_bianca_orm.jpg": [
+"res://assets/ambiente/sala/sala_architettura_plastica_bianca_orm.jpg",
+"8d198519bb2767ff76f369749bb8eb2e"
+],
+"res://assets/ambiente/inseguimento/inseguimento_mobili_metallo_col.jpg": [
+"res://assets/ambiente/sala/sala_architettura_metallo_col.jpg",
+"827db8cace8cf14c372a152c48d16e5d"
+],
+"res://assets/ambiente/inseguimento/inseguimento_prop_cartello_pavimento_bagnato_0.jpg": [
+"res://assets/ambiente/sala/sala_oggetti_cartello_pavimento_bagnato_0.jpg",
+"041cec6f6976cd0115c6d7542d9bfc6e"
+],
+"res://assets/ambiente/inseguimento/inseguimento_prop_cartello_pavimento_bagnato_1.jpg": [
+"res://assets/ambiente/sala/sala_oggetti_cartello_pavimento_bagnato_1.jpg",
+"68c2071629b3b6a9b2315b6e2d366d4e"
+],
+"res://assets/ambiente/inseguimento/inseguimento_prop_cartello_pavimento_bagnato_2.jpg": [
+"res://assets/ambiente/sala/sala_oggetti_cartello_pavimento_bagnato_2.jpg",
+"5d2766061b0407e1064f6d6aad4ada74"
+],
+"res://assets/ambiente/inseguimento/inseguimento_prop_ciambella_gonfiabile_0.jpg": [
+"res://assets/ambiente/sala/sala_oggetti_ciambella_gonfiabile_0.jpg",
+"ce76a7a5627ea1eaaa09ea4de80e1c66"
+],
+"res://assets/ambiente/inseguimento/inseguimento_prop_ciambella_gonfiabile_1.jpg": [
+"res://assets/ambiente/sala/sala_oggetti_ciambella_gonfiabile_1.jpg",
+"297b87408863c964a97a28e7fca55d04"
+],
+"res://assets/ambiente/inseguimento/inseguimento_prop_ciambella_gonfiabile_2.jpg": [
+"res://assets/ambiente/sala/sala_oggetti_ciambella_gonfiabile_2.jpg",
+"af01940d98f8127fe07da0b4d4f3553a"
+],
+"res://assets/ambiente/inseguimento/inseguimento_prop_pallone_spiaggia_0.jpg": [
+"res://assets/ambiente/sala/sala_oggetti_pallone_spiaggia_0.jpg",
+"6bfb849fc501af4a4f25943838b427d5"
+],
+"res://assets/ambiente/inseguimento/inseguimento_prop_pallone_spiaggia_1.jpg": [
+"res://assets/ambiente/sala/sala_oggetti_pallone_spiaggia_1.jpg",
+"6a16c843f42d617dc40064e3c2acd45b"
+],
+"res://assets/ambiente/inseguimento/inseguimento_prop_pallone_spiaggia_2.jpg": [
+"res://assets/ambiente/sala/sala_oggetti_pallone_spiaggia_2.jpg",
+"eadef9108d5fb04ed31ce57fc94900fe"
+],
+"res://assets/ambiente/inseguimento/inseguimento_prop_paperella_gigante_0.jpg": [
+"res://assets/ambiente/sala/sala_oggetti_paperella_gigante_0.jpg",
+"459b3eb00bd44afa1decbd80d9f8af0f"
+],
+"res://assets/ambiente/inseguimento/inseguimento_prop_paperella_gigante_1.jpg": [
+"res://assets/ambiente/sala/sala_oggetti_paperella_gigante_1.jpg",
+"d01fe79b10e8c81070f97a13adc86bb2"
+],
+"res://assets/ambiente/inseguimento/inseguimento_prop_paperella_gigante_2.jpg": [
+"res://assets/ambiente/sala/sala_oggetti_paperella_gigante_2.jpg",
+"963b1481d81838bcd012f6a8afe6c994"
+],
+"res://assets/ambiente/inseguimento/inseguimento_prop_salvagente_nave_0.jpg": [
+"res://assets/ambiente/sala/sala_oggetti_salvagente_nave_0.jpg",
+"fec9b179a3b5112dcbafa45f835cd46c"
+],
+"res://assets/ambiente/inseguimento/inseguimento_prop_salvagente_nave_1.jpg": [
+"res://assets/ambiente/sala/sala_oggetti_salvagente_nave_1.jpg",
+"95a77c36c4a6420bf4a787d644ec6e2a"
+],
+"res://assets/ambiente/inseguimento/inseguimento_prop_salvagente_nave_2.jpg": [
+"res://assets/ambiente/sala/sala_oggetti_salvagente_nave_2.jpg",
+"d2a93c80f64f013cfb12e0ec69d918d5"
+],
+"res://assets/ambiente/inseguimento/inseguimento_struttura_cemento_col.jpg": [
+"res://assets/ambiente/sala/sala_architettura_cemento_col.jpg",
+"cee41539aa12647c7e4c574bb3adaa08"
+],
+"res://assets/ambiente/inseguimento/inseguimento_struttura_gioco_blu_col.jpg": [
+"res://assets/ambiente/sala/sala_vasca_centrale_gioco_blu_col.jpg",
+"98c45e43d83762abe2384e2f725420f9"
+],
+"res://assets/ambiente/inseguimento/inseguimento_struttura_gioco_giallo_col.jpg": [
+"res://assets/ambiente/sala/sala_vasca_centrale_gioco_giallo_col.jpg",
+"9d1cc2d6db02a278e84b1a6be1f19104"
+],
+"res://assets/ambiente/inseguimento/inseguimento_struttura_gioco_rosso_col.jpg": [
+"res://assets/ambiente/sala/sala_interattivi_gioco_rosso_col.jpg",
+"f233483a600ddfc8eb57198e3818714c"
+],
+"res://assets/ambiente/inseguimento/inseguimento_struttura_metallo_col.jpg": [
+"res://assets/ambiente/sala/sala_architettura_metallo_col.jpg",
+"827db8cace8cf14c372a152c48d16e5d"
+],
+"res://assets/ambiente/inseguimento/inseguimento_struttura_metallo_verniciato_nrm.jpg": [
+"res://assets/ambiente/inseguimento/inseguimento_mobili_metallo_verniciato_nrm.jpg",
+"0004dd270e4a88f7d96db79bcca9ec8b"
+],
+"res://assets/ambiente/inseguimento/inseguimento_struttura_metallo_verniciato_orm.jpg": [
+"res://assets/ambiente/inseguimento/inseguimento_mobili_metallo_verniciato_orm.jpg",
+"925e252e3fa243d7c67f5c0d809f12ca"
+],
+"res://assets/ambiente/inseguimento/inseguimento_struttura_pavimento_col.jpg": [
+"res://assets/ambiente/sala/sala_architettura_pavimento_col.jpg",
+"30d4b39d7888ccef576d9d6ce6ff0adc"
+],
+"res://assets/ambiente/inseguimento/inseguimento_struttura_portone_torre_col.jpg": [
+"res://assets/ambiente/sala/sala_interattivi_portone_torre_col.jpg",
+"af8eebf4c43871995362b1c1cc557654"
+],
+"res://assets/ambiente/inseguimento/inseguimento_struttura_strisce_col.jpg": [
+"res://assets/ambiente/sala/sala_interattivi_strisce_col.jpg",
+"8184d515c4d921bff4bea4fed87447bb"
+],
+"res://assets/ambiente/inseguimento/inseguimento_struttura_vasca_bimbi_col.jpg": [
+"res://assets/ambiente/sala/sala_area_bimbi_vasca_bimbi_col.jpg",
+"e9ba161b37ceab92716a450f2768c696"
+],
+"res://assets/ambiente/inseguimento/inseguimento_struttura_vasca_col.jpg": [
+"res://assets/ambiente/sala/sala_piscina_vasca_col.jpg",
+"7b54d74b4dd58c4fd01f6b9c0a5eaa2d"
+],
+"res://assets/ambiente/inseguimento/inseguimento_tubi_acciaio_inox_col.jpg": [
+"res://assets/ambiente/sala/sala_architettura_acciaio_inox_col.jpg",
+"b21081236fb495dab8515eb92b31f6e0"
+],
+"res://assets/ambiente/inseguimento/inseguimento_tubi_vetroresina_nrm.jpg": [
+"res://assets/ambiente/inseguimento/inseguimento_struttura_vetroresina_nrm.jpg",
+"c5b07b0753daaf2e5d259c700773bc7c"
+],
+"res://assets/ambiente/inseguimento/inseguimento_tubi_vetroresina_orm.jpg": [
+"res://assets/ambiente/inseguimento/inseguimento_struttura_vetroresina_orm.jpg",
+"5c89bdc5ebab6af5ac235acec61fa72e"
+],
+"res://assets/ambiente/sala/sala_area_bimbi_antiscivolo_nrm.jpg": [
+"res://assets/ambiente/sala/sala_architettura_antiscivolo_nrm.jpg",
+"9ec3c0d56ec5579dc06573ebc5896bed"
+],
+"res://assets/ambiente/sala/sala_area_bimbi_cemento_col.jpg": [
+"res://assets/ambiente/sala/sala_architettura_cemento_col.jpg",
+"cee41539aa12647c7e4c574bb3adaa08"
+],
+"res://assets/ambiente/sala/sala_area_bimbi_cemento_nrm.jpg": [
+"res://assets/ambiente/sala/sala_architettura_cemento_nrm.jpg",
+"e3b29bf1b3496a876ec3eef7f5cc926e"
+],
+"res://assets/ambiente/sala/sala_area_bimbi_cemento_orm.jpg": [
+"res://assets/ambiente/sala/sala_architettura_cemento_orm.jpg",
+"b8322eb81d0961feaa9c6312b62fba83"
+],
+"res://assets/ambiente/sala/sala_area_bimbi_metallo_verniciato_nrm.jpg": [
+"res://assets/ambiente/sala/sala_architettura_metallo_verniciato_nrm.jpg",
+"0004dd270e4a88f7d96db79bcca9ec8b"
+],
+"res://assets/ambiente/sala/sala_area_bimbi_metallo_verniciato_orm.jpg": [
+"res://assets/ambiente/sala/sala_architettura_metallo_verniciato_orm.jpg",
+"925e252e3fa243d7c67f5c0d809f12ca"
+],
+"res://assets/ambiente/sala/sala_area_bimbi_pavimento_col.jpg": [
+"res://assets/ambiente/sala/sala_architettura_pavimento_col.jpg",
+"30d4b39d7888ccef576d9d6ce6ff0adc"
+],
+"res://assets/ambiente/sala/sala_area_bimbi_pavimento_orm.jpg": [
+"res://assets/ambiente/sala/sala_architettura_pavimento_orm.jpg",
+"077508ecbfd03208c88555794beeaf44"
+],
+"res://assets/ambiente/sala/sala_area_bimbi_piastrelle_bianche_nrm.jpg": [
+"res://assets/ambiente/sala/sala_architettura_piastrelle_bianche_nrm.jpg",
+"fabcbafc60cbd0c8644f0e63005d3874"
+],
+"res://assets/ambiente/sala/sala_area_bimbi_piastrelle_bianche_orm.jpg": [
+"res://assets/ambiente/sala/sala_architettura_piastrelle_bianche_orm.jpg",
+"d5c0f0619c3ff1919e903ced9807c3f8"
+],
+"res://assets/ambiente/sala/sala_cupola_ferro_cupola_col.jpg": [
+"res://assets/ambiente/sala/sala_architettura_ferro_cupola_col.jpg",
+"c34fc73d222ea2bc6fbce8df6446da76"
+],
+"res://assets/ambiente/sala/sala_cupola_metallo_verniciato_nrm.jpg": [
+"res://assets/ambiente/sala/sala_architettura_metallo_verniciato_nrm.jpg",
+"0004dd270e4a88f7d96db79bcca9ec8b"
+],
+"res://assets/ambiente/sala/sala_cupola_metallo_verniciato_orm.jpg": [
+"res://assets/ambiente/sala/sala_architettura_metallo_verniciato_orm.jpg",
+"925e252e3fa243d7c67f5c0d809f12ca"
+],
+"res://assets/ambiente/sala/sala_interattivi_acciaio_inox_col.jpg": [
+"res://assets/ambiente/sala/sala_architettura_acciaio_inox_col.jpg",
+"b21081236fb495dab8515eb92b31f6e0"
+],
+"res://assets/ambiente/sala/sala_interattivi_acciaio_inox_nrm.jpg": [
+"res://assets/ambiente/sala/sala_architettura_acciaio_inox_nrm.jpg",
+"e19cf51e64e9eb9e872c3e7aaa257e24"
+],
+"res://assets/ambiente/sala/sala_interattivi_acciaio_inox_orm.jpg": [
+"res://assets/ambiente/sala/sala_architettura_acciaio_inox_orm.jpg",
+"7ec1880094b41f9c96700a6bb8e25ed6"
+],
+"res://assets/ambiente/sala/sala_interattivi_metallo_verniciato_nrm.jpg": [
+"res://assets/ambiente/sala/sala_architettura_metallo_verniciato_nrm.jpg",
+"0004dd270e4a88f7d96db79bcca9ec8b"
+],
+"res://assets/ambiente/sala/sala_interattivi_metallo_verniciato_orm.jpg": [
+"res://assets/ambiente/sala/sala_architettura_metallo_verniciato_orm.jpg",
+"925e252e3fa243d7c67f5c0d809f12ca"
+],
+"res://assets/ambiente/sala/sala_interattivi_torre_col.jpg": [
+"res://assets/ambiente/sala/sala_area_bimbi_torre_col.jpg",
+"20c8ecf702fdae0d6722cf0b526252ab"
+],
+"res://assets/ambiente/sala/sala_piscina_acciaio_inox_col.jpg": [
+"res://assets/ambiente/sala/sala_architettura_acciaio_inox_col.jpg",
+"b21081236fb495dab8515eb92b31f6e0"
+],
+"res://assets/ambiente/sala/sala_piscina_acciaio_inox_nrm.jpg": [
+"res://assets/ambiente/sala/sala_architettura_acciaio_inox_nrm.jpg",
+"e19cf51e64e9eb9e872c3e7aaa257e24"
+],
+"res://assets/ambiente/sala/sala_piscina_acciaio_inox_orm.jpg": [
+"res://assets/ambiente/sala/sala_architettura_acciaio_inox_orm.jpg",
+"7ec1880094b41f9c96700a6bb8e25ed6"
+],
+"res://assets/ambiente/sala/sala_piscina_bordo_col.jpg": [
+"res://assets/ambiente/sala/sala_architettura_bordo_col.jpg",
+"637436f0a4d0a5be0455fab7922a1497"
+],
+"res://assets/ambiente/sala/sala_piscina_metallo_verniciato_nrm.jpg": [
+"res://assets/ambiente/sala/sala_architettura_metallo_verniciato_nrm.jpg",
+"0004dd270e4a88f7d96db79bcca9ec8b"
+],
+"res://assets/ambiente/sala/sala_piscina_metallo_verniciato_orm.jpg": [
+"res://assets/ambiente/sala/sala_architettura_metallo_verniciato_orm.jpg",
+"925e252e3fa243d7c67f5c0d809f12ca"
+],
+"res://assets/ambiente/sala/sala_piscina_piastrelle_bianche_nrm.jpg": [
+"res://assets/ambiente/sala/sala_architettura_piastrelle_bianche_nrm.jpg",
+"fabcbafc60cbd0c8644f0e63005d3874"
+],
+"res://assets/ambiente/sala/sala_piscina_piastrelle_bianche_orm.jpg": [
+"res://assets/ambiente/sala/sala_architettura_piastrelle_bianche_orm.jpg",
+"d5c0f0619c3ff1919e903ced9807c3f8"
+],
+"res://assets/ambiente/sala/sala_piscina_piastrelle_turchesi_nrm.jpg": [
+"res://assets/ambiente/sala/sala_area_bimbi_piastrelle_turchesi_nrm.jpg",
+"426c712fdc7ac6ffce0ce369b4daf61f"
+],
+"res://assets/ambiente/sala/sala_piscina_piastrelle_turchesi_orm.jpg": [
+"res://assets/ambiente/sala/sala_area_bimbi_piastrelle_turchesi_orm.jpg",
+"347b5aae5287f926f9dfd4831b902b27"
+],
+"res://assets/ambiente/sala/sala_piscina_plastica_bianca_col.jpg": [
+"res://assets/ambiente/sala/sala_architettura_plastica_bianca_col.jpg",
+"b0267ac75fe4dbcae348acb54c119934"
+],
+"res://assets/ambiente/sala/sala_piscina_plastica_bianca_nrm.jpg": [
+"res://assets/ambiente/sala/sala_architettura_plastica_bianca_nrm.jpg",
+"7a0b22cac526449a8c90ed79a58ae139"
+],
+"res://assets/ambiente/sala/sala_piscina_plastica_bianca_orm.jpg": [
+"res://assets/ambiente/sala/sala_architettura_plastica_bianca_orm.jpg",
+"8d198519bb2767ff76f369749bb8eb2e"
+],
+"res://assets/ambiente/sala/sala_piscina_torre_col.jpg": [
+"res://assets/ambiente/sala/sala_area_bimbi_torre_col.jpg",
+"20c8ecf702fdae0d6722cf0b526252ab"
+],
+"res://assets/ambiente/sala/sala_torre_scivoli_bordo_col.jpg": [
+"res://assets/ambiente/sala/sala_architettura_bordo_col.jpg",
+"637436f0a4d0a5be0455fab7922a1497"
+],
+"res://assets/ambiente/sala/sala_torre_scivoli_piastrelle_bianche_nrm.jpg": [
+"res://assets/ambiente/sala/sala_architettura_piastrelle_bianche_nrm.jpg",
+"fabcbafc60cbd0c8644f0e63005d3874"
+],
+"res://assets/ambiente/sala/sala_torre_scivoli_piastrelle_bianche_orm.jpg": [
+"res://assets/ambiente/sala/sala_architettura_piastrelle_bianche_orm.jpg",
+"d5c0f0619c3ff1919e903ced9807c3f8"
+],
+"res://assets/ambiente/sala/sala_torre_scivoli_piastrelle_turchesi_nrm.jpg": [
+"res://assets/ambiente/sala/sala_area_bimbi_piastrelle_turchesi_nrm.jpg",
+"426c712fdc7ac6ffce0ce369b4daf61f"
+],
+"res://assets/ambiente/sala/sala_torre_scivoli_piastrelle_turchesi_orm.jpg": [
+"res://assets/ambiente/sala/sala_area_bimbi_piastrelle_turchesi_orm.jpg",
+"347b5aae5287f926f9dfd4831b902b27"
+],
+"res://assets/ambiente/sala/sala_torre_scivoli_plastica_bianca_col.jpg": [
+"res://assets/ambiente/sala/sala_architettura_plastica_bianca_col.jpg",
+"b0267ac75fe4dbcae348acb54c119934"
+],
+"res://assets/ambiente/sala/sala_torre_scivoli_plastica_bianca_nrm.jpg": [
+"res://assets/ambiente/sala/sala_architettura_plastica_bianca_nrm.jpg",
+"7a0b22cac526449a8c90ed79a58ae139"
+],
+"res://assets/ambiente/sala/sala_torre_scivoli_plastica_bianca_orm.jpg": [
+"res://assets/ambiente/sala/sala_architettura_plastica_bianca_orm.jpg",
+"8d198519bb2767ff76f369749bb8eb2e"
+],
+"res://assets/ambiente/sala/sala_torre_scivoli_vasca_col.jpg": [
+"res://assets/ambiente/sala/sala_piscina_vasca_col.jpg",
+"7b54d74b4dd58c4fd01f6b9c0a5eaa2d"
+],
+"res://assets/ambiente/sala/sala_vasca_centrale_acciaio_inox_col.jpg": [
+"res://assets/ambiente/sala/sala_architettura_acciaio_inox_col.jpg",
+"b21081236fb495dab8515eb92b31f6e0"
+],
+"res://assets/ambiente/sala/sala_vasca_centrale_acciaio_inox_nrm.jpg": [
+"res://assets/ambiente/sala/sala_architettura_acciaio_inox_nrm.jpg",
+"e19cf51e64e9eb9e872c3e7aaa257e24"
+],
+"res://assets/ambiente/sala/sala_vasca_centrale_acciaio_inox_orm.jpg": [
+"res://assets/ambiente/sala/sala_architettura_acciaio_inox_orm.jpg",
+"7ec1880094b41f9c96700a6bb8e25ed6"
+],
+"res://assets/ambiente/sala/sala_vasca_centrale_ciambella_gonfiabile_0.jpg": [
+"res://assets/ambiente/sala/sala_oggetti_ciambella_gonfiabile_0.jpg",
+"ce76a7a5627ea1eaaa09ea4de80e1c66"
+],
+"res://assets/ambiente/sala/sala_vasca_centrale_ciambella_gonfiabile_1.jpg": [
+"res://assets/ambiente/sala/sala_oggetti_ciambella_gonfiabile_1.jpg",
+"297b87408863c964a97a28e7fca55d04"
+],
+"res://assets/ambiente/sala/sala_vasca_centrale_ciambella_gonfiabile_2.jpg": [
+"res://assets/ambiente/sala/sala_oggetti_ciambella_gonfiabile_2.jpg",
+"af01940d98f8127fe07da0b4d4f3553a"
+],
+"res://assets/ambiente/sala/sala_vasca_centrale_gioco_rosso_col.jpg": [
+"res://assets/ambiente/sala/sala_interattivi_gioco_rosso_col.jpg",
+"f233483a600ddfc8eb57198e3818714c"
+],
+"res://assets/ambiente/sala/sala_vasca_centrale_metallo_verniciato_nrm.jpg": [
+"res://assets/ambiente/sala/sala_architettura_metallo_verniciato_nrm.jpg",
+"0004dd270e4a88f7d96db79bcca9ec8b"
+],
+"res://assets/ambiente/sala/sala_vasca_centrale_metallo_verniciato_orm.jpg": [
+"res://assets/ambiente/sala/sala_architettura_metallo_verniciato_orm.jpg",
+"925e252e3fa243d7c67f5c0d809f12ca"
+],
+"res://assets/ambiente/sala/sala_vasca_centrale_orsacchiotto_grande_0.jpg": [
+"res://assets/ambiente/sala/sala_oggetti_orsacchiotto_grande_0.jpg",
+"43ffbffaefb42fb5fc77b12e1b9bcab8"
+],
+"res://assets/ambiente/sala/sala_vasca_centrale_orsacchiotto_grande_1.jpg": [
+"res://assets/ambiente/sala/sala_oggetti_orsacchiotto_grande_1.jpg",
+"6fe57410d6ef6385a4d7c2aa2a9b15fe"
+],
+"res://assets/ambiente/sala/sala_vasca_centrale_orsacchiotto_grande_2.jpg": [
+"res://assets/ambiente/sala/sala_oggetti_orsacchiotto_grande_2.jpg",
+"4d00bc9daad8a0b6ada8234eb84482a6"
+],
+"res://assets/ambiente/sala/sala_vasca_centrale_ottone_col.jpg": [
+"res://assets/ambiente/sala/sala_architettura_ottone_col.jpg",
+"7342d2e0dc6eb1cabaf1766a6f932409"
+],
+"res://assets/ambiente/sala/sala_vasca_centrale_ottone_nrm.jpg": [
+"res://assets/ambiente/sala/sala_architettura_ottone_nrm.jpg",
+"6caca5295adea88bd63aa7487348e38d"
+],
+"res://assets/ambiente/sala/sala_vasca_centrale_ottone_orm.jpg": [
+"res://assets/ambiente/sala/sala_architettura_ottone_orm.jpg",
+"36bab317512a9d6c94e9883862ee99c4"
+],
+"res://assets/ambiente/sala/sala_vasca_centrale_pallone_spiaggia_0.jpg": [
+"res://assets/ambiente/sala/sala_oggetti_pallone_spiaggia_0.jpg",
+"6bfb849fc501af4a4f25943838b427d5"
+],
+"res://assets/ambiente/sala/sala_vasca_centrale_pallone_spiaggia_1.jpg": [
+"res://assets/ambiente/sala/sala_oggetti_pallone_spiaggia_1.jpg",
+"6a16c843f42d617dc40064e3c2acd45b"
+],
+"res://assets/ambiente/sala/sala_vasca_centrale_pallone_spiaggia_2.jpg": [
+"res://assets/ambiente/sala/sala_oggetti_pallone_spiaggia_2.jpg",
+"eadef9108d5fb04ed31ce57fc94900fe"
+],
+"res://assets/ambiente/sala/sala_vasca_centrale_paperella_gigante_0.jpg": [
+"res://assets/ambiente/sala/sala_oggetti_paperella_gigante_0.jpg",
+"459b3eb00bd44afa1decbd80d9f8af0f"
+],
+"res://assets/ambiente/sala/sala_vasca_centrale_paperella_gigante_1.jpg": [
+"res://assets/ambiente/sala/sala_oggetti_paperella_gigante_1.jpg",
+"d01fe79b10e8c81070f97a13adc86bb2"
+],
+"res://assets/ambiente/sala/sala_vasca_centrale_paperella_gigante_2.jpg": [
+"res://assets/ambiente/sala/sala_oggetti_paperella_gigante_2.jpg",
+"963b1481d81838bcd012f6a8afe6c994"
+],
+"res://assets/ambiente/sala/sala_vasca_centrale_piastrelle_bianche_nrm.jpg": [
+"res://assets/ambiente/sala/sala_architettura_piastrelle_bianche_nrm.jpg",
+"fabcbafc60cbd0c8644f0e63005d3874"
+],
+"res://assets/ambiente/sala/sala_vasca_centrale_piastrelle_bianche_orm.jpg": [
+"res://assets/ambiente/sala/sala_architettura_piastrelle_bianche_orm.jpg",
+"d5c0f0619c3ff1919e903ced9807c3f8"
+],
+"res://assets/ambiente/sala/sala_vasca_centrale_piastrelle_turchesi_nrm.jpg": [
+"res://assets/ambiente/sala/sala_area_bimbi_piastrelle_turchesi_nrm.jpg",
+"426c712fdc7ac6ffce0ce369b4daf61f"
+],
+"res://assets/ambiente/sala/sala_vasca_centrale_piastrelle_turchesi_orm.jpg": [
+"res://assets/ambiente/sala/sala_area_bimbi_piastrelle_turchesi_orm.jpg",
+"347b5aae5287f926f9dfd4831b902b27"
+],
+"res://assets/ambiente/sala/sala_vasca_centrale_salvagente_nave_0.jpg": [
+"res://assets/ambiente/sala/sala_oggetti_salvagente_nave_0.jpg",
+"fec9b179a3b5112dcbafa45f835cd46c"
+],
+"res://assets/ambiente/sala/sala_vasca_centrale_salvagente_nave_1.jpg": [
+"res://assets/ambiente/sala/sala_oggetti_salvagente_nave_1.jpg",
+"95a77c36c4a6420bf4a787d644ec6e2a"
+],
+"res://assets/ambiente/sala/sala_vasca_centrale_salvagente_nave_2.jpg": [
+"res://assets/ambiente/sala/sala_oggetti_salvagente_nave_2.jpg",
+"d2a93c80f64f013cfb12e0ec69d918d5"
+],
+"res://assets/ambiente/sala/sala_vasca_centrale_vasca_col.jpg": [
+"res://assets/ambiente/sala/sala_piscina_vasca_col.jpg",
+"7b54d74b4dd58c4fd01f6b9c0a5eaa2d"
+],
+"res://assets/ambiente/torre/torre_prop_cartello_pavimento_bagnato_0.jpg": [
+"res://assets/ambiente/sala/sala_oggetti_cartello_pavimento_bagnato_0.jpg",
+"041cec6f6976cd0115c6d7542d9bfc6e"
+],
+"res://assets/ambiente/torre/torre_prop_cartello_pavimento_bagnato_1.jpg": [
+"res://assets/ambiente/sala/sala_oggetti_cartello_pavimento_bagnato_1.jpg",
+"68c2071629b3b6a9b2315b6e2d366d4e"
+],
+"res://assets/ambiente/torre/torre_prop_cartello_pavimento_bagnato_2.jpg": [
+"res://assets/ambiente/sala/sala_oggetti_cartello_pavimento_bagnato_2.jpg",
+"5d2766061b0407e1064f6d6aad4ada74"
+],
+"res://assets/ambiente/torre/torre_prop_cartellone_p1_col.jpg": [
+"res://assets/ambiente/sala/sala_architettura_cartellone_p1_col.jpg",
+"3514bdd7e21ca93750b79a0bfb03bb1a"
+],
+"res://assets/ambiente/torre/torre_prop_cartellone_p2_col.jpg": [
+"res://assets/ambiente/sala/sala_architettura_cartellone_p2_col.jpg",
+"979c796f8ecf5c2197093aaaef19e6df"
+],
+"res://assets/ambiente/torre/torre_prop_cartellone_p3_col.jpg": [
+"res://assets/ambiente/sala/sala_architettura_cartellone_p3_col.jpg",
+"e3fdf8281c35c7c6e20126fd5ece407e"
+],
+"res://assets/ambiente/torre/torre_prop_cestino_pesce_0.jpg": [
+"res://assets/ambiente/sala/sala_oggetti_cestino_pesce_0.jpg",
+"8902db60860e436e50e6cfbf6318910a"
+],
+"res://assets/ambiente/torre/torre_prop_cestino_pesce_1.jpg": [
+"res://assets/ambiente/sala/sala_oggetti_cestino_pesce_1.jpg",
+"ea13d2dc062532f2d8ad79c00d0c971d"
+],
+"res://assets/ambiente/torre/torre_prop_cestino_pesce_2.jpg": [
+"res://assets/ambiente/sala/sala_oggetti_cestino_pesce_2.jpg",
+"ae906ccdbf48933f90382ae9d122e22b"
+],
+"res://assets/ambiente/torre/torre_prop_ciambella_gonfiabile_0.jpg": [
+"res://assets/ambiente/sala/sala_oggetti_ciambella_gonfiabile_0.jpg",
+"ce76a7a5627ea1eaaa09ea4de80e1c66"
+],
+"res://assets/ambiente/torre/torre_prop_ciambella_gonfiabile_1.jpg": [
+"res://assets/ambiente/sala/sala_oggetti_ciambella_gonfiabile_1.jpg",
+"297b87408863c964a97a28e7fca55d04"
+],
+"res://assets/ambiente/torre/torre_prop_ciambella_gonfiabile_2.jpg": [
+"res://assets/ambiente/sala/sala_oggetti_ciambella_gonfiabile_2.jpg",
+"af01940d98f8127fe07da0b4d4f3553a"
+],
+"res://assets/ambiente/torre/torre_prop_delfino_gonfiabile_sgonfio_0.jpg": [
+"res://assets/ambiente/sala/sala_oggetti_delfino_gonfiabile_sgonfio_0.jpg",
+"a515e07d90965c46215605f7ead15806"
+],
+"res://assets/ambiente/torre/torre_prop_delfino_gonfiabile_sgonfio_1.jpg": [
+"res://assets/ambiente/sala/sala_oggetti_delfino_gonfiabile_sgonfio_1.jpg",
+"a087ed67f7ea0998abfce644b9e2c11a"
+],
+"res://assets/ambiente/torre/torre_prop_delfino_gonfiabile_sgonfio_2.jpg": [
+"res://assets/ambiente/sala/sala_oggetti_delfino_gonfiabile_sgonfio_2.jpg",
+"e74351fa2fd53384cc001f61b96c9915"
+],
+"res://assets/ambiente/torre/torre_prop_lettino_plastica_0.jpg": [
+"res://assets/ambiente/sala/sala_oggetti_lettino_plastica_0.jpg",
+"c7ad7586358539146171641db5d772fd"
+],
+"res://assets/ambiente/torre/torre_prop_lettino_plastica_1.jpg": [
+"res://assets/ambiente/sala/sala_oggetti_lettino_plastica_1.jpg",
+"da5e6227d215907e6b14b1dc652a3359"
+],
+"res://assets/ambiente/torre/torre_prop_lettino_plastica_2.jpg": [
+"res://assets/ambiente/sala/sala_oggetti_lettino_plastica_2.jpg",
+"e49c1119e30217973e9507448bfe54c1"
+],
+"res://assets/ambiente/torre/torre_prop_metallo_col.jpg": [
+"res://assets/ambiente/sala/sala_architettura_metallo_col.jpg",
+"827db8cace8cf14c372a152c48d16e5d"
+],
+"res://assets/ambiente/torre/torre_prop_metallo_verniciato_nrm.jpg": [
+"res://assets/ambiente/sala/sala_architettura_metallo_verniciato_nrm.jpg",
+"0004dd270e4a88f7d96db79bcca9ec8b"
+],
+"res://assets/ambiente/torre/torre_prop_metallo_verniciato_orm.jpg": [
+"res://assets/ambiente/sala/sala_architettura_metallo_verniciato_orm.jpg",
+"925e252e3fa243d7c67f5c0d809f12ca"
+],
+"res://assets/ambiente/torre/torre_prop_orsacchiotto_grande_0.jpg": [
+"res://assets/ambiente/sala/sala_oggetti_orsacchiotto_grande_0.jpg",
+"43ffbffaefb42fb5fc77b12e1b9bcab8"
+],
+"res://assets/ambiente/torre/torre_prop_orsacchiotto_grande_1.jpg": [
+"res://assets/ambiente/sala/sala_oggetti_orsacchiotto_grande_1.jpg",
+"6fe57410d6ef6385a4d7c2aa2a9b15fe"
+],
+"res://assets/ambiente/torre/torre_prop_orsacchiotto_grande_2.jpg": [
+"res://assets/ambiente/sala/sala_oggetti_orsacchiotto_grande_2.jpg",
+"4d00bc9daad8a0b6ada8234eb84482a6"
+],
+"res://assets/ambiente/torre/torre_prop_pallone_spiaggia_0.jpg": [
+"res://assets/ambiente/sala/sala_oggetti_pallone_spiaggia_0.jpg",
+"6bfb849fc501af4a4f25943838b427d5"
+],
+"res://assets/ambiente/torre/torre_prop_pallone_spiaggia_1.jpg": [
+"res://assets/ambiente/sala/sala_oggetti_pallone_spiaggia_1.jpg",
+"6a16c843f42d617dc40064e3c2acd45b"
+],
+"res://assets/ambiente/torre/torre_prop_pallone_spiaggia_2.jpg": [
+"res://assets/ambiente/sala/sala_oggetti_pallone_spiaggia_2.jpg",
+"eadef9108d5fb04ed31ce57fc94900fe"
+],
+"res://assets/ambiente/torre/torre_prop_paperella_gigante_0.jpg": [
+"res://assets/ambiente/sala/sala_oggetti_paperella_gigante_0.jpg",
+"459b3eb00bd44afa1decbd80d9f8af0f"
+],
+"res://assets/ambiente/torre/torre_prop_paperella_gigante_1.jpg": [
+"res://assets/ambiente/sala/sala_oggetti_paperella_gigante_1.jpg",
+"d01fe79b10e8c81070f97a13adc86bb2"
+],
+"res://assets/ambiente/torre/torre_prop_paperella_gigante_2.jpg": [
+"res://assets/ambiente/sala/sala_oggetti_paperella_gigante_2.jpg",
+"963b1481d81838bcd012f6a8afe6c994"
+],
+"res://assets/ambiente/torre/torre_prop_salvagente_nave_0.jpg": [
+"res://assets/ambiente/sala/sala_oggetti_salvagente_nave_0.jpg",
+"fec9b179a3b5112dcbafa45f835cd46c"
+],
+"res://assets/ambiente/torre/torre_prop_salvagente_nave_1.jpg": [
+"res://assets/ambiente/sala/sala_oggetti_salvagente_nave_1.jpg",
+"95a77c36c4a6420bf4a787d644ec6e2a"
+],
+"res://assets/ambiente/torre/torre_prop_salvagente_nave_2.jpg": [
+"res://assets/ambiente/sala/sala_oggetti_salvagente_nave_2.jpg",
+"d2a93c80f64f013cfb12e0ec69d918d5"
+],
+"res://assets/ambiente/torre/torre_prop_sedia_bagnino_0.jpg": [
+"res://assets/ambiente/sala/sala_oggetti_sedia_bagnino_0.jpg",
+"cbc78c4a5dfc5107c960fe360dd1cb16"
+],
+"res://assets/ambiente/torre/torre_prop_sedia_bagnino_1.jpg": [
+"res://assets/ambiente/sala/sala_oggetti_sedia_bagnino_1.jpg",
+"80c15525a74732e396e0321c8867d862"
+],
+"res://assets/ambiente/torre/torre_prop_sedia_bagnino_2.jpg": [
+"res://assets/ambiente/sala/sala_oggetti_sedia_bagnino_2.jpg",
+"2f3b69414c497026c56d5fb51f265153"
+],
+"res://assets/ambiente/torre/torre_prop_tubi_galleggianti_0.jpg": [
+"res://assets/ambiente/sala/sala_oggetti_tubi_galleggianti_0.jpg",
+"5c12ad3d3c9232ef844bea6516a3459e"
+],
+"res://assets/ambiente/torre/torre_prop_tubi_galleggianti_1.jpg": [
+"res://assets/ambiente/sala/sala_oggetti_tubi_galleggianti_1.jpg",
+"aa6fc09228d1ade5eedaf13d5c3de776"
+],
+"res://assets/ambiente/torre/torre_prop_tubi_galleggianti_2.jpg": [
+"res://assets/ambiente/sala/sala_oggetti_tubi_galleggianti_2.jpg",
+"a1e1f1ae026e7bed670742abe0de3a1d"
+],
+"res://assets/ambiente/torre/torre_scivoli_acciaio_inox_col.jpg": [
+"res://assets/ambiente/sala/sala_architettura_acciaio_inox_col.jpg",
+"b21081236fb495dab8515eb92b31f6e0"
+],
+"res://assets/ambiente/torre/torre_scivoli_acciaio_inox_nrm.jpg": [
+"res://assets/ambiente/sala/sala_architettura_acciaio_inox_nrm.jpg",
+"e19cf51e64e9eb9e872c3e7aaa257e24"
+],
+"res://assets/ambiente/torre/torre_scivoli_acciaio_inox_orm.jpg": [
+"res://assets/ambiente/sala/sala_architettura_acciaio_inox_orm.jpg",
+"7ec1880094b41f9c96700a6bb8e25ed6"
+],
+"res://assets/ambiente/torre/torre_scivoli_metallo_col.jpg": [
+"res://assets/ambiente/sala/sala_architettura_metallo_col.jpg",
+"827db8cace8cf14c372a152c48d16e5d"
+],
+"res://assets/ambiente/torre/torre_scivoli_metallo_verniciato_nrm.jpg": [
+"res://assets/ambiente/sala/sala_architettura_metallo_verniciato_nrm.jpg",
+"0004dd270e4a88f7d96db79bcca9ec8b"
+],
+"res://assets/ambiente/torre/torre_scivoli_metallo_verniciato_orm.jpg": [
+"res://assets/ambiente/sala/sala_architettura_metallo_verniciato_orm.jpg",
+"925e252e3fa243d7c67f5c0d809f12ca"
+],
+"res://assets/ambiente/torre/torre_scivoli_tsc_arancio_col.jpg": [
+"res://assets/ambiente/inseguimento/inseguimento_tubi_tsc_arancio_col.jpg",
+"d7a536a49207ffa508d8ea452090bb74"
+],
+"res://assets/ambiente/torre/torre_scivoli_tsc_bianco_col.jpg": [
+"res://assets/ambiente/inseguimento/inseguimento_tubi_tsc_bianco_col.jpg",
+"0c8eb26c9734178232adb79809a4622a"
+],
+"res://assets/ambiente/torre/torre_scivoli_tsc_giallo_col.jpg": [
+"res://assets/ambiente/inseguimento/inseguimento_tubi_tsc_giallo_col.jpg",
+"2faa3466452aca4fd9fe843d15b044e0"
+],
+"res://assets/ambiente/torre/torre_scivoli_tsc_rosa_col.jpg": [
+"res://assets/ambiente/inseguimento/inseguimento_tubi_tsc_rosa_col.jpg",
+"f956b923dbcfc957aec0e2c4e5c4d072"
+],
+"res://assets/ambiente/torre/torre_scivoli_tsc_rosso_col.jpg": [
+"res://assets/ambiente/inseguimento/inseguimento_tubi_tsc_rosso_col.jpg",
+"bc434af5f2710c70ab45decd3415a5d0"
+],
+"res://assets/ambiente/torre/torre_scivoli_tsc_turchese_col.jpg": [
+"res://assets/ambiente/inseguimento/inseguimento_tubi_tsc_turchese_col.jpg",
+"82d0b502c29248f0cf5479ab9f7d9ab4"
+],
+"res://assets/ambiente/torre/torre_scivoli_tsc_viola_col.jpg": [
+"res://assets/ambiente/inseguimento/inseguimento_tubi_tsc_viola_col.jpg",
+"319564e462814ffb128fa392218d3d4e"
+],
+"res://assets/ambiente/torre/torre_scivoli_vetroresina_nrm.jpg": [
+"res://assets/ambiente/sala/sala_vasca_centrale_vetroresina_nrm.jpg",
+"c5b07b0753daaf2e5d259c700773bc7c"
+],
+"res://assets/ambiente/torre/torre_scivoli_vetroresina_orm.jpg": [
+"res://assets/ambiente/sala/sala_vasca_centrale_vetroresina_orm.jpg",
+"5c89bdc5ebab6af5ac235acec61fa72e"
+],
+"res://assets/ambiente/torre/torre_struttura_acciaio_inox_col.jpg": [
+"res://assets/ambiente/sala/sala_architettura_acciaio_inox_col.jpg",
+"b21081236fb495dab8515eb92b31f6e0"
+],
+"res://assets/ambiente/torre/torre_struttura_acciaio_inox_nrm.jpg": [
+"res://assets/ambiente/sala/sala_architettura_acciaio_inox_nrm.jpg",
+"e19cf51e64e9eb9e872c3e7aaa257e24"
+],
+"res://assets/ambiente/torre/torre_struttura_acciaio_inox_orm.jpg": [
+"res://assets/ambiente/sala/sala_architettura_acciaio_inox_orm.jpg",
+"7ec1880094b41f9c96700a6bb8e25ed6"
+],
+"res://assets/ambiente/torre/torre_struttura_antiscivolo_nrm.jpg": [
+"res://assets/ambiente/sala/sala_architettura_antiscivolo_nrm.jpg",
+"9ec3c0d56ec5579dc06573ebc5896bed"
+],
+"res://assets/ambiente/torre/torre_struttura_cemento_col.jpg": [
+"res://assets/ambiente/sala/sala_architettura_cemento_col.jpg",
+"cee41539aa12647c7e4c574bb3adaa08"
+],
+"res://assets/ambiente/torre/torre_struttura_cemento_nrm.jpg": [
+"res://assets/ambiente/sala/sala_architettura_cemento_nrm.jpg",
+"e3b29bf1b3496a876ec3eef7f5cc926e"
+],
+"res://assets/ambiente/torre/torre_struttura_cemento_orm.jpg": [
+"res://assets/ambiente/sala/sala_architettura_cemento_orm.jpg",
+"b8322eb81d0961feaa9c6312b62fba83"
+],
+"res://assets/ambiente/torre/torre_struttura_gioco_blu_col.jpg": [
+"res://assets/ambiente/sala/sala_vasca_centrale_gioco_blu_col.jpg",
+"98c45e43d83762abe2384e2f725420f9"
+],
+"res://assets/ambiente/torre/torre_struttura_gioco_giallo_col.jpg": [
+"res://assets/ambiente/sala/sala_vasca_centrale_gioco_giallo_col.jpg",
+"9d1cc2d6db02a278e84b1a6be1f19104"
+],
+"res://assets/ambiente/torre/torre_struttura_gioco_rosso_col.jpg": [
+"res://assets/ambiente/sala/sala_interattivi_gioco_rosso_col.jpg",
+"f233483a600ddfc8eb57198e3818714c"
+],
+"res://assets/ambiente/torre/torre_struttura_grata_col.png": [
+"res://assets/ambiente/inseguimento/inseguimento_struttura_grata_col.png",
+"926351e88c9c80cc9cfc9f4d5e7e9467"
+],
+"res://assets/ambiente/torre/torre_struttura_metallo_col.jpg": [
+"res://assets/ambiente/sala/sala_architettura_metallo_col.jpg",
+"827db8cace8cf14c372a152c48d16e5d"
+],
+"res://assets/ambiente/torre/torre_struttura_metallo_grigio_col.jpg": [
+"res://assets/ambiente/inseguimento/inseguimento_struttura_metallo_grigio_col.jpg",
+"d557a235381083530664c499616043c6"
+],
+"res://assets/ambiente/torre/torre_struttura_metallo_verniciato_nrm.jpg": [
+"res://assets/ambiente/sala/sala_architettura_metallo_verniciato_nrm.jpg",
+"0004dd270e4a88f7d96db79bcca9ec8b"
+],
+"res://assets/ambiente/torre/torre_struttura_metallo_verniciato_orm.jpg": [
+"res://assets/ambiente/sala/sala_architettura_metallo_verniciato_orm.jpg",
+"925e252e3fa243d7c67f5c0d809f12ca"
+],
+"res://assets/ambiente/torre/torre_struttura_pavimento_col.jpg": [
+"res://assets/ambiente/sala/sala_architettura_pavimento_col.jpg",
+"30d4b39d7888ccef576d9d6ce6ff0adc"
+],
+"res://assets/ambiente/torre/torre_struttura_pavimento_orm.jpg": [
+"res://assets/ambiente/sala/sala_architettura_pavimento_orm.jpg",
+"077508ecbfd03208c88555794beeaf44"
+],
+"res://assets/ambiente/torre/torre_struttura_piastrelle_turchesi_nrm.jpg": [
+"res://assets/ambiente/sala/sala_area_bimbi_piastrelle_turchesi_nrm.jpg",
+"426c712fdc7ac6ffce0ce369b4daf61f"
+],
+"res://assets/ambiente/torre/torre_struttura_piastrelle_turchesi_orm.jpg": [
+"res://assets/ambiente/sala/sala_area_bimbi_piastrelle_turchesi_orm.jpg",
+"347b5aae5287f926f9dfd4831b902b27"
+],
+"res://assets/ambiente/torre/torre_struttura_strisce_col.jpg": [
+"res://assets/ambiente/sala/sala_interattivi_strisce_col.jpg",
+"8184d515c4d921bff4bea4fed87447bb"
+],
+"res://assets/ambiente/torre/torre_struttura_tsc_arancio_col.jpg": [
+"res://assets/ambiente/inseguimento/inseguimento_tubi_tsc_arancio_col.jpg",
+"d7a536a49207ffa508d8ea452090bb74"
+],
+"res://assets/ambiente/torre/torre_struttura_tsc_blu_col.jpg": [
+"res://assets/ambiente/torre/torre_scivoli_tsc_blu_col.jpg",
+"971fed0e51d7200392257798f74311f4"
+],
+"res://assets/ambiente/torre/torre_struttura_tsc_giallo_col.jpg": [
+"res://assets/ambiente/inseguimento/inseguimento_tubi_tsc_giallo_col.jpg",
+"2faa3466452aca4fd9fe843d15b044e0"
+],
+"res://assets/ambiente/torre/torre_struttura_tsc_rosso_col.jpg": [
+"res://assets/ambiente/inseguimento/inseguimento_tubi_tsc_rosso_col.jpg",
+"bc434af5f2710c70ab45decd3415a5d0"
+],
+"res://assets/ambiente/torre/torre_struttura_tsc_turchese_col.jpg": [
+"res://assets/ambiente/inseguimento/inseguimento_tubi_tsc_turchese_col.jpg",
+"82d0b502c29248f0cf5479ab9f7d9ab4"
+],
+"res://assets/ambiente/torre/torre_struttura_tsc_viola_col.jpg": [
+"res://assets/ambiente/inseguimento/inseguimento_tubi_tsc_viola_col.jpg",
+"319564e462814ffb128fa392218d3d4e"
+],
+"res://assets/ambiente/torre/torre_struttura_vasca_bimbi_col.jpg": [
+"res://assets/ambiente/sala/sala_area_bimbi_vasca_bimbi_col.jpg",
+"e9ba161b37ceab92716a450f2768c696"
+],
+"res://assets/ambiente/torre/torre_struttura_vasca_col.jpg": [
+"res://assets/ambiente/sala/sala_piscina_vasca_col.jpg",
+"7b54d74b4dd58c4fd01f6b9c0a5eaa2d"
+],
+"res://assets/ambiente/torre/torre_struttura_vetroresina_nrm.jpg": [
+"res://assets/ambiente/sala/sala_vasca_centrale_vetroresina_nrm.jpg",
+"c5b07b0753daaf2e5d259c700773bc7c"
+],
+"res://assets/ambiente/torre/torre_struttura_vetroresina_orm.jpg": [
+"res://assets/ambiente/sala/sala_vasca_centrale_vetroresina_orm.jpg",
+"5c89bdc5ebab6af5ac235acec61fa72e"
+],
+"res://assets/ambienti_interni/texture/meshy_braccioli_stanzino_0.jpg": [
+"res://assets/ambienti_interni/texture/meshy_braccioli_0.jpg",
+"0ee9d4da65c08634f33040efa3846ccd"
+],
+"res://assets/ambienti_interni/texture/meshy_braccioli_stanzino_1.jpg": [
+"res://assets/ambienti_interni/texture/meshy_braccioli_1.jpg",
+"dfd6e516ee51e2d1fd51d8ef0b56b9e6"
+],
+"res://assets/ambienti_interni/texture/meshy_braccioli_stanzino_2.jpg": [
+"res://assets/ambienti_interni/texture/meshy_braccioli_2.jpg",
+"323d84f44e6ae9ad12e3ffc3a57c713c"
+],
+"res://assets/ambienti_interni/texture/meshy_cestino_spogliatoi_0.jpg": [
+"res://assets/ambienti_interni/texture/meshy_cestino_0.jpg",
+"a620289594ee97c0e2bb8c4ae0e97523"
+],
+"res://assets/ambienti_interni/texture/meshy_cestino_spogliatoi_1.jpg": [
+"res://assets/ambienti_interni/texture/meshy_cestino_1.jpg",
+"da8882d16ce43b280582b69ceebb7ae3"
+],
+"res://assets/ambienti_interni/texture/meshy_cestino_spogliatoi_2.jpg": [
+"res://assets/ambienti_interni/texture/meshy_cestino_2.jpg",
+"23e0146485a7865c14be19a62ce28224"
+],
+"res://assets/ambienti_interni/texture/meshy_ciabatta_stanzino_0.jpg": [
+"res://assets/ambienti_interni/texture/meshy_ciabatta_0.jpg",
+"d506d7bf0a2e373a9454dce40a9baabd"
+],
+"res://assets/ambienti_interni/texture/meshy_ciabatta_stanzino_1.jpg": [
+"res://assets/ambienti_interni/texture/meshy_ciabatta_1.jpg",
+"c46b24985f1433a7dedae69e384e49e9"
+],
+"res://assets/ambienti_interni/texture/meshy_ciabatta_stanzino_2.jpg": [
+"res://assets/ambienti_interni/texture/meshy_ciabatta_2.jpg",
+"1e5ef4ff503c07ff96dfaf292cb93fc4"
+],
+"res://assets/ambienti_interni/texture/meshy_pallone_spogliatoi_0.jpg": [
+"res://assets/ambienti_interni/texture/meshy_pallone_0.jpg",
+"ed4bb5726ee4b3f0f791cea4169f6cf1"
+],
+"res://assets/ambienti_interni/texture/meshy_pallone_spogliatoi_1.jpg": [
+"res://assets/ambienti_interni/texture/meshy_pallone_1.jpg",
+"9f45be14ed272fb9c94e4a82a99a81ce"
+],
+"res://assets/ambienti_interni/texture/meshy_pallone_spogliatoi_2.jpg": [
+"res://assets/ambienti_interni/texture/meshy_pallone_2.jpg",
+"3093ad99e03a12e6f9bd1f9c0447c2b6"
+],
+"res://assets/ambienti_interni/texture/meshy_paperella_spogliatoi_0.jpg": [
+"res://assets/ambienti_interni/texture/meshy_paperella_0.jpg",
+"08941a22b99b3a4169d53b5cd33d01a2"
+],
+"res://assets/ambienti_interni/texture/meshy_paperella_spogliatoi_1.jpg": [
+"res://assets/ambienti_interni/texture/meshy_paperella_1.jpg",
+"3654db1d33d834e6e68d8ee549bdede5"
+],
+"res://assets/ambienti_interni/texture/meshy_paperella_spogliatoi_2.jpg": [
+"res://assets/ambienti_interni/texture/meshy_paperella_2.jpg",
+"163ca8c8ef63f0e37c7dad905bf18f7c"
+],
+"res://assets/ambienti_interni/texture/meshy_radio_gabbiotto_0.jpg": [
+"res://assets/ambienti_interni/texture/meshy_radio_0.jpg",
+"60adaf66327c6a89bede6a4baeac5f17"
+],
+"res://assets/ambienti_interni/texture/meshy_radio_gabbiotto_1.jpg": [
+"res://assets/ambienti_interni/texture/meshy_radio_1.jpg",
+"16683346fa464a2458681bc0ad214afd"
+],
+"res://assets/ambienti_interni/texture/meshy_radio_gabbiotto_2.jpg": [
+"res://assets/ambienti_interni/texture/meshy_radio_2.jpg",
+"095de1141df73d99197066fc186b6de8"
+],
+"res://assets/ambienti_interni/texture/meshy_sedia_gabbiotto_0.jpg": [
+"res://assets/ambienti_interni/texture/meshy_sedia_0.jpg",
+"98132ce93f4f72e09a1d2c59e14d272f"
+],
+"res://assets/ambienti_interni/texture/meshy_sedia_gabbiotto_1.jpg": [
+"res://assets/ambienti_interni/texture/meshy_sedia_1.jpg",
+"cbba242ef572375714a9efccbe85924a"
+],
+"res://assets/ambienti_interni/texture/meshy_sedia_gabbiotto_2.jpg": [
+"res://assets/ambienti_interni/texture/meshy_sedia_2.jpg",
+"0d9a648d25b5076d168c2c84a904c05e"
+],
+"res://assets/ambienti_tecnici/arredo_risalita/texture/hq_bacheca_0.jpg": [
+"res://assets/ambienti_interni/texture/hq_bacheca_0.jpg",
+"4a69fd975756d38f52c05d8e25fe368c"
+],
+"res://assets/ambienti_tecnici/arredo_risalita/texture/hq_cartello_pericolo_0.jpg": [
+"res://assets/ambienti_interni/texture/hq_cartello_pericolo_0.jpg",
+"8986e839b6b173e329ddc0a939f59cd4"
+],
+"res://assets/ambienti_tecnici/arredo_risalita/texture/hq_estintore_staffa_0.jpg": [
+"res://assets/ambienti_interni/texture/hq_estintore_staffa_0.jpg",
+"bc23e08b24d78cc91840273071da3fe5"
+],
+"res://assets/ambienti_tecnici/arredo_risalita/texture/hq_pallone_gonfio_a_1.jpg": [
+"res://assets/ambiente/angoli_sala/texture/hq_pallone_gonfio_a_1.jpg",
+"1c833dd3da966fc83f80e75da2a943c3"
+],
+"res://assets/ambienti_tecnici/arredo_risalita/texture/hq_pallone_gonfio_a_2.jpg": [
+"res://assets/ambiente/angoli_sala/texture/hq_pallone_gonfio_a_2.jpg",
+"25827253c9676dcd66ee931c149f8b58"
+],
+"res://assets/ambienti_tecnici/arredo_risalita/texture/hq_pallone_gonfio_b_1.jpg": [
+"res://assets/ambiente/angoli_sala/texture/hq_pallone_gonfio_b_1.jpg",
+"516497b589f27c18d63bcace036a6dd2"
+],
+"res://assets/ambienti_tecnici/arredo_risalita/texture/hq_pallone_gonfio_b_2.jpg": [
+"res://assets/ambiente/angoli_sala/texture/hq_pallone_gonfio_b_2.jpg",
+"76fb2d5d6beeb2c9b20ca681076be67d"
+],
+"res://assets/ambienti_tecnici/arredo_risalita/texture/hq_scatolone_giallo_1.jpg": [
+"res://assets/ambiente/angoli_sala/texture/hq_scatolone_giallo_1.jpg",
+"857fcff1d92771a580f05ff36c8f72d0"
+],
+"res://assets/ambienti_tecnici/arredo_risalita/texture/hq_scatolone_giallo_2.jpg": [
+"res://assets/ambiente/angoli_sala/texture/hq_scatolone_giallo_2.jpg",
+"15d7a8c221a7bd9e3cf4ade2738788c2"
+],
+"res://assets/ambienti_tecnici/arredo_risalita/texture/hq_scatolone_marrone_1.jpg": [
+"res://assets/ambiente/angoli_sala/texture/hq_scatolone_marrone_1.jpg",
+"9e97046c78bc6fa9a0fc46240043ebd6"
+],
+"res://assets/ambienti_tecnici/arredo_risalita/texture/hq_scatolone_marrone_2.jpg": [
+"res://assets/ambiente/angoli_sala/texture/hq_scatolone_marrone_2.jpg",
+"cf856a142728a85afc7b3c82ebe38cd9"
+],
+"res://assets/ambienti_tecnici/arredo_risalita/texture/hq_scatolone_rosso_1.jpg": [
+"res://assets/ambiente/angoli_sala/texture/hq_scatolone_rosso_1.jpg",
+"537cdef75e61da90b56d51db7317dbd5"
+],
+"res://assets/ambienti_tecnici/arredo_risalita/texture/hq_scatolone_rosso_2.jpg": [
+"res://assets/ambiente/angoli_sala/texture/hq_scatolone_rosso_2.jpg",
+"7a9d2851f788b79f3b19d0fedd1525d9"
+],
+"res://assets/ambienti_tecnici/stanza_pozze/texture/hq_quadro_elettrico_0.jpg": [
+"res://assets/ambienti_tecnici/corridoio_fiume/texture/hq_quadro_elettrico_0.jpg",
+"1c36beab46fb5ccc2bd0674a75febbc3"
+],
+"res://assets/ambienti_tecnici/stanza_pozze/texture/hq_quadro_elettrico_1.jpg": [
+"res://assets/ambienti_tecnici/corridoio_fiume/texture/hq_quadro_elettrico_1.jpg",
+"63f3ed8772406ffdad9bea3938379314"
+],
+"res://assets/ambienti_tecnici/stanza_pozze/texture/hq_quadro_elettrico_2.jpg": [
+"res://assets/ambienti_tecnici/corridoio_fiume/texture/hq_quadro_elettrico_2.jpg",
+"1bc39a42e6c724f1c88237ab6c7c9a3a"
+],
+"res://assets/ambienti_tecnici/texture/hq_lampada_muro_0.jpg": [
+"res://assets/ambienti_interni/texture/hq_lampada_muro_0.jpg",
+"6d539e66af14bb919353202303351946"
+],
+"res://assets/ambienti_tecnici/texture/hq_plafoniera_neon_0.jpg": [
+"res://assets/ambienti_interni/texture/hq_plafoniera_neon_0.jpg",
+"25f0d484eaaa12948ae859e2ec2cb3ad"
+],
+"res://assets/ambienti_tecnici/texture/hq_porta_servizio_0.jpg": [
+"res://assets/ambienti_interni/texture/hq_porta_servizio_0.jpg",
+"b94c273eefe367365442f1ff336eb0a3"
+],
+"res://assets/ambienti_tecnici/texture/hq_quadro_elettrico_0.jpg": [
+"res://assets/ambienti_tecnici/arredo_risalita/texture/hq_quadro_elettrico_0.jpg",
+"240e9a71bcf74b26b4b948fce67d9a65"
+],
+"res://assets/ambienti_tecnici/texture/hq_quadro_elettrico_1.jpg": [
+"res://assets/ambienti_tecnici/arredo_risalita/texture/hq_quadro_elettrico_1.jpg",
+"63f3ed8772406ffdad9bea3938379314"
+],
+"res://assets/ambienti_tecnici/texture/hq_quadro_elettrico_2.jpg": [
+"res://assets/ambienti_tecnici/arredo_risalita/texture/hq_quadro_elettrico_2.jpg",
+"1bc39a42e6c724f1c88237ab6c7c9a3a"
+],
+"res://assets/ambienti_tecnici/texture/hq_scrivania_0.jpg": [
+"res://assets/ambienti_interni/texture/hq_scrivania_0.jpg",
+"2135872c38baa95e32187918b7bef793"
+],
+"res://assets/enigma_acquari/cilindro_base_bassa_Image_0.jpg": [
+"res://assets/enigma_acquari/cilindro_base_Image_0.jpg",
+"45d4cf109aaa45bcd88e90cf2694f9b1"
+],
+"res://assets/enigma_acquari/cilindro_base_bassa_Image_1.jpg": [
+"res://assets/enigma_acquari/cilindro_base_Image_1.jpg",
+"0a56deb031ef05abfd62e28aa093b568"
+],
+"res://assets/enigma_acquari/cilindro_base_bassa_Image_2.jpg": [
+"res://assets/enigma_acquari/cilindro_base_Image_2.jpg",
+"9d6529b0fa4cd45c69c7db064c2a9155"
+],
+"res://assets/enigma_acquari/cilindro_coperchio_Image_0.jpg": [
+"res://assets/enigma_acquari/cilindro_base_Image_0.jpg",
+"45d4cf109aaa45bcd88e90cf2694f9b1"
+],
+"res://assets/enigma_acquari/cilindro_coperchio_Image_1.jpg": [
+"res://assets/enigma_acquari/cilindro_base_Image_1.jpg",
+"0a56deb031ef05abfd62e28aa093b568"
+],
+"res://assets/enigma_acquari/cilindro_coperchio_Image_2.jpg": [
+"res://assets/enigma_acquari/cilindro_base_Image_2.jpg",
+"9d6529b0fa4cd45c69c7db064c2a9155"
+],
+"res://assets/fiume_lento/griglia_scolo_Image_0.jpg": [
+"res://assets/ambienti_tecnici/corridoio_fiume/texture/hq_griglia_scolo_0.jpg",
+"569d3ea51e0e1dda3c95c58e7cf200ff"
+],
+"res://assets/fiume_lento/griglia_scolo_Image_1.jpg": [
+"res://assets/ambienti_tecnici/corridoio_fiume/texture/hq_griglia_scolo_1.jpg",
+"f2537500f3e348667ada5ed4a096e865"
+],
+"res://assets/menu/piedistallo_acciaio_inox_col_25.jpg": [
+"res://assets/menu/piedistallo_acciaio_inox_col.jpg",
+"03dcb2e3be3f42934f76000fa8351017"
+],
+"res://assets/menu/piedistallo_acciaio_inox_nrm_27.jpg": [
+"res://assets/menu/piedistallo_acciaio_inox_nrm.jpg",
+"10f881941ea766b57cc6b1f9897333f9"
+],
+"res://assets/menu/piedistallo_acciaio_inox_orm_26.jpg": [
+"res://assets/menu/piedistallo_acciaio_inox_orm.jpg",
+"4066a7ab5dcfbbaadf29fe3f1b634015"
+],
+"res://assets/menu/piedistallo_gioco_rosso_col_28.jpg": [
+"res://assets/menu/piedistallo_gioco_rosso_col.jpg",
+"ad0e9b81a00bfa953831610c686ba523"
+],
+"res://assets/menu/piedistallo_metallo_verniciato_nrm_30.jpg": [
+"res://assets/menu/piedistallo_metallo_verniciato_nrm.jpg",
+"c6355b48958ba8a4cf6c1ca74a71e8e9"
+],
+"res://assets/menu/piedistallo_metallo_verniciato_orm_29.jpg": [
+"res://assets/menu/piedistallo_metallo_verniciato_orm.jpg",
+"80414d0ba2fa3ab46f1e05700b52a9b5"
+],
+"res://assets/models/mascotte/jilly/manifesto_rovinato_manifesto_nor.jpg": [
+"res://assets/models/mascotte/jilly/manifesto_manifesto_nor.jpg",
+"ebe277cfed1a3b15eda31b8ed1a9c820"
+],
+"res://assets/models/mascotte/jilly/targa_ferro_col.jpg": [
+"res://assets/models/mascotte/jilly/insegna_ferro_col.jpg",
+"64e3afee43601f90baa87c5a60279c5d"
+],
+"res://assets/models/mascotte/jilly/targa_ferro_nor.jpg": [
+"res://assets/models/mascotte/jilly/insegna_ferro_nor.jpg",
+"3d6b1d1a9cf4357847aacacc7d178256"
+],
+"res://assets/models/mascotte/jilly/targa_ferro_rug.jpg": [
+"res://assets/models/mascotte/jilly/insegna_ferro_rug.jpg",
+"bae7d969076362232f1c503c5b69a260"
+],
+"res://assets/models/mascotte/jilly_nuova/targa_ferro_col.jpg": [
+"res://assets/models/mascotte/jilly_nuova/insegna_ferro_col.jpg",
+"60b5d97601c88b15dc0fe34fb8f093fe"
+],
+"res://assets/models/mascotte/jilly_nuova/targa_ferro_nor.jpg": [
+"res://assets/models/mascotte/jilly_nuova/insegna_ferro_nor.jpg",
+"c9bab3f8aab9fd858f44e16df50f1ad6"
+],
+"res://assets/models/mascotte/jilly_nuova/targa_ferro_rug.jpg": [
+"res://assets/models/mascotte/jilly_nuova/insegna_ferro_rug.jpg",
+"f46e2ec72c0fd7017e1231b7c4695379"
+],
+"res://assets/models/mascotte/mostro_squalo_A_rig_mostro_squalo_A_normali.jpg": [
+"res://assets/models/mascotte/mostro_squalo_A_mostro_squalo_A_normali.jpg",
+"b2ee5492dfe46d916d43d8fc79c9f85f"
+],
+"res://assets/models/medusa/medusa_medusa_colore_4k.jpg": [
+"res://assets/models/medusa/medusa_colore_4k.jpg",
+"f2bc06eeea01ed6ad8ecb33d5bbe3dcb"
+],
+"res://assets/models/medusa/medusa_normal_4k.jpg": [
+"res://assets/models/medusa/medusa_medusa_normal_4k.jpg",
+"79e74407d56b5c0d6bfb9ba523624d4c"
+]
+}
