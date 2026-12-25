@@ -164,10 +164,10 @@ func _saracinesca() -> void:
 ## 1 = su (arrotolata nel cassone), 0 = giù.
 func _metti_anta(k: float) -> void:
 	_anta.position = Vector3((SX0 + SX1) * 0.5, k * (ALTO - 0.30), Z_SARACINESCA)
-	# (le doghe oltre il cassone sono arrotolate)
+	# (quello che è arrivato al cassone è arrotolato: non si disegna dentro la lamiera)
 	for n in _anta.get_children():
 		if n is MeshInstance3D:
-			(n as MeshInstance3D).visible = n.position.y + _anta.position.y < ALTO - 0.05
+			(n as MeshInstance3D).visible = n.position.y + _anta.position.y < ALTO - 0.33
 	(_anta.get_child(0) as CollisionShape3D).disabled = k > 0.9
 
 

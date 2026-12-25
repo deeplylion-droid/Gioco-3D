@@ -63,9 +63,13 @@ func ruba(strada: Array[Vector3]) -> void:
 	bambino.gesto(&"ruba", 0.05)
 	_suona(&"sonaglio", 0.0)
 	await get_tree().create_timer(0.2, false).timeout
+	if not is_inside_tree():
+		return
 	tessera.visible = true
 	presa.emit()
 	await get_tree().create_timer(0.5, false).timeout
+	if not is_inside_tree():
+		return
 	corri(strada)
 
 

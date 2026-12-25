@@ -62,8 +62,8 @@ func _vene() -> void:
 	add_child(v)
 	m_rosso = _pelle(v.find_child("sala_vena_rossa", true, false), Color(0.62, 0.045, 0.035), R_ROSSO)
 	m_turchese = _pelle(v.find_child("sala_vena_turchese", true, false), Color(0.02, 0.36, 0.37), R_TURCHESE)
-	_collisione(curva_rossa, R_ROSSO)
-	_collisione(curva_turchese, R_TURCHESE)
+	_collisione(curva_rossa, R_ROSSO, &"rosso")
+	_collisione(curva_turchese, R_TURCHESE, &"turchese")
 
 
 func _pelle(n: Node, tinta: Color, raggio: float) -> ShaderMaterial:
@@ -77,8 +77,10 @@ func _pelle(n: Node, tinta: Color, raggio: float) -> ShaderMaterial:
 
 
 ## Capsule da due metri lungo il tubo: il getto ci batte contro.
-func _collisione(c: Curve3D, raggio: float) -> void:
+func _collisione(c: Curve3D, raggio: float, tubo: StringName) -> void:
 	var corpo := StaticBody3D.new()
+	corpo.set_meta(Materie.META, &"scivolo")   # il getto ci suona da plastica cava, non da piastrella
+	corpo.set_meta(&"tubo", tubo)   # chi ci spara può sentirsi rispondere (ArrivaDalloScivolo)
 	corpo.collision_layer = Layers.WORLD
 	corpo.collision_mask = 0
 	var tratti := int(c.get_baked_length() / 2.0)
