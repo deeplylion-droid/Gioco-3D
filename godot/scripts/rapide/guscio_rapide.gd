@@ -342,7 +342,7 @@ func _giungla() -> void:
 			modello("liane", h["position"] - global_position + Vector3.UP * 0.25 - verso * 0.05, q[0] * 40.0, q[3])
 			await zona.respiro()
 	# le barche in secca
-	gommone(Vector3(14.3, -1.02, -3.9), Color(0.88, 0.62, 0.10), Vector3(0.02, 1.4, 0.03))
+	gommone(Vector3(14.3, -0.95 - GommoneRapide.PESCA, -3.9), Color(0.88, 0.62, 0.10), Vector3(0.02, 1.4, 0.03))
 	await _in_secca(Vector2(40.4, 14.9), Color(0.75, 0.16, 0.08))
 
 
