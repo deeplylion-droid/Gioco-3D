@@ -27,5 +27,7 @@
  "buio_strada": {"zona": "buio", "pos": [-17.4, 1.6, 5.0], "mira": [-15.5, 0.8, -10], "classe": "B", "stati": ["morta"], "buio": true},
  "buio_ingresso": {"zona": "buio", "pos": [0, 1.6, 18.0], "mira": [-4, 1.0, 0], "classe": "B", "stati": ["morta"], "buio": true},
  "buio_spiaggia": {"zona": "buio", "pos": [-6.5, 1.6, -13.4], "mira": [10, 1.0, -19.5], "classe": "B", "stati": ["morta"], "buio": true},
- "buio_vetrate": {"zona": "buio", "pos": [14.6, 1.6, -13.6], "mira": [15.8, 1.2, -23], "classe": "B", "stati": ["morta"], "buio": true}
+ "buio_vetrate": {"zona": "buio", "pos": [14.6, 1.6, -13.6], "mira": [15.8, 1.2, -23], "classe": "B", "stati": ["morta"], "buio": true},
+ "ordine_fiocco": {"zona": "ordine", "pos": [0.4, 1.6, 14.6], "mira": [-0.36, 0.8, 18], "classe": "B", "stati": ["morta"], "buio": true},
+ "ordine_lontano": {"zona": "ordine", "pos": [-6.5, 1.6, 11.5], "mira": [-0.36, 0.9, 18], "classe": "B", "stati": ["morta"], "buio": true}
 }

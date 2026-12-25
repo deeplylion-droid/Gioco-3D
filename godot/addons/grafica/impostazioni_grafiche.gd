@@ -423,15 +423,36 @@ func _applica_luce(luce: Light3D) -> void:
 	if not luce.has_meta("grafica_ombra_originale"):
 		luce.set_meta("grafica_ombra_originale", luce.shadow_enabled)
 	if not luce.get_meta("grafica_ombra_originale"):
+		_applica_sagoma(luce)
 		return
 	var o: Dictionary = OMBRE[clampi(int(valori["ombre"]), 0, OMBRE.size() - 1)]
 	var priorita := int(luce.get_meta("grafica_priorita_ombra", 1))
 	luce.shadow_enabled = priorita <= int(o["priorita"])
+	_applica_sagoma(luce)
 	if luce is DirectionalLight3D:
 		var d := luce as DirectionalLight3D
 		d.directional_shadow_mode = DirectionalLight3D.SHADOW_PARALLEL_4_SPLITS if o["cascate"] == 4 \
 			else DirectionalLight3D.SHADOW_PARALLEL_2_SPLITS
 		d.directional_shadow_max_distance = o["distanza"]
+
+
+## La sagoma di una luce (light_projector) si proietta con la matrice della sua ombra: senza ombra non si vede più niente,
+## nemmeno la luce. Al livello minimo delle ombre chi resta senza ombra resta anche senza sagoma: il fascio va liscio. Salendo
+## di livello la riprende. (Chi riscrive la sua energia a ogni fotogramma la abbassa con [method forza_senza_sagoma].)
+func _applica_sagoma(luce: Light3D) -> void:
+	if luce.has_meta(&"grafica_sagoma"):
+		if luce.shadow_enabled or int(valori["ombre"]) > 0:
+			luce.light_projector = luce.get_meta(&"grafica_sagoma")
+			luce.remove_meta(&"grafica_sagoma")
+	elif luce.light_projector and not luce.shadow_enabled and int(valori["ombre"]) <= 0:
+		luce.set_meta(&"grafica_sagoma", luce.light_projector)
+		luce.light_projector = null
+
+
+## Per quanto moltiplicare l'energia di [param luce]: 1, o [param media] (quanta luce lascia passare la sagoma, in media) se la
+## sagoma è stata tolta.
+func forza_senza_sagoma(luce: Light3D, media: float) -> float:
+	return media if luce.has_meta(&"grafica_sagoma") else 1.0
 
 
 func _trova_environment() -> Environment:
