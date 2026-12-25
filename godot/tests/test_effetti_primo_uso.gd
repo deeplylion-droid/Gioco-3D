@@ -88,6 +88,8 @@ func _run() -> void:
 	_cam.position = Vector3(0, 1.6, 0)
 	await _frames(10)
 	if not OS.get_cmdline_user_args().has("senza_riscaldamento"):
+		# (i campioni delle squadre, tutti insieme, non stanno in memoria su llvmpipe: li guarda test_campioni_squadre)
+		RiscaldamentoShader.senza_squadre = true
 		var r := RiscaldamentoShader.new()
 		add_child(r)
 		var t := Time.get_ticks_msec()

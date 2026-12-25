@@ -13,6 +13,10 @@ extends Node
 
 signal finito
 
+## Solo per test_effetti_primo_uso: il riscaldamento di base, senza i campioni delle squadre (su llvmpipe tutti insieme
+## non stanno nella memoria della CI). I campioni li compila test_campioni_squadre.
+static var senza_squadre := false
+
 ## Quanto lavoro per fotogramma (la schermata non deve mai fermarsi più di 100 ms).
 const MS_PER_FOTOGRAMMA := 30.0
 ## I campioni delle squadre: materiali (.tres) e scene piccole (.tscn), una cartella per squadra (LEGGIMI.md lì dentro).
@@ -72,6 +76,8 @@ static func _modo(m: Material) -> Shader.Mode:
 ## I file lasciati dalle squadre in [constant CAMPIONI] con l'estensione [param estensione], in ordine.
 static func campioni(estensione: String) -> PackedStringArray:
 	var out := PackedStringArray()
+	if senza_squadre:
+		return out
 	for squadra in ResourceLoader.list_directory(CAMPIONI):
 		if squadra.ends_with("/"):
 			for f in ResourceLoader.list_directory(CAMPIONI + squadra):
@@ -196,7 +202,13 @@ func _disegna() -> void:
 		mi.material_override = _materiali[i]
 		mi.scale = Vector3.ONE * 0.6
 		sv.add_child(mi)
+		var t_m := Time.get_ticks_msec()
 		await _passi_ombre()
+		if _tempi:
+			var m := _materiali[i]
+			var sh: Shader = (m as ShaderMaterial).shader if m is ShaderMaterial else null
+			print("riscaldamento %d: %d ms %s %s" % [i, Time.get_ticks_msec() - t_m, m.resource_path if m.resource_path else m.resource_name,
+					sh.resource_path if sh else ""])
 		if not is_inside_tree():
 			return
 		mi.queue_free()
@@ -221,21 +233,31 @@ func _disegna() -> void:
 		return
 	# gli effetti che compaiono solo con un evento a metà partita (ritocco "scatti" dell'utente del 4 novembre, scelta A;
 	# tests/sonda_primo_uso_effetti.gd): il gorgo dello scarico, il vapore e le medusine, coi loro nodi veri
+	if _tempi:
+		print("riscaldamento a %d ms: _disegna_effetti" % Time.get_ticks_msec())
 	await _disegna_effetti(sv)
 	if not is_inside_tree():
 		return
 	# le scene campione delle squadre (res://riscaldamento/<squadra>/*.tscn)
+	if _tempi:
+		print("riscaldamento a %d ms: _disegna_scene_campione" % Time.get_ticks_msec())
 	await _disegna_scene_campione(sv)
 	if not is_inside_tree():
 		return
+	if _tempi:
+		print("riscaldamento a %d ms: _disegna_campioni_schermo" % Time.get_ticks_msec())
 	await _disegna_campioni_schermo(sv)
 	if not is_inside_tree():
 		return
 	# lei dietro gli oblò (mascotte, 25 ottobre) con l'oblò vero: le sue mesh con lo scheletro (le ossa cambiano il
 	# formato dei vertici: la sfera non basta) e quelle dell'oblò (piastra, vetro, vasca), un pezzo per volta
+	if _tempi:
+		print("riscaldamento a %d ms: _disegna_oblo" % Time.get_ticks_msec())
 	await _disegna_oblo(sv)
 	if not is_inside_tree():
 		return
+	if _tempi:
+		print("riscaldamento a %d ms: _disegna_lancia" % Time.get_ticks_msec())
 	await _disegna_lancia(sv)
 	if not is_inside_tree():
 		return
