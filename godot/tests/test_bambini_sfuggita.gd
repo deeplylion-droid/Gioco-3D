@@ -370,7 +370,7 @@ func _insegui_su(b: BambinoSfuggita, sala: SalaSottomarino, strada: Array, al: C
 	var in_vista := []
 	var dove_sparito := -INF
 	var sparito_a := Vector3.INF
-	var in_stazione := StazioneTunnel.usa(g)
+	var in_stazione := sala.ostacoli.any(func(o: Dictionary) -> bool: return StazioneTunnel.usa(o))
 	var fuori := false
 	var dt := 1.0 / 60.0
 	var r := sala.destra(s0) * lato
@@ -485,8 +485,8 @@ func _insegui_su(b: BambinoSfuggita, sala: SalaSottomarino, strada: Array, al: C
 	check(in_vista.is_empty(), "quando sparisce, dalla camera di chi gli corre dietro nessun osso si vede%s" % ((" (%s)" % ", ".join(in_vista)) if not in_vista.is_empty() else ""))
 	if in_stazione:
 		# (nella stazione la strada finisce di lato, dietro il muro del quadro: dalla bocca non si vede più)
-		var angolo := b.to_global(b.via[b.sparisce_dopo]) if not b.via.is_empty() else Vector3.INF
-		check(fine < 0.0 or sparito_a.distance_to(angolo) < 2.5, "sparisce solo dietro il muro del quadro, nella stazione (a %.1f m dall'angolo)" % sparito_a.distance_to(angolo))
+		var angolo := (b.get_parent() as Node3D).to_global(b.via[b.sparisce_dopo - 1]) if not b.via.is_empty() else Vector3.INF
+		check(fine < 0.0 or sparito_a.distance_to(angolo) < 1.0, "sparisce solo dietro il muro del quadro, nella stazione (a %.1f m dall'angolo)" % sparito_a.distance_to(angolo))
 	else:
 		check(fine < 0.0 or (dove_sparito > s1 - SalaSottomarino.GALLERIA_BOCCA and fuori),
 				"sparisce solo uscito dalla galleria dalla bocca in fondo, sul lato del tunnel (s=%.1f, la bocca da %.1f)" % [dove_sparito, s1 - SalaSottomarino.GALLERIA_BOCCA])

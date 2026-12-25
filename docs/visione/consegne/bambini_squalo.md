@@ -64,6 +64,8 @@ In `godot/scripts/creature/zone/`. Nessuno è nel gruppo «bambini»: lei può v
 
 **Prove:** `test_presenze_zone` 40, `test_bagnino_in_fila` 9, `test_risalita` 18 (il controller vero gli passa accanto), `test_regia_bambini` 12, in `tools/ci/elenco/bambini_squalo.toml`.
 
+**Test aggiornati al gioco nuovo:** `test_bambino_acquari` 25 e `test_acquari` 86 spengono il deposito (il lettore resta spento finché la tessera non è stata rubata e ripresa: quello lo prova `test_deposito`); `test_bambini_sfuggita` 61 sa che nella stazione l'agnellino sparisce dietro il muro del quadro. Il gioco non è cambiato.
+
 **Non provato:** nessun pezzo dentro la sua zona vera, tranne il bagnino (anche col preset basso); costo su scheda vera; suoni mai ascoltati.
 
 **Posizionamento** (giro iniziale e `risalita_arrivo`, su `lavoro/ottanta` del 25 dicembre): l'unico caso mio è il corpo del bagnino come «ingombro», perché sta apposta in mezzo alla strada. L'ho messo fra i «voluti» citando la richiesta del direttore creativo; rilanciato nella posizione definitiva, non dà più casi miei. Resta rosso per 40 casi nuovi di altre squadre (risalita 29, sala 10, tecnici 1). Gli altri stati non li ho lanciati.
