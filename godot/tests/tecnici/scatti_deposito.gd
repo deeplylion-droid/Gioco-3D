@@ -1,6 +1,6 @@
 extends "res://tests/tecnici/scatti.gd"
 ## Scatti del deposito dei premi (e della parete ovest del magazzino) dagli occhi del giocatore, con gli ambienti tecnici ma
-## senza la sala. Uso: come scatti.gd: scatti_deposito.gd <cartella> <viste|tutte> [furto=1] [accovacciato=1] [attesa=14]
+## senza la sala. Uso: come scatti.gd: scatti_deposito.gd <cartella> <viste|tutte> [furto=1] [aperta=1] [accovacciato=1] [attesa=14]
 ## Coordinate del mondo, piedi e dove guarda.
 
 const F := DepositoPremi.PIANO
@@ -14,6 +14,7 @@ const DEP := {
 	"canyon_c": [Vector3(-28.8, F, 26.4), Vector3(-29.0, F + 1.3, 30.0)],
 	"sala": [Vector3(-30.6, F, 29.3), Vector3(-36.0, F + 1.6, 25.4)],
 	"muro": [Vector3(-35.9, F, 29.0), Vector3(-36.6, F + 1.3, 25.8)],
+	"buco": [Vector3(-35.2, F, 27.9), Vector3(-36.2, F + 0.7, 25.2)],
 	"entrata": [Vector3(-29.6, F, 29.1), Vector3(-36.6, F + 1.7, 27.4)],
 	"pinza": [Vector3(-32.4, F, 28.3), Vector3(-32.95, F + 1.2, 29.8)],
 	"argano": [Vector3(-32.6, F, 22.0), Vector3(-33.5, F + 1.2, 20.6)],
@@ -51,6 +52,8 @@ func _run() -> void:
 	if opz.get("furto", "0") == "1":
 		d.tessera.stato = TesseraRubata.Stato.RUBATA
 		d.tessera._concilia()
+	if opz.get("aperta", "0") == "1":
+		d.stanza.premi.load_state({"risolta": true})
 	for v in viste:
 		var q: Array = DEP[v]
 		p.teleport(q[0], 0.0, 0.0)

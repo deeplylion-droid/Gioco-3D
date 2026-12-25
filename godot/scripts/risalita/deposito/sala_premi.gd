@@ -10,16 +10,18 @@ signal aperta
 
 const F := DepositoPremi.PIANO
 const TETTO := DepositoPremi.SOFFITTO
-## La parete grande: colonne, righe, casella; il muro ovest da z 30,0 a 23,24.
-const COLONNE := 13
-const RIGHE := 5
+## La parete grande: colonne, righe, casella; il muro ovest da z 30,0 a 23,6.
+const COLONNE := 10
+const RIGHE := 4
+## Un agnellino seduto è alto 1,04 m e largo 0,63: in una casella più piccola entra nel ripiano di sopra o nel montante.
+const CASELLA := Vector2(0.64, 1.06)
 const PARETE_Z := 30.0
 ## Il buco nel muro è dietro queste colonne e sotto questa riga.
-const BUCO_C := [6, 8]
-const BUCO_R := 3
-## Dove finiscono i nove del buco se nessuno li ha visti cadere: dal mezzo del buco (x), dal muro (z), giro, su quale fianco.
-const PER_TERRA := [[-1.25, 0.62, 0.3, 1.0], [1.25, 0.64, -0.5, -1.0], [-1.95, 0.70, 1.9, -1.0], [1.98, 0.62, 0.8, 1.0], [-1.45, 1.32, -0.7, 1.0],
-		[1.42, 1.36, 2.4, -1.0], [-2.62, 0.62, 0.1, 1.0], [2.68, 0.70, -1.2, 1.0], [2.12, 1.36, 0.2, -1.0]]
+const BUCO_C := [5, 7]
+const BUCO_R := 2
+## Dove finiscono i sei del buco se nessuno li ha visti cadere, coricati su un fianco, lontani dalla strada: i piedi dal mezzo
+## del buco (x) e dal muro (z), il giro, da che parte la testa.
+const PER_TERRA := [[-1.05, 0.55, 0.05, -1.0], [1.05, 0.62, -0.1, 1.0], [-2.35, 0.56, -0.05, -1.0], [3.40, 0.68, 0.05, -1.0], [2.50, 1.20, 0.08, 1.0], [2.30, 1.22, -0.06, -1.0]]
 const FILE_LUCI := [&"sud", &"mezzo", &"nord"]
 const PINZA := Vector3(-32.95, F, 29.78)
 
@@ -60,6 +62,7 @@ func _metti_parete() -> void:
 	parete.name = "Parete"
 	parete.colonne = COLONNE
 	parete.file = RIGHE
+	parete.casella = CASELLA
 	parete.buco = Rect2i(BUCO_C[0], 0, BUCO_C[1] - BUCO_C[0] + 1, BUCO_R)
 	# (la prima fila siede per terra: così quelli che cadono si fermano sul pavimento, non tre centimetri sopra)
 	parete.position = Vector3(DepositoPremi.MURO_E + 0.27, F, PARETE_Z)
@@ -81,15 +84,15 @@ func _metti_parete() -> void:
 	var b0: float = PARETE_Z - (BUCO_C[1] + 1) * w
 	var b1: float = PARETE_Z - BUCO_C[0] * w
 	for r in range(1, RIGHE + 1):
-		var y := F + parete.quota(r) - 0.03
+		var y := F + parete.quota(r) - 0.02
 		# (dietro il buco i primi ripiani sono due mensole ai lati: in mezzo i peluche stanno uno sull'altro, e cadono)
 		var tratti := [[PARETE_Z - largo, b0], [b1, PARETE_Z]] if r < BUCO_R else [[PARETE_Z - largo, PARETE_Z]]
 		for t in tratti:
-			_asse("Ripiano", Vector3(x0, y, t[0]), Vector3(x0 + fondo, y + 0.03, t[1]), legno)
+			_asse("Ripiano", Vector3(x0, y, t[0]), Vector3(x0 + fondo, y + 0.02, t[1]), legno)
 		if r < BUCO_R:
 			# in mezzo resta solo un filo di ferro che li regge
-			_asse("Filo", Vector3(x0 + 0.30, y + 0.018, b0), Vector3(x0 + 0.312, y + 0.03, b1), Superfici.nudo("metallo_grezzo"))
-	for z in [PARETE_Z - largo, PARETE_Z - 10.0 * w, b0, b1, PARETE_Z - 3.0 * w, PARETE_Z]:
+			_asse("Filo", Vector3(x0 + 0.30, y + 0.008, b0), Vector3(x0 + 0.312, y + 0.02, b1), Superfici.nudo("metallo_grezzo"))
+	for z in [PARETE_Z - largo, b0, b1, PARETE_Z - 3.0 * w, PARETE_Z]:
 		var q: float = clampf(z, PARETE_Z - largo + 0.0125, PARETE_Z - 0.0125)
 		_asse("Montante", Vector3(x0, F, q - 0.0125), Vector3(x0 + fondo, F + RIGHE * parete.casella.y, q + 0.0125), legno)
 	var alto := TETTO - F
@@ -143,7 +146,7 @@ func _apri(gia: bool) -> void:
 		for q in parete.peluche:
 			if parete._nel_buco(q[7]) and n < PER_TERRA.size():
 				var d: Array = PER_TERRA[n]
-				parete._mm[0].set_instance_transform(q[4], Transform3D(Basis(Vector3.UP, d[2]) * Basis(Vector3.FORWARD, PI * 0.5 * d[3]), Vector3(mezzo + d[0], 0.24, d[1])))
+				parete._mm[0].set_instance_transform(q[4], Transform3D(Basis(Vector3.UP, d[2]) * Basis(Vector3.FORWARD, PI * 0.5 * d[3]), Vector3(mezzo + d[0], 0.31, d[1])))
 				n += 1
 	else:
 		# uno di qua e uno di là
