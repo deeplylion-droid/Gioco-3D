@@ -107,7 +107,8 @@ func scarta(subito := false) -> void:
 	if _pieno:
 		_pieno.queue_free()
 		_pieno = null
-	_zaino.visible = true
+	if is_instance_valid(_zaino):      # (ripartendo con lo zaino già preso, può essere già andato via)
+		_zaino.visible = true
 	if not subito:
 		_pacco.set_surface_override_material(0, _mat)
 		Audio.suona(&"stoffa_scivola", global_position, 0.0)

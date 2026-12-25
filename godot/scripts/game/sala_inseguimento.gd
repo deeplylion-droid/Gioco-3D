@@ -131,9 +131,8 @@ func _ready() -> void:
 	dati = JSON.parse_string(FileAccess.get_file_as_string(DIR + "inseguimento_gioco.json"))
 	luci_dati = JSON.parse_string(FileAccess.get_file_as_string(DIR + "inseguimento_luci.json"))
 	if not costruzione_a_pezzi:
-		for passo in _passi():
-			(passo as Callable).call()
-		costruita = true
+		# (ripartendo da qui, a schermo nero, un passo per volta: CodaSala)
+		CodaSala.in_testa(self, _passi() + [func() -> void: costruita = true])
 
 
 ## I passi della costruzione a pezzi che sono durati più di 50 ms: [nome, ms] (per i test dei blocchi).

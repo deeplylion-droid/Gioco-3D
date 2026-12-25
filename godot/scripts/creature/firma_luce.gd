@@ -82,7 +82,7 @@ func _ready() -> void:
 			a.maschera_rivelato = prima_rivelato
 			a.occhio_grande = false
 			a.energia = prima_energia
-			b.add_child.call_deferred(a)
+			CodaSala.dopo(self, b.add_child.bind(a))
 		return
 	for nome in ["Calmo", "Rivelato"]:
 		var m := b.get_node_or_null(NodePath(nome)) as Node3D

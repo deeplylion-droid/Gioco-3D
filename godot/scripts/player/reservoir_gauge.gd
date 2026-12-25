@@ -82,7 +82,7 @@ func _ready() -> void:
 		var dir := oriz.normalized()
 		staffa.basis = Basis(Vector3.UP, atan2(-dir.z, dir.x))
 		staffa.position = dir * (radius - 0.002 + lungo * 0.5) + Vector3(0, attacco.y, 0)
-	_find_pack.call_deferred()
+	CodaSala.dopo(self, _find_pack)
 
 
 ## Il materiale dell'acqua dentro (LanternaViva ci fa battere la luce).

@@ -182,7 +182,7 @@ func _ready() -> void:
 	_vicina.set_meta(&"risveglio_ignora", true)
 	_vicina.visible = false
 	add_child(_vicina)
-	_trova.call_deferred()
+	CodaSala.dopo(self, _trova)
 
 
 func _exit_tree() -> void:

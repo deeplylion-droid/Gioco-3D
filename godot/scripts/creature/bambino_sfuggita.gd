@@ -170,7 +170,7 @@ func _ready() -> void:
 		lanterna.rotation.y = lanterna_giro
 		bambino.ombra_vera = true
 		_gia_li()
-	_riscalda.call_deferred()
+	CodaSala.dopo(self, _riscalda)
 
 
 func _con_lanterna() -> bool:

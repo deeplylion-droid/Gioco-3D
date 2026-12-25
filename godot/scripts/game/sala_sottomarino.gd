@@ -204,8 +204,24 @@ func _ready() -> void:
 ## Costruisce tutto subito (scene di prova, test).
 func costruisci() -> void:
 	_coda = _passi()
+	if CodaSala.attiva:
+		CodaSala.in_testa(self, [_passo_in_coda])     # (ripartendo dal tunnel, a schermo nero: un passo per volta)
+		return
 	while not _coda.is_empty():
 		(_coda.pop_front() as Callable).call()
+	_costruito()
+
+
+## Il passo dopo; poi si rimette in fila, finché ce ne sono (i passi possono aggiungerne altri: [method aggiungi_passi]).
+func _passo_in_coda() -> void:
+	if _coda.is_empty():
+		_costruito()
+		return
+	(_coda.pop_front() as Callable).call()
+	CodaSala.in_testa(self, [_passo_in_coda])
+
+
+func _costruito() -> void:
 	costruita = true
 	# costruito tutto subito: la scaletta dopo SB1 si può aprire (nel gioco lo dice la sala, dopo il riscaldamento)
 	AttesaZone.pronta(&"tunnel")

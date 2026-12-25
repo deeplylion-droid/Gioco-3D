@@ -97,7 +97,7 @@ func _entra(z: VascaShow) -> void:
 	vasca = z
 	z.uscito.connect(_su_uscito)
 	uscita.collega(z)
-	GameState.ripristina.call_deferred(z)
+	CodaSala.dopo(self, GameState.ripristina.bind(z))
 	_pronta(true)
 
 

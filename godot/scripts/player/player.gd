@@ -399,7 +399,7 @@ func teleport(pos: Vector3, new_yaw := yaw, new_pitch := 0.0) -> void:
 	_step_offset = 0.0
 	_step_prev = 0.0
 	reset_physics_interpolation()
-	_update_head(1.0)
+	_update_head(1.0, true)
 
 
 ## Si siede: gli occhi scendono a [param occhi] m dai piedi in [param secondi] s, e il passo si spegne. Chi lo fa sedere
@@ -585,8 +585,10 @@ func get_step_bob() -> Vector2:
 	return Vector2(sin(PI * _step_phase) * w, -(0.5 + 0.5 * cos(TAU * _step_phase)) * w)
 
 
-func _update_head(fraction: float) -> void:
-	var origin := get_global_transform_interpolated().origin if is_inside_tree() else global_position
+## [param subito]: da dove sta il corpo adesso, senza l'interpolazione della fisica, che dopo un teletrasporto dà ancora il posto di prima
+## fino al passo dopo (chi guardava la camera in quel fotogramma la trovava là).
+func _update_head(fraction: float, subito := false) -> void:
+	var origin := get_global_transform_interpolated().origin if is_inside_tree() and not subito else global_position
 	var eye := lerpf(_eye_prev, _eye_height, fraction)
 	var land := lerpf(_land_prev, _land_offset, fraction) + lerpf(_step_prev, _step_offset, fraction)
 	var phase := lerpf(_phase_prev, _step_phase, fraction)

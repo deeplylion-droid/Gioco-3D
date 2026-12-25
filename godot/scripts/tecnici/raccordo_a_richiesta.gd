@@ -48,7 +48,7 @@ func _ready() -> void:
 		_metti()
 		return
 	# dopo: la sala, ripartendo oltre il portone della torre, toglie gli ambienti tecnici nel suo _ready
-	_avvia.call_deferred()
+	CodaSala.dopo(self, _avvia)
 
 
 func _avvia() -> void:

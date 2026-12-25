@@ -21,6 +21,10 @@ func _costruisci() -> void:
 	# (riprova ogni due secondi per mezzo minuto: le zone arrivano a pezzi; se intanto la zona è uscita dalla scena si smette)
 	if not is_inside_tree():
 		return
+	# (mai a metà: un evento fatto di più cose, come le teste nel bagnetto del fiume, prendeva solo quelle già arrivate)
+	if &"costruita" in casa and not bool(casa.get(&"costruita")):
+		get_tree().create_timer(0.3, false).timeout.connect(_costruisci)
+		return
 	call(StringName("_" + String(zona)))
 	_prove += 1
 	if _prove < 15:
