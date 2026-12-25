@@ -1,0 +1,358 @@
+[New LWP 17034]
+[New LWP 17033]
+[New LWP 16834]
+[New LWP 16824]
+[New LWP 16820]
+[New LWP 16818]
+[New LWP 16817]
+[New LWP 16816]
+[New LWP 16815]
+[New LWP 16814]
+[New LWP 16813]
+[New LWP 16812]
+[New LWP 16811]
+[New LWP 16810]
+[New LWP 16809]
+[New LWP 16808]
+[New LWP 16804]
+[New LWP 16803]
+[New LWP 16802]
+[New LWP 16801]
+[New LWP 16800]
+[Thread debugging using libthread_db enabled]
+Using host libthread_db library "/lib/x86_64-linux-gnu/libthread_db.so.1".
+futex_wait (private=0, expected=2, futex_word=0x7f201a4e8ea0) at ../sysdeps/nptl/futex-internal.h:146
+
+warning: 146	../sysdeps/nptl/futex-internal.h: No such file or directory
+  Id   Target Id                                           Frame 
+* 1    Thread 0x7f21ae149b00 (LWP 16798) "godot"           futex_wait (private=0, expected=2, futex_word=0x7f201a4e8ea0) at ../sysdeps/nptl/futex-internal.h:146
+  2    Thread 0x7f2150ffd6c0 (LWP 17034) "WSI swapchain e" 0x00007f21ade98b41 in __futex_abstimed_wait_common64 (private=0, cancel=true, abstime=0x0, op=393, expected=0, futex_word=0xf521f8c) at ./nptl/futex-internal.c:57
+  3    Thread 0x7f2147fff6c0 (LWP 17033) "WSI swapchain q" 0x00007f21ade98b41 in __futex_abstimed_wait_common64 (private=0, cancel=true, abstime=0x7f2147ffda90, op=137, expected=0, futex_word=0xf521eb4) at ./nptl/futex-internal.c:57
+  4    Thread 0x7f2146bff6c0 (LWP 16834) "godot"           0x00007f21ade98b41 in __futex_abstimed_wait_common64 (private=0, cancel=true, abstime=0x0, op=393, expected=0, futex_word=0x108b72f0) at ./nptl/futex-internal.c:57
+  5    Thread 0x7f21517fe6c0 (LWP 16824) "godot"           0x00007f21adeec8df in __GI___clock_nanosleep (clock_id=clock_id@entry=0, flags=flags@entry=0, req=0x7f21517fca70, rem=0x7f21517fca80) at ../sysdeps/unix/sysv/linux/clock_nanosleep.c:78
+  6    Thread 0x7f215cffd6c0 (LWP 16820) "godot"           0x00007f21adeec8df in __GI___clock_nanosleep (clock_id=clock_id@entry=0, flags=flags@entry=0, req=0x7f215cffb730, rem=0x7f215cffb740) at ../sysdeps/unix/sysv/linux/clock_nanosleep.c:78
+  7    Thread 0x7f215d7fe6c0 (LWP 16818) "godot"           0x00007f21adf26be7 in __GI___select (nfds=7, readfds=0x7f215d7fca10, writefds=0x0, exceptfds=0x0, timeout=0x7f215d7fca00) at ../sysdeps/unix/sysv/linux/select.c:69
+  8    Thread 0x7f215ffff6c0 (LWP 16817) "godot:disk$0"    0x00007f21ade98b41 in __futex_abstimed_wait_common64 (private=0, cancel=true, abstime=0x0, op=393, expected=0, futex_word=0x9d6312c) at ./nptl/futex-internal.c:57
+  9    Thread 0x7f2180ff96c0 (LWP 16816) "godot"           0x00007f21ade98b41 in __futex_abstimed_wait_common64 (private=1043251200, cancel=true, abstime=0x0, op=393, expected=0, futex_word=0xa944170) at ./nptl/futex-internal.c:57
+  10   Thread 0x7f21817fa6c0 (LWP 16815) "godot"           0x00007f21ade98b41 in __futex_abstimed_wait_common64 (private=1032495104, cancel=true, abstime=0x0, op=393, expected=0, futex_word=0xa944170) at ./nptl/futex-internal.c:57
+  11   Thread 0x7f2181ffb6c0 (LWP 16814) "godot"           0x00007f21ade98b41 in __futex_abstimed_wait_common64 (private=1042931712, cancel=true, abstime=0x0, op=393, expected=0, futex_word=0xa944170) at ./nptl/futex-internal.c:57
+  12   Thread 0x7f21827fc6c0 (LWP 16813) "godot"           0x00007f21ade98b41 in __futex_abstimed_wait_common64 (private=1031241728, cancel=true, abstime=0x0, op=393, expected=0, futex_word=0xa944170) at ./nptl/futex-internal.c:57
+  13   Thread 0x7f2182ffd6c0 (LWP 16812) "llvmpipe-3"      0x00007f21ade98b41 in __futex_abstimed_wait_common64 (private=65535, cancel=true, abstime=0x0, op=393, expected=0, futex_word=0xa940f08) at ./nptl/futex-internal.c:57
+  14   Thread 0x7f21837fe6c0 (LWP 16811) "llvmpipe-2"      0x00007f21ade98b41 in __futex_abstimed_wait_common64 (private=65535, cancel=true, abstime=0x0, op=393, expected=0, futex_word=0xa940da8) at ./nptl/futex-internal.c:57
+  15   Thread 0x7f2183fff6c0 (LWP 16810) "llvmpipe-1"      0x00007f21ade98b41 in __futex_abstimed_wait_common64 (private=65535, cancel=true, abstime=0x0, op=393, expected=0, futex_word=0xa940c4c) at ./nptl/futex-internal.c:57
+  16   Thread 0x7f2188bfe6c0 (LWP 16809) "llvmpipe-0"      0x00007f21ade98b41 in __futex_abstimed_wait_common64 (private=0, cancel=true, abstime=0x0, op=393, expected=0, futex_word=0xa940aec) at ./nptl/futex-internal.c:57
+  17   Thread 0x7f21893ff6c0 (LWP 16808) "godot"           0x00007f21ade98b41 in __futex_abstimed_wait_common64 (private=-42, cancel=true, abstime=0x0, op=393, expected=0, futex_word=0xa93d814) at ./nptl/futex-internal.c:57
+  18   Thread 0x7f21abc376c0 (LWP 16804) "WorkerThread 3"  futex_wait (private=0, expected=2, futex_word=0x7f201a4e8ea0) at ../sysdeps/nptl/futex-internal.h:146
+  19   Thread 0x7f21ac4386c0 (LWP 16803) "WorkerThread 2"  0x00007f21ade98b41 in __futex_abstimed_wait_common64 (private=0, cancel=true, abstime=0x0, op=393, expected=0, futex_word=0x10a7bbd8) at ./nptl/futex-internal.c:57
+  20   Thread 0x7f21acc396c0 (LWP 16802) "WorkerThread 1"  futex_wait (private=0, expected=2, futex_word=0x7f201a4e8ea0) at ../sysdeps/nptl/futex-internal.h:146
+  21   Thread 0x7f21ad43a6c0 (LWP 16801) "WorkerThread 0"  futex_wait (private=0, expected=2, futex_word=0x7f201a4e8ea0) at ../sysdeps/nptl/futex-internal.h:146
+  22   Thread 0x7f21adc646c0 (LWP 16800) "godot"           0x00007f21ade98b41 in __futex_abstimed_wait_common64 (private=0, cancel=true, abstime=0x0, op=393, expected=0, futex_word=0x9f91678) at ./nptl/futex-internal.c:57
+
+Thread 22 (Thread 0x7f21adc646c0 (LWP 16800) "godot"):
+#0  0x00007f21ade98b41 in __futex_abstimed_wait_common64 (private=0, cancel=true, abstime=0x0, op=393, expected=0, futex_word=0x9f91678) at ./nptl/futex-internal.c:57
+#1  __futex_abstimed_wait_common (cancel=true, private=0, abstime=0x0, clockid=0, expected=0, futex_word=0x9f91678) at ./nptl/futex-internal.c:87
+#2  __GI___futex_abstimed_wait_cancelable64 (futex_word=futex_word@entry=0x9f91678, expected=expected@entry=0, clockid=clockid@entry=0, abstime=abstime@entry=0x0, private=private@entry=0) at ./nptl/futex-internal.c:139
+#3  0x00007f21ade9b5bd in __pthread_cond_wait_common (abstime=0x0, clockid=0, mutex=0x9f91628, cond=0x9f91650) at ./nptl/pthread_cond_wait.c:503
+#4  ___pthread_cond_wait (cond=0x9f91650, mutex=0x9f91628) at ./nptl/pthread_cond_wait.c:627
+#5  0x00000000044f3da3 in ?? ()
+#6  0x0000000004406195 in ?? ()
+#7  0x00000000052e6c23 in ?? ()
+#8  0x00007f21ade9c874 in start_thread (arg=<optimized out>) at ./nptl/pthread_create.c:447
+#9  0x00007f21adf29b0c in clone3 () at ../sysdeps/unix/sysv/linux/x86_64/clone3.S:78
+
+Thread 21 (Thread 0x7f21ad43a6c0 (LWP 16801) "WorkerThread 0"):
+#0  futex_wait (private=0, expected=2, futex_word=0x7f201a4e8ea0) at ../sysdeps/nptl/futex-internal.h:146
+#1  __GI___lll_lock_wait (futex=futex@entry=0x7f201a4e8ea0, private=0) at ./nptl/lowlevellock.c:49
+#2  0x00007f21ade9ff27 in lll_mutex_lock_optimized (mutex=0x7f201a4e8ea0) at ./nptl/pthread_mutex_lock.c:48
+#3  ___pthread_mutex_lock (mutex=0x7f201a4e8ea0) at ./nptl/pthread_mutex_lock.c:128
+#4  0x0000000003ed98e9 in ?? ()
+#5  0x0000000003f1d18c in ?? ()
+#6  0x0000000003dab556 in ?? ()
+#7  0x000000000375a175 in ?? ()
+#8  0x0000000001278405 in ?? ()
+#9  0x00000000048f6c2d in ?? ()
+#10 0x000000000496332e in ?? ()
+#11 0x00000000045f3eb1 in ?? ()
+#12 0x00000000045f554a in ?? ()
+#13 0x00000000045f02d2 in ?? ()
+#14 0x00000000045f0c26 in ?? ()
+#15 0x00000000045f0d09 in ?? ()
+#16 0x00000000045f02d2 in ?? ()
+#17 0x00000000045f1145 in ?? ()
+#18 0x0000000004904e93 in ?? ()
+#19 0x000000000490656f in ?? ()
+#20 0x00000000049075c4 in ?? ()
+#21 0x0000000003f1dab8 in ?? ()
+
+Thread 20 (Thread 0x7f21acc396c0 (LWP 16802) "WorkerThread 1"):
+#0  futex_wait (private=0, expected=2, futex_word=0x7f201a4e8ea0) at ../sysdeps/nptl/futex-internal.h:146
+#1  __GI___lll_lock_wait (futex=futex@entry=0x7f201a4e8ea0, private=0) at ./nptl/lowlevellock.c:49
+#2  0x00007f21ade9ff27 in lll_mutex_lock_optimized (mutex=0x7f201a4e8ea0) at ./nptl/pthread_mutex_lock.c:48
+#3  ___pthread_mutex_lock (mutex=0x7f201a4e8ea0) at ./nptl/pthread_mutex_lock.c:128
+#4  0x0000000003ed98e9 in ?? ()
+#5  0x0000000003f1d18c in ?? ()
+#6  0x0000000003dab556 in ?? ()
+#7  0x000000000375a175 in ?? ()
+#8  0x0000000001278405 in ?? ()
+#9  0x00000000048f6c2d in ?? ()
+#10 0x000000000496332e in ?? ()
+#11 0x00000000045f3eb1 in ?? ()
+#12 0x00000000045f554a in ?? ()
+#13 0x00000000045f02d2 in ?? ()
+#14 0x00000000045f0c26 in ?? ()
+#15 0x00000000045f0d09 in ?? ()
+#16 0x00000000045f02d2 in ?? ()
+#17 0x00000000045f1145 in ?? ()
+#18 0x0000000004904e93 in ?? ()
+#19 0x000000000490535c in ?? ()
+#20 0x0000000004406195 in ?? ()
+#21 0x00000000052e6c23 in ?? ()
+
+Thread 19 (Thread 0x7f21ac4386c0 (LWP 16803) "WorkerThread 2"):
+#0  0x00007f21ade98b41 in __futex_abstimed_wait_common64 (private=0, cancel=true, abstime=0x0, op=393, expected=0, futex_word=0x10a7bbd8) at ./nptl/futex-internal.c:57
+#1  __futex_abstimed_wait_common (cancel=true, private=0, abstime=0x0, clockid=0, expected=0, futex_word=0x10a7bbd8) at ./nptl/futex-internal.c:87
+#2  __GI___futex_abstimed_wait_cancelable64 (futex_word=futex_word@entry=0x10a7bbd8, expected=expected@entry=0, clockid=clockid@entry=0, abstime=abstime@entry=0x0, private=private@entry=0) at ./nptl/futex-internal.c:139
+#3  0x00007f21ade9b5bd in __pthread_cond_wait_common (abstime=0x0, clockid=0, mutex=0x10a7bb88, cond=0x10a7bbb0) at ./nptl/pthread_cond_wait.c:503
+#4  ___pthread_cond_wait (cond=0x10a7bbb0, mutex=0x10a7bb88) at ./nptl/pthread_cond_wait.c:627
+#5  0x00000000048fa975 in ?? ()
+#6  0x0000000003ebaaf7 in ?? ()
+#7  0x0000000003ed991d in ?? ()
+#8  0x0000000003f1d18c in ?? ()
+#9  0x0000000003dab556 in ?? ()
+#10 0x000000000375a175 in ?? ()
+#11 0x0000000001278405 in ?? ()
+#12 0x00000000048f6c2d in ?? ()
+#13 0x000000000496332e in ?? ()
+#14 0x00000000045f3eb1 in ?? ()
+#15 0x00000000045f554a in ?? ()
+#16 0x00000000045f02d2 in ?? ()
+#17 0x00000000045f0c26 in ?? ()
+#18 0x00000000045f0d09 in ?? ()
+#19 0x00000000045f02d2 in ?? ()
+#20 0x00000000045f1145 in ?? ()
+#21 0x0000000004904e93 in ?? ()
+
+Thread 18 (Thread 0x7f21abc376c0 (LWP 16804) "WorkerThread 3"):
+#0  futex_wait (private=0, expected=2, futex_word=0x7f201a4e8ea0) at ../sysdeps/nptl/futex-internal.h:146
+#1  __GI___lll_lock_wait (futex=futex@entry=0x7f201a4e8ea0, private=0) at ./nptl/lowlevellock.c:49
+#2  0x00007f21ade9ff27 in lll_mutex_lock_optimized (mutex=0x7f201a4e8ea0) at ./nptl/pthread_mutex_lock.c:48
+#3  ___pthread_mutex_lock (mutex=0x7f201a4e8ea0) at ./nptl/pthread_mutex_lock.c:128
+#4  0x0000000003ed98e9 in ?? ()
+#5  0x0000000003f1d18c in ?? ()
+#6  0x0000000003dab556 in ?? ()
+#7  0x000000000375a175 in ?? ()
+#8  0x0000000001278405 in ?? ()
+#9  0x00000000048f6c2d in ?? ()
+#10 0x000000000496332e in ?? ()
+#11 0x00000000045f3eb1 in ?? ()
+#12 0x00000000045f554a in ?? ()
+#13 0x00000000045f02d2 in ?? ()
+#14 0x00000000045f0c26 in ?? ()
+#15 0x00000000045f0d09 in ?? ()
+#16 0x00000000045f02d2 in ?? ()
+#17 0x00000000045f1145 in ?? ()
+#18 0x0000000004904e93 in ?? ()
+#19 0x000000000490535c in ?? ()
+#20 0x0000000004406195 in ?? ()
+#21 0x00000000052e6c23 in ?? ()
+
+Thread 17 (Thread 0x7f21893ff6c0 (LWP 16808) "godot"):
+#0  0x00007f21ade98b41 in __futex_abstimed_wait_common64 (private=-42, cancel=true, abstime=0x0, op=393, expected=0, futex_word=0xa93d814) at ./nptl/futex-internal.c:57
+#1  __futex_abstimed_wait_common (cancel=true, private=-42, abstime=0x0, clockid=0, expected=0, futex_word=0xa93d814) at ./nptl/futex-internal.c:87
+#2  __GI___futex_abstimed_wait_cancelable64 (futex_word=futex_word@entry=0xa93d814, expected=expected@entry=0, clockid=clockid@entry=0, abstime=abstime@entry=0x0, private=private@entry=0) at ./nptl/futex-internal.c:139
+#3  0x00007f21ade9b5bd in __pthread_cond_wait_common (abstime=0x0, clockid=0, mutex=0xa93d7c0, cond=0xa93d7e8) at ./nptl/pthread_cond_wait.c:503
+#4  ___pthread_cond_wait (cond=0xa93d7e8, mutex=0xa93d7c0) at ./nptl/pthread_cond_wait.c:627
+#5  0x00007f21a177ebdd in ?? () from /lib/x86_64-linux-gnu/libvulkan_lvp.so
+#6  0x00007f21a16870e0 in ?? () from /lib/x86_64-linux-gnu/libvulkan_lvp.so
+#7  0x00007f21a177eb0c in ?? () from /lib/x86_64-linux-gnu/libvulkan_lvp.so
+#8  0x00007f21ade9c874 in start_thread (arg=<optimized out>) at ./nptl/pthread_create.c:447
+#9  0x00007f21adf29b0c in clone3 () at ../sysdeps/unix/sysv/linux/x86_64/clone3.S:78
+
+Thread 16 (Thread 0x7f2188bfe6c0 (LWP 16809) "llvmpipe-0"):
+#0  0x00007f21ade98b41 in __futex_abstimed_wait_common64 (private=0, cancel=true, abstime=0x0, op=393, expected=0, futex_word=0xa940aec) at ./nptl/futex-internal.c:57
+#1  __futex_abstimed_wait_common (cancel=true, private=0, abstime=0x0, clockid=0, expected=0, futex_word=0xa940aec) at ./nptl/futex-internal.c:87
+#2  __GI___futex_abstimed_wait_cancelable64 (futex_word=futex_word@entry=0xa940aec, expected=expected@entry=0, clockid=clockid@entry=0, abstime=abstime@entry=0x0, private=private@entry=0) at ./nptl/futex-internal.c:139
+#3  0x00007f21ade9b5bd in __pthread_cond_wait_common (abstime=0x0, clockid=0, mutex=0xa940a98, cond=0xa940ac0) at ./nptl/pthread_cond_wait.c:503
+#4  ___pthread_cond_wait (cond=0xa940ac0, mutex=0xa940a98) at ./nptl/pthread_cond_wait.c:627
+#5  0x00007f21a177ebdd in ?? () from /lib/x86_64-linux-gnu/libvulkan_lvp.so
+#6  0x00007f21a1993a53 in ?? () from /lib/x86_64-linux-gnu/libvulkan_lvp.so
+#7  0x00007f21a177eb0c in ?? () from /lib/x86_64-linux-gnu/libvulkan_lvp.so
+#8  0x00007f21ade9c874 in start_thread (arg=<optimized out>) at ./nptl/pthread_create.c:447
+#9  0x00007f21adf29b0c in clone3 () at ../sysdeps/unix/sysv/linux/x86_64/clone3.S:78
+
+Thread 15 (Thread 0x7f2183fff6c0 (LWP 16810) "llvmpipe-1"):
+#0  0x00007f21ade98b41 in __futex_abstimed_wait_common64 (private=65535, cancel=true, abstime=0x0, op=393, expected=0, futex_word=0xa940c4c) at ./nptl/futex-internal.c:57
+#1  __futex_abstimed_wait_common (cancel=true, private=65535, abstime=0x0, clockid=0, expected=0, futex_word=0xa940c4c) at ./nptl/futex-internal.c:87
+#2  __GI___futex_abstimed_wait_cancelable64 (futex_word=futex_word@entry=0xa940c4c, expected=expected@entry=0, clockid=clockid@entry=0, abstime=abstime@entry=0x0, private=private@entry=0) at ./nptl/futex-internal.c:139
+#3  0x00007f21ade9b5bd in __pthread_cond_wait_common (abstime=0x0, clockid=0, mutex=0xa940bf8, cond=0xa940c20) at ./nptl/pthread_cond_wait.c:503
+#4  ___pthread_cond_wait (cond=0xa940c20, mutex=0xa940bf8) at ./nptl/pthread_cond_wait.c:627
+#5  0x00007f21a177ebdd in ?? () from /lib/x86_64-linux-gnu/libvulkan_lvp.so
+#6  0x00007f21a1993a53 in ?? () from /lib/x86_64-linux-gnu/libvulkan_lvp.so
+#7  0x00007f21a177eb0c in ?? () from /lib/x86_64-linux-gnu/libvulkan_lvp.so
+#8  0x00007f21ade9c874 in start_thread (arg=<optimized out>) at ./nptl/pthread_create.c:447
+#9  0x00007f21adf29b0c in clone3 () at ../sysdeps/unix/sysv/linux/x86_64/clone3.S:78
+
+Thread 14 (Thread 0x7f21837fe6c0 (LWP 16811) "llvmpipe-2"):
+#0  0x00007f21ade98b41 in __futex_abstimed_wait_common64 (private=65535, cancel=true, abstime=0x0, op=393, expected=0, futex_word=0xa940da8) at ./nptl/futex-internal.c:57
+#1  __futex_abstimed_wait_common (cancel=true, private=65535, abstime=0x0, clockid=0, expected=0, futex_word=0xa940da8) at ./nptl/futex-internal.c:87
+#2  __GI___futex_abstimed_wait_cancelable64 (futex_word=futex_word@entry=0xa940da8, expected=expected@entry=0, clockid=clockid@entry=0, abstime=abstime@entry=0x0, private=private@entry=0) at ./nptl/futex-internal.c:139
+#3  0x00007f21ade9b5bd in __pthread_cond_wait_common (abstime=0x0, clockid=0, mutex=0xa940d58, cond=0xa940d80) at ./nptl/pthread_cond_wait.c:503
+#4  ___pthread_cond_wait (cond=0xa940d80, mutex=0xa940d58) at ./nptl/pthread_cond_wait.c:627
+#5  0x00007f21a177ebdd in ?? () from /lib/x86_64-linux-gnu/libvulkan_lvp.so
+#6  0x00007f21a1993a53 in ?? () from /lib/x86_64-linux-gnu/libvulkan_lvp.so
+#7  0x00007f21a177eb0c in ?? () from /lib/x86_64-linux-gnu/libvulkan_lvp.so
+#8  0x00007f21ade9c874 in start_thread (arg=<optimized out>) at ./nptl/pthread_create.c:447
+#9  0x00007f21adf29b0c in clone3 () at ../sysdeps/unix/sysv/linux/x86_64/clone3.S:78
+
+Thread 13 (Thread 0x7f2182ffd6c0 (LWP 16812) "llvmpipe-3"):
+#0  0x00007f21ade98b41 in __futex_abstimed_wait_common64 (private=65535, cancel=true, abstime=0x0, op=393, expected=0, futex_word=0xa940f08) at ./nptl/futex-internal.c:57
+#1  __futex_abstimed_wait_common (cancel=true, private=65535, abstime=0x0, clockid=0, expected=0, futex_word=0xa940f08) at ./nptl/futex-internal.c:87
+#2  __GI___futex_abstimed_wait_cancelable64 (futex_word=futex_word@entry=0xa940f08, expected=expected@entry=0, clockid=clockid@entry=0, abstime=abstime@entry=0x0, private=private@entry=0) at ./nptl/futex-internal.c:139
+#3  0x00007f21ade9b5bd in __pthread_cond_wait_common (abstime=0x0, clockid=0, mutex=0xa940eb8, cond=0xa940ee0) at ./nptl/pthread_cond_wait.c:503
+#4  ___pthread_cond_wait (cond=0xa940ee0, mutex=0xa940eb8) at ./nptl/pthread_cond_wait.c:627
+#5  0x00007f21a177ebdd in ?? () from /lib/x86_64-linux-gnu/libvulkan_lvp.so
+#6  0x00007f21a1993a53 in ?? () from /lib/x86_64-linux-gnu/libvulkan_lvp.so
+#7  0x00007f21a177eb0c in ?? () from /lib/x86_64-linux-gnu/libvulkan_lvp.so
+#8  0x00007f21ade9c874 in start_thread (arg=<optimized out>) at ./nptl/pthread_create.c:447
+#9  0x00007f21adf29b0c in clone3 () at ../sysdeps/unix/sysv/linux/x86_64/clone3.S:78
+
+Thread 12 (Thread 0x7f21827fc6c0 (LWP 16813) "godot"):
+#0  0x00007f21ade98b41 in __futex_abstimed_wait_common64 (private=1031241728, cancel=true, abstime=0x0, op=393, expected=0, futex_word=0xa944170) at ./nptl/futex-internal.c:57
+#1  __futex_abstimed_wait_common (cancel=true, private=1031241728, abstime=0x0, clockid=0, expected=0, futex_word=0xa944170) at ./nptl/futex-internal.c:87
+#2  __GI___futex_abstimed_wait_cancelable64 (futex_word=futex_word@entry=0xa944170, expected=expected@entry=0, clockid=clockid@entry=0, abstime=abstime@entry=0x0, private=private@entry=0) at ./nptl/futex-internal.c:139
+#3  0x00007f21ade9b5bd in __pthread_cond_wait_common (abstime=0x0, clockid=0, mutex=0xa944120, cond=0xa944148) at ./nptl/pthread_cond_wait.c:503
+#4  ___pthread_cond_wait (cond=0xa944148, mutex=0xa944120) at ./nptl/pthread_cond_wait.c:627
+#5  0x00007f21a177ebdd in ?? () from /lib/x86_64-linux-gnu/libvulkan_lvp.so
+#6  0x00007f21a199043b in ?? () from /lib/x86_64-linux-gnu/libvulkan_lvp.so
+#7  0x00007f21a177eb0c in ?? () from /lib/x86_64-linux-gnu/libvulkan_lvp.so
+#8  0x00007f21ade9c874 in start_thread (arg=<optimized out>) at ./nptl/pthread_create.c:447
+#9  0x00007f21adf29b0c in clone3 () at ../sysdeps/unix/sysv/linux/x86_64/clone3.S:78
+
+Thread 11 (Thread 0x7f2181ffb6c0 (LWP 16814) "godot"):
+#0  0x00007f21ade98b41 in __futex_abstimed_wait_common64 (private=1042931712, cancel=true, abstime=0x0, op=393, expected=0, futex_word=0xa944170) at ./nptl/futex-internal.c:57
+#1  __futex_abstimed_wait_common (cancel=true, private=1042931712, abstime=0x0, clockid=0, expected=0, futex_word=0xa944170) at ./nptl/futex-internal.c:87
+#2  __GI___futex_abstimed_wait_cancelable64 (futex_word=futex_word@entry=0xa944170, expected=expected@entry=0, clockid=clockid@entry=0, abstime=abstime@entry=0x0, private=private@entry=0) at ./nptl/futex-internal.c:139
+#3  0x00007f21ade9b5bd in __pthread_cond_wait_common (abstime=0x0, clockid=0, mutex=0xa944120, cond=0xa944148) at ./nptl/pthread_cond_wait.c:503
+#4  ___pthread_cond_wait (cond=0xa944148, mutex=0xa944120) at ./nptl/pthread_cond_wait.c:627
+#5  0x00007f21a177ebdd in ?? () from /lib/x86_64-linux-gnu/libvulkan_lvp.so
+#6  0x00007f21a199043b in ?? () from /lib/x86_64-linux-gnu/libvulkan_lvp.so
+#7  0x00007f21a177eb0c in ?? () from /lib/x86_64-linux-gnu/libvulkan_lvp.so
+#8  0x00007f21ade9c874 in start_thread (arg=<optimized out>) at ./nptl/pthread_create.c:447
+#9  0x00007f21adf29b0c in clone3 () at ../sysdeps/unix/sysv/linux/x86_64/clone3.S:78
+
+Thread 10 (Thread 0x7f21817fa6c0 (LWP 16815) "godot"):
+#0  0x00007f21ade98b41 in __futex_abstimed_wait_common64 (private=1032495104, cancel=true, abstime=0x0, op=393, expected=0, futex_word=0xa944170) at ./nptl/futex-internal.c:57
+#1  __futex_abstimed_wait_common (cancel=true, private=1032495104, abstime=0x0, clockid=0, expected=0, futex_word=0xa944170) at ./nptl/futex-internal.c:87
+#2  __GI___futex_abstimed_wait_cancelable64 (futex_word=futex_word@entry=0xa944170, expected=expected@entry=0, clockid=clockid@entry=0, abstime=abstime@entry=0x0, private=private@entry=0) at ./nptl/futex-internal.c:139
+#3  0x00007f21ade9b5bd in __pthread_cond_wait_common (abstime=0x0, clockid=0, mutex=0xa944120, cond=0xa944148) at ./nptl/pthread_cond_wait.c:503
+#4  ___pthread_cond_wait (cond=0xa944148, mutex=0xa944120) at ./nptl/pthread_cond_wait.c:627
+#5  0x00007f21a177ebdd in ?? () from /lib/x86_64-linux-gnu/libvulkan_lvp.so
+#6  0x00007f21a199043b in ?? () from /lib/x86_64-linux-gnu/libvulkan_lvp.so
+#7  0x00007f21a177eb0c in ?? () from /lib/x86_64-linux-gnu/libvulkan_lvp.so
+#8  0x00007f21ade9c874 in start_thread (arg=<optimized out>) at ./nptl/pthread_create.c:447
+#9  0x00007f21adf29b0c in clone3 () at ../sysdeps/unix/sysv/linux/x86_64/clone3.S:78
+
+Thread 9 (Thread 0x7f2180ff96c0 (LWP 16816) "godot"):
+#0  0x00007f21ade98b41 in __futex_abstimed_wait_common64 (private=1043251200, cancel=true, abstime=0x0, op=393, expected=0, futex_word=0xa944170) at ./nptl/futex-internal.c:57
+#1  __futex_abstimed_wait_common (cancel=true, private=1043251200, abstime=0x0, clockid=0, expected=0, futex_word=0xa944170) at ./nptl/futex-internal.c:87
+#2  __GI___futex_abstimed_wait_cancelable64 (futex_word=futex_word@entry=0xa944170, expected=expected@entry=0, clockid=clockid@entry=0, abstime=abstime@entry=0x0, private=private@entry=0) at ./nptl/futex-internal.c:139
+#3  0x00007f21ade9b5bd in __pthread_cond_wait_common (abstime=0x0, clockid=0, mutex=0xa944120, cond=0xa944148) at ./nptl/pthread_cond_wait.c:503
+#4  ___pthread_cond_wait (cond=0xa944148, mutex=0xa944120) at ./nptl/pthread_cond_wait.c:627
+#5  0x00007f21a177ebdd in ?? () from /lib/x86_64-linux-gnu/libvulkan_lvp.so
+#6  0x00007f21a199043b in ?? () from /lib/x86_64-linux-gnu/libvulkan_lvp.so
+#7  0x00007f21a177eb0c in ?? () from /lib/x86_64-linux-gnu/libvulkan_lvp.so
+#8  0x00007f21ade9c874 in start_thread (arg=<optimized out>) at ./nptl/pthread_create.c:447
+#9  0x00007f21adf29b0c in clone3 () at ../sysdeps/unix/sysv/linux/x86_64/clone3.S:78
+
+Thread 8 (Thread 0x7f215ffff6c0 (LWP 16817) "godot:disk$0"):
+#0  0x00007f21ade98b41 in __futex_abstimed_wait_common64 (private=0, cancel=true, abstime=0x0, op=393, expected=0, futex_word=0x9d6312c) at ./nptl/futex-internal.c:57
+#1  __futex_abstimed_wait_common (cancel=true, private=0, abstime=0x0, clockid=0, expected=0, futex_word=0x9d6312c) at ./nptl/futex-internal.c:87
+#2  __GI___futex_abstimed_wait_cancelable64 (futex_word=futex_word@entry=0x9d6312c, expected=expected@entry=0, clockid=clockid@entry=0, abstime=abstime@entry=0x0, private=private@entry=0) at ./nptl/futex-internal.c:139
+#3  0x00007f21ade9b5bd in __pthread_cond_wait_common (abstime=0x0, clockid=0, mutex=0x9d630d0, cond=0x9d63100) at ./nptl/pthread_cond_wait.c:503
+#4  ___pthread_cond_wait (cond=0x9d63100, mutex=0x9d630d0) at ./nptl/pthread_cond_wait.c:627
+#5  0x00007f21a177ebdd in ?? () from /lib/x86_64-linux-gnu/libvulkan_lvp.so
+#6  0x00007f21a174e50b in ?? () from /lib/x86_64-linux-gnu/libvulkan_lvp.so
+#7  0x00007f21a177eb0c in ?? () from /lib/x86_64-linux-gnu/libvulkan_lvp.so
+#8  0x00007f21ade9c874 in start_thread (arg=<optimized out>) at ./nptl/pthread_create.c:447
+#9  0x00007f21adf29b0c in clone3 () at ../sysdeps/unix/sysv/linux/x86_64/clone3.S:78
+
+Thread 7 (Thread 0x7f215d7fe6c0 (LWP 16818) "godot"):
+#0  0x00007f21adf26be7 in __GI___select (nfds=7, readfds=0x7f215d7fca10, writefds=0x0, exceptfds=0x0, timeout=0x7f215d7fca00) at ../sysdeps/unix/sysv/linux/select.c:69
+#1  0x00000000004bc1fb in ?? ()
+#2  0x00000000004de9fd in ?? ()
+#3  0x0000000004406195 in ?? ()
+#4  0x00000000052e6c23 in ?? ()
+#5  0x00007f21ade9c874 in start_thread (arg=<optimized out>) at ./nptl/pthread_create.c:447
+#6  0x00007f21adf29b0c in clone3 () at ../sysdeps/unix/sysv/linux/x86_64/clone3.S:78
+
+Thread 6 (Thread 0x7f215cffd6c0 (LWP 16820) "godot"):
+#0  0x00007f21adeec8df in __GI___clock_nanosleep (clock_id=clock_id@entry=0, flags=flags@entry=0, req=0x7f215cffb730, rem=0x7f215cffb740) at ../sysdeps/unix/sysv/linux/clock_nanosleep.c:78
+#1  0x00007f21adef9807 in __GI___nanosleep (req=<optimized out>, rem=<optimized out>) at ../sysdeps/unix/sysv/linux/nanosleep.c:25
+#2  0x0000000004d9a34a in ?? ()
+#3  0x00000000005252aa in ?? ()
+#4  0x0000000004406195 in ?? ()
+#5  0x00000000052e6c23 in ?? ()
+#6  0x00007f21ade9c874 in start_thread (arg=<optimized out>) at ./nptl/pthread_create.c:447
+#7  0x00007f21adf29b0c in clone3 () at ../sysdeps/unix/sysv/linux/x86_64/clone3.S:78
+
+Thread 5 (Thread 0x7f21517fe6c0 (LWP 16824) "godot"):
+#0  0x00007f21adeec8df in __GI___clock_nanosleep (clock_id=clock_id@entry=0, flags=flags@entry=0, req=0x7f21517fca70, rem=0x7f21517fca80) at ../sysdeps/unix/sysv/linux/clock_nanosleep.c:78
+#1  0x00007f21adef9807 in __GI___nanosleep (req=<optimized out>, rem=<optimized out>) at ../sysdeps/unix/sysv/linux/nanosleep.c:25
+#2  0x0000000004d9a34a in ?? ()
+#3  0x0000000003b051a3 in ?? ()
+#4  0x0000000004406195 in ?? ()
+#5  0x00000000052e6c23 in ?? ()
+#6  0x00007f21ade9c874 in start_thread (arg=<optimized out>) at ./nptl/pthread_create.c:447
+#7  0x00007f21adf29b0c in clone3 () at ../sysdeps/unix/sysv/linux/x86_64/clone3.S:78
+
+Thread 4 (Thread 0x7f2146bff6c0 (LWP 16834) "godot"):
+#0  0x00007f21ade98b41 in __futex_abstimed_wait_common64 (private=0, cancel=true, abstime=0x0, op=393, expected=0, futex_word=0x108b72f0) at ./nptl/futex-internal.c:57
+#1  __futex_abstimed_wait_common (cancel=true, private=0, abstime=0x0, clockid=0, expected=0, futex_word=0x108b72f0) at ./nptl/futex-internal.c:87
+#2  __GI___futex_abstimed_wait_cancelable64 (futex_word=futex_word@entry=0x108b72f0, expected=expected@entry=0, clockid=clockid@entry=0, abstime=abstime@entry=0x0, private=private@entry=0) at ./nptl/futex-internal.c:139
+#3  0x00007f21ade9b5bd in __pthread_cond_wait_common (abstime=0x0, clockid=0, mutex=0x108b72a0, cond=0x108b72c8) at ./nptl/pthread_cond_wait.c:503
+#4  ___pthread_cond_wait (cond=0x108b72c8, mutex=0x108b72a0) at ./nptl/pthread_cond_wait.c:627
+#5  0x00000000006e23d6 in ?? ()
+#6  0x00000000052e6c23 in ?? ()
+#7  0x00007f21ade9c874 in start_thread (arg=<optimized out>) at ./nptl/pthread_create.c:447
+#8  0x00007f21adf29b0c in clone3 () at ../sysdeps/unix/sysv/linux/x86_64/clone3.S:78
+
+Thread 3 (Thread 0x7f2147fff6c0 (LWP 17033) "WSI swapchain q"):
+#0  0x00007f21ade98b41 in __futex_abstimed_wait_common64 (private=0, cancel=true, abstime=0x7f2147ffda90, op=137, expected=0, futex_word=0xf521eb4) at ./nptl/futex-internal.c:57
+#1  __futex_abstimed_wait_common (cancel=true, private=0, abstime=0x7f2147ffda90, clockid=32545, expected=0, futex_word=0xf521eb4) at ./nptl/futex-internal.c:87
+#2  __GI___futex_abstimed_wait_cancelable64 (futex_word=futex_word@entry=0xf521eb4, expected=expected@entry=0, clockid=clockid@entry=1, abstime=abstime@entry=0x7f2147ffda90, private=private@entry=0) at ./nptl/futex-internal.c:139
+#3  0x00007f21ade9ba5e in __pthread_cond_wait_common (abstime=0x7f2147ffda90, clockid=1, mutex=0xf521e60, cond=0xf521e88) at ./nptl/pthread_cond_wait.c:503
+#4  ___pthread_cond_timedwait64 (cond=0xf521e88, mutex=0xf521e60, abstime=0x7f2147ffda90) at ./nptl/pthread_cond_wait.c:652
+#5  0x00007f21a174152d in ?? () from /lib/x86_64-linux-gnu/libvulkan_lvp.so
+#6  0x00007f21a166934a in ?? () from /lib/x86_64-linux-gnu/libvulkan_lvp.so
+#7  0x00007f21a177eb0c in ?? () from /lib/x86_64-linux-gnu/libvulkan_lvp.so
+#8  0x00007f21ade9c874 in start_thread (arg=<optimized out>) at ./nptl/pthread_create.c:447
+#9  0x00007f21adf29b0c in clone3 () at ../sysdeps/unix/sysv/linux/x86_64/clone3.S:78
+
+Thread 2 (Thread 0x7f2150ffd6c0 (LWP 17034) "WSI swapchain e"):
+#0  0x00007f21ade98b41 in __futex_abstimed_wait_common64 (private=0, cancel=true, abstime=0x0, op=393, expected=0, futex_word=0xf521f8c) at ./nptl/futex-internal.c:57
+#1  __futex_abstimed_wait_common (cancel=true, private=0, abstime=0x0, clockid=0, expected=0, futex_word=0xf521f8c) at ./nptl/futex-internal.c:87
+#2  __GI___futex_abstimed_wait_cancelable64 (futex_word=futex_word@entry=0xf521f8c, expected=expected@entry=0, clockid=clockid@entry=0, abstime=abstime@entry=0x0, private=private@entry=0) at ./nptl/futex-internal.c:139
+#3  0x00007f21ade9b5bd in __pthread_cond_wait_common (abstime=0x0, clockid=0, mutex=0xf521f38, cond=0xf521f60) at ./nptl/pthread_cond_wait.c:503
+#4  ___pthread_cond_wait (cond=0xf521f60, mutex=0xf521f38) at ./nptl/pthread_cond_wait.c:627
+#5  0x00007f21a174155d in ?? () from /lib/x86_64-linux-gnu/libvulkan_lvp.so
+#6  0x00007f21a1669d79 in ?? () from /lib/x86_64-linux-gnu/libvulkan_lvp.so
+#7  0x00007f21a177eb0c in ?? () from /lib/x86_64-linux-gnu/libvulkan_lvp.so
+#8  0x00007f21ade9c874 in start_thread (arg=<optimized out>) at ./nptl/pthread_create.c:447
+#9  0x00007f21adf29b0c in clone3 () at ../sysdeps/unix/sysv/linux/x86_64/clone3.S:78
+
+Thread 1 (Thread 0x7f21ae149b00 (LWP 16798) "godot"):
+#0  futex_wait (private=0, expected=2, futex_word=0x7f201a4e8ea0) at ../sysdeps/nptl/futex-internal.h:146
+#1  __GI___lll_lock_wait (futex=futex@entry=0x7f201a4e8ea0, private=0) at ./nptl/lowlevellock.c:49
+#2  0x00007f21ade9ff27 in lll_mutex_lock_optimized (mutex=0x7f201a4e8ea0) at ./nptl/pthread_mutex_lock.c:48
+#3  ___pthread_mutex_lock (mutex=0x7f201a4e8ea0) at ./nptl/pthread_mutex_lock.c:128
+#4  0x0000000003eefa42 in ?? ()
+#5  0x0000000003f4ae05 in ?? ()
+#6  0x0000000003fa80f3 in ?? ()
+#7  0x000000000433b82d in ?? ()
+#8  0x0000000003e0683a in ?? ()
+#9  0x0000000000566334 in ?? ()
+#10 0x000000000042c157 in ?? ()
+#11 0x00007f21ade2a1ca in __libc_start_call_main (main=main@entry=0x42be50, argc=argc@entry=14, argv=argv@entry=0x7ffe095464c8) at ../sysdeps/nptl/libc_start_call_main.h:58
+#12 0x00007f21ade2a28b in __libc_start_main_impl (main=0x42be50, argc=14, argv=0x7ffe095464c8, init=<optimized out>, fini=<optimized out>, rtld_fini=<optimized out>, stack_end=0x7ffe095464b8) at ../csu/libc-start.c:360
+#13 0x000000000048a6da in ?? ()
+[Inferior 1 (process 16798) detached]
