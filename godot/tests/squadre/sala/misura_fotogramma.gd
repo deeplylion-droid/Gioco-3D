@@ -174,11 +174,11 @@ func _una_luce_alla_volta() -> void:
 		var n := x as Light3D
 		n.shadow_enabled = true
 		var r := []
-		for i in 5:
+		for i in 3:
 			await _uno()
 			r.append(RenderingServer.viewport_get_render_info(vp, RenderingServer.VIEWPORT_RENDER_INFO_TYPE_SHADOW, RenderingServer.VIEWPORT_RENDER_INFO_PRIMITIVES_IN_FRAME) / 1000)
 		n.shadow_enabled = false
-		print("F luce %-55s %s d%.0f r%.1f en%.2f | migliaia per fotogramma %s" % [String(_l.get_path_to(n)).right(55), n.get_class().left(4),
+		if r[-1] > 0: print("F luce %-55s %s d%.0f r%.1f en%.2f | migliaia per fotogramma %s" % [String(_l.get_path_to(n)).right(55), n.get_class().left(4),
 				n.global_position.distance_to(_cam.global_position), n.get_param(Light3D.PARAM_RANGE), n.light_energy, r])
 	ll.map(func(n): if is_instance_valid(n): n.shadow_enabled = true)
 

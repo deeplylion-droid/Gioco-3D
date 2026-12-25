@@ -24,6 +24,8 @@ const PALMA_DRITTA := Vector3(9.3, 0.0, -10.4)
 ## La piscina in pianta (x da -7 a 7, z da -13,2 a 5) e la quota dell'acqua: a filo dell'orlo.
 const PISCINA := Rect2(-7.0, -13.2, 14.0, 18.2)
 const PELO := -0.14
+const PAPERE := ["ogg_paperella_gigante_0", "ogg_paperella_gigante_1"]
+const PESCA := 0.14              # quanta paperella sta sott'acqua
 const RIVA := -12.65             # dove l'acqua finisce sulla spiaggia (z)
 const RIVA_MURO := -11.85        # fin dove si entra coi piedi: la strada della spiaggia (z -12,75) resta libera
 
@@ -42,6 +44,9 @@ var _arancione: Node3D
 var _a_terra: Array[Transform3D] = []
 var _in_acqua: Array[Transform3D] = []
 var acqua: MeshInstance3D
+## Le due paperelle giganti (a galla quando la piscina è piena) e la paperella sulla pila: le usa RitorniSala.
+var papere: Array[Node3D] = []
+var fermacarte: MeshInstance3D
 var _prima := {}            # nodo -> Transform3D
 var _spenti: Array[Node3D] = []
 var _nuovi: Node3D
@@ -266,6 +271,7 @@ func _pila(s: Node) -> void:
 		p.name = "paperella_fermacarte"
 		p.mesh = papera
 		_nuovi.add_child(p)
+		fermacarte = p
 		var k := 1.5
 		p.global_transform = Transform3D(Basis(Vector3.UP, PI * 0.75).scaled(Vector3.ONE * k), PILA + Vector3(0.0, alto + 0.0045 - papera.get_aabb().position.y * k, 0.0))
 
@@ -291,11 +297,33 @@ func _riempi() -> void:
 	if c:
 		c.call(&"aggiungi_specchio", m)
 	_riva()
+	_papere()
 	_vara_la_flotta.call_deferred()
 	# la Polaroid che non avevi preso l'ha ripescata lei: sull'orlo, asciutta
 	var p := get_node_or_null(polaroid) as Node3D
 	if p and is_instance_valid(p) and p.is_inside_tree() and p.global_position.y < -0.3:
 		_sposta(p, Transform3D(Basis.IDENTITY, Vector3(1.2, 0.02, -13.75)))
+
+
+## Le due paperelle giganti stavano coricate sul fondo asciutto: con l'acqua galleggiano, dritte, girate verso la cupola.
+func _papere() -> void:
+	papere.clear()
+	var s := get_node_or_null(sala)
+	for n in PAPERE:
+		var p := s.find_child(n, true, false) as MeshInstance3D if s else null
+		if p == null or p.mesh == null:
+			continue
+		papere.append(p)
+		var k := p.global_basis.get_scale().x
+		var y := PELO - p.mesh.get_aabb().position.y * k - p.mesh.get_aabb().size.y * k * PESCA
+		_sposta(p, Transform3D(Basis.from_scale(Vector3.ONE * k), Vector3(p.global_position.x, y, p.global_position.z)))
+		gira_papera(p, Vector3(0.0, 0.0, -3.0))
+
+
+## Gira [param p] (dritta, col muso a +Z) verso [param dove].
+func gira_papera(p: Node3D, dove: Vector3) -> void:
+	var v := dove - p.global_position
+	_sposta(p, Transform3D(Basis(Vector3.UP, atan2(v.x, v.z)).scaled(Vector3.ONE * p.global_basis.get_scale().x), p.global_position))
 
 
 ## L'acqua è sua: non ci si entra. Un muro invisibile basso lungo l'orlo, sul livello delle barriere come il cordone della vasca
@@ -337,6 +365,8 @@ func disfa() -> void:
 	_a_terra.clear()
 	_in_acqua.clear()
 	_flotta = null
+	papere.clear()
+	fermacarte = null
 	if acqua:
 		var c := get_node_or_null(campana)
 		if c:

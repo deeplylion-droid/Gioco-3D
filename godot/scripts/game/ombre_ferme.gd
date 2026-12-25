@@ -11,11 +11,26 @@ extends Node3D
 ## Chi nasce dopo (lei, i bambini, la flotta) fa ombra alla luna come prima. Indietro: OmbreFerme.attive = false.
 
 const STRATO_LUNA := 1 << 5
+## Le cose grandi fuori dalla colonna di luce della cupola: fanno ombra solo al lampo, che arriva da dove vuole.
+const STRATO_LAMPO := 1 << 6
 ## Dove finisce la sala verso nord: oltre ci sono le stanze.
 const NORD := 20.4
 const TETTO := AABB(Vector3(-80.0, 9.0, 20.6), Vector3(140.0, 0.2, 120.0))
-## Sotto la cupola: da qui a qui (m, in pianta) anche le cose piccole fanno ombra alla luna.
-const SOTTO_LA_CUPOLA := Rect2(-9.0, -14.0, 18.0, 33.0)
+## L'apertura della cupola: centro (con la quota) e raggio con un margine. Da qui scende la colonna di luce della luna.
+const APERTURA := Vector3(0.0, 13.0, -5.0)
+const APERTURA_RAGGIO := 15.0
+## La direzione della luna (Campana.direzione).
+const DIREZIONE := Vector3(0.12, -1.0, 0.80)
+## Il guscio della sala: ferma la luna dappertutto, anche fuori dalla colonna.
+const GUSCIO: Array[String] = ["Sala/Architettura", "Sala/Cupola", "Sala/Piscina", "Sala/TorreScivoli"]
+## Le lampade delle stanze si spengono da lontano (m), ombra e luce insieme: dalla sala non si vedono, e il motore, che dietro i muri
+## scarta gli oggetti ma non le luci, rifaceva lo stesso le ombre di tutte. [da dove, a dove, inizio]
+const STANZE := [
+	[Vector3(-14.0, -2.6, 20.4), Vector3(17.0, 4.0, 47.0), 26.0],      # interni
+	[Vector3(-6.0, -13.0, -3.0), Vector3(10.0, -2.0, 50.0), 30.0],     # tecnici
+	[Vector3(-90.0, -14.0, 28.0), Vector3(-12.0, 12.0, 130.0), 36.0],  # la risalita
+]
+const SPEGNIMENTO := 6.0
 const GRANDE := 2.2
 const MINIMA := 0.25
 ## Chi si muove sempre, e da quanto lontano (m) la sua ombra non si vede più.
@@ -59,6 +74,7 @@ func _prepara() -> void:
 		var l := x as Light3D
 		if not (l is DirectionalLight3D) and l.get_param(Light3D.PARAM_RANGE) > 100.0:
 			l.set_param(Light3D.PARAM_RANGE, 20.0 if l.shadow_enabled else 40.0)
+		_da_lontano(l)
 	_pronto = true
 
 
@@ -142,9 +158,7 @@ static func _si_anima(m: MeshInstance3D) -> bool:
 
 func _luna(sala: Node) -> void:
 	for x in sala.find_children("*", "GeometryInstance3D", true, false):
-		var g := x as GeometryInstance3D
-		if g.cast_shadow != SHADOW_OFF and _serve_alla_luna(g):
-			Strati.metti(g, g.layers | STRATO_LUNA)
+		_iscrivi(x as GeometryInstance3D, String(sala.get_path_to(x)))
 	var t := MeshInstance3D.new()
 	t.name = "TettoDelleStanze"
 	var b := BoxMesh.new()
@@ -158,31 +172,57 @@ func _luna(sala: Node) -> void:
 	get_tree().node_added.connect(_nato)
 	for x in sala.find_children("*", "DirectionalLight3D", true, false):
 		var l := x as DirectionalLight3D
-		l.shadow_caster_mask = STRATO_LUNA
+		l.shadow_caster_mask = STRATO_LUNA if l.name == &"luce_luna" else (STRATO_LUNA | STRATO_LAMPO)
 		l.directional_shadow_mode = DirectionalLight3D.SHADOW_PARALLEL_2_SPLITS
 		l.directional_shadow_max_distance = 50.0
 		l.directional_shadow_split_1 = 0.3
 
 
-static func _serve_alla_luna(g: GeometryInstance3D) -> bool:
+func _iscrivi(g: GeometryInstance3D, via: String) -> void:
+	if g.cast_shadow == SHADOW_OFF:
+		return
 	var b := g.global_transform * g.get_aabb()
-	if b.position.z > NORD:
-		return false
-	# (sotto il pavimento della sala la luna arriva solo nella piscina e nelle vasche)
-	if b.end.y < -3.2:
-		return false
+	# (a nord ci sono le stanze, sotto il pavimento i tecnici: ci pensano il tetto e il pavimento)
+	if b.position.z > NORD or b.end.y < -3.2:
+		return
 	var lungo := b.get_longest_axis_size()
-	if lungo >= GRANDE:
-		return true
-	return lungo >= MINIMA and SOTTO_LA_CUPOLA.intersects(Rect2(b.position.x, b.position.z, b.size.x, b.size.z))
+	if GUSCIO.any(func(p: String) -> bool: return via.begins_with(p)) or lungo >= MINIMA and _nella_colonna(b):
+		Strati.metti(g, g.layers | STRATO_LUNA)
+	elif lungo >= GRANDE:
+		Strati.metti(g, g.layers | STRATO_LAMPO)
+
+
+## Vero se la luce che entra dalla cupola può toccare [param b] (la luna di Campana, sempre la stessa direzione).
+static func _nella_colonna(b: AABB) -> bool:
+	for y: float in [b.position.y, b.end.y]:
+		var giu := maxf(APERTURA.y - y, 0.0) / -DIREZIONE.y
+		var c := Vector2(APERTURA.x + DIREZIONE.x * giu, APERTURA.z + DIREZIONE.z * giu)
+		if c.distance_to(c.clamp(Vector2(b.position.x, b.position.z), Vector2(b.end.x, b.end.z))) < APERTURA_RAGGIO:
+			return true
+	return false
+
+
+static func _da_lontano(l: Light3D) -> void:
+	if l is DirectionalLight3D or l.distance_fade_enabled:
+		return
+	for s in STANZE:
+		if AABB(s[0], s[1] - s[0]).has_point(l.global_position):
+			l.distance_fade_enabled = true
+			l.distance_fade_begin = s[2]
+			l.distance_fade_length = SPEGNIMENTO
+			l.distance_fade_shadow = float(s[2]) + SPEGNIMENTO
+			return
 
 
 func _nato(n: Node) -> void:
-	if n is GeometryInstance3D:
+	if n is GeometryInstance3D or n is Light3D:
 		_nato_dopo.call_deferred(n)
 
 
 func _nato_dopo(n: Variant) -> void:
-	if is_instance_valid(n) and (n as Node).is_inside_tree() and (n as GeometryInstance3D).cast_shadow != SHADOW_OFF \
-			and (n as GeometryInstance3D).layers & 1 and _serve_alla_luna(n as GeometryInstance3D):
-		Strati.metti(n as GeometryInstance3D, (n as GeometryInstance3D).layers | STRATO_LUNA)
+	if not is_instance_valid(n) or not (n as Node).is_inside_tree():
+		return
+	if n is Light3D:
+		_da_lontano(n as Light3D)
+	elif (n as GeometryInstance3D).layers & 1:
+		_iscrivi(n as GeometryInstance3D, "")
