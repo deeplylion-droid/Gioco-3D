@@ -39,8 +39,8 @@ def dei_modelli():
                 for im in json.load(open(os.path.join(d, f), encoding='utf-8')).get('images', []):
                     if 'uri' in im and not im['uri'].startswith('data:'):
                         out.add(os.path.normpath(os.path.join(d, im['uri'])))
-            elif f.endswith(('.jpg', '.png', '.webp')) and any(f.startswith(g) for g in glb):
-                out.add(os.path.join(d, f))
+            elif f.endswith(('.jpg.import', '.png.import', '.webp.import')) and any(f.startswith(g) for g in glb):
+                out.add(os.path.join(d, f[:-7]))      # (nei lavori della CI le immagini sorgenti non ci sono, i .import si')
     return out
 
 
@@ -49,7 +49,7 @@ def gruppi():
     per = collections.defaultdict(list)
     for p in dei_modelli():
         rel = os.path.relpath(p, RAD).replace(os.sep, '/')
-        if any(fnmatch.fnmatchcase(rel, e) for e in fuori) or not os.path.exists(p + '.import') or not os.path.exists(p):
+        if any(fnmatch.fnmatchcase(rel, e) for e in fuori) or not os.path.exists(p + '.import'):
             continue
         t = open(p + '.import', encoding='utf-8').read()
         if 'importer="texture"' not in t:
@@ -121,7 +121,7 @@ def main():
         nuove = []
         for g in G:
             capi = {(copie.get('res://' + r) or ['res://' + r])[0] for r, _ in g}
-            vecchie = [r for r, _ in g if 'res://' + r in copie and copie['res://' + r][1] != md5(os.path.join(RAD, r))]
+            vecchie = [r for r, _ in g if 'res://' + r in copie and os.path.exists(os.path.join(RAD, r)) and copie['res://' + r][1] != md5(os.path.join(RAD, r))]
             if len(capi) > 1 or vecchie:
                 nuove.append(g)
         for g in nuove:
