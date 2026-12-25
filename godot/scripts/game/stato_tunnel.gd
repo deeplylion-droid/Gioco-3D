@@ -11,6 +11,8 @@ static var prima_respinta_fatta := false
 ## La prima volta di lei fuori dal vetro e l'occhio dell'abisso (SceneTunnel): una volta a partita.
 static var fuori_vista := false
 static var occhio_visto := false
+## La volta che ti supera sott'acqua e ti aspetta davanti (MosseTunnel): una a partita.
+static var davanti_visto := false
 
 
 ## Una partita nuova (GameState.reset_progress).
@@ -18,3 +20,4 @@ static func azzera() -> void:
 	prima_respinta_fatta = false
 	fuori_vista = false
 	occhio_visto = false
+	davanti_visto = false

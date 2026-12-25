@@ -131,9 +131,14 @@ func prendi_zaino(sala: Node) -> void:
 	var preso := func() -> bool: return p.water_pack.equipped and p.has_item(&"zaino_pompa")
 	var regalo := (z[0] as Node).get_node_or_null(^"../../Regalo") as Interactable
 	if regalo and regalo.enabled:
-		await usa(regalo, func() -> bool: return not is_instance_valid(regalo) or not regalo.enabled, 1, 10)
+		await usa(regalo, func() -> bool: return not is_instance_valid(regalo) or not regalo.enabled, 2, 150)
 		await finche(func() -> bool: return is_instance_valid(z[0]) and (z[0] as Interactable).enabled, 4.0)
-	await usa(z[0] as Node3D, preso, 2)
+	await passi(30)
+	await usa(z[0] as Node3D, preso, 3, 150)
+	if not preso.call():
+		var o := z[0] as Interactable
+		print("  (diagnosi: regalo %s, zaino acceso %s, gesto in corso %s, centro %s, occhi %s, mano su %s)" % [regalo.enabled if regalo else "-", o.enabled,
+				Corpo.di(p).gesti.in_corso, o.centro(), p.get_eye_position(), p.interactor._find_target()])
 	check.call(preso.call(), "nello stanzino si scioglie il fiocco e si prende lo zaino-pompa (in %s, la mano su %s)" % [
 			p.global_position.snapped(Vector3.ONE * 0.01), p.interactor.current])
 
@@ -181,12 +186,23 @@ func deposito(sala: Node) -> void:
 	var conta := (d.stanza.get_node(^"ContaDeposito") as ContaDeposito).conta
 	await finche(func() -> bool: return conta.fase == ContaLei.Fase.CONTA, 30.0)
 	await vai("mentre lei conta, fino all'argano", [Vector3(-38.4, 0, 21.5), Vector3(-34.6, 0, 21.3), Vector3(-33.35, 0, 21.3)])
-	await usa(d.argano, func() -> bool: return d.montacarichi.stato != Montacarichi.Stato.FERMO_SU)
-	check.call(d.montacarichi.stato == Montacarichi.Stato.SCENDE, "l'argano fa scendere il montacarichi")
-	await vai("dietro il riparo", [Vector3(-32.0, 0, 21.55)])
-	Input.action_press(&"crouch")
-	await finche(func() -> bool: return d.montacarichi.stato == Montacarichi.Stato.FERMO_GIU, 45.0)
-	Input.action_release(&"crouch")
+	# (si tiene premuto finché conta; quando tace, dietro il riparo; poi si torna a girare)
+	for giro in 6:
+		guarda(d.argano.centro())
+		await passi(4)
+		Input.action_press(&"interact")
+		check.call(await finche(func() -> bool: return d.argano.gira(), 2.0), "col tasto giù le mani prendono la ruota")
+		await finche(func() -> bool: return conta.fase != ContaLei.Fase.CONTA or d.montacarichi.stato != Montacarichi.Stato.SCENDE, 12.0)
+		Input.action_release(&"interact")
+		if giro == 0:
+			check.call(d.montacarichi.manca() < 0.9, "l'argano fa scendere il montacarichi (manca %.2f)" % d.montacarichi.manca())
+		if d.montacarichi.stato == Montacarichi.Stato.FERMO_GIU:
+			break
+		await vai("dietro il riparo", [Vector3(-32.0, 0, 21.55)])
+		Input.action_press(&"crouch")
+		await finche(func() -> bool: return conta.fase == ContaLei.Fase.CONTA, 30.0)
+		Input.action_release(&"crouch")
+		await vai("di nuovo all'argano", [Vector3(-33.35, 0, 21.3)])
 	check.call(d.montacarichi.stato == Montacarichi.Stato.FERMO_GIU and not GameState.is_dying, "il montacarichi è giù e dietro il riparo lei non ti trova")
 	await finche(func() -> bool: return conta.fase == ContaLei.Fase.CONTA, 30.0)
 	await vai("fino al montacarichi", [Vector3(-29.0, 0, 21.5), Vector3(-27.7, 0, 22.0), Vector3(-27.6, 0, 23.2), Vector3(-23.0, 0, 23.2),
@@ -214,11 +230,10 @@ func aspira(dove: Vector3, litri := 18.0, secondi := 12.0) -> bool:
 
 ## La strada a piedi fino a [param meta], girando intorno agli ingombri: una griglia di 35 cm sul pavimento vero, col corpo del
 ## giocatore; sale e scende gradini e rampe. [] se non c'è. Il pavimento si cerca da sopra, a non più di 45 cm di dislivello.
-func strada(meta: Vector3, quanti := 14000, vicino := 0.5) -> Array:
-	const LATO := 0.35
+func strada(meta: Vector3, quanti := 14000, vicino := 0.5, LATO := 0.35, largo := 0.02) -> Array:
 	var spazio := p.get_world_3d().direct_space_state
 	var corpo := CylinderShape3D.new()      # (da sopra i gradini che si salgono da soli fino alla testa)
-	corpo.radius = Player.BODY_RADIUS + 0.02
+	corpo.radius = Player.BODY_RADIUS + largo
 	corpo.height = 1.34
 	var q := PhysicsShapeQueryParameters3D.new()
 	q.shape = corpo
@@ -234,7 +249,8 @@ func strada(meta: Vector3, quanti := 14000, vicino := 0.5) -> Array:
 		var k: Vector2i = testa[1]
 		var a: Vector3 = qui[k]
 		if Vector2(a.x - meta.x, a.z - meta.z).length() < vicino and absf(a.y - meta.y) < 1.2:
-			var out := [meta] if vicino <= 0.5 else []
+			q.collision_mask = p.collision_mask
+			var out := [meta] if vicino <= 0.5 and _passa(a, meta, spazio, q) and _libero(spazio, q, meta) else []
 			while da.has(k):
 				out.push_front(qui[k])
 				k = da[k]
@@ -248,10 +264,10 @@ func strada(meta: Vector3, quanti := 14000, vicino := 0.5) -> Array:
 				if costo.has(v) and costo[v] <= c + 0.001:
 					continue
 				var b := Vector3(zero.x + v.x * LATO, a.y, zero.z + v.y * LATO)
-				var g := spazio.intersect_ray(PhysicsRayQueryParameters3D.create(b + Vector3.UP * 0.5, b + Vector3.DOWN * 0.5, p.collision_mask, [p.get_rid()]))
+				var g := _suolo(spazio, b, 0.5)
 				if g.is_empty() or g.normal.y < 0.7:
 					continue
-				b = g.position
+				b.y = g.position.y
 				if not _libero(spazio, q, b) or not _libero(spazio, q, (a + b) * 0.5):
 					continue
 				qui[v] = b
@@ -276,15 +292,15 @@ func _dritta(v: Array, spazio: PhysicsDirectSpaceState3D, q: PhysicsShapeQueryPa
 			j -= 1
 		out.append(v[j])
 		i = j
-	return out if not out.is_empty() else v
+	return out if not out.is_empty() else v if not v.is_empty() else [p.global_position]
 
 
 func _passa(a: Vector3, b: Vector3, spazio: PhysicsDirectSpaceState3D, q: PhysicsShapeQueryParameters3D) -> bool:
 	var n := int(a.distance_to(b) / 0.2) + 1
 	for i in range(1, n):
 		var c := a.lerp(b, float(i) / n)
-		var g := spazio.intersect_ray(PhysicsRayQueryParameters3D.create(c + Vector3.UP * 0.5, c + Vector3.DOWN * 0.4, p.collision_mask, [p.get_rid()]))
-		if g.is_empty() or absf(g.position.y - c.y) > 0.25 or not _libero(spazio, q, g.position):
+		var g := _suolo(spazio, c, 0.4)
+		if g.is_empty() or absf(g.position.y - c.y) > 0.25 or not _libero(spazio, q, Vector3(c.x, g.position.y, c.z)):
 			return false
 	return true
 
@@ -324,6 +340,8 @@ static func _togli_minimo(h: Array) -> Array:
 func trova(nome: String, meta: Vector3, secondi := 15.0) -> bool:
 	for giro in 3:
 		var v := strada(meta)
+		if v.is_empty():
+			v = strada(meta, 40000, 0.5, 0.15, 0.003)      # (i varchi stretti: griglia fitta e il corpo giusto giusto)
 		if v.is_empty():
 			v = strada(meta, 14000, 1.3)      # (proprio lì c'è qualcosa: il posto libero più vicino)
 		if v.is_empty():
@@ -381,3 +399,12 @@ func salta(nome: String, casa: Node3D, punti: Array, secondi := 9.0) -> bool:
 func molla() -> void:
 	for a in [&"move_forward", &"sprint", &"jump", &"spray", &"suck", &"crouch"]:
 		Input.action_release(a)
+
+
+## Il pavimento sotto [param b], anche se lì c'è una fessura (fra due pianerottoli, fra le barre di una grata).
+func _suolo(spazio: PhysicsDirectSpaceState3D, b: Vector3, giu: float) -> Dictionary:
+	for o: Vector3 in [Vector3.ZERO, Vector3(0, 0, 0.16), Vector3(0, 0, -0.16), Vector3(0.16, 0, 0), Vector3(-0.16, 0, 0)]:
+		var g := spazio.intersect_ray(PhysicsRayQueryParameters3D.create(b + o + Vector3.UP * 0.5, b + o + Vector3.DOWN * giu, p.collision_mask, [p.get_rid()]))
+		if not g.is_empty():
+			return g
+	return {}

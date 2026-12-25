@@ -48,6 +48,16 @@ func _run() -> void:
 		if absf(q.y - z.guscio.a_terra(q.x, q.z, q.y + 0.4)) > 0.03:
 			staccate += 1
 	check(n > 200 and staccate == 0, "%d scaglie, staccate dalla roccia %d" % [n, staccate])
+	var g := z.guscio.get_node_or_null(^"GommoneArenato") as Node3D
+	var tocca := 0
+	var vuoto := 0.0
+	if g:
+		for i in 24:
+			var q := z.to_local(g.to_global(Vector3(cos(TAU * i / 24.0) * 1.15, -0.02, sin(TAU * i / 24.0) * 1.15)))
+			var gap := q.y - z.guscio.a_terra(q.x, q.z, q.y + 1.0)
+			tocca += 1 if gap < 0.01 else 0
+			vuoto = maxf(vuoto, gap)
+	check(g != null and tocca >= 12 and vuoto < 0.06, "il gommone arenato poggia: %d punti su 24, il piu' alto a %.1f cm, in %s" % [tocca, vuoto * 100.0, g.position.snapped(Vector3.ONE * 0.1) if g else "nessun posto"])
 	var basso := INF
 	for q in z.tubo.linea:
 		basso = minf(basso, q.y - z.guscio.a_terra(q.x, q.z, q.y - 0.1))

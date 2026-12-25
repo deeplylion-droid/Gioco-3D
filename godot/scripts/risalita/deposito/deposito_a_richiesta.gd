@@ -141,6 +141,7 @@ func _costruisci(a_pezzi: bool) -> void:
 	tessera._concilia()
 	var c := ContaDeposito.monta(stanza, tessera)
 	if c:
+		c.argano = argano
 		c.conta.cerca.connect(stanza.premi.tradisci)
 	_costruendo = false
 	AttesaZone.pronta(ZONA)

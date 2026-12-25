@@ -28,6 +28,7 @@ var fase := Fase.SALE
 var _t_fase := 0.0
 var _mani: Node3D
 var _mani_base := Vector3.ZERO
+var _riverbero: SpotLight3D     # il pavimento bagnato rimanda un filo di luce sulle dita: in controluce non si leggevano
 var _da := 0.0
 
 var _modello: Node3D
@@ -58,6 +59,17 @@ func _ready() -> void:
 		if _mani:
 			_mani.visible = false
 			_mani_base = _mani.position - _modello.position
+			_riverbero = SpotLight3D.new()
+			_riverbero.name = "RiverberoDita"
+			_riverbero.light_color = Color(0.80, 0.90, 1.0)
+			_riverbero.light_energy = 0.0
+			_riverbero.spot_range = 1.6
+			_riverbero.spot_angle = 19.0
+			_riverbero.spot_angle_attenuation = 1.6
+			_riverbero.shadow_enabled = false
+			_riverbero.light_volumetric_fog_energy = 0.0
+			_riverbero.visible = false
+			add_child(_riverbero)
 
 
 func _physics_process(delta: float) -> void:
@@ -69,6 +81,13 @@ func _physics_process(delta: float) -> void:
 		super._physics_process(delta)
 		if cade and open_amount >= TENUTA_APERTA and not is_open:
 			_vai(Fase.INCEPPATA)
+	if _riverbero:
+		var con := _mani != null and _mani.visible
+		_riverbero.light_energy = move_toward(_riverbero.light_energy, 2.6 if con else 0.0, delta * 9.0)
+		_riverbero.visible = _riverbero.light_energy > 0.01
+		if con and _riverbero.visible:
+			var d := _mani.global_position
+			_riverbero.look_at_from_position(d + global_basis * Vector3(0.0, -0.50, 0.75), d + Vector3.UP * 0.03)
 	if _modello:
 		_modello.position = _base + open_offset * _ease(open_amount)
 		if _mani and _mani.visible:

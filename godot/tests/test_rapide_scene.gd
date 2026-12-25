@@ -44,7 +44,11 @@ func _run() -> void:
 	await z.pronta
 	GameState.imposta_luci(GameState.Luci.BLACKOUT)
 	p.set_physics_process(true)
-	print("La riga del sale")
+	print("La vacanza, poi la riga del sale")
+	p.teleport(z.to_global(Vector3(10.0, 0.7, 0.4)))
+	await passi(60 * 30)
+	check(z.lezione.t < 0.0 and AcquaDiLei.chi_la_usa() == null, "per trenta secondi sulla pedana non c'e' nessuno")
+	z._t_vacanza = RapideGioco.VACANZA - 2.0
 	p.teleport(z.to_global(Vector3(10.8, 0.7, 0.4)))
 	await passi(60)
 	var q := z.sole.quota

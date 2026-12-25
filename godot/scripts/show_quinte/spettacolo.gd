@@ -57,7 +57,7 @@ func prepara(te: TeatroOmbre, re: OmbraEsca) -> void:
 	_calda.light_volumetric_fog_energy = 0.0
 	_calda.shadow_enabled = true
 	_calda.shadow_bias = 0.04
-	_calda.light_cull_mask = TeloOmbre.STRATO   # strati: fuori scena (il nodo è appena nato)
+	_calda.light_cull_mask = TeloOmbre.STRATO_TELO   # strati: fuori scena (il nodo è appena nato)
 	_calda.visible = false
 	_calda.set_meta(&"risveglio_ignora", true)
 	_calda.set_meta("grafica_priorita_ombra", 0)

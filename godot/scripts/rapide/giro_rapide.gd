@@ -27,6 +27,9 @@ const SPINTA := 20.5
 const SALTO := 25.1
 const GALLEGGIA := 28.1
 const SU := 47.1
+## Quando le mani di lei entrano nel gommone: quanto salgono i gomiti, e di quanto si alza lei (m), perché gli avambracci passino sopra la gomma.
+const GOMITO_SU := 0.25
+const RIALZO := 0.38
 ## Quanto si può guardare di lato, seduti (rad).
 const SGUARDO := 1.22
 
@@ -39,6 +42,7 @@ var seduto := false
 var luce_lava: OmniLight3D
 ## Il rosso che esce dalla bocca del vulcano, sul gommone e sulla gola (senza ombra).
 var luce_bocca: OmniLight3D
+var luce_gola: OmniLight3D
 var m_onda: ShaderMaterial
 var m_gorgo: ShaderMaterial
 var _acque: Array[Node3D] = []
@@ -52,6 +56,12 @@ var _fatti := {}
 var _lapilli: GPUParticles3D
 var _slacci: Interactable
 var _clic := 0
+var _lampada: Node3D
+var _luce_uscita: OmniLight3D
+var _ridotto := false
+var _entra := 0.0
+var _salta := 0.0
+var _scivolo := 1.0          # quanti metri mancano alla fine quando si arriva sull'orlo
 var _lunga_gola := 0.0
 var _tende: Array[Node3D] = []
 
@@ -74,8 +84,11 @@ func prepara(z: RapideGioco) -> void:
 	add_child(gommone)
 	gommone.costruisci(z.guscio, Color(0.95, 0.72, 0.10))
 	gommone.transform = Transform3D(Basis(Vector3.UP, 0.4), Vector3(17.4, z.guscio.a_terra(17.4, 25.2, -1.0) + 0.02, 25.2))
+	await z.respiro()
 	_acqua_del_giro()
-	_nastro_e_balcone()
+	await z.respiro()
+	await _nastro_e_balcone()
+	await z.respiro()
 	luce_lava = OmniLight3D.new()
 	luce_lava.name = "jilly_cratere"
 	luce_lava.light_color = Color(1.0, 0.28, 0.08)
@@ -96,6 +109,16 @@ func prepara(z: RapideGioco) -> void:
 	luce_bocca.visible = false
 	luce_bocca.set_meta(&"risveglio_ignora", true)
 	add_child(luce_bocca)
+	# il cratere acceso si riverbera nella gola: si deve vedere dove si va, mentre arriva l'onda
+	luce_gola = OmniLight3D.new()
+	luce_gola.name = "jilly_gola"
+	luce_gola.light_color = Color(1.0, 0.30, 0.10)
+	luce_gola.omni_range = 15.0
+	luce_gola.omni_attenuation = 0.6
+	luce_gola.position = Vector3(26.0, 3.2, 24.4)
+	luce_gola.visible = false
+	luce_gola.set_meta(&"risveglio_ignora", true)
+	add_child(luce_gola)
 	_fai_lapilli()
 	_m_cintura = StandardMaterial3D.new()
 	_m_cintura.albedo_color = Color(0.80, 0.33, 0.08)
@@ -175,10 +198,21 @@ func _tabella() -> void:
 			entra = i * 0.1
 	# (il cerchio passa più volte vicino agli stessi punti: si contano i metri, non il punto più vicino)
 	var cerchio := deg_to_rad(490.0) * 4.2
-	var esce := entra + cerchio
+	# (con «meno movimento» un giro in meno: dall'entrata si salta allo stesso punto dopo 360 gradi, e in 0,4 giri si è fuori)
+	_ridotto = bool(Preferenze.valore(&"meno_movimento"))
+	_entra = entra
+	while _scivolo < 16.0 and curva.sample_baked(l - _scivolo, true).y < curva.sample_baked(entra, true).y - 0.08:
+		_scivolo += 0.25
+	_salta = deg_to_rad(360.0) * 4.2 if _ridotto else 0.0
+	var esce := entra + cerchio - _salta
+	l -= _salta
 	var orlo := l - 7.6
 	_s = PackedVector2Array([Vector2(0, 0), Vector2(1.0, 1.2), Vector2(4.0, entra), Vector2(TOCCA - 0.9, esce - 2.6), Vector2(TOCCA, esce - 1.9), Vector2(SPINTA, esce - 1.9),
 			Vector2(SPINTA + 0.8, esce + 0.2), Vector2(SALTO - 0.8, orlo), Vector2(SALTO, orlo + 3.0), Vector2(GALLEGGIA, l)])
+	if _ridotto:
+		# (niente strappo sull'orlo: gli ultimi metri a passo costante)
+		_s.remove_at(_s.size() - 2)
+		_s.remove_at(_s.size() - 2)
 
 
 ## I metri al tempo [param x], morbidi (Hermite monotona).
@@ -328,6 +362,7 @@ func _nastro_e_balcone() -> void:
 		g.size = Vector3(0.14, 0.5, v.length() + 1.0)
 		var r := zona.guscio._mesh(g, zona.guscio._legno, (a + b) * 0.5 + Vector3(0, 0.10, s * 1.05), true, _nastro)
 		r.basis = base
+	await zona.respiro()
 	# la galleria: pavimento di cemento, muro di fuori, soffitto
 	# (il muro di dentro ha il buco da cui arriva il canale, x 31-34, e si ferma sotto la terrazza)
 	for q in [[Vector3(33.4, 0.3, 3.2), Vector3(16.7, -6.6, -10.05)], [Vector3(33.4, 16.5, 0.3), Vector3(16.7, 1.6, -11.72)], [Vector3(23.6, 9.6, 0.3), Vector3(18.9, -2.0, -8.42)], [Vector3(0.3, 16.0, 3.4), Vector3(33.5, 1.2, -10.05)]]:
@@ -346,6 +381,7 @@ func _nastro_e_balcone() -> void:
 		bx.size = q[0]
 		zona.guscio._mesh(bx, muro, q[1], true, _nastro).name = "Muro"
 		zona.guscio.scatola(bx.size, q[1], &"cemento")
+	await zona.respiro()
 	# tre lampade a gabbia lungo la salita, attaccate al muro di fuori
 	for i in 3:
 		var q := a.lerp(b, 0.12 + 0.36 * i) + Vector3(0, 1.9, -1.52)
@@ -358,6 +394,20 @@ func _nastro_e_balcone() -> void:
 		o.position = lm.position + Vector3(0, -0.15, 0.35)
 		o.set_meta(&"risveglio_ignora", true)
 		add_child(o)
+	# la lampadina calda sopra l'uscita: si accende quando il nastro ti porta su, e da lì si legge tutta la terrazza
+	_lampada = LampadaMuro.monta(self, Vector3(0.05, 3.62 + 2.62, -7.08), Vector3(1, -0.3, 0))
+	_luce_uscita = OmniLight3D.new()
+	_luce_uscita.name = "LuceUscita"
+	_luce_uscita.light_color = Color(1.0, 0.66, 0.32)
+	_luce_uscita.light_energy = 2.6
+	_luce_uscita.omni_range = 9.5
+	_luce_uscita.omni_attenuation = 0.9
+	_luce_uscita.position = Vector3(0.55, 3.62 + 2.45, -7.08)
+	_luce_uscita.distance_fade_enabled = true
+	_luce_uscita.distance_fade_begin = 30.0
+	_luce_uscita.visible = false
+	_luce_uscita.set_meta(&"risveglio_ignora", true)
+	add_child(_luce_uscita)
 	# lo sbarco: dal nastro alla terrazza
 	var sb := BoxMesh.new()
 	sb.size = Vector3(5.7, 0.3, 3.4)
@@ -378,6 +428,7 @@ func _nastro_e_balcone() -> void:
 func comincia() -> void:
 	if fase != Fase.NIENTE:
 		return
+	_tabella()
 	fase = Fase.BELLO
 	t = 0.0
 	Regista.copione(&"rapide_notte", true)
@@ -418,7 +469,7 @@ func _cade() -> void:
 			zona.guscio.lucina(3 - i, 0.0)
 			Audio.suona(&"lucina_tic", zona.guscio.posto_lucine(3 - i), 4.0, 0.8 + 0.08 * i))
 		spegne.tween_interval(0.10)
-	Audio.suona(&"catena_tirata", zona.sole.luce, 4.0, 0.7)
+	Audio.suona(&"sole_cade", zona.sole.luce)
 	zona.sole.cadi()
 	RegiaLuce.imposta_stato(&"rapide", &"nera", 0.6)
 	get_tree().create_timer(NERO, false).timeout.connect(func() -> void: Audio.silenzio(3.0))
@@ -486,22 +537,23 @@ func _notte(s: float) -> void:
 		zona.sole.lampeggia(SoleFinto.POSA_IN_PIEDI)
 	if s > CRATERE and _una(&"cratere"):
 		RegiaLuce.imposta_stato(&"rapide", &"morta", 0.8)
-		Audio.suona(&"nave_colpo_lontano", zona, 6.0, 0.7)
-		Audio.suona(&"cancello_fine", zona, 2.0, 0.5)
+		Audio.suona(&"cratere_apre", luce_lava)
 	var k := smoothstep(CRATERE, CRATERE + 0.7, s) * (0.85 + 0.15 * sin(s * 7.0) * sin(s * 3.1))
 	luce_lava.visible = k > 0.01
 	luce_lava.light_energy = 6.0 * k
 	luce_lava.position = Vector3(22.0, 4.6, 11.0)
 	luce_bocca.visible = luce_lava.visible
 	luce_bocca.light_energy = 5.0 * k
+	luce_gola.visible = luce_lava.visible
+	luce_gola.light_energy = 2.4 * k
 	_lapilli.emitting = k > 0.3 and fase != Fase.FATTO
 	zona.guscio.m_roccia.set_shader_parameter(&"lava", k)
 	if s > ONDA:
 		if _una(&"onda"):
 			for a in _acque:
 				a.visible = true
-			Audio.suona(&"piscina_svuota_loop", null, -4.0, 0.6)
-			Audio.suona(&"tuono_vicino", null, -2.0, 0.6)
+			# (nel suono il fronte arriva a 4,2 s: si intona sul tempo vero della gola)
+			Audio.suona(&"onda_gola", null, 0.0, clampf(4.2 * VELOCITA_ONDA / _lunga_gola, 0.85, 1.15))
 		var f := (s - ONDA) * VELOCITA_ONDA
 		m_onda.set_shader_parameter(&"fronte", f)
 		m_onda.set_shader_parameter(&"rosa", clampf(1.0 - (f - _lunga_gola) / 14.0, 0.0, 1.0))
@@ -558,10 +610,18 @@ func metti(x: float) -> void:
 	var centro := Vector3(22.0, -2.6, 11.0)
 	if tt < GALLEGGIA:
 		var m := metri(tt)
+		if m > _entra:
+			m += _salta
 		pos = curva.sample_baked(m, true)
 		avanti = curva.sample_baked(minf(m + 0.5, curva.get_baked_length()), true) - curva.sample_baked(maxf(m - 0.5, 0.0), true)
 		var r := Vector2(pos.x - centro.x, pos.z - centro.z).length()
-		pos.y += 0.05 * sin(tt * 4.1) * smoothstep(0.0, 0.5, tt) - GommoneRapide.PESCA - 0.06 * exp(-r * 0.3)
+		var resta := curva.get_baked_length() - m
+		if _ridotto and resta < _scivolo:
+			# il salto diventa uno scivolo: comincia dall'orlo e scende piano fino in fondo
+			var su := curva.sample_baked(curva.get_baked_length() - _scivolo, true).y
+			var fondo := curva.sample_baked(curva.get_baked_length(), true).y
+			pos.y = lerpf(fondo, su, smoothstep(0.0, 1.0, resta / _scivolo))
+		pos.y += (0.0 if _ridotto else 0.05) * sin(tt * 4.1) * smoothstep(0.0, 0.5, tt) - GommoneRapide.PESCA - 0.06 * exp(-r * 0.3)
 	else:
 		var d: Dictionary = PiantaRapide.dati()["NASTRO"]
 		var a := Vector3(d["da"][0], d["da"][1], d["da"][2])
@@ -580,6 +640,7 @@ func metti(x: float) -> void:
 	if tt >= GALLEGGIA:
 		base = base * Basis(Vector3.RIGHT, -atan2(9.5, 22.1) * smoothstep(GALLEGGIA, GALLEGGIA + 1.0, tt) * (1.0 - smoothstep(SU - 1.0, SU, tt)))
 	gommone.transform = Transform3D(base, pos)
+	_luce_uscita.visible = tt > GALLEGGIA
 	_lei(tt, centro)
 	_cintura(tt)
 	_suoni(tt)
@@ -606,7 +667,7 @@ func _lei(x: float, centro: Vector3) -> void:
 		zona.lei.anima(&"fluttua")
 		zona.lei.modello.segui_con_la_testa(1.0, 0.8)
 	# il petto sta sempre a filo dell'acqua, un palmo sopra: da lì in giù non si vede
-	zona.lei.petto_in(o + centro + via * dist + Vector3.UP * (0.12 - 0.14 * (1.0 - vicino) - 1.6 * (1.0 - _k(x, 1.2, 3.0))), Basis.looking_at(-via, Vector3.UP))
+	zona.lei.petto_in(o + centro + via * dist + Vector3.UP * (0.12 + RIALZO * vicino - 0.14 * (1.0 - vicino) - 1.6 * (1.0 - _k(x, 1.2, 3.0))), Basis.looking_at(-via, Vector3.UP))
 	zona.luce_di_scena(centro + via * dist, 1.0, 0.0)
 	zona.lei.luce.light_color = ColoriLuce.LEI
 	# la luce viene da dentro di lei (DECISIONI, legge del corpo): sta nella campana, e da lì scende sulla faccia, sulle spalle e sull'acqua
@@ -615,32 +676,48 @@ func _lei(x: float, centro: Vector3) -> void:
 	zona.lei.luce.visible = true
 	zona.lei.luce.light_specular = 0.15
 	var br: BracciaDiLei = zona.lei.braccia
+	br.polso_max = 42.0
 	var q := x - TOCCA
 	var gt := gommone.global_transform
 	var fuori := gt.basis * Vector3(0, 0, 1)
-	var bordo_r := gt * Vector3(-0.30, 0.90, 1.16)
-	var bordo_l := gt * Vector3(0.34, 0.90, 1.16)
+	var bordo_l := gt * Vector3(-0.30, 0.872, 1.16)
+	var bordo_r := gt * Vector3(0.34, 0.872, 1.16)
 	# (a riposo le braccia seguono l'animazione)
 	var su := _k(q, -0.7, 0.05) * (1.0 - _k(q, SPINTA - TOCCA + 0.5, SPINTA - TOCCA + 1.3))
-	br.peso[&"R"] = su
-	br.peso[&"L"] = _k(q, 0.5, 1.1) * (1.0 - _k(q, SPINTA - TOCCA - 0.2, SPINTA - TOCCA + 0.6))
-	br.gomito[&"R"] = Vector3.DOWN * 0.7 - gt.basis.x * 0.7
-	br.gomito[&"L"] = Vector3.DOWN * 0.7 + gt.basis.x * 0.7
+	br.peso[&"L"] = su
+	br.peso[&"R"] = _k(q, 0.5, 1.1) * (1.0 - _k(q, SPINTA - TOCCA - 0.2, SPINTA - TOCCA + 0.6))
+	# (gomiti larghi e bassi finché le mani stanno sul bordo; per arrivare dentro il gommone si alzano, se no l'avambraccio passa nella gomma)
+	var su_l := _k(q, 1.85, 2.25) * (1.0 - _k(q, SPINTA - TOCCA + 0.5, SPINTA - TOCCA + 1.1))
+	var su_r := _k(q, 0.6, 1.05) * (1.0 - _k(q, 4.5, 5.0))
+	br.gomito[&"L"] = (Vector3.DOWN * 0.7 - gt.basis.x * 0.7).lerp(Vector3.UP * GOMITO_SU - gt.basis.x * 0.8, su_l)
+	br.gomito[&"R"] = (Vector3.DOWN * 0.7 + gt.basis.x * 0.7).lerp(Vector3.UP * GOMITO_SU + gt.basis.x * 0.8, su_r)
 	var fib := gt * fibbia(q)
 	var fib2 := gt * fibbia2(q)
 	var verso_te := -fuori
-	# la sinistra di lei (la tua destra... è di fronte): la cintura del tuo posto; la destra: quella accanto
-	var pl := bordo_l.lerp(gt * Vector3(0.62, 0.78, 0.64), _k(q, 0.7, 1.1)).lerp(fib, _k(q, 1.1, 1.3))
-	pl = pl.lerp(gt * Vector3(0.34, 0.90, 0.95), _k(q, 3.55, 3.85)).lerp(bordo_l, _k(q, 4.5, 4.9))
-	br.porta(&"L", pl, (verso_te + Vector3.DOWN * 0.25 - gt.basis.x * 0.3), Vector3.DOWN * 0.8 - gt.basis.x * 0.6, 0.12 + 0.5 * _k(q, 1.0, 1.25) * (1.0 - _k(q, 3.5, 3.7)))
-	var pr := bordo_r.lerp(gt * Vector3(-0.64, 0.78, 0.62), _k(q, 1.95, 2.3)).lerp(fib2, _k(q, 2.3, 2.5))
+	# (lei è di fronte: la sua destra sta dalla parte di +x, che è la tua sinistra, e le braccia non si incrociano) la destra di lei:
+	# la cintura del tuo posto; la sinistra: quella accanto
+	var pr := bordo_r.lerp(gt * Vector3(0.60, 0.87, 0.66), _k(q, 0.7, 1.1)).lerp(fib, _k(q, 1.1, 1.3))
+	pr = pr.lerp(gt * Vector3(0.34, 0.90, 0.95), _k(q, 3.55, 3.85)).lerp(bordo_r, _k(q, 4.5, 4.9))
+	pr += Vector3.UP * 0.08 * _k(q, 0.9, 1.15) * (1.0 - _k(q, 1.5, 1.9))      # (scavalca la gomma)
+	# quando le due fibbie si toccano: gli avambracci scendono dal bordo in linea con le mani, che convergono appena; sulla fibbia ci
+	# arrivano le punte delle dita, i palmi restano più in là, uno per parte
+	var ins := _k(q, 2.3, 2.85) * (1.0 - _k(q, 3.55, 3.85))
+	pr = pr.lerp(gt * (fibbia(q) + Vector3(0.105, 0.055, 0.135)), ins)
+	var dr := (verso_te + Vector3.DOWN * 0.25 - gt.basis.x * 0.3).lerp(verso_te * 0.86 - gt.basis.x * 0.36 + Vector3.DOWN * 0.36, ins)
+	br.porta(&"R", pr, dr, (Vector3.DOWN * 0.8 - gt.basis.x * 0.6).lerp(Vector3.DOWN * 0.9 - gt.basis.x * 0.35, ins), 0.12 + (0.5 - 0.30 * ins) * _k(q, 1.0, 1.25) * (1.0 - _k(q, 3.5, 3.7)))
+	var pl := bordo_l.lerp(gt * Vector3(-0.62, 0.87, 0.64), _k(q, 1.95, 2.3)).lerp(fib2, _k(q, 2.3, 2.5))
+	pl += Vector3.UP * 0.08 * _k(q, 2.05, 2.3) * (1.0 - _k(q, 2.55, 2.85))
 	# due colpetti sul ginocchio
 	var colpi := sin(clampf((q - 3.95) / 0.7, 0.0, 1.0) * TAU * 1.0)
-	pr = pr.lerp(gt * Vector3(-0.13, 0.78 + 0.09 * maxf(colpi, 0.0), 0.62), _k(q, 3.6, 3.95)).lerp(gt * Vector3(0.0, 0.92, 1.20), _k(q, 4.65, 5.0))
-	pr += fuori * -0.30 * _k(q, SPINTA - TOCCA, SPINTA - TOCCA + 0.4)
-	br.porta(&"R", pr, verso_te + Vector3.DOWN * 0.3 + gt.basis.x * 0.2, Vector3.DOWN + gt.basis.x * 0.5 * _k(q, 2.0, 2.4) * (1.0 - _k(q, 3.5, 3.8)), 0.12 + 0.5 * _k(q, 2.1, 2.35) * (1.0 - _k(q, 3.45, 3.65)))
+	pl = pl.lerp(gt * Vector3(-0.28, 0.95 + 0.07 * maxf(colpi, 0.0), 0.90), _k(q, 3.6, 3.95)).lerp(gt * Vector3(0.0, 0.92, 1.20), _k(q, 4.65, 5.0))
+	pl += fuori * -0.30 * _k(q, SPINTA - TOCCA, SPINTA - TOCCA + 0.4)
+	pl = pl.lerp(gt * (fibbia2(q) + Vector3(-0.105, 0.055, 0.135)), ins)
+	var dl := (verso_te + Vector3.DOWN * 0.3 + gt.basis.x * 0.2).lerp(verso_te * 0.86 + gt.basis.x * 0.36 + Vector3.DOWN * 0.36, ins)
+	# (i colpetti: di sbieco e un po' più in là, che si vedano le dita)
+	dl = dl.lerp(verso_te * 0.62 + gt.basis.x * 0.62 + Vector3.DOWN * 0.22, _k(q, 3.6, 3.95) * (1.0 - _k(q, 4.65, 5.0)))
+	br.porta(&"L", pl, dl, (Vector3.DOWN + gt.basis.x * 0.5 * _k(q, 2.0, 2.4) * (1.0 - _k(q, 3.5, 3.8))).lerp(Vector3.DOWN * 0.9 + gt.basis.x * 0.35, ins), maxf(0.12 + (0.5 - 0.30 * ins) * _k(q, 2.1, 2.35) * (1.0 - _k(q, 3.45, 3.65)), 0.42 * (1.0 - _k(q, 1.9, 2.2))))
 	if q < 0.5 or q > 4.7:
-		br.chiuse[&"R"] = [0.0, 0.55, 0.7, 0.75]
+		br.chiuse[&"L"] = [0.0, 0.55, 0.7, 0.75]
 
 
 ## Dove sta la fibbia della tua cintura (gommone), a [param q] secondi dal tocco: tirata, non arriva; la guarda; poi si incontrano.
@@ -648,20 +725,24 @@ func fibbia(q: float) -> Vector3:
 	var a := Vector3(0.62, 0.74, 0.62)
 	var corta := Vector3(0.20, 0.93, 0.76)
 	var insieme := Vector3(0.035, 0.92, 0.74)
-	return a.lerp(corta, _k(q, 1.2, 1.7)).lerp(insieme, _k(q, 2.8, 3.05)) + Vector3(0, 0, 0.05) * sin(clampf((q - 3.15) / 0.35, 0.0, 1.0) * PI)
+	var qui := a.lerp(corta, _k(q, 1.2, 1.7)).lerp(insieme, _k(q, 2.8, 3.05)) + Vector3(0, 0, 0.05) * sin(clampf((q - 3.15) / 0.35, 0.0, 1.0) * PI)
+	# (finito, resta in grembo: davanti al petto, sul nastro in salita, arrivava a un palmo dagli occhi)
+	return qui.lerp(Vector3(0.035, 0.60, 0.50), _k(q, 5.6, 6.6))
 
 
 func fibbia2(q: float) -> Vector3:
 	var a := Vector3(-0.64, 0.74, 0.60)
 	var insieme := Vector3(-0.035, 0.92, 0.74)
-	return a.lerp(insieme, _k(q, 2.4, 3.0)) + Vector3(0, 0, 0.05) * sin(clampf((q - 3.15) / 0.35, 0.0, 1.0) * PI)
+	var qui := a.lerp(insieme, _k(q, 2.4, 3.0)) + Vector3(0, 0, 0.05) * sin(clampf((q - 3.15) / 0.35, 0.0, 1.0) * PI)
+	# (finito, resta in grembo: davanti al petto, sul nastro in salita, arrivava a un palmo dagli occhi)
+	return qui.lerp(Vector3(-0.035, 0.60, 0.50), _k(q, 5.6, 6.6))
 
 
 func _cintura(x: float) -> void:
 	var q := x - TOCCA
 	var sciolta := _clic >= 2
-	var a := fibbia(minf(q, 3.6)) if not sciolta else Vector3(0.62, 0.45, 0.50)
-	var b := fibbia2(minf(q, 3.6)) if not sciolta else Vector3(-0.66, 0.45, 0.42)
+	var a := fibbia(q) if not sciolta else Vector3(0.62, 0.45, 0.50)
+	var b := fibbia2(q) if not sciolta else Vector3(-0.66, 0.45, 0.42)
 	# passano a 12 cm dal petto, nel quarto basso dello schermo
 	_striscia(_cinture[0], Vector3(0.66, 0.30, 0.10), a, 0.03 + 0.10 * (1.0 - _k(q, 1.2, 1.7)))
 	_striscia(_cinture[1], Vector3(-0.70, 0.30, 0.05), b, 0.03 + 0.10 * (1.0 - _k(q, 2.4, 3.0)))
@@ -670,11 +751,25 @@ func _cintura(x: float) -> void:
 	im.clear_surfaces()
 	im.surface_begin(Mesh.PRIMITIVE_TRIANGLES)
 	for c: Vector3 in [a, b]:
-		for v in [Vector3(-0.035, -0.03, 0.012), Vector3(0.035, -0.03, 0.012), Vector3(0.035, 0.03, 0.012), Vector3(-0.035, -0.03, 0.012), Vector3(0.035, 0.03, 0.012), Vector3(-0.035, 0.03, 0.012)]:
-			im.surface_set_normal(Vector3.FORWARD)
-			im.surface_add_vertex(c + v * Vector3(1, 1, -1))
+		_mattone(im, c, Vector3(0.034, 0.026, 0.011))
 	im.surface_end()
 	_cinture[2].material_override = zona.guscio._ferro
+
+
+## Un pezzo di plastica pieno, coi suoi sei lati.
+static func _mattone(im: ImmediateMesh, c: Vector3, m: Vector3) -> void:
+	for asse in 3:
+		for verso: float in [-1.0, 1.0]:
+			var n := Vector3.ZERO
+			n[asse] = verso
+			var u := Vector3.ZERO
+			u[(asse + 1) % 3] = m[(asse + 1) % 3]
+			var w := Vector3.ZERO
+			w[(asse + 2) % 3] = m[(asse + 2) % 3] * -verso
+			var o := c + n * m
+			for v: Vector3 in [o - u - w, o + u - w, o + u + w, o - u - w, o + u + w, o - u + w]:
+				im.surface_set_normal(n)
+				im.surface_add_vertex(v)
 
 
 func _striscia(mi: MeshInstance3D, a: Vector3, b: Vector3, molla: float) -> void:
