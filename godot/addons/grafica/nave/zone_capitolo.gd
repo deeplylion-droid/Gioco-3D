@@ -21,6 +21,7 @@ const ORO := Color(1.0, 0.74, 0.36)
 
 var _t := 0.0
 var _fatti := {}
+var _piangono: Array[WeakRef] = []
 var _deposito: ZonaNave
 static var _velo: ShaderMaterial
 
@@ -43,6 +44,7 @@ func _process(delta: float) -> void:
 	if _t > 0.0:
 		return
 	_t = GIRO
+	_velo_dove_serve()
 	var sala := get_parent()
 	if sala == null:
 		return
@@ -129,13 +131,25 @@ func _vesti_torre(muri: Node3D) -> void:
 	_piangi(muri.get_node_or_null(^"torre_A_toppe") as Node3D)
 
 
-static func _piangi(m: Node3D) -> void:
+## Il velo ridisegna tutta la mesh: si stende solo dove piange davvero (la zona è bagnata) e mai col preset basso.
+func _velo_dove_serve() -> void:
+	var serve := Nave.bagnato > 0.01 and int(Grafica.valore("particelle")) > 0
+	for i in range(_piangono.size() - 1, -1, -1):
+		var m: Variant = _piangono[i].get_ref()
+		if m == null:
+			_piangono.remove_at(i)
+		else:
+			(m as MeshInstance3D).material_overlay = _velo if serve else null
+
+
+func _piangi(m: Node3D) -> void:
 	if not m is MeshInstance3D or (m as MeshInstance3D).material_overlay:
 		return
 	if _velo == null:
 		_velo = ShaderMaterial.new()
 		_velo.shader = preload("res://addons/grafica/nave/velo_muro.gdshader")
 	(m as MeshInstance3D).material_overlay = _velo
+	_piangono.append(weakref(m))
 
 
 ## Una corda tesa fra due punti: gira attorno alla loro linea.
@@ -167,7 +181,9 @@ func _vesti_tunnel(n: Node3D) -> void:
 		return
 	n.add_child(ZonaNave.crea(&"tunnel", tutto.get_center(), tutto.size, 0.6, 0.4, 0.0, 0.2))
 	if n.get_node_or_null(^"Stazione"):
-		n.add_child(ZonaNave.crea(&"stazione", STAZIONE.get_center(), STAZIONE.size, 0.6, 0.4, 0.0, 0.3))
+		# (qui si muove una cosa sola, la barchetta nella vasca: niente granelli, rivoli o tempesta, e la lanterna sta ferma. Il cono
+		# segue la luce, e si spegne con lei)
+		n.add_child(ZonaNave.crea(&"stazione", STAZIONE.get_center(), STAZIONE.size, 0.0, 0.0, 0.0, 0.0))
 		var luce := n.find_child("LanternaStazione", true, false)
 		luce = luce.find_child("Luce", true, false) if luce else null
 		if luce is Light3D:

@@ -48,6 +48,9 @@ func _run() -> void:
 			vesti._vesti_torre(z.get_node(muro))
 	if z.get(&"arredo") is ArredoShow:
 		vesti._vesti_show(z.get(&"arredo"))
+		var luci: LuciShow = z.get(&"luci")
+		luci.sipario.visible = false      # (il sipario d'acqua li copre)
+		luci.riaccendi()
 		print("teli appesi: %d" % Nave._appesi.size())
 	var oro := z is DepositoPremi
 	if oro:
@@ -66,6 +69,7 @@ func _run() -> void:
 			Nave.aria_vicina._quanta = Nave.aria
 			Nave.aria_vicina._tinta = zona.tinta
 			Nave.ferma_a(1.0 if dopo else 0.0)
+			vesti._velo_dove_serve()
 			for i in 6:
 				await get_tree().process_frame
 			await RenderingServer.frame_post_draw
