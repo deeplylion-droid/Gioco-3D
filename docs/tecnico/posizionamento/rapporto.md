@@ -1,37 +1,39 @@
 # Controllo di posizionamento
 
-Scritto da `godot/tests/controllo_posizionamento.gd` il 2026-12-25 01:15:29. Problemi: **sospeso** (niente a meno di 5 cm: né sotto, né una parete, un soffitto o un altro oggetto a cui sia attaccato), **ingombro** (qualcosa di visibile, con o senza collisione, a meno di 10 cm dall'asse del giocatore, fra 0.35 e 2.00 m sopra il pavimento), **compenetrato** e **coperto** (Polaroid, pulsanti, porte, cancelli, oggetti da raccogliere), **compenetra** (due oggetti di scena l'uno dentro l'altro), **estremita_libera** (un tubo o un cavo con un capo che non tocca niente). Come si usa: `LEGGIMI.md` qui accanto.
+Scritto da `godot/tests/controllo_posizionamento.gd` il 2026-12-25 01:50:11. Problemi: **sospeso** (niente a meno di 5 cm: né sotto, né una parete, un soffitto o un altro oggetto a cui sia attaccato), **ingombro** (qualcosa di visibile, con o senza collisione, a meno di 10 cm dall'asse del giocatore, fra 0.35 e 2.00 m sopra il pavimento), **compenetrato** e **coperto** (Polaroid, pulsanti, porte, cancelli, oggetti da raccogliere), **compenetra** (due oggetti di scena l'uno dentro l'altro), **estremita_libera** (un tubo o un cavo con un capo che non tocca niente). Come si usa: `LEGGIMI.md` qui accanto.
 
-Nuovi: 17. Già noti (in `godot/tests/posizionamento_eccezioni.json`): 57. Eccezioni non più trovate: 66.
+Nuovi: 14. Già noti (in `godot/tests/posizionamento_eccezioni.json`): 75. Eccezioni non più trovate: 67.
 
 ## Nuovi
 
-### interni
+### 60_rapide_innesto
 
 | Squadra | Problema | Nodo | Posizione | Dettaglio |
 |---|---|---|---|---|
-| ambienti-1 | compenetra | `Interni/Ambienti/Spogliatoi/tenda_doccia_1` | -6.19, 2.13, 27.28 | passa dentro Interni/Ambienti/Spogliatoi/docce_asta per 13 cm (nel pieno, per esempio, in (-6.01, 2.15, 27.28)) |
-| ambienti-1 | compenetra | `Interni/Ambienti/Spogliatoi/tenda_doccia_3` | -4.28, 2.13, 27.28 | passa dentro Interni/Ambienti/Spogliatoi/docce_asta per 13 cm (nel pieno, per esempio, in (-4.11, 2.15, 27.28)) |
-| ambienti-1 | compenetra | `Interni/Ambienti/Spogliatoi/tenda_doccia_4` | -3.34, 2.14, 27.28 | passa dentro Interni/Ambienti/Spogliatoi/docce_asta per 13 cm (nel pieno, per esempio, in (-3.16, 2.15, 27.28)) |
+| da assegnare | compenetra | `60_rapide_innesto/PortaRapide/Anta/@MeshInstance3D@3157` | 9.25, -4.35, 52.96 | passa dentro 60_rapide_innesto/PortaRapide/Anta per 76 cm (nel pieno, per esempio, in (9.25, -4.31, 52.96)) [modello: 60_rapide_innesto.tscn] |
+| da assegnare | compenetra | `60_rapide_innesto/PortaRapide/Anta/@MeshInstance3D@3158` | 9.25, -3.73, 52.96 | passa dentro 60_rapide_innesto/PortaRapide/Anta per 76 cm (nel pieno, per esempio, in (9.25, -3.69, 52.96)) [modello: 60_rapide_innesto.tscn] |
+| da assegnare | compenetra | `60_rapide_innesto/PortaRapide/Anta/Costa` | 9.25, -4.97, 52.96 | passa dentro 60_rapide_innesto/PortaRapide/Anta per 76 cm (nel pieno, per esempio, in (9.25, -4.93, 52.96)) |
+| da assegnare | compenetra | `60_rapide_innesto/PortaUscita/Anta/@MeshInstance3D@3164` | 9.25, -0.72, 45.88 | passa dentro 60_rapide_innesto/PortaUscita/Anta per 76 cm (nel pieno, per esempio, in (9.25, -0.69, 45.88)) [modello: 60_rapide_innesto.tscn] |
+| da assegnare | compenetra | `60_rapide_innesto/PortaUscita/Anta/@MeshInstance3D@3165` | 9.25, -0.10, 45.88 | passa dentro 60_rapide_innesto/PortaUscita/Anta per 76 cm (nel pieno, per esempio, in (9.25, -0.07, 45.88)) [modello: 60_rapide_innesto.tscn] |
+| da assegnare | compenetra | `60_rapide_innesto/PortaUscita/Anta/Costa` | 9.25, -1.34, 45.88 | passa dentro 60_rapide_innesto/PortaUscita/Anta per 76 cm (nel pieno, per esempio, in (9.25, -1.31, 45.88)) |
+
+### risalita
+
+| Squadra | Problema | Nodo | Posizione | Dettaglio |
+|---|---|---|---|---|
+| enigmi | compenetra | `Risalita/NastroCimaScala/@MeshInstance3D@705` | -24.36, 1.01, 39.45 | passa dentro Risalita/@MeshInstance3D@447 per 390 cm (nel pieno, per esempio, in (-21.08, 1.01, 39.45)) [modello: risalita.tscn] |
+| enigmi | compenetra | `Risalita/ZonaVasca/Uscita/Saracinesca/Barra` | -35.95, 2.33, 12.04 | il 100% dei suoi vertici è dentro Risalita/ZonaVasca/Uscita/Cassone |
+| enigmi | compenetra | `Risalita/ZonaVasca/Uscita/Saracinesca/Doga` | -35.95, 2.37, 12.04 | il 100% dei suoi vertici è dentro Risalita/ZonaVasca/Uscita/Cassone |
+| enigmi | compenetra | `Risalita/ZonaVasca/Uscita/Saracinesca/Doga2` | -35.95, 2.49, 12.04 | il 100% dei suoi vertici è dentro Risalita/ZonaVasca/Uscita/Cassone |
+| enigmi | staccato | `Risalita/ZonaQuinte/PortaDegliArtisti/Anta_porta_artisti` | -18.60, 1.04, 39.55 | tocca solo altri oggetti che non toccano un muro, il pavimento o un sostegno fisso: sotto, il primo appoggio fuori dal gruppo è a 1.0 cm. Con lui, staccati insieme, 2 oggetti che si reggono solo fra loro: Anta_assi, Stella_ottone. |
+| enigmi | staccato | `Risalita/ZonaVasca/BuioVasca/Buio` | -48.00, 3.75, 21.20 | non tocca niente entro 5 mm (è a meno di 5 cm da qualcosa, ma non appoggia; sotto, il primo appoggio è a più di 5 m) |
+| enigmi | staccato | `Risalita/ZonaVasca/Gola/Soglia` | -48.00, 2.50, 21.45 | tocca solo altri oggetti che non toccano un muro, il pavimento o un sostegno fisso: sotto, il primo appoggio fuori dal gruppo è a più di 5 m. Con lui, staccati insieme, 3 oggetti che si reggono solo fra loro: Fianco2, Fianco1, Architrave. |
 
 ### tecnici
 
 | Squadra | Problema | Nodo | Posizione | Dettaglio |
 |---|---|---|---|---|
-| enigmi | compenetra | `Tecnici/Ambienti/Raccordo/Vene/Collari_16` | 0.47, -2.35, 53.74 | dentro ci passa Tecnici/Ambienti/Raccordo/RACCORDO_dettagli, 2 cm sotto la sua superficie (per esempio in (0.47, -2.35, 53.74), lo spigolo da (-1.65, -2.35, 53.74) a (8.7, -2.35, 53.74)) |
-| enigmi | compenetra | `Tecnici/Ambienti/Raccordo/Vene/Collari_17` | 0.92, -2.46, 53.77 | dentro ci passa Tecnici/Ambienti/Raccordo/RACCORDO_dettagli, 2 cm sotto la sua superficie (per esempio in (0.92, -2.46, 53.77), lo spigolo da (-1.65, -2.45, 53.77) a (8.7, -2.49, 53.77)) |
-| enigmi | compenetra | `Tecnici/Ambienti/Raccordo/Vene/Collari_18` | 2.47, -2.35, 53.74 | dentro ci passa Tecnici/Ambienti/Raccordo/RACCORDO_dettagli, 2 cm sotto la sua superficie (per esempio in (2.47, -2.35, 53.74), lo spigolo da (-1.65, -2.35, 53.74) a (8.7, -2.35, 53.74)) |
-| enigmi | compenetra | `Tecnici/Ambienti/Raccordo/Vene/Collari_19` | 2.92, -2.49, 53.77 | dentro ci passa Tecnici/Ambienti/Raccordo/RACCORDO_dettagli, 2 cm sotto la sua superficie (per esempio in (2.92, -2.49, 53.77), lo spigolo da (-1.65, -2.49, 53.77) a (8.7, -2.49, 53.77)) |
-| enigmi | compenetra | `Tecnici/Ambienti/Raccordo/Vene/Collari_20` | 4.17, -2.54, 53.74 | dentro ci passa Tecnici/Ambienti/Raccordo/RACCORDO_dettagli, 2 cm sotto la sua superficie (per esempio in (4.17, -2.54, 53.74), lo spigolo da (-1.65, -2.52, 53.75) a (8.7, -2.55, 53.74)) |
-| enigmi | compenetra | `Tecnici/Ambienti/Raccordo/Vene/Collari_21` | 4.62, -2.38, 53.75 | dentro ci passa Tecnici/Ambienti/Raccordo/RACCORDO_dettagli, 2 cm sotto la sua superficie (per esempio in (4.62, -2.38, 53.75), lo spigolo da (-1.65, -2.38, 53.75) a (8.7, -2.38, 53.75)) |
-| enigmi | compenetra | `Tecnici/Ambienti/Raccordo/Vene/Collari_22` | 7.32, -2.55, 53.74 | dentro ci passa Tecnici/Ambienti/Raccordo/RACCORDO_dettagli, 2 cm sotto la sua superficie (per esempio in (7.32, -2.55, 53.74), lo spigolo da (-1.65, -2.52, 53.75) a (8.7, -2.55, 53.74)) |
-| enigmi | compenetra | `Tecnici/Ambienti/Raccordo/Vene/Collari_23` | 7.77, -2.55, 53.74 | dentro ci passa Tecnici/Ambienti/Raccordo/RACCORDO_dettagli, 2 cm sotto la sua superficie (per esempio in (7.77, -2.55, 53.74), lo spigolo da (-1.65, -2.52, 53.75) a (8.7, -2.55, 53.74)) |
-| enigmi | compenetra | `Tecnici/Ambienti/Raccordo/Vene/Collari_24` | 6.57, -2.37, 50.97 | dentro ci passa Tecnici/Ambienti/Raccordo/RACCORDO_dettagli, 2 cm sotto la sua superficie (per esempio in (6.57, -2.37, 50.97), lo spigolo da (6.57, -2.61, 51.3) a (6.57, 0.05, 47.62)) |
-| enigmi | compenetra | `Tecnici/Ambienti/Raccordo/Vene/Collari_25` | 6.57, -2.08, 50.62 | dentro ci passa Tecnici/Ambienti/Raccordo/RACCORDO_dettagli, 2 cm sotto la sua superficie (per esempio in (6.57, -2.08, 50.62), lo spigolo da (6.57, -2.59, 51.31) a (6.57, 0.07, 47.63)) |
-| enigmi | compenetra | `Tecnici/Ambienti/Raccordo/Vene/Collari_26` | 6.60, -1.54, 49.73 | dentro ci passa Tecnici/Ambienti/Raccordo/RACCORDO_dettagli, 2 cm sotto la sua superficie (per esempio in (6.6, -1.54, 49.73), lo spigolo da (6.61, -2.66, 51.26) a (6.59, 0.01, 47.59)) |
-| enigmi | compenetra | `Tecnici/Ambienti/Raccordo/Vene/Collari_27` | 6.73, -1.24, 49.39 | dentro ci passa Tecnici/Ambienti/Raccordo/RACCORDO_dettagli, 2 cm sotto la sua superficie (per esempio in (6.73, -1.24, 49.39), lo spigolo da (6.73, -2.62, 51.3) a (6.73, 0.04, 47.6)) |
-| enigmi | compenetra | `Tecnici/Ambienti/Raccordo/Vene/Collari_28` | 6.61, -0.40, 48.12 | dentro ci passa Tecnici/Ambienti/Raccordo/RACCORDO_dettagli, 2 cm sotto la sua superficie (per esempio in (6.61, -0.4, 48.12), lo spigolo da (6.61, 0.0, 47.58) a (6.63, -2.66, 51.26)) |
-| enigmi | compenetra | `Tecnici/Ambienti/Raccordo/Vene/Collari_29` | 6.70, -0.13, 47.77 | dentro ci passa Tecnici/Ambienti/Raccordo/RACCORDO_dettagli, 2 cm sotto la sua superficie (per esempio in (6.7, -0.13, 47.77), lo spigolo da (6.7, -2.65, 51.27) a (6.7, 0.01, 47.58)) |
+| enigmi | compenetra | `Tecnici/Ambienti/Raccordo/lampada_rc3` | 9.08, 0.39, 45.96 | passa dentro 60_rapide_innesto/PortaUscita/@MeshInstance3D@3163 per 23 cm (nel pieno, per esempio, in (9.07, 0.4, 45.96)) |
 
 ## Già noti
 
@@ -39,12 +41,16 @@ Nuovi: 17. Già noti (in `godot/tests/posizionamento_eccezioni.json`): 57. Eccez
 
 | Squadra | Problema | Nodo | Posizione | Dettaglio | Stato |
 |---|---|---|---|---|---|
+| ambienti-1 | compenetra | `Interni/Ambienti/Spogliatoi/tenda_doccia_2` | -5.22, 2.13, 27.28 | passa dentro Interni/Ambienti/Spogliatoi/docce_asta per 38 cm (nel pieno, per esempio, in (-5.19, 2.15, 27.28)) | voluto: gli anelli della tenda sono infilati nell'asta delle docce: l'asta ci passa in mezzo apposta |
+| ambienti-1 | compenetra | `Interni/Ambienti/Spogliatoi/tenda_doccia_3` | -4.27, 2.13, 27.28 | passa dentro Interni/Ambienti/Spogliatoi/docce_asta per 25 cm (nel pieno, per esempio, in (-4.18, 2.15, 27.29)) | voluto: gli anelli della tenda sono infilati nell'asta delle docce: l'asta ci passa in mezzo apposta |
+| ambienti-1 | compenetra | `Interni/Ambienti/Spogliatoi/tenda_doccia_4` | -3.32, 2.13, 27.28 | passa dentro Interni/Ambienti/Spogliatoi/docce_asta per 38 cm (nel pieno, per esempio, in (-3.29, 2.15, 27.28)) | voluto: gli anelli della tenda sono infilati nell'asta delle docce: l'asta ci passa in mezzo apposta |
+| ambienti-1 | compenetra | `Interni/Ambienti/Spogliatoi/tenda_doccia_5` | -2.30, 2.13, 27.28 | passa dentro Interni/Ambienti/Spogliatoi/docce_asta per 31 cm (nel pieno, per esempio, in (-2.43, 2.15, 27.27)) | voluto: gli anelli della tenda sono infilati nell'asta delle docce: l'asta ci passa in mezzo apposta |
 | ambienti-1 | compenetra | `Interni/Ambienti/Stanzino/stanzino_pelle` | 2.60, 1.30, 32.50 | passa dentro Interni/Ambienti/Spogliatoi/spogliatoi_statico per 139 cm (nel pieno, per esempio, in (1.51, 0.81, 31.92)) | voluto: è la pelle dei muri dello stanzino: lamiere e fasce chiodate a 6 mm dalla faccia interna; la parete ovest si appoggia al muro degli spogliatoi (x 11,0-11,2) e sta tutta dalla parte dello stanzino |
 | ambienti-1 | ingombro | `Interni/Ambienti/Spogliatoi/tenda_doccia_1` | -6.00, 0.00, 27.50 | nello spazio di chi cammina, all'altezza della testa: a meno di 10 cm dall'asse del giocatore (20 cm sopra 1,2 m), fra 0.35 e 2.00 m sopra il pavimento (4 celle da 25 cm) (pavimento a y -0.00), senza collisione (si attraversa) | voluto: tenda di plastica raccolta davanti alla sua doccia, senza collisione, fuori dalla strada (la corsia è a y 11,2-13,5); segue il rollio ma non si scosta quando la si tocca |
-| ambienti-1 | ingombro | `Interni/Ambienti/Spogliatoi/tenda_doccia_2` | -5.00, 0.00, 27.50 | nello spazio di chi cammina, all'altezza della testa: a meno di 10 cm dall'asse del giocatore (20 cm sopra 1,2 m), fra 0.35 e 2.00 m sopra il pavimento (3 celle da 25 cm) (pavimento a y -0.00), senza collisione (si attraversa) | voluto: come la tenda 1 |
+| ambienti-1 | ingombro | `Interni/Ambienti/Spogliatoi/tenda_doccia_2` | -5.00, 0.00, 27.25 | nello spazio di chi cammina, all'altezza della testa: a meno di 10 cm dall'asse del giocatore (20 cm sopra 1,2 m), fra 0.35 e 2.00 m sopra il pavimento (1 celle da 25 cm) (pavimento a y -0.00), senza collisione (si attraversa) | voluto: come la tenda 1 |
 | ambienti-1 | ingombro | `Interni/Ambienti/Spogliatoi/tenda_doccia_3` | -4.25, 0.00, 27.50 | nello spazio di chi cammina, all'altezza della testa: a meno di 10 cm dall'asse del giocatore (20 cm sopra 1,2 m), fra 0.35 e 2.00 m sopra il pavimento (2 celle da 25 cm) (pavimento a y -0.00), senza collisione (si attraversa) | voluto: come la tenda 1 |
-| ambienti-1 | ingombro | `Interni/Ambienti/Spogliatoi/tenda_doccia_4` | -3.25, 0.00, 27.25 | nello spazio di chi cammina, all'altezza della testa: a meno di 10 cm dall'asse del giocatore (20 cm sopra 1,2 m), fra 0.35 e 2.00 m sopra il pavimento (1 celle da 25 cm) (pavimento a y -0.00), senza collisione (si attraversa) | voluto: come la tenda 1 |
-| ambienti-1 | ingombro | `Interni/Ambienti/Spogliatoi/tenda_doccia_5` | -2.25, 0.00, 27.50 | nello spazio di chi cammina, all'altezza della testa: a meno di 10 cm dall'asse del giocatore (20 cm sopra 1,2 m), fra 0.35 e 2.00 m sopra il pavimento (3 celle da 25 cm) (pavimento a y -0.00), senza collisione (si attraversa) | voluto: come la tenda 1 |
+| ambienti-1 | ingombro | `Interni/Ambienti/Spogliatoi/tenda_doccia_4` | -3.25, 0.00, 27.50 | nello spazio di chi cammina, all'altezza della testa: a meno di 10 cm dall'asse del giocatore (20 cm sopra 1,2 m), fra 0.35 e 2.00 m sopra il pavimento (2 celle da 25 cm) (pavimento a y -0.00), senza collisione (si attraversa) | voluto: come la tenda 1 |
+| ambienti-1 | ingombro | `Interni/Ambienti/Spogliatoi/tenda_doccia_5` | -2.00, 0.00, 27.50 | nello spazio di chi cammina, all'altezza della testa: a meno di 10 cm dall'asse del giocatore (20 cm sopra 1,2 m), fra 0.35 e 2.00 m sopra il pavimento (4 celle da 25 cm) (pavimento a y -0.00), senza collisione (si attraversa) | voluto: come la tenda 1 |
 | ambienti-1 | ingombro | `Interni/Ambienti/Spogliatoi/tornello_rotore` | -0.25, 0.00, 25.25 | nello spazio di chi cammina, all'altezza della testa: a meno di 10 cm dall'asse del giocatore (20 cm sopra 1,2 m), fra 0.35 e 2.00 m sopra il pavimento (4 celle da 25 cm) (pavimento a y -0.00), senza collisione (si attraversa) | voluto: si passa dal tornello: il rotore gira quando lo spingi, come una porta |
 | ambienti-1 | ingombro | `Interni/Ambienti/Spogliatoi/tornello_telaio` | -0.75, 0.00, 25.25 | nello spazio di chi cammina, all'altezza della testa: a meno di 10 cm dall'asse del giocatore (20 cm sopra 1,2 m), fra 0.35 e 2.00 m sopra il pavimento (12 celle da 25 cm) (pavimento a y -0.00), senza collisione (si attraversa) | voluto: si passa dal tornello: il rotore gira quando lo spingi, come una porta |
 
@@ -82,7 +88,21 @@ Nuovi: 17. Già noti (in `godot/tests/posizionamento_eccezioni.json`): 57. Eccez
 | enigmi | compenetra | `Tecnici/Ambienti/Raccordo/Vene/Collari_13` | -2.20, -3.18, 53.73 | dentro ci passa Tecnici/Ambienti/Raccordo/RACCORDO_dettagli, 2 cm sotto la sua superficie (per esempio in (-2.2, -3.18, 53.73), lo spigolo da (-2.22, -6.15, 53.71) a (-2.2, -2.9, 53.74)) | voluto: il collare d'ottone stringe il tubo: il tubo ci passa in mezzo apposta |
 | enigmi | compenetra | `Tecnici/Ambienti/Raccordo/Vene/Collari_14` | -1.13, -2.52, 53.75 | dentro ci passa Tecnici/Ambienti/Raccordo/RACCORDO_dettagli, 2 cm sotto la sua superficie (per esempio in (-1.13, -2.52, 53.75), lo spigolo da (-1.65, -2.52, 53.75) a (8.7, -2.55, 53.74)) | voluto: il collare d'ottone stringe il tubo: il tubo ci passa in mezzo apposta |
 | enigmi | compenetra | `Tecnici/Ambienti/Raccordo/Vene/Collari_15` | -0.68, -2.52, 53.75 | dentro ci passa Tecnici/Ambienti/Raccordo/RACCORDO_dettagli, 2 cm sotto la sua superficie (per esempio in (-0.68, -2.52, 53.75), lo spigolo da (-1.65, -2.52, 53.75) a (8.7, -2.55, 53.74)) | voluto: il collare d'ottone stringe il tubo: il tubo ci passa in mezzo apposta |
+| enigmi | compenetra | `Tecnici/Ambienti/Raccordo/Vene/Collari_16` | 0.47, -2.35, 53.74 | dentro ci passa Tecnici/Ambienti/Raccordo/RACCORDO_dettagli, 2 cm sotto la sua superficie (per esempio in (0.47, -2.35, 53.74), lo spigolo da (-1.65, -2.35, 53.74) a (8.7, -2.35, 53.74)) | voluto: il collare d'ottone stringe il tubo: il tubo ci passa in mezzo apposta |
+| enigmi | compenetra | `Tecnici/Ambienti/Raccordo/Vene/Collari_17` | 0.92, -2.46, 53.77 | dentro ci passa Tecnici/Ambienti/Raccordo/RACCORDO_dettagli, 2 cm sotto la sua superficie (per esempio in (0.92, -2.46, 53.77), lo spigolo da (-1.65, -2.45, 53.77) a (8.7, -2.49, 53.77)) | voluto: il collare d'ottone stringe il tubo: il tubo ci passa in mezzo apposta |
+| enigmi | compenetra | `Tecnici/Ambienti/Raccordo/Vene/Collari_18` | 2.47, -2.35, 53.74 | dentro ci passa Tecnici/Ambienti/Raccordo/RACCORDO_dettagli, 2 cm sotto la sua superficie (per esempio in (2.47, -2.35, 53.74), lo spigolo da (-1.65, -2.35, 53.74) a (8.7, -2.35, 53.74)) | voluto: il collare d'ottone stringe il tubo: il tubo ci passa in mezzo apposta |
+| enigmi | compenetra | `Tecnici/Ambienti/Raccordo/Vene/Collari_19` | 2.92, -2.49, 53.77 | dentro ci passa Tecnici/Ambienti/Raccordo/RACCORDO_dettagli, 2 cm sotto la sua superficie (per esempio in (2.92, -2.49, 53.77), lo spigolo da (-1.65, -2.49, 53.77) a (8.7, -2.49, 53.77)) | voluto: il collare d'ottone stringe il tubo: il tubo ci passa in mezzo apposta |
 | enigmi | compenetra | `Tecnici/Ambienti/Raccordo/Vene/Collari_2` | -0.64, -6.76, 49.09 | dentro ci passa Tecnici/Ambienti/Raccordo/RACCORDO_dettagli, 2 cm sotto la sua superficie (per esempio in (-0.64, -6.76, 49.09), lo spigolo da (-0.64, -6.75, 47.96) a (-0.64, -6.77, 51.61)) | voluto: il collare d'ottone stringe il tubo: il tubo ci passa in mezzo apposta |
+| enigmi | compenetra | `Tecnici/Ambienti/Raccordo/Vene/Collari_20` | 4.17, -2.54, 53.74 | dentro ci passa Tecnici/Ambienti/Raccordo/RACCORDO_dettagli, 2 cm sotto la sua superficie (per esempio in (4.17, -2.54, 53.74), lo spigolo da (-1.65, -2.52, 53.75) a (8.7, -2.55, 53.74)) | voluto: il collare d'ottone stringe il tubo: il tubo ci passa in mezzo apposta |
+| enigmi | compenetra | `Tecnici/Ambienti/Raccordo/Vene/Collari_21` | 4.62, -2.38, 53.75 | dentro ci passa Tecnici/Ambienti/Raccordo/RACCORDO_dettagli, 2 cm sotto la sua superficie (per esempio in (4.62, -2.38, 53.75), lo spigolo da (-1.65, -2.38, 53.75) a (8.7, -2.38, 53.75)) | voluto: il collare d'ottone stringe il tubo: il tubo ci passa in mezzo apposta |
+| enigmi | compenetra | `Tecnici/Ambienti/Raccordo/Vene/Collari_22` | 7.32, -2.55, 53.74 | dentro ci passa Tecnici/Ambienti/Raccordo/RACCORDO_dettagli, 2 cm sotto la sua superficie (per esempio in (7.32, -2.55, 53.74), lo spigolo da (-1.65, -2.52, 53.75) a (8.7, -2.55, 53.74)) | voluto: il collare d'ottone stringe il tubo: il tubo ci passa in mezzo apposta |
+| enigmi | compenetra | `Tecnici/Ambienti/Raccordo/Vene/Collari_23` | 7.77, -2.55, 53.74 | dentro ci passa Tecnici/Ambienti/Raccordo/RACCORDO_dettagli, 2 cm sotto la sua superficie (per esempio in (7.77, -2.55, 53.74), lo spigolo da (-1.65, -2.52, 53.75) a (8.7, -2.55, 53.74)) | voluto: il collare d'ottone stringe il tubo: il tubo ci passa in mezzo apposta |
+| enigmi | compenetra | `Tecnici/Ambienti/Raccordo/Vene/Collari_24` | 6.57, -2.37, 50.97 | dentro ci passa Tecnici/Ambienti/Raccordo/RACCORDO_dettagli, 2 cm sotto la sua superficie (per esempio in (6.57, -2.37, 50.97), lo spigolo da (6.57, -2.61, 51.3) a (6.57, 0.05, 47.62)) | voluto: il collare d'ottone stringe il tubo: il tubo ci passa in mezzo apposta |
+| enigmi | compenetra | `Tecnici/Ambienti/Raccordo/Vene/Collari_25` | 6.57, -2.08, 50.62 | dentro ci passa Tecnici/Ambienti/Raccordo/RACCORDO_dettagli, 2 cm sotto la sua superficie (per esempio in (6.57, -2.08, 50.62), lo spigolo da (6.57, -2.59, 51.31) a (6.57, 0.07, 47.63)) | voluto: il collare d'ottone stringe il tubo: il tubo ci passa in mezzo apposta |
+| enigmi | compenetra | `Tecnici/Ambienti/Raccordo/Vene/Collari_26` | 6.60, -1.54, 49.73 | dentro ci passa Tecnici/Ambienti/Raccordo/RACCORDO_dettagli, 2 cm sotto la sua superficie (per esempio in (6.6, -1.54, 49.73), lo spigolo da (6.61, -2.66, 51.26) a (6.59, 0.01, 47.59)) | voluto: il collare d'ottone stringe il tubo: il tubo ci passa in mezzo apposta |
+| enigmi | compenetra | `Tecnici/Ambienti/Raccordo/Vene/Collari_27` | 6.73, -1.24, 49.39 | dentro ci passa Tecnici/Ambienti/Raccordo/RACCORDO_dettagli, 2 cm sotto la sua superficie (per esempio in (6.73, -1.24, 49.39), lo spigolo da (6.73, -2.62, 51.3) a (6.73, 0.04, 47.6)) | voluto: il collare d'ottone stringe il tubo: il tubo ci passa in mezzo apposta |
+| enigmi | compenetra | `Tecnici/Ambienti/Raccordo/Vene/Collari_28` | 6.61, -0.40, 48.12 | dentro ci passa Tecnici/Ambienti/Raccordo/RACCORDO_dettagli, 2 cm sotto la sua superficie (per esempio in (6.61, -0.4, 48.12), lo spigolo da (6.61, 0.0, 47.58) a (6.63, -2.66, 51.26)) | voluto: il collare d'ottone stringe il tubo: il tubo ci passa in mezzo apposta |
+| enigmi | compenetra | `Tecnici/Ambienti/Raccordo/Vene/Collari_29` | 6.70, -0.13, 47.77 | dentro ci passa Tecnici/Ambienti/Raccordo/RACCORDO_dettagli, 2 cm sotto la sua superficie (per esempio in (6.7, -0.13, 47.77), lo spigolo da (6.7, -2.65, 51.27) a (6.7, 0.01, 47.58)) | voluto: il collare d'ottone stringe il tubo: il tubo ci passa in mezzo apposta |
 | enigmi | compenetra | `Tecnici/Ambienti/Raccordo/Vene/Collari_3` | -0.64, -6.76, 49.53 | dentro ci passa Tecnici/Ambienti/Raccordo/RACCORDO_dettagli, 2 cm sotto la sua superficie (per esempio in (-0.64, -6.76, 49.54), lo spigolo da (-0.64, -6.75, 47.96) a (-0.64, -6.77, 51.61)) | voluto: il collare d'ottone stringe il tubo: il tubo ci passa in mezzo apposta |
 | enigmi | compenetra | `Tecnici/Ambienti/Raccordo/Vene/Collari_4` | -0.64, -6.76, 49.89 | dentro ci passa Tecnici/Ambienti/Raccordo/RACCORDO_dettagli, 2 cm sotto la sua superficie (per esempio in (-0.64, -6.76, 49.89), lo spigolo da (-0.64, -6.75, 47.96) a (-0.64, -6.77, 51.61)) | voluto: il collare d'ottone stringe il tubo: il tubo ci passa in mezzo apposta |
 | enigmi | compenetra | `Tecnici/Ambienti/Raccordo/Vene/Collari_5` | -0.64, -6.76, 50.33 | dentro ci passa Tecnici/Ambienti/Raccordo/RACCORDO_dettagli, 2 cm sotto la sua superficie (per esempio in (-0.64, -6.76, 50.34), lo spigolo da (-0.64, -6.75, 47.96) a (-0.64, -6.77, 51.61)) | voluto: il collare d'ottone stringe il tubo: il tubo ci passa in mezzo apposta |
@@ -119,8 +139,12 @@ Per ogni giro, quanti oggetti di scena si sono controllati in ogni parte. Una pa
 | Giro | Parte | Oggetti controllati |
 |---|---|---|
 | sala_principale · inizio | `30_racconto_flotta` | 113 |
-| sala_principale · inizio | `31_racconto_torta` | 6 |
-| sala_principale · inizio | `31_racconto_torta/TortaDiSale` | 4 |
+| sala_principale · inizio | `31_racconto_torta` | 10 |
+| sala_principale · inizio | `31_racconto_torta/TortaDiSale` | 3 |
+| sala_principale · inizio | `60_rapide_innesto` | 1 |
+| sala_principale · inizio | `60_rapide_innesto/ParatiaF2` | 1 |
+| sala_principale · inizio | `60_rapide_innesto/PortaRapide` | 10 |
+| sala_principale · inizio | `60_rapide_innesto/PortaUscita` | 10 |
 | sala_principale · inizio | `CieloSala` | 5 |
 | sala_principale · inizio | `CieloSala/Vene` | 1 |
 | sala_principale · inizio | `Gioco/EnigmaAcquari` | 196 |
@@ -150,7 +174,7 @@ Per ogni giro, quanti oggetti di scena si sono controllati in ogni parte. Una pa
 | sala_principale · inizio | `Polaroid/Polaroid07` | 1 |
 | sala_principale · inizio | `Polaroid/Polaroid08` | 1 |
 | sala_principale · inizio | `Polaroid/Polaroid09` | 1 |
-| sala_principale · inizio | `Risalita` | 427 |
+| sala_principale · inizio | `Risalita` | 432 |
 | sala_principale · inizio | `Risalita/ArredoCorridoioFiume` | 9 |
 | sala_principale · inizio | `Risalita/BambinoCorridoioFiume` | 3 |
 | sala_principale · inizio | `Risalita/CartelloPozzeColorate` | 8 |
@@ -162,6 +186,8 @@ Per ogni giro, quanti oggetti di scena si sono controllati in ogni parte. Una pa
 | sala_principale · inizio | `Risalita/Polaroid13` | 1 |
 | sala_principale · inizio | `Risalita/Polaroid15` | 1 |
 | sala_principale · inizio | `Risalita/StoriaDF` | 7 |
+| sala_principale · inizio | `Risalita/ZonaQuinte` | 4 |
+| sala_principale · inizio | `Risalita/ZonaVasca` | 91 |
 | sala_principale · inizio | `Risalita/lampada_emergenza` | 2 |
 | sala_principale · inizio | `Sala/AngoloPalloni` | 129 |
 | sala_principale · inizio | `Sala/AngoloScatoloni` | 148 |
@@ -172,7 +198,7 @@ Per ogni giro, quanti oggetti di scena si sono controllati in ogni parte. Una pa
 | sala_principale · inizio | `Sala/Piscina` | 6 |
 | sala_principale · inizio | `Sala/TorreScivoli` | 2 |
 | sala_principale · inizio | `Sala/VascaCentrale` | 33 |
-| sala_principale · inizio | `Tecnici/Ambienti` | 510 |
+| sala_principale · inizio | `Tecnici/Ambienti` | 501 |
 | sala_principale · inizio | `Tecnici/Buio` | 27 |
 | sala_principale · inizio | `Tecnici/CuorePompe` | 108 |
 | sala_principale · inizio | `Tecnici/LampeggianteParatia1` | 2 |
@@ -186,12 +212,12 @@ Le parti nascoste nel giro iniziale (compaiono più avanti, o sono le versioni s
 
 | Scena | Parte nascosta | Mesh | Controllata |
 |---|---|---|---|
-| sala_principale | `Atmosfera/GocceNellaPozza/@MeshInstance3D@2500` | 1 | no: effetto o acqua, esclusi |
-| sala_principale | `Atmosfera/GocceNellaPozza/@MeshInstance3D@2501` | 1 | no: effetto o acqua, esclusi |
-| sala_principale | `Atmosfera/GocceNellaPozza/@MeshInstance3D@2502` | 1 | no: effetto o acqua, esclusi |
-| sala_principale | `Atmosfera/GocceNellaPozza/@MeshInstance3D@2503` | 1 | no: effetto o acqua, esclusi |
-| sala_principale | `Atmosfera/GocceNellaPozza/@MeshInstance3D@2504` | 1 | no: effetto o acqua, esclusi |
-| sala_principale | `Atmosfera/GocceNellaPozza/@MeshInstance3D@2505` | 1 | no: effetto o acqua, esclusi |
+| sala_principale | `Atmosfera/GocceNellaPozza/@MeshInstance3D@2656` | 1 | no: effetto o acqua, esclusi |
+| sala_principale | `Atmosfera/GocceNellaPozza/@MeshInstance3D@2657` | 1 | no: effetto o acqua, esclusi |
+| sala_principale | `Atmosfera/GocceNellaPozza/@MeshInstance3D@2658` | 1 | no: effetto o acqua, esclusi |
+| sala_principale | `Atmosfera/GocceNellaPozza/@MeshInstance3D@2659` | 1 | no: effetto o acqua, esclusi |
+| sala_principale | `Atmosfera/GocceNellaPozza/@MeshInstance3D@2660` | 1 | no: effetto o acqua, esclusi |
+| sala_principale | `Atmosfera/GocceNellaPozza/@MeshInstance3D@2661` | 1 | no: effetto o acqua, esclusi |
 | sala_principale | `Gioco/EnigmaAcquari/AcquarioBlu/Acqua/Surface` | 1 | no: effetto o acqua, esclusi |
 | sala_principale | `Gioco/EnigmaAcquari/AcquarioBlu/Graybox/Superficie` | 1 | no: segnaposto graybox, al suo posto si vede il modello vero |
 | sala_principale | `Gioco/EnigmaAcquari/AcquarioBlu/Vetro/Volume` | 1 | no: variante nello stesso posto di una parte controllata |
@@ -224,22 +250,22 @@ Le parti nascoste nel giro iniziale (compaiono più avanti, o sono le versioni s
 | sala_principale | `Interni/DocceNote/GocciaNota4` | 1 | **mai controllata** |
 | sala_principale | `Interni/DocceNote/GocciaNota5` | 1 | **mai controllata** |
 | sala_principale | `Interni/PaperellaVelo` | 1 | no: variante nello stesso posto di una parte controllata |
-| sala_principale | `LuciSala/@Node3D@2656/@MeshInstance3D@2657` | 1 | **mai controllata** |
-| sala_principale | `LuciSala/@Node3D@2656/@MeshInstance3D@2658` | 1 | **mai controllata** |
-| sala_principale | `LuciSala/@Node3D@2656/@MeshInstance3D@2659` | 1 | **mai controllata** |
-| sala_principale | `LuciSala/@Node3D@2656/@MeshInstance3D@2660` | 1 | **mai controllata** |
-| sala_principale | `LuciSala/@Node3D@2662/@MeshInstance3D@2663` | 1 | **mai controllata** |
-| sala_principale | `LuciSala/@Node3D@2662/@MeshInstance3D@2664` | 1 | **mai controllata** |
-| sala_principale | `LuciSala/@Node3D@2662/@MeshInstance3D@2665` | 1 | **mai controllata** |
-| sala_principale | `LuciSala/@Node3D@2662/@MeshInstance3D@2666` | 1 | **mai controllata** |
-| sala_principale | `LuciSala/@Node3D@2668/@MeshInstance3D@2669` | 1 | **mai controllata** |
-| sala_principale | `LuciSala/@Node3D@2668/@MeshInstance3D@2670` | 1 | **mai controllata** |
-| sala_principale | `LuciSala/@Node3D@2668/@MeshInstance3D@2671` | 1 | **mai controllata** |
-| sala_principale | `LuciSala/@Node3D@2668/@MeshInstance3D@2672` | 1 | **mai controllata** |
-| sala_principale | `LuciSala/@Node3D@2674/@MeshInstance3D@2676` | 1 | no: variante nello stesso posto di una parte controllata |
-| sala_principale | `LuciSala/@Node3D@2674/@MeshInstance3D@2677` | 1 | no: variante nello stesso posto di una parte controllata |
-| sala_principale | `LuciSala/@Node3D@2674/@MeshInstance3D@2678` | 1 | no: variante nello stesso posto di una parte controllata |
-| sala_principale | `LuciSala/SalaNave/OndaSala/@MeshInstance3D@2687` | 1 | **mai controllata** |
+| sala_principale | `LuciSala/@Node3D@2812/@MeshInstance3D@2813` | 1 | **mai controllata** |
+| sala_principale | `LuciSala/@Node3D@2812/@MeshInstance3D@2814` | 1 | **mai controllata** |
+| sala_principale | `LuciSala/@Node3D@2812/@MeshInstance3D@2815` | 1 | **mai controllata** |
+| sala_principale | `LuciSala/@Node3D@2812/@MeshInstance3D@2816` | 1 | **mai controllata** |
+| sala_principale | `LuciSala/@Node3D@2818/@MeshInstance3D@2819` | 1 | **mai controllata** |
+| sala_principale | `LuciSala/@Node3D@2818/@MeshInstance3D@2820` | 1 | **mai controllata** |
+| sala_principale | `LuciSala/@Node3D@2818/@MeshInstance3D@2821` | 1 | **mai controllata** |
+| sala_principale | `LuciSala/@Node3D@2818/@MeshInstance3D@2822` | 1 | **mai controllata** |
+| sala_principale | `LuciSala/@Node3D@2824/@MeshInstance3D@2825` | 1 | **mai controllata** |
+| sala_principale | `LuciSala/@Node3D@2824/@MeshInstance3D@2826` | 1 | **mai controllata** |
+| sala_principale | `LuciSala/@Node3D@2824/@MeshInstance3D@2827` | 1 | **mai controllata** |
+| sala_principale | `LuciSala/@Node3D@2824/@MeshInstance3D@2828` | 1 | **mai controllata** |
+| sala_principale | `LuciSala/@Node3D@2830/@MeshInstance3D@2832` | 1 | no: variante nello stesso posto di una parte controllata |
+| sala_principale | `LuciSala/@Node3D@2830/@MeshInstance3D@2833` | 1 | no: variante nello stesso posto di una parte controllata |
+| sala_principale | `LuciSala/@Node3D@2830/@MeshInstance3D@2834` | 1 | no: variante nello stesso posto di una parte controllata |
+| sala_principale | `LuciSala/SalaNave/OndaSala/@MeshInstance3D@2843` | 1 | **mai controllata** |
 | sala_principale | `Mascotte/StatuaSqualo/PolliceGiu` | 1 | **mai controllata** |
 | sala_principale | `Mascotte/StatuaSqualo/PolvereVetroresina` | 1 | no: variante nello stesso posto di una parte controllata |
 | sala_principale | `Player/Head/Camera3D/Corpo/Destra/mano_destra/ScheletroDestro/Skeleton3D/cerotto_1` | 1 | **mai controllata** |
@@ -254,62 +280,80 @@ Le parti nascoste nel giro iniziale (compaiono più avanti, o sono le versioni s
 | sala_principale | `Player/Head/Camera3D/EffettoSottacqua/UnderwaterQuad` | 1 | **mai controllata** |
 | sala_principale | `Player/Head/Camera3D/ViewModel` | 22 | **mai controllata** |
 | sala_principale | `Player/WaterPack/Aspirazione` | 2 | **mai controllata** |
-| sala_principale | `Player/WaterPack/GettoPotente/@MeshInstance3D@2982` | 1 | no: effetto o acqua, esclusi |
-| sala_principale | `Player/WaterPack/GettoPotente/@MeshInstance3D@2983` | 1 | no: effetto o acqua, esclusi |
+| sala_principale | `Player/WaterPack/GettoPotente/@MeshInstance3D@3137` | 1 | no: effetto o acqua, esclusi |
+| sala_principale | `Player/WaterPack/GettoPotente/@MeshInstance3D@3138` | 1 | no: effetto o acqua, esclusi |
 | sala_principale | `Regia/CordinoVuoto` | 1 | **mai controllata** |
 | sala_principale | `Risalita/BambinoCorridoioFiume/BambinoCubo/Calmo/Scheletro/Skeleton3D/RightHand/pastello` | 1 | no: creatura, si muove (la guarda il collaudo) |
 | sala_principale | `Risalita/BambinoCorridoioFiume/BambinoCubo/Rivelato/Scheletro/Skeleton3D/RightHand/pastello` | 1 | no: creatura, si muove (la guarda il collaudo) |
+| sala_principale | `Risalita/Deposito/Zona` | 97 | **mai controllata** |
 | sala_principale | `Risalita/Fiume` | 784 | **mai controllata** |
 | sala_principale | `Risalita/FondoVanoCapannone` | 1 | no: variante nello stesso posto di una parte controllata |
-| sala_principale | `Risalita/Infermeria` | 315 | no: variante nello stesso posto di una parte controllata |
+| sala_principale | `Risalita/Infermeria` | 317 | no: variante nello stesso posto di una parte controllata |
 | sala_principale | `Risalita/ObloFiume/Lei/Lei` | 11 | no: creatura, si muove (la guarda il collaudo) |
 | sala_principale | `Risalita/ObloPersonale/Lei/Lei` | 12 | no: creatura, si muove (la guarda il collaudo) |
 | sala_principale | `Risalita/ObloPersonale/PalmoControPalmo/Impronte` | 1 | **mai controllata** |
 | sala_principale | `Risalita/ObloServizio/Lei/Lei` | 11 | no: creatura, si muove (la guarda il collaudo) |
 | sala_principale | `Risalita/StanzaPozze` | 167 | **mai controllata** |
+| sala_principale | `Risalita/ZonaVasca/Uscita/Saracinesca/Doga10` | 1 | **mai controllata** |
+| sala_principale | `Risalita/ZonaVasca/Uscita/Saracinesca/Doga11` | 1 | **mai controllata** |
+| sala_principale | `Risalita/ZonaVasca/Uscita/Saracinesca/Doga12` | 1 | **mai controllata** |
+| sala_principale | `Risalita/ZonaVasca/Uscita/Saracinesca/Doga13` | 1 | **mai controllata** |
+| sala_principale | `Risalita/ZonaVasca/Uscita/Saracinesca/Doga14` | 1 | **mai controllata** |
+| sala_principale | `Risalita/ZonaVasca/Uscita/Saracinesca/Doga15` | 1 | **mai controllata** |
+| sala_principale | `Risalita/ZonaVasca/Uscita/Saracinesca/Doga16` | 1 | **mai controllata** |
+| sala_principale | `Risalita/ZonaVasca/Uscita/Saracinesca/Doga17` | 1 | **mai controllata** |
+| sala_principale | `Risalita/ZonaVasca/Uscita/Saracinesca/Doga18` | 1 | **mai controllata** |
+| sala_principale | `Risalita/ZonaVasca/Uscita/Saracinesca/Doga19` | 1 | **mai controllata** |
+| sala_principale | `Risalita/ZonaVasca/Uscita/Saracinesca/Doga20` | 1 | **mai controllata** |
+| sala_principale | `Risalita/ZonaVasca/Uscita/Saracinesca/Doga3` | 1 | **mai controllata** |
+| sala_principale | `Risalita/ZonaVasca/Uscita/Saracinesca/Doga4` | 1 | **mai controllata** |
+| sala_principale | `Risalita/ZonaVasca/Uscita/Saracinesca/Doga5` | 1 | **mai controllata** |
+| sala_principale | `Risalita/ZonaVasca/Uscita/Saracinesca/Doga6` | 1 | **mai controllata** |
+| sala_principale | `Risalita/ZonaVasca/Uscita/Saracinesca/Doga7` | 1 | **mai controllata** |
+| sala_principale | `Risalita/ZonaVasca/Uscita/Saracinesca/Doga8` | 1 | **mai controllata** |
+| sala_principale | `Risalita/ZonaVasca/Uscita/Saracinesca/Doga9` | 1 | **mai controllata** |
 | sala_principale | `Tecnici/Ambienti/SalaPompe/ACQUA_vasca_raccolta` | 1 | no: effetto o acqua, esclusi |
-| sala_principale | `Vasca/Medusa/@Node3D@101/@MeshInstance3D@102` | 1 | no: creatura, si muove (la guarda il collaudo) |
-| sala_principale | `Vasca/Medusa/@Node3D@101/@MeshInstance3D@103` | 1 | no: creatura, si muove (la guarda il collaudo) |
-| sala_principale | `Vasca/Medusa/@Node3D@101/@MeshInstance3D@104` | 1 | no: creatura, si muove (la guarda il collaudo) |
-| sala_principale | `Vasca/Medusa/@Node3D@101/@MeshInstance3D@105` | 1 | no: creatura, si muove (la guarda il collaudo) |
-| sala_principale | `Vasca/Medusa/@Node3D@101/@MeshInstance3D@106` | 1 | no: creatura, si muove (la guarda il collaudo) |
-| sala_principale | `Vasca/Medusa/@Node3D@101/@MeshInstance3D@107` | 1 | no: creatura, si muove (la guarda il collaudo) |
-| sala_principale | `Vasca/Medusa/@Node3D@109/@MeshInstance3D@110` | 1 | no: creatura, si muove (la guarda il collaudo) |
-| sala_principale | `Vasca/Medusa/@Node3D@109/@MeshInstance3D@111` | 1 | no: creatura, si muove (la guarda il collaudo) |
-| sala_principale | `Vasca/Medusa/@Node3D@109/@MeshInstance3D@112` | 1 | no: creatura, si muove (la guarda il collaudo) |
-| sala_principale | `Vasca/Medusa/@Node3D@109/@MeshInstance3D@113` | 1 | no: creatura, si muove (la guarda il collaudo) |
-| sala_principale | `Vasca/Medusa/@Node3D@109/@MeshInstance3D@114` | 1 | no: creatura, si muove (la guarda il collaudo) |
-| sala_principale | `Vasca/Medusa/@Node3D@109/@MeshInstance3D@115` | 1 | no: creatura, si muove (la guarda il collaudo) |
-| sala_principale | `Vasca/Medusa/@Node3D@117/@MeshInstance3D@118` | 1 | no: creatura, si muove (la guarda il collaudo) |
-| sala_principale | `Vasca/Medusa/@Node3D@117/@MeshInstance3D@119` | 1 | no: creatura, si muove (la guarda il collaudo) |
-| sala_principale | `Vasca/Medusa/@Node3D@117/@MeshInstance3D@120` | 1 | no: creatura, si muove (la guarda il collaudo) |
-| sala_principale | `Vasca/Medusa/@Node3D@117/@MeshInstance3D@121` | 1 | no: creatura, si muove (la guarda il collaudo) |
-| sala_principale | `Vasca/Medusa/@Node3D@117/@MeshInstance3D@122` | 1 | no: creatura, si muove (la guarda il collaudo) |
-| sala_principale | `Vasca/Medusa/@Node3D@117/@MeshInstance3D@123` | 1 | no: creatura, si muove (la guarda il collaudo) |
-| sala_principale | `Vasca/Medusa/@Node3D@125/@MeshInstance3D@126` | 1 | no: creatura, si muove (la guarda il collaudo) |
-| sala_principale | `Vasca/Medusa/@Node3D@125/@MeshInstance3D@127` | 1 | no: creatura, si muove (la guarda il collaudo) |
-| sala_principale | `Vasca/Medusa/@Node3D@125/@MeshInstance3D@128` | 1 | no: creatura, si muove (la guarda il collaudo) |
-| sala_principale | `Vasca/Medusa/@Node3D@125/@MeshInstance3D@129` | 1 | no: creatura, si muove (la guarda il collaudo) |
-| sala_principale | `Vasca/Medusa/@Node3D@125/@MeshInstance3D@130` | 1 | no: creatura, si muove (la guarda il collaudo) |
-| sala_principale | `Vasca/Medusa/@Node3D@125/@MeshInstance3D@131` | 1 | no: creatura, si muove (la guarda il collaudo) |
-| sala_principale | `Vasca/Medusa/@Node3D@133/@MeshInstance3D@134` | 1 | no: creatura, si muove (la guarda il collaudo) |
-| sala_principale | `Vasca/Medusa/@Node3D@133/@MeshInstance3D@135` | 1 | no: creatura, si muove (la guarda il collaudo) |
-| sala_principale | `Vasca/Medusa/@Node3D@133/@MeshInstance3D@136` | 1 | no: creatura, si muove (la guarda il collaudo) |
-| sala_principale | `Vasca/Medusa/@Node3D@133/@MeshInstance3D@137` | 1 | no: creatura, si muove (la guarda il collaudo) |
-| sala_principale | `Vasca/Medusa/@Node3D@133/@MeshInstance3D@138` | 1 | no: creatura, si muove (la guarda il collaudo) |
-| sala_principale | `Vasca/Medusa/@Node3D@133/@MeshInstance3D@139` | 1 | no: creatura, si muove (la guarda il collaudo) |
-| sala_principale | `Vasca/Medusa/@Node3D@93/@MeshInstance3D@94` | 1 | no: creatura, si muove (la guarda il collaudo) |
-| sala_principale | `Vasca/Medusa/@Node3D@93/@MeshInstance3D@95` | 1 | no: creatura, si muove (la guarda il collaudo) |
-| sala_principale | `Vasca/Medusa/@Node3D@93/@MeshInstance3D@96` | 1 | no: creatura, si muove (la guarda il collaudo) |
-| sala_principale | `Vasca/Medusa/@Node3D@93/@MeshInstance3D@97` | 1 | no: creatura, si muove (la guarda il collaudo) |
-| sala_principale | `Vasca/Medusa/@Node3D@93/@MeshInstance3D@98` | 1 | no: creatura, si muove (la guarda il collaudo) |
-| sala_principale | `Vasca/Medusa/@Node3D@93/@MeshInstance3D@99` | 1 | no: creatura, si muove (la guarda il collaudo) |
-| sala_principale | `Vasca/Medusa/Gocce/@MeshInstance3D@86` | 1 | no: creatura, si muove (la guarda il collaudo) |
+| sala_principale | `Vasca/Medusa/@Node3D@102/@MeshInstance3D@103` | 1 | no: creatura, si muove (la guarda il collaudo) |
+| sala_principale | `Vasca/Medusa/@Node3D@102/@MeshInstance3D@104` | 1 | no: creatura, si muove (la guarda il collaudo) |
+| sala_principale | `Vasca/Medusa/@Node3D@102/@MeshInstance3D@105` | 1 | no: creatura, si muove (la guarda il collaudo) |
+| sala_principale | `Vasca/Medusa/@Node3D@102/@MeshInstance3D@106` | 1 | no: creatura, si muove (la guarda il collaudo) |
+| sala_principale | `Vasca/Medusa/@Node3D@102/@MeshInstance3D@107` | 1 | no: creatura, si muove (la guarda il collaudo) |
+| sala_principale | `Vasca/Medusa/@Node3D@102/@MeshInstance3D@108` | 1 | no: creatura, si muove (la guarda il collaudo) |
+| sala_principale | `Vasca/Medusa/@Node3D@110/@MeshInstance3D@111` | 1 | no: creatura, si muove (la guarda il collaudo) |
+| sala_principale | `Vasca/Medusa/@Node3D@110/@MeshInstance3D@112` | 1 | no: creatura, si muove (la guarda il collaudo) |
+| sala_principale | `Vasca/Medusa/@Node3D@110/@MeshInstance3D@113` | 1 | no: creatura, si muove (la guarda il collaudo) |
+| sala_principale | `Vasca/Medusa/@Node3D@110/@MeshInstance3D@114` | 1 | no: creatura, si muove (la guarda il collaudo) |
+| sala_principale | `Vasca/Medusa/@Node3D@110/@MeshInstance3D@115` | 1 | no: creatura, si muove (la guarda il collaudo) |
+| sala_principale | `Vasca/Medusa/@Node3D@110/@MeshInstance3D@116` | 1 | no: creatura, si muove (la guarda il collaudo) |
+| sala_principale | `Vasca/Medusa/@Node3D@118/@MeshInstance3D@119` | 1 | no: creatura, si muove (la guarda il collaudo) |
+| sala_principale | `Vasca/Medusa/@Node3D@118/@MeshInstance3D@120` | 1 | no: creatura, si muove (la guarda il collaudo) |
+| sala_principale | `Vasca/Medusa/@Node3D@118/@MeshInstance3D@121` | 1 | no: creatura, si muove (la guarda il collaudo) |
+| sala_principale | `Vasca/Medusa/@Node3D@118/@MeshInstance3D@122` | 1 | no: creatura, si muove (la guarda il collaudo) |
+| sala_principale | `Vasca/Medusa/@Node3D@118/@MeshInstance3D@123` | 1 | no: creatura, si muove (la guarda il collaudo) |
+| sala_principale | `Vasca/Medusa/@Node3D@118/@MeshInstance3D@124` | 1 | no: creatura, si muove (la guarda il collaudo) |
+| sala_principale | `Vasca/Medusa/@Node3D@126/@MeshInstance3D@128` | 1 | no: creatura, si muove (la guarda il collaudo) |
+| sala_principale | `Vasca/Medusa/@Node3D@126/@MeshInstance3D@129` | 1 | no: creatura, si muove (la guarda il collaudo) |
+| sala_principale | `Vasca/Medusa/@Node3D@126/@MeshInstance3D@130` | 1 | no: creatura, si muove (la guarda il collaudo) |
+| sala_principale | `Vasca/Medusa/@Node3D@126/@MeshInstance3D@131` | 1 | no: creatura, si muove (la guarda il collaudo) |
+| sala_principale | `Vasca/Medusa/@Node3D@126/@MeshInstance3D@132` | 1 | no: creatura, si muove (la guarda il collaudo) |
+| sala_principale | `Vasca/Medusa/@Node3D@134/@MeshInstance3D@135` | 1 | no: creatura, si muove (la guarda il collaudo) |
+| sala_principale | `Vasca/Medusa/@Node3D@134/@MeshInstance3D@136` | 1 | no: creatura, si muove (la guarda il collaudo) |
+| sala_principale | `Vasca/Medusa/@Node3D@134/@MeshInstance3D@137` | 1 | no: creatura, si muove (la guarda il collaudo) |
+| sala_principale | `Vasca/Medusa/@Node3D@134/@MeshInstance3D@138` | 1 | no: creatura, si muove (la guarda il collaudo) |
+| sala_principale | `Vasca/Medusa/@Node3D@134/@MeshInstance3D@139` | 1 | no: creatura, si muove (la guarda il collaudo) |
+| sala_principale | `Vasca/Medusa/@Node3D@134/@MeshInstance3D@140` | 1 | no: creatura, si muove (la guarda il collaudo) |
+| sala_principale | `Vasca/Medusa/@Node3D@94/@MeshInstance3D@100` | 1 | no: creatura, si muove (la guarda il collaudo) |
+| sala_principale | `Vasca/Medusa/@Node3D@94/@MeshInstance3D@95` | 1 | no: creatura, si muove (la guarda il collaudo) |
+| sala_principale | `Vasca/Medusa/@Node3D@94/@MeshInstance3D@96` | 1 | no: creatura, si muove (la guarda il collaudo) |
+| sala_principale | `Vasca/Medusa/@Node3D@94/@MeshInstance3D@97` | 1 | no: creatura, si muove (la guarda il collaudo) |
+| sala_principale | `Vasca/Medusa/@Node3D@94/@MeshInstance3D@98` | 1 | no: creatura, si muove (la guarda il collaudo) |
+| sala_principale | `Vasca/Medusa/@Node3D@94/@MeshInstance3D@99` | 1 | no: creatura, si muove (la guarda il collaudo) |
 | sala_principale | `Vasca/Medusa/Gocce/@MeshInstance3D@87` | 1 | no: creatura, si muove (la guarda il collaudo) |
 | sala_principale | `Vasca/Medusa/Gocce/@MeshInstance3D@88` | 1 | no: creatura, si muove (la guarda il collaudo) |
 | sala_principale | `Vasca/Medusa/Gocce/@MeshInstance3D@89` | 1 | no: creatura, si muove (la guarda il collaudo) |
 | sala_principale | `Vasca/Medusa/Gocce/@MeshInstance3D@90` | 1 | no: creatura, si muove (la guarda il collaudo) |
 | sala_principale | `Vasca/Medusa/Gocce/@MeshInstance3D@91` | 1 | no: creatura, si muove (la guarda il collaudo) |
+| sala_principale | `Vasca/Medusa/Gocce/@MeshInstance3D@92` | 1 | no: creatura, si muove (la guarda il collaudo) |
 | sala_principale | `Vasca/Medusa/Modello/Medusa_Scheletro/Skeleton3D/Medusa_Denti` | 1 | no: creatura, si muove (la guarda il collaudo) |
 | sala_principale | `Vasca/Medusa/Modello/Medusa_Scheletro/Skeleton3D/Medusa_Gola` | 1 | no: creatura, si muove (la guarda il collaudo) |
 | sala_principale | `Vasca/Medusa/Modello/Medusa_Scheletro/Skeleton3D/Medusa_Strappo` | 1 | no: creatura, si muove (la guarda il collaudo) |
@@ -318,11 +362,11 @@ Le parti nascoste nel giro iniziale (compaiono più avanti, o sono le versioni s
 
 Senza le trasformazioni nel meta "trasformazioni" del nodo o della risorsa MultiMesh (vedi `_espandi_multimesh`):
 
-- `sala_principale · LuciSala/SalaNave/@MultiMeshInstance3D@2682`
-- `sala_principale · LuciSala/SalaNave/@MultiMeshInstance3D@2683`
-- `sala_principale · LuciSala/SalaNave/@MultiMeshInstance3D@2684`
-- `sala_principale · LuciSala/SalaNave/@MultiMeshInstance3D@2685`
-- `sala_principale · Player/WaterPack/SciaViva/@MultiMeshInstance3D@2618`
+- `sala_principale · LuciSala/SalaNave/@MultiMeshInstance3D@2838`
+- `sala_principale · LuciSala/SalaNave/@MultiMeshInstance3D@2839`
+- `sala_principale · LuciSala/SalaNave/@MultiMeshInstance3D@2840`
+- `sala_principale · LuciSala/SalaNave/@MultiMeshInstance3D@2841`
+- `sala_principale · Player/WaterPack/SciaViva/@MultiMeshInstance3D@2774`
 - `sala_principale · 31_racconto_torta/TortaDiSale/Candeline`
 
 ## Eccezioni non più trovate (si possono togliere dal file)
@@ -393,3 +437,4 @@ Senza le trasformazioni nel meta "trasformazioni" del nodo o della risorsa Multi
 - sala · ingombro · `Gioco/LeiSbuca/MedusaFossa/Modello/Medusa_Scheletro/Skeleton3D/Medusa_Tentacoli`
 - torre · compenetra · `ObloLei/Vetro`
 - torre · compenetra · `ObloLei/Lei/Lei/Modello/Medusa_Scheletro/Skeleton3D/Medusa_Cornea`
+- interni · compenetra · `Interni/Ambienti/Spogliatoi/tenda_doccia_1`
