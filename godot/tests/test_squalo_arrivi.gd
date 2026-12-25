@@ -143,6 +143,25 @@ func _run() -> void:
 	check(await _fino(func() -> bool: return fl.morsi == 1, 4.0), "alla terza morde")
 	check(await _fino(func() -> bool: return not fl._nel_nero, 6.0) and fl.aria_persa == 0.0 and fl.a_bordo(), "e si riparte sulla ciambella, gonfia")
 
+	print("3c. La mano del bagnino")
+	fl.tratto = fl.get_node(^"Giusto1")
+	fl.s = 6.0
+	ar.in_corso = -1
+	ar.comincia(FiumeArrivi.Arrivo.MANO)
+	await _passi(40)
+	var osso := sq._scheletro.find_bone("mano.L")
+	var stacco := [INF, -INF]
+	for i in 200:
+		await get_tree().process_frame
+		var punta := sq._scheletro.global_transform * sq._scheletro.get_bone_global_pose(osso) * SqualoFiume.ARTIGLIO
+		var l := fl._ciambella.global_transform.affine_inverse() * punta
+		stacco = [minf(stacco[0], l.y - 0.33), maxf(stacco[1], l.y - 0.33)]
+	check(sq.squalo.visible and sq._posa == &"mano", "la mano si vede")
+	check(stacco[0] > -0.03 and stacco[1] < 0.005, "l'artiglio resta sul vinile mentre la ciambella pende e va (da %.0f a %.0f mm)" % [stacco[0] * 1000.0, stacco[1] * 1000.0])
+	ar.lascia(true)
+	await _passi(40)
+	check(not sq.squalo.visible, "lascia, e scivola giù")
+
 	print("6. Dal secondo giro")
 	var fila := []
 	ar.comincia_arrivo.connect(func(c: int) -> void: fila.append(c))

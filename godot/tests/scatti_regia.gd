@@ -299,6 +299,12 @@ func _ciabatte() -> void:
 	for n in casa.get_children():
 		if n is RegiaZone:
 			regia = n
+	var pas := regia.get_node(^"PastelloPedana") as Node3D
+	pas.visible = true
+	_da(casa.to_global(RegiaZone.PASTELLO + Vector3(1.1, 0.0, -0.9)), pas.global_position)
+	await _scatta("pastello", 12)
+	if OS.get_environment("SOLO") != "":
+		return
 	var p := regia._punto_di(&"rapide_ciabattine")
 	p.partito.emit()
 	_da(casa.to_global(Vector3(35.6, -0.8, 6.2)), p.global_position)

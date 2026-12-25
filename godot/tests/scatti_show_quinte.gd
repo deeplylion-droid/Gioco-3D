@@ -19,6 +19,7 @@ func _run() -> void:
 	DirAccess.make_dir_recursive_absolute(out)
 	Game.pause_on_focus_loss = false
 	GameState.save_to_disk = false
+	Grafica.salva_su_disco = false
 	Grafica.applica_preset(a[3] if a.size() > 3 else "alto")
 	var r := Node3D.new()
 	r.name = "ProvaQuinte"

@@ -92,3 +92,7 @@ del modello (in `abbraccia` la camera guarda dalla stessa parte sua; a sollevare
 - File di altri toccati, poche righe: `acqua_di_lei.gd` e `sala_inseguimento.gd` (`_anima`), `morbidezza_lei.gd` (i giri).
 - **Ritocchi dopo la prima unione**: le pieghe delle dita sono pieghe di pelle, non più linee squadrate (`dita_da_vicino.jpg`). La campana non luccica più a puntini.
   Guardato l'ombrello della torre a braccia alzate, coi loro nastri spenti: il corpetto copre (`ombrello_torre.jpg`).
+- **Le radici** (`Medusa_Radici`, un pezzo e un materiale in più: `medusa_radici.py`, `medusa_radici.gdshader`): ognuno dei 25 tentacoli nasce da un colletto che si apre nella
+  gelatina e finisce a dita; al centro il manubrio, un volant di carne scura che pulsa col battito. Seguono la campana quando si stringe o si schiaccia (`CorpoLei`).
+  Campana e fodera un po' più leggere, per restare sotto i 92.000 triangoli in vista. Scatti: `ombrello_radici.jpg`, a metà discesa e all'arrivo.
+  Nota: in vita, dove la pelle entra nella campana, c'è un bordo a zig-zag nella posa al bordo; c'era già nel modello di partenza e non l'ho toccato.

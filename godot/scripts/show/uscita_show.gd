@@ -338,7 +338,9 @@ static func togli(src: ArrayMesh, b: AABB) -> ArrayMesh:
 		arr[Mesh.ARRAY_INDEX] = resta
 		if resta.is_empty():
 			arr[Mesh.ARRAY_INDEX] = PackedInt32Array([0, 0, 0])
-		out.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arr)
+		# (gli spigoli della pelle stanno in CUSTOM0 a virgola mobile: senza dirlo la superficie viene rifiutata)
+		out.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arr, [], {},
+				src.surface_get_format(s) & (Mesh.ARRAY_FORMAT_CUSTOM_MASK << Mesh.ARRAY_FORMAT_CUSTOM0_SHIFT))
 		out.surface_set_material(s, src.surface_get_material(s))
 		out.surface_set_name(s, src.surface_get_name(s))
 	return out
