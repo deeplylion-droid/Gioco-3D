@@ -31,9 +31,12 @@ static func carica(gi: VoxelGI) -> void:
 	if gi.data != null or not gi.is_inside_tree():
 		return
 	var file := percorso(gi)
-	if ResourceLoader.load_threaded_request(file, "VoxelGIData") != OK:
-		return
+	# (da Game, che all'uscita aspetta i caricamenti in corso: uno che non conosce si tronca mentre il motore si chiude)
 	var albero := gi.get_tree()
+	var gioco := albero.root.get_node_or_null(^"Game")
+	var err: int = gioco.call(&"carica_in_thread", file, "VoxelGIData") if gioco else ResourceLoader.load_threaded_request(file, "VoxelGIData")
+	if err != OK:
+		return
 	while ResourceLoader.load_threaded_get_status(file) == ResourceLoader.THREAD_LOAD_IN_PROGRESS:
 		await albero.process_frame
 	if ResourceLoader.load_threaded_get_status(file) != ResourceLoader.THREAD_LOAD_LOADED:
