@@ -95,7 +95,7 @@ var _voce_t := 0.0
 
 
 static func risorse() -> Array:
-	return [NastriPetto.MESH, DIR + "serpentone_tubi.res", DIR + "rumore.jpg", "res://shaders/serpentone/vetroresina.gdshader",
+	return [DIR + "serpentone_tubi.res", DIR + "rumore.jpg", "res://shaders/serpentone/vetroresina.gdshader",
 			"res://shaders/serpentone/tenda.gdshader", "res://shaders/serpentone/corsa_schermo.gdshader"]
 
 
@@ -690,7 +690,8 @@ func _su_sipario(quale: int) -> void:
 	corsa.bagnato = 1.0
 	for i in [quale * 2, quale * 2 + 1]:
 		(ora["tende"][i] as MeshInstance3D).set_meta(&"passata", binario.tempo)
-	Audio.suona(&"tuffo", null, -8.0, 1.5)
+	Audio.suona(&"tenda_gomma", null, 2.0)
+	Audio.suona(&"tuffo", null, -12.0, 1.5)
 
 
 func _su_tratto(d: Dictionary) -> void:
@@ -712,6 +713,10 @@ func _su_tratto(d: Dictionary) -> void:
 			_davanti_via = 0.0
 		"cuscino":
 			_cuscino()
+		"braccia":
+			Audio.corsa.modo(&"vuoto")
+		"risucchio":
+			Audio.suona(&"risucchio", null, 0.0)
 		"affondo":
 			if spalle:
 				# (chi riparte da qui è già girato all'indietro: il cuscino non c'è stato)
@@ -725,7 +730,7 @@ func _su_tratto(d: Dictionary) -> void:
 		"flash" when FOTO:
 			corsa.flash()
 			_fotografa()
-			Audio.suona(&"torcia_accesa", null, 4.0, 1.7)
+			Audio.suona(&"flash_condensatore", null, 2.0)
 	evento.emit(ultimo_evento, d)
 
 
@@ -782,6 +787,9 @@ func _affondo(delta: float) -> void:
 	_respinta = move_toward(_respinta, 0.0, delta / 0.9)
 	if affondo_t < 0.0:
 		return
+	# (l'ultimo mezzo secondo dell'avviso è silenzio vero)
+	if affondo_t < AVVISO - 0.5 and affondo_t + delta >= AVVISO - 0.5:
+		Audio.silenzio(0.5)
 	affondo_t += delta
 	if affondo_t > AVVISO + _finestra:
 		affondo_t = -1.0

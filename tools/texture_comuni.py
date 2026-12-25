@@ -14,6 +14,7 @@ import collections, fnmatch, hashlib, json, os, re, sys
 
 RAD = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'godot')
 ELENCO = os.path.join(RAD, 'addons', 'esportazione', 'texture_comuni.json')
+PELLE = os.path.join(RAD, 'addons', 'superfici', 'post_import_superfici.gd')
 # sotto questo peso (MB importati, per copia) non vale la pena
 MINIMO = 0.08
 
@@ -28,18 +29,31 @@ def esclusi():
     return [x.strip() for x in re.search(r'exclude_filter="(.*?)"', t)[1].split(',')]
 
 
+def immagini_del_glb(p):
+    """I nomi delle immagini che questo GLB estrae oggi (senza nome: il numero)."""
+    with open(p, 'rb') as f:
+        b = f.read(20)
+        if b[:4] != b'glTF':          # (nei lavori della CI il modello puo' non esserci: allora non si giudica)
+            return None
+        j = json.loads(f.read(int.from_bytes(b[12:16], 'little')))
+    nomi = [re.sub(r'[^0-9A-Za-z]', '', os.path.splitext(i.get('name') or str(n))[0]) for n, i in enumerate(j.get('images', []))]
+    return set(nomi) | {f'{x}{n}' for n, x in enumerate(nomi) if x in nomi[:n]}      # (al nome doppio Godot aggiunge il numero)
+
+
 def dei_modelli():
     """Le immagini che appartengono a un modello: estratte da un GLB (nome_del_glb_...) o nominate da un .gltf."""
     out = set()
     for d, sotto, file in os.walk(RAD):
         sotto[:] = [x for x in sotto if not x.startswith('.')]
-        glb = [f[:-4] + '_' for f in file if f.endswith('.glb')]
+        glb = {f[:-4] + '_': immagini_del_glb(os.path.join(d, f)) for f in file if f.endswith('.glb')}
         for f in file:
             if f.endswith('.gltf'):
                 for im in json.load(open(os.path.join(d, f), encoding='utf-8')).get('images', []):
                     if 'uri' in im and not im['uri'].startswith('data:'):
                         out.add(os.path.normpath(os.path.join(d, im['uri'])))
-            elif f.endswith(('.jpg.import', '.png.import', '.webp.import')) and any(f.startswith(g) for g in glb):
+            elif f.endswith(('.jpg.import', '.png.import', '.webp.import')) and any(
+                    f.startswith(g) and (nomi is None or re.sub(r'[^0-9A-Za-z]', '', f[len(g):-11]) in nomi) for g, nomi in glb.items()):
+                # (solo quelle che il modello estrae ancora: gli avanzi di un modello vecchio ci sono su una macchina sola)
                 out.add(os.path.join(d, f[:-7]))      # (nei lavori della CI le immagini sorgenti non ci sono, i .import si')
     return out
 
@@ -70,10 +84,13 @@ def ordine(rel):
 
 
 def rinfresca():
-    """Godot non sa che l'elenco conta per i modelli: si tolgono le impronte dei modelli che hanno copie, e li rifa'."""
-    segno, ora = os.path.join(RAD, '.godot', 'texture_comuni.md5'), md5(ELENCO)
+    """Godot non sa che l'elenco conta per i modelli: si tolgono le impronte dei modelli che hanno copie, e li rifa'.
+    Lo stesso per i modelli con la pelle (Superfici) quando cambia lo script che li importa."""
+    segno, ora = os.path.join(RAD, '.godot', 'texture_comuni.md5'), md5(ELENCO) + md5(PELLE)
     if not os.path.isdir(os.path.join(RAD, '.godot', 'imported')) or (os.path.exists(segno) and open(segno).read() == ora):
         return 0
+    prima = open(segno).read() if os.path.exists(segno) else ''
+    solo_pelle = prima[:32] == ora[:32]          # (l'elenco delle texture e' lo stesso: gli altri modelli sono a posto)
     copie = {k[6:] for k in json.load(open(ELENCO, encoding='utf-8'))}
     n = 0
     for d, sotto, file in os.walk(RAD):
@@ -88,7 +105,10 @@ def rinfresca():
                           for i in json.load(open(p, encoding='utf-8')).get('images', []))
             else:
                 continue
-            if sue and os.path.exists(p + '.import'):
+            if not os.path.exists(p + '.import'):
+                continue
+            pelle = 'superfici.gd"' in open(p + '.import', encoding='utf-8').read()
+            if pelle or (sue and not solo_pelle):
                 m = re.search(r'^path="res://(.*?)\.scn"', open(p + '.import', encoding='utf-8').read(), re.M)
                 if m and os.path.exists(os.path.join(RAD, m[1] + '.md5')):
                     os.remove(os.path.join(RAD, m[1] + '.md5'))

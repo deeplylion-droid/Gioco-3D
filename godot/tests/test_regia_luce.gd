@@ -30,6 +30,7 @@ func _scheda(esp: float, alto: Color) -> SchedaLuce:
 func _run() -> void:
 	GameState.save_to_disk = false
 	Grafica.salva_su_disco = false
+	Grafica.applica_preset("alto")   # (al basso le chiavi non fanno ombra: si prova la luce piena)
 	GameState.luci = GameState.Luci.PRIMA_DEL_RISVEGLIO
 	var mondo := Node3D.new()
 	get_tree().root.add_child(mondo)

@@ -6,6 +6,8 @@ extends Node3D
 var zona: Node3D
 ## Il nido di altoparlanti e la sua luce (LuciShow li mostra solo a chi sta sotto).
 var nido: Array[Node3D] = []
+## I piedi di chi sta in cabina, dietro il seguipersona.
+var posto_cubo := Vector3.ZERO
 var _ferro: StandardMaterial3D
 
 
@@ -246,26 +248,8 @@ func _castello() -> void:
 		PezziVasca.tra(self, Vector3(c.x - 1.05, piano + 0.45, z), Vector3(c.x + 1.55, piano + 0.45, z), 0.022, _ferro, "Corrimano")
 	# il piede del faro, sotto il corpo
 	PezziVasca.tra(self, Vector3(c.x, piano + 0.02, c.z), Vector3(c.x, c.y - 0.2505, c.z), 0.03, _ferro, "PiedeFaro")
-	# il bambino col cubo: solo un'ombra dietro la lente
-	var nero := StandardMaterial3D.new()
-	nero.albedo_color = Color(0.004, 0.004, 0.006)
-	nero.roughness = 1.0
-	var s := Node3D.new()
-	s.name = "OmbraInCabina"
-	s.position = Vector3(c.x + 0.1, piano + 0.03, c.z + 1.25)
-	add_child(s)
-	PezziVasca.cylinder(s, 0.16, 0.72, Vector3(0, 0.36, 0), nero, "Corpo")
-	var t := MeshInstance3D.new()
-	var sm := SphereMesh.new()
-	sm.radius = 0.15
-	sm.height = 0.32
-	sm.radial_segments = 16
-	sm.rings = 8
-	t.mesh = sm
-	t.material_override = nero
-	t.position = Vector3(0, 0.84, 0)
-	t.name = "Testa"
-	s.add_child(t)
+	# (il bambino col cubo che gira la manovella lo mette la zona: Presenze)
+	posto_cubo = Vector3(c.x + 0.1, piano + 0.03, c.z + 1.25)
 
 
 func _ringhiere() -> void:
@@ -294,14 +278,14 @@ func _scalette() -> void:
 		var base: Vector3 = q[0]
 		var fuori: Vector3 = q[1]
 		var cima: float = q[2]
-		var dentro: Vector3 = q[3]
 		for s: float in [-0.24, 0.24]:
 			var x := Vector3(s, 0, 0)
 			var giu := base + fuori * 0.10 + x + Vector3.UP * -1.7
+			# (il montante finisce sopra l'acqua, col pomo: niente maniglioni piegati sul bordo, dove si cammina)
 			var su := base + fuori * 0.10 + x + Vector3.UP * (cima + 0.62)
 			PezziVasca.tra(self, giu, su, 0.02, inox, "Montante_scaletta")
-			PezziVasca.tra(self, su, dentro + x + Vector3.UP * (cima + 0.62), 0.02, inox, "Curva_scaletta")
-			PezziVasca.tra(self, dentro + x + Vector3.UP * (cima + 0.62), dentro + x + Vector3.UP * (cima - 0.005), 0.02, inox, "Piede_scaletta")
+			PezziVasca.sfera(self, 0.032, su, inox, "Pomo_scaletta")
+			PezziVasca.tra(self, base + fuori * 0.10 + x + Vector3.UP * (cima - 0.10), base + x + Vector3.UP * (cima - 0.10) - fuori * 0.005, 0.016, inox, "Fissaggio_scaletta")
 			PezziVasca.tra(self, giu, giu - fuori * 0.105, 0.016, inox, "Fissaggio_scaletta")
 		for k in 5:
 			var y := cima - 0.18 - 0.32 * k
@@ -324,13 +308,13 @@ func _vetri() -> void:
 		var q := Vector3(StrutturaShow.GX0 - 0.12, (StrutturaShow.FIN_Y1 + StrutturaShow.FIN_Y0) * 0.5, f)
 		var g := PezziVasca.box(c, Vector3(0.06, alto, StrutturaShow.FIN_L), q, v, "Vetro")
 		g.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-		g.layers = WaterBody.POOL_INTERIOR_LAYER
+		Strati.metti(g, WaterBody.POOL_INTERIOR_LAYER)
 		Graybox.box_shape(c, Vector3(0.10, alto, StrutturaShow.FIN_L), q)
 		for s: float in [-1.0, 1.0]:
 			var a := PezziVasca.box(c, Vector3(0.10, 0.09, StrutturaShow.FIN_L), Vector3(StrutturaShow.GX0 - 0.03, q.y + s * (alto * 0.5 - 0.045), f), _ferro, "Cornice")
 			var b := PezziVasca.box(c, Vector3(0.10, alto, 0.09), Vector3(StrutturaShow.GX0 - 0.03, q.y, f + s * (StrutturaShow.FIN_L * 0.5 - 0.045)), _ferro, "Cornice")
-			a.layers = WaterBody.POOL_INTERIOR_LAYER
-			b.layers = WaterBody.POOL_INTERIOR_LAYER
+			Strati.metti(a, WaterBody.POOL_INTERIOR_LAYER)
+			Strati.metti(b, WaterBody.POOL_INTERIOR_LAYER)
 
 
 ## Sul fondo della vasca, davanti alle finestre: una trentina di altoparlanti presi a tutta la nave, in tondo e in fila per
@@ -372,7 +356,7 @@ func _nido() -> void:
 	mi.name = "Nido"
 	mi.multimesh = mm
 	mi.material_override = sorgente.get_active_material(0)
-	mi.layers = WaterBody.POOL_INTERIOR_LAYER
+	Strati.metti(mi, WaterBody.POOL_INTERIOR_LAYER)
 	mi.set_meta(&"trasformazioni", lista)
 	add_child(mi)
 	nido.append(mi)

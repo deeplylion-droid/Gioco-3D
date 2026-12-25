@@ -22,7 +22,8 @@ void fragment() {
 	vec4 t2 = texture(trama, r * 5.0 + vec3(0.0, TIME * 0.01, 0.0));
 	float raggio = max(length(r.xz), 0.02);
 	float s = clamp((2.63 - r.y) / 0.84, 0.0, 1.0);                                   // 0 vita, 1 orlo
-	float u = atan(r.z, r.x) / TAU * canali + (t1.b - 0.5) * 0.55 * s;
+	float dritta = atan(r.z, r.x) / TAU * canali;
+	float u = dritta + (t1.b - 0.5) * 0.55 * s;
 	float cella = TAU * raggio / canali;
 	float x = abs(fract(u) - 0.5);
 	float apre = 0.23 * smoothstep(0.50, 0.95, s);
@@ -33,8 +34,14 @@ void fragment() {
 	float alone = exp(-min(d1, d2) / (w * 4.5));
 	float anello = linea(abs(r.y - 1.815), 0.010);
 	// superficie: coste, grinze e bolle nella gelatina
-	float h = 0.0055 * cos(u * TAU) * smoothstep(0.05, 0.4, s) + 0.0060 * t1.b + 0.0010 * canale;
-	vec3 n = rilievo(normalize(NORMAL), VERTEX, h);
+	float px = max(length(dFdx(r)), length(dFdy(r)));
+	float h = 0.0055 * cos(dritta * TAU) * smoothstep(0.05, 0.4, s) + 0.0010 * canale * (1.0 - smoothstep(0.0008, 0.0025, px));
+	// (le bolle: la pendenza presa su un passo più largo di un gradino della texture 3D. Con le derivate dello schermo ogni gradino
+	// era una faccetta, e la gelatina, che è quasi uno specchio, luccicava a puntini quadrati)
+	const float PASSO = 1.75 / 64.0;
+	vec3 bolle = (vec3(texture(trama, r * 1.7 + vec3(PASSO, 0.0, 0.0)).b, texture(trama, r * 1.7 + vec3(0.0, PASSO, 0.0)).b,
+			texture(trama, r * 1.7 + vec3(0.0, 0.0, PASSO)).b) - t1.b) * 1.7 / PASSO;
+	vec3 n = rilievo_da(rilievo(normalize(NORMAL), VERTEX, h), VERTEX, r, 0.0060 * bolle);
 	vec3 n0 = normalize(NORMAL);
 	NORMAL = n;
 	float nv = clamp(dot(n, v), 0.0, 1.0);

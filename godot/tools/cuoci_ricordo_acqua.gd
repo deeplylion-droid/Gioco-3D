@@ -44,7 +44,7 @@ func _run() -> void:
 	ombra.rim = 0.6
 	for g in sala.get_node(^"Jilly").find_children("*", "GeometryInstance3D", true, false):
 		g.material_override = ombra
-		g.layers = SAGOME
+		g.layers = SAGOME   # strati: fuori scena (solo la cottura)
 	seed(7)
 	var i := 0
 	for x: float in POSTI:
@@ -53,7 +53,7 @@ func _run() -> void:
 			sala.add_child(b)
 			b.global_transform = Transform3D(Basis(Vector3.UP, PI + randf_range(-0.12, 0.12)).scaled(Vector3.ONE * GRANDI), Vector3(x, 0.02, 5.22))
 			for g in b.find_children("*", "GeometryInstance3D", true, false):
-				g.layers = SAGOME      # strati: solo per la cottura
+				g.layers = SAGOME   # strati: fuori scena (solo la cottura)
 			for p in b.pose:
 				p.giu = 1.0
 				p.mira = DA
@@ -96,14 +96,14 @@ func _run() -> void:
 		sala.add_child(o)
 		o.global_position = l[0]
 	for l: Light3D in sala.find_children("*", "Light3D", true, false):
-		l.light_cull_mask &= ~SAGOME
+		l.light_cull_mask &= ~SAGOME   # strati: fuori scena (solo la cottura)
 	for x: float in [-3.6, -0.6, 3.4]:
 		var o := OmniLight3D.new()
 		o.light_color = Color(1.0, 0.80, 0.48)
 		o.light_energy = 9.0
 		o.omni_range = 6.0
 		o.shadow_enabled = false
-		o.light_cull_mask = SAGOME
+		o.light_cull_mask = SAGOME   # strati: fuori scena (solo la cottura)
 		sala.add_child(o)
 		o.global_position = Vector3(x, 2.3, 7.2)
 	cam.environment = env

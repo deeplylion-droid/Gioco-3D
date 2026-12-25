@@ -17,6 +17,7 @@ var tessera: TesseraRubata
 var stanza: DepositoPremi
 var scivolo: ScivoloPacchi
 var montacarichi: Montacarichi
+var argano: ArganoMontacarichi
 var _radice: Node3D
 var _costruendo := false
 var _aperto_il_muro := false
@@ -125,6 +126,11 @@ func _costruisci(a_pezzi: bool) -> void:
 	montacarichi = Montacarichi.new()
 	montacarichi.name = "Montacarichi"
 	r.add_child(montacarichi)
+	argano = ArganoMontacarichi.new()
+	argano.name = "Argano"
+	argano.montacarichi = montacarichi
+	r.add_child(argano)
+	argano.position = Vector3(-33.35, DepositoPremi.PIANO + 1.15, DepositoPremi.Z0)
 	if a_pezzi:
 		await RiscaldamentoShader.disegna_fuori_vista(r, get_viewport())
 		if not _vivo(r):
@@ -133,7 +139,9 @@ func _costruisci(a_pezzi: bool) -> void:
 	tessera.scivolo = scivolo
 	tessera.entra(stanza)
 	tessera._concilia()
-	ContaDeposito.monta(stanza, tessera)
+	var c := ContaDeposito.monta(stanza, tessera)
+	if c:
+		c.conta.cerca.connect(stanza.premi.tradisci)
 	_costruendo = false
 	AttesaZone.pronta(ZONA)
 

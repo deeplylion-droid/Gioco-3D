@@ -96,11 +96,27 @@ func _run() -> void:
 	check(await _vai([LabirintoCieli.centro("D1") - Vector3(0.62, 0, 0.62)], 3.0) != "", "prima dell'incrocio la strada è una sola: il rientro è chiuso dal fondale")
 	p.teleport(casa.to_global(approdo), 0.0, 0.0)
 	await _passi(20)
+	GameState.imposta_luci(GameState.Luci.BLACKOUT)
+	var sotto := {"sotto": 0, "vicina": INF, "sopra": -INF}
+	var guarda := func() -> void:
+		var f := lab.finale
+		if f.lei and f.lei.visible and f._su > 0.95:
+			sotto.sotto += 1
+			var o: Vector3 = lab.to_local(f._sk.global_transform * f._sk.get_bone_global_pose(f._osso).origin)
+			var q := lab.to_local(p.global_position)
+			sotto.vicina = minf(sotto.vicina, Vector2(o.x - q.x, o.z - q.z).length())
+			sotto.sopra = maxf(sotto.sopra, o.y + LeiSottoIPiedi.SPORGE)
+	get_tree().physics_frame.connect(guarda)
 	var su := [Vector3(-34.5, 0, -2.2)] + _strada(LabirintoCieli.STRADA) + [Vector3(-40.1, 0, -5.9), Vector3(-40.1, 0, -3.0), porta]
 	var da := Time.get_ticks_msec()
 	var f0 := Engine.get_physics_frames()
 	var esito := await _vai(su)
 	check(esito == "", "la strada giusta, dall'approdo alla porta in %.0f s %s" % [(Engine.get_physics_frames() - f0) / 60.0, esito])
+	get_tree().physics_frame.disconnect(guarda)
+	check(sotto.sotto > 120 and sotto.vicina < 1.3, "nel corridoio finale lei ti nuota sotto (%d fotogrammi, il viso fino a %.2f m dai piedi)" % [sotto.sotto, sotto.vicina])
+	check(sotto.sopra < LabirintoCieli.PALCO - 0.04, "e il viso resta sotto le sbarre (%.2f m, griglia a %.2f)" % [sotto.sopra, LabirintoCieli.PALCO])
+	await _passi(200)
+	check(not lab.finale.lei.visible and not GameState.is_dying, "scesi, lei non c'è più, e non ti ha preso")
 	check(absf(casa.to_local(p.global_position).y) < 0.05, "giù dalla scala, al piano della porta")
 	# il primo incrocio come lo sbaglia chi si fida: dal varco lei arriva, si torna, il falso cambia e il fondale sale
 	GameState.imposta_luci(GameState.Luci.BLACKOUT)

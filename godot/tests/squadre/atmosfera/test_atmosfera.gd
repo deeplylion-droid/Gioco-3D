@@ -33,7 +33,7 @@ func _run() -> void:
 func _zone() -> void:
 	print("Le zone del capitolo")
 	# (senza il giocatore vero: la geometria della zona e quello che dice a Nave)
-	var z := (load("res://innesti/sala/20_atmosfera.tscn") as PackedScene).instantiate() as Node3D
+	var z := (load("res://innesti/sala/20_atmosfera_zone.tscn") as PackedScene).instantiate() as Node3D
 	mondo.add_child(z)
 	for c: Array in ZoneCapitolo.ZONE:
 		for n: ZonaNave in z.find_children("*", "ZonaNave", true, false):

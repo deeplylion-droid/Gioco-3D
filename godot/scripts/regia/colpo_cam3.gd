@@ -62,12 +62,23 @@ func _trova_il_muro() -> bool:
 	var fuori := (guarda - tubo.global_position) * Vector3(1, 0, 1)
 	var spazio := get_world_3d().direct_space_state
 	var da := guarda + Vector3.UP * 2.05
-	for giro in [0.35, -0.35, 0.6, -0.6, 0.0, 0.85, -0.85]:
-		var q := PhysicsRayQueryParameters3D.create(da, da + fuori.normalized().rotated(Vector3.UP, giro) * 7.0 + Vector3.UP * 1.35, Layers.WORLD)
-		var u := spazio.intersect_ray(q)
-		if not u.is_empty() and absf((u.normal as Vector3).y) < 0.1 and (u.position as Vector3).distance_to(da) > 2.0:
+	# (le tre insegne delle pompe non hanno collisione: il foglio non ci deve finire dentro, né loro davanti alla ripresa)
+	var insegne: Array[AABB] = []
+	var cuore := monitor.get_node_or_null(^"../../../CuorePompe")     # (Tecnici/Logica/SalaPompe/Monitor)
+	if cuore:
+		for n in cuore.find_children("INSEGNA*", "MeshInstance3D", true, false):
+			insegne.append(Vista.ingombro(n as Node3D))
+	for su: float in [1.35, 1.9, 0.9]:
+		for giro in [0.35, -0.35, 0.6, -0.6, 0.0, 0.85, -0.85]:
+			var q := PhysicsRayQueryParameters3D.create(da, da + fuori.normalized().rotated(Vector3.UP, giro) * 7.0 + Vector3.UP * su, Layers.WORLD)
+			var u := spazio.intersect_ray(q)
+			if u.is_empty() or absf((u.normal as Vector3).y) >= 0.1 or (u.position as Vector3).distance_to(da) <= 2.0:
+				continue
+			var qui: Vector3 = u.position
+			if insegne.any(func(b: AABB): return b.grow(0.3).has_point(qui) or b.intersects_segment(qui, guarda + Vector3.UP * 0.9) != null):
+				continue
 			_normale = u.normal
-			angolo = u.position + _normale * 0.012
+			angolo = qui + _normale * 0.003
 			return true
 	return false
 
