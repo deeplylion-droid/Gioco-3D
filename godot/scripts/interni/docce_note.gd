@@ -81,6 +81,8 @@ func _prendi_papera() -> void:
 	a.name = "PrendiPaperella"
 	a.prompt = "Prendi la paperella"
 	a.one_shot = true
+	a.gesto = &"paperella"
+	a.mano_su = _papera
 	var cs := CollisionShape3D.new()
 	var b := BoxShape3D.new()
 	b.size = Vector3(0.26, 0.24, 0.26)

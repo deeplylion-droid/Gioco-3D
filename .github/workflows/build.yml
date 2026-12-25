@@ -41,6 +41,7 @@ jobs:
             godot
             tools
             docs/tecnico
+            docs/visione/bilanci
             docs/release
             assets_src/audio
             .github

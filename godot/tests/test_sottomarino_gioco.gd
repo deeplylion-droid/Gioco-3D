@@ -75,7 +75,7 @@ func _run() -> void:
 		await _passi_1_6()
 	var t0 := 0
 	print("7. La galleria di servizio")
-	var gal: Dictionary = sott.ostacoli.filter(func(o): return o["tipo"] == "galleria")[0]
+	var gal: Dictionary = sott.ostacoli.filter(func(o): return o["tipo"] == "galleria" and not StazioneTunnel.usa(o))[0]
 	var s_in: float = float(gal["s"]) - SalaSottomarino.GALLERIA_BOCCA - 2.0
 	var st := sott.punto(s_in) - sott.destra(s_in) * (sott.muro - 0.6)
 	p.teleport(Vector3(st.x, sott.piano + 0.05, st.z))
