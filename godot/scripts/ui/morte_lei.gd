@@ -82,6 +82,8 @@ func comincia(l: MedusaAffacciata, camera_da: Transform3D, nome: StringName, pel
 	create_tween().tween_property(_dentro, ^"light_energy", 1.1, 0.4)
 	if l.vivo:
 		l.vivo.segue_umore = false
+		# (un gesto senza palpebra lascia quella di prima: qui comincia sempre a occhio aperto)
+		l.vivo.palpebra_clip = 0.0
 		l.vivo.stato(&"tenera", 0.4)
 		l.vivo.mette(&"luce", 0.7, 0.4)
 	if quale in [&"abbraccio", &"polso"] and not tocco:
@@ -132,6 +134,12 @@ func _una_volta(id: StringName) -> bool:
 ## La camera al secondo [param t] della presa.
 func passo(t: float) -> Transform3D:
 	var posa := _da
+	# (dalla seconda morte si comincia a metà: anche la sua clip)
+	if _una_volta(&"clip") and t > 0.3:
+		var ap := lei.find_child("AnimationPlayer", true, false) as AnimationPlayer
+		if ap and ap.is_playing():
+			ap.play(ap.current_animation, 0.0)
+			ap.seek(t, true)
 	match quale:
 		&"pupilla":
 			posa = _pupilla(t)
