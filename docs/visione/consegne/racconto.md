@@ -71,3 +71,7 @@ Scatti: `E_disegni_falsi.jpg`.
   un'altra, cinque in tutto, e si salva. Scatto: `I_torta_candelina.jpg`.
 - **Orme:** l'acqua ora ha il pelo in rilievo e prende la luce. Sul cemento scuro senza una lampada vicina restano poco leggibili.
 - **I sedici retri** ci sono già: li ha disegnati `interfaccia` (`assets/ui/polaroid/retri.jpg`), coi soggetti di `racconto.md` 12.
+- **J1:** chi torna non trova né il falso né i nastri: sembra un posto nuovo. **J3:** sotto il falso c'è lo stesso foglio venuto male, coi colori fuori dai bordi; dopo 2,4 s cade
+  da solo e scopre il vero. Scatto: `L_j3_tre_strati.jpg`.
+- **Quadro dell'appello:** due classi con lo stesso nome in `ottanta`. Vale quella dei bambini; la nostra è in `scripts/racconto/scartati/`.
+- **Orme:** tolta la fila dietro l'angolo della scala, dove non c'è luce radente.
