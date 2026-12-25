@@ -167,7 +167,6 @@ func _luci() -> void:
 		o.omni_range = 7.5
 		o.omni_attenuation = 1.0
 		o.light_energy = 0.0
-		o.shadow_enabled = d[0] == &"mezzo"
 		o.position = Vector3(-33.6, y - 0.55, z)
 		o.set_meta(&"risveglio_ignora", true)
 		o.light_volumetric_fog_energy = 0.8
@@ -194,6 +193,10 @@ func spegni(subito := false) -> void:
 	if spenta:
 		return
 	spenta = true
+	# (anche il raso di luce sulla passerella: mentre lei conta è buio)
+	var raso := _stanza.get_node_or_null(^"RasoNord") as Light3D if _stanza else null
+	if raso:
+		create_tween().tween_property(raso, ^"light_energy", raso.light_energy * 0.12, 0.05 if subito else 2.4)
 	if subito:
 		for n in FILE_LUCI:
 			_forza[n] = 0.0

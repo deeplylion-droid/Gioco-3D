@@ -508,12 +508,14 @@ func _luci() -> void:
 	lampada = _lampada("LampadaStorta", Vector3(-26.2, SOFFITTO - 0.32, 26.1), 5.0, true)
 	# nel canyon nord una sola, quasi spenta, dietro la svolta
 	_lampada("LampadaNord", Vector3(-26.2, SOFFITTO - 0.32, 23.2), 3.4, false)
-	_omni("LuceBuco", Vector3(-36.2, PIANO + 1.5, 26.6), CALDO, 1.8, 8.0)
+	_omni("LuceBuco", Vector3(-38.4, PIANO + 0.9, 26.3), CALDO, 3.0, 7.0)
+	_omni("LuceCovo", Vector3(-40.8, PIANO + 2.2, 25.6), CALDO, 3.0, 7.0)
 	# Squadra luce: la stanza la racconta la luce calda che esce dal covo. La lama è larga come il buco, taglia i bancali e
-	# allunga i ripari; dentro il covo resta un cerchio solo, sulla cassa della tessera. Quando il rosa non passa si va lì.
+	# allunga i ripari: esce quando la tenda di peluche cade. Dentro il covo un cerchio, sulla gabbia con la cassetta della
+	# tessera (tecnici: prima era sulla cassa, che non c'è più; e il resto del covo è caldo, si devono leggere le ventuno facce).
 	# Il raso a nord fa vedere le doghe dove si cammina, da dietro la svolta.
 	for q in [["LamaDalBuco", Vector3(-40.6, PIANO + 1.75, 26.15), Vector3(-33.5, PIANO, 25.6), 17.0, 34.0, 15.0, 0.6],
-			["LuceCassa", Vector3(-40.7, -0.6, 25.2), Vector3(-41.6, PIANO + 0.8, 24.0), 20.0, 26.0, 7.0, 0.8],
+			["LuceCassa", Vector3(-40.7, -0.6, 25.2), Vector3(-42.5, PIANO + 1.5, 23.2), 14.0, 24.0, 7.0, 0.8],
 			["RasoNord", Vector3(-27.6, PIANO + 2.9, 21.7), Vector3(-33.6, PIANO, 22.2), 4.5, 27.0, 12.0, 0.6]]:
 		var l := RegiaLuce.chiave(self, q[1], q[2], CALDO, q[3],
 				{"cono": q[4], "portata": q[5], "attenuazione": q[6], "nebbia": 1.3, "morbida": 0.03})

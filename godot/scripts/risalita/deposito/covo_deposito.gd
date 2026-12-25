@@ -304,16 +304,19 @@ func spegni() -> void:
 
 
 var _al_buio := false
+var _piene := {}               # nome della luce -> quanto è forte accesa
 
 
 func _forza(k: float) -> void:
 	for nome in [&"a", &"b"]:
 		ghirlanda.fisso(nome, k)
 	var s := get_parent()
-	for q in [["LuceCovo", 3.0], ["LuceBuco", 4.5]]:
-		var l := s.get_node_or_null(NodePath(q[0])) as Light3D
+	for nome in ["LuceCovo", "LuceBuco", "LamaDalBuco", "LuceCassa"]:
+		var l := s.get_node_or_null(NodePath(nome)) as Light3D
 		if l:
-			l.light_energy = q[1] * k
+			if not _piene.has(nome):
+				_piene[nome] = l.light_energy
+			l.light_energy = _piene[nome] * k
 
 
 func _ghirlanda() -> void:
