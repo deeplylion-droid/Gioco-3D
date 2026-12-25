@@ -98,13 +98,20 @@ rosa: il rosa è solo di lei, e si impara prima quale seguire. Dal magazzino spa
 **Indietro:** `RisalitaGioco.deposito_attivo = false`.
 
 ## Il deposito dei premi, tappa 2
-**La parete.** 240 agnellini di pezza su tre scaffali: ogni volta che non li guardi girano la testa verso di te, mai dentro l'inquadratura. Quando
-passa il rosa si accendono 478 occhi d'ottone: a uno solo no, e quello guarda da un'altra parte. Ci si avvicina, lo si guarda: per un secondo niente,
-poi si scalda, salta giù e la tenda di peluche davanti al buco cade con lui. Il suo posto resta vuoto e tiepido. Aiuti: dopo 40 s batte le zampe,
-svelto quando sei vicino; dopo 90 s il pelo pulsa. **Il covo.** Ventuno tessere con una faccia a pastello, il ventiduesimo gancio vuoto, otto prove
-di te sempre di spalle, il foglio con le due regole della conta. Un getto sulla paletta e la tua tessera scende dalla rulliera. **La conta.** Lei
-sale fino alle spalle a occhio chiuso e conta (10, 8, 6 note); poi il suo sguardo, una luce vera con ombra, gira per 8 s: dietro un riparo non ti
-trova. La prima volta che ti scopre fa finta di niente, la seconda ti prende. Il getto la manda giù. Presa la tessera scatta un checkpoint (167).
+Sei scatti: `docs/visione/scatti/tecnici/deposito.jpg`.
 
-`parete_peluche`, `covo_deposito`, `conta_lei`; `shaders/risalita/peluche.gdshader`; `tools/blender/tecnici_peluche.py`,
-`assets_src/tecnici/deposito/genera_covo.py`. Pesa 2,6 MB importati. Il gesto delle mani sull'occhio non c'è ancora: per ora è la palpebra chiusa.
+**La sala dei premi.** Un paradiso: in faccia a chi entra 64 agnellini grandi e lui (`ParetePeluche`, di bambini-squalo), scaffali di peluche piccoli
+in otto colori fino al soffitto, la macchinetta con la pinza che pesca da sola, i palloni nella rete, tre file di lampadine calde. Lei è solo il rosa che
+sale dal boccaporto. Trovato lui, i peluche davanti al buco cadono ai lati e l'agnellino corre nel covo. **Il covo.** Ventuno tessere con una faccia a
+pastello, il ventiduesimo gancio vuoto, otto prove di te sempre di spalle, il foglio con le due regole della conta. Un getto sulla paletta e la tua
+tessera scende dalla rulliera; prenderla è un checkpoint (167). **La conta** (`ContaLei`, `ContaDeposito`, di jilly-mente). Le file di luci si spengono una
+alla volta. Il montacarichi è in alto: lo chiama l'argano sulla passerella, fa rumore (lei lo sente) e la cabina ci mette 30 secondi, con le sue
+lampadine da festa. Una volta sola, mentre cerca, i peluche vicini a te guardano dove sei nascosto. Passata la tessera, da sotto il pavimento
+ricomincia a contare.
+
+**Diverso dal progetto.** I ripari veri sono due, sulla passerella; sul lato sud ci sono due pile basse, perché quelle alte coprivano la parete a chi entra.
+Tessere grandi il doppio del vero, per leggere le facce. La mia prima versione di conta e parete, mai entrata nel gioco, sta in
+`scartati/tecnici_deposito/`.
+
+**File.** `scripts/risalita/deposito/`: `sala_premi`, `scaffali_peluche`, `covo_deposito`, `argano_montacarichi`. `shaders/risalita/peluche.gdshader`,
+`tools/blender/tecnici_peluche.py`, `assets_src/tecnici/deposito/genera_covo.py`. 2,6 MB importati. Tetti in `docs/visione/bilanci/deposito.json`.

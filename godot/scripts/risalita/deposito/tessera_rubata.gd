@@ -17,10 +17,9 @@ const TESSERA := &"keycard"
 const VICINO := 2.5
 const FUGA := [Vector3(-16.9, 0, 23.0), Vector3(-16.35, 0, 25.0), Vector3(-15.6, 0, 26.9), Vector3(-16.4, 0, 28.6), Vector3(-17.8, 0, 28.8), Vector3(-19.2, 0, 28.8)]
 const CORSA := 4.6
-const AGNELLINO := "res://scenes/creature/bambino_agnello.tscn"
 ## La strada dell'alone nel deposito, dallo scivolo alla parete dei peluche: lì si spegne, perché è uno di loro.
-const VIA := [Vector3(-25.6, 0, 28.8), Vector3(-26.1, 0, 26.0), Vector3(-28.8, 0, 26.0), Vector3(-28.8, 0, 29.1), Vector3(-33.0, 0, 29.2),
-		Vector3(-35.7, 0, 28.9), Vector3(-36.1, 0, 27.6)]
+const VIA := [Vector3(-25.6, 0, 28.8), Vector3(-26.1, 0, 26.0), Vector3(-28.8, 0, 26.0), Vector3(-28.8, 0, 29.1), Vector3(-31.4, 0, 29.2),
+		Vector3(-32.95, 0, 28.75), Vector3(-34.4, 0, 29.2), Vector3(-35.6, 0, 28.6)]
 const CALDO := Color(1.0, 0.62, 0.28)
 
 var stato := Stato.DA_RUBARE
@@ -30,7 +29,7 @@ var stanza: DepositoPremi
 ## La zona è pronta (il deposito costruito): prima non si ruba niente.
 var pronto := false
 var _alone: OmniLight3D
-var _corpo: Node3D
+var _corpo: LadroTessera
 var _fuga := -1.0
 var _s := 0.0
 var _ferma := 0.0
@@ -188,10 +187,10 @@ func _process(delta: float) -> void:
 		_aspetta(p)
 	elif stato == Stato.RUBATA and stanza and p.global_position.y < -2.0:
 		_guida(p, delta)
-	elif stato == Stato.RIPRESA and stanza and p.global_position.y < -2.0 and not stanza.conta.attiva:
+	elif stato == Stato.RIPRESA and stanza and p.global_position.y < -2.0 and not stanza.premi.spenta:
 		stanza.lume("a", Vector3.ZERO, 1.0, CALDO, 0.0)
 		stanza.covo.spegni()
-		stanza.conta.avvia()
+		stanza.premi.spegni()
 
 
 func _aspetta(p: Player) -> void:
@@ -221,23 +220,18 @@ func _ruba(p: Player) -> void:
 	p.velocity += Vector3(0.9, 0, 0.5)
 	Audio.suona(&"gomma_cade", p.global_position + Vector3.UP * 0.5, 0.0)
 	Audio.suona(&"sonaglio", p.global_position + Vector3(-0.6, 0.6, 0.6), 2.0)
-	if ResourceLoader.exists(AGNELLINO):
-		_corpo = (load(AGNELLINO) as PackedScene).instantiate() as Node3D
-		add_child(_corpo)
-		_corpo.global_position = FUGA[0]
-		_corpo.look_at(FUGA[1], Vector3.UP, true)
-		var punti: Array[Node3D] = []
-		for q: Vector3 in FUGA.slice(1):
-			var m := Marker3D.new()
-			add_child(m)
-			m.global_position = q
-			punti.append(m)
-		_corpo.set(&"punti_fuga", punti)
-		_corpo.set(&"velocita_corsa", CORSA)
-		_corpo.set(&"accel_corsa", 14.0)
-		_corpo.set(&"giro_corsa", 520.0)
-		_corpo.set(&"girata_sul_posto", false)
-		_corpo.call_deferred(&"scappa_ora")
+	_corpo = LadroTessera.new()
+	_corpo.name = "Ladro"
+	add_child(_corpo)
+	_corpo.velocita = CORSA
+	_corpo.global_position = FUGA[0]
+	var verso := (FUGA[1] as Vector3) - FUGA[0]
+	_corpo.rotation.y = atan2(verso.x, verso.z)
+	_corpo.tessera.visible = true
+	var strada: Array[Vector3] = []
+	for q: Vector3 in FUGA.slice(1):
+		strada.append(q)
+	_corpo.corri(strada)
 	rubata.emit()
 
 

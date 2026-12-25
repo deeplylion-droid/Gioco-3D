@@ -6,6 +6,7 @@ extends "res://tests/tecnici/scatti.gd"
 const F := DepositoPremi.PIANO
 const DEP := {
 	"bocca": [Vector3(-14.9, 0, 27.0), Vector3(-18.2, 1.0, 28.8)],
+	"ladro": [Vector3(-15.0, 0, 23.4), Vector3(-17.2, 0.7, 28.4)],
 	"lift_su": [Vector3(-15.0, 0, 23.6), Vector3(-18.2, 1.1, 21.4)],
 	"arrivo": [Vector3(-25.2, F, 28.8), Vector3(-26.4, F + 1.2, 25.5)],
 	"canyon_a": [Vector3(-26.1, F, 27.4), Vector3(-26.2, F + 1.5, 24.8)],
@@ -13,6 +14,9 @@ const DEP := {
 	"canyon_c": [Vector3(-28.8, F, 26.4), Vector3(-29.0, F + 1.3, 30.0)],
 	"sala": [Vector3(-30.6, F, 29.3), Vector3(-36.0, F + 1.6, 25.4)],
 	"muro": [Vector3(-35.9, F, 29.0), Vector3(-36.6, F + 1.3, 25.8)],
+	"entrata": [Vector3(-29.6, F, 29.1), Vector3(-36.6, F + 1.7, 27.4)],
+	"pinza": [Vector3(-32.4, F, 28.3), Vector3(-32.95, F + 1.2, 29.8)],
+	"argano": [Vector3(-32.6, F, 22.0), Vector3(-33.5, F + 1.2, 20.6)],
 	"covo": [Vector3(-37.6, F, 26.4), Vector3(-42.4, F + 1.0, 23.6)],
 	"tessere": [Vector3(-41.7, F, 26.4), Vector3(-43.2, F + 1.58, 26.0)],
 	"prove": [Vector3(-40.0, F, 27.9), Vector3(-41.3, F, 27.2)],
@@ -33,7 +37,7 @@ func _run() -> void:
 	for x in a.slice(3):
 		opz[x.get_slice("=", 0)] = x.get_slice("=", 1)
 	DirAccess.make_dir_recursive_absolute(cartella)
-	await prepara_leggera(viste.has("bocca") or viste.has("lift_su"))
+	await prepara_leggera(viste.has("bocca") or viste.has("ladro") or viste.has("lift_su"))
 	var d := DepositoARichiesta.new()
 	d.name = "Deposito"
 	get_tree().current_scene.add_child(d)
@@ -53,17 +57,23 @@ func _run() -> void:
 		var g: Vector3 = (q[1] as Vector3) - o
 		p.set_look(atan2(-g.x, -g.z), atan2(g.y, Vector2(g.x, g.z).length()))
 		if v in ["conta", "cerca", "cerca_vista"]:
-			var c := d.stanza.conta
-			c.avvia()
-			c.finte = -9     # (qui non prende)
-			for i in 60:
+			var c := (d.stanza.get_node(^"ContaDeposito") as ContaDeposito).conta
+			d.stanza.premi.spegni(true)
+			d.stanza.covo.spegni()
+			d.tessera.stato = TesseraRubata.Stato.RIPRESA
+			for i in 400:
 				await get_tree().physics_frame
-			if v != "conta":
-				c._vai(ContaLei.Stato.APRE)
-			for i in 900:
-				if (v == "conta" and c.stato == ContaLei.Stato.CONTA and c._note >= 2 and c._colpo > 0.6) or (v != "conta" and c.stato in [ContaLei.Stato.CERCA, ContaLei.Stato.FINTA] and c._t > 0.7):
+				if c.fase == ContaLei.Fase.CONTA and c._nota >= 1:
 					break
-				await get_tree().physics_frame
+			await _frames(20)
+			if v != "conta":
+				c._comincia_a_cercare(p)
+				await _frames(75)
+		elif v == "ladro":
+			d.tessera.stato = TesseraRubata.Stato.DA_RUBARE
+			await _frames(6)
+			d.tessera._ruba(p)
+			await _frames(30)
 		else:
 			await _frames(int(opz["attesa"]))
 		await RenderingServer.frame_post_draw

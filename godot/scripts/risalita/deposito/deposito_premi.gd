@@ -28,14 +28,14 @@ const MURO_O := -36.95
 const BUCO := [25.2, 26.8, 2.05]
 const PORTA_N := [20.9, 22.1, 2.1]
 ## Il boccaporto (x0, z0, x1, z1), quanto è fondo e quanto sporge il suo bordo dai bancali.
-const POZZO := [-35.0, 22.9, -30.8, 27.8]
+const POZZO := [-34.6, 22.9, -30.8, 27.8]
 const POZZO_FONDO := -9.2
 const BORDO := 0.55
 ## Dove si cammina: [nome, x0, z0, x1, z1].
 const STRADA := [
 	["L1", -26.9, 27.5, -24.2, 30.0], ["A", -26.9, 25.2, -25.3, 27.5], ["B", -29.5, 25.2, -25.3, 26.8],
 	["C", -29.5, 26.8, -28.1, 30.0], ["D", -31.0, 28.3, -28.1, 30.0], ["S", -36.3, 28.1, -31.0, 29.9],
-	["O", -36.35, 23.1, -35.2, 29.9], ["buco", -37.0, 25.2, -36.6, 26.8], ["covo", -43.0, 20.8, -37.0, 30.0],
+	["O", -36.1, 23.1, -34.75, 29.9], ["buco", -37.0, 25.2, -36.6, 26.8], ["covo", -43.0, 20.8, -37.0, 30.0],
 	["porta_n", -37.0, 20.9, -36.6, 22.1], ["N", -36.6, 20.8, -30.7, 22.7], ["E", -30.7, 20.8, -27.0, 22.3],
 	["F", -28.4, 22.3, -27.0, 23.9], ["G", -27.0, 22.5, -23.8, 23.9], ["H", -23.8, 20.8, -20.4, 23.9],
 ]
@@ -45,12 +45,10 @@ const PILE := [
 	["W1", -30.7, 25.2, -29.5, 28.3], ["R1", -27.0, 20.6, -23.8, 22.5], ["R2", -30.7, 22.3, -28.4, 24.0],
 	["K", -20.4, 22.35, -18.6, 24.0], ["B0", -36.65, 22.1, -35.2, 23.1],
 ]
-## I ripari del nascondino, già in pianta: [x, z, giro in gradi, quanti scatoloni alti]. Lungo il boccaporto, coi vuoti da
-## passare mentre lei conta. Un riparo è 1,2 x 0,5 e copre chi sta accovacciato o in piedi.
-const RIPARI := [
-	[-34.2, 28.45, 0.0, 4], [-31.7, 28.45, 0.0, 4],
-	[-34.6, 22.35, 0.0, 4], [-32.0, 22.35, 0.0, 4],
-]
+## I ripari del nascondino, sulla passerella nord: [x, z, giro in gradi, quanti scatoloni alti]. Un riparo è 1,2 x 0,5 e copre
+## chi sta accovacciato o in piedi. Sul lato sud due pile basse, che non coprono la parete a chi entra.
+const RIPARI := [[-34.6, 22.35, 0.0, 4], [-32.0, 22.35, 0.0, 4]]
+const PILE_BASSE := [[-34.45, 28.4, 0.0, 2], [-31.45, 28.4, 0.0, 2]]
 const CARTONE := "res://assets/fiume_lento/texture/scatolone_pile.jpg"
 const FILM := preload("res://shaders/risalita/film_estensibile.gdshader")
 const ZONA := "deposito"
@@ -72,10 +70,9 @@ var _corpo: StaticBody3D
 var _legno: StandardMaterial3D
 var _t := 0.0
 var _quanti := 0
-var parete: ParetePeluche
+var premi: SalaPremi
 var covo: CovoDeposito
 var checkpoint_tessera: Checkpoint
-var conta: ContaLei
 
 
 func _ready() -> void:
@@ -119,18 +116,13 @@ func _costruisci() -> void:
 	_acque()
 	_luci()
 	await _pausa()
-	parete = ParetePeluche.new()
-	parete.name = "Parete"
-	add_child(parete)
+	premi = SalaPremi.new()
+	premi.name = "Sala"
+	add_child(premi)
 	await _pausa()
 	covo = CovoDeposito.new()
 	covo.name = "Covo"
 	add_child(covo)
-	await _pausa()
-	conta = ContaLei.new()
-	conta.name = "Conta"
-	add_child(conta)
-	conta.finita.connect(parete.guardano.bind(Vector3.ZERO))
 	await _pausa()
 	_checkpoint()
 	costruita = true
@@ -281,7 +273,7 @@ func _bancali() -> void:
 			posti.append(Transform3D(Basis(Vector3.UP, rng.randf_range(-0.012, 0.012)), Vector3(x, 0, z)))
 	_multi("Bancali", mesh, posti)
 	# dove un bancale intero non ci sta: il tavolato ai due lati del boccaporto e la soglia del montacarichi
-	for r in [[-35.83, 22.75, -35.14, 28.05], [-30.67, 22.75, -29.68, 28.05]]:
+	for r in [[-35.83, 22.75, -34.74, 28.05], [-30.67, 22.75, -29.68, 28.05]]:
 		_da_a(Vector3(r[0], FONDO, r[1]), Vector3(r[2], PIANO, r[3]), "legno_panca", false)
 	_da_a(Vector3(-20.67, FONDO, Z0), Vector3(-20.39, PIANO, 22.52), "metallo_grezzo", false)
 	# (la lastra: tutta la stanza meno il pozzo; dove ci sono le pile non si arriva)
@@ -401,25 +393,24 @@ func _ringhiera() -> StaticBody3D:
 
 
 func _ripari() -> void:
-	var posti: Array[Transform3D] = []
-	for r in RIPARI:
-		var b := Basis(Vector3.UP, deg_to_rad(r[2]))
-		posti.append(Transform3D(b, Vector3(r[0], PIANO, r[1])))
-		var h: float = 0.15 + 0.4 * r[3]
-		var s := Vector3(1.2, h, 0.5) if is_zero_approx(r[2]) else Vector3(0.5, h, 1.2)
-		_forma(s, Vector3(r[0], PIANO + h * 0.5, r[1]))
-	var u := _unita(4)
-	# (mezza unità: la metà in profondità, scatoloni compresi)
-	var st := ArrayMesh.new()
-	for k in u.get_surface_count():
-		var a := u.surface_get_arrays(k)
-		var v: PackedVector3Array = a[Mesh.ARRAY_VERTEX]
-		for i in v.size():
-			v[i].z *= 0.5
-		a[Mesh.ARRAY_VERTEX] = v
-		st.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, a)
-		st.surface_set_material(k, u.surface_get_material(k))
-	_multi("Ripari", st, posti)
+	for gruppo in [["Ripari", RIPARI, 4], ["PileBasse", PILE_BASSE, 2]]:
+		var posti: Array[Transform3D] = []
+		for r in gruppo[1]:
+			posti.append(Transform3D(Basis(Vector3.UP, deg_to_rad(r[2])), Vector3(r[0], PIANO, r[1])))
+			var h: float = 0.15 + 0.4 * r[3]
+			_forma(Vector3(1.2, h, 0.5) if is_zero_approx(r[2]) else Vector3(0.5, h, 1.2), Vector3(r[0], PIANO + h * 0.5, r[1]))
+		# (mezza unità: la metà in profondità, scatoloni compresi)
+		var u := _unita(gruppo[2])
+		var st := ArrayMesh.new()
+		for k in u.get_surface_count():
+			var a := u.surface_get_arrays(k)
+			var v: PackedVector3Array = a[Mesh.ARRAY_VERTEX]
+			for i in v.size():
+				v[i].z *= 0.5
+			a[Mesh.ARRAY_VERTEX] = v
+			st.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, a)
+			st.surface_set_material(k, u.surface_get_material(k))
+		_multi(gruppo[0], st, posti)
 
 
 func _acque() -> void:
@@ -530,13 +521,9 @@ func _process(delta: float) -> void:
 		lampada.rotation = Vector3(sin(_t * 0.62) * 0.09 + 0.05, 0, sin(_t * 0.47 + 1.0) * 0.12)
 
 
-## Lei, per adesso solo luce nell'acqua: dal boccaporto a sotto le pile e ritorno. Larga e lenta.
-const GIRO := [Vector3(-32.9, 0, 25.3), Vector3(-30.1, 0, 26.6), Vector3(-27.5, 0, 28.4), Vector3(-26.6, 0, 24.6), Vector3(-29.5, 0, 23.2), Vector3(-25.4, 0, 21.6), Vector3(-29.6, 0, 23.1), Vector3(-32.9, 0, 25.3)]
-
-
+## Lei, prima della tessera, è solo il rosa che sale dal boccaporto e si infila fra le pile più vicine: niente di più
+## (fra lo show e la conta ci vogliono quattro minuti di quiete).
 func _lei_passa() -> void:
-	if conta and conta.attiva:
-		return    # (la luce la comanda ContaLei)
 	var u := fmod(_t, 12.0)
 	passa = smoothstep(0.0, 1.4, u) * (1.0 - smoothstep(4.0, 5.6, u))
 	if not lei_passa:
@@ -545,12 +532,9 @@ func _lei_passa() -> void:
 		if rosa:
 			rosa.light_energy = move_toward(rosa.light_energy, 0.0, 0.05)
 		return
-	var k := fmod(_t / 24.0, 1.0) * (GIRO.size() - 1)
-	var i := mini(int(k), GIRO.size() - 2)
-	var dove: Vector3 = (GIRO[i] as Vector3).lerp(GIRO[i + 1], smoothstep(0.0, 1.0, k - i)) + Vector3.UP * (PIANO + 0.2)
-	lume("b", dove, 2.6, ROSA, 0.35 + 2.4 * passa)
+	lume("b", Vector3(-30.9, PIANO + 0.1, 25.4), 2.2, ROSA, 0.2 + 1.6 * passa)
 	if rosa:
-		rosa.light_energy = 1.1 + 6.0 * passa
+		rosa.light_energy = 0.6 + 2.6 * passa
 
 
 ## Dove sono i «lumi» dietro i muri: [param quale] a, b o c.
