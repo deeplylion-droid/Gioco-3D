@@ -16,8 +16,8 @@ func _run() -> void:
 	var t := TesseraRubata.new()
 	t.stato = TesseraRubata.Stato.RIPRESA
 	# (quando, piedi, dove guarda)
-	var momenti := [[8.0, Vector3(-36.1, F, 21.6), Vector3(-32.9, F + 0.8, 25.3)], [13.0, Vector3(-34.6, F, 21.6), Vector3(-32.9, F + 0.8, 25.3)],
-			[19.5, Vector3(-35.7, F, 21.5), Vector3(-32.9, F + 0.8, 25.3)]]
+	var momenti := [[8.0, Vector3(-33.3, F, 21.3), Vector3(-33.1, F + 0.6, 25.3)], [16.2, Vector3(-36.0, F, 25.9), Vector3(-32.9, F + 0.7, 25.4)],
+			[18.4, Vector3(-33.3, F, 21.3), Vector3(-33.1, F + 0.7, 25.3)]]
 	p.teleport(momenti[0][1])
 	var c := ContaDeposito.monta(s, t)
 	var fatti := 0.0

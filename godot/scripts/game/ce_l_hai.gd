@@ -15,6 +15,7 @@ var _presa: MorteLei
 var _strato: CanvasLayer
 var _t := 0.0
 var _acqua: AcquaDiLei
+var _dura := DURATA
 
 
 static func puo(a: AcquaDiLei) -> bool:
@@ -41,13 +42,34 @@ static func comincia(a: AcquaDiLei) -> CeLHai:
 	return c
 
 
+## Alle spalle, nell'atto I (BambolaAlleSpalle): due mani bagnate sugli spallacci, la tempia contro la tua, una nota. E via.
+static func alle_spalle(padre: Node, lei: MedusaAffacciata) -> CeLHai:
+	var g := RegiaCamera.giocatore()
+	if g == null:
+		return null
+	_RICORDI.risposto(&"ce_l_hai")
+	var c := CeLHai.new()
+	c.name = "CeLHai"
+	c._dura = MorteLei.PRESE[&"abbraccio"][0]
+	padre.add_child(c)
+	c._strato = CanvasLayer.new()
+	c.add_child(c._strato)
+	c._presa = MorteLei.new()
+	c._presa.tocco = true
+	c._strato.add_child(c._presa)
+	g.input_enabled = false
+	lei.visible = true
+	c._presa.comincia(lei, g.camera.global_transform, &"abbraccio")
+	return c
+
+
 func _process(delta: float) -> void:
 	_t += delta
 	var g := RegiaCamera.giocatore()
 	if g == null or GameState.is_dying:
 		queue_free()
 		return
-	if _t < DURATA:
+	if _t < _dura:
 		RegiaCamera.scena(&"ce_l_hai", _presa.passo(_t))
 		return
 	RegiaCamera.lascia(&"ce_l_hai", 0.5)

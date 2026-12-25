@@ -23,3 +23,7 @@ fps = 0
 [[test]]
 nome = "Lei: la conta montata nel deposito dei premi"
 file = "test_conta_deposito.gd"
+
+[[test]]
+nome = "Lei: la bambola alle spalle, nell'atto I"
+file = "test_bambola_alle_spalle.gd"

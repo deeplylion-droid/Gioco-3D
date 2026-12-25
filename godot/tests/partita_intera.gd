@@ -40,7 +40,7 @@ func _run() -> void:
 	var righe := int(110.0 * 60.0 / PASSO)
 	var f := FileAccess.open(fuori, FileAccess.WRITE)
 	f.store_csv_line(PackedStringArray(["tipo", "minuto", "media", "p10", "p90", "voluta"]))
-	print("tipo        vista (s)  prima dell'atto IV (s)  comparse  attesa mediana / massima (s)  respiri ≥45 s  minuti sotto 3")
+	print("tipo        vista (s)  prima dell'atto IV (s)  di cui intera (s)  comparse  attesa mediana / massima (s)  respiri ≥45 s  minuti sotto 3")
 	for t: String in tipi:
 		var suoi := esiti.filter(func(e: Dictionary) -> bool: return e.tipo == t)
 		for r in righe:
@@ -56,7 +56,7 @@ func _run() -> void:
 			attese.append_array(e.attese)
 		attese.sort()
 		var m := func(k: String) -> float: return suoi.reduce(func(s: float, e: Dictionary) -> float: return s + float(e[k]), 0.0) / suoi.size()
-		print("%-10s %8.0f %18.0f %15.1f %17.0f / %.0f %18.1f %12.0f" % [t, m.call("vista"), m.call("prima"), m.call("comparse"),
+		print("%-10s %8.0f %18.0f %18.0f %15.1f %17.0f / %.0f %18.1f %12.0f" % [t, m.call("vista"), m.call("prima"), m.call("intera"), m.call("comparse"),
 				attese[attese.size() / 2], attese[-1], m.call("respiri"), m.call("calma") / 60.0])
 	f.close()
 	print("scritto ", ProjectSettings.globalize_path(fuori))
@@ -84,11 +84,12 @@ func _partita(tipo: String, seme: int, mente: Dictionary) -> Dictionary:
 	r.seed = seme * 104729 + 7
 	var p: Array = BANCO.GIOCATORI[tipo]
 	var l := CervelloLei.Lettura.new()
-	var e := {"tipo": tipo, "curva": PackedFloat32Array(), "vista": 0.0, "prima": 0.0, "comparse": 0, "attese": [], "respiri": 0, "calma": 0.0}
+	var e := {"tipo": tipo, "curva": PackedFloat32Array(), "vista": 0.0, "prima": 0.0, "intera": 0.0, "comparse": 0, "attese": [], "respiri": 0, "calma": 0.0}
 	var t := 0.0
 	var tens := 3.0
 	var cambio := 0.0
 	var vista_fino := -1.0
+	var intera := false
 	var ultima := 0.0
 	var paura_fino := -1.0
 	var fuori_fine := -1.0
@@ -112,6 +113,7 @@ func _partita(tipo: String, seme: int, mente: Dictionary) -> Dictionary:
 				var x: Dictionary = _incontri[i_inc]
 				i_inc += 1
 				vista_fino = t + float(x.vista)
+				intera = bool(x.get("intera", true))
 				paura_fino = maxf(paura_fino, vista_fino + 2.0)
 				if float(x.vista) > 0.0:
 					e.comparse += 1
@@ -149,10 +151,12 @@ func _partita(tipo: String, seme: int, mente: Dictionary) -> Dictionary:
 					&"esce":
 						fuori_fine = t + 4.0
 						vista_fino = t + 4.0
+						intera = mente[z].tipo == "intera"
 						e.comparse += 1
 						e.attese.append(t - ultima)
 					&"sola":
 						vista_fino = t + float(o.durata) * (1.0 if l.la_vede else 0.0)
+						intera = true
 						e.comparse += 1
 						e.attese.append(t - ultima)
 					&"vattene":
@@ -161,6 +165,7 @@ func _partita(tipo: String, seme: int, mente: Dictionary) -> Dictionary:
 			e.vista += DT
 			if minuto < 90.5:
 				e.prima += DT
+				e.intera += DT if intera else 0.0
 			ultima = t
 		if t < paura_fino:
 			meta = maxf(meta, 8.0)
