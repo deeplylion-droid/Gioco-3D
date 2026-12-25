@@ -444,6 +444,8 @@ const SUONI := {
 	&"ui_clic": ["res://audio/interfaccia/ui_clic.ogg"],
 	&"ui_cursore": ["res://audio/interfaccia/ui_cursore.ogg"],
 	&"ui_fuoco": ["res://audio/interfaccia/ui_fuoco_01.ogg", "res://audio/interfaccia/ui_fuoco_02.ogg", "res://audio/interfaccia/ui_fuoco_03.ogg", "res://audio/interfaccia/ui_fuoco_04.ogg", "res://audio/interfaccia/ui_fuoco_05.ogg"],
+	&"ui_goccia_esci": ["res://audio/interfaccia/ui_goccia_esci.ogg"],
+	&"ui_goccia_premi": ["res://audio/interfaccia/ui_goccia_premi.ogg"],
 	&"ui_pausa": ["res://audio/interfaccia/ui_pausa.ogg"],
 	&"ui_scatto": ["res://audio/interfaccia/ui_scatto.ogg"],
 	&"vasca_svuotata": ["res://audio/effetti/vasca_svuotata.ogg"],

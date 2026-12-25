@@ -529,6 +529,18 @@ def ombra_rubata():
     salva('effetti', 'ombra_ricade', fade(x, .02, .15), loudness=-27, picco=-5, qualita=6, nota='teatro d\'ombre: l\'ombra che ti ricade addosso, senza peso (il tocco a 0,5 s)')
 
 
+def menu_gocce():
+    """Il titolo: premere una voce (una goccia grossa che entra, subito) e fermarsi su Esci (una goccia giù per lo scarico)."""
+    r = np.random.default_rng(1600)
+    x = M(.75, [(bollicina(r, 330, .055, rise=.9), 0), (bp(white(n_of(.03), r), 700, 4200, 1) * env_ad(n_of(.03), .001, .02) * .5, 0),
+                (colpo(r, [98, 196], [.09, .05], rumore=.1) * .5, .001), (bollicina(r, 720, .022), .11) , (bollicina(r, 980, .014) * .5, .19)])
+    salva('interfaccia', 'ui_goccia_premi', fade(mono(reverb(x, ir_piccola(), wet=.12)), .0005, .15), loudness=-24, corto=True, picco=-3, qualita=6, nota='titolo: premere una voce')
+    r = np.random.default_rng(1610)
+    x = M(1.2, [(bollicina(r, 250, .07, rise=-.5), 0), (bp(white(n_of(.02), r), 400, 2000, 1) * env_ad(n_of(.02), .001, .015) * .3, 0),
+                (bollicina(r, 190, .05, rise=-.4) * .4, .23), (bollicina(r, 160, .05, rise=-.3) * .18, .42)])
+    salva('interfaccia', 'ui_goccia_esci', fade(lp(mono(reverb(x, ir_piccola(), wet=.35)), 1600, 1), .0005, .2), loudness=-28, corto=True, picco=-5, qualita=6, nota='titolo: fermarsi su Esci')
+
+
 def conta_giusta():
     """Nel deposito, dopo lo show: l'ultima nota della conta è quella che le hai insegnato tu, intera."""
     r = np.random.default_rng(778)
@@ -550,7 +562,7 @@ if __name__ == '__main__':
                 y = fade(trim_silence(f32(y), -58, .03), .001, .03)
             n = nome if quanti == 1 else f'{nome}_{k + 1:02d}'
             salva(cartella, n, y, loudness=l, corto=bool(corto), picco=-1.5, qualita=5)
-    for f in (ninna_che_arriva, show_tre_voci, conta_di_lei, conta_giusta, rapide, stazione, ricordo, ombra_rubata, ninna, visita):
+    for f in (ninna_che_arriva, show_tre_voci, conta_di_lei, conta_giusta, rapide, stazione, ricordo, ombra_rubata, menu_gocce, ninna, visita):
         if (not solo or f.__name__ in solo) and f is not visita:
             f()
     p = QUI + '/altezze.json'

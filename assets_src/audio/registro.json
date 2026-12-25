@@ -7049,6 +7049,26 @@
   "lufs": null,
   "lufs_max": -31.0
  },
+ "interfaccia/ui_goccia_esci": {
+  "file": "res://audio/interfaccia/ui_goccia_esci.ogg",
+  "canali": 1,
+  "durata": 2.202,
+  "loop": false,
+  "fonte": "sintesi",
+  "nota": "titolo: fermarsi su Esci",
+  "lufs": -38.5,
+  "lufs_max": -28.0
+ },
+ "interfaccia/ui_goccia_premi": {
+  "file": "res://audio/interfaccia/ui_goccia_premi.ogg",
+  "canali": 1,
+  "durata": 1.752,
+  "loop": false,
+  "fonte": "sintesi",
+  "nota": "titolo: premere una voce",
+  "lufs": -29.9,
+  "lufs_max": -24.0
+ },
  "interfaccia/ui_pausa": {
   "file": "res://audio/interfaccia/ui_pausa.ogg",
   "canali": 1,

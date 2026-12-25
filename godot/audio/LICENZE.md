@@ -721,6 +721,8 @@ I file originali usati sono copiati in `assets_src/audio/sorgenti/kenney/` con l
 | `interfaccia/ui_fuoco_03.ogg` | 0.2 s | sintesi (originale) | relè e smalto |
 | `interfaccia/ui_fuoco_04.ogg` | 0.2 s | sintesi (originale) | relè e smalto |
 | `interfaccia/ui_fuoco_05.ogg` | 0.2 s | sintesi (originale) | relè e smalto |
+| `interfaccia/ui_goccia_esci.ogg` | 2.2 s | sintesi (originale) | titolo: fermarsi su Esci |
+| `interfaccia/ui_goccia_premi.ogg` | 1.8 s | sintesi (originale) | titolo: premere una voce |
 | `interfaccia/ui_pausa.ogg` | 0.4 s | Kenney Interface Sounds (CC0) | switch_002 |
 | `interfaccia/ui_scatto.ogg` | 0.1 s | Kenney Interface Sounds (CC0) | toggle_002 |
 | `interni/carillon_lanterna_loop.ogg` | 11.3 s | sintesi (originale) |  |
@@ -1032,4 +1034,4 @@ I file originali usati sono copiati in `assets_src/audio/sorgenti/kenney/` con l
 | `tunnel/nastri_vetro_03.ogg` | 1.7 s | sintesi (originale) |  |
 | `tunnel/nastri_vetro_04.ogg` | 1.7 s | sintesi (originale) |  |
 
-Totale: 1020 file, 19.1 MB (OGG Vorbis, 44,1 kHz; mono i suoni posizionati, stereo i fondi, la musica e i tuoni).
+Totale: 1022 file, 19.1 MB (OGG Vorbis, 44,1 kHz; mono i suoni posizionati, stereo i fondi, la musica e i tuoni).
