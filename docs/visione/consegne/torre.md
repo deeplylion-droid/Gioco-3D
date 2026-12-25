@@ -1,14 +1,18 @@
 # Torre e inseguimento: che cosa c'è adesso
 
 **Nella 0.7.0:** il Serpentone col binario, lei nel tubo, l'affiancata, il silenzio e lei davanti, di spalle coi tre affondi, la caduta e l'ombrello, le
-ripartenze in corsa. **Spente, aspettano la 0.8.0** (`Serpentone.OTTO = true` le riaccende tutte): anello di vetro sul mare, braccia aperte, saluto alla
-grata, conta, tempesta nella torre, foto ricordo. Con OTTO spento il tratto dell'anello è tubo chiuso, buio e silenzio, e in fondo si scende dritti nel bacino.
+ripartenze in corsa. **Nella 0.8.0, in più:** gli scarichi della torre e le sei scene che aspettavano. Un interruttore per scena in `serpentone.gd`: `ANELLO`,
+`BRACCIA`, `SALUTO`, `CONTA`, `TEMPESTA`, `FOTO` (falso: quella scena torna com'era nella 0.7.0). Gli scarichi: `SalaTorre.scarichi`.
 
 ## Che cosa vive il giocatore
 - **La torre.** Al posto del soffitto una lanterna di vetro col temporale dietro. La pioggia cade nel vuoto, bianca in alto e rosa in fondo; una
   paperella scivola giù e dopo due secondi e mezzo fa *ciac*; scendendo, tre vetri cedono e gli passano accanto girando.
-- **La conta.** Lei si stacca dall'oblò, silenzio, dieci colpi sullo scafo: a ogni colpo si spegne un piano, dall'alto. Chi resta al decimo ha 3,5 s
-  di rosa nella vasca, poi viene preso.
+- **Gli scarichi.** Dalle cinque vasche sotto i salti un tubo di ferro coi manicotti di vetro va al pozzo. Un battito rosa sale dal pozzo e si ferma sotto il
+  salto che stai per fare: si vede prima di saltare. Chi cade in quella vasca ha 4 s per risalire dalla scaletta.
+- **La conta.** Comincia imboccando lo scivolo dopo l'ultima pedana alta (-12): dieci colpi sullo scafo, a ogni colpo si spegne un piano, dall'alto. La bocca
+  del serpente resta accesa e cresce. Il ritmo guarda quanta strada manca: 0,72-1,35 s fra un colpo e l'altro. Dopo il decimo, 3,5 s di rosa nella vasca e
+  poi viene preso. In una vasca di raccolta la conta si ferma; gli scarichi, mentre conta, sono spenti. Misure (`test_conta_corsa`, secondi e colpi sentiti
+  fino alla bocca): senza sbagliare 6,9 s e 6; camminando 8,4 e 7; esitando 10,9 e 8; ripartendo da -15 4,1 e 5; fermo al fondo, preso dopo 13,3 s.
 - **Il Serpentone.** 841 m di tubi, 84 s, 57 km/h. Lei vera nel tubo, distesa lungo la curva; il rosa arriva prima di lei; l'ombra accanto; l'anello di vetro
   sul mare e l'occhio (una volta per partita, solo per chi guarda da quella parte); il cuscino che ti gira, tre affondi; la caduta di nove metri e lei
   che scende con la campana aperta; la spirale; il buio; in fondo lei a braccia aperte.
@@ -23,7 +27,7 @@ grata, conta, tempesta nella torre, foto ricordo. Con OTTO spento il tratto dell
 | Binario, corda, velocità | `scripts/serpentone/binario_tubo.gd`, `corda_lei.gd`, `corsa.gd` |
 | Lei nel tubo, a braccia aperte, in posa | `strozza_tubo.gd` (posa calcolata, nessuna clip) |
 | La regia dei tubi | `serpentone.gd`, `anello_mare.gd`, `fondo_scivolo.gd`, `ombrello_lei.gd`, `saluto_grata.gd` |
-| La torre | `tempesta_torre.gd`, `conta_torre.gd` |
+| La torre | `tempesta_torre.gd`, `conta_torre.gd`, `scarichi_torre.gd` (strade in `torre_scarichi.json`, trovate da `tools/torre_scarichi_rotta.py`) |
 | La foto | `foto_ricordo.gd`, `baracchino_foto.gd`, `tools/blender/corpo_foto.py` |
 | Prove | `tests/serpentone/` (scatti) e `tests/squadre/torre/` (tre test in CI) |
 
@@ -38,6 +42,12 @@ La scivolata fisica nelle condotte (22 ottobre), «lei nei tubi non entra» (19 
 ## Nausea ed epilessia
 «Oscillazione della camera» spenta: campo fisso, niente inclinazione, niente bordi allungati, niente colpi ai giunti, e il giro di spalle diventa un battito di nero.
 «Riduci i lampi»: flash e lampi a un quarto o un terzo, anelli dei tubi di un colore solo.
+
+## File comuni toccati nella 0.8.0
+`shaders/mare/occhio_mare.gdshader`: il disegno dell'occhio è passato, identico, in `occhio_mare.gdshaderinc`; `occhio_sul_mare.gdshader` lo usa per chi lo vede dal cielo.
+
+## Non fatto
+Dell'intervento 9 mancano i tre scivoli lunghi al posto dei nove pezzi corti (la torre provata non si rigenera) e la mano che bussa sul bordo se non cadi.
 
 ## Per le altre squadre
 - **mani:** il corpo per ombra e foto è `corpo_foto.glb`, dal vostro stesso corpo CC0. Nei tubi l'ombra è ancora fatta di capsule (`Serpentone._corpo_ombra`).

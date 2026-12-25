@@ -123,7 +123,7 @@ void fragment() {
 	BACKLIGHT = mix(vec3(0.55), base, 0.5) * fianco_forza * costola * (1.0 - fuga);
 	// lei in fondo a braccia aperte: la sua luce entra dalla bocca e si stende sul velo d'acqua fino a te
 	float df = max(fine_s - vs, 0.0);
-	float striscia = exp(-pow((va > PI ? va - TAU : va) / 0.42, 2.0)) * (0.55 + 0.45 * f1) * acqua;
+	float striscia = exp(-(((va > PI ? va - TAU : va) / 0.42) * ((va > PI ? va - TAU : va) / 0.42))) * (0.55 + 0.45 * f1) * acqua;
 	em += rosa * fine_forza * (exp(-df / 3.0) * 0.55 + exp(-df / 13.0) * (0.10 + 0.65 * striscia)) * costola * (1.0 - fuga);
 	EMISSION = em * (1.0 - bulloni) * (1.0 - orlo) + vec3(0.20, 1.0, 0.38) * orlo * buco_led;
 	ALBEDO = mix(ALBEDO, vec3(0.35), orlo);

@@ -192,7 +192,7 @@ resource_name = "campione"
 render_priority = 0
 shader = ExtResource("9_wi2b3")
 shader_parameter/centro = null
-shader_parameter/misura = null
+shader_parameter/misura = Vector2(2.7999878, 3.38)
 shader_parameter/apre = null
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_tiiel"]
@@ -207,7 +207,7 @@ resource_name = "campione"
 render_priority = 0
 shader = ExtResource("11_sy7d2")
 shader_parameter/cresta = null
-shader_parameter/rotto = 495.0
+shader_parameter/rotto = 499.5
 shader_parameter/accesa = null
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_532mx"]
@@ -347,11 +347,20 @@ shader_parameter/flow_shape_0 = Vector4(1, 0.3, 0.35, 0.8)
 shader_parameter/flow_point_1 = Vector4(0, 0, 1, 0)
 shader_parameter/flow_shape_1 = Vector4(0.2, 0.08, 1, 0.5)
 shader_parameter/reflection_mode = 1
+shader_parameter/riflesso_alto = 0.7
+shader_parameter/riva_chiara = null
 shader_parameter/reflection_strength = 2.6
 shader_parameter/doppio = null
+shader_parameter/ricordo_onda = null
+shader_parameter/ricordo = null
+shader_parameter/ricordo_cresta = null
+shader_parameter/ricordo_min = null
+shader_parameter/ricordo_max = null
+shader_parameter/ricordo_da = null
+shader_parameter/ricordo_pelo = null
 shader_parameter/planar_distortion = null
 shader_parameter/reflection_stretch = 0.012
-shader_parameter/ssr_steps = 40
+shader_parameter/ssr_steps = 28
 shader_parameter/riflesso_in_emissione = null
 shader_parameter/ssr_max_distance = null
 shader_parameter/ssr_thickness = null
@@ -368,6 +377,7 @@ resource_name = "campione"
 render_priority = 0
 shader = ExtResource("15_oh0qh")
 shader_parameter/scurisci = null
+shader_parameter/bordo_morbido = null
 shader_parameter/con_texture = true
 shader_parameter/tinta = Color(0.7, 0.76, 0.96, 1)
 shader_parameter/ditate = null
@@ -380,6 +390,7 @@ shader = ExtResource("16_so56m")
 shader_parameter/scurisci = null
 shader_parameter/ciocche = false
 shader_parameter/tinta = null
+shader_parameter/bordo_morbido = null
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_sy80c"]
 resource_name = "campione"

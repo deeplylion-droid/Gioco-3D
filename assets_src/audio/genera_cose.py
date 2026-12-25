@@ -408,6 +408,175 @@ def rapide():
           loudness=-30, picco=-6, qualita=5, nota='rapide: il fiato corto di un bambino, al secondo lampo')
 
 
+def stazione():
+    """La stazione del sottomarino: la grata scossa, il pollice che ti cancella dal vetro, la lanterna che muore 1,3 s dopo."""
+    r = np.random.default_rng(1300)
+    # una passata sola, bagnata: spinge, stride appena dove il dito si asciuga, si ferma. La pelle è larga: grave
+    n = n_of(1.1)
+    u = np.linspace(0, 1, n)
+    spinta = np.sin(np.pi * u ** .8) ** .7
+    pelle = attrito(r, 1.1, 300, 210, 9, 5, corpo=[190, 430, 820])
+    acqua = tv_biquad(pink(n, r), 'bandpass', 900 + 1500 * spinta, 1.1) * spinta
+    stride = attrito(r, 1.1, 640, 520, 20, 9, corpo=[620, 1240, 2300]) * np.clip(np.sin(np.pi * np.clip((u - .55) / .35, 0, 1)), 0, 1)
+    q = lambda x: x[:n] / (np.abs(x[:n]).max() + 1e-9)
+    salva('lei', 'lei_pollice_vetro', fade(f32((q(pelle) * .8 + q(stride) * .35) * spinta + q(acqua) * .4), .02, .06), loudness=-24, picco=-4, qualita=6,
+          nota='stazione: il pollice che ti cancella dal vetro (1,1 s)')
+    # il gas che manca: la fiamma sbatte tre volte, un soffio, il vetro che si raffredda
+    r = np.random.default_rng(1310)
+    n = n_of(1.0)
+    fiamma = lp(brown(n, r), 420, 2) * env_points([(0, .5), (.1, 1), (.17, .3), (.27, .9), (.36, .2), (.44, .7), (.6, 0), (1, 0)], n)
+    salva('effetti', 'lanterna_muore', fade(M(1.3, [(f32(fiamma / np.abs(fiamma).max() * .8), 0), (lp(R.fiato(r, False, .5, 0), 1500) * .5, .42),
+          (colpo(r, VETRO, .05) * .12, .78), (colpo(r, VETRO, .04) * .07, 1.02)]), .005, .08), loudness=-27, picco=-5, qualita=5, nota='stazione: la lanterna si spegne')
+    for k in range(2):       # la grata scossa da due mani: mezzo secondo di ferro nei cardini
+        r = np.random.default_rng(1320 + k)
+        t, pezzi = 0.0, []
+        for i in range(5):
+            pezzi += [(colpo(r, [142, 318, 705, 1490], [.09, .07, .04, .02], rumore=.35) * (1 if i % 2 else .7), t), (colpo(r, FERRO, .025) * .35, t + .018)]
+            t += r.uniform(.085, .115)
+        salva('effetti', f'grata_scossa_{k + 1:02d}', fade(M(.75, pezzi), .001, .12), loudness=-17, corto=True, picco=-1.5, qualita=5, nota='stazione: lei scuote la grata')
+
+
+def ricordo():
+    """«L'acqua ricorda» (piscina, una volta sola): la festa di allora sentita da sotto il pelo, e una risata che non c'è più sotto."""
+    from genera_lei import gola, tratto
+    from genera_musica import basso, cassa, maracas, organo
+    r = np.random.default_rng(1400)
+    B = 60 / 96
+    L = 16 * B                                      # quattro battute: dieci secondi
+    n = n_of(L + 1.5)
+    musica, gente = np.zeros(n), np.zeros(n)
+    # l'organetto gira attorno al quinto grado e non torna mai a casa: niente do in fondo
+    for t, d, m in ((0, 1, 67), (1, .5, 71), (1.5, .5, 74), (2, 1.5, 76), (4, 1, 74), (5, .5, 71), (5.5, .5, 69), (6, 1.5, 71),
+                    (8, 1, 69), (9, .5, 71), (9.5, .5, 74), (10, 1.5, 77), (12, 1, 76), (13, .5, 74), (13.5, .5, 71), (14, 1.6, 74)):
+        mix_into(musica, organo(r, R.hz(m), d * B * .92, .5), n_of(t * B))
+    for b in range(16):
+        mix_into(musica, basso(r, R.hz((43, 50)[b % 2] + (0, 0, 2, 0)[b // 4]), B * .8, .9), n_of(b * B))
+        if b % 2 == 0:
+            mix_into(musica, cassa(r, .8), n_of(b * B))
+        mix_into(musica, maracas(r, .3), n_of((b + .5) * B))
+
+    def grido(f0, forma, d, h):
+        """Un bambino che chiama da lontano: vocali e basta, nessuna parola."""
+        k = n_of(d)
+        g = gola(r, d, env_points([(0, f0 * .9), (d * .3, f0 * 1.12), (d, f0 * forma)], k), jitter=.015, shimmer=.06, sotto=0, aspira=.12)[:k]
+        v = tratto(r, g, [(820 * h, 4, 1), (1500 * h, 5, .7), (3400, 6, .2)], moto=.08, velocita=4)[:k]
+        return f32(v / (np.abs(v).max() + 1e-9) * np.sin(np.pi * np.linspace(0, 1, k) ** .6))
+    for t in np.sort(r.uniform(0, L, 30)):
+        mix_into(gente, grido(r.uniform(330, 560), r.uniform(.7, 1.15), r.uniform(.14, .55), r.uniform(.8, 1.25)), n_of(t), r.uniform(.12, .5))
+    for t in (.9, 4.2, 6.9):                        # (tre che ridono insieme)
+        for _ in range(3):
+            q, f0 = r.uniform(.12, .16), r.uniform(380, 520)
+            for i in range(r.integers(4, 7)):
+                mix_into(gente, grido(f0 * (1.15 - .05 * i), .85, .1, 1), n_of(t + i * q + r.uniform(0, .03)), .35)
+    tuffi = np.zeros(n)
+    for t, g in ((2.6, 1), (5.6, .7), (8.3, .9)):   # da sotto un tuffo è un tonfo e poi le bolle che salgono
+        mix_into(tuffi, colpo(r, [58, 92, 147], [.22, .15, .1], rumore=.3), n_of(t), g)
+        mix_into(tuffi, bolle(r, 1.1, 40, 240, 900), n_of(t + .05), g * .5)
+    un = lambda x: x / (np.sqrt((x ** 2).mean()) + 1e-9)
+    # l'acqua si mangia gli acuti, e di più quando il pelo si muove
+    sopra = un(musica) * .8 + un(gente)
+    moto = smooth_noise(n, 1.3, r)
+    sotto = tv_biquad(tv_biquad(f32(sopra), 'lowpass', 620 * 2 ** (.45 * moto), 1.0), 'lowpass', 900 * 2 ** (.3 * moto), .7)
+    x = un(sotto) + un(lp(sopra, 1900, 1)) * .10 + un(tuffi) * .55
+    giro = f32(x[:n_of(L)].copy())
+    giro[:n - n_of(L)] += x[n_of(L):]               # (le code rientrano dall'inizio: la musica resta a tempo)
+    salva('bambini', 'ricordo_festa_loop', giro, loudness=-23, picco=-4, qualita=5, nota='piscina, «l\'acqua ricorda»: la festa da sotto il pelo (10 s)')
+    # la risata: una sola gola, asciutta, senza acqua né stanza
+    r = np.random.default_rng(1410)
+    y, t = np.zeros(n_of(1.7)), .02
+    for i in range(5):
+        d = .10 if i < 4 else .19
+        k = n_of(d + .05)
+        f = 415 * (1.04, 1.17, 1.10, 1.0, .88)[i]
+        g = gola(r, d + .05, env_points([(0, f * 1.1), (d * .35, f), (d + .05, f * .84)], k), jitter=.025, shimmer=.1, sotto=0, aspira=.35)[:k]
+        v = tratto(r, g, [(700, 4, 1), (1650, 5, .6), (3500, 6, .25)], moto=.05, velocita=3)[:k]
+        mix_into(y, bp(white(n_of(.05), r), 1100, 5200, 1) * env_ad(n_of(.05), .012, .04), n_of(t), .16)
+        mix_into(y, f32(v / np.abs(v).max() * env_points([(0, 0), (.014, 1), (d * .5, .75), (d + .05, 0)], k)), n_of(t + .02), (.75, 1, .9, .7, .55)[i])
+        t += .152 + .012 * i
+    mix_into(y, R.fiato(r, True, .4, 0), n_of(t + .1), .12)
+    salva('bambini', 'ricordo_risata', y, loudness=-24, corto=True, picco=-4, qualita=6, nota='piscina, «l\'acqua ricorda»: una risata alle spalle, fuori dall\'acqua')
+
+
+def ombra_rubata():
+    """Il teatro d'ombre: il telo bagnato che si tende da dietro, la mano che porta via l'ombra, l'ombra che ricade."""
+    un = lambda x: x / (np.abs(x).max() + 1e-9)
+    r = np.random.default_rng(1500)
+    n = n_of(2.2)
+    u = np.linspace(0, 1, n)
+    tira = u ** 1.6 * np.clip((1 - u) / .12, 0, 1)                    # (cresce, e si ferma: resta teso)
+    fibre = attrito(r, 2.2, 75, 165, 7, 3.0, corpo=[110, 260, 540])[:n]
+    peso = tv_biquad(brown(n, r), 'bandpass', 90 + 170 * u, 1.4)
+    acqua = tv_biquad(pink(n, r), 'bandpass', 500 + 900 * u, 1.0) * (.5 + .5 * np.clip(smooth_noise(n, 5, r), 0, 1))
+    x = f32(un(fibre) * .8 * tira + un(peso) * .6 * np.sin(np.pi * u) ** .6 + un(acqua) * .28 * tira)
+    y = np.zeros(n_of(2.5))
+    mix_into(y, x, 0)
+    for t in (1.35, 1.8, 1.96, 2.2):                                  # (strizzata, gocciola)
+        mix_into(y, bollicina(r, r.uniform(500, 1100), .02), n_of(t), .10)
+    salva('lei', 'lei_tela_tende', fade(y, .15, .1), loudness=-28, picco=-5, qualita=6, nota='teatro d\'ombre: il telo bagnato che si tende (2,2 s)')
+    r = np.random.default_rng(1510)
+    n = n_of(1.25)
+    corre = env_points([(0, 0), (.16, .12), (.24, 1), (.7, .75), (1.05, .5), (1.25, 0)], n)
+    vento = tv_biquad(pink(n, r), 'bandpass', env_points([(0, 300), (.24, 1700), (1.25, 260)], n), 1.2) * corre
+    trascina = attrito(r, 1.25, 260, 95, 8, 8, corpo=[130, 310, 640])[:n] * corre
+    x = M(1.3, [(f32(un(vento) * .8 + un(trascina) * .7), 0), (un(R.mano_bagnata(r)) * .8, .02),
+                (colpo(r, [54, 101, 163], [.3, .2, .1], rumore=.2) * 1.3, .2), (un(COSE['stoffa_flop'][4](r)) * .7, .85)])
+    salva('lei', 'lei_ombra_strappa', fade(x[:n_of(1.28)], .002, .12), loudness=-15, picco=-1.5, qualita=6, nota='teatro d\'ombre: la mano si chiude e porta via l\'ombra (1,3 s)')
+    r = np.random.default_rng(1520)
+    n = n_of(.5)
+    aria = lp(pink(n, r), 700, 2) * np.linspace(0, 1, n) ** 2
+    x = M(1.3, [(un(aria) * .25, 0), (lp(brown(n_of(.35), r), 210, 2) * env_ad(n_of(.35), .02, .22) * 1.0, .48), (un(fruscio(r, .5, 300, 1800, 1, 20)) * .22, .5),
+                (colpo(r, [73, 121], [.10, .07], rumore=0, scatto=.012) * .35, .49)])
+    salva('effetti', 'ombra_ricade', fade(x, .02, .15), loudness=-27, picco=-5, qualita=6, nota='teatro d\'ombre: l\'ombra che ti ricade addosso, senza peso (il tocco a 0,5 s)')
+
+
+def menu_gocce():
+    """Il titolo: premere una voce (una goccia grossa che entra, subito) e fermarsi su Esci (una goccia giù per lo scarico)."""
+    r = np.random.default_rng(1600)
+    x = M(.75, [(bollicina(r, 330, .055, rise=.9), 0), (bp(white(n_of(.03), r), 700, 4200, 1) * env_ad(n_of(.03), .001, .02) * .5, 0),
+                (colpo(r, [98, 196], [.09, .05], rumore=.1) * .5, .001), (bollicina(r, 720, .022), .11) , (bollicina(r, 980, .014) * .5, .19)])
+    salva('interfaccia', 'ui_goccia_premi', fade(mono(reverb(x, ir_piccola(), wet=.12)), .0005, .15), loudness=-24, corto=True, picco=-3, qualita=6, nota='titolo: premere una voce')
+    r = np.random.default_rng(1610)
+    x = M(1.2, [(bollicina(r, 250, .07, rise=-.5), 0), (bp(white(n_of(.02), r), 400, 2000, 1) * env_ad(n_of(.02), .001, .015) * .3, 0),
+                (bollicina(r, 190, .05, rise=-.4) * .4, .23), (bollicina(r, 160, .05, rise=-.3) * .18, .42)])
+    salva('interfaccia', 'ui_goccia_esci', fade(lp(mono(reverb(x, ir_piccola(), wet=.35)), 1600, 1), .0005, .2), loudness=-28, corto=True, picco=-5, qualita=6, nota='titolo: fermarsi su Esci')
+
+
+def affondo():
+    """Il nero in cui entra la sala (AffondoNero, squadra menu): il gioco è fermo, quindi un file solo già montato. L'acqua si chiude
+    sopra la testa, le bolle salgono, il cuore rallenta. Deve sentirsi anche da un portatile: il cuore ha una seconda voce sopra i 150 Hz."""
+    from comune import AUDIO
+    from lib_audio import read_audio
+    un = lambda x: x / (np.abs(x).max() + 1e-9)
+    leggi = lambda f: mono(read_audio(f'{AUDIO}/giocatore/{f}.ogg', 1)).astype(float)
+    r = np.random.default_rng(1700)
+    n = n_of(20.0)
+    t = t_axis(n)
+    y = np.zeros(n)
+    # il tuffo: subito e chiaro, poi gli acuti se ne vanno in mezzo secondo
+    tuffo = np.pad(un(trim_silence(f32(leggi('tuffo')), -40, 0)), (0, n_of(1.0)))
+    k = np.clip(np.arange(len(tuffo)) / n_of(.5), 0, 1)
+    mix_into(y, tuffo * (1 - k) + un(lp(f32(tuffo), 420, 2)) * k * .8, 0, .95)
+    mix_into(y, colpo(r, [52, 97, 160], [.5, .35, .2], rumore=.2), n_of(.05), .6)
+    # le bolle: fitte appena sotto, poi sempre più rade e più alte sopra la testa
+    a = .3
+    while a < 11:
+        mix_into(y, bollicina(r, r.uniform(230, 520) * (1 + a / 14), r.uniform(.018, .05), rise=.7), n_of(a), .30 * np.exp(-a / 5) * r.uniform(.4, 1))
+        a += r.exponential(.045 + a * .045)
+    # la massa d'acqua addosso
+    massa = tv_biquad(brown(n, r), 'lowpass', 150 + 130 * np.exp(-t / 2.5), .8)
+    y += un(massa) * .20 * np.clip(t / 1.2, 0, 1) * (.85 + .15 * np.sin(2 * np.pi * t / 10.7))
+    # il cuore, che rallenta e si allontana
+    a, passo, i = 1.25, .95, 0
+    while a < 18.5:
+        b = un(leggi(f'cuore_battito_{i % 5 + 1:02d}'))
+        sopra = un(bp(np.tanh(b * 5), 170, 520, 1))
+        mix_into(y, b * .55 + sopra * .28, n_of(a), max(.5, 1 - i * .04))
+        a += passo
+        passo = min(passo * 1.04, 1.6)
+        i += 1
+    salva('interfaccia', 'affondo_nero', fade(f32(y), .001, 2.5), loudness=-22, picco=-3, qualita=5, nota='il nero in cui entra la sala: l\'acqua che si chiude, le bolle, il cuore che rallenta (20 s, già montato)')
+
+
 def conta_giusta():
     """Nel deposito, dopo lo show: l'ultima nota della conta è quella che le hai insegnato tu, intera."""
     r = np.random.default_rng(778)
@@ -429,7 +598,7 @@ if __name__ == '__main__':
                 y = fade(trim_silence(f32(y), -58, .03), .001, .03)
             n = nome if quanti == 1 else f'{nome}_{k + 1:02d}'
             salva(cartella, n, y, loudness=l, corto=bool(corto), picco=-1.5, qualita=5)
-    for f in (ninna_che_arriva, show_tre_voci, conta_di_lei, conta_giusta, rapide, ninna, visita):
+    for f in (ninna_che_arriva, show_tre_voci, conta_di_lei, conta_giusta, rapide, stazione, ricordo, ombra_rubata, menu_gocce, affondo, ninna, visita):
         if (not solo or f.__name__ in solo) and f is not visita:
             f()
     p = QUI + '/altezze.json'

@@ -12,8 +12,8 @@ var mat: ShaderMaterial
 ## I centri degli oblò all'altezza degli occhi (nel mondo).
 var centri := PackedVector3Array()
 var disegnato := false
-## Il viso disegnato col dito (spento nella 0.7.0: da guardare negli scatti prima di metterlo).
-var col_dito := false
+## Il viso disegnato col dito, una volta per partita.
+var col_dito := true
 
 var _img: Image
 var _tex: ImageTexture

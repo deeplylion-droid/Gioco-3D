@@ -37,7 +37,7 @@ var _riga: Array[Node3D] = []
 
 
 static func risorse() -> PackedStringArray:
-	var out := PackedStringArray([SCENA, "res://assets/rapide/roccia_rapide.glb", "res://assets/rapide/fenicottero.glb", "res://assets/rapide/alture.png", "res://assets/rapide/collisioni_rapide.scn", "res://scenes/creature/bambino_agnello.tscn",
+	var out := PackedStringArray([SCENA, "res://assets/rapide/roccia_rapide.glb", "res://assets/rapide/fenicottero.glb", "res://assets/rapide/alture.png", "res://assets/rapide/collisioni_rapide.scn", "res://assets/rapide/uccelli_nastro_loop.ogg", "res://assets/storia_disegni/disegno_r2.jpg", "res://scenes/creature/bambino_agnello.tscn",
 			"res://assets/fiume_lento/mat_cemento.tres"])
 	for m in MODELLI:
 		out.append(GIUNGLA % m)
@@ -49,6 +49,9 @@ static func risorse() -> PackedStringArray:
 
 func _ready() -> void:
 	AttesaZone.non_pronta(ZONA)
+	# (le prove che riguardano solo il fiume le spengono: Engine.set_meta(&"senza_rapide", true))
+	if Engine.has_meta(&"senza_rapide"):
+		attive = false
 	if not attive:
 		AttesaZone.pronta(ZONA)
 		return
@@ -85,6 +88,8 @@ func _porte() -> void:
 	porta_l1.aperta.connect(func() -> void:
 		_riga_d_oro(false))
 	_riga_d_oro(true)
+	# il foglio accanto alla porta: si salta di sasso in sasso, il pavimento è rosso; poi in barca, e la medusa che spinge
+	_foglio("FoglioEntrata", "res://assets/storia_disegni/disegno_r1.jpg", Vector3(9.1, -5.425 + 1.28, 53.745), -90.0, 1.28)
 	# la rampa F2 è murata: la paratia della nave, calata
 	var p := (load(GIUNGLA % "paratia") as PackedScene).instantiate() as Node3D
 	p.name = "ParatiaF2"
@@ -92,6 +97,16 @@ func _porte() -> void:
 	p.scale = Vector3(2.60 / 3.4, 1.0, 0.55)
 	p.position = Vector3(7.8, -5.425, 51.80)
 	_corpo(p, Vector3(2.6, 2.62, 0.24), Vector3(7.8, -5.425 + 1.31, 51.80))
+
+
+func _foglio(nome: String, quale: String, dove: Vector3, gradi: float, alto: float) -> void:
+	var f := DisegnoBambino.new()
+	f.name = nome
+	f.disegno = load(quale)
+	f.altezza = alto
+	f.position = dove
+	f.rotation_degrees.y = gradi
+	add_child(f)
 
 
 func _corpo(_n: Node, misura: Vector3, pos: Vector3) -> void:
@@ -120,10 +135,11 @@ func _porta(nome: String, soglia: Vector3, verso: float, zona: StringName) -> Po
 		_scatola(n, q[0], q[1], telaio, "Telaio")
 	var anta := _scatola(n, Vector3(0.055, PORTA.y - 0.09, PORTA.x - 0.13), Vector3(0, (PORTA.y - 0.09) * 0.5 + 0.025, 0), ferro, "Anta")
 	for y in [-0.62, 0.0, 0.62]:
-		_scatola(anta, Vector3(0.075, 0.07, PORTA.x - 0.16), Vector3(0, y, 0), telaio, "Costa")
+		for lato in [-1.0, 1.0]:
+			_scatola(anta, Vector3(0.010, 0.07, PORTA.x - 0.50), Vector3(lato * 0.0338, y, 0.08), telaio, "Costa")
 	var barra := _scatola(anta, Vector3(0.05, 0.05, 0.72), Vector3(-0.085 * verso, -0.06, 0), telaio, "Barra")
 	for z in [-0.30, 0.30]:
-		_scatola(anta, Vector3(0.06, 0.05, 0.05), Vector3(-0.055 * verso, -0.06, z), telaio, "Attacco")
+		_scatola(anta, Vector3(0.06, 0.05, 0.05), Vector3(-0.0600 * verso, -0.06, z), telaio, "Attacco")
 	barra.name = "Maniglione"
 	var cardine := Marker3D.new()
 	cardine.name = "Cardine"

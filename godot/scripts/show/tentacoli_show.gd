@@ -4,7 +4,7 @@ extends Node3D
 ## abbracciano. Si srotolano quando li posa e si riallungano quando se li riprende.
 
 const LATI := 7
-const PUNTI := 18
+const PUNTI := 26
 const PER_GOMMONE := 2
 
 var zona: Node3D
@@ -57,15 +57,23 @@ func _strada(i: int, n: int) -> PackedVector3Array:
 	var fuori := (-lato).rotated(Vector3.UP, ang)
 	var anello := c + fuori * GommoneShow.R
 	var pelo := ReteShow.PELO
+	var qui := 1.0 if n == 0 else -1.0
 	var chiave := PackedVector3Array([
-		Vector3(da.x, pelo - 0.95, da.z) + perp * 0.35 * (1.0 if n == 0 else -1.0),
-		Vector3(da.x, pelo - 0.85, da.z).lerp(anello, 0.45) + Vector3.DOWN * 0.75 + perp * 0.25 * sin(t * 0.9 + n * 2.0),
-		anello + fuori * 0.62 + Vector3.UP * -0.30,
-		anello + fuori * 0.30 + Vector3.UP * 0.38,
-		anello + Vector3.UP * 0.56,
-		anello - fuori * 0.32 + Vector3.UP * 0.36,
-		anello - fuori * 0.36 + Vector3.UP * 0.12,
+		_largo(Vector3(da.x, pelo - 0.95, da.z) + perp * 0.35 * qui),
+		_largo(Vector3(da.x, pelo - 0.85, da.z).lerp(anello, 0.45) + Vector3.DOWN * 0.75 + perp * 0.25 * sin(t * 0.9 + n * 2.0)),
+		anello + fuori * 0.66 + Vector3.UP * -0.34,
 	])
+	# poi segue il tondo del tubolare, appoggiato: da fuori, sopra, fino a chiudersi dentro
+	# (nelle coordinate del gommone: lui dondola e pende, il tentacolo gli resta addosso)
+	var gt: Transform3D = g.corpo.transform
+	var dir := gt.basis.inverse() * fuori
+	dir = Vector3(dir.x, 0, dir.z).normalized()
+	var cuore := gt * (dir * GommoneShow.R + Vector3.UP * GommoneShow.T)
+	var alto := gt.basis.y
+	dir = gt.basis * dir
+	for k in 7:
+		var a := deg_to_rad(lerpf(-28.0, 146.0, k / 6.0))
+		chiave.append(cuore + (dir * cos(a) + alto * sin(a)) * (GommoneShow.T + lerpf(0.075, 0.05, k / 6.0)))
 	var curva := Curve3D.new()
 	for k in chiave.size():
 		var prima := chiave[maxi(k - 1, 0)]
@@ -77,6 +85,15 @@ func _strada(i: int, n: int) -> PackedVector3Array:
 	for k in PUNTI + 1:
 		out.append(curva.sample_baked(lungo * k / PUNTI, true))
 	return out
+
+
+## Lontano dall'isola e dalla sua scaletta: mai a meno di 2,75 m dal centro.
+static func _largo(q: Vector3) -> Vector3:
+	var r := Vector2(q.x, q.z)
+	if r.length() >= 2.75 or r.length() < 0.01:
+		return q
+	r = r.normalized() * 2.75
+	return Vector3(r.x, q.y, r.y)
 
 
 func _tubo(im: ImmediateMesh, p: PackedVector3Array) -> void:

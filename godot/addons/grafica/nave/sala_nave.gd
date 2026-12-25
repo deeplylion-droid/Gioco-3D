@@ -18,6 +18,10 @@ const PROFONDO := 1.6
 const STRISCE := 320
 const SCHIZZI := 40
 const FORZA := 0.35
+const CUPOLA_R := 18.35
+const OMBRA_S := 2.6
+const OMBRA_LAMPI := [0.42, 1.24, 2.05]
+const OMBRA_DA := -PI * 0.5 + 0.25
 const FORZA_AL_BUIO := 0.65
 
 const OBLO := preload("res://addons/grafica/nave/oblo_mare.gdshader")
@@ -30,6 +34,7 @@ const CERCHI := preload("res://addons/grafica/nave/cerchi_pioggia.gdshader")
 var sala: Node3D
 var zona: ZonaNave
 var onda: OndaSala
+var fascio: Fascio
 ## La condensa sugli oblò (vetri_appannati.gd): si pulisce col palmo o col getto.
 var vetri: Node3D
 var _pioggia: MultiMeshInstance3D
@@ -39,6 +44,10 @@ var _spruzzi: MultiMeshInstance3D
 var _nebbie: Array[FogVolume] = []
 var _giu := Vector3.ZERO
 var _tocco := 0.0
+var _ombra: MeshInstance3D
+var _ombra_t := 0.0
+var _alto_t := 0.0             # -1: è già successo
+var _fermo_in := Vector3.ZERO
 var _fogli: Array[MeshInstance3D] = []
 var _chiusi := false
 var _fossa: LeiSbuca
@@ -48,10 +57,11 @@ func _ready() -> void:
 	_oblo()
 	_colonne()
 	_teli()
+	_vive()
 	onda = OndaSala.new()
 	onda.sala = sala
 	add_child(onda)
-	_aggancia_fossa.call_deferred()
+	_agganci.call_deferred()
 	zona = ZonaNave.crea(&"sala", Vector3(0, 7.5, -2.0), Vector3(41, 21, 45), FORZA, 0.5)
 	if GameState.luci == GameState.Luci.BLACKOUT:
 		zona.forza = FORZA_AL_BUIO
@@ -91,11 +101,11 @@ static func campioni() -> Array[Node3D]:
 	var out: Array[Node3D] = []
 	var q := QuadMesh.new()
 	var piano := PlaneMesh.new()
-	for f in ["pioggia_buco", "velo_pioggia", "cerchi_pioggia", "spruzzi_pioggia", "aria_vicina", "fiato", "perle", "oblo_mare", "lama_onda", "fascio"]:
+	for f in ["pioggia_buco", "velo_pioggia", "cerchi_pioggia", "spruzzi_pioggia", "aria_vicina", "fiato", "perle", "oblo_mare", "lama_onda", "cosa_fuori", "velo_muro", "fascio"]:
 		var m := ShaderMaterial.new()
 		m.shader = load("res://addons/grafica/nave/%s.gdshader" % f)
 		var g: GeometryInstance3D
-		if f in ["oblo_mare", "fascio", "lama_onda"]:
+		if f in ["oblo_mare", "fascio", "lama_onda", "cosa_fuori", "velo_muro"]:
 			g = MeshInstance3D.new()
 			(g as MeshInstance3D).mesh = Fascio.cono(1.0, 0.4) if f == "fascio" else (piano if f == "lama_onda" else q)
 		else:
@@ -146,25 +156,89 @@ func _oblo() -> void:
 	o.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 
 
-## L'ombra sulla cupola, una volta sola per partita: un lampo dall'alto stampa sul fondo della piscina la gabbia dei
-## costoloni, e fra i costoloni nove nastri larghi un metro che abbracciano tutta la cupola. Chi alza la testa vede buio.
-## La chiama il Regista (o jilly-mente) col giocatore nella piscina; falso se è già successa o se non si può.
+## L'ombra sulla cupola, una volta sola per partita: per due secondi e mezzo qualcosa striscia fuori dal vetro, da una parte
+## all'altra. Dentro si vede solo la sua ombra, fra quelle dei costoloni: un corpo e nove nastri larghi due metri e mezzo. Tre
+## lampi, e a ogni lampo è più avanti. Chi alza la testa vede buio; la bambola nella vasca la segue con l'occhio.
+## Parte da sé: prima del blackout, col giocatore nella piscina, fermo da 2 s con lo sguardo sopra i 35 gradi. Falso se è già
+## successa o se non si può.
 func ombra_sulla_cupola() -> bool:
-	if Regista.visto(&"sala_ombra_cupola") or not Nave.attiva or not Regista.chiedi(&"sala_ombra_cupola"):
+	if not Nave.attiva or _ombra:
 		return false
-	var o := _cosa_fuori()
-	add_child(o)
-	Nave.svela(o, 0.14)
-	Nave.fulmine(1.3, 0.6, false)
-	Regista.fatto(&"sala_ombra_cupola", 2)
-	get_tree().create_timer(1.0, false).timeout.connect(o.queue_free)
+	for b in get_tree().root.find_children("*", "BambolaAlleSpalle", true, false):
+		if int(b.get(&"stato")) != 0:   # BambolaAlleSpalle.FERMA: una cosa alla volta
+			return false
+	if not _tocca_a(&"ombra_cupola"):
+		return false
+	_ombra = _cosa_fuori()
+	add_child(_ombra)
+	_ombra_t = 0.0
+	var b := _bambola()
+	if b and b.has_method(&"segui_con_la_testa"):
+		b.call(&"segui_con_la_testa", 1.0, 0.35)
 	return true
+
+
+## Strisciando da ovest a est sopra il vetro, in tre strattoni: si raccoglie, si allunga, si ferma un momento, e ogni volta gira
+## un poco. [param k] da 0 a 1. Anche per gli scatti, su un'ombra qualsiasi.
+static func striscia(o: MeshInstance3D, k: float) -> void:
+	var p := k * 3.0
+	var n := minf(floorf(p), 2.0)
+	var f := p - n
+	var passo := (n + smoothstep(0.30, 0.95, f)) / 3.0
+	o.rotation.z = lerpf(1.2, -1.0, passo)
+	o.rotation.y = 0.55 * sin(passo * 4.0) + 0.10 * sin(k * 9.0)
+	o.rotation.x = 0.16 * sin(passo * TAU)
+	var m := o.material_override as ShaderMaterial
+	m.set_shader_parameter("t", k * OMBRA_S)
+	m.set_shader_parameter("tira", sin(PI * clampf(f / 0.75, 0.0, 1.0)))
+
+
+func _muovi_ombra(delta: float) -> void:
+	if _ombra == null:
+		return
+	var prima := _ombra_t
+	_ombra_t += delta * Nave.ritmo
+	# Tre lampi lunghi dalla stessa parte, uno a ogni strattone: ogni volta è più avanti. Con la luna sola non si vedrebbe.
+	for i in OMBRA_LAMPI.size():
+		if prima < OMBRA_LAMPI[i] and _ombra_t >= OMBRA_LAMPI[i]:
+			Nave.fulmine([0.8, 1.2, 0.9][i], 0.7 if i == 2 else -1.0, false, OMBRA_DA, deg_to_rad(58.0), 0.2)
+	striscia(_ombra, minf(_ombra_t / OMBRA_S, 1.0))
+	var b := _bambola()
+	if _ombra_t >= OMBRA_S:
+		_ombra.queue_free()
+		_ombra = null
+		if b and b.has_meta(&"guarda_qui"):
+			b.remove_meta(&"guarda_qui")
+	elif b:
+		b.set_meta(&"guarda_qui", _ombra.global_transform * Vector3(0.0, CUPOLA_R, 0.0))
+
+
+func _bambola() -> Node3D:
+	return sala.get_parent().get_node_or_null(^"Vasca/Medusa") as Node3D if sala and sala.get_parent() else null
+
+
+## Quanto a lungo guarda in alto, fermo, da dentro la piscina.
+func _guarda_in_alto(delta: float) -> void:
+	var p := GameState.player
+	var cam := get_viewport().get_camera_3d()
+	if _alto_t < 0.0 or cam == null or p == null or not is_instance_valid(p) or GameState.luci == GameState.Luci.BLACKOUT:
+		return
+	var q: Vector3 = p.global_position
+	var si := q.y < -0.3 and OndaSala.PISCINA.has_point(Vector2(q.x, q.z)) and -cam.global_basis.z.y > sin(deg_to_rad(35.0)) \
+			and q.distance_to(_fermo_in) < 0.12
+	if not si:
+		_fermo_in = q
+		_alto_t = 0.0
+		return
+	_alto_t += delta
+	if _alto_t > 2.0:
+		_alto_t = -1.0 if ombra_sulla_cupola() else 0.0
 
 
 ## Nove nastri stesi fuori dal vetro e un corpo sulla cima: solo ombra, mai visibili.
 static func _cosa_fuori() -> MeshInstance3D:
-	var c := Vector3(0.0, -0.114, -5.0)
-	var r := 18.35
+	var c := Vector3.ZERO
+	var r := CUPOLA_R
 	var st := SurfaceTool.new()
 	st.begin(Mesh.PRIMITIVE_TRIANGLES)
 	for k in 9:
@@ -173,14 +247,18 @@ static func _cosa_fuori() -> MeshInstance3D:
 		for i in 41:
 			var t := i / 40.0
 			var phi := lerpf(0.02, 0.86, t)
-			var th := a0 + 0.55 * sin(t * 3.0 + k * 1.7) + 0.12 * sin(t * 9.0 + k)
-			var w := lerpf(0.85, 0.16, pow(t, 0.8)) * (1.0 + 0.18 * sin(t * 30.0 + k * 2.0))
+			var th := a0 + 0.75 * sin(t * 3.4 + k * 1.7) + 0.2 * sin(t * 9.0 + k)
+			var w := lerpf(1.25, 0.38, pow(t, 0.8)) * (1.0 + 0.18 * sin(t * 30.0 + k * 2.0))
 			var p := c + Vector3(sin(phi) * cos(th), cos(phi), sin(phi) * sin(th)) * r
 			var lato := Vector3(-sin(th), 0.0, cos(th)) * w
 			if i > 0:
-				for v: Vector3 in [prima[0], prima[1], p + lato, prima[0], p + lato, p - lato]:
-					st.add_vertex(v)
+				for v: Array in [[prima[0], t - 0.025], [prima[1], t - 0.025], [p + lato, t], [prima[0], t - 0.025], [p + lato, t], [p - lato, t]]:
+					st.set_normal(lato.normalized())
+					st.set_uv(Vector2(v[1], k / 9.0))
+					st.add_vertex(v[0])
 			prima = [p - lato, p + lato]
+	st.set_normal(Vector3.RIGHT)
+	st.set_uv(Vector2.ZERO)
 	for i in 48:
 		var b0 := TAU * i / 48.0
 		var b1 := TAU * (i + 1) / 48.0
@@ -189,11 +267,13 @@ static func _cosa_fuori() -> MeshInstance3D:
 		st.add_vertex(c + Vector3(cos(b1) * 3.1, r - 0.1, sin(b1) * 2.6))
 	var mi := MeshInstance3D.new()
 	mi.name = "OmbraSullaCupola"
+	mi.position = Vector3(0.0, -0.114, -5.0)   # il centro della sfera della cupola: gira attorno a lì
+	mi.extra_cull_margin = 20.0
 	mi.mesh = st.commit()
 	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY
 	mi.gi_mode = GeometryInstance3D.GI_MODE_DISABLED
-	var m := StandardMaterial3D.new()
-	m.cull_mode = BaseMaterial3D.CULL_DISABLED
+	var m := ShaderMaterial.new()
+	m.shader = preload("res://addons/grafica/nave/cosa_fuori.gdshader")
 	mi.material_override = m
 	return mi
 
@@ -214,23 +294,47 @@ static func trattieni_il_fiato(lei: Node3D, secondi := 6.0) -> bool:
 
 ## Finché la mente di lei non lo comanda da sé: alla fossa, la prima volta che la vedi bene. Nei secondi in cui il mare è
 ## fermo non può prenderti.
-func _aggancia_fossa() -> void:
+func _agganci() -> void:
 	for n in get_tree().root.find_children("*", "LeiSbuca", true, false):
 		var l := n as LeiSbuca
 		l.vista.connect(func():
 			if GameState.luci == GameState.Luci.BLACKOUT and l.medusa and trattieni_il_fiato(l.medusa):
 				_fossa = l)
 		l.spruzzata.connect(Nave.respinta)
-		l.andata_via.connect(_onda_dopo)
+	for n in get_tree().root.find_children("*", "PortoneTorre", true, false):
+		(n as PortoneTorre).aperto.connect(func():
+			if not GameState.is_restoring():
+				_onda_dal_portone())
 
 
-## Lei se n'è andata offesa: poco dopo arriva la grande onda (se il giocatore è ancora in sala, e quando si può).
-func _onda_dopo() -> void:
-	await get_tree().create_timer(14.0, false).timeout
-	for i in 20:
-		if not is_inside_tree() or Nave.zona != zona or Nave.grande_onda():
+## Una meraviglia sola alla volta (Regista: tre minuti fra due nella stessa stanza). Vero: tocca a lei, e il Regista l'ha segnata.
+static func _tocca_a(id: StringName) -> bool:
+	if Regista.has_method(&"chiedi_meraviglia"):
+		return bool(Regista.call(&"chiedi_meraviglia", id))
+	if Regista.visto(id) or not Regista.chiedi(id):
+		return false
+	Regista.fatto(id, 3)
+	return true
+
+
+## Il portone della sala si è aperto: la nave pende, arriva la grande onda (l'unica del capitolo), e il portone è la strada. Se
+## non si può (lei vicina, un'altra meraviglia da poco) riprova ogni 5 s finché il giocatore è in sala; se esce, niente onda.
+func _onda_dal_portone() -> void:
+	await get_tree().create_timer(2.0, false).timeout
+	while is_inside_tree() and Nave.zona == zona:
+		if Nave.puo_grande_onda() and _tocca_a(&"grande_onda"):
+			Nave.grande_onda()
 			return
-		await get_tree().create_timer(2.0, false).timeout
+		await get_tree().create_timer(5.0, false).timeout
+
+
+## Le pulci di mare dove la luce tocca terra, e un cono di luce solo, quello del lampione sulla vasca di lei.
+func _vive() -> void:
+	for z in [[Vector3(10.2, 0.0, -11.8), Vector2(3.0, 3.0)], [Vector3(-11.4, 0.0, -5.0), Vector2(3.0, 1.6)]]:
+		add_child(PulciDiMare.crea(z[0], z[1]))
+	var lampione := sala.find_child("luce_lampione", true, false) as SpotLight3D if sala else null
+	if lampione:
+		fascio = Fascio.metti(lampione, 5.0, 1.5, 0.07)
 
 
 ## I due teli con la mascotte, appesi coi cavi alla trave a 10,9 m: pendono coi cavi, il faretto e la sua luce.
@@ -299,6 +403,8 @@ func _multi(mesh: Mesh, shader: Shader, quante: int, coi_dati: bool) -> MultiMes
 	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	mi.gi_mode = GeometryInstance3D.GI_MODE_DISABLED
 	mi.custom_aabb = AABB(Vector3(-15, -2.5, -18), Vector3(25, 21, 26))
+	if shader == PIOGGIA:
+		Strati.metti(mi, Tempesta.STRATO_NO_LAMPO)   # la luna la accendeva tutta: bacchette azzurre contro il nero
 	add_child(mi)
 	return mi
 
@@ -313,7 +419,10 @@ func _process(delta: float) -> void:
 			_fossa.in_vista_t = 0.0
 		else:
 			_fossa = null
-	var lampeggia: bool = Nave.lampo_adesso > 0.003
+	_guarda_in_alto(delta)
+	_muovi_ombra(delta)
+	# (con la regia della luce anche la luna entra solo dalla cupola: passando dal soffitto schiariva i muri ovest e sud)
+	var lampeggia: bool = Nave.lampo_adesso > 0.003 or RegiaLuce.attiva
 	if lampeggia != _chiusi:
 		_chiusi = lampeggia
 		for p in _fogli:
@@ -321,9 +430,9 @@ func _process(delta: float) -> void:
 	var piove := Nave.pioggia_dentro and Nave.pioggia > 0.0
 	_pioggia.visible = piove
 	_cerchi.visible = piove
-	_velo.visible = piove
 	_spruzzi.visible = piove
 	var chiara: float = clampf(Nave.lampo_adesso * 1.5, 0.0, 1.0)
+	_velo.visible = piove and (chiara > 0.0 or Nave.in_onda() or Nave.richiamo_quanto > 0.0)   # (se no è nero: niente da disegnare)
 	for f in _nebbie:
 		f.visible = piove and chiara > 0.02   # in calma niente nebbia: sembrava una tenda
 		if f.visible:

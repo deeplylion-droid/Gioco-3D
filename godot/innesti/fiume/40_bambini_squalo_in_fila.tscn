@@ -1,0 +1,6 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/creature/zone/bagnino_in_fila.gd" id="1"]
+
+[node name="BagninoInFila" type="Node3D"]
+script = ExtResource("1")

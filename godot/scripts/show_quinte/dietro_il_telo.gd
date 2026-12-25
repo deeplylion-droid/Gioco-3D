@@ -65,9 +65,9 @@ func costruisci() -> void:
 	_luce = OmniLight3D.new()
 	_luce.name = "LuceTeglia"
 	_luce.light_color = Color(1.0, 0.34, 0.52)
-	_luce.light_energy = 3.2
-	_luce.omni_range = 6.5
-	_luce.omni_attenuation = 1.1
+	_luce.light_energy = 5.0
+	_luce.omni_range = 9.5
+	_luce.omni_attenuation = 0.9
 	_luce.shadow_enabled = false
 	_luce.position = c + Vector3(0.0, 0.45, 0.15)
 	_luce.set_meta(&"risveglio_ignora", true)
@@ -102,7 +102,11 @@ func _orme() -> void:
 		mi.multimesh = mm
 		var m := StandardMaterial3D.new()
 		m.albedo_texture = sx if lato == 0 else dx
-		m.albedo_color = Color(0.05, 0.035, 0.03, 0.85)
+		# (è la sua acqua, quella della teglia: rosa, e un filo accesa. Dice da che parte si va)
+		m.albedo_color = Color(0.55, 0.10, 0.24, 0.9)
+		m.emission_enabled = true
+		m.emission = Color(1.0, 0.20, 0.42)
+		m.emission_energy_multiplier = 0.22
 		m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 		m.roughness = 0.05
 		m.metallic_specular = 0.9

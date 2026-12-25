@@ -12,7 +12,7 @@ signal tappa(nome: StringName)
 ## Dove si va avanti: [nome, centro (R), raggio, quota del sole]. In ordine; una tappa vale anche per quelle prima.
 const TAPPE := [
 	[&"ingresso", Vector3(0.6, 0, 0), 1.6, 5.0], [&"pedana", Vector3(9.6, 0.6, 1.2), 2.6, 4.2], [&"passata_a", Vector3(19.3, -0.1, -1.7), 1.2, 3.2],
-	[&"r5", Vector3(21.6, -0.2, -3.6), 1.3, 3.2], [&"bivio", Vector3(31.5, -0.5, -0.1), 1.9, 1.8], [&"meta", Vector3(35.0, 0.0, 9.0), 4.6, 1.3],
+	[&"r5", Vector3(21.6, -0.2, -3.6), 1.3, 3.2], [&"bivio", Vector3(31.5, -0.5, -0.1), 1.9, 1.8], [&"meta", Vector3(35.0, 0.0, 9.0), 4.6, 0.95],
 	[&"gola", Vector3(35.8, -0.9, 17.4), 1.7, 0.6], [&"gomito", Vector3(31.0, -1.8, 24.2), 1.7, 0.1], [&"fondo", Vector3(21.6, -2.7, 27.0), 1.8, 0.1]]
 ## Le ripartenze: [ordine, dove si riparte (R), verso dove si guarda, quanto è grande l'area]. Ordini 81-87 (col ×10 del regista).
 const RIPARTENZE := [
@@ -42,9 +42,16 @@ var fenicotteri: FenicotteriRapide
 var agnellino: AgnellinoRapide
 var gola: GolaRapide
 var giro: GiroRapide
+var orma: LezioneOrma
+var lampi: LampiRapide
+var scaglie: ScaglieRapide
+var tubo: TuboRapide
+var nastro: NastroRapide
 var _t_pedana := 0.0
 var _grado: StringName = &""
 var _in_acqua := 0.0
+var _disturba := false
+var _specchio_ora: AcquaDiLei
 var _attesa := 4.0
 
 
@@ -55,7 +62,11 @@ func _ready() -> void:
 	add_child(guscio)
 	add_child(LuciRapide.zona())
 	RegiaLuce.imposta_stato(&"rapide", &"viva", 0.0)
-	for f: Callable in [guscio._materiali, guscio._roccia, guscio._corpo, guscio._tela, guscio._acqua, guscio._pedana, guscio._soffitto, _acque]:
+	# il sole e tutto quello che pende seguono la nave; il Regista sa dove si è (notte e giro sono un copione: non mette niente)
+	var volume := AABB(Vector3(0.4, -7.0, -11.6), Vector3(46.0, 17.0, 44.5))
+	add_child(ZonaNave.crea(&"rapide", volume.get_center(), volume.size, 0.45, 0.6))
+	add_child(ZonaRegista.crea(&"rapide", volume.get_center(), volume.size))
+	for f: Callable in [guscio._materiali, guscio._roccia, guscio._corpo, guscio._tela, guscio._acqua, guscio._pedana, guscio._soffitto, guscio._foglio, _acque]:
 		await f.call()
 		await respiro()
 	await get_tree().physics_frame
@@ -77,17 +88,27 @@ func _ready() -> void:
 	add_child(lezione)
 	lezione.prepara(self)
 	await respiro()
+	orma = LezioneOrma.new()
+	orma.name = "LezioneOrma"
+	add_child(orma)
+	orma.prepara(self)
+	await respiro()
 	traghetto = TraghettoRapide.new()
 	fenicotteri = FenicotteriRapide.new()
 	agnellino = AgnellinoRapide.new()
 	gola = GolaRapide.new()
 	giro = GiroRapide.new()
-	for q in [[traghetto, "Traghetto"], [fenicotteri, "Fenicotteri"], [agnellino, "Agnellino"], [gola, "Gola"], [giro, "Giro"]]:
+	lampi = LampiRapide.new()
+	scaglie = ScaglieRapide.new()
+	tubo = TuboRapide.new()
+	nastro = NastroRapide.new()
+	for q in [[traghetto, "Traghetto"], [fenicotteri, "Fenicotteri"], [agnellino, "Agnellino"], [gola, "Gola"], [giro, "Giro"], [lampi, "Lampi"], [scaglie, "Scaglie"], [tubo, "Tubo"], [nastro, "NastroUccelli"]]:
 		(q[0] as Node).name = q[1]
 		add_child(q[0])
 		await q[0].call(&"prepara", self)
 		await respiro()
 	_ripartenze()
+	Lei.mappa(&"rapide", specchi, asciutti(), CervelloLei.Tipo.MANO)
 	pronta.emit()
 
 
@@ -132,7 +153,7 @@ func _ripartenze() -> void:
 
 
 func save_state() -> Dictionary:
-	return {"progresso": progresso, "sole": sole.quota if sole else 5.0, "notte": sole.notte if sole else 0.0, "lezione": lezione.fatta, "traghetto": traghetto.fase == TraghettoRapide.Fase.FINITO,
+	return {"progresso": progresso, "sole": sole.quota if sole else 5.0, "notte": sole.notte if sole else 0.0, "lezione": lezione.fatta, "orma": orma.fatta, "lampi": lampi.fatti, "traghetto": traghetto.fase == TraghettoRapide.Fase.FINITO,
 			"sesto": fenicotteri.fatto, "gola": gola.stato.duplicate(), "giro": giro.fase == GiroRapide.Fase.FATTO, "agnellino": agnellino.fase == AgnellinoRapide.Fase.ANDATO}
 
 
@@ -143,6 +164,8 @@ func load_state(d: Dictionary) -> void:
 	lezione.fatta = bool(d.get("lezione", false))
 	if lezione.fatta and lezione.pallone:
 		lezione.pallone.visible = false
+	orma.fatta = bool(d.get("orma", false))
+	lampi.fatti = int(d.get("lampi", 0))
 	if bool(d.get("traghetto", false)):
 		traghetto.finito()
 	fenicotteri.fatto = bool(d.get("sesto", false))
@@ -292,11 +315,13 @@ func _physics_process(delta: float) -> void:
 		return
 	var p := piedi()
 	if p == Vector3.INF or not AABB(Vector3(-1, -7, -11), Vector3(48, 17, 46)).has_point(p):
+		_disturbo(false)
 		return
 	_avanza(p)
 	if giro.fase == GiroRapide.Fase.NIENTE and (gola.chiuse() == 4 or (progresso >= TAPPE.size() - 1 and Vector2(p.x - 17.4, p.z - 25.2).length() < 3.4)):
 		giro.comincia()
 	if giro.fase != GiroRapide.Fase.NIENTE:
+		_disturbo(giro.fase != GiroRapide.Fase.FATTO)
 		return
 	# la regola prima del rischio: chi si affaccia dalla pedana, dopo un respiro, la vede da lei
 	if not lezione.fatta and p.x > 10.2 and p.x < 13.4:
@@ -307,7 +332,25 @@ func _physics_process(delta: float) -> void:
 		_attesa = maxf(_attesa, 5.0)
 	else:
 		_mente(p, delta)
+	_disturbo(lezione.t >= 0.0 or _in_scena)
 	_scrivi_lei()
+
+
+## I punti della strada dove la sua mano non arriva (mondo): i ripari per la sua mente.
+func asciutti() -> Array[Vector3]:
+	var out: Array[Vector3] = []
+	for nome: String in ["CUBO", "ALTA", "BASSA", "GOLA"]:
+		for q: Vector3 in PiantaRapide.strada(nome):
+			if not PiantaRapide.bagnato(q, PiantaRapide.pozze()):
+				out.append(to_global(q))
+	return out
+
+
+## Finché una scena delle rapide usa lei, la sua mente non la manda da nessuna parte.
+func _disturbo(si: bool) -> void:
+	if si != _disturba:
+		_disturba = si
+		Lei.occupato(&"rapide", si)
 
 
 func _avanza(p: Vector3) -> void:
@@ -331,8 +374,10 @@ func _mente(p: Vector3, delta: float) -> void:
 		(specchi[k] as AcquaDiLei).letale = scuro
 	if GameState.is_dying:
 		return
-	_attesa -= delta * (2.5 if dentro else 1.0 if scuro else 0.25)
-	if SensoDiLei.udito() >= SensoDiLei.VIENE and scuro:
+	# (sull'asciutto viene solo se ti ha sentito, e lo decide la sua mente; sulla roccia bagnata la regola è del posto)
+	var pensa: bool = Lei.guida.get(&"rapide", false) == true
+	_attesa -= delta * (2.5 if dentro else 1.0 if scuro else 0.0 if pensa else 0.25)
+	if SensoDiLei.udito() >= SensoDiLei.VIENE and scuro and not pensa:
 		_attesa -= delta * 3.0
 	if _attesa <= 0.0:
 		var a := specchio_vicino(p)
@@ -401,6 +446,11 @@ func luce_adesso() -> Vector4:
 ## La luce di lei negli shader dell'acqua e della roccia.
 func _scrivi_lei() -> void:
 	var a := AcquaDiLei.chi_la_usa()
+	# (chiunque la mandi, la zona o la sua mente: se va a una pozza della gola la si sente passare nel tubo)
+	if a != _specchio_ora:
+		_specchio_ora = a
+		if a and a in specchi.values():
+			tubo.corre(StringName(String(a.name).trim_prefix("Lei_")))
 	var dove := Vector3(0, -90, 0)
 	var k := 0.0
 	var quiete := 0.0
@@ -460,6 +510,8 @@ func _process(_delta: float) -> void:
 
 
 func _exit_tree() -> void:
+	Regista.copione(&"rapide_notte", false)
+	_disturbo(false)
 	RegiaLuce.imposta_stato(&"rapide", &"")
 	if _grado != &"":
 		LutViva.grado(&"")

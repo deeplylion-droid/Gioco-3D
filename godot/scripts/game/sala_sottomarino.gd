@@ -1351,7 +1351,9 @@ func _palo(nodo: Node3D, a: Vector3, b: Vector3, raggio: float, m: Material) -> 
 ## Coordinate della porta: u lungo il muro dall'asse (destra), v dalla soglia in su, z verso il tunnel.
 func _portello(nodo: Node3D, p: Vector3, r: Vector3, d: Vector3, sg: float) -> void:
 	# (l'acciaio grigio-azzurro sbiadito del portello approvato)
-	var acciaio := _mat("acciaio_portello", Color(0.46, 0.53, 0.55), 0.55, 0.35)
+	var acciaio: Material = _pelle_portello("vernice", Color(0.42, 0.485, 0.50), 0.055)
+	if acciaio == null:
+		acciaio = _mat("acciaio_portello", Color(0.46, 0.53, 0.55), 0.55, 0.35)
 	var porta_xf := Transform3D(Basis(r, Vector3.UP, -d), _al(p, r, Vector2(0.0, sg)))
 	# il telaio: una corona larga TELAIO attorno alla porta, da TELAIO_DIETRO dietro il muro (camera) a TELAIO_DAVANTI
 	# davanti (tunnel); il muro ha il buco grande quanto la corona
@@ -1418,6 +1420,8 @@ func _portello(nodo: Node3D, p: Vector3, r: Vector3, d: Vector3, sg: float) -> v
 	var lastra := MeshInstance3D.new()
 	lastra.name = "Lastra"
 	lastra.mesh = b_st.commit()
+	if Superfici.NUOVE:
+		lastra.mesh = Superfici.conbordi(lastra.mesh)      # (la ruggine parte dagli spigoli: bordo e oblò)
 	lastra.material_override = acciaio
 	battente.add_child(lastra)
 	var b_cs := CollisionShape3D.new()
@@ -1429,7 +1433,10 @@ func _portello(nodo: Node3D, p: Vector3, r: Vector3, d: Vector3, sg: float) -> v
 	var giro_rivetti := PackedVector2Array()
 	for q in sagoma_portello(BATTENTE_DI - 0.05, -0.05):
 		giro_rivetti.append(Vector2(q.x - px, q.y))
-	_rivetti(perno, giro_rivetti, -mezzo, -1.0, acciaio)
+	var ferro: Material = _pelle_portello("ruggine", Color(0.36, 0.23, 0.15), 0.0)
+	if ferro == null:
+		ferro = acciaio
+	_rivetti(perno, giro_rivetti, -mezzo, -1.0, ferro)
 	# le due cerniere sull'asse del perno, raggio 4 cm: toccano il bordo del battente e la faccia del telaio dalla parte
 	# della camera
 	for yc: float in [0.35, PORTELLO_ALTO - 0.45]:
@@ -1440,7 +1447,7 @@ func _portello(nodo: Node3D, p: Vector3, r: Vector3, d: Vector3, sg: float) -> v
 		cmh.bottom_radius = 0.04
 		cmh.height = 0.24
 		cern.mesh = cmh
-		cern.material_override = acciaio
+		cern.material_override = ferro
 		cern.position = Vector3(0.0, yc, 0.0)
 		perno.add_child(cern)
 	var vetro := MeshInstance3D.new()
@@ -1483,7 +1490,7 @@ func _portello(nodo: Node3D, p: Vector3, r: Vector3, d: Vector3, sg: float) -> v
 		var raggio := MeshInstance3D.new()
 		var bm := BoxMesh.new()
 		bm.size = Vector3(0.025, 0.46, 0.025)
-		raggio.mesh = bm
+		raggio.mesh = Superfici.scatola(bm.size) if Superfici.NUOVE else bm as Mesh
 		raggio.material_override = _mat_volantino()
 		raggio.rotation_degrees.z = 45.0 * k
 		volantino.add_child(raggio)
@@ -1494,7 +1501,7 @@ func _portello(nodo: Node3D, p: Vector3, r: Vector3, d: Vector3, sg: float) -> v
 	# (il mozzo va dalla ruota al battente, fino a 2 mm dal battente)
 	mm.height = 0.06 - 0.002
 	mozzo.mesh = mm
-	mozzo.material_override = acciaio
+	mozzo.material_override = ferro
 	mozzo.rotation_degrees.x = 90
 	mozzo.position.z = (0.06 - 0.002) * 0.5
 	volantino.add_child(mozzo)
@@ -1659,7 +1666,16 @@ func _mat_vetro_oblo() -> StandardMaterial3D:
 
 
 ## Il volantino illuminato: vernice rossa con un filo di luce (si trova subito al buio).
-func _mat_volantino() -> StandardMaterial3D:
+## L'ultima porta del gioco si guarda da vicino: vernice vecchia, scheggiata fino alla ruggine (biblioteca Superfici). Si
+## muove col battente, quindi la pelle sta sul modello (proiezione 1).
+func _pelle_portello(strato: String, tinta: Color, usura: float) -> Material:
+	return Superfici.materiale(strato, "tunnel", {"tinta": tinta, "proiezione": 1, "usura": usura, "sotto": "ruggine", "lucido": -0.10})
+
+
+func _mat_volantino() -> Material:
+	var pelle := _pelle_portello("vernice", Color(0.62, 0.10, 0.07), 0.014)
+	if pelle:
+		return pelle
 	return _mat("volantino", Color(0.75, 0.1, 0.08), 0.45, 0.3, Color(0.9, 0.15, 0.1), 0.6)
 
 
@@ -1721,7 +1737,7 @@ const TIRATA := 0.6
 ## Le mani vere sulla ruota (squadra mani, 0.8.0): il giocatore ci si avvicina a tanti metri. Falso: gira guardando da lontano.
 static var mani_sul_volantino := true
 var _sguardo_giu := 0.0          # (mentre tira, gli occhi stanno fra l'oblò e le mani)
-const MANI_DA := 0.60
+const MANI_DA := 0.55
 const TIRATE_TETTO := 6.0
 signal tirata(n: int)
 
@@ -2306,6 +2322,53 @@ func _lampada_gabbia(nodo: Node3D, s: float, lato: float) -> void:
 	o.shadow_enabled = false
 	nodo.add_child(o)
 	o.global_position = l.global_position - r * lato * 0.4
+	_lampade.append([s, o, g, true, o.light_energy, null])
+
+
+# --- le lampade che muoiono (squadra tunnel, visione, 3) ---------------------------------------------------------------
+
+## Mentre ti insegue, ogni lampada muore quando ci passa sotto lei: mai davanti a te. Dal vetro dopo si vede il ramo già corso,
+## tutto nero. Ripartendo da un checkpoint quelle davanti sono di nuovo accese. Falso: restano accese (0.7.0).
+static var lampade_muoiono := true
+## Le ultime, all'approdo, restano: lì si deve vedere il portello.
+const LAMPADE_FINO := 530.0
+## [s, luce, globo, viva, energia, materiale acceso]
+var _lampade: Array = []
+
+
+func _spegni_lampade() -> void:
+	for l in _lampade:
+		if l[3] and float(l[0]) < lei_s and float(l[0]) < LAMPADE_FINO:
+			l[3] = false
+			var luce: OmniLight3D = l[1]
+			var tw := create_tween()
+			# (un ultimo guizzo, poi niente)
+			tw.tween_property(luce, "light_energy", float(l[4]) * 1.7, 0.05)
+			tw.tween_property(luce, "light_energy", 0.0, 0.20)
+			tw.tween_callback(func() -> void:
+				if not l[3]:
+					luce.visible = false)
+			_globo(l, false)
+			Audio.suona_limitato("lampada_muore", 0.3, &"rele_clac", luce.global_position, -9.0, 0.85)
+
+
+func _globo(l: Array, acceso: bool) -> void:
+	var g := l[2] as MeshInstance3D
+	if g == null:
+		return
+	if l[5] == null:
+		l[5] = g.material_override
+	g.material_override = l[5] if acceso else _mat("globo_morto", Color(0.10, 0.10, 0.09), 0.35)
+
+
+## Ripartendo a [param s]: morte quelle alle spalle di lei, accese le altre.
+func _rimetti_lampade(s: float) -> void:
+	for l in _lampade:
+		var viva := not lampade_muoiono or float(l[0]) >= s or float(l[0]) >= LAMPADE_FINO
+		l[3] = viva
+		(l[1] as OmniLight3D).light_energy = l[4]
+		(l[1] as OmniLight3D).visible = viva
+		_globo(l, viva)
 
 
 ## Un oblò sul muro (dal lato [param lato]) a [param s]: anello d'ottone e vetro col mare finto illuminato dietro,
@@ -2493,6 +2556,8 @@ var _banchina_t := 0.0
 var _finestra := 0.0
 var _indietro := 0.0
 var checkpoint: Array[Checkpoint] = []
+## Che cosa fa lei ogni volta che ti raggiunge, e ogni quanto (squadra regista). Nei test è fermo: la caccia di sempre.
+var battito: BattitoCaccia
 
 
 ## I file che la costruzione del tunnel carica (i modelli del fiume, le lampade, lo shader dell'oblò dell'abisso, lei):
@@ -2581,6 +2646,9 @@ func _bersaglio() -> Node3D:
 ## Lei comincia a inseguire da [param s] (la riemersione dalla presa, o la ripartenza da un checkpoint: 18 m dietro).
 func insegui_da(s: float) -> void:
 	_dai_forme_a_lei()
+	if battito == null:
+		battito = BattitoCaccia.new(not Regista.attivo, avvicinamento, randi())
+	battito.prossima(s / lunghezza())
 	_v_bersaglio = 0.0
 	_banchina_t = 0.0
 	lei_s = s
@@ -2689,7 +2757,7 @@ func _process(delta: float) -> void:
 	if attivo and not _curva_passata and bersaglio == null and _s_bersaglio > PRIMA_CURVA:
 		_curva_passata = true
 		prima_curva_passata.emit()
-	if attivo and lei and lei_stato == Lei.VIA and bersaglio == null:
+	if attivo and lei and lei_stato == Lei.VIA and bersaglio == null and not finito:
 		_guarda_la_presa()
 	var pg := GameState.player
 	if attivo and pg and is_instance_valid(pg) and bersaglio == null:
@@ -2706,7 +2774,12 @@ func _process(delta: float) -> void:
 		var prima := _s_bersaglio
 		_s_bersaglio = _s_vicino(b.global_position, _s_bersaglio)
 		if delta > 0.0:
-			_v_bersaglio = lerpf(_v_bersaglio, clampf((_s_bersaglio - prima) / delta, 0.0, 12.0), minf(1.0, delta * 3.0))
+			# (sulle curve la strada è una spezzata: chi corre di lato sta fermo sugli spigoli e poi salta avanti in un
+			# fotogramma. I salti vanno contati interi, se no a 268 m chi correva a 5,8 m/s ne segnava 4,5 e lei restava
+			# indietro. Oltre 3 m è un trasporto, non una corsa.)
+			var fatti := _s_bersaglio - prima
+			if absf(fatti) < 3.0:
+				_v_bersaglio = clampf(lerpf(_v_bersaglio, fatti / delta, minf(1.0, delta * 3.0)), 0.0, 12.0)
 	var gap := _s_bersaglio - lei_s
 	match lei_stato:
 		Lei.SALE:
@@ -2717,9 +2790,12 @@ func _process(delta: float) -> void:
 			var v := velocita_rincorsa if gap > distanza_max else velocita_lei
 			if carica_attiva and gap <= distanza_max:
 				# (guadagna terreno anche se corri: da distanza_max a distanza_min in avvicinamento secondi)
-				v = maxf(v, _v_bersaglio + (distanza_max - distanza_min) / maxf(avvicinamento, 0.1))
+				v = maxf(v, _v_bersaglio + (distanza_max - distanza_min) / maxf(avvicinamento if battito.fissa else battito.avvicinamento, 0.1))
 			if gap < distanza_min and _lei_t < vantaggio:
 				v = 0.0
+			var perde := battito.perde_terreno(delta, _s_bersaglio / lunghezza(), distanza_max - distanza_min)
+			if perde > 0.0:
+				v = maxf(_v_bersaglio - perde, 0.0)
 			var tetto := minf(_s_bersaglio - 0.5, lunghezza() - 2.5)
 			var obbligato := b != null and _passaggio_obbligato(b.global_position, delta)
 			var banchina := b != null and not obbligato and su_banchina(b.global_position)
@@ -2730,7 +2806,8 @@ func _process(delta: float) -> void:
 				tetto = minf(tetto, maxf(_s_bersaglio - distanza_min, lei_s))
 			lei_s = minf(lei_s + v * delta, tetto)
 			gap = _s_bersaglio - lei_s
-			if carica_attiva and banchina and _banchina_t >= carica_dopo_passaggio and gap <= distanza_min + 0.05:
+			if carica_attiva and banchina and _banchina_t >= carica_dopo_passaggio and gap <= distanza_min + 0.05 \
+					and battito.carica_adesso(delta, _v_bersaglio):
 				_carica()
 			if gap < distanza_morsi:
 				_morso_tra -= delta
@@ -2749,6 +2826,7 @@ func _process(delta: float) -> void:
 				lei_s = maxf(lei_s, _s_bersaglio - distanza_max)
 			if _lei_t >= fermo_dopo_getto:
 				lei_stato = Lei.INSEGUE
+				battito.prossima(_s_bersaglio / lunghezza())
 		Lei.CARICA:
 			# resta a distanza_min dietro di lui (se corre lo segue); se entra in un passaggio obbligato la carica
 			# finisce (mai una carica lì)
@@ -2771,6 +2849,8 @@ func _process(delta: float) -> void:
 					lei_stato = Lei.INSEGUE
 					_lei_t = vantaggio
 					lei_tunnel.insegui()
+	if lampade_muoiono and not finito:
+		_spegni_lampade()
 	_metti_lei(delta)
 
 
@@ -2895,6 +2975,7 @@ func riparti_da(s: float) -> void:
 	_curva_passata = s > PRIMA_CURVA
 	_s_bersaglio = s
 	var ferma := stazione != null and stazione.riparti_da(s)
+	_rimetti_lampade(s - distanza_max if s > 20.0 else -TESTA - 1.0)
 	# (il serbatoio pieno quando il giocatore è rimesso al checkpoint: la ripartenza rimette anche lo zaino com'era)
 	GameState.player_respawned.connect(func():
 		var p := GameState.player
@@ -4030,6 +4111,8 @@ func _lampada(nodo: Node3D, s: float, lato: float, y: float, energia: float) -> 
 	o.omni_attenuation = 1.3
 	nodo.add_child(o)
 	o.global_position = l.global_position - r * 0.4
+	if not nodo is StazioneTunnel:
+		_lampade.append([s, o, g, true, o.light_energy, null])
 
 
 ## L'involucro convesso della lampada a gabbia (SottomarinoArrediA2._involucro: la sua mesh ha 15 mila facce,

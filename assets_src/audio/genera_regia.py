@@ -193,6 +193,83 @@ def pallone(rng):
     return fade(lp(out + aria * 0.4, 3000), 0, 0.2)
 
 
+def altoparlante_respira(rng):
+    """L'altoparlante del fiume: clic, quattro secondi di fiato di lei dentro un cono di carta, clic."""
+    from genera_lei import respiro
+    r = np.asarray(respiro(rng, 4.2, [(0.05, 1.5, 'insp', 0.7), (1.9, 2.1, 'esp', 1.0)], umido=0.6, rauco=0.2), dtype=np.float64)
+    r = r / (np.abs(r).max() + 1e-9)
+    n = n_of(5.2)
+    x = np.zeros(n)
+    mix_into(x, r[:n_of(4.2)], n_of(0.35))
+    x += bp(white(n, rng), 700, 3600, 2) * 0.05 * env_points([(0, 0), (0.05, 1), (4.75, 1), (4.85, 0), (5.2, 0)], n)
+    x = bp(np.tanh(x * 1.8), 380, 3300, 2)
+    for t0, g in ((0.02, 0.7), (4.8, 0.9)):
+        k = n_of(0.03)
+        mix_into(x, bp(white(k, rng), 800, 5000, 2) * env_ad(k, 0.0005, 0.012) * g, n_of(t0))
+    return fade(x, 0, 0.1)
+
+
+def pappagallo(rng):
+    """Il pappagallo di vetroresina: due note della sigla con una voce di plastica, gracchiate."""
+    out = np.zeros(n_of(1.9))
+    for t0, m, d in ((0.05, G5 - 12, 0.42), (0.62, E5 - 12, 0.75)):
+        k = n_of(d)
+        t = t_axis(k)
+        f = hz(m) * (1 + 0.05 * np.exp(-t * 12) + 0.012 * smooth_noise(k, 30, rng))
+        p = np.cumsum(f) / 48000.0
+        x = (2 * (p % 1.0) - 1) * (0.55 + 0.45 * np.sign(np.sin(2 * np.pi * 47 * t)))
+        mix_into(out, x * env_points([(0, 0), (0.015, 1), (d * 0.8, 0.7), (d, 0)], k), n_of(t0))
+    return fade(bp(np.tanh(out * 1.6), 500, 3400, 2), 0, 0.05)
+
+
+def carillon(rng):
+    """La giostrina sopra il lettino: cinque note a molla, e si ferma prima dell'ultima."""
+    out = np.zeros(n_of(5.2))
+    t0 = 0.1
+    for i, m in enumerate((D6, B5, G5, B5)):
+        k = n_of(2.0)
+        t = t_axis(k)
+        f = hz(m + 0.12 * rng.normal())
+        x = sum(np.sin(2 * np.pi * f * q * t) * np.exp(-t * z) * g for q, z, g in ((1, 2.6, 1), (2.76, 5, .35), (5.4, 11, .16)))
+        mix_into(out, x * 0.4, n_of(t0))
+        t0 += 0.46 + 0.10 * i
+    k = n_of(0.05)
+    mix_into(out, bp(white(k, rng), 1500, 7000, 2) * env_ad(k, 0.0005, 0.014) * 0.3, n_of(t0 + 0.1))
+    return fade(out, 0, 0.3)
+
+
+def bussata(rng, lunga):
+    """Una nocca sul vetro spesso, dall'altra parte c'è acqua. Lunga: la mano resta appoggiata e scivola."""
+    n = n_of(1.5 if lunga else 0.6)
+    e = np.zeros(n)
+    k = n_of(0.006)
+    e[:k] = white(k, rng) * env_ad(k, 0.0005, 0.003)
+    x = _norm(resonator_bank(e, np.array([96, 151, 232, 410, 705]) * rng.uniform(0.97, 1.03), np.array([.34, .26, .16, .07, .04]), np.array([1, .8, .5, .25, .12])))
+    if lunga:
+        k = n_of(1.1)
+        t = t_axis(k)
+        f = 210 + 60 * t + 18 * smooth_noise(k, 8, rng)
+        str_ = np.sin(2 * np.pi * np.cumsum(f) / 48000) * np.clip(smooth_noise(k, 34, rng), 0, 1) * env_points([(0, 0), (0.2, .6), (0.9, .35), (1.1, 0)], k)
+        mix_into(x, lp(str_, 900) * 0.30, n_of(0.12))
+    return fade(lp(x, 1700), 0, 0.15)
+
+
+def nastro_adesivo(rng):
+    """Qualcuno, due file più in là, tira piano un nastro adesivo da pacchi. Si ferma, e lo strappa."""
+    n = n_of(4.6)
+    out = np.zeros(n)
+    t = 0.0
+    while t < 3.9:
+        if 1.5 < t < 2.0:
+            t = 2.0
+        k = n_of(0.02)
+        mix_into(out, bp(white(k, rng), 900, 4200, 2) * env_ad(k, 0.0008, 0.008) * rng.uniform(0.4, 1.0), n_of(t))
+        t += rng.uniform(0.010, 0.022)
+    k = n_of(0.12)
+    mix_into(out, bp(white(k, rng), 1500, 8000, 2) * env_ad(k, 0.002, 0.05) * 1.6, n_of(4.15))
+    return fade(out, 0.05, 0.1)
+
+
 def scrivi_stereo(nome, sd, **kw):
     x = np.stack(sd, axis=1)
     salva(CART, nome, x, **kw)
@@ -208,6 +285,15 @@ def main():
     salva(CART, 'cerotto_strappo', strappo_cerotto(np.random.default_rng(7110)), loudness=-24, corto=True, qualita=5, fonte='sintesi', nota='il cerotto sul guanto')
     salva(CART, 'caduta_vuoto', caduta(np.random.default_rng(7120)), loudness=-20, qualita=5, fonte='sintesi', nota='chi cade nella torre')
     salva(CART, 'radio_tre_note', radio_tre_note(np.random.default_rng(7150)), loudness=-24, corto=True, qualita=4, fonte='sintesi', nota='la radio dello stanzino si accende da sola')
+    for i, (nome, x, l, nota) in enumerate([
+            ('altoparlante_respira', altoparlante_respira, -23, 'l\'altoparlante del fiume si apre e respira'),
+            ('pappagallo_due_note', pappagallo, -23, 'il pappagallo di vetroresina'),
+            ('carillon_quattro_note', carillon, -25, 'la giostrina dell\'infermeria: manca l\'ultima nota'),
+            ('nastro_adesivo', nastro_adesivo, -26, 'due file più in là nel magazzino')]):
+        salva(CART, nome, x(np.random.default_rng(7160 + i)), loudness=l, corto=True, qualita=4, fonte='sintesi', nota=nota)
+    for i in range(3):
+        salva(CART, 'bussata_corta_%02d' % (i + 1), bussata(np.random.default_rng(7170 + i), False), loudness=-20, corto=True, picco=-2, qualita=4, fonte='sintesi', nota='lei bussa sul vetro')
+        salva(CART, 'bussata_lunga_%02d' % (i + 1), bussata(np.random.default_rng(7180 + i), True), loudness=-20, corto=True, qualita=4, fonte='sintesi', nota='lei bussa sul vetro e la mano scivola')
     salva(CART, 'anta_chiude', anta(np.random.default_rng(7151)), loudness=-22, corto=True, qualita=4, fonte='sintesi', nota='una grata o un\'anta che si chiude')
     salva(CART, 'pallone_rotola', pallone(np.random.default_rng(7152)), loudness=-25, corto=True, qualita=4, fonte='sintesi', nota='il pallone col rollio')
     for i in range(3):

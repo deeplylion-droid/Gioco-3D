@@ -143,7 +143,7 @@ void fragment() {
 	float giu_f = smoothstep(0.5, 0.9, -norm_mondo.y);
 	float ms = rum3(p * 0.28 + 11.0);
 	float macchia = smoothstep(0.58, 0.66, ms) * giu_f;
-	float anello = exp(-pow((ms - 0.6) / 0.012, 2.0)) * giu_f;
+	float anello = exp(-(((ms - 0.6) / 0.012) * ((ms - 0.6) / 0.012))) * giu_f;
 	alb = mix(alb, alb * vec3(0.6, 0.5, 0.36), macchia * 0.7);
 	alb *= 1.0 - anello * 0.45;
 	// --- sporco e umidità vicino al pavimento

@@ -44,6 +44,7 @@ jobs:
             docs/visione/bilanci
             docs/release
             assets_src/audio
+            assets_src/superfici/memoria
             .github
 
       - name: Cache di Godot e dei template

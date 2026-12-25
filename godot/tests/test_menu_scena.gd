@@ -19,6 +19,8 @@ func _ready() -> void:
 func _run() -> void:
 	Game.pause_on_focus_loss = false
 	Grafica.salva_su_disco = false
+	PrecaricaSala.accesa = false      # (la prova test_catena.gd)
+	(load("res://scripts/ui/menu/menu_principale.gd") as GDScript).set(&"visita_forzata", &"normale")   # (non quella dell'ora)
 	get_tree().change_scene_to_file(TITOLO)
 	await _frames(5)
 	menu = get_tree().current_scene
@@ -28,14 +30,14 @@ func _run() -> void:
 		_fine()
 		return
 	print("L'emersione e la linea dell'acqua")
-	check(scena.tuffo > 0.8, "si parte sott'acqua")
+	check(scena.emerge > 0.9 and not scena.acqua.visible, "si parte sott'acqua, guardando in su")
 	var fuori := 0
 	for i in 60 * 10:
 		await get_tree().process_frame
 		if scena._t > 4.5:
 			var y := scena.linea_schermo().x * 720.0
 			fuori += int(y < 480.0 or y > 560.0)
-	check(scena.tuffo < 0.03, "dopo dieci secondi la camera galleggia")
+	check(scena.emerge == 0.0 and scena.acqua.visible and is_equal_approx(scena.camera.fov, MenuScena.FOV), "dopo dieci secondi la camera galleggia")
 	check(fuori == 0, "la linea resta fra 480 e 560 px")
 	check(scena.tentacoli != null and scena.tentacoli.quante_catene() == 21, "i ventuno tentacoli")
 	var gocce := GocceOcchi.quante()

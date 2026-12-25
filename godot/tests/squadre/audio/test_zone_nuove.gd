@@ -96,6 +96,19 @@ func _run() -> void:
 		await get_tree().process_frame
 	check(chiusa[0] == 2, "fermata a metà non finisce")
 
+	print("Le stanze si riconoscono dal percorso")
+	var giuste := {"ZonaQuinte/QuinteShow/Teatro/P": "teatro", "ZonaQuinte/QuinteShow/Camerini/P": "camerini", "SalaSottomarino/Stazione/P": "stazione",
+			"SalaSottomarino/Tunnel_001/P": "tunnel", "Rapide/Guscio/P": "rapide", "Deposito/P": "deposito"}
+	for percorso: String in giuste:
+		var su: Node = self
+		for pezzo in percorso.split("/"):
+			var n := Node.new()
+			n.name = pezzo
+			su.add_child(n)
+			su = n
+		var trovata: Dictionary = Audio.stanze.riga_di(su)
+		check(trovata.get("nome", "") == giuste[percorso], "%s: %s" % [percorso, trovata.get("nome", "nessuna")])
+
 	print("Didascalie")
 	var senza := []
 	for nome: StringName in Audio.Catalogo.SUONI:

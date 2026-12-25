@@ -36,9 +36,29 @@ Da sapere:
 - il banco F9 «Spaventi» non è mai stato aperto dal menu: sono provati `Regista.prova()` e la compilazione;
 - il controllo di posizionamento sulle pose alternative non è stato lanciato.
 
-Mancano per la 0.8.0: colpi 4, 5, 7, 10; caccia che cambia battito (3.8); chi esegue gli aiuti a chi si perde (3.9, il segnale `aiuto_chiesto` c'è); tre modi di giocare; eventi delle altre zone; scatola dei cerotti in infermeria.
+## Per la 0.8.0
+Fatto:
+- **«Ti sei addormentato»** (`colpo_sonno.gd`, il colpo di cui si parla). Dopo 65 s senza toccare niente, in un posto sicuro (tensione voluta sotto 4,5, Regista in quiete, lei a più di 18 m, un metro e mezzo di pavimento piano, dopo i primi 4 minuti), gli occhi si chiudono in 6 s. A occhi chiusi canta quattro volte, da -24 a -4 dB, poi passi piccoli in cerchio e uno strappo. Il primo tasto li riapre: sei giocattoli in cerchio, il settimo sei tu, impronte dentro, un cerotto in più sul guanto. I comandi tornano in 1,5 s; il primo tasto non fa altro. Una volta per partita. Pausa e cambio di finestra azzerano il conto.
+- **Il cerotto in più** si salva (`Regista.cerotti_regalati`) e si conta nel riepilogo: con zero prese c'è comunque un cerotto in fila, e il testo resta «mai».
+- **Il foglio dei cerotti** (`foglio_cerotti.gd`): sulla scrivania dell'infermeria, accanto alla scatola. Ne mancano quanti ne hai.
+- **Eventi delle altre zone** (`regia_zone.gd`): fiume (teste, festa, scatolone), infermeria (sala d'attesa, giostrina, cavallo), pozze (cerchi), torre (pallone), tunnel (bussa). Altoparlante e pappagallo sono spenti: nel fiume quegli oggetti non ci sono.
+- **La caccia che cambia ritmo** (3.8, `battito_caccia.gd`): carica, doppia, veglia; mai due uguali di fila; avvicinamento 9-20 s. La prima è sempre quella di prima. Fuori dalla partita vera (`Regista.attivo = false`) è la caccia della 0.4.0. Manca la quarta mossa, «sotto» (si immerge e ti affianca): serve un'animazione di LeiTunnel.
+- **Chi si perde** (3.9, `aiuti_strada.gd`): 75 s la lampada vicino al prossimo checkpoint esita e gocciola di là; 150 s piedini e impronte turchesi; 240 s una risatina; 360 s il cartello. **Per le squadre:** se la meta di un enigma non è il prossimo checkpoint, `AiutiStrada.meta = nodo` (e `null` quando è fatto); a ogni passo capito `Regista.progresso(&"id")`, che oggi non chiama nessuno.
+
+Regola scritta: nessun colpo e nessun evento nell'abisso (tunnel, s 393-440) né dal tonfo del portello al titolo.
+
+Da sapere: coi preset senza VoxelGI il pavimento degli spogliatoi è quasi nero, anche senza le cose del Regista; lì le impronte non si vedono.
+
+Accesi e guardati: colpi 3 (CAM 3), 8 (sei paia di piedi), 9 (l'occhio nella lente). Acceso e provato senza schermo: 10 (bussa col tuo ritmo, `colpo_bussa.gd`).
+Il 4 lo fanno le rapide (il traghetto), il 7 lo show (due ombre).
+Spenti: `stanzino_fischietto` (visto: non si nota), `sala_secchio`, `onde_pala`, `sala_orsacchiotto` (da vedere).
+
+Mancano: colpo 5; tre modi di giocare; eventi delle zone nuove; mossa «sotto»; ripartire sul posto senza ricaricare il livello.
 
 ### I primi tre passi per riprendere
 1. Dal banco F9 provare uno per uno colpi ed eventi spenti, e accendere solo quelli che funzionano; per l'8 rifare gli scatti con le luci vere (`scatti_regia.gd piedi`).
 2. Ascoltare ninna nanna, cerotto e passo sul grigliato; rivedere le orme nel corridoio dopo il tornello (`scatti_regia.gd orme`).
 3. Lanciare `controllo_posizionamento.gd` con le pose alternative, poi 3.8 e 3.9.
+
+### La scaletta
+Il ritmo di tutta la partita sta in `docs/visione/scaletta_080.md`. Le meraviglie passano da `Regista.chiedi_meraviglia`.

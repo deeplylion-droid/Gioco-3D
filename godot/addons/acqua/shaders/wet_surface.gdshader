@@ -50,7 +50,7 @@ uniform float wet_darkening : hint_range(0.0, 1.0) = 0.5;
 uniform float drop_ring_strength : hint_range(0.0, 3.0) = 1.0;
 /** Bordo bagnato subito sopra il pelo dell'acqua delle vasche: altezza (m) e quanto scurisce. */
 uniform float shoreline_height : hint_range(0.0, 0.3) = 0.05;
-uniform float shoreline_darkening : hint_range(0.0, 1.0) = 0.6;
+uniform float shoreline_darkening : hint_range(0.0, 1.0) = 0.3;
 
 group_uniforms acqua;
 uniform bool receive_caustics = true;
@@ -201,7 +201,7 @@ void light() {
 		SPECULAR_LIGHT += LIGHT_AREA_SPECULAR_MULTIPLIER * lc * SPECULAR_AMOUNT;
 	} else {
 		float ndl = clamp(dot(NORMAL, LIGHT), 0.0, 1.0);
-		float ndv = max(dot(NORMAL, VIEW), 1e-4);
+		float ndv = clamp(dot(NORMAL, VIEW), 1e-4, 1.0);
 		vec3 h = normalize(VIEW + LIGHT);
 		float ldh = clamp(dot(LIGHT, h), 0.0, 1.0);
 		float ndh = clamp(dot(NORMAL, h), 0.0, 1.0);

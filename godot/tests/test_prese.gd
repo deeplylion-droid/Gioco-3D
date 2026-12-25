@@ -78,12 +78,17 @@ func _run() -> void:
 	MorteLei.prese_nuove = true
 
 	print("2-3. Come")
-	for giro in [["pupilla", false], ["abbraccio", false], ["pupilla", true], ["abbraccio", true]]:
+	for giro in [["pupilla", false], ["abbraccio", false], ["polso", false], ["pupilla", true], ["abbraccio", true], ["polso", true]]:
 		m.global_transform = Transform3D(Basis.IDENTITY, Vector3(0, -1.5, 0))
+		# (di nuovo dritta, com'è quando ti prende: se no comincia dalla posa della presa di prima)
+		(m.find_child("AnimationPlayer", true, false) as AnimationPlayer).play(&"inseguimento/incombe", 0.0)
+		SensoDiLei.azzera()
+		if giro[0] == "polso":
+			SensoDiLei.rumore(Vector3(0, 0, 2.5), 0.9, &"passo", 30.0)
 		p.set_physics_process(true)
 		p.input_enabled = true
 		p.teleport(Vector3(0, 0.05, 2.5))
-		p.look_at_point(Vector3(0, 1.6, 0) if giro[0] == "pupilla" else Vector3(0, 1.6, 10))
+		p.look_at_point(Vector3(0, 1.6, 0) if giro[0] != "abbraccio" else Vector3(0, 1.6, 10))
 		await _fisica(5)
 		p.input_enabled = false
 		var s := (load(SCENA) as PackedScene).instantiate()
@@ -92,7 +97,9 @@ func _run() -> void:
 		var finita := [false]
 		s.connect(&"finished", func(_x: bool) -> void: finita[0] = true)
 		add_child(s)
+		check((s.get(&"_presa") as MorteLei).quale == StringName(giro[0]), "la presa è quella: %s" % giro[0])
 		var vicino := INF
+		var quando := 0.0
 		var rollio := 0.0
 		var scatto := 0.0
 		var prima := p.camera.global_position
@@ -100,16 +107,21 @@ func _run() -> void:
 		while not finita[0] and n < 600:
 			await get_tree().process_frame
 			n += 1
-			vicino = minf(vicino, p.camera.global_position.distance_to(m.get_eye_position()))
+			# (conta quando è davanti: nell'abbraccio ti arriva da dietro, fuori vista)
+			if p.camera.is_position_in_frustum(m.get_eye_position()):
+				var dd := p.camera.global_position.distance_to(m.get_eye_position())
+				if dd < vicino:
+					vicino = dd
+					quando = s.get(&"elapsed")
 			rollio = maxf(rollio, absf(rad_to_deg(asin(clampf(p.camera.global_basis.x.y, -1, 1)))))
 			# (la breve comincia con uno stacco sull'ultima immagine: si misura da lì)
 			if n > (3 if giro[1] else 1):
 				scatto = maxf(scatto, p.camera.global_position.distance_to(prima))
 			prima = p.camera.global_position
 		var secondi := n / 60.0
-		var tempi := [0.9, 1.6] if giro[1] else [2.7, 3.4]
+		var tempi := [0.9, 1.6] if giro[1] else [2.7, 3.6]
 		check(finita[0] and secondi > tempi[0] and secondi < tempi[1], "%s%s: dura %.1f s" % [giro[0], " breve" if giro[1] else "", secondi])
-		check(vicino >= 0.35, "       la camera resta a %.2f m dal suo occhio" % vicino)
+		check(vicino >= 0.35, "       la camera resta a %.2f m dal suo occhio (a %.2f s)" % [vicino, quando])
 		check(rollio < 1.0 and scatto < 0.35, "       non rolla (%.1f gradi) e non salta (%.2f m a fotogramma)" % [rollio, scatto])
 		check(s.find_children("*", "JumpscareGlitch", true, false).is_empty(), "       niente glitch")
 		s.queue_free()

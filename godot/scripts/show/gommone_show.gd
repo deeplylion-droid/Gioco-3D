@@ -45,6 +45,8 @@ func _ready() -> void:
 	_giro = float(indice) * 0.9
 	corpo = AnimatableBody3D.new()
 	corpo.name = "Gommone"
+	corpo.set_meta(&"passo", &"gomma")
+	corpo.set_meta(&"bagnato", true)
 	corpo.collision_layer = Layers.WORLD
 	corpo.collision_mask = 0
 	corpo.sync_to_physics = true

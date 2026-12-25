@@ -28,6 +28,8 @@ extends Resource
 
 ## Onde vive, le stesse che disegnano le caustiche (0 = solo la grana fine, l'acqua di prima).
 @export_range(0.0, 3.0, 0.01) var onde_forza := 0.5
+## Le lampade si specchiano anche dove le pareti della vasca le coprirebbero (0 = riflesso esatto).
+@export_range(0.0, 1.0, 0.01) var riflesso_alto := 0.0
 @export_group("Schiuma e sporco")
 @export_color_no_alpha var foam_color := Color(0.82, 0.85, 0.84)
 @export_range(0.0, 2.0, 0.01) var foam_shore_amount := 0.6

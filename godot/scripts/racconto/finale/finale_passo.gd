@@ -12,6 +12,7 @@ var finale: FinaleCulla
 func _ready() -> void:
 	_stanza()
 	finale = FinaleCulla.nuovo()
+	finale.conta = false     # (da F9 si guarda: la foto di una partita nuova resta la prima)
 	add_child(finale)
 	finale.finito.connect(func(): if OS.get_cmdline_user_args().is_empty(): _torna())
 	_via.call_deferred()
