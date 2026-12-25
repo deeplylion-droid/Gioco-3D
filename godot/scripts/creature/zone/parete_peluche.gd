@@ -72,9 +72,11 @@ func _ready() -> void:
 		mm.use_custom_data = true
 		mm.mesh = _mesh("vicino" if g == 0 else "lontano")
 		mm.instance_count = gruppi[g].size()
+		var tutte := []
 		for i in gruppi[g].size():
 			var d: Array = gruppi[g][i]
-			mm.set_instance_transform(i, Transform3D(Basis(Vector3.UP, d[1]), d[0]))
+			tutte.append(Transform3D(Basis(Vector3.UP, d[1]), d[0]))
+			mm.set_instance_transform(i, tutte[i])
 			mm.set_instance_custom_data(i, Color(0.0, 0.0, 1.0, d[2]))
 			peluche.append([d[0], 0.0, 0.0, g, i, d[1], d[2]])
 		_mm.append(mm)
@@ -82,6 +84,7 @@ func _ready() -> void:
 		mi.name = "Peluche%d" % g
 		mi.multimesh = mm
 		mi.material_override = mat
+		mi.set_meta(&"trasformazioni", tutte)      # (per il controllo di posizionamento)
 		add_child(mi)
 	bambino = Presenze.crea(self, &"agnellino", &"seduto", Transform3D(Basis(Vector3.UP, rng.randf_range(-0.1, 0.1)), posto(lui.x, lui.y)))
 	var firma := bambino.get_node_or_null(^"Firma") as FirmaLuce
