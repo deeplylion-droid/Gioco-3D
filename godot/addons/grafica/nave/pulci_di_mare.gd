@@ -62,6 +62,8 @@ func _process(delta: float) -> void:
 	visible = accese and Preferenze.parte(&"pulci") > 0.0 and cam != null and cam.global_position.distance_to(global_position) < VISTA + zona.length() * 0.5
 	if not visible:
 		return
+	# (col preset basso la metà)
+	multimesh.visible_instance_count = QUANTE / 2 if int(Grafica.valore("particelle")) == 0 else QUANTE
 	_t += delta * Nave.ritmo
 	if _t < PASSO:
 		return

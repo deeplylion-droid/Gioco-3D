@@ -17,7 +17,7 @@ const VISTE := {
 	"pulci": [Vector3(9.4, 1.6, -9.7), Vector3(10.3, 0.0, -11.4)],
 	"vicino": [Vector3(-19.0, 1.62, 9.25), Vector3(-20.07, 1.52, 9.0)],
 	"spiaggia": [Vector3(-10.8, 1.6, -1.0), Vector3(-6.0, 1.2, -6.0)],
-	"lama": [Vector3(2.0, 1.62, 9.6), Vector3(0.6, 0.0, 5.4)],
+	"lama": [Vector3(-10.6, 1.62, -7.4), Vector3(-8.2, 0.0, -8.4)],
 	"su": [Vector3(3.0, 1.62, 8.0), Vector3(-2.0, 9.0, -4.0)],
 	"fiato": [Vector3(3.6, 1.6, 6.6), Vector3(-5.5, 2.6, -4.0)],
 }
@@ -117,6 +117,8 @@ func _scatto(out: String, c: PackedStringArray) -> void:
 	if op.has("ombra"):
 		cosa = SalaNave._cosa_fuori()
 		viva.add_child(cosa)
+		cosa.rotation.z = 0.25
+		cosa.visible = true   # (parti_sala spegne quello che entra)
 	Nave._onda_t = NAN
 	viva.onda.set_process(true)
 	viva.onda._t = 60.1
@@ -127,6 +129,7 @@ func _scatto(out: String, c: PackedStringArray) -> void:
 			viva.onda.lancia(Vector3(cam.global_position.x, 0.0, cam.global_position.z))
 			viva.onda._t = Nave._onda_t - 0.5
 			viva.onda.arrivata = OndaSala.CORSA
+			viva.onda._lama.visible = true
 	for i in _attese:
 		await get_tree().process_frame
 	await RenderingServer.frame_post_draw
