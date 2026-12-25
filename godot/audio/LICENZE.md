@@ -389,6 +389,11 @@ I file originali usati sono copiati in `assets_src/audio/sorgenti/kenney/` con l
 | `fiume/chiusa_colpi.ogg` | 2.8 s | sintesi (originale) |  |
 | `fiume/chiusa_schianto.ogg` | 4.4 s | sintesi (originale) |  |
 | `fiume/cratere_apre.ogg` | 5.0 s | sintesi (originale) | rapide: il cratere si accende |
+| `fiume/gommone_roccia_01.ogg` | 1.2 s | sintesi (originale) | rapide: la gomma tesa che tocca lo scoglio |
+| `fiume/gommone_roccia_02.ogg` | 1.2 s | sintesi (originale) | rapide: la gomma tesa che tocca lo scoglio |
+| `fiume/gommone_roccia_03.ogg` | 1.2 s | sintesi (originale) | rapide: la gomma tesa che tocca lo scoglio |
+| `fiume/gorgoglio_bambu_01.ogg` | 5.0 s | sintesi (originale) | rapide: l'acqua che corre in una canna di bambù |
+| `fiume/gorgoglio_bambu_02.ogg` | 5.0 s | sintesi (originale) | rapide: l'acqua che corre in una canna di bambù |
 | `fiume/lei_mano_vinile.ogg` | 2.6 s | sintesi (originale) |  |
 | `fiume/lei_ninna_a.ogg` | 14.5 s | sintesi (originale) |  |
 | `fiume/lei_ninna_b.ogg` | 14.5 s | sintesi (originale) |  |
@@ -1056,4 +1061,4 @@ I file originali usati sono copiati in `assets_src/audio/sorgenti/kenney/` con l
 | `tunnel/nastri_vetro_03.ogg` | 1.7 s | sintesi (originale) |  |
 | `tunnel/nastri_vetro_04.ogg` | 1.7 s | sintesi (originale) |  |
 
-Totale: 1044 file, 19.5 MB (OGG Vorbis, 44,1 kHz; mono i suoni posizionati, stereo i fondi, la musica e i tuoni).
+Totale: 1049 file, 19.6 MB (OGG Vorbis, 44,1 kHz; mono i suoni posizionati, stereo i fondi, la musica e i tuoni).

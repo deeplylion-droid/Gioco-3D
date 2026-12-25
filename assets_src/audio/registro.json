@@ -3729,6 +3729,56 @@
   "lufs": -25.7,
   "lufs_max": -18.0
  },
+ "fiume/gommone_roccia_01": {
+  "file": "res://audio/fiume/gommone_roccia_01.ogg",
+  "canali": 1,
+  "durata": 1.2,
+  "loop": false,
+  "fonte": "sintesi",
+  "nota": "rapide: la gomma tesa che tocca lo scoglio",
+  "lufs": -25.6,
+  "lufs_max": -21.0
+ },
+ "fiume/gommone_roccia_02": {
+  "file": "res://audio/fiume/gommone_roccia_02.ogg",
+  "canali": 1,
+  "durata": 1.2,
+  "loop": false,
+  "fonte": "sintesi",
+  "nota": "rapide: la gomma tesa che tocca lo scoglio",
+  "lufs": -25.2,
+  "lufs_max": -21.0
+ },
+ "fiume/gommone_roccia_03": {
+  "file": "res://audio/fiume/gommone_roccia_03.ogg",
+  "canali": 1,
+  "durata": 1.2,
+  "loop": false,
+  "fonte": "sintesi",
+  "nota": "rapide: la gomma tesa che tocca lo scoglio",
+  "lufs": -28.2,
+  "lufs_max": -21.0
+ },
+ "fiume/gorgoglio_bambu_01": {
+  "file": "res://audio/fiume/gorgoglio_bambu_01.ogg",
+  "canali": 1,
+  "durata": 5.0,
+  "loop": false,
+  "fonte": "sintesi",
+  "nota": "rapide: l'acqua che corre in una canna di bambù",
+  "lufs": -24.0,
+  "lufs_max": -19.2
+ },
+ "fiume/gorgoglio_bambu_02": {
+  "file": "res://audio/fiume/gorgoglio_bambu_02.ogg",
+  "canali": 1,
+  "durata": 5.0,
+  "loop": false,
+  "fonte": "sintesi",
+  "nota": "rapide: l'acqua che corre in una canna di bambù",
+  "lufs": -24.0,
+  "lufs_max": -19.1
+ },
  "fiume/lei_mano_vinile": {
   "file": "res://audio/fiume/lei_mano_vinile.ogg",
   "canali": 1,
