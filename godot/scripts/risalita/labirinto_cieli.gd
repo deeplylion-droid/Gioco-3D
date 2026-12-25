@@ -58,7 +58,7 @@ const NOMI := ["alba", "mezzogiorno", "tramonto", "notte"]
 const DIR := "res://assets/fiume_stupore/cieli/"
 ## Le luci delle quattro ore: dove (cella e scarto), colore, forza. Appese al soffitto del capannone, senza ombre: quelle le fa lei.
 const LUCI := [[Vector3(-34.5, 3.6, -9.4), Color(1.0, 0.72, 0.62), 1.5], [Vector3(-34.5, 3.6, -16.4), Color(0.86, 0.95, 1.0), 1.4],
-		[Vector3(-33.2, 3.6, -21.6), Color(1.0, 0.55, 0.26), 1.7], [Vector3(-36.6, 3.6, -27.0), Color(0.42, 0.52, 1.0), 2.4]]
+		[Vector3(-32.5, 3.4, -19.5), Color(1.0, 0.55, 0.26), 1.9], [Vector3(-36.6, 3.6, -27.0), Color(0.42, 0.52, 1.0), 2.4]]
 ## La nave pende: l'acqua si inclina di tanto (gradi) in tanto (s); in fondo sale quasi alla griglia.
 const PENDE := 1.3
 const PERIODO := 9.0
@@ -189,7 +189,9 @@ func _usate() -> Array[String]:
 ## Le barre vere della griglia, cella per cella (il boccaporto resta aperto), il pavimento che ti tiene e l'acqua sotto.
 func _palco() -> void:
 	var barre: Array[Transform3D] = []
-	for cella in _usate():
+	var bordi: Array[Transform3D] = []
+	# (anche B8, dove non si va: lì il bambino col cubo sta in piedi dietro la grata)
+	for cella: String in _usate() + ["B8"]:
 		var c := centro(cella)
 		var buca := Rect2()
 		if BOCCAPORTI.has(cella):
@@ -208,8 +210,13 @@ func _palco() -> void:
 		if buca.has_area():
 			for l: Array in [[Vector3(BOCCA, 0.06, 0.05), Vector3(0, 0, -0.5)], [Vector3(BOCCA, 0.06, 0.05), Vector3(0, 0, 0.5)],
 					[Vector3(0.05, 0.06, BOCCA), Vector3(-0.5, 0, 0)], [Vector3(0.05, 0.06, BOCCA), Vector3(0.5, 0, 0)]]:
-				barre.append(_scatola(l[0], c + Vector3(buca.get_center().x, -0.01, buca.get_center().y) + (l[1] as Vector3) * BOCCA))
+				bordi.append(_scatola(l[0], c + Vector3(buca.get_center().x, 0.02, buca.get_center().y) + (l[1] as Vector3) * BOCCA))
 	_scatole("Griglia", barre, _materiale("ferro", Color(0.16, 0.17, 0.18), 0.45, 0.8))
+	# i cordoli delle buche: vernice gialla da cantiere, consumata. È da lì che esce la mano: l'occhio li deve trovare
+	_scatole("Cordoli", bordi, _materiale("giallo", Color(0.86, 0.62, 0.10), 0.7))
+	(_mat["giallo"] as StandardMaterial3D).emission_enabled = true
+	(_mat["giallo"] as StandardMaterial3D).emission = Color(0.86, 0.55, 0.08)
+	(_mat["giallo"] as StandardMaterial3D).emission_energy_multiplier = 0.06
 	# le travi sotto i bordi delle celle, fino a terra
 	var pali: Array[Transform3D] = []
 	for i in 5:
@@ -554,7 +561,7 @@ func _process(delta: float) -> void:
 		for a in get_tree().get_nodes_in_group(AcquaDiLei.GRUPPO):
 			if a is AcquaDiLei and (a as AcquaDiLei).chiave_zona == &"labirinto_cieli":
 				lei = a
-				lei.acque.append(_acqua)
+				# (niente lei.acque: vuole vasche vere, WaterTank; vuoto vuol dire «sempre in acqua». Con la mesh la luce restava spenta)
 		return
 	# gira sotto di te: un'ellisse larga attorno a dove sei, sempre sotto la griglia; ogni giro è un po' più stretto
 	_prossimo_giro -= delta
