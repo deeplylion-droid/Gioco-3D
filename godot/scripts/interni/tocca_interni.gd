@@ -20,7 +20,7 @@ func prepara(interni: Node3D, ambienti: Node3D) -> void:
 	_striscia = ambienti.find_child("striscia_viva", true, false) as MeshInstance3D
 	if _striscia:
 		_punto(&"carta", "Tira la carta", _striscia.global_transform * _striscia.get_aabb().get_center(), Vector3(0.45, 0.9, 0.35), _strappa)
-	# la maniglia della cabina del gabbiano (est, y 4,1): è chiusa; da dentro la girano
+	# la maniglia della cabina del gabbiano (ovest, y 9,6): è chiusa; da dentro la girano
 	_maniglia_porta = ambienti.find_child("porta_cabina_W096", true, false) as Node3D
 	_maniglia = ambienti.find_child("maniglia_W096", true, false) as Node3D
 	if _maniglia:

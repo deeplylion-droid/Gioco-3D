@@ -70,6 +70,12 @@ func _run() -> void:
 	p.teleport(Vector3(13.6, 0, -8.43), PI / 2.0 * -1.0, 0.0)
 	p.look_at_point(pack_node.global_position + Vector3(0, 0.35, 0))
 	await _frames(3)
+	# dalla 0.8.0 è un regalo: il primo gesto tira il fiocco, il secondo prende
+	if level.get(&"regalo_attivo"):
+		check(p.interactor.current is RegaloZaino, "il raggio trova il regalo")
+		await _hold(&"interact", 2)
+		await _frames(100)
+		check(not p.water_pack.equipped, "scartato, lo zaino è ancora sul gancio")
 	check(p.interactor.current is PackPickup, "il raggio trova lo zaino")
 	await _hold(&"interact", 2)
 	await _frames(3)
