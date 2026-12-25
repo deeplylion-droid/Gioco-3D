@@ -889,6 +889,16 @@
   "lufs": -30.0,
   "lufs_max": -27.5
  },
+ "bambini/bimbo_fiato_corto": {
+  "file": "res://audio/bambini/bimbo_fiato_corto.ogg",
+  "canali": 1,
+  "durata": 0.963,
+  "loop": false,
+  "fonte": "sintesi",
+  "nota": "rapide: il fiato corto di un bambino, al secondo lampo",
+  "lufs": -30.0,
+  "lufs_max": -23.9
+ },
  "bambini/bimbo_nocche_01": {
   "file": "res://audio/bambini/bimbo_nocche_01.ogg",
   "canali": 1,
@@ -3649,6 +3659,16 @@
   "lufs": -18.2,
   "lufs_max": -10.0
  },
+ "fiume/cratere_apre": {
+  "file": "res://audio/fiume/cratere_apre.ogg",
+  "canali": 1,
+  "durata": 5.0,
+  "loop": false,
+  "fonte": "sintesi",
+  "nota": "rapide: il cratere si accende",
+  "lufs": -25.7,
+  "lufs_max": -18.0
+ },
  "fiume/lei_mano_vinile": {
   "file": "res://audio/fiume/lei_mano_vinile.ogg",
   "canali": 1,
@@ -3729,6 +3749,26 @@
   "lufs": null,
   "lufs_max": -22.0
  },
+ "fiume/nastro_uccelli_loop": {
+  "file": "res://audio/fiume/nastro_uccelli_loop.ogg",
+  "canali": 1,
+  "durata": 12.0,
+  "loop": true,
+  "fonte": "sintesi",
+  "nota": "rapide: la cassetta degli uccelli, che rallenta col sole",
+  "lufs": -26.0,
+  "lufs_max": -19.1
+ },
+ "fiume/onda_gola": {
+  "file": "res://audio/fiume/onda_gola.ogg",
+  "canali": 1,
+  "durata": 9.0,
+  "loop": false,
+  "fonte": "sintesi",
+  "nota": "rapide: l'onda che riempie la gola; il fronte arriva a 4,2 s",
+  "lufs": -18.9,
+  "lufs_max": -12.4
+ },
  "fiume/onda_gonfia": {
   "file": "res://audio/fiume/onda_gonfia.ogg",
   "canali": 1,
@@ -3748,6 +3788,96 @@
   "nota": "",
   "lufs": -26.6,
   "lufs_max": -18.5
+ },
+ "fiume/scaglia_tela_01": {
+  "file": "res://audio/fiume/scaglia_tela_01.ogg",
+  "canali": 1,
+  "durata": 0.4,
+  "loop": false,
+  "fonte": "sintesi",
+  "nota": "rapide: un pezzo di cielo che scrocchia",
+  "lufs": null,
+  "lufs_max": -28.0
+ },
+ "fiume/scaglia_tela_02": {
+  "file": "res://audio/fiume/scaglia_tela_02.ogg",
+  "canali": 1,
+  "durata": 0.4,
+  "loop": false,
+  "fonte": "sintesi",
+  "nota": "rapide: un pezzo di cielo che scrocchia",
+  "lufs": null,
+  "lufs_max": -28.0
+ },
+ "fiume/scaglia_tela_03": {
+  "file": "res://audio/fiume/scaglia_tela_03.ogg",
+  "canali": 1,
+  "durata": 0.4,
+  "loop": false,
+  "fonte": "sintesi",
+  "nota": "rapide: un pezzo di cielo che scrocchia",
+  "lufs": null,
+  "lufs_max": -28.0
+ },
+ "fiume/scaglia_tela_04": {
+  "file": "res://audio/fiume/scaglia_tela_04.ogg",
+  "canali": 1,
+  "durata": 0.4,
+  "loop": false,
+  "fonte": "sintesi",
+  "nota": "rapide: un pezzo di cielo che scrocchia",
+  "lufs": null,
+  "lufs_max": -28.0
+ },
+ "fiume/sole_cade": {
+  "file": "res://audio/fiume/sole_cade.ogg",
+  "canali": 1,
+  "durata": 1.4,
+  "loop": false,
+  "fonte": "sintesi",
+  "nota": "rapide: la catena corre, il sole cade nella bocca (1,4 s)",
+  "lufs": -17.1,
+  "lufs_max": -12.6
+ },
+ "fiume/sole_scatto_01": {
+  "file": "res://audio/fiume/sole_scatto_01.ogg",
+  "canali": 1,
+  "durata": 1.1,
+  "loop": false,
+  "fonte": "sintesi",
+  "nota": "rapide: il sole scende di uno scatto",
+  "lufs": -28.0,
+  "lufs_max": -20.0
+ },
+ "fiume/sole_scatto_02": {
+  "file": "res://audio/fiume/sole_scatto_02.ogg",
+  "canali": 1,
+  "durata": 1.1,
+  "loop": false,
+  "fonte": "sintesi",
+  "nota": "rapide: il sole scende di uno scatto",
+  "lufs": -28.1,
+  "lufs_max": -20.0
+ },
+ "fiume/sole_scatto_03": {
+  "file": "res://audio/fiume/sole_scatto_03.ogg",
+  "canali": 1,
+  "durata": 1.1,
+  "loop": false,
+  "fonte": "sintesi",
+  "nota": "rapide: il sole scende di uno scatto",
+  "lufs": -28.0,
+  "lufs_max": -20.0
+ },
+ "fiume/tamburi_nastro_loop": {
+  "file": "res://audio/fiume/tamburi_nastro_loop.ogg",
+  "canali": 1,
+  "durata": 10.702,
+  "loop": true,
+  "fonte": "sintesi",
+  "nota": "rapide: i tamburi della cassetta, nel nero",
+  "lufs": -25.2,
+  "lufs_max": -19.0
  },
  "fiume/tre_colpetti": {
   "file": "res://audio/fiume/tre_colpetti.ogg",
@@ -7359,6 +7489,126 @@
   "lufs": -26.5,
   "lufs_max": -24.0
  },
+ "lei/lei_conta_a": {
+  "file": "res://audio/lei/lei_conta_a.ogg",
+  "canali": 1,
+  "durata": 5.085,
+  "loop": false,
+  "fonte": "sintesi",
+  "nota": "la mente di lei (24 dicembre), sintesi del progetto: la conta, nota a",
+  "lufs": -24.0,
+  "lufs_max": -19.0
+ },
+ "lei/lei_conta_b": {
+  "file": "res://audio/lei/lei_conta_b.ogg",
+  "canali": 1,
+  "durata": 5.085,
+  "loop": false,
+  "fonte": "sintesi",
+  "nota": "la mente di lei (24 dicembre), sintesi del progetto: la conta, nota b",
+  "lufs": -23.6,
+  "lufs_max": -18.4
+ },
+ "lei/lei_conta_c": {
+  "file": "res://audio/lei/lei_conta_c.ogg",
+  "canali": 1,
+  "durata": 5.083,
+  "loop": false,
+  "fonte": "sintesi",
+  "nota": "la mente di lei (24 dicembre), sintesi del progetto: la conta, nota c",
+  "lufs": -24.0,
+  "lufs_max": -17.5
+ },
+ "lei/lei_conta_d": {
+  "file": "res://audio/lei/lei_conta_d.ogg",
+  "canali": 1,
+  "durata": 5.085,
+  "loop": false,
+  "fonte": "sintesi",
+  "nota": "la mente di lei (24 dicembre), sintesi del progetto: la conta, nota d",
+  "lufs": -24.0,
+  "lufs_max": -17.7
+ },
+ "lei/lei_conta_e": {
+  "file": "res://audio/lei/lei_conta_e.ogg",
+  "canali": 1,
+  "durata": 5.085,
+  "loop": false,
+  "fonte": "sintesi",
+  "nota": "la mente di lei (24 dicembre), sintesi del progetto: la conta, nota e",
+  "lufs": -24.0,
+  "lufs_max": -17.9
+ },
+ "lei/lei_conta_f": {
+  "file": "res://audio/lei/lei_conta_f.ogg",
+  "canali": 1,
+  "durata": 5.085,
+  "loop": false,
+  "fonte": "sintesi",
+  "nota": "la mente di lei (24 dicembre), sintesi del progetto: la conta, nota f",
+  "lufs": -23.7,
+  "lufs_max": -17.2
+ },
+ "lei/lei_conta_g": {
+  "file": "res://audio/lei/lei_conta_g.ogg",
+  "canali": 1,
+  "durata": 5.085,
+  "loop": false,
+  "fonte": "sintesi",
+  "nota": "la mente di lei (24 dicembre), sintesi del progetto: la conta, nota g",
+  "lufs": -24.0,
+  "lufs_max": -18.5
+ },
+ "lei/lei_conta_h": {
+  "file": "res://audio/lei/lei_conta_h.ogg",
+  "canali": 1,
+  "durata": 5.083,
+  "loop": false,
+  "fonte": "sintesi",
+  "nota": "la mente di lei (24 dicembre), sintesi del progetto: la conta, nota h",
+  "lufs": -24.0,
+  "lufs_max": -17.9
+ },
+ "lei/lei_conta_i": {
+  "file": "res://audio/lei/lei_conta_i.ogg",
+  "canali": 1,
+  "durata": 5.085,
+  "loop": false,
+  "fonte": "sintesi",
+  "nota": "la mente di lei (24 dicembre), sintesi del progetto: la conta, nota i",
+  "lufs": -23.6,
+  "lufs_max": -18.2
+ },
+ "lei/lei_conta_l": {
+  "file": "res://audio/lei/lei_conta_l.ogg",
+  "canali": 1,
+  "durata": 5.765,
+  "loop": false,
+  "fonte": "sintesi",
+  "nota": "la mente di lei (24 dicembre), sintesi del progetto: la conta, nota l",
+  "lufs": -24.0,
+  "lufs_max": -20.3
+ },
+ "lei/lei_conta_l_giusta": {
+  "file": "res://audio/lei/lei_conta_l_giusta.ogg",
+  "canali": 1,
+  "durata": 5.765,
+  "loop": false,
+  "fonte": "sintesi",
+  "nota": "la mente di lei (24 dicembre), sintesi del progetto: la conta, nota l_giusta",
+  "lufs": -24.0,
+  "lufs_max": -20.2
+ },
+ "lei/lei_conta_ultima": {
+  "file": "res://audio/lei/lei_conta_ultima.ogg",
+  "canali": 1,
+  "durata": 2.0,
+  "loop": false,
+  "fonte": "sintesi",
+  "nota": "deposito: la decima nota, giusta: «arrivo»",
+  "lufs": -25.0,
+  "lufs_max": -23.0
+ },
  "lei/lei_contenta": {
   "file": "res://audio/lei/lei_contenta.ogg",
   "canali": 1,
@@ -8959,6 +9209,16 @@
   "lufs": -24.0,
   "lufs_max": -22.5
  },
+ "regia/altoparlante_respira": {
+  "file": "res://audio/regia/altoparlante_respira.ogg",
+  "canali": 1,
+  "durata": 5.2,
+  "loop": false,
+  "fonte": "sintesi",
+  "nota": "l'altoparlante del fiume si apre e respira",
+  "lufs": -27.0,
+  "lufs_max": -23.0
+ },
  "regia/anta_chiude": {
   "file": "res://audio/regia/anta_chiude.ogg",
   "canali": 1,
@@ -8999,6 +9259,66 @@
   "lufs": null,
   "lufs_max": -27.0
  },
+ "regia/bussata_corta_01": {
+  "file": "res://audio/regia/bussata_corta_01.ogg",
+  "canali": 1,
+  "durata": 0.6,
+  "loop": false,
+  "fonte": "sintesi",
+  "nota": "lei bussa sul vetro",
+  "lufs": -26.0,
+  "lufs_max": -20.0
+ },
+ "regia/bussata_corta_02": {
+  "file": "res://audio/regia/bussata_corta_02.ogg",
+  "canali": 1,
+  "durata": 0.6,
+  "loop": false,
+  "fonte": "sintesi",
+  "nota": "lei bussa sul vetro",
+  "lufs": -26.5,
+  "lufs_max": -20.5
+ },
+ "regia/bussata_corta_03": {
+  "file": "res://audio/regia/bussata_corta_03.ogg",
+  "canali": 1,
+  "durata": 0.6,
+  "loop": false,
+  "fonte": "sintesi",
+  "nota": "lei bussa sul vetro",
+  "lufs": -28.5,
+  "lufs_max": -22.5
+ },
+ "regia/bussata_lunga_01": {
+  "file": "res://audio/regia/bussata_lunga_01.ogg",
+  "canali": 1,
+  "durata": 1.5,
+  "loop": false,
+  "fonte": "sintesi",
+  "nota": "lei bussa sul vetro e la mano scivola",
+  "lufs": -26.3,
+  "lufs_max": -20.0
+ },
+ "regia/bussata_lunga_02": {
+  "file": "res://audio/regia/bussata_lunga_02.ogg",
+  "canali": 1,
+  "durata": 1.5,
+  "loop": false,
+  "fonte": "sintesi",
+  "nota": "lei bussa sul vetro e la mano scivola",
+  "lufs": -30.8,
+  "lufs_max": -20.2
+ },
+ "regia/bussata_lunga_03": {
+  "file": "res://audio/regia/bussata_lunga_03.ogg",
+  "canali": 1,
+  "durata": 1.5,
+  "loop": false,
+  "fonte": "sintesi",
+  "nota": "lei bussa sul vetro e la mano scivola",
+  "lufs": -31.3,
+  "lufs_max": -20.0
+ },
  "regia/caduta_vuoto": {
   "file": "res://audio/regia/caduta_vuoto.ogg",
   "canali": 1,
@@ -9009,6 +9329,16 @@
   "lufs": -20.8,
   "lufs_max": -12.3
  },
+ "regia/carillon_quattro_note": {
+  "file": "res://audio/regia/carillon_quattro_note.ogg",
+  "canali": 1,
+  "durata": 5.2,
+  "loop": false,
+  "fonte": "sintesi",
+  "nota": "la giostrina dell'infermeria: manca l'ultima nota",
+  "lufs": -29.8,
+  "lufs_max": -25.0
+ },
  "regia/cerotto_strappo": {
   "file": "res://audio/regia/cerotto_strappo.ogg",
   "canali": 1,
@@ -9018,6 +9348,16 @@
   "nota": "il cerotto sul guanto",
   "lufs": -32.1,
   "lufs_max": -24.0
+ },
+ "regia/nastro_adesivo": {
+  "file": "res://audio/regia/nastro_adesivo.ogg",
+  "canali": 1,
+  "durata": 4.6,
+  "loop": false,
+  "fonte": "sintesi",
+  "nota": "due file più in là nel magazzino",
+  "lufs": -35.5,
+  "lufs_max": -26.0
  },
  "regia/ninna_nanna_01": {
   "file": "res://audio/regia/ninna_nanna_01.ogg",
@@ -9059,6 +9399,16 @@
   "lufs": -25.0,
   "lufs_max": -20.2
  },
+ "regia/ninna_nanna_lontana": {
+  "file": "res://audio/regia/ninna_nanna_lontana.ogg",
+  "canali": 2,
+  "durata": 28.0,
+  "loop": false,
+  "fonte": "sintesi",
+  "nota": "la ninna nanna che arriva: dietro un muro, nella stanza, accanto all'orecchio",
+  "lufs": -26.8,
+  "lufs_max": -17.3
+ },
  "regia/pallone_rotola": {
   "file": "res://audio/regia/pallone_rotola.ogg",
   "canali": 1,
@@ -9068,6 +9418,16 @@
   "nota": "il pallone col rollio",
   "lufs": -31.1,
   "lufs_max": -25.0
+ },
+ "regia/pappagallo_due_note": {
+  "file": "res://audio/regia/pappagallo_due_note.ogg",
+  "canali": 1,
+  "durata": 1.9,
+  "loop": false,
+  "fonte": "sintesi",
+  "nota": "il pappagallo di vetroresina",
+  "lufs": -25.7,
+  "lufs_max": -23.0
  },
  "regia/passo_eco_grata_01": {
   "file": "res://audio/regia/passo_eco_grata_01.ogg",
@@ -9108,6 +9468,36 @@
   "nota": "la radio dello stanzino si accende da sola",
   "lufs": -26.7,
   "lufs_max": -24.0
+ },
+ "show/sigla_voce_banda": {
+  "file": "res://audio/show/sigla_voce_banda.ogg",
+  "canali": 1,
+  "durata": 20.0,
+  "loop": false,
+  "fonte": "sintesi",
+  "nota": "la sigla dello show, una voce per cassa, senza l'ultimo do",
+  "lufs": -20.0,
+  "lufs_max": -12.0
+ },
+ "show/sigla_voce_carillon": {
+  "file": "res://audio/show/sigla_voce_carillon.ogg",
+  "canali": 1,
+  "durata": 20.0,
+  "loop": false,
+  "fonte": "sintesi",
+  "nota": "la sigla dello show, una voce per cassa, senza l'ultimo do",
+  "lufs": -20.0,
+  "lufs_max": -14.9
+ },
+ "show/sigla_voce_organetto": {
+  "file": "res://audio/show/sigla_voce_organetto.ogg",
+  "canali": 1,
+  "durata": 20.0,
+  "loop": false,
+  "fonte": "sintesi",
+  "nota": "la sigla dello show, una voce per cassa, senza l'ultimo do",
+  "lufs": -21.0,
+  "lufs_max": -13.9
  },
  "squalo/bagnino_branchie_01": {
   "file": "res://audio/squalo/bagnino_branchie_01.ogg",
@@ -9729,6 +10119,56 @@
   "lufs": null,
   "lufs_max": -20.0
  },
+ "torre/giunto_veloce_01": {
+  "file": "res://audio/torre/giunto_veloce_01.ogg",
+  "canali": 1,
+  "durata": 0.073,
+  "loop": false,
+  "fonte": "sintesi",
+  "nota": "",
+  "lufs": null,
+  "lufs_max": -24.0
+ },
+ "torre/giunto_veloce_02": {
+  "file": "res://audio/torre/giunto_veloce_02.ogg",
+  "canali": 1,
+  "durata": 0.077,
+  "loop": false,
+  "fonte": "sintesi",
+  "nota": "",
+  "lufs": null,
+  "lufs_max": -22.0
+ },
+ "torre/giunto_veloce_03": {
+  "file": "res://audio/torre/giunto_veloce_03.ogg",
+  "canali": 1,
+  "durata": 0.075,
+  "loop": false,
+  "fonte": "sintesi",
+  "nota": "",
+  "lufs": null,
+  "lufs_max": -22.0
+ },
+ "torre/giunto_veloce_04": {
+  "file": "res://audio/torre/giunto_veloce_04.ogg",
+  "canali": 1,
+  "durata": 0.076,
+  "loop": false,
+  "fonte": "sintesi",
+  "nota": "",
+  "lufs": null,
+  "lufs_max": -22.0
+ },
+ "torre/pioggia_vetro_loop": {
+  "file": "res://audio/torre/pioggia_vetro_loop.ogg",
+  "canali": 1,
+  "durata": 8.0,
+  "loop": true,
+  "fonte": "sintesi",
+  "nota": "",
+  "lufs": -26.0,
+  "lufs_max": -25.3
+ },
  "torre/portone_torre_apre": {
   "file": "res://audio/torre/portone_torre_apre.ogg",
   "canali": 1,
@@ -9798,5 +10238,85 @@
   "nota": "",
   "lufs": -25.5,
   "lufs_max": -20.0
+ },
+ "torre/tubo_vento_loop": {
+  "file": "res://audio/torre/tubo_vento_loop.ogg",
+  "canali": 1,
+  "durata": 6.0,
+  "loop": true,
+  "fonte": "sintesi",
+  "nota": "",
+  "lufs": -20.0,
+  "lufs_max": -18.2
+ },
+ "torre/vetro_cede_01": {
+  "file": "res://audio/torre/vetro_cede_01.ogg",
+  "canali": 1,
+  "durata": 2.035,
+  "loop": false,
+  "fonte": "sintesi",
+  "nota": "",
+  "lufs": -20.5,
+  "lufs_max": -15.4
+ },
+ "torre/vetro_cede_02": {
+  "file": "res://audio/torre/vetro_cede_02.ogg",
+  "canali": 1,
+  "durata": 2.248,
+  "loop": false,
+  "fonte": "sintesi",
+  "nota": "",
+  "lufs": -21.2,
+  "lufs_max": -14.8
+ },
+ "tunnel/mare_ovattato_loop": {
+  "file": "res://audio/tunnel/mare_ovattato_loop.wav",
+  "canali": 1,
+  "durata": 10.7,
+  "loop": true,
+  "fonte": "sintesi",
+  "nota": "",
+  "lufs": -28.0,
+  "lufs_max": -23.3
+ },
+ "tunnel/nastri_vetro_01": {
+  "file": "res://audio/tunnel/nastri_vetro_01.ogg",
+  "canali": 1,
+  "durata": 1.723,
+  "loop": false,
+  "fonte": "sintesi",
+  "nota": "",
+  "lufs": -31.5,
+  "lufs_max": -26.0
+ },
+ "tunnel/nastri_vetro_02": {
+  "file": "res://audio/tunnel/nastri_vetro_02.ogg",
+  "canali": 1,
+  "durata": 1.72,
+  "loop": false,
+  "fonte": "sintesi",
+  "nota": "",
+  "lufs": -30.3,
+  "lufs_max": -26.0
+ },
+ "tunnel/nastri_vetro_03": {
+  "file": "res://audio/tunnel/nastri_vetro_03.ogg",
+  "canali": 1,
+  "durata": 1.724,
+  "loop": false,
+  "fonte": "sintesi",
+  "nota": "",
+  "lufs": -29.2,
+  "lufs_max": -26.0
+ },
+ "tunnel/nastri_vetro_04": {
+  "file": "res://audio/tunnel/nastri_vetro_04.ogg",
+  "canali": 1,
+  "durata": 1.722,
+  "loop": false,
+  "fonte": "sintesi",
+  "nota": "",
+  "lufs": -30.8,
+  "lufs_max": -26.0
  }
 }

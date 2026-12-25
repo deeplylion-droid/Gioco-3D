@@ -89,11 +89,29 @@ uniform vec4 flow_shape_1 = vec4(0.2, 0.08, 1.0, 0.5);
 group_uniforms riflessi;
 /** 0 = solo cubemap di riserva, 1 = SSR + cubemap, 2 = riflesso planare. */
 uniform int reflection_mode = 1;
+/** Quanto le lampade alte si vedono nell'acqua anche dove le pareti della vasca le coprirebbero (la piscina, dalla
+    spiaggia, specchierebbe solo muro nero). 0 = riflesso esatto. */
+uniform float riflesso_alto : hint_range(0.0, 1.0) = 0.0;
+/** Metri d'acqua in più per il solo colore, a riva: il bordo è acqua chiara, non un orlo nero. */
+uniform float riva_chiara : hint_range(0.0, 1.0) = 0.3;
 uniform float reflection_strength : hint_range(0.0, 2.0) = 1.0;
 uniform sampler2D planar_reflection_tex : filter_linear, repeat_disable;
 /** Il riflesso che la mostra prima (DoppioAcqua): la sua copia vista dallo specchio, sfondo trasparente. 0 = spento. */
 uniform sampler2D doppio_tex : filter_linear, repeat_disable, hint_default_transparent;
 uniform float doppio : hint_range(0.0, 2.0) = 0.0;
+/** Il ricordo (RicordoAcqua): dietro un'onda l'acqua specchia la stanza com'era. Cubemap con la luce compressa c/(1+c). */
+uniform samplerCube ricordo_tex : source_color, filter_linear_mipmap;
+/** Verso dell'onda (x, z unitario), dove finisce il ricordo e dov'è la cresta (m, lungo il verso, dal centro). */
+uniform vec4 ricordo_onda = vec4(1.0, 0.0, -1000.0, -1000.0);
+/** Quanto è forte il ricordo (0 = spento) e quanto è alta la cresta (m). */
+uniform float ricordo = 0.0;
+uniform float ricordo_cresta = 0.0;
+/** La scatola su cui sta il ricordo (il bordo della vasca, dove siedono) e il punto da cui è stato visto. */
+uniform vec3 ricordo_min = vec3(-7.0, -0.1, -13.0);
+uniform vec3 ricordo_max = vec3(7.0, 11.5, 5.2);
+uniform vec3 ricordo_da = vec3(0.0, 0.45, 0.35);
+/** La quota del pelo di allora: la piscina era piena, e nel riflesso i muri della vasca non c'erano. */
+uniform float ricordo_pelo = 0.0;
 uniform float planar_distortion : hint_range(0.0, 0.5) = 0.08;
 /** Riflessi allungati in verticale (frazione dell'altezza dello schermo): le scie delle luci
  *  sull'acqua increspata. 0 = riflesso netto. */
@@ -202,6 +220,40 @@ vec3 box_projected_dir(vec3 wp, vec3 dir) {
 	return normalize(wp + dir * max(t, 0.0) - env_capture_pos);
 }
 
+float ricordo_dove(vec2 xz) {
+	return dot(xz - onde_centro, ricordo_onda.xy);
+}
+
+// 1 dove l'onda è appena passata, 0 dove non è ancora arrivata o dove la seconda onda l'ha portato via
+float ricordo_qui(vec2 xz) {
+	float d = ricordo_dove(xz);
+	return ricordo > 0.0 ? smoothstep(ricordo_onda.z, ricordo_onda.z + 1.6, d) * (1.0 - smoothstep(ricordo_onda.w - 0.3, ricordo_onda.w, d)) : 0.0;
+}
+
+// la cresta (davanti ripida, dietro lunga) e quella che viene a riprenderselo: altezza e pendenza lungo il verso
+vec2 ricordo_onde(vec2 xz) {
+	if (ricordo_cresta <= 0.0) {
+		return vec2(0.0);
+	}
+	vec2 acc = vec2(0.0);
+	for (int i = 0; i < 2; i++) {
+		float x = ricordo_dove(xz) - (i == 0 ? ricordo_onda.w : ricordo_onda.z);
+		float l = x > 0.0 ? 0.28 : 0.75;
+		float h = ricordo_cresta * (i == 0 ? 1.0 : 0.7) * exp(-x * x / (l * l));
+		acc += vec2(h, -2.0 * x / (l * l) * h);
+	}
+	return acc;
+}
+
+vec3 ricordo_specchia(vec3 wp, vec3 dir, float rough) {
+	wp.y = ricordo_pelo;
+	vec3 inv = 1.0 / (dir + vec3(1e-5));
+	vec3 t = max((ricordo_max - wp) * inv, (ricordo_min - wp) * inv);
+	vec3 d = normalize(wp + dir * max(min(min(t.x, t.y), t.z), 0.0) - ricordo_da);
+	vec3 c = min(textureLod(ricordo_tex, d, rough * 6.0).rgb, vec3(0.97));
+	return c / (1.0 - c);
+}
+
 vec3 env_lookup(vec3 wp, vec3 dir_world, float rough) {
 	if (!env_cubemap_valid) {
 		return env_fallback_color;
@@ -289,6 +341,7 @@ void vertex() {
 			+ acqua_onde(wp.xz, onde_scala, 1.0).z * onde_forza) * (1.0 - quiete) - flow_dip(wp.xz);
 	h += nave_pendenza_acqua(wp.xz - onde_centro) * onde_pende;
 	h += acqua_anelli(length(wp.xz - water_lei.xy), quota).x;
+	h += ricordo_onde(wp.xz).x;
 	VERTEX.y += h;
 	v_world = wp + vec3(0.0, h, 0.0);
 }
@@ -346,6 +399,10 @@ void fragment() {
 	vec4 onda_viva = acqua_onde(wp.xz, onde_scala, lod_onde);
 	s += onda_viva.xy * onde_forza;
 	s *= 1.0 - quiete;
+	// dietro l'onda l'acqua si distende, ma non si ferma: ferma vuol dire lei
+	float rammenta = ricordo_qui(wp.xz);
+	s *= 1.0 - 0.9 * rammenta;
+	s += ricordo_onda.xy * ricordo_onde(wp.xz).y;
 	s += nave_giu.xz / max(-nave_giu.y, 0.2) * onde_pende;
 	float e = 0.03;
 	vec2 dip_slope = vec2(flow_dip(wp.xz + vec2(e, 0.0)) - flow_dip(wp.xz - vec2(e, 0.0)),
@@ -417,6 +474,15 @@ void fragment() {
 		vec3 rdir_w = reflect(vdir, n_world);
 		rdir_w.y = abs(rdir_w.y);
 		vec3 refl = env_lookup(wp, rdir_w, ruvida);
+		if (riflesso_alto > 0.0) {
+			// la scia delle lampade: più direzioni sopra e sotto quella esatta, vince la più accesa
+			for (int k = 1; k < 5; k++) {
+				vec3 su = normalize(rdir_w + vec3(0.0, float(k) * 0.16, 0.0));
+				vec3 giu = normalize(vec3(rdir_w.x, max(rdir_w.y - float(k) * 0.09, 0.02), rdir_w.z));
+				float pk = 1.0 - float(k) * 0.2;
+				refl = max(refl, max(env_lookup(wp, su, 0.12), env_lookup(wp, giu, 0.12)) * pk);
+			}
+		}
 		// le scie si allungano di piu' guardando l'acqua di taglio
 		float stretch = reflection_stretch * mix(0.35, 1.0, 1.0 - n_dot_v) * (1.0 - quiete);
 		if (reflection_mode == 2) {
@@ -440,11 +506,17 @@ void fragment() {
 		} else if (reflection_mode == 1) {
 			vec3 rdir_v = normalize((VIEW_MATRIX * vec4(rdir_w, 0.0)).xyz);
 			vec4 ssr = trace_ssr(VERTEX, rdir_v, PROJECTION_MATRIX, INV_PROJECTION_MATRIX, INV_VIEW_MATRIX, level - 0.03, ruvida, stretch);
-			refl = mix(refl, ssr.rgb, ssr.a);
+			refl = mix(refl, max(ssr.rgb, refl * riflesso_alto), ssr.a);
 		}
 
 		float lei_specchio = 0.0;
 		vec3 lei_colore = vec3(0.0);
+		vec3 allora = vec3(0.0);
+		if (rammenta > 0.0) {
+			// (nell'emissione come il doppio di lei: un riflesso vero, visto dall'alto, sarebbe il 3% e non si leggerebbe)
+			allora = ricordo_specchia(wp, rdir_w, ruvida) * ricordo * mix(0.75, 1.3, fres);
+			refl *= 1.0 - rammenta;
+		}
 		if (doppio > 0.0) {
 			// sotto gli anelli arriva a pezzi; nel fiato si ricompone da sola
 			vec2 duv = vec2(1.0 - SCREEN_UV.x, SCREEN_UV.y) + vec2(-s.x, s.y) * far_fade * 0.16;
@@ -485,9 +557,10 @@ void fragment() {
 		// la luce diffusa dal volume la calcolano le luci di Godot sull'albedo
 		// la luce passa meglio dove l'onda è sottile: le creste si accendono, i cavi si scuriscono (nel fiato, uniforme)
 		float cresta_viva = mix(1.0, 0.45 + 2.6 * onda_viva.a * onda_viva.a + 1.2 * max(dot(onda_viva.xy, -vdir.xz), 0.0) * 4.0, clamp(onde_forza, 0.0, 1.0) * (1.0 - quiete));
+		vec3 tr_riva = exp(-sigma_t * (path + riva_chiara));
 		vec3 inscatter = scatter_color * (vec3(1.0) - tr);
 		ALBEDO = mix(inscatter * kt, mix(scum_color, foam_color, foam / max(cover, 1e-4)), cover);
-		EMISSION = (refr * tr + scatter_color * scatter_ambient * cresta_viva * (vec3(1.0) - tr) + glow) * kt * (1.0 - cover * 0.85);
+		EMISSION = (refr * tr + scatter_color * scatter_ambient * cresta_viva * (vec3(1.0) - tr_riva) + glow) * kt * (1.0 - cover * 0.85);
 		// la scia di lei: l'acqua dov'è passata resta sua per una quarantina di secondi, a filamenti
 		if (ripple_rect.z > 0.0) {
 			vec2 ruv = (wp.xz - ripple_rect.xy) / ripple_rect.zw;
@@ -499,6 +572,7 @@ void fragment() {
 			}
 		}
 		// dove c'è lei lo specchio vince sul fondo: anche in un'acqua chiara si legge
+		EMISSION = mix(EMISSION, EMISSION * 0.25 + allora, rammenta);
 		EMISSION = mix(EMISSION, EMISSION * 0.2 + lei_colore, lei_specchio);
 		RADIANCE = vec4(refl * reflection_strength * (1.0 - riflesso_in_emissione), 1.0);
 		EMISSION += refl * reflection_strength * fres * (1.0 - cover) * riflesso_in_emissione;

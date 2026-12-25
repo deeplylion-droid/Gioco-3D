@@ -1,0 +1,25 @@
+{
+ "lato": 1.6,
+ "piedi_y": 0.1,
+ "nota": "u = .5 + x / lato, v = 1 - (y + piedi_y) / lato; x cresce verso dove guarda",
+ "tira_catena": {
+  "Left": [
+   -0.155,
+   0.832
+  ],
+  "Right": [
+   -0.08,
+   0.806
+  ]
+ },
+ "catena_rotta": {
+  "Left": [
+   -0.097,
+   0.476
+  ],
+  "Right": [
+   0.145,
+   0.689
+  ]
+ }
+}

@@ -1,6 +1,6 @@
 class_name TortaDiSale
 extends Node3D
-## La torta della festa mai cominciata (racconto.md, 3): il mare l'ha fatta di sale. Accanto, un piatto con la balena. Le candeline
+## La torta della festa mai cominciata (racconto.md, 3): il mare l'ha fatta di sale. Le candeline
 ## sono cinque più gli anni passati (NottiVere.candeline). Si appoggia su un tavolo: origine al centro, sul piano. [method accendi] al blackout.
 
 const FIAMMA := Color(1.0, 0.68, 0.30)
@@ -11,6 +11,8 @@ var _pasta: Array[StandardMaterial3D] = []
 var _luce: OmniLight3D
 var _k := 0.0
 var _vuole := 0.0
+## Quante candeline si sono già spente da sole ([method spegni_una]).
+var spente := 0
 
 
 static func nuova() -> TortaDiSale:
@@ -26,7 +28,7 @@ func _ready() -> void:
 	sale.rim_enabled = true
 	sale.rim = 0.35
 	var rosa := StandardMaterial3D.new()
-	rosa.albedo_color = Color(0.56, 0.36, 0.38)
+	rosa.albedo_color = Color(0.68, 0.60, 0.58)
 	rosa.roughness = 0.7
 	# (la luce delle candeline nella pasta e nel sale, che da vicino la fanno passare)
 	for m: StandardMaterial3D in [sale, rosa]:
@@ -68,15 +70,7 @@ func _ready() -> void:
 	var sp := SurfaceTool.new()
 	sp.begin(Mesh.PRIMITIVE_TRIANGLES)
 	sp.append_from(piatto, 0, Transform3D(Basis(), Vector3(0, 0.005, 0)))
-	piatto = piatto.duplicate()
-	piatto.top_radius = 0.095
-	piatto.bottom_radius = 0.075
-	sp.append_from(piatto, 0, Transform3D(Basis(), Vector3(0.33, 0.005, 0.10)))
 	_mesh(sp, sale)
-	var b := Contrassegni.segno(&"balena", 0.10)
-	b.rotation = Vector3(-PI / 2.0, 0.3, 0)
-	b.position = Vector3(0.33, 0.0115, 0.10)
-	add_child(b)
 	# le candeline: troppe per un bambino. Prima il giro di sotto, poi quello di sopra
 	var n := NottiVere.candeline()
 	var mm := MultiMesh.new()
@@ -151,12 +145,52 @@ func accendi(si: bool, subito := false) -> void:
 	set_process(true)
 
 
+## Se ne spegne una, sempre del giro di sotto, dal davanti. Con [param si_vede] resta un filo di fumo e un soffio.
+func spegni_una(si_vede := true) -> void:
+	var mf := _fiamme.multimesh
+	if spente >= mf.instance_count:
+		return
+	var t := mf.get_instance_transform(spente)
+	mf.set_instance_transform(spente, Transform3D(Basis.from_scale(Vector3.ONE * 0.0001), t.origin))
+	spente += 1
+	if si_vede:
+		_fumo(t.origin)
+		var s := AudioStreamPlayer3D.new()
+		s.stream = load("res://audio/finale/candelina.ogg")
+		s.bus = &"Effetti"
+		s.unit_size = 2.0
+		s.max_distance = 9.0
+		s.finished.connect(s.queue_free)
+		add_child(s)
+		s.position = t.origin
+		s.play()
+
+
+## Un filo di fumo che sale storto e si perde in due secondi.
+func _fumo(da: Vector3) -> void:
+	var q := QuadMesh.new()
+	q.size = Vector2(0.05, 0.22)
+	q.center_offset = Vector3(0, 0.11, 0)
+	var m := ShaderMaterial.new()
+	m.shader = preload("res://scripts/racconto/sala/filo_di_fumo.gdshader")
+	var mi := MeshInstance3D.new()
+	mi.name = "FiloDiFumo"
+	mi.mesh = q
+	mi.material_override = m
+	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	mi.position = da
+	add_child(mi)
+	var tw := create_tween()
+	tw.tween_method(func(v: float): m.set_shader_parameter(&"vita", v), 0.0, 1.0, 2.6)
+	tw.tween_callback(mi.queue_free)
+
+
 func _process(delta: float) -> void:
 	_k = move_toward(_k, _vuole, delta * 0.4)
 	var t := Time.get_ticks_msec() * 0.001
 	var trema := 0.90 + 0.07 * sin(t * 9.1) * sin(t * 5.3) + 0.03 * sin(t * 23.0)
 	_mat.emission_energy_multiplier = 4.0 * _k * trema
-	_luce.light_energy = 0.9 * _k * trema
+	_luce.light_energy = 0.9 * _k * trema * (1.0 - 0.05 * spente)
 	for m in _pasta:
 		m.emission_energy_multiplier = 0.16 * _k * trema
 	if _k <= 0.0 and _vuole <= 0.0:

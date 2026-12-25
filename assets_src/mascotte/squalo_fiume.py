@@ -242,12 +242,12 @@ def membra(arm, bracci):
         dirigi(arm, f'braccio.{s}', a); dirigi(arm, f'avambraccio.{s}', b); dirigi(arm, f'mano.{s}', c)
 
 
-def in_piedi(arm, t, periodo, chino=0.0, giu=0.0):
+def in_piedi(arm, t, periodo, chino=0.0, giu=0.0, coda=0.22):
     """in piedi nell'acqua alle ginocchia: respira, il peso va piano da una parte all'altra, la coda ondeggia sotto il pelo"""
     azzera(arm); u = 2 * math.pi * t / periodo
     piazza(arm, chino, -GINOCCHIA - giu + 0.008 * math.sin(2 * u), lato=0.02 * math.sin(u))
     ruota(arm, 'petto', (1, 0, 0), 1.6 * math.sin(2 * u))
-    for i, n in enumerate(('coda1', 'coda2', 'coda3')): dirigi(arm, n, (0.22 * math.sin(u - 0.7 * i), 1.0, -0.75))
+    for i, n in enumerate(('coda1', 'coda2', 'coda3')): dirigi(arm, n, (coda * math.sin(u - 0.7 * i), 1.0, -0.75))
     return u
 
 
@@ -270,6 +270,14 @@ def pose_braccia_aperte(arm, t):
     u = in_piedi(arm, t, 4.0, chino=-8.0); k = 0.05 * math.sin(u)
     membra(arm, {'L': ((1, -.25, .12 + k), (.75, -.62, .30 + k), (.35, -1, .10)), 'R': ((-1, -.25, .12 - k), (-.75, -.62, .30 - k), (-.35, -1, .10))})
     ruota(arm, 'collo', (1, 0, 0), 10.0); ruota(arm, 'testa', (1, 0, 0), 6.0); bocca(arm, 26.0 + 4.0 * math.sin(2 * u))
+
+
+def pose_strada(arm, t):
+    # all'asciutto, in mezzo alla strada, di spalle: non fa niente. Respira, il peso va piano da una parte all'altra. La testa è bassa e un poco
+    # piegata, come chi aspetta qualcosa. Non si volta mai.
+    u = in_piedi(arm, t, 7.0, chino=-12.0, giu=-GINOCCHIA, coda=0.06)
+    membra(arm, {'L': ((.30, -.10, -1), (.10, -.24, -1), (.02, -.20, -1)), 'R': ((-.30, -.10, -1), (-.10, -.24, -1), (-.02, -.20, -1))})
+    ruota(arm, 'collo', (1, 0, 0), 10.0); ruota(arm, 'testa', (1, 0, 0), 8.0); ruota(arm, 'testa', (0, 1, 0), 9.0 + 1.5 * math.sin(u)); bocca(arm, 3.0)
 
 
 # La mano sul bordo della ciambella: dove stanno gli artigli (m: x di lato, avanti, sopra il pelo). Il gioco mette lo squalo così che
@@ -296,6 +304,7 @@ def pose_unghie(arm, t):
 ANIMAZIONI = {
     'fiume_in_piedi': (5.0, True, pose_in_piedi),
     'fiume_voltato': (5.0, True, pose_voltato),
+    'strada_spalle': (7.0, True, pose_strada),
     'fiume_braccia_aperte': (4.0, True, pose_braccia_aperte),
     'fiume_mano': (4.0, True, pose_mano),
     'fiume_unghie': (3.0, True, pose_unghie),
@@ -307,7 +316,7 @@ ANIMAZIONI = {
 }
 # chi può stare sopra il pelo in ogni animazione
 FUORI_PERMESSO = {
-    'fiume_in_piedi': 'tutto', 'fiume_voltato': 'tutto', 'fiume_braccia_aperte': 'tutto', 'fiume_mano': 'tutto', 'fiume_unghie': 'tutto',
+    'fiume_in_piedi': 'tutto', 'fiume_voltato': 'tutto', 'strada_spalle': 'tutto', 'fiume_braccia_aperte': 'tutto', 'fiume_mano': 'tutto', 'fiume_unghie': 'tutto',
     'fiume_nuota': 'pinna',
     'fiume_emerge': 'testa',
     'fiume_attacco': 'testa',
@@ -463,7 +472,7 @@ def provino(uscita):
     l = bpy.data.objects.new('l', bpy.data.lights.new('l', 'POINT')); l.data.energy = 220; l.location = (1.5, -2.5, 2.6); sc.collection.objects.link(l)
     bpy.ops.mesh.primitive_plane_add(size=14); w = bpy.context.object; mt = bpy.data.materials.new('acqua'); mt.use_nodes = True; b = mt.node_tree.nodes['Principled BSDF']; b.inputs['Base Color'].default_value = (.01, .03, .03, 1); b.inputs['Roughness'].default_value = .1; w.data.materials.append(mt)
     cam = bpy.data.objects.new('c', bpy.data.cameras.new('c')); sc.collection.objects.link(cam); sc.camera = cam; cam.data.lens = 28
-    nomi = ['fiume_in_piedi', 'fiume_voltato', 'fiume_braccia_aperte', 'fiume_mano', 'fiume_unghie']; g = Image.new('RGB', (380 * 5, 760))
+    nomi = [os.environ['SOLO']] * 5 if os.environ.get('SOLO') else ['fiume_in_piedi', 'fiume_voltato', 'fiume_braccia_aperte', 'fiume_mano', 'fiume_unghie']; g = Image.new('RGB', (380 * 5, 760))
     for i, n in enumerate(nomi):
         ANIMAZIONI[n][2](arm, .6)
         for j, (pos, tgt) in enumerate((((.3, -3.0, .85), (0, 0, .75)) if n != 'fiume_voltato' else ((.9, 3.0, .85), (0, 0, .9)), ((3.2, -1.4, 1.1), (0, -.2, .7)))):

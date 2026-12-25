@@ -1,7 +1,8 @@
 """La foto nera: dai quattro scatti del motore (rendi_foto.gd) alle tre texture del gioco.
   allora.jpg   la foto finita   ·   senza.jpg   la stessa, con la barca vuota
   soglie.png   R quando compare ogni punto (0 subito, 1 per ultimo) · G dov'è il bambino · B il disco della luna
-Uso: blender-venv/bin/python assets_src/finale/foto_nera.py <cartella degli scatti>
+  seconda.jpg  (con «seconda» in fondo) la foto di chi lo rigioca dopo averlo finito
+Uso: blender-venv/bin/python assets_src/finale/foto_nera.py <cartella degli scatti> [seconda]
 """
 import os
 import sys
@@ -10,10 +11,11 @@ import cv2
 import numpy as np
 
 D = sys.argv[1]
+SECONDA = sys.argv[2:] == ['seconda']     # solo la foto della seconda partita: seconda.jpg, le altre tre non si toccano
 FUORI = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'godot', 'assets', 'racconto', 'foto')
 N, K = 1024, 0.4112
 leggi = lambda n: cv2.resize(cv2.imread(os.path.join(D, n + '.png')).astype(np.float32) / 255, (N, N), interpolation=cv2.INTER_AREA)  # noqa: E731
-senza, allora, vuota, stanza = [leggi(n) for n in ('senza', 'allora', 'vuota', 'stanza')]
+senza, allora, vuota, stanza = [leggi(n) for n in (('seconda',) * 4 if SECONDA else ('senza', 'allora', 'vuota', 'stanza'))]
 bl = lambda a, r: cv2.GaussianBlur(a, (0, 0), r)  # noqa: E731
 rng = np.random.default_rng(97)
 
@@ -72,6 +74,11 @@ def pellicola(a):
 
 
 os.makedirs(FUORI, exist_ok=True)
+if SECONDA:
+    rng = np.random.default_rng(1)
+    cv2.imwrite(os.path.join(FUORI, 'seconda.jpg'), (pellicola(leggi('seconda')) * 255).astype(np.uint8), [cv2.IMWRITE_JPEG_QUALITY, 92])
+    print('fatta la seconda')
+    sys.exit()
 rng = np.random.default_rng(1)
 A = pellicola(allora)
 rng = np.random.default_rng(1)

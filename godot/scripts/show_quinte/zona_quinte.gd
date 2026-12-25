@@ -93,10 +93,12 @@ func _process(delta: float) -> void:
 	if not attivo:
 		return
 	var d := 0.0 if p == null else _distanza(p.global_position)
-	var serve := p != null and _ordine() >= ORDINE_DA and d < VICINO
+	# (col giocatore già nella vasca dello show il teatro non serve più: la vasca gli sta accanto, non basta la distanza)
+	var finite := ZonaVasca.quinte_finite()
+	var serve := p != null and _ordine() >= ORDINE_DA and d < VICINO and not finite
 	if serve and quinte == null and not _nasce:
 		_chiedi()
-	elif quinte and p and d > LONTANO:
+	elif quinte and p and (d > LONTANO or (finite and d > 6.0)):
 		_togli()
 	if quinte:
 		var si := p == null or d < 16.0

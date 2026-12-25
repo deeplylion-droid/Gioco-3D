@@ -1,3 +1,4 @@
+class_name RisalitaGioco
 extends Node3D
 ## Le stanze nuove della strada di risalita (tappa 7, GDD "Allungare il capitolo", nota approvata il 18
 ## ottobre in docs/proposte/fiume_infermeria/nota_logica.md), messe nello scafo:
@@ -51,6 +52,9 @@ const ORDINE_A := 160
 ## Il rosso che passa (risalita_fiume.md, 12): nella scala di servizio e nel corridoio verso il fiume le lampade d'emergenza
 ## girano. Falso: ferme, com'erano (scelta «luce di adesso» del 30 ottobre).
 const ROSSO_CHE_PASSA := true
+## Lo show di Jilly (0.8.0): camerini, teatro d'ombre, vasca. Vero: C3 è chiusa dalla grata verde e si passa dalla porta degli
+## artisti, fino al vano oltre la grata. Falso: la porta degli artisti resta chiusa e C3 è aperta, com'era.
+static var show_attivo := true
 const F := preload("res://scripts/risalita/fiume_gioco.gd")
 const I := preload("res://scripts/risalita/infermeria_gioco.gd")
 const P := preload("res://scripts/risalita/stanza_pozze.gd")
@@ -101,11 +105,17 @@ const ARREDO_CORRIDOIO := preload("res://assets/ambienti_tecnici/corridoio_fiume
 ## Falso: le stanze si caricano subito in _ready e restano sempre, come prima (strumenti e test che le vogliono
 ## sempre). Lo stesso con Engine.set_meta(&"risalita_subito", true).
 @export var a_richiesta := true
+## Il deposito dei premi sotto il magazzino (0.8.0): il furto della tessera, lo scivolo, il montacarichi. Falso: il lettore
+## torna com'era e il muro del magazzino resta chiuso.
+static var deposito_attivo := true
+var deposito: DepositoARichiesta
 var fiume: Node3D
 var infermeria: Node3D
 var pozze: Node3D
 ## Le quinte dello show, dietro la porta degli artisti.
 var quinte: ZonaQuinte
+## La vasca dello show e il corridoio che riporta in C3 (solo con [member show_attivo]).
+var vasca_show: ZonaVasca
 ## Vero mentre la stanza delle pozze, costruita subito, si disegna fuori vista con lei in posa.
 var riscaldo_pozze := false
 var _in_caricamento := false
@@ -174,10 +184,14 @@ func _ready() -> void:
 	# (il giocatore qui non c'è ancora: viene dopo nella sala)
 	if Engine.has_meta(&"risalita_subito"):
 		a_richiesta = false
+	if deposito_attivo:
+		deposito = DepositoARichiesta.new()
+		deposito.name = "Deposito"
+		add_child(deposito)
 	var subito := not a_richiesta
 	if not subito and GameState.is_restoring():
 		var pos: Array = (GameState.snapshot.get("player", {}) as Dictionary).get("position", [])
-		subito = pos.size() == 3 and _vicino(Vector3(pos[0], pos[1], pos[2]))
+		subito = pos.size() == 3 and _vicino(Vector3(pos[0], pos[1], pos[2])) and not _nel_deposito(Vector3(pos[0], pos[1], pos[2]))
 	if subito:
 		_metti_stanze(load(SCENA_FIUME) as PackedScene, load(SCENA_INFERMERIA) as PackedScene, false)
 
@@ -446,9 +460,21 @@ func _scala_di_servizio() -> void:
 	_muro(Vector3(1.05, 0.5, 0.2), Vector3(pa, 2.35, c1 + 0.1), 1.1)      # (base 1,1: solo l'architrave, da 2,1 in su)
 	_box(Vector3(1.05, 0.2, 0.2), Vector3(pa, -0.1, c1 + 0.1), _mat_pav)
 	_box(Vector3(s1 - x + 0.2, 0.2, 0.2), Vector3((s1 + x - 0.2) * 0.5, 2.7, c1 + 0.1), _mat_cemento)
+	ZonaQuinte.attivo = show_attivo
 	quinte = ZonaQuinte.new()
 	quinte.name = "ZonaQuinte"
 	add_child(quinte)
+	if show_attivo:
+		vasca_show = ZonaVasca.new()
+		vasca_show.name = "ZonaVasca"
+		add_child(vasca_show)
+		var u := vasca_show.uscita
+		u.cemento = _mat_cemento
+		u.lamiere = _mat_lamiere
+		u.pavimento = _mat_pav
+		u.pericolo = _mat_pericolo
+		u.giallo = _mat_giallo
+		u.costruisci()
 	var n0 := xe + 0.2
 	var n1 := PORTA_C3.x - 0.15 + 0.2
 	_muro(Vector3(n1 - n0, 2.6, 0.2), Vector3((n0 + n1) * 0.5, 1.3, c0 - 0.1), 0.0, [OBLO_SERVIZIO, ObloLei.PIASTRA * 0.5, FORO_OBLO])
@@ -1152,7 +1178,8 @@ func _libera(nodi: Array[Node3D]) -> void:
 ## Vero mentre le stanze si costruiscono, si disegnano fuori vista o si riaccendono a pezzi: prima di liberare la sala
 ## (ripartenza, ritorno al titolo) si aspetta che finiscano (Game.aspetta_caricamenti, SalaPrincipale.lavori_in_corso).
 func lavori_in_corso() -> bool:
-	return is_instance_valid(_fiume_nuovo) or _riaccendendo or (is_instance_valid(quinte) and quinte.lavori_in_corso())
+	return is_instance_valid(_fiume_nuovo) or _riaccendendo or (is_instance_valid(quinte) and quinte.lavori_in_corso()) \
+			or (is_instance_valid(vasca_show) and vasca_show.lavori_in_corso())
 
 
 ## Le stanze via, con lo stato dei loro oggetti messo da parte in GameState.
@@ -1203,8 +1230,21 @@ func _vicino(p: Vector3) -> bool:
 ## Le stanze servono: col giocatore vicino, o dalla sala pompe al magazzino (gli ultimi checkpoint), o tornando
 ## indietro dopo.
 func _serve(p: Vector3) -> bool:
+	if _nel_deposito(p):
+		return false
+	# (tornati su con la tessera: solo se si torna indietro davvero)
+	if deposito and deposito.tessera.stato == TesseraRubata.Stato.RIPRESA and fiume == null:
+		return _vicino(p)
 	var ordine := int(GameState.snapshot.get("order", -1))
+	# (le rapide vengono prima: finché non si è al loro bivio il fiume aspetta, InnestoRapide)
+	if Engine.get_meta(&"rapide_prima_del_fiume", false):
+		return false
 	return _vicino(p) or (ordine >= ORDINE_DA and (ordine < ORDINE_A or _distanza(p) < RITORNO))
+
+
+## Il giocatore è nel deposito, che sta fra le zone delle stanze ma non le vede: le stanze si possono togliere.
+func _nel_deposito(p: Vector3) -> bool:
+	return deposito != null and DepositoARichiesta.dentro(p)
 
 
 func _process(_delta: float) -> void:
@@ -1222,7 +1262,7 @@ func _process(_delta: float) -> void:
 				_urgente()
 			elif not _in_caricamento and _fiume_nuovo == null:
 				_richiedi_tutto()
-		elif fiume and not serve and _distanza(pos) > LONTANO:
+		elif fiume and not serve and (_distanza(pos) > LONTANO or _nel_deposito(pos)):
 			_togli_stanze()
 		if _in_caricamento:
 			_controlla_thread()
