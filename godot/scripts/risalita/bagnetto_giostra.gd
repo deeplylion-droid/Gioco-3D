@@ -19,7 +19,7 @@ func _init() -> void:
 	angolo = 133.0
 	s_da = 11.0
 	s_ferma = 18.0
-	durata = 10.0
+	durata = 5.0
 	s_fino = 25.0
 
 
@@ -129,22 +129,22 @@ func _telo_su(k: float) -> void:
 	_spugna.visible = k > 0.001
 
 
-## Versa (3,2 s), tre colpetti sulla testa, poi l'asciugamano.
+## Versa, tre colpetti sulla testa, poi l'asciugamano: tutto in sei secondi, metà arrivando e metà nella sosta breve.
 func _vive(_delta: float) -> void:
-	var q := t_ferma if ferma else (0.0 if vestita == 0 else fmod(t, 10.0))
-	var versa := smoothstep(0.2, 0.9, q) * (1.0 - smoothstep(3.4, 3.8, q))
+	var q := t if vestita == 0 else fmod(t, 10.0)
+	var versa := smoothstep(0.2, 0.9, q) * (1.0 - smoothstep(2.0, 2.4, q))
 	_acqua.set_shader_parameter(&"forza", versa * _forza)
 	if versa > 0.5:
 		_una_volta("versa", &"zaino_gocce", Vector3(0, 1.2, -2.1), 4.0, 0.9)
 	var colpi := 0.0
-	if q > 4.2 and q < 6.3:
-		var k := fmod(q - 4.2, 0.7) / 0.7
+	if q > 2.6 and q < 4.25:
+		var k := fmod(q - 2.6, 0.55) / 0.55
 		colpi = sin(minf(k * 2.0, 1.0) * PI)
 		_una_volta("tre", &"tre_colpetti", Vector3(0, 1.2, -2.1), 4.0, 1.1)
 	_jilly.rotation = Vector3(0.10 * versa + 0.13 * colpi, 0.05 * sin(t * 0.8), 0.03 * sin(t * 1.1))
 	_jilly.position.y = -0.05 * colpi
 	(_bimbo.get_node(^"Testa") as Node3D).rotation.x = 0.10 * versa + 0.14 * colpi
-	var su := smoothstep(6.8, 8.6, q)
+	var su := smoothstep(4.5, 6.0, q)
 	_telo_su(su)
 	if su > 0.02:
 		_una_volta("spugna", &"asciugamano", Vector3(0, 0.8, -2.0), 6.0)

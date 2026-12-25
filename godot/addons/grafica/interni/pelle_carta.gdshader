@@ -14,6 +14,8 @@ uniform float dondolo = 0.018;
 uniform vec2 spinta = vec2(0.0);   // il rollio (-1..1), dalla nave: la mette KitInterni
 // le tre unghiate dello squalo: (x0, y0, x1, y1) lungo il muro nella zona, larghezza zero = spente
 uniform vec4 unghia[3];
+// un riquadro che non respira (x0, y0, x1, y1): dove è attaccato un disegno
+uniform vec4 tesa = vec4(0.0);
 uniform float unghia_larga = 0.016;
 
 void vertex() {
@@ -21,8 +23,12 @@ void vertex() {
 	float fase = p.x * 0.9 + p.z * 0.9;
 	float r = sin(TIME * 0.85 + fase) * 0.6 + sin(TIME * 0.31 + fase * 0.4) * 0.4;
 	float s = COLOR.b * (dondolo * (sin(TIME * 1.3 + fase * 3.0) * 0.4) + 0.02 * spinta.x);
-	VERTEX += NORMAL * COLOR.a * (mix(respiro * r, 0.0, COLOR.b));
-	VERTEX.x += s * COLOR.a;
+	// dove la carta si è scollata: chiazze larghe. Solo in fuori: il ferro è a 8 mm, e tirata indietro la carta ci finiva
+	// dietro (il quarto canale del colore, che lo diceva punto per punto, l'esportazione di Blender non lo scrive)
+	float molle = smoothstep(0.50, 0.72, textureLod(rumore, vec2(p.x - p.z, p.y) * 0.21 + 0.4, 2.0).r);
+	molle *= 1.0 - step(tesa.x, p.x) * step(p.x, tesa.z) * step(tesa.y, p.y) * step(p.y, tesa.w);
+	VERTEX += NORMAL * molle * respiro * (0.5 + 0.5 * r) * (1.0 - step(0.5, COLOR.b));
+	VERTEX.x += s * 0.4;
 	pz = p;
 	nz = normalize(MODEL_NORMAL_MATRIX * NORMAL);
 }

@@ -191,7 +191,8 @@ func _run() -> void:
 			break
 		await get_tree().process_frame
 	check(finita[0] and _vuoto(o), "dopo il distacco l'oblò resta vuoto")
-	check(_pelle_volte > 0 and _pelle_max <= 0.0, "posa %s: la pelle di lei sempre dentro la cisterna e dietro il vetro, dalla comparsa al distacco (%d misure, peggio %.3f m: %s; per stato %s)" % [o.posa, _pelle_volte, _pelle_max, _pelle_dove, _pelle_per_stato])
+	# (il vetro sta 15 mm più in qua del filo del muro: le ciocche che ci si appoggiano lo passano di poco e restano dietro)
+	check(_pelle_volte > 0 and _pelle_max <= 0.012, "posa %s: la pelle di lei sempre dentro la cisterna e dietro il vetro, dalla comparsa al distacco (%d misure, peggio %.3f m: %s; per stato %s)" % [o.posa, _pelle_volte, _pelle_max, _pelle_dove, _pelle_per_stato])
 	p.teleport(lontano)
 	await _frames(5)
 	p.look_at_point(SalaTorre.b(torre.dati["pozzo"]) + Vector3.UP * 1.5)

@@ -182,7 +182,7 @@ func _run() -> void:
 	var attesi := {&"agnello": &"orecchio_cuore_loop", &"coniglio": &"", &"orsetto": &"orecchio_stoffa_loop", &"muro": &"orecchio_nenia"}
 	for chi: StringName in attesi:
 		var p := o.punti[chi] as Node3D
-		g.teleport(p.global_position + Vector3(0.0, -p.global_position.y + 0.05, 0.9), 0.0, 0.0)
+		g.teleport(p.global_position + Vector3(0.0, -p.global_position.y + 0.05, -0.75 if chi == &"coniglio" else 0.9), 0.0, 0.0)   # (il coniglio ha il cavallo a dondolo dietro)
 		await get_tree().physics_frame
 		(p as Interactable).interact(g)
 		await _secondi(0.3)

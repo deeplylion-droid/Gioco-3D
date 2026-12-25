@@ -469,6 +469,8 @@ func _fine() -> void:
 
 ## Una stanza nuova (lei com'era all'inizio della partita se [param dimostrativa], se no la prima volta è già passata).
 func _nuova_stanza(dimostrativa := true) -> void:
+	# (la stanza si rifà senza passare dalla ripartenza, che nel gioco ridà la camera al giocatore dopo una morte)
+	RegiaCamera.azzera()
 	var vecchia := get_node_or_null(^"StanzaPozzeProva")
 	if vecchia:
 		vecchia.name = "Vecchia"

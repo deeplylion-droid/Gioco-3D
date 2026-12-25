@@ -467,8 +467,8 @@ def corridoio(M):
     # (25 ottobre) 1,2 x 1,6 m (il 3:4 della texture), la cornice da 0,30 a 2,00 m sotto la canalina dei cavi (2,05) e
     # la carta a 3 mm dal muro (a 1,6 cm, con gli strappi, si vedeva sospesa)
     cx, cz, cw, ch = 14.6, 1.15, 1.2, 1.6
-    y0c = 0.016 if KIT else 0.0      # sulle lamiere chiodate del kit
-    statico.append(L.piano('cartellone_medusa', (cx, y0c + 0.003, cz), cw, ch, M['cartellone'], rot=(R(90), 0, 0)))
+    y0c = 0.009 if KIT else 0.0      # sulle lamiere chiodate del kit
+    statico.append(L.piano('cartellone_medusa', (cx, y0c + (0.010 if KIT else 0.003), cz), cw, ch, M['cartellone'], rot=(R(90), 0, 0)))
     cor = [L.scatola('cornice', (cx - cw / 2 - 0.05, y0c, cz - ch / 2 - 0.05), (cx + cw / 2 + 0.05, y0c + 0.03, cz - ch / 2), M['vernice_gialla']),
            L.scatola('cornice', (cx - cw / 2 - 0.05, y0c, cz + ch / 2), (cx + cw / 2 + 0.05, y0c + 0.03, cz + ch / 2 + 0.05), M['vernice_gialla']),
            L.scatola('cornice', (cx - cw / 2 - 0.05, y0c, cz - ch / 2), (cx - cw / 2, y0c + 0.03, cz + ch / 2), M['vernice_gialla']),
@@ -757,8 +757,8 @@ def spogliatoi(M):
 
     # ---- panche
     statico.append(panca('panca_ovest', 4.45, 4.0, 4.85, 9.8, M))
-    statico.append(panca('panca_est', 9.15, 4.6 if KIT else 4.0, 9.55, 7.8 if KIT else 7.4, M, rotta=True))
-    L.col_scatola((4.45, 4.0, 0), (4.85, 9.8, 0.45)); L.col_scatola((9.15, 4.6 if KIT else 4.0, 0), (9.55, 7.8 if KIT else 7.4, 0.45))
+    statico.append(panca('panca_est', 9.15, 4.0, 9.55, 7.4, M, rotta=True))
+    L.col_scatola((4.45, 4.0, 0), (4.85, 9.8, 0.45)); L.col_scatola((9.15, 4.0, 0), (9.55, 7.4, 0.45))
     # cartello con i pittogrammi vicino all'ingresso
     statico.append(L.piano('cartello_regole_spogliatoi', (8.2, 10.990, 1.65) if KIT else (8.6, 3.012, 1.65), 0.45, 0.6, M['cartello_regole'], rot=(R(90), 0, R(180) if KIT else 0)))
     statico.append(L.tubo_percorso('tubi_spogliatoi', [(3.0, 10.75, 2.6), (11.0, 10.75, 2.6)], 0.07, M['ruggine']))

@@ -480,7 +480,12 @@ func _process(_d: float) -> void:
 	if cam == null or sala == null:
 		return
 	var c := cam.global_position
-	_s = float(sala.proietta_vicino(c, _s)[0])
+	# (dopo un salto, come la ripartenza da un checkpoint, il ramo vicino a prima non è quello giusto: si cerca su tutta la
+	# strada; senza, oltre il vetro si vedeva il cielo)
+	var pr := sala.proietta_vicino(c, _s)
+	if absf(float(pr[1])) > sala.muro + 2.5 or c.distance_to(sala.punto(float(pr[0]))) > 14.0:
+		pr = sala.proietta(c)
+	_s = float(pr[0])
 	var qui := false
 	if c.y < -21.0:
 		for v in SalaSottomarino.vetrate:
@@ -512,10 +517,10 @@ static func costole(sala: SalaSottomarino, nodo: Node3D, s0: float, s1: float) -
 	for v in SalaSottomarino.vetrate:
 		var a := float(v[0])
 		var b := float(v[1])
-		var dove: Array = [[a, 0.30, 0.30], [b, 0.30, 0.30]]
+		var dove: Array = [[a, 0.30, 0.095], [b, 0.30, 0.095]]
 		var s := ceilf((a + 0.8) / 3.0) * 3.0
 		while s < b - 0.8:
-			dove.append([s, 0.16, 0.20])
+			dove.append([s, 0.16, 0.08])   # (sporge 8 cm dal vetro: non serve collisione, il corpo di chi cammina ne tiene 35 dal muro)
 			s += 3.0
 		for c in dove:
 			if float(c[0]) >= s0 and float(c[0]) < s1:
@@ -607,8 +612,8 @@ static func _correnti(sala: SalaSottomarino, st: SurfaceTool, a: float, b: float
 			var pb := sala.punto(t)
 			var ra := sala.destra(s)
 			var rb := sala.destra(t)
-			for f in [[Vector2(0.10, -0.035), Vector2(0.10, 0.035), n], [Vector2(0.10, -0.035), Vector2(-0.02, -0.035), -tg],
-					[Vector2(0.10, 0.035), Vector2(-0.02, 0.035), tg]]:
+			for f in [[Vector2(0.06, -0.035), Vector2(0.06, 0.035), n], [Vector2(0.06, -0.035), Vector2(-0.02, -0.035), -tg],
+					[Vector2(0.06, 0.035), Vector2(-0.02, 0.035), tg]]:
 				var q0: Vector2 = v + n * (f[0] as Vector2).x + tg * (f[0] as Vector2).y
 				var q1: Vector2 = v + n * (f[1] as Vector2).x + tg * (f[1] as Vector2).y
 				var vv: Vector2 = f[2]

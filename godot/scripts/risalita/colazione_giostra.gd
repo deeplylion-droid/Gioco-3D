@@ -19,7 +19,7 @@ func _init() -> void:
 	angolo = 42.0
 	s_da = 23.5
 	s_ferma = 31.0
-	durata = 8.0
+	durata = 3.0
 	s_fino = 38.5
 
 
@@ -122,7 +122,7 @@ func _luce(k: float) -> void:
 func _vive(delta: float) -> void:
 	_scimmia.rotation.x = 0.07 * sin(t * 2.3)
 	_sole.rotation.z = 0.05 * sin(t * 0.9)
-	var gira := (ferma and t_ferma > 2.6) or vestita >= 2
+	var gira := fiume.s > s_ferma - 3.2 or vestita >= 2
 	if gira and _testa_giro == 0.0:
 		_una_volta("teste", &"nave_scricchiolio", Vector3(0, 1.0, -2.8), 2.0, 1.4)
 	_testa_giro = move_toward(_testa_giro, 1.0 if gira else 0.0, delta / 0.55)

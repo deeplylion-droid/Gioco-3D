@@ -19,6 +19,9 @@ const LONTANO := 5.0
 ## Il pannello che si rompe (s da, s a), a destra.
 const VETRO := Vector2(492.0, 498.0)
 const BATTE_DA := 503.0
+## Entro qui (s) l'àncora ha battuto comunque: da SERRA_DA in poi l'oscillazione si affretta quanto serve per arrivarci.
+const SERRA_DA := 510.0
+const BATTE_ENTRO := 540.0
 const PERNO := Vector3(-41.0, 12.0, 0.0)
 const FUNE := 37.5
 const PERIODO := 10.5
@@ -252,6 +255,10 @@ func _dondola(delta: float) -> void:
 		var giri := roundf((manca - al_colpo) / PERIODO)
 		var errore := manca - (al_colpo + maxf(giri, 0.0) * PERIODO)
 		w *= 1.0 - clampf(errore * 0.12, -0.12, 0.12)
+	if mare_entra and ancora_c_e and s > SERRA_DA and sala.attivo:
+		# (limite duro sulla posizione: soste e ritorni possono rovinare la correzione qui sopra, ma il colpo cade prima del portello)
+		var resta := maxf((BATTE_ENTRO - s) / maxf(sala._v_bersaglio, 2.5), 0.1)
+		w = maxf(w, fposmod(PI * 1.5 - _fi, TAU) / resta)
 	_fi = fposmod(_fi + w * delta, TAU)
 	var x := sin(_fi) * ampiezza()          # negativo: verso il quarto ramo, dove sei tu
 	if s >= BATTE_DA and mare_entra and sala.attivo and s - VETRO.y >= LONTANO:

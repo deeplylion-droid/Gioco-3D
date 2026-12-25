@@ -54,13 +54,15 @@ vec3 mare_resta(float dist) {
 vec3 mare_dentro(vec3 o, vec3 d, float dist, int passi, vec2 px) {
 	const float M = 0.036;
 	float tutto = 1.0 - exp(-M * dist);
-	float dado = 0.25 + 0.5 * fract(52.9829189 * fract(dot(px, vec2(0.06711056, 0.00583715))));
+	// (con pochi passi niente sgranatura: si vedeva una trama a puntini; i fasci si fondono piu' vicino)
+	float dado = 0.5 + (passi >= 24 ? 0.5 : 0.0) * (fract(52.9829189 * fract(dot(px, vec2(0.06711056, 0.00583715)))) - 0.5);
+	float corto = min(float(passi) / 28.0, 1.0);
 	vec3 somma = vec3(0.0);
 	for (int i = 0; i < passi; i++) {
 		float u = (float(i) + dado) / float(passi) * tutto;
 		float t = -log(max(1.0 - u, 1e-5)) / M;
 		// (il peso: quello che resta diviso la densita' con cui si pesca)
-		somma += mare_arriva_a(o + d * t, smoothstep(24.0, 52.0, t)) * exp(-t * (MARE_MANGIA - vec3(M)));
+		somma += mare_arriva_a(o + d * t, smoothstep(24.0 * corto, 52.0 * corto, t)) * exp(-t * (MARE_MANGIA - vec3(M)));
 	}
 	somma *= tutto / (M * float(passi));
 	float verso = max(dot(d, normalize(MARE_VERSO)), 0.0);

@@ -17,7 +17,7 @@ signal finito_arrivo(come: Arrivo, respinto: bool)
 
 const VUOTO := 8.0
 ## Il primo giro: tratto e metro di ogni arrivo.
-const PRIMO_GIRO := [[&"Giusto1", 1.5, Arrivo.SOTTO], [&"Giusto1", 17.96, Arrivo.MANO], [&"Giusto2", 1.0, Arrivo.DIETRO],
+const PRIMO_GIRO := [[&"Giusto1", 1.5, Arrivo.SOTTO], [&"Giusto1", 18.8, Arrivo.MANO], [&"Giusto2", 1.0, Arrivo.DIETRO],
 	[&"Giusto2", 22.0, Arrivo.DAVANTI]]
 ## Quanto pesa la mano (gradi), quanto aspetta prima di artigliare (s), quanto getto la stacca (s).
 const MANO_GRADI := 9.0

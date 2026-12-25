@@ -136,7 +136,7 @@ static func _tingi(n: Node3D, c: Color) -> void:
 # --- L'agnellino -------------------------------------------------------------------------------------------------
 
 ## Il modello calmo vero, senza la logica di Bambino (qui non scappa e non si gira: sta seduto e basta), piegato sulla
-## seggiolina: anche e ginocchia a 90 gradi, le mani sulle gambe, la testa un filo bassa.
+## seggiolina: le gambe corte stese in avanti, come un pupazzo, le mani sulle gambe, la testa un filo bassa.
 func _metti_agnello(perno: Node3D) -> void:
 	agnello = AGNELLO.instantiate() as Node3D
 	agnello.name = "Agnellino"
@@ -149,18 +149,19 @@ func _metti_agnello(perno: Node3D) -> void:
 	_sk.reset_bone_poses()
 	for lato in ["Left", "Right"]:
 		var s := 1.0 if lato == "Left" else -1.0
-		_piega(lato + "UpLeg", Vector3.RIGHT, -82.0)
+		_piega(lato + "UpLeg", Vector3.RIGHT, -66.0)
 		_piega(lato + "UpLeg", Vector3.UP, s * 9.0)
-		_piega(lato + "Leg", Vector3.RIGHT, 80.0)
+		_piega(lato + "Leg", Vector3.RIGHT, 12.0)
 		_piega(lato + "Arm", Vector3.FORWARD, s * 52.0)
 		_piega(lato + "Arm", Vector3.RIGHT, -30.0)
 		_piega(lato + "ForeArm", Vector3.RIGHT, -46.0)
 		_piega(lato + "ForeArm", Vector3.UP, -s * 22.0)
 	_piega("Spine02", Vector3.RIGHT, 5.0)
 	_piega("Head", Vector3.RIGHT, 6.0)
-	# il sedere sulla seduta: l'anca a 6 cm dal piano
+	# il sedere sulla seduta, la schiena davanti allo schienale (misurati sulla mesh in posa: la pancia scende 31 cm sotto
+	# l'anca, la schiena sta 14 cm dietro)
 	var anca := (agnello.global_transform.affine_inverse() * _sk.global_transform * _sk.get_bone_global_pose(_sk.find_bone("Hips"))).origin
-	agnello.position = Vector3(0.0, SEDUTA + 0.085 - anca.y, 0.01 - anca.z)
+	agnello.position = Vector3(0.0, SEDUTA + 0.315 - anca.y, 0.10 - anca.z)
 	for mi: MeshInstance3D in agnello.find_children("*", "MeshInstance3D", true, false):
 		for k in mi.mesh.get_surface_count():
 			var o := mi.get_active_material(k) as StandardMaterial3D
