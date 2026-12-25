@@ -1,4 +1,8 @@
 {
-	"tetti": {"luci": 72},
-	"perche": "Provvisorio (tecnica, 24 dicembre): la giostra porta le luci da 47 a 69. Da confermare dal coordinatore con risalita-fiume; in vista il tetto resta 16 (tecnica.md, 3.10)."
+	"tetti": {
+		"luci": 72,
+		"texture_mb": 118,
+		"shader": 24
+	},
+	"perche": "Provvisorio (tecnica, 24 dicembre): la giostra porta le luci da 47 a 69. Da confermare dal coordinatore con risalita-fiume; in vista il tetto resta 16 (tecnica.md, 3.10). 0.8.0 (coordinatore, 25 dicembre): 117 MB e 24 shader, i cieli dipinti e l'acqua vera sotto la griglia dei disegni falsi."
 }
