@@ -6,6 +6,9 @@ uniform bool ciocche = true;
 uniform sampler2D tex_colore : source_color, filter_linear_mipmap_anisotropic, repeat_enable;
 uniform sampler2D tex_normal : hint_normal, filter_linear_mipmap_anisotropic, repeat_enable;
 uniform vec3 tinta : source_color = vec3(1.0);
+// Al bordo della sagoma lo specchio radente (Fresnel) faceva un filo bianco largo un pixel, a scatti: nessun antialiasing lo
+// salva. Lì la normale si gira verso chi guarda e il lucido si spegne. 0: com'era (post-camera, 0.8.0).
+uniform float bordo_morbido : hint_range(0.0, 1.0) = 1.0;
 varying vec3 r;
 varying float lungo;
 varying float occ;
@@ -36,9 +39,14 @@ void fragment() {
 	ALBEDO = col * buio;
 	ROUGHNESS = clamp(mix(0.58, 0.46, bagnato) + 0.12 * (t.b - 0.5) - 0.10 * goccia, 0.1, 1.0);
 	SPECULAR = 0.28 * buio * mix(0.35, 1.0, fondo);
+	float verso = dot(NORMAL, VIEW);
+	float bordo = (1.0 - smoothstep(0.05, 0.42, verso)) * bordo_morbido;
+	NORMAL = normalize(NORMAL + VIEW * max(0.12 - verso, 0.0) * bordo_morbido);
+	ROUGHNESS = mix(ROUGHNESS, 0.95, bordo);
+	SPECULAR *= 1.0 - 0.9 * bordo;
 	AO = mix(0.35, 1.0, fondo);
 	AO_LIGHT_AFFECT = 0.4;
-	ANISOTROPY = 0.5; ANISOTROPY_FLOW = vec2(0.0, 1.0);
+	ANISOTROPY = 0.5 * (1.0 - bordo); ANISOTROPY_FLOW = vec2(0.0, 1.0);
 	float b = battito(1.55);
 	float sotto = smoothstep(3.95, 3.45, r.y);
 	EMISSION = lei_rosa * luce * sotto * lungo * 0.045 * (0.3 + 1.4 * b) * buio;             // le punte prendono la luce della gola
