@@ -21,6 +21,10 @@ const PARTI := {
 	"interni": ["Interni"],
 	"tecnici": ["Tecnici"],
 	"sala": ["Sala", "LuciSala", "Vasca", "Vasche", "Piscina", "Gioco/Campana"],
+	# (la sala al buio come la vede chi gioca: con l'aria, i coni, gli acquari, le vetrate, il portone e la scia)
+	# (senza la piscina e la vasca di lei: tutto insieme non sta in memoria)
+	"buio": ["Sala", "LuciSala", "Vasche", "Atmosfera", "Gioco/Campana", "Gioco/EnigmaAcquari", "Gioco/Vetrate", "Gioco/PortoneTorre"],
+	"ordine": ["Sala", "LuciSala", "Gioco/Campana", "Gioco/Ordine"],
 	"acquari": ["Sala", "LuciSala", "Vasche", "Gioco/EnigmaAcquari"],
 }
 
@@ -255,14 +259,24 @@ func _fermi() -> void:
 func _carica(zona: String, scena: String, collaudo: String) -> void:
 	if PARTI.has(zona):
 		ps = PARTI_SALA.new()
-		ps.raggio = 22.0
+		ps.raggio = 16.0 if zona in ["buio", "ordine"] else 22.0
 		# (tecnici e interni si caricano con le mesh accese: LookTecnici misura la sua zona su quelle visibili, e con le mesh
 		# spente restava senza il suo ambiente e senza rimbalzo)
-		radice = await ps.carica(get_tree(), PARTI[zona], ps.SALA, zona in ["sala", "acquari"])
+		radice = await ps.carica(get_tree(), PARTI[zona], ps.SALA, zona in ["sala", "acquari", "buio", "ordine"])
 		giocatore = ps.giocatore
 		UnificaMateriali.unifica(radice)
-		if zona in ["sala", "acquari"]:
+		if zona in ["sala", "acquari", "buio", "ordine"]:
 			_nebbia_della_sala()
+		if zona == "buio":
+			# l'aria della sala (innesto dell'atmosfera) e la scia rosa di RitornoAlBuio, coi punti della scena
+			radice.add_child((load("res://innesti/sala/20_atmosfera_zone.tscn") as PackedScene).instantiate())
+			var b := BavaRosa.new()
+			b.larghezza = 0.34
+			b.seme = 3
+			b.punti = PackedVector3Array([Vector3(-0.62, 0, 12.33), Vector3(-1.8, 0, 13), Vector3(-4.6, 0, 12.55), Vector3(-9, 0, 12.5),
+					Vector3(-13.5, 0, 12.45), Vector3(-16.3, 0, 12.2), Vector3(-18.2, 0, 10.8), Vector3(-18.3, 0, 6), Vector3(-18.3, 0, 1.3),
+					Vector3(-18.3, 0, -4.1), Vector3(-16.3, 0, -5.5), Vector3(-14.7, 0, -6.1)])
+			radice.add_child(b)
 	elif zona == "risalita":
 		var z := (load("res://scenes/risalita/risalita.tscn") as PackedScene).instantiate() as Node3D
 		z.set(&"a_richiesta", false)

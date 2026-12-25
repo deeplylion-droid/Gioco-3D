@@ -37,9 +37,11 @@ var _fronte := Transform3D.IDENTITY
 var _fermo := 0.0
 
 
-static func aggancia_a(n: Node) -> void:
-	if n is ObloLei and n.name == OBLO and acceso and n.get_node_or_null(^"LeiTiRifa") == null:
-		n.add_child.call_deferred(LeiTiRifa.new())
+## La chiama ogni oblò quando nasce (ObloLei._ready): così c'è sempre, anche con «Continua» e dopo una morte, e c'è già quando il
+## salvataggio rimette le cose a posto («già vista» compreso).
+static func aggancia_a(n: ObloLei) -> void:
+	if n.name == OBLO and acceso and n.get_node_or_null(^"LeiTiRifa") == null:
+		n.add_child(LeiTiRifa.new())
 
 
 func _ready() -> void:

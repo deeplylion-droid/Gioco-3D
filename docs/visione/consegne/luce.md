@@ -55,3 +55,30 @@ Fogli con alto e basso affiancati in `docs/visione/scatti/luce/`: `080_stazione.
 - Non misurate: rapide di notte (lo scatto prende la sfumata a metà), torre (la zona non ha ancora la riga `ZonaLuce`), interni con l'esposizione a 0,9, stivaletti, le due rosse dell'area bimbi.
 - **Deposito dopo l'unione**: valgono le luci della squadra tecnici (stanza nuova: gabbia con la cassetta, scaffale dei peluche). I fogli e i numeri del deposito qui sopra sono della stanza di prima: da rifare.
 - Le zone di camerini e teatro le mette la squadra quinte (`_zone()`).
+
+## 0.8.0, la strada della sala al buio e le vetrate
+- **Una cosa sola chiama.** Dalla serranda: otto lumini in fila al muro (`LuciSalaRegia.FILA`), già accesi al blackout, sopra la scia rosa, e in fondo la rossa sotto la struttura dei bimbi (48). Le altre basse valgono fra 4 e 20 (`BASSE_ENERGIE`), le rosse sulle uscite il 35% (`USCITE_AL_BUIO`). Dalla spiaggia chiamano i due acquari.
+- **I lumini della partita** (`GuidaLumini`: uno ogni quattro minuti se resti fermo al buio) sono accesi: `LuminoNotte.attivi`. Quello del magazzino aspetta il raccordo, che si carica a richiesta.
+- **Vetrate** e acqua viva accese: `Vetrate.gioco`, `AcquarioVetro.vivo`. Le loro due ombre le hanno cedute la rossa dietro la vasca e quella dello squalo.
+- I fari della statua, già spenti, avevano ancora il vetro acceso: spento.
+- Banco: `scatti_luce.sh zona=buio collaudo=ritorno` ha l'aria, gli acquari, il portone e la scia, ma non la piscina né la vasca di lei (non stanno in memoria). Foglio prima/dopo: `080_sala_buio_lumini.jpg`. Test: `tests/squadre/luce/test_fila_lumini.gd`.
+- Al preset basso le vetrate vanno senza sagoma e al 45%: la sagoma si proietta con la matrice dell'ombra e senza ombra il fascio spariva. Per tutte le altre luci vedi qui sotto.
+- Indietro: `LuminoNotte.attivi = false`, `Vetrate.gioco = false`, `AcquarioVetro.vivo = false`.
+- **Il fiocco sulla catasta di sdrai** (`Gioco/Ordine`): un filo di luce calda senza ombra, `FiloSulFiocco`.
+
+## 0.8.0, le luci con una sagoma al preset basso
+La sagoma (`light_projector`) si proietta con la matrice dell'ombra: senza ombra sparisce tutto il fascio. La regola sta in `Grafica._applica_sagoma`: al
+livello minimo delle ombre chi resta senza ombra va anche senza sagoma, liscio, e la riprende risalendo. Chi riscrive la sua energia ogni fotogramma la
+abbassa con `Grafica.forza_senza_sagoma(luce, media)`. Prova: `tests/squadre/luce/test_sagome_al_basso.gd`.
+
+| Luce | Al basso | Fatto |
+|---|---|---|
+| Torcia, LuceViva (tanica), LuceLanterna (pesci), luce del risveglio (tecnici), Seguipersona (vasca) | tengono l'ombra (priorità 0) | niente |
+| LuceOcchio (l'occhio di lei) | la perdeva | liscia, 60% |
+| Le due vetrate | la perdevano | lisce, 45% |
+| LuceDallaPorta (corridoio) | la perdeva | liscia, 75% |
+| LuceDelMare (apertura) | nasce senza ombra | liscia, 20% |
+| ReteMedusina (vaschetta) | non ha mai l'ombra | liscia, 20%, solo al basso |
+
+`FinestraTempesta` usa una sagoma ma non è in nessuna scena. **Aperto:** `ReteMedusina` è senza ombra a tutti i preset, quindi anche all'alto la sua rete sul
+soffitto non dovrebbe vedersi: lì non è toccata, per non cambiare un interno già approvato senza guardarlo.

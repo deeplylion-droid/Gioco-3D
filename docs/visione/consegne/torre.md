@@ -53,6 +53,11 @@ La scivolata fisica nelle condotte (22 ottobre), «lei nei tubi non entra» (19 
 Tolta la balena sgonfia dal fondo (`SalaTorre.TOLTI`: nel GLB c'è ancora); lampade d'emergenza col vetro e la gabbia; 656 collari fra travi e colonne
 (`giunti_tralicci.gd`); la nascita di lei dietro l'oblò divisa in passi.
 
+## Il mastello a -12 (25 dicembre)
+Sulla pedana a -12, l'ultima prima della conta, un secchio gigante di quelli della torre (metà misura) sta sotto l'acqua che cola dalla griglia della
+pedana più alta. Ci si riempie col gesto di sempre e non finisce (`scripts/game/mastello_torre.gd`). Si spegne con `SalaTorre.mastello = false`.
+Prova: `tests/squadre/torre/test_mastello.gd` (da -9 con 20 litri si arriva a -12 con 1,5; pieno in 1,8 s; da -12 si arriva a -15). Scatto: `consegna_080_mastello.jpg`.
+
 ## Non fatto
 Dell'intervento 9 mancano i tre scivoli lunghi al posto dei nove pezzi corti (la torre provata non si rigenera).
 

@@ -25,6 +25,7 @@ const PARTENZE := [
 	{"id": "camerini", "nome": "Camerini", "nota": "dietro la porta degli artisti"},
 	{"id": "passerella", "nome": "Passerella", "nota": "al teatro d'ombre, dopo lo spettacolo"},
 	{"id": "vasca_show", "nome": "Vasca dello show", "nota": "in cima alla tribuna, lo spettacolo delle quattro"},
+	{"id": "deposito", "nome": "Deposito dei premi", "nota": "giù dallo scivolo dei pacchi, la tessera da riprendere"},
 	{"id": "sala_buio", "nome": "Sala al buio", "nota": "alla serranda, prima del giro della luce e della fossa"},
 	{"id": "torre", "nome": "Torre degli scivoli", "nota": "oltre il portone"},
 	{"id": "inseguimento", "nome": "Inseguimento", "nota": "le condotte, dal fondo della torre"},
@@ -73,7 +74,7 @@ static func parti(albero: SceneTree, id: String) -> bool:
 	GameState.prepara_ripresa(d)
 	if notti > 0:
 		GameState.riprende = {"notti": notti, "dorme": FotoDiChiDorme.immagine(notti) != null}
-	# (la schermata di caricamento apre sempre la sala: una zona che è ancora un livello a sé, la vasca dello show, si apre da sola)
+	# (la schermata di caricamento apre sempre la sala: una zona che è ancora un livello a sé si apre da sola)
 	var scena := String(d.get("scene", ""))
 	albero.change_scene_to_file(SCENA_CARICAMENTO if scena == GameState.SCENA_SALA else scena)
 	if scena != GameState.SCENA_SALA:

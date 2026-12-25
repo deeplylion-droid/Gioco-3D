@@ -124,6 +124,7 @@ var _corpo: StaticBody3D
 
 
 func _ready() -> void:
+	LeiTiRifa.aggancia_a(self)
 	add_to_group(&"persist")
 	_costruisci()
 

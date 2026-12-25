@@ -17,7 +17,8 @@ signal davanti_a_te
 signal finita
 
 ## Quanto più avanti ti aspetta, quanto corre la luce (m/s oltre la tua corsa), la finestra (s) e sotto che distanza scatta.
-const AVANTI: Array[float] = [27.0, 22.0, 18.0, 15.0]
+## (il getto arriva a 22 m: più lontana, da fermi non la si potrebbe colpire)
+const AVANTI: Array[float] = [17.0, 14.5, 12.0]
 const LUCE_V := 16.0
 const FINESTRA := 3.5
 const VICINO := 8.0
@@ -47,7 +48,11 @@ func comincia() -> bool:
 	const STATO := preload("res://scripts/game/stato_tunnel.gd")
 	if not attive or STATO.davanti_visto or sala.bersaglio != null:
 		return false
-	var posti := AVANTI.filter(func(a: float) -> bool: return libero(sala._s_bersaglio, a))
+	# (dove sarai quando lei esce, dalla tua parte della banchina: se di lì non la vedresti, la mossa non parte)
+	var poi := sala._s_bersaglio + (0.9 + (sala.distanza_min + AVANTI[0]) / LUCE_V) * maxf(sala._v_bersaglio, 1.0)
+	var u := float(sala.proietta_vicino(sala.to_local(GameState.player.global_position), sala._s_bersaglio)[1])
+	var occhi := sala._al(sala.punto(poi), sala.destra(poi), Vector2(u, sala.piano))
+	var posti := AVANTI.filter(func(a: float) -> bool: return libero(sala._s_bersaglio, a) and si_vede(poi, poi + a, occhi))
 	if posti.is_empty():
 		return false
 	if Lei.fuga.mossa_fissa == &"carica" or (sala._s_bersaglio < SICURO_DA and Lei.mossa_tunnel() != &"sotto"):
@@ -78,10 +83,8 @@ func libero(s: float, a: float) -> bool:
 	return true
 
 
-## Vero se da [param s] sulla banchina si vede il canale a [param t]: nessuna curva in mezzo.
-func si_vede(s: float, t: float) -> bool:
-	var p := GameState.player
-	var a := sala.to_local(p.global_position) if p and is_instance_valid(p) else sala.punto(s)
+## Vero se da [param a] (a [param s] lungo la strada) si vede lei nel canale a [param t]: nessuna curva in mezzo.
+func si_vede(s: float, t: float, a: Vector3) -> bool:
 	var b := sala.punto(t)
 	for i in range(1, 12):
 		var q := a.lerp(b, i / 12.0)
@@ -116,15 +119,17 @@ func avanti(delta: float) -> void:
 			_s = minf(_s + (LUCE_V + maxf(sala._v_bersaglio, 1.0)) * delta, io + _avanti)
 			_luce(minf(_t / 0.4, 1.0))
 			if _s >= io + _avanti - 0.05:
-				# (dove la vedi: se c'è la curva in mezzo, più vicina; mai sotto l'ultima distanza)
-				_meta = _s
-				for a in AVANTI:
-					if a <= _avanti:
-						_meta = io + a
-						if si_vede(io, _meta):
-							break
-				_prossima = _meta + 14.0
+				# (dove la vedi: se c'è la curva in mezzo, più vicina; se non la vedresti da nessuna parte, torna dietro di te)
 				_luce(0.0)
+				_meta = -1.0
+				for a in AVANTI:
+					if a <= _avanti and si_vede(io, io + a, sala.to_local(GameState.player.global_position)):
+						_meta = io + a
+						break
+				if _meta < 0.0:
+					_rinuncia(io)
+					return
+				_prossima = _meta + 14.0
 				_vai(&"sale")
 				var p := sala.punto(_meta)
 				sala.lei_s = _meta
@@ -169,6 +174,14 @@ func avanti(delta: float) -> void:
 				_fine()
 				sala.lei_tunnel.via()
 				sala.insegui_da(maxf(io - sala.distanza_max, 0.0))
+
+
+## Non c'è un posto da cui la vedresti: la mossa non c'è stata (la ritenta più avanti), e lei ricompare dietro di te.
+func _rinuncia(io: float) -> void:
+	preload("res://scripts/game/stato_tunnel.gd").davanti_visto = false
+	_fine()
+	sala.lei_tunnel.via()
+	sala.insegui_da(maxf(io - sala.distanza_max, 0.0))
 
 
 func _vai(p: StringName) -> void:

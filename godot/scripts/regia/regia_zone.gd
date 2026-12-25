@@ -73,6 +73,8 @@ func _girate(id: StringName, nodi: Array[Node3D], vicino: float, lontano: float,
 	for n in nodi:
 		c += n.global_position / nodi.size()
 	var p := _punto(id, to_local(c), vicino, lontano, true, 1.5)
+	# (sta in mezzo a chi c'è adesso, e i pupazzi dondolano: a ogni caricamento qualche centimetro più in là)
+	p.set_meta(&"si_muove", true)
 	p.condizione = func(): return nodi.all(func(n): return is_instance_valid(n) and not Vista.vede(n))
 	p.partito.connect(func():
 		var g := _g()
