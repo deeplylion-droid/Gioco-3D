@@ -137,6 +137,8 @@ func _fermi(stato: String) -> void:
 		t.set(&"automatica", false)
 		if stato != "lampo":
 			t.set(&"_impulsi", [])
+			if t.has_method(&"ferma"):
+				t.call(&"ferma", 0.0)   # (se no il lampo di prima resta acceso negli stati dopo)
 
 
 func _lampo() -> void:
