@@ -903,10 +903,14 @@ func _tunnel() -> bool:
 	var fatti := {}
 	var tempo := 0.0
 	var ultimo_s := float(qui[0])
+	if ultimo_s > 20.0:
+		print("  (si riparte con %.1f l, lei a %.1f m)" % [_acqua(), ultimo_s - t.lei_s])
+	var traccia := []
 	var fermo := 0.0
 	while tempo < 400.0:
 		if p == null or GameState.is_dying:
 			s.molla()
+			print("  ", traccia.slice(-12))
 			check(false, "morto nel tunnel a %.0f m %s" % [ultimo_s, conta])
 			return false
 		var pr: Array = t.proietta_vicino(p.global_position, ultimo_s)
@@ -915,6 +919,8 @@ func _tunnel() -> bool:
 			break
 		fermo = fermo + 1.0 / 60.0 if absf(sp - ultimo_s) < 0.005 else 0.0
 		ultimo_s = sp
+		if int(tempo * 2.0) != int((tempo - 1.0 / 60.0) * 2.0):
+			traccia.append([snappedf(sp, 0.1), snappedf(float(pr[1]), 0.1), snappedf(p.global_position.y, 0.1), "lei", snappedf(sp - t.lei_s, 0.1), t.lei_stato, snappedf(_acqua(), 0.1)])
 		if fermo > 6.0:
 			s.molla()
 			check(false, "fermo nel tunnel a %.1f m, fianco %.1f, in %s%s %s" % [sp, pr[1], p.global_position.snapped(Vector3.ONE * 0.1), s.contro_chi(), conta])
@@ -922,6 +928,13 @@ func _tunnel() -> bool:
 		# lei carica, o e' troppo vicina: ci si gira e si spruzza
 		if t.lei_stato == SalaSottomarino.Lei.CARICA or t.lei_stato == SalaSottomarino.Lei.INSEGUE and sp - t.lei_s < 6.0 and sp - t.lei_s > 0.0:
 			s.molla()
+			if _acqua() < 4.0:      # (a secco: una sorsata dal canale, poi il getto)
+				var qua := t.punto(sp)
+				var bordo := qua + t.destra(sp) * signf(float(pr[1])) * (t.canale - 0.9)
+				await s.aspira(Vector3(bordo.x, t.acqua, bordo.z), 8.0, 1.0)
+				tempo += 0.8
+				print("  (a %.0f m: a secco con lei a %.1f m, bevuto fino a %.1f l)" % [sp, t._s_bersaglio - t.lei_s, _acqua()])
+			fermo = 0.0
 			Input.action_press(&"spray")
 			for i in 150:
 				if p == null or GameState.is_dying or t.lei_stato != SalaSottomarino.Lei.CARICA and t.lei_stato != SalaSottomarino.Lei.INSEGUE or _acqua() < 0.1:
@@ -933,12 +946,13 @@ func _tunnel() -> bool:
 			continue
 		if _acqua() < 5.0 and t.lei_stato == SalaSottomarino.Lei.RESPINTA:
 			var centro := t.punto(sp)
-			await s.aspira(Vector3(centro.x, t.acqua, centro.z), 14.0, 1.6)
+			centro += t.destra(sp) * signf(float(pr[1])) * (t.canale - 0.9)
+			await s.aspira(Vector3(centro.x, t.acqua, centro.z), 16.0, 1.6)
 			tempo += 1.0
 		# l'attraversamento prima di un ostacolo dalla nostra parte
 		var fatto := false
 		for o: Dictionary in t.ostacoli:
-			if fatti.has(o["s"]) or float(o["lato"]) != lato or String(o["tipo"]) == "galleria":
+			if fatti.has(o["s"]) or float(o["s"]) < sp or float(o["lato"]) != lato or String(o["tipo"]) == "galleria":
 				continue
 			var primo := INF
 			var gs: Array = []
@@ -956,6 +970,7 @@ func _tunnel() -> bool:
 			primo = float(gs[0]["s"])
 			if sp > primo - 0.3:
 				fatti[o["s"]] = true
+				print("  (a %.1f m, gommoni a %s)" % [sp, gs.map(func(x: Dictionary) -> float: return snappedf(float(x["s"]), 0.1))])
 				var bagnato := await _attraversa(t, gs, lato)
 				if bagnato:
 					conta["bagni"] += 1
@@ -1054,6 +1069,8 @@ func _attraversa(t: SalaSottomarino, gs: Array, lato: float) -> bool:
 			bagno = bagno or acqua
 			if p.is_on_floor() and (d.length() < (0.9 if g != null else 0.5)):
 				break
+			if i % 30 == 0:
+				print("    . %s verso %s, acqua %s, terra %s, lei a %.1f" % [p.global_position.snapped(Vector3.ONE * 0.1), m.snapped(Vector3.ONE * 0.1), acqua, p.is_on_floor(), t._s_bersaglio - t.lei_s])
 			if acqua and g != null:
 				break      # (in acqua: si va a guado all'altra banchina)
 			p.set_look(atan2(-d.x, -d.z), 0.0)
@@ -1072,11 +1089,17 @@ func _attraversa(t: SalaSottomarino, gs: Array, lato: float) -> bool:
 
 func _approdo(t: SalaSottomarino) -> bool:
 	var L := t.lunghezza()
-	var sg := t.piano + SalaSottomarino.SOGLIA
-	var dentro := t.punto(L) + t.direzione(L) * 1.0
-	dentro.y = sg
-	if not await s.trova("dall'acqua alla porta del portello, per la scala e il pontile", dentro, 25.0):
-		return false
+	var al := func(sp: float, u: float) -> Vector3:
+		return t.punto(sp) + t.destra(sp) * u
+	var tappe := [["a guado all'altra banchina", al.call(L - 5.9, -t.muro + 0.5)], ["su per la scala", al.call(L - 0.5, -t.muro + 0.55)],
+			["sul pontile", al.call(L - 0.36, SalaSottomarino.PONTILE_FINO - 0.4)], ["sulla soglia", al.call(L - 0.2, -0.1)], ["nella camera stagna", al.call(L + 1.0, 0.0)]]
+	for q in tappe:
+		var m: Vector3 = q[1]
+		var ok := await _verso(m, func() -> bool: return p == null or GameState.is_dying or p.is_on_floor() and Vector2(m.x - p.global_position.x, m.z - p.global_position.z).length() < 0.35, 12.0)
+		check(ok and p != null and not GameState.is_dying, "%s: %s, lei a %.1f m" % [q[0], p.global_position.snapped(Vector3.ONE * 0.1) if p else "morto", t._s_bersaglio - t.lei_s])
+		if _fermo:
+			print("    ", s.contro_chi())
+			return false
 	return true
 
 
