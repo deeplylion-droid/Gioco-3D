@@ -127,7 +127,8 @@ func _palma(nome: String, mesh: Mesh, m: Material, dove: Transform3D, dritta: bo
 	var corpo := StaticBody3D.new()
 	corpo.collision_layer = Layers.WORLD
 	corpo.collision_mask = 0
-	for c in [[0.56, 0.6, 0.3], [0.13, 3.2, 1.9]]:   # vaso e tronco
+	# vaso e tronco; caduta, anche la chioma: sta all'altezza di chi cammina e senza corpo ci si passava in mezzo alle foglie
+	for c in [[0.56, 0.6, 0.3], [0.13, 3.2, 1.9]] + ([] if dritta else [[1.0, 1.5, 3.5]]):
 		var f := CollisionShape3D.new()
 		var s := CylinderShape3D.new()
 		s.radius = c[0]
