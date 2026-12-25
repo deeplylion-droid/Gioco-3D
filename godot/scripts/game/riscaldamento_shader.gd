@@ -206,6 +206,10 @@ func _disegna() -> void:
 	await _disegna_materiali(sv, sfera)
 	if not is_inside_tree():
 		return
+	if bool(Grafica.valore("risoluzione_dinamica")):
+		await riscalda_scale(self, get_viewport())
+		if not is_inside_tree():
+			return
 	# la nebbia viola a schermo intero, accesa, e il suo colore sullo schermo (il quad e il ColorRect veri: le pipeline
 	# sono quelle del gioco, non della sfera)
 	var nv := _nebbia_viola()
@@ -259,6 +263,43 @@ func _disegna() -> void:
 	if not is_inside_tree():
 		return
 	await get_tree().process_frame
+	sv.queue_free()
+
+
+## I gradini della RisoluzioneDinamica, in una vista nascosta figlia di [param padre] grande come [param principale]: la prima volta
+## che si disegna a una misura nuova qualcosa si prepara (su llvmpipe 630-1280 ms contro i 120 di un fotogramma; il conteggio
+## delle pipeline non lo vede), e così succede dietro il caricamento e non in gioco. In una vista piccola non basta: conta la
+## misura vera (test_risoluzione_pipeline, con la cache del driver spenta).
+static func riscalda_scale(padre: Node, principale: Viewport) -> void:
+	var sv := SubViewport.new()
+	sv.size = Vector2i(principale.get_visible_rect().size) if principale is SubViewport else (principale as Window).size
+	sv.own_world_3d = true
+	sv.render_target_update_mode = SubViewport.UPDATE_ALWAYS
+	copia_viewport(sv, principale)
+	var amb := ambiente()
+	if amb:
+		var we := WorldEnvironment.new()
+		we.environment = amb
+		sv.add_child(we)
+	var luce := OmniLight3D.new()
+	luce.position = Vector3(1, 1, 0)
+	sv.add_child(luce)
+	var sfera := MeshInstance3D.new()
+	sfera.mesh = SphereMesh.new()
+	sfera.position = Vector3(0, 0, -2)
+	sv.add_child(sfera)
+	var cam := Camera3D.new()
+	sv.add_child(cam)
+	padre.add_child(sv)
+	cam.make_current()
+	if sv.scaling_3d_mode == Viewport.SCALING_3D_MODE_BILINEAR:
+		sv.scaling_3d_mode = Viewport.SCALING_3D_MODE_FSR
+	for s: float in RisoluzioneDinamica.SCALE:
+		sv.scaling_3d_scale = s
+		for i in 3:
+			await sv.get_tree().process_frame
+			if not is_instance_valid(sv) or not sv.is_inside_tree():
+				return
 	sv.queue_free()
 
 
