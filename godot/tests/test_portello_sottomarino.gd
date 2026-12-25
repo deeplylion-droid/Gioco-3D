@@ -102,7 +102,8 @@ func _prova(dentro: float, lato: float) -> void:
 	var schianto := false
 	for i in 60 * 8:
 		await get_tree().physics_frame
-		mosso = maxf(mosso, p.global_position.distance_to(fermo))
+		if sott._perno.global_basis.get_rotation_quaternion().angle_to(sott._perno_chiuso.get_rotation_quaternion()) > 0.02:                        # (finché il battente si chiude: poi va lui al volantino, e torna; 0.8.0)
+			mosso = maxf(mosso, p.global_position.distance_to(fermo))
 		if sott.lei_stato == SalaSottomarino.Lei.PRESA:
 			schianto = true
 		# (dallo schianto finché lei si stacca: poi, col finale dei bambini, la camera si gira)

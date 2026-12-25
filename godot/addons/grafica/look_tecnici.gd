@@ -116,6 +116,7 @@ func _prepara() -> void:
 		if c is Light3D:
 			_altre.append(c)
 			c.set_meta(&"risveglio_ignora", true)
+	_controluce_stivaletti()
 	# LuciRisveglio (il ripiego generico del livello) non tocca le luci di qui.
 	for l in find_children("*", "Light3D", true, false) + ambienti.find_children("*", "Light3D", true, false):
 		l.set_meta(&"risveglio_ignora", true)
@@ -158,6 +159,23 @@ func _metti_lumini() -> void:
 	for q in [[Vector3(-0.95, -8.58, 53.55), Vector3.FORWARD], [Vector3(-15.35, 0.47, 27.2), Vector3.RIGHT]]:
 		LuminoNotte.metti(self, tr * (q[0] as Vector3), tr.basis * (q[1] as Vector3), _lumini_messi * 2)
 		_lumini_messi += 1
+
+
+## Gli stivaletti in fila davanti al cuore: un controluce basso e stretto dalla parte delle pompe. Dal posto da grande si
+## vedono i sei profili accesi, e le ombre lunghe che ti vengono incontro. C'è solo prima del risveglio.
+func _controluce_stivaletti() -> void:
+	var da := CuorePompe.FILA_DA
+	var a := CuorePompe.FILA_A
+	var fila := Vector3(a.x - da.x, 0.0, a.z - da.z).normalized()
+	var dietro := Vector3(CuorePompe.VERSO.z, 0.0, -CuorePompe.VERSO.x)
+	# dalla parte opposta al posto da grande, rispetto alla fila
+	if dietro.dot(CuorePompe.POSTO_GRANDE - (da + a) * 0.5) > 0.0:
+		dietro = -dietro
+	var mezzo := (da + a) * 0.5
+	var l := RegiaLuce.chiave(_tecnici, mezzo + dietro * 1.9 - fila * 0.9 + Vector3.UP * 0.75, mezzo + fila * 0.3 + Vector3.UP * 0.12,
+			ColoriLuce.TEMPESTA, 9.0, {"ruolo": &"contro", "cono": 40.0, "portata": 6.0, "attenuazione": 0.7})
+	l.name = "ControluceStivaletti"
+	_altre.append(l)
 
 
 func _game_state() -> Node:

@@ -75,3 +75,7 @@ Scatti: `E_disegni_falsi.jpg`.
   da solo e scopre il vero. Scatto: `L_j3_tre_strati.jpg`.
 - **Quadro dell'appello:** due classi con lo stesso nome in `ottanta`. Vale quella dei bambini; la nostra è in `scripts/racconto/scartati/`.
 - **Orme:** tolta la fila dietro l'angolo della scala, dove non c'è luce radente.
+- **La flotta sull'acqua vera:** a terra fino al blackout; al buio, a piscina vuota, non si vede; quando `RicordoSala` l'ha riempita e nessuno la guarda, galleggia. Il livello
+  si legge ogni volta da `Piscina/AcquaPozza` (`get_surface_height`), mai un numero fisso. Prova nel livello intero: `test_flotta_a_galla.gd`.
+- **Le lastre, le tacche, la riga alta e le orme nelle rapide** le hanno fatte `infermeria`, `materiali` e `rapide`. Resta la treccia rossa nella torre (`racconto`).
+

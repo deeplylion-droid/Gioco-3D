@@ -56,6 +56,19 @@ func _run() -> void:
 		await get_tree().process_frame
 	check(c._vento.volume == 0.0, "nessuno lo chiama: muore")
 
+	c.modo(&"vetro")
+	var prima: int = c.giunti
+	var suonati: int = int(Audio.conteggio.get(&"giunto_veloce", 0)) + int(Audio.conteggio.get(&"giunto_tubo", 0))
+	for i in 120:
+		c.va(14.0)
+		await get_tree().process_frame
+	check(c.giunti > prima and int(Audio.conteggio.get(&"giunto_veloce", 0)) + int(Audio.conteggio.get(&"giunto_tubo", 0)) == suonati, "nel vetro i giunti tacciono")
+	check(c._vento.volume == 0.0 and c._pioggia.volume == 1.0, "nel vetro resta solo la pioggia")
+	check(Audio.bus_di(&"pioggia_vetro_loop", &"Effetti") == &"Testa", "che il quadro non abbassa")
+	for i in 30:
+		await get_tree().process_frame
+	check(c._modo == &"tubo" and c._pioggia.volume == 0.0, "fuori dal tubo torna tutto da solo")
+
 	print("Il nastro degli uccelli")
 	var nastro = Audio.NastroUccelli.new()
 	casse[0].add_child(nastro)

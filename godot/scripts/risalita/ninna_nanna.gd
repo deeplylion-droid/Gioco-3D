@@ -73,6 +73,10 @@ var _carillon: Node
 var _palpebre := 0.0
 var _colpetto := 0.0
 var _suonati := {}
+## Il lembo dell'asciugamano che entra dal bordo basso quando arriva al mento: chi guarda le stelle capisce senza abbassare gli occhi.
+var _lembo: MeshInstance3D
+const T_LEMBO := 11.1
+const LEMBO_RESTA := 1.0
 
 
 func prepara() -> void:
@@ -231,6 +235,7 @@ func _physics_process(delta: float) -> void:
 	_metti_la_luce(delta)
 	_metti_lei(delta, p)
 	_metti_il_telo(delta)
+	_metti_il_lembo(p)
 	_metti_le_palpebre(delta)
 	_suoni()
 
@@ -353,6 +358,9 @@ func _via_tutto(col_telo := false) -> void:
 	Lente.palpebre(0.0, 0.8)
 	_palpebre = 0.0
 	fiume.pesa(&"lei", Vector3.ZERO, 0.0)
+	if _lembo and is_instance_valid(_lembo):
+		_lembo.queue_free()
+	_lembo = null
 	if not col_telo:
 		_forma(0.0, 0.0)
 	Lei.occupato(&"nanna", false)
@@ -461,6 +469,33 @@ func _forma(su: float, onda: float) -> void:
 		_telo_mesh.set_blend_shape_value(i, su)
 	if j >= 0:
 		_telo_mesh.set_blend_shape_value(j, onda)
+
+
+## Sale in 0,35 s, resta [constant LEMBO_RESTA] s e scende con la mano che se ne va.
+func _metti_il_lembo(p: Player) -> void:
+	var k := smoothstep(T_LEMBO, T_LEMBO + 0.35, t) * (1.0 - smoothstep(T_LEMBO + 0.35 + LEMBO_RESTA, T_LEMBO + 0.95 + LEMBO_RESTA, t))
+	if fase == Fase.PRESA:
+		k = 0.0
+	if _lembo == null:
+		if k <= 0.0:
+			return
+		_lembo = MeshInstance3D.new()
+		_lembo.name = "LemboAsciugamano"
+		_lembo.mesh = QuadMesh.new()
+		var m := ShaderMaterial.new()
+		m.shader = load("res://shaders/fiume/lembo_asciugamano.gdshader")
+		m.set_shader_parameter(&"spugna", _telo_mat.albedo_texture)
+		_lembo.material_override = m
+		_lembo.set_meta(&"risveglio_ignora", true)
+		p.camera.add_child(_lembo)
+	_lembo.visible = k > 0.001
+	if not _lembo.visible:
+		return
+	# (due dita dentro il bordo basso, qualunque sia il campo visivo)
+	var basso := tan(deg_to_rad(p.camera.fov * 0.5)) * 0.2
+	(_lembo.mesh as QuadMesh).size = Vector2(1.0, 0.2)
+	_lembo.position = Vector3(0.0, -basso - 0.1 + lerpf(-0.02, 0.062, k) + 0.003 * sin(t * 2.1), -0.2)
+	(_lembo.material_override as ShaderMaterial).set_shader_parameter(&"forza", minf(k * 1.5, 1.0))
 
 
 ## Fermo, le palpebre scendono da sole; se ti muovi si riaprono. Mai chiuse del tutto: la vedi fra le ciglia.

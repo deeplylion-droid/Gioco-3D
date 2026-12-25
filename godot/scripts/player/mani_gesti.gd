@@ -387,6 +387,8 @@ func _interni(tipo: StringName, o: Interactable, su: Node3D, meta: Callable, ava
 			g.vai(_passata(meta, avanti, giro), &"aperta", 0.0)
 			while float(giro["k"]) < 1.0:
 				await get_tree().process_frame
+				if not is_inside_tree():
+					return
 				if not _ancora(id):
 					return
 				giro["k"] = minf(1.0, float(giro["k"]) + get_process_delta_time() / dopo)
@@ -403,6 +405,8 @@ func _interni(tipo: StringName, o: Interactable, su: Node3D, meta: Callable, ava
 			var fatto := false
 			while float(tira["k"]) < 1.0:
 				await get_tree().process_frame
+				if not is_inside_tree():
+					return
 				if not _ancora(id):
 					return
 				tira["k"] = minf(1.0, float(tira["k"]) + get_process_delta_time() / dopo)
@@ -427,6 +431,8 @@ func _interni(tipo: StringName, o: Interactable, su: Node3D, meta: Callable, ava
 			_fallo(chi)
 			while float(alza["k"]) < 1.0:
 				await get_tree().process_frame
+				if not is_inside_tree():
+					return
 				if not _ancora(id):
 					return
 				alza["k"] = minf(1.0, float(alza["k"]) + get_process_delta_time() / dopo)

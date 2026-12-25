@@ -1,4 +1,8 @@
 {
-	"tetti": {"luci": 72},
-	"perche": "Provvisorio (tecnica, 24 dicembre): la giostra porta le luci da 47 a 69. Da confermare dal coordinatore con risalita-fiume; in vista il tetto resta 16 (tecnica.md, 3.10)."
+	"tetti": {
+		"luci": 75,
+		"texture_mb": 150,
+		"shader": 28
+	},
+	"perche": "Luci 75: indicato dal coordinatore il 24 dicembre per lucine senza ombra; ora comprende anche le quattro luci del labirinto dei cieli, senza ombra e con dissolvenza. Texture 150 e shader 28: proposti da fiume il 25 dicembre e confermati dal coordinatore. Nella stessa zona stanno la giostra coi teatrini, la Galleria della nanna, il labirinto e gli incroci di racconto; il tetto di produzione della zona e' 300 MB (PRODUZIONE.md). In vista le luci restano 16."
 }
