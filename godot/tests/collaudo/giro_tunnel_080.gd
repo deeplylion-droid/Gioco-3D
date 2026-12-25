@@ -16,6 +16,7 @@ func _run() -> void:
 	for m in [&"prepara_effetti_spento", &"oblo_senza_preparazione", &"morbidezza_spenta"]:
 		Engine.set_meta(m, true)
 	Grafica.applica_preset(o.get("preset", "alto"))
+	RenderingServer.render_loop_enabled = false       # mentre costruisce niente disegno: con tutto il tunnel llvmpipe passa i 12,5 GB
 	await _carica([], true)
 	sala.set_physics_process(false)
 	sala.ferma_gommoni(0.0)
@@ -28,6 +29,10 @@ func _run() -> void:
 		l.light_energy = 1.3
 		l.omni_attenuation = 0.8
 		cam.add_child(l)
+	var da_s := float(o.get("da", "8")) if o.get("parte", "strada") == "strada" else 190.0
+	var a_s := float(o.get("a", "556")) if o.get("parte", "strada") == "strada" else 215.0
+	_tieni_attorno(da_s, a_s, float(o.get("raggio", "34")))
+	RenderingServer.render_loop_enabled = true
 	var viste := {}
 	if o.get("parte", "strada") == "strada":
 		var passo := float(o.get("passo", "24"))
@@ -75,3 +80,28 @@ func _foto(cartella: String, nome: String) -> void:
 	await RenderingServer.frame_post_draw
 	get_viewport().get_texture().get_image().save_jpg(cartella.path_join(nome + ".jpg"), 0.9)
 	print("salvato ", nome, " cam ", cam.global_position.snapped(Vector3.ONE * 0.1), " ", Time.get_ticks_msec())
+
+
+## Fuori dallo scenario tutto quello che sta a più di [param raggio] m dal tratto (llvmpipe non prepara le sue pipeline).
+func _tieni_attorno(da: float, a: float, raggio: float) -> void:
+	var punti: Array[Vector3] = []
+	var s := da
+	while s <= a:
+		punti.append(sala.punto(s))
+		s += 4.0
+	var via := 0
+	var restano := 0
+	for g: GeometryInstance3D in sala.find_children("*", "GeometryInstance3D", true, false):
+		var b := (g.global_transform * g.get_aabb()).abs()
+		var vicino := false
+		for p in punti:
+			var q := p.clamp(b.position, b.end)
+			if Vector2(q.x - p.x, q.z - p.z).length() < raggio:
+				vicino = true
+				break
+		if vicino:
+			restano += 1
+		else:
+			RenderingServer.instance_set_scenario(g.get_instance(), RID())
+			via += 1
+	print("salvataggio di memoria: via ", via, ", restano ", restano)
