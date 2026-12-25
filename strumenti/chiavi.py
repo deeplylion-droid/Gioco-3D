@@ -188,9 +188,21 @@ def registro(base, noi, loro):
     return json.dumps(fuori, ensure_ascii=False, indent=1) + "\n", []
 
 
+def elenco_righe(base, noi, loro):
+    """Elenchi a righe (attese_ammesse.txt e simili): tutte le righe delle due parti, meno quelle che una parte ha tolto dalla base."""
+    b, n, l = base.split("\n"), noi.split("\n"), loro.split("\n")
+    via = {x for x in b if x.strip() and (x not in n or x not in l)}
+    out = [x for x in n if x not in via]
+    out += [x for x in l if x.strip() and x not in via and x not in out]
+    while out and not out[-1].strip(): out.pop()
+    # le righe vuote in mezzo restano dov'erano nella nostra
+    return "\n".join(out) + "\n", []
+
+
 def unisci(percorso, base, noi, loro):
     """None se il file non è di quelli che so unire."""
     n = os.path.basename(percorso)
+    if n in ("attese_ammesse.txt", "texture_lossless_volute.txt"): return elenco_righe(base, noi, loro)
     if n == "registro.json": return registro(base, noi, loro)
     if n in ("project.godot", "export_presets.cfg"): return ini(base, noi, loro)
     if n.endswith(".csv"): return csv(base, noi, loro)
