@@ -228,7 +228,7 @@ func _abbraccio(t: float) -> Transform3D:
 		# (ti solleva appena, ti rimette giù e si ritira alle tue spalle)
 		su = Vector3.UP * 0.10 * (smoothstep(0.6, 1.2, t) - smoothstep(2.0, 2.5, t))
 	var dondolo := b.x * (sin((t - 0.95) * TAU / 0.9) * 0.10 * smoothstep(0.8, 1.05, t) * (1.0 - smoothstep(2.3, 2.8, t)))
-	lei.global_transform = Transform3D(_lei_a.basis, _lei_a.origin + su + dondolo + (b.z * 1.8 * smoothstep(2.4, 3.1, t) if tocco else Vector3.ZERO))
+	lei.global_transform = Transform3D(_lei_a.basis, _lei_a.origin + su + dondolo + (b.z * 1.8 * smoothstep(2.65, 3.2, t) if tocco else Vector3.ZERO))
 	if _acqua:
 		(_acqua.material as ShaderMaterial).set_shader_parameter(&"livello", 1.25 * smoothstep(2.45, 3.05, t))
 	return _miscela(_angoli(-b.z) + Vector2(-0.16 * smoothstep(1.7, 2.1, t), 0.0), _da.origin, smoothstep(0.0, 0.5, t)) \
