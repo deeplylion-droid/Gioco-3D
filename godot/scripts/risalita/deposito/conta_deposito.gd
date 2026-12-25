@@ -8,7 +8,7 @@ extends Node3D
 static var acceso := true
 
 ## Il centro del boccaporto e fin dove arriva la sua mano (m): tutta la passerella davanti ai ripari, il canyon no.
-const CENTRO := Vector2(-32.9, 25.35)
+const CENTRO := Vector2(-32.7, 25.35)
 const PORTATA := 3.6
 ## Sei al sicuro: oltre questo x, sulla passerella nord.
 const ARRIVO := -29.9
@@ -63,12 +63,15 @@ func _ready() -> void:
 		n.set_meta(&"misure", Vector3(1.2, 0.15 + 0.4 * r[i][3], 1.2))
 		ripari.append(n)
 	conta = ContaLei.crea(acqua, u, ripari)
+	# (guarda la passerella coi ripari: rivolta al covo la testa passerebbe sul bordo. E i ripari sono due: impara prima)
+	conta.davanti = Vector3(CENTRO.x, DepositoPremi.PIANO, 21.6)
+	conta.porta_via_dopo = 2
 	conta.riparo_tolto.connect(_nel_boccaporto)
 
 
 func _physics_process(_delta: float) -> void:
 	var p := GameState.player
-	if _finita or p == null or not is_instance_valid(p) or GameState.is_dying or tessera == null:
+	if _finita or p == null or not is_instance_valid(p) or GameState.is_dying or not is_instance_valid(tessera):
 		return
 	var q := p.global_position
 	var giu := q.y < DepositoPremi.SOFFITTO

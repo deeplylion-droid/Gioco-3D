@@ -18,8 +18,9 @@ extends Node3D
 ## Gli incroci sono i nodi Incrocio1..4: FoglioVero e FoglioFalso (al 3 solo Foglio), Cella, VarcoSbagliato, Boccaporto; al 4 anche
 ## Bambino, dietro la grata. I fogli, il bambino e la logica li monta racconto: scripts/racconto/falsi/incroci_labirinto.gd.
 
-## LABIRINTO=0 nell'ambiente lo spegne, per confrontare.
-static var attivo := OS.get_environment("LABIRINTO") != "0"
+## Per confrontare lo spengono le prove (scatti_fiume_stupore.gd, con LABIRINTO nell'ambiente). Qui niente operatori: il valore
+## di una static var si calcola quando la classe si carica, anche nel thread (crash di Godot 4.7.2).
+static var attivo := true
 
 const X0 := -40.95
 const Z0 := -5.5
@@ -47,7 +48,8 @@ const BOCCAPORTI := {"D1": Vector2(0.62, 0.62), "B3": Vector2(-0.62, 0.62), "C5"
 const CIELI := [0, 0, 0, 1, 1, 2, 2, 3, 3]
 ## La verità la dicono i cieli: sulla giostra dopo l'alba viene mezzogiorno, poi il tramonto, poi la notte. Oltre il varco giusto l'ora va
 ## avanti o resta; nei quattro anelli sbagliati torna indietro.
-const INDIETRO := [3, 0, 1, 0]
+## (al primo no: a J1 non si deve capire, il dubbio viene a J2; coordinatore e racconto, 25 dicembre)
+const INDIETRO := [0, 0, 1, 0]
 const NOMI := ["alba", "mezzogiorno", "tramonto", "notte"]
 const DIR := "res://assets/fiume_stupore/cieli/"
 ## Le luci delle quattro ore: dove (cella e scarto), colore, forza. Appese al soffitto del capannone, senza ombre: quelle le fa lei.
@@ -68,6 +70,7 @@ var _t := 0.0
 ## non serve, qui la si fa girare sotto i piedi del giocatore.
 var lei: AcquaDiLei
 var _prossimo_giro := 0.0
+var finale: LeiSottoIPiedi
 ## I fondali che chiudono il rientro dei quattro anelli finché non si è tornati all'incrocio (racconto, segnale quinta(n)).
 var fondali: Array[AnimatableBody3D] = []
 const FONDALI := [["D1", "C1"], ["B3", "C3"], ["C5", "D5"], ["C7", "D7"]]
@@ -111,6 +114,10 @@ func costruisci(pausa := Callable()) -> void:
 	_fai_incroci()
 	_fondali()
 	_luci()
+	finale = LeiSottoIPiedi.new()
+	finale.name = "CorridoioFinale"
+	finale.labirinto = self
+	add_child(finale)
 
 
 func _materiale(nome: String, colore: Color, ruvido := 0.85, metallo := 0.0) -> StandardMaterial3D:
@@ -460,7 +467,7 @@ func _process(delta: float) -> void:
 		return
 	# gira sotto di te: un'ellisse larga attorno a dove sei, sempre sotto la griglia; ogni giro è un po' più stretto
 	_prossimo_giro -= delta
-	if _prossimo_giro > 0.0 or not sul_palco(p) or lei.fase != AcquaDiLei.Fase.LONTANA or lei.in_giro():
+	if _prossimo_giro > 0.0 or not lei.abilitata or not sul_palco(p) or lei.fase != AcquaDiLei.Fase.LONTANA or lei.in_giro():
 		return
 	_prossimo_giro = 9.0
 	var qui := to_local(p.global_position)

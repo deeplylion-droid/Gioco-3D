@@ -6,6 +6,10 @@ extends Node3D
 
 ## Il bordo della buca dove sbatte la mano: quello verso chi arriva, sempre a nord.
 const MEZZA_BUCA := 0.55
+## Di quanto salgono i fogli sui segnaposto (m): a sinistra il centro è a 1,25 m dalla griglia, a misura di bambino; a destra 12 cm di più, o li
+## copre la lancia (giro_labirinto.gd).
+const ALZA := 0.08
+const ALZA_DESTRA := 0.20
 
 var strada: StradaFalsi
 var acqua: AcquaDiLei
@@ -39,7 +43,13 @@ func _ready() -> void:
 		bocche[n + 1] = m
 		acqua.punti_uscita.append(m)
 		var vero := i.get_node(^"Foglio" if n == 2 else ^"FoglioVero") as Node3D
-		posti[n + 1] = [vero, vero if n == 2 else i.get_node(^"FoglioFalso")]
+		var due: Array[Node3D] = []
+		for k: Node3D in [vero, vero if n == 2 else i.get_node(^"FoglioFalso") as Node3D]:
+			var su := Marker3D.new()
+			add_child(su)
+			su.global_transform = k.global_transform.translated(global_basis.y * (ALZA_DESTRA if n != 2 and (k == vero) != (n == 0) else ALZA))
+			due.append(su)
+		posti[n + 1] = due
 	add_child(acqua)
 	strada = StradaFalsi.new()
 	strada.name = "Strada"
@@ -58,7 +68,8 @@ func _bambino(posto: Node3D) -> void:
 	cubo.gira_il_corpo = false
 	cubo.inclina_ogni = 0.0
 	add_child(cubo)
-	cubo.global_transform = posto.global_transform
+	# (un po' a sinistra di chi arriva: in mezzo lo coprirebbe la lancia)
+	cubo.global_transform = posto.global_transform.translated(global_basis.z * 0.35)
 	# (lui sta in un filo di luce turchese: il gesto si deve leggere)
 	var l := OmniLight3D.new()
 	l.name = "LuceDelNo"

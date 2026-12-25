@@ -102,6 +102,21 @@ capelli: aspetta il finale nuovo di `abbraccia` (jilly-corpo), dove si sporge e 
 accendere di più le mani (`conta_deposito.jpg`); dal covo al canyon ci sono 13 m, quindi si passa durante la prima conta finché i tecnici non
 montano la leva del montacarichi.
 
+## 0.8.0, quarta tappa (25 dicembre)
+
+| Che cosa | Dove | Come si torna indietro |
+|---|---|---|
+| I rumori: `in_fila` (due dita sulla testa, ti raddrizza, scorre la fila, torna, chiude la palpebra) | `MorteLei._fila` | `Lei.presa_per` torna `&"polso"` |
+| L'abbraccio e il tocco alle spalle finiscono col viso addosso, occhio aperto (4,2 s) | `MorteLei._abbraccio` | |
+| Dalla seconda morte allo stesso punto anche la sua clip comincia a metà (prima ripartiva da zero e il viso non si vedeva) | `MorteLei.passo` | |
+| Le tre sagome: ferma e scatta se l'hai appena sfidata (una per sfida), ragno se esce più in alto di te, si allunga se sei oltre 4 m; se no a turno. Mai la stessa due volte | `Lei.sagoma()` | far tornare -1 |
+| Deposito: lei guarda la passerella, porta via il riparo alla seconda volta di fila, mai l'ultimo | `conta_deposito.gd` | `porta_via_dopo = 3` |
+
+**La conta giocata coi comandi** (`tests/misura_conta.gd`): chi va calmo ci mette 42 s, due ricerche, scoperto una volta, mai preso. Chi va di
+fretta arriva al montacarichi in 3,7 s senza nascondersi mai: aspetta nel canyon. Ai tecnici ho proposto l'argano da girare tenendo premuto.
+
+**La mano contro il viso** (squadra mani) va d'accordo con `pupilla`: `presa_con_la_mano.jpg`. Le prese nuove: `prese_nuove.jpg`.
+
 ## Che cosa manca per la 0.8.0
 
 1. **Non fatto:** il controllo di posizionamento completo della sala. Interrotto: nello stato `ti_cerca` ha dato zero oggetti

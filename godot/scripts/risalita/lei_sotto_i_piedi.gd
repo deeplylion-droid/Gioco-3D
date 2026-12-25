@@ -1,0 +1,129 @@
+class_name LeiSottoIPiedi
+extends Node3D
+## Il corridoio finale del labirinto dei cieli (LabirintoCieli, colonna A; docs/visione/reparti/risalita_fiume.md, 10). Lei non ti insegue: nuota
+## a pancia in su sotto la griglia, al tuo passo, un passo più avanti, e l'occhio ti segue. Quando la nave pende l'onda le porta il viso
+## alle sbarre. Non prende. Resta in fondo, sotto le scale, e va giù. Coordinate del fiume; figlio del Labirinto.
+
+signal arrivata
+
+## Quanto sta davanti ai tuoi piedi (m), quanto è veloce al più (m/s), quanto ci mette a salire dal fondo (s).
+const AVANTI := 0.85
+const PASSO := 3.4
+const SALE := 2.6
+## Quanto sporge l'occhio dal suo osso (m). E a che quota sta: sotto il pelo, e quanto sale l'onda (mai fuori dal pelo: la
+## cornea che lo buca fa sembrare vuoto l'occhio).
+const SPORGE := 0.14
+const SOTTO := 0.16
+const ONDA := 0.10
+
+var labirinto: LabirintoCieli
+var lei: MedusaAffacciata
+var _luce: OmniLight3D
+var _sk: Skeleton3D
+var _osso := -1
+var _su := 0.0
+var _z := 0.0
+var _x := 0.0
+var _in_scena := false
+var _finita := false
+## Per gli scatti: fermo dove lo si mette.
+var fermo := false
+
+
+func _crea() -> void:
+	lei = MedusaAffacciata.new()
+	lei.name = "LeiSupina"
+	lei.model = LeiOblo.MODELLO
+	lei.bell_material = LeiOblo.CAMPANA
+	lei.material_map = LeiOblo.MATERIALI.duplicate()
+	lei.animazione = &"fluttua"
+	lei.gocce = false
+	lei.angolo_occhio = 38.0
+	lei.visible = false
+	add_child(lei)
+	_sk = lei.find_children("*", "Skeleton3D", true, false)[0] as Skeleton3D
+	_osso = _sk.find_bone(lei.osso_occhio)
+	_luce = OmniLight3D.new()
+	_luce.name = "LuceSottoIPiedi"
+	_luce.light_color = AcquaDiLei.ROSA
+	_luce.light_energy = 0.0
+	_luce.omni_range = AcquaDiLei.LUCE_SOTTO_PORTATA
+	_luce.shadow_enabled = true
+	_luce.visible = false
+	_luce.set_meta(&"risveglio_ignora", true)
+	add_child(_luce)
+
+
+## Il giocatore è nel corridoio (la colonna A, sul palco)?
+func nel_corridoio(q: Vector3) -> bool:
+	return q.x < LabirintoCieli.X0 + LabirintoCieli.LX and q.y > LabirintoCieli.PALCO - 0.2 and q.z < LabirintoCieli.Z0 and q.z > LabirintoCieli.Z0 - LabirintoCieli.LZ * 9.0
+
+
+func _process(delta: float) -> void:
+	var p := GameState.player
+	if p == null or not is_instance_valid(p) or labirinto == null:
+		return
+	var q := labirinto.to_local(p.global_position)
+	var qui := nel_corridoio(q) and GameState.luci == GameState.Luci.BLACKOUT
+	# (il modello si crea due celle prima, mentre si è ancora fra le quinte)
+	if lei == null and labirinto.sul_palco(p) and q.z < LabirintoCieli.centro("C8").z:
+		_crea()
+	if lei == null:
+		return
+	if qui and not _in_scena and not _finita:
+		_entra(q)
+	elif not qui and _in_scena and _su <= 0.0:
+		_esce()
+	if not _in_scena:
+		return
+	_su = move_toward(_su, 1.0 if qui else 0.0, delta / SALE)
+	if not fermo:
+		var voglio := minf(q.z + AVANTI, LabirintoCieli.Z0 - 0.7)
+		_z = move_toward(_z, voglio, delta * PASSO * clampf(absf(voglio - _z), 0.15, 1.0))
+		_x = lerpf(_x, clampf(q.x, LabirintoCieli.X0 + 0.7, LabirintoCieli.X0 + LabirintoCieli.LX - 0.7), 1.0 - exp(-1.6 * delta))
+		if _z > LabirintoCieli.Z0 - 0.75 and not _finita:
+			_finita = true
+			arrivata.emit()
+	metti(delta)
+
+
+func _entra(q: Vector3) -> void:
+	_in_scena = true
+	_su = 0.0
+	_z = q.z + 1.6
+	_x = q.x
+	if labirinto.lei:
+		labirinto.lei.lascia()
+		labirinto.lei.abilitata = false
+	Lei.occupato(&"labirinto", true)
+
+
+func _esce() -> void:
+	_in_scena = false
+	lei.visible = false
+	_luce.visible = false
+	AcquaDiLei.fai_brillare(_luce, false)
+	if labirinto.lei:
+		labirinto.lei.abilitata = true
+	Lei.occupato(&"labirinto", false)
+
+
+## Lei e la sua luce, supine: la testa verso dove vai, il viso in su.
+func metti(_delta: float) -> void:
+	var k := smoothstep(0.0, 1.0, _su)
+	var onda := maxf(0.0, sin(TAU * labirinto._t / LabirintoCieli.PERIODO))
+	var occhio := LabirintoCieli.PELO - SOTTO + ONDA * onda * onda - 0.9 * (1.0 - k)
+	lei.visible = k > 0.01
+	lei.basis = Basis(Vector3.LEFT, Vector3.BACK, Vector3.UP) * Basis(Vector3.UP, 0.07 * sin(labirinto._t * 0.8))
+	# (si tiene fermo il viso, non i piedi: l'animazione la fa andare su e giù di 10 cm)
+	var o := lei.global_transform.affine_inverse() * _sk.global_transform * _sk.get_bone_global_pose(_osso).origin
+	lei.position = Vector3(_x, occhio - SPORGE, _z) - lei.basis * o
+	_luce.visible = lei.visible
+	_luce.position = Vector3(_x + 0.42, LabirintoCieli.PELO + 0.10 - 0.8 * (1.0 - k), _z + 0.12)      # (di fianco al viso, un palmo sopra il pelo)
+	_luce.light_energy = 2.8 * k
+	AcquaDiLei.fai_brillare(_luce, true, labirinto.to_global(Vector3(0, LabirintoCieli.PELO, 0)).y)
+
+
+func _exit_tree() -> void:
+	if _in_scena:
+		Lei.occupato(&"labirinto", false)

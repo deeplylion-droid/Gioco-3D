@@ -2,6 +2,7 @@ extends Node
 ## Torta e muro delle notti nel livello vero: montati, contro un muro libero, e niente ci passa attraverso.
 ## Uso: godot --headless --path godot --script res://tests/run.gd -- res://tests/squadre/racconto/test_innesti_racconto.gd
 
+const Attesa := preload("res://tests/squadre/racconto/attesa.gd")
 var _male := 0
 
 
@@ -19,14 +20,11 @@ func _run() -> void:
 	Game.pause_on_focus_loss = false
 	GameState.save_to_disk = false
 	MenuProva.parti(get_tree(), "sala_pompe")
-	for i in 4000:
-		await get_tree().process_frame
-		var p := GameState.player
-		if p and is_instance_valid(p) and p.is_inside_tree() and p.input_enabled and i > 60:
-			break
-	for i in 60:
-		await get_tree().physics_frame
-	var liv := get_tree().current_scene
+	var liv: Node = await Attesa.livello(self, ["31_racconto_torta", "Tecnici/30_racconto_notti"])
+	if liv == null:
+		print("test_innesti_racconto: 1 ERRORI")
+		get_tree().quit(1)
+		return
 	var torta := liv.get_node_or_null(^"31_racconto_torta") as Node3D
 	var muro := liv.find_child("MuroNotti", true, false) as MuroNotti
 	_ok(torta != null, "la torta è montata")
