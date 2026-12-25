@@ -165,6 +165,29 @@ func _run() -> void:
 					if q4 is FotoInMano:
 						q4.free()
 				await _frames(40)
+			"impronta":
+				# impronta:<secondi dopo>  una sola, bagnata, dal passo di chi si ferma a guardarla
+				c._fermo = 9.0
+				c.bagnato = 1.0
+				p.teleport(Vector3(-0.94, 0.0, 3.6), 0.0, -0.12)
+				Input.action_press("crouch")
+				Input.action_press("move_forward")
+				for q6 in 40:
+					await get_tree().process_frame
+					if c.strada._attaccata and c.mano(0).quanto >= 1.0:
+						break
+				Input.action_release("move_forward")
+				Input.action_release("crouch")
+				c.strada._stacca(0.3)
+				var li := c.strada._punto
+				p.teleport(Vector3(-0.75, 0.0, li.z + 0.45), 0.6, -0.3)
+				c.strada._pausa = 99.0
+				p.look_at_point(li)
+				if v.size() > 1:
+					for d6 in c.strada._decal:
+						(d6.get_meta(&"asciuga") as Tween).custom_step(float(v[1]))
+				await _frames(30)
+				await _scatto(nome)
 			"gesto":
 				# gesto:<nome>:<fotogrammi;fotogrammi>  la cosa vera, a portata di mano davanti a una parete
 				await _gesto(StringName(v[1]), v[2].split_floats(";"), nome)
@@ -361,7 +384,7 @@ const COSE := {
 	&"maniglia": ["../interni/cabine", "maniglia_W096", Vector3(0, 1.05, 1.05)],
 	&"fischietto": ["stanzino", "fischietto_1", Vector3(0, 1.32, 1.12)],
 	&"fiocco": ["stanzino", "regalo", Vector3(0, 0.55, 1.0)],
-	&"paperella": ["spogliatoi", "paperella_spogliatoi", Vector3(0, 0.0, 1.0)],
+	&"paperella": ["spogliatoi", "paperella_spogliatoi", Vector3(0, 0.0, 1.15)],
 	&"volantino": ["corridoio", "porta_stagna_ovest_volantino", Vector3(0, 1.1, 1.06)],
 	&"specchio": ["", "", Vector3(0, 1.45, 1.0)],
 	&"tessera": ["", "", Vector3(0, 1.3, 1.02)],
@@ -404,7 +427,7 @@ func _gesto(tipo: StringName, quando: PackedFloat64Array, nome: String) -> void:
 	else:
 		o = Interactable.new()
 		o.gesto = tipo
-	if tipo == &"volantino":
+	if tipo in [&"volantino", &"maniglia"]:
 		su.rotation.y = -PI * 0.5
 		su.set_meta(&"asse", Vector3.RIGHT)
 		su.set_meta(&"raggio", 0.17)

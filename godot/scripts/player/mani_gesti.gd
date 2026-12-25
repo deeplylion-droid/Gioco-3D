@@ -26,7 +26,7 @@ const TIPI := {
 	&"fischietto": [0.30, 0.60, &"tesa", &"pinza", 0.145],
 	&"specchio": [0.32, 0.80, &"tesa", &"aperta", 0.150],
 	&"fiocco": [0.32, 0.30, &"tesa", &"pinza", 0.145],
-	&"paperella": [0.36, 1.50, &"tesa", &"pinza", 0.145],
+	&"paperella": [0.48, 1.50, &"tesa", &"pinza", 0.145],
 	&"volantino": [0.34, 0.0, &"tesa", &"barra", 0.095],
 }
 
@@ -199,6 +199,7 @@ func _fai(o: Interactable, punto: Vector3, n: Vector3) -> void:
 		parte = _passata(meta, avanti, {"k": 0.0})
 	elif tipo == &"tessera":
 		_tessera_in_mano(o as LettoreTessera)
+		parte = func() -> Transform3D: return (meta.call() as Transform3D).translated(Vector3.UP * 0.08)
 	g.vai(parte, dati[2], float(dati[0]) / k, false, Vector3(0.0, 0.03, 0.03))
 	if tipo == &"maniglione":
 		var lato := n.cross(Vector3.UP).normalized() * 0.30
@@ -246,7 +247,7 @@ func _fai(o: Interactable, punto: Vector3, n: Vector3) -> void:
 		g.vai(func() -> Transform3D:
 			giu["k"] = minf(float(giu["k"]) + get_process_delta_time() / 0.28, 1.0)
 			var t: Transform3D = meta.call()
-			t.origin.y -= 0.13 * smoothstep(0.0, 1.0, float(giu["k"]))
+			t.origin.y += 0.08 - 0.15 * smoothstep(0.0, 1.0, float(giu["k"]))
 			return t, &"pinza", 0.05)
 		await get_tree().create_timer(dopo, false).timeout
 	else:
@@ -325,7 +326,7 @@ func _presa_su(tipo: StringName, su: Node3D, punto: Vector3) -> Vector3:
 			# il capo del nastro che pende sotto il nodo, dalla parte di chi tira
 			var verso := su.global_basis.inverse() * (corpo.player.get_eye_position() - su.global_position)
 			verso = Vector3(verso.x, 0.0, verso.z).normalized()
-			return su.global_transform * (bb.get_center() * Vector3(1, 0, 1) + verso * bb.size.z * 0.40 + Vector3.UP.cross(verso) * -0.10 + Vector3.UP * bb.size.y * 0.47)
+			return su.global_transform * (bb.get_center() * Vector3(1, 0, 1) + verso * bb.size.z * 0.40 + Vector3.UP.cross(verso) * -0.10 + Vector3.UP * bb.size.y * 0.58)
 		&"specchio":
 			return punto
 		&"maniglia":
@@ -343,7 +344,7 @@ func _ancora(id: int) -> bool:
 func _passata(meta: Callable, avanti: Vector3, giro: Dictionary) -> Callable:
 	var lato := avanti.cross(Vector3.UP).normalized()
 	return func() -> Transform3D:
-		var x := lerpf(-0.42, 0.26, smoothstep(0.0, 1.0, float(giro["k"])))
+		var x := lerpf(-0.44, 0.12, smoothstep(0.0, 1.0, float(giro["k"])))
 		var t: Transform3D = meta.call()
 		t.origin += lato * x + Vector3.UP * (0.07 - x * x * 0.45)
 		t.basis = Basis(avanti, x * 0.9) * t.basis
@@ -439,7 +440,13 @@ func _interni(tipo: StringName, o: Interactable, su: Node3D, meta: Callable, ava
 			_afferra(su if su else o)
 			_fallo(chi)
 			corpo.camera_corpo.china = 0.0
-			g.vai(Transform3D(Corpo.base_mano(Vector3(0.42, 0.42, -0.80), Vector3(-0.72, 0.30, 0.55)), Vector3(-0.165, -0.205, -0.30)), &"pinza", 0.55, true, Vector3(0.0, 0.04, 0.0))
+			# sul palmo, in piedi, che ti guarda
+			g.vai(Transform3D(Corpo.base_mano(Vector3(0.30, 0.22, -0.92), Vector3(-0.30, -0.92, -0.10)), Vector3(-0.175, -0.215, -0.27)), &"riposo", 0.55, true, Vector3(0.0, 0.04, 0.0))
+			if _in_mano and _in_mano.get_child_count() > 0:
+				var papera := _in_mano.get_child(0) as Node3D
+				var presa := papera.transform
+				var seduta := Transform3D(Basis(Vector3.BACK, PI), Vector3(0.0, -0.030, -0.088))
+				papera.create_tween().tween_method(func(q: float) -> void: papera.transform = presa.interpolate_with(seduta, q), 0.0, 1.0, 0.42)
 			await _aspetta(0.80)
 			if not _ancora(id):
 				return
@@ -522,6 +529,8 @@ func _tessera_in_mano(l: LettoreTessera) -> void:
 		Strati.metti(v, 2)
 	c.transform = Transform3D(Basis.IDENTITY, Vector3(0.012, -0.034, -0.158))
 	corpo.add_child(tieni)
+	# (subito al suo posto: se no per un fotogramma sta negli occhi)
+	tieni.transform = corpo.braccia[Corpo.SINISTRA].polso
 	_in_mano = tieni
 
 
@@ -554,6 +563,8 @@ func _afferra(o: Node3D) -> void:
 		tieni.free()
 		return
 	corpo.add_child(tieni)
+	# (subito al suo posto: se no per un fotogramma sta negli occhi)
+	tieni.transform = corpo.braccia[Corpo.SINISTRA].polso
 	_in_mano = tieni
 
 

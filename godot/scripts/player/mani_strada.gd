@@ -183,7 +183,7 @@ func _impronta() -> void:
 		d.texture_albedo = load(TEX)
 		d.texture_normal = load(TEX_RILIEVO)
 		d.texture_orm = load(TEX_ORM)
-		d.size = Vector3(0.25, 0.06, 0.25)
+		d.size = Vector3(0.27, 0.06, 0.27)
 		d.upper_fade = 0.02
 		d.lower_fade = 0.02
 		d.cull_mask = 1

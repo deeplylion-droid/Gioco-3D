@@ -24,7 +24,7 @@ const MAT := "res://assets/models/corpo/"
 const IMPUGNATURA := Vector3(0.0028, -0.235, 0.49)
 ## Le posizioni della lancia: dove sta l'impugnatura rispetto alla camera e di quanto è girata (gradi: giù, a sinistra, sul fianco).
 const POSTI := {
-	Lancia.RIPOSO: [Vector3(0.236, -0.244, -0.46), Vector3(-27.0, 22.0, 17.0)],
+	Lancia.RIPOSO: [Vector3(0.262, -0.270, -0.46), Vector3(-27.0, 22.0, 17.0)],
 	Lancia.CORSA: [Vector3(0.215, -0.305, -0.45), Vector3(-16.0, 56.0, 10.0)],
 	Lancia.UNA_MANO: [Vector3(0.300, -0.300, -0.42), Vector3(-34.0, 10.0, 26.0)],
 	Lancia.APPESA: [Vector3(0.420, -0.620, -0.05), Vector3(-70.0, 0.0, 30.0)],
@@ -391,6 +391,11 @@ func tremore() -> float:
 func spavento(forza := 0.6, durata := 4.0) -> void:
 	if timore:
 		timore.spavento(forza, durata)
+
+
+## La destra si alza un poco e si gira: ci si guarda il dorso (un cerotto che non c'era). Poi la si rimanda dove si vuole.
+func guarda_dorso(durata := 0.5) -> void:
+	mano(DESTRA).vai(Transform3D(base_mano(Vector3(-0.42, 0.50, -0.75), Vector3(-0.18, 0.62, 0.78)), Vector3(0.115, -0.150, -0.30)), &"abbandonata", durata, true, Vector3(0.0, 0.015, 0.02))
 
 
 func fiato() -> float:

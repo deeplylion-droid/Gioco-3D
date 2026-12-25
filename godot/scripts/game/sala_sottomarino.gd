@@ -1716,6 +1716,7 @@ static var volantino_a_mano := true
 const TIRATA := 0.6
 ## Le mani vere sulla ruota (squadra mani, 0.8.0): il giocatore ci si avvicina a tanti metri. Falso: gira guardando da lontano.
 static var mani_sul_volantino := true
+var _sguardo_giu := 0.0          # (mentre tira, gli occhi stanno fra l'oblò e le mani)
 const MANI_DA := 0.60
 const TIRATE_TETTO := 6.0
 signal tirata(n: int)
@@ -1737,6 +1738,7 @@ func _tre_tirate() -> void:
 		davanti.y = dietro.y
 		create_tween().tween_method(func(q: float) -> void:
 			if is_instance_valid(pl):
+				_sguardo_giu = 0.24 * q
 				pl.global_position = dietro.lerp(davanti, q), 0.0, 1.0, 0.42).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 		corpo.scala.su_volantino(_volantino, 0.245, Vector3.BACK, false)
 	while fatte < 3:
@@ -1770,6 +1772,7 @@ func _tre_tirate() -> void:
 		var tp := create_tween()
 		tp.tween_method(func(q: float) -> void:
 			if is_instance_valid(pl):
+				_sguardo_giu = 0.24 * (1.0 - q)
 				pl.global_position = qui.lerp(dietro, q), 0.0, 1.0, 0.45).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 		await tp.finished
 
@@ -1801,7 +1804,7 @@ func _process_oblo() -> void:
 		return
 	var pl := GameState.player
 	if pl and is_instance_valid(pl) and not pl.input_enabled:
-		pl.look_at_point(_oblo_chiuso())
+		pl.look_at_point(_oblo_chiuso() + Vector3.DOWN * _sguardo_giu)
 
 
 ## Lei sbatte contro il portello: arriva dal fondo della vasca dell'approdo e ci schiaccia la faccia sull'oblò. Poi il

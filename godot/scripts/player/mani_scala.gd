@@ -150,7 +150,7 @@ func _guarda_ruota(dt: float) -> void:
 	if _ruota == 0:
 		return
 	var v := instance_from_id(_ruota) as Node3D
-	if v == null or not v.is_inside_tree() or v.global_position.distance_to(corpo.player.get_eye_position()) > 1.35:
+	if v == null or not v.is_inside_tree() or _da_solo and v.global_position.distance_to(corpo.player.get_eye_position()) > 1.35:
 		lascia_volantino()
 		return
 	if not _da_solo or corpo.mano(Corpo.SINISTRA).quanto < 1.0:

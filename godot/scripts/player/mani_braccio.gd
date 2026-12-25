@@ -9,6 +9,8 @@ extends Node3D
 const L_BRACCIO := 0.28
 const L_AVAMBRACCIO := 0.255
 const PORTATA := 0.522
+## Di quanto il busto si può sporgere (m) senza che la spalla entri nella vista.
+const SPORGE_SEMPRE := 0.14
 const DITA: Array[StringName] = [&"pollice", &"indice", &"medio", &"anulare", &"mignolo"]
 ## Le dita non si muovono insieme: ognuna parte un po' dopo e con la sua molla.
 const RITARDO := [0.030, 0.0, 0.012, 0.026, 0.040]
@@ -35,6 +37,8 @@ var grilletto := 0.0
 ## Il gomito e la spalla veri dell'ultimo fotogramma (per le prove).
 var gomito := Vector3.ZERO
 var spalla_vera := Vector3.ZERO
+## Vero se il bersaglio è troppo lontano e la mano si è fermata prima.
+var corto := false
 
 var _vel := PackedFloat32Array()
 var _cambio := PackedFloat32Array()
@@ -123,15 +127,35 @@ func passo(dt: float) -> void:
 	_risolvi()
 
 
+## La bocca della manica (10 cm attorno alla spalla) entrerebbe nella vista, col campo più largo delle opzioni.
+func _si_vede(q: Vector3) -> bool:
+	return q.z < -0.02 and absf(q.y) < 0.80 * -q.z + 0.10 and absf(q.x) < 1.40 * -q.z + 0.10
+
+
 func _risolvi() -> void:
 	if skel == null:
 		return
 	var b := polso.origin
+	corto = false
 	# la spalla non si vede mai: se il bersaglio è lontano il busto si sporge
 	var s := spalla
 	var v := b - s
 	if v.length() > PORTATA:
 		s = b - v.normalized() * PORTATA
+		# oltre si vedrebbe la manica aperta: la mano resta indietro finché il corpo non ci arriva
+		var quanto := s.distance_to(spalla)
+		if quanto > SPORGE_SEMPRE and _si_vede(s):
+			corto = true
+			var dir_ := v.normalized()
+			var ok := SPORGE_SEMPRE
+			for i in 8:
+				var m := (ok + quanto) * 0.5
+				if _si_vede(spalla + dir_ * m):
+					quanto = m
+				else:
+					ok = m
+			s = spalla + dir_ * ok
+			b = s + dir_ * PORTATA
 	elif v.length() < 0.10:
 		s = b - (v.normalized() if v.length() > 0.001 else Vector3.FORWARD) * 0.10
 	spalla_vera = s
