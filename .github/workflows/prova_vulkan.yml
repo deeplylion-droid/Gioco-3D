@@ -126,12 +126,16 @@ jobs:
           # il primo avvio: la nuova partita senza --preset e con la cartella dei dati vuota
           partenza=$p
           preset="--preset=basso"
+          # il renderer software tiene in RAM ogni pipeline: coi campioni di tutte le squadre finiva 14,5 GB più 24 di swap
+          # prima di arrivare (25 dicembre). Il primo avvio prepara la base; le altre partenze solo quello che si vede
+          riscaldamento="--riscaldamento-base --senza-riscaldamento"
           # tre morti di fila dove si muore di più: la memoria video dopo la terza deve essere quella dopo la prima
           morti=1
           if [ "$p" = torre ]; then morti=3; fi
           if [ "$p" = primo_avvio ]; then
             partenza=inizio
             preset=""
+            riscaldamento="--riscaldamento-base"
             rm -rf "$HOME/.local/share/godot/app_userdata/Jilly Jubilee" "$HOME/.local/share/godot/app_userdata/Splash Lagoon"
           fi
           # la memoria della macchina ogni 5 s, nel log del job (resta anche se il runner muore)
@@ -177,7 +181,7 @@ jobs:
           timeout 160m xvfb-run -a -s "-screen 0 640x360x24" $recinto gdb -q -batch -ex "set pagination off" -ex "handle SIGINT stop print" \
             -ex run -ex bt -ex "info threads" -ex "thread apply all bt" \
             --args gioco/JillyJubilee.x86_64 --rendering-driver vulkan --resolution 640x360 -- \
-            --partenza=$partenza $preset --riscaldamento-base --muori-dopo=20 --morti=$morti --resta=60 --fotogrammi=$FOTOGRAMMI --registro-prova="$prova" \
+            --partenza=$partenza $preset $riscaldamento --muori-dopo=20 --morti=$morti --resta=60 --fotogrammi=$FOTOGRAMMI --registro-prova="$prova" \
             > godot_$p.log 2>&1
           codice=$?
           kill $M $T $W 2>/dev/null; pkill -f 'tail -F' || true
@@ -299,7 +303,7 @@ jobs:
           recinto="sudo -E systemd-run --scope --quiet $RECINTO_DEBUG --uid=$(id -u) --gid=$(id -g) nice -n 10 ionice -c3"
           set +e
           timeout 110m xvfb-run -a -s "-screen 0 640x360x24" $recinto "$(command -v godot)" --path godot --rendering-driver vulkan \
-            --resolution 640x360 -- --partenza=$p --preset=basso --riscaldamento-base --muori-dopo=20 --resta=60 --fotogrammi=$FOTOGRAMMI \
+            --resolution 640x360 -- --partenza=$p --preset=basso --riscaldamento-base --senza-riscaldamento --muori-dopo=20 --resta=60 --fotogrammi=$FOTOGRAMMI \
             --registro-prova="$prova" > $L 2>&1
           codice=$?
           kill $M 2>/dev/null

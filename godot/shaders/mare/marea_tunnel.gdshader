@@ -15,7 +15,7 @@ void vertex() {
 	u = UV.x;
 	float t = TIME;
 	float d = cresta - s;
-	float onda = 0.24 * exp(-pow((d - 0.7) / 0.8, 2.0)) + 0.10 * exp(-pow((d - 3.2) / 1.4, 2.0));
+	float onda = 0.24 * exp(-(((d - 0.7) / 0.8) * ((d - 0.7) / 0.8))) + 0.10 * exp(-(((d - 3.2) / 1.4) * ((d - 3.2) / 1.4)));
 	VERTEX.y += onda * (0.8 + 0.4 * nave_rumore(vec2(u * 1.3, t * 2.0))) + 0.035 * sin(s * 1.7 - t * 3.1 + u) * step(0.0, d);
 	wp = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
 }
@@ -25,7 +25,7 @@ void fragment() {
 	float t = TIME;
 	vec2 p = vec2(u, s - t * 2.6);
 	float a = nave_fbm3(p * 1.7 + vec2(0.0, nave_rumore(p * 3.0) * 0.8));
-	float schiuma = smoothstep(0.58, 0.72, a) * (0.25 + 0.75 * exp(-d * 0.10)) + exp(-pow((d - 0.45) / 0.55, 2.0)) * smoothstep(0.25, 0.6, nave_rumore(p * vec2(6.0, 3.0)));
+	float schiuma = smoothstep(0.58, 0.72, a) * (0.25 + 0.75 * exp(-d * 0.10)) + exp(-(((d - 0.45) / 0.55) * ((d - 0.45) / 0.55))) * smoothstep(0.25, 0.6, nave_rumore(p * vec2(6.0, 3.0)));
 	schiuma = clamp(schiuma, 0.0, 1.0);
 	vec2 g = vec2(nave_rumore(p * 2.6 + 3.0) - nave_rumore(p * 2.6 + vec2(0.4, 3.0)), nave_rumore(p * 2.6) - nave_rumore(p * 2.6 + vec2(0.0, 0.4)));
 	NORMAL = normalize((VIEW_MATRIX * vec4(normalize(vec3(g.x * 0.55, 1.0, g.y * 0.55)), 0.0)).xyz);

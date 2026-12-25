@@ -138,7 +138,10 @@ func _run() -> void:
 		if not is_inside_tree():
 			return
 	# 2. le pipeline: i materiali disegnati fuori vista (solo col renderer vero)
-	if DisplayServer.get_name() != "headless" and RenderingServer.get_rendering_device() != null:
+	# (--senza-riscaldamento: solo per le partenze della Prova su Vulkan; niente disegni prima, e llvmpipe compila quello che
+	# si vede. Quello che si prova lì è arrivare, morire, ripartire e uscire)
+	if DisplayServer.get_name() != "headless" and RenderingServer.get_rendering_device() != null \
+			and not OS.get_cmdline_user_args().has("--senza-riscaldamento"):
 		await _disegna()
 	fatti = totale
 	concluso = true
