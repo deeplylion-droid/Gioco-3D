@@ -26,7 +26,13 @@ var occhio_chiuso := false
 
 
 static func quanti() -> int:
-	return 0 if spenti else GameState.morti_totali
+	return 0 if spenti else GameState.morti_totali + Regista.cerotti_regalati
+
+
+## Uno in più senza che ti abbia preso (ColpoSonno): si salva col Regista.
+static func regala() -> void:
+	Regista.cerotti_regalati += 1
+	aggiorna_tutti()
 
 
 static func su(mano: Node3D, strisce := STRISCE) -> Cerotti:
@@ -137,6 +143,7 @@ func aggiorna(quanti_ora := -1) -> void:
 static func aggiorna_tutti() -> void:
 	for c in (Engine.get_main_loop() as SceneTree).get_nodes_in_group(GRUPPO):
 		(c as Cerotti).aggiorna()
+	(Engine.get_main_loop() as SceneTree).call_group(FoglioCerotti.GRUPPO, &"aggiorna")
 
 
 # L'occhio cambia solo lontano dallo sguardo, ogni tanto.

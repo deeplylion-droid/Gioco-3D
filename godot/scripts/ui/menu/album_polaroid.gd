@@ -11,8 +11,12 @@ signal chiuso
 
 const COLONNE := 8
 ## La cornice in pixel (le foto sono 1024 x 1245) e lo spazio fra l'una e l'altra.
-const CORNICE := Vector2(118, 143)
-const SPAZIO := 16
+const CORNICE := Vector2(108, 131)
+const SPAZIO := 15
+## La foto nera, a sinistra delle due file: non è fra le sedici. Più grande, perché la si tiene d'occhio.
+const NERA_ALTA := 200.0
+## Quando è cresciuta da quando l'hai guardata sta un po' storta, come se qualcuno l'avesse toccata. Nessuno lo spiega.
+const NERA_STORTA := 0.055
 ## La foto dentro la carta bianca della Polaroid (in frazioni della carta, come nelle texture Pxx.jpg).
 const FOTO_DENTRO := Rect2(0.051, 0.061, 0.896, 0.738)
 
@@ -21,6 +25,9 @@ var _indietro: Button
 var _conteggio: Label
 var _visore: CanvasLayer
 var _riparti: Button
+var _nera: Button
+## Le stampe fuori dalle sedici (FotoSpeciali): una fila sotto, solo se ce n'è.
+var _speciali: Array[Button] = []
 
 
 func _ready() -> void:
@@ -52,7 +59,7 @@ func _ready() -> void:
 	_conteggio.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
 	_conteggio.size_flags_vertical = Control.SIZE_SHRINK_END
 	testa.add_child(_conteggio)
-	Lingua.segui(_conteggio, func(): _conteggio.text = Lingua.t("%d su %d") % [PolaroidPhoto.quante_trovate(), PolaroidPhoto.NOMI_RACCOLTA.size()])
+	Lingua.segui(_conteggio, func(): _conteggio.text = Lingua.t("%d su %d") % [FotoSpeciali.conto(), PolaroidPhoto.NOMI_RACCOLTA.size()])
 	col.add_child(_linea())
 	var spazio := Control.new()
 	spazio.custom_minimum_size.y = 14
@@ -63,12 +70,29 @@ func _ready() -> void:
 	griglia.columns = COLONNE
 	griglia.add_theme_constant_override("h_separation", SPAZIO)
 	griglia.add_theme_constant_override("v_separation", SPAZIO + 6)
-	col.add_child(griglia)
+	var riga := HBoxContainer.new()
+	riga.add_theme_constant_override("separation", 34)
+	col.add_child(riga)
+	if FotoNera.accesa:
+		_nera = _foto_nera()
+		riga.add_child(_nera)
+	riga.add_child(griglia)
 	for n in range(1, PolaroidPhoto.NOMI_RACCOLTA.size() + 1):
 		var b := _cornice(n)
 		griglia.add_child(b)
 		_cornici.append(b)
 
+	var stampe := FotoSpeciali.elenco()
+	if not stampe.is_empty():
+		var fila := HBoxContainer.new()
+		fila.name = "Speciali"
+		fila.alignment = BoxContainer.ALIGNMENT_CENTER
+		fila.add_theme_constant_override("separation", SPAZIO + 8)
+		col.add_child(fila)
+		for id in stampe:
+			var b := _speciale(id)
+			fila.add_child(b)
+			_speciali.append(b)
 	var spazio2 := Control.new()
 	spazio2.custom_minimum_size.y = 18
 	col.add_child(spazio2)
@@ -103,13 +127,7 @@ func _cornice(n: int) -> Button:
 	for stato in ["normal", "hover", "pressed", "disabled", "hover_pressed"]:
 		b.add_theme_stylebox_override(stato, vuoto)
 	# scelta: la barra rossa delle voci del menu, qui come un bordo attorno alla cornice
-	var scelta := StyleBoxFlat.new()
-	scelta.draw_center = false
-	scelta.border_color = StileMenu.ROSSO
-	scelta.set_border_width_all(3)
-	scelta.set_expand_margin_all(5)
-	scelta.set_corner_radius_all(2)
-	b.add_theme_stylebox_override("focus", scelta)
+	b.add_theme_stylebox_override("focus", _scelta())
 	b.mouse_entered.connect(func(): b.grab_focus())
 	var trovata := PolaroidPhoto.trovata(n)
 	b.set_meta(&"trovata", trovata)
@@ -145,6 +163,86 @@ func _cornice(n: int) -> Button:
 	return b
 
 
+## La prima del mazzo, com'è adesso.
+func _foto_nera() -> Button:
+	var b := Button.new()
+	b.name = "LaFotoNera"
+	b.custom_minimum_size = Vector2(NERA_ALTA * 1024.0 / 1245.0, NERA_ALTA)
+	b.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	b.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	var vuoto := StyleBoxEmpty.new()
+	for stato in ["normal", "hover", "pressed", "disabled", "hover_pressed"]:
+		b.add_theme_stylebox_override(stato, vuoto)
+	b.add_theme_stylebox_override("focus", _scelta())
+	b.mouse_entered.connect(func(): b.grab_focus())
+	_rifai_nera(b)
+	b.pressed.connect(func():
+		if is_instance_valid(_visore):
+			return
+		_visore = PolaroidPhoto.VIEWER.new()
+		_visore.set(&"nera", true)
+		_visore.set(&"riprendi", false)
+		_visore.set(&"livello", 105)
+		_visore.tree_exited.connect(func():
+			if is_instance_valid(b) and b.is_inside_tree():
+				_rifai_nera(b)
+				b.grab_focus())
+		get_tree().root.add_child(_visore))
+	return b
+
+
+func _rifai_nera(b: Button) -> void:
+	for c in b.get_children():
+		b.remove_child(c)
+		c.queue_free()
+	var f := FotoNera.riquadro(NERA_ALTA)
+	b.add_child(f)
+	f.pivot_offset = f.custom_minimum_size * 0.5
+	if FotoNera.sviluppo() - float(Interfaccia.memoria.get("nera_guardata", 0.0)) > 0.015:
+		f.rotation = NERA_STORTA
+
+
+static func _scelta() -> StyleBoxFlat:
+	var s := StyleBoxFlat.new()
+	s.draw_center = false
+	s.border_color = StileMenu.ROSSO
+	s.set_border_width_all(3)
+	s.set_expand_margin_all(5)
+	s.set_corner_radius_all(2)
+	return s
+
+
+func _speciale(id: StringName) -> Button:
+	var b := Button.new()
+	b.name = "Stampa_" + String(id)
+	b.custom_minimum_size = CORNICE
+	b.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	var vuoto := StyleBoxEmpty.new()
+	for stato in ["normal", "hover", "pressed", "disabled", "hover_pressed"]:
+		b.add_theme_stylebox_override(stato, vuoto)
+	b.add_theme_stylebox_override("focus", _scelta())
+	b.mouse_entered.connect(func(): b.grab_focus())
+	var t := TextureRect.new()
+	t.texture = FotoSpeciali.texture(id)
+	t.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	t.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	t.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	t.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	b.add_child(t)
+	b.pressed.connect(func():
+		if is_instance_valid(_visore):
+			return
+		_visore = PolaroidPhoto.VIEWER.new()
+		_visore.set(&"texture", t.texture)
+		_visore.set(&"riprendi", false)
+		_visore.set(&"livello", 105)
+		_visore.tree_exited.connect(func():
+			if is_instance_valid(b) and b.is_inside_tree():
+				b.grab_focus())
+		get_tree().root.add_child(_visore))
+	return b
+
+
 ## La foto [param n] grande, come quando l'hai raccolta; chiusa, si torna all'album (il gioco resta in pausa).
 func _apri(n: int) -> void:
 	if is_instance_valid(_visore):
@@ -170,12 +268,17 @@ func _collega_focus() -> void:
 		var c := i % COLONNE
 		var sx := _cornici[r * COLONNE + (c - 1 + COLONNE) % COLONNE]
 		var dx := _cornici[mini(r * COLONNE + (c + 1) % COLONNE, tot - 1)]
-		b.focus_neighbor_left = b.get_path_to(sx)
+		b.focus_neighbor_left = b.get_path_to(_nera if _nera and c == 0 else sx)
 		b.focus_neighbor_right = b.get_path_to(dx)
 		b.focus_neighbor_top = b.get_path_to(_cornici[i - COLONNE] if r > 0 else _indietro)
 		b.focus_neighbor_bottom = b.get_path_to(_cornici[i + COLONNE] if r < file - 1 and i + COLONNE < tot else _indietro)
 		b.focus_next = b.get_path_to(_cornici[i + 1] if i < tot - 1 else _indietro)
 		b.focus_previous = b.get_path_to(_cornici[i - 1] if i > 0 else _indietro)
+	if _nera:
+		_nera.focus_neighbor_left = _nera.get_path_to(_nera)
+		_nera.focus_neighbor_right = _nera.get_path_to(_cornici[0])
+		_nera.focus_neighbor_top = _nera.get_path_to(_indietro)
+		_nera.focus_neighbor_bottom = _nera.get_path_to(_indietro)
 	_indietro.focus_neighbor_top = _indietro.get_path_to(_cornici[(file - 1) * COLONNE])
 	_indietro.focus_neighbor_bottom = _indietro.get_path_to(_cornici[0])
 	_indietro.focus_neighbor_left = _indietro.get_path_to(_indietro)
@@ -185,6 +288,16 @@ func _collega_focus() -> void:
 		_riparti.focus_neighbor_right = _riparti.get_path_to(_riparti)
 		_riparti.focus_neighbor_top = _riparti.get_path_to(_cornici[(file - 1) * COLONNE + 3])
 		_riparti.focus_neighbor_bottom = _riparti.get_path_to(_cornici[3])
+	for i in _speciali.size():
+		var b := _speciali[i]
+		b.focus_neighbor_left = b.get_path_to(_speciali[maxi(i - 1, 0)])
+		b.focus_neighbor_right = b.get_path_to(_speciali[mini(i + 1, _speciali.size() - 1)])
+		b.focus_neighbor_top = b.get_path_to(_cornici[(file - 1) * COLONNE + 3 + i])
+		b.focus_neighbor_bottom = b.get_path_to(_indietro)
+	if not _speciali.is_empty():
+		for i in range((file - 1) * COLONNE, tot):
+			_cornici[i].focus_neighbor_bottom = _cornici[i].get_path_to(_speciali[0])
+		_indietro.focus_neighbor_top = _indietro.get_path_to(_speciali[0])
 	_indietro.focus_next = _indietro.get_path_to(_cornici[0])
 	_indietro.focus_previous = _indietro.get_path_to(_cornici[tot - 1])
 

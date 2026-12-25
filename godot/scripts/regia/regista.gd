@@ -40,6 +40,10 @@ const EVENTI := "res://assets/regia/eventi.json"
 ## Gli eventi visti nelle partite di prima: la seconda partita preferisce gli altri.
 ## Le regie delle scene che esistono: si aggiungono da sole quando la scena si apre.
 const REGIE := {"res://scenes/sala_principale.tscn": "res://scripts/regia/regia_atto_uno.gd"}
+## Le zone che entrano dopo, a pezzi: la loro scena -> la funzione di RegiaZone coi loro eventi.
+const ZONE := {"res://scenes/risalita/fiume.tscn": &"fiume", "res://scenes/risalita/infermeria.tscn": &"infermeria",
+	"res://scenes/risalita/stanza_pozze.tscn": &"pozze", "res://scenes/sala/torre/sala_torre.tscn": &"torre",
+	"res://scenes/sala/sottomarino/sala_sottomarino.tscn": &"tunnel"}
 const VISTI_PRIMA := "user://regia_visti.json"
 ## Quanto si abbassano pioggia, vento e mare nell'attesa e nel respiro (dB).
 const FONDI := {Stato.ATTESA: -6.0, Stato.COLPO: -6.0, Stato.FINTA: -6.0, Stato.RESPIRO: -3.0}
@@ -68,6 +72,8 @@ var seme_partita := 0
 ## I secondi giocati dal Regista in questa partita (fermi in pausa, nella morte, nei caricamenti).
 var tempo := 0.0
 var mente: MenteRegista
+## I cerotti messi senza averti preso (Cerotti.regala).
+var cerotti_regalati := 0
 ## La curva e il catalogo (assets/regia/*.json).
 var curva: Dictionary = {}
 var catalogo: Dictionary = {}
@@ -81,6 +87,8 @@ var _copione: StringName = &""
 var _silenzio := 0.0
 var _colpi_vicini := {}
 var _punti_t := 0.0
+## I PuntoRegista del livello (si iscrivono da sé: niente ricerche nei gruppi mentre si gioca).
+var _punti: Array[Node] = []
 var _pronti: Array[StringName] = []
 var _visti_prima := {}
 var _ultimo := -1000.0       # il tempo dell'ultimo evento
@@ -102,6 +110,7 @@ func _ready() -> void:
 	for id in (e as Dictionary).get("eventi", {}):
 		catalogo[StringName(id)] = e["eventi"][id]
 	attivo = not Game.is_automated()
+	add_child(AiutiStrada.new())
 	get_tree().node_added.connect(_su_nodo)
 	azzera()
 	GameState.player_died.connect(func(_c): copione(_copione, false))
@@ -115,6 +124,7 @@ func azzera() -> void:
 	_progressi.clear()
 	_cartoline.clear()
 	tempo = 0.0
+	cerotti_regalati = 0
 	tensione = 0.0
 	paura = 0.0
 	noia = 0.0
@@ -165,7 +175,19 @@ func chiedi_colpo(id: StringName) -> bool:
 	_segna(id, 3)
 	mente.colpito(id)
 	_metti(Stato.COLPO)
+	_ascolta_fra(DOPO_UN_COLPO.x)
 	return true
+
+
+## Dopo un colpo la nave si abbassa e resta il tuo respiro. Non è il silenzio vero: quello vuol dire che lei esce adesso.
+const DOPO_UN_COLPO := Vector2(8.0, 20.0)      # da quando parte (s), per quanto
+
+
+func _ascolta_fra(secondi: float) -> void:
+	await get_tree().create_timer(secondi, false).timeout
+	Audio.quadro(&"ascolto", 1.5)
+	await get_tree().create_timer(DOPO_UN_COLPO.y, false).timeout
+	Audio.quadro(&"ascolto", 3.0, false)
 
 
 func colpo_vicino(id: StringName, acceso: bool) -> void:
@@ -216,12 +238,13 @@ func prova(id: StringName) -> bool:
 	for n in get_tree().get_nodes_in_group(&"colpo"):
 		var c := n as Colpo
 		if c and c.id == id and g and is_instance_valid(g):
+			c.saltato = false
 			c.scena_di_prova(g)
 			await get_tree().physics_frame
 			await get_tree().process_frame
 			c.prova()
 			return true
-	for n in get_tree().get_nodes_in_group(&"punto_regista"):
+	for n in _punti:
 		var p := n as PuntoRegista
 		if p == null or p.evento != id:
 			continue
@@ -431,7 +454,7 @@ func _stato_della_mente() -> Stato:
 ## Gli eventi che adesso potrebbero partire: solo quelli vicini, con le loro condizioni.
 func _cerca_pronti(dt: float) -> Array[StringName]:
 	var out: Array[StringName] = []
-	for n in get_tree().get_nodes_in_group(&"punto_regista"):
+	for n in _punti:
 		var p := n as PuntoRegista
 		if p == null or p.evento == &"":
 			continue
@@ -445,7 +468,7 @@ func _cerca_pronti(dt: float) -> Array[StringName]:
 
 
 func _fai_partire(id: StringName) -> void:
-	for n in get_tree().get_nodes_in_group(&"punto_regista"):
+	for n in _punti:
 		var p := n as PuntoRegista
 		if p and p.evento == id and p.pronto(0.0) and p.parti():
 			_segna(id, int(catalogo[id].get("forza", 2)))
@@ -461,7 +484,9 @@ func _smarrito(g: Player, dt: float) -> void:
 		smarrimento = maxf(0.0, smarrimento - 6.0)
 	if stato == Stato.COPIONE or lei_comanda() or legge():
 		return
-	smarrimento += dt
+	# (chi aspira o spruzza sta lavorando, non è perso)
+	var zaino := g.water_pack
+	smarrimento += dt * (0.25 if zaino and (zaino.is_sucking or zaino.is_spraying) else 1.0)
 	if attivo and aiuti and _aiuto < AIUTI.size() and smarrimento >= AIUTI[_aiuto]:
 		_aiuto += 1
 		aiuto_chiesto.emit(_aiuto, zona.id if zona else &"")
@@ -496,6 +521,12 @@ func _su_nodo(n: Node) -> void:
 			var regia := (load(REGIE[n.scene_file_path]) as GDScript).new() as Node
 			regia.name = "Regia"
 			n.add_child(regia), CONNECT_ONE_SHOT)
+	if n.scene_file_path in ZONE:
+		n.ready.connect(func():
+			var z := RegiaZone.new()
+			z.name = "RegiaZone"
+			z.zona = ZONE[n.scene_file_path]
+			n.add_child(z), CONNECT_ONE_SHOT)
 	if n is Corpo:
 		var c := n as Corpo
 		c.ready.connect(func(): Cerotti.su_corpo(c), CONNECT_ONE_SHOT)
@@ -557,7 +588,7 @@ func _notification(cosa: int) -> void:
 # --- Salvataggio ----------------------------------------------------------------------------
 
 func save_state() -> Dictionary:
-	return {"seme": seme_partita, "tempo": tempo, "mente": mente.save_state(), "visti": _in_testo(_visti), "progressi": _in_testo(_progressi),
+	return {"seme": seme_partita, "tempo": tempo, "cerotti": cerotti_regalati, "mente": mente.save_state(), "visti": _in_testo(_visti), "progressi": _in_testo(_progressi),
 			"cartoline": _in_testo(_cartoline)}
 
 
@@ -573,6 +604,7 @@ func load_state(data: Dictionary) -> void:
 		_nuova_mente()
 		mente.load_state(data.get("mente", {}))
 		_ultimo = tempo
+	cerotti_regalati = maxi(int(data.get("cerotti", 0)), cerotti_regalati if stessa else 0)
 	for coppia in [[_visti, "visti"], [_progressi, "progressi"], [_cartoline, "cartoline"]]:
 		var d: Dictionary = data.get(coppia[1], {})
 		for k in d:

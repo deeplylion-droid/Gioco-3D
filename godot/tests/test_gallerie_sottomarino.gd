@@ -61,7 +61,7 @@ func _run() -> void:
 		await get_tree().process_frame
 	# (lei qui non serve: resta sotto)
 	sott.lei_stato = SalaSottomarino.Lei.VIA
-	for gal in sott.ostacoli.filter(func(o): return o["tipo"] == "galleria"):
+	for gal in sott.ostacoli.filter(func(o): return o["tipo"] == "galleria" and not StazioneTunnel.usa(o)):
 		for spostato in [0.0, 0.3, -0.3]:
 			await _attraversa(gal, spostato)
 	_fine()

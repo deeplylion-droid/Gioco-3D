@@ -1,0 +1,265 @@
+class_name RegiaZone
+extends Node3D
+## Gli eventi piccoli delle zone dopo la sala: fiume, infermeria, pozze, torre, condotte, tunnel, magazzino. Il Regista ne mette
+## una in ogni zona appena entra nel livello ([constant Regista.ZONE]); le zone si costruiscono a pezzi, quindi qui si aspetta che gli
+## oggetti ci siano. Un oggetto che manca, manca il suo evento. Coordinate della zona.
+## La regola: si muove quello che c'era già, mentre non lo guardi; mai sulla strada; mai mentre comanda lei.
+
+var zona: StringName
+var casa: Node3D
+var _prove := 0
+var _fatti := {}
+var _cavallo: Node3D
+
+
+func _ready() -> void:
+	casa = get_parent() as Node3D
+	_costruisci()
+
+
+func _costruisci() -> void:
+	# (riprova ogni due secondi per mezzo minuto: le zone arrivano a pezzi)
+	call(StringName("_" + String(zona)))
+	_prove += 1
+	if _prove < 15:
+		get_tree().create_timer(2.0, false).timeout.connect(_costruisci)
+
+
+func _nuovo(id: StringName) -> bool:
+	return not _fatti.has(id)
+
+
+func _n(percorso: String) -> Node3D:
+	return casa.get_node_or_null(NodePath(percorso)) as Node3D
+
+
+## [param dove] nello spazio della zona.
+func _punto(id: StringName, dove: Vector3, vicino: float, lontano: float, fuori_vista := false, secondi := 1.0) -> PuntoRegista:
+	_fatti[id] = true
+	var e: Dictionary = Regista.catalogo.get(id, {})
+	var p := PuntoRegista.crea(id, StringName(e.get("famiglia", "suono")), int(e.get("forza", 2)))
+	p.position = dove
+	p.vicino = vicino
+	p.lontano = lontano
+	p.sguardo = PuntoRegista.Sguardo.FUORI_VISTA if fuori_vista else PuntoRegista.Sguardo.INDIFFERENTE
+	p.sguardo_secondi = secondi
+	add_child(p)
+	return p
+
+
+func _punto_di(id: StringName) -> PuntoRegista:
+	return get_node_or_null(NodePath("Punto_" + String(id))) as PuntoRegista
+
+
+func _g() -> Player:
+	var g := GameState.player
+	return g if g and is_instance_valid(g) else null
+
+
+func _area(id: StringName, scatola: AABB) -> void:
+	if _fatti.has(id):
+		return
+	_fatti[id] = true
+	add_child(ZonaRegista.crea(id, scatola.get_center(), scatola.size))
+
+
+## Le facce (o i corpi) si girano verso di te, tutte insieme, solo se non se ne vede nessuna. [param al_piu] gradi.
+func _girate(id: StringName, nodi: Array[Node3D], vicino: float, lontano: float, al_piu := 70.0) -> void:
+	if nodi.size() < 3 or not _nuovo(id):
+		return
+	var c := Vector3.ZERO
+	for n in nodi:
+		c += n.global_position / nodi.size()
+	var p := _punto(id, to_local(c), vicino, lontano, true, 1.5)
+	p.condizione = func(): return nodi.all(func(n): return is_instance_valid(n) and not Vista.vede(n))
+	p.partito.connect(func():
+		var g := _g()
+		for n in nodi:
+			if not is_instance_valid(n):
+				continue
+			var d := g.global_position - n.global_position
+			var manca := wrapf(atan2(d.x, d.z) - n.global_rotation.y, -PI, PI)
+			n.global_rotation.y += clampf(manca, -deg_to_rad(al_piu), deg_to_rad(al_piu)))
+
+
+# --- Fiume ------------------------------------------------------------------------------------
+
+func _fiume() -> void:
+	_area(&"fiume", AABB(Vector3(-40, -2, -32), Vector3(72, 12, 62)))
+	var teste: Array[Node3D] = []
+	var festa: Array[Node3D] = []
+	for c in ["turchese", "bianco", "blu", "viola", "verde", "rosso"]:
+		var t := _n("Bagnetto/Pupazzo_%s/Testa" % c)
+		if t:
+			teste.append(t)
+		var f := _n("Festa/Pedana/Pupazzo_%s" % c)
+		if f:
+			festa.append(f)
+	_girate(&"fiume_teste", teste, 3.5, 16.0)
+	_girate(&"fiume_festa", festa, 3.5, 16.0, 180.0)
+	# (altoparlante e pappagallo: nel fiume di oggi non ci sono, i loro due suoni aspettano un oggetto; spenti in eventi.json)
+	if _nuovo(&"fiume_scatolone") and _prove > 1:
+		var p := _punto(&"fiume_scatolone", Vector3.ZERO, 0.0, 80.0)
+		p.dietro = 7.0
+		p.suono = &"tonfo_acqua_lontano"
+		p.suono_db = 4.0
+
+
+# --- Infermeria -------------------------------------------------------------------------------
+
+func _infermeria() -> void:
+	_area(&"infermeria", AABB(Vector3(-3.4, -0.5, -3.4), Vector3(6.8, 3.6, 6.8)))
+	if _nuovo(&"foglio") and _n("scrivania_B"):
+		# accanto alla scatola dei cerotti, sul piano della scrivania, fra le cartelle e il vassoio
+		_fatti[&"foglio"] = true
+		var f := FoglioCerotti.new()
+		add_child(f)
+		f.position = Vector3(0.36, Vista.ingombro(_n("scrivania_B")).end.y - casa.global_position.y + 0.0008, -2.88)
+		f.rotation.y = 0.22
+	var seduti: Array[Node3D] = []
+	for x in ["Posto1/Coniglio", "Posto2/Papera", "Posto3/Polpo", "Posto4/Elefante", "Posto6/Foca"]:
+		var n := _n("SalaAttesa/" + x)
+		if n:
+			seduti.append(n)
+	_girate(&"infermeria_attesa", seduti, 1.6, 7.0, 55.0)
+	if _nuovo(&"infermeria_giostrina") and _n("Giostrina"):
+		var g := _n("Giostrina")
+		var p := _punto(&"infermeria_giostrina", g.position + Vector3.DOWN * 0.3, 0.8, 7.0)
+		p.suono = &"carillon_quattro_note"
+		p.partito.connect(func(): create_tween().tween_property(g, ^"rotation:y", g.rotation.y + 1.6, 4.0).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT))
+	if _nuovo(&"infermeria_cavallo") and _n("cavallo_dondolo_N"):
+		_cavallo = _n("cavallo_dondolo_N")
+		var p := _punto(&"infermeria_cavallo", _cavallo.position + Vector3.UP * 0.4, 1.4, 7.0, true, 1.0)
+		p.partito.connect(_dondola)
+
+
+## Il cavallo va avanti da solo finché non lo guardi. Allora è fermo.
+func _dondola() -> void:
+	var com_era := _cavallo.transform
+	var t := 0.0
+	while t < 25.0 and is_instance_valid(_cavallo):
+		await get_tree().process_frame
+		var dt := get_process_delta_time()
+		t += dt
+		if Vista.vede(_cavallo, 14.0):
+			break
+		var a := 0.11 * sin(t * TAU / 1.7) * minf(1.0, t)
+		_cavallo.transform = com_era * Transform3D(Basis(Vector3.RIGHT, a), Vector3.ZERO)
+		if int(t / 0.85) != int((t - dt) / 0.85):
+			Audio.suona(&"nave_scricchiolio", _cavallo, -9.0, 2.1)
+	if is_instance_valid(_cavallo):
+		_cavallo.transform = com_era
+
+
+# --- Pozze --------------------------------------------------------------------------------------
+
+func _pozze() -> void:
+	_area(&"pozze", AABB(Vector3(-4.1, -1.5, -4.1), Vector3(8.2, 5.2, 8.2)))
+	if not _nuovo(&"pozze_cerchi") or _n("EnigmaPozze/Pozza_2_2") == null:
+		return
+	var p := _punto(&"pozze_cerchi", Vector3(0, 0.3, 0), 0.0, 6.5)
+	p.partito.connect(func():
+		# dal centro in fuori, un anello alla volta: qualcosa ha toccato quella di mezzo
+		for r in 3:
+			for i in 5:
+				for j in 5:
+					if maxi(absi(i - 2), absi(j - 2)) != r:
+						continue
+					var v := _n("EnigmaPozze/Pozza_%d_%d/Acqua" % [i, j])
+					var a := RegiaAttoUno._acqua_di(v) if v else null
+					if a:
+						a.call(&"add_impulse", v.global_position + Vector3.UP * 0.7, 0.22, 0.05)
+			await get_tree().create_timer(0.42, false).timeout)
+
+
+# --- Torre --------------------------------------------------------------------------------------
+
+## Un pallone cade nel vuoto, da sopra di te fino in fondo; il tonfo arriva dopo. Qualcuno, lassù, lo ha lasciato.
+func _torre() -> void:
+	var cp: Array = casa.get(&"checkpoint") if casa.get(&"checkpoint") is Array else []
+	if cp.size() < 3 or not _nuovo(&"torre_pallone"):
+		return
+	var b := AABB((cp[0] as Node3D).position, Vector3.ZERO)
+	for c in cp:
+		b = b.expand((c as Node3D).position)
+	_area(&"torre", b.grow(6.0))
+	var palla := (load("res://assets/fiume_lento/pallone.glb") as PackedScene).instantiate() as Node3D
+	palla.visible = false
+	add_child(palla)
+	var centro := b.get_center()
+	var p := _punto(&"torre_pallone", centro, 0.0, 60.0)
+	p.condizione = func(): return _g().is_on_floor() and _vuoto(centro) != Vector3.INF
+	p.partito.connect(func():
+		var q := _vuoto(centro)
+		if q == Vector3.INF:
+			return
+		palla.visible = true
+		var alto := q.y + 9.0
+		var fondo := to_global(b.position).y - 2.0
+		var giu := maxf(alto - fondo, 4.0)
+		var t := create_tween()
+		t.tween_method(func(s: float):
+			palla.global_position = Vector3(q.x, alto - 4.9 * s * s * 0.72, q.z)
+			palla.rotation = Vector3(s * 2.1, s * 1.3, 0.0), 0.0, sqrt(giu / 3.53), sqrt(giu / 3.53))
+		t.tween_callback(func():
+			palla.visible = false
+			Audio.suona(&"tonfo_acqua_lontano", Vector3(q.x, fondo, q.z), 5.0)))
+
+
+## Un punto libero nel vuoto davanti al giocatore (4-7 m), con niente sopra e niente sotto per 6 m.
+func _vuoto(_centro: Vector3) -> Vector3:
+	var g := _g()
+	var avanti := Vector3(-sin(g.yaw), 0.0, -cos(g.yaw))
+	var spazio := get_world_3d().direct_space_state
+	for d in [5.0, 6.5, 4.0]:
+		for giro in [0.0, 0.35, -0.35]:
+			var q := g.global_position + avanti.rotated(Vector3.UP, giro) * float(d)
+			var r := PhysicsRayQueryParameters3D.create(q + Vector3.UP * 9.0, q + Vector3.DOWN * 6.0, Layers.WORLD)
+			var v := PhysicsRayQueryParameters3D.create(g.get_eye_position(), q + Vector3.UP, Layers.WORLD)
+			v.exclude = [g.get_rid()]
+			if spazio.intersect_ray(r).is_empty() and spazio.intersect_ray(v).is_empty():
+				return q
+	return Vector3.INF
+
+
+# --- Tunnel: prima che cominci ---------------------------------------------------------------------
+
+## Tre nocche sul vetro, di lato, da fuori. Solo nei momenti in cui lei non insegue.
+func _tunnel() -> void:
+	if not _nuovo(&"tunnel_bussa"):
+		return
+	var orologio := Timer.new()
+	orologio.wait_time = 0.5
+	orologio.autostart = true
+	orologio.timeout.connect(_abisso)
+	add_child(orologio)
+	var p := _punto(&"tunnel_bussa", Vector3.ZERO, 0.0, 9999.0)
+	# (nell'abisso, s 393-440, e dal portello in poi il Regista tace)
+	p.condizione = func(): return casa.get(&"_s_bersaglio") == null or float(casa.get(&"_s_bersaglio")) < 385.0
+	p.partito.connect(func():
+		var lato := 1.0 if Regista.caso(&"tunnel_bussa").randf() < 0.5 else -1.0
+		for k in 3:
+			var g := _g()
+			if g == null or Regista.lei_comanda():
+				return
+			var destra := Vector3(cos(g.yaw), 0.0, -sin(g.yaw))
+			Audio.suona(&"bussata_corta", g.global_position + destra * lato * 3.6 + Vector3.UP * 1.4, 2.0 - k * 2.0)
+			await get_tree().create_timer(0.55, false).timeout)
+
+
+## Nell'abisso (s 393-440) la nave tace e resta il respiro.
+const ABISSO := Vector2(393.0, 440.0)
+var _nell_abisso := false
+
+
+func _abisso() -> void:
+	var s := float(casa.get(&"_s_bersaglio")) if casa.get(&"_s_bersaglio") != null else 0.0
+	var ora := Regista.attivo and s > ABISSO.x and s < ABISSO.y and not GameState.is_dying
+	if ora != _nell_abisso:
+		_nell_abisso = ora
+		Audio.quadro(&"vuoto", 2.0, ora)
+
+
+func _exit_tree() -> void:
+	if _nell_abisso:
+		Audio.quadro(&"vuoto", 0.5, false)
