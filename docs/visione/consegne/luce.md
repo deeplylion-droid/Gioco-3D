@@ -55,3 +55,11 @@ Fogli con alto e basso affiancati in `docs/visione/scatti/luce/`: `080_stazione.
 - Non misurate: rapide di notte (lo scatto prende la sfumata a metà), torre (la zona non ha ancora la riga `ZonaLuce`), interni con l'esposizione a 0,9, stivaletti, le due rosse dell'area bimbi.
 - **Deposito dopo l'unione**: valgono le luci della squadra tecnici (stanza nuova: gabbia con la cassetta, scaffale dei peluche). I fogli e i numeri del deposito qui sopra sono della stanza di prima: da rifare.
 - Le zone di camerini e teatro le mette la squadra quinte (`_zone()`).
+
+## 0.8.0, la strada della sala al buio e le vetrate
+- **Una cosa sola chiama.** Dalla serranda: otto lumini in fila al muro (`LuciSalaRegia.FILA`), già accesi al blackout, sopra la scia rosa, e in fondo la rossa sotto la struttura dei bimbi (48). Le altre basse valgono fra 4 e 20 (`BASSE_ENERGIE`), le rosse sulle uscite il 35% (`USCITE_AL_BUIO`). Dalla spiaggia chiamano i due acquari.
+- **I lumini della partita** (`GuidaLumini`: uno ogni quattro minuti se resti fermo al buio) sono accesi: `LuminoNotte.attivi`. Quello del magazzino aspetta il raccordo, che si carica a richiesta.
+- **Vetrate** e acqua viva accese: `Vetrate.gioco`, `AcquarioVetro.vivo`. Le loro due ombre le hanno cedute la rossa dietro la vasca e quella dello squalo.
+- I fari della statua, già spenti, avevano ancora il vetro acceso: spento.
+- Banco: `scatti_luce.sh zona=buio collaudo=ritorno` ha l'aria, gli acquari, il portone e la scia, ma non la piscina né la vasca di lei (non stanno in memoria). Foglio prima/dopo: `080_sala_buio_lumini.jpg`. Test: `tests/squadre/luce/test_fila_lumini.gd`.
+- Indietro: `LuminoNotte.attivi = false`, `Vetrate.gioco = false`, `AcquarioVetro.vivo = false`.
