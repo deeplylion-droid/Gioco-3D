@@ -86,16 +86,23 @@ func _p(u: float, w: float) -> Vector3:
 	return Vector3(x, Y0 + ALTA * minf(k, 1.0), z)
 
 
+## Il ferro della lanterna. È un tipo di materiale suo: il campione ([param foto] falso, senza la texture) lo tiene la sala dall'ingresso
+## (Serpentone.materiali_campione), se no lo shader nasceva in [method _ferri] mentre si gioca, 100 ms sulla CPU della CI.
+static func ferro(foto := true) -> StandardMaterial3D:
+	var m := StandardMaterial3D.new()
+	m.albedo_color = Color(0.085, 0.08, 0.075)
+	if foto:
+		m.albedo_texture = load(RISORSE[0])
+	m.metallic = 0.5
+	m.roughness = 0.6
+	m.uv1_triplanar = true
+	return m
+
+
 func _ferri() -> void:
-	var ferro := StandardMaterial3D.new()
-	ferro.albedo_color = Color(0.085, 0.08, 0.075)
-	ferro.albedo_texture = load(RISORSE[0])
-	ferro.metallic = 0.5
-	ferro.roughness = 0.6
-	ferro.uv1_triplanar = true
 	var box := BoxMesh.new()
 	box.size = Vector3.ONE
-	box.material = ferro
+	box.material = ferro()
 	var tr: Array[Transform3D] = []
 	var trave := func(a: Vector3, b: Vector3, l: float, h: float) -> void:
 		var d := b - a

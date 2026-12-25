@@ -35,15 +35,47 @@ func _run() -> void:
 	var args := OS.get_cmdline_user_args()
 	if args.size() > 1 and args[1] == "controlla":
 		var vecchio = JSON.parse_string(FileAccess.get_file_as_string(SalaTorre.TOPPE)) if FileAccess.file_exists(SalaTorre.TOPPE) else null
+		var bocca := _togli_bocca(vecchio) if vecchio != null else 0
 		var uguale: bool = vecchio != null and JSON.stringify(vecchio, " ") == JSON.stringify(JSON.parse_string(testo), " ")
 		print(("ok  " if uguale else "KO  ") + "le toppe salvate di torre_A corrispondono alla mesh")
-		get_tree().quit(0 if uguale else 1)
+		print(("ok  " if bocca > 0 else "KO  ") + "c'è la toppa attorno alla bocca del tubo (%d triangoli; la rifà tools/torre_toppa_bocca.py)" % bocca)
+		get_tree().quit(0 if uguale and bocca > 0 else 1)
 		return
 	var f := FileAccess.open(SalaTorre.TOPPE, FileAccess.WRITE)
 	f.store_string(testo)
 	f.close()
-	print("TOPPE: scritto %s" % SalaTorre.TOPPE)
+	print("TOPPE: scritto %s (ora rilancia tools/torre_toppa_bocca.py: la toppa della bocca del tubo non viene dalla mesh)" % SalaTorre.TOPPE)
 	get_tree().quit()
+
+
+## La toppa del muro attorno alla bocca del tubo non è un triangolo mancante della mesh: la aggiunge tools/torre_toppa_bocca.py, tutta
+## sul piano x = BOCCA_X. La toglie da [param d] e dice quanti triangoli erano.
+const BOCCA_X := 40.008
+const PER_VERTICE := {"v": 3, "n": 3, "t": 4, "uv": 2, "uv2": 2, "c": 4}
+
+
+static func _togli_bocca(d: Dictionary) -> int:
+	var tolti := 0
+	for s: Dictionary in d["superfici"]:
+		if s.get("materiale", "") != "M_amb_stanza_muro":
+			continue
+		var v: Array = s["v"]
+		var restano: Array[int] = []
+		for i in range(0, v.size() / 3, 3):
+			if [0, 1, 2].all(func(j: int) -> bool: return absf(float(v[3 * (i + j)]) - BOCCA_X) < 1e-4):
+				tolti += 1
+			else:
+				restano.append(i)
+		for k: String in PER_VERTICE:
+			if not s.has(k):
+				continue
+			var m: int = PER_VERTICE[k]
+			var vecchi: Array = s[k]
+			var nuovi: Array = []
+			for i in restano:
+				nuovi.append_array(vecchi.slice(m * i, m * (i + 3)))
+			s[k] = nuovi
+	return tolti
 
 
 ## Il triangolo di [param arr] nel piano della faccia (normale allineata, a meno di 1 cm) più vicino a [param centro].

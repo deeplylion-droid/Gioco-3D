@@ -64,6 +64,12 @@ func _run() -> void:
 	var somma := func() -> float: return rosse.reduce(func(t: float, l: Light3D) -> float: return t + l.light_energy, 0.0)
 	await _fisica(20)
 	check(rosse.size() == 13 and somma.call() < 0.01, "nel nero le rosse sono spente (%d, energia %.2f)" % [rosse.size(), somma.call()])
+	# (quanta luce facevano prima del nero: la tiene lui, per rimetterla com'era. Le energie le decide la squadra luce)
+	var com_erano := 0.0
+	for r: Array in sc._rosse:
+		if rosse.has(r[0]):
+			com_erano += float(r[1])
+	check(com_erano > 40.0, "e lui sa quanto erano accese (energia %.1f)" % com_erano)
 	var suonati := []
 	var ascolta := func(n: StringName, _d: Variant) -> void: suonati.append(n)
 	Audio.suono_partito.connect(ascolta)
@@ -94,7 +100,7 @@ func _run() -> void:
 	check(nomi.find(&"tonfo") < nomi.find(&"ride") and fatti[nomi.find(&"ride")][1] - tonfo > 20, "ride dopo il tonfo, non insieme")
 	Audio.suono_partito.disconnect(ascolta)
 	await _fisica(90)
-	check(somma.call() > 250.0, "caduta lei, le rosse sono tornate (energia %.1f)" % somma.call())
+	check(absf(somma.call() - com_erano) < com_erano * 0.15, "caduta lei, le rosse sono tornate (energia %.1f, erano %.1f)" % [somma.call(), com_erano])
 	await _fisica(30)
 	check(buio.stato == LeiSalaAlBuio.Stato.GIRO and a.in_giro(), "caduta nella vasca, il giro comincia")
 	check(a.acque_extra.is_empty(), "e i tubi non sono più acqua")
@@ -158,6 +164,6 @@ func _run() -> void:
 		sc.ferma()
 		check(not sc._luce.visible and a.acque_extra.size() < 3, "uscendo a metà si spegne tutto")
 		await _fisica(40)
-		check(somma.call() > 250.0 and sc._rosse.is_empty(), "e le rosse tornano com'erano (energia %.1f)" % somma.call())
+		check(absf(somma.call() - com_erano) < com_erano * 0.15 and sc._rosse.is_empty(), "e le rosse tornano com'erano (energia %.1f, erano %.1f)" % [somma.call(), com_erano])
 	print("RISULTATO: %d controlli ok, %d falliti" % [_ok, _ko])
 	get_tree().quit(1 if _ko else 0)
