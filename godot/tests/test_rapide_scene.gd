@@ -117,6 +117,8 @@ func _run() -> void:
 		(z.vasche[k] as WaterTank).take_water(1.8)
 		await passi(3)
 	await passi(5)
-	check(z.gola.chiuse() == 4 and z.giro.fase == GiroRapide.Fase.NOTTE, "alla quarta cade il sole")
+	var bello := z.giro.fase == GiroRapide.Fase.BELLO
+	await passi(int(GiroRapide.BELLO * 60.0) + 4)
+	check(z.gola.chiuse() == 4 and bello and z.giro.fase == GiroRapide.Fase.NOTTE, "alla quarta cade il sole")
 	print("TEST rapide scene: %d ok, %d KO" % [_ok, _ko])
 	get_tree().quit(1 if _ko else 0)

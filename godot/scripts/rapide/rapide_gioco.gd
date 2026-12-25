@@ -42,6 +42,10 @@ var fenicotteri: FenicotteriRapide
 var agnellino: AgnellinoRapide
 var gola: GolaRapide
 var giro: GiroRapide
+var orma: LezioneOrma
+var lampi: LampiRapide
+var scaglie: ScaglieRapide
+var tubo: TuboRapide
 var _t_pedana := 0.0
 var _grado: StringName = &""
 var _in_acqua := 0.0
@@ -55,7 +59,11 @@ func _ready() -> void:
 	add_child(guscio)
 	add_child(LuciRapide.zona())
 	RegiaLuce.imposta_stato(&"rapide", &"viva", 0.0)
-	for f: Callable in [guscio._materiali, guscio._roccia, guscio._corpo, guscio._tela, guscio._acqua, guscio._pedana, guscio._soffitto, _acque]:
+	# il sole e tutto quello che pende seguono la nave; il Regista sa dove si è (notte e giro sono un copione: non mette niente)
+	var volume := AABB(Vector3(0.4, -7.0, -11.6), Vector3(46.0, 17.0, 44.5))
+	add_child(ZonaNave.crea(&"rapide", volume.get_center(), volume.size, 0.45, 0.6))
+	add_child(ZonaRegista.crea(&"rapide", volume.get_center(), volume.size))
+	for f: Callable in [guscio._materiali, guscio._roccia, guscio._corpo, guscio._tela, guscio._acqua, guscio._pedana, guscio._soffitto, guscio._foglio, _acque]:
 		await f.call()
 		await respiro()
 	await get_tree().physics_frame
@@ -77,12 +85,20 @@ func _ready() -> void:
 	add_child(lezione)
 	lezione.prepara(self)
 	await respiro()
+	orma = LezioneOrma.new()
+	orma.name = "LezioneOrma"
+	add_child(orma)
+	orma.prepara(self)
+	await respiro()
 	traghetto = TraghettoRapide.new()
 	fenicotteri = FenicotteriRapide.new()
 	agnellino = AgnellinoRapide.new()
 	gola = GolaRapide.new()
 	giro = GiroRapide.new()
-	for q in [[traghetto, "Traghetto"], [fenicotteri, "Fenicotteri"], [agnellino, "Agnellino"], [gola, "Gola"], [giro, "Giro"]]:
+	lampi = LampiRapide.new()
+	scaglie = ScaglieRapide.new()
+	tubo = TuboRapide.new()
+	for q in [[traghetto, "Traghetto"], [fenicotteri, "Fenicotteri"], [agnellino, "Agnellino"], [gola, "Gola"], [giro, "Giro"], [lampi, "Lampi"], [scaglie, "Scaglie"], [tubo, "Tubo"]]:
 		(q[0] as Node).name = q[1]
 		add_child(q[0])
 		await q[0].call(&"prepara", self)
@@ -132,7 +148,7 @@ func _ripartenze() -> void:
 
 
 func save_state() -> Dictionary:
-	return {"progresso": progresso, "sole": sole.quota if sole else 5.0, "notte": sole.notte if sole else 0.0, "lezione": lezione.fatta, "traghetto": traghetto.fase == TraghettoRapide.Fase.FINITO,
+	return {"progresso": progresso, "sole": sole.quota if sole else 5.0, "notte": sole.notte if sole else 0.0, "lezione": lezione.fatta, "orma": orma.fatta, "lampi": lampi.fatti, "traghetto": traghetto.fase == TraghettoRapide.Fase.FINITO,
 			"sesto": fenicotteri.fatto, "gola": gola.stato.duplicate(), "giro": giro.fase == GiroRapide.Fase.FATTO, "agnellino": agnellino.fase == AgnellinoRapide.Fase.ANDATO}
 
 
@@ -143,6 +159,8 @@ func load_state(d: Dictionary) -> void:
 	lezione.fatta = bool(d.get("lezione", false))
 	if lezione.fatta and lezione.pallone:
 		lezione.pallone.visible = false
+	orma.fatta = bool(d.get("orma", false))
+	lampi.fatti = int(d.get("lampi", 0))
 	if bool(d.get("traghetto", false)):
 		traghetto.finito()
 	fenicotteri.fatto = bool(d.get("sesto", false))
@@ -338,6 +356,7 @@ func _mente(p: Vector3, delta: float) -> void:
 		var a := specchio_vicino(p)
 		if a and a.chiama():
 			_attesa = randf_range(9.0, 14.0)
+			tubo.corre(StringName(String(a.name).trim_prefix("Lei_")))
 		else:
 			_attesa = 1.0
 
@@ -460,6 +479,7 @@ func _process(_delta: float) -> void:
 
 
 func _exit_tree() -> void:
+	Regista.copione(&"rapide_notte", false)
 	RegiaLuce.imposta_stato(&"rapide", &"")
 	if _grado != &"":
 		LutViva.grado(&"")

@@ -33,6 +33,11 @@ const ZONE := [
 			"Polaroid": "sala", "LuciSala": "sala", "BambiniBalconata": "sala", "Atmosfera": "sala", "CieloSala": "sala"}},
 	{"scena": "res://scenes/sala/torre/sala_torre.tscn", "zona": "torre"},
 	{"scena": "res://scenes/rapide/rapide.tscn", "zona": "rapide"},
+	# le rapide nella notte (il sole a terra, l'onda che sale) e dopo il giro (il gommone in cima al nastro, tutto allagato)
+	{"scena": "res://scenes/rapide/rapide.tscn", "zona": "rapide", "stato": "rapide_notte"},
+	{"scena": "res://scenes/rapide/rapide.tscn", "zona": "rapide", "stato": "rapide_dopo"},
+	# e montate nella sala: le due porte (aperte), i fogli, la paratia su F2
+	{"scena": "res://scenes/sala_principale.tscn", "zona": "rapide", "stato": "rapide_sala", "parti": ["60_rapide_innesto"]},
 	# Le zone che cambiano dopo l'inizio, come le vede il giocatore (riscontro dell'utente sulla v0.3.8: gli
 	# acquari davanti al portone "tutto compenetrato o fluttuante"). Si prepara lo stato ([method _prepara]) e
 	# si controllano solo le parti elencate; i casi già trovati nello stato iniziale non si ripetono.
@@ -357,6 +362,29 @@ func _controlla_scena(z: Dictionary) -> void:
 func _prepara(stato: String) -> void:
 	print("  stato: %s" % stato)
 	match stato:
+		"rapide_notte", "rapide_dopo", "rapide_sala":
+			var z := _radice as RapideGioco
+			if stato == "rapide_sala":
+				var inn := _radice.get_node(^"60_rapide_innesto") as InnestoRapide
+				if inn.rapide == null:
+					inn._metti(false)
+				while inn.rapide == null:
+					await get_tree().process_frame
+				inn.porta_l1.apri()
+				inn.porta_t.apri()
+				for i in 90:
+					await get_tree().physics_frame
+				z = inn.rapide
+			elif z.giro == null or z.tubo == null:
+				await z.pronta
+			if stato == "rapide_notte":
+				z.sole.metti(-3.4, 1.0)
+				z.giro._notte(9.0)
+			elif stato == "rapide_dopo":
+				z.giro.gia_fatto()
+			for i in 10:
+				await get_tree().physics_frame
+			return
 		"interni_dopo":
 			# ambienti-1: docce aperte, armadietto sbattuto (a fine corsa, col metodo del gioco: gira sul cardine vero),
 			# tornello girato (120°), saracinesca aperta

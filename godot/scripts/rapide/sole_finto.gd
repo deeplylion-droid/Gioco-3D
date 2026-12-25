@@ -9,6 +9,10 @@ signal caduto
 const QUOTE := {&"inizio": 5.0, &"pedana": 4.2, &"passata_a": 3.2, &"bivio": 1.8, &"agnellino": 1.3, &"gola": 0.6, &"seconda": 0.1}
 const DISCO := 3.9
 const PERNO := 12.0
+## Che cosa si vede controluce nel lampo: la catena tesa, il bambino che la tira, il bambino in piedi con la catena rotta.
+const POSA_CATENA := 0.6
+const POSA_TIRA := 1.0
+const POSA_IN_PIEDI := 2.0
 
 var quota := 5.0
 var forza := 1.0
@@ -23,6 +27,8 @@ var _t := 1.0
 var _durata := 0.12
 var _in_caduta := false
 var _lampo := 0.0
+var _tw_lampo: Tween
+var _luce_lampo: OmniLight3D
 var _sagoma := Vector4(3.1, -3.0, 0.0, -1.0)
 
 
@@ -45,6 +51,16 @@ func _ready() -> void:
 	luce.set_meta(&"risveglio_ignora", true)
 	add_child(luce)
 	RegiaLuce.ruolo(luce, &"chiave")
+	# il freddo del lampo sulla roccia: viene da dietro la tela, dal boccaporto
+	_luce_lampo = OmniLight3D.new()
+	_luce_lampo.name = "jilly_lampo"
+	_luce_lampo.light_color = Color(0.60, 0.76, 1.0)
+	_luce_lampo.omni_range = 34.0
+	_luce_lampo.omni_attenuation = 0.5
+	_luce_lampo.light_specular = 0.3
+	_luce_lampo.visible = false
+	_luce_lampo.set_meta(&"risveglio_ignora", true)
+	add_child(_luce_lampo)
 	_applica()
 
 
@@ -102,11 +118,33 @@ func torna_su() -> void:
 	tw.parallel().tween_property(self, ^"notte", 0.55, 12.0)
 
 
-## Un lampo dietro la tela, 0-1; [param posa] 1: il bambino tira la catena, 2: è in piedi.
-func lampo(quanto: float, posa := 0) -> void:
+## Un lampo dietro la tela, 0-1; [param posa] che cosa c'è controluce (0 niente).
+func lampo(quanto: float, posa := 0.0) -> void:
 	_lampo = quanto
-	_sagoma.z = float(posa) if quanto > 0.0 else 0.0
+	_sagoma.z = posa if quanto > 0.0 else 0.0
+	# (in piedi non sta appeso al sole, che ormai è a terra: sta sulla passerella, alla quota di prima)
+	# (sempre sopra le rocce; in piedi più a sud e in alto, dove si vede anche dalla gola)
+	_sagoma.x = 5.6 if posa < 1.5 else 8.0
+	_sagoma.y = (1.0 if posa < 1.5 else 4.2) - quota
+	_luce_lampo.light_energy = 5.0 * quanto
+	_luce_lampo.visible = quanto > 0.01
 	_applica()
+
+
+## Un lampo intero: un colpo di 0,12 s, un attimo di buio, uno più debole che si spegne. Con «riduci i lampi» un chiarore solo, lento.
+func lampeggia(posa: float) -> void:
+	if _tw_lampo:
+		_tw_lampo.kill()
+	_tw_lampo = create_tween()
+	if bool(Grafica.valore("riduci_lampi")):
+		_tw_lampo.tween_method(lampo.bind(posa), 0.0, 0.45, 0.5)
+		_tw_lampo.tween_method(lampo.bind(posa), 0.45, 0.0, 0.9)
+		return
+	_tw_lampo.tween_callback(lampo.bind(1.0, posa))
+	_tw_lampo.tween_interval(0.12)
+	_tw_lampo.tween_callback(lampo.bind(0.0, posa))
+	_tw_lampo.tween_interval(0.09)
+	_tw_lampo.tween_method(lampo.bind(posa), 0.75, 0.0, 0.34)
 
 
 func ora() -> float:
@@ -132,6 +170,7 @@ func _applica() -> void:
 	var r := 21.0
 	luce.position = Vector3(c.x + cos(a) * r, quota, c.y + sin(a) * r)
 	var mira := Vector3(17.0, minf(0.2, quota - 1.2), 3.0)
+	_luce_lampo.position = Vector3(c.x + cos(a) * 19.0, 5.5, c.y + sin(a) * 19.0)
 	luce.basis = Basis.looking_at(mira - luce.position, Vector3.UP)
 	luce.light_color = Color(1.0, 0.55, 0.20).lerp(Color(1.0, 0.36, 0.085), smoothstep(0.0, 0.9, o))
 	luce.light_energy = lerpf(44.0, 22.0, o) * forza * (1.0 if notte < 0.5 else 0.0)

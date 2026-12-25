@@ -49,6 +49,9 @@ static func risorse() -> PackedStringArray:
 
 func _ready() -> void:
 	AttesaZone.non_pronta(ZONA)
+	# (le prove che riguardano solo il fiume le spengono: Engine.set_meta(&"senza_rapide", true))
+	if Engine.has_meta(&"senza_rapide"):
+		attive = false
 	if not attive:
 		AttesaZone.pronta(ZONA)
 		return
@@ -85,6 +88,8 @@ func _porte() -> void:
 	porta_l1.aperta.connect(func() -> void:
 		_riga_d_oro(false))
 	_riga_d_oro(true)
+	# il foglio accanto alla porta: si salta di sasso in sasso, il pavimento è rosso; poi in barca, e la medusa che spinge
+	_foglio("FoglioEntrata", "res://assets/storia_disegni/disegno_r1.jpg", Vector3(9.1, -5.425 + 1.28, 53.745), -90.0, 1.28)
 	# la rampa F2 è murata: la paratia della nave, calata
 	var p := (load(GIUNGLA % "paratia") as PackedScene).instantiate() as Node3D
 	p.name = "ParatiaF2"
@@ -92,6 +97,16 @@ func _porte() -> void:
 	p.scale = Vector3(2.60 / 3.4, 1.0, 0.55)
 	p.position = Vector3(7.8, -5.425, 51.80)
 	_corpo(p, Vector3(2.6, 2.62, 0.24), Vector3(7.8, -5.425 + 1.31, 51.80))
+
+
+func _foglio(nome: String, quale: String, dove: Vector3, gradi: float, alto: float) -> void:
+	var f := DisegnoBambino.new()
+	f.name = nome
+	f.disegno = load(quale)
+	f.altezza = alto
+	f.position = dove
+	f.rotation_degrees.y = gradi
+	add_child(f)
 
 
 func _corpo(_n: Node, misura: Vector3, pos: Vector3) -> void:
