@@ -32,7 +32,7 @@ const PERIODO := 10.5
 const SALE := 0.60
 ## (da quando il vetro si rompe al portello corri otto o nove secondi: sulle banchine arriva dopo cinque)
 const SALE_IN := 8.0
-const CRESTA_V := 6.5
+const CRESTA_V := 10.5
 ## Quanto si accende l'acqua dov'è lei (come negli scarichi della torre, ACQUA_ACCESA).
 const ROSA := 0.62
 ## Dove cade il getto: il centro (di lato), quanto è larga la macchia di schiuma di lato e quanto lungo la strada (mezze misure).
