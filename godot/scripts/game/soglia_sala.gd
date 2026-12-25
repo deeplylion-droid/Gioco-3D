@@ -138,9 +138,9 @@ func _succede(cosa: StringName) -> void:
 		&"lampo":
 			if _tempesta:
 				_tempesta.lampo_ora(1.4, 0.4, PI + 0.10)
-				_tempesta.set(&"_elevazione", deg_to_rad(47.0))
-				_tempesta.luce.light_volumetric_fog_energy = 0.7    # (i neri restano neri anche nel lampo)
-			Nave.segna_lampo(1.0, Vector3(0.07, 0.73, -0.68))
+				# a 47 gradi: la ragnatela arriva a un palmo dalle scarpe; più in alto (Nave ne sceglie una a caso) no
+				Nave.set(&"_lampo_el", deg_to_rad(47.0))
+				Nave.lampo_verso = Nave.call(&"_verso", PI + 0.10)
 			# il tuono (1,2 s dopo) spinge la nave: teli, palme e lampada insieme
 			get_tree().create_timer(1.15, false).timeout.connect(func() -> void:
 				Nave.spinta(1.4, 2.6)

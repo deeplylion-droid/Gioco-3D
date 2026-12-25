@@ -48,7 +48,9 @@ func _run() -> void:
 		quante += (g as MultiMeshInstance3D).multimesh.instance_count if g is MultiMeshInstance3D else 1
 	check(quante > 120 and quante < 220, "prima: metà delle cartacce (%d)" % quante)
 	var flotta := level.find_child("Flotta", true, false) as MultiMeshInstance3D
-	check(flotta != null and flotta.get_meta(&"trasformazioni").all(func(t: Transform3D) -> bool: return t.origin.y > -0.5), "la flotta è per terra")
+	check(flotta != null and flotta.get_meta(&"trasformazioni").all(func(t: Transform3D) -> bool: return t.origin.y > -2.6), "la flotta è per terra (e sul fondo della piscina vuota)")
+	# (i fogli del kit di dettagli li ha già spenti la flotta: devono tornare com'erano, non accesi)
+	var visibili := cartacce.map(func(g: Node3D) -> bool: return g.visible)
 	var sdraio := level.find_child("ogg_lettino_plastica_25", true, false) as Node3D
 	var dove := sdraio.global_position
 	var fermo := (level.find_child("ogg_lettino_plastica_22", true, false) as Node3D).global_position
@@ -76,7 +78,7 @@ func _run() -> void:
 
 	GameState.imposta_luci(GameState.Luci.PRIMA_DEL_RISVEGLIO)
 	await _fisica(5)
-	check(not o.fatto and sdraio.global_position.distance_to(dove) < 0.001 and cartacce.all(func(g: Node3D) -> bool: return g.visible)
+	check(not o.fatto and sdraio.global_position.distance_to(dove) < 0.001 and cartacce.map(func(g: Node3D) -> bool: return g.visible) == visibili
 			and cielo.palma_caduta.global_transform.is_equal_approx(palma), "ripartendo da prima, tutto com'era")
 	print("RISULTATO: %d controlli ok, %d falliti" % [_ok, _ko])
 	get_tree().quit(1 if _ko else 0)

@@ -1530,6 +1530,8 @@ func _collega_giocatore(n: Node) -> void:
 		var nome := String(corpo.base_di(superficie, bagnato) if corpo else _nome_passo(superficie, bagnato)).replace("passo_", "atterraggio_")
 		if nome == "atterraggio_scala":
 			nome = "atterraggio_metallo"
+		if superficie == &"scivolo":
+			nome = "atterraggio_scivolo"   # (la suola nuova dice «bagnato»: il tonfo sulla plastica è suo)
 		suona(StringName(nome), null, linear_to_db(clampf(velocita / 8.0, 0.35, 1.2)))
 		_sciabordio(clampf(velocita / 6.0, 0.3, 1.0)))
 	n.connect(&"jumped", func():

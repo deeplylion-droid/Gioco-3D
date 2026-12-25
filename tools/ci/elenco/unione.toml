@@ -1,35 +1,6 @@
 # I test in godot/tests/ delle consegne del 24 dicembre che nessuna squadra aveva ancora messo in elenco.
 
 [[test]]
-nome = "La camera stagna: la porta si chiude quando sei dentro, l'acqua è la barra di caricamento"
-file = "test_camera_stagna.gd"
-fps = 0
-
-[[test]]
-nome = "Le didascalie: ogni suono di pericolo ha la sua, la parte giusta nelle otto direzioni"
-file = "test_didascalie.gd"
-fps = 0
-
-[[test]]
-nome = "Una luna per ogni notte"
-file = "test_notti.gd"
-
-[[test]]
-nome = "Riparti da qui e il salvataggio di riserva"
-file = "test_pagine.gd"
-fps = 0
-
-[[test]]
-nome = "I tasti da cambiare e le comodità"
-file = "test_rimappa.gd"
-fps = 0
-
-[[test]]
-nome = "I traguardi e la diretta"
-file = "test_traguardi.gd"
-fps = 0
-
-[[test]]
 nome = "La campana e la soglia della sala"
 file = "test_campana.gd"
 

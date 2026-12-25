@@ -118,22 +118,22 @@ func _finale(come: String) -> void:
 	p.teleport(pos)
 	await _secondi(0.5)
 	var fasi: Array = []
-	var gesto := [false]
-	t.fase_finale_cambiata.connect(func(f: String):
-		fasi.append(f)
-		if f == "foglio" and not t._bambini_finale.is_empty():
-			gesto[0] = SalaSottomarino.gesto_finito(t._bambini_finale[0]))
+	t.fase_finale_cambiata.connect(func(f: String): fasi.append(f))
 	var visti := [false]
 	t.chiudi_portello()
+	# (dalla 0.7.0 il finale è la partitura del tunnel con dentro «Tutti giù per terra», FinaleCulla: quello che aspetta il
+	# giocatore qui si fa da solo dopo tre secondi)
 	var t0 := Time.get_ticks_msec()
-	while not bool(level.get(&"demo_finished")) and Time.get_ticks_msec() - t0 < 120000:
+	while not bool(level.get(&"demo_finished")) and Time.get_ticks_msec() - t0 < 300000:
 		await get_tree().process_frame
-		if t._bambini_finale.all(func(b): return b.is_visible_in_tree()):
-			visti[0] = true
-	check(fasi == ["schianto", "stacca", "silenzio", "girata", "fermi", "porge", "foglio", "nero"],
-		"%s: il finale passa da tutte le fasi %s" % [come, fasi])
-	check(visti[0] and bool(level.get(&"demo_finished")), "%s: i sei bambini compaiono e la demo finisce" % come)
-	check(gesto[0], "%s: la camera scende sul foglio solo a gesto finito (il bambino col cubo in \"porge_tiene\")" % come)
+		var c := t.partitura.culla if t.partitura else null
+		if c and is_instance_valid(c):
+			c.da_solo = 3.0
+			if c.attori.size() >= 6 and c.attori.all(func(b): return b.is_visible_in_tree()):
+				visti[0] = true
+	check(fasi == ["schianto", "stacca", "silenzio", "girata", "foglio", "girotondo", "giu", "barca", "foto", "culla", "quiete",
+			"mani", "tocchi", "flash", "nero", "fine"], "%s: il finale passa da tutte le fasi %s" % [come, fasi])
+	check(visti[0] and bool(level.get(&"demo_finished")), "%s: i bambini compaiono e la demo finisce" % come)
 	if &"tempo_fermo" in GameState:
 		check(bool(GameState.get(&"tempo_fermo")), "%s: il tempo della partita è fermo" % come)
 	await _secondi(2.0)

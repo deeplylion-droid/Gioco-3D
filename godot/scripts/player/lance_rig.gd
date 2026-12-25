@@ -173,7 +173,10 @@ static func _tinta(c: Color) -> ImageTexture:
 const CLIP_VICINO := 0.35
 
 
-## I materiali della lancia con la profondità schiacciata (una copia sola per materiale, usata anche dal riscaldamento).
+## I materiali della lancia con la profondità schiacciata: una copia sola per materiale, usata anche dal riscaldamento.
+## Id dell'originale -> [WeakRef dell'originale, copia]: chi è fatto al momento (un materiale nuovo a ogni ripartenza)
+## muore con la sua scena, e la sua copia se ne va alla prima copia nuova. (Tenere gli originali lasciava 16 oggetti in
+## memoria a ogni morte.)
 static var _vicini := {}
 
 
@@ -181,12 +184,16 @@ static func materiale_vicino(m: Material) -> Material:
 	var b := m as BaseMaterial3D
 	if b == null or b.use_z_clip_scale:
 		return m
-	if not _vicini.has(b):
+	var id := b.get_instance_id()
+	if not _vicini.has(id):
+		for vecchio: int in _vicini.keys():
+			if (_vicini[vecchio][0] as WeakRef).get_ref() == null:
+				_vicini.erase(vecchio)
 		var d := b.duplicate() as BaseMaterial3D
 		d.use_z_clip_scale = true
 		d.z_clip_scale = CLIP_VICINO
-		_vicini[b] = d
-	return _vicini[b]
+		_vicini[id] = [weakref(b), d]
+	return _vicini[id][1]
 
 
 func _avvicina(n: Node) -> void:

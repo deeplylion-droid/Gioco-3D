@@ -50,7 +50,8 @@ func _run() -> void:
 	(fiume.get_node(^"Paratia3") as ParatiaFiume).a_destra = false
 	var ev := {"fuori": false}
 	fiume.uscito.connect(func(): ev.fuori = true, CONNECT_ONE_SHOT)
-	for i in 60 * 90:
+	# (dal 24 dicembre il giro dura 125 s, con le soste e la Galleria: test_tempo_fiume)
+	for i in 60 * 170:
 		await get_tree().physics_frame
 		if ev.fuori:
 			break
