@@ -761,6 +761,8 @@ func _oblo(nome: String, centro: Vector3, normale: Vector3, posa: String, zona: 
 
 
 func _prepara_materiali_oblo(o: ObloLei) -> void:
+	if is_inside_tree():
+		await CodaSala.stato_tornato(get_tree())
 	for i in 600:
 		if not is_instance_valid(o) or not o.is_inside_tree():
 			return
@@ -991,6 +993,8 @@ func _metti_infermeria(scena_infermeria: PackedScene, f: Node3D, dopo: bool, in_
 ## [param n] senza tipo (come RiscaldamentoShader._rimetti): con un parametro tipizzato una chiamata con la stanza già
 ## liberata fallisce prima del controllo ("previously freed"; collaudo della 0.6.0, 18 dicembre).
 func _riscalda_lei_delle_pozze(n: Variant) -> void:
+	if is_inside_tree():
+		await CodaSala.stato_tornato(get_tree())
 	if Engine.is_editor_hint() or not is_instance_valid(n) or not (n as Node3D).is_inside_tree():
 		return
 	riscaldo_pozze = true
@@ -1049,6 +1053,8 @@ static func riscalda_stanza_pozze(n: Node3D, vp: Viewport, fotogrammi := 4) -> v
 ## compila niente anche ripartendo vicino (build 0.5.0).
 ## ([param n] senza tipo, come per lei delle pozze: è chiamata con call_deferred)
 func _riscalda_squalo_del_fiume(n: Variant) -> void:
+	if is_inside_tree():
+		await CodaSala.stato_tornato(get_tree())
 	if Engine.is_editor_hint() or not is_instance_valid(n) or not (n as Node3D).is_inside_tree():
 		return
 	var sq := _squalo_del_fiume(n as Node)

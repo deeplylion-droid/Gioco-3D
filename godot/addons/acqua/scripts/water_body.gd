@@ -542,7 +542,10 @@ func _start_env_capture() -> void:
 	_env_capture = WaterEnvCapture.new()
 	_env_capture.name = "EnvCapture"
 	add_child(_env_capture, false, Node.INTERNAL_MODE_BACK)
-	_env_capture.capture(self)
+	# (ripartendo a pezzi: la stanza finita e le luci del checkpoint, non la sala a metà)
+	await CodaSala.stato_tornato(get_tree())
+	if is_inside_tree():
+		_env_capture.capture(self)
 
 
 func _on_node_added(n: Node) -> void:

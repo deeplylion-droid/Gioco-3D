@@ -22,6 +22,7 @@ var _failed := 0
 
 
 func _ready() -> void:
+	process_mode = Node.PROCESS_MODE_ALWAYS     # (il riscaldamento comincia a schermo nero, con l'albero ancora in pausa)
 	_run.call_deferred()
 
 
