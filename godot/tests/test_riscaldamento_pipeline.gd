@@ -33,7 +33,9 @@ const AL_PIU := 10
 ## prima le compilava in gioco quando compariva. 6 novembre)
 ## (0.7.0, 25 dicembre: la pelle di lei con la SSS e il corpo nuovo del giocatore. Dietro la schermata di caricamento, solo la prima
 ## volta su un PC: la barra si ferma un attimo)
-const NOTI := {"lei: Medusa": 22, "effetto Gorgo": 49, "lancia": 34, "oblò: tutto insieme": 30}
+## (0.8.0, 25 dicembre: 27 e 61. Il corpo nuovo di lei ha due superfici in più, corpetto e radici, e il primo effetto trasparente compila anche
+## le varianti della risoluzione dinamica. Succede tutto dietro la schermata di caricamento: a gioco avviato le prove sotto restano a zero)
+const NOTI := {"lei: Medusa": 28, "effetto Gorgo": 62, "lancia": 34, "oblò: tutto insieme": 30}
 ## Quelle in gioco ancora aperte, da togliere nella 0.8.0 (una volta sola per PC: poi restano nella cache). La prima superficie con la
 ## SSS che entra nella vista vera fa compilare 2 materiali opachi che erano già lì (trovato con una spia il 25 dicembre: succede con
 ## la superficie 0 del corpo di lei, a luci spente).
