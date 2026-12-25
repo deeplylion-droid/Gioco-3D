@@ -67,7 +67,8 @@ func _prepara() -> void:
 		if stanza is Node3D:
 			var box := _aabb(stanza)
 			_zona = box if _zona.size == Vector3.ZERO else _zona.merge(box)
-			if crea_gi:
+			# le cabine non hanno la loro griglia (31 MB): le luci sono poche, calde e vicine, e gli scatti senza vanno bene
+			if crea_gi and String(stanza.name) != "Cabine":
 				_crea_gi(stanza, box)
 	_zona = _zona.grow(0.3)
 	var z := ZonaLuce.nuova(&"interni", _zona)

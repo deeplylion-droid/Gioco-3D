@@ -31,7 +31,7 @@ def strappo(u, z):
     for c, w, giu in ((9.72, 0.24, 1.50), (10.72, 0.44, 1.12), (11.52, 0.20, 1.62)):
         d = max(abs(u - c) - w * (0.35 + 0.65 * _sm(giu, alto, z)), (giu - z) * 0.9, 0) / 0.17
         k = max(k, 1.0 - 0.5 * d)
-    for cu, cz, ru, rz in ((1.35, 2.18, 0.42, 0.20), (4.75, 1.04, 0.16, 0.22), (14.9, 2.12, 0.22, 0.26), (19.9, 1.02, 0.55, 0.26), (21.2, 2.2, 0.35, 0.3), (8.05, 1.0, 0.10, 0.18)):
+    for cu, cz, ru, rz in ((1.35, 2.18, 0.42, 0.20), (4.75, 1.04, 0.16, 0.22), (14.9, 2.12, 0.22, 0.26), (19.9, 1.02, 0.55, 0.26), (21.2, 2.2, 0.35, 0.3)):
         d = math.hypot((u - cu) / ru, (z - cz) / rz)
         k = max(k, 1.0 - 0.5 * d)
     return max(0.0, min(1.0, k + n * (0.8 if k > 0.05 else 0.25)))
@@ -43,11 +43,17 @@ def muffa(u, z):
     return max(0, min(1, v + 0.55 * max(0, K.rum(u * 0.8, z * 1.2, 44.0)) + 0.1))
 
 
-BOLLE = [(2.6, 1.55, 0.30, 0.42, 0.030), (5.35, 1.75, 0.26, 0.30, 0.028), (8.75, 1.35, 0.30, 0.26, 0.030), (12.35, 1.45, 0.34, 0.36, 0.034), (13.6, 1.9, 0.30, 0.26, 0.028),
+BOLLE = [(2.6, 1.55, 0.30, 0.42, 0.030), (5.35, 1.75, 0.26, 0.30, 0.028), (12.35, 1.45, 0.34, 0.36, 0.034), (13.6, 1.9, 0.30, 0.26, 0.028),
          (15.7, 1.35, 0.42, 0.30, 0.032), (18.6, 1.7, 0.34, 0.44, 0.034), (20.6, 1.6, 0.3, 0.34, 0.03)]
 
 
+# dove è attaccato il primo disegno (StoriaD1, x 8,6): lì la carta è tesa (e nello shader non respira: KitInterni)
+FOGLIO = (8.10, 9.10, 1.00, 1.75)
+
+
 def gonfio(u, z):
+    if FOGLIO[0] < u < FOGLIO[1] and FOGLIO[2] < z < FOGLIO[3]:
+        return 0.0
     g = 0.004 * abs(K.rum(u * 3.0, z * 2.4, 12.0))
     for cu, cz, ru, rz, a in BOLLE:
         d = math.hypot((u - cu) / ru, (z - cz) / rz)
@@ -137,7 +143,9 @@ def corridoio(B, M):
         K.carta(C, N, u0, u1, 0.94, 2.27, strappo, muffa, gonfio, seme=i)
         K.cornice(C, N, u0, u1)
     K.corrimano(C, N, 0.10, a - t - 0.06)
-    K.corrimano(C, N, b + t + 0.06, X1 - 0.12, cadente=(10.10, 11.20))
+    # (manca mezzo metro intorno a x 8,6: lì c'è il primo disegno, un A3 dritto che arriva a 1,03 m)
+    K.corrimano(C, N, b + t + 0.06, 8.33)
+    K.corrimano(C, N, 8.87, X1 - 0.12, cadente=(10.10, 11.20))
     K.rivestimento_porta(C, N, a, b, za)
     # i tre teli ripiegati in giù, ognuno sul fondo del suo strappo; e i nastri rimasti attaccati in cima
     for (u, w, z, lu, s) in ((9.72, 0.30, 1.50, 0.52, 1), (10.74, 0.44, 1.13, 0.46, 4), (11.52, 0.26, 1.62, 0.66, 5), (19.8, 0.30, 1.12, 0.30, 8)):

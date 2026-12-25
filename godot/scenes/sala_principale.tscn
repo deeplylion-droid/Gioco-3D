@@ -1077,10 +1077,10 @@ trigger = NodePath("../Gioco/SalitaTorre")
 script = ExtResource("scarabocchi_s")
 
 [node name="StoriaD1" type="Node3D" parent="Interni" unique_id=453636090]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.6, 0.84, -2.6001)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.6, 1.245, -2.592)
 script = ExtResource("storia_disegno")
 disegno = ExtResource("storia_d1")
-altezza = 0.84
+altezza = 1.245
 impronte = true
 impronte_da = Vector2(-1.75, 0.35)
 
