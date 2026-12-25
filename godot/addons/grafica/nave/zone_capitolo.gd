@@ -9,15 +9,19 @@ extends Node3D
 const ZONE := [
 	[&"rapide", AABB(Vector3(9.4, -12.5, 41.0), Vector3(46.0, 17.0, 46.0)), 0.45, 0.6, 0.0, 0.35, false],
 	[&"vasca_show", AABB(Vector3(-64.4, -7.0, -27.0), Vector3(28.8, 19.0, 48.6)), 0.4, 0.6, 0.0, 0.0, false],
+	[&"deposito", AABB(Vector3(-43.6, -9.6, 20.2), Vector3(25.4, 9.6, 10.4)), 0.4, 0.85, 0.0, 0.0, false],
 	[&"torre", AABB(Vector3(20.0, -21.0, -26.5), Vector3(20.5, 36.0, 23.0)), 0.8, 0.5, 0.6, 0.5, true],
 	[&"condotte", AABB(Vector3(36.0, -33.5, -43.0), Vector3(48.0, 22.0, 52.0)), 0.85, 0.5, 0.0, 0.8, true],
 ]
 ## La stazione, nello spazio del tunnel (il tunnel intero si misura quando c'è).
 const STAZIONE := AABB(Vector3(-8.4, -30.5, 53.5), Vector3(8.6, 6.5, 14.0))
 const GIRO := 1.0
+## Il deposito dei premi è l'unico posto asciutto e caldo del capitolo: polvere d'oro, aria ferma, niente pioggia.
+const ORO := Color(1.0, 0.74, 0.36)
 
 var _t := 0.0
 var _fatti := {}
+var _deposito: ZonaNave
 
 
 func _ready() -> void:
@@ -25,6 +29,10 @@ func _ready() -> void:
 		var b: AABB = z[1]
 		var n := ZonaNave.crea(z[0], b.get_center(), b.size, z[2], z[3], z[4], z[5])
 		n.fredda = z[6]
+		if z[0] == &"deposito":
+			n.tinta = ORO
+			n.aria_ferma = true
+			_deposito = n
 		add_child(n)
 
 
@@ -40,6 +48,10 @@ func _process(delta: float) -> void:
 	var rapide := sala.get_node_or_null(^"Rapide")
 	if rapide and AttesaZone.e_pronta(&"rapide"):
 		_una_volta(&"rapide", rapide.get(&"rapide") as Node3D, _vesti_rapide)
+	var ris := sala.get_node_or_null(^"Risalita")
+	var dep: Variant = ris.get(&"deposito") if ris else null
+	if dep is Node and is_instance_valid(dep):
+		_una_volta(&"deposito", (dep as Node).get(&"stanza") as Node3D, _vesti_deposito)
 	if AttesaZone.e_pronta(&"tunnel"):
 		_una_volta(&"tunnel", sala.get(&"sala_sottomarino") as Node3D, _vesti_tunnel)
 
@@ -62,6 +74,27 @@ func _vesti_rapide(n: Node3D) -> void:
 			_corda(c)
 		elif c is Node3D and String(c.name).begins_with("liane"):
 			Nave.appendi(c, (c as Node3D).global_position, 2.5, 7.0)
+
+
+## Le due lampade di smalto pendono con la nave, come tutto il resto (la storta aveva un seno suo), e quella storta ha il suo cono.
+## Quando rubano la tessera l'oro si spegne, e si sente di nuovo piovere.
+func _vesti_deposito(n: Node3D) -> void:
+	n.set(&"lampada", null)
+	for nome: String in ["LampadaStorta", "LampadaNord"]:
+		var l := n.get_node_or_null(NodePath(nome)) as Node3D
+		if l:
+			Nave.appendi(l, l.global_position, 0.9, 11.0)
+			var luce := l.get_node_or_null(^"Luce") as Light3D
+			if luce and nome == "LampadaStorta":
+				Fascio.metti(luce, 3.2, 1.7, 0.08)
+	for t in n.get_parent().find_children("*", "TesseraRubata", true, false):
+		if not t.is_connected(&"rubata", _spegni_l_oro):
+			t.connect(&"rubata", _spegni_l_oro)
+
+
+func _spegni_l_oro() -> void:
+	if is_instance_valid(_deposito):
+		_deposito.cambia_aria(1.0, Color(0.62, 0.68, 0.75), false)
 
 
 ## Una corda tesa fra due punti: gira attorno alla loro linea.

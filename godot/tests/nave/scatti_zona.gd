@@ -24,7 +24,8 @@ func _run() -> void:
 	we.environment = load("res://addons/grafica/sala/ambiente_sala.tres") as Environment
 	we.camera_attributes = load("res://addons/grafica/sala/attributi_camera_sala.tres")
 	r.add_child(we)
-	var z := (load(a[1]) as PackedScene).instantiate() as Node3D
+	var ris := load(a[1])
+	var z := ((ris as PackedScene).instantiate() if ris is PackedScene else (ris as GDScript).new()) as Node3D
 	r.add_child(z)
 	var cam := Camera3D.new()
 	cam.fov = 75.0
@@ -34,19 +35,30 @@ func _run() -> void:
 	cam.make_current()
 	var prima := a[5].split(",")
 	cam.look_at_from_position(Vector3(float(prima[1]), float(prima[2]), float(prima[3])), Vector3(float(prima[4]), float(prima[5]), float(prima[6])))
+	# (mentre si costruisce non si disegna: col renderer software trecento fotogrammi sono dieci minuti)
+	get_viewport().disable_3d = true
 	for i in int(a[2]):
 		await get_tree().process_frame
+	get_viewport().disable_3d = false
 	var vesti := ZoneCapitolo.new()
 	if z.get_node_or_null(^"Guscio"):
 		vesti._vesti_rapide(z)
+	var oro := z is DepositoPremi
+	if oro:
+		vesti._vesti_deposito(z)
+	var zona := ZonaNave.new()
+	zona.tinta = ZoneCapitolo.ORO if oro else zona.tinta
+	zona.aria_ferma = oro
 	Nave.imposta_forza(float(a[4]), 0.0)
-	Nave.zona = null
 	for riga in a.slice(5):
 		var c := riga.split(",")
 		cam.look_at_from_position(Vector3(float(c[1]), float(c[2]), float(c[3])), Vector3(float(c[4]), float(c[5]), float(c[6])))
 		for dopo in [false, true]:
 			Nave.bagnato = float(a[3]) if dopo else 0.0
-			Nave.aria = 0.6 if dopo else 0.0
+			Nave.zona = zona if dopo else null
+			Nave.aria = 0.85 if dopo else 0.0
+			Nave.aria_vicina._quanta = Nave.aria
+			Nave.aria_vicina._tinta = zona.tinta
 			Nave.ferma_a(1.0 if dopo else 0.0)
 			for i in 6:
 				await get_tree().process_frame
@@ -54,6 +66,8 @@ func _run() -> void:
 			var f := a[0].path_join("%s_%s.jpg" % [c[0], "dopo" if dopo else "prima"])
 			get_viewport().get_texture().get_image().save_jpg(f, 0.9)
 			print("salvato ", f)
+	Nave.zona = null
+	zona.free()
 	vesti.free()
 	print("memoria massima del processo %d MB" % (OS.get_static_memory_peak_usage() / 1048576))
 	get_tree().quit()

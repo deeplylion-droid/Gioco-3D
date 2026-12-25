@@ -24,6 +24,7 @@ func _run() -> void:
 	var sala := get_tree().current_scene
 	var p := GameState.player
 	Nave.attiva = true
+	Regista.attivo = true
 	Regista.azzera()
 	var viva := sala.find_child("SalaNave", true, false) as SalaNave
 	check(viva != null and viva.onda != null, "la sala ha la sua parte di nave")
@@ -58,14 +59,15 @@ func _run() -> void:
 	print("La grande onda")
 	var fasi: Array[StringName] = []
 	Nave.onda.connect(func(f: StringName, _t: float): fasi.append(f))
+	Regista.attivo = true
 	Regista.azzera()
-	p.teleport(Vector3(-9.5, 0.1, -2.0), 0.0, 0.0)
+	p.teleport(Vector3(9.5, 0.1, -2.0), 0.0, 0.0)
 	await _passi(30)
 	Nave.entra_in_zona(viva.zona, true)
 	check(fasi.is_empty(), "senza il portone non parte")
 	for n in sala.find_children("*", "PortoneTorre", true, false):
 		(n as PortoneTorre).aperto.emit()
-	await _passi(60 * 16)
+	await _passi(60 * 22)
 	check(fasi == [&"annuncio", &"vuoto", &"colpo", &"coda", &"fine"], "dal portone aperto: una sola, tutta (%s)" % [fasi])
 	check(viva.onda.arrivata > 5.0, "la lama arriva (%.1f m)" % viva.onda.arrivata)
 	check(not GameState.is_dying, "e non fa male a nessuno")
