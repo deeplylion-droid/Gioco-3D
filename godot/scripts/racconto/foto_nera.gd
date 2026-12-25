@@ -147,6 +147,44 @@ func load_state(dati: Dictionary) -> void:
 	_metti(float(dati.get("sviluppo", 0.0)))
 
 
+## La foto nera per le schermate: un riquadro di carta alto [param alto] pixel (proporzioni di Polaroid), con l'immagine al punto di sviluppo
+## di adesso. Dietro ([param retro]) c'è una balena a pastello. Si aggiorna quando lo si crea.
+static func riquadro(alto: float, retro := false) -> Control:
+	var c := Panel.new()
+	c.name = "FotoNera"
+	var st := StyleBoxFlat.new()
+	st.bg_color = Color(0.80, 0.77, 0.69)
+	st.set_corner_radius_all(int(alto * 0.022))
+	c.add_theme_stylebox_override(&"panel", st)
+	c.custom_minimum_size = Vector2(alto * 1024.0 / 1245.0, alto)
+	c.size = c.custom_minimum_size
+	c.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var f := TextureRect.new()
+	f.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	f.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	if retro:
+		var t := AtlasTexture.new()
+		t.atlas = Contrassegni.atlante()
+		var u := Contrassegni.uv(&"balena")
+		t.region = Rect2(u.position * t.atlas.get_size(), u.size * t.atlas.get_size())
+		f.texture = t
+		f.position = Vector2(c.size.x * 0.28, alto * 0.32)
+		f.size = Vector2(c.size.x * 0.44, c.size.x * 0.44)
+		f.rotation = 0.06
+	else:
+		f.texture = load(CARTELLA + "senza.jpg")
+		var m := ShaderMaterial.new()
+		m.shader = preload("res://scripts/racconto/foto_nera_2d.gdshader")
+		for k: Array in [[&"allora", "allora.jpg"], [&"senza", "senza.jpg"], [&"soglie", "soglie.png"]]:
+			m.set_shader_parameter(k[0], load(CARTELLA + k[1]))
+		m.set_shader_parameter(&"sviluppo", _valore)
+		f.material = m
+		f.position = Vector2(c.size.x * 0.051, alto * 0.061)
+		f.size = Vector2(c.size.x * 0.896, alto * 0.738)
+	c.add_child(f)
+	return c
+
+
 ## La foto [param n] (da [method oggetto]) è in mano: carta e immagine con la stessa profondità schiacciata delle mani, così le dita dietro
 ## restano dietro. [param si] falso quando torna un oggetto del mondo.
 static func in_mano(n: Node3D, si := true) -> void:

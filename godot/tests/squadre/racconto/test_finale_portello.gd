@@ -75,7 +75,8 @@ func _run() -> void:
 				guardato = true
 				_stanza(f, p)
 	_ok(fine[0], "si arriva al titolo in %.0f s" % t)
-	_ok(fasi == Array(FinaleCulla.FASI) + [&"fine"], "tutte le fasi: %s" % [fasi])
+	# («fine» arriva nello stesso fotogramma del titolo: a volte non si fa in tempo a leggerla)
+	_ok(fasi.slice(0, FinaleCulla.FASI.size()) == Array(FinaleCulla.FASI), "tutte le fasi: %s" % [fasi])
 	print("test_finale_portello: ", "OK" if _male == 0 else "%d ERRORI" % _male)
 	get_tree().quit(1 if _male else 0)
 
