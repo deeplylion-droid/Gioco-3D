@@ -174,7 +174,11 @@ func _velo_e_teli() -> void:
 	var su := q.global_transform * Vector3(0, 3.425, 0)
 	var giu := q.global_transform * Vector3(0, -3.425, 0)
 	check(su.distance_to(Vector3(8, 7.425, -14)) < 0.01, "la quinta sta attaccata alla sua asta")
-	check(absf(giu.x - 8.0) < 0.01 and absf(giu.z + 14.0) < 0.3, "e in basso va solo avanti e indietro, meno di 30 cm (%.2f)" % absf(giu.z + 14.0))
+	check(absf(giu.z + 14.0) < 0.01 and absf(giu.x - 8.0) > 0.03 and absf(giu.x - 8.0) < 0.13, "e in basso va di lato, tre-tredici centimetri (%.3f)" % absf(giu.x - 8.0))
+	var orlo := INF
+	for lato: float in [-1.15, 1.15]:
+		orlo = minf(orlo, (q.global_transform * Vector3(lato, -3.425, 0)).y)
+	check(orlo > 0.575 - 0.02, "l'orlo non entra nel palco (%.3f sotto)" % (0.575 - orlo))
 	Nave.riparti()
 	arredo.free()
 

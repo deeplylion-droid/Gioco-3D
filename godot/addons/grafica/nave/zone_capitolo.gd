@@ -90,18 +90,15 @@ func _vesti_rapide(n: Node3D) -> void:
 			Nave.appendi(c, (c as Node3D).global_position, 2.5, 7.0)
 
 
-## I teli del palco pendono dalle loro aste e vanno solo avanti e indietro: di lato c'è il muro. Le campane no, sono un enigma.
+## I teli del palco pendono dalle loro aste. Le quinte vanno di lato col rollio, un grado: l'orlo si sposta di dodici centimetri e
+## non tocca il palco. La mantovana è larga 18 m e va solo avanti e indietro. Le campane no, sono un enigma.
 func _vesti_show(n: Node3D) -> void:
 	for m: MeshInstance3D in n.find_children("*", "MeshInstance3D", false, false):
-		var lungo := 0.0
+		var b := m.global_transform.basis.orthonormalized()
 		if String(m.name).begins_with("Quinta"):
-			lungo = 6.85
+			Nave.appendi(m, m.global_position + b.y * 3.425, 6.85, 1.0).asse = b.z
 		elif m.name == &"Mantovana":
-			lungo = 1.3
-		if lungo > 0.0:
-			var su := m.global_transform.basis.y.normalized()
-			var ap := Nave.appendi(m, m.global_position + su * lungo * 0.5, lungo, 2.0 if lungo > 2.0 else 4.0)
-			ap.asse = m.global_transform.basis.x.normalized()
+			Nave.appendi(m, m.global_position + b.y * 0.65, 1.3, 4.0).asse = b.x
 
 
 ## Le due lampade di smalto pendono con la nave, come tutto il resto (la storta aveva un seno suo), e quella storta ha il suo cono.

@@ -68,6 +68,7 @@ func _run() -> void:
 			Nave.aria = 0.85 if dopo else 0.0
 			Nave.aria_vicina._quanta = Nave.aria
 			Nave.aria_vicina._tinta = zona.tinta
+			Nave.aria_vicina._viva = 0.0 if zona.aria_ferma else 1.0
 			Nave.ferma_a(1.0 if dopo else 0.0)
 			vesti._velo_dove_serve()
 			for i in 6:

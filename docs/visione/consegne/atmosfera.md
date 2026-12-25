@@ -49,7 +49,7 @@ Nave.sfasa(a, &"ferma", 4.0)                                     # «è lei»: a
 | Il cono di luce del lampione, uno solo in sala; uno sulla lanterna della stazione | sempre che la lampada sia accesa | `Fascio`, forza 0,08 |
 | La pioggia porta la luce che ha dietro: mai una riga accesa contro il nero | sempre | |
 | Il deposito dei premi: asciutto, aria ferma, polvere d'oro, due lampade che pendono, un cono | la pioggia si risente e l'oro si spegne quando rubano la tessera | `ZoneCapitolo._vesti_deposito` |
-| Pendono: lucine e liane delle rapide, le quattro quinte e la mantovana del palco (solo avanti e indietro). Le campane dello show no, sono un enigma | quando la zona è pronta | `_vesti_rapide`, `_vesti_show` |
+| Pendono: lucine e liane delle rapide, le quattro quinte e la mantovana del palco (le quinte di lato, un grado). Le campane dello show no, sono un enigma | quando la zona è pronta | `_vesti_rapide`, `_vesti_show` |
 | La stazione: tutto fermo, si muove solo la barchetta; il cono si spegne con la lanterna | sempre | |
 | Preset basso (particelle basse): strisce di pioggia 3/5, schizzi, granelli e pulci la metà, niente velo sui muri | da solo | |
 | Zone: rapide, vasca dello show, torre, condotte, tunnel, stazione (`innesti/sala/20_atmosfera.tscn`) | da sole | `--senza-innesti=20_atmosfera` |
