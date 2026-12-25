@@ -652,6 +652,15 @@ func _disegna_oblo(sv: SubViewport) -> void:
 			return
 		if is_instance_valid(gi):
 			gi.visible = false
+	# e alla fine tutti insieme: la pelle di lei lascia passare la luce (SSS), e quando entra in vista il motore disegna con altre
+	# pipeline anche l'oblò che le sta attorno
+	pezzo = "oblò: tutto insieme"
+	for gi in pezzi:
+		if is_instance_valid(gi):
+			gi.visible = true
+	await _passi_ombre()
+	if not is_inside_tree():
+		return
 	o.queue_free()
 
 
@@ -849,6 +858,10 @@ static func _fuori_vista(radice: Node3D) -> Dictionary:
 			primo = false
 	# se la zona esce dalla scena a metà (la morte mentre si disegna: la sala si libera), gli strati tornano subito,
 	# coi nodi ancora nella scena; la coroutine poi trova la zona uscita e si ferma
+	# (chi si disegna due volte di fila, come il bambino che si affaccia, ha ancora il collegamento del giro di prima)
+	for c in radice.tree_exiting.get_connections():
+		if (c["callable"] as Callable).get_method() == &"_rimetti":
+			radice.tree_exiting.disconnect(c["callable"])
 	radice.tree_exiting.connect(_rimetti.bind(radice, stato), CONNECT_ONE_SHOT)
 	return stato
 
