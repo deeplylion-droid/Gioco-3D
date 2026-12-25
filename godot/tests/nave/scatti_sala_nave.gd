@@ -114,10 +114,16 @@ func _scatto(out: String, c: PackedStringArray) -> void:
 	Nave.bagnato = 0.8 if op.has("muri") else 0.0
 	# «ombra»: la cosa sulla cupola (solo ombra), da guardare con un lampo dall'alto
 	var cosa: Node3D = null
+	for o_ in op:
+		if o_.begins_with("striscia"):   # «striscia1.3»: a 1,3 secondi
+			cosa = SalaNave._cosa_fuori()
+			viva.add_child(cosa)
+			cosa.visible = true
+			SalaNave.striscia(cosa, float(o_.trim_prefix("striscia")) / SalaNave.OMBRA_S)
 	if op.has("ombra"):
 		cosa = SalaNave._cosa_fuori()
 		viva.add_child(cosa)
-		cosa.rotation.z = 0.25
+		SalaNave.striscia(cosa, 0.45)
 		cosa.visible = true   # (parti_sala spegne quello che entra)
 	Nave._onda_t = NAN
 	viva.onda.set_process(true)

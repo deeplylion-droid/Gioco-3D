@@ -55,3 +55,6 @@ Mezzo sopra e mezzo sotto il pelo dell'acqua. Scatti in `docs/visione/scatti/men
   tutti: senza, la sala entrava prima di loro e lo schermo restava fermo 10,9 s invece di 3,0.
 - **Resta fermo** il fotogramma in cui la sala entra in scena (3,0 s qui, senza scheda video): non è del menu.
 - **Formati** (scatti `e_*.jpg`): 21:9, 16:10, 4:3; sugli schermi alti «Esci» scende col pelo.
+- **Il nero prima del risveglio** (`affondo_nero.gd`, `audio/interfaccia/affondo.ogg`, fatto da `assets_src/audio/genera_affondo.py`): col gioco fermo
+  l'immagine non si può muovere, il suono sì. L'acqua si chiude, un cuore rallenta: parte quando la schermata di caricamento si scurisce e sfuma
+  in 1,4 s quando la sala si vede. Indietro: `AffondoNero.acceso = false`.

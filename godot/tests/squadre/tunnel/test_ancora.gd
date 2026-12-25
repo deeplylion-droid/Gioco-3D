@@ -51,7 +51,7 @@ func _run() -> void:
 		quanti[0] = 0
 		var s := 400.0
 		var passo := caso.randf_range(2.6, 5.6)
-		var sosta := caso.randf_range(486.0, 512.0) if giro % 3 == 0 else -1.0
+		var sosta := caso.randf_range(486.0, 515.0) if giro % 3 == 0 else -1.0
 		var ferma := 0.0
 		var prima := 0.0
 		for k in 4000:
@@ -80,12 +80,12 @@ func _run() -> void:
 	check(sbagliate == 0, "200 corse: batte una volta sola in ognuna (%d sbagliate)" % sbagliate)
 	check(vicino >= 5.0, "mai a meno di 5 m da te (la più vicina %.1f)" % vicino)
 	check(tardi < sala.lunghezza() - 6.0, "sempre prima della scala del portello (la più tarda a s %.0f)" % tardi)
-	check(troppo > 0.8, "prima di 503 si ferma almeno a un metro dal vetro (%.2f)" % troppo)
+	check(troppo > 0.8, "prima di 506 si ferma almeno a un metro dal vetro (%.2f)" % troppo)
 	MareEntra.mare_entra = false
 	e.azzera(400.0)
 	quanti[0] = 0
 	for k in 3000:
-		sala._s_bersaglio = 505.0
+		sala._s_bersaglio = 508.0
 		e._process(1.0 / 30.0)
 	check(quanti[0] == 0, "con mare_entra spento l'àncora sfiora e basta")
 	MareEntra.mare_entra = true

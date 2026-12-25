@@ -54,7 +54,7 @@ func _costruisci() -> void:
 	k.name = "ControluceLei"
 	_nuove.append(k)
 	for b in BASSE:
-		var l := RegiaLuce.chiave(self, b[0], b[1], ColoriLuce.NAVE, 28.0, {"ruolo": &"contro", "cono": 52.0, "portata": 18.0,
+		var l := RegiaLuce.chiave(self, b[0], b[1], ColoriLuce.NAVE, 48.0 if _basse.size() in [2, 3] else 28.0, {"ruolo": &"contro", "cono": 52.0, "portata": 18.0,
 				"attenuazione": 0.7, "nebbia": 0.6, "ombra": _basse.size() < 5, "priorita": 2})
 		l.name = "RossaBassa%d" % _basse.size()
 		l.set_meta(&"risveglio_ignora", true)

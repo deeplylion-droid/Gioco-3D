@@ -9,15 +9,20 @@ extends Node3D
 const ZONE := [
 	[&"rapide", AABB(Vector3(9.4, -12.5, 41.0), Vector3(46.0, 17.0, 46.0)), 0.45, 0.6, 0.0, 0.35, false],
 	[&"vasca_show", AABB(Vector3(-64.4, -7.0, -27.0), Vector3(28.8, 19.0, 48.6)), 0.4, 0.6, 0.0, 0.0, false],
+	[&"deposito", AABB(Vector3(-43.6, -9.6, 20.2), Vector3(25.4, 9.6, 10.4)), 0.4, 0.85, 0.0, 0.0, false],
 	[&"torre", AABB(Vector3(20.0, -21.0, -26.5), Vector3(20.5, 36.0, 23.0)), 0.8, 0.5, 0.6, 0.5, true],
-	[&"condotte", AABB(Vector3(36.0, -33.5, -43.0), Vector3(48.0, 22.0, 52.0)), 0.85, 0.5, 0.0, 0.8, true],
+	[&"condotte", AABB(Vector3(36.0, -33.5, -43.0), Vector3(48.0, 22.0, 52.0)), 0.85, 0.5, 0.0, 0.6, true],
 ]
 ## La stazione, nello spazio del tunnel (il tunnel intero si misura quando c'è).
 const STAZIONE := AABB(Vector3(-8.4, -30.5, 53.5), Vector3(8.6, 6.5, 14.0))
 const GIRO := 1.0
+## Il deposito dei premi è l'unico posto asciutto e caldo del capitolo: polvere d'oro, aria ferma, niente pioggia.
+const ORO := Color(1.0, 0.74, 0.36)
 
 var _t := 0.0
 var _fatti := {}
+var _deposito: ZonaNave
+static var _velo: ShaderMaterial
 
 
 func _ready() -> void:
@@ -25,6 +30,10 @@ func _ready() -> void:
 		var b: AABB = z[1]
 		var n := ZonaNave.crea(z[0], b.get_center(), b.size, z[2], z[3], z[4], z[5])
 		n.fredda = z[6]
+		if z[0] == &"deposito":
+			n.tinta = ORO
+			n.aria_ferma = true
+			_deposito = n
 		add_child(n)
 
 
@@ -37,9 +46,24 @@ func _process(delta: float) -> void:
 	var sala := get_parent()
 	if sala == null:
 		return
-	var rapide := sala.get_node_or_null(^"60_rapide_innesto")
+	var rapide := sala.get_node_or_null(^"60_rapide_innesto")   # (il nome lo dà Innesti: quello del file)
+	if rapide == null:
+		rapide = sala.get_node_or_null(^"Rapide")
 	if rapide and AttesaZone.e_pronta(&"rapide"):
 		_una_volta(&"rapide", rapide.get(&"rapide") as Node3D, _vesti_rapide)
+	var torre: Variant = sala.get(&"sala_torre")
+	if torre is Node3D and is_instance_valid(torre):
+		_una_volta(&"torre", (torre as Node3D).get_node_or_null(^"TorreStruttura/torre_A") as Node3D, _vesti_torre)
+		_una_volta(&"condotte", (torre as Node3D).get_node_or_null(^"SalaInseguimento/InseguimentoStruttura/ins_A_struttura") as Node3D, _piangi)
+	var ris := sala.get_node_or_null(^"Risalita")
+	var dep: Variant = ris.get(&"deposito") if ris else null
+	if dep is Node and is_instance_valid(dep):
+		_una_volta(&"deposito", (dep as Node).get(&"stanza") as Node3D, _vesti_deposito)
+	var show: Variant = ris.get(&"vasca_show") if ris else null
+	if show is Node and is_instance_valid(show) and AttesaZone.e_pronta(&"vasca_show"):
+		var vasca: Variant = (show as Node).get(&"vasca")
+		if vasca is Node and is_instance_valid(vasca):
+			_una_volta(&"vasca_show", (vasca as Node).get(&"arredo") as Node3D, _vesti_show)
 	if AttesaZone.e_pronta(&"tunnel"):
 		_una_volta(&"tunnel", sala.get(&"sala_sottomarino") as Node3D, _vesti_tunnel)
 
@@ -62,6 +86,56 @@ func _vesti_rapide(n: Node3D) -> void:
 			_corda(c)
 		elif c is Node3D and String(c.name).begins_with("liane"):
 			Nave.appendi(c, (c as Node3D).global_position, 2.5, 7.0)
+
+
+## I teli del palco pendono dalle loro aste e vanno solo avanti e indietro: di lato c'è il muro. Le campane no, sono un enigma.
+func _vesti_show(n: Node3D) -> void:
+	for m: MeshInstance3D in n.find_children("*", "MeshInstance3D", false, false):
+		var lungo := 0.0
+		if String(m.name).begins_with("Quinta"):
+			lungo = 6.85
+		elif m.name == &"Mantovana":
+			lungo = 1.3
+		if lungo > 0.0:
+			var su := m.global_transform.basis.y.normalized()
+			var ap := Nave.appendi(m, m.global_position + su * lungo * 0.5, lungo, 2.0 if lungo > 2.0 else 4.0)
+			ap.asse = m.global_transform.basis.x.normalized()
+
+
+## Le due lampade di smalto pendono con la nave, come tutto il resto (la storta aveva un seno suo), e quella storta ha il suo cono.
+## Quando rubano la tessera l'oro si spegne, e si sente di nuovo piovere.
+func _vesti_deposito(n: Node3D) -> void:
+	n.set(&"lampada", null)
+	for nome: String in ["LampadaStorta", "LampadaNord"]:
+		var l := n.get_node_or_null(NodePath(nome)) as Node3D
+		if l:
+			Nave.appendi(l, l.global_position, 0.9, 11.0)
+			var luce := l.get_node_or_null(^"Luce") as Light3D
+			if luce and nome == "LampadaStorta":
+				Fascio.metti(luce, 3.2, 1.7, 0.08)
+	for t in n.get_parent().find_children("*", "TesseraRubata", true, false):
+		if not t.is_connected(&"rubata", _spegni_l_oro):
+			t.connect(&"rubata", _spegni_l_oro)
+
+
+func _spegni_l_oro() -> void:
+	if is_instance_valid(_deposito):
+		_deposito.cambia_aria(1.0, Color(0.62, 0.68, 0.75), false)
+
+
+## I muri della torre e delle condotte hanno i materiali del modello, che del velo non sanno niente: gli si stende sopra.
+func _vesti_torre(muri: Node3D) -> void:
+	_piangi(muri)
+	_piangi(muri.get_node_or_null(^"torre_A_toppe") as Node3D)
+
+
+static func _piangi(m: Node3D) -> void:
+	if not m is MeshInstance3D or (m as MeshInstance3D).material_overlay:
+		return
+	if _velo == null:
+		_velo = ShaderMaterial.new()
+		_velo.shader = preload("res://addons/grafica/nave/velo_muro.gdshader")
+	(m as MeshInstance3D).material_overlay = _velo
 
 
 ## Una corda tesa fra due punti: gira attorno alla loro linea.

@@ -17,7 +17,7 @@ extends Node
 ## Le mesh si misurano con la loro forma vera: ogni mesh visibile ha per il controllo una collisione temporanea
 ## (trimesh) su uno strato suo, anche quelle che nel gioco non ne hanno. I pavimenti e i muri sono quelli del
 ## gioco (strato WORLD).
-## Scrive docs/tecnico/posizionamento/rapporto.md (e rapporto.json) e confronta con le eccezioni in
+## Scrive docs/tecnico/posizionamento/rapporto.md (e rapporto.json; con argomenti in build/posizionamento/) e confronta con le eccezioni in
 ## tests/posizionamento_eccezioni.json (casi voluti, con il motivo, o già assegnati a una squadra):
 ## RISULTATO con 0 falliti se non ci sono casi nuovi.
 ## Le zone che cambiano più avanti nel gioco (gli acquari comparsi e risolti) si controllano anche in quello stato.
@@ -66,6 +66,10 @@ const ZONE := [
 	# come quando ci arriva (enigmi non risolti) e dopo (risolti)
 	{"scena": "res://scenes/sala_principale.tscn", "zona": "risalita", "stato": "risalita_arrivo", "parti": ["Risalita"]},
 	{"scena": "res://scenes/sala_principale.tscn", "zona": "risalita", "stato": "risalita_dopo", "parti": ["Risalita"]},
+	# infermeria (0.8.0): la sedia vuota col biglietto e il quadretto (TurnoInfermeria), e il risveglio sul lettino con le
+	# seggioline intorno, l'orsetto seduto e la tenda scostata (RicoveroInfermeria)
+	{"scena": "res://scenes/sala_principale.tscn", "zona": "risalita", "stato": "infermeria_turno", "parti": ["Risalita/Infermeria"]},
+	{"scena": "res://scenes/sala_principale.tscn", "zona": "risalita", "stato": "infermeria_ricovero", "parti": ["Risalita/Infermeria"]},
 	# gli oblò dei corridoi con lei dietro il vetro (ObloLei): ferma nella sua posa, coi tentacoli contro la vasca
 	{"scena": "res://scenes/sala_principale.tscn", "zona": "risalita", "stato": "risalita_oblo",
 			"parti": ["Risalita/ObloFiume", "Risalita/ObloPersonale", "Risalita/ObloServizio"]},
@@ -568,6 +572,25 @@ func _prepara(stato: String) -> void:
 			for e in _radice.find_children("*", "EnigmaPozze", true, false):
 				e.call(&"load_state", {"stato": EnigmaPozze.Stato.RISOLTO, "tolti": EnigmaPozze.GIUSTI})
 			for i in 240:
+				await get_tree().physics_frame
+			return
+		"infermeria_turno", "infermeria_ricovero":
+			_mostra_risalita()
+			var sm := _radice.get_node_or_null(^"Risalita/Infermeria")
+			var sala := sm.get(&"sala_attesa") as SalaAttesa if sm else null
+			if sala == null:
+				return
+			sm.get_node(^"Interruttore").set(&"powered", true)
+			if stato == "infermeria_turno":
+				sala.call(&"_vai_via")
+				(sm.get(&"turno") as TurnoInfermeria).get(&"_biglietto").set(&"visible", true)
+			else:
+				var ric := sm.get(&"ricovero") as RicoveroInfermeria
+				sala.siedi_al_suo_posto(sm.get(&"orsetto") as Node3D)
+				sala.in_cerchio(RicoveroInfermeria.CERCHIO)
+				ric.call(&"_taglia_tenda")
+				ric.call(&"_apri_tela", 1.0)
+			for i in 30:
 				await get_tree().physics_frame
 			return
 		"inseguimento_dopo":
@@ -2477,7 +2500,10 @@ func _confronta() -> void:
 
 
 func _scrivi_rapporto(nuovi: Array, noti: Array, spariti: Array) -> void:
-	var cartella := ProjectSettings.globalize_path("res://").path_join("../docs/tecnico/posizionamento").simplify_path()
+	# (un giro di una parte o di una zona sola non tocca il rapporto intero: il suo va in build/)
+	var intero := OS.get_cmdline_user_args().size() <= 1
+	var cartella := ProjectSettings.globalize_path("res://").path_join("../docs/tecnico/posizionamento" if intero \
+			else "../build/posizionamento").simplify_path()
 	DirAccess.make_dir_recursive_absolute(cartella)
 	var testo := "# Controllo di posizionamento\n\n"
 	testo += "Scritto da `godot/tests/controllo_posizionamento.gd` il %s. Problemi: **sospeso** (niente a meno di 5 cm: né sotto, né una parete, un soffitto o un altro oggetto a cui sia attaccato), **ingombro** (qualcosa di visibile, con o senza collisione, a meno di 10 cm dall'asse del giocatore, fra %.2f e %.2f m sopra il pavimento), **compenetrato** e **coperto** (Polaroid, pulsanti, porte, cancelli, oggetti da raccogliere), **compenetra** (due oggetti di scena l'uno dentro l'altro), **estremita_libera** (un tubo o un cavo con un capo che non tocca niente). Come si usa: `LEGGIMI.md` qui accanto.\n\n" % [

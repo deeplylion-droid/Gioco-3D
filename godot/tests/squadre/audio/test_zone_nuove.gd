@@ -56,6 +56,19 @@ func _run() -> void:
 		await get_tree().process_frame
 	check(c._vento.volume == 0.0, "nessuno lo chiama: muore")
 
+	c.modo(&"vetro")
+	var prima: int = c.giunti
+	var suonati: int = int(Audio.conteggio.get(&"giunto_veloce", 0)) + int(Audio.conteggio.get(&"giunto_tubo", 0))
+	for i in 120:
+		c.va(14.0)
+		await get_tree().process_frame
+	check(c.giunti > prima and int(Audio.conteggio.get(&"giunto_veloce", 0)) + int(Audio.conteggio.get(&"giunto_tubo", 0)) == suonati, "nel vetro i giunti tacciono")
+	check(c._vento.volume == 0.0 and c._pioggia.volume == 1.0, "nel vetro resta solo la pioggia")
+	check(Audio.bus_di(&"pioggia_vetro_loop", &"Effetti") == &"Testa", "che il quadro non abbassa")
+	for i in 30:
+		await get_tree().process_frame
+	check(c._modo == &"tubo" and c._pioggia.volume == 0.0, "fuori dal tubo torna tutto da solo")
+
 	print("Il nastro degli uccelli")
 	var nastro = Audio.NastroUccelli.new()
 	casse[0].add_child(nastro)
@@ -95,6 +108,19 @@ func _run() -> void:
 	for i in 60:
 		await get_tree().process_frame
 	check(chiusa[0] == 2, "fermata a metà non finisce")
+
+	print("Le stanze si riconoscono dal percorso")
+	var giuste := {"ZonaQuinte/QuinteShow/Teatro/P": "teatro", "ZonaQuinte/QuinteShow/Camerini/P": "camerini", "SalaSottomarino/Stazione/P": "stazione",
+			"SalaSottomarino/Tunnel_001/P": "tunnel", "Rapide/Guscio/P": "rapide", "Deposito/P": "deposito"}
+	for percorso: String in giuste:
+		var su: Node = self
+		for pezzo in percorso.split("/"):
+			var n := Node.new()
+			n.name = pezzo
+			su.add_child(n)
+			su = n
+		var trovata: Dictionary = Audio.stanze.riga_di(su)
+		check(trovata.get("nome", "") == giuste[percorso], "%s: %s" % [percorso, trovata.get("nome", "nessuna")])
 
 	print("Didascalie")
 	var senza := []

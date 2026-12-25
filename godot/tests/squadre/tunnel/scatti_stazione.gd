@@ -54,6 +54,9 @@ func _run() -> void:
 			"luci":
 				st._rosse.emission_energy_multiplier = 1.3
 				st._verde.emission_energy_multiplier = 1.5
+				if st._appello:
+					for m: StandardMaterial3D in st._appello._luci:
+						m.emission_energy_multiplier = 0.9
 			"disegna", "guarda", "cancella":
 				st.fase = &"guarda"
 				sala.lei_tunnel.fuori(st._posa(1.0), &"commiato")
