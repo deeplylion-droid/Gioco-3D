@@ -133,6 +133,7 @@ func _faro() -> void:
 func _parete() -> void:
 	var p := ParetePeluche.new()
 	p.lui = Vector2i(10, 1)
+	p.buco = Rect2i(9, 0, 3, 3)
 	scena.add_child(p)
 	_muro(Vector3(4.9, -0.05, 3), Vector3(12, 0.1, 9))
 	_muro(Vector3(4.9, 2.5, -0.45), Vector3(12, 5, 0.1))
@@ -148,7 +149,14 @@ func _parete() -> void:
 	await _scatta("parete_3_occhi", Vector3(6.6, 1.6, 5.4), Vector3(5.4, 1.5, 0), 70.0)
 	l.light_color = Color(1.0, 0.93, 0.82)
 	l.light_energy = 9.0
-	await _scatta("parete_4_vicino", Vector3(5.6, 1.5, 1.7), Vector3(5.45, 1.25, 0), 62.0)
+	await _scatta("parete_4_vicino_prima", Vector3(5.65, 1.55, 2.4), Vector3(5.45, 1.25, 0), 45.0)
+	cam.look_at_from_position(Vector3(5.65, 1.55, 2.4), Vector3(5.65, 1.55, 9.0), Vector3.UP)
+	await get_tree().create_timer(0.6).timeout
+	await _scatta("parete_4b_vicino_dopo", Vector3(5.65, 1.55, 2.4), Vector3(5.45, 1.25, 0), 45.0, 3)
+	p.bagna()
+	p.chiusi = 60.0
+	await get_tree().create_timer(0.5).timeout
+	await _scatta("parete_4c_occhi_chiusi", Vector3(5.65, 1.55, 2.3), Vector3(5.46, 1.36, 0), 24.0, 2)
 	p.trova(true)
 	await _frames(34)
 	await _scatta("parete_5_salta", Vector3(6.6, 1.6, 4.2), Vector3(5.4, 0.9, 0), 70.0, 2)

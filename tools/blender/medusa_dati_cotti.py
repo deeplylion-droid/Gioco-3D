@@ -270,7 +270,8 @@ def base(n):
 
 
 def dati_mani(j, P, N, ossa, J, W):
-    """Per le mani di carne: vicinanza alle nocche (0..1), al polpastrello (0..1), e il dorso (0 palmo, 1 dorso)."""
+    """Per le mani di carne: vicinanza alle nocche (0..1), al polpastrello (0..1), e il dorso (0 palmo, 1 dorso).
+    Poi (UV) dove sta lungo il dito, in metri dalla giuntura piu' vicina col segno, e di traverso: lineari, cosi' le pieghe vengono lisce."""
     nodi = {n['name']: i for i, n in enumerate(j['nodes'])}
     padre = {c: i for i, n in enumerate(j['nodes']) for c in n.get('children', [])}
 
@@ -282,6 +283,7 @@ def dati_mani(j, P, N, ossa, J, W):
         return mondo(padre[i]) @ m if i in padre else m
     M = {n: np.array(mondo(nodi[n])) for n in nodi if n.startswith(('pollice', 'indice', 'medio', 'anulare', 'mignolo', 'mano'))}
     nocca, punta, dorso = np.zeros(len(P)), np.zeros(len(P)), np.zeros(len(P))
+    lungo = np.full((len(P), 2), 1.0)
     for i in range(len(P)):
         nome = ossa[J[i][W[i].argmax()]]
         if nome not in M:
@@ -296,9 +298,12 @@ def dati_mani(j, P, N, ossa, J, W):
         f = int(nome[-3])
         q = [abs((P[i] - M[f'{nome0}{k}{suf}'][:3, 3]) @ y) for k in (f, min(f + 1, 3)) if k > 0]
         nocca[i] = np.exp(-(min(q) / 0.011) ** 2) if f > 1 or q[0] > 0.02 else 0.0
+        segno = [(P[i] - M[f'{nome0}{k}{suf}'][:3, 3]) @ y for k in (f, min(f + 1, 3))]
+        x = m[:3, 0] / np.linalg.norm(m[:3, 0])
+        lungo[i] = min(segno, key=abs), (P[i] - m[:3, 3]) @ x
         if f == 3:
             punta[i] = np.clip(((P[i] - m[:3, 3]) @ y) / 0.055, 0, 1)
-    return nocca, punta, dorso
+    return nocca, punta, dorso, lungo
 
 
 def main(src, dst):
@@ -367,9 +372,10 @@ def main(src, dst):
         a['TEXCOORD_4'] = aggiungi(j, b, q(np.stack([lungo, occ], 1), 1 / 128), 'VEC2')
         if mat == 'M_mani':
             ossa = [j['nodes'][k]['name'] for k in j['skins'][0]['joints']]
-            no, pu, do = dati_mani(j, P, N, ossa, leggi(j, b, a['JOINTS_0']), leggi(j, b, a['WEIGHTS_0']))
+            no, pu, do, lu = dati_mani(j, P, N, ossa, leggi(j, b, a['JOINTS_0']), leggi(j, b, a['WEIGHTS_0']))
             a['TEXCOORD_4'] = aggiungi(j, b, q(np.stack([no, occ], 1), 1 / 128), 'VEC2')
             a['TEXCOORD_5'] = aggiungi(j, b, q(np.stack([pu, do], 1), 1 / 128), 'VEC2')
+            a['TEXCOORD_0'] = aggiungi(j, b, q(lu, 1 / 8192), 'VEC2')
             print('mani: nocche %.2f punte %.2f dorso %.2f' % (no.mean(), pu.mean(), do.mean()))
         if nome in extra:
             x = extra[nome]

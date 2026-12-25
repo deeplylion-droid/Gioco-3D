@@ -11,15 +11,15 @@ Scatti: `docs/visione/scatti/bambini-squalo/`.
 - **Quando non li guardi** (`RegiaBambini`): il cubo sotto la doccia, i colpi nei tubi. Pezzi pronti ma **non ancora chiamati da nessuna zona**: li monta la squadra regista (`spogliatoi_doccia`).
 
 ## Interruttori per tornare indietro
-`FirmaLuce.attive`, `RegiaBambini.attiva`, `Girotondo.ombra_di_lei` (spento), `SqualoFiume.schiuma_illuminata`, `baffi_di_schiuma`, `branchie`, `FiumeArrivi.attivi`, `SqualoFiume.pose_a_contatto` (**spento**, vedi sotto). Le versioni 0.6.1 stanno in `assets_src/mascotte/scartati/` e `assets_src/bambini/scartati/`.
+`FirmaLuce.attive`, `RegiaBambini.attiva`, `Girotondo.ombra_di_lei` (spento), `SqualoFiume.schiuma_illuminata`, `baffi_di_schiuma`, `branchie`, `FiumeArrivi.attivi`, `SqualoFiume.unghie_alla_chiusa` (**spento**, vedi sotto). Le versioni 0.6.1 stanno in `assets_src/mascotte/scartati/` e `assets_src/bambini/scartati/`.
 
 ## File comuni o di altre squadre toccati
 `sala_torre.gd`, `risalita_gioco.gd`, `fiume_arrivi.gd` (`dietro_la_chiusa`), `acqua_di_lei.gd`, `sala_sottomarino.gd`, `agnellino_scala.gd`, `mascotte_sala.gd`, `stato_storia.gd`, `catalogo.gd` e `registro.json` (generati; `tubo_colpo` aggiunto a mano nell'unione), `test_interni.gd`, `test_agnello_liberato.gd`.
 
 ## Difetti aperti, per la 0.8.0
-1. **La mano sul bordo della ciambella** resta sospesa sopra il vinile, con la testa troppo fuori: spenta. L'arrivo c'è lo stesso (peso, unghie nel suono), ma lui non si vede. Va abbassata finché gli artigli toccano.
-2. **Le unghie in cima alla chiusa** non si leggono negli scatti (troppo buio): spente.
-3. **`test_squalo_strada` è rosso.** Prova i tre attacchi della 0.6.1, che ora decide `FiumeArrivi`; ma anche con `FiumeArrivi.attivi = false` restano 9 controlli falliti su 28 (non morde, e il giro finisce per tempo). La causa **non è trovata**: può essere del fiume nuovo o dello squalo. Prima prova da fare: rimettere `squalo_fiume.gd` e `fiume_arrivi.gd` di 640797fc e rilanciarlo.
+1. ~~La mano sul bordo della ciambella~~: corretta il 25 dicembre e accesa. L'artiglio è agganciato alla ciambella vera, che pende: sta 6-7 mm dentro il vinile. Scatto: `mano_sulla_ciambella.jpg`.
+2. **Le unghie in cima alla chiusa**: spente. Le mani restano in aria dietro la paratia e nel buio non si leggono: servono la posa rifatta sulla lamiera vera e una luce.
+3. ~~`test_squalo_strada` rosso~~: verde (28 su 28) con la correzione della squadra fiume, 7a8c0ba8.
 4. Le tre figure davanti sono piccole e in parte coperte dalla lancia; quella a braccia aperte quasi non si vede.
 
 ## Non verificato
@@ -35,7 +35,6 @@ Arrivate mentre lavoravo, ma lette solo dopo la consegna.
 - **Tunnel** (`partitura_finale.gd`): `per_mano`, `tende_lo_zoccolo`, `guarda_qui` e la lanterna GLB ci sono; il montaggio insieme non è provato.
 - **Direttore creativo**: l'ombra vera con la testa a cubo che si piega sul soffitto e cinque o sei tentacoli staccati; il bracciolo arancione dell'agnellino. Non fatti.
 - **Collaudo**: nel girotondo le ombre si fondono e hanno i bordi seghettati; verde e viola col viso nero; i sei corpi con altezze e inclinazioni troppo uguali; due riquadri del bagnino quasi neri; nella balconata pose e distanze troppo uguali; il foglio blu che fa da aureola al cubo. Aperti.
-- **CI**: `test_regia_bambini` non è ancora in un elenco di `tools/ci/elenco/`, quindi la CI non lo lancia.
 
 # 0.8.0: i pezzi per le zone nuove
 
@@ -49,12 +48,24 @@ In `godot/scripts/creature/zone/`. Nessuno è nel gruppo «bambini»: lei può v
 | Vasca dello show | i quattro veri in platea | `PubblicoVero`: `metti([4 Transform3D sui sedili])`, `musica(true/false)`. Sono rosso, verde, viola e blu del coro |
 | Vasca dello show | il cubo in cabina | `Presenze.crea(self, &"cubo", &"manovella", posto)` al posto del cilindro |
 | Deposito | il ladro | `LadroTessera`: `ruba(strada)`, `corri(strada)`, `via()`; segnali `presa`, `arrivato` |
-| Deposito | la parete | `ParetePeluche`: `colonne`, `file`, `casella`; segnali `trovato`, `scappato`. Di serie 19 x 6 = 114, grandi come lui: coi 240 del documento sarebbero più piccoli e lui si riconoscerebbe subito |
+| Deposito | la parete | `ParetePeluche`, vedi sotto. Di serie 19 x 6 = 114, grandi come lui (confermato dal direttore creativo) |
 | Stazione | l'appello | `QuadroAppello`: `corrente()`; 1,6 x 0,9 m, il dorso sul muro. L'interruttore lo fa la zona |
-| Fiume | il bagnino di spalle | già montato: `innesti/fiume/40_bambini_squalo_in_fila.tscn`. Altrove: `SqualoDiSpalle`, vuole 0,85 m liberi da una parte |
+| Fiume | il bagnino di spalle | già montato: `innesti/fiume/40_bambini_squalo_in_fila.tscn`. Altrove: `SqualoDiSpalle`, 0,90 m veri da una parte, contando le braccia |
 
-**Il bagnino in fila.** È in coda per il fiume, di spalle, dove una transenna è caduta. Respira e le branchie si accendono; sotto i 2,6 m trattiene il fiato. Non si volta. Passato, se ti giri ti sorride; persa la vista, non c'è più. Una volta a partita. Per toglierlo: `BagninoInFila.attivo = false`.
+**Il bagnino in fila.** È in coda per il fiume, di spalle, sul lato destro della corsia (posizione della squadra della strada, 0001c7e4: in mezzo ci si incastrava): si passa dritti, a sinistra. Si è fatto largo: la transenna caduta alla sua destra è scostata e le due in piedi, prima e dopo, sono aperte a cerniera (lo fa l'innesto, solo se lui c'è). Accanto a lui restano 90 cm veri, dalla pelle al ferro. Respira e le branchie si accendono; sotto i 2,6 m trattiene il fiato. Non si volta, non si sposta. Se gli spari l'acqua gli scorre addosso e respira più forte, basta. Passato, se ti giri ti sorride; persa la vista, non c'è più. Una volta a partita. Per toglierlo: `BagninoInFila.attivo = false`.
 
-**Prove:** `test_presenze_zone` 32, `test_bagnino_in_fila` 6, `test_regia_bambini` 12, in `tools/ci/elenco/bambini_squalo.toml`.
+**La sedia vuota.** Al suo posto, quando non c'è più, resta la sua sedia alta che dondola ancora: dal molo ci si volta e la si vede in fondo alla fila (20 m: è piccola, va cercata; da metà fila è forte). Sotto gli 8 m si ferma. Altri posti lontani in vista dal molo non ce ne sono (`tests/collaudo/sonda_sedia_fiume.gd`). Per toglierla: `BagninoInFila.con_la_sedia = false`. Scatto: `sedia_vuota.jpg`.
 
-**Non provato:** nessun pezzo dentro la sua zona vera, tranne il bagnino; preset basso; costo su scheda vera; suoni mai ascoltati; il controllo di posizionamento non è stato rilanciato.
+**La parete dei peluche.** All'inizio sono tutti uguali, con gli occhi accesi, anche lui (al suo posto c'è un sosia). Ti avvicini sotto i 4,5 m, ti volti, riguardi: i suoi sono spenti. Guardandolo in faccia per un secondo respira, salta giù e i peluche del buco cadono. Col getto chiude gli occhi e resta lì. Se te ne vai oltre i 7 m senza guardare, dietro di te cade un peluche solo, e il buco è già aperto. Quindi si finisce sempre.
+- `buco` (Rect2i, in caselle): quali cadono; lui sta lì dentro, e finché ci sono un corpo solido chiude il passaggio. Segnale `aperto(da_solo)`. Dopo un caricamento: `gia_aperta()`.
+- Per il muro vero (`DepositoPremi.MURO_E`, z da 23,1 a 30,0, alto 4,25 m): `colonne = 13`, `file = 5`, `buco = Rect2i(6, 0, 3, 3)` copre z 25,3-26,9 contando da z 30 (buco vero: 25,2-26,8). Origine in (MURO_E + 0,2; PIANO; 30,0), girata di 90 gradi perché le facce guardino la sala. Sono 65 peluche, non 114: il muro è più corto di quello del documento.
+- **Attenzione:** profondi 42 cm, davanti al muro mangerebbero la corsia fra i peluche e i ripari a x -35,5. Meglio scaffali incassati verso il covo.
+- Costo: 7.000 triangoli l'uno sotto i 2,2 m, 900 sopra; 2 chiamate.
+
+**Prove:** `test_presenze_zone` 40, `test_bagnino_in_fila` 9, `test_risalita` 18 (il controller vero gli passa accanto), `test_regia_bambini` 12, in `tools/ci/elenco/bambini_squalo.toml`.
+
+**Test aggiornati al gioco nuovo:** `test_bambino_acquari` 25 e `test_acquari` 86 spengono il deposito (il lettore resta spento finché la tessera non è stata rubata e ripresa: quello lo prova `test_deposito`); `test_bambini_sfuggita` 61 sa che nella stazione l'agnellino sparisce dietro il muro del quadro. Il gioco non è cambiato.
+
+**Non provato:** nessun pezzo dentro la sua zona vera, tranne il bagnino (anche col preset basso); costo su scheda vera; suoni mai ascoltati.
+
+**Posizionamento** (giro iniziale e `risalita_arrivo`, su `lavoro/ottanta` del 25 dicembre): l'unico caso mio è il corpo del bagnino come «ingombro», perché sta apposta in mezzo alla strada. L'ho messo fra i «voluti» citando la richiesta del direttore creativo; rilanciato nella posizione definitiva, non dà più casi miei. Resta rosso per 40 casi nuovi di altre squadre (risalita 29, sala 10, tecnici 1). Gli altri stati non li ho lanciati.

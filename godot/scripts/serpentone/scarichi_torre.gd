@@ -356,7 +356,7 @@ func _muovi(delta: float, voluta: int, caduto: int) -> void:
 		_colpo = 0.0
 		_battito = 1.0
 		if stato != Stato.POZZO:
-			Audio.suona(&"cuore_battito", punto(vasca, s), 2.0, 0.62)
+			Audio.suona(&"lei_sale_scarico", punto(vasca, s))
 	_battito *= exp(-4.5 * delta)
 	_mostra(delta)
 

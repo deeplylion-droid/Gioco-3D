@@ -33,7 +33,7 @@ tinta dominante (giallo o rosso oltre il 65%): sono le lampadine.
   gioco: se si taglia, il giocatore non sa più quando è al sicuro.
 - Per gli scatti, il renderer software non regge più la zona intera: `SENZA_TEATRO=1` o `SENZA_CAMERINI=1` (`scatti_show_quinte.gd`).
 - I nastri dei costumi (`MultiMesh`) sono fuori dal controllo di posizionamento: lo shader li deforma. Guardati da vicino e corretti: i larghi si attraversavano.
-- La posa di lei che esce dalla fossa: ora ha tutte e due le braccia alzate. La clip con una mano sola aperta la fa jilly-corpo; l'ombra nel palmo segue la mano più alta, quindi si adatta da sola.
+- La posa nuova di lei fuori dalla fossa è quella di jilly-corpo (`incombe`): una mano alta con la tua ombra, l'altra aperta. Vista in uno scatto fermo, mai in movimento.
 
 ## Dove
 Origine nel mondo (-53,5; 0; 30). Volume controllato con `tests/collaudo/sonda_spazi.gd`: x -62,3…-17,1, z 21,5…49,5, zero urti con la Risalita, le

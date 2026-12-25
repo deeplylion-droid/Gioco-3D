@@ -6,7 +6,7 @@ const ZONE := {
 	"fiume": ["res://scenes/risalita/fiume.tscn", [&"fiume_teste", &"fiume_festa", &"fiume_scatolone"]],
 	"infermeria": ["res://scenes/risalita/infermeria.tscn", [&"infermeria_attesa", &"infermeria_giostrina", &"infermeria_cavallo", &"infermeria_tenda"]],
 	"pozze": ["res://scenes/risalita/stanza_pozze.tscn", [&"pozze_cerchi"]],
-	"rapide": ["res://scenes/rapide/rapide.tscn", [&"rapide_ciabattine"]],
+	"rapide": ["res://scenes/rapide/rapide.tscn", [&"rapide_ciabattine", &"rapide_pastello"]],
 	"torre": ["res://scenes/sala/torre/sala_torre.tscn", [&"torre_pallone"]],
 }
 var _ok := 0

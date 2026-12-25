@@ -15,7 +15,7 @@ ripartenze in corsa. **Nella 0.8.0, in più:** gli scarichi della torre e le sei
   allungano (0,38-2,2 s). Dopo il decimo, 3,5 s di rosa nella vasca e poi viene preso. In una vasca di raccolta la conta si ferma; gli scarichi, mentre
   conta, sono spenti. Misure (`test_conta_corsa`, secondi e colpi sentiti fino alla bocca): senza sbagliare 6,9 s e 8; camminando 8,4 e 9; esitando 10,9 e
   10; ripartendo da -15 4,1 e 8; fermo al fondo, preso dopo 10,5 s.
-- **Il suo petto è sempre coperto** da quattro nastri suoi (`NastriPetto.su(lei)`, cotti da `tools/nastri_petto_cuoci.gd`), in tutte le scene di queste zone.
+- **Il suo petto è sempre coperto** dal corpetto del modello (`Medusa_Corpetto`, jilly-corpo). I nastri fatti prima qui (`NastriPetto`) sono spenti e la mesh sta in `scartati/`.
 - **Il Serpentone.** 841 m di tubi, 84 s, 57 km/h. Lei vera nel tubo, distesa lungo la curva; il rosa arriva prima di lei; l'ombra accanto; l'anello di vetro
   sul mare e l'occhio (una volta per partita, solo per chi guarda da quella parte); il cuscino che ti gira, tre affondi; la caduta di nove metri e lei
   che scende con la campana aperta; la spirale; il buio; in fondo lei a braccia aperte.
@@ -54,6 +54,6 @@ Dell'intervento 9 mancano i tre scivoli lunghi al posto dei nove pezzi corti (la
 
 ## Per le altre squadre
 - **mani:** il corpo per ombra e foto è `corpo_foto.glb`, dal vostro stesso corpo CC0. Nei tubi l'ombra è ancora fatta di capsule (`Serpentone._corpo_ombra`).
-- **audio:** montati tenda, flash, stampa, risucchio, vetri, pioggia sul vetro nell'anello e le dieci note della conta. Vento e giunti li fa `CorsaTubo` di audio. Nessuno li ha ancora ascoltati nel gioco.
+- **audio:** montati tenda, flash, stampa, risucchio, vetri, `conta_scafo` con le dieci note di lei, `lei_sale_scarico`, il mezzo secondo di silenzio prima dell'affondo, `Audio.corsa.modo` nell'anello ("vetro") e alle braccia ("vuoto"). Vento e giunti li fa `CorsaTubo`. Nessuno li ha ancora ascoltati nel gioco.
 - **regista:** `Serpentone.preso(abbraccio)` e `ripartito(s)` per cerotti e aiuti.
 - **luce, atmosfera, apertura:** `mare_notte`, `muro_pioggia`, `fiancata`, `vetro_lanterna` in `shaders/serpentone/` possono diventare comuni.

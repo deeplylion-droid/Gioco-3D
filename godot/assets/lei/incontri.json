@@ -85,9 +85,16 @@
   {
    "minuto": 61,
    "che": "Teatro: accarezza la tua ombra",
-   "vista": 20,
+   "vista": 43,
    "chi": "regista",
    "intera": false
+  },
+  {
+   "minuto": 62.5,
+   "che": "Quinte: esce dalla fossa (misurato)",
+   "vista": 4,
+   "chi": "show-quinte",
+   "intera": true
   },
   {
    "minuto": 67,
