@@ -259,7 +259,9 @@ vec3 env_lookup(vec3 wp, vec3 dir_world, float rough) {
 		return env_fallback_color;
 	}
 	vec3 d = box_projected_dir(wp, dir_world);
-	return textureLod(env_cubemap, d, rough * 6.0).rgb * env_intensity;
+	// (una lampada nella cubemap vale anche 50: riflessa a pezzi farebbe ritagli bianchi, senza più il suo colore)
+	vec3 c = textureLod(env_cubemap, d, rough * 6.0).rgb * env_intensity;
+	return c * min(1.0, 7.0 / max(max(c.r, max(c.g, c.b)), 1e-4));
 }
 
 // Riflessi nello spazio dello schermo: marcia del raggio riflesso contro il buffer di profondita'.
@@ -520,7 +522,15 @@ void fragment() {
 		if (doppio > 0.0) {
 			// sotto gli anelli arriva a pezzi; nel fiato si ricompone da sola
 			vec2 duv = vec2(1.0 - SCREEN_UV.x, SCREEN_UV.y) + vec2(-s.x, s.y) * far_fade * 0.16;
-			vec4 dd = textureLod(doppio_tex, clamp(duv, vec2(0.001), vec2(0.999)), 0.0);
+			// trema sempre un poco, anche nel fiato: è acqua, non un ritaglio
+			duv += vec2(sin(wp.z * 9.0 + water_time * 2.1) + 0.6 * sin(wp.x * 17.0 - water_time * 1.6), 0.7 * sin(wp.x * 7.0 + water_time * 1.3)) * 0.0022;
+			// quattro letture vicine: i contorni si ammorbidiscono e i capelli non fanno puntini
+			vec2 passo = 0.9 / vec2(textureSize(doppio_tex, 0));
+			vec4 dd = vec4(0.0);
+			for (int k = 0; k < 4; k++) {
+				vec2 o = vec2(k < 2 ? -1.0 : 1.0, (k == 0 || k == 2) ? -1.0 : 1.0) * passo;
+				dd += min(textureLod(doppio_tex, clamp(duv + o, vec2(0.001), vec2(0.999)), 0.0), vec4(1.6)) * 0.25;
+			}
 			// la sagoma viene dalla luce, non dall'alfa: coi preset del gioco la SubViewport può uscire senza trasparenza
 			lei_specchio = smoothstep(0.004, 0.05, max(dd.r, max(dd.g, dd.b))) * min(doppio * 6.0, 1.0);
 			lei_colore = dd.rgb * doppio;

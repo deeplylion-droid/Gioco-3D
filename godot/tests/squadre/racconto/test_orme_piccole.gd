@@ -39,5 +39,14 @@ func _run() -> void:
 					print("    fuori: ", c.snappedf(0.01), " ", "niente" if h.is_empty() else "%.3f %s" % [h.position.y, String((h.collider as Node).get_path()).right(40)])
 		print("  %s: %d orme, %d punti fuori" % [z.get_path(), orme.size(), storte])
 		male += storte
+		# che luce c'è: una lampada radente vicina, o le orme non si leggono
+		for l: Light3D in get_tree().current_scene.find_children("*", "Light3D", true, false):
+			if l is DirectionalLight3D or orme.is_empty():
+				continue
+			var vicina := INF
+			for d: Decal in orme:
+				vicina = minf(vicina, l.global_position.distance_to(d.global_position))
+			if vicina < 6.0 and l.light_energy > 0.0:
+				print("    luce %s a %.1f m, energia %.2f, portata %.1f, accesa %s, %s" % [String(l.get_path()).right(60), vicina, l.light_energy, l.get_param(Light3D.PARAM_RANGE), l.is_visible_in_tree(), l.global_position.snappedf(0.1)])
 	print("test_orme_piccole: ", "OK" if male == 0 else "%d NO" % male)
 	get_tree().quit(1 if male else 0)

@@ -1,4 +1,4 @@
-class_name QuadroAppello
+class_name QuadroAppelloRacconto
 extends Node3D
 ## L'appello, nella stazione (racconto.md, 11): una lamiera smaltata 1,6 x 0,9 m, una scialuppa dipinta e otto tondini coi
 ## contrassegni, nell'ordine di Contrassegni.ID. Quando torna la corrente, per tre secondi: sette rosse, una verde. Poi basta.
@@ -15,8 +15,8 @@ var _luci: Array[StandardMaterial3D] = []
 var _fatto := false
 
 
-static func nuovo() -> QuadroAppello:
-	var q := QuadroAppello.new()
+static func nuovo() -> QuadroAppelloRacconto:
+	var q := QuadroAppelloRacconto.new()
 	q.name = "QuadroAppello"
 	return q
 

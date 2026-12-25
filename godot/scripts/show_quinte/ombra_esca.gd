@@ -13,7 +13,7 @@ signal segno_raggiunto(i: int)
 signal tradita
 signal sul_palco
 
-enum Stato { FERMO, DUE_OMBRE, INVITO, SEGNO, CALA, BUIO, SFILATA, TRADIMENTO, PALCO, FINITO }
+enum Stato { FERMO, DUE_OMBRE, INVITO, SEGNO, CALA, BUIO, SFILATA, TRADIMENTO, PALCO, FINITO, RUBATA }
 
 const SEGNI := [0.75, 4.83, 8.23]       ## metri lungo la passerella
 const QUARTO := 12.8
@@ -32,6 +32,8 @@ const PALCO := Vector3(-0.4, 0, -1.15)
 @export var letale := true
 @export var esca := true
 @export var sfilata := true
+## La prima volta sul segno B lei si prende la tua ombra (una volta per partita). Falso: il segno B è come gli altri.
+@export var ruba := true
 
 var teatro: TeatroOmbre
 var faro: Seguipersona
@@ -49,6 +51,8 @@ var _chiamata := false
 var _tornato := false
 var _inceppo := -1.0
 var _aiuto := 0.0
+var _davanti: Marker3D
+var _rubata := RubaOmbra.new()
 var _nastri: Array[MeshInstance3D] = []
 var _mat_nastro: ShaderMaterial
 
@@ -86,6 +90,11 @@ func prepara(t: TeatroOmbre) -> void:
 		acqua.add_child(m)
 		punti.append(m)
 	acqua.punti_uscita = punti
+	# (fra il segno B e il telo, fuori portata: da qui esce quando ti ha rubato l'ombra, contro la stoffa accesa)
+	_davanti = Marker3D.new()
+	_davanti.name = "UscitaDavanti"
+	_davanti.position = Vector3(1.7, TeatroOmbre.PELO - 0.88, 1.5)
+	acqua.add_child(_davanti)
 	var da := Marker3D.new()
 	da.name = "DalCanale"
 	da.position = Vector3(0, TeatroOmbre.PELO - 0.9, -4.0)
@@ -129,6 +138,8 @@ func punto_segno(i: int) -> Vector3:
 
 ## Comincia: [param da] 0 dal segno A (dopo lo spettacolo), 2 dal segno C, 3 dal palco.
 func comincia(da := 0) -> void:
+	if stato == Stato.RUBATA:
+		_rubata.smetti(self)
 	segno = clampi(da, 0, 3)
 	if segno >= 3:
 		_vai(Stato.PALCO)
@@ -224,7 +235,7 @@ func _physics_process(delta: float) -> void:
 	corpo.visible = dentro
 	if dentro:
 		corpo.segui(p, delta)
-	acqua.letale = letale and (stato == Stato.TRADIMENTO or segno > 0)
+	acqua.letale = letale and stato != Stato.RUBATA and (stato == Stato.TRADIMENTO or segno > 0)
 	corpo.tende = 1.0 if stato == Stato.SFILATA else 0.0
 	match stato:
 		Stato.DUE_OMBRE:
@@ -260,7 +271,10 @@ func _physics_process(delta: float) -> void:
 				_salvo()
 		Stato.PALCO:
 			faro.punta(_mira(p.global_position))
-	if lei.presenza > 0.02 or lei.preme > 0.0:
+		Stato.RUBATA:
+			if _rubata.passo(self, p, _t, delta):
+				_arrivato(p)
+	if stato != Stato.RUBATA and (lei.presenza > 0.02 or lei.preme > 0.0):
 		teatro.telo.premi(lei.pressioni())
 
 
@@ -272,6 +286,10 @@ func _arrivato(p: Player) -> void:
 	_chiamata = false
 	Regista.progresso(StringName("ombra_segno_%d" % segno))
 	segno_raggiunto.emit(segno)
+	if ruba and segno == 1 and not Regista.visto(RubaOmbra.NOME):
+		_rubata.comincia(self)
+		_vai(Stato.RUBATA)
+		return
 	var x := x_ombra(p.global_position)
 	# lei sta sempre a sinistra della tua ombra, dalla parte dove andrete: ti tocca con la sinistra
 	lei.vieni((x - 1.0) / LeiOmbra.ingrandisce(), 0.9)
