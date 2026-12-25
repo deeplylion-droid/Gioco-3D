@@ -101,6 +101,10 @@ const ARREDO_CORRIDOIO := preload("res://assets/ambienti_tecnici/corridoio_fiume
 ## Falso: le stanze si caricano subito in _ready e restano sempre, come prima (strumenti e test che le vogliono
 ## sempre). Lo stesso con Engine.set_meta(&"risalita_subito", true).
 @export var a_richiesta := true
+## Il deposito dei premi sotto il magazzino (0.8.0): il furto della tessera, lo scivolo, il montacarichi. Falso: il lettore
+## torna com'era e il muro del magazzino resta chiuso.
+static var deposito_attivo := true
+var deposito: DepositoARichiesta
 var fiume: Node3D
 var infermeria: Node3D
 var pozze: Node3D
@@ -172,10 +176,14 @@ func _ready() -> void:
 	# (il giocatore qui non c'è ancora: viene dopo nella sala)
 	if Engine.has_meta(&"risalita_subito"):
 		a_richiesta = false
+	if deposito_attivo:
+		deposito = DepositoARichiesta.new()
+		deposito.name = "Deposito"
+		add_child(deposito)
 	var subito := not a_richiesta
 	if not subito and GameState.is_restoring():
 		var pos: Array = (GameState.snapshot.get("player", {}) as Dictionary).get("position", [])
-		subito = pos.size() == 3 and _vicino(Vector3(pos[0], pos[1], pos[2]))
+		subito = pos.size() == 3 and _vicino(Vector3(pos[0], pos[1], pos[2])) and not _nel_deposito(Vector3(pos[0], pos[1], pos[2]))
 	if subito:
 		_metti_stanze(load(SCENA_FIUME) as PackedScene, load(SCENA_INFERMERIA) as PackedScene, false)
 
@@ -1190,8 +1198,18 @@ func _vicino(p: Vector3) -> bool:
 ## Le stanze servono: col giocatore vicino, o dalla sala pompe al magazzino (gli ultimi checkpoint), o tornando
 ## indietro dopo.
 func _serve(p: Vector3) -> bool:
+	if _nel_deposito(p):
+		return false
+	# (tornati su con la tessera: solo se si torna indietro davvero)
+	if deposito and deposito.tessera.stato == TesseraRubata.Stato.RIPRESA and fiume == null:
+		return _vicino(p)
 	var ordine := int(GameState.snapshot.get("order", -1))
 	return _vicino(p) or (ordine >= ORDINE_DA and (ordine < ORDINE_A or _distanza(p) < RITORNO))
+
+
+## Il giocatore è nel deposito, che sta fra le zone delle stanze ma non le vede: le stanze si possono togliere.
+func _nel_deposito(p: Vector3) -> bool:
+	return deposito != null and DepositoARichiesta.dentro(p)
 
 
 func _process(_delta: float) -> void:
@@ -1209,7 +1227,7 @@ func _process(_delta: float) -> void:
 				_urgente()
 			elif not _in_caricamento and _fiume_nuovo == null:
 				_richiedi_tutto()
-		elif fiume and not serve and _distanza(pos) > LONTANO:
+		elif fiume and not serve and (_distanza(pos) > LONTANO or _nel_deposito(pos)):
 			_togli_stanze()
 		if _in_caricamento:
 			_controlla_thread()
