@@ -155,14 +155,11 @@ vec3 lente(vec2 uv0, vec2 px, vec2 frag) {
 	if (retina_forza > 0.0) {
 		float sf = 1.0 + retina_eta * 0.7;
 		vec2 r = vec2(1.0 / 320.0, 1.0 / 180.0) * sf;
-		float v = 0.0;
-		for (int y = -1; y <= 1; y++) {
-			for (int x = -1; x <= 1; x++) {
-				v += dot(textureLod(retina, uv0 + vec2(float(x), float(y)) * r, 0.6).rgb, LUMA);
-			}
-		}
+		float v = dot(textureLod(retina, uv0, 1.2).rgb, LUMA);
+		v += dot(textureLod(retina, uv0 + r * vec2(1.0, 0.7), 1.2).rgb, LUMA) + dot(textureLod(retina, uv0 - r * vec2(1.0, 0.7), 1.2).rgb, LUMA);
+		v += dot(textureLod(retina, uv0 + r * vec2(-0.7, 1.0), 1.2).rgb, LUMA) + dot(textureLod(retina, uv0 - r * vec2(-0.7, 1.0), 1.2).rgb, LUMA);
 		float retina_media = max(dot(textureLod(retina, vec2(0.5), 8.0).rgb, LUMA), 0.01);   // la luce media di quel fotogramma
-		float segno = smoothstep(retina_media * 0.75, retina_media * 2.6, v / 9.0);
+		float segno = smoothstep(retina_media * 0.75, retina_media * 2.6, v / 5.0);
 		float pos = exp(-retina_eta / 0.55);
 		float neg = smoothstep(0.35, 1.0, retina_eta) * exp(-max(retina_eta - 1.0, 0.0) / 0.9);
 		c += (vec3(0.62, 0.66, 0.50) * pos * 0.34 + vec3(0.16, 0.30, 0.22) * neg * 0.30) * segno * retina_forza * (1.0 - dot(c, LUMA));

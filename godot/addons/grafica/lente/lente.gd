@@ -58,6 +58,10 @@ class Voce:
 	var passo := INF
 	var posto := 1.0
 
+## Al preset basso: senza [constant SOLO_RICCHI].
+var povera := false
+const SOLO_RICCHI: Array[StringName] = [&"lati", &"retina"]
+
 var _voci := {}
 var _rett: ColorRect
 var _asciutta: ShaderMaterial
@@ -216,7 +220,7 @@ func _voce(k: StringName) -> Voce:
 
 func _vuoi(k: StringName, quanto_vuole: float, secondi: float) -> void:
 	var v := _voce(k)
-	v.vuole = clampf(quanto_vuole, 0.0, 1.0)
+	v.vuole = 0.0 if povera and k in SOLO_RICCHI else clampf(quanto_vuole, 0.0, 1.0)
 	if secondi <= 0.0:
 		v.passo = INF
 		v.ora = v.vuole

@@ -83,10 +83,10 @@ const PREDEFINITI := {
 }
 
 const PRESET := {
-	"basso": {"scala_rendering": 0.67, "upscaler": 1, "nitidezza_fsr": 0.3, "antialiasing": 2,
+	"basso": {"scala_rendering": 0.67, "upscaler": 1, "nitidezza_fsr": 0.9, "antialiasing": 2,
 		"ombre": 0, "gi": 0, "nebbia": 0, "ssr": 0, "ssao": 0, "ssil": 0,
 		"qualita_texture": 0, "particelle": 0},
-	"medio": {"scala_rendering": 0.85, "upscaler": 1, "nitidezza_fsr": 0.25, "antialiasing": 2,
+	"medio": {"scala_rendering": 0.85, "upscaler": 1, "nitidezza_fsr": 0.7, "antialiasing": 2,
 		"ombre": 2, "gi": 0, "nebbia": 1, "ssr": 1, "ssao": 2, "ssil": 0,
 		"qualita_texture": 1, "particelle": 1},
 	"alto": {"scala_rendering": 1.0, "upscaler": 0, "nitidezza_fsr": 0.2, "antialiasing": 2,
@@ -290,8 +290,6 @@ func _applica_chiave(chiave: String) -> void:
 	match chiave:
 		"modalita_finestra", "risoluzione", "vsync", "limite_fps":
 			_applica_finestra()
-		"scala_rendering", "upscaler", "nitidezza_fsr", "antialiasing", "qualita_texture":
-			_applica_viewport()
 		"ombre":
 			_applica_ombre()
 		"gi":
@@ -300,6 +298,9 @@ func _applica_chiave(chiave: String) -> void:
 		"particelle":
 			_applica_particelle()
 		"grana", "vignetta", "aberrazione", "gocce_occhi":
+			_applica_post()
+		"scala_rendering", "upscaler", "nitidezza_fsr", "antialiasing", "qualita_texture":
+			_applica_viewport()
 			_applica_post()
 		"luminosita", "color_grading":
 			_applica_environment()
@@ -543,9 +544,13 @@ func _applica_post() -> void:
 	m.set_shader_parameter("grana", 1.0 if valori["grana"] else 0.0)
 	m.set_shader_parameter("vignetta", 1.0 if valori["vignetta"] else 0.0)
 	m.set_shader_parameter("aberrazione", 1.0 if valori["aberrazione"] else 0.0)
-	lente.imposta(Lente.BORDI * Preferenze.parte(&"bordi") if valori["vignetta"] else 0.0, Lente.NITIDEZZA,
+	# (con l'FSR la nitidezza la mette già lui: due insieme facevano aloni attorno ai bordi e grana nel buio)
+	lente.imposta(Lente.BORDI * Preferenze.parte(&"bordi") if valori["vignetta"] else 0.0,
+			Lente.NITIDEZZA if int(valori["upscaler"]) == 0 else 0.0,
 			1.0 if lut_viva.usata() else float(valori["luminosita"]),
 			1.0 if valori["grana"] else 0.0, 1.0 if valori["aberrazione"] else 0.0)
+	# (al preset basso niente fuoco perso ai lati e niente retina: la lente resta quasi sempre asciutta)
+	lente.povera = int(valori["particelle"]) == 0
 	_gocce.massimo = ceili((GocceOcchi.N_BASSO if int(valori["particelle"]) == 0 else GocceOcchi.N) * Preferenze.parte(&"gocce"))
 	if not valori["gocce_occhi"]:
 		GocceOcchi.asciuga()

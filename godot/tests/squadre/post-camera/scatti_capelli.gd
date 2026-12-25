@@ -43,7 +43,7 @@ func _run() -> void:
 	for mi: MeshInstance3D in lei.find_children("*", "MeshInstance3D", true, false):
 		for i in mi.mesh.get_surface_count() if mi.mesh else 0:
 			var m := mi.get_active_material(i) as ShaderMaterial
-			if m and m.shader and m.shader.resource_path.contains("capelli") and not capelli.has(m):
+			if m and m.shader and (m.shader.resource_path.contains("capelli") or m.shader.resource_path.contains("pelle")) and not capelli.has(m):
 				capelli.append(m)
 	print("materiali dei capelli: ", capelli.size())
 	get_tree().paused = true
