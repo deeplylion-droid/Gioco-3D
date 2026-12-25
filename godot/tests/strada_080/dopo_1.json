@@ -13,7 +13,7 @@
 			"gesto_usa": true,
 			"invito_fiocco": 1,
 			"invito_prendere": 1,
-			"partita": "1798180110"
+			"partita": "1798183681"
 		},
 		"/root/Lei": {
 			"cervello": {
@@ -44,8 +44,8 @@
 				"letale": false,
 				"modo": "",
 				"posto": "",
-				"rng": "-5207579029284150466",
-				"seme": "3370015708",
+				"rng": "-2458023903639134073",
+				"seme": "1035928553",
 				"sole_viste": {},
 				"stato": 0,
 				"strada": [],
@@ -85,7 +85,7 @@
 				"traversata": 84.8333333333298
 			},
 			"progressi": {},
-			"seme": 728365648,
+			"seme": 956612791,
 			"tempo": 147.70000000001,
 			"visti": {
 				"cam3": 109.049999999995,
@@ -165,7 +165,7 @@
 		},
 		"Interni/CorridoioVivo": {
 			"fatte": 1,
-			"papera": 4.91584014892578
+			"papera": 5.17470026016235
 		},
 		"Interni/DocceNote": {
 			"fatto": false,
@@ -189,7 +189,7 @@
 			"mare": false
 		},
 		"Interni/PorteMare": {
-			"respiri": 13,
+			"respiri": 12,
 			"stato": 0
 		},
 		"Interni/Regalo": {
@@ -217,6 +217,46 @@
 		},
 		"Interni/VaschettaLuce": {
 			"spenta": true
+		},
+		"LuciSala/RegiaDellaSala/Lumino30": {
+			"acceso": true,
+			"cerotto": false,
+			"spenta_da_te": false
+		},
+		"LuciSala/RegiaDellaSala/Lumino31": {
+			"acceso": true,
+			"cerotto": false,
+			"spenta_da_te": false
+		},
+		"LuciSala/RegiaDellaSala/Lumino32": {
+			"acceso": true,
+			"cerotto": false,
+			"spenta_da_te": false
+		},
+		"LuciSala/RegiaDellaSala/Lumino33": {
+			"acceso": true,
+			"cerotto": false,
+			"spenta_da_te": false
+		},
+		"LuciSala/RegiaDellaSala/Lumino34": {
+			"acceso": true,
+			"cerotto": false,
+			"spenta_da_te": false
+		},
+		"LuciSala/RegiaDellaSala/Lumino35": {
+			"acceso": true,
+			"cerotto": false,
+			"spenta_da_te": false
+		},
+		"LuciSala/RegiaDellaSala/Lumino36": {
+			"acceso": true,
+			"cerotto": false,
+			"spenta_da_te": false
+		},
+		"LuciSala/RegiaDellaSala/Lumino37": {
+			"acceso": true,
+			"cerotto": false,
+			"spenta_da_te": false
 		},
 		"Piscina/EnigmaGiocattoli": {
 			"giu": [
@@ -1739,6 +1779,9 @@
 		"Risalita/ObloPersonale": {
 			"finito": false
 		},
+		"Risalita/ObloPersonale/LeiTiRifa": {
+			"finita": false
+		},
 		"Risalita/ObloServizio": {
 			"finito": false
 		},
@@ -1791,6 +1834,16 @@
 			"latched": false,
 			"open": 0.0
 		},
+		"Tecnici/LuciTecnici/Lumino00": {
+			"acceso": false,
+			"cerotto": false,
+			"spenta_da_te": false
+		},
+		"Tecnici/LuciTecnici/Lumino02": {
+			"acceso": false,
+			"cerotto": false,
+			"spenta_da_te": false
+		},
 		"Tecnici/PassiSullaGriglia": {
 			"fatti": true
 		},
@@ -1833,6 +1886,6 @@
 	],
 	"scene": "res://scenes/sala_principale.tscn",
 	"tempo_gioco": 147.70000000001,
-	"time": 1798180194.84909,
+	"time": 1798183762.75938,
 	"version": 2
 }

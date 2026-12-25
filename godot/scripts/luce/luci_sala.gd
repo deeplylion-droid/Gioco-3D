@@ -13,7 +13,8 @@ const ROSSE_VIVE := [38, 39, 48, 45, 36]
 ## Le luci che in sala costavano senza vedersi: i fari e il controluce della statua che non c'è più, una calda sul muro ovest.
 const INUTILI := [&"luce_faro_0", &"luce_faro_1", &"luce_calda_2"]
 ## Le ombre che non si notano: queste luci stanno contro un muro e davanti non hanno niente.
-const SENZA_OMBRA := [&"luce_neon_02", &"luce_neon_22", &"luce_emergenza_36", &"luce_emergenza_45", &"luce_area_bimbi"]
+## (il neon 02, a ovest, l'ombra la tiene: senza, la sua luce attraversa il tubo che corre sotto e lava tutta la parete)
+const SENZA_OMBRA := [&"luce_neon_22", &"luce_emergenza_36", &"luce_emergenza_45", &"luce_area_bimbi"]
 ## Le rosse basse del blackout: dove (a 30 cm da terra) e verso dove guardano; dietro la cosa che diventa sagoma.
 const BASSE := [
 	# (guarda via da chi entra: verso di lui passava attraverso le pareti della vasca)

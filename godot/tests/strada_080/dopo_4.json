@@ -5,7 +5,7 @@
 	"morti_totali": 0,
 	"objects": {
 		"/root/Game/Interfaccia": {
-			"aiuto_aspira": 2,
+			"aiuto_aspira": 1.0,
 			"aiuto_corri": 2.0,
 			"aiuto_spruzza": 2.0,
 			"gesto_abbassati": true,
@@ -30,19 +30,19 @@
 		"/root/Lei": {
 			"cervello": {
 				"_finta_prima": false,
-				"_libera_da": 1134.81666666662,
+				"_libera_da": 1106.46666666665,
 				"_non_vista": 0.0,
-				"_riprova": -65.8333333333334,
+				"_riprova": -37.1333333333334,
 				"_rumore_prima": [
-					-8.37050533294678,
-					0.419786691665649,
-					-18.3219108581543
+					-8.38010215759277,
+					0.413220018148422,
+					-18.3130359649658
 				],
-				"_rumore_prima_t": 1068.55000000001,
-				"_rumore_t": 1070.65000000001,
+				"_rumore_prima_t": 1069.01666666668,
+				"_rumore_t": 1071.00000000001,
 				"_ultima_fine": "",
 				"_ultimo_senso": "",
-				"attenzione": 0.0000752071570471066,
+				"attenzione": 0.00269199528145852,
 				"bersaglio": "",
 				"carta": {},
 				"crede": [
@@ -65,14 +65,14 @@
 				"sole_viste": {},
 				"stato": 0,
 				"strada": [],
-				"t": 144.783333333331,
-				"tempo": 1134.81666666662,
+				"t": 116.433333333331,
+				"tempo": 1106.46666666665,
 				"ultima_attenzione": 218.983333333336,
 				"ultima_presa": -1000.0,
 				"ultima_sola": -1000.0,
 				"ultima_uscita": -1000.0,
-				"ultimo_rumore": 1070.65000000001,
-				"ultimo_segno": 1004.81666666662,
+				"ultimo_rumore": 1071.00000000001,
+				"ultimo_segno": 976.466666666647,
 				"umore": 1,
 				"varianti": {}
 			},
@@ -98,7 +98,7 @@
 			"cerotti": 0,
 			"mente": {
 				"famiglia": "",
-				"tempo": 1134.81666666662,
+				"tempo": 1106.46666666665,
 				"ultimo_colpo": 980.933333333385
 			},
 			"meraviglie": {
@@ -120,7 +120,7 @@
 				"sipario_bagnato": 700.849999999691
 			},
 			"seme": 293123607,
-			"tempo": 1134.9999999993,
+			"tempo": 1106.68333333266,
 			"visti": {
 				"cam3": 111.233333333328,
 				"fiume_scatolone": 336.683333333356,
@@ -227,7 +227,7 @@
 				17.8715858459473,
 				0.0,
 				-20.4670143127441,
-				33.4608127360414
+				86.1744204821139
 			]
 		},
 		"Gioco/LeiSbuca": {
@@ -245,6 +245,46 @@
 			"fatta": true
 		},
 		"Interni/MedusinaVaschetta": {},
+		"LuciSala/RegiaDellaSala/Lumino30": {
+			"acceso": true,
+			"cerotto": false,
+			"spenta_da_te": false
+		},
+		"LuciSala/RegiaDellaSala/Lumino31": {
+			"acceso": true,
+			"cerotto": false,
+			"spenta_da_te": false
+		},
+		"LuciSala/RegiaDellaSala/Lumino32": {
+			"acceso": true,
+			"cerotto": false,
+			"spenta_da_te": false
+		},
+		"LuciSala/RegiaDellaSala/Lumino33": {
+			"acceso": true,
+			"cerotto": false,
+			"spenta_da_te": false
+		},
+		"LuciSala/RegiaDellaSala/Lumino34": {
+			"acceso": true,
+			"cerotto": false,
+			"spenta_da_te": false
+		},
+		"LuciSala/RegiaDellaSala/Lumino35": {
+			"acceso": true,
+			"cerotto": false,
+			"spenta_da_te": false
+		},
+		"LuciSala/RegiaDellaSala/Lumino36": {
+			"acceso": true,
+			"cerotto": false,
+			"spenta_da_te": false
+		},
+		"LuciSala/RegiaDellaSala/Lumino37": {
+			"acceso": true,
+			"cerotto": false,
+			"spenta_da_te": false
+		},
 		"Piscina/EnigmaGiocattoli": {
 			"giu": [
 				true,
@@ -1892,6 +1932,9 @@
 		"Risalita/ObloPersonale": {
 			"finito": false
 		},
+		"Risalita/ObloPersonale/LeiTiRifa": {
+			"finita": false
+		},
 		"Risalita/ObloServizio": {
 			"finito": true
 		},
@@ -2055,6 +2098,10 @@
 		"SalaTorre/33_racconto_treccia": {
 			"via": false
 		},
+		"SalaTorre/Mastello": {
+			"fill": 0.910555555555556,
+			"mix": {}
+		},
 		"SalaTorre/ObloLei": {
 			"finito": false
 		},
@@ -2077,7 +2124,7 @@
 			"mix": {}
 		},
 		"Vasche/VascaBimbi2": {
-			"fill": 0.796865622519776,
+			"fill": 0.743501282322215,
 			"mix": {}
 		}
 	},
@@ -2103,7 +2150,7 @@
 		"Risalita/Deposito/Zona/Stanza/Covo/Cassetta/TesseraRitrovata"
 	],
 	"scene": "res://scenes/sala_principale.tscn",
-	"tempo_gioco": 1134.9999999993,
-	"time": 1798179253.58721,
+	"tempo_gioco": 1106.68333333266,
+	"time": 1798184236.24886,
 	"version": 2
 }

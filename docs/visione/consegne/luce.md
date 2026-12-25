@@ -82,3 +82,26 @@ abbassa con `Grafica.forza_senza_sagoma(luce, media)`. Prova: `tests/squadre/luc
 
 `FinestraTempesta` usa una sagoma ma non è in nessuna scena. **Aperto:** `ReteMedusina` è senza ombra a tutti i preset, quindi anche all'alto la sua rete sul
 soffitto non dovrebbe vedersi: lì non è toccata, per non cambiare un interno già approvato senza guardarlo.
+
+## 0.8.1, la parete ovest della sala
+**Causa:** `luce_neon_02` (−19,7; 3,9; 12) era senza ombra. L'avevo tolta io coi tagli della 0.8.0 (`LuciSalaRegia.SENZA_OMBRA`): senza, la sua luce attraversa il
+tubo che corre 60 cm sotto e lava tutta la parete. **Corretto:** ha di nuovo l'ombra, nient'altro. Ombre accese nel banco: da 8 a 9.
+Foglio: `docs/visione/scatti/luce/081_parete_ovest.jpg`. Media lineare per mille della stessa fetta, camere speculari a 7 m, z 11 / 1 / −7.
+
+| Fattore | Ovest | Est | Esito |
+|---|---|---|---|
+| tutto, prima | 28,5 / 3,5 / 2,7 | 1,0 / 8,5 / 6,1 | la differenza è a z 11 |
+| la stessa lampada di prova davanti alle due pareti, senza rimbalzo | 18,1 / 17,4 / 18,1 | 18,3 / 18,3 / 19,8 | uguali: materiale, UV e nebbia esclusi |
+| idem, senza le sonde di riflesso | 18,1 / 17,4 / 18,1 | 18,3 / 18,3 / 19,7 | sonde escluse |
+| idem, col rimbalzo | 31,8 / 32,9 / 33,3 | 45,2 / 33,7 / 35,2 | non schiarisce l'ovest (a est, z 11, c'è la luna che respira) |
+| solo `luce_neon_02`, senza ombra / con | 18,1 / 7,7 | | **è lei** |
+| tutto, dopo | 16,9 / 3,5 / 2,7 | 1,0 / 8,5 / 6,1 | cambia solo quella fetta |
+
+**Al buio non c'è un difetto.** L'ovest è più chiaro per la strada: tolta `RossaBassa2`, a z 1 le pareti danno 2,56 e 2,66. Neon e correzione lì non contano.
+**A luci accese l'ovest resta più chiaro a z 11**: lì vivono un neon e una rossa, a est di fronte nessuno. È la scelta delle lampade vive, non un errore.
+**Non spiegato:** il salto che la squadra materiali vide col commit 8aede694, prima di questi tagli, attorno a `luce_neon_04`. Quel neon oggi è spento e i GLB
+di allora non li ho riprovati; il meccanismo (la luce che passa o no dal tubo) è lo stesso che misuro oggi: senza ombra 16,7, con l'ombra 7,2.
+
+**L'anellino chiaro sul cordone** (catasta di sdrai, `OrdineSala._cordone`): ogni giro cominciava e finiva su un punto dello spigolo ovest, con due tappi e due
+direzioni diverse. Ora si chiude a metà del tratto dritto più lungo, dietro, senza tappi. **Non confermato a occhio:** nei miei due scatti ravvicinati
+l'anellino non si vedeva nemmeno prima. Il cordone tocca ancora la catasta (`squadre/sala/misura_cordone`).

@@ -14,6 +14,12 @@ script. `test_lingua`: 134 cinque volte su cinque; tolta la riga, pulito; rimess
 **2. La 0.7.0: causa non trovata.** Si vede in «posizionamento, parte 2», in `test_uscita`, e due volte in «Primo uso degli
 effetti», che gira col renderer vero: quindi non si può dire che sia solo il renderer finto.
 
+**Aggiunta del 25 dicembre (coordinatore).** Il bug del renderer finto è scritto nel sorgente di Godot 4.7.2: `RID_Owner` senza protezione
+fra i thread (`crash_renderer_finto.md`). Una lista libera rotta rovina il mucchio della memoria, e l'abort arriva dove capita, anche alla
+chiusura: è la spiegazione più semplice di tutti i 134 senza schermo, ma non dei due visti con Vulkan. Adesso l'involucro della CI li
+riconosce in ogni prova senza schermo già finita verde (`PROVA FINITA: verde`, `tests/run.gd`): la chiave `crollo_in_chiusura` qui sotto
+resta e non serve più aggiungerla ad altri test.
+
 ### Come si riproduce
 
 La sala portata allo stato «forme_accese» di `controllo_posizionamento.gd` e chiusa subito, senza fare i controlli: 19 secondi.

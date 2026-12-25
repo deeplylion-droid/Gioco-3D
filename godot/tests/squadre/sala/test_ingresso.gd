@@ -21,6 +21,16 @@ func check(ok: bool, cosa: String) -> void:
 	print("  ok  " if ok else "  FALLITO  ", cosa)
 
 
+## Il posto di [param n] nella scena [param radice], che non è nell'albero.
+func _dove(n: Node, radice: Node) -> Vector3:
+	var t := Transform3D.IDENTITY
+	while n and n != radice:
+		if n is Node3D:
+			t = (n as Node3D).transform * t
+		n = n.get_parent()
+	return ((radice as Node3D).transform * t if radice is Node3D else t).origin
+
+
 func _run() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	Game.pause_on_focus_loss = false
@@ -67,8 +77,20 @@ func _run() -> void:
 		var suo := String(intera.get_path_to(n.owner)) if n.owner else "-"
 		if qui and qui.owner and suo != "-" and String(l.get_path_to(qui.owner)) != suo or qui and qui.owner == null and suo != "-":
 			persi.append("%s (%s)" % [intera.get_path_to(n), suo])
+	# (le Polaroid dove le mette la scena: si appoggiano a quello che hanno sotto, e la sala a pezzi deve già averlo)
+	var foto := {}
+	for n: Node in intera.find_children("*", "Area3D", true, false):
+		if n is PolaroidPhoto and (n as PolaroidPhoto).snap_to_surface:
+			foto[intera.get_path_to(n)] = _dove(n, intera)
 	intera.free()
 	check(persi.is_empty(), "ogni nodo ha il proprietario di prima (%d no: %s)" % [persi.size(), persi.slice(0, 4)])
+	var spostate := []
+	for via: NodePath in foto:
+		var qui := l.get_node_or_null(via) as Node3D
+		var d := qui.global_position.distance_to(foto[via]) if qui else INF
+		if d > 0.05:
+			spostate.append("%s di %.2f m" % [via, d])
+	check(not foto.is_empty() and spostate.is_empty(), "le %d Polaroid della sala stanno al loro posto (spostate: %s)" % [foto.size(), spostate])
 	var p := GameState.player
 	for i in 4000:
 		if p.input_enabled:

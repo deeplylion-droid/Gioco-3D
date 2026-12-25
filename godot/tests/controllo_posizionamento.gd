@@ -68,6 +68,9 @@ const ZONE := [
 	# come quando ci arriva (enigmi non risolti) e dopo (risolti)
 	{"scena": "res://scenes/sala_principale.tscn", "zona": "risalita", "stato": "risalita_arrivo", "parti": ["Risalita"]},
 	{"scena": "res://scenes/sala_principale.tscn", "zona": "risalita", "stato": "risalita_dopo", "parti": ["Risalita"]},
+	# il magazzino dopo la serranda (0.8.0): il deposito dei premi non c'è più, davanti ai due vani le serrandine calate
+	{"scena": "res://scenes/sala_principale.tscn", "zona": "risalita", "stato": "magazzino_chiuso",
+			"parti": ["Tecnici/Ambienti/Raccordo/VaniChiusi"]},
 	# infermeria (0.8.0): la sedia vuota col biglietto e il quadretto (TurnoInfermeria), e il risveglio sul lettino con le
 	# seggioline intorno, l'orsetto seduto e la tenda scostata (RicoveroInfermeria)
 	{"scena": "res://scenes/sala_principale.tscn", "zona": "risalita", "stato": "infermeria_turno", "parti": ["Risalita/Infermeria"]},
@@ -542,6 +545,16 @@ func _prepara(stato: String) -> void:
 			_mostra_risalita()
 			for i in 10:
 				await get_tree().physics_frame
+			return
+		"magazzino_chiuso":
+			var dep := _radice.get_node_or_null(^"Risalita/Deposito") as DepositoARichiesta
+			check(dep != null, "c'è il deposito dei premi, da togliere")
+			if dep:
+				if dep._radice:
+					dep._togli()
+				for i in 20:
+					await get_tree().physics_frame
+				check(is_instance_valid(dep._chiusure) and dep._chiusure.visible, "davanti ai due vani ci sono le serrandine")
 			return
 		"torre_oblo":
 			# lei dietro il vetro della torre, ferma nella posa dopo 2 s (come risalita_oblo)

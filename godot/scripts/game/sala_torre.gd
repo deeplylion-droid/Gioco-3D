@@ -1864,6 +1864,9 @@ func _catena(radice: Node3D, fondo: Vector3) -> void:
 			sf.height = 0.16
 			bulbo.mesh = sf
 			bulbo.material_override = _emissivo(CALDO, 9.0)
+			# (accesa, non fa ombra alla luce del suo grappolo: a 35 cm faceva sul muro est un disco nero di quasi 4 metri, che
+			# sembrava un buco; collaudo della 0.8.0)
+			bulbo.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 			radice.add_child(bulbo)
 			bulbo.global_position = Vector3(fondo.x + 1.2 + cos(a) * 0.35, y - 0.1 * k, fondo.z + sin(a) * 0.35)
 			# il braccetto dal cavo alla lampadina (senza, le lampadine galleggiavano intorno al cavo)

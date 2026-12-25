@@ -28,6 +28,16 @@ prova versione_diversa "--headless --script x" 134 1 0 "stesso indirizzo con un'
 prova errore "--headless --script x" 1 1 0 "un test fallito (uscita 1): nessun rilancio, stesso codice"
 prova ok "--headless --script x" 0 1 0 "un'esecuzione buona passa com'è"
 prova crash_sempre "--path x" 134 1 0 "senza --headless (Vulkan, export): passa diritto, nessun rilancio"
+prova memoria "--headless --script x" 0 2 1 "il mucchio della memoria rotto a metà: rilanciata una volta, la prova passa, un ::warning::"
+prova memoria_sempre "--headless --script x" 134 2 1 "il mucchio rotto due volte: un solo rilancio, poi resta rosso (134)"
+prova chiusura "--headless --script x" 0 1 1 "crollato chiudendosi a prova già verde: passa senza rilancio, un ::warning::"
+prova chiusura_11 "--headless --script x" 0 1 1 "lo stesso con un signal 11 (139)"
+prova verde_poi_1 "--headless --script x" 1 1 0 "la prova dice di aver fallito (uscita 1) dopo la riga verde: resta rossa"
+prova chiusura "--path x" 134 1 0 "crollato chiudendosi senza --headless (Vulkan): resta rosso"
+export VERSIONE=4.7.3.stable.official.abcdef012
+prova memoria "--headless --script x" 134 1 0 "il mucchio rotto con un'altra versione di Godot: nessun rilancio"
+prova chiusura "--headless --script x" 134 1 0 "crollato chiudendosi con un'altra versione di Godot: resta rosso"
+unset VERSIONE
 # stderr lungo: passa intero, nello stesso ordine, e resta stderr (stdout resta stdout)
 rm -f "$T/conta"
 MODO=stderr_lungo GODOT_BIN_DIR="$T" bash "$INV" --headless --script x > "$T/out" 2> "$T/err"; c=$?

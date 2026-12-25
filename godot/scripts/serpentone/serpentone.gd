@@ -108,6 +108,7 @@ static func materiali_campione() -> Array[Material]:
 		m.shader = load("res://shaders/serpentone/%s.gdshader" % n)
 		m.set_shader_parameter(&"rumore", load(DIR + "rumore.jpg"))
 		out.append(m)
+	out.append(TempestaTorre.ferro(false))
 	return out
 
 

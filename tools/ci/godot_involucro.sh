@@ -5,6 +5,11 @@
 # UNA volta e lo scrive con un ::warning::. Ogni altra esecuzione, ogni altro crollo e ogni altro errore restano come
 # sono, compreso il codice d'uscita. Perché e come si aggiorna: docs/tecnico/crash_renderer_finto.md
 # (decisione del coordinatore, 22 dicembre: firma legata alla versione, solo headless, un solo rilancio).
+# Dal 25 dicembre (coordinatore), sempre solo --headless e solo con questa versione di Godot, altri due casi dello stesso bug, che
+# rompe il mucchio della memoria e fa crollare dove capita:
+# - Godot crolla CHIUDENDOSI (134 o 139) quando la prova ha già scritto un risultato verde (la riga «PROVA FINITA: verde» di
+#   tests/run.gd): vale il risultato, con un ::warning::;
+# - la libreria C si accorge del mucchio rotto e ferma tutto («double free or corruption», «malloc(): ...»): un rilancio solo.
 set -u
 VERO="${GODOT_BIN_DIR:-$HOME/godot-bin}/godot"
 if [ ! -x "$VERO" ]; then
@@ -28,6 +33,8 @@ FIRMA_VERSIONE='Engine version: Godot Engine v4\.7\.2\.stable\.official \(ed1daf
 # dall'involucro): la firma non lo guarda.
 FIRMA_PUNTO='\[2\] 3e9207b \(main\+3a9207b\) - .*\[0x3e9207b\]|\[2\] 3e91384 \(main\+3a91384\) - .*\[0x3e91384\]'
 
+FIRMA_MEMORIA='double free or corruption|corrupted (size vs\. prev_size|double-linked list)|(malloc|free|realloc|munmap_chunk|malloc_consolidate)\(\): (invalid|corrupted|unaligned|unsorted|largebin|smallbin|mismatching|memory corruption)'
+
 DIR="$(mktemp -d)"
 trap 'rm -rf "$DIR"' EXIT
 
@@ -46,12 +53,27 @@ esegui() {
 	return "$codice"
 }
 
+crollato() { [ "$codice" -eq 134 ] || [ "$codice" -eq 139 ]; }
+questa_versione() { grep -Eq "$FIRMA_VERSIONE" "$DIR/uscita" || "$VERO" --version 2> /dev/null | grep -q '^4\.7\.2\.stable\.official\.ed1daf0bf'; }
+# La prova era già finita, verde: il crollo è nella chiusura.
+a_prova_finita() {
+	crollato && grep -q '^PROVA FINITA: verde' "$DIR/uscita" && questa_versione || return 1
+	echo "::warning title=Godot è crollato chiudendosi, a prova già verde::passo ${GITHUB_ACTION:-?} (godot $*): uscita $codice — vedi docs/tecnico/crash_renderer_finto.md"
+}
+
 esegui "$@"
 codice=$?
+a_prova_finita "$@" && exit 0
+riga=""
 if [ "$codice" -ne 0 ] && grep -Eq "$FIRMA_VERSIONE" "$DIR/uscita" && grep -Eq "$FIRMA_PUNTO" "$DIR/uscita"; then
 	riga="$(grep -Em1 "$FIRMA_PUNTO" "$DIR/uscita")"
+elif crollato && grep -Eq "$FIRMA_MEMORIA" "$DIR/uscita" && questa_versione; then
+	riga="$(grep -Em1 "$FIRMA_MEMORIA" "$DIR/uscita")"
+fi
+if [ -n "$riga" ]; then
 	echo "::warning title=Crash noto del renderer finto, rilancio una volta::passo ${GITHUB_ACTION:-?} (godot $*): $riga — vedi docs/tecnico/crash_renderer_finto.md"
 	esegui "$@"
 	codice=$?
+	a_prova_finita "$@" && exit 0
 fi
 exit "$codice"
