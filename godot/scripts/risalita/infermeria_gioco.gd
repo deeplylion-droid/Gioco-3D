@@ -1199,8 +1199,11 @@ func _checkpoint() -> void:
 	interruttore.powered_changed.connect(func(on: bool): if on: _porta_senza_colpo.call_deferred())
 	if interruttore.powered:
 		_apri_porta_nord(false, _gradi_adesso())
-	keycard.interacted.connect(_su_keycard)
-	radiografia.interacted.connect(func(_by): _raggiunto(1))
+	# (ripartendo con la keycard o la radiografia già prese quei nodi si sono già tolti, prima di arrivare qui)
+	if is_instance_valid(keycard):
+		keycard.interacted.connect(_su_keycard)
+	if is_instance_valid(radiografia):
+		radiografia.interacted.connect(func(_by): _raggiunto(1))
 	negatoscopio.radiografia_appoggiata.connect(func(): _raggiunto(2))
 
 
