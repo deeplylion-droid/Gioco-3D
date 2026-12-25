@@ -4,6 +4,9 @@ extends Node
 ## Viste: portone, su, giu, meta, fondo, vetro.
 
 const VISTE := {
+	"porta_occhi": [Vector3(21.2, 1.6, -15.0), Vector3(31.0, 0.6, -15.0)],
+	"porta_sx": [Vector3(22.6, 1.6, -15.0), Vector3(27.0, -0.6, -20.5)],
+	"porta_dx": [Vector3(22.6, 1.6, -15.0), Vector3(27.0, -0.6, -9.5)],
 	"portone": [Vector3(21.6, 1.6, -15.0), Vector3(31.0, -4.0, -15.0)],
 	"su": [Vector3(24.5, -1.2, -20.5), Vector3(31.5, 13.0, -14.0)],
 	"giu": [Vector3(26.9, 1.6, -21.0), Vector3(31.0, -18.0, -15.2)],
