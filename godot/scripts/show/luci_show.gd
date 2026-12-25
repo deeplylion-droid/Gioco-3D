@@ -256,6 +256,8 @@ func _fai_sipario() -> void:
 	t.rotation_degrees.z = 90
 	for x: float in [-8.0, 0.0, 8.0]:
 		PezziVasca.box(self, Vector3(0.05, 0.05, 0.64), Vector3(x, ReteShow.PELO + 7.5, -13.02), _ferro(), "StaffaSipario")
+		# (la trave del boccascena comincia a y 7,2: l'orecchia sale dal capo della staffa fin dentro)
+		PezziVasca.box(self, Vector3(0.05, 0.20, 0.05), Vector3(x, 7.175, -13.325), _ferro(), "OrecchiaSipario")
 
 
 ## Le luci calde dove lei non ti tocca: la porta, l'isola, il fondo del palco (giallo: riparo).

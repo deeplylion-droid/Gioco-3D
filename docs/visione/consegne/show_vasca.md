@@ -63,7 +63,7 @@ corridoio d'uscita). Spento: porta degli artisti chiusa, C3 aperta, com'era.
 ### Ritocchi prima del congelo (25 dicembre, 07:20 UTC)
 - Riverenza: il faro su di lei è sceso da 7,0 a 4,8; l'iride rosa si legge. Il suo cerchio sull'acqua scende con lui (è la stessa luce). Scatto: `riverenza_tribuna.jpg`.
 - Riflesso: quando lei è sott'acqua, o col solo mento sull'isola, lo specchio vedeva da sotto le parti sommerse, enormi e capovolte. Ora non ci entrano. Scatto: `isola_specchio.jpg`.
-- Appoggi in alto: le distanze del collaudo erano fra vertici. Misurati sulle superfici, staffe e ganci entrano nel sostegno di 2-5 cm; quelle del sipario erano a filo e ora entrano di 4. Prova: `tests/show/appoggi_alti.gd`.
+- Appoggi in alto: le distanze del collaudo erano fra vertici. Misurati sulle superfici, staffe e ganci entrano nel sostegno di 2-5 cm; quelle del sipario passavano sotto la trave: ora un'orecchia verticale ci entra di 4. Prova: `tests/show/appoggi_alti.gd`.
 - `test_show_vasca` 70 su 70, `test_show_montato` 24 su 24, posizionamento della vasca senza casi nuovi. Il controllo di `sala_principale` non è arrivato in fondo (fermato dopo 20 minuti).
 
 ### Scatti
