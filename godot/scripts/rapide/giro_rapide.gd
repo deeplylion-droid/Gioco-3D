@@ -53,6 +53,8 @@ var _fatti := {}
 var _lapilli: GPUParticles3D
 var _slacci: Interactable
 var _clic := 0
+var _lampada: Node3D
+var _luce_uscita: OmniLight3D
 var _ridotto := false
 var _entra := 0.0
 var _salta := 0.0
@@ -389,6 +391,20 @@ func _nastro_e_balcone() -> void:
 		o.position = lm.position + Vector3(0, -0.15, 0.35)
 		o.set_meta(&"risveglio_ignora", true)
 		add_child(o)
+	# la lampadina calda sopra l'uscita: si accende quando il nastro ti porta su, e da lì si legge tutta la terrazza
+	_lampada = LampadaMuro.monta(self, Vector3(0.05, 3.62 + 2.62, -7.08), Vector3(1, -0.3, 0))
+	_luce_uscita = OmniLight3D.new()
+	_luce_uscita.name = "LuceUscita"
+	_luce_uscita.light_color = Color(1.0, 0.66, 0.32)
+	_luce_uscita.light_energy = 2.6
+	_luce_uscita.omni_range = 9.5
+	_luce_uscita.omni_attenuation = 0.9
+	_luce_uscita.position = Vector3(0.55, 3.62 + 2.45, -7.08)
+	_luce_uscita.distance_fade_enabled = true
+	_luce_uscita.distance_fade_begin = 30.0
+	_luce_uscita.visible = false
+	_luce_uscita.set_meta(&"risveglio_ignora", true)
+	add_child(_luce_uscita)
 	# lo sbarco: dal nastro alla terrazza
 	var sb := BoxMesh.new()
 	sb.size = Vector3(5.7, 0.3, 3.4)
@@ -621,6 +637,7 @@ func metti(x: float) -> void:
 	if tt >= GALLEGGIA:
 		base = base * Basis(Vector3.RIGHT, -atan2(9.5, 22.1) * smoothstep(GALLEGGIA, GALLEGGIA + 1.0, tt) * (1.0 - smoothstep(SU - 1.0, SU, tt)))
 	gommone.transform = Transform3D(base, pos)
+	_luce_uscita.visible = tt > GALLEGGIA
 	_lei(tt, centro)
 	_cintura(tt)
 	_suoni(tt)
@@ -659,8 +676,8 @@ func _lei(x: float, centro: Vector3) -> void:
 	var q := x - TOCCA
 	var gt := gommone.global_transform
 	var fuori := gt.basis * Vector3(0, 0, 1)
-	var bordo_r := gt * Vector3(-0.30, 0.90, 1.16)
-	var bordo_l := gt * Vector3(0.34, 0.90, 1.16)
+	var bordo_r := gt * Vector3(-0.30, 0.872, 1.16)
+	var bordo_l := gt * Vector3(0.34, 0.872, 1.16)
 	# (a riposo le braccia seguono l'animazione)
 	var su := _k(q, -0.7, 0.05) * (1.0 - _k(q, SPINTA - TOCCA + 0.5, SPINTA - TOCCA + 1.3))
 	br.peso[&"R"] = su
@@ -673,13 +690,19 @@ func _lei(x: float, centro: Vector3) -> void:
 	# la sinistra di lei (la tua destra... è di fronte): la cintura del tuo posto; la destra: quella accanto
 	var pl := bordo_l.lerp(gt * Vector3(0.62, 0.78, 0.64), _k(q, 0.7, 1.1)).lerp(fib, _k(q, 1.1, 1.3))
 	pl = pl.lerp(gt * Vector3(0.34, 0.90, 0.95), _k(q, 3.55, 3.85)).lerp(bordo_l, _k(q, 4.5, 4.9))
-	br.porta(&"L", pl, (verso_te + Vector3.DOWN * 0.25 - gt.basis.x * 0.3), Vector3.DOWN * 0.8 - gt.basis.x * 0.6, 0.12 + 0.5 * _k(q, 1.0, 1.25) * (1.0 - _k(q, 3.5, 3.7)))
+	# quando le due fibbie si toccano le mani stanno ai due lati, coi polsi in fuori e le dita che si vengono incontro: mai una nell'altra
+	var ins := _k(q, 2.3, 2.85) * (1.0 - _k(q, 3.55, 3.85))
+	pl += gt.basis.x * 0.145 * ins
+	var dl := (verso_te + Vector3.DOWN * 0.25 - gt.basis.x * 0.3).lerp(verso_te * 0.35 - gt.basis.x * 0.95, ins)
+	br.porta(&"L", pl, dl, (Vector3.DOWN * 0.8 - gt.basis.x * 0.6).lerp(Vector3.DOWN * 0.8 + verso_te * 0.5, ins), 0.12 + 0.5 * _k(q, 1.0, 1.25) * (1.0 - _k(q, 3.5, 3.7)))
 	var pr := bordo_r.lerp(gt * Vector3(-0.64, 0.78, 0.62), _k(q, 1.95, 2.3)).lerp(fib2, _k(q, 2.3, 2.5))
 	# due colpetti sul ginocchio
 	var colpi := sin(clampf((q - 3.95) / 0.7, 0.0, 1.0) * TAU * 1.0)
 	pr = pr.lerp(gt * Vector3(-0.13, 0.78 + 0.09 * maxf(colpi, 0.0), 0.62), _k(q, 3.6, 3.95)).lerp(gt * Vector3(0.0, 0.92, 1.20), _k(q, 4.65, 5.0))
 	pr += fuori * -0.30 * _k(q, SPINTA - TOCCA, SPINTA - TOCCA + 0.4)
-	br.porta(&"R", pr, verso_te + Vector3.DOWN * 0.3 + gt.basis.x * 0.2, Vector3.DOWN + gt.basis.x * 0.5 * _k(q, 2.0, 2.4) * (1.0 - _k(q, 3.5, 3.8)), 0.12 + 0.5 * _k(q, 2.1, 2.35) * (1.0 - _k(q, 3.45, 3.65)))
+	pr -= gt.basis.x * 0.145 * ins
+	var dr := (verso_te + Vector3.DOWN * 0.3 + gt.basis.x * 0.2).lerp(verso_te * 0.35 + gt.basis.x * 0.95, ins)
+	br.porta(&"R", pr, dr, (Vector3.DOWN + gt.basis.x * 0.5 * _k(q, 2.0, 2.4) * (1.0 - _k(q, 3.5, 3.8))).lerp(Vector3.DOWN * 0.8 + verso_te * 0.5, ins), 0.12 + 0.5 * _k(q, 2.1, 2.35) * (1.0 - _k(q, 3.45, 3.65)))
 	if q < 0.5 or q > 4.7:
 		br.chiuse[&"R"] = [0.0, 0.55, 0.7, 0.75]
 
@@ -689,20 +712,24 @@ func fibbia(q: float) -> Vector3:
 	var a := Vector3(0.62, 0.74, 0.62)
 	var corta := Vector3(0.20, 0.93, 0.76)
 	var insieme := Vector3(0.035, 0.92, 0.74)
-	return a.lerp(corta, _k(q, 1.2, 1.7)).lerp(insieme, _k(q, 2.8, 3.05)) + Vector3(0, 0, 0.05) * sin(clampf((q - 3.15) / 0.35, 0.0, 1.0) * PI)
+	var qui := a.lerp(corta, _k(q, 1.2, 1.7)).lerp(insieme, _k(q, 2.8, 3.05)) + Vector3(0, 0, 0.05) * sin(clampf((q - 3.15) / 0.35, 0.0, 1.0) * PI)
+	# (finito, resta in grembo: davanti al petto, sul nastro in salita, arrivava a un palmo dagli occhi)
+	return qui.lerp(Vector3(0.035, 0.60, 0.50), _k(q, 5.6, 6.6))
 
 
 func fibbia2(q: float) -> Vector3:
 	var a := Vector3(-0.64, 0.74, 0.60)
 	var insieme := Vector3(-0.035, 0.92, 0.74)
-	return a.lerp(insieme, _k(q, 2.4, 3.0)) + Vector3(0, 0, 0.05) * sin(clampf((q - 3.15) / 0.35, 0.0, 1.0) * PI)
+	var qui := a.lerp(insieme, _k(q, 2.4, 3.0)) + Vector3(0, 0, 0.05) * sin(clampf((q - 3.15) / 0.35, 0.0, 1.0) * PI)
+	# (finito, resta in grembo: davanti al petto, sul nastro in salita, arrivava a un palmo dagli occhi)
+	return qui.lerp(Vector3(-0.035, 0.60, 0.50), _k(q, 5.6, 6.6))
 
 
 func _cintura(x: float) -> void:
 	var q := x - TOCCA
 	var sciolta := _clic >= 2
-	var a := fibbia(minf(q, 3.6)) if not sciolta else Vector3(0.62, 0.45, 0.50)
-	var b := fibbia2(minf(q, 3.6)) if not sciolta else Vector3(-0.66, 0.45, 0.42)
+	var a := fibbia(q) if not sciolta else Vector3(0.62, 0.45, 0.50)
+	var b := fibbia2(q) if not sciolta else Vector3(-0.66, 0.45, 0.42)
 	# passano a 12 cm dal petto, nel quarto basso dello schermo
 	_striscia(_cinture[0], Vector3(0.66, 0.30, 0.10), a, 0.03 + 0.10 * (1.0 - _k(q, 1.2, 1.7)))
 	_striscia(_cinture[1], Vector3(-0.70, 0.30, 0.05), b, 0.03 + 0.10 * (1.0 - _k(q, 2.4, 3.0)))
@@ -711,11 +738,25 @@ func _cintura(x: float) -> void:
 	im.clear_surfaces()
 	im.surface_begin(Mesh.PRIMITIVE_TRIANGLES)
 	for c: Vector3 in [a, b]:
-		for v in [Vector3(-0.035, -0.03, 0.012), Vector3(0.035, -0.03, 0.012), Vector3(0.035, 0.03, 0.012), Vector3(-0.035, -0.03, 0.012), Vector3(0.035, 0.03, 0.012), Vector3(-0.035, 0.03, 0.012)]:
-			im.surface_set_normal(Vector3.FORWARD)
-			im.surface_add_vertex(c + v * Vector3(1, 1, -1))
+		_mattone(im, c, Vector3(0.034, 0.026, 0.011))
 	im.surface_end()
 	_cinture[2].material_override = zona.guscio._ferro
+
+
+## Un pezzo di plastica pieno, coi suoi sei lati.
+static func _mattone(im: ImmediateMesh, c: Vector3, m: Vector3) -> void:
+	for asse in 3:
+		for verso: float in [-1.0, 1.0]:
+			var n := Vector3.ZERO
+			n[asse] = verso
+			var u := Vector3.ZERO
+			u[(asse + 1) % 3] = m[(asse + 1) % 3]
+			var w := Vector3.ZERO
+			w[(asse + 2) % 3] = m[(asse + 2) % 3] * -verso
+			var o := c + n * m
+			for v: Vector3 in [o - u - w, o + u - w, o + u + w, o - u - w, o + u + w, o - u + w]:
+				im.surface_set_normal(n)
+				im.surface_add_vertex(v)
 
 
 func _striscia(mi: MeshInstance3D, a: Vector3, b: Vector3, molla: float) -> void:

@@ -130,5 +130,5 @@ func _process(delta: float) -> void:
 ## Il filo caldo sul bordo del pelo: quanto sole c'è, e da che parte.
 func controluce() -> void:
 	if _peluche:
-		_peluche.set_shader_parameter(&"sole", Vector3(1.0, 0.36, 0.07) * 1.5 * zona.sole.forza * (1.0 - zona.sole.notte))
+		_peluche.set_shader_parameter(&"sole", Vector3(1.0, 0.36, 0.07) * 0.8 * zona.sole.forza * (1.0 - zona.sole.notte))
 		_peluche.set_shader_parameter(&"verso_sole", (zona.sole.luce.global_position - bambino.global_position).normalized())

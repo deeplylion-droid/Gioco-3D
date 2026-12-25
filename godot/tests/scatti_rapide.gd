@@ -19,6 +19,8 @@ const VISTE := {   # occhio, mira, quota del sole, campo
 	"orma_3": [Vector3(14.73, 1.65, 0.1), Vector3(17.0, -0.4, -0.75), 4.2, 3.1], "orma_6": [Vector3(14.73, 1.65, 0.1), Vector3(17.0, -0.4, -0.75), 4.2, 6.2], "orma_v": [Vector3(16.2, 0.7, 0.3), Vector3(17.0, -0.5, -0.85), 4.2, 6.8], "orma_s": [Vector3(16.6, 1.0, 0.0), Vector3(17.0, -0.55, -0.8), 4.2, -1.0],
 	"agn_2": [Vector3(31.0, 1.1, -0.3), Vector3(38.5, -0.7, 5.4), 0.95, 0.0], "agn_a": [Vector3(31.4, 4.2, -0.6), Vector3(35.6, -0.8, 3.2), 0.95, 0.0],
 	"vacanza": [Vector3(9.4, 2.2, 1.6), Vector3(30.0, 1.9, 4.6), 4.2, 75.0], "orme_in": [Vector3(0.7, 1.6, 0.0), Vector3(2.2, 0.0, 1.5), 5.0, 75.0],
+	"imbarco": [Vector3(21.6, -1.1, 27.0), Vector3(17.4, -2.0, 25.2), 0.1, 0.0], "arenato": [Vector3(36.6, 1.0, 12.4), Vector3(40.0, -0.6, 14.5), 1.3, 0.0], "arenato_b": [Vector3(39.4, 1.6, 9.2), Vector3(39.9, -0.6, 14.0), 1.3, 0.0],
+	"giro_13": [Vector3.ZERO, Vector3.ZERO, 0.0, 15.6], "giro_14b": [Vector3.ZERO, Vector3.ZERO, 0.0, 17.75], "terr": [Vector3(4.2, 5.2, -9.2), Vector3(0.0, 4.4, -7.0), 0.0, 60.0], "terr_su": [Vector3(1.2, 5.2, -7.2), Vector3(12.0, 7.4, -9.0), 0.0, 60.0], "agn_v": [Vector3(35.6, 0.6, 3.2), Vector3(37.6, -0.4, 4.7), 0.95, 0.0],
 	"lam_1": [Vector3(19.3, 1.5, -1.7), Vector3(43.0, 2.0, 9.0), 3.2, 0.6], "lam_2": [Vector3(32.1, 2.6, 9.4), Vector3(43.0, 0.5, 9.0), 1.3, 1.0], "lam_3": [Vector3(21.6, -1.1, 27.0), Vector3(43.0, 1.5, 9.0), 0.0, 2.0],
 	"bello": [Vector3(25.3, -0.8, 26.7), Vector3(38.0, 1.8, 10.0), 0.1, 2.9], "bello_b": [Vector3(31.4, 1.1, -0.2), Vector3(41.0, 1.6, 7.4), 0.1, 2.9],
 	"foglio_u": [Vector3(1.6, 5.1, -6.2), Vector3(0.05, 4.7, -6.0), 1.3, 0.0], "sca": [Vector3(34.5, 1.5, 9.0), Vector3(38.0, -0.9, 11.5), 1.8, 0.0], "tubo": [Vector3(34.6, 0.1, 19.6), Vector3(31.5, 0.3, 24.5), 0.6, 0.0], "lap": [Vector3(24.0, -0.8, 25.6), Vector3(21.0, 3.4, 12.0), 0.1, 7.6],
@@ -107,13 +109,17 @@ func _run() -> void:
 		if n.begins_with("agn"):
 			z.agnellino.bambino.visible = true
 			z.agnellino.controluce()
-		if n.begins_with("not") or n == "lap" or n.begins_with("giro") or n == "balcone":
+		if n.begins_with("not") or n == "lap" or n.begins_with("giro") or n == "balcone" or n.begins_with("terr"):
 			z.sole.metti(-3.4, 1.0)
 			z.sole.forza = 0.06
 			if n == "not_0":
 				z.sole.metti(0.1)
 				z.sole.quota = -1.2
 			RegiaLuce.imposta_stato(&"rapide", &"morta", 0.0)
+			if n.begins_with("terr") or n == "balcone":
+				g.metti(GiroRapide.SU)
+				z.sole.metti(1.3, 0.55)
+				z.sole.forza = 0.35
 			g._notte(v[3] if n.begins_with("not") or n == "lap" else 30.0)
 			RegiaLuce.imposta_stato(&"rapide", &"morta", 0.0)      # (senza la sfumata: se no la misura è a metà)
 		for i in (45 if n in ["balcone", "not_1"] else 10):
