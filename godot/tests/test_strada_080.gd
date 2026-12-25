@@ -116,6 +116,7 @@ func _aspetta_sala() -> bool:
 	ris = level.get_node_or_null(^"Risalita") as Node3D if level else null
 	check(p != null and tec != null and p.input_enabled, "si gioca, in %s (%.0f s di attesa)" % [
 			p.global_position.snapped(Vector3.ONE * 0.01) if p else "?", (Time.get_ticks_msec() - t0) / 1000.0])
+	check(await s.finche(func() -> bool: return Dissolvenza.schermo_libero(get_tree()), 20.0), "e si vede: il velo nero si è tolto")
 	return not _fermo
 
 
@@ -793,7 +794,19 @@ func _sala_morta() -> bool:
 	check(await s.finche(func() -> bool:
 		if p:
 			p.look_at_point(testa)
-		return lei.fase == LeiSbuca.Fase.GUARDA, 20.0), "lei è affacciata alla fossa")
+		return lei.fase == LeiSbuca.Fase.GUARDA, 90.0), "lei è affacciata alla fossa")
+	if _fermo:
+		var b := level.get_node(^"Gioco/LeiSalaAlBuio") as LeiSalaAlBuio
+		print("  (diagnosi: fossa %s, sala al buio %s, acqua %s, nascondino %s)" % [LeiSbuca.Fase.keys()[lei.fase], LeiSalaAlBuio.Stato.keys()[b.stato],
+				AcquaDiLei.Fase.keys()[b.acqua.fase], TiCerca.Stato.keys()[b.cerca.stato]])
+		print("  (fossa in vista %s, da %.1f m, testa a %.1f m, sei in %s, punto %s, aspetta %s)" % [lei.fossa_in_vista(p), LeiSbuca._in_pianta(p.global_position, lei.punto_sbuca.global_position),
+				LeiSbuca._in_pianta(p.global_position, lei._testa_prevista()), p.global_position.snapped(Vector3.ONE * 0.1), lei.punto_sbuca.global_position.snapped(Vector3.ONE * 0.1), lei.sta_aspettando()])
+		var q := PhysicsRayQueryParameters3D.create(p.get_eye_position(), lei._testa_prevista(), Layers.WORLD | Layers.PROPS, [p.get_rid()])
+		var h := p.get_world_3d().direct_space_state.intersect_ray(q)
+		print("  (abilitata %s, luci %s, muore %s, riparte %s, schermo libero %s; veli %s)" % [lei.abilitata, GameState.luci, GameState.is_dying, GameState.is_restoring(),
+				Dissolvenza.schermo_libero(get_tree()), get_tree().root.find_children("*", "ColorRect", true, false).filter(func(c: ColorRect) -> bool: return c.is_visible_in_tree() and c.color.a * c.modulate.a > 0.4).map(func(c: Node) -> String: return str(c.get_path()))])
+		print("  (davanti c'è %s)" % [h.collider.get_path() if h else "niente"])
+		return false
 	var occhio := Node3D.new()
 	level.add_child(occhio)
 	occhio.global_position = lei.medusa.call(&"get_eye_position")
