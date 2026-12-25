@@ -206,6 +206,8 @@ func _respira(tenda: Node3D, orso: Node3D, cerotto: Node3D) -> void:
 	var t := 0.0
 	while t < FIATO * 4.0 and is_instance_valid(tenda):
 		await get_tree().process_frame
+		if not is_inside_tree():
+			return
 		var dt := get_process_delta_time()
 		if int(t / FIATO) != int((t - dt) / FIATO) or t == 0.0:
 			Audio.suona(&"altoparlante_respira", tenda.global_position + Vector3.DOWN * 1.3, -4.0 - 3.0 * int(t / FIATO), 0.72)
@@ -226,6 +228,8 @@ func _respira(tenda: Node3D, orso: Node3D, cerotto: Node3D) -> void:
 			cerotto.visible = true
 			break
 		await get_tree().create_timer(0.3, false).timeout
+		if not is_inside_tree():
+			return
 	await get_tree().create_timer(6.0, false).timeout
 	Audio.quadro(&"ascolto", 3.0, false)
 
@@ -270,6 +274,8 @@ func _dondola() -> void:
 	var t := 0.0
 	while t < 25.0 and is_instance_valid(_cavallo):
 		await get_tree().process_frame
+		if not is_inside_tree():
+			return
 		var dt := get_process_delta_time()
 		t += dt
 		if Vista.vede(_cavallo, 14.0):
@@ -292,6 +298,8 @@ func _pozze() -> void:
 	p.partito.connect(func():
 		# dal centro in fuori, un anello alla volta: qualcosa ha toccato quella di mezzo
 		for r in 3:
+			if not is_inside_tree():
+				return
 			for i in 5:
 				for j in 5:
 					if maxi(absi(i - 2), absi(j - 2)) != r:
@@ -372,7 +380,7 @@ func _tunnel() -> void:
 		var lato := 1.0 if Regista.caso(&"tunnel_bussa").randf() < 0.5 else -1.0
 		for k in 3:
 			var g := _g()
-			if g == null or Regista.lei_comanda():
+			if not is_inside_tree() or g == null or Regista.lei_comanda():
 				return
 			var destra := Vector3(cos(g.yaw), 0.0, -sin(g.yaw))
 			Audio.suona(&"bussata_corta", g.global_position + destra * lato * 3.6 + Vector3.UP * 1.4, 2.0 - k * 2.0)
@@ -390,6 +398,8 @@ func _bussa() -> void:
 			add_child(c)
 			return
 		await get_tree().create_timer(1.0, false).timeout
+		if not is_inside_tree():
+			return
 
 
 ## Nell'abisso (s 393-440) la nave tace e resta il respiro.
