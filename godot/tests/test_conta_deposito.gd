@@ -30,9 +30,9 @@ func _fisica(n: int) -> void:
 func _coperto(c: ContaDeposito, q: Vector3) -> bool:
 	_p.teleport(q)
 	await _fisica(20)
-	# (affiorata verso il covo, l'occhio sta un metro e mezzo più a ovest del centro: si prova da lì e dal centro)
-	for lato: float in [0.0, -1.6]:
-		var o := Vector3(ContaDeposito.CENTRO.x + lato, DepositoPremi.ACQUA + 1.5, ContaDeposito.CENTRO.y)
+	# (affiorata verso la passerella, l'occhio sta un metro e mezzo più a nord del centro: si prova da lì e dal centro)
+	for avanti: float in [0.0, 1.6]:
+		var o := Vector3(ContaDeposito.CENTRO.x, DepositoPremi.ACQUA + 1.5, ContaDeposito.CENTRO.y - avanti)
 		var liberi := 0
 		for alto: float in [0.3, 0.7, 1.0]:
 			var r := PhysicsRayQueryParameters3D.create(o, _p.global_position + Vector3.UP * alto, Layers.WORLD | Layers.PROPS, [_p.get_rid()])
@@ -83,7 +83,7 @@ func _run() -> void:
 	await _fisica(60 * 16)
 	check(n[0] == 10, "ripresa la tessera affiora e conta: dieci note (%d)" % n[0])
 	var occhio := AcquaDiLei._lei.get_eye_position()
-	check(Vector2(occhio.x + 32.9, occhio.z - 25.35).length() < 2.0 and occhio.y < DepositoPremi.SOFFITTO - 0.3 and occhio.y > DepositoPremi.ACQUA,
+	check(Vector2(occhio.x - ContaDeposito.CENTRO.x, occhio.z - 25.35).length() < 2.0 and occhio.y < DepositoPremi.SOFFITTO - 0.3 and occhio.y > DepositoPremi.ACQUA,
 			"sta nel boccaporto, sotto il soffitto (occhio %s)" % occhio.snapped(Vector3.ONE * 0.1))
 	c._nel_boccaporto(c.ripari[-1])
 	await _fisica(100)
