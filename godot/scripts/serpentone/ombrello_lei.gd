@@ -24,6 +24,7 @@ var _pelo := 0.0
 var _dove := Vector3.ZERO
 var _pianta := Rect2()
 var _presa := 0.0
+var _giu := false
 var _litri := 0.0
 var _su := 0.0
 var _flash: OmniLight3D
@@ -38,6 +39,7 @@ func avvia(bocca: Vector3, verso: Vector3, pelo: float, pianta: Rect2) -> void:
 	_pianta = pianta
 	t = 0.0
 	_presa = 0.0
+	_giu = false
 	_litri = 0.0
 	_su = 0.0
 	quota = bocca.y - 3.9 - (pelo - IN_ACQUA)
@@ -70,6 +72,7 @@ func colpita(litri: float) -> void:
 		_litri = 0.0
 		_su = 1.0
 		_presa = 0.0
+		_giu = false
 
 
 func _physics_process(delta: float) -> void:
@@ -146,10 +149,13 @@ func aggiorna(delta: float) -> void:
 	serp.alone.light_energy = 4.0
 	serp.hitbox.global_position = st.posto * Vector3(0.0, 3.9, 0.35)
 	if quota <= 0.01 and p and is_instance_valid(p) and not GameState.is_dying:
-		if _presa == 0.0:
+		if not _giu:
+			_giu = true
 			arrivata.emit()
-		_presa += delta
-		if _presa > PRENDE and p.binario == null and _pianta.grow(1.2).has_point(Vector2(p.global_position.x, p.global_position.z)):
+		# (la presa si carica solo con te sotto di lei: contava anche da lontano, e rientrando si moriva nello stesso istante)
+		var sotto: bool = p.binario == null and _pianta.grow(1.2).has_point(Vector2(p.global_position.x, p.global_position.z))
+		_presa = _presa + delta if sotto else 0.0
+		if _presa > PRENDE:
 			serp.lei.add_to_group(&"medusa_che_prende")
 			GameState.kill_player(&"medusa")
 			ferma()
