@@ -4,17 +4,19 @@ extends OccluderInstance3D
 ## cabine e la sala pompe sotto il pavimento, con le ombre di tutte le loro lampade (16 milioni di triangoli a fotogramma).
 ## Qui i muri, i pavimenti e i soffitti veri (gli stessi triangoli, coi loro buchi: porte, vasche, pozzo) diventano occlusori, e il
 ## motore salta oggetti e luci che ci stanno del tutto dietro. Niente si spegne a mano: chi si affaccia da una porta vede tutto.
+## Solo il guscio della sala: le stanze degli interni e dei tecnici sono modelli fusi con gli arredi, e facevano sparire cose vere.
 ## Le porte e la serranda, che si muovono, non contano. Indietro: MuriCheCoprono.attivi = false.
 
 const GUSCI: Array[NodePath] = [
 	^"Sala/Architettura/sala_pareti_basse", ^"Sala/Architettura/sala_pareti_alte", ^"Sala/Architettura/sala_pavimento",
 	^"Sala/Architettura/sala_soffitto", ^"Sala/Architettura/sala_torre_guscio", ^"Sala/Piscina/sala_piscina_onde",
 	^"Sala/TorreScivoli/sala_vasca_arrivo_fondo", ^"Sala/AreaBimbi/sala_fossa_bimbi",
-	^"Interni/Ambienti/Spogliatoi/spogliatoi_statico", ^"Interni/Ambienti/Corridoio/corridoio_statico",
-	^"Tecnici/Ambienti/CameraOnde/CAMERA_struttura", ^"Tecnici/Ambienti/SalaPompe/SALA_struttura",
 ]
 ## I materiali che si vedono attraverso non coprono.
 const BUCATI: Array[String] = ["lamiera_forata", "vetro", "rete"]
+
+## Il muro che copre sta un po' dietro il muro che si vede (m): quello che gli è appoggiato o inchiodato non sparisce mai.
+const DIETRO := 0.2
 
 static var attivi := true
 
@@ -52,8 +54,10 @@ func _costruisci() -> void:
 			var a := m.mesh.surface_get_arrays(s)
 			var v: PackedVector3Array = a[Mesh.ARRAY_VERTEX]
 			var ii: PackedInt32Array = a[Mesh.ARRAY_INDEX] if a[Mesh.ARRAY_INDEX] != null else PackedInt32Array(range(v.size()))
+			var nn: PackedVector3Array = a[Mesh.ARRAY_NORMAL] if a[Mesh.ARRAY_NORMAL] != null else PackedVector3Array()
 			var base := punti.size()
-			punti.append_array(t * v)
+			for i in v.size():
+				punti.append(t * v[i] - ((t.basis * nn[i]).normalized() * DIETRO if i < nn.size() else Vector3.ZERO))
 			for i in ii:
 				indici.append(base + i)
 	var o := ArrayOccluder3D.new()

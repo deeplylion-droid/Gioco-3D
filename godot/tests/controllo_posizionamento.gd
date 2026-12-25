@@ -38,10 +38,12 @@ const ZONE := [
 	# gli stati indicati dalle squadre (22 ottobre): quello che cambia più avanti nel gioco
 	{"scena": "res://scenes/sala_principale.tscn", "zona": "interni", "stato": "interni_dopo", "parti": ["Interni"]},
 	{"scena": "res://scenes/sala_principale.tscn", "zona": "sala", "stato": "lei_fossa", "parti": ["Gioco/LeiSbuca"]},
-	# (spento fino alla 0.8.0: OrdineSala.gioco; quando si accende si toglie il commento)
 	# sala (24 dicembre): dopo il blackout qualcuno ha riordinato (OrdineSala): sdrai accatastati, pila, palma dritta, piscina piena
-	#{"scena": "res://scenes/sala_principale.tscn", "zona": "sala", "stato": "riordinato",
-	#		"parti": ["Gioco/Ordine", "CieloSala", "Sala/Oggetti"]},
+	{"scena": "res://scenes/sala_principale.tscn", "zona": "sala", "stato": "riordinato",
+			"parti": ["Gioco/Ordine", "CieloSala", "Sala/Oggetti"]},
+	# (e alla fine dei quattro passaggi: paperelle girate, barchetta dove eri, paperella sulla soglia: RitorniSala)
+	{"scena": "res://scenes/sala_principale.tscn", "zona": "sala", "stato": "ritorni",
+			"parti": ["Gioco/Ordine", "Gioco/Ritorni"]},
 	# mascotte (0.4.0): nella sala al buio, quando lei sta per uscire da uno dei quattro punti della vasca grande, i
 	# giocattoli che galleggiano si scostano (LeiSalaAlBuio.prepara_uscita): uno stato per punto
 	{"scena": "res://scenes/sala_principale.tscn", "zona": "sala", "stato": "galleggianti_0", "parti": GALLEGGIANTI},
@@ -374,10 +376,15 @@ func _prepara(stato: String) -> void:
 			for i in 10:
 				await get_tree().physics_frame
 			return
-		"riordinato":
+		"riordinato", "ritorni":
 			var ordine := _radice.get_node_or_null(^"Gioco/Ordine") as OrdineSala
+			# (appena nato, l'ordine guarda le luci in differita e, prima del blackout, si disfa: si aspetta che l'abbia fatto)
+			for i in 5:
+				await get_tree().physics_frame
 			if ordine:
 				ordine.riordina()
+			if stato == "ritorni":
+				(_radice.get_node(^"Gioco/Ritorni") as RitorniSala).tutto_subito()
 			for i in 10:
 				await get_tree().physics_frame
 			return
@@ -1410,7 +1417,10 @@ func _ingombri(z: Dictionary, mesh: Array) -> void:
 			if not piani.is_empty():
 				colonne[Vector2i(ix, iz)] = piani
 	# raggiungibili a piedi dai punti fissi (_semi), con gradini fino a GRADINO
-	var semi := _semi
+	# (con la piscina piena sul fondo non si cammina: ci sta un muro invisibile lungo l'orlo, OrdineSala._riva)
+	var ordine := _radice.get_node_or_null(^"Gioco/Ordine") as OrdineSala
+	var piena := ordine != null and ordine.acqua != null
+	var semi := _semi.filter(func(s: Vector3) -> bool: return not (piena and s.y > -3.0 and s.z > OrdineSala.RIVA_MURO and OrdineSala.PISCINA.has_point(Vector2(s.x, s.z))))
 	var coda: Array[Vector3i] = []
 	var raggiunte := {}
 	for s in semi:
@@ -1452,6 +1462,8 @@ func _ingombri(z: Dictionary, mesh: Array) -> void:
 			accovacciati.append(n)
 	var n_accov := 0
 	print("  %d celle raggiungibili a piedi" % raggiunte.size())
+	if piena:
+		print("  piscina piena: ", semi.size(), " partenze su ", _semi.size(), "; sul fondo ", raggiunte.keys().filter(func(k: Vector3i) -> bool: return float(colonne[Vector2i(k.x, k.z)][k.y]) < -0.4 and OrdineSala.PISCINA.has_point(Vector2(limiti.position.x + k.x * PASSO_GRIGLIA, limiti.position.z + k.z * PASSO_GRIGLIA))).size(), " celle")
 	# nello spazio sopra ogni cella, a meno di 10 cm dall'asse del giocatore: tutto quello che si vede (anche con la collisione)
 	var forma := BoxShape3D.new()
 	forma.size = Vector3(0.2, TESTA_A - TESTA_DA, 0.2)

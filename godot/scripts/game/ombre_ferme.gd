@@ -179,7 +179,8 @@ func _luna(sala: Node) -> void:
 
 
 func _iscrivi(g: GeometryInstance3D, via: String) -> void:
-	if g.cast_shadow == SHADOW_OFF:
+	# (chi non sta sullo strato 1 è escluso apposta da qualche lampada o camera, «tutti tranne»: uno strato in più ce lo rimetterebbe)
+	if g.cast_shadow == SHADOW_OFF or not (g.layers & 1):
 		return
 	var b := g.global_transform * g.get_aabb()
 	# (a nord ci sono le stanze, sotto il pavimento i tecnici: ci pensano il tetto e il pavimento)
