@@ -133,6 +133,7 @@ func riprendi(ordine: int) -> void:
 	if ordine < ORDINI["segno_a"]:
 		return
 	stato_recita = 2
+	sipario.chiama(false)
 	_accendi_checkpoint()
 	regola.comincia(0 if ordine == ORDINI["segno_a"] else (2 if ordine == ORDINI["segno_c"] else 3))
 	if ordine == ORDINI["palco"]:
@@ -177,6 +178,7 @@ func _comincia_recita() -> void:
 	if stato_recita != 0:
 		return
 	stato_recita = 1
+	sipario.chiama(false)
 	_siediti.enabled = false
 	if spettacolo:
 		recita.comincia()
