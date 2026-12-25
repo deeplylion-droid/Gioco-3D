@@ -52,7 +52,10 @@ func _run() -> void:
 	# BUIO=1.5: la manopola «Buio» (divide l'esposizione), per provare una zona più scura senza toccare le schede
 	if OS.get_environment("BUIO") != "":
 		RegiaLuce.buio = float(OS.get_environment("BUIO"))
+	# (mentre si carica non si disegna: col renderer software il tunnel restava più di dieci minuti sui primi fotogrammi)
+	RenderingServer.render_loop_enabled = false
 	await _carica(parte)
+	RenderingServer.render_loop_enabled = true
 	printerr("CRONO: caricata la parte %s, preset %s, %.0f s dall'avvio" % [parte, Grafica.preset_attuale() if Grafica.has_method(&"preset_attuale") else "?", Time.get_ticks_msec() / 1000.0])
 	cam = Camera3D.new()
 	cam.near = 0.05
