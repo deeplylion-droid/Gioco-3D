@@ -61,6 +61,14 @@ const MATERIALI := {
 	"M_tentacoli": preload("res://assets/models/medusa/medusa_tentacoli_bagnata.tres"),
 }
 const PALPEBRE := preload("res://assets/models/medusa/medusa_palpebre_bagnata.tres")
+## Il resto del suo corpo vivo (MedusaStatue.PARTI_VIVE), tenuto in memoria: MedusaStatue lo carica con load(), e senza
+## chi lo tiene erano 170 ms di disco e shader nel fotogramma in cui lei nasce, a ogni costruzione della torre.
+const PARTI_VIVE: Array[Material] = [
+	preload("res://assets/models/medusa/medusa_occhio_cornea.tres"),
+	preload("res://assets/models/medusa/medusa_fauce.tres"),
+	preload("res://assets/models/medusa/medusa_denti.tres"),
+	preload("res://assets/models/medusa/medusa_strappo.tres"),
+]
 
 
 ## Tutti i materiali di lei negli oblò, per chi li compila prima (RiscaldamentoShader): quelli bagnati, la campana,
@@ -74,6 +82,7 @@ static func materiali_campione(crea := false) -> Array[Material]:
 		out.append(m as Material)
 	out.append(CAMPANA)
 	out.append(PALPEBRE)
+	out.append_array(PARTI_VIVE)
 	var stato := MODELLO.get_state()
 	for i in stato.get_node_count():
 		for j in stato.get_node_property_count(i):
