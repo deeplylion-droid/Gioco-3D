@@ -137,6 +137,9 @@ static func _peso(t: Texture) -> int:
 		if p.contains(".s3tc.") or p.contains(".bptc."):
 			var f := FileAccess.open(p, FileAccess.READ)
 			return f.get_length() if f else 0
+	# (fatta dal codice: può essere a un canale o compressa anche lei, come le maschere delle Superfici)
+	if t is ImageTexture and (t as ImageTexture).get_image():
+		return (t as ImageTexture).get_image().get_data_size()
 	if t is Texture2D:
 		return int((t as Texture2D).get_width() * (t as Texture2D).get_height() * 4 * 1.33)
 	if t is TextureLayered:
