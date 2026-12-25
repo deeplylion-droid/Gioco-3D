@@ -10,7 +10,8 @@ const PRUA := Vector3(0, 0, -1)
 const STORTE := 11.0
 ## Posti dove il foglio ci stava e la barchetta no (entrava nell'anello della luce, nella panca, in uno scatolone: controllo di
 ## posizionamento): lì non si mette.
-const NIENTE_QUI := [Vector3(0.67, -2.17, 2.87), Vector3(19.39, 0.04, 14.87), Vector3(-19.12, 0.04, 17.52)]
+const NIENTE_QUI := [Vector3(0.67, -2.17, 2.87), Vector3(19.39, 0.04, 14.87), Vector3(-19.12, 0.04, 17.52),
+	Vector3(14.12, 0.04, 19.27), Vector3(5.43, 0.04, 17.25)]
 
 var barchette: MultiMeshInstance3D
 var arancione: MeshInstance3D

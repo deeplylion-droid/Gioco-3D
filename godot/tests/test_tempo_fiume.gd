@@ -1,6 +1,6 @@
 extends Node
-## Quanto dura il giro giusto del fiume, con le scene e la Galleria, per chi non tocca niente: meno di 115 s (chi aspetta di più si
-## annoia, e il test della strada dà 120 s). Le tappe si stampano. Lo squalo è spento, le paratie sono già girate.
+## Quanto dura il giro giusto del fiume, con le scene e la Galleria, per chi non tocca niente: meno di 130 s (Colazione 3 s e Bagnetto 5 s di sosta: senza, si spegnevano prima
+## della fine). Le tappe si stampano. Lo squalo è spento, le paratie sono già girate.
 ## Uso: godot --headless --path godot --fixed-fps 60 --script res://tests/run.gd -- res://tests/test_tempo_fiume.gd
 const SCENA := "res://tests/scene/fiume_gioco_prova.tscn"
 
@@ -34,7 +34,7 @@ func _run() -> void:
 		if ora != prima:
 			print("  %6.1f s  %s  metro %.1f" % [n / 60.0, ora, fl.s])
 			prima = ora
-	var ok: bool = fuori[0] and n < 60 * 115
+	var ok: bool = fuori[0] and n < 60 * 130
 	print("  %s il giro dura %.1f s" % ["ok  " if ok else "FAIL", n / 60.0])
 	print("\nRISULTATO: %d controlli ok, %d falliti" % [int(ok), int(not ok)])
 	get_tree().quit(0 if ok else 1)

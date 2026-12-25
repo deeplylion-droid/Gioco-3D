@@ -25,7 +25,7 @@ const POSTI := [
 	[Vector3(49.05, 2.3, 0.58), Vector3.ZERO, 0.0], [Vector3(49.95, 2.3, 0.58), Vector3.RIGHT, 0.074],
 	[Vector3(52.25, 3.45, 2.1), Vector3.UP, 0.176], [Vector3(52.25, 4.75, 2.1), Vector3.UP, 0.176], [Vector3(52.25, 5.65, 2.1), Vector3.UP, 0.176],
 	[Vector3(52.25, 6.6, 0.9), Vector3.FORWARD, 0.176], [Vector3(52.25, 6.6, -0.7), Vector3.FORWARD, 0.176], [Vector3(52.25, 6.6, -2.7), Vector3.FORWARD, 0.176],
-	[Vector3(52.25, 6.6, -4.4), Vector3.FORWARD, 0.176], [Vector3(52.25, 6.6, -7.2), Vector3.FORWARD, 0.176],
+	[Vector3(52.25, 6.6, -4.4), Vector3.FORWARD, 0.176], [Vector3(52.25, 6.6, -7.55), Vector3.FORWARD, 0.176],
 ]
 ## Il tubo di F2 sale parallelo ai gradini: da qui a qui.
 const F2_DA := Vector3(50.05, 6.37, -6.65)

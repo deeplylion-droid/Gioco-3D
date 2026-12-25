@@ -31,10 +31,31 @@ Il documento della visione è `reparti/risalita_fiume.md`; qui c'è quello che �
 - **Acqua** (`FiumeAcqua`): `corpo(Massa.SQUALO, dove, raggio, alto, verso, scia, schiuma)`, `eclissi(dove, raggio)`, `calma_voluta`, `calma_in`.
   La marcia dei riflessi da sola: `shaders/fiume/riflessi_acqua.gdshaderinc`.
 - **Bambini-squalo**: `FiumeArrivi` chiama, se ci sono, `SqualoFiume.arriva(come, dove)`, `lascia()` e `posa(nome, dove)` coi nomi `in_piedi_spalle`,
-  `in_piedi_fronte`, `braccia_aperte`, `unghie_chiusa` (nome vuoto: via). Finché non ci sono, la mano sul bordo è solo peso e suono, e i tre lampi prima
-  del bivio 3 illuminano una conca vuota.
+  `in_piedi_fronte`, `braccia_aperte`, `unghie_chiusa` (nome vuoto: via). Le pose in piedi ci sono. La mano sul bordo e le
+  unghie sulla chiusa sono spente (`SqualoFiume.pose_a_contatto`): lì per ora si sentono solo peso e suono.
 - **jilly-corpo**: la mano di lei la muove `BraccioDiLei` sopra la clip `affacciata`; se arriva `rimbocca`, si toglie.
 
+## Tempi
+Il giro giusto, senza toccare niente, dura 125 s (`test_tempo_fiume`, limite 130). Soste: Colazione 3 s, Bagnetto 5, Festa 9 (`durata` nelle
+scene), nanna 13,5. **La nanna ha un tetto di 15 s** qualunque cosa si faccia; se lei ti prende si aggiungono circa 3 s, e al passaggio dopo la
+corrente non si ferma più. Se la scena si inceppa, `FiumeLento` riparte da solo a 20 s. Le velocità: `PROFILO` in `fiume_giostra.gd`.
+
+## Che cosa manca
+- **Non fatti**: il labirinto dei cieli dipinti (10) e «l'acqua dice la verità» (11).
+- **Non misurati**: millisecondi su una scheda vera e preset basso a schermo.
+- **Non guardati a schermo coi tempi nuovi**: la ninna nanna dalla mano in poi (llvmpipe è finito fuori memoria); è provata solo dai test.
+- **La roccia leggera** (`ROCCIA_LEGGERA`, 5 mila triangoli per pezzo) è pronta ma spenta: nessuno l'ha ancora guardata in uno scatto.
+- `docs/visione/scatti/fiume/rosso_che_passa.jpg` mostra una versione vecchia del rosso.
+
+## I primi tre passi per la 0.8.0
+1. **Collaudo a schermo della Galleria e delle scene**, in tutti gli stati e nei due preset: ninna nanna coi tempi nuovi, terzo giro, roccia
+   leggera sì o no, millisecondi. Poi accendere con bambini-squalo la mano sul bordo e le unghie sulla chiusa, quando si vedono appoggiate.
+2. **Il labirinto dei cieli dipinti (10)**: ala nord del capannone (x da -41 a -31, z da -28,6 a -6,6), 4 x 9 celle, scena e generatore casuale
+   suoi, così la roba sparsa del fiume non si sposta. Prima una prova grigia da percorrere, poi le tele.
+3. **L'acqua dice la verità (11)**: il riflesso che mostra quello che sopra non c'è, partendo da `riflessi_acqua.gdshaderinc`, prima in un punto solo.
+
+Scatti delle soste nuove: `docs/visione/scatti/fiume/soste_bagnetto_colazione.jpg`.
+
 ## Prove
-`test_seduto`, `test_squalo_arrivi`, `test_ninna_nanna` (quattro giocatori finti), `test_scene_giostra`. Gli scatti: `tests/collaudo/scatti_fiume_stupore.gd`
+`test_seduto`, `test_tempo_fiume`, `test_squalo_arrivi`, `test_ninna_nanna` (quattro giocatori finti), `test_scene_giostra`. Gli scatti: `tests/collaudo/scatti_fiume_stupore.gd`
 (nomi in testa al file; `SERVO=<cartella>` tiene acceso il motore e riscatta a comando).

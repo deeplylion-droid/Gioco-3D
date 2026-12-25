@@ -105,7 +105,8 @@ static func _lampadina() -> Mesh:
 
 
 ## Un filo: [param ancore] sono i punti dove è attaccato, [posizione (nel sistema del nodo), metri lungo il tratto], in
-## ordine; fra uno e l'altro il cavo fa pancia di [param pancia] m ogni 5 m di campata.
+## ordine; fra uno e l'altro il cavo fa pancia di [param pancia] m ogni 5 m di campata. Un terzo valore, se c'è, dice quanto è
+## grosso il sostegno (m dal centro): lì dentro niente lampadine.
 func aggiungi_filo(nome: StringName, ancore: Array, pancia := 0.2) -> void:
 	if ancore.size() < 2:
 		return
@@ -124,6 +125,9 @@ func aggiungi_filo(nome: StringName, ancore: Array, pancia := 0.2) -> void:
 			_cavo(curva.call(float(k) / n), curva.call(float(k + 1) / n))
 		while resto < lungo:
 			var t := resto / lungo
+			if resto < (ancore[i][2] if ancore[i].size() > 2 else 0.0) or lungo - resto < (ancore[i + 1][2] if ancore[i + 1].size() > 2 else 0.0):
+				resto += PASSO
+				continue
 			f.pos.append((curva.call(t) as Vector3) + Vector3.DOWN * 0.004)
 			f.s.append(lerpf(ancore[i][1], ancore[i + 1][1], t))
 			resto += PASSO

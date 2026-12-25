@@ -8,6 +8,7 @@ import bpy, json, math, os
 import numpy as np
 from mathutils import Vector, Matrix
 from shapely.geometry import LineString, Polygon, Point
+from shapely.geometry import Point, box as box2
 from shapely.ops import unary_union
 R = os.path.abspath(os.path.join(os.path.dirname(__file__), '../..'))
 OUT = os.path.join(R, 'godot/assets/tecnici/cuore')
@@ -88,7 +89,8 @@ def equi(curva, n, da=0.0):
 # ------------------------------------------------------------- insegne
 Z0, Z1 = -1.10, -1.00            # davanti al basamento, dietro resta tutto libero (cavi e volantini a z < -1,22)
 lamp = {}
-def insegna(nome, fascia, curva, vernice, piedi, extra=(), da=0.0, n=30, bulbi=None):
+def insegna(nome, fascia, curva, vernice, piedi, extra=(), da=0.0, n=30, bulbi=None, z=(Z0, Z1)):
+    Z0, Z1 = z
     obs = [lastra(fascia, Z0, Z1, vernice), orlo(fascia, Z1 + .004, .014, 'ferro_arrugginito'), orlo(fascia, Z0, .010, 'ferro_arrugginito')]
     # una fascia di lamiera nuda sotto le lampadine
     pista = LineString(curva).buffer(.055).intersection(fascia.buffer(-.02))
@@ -109,7 +111,8 @@ t = np.linspace(0, 2 * np.pi, 220)
 hx = 16 * np.sin(t) ** 3; hy = 13 * np.cos(t) - 5 * np.cos(2 * t) - 2 * np.cos(3 * t) - np.cos(4 * t)
 cx = hx / 16 * 1.42; cy = (hy - hy.min()) / (hy.max() - hy.min()) * 2.62 + .60
 cuore = [(x - 1.0, y) for x, y in zip(cx, cy)]
-insegna('cuore', LineString(cuore).buffer(.18, join_style=2, mitre_limit=2.2), cuore, 'vernice_rosso', [(-1.72, .98), (-.28, .98)])
+# (il cuore passa davanti alla flangia della turbina, che arriva a z -0,906: tutto il cuore sta 6 mm più avanti)
+insegna('cuore', LineString(cuore).buffer(.18, join_style=2, mitre_limit=2.2), cuore, 'vernice_rosso', [(-1.72, 1.32), (-.28, 1.32)], z=(-.90, -.80))
 # la goccia, attorno alla blu (x 3,5)
 r, yc, yt = 1.02, 1.42, 3.42
 a0 = math.acos(r / (yt - yc))    # le due tangenti dalla punta
@@ -126,7 +129,11 @@ for k in range(12):
     raggi.append(Polygon([(-5.5 + 1.0 * s - w * c, 1.2 + 1.0 * c + w * s), (-5.5 + L * s, 1.2 + L * c), (-5.5 + 1.0 * s + w * c, 1.2 + 1.0 * c - w * s)]))
     punte.append((-5.5 + (1.0 + (L - 1.0) * .52) * s, 1.2 + (1.0 + (L - 1.0) * .52) * c))
 fs = unary_union([LineString(an).buffer(.115)] + raggi)
-insegna('sole', fs, an, 'vernice_giallo', [(-6.28, .72), (-4.72, .72)], bulbi=equi(an, 18, .5) + punte)
+# (in basso l'anello è tagliato attorno al montante dell'arredo, x -5,39..-5,19 e alto 0,51)
+montante = box2(-5.43, 0, -5.15, .55)
+fs = fs.difference(montante); print('fascia sole', fs.geom_type)
+insegna('sole', fs, an, 'vernice_giallo', [(-6.28, .72), (-4.72, .72)],
+        bulbi=[p for p in equi(an, 18, .5) if Point(p).distance(montante) > .05] + punte)
 
 # ------------------------------------------------------------- cavedio (centro x -1,5, z 3,1; fra le travi a x -3 e 0)
 CX, CZ, M, Y0, Y1 = -1.5, 3.1, 1.2, 5.5, 8.4
