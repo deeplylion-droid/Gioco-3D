@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bfvvfkeod3k0w"
-path="res://.godot/imported/pupazzo_polpo_Image_0.jpg-0c05dbe3c20c61d8ebd0963c3715ea4f.ctex"
+path.s3tc="res://.godot/imported/pupazzo_polpo_Image_0.jpg-0c05dbe3c20c61d8ebd0963c3715ea4f.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "4689ea6964357fb58139c4fb6b981880"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/show_quinte/pupazzo_polpo_Image_0.jpg"
-dest_files=["res://.godot/imported/pupazzo_polpo_Image_0.jpg-0c05dbe3c20c61d8ebd0963c3715ea4f.ctex"]
+dest_files=["res://.godot/imported/pupazzo_polpo_Image_0.jpg-0c05dbe3c20c61d8ebd0963c3715ea4f.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0
