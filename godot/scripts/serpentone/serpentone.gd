@@ -13,9 +13,18 @@ signal evento(nome: String, tratto: Dictionary)
 signal preso(abbraccio: bool)
 signal ripartito(s: float)
 
-## Le scene che aspettano la 0.8.0 (decisione del direttore, 24 dicembre): anello sul mare, braccia aperte, conta, tempesta nella
-## torre, saluto alla grata, foto ricordo. Vero: tornano tutte.
-const OTTO := false
+## Le scene della 0.8.0 (decisione del direttore, 24 dicembre), un interruttore per una. Falso: quella scena torna com'era nella 0.7.0.
+## La lampada davanti al viso di lei. Falso (DECISIONI 38): la luce le viene da dentro, dallo stato del corpo (CorpoLei).
+const LAMPADA_VISO := false
+const FARO := 2.6
+const LUCE_DENTRO := 1.6
+const IRIDE := 1.4
+const ANELLO := true     ## l'anello di vetro sul mare
+const BRACCIA := true    ## lei a braccia aperte in fondo allo scivolo
+const SALUTO := true     ## lei alla grata: bussa e chiede «ancora?»
+const CONTA := true      ## conta fino a dieci e la torre si spegne un piano per volta
+const TEMPESTA := true   ## la lanterna di vetro e la pioggia nella torre
+const FOTO := true       ## il flash nel tubo e il baracchino della foto ricordo
 const DIR := "res://assets/ambiente/serpentone/"
 const LONTANO := Vector3(1200.0, 420.0, 0.0)
 const FRA_TUBI := Vector3(420.0, 0.0, 0.0)
@@ -86,7 +95,7 @@ var _voce_t := 0.0
 
 
 static func risorse() -> Array:
-	return [DIR + "serpentone_tubi.res", DIR + "rumore.jpg", "res://shaders/serpentone/vetroresina.gdshader",
+	return [NastriPetto.MESH, DIR + "serpentone_tubi.res", DIR + "rumore.jpg", "res://shaders/serpentone/vetroresina.gdshader",
 			"res://shaders/serpentone/tenda.gdshader", "res://shaders/serpentone/corsa_schermo.gdshader"]
 
 
@@ -94,7 +103,7 @@ static func risorse() -> Array:
 ## non si compila niente.
 static func materiali_campione() -> Array[Material]:
 	var out: Array[Material] = []
-	for n in ["vetroresina", "tenda", "giunto"] + (["acrilico", "mare_notte", "muro_pioggia", "fiancata", "alone_fondo", "vetro_lanterna", "pioggia_vuoto"] if OTTO else []):
+	for n in ["vetroresina", "tenda", "giunto", "scarico", "acrilico", "mare_notte", "muro_pioggia", "fiancata", "alone_fondo", "vetro_lanterna", "pioggia_vuoto", "niente", "schermo_foto"]:
 		var m := ShaderMaterial.new()
 		m.shader = load("res://shaders/serpentone/%s.gdshader" % n)
 		m.set_shader_parameter(&"rumore", load(DIR + "rumore.jpg"))
@@ -119,13 +128,13 @@ func passi() -> Array:
 	var out: Array = [_leggi]
 	for i in 4:
 		out.append(func(): _tubo(i))
-	if OTTO: out.append(func():
+	if BRACCIA: out.append(func():
 		fondo = FondoScivolo.new()
 		fondo.serp = self
 		fondo.tubo = tubi["ins_A_tubo_3"]
 		(fondo.tubo["radice"] as Node3D).add_child(fondo)
 		fondo.costruisci())
-	if OTTO: out.append(func():
+	if ANELLO: out.append(func():
 		anello = AnelloMare.new()
 		anello.serp = self
 		anello.tubo = tubi["ins_A_tubo_1"]
@@ -474,33 +483,14 @@ func _binario_di(d: Dictionary) -> BinarioTubo:
 
 # --- il corpo d'ombra e lei ---------------------------------------------------------------------------------
 
-## Il corpo del giocatore che si vede solo come ombra (sdraiato, zaino, lancia). Provvisorio: quello vero è corpo.tscn
-## della squadra mani.
+## Il corpo del giocatore che si vede solo come ombra: sdraiato, i piedi avanti, zaino e lancia (squadra mani).
 func _corpo_ombra() -> void:
-	corpo = Node3D.new()
-	corpo.name = "CorpoOmbra"
-	add_child(corpo)
-	var caps := func(r: float, h: float, da: Vector3, a: Vector3) -> void:
-		var m := CapsuleMesh.new()
-		m.radius = r
-		m.height = maxf(h, da.distance_to(a) + r * 2.0)
-		m.radial_segments = 12
-		m.rings = 3
-		var mi := MeshInstance3D.new()
-		mi.mesh = m
-		mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY
-		corpo.add_child(mi)
-		mi.transform = Transform3D(Basis(Quaternion(Vector3.UP, (a - da).normalized())), (da + a) * 0.5)
-	caps.call(0.16, 0.0, Vector3(0, 0.20, 0.10), Vector3(0, 0.42, 0.24))         # busto
-	caps.call(0.11, 0.0, Vector3(0, 0.62, 0.30), Vector3(0, 0.68, 0.31))         # testa
-	caps.call(0.15, 0.0, Vector3(-0.08, 0.30, 0.42), Vector3(0.08, 0.30, 0.42))  # zaino
-	caps.call(0.05, 0.0, Vector3(0.20, 0.46, 0.22), Vector3(0.34, 0.40, -0.05))  # braccio destro
-	caps.call(0.045, 0.0, Vector3(0.34, 0.40, -0.05), Vector3(0.24, 0.50, -0.32))
-	caps.call(0.022, 0.0, Vector3(0.22, 0.44, -0.10), Vector3(0.20, 0.62, -0.85)) # lancia
-	caps.call(0.05, 0.0, Vector3(-0.20, 0.46, 0.22), Vector3(-0.42, 0.52, 0.02)) # braccio sinistro, sulla parete
-	caps.call(0.04, 0.0, Vector3(-0.42, 0.52, 0.02), Vector3(-0.52, 0.72, -0.16))
-	caps.call(0.075, 0.0, Vector3(0.10, 0.12, 0.0), Vector3(0.12, 0.16, -0.80))
-	caps.call(0.075, 0.0, Vector3(-0.10, 0.12, 0.0), Vector3(-0.12, 0.16, -0.80))
+	var o := CorpoOmbra.new()
+	o.name = "CorpoOmbra"
+	o.con_lancia = true
+	corpo = o
+	add_child(o)
+	o.posa(&"sdraiato", 0.0, 1.0)
 	corpo.visible = false
 
 
@@ -529,8 +519,19 @@ func _lei_crea() -> void:
 	sk.move_child(strozza, 0)
 	if lei._occhio:
 		lei._occhio.active = false
+	NastriPetto.su(lei)
 	for m: MeshInstance3D in lei.find_children("*", "MeshInstance3D", true, false):
 		m.extra_cull_margin = 6.0
+		# (l'iride più accesa solo per questa lei: stesso shader, niente pipeline nuove)
+		for q in m.get_surface_override_material_count():
+			var mt := m.get_active_material(q) as ShaderMaterial
+			if mt and mt.shader and mt.shader.resource_path.ends_with("medusa_occhio.gdshader"):
+				mt = mt.duplicate()
+				mt.set_shader_parameter(&"luce_iride", IRIDE)
+				if m.material_override:
+					m.material_override = mt
+				else:
+					m.set_surface_override_material(q, mt)
 		# (le mani stanno anche sullo strato di tutti: sono le sole che fanno ombra nella sua luce)
 		Strati.metti(m, STRATO_LEI | 1 if String(m.name).contains("Mani") else STRATO_LEI)
 
@@ -721,7 +722,7 @@ func _su_tratto(d: Dictionary) -> void:
 				_finestra = 2.6 if _affondi == 0 else 1.8
 				_affondi += 1
 				_in_faccia = 0.0
-		"flash" when OTTO:
+		"flash" when FOTO:
 			corsa.flash()
 			_fotografa()
 			Audio.suona(&"torcia_accesa", null, 4.0, 1.7)
@@ -1008,7 +1009,7 @@ func aggiorna_vista(delta: float) -> void:
 	lei.visible = c_e
 	luce.visible = c_e
 	alone.visible = c_e
-	viso.visible = c_e
+	viso.visible = c_e and LAMPADA_VISO
 	if not c_e:
 		return
 	strozza.verso = -1.0 if davanti else 1.0
@@ -1031,7 +1032,21 @@ func aggiorna_vista(delta: float) -> void:
 		viso.global_position = binario.punto(ls - 0.95, 1) - t.y * 0.45
 
 
+## La luce di dentro: lo stato del suo corpo (CorpoLei.STATI). Nel tubo ha fame, quando affonda è furiosa, alla fine è tenera.
+func sente(nome: StringName, secondi := 0.6) -> void:
+	var c := CorpoLei.di(lei)
+	if c:
+		c.segue_umore = false
+		if c.nome_stato == nome and c._sopra.has(&"faro"):
+			return
+		c.stato(nome, secondi)
+		# (qui è sempre in controluce: l'anello dell'occhio e i canali devono bucare il buio da soli)
+		c.mette(&"faro", FARO, secondi)
+		c.mette(&"luce", LUCE_DENTRO, secondi)
+
+
 func _posa_lei(delta: float, ls: float, gap: float, forza: float) -> void:
+	sente(&"furiosa" if affondo_t > AVVISO else &"affamata", 0.35)
 	strozza.modo = StrozzaTubo.Modo.TUBO
 	strozza.binario = binario
 	strozza.pezzo = 1
@@ -1069,7 +1084,8 @@ func _lei_in_fondo(delta: float, s: float) -> void:
 	lei.visible = true
 	luce.visible = false
 	alone.visible = false
-	viso.visible = true
+	viso.visible = LAMPADA_VISO
+	sente(&"tenera", 0.1)
 	strozza.modo = StrozzaTubo.Modo.APERTE
 	strozza.tempo += delta
 	strozza.posto = fondo.posto_lei()

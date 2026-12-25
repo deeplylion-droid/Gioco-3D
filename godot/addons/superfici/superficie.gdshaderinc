@@ -409,7 +409,7 @@ void sup_marea(inout Sup s) {
 	for (int k = 0; k < 4; k++) {
 		float e = marea[k] - y;
 		float largo = max(k == 0 ? 0.016 : 0.009, s.px);
-		sale = max(sale, exp(-pow(e / largo, 2.0)) * (k == 0 ? 1.0 : 0.3));
+		sale = max(sale, exp(-((e / largo) * (e / largo))) * (k == 0 ? 1.0 : 0.3));
 	}
 	sale *= grana * marea_forza * s.vert;
 	s.alb = mix(s.alb, vec3(0.42, 0.415, 0.38), sale * 0.42);

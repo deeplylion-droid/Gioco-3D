@@ -55,7 +55,7 @@ func _tieni_la_lancia(delta: float) -> void:
 
 func _da_guardare(p: Player) -> bool:
 	match scena:
-		"spettacolo": return zona.to_local(p.global_position).z > 17.2
+		"attesa", "spettacolo": return zona.to_local(p.global_position).z > 17.2
 		"argano", "applauso": return true
 		"ultima_nota":
 			# solo se guardi lei: verso le campane la lancia resta pronta
@@ -67,6 +67,8 @@ func _da_guardare(p: Player) -> bool:
 
 
 func ferma() -> void:
+	Audio.quadro(&"vuoto", 0.5, false)
+	Audio.quadro(&"ascolto", 0.5, false)
 	_id += 1
 	scena = ""
 	_note_vive = false
@@ -79,7 +81,7 @@ func comincia(t: StringName) -> void:
 	match t:
 		&"tribuna":
 			if zona.spettacolo and not _seconda_volta:
-				_spettacolo()
+				_attesa()
 			else:
 				zona.luci.riaccendi()
 		&"bordo":
@@ -113,6 +115,8 @@ func _va(nodo: String, vel: float, id: int) -> bool:
 		zona.lei.dove = r.pos
 		zona.lei.guarda = Vector3(r.verso.x, 0, r.verso.z)
 		await get_tree().physics_frame
+		if not is_inside_tree():
+			return false
 		if id != _id:
 			return false
 	zona.lei.dove = r.pos
@@ -146,6 +150,56 @@ func _chiudi_scena(id: int) -> void:
 	zona.rete.fine_scena()
 
 
+# --- Il posto vuoto -----------------------------------------------------------------------------------------------------
+
+## Buio, e un posto libero in mezzo ai cartoni, con un filo di luce suo. Lo spettacolo comincia solo quando ti siedi. Chi
+## scende dritto al bordo non lo vede.
+var seduto := false
+
+
+func _attesa() -> void:
+	var id := _apri_scena("attesa")
+	var z = zona
+	z.rete.pos = ReteShow.NODI["casa"]
+	z.lei.modo = LeiShow.Modo.SOTTO
+	z.lei.dove = z.rete.pos
+	z.lei.subito()
+	z.luci.faro = 0.0
+	z.luci.corrente = 0.0
+	z.posto_libero(true)
+	while not seduto:
+		await get_tree().physics_frame
+		if not is_inside_tree() or id != _id:
+			return
+	z.posto_libero(false)
+	Audio.quadro(&"vuoto", 1.0)
+	_spettacolo()
+
+
+func siediti() -> void:
+	var p := GameState.player
+	if p == null or not is_instance_valid(p) or scena not in ["attesa", "spettacolo"]:
+		return
+	seduto = true
+	p.accovacciato_forzato = true
+	var v: Vector3 = zona.pubblico.vuoto
+	p.global_position = zona.to_global(Vector3(v.x, StrutturaShow.FILA_H + 0.02, v.z - 0.58))
+	p.look_at_point(zona.to_global(Vector3(0, 1.4, 7.4)))
+
+
+## Seduto, ci si alza camminando.
+func _seduta() -> void:
+	if not seduto:
+		return
+	var p := GameState.player
+	if p == null or not is_instance_valid(p) or GameState.is_dying or scena not in ["attesa", "spettacolo"] \
+			or Input.is_action_pressed(&"move_forward") or Input.is_action_pressed(&"move_back") \
+			or Input.is_action_pressed(&"move_left") or Input.is_action_pressed(&"move_right"):
+		seduto = false
+		if p and is_instance_valid(p):
+			p.accovacciato_forzato = false
+
+
 # --- Lo spettacolo delle quattro --------------------------------------------------------------------------------------
 
 func _spettacolo() -> void:
@@ -166,6 +220,7 @@ func _spettacolo() -> void:
 	SuoniVasca.suona("rele", z.to_global(LuciShow.CABINA))
 	z.luci.accendi_faro(2.2)
 	if not await _dopo(1.2, id): return
+	Audio.quadro(&"vuoto", 2.0, false)
 	_suona("C")
 	z.luci.corrente_a(1.0, 3.0)
 	if not await _va("s", 4.5, id): return
@@ -277,6 +332,8 @@ func argano() -> void:
 	var t := 0.0
 	while t < 3.4:
 		await get_tree().physics_frame
+		if not is_inside_tree():
+			return
 		if id != _id: return
 		t += get_physics_process_delta_time()
 		g.stretta = smoothstep(0.0, 1.0, t / 3.4) + 0.03 * sin(t * 40.0) * (t / 3.4)
@@ -350,6 +407,8 @@ func _strada_o_attacco(nodo: String, vel: float, id: int) -> bool:
 		zona.lei.dove = r.pos
 		zona.lei.guarda = Vector3(r.verso.x, 0, r.verso.z)
 		await get_tree().physics_frame
+		if not is_inside_tree():
+			return false
 		if id != _id:
 			return false
 		if _esposto():
@@ -362,6 +421,8 @@ func _aspetta_o_attacco(s: float, id: int) -> bool:
 	var t := 0.0
 	while t < s:
 		await get_tree().physics_frame
+		if not is_inside_tree():
+			return false
 		if id != _id:
 			return false
 		t += get_physics_process_delta_time()
@@ -378,6 +439,7 @@ func spina() -> void:
 	_id += 1
 	var id := _id
 	SuoniVasca.suona("rele", z.to_global(LuciShow.CABINA), 3.0, 0.8)
+	Audio.silenzio(1.6)
 	z.luci.faro = 0.0
 	z.luci.corrente_a(0.0, 0.08)
 	if not await _dopo(1.6, id): return
@@ -408,6 +470,8 @@ func _ultima_nota() -> void:
 	# se è chiusa nel bacino deve prima piegare la grata; poi arriva al pozzo per la sua strada
 	while z.rete.fase in [ReteShow.Fase.CHIUSA, ReteShow.Fase.INTERDETTA, ReteShow.Fase.ATTACCO]:
 		await get_tree().physics_frame
+		if not is_inside_tree():
+			return
 		if id != _id: return
 	z.in_scena = true
 	z.rete.comincia_scena()
@@ -415,6 +479,8 @@ func _ultima_nota() -> void:
 	# aspetta che il giocatore sia in fondo al palco, dove batte il faro
 	while z.rete.giocatore.z > -17.8:
 		await get_tree().physics_frame
+		if not is_inside_tree():
+			return
 		if id != _id: return
 	if not await _dopo(0.8, id): return
 	z.campane.attive = true
@@ -462,6 +528,7 @@ func _canta_coppia(id: int) -> void:
 
 ## Arriva alla fine e sbaglia: mezzo tono sopra, il dito a mezz'aria dove non c'è niente. Riprova. Guarda te.
 func _non_sa(id: int) -> void:
+	Audio.quadro(&"ascolto", 1.5)
 	while id == _id and _note_vive:
 		for i in 2:
 			zona.lei.clip("dirige", 0.25, true)
@@ -497,6 +564,8 @@ func _su_ultima(intero: bool) -> void:
 	var id := _id
 	var z = zona
 	scena = "applauso" if intero else "urlo"
+	Regista.fatto(&"ultima_nota", 3)
+	Audio.quadro(&"ascolto", 0.3, false)
 	z.raggiunta(&"palco")
 	if not intero:
 		# chi va dritto al do: la botola si apre lo stesso, lei resta col numero a metà
@@ -504,18 +573,30 @@ func _su_ultima(intero: bool) -> void:
 		Audio.suona(&"lei_urlo", z.lei.occhio())
 		z.lei.clip("inseguimento/incombe")
 		z.chiudi_gioco()
+		if not await _dopo(1.2, id): return
+		_foto()
 		return
+	# (campana, silenzio, e a 2 s lei la canta giusta: addons/audio/copioni.json)
+	Audio.copione(&"show_do", {"campana": z.campane._tubi[CampaneShow.DO], "lei": z.lei.corpo})
 	z.lei.clip("ascolta", 0.3)
-	if not await _dopo(1.6, id): return
-	SuoniVasca.suona("canto_do", z.lei.occhio(), 2.0)
-	if not await _dopo(2.2, id): return
+	if not await _dopo(4.0, id): return
+	# un istante: posa il mento sulle mani e ti guarda, grande, e non c'è altro
+	z.lei.sguardo = 1.0
+	z.lei.guarda = VascaShow.POSTO_NOTE - z.lei.dove
+	z.lei.clip("mento", 0.9)
+	z.luci.riflesso_a = 0.55
+	z.luci.corrente_a(0.12, 1.2)
+	if not await _dopo(4.0, id): return
+	z.luci.corrente_a(0.35, 0.8)
 	z.chiudi_gioco()
 	# la riverenza più profonda, al pubblico
 	z.lei.guarda = Vector3(0, 0, 1)
 	z.lei.sguardo = 0.0
 	z.lei.clip("riverenza", 0.5, true)
 	z.luci.segue = "lei"
-	if not await _dopo(3.2, id): return
+	if not await _dopo(1.5, id): return
+	_foto()
+	if not await _dopo(1.7, id): return
 	for k in 5:
 		SuoniVasca.suona("rele", z.to_global(Vector3(0, 8.0, 15.0 - k * 6.0)), -2.0)
 		z.luci.corrente = 0.35 * (1.0 - (k + 1) / 5.0)
@@ -527,6 +608,32 @@ func _su_ultima(intero: bool) -> void:
 	z.luci.mare = 1.0
 
 
+## Un lampo dalla platea vuota: la foto dal palco (racconto), con lei che s'inchina e te di spalle. Una volta sola in tutta
+## la partita; se il numero non è arrivato fin qui la dà [method VascaShow.esci].
+var foto_fatte := 0
+
+
+func _foto() -> void:
+	if foto_fatte > 0 or FotoSpeciali.ha(&"palco") or not is_inside_tree():
+		return
+	foto_fatte += 1
+	var z = zona
+	var dove: Vector3 = z.to_global(Vector3(1.15, 2.1, 15.6))
+	Audio.suona(&"flash_condensatore", dove, 0.0)
+	var l := OmniLight3D.new()
+	l.position = z.to_local(dove)
+	l.light_color = Color(1.0, 0.96, 0.9)
+	l.omni_range = 40.0
+	l.omni_attenuation = 0.6
+	l.light_energy = 6.0 * (0.4 if bool(Grafica.valore("riduci_lampi")) else 1.0)
+	z.add_child(l)
+	var tw := l.create_tween()
+	tw.tween_interval(0.10)
+	tw.tween_property(l, "light_energy", 0.0, 0.35)
+	tw.tween_callback(l.queue_free)
+	await FotoSpeciali.dal_palco(GameState.player, z.punto_foto(), 34.0)
+
+
 func fase(_f: ReteShow.Fase) -> void:
 	pass
 
@@ -535,6 +642,7 @@ func _physics_process(delta: float) -> void:
 	if zona == null or not zona.pronta:
 		return
 	_tieni_la_lancia(delta)
+	_seduta()
 	if _porta_cassa:
 		var c: Node3D = zona.casse["A"]
 		c.position = c.position.lerp(zona.rete.pos + Vector3(0, -0.2, 0), 1.0 - exp(-8.0 * delta))
@@ -587,6 +695,8 @@ func _sveglia() -> void:
 		return
 	while z.acqua.fase != AcquaDiLei.Fase.LONTANA:
 		await get_tree().physics_frame
+		if not is_inside_tree():
+			return
 		if id != _id: return
 	z.rete.pos = ReteShow.NODI["pozzo"]
 	_ultima_nota()
@@ -610,6 +720,8 @@ func _nuota(id: int) -> void:
 	z.lei.modo = LeiShow.Modo.SOTTO
 	while id == _id:
 		await get_tree().physics_frame
+		if not is_inside_tree():
+			return
 		if id != _id: return
 		var dt := get_physics_process_delta_time()
 		var meta := Vector3(5.0, -1.8, clampf(r.giocatore.z + 0.5, -10.5, 6.0))

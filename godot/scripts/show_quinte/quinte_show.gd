@@ -24,6 +24,12 @@ var recita: SpettacoloOmbre
 var sipario: SiparioBagnato
 var camerini: CameriniShow
 var dietro: DietroIlTelo
+## Da qui verso est (x del mondo: la fine dei costumi) il teatro non si vede più da nessun punto, e non si disegna.
+const TEATRO_SI_VEDE_DA := -39.0
+var _viva_da := 0.0
+## Il lumino da notte della tana (il nono): basso, sul muro di fronte ai lettini.
+const LUMINO := Vector3(-43.4, 0.34, 46.05)
+var _lumino: Node3D
 
 
 func _ready() -> void:
@@ -192,8 +198,30 @@ func _accendi_checkpoint() -> void:
 
 func _physics_process(delta: float) -> void:
 	var p := GameState.player
-	if not costruita or p == null or not is_instance_valid(p):
+	if not costruita:
 		return
+	_viva_da += delta
+	# (Posa cerca il muro col raggio: serve qualche passo di fisica dopo che la zona è accesa)
+	if _viva_da > 0.2 and _lumino == null:
+		_lumino = LuminoNotte.metti(self, LUMINO, Vector3.BACK, 9)
+		if _lumino == null:
+			_lumino = Node3D.new()
+			add_child(_lumino)
+	if p == null or not is_instance_valid(p):
+		return
+	# (i primi due secondi tutto acceso: la sonda dell'aria e il riscaldamento devono vedere la sala)
+	if _viva_da > 2.0:
+		var si := p.global_position.x < TEATRO_SI_VEDE_DA
+		if teatro.visible != si:
+			for n: Node3D in [teatro, regola, recita, sipario, dietro, sedia]:
+				n.visible = si
+		# (la foresta dei costumi sta dietro un muro finché non si arriva ai costumi del camerino: né disegnata né nelle ombre)
+		var q := p.global_position
+		si = q.z > 43.2 or q.x < -40.5
+		for k in 2:
+			var c := camerini.get_node("Costumi%d" % k) as Node3D
+			if c.visible != si:
+				c.visible = si
 	# seduto, ci si alza camminando
 	if _seduto_ora and (Input.is_action_pressed(&"move_forward") or Input.is_action_pressed(&"move_back")
 			or Input.is_action_pressed(&"move_left") or Input.is_action_pressed(&"move_right")):

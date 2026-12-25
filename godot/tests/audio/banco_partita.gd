@@ -1,7 +1,8 @@
 extends Node
 ## Quanto è piatta la partita: in ogni checkpoint del livello vero, sette secondi (due e mezzo camminando, il resto fermo), il
 ## Master registrato in tempo reale. Lo legge assets_src/audio/misura_partita.py.
-## Uso: godot --headless --path godot --script res://tests/run.gd -- res://tests/audio/banco_partita.gd <parte> <parti>
+## Uso: godot --headless --path godot --script res://tests/run.gd -- res://tests/audio/banco_partita.gd <parte> <parti> [secondi nome,nome]
+## (coi nomi: solo i checkpoint che li contengono, fermi per quei secondi; per vedere se un posto resta piatto a lungo)
 const LEVEL := "res://scenes/sala_principale.tscn"
 const SOSTA := 7.0
 
@@ -18,6 +19,8 @@ func _run() -> void:
 	var arg := OS.get_cmdline_user_args()
 	var parte := int(arg[1])
 	var parti := int(arg[2])
+	var sosta := float(arg[3]) if arg.size() > 3 else SOSTA
+	var solo := arg[4].split(",") if arg.size() > 4 else PackedStringArray()
 	AudioLoop.forza_riproduzione(true)
 	Game.pause_on_focus_loss = false
 	GameState.save_to_disk = false
@@ -42,7 +45,7 @@ func _run() -> void:
 		if &"spawn_point" in c and not String(c.name).contains("Buio"):
 			var sp: Node3D = c.get(&"spawn_point") if c.get(&"spawn_point") else c
 			var k := (sp.global_position / 3.0).round()
-			if not visti.has(k):
+			if not visti.has(k) and (solo.is_empty() or Array(solo).any(func(n): return String(c.name).contains(n))):
 				visti[k] = true
 				posti.append([String(c.name).trim_prefix("Checkpoint"), sp.global_position, sp.global_rotation.y])
 	var rec := AudioEffectRecord.new()
@@ -61,7 +64,7 @@ func _run() -> void:
 		Input.action_press(&"move_forward")
 		await _aspetta(2.5)
 		Input.action_release(&"move_forward")
-		await _aspetta(SOSTA - 2.5)
+		await _aspetta(sosta - 2.5)
 		segni.append(["%s · %s" % [Audio.stanze.nome, posti[i][0]], a, (Time.get_ticks_usec() - t0) / 1.0e6])
 	var durata := (Time.get_ticks_usec() - t0) / 1.0e6
 	rec.set_recording_active(false)

@@ -302,10 +302,15 @@ func _riga_specchio(dura: float) -> void:
 		culla.visible = true
 		culla.process_mode = Node.PROCESS_MODE_INHERIT
 		culla.sagome_per_lo_specchio(true)
+		# (tre per lato: in mezzo ci sei tu, e li copriresti)
+		for i in culla.attori.size():
+			var k := i - 3 if i >= 3 else i - 2
+			culla.attori[i].position.x = FinaleCulla.TU.x + (1.28 + 0.36 * absi(k)) * (1.0 if i >= 3 else -1.0)
 	var s: Dictionary = _nodi["specchio"]
 	(s["vista"] as SubViewport).render_target_update_mode = SubViewport.UPDATE_ALWAYS
 	(s["vetro"] as Node3D).visible = true
 	(s["filo"] as Light3D).visible = true
+	(s["tu"] as Node3D).visible = true
 	var m: ShaderMaterial = s["mat"]
 	var tw := create_tween()
 	tw.tween_method(func(k: float) -> void: m.set_shader_parameter(&"quanto", k), 0.0, 0.92, 1.3)
@@ -315,6 +320,7 @@ func _riga_specchio(dura: float) -> void:
 	if is_instance_valid(self):
 		(s["vista"] as SubViewport).render_target_update_mode = SubViewport.UPDATE_DISABLED
 		(s["vetro"] as Node3D).visible = false
+		(s["tu"] as Node3D).visible = false
 
 
 ## L'oblò è una lente spessa: da questa parte fa da specchio bombato, e in venti centimetri ci sta tutta la stanza.
@@ -329,6 +335,10 @@ func _specchia() -> void:
 	var cs := s["cam"] as Camera3D
 	cs.environment = cam.environment
 	cs.attributes = cam.attributes
+	var tu := s["tu"] as CorpoOmbra
+	if is_instance_valid(_pl):
+		tu.global_transform = Transform3D(Basis(Vector3.UP, _pl.yaw), _pl.global_position)
+		tu.posa(&"fermo", 0.0, 1.0)
 
 
 # --- 14-36: ti volti, la lanterna, i disegni, il foglio -----------------------------------------------------------------
@@ -795,7 +805,7 @@ func _fai_specchio() -> Dictionary:
 	var cam := Camera3D.new()
 	v.add_child(cam)
 	cam.current = true
-	cam.fov = 47.0
+	cam.fov = 58.0                       # (ci state tutti: tu davanti, col cappuccio intero, e loro ai lati)
 	cam.near = 0.3
 	cam.cull_mask &= ~2                  # (senza la lancia in mano)
 	var mi := MeshInstance3D.new()
@@ -813,7 +823,7 @@ func _fai_specchio() -> Dictionary:
 	var dentro := (luogo(0, 1) - luogo(0, 0)).normalized()
 	# (sul vetro dell'oblò, dalla parte della stanza, dentro la cornice)
 	mi.global_transform = Transform3D(Basis(Vector3.UP.cross(dentro), Vector3.UP, dentro), sala._oblo_chiuso() + dentro * 0.004)
-	cam.look_at_from_position(sala._oblo_chiuso() + dentro * 0.05, luogo(0.0, 5.2, 0.86))
+	cam.look_at_from_position(sala._oblo_chiuso() + dentro * 0.05, luogo(0.0, 5.2, 1.12))
 	# un filo di luce dietro di loro, che nella stanza non si vede: nello specchio sono sagome
 	var f := SpotLight3D.new()
 	f.light_color = Color(0.45, 0.62, 0.75)
@@ -824,7 +834,16 @@ func _fai_specchio() -> Dictionary:
 	f.visible = false
 	add_child(f)
 	f.look_at_from_position(luogo(0.0, 7.0, 2.6), luogo(0.0, sala.stanza_fondo, 0.7))
-	return {"vista": v, "cam": cam, "vetro": mi, "mat": m, "filo": f}
+	# tu, visto da fuori (squadra mani): la giacca col cappuccio e sotto niente. Lo vede solo questa camera
+	var tu := CorpoOmbra.new()
+	tu.name = "TuNelVetro"
+	tu.solo_ombra = false
+	tu.visible = false
+	add_child(tu)
+	for g in tu.find_children("*", "GeometryInstance3D", true, false):
+		Strati.metti(g as GeometryInstance3D, SalaTorre.STRATO_PREPARA)      # (la camera del giocatore non lo prende)
+		(g as GeometryInstance3D).cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	return {"vista": v, "cam": cam, "vetro": mi, "mat": m, "filo": f, "tu": tu}
 
 
 ## L'ombra: due burattini da 30 cm davanti a uno spot rosa vicino al portello, SHADOWS_ONLY; sul muro in fondo diventano

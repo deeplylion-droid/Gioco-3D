@@ -18,6 +18,9 @@ const SCATTI := {
 	"isola_b": [&"isola", "culla", Vector3(0.0, 1.93, 0.0), Vector3(-11.0, 1.6, -6.4), 62.0],
 	"palco": [&"palco", "note", Vector3(0.0, 1.9, -19.4), Vector3(0.0, 2.4, -10.0), 62.0],
 	"galleria": [&"palco", "galleria", Vector3(11.3, -1.6, 3.5), Vector3(8.6, -2.3, -1.5), 62.0],
+	"attesa": [&"bordo", "attesa", Vector3(-0.2, 4.1, 23.6), Vector3(0.6, 0.9, 12.0), 62.0],
+	"in_piedi": [&"isola", "piedi", Vector3(0.0, 1.93, 0.6), Vector3(0.6, 1.0, 20.0), 62.0],
+	"istante": [&"palco", "istante", Vector3(0.0, 1.9, -19.4), Vector3(-0.6, 1.9, -16.5), 62.0],
 	"alto": [&"bordo", "culla", Vector3(-8.5, 10.5, 24.5), Vector3(0.0, 0.0, -4.0), 80.0],
 }
 
@@ -127,6 +130,30 @@ func _prepara(v: VascaShow, come: String) -> void:
 			v.luci.corrente = 0.35
 			v.luci.riflesso_a = 1.0
 			v.luci.riflesso.light_energy = 1.5
+		"attesa":
+			v.luci.faro = 0.0
+			v.luci.corrente = 0.0
+			l.modo = LeiShow.Modo.SOTTO
+			l.dove = ReteShow.NODI["casa"]
+			l.subito()
+		"piedi":
+			v._applica_lei()
+			l.subito()
+			v.pubblico.in_piedi = true
+			v.pubblico.volta(Vector3(0, 0, 0))
+			v.pubblico.set_process(false)
+		"istante":
+			v.rete.pos = ReteShow.NODI["pozzo"]
+			v.regia._alza(4)
+			l.clip("mento", 0.0, true)
+			l.ap.seek(1.0, true)
+			l.sguardo = 1.0
+			l.subito()
+			v.luci.segue = "punto"
+			v.luci.punto = VascaShow.POSTO_NOTE + Vector3.UP * 0.8
+			v.luci.corrente = 0.12
+			v.luci.riflesso_a = 0.55
+			v.luci.riflesso.light_energy = 0.8
 		"galleria":
 			v.rete.pos = Vector3(5.0, -1.9, 0.6)
 			l.modo = LeiShow.Modo.SOTTO

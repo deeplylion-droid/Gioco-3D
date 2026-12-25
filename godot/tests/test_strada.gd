@@ -111,10 +111,29 @@ func _run() -> void:
 	var t_porta := Time.get_ticks_msec()
 	while not maniglione.is_open and Time.get_ticks_msec() - t_porta < 90000:
 		await _frames(10)
-	check(maniglione.is_open, "col maniglione la porta del ponte si apre (attesa delle stanze %.1f s)" % ((Time.get_ticks_msec() - t_porta) / 1000.0))
+	check(maniglione.is_open, "col maniglione la porta del ponte si apre (attesa %.1f s)" % ((Time.get_ticks_msec() - t_porta) / 1000.0))
 	await _vai("dalla porta del ponte su per le due rampe del raccordo", [tec.to_global(Vector3(47.4, 0, 1.4)),
 		tec.to_global(Vector3(51.6, 0, 1.4)), tec.to_global(Vector3(51.6, 0, 0.6)), tec.to_global(Vector3(51.6, 3.625, -6.2)),
-		tec.to_global(Vector3(50.0, 3.625, -7.8)), tec.to_global(Vector3(44.6, 7.25, -7.8))])
+		tec.to_global(Vector3(51.6, 3.625, -7.8))])
+	# (0.8.0: la rampa F2 è murata, si passa dalle rapide)
+	var inn := level.get_node(^"60_rapide_innesto") as InnestoRapide
+	inn.porta_l1.interact(p)
+	await _frames(120)
+	check(inn.porta_l1.is_open and inn.rapide != null, "la porta tiepida di L1 si apre sulle rapide")
+	var r := PiantaRapide.ORIGINE
+	await _vai("nella gola d'ingresso fino alla pedana", [r + Vector3(2.4, 0, 0), r + Vector3(2.6, 0, 3.0), r + Vector3(9.0, 0.6, 2.6)])
+	print("  (scorciatoia: gli scogli, la gola e il giro, li provano test_rapide_strada, _scene e _giro)")
+	inn.rapide.progresso = 8
+	inn.rapide.giro.gia_fatto()
+	p.teleport(r + Vector3(3.5, 3.75, -7.4))
+	var t_fiume := Time.get_ticks_msec()
+	while not AttesaZone.e_pronta(&"risalita") and Time.get_ticks_msec() - t_fiume < 90000:
+		await _frames(10)
+	await _vai("sulla terrazza fino all'uscita", [r + Vector3(1.0, 3.62, -7.08)])
+	inn.porta_t.interact(p)
+	await _frames(120)
+	check(inn.porta_t.is_open, "la porta di T si apre")
+	await _vai("fuori sul pianerottolo T", [tec.to_global(Vector3(44.55, 7.25, -7.8))])
 	await _vai("il corridoio C2 fino alla porta di servizio", [tec.to_global(Vector3(44.55, 7.25, -4.0)),
 		tec.to_global(Vector3(44.55, 9.05, 2.0)), tec.to_global(Vector3(44.55, 7.25, -5.1)), _mr("PortaC2")])
 
@@ -126,8 +145,11 @@ func _run() -> void:
 		ris.call(&"carica_subito")
 		await _frames(30)
 	var fiume := ris.get_node(^"Fiume/FiumeLento") as FiumeLento
-	await _vai("nel capannone fino all'imbarco", [(ris.get_node(^"Fiume/Marker/Ingresso") as Node3D).global_position,
-		(ris.get_node(^"Fiume/Marker/FineFila") as Node3D).global_position, (ris.get_node(^"Fiume/Marker/Imbarco") as Node3D).global_position])
+	var fila := [(ris.get_node(^"Fiume/Marker/Ingresso") as Node3D).global_position]
+	for q: Vector3 in preload("res://scripts/risalita/fiume_gioco.gd").fila_a_piedi():      # (girando attorno al bagnino in coda)
+		fila.append((ris.get_node(^"Fiume") as Node3D).to_global(q))
+	fila.append((ris.get_node(^"Fiume/Marker/Imbarco") as Node3D).global_position)
+	await _vai("nel capannone fino all'imbarco", fila)
 	print("  (scorciatoia: le paratie girate per il giro giusto, lo prova test_risalita)")
 	(fiume.get_node(^"Paratia1") as ParatiaFiume).a_destra = false
 	(fiume.get_node(^"Paratia3") as ParatiaFiume).a_destra = false
@@ -149,6 +171,9 @@ func _run() -> void:
 	inf.get_node(^"Interruttore").set(&"powered", true)
 	inf.call(&"_su_keycard", null)   # (la porta è in due tempi: la keycard la spalanca, test_infermeria_gioco)
 	await _frames(200)   # (l'anta si apre verso dentro in 2,6 s: si passa quando è contro il muro)
+	var fiume_casa := ris.get_node(^"Fiume") as Node3D
+	if fiume_casa.get(&"labirinto"):      # (acceso: la porta sta oltre il labirinto dei cieli; gli errori li prova test_labirinto_cieli)
+		await _vai("il labirinto dei cieli, dalla scala dell'approdo a quella della porta", LabirintoCieli.a_piedi().map(func(q: Vector3) -> Vector3: return fiume_casa.to_global(q)))
 	await _vai("dall'approdo, porta di servizio, zona del personale, infermeria, porta nord", [
 		porta.global_position + porta.global_basis.z * 0.8, porta.global_position - porta.global_basis.z * 1.5,
 		inf.to_global(Vector3(1.6, 0, 3.6)), inf.to_global(Vector3(1.8, 0, 1.6)), inf.to_global(Vector3(0.0, 0, 0.0)),

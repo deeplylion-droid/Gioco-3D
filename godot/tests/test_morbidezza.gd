@@ -244,6 +244,10 @@ func _esclusi() -> Array[RID]:
 			var corpo: Node = c if c is CollisionObject3D else c.get_parent()
 			if corpo is CollisionObject3D and not out.has((corpo as CollisionObject3D).get_rid()):
 				out.append((corpo as CollisionObject3D).get_rid())
+	# (i giochi appesi al cielo della sala, a 3,5 m: dondolano, la morbidezza non li conosce, e nel tuffo una punta ne sfiora uno per un fotogramma)
+	for c in get_tree().current_scene.find_children("CieloSala", "", true, false) if get_tree().current_scene else []:
+		for b in c.find_children("*", "CollisionObject3D", true, false):
+			out.append((b as CollisionObject3D).get_rid())
 	return out
 
 
@@ -420,7 +424,7 @@ func _tuffo(nome: String, quanto: float) -> Dictionary:
 				if conta and conta_k and _fuori_dalla_fossa(pu[i]) and not _nel_condotto(pu[i]) and lei.sotto_il_pavimento(pu[i]) and not lei.sotto_il_pavimento(pe[i]):
 					sotto += 1
 					if sotto < 4:
-						print("  sotto f%d k%d i%d posa %s esce %s sim %s" % [f, k, i, pe[i], pu[i], (_sim[f][k] as PackedVector3Array)[i]])
+						print("  sotto f%d k%d i%d posa %s esce %s sim %s, sotto a %s" % [f, k, i, pe[i], pu[i], (_sim[f][k] as PackedVector3Array)[i], _cosa(pu[i] + Vector3.UP * 3.0, pu[i])])
 		if f == 0:
 			primo_diff = fd
 		max_diff = maxf(max_diff, fd)

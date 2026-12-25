@@ -116,7 +116,7 @@ func _metti(delta: float) -> void:
 	# i tentacoli stanno sotto il pelo: fuori dalla camera del riflesso, se no si specchierebbero all'insù
 	for m in _tentacoli:
 		# (sulle punte invece si vedono, anche nello specchio)
-		m.layers = WaterBody.POOL_INTERIOR_LAYER if _oriz < 0.5 and _orlo < ReteShow.PELO + 0.5 else 1
+		Strati.metti(m, WaterBody.POOL_INTERIOR_LAYER if _oriz < 0.5 and _orlo < ReteShow.PELO + 0.5 else 1)
 	# SU: in piedi, l'orlo della campana alla quota giusta. L'occhio sta 1,95 m sopra l'orlo.
 	var orlo := ReteShow.PELO - 1.95 * (1.0 - _emersa)
 	if not is_nan(quota) and modo == Modo.SU:

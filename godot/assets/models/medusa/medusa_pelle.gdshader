@@ -5,6 +5,7 @@ render_mode diffuse_burley, specular_schlick_ggx, cull_back;
 #include "medusa_vivo.gdshaderinc"
 uniform float bordo_morbido : hint_range(0.0, 1.0) = 1.0;   // 0: com'era (post-camera, 0.8.0)
 uniform bool con_texture = true;
+uniform bool mani = false;                               // le mani non sono di una bambola: nocche, vene, unghie, polpastrelli raggrinziti dall'acqua
 uniform sampler2D tex_colore : source_color, filter_linear_mipmap_anisotropic;
 uniform sampler2D tex_crepe : filter_linear_mipmap_anisotropic, repeat_disable;         // tools/blender/medusa_crepe.py
 uniform sampler2D tex_ditate : filter_linear_mipmap, repeat_enable;
@@ -17,11 +18,13 @@ varying vec3 r;
 varying float sottile;
 varying float busto;
 varying float occ;
+varying vec3 dita;                                       // nocca, polpastrello, dorso
 
 void vertex() {
 	r = CUSTOM0.xyz;
 	sottile = CUSTOM0.w;
-	busto = CUSTOM1.x;
+	busto = mani ? 1.0 : CUSTOM1.x;
+	dita = mani ? vec3(CUSTOM1.x, CUSTOM1.z, CUSTOM1.w) : vec3(0.0);
 	occ = CUSTOM1.y;
 }
 
@@ -39,7 +42,7 @@ void fragment() {
 	float macchia = smoothstep(0.42, 0.80, texture(trama, vec3(r.x * 1.9, r.y * 0.55, r.z * 1.9) + 0.27).b);
 	col *= mix(1.0, 0.62, macchia * sporco);
 	float mano = texture(tex_ditate, r.xy * 1.6 + vec2(0.31, 0.0)).r * ditate * smoothstep(0.0, 0.15, r.z);
-	float cucitura = exp(-pow((r.z - 0.012 - 0.004 * sin(r.y * 23.0)) / 0.0017, 2.0)) * smoothstep(2.72, 2.80, r.y) * liscio;
+	float cucitura = exp(-(((r.z - 0.012 - 0.004 * sin(r.y * 23.0)) / 0.0017) * ((r.z - 0.012 - 0.004 * sin(r.y * 23.0)) / 0.0017))) * smoothstep(2.72, 2.80, r.y) * liscio;
 	float ruvido = mix(0.36, 0.26, bagnato) + 0.14 * (t2.b - 0.5) + 0.10 * macchia * sporco + 0.18 * mano;
 	// --- dove cede. Le crepe nascono dall'orbita e corrono all'indietro: con «crepe» crescono, si biforcano, si aprono
 	vec3 dt = r - TESTA;
@@ -52,24 +55,54 @@ void fragment() {
 	float mezza = quanto * (0.45 + 4.2 * cr.b) * (0.55 + 0.55 * crepe) * mix(0.75, 1.25, t2.b);   // mm, mezza larghezza
 	float sfuma = max(fwidth(da), 0.25);
 	float crepa = smoothstep(-sfuma, sfuma, mezza - da) * step(0.02, quanto) * vicino;
-	float labbro = exp(-pow((da - mezza - 1.3) / 1.2, 2.0)) * quanto * vicino;
+	float labbro = exp(-(((da - mezza - 1.3) / 1.2) * ((da - mezza - 1.3) / 1.2))) * quanto * vicino;
 	// la ragnatela sottile della vernice, solo accanto alle crepe: scura, senza luce
 	float rete = (1.0 - smoothstep(0.10, 0.45, cr.a * 6.0)) * exp(-da / 7.0) * quanto * vicino * (1.0 - crepa);
 	// --- acqua: gocce (celle 3D tagliate dalla superficie) e rivoli che scendono
 	float goccia = 0.0;
+	float scia = 0.0;
+	vec3 pende = vec3(0.0);
+	vec3 segno = vec3(0.0);
 	if (vicino > 0.0) {
-		float rg = mix(0.10, 0.40, smoothstep(0.30, 0.75, t1.b)) * bagnato;
-		float ag = texture(trama, r * 6.5 + 0.77).a;
-		goccia = rg > 0.03 ? sqrt(max(1.0 - (ag * ag) / (rg * rg), 0.0)) * vicino : 0.0;
+		float px = max(length(dFdx(r)), length(dFdy(r)));
+		gocce(r, mix(0.25, 1.0, smoothstep(0.30, 0.75, t1.b)) * bagnato, (t2.rgb - 0.5) * 0.9, px, pende, segno, scia);
+		goccia = segno.x;
 	}
 	float rivolo = smoothstep(0.55, 0.95, texture(trama, vec3(r.x * 3.1, r.y * 0.33 + TIME * 0.035, r.z * 3.1)).g) * bagnato;
 	// --- i denti che premono da dentro
 	float yb = 3.700 + 1.05 * r.x * r.x;
-	float arco = exp(-pow((r.y - yb) / 0.020, 2.0)) * (1.0 - smoothstep(0.10, 0.145, abs(r.x))) * smoothstep(0.12, 0.2, r.z);
+	float arco = exp(-(((r.y - yb) / 0.020) * ((r.y - yb) / 0.020))) * (1.0 - smoothstep(0.10, 0.145, abs(r.x))) * smoothstep(0.12, 0.2, r.z);
 	float dente = pow(abs(cos(r.x * PI / 0.026 + 0.6 * sin(r.x * 31.0))), 0.7);
 	float spinge = preme * arco;
-	float h = 0.0011 * goccia + 0.0006 * rivolo - 0.0050 * crepa + 0.0012 * labbro - 0.0004 * rete + 0.0006 * cucitura + 0.0100 * spinge * dente;
+	float h = 0.0006 * rivolo - 0.0050 * crepa + 0.0012 * labbro - 0.0004 * rete + 0.0006 * cucitura + 0.0100 * spinge * dente;
+	float unghia = 0.0;
+	if (mani && vicino > 0.0) {
+		float nocca = clamp(dita.x, 0.0, 1.0);
+		float da_nocca = 0.011 * sqrt(-log(max(nocca, 0.003)));                                // m dalla giuntura
+		float dorso = smoothstep(0.45, 0.75, dita.z);
+		unghia = smoothstep(0.42, 0.50, dita.y) * smoothstep(0.86, 0.93, dita.z);
+		// le pieghe della pelle sulle nocche, tante e irregolari sul dorso, tre sole sul palmo
+		float piega = pow(0.5 + 0.5 * cos((da_nocca + 0.0060 * (t2.b - 0.5) + 0.004 * (t1.b - 0.5)) * TAU / mix(0.0100, 0.0062, dorso)), 3.0) * smoothstep(0.10, 0.60, nocca);
+		// trent'anni in acqua: i polpastrelli raggrinziti
+		float grinza = smoothstep(0.30, 0.0, texture(trama, r * 15.0).r) * smoothstep(0.10, 0.55, dita.y) * (1.0 - unghia);
+		float vena = pow(texture(trama, r * 3.4 + 0.6).g, 2.0) * dorso * (1.0 - nocca) * (1.0 - smoothstep(0.0, 0.2, dita.y));
+		float poro = texture(trama, r * 27.0).b - 0.5;
+		h += -0.0006 * piega - 0.0006 * grinza + 0.0011 * vena + 0.00025 * poro + 0.0009 * unghia;
+		// il sangue sta nelle nocche e nelle punte; le vene sotto pelle, livide
+		col = mix(col, col * vec3(1.22, 0.66, 0.78), 0.65 * max(0.7 * nocca, smoothstep(0.1, 0.8, dita.y)));
+		col = mix(col, col * vec3(0.55, 0.62, 0.95), 0.55 * vena);
+		col *= 1.0 - 0.45 * piega - 0.35 * grinza;
+		col *= 1.0 + 0.22 * poro;
+		float orlo_unghia = unghia * (1.0 - unghia) * 4.0;
+		col = mix(col, vec3(0.50, 0.40, 0.50), 0.75 * unghia) * (1.0 - 0.6 * orlo_unghia);
+		ruvido = mix(ruvido + 0.12, 0.16, unghia);
+	}
 	vec3 ns = rilievo(n, VERTEX, h);
+	// la goccia: una lente. Tonda, col riflesso in alto, chiara in basso dove la luce l'attraversa, e l'ombra sotto
+	if (goccia + scia > 0.001) { ns = normalize(mix(ns, rilievo_da(n, VERTEX, r, pende), max(goccia, 0.7 * scia))); }
+	col *= 1.0 - 0.42 * segno.y;
+	col *= mix(1.0, 0.72 + 0.62 * smoothstep(-0.7, 0.9, segno.z), goccia);
+	col *= 1.0 - 0.18 * scia;
 	NORMAL = ns;
 	// --- la luce di dentro
 	float d_occhio = length((r - OCCHIO) * vec3(1.0, 1.0, 0.55));
@@ -106,9 +139,9 @@ void fragment() {
 	ALBEDO = col * buio * mix(0.72, 1.0, smoothstep(0.0, 0.7, occ));
 	AO = smoothstep(0.0, 0.75, occ);
 	AO_LIGHT_AFFECT = 0.25;
-	ROUGHNESS = clamp(mix(ruvido, 0.10, max(goccia > 0.02 ? 0.9 : 0.0, 0.8 * rivolo)), 0.06, 1.0);
+	ROUGHNESS = clamp(mix(ruvido, 0.07, max(max(goccia, 0.8 * scia), 0.8 * rivolo)), 0.06, 1.0);
 	SPECULAR = 0.5 * buio;
-	CLEARCOAT = 0.55 * bagnato * (1.0 - crepa) * buio;
+	CLEARCOAT = (mani ? mix(0.22, 0.6, unghia) : 0.55) * bagnato * (1.0 - crepa) * buio;
 	CLEARCOAT_ROUGHNESS = 0.12 + 0.30 * mano + 0.25 * t1.b;
 	// (l'ultimo pixel della sagoma: il lucido radente lì diventa una riga bianca seghettata. Solo quello, il resto resta bagnato)
 	float orlo = (1.0 - smoothstep(0.04, 0.26, dot(NORMAL, VIEW))) * bordo_morbido;

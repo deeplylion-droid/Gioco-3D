@@ -60,7 +60,7 @@ func costruisci() -> void:
 		mi.material_override = _mat[pezzi[1]]
 		# (quello che sta sotto il pelo non entra nella camera del riflesso, se no copre lo specchio)
 		if pezzi[0] in ["vasca", "bacini", "galleria"]:
-			mi.layers = WaterBody.POOL_INTERIOR_LAYER
+			Strati.metti(mi, WaterBody.POOL_INTERIOR_LAYER)
 		add_child(mi)
 	_st.clear()
 
@@ -127,16 +127,44 @@ func scatola(parte: String, mat: String, a: Vector3, b: Vector3, solido := true)
 				st.set_uv(uv[i])
 				st.add_vertex(q[i])
 	if solido:
-		forma_scatola(c, m * 2.0)
+		forma_scatola(c, m * 2.0, mat, parte)
 
 
-func forma_scatola(c: Vector3, misura: Vector3) -> void:
+## Un corpo per ogni suolo: i passi suonano di quello che c'è sotto (metadati «passo» e «bagnato»), e la galleria ha la sua
+## acustica.
+var _corpi := {}
+
+
+func corpo_di(mat: String, parte := "") -> StaticBody3D:
+	var sotto := parte == "galleria"
+	var passo: StringName = {"assi": &"legno", "metallo": &"metallo", "grata": &"grata"}.get(mat, &"")
+	var bagnato := mat in ["pavimento", "piastrelle"]
+	if passo == &"" and not bagnato and not sotto:
+		return corpo
+	var k := "%s%s%s" % [passo, "_bagnato" if bagnato else "", "_galleria" if sotto else ""]
+	if not _corpi.has(k):
+		var c := StaticBody3D.new()
+		c.name = "Collisioni_" + k
+		c.collision_layer = Layers.WORLD
+		c.collision_mask = 0
+		if passo != &"":
+			c.set_meta(&"passo", passo)
+		if bagnato:
+			c.set_meta(&"bagnato", true)
+		if sotto:
+			c.set_meta(&"acustica", &"show_galleria")
+		add_child(c)
+		_corpi[k] = c
+	return _corpi[k]
+
+
+func forma_scatola(c: Vector3, misura: Vector3, mat := "", parte := "") -> void:
 	var cs := CollisionShape3D.new()
 	var s := BoxShape3D.new()
 	s.size = misura
 	cs.shape = s
 	cs.position = c
-	corpo.add_child(cs)
+	corpo_di(mat, parte).add_child(cs)
 
 
 ## Un cilindro dritto (isola, tralicci), con la collisione se [param solido].

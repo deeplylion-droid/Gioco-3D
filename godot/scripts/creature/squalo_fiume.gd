@@ -33,7 +33,7 @@ const SHADER_SCIA := preload("res://shaders/creature/scia_squalo.gdshader")
 ## usa FiumeArrivi: di spalle che si volta, in piedi con l'acqua alle ginocchia e la testa piegata, a braccia aperte, le unghie in cima
 ## alla chiusa. Per ognuna l'animazione e di quanto è girato rispetto al posto che gli danno (rad).
 const POSE := {&"in_piedi_spalle": [&"fiume_voltato", PI], &"in_piedi_fronte": [&"fiume_in_piedi", 0.0],
-		&"braccia_aperte": [&"fiume_braccia_aperte", 0.0], &"unghie_chiusa": [&"fiume_unghie", 0.0], &"mano": [&"fiume_mano", 0.0]}
+		&"braccia_aperte": [&"fiume_braccia_aperte", 0.0], &"strada_spalle": [&"strada_spalle", 0.0], &"unghie_chiusa": [&"fiume_unghie", 0.0], &"mano": [&"fiume_mano", 0.0]}
 ## Le pose che toccano qualcosa (la mano sul bordo, le unghie sulla chiusa) sono spente: negli scatti del 24 dicembre la mano resta
 ## sospesa sopra la ciambella e le unghie non si leggono. Vero solo quando il collaudo le vede appoggiate.
 static var pose_a_contatto := false

@@ -9,7 +9,7 @@
 	"spogliatoi_grata": {"n": 6, "zona": "spogliatoi", "famiglia": "porta", "forza": 3, "attivo": true},
 	"lavapiedi_neon": {"n": 7, "zona": "lavapiedi", "famiglia": "luce", "forza": 3, "attivo": true},
 	"sala_pallone": {"n": 8, "zona": "sala", "famiglia": "posa", "forza": 2, "attivo": true},
-	"sala_orsacchiotto": {"n": 9, "zona": "sala", "famiglia": "posa", "forza": 2, "attivo": false},
+	"sala_orsacchiotto": {"n": 9, "zona": "sala", "famiglia": "posa", "forza": 2, "attivo": true},
 	"sala_paperella": {"n": 10, "zona": "sala", "famiglia": "posa", "forza": 1, "attivo": true},
 	"sala_sigla": {"n": 11, "zona": "sala", "famiglia": "suono", "forza": 3, "attivo": true},
 	"sala_secchio": {"n": 12, "zona": "sala", "famiglia": "acqua", "forza": 2, "attivo": false},
@@ -21,11 +21,11 @@
 	"onde_corre_nel_tubo": {"n": 18, "zona": "onde", "famiglia": "suono", "forza": 3, "attivo": true},
 	"sala_pompe_bolle": {"n": 19, "zona": "sala_pompe", "famiglia": "acqua", "forza": 2, "attivo": true},
 	"rapide_ciabattine": {"n": 20, "zona": "rapide", "famiglia": "posa", "forza": 3, "attivo": true},
-	"rapide_luce_sotto": {"n": 21, "zona": "rapide", "famiglia": "luce", "forza": 3, "attivo": true},
-	"rapide_pastello": {"n": 22, "zona": "rapide", "famiglia": "posa", "forza": 1, "attivo": true},
+	"rapide_luce_sotto": {"n": 21, "zona": "rapide", "famiglia": "luce", "forza": 3, "attivo": false},
+	"rapide_pastello": {"n": 22, "zona": "rapide", "famiglia": "posa", "forza": 1, "attivo": false},
 	"raccordo_macchia": {"n": 23, "zona": "raccordo", "famiglia": "posa", "forza": 3, "attivo": true},
-	"fiume_altoparlante": {"n": 24, "zona": "fiume", "famiglia": "suono", "forza": 3, "attivo": true},
-	"fiume_pappagallo": {"n": 25, "zona": "fiume", "famiglia": "suono", "forza": 3, "attivo": true},
+	"fiume_altoparlante": {"n": 24, "zona": "fiume", "famiglia": "suono", "forza": 3, "attivo": false},
+	"fiume_pappagallo": {"n": 25, "zona": "fiume", "famiglia": "suono", "forza": 3, "attivo": false},
 	"fiume_scatolone": {"n": 26, "zona": "fiume", "famiglia": "acqua", "forza": 2, "attivo": true},
 	"disegni_foglio": {"n": 27, "zona": "disegni", "famiglia": "suono", "forza": 2, "attivo": true},
 	"disegni_cerchi": {"n": 28, "zona": "disegni", "famiglia": "acqua", "forza": 3, "attivo": true},
@@ -46,6 +46,12 @@
 	"torre_scivolo": {"n": 43, "zona": "torre", "famiglia": "suono", "forza": 3, "attivo": true},
 	"torre_secchiello": {"n": 44, "zona": "torre", "famiglia": "posa", "forza": 2, "attivo": true},
 	"condotte_lenzuolo": {"n": 45, "zona": "condotte", "famiglia": "sagoma", "forza": 3, "attivo": true},
-	"stazione_pesci": {"n": 46, "zona": "tunnel_fine", "famiglia": "posa", "forza": 3, "attivo": true}
+	"stazione_pesci": {"n": 46, "zona": "tunnel_fine", "famiglia": "posa", "forza": 3, "attivo": true},
+	"fiume_teste": {"n": 47, "zona": "fiume", "famiglia": "posa", "forza": 3, "attivo": true},
+	"fiume_festa": {"n": 48, "zona": "fiume", "famiglia": "posa", "forza": 3, "attivo": true},
+	"infermeria_attesa": {"n": 49, "zona": "infermeria", "famiglia": "posa", "forza": 3, "attivo": true},
+	"infermeria_giostrina": {"n": 50, "zona": "infermeria", "famiglia": "suono", "forza": 2, "attivo": true},
+	"torre_pallone": {"n": 51, "zona": "torre", "famiglia": "acqua", "forza": 3, "attivo": true},
+	"tunnel_bussa": {"n": 52, "zona": "tunnel_fine", "famiglia": "suono", "forza": 3, "attivo": true}
 }
 }

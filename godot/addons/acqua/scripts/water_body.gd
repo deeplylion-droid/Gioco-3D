@@ -122,6 +122,8 @@ var luce_media := Color(0, 0, 0):
 	set(v):
 		luce_media = v
 		_mark_dirty()
+## La luce del ricordo (RicordoAcqua), in più sui muri intorno.
+var luce_ricordo := Color(0, 0, 0)
 var _was_empty := false
 var _pende := 0.0
 
@@ -455,6 +457,8 @@ func _apply_level() -> void:
 	if _surface:
 		_surface.position = Vector3(0.0, level - global_position.y if is_inside_tree() else level, 0.0)
 		_surface.visible = level > bottom + 0.005
+	if material:
+		material.set_shader_parameter(&"alta", maxf(level - bottom, 0.0))
 	_mark_dirty()
 
 
@@ -462,6 +466,7 @@ func _apply_style() -> void:
 	if material == null:
 		return
 	var st := style if style else WaterStyle.new()
+	material.set_shader_parameter(&"alta", maxf(level - bottom, 0.0))
 	material.set_shader_parameter("absorption", st.absorption)
 	material.set_shader_parameter("turbidity", st.turbidity)
 	material.set_shader_parameter("scatter_color", st.scatter_color)
@@ -475,6 +480,7 @@ func _apply_style() -> void:
 	material.set_shader_parameter("reflection_strength", st.reflection_strength)
 	material.set_shader_parameter("reflection_stretch", st.reflection_stretch)
 	material.set_shader_parameter("onde_forza", st.onde_forza)
+	material.set_shader_parameter("riflesso_alto", st.riflesso_alto)
 	material.set_shader_parameter("onde_scala", maxf(st.caustics_scale, 0.05))
 	material.set_shader_parameter("foam_color", st.foam_color)
 	material.set_shader_parameter("foam_shore_amount", st.foam_shore_amount)
@@ -496,10 +502,10 @@ func _on_quality_changed(q: int) -> void:
 	# riflessi
 	var mode := 1
 	if q == 0:
-		mode = 0
+		mode = 0 if capture_env_cubemap else 1   # (senza cubemap non avrebbe niente da riflettere: una lastra nera)
 	elif q == 2 and planar_reflection_on_high:
 		mode = 2
-	material.set_shader_parameter("ssr_steps", [12, 24, 40][q])
+	material.set_shader_parameter("ssr_steps", [12, 20, 28][q])
 	_set_planar(mode == 2)
 	material.set_shader_parameter("reflection_mode", mode)
 	# increspature (si ricrea la simulazione solo se cambia la risoluzione)

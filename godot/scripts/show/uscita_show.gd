@@ -221,7 +221,9 @@ func _physics_process(_delta: float) -> void:
 	if q.x > SX0 - 0.1 and q.x < SX1 + 0.1 and q.y > -0.3 and q.y < 1.5 and q.z > Z_SARACINESCA + 1.6 and q.z < Z_SARACINESCA + 8.0:
 		GameState.capture_snapshot("show_uscita", VascaShow.ORDINI[&"palco"],
 				Transform3D(Basis(Vector3.UP, PI), Vector3((SX0 + SX1) * 0.5, 0.05, Z_SARACINESCA + 2.4)))
-		_vasca.esci()
+		var v := _vasca
+		_vasca = null
+		v.esci()
 
 
 # --- C3 ----------------------------------------------------------------------------------------------------------------

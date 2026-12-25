@@ -138,7 +138,7 @@ static func _giocattolo(sala: Node, che: String, alto: float) -> StaticBody3D:
 	# (a terra con i punti della mesh: la forma semplificata scende fino a 1,5 cm più in basso e i lettini restavano sospesi)
 	var vera := _scatola(da.mesh.get_faces(), Transform3D(base, Vector3.ZERO))
 	m.transform = Transform3D(base, -Vector3(bb.get_center().x, vera.position.y, bb.get_center().z))
-	m.gi_mode = GeometryInstance3D.GI_MODE_DYNAMIC
+	m.gi_mode = GeometryInstance3D.GI_MODE_STATIC   # (mai dinamica: il motore la ridisegnerebbe nel rimbalzo a ogni fotogramma)
 	var corpo := StaticBody3D.new()
 	corpo.collision_layer = Layers.WORLD
 	corpo.collision_mask = 0
@@ -383,10 +383,10 @@ func _mira(o: Vector3) -> Vector3:
 
 func _spazza(delta: float, p: Player) -> void:
 	var o := AcquaDiLei._lei.global_position
-	if not faro.acceso and _chiude < 0.0 and _t >= 0.75:
+	if not faro.acceso and _chiude < 0.0 and _t >= (1.3 if acqua._affiora_gesto else 0.75):
 		faro.accendi(_mira(o), 0.5)
 		AcquaDiLei._lei.segui_con_la_testa(0.8, 0.5)
-	if _t >= 1.3 and _chiude < 0.0:
+	if _t >= (1.9 if acqua._affiora_gesto else 1.3) and _chiude < 0.0:
 		faro.riconosce = not _prima
 		if _passo < _passi.size():
 			var meta: float = _passi[_passo][0]
@@ -403,7 +403,7 @@ func _spazza(delta: float, p: Player) -> void:
 		elif not faro.visto:
 			_chiudi()
 		faro.mira = _mira(o)
-	if _t > 9.0 and _chiude < 0.0 and not faro.visto:
+	if _t > 10.0 and _chiude < 0.0 and not faro.visto:
 		_chiudi()
 	_segna_nascondiglio(p)
 	_dopo_la_palpebra(delta)
@@ -446,7 +446,8 @@ func _su_trovato() -> void:
 		stato = Stato.RIDE
 		_t = 0.0
 		Audio.suona(&"lei_tre_note", faro.global_position)
-		get_tree().create_timer(0.7, false).timeout.connect(_manata)
+		var segni := AcquaDiLei._lei.gesto(&"manata", &"affacciata")
+		get_tree().create_timer(float(segni.get("colpo", 0.7)), false).timeout.connect(_manata)
 	elif volte_trovato == 2:
 		# sale dal lato più vicino: l'avviso è intero, e se sei sul bordo ti prende
 		stato = Stato.ADDOSSO

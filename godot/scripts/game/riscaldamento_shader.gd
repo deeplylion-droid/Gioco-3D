@@ -13,10 +13,10 @@ extends Node
 
 signal finito
 
-## Solo per test_effetti_primo_uso: il riscaldamento di base, senza i campioni delle squadre, lei all'oblò e la lancia
-## (su llvmpipe tutti insieme non stanno in memoria). I campioni li compila test_campioni_squadre, lei e la lancia le
-## guarda test_riscaldamento_pipeline.
+## Solo per i test col renderer vero e per la prova su Vulkan della CI (--riscaldamento-base) (su llvmpipe tutto insieme non sta in memoria, o nel tempo): senza i campioni delle
+## squadre, che compila test_campioni_squadre; e senza lei all'oblò e la lancia, che guarda test_riscaldamento_pipeline.
 static var senza_squadre := false
+static var senza_lei := false
 
 ## Quanto lavoro per fotogramma (la schermata non deve mai fermarsi più di 100 ms).
 const MS_PER_FOTOGRAMMA := 30.0
@@ -38,6 +38,10 @@ var _peggiore_ms := 0.0
 
 
 func _ready() -> void:
+	# (la prova su Vulkan della CI: su llvmpipe ogni pipeline resta in RAM, e con tutte il runner non arriva in gioco)
+	if OS.get_cmdline_user_args().has("--riscaldamento-base"):
+		senza_squadre = true
+		senza_lei = true
 	_materiali = materiali()
 	totale = _materiali.size() * 2
 	_run.call_deferred()
@@ -134,7 +138,10 @@ func _run() -> void:
 		if not is_inside_tree():
 			return
 	# 2. le pipeline: i materiali disegnati fuori vista (solo col renderer vero)
-	if DisplayServer.get_name() != "headless" and RenderingServer.get_rendering_device() != null:
+	# (--senza-riscaldamento: solo per le partenze della Prova su Vulkan; niente disegni prima, e llvmpipe compila quello che
+	# si vede. Quello che si prova lì è arrivare, morire, ripartire e uscire)
+	if DisplayServer.get_name() != "headless" and RenderingServer.get_rendering_device() != null \
+			and not OS.get_cmdline_user_args().has("--senza-riscaldamento"):
 		await _disegna()
 	fatti = totale
 	concluso = true
@@ -235,7 +242,7 @@ func _disegna() -> void:
 	await _disegna_campioni_schermo(sv)
 	if not is_inside_tree():
 		return
-	if senza_squadre:
+	if senza_lei:
 		await get_tree().process_frame
 		sv.queue_free()
 		return
@@ -645,6 +652,15 @@ func _disegna_oblo(sv: SubViewport) -> void:
 			return
 		if is_instance_valid(gi):
 			gi.visible = false
+	# e alla fine tutti insieme: la pelle di lei lascia passare la luce (SSS), e quando entra in vista il motore disegna con altre
+	# pipeline anche l'oblò che le sta attorno
+	pezzo = "oblò: tutto insieme"
+	for gi in pezzi:
+		if is_instance_valid(gi):
+			gi.visible = true
+	await _passi_ombre()
+	if not is_inside_tree():
+		return
 	o.queue_free()
 
 
@@ -660,7 +676,7 @@ const LANCIA := "res://scenes/player/lance/lancia_c1.tscn"
 func _disegna_lancia(sv: SubViewport) -> void:
 	if not ResourceLoader.exists(LANCIA):
 		return
-	if ResourceLoader.load_threaded_request(LANCIA, "PackedScene") != OK:
+	if Game.carica_in_thread(LANCIA, "PackedScene") != OK:
 		return
 	while ResourceLoader.load_threaded_get_status(LANCIA) == ResourceLoader.THREAD_LOAD_IN_PROGRESS:
 		await get_tree().process_frame
@@ -842,6 +858,10 @@ static func _fuori_vista(radice: Node3D) -> Dictionary:
 			primo = false
 	# se la zona esce dalla scena a metà (la morte mentre si disegna: la sala si libera), gli strati tornano subito,
 	# coi nodi ancora nella scena; la coroutine poi trova la zona uscita e si ferma
+	# (chi si disegna due volte di fila, come il bambino che si affaccia, ha ancora il collegamento del giro di prima)
+	for c in radice.tree_exiting.get_connections():
+		if (c["callable"] as Callable).get_method() == &"_rimetti":
+			radice.tree_exiting.disconnect(c["callable"])
 	radice.tree_exiting.connect(_rimetti.bind(radice, stato), CONNECT_ONE_SHOT)
 	return stato
 

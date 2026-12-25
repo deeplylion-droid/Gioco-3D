@@ -1,0 +1,93 @@
+[
+	{
+		"zona": "rapide",
+		"nodo": "Giro/GommoneGiallo/Cintura0",
+		"squadra": "rapide",
+		"problema": "compenetra",
+		"pos": [
+			5.51,
+			3.97,
+			-9.41
+		],
+		"stato": "voluto",
+		"motivo": "i due capi della cintura sono cuciti nel tubolare del sedile: entrano 3-4 cm nella gomma, il resto (che si vede) passa sopra"
+	},
+	{
+		"zona": "rapide",
+		"nodo": "Giro/GommoneGiallo/Cintura1",
+		"squadra": "rapide",
+		"problema": "compenetra",
+		"pos": [
+			5.55,
+			3.97,
+			-10.73
+		],
+		"stato": "voluto",
+		"motivo": "i due capi della cintura sono cuciti nel tubolare del sedile: entrano 3-4 cm nella gomma, il resto (che si vede) passa sopra"
+	},
+	{
+		"zona": "rapide",
+		"nodo": "Giro/GommoneGiallo/Cintura2",
+		"squadra": "rapide",
+		"problema": "compenetra",
+		"pos": [
+			5.45,
+			4.05,
+			-9.75
+		],
+		"stato": "voluto",
+		"motivo": "i due capi della cintura sono cuciti nel tubolare del sedile: entrano 3-4 cm nella gomma, il resto (che si vede) passa sopra"
+	},
+	{
+		"zona": "rapide",
+		"nodo": "60_rapide_innesto/Rapide/Guscio/Roccia/roccia_00",
+		"squadra": "rapide",
+		"problema": "ingombro",
+		"pos": [
+			11.0,
+			-1.96,
+			54.25
+		],
+		"stato": "voluto",
+		"motivo": "una cella di 25 cm sull'orlo sud della terrazza, dove la roccia risale: ha la sua collisione, ci si ferma contro; l'uscita e' dalla parte opposta, a 8 m"
+	},
+	{
+		"zona": "rapide",
+		"nodo": "60_rapide_innesto/Rapide/Giro/GommoneGiallo/Cintura0",
+		"squadra": "rapide",
+		"problema": "compenetra",
+		"pos": [
+			15.05,
+			-1.45,
+			43.55
+		],
+		"stato": "voluto",
+		"motivo": "i due capi della cintura sono cuciti nel tubolare del sedile: entrano 3-4 cm nella gomma, il resto (che si vede) passa sopra"
+	},
+	{
+		"zona": "rapide",
+		"nodo": "60_rapide_innesto/Rapide/Giro/GommoneGiallo/Cintura1",
+		"squadra": "rapide",
+		"problema": "compenetra",
+		"pos": [
+			14.95,
+			-1.45,
+			42.23
+		],
+		"stato": "voluto",
+		"motivo": "i due capi della cintura sono cuciti nel tubolare del sedile: entrano 3-4 cm nella gomma, il resto (che si vede) passa sopra"
+	},
+	{
+		"zona": "rapide",
+		"nodo": "60_rapide_innesto/Rapide/Giro/GommoneGiallo/Cintura2",
+		"squadra": "rapide",
+		"problema": "compenetra",
+		"pos": [
+			14.85,
+			-1.38,
+			43.21
+		],
+		"stato": "voluto",
+		"motivo": "i due capi della cintura sono cuciti nel tubolare del sedile: entrano 3-4 cm nella gomma, il resto (che si vede) passa sopra"
+	}
+]

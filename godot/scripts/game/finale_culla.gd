@@ -31,7 +31,8 @@ const RAGGIO_OMBRA := 1.16
 const LANTERNA := 9.5
 ## Un passo per nota: la ninna nanna va a 89,7 battiti, una nota ogni battito e mezzo.
 const PASSO := 60.0 / 89.7 * 1.6
-const OBLO := Vector3(0, 2.02, -9.44)
+## Il vetro tondo in fondo: la cornice d'ottone (raggio 0,80) resta 2 cm sotto il soffitto, che sta a 2,75.
+const OBLO := Vector3(0, 1.93, -9.44)
 const FOGLIO_FOV := 55.0
 const DB_MIEI := -4.0
 const CALDA := Color(1.0, 0.66, 0.32)
@@ -69,6 +70,8 @@ var _nero: ColorRect
 var _tanica: Node3D
 var _foglio: DisegnoBambino
 var _pl: Player
+## Arrivare in fondo conta come partita finita (FotoNera.finita). Falso nelle prove.
+var conta := true
 var _velocita := []
 var _vm: Node3D
 var _uso: Interactable
@@ -476,6 +479,8 @@ func parti(da := &"girata") -> void:
 			_salta(FASI[i])
 	_metti_fase(&"fine")
 	_senza_hud(false)
+	if conta:
+		FotoNera.finita()     # (chi ricomincia da qui in poi ha un'altra foto in tasca)
 	finito.emit()
 
 
