@@ -17,6 +17,35 @@ extends Area3D
 ## (richiesta dell'utente del 25 ottobre: "se finisci in acqua in quella sezione, non puoi saltare"; si esce dal
 ## gradino camminando). Su un gommone, coi piedi fuori dall'acqua, si salta.
 @export var senza_salto := false
+## Dove non si tocca si nuota (Nuoto, 25 dicembre): si sta a galla, ci si aggrappa ai bordi e si risale.
+@export var nuotabile := false
+## La corrente per chi nuota (m/s, nel mondo).
+@export var corrente := Vector3.ZERO
+## Le bocche che tirano: Node3D -> [m/s a ridosso, fin dove si sente (m)].
+var risucchi := {}
+
+
+func metti_risucchio(bocca: Node3D, forza: float, raggio: float) -> void:
+	risucchi[bocca] = [forza, raggio]
+
+
+func togli_risucchio(bocca: Node3D) -> void:
+	risucchi.erase(bocca)
+
+
+## La corrente in [param p] (in pianta): quella di tutta l'acqua più le bocche, che tirano più forte da vicino.
+func corrente_in(p: Vector3) -> Vector3:
+	var c := Vector3(corrente.x, 0.0, corrente.z)
+	for b: Variant in risucchi:
+		if not is_instance_valid(b):
+			continue
+		var d: Vector3 = (b as Node3D).global_position - p
+		d.y = 0.0
+		var l := d.length()
+		if l > 0.15 and l < float(risucchi[b][1]):
+			var k := 1.0 - l / float(risucchi[b][1])
+			c += d / l * float(risucchi[b][0]) * pow(k, 1.3)
+	return c
 
 
 func _init() -> void:
