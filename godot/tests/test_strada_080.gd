@@ -544,7 +544,10 @@ func _teatro_ombre() -> bool:
 	await s.usa(q._siediti, func() -> bool: return q.stato_recita > 0)
 	check(q.stato_recita == 1, "ci si siede e lo spettacolo d'ombre comincia")
 	check(await s.finche(func() -> bool: return q.stato_recita == 2, 240.0), "lo spettacolo finisce")
-	if _fermo or not await s.trova("alla corsia", Vector3(-45.8, -0.36, 39.0)):
+	# (ci si alza andando dritti, nel passaggio in mezzo alle seggioline)
+	if _fermo or not await s.vai("in piedi e avanti dalla sedia", [q.to_global(Vector3(0.0, TeatroOmbre.PLATEA, 10.6))]):
+		return false
+	if not await s.trova("alla corsia", Vector3(-45.8, -0.36, 39.0)):
 		return false
 	if not await s.vai("su per la corsia fino alla passerella", [Vector3(-45.8, 0, 31.2), q.to_global(TeatroOmbre.passerella(OmbraEsca.SEGNI[0]))]):
 		return false
@@ -907,6 +910,18 @@ func _torre() -> bool:
 		var entrata := SalaTorre.b(tr["entrata"])
 		if entrata.y > p.global_position.y + 1.0:
 			continue
+		var mast := t.find_child("Mastello", true, false) as MastelloTorre
+		if mast and absf(mast.global_position.y - p.global_position.y) < 1.5 and _acqua() < 18.0:
+			# (sulla pedana a -12 si beve dal mastello, prima dell'ultimo salto)
+			var qua := mast.global_position + ((p.global_position - mast.global_position) * Vector3(1, 0, 1)).normalized() * 1.5
+			await s.trova("al mastello", Vector3(qua.x, p.global_position.y, qua.z), 12.0)
+			var pelo := mast.global_position
+			for w: WaterTank in ([mast] if (mast as Node) is WaterTank else mast.find_children("*", "WaterTank", true, false)):
+				pelo = Vector3(w.global_position.x, w.get_surface_global_y(), w.global_position.z)
+			await s.aspira(pelo, 19.5, 6.0)
+			check(_acqua() > 18.0, "al mastello si riempie la tanica (%.1f l)" % _acqua())
+			if _fermo:
+				return false
 		if entrata.y < -14.0:
 			Input.action_press(&"sprint")      # (lei conta: si corre)
 		if not await s.trova("all'imbocco %d" % (k + 1), entrata - SalaTorre.b(tr["verso"]) * 0.5):
