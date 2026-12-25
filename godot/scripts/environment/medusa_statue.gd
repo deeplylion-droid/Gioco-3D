@@ -107,6 +107,12 @@ class OcchioDritto extends SkeletonModifier3D:
 			sk.set_bone_pose_rotation(osso, sk.get_bone_rest(osso).basis.get_rotation_quaternion())
 
 
+## Il modello già istanziato, se chi la crea l'ha tirato fuori prima, in un altro fotogramma (LeiOblo). Si usa una volta sola.
+var istanza_pronta: Node3D
+## Vero: le ossa morbide non nascono col modello, le mette dopo chi la crea, in un fotogramma loro (LeiOblo.prepara_morbidezza).
+var morbidezza_dopo := false
+
+
 func _ready() -> void:
 	_rebuild()
 
@@ -226,7 +232,8 @@ func _rebuild() -> void:
 	_bell = null
 	if model == null:
 		return
-	_instance = model.instantiate() as Node3D
+	_instance = istanza_pronta if is_instance_valid(istanza_pronta) else model.instantiate() as Node3D
+	istanza_pronta = null
 	if _instance == null:
 		return
 	_instance.name = "Modello"
@@ -273,7 +280,7 @@ func _rebuild() -> void:
 	_prepara_palpebre()
 	# il movimento secondario di tentacoli e campana (MorbidezzaLei): da statua a 0, ferma davvero (la posa resta
 	# identica); chi la fa muovere (la fossa, l'inseguimento) lo alza e lo accende
-	if not Engine.is_editor_hint():
+	if not Engine.is_editor_hint() and not morbidezza_dopo:
 		var mo := MorbidezzaLei.su(_instance)
 		if mo:
 			mo.quanto = morbidezza

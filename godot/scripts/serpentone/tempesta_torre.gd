@@ -47,8 +47,9 @@ func passi() -> Array:
 ## Il soffitto di torre_A è una superficie sola: non si disegna e non fa ombra (la collisione resta).
 func _togli_soffitto() -> void:
 	name = "TempestaTorre"
-	var niente := ShaderMaterial.new()
-	niente.shader = load("res://shaders/serpentone/niente.gdshader")
+	# (uno shader che la torre ha già, il ritaglio della gabbia delle lampade: con l'alfa a zero si scarta tutto, ombra compresa)
+	var niente := SalaTorre._materiale_gabbia().duplicate() as StandardMaterial3D
+	niente.albedo_color.a = 0.0
 	# (lo tiene la torre, che muore dopo i suoi muri: su di loro c'è anche il velo dei muri che piangono, e liberando un nodo col velo
 	# il motore ripassa i suoi materiali quando questo, solo loro, è già morto: «Parameter "material" is null»)
 	torre.set_meta(&"soffitto_niente", niente)
