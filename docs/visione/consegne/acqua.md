@@ -41,3 +41,15 @@ Costo su scheda vera, memoria e disegni prima e dopo.
 
 Chiesti da altre squadre: passi di luce in `wet_surface` e `lei_battito` su bagliore e scia (luce); cresta di schiuma a 6,5 m/s e forza
 della miccia (tunnel). Poi l'uscita bagnata, la fossa e le pozze da riguardare, il costo su una scheda vera.
+
+# 0.8.0
+
+- **La mappa delle acque.** Gli shader tengono 48 masse (erano 12) e non le girano più: una mappa di 128 x 128 m dice a ogni punto quali lo
+  coprono, di regola una lettura al posto di 12. Provata contro il conto esatto su 20000 punti. Fino a 4 acque una sopra l'altra.
+- **Piscina:** le lampade rosse si specchiano in scie (`riflesso_alto` nello stile), via l'orlo nero (`riva_chiara`).
+- **L'acqua ricorda** (`RicordoAcqua.passa(massa, verso)`): un'onda sola, e dietro la piscina specchia la sala com'era, accesa, con Jilly e sei
+  bambini seduti sul bordo, un posto vuoto. La luce di allora sale sulle mattonelle. L'onda dopo se lo riprende: circa 9 secondi in tutto. Una volta
+  sola, quando lo decide la regia; se arriva lei si spegne in un secondo e mezzo. L'acqua si distende ma non si ferma: ferma vuol dire lei.
+  Costo: una cubemap (BC7) e una luce senza ombra, solo mentre passa. Si ricuoce con `godot/tools/cuoci_ricordo_acqua.gd`.
+- **Quanto pesa l'acqua** (vasca d'arrivo, preset alto, renderer software: contano i rapporti e il rumore è di circa il 10%): il pelo è circa un quinto
+  del fotogramma. SSR da 40 a 28 passi. Il resto (dispersione, vene, qualità) sta dentro il rumore: su scheda vera non è misurato.
