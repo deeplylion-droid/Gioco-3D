@@ -202,7 +202,7 @@ shader_parameter/apre = null
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_i2t61"]
 resource_name = "campione"
-render_priority = 0
+render_priority = 3
 shader = ExtResource("10_xahnj")
 shader_parameter/quanto = null
 shader_parameter/piano = -30.0
@@ -211,17 +211,20 @@ shader_parameter/rosa = null
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_swqd8"]
 resource_name = "campione"
-render_priority = 0
+render_priority = 2
 shader = ExtResource("11_3bh0w")
 shader_parameter/quanto = null
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_8it5c"]
 resource_name = "campione"
-render_priority = 0
+render_priority = 1
 shader = ExtResource("12_oh0qh")
 shader_parameter/cresta = null
-shader_parameter/rotto = 499.5
-shader_parameter/accesa = null
+shader_parameter/quanto = null
+shader_parameter/sopra = null
+shader_parameter/canale = 3.7
+shader_parameter/lei_dove = null
+shader_parameter/lei_colore = null
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_5crk8"]
 resource_name = "campione"

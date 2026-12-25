@@ -27,7 +27,7 @@ void fragment() {
 	float gocce = nave_rumore(vec2(corre * 11.0, uv.y * 38.0 + storto * 5.0));
 	float f = masse * 0.55 + fili * 0.27 + gocce * 0.18;
 	float y = uv.y + storto * 0.34 * (0.3 + uv.x);
-	float bordo = smoothstep(0.0, 0.20, y) * smoothstep(1.0, 0.80, y);
+	float bordo = smoothstep(0.0, 0.20, y) * smoothstep(1.0, 0.80, y) * smoothstep(0.0, 0.10, uv.y) * smoothstep(1.0, 0.90, uv.y);
 	float testa = smoothstep(quanto * 1.35, quanto * 1.35 - 0.30, uv.x + (masse - 0.5) * 0.3 + (fili - 0.5) * 0.4);
 	float schiuma = smoothstep(0.40, 0.66, f + 0.12 * uv.x);
 	float volume = 0.35 + 0.65 * smoothstep(0.25, 0.75, fili * 0.6 + gocce * 0.4);
@@ -35,6 +35,8 @@ void fragment() {
 	ALBEDO = c;
 	EMISSION = c * mix(vec3(0.16, 0.26, 0.27), rosa * 0.34, uv.x * uv.x) * (0.35 + 1.05 * schiuma) * volume;
 	ROUGHNESS = 0.45;
+	// (la luce presa sempre da sopra: di taglio i triangoli si giravano uno sì e uno no, e si vedevano i denti)
+	NORMAL = normalize((VIEW_MATRIX * vec4(0.0, 1.0, 0.0, 0.0)).xyz);
 	// dove tocca l'acqua o la banchina si sfa in schiuma: niente taglio dritto
 	vec4 dietro = INV_PROJECTION_MATRIX * vec4(SCREEN_UV * 2.0 - 1.0, texture(profondita, SCREEN_UV).r, 1.0);
 	float vicino = (VERTEX.z - dietro.z / dietro.w);
