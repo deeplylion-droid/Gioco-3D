@@ -81,6 +81,38 @@ func _run() -> void:
 	check(vicino >= 5.0, "mai a meno di 5 m da te (la più vicina %.1f)" % vicino)
 	check(tardi < sala.lunghezza() - 6.0, "sempre prima della scala del portello (la più tarda a s %.0f)" % tardi)
 	check(troppo > 0.8, "prima di 506 si ferma almeno a un metro dal vetro (%.2f)" % troppo)
+	# quando batte: chi corre da s 472 (la 0.8.0 lo prendeva fra 508 e 541), da ogni punto del dondolo, e chi va piano o si ferma
+	for caso_q: Array in [["di corsa", 5.8, -1.0], ["al passo", 3.4, -1.0], ["a pezzi: corre, si ferma 5 s a s 490", 5.8, 490.0], ["fermo 5 s a s 504, poi corre", 5.8, 504.0]]:
+		var da := INF
+		var fino := 0.0
+		var svelta := 0.0
+		var larga := 0.0
+		for giro in 24:
+			e.azzera(400.0)
+			e._fi = TAU * giro / 24.0
+			quanti[0] = 0
+			var s := 472.0
+			var fermo := 0.0
+			var px := INF
+			while quanti[0] == 0 and s < 545.0:
+				var v := float(caso_q[1])
+				if float(caso_q[2]) > 0.0 and s >= float(caso_q[2]) and fermo < 5.0:
+					fermo += 1.0 / 60.0
+					v = 0.0
+				s += v / 60.0
+				sala._s_bersaglio = s
+				sala._v_bersaglio = lerpf(sala._v_bersaglio, v, 0.05)
+				e._process(1.0 / 60.0)
+				var ax := sin(e._ang) * MareEntra.FUNE
+				if px < 1e6 and s < MareEntra.VETRO.y + 2.0:
+					svelta = maxf(svelta, absf(ax - px) * 60.0)
+				px = ax
+				larga = maxf(larga, ax)
+			da = minf(da, s)
+			fino = maxf(fino, s)
+		check(da >= 506.0 and fino <= 512.0, "%s: batte con lui fra s %.1f e %.1f" % [caso_q[0], da, fino])
+		check(svelta < 10.0, "%s: finché la vedi non passa i %.1f m/s, un pendolo pesante" % [caso_q[0], svelta])
+		check(larga > 1.5 and larga < 3.6, "%s: dall'altra parte arriva a %.1f m, il terzo ramo è a 4,1" % [caso_q[0], larga])
 	MareEntra.mare_entra = false
 	e.azzera(400.0)
 	quanti[0] = 0

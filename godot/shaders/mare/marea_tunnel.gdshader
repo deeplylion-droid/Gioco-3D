@@ -81,7 +81,10 @@ void fragment() {
 	}
 	luce += lei_colore * orlo * 0.05;
 	EMISSION = luce * (1.0 - fres) * (1.0 - 0.5 * schiuma);
-	// sulla banchina è un velo che si addensa: le piastrelle spariscono piano
-	float fondo = abs(dove.x) < canale ? 1.0 : smoothstep(-0.01, 0.16, sopra + (n0 - 0.5) * 0.03);
-	ALPHA = clamp(mix(0.30, 0.95, fondo) + schiuma * 0.4, 0.0, 0.97) * smoothstep(0.0, 0.25, d) * quanto;
+	// sulla banchina è un velo che si addensa: le piastrelle spariscono piano. Alla fine è nera e piena dappertutto, e il passaggio
+	// fra banchina e canale è largo e storto: prima sotto l'acqua ne restava la riga dritta
+	float velo = smoothstep(-0.01, 0.13, sopra + (n0 - 0.5) * 0.03);
+	float dentro = smoothstep(0.1, 1.3, canale - abs(dove.x) + (n0 - 0.5) * 0.8 + s.x);
+	float fondo = max(velo, mix(0.75, 1.0, dentro) * step(abs(dove.x), canale));
+	ALPHA = clamp(mix(0.30, 1.0, fondo) + schiuma * 0.4, 0.0, 1.0) * smoothstep(0.0, 0.25, d) * quanto;
 }
