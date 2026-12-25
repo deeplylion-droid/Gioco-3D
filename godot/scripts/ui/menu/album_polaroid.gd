@@ -26,6 +26,8 @@ var _conteggio: Label
 var _visore: CanvasLayer
 var _riparti: Button
 var _nera: Button
+## Le stampe fuori dalle sedici (FotoSpeciali): una fila sotto, solo se ce n'è.
+var _speciali: Array[Button] = []
 
 
 func _ready() -> void:
@@ -57,7 +59,7 @@ func _ready() -> void:
 	_conteggio.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
 	_conteggio.size_flags_vertical = Control.SIZE_SHRINK_END
 	testa.add_child(_conteggio)
-	Lingua.segui(_conteggio, func(): _conteggio.text = Lingua.t("%d su %d") % [PolaroidPhoto.quante_trovate(), PolaroidPhoto.NOMI_RACCOLTA.size()])
+	Lingua.segui(_conteggio, func(): _conteggio.text = Lingua.t("%d su %d") % [FotoSpeciali.conto(), PolaroidPhoto.NOMI_RACCOLTA.size()])
 	col.add_child(_linea())
 	var spazio := Control.new()
 	spazio.custom_minimum_size.y = 14
@@ -80,6 +82,17 @@ func _ready() -> void:
 		griglia.add_child(b)
 		_cornici.append(b)
 
+	var stampe := FotoSpeciali.elenco()
+	if not stampe.is_empty():
+		var fila := HBoxContainer.new()
+		fila.name = "Speciali"
+		fila.alignment = BoxContainer.ALIGNMENT_CENTER
+		fila.add_theme_constant_override("separation", SPAZIO + 8)
+		col.add_child(fila)
+		for id in stampe:
+			var b := _speciale(id)
+			fila.add_child(b)
+			_speciali.append(b)
 	var spazio2 := Control.new()
 	spazio2.custom_minimum_size.y = 18
 	col.add_child(spazio2)
@@ -199,6 +212,37 @@ static func _scelta() -> StyleBoxFlat:
 	return s
 
 
+func _speciale(id: StringName) -> Button:
+	var b := Button.new()
+	b.name = "Stampa_" + String(id)
+	b.custom_minimum_size = CORNICE
+	b.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	var vuoto := StyleBoxEmpty.new()
+	for stato in ["normal", "hover", "pressed", "disabled", "hover_pressed"]:
+		b.add_theme_stylebox_override(stato, vuoto)
+	b.add_theme_stylebox_override("focus", _scelta())
+	b.mouse_entered.connect(func(): b.grab_focus())
+	var t := TextureRect.new()
+	t.texture = FotoSpeciali.texture(id)
+	t.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	t.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	t.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	t.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	b.add_child(t)
+	b.pressed.connect(func():
+		if is_instance_valid(_visore):
+			return
+		_visore = PolaroidPhoto.VIEWER.new()
+		_visore.set(&"texture", t.texture)
+		_visore.set(&"riprendi", false)
+		_visore.set(&"livello", 105)
+		_visore.tree_exited.connect(func():
+			if is_instance_valid(b) and b.is_inside_tree():
+				b.grab_focus())
+		get_tree().root.add_child(_visore))
+	return b
+
+
 ## La foto [param n] grande, come quando l'hai raccolta; chiusa, si torna all'album (il gioco resta in pausa).
 func _apri(n: int) -> void:
 	if is_instance_valid(_visore):
@@ -244,6 +288,16 @@ func _collega_focus() -> void:
 		_riparti.focus_neighbor_right = _riparti.get_path_to(_riparti)
 		_riparti.focus_neighbor_top = _riparti.get_path_to(_cornici[(file - 1) * COLONNE + 3])
 		_riparti.focus_neighbor_bottom = _riparti.get_path_to(_cornici[3])
+	for i in _speciali.size():
+		var b := _speciali[i]
+		b.focus_neighbor_left = b.get_path_to(_speciali[maxi(i - 1, 0)])
+		b.focus_neighbor_right = b.get_path_to(_speciali[mini(i + 1, _speciali.size() - 1)])
+		b.focus_neighbor_top = b.get_path_to(_cornici[(file - 1) * COLONNE + 3 + i])
+		b.focus_neighbor_bottom = b.get_path_to(_indietro)
+	if not _speciali.is_empty():
+		for i in range((file - 1) * COLONNE, tot):
+			_cornici[i].focus_neighbor_bottom = _cornici[i].get_path_to(_speciali[0])
+		_indietro.focus_neighbor_top = _indietro.get_path_to(_speciali[0])
 	_indietro.focus_next = _indietro.get_path_to(_cornici[0])
 	_indietro.focus_previous = _indietro.get_path_to(_cornici[tot - 1])
 

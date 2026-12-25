@@ -63,6 +63,10 @@ func _ready() -> void:
 	_mat.set_shader_parameter(&"ritaglio_retro", Vector4((i % 4) * 0.25, (i / 4) * 0.25, 0.25, 0.25))
 	var k := NASTRI.find(n)
 	_mat.set_shader_parameter(&"ritaglio_nastri", Vector4((k % 4) * 0.25, (k / 4) * 0.5, 0.25, 0.5) if k >= 0 else Vector4.ZERO)
+	if n == 0 and not nera:
+		# (una stampa: dietro è carta e basta)
+		_mat.set_shader_parameter(&"retri", _carta_bianca())
+		_mat.set_shader_parameter(&"ritaglio_retro", Vector4(0, 0, 1, 1))
 	if nera:
 		_mat.set_shader_parameter(&"foto", _carta_nera(false))
 		_mat.set_shader_parameter(&"retri", _carta_nera(true))
@@ -94,6 +98,12 @@ func _carta_nera(dietro: bool) -> Texture2D:
 	v.add_child(c)
 	add_child(v)
 	return v.get_texture()
+
+
+static func _carta_bianca() -> Texture2D:
+	var im := Image.create(8, 8, false, Image.FORMAT_RGB8)
+	im.fill(Color(0.80, 0.785, 0.74))
+	return ImageTexture.create_from_image(im)
 
 
 func _metti_sopra() -> void:
