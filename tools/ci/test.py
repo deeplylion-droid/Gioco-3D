@@ -139,17 +139,20 @@ def prepara_vulkan():
 
 # Il renderer software compila le pipeline nella RAM: vicino al limite della macchina il runner non risponde più a GitHub («lost
 # communication», senza registro: tre lavori il 25 dicembre). Come nella prova su Vulkan (prova_vulkan.yml): i test col renderer vero girano
-# in un recinto di memoria e a priorità bassa, e chi lo supera è un rosso col suo registro.
-RECINTO = ["-p", "MemoryMax=13500M", "-p", "MemorySwapMax=16384M"]
+# in un recinto di memoria e a priorità bassa: oltre 14,5 GB vanno nello swap (32 GB, build.yml), e al runner ne resta per rispondere.
+# («Pipeline del riscaldamento» ne prende più di 30 in tutto: con 16 di swap era un rosso o un runner perso)
+RECINTO = ["-p", "MemoryMax=14500M", "-p", "MemorySwapMax=40960M"]
+# (sudo butta via l'ambiente, e il suo -E sulle macchine di GitHub non c'è più: quello che serve si ripassa a mano)
+AMBIENTE_RECINTO = ["HOME", "USER", "LOGNAME", "PATH", "LANG", "LC_ALL", "SHELL", "TERM", "CI", "GITHUB_ACTIONS", "GODOT_VERSION", "GODOT_BIN_DIR"]
 
 
-def recinto(unita):
-    """Le parole da mettere davanti al comando di un test col renderer vero (vuoto dove systemd-run non c'è)."""
-    # (sudo rimette il suo PATH: quello coi comandi di Godot si ripassa a mano)
-    dopo = ["env", f"PATH={os.environ['PATH']}", "nice", "-n", "10", "ionice", "-c3"]
+def recinto(unita, suo):
+    """Le parole da mettere davanti al comando di un test col renderer vero (vuoto dove systemd-run non c'è). In suo l'ambiente del test."""
+    passa = {**{k: os.environ[k] for k in AMBIENTE_RECINTO if k in os.environ}, **suo}
+    dopo = ["env"] + [f"{k}={v}" for k, v in passa.items()] + ["nice", "-n", "10", "ionice", "-c3"]
 
     def davanti(nome):
-        return ["sudo", "-n", "-E", "systemd-run", "--scope", "--quiet", "--unit=" + nome] + RECINTO \
+        return ["sudo", "-n", "systemd-run", "--scope", "--quiet", "--unit=" + nome] + RECINTO \
             + [f"--uid={os.getuid()}", f"--gid={os.getgid()}"] + dopo
     if subprocess.run(davanti(unita + "-c-e") + ["true"], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL).returncode:
         print("::warning::niente recinto di memoria su questa macchina")
@@ -204,7 +207,7 @@ def esegui_uno(t):
     inizio = time.monotonic()
     scaduto = False
     unita = "prova-" + re.sub(r"[^a-zA-Z0-9]+", "-", t["id"]).strip("-")[:80]
-    davanti = recinto(unita) if CI and usa_vulkan(t) else []
+    davanti = recinto(unita, {k: str(v) for k, v in t.get("ambiente", {}).items()}) if CI and usa_vulkan(t) else []
     unita = unita if davanti else ""
     fine, picchi = threading.Event(), {"libera": 1 << 30, "swap": 0}
     if davanti:
