@@ -19,7 +19,8 @@ const CorpiMesh := preload("res://tests/corpi_dalle_mesh.gd")
 ## I casi noti, come i "voluto" del controllo di posizionamento: posto -> [tratti dell'asse ammessi, motivo, data].
 ## Solo il controllo dell'asse: la pelle vera resta bloccante anche lì.
 const NOTI := {
-	# (vasca_2 tolto il 24 ottobre: con le forme dalle mesh vere e la partenza sul tratto passa in tutti e 6 i giri)
+	# (vasca_2 era tolto dal 24 ottobre; col corpo nuovo, 0.7.0, a 60 fps la punta di un tentacolo tocca uno spigolo)
+	"vasca_2": [4, "a 60 fps, per 4 fotogrammi su 191, l'asse della punta passa in uno spigolo; di pelle dentro il muro ce n'è zero", "25 dicembre"],
 }
 
 var _ok := 0

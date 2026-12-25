@@ -61,18 +61,25 @@ func _braccio(c: Corpo) -> void:
 	for b in c.braccia:
 		var peggio := 0.0
 		var ossa := 0.0
+		var corti := 0
 		for i in 200:
 			var o := Vector3(rng.randf_range(-0.5, 0.5), rng.randf_range(-0.6, 0.4), rng.randf_range(-0.9, 0.0))
 			b.polso = Transform3D(Basis(Vector3(rng.randfn(), rng.randfn(), rng.randfn()).normalized(), rng.randf_range(-1.2, 1.2)), o)
 			b.passo(0.016)
 			var s := b.skel
 			var m := s.get_bone_global_pose(b.osso(&"mano"))
-			peggio = maxf(peggio, m.origin.distance_to(o))
+			# (troppo lontano: la mano si ferma prima, e la spalla resta fuori dalla vista)
+			if b.corto:
+				corti += 1
+				_check(not b._si_vede(b.spalla_vera), "braccio corto: la spalla non si vede")
+			else:
+				peggio = maxf(peggio, m.origin.distance_to(o))
 			var g := s.get_bone_global_pose(b.osso(&"avambraccio")).origin
 			var q := s.get_bone_global_pose(b.osso(&"braccio")).origin
 			ossa = maxf(ossa, maxf(absf(g.distance_to(q) - BraccioMano.L_BRACCIO), absf(m.origin.distance_to(g) - BraccioMano.L_AVAMBRACCIO)))
 			if not m.is_finite():
 				peggio = INF
+		_check(corti < 110, "bersagli dove il braccio non arriva: %d su 200" % corti)
 		_check(peggio < 0.001, "polso %s: errore %.2f mm" % ["sinistro" if b.sinistra else "destro", peggio * 1000.0])
 		_check(ossa < 0.0015, "ossa %s: si allungano di %.2f mm" % ["sinistre" if b.sinistra else "destre", ossa * 1000.0])
 

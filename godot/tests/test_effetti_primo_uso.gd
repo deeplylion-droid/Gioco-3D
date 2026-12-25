@@ -91,6 +91,7 @@ func _run() -> void:
 		# (tutto insieme non sta in memoria su llvmpipe: campioni delle squadre in test_campioni_squadre, lei e la lancia in
 		# test_riscaldamento_pipeline)
 		RiscaldamentoShader.senza_squadre = true
+		RiscaldamentoShader.senza_lei = true
 		var r := RiscaldamentoShader.new()
 		add_child(r)
 		var t := Time.get_ticks_msec()

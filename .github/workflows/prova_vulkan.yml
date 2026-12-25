@@ -70,11 +70,7 @@ jobs:
 
       - name: Importa il progetto (come la build)
         run: |
-          godot --headless --path godot --import
-          python3 tools/godot_vram_textures.py godot
-          godot --headless --path godot --import
-          python3 tools/godot_vram_textures.py godot
-          godot --headless --path godot --import
+          bash tools/godot_importa.sh godot
 
       - name: Esporta Linux
         run: |
@@ -260,11 +256,7 @@ jobs:
 
       - name: Importa il progetto (come la build)
         run: |
-          godot --headless --path godot --import
-          python3 tools/godot_vram_textures.py godot
-          godot --headless --path godot --import
-          python3 tools/godot_vram_textures.py godot
-          godot --headless --path godot --import
+          bash tools/godot_importa.sh godot
 
       - name: Swap da 24 GB, Vulkan software e Xvfb
         run: |

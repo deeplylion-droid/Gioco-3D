@@ -108,7 +108,11 @@ blocco('s_pavimento', (X_S0, Y_R0, -0.3), (X_S1, Y_F1, 0), M['cemento_bagnato'],
 blocco('s_soffitto', (X_S0 - SP, Y_R0 - SP, H_S), (X_S1 + SP, Y_T1 + SP, H_S + 0.3), M['cemento'], 2.5)
 muro('s_muro_e', (X_S1, Y_R0 - SP, 0), (X_S1 + SP, Y_T1 + SP, H_S))
 muro('s_muro_s', (X_S0, Y_R0 - SP, 0), (X_S1, Y_R0, H_S))
-muro('s_muro_n', (X_S0 - SP, Y_T1, Z_L1), (X_S1, Y_T1 + SP, H_S))
+# (rapide, 25 dicembre: la porta nuova verso le rapide nel muro nord del vano, davanti al pianerottolo L1; larga 1,2 e alta 2,2)
+PL0, PL1, PH = 51.0, 52.2, 2.2
+muro('s_muro_n_a', (X_S0 - SP, Y_T1, Z_L1), (PL0, Y_T1 + SP, H_S))
+muro('s_muro_n_b', (PL1, Y_T1, Z_L1), (X_S1, Y_T1 + SP, H_S))
+blocco('s_muro_n_sopra_porta', (PL0, Y_T1, Z_L1 + PH), (PL1, Y_T1 + SP, H_S), M['lamiere'], 2.0)
 muro('s_muro_o', (X_S0 - SP, Y_R1, 0), (X_S0, Y_T0, H_S))
 blocco('s_muro_o_sopra_r1', (X_S0 - SP, Y_R0, H_R1), (X_S0, Y_R1, H_S), M['lamiere'])
 blocco('s_muro_o_sopra_f2', (X_S0 - SP, Y_T0, Z_L1 + 2.6), (X_S0, Y_T1, H_S), M['lamiere'])
@@ -119,7 +123,12 @@ blocco('f2_fondo', (X_F2, Y_T0, Z_L1 - 0.5), (X_S0 - SP, Y_T1, Z_L1 - 0.3), M['c
 muro('f2_muro_s', (XC1 + SP, Y_T0 - SP, Z_L1 - 0.5), (X_S0 - SP, Y_T0, H_T + 0.3))
 blocco('f2_muro_s_sotto_c2', (X_T0, Y_T0 - SP, Z_L1 - 0.5), (XC1 + SP, Y_T0, Z_T - 0.3), M['cemento'])   # sotto il pavimento di C2
 blocco('t_pilastro_c2', (X_T0, Y_T0 - SP, Z_T - 0.3), (XC0 - SP, Y_T0, H_T + 0.3), M['lamiere'])
-muro('f2_muro_n', (X_T0, Y_T1, Z_L1 - 0.5), (X_S0 - SP, Y_T1 + SP, H_T + 0.3))
+# (rapide, 25 dicembre: l'uscita dalle rapide nel muro nord del pianerottolo T)
+PT0, PT1 = 43.92, 45.12
+muro('f2_muro_n', (PT1, Y_T1, Z_L1 - 0.5), (X_S0 - SP, Y_T1 + SP, H_T + 0.3))
+muro('f2_muro_n_a', (X_T0, Y_T1, Z_L1 - 0.5), (PT0, Y_T1 + SP, H_T + 0.3))
+muro('f2_muro_n_sotto_porta', (PT0, Y_T1, Z_L1 - 0.5), (PT1, Y_T1 + SP, Z_T))
+blocco('f2_muro_n_sopra_porta', (PT0, Y_T1, Z_T + PH), (PT1, Y_T1 + SP, H_T + 0.3), M['lamiere'], 2.0)
 blocco('t_blocco', (X_T0, Y_T0, Z_L1 - 0.5), (X_F2, Y_T1, Z_T), M['cemento'], 2.5)
 blocco('t_soffitto', (X_T0, Y_T0 - SP, H_T), (X_F2, Y_T1 + SP, H_T + 0.3), M['cemento'], 2.5)
 # soffitto inclinato sopra F2 (parallelo alla rampa, 2,6 m più su)
@@ -492,7 +501,7 @@ for k in range(5):
     z = (y - Y_F1 + PED) * PEND
     S('dettagli', cilindro(f'corrimano_f1_staffa{k}', (X_S1 - 0.06, y, z + 0.95), 0.012, 0.12, M['ferro'], asse=(1, 0, 0), seg=8, uv=None))
 xc = Y_T1 - 0.12
-S('dettagli', tubo('corrimano_f2', [(X_S0 + 0.3, xc, Z_L1 + 0.95), (X_S0 - (N - 1) * PED, xc, Z_T + 0.95), (X_T0 + 0.4, xc, Z_T + 0.95)], 0.025, M['giallo'], rc=0.15, seg=12))
+S('dettagli', tubo('corrimano_f2', [(X_S0 + 0.3, xc, Z_L1 + 0.95), (X_S0 - (N - 1) * PED, xc, Z_T + 0.95), (PT1 + 0.16, xc, Z_T + 0.95)], 0.025, M['giallo'], rc=0.15, seg=12))      # si ferma prima della porta delle rapide
 # le staffe del corrimano di F2 nel muro nord, come quelle di F1 (prima il corrimano stava a 9,5 cm dal muro senza
 # niente che lo reggesse: controllo delle isole del 18 dicembre)
 xa_, xb_ = X_S0 + 0.3, X_S0 - (N - 1) * PED      # il tratto in salita del corrimano
@@ -500,7 +509,7 @@ for k in range(5):
     x = xa_ - 0.4 - k * (xa_ - xb_ - 0.8) / 4
     z = Z_L1 + 0.95 + (xa_ - x) / (xa_ - xb_) * (Z_T - Z_L1)
     S('dettagli', cilindro(f'corrimano_f2_staffa{k}', (x, Y_T1 - 0.06, z), 0.012, 0.12, M['ferro'], asse=(0, 1, 0), seg=8, uv=None))
-S('dettagli', cilindro('corrimano_f2_staffa5', ((X_S0 - (N - 1) * PED + X_T0 + 0.4) / 2, Y_T1 - 0.06, Z_T + 0.95), 0.012, 0.12, M['ferro'],
+S('dettagli', cilindro('corrimano_f2_staffa5', ((X_S0 - (N - 1) * PED + PT1 + 0.16) / 2, Y_T1 - 0.06, Z_T + 0.95), 0.012, 0.12, M['ferro'],
                        asse=(0, 1, 0), seg=8, uv=None))
 # tubo grosso con flange: sotto il soffitto di R1, poi su per il vano scala
 tg = [(XR, Y_R0 + 0.3, 2.45), (X_S1 - 0.35, Y_R0 + 0.3, 2.45), (X_S1 - 0.35, Y_R0 + 0.3, 6.6), (X_S1 - 0.35, Y_T1 - 0.4, 6.6)]
