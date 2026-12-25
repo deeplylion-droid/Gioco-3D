@@ -383,7 +383,8 @@ func _seggiolina(p: PezziShow, t: Transform3D) -> void:
 		p.tubo(t * Vector3(a * 0.135, 0, -0.125), t * Vector3(a * 0.125, 0.30, -0.11), 0.013, rosso, 6)
 		p.tubo(t * Vector3(a * 0.14, 0, 0.15), t * Vector3(a * 0.13, 0.58, 0.155), 0.013, rosso, 6)
 	p.box(Vector3(0.29, 0.13, 0.016), t * Transform3D(Basis(Vector3.RIGHT, -0.08), Vector3(0, 0.50, 0.152)), rosso, &"")
-	p.forma_box(Vector3(0.3, 0.55, 0.3), t * Transform3D(Basis.IDENTITY, Vector3(0, 0.28, 0)), &"legno")
+	# (più stretta del legno: con la scatola intera, a file storte, chi si alzava dalla sedia da grandi restava chiuso fra le seggioline)
+	p.forma_box(Vector3(0.24, 0.55, 0.16), t * Transform3D(Basis.IDENTITY, Vector3(0, 0.28, 0)), &"legno")
 
 
 ## Leggii e sedie nella fossa, mezzi affondati, girati verso il direttore che non c'è.
