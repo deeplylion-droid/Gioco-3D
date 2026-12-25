@@ -64,7 +64,7 @@ func _run() -> void:
 	check(c.conta.fase == ContaLei.Fase.FERMA, "la tessera è ancora sulla cassa: lei non conta")
 
 	print("I ripari")
-	for i in 6:
+	for i in DepositoPremi.RIPARI.size():
 		var x: Array = DepositoPremi.RIPARI[i]
 		var via := Vector3(x[0] - ContaDeposito.CENTRO.x, 0, x[1] - ContaDeposito.CENTRO.y)
 		# (dietro: in pianta sta lungo il lato del boccaporto)
@@ -85,9 +85,9 @@ func _run() -> void:
 	var occhio := AcquaDiLei._lei.get_eye_position()
 	check(Vector2(occhio.x + 32.9, occhio.z - 25.35).length() < 2.0 and occhio.y < DepositoPremi.SOFFITTO - 0.3 and occhio.y > DepositoPremi.ACQUA,
 			"sta nel boccaporto, sotto il soffitto (occhio %s)" % occhio.snapped(Vector3.ONE * 0.1))
-	c._nel_boccaporto(c.ripari[5])
+	c._nel_boccaporto(c.ripari[-1])
 	await _fisica(100)
-	check(c.ripari.size() == 5 and not await _coperto(c, Vector3(-32.0, F + 0.05, 21.67)), "il riparo portato via non copre più")
+	check(c.ripari.size() == DepositoPremi.RIPARI.size() - 1 and not await _coperto(c, Vector3(-32.0, F + 0.05, 21.67)), "il riparo portato via non copre più")
 	_p.teleport(Vector3(-29.0, F + 0.05, 21.6))
 	await _fisica(5)
 	check(c.conta.fase == ContaLei.Fase.FINITA, "nel canyon nord smette")
