@@ -94,5 +94,47 @@ func _run() -> void:
 	e._process(0.03)
 	check(e.fase == &"entra" and e._marea.visible, "ripartendo oltre il vetro è già rotto, e l'acqua è già alta")
 	check(e.alta(535.0) > 0.12 and e.alta(535.0) < 0.35, "l'acqua sopra le banchine: %.2f m, sotto il ginocchio" % e.alta(535.0))
+	# l'acqua che sale si vede da sopra (nella 0.8.0 i triangoli erano al contrario), e non frena
+	var f := e._marea.mesh.get_faces()
+	var storti := 0
+	for i in range(0, f.size(), 3):
+		if (f[i + 1] - f[i]).cross(f[i + 2] - f[i]).y >= 0.0:
+			storti += 1
+	check(f.size() > 0 and storti == 0, "l'acqua che sale guarda in su (%d triangoli al contrario)" % storti)
+	check(e._passi.velocita_guado == 0.0 and not e._passi.suckable and not e._passi.senza_salto and not e._passi.nuotabile, "i suoi passi si sentono e basta: non frena, non si beve, si salta")
+	# rompendosi: prima i gradini, poi le banchine
+	e.azzera(400.0)
+	e._rompi()
+	var quando := -1.0
+	for k in 300:
+		sala._s_bersaglio = minf(507.0 + 5.2 * k / 30.0, 551.0)
+		sala.lei_s = sala._s_bersaglio - 9.0
+		sala.lei_stato = SalaSottomarino.Lei.INSEGUE
+		e._process(1.0 / 30.0)
+		if quando < 0.0 and e.alta(500.0) > 0.0:
+			quando = k / 30.0
+	check(quando > 3.0 and quando < 7.0, "sulle banchine arriva dopo %.1f s" % quando)
+	var m := e._marea.material_override as ShaderMaterial
+	var d: Vector3 = m.get_shader_parameter(&"lei_dove")
+	check(d.y > sala.lei_s and d.y < sala._s_bersaglio and sala._s_bersaglio - d.y < 2.5 and d.z > 0.4 and d.z < 0.7, "al portello il rosa è a %.1f m da te" % (sala._s_bersaglio - d.y))
+	sala.finito = true
+	for k in 45:
+		e._process(1.0 / 30.0)
+	check((m.get_shader_parameter(&"lei_dove") as Vector3).z < 0.01 and not e._luce.visible, "chiuso il portello, il buio")
+	sala.finito = false
+	# i passi, col giocatore vero: nell'acqua sulla banchina, asciutti sulla scala del portello
+	var pl := (load("res://scenes/player/player.tscn") as PackedScene).instantiate() as Player
+	get_tree().root.add_child(pl)
+	pl.set_physics_process(false)
+	pl.set_process(false)
+	GameState.player = pl
+	for q: Array in [[540.0, 0.02, true], [549.0, 1.5, false]]:
+		pl.global_position = sala.to_global(sala._al(sala.punto(q[0]), sala.destra(q[0]), Vector2(-5.0, sala.piano + float(q[1]))))
+		pl.reset_physics_interpolation()
+		sala._s_bersaglio = q[0]
+		for k in 6:
+			e._process(1.0 / 60.0)
+			await get_tree().physics_frame
+		check((pl.get_surface_under_feet()[0] == Player.SURFACE_WATER) == bool(q[2]), "a s %.0f i passi sono %s" % [q[0], "nell'acqua" if q[2] else "asciutti, sulla scala"])
 	print("RISULTATO: %d controlli ok, %d falliti" % [_ok, _no])
 	get_tree().quit(1 if _no > 0 else 0)
