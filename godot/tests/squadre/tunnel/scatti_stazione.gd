@@ -21,6 +21,7 @@ const POSTI := {
 	"soglia": [Vector3(-1.5, -28.4, 55.6), Vector3(-5.4, -28.6, 56.0), 75.0, "guarda"],
 	"cancellato": [Vector3(-1.5, -28.4, 55.6), Vector3(-5.4, -28.6, 56.0), 75.0, "cancella"],
 	"indietro": [Vector3(-5.6, -28.4, 58.6), Vector3(-1.0, -28.6, 62.0), 80.0, "calma"],
+	"uscita": [Vector3(3.3, -28.4, 55.3), Vector3(3.9, -28.7, 48.0), 80.0, "finita"],
 	"fuori": [Vector3(3.4, -28.4, 51.6), Vector3(2.6, -28.7, 55.4), 80.0, "aperta"],
 	"paratia": [Vector3(5.0, -28.4, 72.0), Vector3(7.0, -28.2, 62.6), 75.0, "calma"],
 }
@@ -51,7 +52,7 @@ func _run() -> void:
 		var v: Array = POSTI[nome]
 		st.riparti_da(160.0)
 		sala.lei_tunnel.via()
-		st.mostra(&"entrata" if v[3] == "aperta" else &"dentro")
+		st.mostra(&"entrata" if v[3] == "aperta" else (&"finita" if v[3] == "finita" else &"dentro"))
 		match v[3]:
 			"luci":
 				st._rosse.emission_energy_multiplier = 1.3

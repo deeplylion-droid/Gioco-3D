@@ -536,8 +536,16 @@ func _arredi() -> void:
 
 ## La quota del vetro della cupola sopra [param q].
 static func _soffitto(q: Vector3) -> float:
-	var k := pow((MX - q.x) / FONDA, 2.0) + pow((q.z - CZ) / LUNGA, 2.0)
-	return Y + IMPOSTA + (CIMA - IMPOSTA) * sqrt(maxf(1.0 - k, 0.0))
+	# (sui vetri veri, che sono piani fra una costola e l'altra, non sulla cupola ideale)
+	for i in 40:
+		for k in 8:
+			var p := [cupola(PI * i / 40.0, PI * k / 16.0), cupola(PI * (i + 1) / 40.0, PI * k / 16.0),
+					cupola(PI * (i + 1) / 40.0, PI * (k + 1) / 16.0), cupola(PI * i / 40.0, PI * (k + 1) / 16.0)]
+			for t: Array in [[0, 1, 2], [0, 2, 3]]:
+				var h: Variant = Geometry3D.ray_intersects_triangle(q, Vector3.UP, p[t[0]], p[t[1]], p[t[2]])
+				if h != null:
+					return (h as Vector3).y
+	return Y + CIMA
 
 
 func _fai_lanterna(dove: Vector3) -> void:
@@ -743,6 +751,10 @@ func _quadro_di_racconto() -> void:
 	_appello.name = "QuadroAppello"
 	_appello.secondi = LUCI - 0.1
 	add_child(_appello)
+	# (lo smalto rifletteva la lanterna come un disco bianco sul quinto disegno)
+	var smalto := _appello.get_node_or_null(^"Smalto") as MeshInstance3D
+	if smalto and smalto.material_override is StandardMaterial3D:
+		(smalto.material_override as StandardMaterial3D).metallic_specular = 0.12
 	_appello.position = QUADRO
 	_appello.rotation.y = -PI * 0.5            # (+Z guarda dentro la stazione)
 	var niente := PackedVector3Array()
