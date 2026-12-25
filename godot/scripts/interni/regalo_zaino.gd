@@ -7,6 +7,7 @@ extends Interactable
 signal scartato
 
 const DURATA := 1.2
+const PRONTO := 0.7          # s dal fiocco: lo zaino si può già prendere mentre il telo finisce di cadere
 
 @export var attivo := true
 
@@ -112,6 +113,9 @@ func scarta(subito := false) -> void:
 		Audio.suona(&"stoffa_scivola", global_position, 0.0)
 		var t := create_tween()
 		t.tween_method(func(k: float) -> void: _mat.set_shader_parameter(&"cade", k), 0.0, 1.0, DURATA)
+		get_tree().create_timer(PRONTO, false).timeout.connect(func() -> void:
+			if is_instance_valid(_prendi):
+				_prendi.enabled = true)
 		await t.finished
 	_pacco.visible = false
 	if _telo:
