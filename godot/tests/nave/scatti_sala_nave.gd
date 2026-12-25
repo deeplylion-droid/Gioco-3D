@@ -9,6 +9,7 @@ const VISTE := {
 	"oblo": [Vector3(-18.2, 1.6, 9.9), Vector3(-20.07, 1.5, 9.0)],
 	"fila": [Vector3(-16.8, 1.6, 11.6), Vector3(-20.0, 1.5, 6.4)],
 	"vasca": [Vector3(-8.0, 1.6, 9.5), Vector3(-15.0, 0.2, 0.0)],
+	"onda": [Vector3(6.8, 1.62, 9.0), Vector3(-1.5, 3.6, -5.0)],
 	"buco": [Vector3(1.2, 1.6, 7.6), Vector3(-3.0, 4.6, -8.0)],
 	"conca": [Vector3(4.6, 1.75, 5.4), Vector3(-1.0, -1.2, -5.0)],
 	"pavimento": [Vector3(3.0, 1.6, 17.5), Vector3(-6.0, 0.0, 3.0)],
