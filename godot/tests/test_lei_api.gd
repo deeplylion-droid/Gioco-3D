@@ -162,6 +162,7 @@ func _run() -> void:
 	print("5. I due modi di guardarti")
 	var medusa := MedusaAffacciata.new()
 	medusa.model = LeiOblo.MODELLO
+	medusa.animazioni_inseguimento = true
 	_r.add_child(medusa)
 	medusa.global_position = Vector3(30, 0, -20)
 	for giro in [false, true]:
@@ -186,5 +187,26 @@ func _run() -> void:
 	_p.look_at_point(medusa.get_eye_position())
 	await _fisica(150)
 	check(Lei.sguardo(medusa, _p.camera.global_position).x < 30.5, "la bambola: finché la guardi non si muove")
+
+	print("6. Le tre sagome della minaccia")
+	var ap := medusa.find_child("AnimationPlayer", true, false) as AnimationPlayer
+	var ricordi := preload("res://scripts/game/stato_lei.gd")
+	Lei._sfide_risposte = ricordi.sfide
+	medusa.global_position = Vector3(30, 0, -20)
+	_p.teleport(Vector3(30, 0.05, -12))
+	check(Lei.sagoma(ap) == 0, "da lontano si allunga")
+	_p.teleport(Vector3(30, 0.05, -17.5))
+	check(Lei.sagoma(ap) == -1, "da vicino, senza motivo, decide il turno")
+	medusa.global_position.y = 1.2
+	check(Lei.sagoma(ap) == 1, "sopra di te fa il ragno")
+	ricordi.sfidata()
+	check(Lei.sagoma(ap) == 2 and Lei.sagoma(ap) == 1, "l'hai sfidata: sta ferma e scatta, una volta per sfida")
+	var prima := &""
+	var uguali := 0
+	for k in 12:
+		var clip := MedusaAffacciata.clip_da_suonare(ap, MedusaAffacciata.MINACCE[0])
+		uguali += int(clip == prima)
+		prima = clip
+	check(uguali == 0, "mai la stessa due volte di fila")
 	print("RISULTATO: %d controlli ok, %d falliti" % [_ok, _ko])
 	get_tree().quit(0 if _ko == 0 else 1)

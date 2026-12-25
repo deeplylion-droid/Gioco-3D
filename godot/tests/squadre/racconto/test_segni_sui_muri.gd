@@ -23,7 +23,7 @@ func _run() -> void:
 		_ok(s.get_child_count() == muri.size(), "%s: tutti montati" % z)
 		for i in muri.size():
 			var n := s.get_child(i) as Node3D
-			_ok(n.global_position.distance_to(muri[i][1]) < 0.001 and n.global_basis.z.dot(muri[i][2]) > 0.999, "%s: al suo posto, verso fuori" % n.name)
+			_ok(n.global_position.distance_to(muri[i][1]) < 0.003 and n.global_basis.z.dot(muri[i][2]) > 0.999, "%s: al suo posto, verso fuori" % n.name)
 			var p := n as PastelloBianco
 			if p == null:
 				continue

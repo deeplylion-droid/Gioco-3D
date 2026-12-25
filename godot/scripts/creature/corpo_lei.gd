@@ -27,8 +27,12 @@ var nome_stato: StringName = &"curiosa"
 var abbaglio := 0.0
 ## Sott'acqua (0..1): i capelli si aprono e galleggiano.
 var galleggia := 0.0
-## I capelli che arrivano dopo (m, nello spazio del modello): li scrive il movimento secondario.
+## I capelli che arrivano dopo la testa (m, nello spazio del modello): una molla tirata dalla velocità della testa. Da bambola stanno fermi.
 var trascina := Vector3.ZERO
+var capelli_molli := true
+const CAPELLI_MOLLA := 34.0
+const CAPELLI_SMORZA := 5.0
+const CAPELLI_MASSIMO := 0.12
 
 ## Quello che chiede il viso (VoltoLei): si somma allo stato.
 var volto := {&"pupilla": 1.0, &"vene": 0.0, &"sorriso": 0.0}
@@ -56,6 +60,11 @@ var _sopra := {}               # nome -> [da, a, t, durata]
 var _pupilla := 1.0
 var _hippus := 0.0
 var _scritti := {}
+var _sk: Skeleton3D
+var _osso_testa := -1
+var _testa_prima := Vector3.ZERO
+var _cap := Vector3.ZERO
+var _cap_v := Vector3.ZERO
 
 
 static func di(chi: Node) -> CorpoLei:
@@ -138,6 +147,8 @@ func _process(delta: float) -> void:
 	_metti(&"galleggia", galleggia)
 	_metti(&"sorriso", maxf(volto.sorriso, sorriso_clip))
 	_metti(&"vene", maxf(_ora[&"vene"], volto.vene))
+	if capelli_molli:
+		_capelli(delta)
 	if _scritti.get(&"trascina") != trascina:
 		_scritti[&"trascina"] = trascina
 		for m in _mesh:
@@ -145,6 +156,34 @@ func _process(delta: float) -> void:
 	for k in _ora:
 		if k != &"pupilla" and k != &"vene":
 			_metti(k, float(_ora[k]) * (LuceDiLei.fiato if k == &"cuore" else 1.0))
+
+
+## I capelli: la testa parte e loro restano; si ferma e loro arrivano, passano e tornano (mezzo secondo).
+func _capelli(delta: float) -> void:
+	if _sk == null:
+		var sks := get_parent().find_children("*", "Skeleton3D", true, false)
+		_sk = sks[0] as Skeleton3D if sks.size() > 0 else null
+		_osso_testa = _sk.find_bone("occhio") if _sk else -1
+		if _osso_testa < 0:
+			capelli_molli = false
+			return
+		_testa_prima = _sk.global_transform * _sk.get_bone_global_pose(_osso_testa).origin
+	var ora := _sk.global_transform * _sk.get_bone_global_pose(_osso_testa).origin
+	var passo := ora - _testa_prima
+	_testa_prima = ora
+	if passo.length() > 1.5 or delta <= 0.0:       # un teletrasporto, una ripartenza
+		_cap = Vector3.ZERO
+		_cap_v = Vector3.ZERO
+	else:
+		# (a passi di al più 1/60 s: la molla resta stabile anche a pochi fotogrammi)
+		var n := maxi(1, ceili(delta * 60.0 - 0.01))
+		var h := minf(delta, 0.1) / n
+		for i in n:
+			_cap -= passo / n * 0.55
+			_cap_v += (-_cap * CAPELLI_MOLLA - _cap_v * CAPELLI_SMORZA) * h
+			_cap = (_cap + _cap_v * h).limit_length(CAPELLI_MASSIMO)
+	var viva := clampf(float(_ora[&"cuore"]), 0.0, 1.0)
+	trascina = _sk.global_basis.orthonormalized().inverse() * _cap * viva if _cap.length() * viva > 0.0008 else Vector3.ZERO
 
 
 func _metti(k: StringName, v: float) -> void:

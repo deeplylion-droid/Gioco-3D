@@ -1,6 +1,7 @@
 extends Node
 ## Test del bagnino in coda nella fila del fiume vero (BagninoInFila): 1. l'innesto si monta e lui è lì; 2. in nessun momento del respiro la pelle entra in una
-## transenna; 3. il giocatore gli passa accanto (la sua capsula, 1 cm più larga, trova la strada da 1,1 m prima a 3 m dopo; più indietro la strozza una transenna caduta, con o senza di lui); 4. passato una volta non torna;
+## transenna; 3. il giocatore gli passa accanto (una capsula larga 90 cm trova la strada da 0,9 m prima a 1 m dopo, contando la pelle
+## vera con le braccia; più in là le transenne della fila lasciano 1,5 m scarsi con o senza di lui); 4. passato una volta non torna;
 ## partita nuova sì; 5. salito sulla ciambella e non visto, non c'è più.
 ## Uso: godot --headless --path godot --fixed-fps 60 --script res://tests/run.gd -- res://tests/test_bagnino_in_fila.gd
 
@@ -27,6 +28,14 @@ func _trova() -> BagninoInFila:
 			return n as BagninoInFila
 		await get_tree().physics_frame
 	return null
+
+
+## Vero se il cerchio in pianta tocca la pelle sotto 1,85 m.
+func _tocca(punti: Array[Vector3], dove: Vector2, r: float) -> bool:
+	for p in punti:
+		if p.y > 0.1 and p.y < 1.85 and Vector2(p.x, p.z).distance_squared_to(dove) < r * r:
+			return true
+	return false
 
 
 func _apri() -> BagninoInFila:
@@ -88,7 +97,8 @@ func _run() -> void:
 		cap.radius = maxf(cap.radius, absf(v.x))
 		cap.height = maxf(cap.height, v.y * 2.0)
 	var raggio := cap.radius
-	cap.radius += 0.01
+	cap.radius = 0.45
+	raggio = 0.45
 	var c := PhysicsShapeQueryParameters3D.new()
 	c.shape = cap
 	c.collision_mask = io.collision_mask
@@ -97,21 +107,21 @@ func _run() -> void:
 	var t := sq.global_transform
 	var visti := {}
 	var coda: Array[Vector2i] = []
-	for x in range(-10, 30):
-		coda.append(Vector2i(x, -22))
+	for x in range(-32, 32):
+		coda.append(Vector2i(x, -18))
 	var arriva := false
 	while not coda.is_empty() and not arriva:
 		var g: Vector2i = coda.pop_back()
-		if visti.has(g) or absi(g.x) > 32 or g.y < -22:
+		if visti.has(g) or absi(g.x) > 32 or g.y < -18:
 			continue
 		visti[g] = true
 		c.transform = Transform3D(Basis.IDENTITY, t * Vector3(-g.x * 0.05, cap.height * 0.5 + 0.12, g.y * 0.05))
-		if not spazio.intersect_shape(c, 1).is_empty():
+		if not spazio.intersect_shape(c, 1).is_empty() or _tocca(punti, Vector2(-g.x * 0.05, g.y * 0.05), raggio):
 			continue
-		arriva = g.y >= 60
+		arriva = g.y >= 20
 		for d: Vector2i in [Vector2i(0, -1), Vector2i(-1, 0), Vector2i(1, 0), Vector2i(0, 1)]:
 			coda.append(g + d)
-	check(arriva, "il giocatore (raggio %.2f m) gli passa accanto" % raggio)
+	check(arriva, "accanto a lui restano 90 cm veri (raggio %.2f m)" % raggio)
 	if not arriva:
 		for gz in range(60, -61, -5):
 			var r := ""
@@ -134,5 +144,22 @@ func _run() -> void:
 	for i in 240:
 		await get_tree().process_frame
 	check(not is_instance_valid(bag.squalo), "salito sulla ciambella, non c'è più")
+	check(is_instance_valid(bag.sedia), "al suo posto c'è la sedia vuota")
+	var cam := Camera3D.new()
+	get_tree().root.add_child(cam)
+	cam.global_position = bag.sedia.global_position + Vector3(0, 1.6, 20)
+	cam.make_current()
+	var piu := 0.0
+	var giu := 0.0
+	for i in 240:
+		await get_tree().process_frame
+		piu = maxf(piu, absf(bag.sedia.angolo))
+		for z: float in [-SediaBagnino.GAMBE, SediaBagnino.GAMBE]:
+			giu = minf(giu, (bag.sedia._sedia.transform * Vector3(0, 0, z)).y)
+	check(piu > deg_to_rad(2.0) and giu > -0.001, "da lontano dondola, e le gambe non entrano nel pavimento")
+	cam.global_position = bag.sedia.global_position + Vector3(0, 1.6, 5)
+	for i in 60:
+		await get_tree().process_frame
+	check(absf(bag.sedia.angolo) < 0.0001, "da vicino è ferma")
 	print("\nRISULTATO: %d controlli ok, %d falliti" % [_ok, _ko])
 	get_tree().quit(1 if _ko > 0 else 0)

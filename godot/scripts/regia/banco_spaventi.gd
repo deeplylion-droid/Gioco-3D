@@ -13,7 +13,7 @@ const DOPO := KEY_F10
 const PARTENZA := {"risveglio": "sala_pompe", "spogliatoi": "sala_pompe", "stanzino": "sala_pompe", "lavapiedi": "sala_pompe",
 	"sala": "sala_pompe", "piscina": "sala_pompe", "onde": "sala_pompe", "sala_pompe": "sala_pompe", "scala_servizio": "pozze",
 	"sala_buio": "sala_buio", "acquari": "sala_buio",
-	"fiume": "fiume", "infermeria": "pozze", "pozze": "pozze", "torre": "torre", "tunnel_fine": "tunnel", "stazione": "stazione"}
+	"rapide": "rapide", "fiume": "fiume", "infermeria": "pozze", "pozze": "pozze", "torre": "torre", "tunnel_fine": "tunnel", "stazione": "stazione"}
 const NOMI := {"orme": "Le orme dentro le tue", "si_e_girata": "Si è girata", "cam3": "CAM 3", "passo_in_piu": "Un passo in più",
 	"sei_piedi": "Sei paia di piedi", "occhio_lente": "L'occhio nella lente", "bussa": "Bussa col tuo ritmo"}
 
@@ -40,8 +40,8 @@ static func voci() -> Array:
 ## Gli eventi che hanno già il loro punto nel livello.
 const FATTI := ["stanzino_fischietto", "stanzino_radio", "spogliatoi_annusa", "spogliatoi_doccia", "spogliatoi_armadietto", "spogliatoi_grata",
 	"lavapiedi_neon", "sala_pallone", "sala_orsacchiotto", "sala_sigla", "sala_secchio", "sala_onda_cupola", "sala_vasca_respira", "piscina_mano",
-	"onde_pala", "onde_corre_nel_tubo", "sala_pompe_bolle", "fiume_teste", "fiume_festa", "fiume_scatolone", "infermeria_attesa", "infermeria_giostrina", "infermeria_cavallo",
-	"pozze_cerchi", "torre_pallone", "tunnel_bussa"]
+	"onde_pala", "onde_corre_nel_tubo", "sala_pompe_bolle", "fiume_teste", "fiume_festa", "fiume_scatolone", "infermeria_attesa", "infermeria_giostrina", "infermeria_cavallo", "infermeria_tenda",
+	"pozze_cerchi", "torre_pallone", "tunnel_bussa", "rapide_ciabattine", "rapide_pastello"]
 
 
 func _ready() -> void:

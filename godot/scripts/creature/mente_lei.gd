@@ -75,6 +75,7 @@ var _scia: Array = []          # [tempo, posizione degli occhi del giocatore]: l
 var _orologio := 0.0
 var _file: FileAccess
 var _esito: StringName = &""
+var _sfide_risposte := 0
 var _scena: ScenaSola
 ## Ha smesso di giocare adesso (l'hai spruzzata): la testa si raddrizza. La mette la scena.
 var _smessa := false
@@ -114,6 +115,7 @@ func azzera() -> void:
 	cervello = c
 	guida.clear()
 	fuga.azzera()
+	_sfide_risposte = 0
 	_occupato.clear()
 	_segni.clear()
 	diario.clear()
@@ -151,7 +153,7 @@ func presa_per(causa: StringName) -> StringName:
 		if d.length() > 0.2 and avanti.length() > 0.1 and rad_to_deg(avanti.angle_to(d)) > 95.0:
 			return &"abbraccio"
 	if not vede() and causa != &"" and causa != &"luce":
-		return &"polso"
+		return &"fila"
 	return &"pupilla"
 
 
@@ -256,6 +258,27 @@ func sfida() -> float:
 func seconda_fuga() -> Dictionary:
 	var k := sfida()
 	return {"canta": false, "distanza_max": lerpf(18.0, 12.0, k), "avvicinamento": lerpf(15.0, 9.0, k)}
+
+
+## Con che sagoma ti minaccia (MedusaAffacciata.MINACCE): 2 ferma, e poi scatta, se l'hai appena sfidata (una volta per sfida);
+## 1 il ragno sul bordo, se ti sta sopra; 0 si allunga, se sei lontano. -1: nessun motivo, decide il turno.
+func sagoma(ap: AnimationPlayer) -> int:
+	var g := GameState.player
+	if g == null or not is_instance_valid(g) or not g.is_inside_tree() or not ap.is_inside_tree():
+		return -1
+	if _RICORDI.sfide > _sfide_risposte:
+		_sfide_risposte = _RICORDI.sfide
+		return 2
+	var n: Node = ap
+	while n and not n is MedusaAffacciata:
+		n = n.get_parent()
+	if n == null:
+		return -1
+	var v := (n as Node3D).global_position - g.global_position
+	# (esce da un'acqua più alta di dove stai tu)
+	if v.y > 0.4:
+		return 1
+	return 0 if Vector2(v.x, v.z).length() > 4.0 else -1
 
 
 ## Uno specchio d'acqua che la mente può usare. [param marker] è uno dei punti_uscita di [param acqua].

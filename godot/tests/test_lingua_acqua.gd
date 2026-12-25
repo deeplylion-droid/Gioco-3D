@@ -22,6 +22,7 @@ func _run() -> void:
 	await _specchio_vero()
 	await _doppio()
 	await _ricordo()
+	await _disco()
 	_luce_media()
 	await _masse()
 	print("RISULTATO: %d controlli ok, %d falliti" % [_ok, _no])
@@ -221,6 +222,21 @@ func _ricordo() -> void:
 	check(t < 3.0, "se arriva lei il ricordo se ne va in fretta (%.1f s)" % t)
 	LinguaAcqua.segno(S.CALMA)
 	w.queue_free()
+	await get_tree().process_frame
+
+
+func _disco() -> void:
+	print("Il disco di mosaico sotto l'acqua")
+	var r := (load("res://assets/ambiente/sala/sala_piscina.glb") as PackedScene).instantiate()
+	add_child(r)
+	var c := WetSurfaceConverter.new()
+	add_child(c)
+	c.convert_root(r)
+	var m := (r.find_child("sala_piscina_rosa_venti", true, false) as MeshInstance3D).get_active_material(0) as ShaderMaterial
+	check(m != null and m.shader == WetSurfaceConverter.WET_SHADER and m.get_shader_parameter("ritaglio") == true,
+			"è una superficie che si bagna, col ritaglio: fra i trasparenti l'acqua non lo vedrebbe")
+	r.queue_free()
+	c.queue_free()
 	await get_tree().process_frame
 
 

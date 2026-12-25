@@ -7,9 +7,10 @@ QUI = os.path.join(os.path.dirname(__file__), "../../godot/scripts/luce/schede")
 C, L, B, N = 0, 1, 2, 3
 # zona_stato: classe, alto, basso, energia, esposizione, contrasto, nebbia, fuoco, sfuma[, {guadagni per ruolo, grado della LUT}]
 SCHEDE = {
-    "interni_viva": (L, (.12, .17, .20), (.05, .025, .03), .6, 1.12, 1.08, .006, 14, 10, {"contro": .9, "chiave": 1.35}),
+    "interni_viva": (L, (.12, .17, .20), (.05, .025, .03), .6, .9, 1.08, .006, 14, 10, {"contro": .9, "chiave": 1.35}),
     "interni_festa": (C, (.30, .36, .38), (.12, .10, .10), 1.0, 1.3, 1.05, .006, 20, 14),
     "interni_morta": (B, (.07, .11, .15), (.05, .015, .02), .7, 1.3, 1.05, .008, 14, 10),
+    "lavapiedi_viva": (L, (.10, .15, .17), (.04, .025, .03), .4, 1.0, 1.15, .006, 14, 10),       # una luce sola, dietro il tornello
     "sala_viva": (L, (.10, .16, .24), (.03, .02, .04), .2, .95, 1.22, .003, 45, 25),
     "sala_festa": (C, (.30, .36, .42), (.12, .10, .10), 1.0, 1.3, 1.05, .005, 45, 25),
     "sala_morta": (B, (.07, .12, .20), (.045, .012, .02), .25, .95, 1.22, .004, 45, 25),
@@ -23,9 +24,9 @@ SCHEDE = {
     "rapide_notte_viva": (B, (.06, .09, .17), (.03, .015, .03), .22, 1.0, 1.18, .004, 25, 18, {"grado": "rapide_notte"}),
     "rapide_gola_viva": (B, (.03, .06, .08), (.06, .015, .04), .2, 1.05, 1.18, .006, 18, 12, {"grado": "rapide_notte"}),
     "camerini_viva": (C, (.17, .12, .08), (.05, .03, .02), .3, 1.0, 1.1, .002, 14, 10, {"grado": "camerini"}),         # riparo: le lampadine dello specchio
-    "teatro_viva": (B, (.05, .05, .09), (.05, .02, .02), .2, 1.0, 1.2, .005, 30, 20, {"grado": "show"}),
+    "teatro_viva": (B, (.06, .06, .10), (.06, .025, .025), .16, 1.0, 1.15, .005, 30, 20, {"grado": "show", "senza_nebbia": 4.0}),
     "vasca_viva": (B, (.03, .07, .09), (.05, .015, .035), .2, 1.0, 1.22, .005, 40, 25, {"grado": "show"}),         # un faro solo, su di lei
-    "deposito_viva": (B, (.06, .06, .10), (.05, .025, .03), .2, 1.0, 1.2, .005, 16, 12, {"grado": "deposito"}),
+    "deposito_viva": (B, (.06, .06, .10), (.05, .025, .03), .2, 1.0, 1.2, .005, 16, 12, {"grado": "deposito", "senza_nebbia": 4.0}),
     "stazione_viva": (B, (.03, .06, .07), (.05, .035, .015), .2, 1.05, 1.18, .005, 22, 14, {"grado": "stazione"}),     # la lanterna gialla per terra
     "torre_viva": (L, (.07, .11, .17), (.02, .04, .03), .25, 1.0, 1.2, .003, 40, 25, {"grado": "torre_scarichi"}),
 }

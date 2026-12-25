@@ -40,6 +40,7 @@ const LUCE := {
 
 var enigma: EnigmaPozze
 var neon: Array[Node3D] = []
+var mano: ManoSoffitto
 
 var _mat: Array[ShaderMaterial] = []
 var _pozze := PackedVector4Array()
@@ -64,6 +65,11 @@ static func metti(stanza: Node3D, e: EnigmaPozze, materiali: Array, plafoniere: 
 	v._materiali(stanza, materiali, arredo)
 	v._crea_luci()
 	v._acqua()
+	if ManoSoffitto.attiva:
+		v.mano = ManoSoffitto.new()
+		v.mano.name = "ManoSoffitto"
+		v.add_child(v.mano)
+		v.mano.prepara(e, v._mat.filter(func(m): return m != v._mat_aria))
 	v._aggiorna(1.0)
 	return v
 
@@ -202,7 +208,7 @@ func _leggi_lei(delta: float) -> void:
 	var qui := a != null and AcquaDiLei.chi_la_usa() == a and AcquaDiLei._luce != null \
 			and is_instance_valid(AcquaDiLei._luce) and AcquaDiLei._luce.visible
 	var p := enigma.to_local(AcquaDiLei._luce.global_position) if qui else Vector3.ZERO
-	var e := clampf(AcquaDiLei._luce.light_energy / 2.2, 0.0, 1.0) if qui else 0.0
+	var e := clampf(AcquaDiLei._luce.light_energy / maxf(a.luce_sotto() * 0.85, 0.01), 0.0, 1.0) if qui else 0.0
 	for i in N * N:
 		var c := Vector2((i % N - 2) * enigma.passo, (i / N - 2) * enigma.passo)
 		var d := Vector2(p.x, p.z).distance_to(c)

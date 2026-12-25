@@ -29,7 +29,15 @@ func _run() -> void:
 	for l: Light3D in sala.get_node(^"Sala/Luci").find_children("*", "Light3D", true, false):
 		maschere[l] = l.light_cull_mask
 	Engine.time_scale = 4.0
+	var soglia := sala.get_node_or_null(^"Gioco/SogliaSala") as SogliaSala
+	guai += _se(soglia == null, "la sala non ha SogliaSala")
+	var lampi := [0]
+	for look in get_tree().get_nodes_in_group(&"look_sala"):
+		if look is LookSala and (look as LookSala).tempesta:
+			(look as LookSala).tempesta.lampo.connect(func(_f): lampi[0] += 1)
 	s.set_physics_process(true)
+	if soglia:
+		soglia.comincia()
 	var visto := false
 	var fermi := 0
 	var t := 0.0
@@ -38,12 +46,16 @@ func _run() -> void:
 		await get_tree().physics_frame
 		t += get_physics_process_delta_time()
 		if s.traversata and s.traversata.in_corso:
+			if not visto:
+				guai += _se(soglia and not soglia.fatta, "l'onda arriva prima che finisca la soglia della sala")
+				guai += _se(lampi[0] != 1, "alla soglia un lampo solo, non %d" % lampi[0])
 			visto = true
 			scheda = scheda or RegiaLuce._fissa != null
 			if not p.input_enabled:
 				fermi += 1
 		elif visto:
 			break
+	guai += _se(sala.get_node_or_null(^"ImprontePiscina") == null, "niente impronte sul bordo della piscina")
 	Engine.time_scale = 1.0
 	for i in 5:
 		await get_tree().process_frame

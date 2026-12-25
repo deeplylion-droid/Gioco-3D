@@ -12,6 +12,8 @@ extends Node3D
 ## - quando la camera è dentro gli interni le dà [member ambiente] e [member attributi]
 ##   (in gioco gli interni stanno dentro la sala, che ha un Environment diverso).
 
+## Dove stanno gli interni in sala_principale.tscn.
+const NELLA_NAVE := Transform3D(Basis.IDENTITY, Vector3(-9.7, 0.0, 40.9))
 @export var ambiente: Environment = preload("res://addons/grafica/interni/ambiente_interni.tres")
 @export var attributi: CameraAttributesPractical = preload("res://addons/grafica/interni/attributi_interni.tres")
 ## Nodo con i modelli delle stanze (figli diretti = stanze), relativo al genitore.
@@ -43,6 +45,9 @@ var _ambienti: Node3D
 var _zona := AABB()
 var _dentro := false
 var _dalla_porta: SpotLight3D
+var _oltre_tornello: SpotLight3D
+var _neon_tornelli: Node
+var _vaschetta: Node
 var _rosse: Array[OmniLight3D] = []
 var _cam_env_prima: Environment
 var _cam_attr_prima: CameraAttributes
@@ -63,6 +68,7 @@ func _prepara() -> void:
 	_portata_rosse(RegiaLuce.attiva)
 	_libera_luci_dalle_plafoniere()
 	_luce_dalla_porta()
+	_lavapiedi()
 	_pozze_nello_shader()
 	for stanza in _ambienti.get_children():
 		if stanza is Node3D:
@@ -92,12 +98,34 @@ func _luce_dalla_porta() -> void:
 	_dalla_porta.visible = RegiaLuce.attiva
 
 
+## Il lavapiedi: una luce sola, dietro il tornello. Il neon al centro è morto (il tubo resta appeso); da oltre le sbarre la
+## luce striscia sulle mattonelle e sull'acqua, e l'ombra del tornello ti viene incontro. Il bianco si vede solo lì.
+func _lavapiedi() -> void:
+	var interni := get_parent() as Node3D
+	var tr := interni.global_transform * NELLA_NAVE.affine_inverse()
+	_oltre_tornello = RegiaLuce.chiave(self, Vector3.ZERO, Vector3.FORWARD, ColoriLuce.NEON, 8.0,
+			{"cono": 50.0, "portata": 11.0, "attenuazione": 0.8, "nebbia": 1.2, "morbida": 0.03, "priorita": 0})
+	_oltre_tornello.name = "OltreIlTornello"
+	_oltre_tornello.look_at_from_position(tr * Vector3(0.25, 2.3, 22.9), tr * Vector3(-0.1, 0.2, 28.6))
+	_oltre_tornello.visible = RegiaLuce.attiva
+	var z := ZonaLuce.nuova(&"lavapiedi", AABB(Vector3(-1.4, -0.8, 20.6), Vector3(3.0, 3.6, 8.7)), 1)
+	add_child(z)
+	z.global_transform = tr
+	_neon_tornelli = interni.get_node_or_null(^"LampadaTornelli")
+	if _neon_tornelli and RegiaLuce.attiva:
+		_neon_tornelli.call(&"spegni", false)
+
+
 func _portata_rosse(regia: bool) -> void:
 	for o in _rosse:
 		if is_instance_valid(o):
 			o.omni_range = portata_emergenza_regia if regia else portata_emergenza
 	if _dalla_porta:
 		_dalla_porta.visible = regia
+	if _oltre_tornello:
+		_oltre_tornello.visible = regia
+	if _neon_tornelli:
+		_neon_tornelli.call(&"spegni", false) if regia else _neon_tornelli.call(&"accendi")
 
 
 func _regola_luci() -> void:
@@ -306,7 +334,7 @@ func cuoci_gi() -> void:
 		v.bake(v.get_meta("stanza"))   # la geometria sta nella stanza, non tra i figli di LookInterni
 		var file := cartella_gi.path_join(String(v.name).trim_prefix("GI_") + ".res")
 		print("GI ", v.name, " celle ", v.data.get_octree_cells().size(), " dati ", v.data.get_data_cells().size(),
-			" -> ", file, " ", ResourceSaver.save(v.data, file))
+			" -> ", file, " ", ResourceSaver.save(v.data, file, ResourceSaver.FLAG_COMPRESS))
 	LookInterni.ripristina_emissioni(spente)
 
 
@@ -334,7 +362,22 @@ static func ripristina_emissioni(fatte: Array) -> void:
 		(f[0] as MeshInstance3D).set_surface_override_material(f[1], f[2])
 
 
+## Quando torni con la pompa la lampada muore e resta solo la medusina nella vaschetta (VaschettaLuce, squadra interni): la
+## lampada adesso è questa, e muore con lo stesso tic.
+func _segui_vaschetta() -> void:
+	if _oltre_tornello == null or not RegiaLuce.attiva:
+		return
+	if _vaschetta == null:
+		if Engine.get_process_frames() % 30 == 0:
+			var v := get_parent().find_children("*", "VaschettaLuce", true, false)
+			_vaschetta = v[0] if not v.is_empty() else null
+		return
+	if is_instance_valid(_vaschetta) and _oltre_tornello.visible == bool(_vaschetta.get(&"spenta")):
+		_oltre_tornello.visible = not _oltre_tornello.visible
+
+
 func _process(_delta: float) -> void:
+	_segui_vaschetta()
 	var cam := get_viewport().get_camera_3d()
 	if cam == null or _zona.size == Vector3.ZERO:
 		return
