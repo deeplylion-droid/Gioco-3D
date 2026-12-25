@@ -38,6 +38,7 @@ Lo squalo non tocca mai il televisore: il posto è scelto sullo spazio che la su
 - Gli scatti della traversata nel preset alto sono di prima dell'unione con ottanta; quelli del basso di dopo.
 - `spot_b.ogv` aggiunge 19 MB: supera la borsa di menu e apertura, da decidere col coordinatore.
 - I sei cuscini e il videoregistratore nella tana, del documento, non ci sono.
+- Foglio B, ultima riga: coi sei presenti le impronte si vedono già solo perché le mette il banco; nel gioco compaiono a traversata finita.
 - Lo spot non è rigirato: le figure sono montate sopra il video approvato.
 
 ---
