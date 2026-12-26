@@ -1298,3 +1298,7 @@ Alla ripartenza, nell'ordine:
 - Sorgente e prova (finto Colab, finto GitHub che fa cadere la linea: 6 giri su 6) in `strumenti/drive/`. Non provato dentro Colab vero: non ho il suo account.
 - (Gli identificativi dei file non si scrivono qui: il ramo è pubblico. Sono in un file locale.)
 - Quando dice che ha finito: controllare con `search_files` che l'exe ci sia e pesi 2.018.450.312 byte.
+
+## 26 dicembre, sera — riscontro sulla 0.8.2: si torna indietro
+
+- Parole, fatti controllati e regole in `riscontri/2026-12-26_ritorno.md`. **Fermi finché non dice «via».**
