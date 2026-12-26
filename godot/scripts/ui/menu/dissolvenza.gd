@@ -18,21 +18,34 @@ var _tween: Tween
 var _giro := 0  # cresce a ogni richiesta: una schiarita in attesa non ferma quelle dopo
 
 
+## Il velo di adesso, anche se nell'albero ci entra solo alla fine del fotogramma ([method di]). Senza, chi guardava nello stesso
+## fotogramma non lo trovava e nessuno lo toglieva più: dalla 0.7.0 alla 0.8.1 lo spot si sentiva e non si vedeva, perché il velo del
+## vetro rotto gli restava davanti fino alla fine.
+static var _attuale: Dissolvenza
+
+
 ## Il velo attuale, creato (trasparente) se non c'è.
 static func di(albero: SceneTree) -> Dissolvenza:
-	var d := albero.root.get_node_or_null(NodePath(NOME)) as Dissolvenza
-	if d == null or d.is_queued_for_deletion():
+	var d := _trova(albero)
+	if d == null:
 		d = Dissolvenza.new()
 		d.name = NOME
+		_attuale = d
 		# Differito: la radice può essere occupata (per esempio durante un cambio di scena).
 		albero.root.add_child.call_deferred(d)
 	return d
 
 
+static func _trova(albero: SceneTree) -> Dissolvenza:
+	if is_instance_valid(_attuale) and not _attuale.is_queued_for_deletion():
+		return _attuale
+	var d := albero.root.get_node_or_null(NodePath(NOME)) as Dissolvenza
+	return d if d != null and not d.is_queued_for_deletion() else null
+
+
 ## C'è un velo (per esempio lasciato dalla scena precedente)?
 static func presente(albero: SceneTree) -> bool:
-	var d := albero.root.get_node_or_null(NodePath(NOME))
-	return d != null and not d.is_queued_for_deletion()
+	return _trova(albero) != null
 
 
 ## Una scena aperta senza la schermata di caricamento (le scene di prova): il velo messo dal titolo lo toglie questo. Prima non lo
@@ -45,8 +58,8 @@ static func apri_dopo_il_cambio(albero: SceneTree) -> void:
 ## Lo schermo è libero dal velo: non c'è, o è del tutto trasparente (per chi deve aspettare che si veda tutto, come la
 ## scena dello squalo all'inizio).
 static func schermo_libero(albero: SceneTree) -> bool:
-	var d := albero.root.get_node_or_null(NodePath(NOME)) as Dissolvenza
-	return d == null or d.is_queued_for_deletion() or d.opacita() <= 0.001
+	var d := _trova(albero)
+	return d == null or d.opacita() <= 0.001
 
 
 func _init() -> void:

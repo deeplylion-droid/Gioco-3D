@@ -9,7 +9,8 @@
 # rompe il mucchio della memoria e fa crollare dove capita:
 # - Godot crolla CHIUDENDOSI (134 o 139) quando la prova ha già scritto un risultato verde (la riga «PROVA FINITA: verde» di
 #   tests/run.gd): vale il risultato, con un ::warning::;
-# - la libreria C si accorge del mucchio rotto e ferma tutto («double free or corruption», «malloc(): ...»): un rilancio solo.
+# - la libreria C si accorge del mucchio rotto e ferma tutto («double free or corruption», «malloc(): ...»): un rilancio solo;
+# - prima di crollare Godot ha scritto che la tabella dei RID è rotta (rid_owner.h): un rilancio solo, dovunque sia crollato.
 set -u
 VERO="${GODOT_BIN_DIR:-$HOME/godot-bin}/godot"
 if [ ! -x "$VERO" ]; then
@@ -31,9 +32,15 @@ FIRMA_VERSIONE='Engine version: Godot Engine v4\.7\.2\.stable\.official \(ed1daf
 # 3e9207b: RID_Alloc::get_or_null (la ricerca, visto in CI); 3e91384: RID_Alloc::free (il rilascio, visto con la sonda).
 # Dopo il trattino Godot scrive il percorso con cui è stato lanciato («godot()» dal PATH, «/home/runner/godot-bin/godot()»
 # dall'involucro): la firma non lo guarda.
-FIRMA_PUNTO='\[2\] 3e9207b \(main\+3a9207b\) - .*\[0x3e9207b\]|\[2\] 3e91384 \(main\+3a91384\) - .*\[0x3e91384\]'
+# 3e18780-3e18a3f: RendererDummy::Utilities::free, che cerca il RID in ogni magazzino (RID_Owner::owns, senza lucchetto): la stessa corsa,
+# vista in CI il 25 dicembre a 3e1888d, liberando un nodo mentre il thread caricava una zona.
+FIRMA_PUNTO='\[2\] 3e9207b \(main\+3a9207b\) - .*\[0x3e9207b\]|\[2\] 3e91384 \(main\+3a91384\) - .*\[0x3e91384\]|\[2\] 3e18(7[89a-f]|[89][0-9a-f]|a[0-3])[0-9a-f] \(main\+3a18[0-9a-f]{3}\) - .*\[0x3e18[0-9a-f]{3}\]'
 
 FIRMA_MEMORIA='double free or corruption|corrupted (size vs\. prev_size|double-linked list)|(malloc|free|realloc|munmap_chunk|malloc_consolidate)\(\): (invalid|corrupted|unaligned|unsorted|largebin|smallbin|mismatching|memory corruption)'
+
+# Gli errori della tabella dei RID (core/templates/rid_owner.h) che la corsa lascia prima del crollo, che poi arriva dove capita, anche in un
+# altro thread: visto in CI il 25 dicembre a 3e17b8a, in un thread del caricamento (CI 51857592445, gruppo 5).
+FIRMA_TABELLA='Initializing already initialized RID|Attempting to initialize the wrong RID'
 
 DIR="$(mktemp -d)"
 trap 'rm -rf "$DIR"' EXIT
@@ -69,6 +76,8 @@ if [ "$codice" -ne 0 ] && grep -Eq "$FIRMA_VERSIONE" "$DIR/uscita" && grep -Eq "
 	riga="$(grep -Em1 "$FIRMA_PUNTO" "$DIR/uscita")"
 elif crollato && grep -Eq "$FIRMA_MEMORIA" "$DIR/uscita" && questa_versione; then
 	riga="$(grep -Em1 "$FIRMA_MEMORIA" "$DIR/uscita")"
+elif crollato && grep -q 'crashed with signal 11' "$DIR/uscita" && grep -Eq "$FIRMA_TABELLA" "$DIR/uscita" && questa_versione; then
+	riga="$(grep -Em1 "$FIRMA_TABELLA" "$DIR/uscita")"
 fi
 if [ -n "$riga" ]; then
 	echo "::warning title=Crash noto del renderer finto, rilancio una volta::passo ${GITHUB_ACTION:-?} (godot $*): $riga — vedi docs/tecnico/crash_renderer_finto.md"
