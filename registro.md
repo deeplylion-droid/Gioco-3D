@@ -1283,3 +1283,10 @@ Alla ripartenza, nell'ordine:
 - Pacchetto di E su Vulkan: verdi primo avvio, torre, fiume, tunnel, debug tunnel; «inseguimento» in corso; debug torre e inseguimento persi dal runner (memoria), come nelle altre versioni.
 - 26/12, 01:10 UTC: H rossa due volte solo per `test_riscaldamento_nei_thread` («con 4000 materiali finisce in 13,9 s», limite d'orologio 13 s). Riscritto in fotogrammi dopo il tetto (3 su 20 in locale col renderer vero, 16/16). **I = 333b9f9a** (commit 4325bc10, ramo lavoro/candidata-082i), CI **51869343597**: veloci e 11 gruppi su 12 verdi, manca il gruppo 1. Nelle note della Release anche il confronto del pacchetto intero (23 minuti e 400 fermi contro 9 minuti e 0).
 - 26/12, 01:23 UTC: I verde al primo giro (12 gruppi, veloci, verdetto). **main = 53ac5b01** (unione della 082i), CI della Release **51877079689**; attesa verso le 02:00 UTC.
+
+## 26 dicembre, 02:00 UTC — 0.8.2 «si vede» pubblicata
+
+- Release v0.8.2 (main 53ac5b01, CI 51877079689): exe 2.018.450.312 byte (129 MB sotto i 2 GiB), zip Windows e Linux. Note con le misure e la correzione sulle rapide.
+- Pagina dei commenti aggiornata alla 0.8.2 (era vuota, nessuna risposta): titolo, frase sulle rapide che era al contrario, frase sullo spot. Guida: vale già per tutte e due.
+- **Adesso fermi**: l'utente ha chiesto di fermarsi e aspettare che la provi (25 dicembre, 17:12 UTC). Si riparte solo su una sua segnalazione.
+- Per quando si riparte: tempo di CPU invece dell'orologio nei test a tempo; peso dell'exe (129 MB al limite); soffitto nero delle rapide su Basso; fermo di un secondo continuando dal tunnel; `test_uscita` 134.
