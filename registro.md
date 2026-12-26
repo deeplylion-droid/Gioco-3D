@@ -1290,3 +1290,11 @@ Alla ripartenza, nell'ordine:
 - Pagina dei commenti aggiornata alla 0.8.2 (era vuota, nessuna risposta): titolo, frase sulle rapide che era al contrario, frase sullo spot. Guida: vale già per tutte e due.
 - **Adesso fermi**: l'utente ha chiesto di fermarsi e aspettare che la provi (25 dicembre, 17:12 UTC). Si riparte solo su una sua segnalazione.
 - Per quando si riparte: tempo di CPU invece dell'orologio nei test a tempo; peso dell'exe (129 MB al limite); soffitto nero delle rapide su Basso; fermo di un secondo continuando dal tunnel; `test_uscita` 134.
+
+## 26 dicembre, 17:12 UTC — l'exe su Google Drive (richiesta dell'utente)
+
+- L'utente ha collegato il connettore Google Drive, ma `create_file` accetta solo contenuto in base64 dentro la chat: un exe da 2 GB non ci passa, e qui i download delle Release danno 401.
+- Nel suo Drive: cartella «Jilly Jubilee» e dentro il blocco note Colab «Metti Jilly Jubilee nel mio Drive.ipynb». L'utente preme il triangolo e dà il permesso: scarica l'exe dell'ultima Release e lo copia nella cartella. Vale anche per le versioni prossime.
+- Sorgente e prova (finto Colab, finto GitHub che fa cadere la linea: 6 giri su 6) in `strumenti/drive/`. Non provato dentro Colab vero: non ho il suo account.
+- (Gli identificativi dei file non si scrivono qui: il ramo è pubblico. Sono in un file locale.)
+- Quando dice che ha finito: controllare con `search_files` che l'exe ci sia e pesi 2.018.450.312 byte.
