@@ -1326,3 +1326,11 @@ Alla ripartenza, nell'ordine:
 - Il nucleo per innestare le zone sulla 0.6.1 (`lavoro/z-nucleo`) non serve più: resta la sua impronta dei nodi, per dimostrare che una stanza è identica.
 - Squadre: luce (tutto il gioco), prestazioni (sulla 0.8.2), squalo, inventario del vecchio da rimettere (`wt/note/PIANO_MISTO.md`).
 
+### 30 dicembre, 21:55 UTC — squadre partite sulla base nuova
+
+- Nove agenti: interfaccia, stanze, regole, luce, rapide (con la stazione), scena (retro giostra, camerini, teatro, spettacolo, deposito), prestazioni, squalo, inventario (`PIANO_MISTO.md`, in arrivo). Chi fa che cosa: `wt/note/SQUADRE_MISTO.md`.
+- In `lavoro/misto`: workflow degli scatti, via il tema della 0.7 da `project.godot`, GDD con la sezione «Il ritorno e il gioco misto».
+- Deciso: le cabine dietro la porta stagna restano, vicolo facoltativo, caricate solo quando si apre; il loro varco verso le docce si chiude dal lato della biancheria.
+- Corretto il workflow degli scatti: chi riusa un giro restava fermo (git archive in una copia parziale). Adesso l'importazione si salta in 20 secondi. Giro intero da riusare: 52838082110, fino al 31 dicembre sera.
+- Torre: il passo `_aggiungi_inseguimento` (113 ms) è diviso, 1,3 ms (d0a602ee5 su `lavoro/z-prestazioni8`).
+
