@@ -330,7 +330,7 @@ func _inviti(zona: String) -> void:
 		it.enabled = true
 		var chiave := "%s:%s" % [nome, z.get_path_to(it)]
 		if OCCHI.has(chiave):
-			_occhi(p, z.to_global(OCCHI[chiave]), it.call(&"centro"))
+			_occhi(p, z.to_global(OCCHI[chiave]), _centro(it))
 		elif not _davanti(p, it):
 			print("INVITO %s: «%s» %s non ho trovato da dove guardarlo" % [nome, testo, z.get_path_to(it)])
 			continue
@@ -344,9 +344,14 @@ func _inviti(zona: String) -> void:
 	await _senza_disegnare(20)
 
 
+## Il centro della cosa da usare (nella 0.6.1 gli oggetti non lo dicevano).
+func _centro(it: Interactable) -> Vector3:
+	return it.call(&"centro") if it.has_method(&"centro") else it.global_position
+
+
 ## Mette gli occhi del giocatore dove si vede [param it] come lo si vedrebbe giocando: in piedi, a un metro e mezzo, senza muri in mezzo.
 func _davanti(p: Player, it: Interactable) -> bool:
-	var c: Vector3 = it.call(&"centro")
+	var c := _centro(it)
 	var spazio := p.get_world_3d().direct_space_state
 	for r: float in [1.5, 1.2, 1.8, 0.9]:
 		for k in 24:
