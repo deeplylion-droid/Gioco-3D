@@ -233,6 +233,7 @@ func _emergenza() -> void:
 
 func _fai_ribalta() -> void:
 	_mat_ribalta = Graybox.lamp_material(Color(1.0, 0.62, 0.30), 2.0)
+	_mat_ribalta.resource_name = "lampada_ribalta"      # (il 40% delle lampade va per nome)
 	var guscio := _ferro().duplicate() as StandardMaterial3D
 	guscio.albedo_color = Color(0.55, 0.42, 0.24)
 	for i in 15:
