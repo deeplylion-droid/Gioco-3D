@@ -489,10 +489,8 @@ func load_state(s: Dictionary) -> void:
 
 
 # ---------------------------------------------------------------- riscaldamento
-## Disegna il bambino una volta fuori vista al suo posto (sullo strato che la camera del gioco non disegna), prima un
-## pezzo per volta (RiscaldamentoShader.disegna_a_pezzi), poi da [member da_dove] con una camera che vede tutti gli
-## strati, così anche le luci della zona lo illuminano come nel gioco (le varianti con le luci accese). Solo gli strati
-## dei suoi nodi visibili cambiano, mai la cull mask delle luci.
+## Disegna il bambino una volta fuori vista al suo posto, sullo strato che la camera del gioco non disegna
+## ([method RiscaldamentoShader.disegna_fuori_vista]). Solo gli strati dei suoi nodi visibili cambiano, mai la cull mask delle luci.
 func _riscalda() -> void:
 	if DisplayServer.get_name() == "headless" or bambino == null or not is_inside_tree():
 		return
@@ -509,38 +507,12 @@ func _riscalda() -> void:
 		return
 	var principale := get_viewport()
 	bambino.visible = true
-	await RiscaldamentoShader.disegna_a_pezzi(bambino, principale, 2, Callable(), _giro.bind(principale))
+	await RiscaldamentoShader.disegna_fuori_vista(bambino, principale, 2)
 	if cucu and stato == Stato.ATTESA and is_instance_valid(bambino):
 		# (anche aperto: l'occhio non deve compilare niente quando lo scopre)
 		bambino._mostra(true)
-		await RiscaldamentoShader.disegna_a_pezzi(bambino, principale, 2, Callable(), _giro.bind(principale))
+		await RiscaldamentoShader.disegna_fuori_vista(bambino, principale, 2)
 		if is_instance_valid(bambino):
 			bambino._mostra(false)
 	if stato == Stato.ATTESA and is_instance_valid(bambino):
 		bambino.visible = _con_lanterna()
-
-
-func _giro(principale: Viewport) -> void:
-	var sv := SubViewport.new()
-	sv.size = Vector2i(320, 180)
-	RiscaldamentoShader.copia_viewport(sv, principale)
-	sv.world_3d = principale.find_world_3d()
-	sv.render_target_update_mode = SubViewport.UPDATE_ALWAYS
-	var cam := Camera3D.new()
-	var cam_gioco := principale.get_camera_3d()
-	if cam_gioco:
-		cam.environment = cam_gioco.environment
-		cam.attributes = cam_gioco.attributes
-	cam.fov = 70.0
-	sv.add_child(cam)
-	add_child(sv)
-	cam.current = true
-	var da: Vector3 = get_parent().to_global(da_dove) if get_parent() is Node3D else da_dove
-	if da.distance_to(global_position) < 0.5:
-		da = global_position + global_basis.z * 6.0 + Vector3.UP * 1.6
-	cam.look_at_from_position(da, global_position + Vector3.UP * 0.8, Vector3.UP)
-	for i in 4:
-		await get_tree().process_frame
-		if not is_inside_tree():
-			break
-	sv.queue_free()

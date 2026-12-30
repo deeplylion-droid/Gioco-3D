@@ -377,9 +377,9 @@ const VISTE_RISCALDA := [[0.0, -1.0], [6.0, 1.0], [70.0, 1.0], [90.0, -1.0], [12
 
 
 ## Il riscaldamento dei materiali (regola: niente scatti la prima volta che si vede qualcosa): costruito il tunnel,
-## mentre il giocatore è ancora nella sala delle condotte, una camera nascosta in una vista piccola guarda ogni parte
-## del tunnel per qualche fotogramma, con lo stesso mondo, le stesse luci e la stessa resa della vista del gioco. Così
-## le pipeline degli shader si compilano lì e non quando si entra (senza: 18 compilazioni al primo sguardo).
+## mentre il giocatore è ancora nella sala delle condotte, i thread ne preparano le pipeline e poi una camera nascosta in una vista piccola
+## guarda ogni parte del tunnel per un fotogramma, con lo stesso mondo e le stesse luci. Entrando non si ferma niente (senza: 18
+## compilazioni al primo sguardo).
 func _riscalda() -> void:
 	if not is_inside_tree():
 		return
@@ -391,12 +391,15 @@ func _riscalda() -> void:
 	strati_riscaldamento()
 	if DisplayServer.get_name() == "headless":
 		return
+	await RiscaldamentoShader.pipeline_pronte(get_tree())
+	if not is_inside_tree():
+		return
 	var vista := get_viewport()
 	var vp := SubViewport.new()
 	vp.name = "Riscaldamento"
 	vp.size = Vector2i(320, 180)
 	vp.world_3d = vista.find_world_3d()
-	RiscaldamentoShader.copia_viewport(vp, vista)
+	RiscaldamentoShader.copia_viewport(vp, vista, false)
 	vp.render_target_update_mode = SubViewport.UPDATE_ALWAYS
 	add_child(vp)
 	var cam := Camera3D.new()
@@ -428,10 +431,9 @@ func _riscalda() -> void:
 		cam.look_at_from_position(occhio, _al(p, destra(s), Vector2(float(v[1]) * muro, piano + 1.2)) + direzione(s) * 3.0)
 		if effetti:
 			effetti.riscalda_da(cam, true)
-		for i in 3:
-			await albero.process_frame
-			if not is_inside_tree():
-				return
+		await albero.process_frame
+		if not is_inside_tree():
+			return
 	tree_exiting.disconnect(spegni)
 	if effetti:
 		effetti.riscalda_da(cam, false)
@@ -2017,7 +2019,7 @@ func _riscalda_finale() -> void:
 		if fatti.has(b.scene_file_path):
 			continue
 		fatti[b.scene_file_path] = true
-		await RiscaldamentoShader.disegna_a_pezzi(b, get_viewport(), 2)
+		await RiscaldamentoShader.disegna_fuori_vista(b, get_viewport(), 2)
 	if is_instance_valid(_foglio):
 		_foglio.visible = false
 
