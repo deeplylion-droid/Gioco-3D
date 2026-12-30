@@ -21,10 +21,15 @@ const IN_PIEDI := 2.5
 const CRATERE := 4.4
 const ONDA := 5.2
 const VELOCITA_ONDA := 5.5
+## Quanto accendono il cratere, la bocca del vulcano e il suo riverbero nella gola (scheda dello stile, 6).
+const LAVA := 2.0
+const BOCCA := 1.6
+const GOLA := 1.0
 ## Il giro (s): vedi _tabella.
 const TOCCA := 15.1
 const SPINTA := 20.5
 const SALTO := 25.1
+const FUORI_DAL_VULCANO := 22.3
 const GALLEGGIA := 28.1
 const SU := 47.1
 ## Quando le mani di lei entrano nel gommone: quanto salgono i gomiti, e di quanto si alza lei (m), perché gli avambracci passino sopra la gomma.
@@ -58,6 +63,7 @@ var _slacci: Interactable
 var _clic := 0
 var _lampada: Node3D
 var _luce_uscita: OmniLight3D
+var _rossa_nastro: OmniLight3D
 var _ridotto := false
 var _entra := 0.0
 var _salta := 0.0
@@ -89,32 +95,31 @@ func prepara(z: RapideGioco) -> void:
 	await z.respiro()
 	await _nastro_e_balcone()
 	await z.respiro()
+	# (niente ombre: la prima sta chiusa dentro il vulcano e arriva a dieci metri, la seconda e la terza a otto)
 	luce_lava = OmniLight3D.new()
-	luce_lava.name = "jilly_cratere"
-	luce_lava.light_color = Color(1.0, 0.28, 0.08)
-	luce_lava.omni_range = 24.0
-	luce_lava.omni_attenuation = 0.7
-	luce_lava.shadow_enabled = true
-	luce_lava.light_volumetric_fog_energy = 1.4
+	luce_lava.name = "LuceCratere"
+	luce_lava.light_color = Color(1.0, 0.20, 0.05)
+	luce_lava.omni_range = 10.0
+	luce_lava.omni_attenuation = 1.5
+	luce_lava.light_volumetric_fog_energy = 2.0
 	luce_lava.set_meta(&"risveglio_ignora", true)
 	luce_lava.visible = false
 	add_child(luce_lava)
-	RegiaLuce.ruolo(luce_lava, &"chiave")
 	luce_bocca = OmniLight3D.new()
-	luce_bocca.name = "jilly_bocca"
-	luce_bocca.light_color = Color(1.0, 0.26, 0.07)
-	luce_bocca.omni_range = 15.0
-	luce_bocca.omni_attenuation = 0.8
+	luce_bocca.name = "LuceBocca"
+	luce_bocca.light_color = Color(1.0, 0.19, 0.045)
+	luce_bocca.omni_range = 8.0
+	luce_bocca.omni_attenuation = 1.3
 	luce_bocca.position = Vector3(13.7, 0.6, 18.6)
 	luce_bocca.visible = false
 	luce_bocca.set_meta(&"risveglio_ignora", true)
 	add_child(luce_bocca)
-	# il cratere acceso si riverbera nella gola: si deve vedere dove si va, mentre arriva l'onda
+	# il cratere acceso si riverbera nella gola, appena: si vede da che parte arriva l'onda
 	luce_gola = OmniLight3D.new()
-	luce_gola.name = "jilly_gola"
-	luce_gola.light_color = Color(1.0, 0.30, 0.10)
-	luce_gola.omni_range = 15.0
-	luce_gola.omni_attenuation = 0.6
+	luce_gola.name = "LuceGola"
+	luce_gola.light_color = Color(1.0, 0.21, 0.06)
+	luce_gola.omni_range = 8.0
+	luce_gola.omni_attenuation = 1.3
 	luce_gola.position = Vector3(26.0, 3.2, 24.4)
 	luce_gola.visible = false
 	luce_gola.set_meta(&"risveglio_ignora", true)
@@ -382,26 +387,22 @@ func _nastro_e_balcone() -> void:
 		zona.guscio._mesh(bx, muro, q[1], true, _nastro).name = "Muro"
 		zona.guscio.scatola(bx.size, q[1], &"cemento")
 	await zona.respiro()
-	# tre lampade a gabbia lungo la salita, attaccate al muro di fuori
+	# tre lampade lungo la salita, attaccate al muro di fuori: due sono morte, quella di mezzo è una rossa d'emergenza
 	for i in 3:
 		var q := a.lerp(b, 0.12 + 0.36 * i) + Vector3(0, 1.9, -1.52)
 		var lm := LampadaMuro.monta(self, q, Vector3(0, -0.4, 1))
-		var o := OmniLight3D.new()
-		o.light_color = Color(1.0, 0.62, 0.26)
-		o.light_energy = 1.6
-		o.omni_range = 6.5
-		o.omni_attenuation = 1.2
-		o.position = lm.position + Vector3(0, -0.15, 0.35)
-		o.set_meta(&"risveglio_ignora", true)
-		add_child(o)
-	# la lampadina calda sopra l'uscita: si accende quando il nastro ti porta su, e da lì si legge tutta la terrazza
+		lm.name = "LampadaNastro%d" % i
+		if i == 1:
+			_rossa_nastro = _luce_rossa(lm.position + Vector3(0, -0.15, 0.35))
+			_rossa_nastro.visible = false
+	# la lampada a gabbia sopra l'uscita: si accende quando il nastro ti porta su. Da sotto è il puntino verso cui si va
 	_lampada = LampadaMuro.monta(self, Vector3(0.05, 3.62 + 2.62, -7.08), Vector3(1, -0.3, 0))
 	_luce_uscita = OmniLight3D.new()
 	_luce_uscita.name = "LuceUscita"
-	_luce_uscita.light_color = Color(1.0, 0.66, 0.32)
-	_luce_uscita.light_energy = 2.6
-	_luce_uscita.omni_range = 9.5
-	_luce_uscita.omni_attenuation = 0.9
+	_luce_uscita.light_color = Color(1.0, 0.76, 0.50)
+	_luce_uscita.light_energy = 0.8
+	_luce_uscita.omni_range = 11.0
+	_luce_uscita.omni_attenuation = 1.3
 	_luce_uscita.position = Vector3(0.55, 3.62 + 2.45, -7.08)
 	_luce_uscita.distance_fade_enabled = true
 	_luce_uscita.distance_fade_begin = 30.0
@@ -423,6 +424,24 @@ func _nastro_e_balcone() -> void:
 		zona.guscio.scatola(Vector3(0.1, 1.0, 2.0), q[0] + Vector3.UP * 0.5, &"legno")
 
 
+## Una rossa d'emergenza come quelle della sala (scheda dello stile, 3.4), nelle coordinate del giro.
+func _luce_rossa(dove: Vector3) -> OmniLight3D:
+	var o := OmniLight3D.new()
+	o.name = "LuceRossa"
+	o.light_color = Color(1.0, 0.035, 0.02)
+	o.light_energy = ROSSA
+	o.omni_range = 7.0
+	o.omni_attenuation = 1.8
+	o.light_volumetric_fog_energy = 2.2
+	o.position = dove
+	o.set_meta(&"risveglio_ignora", true)
+	add_child(o)
+	return o
+
+
+const ROSSA := 5.5
+
+
 # --- La notte -------------------------------------------------------------------------------------------------------------
 
 func comincia() -> void:
@@ -442,16 +461,16 @@ func comincia() -> void:
 	Audio.suona(&"orecchio_nenia", zona.sole.luce, -8.0, 0.8)
 
 
-## Il momento prima, a [param s] secondi (0-BELLO): il sole cresce, le lucine si accendono una fila dopo l'altra, le fiammelle nell'acqua
-## tornano intere. Negli ultimi tre decimi un tremito. Poi la catena corre.
+## Il momento prima, a [param s] secondi (0-BELLO): la brace cresce, le tre lucine si accendono una dopo l'altra, le fiammelle nell'acqua
+## tornano intere. Negli ultimi tre decimi un tremito (uno solo: mai più di tre colpi di luce al secondo). Poi la catena corre.
 func _bello(s: float) -> void:
 	var k := smoothstep(0.0, 2.6, s)
-	var trema := 1.0 - (0.55 if fmod(s * 11.0, 1.0) < 0.4 else 0.0) * smoothstep(BELLO - 0.35, BELLO - 0.30, s)
+	var trema := 1.0 - 0.6 * smoothstep(BELLO - 0.36, BELLO - 0.30, s) * (1.0 - smoothstep(BELLO - 0.24, BELLO - 0.16, s))
 	if bool(Grafica.valore("riduci_lampi")):
 		trema = 1.0
 	zona.sole.forza = (1.0 + 0.55 * k) * trema
-	for i in 4:
-		zona.guscio.lucina(i, smoothstep(0.3 + 0.45 * i, 0.8 + 0.45 * i, s) * trema)
+	for i in GuscioRapide.LUCINE_VIVE.size():
+		zona.guscio.lucina(i, smoothstep(0.4 + 0.6 * i, 0.9 + 0.6 * i, s) * trema)
 	zona.luce_di_scena(Vector3(0, -90, 0), 0.001, k)
 	if s > BELLO - 0.35 and _una(&"lampadina"):
 		Audio.suona(&"corrente_salta", zona.sole.luce, 2.0, 0.8)
@@ -462,16 +481,17 @@ func _cade() -> void:
 	t = 0.0
 	zona.sole.forza = 1.0
 	zona.luce_di_scena(Vector3.ZERO, 0.0, 0.0)
-	# le lucine muoiono una fila alla volta: quattro scatti, più in fretta del sole
+	# le lucine muoiono una alla volta: tre scatti, più in fretta del sole
 	var spegne := create_tween()
-	for i in 4:
+	var ultima := GuscioRapide.LUCINE_VIVE.size() - 1
+	for i in ultima + 1:
 		spegne.tween_callback(func() -> void:
-			zona.guscio.lucina(3 - i, 0.0)
-			Audio.suona(&"lucina_tic", zona.guscio.posto_lucine(3 - i), 4.0, 0.8 + 0.08 * i))
-		spegne.tween_interval(0.10)
+			zona.guscio.lucina(ultima - i, 0.0)
+			Audio.suona(&"lucina_tic", zona.guscio.posto_lucine(ultima - i), 4.0, 0.8 + 0.08 * i))
+		spegne.tween_interval(0.13)
 	Audio.suona(&"sole_cade", zona.sole.luce)
 	zona.sole.cadi()
-	RegiaLuce.imposta_stato(&"rapide", &"nera", 0.6)
+	zona.fa_notte()
 	get_tree().create_timer(NERO, false).timeout.connect(func() -> void: Audio.silenzio(3.0))
 
 
@@ -536,16 +556,18 @@ func _notte(s: float) -> void:
 	if s > IN_PIEDI and s < CRATERE and fase == Fase.NOTTE and _una(&"in_piedi"):
 		zona.sole.lampeggia(SoleFinto.POSA_IN_PIEDI)
 	if s > CRATERE and _una(&"cratere"):
-		RegiaLuce.imposta_stato(&"rapide", &"morta", 0.8)
 		Audio.suona(&"cratere_apre", luce_lava)
+	# (con la corrente del cratere tornano anche le rosse d'emergenza)
+	zona.guscio.rosse(smoothstep(CRATERE + 0.5, CRATERE + 0.6, s))
+	_rossa_nastro.visible = s > CRATERE + 0.5
 	var k := smoothstep(CRATERE, CRATERE + 0.7, s) * (0.85 + 0.15 * sin(s * 7.0) * sin(s * 3.1))
 	luce_lava.visible = k > 0.01
-	luce_lava.light_energy = 6.0 * k
+	luce_lava.light_energy = LAVA * k
 	luce_lava.position = Vector3(22.0, 4.6, 11.0)
 	luce_bocca.visible = luce_lava.visible
-	luce_bocca.light_energy = 5.0 * k
+	luce_bocca.light_energy = BOCCA * k
 	luce_gola.visible = luce_lava.visible
-	luce_gola.light_energy = 2.4 * k
+	luce_gola.light_energy = GOLA * k
 	_lapilli.emitting = k > 0.3 and fase != Fase.FATTO
 	zona.guscio.m_roccia.set_shader_parameter(&"lava", k)
 	if s > ONDA:
@@ -793,9 +815,15 @@ func _suoni(x: float) -> void:
 			[TOCCA + 4.35, &"gonfiabile_colpito", -9.0, 1.35], [SPINTA, &"gonfiabile_colpito", 0.0, 0.7], [SPINTA + 1.2, &"tuffo", -2.0, 1.1], [SALTO - 0.05, &"tuffo", 5.0, 0.7], [GALLEGGIA + 0.8, &"catena_tirata", 0.0, 0.9]]:
 		if x >= q[0] and x < float(q[0]) + 0.4 and _una(StringName("s%.2f" % q[0])):
 			Audio.suona(q[1], gommone, q[2], q[3])
+	if x > SPINTA + 0.2 and _una(&"catena"):
+		# (dietro la tela qualcuno ha già cominciato a tirarlo su: si sente la catena, di là dalla roccia)
+		zona.sole.torna_su(3, 0.6)
 	if x > SPINTA + 0.8 and x < GALLEGGIA and _una(&"accesa"):
-		# tutta l'attrazione si riaccende: funziona ancora
+		# l'attrazione prova a riaccendersi: funziona ancora, quel che ne resta
 		zona.festa(true)
+	if x > FUORI_DAL_VULCANO and x < GALLEGGIA and _una(&"prova"):
+		# e appena si è fuori anche il sole, per un secondo: si vede tutto, e chi c'è
+		zona.sole.prova(1.4)
 	if x > GALLEGGIA and _una(&"spenta"):
 		zona.festa(false)
 

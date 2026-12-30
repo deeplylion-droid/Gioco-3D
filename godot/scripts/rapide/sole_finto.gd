@@ -2,12 +2,25 @@ class_name SoleFinto
 extends Node3D
 ## Il sole delle rapide: una lampada di cinque metri dietro la tela, appesa a una catena. Un orologio che va solo se vai tu.
 ## Scende a scatti col progresso ([method scendi_a]), pende con la nave, cade una volta sola ([method cadi]).
+## Due sole luci (scelta dell'autore, 30 dicembre: «il primo, poi il secondo»). Finché è su è un tramonto che muore: una brace, che accende
+## quello che le sta davanti e lascia il resto in sagoma. Caduto, il faro è spento: ogni tanto prova a ripartire ([method prova]), un secondo
+## di rosso, si vede tutto e chi c'è, e poi di nuovo nero.
 
 signal scattato(quota: float)
 signal caduto
+## Il faro caduto prova a riaccendersi ([param secondi]: quanto dura il colpo).
+signal prova_iniziata(secondi: float)
 
 const QUOTE := {&"inizio": 5.0, &"pedana": 4.2, &"passata_a": 3.2, &"bivio": 1.8, &"agnellino": 1.3, &"gola": 0.6, &"seconda": 0.1}
 const DISCO := 3.9
+## La brace: quanto accende (piena col sole alto, poi sempre meno), fin dove, di che colore. Il colpo del faro caduto è appena più forte della
+## brace bassa: dura un secondo, ed è l'unica luce che c'è.
+const LUCE := 5.0
+const LUCE_BASSA := 3.2
+const LUCE_PROVA := 4.0
+const PORTATA := 26.0
+const ROSSO := Color(1.0, 0.28, 0.06)
+const ROSSO_BASSO := Color(1.0, 0.17, 0.035)
 const PERNO := 12.0
 ## Che cosa si vede controluce nel lampo: la catena tesa, il bambino che la tira, il bambino in piedi con la catena rotta.
 const PASSERELLA_BASSA := 0.85    # dove poggia i piedi: le stesse quote della passerella in cielo_rapide.gdshaderinc
@@ -28,6 +41,8 @@ var _da := 5.0
 var _t := 1.0
 var _durata := 0.12
 var _in_caduta := false
+var _prova := 0.0
+var _tw_prova: Tween
 var _lampo := 0.0
 var _tw_lampo: Tween
 var _luce_lampo: OmniLight3D
@@ -39,26 +54,25 @@ func _ready() -> void:
 	var c := PiantaRapide.centro()
 	angolo = atan2(float(s[1]) - c.y, float(s[0]) - c.x)
 	luce = SpotLight3D.new()
-	luce.name = "jilly_sole"
+	luce.name = "LuceSole"
 	luce.shadow_enabled = true
-	luce.spot_range = 52.0
+	luce.spot_range = PORTATA
 	luce.spot_angle = 60.0
 	luce.spot_angle_attenuation = 0.35
-	luce.spot_attenuation = 0.30
+	luce.spot_attenuation = 1.0
 	luce.light_size = 0.35
-	luce.light_volumetric_fog_energy = 0.45
+	luce.light_volumetric_fog_energy = 1.2
 	luce.shadow_bias = 0.04
 	luce.shadow_normal_bias = 1.0
 	luce.light_specular = 0.6
 	luce.set_meta(&"risveglio_ignora", true)
 	add_child(luce)
-	RegiaLuce.ruolo(luce, &"chiave")
 	# il freddo del lampo sulla roccia: viene da dietro la tela, dal boccaporto
 	_luce_lampo = OmniLight3D.new()
-	_luce_lampo.name = "jilly_lampo"
+	_luce_lampo.name = "LuceLampo"
 	_luce_lampo.light_color = Color(0.60, 0.76, 1.0)
 	_luce_lampo.omni_range = 34.0
-	_luce_lampo.omni_attenuation = 0.5
+	_luce_lampo.omni_attenuation = 0.8
 	_luce_lampo.light_specular = 0.3
 	_luce_lampo.visible = false
 	_luce_lampo.set_meta(&"risveglio_ignora", true)
@@ -92,6 +106,7 @@ func cadi() -> void:
 	if _in_caduta:
 		return
 	_in_caduta = true
+	_ferma_prova()
 	var da := quota
 	var tw := create_tween()
 	tw.tween_method(func(k: float) -> void:
@@ -99,25 +114,67 @@ func cadi() -> void:
 		_applica(), 0.0, 1.0, 0.5)
 	tw.tween_callback(func() -> void:
 		notte = 1.0
-		forza = 0.06
+		forza = 0.0
 		_applica()
 		caduto.emit())
 
 
-## Dopo il giro: qualcuno lo tira su, uno scatto alla volta, fino a mezzo sole. Una luce fioca.
-func torna_su() -> void:
+## Caduto, qualcuno lo tira su, uno scatto alla volta, spento: si sente la catena, e si vede solo quando prova a ripartire.
+func torna_su(scatti := 6, ogni := 2.4) -> void:
 	_in_caduta = false
-	quota = -3.2
+	if quota < -3.2:
+		quota = -3.2
 	var tw := create_tween()
-	for i in 6:
-		tw.tween_interval(2.4)
+	for i in scatti:
+		tw.tween_interval(ogni)
 		tw.tween_callback(func() -> void:
 			_da = quota
-			_meta = quota + 0.75
+			_meta = minf(quota + 0.75, SU_DI_NUOVO)
 			_t = 0.0
 			scattato.emit(_meta))
-	tw.parallel().tween_property(self, ^"forza", 0.35, 12.0)
-	tw.parallel().tween_property(self, ^"notte", 0.55, 12.0)
+
+
+## Fin dove lo ritirano su: mezzo sole sopra l'orizzonte dipinto.
+const SU_DI_NUOVO := 1.3
+
+
+## Il faro caduto prova a ripartire: un colpo di tosse, si accende, tiene, muore. [param secondi] in tutto. Due accensioni e basta, mai più di
+## tre al secondo; con «riduci i lampi» un chiarore solo, metà e lento.
+func prova(secondi := 1.2) -> void:
+	if notte < 0.5:
+		return
+	_ferma_prova()
+	secondi = clampf(secondi, 0.8, 1.5)
+	_tw_prova = create_tween()
+	if bool(Grafica.valore("riduci_lampi")):
+		secondi *= 2.2
+		_tw_prova.tween_method(_metti_prova, 0.0, 0.5, secondi * 0.45).set_trans(Tween.TRANS_SINE)
+		_tw_prova.tween_method(_metti_prova, 0.5, 0.0, secondi * 0.55).set_trans(Tween.TRANS_SINE)
+	else:
+		_tw_prova.tween_method(_metti_prova, 0.0, 0.40, 0.07)
+		_tw_prova.tween_method(_metti_prova, 0.40, 0.06, 0.16)
+		_tw_prova.tween_method(_metti_prova, 0.06, 1.0, 0.14)
+		_tw_prova.tween_method(_metti_prova, 1.0, 0.82, secondi - 0.67)
+		_tw_prova.tween_method(_metti_prova, 0.82, 0.0, 0.30)
+	prova_iniziata.emit(secondi)
+
+
+## Quanto è acceso il colpo adesso (0-1; gli scatti e i test lo mettono a mano).
+func _metti_prova(k: float) -> void:
+	_prova = k
+	# dentro il disco, in piedi sulla passerella, c'è chi lo tira su: la testa quadrata, la catena in mano
+	if _lampo <= 0.0:
+		_sagoma.x = 1.3
+		_sagoma.y = PASSERELLA_BASSA - quota
+		_sagoma.z = POSA_IN_PIEDI if k > 0.0 else 0.0
+	_applica()
+
+
+func _ferma_prova() -> void:
+	if _tw_prova:
+		_tw_prova.kill()
+		_tw_prova = null
+	_prova = 0.0
 
 
 ## Un lampo dietro la tela, 0-1; [param posa] che cosa c'è controluce (0 niente).
@@ -128,7 +185,7 @@ func lampo(quanto: float, posa := 0.0) -> void:
 	# (sempre sopra le rocce; in piedi più a sud e in alto, dove si vede anche dalla gola)
 	_sagoma.x = 5.6 if posa < 1.5 else 11.0
 	_sagoma.y = (PASSERELLA_BASSA if posa < 1.5 else PASSERELLA_ALTA) - quota
-	_luce_lampo.light_energy = 5.0 * quanto
+	_luce_lampo.light_energy = 2.0 * quanto
 	_luce_lampo.visible = quanto > 0.01
 	_applica()
 
@@ -167,20 +224,25 @@ func _applica() -> void:
 		return
 	var o := ora()
 	var pende := tan(deg_to_rad(clampf(Nave.u * 1.5, -1.5, 1.5))) * PERNO if Nave.attiva else 0.0
-	var a := angolo + pende / 21.5
+	# (il disco pende con la nave; la luce no: se si muove, le ombre di tutta la roccia si rifanno a ogni fotogramma)
+	var a := angolo
 	var c := PiantaRapide.centro()
 	var r := 21.0
 	luce.position = Vector3(c.x + cos(a) * r, quota, c.y + sin(a) * r)
 	var mira := Vector3(17.0, minf(0.2, quota - 1.2), 3.0)
 	_luce_lampo.position = Vector3(c.x + cos(a) * 19.0, 5.5, c.y + sin(a) * 19.0)
 	luce.basis = Basis.looking_at(mira - luce.position, Vector3.UP)
-	luce.light_color = Color(1.0, 0.55, 0.20).lerp(Color(1.0, 0.36, 0.085), smoothstep(0.0, 0.9, o))
-	luce.light_energy = lerpf(44.0, 22.0, o) * forza * (1.0 if notte < 0.5 else 0.0)
+	luce.light_color = ROSSO.lerp(ROSSO_BASSO, smoothstep(0.0, 0.9, o))
+	luce.light_energy = lerpf(LUCE, LUCE_BASSA, o) * forza if notte < 0.5 else LUCE_PROVA * _prova
 	luce.visible = luce.light_energy > 0.01
+	# (nel colpo la tela si rivede tutta, per un secondo)
+	var acceso := maxf(forza, _prova)
+	var buio := notte * (1.0 - _prova)
 	for m in materiali:
-		m.set_shader_parameter(&"rap_sole", Vector4(angolo, quota, DISCO, forza))
+		m.set_shader_parameter(&"rap_sole", Vector4(angolo, quota, DISCO, acceso))
 		m.set_shader_parameter(&"rap_ora", o)
-		m.set_shader_parameter(&"rap_notte", notte)
+		m.set_shader_parameter(&"rap_notte", buio)
 		m.set_shader_parameter(&"rap_lampo", _lampo)
+		m.set_shader_parameter(&"rap_prova", _prova)
 		m.set_shader_parameter(&"rap_pende", pende)
 		m.set_shader_parameter(&"rap_sagoma", _sagoma)

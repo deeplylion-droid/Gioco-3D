@@ -23,6 +23,9 @@ func costruisci(guscio: GuscioRapide, colore: Color) -> void:
 		if m is MeshInstance3D and (m as MeshInstance3D).mesh is CylinderMesh:
 			m.free()
 			break
+	# (si muove sempre, dondola: se facesse ombra, a ogni fotogramma si rifarebbero le ombre di tutta la roccia. Sull'acqua non se ne vede)
+	for m in v.find_children("*", "GeometryInstance3D", true, false):
+		(m as GeometryInstance3D).cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	fondo = ShaderMaterial.new()
 	fondo.shader = load("res://assets/rapide/shader/gomma_tesa.gdshader")
 	var g := MeshInstance3D.new()
