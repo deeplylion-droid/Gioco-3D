@@ -1217,7 +1217,11 @@ func _bambini() -> void:
 		# (il lumino è accanto alle tacche degli otto bambini, sopra la riga di marea: per questo è ancora acceso)
 		luna.position = Vector3(-1.14, 1.34, L)
 		luna.rotation_degrees.y = 180.0
-		_luce(Vector3(-1.22, 1.40, L - 0.34), Color(1.0, 0.75, 0.62), 0.75, 3.2, false).name = "LuceLumino"
+		# (larga e piana: arriva fino al lettino, che adesso è dall'altra parte della stanza. Nella 0.6.1 il lumino gli stava accanto;
+		# senza, l'orsacchiotto spariva nel nero)
+		var lume := _luce(Vector3(-1.22, 1.40, L - 0.60), Color(1.0, 0.75, 0.62), 2.0, 8.0, false)
+		lume.omni_attenuation = 0.7
+		lume.name = "LuceLumino"
 	else:
 		luna.position = Vector3(L, 0.45, 0.95)
 		luna.rotation_degrees.y = -90.0

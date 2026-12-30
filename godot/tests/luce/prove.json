@@ -96,16 +96,12 @@
  "infermeria": {
   "a": {
    "LuceLumino": {
-    "light_energy": 0.7,
-    "omni_range": 7.0,
-    "omni_attenuation": 0.8
+    "light_energy": 1.4
    }
   },
   "b": {
    "LuceLumino": {
-    "light_energy": 1.1,
-    "omni_range": 8.0,
-    "omni_attenuation": 0.7
+    "light_energy": 2.8
    }
   }
  },
