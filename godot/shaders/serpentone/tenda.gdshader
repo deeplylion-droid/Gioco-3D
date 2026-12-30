@@ -7,9 +7,12 @@ uniform float tempo_da = 10.0;           // secondi da quando sei passato
 uniform vec3 colore : source_color = vec3(0.055, 0.07, 0.06);
 uniform sampler2D rumore : repeat_enable, filter_linear_mipmap;
 varying float alt;
+// (il tempo passa da una funzione: letto dentro vertex(), o dentro fragment() con lo scarto, il motore crede che cambi anche l'ombra e rifa' a
+// ogni fotogramma quelle di tutte le lampade vicine)
+float adesso() { return TIME; }
 void vertex() {
 	float k = UV2.x;
-	float b = apre * 1.35 + 0.05 * sin(TIME * 1.1 + k * 2.4) + exp(-tempo_da * 2.2) * 0.5 * sin(tempo_da * 11.0 + k * 1.7) * step(0.0, tempo_da);
+	float b = apre * 1.35 + 0.05 * sin(adesso() * 1.1 + k * 2.4) + exp(-tempo_da * 2.2) * 0.5 * sin(tempo_da * 11.0 + k * 1.7) * step(0.0, tempo_da);
 	float y = UV.y;
 	float a = b * y;
 	float L = UV2.y;

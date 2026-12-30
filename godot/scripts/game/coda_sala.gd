@@ -21,6 +21,16 @@ static var _conta := 0
 static var _qui: Array = []
 
 
+## I pezzi fatti e i rami che mancano, per la barra della schermata di caricamento.
+static var _fatti := 0
+static var _rami := 0
+
+
+## Quanto è avanti l'ingresso, 0-1. I pezzi ne mettono in fila altri: può tornare indietro di poco.
+static func avanzamento() -> float:
+	return float(_fatti) / (_fatti + _rami + _fila.size() + _poi.size() + 1)
+
+
 static func _posto() -> Array:
 	_conta += 1
 	return _qui + [_conta]
@@ -109,8 +119,12 @@ static func entra(albero: SceneTree, l: Node, ms := 3.0) -> void:
 	_poi.clear()
 	await albero.process_frame
 	var t0 := Time.get_ticks_usec()
+	_fatti = 0
+	_rami = rami.size()
 	for e: Array in rami:
 		var r: Node = e[1]
+		_fatti += 1
+		_rami -= 1
 		var t := Time.get_ticks_usec()
 		(e[0] as Node).add_child(r)
 		for v: Array in di_chi[r]:
@@ -166,6 +180,7 @@ static func svuota(albero: SceneTree, ms := 12.0, sala: Node = null) -> void:
 			else:
 				e = _fila.pop_front()
 				_qui = [] if in_fondo else e[2]
+			_fatti += 1
 			if is_instance_valid(e[0]) and (e[1] as Callable).is_valid():
 				var t := Time.get_ticks_usec()
 				if e.size() > 3:

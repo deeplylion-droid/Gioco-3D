@@ -209,8 +209,6 @@ func _tabella() -> void:
 			entra = i * 0.1
 	# (il cerchio passa più volte vicino agli stessi punti: si contano i metri, non il punto più vicino)
 	var cerchio := deg_to_rad(490.0) * 4.2
-	# (con «meno movimento» un giro in meno: dall'entrata si salta allo stesso punto dopo 360 gradi, e in 0,4 giri si è fuori)
-	_ridotto = bool(Preferenze.valore(&"meno_movimento"))
 	_entra = entra
 	while _scivolo < 16.0 and curva.sample_baked(l - _scivolo, true).y < curva.sample_baked(entra, true).y - 0.08:
 		_scivolo += 0.25
