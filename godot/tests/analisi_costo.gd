@@ -4,7 +4,7 @@ extends Node
 ## livello di dettaglio che sceglierebbe lui, e scrive per gruppo e per oggetto triangoli e superfici; per ogni luce con l'ombra i
 ## triangoli che ridisegna quando la rifà. Non conosce i muri: quello che c'è dietro un muro il motore lo disegna, e qui si vede.
 ## Alla fine il tempo dei _process e _physics_process, per script (µs a fotogramma): sulla macchina delle prove, vale per confronto.
-## Uso: prova.sh <squadra> <nome> 240 --fps 60 analisi_costo.gd <zona> [cartella] [quanti]
+## Uso: prova.sh <squadra> <nome> 240 --fps 60 analisi_costo.gd <zona> [cartella] [quanti] [nave_ferma]
 ##   zone: interni, sala, buia, tecnici, infermeria, fiume, pozze, torre, condotte, tunnel. Scrive <cartella>/analisi_<zona>.json.
 
 const SCHERMO := Vector2(1920, 1080)
@@ -35,9 +35,11 @@ func _run() -> void:
 	seed(1)
 	Grafica.applica_preset("alto")
 	if has_node(^"/root/Nave"):
-		get_node(^"/root/Nave").set(&"attiva", true)   # (nei test è ferma, nel gioco no)
+		get_node(^"/root/Nave").set(&"attiva", not a.has("nave_ferma"))   # (nei test è ferma, nel gioco no)
+	if ResourceLoader.exists("res://scripts/game/ombre_ferme.gd"):
+		(load("res://scripts/game/ombre_ferme.gd") as GDScript).set(&"attesa", 0.02)   # (nel gioco comincia dopo 2,5 s)
 	var viste := await _monta()
-	for i in 90:
+	for i in 200:
 		await get_tree().process_frame
 	var out := {}
 	for nome: String in viste:
@@ -47,7 +49,7 @@ func _run() -> void:
 	out["_scena"] = _scena()
 	out["_script"] = await _tempi(viste)
 	DirAccess.make_dir_recursive_absolute(cartella)
-	var f := FileAccess.open(cartella.path_join("analisi_%s.json" % zona), FileAccess.WRITE)
+	var f := FileAccess.open(cartella.path_join("analisi_%s%s.json" % [zona, "_ferma" if a.has("nave_ferma") else ""]), FileAccess.WRITE)
 	f.store_string(JSON.stringify(out, "\t", false))
 	f.close()
 	print("ANALISI %s: finita, nodi %d, memoria %.2f GB" % [zona, get_tree().get_node_count(), OS.get_static_memory_usage() / 1e9])

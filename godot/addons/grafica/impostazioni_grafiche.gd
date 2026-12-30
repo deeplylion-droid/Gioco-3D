@@ -29,6 +29,7 @@ const RISOLUZIONI: Array[Vector2i] = [
 	Vector2i(2560, 1440), Vector2i(3840, 2160)]
 const PRESET_NOMI: Array[String] = ["basso", "medio", "alto", "ultra"]
 const MSAA_PROGETTO := "rendering/anti_aliasing/quality/msaa_3d"
+const OMBRE_A_RIPOSO := preload("res://addons/grafica/ombre_a_riposo.gd")
 
 ## Valori iniziali. Le chiavi presenti anche in PRESET le decide il preset.
 const PREDEFINITI := {
@@ -132,6 +133,8 @@ var riduzione := {}
 ## Non c'era ancora nessuna impostazione salvata: il giocatore è nuovo, e la prova della qualità non gli cambia niente che conosca.
 var profilo_nuovo := false
 var risoluzione_dinamica: RisoluzioneDinamica
+## Le ombre ferme che il motore rifaceva a ogni fotogramma (ombre_a_riposo.gd).
+var ombre_a_riposo: Node
 ## La nebbia viola delle zone (NebbiaViola): una per tutto il gioco.
 var nebbia_viola: NebbiaViola
 ## I colori (LutViva), il vetro (Lente, livello 45) e le gocce (GocceOcchi, livello 46): si usano dalle loro funzioni statiche.
@@ -151,6 +154,9 @@ func _ready() -> void:
 	add_child(nebbia_viola)
 	risoluzione_dinamica = RisoluzioneDinamica.new()
 	add_child(risoluzione_dinamica)
+	ombre_a_riposo = OMBRE_A_RIPOSO.new()
+	ombre_a_riposo.name = "OmbreARiposo"
+	add_child(ombre_a_riposo)
 	_attiva_shader_avanzati()
 	get_tree().node_added.connect(_su_nodo_aggiunto)
 	applica_tutto.call_deferred()

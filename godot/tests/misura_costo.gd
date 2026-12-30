@@ -55,6 +55,9 @@ func _ready() -> void:
 	# (la nave nei test è ferma: per contare quello che costa davvero va fatta dondolare)
 	if OS.has_environment("MISURA_NAVE") and has_node(^"/root/Nave"):
 		get_node(^"/root/Nave").set(&"attiva", true)
+	# (le ombre ferme della sala cominciano dopo 2,5 s di gioco: qui subito, se no i primi scatti pagano quello che chi gioca non paga)
+	if ResourceLoader.exists("res://scripts/game/ombre_ferme.gd"):
+		(load("res://scripts/game/ombre_ferme.gd") as GDScript).set(&"attesa", 0.02)
 	var s: GDScript = load("res://tests/" + OS.get_environment("MISURA"))
 	var n: Node = s.new()
 	n.name = "Scatti"
