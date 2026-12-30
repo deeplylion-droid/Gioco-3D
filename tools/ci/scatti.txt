@@ -1,2 +1,7 @@
-# I lavori di «Scatti dal motore» (tools/ci/scatti.py): nome | variabili | test | argomenti. Si riempie solo sui rami scatti/<nome>.
-interni || screenshots_interni.gd | {} interni_corridoio,interni_spogliatoi,interni_lavapiedi,interni_stanzino alto 30
+# riusa 52838082110
+condotte | MISURA=scatti_inseguimento.gd | misura_costo.gd | {} 1_primo_bivio,3_secondo_bivio,4_grata,6_sala_dall_alto
+torre | MISURA=scatti_torre.gd | misura_costo.gd | {} p0_portone,p2_se6,vista_giu,o1_muro_est
+interni | MISURA=scatti_luce.gd | misura_costo.gd | zona=interni cartella={} viste=21.200,1.6,-1.350,91.409,-1.643;6.800,1.6,-3.250,3.270,-2.939;9.700,1.6,-11.400,-0.868,-3.468;11.500,1.6,-8.550,-93.865,-9.190 stati=viva disegni=30
+interni-no | MISURA=scatti_luce.gd OMBRE_A_RIPOSO=0 | misura_costo.gd | zona=interni cartella={} viste=21.200,1.6,-1.350,91.409,-1.643;6.800,1.6,-3.250,3.270,-2.939;9.700,1.6,-11.400,-0.868,-3.468;11.500,1.6,-8.550,-93.865,-9.190 stati=viva disegni=30
+tecnici | MISURA=scatti_tecnici_luci.gd | misura_costo.gd | {} prima pompe,vasca alto 30
+tecnici-no | MISURA=scatti_tecnici_luci.gd OMBRE_A_RIPOSO=0 | misura_costo.gd | {} prima pompe,vasca alto 30
