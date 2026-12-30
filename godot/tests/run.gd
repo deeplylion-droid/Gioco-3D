@@ -41,4 +41,7 @@ func _initialize() -> void:
 		return
 	var node: Node = script.new()
 	node.name = "TestRunner"
+	# REGIA=spenta: la luce di prima della 0.7 (RegiaLuce.attiva falso), per vedere le stanze nuove con l'ambiente e le lampade di com'era
+	if OS.get_environment("REGIA") == "spenta":
+		(func() -> void: root.get_node(^"RegiaLuce").set(&"attiva", false)).call_deferred()
 	root.add_child.call_deferred(node)

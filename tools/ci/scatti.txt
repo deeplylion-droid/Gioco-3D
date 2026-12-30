@@ -1,0 +1,11 @@
+# riusa 52838082110
+# Le stanze nuove della 0.8.2 con la luce di prima (RegiaLuce spenta), dalle camere di com-era: quanto manca per tornare alla luminosità di allora.
+interni | REGIA=spenta | scatti_luce.gd | zona=interni cartella={} viste=11.5,1.6,39.55,91.409,-1.643;-2.9,1.6,37.65,3.270,-2.939;0,1.6,29.5,-0.868,-3.468;1.8,1.6,32.35,-93.865,-9.190 stati=viva modo=ieri
+tecnici | REGIA=spenta | scatti_tecnici_luci.gd | {} prima,blackout camera,pompe,vasca alto 30
+fiume | REGIA=spenta SCATTI_SALA=1 | scatti_fiume_gioco.gd | {} imbarco,ramo,bivio3,approdo
+torre | REGIA=spenta | scatti_torre.gd | {} p0_portone,p2_se6,vista_giu
+tunnel | REGIA=spenta | scatti_sottomarino.gd | {} 02_partenza,30_palombaro,08_volta
+sala-piscina | REGIA=spenta | scatti_sala.gd | {} sala c_piscina_spiaggia alto_smaa 30
+sala-bimbi | REGIA=spenta | scatti_sala.gd | {} sala d_area_bimbi alto_smaa 30
+sala-ingresso | REGIA=spenta | scatti_sala.gd | {} sala a_ingresso alto_smaa 30
+sala-buia | REGIA=spenta SCATTI_LUCI=BLACKOUT | scatti_sala.gd | {} buia a_ingresso alto_smaa 30
