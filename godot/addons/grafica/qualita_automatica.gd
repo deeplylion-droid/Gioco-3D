@@ -2,12 +2,12 @@ class_name QualitaAutomatica
 extends Node
 ## La qualità scelta in automatico (ritocco "qualità" dell'utente del 4 novembre, scelta A; regola del coordinatore del 25 dicembre:
 ## l'autore vuole più grafica possibile). La prima volta che si entra nella sala, dietro lo schermo ancora nero del caricamento, una
-## prova di pochi secondi misura la sala vera e sceglie il preset più bello che ci sta. Si rifà una volta dopo l'aggiornamento
-## alla 0.8.0 (Grafica.VERSIONE 5). Nelle opzioni si legge «scelto in automatico: …»; una scelta a mano resta del giocatore.
+## prova di pochi secondi misura la stanza vera e sceglie il preset più bello che ci sta. Si rifà una volta per chi arriva dalla 0.8
+## (Grafica.VERSIONE 6). Nelle opzioni si legge «scelto in automatico: …»; una scelta a mano resta del giocatore.
 ## - Si parte da "alto": se è fluido si prova "ultra", se no "medio". È la regola della 0.6.1, tornata dopo la 0.8.2: lì chi non ce la faceva
 ##   restava su "alto" a 0,67 di risoluzione e 40 fotogrammi al secondo, e in sala e in torre erano molti meno.
 ## - Mai sotto "medio": nebbia e luci restano come sono; il "basso" resta una scelta a mano, o l'avvio sicuro.
-## - Se a chi giocava già cambia il preset, glielo dice AvvisoQualita, con un tasto per tornare com'era. Mai in silenzio.
+## - Se a chi giocava già cambia il preset, lo dicono le opzioni («scelto in automatico: …»), come sempre: niente avvisi sullo schermo.
 ## - Fluido: la scheda video e il processore insieme disegnano un fotogramma in al più [constant COSTO_MS]. Non i fotogrammi al secondo, che
 ##   con la sincronia verticale si fermano a 60 anche quando la scheda è al limite: la prova si fa nel corridoio del risveglio, che è una
 ##   stanza leggera, e serve sapere quanto avanza.
@@ -32,8 +32,8 @@ var misura_finta: Callable
 signal finita(preset: String)
 
 var _frame_assestamento := 0
-## Chi continua una partita: alla fine si sveglia (Interfaccia.svegliati), invece di schiarire lo schermo.
-var sveglia := false
+## Falso: alla fine lo schermo non lo schiarisce lei, ma chi l'ha avviata (la schermata di caricamento ancora davanti).
+var schiarisce := true
 
 
 ## La prova va fatta adesso? (primo avvio, nessuna scelta a mano; mai nei test automatici, che la avviano da soli)
@@ -76,8 +76,6 @@ func _prova() -> void:
 	RenderingServer.viewport_set_measure_render_time(rid, true)
 	var giocatore_fermato := await _ferma_giocatore()
 	Grafica.prova_automatica = true
-	var prima := String(Grafica.valore("preset"))
-	var nuovo := Grafica.profilo_nuovo
 	var scelto := "medio"
 	if await _misura("alto", rid):
 		scelto = "alto"
@@ -91,15 +89,10 @@ func _prova() -> void:
 	Grafica.salva()
 	RenderingServer.viewport_set_measure_render_time(rid, false)
 	print("Qualità automatica: %s (%s)" % [scelto, str(esiti)])
-	if sveglia:
-		Dissolvenza.di(get_tree()).chiudi_occhi()
-		Interfaccia.svegliati(get_tree(), maxi(_frame_assestamento, 2))
-	elif giocatore_fermato and is_instance_valid(GameState.player) and not GameState.player.input_enabled:
+	if giocatore_fermato and is_instance_valid(GameState.player) and not GameState.player.input_enabled:
 		GameState.player.input_enabled = true
-	if not sveglia and Dissolvenza.presente(get_tree()):
+	if schiarisce and Dissolvenza.presente(get_tree()):
 		Dissolvenza.di(get_tree()).schiarisci(1.6, _frame_assestamento)
-	if not nuovo and prima != scelto:
-		get_tree().root.add_child(AvvisoQualita.nuovo(prima, scelto))
 	finita.emit(scelto)
 	queue_free()
 

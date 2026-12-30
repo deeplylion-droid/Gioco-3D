@@ -34,7 +34,8 @@ const SCRIPT_OCCHIO := "res://scripts/spot/occhio_ipnotico.gd"
 @export var bus := &"Musica"
 ## La voce dello speaker (cartella in res://assets/spot/voce/, al posto di {voce} nei file dell'audio): la sceglie
 ## l'utente fra le tre di enigmi.
-@export var voce := "A_uomo_caldo"
+@export var voce := VOCE
+const VOCE := "A_uomo_caldo"
 
 var _dati: Dictionary
 var _t := 0.0
@@ -50,6 +51,15 @@ var _finito := false
 @onready var _sottotitolo: Label = $Sottotitolo
 
 
+## Tutto quello che lo spot carica appena entra, per chi lo prepara prima (PrecaricaSala).
+static func risorse() -> Array[String]:
+	var out: Array[String] = [SCENA, VIDEO, SHADER_VHS, SHADER_OCCHIO, SCRIPT_OCCHIO]
+	var dati: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(INQUADRATURE))
+	for a: Dictionary in dati["audio"]:
+		out.append(String(a["file"]).replace("{voce}", VOCE))
+	return out.filter(func(r: String) -> bool: return ResourceLoader.exists(r))
+
+
 ## Mette il lettore sopra tutto e lo fa partire; alla fine passa a [param poi] (vuoto: resta lì, si ascolta
 ## [signal finito]).
 static func avvia(albero: SceneTree, poi := "") -> LettoreSpot:
@@ -60,13 +70,10 @@ static func avvia(albero: SceneTree, poi := "") -> LettoreSpot:
 
 
 func _ready() -> void:
-	# le cose delle altre squadre, a zona pronta (innesti/LEGGIMI.md)
-	Innesti.monta_dopo(self, &"spot")
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	_dati = JSON.parse_string(FileAccess.get_file_as_string(INQUADRATURE))
 	if video == null and ResourceLoader.exists(VIDEO):
-		# (dalla seconda partita, se lei ti ha già preso, la settima sedia non è vuota)
-		video = load(SecondaVolta.spot(VIDEO, not Game.is_automated()))
+		video = load(VIDEO)
 	_video.stream = video
 	_vhs.visible = _effetto(_vhs, SHADER_VHS, "")
 	if _effetto(_occhio, SHADER_OCCHIO, SCRIPT_OCCHIO):

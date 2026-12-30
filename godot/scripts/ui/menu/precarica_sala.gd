@@ -9,6 +9,7 @@ extends Node
 ## - durante lo spot: i campioni del riscaldamento, uno per volta, senza disegnare niente.
 
 const SCENA_SALA := "res://scenes/sala_principale.tscn"
+const SCENA_CARICAMENTO := "res://scenes/ui/caricamento.tscn"
 ## Quanto si lascia in pace il titolo che compare (s).
 const TITOLO := 3.0
 ## Quanti file insieme mentre si guarda il titolo. Premuto un pulsante, tutti.
@@ -20,7 +21,9 @@ static var anche_nelle_prove := false
 
 var chieste: Array[String] = []
 var quante := 0
-var _da_chiedere: Array[String] = []
+## Lo spot e la schermata di caricamento, e quello che si chiede quando sono arrivati.
+var _prime: Array[String] = []
+var _dopo: Array[String] = []
 var _fretta := false
 var _fra := 0.0
 var _tenute: Array[Resource] = []
@@ -49,11 +52,10 @@ static func comincia(albero: SceneTree, fra := 0.0) -> PrecaricaSala:
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
-	# lo spot prima: può servire fra due secondi. Poi il riscaldamento, che sono file piccoli, e la sala coi suoi innesti, come la schermata di
-	# caricamento: con la sala già pronta lei entra subito, e quelli rimasti indietro si caricherebbero dentro la sala, a schermo fermo
-	# (misurato: 8 s in più). In fondo i file che la sala legge entrando
-	var tutte: Array[String] = [LettoreSpot.SCENA, RiscaldamentoShader.RISALITA, CampioniTunnel.FILE, RiscaldamentoShader.LANCIA,
-			RiscaldamentoShader.MODELLO_LEI]
+	# i file del riscaldamento, piccoli, e la sala; e i suoi innesti, come la schermata di caricamento: con la sala già pronta lei entra
+	# subito, e quelli rimasti indietro si caricherebbero dentro la sala, a schermo fermo (misurato: 8 s in più). In fondo i file che la sala
+	# legge entrando
+	var tutte: Array[String] = [RiscaldamentoShader.RISALITA, CampioniTunnel.FILE, RiscaldamentoShader.LANCIA, RiscaldamentoShader.MODELLO_LEI]
 	for estensione: String in [".tres", ".tscn"]:
 		for f in RiscaldamentoShader.campioni(estensione):
 			tutte.append(f)
@@ -66,13 +68,18 @@ func _ready() -> void:
 		if gi or not f.contains("/gi/"):
 			tutte.append(f)
 	for r in tutte:
-		if not r in _da_chiedere and ResourceLoader.exists(r):
-			_da_chiedere.append(r)
-	quante = _da_chiedere.size()
+		if not r in _dopo and ResourceLoader.exists(r):
+			_dopo.append(r)
+	quante = _dopo.size()
 
 
 func quante_pronte() -> int:
 	return _tenute.size()
+
+
+## Non manca più niente da leggere.
+func pronta() -> bool:
+	return not _prime.is_empty() and _dopo.is_empty() and chieste.is_empty()
 
 
 func _process(delta: float) -> void:
@@ -80,17 +87,30 @@ func _process(delta: float) -> void:
 		_fra -= delta
 		return
 	_raccogli()
-	while not _da_chiedere.is_empty() and (_fretta or chieste.size() < POCHI):
-		var r: String = _da_chiedere.pop_front()
-		if Game.carica_in_thread(r, "PackedScene" if r.ends_with(".tscn") else "") == OK:
-			chieste.append(r)
+	if _prime.is_empty():
+		# prima lo spot, che può cominciare fra un secondo, e la schermata che viene dopo; il resto quando ci sono tutti e due. Chiesti insieme,
+		# il fotogramma in cui lo spot entrava restava fermo 300 ms ad aspettare gli script della sala, e quello della schermata un secondo
+		_prime = LettoreSpot.risorse()
+		_prime.append(SCENA_CARICAMENTO)
+		_chiedi(_prime)
+		quante += _prime.size()
+	elif not _prime.any(func(r: String) -> bool: return r in chieste):
+		# (pochi file per volta finché si guarda il titolo)
+		while not _dopo.is_empty() and (_fretta or chieste.size() < POCHI):
+			_chiedi([_dopo.pop_front()])
 	_scalda()
 	var ora := get_tree().current_scene
 	var dove := ora.scene_file_path if ora else ""
-	_partita = _partita or dove == "res://scenes/ui/caricamento.tscn"
+	_partita = _partita or dove == SCENA_CARICAMENTO
 	_fretta = _fretta or _partita
-	if chieste.is_empty() and _da_chiedere.is_empty() and (dove == SCENA_SALA or (_partita and dove.ends_with("menu_principale.tscn"))):
+	if pronta() and (dove == SCENA_SALA or (_partita and dove.ends_with("menu_principale.tscn"))):
 		queue_free()
+
+
+func _chiedi(quali: Array) -> void:
+	for r: String in quali:
+		if Game.carica_in_thread(r, "PackedScene" if r.ends_with(".tscn") else "") == OK:
+			chieste.append(r)
 
 
 ## Mette da parte i caricamenti finiti.

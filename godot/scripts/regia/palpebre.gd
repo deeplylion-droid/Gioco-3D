@@ -77,5 +77,5 @@ func _aggiorna() -> void:
 	_mat.set_shader_parameter(&"sfoca", 1.0 - smoothstep(0.35, 0.95, apertura))
 	_mat.set_shader_parameter(&"tempo", _t)
 	# respira appena, e va da una parte all'altra coi suoi passi
-	_mat.set_shader_parameter(&"luce", (0.25 * signf(luce_meta) if DisegnoPastello.fermi else luce) * (0.86 + 0.14 * sin(a * 2.0)))
+	_mat.set_shader_parameter(&"luce", luce * (0.86 + 0.14 * sin(a * 2.0)))
 	_mat.set_shader_parameter(&"dove", Vector2(0.5 + 0.17 * sin(a), 0.44 + 0.035 * cos(a * 2.0)))

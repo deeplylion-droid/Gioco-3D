@@ -91,7 +91,7 @@ func _titolo() -> void:
 	await get_tree().process_frame
 	var p := get_tree().root.get_node(^"PrecaricaSala")
 	var peggiore := 0.0
-	while not (p.get(&"_da_chiedere") as Array).is_empty() or not (p.get(&"chieste") as Array).is_empty():
+	while not p.call(&"pronta"):
 		var t := Time.get_ticks_usec()
 		await get_tree().process_frame
 		peggiore = maxf(peggiore, (Time.get_ticks_usec() - t) / 1000.0)
