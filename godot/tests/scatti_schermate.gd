@@ -49,7 +49,7 @@ func _gruppo_titolo() -> void:
 	DirAccess.remove_absolute(ProjectSettings.globalize_path(GameState.SAVE_PATH))
 	var m: Node = await _apri_titolo()
 	await _scatto("titolo_inizio")
-	await _senza_disegnare(2400)
+	await _a_fine_salita(m)
 	await _scatto("titolo")
 	m.call(&"apri_opzioni")
 	await _pagine(m.call(&"sottomenu"), "titolo_opzioni")
@@ -68,7 +68,7 @@ func _gruppo_titolo() -> void:
 	f.store_string(FileAccess.get_file_as_string("res://assets/prova/risalita.json"))
 	f.close()
 	m = await _apri_titolo()
-	await _senza_disegnare(2400)
+	await _a_fine_salita(m)
 	await _scatto("titolo_continua")
 	m.call(&"nuova_partita")
 	await _scatto("titolo_domanda")
@@ -85,8 +85,15 @@ func _apri_titolo() -> Node:
 	m.get_node(^"Tempesta").set(&"intervallo_max", 9001.0)
 	get_tree().root.add_child(m)
 	get_tree().current_scene = m
-	await _senza_disegnare(200)
+	await _senza_disegnare(170)     # (il velo nero si toglie in due secondi e mezzo)
 	return m
+
+
+## La camera è arrivata al viso: si salta la salita (40 secondi), senza il lampo che la chiude.
+func _a_fine_salita(m: Node) -> void:
+	m.set(&"_lampo_finale", true)
+	m.set(&"_t", 41.0)
+	await _senza_disegnare(20)
 
 
 func _pagine(menu: CanvasLayer, nome: String) -> void:

@@ -91,7 +91,7 @@ func _ready() -> void:
 	titolo.add_theme_font_size_override(&"font_size", 30)
 	titolo.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	box.add_child(titolo)
-	# (due colonne, in ordine di storia dall'alto in basso: con le zone nuove in una sola uscivano dallo schermo)
+	# (due colonne, in ordine di storia dall'alto in basso, e le lettere più piccole: con le zone nuove uscivano dallo schermo)
 	var colonne := HBoxContainer.new()
 	colonne.add_theme_constant_override(&"separation", 24)
 	box.add_child(colonne)
@@ -105,7 +105,7 @@ func _ready() -> void:
 		for p: Dictionary in ci_sono.slice(k * meta, (k + 1) * meta):
 			var b := Button.new()
 			b.text = "%s  ·  %s" % [tr(String(p["nome"])), tr(String(p["nota"]))]
-			b.add_theme_font_size_override(&"font_size", 22)
+			b.add_theme_font_size_override(&"font_size", 17)
 			b.pressed.connect(func(): scelta.emit(String(p["id"])))
 			col.add_child(b)
 			_voci.append(b)
