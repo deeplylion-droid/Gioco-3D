@@ -83,10 +83,10 @@ func _run() -> void:
 	# una scheda che a risoluzione piena fa 21 ms, e ridotta quanto i punti in meno: a piena risoluzione non ci sta, e lo sa senza provare
 	_gioca(600.0, func() -> float: return 21.0 * [1.0, 0.7225, 0.5929][r.gradino])
 	check(_cambi.size() == 1 and r.gradino == 1, "ci sta solo a 0,85: scende una volta e resta lì (%d cambi in dieci minuti)" % _cambi.size())
-	# e una su cui il conto sbaglia (ridotta costa molto meno): riprova, ma di rado
+	# e una su cui il conto sbaglia (ridotta costa molto meno): riprova, ma sempre più di rado
 	_da_capo()
 	_gioca(600.0, func() -> float: return 25.0 if r.gradino == 0 else 9.0)
-	check(_cambi.size() <= 10, "dove il conto sbaglia, in dieci minuti %d cambi (al più 10)" % _cambi.size())
+	check(_cambi.size() <= 8, "dove il conto sbaglia, in dieci minuti %d cambi (al più 8)" % _cambi.size())
 	_da_capo()
 	_gioca(60.0, func() -> float: return 60.0 if fmod(_t, 3.0) < 0.1 else 14.0)
 	check(_cambi.is_empty(), "qualche fotogramma lungo ogni tanto non conta")

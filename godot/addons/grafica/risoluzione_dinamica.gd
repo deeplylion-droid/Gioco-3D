@@ -8,7 +8,7 @@ extends Node
 ## - Mai durante caricamenti, pausa, prova della qualità, schermo nero o scena senza giocatore: lì si ricomincia da capo.
 ## - Il cambio aspetta fino a [constant ATTESA_MOMENTO] s un momento in cui non si nota: lo sguardo che gira in fretta.
 ## - Risale quando al gradino sopra il fotogramma ci starebbe: il tempo di adesso per i punti in più che ci sarebbero da disegnare. Se dopo
-##   essere risalita deve riscendere, non riprova per [constant RIPOSO] s: niente avanti e indietro.
+##   essere risalita deve riscendere, non riprova per [constant RIPOSO] s, e la volta dopo per il doppio: niente avanti e indietro.
 
 const SOGLIA_SU_MS := 19.0       ## sopra: si scende
 const CI_STA_MS := 15.0          ## se al gradino sopra il fotogramma costerebbe meno di così: si risale
@@ -17,6 +17,7 @@ const TEMPO_RISALE := 12.0
 const FRA_DUE_CAMBI := 15.0
 const ATTESA_MOMENTO := 6.0
 const RIPOSO := 120.0
+const RIPOSO_MAX := 480.0
 ## Quanto dopo una risalita una discesa vuol dire «non doveva risalire».
 const RISALITA_SBAGLIATA := 60.0
 ## Dopo un caricamento, una pausa o un cambio: il tempo di assestarsi, che non conta.
@@ -43,6 +44,7 @@ var _sotto := 0.0
 var _dal_cambio := FRA_DUE_CAMBI
 var _dalla_risalita := INF
 var _riposo := 0.0
+var _prossimo_riposo := RIPOSO
 var _assesta := ASSESTAMENTO
 var _verso := 0          # -1 vuole scendere, 1 vuole risalire, 0 niente
 var _aspetta := 0.0
@@ -66,6 +68,7 @@ func _scelta_cambiata(chiave: String, _v: Variant) -> void:
 	if chiave != "preset" and not Grafica.PRESET["alto"].has(chiave):
 		return
 	_calcola_gradini()
+	_prossimo_riposo = RIPOSO
 	_vai(0)
 
 
@@ -131,7 +134,8 @@ func passo(delta: float, ms: float, momento: bool) -> void:
 	if not momento and _aspetta < ATTESA_MOMENTO:
 		return
 	if verso < 0 and _dalla_risalita < RISALITA_SBAGLIATA:
-		_riposo = RIPOSO
+		_riposo = _prossimo_riposo
+		_prossimo_riposo = minf(_prossimo_riposo * 2.0, RIPOSO_MAX)
 	_dalla_risalita = 0.0 if verso > 0 else INF
 	_vai(gradino - verso)
 
