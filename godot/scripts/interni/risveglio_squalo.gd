@@ -85,6 +85,7 @@ var _pelle_mi: MeshInstance3D
 var _pelle_bind: Array = []  # per ogni bind della skin: [osso dello scheletro, matrice di bind]
 var _spinta := Vector3.ZERO  # di quanto la camera è spostata fuori dalla pelle (nello spazio del mondo)
 var _lampade: Array = []     # le lampade del corridoio (LuceEmergenza, la conchiglia, gli oblò): si spengono nel buio
+var _neon: Array = []        # [il neon, la sua modalità di prima]: spento fino a quando la luce resta accesa
 var _dalla_porta: Light3D    # il freddo che passa dal vetro della porta della sala pompe (LookInterni)
 var _dalla_porta_piena := 0.0
 var _vetri: Array = []       # [vetro della lampada, il suo materiale acceso, la sua emissione]
@@ -493,6 +494,9 @@ func _prendi_luci() -> void:
 			_lampade.append(n)
 		elif n is ObloMare:
 			_lampade.append(n)
+		elif n is Neon and CORRIDOIO.has_point(to_local((n as Node3D).global_position)):
+			_neon.append([n, int(n.get(&"modalita"))])
+			n.set(&"modalita", Neon.Modalita.SPENTO)
 	_dalla_porta = interni.find_child("LuceDallaPorta", true, false) as Light3D
 	if _dalla_porta:
 		_dalla_porta_piena = _dalla_porta.light_energy
@@ -512,6 +516,7 @@ func _rimetti_luci() -> void:
 	for le in _lampade:
 		if is_instance_valid(le):
 			le.set(&"fattore", 1.0)
+	_riaccendi_neon()
 	if is_instance_valid(_dalla_porta):
 		_dalla_porta.light_energy = _dalla_porta_piena
 	_dalla_porta = null
@@ -521,6 +526,14 @@ func _rimetti_luci() -> void:
 	_lampade.clear()
 	_vetri.clear()
 	_luce = 1.0
+
+
+## Il neon in fondo riparte con qualche colpo, come fa sempre.
+func _riaccendi_neon() -> void:
+	for n in _neon:
+		if is_instance_valid(n[0]):
+			(n[0] as Neon).accendi(n[1])
+	_neon.clear()
 
 
 ## Quanto è accesa la luce del corridoio all'istante [param t] (0-1): quasi spenta nel buio, accesa nei lampi (che
@@ -548,6 +561,9 @@ func luce_scena() -> float:
 
 ## Quanto è forte la luce su di lui in ogni lampo (dall'alto, dalla parte del giocatore): più lontano, più forte.
 const LAMPO_SU_DI_LUI := [7.0, 3.0, 1.6]
+## La conchiglia sta alle spalle di chi è a terra e accendeva il cartello giallo che ha davanti alla faccia, che nella 0.6.1 restava
+## in ombra: per tutta la scena è quasi spenta, e torna mentre ti rialzi.
+const CONCHIGLIA_IN_SCENA := 0.1
 
 
 func _luci_del_buio() -> void:
@@ -569,8 +585,14 @@ func _luci_del_buio() -> void:
 			_luce_lampo.global_position = Vector3(testa.x, 0.0, testa.z) + verso * 1.3 + Vector3.UP * 2.3
 	for le in _lampade:
 		if is_instance_valid(le):
-			# (il mare dagli oblò al buio si spegne del tutto: nella nebbia densa della scena anche il tre per cento lo disegnava intero)
-			le.set(&"fattore", 0.0 if le is ObloMare and _luce < 0.5 else _luce)
+			var f := _luce
+			if le is ObloMare and _luce < 0.5:
+				f = 0.0      # (nella nebbia densa della scena anche il tre per cento disegnava lo squalo intero)
+			elif le is LuceConchiglia:
+				f *= lerpf(CONCHIGLIA_IN_SCENA, 1.0, _liscio(0.0, 1.0, _fine - 2.5, _fine))
+			le.set(&"fattore", f)
+	if _t >= float(tempi.get("luce", 0.0)) and not _neon.is_empty():
+		_riaccendi_neon()
 	if is_instance_valid(_dalla_porta):
 		_dalla_porta.light_energy = _dalla_porta_piena * _luce
 	for v in _vetri:

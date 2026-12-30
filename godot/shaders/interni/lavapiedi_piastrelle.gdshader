@@ -128,10 +128,11 @@ void fragment() {
 			// il calcare: dove i rivoli si sono asciugati, e una riga poco sopra l'acqua
 			float secco = smoothstep(0.45, 0.72, righe) * (1.0 - rivolo) * (0.35 + 0.65 * giu);
 			secco = max(secco, smoothstep(0.10, 0.02, abs(alto - 0.09 - 0.03 * righe)) * 0.8) * calcare * (1.0 - fuga * 0.5);
-			alb = mix(alb, vec3(dot(alb, vec3(0.30, 0.59, 0.11))) * vec3(1.12, 1.14, 1.10) + 0.012, secco * 0.30);
+			// (la tinta resta quella della piastrella: il calcare la vela, non la ingrigisce)
+			alb = mix(alb, alb * 0.88 + vec3(dot(alb, vec3(0.30, 0.59, 0.11))) * 0.26 + 0.004, secco * 0.55);
 			rgh = mix(rgh + (c - 0.5) * 0.10, 0.62, secco * 0.62);
-			// la malta: porosa e più scura, verso il basso più sporca
-			alb *= 1.0 - fuga * (0.22 + 0.25 * giu);
+			// la malta: porosa, verso il basso più sporca
+			alb *= 1.0 - fuga * (0.05 + 0.17 * giu);
 			rgh = mix(rgh, 0.93, fuga * 0.85);
 			// dove scorre l'acqua la ceramica è uno specchio che trema, e le fughe si riempiono
 			float onda = texture(rumore, vec2(lungo * 2.6, p.y * 0.55 + TIME * 0.045)).r - 0.5;
