@@ -1,0 +1,1071 @@
+{
+	"1_primo_bivio": {
+		"visibile": {
+			"oggetti": 208,
+			"primitive": 283221,
+			"disegni": 208
+		},
+		"ombre": {
+			"oggetti": 1388,
+			"primitive": 3559550,
+			"disegni": 1388
+		},
+		"ombre_massimo": 3559550,
+		"sottoviste": {},
+		"ms": 1619.999,
+		"cpu_ms": 3,
+		"gpu_ms": 1299,
+		"processo_ms": 1690.277,
+		"fisica_ms": 0.219,
+		"da_inizio_s": 175.237,
+		"memoria": {
+			"texture": 476,
+			"buffer": 89,
+			"video": 710,
+			"processo": 6597
+		},
+		"pipeline": {
+			"canvas": 3,
+			"mesh": 157,
+			"superficie": 206,
+			"disegno": 0,
+			"specializzate": 87
+		},
+		"luci": {
+			"viste": 36,
+			"con_ombra": 25,
+			"spente_con_ombra": [
+				"TestRunner/Scatti/SalaInseguimento/Luci/@SpotLight3D@108",
+				"TestRunner/Scatti/SalaInseguimento/Luci/@SpotLight3D@124"
+			],
+			"rifatte": {
+				"TestRunner/Scatti/SalaInseguimento/Luci/@OmniLight3D@86": [
+					"materiale TestRunner/Scatti/SalaInseguimento/Serpentone/Moncone"
+				],
+				"TestRunner/Scatti/SalaInseguimento/Luci/@OmniLight3D@92": [
+					"materiale TestRunner/Scatti/SalaInseguimento/Serpentone/Moncone"
+				],
+				"TestRunner/Scatti/SalaInseguimento/Luci/@OmniLight3D@98": [
+					"materiale TestRunner/Scatti/SalaInseguimento/Serpentone/Moncone"
+				],
+				"TestRunner/Scatti/SalaInseguimento/Luci/@OmniLight3D@150": [
+					"materiale TestRunner/Scatti/SalaInseguimento/Serpentone/Moncone"
+				],
+				"TestRunner/Scatti/SalaInseguimento/Luci/@SpotLight3D@157": [
+					"materiale TestRunner/Scatti/SalaInseguimento/Serpentone/Moncone"
+				]
+			}
+		},
+		"materiali": {
+			"superfici": 204,
+			"con_shader": 17,
+			"materiali": 107,
+			"shader": 6,
+			"quali": {
+				"res://shaders/water_murky.gdshader": 1,
+				"res://shaders/water_inseguimento.gdshader": 5,
+				"res://shaders/water_inseguimento_velo.gdshader": 4,
+				"res://addons/grafica/bava_rosa.gdshader": 1,
+				"res://shaders/serpentone/tenda.gdshader": 5,
+				"res://shaders/serpentone/vetroresina.gdshader": 1
+			}
+		},
+		"effetti": {
+			"ambiente": [
+				"ssao",
+				"ssil",
+				"ssr",
+				"volumetric_fog",
+				"adjustment"
+			],
+			"sonde": 0,
+			"sonde_sempre": 0,
+			"nebbie": 0,
+			"particelle": 0,
+			"quante_particelle": 0,
+			"decal": 0,
+			"sottoviste": []
+		},
+		"script": {
+			"vignetta.gd": [
+				1,
+				0
+			],
+			"lente.gd": [
+				1,
+				0
+			],
+			"regia_camera.gd": [
+				1,
+				0
+			],
+			"percezione.gd": [
+				1,
+				0
+			],
+			"nebbia_viola.gd": [
+				1,
+				0
+			],
+			"risoluzione_dinamica.gd": [
+				1,
+				0
+			],
+			"ombre_a_riposo.gd": [
+				1,
+				0
+			],
+			"water_manager.gd": [
+				1,
+				0
+			],
+			"lingua_acqua.gd": [
+				1,
+				0
+			],
+			"nave.gd": [
+				1,
+				0
+			],
+			"aria_vicina.gd": [
+				1,
+				0
+			],
+			"game.gd": [
+				1,
+				0
+			],
+			"pausa.gd": [
+				1,
+				0
+			],
+			"fps_counter.gd": [
+				1,
+				0
+			],
+			"interfaccia.gd": [
+				1,
+				0
+			],
+			"foto_del_luogo.gd": [
+				1,
+				0
+			],
+			"comodita.gd": [
+				1,
+				1
+			],
+			"didascalie.gd": [
+				1,
+				0
+			],
+			"traguardi.gd": [
+				1,
+				0
+			],
+			"game_state.gd": [
+				1,
+				0
+			],
+			"audio.gd": [
+				1,
+				0
+			],
+			"copione.gd": [
+				1,
+				0
+			],
+			"audio_loop.gd": [
+				13,
+				0
+			],
+			"regista.gd": [
+				1,
+				0
+			],
+			"mente_lei.gd": [
+				0,
+				1
+			],
+			"luci_bianche.gd": [
+				1,
+				0
+			],
+			"luce_di_lei.gd": [
+				1,
+				0
+			],
+			"regia_luce.gd": [
+				1,
+				0
+			],
+			"tempesta_nave.gd": [
+				1,
+				0
+			],
+			"guida_lumini.gd": [
+				1,
+				0
+			],
+			"misura_costo.gd": [
+				1,
+				0
+			],
+			"sala_inseguimento.gd": [
+				0,
+				1
+			],
+			"water_hitbox.gd": [
+				0,
+				9
+			],
+			"medusa_affacciata.gd": [
+				2,
+				0
+			],
+			"corpo_lei.gd": [
+				2,
+				0
+			],
+			"volto_lei.gd": [
+				2,
+				0
+			],
+			"serpentone.gd": [
+				1,
+				1
+			],
+			"mani_corpo_ombra.gd": [
+				1,
+				0
+			],
+			"ombrello_lei.gd": [
+				0,
+				1
+			],
+			"baracchino_foto.gd": [
+				1,
+				0
+			]
+		},
+		"nodi": 977
+	},
+	"3_secondo_bivio": {
+		"visibile": {
+			"oggetti": 293,
+			"primitive": 353751,
+			"disegni": 293
+		},
+		"ombre": {
+			"oggetti": 1835,
+			"primitive": 4819266,
+			"disegni": 1835
+		},
+		"ombre_massimo": 8523513,
+		"sottoviste": {},
+		"ms": 918.826,
+		"cpu_ms": 2,
+		"gpu_ms": 891,
+		"processo_ms": 886.356,
+		"fisica_ms": 0.217,
+		"da_inizio_s": 216.354,
+		"memoria": {
+			"texture": 476,
+			"buffer": 89,
+			"video": 710,
+			"processo": 6771
+		},
+		"pipeline": {
+			"canvas": 3,
+			"mesh": 157,
+			"superficie": 206,
+			"disegno": 0,
+			"specializzate": 97
+		},
+		"luci": {
+			"viste": 41,
+			"con_ombra": 29,
+			"spente_con_ombra": [
+				"TestRunner/Scatti/SalaInseguimento/Luci/@SpotLight3D@108",
+				"TestRunner/Scatti/SalaInseguimento/Luci/@SpotLight3D@116",
+				"TestRunner/Scatti/SalaInseguimento/Luci/@SpotLight3D@124"
+			],
+			"rifatte": {
+				"TestRunner/Scatti/SalaInseguimento/Lei/@OmniLight3D@80": [
+					"scheletro TestRunner/Scatti/SalaInseguimento/Lei/Modello/Medusa_Scheletro/Skeleton3D/Medusa",
+					"materiale TestRunner/Scatti/SalaInseguimento/Lei/Modello/Medusa_Scheletro/Skeleton3D/Medusa",
+					"scheletro TestRunner/Scatti/SalaInseguimento/Lei/Modello/Medusa_Scheletro/Skeleton3D/Medusa_Bordo",
+					"scheletro TestRunner/Scatti/SalaInseguimento/Lei/Modello/Medusa_Scheletro/Skeleton3D/Medusa_Ciocche",
+					"materiale TestRunner/Scatti/SalaInseguimento/Lei/Modello/Medusa_Scheletro/Skeleton3D/Medusa_Ciocche",
+					"scheletro TestRunner/Scatti/SalaInseguimento/Lei/Modello/Medusa_Scheletro/Skeleton3D/Medusa_Cornea"
+				],
+				"TestRunner/Scatti/SalaInseguimento/Luci/@OmniLight3D@86": [
+					"materiale TestRunner/Scatti/SalaInseguimento/Serpentone/Moncone"
+				],
+				"TestRunner/Scatti/SalaInseguimento/Luci/@OmniLight3D@92": [
+					"materiale TestRunner/Scatti/SalaInseguimento/Serpentone/Moncone"
+				],
+				"TestRunner/Scatti/SalaInseguimento/Luci/@OmniLight3D@94": [
+					"scheletro TestRunner/Scatti/SalaInseguimento/Lei/Modello/Medusa_Scheletro/Skeleton3D/Medusa",
+					"materiale TestRunner/Scatti/SalaInseguimento/Lei/Modello/Medusa_Scheletro/Skeleton3D/Medusa",
+					"scheletro TestRunner/Scatti/SalaInseguimento/Lei/Modello/Medusa_Scheletro/Skeleton3D/Medusa_Bordo",
+					"scheletro TestRunner/Scatti/SalaInseguimento/Lei/Modello/Medusa_Scheletro/Skeleton3D/Medusa_Ciocche",
+					"materiale TestRunner/Scatti/SalaInseguimento/Lei/Modello/Medusa_Scheletro/Skeleton3D/Medusa_Ciocche",
+					"scheletro TestRunner/Scatti/SalaInseguimento/Lei/Modello/Medusa_Scheletro/Skeleton3D/Medusa_Cornea"
+				],
+				"TestRunner/Scatti/SalaInseguimento/Luci/@OmniLight3D@98": [
+					"materiale TestRunner/Scatti/SalaInseguimento/Serpentone/Moncone"
+				],
+				"TestRunner/Scatti/SalaInseguimento/Luci/@OmniLight3D@100": [
+					"scheletro TestRunner/Scatti/SalaInseguimento/Lei/Modello/Medusa_Scheletro/Skeleton3D/Medusa",
+					"materiale TestRunner/Scatti/SalaInseguimento/Lei/Modello/Medusa_Scheletro/Skeleton3D/Medusa",
+					"scheletro TestRunner/Scatti/SalaInseguimento/Lei/Modello/Medusa_Scheletro/Skeleton3D/Medusa_Bordo",
+					"scheletro TestRunner/Scatti/SalaInseguimento/Lei/Modello/Medusa_Scheletro/Skeleton3D/Medusa_Ciocche",
+					"materiale TestRunner/Scatti/SalaInseguimento/Lei/Modello/Medusa_Scheletro/Skeleton3D/Medusa_Ciocche",
+					"scheletro TestRunner/Scatti/SalaInseguimento/Lei/Modello/Medusa_Scheletro/Skeleton3D/Medusa_Cornea"
+				],
+				"TestRunner/Scatti/SalaInseguimento/Luci/@OmniLight3D@134": [
+					"scheletro TestRunner/Scatti/SalaInseguimento/Lei/Modello/Medusa_Scheletro/Skeleton3D/Medusa",
+					"materiale TestRunner/Scatti/SalaInseguimento/Lei/Modello/Medusa_Scheletro/Skeleton3D/Medusa",
+					"scheletro TestRunner/Scatti/SalaInseguimento/Lei/Modello/Medusa_Scheletro/Skeleton3D/Medusa_Ciocche",
+					"materiale TestRunner/Scatti/SalaInseguimento/Lei/Modello/Medusa_Scheletro/Skeleton3D/Medusa_Ciocche",
+					"scheletro TestRunner/Scatti/SalaInseguimento/Lei/Modello/Medusa_Scheletro/Skeleton3D/Medusa_Cornea",
+					"scheletro TestRunner/Scatti/SalaInseguimento/Lei/Modello/Medusa_Scheletro/Skeleton3D/Medusa_Occhio"
+				],
+				"TestRunner/Scatti/SalaInseguimento/Luci/@OmniLight3D@150": [
+					"scheletro TestRunner/Scatti/SalaInseguimento/Lei/Modello/Medusa_Scheletro/Skeleton3D/Medusa",
+					"materiale TestRunner/Scatti/SalaInseguimento/Lei/Modello/Medusa_Scheletro/Skeleton3D/Medusa",
+					"scheletro TestRunner/Scatti/SalaInseguimento/Lei/Modello/Medusa_Scheletro/Skeleton3D/Medusa_Bordo",
+					"scheletro TestRunner/Scatti/SalaInseguimento/Lei/Modello/Medusa_Scheletro/Skeleton3D/Medusa_Ciocche",
+					"materiale TestRunner/Scatti/SalaInseguimento/Lei/Modello/Medusa_Scheletro/Skeleton3D/Medusa_Ciocche",
+					"scheletro TestRunner/Scatti/SalaInseguimento/Lei/Modello/Medusa_Scheletro/Skeleton3D/Medusa_Cornea"
+				],
+				"TestRunner/Scatti/SalaInseguimento/Luci/@SpotLight3D@155": [
+					"scheletro TestRunner/Scatti/SalaInseguimento/Lei/Modello/Medusa_Scheletro/Skeleton3D/Medusa",
+					"materiale TestRunner/Scatti/SalaInseguimento/Lei/Modello/Medusa_Scheletro/Skeleton3D/Medusa",
+					"scheletro TestRunner/Scatti/SalaInseguimento/Lei/Modello/Medusa_Scheletro/Skeleton3D/Medusa_Bordo",
+					"scheletro TestRunner/Scatti/SalaInseguimento/Lei/Modello/Medusa_Scheletro/Skeleton3D/Medusa_Ciocche",
+					"materiale TestRunner/Scatti/SalaInseguimento/Lei/Modello/Medusa_Scheletro/Skeleton3D/Medusa_Ciocche",
+					"scheletro TestRunner/Scatti/SalaInseguimento/Lei/Modello/Medusa_Scheletro/Skeleton3D/Medusa_Cornea"
+				],
+				"TestRunner/Scatti/SalaInseguimento/Luci/@SpotLight3D@157": [
+					"materiale TestRunner/Scatti/SalaInseguimento/Serpentone/Moncone"
+				],
+				"TestRunner/Scatti/SalaInseguimento/Luci/@SpotLight3D@158": [
+					"scheletro TestRunner/Scatti/SalaInseguimento/Lei/Modello/Medusa_Scheletro/Skeleton3D/Medusa",
+					"materiale TestRunner/Scatti/SalaInseguimento/Lei/Modello/Medusa_Scheletro/Skeleton3D/Medusa",
+					"scheletro TestRunner/Scatti/SalaInseguimento/Lei/Modello/Medusa_Scheletro/Skeleton3D/Medusa_Bordo",
+					"scheletro TestRunner/Scatti/SalaInseguimento/Lei/Modello/Medusa_Scheletro/Skeleton3D/Medusa_Ciocche",
+					"materiale TestRunner/Scatti/SalaInseguimento/Lei/Modello/Medusa_Scheletro/Skeleton3D/Medusa_Ciocche",
+					"scheletro TestRunner/Scatti/SalaInseguimento/Lei/Modello/Medusa_Scheletro/Skeleton3D/Medusa_Cornea"
+				]
+			}
+		},
+		"materiali": {
+			"superfici": 303,
+			"con_shader": 36,
+			"materiali": 152,
+			"shader": 15,
+			"quali": {
+				"res://shaders/water_murky.gdshader": 1,
+				"res://shaders/water_inseguimento.gdshader": 6,
+				"res://shaders/water_inseguimento_velo.gdshader": 6,
+				"res://assets/models/medusa/medusa_pelle.gdshader": 4,
+				"res://assets/models/medusa/medusa_capelli.gdshader": 2,
+				"res://assets/models/medusa/medusa_campana.gdshader": 1,
+				"res://assets/models/medusa/medusa_tentacoli.gdshader": 2,
+				"res://assets/models/medusa/medusa_cornea.gdshader": 1,
+				"res://assets/models/medusa/medusa_occhio.gdshader": 1,
+				"res://assets/models/medusa/medusa_corpetto.gdshader": 1,
+				"res://assets/models/medusa/medusa_radici.gdshader": 1,
+				"res://addons/grafica/bava_rosa.gdshader": 1,
+				"res://shaders/serpentone/tenda.gdshader": 7,
+				"res://shaders/serpentone/vetroresina.gdshader": 1,
+				"res://shaders/serpentone/schermo_foto.gdshader": 1
+			}
+		},
+		"effetti": {
+			"ambiente": [
+				"ssao",
+				"ssil",
+				"ssr",
+				"volumetric_fog",
+				"adjustment"
+			],
+			"sonde": 0,
+			"sonde_sempre": 0,
+			"nebbie": 0,
+			"particelle": 0,
+			"quante_particelle": 0,
+			"decal": 0,
+			"sottoviste": []
+		},
+		"script": {
+			"vignetta.gd": [
+				1,
+				0
+			],
+			"lente.gd": [
+				1,
+				0
+			],
+			"regia_camera.gd": [
+				1,
+				0
+			],
+			"percezione.gd": [
+				1,
+				0
+			],
+			"nebbia_viola.gd": [
+				1,
+				0
+			],
+			"risoluzione_dinamica.gd": [
+				1,
+				0
+			],
+			"ombre_a_riposo.gd": [
+				1,
+				0
+			],
+			"water_manager.gd": [
+				1,
+				0
+			],
+			"lingua_acqua.gd": [
+				1,
+				0
+			],
+			"nave.gd": [
+				1,
+				0
+			],
+			"aria_vicina.gd": [
+				1,
+				0
+			],
+			"game.gd": [
+				1,
+				0
+			],
+			"pausa.gd": [
+				1,
+				0
+			],
+			"fps_counter.gd": [
+				1,
+				0
+			],
+			"interfaccia.gd": [
+				1,
+				0
+			],
+			"foto_del_luogo.gd": [
+				1,
+				0
+			],
+			"comodita.gd": [
+				1,
+				1
+			],
+			"didascalie.gd": [
+				1,
+				0
+			],
+			"traguardi.gd": [
+				1,
+				0
+			],
+			"game_state.gd": [
+				1,
+				0
+			],
+			"audio.gd": [
+				1,
+				0
+			],
+			"copione.gd": [
+				1,
+				0
+			],
+			"audio_loop.gd": [
+				13,
+				0
+			],
+			"regista.gd": [
+				1,
+				0
+			],
+			"mente_lei.gd": [
+				0,
+				1
+			],
+			"luci_bianche.gd": [
+				1,
+				0
+			],
+			"luce_di_lei.gd": [
+				1,
+				0
+			],
+			"regia_luce.gd": [
+				1,
+				0
+			],
+			"tempesta_nave.gd": [
+				1,
+				0
+			],
+			"guida_lumini.gd": [
+				1,
+				0
+			],
+			"misura_costo.gd": [
+				1,
+				0
+			],
+			"sala_inseguimento.gd": [
+				0,
+				1
+			],
+			"water_hitbox.gd": [
+				0,
+				9
+			],
+			"medusa_affacciata.gd": [
+				2,
+				0
+			],
+			"corpo_lei.gd": [
+				2,
+				0
+			],
+			"volto_lei.gd": [
+				2,
+				0
+			],
+			"serpentone.gd": [
+				1,
+				1
+			],
+			"mani_corpo_ombra.gd": [
+				1,
+				0
+			],
+			"ombrello_lei.gd": [
+				0,
+				1
+			],
+			"baracchino_foto.gd": [
+				1,
+				0
+			]
+		},
+		"nodi": 977
+	},
+	"4_grata": {
+		"visibile": {
+			"oggetti": 249,
+			"primitive": 356499,
+			"disegni": 249
+		},
+		"ombre": {
+			"oggetti": 1987,
+			"primitive": 6132944,
+			"disegni": 1987
+		},
+		"ombre_massimo": 6132944,
+		"sottoviste": {},
+		"ms": 1829.906,
+		"cpu_ms": 4,
+		"gpu_ms": 1654,
+		"processo_ms": 1888.957,
+		"fisica_ms": 0.197,
+		"da_inizio_s": 312.919,
+		"memoria": {
+			"texture": 483,
+			"buffer": 89,
+			"video": 717,
+			"processo": 7236
+		},
+		"pipeline": {
+			"canvas": 3,
+			"mesh": 157,
+			"superficie": 206,
+			"disegno": 0,
+			"specializzate": 153
+		},
+		"luci": {
+			"viste": 38,
+			"con_ombra": 27,
+			"spente_con_ombra": [
+				"TestRunner/Scatti/SalaInseguimento/Luci/@SpotLight3D@108",
+				"TestRunner/Scatti/SalaInseguimento/Luci/@SpotLight3D@116",
+				"TestRunner/Scatti/SalaInseguimento/Luci/@SpotLight3D@124"
+			],
+			"rifatte": {
+				"TestRunner/Scatti/SalaInseguimento/Luci/@OmniLight3D@86": [
+					"materiale TestRunner/Scatti/SalaInseguimento/Serpentone/Moncone"
+				],
+				"TestRunner/Scatti/SalaInseguimento/Luci/@OmniLight3D@92": [
+					"materiale TestRunner/Scatti/SalaInseguimento/Serpentone/Moncone"
+				],
+				"TestRunner/Scatti/SalaInseguimento/Luci/@OmniLight3D@98": [
+					"materiale TestRunner/Scatti/SalaInseguimento/Serpentone/Moncone"
+				],
+				"TestRunner/Scatti/SalaInseguimento/Luci/@OmniLight3D@150": [
+					"materiale TestRunner/Scatti/SalaInseguimento/Serpentone/Moncone"
+				],
+				"TestRunner/Scatti/SalaInseguimento/Luci/@SpotLight3D@157": [
+					"materiale TestRunner/Scatti/SalaInseguimento/Serpentone/Moncone"
+				]
+			}
+		},
+		"materiali": {
+			"superfici": 233,
+			"con_shader": 20,
+			"materiali": 111,
+			"shader": 5,
+			"quali": {
+				"res://shaders/water_murky.gdshader": 1,
+				"res://shaders/water_inseguimento.gdshader": 6,
+				"res://shaders/water_inseguimento_velo.gdshader": 6,
+				"res://shaders/serpentone/tenda.gdshader": 6,
+				"res://shaders/serpentone/vetroresina.gdshader": 1
+			}
+		},
+		"effetti": {
+			"ambiente": [
+				"ssao",
+				"ssil",
+				"ssr",
+				"volumetric_fog",
+				"adjustment"
+			],
+			"sonde": 0,
+			"sonde_sempre": 0,
+			"nebbie": 0,
+			"particelle": 0,
+			"quante_particelle": 0,
+			"decal": 0,
+			"sottoviste": []
+		},
+		"script": {
+			"vignetta.gd": [
+				1,
+				0
+			],
+			"lente.gd": [
+				1,
+				0
+			],
+			"regia_camera.gd": [
+				1,
+				0
+			],
+			"percezione.gd": [
+				1,
+				0
+			],
+			"nebbia_viola.gd": [
+				1,
+				0
+			],
+			"risoluzione_dinamica.gd": [
+				1,
+				0
+			],
+			"ombre_a_riposo.gd": [
+				1,
+				0
+			],
+			"water_manager.gd": [
+				1,
+				0
+			],
+			"lingua_acqua.gd": [
+				1,
+				0
+			],
+			"nave.gd": [
+				1,
+				0
+			],
+			"aria_vicina.gd": [
+				1,
+				0
+			],
+			"game.gd": [
+				1,
+				0
+			],
+			"pausa.gd": [
+				1,
+				0
+			],
+			"fps_counter.gd": [
+				1,
+				0
+			],
+			"interfaccia.gd": [
+				1,
+				0
+			],
+			"foto_del_luogo.gd": [
+				1,
+				0
+			],
+			"comodita.gd": [
+				1,
+				1
+			],
+			"didascalie.gd": [
+				1,
+				0
+			],
+			"traguardi.gd": [
+				1,
+				0
+			],
+			"game_state.gd": [
+				1,
+				0
+			],
+			"audio.gd": [
+				1,
+				0
+			],
+			"copione.gd": [
+				1,
+				0
+			],
+			"audio_loop.gd": [
+				13,
+				0
+			],
+			"regista.gd": [
+				1,
+				0
+			],
+			"mente_lei.gd": [
+				0,
+				1
+			],
+			"luci_bianche.gd": [
+				1,
+				0
+			],
+			"luce_di_lei.gd": [
+				1,
+				0
+			],
+			"regia_luce.gd": [
+				1,
+				0
+			],
+			"tempesta_nave.gd": [
+				1,
+				0
+			],
+			"guida_lumini.gd": [
+				1,
+				0
+			],
+			"misura_costo.gd": [
+				1,
+				0
+			],
+			"sala_inseguimento.gd": [
+				0,
+				1
+			],
+			"water_hitbox.gd": [
+				0,
+				9
+			],
+			"medusa_affacciata.gd": [
+				2,
+				0
+			],
+			"corpo_lei.gd": [
+				2,
+				0
+			],
+			"volto_lei.gd": [
+				2,
+				0
+			],
+			"serpentone.gd": [
+				1,
+				1
+			],
+			"mani_corpo_ombra.gd": [
+				1,
+				0
+			],
+			"ombrello_lei.gd": [
+				0,
+				1
+			],
+			"baracchino_foto.gd": [
+				1,
+				0
+			]
+		},
+		"nodi": 977
+	},
+	"6_sala_dall_alto": {
+		"visibile": {
+			"oggetti": 383,
+			"primitive": 382295,
+			"disegni": 379
+		},
+		"ombre": {
+			"oggetti": 1901,
+			"primitive": 4723890,
+			"disegni": 1901
+		},
+		"ombre_massimo": 4723890,
+		"sottoviste": {},
+		"ms": 871.835,
+		"cpu_ms": 3,
+		"gpu_ms": 842,
+		"processo_ms": 888.349,
+		"fisica_ms": 0.223,
+		"da_inizio_s": 339.569,
+		"memoria": {
+			"texture": 483,
+			"buffer": 89,
+			"video": 717,
+			"processo": 7380
+		},
+		"pipeline": {
+			"canvas": 3,
+			"mesh": 157,
+			"superficie": 206,
+			"disegno": 0,
+			"specializzate": 153
+		},
+		"luci": {
+			"viste": 40,
+			"con_ombra": 28,
+			"spente_con_ombra": [
+				"TestRunner/Scatti/SalaInseguimento/Luci/@SpotLight3D@108",
+				"TestRunner/Scatti/SalaInseguimento/Luci/@SpotLight3D@116",
+				"TestRunner/Scatti/SalaInseguimento/Luci/@SpotLight3D@124"
+			],
+			"rifatte": {
+				"TestRunner/Scatti/SalaInseguimento/Luci/@OmniLight3D@86": [
+					"materiale TestRunner/Scatti/SalaInseguimento/Serpentone/Moncone"
+				],
+				"TestRunner/Scatti/SalaInseguimento/Luci/@OmniLight3D@92": [
+					"materiale TestRunner/Scatti/SalaInseguimento/Serpentone/Moncone"
+				],
+				"TestRunner/Scatti/SalaInseguimento/Luci/@OmniLight3D@98": [
+					"materiale TestRunner/Scatti/SalaInseguimento/Serpentone/Moncone"
+				],
+				"TestRunner/Scatti/SalaInseguimento/Luci/@OmniLight3D@150": [
+					"materiale TestRunner/Scatti/SalaInseguimento/Serpentone/Moncone"
+				],
+				"TestRunner/Scatti/SalaInseguimento/Luci/@SpotLight3D@157": [
+					"materiale TestRunner/Scatti/SalaInseguimento/Serpentone/Moncone"
+				]
+			}
+		},
+		"materiali": {
+			"superfici": 380,
+			"con_shader": 25,
+			"materiali": 163,
+			"shader": 7,
+			"quali": {
+				"res://shaders/water_murky.gdshader": 1,
+				"res://shaders/water_inseguimento.gdshader": 7,
+				"res://shaders/water_inseguimento_velo.gdshader": 6,
+				"res://addons/grafica/bava_rosa.gdshader": 1,
+				"res://shaders/serpentone/tenda.gdshader": 8,
+				"res://shaders/serpentone/vetroresina.gdshader": 1,
+				"res://shaders/serpentone/schermo_foto.gdshader": 1
+			}
+		},
+		"effetti": {
+			"ambiente": [
+				"ssao",
+				"ssil",
+				"ssr",
+				"volumetric_fog",
+				"adjustment"
+			],
+			"sonde": 0,
+			"sonde_sempre": 0,
+			"nebbie": 0,
+			"particelle": 0,
+			"quante_particelle": 0,
+			"decal": 0,
+			"sottoviste": []
+		},
+		"script": {
+			"vignetta.gd": [
+				1,
+				0
+			],
+			"lente.gd": [
+				1,
+				0
+			],
+			"regia_camera.gd": [
+				1,
+				0
+			],
+			"percezione.gd": [
+				1,
+				0
+			],
+			"nebbia_viola.gd": [
+				1,
+				0
+			],
+			"risoluzione_dinamica.gd": [
+				1,
+				0
+			],
+			"ombre_a_riposo.gd": [
+				1,
+				0
+			],
+			"water_manager.gd": [
+				1,
+				0
+			],
+			"lingua_acqua.gd": [
+				1,
+				0
+			],
+			"nave.gd": [
+				1,
+				0
+			],
+			"aria_vicina.gd": [
+				1,
+				0
+			],
+			"game.gd": [
+				1,
+				0
+			],
+			"pausa.gd": [
+				1,
+				0
+			],
+			"fps_counter.gd": [
+				1,
+				0
+			],
+			"interfaccia.gd": [
+				1,
+				0
+			],
+			"foto_del_luogo.gd": [
+				1,
+				0
+			],
+			"comodita.gd": [
+				1,
+				1
+			],
+			"didascalie.gd": [
+				1,
+				0
+			],
+			"traguardi.gd": [
+				1,
+				0
+			],
+			"game_state.gd": [
+				1,
+				0
+			],
+			"audio.gd": [
+				1,
+				0
+			],
+			"copione.gd": [
+				1,
+				0
+			],
+			"audio_loop.gd": [
+				13,
+				0
+			],
+			"regista.gd": [
+				1,
+				0
+			],
+			"mente_lei.gd": [
+				0,
+				1
+			],
+			"luci_bianche.gd": [
+				1,
+				0
+			],
+			"luce_di_lei.gd": [
+				1,
+				0
+			],
+			"regia_luce.gd": [
+				1,
+				0
+			],
+			"tempesta_nave.gd": [
+				1,
+				0
+			],
+			"guida_lumini.gd": [
+				1,
+				0
+			],
+			"misura_costo.gd": [
+				1,
+				0
+			],
+			"sala_inseguimento.gd": [
+				0,
+				1
+			],
+			"water_hitbox.gd": [
+				0,
+				9
+			],
+			"medusa_affacciata.gd": [
+				2,
+				0
+			],
+			"corpo_lei.gd": [
+				2,
+				0
+			],
+			"volto_lei.gd": [
+				2,
+				0
+			],
+			"serpentone.gd": [
+				1,
+				1
+			],
+			"mani_corpo_ombra.gd": [
+				1,
+				0
+			],
+			"ombrello_lei.gd": [
+				0,
+				1
+			],
+			"baracchino_foto.gd": [
+				1,
+				0
+			]
+		},
+		"nodi": 977
+	}
+}
