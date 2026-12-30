@@ -208,7 +208,7 @@ static func cemento() -> Material:
 
 ## La moquette rossa, fradicia: quasi nera dove l'acqua ristagna.
 static func moquette() -> ShaderMaterial:
-	return bagnato("moquette", TQ + "moquette", Color(0.265, 0.088, 0.088), 1.2, 0.56, 1.0)
+	return bagnato("moquette", TQ + "moquette", Color(0.44, 0.175, 0.17), 1.2, 0.56, 1.0)
 
 static func velluto() -> StandardMaterial3D:
 	return materiale("velluto", TQ + "velluto", Color(0.215, 0.050, 0.055), 1.5, 0.9)

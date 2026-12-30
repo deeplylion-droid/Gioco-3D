@@ -41,9 +41,8 @@ func _run() -> void:
 		GameState.snapshot["order"] = 150
 		var d := DepositoARichiesta.new()
 		r.add_child(d)
-		for i in 900:
-			if AttesaZone.e_pronta(DepositoARichiesta.ZONA):
-				break
+		var da := Time.get_ticks_msec()
+		while not AttesaZone.e_pronta(DepositoARichiesta.ZONA) and Time.get_ticks_msec() - da < 60000:
 			await get_tree().process_frame
 		await _conta("deposito", d)
 	print("CONTA: finito")
@@ -72,6 +71,13 @@ func _rami(n: Node, livello: int) -> void:
 		if q >= 6:
 			righe.append([q, c])
 	righe.sort_custom(func(a, b): return a[0] > b[0])
+	var resto := []
+	for c in n.get_children():
+		var q := c.find_children("*", "GeometryInstance3D", true, false).size() + int(c is GeometryInstance3D)
+		if q > 0 and q < 6:
+			resto.append("%s %d" % [c.name, q])
+	if not resto.is_empty() and livello <= 3:
+		print("   ".repeat(livello), "piccoli: ", ", ".join(resto))
 	for x: Array in righe.slice(0, 14):
 		print("   ".repeat(livello), (x[1] as Node).name, ": ", _di(x[1]))
 		if x[0] >= 25 and livello < 3:

@@ -160,11 +160,11 @@ func _corridoio() -> void:
 	for i in 7:
 		var x := c.end.x - 0.4 - i * 1.85
 		if i in VIVE:
-			var l := _lampadina(Vector3(x, ALTO_CORR - 0.36, c.get_center().y), self, 2.3, 3.2, 0.36, true)
+			var l := _lampadina(Vector3(x, ALTO_CORR - 0.36, c.get_center().y), self, 2.6, 3.8, 0.36, true)
 			l.append(x)
 			_lampade.append(l)
 	# si entra col rosso della scala di servizio, di fronte alla porta; in fondo, prima del camerino, il neon che chiama
-	PezziShow.rossa(self, "RossaVestibolo", Vector3(PORTA_ARTISTI_X - 0.55, 2.15, v.end.y), Vector3.FORWARD)
+	PezziShow.rossa(self, "RossaVestibolo", Vector3(PORTA_ARTISTI_X - 0.55, 2.15, v.end.y), Vector3.FORWARD, 3.6, 5.4)
 	PezziShow.neon(self, "NeonCorridoio", Vector3(c.position.x + 1.25, ALTO_CORR, c.get_center().y), PI * 0.5)
 	_pioggia = SuoniShow.continuo(self, "pioggia_scafo_loop")
 	_applauso = SuoniShow.continuo(self, "applauso_loop")
@@ -283,8 +283,10 @@ func _camerino() -> void:
 	occhi.position = Vector3(-39.95, 0.915, 41.6)
 	occhi.rotation.y = PI * 0.5
 	stanza.add_child(occhi)
+	# una rossa d'emergenza sopra la rastrelliera: entrando si vedono i pezzi di ricambio, e niente altro
+	PezziShow.rossa(stanza, "RossaCamerino", Vector3(r.position.x, 2.72, 41.6), Vector3.RIGHT, 3.2, 5.2)
 	# una lampadina davanti ai costumi, appesa alla trave: è lì che si passa
-	_lampadina(Vector3(-35.0, 2.55, r.position.y + 4.7), stanza, 2.4, 3.2, 0.837)
+	_lampadina(Vector3(-35.0, 2.55, r.position.y + 4.7), stanza, 4.2, 4.8, 0.837)
 	# i costumi che nascondono il vano
 	var c := CostumiAppesi.new()
 	c.name = "CostumiCamerino"
@@ -466,7 +468,7 @@ func _guardaroba() -> void:
 		add_child(c)
 		costumi.append(c)
 	# una sola viva, dove si entra; in fondo alla corsia il buio, e la porta rossa della tana
-	lampada_costumi = _lampadina(Vector3(-35.2, 2.55, 46.3), self, 2.3, 3.2, 0.375, true)
+	lampada_costumi = _lampadina(Vector3(-35.2, 2.55, 46.3), self, 4.0, 5.0, 0.375, true)
 
 
 func _tana() -> void:
@@ -555,8 +557,8 @@ func _tana() -> void:
 	_oggetto("res://assets/infermeria/orsetto_N.glb", Vector3(-43.45, 0, 47.45), -0.5 + PI, 0.8)
 	_oggetto("res://assets/infermeria/trenino_N.glb", Vector3(-44.0, 0, 47.6), 0.7, 0.8)
 	# la tana ha la sua lampadina, stretta sui lettini; dietro la rete c'è solo una rossa, e la macchina del sole in sagoma
-	_lampadina(Vector3(-44.4, 2.42, 47.5), self, 5.2, 4.0, 0.455, true)
-	PezziShow.rossa(self, "RossaCabina", Vector3(b.position.x, 2.15, 47.4), Vector3.RIGHT)
+	_lampadina(Vector3(-44.4, 2.42, 47.5), self, 7.0, 5.8, 0.455, true)
+	PezziShow.rossa(self, "RossaCabina", Vector3(b.position.x, 2.15, 47.4), Vector3.RIGHT, 3.6, 6.0)
 
 
 ## Gli spilli del cartamodello (m, dal centro del foglio; li stampa assets_src/show_quinte/cartamodello.py).

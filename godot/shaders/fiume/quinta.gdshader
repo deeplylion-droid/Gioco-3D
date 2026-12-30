@@ -62,10 +62,10 @@ void fragment() {
 	// lo strappo: un angolo su due per telo, il telaio dietro e l'orlo sfilacciato chiaro
 	float quale = fract(sin(dot(vec2(floor(uv.x), floor(dot(mondo.xz, vec2(lungo.z, lungo.x)) * 0.39 + 0.5)), vec2(12.99, 78.23))) * 43758.5);
 	vec2 a = vec2(quale < 0.5 ? fract(uv.x) : 1.0 - fract(uv.x), fract(quale * 7.0) < 0.72 ? uv.y : 1.0 - uv.y) * vec2(larga, alta);
-	float taglio = a.x * 0.85 + a.y - (0.18 + 0.62 * fract(quale * 13.0)) + (fine - 0.5) * 0.42;
+	float taglio = a.x * 0.85 + a.y - (0.18 + 0.62 * fract(quale * 13.0)) + (fine - 0.5) * 0.30;
 	float rotto = smoothstep(0.012, -0.012, taglio) * (1.0 - retro);
 	float filo = smoothstep(0.035, 0.010, abs(taglio - 0.018)) * (1.0 - rotto) * (1.0 - retro);
-	c = mix(c, c * 0.55 + vec3(0.10, 0.092, 0.075), filo * 0.8);
+	c = mix(c, c * 0.55 + vec3(0.06, 0.055, 0.045), filo * 0.5);
 	c = mix(c, dietro * 0.20, rotto);
 	ALBEDO = mix(legno, c * 0.82, telo);
 	NORMAL_MAP = mix(vec3(0.5, 0.5, 1.0), texture(rilievo, uv).rgb, telo * (1.0 - retro) * (1.0 - rotto));

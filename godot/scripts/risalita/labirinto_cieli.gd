@@ -549,7 +549,8 @@ func _luci() -> void:
 
 ## In fondo alla colonna D una rossa d'emergenza avvitata al telaio: da J3 è il punto da raggiungere, e lì davanti si gira per J4.
 func _rossa() -> void:
-	PezziShow.rossa(self, "RossaCieli", centro("D8") + Vector3(0.0, 2.2, -LZ * 0.5 + SPESSO * 0.5), Vector3.BACK)
+	# (di fianco alla luna dipinta, dalla parte dove si gira: la luna diventa rossa e resta intera)
+	PezziShow.rossa(self, "RossaCieli", centro("D8") + Vector3(-0.44, 2.36, -LZ * 0.5 + SPESSO * 0.5), Vector3.BACK)
 
 
 ## I locali tecnici danno il loro ambiente alla camera finché sta nella loro scatola, e nella scatola cade mezzo corridoio finale (da A5 ad

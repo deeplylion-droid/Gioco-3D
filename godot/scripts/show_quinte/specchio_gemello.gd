@@ -247,7 +247,7 @@ func _process(delta: float) -> void:
 			_lampadina(i, k)
 		for o in _luci:
 			o.visible = true
-			o.light_energy = 0.75 * tot / VIVE.size()
+			o.light_energy = 1.7 * tot / VIVE.size()
 	elif acceso:
 		# (la zoppa: ogni tanto cede, e torna)
 		var z := sin(_t * 2.3) + sin(_t * 5.9 + 1.0) + 0.6 * sin(_t * 31.0)

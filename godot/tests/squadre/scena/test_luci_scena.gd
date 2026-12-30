@@ -63,9 +63,8 @@ func _run() -> void:
 	var d := DepositoARichiesta.new()
 	d.name = "Deposito"
 	r.add_child(d)
-	for i in 900:
-		if AttesaZone.e_pronta(DepositoARichiesta.ZONA):
-			break
+	var da := Time.get_ticks_msec()
+	while not AttesaZone.e_pronta(DepositoARichiesta.ZONA) and Time.get_ticks_msec() - da < 60000:
 		await get_tree().process_frame
 	await _guarda("deposito dei premi", d, 12.0)
 	d.queue_free()

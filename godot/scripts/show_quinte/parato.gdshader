@@ -61,16 +61,16 @@ void fragment() {
 	float dove = smoothstep(0.52, 0.80, rum(q * vec2(0.19, 0.23) + 0.53) + 0.22 * smoothstep(1.9, 2.6, p.y) + 0.20 * da_giu);
 	float muffa = dove * smoothstep(0.60 - 0.22 * dove, 0.74 - 0.22 * dove, rum(q * 5.3 + 0.9) * 0.6 + rum(q * 13.0 + 0.4) * 0.4);
 	c = mix(c, vec3(0.012, 0.016, 0.013), muffa * 0.88);
-	// --- le strisce staccate: l'intonaco nudo, e sul taglio un'ombra e il risvolto della carta
+	// --- le strisce staccate: l'intonaco nudo, e sotto il taglio un'ombra. Il taglio e' una curva lunga e storta, diversa per ogni striscia:
+	// niente dentini e niente orlo chiaro (la linea a zig-zag sui muri l'autore l'ha fatta togliere ovunque)
 	float col = floor(q.x / 0.54);
 	float dentro = fract(q.x / 0.54);
-	float tagl = 1.45 + 1.5 * hash(vec2(col, 5.0)) + 0.20 * (rum(vec2(q.x * 0.9, col * 0.31)) - 0.5) + 0.05 * (rum(vec2(q.x * 5.0, col)) - 0.5);
+	float tagl = 1.35 + 1.5 * hash(vec2(col, 5.0)) + (dentro - 0.5) * 1.1 * (hash(vec2(col, 8.0)) - 0.5) + 0.22 * (rum(vec2(q.x * 0.31, col * 0.31)) - 0.5);
 	float staccata = step(0.62, hash(vec2(col, 2.0))) * step(0.05 * rum(vec2(p.y * 0.9, col * 0.7)) + 0.01, dentro) * step(dentro, 0.99 - 0.06 * rum(vec2(p.y * 0.7, col * 0.4)));
-	float nuda = staccata * smoothstep(tagl - 0.006, tagl + 0.006, p.y);
+	float nuda = staccata * smoothstep(tagl - 0.010, tagl + 0.014, p.y);
 	vec3 intonaco = vec3(0.105, 0.098, 0.082) * (0.55 + 0.7 * medio) * (0.75 + 0.35 * minuto) * mix(1.0, 0.45, da_su * cola);
 	c = mix(c, intonaco, nuda);
-	c = mix(c, vec3(0.19, 0.175, 0.14) * (0.6 + 0.5 * medio), staccata * smoothstep(tagl - 0.055, tagl - 0.045, p.y) * (1.0 - smoothstep(tagl - 0.006, tagl, p.y)));
-	c *= 1.0 - 0.75 * staccata * smoothstep(tagl - 0.10, tagl - 0.055, p.y) * (1.0 - smoothstep(tagl - 0.055, tagl - 0.050, p.y));
+	c *= 1.0 - 0.45 * staccata * smoothstep(tagl - 0.16, tagl - 0.02, p.y) * (1.0 - nuda);
 	vec3 fuori = mix(c, l, zocc) * mix(1.0, 0.55, listello);
 	// --- il piede del muro e l'angolo col soffitto affondano
 	fuori *= 0.30 + 0.70 * smoothstep(-0.02, 0.42, p.y + 0.10 * (medio - 0.5));
