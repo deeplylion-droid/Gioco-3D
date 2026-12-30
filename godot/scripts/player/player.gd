@@ -772,6 +772,7 @@ func sali_sul_binario(b: BinarioTubo) -> void:
 		slide_launched = false
 		motion_mode = CharacterBody3D.MOTION_MODE_FLOATING
 		slide_changed.emit(true)
+	Audio.corsa.sveglia()
 	# (l'occhio parte da dov'è: ci arriva il binario al primo passo)
 	occhi_binario = Vector3.UP * _eye_height
 	_occhi_binario_prima = occhi_binario

@@ -308,7 +308,7 @@ func _visita(p: Player) -> void:
 	fatto = true
 	_battito = 0.0
 	Audio.quadro(&"fonendoscopio", 0.25)
-	_cuore = Audio.crea_loop_2d(&"orecchio_cuore_loop", self, -4.0, &"Testa" if AudioServer.get_bus_index(&"Testa") >= 0 else &"Interfaccia")
+	_cuore = Audio.crea_loop_2d(&"orecchio_cuore_loop", self, -4.0, &"Interfaccia")
 	if _cuore:
 		_cuore.dall_inizio = true
 		_cuore.volume = 1.0

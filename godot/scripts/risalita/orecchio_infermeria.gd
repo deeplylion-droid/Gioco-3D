@@ -1,7 +1,7 @@
 class_name OrecchioInfermeria
 extends Node3D
 ## «Il fonendoscopio» (squadra infermeria, facoltativo: non serve all'enigma). Lo prendi dal collo della bambola; poi, tenendo
-## E su un paziente, sul muro delle pozze o sulla grata, il mondo si allontana (quadro «fonendoscopio» del missaggio) e resta
+## E su un paziente, sul muro delle pozze o sulla grata, il mondo si allontana (Audio.quadro «fonendoscopio») e resta
 ## quello che c'è dentro:
 ## - l'orsetto sul lettino, la papera, il polpo, l'elefante, la foca: stoffa e mare lontano; il coniglio: niente;
 ## - il muro nord: la sua sigla; la grata: il mare, e lei più lontana;
@@ -81,7 +81,7 @@ func costruisci(inf: Node3D, sala: SalaAttesa) -> void:
 func _lettore(nome: String) -> AudioStreamPlayer:
 	var a := AudioStreamPlayer.new()
 	a.name = nome
-	a.bus = &"Testa" if AudioServer.get_bus_index(&"Testa") >= 0 else &"Interfaccia"
+	a.bus = &"Interfaccia"
 	add_child(a)
 	return a
 
@@ -247,8 +247,8 @@ func _process(delta: float) -> void:
 		return
 	_t += delta
 	_volume = move_toward(_volume, 1.0, delta / 0.35)
-	_voce.volume_db = linear_to_db(maxf(_volume, 0.001)) + (0.0 if su in [&"agnello", &"muro"] else -4.0)
-	_seconda.volume_db = linear_to_db(maxf(_volume * 0.35, 0.001))
+	_voce.volume_db = linear_to_db(maxf(_volume, 0.001)) + (0.0 if su in [&"agnello", &"muro"] else -4.0) + Audio.alza(_voce.get_meta(&"nome", &""))
+	_seconda.volume_db = linear_to_db(maxf(_volume * 0.35, 0.001)) + Audio.alza(_seconda.get_meta(&"nome", &""))
 	if su == &"agnello" and not (p.get_meta(&"sala") as SalaAttesa).partito:
 		_voce.pitch_scale = lerpf(1.0, FRETTA, smoothstep(SECONDI_CAPITO, SECONDI_CAPITO + 1.6, _t))
 		_battito -= delta * _voce.pitch_scale

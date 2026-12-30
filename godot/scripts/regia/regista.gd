@@ -43,8 +43,6 @@ const ZONE := {"res://scenes/risalita/fiume.tscn": &"fiume", "res://scenes/risal
 	"res://scenes/risalita/stanza_pozze.tscn": &"pozze", "res://scenes/sala/torre/sala_torre.tscn": &"torre",
 	"res://scenes/sala/sottomarino/sala_sottomarino.tscn": &"tunnel", "res://scenes/rapide/rapide.tscn": &"rapide"}
 const VISTI_PRIMA := "user://regia_visti.json"
-## Quanto si abbassano pioggia, vento e mare nell'attesa e nel respiro (dB).
-const FONDI := {Stato.ATTESA: -6.0, Stato.COLPO: -6.0, Stato.FINTA: -6.0, Stato.RESPIRO: -3.0}
 ## Secondi senza spaventi dopo una foto, un album o una pausa.
 const GRAZIA_LETTURA := 10.0
 const CARTOLINA := 6.0
@@ -517,9 +515,10 @@ func _metti(s: Stato) -> void:
 		stato_cambiato.emit(s)
 
 
-## La nave scricchiola solo in quiete e nelle scene scritte. In attesa tace, e dopo uno spavento non si muove niente.
+## Dopo il blackout la nave scricchiola solo in quiete e nelle scene scritte: in attesa tace, e dopo uno spavento non si muove
+## niente. Prima fa come nella 0.6.1.
 func _nave() -> void:
-	Audio.nave(not attivo or stato in [Stato.QUIETE, Stato.COPIONE], float(FONDI.get(stato, 0.0)) if attivo else 0.0)
+	Audio.nave(not attivo or GameState.luci != GameState.Luci.BLACKOUT or stato in [Stato.QUIETE, Stato.COPIONE])
 
 
 # --- Quello che si attacca da solo -----------------------------------------------------------

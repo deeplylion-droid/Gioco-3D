@@ -138,7 +138,7 @@ func _colpo(litri: float, _p: Vector3, _d: Vector3, i: int) -> void:
 func suona(i: int) -> void:
 	if finita:
 		return
-	# (il do alla fine del numero lo suona il copione «show_do», con il silenzio e lei che risponde)
+	# (il do alla fine del numero lo suona RegiaShow, col silenzio e lei che risponde)
 	if not (i == DO and attive and coppia >= COPPIE.size()):
 		Audio.suona(&"nota_campana", _tubi[i], 0.0, Audio.Spartito.tono(MIDI[i], 72))
 	_dondola[i] = 0.25

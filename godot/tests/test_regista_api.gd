@@ -72,20 +72,22 @@ func _vista() -> void:
 
 func _silenzio() -> void:
 	print("Silenzio")
-	# (dal missaggio nuovo il silenzio chiude ogni bus del mondo: lo misura Audio.missaggio.livello)
+	# (il fondo della stanza: pioggia, vento, nave. Passi, oggetti e lei restano)
+	var fondo := func() -> float: return AudioServer.get_bus_volume_db(AudioServer.get_bus_index(&"Ambiente"))
+	var effetti := func() -> float: return AudioServer.get_bus_volume_db(AudioServer.get_bus_index(&"Effetti"))
 	await _passi(30)
+	var base: float = fondo.call()
+	var eff: float = effetti.call()
 	Audio.silenzio(0.5)
 	await _passi(12)
-	for b in [&"Nave", &"Fondo", &"Effetti", &"Lei", &"Corpo"]:
-		check(Audio.missaggio.livello(b) <= -55.0, "in 0,2 s tace: %s (%.1f dB)" % [b, Audio.missaggio.livello(b)])
-	check(absf(Audio.missaggio.livello(&"Testa")) < 0.1, "il cuore no")
+	check(fondo.call() - base <= -55.0, "in 0,2 s il fondo tace (%.1f dB)" % (fondo.call() - base))
+	check(absf(effetti.call() - eff) < 0.1, "il resto no")
 	await _passi(12)
 	check(Audio.in_silenzio(), "dura mezzo secondo")
 	await _passi(12)
 	check(not Audio.in_silenzio(), "poi finisce")
-	check(absf(Audio.missaggio.livello(&"Lei")) < 0.1 and Audio.missaggio.livello(&"Nave") < -10.0, "il colpo arriva intero, la nave torna piano")
-	await _passi(270)
-	check(absf(Audio.missaggio.livello(&"Nave")) < 0.1, "e torna com'era")
+	await _passi(120)
+	check(absf(fondo.call() - base) < 0.1, "e torna com'era")
 
 
 func _regista() -> void:

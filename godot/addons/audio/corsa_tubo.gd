@@ -1,7 +1,6 @@
 extends Node
-## Dentro uno scarico: il vento che cresce con la velocità e i giunti sotto la schiena. Audio.corsa.va(velocità) a ogni
-## fotogramma finché si scivola; quando nessuno lo chiama più muore da solo. Sul Serpentone non serve chiamarlo: legge da sé la
-## velocità del binario del giocatore.
+## Dentro uno scarico: il vento che cresce con la velocità e i giunti sotto la schiena. Lo sveglia il giocatore quando sale sul
+## binario (Player.sali_sul_binario), e da lì legge da sé la velocità; fuori dal tubo muore da solo e torna a dormire.
 ## Audio.corsa.modo(&"vetro") nell'anello sul mare: tace tutto, resta la pioggia sul vetro sentita da dentro. &"vuoto": non resta
 ## niente (gli ultimi metri, le braccia). &"tubo": come prima. Fuori dal tubo torna da solo a &"tubo". Niente musica: il ritmo lo fanno i giunti.
 
@@ -23,6 +22,17 @@ var giunti := 0
 
 func prepara(audio: Node) -> void:
 	_audio = audio
+	set_process(false)
+
+
+func sveglia() -> void:
+	set_process(true)
+
+
+func _process(delta: float) -> void:
+	aggiorna(delta)
+	if _chiamato <= -2.0:
+		set_process(false)
 
 
 func va(velocita: float) -> void:
@@ -33,13 +43,14 @@ func va(velocita: float) -> void:
 func modo(m: StringName) -> void:
 	if m == _modo:
 		return
+	sveglia()
 	if _modo != &"tubo":
 		_audio.quadro(&"vetro_mare", 0.6, false)
 	_modo = m
 	if m != &"tubo":
 		_audio.quadro(&"vetro_mare", 0.4)
 	if m == &"vetro" and _pioggia == null:
-		_pioggia = _audio.crea_loop_2d(&"pioggia_vetro_loop", self, -6.0)      # (sul bus che nessun quadro abbassa)
+		_pioggia = _audio.crea_loop_2d(&"pioggia_vetro_loop", self, -6.0, &"Interfaccia")      # (il bus che nessun quadro abbassa)
 		if _pioggia:
 			_pioggia.rapidita_volume = 4.0
 	if _pioggia:

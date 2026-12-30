@@ -577,8 +577,12 @@ func _su_ultima(intero: bool) -> void:
 		if not await _dopo(1.2, id): return
 		_foto()
 		return
-	# (campana, silenzio, e a 2 s lei la canta giusta: addons/audio/copioni.json)
-	Audio.copione(&"show_do", {"campana": z.campane._tubi[CampaneShow.DO], "lei": z.lei.corpo})
+	# (la campana, un secondo di silenzio, e a 2 s lei la canta giusta)
+	Audio.suona(&"nota_campana", z.campane._tubi[CampaneShow.DO], 3.0)
+	get_tree().create_timer(0.9, false).timeout.connect(func() -> void: Audio.silenzio(1.1))
+	get_tree().create_timer(2.0, false).timeout.connect(func() -> void:
+		if is_instance_valid(z) and is_instance_valid(z.lei):
+			Audio.suona(&"lei_settima_giusta", z.lei.corpo, 2.0))
 	z.lei.clip("ascolta", 0.3)
 	if not await _dopo(4.0, id): return
 	# un istante: posa il mento sulle mani e ti guarda, grande, e non c'è altro

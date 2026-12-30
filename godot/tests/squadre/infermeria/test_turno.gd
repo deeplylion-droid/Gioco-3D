@@ -99,7 +99,7 @@ func _run() -> void:
 	await _secondi(1.6)
 	check(not tu.seduto and g.is_physics_processing() and not g.seduto, "ti alzi")
 	check(tu._bambola.get_parent() == inf.get(&"sedia_medico") and is_equal_approx(float(inf.get(&"corrente")), 1.0), "lei è di nuovo al suo posto")
-	check(Audio.missaggio == null or not Audio.missaggio.ha_quadro(&"fonendoscopio"), "il mondo torna")
+	check(float((Audio._quadri.get(&"fonendoscopio", [0.0, 0.0]) as Array)[1]) == 0.0, "il mondo torna")
 	check(GameState.morti_totali == cerotti, "i cerotti contati non cambiano")
 	Input.action_press(&"interact")
 	await _secondi(0.1)
