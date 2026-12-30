@@ -10,6 +10,7 @@ extends Node
 ##   SalaDiPrima.adesso() >= SalaDiPrima.Tempo.BUIO
 ##   SalaDiPrima.nascondi([mesh, corpo], SalaDiPrima.Tempo.PISCINA)       dormono fino ad allora
 ##   SalaDiPrima.aspetta(self, SalaDiPrima.Tempo.BUIO, _cambia_gli_oblo)   subito, se è già l'ora
+##   SalaDiPrima.scambia(scatola, SalaDiPrima.Tempo.PISCINA, _foglio_in_barca)   una cosa piccola, appena nessuno la vede
 ##
 ## Dove non c'è la sala intera (lo spot, una prova con un pezzo solo) non dorme niente.
 
@@ -28,15 +29,19 @@ const MURI: Array[NodePath] = [^"Sala/Cupola", ^"Sala/Architettura", ^"Sala/Vasc
 const FUORI_VISTA := 0.35
 const LONTANO := 2.0
 const OGNI := 0.1
+## Quante cose piccole si guardano per volta.
+const PICCOLE := 8
 
 static var attuale: SalaDiPrima
 static var _tempo := Tempo.PRIMA
 
 var _dormono: Array[Dorme] = []
 var _attese: Array = []          # [chi, tempo, cosa]
+var _scambi: Array = []          # [scatola, tempo, cosa]
 var _fila: Array[Callable] = []  # il lavoro del blackout, un pezzo per fotogramma
 var _tra := 0.0
 var _giro := 0
+var _giro_piccole := 0
 
 
 class Dorme:
@@ -86,6 +91,21 @@ static func aspetta(chi: Object, tempo: Tempo, cosa: Callable) -> void:
 		cosa.call()
 	else:
 		attuale._attese.append([chi, tempo, cosa])
+
+
+## Una cosa piccola che cambia da [param tempo] in poi (un foglio che diventa una barchetta): [param cosa] la cambia, appena nessuno vede
+## [param scatola]. Ognuna per conto suo.
+static func scambia(scatola: AABB, tempo: Tempo, cosa: Callable) -> void:
+	if adesso() >= tempo:
+		cosa.call()
+	else:
+		attuale._scambi.append([scatola, tempo, cosa])
+
+
+## Toglie dalla vista una copia sola di una MultiMesh ([param t] è dove sta), e dalle trasformazioni che legge il controllo di posizionamento.
+static func togli_copia(mm: MultiMeshInstance3D, i: int, t: Transform3D) -> void:
+	mm.multimesh.set_instance_transform(i, Transform3D(Basis.from_scale(Vector3.ZERO), t.origin))
+	(mm.get_meta(&"trasformazioni", []) as Array).erase(t)
 
 
 ## I nodi [param nodi] (una cosa sola: la mesh e il suo corpo) dormono fino a [param tempo]; poi compaiono insieme, quando nessuno li
@@ -154,6 +174,9 @@ func _vai(a: Tempo) -> void:
 		for d in _dormono:
 			_sveglia(d)
 		_dormono.clear()
+		for e: Array in _scambi:
+			(e[2] as Callable).call()
+		_scambi.clear()
 
 
 func _process(delta: float) -> void:
@@ -170,17 +193,28 @@ func _process(delta: float) -> void:
 		if oltre(g.global_position):
 			_vai(Tempo.PISCINA)
 		return
+	_guarda_le_piccole()
 	# una cosa per volta: guardare costa qualche raggio
-	if _dormono.is_empty():
+	var tocca := _dormono.filter(func(d: Dorme) -> bool: return d.fino_a <= _tempo)
+	if tocca.is_empty():
 		return
-	_giro = (_giro + 1) % _dormono.size()
-	var d := _dormono[_giro]
-	if d.fino_a > _tempo:
-		return
-	d.secondi = 0.0 if _si_vedrebbe(d) or _vicino(d, g.global_position) else d.secondi + OGNI * _dormono.size()
+	_giro = (_giro + 1) % tocca.size()
+	var d := tocca[_giro] as Dorme
+	d.secondi = 0.0 if _si_vedrebbe(d) or _vicino(d, g.global_position) else d.secondi + OGNI * tocca.size()
 	if d.secondi >= FUORI_VISTA:
 		_sveglia(d)
 		_dormono.erase(d)
+
+
+func _guarda_le_piccole() -> void:
+	for k in mini(PICCOLE, _scambi.size()):
+		_giro_piccole = (_giro_piccole + 1) % _scambi.size()
+		var e: Array = _scambi[_giro_piccole]
+		if e[1] <= _tempo and not Vista.vede_scatola(e[0]):
+			(e[2] as Callable).call()
+			_scambi.remove_at(_giro_piccole)
+			if _scambi.is_empty():
+				return
 
 
 func _si_vedrebbe(d: Dorme) -> bool:
@@ -193,6 +227,8 @@ func _si_vedrebbe(d: Dorme) -> bool:
 
 
 func _vicino(d: Dorme, p: Vector3) -> bool:
+	if not d.punti.is_empty():
+		return Array(d.punti).any(func(q: Vector3) -> bool: return q.distance_to(p + Vector3.UP) < d.raggio + LONTANO)
 	for n: Node in d.nodi:
 		if n is GeometryInstance3D and Vista.ingombro(n as Node3D).grow(LONTANO).has_point(p + Vector3.UP):
 			return true
@@ -201,7 +237,7 @@ func _vicino(d: Dorme, p: Vector3) -> bool:
 
 ## A che punto è, e chi dorme ancora (prove e scatti).
 func racconta() -> String:
-	return "%s, dormono: %s" % [Tempo.keys()[_tempo], ", ".join(_dormono.map(func(d: Dorme) -> String:
+	return "%s, %d cose piccole da cambiare, dormono: %s" % [Tempo.keys()[_tempo], _scambi.size(), ", ".join(_dormono.map(func(d: Dorme) -> String:
 		return "%s fino a %s" % [d.nodi[0].name if is_instance_valid(d.nodi[0]) else &"?", Tempo.keys()[d.fino_a]]))]
 
 

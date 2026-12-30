@@ -1,7 +1,8 @@
 class_name OrdineSala
 extends Node3D
-## Ha riordinato (docs/visione/reparti/sala.md, interventi 6 e 8). Prima del blackout la sala è quella di sempre, una festa finita
-## male, con tutte le sue cartacce. Al blackout, quando sei di sotto, qualcuno mette in ordine: per terra nemmeno un foglio (una pila sola,
+## Ha riordinato (docs/visione/reparti/sala.md, interventi 6 e 8). Chi entra trova la sala di sempre, una festa finita male, con tutte le
+## sue cartacce; superata la vasca, nella piscina e dai bimbi ne resta una sì e una no: le altre se ne vanno mentre nessuno le guarda
+## (SalaDiPrima; dei fogli si occupa la flotta). Al blackout, quando sei di sotto, qualcuno mette in ordine: per terra nemmeno un foglio (una pila sola,
 ## pareggiata, con sopra una paperella perché non volino), la palma caduta in piedi, gli sdrai accatastati contro la porta
 ## da cui eri entrato e legati col cordone di velluto, con un fiocco. Niente si muove mai con te davanti: succede tutto nel buio del blackout, dalla sala pompe.
 ## Indietro: [member attivo] e [member piena] falsi.
@@ -66,6 +67,7 @@ var _t := 0.0
 func _ready() -> void:
 	if not attivo or not gioco:
 		return
+	_dimezza()
 	GameState.luci_cambiate.connect(_su_luci)
 	CodaSala.dopo(self, _su_luci.bind(GameState.luci))
 
@@ -85,6 +87,18 @@ func _dettagli(inizi: Array) -> Array[GeometryInstance3D]:
 			if n is GeometryInstance3D and inizi.any(func(i: String) -> bool: return String(n.name).begins_with(i)):
 				out.append(n)
 	return out
+
+
+func _dimezza() -> void:
+	for g in _dettagli(CARTACCE):
+		var mm := g as MultiMeshInstance3D
+		if mm == null or String(mm.name).begins_with("det_foglio_"):
+			continue
+		var tutte: Array = mm.get_meta(&"trasformazioni", []).duplicate()
+		for i in range(1, tutte.size(), 2):
+			var o: Vector3 = tutte[i].origin
+			if SalaDiPrima.oltre(o):
+				SalaDiPrima.scambia(AABB(o - Vector3.ONE * 0.15, Vector3.ONE * 0.3), SalaDiPrima.Tempo.PISCINA, SalaDiPrima.togli_copia.bind(mm, i, tutte[i]))
 
 
 # --- La flotta ---------------------------------------------------------------------------------
