@@ -3,13 +3,13 @@ extends Node
 ## abbassare le lampade nuove prima di toccarle. Gira uguale sulla 0.6.1 (lì c'è solo la variante «com»).
 ##
 ## Uso: ... -- res://tests/luce/bilancio.gd <cartella> zona=<nome> [viste=a,b] [varianti=com,com:0.5] [disegni=10]
-##   zona: interni, sala, buia (la sala dopo il blackout), tecnici, tecnici_buio, fiume, torre, tunnel. Le camere sono quelle degli
-##         scatti di sempre (com-era, 082); altre si scrivono: viste="x,y,z,mx,my,mz;…" (occhio e punto guardato).
+##   zona: interni, sala, buia (la sala dopo il blackout), tecnici, tecnici_buio, fiume, torre, tunnel, infermeria, pozze. Le camere
+##         sono quelle degli scatti di sempre (com-era, 082, manca); altre si scrivono: viste="x,y,z,mx,my,mz;…" (occhio e punto guardato).
 ##   varianti: «com» il gioco com'è; dopo i due punti il fattore di tutte le lampade; dopo la chiocciola il respiro della luna
 ##         (0-1), per esempio com:0.5@1. Un altro nome è una prova scritta in tests/luce/prove.json: {"zona": {"prova": {"nome del nodo
 ##         (con *), o luce@x,y,z la lampada più vicina": {"proprietà": valore, o "x0.5" per moltiplicare quello di adesso}}}}.
-##         «shader:nome» è un parametro del materiale.
-##   elenco=1: per ogni camera stampa le lampade accese che la toccano, e quante fanno ombra.
+##         «shader:nome» è un parametro del materiale; «nome/luci» sono le lampade dentro quel nodo.
+##   elenco=1: per ogni camera stampa le lampade accese che la toccano, e quante fanno ombra (senza schermo stampa solo quello).
 ## I file: <zona>_<vista>__<variante>.jpg (i due punti diventano x, la chiocciola r).
 
 const SALA := "res://scenes/sala_principale.tscn"
@@ -26,7 +26,13 @@ const CAMERE := {
 	"tecnici": {"camera": [Vector3(1.4, 0, 0.9), Vector3(20, 1.9, -0.4)], "pompe": [Vector3(40.5, 0, 3.2), Vector3(34, 1, -4.2)],
 			"vasca": [Vector3(39.6, 0, 3.1), Vector3(36, -0.2, 0.4)]},
 	"fiume": {}, "torre": {}, "tunnel": {},
+	"infermeria": {"stanza": [Vector3(1.6, 0.05, 3.0), Vector3(-0.6, 1.0, -2.0)], "lettino": [Vector3(1.2, 0, 0.6), Vector3(2.75, 0.7, 2.1)],
+			"lastre": [Vector3(0.5, 0, -1.2), Vector3(0.5, 1.4, -3.2)]},
+	"pozze": {"ingresso": [Vector3(0, 0, 3.4), Vector3(0, 0.2, -2)], "angolo": [Vector3(-3.4, 0, 3.4), Vector3(2, 0, -2)],
+			"fondo": [Vector3(3.4, 0, -3.4), Vector3(-2, 0, 2)]},
 }
+## Le stanze che si caricano da sole, dopo il blackout, col giocatore vero fermo dentro (come scatti_veri.gd).
+const DA_SOLE := {"infermeria": "res://scenes/risalita/infermeria.tscn", "pozze": "res://scenes/risalita/stanza_pozze.tscn"}
 
 var o := {}
 var cartella := ""
@@ -73,6 +79,10 @@ func _run() -> void:
 				await get_tree().process_frame
 			_vai(viste[nome])
 			_fermi()
+			if o.has("elenco"):
+				_elenco(nome)
+			if DisplayServer.get_name() == "headless":      # (senza schermo: solo l'elenco delle lampade)
+				continue
 			RenderingServer.render_loop_enabled = true
 			for i in int(o.get("disegni", "10")):
 				await RenderingServer.frame_post_draw
@@ -80,8 +90,6 @@ func _run() -> void:
 			RenderingServer.render_loop_enabled = false
 			var file := "%s_%s__%s.jpg" % [zona, nome, v.replace(":", "x").replace("@", "r")]
 			img.save_jpg(cartella.path_join(file), 0.92)
-			if o.has("elenco"):
-				_elenco(nome)
 			print("salvato ", file, "  ", Time.get_ticks_msec() / 1000, " s")
 	get_tree().quit()
 
@@ -122,7 +130,12 @@ func _rimetti() -> void:
 
 
 func _metti(chi: String, che: Dictionary) -> void:
-	var trovati := get_tree().root.find_children(chi, "", true, false)
+	var trovati := get_tree().root.find_children(chi.trim_suffix("/luci"), "", true, false)
+	if chi.ends_with("/luci"):      # (le lampade dentro i nodi trovati)
+		var dentro: Array[Node] = []
+		for n in trovati:
+			dentro.append_array(n.find_children("*", "Light3D", true, false))
+		trovati = dentro
 	if chi.begins_with("luce@"):      # (la lampada più vicina a un punto: molte non hanno un nome)
 		var q := chi.trim_prefix("luce@").split_floats(",")
 		trovati = _luci(Vector3(q[0], q[1], q[2]), 1.5).slice(0, 1)
@@ -136,6 +149,8 @@ func _metti(chi: String, che: Dictionary) -> void:
 			if shader:
 				via = k.trim_prefix("shader:")
 				o_ = n.get(&"material_override") if n.get(&"material_override") else n.get(&"material")
+			if not shader and not via in o_:
+				continue      # (un altro nodo con lo stesso nome)
 			var prima: Variant = (o_ as ShaderMaterial).get_shader_parameter(via) if shader else o_.get(via)
 			_prima.append([o_, via, prima, shader])
 			var v: Variant = che[k]
@@ -228,6 +243,9 @@ func _fermi() -> void:
 		if (n as Neon).modalita == Neon.Modalita.SFARFALLA:
 			(n as Neon).modalita = Neon.Modalita.STABILE
 			(n as Neon).livello = 1.0
+	for n in get_tree().root.find_children("*", "LuceEmergenza", true, false):      # (quelle che pulsano, piene)
+		if (n as LuceEmergenza).modalita == LuceEmergenza.Modalita.PULSANTE:
+			(n as LuceEmergenza).modalita = LuceEmergenza.Modalita.FISSA
 
 
 # --- le stanze ----------------------------------------------------------------------------------
@@ -265,6 +283,24 @@ func _carica(zona: String) -> void:
 			p = ps.giocatore
 			p.process_mode = Node.PROCESS_MODE_DISABLED
 			_camera()
+		"infermeria", "pozze":
+			livello = Node3D.new()
+			get_tree().root.add_child(livello)
+			get_tree().current_scene = livello
+			var we := WorldEnvironment.new()
+			we.environment = (load("res://addons/grafica/sala/ambiente_sala.tres") as Environment).duplicate()
+			we.environment.background_mode = Environment.BG_COLOR
+			we.environment.background_color = Color.BLACK
+			we.camera_attributes = load("res://addons/grafica/sala/attributi_camera_sala.tres")
+			livello.add_child(we)
+			GameState.luci = GameState.Luci.BLACKOUT
+			p = (load("res://scenes/player/player.tscn") as PackedScene).instantiate()
+			livello.add_child(p)
+			p.process_mode = Node.PROCESS_MODE_DISABLED
+			p.stand_eye_height = 1.6
+			_senza_mano()
+			livello.add_child((load(DA_SOLE[zona]) as PackedScene).instantiate())
+			await _fotogrammi(200)
 		"fiume", "torre", "tunnel":
 			var we := WorldEnvironment.new()
 			we.environment = (load("res://addons/grafica/sala/ambiente_sala.tres") as Environment).duplicate()
@@ -300,9 +336,15 @@ func _giocatore(aspetta: bool) -> void:
 		if p.input_enabled:
 			break
 		await get_tree().process_frame
-	var hud := p.get_node_or_null(^"HUD")
-	if hud:
-		hud.visible = false
+	_senza_mano()
+
+
+## (la mano davanti alla camera, finché c'è)
+func _senza_mano() -> void:
+	for via: NodePath in [^"HUD", ^"Head/Camera3D/Corpo"]:
+		var n := p.get_node_or_null(via)
+		if n:
+			n.set(&"visible", false)
 
 
 func _fotogrammi(n: int) -> void:

@@ -1,7 +1,7 @@
 extends Node
 ## Scatto rapido della luce: una zona da sola, col renderer vero, il giocatore nel punto (così la nebbia viola c'è), le
 ## luci del risveglio in scena, in più stati e preset. Le viste stanno in docs/luce/cartoline.json, o si scrivono a mano.
-## Uso (dalla radice; circa 1 minuto di caricamento e 10-20 s a vista; poi si misura con tools/luce/misura_luce.py):
+## Uso (dalla radice; circa 1 minuto di caricamento e 10-20 s a vista; poi si misura con tools/luce/misura.py):
 ##   tools/luce/scatti_luce.sh zona=tecnici cartella=/tmp/prova viste=tutte stati=viva,morta
 ##   tools/luce/scatti_luce.sh scena=res://scenes/mia_zona.tscn cartella=/tmp/prova viste="0,1.6,5,0,-5;2,1.6,1,90,0"
 ## zona: interni, sala, acquari (la sala con l'enigma), tecnici, risalita, torre, inseguimento, sottomarino, deposito; oppure scena=<percorso .tscn>.
@@ -9,7 +9,7 @@ extends Node
 ##   (yaw 0 guarda verso -z, gradi).
 ## stati: viva (nella sala la luna al colmo del respiro), calma (fra un respiro e l'altro), morta (dopo il risveglio), respiro (la cupola della sala accesa del suo rosa), lampo (la tempesta ferma al colmo), lei (la sua luce nel punto "lei" della vista),
 ##   riempimento (tutte le luci spente: deve bocciare). preset: basso, medio, alto (di serie), ultra; più d'uno con la virgola.
-## modo: nuova (di serie), ieri (RegiaLuce spenta), o tutte e due. fermi=N: fotogrammi di attesa per vista
+## modo: (non cambia più niente: l'immagine è sempre quella di prima). fermi=N: fotogrammi di attesa per vista
 ## (14, non disegnati); disegni=N: quelli disegnati (6).
 ## banco=<cartella>: la zona resta carica e si provano le luci dal vivo (vedi _banco).
 ## I file: <vista>_<stato>[_<preset>][_ieri].jpg
@@ -86,7 +86,6 @@ func _run() -> void:
 	for pr in preset:
 		Grafica.applica_preset(pr)
 		for modo in String(o.get("modo", "nuova")).split(",", false):
-			RegiaLuce.attiva = modo != "ieri"
 			for st in (stati if stati.size() > 0 else PackedStringArray(["viva", "morta", "lampo", "lei"])):
 				for nome in viste:
 					var v: Dictionary = viste[nome]
@@ -117,7 +116,7 @@ func scatta(nome: String, v: Dictionary, st: String, pr := "alto", modo := "nuov
 	RenderingServer.render_loop_enabled = false
 	var file := "%s_%s%s%s.jpg" % [nome, st, "" if pr == "alto" else "_" + pr, "_ieri" if modo == "ieri" else ""]
 	get_viewport().get_texture().get_image().save_jpg(cartella.path_join(file), 0.92)
-	print("salvato ", file, "  ", Time.get_ticks_msec() / 1000, " s  zona luce «", RegiaLuce.zona, "» ", RegiaLuce.stato)
+	print("salvato ", file, "  ", Time.get_ticks_msec() / 1000, " s")
 
 
 ## Il banco: la zona resta carica (caricarla è la parte lunga) e si provano le luci dal vivo. Ogni volta che compare
