@@ -1531,21 +1531,11 @@ func _finale() -> void:
 	Input.action_release(&"interact")
 	check(not fasi.is_empty(), "il volantino gira e lei sbatte sull'oblo'")
 	var t0 := 0.0
-	var sdraiato := false
-	while not bool(level.get(&"demo_finished")) and t0 < 400.0:
+	while not bool(level.get(&"demo_finished")) and t0 < 120.0:
 		await get_tree().physics_frame
 		t0 += 1.0 / 60.0
-		var c: Variant = t._culla if &"_culla" in t else null
-		if c == null and t.partitura:
-			c = t.partitura.culla
-		if c and is_instance_valid(c) and not sdraiato and c._uso and c._uso.enabled and p and p.input_enabled:
-			sdraiato = true
-			await s.passi(60)
-			var uso: Node3D = c._uso
-			await s.cammina(uso.global_position, 8.0, 1.2)
-			check(await s.usa(uso, func() -> bool: return c == null or not is_instance_valid(c) or c._usato, 4), "ci si sdraia nella barca con E")
 	check(bool(level.get(&"demo_finished")), "il finale arriva in fondo in %.0f s %s" % [t0, fasi])
-	check(sdraiato, "il giocatore si sdraia lui")
+	check("porge" in fasi and "foglio" in fasi, "i bambini ti aspettano, e quello col cubo ti dà il foglio")
 	check(await s.finche(func() -> bool: return level.get(&"riepilogo") != null, 20.0), "dopo la scritta c'e' il riepilogo")
 	for i in 8:
 		await s.passi(90)

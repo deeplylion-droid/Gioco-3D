@@ -492,11 +492,12 @@ func _attacco() -> void:
 		await get_tree().physics_frame
 		t += 1.0 / 60.0
 	prova("lo prende dopo l'avviso intero (%.1f s)" % t, GameState.is_dying and t > 5.5 and t < 8.5)
-	prova("la morte è quella in scena", v.morte.attiva)
-	await attendi(1.6)
+	var chi := get_tree().get_first_node_in_group(&"medusa_che_prende") as Node3D
+	prova("la presa è quella di sempre", GameState.last_death_cause == &"medusa" and chi != null and chi.has_method(&"get_eye_position"))
+	await attendi(0.8)
 	var dir := -p.camera.global_basis.z
-	var verso := (v.to_global(Vector3(0, 1.6, 19.5)) - p.camera.global_position).normalized()
-	prova("la camera guarda la platea (%.2f)" % dir.dot(verso), dir.dot(verso) > 0.95)
+	var verso: Vector3 = (Vector3(chi.call(&"get_eye_position")) - p.camera.global_position).normalized() if chi else -dir
+	prova("la camera va davanti al suo viso (%.2f)" % dir.dot(verso), dir.dot(verso) > 0.8)
 	_basta_morte()
 
 

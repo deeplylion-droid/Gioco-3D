@@ -49,9 +49,11 @@ func _eventi() -> void:
 	var ci := {}
 	for n in get_tree().get_nodes_in_group(&"punto_regista"):
 		ci[(n as PuntoRegista).evento] = int(ci.get((n as PuntoRegista).evento, 0)) + 1
-	var attesi := [&"stanzino_fischietto", &"stanzino_radio", &"spogliatoi_annusa", &"spogliatoi_doccia", &"spogliatoi_armadietto", &"spogliatoi_grata",
-			&"lavapiedi_neon", &"sala_pallone", &"sala_orsacchiotto", &"sala_sigla", &"sala_secchio", &"sala_onda_cupola", &"sala_vasca_respira",
-			&"piscina_mano", &"onde_pala", &"onde_corre_nel_tubo", &"sala_pompe_bolle"]
+	# (dallo stanzino, dal lava-piedi e dagli spogliatoi, che sono tornati com'erano, non parte niente; e la sala appena entri è quella di sempre)
+	var attesi := [&"spogliatoi_annusa", &"sala_orsacchiotto", &"sala_secchio", &"sala_vasca_respira", &"onde_pala", &"onde_corre_nel_tubo", &"sala_pompe_bolle"]
+	var troppi := ci.keys().filter(func(e: StringName) -> bool:
+		return (String(e).begins_with("stanzino_") or String(e).begins_with("lavapiedi_") or String(e).begins_with("spogliatoi_")) and not e in attesi)
+	check(troppi.is_empty(), "le stanze di prima tacciono %s" % [troppi if not troppi.is_empty() else ""])
 	var mancano := attesi.filter(func(e): return not ci.has(e))
 	check(mancano.is_empty(), "%d eventi al loro posto %s" % [ci.size(), mancano if not mancano.is_empty() else ""])
 	var fuori := ci.keys().filter(func(e): return not Regista.catalogo.has(e))
@@ -62,28 +64,8 @@ func _eventi() -> void:
 			await _passi(6)
 			# (la posa dell'orso vuole che non lo si guardi: prova() dà le spalle)
 			check(ok, "%s parte" % e)
-	await _passi(420)
+	await _passi(120)
 	Regista.azzera()
-	# un pallone vero: rotola e si ferma a due passi, appoggiato
-	var palla: Node3D = null
-	for n in sala.find_children("ogg_pallone_spiaggia_*", "MeshInstance3D", true, false):
-		for k in 12:
-			var x := (n as Node3D).global_position + Vector3(4.6, 0.05, 0.0).rotated(Vector3.UP, TAU * k / 12.0)
-			g.teleport(x, 0.0)
-			await _passi(2)
-			if absf(g.global_position.y - x.y) < 0.1 and (n as Node3D).global_position.y > -0.05 and regia._strada_del_pallone(n as Node3D) != Vector3.INF:
-				palla = n as Node3D
-				break
-		if palla:
-			break
-	check(palla != null, "c'è un pallone che può rotolare")
-	regia._rotola(palla)
-	await _passi(290)
-	var d := Vector2(palla.global_position.x - g.global_position.x, palla.global_position.z - g.global_position.z).length()
-	# (il riquadro di una palla girata è più grande della palla: si guardano il centro e il raggio della mesh)
-	var box := (palla as MeshInstance3D).get_aabb()
-	var sotto := (palla.global_transform * box.get_center()).y - box.size.y * 0.5 * palla.global_basis.y.length()
-	check(d > 1.5 and d < 2.4 and absf(sotto) < 0.05, "il pallone si ferma a %.1f m, a terra (%.3f)" % [d, sotto])
 
 
 func _girata() -> void:
