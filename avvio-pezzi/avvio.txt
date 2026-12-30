@@ -1,0 +1,114 @@
+   37.62 s  i file della sala, uno alla volta: 37618 ms
+   37.62 s          9676 ms  res://assets/ambiente/sala/sala_architettura.glb
+   37.62 s          4520 ms  res://scenes/interni/interni.tscn
+   37.62 s          4327 ms  res://scenes/sala/enigma_acquari.tscn
+   37.62 s          2675 ms  res://scripts/game/sala_principale.gd
+   37.62 s          2304 ms  res://assets/ambiente/dettagli/gltf/detriti.gltf
+   37.62 s          2210 ms  res://scenes/risalita/risalita.tscn
+   37.62 s          1989 ms  res://assets/ambiente/dettagli/gltf/lampade.gltf
+   37.62 s          1888 ms  res://assets/ambiente/dettagli/gltf/cartelli.gltf
+   37.62 s          1805 ms  res://assets/ambiente/sala/sala_piscina.glb
+   37.62 s          1426 ms  res://assets/ambiente/dettagli/gltf/organico.gltf
+   37.62 s          1189 ms  res://scenes/tecnici/tecnici.tscn
+   37.62 s           791 ms  res://scenes/sala/luci_sala.tscn
+   37.62 s           679 ms  res://scripts/game/enigma_giocattoli.gd
+   37.62 s           353 ms  res://scripts/game/lei_sbuca.gd
+   37.62 s           201 ms  res://scripts/tecnici/risveglio_sala_pompe.gd
+   37.62 s           180 ms  res://scripts/game/piscina_onde.gd
+   37.62 s           130 ms  res://scripts/game/lei_sala_al_buio.gd
+   37.62 s           126 ms  res://assets/ambiente/sala/sala_area_bimbi.glb
+   37.62 s           123 ms  res://assets/ambiente/sala/sala_oggetti.glb
+   37.62 s            93 ms  res://assets/ambiente/sala/sala_vasca_centrale.glb
+   37.62 s            84 ms  res://scripts/tecnici/monitor_crt.gd
+   37.62 s            69 ms  res://scripts/environment/mascotte_sala.gd
+   37.62 s            66 ms  res://scripts/tecnici/luci_risveglio.gd
+   37.62 s            61 ms  res://scripts/tecnici/paratia.gd
+   37.62 s            58 ms  res://scripts/tecnici/serranda_magazzino.gd
+   37.62 s            57 ms  res://scripts/tecnici/porta_maniglione.gd
+   37.62 s            52 ms  res://scripts/game/luce_portellone.gd
+   37.62 s            49 ms  res://scripts/game/ritorno_al_buio.gd
+   37.62 s            48 ms  res://scripts/mechanisms/portone_torre.gd
+   37.62 s            33 ms  res://scripts/environment/kid_sighting.gd
+   37.65 s  la scena: 30 ms
+   40.49 s  instantiate: 2841 ms
+   88.06 s  in scena (_enter_tree e _ready di tutti): 47550 ms
+   88.06 s         15736 ms  Interni/Gioco/RisveglioSqualo
+   88.06 s          9102 ms  Vasca/Medusa
+   88.06 s          6726 ms  Tecnici
+   88.06 s          4804 ms  Interni
+   88.06 s          3233 ms  Mascotte
+   88.06 s          2827 ms  Player/Head/Camera3D/EffettoSottacqua
+   88.06 s          2773 ms  Gioco/LeiSbuca
+   88.06 s           827 ms  .
+   88.06 s           616 ms  Risalita
+   88.06 s           208 ms  Vasca/AcquaVascaCentrale
+   88.06 s           173 ms  Sala/Dettagli
+   88.06 s           137 ms  Piscina/EnigmaGiocattoli
+   88.06 s            89 ms  Tecnici/Logica/SalaPompe/Monitor
+   88.06 s            51 ms  Player
+   88.06 s            47 ms  Piscina/SvuotaPiscina
+   88.06 s            34 ms  Gioco/EnigmaAcquari
+   88.06 s            19 ms  Scarabocchi
+   88.06 s            16 ms  Gioco/EnigmaAcquari/AcquarioBlu/Acqua
+   88.06 s            14 ms  Piscina/AcquaPozza
+   88.06 s            13 ms  Vasche/AcquaVascaBimbi2
+   88.06 s            13 ms  Vasche/AcquaVascaArrivo
+   88.06 s            10 ms  Piscina/LucePortellone
+   88.06 s             9 ms  Tecnici/Logica/LettoreTessera/Aspetto
+   88.06 s             6 ms  Vasche/AcquaVascaBimbi1
+   88.06 s             6 ms  Gioco/LeiSbuca/MedusaFossa
+   88.06 s             6 ms  Tecnici/Acqua/AcquaVascaRaccolta
+   88.06 s             6 ms  Player/HUD
+   88.06 s             5 ms  Gioco/EnigmaAcquari/AcquarioGiallo/Vetro
+   88.06 s             4 ms  Tecnici/StoriaD2
+   88.06 s             4 ms  Interni/Acqua/AcquaLavapiedi
+   88.06 s             3 ms  Gioco/EnigmaAcquari/AcquarioMisto/Acqua
+   88.06 s             2 ms  Gioco/EnigmaAcquari/AcquarioGiallo/Acqua
+   88.06 s             2 ms  Interni/Polaroid/Polaroid01
+   88.06 s             2 ms  Tecnici/Logica/SalaPompe/Risveglio
+   88.06 s             2 ms  Interni/Polaroid/Polaroid03
+   88.06 s             2 ms  Interni/StoriaD1
+   88.06 s             2 ms  Interni/Polaroid/Polaroid02
+   88.06 s             1 ms  Tecnici/Logica/SerrandaMagazzino
+   88.06 s             1 ms  Gioco/EnigmaAcquari/AcquarioMisto/Vetro
+   88.06 s             1 ms  Tecnici/Acqua/VascaRaccolta
+  362.09 s    fotogramma 0: 274019 ms
+  469.16 s    fotogramma 1: 107069 ms
+  535.80 s    fotogramma 2: 66642 ms
+  539.97 s    fotogramma 3: 4174 ms
+  556.29 s    fotogramma 4: 16314 ms
+  562.20 s    fotogramma 5: 5916 ms
+  599.95 s    fotogramma 6: 37742 ms
+  605.68 s    fotogramma 7: 5734 ms
+  656.64 s    fotogramma 8: 50965 ms
+  678.07 s    fotogramma 9: 21421 ms
+  699.64 s    fotogramma 10: 21580 ms
+  704.38 s    fotogramma 11: 4740 ms
+  707.11 s    fotogramma 12: 2729 ms
+  711.02 s    fotogramma 13: 3907 ms
+  713.75 s    fotogramma 14: 2725 ms
+  719.46 s    fotogramma 15: 5716 ms
+  723.17 s    fotogramma 16: 3714 ms
+  773.22 s    fotogramma 17: 50046 ms
+  776.58 s    fotogramma 18: 3360 ms
+  787.85 s    fotogramma 19: 11270 ms
+  792.72 s    fotogramma 20: 4872 ms
+  795.18 s    fotogramma 21: 2461 ms
+  801.68 s    fotogramma 22: 6500 ms
+  805.41 s    fotogramma 23: 3730 ms
+  808.20 s    fotogramma 24: 2786 ms
+  817.18 s    fotogramma 25: 8982 ms
+  821.79 s    fotogramma 26: 4606 ms
+  824.32 s    fotogramma 27: 2533 ms
+  830.18 s    fotogramma 28: 5865 ms
+  832.42 s    fotogramma 29: 2231 ms
+  835.31 s    fotogramma 30: 2890 ms
+  838.83 s    fotogramma 31: 3520 ms
+  841.92 s    fotogramma 32: 3091 ms
+  849.22 s    fotogramma 33: 7302 ms
+  853.87 s    fotogramma 34: 4650 ms
+  858.25 s    fotogramma 35: 4375 ms
+  862.62 s    fotogramma 36: 4374 ms
+  865.86 s    fotogramma 37: 3242 ms
+  868.98 s    fotogramma 38: 3118 ms
+  885.37 s    fotogramma 39: 16389 ms
