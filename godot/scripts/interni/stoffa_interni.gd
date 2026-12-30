@@ -4,8 +4,8 @@ extends Node3D
 ## intervento 5 e sezione 4). Qui stanno gli scambi: niente si muove mai sotto gli occhi.
 ## - il mucchio di asciugamani sotto il neon non c'è più, e nel fascio dell'oblò c'è un cigno (mentre giri il volantino);
 ## - lui, nel letto, ha la testa girata verso la porta (quando te ne vai);
-## - il guardiano del gabbiotto, passato il tornello, guarda te;
-## - la figura di spugna sul tavolo della biancheria adesso ha una mano (quando sei nelle docce).
+## - la figura di spugna sul tavolo della biancheria adesso ha una mano (quando esci di lì).
+## Le cabine arrivano dopo, quando si apre la porta stagna ([method aggiungi_cabine]).
 
 signal scambiato(nome: StringName)
 
@@ -22,11 +22,9 @@ var _cigno: Node3D
 var _testa: Node3D
 var _testa_riposo: Transform3D
 var _mano: Node3D
-var _guardiano: Node3D
-var _guardiano_riposo: Transform3D
-var _oltre_tornello := false
 var _mucchio_corpo: StaticBody3D
 var _vicino_al_letto := false
+var _in_biancheria := false
 var _t := 0.0
 
 
@@ -34,20 +32,24 @@ func prepara(ambienti: Node3D) -> void:
 	_r = ambienti
 	_mucchio = ambienti.find_child("asciugamano_corridoio", true, false) as Node3D
 	_cigno = ambienti.find_child("cigno", true, false) as Node3D
-	_testa = ambienti.find_child("testa_lui", true, false) as Node3D
-	_mano = ambienti.find_child("figura_mano", true, false) as Node3D
-	_guardiano = ambienti.find_child("guardiano_testa", true, false) as Node3D
-	if _guardiano:
-		_guardiano_riposo = _guardiano.transform
-	if _testa:
-		_testa_riposo = _testa.transform
 	if _cigno:
 		_cigno.visible = false
-	if _mano:
-		_mano.visible = false
 	if _mucchio is MeshInstance3D:
 		_mucchio_corpo = _corpo(_mucchio as MeshInstance3D)
 	add_to_group(&"persist")
+
+
+## Le cabine sono arrivate: quello che lì è già cambiato (una ripartenza) si rimette com'era.
+func aggiungi_cabine(cabine: Node3D) -> void:
+	_testa = cabine.find_child("testa_lui", true, false) as Node3D
+	_mano = cabine.find_child("figura_mano", true, false) as Node3D
+	if _testa:
+		_testa_riposo = _testa.transform
+	if _mano:
+		_mano.visible = false
+	for nome in [&"testa", &"mano"]:
+		if fatti.has(nome):
+			_applica(nome)
 
 
 func _corpo(m: MeshInstance3D) -> StaticBody3D:
@@ -97,10 +99,6 @@ func _applica(nome: StringName) -> void:
 		&"testa":
 			if _testa:
 				_testa.transform = _testa_riposo * Transform3D(Basis(_testa_riposo.basis.inverse() * Vector3.RIGHT, deg_to_rad(TESTA_GIRATA)), Vector3.ZERO)
-		&"guardiano":
-			if _guardiano:
-				# dal tornello alla strada verso la saracinesca: gira la testa a nord-ovest
-				_guardiano.transform = Transform3D(Basis(Vector3.UP, deg_to_rad(-52.0)) * _guardiano_riposo.basis, _guardiano_riposo.origin)
 		&"mano":
 			if _mano:
 				_mano.visible = true
@@ -121,12 +119,11 @@ func _physics_process(delta: float) -> void:
 		elif _vicino_al_letto and q.x < 0.75 and not VistaInterni.vede(p, _testa.global_position, 0.3):
 			_fai(&"testa")
 	if _mano and not fatti.has(&"mano"):
-		if q.x > 3.6 and q.z < -11.0 and not VistaInterni.vede(p, _mano.global_position, 0.5):
+		# l'ha vista da vicino, esce nel corridoio delle cabine e non la guarda
+		if q.x > 0.4 and q.x < 2.8 and q.z < -11.3:
+			_in_biancheria = true
+		elif _in_biancheria and q.x < -0.3 and not VistaInterni.vede(p, _mano.global_position, 0.5):
 			_fai(&"mano")
-
-	if _guardiano and not fatti.has(&"guardiano") and q.z < -17.2 and q.z > -20.4 and q.x > 8.6 and q.x < 10.8:
-		if not VistaInterni.vede(p, _guardiano.global_position, 0.35):
-			_fai(&"guardiano")
 
 
 func save_state() -> Dictionary:

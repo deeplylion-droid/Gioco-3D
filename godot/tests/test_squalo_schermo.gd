@@ -33,13 +33,6 @@ func _velo() -> float:
 	return Dissolvenza.di(get_tree()).opacita() if Dissolvenza.presente(get_tree()) else 0.0
 
 
-func _conta_goccia(s: RisveglioSqualo, conto: Dictionary) -> void:
-	var goccia := s.get(&"_goccia") as ColorRect
-	if goccia and goccia.is_visible_in_tree() and not bool(s.get(&"_goccia_disegnata")):
-		conto["disegnata"] += 1
-		conto["a_vista"] = conto["a_vista"] or s.goccia_visibile()
-
-
 func _run() -> void:
 	var a := OS.get_cmdline_user_args()
 	var nuovo := not (a.size() > 1 and a[1] == "provato")
@@ -60,8 +53,6 @@ func _run() -> void:
 	var s: RisveglioSqualo = null
 	var prova_vista := false
 	var fino := Time.get_ticks_msec() + 600000
-	# (disegnata: i fotogrammi in cui la goccia di bava si disegna trasparente; a vista: se in uno di quelli si vedeva)
-	var conto := {"disegnata": 0, "a_vista": false}
 	while Time.get_ticks_msec() < fino:
 		await get_tree().process_frame
 		if QualitaAutomatica.in_corso(get_tree()):
@@ -69,26 +60,14 @@ func _run() -> void:
 		var sc := get_tree().current_scene
 		if sc and String(sc.name) != "Caricamento":
 			s = sc.find_child("RisveglioSqualo", true, false) as RisveglioSqualo
-			if s:
-				# (dalla 0.8.0 la sala entra a pezzi a schermo nero: la goccia può disegnarsi tutta lì, prima che la scena parta)
-				_conta_goccia(s, conto)
-				if s.in_corso():
-					break
+			if s and s.in_corso():
+				break
 	check(s != null and s.in_corso(), "nella sala la scena dello squalo è avviata")
 	if s == null:
 		_fine()
 		return
-	# la goccia di bava: all'inizio si disegna trasparente per qualche fotogramma anche se la scena è già partita, così la
-	# sua pipeline 2D è pronta prima che compaia (sonda di grafica-2, 0.3.24: la scena la nascondeva al primo fotogramma,
-	# e la pipeline si compilava quando compariva); poi resta nascosta fino al suo momento
-	for i in RisveglioSqualo.FOTOGRAMMI_GOCCIA + 5:
-		await get_tree().process_frame
-		_conta_goccia(s, conto)
-	check(int(conto["disegnata"]) > 0 and not conto["a_vista"],
-		"la goccia si disegna trasparente all'inizio della scena per %d fotogrammi (pipeline pronta), senza vedersi" % conto["disegnata"])
-	var goccia := s.get(&"_goccia") as ColorRect
-	check(goccia != null and not goccia.is_visible_in_tree() and bool(s.get(&"_goccia_disegnata")),
-		"poi la goccia resta nascosta fino al suo momento")
+	# la goccia di bava sullo schermo non c'è più (l'autore, 26 dicembre)
+	check(s.find_children("*", "CanvasLayer", true, false).is_empty(), "nessuna goccia sullo schermo")
 	var audio := get_node_or_null(^"/root/Audio")
 	var lampo0 := float((s.tempi.get("lampi", [[0.55, 0.16]]) as Array)[0][0])
 	var attesa_vista := false
