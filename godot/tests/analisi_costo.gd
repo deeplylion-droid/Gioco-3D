@@ -3,6 +3,7 @@ extends Node
 ## degli stessi scatti di misura_costo.gd) prende quello che il motore disegnerebbe, cioè le scatole dentro l'inquadratura col
 ## livello di dettaglio che sceglierebbe lui, e scrive per gruppo e per oggetto triangoli e superfici; per ogni luce con l'ombra i
 ## triangoli che ridisegna quando la rifà. Non conosce i muri: quello che c'è dietro un muro il motore lo disegna, e qui si vede.
+## Alla fine il tempo dei _process e _physics_process, per script (µs a fotogramma): sulla macchina delle prove, vale per confronto.
 ## Uso: prova.sh <squadra> <nome> 240 --fps 60 analisi_costo.gd <zona> [cartella] [quanti]
 ##   zone: interni, sala, buia, tecnici, infermeria, fiume, pozze, torre, condotte, tunnel. Scrive <cartella>/analisi_<zona>.json.
 
@@ -39,6 +40,7 @@ func _run() -> void:
 		out[nome] = _vista(viste[nome])
 		_scrivi(nome, out[nome])
 	out["_scena"] = _scena()
+	out["_script"] = await _tempi(viste)
 	DirAccess.make_dir_recursive_absolute(cartella)
 	var f := FileAccess.open(cartella.path_join("analisi_%s.json" % zona), FileAccess.WRITE)
 	f.store_string(JSON.stringify(out, "\t", false))
@@ -325,4 +327,64 @@ func _scena() -> Dictionary:
 	print("\n=== %s, tutta la scena: %d geometrie, %d superfici, %d luci (%d con ombra). Senza livelli di dettaglio:" % [zona, d["geometrie"], d["superfici"], d["luci"], d["luci_ombra"]])
 	for q: Array in (d["senza_livelli"] as Array).slice(0, 25):
 		print("    %8d tri  %s" % q)
+	return d
+
+
+## Quanto lavora ogni script a ogni fotogramma: i nodi si fermano e si chiamano a mano, cronometrati, per qualche fotogramma.
+func _tempi(viste: Dictionary) -> Dictionary:
+	var p := GameState.player
+	if p and is_instance_valid(p) and not viste.is_empty():
+		var q: Array = viste.values()[0]
+		p.teleport((q[0] as Vector3) - Vector3.UP * 1.7, 0.0, 0.0)
+		p.look_at_point(q[1])
+	var tutto := [0.0, 0.0]
+	for i in 60:
+		await get_tree().process_frame
+		if i >= 30:
+			tutto[0] += Performance.get_monitor(Performance.TIME_PROCESS) * 1e6 / 30.0
+			tutto[1] += Performance.get_monitor(Performance.TIME_PHYSICS_PROCESS) * 1e6 / 30.0
+	var d := {"processo_us": roundi(tutto[0]), "fisica_us": roundi(tutto[1]), "process": {}, "physics": {}}
+	for fase: String in ["process", "physics"]:
+		var nodi: Array[Node] = []
+		for n in get_tree().root.find_children("*", "", true, false):
+			if n != self and n.get_script() and n.can_process() and (n.is_processing() if fase == "process" else n.is_physics_processing()):
+				nodi.append(n)
+		for n in nodi:
+			n.call(StringName("set_%s" % {"process": "process", "physics": "physics_process"}[fase]), false)
+		var conta := {}
+		for giro in 12:
+			await (get_tree().process_frame if fase == "process" else get_tree().physics_frame)
+			for n in nodi:
+				if not is_instance_valid(n) or not n.is_inside_tree():
+					continue
+				var k: String = (n.get_script() as Script).resource_path.get_file()
+				var t := Time.get_ticks_usec()
+				if fase == "process":
+					n._process(1.0 / 60.0)
+				else:
+					n._physics_process(1.0 / 60.0)
+				var dt := Time.get_ticks_usec() - t
+				if giro >= 2:
+					if not conta.has(k):
+						conta[k] = [0.0, 0]
+					conta[k][0] += dt / 10.0
+					conta[k][1] += int(giro == 2)
+		for n in nodi:
+			if is_instance_valid(n):
+				n.call(StringName("set_%s" % {"process": "process", "physics": "physics_process"}[fase]), true)
+		if fase == "process":
+			var t := Time.get_ticks_usec()
+			for i in 10:
+				LuciBianche.applica()
+				LuciBianche.ripristina()
+			conta["luci_bianche.gd (prima e dopo il disegno)"] = [(Time.get_ticks_usec() - t) / 10.0, 1]
+		var nomi: Array = conta.keys()
+		nomi.sort_custom(func(x: String, y: String) -> bool: return conta[x][0] > conta[y][0])
+		var somma := 0.0
+		for k: String in nomi:
+			somma += conta[k][0]
+			d[fase][k] = [roundi(conta[k][0]), conta[k][1]]
+		print("\n=== %s, %s: motore %d us, script a mano %d us" % [zona, fase, d["processo_us" if fase == "process" else "fisica_us"], somma])
+		for k: String in nomi.slice(0, 22):
+			print("    %7.0f us  %3d nodi  %s" % [conta[k][0], conta[k][1], k])
 	return d
