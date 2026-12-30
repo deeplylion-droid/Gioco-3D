@@ -92,9 +92,6 @@ func _prepara() -> void:
 		return
 	_zona = _aabb(ambienti).grow(0.5)
 	_crea_ambiente()
-	var z := ZonaLuce.nuova(&"tecnici", _zona)
-	add_child(z)
-	z.global_transform = Transform3D.IDENTITY
 	_prepara_neon(ambienti)
 	_prepara_emergenza(ambienti)
 	_prepara_quadri(ambienti)

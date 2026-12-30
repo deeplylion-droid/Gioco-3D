@@ -115,7 +115,6 @@ func _prepara() -> void:
 
 func _prepara_luci() -> void:
 	_imposta_ambiente()
-	add_child(ZonaLuce.nuova(&"sala", AABB(sala_centro - sala_dimensioni * 0.5, sala_dimensioni)))
 	_regola_luci(_sala)
 	_prepara_ritratto()
 
