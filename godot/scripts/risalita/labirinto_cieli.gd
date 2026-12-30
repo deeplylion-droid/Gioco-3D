@@ -57,8 +57,11 @@ const SOLI := [Vector2(0.5, 0.80), Vector2(0.5, 0.20), Vector2(0.5, 0.72), Vecto
 const NOMI := ["alba", "mezzogiorno", "tramonto", "notte"]
 const DIR := "res://assets/fiume_stupore/cieli/"
 ## Le luci delle quattro ore: dove (cella e scarto), colore, forza. Appese al soffitto del capannone, senza ombre: quelle le fa lei.
-const LUCI := [[Vector3(-34.5, 3.6, -9.4), Color(1.0, 0.72, 0.62), 1.5], [Vector3(-34.5, 3.6, -16.4), Color(0.86, 0.95, 1.0), 1.4],
-		[Vector3(-32.5, 3.4, -19.5), Color(1.0, 0.55, 0.26), 1.9], [Vector3(-34.6, 3.6, -26.4), Color(0.42, 0.52, 1.0), 3.0]]
+## Mezzogiorno e tramonto sono bianco-calde: si disegnano al 40%.
+const LUCI := [[Vector3(-34.5, 3.6, -9.4), Color(1.0, 0.72, 0.62), 0.8], [Vector3(-34.5, 3.6, -16.4), Color(0.86, 0.95, 1.0), 1.4],
+		[Vector3(-32.5, 3.4, -19.5), Color(1.0, 0.55, 0.26), 1.9], [Vector3(-34.6, 3.6, -26.4), Color(0.42, 0.52, 1.0), 1.8]]
+## Il cappello di lamiera: sopra i teli il capannone resta nero.
+const CONO := 78.0
 ## La nave pende: l'acqua si inclina di tanto (gradi) in tanto (s); in fondo sale quasi alla griglia.
 const PENDE := 1.3
 const PERIODO := 9.0
@@ -125,6 +128,7 @@ func costruisci(pausa := Callable()) -> void:
 	_fai_incroci()
 	_fondali()
 	_luci()
+	_rossa()
 	_riflessi()
 	finale = LeiSottoIPiedi.new()
 	finale.name = "CorridoioFinale"
@@ -211,7 +215,8 @@ func _palco() -> void:
 			for l: Array in [[Vector3(BOCCA, 0.06, 0.05), Vector3(0, 0, -0.5)], [Vector3(BOCCA, 0.06, 0.05), Vector3(0, 0, 0.5)],
 					[Vector3(0.05, 0.06, BOCCA), Vector3(-0.5, 0, 0)], [Vector3(0.05, 0.06, BOCCA), Vector3(0.5, 0, 0)]]:
 				bordi.append(_scatola(l[0], c + Vector3(buca.get_center().x, 0.02, buca.get_center().y) + (l[1] as Vector3) * BOCCA))
-	_scatole("Griglia", barre, _materiale("ferro", Color(0.16, 0.17, 0.18), 0.45, 0.8))
+	_scatole("Griglia", barre, _griglia_bagnata())
+	_materiale("ferro", Color(0.16, 0.17, 0.18), 0.45, 0.8)
 	# i cordoli delle buche: vernice gialla da cantiere, consumata. È da lì che esce la mano: l'occhio li deve trovare
 	_scatole("Cordoli", bordi, _materiale("giallo", Color(0.86, 0.62, 0.10), 0.7))
 	(_mat["giallo"] as StandardMaterial3D).emission_enabled = true
@@ -265,6 +270,19 @@ static func _tagliati(tutto: Vector2, via: Vector2) -> Array[Vector2]:
 	if tutto.y - via.y > 0.01:
 		out.append(Vector2(via.y, tutto.y))
 	return out
+
+
+## La griglia è bagnata a chiazze: lì la riga della lampada corre sulle barre.
+func _griglia_bagnata() -> ShaderMaterial:
+	var m := ShaderMaterial.new()
+	m.shader = load("res://shaders/scena/bagnato.gdshader")
+	m.set_shader_parameter(&"rumore", load(PezziShow.RUMORE))
+	m.set_shader_parameter(&"tinta", Color(0.16, 0.17, 0.18))
+	m.set_shader_parameter(&"ruvidezza", 0.62)
+	m.set_shader_parameter(&"metallo", 0.8)
+	m.set_shader_parameter(&"acqua", 0.7)
+	m.set_shader_parameter(&"chiazze", 0.31)
+	return m
 
 
 # --- le quinte ------------------------------------------------------------------------------------------------------
@@ -455,6 +473,7 @@ func _cielo(i: int) -> ShaderMaterial:
 		m.shader = load("res://shaders/fiume/quinta.gdshader")
 		m.set_shader_parameter(&"cielo", load(DIR + NOMI[i] + ".jpg"))
 		m.set_shader_parameter(&"rilievo", load(DIR + NOMI[i] + "_n.jpg"))
+		m.set_shader_parameter(&"rumore", load(PezziShow.RUMORE))
 		m.set_shader_parameter(&"alta", ALTO)
 		var o := to_global(Vector3(X0, PALCO, Z0))
 		m.set_shader_parameter(&"piede", o.y)
@@ -506,13 +525,16 @@ func _riflessi() -> void:
 func _luci() -> void:
 	for i in LUCI.size():
 		var d: Array = LUCI[i]
-		var l := OmniLight3D.new()
+		var l := SpotLight3D.new()
 		l.name = "LuceCielo%d" % i
 		l.position = d[0] + Vector3.UP * PALCO
+		l.rotation.x = -PI * 0.5
 		l.light_color = d[1]
 		l.light_energy = d[2]
-		l.omni_range = 9.0 if i == 3 else 7.5      # (la notte copre due file, da A9 a D8)
-		l.omni_attenuation = 1.2
+		l.spot_range = 9.0 if i == 3 else 7.5      # (la notte copre due file, da A9 a D8)
+		l.spot_attenuation = 1.2
+		l.spot_angle = CONO
+		l.spot_angle_attenuation = 0.35
 		l.distance_fade_enabled = true
 		l.distance_fade_begin = 22.0
 		l.distance_fade_length = 5.0
@@ -523,6 +545,26 @@ func _luci() -> void:
 		lamp.position = l.position + Vector3.UP * 0.3
 		add_child(lamp)
 		_scatole("Filo%d" % i, [_scatola(Vector3(0.012, SOFFITTO + 0.013 - lamp.position.y, 0.012), Vector3(lamp.position.x, (SOFFITTO + 0.003 + lamp.position.y) * 0.5, lamp.position.z))] as Array[Transform3D], _materiale("ferro", Color.WHITE))
+
+
+## In fondo alla colonna D una rossa d'emergenza avvitata al telaio: da J3 è il punto da raggiungere, e lì davanti si gira per J4.
+func _rossa() -> void:
+	PezziShow.rossa(self, "RossaCieli", centro("D8") + Vector3(0.0, 2.2, -LZ * 0.5 + SPESSO * 0.5), Vector3.BACK)
+
+
+## I locali tecnici danno il loro ambiente alla camera finché sta nella loro scatola, e nella scatola cade mezzo corridoio finale (da A5 ad
+## A9): qui resta quello del capannone.
+var _fuori := AABB()
+
+
+func _resta_fuori() -> void:
+	_fuori = global_transform * AABB(Vector3(X0 - 0.5, -0.3, Z0 - LZ * 9.0 - 0.5), Vector3(LX * 4.0 + 1.0, 7.5, LZ * 9.0 + 3.0))
+	LookTecnici.esclusi.append(_fuori)
+
+
+func _exit_tree() -> void:
+	LookTecnici.esclusi.erase(_fuori)
+	_fuori = AABB()
 
 
 ## Lo sciacquio sotto la griglia, e ogni tanto una quinta che respira, vicino ma mai davanti a te.
@@ -551,6 +593,8 @@ func sul_palco(p: Player) -> bool:
 func _process(delta: float) -> void:
 	if _acqua == null:
 		return
+	if not _fuori.has_volume():
+		_resta_fuori()
 	_t += delta
 	_acqua.rotation.x = deg_to_rad(PENDE) * 0.5 * sin(TAU * _t / PERIODO)
 	var p := GameState.player

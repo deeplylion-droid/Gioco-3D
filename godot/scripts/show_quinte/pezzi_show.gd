@@ -234,11 +234,18 @@ func lampadina_morta(dove: Vector3, filo := 0.36) -> void:
 	sfera(dove, 0.034, colore("vetro_morto", Color(0.13, 0.115, 0.095), 0.14), Vector3(1.0, 1.2, 1.0), 14)
 
 
+## Un neon che il blackout della sala non spegne: ripartendo da un checkpoint LuciRisveglio passa da tutti i Neon della scena, e le luci
+## colla meta «risveglio_ignora» le salta ma le lampade no. Qui chi vuole il buio cambia [member modalita].
+class NeonDiZona extends Neon:
+	func spegni(_con_scintilla := true) -> void:
+		pass
+
+
 ## Il neon degli interni: plafoniera di lamiera, testate, tubo, e sotto la sua luce fredda con l'ombra morbida. Lo fa vivere [Neon] (e
 ## l'audio ci mette il ronzio e i clic da solo). [param dove] è il soffitto; il tubo corre lungo la x del nodo.
 static func neon(padre: Node3D, nome: String, dove: Vector3, giro := 0.0, modo := Neon.Modalita.SFARFALLA, energia := 6.0, portata := 7.5,
 		tinta := Color(0.76, 0.98, 0.90), ombra := true, lungo := 1.2) -> Neon:
-	var n := Neon.new()
+	var n := NeonDiZona.new()
 	n.name = nome
 	n.modalita = modo
 	n.position = dove

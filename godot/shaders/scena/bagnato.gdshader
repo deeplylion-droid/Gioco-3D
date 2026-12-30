@@ -10,6 +10,7 @@ uniform sampler2D rumore : hint_default_white, filter_linear_mipmap, repeat_enab
 uniform vec3 tinta : source_color = vec3(0.4, 0.4, 0.4);
 uniform float metri = 1.2;
 uniform float ruvidezza : hint_range(0.0, 1.0) = 0.9;
+uniform float metallo : hint_range(0.0, 1.0) = 0.0;
 // quanta acqua: 0 asciutto, 0,5 una chiazza ogni tanto, 1 quasi tutto
 uniform float acqua : hint_range(0.0, 1.0) = 0.5;
 // quanto sono larghe le chiazze (1 / m): piu' piccolo, piu' larghe
@@ -50,6 +51,7 @@ void fragment() {
 	ALBEDO = c;
 	ROUGHNESS = r;
 	SPECULAR = 0.5;
+	METALLIC = metallo * (1.0 - 0.6 * pozza);
 	NORMAL_MAP = mix(texture(rilievo, uv).rgb, vec3(0.5, 0.5, 1.0), pozza * 0.96);
 	NORMAL_MAP_DEPTH = 0.8;
 }
