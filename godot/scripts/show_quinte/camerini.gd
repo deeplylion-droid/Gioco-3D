@@ -283,10 +283,10 @@ func _camerino() -> void:
 	occhi.position = Vector3(-39.95, 0.915, 41.6)
 	occhi.rotation.y = PI * 0.5
 	stanza.add_child(occhi)
-	# una rossa d'emergenza sopra la rastrelliera: entrando si vedono i pezzi di ricambio, e niente altro
-	PezziShow.rossa(stanza, "RossaCamerino", Vector3(r.position.x, 2.72, 41.6), Vector3.RIGHT, 3.2, 5.2)
+	# una rossa bassa di fianco alla toletta: di taglio fa leggere il pavimento e i mobili, e la campana appesa resta una sagoma
+	PezziShow.rossa(stanza, "RossaCamerino", Vector3(r.position.x, 1.05, 40.2), Vector3.RIGHT, 3.4, 6.0)
 	# una lampadina davanti ai costumi, appesa alla trave: è lì che si passa
-	_lampadina(Vector3(-35.0, 2.55, r.position.y + 4.7), stanza, 4.2, 4.8, 0.837)
+	_lampadina(Vector3(-35.0, 2.55, r.position.y + 4.7), stanza, 2.8, 3.8, 0.837)
 	# i costumi che nascondono il vano
 	var c := CostumiAppesi.new()
 	c.name = "CostumiCamerino"
@@ -467,8 +467,10 @@ func _guardaroba() -> void:
 			c.libero = 0.2
 		add_child(c)
 		costumi.append(c)
-	# una sola viva, dove si entra; in fondo alla corsia il buio, e la porta rossa della tana
-	lampada_costumi = _lampadina(Vector3(-35.2, 2.55, 46.3), self, 4.0, 5.0, 0.375, true)
+	# una sola viva, dove si entra: se ne vedono due file, e dal camerino la luce passa fra i nastri. Le altre sono sagome contro la rossa in
+	# fondo, di fianco al vano della tana
+	lampada_costumi = _lampadina(Vector3(-35.2, 2.55, 46.3), self, 3.6, 4.0, 0.375, true)
+	PezziShow.rossa(self, "RossaForesta", Vector3(r.position.x, 2.35, 46.05), Vector3.RIGHT, 3.4, 6.5, 1.6)
 
 
 func _tana() -> void:
@@ -556,9 +558,11 @@ func _tana() -> void:
 	_oggetto("res://assets/show_quinte/pupazzo_polpo.glb", Vector3(-48.75, 0, 48.55), PI * 0.7, 1.0)
 	_oggetto("res://assets/infermeria/orsetto_N.glb", Vector3(-43.45, 0, 47.45), -0.5 + PI, 0.8)
 	_oggetto("res://assets/infermeria/trenino_N.glb", Vector3(-44.0, 0, 47.6), 0.7, 0.8)
-	# la tana ha la sua lampadina, stretta sui lettini; dietro la rete c'è solo una rossa, e la macchina del sole in sagoma
-	_lampadina(Vector3(-44.4, 2.42, 47.5), self, 7.0, 5.8, 0.455, true)
-	PezziShow.rossa(self, "RossaCabina", Vector3(b.position.x, 2.15, 47.4), Vector3.RIGHT, 3.6, 6.0)
+	# la tana ha la sua lampadina, stretta sui lettini; dietro la rete una rossa, e la macchina del sole in sagoma. E una sopra il vano della
+	# platea: da lontano è un puntino, e dice dove si va
+	_lampadina(Vector3(-44.4, 2.42, 47.5), self, 7.0, 5.4, 0.455, true)
+	PezziShow.rossa(self, "RossaCabina", Vector3(b.position.x, 2.15, 47.4), Vector3.RIGHT, 2.4, 4.2)
+	PezziShow.rossa(self, "RossaPlatea", Vector3(-46.9, 2.48, 45.8), Vector3.BACK, 2.6, 4.2)
 
 
 ## Gli spilli del cartamodello (m, dal centro del foglio; li stampa assets_src/show_quinte/cartamodello.py).

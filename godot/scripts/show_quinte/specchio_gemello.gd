@@ -18,6 +18,9 @@ const LAMPADINE := 22
 ## Quelle che si accendono ancora: metà sono bruciate, e una (ZOPPA) non sta ferma.
 const VIVE := [0, 2, 3, 5, 6, 9, 12, 14, 17, 19, 20]
 const ZOPPA := 14
+## E quelle che non si sono mai spente: entrando, nel buio, dicono che lì c'è uno specchio. Una trema.
+const SEMPRE := [2, 9, 12, 19]
+const TREMA := 9
 
 var acceso := false
 var _camerini: CameriniShow
@@ -73,6 +76,16 @@ func prepara(c: CameriniShow, stanza: Node3D, costumi: CostumiAppesi) -> void:
 		_dritte.append(n as OmniLight3D)
 	_gemella.visible = false
 	_gemella.process_mode = Node.PROCESS_MODE_DISABLED
+	for i: int in SEMPRE:
+		_lampadina(i, 0.8)
+	for o in _luci:
+		o.visible = true
+		o.light_energy = LUCE * A_RIPOSO
+
+
+## L'energia delle due lampade che fanno la luce dello specchio, e quanta ce n'è prima che si prema il bottone.
+const LUCE := 1.7
+const A_RIPOSO := 0.45
 
 
 func _copia(stanza: Node3D) -> void:
@@ -156,7 +169,6 @@ func _fai_lampadine(padre: Node3D, s: Rect2) -> void:
 		o.light_energy = 0.0
 		o.omni_range = 5.0
 		o.omni_attenuation = 1.2
-		o.visible = false
 		o.position = Vector3(s.position.x + s.size.x * (0.5 + 0.30 * k), s.end.y - 0.1, CameriniShow.SPECCHIO_Z + 0.35)
 		o.set_meta(&"risveglio_ignora", true)
 		g.add_child(o)
@@ -244,14 +256,16 @@ func _process(delta: float) -> void:
 		for i: int in VIVE:
 			var k := smoothstep(i * 0.09, i * 0.09 + 0.25, _t_acceso)
 			tot += k
-			_lampadina(i, k)
+			_lampadina(i, maxf(k, 0.8 if i in SEMPRE else 0.0))
 		for o in _luci:
-			o.visible = true
-			o.light_energy = 1.7 * tot / VIVE.size()
+			o.light_energy = LUCE * maxf(tot / VIVE.size(), A_RIPOSO)
 	elif acceso:
 		# (la zoppa: ogni tanto cede, e torna)
 		var z := sin(_t * 2.3) + sin(_t * 5.9 + 1.0) + 0.6 * sin(_t * 31.0)
 		_lampadina(ZOPPA, 0.12 if z > 1.35 else 1.0)
+	else:
+		var z := sin(_t * 3.1) + sin(_t * 7.3 + 0.4) + 0.7 * sin(_t * 23.0)
+		_lampadina(TREMA, 0.10 if z > 1.1 else 0.8)
 	# il fiato: ogni quattro secondi, sotto gli ottanta centimetri
 	var s := CameriniShow.SPECCHIO
 	var occhi := to_local(p.get_eye_position())
