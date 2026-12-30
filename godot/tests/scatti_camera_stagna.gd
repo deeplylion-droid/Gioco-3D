@@ -37,7 +37,6 @@ func _run() -> void:
 	GameState.save_to_disk = false
 	Grafica.salva_su_disco = false
 	Grafica.applica_preset("alto")
-	Preferenze.imposta(&"aiuti", 0)
 	get_tree().change_scene_to_file("res://tests/scene/prova_vuota.tscn")
 	await _frames(5)
 	var piano := StaticBody3D.new()

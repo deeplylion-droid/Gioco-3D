@@ -59,7 +59,7 @@ func _ready() -> void:
 
 func _process(delta: float) -> void:
 	var cam := get_viewport().get_camera_3d()
-	visible = accese and Preferenze.parte(&"pulci") > 0.0 and cam != null and cam.global_position.distance_to(global_position) < VISTA + zona.length() * 0.5
+	visible = accese and cam != null and cam.global_position.distance_to(global_position) < VISTA + zona.length() * 0.5
 	if not visible:
 		return
 	# (col preset basso la metà)

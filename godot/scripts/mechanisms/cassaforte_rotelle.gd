@@ -89,7 +89,11 @@ func _ready() -> void:
 	for i in codice.size():
 		var r := Interactable.new()
 		r.name = "Rotella%d" % (i + 1)
-		r.prompt = tr("Gira la rotella (%s)") % (tr(segni[i]) if i < segni.size() else str(i + 1))
+		# (testo composto: si rifà se si cambia lingua mentre si gioca)
+		var rotella := r
+		var segno: String = segni[i] if i < segni.size() else ""
+		var numero := i + 1
+		Lingua.segui(rotella, func() -> void: rotella.prompt = Lingua.t("Gira la rotella (%s)") % (Lingua.t(segno) if segno != "" else str(numero)))
 		var forma := CollisionShape3D.new()
 		var sfera := SphereShape3D.new()
 		sfera.radius = 0.06 if mostra_segnaposto else 0.044   # (vera: non entra nel supporto della rotella accanto)

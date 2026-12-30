@@ -404,6 +404,9 @@ func _aggiungi_inseguimento() -> void:
 	inseguimento.set(&"costruzione_a_pezzi", _a_pezzi)
 	inseguimento.set(&"crea_luci", crea_luci)
 	inseguimento.set(&"dopo_sb1_continua", inseguimento_continua)
+	# (a pezzi: quello che la scena ha già dentro, il disegno D4, entra in un passo suo)
+	if _a_pezzi:
+		_coda = _passi_figli(inseguimento, _stacca_figli(inseguimento)) + _coda
 	add_child(inseguimento)
 	inseguimento_aggiunto.emit(inseguimento)
 	if inseguimento.has_signal(&"capitolo_finito"):
@@ -1751,6 +1754,8 @@ static func materiali_campione(crea := true) -> Array[Material]:
 	out.append(PosterRovinati.campione_torre())
 	# (gli stendardi dei bambini nella sala delle condotte: stoffa a ritaglio, dai due lati)
 	out.append(StendardiInseguimento.campione())
+	# (il disegno D4 nelle condotte: carta, pastelli, cera)
+	out.append_array(DisegnoBambino.materiali_campione())
 	# (il Serpentone, l'anello sul mare, la lanterna e la pioggia della torre)
 	out.append_array(Serpentone.materiali_campione())
 	if crea:
