@@ -5,6 +5,7 @@ extends Node
 ## Uso (o una riga di tools/ci/scatti.txt):
 ##   ... --fixed-fps 60 --script res://tests/run.gd -- res://tests/squadre/scena/scatti_scena.gd <cartella> zona=camerini [viste=a,b]
 ## preset=alto, disegni=12, lancia=1, elenco=1 (le luci accese a ogni vista). I file: <vista>.jpg
+## vicino=1: al posto delle viste, da un metro e con una luce in mano, le cose piccole appese o appoggiate messe dalla squadra (collaudo).
 ## costo=1: per ogni vista, quanto dura un fotogramma senza un pezzo per volta (sul renderer software: vale il confronto, non il valore).
 
 const OCCHI := 1.6
@@ -66,6 +67,11 @@ func _run() -> void:
 	Grafica.applica_tutto()
 	await _passi(30)
 	print("SCENA: %s pronta in %.0f s" % [nome, Time.get_ticks_msec() / 1000.0])
+	if o.get("vicino", "0") == "1":
+		await _vicini(nome)
+		print("SCENA: finito")
+		get_tree().quit()
+		return
 	var tutte: Dictionary = call(&"_viste_" + nome)
 	var chieste := String(o.get("viste", "")).split(",", false)
 	for v: String in tutte if chieste.is_empty() else chieste:
@@ -75,6 +81,66 @@ func _run() -> void:
 		await _scatta(v, tutte[v])
 	print("SCENA: finito")
 	get_tree().quit()
+
+
+## Da vicino: [nodo (o un punto del mondo), da che parte si guarda, a che distanza]. La luce in mano è della prova: deve far vedere gli stacchi.
+const VICINI := {
+	"camerini": [["RossaVestibolo", Vector3(0.6, -0.25, -1.0), 0.8], ["NeonCorridoio", Vector3(0.9, -0.55, 0.5), 1.3], ["RossaCamerino", Vector3(1.0, 0.25, 0.7), 0.8],
+			["RossaForesta", Vector3(1.0, -0.2, 0.4), 0.8], ["RossaPlatea", Vector3(0.5, -0.2, 1.0), 0.8], ["RossaCabina", Vector3(1.0, -0.2, 0.5), 0.8],
+			["Lampadina_1", Vector3(0.8, -0.2, 0.6), 0.7], [Vector3(-21.0, 2.25, 42.1), Vector3(0.8, -0.2, 0.6), 0.7], ["CampanaDiRicambio", Vector3(0.8, -0.3, 0.6), 1.9]],
+	"teatro": [["NylonDavanti", Vector3(0.3, 0.6, -1.0), 2.3], ["NylonDietro", Vector3(-0.4, 0.5, 1.0), 2.0], ["NylonDietro", Vector3(1.0, 0.25, -0.35), 2.0]],
+	"deposito": [["NeonNord", Vector3(-0.5, -0.5, 1.0), 1.5], ["RossaCanyon", Vector3(0.5, -0.2, -1.0), 0.8], ["LampadaStorta", Vector3(0.7, -0.4, 0.7), 1.6]],
+	"labirinto": [["RossaCieli", Vector3(0.6, -0.2, 1.0), 0.8], ["LampadaCielo1", Vector3(0.6, -0.5, 1.0), 1.6]],
+	"vasca": [["RossaOvest", Vector3(1.0, -0.2, 0.5), 0.8], ["RossaEst", Vector3(-1.0, -0.2, 0.5), 0.8], ["RossaNicchia", Vector3(1.0, -0.2, 0.5), 0.8],
+			["Quinta", Vector3(0.6, 0.0, 1.0), 4.5], ["Mantovana", Vector3(0.1, -0.2, 1.0), 6.0]],
+}
+
+
+func _vicini(nome: String) -> void:
+	var mano := OmniLight3D.new()
+	mano.light_color = Color(0.9, 0.95, 1.0)
+	mano.light_energy = 2.0
+	mano.omni_range = 7.0
+	mano.set_meta(&"luce_piena", true)
+	radice.add_child(mano)
+	for a in zona.find_children("*", "WaterBody", true, false):      # (l'acqua qui non serve, e sul renderer software costa minuti)
+		(a as Node3D).visible = false
+		var x: Node = a.get(&"_planar")
+		if x:
+			x.get(&"viewport").render_target_update_mode = SubViewport.UPDATE_DISABLED
+	var i := 0
+	for q: Array in VICINI.get(nome, []):
+		i += 1
+		var c := Vector3.ZERO
+		if q[0] is Vector3:
+			c = q[0]
+		else:
+			var n := zona.find_child(q[0], true, false) as Node3D
+			if n == null:
+				printerr("non c'è: ", q[0])
+				continue
+			var primo := true
+			var b := AABB()
+			var tutti := n.find_children("*", "GeometryInstance3D", true, false)
+			if n is GeometryInstance3D:
+				tutti.append(n)
+			for g: GeometryInstance3D in tutti:
+				var w := g.global_transform * g.get_aabb()
+				b = w if primo else b.merge(w)
+				primo = false
+			c = b.get_center()
+		var da := c + (q[1] as Vector3).normalized() * float(q[2])
+		p.teleport(da - Vector3.UP * p.stand_eye_height, 0.0, 0.0)
+		p.camera.global_transform = Transform3D(Basis(), da).looking_at(c, Vector3.UP)
+		mano.global_position = da + Vector3(0.12, 0.25, 0.0)
+		await _passi(10)
+		p.camera.global_transform = Transform3D(Basis(), da).looking_at(c, Vector3.UP)
+		RenderingServer.render_loop_enabled = true
+		for k in int(o.get("disegni", "5")):
+			await RenderingServer.frame_post_draw
+		get_viewport().get_texture().get_image().save_jpg(cartella.path_join("vicino_%s_%02d_%s.jpg" % [nome, i, "punto" if q[0] is Vector3 else q[0]]), 0.93)
+		print("VICINO %s, %.0f s" % [q[0], Time.get_ticks_msec() / 1000.0])
+		RenderingServer.render_loop_enabled = false
 
 
 ## Le voci: [piedi, punto guardato, prepara (nome di una funzione di qui, o vuoto), argomento, passi di fisica da aspettare].
