@@ -63,7 +63,8 @@ func _run() -> void:
 			[7.0, 6.0, 16.7, false, "e nemmeno se è il processore a essere quasi al limite"],
 			[0.0, 3.0, 16.7, true, "il driver non dà il tempo della scheda: contano i fotogrammi"],
 			[0.0, 3.0, 33.3, false, "e a 30 al secondo no"]]:
-		check(QualitaAutomatica.basta(c[0], c[1], c[2]) == c[3], c[4])
+		check((QualitaAutomatica.costo_di(c[0], c[1], c[2]) <= QualitaAutomatica.COSTO_MS) == c[3], c[4])
+	check(QualitaAutomatica.costo_di(0.0, 3.0, 16.7) > QualitaAutomatica.AVANZA_MS, "e senza il tempo della scheda l'ultra non si prova")
 	Grafica.profilo_nuovo = true
 	Grafica.applica_preset("medio")
 	Grafica.prova_automatica = false
