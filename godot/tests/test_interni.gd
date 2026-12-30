@@ -165,6 +165,20 @@ func _run() -> void:
 	get_tree().quit(1 if _failed > 0 else 0)
 
 
+## Le lampade del corridoio nuovo che fanno luce adesso: la conchiglia, i tre oblò, il neon, il freddo dalla porta, le tre rosse.
+func _luci_nuove_accese() -> PackedStringArray:
+	var out := PackedStringArray()
+	for x in level.find_children("*", "Light3D", true, false):
+		var l := x as Light3D
+		var q := l.global_position
+		if not l.is_visible_in_tree() or l.light_energy < 0.01 or q.z < -2.7 or q.x < -0.3 or q.x > 22.5:
+			continue
+		var padre := String(l.get_parent().name)
+		if not padre.begins_with("RossaDiPrima") and not padre.begins_with("Atmosfera") and not padre.begins_with("MostroSqualo") and l.name != &"LuceViola":
+			out.append(padre + "/" + String(l.name))
+	return out
+
+
 ## Ogni lampada con l'ombra in più si paga in tutto il corridoio: la 0.6.1 ne mostrava tredici, la 0.8.2 venti.
 func _ombre_nel_corridoio() -> void:
 	print("Le lampade con l'ombra che si vedono dal corridoio")
@@ -278,7 +292,11 @@ func _scena_squalo(start: Marker3D) -> void:
 	var pausa_ferma := 0.0
 	var testa_prima := Vector3.ZERO
 	var ultimo_chiusa := 0
-	var lampade := level.find_children("*", "LuceEmergenza", true, false)
+	# (la luce della scena è quella della 0.6.1, LuciDiPrima: otto rosse sue, e le lampade del corridoio nuovo spente)
+	var lampade := level.find_children("*", "LuceEmergenza", true, false).filter(func(n: Node) -> bool: return not String(n.name).begins_with("RossaDiPrima"))
+	var rosse := level.find_children("RossaDiPrima*", "", true, false)
+	var accese := _luci_nuove_accese()
+	check(rosse.size() == 8 and accese.is_empty(), "nella scena il corridoio ha le otto rosse della 0.6.1 (%d) e nessuna delle luci nuove%s" % [rosse.size(), "" if accese.is_empty() else ": " + ", ".join(accese)])
 	# (collaudo di grafica-2 su 86ab11f9: la camera saltava di 0,52 m in un fotogramma) la camera non salta mai
 	var salto_cam := 0.0
 	var salto_cam_quando := ""
@@ -499,12 +517,31 @@ func _scena_squalo(start: Marker3D) -> void:
 	check(s.find_children("*", "CanvasLayer", true, false).is_empty(), "niente sullo schermo: né gocce né fiato (l'autore, 26 dicembre)")
 	check(pausa_ferma < 0.04, "nella pausa la testa resta ferma (al più %.3f m/s)" % pausa_ferma)
 	check(ultimo_chiusa >= 15, "l'ultimo morso resta chiuso (%d fotogrammi a 60 fps)" % ultimo_chiusa)
+	# il passaggio: il rosso cala mentre sale la luce del corridoio nuovo, e nessuna delle due fa un salto
+	var in_passaggio: bool = s.luci.in_passaggio()
+	var prima := -1.0
+	var salto := 0.0
+	var secondi := 0.0
+	while s.luci.in_passaggio() and secondi < 6.0:
+		await get_tree().process_frame
+		secondi += 1.0 / 60.0
+		var somma := 0.0
+		for l in level.find_children("*", "OmniLight3D", true, false) + level.find_children("*", "SpotLight3D", true, false):
+			var q := (l as Node3D).global_position
+			if (l as Light3D).is_visible_in_tree() and q.z > -2.7 and q.x > 9.0 and not String(l.get_parent().name).begins_with("Atmosfera") and int(l.get_parent().get(&"modalita") if l.get_parent().get(&"modalita") != null else 0) == 0:
+				somma += (l as Light3D).light_energy
+		if prima > 0.0:
+			salto = maxf(salto, absf(somma - prima) / prima)
+		prima = somma
+	check(in_passaggio and salto < 0.10, "quando ti rialzi si passa dal rosso alla luce del corridoio nuovo senza salti (al più %.0f%% in un fotogramma)" % (salto * 100.0))
+	check(level.find_children("RossaDiPrima*", "", true, false).filter(func(n: Node) -> bool: return not n.is_queued_for_deletion()).is_empty(), "e le rosse di allora non ci sono più")
 	var lampade_ok := true
 	for le in lampade:
 		lampade_ok = lampade_ok and float(le.get(&"fattore")) == 1.0
 	for v in level.find_children("*_vetro", "MeshInstance3D", true, false):
 		lampade_ok = lampade_ok and (v as MeshInstance3D).material_override == null
-	check(lampade_ok, "finita la scena le lampade del corridoio sono accese come prima")
+	var dopo := _luci_nuove_accese()
+	check(lampade_ok and dopo.size() >= 9, "finito il passaggio le lampade del corridoio sono accese come prima (%d)" % dopo.size())
 	check(morso_min < chiusa_rif - 0.02,
 		"nei morsi la bocca si chiude del tutto, più del sorriso scolpito che lascia una fessura (labbro-mento al minimo %.3f m, nella posa del modello %.3f)" % [morso_min, chiusa_rif])
 	check(corsa_x > 22.2, "corre fino oltre la porta tagliafuoco (x %.2f)" % corsa_x)
