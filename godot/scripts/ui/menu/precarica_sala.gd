@@ -1,6 +1,6 @@
 class_name PrecaricaSala
 extends Node
-## La sala comincia a caricarsi quando il vetro si rompe, non quando finisce lo spot. Non tocca la schermata di caricamento:
+## La sala comincia a caricarsi appena si preme «Nuova partita», non quando finisce lo spot. Non tocca la schermata di caricamento:
 ## chiede le stesse risorse nel thread, tiene in mano quelle pronte (così load e load_threaded_request le trovano subito) e
 ## se ne va quando la sala è la scena, o se si torna al titolo.
 

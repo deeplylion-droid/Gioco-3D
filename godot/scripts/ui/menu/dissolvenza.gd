@@ -17,7 +17,7 @@ var _giro := 0  # cresce a ogni richiesta: una schiarita in attesa non ferma que
 
 ## Il velo di adesso, anche se nell'albero ci entra solo alla fine del fotogramma ([method di]). Senza, chi guardava nello stesso
 ## fotogramma non lo trovava e nessuno lo toglieva più: dalla 0.7.0 alla 0.8.1 lo spot si sentiva e non si vedeva, perché il velo del
-## vetro rotto gli restava davanti fino alla fine.
+## titolo gli restava davanti fino alla fine.
 static var _attuale: Dissolvenza
 
 
