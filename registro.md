@@ -1309,3 +1309,12 @@ Alla ripartenza, nell'ordine:
 - **Squadre**: scheletro dello squalo (`wt/squalo`), piano delle zone nuove (`wt/note/PIANO_ZONE.md`), scheda dello stile di prima (`wt/note/SCHEDA_STILE.md`). Regole comuni in `wt/note/REGOLE_SQUADRE.md`.
 - **Scatti in parallelo**: workflow `scatti.yml`. Si spinge un ramo `scatti/<nome>` con le righe in `tools/ci/scatti.txt`, le immagini arrivano su `foto/<nome>`. Primi giri: scatti/com-era (52831526320) e scatti/082 (52831507987).
 - **Pagina prima/dopo** chiesta dall'utente: in preparazione.
+
+## 30 dicembre, 21:30 UTC — la pagina «Prima e dopo», la candidata 0.9.0, le squadre
+
+- **Pagina «Prima e dopo»** (https://claude.ai/artifact/MMZps3Ag6pQMQfhi85AGhC, slug a4d5e0bb-6c97-442e-85ac-38baf28c1d7f): dodici stanze, stesse camere in 0.6.1 e 0.8.2, quanto nero c'era e quanto ne restava, pulsanti e note; in fondo sei domande (quanto più buio, vignettatura, effetti da mostrare, rapide A/B, ombra a teatro, punti d'attacco delle zone). Risposte in `db`, raccolta `risposte`: guardarle a ogni ripresa.
+- **Perché le stanze erano diventate chiare**: il piano luce della 0.7 metteva un tetto al nero (35, 53 o 65%) e una luce minima sul pavimento; la 0.6.1 lo falliva in 218 viste su 244. Quelle soglie non si usano più: vale `SCHEDA_STILE.md` (in `/home/user/wt/note/`).
+- **Quanto pesava la 0.8.2** (stesse camere e macchine): sala 850-996 s contro 1461-1987, pompe 872 contro 1303, tunnel 249 contro 404 e 5,6 GB contro 10.
+- **Candidata 0.9.0** = 7108e6bd (ramo lavoro/candidata-090b), CI 52838273446; Vulkan 52832511280 (stesso gioco, sul commit f24d7c76). Unione pronta: messaggio in `scratchpad/rit/unione_090.txt`.
+- **Squadre**: nucleo delle zone (`wt/z/nucleo`), prestazioni (`wt/z/prestazioni`), scheletro dello squalo (`wt/squalo`), luce (scheda consegnata). Zone in attesa del nucleo: incarichi in `wt/note/squadre/`, regole in `wt/note/BRIEF_ZONE.md`.
+
