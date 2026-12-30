@@ -1,2 +1,8 @@
-# I lavori di «Scatti dal motore» (tools/ci/scatti.py): nome | variabili | test | argomenti. Si riempie solo sui rami scatti/<nome>.
-interni || screenshots_interni.gd | {} interni_corridoio,interni_spogliatoi,interni_lavapiedi,interni_stanzino alto 30
+# riusa 52838082110
+# Le tarature: corridoio (con nebbia e vapore), sala pompe e camera delle onde prima e dopo il blackout, fiume, mare del tunnel al 60%, infermeria.
+interni || luce/bilancio.gd | {} zona=interni viste=corridoio,corridoio_meta varianti=com,a,b,c,senza_aria elenco=1
+tecnici || luce/bilancio.gd | {} zona=tecnici varianti=a,b elenco=1
+tecnici-buio || luce/bilancio.gd | {} zona=tecnici_buio varianti=a,b elenco=1
+fiume || luce/bilancio.gd | {} zona=fiume varianti=a,b elenco=1
+tunnel || luce/bilancio.gd | {} zona=tunnel varianti=com elenco=1
+infermeria || luce/bilancio.gd | {} zona=infermeria varianti=com,a,b elenco=1
