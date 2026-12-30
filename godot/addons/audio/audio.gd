@@ -1721,9 +1721,11 @@ class SorgentiVicine:
 			var acceso: bool = s.is_visible_in_tree() and energia > 0.01
 			var id: int = s.get_instance_id()
 			massimi[id] = maxf(float(massimi.get(id, 0.0)), energia)
-			loop[k].volume = clampf(energia / maxf(massimi[id], 0.001), 0.3, 1.0) if acceso else 0.0
+			# (muore_piano: un tubo della sala che si spegne per sempre, LuciSala. Il ronzio cala con lui fino a niente, senza il clic)
+			var muore: bool = s.has_meta(&"muore_piano")
+			loop[k].volume = clampf(energia / maxf(massimi[id], 0.001), 0.0 if muore else 0.3, 1.0) if acceso else 0.0
 			# sfarfallio: un clic quando la luce vicina si accende o si spegne
-			if visibili.has(id) and visibili[id] != acceso and s.global_position.distance_to(centro) < 9.0:
+			if visibili.has(id) and visibili[id] != acceso and not muore and s.global_position.distance_to(centro) < 9.0:
 				if acceso and randf() < 0.12:
 					a.suona_limitato("scintilla%d" % id, 1.5, &"neon_scintilla", s.global_position, -4.0)
 				else:
