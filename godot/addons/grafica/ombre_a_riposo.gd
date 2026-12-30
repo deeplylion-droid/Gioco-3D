@@ -41,6 +41,7 @@ var _prima := 0
 var _guarda := 0
 var _attesa := 0.0
 var _riprova := PRESTO
+var _invano := 0   # quante se ne rifacevano l'ultima volta che non è servita (0: è servita)
 
 
 func _ready() -> void:
@@ -89,6 +90,7 @@ func _process(delta: float) -> void:
 			inutili += int(not si)
 			_riprova = PRESTO if si else minf(_riprova * 2.0, TARDI)
 			_attesa = _riprova
+			_invano = 0 if si else _meno
 			_di_fila = 0
 		return
 	if n == 0:
@@ -96,7 +98,14 @@ func _process(delta: float) -> void:
 		return
 	_meno = n if _di_fila % CONFERMA == 0 else mini(_meno, n)
 	_di_fila += 1
-	if _di_fila % CONFERMA == 0 and _attesa <= 0.0:
+	if _di_fila % CONFERMA != 0:
+		return
+	if _invano > 0 and absi(_meno - _invano) > _invano * (1.0 - SERVE):
+		# (non è più la scena di prima: chi si muoveva se n'è andato, o si guarda altrove)
+		_riprova = PRESTO
+		_attesa = 0.0
+		_invano = 0
+	if _attesa <= 0.0:
 		_prima = _meno
 		_meno = 1 << 30
 		_guarda = DOPO
