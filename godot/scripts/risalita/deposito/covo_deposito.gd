@@ -310,7 +310,7 @@ var _piene := {}               # nome della luce -> quanto è forte accesa
 
 func _forza(k: float) -> void:
 	for nome in [&"a", &"b"]:
-		ghirlanda.fisso(nome, k)
+		ghirlanda.fisso(nome, k * SalaPremi.LUCINA)
 	var s := get_parent()
 	for nome in ["LuceCovo", "LuceBuco", "LamaDalBuco", "LuceCassa"]:
 		var l := s.get_node_or_null(NodePath(nome)) as Light3D
@@ -325,11 +325,11 @@ func _ghirlanda() -> void:
 	ghirlanda.name = "Ghirlanda"
 	add_child(ghirlanda)
 	var y := F + 2.75
-	ghirlanda.aggiungi_filo(&"a", [[Vector3(MURO + 0.05, y, 24.3), 0.0], [Vector3(MURO + 0.05, y + 0.1, 27.2), 2.9], [Vector3(MURO + 0.05, y, 30.0), 5.7]], 0.12)
-	ghirlanda.aggiungi_filo(&"b", [[Vector3(MURO + 0.05, y, 24.3), 0.0], [Vector3(-36.96, y + 0.15, 27.6), 7.06]], 0.45)
+	ghirlanda.aggiungi_filo(&"a", [[Vector3(MURO + 0.05, y, 24.3), 0.0], [Vector3(MURO + 0.05, y + 0.1, 27.2), 2.9], [Vector3(MURO + 0.05, y, 30.0), 5.7]], 0.12, 0.5)
+	ghirlanda.aggiungi_filo(&"b", [[Vector3(MURO + 0.05, y, 24.3), 0.0], [Vector3(-36.96, y + 0.15, 27.6), 7.06]], 0.45, 0.5)
 	ghirlanda.chiudi()
 	for nome in [&"a", &"b"]:
-		ghirlanda.fisso(nome, 1.0)
+		ghirlanda.fisso(nome, SalaPremi.LUCINA)
 	# gli occhielli nei muri
 	var o := BoxMesh.new()
 	o.size = Vector3(0.06, 0.012, 0.012)

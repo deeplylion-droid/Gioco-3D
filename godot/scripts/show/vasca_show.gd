@@ -190,7 +190,6 @@ func _costruisci() -> void:
 	await _pausa()
 	_sipario_porta = arredo.sipario_porta()
 	_fai_posto()
-	_zona_luce()
 	regia = RegiaShow.new()
 	regia.name = "Regia"
 	regia.zona = self
@@ -213,25 +212,6 @@ func _costruisci() -> void:
 
 
 # --- Costruzione ------------------------------------------------------------------------------------------------------
-
-## La scheda di luce della zona (RegiaLuce): buia ma leggibile, il riempimento freddo della notte, la foschia dei fari.
-func _zona_luce() -> void:
-	var s := SchedaLuce.new()
-	s.classe = SchedaLuce.Classe.B
-	s.alto = Color(0.15, 0.21, 0.36)
-	s.basso = Color(0.06, 0.04, 0.09)
-	s.energia = 0.8
-	s.esposizione = 1.3
-	s.contrasto = 1.15
-	s.senza_nebbia = 3.2
-	s.nebbia = 0.010
-	s.grado = &"show"
-	s.fuoco = 30.0
-	s.fuoco_sfuma = 20.0
-	var z := ZonaLuce.nuova(&"show_vasca", AABB(Vector3(-16.5, -7.0, -22.0), Vector3(29.0, 19.0, 49.0)), 1)
-	z.schede = {&"viva": s} as Dictionary[StringName, SchedaLuce]
-	add_child(z)
-
 
 func _acque() -> void:
 	for a in [["Vasca", Vector3(0, 0, 0), Vector2(18, 26), -6.0], ["CanaleA", Vector3(-10.55, 0, 14.55), Vector2(9.3, 3.1), -3.0],

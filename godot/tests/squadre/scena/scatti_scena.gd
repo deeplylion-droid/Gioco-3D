@@ -4,10 +4,7 @@ extends Node
 ## La zona sta da sola; il resto è del gioco: ambiente e attributi della sala, giocatore vero, blackout, bianche al 40%.
 ## Uso (o una riga di tools/ci/scatti.txt):
 ##   ... --fixed-fps 60 --script res://tests/run.gd -- res://tests/squadre/scena/scatti_scena.gd <cartella> zona=camerini [viste=a,b]
-## luce: una o più immagini della stessa vista, separate da virgole. «catena» (di serie): quella della 0.6.1 (ambiente della sala, LUT «Notte
-## fredda», passaggio finale di prima, fuoco lontano da 14 m), anche se il gioco non ci è ancora tornato; «prima»: quella della 0.8.2
-## (RegiaLuce, LUT viva, lente); «gioco»: quella che c'è, senza toccare niente. preset=alto, disegni=12, lancia=1, elenco=1 (le luci accese).
-## I file: <vista>.jpg, o <vista>__<luce>.jpg se le immagini sono più d'una.
+## preset=alto, disegni=12, lancia=1, elenco=1 (le luci accese a ogni vista). I file: <vista>.jpg
 
 const OCCHI := 1.6
 
@@ -16,9 +13,7 @@ var cartella := ""
 var p: Player
 var radice: Node3D
 var zona: Node3D
-var _lut: ImageTexture3D
 var _ogni := Callable()          # che cosa rifare a ogni fotogramma, mentre si scatta
-var _luci_volute: PackedStringArray = ["catena"]
 
 
 func _ready() -> void:
@@ -63,8 +58,6 @@ func _run() -> void:
 	await _passi(20)
 	GameState.imposta_luci(GameState.Luci.BLACKOUT)
 	Grafica.applica_tutto()
-	_luci_volute = String(o.get("luce", "catena")).split(",", false)
-	_luce(_luci_volute[0])
 	await _passi(30)
 	print("SCENA: %s pronta in %.0f s" % [nome, Time.get_ticks_msec() / 1000.0])
 	var tutte: Dictionary = call(&"_viste_" + nome)
@@ -86,21 +79,16 @@ func _scatta(nome: String, v: Array) -> void:
 		await call(StringName(v[2]), v[3] if v.size() > 3 else null)
 		_vai(v[0], v[1])
 	await _passi(int(v[4]) if v.size() > 4 else 90)
-	for l in _luci_volute:
-		if _luci_volute.size() > 1:
-			_luce(l)
-			await _passi(135)      # (la sfumata di RegiaLuce)
-		_vai(v[0], v[1])
-		Grafica.aggiorna_environment()
-		RenderingServer.render_loop_enabled = true
-		for i in int(o.get("disegni", "12")):
-			if _ogni.is_valid():
-				_ogni.call()
-			await RenderingServer.frame_post_draw
-		var file := nome if _luci_volute.size() == 1 else "%s__%s" % [nome, l]
-		get_viewport().get_texture().get_image().save_jpg(cartella.path_join(file + ".jpg"), 0.93)
-		_peso(file)
-		RenderingServer.render_loop_enabled = false
+	_vai(v[0], v[1])
+	Grafica.aggiorna_environment()
+	RenderingServer.render_loop_enabled = true
+	for i in int(o.get("disegni", "12")):
+		if _ogni.is_valid():
+			_ogni.call()
+		await RenderingServer.frame_post_draw
+	get_viewport().get_texture().get_image().save_jpg(cartella.path_join(nome + ".jpg"), 0.93)
+	_peso(nome)
+	RenderingServer.render_loop_enabled = false
 
 
 func _peso(nome: String) -> void:
@@ -147,49 +135,6 @@ func _vai(piedi: Vector3, mira: Vector3) -> void:
 		if x.modalita in [Neon.Modalita.SFARFALLA, Neon.Modalita.GUASTO]:
 			x.modalita = Neon.Modalita.STABILE
 			x.livello = 1.0
-
-
-## L'immagine: quella della 0.8.2, quella della 0.6.1 (finché la squadra luce non la rimette per tutto il gioco), o quella che c'è.
-func _luce(quale: String) -> void:
-	if quale == "gioco":
-		return
-	var vecchia := quale == "catena"
-	var regia := get_node_or_null(^"/root/RegiaLuce")
-	if regia and &"ambiente_di_prima" in regia:
-		regia.set(&"ambiente_di_prima", vecchia)
-	elif regia:
-		# (spenta rimette l'ambiente di prima; riaccesa senza il suo passo restano vivi i ruoli e i lumini)
-		regia.set(&"attiva", not vecchia)
-		regia.set_process(not vecchia)
-		regia.set(&"attiva", true)
-	if Grafica.nebbia_viola.has_method(&"colore_di_ieri"):
-		Grafica.nebbia_viola.call(&"colore_di_ieri", vecchia)
-		Grafica.nebbia_viola.call(&"imposta_forza", 1.0)
-	if ResourceLoader.exists("res://addons/grafica/lente/lente.gd"):
-		(load("res://addons/grafica/lente/lente.gd") as Script).set(&"accesa", not vecchia)
-	if vecchia:
-		Grafica._lut_cache[4] = _lut_061()
-	Grafica.imposta("color_grading", 4 if vecchia else 1)
-	Grafica.imposta("profondita_campo", 2 if vecchia else 1)
-	Grafica.aggiorna_environment()
-	Grafica.call(&"_applica_camera")
-
-
-## (la LUT storta di mezzo texel: è dentro ogni immagine approvata)
-func _lut_061() -> ImageTexture3D:
-	if _lut:
-		return _lut
-	const N := 32
-	var fette: Array[Image] = []
-	for b in N:
-		var img := Image.create_empty(N, N, false, Image.FORMAT_RGB8)
-		for g in N:
-			for r in N:
-				img.set_pixel(r, g, Grafica._grading(4, Color(r / float(N - 1), g / float(N - 1), b / float(N - 1))))
-		fette.append(img)
-	_lut = ImageTexture3D.new()
-	_lut.create(Image.FORMAT_RGB8, N, N, N, false, fette)
-	return _lut
 
 
 # --- camerini e teatro ------------------------------------------------------------------------------------------------

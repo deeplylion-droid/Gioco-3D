@@ -5,6 +5,9 @@ extends Node3D
 ## montacarichi. Qui ci sono muri, pile, bancali, acqua, luci e ripari; il furto è di TesseraRubata, la discesa di
 ## ScivoloPacchi, la salita di Montacarichi, il caricamento di DepositoARichiesta.
 ## Coordinate del mondo (il nodo sta nell'origine). x cala verso ovest, z cresce verso sud.
+## La luce è quella delle stanze di prima: poche lampade deboli, una pozza ogni sei metri e in mezzo il nero. Una storta a cono dove si
+## arriva, una rossa in fondo al canyon, mezza ghirlanda sulla parete dei peluche, e in fondo alla passerella nord un neon blu che
+## sfarfalla. Il rosa sale dal boccaporto solo quando lei passa davvero.
 ##
 ##  z 20,6 ┌───────┬───────────────────┬──E──┬ R1 ┬──H──┬ montacarichi
 ##         │ COVO  N passerella nord         │ R2 G───────┤
@@ -62,12 +65,13 @@ var film: ShaderMaterial
 var acqua: WaterBody
 var lampada: Node3D
 var rosa: OmniLight3D
-## Quanto brilla il rosa di lei che passa (0..1), e dov'è: gira sotto i bancali, cinque secondi ogni dodici.
+## Quanto brilla il rosa di lei che passa (0..1): gira sotto i bancali, cinque secondi e mezzo ogni [constant OGNI]. In mezzo, niente rosa.
 var passa := 0.0
+const OGNI := 31.0
 ## Falso mentre conta lei (ContaDeposito): è fuori, sotto i bancali non passa più niente.
 var lei_passa := true
 var _corpo: StaticBody3D
-var _legno: StandardMaterial3D
+var _legno: ShaderMaterial
 var _t := 0.0
 var _quanti := 0
 var premi: SalaPremi
@@ -103,10 +107,8 @@ func _costruisci() -> void:
 	film.shader = FILM
 	film.resource_name = "film_estensibile"
 	film.set_shader_parameter(&"cartone", load(CARTONE))
-	_legno = StandardMaterial3D.new()
-	_legno.resource_name = "legno_bancali"
-	_legno.albedo_color = Color(0.36, 0.27, 0.19)
-	_legno.roughness = 0.82
+	# (bancali grigi e fradici: la riga della lampada sta nell'acqua fra le assi)
+	_legno = PezziShow.bagnato("legno_bancali", PezziShow.TI + "legno_panca", Color(1.15, 1.08, 0.98), 1.6, 0.55, 0.95)
 	_guscio()
 	await _pausa()
 	_bancali()
@@ -504,30 +506,46 @@ func _lampada(nome: String, pos: Vector3, energia: float, ombra: bool) -> Node3D
 	return l
 
 
-## Le luci di posa: una lampada storta nel canyon sud che oscilla con la nave, il caldo dal buco, la ghirlanda del covo, il
-## rosa dal fondo del boccaporto, la spia del montacarichi.
+## Le luci: una lampada storta nel canyon sud che oscilla con la nave, una rossa in fondo, il caldo dal buco e dalla ghirlanda del covo, il
+## neon blu della passerella nord, la spia del montacarichi. Dal boccaporto il rosa, solo quando passa lei.
 func _luci() -> void:
-	add_child(ZonaLuce.nuova(&"deposito", AABB(Vector3(X0, POZZO_FONDO, Z0), Vector3(X1 - X0, SOFFITTO - POZZO_FONDO + 0.2, Z1 - Z0)), 1))
 	lampada = _lampada("LampadaStorta", Vector3(-26.2, SOFFITTO - 0.32, 26.1), 5.0, true)
 	# nel canyon nord una sola, quasi spenta, dietro la svolta
 	_lampada("LampadaNord", Vector3(-26.2, SOFFITTO - 0.32, 23.2), 3.4, false)
-	_omni("LuceBuco", Vector3(-38.4, PIANO + 0.9, 26.3), CALDO, 3.0, 7.0)
-	_omni("LuceCovo", Vector3(-40.8, PIANO + 2.2, 25.6), CALDO, 3.0, 7.0)
-	# Squadra luce: la stanza la racconta la luce calda che esce dal covo. La lama è larga come il buco, taglia i bancali e
-	# allunga i ripari: esce quando la tenda di peluche cade. Dentro il covo un cerchio, sulla gabbia con la cassetta della
-	# tessera (tecnici: prima era sulla cassa, che non c'è più; e il resto del covo è caldo, si devono leggere le ventuno facce).
-	# Il raso a nord fa vedere le doghe dove si cammina, da dietro la svolta.
-	for q in [["LamaDalBuco", Vector3(-40.6, PIANO + 1.75, 26.15), Vector3(-33.5, PIANO, 25.6), 17.0, 34.0, 15.0, 0.6],
-			["LuceCassa", Vector3(-40.7, -0.6, 25.2), Vector3(-42.5, PIANO + 1.5, 23.2), 14.0, 24.0, 7.0, 0.8],
-			["RasoNord", Vector3(-27.6, PIANO + 2.9, 21.7), Vector3(-33.6, PIANO, 22.2), 4.5, 27.0, 12.0, 0.6]]:
-		var l := RegiaLuce.chiave(self, q[1], q[2], CALDO, q[3],
-				{"cono": q[4], "portata": q[5], "attenuazione": q[6], "nebbia": 1.3, "morbida": 0.03})
+	_omni("LuceBuco", Vector3(-38.4, PIANO + 0.9, 26.3), CALDO, 2.2, 5.0)
+	_omni("LuceCovo", Vector3(-41.2, PIANO + 2.2, 25.6), CALDO, 3.0, 5.0)
+	# La stanza la racconta la luce che esce dal covo: la lama è larga come il buco, taglia i bancali e allunga i ripari, ed esce quando la
+	# tenda di peluche cade. Dentro, un cerchio stretto sulla gabbia con la cassetta della tessera. (Scritte così si disegnano al 40%,
+	# come ogni lampada bianca del gioco.)
+	for q in [["LamaDalBuco", Vector3(-40.6, PIANO + 1.75, 26.15), Vector3(-33.5, PIANO, 25.6), 6.0, 34.0, 12.0, 1.0],
+			["LuceCassa", Vector3(-40.7, -0.6, 25.2), Vector3(-42.5, PIANO + 1.5, 23.2), 5.0, 24.0, 7.0, 1.0]]:
+		var l := SpotLight3D.new()
 		l.name = q[0]
+		l.light_color = CALDO
+		l.light_energy = q[3]
+		l.spot_angle = q[4]
+		l.spot_range = q[5]
+		l.spot_attenuation = q[6]
+		l.spot_angle_attenuation = 0.6
+		l.light_size = 0.03
+		l.light_volumetric_fog_energy = 1.3
+		l.shadow_enabled = true
+		l.shadow_bias = 0.03
+		l.set_meta(&"grafica_priorita_ombra", 1)
 		l.set_meta(&"risveglio_ignora", true)
 		l.distance_fade_enabled = true
 		l.distance_fade_begin = 14.0
 		l.distance_fade_shadow = 12.0
 		l.distance_fade_length = 4.0
+		add_child(l)
+		l.look_at_from_position(q[1], q[2], Vector3.UP)
+	# il freddo: in fondo alla passerella nord un neon dei tecnici, appeso a due tiranti, che non riesce a restare acceso
+	var n := PezziShow.neon(self, "NeonNord", Vector3(-28.7, PIANO + 3.25, 21.45), 0.0, Neon.Modalita.SFARFALLA, 2.2, 8.0, Color(0.55, 0.85, 1.0))
+	(n.get_node(^"Luce") as OmniLight3D).omni_attenuation = 1.3
+	for s: float in [-0.5, 0.5]:
+		_box(Vector3(0.012, SOFFITTO - PIANO - 3.25 + 0.002, 0.012), Vector3(s, (SOFFITTO - PIANO - 3.25) * 0.5, 0), "metallo_grezzo", false, null, n)
+	# e una rossa in fondo al canyon: dalla lampada storta si va verso di lei, e lì si gira
+	PezziShow.rossa(self, "RossaCanyon", Vector3(-29.25, PIANO + 2.35, Z1), Vector3.FORWARD)
 	rosa = _omni("RosaBoccaporto", Vector3(-32.9, ACQUA + 0.25, 25.3), ROSA, 0.0, 9.0, true)
 	rosa.light_volumetric_fog_energy = 1.6
 	_omni("SpiaMontacarichi", Vector3(-20.75, PIANO + 2.45, 21.5), Color(0.55, 1.0, 0.62), 0.30, 3.6)
@@ -543,7 +561,7 @@ func _process(delta: float) -> void:
 ## Lei, prima della tessera, è solo il rosa che sale dal boccaporto e si infila fra le pile più vicine: niente di più
 ## (fra lo show e la conta ci vogliono quattro minuti di quiete).
 func _lei_passa() -> void:
-	var u := fmod(_t, 12.0)
+	var u := fmod(_t + OGNI - 9.0, OGNI)      # (la prima volta nove secondi dopo che la zona è accesa)
 	passa = smoothstep(0.0, 1.4, u) * (1.0 - smoothstep(4.0, 5.6, u))
 	if not lei_passa:
 		passa = 0.0
@@ -551,9 +569,10 @@ func _lei_passa() -> void:
 		if rosa:
 			rosa.light_energy = move_toward(rosa.light_energy, 0.0, 0.05)
 		return
-	lume("b", Vector3(-30.9, PIANO + 0.1, 25.4), 2.2, ROSA, 0.2 + 1.6 * passa)
+	lume("b", Vector3(-30.9, PIANO + 0.1, 25.4), 2.2, ROSA, 1.6 * passa)
 	if rosa:
-		rosa.light_energy = 0.6 + 2.6 * passa
+		rosa.light_energy = 2.6 * passa
+		rosa.visible = passa > 0.002
 
 
 ## Dove sono i «lumi» dietro i muri: [param quale] a, b o c.

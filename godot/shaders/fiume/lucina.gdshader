@@ -1,5 +1,5 @@
-// Le lampadine del filo del fiume (FiloLampadine): INSTANCE_CUSTOM.x = metri lungo il filo. Se ne accende una alla
-// volta, dove passa la testa, con una coda che si raffredda. Spente sono vetro scuro con un filo di riflesso.
+// Le lampadine del filo del fiume (FiloLampadine): INSTANCE_CUSTOM.x = metri lungo il filo, y = 1 se è bruciata. Se ne accende una
+// alla volta, dove passa la testa, con una coda che si raffredda. Spente sono vetro scuro con un filo di riflesso.
 shader_type spatial;
 render_mode shadows_disabled, specular_schlick_ggx;
 uniform vec3 calda : source_color = vec3(1.0, 0.66, 0.30);
@@ -11,11 +11,12 @@ instance uniform vec4 corsa = vec4(-1000.0, 1.0, 1.2, 0.0);
 /** Quanto resta acceso tutto il filo (feste, approdo). */
 instance uniform float fisso = 0.0;
 varying float v_s;
-void vertex() { v_s = INSTANCE_CUSTOM.x; }
+varying float v_viva;
+void vertex() { v_s = INSTANCE_CUSTOM.x; v_viva = 1.0 - INSTANCE_CUSTOM.y; }
 void fragment() {
 	float d = (corsa.x - v_s) * corsa.y;   // > 0: già passata
 	float a = d < 0.0 ? smoothstep(-0.32, -0.02, d) : exp(-d / max(corsa.z, 0.01) * 1.6);
-	a = max(a * corsa.w, fisso);
+	a = max(a * corsa.w, fisso) * v_viva;
 	ALBEDO = vetro;
 	ROUGHNESS = 0.12;
 	SPECULAR = 0.6;
