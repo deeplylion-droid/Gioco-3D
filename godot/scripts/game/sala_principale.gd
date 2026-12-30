@@ -370,14 +370,14 @@ func _show_hint() -> void:
 		await get_tree().process_frame
 	var hud := _hud()
 	if hud:
-		hud.mostra_cartello(Hud.CARTELLO_COMANDI, 12.0)
+		hud.mostra_comandi()
 
 
 ## Chiamato quando il giocatore prende lo zaino.
 func on_pack_taken() -> void:
 	var hud := _hud()
 	if hud:
-		hud.mostra_cartello(Hud.CARTELLO_ZAINO, 10.0)
+		hud.mostra_comandi_zaino()
 
 
 func _on_lamp_trigger(body: Node3D) -> void:

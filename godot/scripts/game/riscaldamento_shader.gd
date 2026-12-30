@@ -180,9 +180,10 @@ func _disegna() -> void:
 			return
 	# la goccia di bava sullo schermo della scena dello squalo (goccia B dalla 0.3.23): il ColorRect vero col suo shader,
 	# acceso (legge lo schermo: anche la copia dello schermo ha le sue pipeline)
-	await riscalda_goccia(sv, 3)
-	if not is_inside_tree():
-		return
+	if RisveglioSqualo.goccia_sullo_schermo:
+		await riscalda_goccia(sv, 3)
+		if not is_inside_tree():
+			return
 	# il jumpscare della prima morte per medusa (JumpscareGlitch: lo schermo che si rompe, uno shader che legge lo
 	# schermo): senza, al primo morso 1 pipeline "canvas" (15 novembre). Sullo schermo vero, dietro la schermata di
 	# caricamento, a forza 0 (non cambia niente di quello che si vede): la pipeline è quella del suo framebuffer.

@@ -227,10 +227,9 @@ func _scena_squalo(start: Marker3D) -> void:
 	var chiusa_rif := (sch.global_basis * sch.get_bone_global_rest(int(oss["bocca"])).origin).distance_to(
 		sch.global_basis * sch.get_bone_global_rest(int(oss["mento_punta"])).origin)
 	var minaccia_t: float = s.tempi.get("minaccia", 2.4)
-	# (dalla 0.3.23) il buio coi tre lampi, ti annusa con la goccia sullo schermo, i morsi imprevedibili
+	# (dalla 0.3.23) il buio coi tre lampi, ti annusa, i morsi imprevedibili
 	var luce_t: float = s.tempi.get("luce", 0.0)
 	var apre_t: float = s.tempi.get("apre", minaccia_t - 0.4)
-	var goccia_t: float = s.tempi.get("goccia", 4.4)
 	var morsi: Array = s.tempi.get("morsi", [])
 	var pausa: Array = s.tempi.get("pausa", [0.0, 0.0])
 	var buio_max := 0.0
@@ -243,7 +242,6 @@ func _scena_squalo(start: Marker3D) -> void:
 	var annusa_chiusa := 0.0
 	var annusa_lato: Array[float] = []
 	var goccia_vista := 0
-	var goccia_fuori := false
 	var pausa_ferma := 0.0
 	var testa_prima := Vector3.ZERO
 	var ultimo_chiusa := 0
@@ -289,12 +287,10 @@ func _scena_squalo(start: Marker3D) -> void:
 				lampo_ultimo = t
 			if not acceso:
 				buio_max = maxf(buio_max, lu)
-		# la goccia: sullo schermo solo nella sua finestra
+		# la goccia sullo schermo non c'è più (l'autore, 26 dicembre)
 		var gv: bool = s.call(&"goccia_visibile")
 		if gv:
 			goccia_vista += 1
-			if t < goccia_t - 0.02 or t > goccia_t + 2.8:
-				goccia_fuori = true
 		# lo scatto: quanto cambia in un fotogramma la velocità con cui gira lo sguardo (un tremore la fa saltare)
 		var av := -cam.global_basis.z
 		if avanti_prima != Vector3.ZERO:
@@ -471,8 +467,7 @@ func _scena_squalo(start: Marker3D) -> void:
 	check(annusa_chiusa < chiusa_rif + 0.03, "annusando la bocca è chiusa (labbro-mento al più %.3f m)" % annusa_chiusa)
 	check(annusa_lato.size() == 2 and annusa_lato[0] < -0.1 and annusa_lato[1] > 0.1,
 		"il muso (e il fiuto) passa dalla sinistra alla destra della camera (%s m)" % str(annusa_lato.map(func(x): return snappedf(x, 0.01))))
-	check(goccia_vista > 60 and not goccia_fuori and not bool(s.call(&"goccia_visibile")),
-		"la goccia di bava sullo schermo si vede solo nella sua finestra (%d fotogrammi) e alla fine non resta niente" % goccia_vista)
+	check(goccia_vista == 0, "nessuna goccia sullo schermo (%d fotogrammi)" % goccia_vista)
 	check(pausa_ferma < 0.04, "nella pausa la testa resta ferma (al più %.3f m/s)" % pausa_ferma)
 	check(ultimo_chiusa >= 15, "l'ultimo morso resta chiuso (%d fotogrammi a 60 fps)" % ultimo_chiusa)
 	var lampade_ok := true

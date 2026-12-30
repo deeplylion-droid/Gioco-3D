@@ -43,7 +43,9 @@ const BUS_DEL_VOLUME := {"generale": &"Master", "musica": BUS_MUSICA, "ambiente"
 const ABBASSAMENTO_GENERALE_DB := -20.0
 ## Le impostazioni salvate prima dell'abbassamento non hanno questa versione: il loro volume generale
 ## torna al massimo, altrimenti il vecchio 10% diventerebbe 20 dB più basso ancora.
-const VERSIONE_VOLUMI := 2
+## 4: il gioco è tornato com'era (0.9.0). La 0.7 e la 0.8 (3) avevano un altro missaggio, col generale al 70% di serie: quei volumi, qui, sarebbero
+## sbagliati, e ripartono tutti da com'erano di serie.
+const VERSIONE_VOLUMI := 4
 
 ## Taratura per cartella: [bus, volume dB, unit_size (0 = non posizionale), max_distance, variazione di tono (semitoni)].
 const PER_CARTELLA := {
@@ -521,8 +523,13 @@ func carica_impostazioni() -> void:
 			var v: Variant = cfg.get_value(SEZIONE, k, PREDEFINITI[k])
 			if v is float or v is int:
 				volumi[k] = clampf(float(v), 0.0, 1.0)
-		if int(cfg.get_value(SEZIONE, "versione", 1)) < VERSIONE_VOLUMI:
+		var scritta := int(cfg.get_value(SEZIONE, "versione", 1))
+		if scritta < 2:
 			volumi["generale"] = PREDEFINITI["generale"]
+		elif scritta == 3:
+			for k in PREDEFINITI:
+				volumi[k] = PREDEFINITI[k]
+		if scritta < VERSIONE_VOLUMI:
 			_salvataggio_pendente = 0.3
 	_applica_volumi()
 

@@ -1017,3 +1017,20 @@ L'autore ha provato la 0.8.1: «Non vedo il trailer iniziale, schermo nero e sen
 - Nessuna attesa senza un tetto, e una schermata che dura più di cinque secondi dice a che punto è.
 - I passaggi fra due pezzi giusti si provano insieme: spot, menu e velo erano provati ognuno da solo (`test_spot_si_vede.gd`).
 - Gli shader si cuociono solo per Vulkan: l'avvio sicuro non passa a DirectX 12 al primo colpo.
+
+## Il ritorno (26-30 dicembre)
+
+L'autore ha provato la 0.8.2 e l'ha bocciata: «hai fatto un casino, riporta tutto indietro». Il mandato del 24 dicembre è finito e le sezioni che parlano della 0.7 e della 0.8, qui sopra, **non valgono più** per quello che c'era già: menu, avvio, caricamento, inizio, luci, ambienti, suoni, morti, lancia, comandi. Valgono solo per le zone nuove, e solo dove non contraddicono questa.
+
+**Le sue decisioni.**
+- Torna tutto com'era: «vecchio avvio, vecchio menu, vecchio inizio del gioco dove ti alzi e vedi lo squalo». Base: la 0.6.1.
+- Via per sempre: il televisore, le gocce davanti agli occhi (anche quella di bava dello squalo), l'omino stilizzato dei comandi, le mani e l'animazione nuova della lancia.
+- Restano **solo le zone nuove** (rapide, retro della giostra coi disegni falsi, camerini e teatro d'ombre, spettacolo, deposito dei premi, stazione nel tunnel), «da però adattare allo stile del gioco vecchio»: stessa luce, stesso buio, stesso dettaglio, stessa atmosfera.
+- «Mi hai schiarito tutto, cosa schiarisci?»: **non si schiarisce niente**. Il gioco deve diventare più horror, più buio, con vignettatura ed effetti di ultima generazione **sopra** quello che c'era, senza rifarlo.
+- Lo squalo: «dovevi creare uno scheletro epico per quello squalo e animarlo benissimo». È la prima cosa da potenziare.
+- «L'ottimizzazione adesso è terribile, lagga tantissimo»: niente scatti e caricamento corto, misurati contro la 0.6.1.
+- Si resta su Godot («Allora tieni Godot»).
+
+**La regola che ne viene.** Niente di quello che c'era si cambia senza farglielo vedere prima, su asset veri, e avere il suo sì. Luci e colori compresi.
+
+**La 0.9.0** è la sola base: niente zone nuove, niente di nuovo da vedere. Della 0.8.2 resta una correzione invisibile, le pipeline preparate per l'antialiasing giusto (meno scatti la prima volta che si vede una stanza).

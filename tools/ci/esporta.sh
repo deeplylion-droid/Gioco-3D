@@ -17,7 +17,9 @@ esporta() {
   xvfb-run -a -s "-screen 0 320x180x24" godot --path godot --rendering-driver vulkan --export-release "$@" 2>&1 | tee build/esporta.log
   local cotti; cotti=$(grep -c "vulkan.cache" build/esporta.log || true)
   echo "shader cotti nel pacchetto: $cotti"
-  if [ "$cotti" -lt 100 ]; then echo "::error::l'esportazione non ha cotto gli shader"; return 1; fi
+  # (la 0.8.2 ne cuoceva 158 con 263 file di shader; da quando il gioco è tornato alla base della 0.6.1 i file sono 67. Senza cottura
+  # sono 0, e 16 se restano le scene già convertite)
+  if [ "$cotti" -lt 40 ]; then echo "::error::l'esportazione non ha cotto gli shader"; return 1; fi
 }
 case "$1" in
   windows)

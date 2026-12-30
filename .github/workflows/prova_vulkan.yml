@@ -84,7 +84,7 @@ jobs:
             || { tail -40 build/esporta.log; exit 1; }
           cotti=$(grep -c "vulkan.cache" build/esporta.log || true)
           echo "shader cotti nel pacchetto: $cotti"
-          test "$cotti" -ge 100
+          test "$cotti" -ge 40
           test -f build/linux/JillyJubilee.x86_64 -a -f build/linux/JillyJubilee.pck
 
       - uses: actions/upload-artifact@v4

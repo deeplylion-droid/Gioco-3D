@@ -20,13 +20,18 @@ const SEZIONE := "grafica"
 ## Sale quando cambiano i valori di serie che vanno imposti anche a chi ha già salvato.
 ## 2: glow e grana spenti di serie (riscontro dell'utente sulla v0.2.1).
 ## 3: la grana di nuovo spenta per tutti, una volta (sulla 0.3.16 con la nebbia viola stonava: richiesta dell'utente).
-const VERSIONE := 3
+## 6: il gioco è tornato com'era (0.9.0). Le impostazioni scritte dalla 0.7 e dalla 0.8 (4 e 5) avevano altre voci, e lì la qualità scendeva
+##    da sola: di quelle restano schermo, comandi e aiuti; il resto torna di serie e la prova della qualità si rifà.
+const VERSIONE := 6
+const RESTANO_DALLA_08 := ["modalita_finestra", "risoluzione", "vsync", "limite_fps", "fov", "luminosita", "calibrato", "riduci_lampi", "forme_colori",
+	"sensibilita_mouse", "sensibilita_levetta", "vibrazione", "inverti_y", "oscillazione_camera"]
 const POST_SHADER := preload("res://addons/grafica/post_processing.gdshader")
 
 const RISOLUZIONI: Array[Vector2i] = [
 	Vector2i(1280, 720), Vector2i(1600, 900), Vector2i(1920, 1080),
 	Vector2i(2560, 1440), Vector2i(3840, 2160)]
 const PRESET_NOMI: Array[String] = ["basso", "medio", "alto", "ultra"]
+const MSAA_PROGETTO := "rendering/anti_aliasing/quality/msaa_3d"
 
 ## Valori iniziali. Le chiavi presenti anche in PRESET le decide il preset.
 const PREDEFINITI := {
@@ -241,6 +246,13 @@ func carica() -> void:
 		valori["grana"] = false
 	if int(cfg.get_value(SEZIONE, "versione", 1)) < 3:
 		valori["grana"] = false
+	if int(cfg.get_value(SEZIONE, "versione", 1)) in [4, 5]:
+		for k in PREDEFINITI:
+			if k not in RESTANO_DALLA_08:
+				valori[k] = PREDEFINITI[k]
+		for k in PRESET[valori["preset"]]:
+			valori[k] = PRESET[valori["preset"]][k]
+		valori["qualita_provata"] = false
 
 
 func salva() -> void:
@@ -334,6 +346,11 @@ func _applica_viewport() -> void:
 	vp.use_taa = aa == 3 and upscaler != 2
 	vp.msaa_3d = [Viewport.MSAA_DISABLED, Viewport.MSAA_2X, Viewport.MSAA_4X,
 		Viewport.MSAA_8X][clampi(aa - 3, 0, 3)] if aa >= 4 else Viewport.MSAA_DISABLED
+	# Il motore prepara le pipeline nei thread, prima che servano, per l'antialiasing scritto nelle impostazioni del progetto e non per
+	# quello della finestra (RenderForwardClustered._update_global_pipeline_data_requirements_from_project). Il progetto diceva 4x e i
+	# preset SMAA: quelle preparate non servivano a niente, e ogni materiale nuovo si compilava disegnandolo, a scatti.
+	if int(ProjectSettings.get_setting(MSAA_PROGETTO, 0)) != int(vp.msaa_3d):
+		ProjectSettings.set_setting(MSAA_PROGETTO, int(vp.msaa_3d))
 	vp.use_debanding = true
 	var q := int(valori["qualita_texture"])
 	vp.anisotropic_filtering_level = [Viewport.ANISOTROPY_2X, Viewport.ANISOTROPY_4X,

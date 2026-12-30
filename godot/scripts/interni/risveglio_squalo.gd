@@ -29,7 +29,8 @@ const TEMPI := "res://assets/models/mascotte/mostro_squalo_A_rig.json"
 const SHADER_BOCCA := preload("res://shaders/creature/bocca_squalo.gdshader")
 ## I denti in più (file di squalo dietro quelli del modello): avorio sporco, le file dentro in ombra.
 const SHADER_DENTI := preload("res://shaders/creature/denti_squalo.gdshader")
-## La goccia di bava sullo schermo (dalla 0.3.23).
+## La goccia di bava sullo schermo (0.3.23-0.6.1): l'autore non la vuole più (26 dicembre, «le gocce davanti, bruttissime»). Resta qui, spenta.
+static var goccia_sullo_schermo := false
 const SHADER_GOCCIA := preload("res://shaders/creature/goccia_schermo.gdshader")
 ## Dove stanno le luci del corridoio che si spengono nel buio (spazio di questo nodo: x di lato, z verso il giocatore;
 ## la porta è verso -z): dalla porta a 6 m dietro il giocatore, dove la lampada 02 illumina ancora.
@@ -449,7 +450,7 @@ func _suoni_e_porta(R: float, E: float, porta_t: float) -> void:
 	if _t > float(tempi.get("luce", 0.0)):
 		_suona("luce", &"neon_clic", _lampada_vicina(), 0.9, -2.0)
 	# la goccia di bava che cade sulla faccia
-	if _t > float(tempi.get("goccia", INF)):
+	if goccia_sullo_schermo and _t > float(tempi.get("goccia", INF)):
 		_suona("goccia", &"goccia_acqua", _p.camera, 0.8, 2.0)
 	if _t > float(tempi.get("suono_minaccia", 0.8)):
 		_suona("minaccia", &"squalo_minaccia", _nodo_bocca())
@@ -588,6 +589,8 @@ func _lampada_vicina() -> Vector3:
 ## prima della scena), poi si nasconde, e si vede solo dalla GOCCIA per [constant DURATA_GOCCIA] s, mentre la scena è
 ## in corso: alla fine, se la scena si interrompe o il livello se ne va, non resta niente sullo schermo.
 func _crea_goccia() -> void:
+	if not goccia_sullo_schermo:
+		return
 	_goccia_strato = CanvasLayer.new()
 	_goccia_strato.name = "GocciaSchermo"
 	_goccia_strato.layer = 2
