@@ -50,8 +50,6 @@ var nastro: NastroRapide
 ## Quanto dura la vacanza prima che lei arrivi, per chi se la prende (s), e quanto sono accese le lucine intanto.
 const VACANZA := 40.0
 const LUCINE_DI_GIORNO := 0.45
-## Le rosse d'emergenza col sole su: un po' meno che nella notte, che la cosa più chiara resti il disco.
-const ROSSE_DI_GIORNO := 0.72
 ## Il faro caduto prova a ripartire: la prima volta quando dalla terrazza ci si volta a guardare (o dopo [constant PRIMA_PROVA] s), poi ogni tanto.
 const PRIMA_PROVA := 7.0
 const OGNI_PROVA := Vector2(25.0, 40.0)
@@ -122,7 +120,7 @@ func _ready() -> void:
 	_ripartenze()
 	await respiro()
 	guscio.accendi_lucine(LUCINE_DI_GIORNO)
-	guscio.rosse(ROSSE_DI_GIORNO, 1.0)
+	guscio.rosse(1.0)
 	# le orme piccole, bagnate, nella gola d'ingresso: vanno dove vai tu (racconto)
 	# (asciugandosi hanno lasciato il sale, come sul terzo scoglio: scure e bagnate, su questa roccia, non si leggevano)
 	for d: Decal in Contrassegni.orme(self, Vector3(1.3, 0.0, 0.25), Vector3(2.35, 0.0, 2.2), true):
@@ -519,8 +517,8 @@ func _nebbia(volume: AABB) -> void:
 	var z := ZonaNebbiaViola.new()
 	z.name = "NebbiaViola"
 	z.quota = global_position.y - 2.6
-	z.aria = 0.6
-	z.alone = 0.45
+	z.aria = 0.35
+	z.alone = 0.35
 	_viola = CollisionShape3D.new()
 	var b := BoxShape3D.new()
 	b.size = volume.size

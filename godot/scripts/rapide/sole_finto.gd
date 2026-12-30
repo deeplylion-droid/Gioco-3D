@@ -26,7 +26,7 @@ const ROSSO_BASSO := Color(1.0, 0.17, 0.035)
 const PERNO := 12.0
 ## Spento il sole, resta la notte che entra dal boccaporto dietro la tela: fredda, appena quanto basta a staccare le sagome. Gli occhi ci
 ## mettono qualche secondo ad abituarsi, e ogni colpo di luce li acceca di nuovo.
-const LUNA := 2.0
+const LUNA := 1.8
 const ABITUA := 5.0
 const ABITUA_DOPO := 2.4
 ## Che cosa si vede controluce nel lampo: la catena tesa, il bambino che la tira, il bambino in piedi con la catena rotta.
@@ -94,7 +94,7 @@ func _ready() -> void:
 	_luce_luna.light_color = Color(0.45, 0.62, 1.0)
 	_luce_luna.omni_range = 40.0
 	_luce_luna.omni_attenuation = 0.8
-	_luce_luna.light_specular = 0.6
+	_luce_luna.light_specular = 0.25
 	_luce_luna.light_volumetric_fog_energy = 0.6
 	_luce_luna.visible = false
 	_luce_luna.set_meta(&"risveglio_ignora", true)
@@ -231,6 +231,11 @@ func lampeggia(posa: float) -> void:
 	_tw_lampo.tween_callback(lampo.bind(0.0, posa))
 	_tw_lampo.tween_interval(0.09)
 	_tw_lampo.tween_method(lampo.bind(posa), 0.75, 0.0, 0.34)
+
+
+## Vero mentre il faro prova a ripartire o c'è un lampo: gli altri battiti di luce aspettano (mai più di tre colpi al secondo, tutti insieme).
+func in_colpo() -> bool:
+	return _prova > 0.0 or _lampo > 0.0
 
 
 func ora() -> float:

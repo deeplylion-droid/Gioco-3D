@@ -643,8 +643,8 @@ const PALO_A := Vector3(24.8, 3.6, -5.9)
 const PALO_B := Vector3(33.6, 4.2, -5.0)
 ## Le lampade d'emergenza, le stesse della sala: una ogni dodici-quindici metri, sul punto dove si va. Una gabbia sopra la bocca della galleria,
 ## alle spalle di chi esce sulla pedana; una rossa sul palo in mezzo (la si vede già dalla curva: di lì passa la strada alta); una sul muro in
-## faccia alla bocca della gola; una in fondo, sopra l'imbarco. Il faro cadendo se le porta via: le rosse tornano con la corrente del cratere
-## (GiroRapide), la gabbia no.
+## faccia alla bocca della gola; una in fondo, sopra l'imbarco; e una alla prima curva della galleria, in faccia alla porta. Il faro cadendo se
+## le porta via: le rosse tornano con la corrente del cratere (GiroRapide), la gabbia no.
 var _rosse: Array[OmniLight3D] = []
 var _gabbia: SpotLight3D
 var _globo: StandardMaterial3D
@@ -674,26 +674,48 @@ func _lampade() -> void:
 		_gabbia.basis = Basis.looking_at(Vector3(3.4, -2.5, -2.6), Vector3.UP)
 		_gabbia.set_meta(&"risveglio_ignora", true)
 		add_child(_gabbia)
+	# alla prima curva della galleria, in faccia a chi apre la porta: è il punto a cui andare. Lì le pareti sono a un metro: metà luce
+	_rossa_a_muro("LampadaRossaCurva", Vector3(2.4, 2.2, 1.9), Vector3(1, 0, 0), 0.5, 0.045)
 	# sul palo di mezzo, dalla parte della strada
 	var q := PALO_MEZZO + Vector3.DOWN * 1.15
 	var lp := LampadaMuro.monta(self, q, Vector3(1.0, -0.35, 0.55), true, 0.056)
 	lp.name = "LampadaRossaPalo"
 	_rosse.append(_rossa(lp.position + Vector3(0.30, -0.12, 0.17)))
 	# in faccia alla bocca della gola: si vede dalla spiaggia e dalla cengia, è lì che si va (mezzo metro sopra il tubo di bambù)
-	h = _muro(Vector3(33.0, 1.7, 21.8), Vector3(0.77, 0, 0.635), 4.0)
-	if not h.is_empty():
-		var l := LampadaMuro.monta(self, h[0] + h[1] * 0.01, h[1] + Vector3.DOWN * 0.35)
-		l.name = "LampadaRossaBocca"
-		_rosse.append(_rossa(h[0] + h[1] * 0.42 + Vector3.DOWN * 0.12))
+	_rossa_a_muro("LampadaRossaBocca", Vector3(33.0, 1.6, 21.8), Vector3(0.77, 0, 0.635))
 	# in fondo alla gola: la parete di fuori, sopra la testa e sopra il tubo, dove si vede dall'imbarco
-	for verso: Vector3 in [Vector3(0.3, 0, 1), Vector3(-0.15, 0, 1)]:
-		h = _muro(Vector3(19.4, 0.3, 25.6), verso, 6.0)
-		if h.is_empty():
-			continue
-		var l := LampadaMuro.monta(self, h[0] + h[1] * 0.01, h[1] + Vector3.DOWN * 0.35)
-		l.name = "LampadaRossaGola"
-		_rosse.append(_rossa(h[0] + h[1] * 0.42 + Vector3.DOWN * 0.12))
-		break
+	_rossa_a_muro("LampadaRossaGola", Vector3(19.2, 0.2, 25.6), Vector3(0.3, 0, 1))
+
+
+## Una rossa sulla roccia che si incontra da [param da] verso [param verso]. La roccia è a gobbe: la piastra sta su una piazzola di cemento, che
+## sporge di [param sporge] m sul punto e copre i vuoti.
+func _rossa_a_muro(nome: String, da: Vector3, verso: Vector3, quanto := 1.0, sporge := 0.025) -> void:
+	var h := _muro(da, verso, 6.0)
+	if h.is_empty():
+		return
+	var n: Vector3 = h[1]
+	var p: Vector3 = h[0] + n * sporge
+	var l := LampadaMuro.monta(self, p, n + Vector3.DOWN * 0.35)
+	l.name = nome
+	var piastra := l.get_node(^"Piastra") as MeshInstance3D
+	var b := BoxMesh.new()
+	b.size = Vector3(0.36, 0.19, 0.20)
+	_mesh(b, _cemento(), Vector3(0.0, 0.0, -LampadaMuro.PIASTRA.z * 0.5 - b.size.z * 0.5), false, piastra).name = "Piazzola"
+	_rosse.append(_rossa(p + n * 0.40 + Vector3.DOWN * 0.12, quanto))
+
+
+var _m_cemento: StandardMaterial3D
+
+
+func _cemento() -> StandardMaterial3D:
+	if _m_cemento == null:
+		_m_cemento = StandardMaterial3D.new()
+		_m_cemento.resource_name = "piazzola_cemento"
+		_m_cemento.albedo_color = Color(0.33, 0.32, 0.30)
+		_m_cemento.roughness = 0.95
+		_m_cemento.normal_enabled = true
+		_m_cemento.normal_texture = load("res://assets/fiume_lento/texture/cemento_nrm.jpg")
+	return _m_cemento
 
 
 ## La lampada a gabbia della sala su un muro: [param p] un punto del muro, [param fuori] verso la stanza. Sulla roccia, che è a gobbe, sta su
@@ -716,14 +738,9 @@ func gabbia_a_muro(padre: Node3D, nome: String, p: Vector3, fuori: Vector3, spor
 	vetro.emission_energy_multiplier = GLOBO
 	(l.find_child("globo", true, false) as MeshInstance3D).material_override = vetro
 	if sporge > 0.0:
-		var cemento := StandardMaterial3D.new()
-		cemento.albedo_color = Color(0.33, 0.32, 0.30)
-		cemento.roughness = 0.95
-		cemento.normal_enabled = true
-		cemento.normal_texture = load("res://assets/fiume_lento/texture/cemento_nrm.jpg")
 		var b := BoxMesh.new()
 		b.size = Vector3(0.40, 0.50, 0.24)
-		_mesh(b, cemento, Vector3(0.0, 0.0, -b.size.z * 0.5), false, l).name = "Piazzola"
+		_mesh(b, _cemento(), Vector3(0.0, 0.0, -b.size.z * 0.5), false, l).name = "Piazzola"
 	return l
 
 
@@ -737,7 +754,7 @@ func _muro(da: Vector3, verso: Vector3, quanto: float) -> Array:
 	return [h["position"] - o, Vector3(n.x, 0.0, n.z).normalized()]
 
 
-func _rossa(dove: Vector3) -> OmniLight3D:
+func _rossa(dove: Vector3, quanto := 1.0) -> OmniLight3D:
 	var o := OmniLight3D.new()
 	o.name = "LuceRossa"
 	o.light_color = Color(1.0, 0.035, 0.02)
@@ -746,6 +763,7 @@ func _rossa(dove: Vector3) -> OmniLight3D:
 	o.light_volumetric_fog_energy = 2.2
 	o.position = dove
 	o.set_meta(&"risveglio_ignora", true)
+	o.set_meta(&"quanto", quanto)
 	add_child(o)
 	return o
 
@@ -753,7 +771,7 @@ func _rossa(dove: Vector3) -> OmniLight3D:
 ## Quanto sono accese le rosse (0-1), e la gabbia della pedana ([param gabbia], di serie uguale).
 func rosse(k: float, gabbia := -1.0) -> void:
 	for o in _rosse:
-		o.light_energy = GiroRapide.ROSSA * k
+		o.light_energy = GiroRapide.ROSSA * k * float(o.get_meta(&"quanto"))
 		o.visible = k > 0.01
 	if _gabbia:
 		var g := k if gabbia < 0.0 else gabbia
@@ -763,8 +781,8 @@ func rosse(k: float, gabbia := -1.0) -> void:
 
 
 ## Quanto illumina una torcia: la parete accanto si deve accendere quanto la fiamma. E quanto il riverbero nella galleria d'ingresso.
-const LUCE_TORCIA := 1.9
-const RIVERBERO := 2.2
+const LUCE_TORCIA := 2.2
+const RIVERBERO := 1.8
 ## Una torcia su tre brucia ancora: dietro R4, sulla spiaggia, al gomito della gola, all'imbarco.
 const TORCE_VIVE := [1, 4, 8, 11]
 var _luci_torce: Array[OmniLight3D] = []

@@ -10,7 +10,7 @@ uniform float rap_notte = 0.0;               // 1: il sole è caduto
 uniform float rap_luna = 0.0;                // 0-1: spento il sole, la notte che entra dal boccaporto dietro la tela
 uniform float rap_lampo = 0.0;               // il fulmine dietro la tela
 uniform float rap_prova = 0.0;               // il faro caduto che prova a ripartire (0-1): dentro il disco c'è chi lo tira su
-uniform vec4 rap_tela = vec4(0.42, 0.22, 2.8, 0.55);      // quanto luce: la fascia attorno al disco, il filo lungo l'orizzonte, la stoffa al buio, il disco
+uniform vec4 rap_tela = vec4(0.40, 0.16, 2.0, 0.70);      // quanto luce: la fascia attorno al disco, il filo lungo l'orizzonte, la stoffa al buio, il disco
 uniform float rap_pende = 0.0;               // il sole appeso si sposta (m, lungo la tela)
 uniform vec4 rap_sagoma = vec4(0.0, 0.0, 0.0, 0.0);     // x,y del bambino rispetto al sole, z: 0 niente 1 tira 2 in piedi, w: lato
 const vec2 RAP_C = vec2(22.0, 11.0);
@@ -61,7 +61,7 @@ float rap_bimbo(vec2 p, float posa) {
 	return smoothstep(0.012, -0.012, d);
 }
 // il rosso della lampada, più scuro mentre scende
-vec3 rap_brace() { return mix(vec3(0.85, 0.075, 0.006), vec3(0.80, 0.045, 0.004), smoothstep(0.0, 0.85, rap_ora)); }
+vec3 rap_brace() { return mix(vec3(1.0, 0.205, 0.022), vec3(1.0, 0.095, 0.008), smoothstep(0.0, 0.85, rap_ora)); }
 // quanto della tela prende luce: 1 attorno al disco, zero in alto e di lato (d di fianco e in su, in metri)
 float rap_fascia(float xs, float su) { float k = xs / 10.5, h = max(su - 0.6, 0.0) / 3.1; return exp(-k * k) * exp(-h * h); }
 // il filo di tramonto lungo tutto l'orizzonte dipinto: è basso e largo, e ci si stagliano palme, tiki e fenicotteri anche lontano dal disco
@@ -71,7 +71,7 @@ vec3 rap_specchio(vec3 p, vec3 r) {
 	vec2 o = p.xz - RAP_C; float A = dot(r.xz, r.xz), B = dot(o, r.xz), C = dot(o, o) - RAP_R * RAP_R;
 	vec3 q = p + r * ((-B + sqrt(max(B * B - A * C, 0.0))) / max(A, 1e-5));
 	float xs = (atan(q.z - RAP_C.y, q.x - RAP_C.x) - rap_sole.x) * RAP_R - rap_pende, d = length(vec2(xs, q.y - rap_sole.y));
-	return rap_brace() * rap_sole.w * (1.10 * rap_tela.w * smoothstep(rap_sole.z + 0.5, rap_sole.z - 0.9, d) + 0.40 * rap_tela.x * rap_fascia(xs, q.y - rap_sole.y) + 0.40 * rap_tela.y * rap_orizzonte(xs, q.y)) * smoothstep(-1.5, 0.4, q.y);
+	return rap_brace() * rap_sole.w * (0.80 * rap_tela.w * smoothstep(rap_sole.z + 0.5, rap_sole.z - 0.9, d) + 0.40 * rap_tela.x * rap_fascia(xs, q.y - rap_sole.y) + 0.40 * rap_tela.y * rap_orizzonte(xs, q.y)) * smoothstep(-1.5, 0.4, q.y);
 }
 vec3 rap_scala(vec3 a, vec3 b, vec3 c, vec3 d, float v) {
 	return v < 0.22 ? mix(a, b, smoothstep(0.0, 0.22, v)) : v < 0.55 ? mix(b, c, smoothstep(0.22, 0.55, v)) : mix(c, d, smoothstep(0.55, 1.0, v));
@@ -107,7 +107,7 @@ vec3 cielo_rapide(float a, float y, float fine) {
 	col = mix(vec3(gr), col, 0.55) * vec3(0.82, 0.40, 0.30) * (0.012 + rap_tela.x * fascia + rap_tela.y * rap_orizzonte(xs, y)) * rap_sole.w;
 	col += vec3(0.0016, 0.0030, 0.0046) * rap_tela.z * (0.45 + 1.1 * nu) * (1.0 - 0.6 * fascia);
 	// la notte: petrolio, quasi nero
-	vec3 nott = rap_scala(vec3(0.010, 0.017, 0.028), vec3(0.007, 0.012, 0.022), vec3(0.004, 0.007, 0.014), vec3(0.002, 0.003, 0.008), v) * (0.7 + 0.6 * nu) * (1.0 + 3.2 * rap_luna);
+	vec3 nott = rap_scala(vec3(0.010, 0.017, 0.028), vec3(0.007, 0.012, 0.022), vec3(0.004, 0.007, 0.014), vec3(0.002, 0.003, 0.008), v) * (0.7 + 0.6 * nu) * (1.0 + 3.0 * rap_luna);
 	col = mix(col, nott, n);
 	// la lampada dietro la tela: disco, orlo, alone nella trama
 	float d = length(vec2(xs, y - rap_sole.y)), rs = rap_sole.z, f = rap_sole.w;

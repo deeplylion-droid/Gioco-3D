@@ -10,7 +10,7 @@ const GRUPPI := {
 	"scene": "orme_in,lez_4,lez_7,orma_3,orma_6,tra_3,tra_4,tra_5,agn,agn_2,fen,lam_1,lam_2,lam_3,bello",
 }
 ## «viste=vicini»: gli oggetti piccoli appesi o appoggiati, da mezzo metro, da due parti, con una luce sulla camera: si vede se toccano.
-const VICINI := ["LampadaGabbiaPedana", "LampadaRossaPalo", "LampadaRossaBocca", "LampadaRossaGola", "LucinaViva_0", "LucinaViva_1", "LucinaViva_2", "LampadaGabbiaUscita",
+const VICINI := ["LampadaRossaCurva", "LampadaGabbiaPedana", "LampadaRossaPalo", "LampadaRossaBocca", "LampadaRossaGola", "LucinaViva_0", "LucinaViva_1", "LucinaViva_2", "LampadaGabbiaUscita",
 	"LampadaNastro0", "LampadaNastro1", "LampadaNastro2", "Braciere", "Paletto", "FoglioUscita", "GommoneArenato"]
 const VISTE := {   # occhio, mira, quota del sole, campo
 	"cart1": [Vector3(10.6, 2.2, -1.2), Vector3(30.0, 1.9, 4.6), 4.2, 75.0],
@@ -44,6 +44,7 @@ const VISTE := {   # occhio, mira, quota del sole, campo
 	"spiaggia_b": [Vector3(38.3, 0.8, 5.0), Vector3(43.0, 1.0, 9.6), 0.95, 75.0], "cengia_giu": [Vector3(31.4, 2.5, 6.8), Vector3(33.8, 0.2, 14.0), 0.95, 75.0],
 	"gola_giu": [Vector3(35.6, 0.7, 17.8), Vector3(32.0, -0.9, 23.0), 0.6, 75.0], "gola_fine": [Vector3(28.7, -0.5, 25.5), Vector3(20.0, -1.6, 26.6), 0.1, 75.0],
 	# la notte: il nero, il cratere, il giro, il nastro, la terrazza; con «_p» il faro caduto prova a ripartire
+	"corri": [Vector3(27.2, -0.7, 26.0), Vector3(17.4, -2.0, 25.4), 0.0, 5.1], "corri_b": [Vector3(27.2, -0.7, 26.0), Vector3(17.4, -2.0, 25.4), 0.0, 5.1],
 	"nero": [Vector3(21.6, -1.1, 27.0), Vector3(17.4, -1.6, 24.0), 0.0, 3.6], "giro_22_p": [Vector3.ZERO, Vector3.ZERO, 0.0, 23.0], "giro_24": [Vector3.ZERO, Vector3.ZERO, 0.0, 24.2],
 	"nastro_a": [Vector3.ZERO, Vector3.ZERO, 0.0, 30.5], "nastro_b": [Vector3.ZERO, Vector3.ZERO, 0.0, 44.0], "balcone_p": [Vector3(4.6, 5.2, -3.2), Vector3(22.0, 0.0, 6.0), 0.0, 60.0],
 	"balcone_p2": [Vector3(4.6, 5.2, -3.2), Vector3(22.0, 0.0, 2.0), 0.0, 60.0], "terr_giu": [Vector3(4.0, 5.2, -5.6), Vector3(20.0, -1.5, 0.0), 0.0, 60.0],
@@ -198,10 +199,11 @@ func _giorno(q: float) -> void:
 		f.set_instance_shader_parameter(&"aria", 1.0)
 	z.guscio.accendi_lucine(0.0)
 	z.guscio.m_roccia.set_shader_parameter(&"lava", 0.0)
+	z.guscio.m_roccia.set_shader_parameter(&"batte", 0.0)
 	for l: Light3D in [z.giro.luce_lava, z.giro.luce_bocca, z.giro.luce_gola, z.giro._luce_uscita]:
 		l.visible = false
 	if z.guscio.has_method(&"rosse"):
-		z.guscio.call(&"rosse", float(z.get(&"ROSSE_DI_GIORNO")), 1.0)
+		z.guscio.call(&"rosse", 1.0)
 		(z.giro.get(&"_rossa_nastro") as Light3D).visible = false
 	z.giro._lapilli.emitting = false
 	for w in z.giro._acque:
@@ -209,9 +211,9 @@ func _giorno(q: float) -> void:
 
 
 func _scatta(n: String, cart: String) -> void:
-	var v: Array = VISTE[n]
+	var v: Array = VISTE[n] if VISTE.has(n) else VISTE[n.trim_suffix("_b")]      # («_b»: nel colpo del vulcano)
 	var g := z.giro
-	var di_notte := n.begins_with("not") or n == "lap" or n.begins_with("giro") or n.begins_with("balcone") or n.begins_with("terr") or n.begins_with("nastro") or n == "nero" or n == "lam_3"
+	var di_notte := n.begins_with("not") or n == "lap" or n.begins_with("giro") or n.begins_with("balcone") or n.begins_with("terr") or n.begins_with("nastro") or n == "nero" or n == "lam_3" or n.begins_with("corri")
 	z.lei.mostra(false)
 	z.luce_di_scena(Vector3.ZERO, 0.0, 0.0)
 	z.agnellino.bambino.visible = false
@@ -236,7 +238,9 @@ func _scatta(n: String, cart: String) -> void:
 			if ieri:
 				z.sole.forza = 0.35
 			z.luce_di_scena(Vector3(20.5, -1.5, -2.6) if ieri else Vector3(26.4, -1.55, -3.0), 0.9 if ieri else 0.7, 0.0)
-		g._notte(v[3] if n.begins_with("not") or n in ["lap", "nero", "lam_3"] else 30.0)
+		g._notte(v[3] if n.begins_with("not") or n.begins_with("corri") or n in ["lap", "nero", "lam_3"] else 30.0)
+		if g.has_method(&"_batti"):
+			g.call(&"_batti", 1.0 if n.ends_with("_b") else 0.0)
 		_stato(&"nera" if n in ["nero", "lam_3"] else &"morta")
 	# (gli occhi: nel nero e nel lampo che lo rompe non si sono ancora abituati)
 	if n in ["nero", "lam_3"] and not ieri:

@@ -14,6 +14,6 @@ void fragment() {
 	float w = 0.92 * pow(1.0 - k, 0.75) * (0.55 + 1.5 * k * (1.0 - 0.35 * k)); w *= 0.86 + 0.14 * sin(k * 11.0 - t * 1.5 + UV.x * 3.0); w = mix(0.7 * (1.0 - 0.5 * k), w, aria);
 	if (x > w) discard;
 	float c = 1.0 - x / max(w, 0.01);
-	vec3 col = mix(vec3(0.36, 0.024, 0.001), vec3(1.05, 0.23, 0.014), smoothstep(0.0, 0.8, c * (1.15 - k))); col *= 0.90 + 0.10 * sin(UV.x * 44.0 + k * 3.0);
+	vec3 col = mix(vec3(0.30, 0.022, 0.001), vec3(0.82, 0.20, 0.014), smoothstep(0.0, 0.8, c * (1.15 - k))); col *= 0.90 + 0.10 * sin(UV.x * 44.0 + k * 3.0);
 	ALBEDO = col * mix(0.015, 1.0, aria);
 }

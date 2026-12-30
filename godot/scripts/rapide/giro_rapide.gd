@@ -21,10 +21,15 @@ const IN_PIEDI := 2.5
 const CRATERE := 4.4
 const ONDA := 5.2
 const VELOCITA_ONDA := 5.5
-## Quanto accendono il cratere, la bocca del vulcano e il suo riverbero nella gola (scheda dello stile, 6).
-const LAVA := 3.2
-const BOCCA := 3.6
-const GOLA := 2.2
+## Quanto accendono il cratere, la bocca del vulcano e il suo riverbero nella gola (scheda dello stile, 6), e quanto di più nel colpo.
+const LAVA := 2.6
+const BOCCA := 2.6
+const GOLA := 1.6
+const COLPO := Vector3(1.1, 1.6, 1.9)
+## Il vulcano batte come un cuore: due colpi vicini e una pausa. Fra un battito e l'altro è buio; nel colpo si leggono la riva, gli spigoli e
+## il gommone. Mai più di due colpi al secondo; con «riduci i lampi» una luce sola che sale e scende piano.
+const BATTE := 1.7
+const SECONDO_COLPO := 0.40
 ## Il giro (s): vedi _tabella.
 const TOCCA := 15.1
 const SPINTA := 20.5
@@ -562,16 +567,15 @@ func _notte(s: float) -> void:
 	# (il faro cadendo si porta via tutte le lampade: è il nero. Con la corrente del cratere tornano le rosse, la gabbia della pedana no)
 	zona.guscio.rosse(smoothstep(CRATERE + 0.5, CRATERE + 0.6, s), 0.0)
 	_rossa_nastro.visible = s > CRATERE + 0.5
-	var k := smoothstep(CRATERE, CRATERE + 0.7, s) * (0.85 + 0.15 * sin(s * 7.0) * sin(s * 3.1))
+	var k := smoothstep(CRATERE, CRATERE + 0.7, s)
 	luce_lava.visible = k > 0.01
-	luce_lava.light_energy = LAVA * k
 	luce_lava.position = Vector3(22.0, 4.6, 11.0)
 	luce_bocca.visible = luce_lava.visible
-	luce_bocca.light_energy = BOCCA * k
 	luce_gola.visible = luce_lava.visible
-	luce_gola.light_energy = GOLA * k
 	_lapilli.emitting = k > 0.3 and fase != Fase.FATTO
 	zona.guscio.m_roccia.set_shader_parameter(&"lava", k)
+	_acceso = k
+	_batti(battito(s - CRATERE, bool(Grafica.valore("riduci_lampi"))))
 	if s > ONDA:
 		if _una(&"onda"):
 			for a in _acque:
@@ -583,6 +587,42 @@ func _notte(s: float) -> void:
 		m_onda.set_shader_parameter(&"rosa", clampf(1.0 - (f - _lunga_gola) / 14.0, 0.0, 1.0))
 		m_gorgo.set_shader_parameter(&"forza", smoothstep(_lunga_gola + 4.0, _lunga_gola + 14.0, f))
 		zona.guscio.m_roccia.set_shader_parameter(&"piena", -2.3 if f > _lunga_gola else -90.0)
+
+
+## Quanto è acceso il vulcano (0-1), e il battito di adesso ([param b], 0-1) su tutto quello che accende.
+var _acceso := 0.0
+var _t_batte := 0.0
+
+
+func _batti(b: float) -> void:
+	if zona.sole.in_colpo():
+		b = 0.0
+	luce_lava.light_energy = LAVA * _acceso * (1.0 + COLPO.x * b)
+	luce_bocca.light_energy = BOCCA * _acceso * (1.0 + COLPO.y * b)
+	luce_gola.light_energy = GOLA * _acceso * (1.0 + COLPO.z * b)
+	zona.guscio.m_roccia.set_shader_parameter(&"batte", b)
+
+
+## Il battito a [param s] secondi dal primo colpo; [param piano]: con «riduci i lampi».
+static func battito(s: float, piano := false) -> float:
+	if s < 0.0:
+		return 0.0
+	if piano:
+		return 0.5 * pow(sin(PI * fmod(s, BATTE * 2.0) / (BATTE * 2.0)), 2.0)
+	var f := fmod(s, BATTE)
+	return maxf(_colpo(f), 0.75 * _colpo(f - SECONDO_COLPO))
+
+
+static func _colpo(f: float) -> float:
+	return 0.0 if f < 0.0 else smoothstep(0.0, 0.09, f) * exp(-maxf(f - 0.09, 0.0) * 5.0)
+
+
+## Sul nastro e dalla terrazza il vulcano continua a battere.
+func _process(delta: float) -> void:
+	if fase < Fase.NASTRO or _acceso <= 0.0 or not is_visible_in_tree():
+		return
+	_t_batte += delta
+	_batti(battito(_t_batte, bool(Grafica.valore("riduci_lampi"))))
 
 
 func _siedi() -> void:

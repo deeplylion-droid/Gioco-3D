@@ -60,12 +60,12 @@ func _emergenza() -> Array:
 
 ## Di giorno: da ogni passo della strada si vede almeno una lampada accesa, e fra una e l'altra non ci sono mai più di sedici metri.
 func _lampade() -> void:
-	check(_emergenza() == [3, true], "tre rosse e la gabbia della pedana, accese %s" % [_emergenza()])
+	check(_emergenza() == [4, true], "quattro rosse e la gabbia della pedana, accese %s" % [_emergenza()])
 	var luci: Array = [z.guscio._gabbia]
 	luci.append_array(z.guscio._rosse)
 	luci.append_array(z.guscio._luci_torce)
 	var vive := luci.filter(func(l: Light3D) -> bool: return l.visible).map(func(l: Light3D) -> Vector3: return l.global_position)
-	var strada := PackedVector3Array([Vector3(8.6, 0.6, 0.6)])
+	var strada := PackedVector3Array([Vector3(0.7, 0, 0), Vector3(8.6, 0.6, 0.6)])
 	for s in ["R1", "R2", "R3", "R4", "R5"]:
 		strada.append(PiantaRapide.scoglio(s))
 	for s in ["ALTA", "BASSA", "GOLA"]:
@@ -88,7 +88,7 @@ func _lampade() -> void:
 	var vuote := []
 	for l: Node3D in z.guscio.find_children("Lampada*", "Node3D", false, false):
 		vuote.append([String(l.name), snappedf(z.guscio.global_position.distance_to(l.global_position), 0.1)])
-	check(vuote.size() == 4, "appese: %s" % [vuote])
+	check(vuote.size() == 5, "appese: %s" % [vuote])
 
 
 func _al(q: Vector3, mira: Vector3) -> void:
@@ -186,7 +186,28 @@ func _run() -> void:
 	check(ultimo > 0.9 and posa > 1.5, "nel nero l'ultimo lampo: è in piedi")
 	z.giro.set_physics_process(false)
 	z.giro._notte(5.1)
-	check(_emergenza() == [3, false], "con la corrente del cratere tornano le tre rosse, la gabbia della pedana no")
+	check(_emergenza() == [4, false], "con la corrente del cratere tornano le quattro rosse, la gabbia della pedana no")
+	print("Il vulcano batte")
+	var batte: Array[float] = []
+	for i in 60 * 12:
+		batte.append(GiroRapide.battito(i / 60.0))
+	var piano: Array[float] = []
+	for i in 60 * 12:
+		piano.append(GiroRapide.battito(i / 60.0, true))
+	var salto_piano := 0.0
+	for i in range(1, piano.size()):
+		salto_piano = maxf(salto_piano, absf(piano[i] - piano[i - 1]))
+	check(batte.max() > 0.95 and batte.min() < 0.01 and _colpi(batte) <= 2, "due colpi e una pausa: al più %d al secondo, e fra uno e l'altro è buio (%.3f)" % [_colpi(batte), batte.min()])
+	check(piano.max() < 0.55 and salto_piano < 0.03, "con «riduci i lampi» sale e scende piano (massimo %.2f, salto %.3f a fotogramma)" % [piano.max(), salto_piano])
+	z.giro._batti(0.0)
+	var riposo := z.giro.luce_gola.light_energy
+	z.giro._batti(1.0)
+	var colpo := z.giro.luce_gola.light_energy
+	z.sole._metti_prova(0.5)
+	z.giro._batti(1.0)
+	var zitto := z.giro.luce_gola.light_energy
+	z.sole._metti_prova(0.0)
+	check(colpo > riposo * 2.0 and is_equal_approx(zitto, riposo), "nel colpo la gola si accende (da %.1f a %.1f), e mentre il faro riparte il vulcano aspetta" % [riposo, colpo])
 	print("Gli occhi al buio")
 	z.sole.occhi = 0.0
 	z.sole._al_buio = 0.0
