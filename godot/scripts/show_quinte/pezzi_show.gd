@@ -213,6 +213,24 @@ static func moquette() -> ShaderMaterial:
 static func velluto() -> StandardMaterial3D:
 	return materiale("velluto", TQ + "velluto", Color(0.215, 0.050, 0.055), 1.5, 0.9)
 
+## Il nylon buttato sulle poltrone quando hanno chiuso: lattiginoso, sporco, e prende un filo di luce sulle grinze.
+static func nylon() -> StandardMaterial3D:
+	if not _materiali.has("nylon"):
+		var m := StandardMaterial3D.new()
+		m.resource_name = "nylon"
+		m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+		m.albedo_color = Color(0.40, 0.42, 0.41, 0.42)
+		m.albedo_texture = load(COLATURE)
+		m.normal_enabled = true
+		m.normal_texture = load("res://addons/acqua/textures/water_normal_a.png")
+		m.normal_scale = 0.9
+		m.uv1_scale = Vector3(1.1, 1.1, 1.0)
+		m.roughness = 0.20
+		m.metallic_specular = 0.6
+		m.cull_mode = BaseMaterial3D.CULL_DISABLED
+		_materiali["nylon"] = m
+	return _materiali["nylon"]
+
 static func ottone() -> StandardMaterial3D:
 	return colore("ottone", Color(0.62, 0.43, 0.18), 0.35, 0.85)
 

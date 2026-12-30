@@ -170,6 +170,7 @@ func _fari() -> void:
 			[Vector3(-8.0, 8.1, 7.0), Vector3(-3.0, -0.4, -3.0), Color(0.34, 0.26, 1.0), 5.0, 24.0],
 			[Vector3(8.0, 8.1, 7.0), Vector3(4.0, -0.4, -5.0), Color(1.0, 0.16, 0.42), 4.0, 24.0]]:
 		var s := SpotLight3D.new()
+		s.name = "FaroDelPalco"
 		s.position = f[0]
 		s.light_color = f[2]
 		s.spot_range = 22.0
@@ -177,7 +178,7 @@ func _fari() -> void:
 		s.spot_attenuation = 0.8
 		s.shadow_enabled = false
 		s.light_volumetric_fog_energy = 1.4
-		add_child(s)
+		add_child(s, true)
 		s.look_at(to_global(f[1]), Vector3.UP)
 		var ferro := _ferro()
 		var m := PezziVasca.cylinder(self, 0.16, 0.34, (f[0] as Vector3) + s.basis.z * 0.20, ferro, "FaroColorato")
@@ -393,6 +394,7 @@ func _chi_sta_sotto() -> void:
 	var cam := get_viewport().get_camera_3d()
 	if cam == null:
 		return
+	_tieni_lo_specchio(to_local(cam.global_position))
 	var sotto := to_local(cam.global_position).y < -0.55
 	if sotto == _da_sotto:
 		return
@@ -413,6 +415,30 @@ func _chi_sta_sotto() -> void:
 	if zona and zona.arredo and zona.arredo.nido:
 		for n in zona.arredo.nido:
 			n.visible = sotto
+
+
+## Lo specchio vero dell'acqua ridisegna la sala un'altra volta. Serve a chi la guarda da lontano, dalla tribuna e dal bordo; dall'isola in poi
+## bastano i riflessi dello schermo, come nelle altre acque del gioco. E dentro lo specchio niente ombre rifatte e niente seconda nebbia.
+var _specchio: Node
+var _specchio_acceso := true
+
+
+func _tieni_lo_specchio(occhi: Vector3) -> void:
+	if zona == null or not zona.pronta:
+		return
+	var a := zona.acque["Vasca"] as WaterBody
+	var serve := occhi.z > (6.0 if _specchio_acceso else 8.0)
+	if serve != _specchio_acceso:
+		_specchio_acceso = serve
+		a.planar_reflection_on_high = serve
+		if a._quality == 2:
+			a._set_planar(serve)
+			a.material.set_shader_parameter(&"reflection_mode", 2 if serve else 1)
+	var s: Node = a.get(&"_planar")
+	if s and s != _specchio:
+		_specchio = s
+		s.viewport.positional_shadow_atlas_size = 0
+		s.camera.environment.volumetric_fog_enabled = false
 
 
 # --- Comandi ----------------------------------------------------------------------------------------------------------

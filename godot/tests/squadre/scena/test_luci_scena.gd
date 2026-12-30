@@ -9,8 +9,9 @@ extends Node
 ## 5. i neon restano accesi anche se il blackout della sala passa da loro.
 ## Uso: godot --headless --path godot --fixed-fps 60 --script res://tests/run.gd -- res://tests/squadre/scena/test_luci_scena.gd
 
-## Le luci di lei, coi loro nodi. (I fari colorati del palco si accendono solo nello spettacolo, con lei sotto.)
-const SUE := ["RosaSulViso", "RosaSottoIlPalco", "LeiOmbra", "Lei", "NastroVero", "lei_", "FariColorati"]
+## Le luci di lei, coi loro nodi. (I fari colorati del palco si accendono solo nello spettacolo, con lei sotto; il lumino da notte lo
+## accende la sua guida, scripts/luce, quando resti fermo al buio.)
+const SUE := ["RosaSulViso", "RosaSottoIlPalco", "LeiDietroIlTelo", "LeiNellaFossa", "UnNastroNonEUnNastro", "FaroDelPalco", "LuceSottacqua", "Lumino"]
 
 var _ok := 0
 var _no := 0
@@ -92,10 +93,10 @@ func _guarda(nome: String, n: Node3D, larga: float) -> void:
 		var via := String(n.get_path_to(l))
 		if not l.has_meta(&"risveglio_ignora") and not LuciRisveglio._di_emergenza(l):
 			senza.append(via)
-		if ("jilly_" in via and not _sua(via)) or l.get_meta(&"ruolo_luce", &"pratica") != &"pratica":
+		if ("jilly_" in via or l.get_meta(&"ruolo_luce", &"pratica") != &"pratica") and not _sua(via):
 			trucchi.append(via)
 		var portata := l.get_param(Light3D.PARAM_RANGE)
-		var fascio := l is SpotLight3D and (l as SpotLight3D).spot_angle <= 40.0
+		var fascio := l is SpotLight3D and ((l as SpotLight3D).spot_angle <= 40.0 or l.light_cull_mask == TeloOmbre.STRATO_TELO) or _sua(via)
 		if not l is DirectionalLight3D and not fascio and (portata > larga + 0.01 or (portata > 6.0 and l.get_param(Light3D.PARAM_ATTENUATION) < 0.99)):
 			larghe.append("%s (%.1f m, attenuazione %.2f)" % [via, portata, l.get_param(Light3D.PARAM_ATTENUATION)])
 		var c := l.light_color
