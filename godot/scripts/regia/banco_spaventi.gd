@@ -15,7 +15,7 @@ const PARTENZA := {"risveglio": "sala_pompe", "spogliatoi": "sala_pompe", "stanz
 	"sala_buio": "sala_buio", "acquari": "sala_buio",
 	"rapide": "rapide", "fiume": "fiume", "infermeria": "pozze", "pozze": "pozze", "torre": "torre", "tunnel_fine": "tunnel", "stazione": "stazione"}
 const NOMI := {"si_e_girata": "Si è girata", "cam3": "CAM 3", "passo_in_piu": "Un passo in più",
-	"sei_piedi": "Sei paia di piedi", "bussa": "Bussa col tuo ritmo"}
+	"sei_piedi": "Sei paia di piedi", "occhio_lente": "L'occhio nella lente", "bussa": "Bussa col tuo ritmo"}
 
 signal scelto(id: String, partenza: String)
 signal chiuso

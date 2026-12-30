@@ -78,7 +78,7 @@ func _run() -> void:
 			for i in 4:
 				await get_tree().process_frame   # (un fotogramma vero, per compilare)
 			_disegna(false)
-			while not v.morte.attiva:
+			while not GameState.is_dying:
 				await get_tree().physics_frame
 		"note":
 			p.teleport(v.to_global(VascaShow.POSTO_NOTE), PI)

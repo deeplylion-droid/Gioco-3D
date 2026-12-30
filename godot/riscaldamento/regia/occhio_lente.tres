@@ -1,0 +1,15 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://assets/regia/occhio_lente.gdshader" id="1_sxjx1"]
+
+[resource]
+resource_name = "campione"
+render_priority = 0
+shader = ExtResource("1_sxjx1")
+shader_parameter/grande = null
+shader_parameter/palpebra = null
+shader_parameter/forza = null
+shader_parameter/pelo = null
+shader_parameter/vuoto = null
+shader_parameter/sguardo = null
+shader_parameter/tempo = null
