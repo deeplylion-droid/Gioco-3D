@@ -2,7 +2,8 @@ extends Node
 ## La qualità scelta in automatico al primo avvio (QualitaAutomatica; ritocco dell'utente del 4 novembre, scelta A):
 ## - da "alto": fluido -> prova "ultra"; non fluido -> "medio"; mai sotto, e mai con la risoluzione ridotta (regola della 0.6.1, tornata dopo la
 ##   0.8.2); chi giocava già fa la stessa prova; niente avvisi sullo schermo;
-## - fluido vuol dire che scheda e processore insieme ci mettono meno di COSTO_MS: 60 fotogrammi al secondo con la scheda al limite non bastano;
+## - fluido vuol dire che nei punti più pesanti della sala scheda e processore insieme ci mettono meno di COSTO_MS: 60 fotogrammi al secondo con
+##   la scheda al limite non bastano;
 ## - alla fine qualita_provata è vera e scelta_automatica è il preset scelto; nelle opzioni «scelto in automatico: …»;
 ## - una scelta a mano (anche prima della prova) resta del giocatore: la prova non si rifà e la scritta sparisce;
 ## - la misura vera finisce in pochi secondi; chi ha già le impostazioni (senza la chiave) non fa la prova.
@@ -58,13 +59,14 @@ func _run() -> void:
 		check(String(Grafica.valore("preset")) == c[2] and is_equal_approx(float(Grafica.in_uso("scala_rendering")), c[3]) and Grafica.riduzione.is_empty(),
 				"%s (%s a %.2f)" % [c[4], Grafica.valore("preset"), Grafica.in_uso("scala_rendering")])
 	# (la regola: ms della scheda, del processore e del fotogramma intero)
-	for c in [[8.0, 2.0, 16.7, true, "scheda 8 e processore 2: avanza abbastanza per le stanze pesanti"],
-			[14.0, 2.5, 16.7, false, "60 al secondo, ma con la scheda a 14: in sala e in torre non basterebbe"],
-			[7.0, 6.0, 16.7, false, "e nemmeno se è il processore a essere quasi al limite"],
+	for c in [[11.0, 3.0, 16.7, true, "scheda 11 e processore 3: avanza qualcosa"],
+			[14.0, 2.5, 16.7, false, "60 al secondo, ma con la scheda a 14: al limite, e il primo mostro che entra lo passa"],
+			[9.0, 6.0, 16.7, false, "e nemmeno se è il processore a essere quasi al limite"],
 			[0.0, 3.0, 16.7, true, "il driver non dà il tempo della scheda: contano i fotogrammi"],
 			[0.0, 3.0, 33.3, false, "e a 30 al secondo no"]]:
-		check((QualitaAutomatica.costo_di(c[0], c[1], c[2]) <= QualitaAutomatica.COSTO_MS) == c[3], c[4])
-	check(QualitaAutomatica.costo_di(0.0, 3.0, 16.7) > QualitaAutomatica.AVANZA_MS, "e senza il tempo della scheda l'ultra non si prova")
+		check((QualitaAutomatica.usato_di(c[0], c[1], c[2]) <= 1.0) == c[3], c[4])
+	check(QualitaAutomatica.usato_di(9.0, 3.0, 16.7, QualitaAutomatica.COSTO_QUI_MS) > 1.0, "dove non ci sono i punti pesanti ci vuole più margine")
+	check(QualitaAutomatica.usato_di(0.0, 3.0, 16.7) > QualitaAutomatica.AVANZA, "e senza il tempo della scheda l'ultra non si prova")
 	Grafica.profilo_nuovo = true
 	Grafica.applica_preset("medio")
 	Grafica.prova_automatica = false

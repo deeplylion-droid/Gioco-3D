@@ -10,27 +10,35 @@ extends Node
 ## - Mai sotto "medio": nebbia e luci restano come sono; il "basso" resta una scelta a mano, o l'avvio sicuro.
 ## - Se a chi giocava già cambia il preset, lo dicono le opzioni («scelto in automatico: …»), come sempre: niente avvisi sullo schermo.
 ## - Fluido: la scheda video e il processore insieme disegnano un fotogramma in al più [constant COSTO_MS]. Non i fotogrammi al secondo, che
-##   con la sincronia verticale si fermano a 60 anche quando la scheda è al limite: la prova si fa nel corridoio del risveglio, che è una
-##   stanza leggera, e serve sapere quanto avanza.
+##   con la sincronia verticale si fermano a 60 anche quando la scheda è al limite.
+## - Si misura dove il gioco pesa di più ([constant PUNTI]) e non dove si trova il giocatore: il corridoio del risveglio è una stanza leggera,
+##   e quanto costi in più la sala dipende dalla scheda. Torre, pompe e condotte costano meno della sala.
 ## - Il giocatore intanto è fermo (input spento), e alla fine lo schermo si schiarisce come sempre.
 
-## Mediana massima di quanto costa un fotogramma nella stanza della prova (ms): i 16,7 dei 60 al secondo, divisi per quanto costano in più le
-## stanze pesanti (sala, torre, pompe) rispetto al corridoio.
-const COSTO_MS := 11.0
-## Sotto questo, con "alto", vale la pena di provare "ultra".
-const AVANZA_MS := 5.0
+## I punti pesanti della sala: [occhi, punto guardato]. Li guarda una camera che conosce solo il motore: per gli script quella del giocatore
+## non cambia, e nessuno si accorge della prova.
+const PUNTI := {"res://scenes/sala_principale.tscn": [
+	[Vector3(2.0, 1.55, -11.0), Vector3(-1.0, -1.6, 1.5)],      # la piscina a onde, dalla spiaggia
+	[Vector3(7.6, 1.7, -8.6), Vector3(13.5, 3.2, -17.5)],       # la base della torre
+]}
+## Mediana massima di quanto costa un fotogramma (ms), nel punto che costa di più: i 16,7 dei 60 al secondo, con un margine.
+const COSTO_MS := 14.5
+## In una scena senza punti si misura dove si trova il giocatore, che può essere una stanza leggera.
+const COSTO_QUI_MS := 11.0
+## Se con "alto" se ne usa meno di così, vale la pena di provare "ultra".
+const AVANZA := 0.5
 ## Se il driver non dà il tempo della scheda video: mediana massima del fotogramma intero (ms). Con la sincronia a 60 Hz un fotogramma perso
 ## porta a 33 ms.
 const SOGLIA_MS := 20.0
-## Per ogni preset: il tempo per assestarsi (pipeline, ombre, nebbia) e quello delle misure (s).
+## Per ogni preset e ogni punto: il tempo per assestarsi (pipeline, ombre, nebbia) e quello delle misure (s).
 const ASSESTAMENTO := 0.5
-const MISURA := 0.8
+const MISURA := 0.6
 ## Massimo in tutto (s): poi si tiene l'ultimo preset fluido.
 const MASSIMO := 6.0
-## Quanto si aspettano, prima di misurare, le versioni svelte degli shader (s; solo la prima volta che il gioco parte su un PC).
+## Quanto si aspettano in tutto, prima di misurare, le versioni svelte degli shader (s; solo la prima volta che il gioco parte su un PC).
 const ATTESA_SVELTE := 4.0
 
-## Gli esiti delle misure, per i test: [[preset, ms scheda, ms processore, ms fotogramma, fluido], ...].
+## Gli esiti delle misure, per i test: [[preset, ms scheda, ms processore, ms fotogramma, fluido], ...], uno per punto.
 var esiti: Array = []
 ## Solo per i test: sostituisce la misura (preset -> fluido).
 var misura_finta: Callable
@@ -39,6 +47,8 @@ signal finita(preset: String)
 var _frame_assestamento := 0
 ## Falso: alla fine lo schermo non lo schiarisce lei, ma chi l'ha avviata (la schermata di caricamento ancora davanti).
 var schiarisce := true
+var _camera := RID()
+var _attesa_svelte := ATTESA_SVELTE
 
 
 ## La prova va fatta adesso? (primo avvio, nessuna scelta a mano; mai nei test automatici, che la avviano da soli)
@@ -82,10 +92,10 @@ func _prova() -> void:
 	var giocatore_fermato := await _ferma_giocatore()
 	Grafica.prova_automatica = true
 	var scelto := "medio"
-	var costo := await _misura("alto", rid)
-	if costo <= COSTO_MS:
+	var usato := await _misura("alto", rid)
+	if usato <= 1.0:
 		scelto = "alto"
-		if costo <= AVANZA_MS and Time.get_ticks_msec() - inizio < MASSIMO * 1000.0 and await _misura("ultra", rid) <= COSTO_MS:
+		if usato <= AVANZA and Time.get_ticks_msec() - inizio < MASSIMO * 1000.0 and await _misura("ultra", rid) <= 1.0:
 			scelto = "ultra"
 	if String(Grafica.valore("preset")) != scelto:
 		Grafica.applica_preset(scelto)
@@ -103,7 +113,7 @@ func _prova() -> void:
 	queue_free()
 
 
-## Prova [param preset]: quanto costa un fotogramma ([method costo_di]).
+## Prova [param preset]: quanta parte del tempo di un fotogramma usa ([method usato_di]), nel punto che costa di più.
 func _misura(preset: String, rid: RID) -> float:
 	Grafica.applica_preset(preset)
 	if misura_finta.is_valid():
@@ -111,6 +121,52 @@ func _misura(preset: String, rid: RID) -> float:
 		var f: bool = misura_finta.call(preset)
 		esiti.append([preset, 0.0, 0.0, 0.0, f])
 		return 0.0 if f else INF
+	var ora := get_tree().current_scene
+	var punti: Array = PUNTI.get(ora.scene_file_path if ora else "", [])
+	if punti.is_empty():
+		return await _misura_qui(preset, rid, COSTO_QUI_MS)
+	var usato := 0.0
+	for p: Array in punti:
+		_guarda(rid, p[0], p[1])
+		usato = maxf(usato, await _misura_qui(preset, rid, COSTO_MS))
+		if usato > 1.0:
+			break
+	_torna(rid)
+	return usato
+
+
+## Il motore disegna lo schermo da [param occhi]: una camera sua, con le impostazioni di quella del giocatore.
+func _guarda(rid: RID, occhi: Vector3, verso: Vector3) -> void:
+	var c := get_viewport().get_camera_3d()
+	if c == null:
+		return
+	if not _camera.is_valid():
+		_camera = RenderingServer.camera_create()
+		RenderingServer.camera_set_perspective(_camera, c.fov, c.near, c.far)
+		RenderingServer.camera_set_cull_mask(_camera, c.cull_mask)
+		if c.environment:
+			RenderingServer.camera_set_environment(_camera, c.environment.get_rid())
+		if c.attributes:
+			RenderingServer.camera_set_camera_attributes(_camera, c.attributes.get_rid())
+		RenderingServer.viewport_attach_camera(rid, _camera)
+	RenderingServer.camera_set_transform(_camera, Transform3D(Basis.IDENTITY, occhi).looking_at(verso))
+
+
+## Di nuovo dagli occhi del giocatore.
+func _torna(rid: RID) -> void:
+	if not _camera.is_valid():
+		return
+	var c := get_viewport().get_camera_3d()
+	RenderingServer.viewport_attach_camera(rid, c.get_camera_rid() if c else RID())
+	RenderingServer.free_rid(_camera)
+	_camera = RID()
+
+
+func _exit_tree() -> void:
+	_torna(get_viewport().get_viewport_rid())
+
+
+func _misura_qui(preset: String, rid: RID, limite: float) -> float:
 	await _attendi(ASSESTAMENTO)
 	await _versioni_svelte()
 	var scheda: Array[float] = []
@@ -125,17 +181,17 @@ func _misura(preset: String, rid: RID) -> float:
 		prima = adesso
 		scheda.append(RenderingServer.viewport_get_measured_render_time_gpu(rid))
 		processore.append(RenderingServer.viewport_get_measured_render_time_cpu(rid) + RenderingServer.get_frame_setup_time_cpu())
-	var costo := costo_di(_mediana(scheda), _mediana(processore), _mediana(tot))
-	esiti.append([preset, snappedf(_mediana(scheda), 0.1), snappedf(_mediana(processore), 0.1), snappedf(_mediana(tot), 0.1), costo <= COSTO_MS])
-	return costo
+	var usato := usato_di(_mediana(scheda), _mediana(processore), _mediana(tot), limite)
+	esiti.append([preset, snappedf(_mediana(scheda), 0.1), snappedf(_mediana(processore), 0.1), snappedf(_mediana(tot), 0.1), usato <= 1.0])
+	return usato
 
 
-## Quanto costa un fotogramma (ms): il lavoro della scheda, [param scheda], più quello del processore. Senza il tempo della scheda (0: il
-## driver non lo dà) si sa solo se il fotogramma intero, [param intero], ci sta: al limite, o troppo.
-static func costo_di(scheda: float, processore: float, intero: float) -> float:
+## Quanta parte di [param limite] usa un fotogramma: il lavoro della scheda, [param scheda], più quello del processore (ms). Senza il tempo
+## della scheda (0: il driver non lo dà) si sa solo se il fotogramma intero, [param intero], ci sta: giusto, o niente.
+static func usato_di(scheda: float, processore: float, intero: float, limite := COSTO_MS) -> float:
 	if scheda > 0.0:
-		return scheda + processore
-	return COSTO_MS if intero <= SOGLIA_MS else INF
+		return (scheda + processore) / limite
+	return 1.0 if intero <= SOGLIA_MS else INF
 
 
 ## Di ogni shader il motore prepara in sottofondo una versione più svelta, e finché non c'è ne usa una più lenta: a misurare subito la scheda
@@ -143,7 +199,13 @@ static func costo_di(scheda: float, processore: float, intero: float) -> float:
 func _versioni_svelte() -> void:
 	if DisplayServer.get_name() == "headless":
 		return
-	var fine := Time.get_ticks_msec() + int(ATTESA_SVELTE * 1000.0)
+	var inizio := Time.get_ticks_msec()
+	var fine := inizio + int(_attesa_svelte * 1000.0)
+	await _finite_le_svelte(fine)
+	_attesa_svelte -= (Time.get_ticks_msec() - inizio) / 1000.0
+
+
+func _finite_le_svelte(fine: int) -> void:
 	var prima := -1
 	while Time.get_ticks_msec() < fine:
 		var ora := int(Performance.get_monitor(Performance.PIPELINE_COMPILATIONS_SPECIALIZATION))
