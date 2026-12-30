@@ -1,0 +1,146 @@
+[
+ {
+  "nome": "Lei: la conta montata nel deposito dei premi",
+  "id": "fe9d913ea1",
+  "da": "tools/ci/elenco/jilly_mente.toml",
+  "secondi": 7.0,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "La parete degli agnellini nel deposito vero: niente attraversa una testa, e il buco si apre sempre",
+  "id": "6eaf5ff85c",
+  "da": "godot/tests/squadre/bambini_squalo/test_parete_deposito.gd",
+  "secondi": 3.8,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "squadre/jilly_corpo/test_petto_coperto.gd",
+  "id": "217c53162c",
+  "da": "godot/tests/squadre/jilly_corpo/test_petto_coperto.gd",
+  "secondi": 4.8,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "squadre/racconto/test_disegni_falsi.gd",
+  "id": "257a9f3565",
+  "da": "godot/tests/squadre/racconto/test_disegni_falsi.gd",
+  "secondi": 3.5,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "squadre/racconto/test_incroci_labirinto.gd",
+  "id": "fab6399f65",
+  "da": "godot/tests/squadre/racconto/test_incroci_labirinto.gd",
+  "secondi": 11.9,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "squadre/racconto/test_strada_falsi.gd",
+  "id": "d63e8049a3",
+  "da": "godot/tests/squadre/racconto/test_strada_falsi.gd",
+  "secondi": 3.1,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "squadre/show-vasca/test_rete_show.gd",
+  "id": "56e97cff51",
+  "da": "godot/tests/squadre/show-vasca/test_rete_show.gd",
+  "secondi": 24.1,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "squadre/show-vasca/test_show_montato.gd",
+  "id": "54b95820a3",
+  "da": "godot/tests/squadre/show-vasca/test_show_montato.gd",
+  "secondi": 23.7,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "squadre/show-vasca/test_show_vasca.gd",
+  "id": "9ee6d3031f",
+  "da": "godot/tests/squadre/show-vasca/test_show_vasca.gd",
+  "secondi": 61.6,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "Lo show a piedi, dalla porta degli artisti al magazzino",
+  "id": "3bb9ca967d",
+  "da": "godot/tests/squadre/show_quinte/test_giro_show.gd",
+  "secondi": 70.3,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "squadre/show_quinte/test_quinte_costruzione.gd",
+  "id": "7e11ae9546",
+  "da": "godot/tests/squadre/show_quinte/test_quinte_costruzione.gd",
+  "secondi": 5.5,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "squadre/show_quinte/test_quinte_ripartenza.gd",
+  "id": "f349e9b585",
+  "da": "godot/tests/squadre/show_quinte/test_quinte_ripartenza.gd",
+  "secondi": 10.5,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "squadre/show_quinte/test_show_fossa.gd",
+  "id": "41ae36e467",
+  "da": "godot/tests/squadre/show_quinte/test_show_fossa.gd",
+  "secondi": 18.0,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "squadre/show_quinte/test_show_paure.gd",
+  "id": "f3c5538cba",
+  "da": "godot/tests/squadre/show_quinte/test_show_paure.gd",
+  "secondi": 7.9,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "squadre/show_quinte/test_show_traversate.gd",
+  "id": "9c37482c23",
+  "da": "godot/tests/squadre/show_quinte/test_show_traversate.gd",
+  "secondi": 24.0,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ },
+ {
+  "nome": "I due vani del deposito: chiusi quando di là non c'è niente, aperti quando il deposito c'è",
+  "id": "25c195000a",
+  "da": "godot/tests/squadre/tecnici/test_vani_chiusi.gd",
+  "secondi": 10.6,
+  "ok": true,
+  "motivi": [],
+  "righe": []
+ }
+]

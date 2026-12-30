@@ -1,0 +1,37 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+  ok    si arriva in fondo
+  ok    J1 non si salta
+  ok    J1: i fogli sono in faccia a chi arriva
+  ok    J1: le frecce
+  ok    J1: si rientra prima
+  ok    J1: foglio nella sua cella, girato bene
+  ok    J1: foglio nella sua cella, girato bene
+  ok    J2 non si salta
+  ok    J2: i fogli sono in faccia a chi arriva
+  ok    J2: le frecce
+  ok    J2: si rientra prima
+  ok    J2: foglio nella sua cella, girato bene
+  ok    J2: foglio nella sua cella, girato bene
+  ok    J3 non si salta
+  ok    J3: i fogli sono in faccia a chi arriva
+  ok    J3: le frecce
+  ok    J3: si rientra prima
+  ok    J3: foglio nella sua cella, girato bene
+  ok    J3: foglio nella sua cella, girato bene
+  ok    J4 non si salta
+  ok    J4: i fogli sono in faccia a chi arriva
+  ok    J4: le frecce
+  ok    J4: si rientra prima
+  ok    J4: foglio nella sua cella, girato bene
+  ok    J4: foglio nella sua cella, girato bene
+  ok    J1: accanto alla buca restano 1.43 m
+  ok    J2: accanto alla buca restano 1.43 m
+  ok    J3: accanto alla buca restano 1.43 m
+  ok    J4: accanto alla buca restano 1.43 m
+  ok    i lati: { &"quinta": 4, &"muro": 44, &"varco": 29, &"grata": 1 }
+  ok    ogni errore cambia il suo foglio, una volta: [1, 2, 3, 4] [1, 2, 3, 4]
+  ok    le quinte si aprono una volta e si esce: [1, 2, 3, 4]
+test_strada_falsi: OK
+WARNING: 1074 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)

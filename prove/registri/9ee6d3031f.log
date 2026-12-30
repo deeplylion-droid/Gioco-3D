@@ -1,0 +1,134 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+== salti
+  ok   il giocatore sta sul bordo ((-1.5, 0.001, 15.4))
+  ok   i due gommoni sono in culla ((-5.2, -0.4, 0.4), (5.2, -0.4, 0.4))
+  ok   dal grigliato il getto suona A
+  ok   li posa ai loro anelli
+  ok   salto 1: bordo, gommone 1
+  ok   salto 2: gommone 1, gommone 2
+  ok   salto 3: gommone 2, isola
+  ok   sull'isola è salvo
+  ok   la musica è finita e lei si riprende i gommoni
+== acqua
+  ok   cade in acqua
+  ok   torna a galla (occhi a -0.16)
+  ok   risale dalla scaletta dietro l'isola ((0.000081, 0.220282, -1.32835))
+  ok   in acqua con lei in vasca: preso in 3.0 s
+== acrobata
+  ok   acrobata 1: vola 10.4 m, poi nuota, e non arriva sull'isola ((-0.001555, -1.854257, 2.350435))
+  ok   acrobata 2: vola 9.9 m, poi nuota, e non arriva sull'isola ((-2.43153, -1.853838, -1.167568))
+  ok   acrobata 3: vola 9.2 m, poi nuota, e non arriva sull'isola ((2.429308, -1.853354, -1.006656))
+== soluzione
+  ok   il disco dall'isola alza la grata
+WARNING: [Physics interpolation] Interpolated Camera3D triggered from outside physics process: "/root/ProvaShow/VascaShow/AcquaVasca/PlanarReflection/ReflectionViewport/@Camera3D@2961" (possibly benign).
+     at: _notification (scene/3d/camera_3d.cpp:218)
+  ok   B dall'isola
+  ok   lei entra nel bacino
+  ok   il disco la chiude dentro
+  ok   salto 4: isola, gommone 3
+  ok   salto 5: gommone 3, gommone 4
+  ok   la spina si stacca
+  ok   salto 6: gommone 4, palco
+  ok   è sul palco, checkpoint
+       lei in vista: { &"isola": 0.73333333333333 }
+== note
+ERROR: Resumed function '_ultima_nota()' after await, but class instance is gone. At script: res://scripts/show/regia_show.gd:476
+   at: resume (modules/gdscript/gdscript_function.cpp:323)
+  ok   lei affiora dal pozzo
+  ok   coppia 1: lei sale (2)
+  ok   coppia 2: lei sale (3)
+  ok   coppia 3: lei sale (4)
+  ok   da qui lei la canta giusta
+  ok   il do: la botola si apre
+  ok   la scala porta in galleria ((10.73885, -3.199357, -18.62717))
+  ok   si percorre la galleria
+  ok   la foto dal palco si scatta una volta (1)
+  ok   e all'uscita non si ripete
+       lei in vista: {  }
+  ok   chi salta il numero ha la foto lo stesso, una volta
+== spettacolo
+  ok   prima c'è il buio, e il posto è libero
+  ok   finché non ti siedi non comincia niente
+  ok   ti siedi e lo spettacolo comincia
+  ok   seduto al posto vuoto ((1.15, 0.434042, 17.54))
+  ok   il giocatore ha i comandi
+  ok   la lancia pende mentre guarda
+  ok   la luce non salta mai (0) e resta in acqua (0 fuori)
+       lei in vista: { &"tribuna": 32.8833333333328 }
+  ok   dura fra 45 e 80 s (61)
+  ok   poi lei torna a cullare
+  ok   si scende al bordo dal corridoio
+  ok   checkpoint del bordo
+  ok   sulla banchina delle quinte non si entra dal bordo
+  ok   la porta alle spalle si è chiusa: di là non c'è più niente
+== argano
+WARNING: [Physics interpolation] Interpolated Camera3D triggered from outside physics process: "/root/ProvaShow/VascaShow/AcquaVasca/PlanarReflection/ReflectionViewport/@Camera3D@4829" (possibly benign).
+     at: _notification (scene/3d/camera_3d.cpp:218)
+  ok   tre secondi e l'argano ha girato
+  ok   checkpoint dell'isola
+  ok   la luce non salta mai (0) e resta in acqua (0 fuori)
+  ok   la scena dura fra 20 e 45 s (34)
+  ok   la luce non salta mai (0) e resta in acqua (0 fuori)
+  ok   i gommoni 1 e 2 non ci sono più, il 3 e il 4 sono in culla
+  ok   il sipario è aperto
+  ok   sull'isola non ti tocca
+       lei in vista: { &"bordo": 2.71666666666666, &"isola": 16.0833333333337 }
+== attacco
+  ok   lei lo punta
+  ok   lo prende dopo l'avviso intero (6.7 s)
+  ok   la morte è quella in scena
+  ok   la camera guarda la platea (1.00)
+== tappe
+  ok   ripartenza da tribuna: in piedi ((0.0, 2.6, 25.2)), nessun attacco
+  ok   ripartenza da bordo: in piedi ((-1.5, 0.001, 15.4)), nessun attacco
+  ok   ripartenza da isola: in piedi ((0.2, 0.330651, 0.3)), nessun attacco
+  ok   ripartenza da palco: in piedi ((0.8, 0.300651, -14.2)), nessun attacco
+== pubblico
+  ok   voltati verso l'isola
+  ok   ancora seduti
+  ok   guardati, stanno fermi
+  ok   la prima fila è sul bordo
+  ok   quanti in piedi: 7, nessuno davanti alla scaletta
+== banchina
+  ok   dritto, a piedi saltando: resta fuori ((9.929999, 0.0, 13.65))
+  ok   dritto: torna indietro, non è incastrato
+  ok   dritto, di corsa saltando: resta fuori ((9.929999, 0.0, 13.65))
+  ok   dritto: torna indietro, non è incastrato
+  ok   contro il muro, a piedi saltando: resta fuori ((9.929999, 0.0, 13.65))
+  ok   contro il muro: torna indietro, non è incastrato
+WARNING: [Physics interpolation] Interpolated Camera3D triggered from outside physics process: "/root/ProvaShow/VascaShow/AcquaVasca/PlanarReflection/ReflectionViewport/@Camera3D@9343" (possibly benign).
+     at: _notification (scene/3d/camera_3d.cpp:218)
+  ok   contro il muro, di corsa saltando: resta fuori ((9.929999, 0.0, 13.65))
+  ok   contro il muro: torna indietro, non è incastrato
+  ok   dallo spigolo, a piedi saltando: resta fuori ((8.65, -1.81, 11.82))
+  ok   dallo spigolo: caduto in acqua, nuota via ((3.87, -1.84, 8.92))
+  ok   dallo spigolo, di corsa saltando: resta fuori ((8.65, -1.82, 11.85))
+  ok   dallo spigolo: caduto in acqua, nuota via ((3.85, -1.84, 8.91))
+  ok   rasente al bordo, a piedi saltando: resta fuori ((9.309999, 0.0, 13.65))
+  ok   rasente al bordo: torna indietro, non è incastrato
+  ok   rasente al bordo, di corsa saltando: resta fuori ((9.309999, 0.0, 13.65))
+  ok   rasente al bordo: torna indietro, non è incastrato
+  ok   sul filo del muretto est non si cammina (in piedi fino a z 12.7)
+  ok   sul filo del muretto ovest non si cammina (in piedi fino a z inf)
+  ok   a nuoto sotto le quinte: non sale dietro ((8.65, -1.85, 10.5))
+  ok   a nuoto sotto le quinte: si stacca ((3.82, -1.84, 7.54))
+  ok   a nuoto nell'angolo: non sale dietro ((8.65, -1.85, 12.65))
+  ok   a nuoto nell'angolo: si stacca ((4.11, -1.84, 9.3))
+  ok   a nuoto sotto le corde: non sale dietro ((8.65, -1.85, 1.2))
+  ok   a nuoto sotto le corde: si stacca ((5.68, -1.84, 2.15))
+WARNING: [Physics interpolation] Interpolated Camera3D triggered from outside physics process: "/root/ProvaShow/VascaShow/AcquaVasca/PlanarReflection/ReflectionViewport/@Camera3D@13889" (possibly benign).
+     at: _notification (scene/3d/camera_3d.cpp:218)
+  ok   a nuoto verso il palco: non sale dietro ((8.65, -1.85, -12.6))
+  ok   a nuoto verso il palco: si stacca ((4.29, 0.09, -9.73))
+  ok   dal palco, lungo il labbro: resta fuori
+  ok   dal palco: non è incastrato ((8.65, 0.3, -12.9))
+  ok   lei in vista 52 s fra spettacolo, argano, attraversata e ultima nota (al massimo 100)
+RISULTATO: 99 ok, 0 falliti
+PROVA FINITA: verde
+WARNING: 912 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 2 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)
+ERROR: Pages in use exist at exit in PagedAllocator: N12VariantPools12BucketMediumE
+   at: ~PagedAllocator (./core/templates/paged_allocator.h:170)
