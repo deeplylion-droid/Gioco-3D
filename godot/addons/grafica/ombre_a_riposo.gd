@@ -6,9 +6,10 @@ extends Node
 ## lo trova non segna più che l'ombra è stata rifatta: basta che qualcosa si muova una volta nella sua portata, e quell'ombra si rifà
 ## per sempre. Succede appena in vista ci sono più di quattro o cinque lampade con l'ombra.
 ##
-## Qui, quando le ombre continuano a rifarsi, si svuotano i posti piccoli: nello stesso fotogramma il motore li ridà da capo, nello
-## stesso ordine, e disegna quelle ombre una volta sola. Le luci, i posti e le ombre sono gli stessi, l'immagine non cambia. Se non è
-## servito, perché qualcosa si muove davvero, si riprova sempre più di rado. Prova: tests/prova_ombre_atlante.gd.
+## Qui, quando le ombre continuano a rifarsi, si svuotano i posti piccoli: nello stesso fotogramma il motore li ridà da capo e disegna
+## quelle ombre una volta sola. Prima i più piccoli e al fotogramma dopo quelli di mezzo: per mezzo secondo chi ha appena preso un posto non
+## ne cerca un altro, e così ognuno torna in uno grande come il suo. Le luci, i posti e le ombre sono gli stessi, l'immagine non cambia.
+## Se non è servito, perché qualcosa si muove davvero, si riprova sempre più di rado. Prova: tests/squadre/tecnica/test_ombre_a_riposo.gd.
 
 ## Fotogrammi di fila con ombre rifatte prima di provarci, e quanti se ne guardano dopo (i primi tre rifanno tutto per forza).
 const CONFERMA := 12
@@ -19,6 +20,8 @@ const SERVE := 0.85
 ## I secondi fra una volta e l'altra: se serve, e al più se non serve.
 const PRESTO := 0.5
 const TARDI := 6.0
+## I due quadranti si svuotano a meno di tanti ms l'uno dall'altro (il mezzo secondo del motore, shadow_atlas_realloc_tolerance_msec).
+const SUBITO_DOPO := 400
 ## I posti di un quadrante per ogni voce di Viewport.PositionalShadowAtlasQuadrantSubdiv.
 const POSTI := [0, 1, 4, 16, 64, 256, 1024]
 
@@ -30,6 +33,8 @@ var servite := 0
 var inutili := 0
 var _vista: RID
 var _ultimo := 0
+var _da_svuotare: Array[int] = []   # i quadranti, uno per fotogramma
+var _svuotato := 0
 var _di_fila := 0
 var _meno := 0
 var _prima := 0
@@ -67,6 +72,13 @@ func _process(delta: float) -> void:
 	_ultimo = Engine.get_frames_drawn()
 	var n := RenderingServer.viewport_get_render_info(_vista, RenderingServer.VIEWPORT_RENDER_INFO_TYPE_SHADOW,
 			RenderingServer.VIEWPORT_RENDER_INFO_DRAW_CALLS_IN_FRAME)
+	if not _da_svuotare.is_empty():
+		# (troppo tardi: chi ha preso posto nel fotogramma prima ne cerca già un altro, e le luci si scambierebbero di posto)
+		if Time.get_ticks_msec() - _svuotato < SUBITO_DOPO:
+			_svuota(_da_svuotare.pop_front())
+		else:
+			_da_svuotare.clear()
+		return
 	if _guarda > 0:
 		_guarda -= 1
 		if _guarda < DOPO - SCARTATI:
@@ -84,26 +96,30 @@ func _process(delta: float) -> void:
 		return
 	_meno = n if _di_fila % CONFERMA == 0 else mini(_meno, n)
 	_di_fila += 1
-	if _di_fila >= CONFERMA and _di_fila % CONFERMA == 0 and _attesa <= 0.0:
+	if _di_fila % CONFERMA == 0 and _attesa <= 0.0:
 		_prima = _meno
 		_meno = 1 << 30
 		_guarda = DOPO
-		_svuota()
+		_da_svuotare = _quadranti_piccoli()
+		if not _da_svuotare.is_empty():
+			_svuota(_da_svuotare.pop_front())
 
 
-## Svuota i quadranti dell'atlante coi posti più piccoli dei più grandi: il motore dimentica chi c'era, e li ridà subito.
-func _svuota() -> void:
-	var vp := get_viewport()
-	var posti := []
+## I quadranti dell'atlante coi posti più piccoli dei più grandi, dal più fitto.
+func _quadranti_piccoli() -> Array[int]:
+	var posti := range(4).map(func(q: int) -> int: return POSTI[get_viewport().get_positional_shadow_atlas_quadrant_subdiv(q)])
+	var usati := posti.filter(func(p: int) -> bool: return p > 0)
+	var out: Array[int] = []
 	for q in 4:
-		posti.append(POSTI[vp.get_positional_shadow_atlas_quadrant_subdiv(q)])
-	var grandi := 1 << 30
-	for p: int in posti:
-		if p > 0:
-			grandi = mini(grandi, p)
-	for q in 4:
-		if posti[q] > grandi:
-			RenderingServer.viewport_set_positional_shadow_atlas_quadrant_subdivision(_vista, q, 0)
-	for q in 4:
-		if posti[q] > grandi:
-			RenderingServer.viewport_set_positional_shadow_atlas_quadrant_subdivision(_vista, q, posti[q])
+		if not usati.is_empty() and posti[q] > usati.min():
+			out.append(q)
+	out.sort_custom(func(a: int, b: int) -> bool: return posti[a] > posti[b])
+	return out
+
+
+## Il motore dimentica chi c'era nel quadrante [param q], e nel fotogramma che sta per disegnare gli ridà un posto.
+func _svuota(q: int) -> void:
+	var posti: int = POSTI[get_viewport().get_positional_shadow_atlas_quadrant_subdiv(q)]
+	RenderingServer.viewport_set_positional_shadow_atlas_quadrant_subdivision(_vista, q, 0)
+	RenderingServer.viewport_set_positional_shadow_atlas_quadrant_subdivision(_vista, q, posti)
+	_svuotato = Time.get_ticks_msec()

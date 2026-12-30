@@ -1,9 +1,10 @@
 extends Node
-## Dove passa il tempo da «Nuova partita» al primo passo. Due modi:
+## Dove passa il tempo da «Nuova partita» al primo passo. Tre modi:
 ##   gioco (di serie): la schermata di caricamento vera, poi la sala; scrive quando finiscono il thread, gli shader, la creazione
 ##     della sala, e ogni fotogramma sopra 100 ms con quello che è successo intanto;
 ##   pezzi: la sala si carica qui un file alla volta (quanto costa ognuno), poi si crea e si mette in scena, col tempo del _ready di
 ##     ogni figlio e di ogni script sotto quelli lunghi.
+##   menu: dal lancio allo spot e al menu.
 ## Con «60» in fondo i fotogrammi vanno a 60 al secondo, come su un monitor vero (senza schermo volano, e i lavori divisi a pezzi sembrano brevi).
 ## Uso: senza schermo con prova.sh, o col renderer vero in una riga di tools/ci/scatti.txt:
 ##   avvio || misura_avvio.gd | {} gioco        avvio-pezzi || misura_avvio.gd | {} pezzi
@@ -36,10 +37,15 @@ func _run() -> void:
 	Grafica.applica_preset("alto")
 	if a.has("60"):
 		Engine.max_fps = 60      # (senza schermo i fotogrammi volano: così i lavori divisi a pezzi durano quanto su un monitor a 60 Hz)
+	var accensione := Time.get_ticks_msec()
 	await get_tree().process_frame
 	_t0 = Time.get_ticks_msec()
+	_dici("il motore e gli autoload erano pronti %d ms dopo il lancio" % accensione)
 	if a.size() > 2 and a[2] == "pezzi":
 		await _pezzi()
+	elif a.size() > 2 and a[2] == "menu":
+		for scena: String in [ProjectSettings.get_setting("application/run/main_scene"), "res://scenes/ui/menu_principale.tscn"]:
+			await _apri(scena)
 	else:
 		await _gioco()
 	DirAccess.make_dir_recursive_absolute(cartella)
@@ -49,6 +55,24 @@ func _run() -> void:
 	if DisplayServer.get_name() != "headless":
 		get_viewport().get_texture().get_image().save_jpg(cartella.path_join("primo_passo.jpg"), 0.9)
 	Game.esci()
+
+
+## Apre [param scena] e dice quanto ci mette a mostrarsi, e i fermi dei primi due secondi.
+func _apri(scena: String) -> void:
+	var t := Time.get_ticks_usec()
+	var ps := load(scena) as PackedScene
+	_dici("%s: letta in %.0f ms" % [scena.get_file(), (Time.get_ticks_usec() - t) / 1000.0])
+	t = Time.get_ticks_usec()
+	get_tree().change_scene_to_packed(ps)
+	await get_tree().process_frame
+	await get_tree().process_frame
+	_dici("%s: in scena dopo altri %.0f ms" % [scena.get_file(), (Time.get_ticks_usec() - t) / 1000.0])
+	for i in 120:
+		t = Time.get_ticks_usec()
+		await get_tree().process_frame
+		var ms := (Time.get_ticks_usec() - t) / 1000.0
+		if ms > 40.0:
+			_dici("  fotogramma %d: %.0f ms" % [i, ms])
 
 
 func _gioco() -> void:
@@ -88,6 +112,13 @@ func _gioco() -> void:
 		if not fatto.has("shader") and is_instance_valid(risc) and bool(risc.get(&"concluso")):
 			fatto["shader"] = true
 			_dici("shader delle zone preparati")
+		var anticipo := get_tree().root.get_node_or_null(^"AnticipoSala")
+		if anticipo and bool(anticipo.get(&"finito")) and not fatto.has("anticipo"):
+			fatto["anticipo"] = true
+			_dici("i conti della sala sono fatti (AnticipoSala)")
+		if is_instance_valid(schermata) and float(schermata.get(&"avanzamento")) >= 1.0 and not fatto.has("barra"):
+			fatto["barra"] = true
+			_dici("la barra è in fondo")
 		if scena and scena.scene_file_path == SALA:
 			dove = "sala"
 			if not fatto.has("sala"):

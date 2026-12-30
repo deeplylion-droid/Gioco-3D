@@ -65,12 +65,20 @@ var _collegato := false
 var _geometrie: Array = []
 var _prossima := 0
 var _giro := 0
-## Quelle che possono essere lampade ([method _forse_lampada]): le sole che si rileggono in fretta. Come _geometrie, senza tipo.
+## In quanti fotogrammi si fa il giro delle lampade, e quello di tutto il resto.
+const SVELTE := 8
+const CON_COMODO := 60
+## Entrate da poco, ancora da guardare. Come _geometrie, senza tipo (anche _forse).
+var _nuove: Array = []
+## Quelle che possono essere lampade ([method _forse_lampada]).
 var _forse: Array = []
 var _prossima_forse := 0
-var _guardate := {}                 # geometria (instance id) -> può essere una lampada (e allora sta in _forse)
-## Le altre si rileggono una volta ogni tanti giri.
-const RADE := 8
+var _guardate := {}                 # geometria (instance id) -> sta già in _forse
+## I materiali delle lampade che adesso non sono accesi, per id: tenerli vorrebbe dire tenere anche le loro texture. E una geometria di ognuno.
+var _spente: Array[int] = []
+var _prossima_spenta := 0
+var _di_chi := {}
+var _noti := {}                     # materiali già visti addosso a una lampada (instance id)
 # Quello che si dimentica quando un nodo viene liberato (morte e ripartenza, zone scaricate): senza, a ogni ripartenza
 # restavano 2.400 geometrie, 287 luci e 89 materiali della sala vecchia, +4 MB e +91 oggetti per morte
 # (test_memoria_morti, 28 ottobre). Ogni geometria si ricorda i materiali che ha messo in [member _materiali], e un
@@ -109,13 +117,47 @@ func imposta(f: float) -> void:
 func _process(_delta: float) -> void:
 	if not _collegato:
 		return
-	# i materiali cambiano anche senza nodi nuovi (una lampada spenta e riaccesa, un material_override, una lampada accesa dopo). Si
-	# rileggono a giro: tutte la prima volta, poi in 8 fotogrammi quelle che possono essere lampade e con comodo le altre, che nella sala
-	# sono quasi tutte
-	var n := mini(300, _geometrie.size())
-	for k in n:
-		if _geometrie.is_empty():
+	# i materiali cambiano anche senza nodi nuovi (una lampada spenta e riaccesa, un material_override, una lampada accesa dopo). Rileggere
+	# tutto a ogni giro era il lavoro più lungo del gioco: ora si guardano le geometrie nuove, poi in 8 fotogrammi i materiali delle lampade
+	# spente (si sono accese?) e i vestiti delle lampade (ne hanno uno mai visto?), e tutto il resto con comodo, in un secondo
+	for k in mini(120, _nuove.size()):
+		var g = _nuove.pop_back()
+		if is_instance_valid(g) and (g as GeometryInstance3D).is_inside_tree():
+			_materiali_di(g)
+			_forse_lampada(g)
+	for k in ceili(_spente.size() / float(SVELTE)):
+		_prossima_spenta += 1
+		if _prossima_spenta >= _spente.size():
+			_prossima_spenta = 0
+		var b := instance_from_id(_spente[_prossima_spenta]) as BaseMaterial3D
+		if b and not _visti.has(_spente[_prossima_spenta]) and (not b.emission_enabled or b.emission_energy_multiplier < EMISSIONE_MINIMA):
+			continue
+		# (accesa, già raccolta da un'altra strada, o liberata: qui non serve più)
+		var mid := _spente[_prossima_spenta]
+		var g := instance_from_id(int(_di_chi.get(mid, 0))) as GeometryInstance3D
+		_di_chi.erase(mid)
+		_spente[_prossima_spenta] = _spente[-1]
+		_spente.remove_at(_spente.size() - 1)
+		if b and g and g.is_inside_tree():
+			_materiali_di(g)
+		else:
+			_noti.erase(mid)      # (se lo porta anche un'altra lampada, lo rimette lei)
+		if _spente.is_empty():
 			break
+	for k in ceili(_forse.size() / float(SVELTE)):
+		_prossima_forse += 1
+		if _prossima_forse >= _forse.size():
+			_prossima_forse = 0
+		var g = _forse[_prossima_forse]
+		if not is_instance_valid(g):
+			_forse[_prossima_forse] = _forse[-1]
+			_forse.pop_back()
+			if _forse.is_empty():
+				break
+		elif _veste_nuova(g) and (g as GeometryInstance3D).is_inside_tree():
+			_materiali_di(g)
+			_forse_lampada(g)
+	for k in ceili(_geometrie.size() / float(CON_COMODO)):
 		_prossima += 1
 		if _prossima >= _geometrie.size():
 			_prossima = 0
@@ -123,23 +165,14 @@ func _process(_delta: float) -> void:
 		var g = _geometrie[_prossima]
 		if not is_instance_valid(g):
 			_dimentica(_prossima)
+			if _geometrie.is_empty():
+				break
 			continue
 		# (fuori dall'albero, per esempio la sala vecchia mentre si ricarica, la posizione non si legge)
-		if ((_prossima + _giro) % RADE == 0 or not _guardate.has(_id_geometrie[_prossima])) and (g as GeometryInstance3D).is_inside_tree():
+		if (g as GeometryInstance3D).is_inside_tree():
 			_materiali_di(g)
-			_forse_lampada(g)
-	for k in ceili(_forse.size() / 8.0):
-		_prossima_forse += 1
-		if _prossima_forse >= _forse.size():
-			_prossima_forse = 0
-		if _forse.is_empty():
-			break
-		var g = _forse[_prossima_forse]
-		if not is_instance_valid(g):
-			_forse[_prossima_forse] = _forse[-1]
-			_forse.pop_back()
-		elif (g as GeometryInstance3D).is_inside_tree():
-			_materiali_di(g)
+			if (_prossima + _giro) % 16 == 0:
+				_forse_lampada(g)
 	# le luci liberate (applica le toglie solo quando si disegna)
 	for i in range(_luci.size() - 1, -1, -1):
 		if not is_instance_valid(_luci[i]):
@@ -189,6 +222,7 @@ func _dimentica(i: int) -> void:
 		if int(_usi[mid]) <= 0:
 			_usi.erase(mid)
 			_visti.erase(mid)
+			_noti.erase(mid)
 			for j in range(_materiali.size() - 1, -1, -1):
 				if _materiali[j] == null or _materiali[j].get_instance_id() == mid:
 					_materiali.remove_at(j)
@@ -320,6 +354,7 @@ func _raccogli(radice: Node) -> void:
 				_visti[n.get_instance_id()] = true
 				_geometrie.append(n)
 				_id_geometrie.append(n.get_instance_id())
+				_nuove.append(n)
 			_materiali_di(n)
 		elif n is VoxelGI:
 			if not n in _gi:
@@ -358,27 +393,45 @@ func _materiali_di(g: GeometryInstance3D) -> void:
 			_usa(gid, b.get_instance_id())
 
 
-## Mette [param g] fra quelle da rileggere in fretta se può essere una lampada (le stesse regole di [method _materiali_di], senza guardare
-## se adesso è accesa). Un nome o una luce vicina possono arrivare dopo: per questo si riguarda anche a giro.
+## Se [param g] può essere una lampada (le regole di [method _materiali_di], senza guardare se adesso è accesa) la mette fra quelle da
+## guardare in fretta, coi suoi materiali spenti. Un nome o una luce vicina possono arrivare dopo: per questo si riguarda anche con comodo.
 func _forse_lampada(g: GeometryInstance3D) -> void:
-	var id := g.get_instance_id()
-	if _guardate.get(id, false):
+	if _esclusa(g):
 		return
-	var si := not _esclusa(g) and (_anche(g.name) or _lampada(g))
-	if not si and not _esclusa(g):
-		var mats: Array = [g.material_override, g.material_overlay]
-		if g is MeshInstance3D and (g as MeshInstance3D).mesh:
-			var mi := g as MeshInstance3D
-			for s in mi.mesh.get_surface_count():
-				mats.append(mi.get_surface_override_material(s))
-				mats.append(mi.mesh.surface_get_material(s))
-		for m in mats:
-			if m is BaseMaterial3D and (_nome_da_lampada((m as BaseMaterial3D).resource_name) or _anche((m as BaseMaterial3D).resource_name)):
-				si = true
-				break
-	_guardate[id] = si
-	if si:
+	var id := g.get_instance_id()
+	var lampada: bool = _guardate.get(id, false) or _anche(g.name) or _lampada(g)
+	var mats: Array = [g.material_override, g.material_overlay]
+	if g is MeshInstance3D and (g as MeshInstance3D).mesh:
+		var mi := g as MeshInstance3D
+		for s in mi.mesh.get_surface_count():
+			mats.append(mi.get_surface_override_material(s))
+			mats.append(mi.mesh.surface_get_material(s))
+	for m in mats:
+		if m is BaseMaterial3D and (lampada or _nome_da_lampada((m as BaseMaterial3D).resource_name) or _anche((m as BaseMaterial3D).resource_name)):
+			lampada = true
+			var mid := (m as BaseMaterial3D).get_instance_id()
+			if not _noti.has(mid):
+				_noti[mid] = true
+				if not _visti.has(mid) and not _nome_colorato((m as BaseMaterial3D).resource_name):
+					_spente.append(mid)
+					_di_chi[mid] = id
+	if lampada and not _guardate.has(id):
+		_guardate[id] = true
 		_forse.append(g)
+
+
+## La lampada [param g] ha addosso un materiale mai visto? (quelli del suo modello non cambiano: si guardano solo i vestiti)
+func _veste_nuova(g: GeometryInstance3D) -> bool:
+	var m := g.material_override
+	if m:
+		return m is BaseMaterial3D and not _noti.has(m.get_instance_id())
+	if g is MeshInstance3D:
+		var mi := g as MeshInstance3D
+		for s in mi.get_surface_override_material_count():
+			m = mi.get_surface_override_material(s)
+			if m is BaseMaterial3D and not _noti.has(m.get_instance_id()):
+				return true
+	return false
 
 
 ## La geometria [param gid] usa il materiale raccolto [param mid] (una volta sola per coppia).
